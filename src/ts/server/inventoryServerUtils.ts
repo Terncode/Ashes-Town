@@ -405,6 +405,11 @@ export function dropInventoryItem(invItem: InventoryItem, x: number, y: number, 
 				clearTimeout(entity.despawnTimeout);
 				entity.despawnTimeout = undefined;
 			}
+			// invalidating inventory item
+			serverEntity.trigger = (_, client) => {
+				// Should not be possible
+				client.reporter.systemLog('Attempted to pickup destroyed dropped inventory item');
+			};
 			world.removeEntity(serverEntity, map);
 			items = items.filter(e => e);
 			if (items.length) {
