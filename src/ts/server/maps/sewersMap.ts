@@ -860,8 +860,8 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewersPlatform1(48, 44));
 	add(entities.sewersPlatform2(49, 44));
 	add(entities.sewersLadder2(45.5, 44));
-	add(entities.ladderInteractible(45.09375, 43.75)).trigger = (_, client) => teleportTo(client, 45.5, 46.5);
-	add(entities.ladderInteractible(45.09375, 45.625)).trigger = (_, client) => teleportTo(client, 45.5, 43.5);
+	add(entities.ladderInteractible(45.09375, 43.75)).trigger = (_, client) => teleportTo(client, 45.5, 46.75);
+	add(entities.ladderInteractible(45.09375, 45.625)).trigger = (_, client) => teleportTo(client, 45.5, 43.25);
 
 	add(entities.sewersLadder2(36, 33));
 	add(entities.ladderInteractible(35.5625, 32.75)).trigger = (_, client) => teleportTo(client, 36.25, 36);
