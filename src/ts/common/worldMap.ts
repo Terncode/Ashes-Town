@@ -498,6 +498,7 @@ function removeEntitiesFromEntities(map: WorldMap, set: Set<Entity>) {
 		map.entitiesWithChat = map.entitiesWithChat.filter(filter);
 		map.entitiesWithNames = map.entitiesWithNames.filter(filter);
 		map.entitiesWithHealth = map.entitiesWithHealth.filter(filter);
+		map.entitiesWithAlwaysVisibleTags = map.entitiesWithAlwaysVisibleTags.filter(filter);
 		map.entitiesMoving = map.entitiesMoving.filter(filter);
 		map.poniesToDecode = map.poniesToDecode.filter(filter);
 		map.entitiesLight = map.entitiesLight.filter(filter);
