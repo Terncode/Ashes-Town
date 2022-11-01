@@ -2341,120 +2341,122 @@ export function createCopyMainMap(world: World): ServerMap {
 
 	add(entities.fence1(84.813, 116.417));
 
-	const from = point(86, 113);
-	const to = point(77, 99);
-	const pathFinder = new PathFinder(map, from, to);
-	const fromEt = entities.appleGreen(from.x, from.y);
-	const toEt = entities.apple(to.x, to.y);
+	if (DEVELOPMENT) {
+		const from = point(86, 113);
+		const to = point(77, 99);
+		const pathFinder = new PathFinder(map, from, to);
+		const fromEt = entities.appleGreen(from.x, from.y);
+		const toEt = entities.apple(to.x, to.y);
 
-	const sign = createSign(75, 98, 'find path', async () => {
-		pathFinder.find();
-		for (const {x, y} of pathFinder.trace()) {
-			add(entities.apple(x, y));
-		}
-	});
-
-	createFollowNpc(100, 116, 'Follower', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', map, world);
-
-	add(fromEt);
-	add(toEt);
-	add(sign);
-	const weapons = [holdWeapons.get(entities.wpn_melee_npc_grippa.type)!];
-	if (!weapons[0]) throw new Error('Missing weapon');
-
-	const spawnable: Spawnable = {
-		spawnables: [
-			// add as many varianats as you want
-			{
-				name: 'ATTACKER',
-				info: 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA',
-				expression: {
-					left: Eye.Angry2,
-					right: Eye.Angry2,
-					leftIris: Iris.Forward,
-					rightIris: Iris.Forward,
-					muzzle: Muzzle.Frown,
-					extra: ExpressionExtra.None,
-				}
+		const sign = createSign(75, 98, 'find path', async () => {
+			pathFinder.find();
+			for (const {x, y} of pathFinder.trace()) {
+				add(entities.apple(x, y));
 			}
-		],
-		automaticArea: rect(140, 60, 10, 10),
-		spawnSafe: point(150, 70), // Provide area where entity can saifly spawn in case if it fails to find spawn point
-		triggerSafe: point(150, 70), // Provide area where an fallback trigger can saifly apear in case if it fails to find spot for trigger point
-		speed: 'walker' // declare speed "sprinter" or "walker"
-	};
+		});
 
-	const behaviour: ChaserBehavior = {
-		onDespawnEntity: entities.enemyDespawn, // in case if it gets stuck it will despawn
-		onKillEntity: 	entities.enemyDeath,
-		onSpawnEntity: 	entities.landmineExplosion,
-		weapons,
-		dropItems: [
-			{ inv: invMeatStickEmpty, chance: 100 }
-		], // optional
-		//overrideHealth: 250, // Override max health
-		//overrideDamage: 1,
-		damageScaleFactor: 0.4, // damage = (TOTAL_PLAYER_ON_MAP * DAMAGE_FACTOR) + OVERRIDE_DAMAGE or WEAPON DAMAGE; MAX 90
-		healthScaleFactor: 0.7, // maxHealth = (TOTAL_PLAYER_ON_MAP * HEALTH_FACTOR) + OVERRIDE_HEALH or DEFAULT_MAX_HEALTH; MAX 1000
-		// overrideDamage: 99, // You can make it overpowered (still takes distance and randomnes into account);
-		respawnTime: 1000,
-		overrideHealth: 250,
-	};
-	const dc = new DeadlyChaseNPC(spawnable, map, world, behaviour);
+		createFollowNpc(100, 116, 'Follower', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', map, world);
 
-	// Ignore this function this is for faking player count in dev
-	const copy = dc.activate;
-	dc.activate = () => {
-		const fakePlayerCount = 60;
-		copy.apply(dc, [() => fakePlayerCount]); // Mocking player count function
-	};
+		add(fromEt);
+		add(toEt);
+		add(sign);
+		const weapons = [holdWeapons.get(entities.sledgehammer.type)!];
+		if (!weapons[0]) throw new Error('Missing weapon');
 
-	world.aiController!.add(dc);
+		const spawnable: Spawnable = {
+			spawnables: [
+				// add as many varianats as you want
+				{
+					name: 'ATTACKER',
+					info: 'IBxcSFaLPj59YGBxOjl3NDRYKipYbpZPSC5ZKiqLeSxYOztOKipNSkRRRy1GIDIzAABONDRVP0liUWRoWnFwZIChblqFSUlZMjJxOTm+h26udVuWY0u7AJ4VBBAACUIBAHJABPwAASaEhTQAAeOAcIBBfEwQhKS0AFIwUFsXFADUkTBzkphhI5MBsA8AQQJQDRhBOIAcBlIM6VEkLG18IYAznQAa3rQAa5vQAA5vQAA5vQA=',
+					expression: {
+						left: Eye.Angry2,
+						right: Eye.Angry2,
+						leftIris: Iris.Forward,
+						rightIris: Iris.Forward,
+						muzzle: Muzzle.Frown,
+						extra: ExpressionExtra.None,
+					}
+				}
+			],
+			automaticArea: rect(140, 60, 10, 10),
+			spawnSafe: point(150, 70), // Provide area where entity can saifly spawn in case if it fails to find spawn point
+			triggerSafe: point(150, 70), // Provide area where an fallback trigger can saifly apear in case if it fails to find spot for trigger point
+			speed: 'walker' // declare speed "sprinter" or "walker"
+		};
+
+		const behaviour: ChaserBehavior = {
+			onDespawnEntity: entities.enemyDespawn, // in case if it gets stuck it will despawn
+			onKillEntity: 	entities.enemyDeath,
+			onSpawnEntity: 	entities.landmineExplosion,
+			weapons,
+			dropItems: [
+				{ inv: invMeatStickEmpty, chance: 100 }
+			], // optional
+			//overrideHealth: 250, // Override max health
+			//overrideDamage: 1,
+			damageScaleFactor: 10, // damage = (TOTAL_PLAYER_ON_MAP * DAMAGE_FACTOR) + OVERRIDE_DAMAGE or WEAPON DAMAGE; MAX 90
+			healthScaleFactor: 0.7, // maxHealth = (TOTAL_PLAYER_ON_MAP * HEALTH_FACTOR) + OVERRIDE_HEALH or DEFAULT_MAX_HEALTH; MAX 1000
+			// overrideDamage: 99, // You can make it overpowered (still takes distance and randomnes into account);
+			respawnTime: 1000,
+			overrideHealth: 250,
+			additionalDamage: 15,
+		};
+		const dc = new DeadlyChaseNPC(spawnable, map, world, behaviour);
+
+		// Ignore this function this is for faking player count in dev
+		const copy = dc.activate;
+		dc.activate = () => {
+			const fakePlayerCount = 1000;
+			copy.apply(dc, [() => fakePlayerCount]); // Mocking player count function
+		};
+
+		world.aiController!.add(dc);
 
 
-	const spawnable2: Spawnable = {
-		...spawnable,
-		speed: 'walker',
-		automaticArea: rect(130, 23, 5, 5),
-	};
+		const spawnable2: Spawnable = {
+			...spawnable,
+			speed: 'walker',
+			automaticArea: rect(130, 23, 5, 5),
+		};
 
-	const spawnable3: Spawnable = {
-		...spawnable,
-		speed: 'walker',
-		automaticArea: rect(164, 41, 15, 15),
-	};
+		const spawnable3: Spawnable = {
+			...spawnable,
+			speed: 'walker',
+			automaticArea: rect(164, 41, 15, 15),
+		};
 
-	const beahaviour2: ChaserBehavior = {
-		...behaviour,
-		dropItems: [
-			// All chance should have sum 100
-			{ inv: invApple, chance:  20 },
-			{ inv: invGrape, chance:  20 },
-			{ inv: invOrange, chance: 30 },
-			{ inv: invKnife, chance: 20, amount: 10 },
-			{ inv: invKnife, chance: 10, amount: 20 },
-		],
-		overrideDamage: 1,
-		overrideHealth: 1,
-	};
+		const beahaviour2: ChaserBehavior = {
+			...behaviour,
+			dropItems: [
+				// All chance should have sum 100
+				{ inv: invApple, chance:  20 },
+				{ inv: invGrape, chance:  20 },
+				{ inv: invOrange, chance: 30 },
+				{ inv: invKnife, chance: 20, amount: 10 },
+				{ inv: invKnife, chance: 10, amount: 20 },
+			],
+			overrideDamage: 1,
+			overrideHealth: 1,
+		};
 
-	world.aiController!.add(new DeadlyChaseNPC(spawnable2, map, world, beahaviour2));
-	world.aiController!.add(new DeadlyChaseNPC(spawnable3, map, world, beahaviour2));
+		world.aiController!.add(new DeadlyChaseNPC(spawnable2, map, world, beahaviour2));
+		world.aiController!.add(new DeadlyChaseNPC(spawnable3, map, world, beahaviour2));
 
-	const xx = 57;
-	const yy = 140;
-	const max= 10;
-	const step = 0.5;
-	for (let x = xx; x < xx + max; x += step) {
-		for (let y = yy; y < yy + max; y += step) {
-			createTestHealthNPC(x, y, 'Health', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', add);
+		const xx = 57;
+		const yy = 140;
+		const max= 10;
+		const step = 0.5;
+		for (let x = xx; x < xx + max; x += step) {
+			for (let y = yy; y < yy + max; y += step) {
+				createTestHealthNPC(x, y, 'Health', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', add);
+			}
 		}
+
+		add(entities.trigger4x4(146, 140)).trigger = (_, client) => {
+			client.health.set(1);
+		};
 	}
-
-	add(entities.trigger4x4(146, 140)).trigger = (_, client) => {
-		client.health.set(1);
-	};
-
 
 	return map;
 }
