@@ -1762,7 +1762,7 @@ export class PonyTownGame implements Game {
 		bindTexture(gl, 1, this.paletteManager.texture);
 		paletteBatch.begin();
 
-		if (this.drawHealthBars) {
+		if (this.drawHealthBars && !this.settings.account.ignoreAllChats) {
 			drawHealthBars(paletteBatch, this[symGameMap].entitiesWithHealth, this.player, this.camera, palettes, !!this.mod);
 		}
 		if (!this.hideText) {
@@ -1771,7 +1771,6 @@ export class PonyTownGame implements Game {
 			drawAlwaysVisibleTags(paletteBatch, this[symGameMap].entitiesWithAlwaysVisibleTags, this[symGameMap].entitiesWithHealth,camera, palettes, this.hover, this.drawHealthBars);
 			drawChat(
 				paletteBatch, this[symGameMap].entitiesWithChat, this.camera, !!this.mod, palettes, !!this.settings.account.ignorePublicChat,
-			drawAlwaysVisibleTags(paletteBatch, this[symGameMap].entitiesWithAlwaysVisibleTags, this[symGameMap].entitiesWithHealth, camera, palettes, this.hover, this.drawHealthBars);
 				paletteBatch, [this.player], this.camera, !!this.mod, palettes, !!this.settings.account.ignorePublicChat,
 		}
 
