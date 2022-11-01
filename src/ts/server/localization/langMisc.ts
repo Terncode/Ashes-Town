@@ -44,7 +44,7 @@ export const lYouAlreadyHoldingInventoryItem = DefinedLocalization.define({
 });
 
 export const lYourMouthNotEmpty = DefinedLocalization.define({
-	default: 'Your mouth is not empty',
+	default: 'You are already holding something',
 	ru: 'Вы уже что-то держите'
 });
 
