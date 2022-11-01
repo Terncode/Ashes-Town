@@ -892,14 +892,23 @@ const campfireLightSpriteOn: AnimatedRenderable1 = {
 	frames: sprites.campfirefire_light.frames.slice(1),
 };
 export const campfireOff = doodad(n('campfire-off'), campfireUnlitSprite, campfireDX, campfireDY, 0,
-	campfireCollider, campfireinteract);
+	campfireCollider);
 
 export const campfireOn = registerMix(n('campfire-on'),
 	mixAnimation(campfireSpriteOn, 8, campfireDX, campfireDY, { lightSprite: campfireLightSpriteOn }),
-	campfireCollider, campfireinteract,
+	campfireCollider,
 	mixLight(0xd8b049ff, -3, -10, 450, 450));
 
 export const campfire = registerMix(n('campfire'),
+	mixAnimation(campfireSprites, 10, campfireDX, campfireDY, {
+		lightSprite: sprites.campfirefire_light,
+		animations: [campfireAnimOff, campfireAnimOn],
+	}),
+	campfireCollider,
+	mixLight(0xd8b049ff, 0, 0, 450, 450),
+	mixFlags(EntityFlags.OnOff));
+
+export const campfireInteractible = registerMix(n('campfireInteractible'),
 	mixAnimation(campfireSprites, 10, campfireDX, campfireDY, {
 		lightSprite: sprites.campfirefire_light,
 		animations: [campfireAnimOff, campfireAnimOn],

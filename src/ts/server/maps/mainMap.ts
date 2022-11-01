@@ -1537,7 +1537,7 @@ export function createMainMap(world: World): ServerMap {
 		entity.interact = (_, c) => holdMeat(c);
 	};
 	const addCampfire = (x: number, y: number) => {
-		const campFire = add(entities.campfire(x - 0.03125, y - 0.75));
+		const campFire = add(entities.campfireInteractible(x - 0.03125, y - 0.75));
 
 		campFire.interact = (_, client) => {
 			const hold = client.pony.options && client.pony.options.hold;
@@ -4146,7 +4146,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.statuelunapieces3(94.46875, 118.375));
 	add(entities.statuelunapieces3(94.9375, 120.375));
 	add(entities.statuelunapieces3(97.875, 122));
-	add(entities.campfire(87, 119));
+	addCampfire(87, 119);
 
 	add(entities.collider1x1SEnofly(94.40625, 118.0417));
 	add(entities.collider1x1SWnofly(97.71875, 118.0417));
@@ -5047,7 +5047,7 @@ export function createMainMap(world: World): ServerMap {
 	//island above raidcamp
 
 	tent1brownlong(42.125, 112, add);
-	add(entities.campfireOn(40.719, 118.917));
+	addCampfire(40.719, 118.917);
 	add(entities.shelterSofaFront(40.188, 117.125));
 	add(entities.mreboxTall(38.969, 117.583));
 	add(entities.mrebox(38.438, 118.542));
