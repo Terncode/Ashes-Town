@@ -43,6 +43,11 @@ export const lYouAlreadyHoldingInventoryItem = DefinedLocalization.define({
 	ru: 'Вы держите предмет инвентаря'
 });
 
+export const lYourMouthNotEmpty = DefinedLocalization.define({
+	default: 'Your mouth is not empty',
+	ru: 'Вы уже что-то держите'
+});
+
 export const lTooFarAway = DefinedLocalization.define({
 	default: 'You are too far away',
 	ru: 'Вы находитесь слишком далеко'

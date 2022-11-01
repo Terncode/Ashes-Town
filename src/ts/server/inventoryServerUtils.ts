@@ -11,7 +11,7 @@ import { item } from '../common/entities';
 import { isFacingRight } from '../common/entityUtils';
 import { getRegionGlobal, getTile } from '../common/worldMap';
 import { isEntityColliding } from '../common/collision';
-import { lYouAlreadyHoldingInventoryItem } from './localization/langMisc';
+import { lYourMouthNotEmpty } from './localization/langMisc';
 
 export function removeNegativeItem(inventoryObject: InventoryObject, inventoryItem: InventoryItem) {
 	if (inventoryItem.quantity <= 0) {
@@ -154,7 +154,7 @@ export function inventoryItemUse(client: IClient, inventoryItemPos: number) {
 
 				const createItem = getItemFromHoldable(client.pony.options.hold);
 				if (!createItem) {
-					return saySystem(client, client.localization.get(lYouAlreadyHoldingInventoryItem));
+					return saySystem(client, client.localization.get(lYourMouthNotEmpty));
 				}
 				if (holdable && holdable[0] && holdable[0] === client.pony.options.hold) {
 					if (item.id === createItem.id && item.quantity < createItem.maxQuantity!) {
@@ -168,7 +168,7 @@ export function inventoryItemUse(client: IClient, inventoryItemPos: number) {
 
 				const added = addItemToInventory(createItem(1), inventory, client.inventory.size());
 				if (!added) {
-					return saySystem(client, client.localization.get(lYouAlreadyHoldingInventoryItem));
+					return saySystem(client, client.localization.get(lYourMouthNotEmpty));
 				}
 				client.inventory.save(inventory);
 			}
