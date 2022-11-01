@@ -1,3 +1,18 @@
+#### v1.23.2 10-31-2022
+- Tweaked health regeneration
+- Increased the drop rate of <b>CareX</b>
+- NPCs now show the <b>NPC</b> tag at all times
+- Improved inventory items rendering
+- Improved some sprites
+- Fixed player-placed campfires preventing interactions near them
+- Fixed music playing when disabled in some cases
+- Fixed ambient tracks mismatching current map in some cases 
+- Fixed purple grape branch with a single grape on it not being storable
+- Fixed incorrect popup text when attempting to hold an item when you are already holding something
+- Fixed map errors
+- Optimized server performance
+- Optimized game performance
+
 #### v1.23.1 10-30-2022
 - Sewers enemy NPCs health and damage increases depending on player count on the map
 - Increased amount of enemy NPCs
