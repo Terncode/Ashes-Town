@@ -36,6 +36,8 @@ const predefinedSteps = [
 
 let paletteManager: PaletteManager | undefined;
 
+// This function produces side effects on client side as the game occasionally likes to change global palette manager
+// resulting in breaking entities textures. Use game.paletteManager.addArray
 export function createPalette(palette: Uint32Array | undefined): Palette | undefined {
 	return palette && paletteManager && paletteManager.addArray(palette);
 }

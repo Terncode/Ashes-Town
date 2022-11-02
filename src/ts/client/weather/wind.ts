@@ -1,4 +1,5 @@
 import { CreateEntityMethod, Entity, Region, WeatherDetails } from '../../common/interfaces';
+import { setPaletteManager } from '../../common/mixins';
 import { symGameMap } from '../../common/symbols';
 import { pushUniq, removeItem } from '../../common/utils';
 import { addEntity, addEntityToRegion, getRegionBoundsCords, getRegionGlobal, removeEntity, removeEntityFromRegion } from '../../common/worldMap';
@@ -173,6 +174,7 @@ export class Wind {
 	}
 
 	private addRandomLeaveToRegion(region: Region) {
+		setPaletteManager(this.game.paletteManager);
 		const {xMin, xMax, yMin, yMax} = getRegionBoundsCords(region);
 		let y = random(yMax - this.REGION_SAFE_OFFSET, yMin + this.REGION_SAFE_OFFSET, true);
 		let x = random(xMax - this.REGION_SAFE_OFFSET, xMin + this.REGION_SAFE_OFFSET, true);

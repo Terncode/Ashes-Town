@@ -7,6 +7,7 @@ import { REGION_SIZE, tileHeight, tileWidth } from '../../common/constants';
 import {  addEntity, forEachRegion, removeEntityDirectly, getRegionBoundsCords } from '../../common/worldMap';
 import { fog, /*FOG_HEIGHT, FOG_WIDTH*/ } from '../../common/entities';
 import { symGameMap } from '../../common/symbols';
+import { setPaletteManager } from '../../common/mixins';
 
 export class FogHandler implements WeatherHandler  {
 	private readonly TRANSITION_TIME = 0.05;
@@ -67,6 +68,7 @@ export class FogHandler implements WeatherHandler  {
 		return this.fogTransition;
 	}
 	private addFogEffects() {
+		setPaletteManager(this.game.paletteManager);
 		forEachRegion(this.game[symGameMap], region => {
 			this.addFogEffectToRegion(this.game[symGameMap], region);
 		});

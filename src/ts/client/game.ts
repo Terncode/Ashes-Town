@@ -2274,7 +2274,7 @@ export class PonyTownGame implements Game {
 			}
 			const weapon = holdWeapons.get(weaponId);
 			if (weapon) {
-				createFlash(weapon, entity);
+				createFlash(weapon, entity, this.paletteManager);
 			}
 		}
 	}

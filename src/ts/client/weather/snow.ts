@@ -6,6 +6,7 @@ import { clamp, random, sample } from '../../lodash';
 import { PonyTownGame } from '../game';
 import { toWorldY } from '../../common/positionUtils';
 import { symGameMap } from '../../common/symbols';
+import { setPaletteManager } from '../../common/mixins';
 
 interface EntityLife {
 	entity: Entity;
@@ -141,6 +142,7 @@ export class Snow {
 		}
 	}
 	private addManyRandomSnowToRegion(region: Region) {
+		setPaletteManager(this.game.paletteManager);
 		const entities = this.snowflakeMap.get(region) || [];
 		if (entities.length < this.maxEntitiesInRegion) {
 			const snowflakesCount = this.maxEntitiesInRegion - entities.length;

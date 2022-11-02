@@ -11,9 +11,12 @@ import { Subject } from '../../../node_modules/rxjs';
 import { PonyTownGame } from './game';
 import { toScreenX, toScreenY } from '../common/positionUtils';
 import { hasFlag, point, removeItem } from '../common/utils';
+import { releaseEntity } from '../common/entityUtils';
 import { SettingsService } from '../components/services/settingsService';
 import { lPastSupporterRewards, lSupporterRewards } from './localization/langSupporter';
 import { sample } from '../lodash';
+import { setPaletteManager } from '../common/mixins';
+import { PaletteManager } from '../graphics/paletteManager';
 
 export const matchCyrillic = /[\u0400-\u04FF]/g;
 export const containsCyrillic = matcher(matchCyrillic);
@@ -612,10 +615,11 @@ if (!DEVELOPMENT && !SERVER) {
 	} catch {}
 }
 
-export function createFlash(weapon: WeaponDescription, pony: Pony) {
+export function createFlash(weapon: WeaponDescription, pony: Pony, paletteManager: PaletteManager) {
 	const muzzleFlash = weapon.muzzleFlash;
 	if (muzzleFlash) {
 		const flashEntityRan = sample(muzzleFlash .entities)!;
+		setPaletteManager(paletteManager);
 		const flashEntity = flashEntityRan(weapon.barrel.x, weapon.barrel.y);
 		flashEntity.pickableX = muzzleFlash.offset.x;
 		flashEntity.pickableY = muzzleFlash.offset.y;
@@ -625,6 +629,7 @@ export function createFlash(weapon: WeaponDescription, pony: Pony) {
 		};
 		pony.ponyState.muzzleFlashesMouth.push(flashObject);
 		setTimeout(() => {
+			releaseEntity(flashObject.entity);
 			removeItem(pony.ponyState.muzzleFlashesMouth, flashObject);
 		}, (flashEntity.animationTime || SECOND));
 		return flashEntity;
