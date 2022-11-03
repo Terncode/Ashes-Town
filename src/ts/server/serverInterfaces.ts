@@ -443,6 +443,7 @@ export interface ActiveIntractableInterface extends Point {
 
 export interface ActiveTrader extends ActiveIntractableInterface {
 	trades: Trade[];
+	map: ServerMap;
 	message?: number | string;
 	onTrade?: (event: ITradeEvent) => void;
 }

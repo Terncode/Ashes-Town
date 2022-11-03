@@ -934,7 +934,7 @@ export function createVendingMachine(x: number, y: number, type: 'left' | 'right
 	}
 
 	if (tradeDescription) {
-		const traderMethods = createTrade(x, y);
+		const traderMethods = createTrade(x, y, map);
 		traderMethods.updateTrades(tradeDescription, lVendingMachine);
 
 		vending.interact = (_, c) => openClientTrade(c, traderMethods.trader);

@@ -11,7 +11,7 @@ import * as entities from '../../common/entities';
 import { WallController } from '../controllers/wallController';
 import { /*createBoxOfLanterns, */ createCoolDownGive } from '../controllerUtils';
 //import { holdItem } from '../playerUtils';
-import { hasFlag, point } from '../../common/utils';
+import { distance, hasFlag, point } from '../../common/utils';
 import { setEntityAnimation, updateEntityOptions } from '../entityUtils';
 import { ParticleRadiationAnimation } from '../../common/entities';
 import { random } from 'lodash';
@@ -26,6 +26,7 @@ import { setPonyState } from '../../common/entityUtils';
 import { createSpeechDialogue, pingPongDialogues } from '../dialogues';
 import { lToyTraderMessage, lToyTraderMessageHolidaySale } from '../localization/langMaps';
 import { lDeathOutOfBounds } from '../localization/langMisc';
+import { lToFarAwayFromTheTrader } from '../localization/langTrade';
 //import { definedLocalization } from '../../client/gameUtils';
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'cave2.json'), 'utf8'));
 
@@ -530,7 +531,7 @@ export function createCaveMap(world: World): ServerMap {
 	caveSWSection(30, 31, 2);
 
 	const createToyTrader = (x: number, y: number) => {
-		const traderMethods = createTrade(x, y);
+		const traderMethods = createTrade(x, y, map);
 		//const msg = lToyTraderMessage;
 		const msg = lToyTraderMessageHolidaySale;
 		traderMethods.trader.message = msg;
@@ -623,6 +624,10 @@ export function createCaveMap(world: World): ServerMap {
 		}
 
 		const interactMethod = (client: IClient) => {
+			if (client.map !== map || distance(client.pony, traderMethods.trader) > 5) {
+				saySystem(client, client.localization.get(lToFarAwayFromTheTrader));
+				return;
+			}
 			const collectedToys = client.account.state && client.account.state.toys;
 			const filteredToys = trades.filter((_, i) => !hasToyUnlocked(toys[i].type, collectedToys));
 

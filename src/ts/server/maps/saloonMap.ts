@@ -27,9 +27,9 @@ import { lBartenderMessage, lDrinksCabinet } from '../localization/langMaps';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'saloon.json'), 'utf8'));
 
-export function createWhiskeyShot(waypoints: Point[], add: (e : ServerEntity) => ServerEntity) {
+export function createWhiskeyShot(waypoints: Point[], map: ServerMap, add: (e : ServerEntity) => ServerEntity) {
 	const { x, y } = waypoints[0];
-	const traderMethods = createTrade(waypoints[1].x, waypoints[1].y);
+	const traderMethods = createTrade(waypoints[1].x, waypoints[1].y, map);
 
 	traderMethods.updateTrades(alcoholTradeItems, lBartenderMessage);
 	const info = 'IBjUroJcOSrm2cSij0UiIiKUNzdzJyd8KyuGNDR6LS3f2cXPx63KwqjDup+ckW07OztORj+DNxvXrSRMTExhXlJHQDpCOzXGrk93pKQAUhAIAyAAV6ACf/AAOAAcIAG3RIHQbwhMUmV8EAwEEJCr4QaAtjXPD/GAEMUARoREJLn4YSLo1CEFG1+IAc+Xj+A=';
@@ -417,7 +417,7 @@ export function createSaloonMap(world: World): ServerMap {
 		point(13, 5.375),
 		point(16.5, 5.375),
 		point(20, 5.375),
-	], add);
+	], map, add);
 
 	//add(entities.lanternOnWall(13, 4.25));
 

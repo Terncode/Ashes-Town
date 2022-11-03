@@ -33,7 +33,7 @@ import {
 import { encryptInfo } from '../characterUtils';
 import { spawnGhoul, spawnDeathGrip } from '../serverUtils';
 import { dogDialogueFull, traderDialogueFull, traderDialogueFullWinter, createRandomDialogue, createSpeechDialogue, nitroExpressDialogues, sihayhamoDialogues } from '../dialogues';
-import { createTrade, openClientTrade } from '../trade';
+import { createTrade, openClientTrade, TraderMethods } from '../trade';
 import { meleeWeaponsTrade, rangedWeaponsTrade, explosiveWeapons, miscItems, lanternTradeItem, TradeDescription, mintAltsTradeItem, fixPriceTradeItemsXmas, fixPriceTradeItemsHalloween } from '../tradeItems';
 import { setPonyState } from '../../common/entityUtils';
 import { SeededMath } from '../seededMath';
@@ -59,11 +59,10 @@ const seededRandomizer = new SeededMath(DEFINED_RANDOM_SEED);
 const copperCapsPos = point(38.375, 41.625);
 
 const traderLocation = point(copperCapsPos.x, copperCapsPos.y);
-const traderCooperCapsRef = createTrade(traderLocation.x, traderLocation.y);
-
+let traderCooperCapsRef: TraderMethods;
 
 function updateTradesCopperCaps(holiday: Holiday) {
-	const trades = traderCooperCapsRef.trader.trades;
+	const trades = traderCooperCapsRef!.trader.trades;
 	const generated: TradeDescription[] = [];
 	const availableTrades: TradeDescription[] = miscItems
 		.filter(e => !trades.find(t => t.id === e.id))
@@ -182,7 +181,7 @@ function spawnNitroExpress(season: Season, _holiday: Holiday, add: (e: ServerEnt
 const gunsTraderPos = point(22.5, 14.875);
 
 
-const gunsTraderRef = createTrade(gunsTraderPos.x, gunsTraderPos.y);
+let gunsTraderRef: TraderMethods;
 
 function updateGunsTrades() {
 	const trades = gunsTraderRef.trader.trades;
@@ -1416,14 +1415,6 @@ function updateMainMapSeason(world: World, map: ServerMap, season: Season, holid
 
 let rollingTrades = false;
 export function createMainMap(world: World): ServerMap {
-	if (!rollingTrades) {
-		setInterval(() => {
-			regenerateTrades(world.holiday);
-		}, DAY);
-		regenerateTrades(world.holiday);
-		rollingTrades = true;
-	}
-
 	const mapSize = 20;
 	const map = createServerMap('main', MapType.None, mapSize, mapSize, TileType.Grass);
 
@@ -1473,6 +1464,17 @@ export function createMainMap(world: World): ServerMap {
 	map.spawns.set('manhole-bottomleft', rect(30, 136.5, 2, 1.25));
 	map.spawns.set('manhole-bottomright', rect(119.5, 125.25, 2, 1.25));
 	map.spawns.set('manhole-topright', rect(126.875, 45.5, 2, 1.25));
+
+	traderCooperCapsRef = createTrade(traderLocation.x, traderLocation.y, map);
+	gunsTraderRef = createTrade(gunsTraderPos.x, gunsTraderPos.y, map);
+
+	if (!rollingTrades) {
+		setInterval(() => {
+			regenerateTrades(world.holiday);
+		}, DAY);
+		regenerateTrades(world.holiday);
+		rollingTrades = true;
+	}
 
 	// tiles
 

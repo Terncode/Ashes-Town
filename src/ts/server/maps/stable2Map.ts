@@ -16,7 +16,7 @@ import { point, hasFlag } from '../../common/utils';
 //import { placeInRow, placeInColumn } from '../mapBuildings';
 import { foodItemTrade, vendingMachineTradeItems } from '../tradeItems';
 import { setPonyState } from '../../common/entityUtils';
-import { createTrade, openClientTrade } from '../trade';
+import { createTrade, openClientTrade, TraderMethods } from '../trade';
 import { createRandomDialogue, overmareDialogueFullHalloween, overmareDialogueFullChristmas, overmareDialogueFull,  createSpeechDialogue, muffinTimeDialogues, overmareDialogueFullNewYear  } from '../dialogues';
 import { lFoodTraderMessage } from '../localization/langMaps';
 import { stableFurnitureDrinkFountainAnimation } from '../../common/entities';
@@ -29,10 +29,11 @@ const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable2.json')
 //trader
 
 const foodTrader = point(35.90625, 71.5);
-const traderTraderRef = createTrade(foodTrader.x, foodTrader.y);
-traderTraderRef.updateTrades(foodItemTrade, lFoodTraderMessage);
-const createFoodTrader = (x: number, y: number, holiday: Holiday, add: (serverEntity: ServerEntity) => ServerEntity) => {
-	const trader = createTrade(x, y);
+let traderTraderRef: TraderMethods;
+
+
+const createFoodTrader = (x: number, y: number, holiday: Holiday, map: ServerMap, add: (serverEntity: ServerEntity) => ServerEntity) => {
+	const trader = createTrade(x, y, map);
 	trader.updateTrades(foodItemTrade, lFoodTraderMessage);
 	let info = '';
 	if (holiday === Holiday.Halloween) {
@@ -97,7 +98,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 	function addEntities(entities: ServerEntity[]) {
 		return entities.map(add);
 	}
-	createFoodTrader(foodTrader.x, foodTrader.y, world.holiday, add);
+	createFoodTrader(foodTrader.x, foodTrader.y, world.holiday, map, add);
 	const catWaypoints = [
 		point(49.73, 80.69),
 		point(47.52, 83.39),
@@ -329,7 +330,8 @@ export function createStable2Map(world: World): ServerMap {
 	map.spawns.set('stableFloor2Right', rect(61, 65, 1, 0.25));
 
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
-
+	traderTraderRef = createTrade(foodTrader.x, foodTrader.y, map);
+	traderTraderRef.updateTrades(foodItemTrade, lFoodTraderMessage);
 	//doors
 	createStableDoor(39.5, 22, '', world, map);
 	createStableDoor(58.5, 22, '', world, map);

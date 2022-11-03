@@ -4,7 +4,7 @@ export const lTraderNoLongerExist = DefinedLocalization.define({
 	default: 'Trader no longer exist',
 	ru : 'Торговца более не существует'
 });
-export const lToFarAway = DefinedLocalization.define({
+export const lToFarAwayFromTheTrader = DefinedLocalization.define({
 	default: 'You are too far away from trader',
 	ru : 'Вы находитесь слишком далеко от торговца'
 });

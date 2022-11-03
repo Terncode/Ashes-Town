@@ -278,7 +278,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 
 	const createInventoryTrader = (x: number, y: number) => {
-		const trader = createTrade(x, y);
+		const trader = createTrade(x, y, map);
 		const msg = 'All possible inventory trades, Prices regenerate every minute';
 		setInterval(() => {
 			trader.updateTrades(allTrades, msg);
@@ -293,7 +293,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	};
 
 	const createToyTrader = (x: number, y: number) => {
-		const traderMethods = createTrade(x, y);
+		const traderMethods = createTrade(x, y, map);
 		const msg = 'Ya tired of collecting gifts?';
 		traderMethods.trader.message = msg;
 
@@ -452,7 +452,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 			});
 		};
 
-		const traderMethods = createTrade(x, y);
+		const traderMethods = createTrade(x, y, map);
 
 		const getAndOpenTrade = (client: IClient, inf = false) => {
 			traderMethods.trader.message = `What can I give you today ${client.pony.name}`;
@@ -552,7 +552,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	};
 
 	const createFoodTrader = (x: number, y: number) => {
-		const trader = createTrade(x, y);
+		const trader = createTrade(x, y, map);
 		const msg = 'Foods';
 
 		trader.updateTrades(foodItemTrade, msg);

@@ -1,5 +1,5 @@
 import {  Trade, TradeData, TradeIntractableInterface, TradeType } from '../common/interfaces';
-import { ActiveTrader, IClient, ITradeEvent } from './serverInterfaces';
+import { ActiveTrader, IClient, ITradeEvent, ServerMap } from './serverInterfaces';
 import { distance } from '../common/utils';
 
 import { saySystem } from './chat';
@@ -8,22 +8,23 @@ import { addItemToInventoryClient, removeOneFromInventoryByBehind } from './inve
 import { getInventoryItemById } from '../common/inventory';
 import { DEFINED_RANDOM_SEED5 } from '../generated/seededRandom';
 import { SeededMath } from './seededMath';
-import { lItemCannotBeBought, lItemCannotBeSold, lTraderNoLongerExist, lToFarAway, lTradeDoesNotExist } from './localization/langTrade';
+import { lItemCannotBeBought, lItemCannotBeSold, lTraderNoLongerExist, lToFarAwayFromTheTrader, lTradeDoesNotExist } from './localization/langTrade';
 import { lYouDonNotHaveEnoughMoney } from './localization/langMisc';
 
 let tradeId = 0;
 export interface TraderMethods {
-	trade: ActiveTrader;
-	updateTrades: (tradeItems: TradeDescription[], message?: number | string) => void;
+	trader: ActiveTrader;
+	updateTrades: (tradeItems: TradeDescription[], message?: number | string, seededMath?: SeededMath) => void;
 }
 
 const traders: ActiveTrader[] = [];
 
-export function createTrade(x: number, y: number) {
+export function createTrade(x: number, y: number, map: ServerMap): TraderMethods {
 	const trader: ActiveTrader = {
 		id: ++tradeId,
 		x,
 		y,
+		map,
 		trades: [],
 	};
 	traders.push(trader);
@@ -59,6 +60,12 @@ function updateTradersTrades(trader: ActiveTrader, tradeItems: TradeDescription[
 }
 
 export function openClientTrade(client: IClient, trader: ActiveTrader) {
+
+
+	if (client.map !== trader.map || distance(trader, client.pony) > 5) {
+		return saySystem(client, client.localization.get(lToFarAwayFromTheTrader));
+	}
+
 	let message: string | undefined;
 	if (trader.message) {
 		if (typeof trader.message === 'number') {
@@ -98,7 +105,7 @@ export async function trade(client: IClient, tradeID: number, id: string, price:
 	const tooFar = distance(client.pony, trader) > maxDistance;
 	if (tooFar) {
 		client.interactableInterface(undefined);
-		return saySystem(client, client.localization.get(lToFarAway));
+		return saySystem(client, client.localization.get(lToFarAwayFromTheTrader));
 	}
 
 	const trade = trader.trades.find(t => t.id === id);
