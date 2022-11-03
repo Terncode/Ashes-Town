@@ -34,14 +34,14 @@ import { createAnEntity, emptyOptions } from '../common/entities';
 import { mockPaletteManager } from '../common/ponyInfo';
 import { MoneyTransferService } from './services/moneyTransferService';
 import { trade } from './trade';
-import { isDrunk, canPlaceFireEntity } from '../common/entityUtils';
+import { isDrunk, canPlaceFireEntity, isMoving } from '../common/entityUtils';
 import { banMessage } from '../common/adminUtils';
 import { FreezeService } from './services/freezeService';
 import * as moment from 'moment';
 import { picableInteraction } from './pickableIntractable';
 import { inventoryItemUse, inventoryItemRemove as invItemRemove, dropItemFromInventory as invItemDrop, inventoryStoreHoldableItem, moveItemInInventoryClient } from './inventoryServerUtils';
 import { warpInteraction } from '../common/warp';
-import { lBanMessageText } from './localization/langServerActions';
+import { lBanMessageText, lCannotPlaceWhileMoving, lYouNeedToWait, lCannotPlaceFireEntity } from './localization/langServerActions';
 import { holdWeapons } from '../common/weapons/weaponCommon';
 
 interface AddedEntity {
@@ -386,7 +386,12 @@ export class ServerActions implements IServerActions, SocketServer {
 				const now = Date.now();
 
 				if (isMapEditCooled(this.client, now)) {
-					saySystem(this.client, `You need to wait after previous placement`);
+					saySystem(this.client, this.client.localization.get(lYouNeedToWait));
+					return;
+				}
+
+				if (isMoving(this.client.pony)) {
+					saySystem(this.client, this.client.localization.get(lCannotPlaceWhileMoving));
 					return;
 				}
 
@@ -394,7 +399,7 @@ export class ServerActions implements IServerActions, SocketServer {
 				if (canPlaceFireEntity(point(x, y), this.pony, this.client.accountId, this.map, entities)) {
 					this.placeFireEntity(x, y, type);
 				} else {
-					saySystem(this.client, 'Unable to place fire');
+					saySystem(this.client, this.client.localization.get(lCannotPlaceFireEntity));
 					//this.client.reporter.danger('Tried to place entity on not allowed spot');
 				}
 				addMapEditCooldown(this.client, SECOND * 2, now);
