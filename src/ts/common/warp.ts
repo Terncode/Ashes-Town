@@ -2,7 +2,7 @@ import { CreateEntityMethod, Point, Rect, WarpData, WarpPoint } from './interfac
 import { LocaleIndex, useLocale } from './localization';
 import { goToMap, World } from '../server/world';
 import { IClient, MapId, ServerMap } from '../server/serverInterfaces';
-import { randomPoint, removeItem } from './utils';
+import { distance, randomPoint, removeItem } from './utils';
 import { saySystem } from '../server/chat';
 
 
@@ -85,17 +85,30 @@ export function linkWarp(warpFrom: WarpFrom, warpTo: WarpTo) {
 	return {from:warpFrom, to: warpTo };
 }
 
+
 export function warpInteraction(client: IClient, intractableId: number, id: string) {
 	const warp = definedWarps[intractableId];
+	const dist = 3;
+	const un = 'Unavailable';
 	if (!warp) {
-		return saySystem(client, 'Unavailable');
+		return saySystem(client, un);
 	}
-	const to = warp.warps.to[parseInt(id, 10)];
+	const numericId = parseInt(id, 10);
+	const to = warp.warps.to[numericId];
 	if (!to) {
-		return saySystem(client, 'Unavailable');
+		return saySystem(client, un);
 	}
 	if (to.disabled) {
-		return saySystem(client, 'Unavailable');
+		return saySystem(client, un);
+	}
+
+	const points = warp.warps.from.filter(w => w.map === client.map);
+	if (!points.length) {
+		return saySystem(client, un);
+	}
+
+	if (!points.some(w => distance(w, client.pony) < dist)) {
+		return saySystem(client, un);
 	}
 
 	if (isLocationWarpTo(to)) {
@@ -103,14 +116,14 @@ export function warpInteraction(client: IClient, intractableId: number, id: stri
 			goToMap(warp.world, client, to.map, to.spawn);
 		}
 	} else {
-		const  map = warp.world.maps.find(m => m.id === to.map);
+		const map = warp.world.maps.find(m => m.id === to.map);
 		if (map) {
 			if (map !== client.map) {
 				const { x, y } = randomPoint(to);
 				warp.world.switchToMap(client, map, x, y);
 			}
 		} else {
-			return saySystem(client, 'Unavailable');
+			return saySystem(client, un);
 		}
 	}
 }
