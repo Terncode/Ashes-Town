@@ -1,6 +1,6 @@
 import { Component, ElementRef, NgZone, ViewChild } from '@angular/core';
 import { debounce, uniq } from 'lodash';
-import { faEdit, faCog, faDrawPolygon, faTrash, emptyIcon, faCheck, faMapMarkerAlt, faStar } from '../../../client/icons';
+import { faEdit, faCog, faDrawPolygon, faTrash, emptyIcon, faCheck, faMapMarkerAlt, faStar, faTimes } from '../../../client/icons';
 import { PonyTownGame, engines } from '../../../client/game';
 import { StorageService } from '../../services/storageService';
 import { Model, getEntityNameFromType, getEntityNames, getEntityTypesFromName } from '../../services/model';
@@ -24,6 +24,7 @@ export class EditorBox {
 	readonly editIcon = faEdit;
 	readonly selectIcon = faDrawPolygon;
 	readonly deleteIcon = faTrash;
+	readonly clearIcon = faTimes;
 	readonly checkIcon = faCheck;
 	readonly emptyIcon = emptyIcon;
 	readonly wayPointsIcon = faMapMarkerAlt;
@@ -248,6 +249,8 @@ export class EditorBox {
 			this.showEditor = !this.showEditor;
 			this.game.editor.active = this.showEditor;
 			this.game.mapEditing.setupMap();
+			this.selectingEntities = false;
+			this.editingWayPoints = false;
 			this.storage.setBoolean('show-editor', this.showEditor);
 		});
 	}
@@ -293,6 +296,9 @@ export class EditorBox {
 		const entities = this.editor.selectedEntities.map(e => e.id);
 		this.game.send(server => server.editorAction({ type: 'remove', entities }));
 		this.editor.selectedEntities.length = 0;
+	}
+	clearEntities() {
+		this.editor.selectedEntities = [];
 	}
 	showEntitiesInfo() {
 		console.log(this.editor.selectedEntities);
