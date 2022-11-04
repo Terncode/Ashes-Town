@@ -7,7 +7,7 @@ import { drawBounds, drawPixelText, drawBoundsOutline, drawOutlineRect, drawWorl
 import { ORANGE, BLUE, PURPLE, BLACK, RED, WHITE, CYAN, HOTPINK, GRAY } from '../common/colors';
 import { toScreenX, toScreenY, toWorldX, toWorldY } from '../common/positionUtils';
 import { tileWidth, tileHeight, PONY_TYPE, REGION_SIZE, REGION_WIDTH, REGION_HEIGHT, PONY_IN_WATER_HEIGHT, WATER_FPS } from '../common/constants';
-import { forEachRegion, getAnyBounds, getRegion, isInWaterAt, isOnIceAt, isFullyInWater } from '../common/worldMap';
+import { forEachRegion, getAnyBounds, getRegion, isInWaterAt, isOnIceAt, isFullyInWater, getTile, getMapHeightAt } from '../common/worldMap';
 import { drawPonyEntity, drawPonyEntityLight, drawPonyEntityLightSprite } from '../common/pony';
 import { getInteractBounds, sortEntities, isHidden, getSitOnBounds } from '../common/entityUtils';
 import { drawTiles, drawTilesNew, drawTilesDebugInfo, waterHeight } from './tileUtils';
@@ -19,6 +19,7 @@ import { fog, item, rain } from '../common/entities';
 import { PonyTownGame } from './game';
 import { font } from './fonts';
 import { drawOutlinedText } from '../graphics/spriteFont';
+import { symGameMap, symGameSelected, symGameSocket } from '../common/symbols';
 
 const SELECTED_ENTITY_BOUNDS = withAlphaFloat(ORANGE, 0.5);
 
@@ -197,17 +198,17 @@ export function drawMap(
 		drawOutlineRect(batch, 0xff000066, getSitOnBounds(player));
 	}
 
-	if (options.showColliderMap) {
+	if (BETA && options.debug.showColliderMap) {
 		drawDebugCollider(batch, map, camera);
 		batch.drawRect(PURPLE, toScreenX(player.x) - 1, toScreenY(player.y), 3, 1);
 		batch.drawRect(PURPLE, toScreenX(player.x), toScreenY(player.y) - 1, 1, 3);
 	}
 
-	if (BETA && options.showHeightmap) {
+	if (BETA && options.debug.showHeightmap) {
 		drawDebugInWater(batch, map, camera);
 	}
 
-	if (BETA && options.showWalkableMap) {
+	if (BETA && options.debug.showWalkableMap) {
 		drawDebugWalkable(batch, map, camera);
 	}
 
@@ -217,224 +218,353 @@ export function drawMap(
 // debug
 
 function drawDebugHelpers(batch: PaletteSpriteBatch, entities: Entity[], options: DrawOptions) {
-	const textColor = 0x000000b2;
-	const show = options.debug;
+	if (DEVELOPMENT) {
+	}
+	if (DEVELOPMENT) {
+		const textColor = 0x000000b2;
+		const show = options.debug;
 
-	for (const e of entities) {
-		batch.globalAlpha = 0.3;
-		show.bounds && drawBounds(batch, e, e.bounds, ORANGE);
-		show.cover && drawBounds(batch, e, e.coverBounds, BLUE);
-		show.interact && drawBounds(batch, e, e.interactBounds, PURPLE);
-		show.trigger && drawWorldBounds(batch, e, e.triggerBounds, CYAN);
-
-		if (show.collider) {
-			batch.globalAlpha = 0.5;
-
-			const x = Math.floor(e.x * tileWidth);
-			const y = Math.floor(e.y * tileHeight);
-
-			if (e.colliders !== undefined) {
-				for (const collider of e.colliders) {
-					const x1 = x + collider.x;
-					const x2 = x + collider.x + collider.w;
-					const y1 = y + collider.y;
-					const y2 = y + collider.y + collider.h;
-					batch.drawRect(collider.tall ? RED : HOTPINK, x1, y1, x2 - x1, y2 - y1);
-				}
+		for (const region of regions) {
+			if (!region) {
+				continue;
 			}
+			for (const e of region.entities) {
+				batch.globalAlpha = 0.3;
+				show.bounds && drawBounds(batch, e, e.bounds, ORANGE);
+				show.cover && drawBounds(batch, e, e.coverBounds, BLUE);
+				show.interact && drawBounds(batch, e, e.interactBounds, PURPLE);
+				show.trigger && drawWorldBounds(batch, e, e.triggerBounds, CYAN);
+
+				if (show.collider) {
+					batch.globalAlpha = 0.5;
+
+					const x = Math.floor(e.x * tileWidth);
+					const y = Math.floor(e.y * tileHeight);
+
+					if (e.colliders !== undefined) {
+						for (const collider of e.colliders) {
+							const x1 = x + collider.x;
+							const x2 = x + collider.x + collider.w;
+							const y1 = y + collider.y;
+							const y2 = y + collider.y + collider.h;
+							batch.drawRect(collider.tall ? RED : HOTPINK, x1, y1, x2 - x1, y2 - y1);
+						}
+				}
 		}
 
-		batch.globalAlpha = 1;
-		batch.drawRect(BLACK, toScreenX(e.x), toScreenY(e.y), 1, 1); // anchor
+				batch.globalAlpha = 1;
+				batch.drawRect(BLACK, toScreenX(e.x), toScreenY(e.y), 1, 1); // anchor
+				if (show.id) {
+					drawPixelText(batch, toScreenX(e.x) + 2, toScreenY(e.y) + 2, textColor, e.id.toFixed());
+				}
 
-		if (show.id) {
-			drawPixelText(batch, toScreenX(e.x) + 2, toScreenY(e.y) + 2, textColor, e.id.toFixed());
 		}
+
+
 	}
 }
 
 function drawDebugInWater(batch: PaletteSpriteBatch, map: WorldMap, camera: Camera) {
-	const color = withAlphaFloat(ORANGE, 0.4);
+	if (DEVELOPMENT) {
+		const color = withAlphaFloat(ORANGE, 0.4);
 
-	forEachRegion(map, region => {
-		const sx = toScreenX(region.x * REGION_SIZE);
-		const sy = toScreenY(region.y * REGION_SIZE);
-		const w = REGION_WIDTH;
-		const h = REGION_HEIGHT;
+		forEachRegion(map, region => {
+			const sx = toScreenX(region.x * REGION_SIZE);
+			const sy = toScreenY(region.y * REGION_SIZE);
+			const w = REGION_WIDTH;
+			const h = REGION_HEIGHT;
 
-		const cameraLeft = camera.x;
-		const cameraRight = camera.x + camera.w;
-		const cameraTop = camera.actualY;
-		const cameraBottom = camera.actualY + camera.h;
+			const cameraLeft = camera.x;
+			const cameraRight = camera.x + camera.w;
+			const cameraTop = camera.actualY;
+			const cameraBottom = camera.actualY + camera.h;
 
-		if (sx > cameraRight || sy > cameraBottom || (sx + w) < cameraLeft || (sy + h) < cameraTop)
-			return;
+			if (sx > cameraRight || sy > cameraBottom || (sx + w) < cameraLeft || (sy + h) < cameraTop)
+				return;
 
-		for (let y = 0; y < h; y++) {
-			if ((sy + y + 1) < cameraTop || (sy + y) > cameraBottom)
-				continue;
-
-			for (let x = 0; x < w; x++) {
-				if ((sx + x + 1) < cameraLeft || (sx + x) > cameraRight)
+			for (let y = 0; y < h; y++) {
+				if ((sy + y + 1) < cameraTop || (sy + y) > cameraBottom)
 					continue;
 
-				const tx = x;
+				for (let x = 0; x < w; x++) {
+					if ((sx + x + 1) < cameraLeft || (sx + x) > cameraRight)
+						continue;
 
-				while (isInWaterAt(map, toWorldX(sx + x + 0.5), toWorldY(sy + y + 0.5), PONY_IN_WATER_HEIGHT, false) && x < w) {
-					x++;
-				}
+					const tx = x;
 
-				if (x > tx) {
-					batch.drawRect(color, sx + tx, sy + y, x - tx, 1);
+					while (isInWaterAt(map, toWorldX(sx + x + 0.5), toWorldY(sy + y + 0.5), PONY_IN_WATER_HEIGHT, false) && x < w) {
+						x++;
+					}
+
+					if (x > tx) {
+						batch.drawRect(color, sx + tx, sy + y, x - tx, 1);
+					}
 				}
 			}
-		}
-	});
+		});
+	}
 }
 
 function drawDebugCollider(batch: PaletteSpriteBatch, map: WorldMap, camera: Camera) {
-	const color = withAlphaFloat(PURPLE, 0.4);
+	if (DEVELOPMENT) {
+		const color = withAlphaFloat(PURPLE, 0.4);
 
-	forEachRegion(map, ({ x, y, collider }) => {
-		const sx = toScreenX(x * REGION_SIZE);
-		const sy = toScreenY(y * REGION_SIZE);
-		const w = REGION_WIDTH;
-		const h = REGION_HEIGHT;
+		forEachRegion(map, ({ x, y, collider }) => {
+			const sx = toScreenX(x * REGION_SIZE);
+			const sy = toScreenY(y * REGION_SIZE);
+			const w = REGION_WIDTH;
+			const h = REGION_HEIGHT;
 
-		const cameraLeft = camera.x;
-		const cameraRight = camera.x + camera.w;
-		const cameraTop = camera.actualY;
-		const cameraBottom = camera.actualY + camera.h;
+			const cameraLeft = camera.x;
+			const cameraRight = camera.x + camera.w;
+			const cameraTop = camera.actualY;
+			const cameraBottom = camera.actualY + camera.h;
 
-		if (sx > cameraRight || sy > cameraBottom || (sx + w) < cameraLeft || (sy + h) < cameraTop)
-			return;
+			if (sx > cameraRight || sy > cameraBottom || (sx + w) < cameraLeft || (sy + h) < cameraTop)
+				return;
 
-		for (let y = 0; y < h; y++) {
-			if ((sy + y + 1) < cameraTop || (sy + y) > cameraBottom)
-				continue;
-
-			for (let x = 0; x < w; x++) {
-				if ((sx + x + 1) < cameraLeft || (sx + x) > cameraRight)
+			for (let y = 0; y < h; y++) {
+				if ((sy + y + 1) < cameraTop || (sy + y) > cameraBottom)
 					continue;
 
-				const tx = x;
+				for (let x = 0; x < w; x++) {
+					if ((sx + x + 1) < cameraLeft || (sx + x) > cameraRight)
+						continue;
 
-				while (collider[x + y * w] !== 0 && x < w) {
-					x++;
-				}
+					const tx = x;
 
-				if (x > tx) {
-					batch.drawRect(color, sx + tx, sy + y, x - tx, 1);
+					while (collider[x + y * w] !== 0 && x < w) {
+						x++;
+					}
+
+					if (x > tx) {
+						batch.drawRect(color, sx + tx, sy + y, x - tx, 1);
+					}
 				}
 			}
-		}
-	});
+		});
+
+	}
 }
 
 function drawDebugWalkable(batch: PaletteSpriteBatch, map: WorldMap, camera: Camera) {
-	const color = withAlphaFloat(BLACK, 0.4);
+	if (DEVELOPMENT) {
+		const color = withAlphaFloat(BLACK, 0.4);
 
-	forEachRegion(map, ({ x, y, walkableMap: waterMap }) => {
-		const sx = toScreenX(x * REGION_SIZE);
-		const sy = toScreenY(y * REGION_SIZE);
-		const w = REGION_WIDTH;
-		const h = REGION_HEIGHT;
+		forEachRegion(map, ({ x, y, walkableMap: waterMap }) => {
+			const sx = toScreenX(x * REGION_SIZE);
+			const sy = toScreenY(y * REGION_SIZE);
+			const w = REGION_WIDTH;
+			const h = REGION_HEIGHT;
 
-		const cameraLeft = camera.x;
-		const cameraRight = camera.x + camera.w;
-		const cameraTop = camera.actualY;
-		const cameraBottom = camera.actualY + camera.h;
+			const cameraLeft = camera.x;
+			const cameraRight = camera.x + camera.w;
+			const cameraTop = camera.actualY;
+			const cameraBottom = camera.actualY + camera.h;
 
-		if (sx > cameraRight || sy > cameraBottom || (sx + w) < cameraLeft || (sy + h) < cameraTop)
-			return;
+			if (sx > cameraRight || sy > cameraBottom || (sx + w) < cameraLeft || (sy + h) < cameraTop)
+				return;
 
-		for (let y = 0; y < h; y++) {
-			if ((sy + y + 1) < cameraTop || (sy + y) > cameraBottom)
-				continue;
-
-			for (let x = 0; x < w; x++) {
-				if ((sx + x + 1) < cameraLeft || (sx + x) > cameraRight)
+			for (let y = 0; y < h; y++) {
+				if ((sy + y + 1) < cameraTop || (sy + y) > cameraBottom)
 					continue;
 
-				const tx = x;
+				for (let x = 0; x < w; x++) {
+					if ((sx + x + 1) < cameraLeft || (sx + x) > cameraRight)
+						continue;
 
-				while (waterMap[x + y * w] !== 0 && x < w) {
-					x++;
-				}
+					const tx = x;
 
-				if (x > tx) {
-					batch.drawRect(color, sx + tx, sy + y, x - tx, 1);
+					while (waterMap[x + y * w] !== 0 && x < w) {
+						x++;
+					}
+
+					if (x > tx) {
+						batch.drawRect(color, sx + tx, sy + y, x - tx, 1);
+					}
 				}
 			}
-		}
-	});
+		});
+	}
 }
 
 export function drawDebugRegions(batch: SpriteBatch, map: WorldMap, player: Pony, { w, h }: Camera) {
-	const rw = 10;
-	const rh = 8;
-	const width = rw * map.regionsX;
-	const height = rh * map.regionsY;
-	const x = w - width - 10;
-	const y = h - height - 30;
+	if (DEVELOPMENT) {
+		const rw = 10;
+		const rh = 8;
+		const width = rw * map.regionsX;
+		const height = rh * map.regionsY;
+		const x = w - width - 10;
+		const y = h - height - 30;
 
-	for (let i = 0; i < map.regionsY; i++) {
-		for (let j = 0; j < map.regionsX; j++) {
-			if (getRegion(map, j, i)) {
-				const inside = j === Math.floor(player.x / REGION_SIZE) && i === Math.floor(player.y / REGION_SIZE);
-				batch.drawRect(inside ? ORANGE : RED, x + rw * j, y + rh * i, rw, rh);
+		for (let i = 0; i < map.regionsY; i++) {
+			for (let j = 0; j < map.regionsX; j++) {
+				if (getRegion(map, j, i)) {
+					const inside = j === Math.floor(player.x / REGION_SIZE) && i === Math.floor(player.y / REGION_SIZE);
+					batch.drawRect(inside ? ORANGE : RED, x + rw * j, y + rh * i, rw, rh);
+				}
 			}
 		}
-	}
 
-	for (let i = 0; i <= map.regionsY; i++) {
-		batch.drawRect(GRAY, x, y + rh * i, width + 1, 1);
-	}
+		for (let i = 0; i <= map.regionsY; i++) {
+			batch.drawRect(GRAY, x, y + rh * i, width + 1, 1);
+		}
 
-	for (let i = 0; i <= map.regionsX; i++) {
-		batch.drawRect(GRAY, x + rw * i, y, 1, height);
+		for (let i = 0; i <= map.regionsX; i++) {
+			batch.drawRect(GRAY, x + rw * i, y, 1, height);
+		}
 	}
 }
 
 
 export function drawDebugGraph(game: PonyTownGame) {
-	const spriteBatch = game.webgl!.spriteBatch;
-	spriteBatch.begin();
-	const MAX_WIDTH = game.camera.w > 250 ? 250 : game.camera.w;
-	const MAX_HEIGHT = game.camera.h > 200 ? 200 : game.camera.h;
-	const offsetX = 10;
-	const offsetY = 50;
-	const padding = 5;
-	spriteBatch.drawRect(0x000000bb, offsetX, offsetY, MAX_WIDTH, MAX_HEIGHT);
-	const startX = offsetX + padding;
-	const startY = offsetY + padding;
-	//const endX = MAX_WIDTH - (padding * 2);
-	//const endY = MAX_HEIGHT - (padding * 2);
-	//spriteBatch.drawRect(0x000000bb, startX, startY, endX, endY);
-	const height = MAX_HEIGHT - (padding * 2);
-	const width = MAX_WIDTH - (padding * 2);
-	const drawArray = (debugArray: DebugArray, color: number) => {
-		const max = debugArray.max;
-		for (let i = 1; i < debugArray.length; i++) {
-			const preX = startX + Math.round(((i - 1) || 0) / debugArray.length * width);
-			const x =    startX + Math.round(i / debugArray.length * width);
-			const y =    startY + height - Math.round((debugArray.index(i) / max || 0) * height);
-			const preY = startY + height - Math.round((debugArray.index(i - 1) / max || 0) * height);
-			spriteBatch.drawLine(color, preX, preY, x, y);
+	if (DEVELOPMENT) {
+		const spriteBatch = game.webgl!.spriteBatch;
+		spriteBatch.begin();
+		const MAX_WIDTH = game.camera.w > 250 ? 250 : game.camera.w;
+		const MAX_HEIGHT = game.camera.h > 200 ? 200 : game.camera.h;
+		const offsetX = 10;
+		const offsetY = 50;
+		const padding = 5;
+		spriteBatch.drawRect(0x000000bb, offsetX, offsetY, MAX_WIDTH, MAX_HEIGHT);
+		const startX = offsetX + padding;
+		const startY = offsetY + padding;
+		//const endX = MAX_WIDTH - (padding * 2);
+		//const endY = MAX_HEIGHT - (padding * 2);
+		//spriteBatch.drawRect(0x000000bb, startX, startY, endX, endY);
+		const height = MAX_HEIGHT - (padding * 2);
+		const width = MAX_WIDTH - (padding * 2);
+		const drawArray = (debugArray: DebugArray, color: number) => {
+			const max = debugArray.max;
+			for (let i = 1; i < debugArray.length; i++) {
+				const preX = startX + Math.round(((i - 1) || 0) / debugArray.length * width);
+				const x =    startX + Math.round(i / debugArray.length * width);
+				const y =    startY + height - Math.round((debugArray.index(i) / max || 0) * height);
+				const preY = startY + height - Math.round((debugArray.index(i - 1) / max || 0) * height);
+				spriteBatch.drawLine(color, preX, preY, x, y);
+			}
+		};
+		const debug = game.debugObj!;
+		drawArray(debug.entities, 0x0000ff9a); // Blue
+		drawArray(debug.drawEntities, 0xffa5009a); // Orange
+		drawArray(debug.lightEntities, 0xffff009a); // Yellow
+		drawArray(debug.fpsHistory, 0xffffff9a); // White
+		const textX = startX + padding;
+		const textY = startY + height + (padding * 2);
+
+		drawOutlinedText(spriteBatch, 'Blue: Total entities', font, WHITE, BLACK, textX, textY);
+		drawOutlinedText(spriteBatch, 'Orange: Drawn entities', font, WHITE, BLACK, textX, textY + 10);
+		drawOutlinedText(spriteBatch, 'Yellow: Light entities', font, WHITE, BLACK, textX, textY + 20);
+		drawOutlinedText(spriteBatch, 'White: FPS', font, WHITE, BLACK, textX, textY + 30);
+
+		spriteBatch.end();
+	}
+}
+
+function writeOptions(name: string, object: any, lines: string[]) {
+	if (DEVELOPMENT) {
+		const objKey: string[] = [];
+		const optionEntries = Object.entries(object);
+		if (optionEntries.length) {
+			lines.push(`Details: ${name}`);
+			for (const [name, option] of optionEntries) {
+				if (typeof option === 'object') {
+					if (option !== null && name !== 'colliders' && name !== 'batch' && !name.endsWith('Effect')) {
+						objKey.push(name);
+					}
+				} else if (option) {
+					if (typeof option !== 'function') {
+						lines.push(`  - ${name}: ${option}`);
+					}
+				}
+			}
 		}
-	};
-	const debug = game.debugObj!;
-	drawArray(debug.entities, 0x0000ff9a); // Blue
-	drawArray(debug.drawEntities, 0xffa5009a); // Orange
-	drawArray(debug.lightEntities, 0xffff009a); // Yellow
-	drawArray(debug.fpsHistory, 0xffffff9a); // White
-	const textX = startX + padding;
-	const textY = startY + height + (padding * 2);
+		for (const key of objKey) {
+			const obj = object[key];
+			const optionEntries = Object.entries(obj);
+			lines.push(`  - ${key}:`);
+			for (const [name, obj] of optionEntries) {
+				if (typeof obj !== 'function' && typeof obj !== 'object') {
+					lines.push(`    - ${name}: ${obj}`);
+				}
+			}
+		}
+	}
+}
 
-	drawOutlinedText(spriteBatch, 'Blue: Total entities', font, WHITE, BLACK, textX, textY);
-	drawOutlinedText(spriteBatch, 'Orange: Drawn entities', font, WHITE, BLACK, textX, textY + 10);
-	drawOutlinedText(spriteBatch, 'Yellow: Light entities', font, WHITE, BLACK, textX, textY + 20);
-	drawOutlinedText(spriteBatch, 'White: FPS', font, WHITE, BLACK, textX, textY + 30);
+export function drawDetailedInfo(game: PonyTownGame) {
+	if (DEVELOPMENT) {
+		const xOffset = 1;
+		const yOffset = 20;
+		//spriteBatch.begin();
+		const spriteBatch = game.webgl!.spriteBatch;
+		const scale = 2;
+		const scaleSmall = 1;
+		spriteBatch.begin();
+		spriteBatch.save();
+		spriteBatch.scale(scale, scale);
+		const tile = game.player ? getTile(game[symGameMap], game.player.x, game.player.y).toFixed() : 'Unknown';
+		const x: number | string = game.player && game.player.x || 0;
+		const y: number | string = game.player && game.player.y || 0;
+		const z: number | string = game.player && getMapHeightAt(game[symGameMap], x, y, game.drawOptions.gameTime) || 0;
+		const socket = game[symGameSocket];
+		const write = [
+			`${game.drawFps.toFixed()} fps ping ${game.lastPing}ms GQ: ${game.settings.browser.graphicsQuality} T: ${tile}`,
+			`ED: ${game.entitiesDrawn} E: ${game.engine.toFixed()}`,
+			`Socket sent: ${socket ? `${socket.sentSize.toFixed()}kb/s` : 0} received: ${socket ? `${socket.receivedSize.toFixed()}kb/s` : 0}`,
+			`C: ${game[symGameMap].regions.filter(e => e).length}/${game[symGameMap].regions.length} Zoom: ${game.scale}`,
+			`D: ${game.settings.account.chatlogRange || 'Infinity'}`,
+			`LC: #${game.drawOptions.lightColor.toString(16)} TIME: ${Math.round(game.drawOptions.gameTime)}`,
+			``,
+			`XYZ: ${x} / ${y} / ${z}`,
 
-	spriteBatch.end();
+		];
+
+		const small = [
+			`entities: ${game[symGameMap].entities.length}`,
+			`entitiesWithAlwaysVisibleTags: ${game[symGameMap].entitiesWithAlwaysVisibleTags.length}`,
+			`entitiesLightSprite: ${game[symGameMap].entitiesLightSprite.length}`,
+			`entitiesWithHealth: ${game[symGameMap].entitiesWithHealth.length}`,
+			`entitiesWithNames: ${game[symGameMap].entitiesWithNames.length}`,
+			`entitiesTriggers: ${game[symGameMap].entitiesTriggers.length}`,
+			`entitiesWithChat: ${game[symGameMap].entitiesWithChat.length}`,
+			`entitiesDrawable: ${game[symGameMap].entitiesDrawable.length}`,
+			`entitiesMoving: ${game[symGameMap].entitiesMoving.length}`,
+			`entitiesLight: ${game[symGameMap].entitiesLight.length}`,
+			``,
+		];
+
+		const selected = game[symGameSelected];
+		if (selected) {
+			writeOptions(selected.name || 'PLAYER', selected, small);
+		} else if (game.editor.selectedEntities && game.editor.selectedEntities.length) {
+			const first = game.editor.selectedEntities[0];
+			writeOptions(first.name || first.id.toString(), first, small);
+		} else if (game.player) {
+			writeOptions(game.player.name || 'PLAYER', game.player, small);
+		}
+
+
+		for (let i = 0; i < write.length; i++) {
+			const y = (2 * ((i * 5) + 1)) + yOffset;
+			drawOutlinedText(spriteBatch, write[i], font, WHITE, BLACK, 2 + xOffset, y);
+		}
+		spriteBatch.restore();
+		spriteBatch.end();
+
+		spriteBatch.begin();
+		spriteBatch.save();
+		spriteBatch.scale(scaleSmall, scaleSmall);
+		const m = 50;
+		for (let i = 0; i < small.length; i++) {
+			const a = Math.floor(i / m);
+			const ii = i % m;
+			const y =  (2 * (((a + ii) * 5) + 1)) + 215;
+			const x = 2 + xOffset + (a * 200);
+			drawOutlinedText(spriteBatch, small[i], font, WHITE, BLACK, x, y);
+		}
+
+		spriteBatch.restore();
+		spriteBatch.end();
+	}
 }

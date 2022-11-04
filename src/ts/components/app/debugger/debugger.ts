@@ -1,0 +1,353 @@
+import { Component, ElementRef, HostListener, OnInit, ViewChild } from '@angular/core';
+import { PonyTownGame } from '../../../client/game';
+import { /*faBugSlash*/ faBug, faTimes } from '../../../client/icons';
+import { ChatType, Engine, GraphicsQuality, Point, PonyStateFlags } from '../../../common/interfaces';
+import { boundsIntersect, clamp, hasFlag, point, setFlag } from '../../../common/utils';
+import { Model } from '../../services/model';
+import { StorageService } from '../../services/storageService';
+import { DebugFlags } from '../../../common/interfaces';
+import { toggleWalls } from '../../../common/mixins';
+import { updateRangeIndicator } from '../../../client/clientUtils';
+import { getInteractBounds } from '../../../common/entityUtils';
+import { getEntityTypeName } from '../../../common/entities';
+import { symGameMap } from '../../../common/symbols';
+import { setHeadAnimation } from '../../../common/pony';
+import { nom } from '../../../client/ponyAnimations';
+import { REGION_SIZE } from '../../../common/constants';
+import { Key } from '../../../client/input/input';
+
+interface DebugDef {
+	name: string;
+	fn: () => void;
+	active?: boolean
+}
+
+@Component({
+	selector: 'debugger',
+	templateUrl: 'debugger.pug',
+	styleUrls: ['debugger.scss'],
+})
+export class Debugger implements OnInit {
+	@ViewChild('wnd', { static: true }) wnd!: ElementRef<HTMLDivElement>;
+	debuggerIcon = faBug;
+	exitIcon = faTimes;
+	private _enabled = false;
+	x = 0;
+	y = 0;
+	runtimeDebugger: DebugDef[] = [];
+	booleanDebugFlag: {name: string, flag: keyof DebugFlags }[] = [];
+	actionDebugFlags: DebugDef[] = [];
+
+	//engine?: number;
+
+
+	private point?: Point;
+	constructor(
+		public model: Model,
+		private game: PonyTownGame,
+		private storage: StorageService,
+	) {
+		if (DEVELOPMENT) {
+			this.booleanDebugFlag = [
+				{name: 'Show helpers', flag: 'showHelpers'},
+				{name: 'Show detailed info', flag: 'detailedInfo'},
+				{name: 'Show palette', flag: 'showPalette'},
+				{name: 'Show regions', flag: 'showRegions'},
+				{name: 'Show info', flag: 'showInfo'},
+				{name: 'Toggle grayscale', flag: 'grayscale'},
+				// {name: 'Debug camera', flag: 'debugCamera'}, // not implemented
+				{name: 'Show bounds', flag: 'bounds'},
+				{name: 'Show colliders', flag: 'collider'},
+				{name: 'Show entities ids', flag: 'id'},
+				{name: 'Show cover bounds', flag: 'cover'},
+				{name: 'Show interact bounds', flag: 'interact'},
+				{name: 'Show triggers', flag: 'trigger'},
+				{name: 'Show tap to look', flag: 'look'},
+				{name: 'Show debug graph', flag: 'showGraph'},
+
+				{name: 'Show collider map', flag: 'showColliderMap'},
+				{name: 'Show highlight map', flag: 'showHeightmap'},
+				{name: 'Show walkable map', flag: 'showWalkableMap'},
+
+				{name: 'Show tile grid', flag: 'tileGrid'},
+				{name: 'Show tile indices', flag: 'tileIndices'},
+				// {name: 'Show grid lines', flag: 'gridLines'}, // Layered tiles
+			];
+
+			if ((window as any).runtimeDebugger) {
+				this.runtimeDebugger = (window as any).runtimeDebugger;
+			} else {
+				(window as any).runtimeDebugger = this.runtimeDebugger;
+			}
+
+			this.actionDebugFlags.push({name: 'Clear weather', fn: () => {
+				game.send(s => s.say(0, '/gw none', ChatType.Say));
+			}});
+			this.actionDebugFlags.push({name: 'Time midday', fn: () => {
+				game.send(s => s.say(0, '/time 12', ChatType.Say));
+			}});
+			this.actionDebugFlags.push({name: 'Time midnight', fn: () => {
+				game.send(s => s.say(0, '/time 23', ChatType.Say));
+			}});
+
+			let loseContext: WEBGL_lose_context | null = null;
+			const loseContextObj: DebugDef = {name: 'Lose context', fn: () => {
+				if (loseContext) {
+					loseContext.restoreContext();
+					loseContext = null;
+					loseContextObj.name = 'Lose context';
+					loseContextObj.active = false;
+				} else {
+					loseContext = this.game.webgl!.gl.getExtension('WEBGL_lose_context')!;
+					loseContext.loseContext();
+					loseContextObj.name = 'Restore context';
+					loseContextObj.active = true;
+				}
+			}};
+			let showingRange = false;
+
+			this.actionDebugFlags.push(loseContextObj);
+			const wallsDebug: DebugDef = { name: 'Toggle walls', fn: () => {
+				wallsDebug.active = !toggleWalls();
+			} };
+			this.actionDebugFlags.push(wallsDebug);
+			const chatLogRangeDebug: DebugDef = {name: 'Toggle chatlog range preview', fn: () => {
+				showingRange = !showingRange;
+				 updateRangeIndicator(showingRange ? this.game.settings.account.chatlogRange : undefined, this.game);
+				chatLogRangeDebug.active = showingRange;
+			}};
+			this.actionDebugFlags.push(chatLogRangeDebug);
+			const r: DebugDef = {name: 'Toggle cam shift', fn: () => {
+				r.active = this.game.cameraShiftOn = !this.game.cameraShiftOn;
+				this.game.cameraShiftTarget = 400;
+			}};
+			this.actionDebugFlags.push(r);
+			this.actionDebugFlags.push({name: 'What am I looking?', fn: () => {
+				if (this.game.player) {
+					const bounds = getInteractBounds(this.game.player);
+					const entities = this.game[symGameMap].entities.filter(e =>
+						e !== this.game.player && boundsIntersect(e.x, e.y, e.bounds, 0, 0, bounds));
+
+					if (entities.length) {
+						const entity = entities[0];
+						const typeName = getEntityTypeName(entity.type);
+						this.game.announce(`${typeName}${entities.length > 1 ? ` (1 of ${entities.length})` : ''}`);
+					} else {
+						this.game.announce('nothing');
+					}
+				}
+			}});
+			this.actionDebugFlags.push({name: 'Splash test', fn: () => {
+				if (this.game.player) {
+					this.game.player.swimming = !this.game.player.swimming;
+				}
+				//this.game.editorElevation = '';
+				//this.game.editorSpecial = this.game.editorSpecial ? '' : 'ramp-e';
+			}});
+
+			this.actionDebugFlags.push({name: 'Head tilt +', fn: () => {
+				if (this.game.player) {
+					this.game.player.ponyState.headTilt = (this.game.player.ponyState.headTilt || 0) + 0.5;
+				}
+			}});
+			this.actionDebugFlags.push({name: 'Head tilt -', fn: () => {
+				if (this.game.player) {
+					this.game.player.ponyState.headTilt = (this.game.player.ponyState.headTilt || 0) - 0.5;
+				}
+			}});
+			const nomDebug: DebugDef = {name: 'Toggle nom animation', fn: () => {
+				nomDebug.active = true;
+				this.game.player && setHeadAnimation(this.game.player, nom);
+			}};
+			this.actionDebugFlags.push(nomDebug);
+			const light: DebugDef = {name: 'Toggle disable lightning', fn: () => {
+				if (!this.game.webgl) {
+					return;
+				}
+				if (!this.game.webgl.failedFBO) {
+					if (this.game.settings.browser.graphicsQuality === GraphicsQuality.Low) {
+						light.active = false;
+						this.game.settings.browser.graphicsQuality = GraphicsQuality.High;
+					}
+					else {
+						light.active = true;
+						this.game.settings.browser.graphicsQuality = GraphicsQuality.Low;
+					}
+					this.game.settings.saveBrowserSettings();
+				}
+			}};
+			this.actionDebugFlags.push(light);
+
+			this.actionDebugFlags.push({name: 'log position (console)', fn: () => {
+				if(this.game.player) {
+					const msg = `position: ${this.game.player.x.toFixed(2)}, ${this.game.player.y.toFixed(2)} ` +
+					`region: ${Math.floor(this.game.player.x / REGION_SIZE)}, ${Math.floor(this.game.player.y / REGION_SIZE)}`;
+					console.log(msg);
+				}
+			}});
+			const curlTail: DebugDef = {name: 'Toggle curl tail', fn: () => {
+				if (this.game.player) {
+					const state = this.game.player!.ponyState;
+					 state.flags = setFlag(state.flags, PonyStateFlags.CurlTail, !hasFlag(state.flags, PonyStateFlags.CurlTail));
+					 curlTail.active = hasFlag(state.flags, PonyStateFlags.CurlTail);
+				}
+			}};
+			this.actionDebugFlags.push(curlTail);
+
+			const tileEngine: DebugDef = {name: 'Change tile engine', fn: () => {
+				this.game.engine = (this.game.engine + 1) % Engine.Total;
+				tileEngine.active = this.game.engine !== 0;
+			}};
+			this.actionDebugFlags.push(tileEngine);
+
+			this.actionDebugFlags.push({name: 'Next music track', fn: () => {
+			 	this.game.audio.initMusicTrack(this.game.season, this.game.holiday, this.game[symGameMap].type, this.game[symGameMap].state.weather);
+			 	this.game.audio.musicPlayer.playRandomTrack();
+			}});
+
+			this.actionDebugFlags.push({name: 'Next ambient track', fn: () => {
+				this.game.audio.initAmbientTrack(this.game.season, this.game.holiday, this.game[symGameMap].type, this.game[symGameMap].state.weather);
+				this.game.audio.ambientPlayer.playRandomTrack();
+		   	}});
+			// this.actionDebugFlags.push({name: 'Party', fn: () => {
+			// 	this.game.send(server => server.editorAction({ type: 'party' }));
+		   	// }});
+
+			this.actionDebugFlags.push({name: 'Delta multiplayer x0.5', fn: () => {
+				this.game.deltaMultiplier = 0.5;
+		   	}});
+
+			this.actionDebugFlags.push({name: 'Delta multiplayer  1x', fn: () => {
+				this.game.deltaMultiplier = 1;
+		   	}});
+
+			this.actionDebugFlags.push({name: 'Delta multiplayer 2x', fn: () => {
+				this.game.deltaMultiplier = 2;
+		   	}});
+			game.input.onPressed(Key.F12, () => {
+				this.enabled = true;
+			});
+		}
+	}
+	ngOnInit(): void {
+		if (DEVELOPMENT) {
+			this._enabled = this.storage.getBoolean('debugger-ui-enabled');
+			this.x = this.storage.getInt('debugger-ui-x');
+			this.y = this.storage.getInt('debugger-ui-y');
+			this.correctWindow();
+			this.applySettings();
+		}
+	}
+	get style() {
+		return {
+			left: `${this.x}px`,
+			top: `${this.y}px`,
+		};
+	}
+
+	get enabled(): boolean {
+		return DEVELOPMENT && this._enabled;
+	}
+	set enabled(value: boolean) {
+		if (DEVELOPMENT) {
+			this._enabled = value;
+			this.storage.setBoolean('debugger-ui-enabled', value);
+		}
+	}
+	disable() {
+		this._enabled = false;
+	}
+	down(event: MouseEvent) {
+		if (DEVELOPMENT) {
+			if (!this.enabled) return;
+			event.preventDefault();
+			event.stopPropagation();
+			const target = event.target as HTMLDivElement;
+			const bounds = target.getBoundingClientRect();
+			this.point = point(event.clientX - bounds.left, event.clientY - bounds.top);
+		}
+	}
+	touchDown(event: TouchEvent) {
+		if (DEVELOPMENT) {
+			if (!this.enabled) return;
+			event.preventDefault();
+			event.stopPropagation();
+			const target = event.target as HTMLDivElement;
+			const bounds = target.getBoundingClientRect();
+			this.point = point(event.touches[0].clientX - bounds.left, event.touches[0].clientY - bounds.top);
+		}
+	}
+	@HostListener('window:mousemove', ['$event'])
+	move(event: MouseEvent) {
+		if (!this.enabled || !this.point) return;
+
+		this.x = event.clientX - this.point.x;
+		this.y = event.clientY - this.point.y;
+	}
+	@HostListener('window:touchmove', ['$event'])
+	touchMove(event: TouchEvent) {
+		if (!this.enabled || !this.point) return;
+
+		this.x = event.touches[0].clientX - this.point.x;
+		this.y = event.touches[0].clientY - this.point.y;
+	}
+	@HostListener('window:mouseup', ['$event'])
+	@HostListener('window:touchend', ['$event'])
+	@HostListener('window:resize', ['$event'])
+	cancel() {
+		this.correctWindow();
+		this.point = undefined;
+	}
+	correctWindow = () => {
+		if (DEVELOPMENT) {
+			if (!this.wnd) {
+				return;
+			}
+			const rect = this.wnd.nativeElement.getBoundingClientRect();
+			const ww = Math.round(window.innerWidth - rect.width);
+			const hh = Math.round(window.innerHeight - rect.height);
+			if (this.x > ww) {
+				this.x = clamp(ww, 0, ww);
+			}
+			if (this.y > hh) {
+				this.y = clamp(hh, 0, hh);
+			}
+			if (this.x < 0) {
+				this.x = 0;
+			}
+			if (this.y < 0) {
+				this.y = 0;
+			}
+			this.storage.setInt('debugger-ui-x', this.x);
+			this.storage.setInt('debugger-ui-y', this.y);
+		}
+	}
+	getBooleanOption(booleanFlag: keyof DebugFlags) {
+		return this.game.debug[booleanFlag] ? 'active' : '';
+	}
+	getBooleanOption2(booleanFlag: boolean) {
+		return booleanFlag ? 'active' : '';
+	}
+	setBooleanOption(booleanFlag: keyof DebugFlags) {
+		if(DEVELOPMENT) {
+			const requiresShowHelpers: (keyof DebugFlags)[] = ['id', 'interact', 'trigger', 'look', 'collider', 'bounds', 'cover'];
+
+			(this.game.debug[booleanFlag] as any) = !this.game.debug[booleanFlag];
+			if (requiresShowHelpers.includes(booleanFlag) && (this.game.debug[booleanFlag] as any)) {
+				this.game.debug.showHelpers = true;
+			}
+			// if (booleanFlag === 'showHelpers' && !(this.game.debug[booleanFlag] as any)) {
+			// 	for (const helper of requiresShowHelpers) {
+			// 		(this.game.debug[helper] as any) = false;
+			// 	}
+			// }
+			this.applySettings();
+			this.game.saveDebug();
+		}
+	}
+	applySettings() {
+		if (DEVELOPMENT) {
+			document.documentElement.style.filter = this.game.debug.grayscale ? 'grayscale(100%)' : '';
+		}
+	}
+}

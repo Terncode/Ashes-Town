@@ -97,6 +97,7 @@ import { InventoryItemTooltip } from './inventory-item-tooltip/inventory-item-to
 import { DeathScreen } from './death-screen/death-screen';
 
 import { WarpModal } from './warp-modal/warp-modal';
+import { Debugger } from '../app/debugger/debugger';
 
 const declarations = [
 	ActionBar,
@@ -185,6 +186,7 @@ const declarations = [
 	MoneyText,
 	WeaponActivator,
 	HealthBar,
+	Debugger,
 ];
 
 @NgModule({

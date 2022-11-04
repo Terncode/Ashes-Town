@@ -2391,13 +2391,7 @@ export interface DrawOptions {
 	lightColor: number;
 	shadowColor: number;
 	drawHidden: boolean;
-	showColliderMap: boolean;
-	showHeightmap: boolean;
-	showWalkableMap: boolean;
 	debug: DebugFlags;
-	gridLines: boolean;
-	tileIndices: boolean;
-	tileGrid: boolean;
 	engine: Engine;
 	season: Season;
 	holiday: Holiday;
@@ -2413,13 +2407,7 @@ export const defaultDrawOptions: DrawOptions = {
 	lightColor: WHITE,
 	shadowColor: SHADOW_COLOR,
 	drawHidden: false,
-	showColliderMap: false,
-	showHeightmap: false,
-	showWalkableMap: false,
 	debug: {},
-	gridLines: false,
-	tileIndices: false,
-	tileGrid: false,
 	engine: Engine.Default,
 	season: Season.Summer,
 	holiday: Holiday.None,
@@ -2537,10 +2525,18 @@ export interface DebugFlags {
 	bounds?: boolean;
 	collider?: boolean;
 	id?: boolean;
+	grayscale?: boolean;
 	cover?: boolean;
 	interact?: boolean;
 	trigger?: boolean;
 	showGraph?: boolean;
+	showColliderMap?: boolean;
+	showHeightmap?: boolean;
+	showWalkableMap?: boolean;
+	tileIndices?: boolean;
+	gridLines?: boolean;
+	tileGrid?: boolean;
+	detailedInfo?: boolean;
 }
 
 export const enum UpdateFlags {

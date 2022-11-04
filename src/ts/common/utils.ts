@@ -625,6 +625,29 @@ export function attachDebugMethod(name: string, method: any) {
 		}
 	}
 }
+/* istanbul ignore next */
+export function attachDebugMethodToDebugger(method: () => void, getName: string | (() => string)) {
+	if (DEVELOPMENT) {
+		if (!SERVER) {
+			if (!(window as any).runtimeDebugger) {
+				(window as any).runtimeDebugger = [];
+			}
+
+			const runtimeDebugger: {name: number, fn?: () => string}[] = (window as any).runtimeDebugger;
+			const name: (() => string) = typeof getName === 'string' ? () => getName : getName;
+			const ref = {
+				name: name(),
+				fn: () => {
+					method();
+					ref.name = name();
+				},
+			};
+			runtimeDebugger.push(ref as any);
+
+		}
+	}
+}
+
 export function getXandYFromDegrees(degrees: number, radius: number) {
 	const radians = degrees * (Math.PI / 180);
 	const x = Math.cos(radians) * radius;

@@ -121,7 +121,7 @@
 				a.dropdown-item((click)="listEntities()" title="List all placed entities in console")
 					| List entities
 				div(*ngIf="dev")
-					h6.dropdown-header Show (numpad 4)
+					h6.dropdown-header Show (debugger)
 					a.dropdown-item(*ngFor="let field of showFields" (click)="toggleShow(field); $event.stopPropagation()")
 						fa-icon.mr-1([icon]="isShow(field) ? checkIcon : emptyIcon" [fixedWidth]="true")
 						| {{field}}

@@ -1,0 +1,20 @@
+.d-flex(title="Debugger")
+	button.game-button.px-2((click)="enabled = !enabled")
+		fa-icon([icon]="debuggerIcon")
+.debug-wnd(#wnd [ngStyle]="style" [hidden]="!enabled")
+	.debug-inner
+		.debug-title((mousedown)="down($event)" (touchstart)="touchDown($event)") 
+			h4 
+				fa-icon([icon]="debuggerIcon")
+				| Debugger
+				button.float-right((mouseup)="disable()")
+					fa-icon([icon]="exitIcon")
+
+		.debug-body
+			ng-template(ngIf="runtimeDebugger.length")
+				.debug-option(*ngFor="let option of runtimeDebugger" [ngClass]="getBooleanOption2(option.active)" (click)="option.fn()") {{ option.name }}
+			.d-flex
+				.splitter
+					.debug-option(*ngFor="let option of booleanDebugFlag" [ngClass]="getBooleanOption(option.flag)" (click)="setBooleanOption(option.flag)") {{ option.name }}
+				.splitter
+					.debug-option(*ngFor="let option of actionDebugFlags" [ngClass]="getBooleanOption2(option.active)" (click)="option.fn()") {{ option.name }}

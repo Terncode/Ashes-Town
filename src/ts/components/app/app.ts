@@ -46,6 +46,7 @@ export class App implements OnInit, OnDestroy {
 	@ViewChild('reloadModal', { static: true }) reloadModal!: TemplateRef<any>;
 	@ViewChild('signInModal', { static: true }) signInModal!: TemplateRef<any>;
 	@ViewChild('tosModal', { static: true }) tosModal!: TemplateRef<any>;
+	dev = DEVELOPMENT;
 	readonly lang = lang;
 	readonly version = version;
 	readonly date = new Date();

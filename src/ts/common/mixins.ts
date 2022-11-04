@@ -985,6 +985,7 @@ let fullWalls = true;
 
 export function toggleWalls() {
 	fullWalls = !fullWalls;
+	return fullWalls;
 }
 
 export function mixDrawWall(
