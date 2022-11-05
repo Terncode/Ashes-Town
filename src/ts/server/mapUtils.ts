@@ -2,7 +2,7 @@ import { ServerEntity, ServerMap, IClient, NPC, CreateEntityDescription } from '
 import { World } from './world';
 import { Rect, SignEntityOptions, MessageType, CreateEntityMethod, PonyOptions, Point, EntityFlags, ServerFlags, Entity, MapFlags, CreateMirrorEntity } from '../common/interfaces';
 import { roundPosition } from '../common/positionUtils';
-import { getRegionGlobal } from '../common/worldMap';
+import { getRegionGlobal, isEntityInBounds } from '../common/worldMap';
 import { /*getEntityType, */ AnimatedSkeletonAnimation, landmineAnimation, stableDoorAlarmAnimation, stableDoorAnimation } from '../common/entities';
 import { addEntityToRegion, getRegionTiles, removeEntityFromRegion } from './serverRegion';
 import * as entities from '../common/entities';
@@ -824,15 +824,17 @@ export function createStableDoor(x: number, y: number, type: 'medical' | 'securi
 			collider = undefined;
 		}
 		if (on) {
-			collider = world.addEntity(entities.colliderStableDoor(x - 0.875, y - 0.125), map);
-			collider.trigger = (_, client) => {
+			const cRef = collider = world.addEntity(entities.colliderStableDoor(x - 0.875, y - 0.125), map);
+			const triggerLogic = (_:ServerEntity, client: IClient) => {
 				const offset = 0.03;
 				if (client.pony.y < y + offset) {
 					if (!hurtPlayer(client)) {
+						stopMoving(client.pony, Date.now());
 						teleportTo(client, client.pony.x, y - 0.2);
 					}
 				} else {
-					if(!hurtPlayer(client)) {
+					if (!hurtPlayer(client)) {
+						stopMoving(client.pony, Date.now());
 						teleportTo(client, client.pony.x, y + 0.2);
 					}
 				}
@@ -840,6 +842,16 @@ export function createStableDoor(x: number, y: number, type: 'medical' | 'securi
 					killPlayer(client, lDeathDoor);
 				}
 			};
+
+			collider.trigger = triggerLogic;
+
+			if (cRef.region) { // fallback server side logic to get player off the trigger
+				for (const client of cRef.region.clients) {
+					if (isEntityInBounds(cRef, client.pony, 0)) {
+						triggerLogic(client.pony, client);
+					}
+				}
+			}
 		}
 	};
 
