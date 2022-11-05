@@ -2545,15 +2545,15 @@ export const giftPileInteractive = doodad(n('giftpile-5-interactive'), sprites.g
 
 // confetti
 
-export const confetti1 = doodad(n('confetti-1'), sprites.newYears$confetti_1, 31, 0, 0);
-export const confetti2 = doodad(n('confetti-2'), sprites.newYears$confetti_2, 31, 0, 0);
-export const confetti3 = doodad(n('confetti-3'), sprites.newYears$confetti_3, 14, 0, 0);
-export const confetti4 = doodad(n('confetti-4'), sprites.newYears$confetti_4, 33, 0, 0);
-export const confetti5 = doodad(n('confetti-5'), sprites.newYears$confetti_5, 17, 0, 0);
-export const confettiPile1 = doodad(n('confetti-pile-1'), sprites.newYears$confetti_pile_1, 16, 0, 0);
-export const confettiPile2 = doodad(n('confetti-pile-2'), sprites.newYears$confetti_pile_2, 13, 0, 0);
-export const confettiPile3 = doodad(n('confetti-pile-3'), sprites.newYears$confetti_pile_3, 15, 0, 0);
-export const confettiPile4 = doodad(n('confetti-pile-4'), sprites.newYears$confetti_pile_4, 10, 0, 0);
+export const confetti1 = doodad(n('confetti1'), sprites.newYears$confetti_1, 31, 0, 0);
+export const confetti2 = doodad(n('confetti2'), sprites.newYears$confetti_2, 31, 0, 0);
+export const confetti3 = doodad(n('confetti3'), sprites.newYears$confetti_3, 14, 0, 0);
+export const confetti4 = doodad(n('confetti4'), sprites.newYears$confetti_4, 33, 0, 0);
+export const confetti5 = doodad(n('confetti5'), sprites.newYears$confetti_5, 17, 0, 0);
+export const confettiPile1 = doodad(n('confettipile1'), sprites.newYears$confetti_pile_1, 16, 0, 0);
+export const confettiPile2 = doodad(n('confettipile2'), sprites.newYears$confetti_pile_2, 13, 0, 0);
+export const confettiPile3 = doodad(n('confettipile3'), sprites.newYears$confetti_pile_3, 15, 0, 0);
+export const confettiPile4 = doodad(n('confettipile4'), sprites.newYears$confetti_pile_4, 10, 0, 0);
 
 //vending machine
 export const vending1 = doodad(n('vending1'), sprites.vending_vendor, 25, 61+23, 0,
