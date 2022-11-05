@@ -80,8 +80,11 @@ footer {
 
 #health-bar {
 	position: fixed;
-	z-index: 9999;
+	z-index: 1;
 	width: 100%;
+	touch-action: none;
+	user-select: none;
+	pointer-events: none;
 }
 
 $chat-pad: 5px;
