@@ -1126,6 +1126,51 @@ export const invMedkit2 = describeInventoryItem('medkit2', { default: 'Medkit', 
 		sprite: sprites.misc6_medkitHeld2,
 	}
 });
+export const invBookRed = describeInventoryItem('book_red', { default: 'Book', ru: 'Книга'}, {
+	holdableType: [entities.bookHeldRed.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.books_held,
+		palletIndex: 4,
+	}
+});
+export const invBookBrown = describeInventoryItem('book_brown', { default: 'Book', ru: 'Книга'}, {
+	holdableType: [entities.bookHeldBrown.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.books_held,
+		palletIndex: 3,
+	}
+});
+export const bookHeldGreen = describeInventoryItem('book_green', { default: 'Book', ru: 'Книга'}, {
+	holdableType: [entities.bookHeldGreen.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.books_held,
+		palletIndex: 1,
+	}
+});
+export const invBookBlue = describeInventoryItem('book_blue', { default: 'Book', ru: 'Книга'}, {
+	holdableType: [entities.bookHeldBlue.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.books_held,
+		palletIndex: 0,
+	}
+});
+export const invBookPurple = describeInventoryItem('book_purple', { default: 'Book', ru: 'Книга'}, {
+	holdableType: [entities.bookHeldPurple.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.books_held,
+		palletIndex: 2,
+	}
+});
 export const invFlare = describeInventoryItem('flare', { default: 'Flare (burning)', ru: 'Файер (горящий)'}, {
 	holdableType: [entities.flare1.type],
 	invAction: InvAction.Hold,
