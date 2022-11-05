@@ -1,12 +1,12 @@
 import { PONY_WIDTH, PONY_HEIGHT, BLINK_FRAMES, canFly } from '../client/ponyUtils';
-import { stand, sneeze, defaultHeadAnimation, defaultBodyFrame, defaultHeadFrame } from '../client/ponyAnimations';
+import { stand, sneeze, defaultHeadAnimation, defaultBodyFrame, defaultHeadFrame, meleeSwing } from '../client/ponyAnimations';
 import {
 	PaletteSpriteBatch, Pony, BodyAnimation, EntityState, SpriteBatch, ExpressionExtra, HeadAnimation, Palette,
 	PaletteManager, DrawOptions, Rect, EntityFlags, IMap, Entity, DoAction, Muzzle, Expression, getEyeOpenness,
-	Iris, EntityPlayerState, WorldMap, SwimType, HealthBar, PonyState, MuzzleFlash,
+	Iris, EntityPlayerState, WorldMap, SwimType, HealthBar, PonyState, MuzzleFlash, WeaponDescription,
 } from './interfaces';
-import { hasFlag, pushUniq, setFlag } from './utils';
-import { blinkFps, MAX_HEALTH, PONY_SPEED_TROT, PONY_TYPE } from './constants';
+import { hasFlag, pushUniq, removeItem, setFlag } from './utils';
+import { blinkFps, MAX_HEALTH, PONY_SPEED_TROT, PONY_TYPE, SECOND } from './constants';
 import { releasePalettes } from './ponyInfo';
 import { createAnEntity, boopSplashRight, boopSplashLeft, boopSplashSewerRight,
 	boopSplashSewerLeft, boopSplashSwampRight, boopSplashSwampLeft,
@@ -20,7 +20,7 @@ import { toScreenX, toWorldX, toWorldY, toScreenYWithZ } from './positionUtils';
 import { getPonyAnimationFrame, getHeadY, drawPony, getPonyHeadPosition, createHeadTransform } from '../client/ponyDraw';
 import {
 	isPonySitting, isPonyFlying, isPonyLying, isPonyStanding, isPonyLandedOrCanLand, isIdle, isIdleAnimation,
-	isFacingRight, releaseEntity, canFly as canFly2, isPonyDrunkStanding, isPonyDrunkSitting, isPonyDrunk
+	isFacingRight, releaseEntity, canFly as canFly2, isPonyDrunkStanding, isPonyDrunkSitting, isPonyDrunk, hasHeadTurned
 } from './entityUtils';
 import {
 	getAnimation, getAnimationFrame, setAnimatorState, updateAnimator, createAnimator, AnimatorState,
@@ -39,7 +39,7 @@ import {
 import { rect } from './rect';
 import { addOrRemoveFromEntityList, getTile } from './worldMap';
 import { hasDrawLight, hasLightSprite } from '../client/draw';
-import { ponyColliders, ponyCollidersBounds } from './mixins';
+import { ponyColliders, ponyCollidersBounds, setPaletteManager } from './mixins';
 import { PonyTownGame } from '../client/game';
 import { playEffect } from '../client/handlers';
 import * as sprites from '../generated/sprites';
@@ -48,7 +48,8 @@ import { isSewerTile, isSwampTile } from '../client/tileUtils';
 import { MapType } from './interfaces';
 import { updateGunHold } from '../client/guns/gunsLogic';
 import { symGameMap, symPalettePonyInfo } from './symbols';
-import { random } from '../lodash';
+import { random, sample } from '../lodash';
+import { holdWeapons } from './weapons/weaponCommon';
 
 const flyY = 15;
 const lightExtentX = 100;
@@ -296,6 +297,68 @@ export function setHeadAnimation(pony: Pony, headAnimation: HeadAnimation | unde
 		pony.headAnimation = headAnimation;
 	}
 }
+
+
+export function setSwingAnimation(pony: Pony) {
+	if (pony.headAnimation !== meleeSwing) {
+		pony.headTime = 0;
+		pony.headAnimation = meleeSwing;
+
+		const swingTime = SECOND / 24 * 3;
+		const animateOnce = hasHeadTurned(pony);
+		pony.discardBatch = true;
+		if (animateOnce) {
+			setTimeout(() => {
+				pony.state = pony.state ^ EntityState.HeadTurned;
+				pony.discardBatch = true;
+			}, swingTime);
+		} else {
+			pony.state = pony.state ^ EntityState.HeadTurned;
+			setTimeout(() => {
+				pony.state = pony.state ^ EntityState.HeadTurned;
+				pony.discardBatch = true;
+			}, swingTime);
+		}
+	}
+}
+
+function createSwingEffect(weapon: WeaponDescription, pony: Pony, paletteManager: PaletteManager) {
+	const muzzleFlash = weapon.muzzleFlash;
+	if (muzzleFlash) {
+		const flashEntityRan = sample(muzzleFlash.entities)!;
+		setPaletteManager(paletteManager);
+		const flashEntity = flashEntityRan(weapon.barrel.x, weapon.barrel.y);
+		flashEntity.pickableX = muzzleFlash.offset.x;
+		flashEntity.pickableY = muzzleFlash.offset.y;
+		const flashObject: MuzzleFlash = {
+			entity: flashEntity,
+			lastTime: performance.now(),
+		};
+		pony.ponyState.muzzleFlashesMouth.push(flashObject);
+		setTimeout(() => {
+			releaseEntity(flashObject.entity);
+			removeItem(pony.ponyState.muzzleFlashesMouth, flashObject);
+		}, (flashEntity.animationTime || SECOND));
+		return flashEntity;
+	}
+	return undefined;
+}
+
+
+export function animateSwing(game: PonyTownGame, pony: Pony, inner = false) {
+	if (!inner && pony === game.player)
+		return;
+
+	const weapon = holdWeapons.get(pony.hold);
+	if (weapon) {
+		if (pony === game.player) {
+			game.vibrate(100);
+		}
+		setSwingAnimation(pony);
+		createSwingEffect(weapon, pony, game.paletteManager);
+	}
+}
+
 
 export function drawPonyEntity(batch: PaletteSpriteBatch, pony: Pony, drawOptions: DrawOptions, map: WorldMap) {
 	if (pony.discardBatch && pony.batch !== undefined) {

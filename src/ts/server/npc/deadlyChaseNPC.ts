@@ -5,12 +5,12 @@ import { encodeExpression } from '../../common/encoders/expressionEncoder';
 import * as entities from '../../common/entities';
 import { spawnPole, trigger1x1 } from '../../common/entities';
 import { isFacingRight } from '../../common/entityUtils';
-import { CreateEntityMethod, CreateInventoryItem, CreateMirrorEntity, EntityFlags, Expression, InventoryItem, Point, Rect, WeaponDescription } from '../../common/interfaces';
+import { Action, CreateEntityMethod, CreateInventoryItem, CreateMirrorEntity, EntityFlags, Expression, InventoryItem, Point, Rect, WeaponDescription } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import { /*attachDebugMethod,*/ clamp, distance, distanceXY, point, pushUniq, randomPoint, removeItem, times } from '../../common/utils';
 import { encryptInfo } from '../characterUtils';
 import { AI } from '../controllers/aiController';
-import { fixPosition, moveTowards, setEntityName, stopMoving } from '../entityUtils';
+import { fixPosition, moveTowards, sendAction, setEntityName, stopMoving } from '../entityUtils';
 import { dropInventoryItem } from '../inventoryServerUtils';
 import { holdItem } from '../playerUtils';
 import { IClient, KillableServerEntity, NPC, ServerEntity, ServerMap, ServerRegion } from '../serverInterfaces';
@@ -467,7 +467,7 @@ export class DeadlyChaseNPC implements AI {
 			const actualDamage = random(damage * 0.75, damage || 1);
 			for (const c of this.entity.region.clients) {
 				const dist = distance(c.pony, this.entity);
-				c.attack(this.entity.id, this.selectedWeapon.type);
+				sendAction(this.entity, Action.MeleeAttack);
 				if (dist < this.ATTACK_RANGE) {
 					if (c.shadowed) { // Let's instantly kill shadow players
 						this.hurtPlayer(c, c.health.current);

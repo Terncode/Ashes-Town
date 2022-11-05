@@ -22,7 +22,7 @@ import { updateCamera, centerCameraOn, screenToWorld, createCamera } from '../co
 import { WHITE, BLACK, SHADOW_COLOR, getTileColor, RED, CAVE_LIGHT, CAVE_SHADOW, STABLE_LIGHT, STABLE_SHADOW, SEWERS_LIGHT, SEWERS_SHADOW } from '../common/colors';
 import { formatHourMinutes, getLightColor, getShadowColor, createLightData } from '../common/timeUtils';
 import { changeTileTool, placeEntitiesTool, colorEntitiesTool, changeWallsTool, cloneEntitiesTool, moveEntitiesTool, removeEntitiesTool } from '../common/entities';
-import { hasExtendedInfo, createPony, isPony } from '../common/pony';
+import { hasExtendedInfo, createPony, animateSwing } from '../common/pony';
 import { PaletteManager } from '../graphics/paletteManager';
 import { isWebGL2 } from '../graphics/webgl/webglUtils';
 import { drawFullScreenMessage, drawNames, drawChat, drawHealthBars, drawNPCtags as drawAlwaysVisibleTags } from '../graphics/graphicsUtils';
@@ -40,12 +40,12 @@ import { SettingsService } from '../components/services/settingsService';
 import {
 	isPonyLying, isPonySitting, setPonyState, isFacingRight,
 	isHidden, updateEntityVelocity, addChatBubble, isPonyDrunkSitting, isPonyDrunk,
-	isNpc, getSaysTime, hasHeadTurned
+	isNpc, getSaysTime
 } from '../common/entityUtils';
 import { vectorToDir, dirToVector, flagsToSpeed, encodeMovement, isMovingRight } from '../common/movementUtils';
 import { createDefaultButtonActions, useAction, deserializeActions, clearItemCache } from './buttonActions';
 import { ClientSocketService } from '../components/services/gameService';
-import { initFeatureFlags, initLogger, log, createExpression, lookTowardPoint, createTargetedIrisesWithAdjustedEyelids, createExpressionForIrises, hasFeatureFlag, createFlash } from './clientUtils';
+import { initFeatureFlags, initLogger, log, createExpression, lookTowardPoint, createTargetedIrisesWithAdjustedEyelids, createExpressionForIrises, hasFeatureFlag } from './clientUtils';
 import { restorePlayerPosition, savePlayerPosition } from './sec';
 import { drawEntityLights, drawEntityLightSprites, drawMap, drawDebugRegions, drawDebugGraph, drawDetailedInfo } from './draw';
 import { updateTileSets, initializeTileHeightmaps } from './tileUtils';
@@ -2043,7 +2043,7 @@ export class PonyTownGame implements Game {
 				if (weapon) {
 					const now = Date.now();
 					if (now - this.lastShoot > weapon.specifications.fireRate) {
-						this.animateSwing(this.player.id, weapon.type, true);
+						animateSwing(this, this.player, true);
 						this.lastShoot = now;
 						this.send(s => s.action(Action.Shoot));
 						return true;
@@ -2084,38 +2084,6 @@ export class PonyTownGame implements Game {
 			}).catch((err: any) => console.log(err))
 				.finally(() => resolve());
 		});
-	}
-	animateSwingHead(pony: Pony) {
-		const swingTime = SECOND / 24 * 3;
-		const animateOnce = hasHeadTurned(pony);
-		pony.discardBatch = true;
-		if (animateOnce) {
-			setTimeout(() => {
-				pony.state = pony.state ^ EntityState.HeadTurned;
-				pony.discardBatch = true;
-			}, swingTime);
-		} else {
-			pony.state = pony.state ^ EntityState.HeadTurned;
-			setTimeout(() => {
-				pony.state = pony.state ^ EntityState.HeadTurned;
-				pony.discardBatch = true;
-			}, swingTime);
-		}
-	}
-	animateSwing(entityId: number, weaponId: number, inner = false) {
-		const entity = this[symGameMap].entitiesById.get(entityId);
-		if (!inner && entity === this.player)
-			return;
-		if (entity && isPony(entity)) {
-			this.animateSwingHead(entity);
-			if (entity === this.player) {
-				this.vibrate(100);
-			}
-			const weapon = holdWeapons.get(weaponId);
-			if (weapon) {
-				createFlash(weapon, entity, this.paletteManager);
-			}
-		}
 	}
 	triggerDeadScreen(reason?: string) {
 		if (this.player) {

@@ -11,10 +11,10 @@ import {
 import { CharacterState, ServerConfig, AccountState, CharacterStateFlags, GameServerSettings } from '../common/adminInterfaces';
 import {
 	EntityState, Expression, PonyOptions, Action, ExpressionExtra, Eye, Muzzle, getMuzzleOpenness,
-	isExpressionAction, EntityPlayerState, UpdateFlags, InteractAction, Rect, HistoryActionResult, MapFlags, MapLimits, MessageType, InventoryObject
+	isExpressionAction, EntityPlayerState, UpdateFlags, InteractAction, Rect, HistoryActionResult, MapFlags, MapLimits, MessageType, InventoryObject, WeaponDescription
 } from '../common/interfaces';
 import { encodeExpression, EMPTY_EXPRESSION, decodeExpression } from '../common/encoders/expressionEncoder';
-import { EXPRESSION_TIMEOUT, DAY, FLY_DELAY, SECOND, PONY_TYPE, MAX_DRUNK, MAP_LOAD_SAVE_TIMEOUT, PARTY_MAP_HOUSE_LIMITS, FREE_ITEMS_COOLDOWN, MAX_HEALTH } from '../common/constants';
+import { EXPRESSION_TIMEOUT, DAY, FLY_DELAY, SECOND, PONY_TYPE, MAX_DRUNK, MAP_LOAD_SAVE_TIMEOUT, PARTY_MAP_HOUSE_LIMITS, FREE_ITEMS_COOLDOWN, MAX_HEALTH, KILL_DISTANCE } from '../common/constants';
 import { World } from './world';
 import { centerCameraOn, createCamera } from '../common/camera';
 import { findEntitiesInBounds, isMapEditCooled, addMapEditCooldown } from './serverMap';
@@ -30,7 +30,7 @@ import { replaceEmojis } from '../client/emoji';
 import { expression, parseExpression } from '../common/expressionUtils';
 import {
 	canBoopOrKiss, isPonySitting, isPonyStanding, getBoopRect, canStand, isPonyFlying, setPonyState, canSit,
-	canLie, getKissRect, getSneezeRect, isPonyDrunkStanding, isPonyDrunkSitting, isDrunk, canLand
+	canLie, getKissRect, getSneezeRect, isPonyDrunkStanding, isPonyDrunkSitting, isDrunk, canLand, isFacingRight, hasHeadTurned
 } from '../common/entityUtils';
 import { withBorder } from '../common/rect';
 import { isOnlineFriend } from './services/friends';
@@ -836,6 +836,7 @@ export function stand(client: IClient) {
 		}
 	}
 }
+
 
 const SIT_MAX_TIME = 2 * SECOND;
 const SIT_MAX_DIST = 1;
@@ -1781,6 +1782,35 @@ export function switchTool(client: IClient, reverse: boolean) {
 		holdItem(client.pony, tool.type);
 		const text = (client.isMobile && tool.textMobile) ? tool.textMobile : tool.text;
 		saySystem(client, client.localization.get(text));
+	}
+}
+
+export function attack(client: IClient, weapon: WeaponDescription) {
+	if (Date.now() - client.lastShot > weapon.specifications.fireRate) {
+		if (client.map.killable.length) {
+			client.lastShot = Date.now();
+			const pony = client.pony;
+			const right = isFacingRight(pony);
+			const map = client.map;
+			const offset = 1;
+			const xOff = right ? -offset : offset;
+			const x = pony.x - xOff;
+			const y = pony.y;
+			const closest = [...map.killable].sort((a,b) => distanceXY(a.x, a.y, x, y) > distanceXY(b.x, b.y, x, y) ? 1 : -1)[0];
+			const dist = distance(closest, client.pony);
+			if (right && x < closest.x || !right && x > closest.x || dist < 1 ) {
+				if (dist < KILL_DISTANCE) {
+					const health = closest.healthHandler.current;
+					const maxDamage = weapon.specifications.damage;
+					const damage =  random(maxDamage * 0.75, maxDamage || 1);
+					closest.healthHandler.set(Math.round(health - damage), client);
+				}
+			}
+		}
+		if (hasHeadTurned(client.pony)) {
+			client.pony.state ^ EntityState.HeadTurned;
+		}
+		sendAction(client.pony, Action.MeleeAttack);
 	}
 }
 

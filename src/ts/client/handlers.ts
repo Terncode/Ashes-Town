@@ -18,6 +18,7 @@ import {
 	doBoopPonyAction,
 	isPonyBug,
 	updateHealthBar,
+	animateSwing,
 } from '../common/pony';
 import { PonyTownGame } from './game';
 import { setupPlayer, savePlayerPosition } from './sec';
@@ -45,7 +46,6 @@ import { BLACK, WHITE } from '../common/colors';
 import { toScreenX, toScreenYWithZ } from '../common/positionUtils';
 import { rect } from '../common/rect';
 import { symGameMap, symGameSelected, symModelFriends, symPonyInfo, symPalettePonyInfo } from '../common/symbols';
-
 
 function log(message: string) {
 	if (DEVELOPMENT && !TESTS) {
@@ -758,6 +758,11 @@ export function handleAction(game: PonyTownGame, id: number, action: Action) {
 			case Action.Nod:
 				if (!hasHeadAnimation(pony)) {
 					setHeadAnimation(pony, nod);
+				}
+				break;
+			case Action.MeleeAttack:
+				if (!hasHeadAnimation(pony)) {
+					animateSwing(game, pony);
 				}
 				break;
 			case Action.Kiss:

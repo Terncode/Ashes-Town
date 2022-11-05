@@ -313,10 +313,6 @@ export class ClientActions implements SocketClient {
 			console.log(`ENTITIES:\n${list}`);
 		}
 	}
-	@Method({ binary: [BinEntityId, Bin.I16] })
-	attack(entityId: number, weaponId: number) {
-		this.game.animateSwing(entityId, weaponId);
-	}
 	@Method({ binary: [Bin.U8Array] })
 	syncInventory(inventoryBuffer: Uint8Array) {
 		const inventory = decodeInventory(inventoryBuffer);

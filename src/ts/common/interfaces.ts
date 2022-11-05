@@ -1658,6 +1658,7 @@ export const enum Action {
 	Nod,
 	ToggleTallWalls,
 	Shoot,
+	MeleeAttack,
 
 	HoldTool,
 	MoveEntity,
