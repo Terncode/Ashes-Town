@@ -530,7 +530,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.leaves2(32.19, 35.04));
 		add(entities.leaves2(31.84375, 26.5));
 		add(entities.leaves2(15.71875, 47.542));
-		add(entities.leaves5(20.84, 6.17));
+		add(entities.leaves5(22.65625, 4.625));
 		add(entities.leaves5(46.9375, 5.5));
 		add(entities.leaves4(1.3125, 14.67));
 		add(entities.leaves4(38.94, 5.75));
