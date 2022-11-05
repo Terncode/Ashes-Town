@@ -558,7 +558,7 @@ export function drawDetailedInfo(game: PonyTownGame) {
 					`ID:${instance.howl.duration()}s ${instance.howl.playing() ? 'Playing' : 'Paused'} ${instance.track.name}`
 				);
 			}
-			const tracks = game.audio.musicPlayer['tracks'];
+			const tracks = game.audio.ambientPlayer['tracks'];
 			if (tracks) {
 				for (const track of tracks) {
 					small.push(` - ${track.name}`);
