@@ -295,6 +295,8 @@ export class TrackPlayer {
 			if (!this.instance.howl.playing(this.instance.id)) {
 				this.instance.howl.play(this.instance.id);
 			}
+		} else {
+			this.playNext();
 		}
 	}
 	private destroyInstance(force = false) {
