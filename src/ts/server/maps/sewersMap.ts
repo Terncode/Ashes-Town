@@ -48,6 +48,409 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		entity.serverFlags! |= ServerFlags.Seasonal;
 		return world.addEntity(entity, map);
 	}
+
+	const weaponsLow = [holdWeapons.get(entities.board1.type)!, holdWeapons.get(entities.board2.type)!, holdWeapons.get(entities.wrench.type)!, holdWeapons.get(entities.knife.type)!, holdWeapons.get(entities.baton.type)!, holdWeapons.get(entities.cleaver.type)!];
+	const weaponsMed = [holdWeapons.get(entities.combatKnife.type)!, holdWeapons.get(entities.combatKnifeBlood.type)!, holdWeapons.get(entities.sickle.type)!, holdWeapons.get(entities.baseballbat2.type)!, holdWeapons.get(entities.combatKnife.type)!];
+	const weaponsHigh = [holdWeapons.get(entities.hatchet1.type)!, holdWeapons.get(entities.hatchet2.type)!, holdWeapons.get(entities.machetev1.type)!, holdWeapons.get(entities.machetev2.type)!, holdWeapons.get(entities.fireaxe.type)!, holdWeapons.get(entities.sledgehammer.type)!];
+	const weaponGrip = holdWeapons.get(entities.wpn_melee_npc_grippa.type);
+	//low tier: wrench, board1-2, poolcue, kitchen knife
+	//med tier: combat knife, combat knife2, sickle, bat with nails
+	//high tier: hatchet1-2, machete1-2, fireaxe, sledgehammer
+	//if (!weapon) throw new Error('Missing weapon');
+
+
+	const groupNpcType1: SpawnableEntity[] = [
+		{ name: 'Flies',         info: 'ICWhfVqO4QBEUyo2lQCJU1MGbwCtclStZlSdXkCGNTVyllieXERZZDhGXkRue0lKV0qYXVKBSD1CVTM8ikkcVhxEZkcNdwAtWDFxsht3EhKcoVqCoVp3oVqtcFSFXFytfFStbFQnOxy+h26udVuWY0vKC8rFQEwAAqBACDEAAFAGugAn4QCDkTRIAklQAAXbAMIAwglMATQAaQgAcjBIehFAMCMSikiihQTUVhCQWXYEAtzZagBwEEEFtx2AJi8+8RgowQghgCJDAERAAMAA5jAAjkjjAAjlkjAAAlkjAAAlkjA=' }, //skirt+mask
+		{ name: 'Bottom Gear',   info: 'IB6tj1R+Xg5ufg7Jh4fJsIcxSxUrKAytp1SWrVRYlopFNzd3SkpcRER2TyteRER7S0lHNzeYXVKBSD2tcFRKdCBudCCFXFxrpDKtfFStbFRWQUG+h26udVuWY0vSCsoKoAQAAVBAIZAAKY98AE/CARCYABoABTCAQZgQC2NawnABsIJGuRQA9HCSEYoBgTRlMRACIAmAaVtAHABpeuCMFHOkEAbAEATGl6RADngAc7zgAc93gAA93gAA93g=' }, //red pilot
+		{ name: 'Zavarukha',     info: 'IB+enp43bjRUnlF9j0gRWhaAYmJaWlpqS0tlGxtYWFhMOTlTQkJeTzcAxw1Tc1NeRzdeOzdFMzNYQUFTPT10AABTMDB/jEWIXV2HU1NZNzduT09hOTlrRkZbIyNmQUHLIsAFQQQAApCAQBkAAt0AE/AABpokDoSYQAoGIJFsTwoNc9DDQGwjGDYwAlCAE0ETClbNQEMA3xkCAANQA4CcJwnPADgJwnCc4ACAHAN877fzwA4CcJwnOAA=' }, //red Z
+		{ name: 'Minute Method', info: 'IB+gXFyEMDA+o2BuQECbtok0IyNCHh6ga1yggFydcVGKbUdpTCJ8YWFxHBxieIVTSUlZPj6BcnKaW11iSkp3RkagfFxLKiqJckGJhEXcFDx//9SgnFxUR0eTUVF+RETOjOgNQAgAAqCAQyAAUx74AJ/8IBEJ5AUFLZ/ZiNdwQDglK7AEIAPxRNIRj5JChKdLOIAcAkDUKLfAgFoN8Z1v+AAOYAA7IAUff4AQADgAHFAMAA==' }, //scientist
+		{ name: 'Cricket',       info: 'IDY2azEY5Rs/k00PPQ46djY+hDlcayx8XSxRKyIreXNYbDVLWjM+SyprjoJYaTlcX1RYUTtOOipYPztEIB9pQTldQkIuPydRXTo+RTJcYFRSUlJDUS0sRx5RRy1ZKipAgjw3azQ8fjg0bj9FWEk1VEU0RT0wrCY47CkosxwshSUocCIekP8yzTLacNbcFDx//9T//wAwYSsmUSK+h26udVuWY0vLAY4dQEwAApBACADAAAEvgAn4QCCjSAoDkEwAAUwgEHIMAWYaceSgAghhoCKSaiq0UALzQMGGWm4gUHHQIQSPPwCQEEMMUaMFCSWZCAIgBwGeimqsGAHAbLbr8MSMFHLMhgBoBAAMAOA2W3X4YxADnQADTXTQADTbXQAADbXQAADbXQA='}, //very green
+		{ name: 'Snatcher',      info: 'IBxcSFaLPj59YGBxOjl3NDRYKipYbpZPSC5ZKiqLeSxYOztOKipNSkRRRy1GIDIzAABONDRVP0liUWRoWnFwZIChblqFSUlZMjJxOTm+h26udVuWY0u7AJ4VBBAACUIBAHJABPwAASaEhTQAAeOAcIBBfEwQhKS0AFIwUFsXFADUkTBzkphhI5MBsA8AQQJQDRhBOIAcBlIM6VEkLG18IYAznQAa3rQAa5vQAA5vQAA5vQA=' }, //hood+skull
+		{ name: 'Nuktorne',      info: 'ICxxanR+c2aIX1+Eu1xpgVg7FhZiQR9IjWI8r1IL/TlkW3hPWnNJa3ZDh3Est1kl6R42R1ZwajtZa1lAQEBYWCozP09tbD1VVC5HRjyGcIuFVzd6Wix1VTqHhzhmZicVzS5oiTZinipem14VLRWBcjI2azAiORFsPVJqBgZxTGpMZVEtqj7OjewNQFAASKBACDEAAFGHvgAn/wADkBQIJK+sNALMNOPQ/vhYmHIfVFAGGnHofAJwSIpaMFBNRXxgoLLsdFFQEWUkkkf4QSIpcBsA02C479DDQHnn4IYv0QA4QWEcks3TkAOAUU0001A/xBAOEAldmAIABooypYA=' }, //batty bat
+	];
+	/*
+	const lowtier: Spawnable = {
+		spawnables: groupNpcType1,
+		automaticArea: rect(38, 74, 2, 2),
+		spawnSafe: point(43, 42),
+		triggerSafe: point(43, 42),
+		speed: 'walker'
+
+	};*/
+	const groupNpcType2: SpawnableEntity[] = [
+		{ name: 'Granite',  info: 'ICShfVqBMzN+TSlcJydzOTmtclStZlSdXkCGNTVyllhbIiGhkVpzoVpooVqUlXJENjZpYE5TLS1tbko2NDMxMTFZTC2hbFqYXVKheFqVampaoVxgoVpioVqToVqIYVBQLC5zYWG+h26udVuWY0vKCI8FQAgAAoBACDEAAFugAn4QCDDyAoAkEwAAUwAKWgiYmGnDcRgegikTgkPQIwATiAImpECgeqtENAIIHnoQGwC7DILAhhr6BAC7agBwEFtx14GAAHyAASCEkEKCEkEIIABgAHMQAEUcUQAEUkcQAAEkcQAAEkcQ' }, //enclave
+		{ name: 'Noise',    info: 'IBehfVqLPj59YGBxOjmhd1qhblqMWJZNSkRSKCzYtmJOSkRZKipVKSuGUE+YXVJ+RkVoODeIYVCFSUlZMjK+h26udVuWY0uLQI1BCAACUIBAHFABPwAASAFAJTQAAeOAcIBBnDAIQhKlMAIqhItkQFAQhrUNRQAiiEjUSwuFsZCADIDYBz4QgIQTkAARQABIkhYmnTNQAratQAre1QABe1QABe1Q' }, //heavy armor
+		{ name: 'Keipina',  info: 'ICJmZ1hkpk0qcQoSXgWSpDuQoW+FuV1QzEZRUTORkV2NqE5rvUWXsz9HTTIxNSJIUEgpLSZPUDwzQC00OTAmMiYfIxmWk3OHwFiMiWuUj1udsX9HPjg6QC1FUDyBvFga7BKLn2N8gGTXgIQGQI8ggBABgAACXQAT/4IAFxAoDDkcIYmBJRZnwwENN4QAOhYCQ9DIoAR0QkST5YXSivwAAtgNgF2GWm/iIAZAADlAAAMIISOvaCEjr2BAAOAHAX4IH4Yv4A==' }, //griffon
+		{ name: 'Zaschita', info: 'IAzI/2Gn/wFzqwBKfQKduhRla0OZoG5lwgCJ9gKXonBcfVFjbUTDAJAKgjgABSIEBgAJfABPwAAsAAgHwTBniSmAKRgBcYKGViEFDKqKaNqoCGKqoiBRrAAACCKNqgA=' }, //glow Z
+		{ name: 'Scourge',  info: 'ICdcSFaLPj59YGBxOjl3NDRYKiqWjlhsWjWNai5SQyNGNDdUUyyCajlYUTtOOipYUjs/NydeUDKIbDJxXkNPSC5RRy1HPB5ZKiprNDRwM0dhLy93RX5+RV1VP0liUWRoWnFwZIChblqFSUlZMjK+h26udVuWY0u7AJ4VBHAACUEAIAOaACfgAASaEgo0AADzADhAINIoAgkoAspAIYajBQOPQjBQRSTjgQUTVjBIsvDCRZiA2AZabcdEMAiAHAXngX4IRJCxijkQgkIJQgkIJzKABLNLKABLPNKAABPNKAABPNKA'}, //raider
+		{ name: 'Glimmy',   info: 'IBmjkJDbmZlIZ3X/sbFKLi6coIBXrzkS/wByXXl1VENILCBZMiJ/Yg1vfmCRjz1xVER1Zh5RMiVOMiaCiW6WlICuj4+aU1NVMiRxaCOCQNqEOAAFQQCGQAAALRABPwADGCgY6LgATBAOYUApbGNhBI54CwJBrFRAUBbWtg0ohJGUcJJrhAGBZi6lQATRI2uhBJiAggDIAA==' }, //glimmy
+	];
+	const groupNpcType3: SpawnableEntity[] = [
+		{ name: 'Cobra',   info: 'IB5zQUFyT09WPz9xOjl3NDRYKio9FxdhPz9PKChYOztOKipPNylmPTdSODBLNDRJDg5SNyhNAACGUE+YXVJ+RkWhblqFSUlZMjJeLi5jIyNiKCi+h26udVuWY0u7Ap9VBCAACUIBAHVABPwAASaEhTABKAQ6EIAJjBQUtUQAMmAYNc+EEJIyQGwE6VrUAEkLG18IQAyQwBohgDeeABzvOABz3eAAD3eAAD3eAA==' },
+		{ name: 'Echo',    info: 'IBWe3FzE/AK2w2VmbSjB3Fy9216lsDVVTDV8eUKfr2h5e0RTTTZNOT2sy1KUoj6011ODkSiilj6w31iy3Fy631i7QJQVCQAACkIBAGAACPQAT8AAFmhIY4BgCkhIhgBSIFgta2IImCWsYgNgHPhGQEAbGdKwBwNJ0ngAKAoAAKAoAAAAoAFAABQ=' },
+		{ name: 'Hariton', info: 'IBee3Fyq/AJ1w2VQbSi93Fy9216lsDVfZj62vGt+oE9QVjFJTTk8QCtNOT2jy1KFoj6r5DegwFOw31iy3Fy631h+e0aGmVe7ApYVBTAACkIBAGAACSQAT8AAFmhIY4BlDAISlSycAGEYKDGtRwkQyEAHQGwD4RlARACQBsZ0rAHA0nSYIQSWvgAKAoAAKAoAAAAoAFAABQA=' },
+	];
+	const deathgripNpcType: SpawnableEntity[] = [
+		//spawnables: [
+		{ name: 'Death Grip', info: 'ICpnOCgA/zgH0C8GegJeYUY8/kNCeUdgeUJkRidhSx5gcTlfeUJ2dEB8bTZgdkBrWU87MCWPHByxoKNbAgA+JxY2Jyc3JSUmGBgbIxVANSowJBlAMyY5LSExJRppMDBRXDdIHR2MWEaLAAD/QgBrR2hhR2uZXUt4R0FEISCaLQfPhKIFQFAAB5BACADAAAEtgAn/wgEFG4AB7wAPxBoBBJRA5f8kMAYaceP8GkUAgikmp8nABWjBQWXY8UAM0cdAabacde/iAHAbAPwQgQfEIAyAWgxKKRRfwA4DFHJFLN/BBCSeipAIAcBmmmiiq/gA' },
+	];
+		/*automaticArea: rect(41, 99.3, 16, 2.33),
+		spawnSafe: point(42, 100),
+		triggerSafe: point(42, 100),
+		speed: 'sprinter'
+	};*/
+	const spawnableRandomArea1: Spawnable = {
+		spawnables: groupNpcType1,
+		spawnSafe: point(29, 61.5),
+		triggerSafe: point(29, 61.5),
+		speed: 'walker',
+		automaticArea: rect(23, 60, 14, 2),
+		defaultTrigger: entities.trigger1x1,
+	};
+	const spawnableRandomArea2: Spawnable = {
+		spawnables: groupNpcType1,
+		spawnSafe: point(82, 42),
+		triggerSafe: point(82, 42),
+		speed: 'trotter',
+		automaticArea: rect(70.25, 41.5, 25, 2),
+		defaultTrigger: entities.trigger1x1,
+	};
+	const spawnableRandomArea3: Spawnable = {
+		spawnables: groupNpcType1,
+		spawnSafe: point(83, 43),
+		triggerSafe: point(83, 43),
+		speed: 'trotter',
+		automaticArea: rect(70.25, 41.5, 25, 3),
+		defaultTrigger: entities.trigger1x1,
+	};
+	const spawnableRandomArea4: Spawnable = {
+		spawnables: groupNpcType1,
+		spawnSafe: point(79, 83),
+		triggerSafe: point(79, 83),
+		speed: 'walker',
+		automaticArea: rect(69, 68, 29, 15),
+		defaultTrigger: entities.trigger1x1,
+	};
+	const spawnableRandomArea5: Spawnable = {
+		spawnables: groupNpcType2,
+		spawnSafe: point(53.5, 100.5),
+		triggerSafe: point(53.5, 100.5),
+		speed: 'trotter',
+		automaticArea: rect(35, 90, 35, 11),
+		defaultTrigger: entities.trigger1x1,
+	};
+	const spawnableRandomArea6: Spawnable = {
+		spawnables: groupNpcType1,
+		spawnSafe: point(55.5, 61.5),
+		triggerSafe: point(55.5, 61.5),
+		speed: 'walker',
+		automaticArea: rect(50.5, 55, 21, 7),
+		defaultTrigger: entities.trigger1x1,
+	};
+	const spawnableRandomArea7: Spawnable = {
+		spawnables: groupNpcType1,
+		spawnSafe: point(29, 61.5),
+		triggerSafe: point(29, 61.5),
+		speed: 'walker',
+		automaticArea: rect(36, 41, 16, 3),
+		defaultTrigger: entities.trigger1x1,
+	};
+	const spawnableRandomArea8: Spawnable = {
+		spawnables: groupNpcType1,
+		spawnSafe: point(52, 75),
+		triggerSafe: point(52, 75),
+		speed: 'walker',
+		automaticArea: rect(47.5, 73.5, 13, 3),
+		defaultTrigger: entities.trigger1x1,
+	};
+	const spawnableRandomArea9: Spawnable = {
+		spawnables: groupNpcType1,
+		spawnSafe: point(52, 75),
+		triggerSafe: point(52, 75),
+		speed: 'walker',
+		automaticArea: rect(42, 28, 15, 2),
+		defaultTrigger: entities.trigger1x1,
+	};
+
+	const spawnableRandomAreaLochness1: Spawnable = {
+		spawnables: groupNpcType2,
+		spawnSafe: point(44, 55),
+		triggerSafe: point(45, 47),
+		speed: 'trotter',
+		automaticArea: rect(36, 46, 13, 3),
+		defaultTrigger: entities.trigger1x1,
+		predefinedSpawns: [
+			point(44, 55)
+		]
+	};
+	const spawnableRandomAreaLochness2: Spawnable = {
+		spawnables: groupNpcType2,
+		spawnSafe: point(82, 54),
+		triggerSafe: point(88, 49),
+		speed: 'trotter',
+		automaticArea: rect(85.5, 48, 8, 2),
+		defaultTrigger: entities.trigger1x1,
+		predefinedSpawns: [
+			point(82, 54)
+		]
+	};
+	const behaviourLow: ChaserBehavior = {
+		onDespawnEntity: entities.enemySewersGhoulsDespawn,
+		onKillEntity: 	entities.enemyDeath,
+		onSpawnEntity: 	entities.enemySewersGhoulsSpawn,
+		weapons: weaponsLow!,
+		dropItems: [
+			{ inv: invBanana, chance: 15 },
+			{ inv: invApple, chance: 15 },
+			{ inv: invPear, chance: 15 },
+			{ inv: invMango, chance: 15 },
+			{ inv: invMuffin, chance: 15 },
+			{ inv: invLime, chance: 15 },
+			{ inv: invCarrot, chance: 15 },
+			{ inv: invLemon, chance: 15 },
+			{ inv: invMRE, chance: 10 },
+		],
+		respawnTime: MINUTE * 3,
+		despawnRespawnTime: SECOND * 5,
+		damageScaleFactor: 0.2,
+		healthScaleFactor: 0.7,
+	};
+	const behaviourMed: ChaserBehavior = {
+		onDespawnEntity: entities.enemySewersGhoulsDespawn,
+		onKillEntity: 	entities.enemyDeath,
+		onSpawnEntity: 	entities.enemySewersGhoulsSpawn,
+		weapons: weaponsMed!,
+		dropItems: [
+			{ inv: invBanana, chance: 6 },
+			{ inv: invApple, chance: 6 },
+			{ inv: invPear, chance: 6 },
+			{ inv: invMango, chance: 6 },
+			{ inv: invMuffin, chance: 6 },
+			{ inv: invLime, chance: 6 },
+			{ inv: invCarrot, chance: 6 },
+			{ inv: invLemon, chance: 6 },
+			{ inv: invMRE, chance: 22 },
+			{ inv: inv_medicine_carex, chance: 30 }
+		],
+		overrideHealth: 145,
+		additionalDamage: 5,
+		respawnTime: MINUTE * 5,
+		despawnRespawnTime: SECOND * 5,
+		damageScaleFactor: 0.2,
+		healthScaleFactor: 1.5,
+	};
+	const behaviourHigh: ChaserBehavior = {
+		onDespawnEntity: entities.enemySewersGhoulsDespawn,
+		onKillEntity: 	entities.enemyDeath,
+		onSpawnEntity: 	entities.enemySewersGhoulsSpawn,
+		weapons: weaponsHigh!,
+		dropItems: [
+			{ inv: invMRE, chance: 22 },
+			{ inv: inv_medicine_carex, chance: 78 }
+		],
+		overrideHealth: 170,
+		additionalDamage: 15,
+		respawnTime: MINUTE * 7,
+		despawnRespawnTime: SECOND * 5,
+		damageScaleFactor: 0.4,
+		healthScaleFactor: 4,
+	};
+	const behaviourGrip: ChaserBehavior = {
+		onDespawnEntity: entities.deathgripDespawn,
+		onKillEntity: 	entities.deathgripDespawn,
+		onSpawnEntity: 	entities.deathgripSpawn,
+		weapons: [weaponGrip!],
+		dropItems: [
+			{ inv: inv_wpn_melee_unique_krivbekhavi, chance: 99 },
+			{ inv: invRose, chance: 1 }
+		],
+		overrideHealth: 250,
+		overrideDamage: 80,
+		respawnTime: MINUTE * 20,
+		despawnRespawnTime: SECOND * 20,
+		damageScaleFactor: 0.3,
+		healthScaleFactor: 5,
+	};
+
+	const tier1Common = {
+		speed: 'walker',
+		spawnables: groupNpcType1,
+	} as Spawnable;
+
+	const tier1Encounter: Spawnable = { // first encounter tier1
+		...tier1Common,
+		predefinedTriggers: [
+			createTriggerPoint(61.5, 16, entities.trigger3x2)
+		],
+		predefinedSpawns: [
+			point(59, 29)
+		]
+	};
+
+	const tier1Right: Spawnable = { //  encounter2 right tier1
+		...tier1Common,
+		predefinedTriggers: [
+			createTriggerPoint(61.5, 34, entities.trigger3x2),
+			createTriggerPoint(61.5, 37, entities.trigger3x2)
+		],
+		predefinedSpawns: [
+			point(62, 43)
+		]
+	};
+	const tier1Left: Spawnable = {//encounter2 left tier1
+		...tier1Common,
+		predefinedTriggers: [
+			createTriggerPoint(32.875, 38, entities.trigger4x1)
+		],
+		predefinedSpawns: [
+			point(39, 42)
+		]
+	};
+
+	const tier2Common = {
+		speed: 'trotter',
+		spawnables: groupNpcType2,
+	} as Spawnable;
+
+	const tier2lochness: Spawnable = { //lochness 2 tier1
+		...tier2Common,
+		predefinedTriggers: [
+			createTriggerPoint(90.03125, 47, entities.trigger2x1)
+		],
+		predefinedSpawns: [
+			point(81, 54)
+		]
+	};
+
+	const tier2triplecage: Spawnable = { //triplecage tier2
+		...tier2Common,
+		predefinedTriggers: [
+			createTriggerPoint(51.5, 59, entities.trigger2x1),
+			createTriggerPoint(71.5, 57, entities.trigger3x3),
+			createTriggerPoint(69.5, 64, entities.trigger4x4)
+		],
+		predefinedSpawns: [
+			point(61, 62)
+		]
+	};
+
+	const tier2doubleHorizontal: Spawnable = { //double horizontal tier2
+		...tier2Common,
+		predefinedTriggers: [
+			createTriggerPoint(37.5, 73, entities.trigger4x4),
+			createTriggerPoint(65, 73, entities.trigger4x4)
+		],
+		predefinedSpawns: [
+			point(55, 75)
+		]
+	};
+
+	const tier2preguard: Spawnable = { //preguard tier2
+		...tier2Common,
+		predefinedTriggers: [
+			createTriggerPoint(34.5, 69, entities.trigger4x4),
+			createTriggerPoint(38, 73, entities.trigger1x4),
+			createTriggerPoint(36.5, 87, entities.trigger3x1)
+		],
+		predefinedSpawns: [
+			point(36.5, 79)
+		]
+	};
+
+	const tier2doubleCorner: Spawnable = { //double corner tier2
+		...tier2Common,
+		predefinedTriggers: [
+			createTriggerPoint(86, 81, entities.trigger3x3),
+			createTriggerPoint(96.5, 66, entities.trigger3x3)
+		],
+		predefinedSpawns: [
+			point(96, 83)
+		]
+	};
+
+	const tier3Common = {
+		speed: 'sprinter',
+		spawnables: groupNpcType3,
+	} as Spawnable;
+
+
+	const tier3doubleCornerGuard: Spawnable = { //double corner guard tier3
+		...tier3Common,
+		predefinedTriggers: [
+			createTriggerPoint(71.5, 84 , entities.trigger3x3),
+			createTriggerPoint(65, 91, entities.trigger3x3)
+		],
+		predefinedSpawns: [
+			point(70, 92.5)
+		]
+	};
+
+	const tier3gripWithGuard: Spawnable = { //grip with guard tier3
+		...tier3Common,
+		predefinedTriggers: [
+			createTriggerPoint(60.5, 94, entities.trigger3x3),
+			createTriggerPoint(36.5, 95, entities.trigger3x3)
+		],
+		predefinedSpawns: [
+			point(48, 101)
+		]
+	};
+
+	const tier3guard: Spawnable = { //guard tier3
+		...tier3Common,
+		predefinedTriggers: [
+			createTriggerPoint(36.5, 82, entities.trigger3x1)
+		],
+		predefinedSpawns: [
+			point(36.5, 99.5)
+		]
+	};
+
+	const LochnessCommon = {
+		speed: 'trotter',
+		spawnables: groupNpcType2,
+	} as Spawnable;
+
+	const lochness1: Spawnable = { //lochness 1 tier1
+		...LochnessCommon,
+		predefinedTriggers: [
+			createTriggerPoint(45.5625, 46, entities.trigger2x1)
+		],
+		predefinedSpawns: [
+			point(43, 55)
+		]
+	};
+
+	const lochness3: Spawnable = { //lochness3 tier1
+		...LochnessCommon,
+		predefinedTriggers: [
+			createTriggerPoint(50, 79.5, entities.trigger2x1),
+
+			createTriggerPoint(42.5, 79, entities.trigger4x1),
+			createTriggerPoint(46.5, 79, entities.trigger4x1),
+			createTriggerPoint(51.5, 79, entities.trigger2x1)
+		],
+		predefinedSpawns: [
+			point(47, 86.75)
+		]
+	};
+
+	const tierGrip: Spawnable = {
+		speed: 'sprinter',
+		spawnables: deathgripNpcType,
+		predefinedTriggersWithSpawns: [
+			{//grip with guard tier3
+				triggers: [
+					createTriggerPoint(60.5, 94, entities.trigger3x3),
+					createTriggerPoint(36.5, 95, entities.trigger3x3)
+				],
+				spawns: [
+					point(48.25, 101)
+				]
+			}
+		]
+	};
+
 	const addRadiationParticle = (x: number, y: number) => {
 		const entity = add(entities.particlesRadiation(x, y));
 
@@ -151,6 +554,44 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 
 		add(entities.graffitiGrippa(47.75, 99));
 		add(entities.triggerManhole(61.5, 6.625)).trigger = (_, client) => goToMap(world, client, 'main', 'manhole-top');
+
+		[
+			// Tier 1
+			new DeadlyChaseNPC(tier1Encounter, map, world, behaviourLow),
+			new DeadlyChaseNPC(tier1Right, map, world, behaviourLow),
+			new DeadlyChaseNPC(tier1Left, map, world, behaviourLow),
+	
+			// Tier 2
+			new DeadlyChaseNPC(tier2lochness, map, world, behaviourMed),
+			new DeadlyChaseNPC(tier2triplecage, map, world, behaviourMed),
+			new DeadlyChaseNPC(tier2doubleHorizontal, map, world, behaviourMed),
+			new DeadlyChaseNPC(tier2preguard, map, world, behaviourMed),
+			new DeadlyChaseNPC(tier2doubleCorner, map, world, behaviourMed),
+	
+			// Tier 3
+			new DeadlyChaseNPC(tier3doubleCornerGuard, map, world, behaviourHigh),
+			new DeadlyChaseNPC(tier3gripWithGuard, map, world, behaviourHigh),
+			new DeadlyChaseNPC(tier3guard, map, world, behaviourHigh),
+	
+			// Lochness1
+			new DeadlyChaseNPC(lochness1, map, world, behaviourMed),
+			new DeadlyChaseNPC(lochness3, map, world, behaviourMed),
+	
+			new DeadlyChaseNPC(tierGrip, map, world, behaviourGrip),
+	
+			//randomized triggers
+			new DeadlyChaseNPC(spawnableRandomArea1, map, world, behaviourLow),
+			new DeadlyChaseNPC(spawnableRandomArea2, map, world, behaviourLow),
+			new DeadlyChaseNPC(spawnableRandomArea3, map, world, behaviourLow),
+			new DeadlyChaseNPC(spawnableRandomArea4, map, world, behaviourMed),
+			new DeadlyChaseNPC(spawnableRandomArea5, map, world, behaviourLow),
+			new DeadlyChaseNPC(spawnableRandomArea6, map, world, behaviourLow),
+			new DeadlyChaseNPC(spawnableRandomArea7, map, world, behaviourLow),
+			new DeadlyChaseNPC(spawnableRandomArea8, map, world, behaviourLow),
+			new DeadlyChaseNPC(spawnableRandomArea9, map, world, behaviourLow),
+			new DeadlyChaseNPC(spawnableRandomAreaLochness1, map, world, behaviourMed),
+			new DeadlyChaseNPC(spawnableRandomAreaLochness2, map, world, behaviourMed),
+		].forEach(e => world.aiController!.add(e));
 	} else {
 		//Spawn top
 		add(entities.sewersLadder(29, 60)); //boat
@@ -1603,468 +2044,7 @@ export function createSewersMap(world: World): ServerMap {
 
 	updateSewersMapSeason(world, map, world.season, world.holiday);
 	map.updateMap = updateSewersMapSeason;
-	const weaponsLow = [holdWeapons.get(entities.board1.type)!, holdWeapons.get(entities.board2.type)!, holdWeapons.get(entities.wrench.type)!, holdWeapons.get(entities.knife.type)!, holdWeapons.get(entities.baton.type)!, holdWeapons.get(entities.cleaver.type)!];
-	const weaponsMed = [holdWeapons.get(entities.combatKnife.type)!, holdWeapons.get(entities.combatKnifeBlood.type)!, holdWeapons.get(entities.sickle.type)!, holdWeapons.get(entities.baseballbat2.type)!, holdWeapons.get(entities.combatKnife.type)!];
-	const weaponsHigh = [holdWeapons.get(entities.hatchet1.type)!, holdWeapons.get(entities.hatchet2.type)!, holdWeapons.get(entities.machetev1.type)!, holdWeapons.get(entities.machetev2.type)!, holdWeapons.get(entities.fireaxe.type)!, holdWeapons.get(entities.sledgehammer.type)!];
-	const weaponGrip = holdWeapons.get(entities.wpn_melee_npc_grippa.type);
-	//low tier: wrench, board1-2, poolcue, kitchen knife
-	//med tier: combat knife, combat knife2, sickle, bat with nails
-	//high tier: hatchet1-2, machete1-2, fireaxe, sledgehammer
-	//if (!weapon) throw new Error('Missing weapon');
-
-
-	const groupNpcType1: SpawnableEntity[] = [
-		{ name: 'Flies',         info: 'ICWhfVqO4QBEUyo2lQCJU1MGbwCtclStZlSdXkCGNTVyllieXERZZDhGXkRue0lKV0qYXVKBSD1CVTM8ikkcVhxEZkcNdwAtWDFxsht3EhKcoVqCoVp3oVqtcFSFXFytfFStbFQnOxy+h26udVuWY0vKC8rFQEwAAqBACDEAAFAGugAn4QCDkTRIAklQAAXbAMIAwglMATQAaQgAcjBIehFAMCMSikiihQTUVhCQWXYEAtzZagBwEEEFtx2AJi8+8RgowQghgCJDAERAAMAA5jAAjkjjAAjlkjAAAlkjAAAlkjA=' }, //skirt+mask
-		{ name: 'Bottom Gear',   info: 'IB6tj1R+Xg5ufg7Jh4fJsIcxSxUrKAytp1SWrVRYlopFNzd3SkpcRER2TyteRER7S0lHNzeYXVKBSD2tcFRKdCBudCCFXFxrpDKtfFStbFRWQUG+h26udVuWY0vSCsoKoAQAAVBAIZAAKY98AE/CARCYABoABTCAQZgQC2NawnABsIJGuRQA9HCSEYoBgTRlMRACIAmAaVtAHABpeuCMFHOkEAbAEATGl6RADngAc7zgAc93gAA93gAA93g=' }, //red pilot
-		{ name: 'Zavarukha',     info: 'IB+enp43bjRUnlF9j0gRWhaAYmJaWlpqS0tlGxtYWFhMOTlTQkJeTzcAxw1Tc1NeRzdeOzdFMzNYQUFTPT10AABTMDB/jEWIXV2HU1NZNzduT09hOTlrRkZbIyNmQUHLIsAFQQQAApCAQBkAAt0AE/AABpokDoSYQAoGIJFsTwoNc9DDQGwjGDYwAlCAE0ETClbNQEMA3xkCAANQA4CcJwnPADgJwnCc4ACAHAN877fzwA4CcJwnOAA=' }, //red Z
-		{ name: 'Minute Method', info: 'IB+gXFyEMDA+o2BuQECbtok0IyNCHh6ga1yggFydcVGKbUdpTCJ8YWFxHBxieIVTSUlZPj6BcnKaW11iSkp3RkagfFxLKiqJckGJhEXcFDx//9SgnFxUR0eTUVF+RETOjOgNQAgAAqCAQyAAUx74AJ/8IBEJ5AUFLZ/ZiNdwQDglK7AEIAPxRNIRj5JChKdLOIAcAkDUKLfAgFoN8Z1v+AAOYAA7IAUff4AQADgAHFAMAA==' }, //scientist
-		{ name: 'Cricket',       info: 'IDY2azEY5Rs/k00PPQ46djY+hDlcayx8XSxRKyIreXNYbDVLWjM+SyprjoJYaTlcX1RYUTtOOipYPztEIB9pQTldQkIuPydRXTo+RTJcYFRSUlJDUS0sRx5RRy1ZKipAgjw3azQ8fjg0bj9FWEk1VEU0RT0wrCY47CkosxwshSUocCIekP8yzTLacNbcFDx//9T//wAwYSsmUSK+h26udVuWY0vLAY4dQEwAApBACADAAAEvgAn4QCCjSAoDkEwAAUwgEHIMAWYaceSgAghhoCKSaiq0UALzQMGGWm4gUHHQIQSPPwCQEEMMUaMFCSWZCAIgBwGeimqsGAHAbLbr8MSMFHLMhgBoBAAMAOA2W3X4YxADnQADTXTQADTbXQAADbXQAADbXQA='}, //very green
-		{ name: 'Snatcher',      info: 'IBxcSFaLPj59YGBxOjl3NDRYKipYbpZPSC5ZKiqLeSxYOztOKipNSkRRRy1GIDIzAABONDRVP0liUWRoWnFwZIChblqFSUlZMjJxOTm+h26udVuWY0u7AJ4VBBAACUIBAHJABPwAASaEhTQAAeOAcIBBfEwQhKS0AFIwUFsXFADUkTBzkphhI5MBsA8AQQJQDRhBOIAcBlIM6VEkLG18IYAznQAa3rQAa5vQAA5vQAA5vQA=' }, //hood+skull
-		{ name: 'Nuktorne',      info: 'ICxxanR+c2aIX1+Eu1xpgVg7FhZiQR9IjWI8r1IL/TlkW3hPWnNJa3ZDh3Est1kl6R42R1ZwajtZa1lAQEBYWCozP09tbD1VVC5HRjyGcIuFVzd6Wix1VTqHhzhmZicVzS5oiTZinipem14VLRWBcjI2azAiORFsPVJqBgZxTGpMZVEtqj7OjewNQFAASKBACDEAAFGHvgAn/wADkBQIJK+sNALMNOPQ/vhYmHIfVFAGGnHofAJwSIpaMFBNRXxgoLLsdFFQEWUkkkf4QSIpcBsA02C479DDQHnn4IYv0QA4QWEcks3TkAOAUU0001A/xBAOEAldmAIABooypYA=' }, //batty bat
-	];
-	/*
-	const lowtier: Spawnable = {
-		spawnables: groupNpcType1,
-		automaticArea: rect(38, 74, 2, 2),
-		spawnSafe: point(43, 42),
-		triggerSafe: point(43, 42),
-		speed: 'walker'
-
-	};*/
-	const groupNpcType2: SpawnableEntity[] = [
-		{ name: 'Granite',  info: 'ICShfVqBMzN+TSlcJydzOTmtclStZlSdXkCGNTVyllhbIiGhkVpzoVpooVqUlXJENjZpYE5TLS1tbko2NDMxMTFZTC2hbFqYXVKheFqVampaoVxgoVpioVqToVqIYVBQLC5zYWG+h26udVuWY0vKCI8FQAgAAoBACDEAAFugAn4QCDDyAoAkEwAAUwAKWgiYmGnDcRgegikTgkPQIwATiAImpECgeqtENAIIHnoQGwC7DILAhhr6BAC7agBwEFtx14GAAHyAASCEkEKCEkEIIABgAHMQAEUcUQAEUkcQAAEkcQAAEkcQ' }, //enclave
-		{ name: 'Noise',    info: 'IBehfVqLPj59YGBxOjmhd1qhblqMWJZNSkRSKCzYtmJOSkRZKipVKSuGUE+YXVJ+RkVoODeIYVCFSUlZMjK+h26udVuWY0uLQI1BCAACUIBAHFABPwAASAFAJTQAAeOAcIBBnDAIQhKlMAIqhItkQFAQhrUNRQAiiEjUSwuFsZCADIDYBz4QgIQTkAARQABIkhYmnTNQAratQAre1QABe1QABe1Q' }, //heavy armor
-		{ name: 'Keipina',  info: 'ICJmZ1hkpk0qcQoSXgWSpDuQoW+FuV1QzEZRUTORkV2NqE5rvUWXsz9HTTIxNSJIUEgpLSZPUDwzQC00OTAmMiYfIxmWk3OHwFiMiWuUj1udsX9HPjg6QC1FUDyBvFga7BKLn2N8gGTXgIQGQI8ggBABgAACXQAT/4IAFxAoDDkcIYmBJRZnwwENN4QAOhYCQ9DIoAR0QkST5YXSivwAAtgNgF2GWm/iIAZAADlAAAMIISOvaCEjr2BAAOAHAX4IH4Yv4A==' }, //griffon
-		{ name: 'Zaschita', info: 'IAzI/2Gn/wFzqwBKfQKduhRla0OZoG5lwgCJ9gKXonBcfVFjbUTDAJAKgjgABSIEBgAJfABPwAAsAAgHwTBniSmAKRgBcYKGViEFDKqKaNqoCGKqoiBRrAAACCKNqgA=' }, //glow Z
-		{ name: 'Scourge',  info: 'ICdcSFaLPj59YGBxOjl3NDRYKiqWjlhsWjWNai5SQyNGNDdUUyyCajlYUTtOOipYUjs/NydeUDKIbDJxXkNPSC5RRy1HPB5ZKiprNDRwM0dhLy93RX5+RV1VP0liUWRoWnFwZIChblqFSUlZMjK+h26udVuWY0u7AJ4VBHAACUEAIAOaACfgAASaEgo0AADzADhAINIoAgkoAspAIYajBQOPQjBQRSTjgQUTVjBIsvDCRZiA2AZabcdEMAiAHAXngX4IRJCxijkQgkIJQgkIJzKABLNLKABLPNKAABPNKAABPNKA'}, //raider
-		{ name: 'Glimmy',   info: 'IBmjkJDbmZlIZ3X/sbFKLi6coIBXrzkS/wByXXl1VENILCBZMiJ/Yg1vfmCRjz1xVER1Zh5RMiVOMiaCiW6WlICuj4+aU1NVMiRxaCOCQNqEOAAFQQCGQAAALRABPwADGCgY6LgATBAOYUApbGNhBI54CwJBrFRAUBbWtg0ohJGUcJJrhAGBZi6lQATRI2uhBJiAggDIAA==' }, //glimmy
-	];
-	const groupNpcType3: SpawnableEntity[] = [
-		{ name: 'Cobra',   info: 'IB5zQUFyT09WPz9xOjl3NDRYKio9FxdhPz9PKChYOztOKipPNylmPTdSODBLNDRJDg5SNyhNAACGUE+YXVJ+RkWhblqFSUlZMjJeLi5jIyNiKCi+h26udVuWY0u7Ap9VBCAACUIBAHVABPwAASaEhTABKAQ6EIAJjBQUtUQAMmAYNc+EEJIyQGwE6VrUAEkLG18IQAyQwBohgDeeABzvOABz3eAAD3eAAD3eAA==' },
-		{ name: 'Echo',    info: 'IBWe3FzE/AK2w2VmbSjB3Fy9216lsDVVTDV8eUKfr2h5e0RTTTZNOT2sy1KUoj6011ODkSiilj6w31iy3Fy631i7QJQVCQAACkIBAGAACPQAT8AAFmhIY4BgCkhIhgBSIFgta2IImCWsYgNgHPhGQEAbGdKwBwNJ0ngAKAoAAKAoAAAAoAFAABQ=' },
-		{ name: 'Hariton', info: 'IBee3Fyq/AJ1w2VQbSi93Fy9216lsDVfZj62vGt+oE9QVjFJTTk8QCtNOT2jy1KFoj6r5DegwFOw31iy3Fy631h+e0aGmVe7ApYVBTAACkIBAGAACSQAT8AAFmhIY4BlDAISlSycAGEYKDGtRwkQyEAHQGwD4RlARACQBsZ0rAHA0nSYIQSWvgAKAoAAKAoAAAAoAFAABQA=' },
-	];
-	const deathgripNpcType: SpawnableEntity[] = [
-		//spawnables: [
-		{ name: 'Death Grip', info: 'ICpnOCgA/zgH0C8GegJeYUY8/kNCeUdgeUJkRidhSx5gcTlfeUJ2dEB8bTZgdkBrWU87MCWPHByxoKNbAgA+JxY2Jyc3JSUmGBgbIxVANSowJBlAMyY5LSExJRppMDBRXDdIHR2MWEaLAAD/QgBrR2hhR2uZXUt4R0FEISCaLQfPhKIFQFAAB5BACADAAAEtgAn/wgEFG4AB7wAPxBoBBJRA5f8kMAYaceP8GkUAgikmp8nABWjBQWXY8UAM0cdAabacde/iAHAbAPwQgQfEIAyAWgxKKRRfwA4DFHJFLN/BBCSeipAIAcBmmmiiq/gA' },
-	];
-		/*automaticArea: rect(41, 99.3, 16, 2.33),
-		spawnSafe: point(42, 100),
-		triggerSafe: point(42, 100),
-		speed: 'sprinter'
-	};*/
-	const spawnableRandomArea1: Spawnable = {
-		spawnables: groupNpcType1,
-		spawnSafe: point(29, 61.5),
-		triggerSafe: point(29, 61.5),
-		speed: 'walker',
-		automaticArea: rect(23, 60, 14, 2),
-		defaultTrigger: entities.trigger1x1,
-	};
-	const spawnableRandomArea2: Spawnable = {
-		spawnables: groupNpcType1,
-		spawnSafe: point(82, 42),
-		triggerSafe: point(82, 42),
-		speed: 'trotter',
-		automaticArea: rect(70.25, 41.5, 25, 2),
-		defaultTrigger: entities.trigger1x1,
-	};
-	const spawnableRandomArea3: Spawnable = {
-		spawnables: groupNpcType1,
-		spawnSafe: point(83, 43),
-		triggerSafe: point(83, 43),
-		speed: 'trotter',
-		automaticArea: rect(70.25, 41.5, 25, 3),
-		defaultTrigger: entities.trigger1x1,
-	};
-	const spawnableRandomArea4: Spawnable = {
-		spawnables: groupNpcType1,
-		spawnSafe: point(79, 83),
-		triggerSafe: point(79, 83),
-		speed: 'walker',
-		automaticArea: rect(69, 68, 29, 15),
-		defaultTrigger: entities.trigger1x1,
-	};
-	const spawnableRandomArea5: Spawnable = {
-		spawnables: groupNpcType2,
-		spawnSafe: point(53.5, 100.5),
-		triggerSafe: point(53.5, 100.5),
-		speed: 'trotter',
-		automaticArea: rect(35, 90, 35, 11),
-		defaultTrigger: entities.trigger1x1,
-	};
-	const spawnableRandomArea6: Spawnable = {
-		spawnables: groupNpcType1,
-		spawnSafe: point(55.5, 61.5),
-		triggerSafe: point(55.5, 61.5),
-		speed: 'walker',
-		automaticArea: rect(50.5, 55, 21, 7),
-		defaultTrigger: entities.trigger1x1,
-	};
-	const spawnableRandomArea7: Spawnable = {
-		spawnables: groupNpcType1,
-		spawnSafe: point(29, 61.5),
-		triggerSafe: point(29, 61.5),
-		speed: 'walker',
-		automaticArea: rect(36, 41, 16, 3),
-		defaultTrigger: entities.trigger1x1,
-	};
-	const spawnableRandomArea8: Spawnable = {
-		spawnables: groupNpcType1,
-		spawnSafe: point(52, 75),
-		triggerSafe: point(52, 75),
-		speed: 'walker',
-		automaticArea: rect(47.5, 73.5, 13, 3),
-		defaultTrigger: entities.trigger1x1,
-	};
-	const spawnableRandomArea9: Spawnable = {
-		spawnables: groupNpcType1,
-		spawnSafe: point(52, 75),
-		triggerSafe: point(52, 75),
-		speed: 'walker',
-		automaticArea: rect(42, 28, 15, 2),
-		defaultTrigger: entities.trigger1x1,
-	};
-
-	const spawnableRandomAreaLochness1: Spawnable = {
-		spawnables: groupNpcType2,
-		spawnSafe: point(44, 55),
-		triggerSafe: point(45, 47),
-		speed: 'trotter',
-		automaticArea: rect(36, 46, 13, 3),
-		defaultTrigger: entities.trigger1x1,
-		predefinedSpawns: [
-			point(44, 55)
-		]
-	};
-	const spawnableRandomAreaLochness2: Spawnable = {
-		spawnables: groupNpcType2,
-		spawnSafe: point(82, 54),
-		triggerSafe: point(88, 49),
-		speed: 'trotter',
-		automaticArea: rect(85.5, 48, 8, 2),
-		defaultTrigger: entities.trigger1x1,
-		predefinedSpawns: [
-			point(82, 54)
-		]
-	};
-	const behaviourLow: ChaserBehavior = {
-		onDespawnEntity: entities.enemySewersGhoulsDespawn,
-		onKillEntity: 	entities.enemyDeath,
-		onSpawnEntity: 	entities.enemySewersGhoulsSpawn,
-		weapons: weaponsLow!,
-		dropItems: [
-			{ inv: invBanana, chance: 15 },
-			{ inv: invApple, chance: 15 },
-			{ inv: invPear, chance: 15 },
-			{ inv: invMango, chance: 15 },
-			{ inv: invMuffin, chance: 15 },
-			{ inv: invLime, chance: 15 },
-			{ inv: invCarrot, chance: 15 },
-			{ inv: invLemon, chance: 15 },
-			{ inv: invMRE, chance: 10 },
-		],
-		respawnTime: MINUTE * 3,
-		despawnRespawnTime: SECOND * 5,
-		damageScaleFactor: 0.2,
-		healthScaleFactor: 0.7,
-	};
-	const behaviourMed: ChaserBehavior = {
-		onDespawnEntity: entities.enemySewersGhoulsDespawn,
-		onKillEntity: 	entities.enemyDeath,
-		onSpawnEntity: 	entities.enemySewersGhoulsSpawn,
-		weapons: weaponsMed!,
-		dropItems: [
-			{ inv: invBanana, chance: 6 },
-			{ inv: invApple, chance: 6 },
-			{ inv: invPear, chance: 6 },
-			{ inv: invMango, chance: 6 },
-			{ inv: invMuffin, chance: 6 },
-			{ inv: invLime, chance: 6 },
-			{ inv: invCarrot, chance: 6 },
-			{ inv: invLemon, chance: 6 },
-			{ inv: invMRE, chance: 22 },
-			{ inv: inv_medicine_carex, chance: 30 }
-		],
-		overrideHealth: 145,
-		additionalDamage: 5,
-		respawnTime: MINUTE * 5,
-		despawnRespawnTime: SECOND * 5,
-		damageScaleFactor: 0.2,
-		healthScaleFactor: 1.5,
-	};
-	const behaviourHigh: ChaserBehavior = {
-		onDespawnEntity: entities.enemySewersGhoulsDespawn,
-		onKillEntity: 	entities.enemyDeath,
-		onSpawnEntity: 	entities.enemySewersGhoulsSpawn,
-		weapons: weaponsHigh!,
-		dropItems: [
-			{ inv: invMRE, chance: 22 },
-			{ inv: inv_medicine_carex, chance: 78 }
-		],
-		overrideHealth: 170,
-		additionalDamage: 15,
-		respawnTime: MINUTE * 7,
-		despawnRespawnTime: SECOND * 5,
-		damageScaleFactor: 0.4,
-		healthScaleFactor: 4,
-	};
-	const behaviourGrip: ChaserBehavior = {
-		onDespawnEntity: entities.deathgripDespawn,
-		onKillEntity: 	entities.deathgripDespawn,
-		onSpawnEntity: 	entities.deathgripSpawn,
-		weapons: [weaponGrip!],
-		dropItems: [
-			{ inv: inv_wpn_melee_unique_krivbekhavi, chance: 99 },
-			{ inv: invRose, chance: 1 }
-		],
-		overrideHealth: 250,
-		overrideDamage: 80,
-		respawnTime: MINUTE * 20,
-		despawnRespawnTime: SECOND * 20,
-		damageScaleFactor: 0.3,
-		healthScaleFactor: 5,
-	};
-	/*
-	const chaserLow = new DeadlyChaseNPC(lowtier, map, world, behaviourLow);
-	const chaserMed = new DeadlyChaseNPC(medtier, map, world, behaviourMed);
-	const chaserHigh = new DeadlyChaseNPC(hightier, map, world, behaviourHigh);
-	const chaserGrip = new DeadlyChaseNPC(deathgrip, map, world, behaviourGrip);
-	chaserLow.start();
-	chaserMed.start();
-	chaserHigh.start();
-	chaserGrip.start();*/
-
-	const tier1Common = {
-		speed: 'walker',
-		spawnables: groupNpcType1,
-	} as Spawnable;
-
-	const tier1Encounter: Spawnable = { // first encounter tier1
-		...tier1Common,
-		predefinedTriggers: [
-			createTriggerPoint(61.5, 16, entities.trigger3x2)
-		],
-		predefinedSpawns: [
-			point(59, 29)
-		]
-	};
-
-	const tier1Right: Spawnable = { //  encounter2 right tier1
-		...tier1Common,
-		predefinedTriggers: [
-			createTriggerPoint(61.5, 34, entities.trigger3x2),
-			createTriggerPoint(61.5, 37, entities.trigger3x2)
-		],
-		predefinedSpawns: [
-			point(62, 43)
-		]
-	};
-	const tier1Left: Spawnable = {//encounter2 left tier1
-		...tier1Common,
-		predefinedTriggers: [
-			createTriggerPoint(32.875, 38, entities.trigger4x1)
-		],
-		predefinedSpawns: [
-			point(39, 42)
-		]
-	};
-
-	const tier2Common = {
-		speed: 'trotter',
-		spawnables: groupNpcType2,
-	} as Spawnable;
-
-	const tier2lochness: Spawnable = { //lochness 2 tier1
-		...tier2Common,
-		predefinedTriggers: [
-			createTriggerPoint(90.03125, 47, entities.trigger2x1)
-		],
-		predefinedSpawns: [
-			point(81, 54)
-		]
-	};
-
-	const tier2triplecage: Spawnable = { //triplecage tier2
-		...tier2Common,
-		predefinedTriggers: [
-			createTriggerPoint(51.5, 59, entities.trigger2x1),
-			createTriggerPoint(71.5, 57, entities.trigger3x3),
-			createTriggerPoint(69.5, 64, entities.trigger4x4)
-		],
-		predefinedSpawns: [
-			point(61, 62)
-		]
-	};
-
-	const tier2doubleHorizontal: Spawnable = { //double horizontal tier2
-		...tier2Common,
-		predefinedTriggers: [
-			createTriggerPoint(37.5, 73, entities.trigger4x4),
-			createTriggerPoint(65, 73, entities.trigger4x4)
-		],
-		predefinedSpawns: [
-			point(55, 75)
-		]
-	};
-
-	const tier2preguard: Spawnable = { //preguard tier2
-		...tier2Common,
-		predefinedTriggers: [
-			createTriggerPoint(34.5, 69, entities.trigger4x4),
-			createTriggerPoint(38, 73, entities.trigger1x4),
-			createTriggerPoint(36.5, 87, entities.trigger3x1)
-		],
-		predefinedSpawns: [
-			point(36.5, 79)
-		]
-	};
-
-	const tier2doubleCorner: Spawnable = { //double corner tier2
-		...tier2Common,
-		predefinedTriggers: [
-			createTriggerPoint(86, 81, entities.trigger3x3),
-			createTriggerPoint(96.5, 66, entities.trigger3x3)
-		],
-		predefinedSpawns: [
-			point(96, 83)
-		]
-	};
-
-	const tier3Common = {
-		speed: 'sprinter',
-		spawnables: groupNpcType3,
-	} as Spawnable;
-
-
-	const tier3doubleCornerGuard: Spawnable = { //double corner guard tier3
-		...tier3Common,
-		predefinedTriggers: [
-			createTriggerPoint(71.5, 84 , entities.trigger3x3),
-			createTriggerPoint(65, 91, entities.trigger3x3)
-		],
-		predefinedSpawns: [
-			point(70, 92.5)
-		]
-	};
-
-	const tier3gripWithGuard: Spawnable = { //grip with guard tier3
-		...tier3Common,
-		predefinedTriggers: [
-			createTriggerPoint(60.5, 94, entities.trigger3x3),
-			createTriggerPoint(36.5, 95, entities.trigger3x3)
-		],
-		predefinedSpawns: [
-			point(48, 101)
-		]
-	};
-
-	const tier3guard: Spawnable = { //guard tier3
-		...tier3Common,
-		predefinedTriggers: [
-			createTriggerPoint(36.5, 82, entities.trigger3x1)
-		],
-		predefinedSpawns: [
-			point(36.5, 99.5)
-		]
-	};
-
-	const LochnessCommon = {
-		speed: 'trotter',
-		spawnables: groupNpcType2,
-	} as Spawnable;
-
-	const lochness1: Spawnable = { //lochness 1 tier1
-		...LochnessCommon,
-		predefinedTriggers: [
-			createTriggerPoint(45.5625, 46, entities.trigger2x1)
-		],
-		predefinedSpawns: [
-			point(43, 55)
-		]
-	};
-
-	const lochness3: Spawnable = { //lochness3 tier1
-		...LochnessCommon,
-		predefinedTriggers: [
-			createTriggerPoint(50, 79.5, entities.trigger2x1),
-
-			createTriggerPoint(42.5, 79, entities.trigger4x1),
-			createTriggerPoint(46.5, 79, entities.trigger4x1),
-			createTriggerPoint(51.5, 79, entities.trigger2x1)
-		],
-		predefinedSpawns: [
-			point(47, 86.75)
-		]
-	};
-
-	const tierGrip: Spawnable = {
-		speed: 'sprinter',
-		spawnables: deathgripNpcType,
-		predefinedTriggersWithSpawns: [
-			{//grip with guard tier3
-				triggers: [
-					createTriggerPoint(60.5, 94, entities.trigger3x3),
-					createTriggerPoint(36.5, 95, entities.trigger3x3)
-				],
-				spawns: [
-					point(48.25, 101)
-				]
-			}
-		]
-		/*
-			61.5, 16, entities.trigger3x2 => 59, 29 //first encounter tier1
-			61.5, 34, entities.trigger3x2 => 62, 43 //encounter2 right tier1
-			32.875, 38, entities.trigger4x1 => 39, 42 //encounter2 left tier1
-			45.5625, 46, entities.trigger2x1 => 43, 55 //lochness 1 tier1
-			90.03125, 47, entities.trigger2x1 => 81, 54 //lochness 2 tier1
-			51.5, 59, entities.trigger2x1 + 71.5, 57, entities.trigger3x3 + 69.5, 64, entities.trigger4x4 => 61, 62 //triplecage tier2
-			37.5, 73, entities.trigger4x4 + 65, 73, entities.trigger4x4 => 55, 75 //double horizontal tier2
-			50, 79.5, entities.trigger2x1 => 47, 86.75 //lochness3 tier1
-			34.5, 69, entities.trigger4x4 + 38, 73, entities.trigger1x4 + 36.5, 82, entitites.trigger3x1 => 36.5, 79 //preguard tier2
-			86, 81, entities.trigger3x3, + 96.5, 66, entitites.trigger3x3 => 96, 83 //double corner tier2
-			71.5, 84 , entities.trigger3x3 + 65, 91, entities.trigger3x3 => 70, 92.5 //double corner guard tier3
-			60.5, 94, entities.trigger3x3 + 36.5, 95, entities.trigger3x3 => 48, 101 //grip with guard tier3
-			36.5, 87, entities.trigger3x1 => 36.5, 99.5 //guard tier3*/
-	};
-
-	[
-		// Tier 1
-		new DeadlyChaseNPC(tier1Encounter, map, world, behaviourLow),
-		new DeadlyChaseNPC(tier1Right, map, world, behaviourLow),
-		new DeadlyChaseNPC(tier1Left, map, world, behaviourLow),
-
-		// Tier 2
-		new DeadlyChaseNPC(tier2lochness, map, world, behaviourMed),
-		new DeadlyChaseNPC(tier2triplecage, map, world, behaviourMed),
-		new DeadlyChaseNPC(tier2doubleHorizontal, map, world, behaviourMed),
-		new DeadlyChaseNPC(tier2preguard, map, world, behaviourMed),
-		new DeadlyChaseNPC(tier2doubleCorner, map, world, behaviourMed),
-
-		// Tier 3
-		new DeadlyChaseNPC(tier3doubleCornerGuard, map, world, behaviourHigh),
-		new DeadlyChaseNPC(tier3gripWithGuard, map, world, behaviourHigh),
-		new DeadlyChaseNPC(tier3guard, map, world, behaviourHigh),
-
-		// Lochness1
-		new DeadlyChaseNPC(lochness1, map, world, behaviourMed),
-		new DeadlyChaseNPC(lochness3, map, world, behaviourMed),
-
-		new DeadlyChaseNPC(tierGrip, map, world, behaviourGrip),
-
-		//randomized triggers
-		new DeadlyChaseNPC(spawnableRandomArea1, map, world, behaviourLow),
-		new DeadlyChaseNPC(spawnableRandomArea2, map, world, behaviourLow),
-		new DeadlyChaseNPC(spawnableRandomArea3, map, world, behaviourLow),
-		new DeadlyChaseNPC(spawnableRandomArea4, map, world, behaviourMed),
-		new DeadlyChaseNPC(spawnableRandomArea5, map, world, behaviourLow),
-		new DeadlyChaseNPC(spawnableRandomArea6, map, world, behaviourLow),
-		new DeadlyChaseNPC(spawnableRandomArea7, map, world, behaviourLow),
-		new DeadlyChaseNPC(spawnableRandomArea8, map, world, behaviourLow),
-		new DeadlyChaseNPC(spawnableRandomArea9, map, world, behaviourLow),
-		new DeadlyChaseNPC(spawnableRandomAreaLochness1, map, world, behaviourMed),
-		new DeadlyChaseNPC(spawnableRandomAreaLochness2, map, world, behaviourMed),
-	].forEach(e => world.aiController!.add(e));
+	
 
 	return map;
 }
