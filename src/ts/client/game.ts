@@ -198,6 +198,8 @@ export class PonyTownGame implements Game {
 		draggingStart: point(0, 0),
 		selectingEntities: false,
 		selectedEntities: [] as Entity[],
+		ignoreClientSide: true,
+		ignoreGiantLights: true,
 		customLight: false,
 		lightColor: 'ffffff',
 		selectedPoints: [] as PointDrag[],

@@ -1,6 +1,6 @@
 import { Component, ElementRef, NgZone, ViewChild } from '@angular/core';
 import { debounce, uniq } from 'lodash';
-import { faEdit, faCog, faDrawPolygon, faTrash, emptyIcon, faCheck, faMapMarkerAlt, faStar, faTimes } from '../../../client/icons';
+import { faEdit, faCog, faDrawPolygon, faTrash, emptyIcon, faCheck, faMapMarkerAlt, faStar, faTimes, faSmog, faLightbulb } from '../../../client/icons';
 import { PonyTownGame, engines } from '../../../client/game';
 import { StorageService } from '../../services/storageService';
 import { Model, getEntityNameFromType, getEntityNames, getEntityTypesFromName } from '../../services/model';
@@ -27,6 +27,8 @@ export class EditorBox {
 	readonly clearIcon = faTimes;
 	readonly checkIcon = faCheck;
 	readonly emptyIcon = emptyIcon;
+	readonly clientEntitiesIcon = faSmog;
+	readonly lightIcon = faLightbulb;
 	readonly wayPointsIcon = faMapMarkerAlt;
 	readonly tiles = ['---', ...tileTypeNames];
 	readonly engines = engines;
@@ -129,6 +131,18 @@ export class EditorBox {
 	}
 	set selectingEntities(value) {
 		this.game.editor.selectingEntities = value;
+	}
+	get ignoreClientSide() {
+		return !this.game.editor.ignoreClientSide;
+	}
+	set ignoreClientSide(value: boolean) {
+		this.game.editor.ignoreClientSide = !value;
+	}
+	get ignoreGiantLights() {
+		return !this.game.editor.ignoreGiantLights;
+	}
+	set ignoreGiantLights(value: boolean) {
+		this.game.editor.ignoreGiantLights = !value;
 	}
 	get editingWayPoints() {
 		return this.game.editor.editingWayPoints;
@@ -257,9 +271,25 @@ export class EditorBox {
 	toggleSelecting() {
 		this.selectingEntities = !this.selectingEntities;
 		this.editingWayPoints = false;
+		if (!this.selectingEntities) {
+			this.game.editor.ignoreClientSide = true;
+			this.game.editor.ignoreGiantLights = true;
+		}
 
 		if (this.editor.selectedPoints.length) {
 			this.editor.selectedPoints.length = 0;
+		}
+	}
+	toggleIgnoreClientEntities() {
+		this.game.editor.ignoreClientSide = !this.game.editor.ignoreClientSide;
+		if (!this.game.editor.ignoreClientSide) {
+			this.selectingEntities = true;
+		}
+	}
+	toggleGiantLightsEntities() {
+		this.game.editor.ignoreGiantLights = !this.game.editor.ignoreGiantLights;
+		if (!this.game.editor.ignoreGiantLights) {
+			this.selectingEntities = true;
 		}
 	}
 	private wayPointMonitor?: NodeJS.Timeout;

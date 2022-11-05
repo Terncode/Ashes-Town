@@ -126,10 +126,21 @@
 						fa-icon.mr-1([icon]="isShow(field) ? checkIcon : emptyIcon" [fixedWidth]="true")
 						| {{field}}
 
-		button.btn.btn-sm.btn-default.ml-1(
-			[btnHighlight]="selectingEntities" (click)="toggleSelecting()" title="Select entities")
-			fa-icon([icon]="selectIcon")
-	
+
+		.btn-group.ml-1
+			button.btn.btn-sm.btn-default(
+				[btnHighlight]="selectingEntities" (click)="toggleSelecting()" title="Select entities")
+				fa-icon([icon]="selectIcon")
+		
+			button.btn.btn-sm.btn-default(
+				[btnHighlight]="ignoreClientSide" (click)="toggleIgnoreClientEntities()" title="Allow client side entities")
+					fa-icon.position-relative([icon]="clientEntitiesIcon")
+			
+			button.btn.btn-sm.btn-default(
+				[btnHighlight]="ignoreGiantLights" (click)="toggleGiantLightsEntities()" title="Allow big lights")
+					fa-icon.position-relative([icon]="lightIcon")
+
+
 		button.btn.btn-sm.btn-default.ml-1(
 			[btnHighlight]="editingWayPoints" (click)="toggleWapPoints()" title="Edit way points")
 			fa-icon([icon]="wayPointsIcon")
