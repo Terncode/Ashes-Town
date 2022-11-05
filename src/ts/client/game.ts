@@ -808,7 +808,7 @@ export class PonyTownGame implements Game {
 				DEVELOPMENT && log(`resized ${window.innerHeight} (${window.scrollY})`);
 			});
 
-			this.canvas.addEventListener('touchstart', () => this.audio.touchAll());
+			//this.canvas.addEventListener('touchstart', () => this.audio.touchAll()); // What is this even for?
 		}
 
 		this.resized = true;
@@ -937,7 +937,7 @@ export class PonyTownGame implements Game {
 			this[symGameSocket] = undefined;
 		}
 
-		this.audio.stopAll();
+		this.audio.destroy();
 		this.input.release();
 		this.releaseWebGL();
 	}
@@ -1289,7 +1289,6 @@ export class PonyTownGame implements Game {
 		*/
 		try {
 			this.audio.initTracks(this.season, this.holiday, this[symGameMap].type, this[symGameMap].state.weather);
-			this.audio.playOrSwitchToRandomTrackAll();
 		} catch (error) {
 			if (this.model.account && this.model.account.roles && this.model.account.roles.includes('dev')) {
 				console.error(error);

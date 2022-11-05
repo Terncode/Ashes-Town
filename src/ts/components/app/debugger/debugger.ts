@@ -202,12 +202,12 @@ export class Debugger implements OnInit {
 
 			this.actionDebugFlags.push({name: 'Next music track', fn: () => {
 			 	this.game.audio.initMusicTrack(this.game.season, this.game.holiday, this.game[symGameMap].type, this.game[symGameMap].state.weather);
-			 	this.game.audio.musicPlayer.playRandomTrack();
+			 	this.game.audio.musicPlayer.playNext();
 			}});
 
 			this.actionDebugFlags.push({name: 'Next ambient track', fn: () => {
 				this.game.audio.initAmbientTrack(this.game.season, this.game.holiday, this.game[symGameMap].type, this.game[symGameMap].state.weather);
-				this.game.audio.ambientPlayer.playRandomTrack();
+				this.game.audio.ambientPlayer.playNext();
 		   	}});
 			// this.actionDebugFlags.push({name: 'Party', fn: () => {
 			// 	this.game.send(server => server.editorAction({ type: 'party' }));

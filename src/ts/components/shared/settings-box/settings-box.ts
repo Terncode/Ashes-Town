@@ -113,17 +113,17 @@ export class SettingsBox implements OnInit, OnDestroy {
 		this.ambientVolume = this.ambientVolume === 0 ? 50 : 0;
 	}
 	musicVolumeStarted() {
-		this.game.audio.musicPlayer.forcePlay();
+		this.game.audio.musicPlayer.playNext();
 	}
-	ambientVolumeStarted() {
-		this.game.audio.ambientPlayer.forcePlay();
-	}
+	// ambientVolumeStarted() {
+	// 	this.game.audio.ambientPlayer.forcePlay();
+	// }
 	nextMusicTrack() {
-		this.game.audio.musicPlayer.playRandomTrack();
+		this.game.audio.musicPlayer.playNext();
 	}
-	nextAmbientTrack() {
-		this.game.audio.ambientPlayer.playRandomTrack();
-	}
+	// nextAmbientTrack() {
+	// 	this.game.audio.ambientPlayer.playRandomTrack();
+	// }
 	leave() {
 		if (this.game.frozen)
 			return;

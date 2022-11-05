@@ -531,8 +531,45 @@ export function drawDetailedInfo(game: PonyTownGame) {
 			`entitiesDrawable: ${game[symGameMap].entitiesDrawable.length}`,
 			`entitiesMoving: ${game[symGameMap].entitiesMoving.length}`,
 			`entitiesLight: ${game[symGameMap].entitiesLight.length}`,
-			``,
 		];
+		if (game.audio.musicPlayer) {
+			const instance = game.audio.musicPlayer['instance'];
+			if (instance && instance.id) {
+				small.push(
+					`Music player ${instance.id} V:${Math.round(game.audio.musicPlayer['volume'] * 100)}`,
+					`ID:${instance.howl.duration()}s ${instance.howl.playing() ? 'Playing' : 'Paused'} ${instance.track.name}`
+				);
+			}
+			const tracks = game.audio.musicPlayer['tracks'];
+			if (tracks) {
+				for (const track of tracks) {
+					small.push(` - ${track.name}`);
+					// for (const src of track.src) {
+					// 	small.push(`   ${src}`);
+					// }
+				}
+			}
+		}
+		if (game.audio.ambientPlayer) {
+			const instance = game.audio.ambientPlayer['instance'];
+			if (instance && instance.id) {
+				small.push(
+					`Ambient player ${instance.id} V:${Math.round(game.audio.ambientPlayer['volume'] * 100)}`,
+					`ID:${instance.howl.duration()}s ${instance.howl.playing() ? 'Playing' : 'Paused'} ${instance.track.name}`
+				);
+			}
+			const tracks = game.audio.musicPlayer['tracks'];
+			if (tracks) {
+				for (const track of tracks) {
+					small.push(` - ${track.name}`);
+					// for (const src of track.src) {
+					// 	small.push(`   ${src}`);
+					// }
+				}
+			}
+		}
+
+		small.push('');
 
 		const selected = game[symGameSelected];
 		if (selected) {

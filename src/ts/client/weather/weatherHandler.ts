@@ -55,7 +55,6 @@ export class WeatherHandler {
 		const updateProps = () => {
 			this.weather = this.mapWeather;
 			this.indoor = indoor;
-			this.updateTracks();
 		};
 		if (indoor) {
 			updateProps();
@@ -119,10 +118,6 @@ export class WeatherHandler {
 			default:
 				return false;
 		}
-	}
-	private updateTracks() {
-		this.game.audio.initTracks(this.game.season, this.game.holiday, this.game[symGameMap].type, this.game[symGameMap].state.weather);
-		this.game.audio.playNextIfNotSameAll();
 	}
 	private canDoTransition(weather: Weather): boolean {
 		if (this.weather !== weather) return false;
