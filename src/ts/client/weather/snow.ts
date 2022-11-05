@@ -1,12 +1,12 @@
 import { Entity, Region, WeatherDetails, Weather } from '../../common/interfaces';
 import { pushUniq, removeItem } from '../../common/utils';
 import { addEntity, addEntityToRegion, getRegionBoundsCords, getRegionGlobal, removeEntity, removeEntityFromRegion } from '../../common/worldMap';
-import { snowflake1, snowflake2, snowflake3 } from '../../common/entities';
 import { clamp, random, sample } from '../../lodash';
 import { PonyTownGame } from '../game';
 import { toWorldY } from '../../common/positionUtils';
 import { symGameMap } from '../../common/symbols';
 import { setPaletteManager } from '../../common/mixins';
+import { snowEntities } from '../../common/entityConstants';
 
 interface EntityLife {
 	entity: Entity;
@@ -14,7 +14,7 @@ interface EntityLife {
 }
 
 export class Snow {
-	static readonly SNOW = [snowflake1, snowflake2, snowflake3];
+	static readonly SNOW = snowEntities;
 	private readonly Y_OFFSET = toWorldY(200);
 	private readonly TRANSITION_TIME = 0.008;
 	private readonly REGION_SAFE_OFFSET = 0.05;

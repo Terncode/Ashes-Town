@@ -11,16 +11,6 @@ import { Wind } from '../../client/weather/wind';
 import * as entities from '../../common/entities';
 import { symGameMap } from '../../common/symbols';
 
-export const WEATHER_ENTITIES = [
-	entities.rain.type,
-	entities.raindrop.type,
-	entities.fog.type,
-	entities.cloud.type,
-	entities.canada.type,
-	entities.canada2.type,
-	...Snow.SNOW.map(e => e.type)
-];
-
 export class WeatherHandler {
 
 	private indoor = false;
