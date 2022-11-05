@@ -4417,8 +4417,9 @@ export const sewersRail2 = doodad(n('sewersRail2'), sprites.sewersother_rail2, 3
 export const sewersRail3 = doodad(n('sewersRail3'), sprites.sewersother_rail3, 31, 37, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-31, -3, 53, 6));
 export const sewersRailNo = doodad(n('sewersRailNo'), sprites.sewersother_railNo, 1, 29, 0, mixOrder(1), mixFlags(EntityFlags.StaticY));
 
-export const sewersTrash1 = doodad(n('sewersTrash1'), sprites.trash1, 19, 0, 0);
-export const sewersTrash2 = doodad(n('sewersTrash2'), sprites.trash2, 17, 0, 0);
+export const sewersTrash1 = doodad(n('sewersTrash1'), sprites.trash_planks1, 19, -6, 0);
+export const sewersTrash2 = doodad(n('sewersTrash2'), sprites.trash_planks2, 19, -6, 0);
+export const sewersTrash3 = doodad(n('sewersTrash3'), sprites.trash_planks3, 20, -6, 0);
 
 export const manhole = registerMix(n('manhole'),
 	mixDrawSeasonal({
@@ -5747,15 +5748,15 @@ export const ladderInteractible = registerMix(n('ladderInteractible'),
 	mixInteract(0, 0, 27, 20, 1),
 	mixTrigger(0, 0, 27, 20, false));
 
-export const metalsheet1 = doodad(n('metalsheet1'), sprites.metalsheet_normal, 0, 61, 0);
-export const metalsheet2 = doodad(n('metalsheet2'), sprites.metalsheet_wave, 0, 61, 0);
-export const metalsheetA = doodad(n('metalsheetA'), sprites.metalsheet_start, 0, 60, 0);
-export const metalsheetB = doodad(n('metalsheetB'), sprites.metalsheet_end, 0, 61	, 0);
+export const metalsheet1 = doodad(n('metalsheet1'), sprites.metalsheet_normal, 0, 60, 0);
+export const metalsheet2 = doodad(n('metalsheet2'), sprites.metalsheet_wave, 0, 60, 0);
+export const metalsheetA = doodad(n('metalsheetA'), sprites.metalsheet_start, 0, 59, 0);
+export const metalsheetB = doodad(n('metalsheetB'), sprites.metalsheet_end, 0, 60, 0);
 
-export const metalsheet1x = doodad(n('metalsheet1x'), sprites.metalsheet_normal, 0, 81, 0);
-export const metalsheet2x = doodad(n('metalsheet2x'), sprites.metalsheet_wave, 0, 81, 0);
-export const metalsheetAx = doodad(n('metalsheetAx'), sprites.metalsheet_start, 0, 80, 0);
-export const metalsheetBx = doodad(n('metalsheetBx'), sprites.metalsheet_end, 0, 81, 0);
+export const metalsheet1x = doodad(n('metalsheet1x'), sprites.metalsheet_normal, 0, 80, 0);
+export const metalsheet2x = doodad(n('metalsheet2x'), sprites.metalsheet_wave, 0, 80, 0);
+export const metalsheetAx = doodad(n('metalsheetAx'), sprites.metalsheet_start, 0, 79, 0);
+export const metalsheetBx = doodad(n('metalsheetBx'), sprites.metalsheet_end, 0, 80, 0);
 
 export const woodenpalette1 = doodad(n('woodenpalette1'), sprites.wood_palette1, 0, 37, 0,
 	mixColliderRect(-5, -7, 50, 9));

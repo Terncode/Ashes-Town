@@ -1001,27 +1001,27 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewerUnderwallLeftA(47, 77));
 
 	//trash
-	add(entities.sewersTrash1(55, 28));
-	add(entities.sewersTrash1(44, 29.96));
-	add(entities.sewersTrash1(44.78, 42.71));
+	add(entities.sewersTrash1(55, 28.5));
+	add(entities.sewersTrash2(44, 29.96));
+	add(entities.sewersTrash1(44.78, 42));
 	add(entities.sewersTrash1(83.97, 42.21));
 	add(entities.sewersTrash1(64, 61.46));
-	add(entities.sewersTrash1(23.22, 56));
-	add(entities.sewersTrash1(96.47, 53.79));
+	add(entities.sewersTrash3(23.22, 56));
+	add(entities.sewersTrash3(96.47, 53.79));
 	add(entities.sewersTrash1(36.53, 74.71));
-	add(entities.sewersTrash1(80.13, 82.67));
-	add(entities.sewersTrash1(57.25, 100.29));
-	add(entities.sewersTrash2(46.69, 100.17));
-	add(entities.sewersTrash2(65.06, 92));
+	add(entities.sewersTrash3(80.13, 82.25));
+	add(entities.sewersTrash2(57.25, 100.29));
+	add(entities.sewersTrash3(46.69, 100.17));
+	add(entities.sewersTrash1(65.06, 92));
 	add(entities.sewersTrash2(71.63, 57.58));
 	add(entities.sewersTrash2(51.22, 61.13));
-	add(entities.sewersTrash2(96.41, 78.38));
-	add(entities.sewersTrash2(60.25, 41.79));
-	add(entities.sewersTrash2(35.47, 46.25));
-	add(entities.sewersTrash2(61.66, 31.25));
-	add(entities.sewersTrash2(50.06, 27.83));
+	add(entities.sewersTrash2(96., 78.38));
+	add(entities.sewersTrash3(60.25, 42.75));
+	add(entities.sewersTrash2(35, 46.25));
+	add(entities.sewersTrash2(61.75, 31.25));
+	add(entities.sewersTrash3(50.06, 27.83));
 	add(entities.sewersTrash2(34.38, 28.71));
-	add(entities.sewersTrash2(60.59, 10.17));
+	add(entities.sewersTrash3(61, 10.17));
 
 	//lights
 	add(entities.neonRusty1(34.5, 27));
