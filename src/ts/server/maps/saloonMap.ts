@@ -30,7 +30,6 @@ const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'saloon.json'),
 export function createWhiskeyShot(waypoints: Point[], map: ServerMap, add: (e : ServerEntity) => ServerEntity) {
 	const { x, y } = waypoints[0];
 	const traderMethods = createTrade(waypoints[1].x, waypoints[1].y, map);
-
 	traderMethods.updateTrades(alcoholTradeItems, lBartenderMessage);
 	const info = 'IBjUroJcOSrm2cSij0UiIiKUNzdzJyd8KyuGNDR6LS3f2cXPx63KwqjDup+ckW07OztORj+DNxvXrSRMTExhXlJHQDpCOzXGrk93pKQAUhAIAyAAV6ACf/AAOAAcIAG3RIHQbwhMUmV8EAwEEJCr4QaAtjXPD/GAEMUARoREJLn4YSLo1CEFG1+IAc+Xj+A=';
 	const npc = createNpc(x, y, 'Whiskey Shot', 'down', info, add, false, client => openClientTrade(client, traderMethods.trader));
@@ -79,6 +78,8 @@ export function createWhiskeyShot(waypoints: Point[], map: ServerMap, add: (e : 
 				setEntityAnimation(npc, EntityState.PonyWalking, vx === 0 ? undefined : vx > 0);
 			}
 		}
+		traderMethods.trader.x = npc.x;
+		traderMethods.trader.y = npc.y;
 	};
 }
 
