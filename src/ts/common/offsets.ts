@@ -75,7 +75,7 @@ export const EAR_ACCESSORY_OFFSETS = createPoints([
 	[0, 0], //chicken
 	[0, 0], //mule
 	[0, -1], //superchicken
-	//[0, 0],
+	[0, 2], //floppy
 	//[0, 0], // 7
 ]);
 
