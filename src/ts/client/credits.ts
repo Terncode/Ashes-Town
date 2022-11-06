@@ -333,6 +333,10 @@ export const ARTISTS: Contributors[] = [
 				title: 'Improved mane #56',
 				links: ['https://vk.com/lememente']
 			},
+			{
+				name: 'ube',
+				title: 'Manes 62-63, back manes 38-39',
+			},
 		],
 	},
 ];

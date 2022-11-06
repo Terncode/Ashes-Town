@@ -142,6 +142,8 @@ export const EXTRA_ACCESSORY_OFFSETS = createPoints([
 	[0, 3], //bulochka
 	[-1, 3], //60 horsewife
 	[1, 2], //native
+	[1, 4], //ube1
+	[1, 4], //ube2 boo
 	//bigger x = more right, bigger y = more down
 ]);
 
@@ -208,4 +210,6 @@ export const HEAD_ACCESSORY_OFFSETS = createPoints([
 	[0, -5], //bulochka
 	[0, -4], //60 horsewife
 	[0, -4], //native
+	[0, -5], //ube1
+	[0, -5], //ube2 boo
 ]);
