@@ -175,21 +175,22 @@ export const nitroExpressDialogues: SpeechDialogueDesc = {
 		[
 			{ message: 'An armed society is a polite society.', type: MessageType.NPC, rare: 75},
 		],
-		//[
-		//	{ message: 'Happy Hearth\'s Warming.', type: MessageType.NPC, rare: 75},
-		//],
 	],
-	maxTime: 50, // seconds
-	minTime: 20, //
+};
+const nitroexpressDialogueChristmas: Dialogue[] = [
+	{ message: 'Happy Hearth\'s Warming.', type: MessageType.NPC, rare: 75},
+];
+export const nitroexpressDialogueFull: DialogueDesc = {
+	dialogs: nitroExpressDialogues,
+	minTime: 50,
+	maxTime: 20,
+};
+export const nitroexpressDialogueFullChristmas: DialogueDesc = {
+	...nitroexpressDialogueFull,
+	dialogs: nitroexpressDialogueChristmas,
 };
 export const pingPongDialogues: SpeechDialogueDesc = {
 	speech: [
-		// /*
-		[
-			{ message: 'Nightmare Night!', type: MessageType.NPC },
-			{ message: 'What a fright!', type: MessageType.NPC },
-			{ message: 'Give me something sweet to bite!', type: MessageType.NPC },
-		],
 		/*[
 			{ message: 'Brought some new toys!!! Come get some!', type: MessageType.NPCRed },
 		],*/
@@ -200,11 +201,6 @@ export const pingPongDialogues: SpeechDialogueDesc = {
 			{ message: 'Come get some toys, they\'re on sale!', type: MessageType.NPCRed },
 			{ message: 'Happy Nightmare Night!', type: MessageType.NPC },
 		],
-		/*[
-			{ message: 'Come get some toys, they\'re on sale!', type: MessageType.NPCRed },
-			{ message: 'Happy Hearth\'s Warming!', type: MessageType.NPC },
-		],*/
-		// */
 		[
 			{ message: 'muny', type: MessageType.NPC, rare: 75 },
 		],
@@ -243,10 +239,30 @@ export const pingPongDialogues: SpeechDialogueDesc = {
 			{ message: 'Anyway, he snapped his fingers and the Stable went upside-down!', type: MessageType.NPC},
 		],
 	],
-	maxTime: 45, // seconds
-	minTime: 20, //
 };
-
+const pingpongDialogueHalloween: Dialogue[] = [
+	{ message: 'Nightmare Night!', type: MessageType.NPC },
+	{ message: 'What a fright!', type: MessageType.NPC },
+	{ message: 'Give me something sweet to bite!', type: MessageType.NPC },
+	{ message: 'Come get some toys, they\'re on sale!', type: MessageType.NPCRed }
+];
+const pingpongDialogueChristmas: Dialogue[] = [
+	{ message: 'Come get some toys, they\'re on sale!', type: MessageType.NPCRed },
+	{ message: 'Happy Hearth\'s Warming!', type: MessageType.NPC },
+];
+export const pingpongDialogueFull: DialogueDesc = {
+	dialogs: pingPongDialogues,
+	minTime: 45,
+	maxTime: 20,
+};
+export const pingpongDialogueFullHalloween: DialogueDesc = {
+	...pingpongDialogueFull,
+	dialogs: pingpongDialogueHalloween,
+};
+export const pingpongDialogueFullChristmas: DialogueDesc = {
+	...pingpongDialogueFull,
+	dialogs: pingpongDialogueChristmas,
+};
 export const muffinTimeDialogues: SpeechDialogueDesc = {
 	speech: [
 		[
