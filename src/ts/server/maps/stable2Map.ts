@@ -1,69 +1,27 @@
 import * as fs from 'fs';
 import { pathTo } from '../paths';
-import { ServerMap, MapUsage, ServerEntity, EntityUpdateBase } from '../serverInterfaces';
+import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World } from '../world';
-import { addSpawnPointIndicators, createstableKitty, pickConfetti, createstableKittyXmas, createstableKittyHalloween, createStableDoor, createVendingMachine, createNpc } from '../mapUtils';
+import { addSpawnPointIndicators, createstableKitty, pickConfetti, createstableKittyXmas, createstableKittyHalloween, createStableDoor, createVendingMachine } from '../mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
-import { TileType, MapType, ServerFlags, Holiday, Season, EntityState, UpdateFlags } from '../../common/interfaces';
+import { TileType, MapType, ServerFlags, Holiday, Season } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import { createCoolDownGive, createHoverVoid, createSignWithText } from '../controllerUtils';
 import { holdItem, decreasesDrunk } from '../playerUtils';
 import { setEntityName, setEntityAnimation } from '../entityUtils';
 import * as entities from '../../common/entities';
 import * as ctrl from '../controllers';
-import { pushUpdateEntityToClient } from '../entityUtils';
 import { point, hasFlag } from '../../common/utils';
 //import { placeInRow, placeInColumn } from '../mapBuildings';
-import { foodItemTrade, vendingMachineTradeItems } from '../tradeItems';
-import { setPonyState } from '../../common/entityUtils';
-import { createTrade, openClientTrade, TraderMethods } from '../trade';
-import { createRandomDialogue, overmareDialogueFullHalloween, overmareDialogueFullChristmas, overmareDialogueFull,  createSpeechDialogue, muffinTimeDialogues, overmareDialogueFullNewYear  } from '../dialogues';
-import { lFoodTraderMessage } from '../localization/langMaps';
 import { stableFurnitureDrinkFountainAnimation } from '../../common/entities';
+import { vendingMachineTradeItems } from '../tradeItems';
+import { createNPCMuffinTime } from '../npc/NPCMuffinTime';
+import { createNPCOvermare } from '../npc/NPCOverMare';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable2.json'), 'utf8'));
 //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 //const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable2floor3.json'), 'utf8'));
 //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-
-//trader
-
-const foodTrader = point(35.90625, 71.5);
-let traderTraderRef: TraderMethods;
-
-
-const createFoodTrader = (x: number, y: number, holiday: Holiday, map: ServerMap, add: (serverEntity: ServerEntity) => ServerEntity) => {
-	const trader = createTrade(x, y, map);
-	trader.updateTrades(foodItemTrade, lFoodTraderMessage);
-	let info = '';
-	if (holiday === Holiday.Halloween) {
-		info = 'IBK0h2KeQBdRMCTnyI48HA1KSUrfYiOSYTrMhhf/rhLGawDGaACIb0U5HA+EcEd1m83M4/1LY4F7IJUEEAAVggEAA24AJ+AAYAB0FIQsEpSwilKCkMhjk4AGIQqAYxjHMjhIY8AAwAoBQgIQWCVLZgBWtA4hCteQpCghGAAShIA=';
-	} else {
-		info = 'IBS0h2KeQBdRMCTnyI48HA3///86RmJNVHtHV3ySYTrMhhf/rhLGawDGaACIb0U5HA+EcEd1m83M4/1LY4F7IJUEEAAVggEAA24AJ+AAYAB0FIQsEpSwilKCkADE4AHIQqAhCEGQjhIk0AAwAoBUoIQWC2NdgBXvBAhCviQpCglOQAUlQA==';
-	}
-	const npc = createNpc(x, y, 'Muffin Time', 'right', info, add, false, client => openClientTrade(client, traderTraderRef.trader));
-	npc.state = setPonyState(npc.state, EntityState.FacingRight);
-
-	const dialogue = createSpeechDialogue({
-		...muffinTimeDialogues,
-		entity: npc,
-	});
-
-	const region = npc.region;
-	if(region) {
-		const update: EntityUpdateBase ={
-			entity: npc,
-			flags: UpdateFlags.State
-		};
-		for (let i = 0; i < region.clients.length; i++) {
-			pushUpdateEntityToClient(region.clients[i], update);
-		}
-	}
-
-	npc.serverUpdate = (delta) => {
-		dialogue.update(delta);
-	};
-};
 
 
 function removeSeasonalObjects(world: World, map: ServerMap) {
@@ -98,7 +56,6 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 	function addEntities(entities: ServerEntity[]) {
 		return entities.map(add);
 	}
-	createFoodTrader(foodTrader.x, foodTrader.y, world.holiday, map, add);
 	const catWaypoints = [
 		point(49.73, 80.69),
 		point(47.52, 83.39),
@@ -271,41 +228,6 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 
 		add(entities.confetti4(-32.78125, -29.75));
 	}
-	const addOvermare = (x: number, y: number) => {
-		let info= '';
-		if (isChristmas || isNewYears) {
-			info = 'IBP08/SEymvxs8+4kL/l5eWpDg40TGM2W36KpMZsaGa/s043LUlhYWEb/xI+xgDkKmPtqse2SpeMJ493hKQIRhAJuACf/AAOAAdMLgZCfPFRyEJ/WDMkJ+CAYRwwBTGMX5OAB4RRWBCVLX/AKipnBCCwa57/mCEYyBCc5AhOcgAhIA==';
-		} else if (isHalloween) {
-			info = 'IBX08/SEymvxs8+4kL9JSEnhYh70uCY7OztAVXVGU3SKpMZsaGa/s043LUlhYWEb/xI+xgDkKmPtqse2SpeMJ493hKQIRhAJuACf/AAOAAdMLgZCfPFRyEJ/WDMkJ+CAYQgsCmOjycAEwiioClsa1X8AqCmO4IQWD4Rj8wSnOgJVrQEq1oAEqA==';
-		} else {
-			info = 'IBH08/SEymvxs8+4kL80TGM2W36KpMZsaGa/s043LUlhYWEb/xI+xgDkKmPtqse2SpeMJ493hKQIRhAJuACf/AAOAAdMLgZCfPFRyEJ/WDMkJ+CAYCcACwiisBjoSn+AVFCuCEFgtjW/MDnvgB0YwA6MYAA6AA==';
-		}
-		const npc = createNpc(x, y, 'Overmare',  'none', info, add);
-		if(npc.serverFlags) {
-			npc.serverFlags! |= ServerFlags.Seasonal;
-		} else {
-			npc.serverFlags = ServerFlags.Seasonal;
-		}
-		npc.state = setPonyState(npc.state, EntityState.PonySitting);
-		npc.state |=  EntityState.FacingRight;
-		npc.options = { npc : true };
-		const dialogues = createRandomDialogue(isHalloween ? {...overmareDialogueFullHalloween, entity: npc} : isChristmas ? {...overmareDialogueFullChristmas, entity: npc} : isNewYears ? {...overmareDialogueFullNewYear, entity: npc} : {...overmareDialogueFull, entity: npc});
-		const region = npc.region;
-		if(region) {
-			const update: EntityUpdateBase ={
-				entity: npc,
-				flags: UpdateFlags.State
-			};
-			for (let i = 0; i < region.clients.length; i++) {
-				pushUpdateEntityToClient(region.clients[i], update);
-			}
-		}
-
-		npc.serverUpdate = delta => {
-			dialogues.update(delta);
-		};
-	};
-	addOvermare(46.6875, 92.83333333333333);
 	add(createSignWithText(45.625, 92.08333333333333, 'Statuette', `Be Unwavering.`, entities.overmareWorkplaceStatuette));
 }
 
@@ -330,8 +252,12 @@ export function createStable2Map(world: World): ServerMap {
 	map.spawns.set('stableFloor2Right', rect(61, 65, 1, 0.25));
 
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
-	traderTraderRef = createTrade(foodTrader.x, foodTrader.y, map);
-	traderTraderRef.updateTrades(foodItemTrade, lFoodTraderMessage);
+	const npcs = [
+		createNPCMuffinTime(35.90625, 71.5, map, world),
+		createNPCOvermare(46.6875, 92.83333333333333, world)
+	];
+	npcs.forEach(npc => add(npc));
+
 	//doors
 	createStableDoor(39.5, 22, '', world, map);
 	createStableDoor(58.5, 22, '', world, map);
@@ -2609,7 +2535,10 @@ export function createStable2Map(world: World): ServerMap {
 		() => world.holiday === Holiday.NewYears));
 
 	updateStable2MapSeason(world, map, world.season, world.holiday);
-	map.updateMap = updateStable2MapSeason;
+	map.updateMap = (world: World, map: ServerMap, season: Season, holiday: Holiday) => {
+		updateStable2MapSeason(world, map, season, holiday);
+		npcs.forEach(npc => npc.onWorldStateChange(world, map, season, holiday));
+	};
 
 	ctrls.push(new ctrl.UpdateController(map));
 

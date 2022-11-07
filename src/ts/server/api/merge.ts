@@ -12,12 +12,12 @@ import {
 	AccountBase, MergeData, MergeAccountData, AccountState, AccountFlags, MergeHideData
 } from '../../common/adminInterfaces';
 import { kickFromAllServers } from './admin';
-import { convertToysToNewFormat } from '../playerUtils';
 import { InventoryItem, InventoryObject } from '../../common/interfaces';
 import { InventoriesHandler } from '../inventoriesHandler';
 import { addItemToInventory } from '../inventoryServerUtils';
 import { IClient } from '../serverInterfaces';
 import { INVENTORY_ROW_SIZE } from '../../common/constants';
+import { convertToysToNewFormat } from '../toys';
 
 function mergeBan(a: number | undefined, b: number | undefined): number {
 	return (a === -1 || b === -1) ? -1 : Math.max(a || 0, b || 0);

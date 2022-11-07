@@ -3,7 +3,7 @@ import { sample, random } from 'lodash';
 import { pathTo } from '../paths';
 import { World, goToMap } from '../world';
 import { createServerMap, deserializeMap, snapshotTiles, setTile, lockTile, lockTiles } from '../serverMap';
-import { TileType, Season, MapType, WallType, Holiday, MessageType, ServerFlags, MapFlags, LeaveReason, EntityFlags, EntityState, Point, TradeType, UpdateFlags, Trade, TradeData, TradeIntractableInterface, ExpressionExtra, Eye, Iris, Muzzle } from '../../common/interfaces';
+import { TileType, Season, MapType, WallType, Holiday, MessageType, ServerFlags, MapFlags, LeaveReason, EntityFlags, EntityState, Point, TradeType, UpdateFlags, ExpressionExtra, Eye, Iris, Muzzle } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
@@ -20,9 +20,8 @@ import {
 import { ServerEntity, IClient, ServerMap, NPC } from '../serverInterfaces';
 import { logger } from '../logger';
 import { getEntityTypeName, GhostAnimation, CatAnimation, DogDarkAnimation, SignIcon, knife } from '../../common/entities';
-import { holdItem, getNextToyOrExtra, teleportTo, unlockToy, toys, hasToyUnlocked } from '../playerUtils';
+import { holdItem, teleportTo } from '../playerUtils';
 import { hasFlag, point } from '../../common/utils';
-import { updateAccountState } from '../accountUtils';
 import { saySystem, sayToAll, sayToClientTest } from '../chat';
 import { MINUTE, SECOND, tileHeight } from '../../common/constants';
 import { setEntityName, updateEntityOptions, setEntityAnimation, updateEntityState, updateEntityVelocity, pushUpdateEntity } from '../entityUtils';
@@ -34,18 +33,20 @@ import { createSpeechDialogue } from '../dialogues';
 import { encryptInfo } from '../characterUtils';
 import { WallController } from '../controllers';
 import { createTrade, openClientTrade } from '../trade';
-import { allTrades, foodItemTrade } from '../tradeItems';
+import { allTrades } from '../tradeItems';
 import { setInterval } from 'timers';
 import { compressPony, compressPonyString, decompressPony, decompressPonyString } from '../../common/compressPony';
 import { SeededMath } from '../seededMath';
 import { DEFINED_RANDOM_SEED } from '../../generated/seededRandom';
-import { createDummyAI } from '../npc/dummyAI';
-import { PathFinder } from '../npc/pathFinder';
-import { createFollowNpc } from '../npc/followAI';
-import { DeadlyChaseNPC, ChaserBehavior, Spawnable } from '../npc/deadlyChaseNPC';
 import { holdWeapons } from '../../common/weapons/weaponCommon';
 import { invApple, invGrape, invKnife, invMeatStickEmpty, invOrange } from '../../common/inventory';
-import { createTestHealthNPC } from '../npc/healthTestAi';
+import { createTestHealthNPC } from '../npc/npcUtils/healthTestAi';
+import { ChaserBehavior, DeadlyChaseNPC, Spawnable } from '../npc/npcUtils/deadlyChaseNPC';
+import { createDummyAI } from '../npc/npcUtils/dummyAI';
+import { PathFinder } from '../npc/npcUtils/pathFinder';
+import { createFollowNpc } from '../npc/npcUtils/followAI';
+import { createNPCMuffinTime } from '../npc/NPCMuffinTime';
+import { getNextToyOrExtra } from '../toys';
 
 const copyMainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'copy3.json'), 'utf8'));
 const mainMapTiles = deserializeTiles(copyMainMapData.tiles);
@@ -292,151 +293,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		entities.forEach(e => add(e));
 	};
 
-	const createToyTrader = (x: number, y: number) => {
-		const traderMethods = createTrade(x, y, map);
-		const msg = 'Ya tired of collecting gifts?';
-		traderMethods.trader.message = msg;
-
-		const trades: Trade[] = traderMethods.trader.trades = [
-			{ type: TradeType.Toy, id: 'hat0', buyPrice: 0, name: 'hat'},
-			{ type: TradeType.Toy, id: 'hat1', buyPrice: 0, name: 'hat'},
-			{ type: TradeType.Toy, id: 'hat2', buyPrice: 0, name: 'hat'},
-			{ type: TradeType.Toy, id: 'hat3', buyPrice: 0, name: 'Hat pink' },
-
-			// snowpony
-			{ type: TradeType.Toy, id: 'snow_pony0',  buyPrice: 0, name: 'Snowpony' },
-			{ type: TradeType.Toy, id: 'snow_pony1', buyPrice:  0, name: 'Snowpony clothes' }, // clothes
-			{ type: TradeType.Toy, id: 'snow_pony3', buyPrice:  0, name: 'Snowpony evil' }, // evil
-			// gift
-			{ type: TradeType.Toy, id: 'stable_gift0', buyPrice: 0, name: 'Stable gift' },
-			{ type: TradeType.Toy, id: 'stable_gift1', buyPrice: 0, name: 'Stable gift' },
-			{ type: TradeType.Toy, id: 'stable_gift2', buyPrice: 0, name: 'Stable gift' },
-			{ type: TradeType.Toy, id: 'stable_gift3', buyPrice: 0, name: 'Stable gift' },
-			{ type: TradeType.Toy, id: 'stable_gift4', buyPrice: 0, name: 'Stable gift' },
-
-			// hanging thing
-			{ type: TradeType.Toy, id: 'bell',      buyPrice: 0, name: 'bell' },
-			{ type: TradeType.Toy, id: 'mistletoe', buyPrice: 0, name: 'MistelToe' },
-			{ type: TradeType.Toy, id: 'cookie',    buyPrice: 0, name: 'Cookie' },
-			{ type: TradeType.Toy, id: 'spider',    buyPrice: 0, name: 'Spider' },
-
-			{ type: TradeType.Toy, id: 'teddy0', buyPrice: 0, name: 'Teddy brown' },
-			{ type: TradeType.Toy, id: 'teddy1', buyPrice: 0, name: 'Teddy brown angel' },
-			{ type: TradeType.Toy, id: 'teddy2', buyPrice: 0, name: 'Teddy black' },
-			{ type: TradeType.Toy, id: 'teddy3', buyPrice: 0, name: 'Teddy black angel' },
-			{ type: TradeType.Toy, id: 'teddy4', buyPrice: 0, name: 'Teddy brown clothes' },
-			{ type: TradeType.Toy, id: 'teddy5', buyPrice: 0, name: 'Teddy black clothes' },
-			{ type: TradeType.Toy, id: 'teddy6', buyPrice: 0, name: 'Teddy white santa' },
-
-			{ type: TradeType.Toy, id: 'xmas_tree0', buyPrice: 0, name: 'XmasTree' },
-			{ type: TradeType.Toy, id: 'xmas_tree1', buyPrice: 0, name: 'XmasTree' },
-
-			{ type: TradeType.Toy, id: 'deer0', buyPrice: 0, name: 'Deer' },
-			{ type: TradeType.Toy, id: 'deer1', buyPrice: 0, name: 'Deer with clothes' },
-
-			{ type: TradeType.Toy, id: 'candy_horns0', buyPrice: 0, name: 'Candy horn' },
-			{ type: TradeType.Toy, id: 'candy_horns1', buyPrice: 0, name: 'Candy horns' },
-			{ type: TradeType.Toy, id: 'candy_horns2', buyPrice: 0, name: 'Candy horns' },
-
-			{ type: TradeType.Toy, id: 'start', buyPrice: 0, name: 'Star' },
-
-			{ type: TradeType.Toy, id: 'halo', buyPrice: 0, name: 'Halo' },
-
-			{ type: TradeType.Toy, id: 'kepler0', buyPrice: 0, name: 'Stable Kitty' },
-			{ type: TradeType.Toy, id: 'kepler1', buyPrice: 0, name: 'Stable Kitty Halloween' },
-			{ type: TradeType.Toy, id: 'kepler2', buyPrice: 0, name: 'Stable Kitty xmas' },
-
-			{ type: TradeType.Toy, id: 'cap',      buyPrice: 0, name: 'Cap' },
-			{ type: TradeType.Toy, id: 'landmine', buyPrice: 0, name: 'Landmine' },
-			{ type: TradeType.Toy, id: 'grenade',  buyPrice: 0, name: 'Grenade' },
-			{ type: TradeType.Toy, id: 'raven',    buyPrice: 0, name: 'Raven' },
-
-			{ type: TradeType.Toy, id: 'radroach', buyPrice: 0, name: 'Radroach' },
-
-			{ type: TradeType.Toy, id: 'pumpkin',    buyPrice: 0, name: 'Pumpkin' },
-			{ type: TradeType.Toy, id: 'jacko',    buyPrice: 0, name: 'Jacko' },
-			{ type: TradeType.Toy, id: 'bloodwing',    buyPrice: 0, name: 'Bloodwing' },
-		];
-		if (trades.length !== toys.length) {
-			throw new Error('Incorrectly specified toys');
-		}
-
-		// auto generate prices
-		const priceMultiplayer = 12;
-		const basePrice = 2;
-		const highestMultiplier = [...toys].sort((a, b) => a.multiplier < b.multiplier ? 1 : -1)[0].multiplier;
-		for (let i = 0; i < trades.length; i++) {
-			if (toys[i]) {
-				const m = highestMultiplier - toys[i].multiplier;
-				trades[i].buyPrice = Math.round((m * priceMultiplayer) + basePrice);
-			}
-		}
-
-		// set types
-		for (let i = 0; i < trades.length; i++) {
-			if (toys[i]) {
-				trades[i].entity = toys[i].type;
-			}
-		}
-		// prefix toys with their id numbers
-		for (let i = 0; i < trades.length; i++) {
-			if (trades[i].name) {
-				trades[i].name = `${i + 1}: ${trades[i].name}`;
-			}
-		}
-
-		const interactMethod = (client: IClient) => {
-			const collectedToys = client.account.state && client.account.state.toys;
-			const filteredToys = trades.filter((_, i) => !hasToyUnlocked(toys[i].type, collectedToys));
-
-			if (!filteredToys.length) {
-				return saySystem(client, `You have unlocked all the toys!`);
-			}
-
-			const tradeData: TradeData = {
-				id: traderMethods.trader.id,
-				trades: filteredToys,
-			};
-
-			tradeData.message = msg;
-
-			const interactableData: TradeIntractableInterface = {
-				type: 'trade',
-				data: tradeData
-			};
-			client.interactableInterface(interactableData);
-		};
-
-		traderMethods.trader.onTrade = (event) => {
-			if (event.sell)
-				return;
-			const client = event.client;
-			const collectedToys = client.account.state && client.account.state.toys;
-			const index = trades.indexOf(event.trade) + 1;
-			client.interactableInterface(undefined);
-			if (hasToyUnlocked(index, collectedToys)) {
-				event.preventDefault();
-				saySystem(client, `You already have this toy unlocked`);
-				interactMethod(client);
-				return;
-			} else {
-				updateAccountState(client.account, state => {
-					state.toys = unlockToy(index, state.toys);
-				});
-				saySystem(client, `Bought ${event.trade.name || ''}`);
-				interactMethod(client);
-			}
-		};
-
-		const entities = createTradeNpc(x, y,
-			'The toy trader', 'IAdNOAb/cwDgtXxCMSW3rGhSOgAE/wR7AJUAIAAMyE3ABPwADAANQAOCAYIBAJwAgRQElgAGAwuCEAOA',
-			interactMethod
-		);
-
-		entities.forEach(e => add(e));
-	};
-
-
 	// Highly experimental code
 	const createCustomTrader = (x: number, y: number) => {
 		const withHat = 'IAnO5f8BAL+zmW3WvJHz5aux1v8nOF////8GW6t7AJUAcAAIxAlYAJ+AAYABrhgDRFWYEhrJDAGamaCEgsKYoB4iAAQxQExEzAGSYAA=';
@@ -552,22 +408,12 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	};
 
 	const createFoodTrader = (x: number, y: number) => {
-		const trader = createTrade(x, y, map);
-		const msg = 'Foods';
-
-		trader.updateTrades(foodItemTrade, msg);
-
-		const entities = createTradeNpc(x, y,
-			'The food dealer', 'IAjMxz3/AACyi1ZCMSWRkZG3rGhSOgAE/wR7AJUAIAAMxAm4AJ+AAYABqAA4IBggEE8LBEVCcAECKAiNAAMBhXCEAIAA',
-			client => openClientTrade(client, trader.trader));
-
-		entities.forEach(e => add(e));
+		add(createNPCMuffinTime(x, y, map, world));
 	};
 
 
 	createInventoryTrader(42, 29);
 	createCustomTrader(45, 29);
-	createToyTrader(48, 29);
 	createFoodTrader(51, 29);
 
 	// function donateCaps(_: any, client: IClient) {

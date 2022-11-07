@@ -2,10 +2,10 @@ import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators, createNpc, removeSeasonalObjects } from '../mapUtils';
+import { addSpawnPointIndicators,  removeSeasonalObjects } from '../mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { WallController, UpdateController } from '../controllers';
-import { TileType, MapType, WallType, ServerFlags, Holiday, Season, EntityState, Point  } from '../../common/interfaces';
+import { TileType, MapType, WallType, ServerFlags, Holiday, Season } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import { give, createHoverVoid, createCoolDownGive } from '../controllerUtils';
@@ -15,73 +15,13 @@ import { placeInRow, xmasTree } from '../mapBuildings';
 import { holdableMap } from '../../common/inventory';
 import { saySystem } from '../chat';
 import { lYouHaveToDropItemBefPick } from '../langServer';
-import { bartenderDialogueFull, createRandomDialogue } from '../dialogues';
-import { random } from 'lodash';
-import { updateEntityVelocity, updateEntityState, setEntityAnimation } from '../entityUtils';
-import { createTrade, openClientTrade } from '../trade';
-import { alcoholTradeItems } from '../tradeItems';
 import { alcoholShelfItems, createPickableInteraction } from '../pickableIntractable';
-import { lBartenderMessage, lDrinksCabinet } from '../localization/langMaps';
+import { lDrinksCabinet } from '../localization/langMaps';
+import { createNPCWhiskeyShot } from '../npc/NPCWhiskeyShot';
 
 //import { setEntityName } from '../entityUtils';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'saloon.json'), 'utf8'));
-
-export function createWhiskeyShot(waypoints: Point[], map: ServerMap, add: (e : ServerEntity) => ServerEntity) {
-	const { x, y } = waypoints[0];
-	const traderMethods = createTrade(waypoints[1].x, waypoints[1].y, map);
-	traderMethods.updateTrades(alcoholTradeItems, lBartenderMessage);
-	const info = 'IBjUroJcOSrm2cSij0UiIiKUNzdzJyd8KyuGNDR6LS3f2cXPx63KwqjDup+ckW07OztORj+DNxvXrSRMTExhXlJHQDpCOzXGrk93pKQAUhAIAyAAV6ACf/AAOAAcIAG3RIHQbwhMUmV8EAwEEJCr4QaAtjXPD/GAEMUARoREJLn4YSLo1CEFG1+IAc+Xj+A=';
-	const npc = createNpc(x, y, 'Whiskey Shot', 'down', info, add, false, client => openClientTrade(client, traderMethods.trader));
-	//npc.options!.npcInteractBounds = rect(-20, -50, 50, 100);
-	npc.wayPoints = waypoints;
-
-	const npcSpeed = 2;
-
-	let waypoint = 0;
-	let sleepUntil = 0;
-	const dialogue = createRandomDialogue({
-		...bartenderDialogueFull,
-		entity: npc,
-	});
-
-	npc.serverUpdate = (delta, now) => {
-		dialogue.update(delta);
-		if (sleepUntil > now)
-			return;
-
-		let { x, y } = waypoints[waypoint];
-
-
-		const reachedX = Math.abs(npc.x - x) < 0.2;
-		const reachedY = Math.abs(npc.y - y) < 0.2;
-
-
-		if (reachedX && reachedY) {
-			const rand = Math.random();
-			updateEntityVelocity(npc, 0, 0, now);
-
-			if (rand < 0.9) {
-				//updateEntityState(entity, EntityState.PonyLying);
-				sleepUntil = now + 2;
-			} else {
-				waypoint = (waypoint + 1) % waypoints.length;
-				updateEntityState(npc, EntityState.PonySitting);
-				sleepUntil = now + random(4, 6, true);
-			}
-		} else {
-			const vx = reachedX ? 0 : (x < npc.x ? -npcSpeed : npcSpeed);
-			const vy = reachedY ? 0 : (y < npc.y ? -npcSpeed : npcSpeed);
-
-			if (npc.vx !== vx || npc.vy !== vy) {
-				updateEntityVelocity(npc, vx, vy, now);
-				setEntityAnimation(npc, EntityState.PonyWalking, vx === 0 ? undefined : vx > 0);
-			}
-		}
-		traderMethods.trader.x = npc.x;
-		traderMethods.trader.y = npc.y;
-	};
-}
 
 const shelfInteract = (x: number, y: number) => createPickableInteraction(x, y, alcoholShelfItems, lDrinksCabinet);
 
@@ -414,11 +354,11 @@ export function createSaloonMap(world: World): ServerMap {
 
 	//NPCs
 
-	createWhiskeyShot([
+	add(createNPCWhiskeyShot([
 		point(13, 5.375),
 		point(16.5, 5.375),
 		point(20, 5.375),
-	], map, add);
+	], map));
 
 	//add(entities.lanternOnWall(13, 4.25));
 

@@ -3,25 +3,25 @@ import { sample, random } from 'lodash';
 import { pathTo } from '../paths';
 import { World, goToMap } from '../world';
 import { createServerMap, deserializeMap, snapshotTiles, setTile, lockTile, lockTiles } from '../serverMap';
-import { TileType, Season, MapType, Holiday, MessageType, ServerFlags, MapFlags, EntityState, Action, EntityFlags, Point, UpdateFlags } from '../../common/interfaces';
+import { TileType, Season, MapType, Holiday, MessageType, ServerFlags, MapFlags } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
 	addSpawnPointIndicators, pickEntity,
-	pickCap, pickCapPurse, pickCapMedkit, createRadroach, removeSeasonalObjects, cycleEntity, createNpc, pickUpEntity, createAnimatedSkeleton, createLandmine, convertToKillable } from '../mapUtils';
+	pickCap, pickCapPurse, pickCapMedkit, createRadroach, removeSeasonalObjects, cycleEntity, pickUpEntity, createAnimatedSkeleton, createLandmine, convertToKillable } from '../mapUtils';
 import {
 	give, createWoodenFenceMaker, createBarberedFence, createParkFenceMaker, createStoneWallFenceMaker, createSign, createSignWithText,
 	createCoolDownGive
 } from '../controllerUtils';
-import { ServerEntity, IClient, ServerMap, NPC, EntityUpdateBase, KillableServerEntity } from '../serverInterfaces';
+import { ServerEntity, IClient, ServerMap, KillableServerEntity } from '../serverInterfaces';
 import { logger } from '../logger';
 import { getEntityTypeName, /* GhostAnimation,*/ DogDarkAnimation, CatAnimation,
-	ParticleRadiationAnimation, TraderAnimation, ravenAnimation } from '../../common/entities';
-import { holdItem, getNextToyOrExtra, teleportTo } from '../playerUtils';
+	ParticleRadiationAnimation, ravenAnimation } from '../../common/entities';
+import { holdItem, teleportTo } from '../playerUtils';
 import { point } from '../../common/utils';
 import { sayToAll } from '../chat';
 import { /*tileHeight,*/ SECOND, MINUTE, DAY } from '../../common/constants';
-import { setEntityName, updateEntityOptions, setEntityAnimation, updateEntityState, updateEntityVelocity, sendAction, pushUpdateEntityToClient } from '../entityUtils';
+import { setEntityName, updateEntityOptions, setEntityAnimation } from '../entityUtils';
 //import { toWorldX } from '../../common/positionUtils';
 import { deserializeTiles } from '../../common/compress';
 import * as ctrl from '../controllers';
@@ -30,18 +30,16 @@ import { isNight, isNightTime } from '../../common/timeUtils';
 import {
 	placeInRow, partyhouse, tower, grave, woodenbridge, antennae, caveElevator, pierBridge, house2, house3, house4, house5, house6, house7, barracks, tent1brownlong, tent1blueshort, tent1greenlong, tent2blue, tent2green, tent2brown, tent3, cargo,
 } from '../mapBuildings';
-import { encryptInfo } from '../characterUtils';
 import { spawnGhoul, spawnDeathGrip } from '../serverUtils';
-import { dogDialogueFull, traderDialogueFull, traderDialogueFullWinter, createRandomDialogue, createSpeechDialogue, nitroExpressDialogues, sihayhamoDialogues } from '../dialogues';
-import { createTrade, openClientTrade, TraderMethods } from '../trade';
-import { meleeWeaponsTrade, rangedWeaponsTrade, explosiveWeapons, miscItems, lanternTradeItem, TradeDescription, mintAltsTradeItem, fixPriceTradeItemsXmas, fixPriceTradeItemsHalloween } from '../tradeItems';
-import { setPonyState } from '../../common/entityUtils';
-import { SeededMath } from '../seededMath';
-import { DEFINED_RANDOM_SEED } from '../../generated/seededRandom';
-import { lGunsTraderMessage, lTraderMessage } from '../localization/langMaps';
+import { dogDialogueFull, createRandomDialogue, } from '../dialogues';
+
 import { invWhiskey, invVodka, invMRE, invBanana, invApple, invPear, invMango, invMuffin, invLime, invCarrot, invLemon, invPizzaSpoiled, inv_medicine_carex } from '../../common/inventory';
-import { Spawnable, ChaserBehavior, DeadlyChaseNPC } from '../npc/deadlyChaseNPC';
+import { Spawnable, ChaserBehavior, DeadlyChaseNPC } from '../npc/npcUtils/deadlyChaseNPC';
 import { holdWeapons } from '../../common/weapons/weaponCommon';
+import { createNPCSihayhamo } from '../npc/NPCSihayhamo';
+import { createNPCNitroExpress } from '../npc/NPCNitroExpress';
+import { createNPCCopperCaps } from '../npc/NPCCopperCaps';
+import { getNextToyOrExtra } from '../toys';
 
 //const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'main1.json'), 'utf8'));
 const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'main1.json'), 'utf8'));
@@ -53,231 +51,7 @@ const mainMapTiles = deserializeTiles(mainMapData.tiles);
 	return entities.cookieTable(x, y + 0.5) as ServerEntity;
 }*/
 
-const seededRandomizer = new SeededMath(DEFINED_RANDOM_SEED);
-
-// Copper caps
 const copperCapsPos = point(38.375, 41.625);
-
-const traderLocation = point(copperCapsPos.x, copperCapsPos.y);
-let traderCooperCapsRef: TraderMethods;
-
-function updateTradesCopperCaps(holiday: Holiday) {
-	const trades = traderCooperCapsRef!.trader.trades;
-	const generated: TradeDescription[] = [];
-	const availableTrades: TradeDescription[] = miscItems
-		.filter(e => !trades.find(t => t.id === e.id))
-		.sort(() => seededRandomizer.random() > 0.5 ? 1 : -1) ;
-	const maxTrades = 5;
-	const len = availableTrades.length > maxTrades ? maxTrades : availableTrades.length;
-	for (let i = 0; i < len; i++) {
-		generated.push(availableTrades.pop()!);
-	}
-
-	let holidayTrades: TradeDescription[] = [];
-	if (holiday === Holiday.Christmas) {
-		const maxWinterTrades = 3;
-		const gen = [...fixPriceTradeItemsXmas]
-			.filter(e => !trades.find(t => t.id === e.id))
-			.sort(() => seededRandomizer.random() > 0.5 ? 1 : -1);
-
-		const len = gen.length > maxWinterTrades ? maxWinterTrades : gen.length;
-		for (let i = 0; i < len; i++) {
-			holidayTrades.push(gen.pop()!);
-		}
-	} else if (holiday === Holiday.Halloween) {
-		const gen = [...fixPriceTradeItemsHalloween];
-		holidayTrades.push(gen.pop()!);
-	}
-
-
-	const newTrades = [...generated, lanternTradeItem, mintAltsTradeItem, ...holidayTrades];
-	traderCooperCapsRef.updateTrades(newTrades, lTraderMessage, seededRandomizer);
-}
-
-function spawnCopperCaps(season: Season, holiday: Holiday,  add: (entity: ServerEntity) => ServerEntity) {
-	const { x, y } = copperCapsPos;
-	const entity = add(entities.npcTrader(x, y)) as NPC;
-	setEntityName(entity, 'Copper Caps');
-	if (holiday === Holiday.Halloween) {
-		entity.encryptedInfoSafe = encryptInfo('IAdwTBP/AACyfDM1NTVCMSVSOgAE/wR7AJUAIAAMyE3ABPwADAANQAOCAYIBBfAEJwAoQQBEBhcEIAcA');
-	} else if (season === (Season.Spring || Season.Winter)) {
-		entity.encryptedInfoSafe = encryptInfo('IA9wTBP/AAChUgeyfDNCMSWxi0zMr28wXxlfGSAvKCM+Pj4zJBq3rGg4LidSOgB7AJUAIAAMxAmoAJ+AADgAGoAESwCD4EisUwA8UJImMFCrWKAMRQoLvQwDAYXxAAIA');
-	} else {
-		entity.encryptedInfoSafe = encryptInfo('IAdwTBP/AACyfDNCMSW3rGhSOgAE/wR7AJUAIAAMyE3ABPwADAANQAOCAYIBBFAEJwAgRQElgAGAwuCEAOA=');
-	}
-	add(entities.npcTrader2(copperCapsPos.x - 0.78125, copperCapsPos.y + 0.875));
-
-	entity.options = { npc: true, npcInteract: true, npcInteractBounds: rect(-30, -10, 60, 50)};
-
-	const entityBlink = add(entities.npcTraderBlink(x, y));
-
-	let blinkDelay = 5;
-
-	entity.interact = (_, client) => openClientTrade(client, traderCooperCapsRef.trader);
-
-	const dialogues = createRandomDialogue(season === Season.Winter ? {...traderDialogueFullWinter, entity} : {...traderDialogueFull, entity});
-
-	entity.serverUpdate = delta => {
-		blinkDelay -= delta;
-		dialogues.update(delta);
-		if (blinkDelay < 0) {
-			setEntityAnimation(entityBlink, TraderAnimation.Blink);
-			blinkDelay = random(4, 6, true);
-		}
-	};
-}
-
-// Nitro express
-
-function spawnNitroExpress(season: Season, _holiday: Holiday, add: (e: ServerEntity) => ServerEntity) {
-	const { x, y } = gunsTraderPos;
-	let npcInfo = 'IBJ3aE+Iq1JlU0GjgmJIPDFRQDA9PT2eg2QnPRs3VkElQy8qOiY1Rje4n3gnPihMZ04cOR49XkB7AJIEIwgE1ABPwADAAPIMAMhTEyBgTkGOSGdRBAIAjBQSpcUAMRRUBrnwjKGAHBBAIA==';
-	if (season === Season.Winter || season === Season.Spring ) {
-		// TOFIX: Change info code!
-		npcInfo = 'IBN3aE+Iq1JlU0GjgmJIPDFRQDA9PT2eg2TGsXInPRs3VkElQy8qOiY1Rje4n3gnPihMZ04cOR49XkB7AJUEIAAIwgE1ABPwADAAPIMAMhTEyBgTkGOSGdRBAICmAEowUFLZFADUUVAc+EZTgigHRc5IQQCA'; //
-	} else {
-		npcInfo = 'IBJ3aE+Iq1JlU0GjgmJIPDFRQDA9PT2eg2QnPRs3VkElQy8qOiY1Rje4n3gnPihMZ04cOR49XkB7AJUEIAAcwgE1ABPwADAAPIMAMhTEyBgTkGOSGdRBAIAjBQSpcUAMRRUBrnwjKGAHBBAIAA==';
-	}
-	const npc = createNpc(x, y,
-		'Nitro Express', 'down', npcInfo,
-		add, true, client => openClientTrade(client, gunsTraderRef.trader));
-
-	npc.state = setPonyState(npc.state, EntityState.PonySitting);
-	const region = npc.region;
-	if (region) {
-		const update: EntityUpdateBase ={
-			entity: npc,
-			flags: UpdateFlags.State
-		};
-		for (let i = 0; i < region.clients.length; i++) {
-			pushUpdateEntityToClient(region.clients[i], update);
-		}
-	}
-
-	const dialogue = createSpeechDialogue({
-		...nitroExpressDialogues,
-		entity: npc,
-	});
-	holdItem(npc, entities.cigar2.type);
-
-	let sleepUntil = 0;
-	let yawn = 5;
-
-	npc.serverUpdate = (delta, now) => {
-		dialogue.update(delta);
-		yawn -= delta;
-
-		if (yawn < 0) {
-			sendAction(npc, Action.Yawn);
-			yawn = random(40, 180);
-		}
-
-		if (sleepUntil > now)
-			return;
-	};
-}
-
-// Nitro express
-const gunsTraderPos = point(22.5, 14.875);
-
-
-let gunsTraderRef: TraderMethods;
-
-function updateGunsTrades() {
-	const trades = gunsTraderRef.trader.trades;
-	const melee = meleeWeaponsTrade.filter(e => !trades.find(t => t.id === e.id)).sort(() => seededRandomizer.random() > 0.5 ? 1 : -1);
-	const ranged = rangedWeaponsTrade.filter(e => !trades.find(t => t.id === e.id)).sort(() => seededRandomizer.random() > 0.5 ? 1 : -1);
-	const explosive = explosiveWeapons
-		.filter(e => /*!trades.find(t => t.id === e.id) */ e) // need to have more than 3 explosive items;
-		.sort(() => seededRandomizer.random() > 0.5 ? 1 : -1);
-	melee.length = 2;
-	ranged.length = 4;
-	explosive.length = 2;
-
-	gunsTraderRef.updateTrades([...melee, ...ranged, ...explosive], lGunsTraderMessage, seededRandomizer);
-}
-
-// Sihayhamo
-
-export function createNpcGuard(waypoints: Point[], add: (e: ServerEntity) => ServerEntity) {
-	const { x, y } = waypoints[0];
-
-	const info = 'ICFHPjimTU3/AADnsln44eHkn5+NTEz24eHlvb+vZmmNTVDMqqpkKSnekpK0a2tANS5CNSNmV0MtJiZQRzxAOC0yMCYjHxnr0dHFk5MjICCRXQBEODRPT08iIiKKPTSVhW9nS0N+gJIAdAQAg5oAJ/8EACYgUBRh/kGwIJKL/GQhhvREwBFOP9DCQFDhgIIJwgADCwEiKWRQAnohIorywuklvgABfAbAMMsMM/EEKKbXIAABlsFAbcddef/ggJBDkEJFVNBCRVTA';
-	const npc = createNpc(x, y, 'Sihayhamo', 'none', info, add);
-
-	npc.wayPoints = waypoints;
-
-	npc.flags |= EntityFlags.NPC;
-	//here lies Death Grip 2020-2020 entity.encryptedInfoSafe = encryptInfo('IA9hSmyaRaT/rq5CeUdrWU87MCW+sqKxoKNANSovLy8lJSUbIxUwJBlNO1ZYTDyXhLKgqAADqIEByQAT/4ABwAD3gBOIA5IBg0igFZ4j5OAE0YKFVfigDKOEk7wADgGYdwj4hAGAIIAd4A==');
-	npc.encryptedInfoSafe = encryptInfo('ICFHPjimTU3/AADnsln44eHkn5+NTEz24eHlvb+vZmmNTVDMqqpkKSnekpK0a2tANS5CNSNmV0MtJiZQRzxAOC0yMCYjHxnr0dHFk5MjICCRXQBEODRPT08iIiKKPTSVhW9nS0N+gJIAdAQAg5oAJ/8EACYgUBRh/kGwIJKL/GQhhvREwBFOP9DCQFDhgIIJwgADCwEiKWRQAnohIorywuklvgABfAbAMMsMM/EEKKbXIAABlsFAbcddef/ggJBDkEJFVNBCRVTA');
-	npc.options = { npc: true };
-	const npcSpeed = 1.75;
-	//holdItem(entity, getEntityType('combat-knife-blood'));
-
-	let waypoint = 0;
-	let sleepUntil = 0;
-	let headTurn = 5;
-	let headTurned = 666;
-
-	const dialogue = createRandomDialogue({
-		...sihayhamoDialogues,
-		entity: npc,
-	});
-
-
-	npc.serverUpdate = (delta, now) => {
-		dialogue.update(delta);
-		headTurn -= delta;
-		headTurned -= delta;
-
-		if (headTurn < 0) {
-			updateEntityState(npc, npc.state ^ EntityState.HeadTurned);
-			headTurn = 666;
-			headTurned = random(1, 4);
-		}
-		if (headTurned < 0) {
-			updateEntityState(npc, npc.state ^ EntityState.HeadTurned);
-			headTurn = random(10, 30);
-			headTurned = 666;
-		}
-
-		if (sleepUntil > now)
-			return;
-
-		let { x, y } = waypoints[waypoint];
-
-		const reachedX = Math.abs(npc.x - x) < 0.2;
-		const reachedY = Math.abs(npc.y - y) < 0.2;
-
-		if (reachedX && reachedY) {
-			const rand = Math.random();
-			updateEntityVelocity(npc, 0, 0, now);
-
-			if (rand < 0.9) {
-				//updateEntityState(entity, EntityState.PonyLying);
-				sleepUntil = now + 2;
-			} else {
-				waypoint = (waypoint + 1) % waypoints.length;
-				sleepUntil = now + random(4, 6, true);
-			}
-		} else {
-			const vx = reachedX ? 0 : (x < npc.x ? -npcSpeed : npcSpeed);
-			const vy = reachedY ? 0 : (y < npc.y ? -npcSpeed : npcSpeed);
-
-			if (npc.vx !== vx || npc.vy !== vy) {
-				updateEntityVelocity(npc, vx, vy, now);
-				setEntityAnimation(npc, EntityState.PonyWalking, vx === 0 ? undefined : vx > 0);
-			}
-		}
-	};
-}
-
-
-function regenerateTrades(holiday: Holiday) {
-	updateTradesCopperCaps(holiday);
-	updateGunsTrades();
-}
-
 function addSeasonalObjects(world: World, map: ServerMap, season: Season, holiday: Holiday) {
 	const isWinter = season === Season.Winter;
 	const isAutumn = season === Season.Autumn;
@@ -683,10 +457,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.leaves1(82.625, 5.417));
 		add(entities.leaves2(138.188, 3.750));
 	}
-
-	spawnCopperCaps(world.season, world.holiday, add);
-	spawnNitroExpress(world.season, world.holiday, add);
-
 
 	if (isWinter) {
 		add(entities.snowGraveyard1(149.875, 98.125));
@@ -1413,7 +1183,6 @@ function updateMainMapSeason(world: World, map: ServerMap, season: Season, holid
 	}
 }
 
-let rollingTrades = false;
 export function createMainMap(world: World): ServerMap {
 	const mapSize = 20;
 	const map = createServerMap('main', MapType.None, mapSize, mapSize, TileType.Grass);
@@ -1465,16 +1234,27 @@ export function createMainMap(world: World): ServerMap {
 	map.spawns.set('manhole-bottomright', rect(119.5, 125.25, 2, 1.25));
 	map.spawns.set('manhole-topright', rect(126.875, 45.5, 2, 1.25));
 
-	traderCooperCapsRef = createTrade(traderLocation.x, traderLocation.y, map);
-	gunsTraderRef = createTrade(gunsTraderPos.x, gunsTraderPos.y, map);
+	// npcs
+	const npcs = [
+		createNPCSihayhamo([
+			point(24.5, 16.6),
+			point(25, 19),
+			point(20.52, 18.6),
+			point(24.67, 23.1),
+			point(18.94, 22.79),
+			point(21.17, 22.77),
+			point(23.38, 20.04),
+			point(19.89, 19.38),
+			point(17.88, 16.75),
+		]),
+		createNPCNitroExpress(22.5, 14.875, map, world, DAY),
+	];
+	npcs.forEach(npc => add(npc));
 
-	if (!rollingTrades) {
-		setInterval(() => {
-			regenerateTrades(world.holiday);
-		}, DAY);
-		regenerateTrades(world.holiday);
-		rollingTrades = true;
-	}
+	const copperCaps = createNPCCopperCaps(copperCapsPos.x, copperCapsPos.y, map, world, DAY);
+	npcs.push(copperCaps.npc);
+	add(copperCaps.npc);
+	copperCaps.entities.forEach(e => add(e));
 
 	// tiles
 
@@ -2085,17 +1865,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.gunsmithRifle(22.6875, 14.917));
 	add(entities.gunsmithMess(21.53125, 14.5));
 
-	createNpcGuard([
-		point(24.5, 16.6),
-		point(25, 19),
-		point(20.52, 18.6),
-		point(24.67, 23.1),
-		point(18.94, 22.79),
-		point(21.17, 22.77),
-		point(23.38, 20.04),
-		point(19.89, 19.38),
-		point(17.88, 16.75),
-	], add);
+
 	add(entities.trigger4x4(16.5, 15.75));
 	add(entities.trigger4x4(20.5, 15.75));
 	add(entities.trigger4x4(16.5, 19.75));
@@ -5384,7 +5154,10 @@ export function createMainMap(world: World): ServerMap {
 	}));
 
 	updateMainMapSeason(world, map, world.season, world.holiday);
-	map.updateMap = updateMainMapSeason;
+	map.updateMap = (world, map, season, holiday) => {
+		updateMainMapSeason(world, map, season, holiday);
+		npcs.forEach(npc => npc.onWorldStateChange && npc.onWorldStateChange(world, map, season, holiday));
+	};
 
 	map.controllers.push(new FlyingCritterController(world, map, entities.spritebot, 2, 6, () => true, true));
 	ctrls.push(new ctrl.FlyingCritterController(

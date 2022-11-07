@@ -20,7 +20,7 @@ import { spawnGhoul } from '../serverUtils';
 import { placeInColumn } from '../mapBuildings';
 import { inv_wpn_melee_unique_krivbekhavi, invRose, invMRE, invBanana, invApple, invPear, invMango, invMuffin, invLime, invCarrot, invLemon, inv_medicine_carex } from '../../common/inventory';
 import { holdWeapons } from '../../common/weapons/weaponCommon';
-import { ChaserBehavior, createTriggerPoint, DeadlyChaseNPC, Spawnable, SpawnableEntity } from '../npc/deadlyChaseNPC';
+import { ChaserBehavior, createTriggerPoint, DeadlyChaseNPC, Spawnable, SpawnableEntity } from '../npc/npcUtils/deadlyChaseNPC';
 
 //const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'sewersExpanded.json'), 'utf8'));
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'sewers.json'), 'utf8'));
@@ -560,25 +560,25 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 			new DeadlyChaseNPC(tier1Encounter, map, world, behaviourLow),
 			new DeadlyChaseNPC(tier1Right, map, world, behaviourLow),
 			new DeadlyChaseNPC(tier1Left, map, world, behaviourLow),
-	
+
 			// Tier 2
 			new DeadlyChaseNPC(tier2lochness, map, world, behaviourMed),
 			new DeadlyChaseNPC(tier2triplecage, map, world, behaviourMed),
 			new DeadlyChaseNPC(tier2doubleHorizontal, map, world, behaviourMed),
 			new DeadlyChaseNPC(tier2preguard, map, world, behaviourMed),
 			new DeadlyChaseNPC(tier2doubleCorner, map, world, behaviourMed),
-	
+
 			// Tier 3
 			new DeadlyChaseNPC(tier3doubleCornerGuard, map, world, behaviourHigh),
 			new DeadlyChaseNPC(tier3gripWithGuard, map, world, behaviourHigh),
 			new DeadlyChaseNPC(tier3guard, map, world, behaviourHigh),
-	
+
 			// Lochness1
 			new DeadlyChaseNPC(lochness1, map, world, behaviourMed),
 			new DeadlyChaseNPC(lochness3, map, world, behaviourMed),
-	
+
 			new DeadlyChaseNPC(tierGrip, map, world, behaviourGrip),
-	
+
 			//randomized triggers
 			new DeadlyChaseNPC(spawnableRandomArea1, map, world, behaviourLow),
 			new DeadlyChaseNPC(spawnableRandomArea2, map, world, behaviourLow),
@@ -2044,7 +2044,7 @@ export function createSewersMap(world: World): ServerMap {
 
 	updateSewersMapSeason(world, map, world.season, world.holiday);
 	map.updateMap = updateSewersMapSeason;
-	
+
 
 	return map;
 }

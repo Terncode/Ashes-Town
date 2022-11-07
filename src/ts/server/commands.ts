@@ -14,11 +14,11 @@ import { parseExpression, expression } from '../common/expressionUtils';
 import { filterBadWords } from '../common/swears';
 import { randomString } from '../common/stringUtils';
 import {
-	getCounter, getCollectedToysCount, holdItem, playerBlush, exprLock,
+	getCounter, holdItem, playerBlush, exprLock,
 	setEntityExpression, execAction, teleportTo, shootConfetti, setDrunk, drinkBeverage,
 	drunkAnimation, getDrunkenness, togglePlayerLove, togglePlayerCry, togglePlayerSleep, applyDrunkExpression,
 	isValidMapForEditing, generateLimitMessage, getMapObjectLimit, mapEditableObjectLimit, getMapWallLimit, mapEditableWallLimit,
-	togglePlayerDrunk, eatHeldItem, isDrink, isEatable, killPlayer, hasToyUnlocked, toys, clearEffects
+	togglePlayerDrunk, eatHeldItem, isDrink, isEatable, killPlayer, clearEffects
 } from './playerUtils';
 import { ServerLiveSettings, GameServerSettings } from '../common/adminInterfaces';
 import { isCommand, processCommand, clamp, flatten, includes, randomPoint, parseSeason, parseHoliday, removeItem } from '../common/utils';
@@ -46,6 +46,7 @@ import { inventoryStoreHoldableItem } from './inventoryServerUtils';
 import { inventoryItems } from '../common/inventory';
 import { InventoriesHandler } from './inventoriesHandler';
 import { clearMap, deserializeMap, SerializedMap, serializeMap, serializeMapIgnore } from './mapSaving';
+import { getCollectedToysCount, hasToyUnlocked, toysCount } from './toys';
 
 export interface CommandContext {
 	world: World;
@@ -1000,7 +1001,7 @@ export function createCommands(world: World): Command[] {
 		}),
 		command(['toy'], '/toy <number> - hold toy', '', ({ }, client, message) => {
 			const type = clamp(parseInt(message, 10) || 0, 0, Number.MAX_SAFE_INTEGER);
-			if (type > toys.length) {
+			if (type > toysCount) {
 				return saySystem(client, 'This toy doesn\'t exist');
 			}
 

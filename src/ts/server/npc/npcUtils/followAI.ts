@@ -1,17 +1,16 @@
-import { IClient, NPC, ServerMap } from '../serverInterfaces';
-import { World } from '../world';
-import * as entities from '../../common/entities';
-import { EntityFlags, Point } from '../../common/interfaces';
-import { encryptInfo } from '../characterUtils';
-import { fixPosition, moveTowards, setEntityName, stopMoving } from '../entityUtils';
-import { distance, distanceXY, last, point, pushUniq } from '../../common/utils';
+import { isEntityColliding } from '../../../common/collision';
+import { REGION_SIZE, PONY_SPEED_SPRINT } from '../../../common/constants';
+import { pony } from '../../../common/entities';
+import { EntityFlags, Point } from '../../../common/interfaces';
+import { pushUniq, distanceXY, point, distance, last } from '../../../common/utils';
+import { encryptInfo } from '../../characterUtils';
+import { fixPosition, moveTowards, setEntityName, stopMoving } from '../../entityUtils';
+import { ServerMap, NPC, IClient, ServerRegion } from '../../serverInterfaces';
+import { World } from '../../world';
 import { PathFinder } from './pathFinder';
-import { PONY_SPEED_SPRINT,  REGION_SIZE } from '../../common/constants';
-import { createRegionAround } from './aIUtils';
-import { isEntityColliding } from '../../common/collision';
 
 export function createFollowNpc(x: number, y: number, name: string, info: string, serverMap: ServerMap, world: World ) {
-	const entity = entities.pony(x, y) as NPC;
+	const entity = pony(x, y) as NPC;
 	entity.flags |= EntityFlags.NPC;
 	entity.encryptedInfoSafe = encryptInfo(info);
 	entity.options = { npc: true };
@@ -134,4 +133,25 @@ export function createFollowNpc(x: number, y: number, name: string, info: string
 
 	};
 	world.addEntity(entity, serverMap);
+}
+
+
+export function createRegionAround(serverMap: ServerMap, region?: ServerRegion) {
+	if (!region) {
+		return [];
+	}
+	const index = serverMap.regions.indexOf(region);
+	const topLeft =      serverMap.regions[index - serverMap.regionsX - 1];
+	const top =          serverMap.regions[index - serverMap.regionsX];
+	const topRight =     serverMap.regions[index - serverMap.regionsX + 1];
+
+	const left =         serverMap.regions[index - 1];
+	const middle =       serverMap.regions[index];
+	const right =        serverMap.regions[index + 1];
+
+	const bottomLeft =   serverMap.regions[index + serverMap.regionsX - 1];
+	const bottomMiddle = serverMap.regions[index + serverMap.regionsX  ];
+	const bottomRight =  serverMap.regions[index + serverMap.regionsX + 1];
+
+	return [topLeft, top, topRight, left, middle, right, bottomLeft, bottomMiddle, bottomRight].filter(e => e);
 }

@@ -1,9 +1,9 @@
-import { createNpc } from '../mapUtils';
-import { ServerEntity } from '../serverInterfaces';
-import { createNpcHealthHandler } from './aIUtils';
+import { ServerEntity } from '../../serverInterfaces';
+import { createNpc, createNpcHealthHandler } from './npcUtils';
+
 
 export function createTestHealthNPC(x: number, y: number, name: string,  info: string, add: (e: ServerEntity) => ServerEntity) {
-	const npc = createNpc(x, y, name, 'none', info, add);
+	const npc = createNpc(x, y, name, info);
 	const killableNPC = createNpcHealthHandler(npc, undefined, undefined, 100);
 
 	killableNPC.serverUpdate = () => {
@@ -13,4 +13,5 @@ export function createTestHealthNPC(x: number, y: number, name: string,  info: s
 		}
 		killableNPC.healthHandler.set(newHealth);
 	};
+	add(npc);
 }

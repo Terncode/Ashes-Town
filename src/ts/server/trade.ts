@@ -1,6 +1,6 @@
 import {  Trade, TradeData, TradeIntractableInterface, TradeType } from '../common/interfaces';
 import { ActiveTrader, IClient, ITradeEvent, ServerMap } from './serverInterfaces';
-import { distance } from '../common/utils';
+import { distance, removeItem } from '../common/utils';
 
 import { saySystem } from './chat';
 import { TradeDescription } from './tradeItems';
@@ -32,6 +32,12 @@ export function createTrade(x: number, y: number, map: ServerMap): TraderMethods
 		trader,
 		updateTrades: (tradeItems: TradeDescription[], message?: number | string, seededMath?: SeededMath) => updateTradersTrades(trader, tradeItems, message, seededMath),
 	};
+}
+
+export function removeTrader(trader: ActiveTrader) {
+	removeItem(traders, trader);
+	trader.id = 0;
+	trader.trades = [];
 }
 
 const seededRandomizer = new SeededMath(DEFINED_RANDOM_SEED5);

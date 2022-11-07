@@ -3,7 +3,7 @@ import { ClientActions } from '../client/clientActions';
 import {
 	Entity, ServerFlags, AccountSettings, NotificationFlags, Expression, Camera, SayData, Region, TileUpdate,
 	Rect, IMap, MapType, TileType, MapState, UpdateFlags, Action, EntityOrPonyOptions, EntityPlayerState, MapFlags,
-	HistoryActionResult, WallType, Point, Pony, Holiday, Season, CreateEntityMethod, RoleState, Trade, InventoryObject, SupporterData, PickableData
+	HistoryActionResult, WallType, Point, Pony, Holiday, Season, CreateEntityMethod, RoleState, Trade, InventoryObject, SupporterData, PickableData, PonyOptions, NPCOptions
 } from '../common/interfaces';
 import { IAccount, ICharacter, ID, UpdateAccount } from './db';
 import { AccountUpdate, CharacterState, GameServerSettings, OriginInfo, Suspicious } from '../common/adminInterfaces';
@@ -375,7 +375,11 @@ export interface ServerEntity extends Entity {
 	reset?: () => void;
 }
 
-export type NPC = Omit<(ServerEntity & Pony), 'client'>;
+export interface NPC extends Omit<(ServerEntity & Pony), 'client'> {
+	options: PonyOptions & NPCOptions;
+	destroy?: (world: World) => void;
+	onWorldStateChange: (world: World, map: ServerMap, season: Season, holiday: Holiday) => void;
+}
 
 export interface ServerEntityWithClient extends ServerEntity {
 	client: IClient;

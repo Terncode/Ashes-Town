@@ -12,13 +12,14 @@ import { TileType, MapType, MapFlags, Season, Holiday, ServerFlags } from '../..
 import { rect } from '../../common/rect';
 import { /*createAddLight, createSignWithText, createBoxOfLanterns*/ createWoodenFenceMaker } from '../controllerUtils';
 import { setEntityName, updateEntityOptions, setEntityAnimation } from '../entityUtils';
-import { getNextToyOrExtra /*, holdItem*/ } from '../playerUtils';
+import { /*, holdItem*/ } from '../playerUtils';
 //import { tileWidth, tileHeight } from '../../common/constants';
 import { LightController, UpdateController } from '../controllers';
 import { resetRegionUpdates } from '../serverRegion';
 import { point } from '../../common/utils';
 import { ParticleRadiationAnimation } from '../../common/entities';
 import { partyhouse, pierBridge, tent2blue, woodenbridge, tent3 } from '../mapBuildings';
+import { getNextToyOrExtra } from '../toys';
 
 const islandMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'island.json'), 'utf8'));
 

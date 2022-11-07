@@ -1,8 +1,8 @@
-import { isEntityColliding } from '../../common/collision';
-import { REGION_SIZE } from '../../common/constants';
-import { Point } from '../../common/interfaces';
-import { distance, distanceXY, includes, point, pushUniq, removeItem } from '../../common/utils';
-import { ServerMap } from '../serverInterfaces';
+import { isEntityColliding } from '../../../common/collision';
+import { REGION_SIZE } from '../../../common/constants';
+import { Point } from '../../../common/interfaces';
+import { distance, distanceXY, includes, point, pushUniq, removeItem } from '../../../common/utils';
+import { ServerMap } from '../../serverInterfaces';
 
 
 // NOTE: This is not optimized and should not be used for future NPCs

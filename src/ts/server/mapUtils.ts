@@ -1,6 +1,6 @@
-import { ServerEntity, ServerMap, IClient, NPC, CreateEntityDescription } from './serverInterfaces';
+import { ServerEntity, ServerMap, IClient, CreateEntityDescription } from './serverInterfaces';
 import { World } from './world';
-import { Rect, SignEntityOptions, MessageType, CreateEntityMethod, PonyOptions, Point, EntityFlags, ServerFlags, Entity, MapFlags, CreateMirrorEntity } from '../common/interfaces';
+import { Rect, SignEntityOptions, MessageType, CreateEntityMethod, PonyOptions, Point, ServerFlags, Entity, MapFlags, CreateMirrorEntity } from '../common/interfaces';
 import { roundPosition } from '../common/positionUtils';
 import { getRegionGlobal, isEntityInBounds } from '../common/worldMap';
 import { /*getEntityType, */ AnimatedSkeletonAnimation, landmineAnimation, stableDoorAlarmAnimation, stableDoorAnimation } from '../common/entities';
@@ -17,8 +17,6 @@ import { random, sample, clamp, noop } from 'lodash';
 import { findEntities } from './serverMap';
 import { randomPosition } from './controllers/collectableController';
 import { bloatSpriteAnimation, RadroachAnimation, DogBrightAnimation, StableKittyAnimation, StableKittyXmasAnimation } from '../common/entities';
-import { encryptInfo } from './characterUtils';
-import { rect } from '../common/rect';
 import { UpdateController } from './controllers';
 import { createTrade, openClientTrade } from './trade';
 import * as inv from '../common/inventory';
@@ -26,9 +24,9 @@ import { addItemToInventory } from './inventoryServerUtils';
 import { DefinedLocalization } from '../common/localization';
 import { TradeDescription } from './tradeItems';
 import { lDeathDoor, lDeathLandMine } from './localization/langMisc';
-import { createNpcHealthHandler } from './npc/aIUtils';
 import { isFacingRight, isInTheAir } from '../common/entityUtils';
 import { isEntityColliding } from '../common/collision';
+import { createNpcHealthHandler } from './npc/npcUtils/npcUtils';
 
 export type AddFunction = (entity: ServerEntity) => ServerEntity;
 export const worldForTemplates: any = {
@@ -951,46 +949,6 @@ export function createVendingMachine(x: number, y: number, type: 'left' | 'right
 
 		vending.interact = (_, c) => openClientTrade(c, traderMethods.trader);
 	}
-}
-
-export function createNpc(x: number, y: number, name: string, type: 'left' | 'right' | 'up' | 'down' | 'none', info: string, add: (e: ServerEntity) => ServerEntity, withCollider = false,  interact?: (client: IClient) => void) {
-	const entity = entities.pony(x, y) as NPC;
-	entity.flags |= EntityFlags.NPC;
-	entity.encryptedInfoSafe = encryptInfo(info);
-	entity.options = { npc: true };
-	setEntityName(entity, name);
-	if (interact) {
-		entity.options.npcInteract = true;
-		//entity.options.npcInteractBounds = rect(-20, -50, 50, 100);
-		entity.interact = (_, client) => interact(client);
-
-
-		switch(type) {
-			case 'left':
-				entity.options.npcInteractBounds = rect(20, -50, 70, 52);
-				break;
-			case 'right':
-				entity.options.npcInteractBounds = rect(-20, -50, 70, 52);
-				break;
-			case 'up':
-				entity.options.npcInteractBounds = rect(-30, -50, 62, 100);
-				break;
-			case 'down':
-				entity.options.npcInteractBounds = rect(-30, -50, 62, 100);
-				break;
-			case 'none':
-				break;
-		}
-	}
-	const entitiesToAdd: Entity[] = [entity];
-
-	if (withCollider) {
-		entitiesToAdd.push(entities.npcCollider(x, y));
-	}
-	for (const e of entitiesToAdd) {
-		add(e);
-	}
-	return entity as NPC;
 }
 
 interface SkeletonState {

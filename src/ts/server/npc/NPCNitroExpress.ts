@@ -1,0 +1,215 @@
+import { random } from 'lodash';
+import { cigar2 } from '../../common/entities';
+import { Action, EntityState, Holiday, MessageType, Season, UpdateFlags } from '../../common/interfaces';
+import { DEFINED_RANDOM_SEED } from '../../generated/seededRandom';
+import { createSpeechDialogue, Dialogue, SpeechDialogueDesc } from '../dialogues';
+import { pushUpdateEntityToClient, sendAction } from '../entityUtils';
+import { lGunsTraderMessage } from '../localization/langMaps';
+import { SeededMath } from '../seededMath';
+import { EntityUpdateBase, ServerMap } from '../serverInterfaces';
+import { createTrade, openClientTrade, removeTrader } from '../trade';
+import  * as inv from '../../common/inventory';
+import { addTrades, TradeDescription } from '../tradeItems';
+import { World } from '../world';
+import { createNpc } from './npcUtils/npcUtils';
+import { clearInterval } from 'timers';
+import { setPonyState } from '../../common/entityUtils';
+
+const NPC_NAME = 'Nitro Express';
+const DEFAULT_INFO = 'IBJ3aE+Iq1JlU0GjgmJIPDFRQDA9PT2eg2QnPRs3VkElQy8qOiY1Rje4n3gnPihMZ04cOR49XkB7AJUEIAAcwgE1ABPwADAAPIMAMhTEyBgTkGOSGdRBAIAjBQSpcUAMRRUBrnwjKGAHBBAIAA==';
+const WINTER_SPRING_INFO = 'IBN3aE+Iq1JlU0GjgmJIPDFRQDA9PT2eg2TGsXInPRs3VkElQy8qOiY1Rje4n3gnPihMZ04cOR49XkB7AJUEIAAIwgE1ABPwADAAPIMAMhTEyBgTkGOSGdRBAICmAEowUFLZFADUUVAc+EZTgigHRc5IQQCA';
+
+
+const nitroExpressDialogues: SpeechDialogueDesc = {
+	speech: [
+		[
+			{ message: 'If I\'ll hear you calling cartridges "bullets", I\'ll give you one for free, right between your eyes.', type: MessageType.NPC},
+			{ message: 'Shell is something you load inside a shotgun.', type: MessageType.NPC},
+			{ message: 'Slug is what\'s sometimes loaded inside that shell. A bullet, so to say.', type: MessageType.NPC},
+		],
+		[	{ message: 'Revolvers aren\'t pistols.', type: MessageType.NPC},
+			{ message: 'Magazines and clips are two different things, too.', type: MessageType.NPC},
+		],
+		[
+			{ message: 'Semi-auto means one shot per one pull.', type: MessageType.NPC },
+			{ message: 'Doesn\'t matter how long you pull it, it will only shoot once until the next pull.', type: MessageType.NPC },
+			{ message: 'Full-auto means it shoots as long as you pull. Fun, but mostly inconvenient.', type: MessageType.NPC},
+		],
+		[
+			{ message: 'Gas masks don\'t protect you from smoke.', type: MessageType.NPC },
+		],
+		[
+			{ message: 'You can\'t expect Lightbringer to do all the work.', type: MessageType.NPC, rare: 50},
+		],
+		[
+			{ message: 'An armed society is a polite society.', type: MessageType.NPC, rare: 75},
+		],
+	],
+	maxTime: 50,
+	minTime: 20,
+};
+const nitroExpressDialogueChristmas: Dialogue[] = [
+	{ message: 'Happy Hearth\'s Warming.', type: MessageType.NPC, rare: 75},
+];
+
+const nitroExpressDialogueFullChristmas: SpeechDialogueDesc = {
+	speech: [...nitroExpressDialogues.speech, ...(nitroExpressDialogueChristmas.map(e => [e]))],
+	maxTime: nitroExpressDialogues.maxTime,
+	minTime: nitroExpressDialogues.minTime,
+};
+
+export const meleeWeaponsTrade: TradeDescription[] = [
+	{ id: inv.invKnife.id,   sellPrice: { percentage: 0.3 }, buyPrice: {min: 1, max: 5} },
+	{ id: inv.invKnife2.id,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 1, max: 5} },
+	{ id: inv.invRazor.id,   sellPrice: { percentage: 0.3 }, buyPrice: {min: 1, max: 5} },
+	{ id: inv.invCleaver.id, sellPrice: { percentage: 0.3 }, buyPrice: {min: 1, max: 5} },
+	{ id: inv.invBoard.id,   sellPrice: { percentage: 0.3 }, buyPrice: {min: 1, max: 5} },
+
+	// { id: inv.invPoolcue.id,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 1, max: 5} }, // available in saloon
+
+	{ id: inv.invBat.id,           sellPrice: { percentage: 0.3 }, buyPrice: {min: 3, max: 8} },
+	{ id: inv.invBat2.id,          sellPrice: { percentage: 0.3 }, buyPrice: {min: 3, max: 8} },
+	{ id: inv.invBat3.id,          sellPrice: { percentage: 0.3 }, buyPrice: {min: 3, max: 8} },
+	{ id: inv.invBoard2.id,        sellPrice: { percentage: 0.3 }, buyPrice: {min: 3, max: 8} },
+
+	{ id: inv.invWrench.id,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 10} },
+	// { id: inv.invBaton.id,         sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 10} },
+	// { id: inv.invKitchenKnife.id,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 10} },
+	{ id: inv.invHatchet.id,       sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 10} },
+	{ id: inv.invHatchet2.id,      sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 10} },
+	{ id: inv.invMachete2.id,      sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 10} },
+	{ id: inv.invSickle.id,       sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 10} },
+	{ id: inv.invKnifeSpear.id,       sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 10} },
+	{ id: inv.invSpear.id,       sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 10} },
+	// { id: inv.invPan.id,           sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 10} },
+	// { id: inv.invPan2.id,          sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 10} },
+
+	{ id: inv.invSledgeHammer.id,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 10, max: 20} },
+	{ id: inv.invFireAxe.id,      sellPrice: { percentage: 0.3 }, buyPrice: {min: 10, max: 20} },
+	{ id: inv.invGolfclub.id,     sellPrice: { percentage: 0.3 }, buyPrice: {min: 10, max: 20} },
+	{ id: inv.invHockeyStick.id,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 10, max: 20} },
+	{ id: inv.invKatana.id,       sellPrice: { percentage: 0.3 }, buyPrice: {min: 10, max: 20} },
+	{ id: inv.invMachete.id,      sellPrice: { percentage: 0.3 }, buyPrice: {min: 10, max: 20} },
+
+	{ id: inv.invElectroProd.id,       sellPrice: { percentage: 0.3 }, buyPrice: {min: 25, max: 35} },
+
+	{ id: inv.invRipper.id,       sellPrice: { percentage: 0.3 }, buyPrice: {min: 30, max: 50} },
+	{ id: inv.invNukaSign.id,    sellPrice: { percentage: 0.3 }, buyPrice: {min: 30, max: 50} },
+	{ id: inv.invSparkleSign.id, sellPrice: { percentage: 0.3 }, buyPrice: {min: 30, max: 50} },
+	{ id: inv.invStopSign.id,    sellPrice: { percentage: 0.3 }, buyPrice: {min: 30, max: 50} },
+
+	//{ id: inv.invScythe.id,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 60, max: 90} },
+];
+
+addTrades(...meleeWeaponsTrade);
+
+export const rangedWeaponsTrade: TradeDescription[] = [
+	{ id: inv.invFlareGun.id,     sellPrice: { percentage: 0.3 }, buyPrice: {min: 3, max: 5} },
+	{ id: inv.invDiyPistol.id,   sellPrice: { percentage: 0.3 }, buyPrice: {min: 3, max: 5} },
+	{ id: inv.invDiyRevolver.id, sellPrice: { percentage: 0.3 }, buyPrice: {min: 3, max: 5} },
+	{ id: inv.invDiySmg.id,      sellPrice: { percentage: 0.3 }, buyPrice: {min: 3, max: 5} },
+	{ id: inv.inv10mmPistol.id,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 10, max: 20} },
+	{ id: inv.inv10mmSmg.id,     sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 8} },
+	{ id: inv.inv127mmPistol.id, sellPrice: { percentage: 0.3 }, buyPrice: {min: 10, max: 20} },
+	{ id: inv.inv9mmPistol.id,   sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 8} },
+	{ id: inv.inv9mmSmg.id,      sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 8} },
+	{ id: inv.inv44magnum.id,    sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 8} },
+
+	{ id: inv.invLaserPistol.id,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 30, max: 50} },
+	{ id: inv.invPlasmaPistol.id, sellPrice: { percentage: 0.3 }, buyPrice: {min: 30, max: 50} },
+];
+
+addTrades(...rangedWeaponsTrade);
+
+export const explosiveWeapons: TradeDescription[] = [
+	{ id: inv.invMolotov.id,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 10, max: 20} },
+	{ id: inv.invDynamite.id, sellPrice: { percentage: 0.3 }, buyPrice: {min: 10, max: 20} },
+	{ id: inv.invGrenade.id,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 10, max: 20} },
+];
+
+addTrades(...explosiveWeapons);
+
+export function createNPCNitroExpress(x: number, y : number, map: ServerMap, world: World, rollInterval: number) {
+	const seededRandomizer = new SeededMath(DEFINED_RANDOM_SEED);
+
+	const getInfo = (season: Season) => {
+		if (season === Season.Winter || season === Season.Spring) {
+			return WINTER_SPRING_INFO;
+		}
+		return DEFAULT_INFO;
+	};
+	const traderMethods = createTrade(x, y, map);
+
+	const updateTrades = () => {
+		const trades = traderMethods.trader.trades;
+		const melee = meleeWeaponsTrade.filter(e => !trades.find(t => t.id === e.id)).sort(() => seededRandomizer.random() > 0.5 ? 1 : -1);
+		const ranged = rangedWeaponsTrade.filter(e => !trades.find(t => t.id === e.id)).sort(() => seededRandomizer.random() > 0.5 ? 1 : -1);
+		const explosive = explosiveWeapons
+			.filter(e => /*!trades.find(t => t.id === e.id) */ e) // need to have more than 3 explosive items;
+			.sort(() => seededRandomizer.random() > 0.5 ? 1 : -1);
+		melee.length = 2;
+		ranged.length = 4;
+		explosive.length = 2;
+
+		traderMethods.updateTrades([...melee, ...ranged, ...explosive], lGunsTraderMessage, seededRandomizer);
+	};
+
+	updateTrades();
+
+	const getDialogues = (holiday: Holiday) => {
+		if (holiday === Holiday.Christmas) {
+			return createSpeechDialogue({...nitroExpressDialogueFullChristmas, entity: npc});
+		}
+		return createSpeechDialogue({...nitroExpressDialogues, entity: npc});
+	};
+
+	const intervalId = setInterval(updateTrades, rollInterval);
+
+	const npc = createNpc(x, y, NPC_NAME, getInfo(world.season), {
+		interact: {
+			fn: client => openClientTrade(client, traderMethods.trader),
+			interactType: 'down',
+		},
+		hold: cigar2.type,
+	});
+	npc.state = setPonyState(npc.state, EntityState.PonySitting);
+	let dialogue = getDialogues(world.holiday);
+
+
+	npc.onWorldStateChange = () => {
+		dialogue = getDialogues(world.holiday);
+		const region = npc.region;
+		if (region) {
+		    const update: EntityUpdateBase ={
+		        entity: npc,
+		        flags: UpdateFlags.State
+		    };
+		    for (let i = 0; i < region.clients.length; i++) {
+		        pushUpdateEntityToClient(region.clients[i], update);
+		    }
+		}
+	};
+
+	npc.destroy = () => {
+		clearInterval(intervalId);
+		removeTrader(traderMethods.trader);
+	};
+
+
+	let sleepUntil = 0;
+	let yawn = 5;
+
+	npc.serverUpdate = (delta, now) => {
+		dialogue.update(delta);
+		yawn -= delta;
+
+		if (yawn < 0) {
+			sendAction(npc, Action.Yawn);
+			yawn = random(40, 180);
+		}
+
+		if (sleepUntil > now)
+			return;
+	};
+	return npc;
+}
