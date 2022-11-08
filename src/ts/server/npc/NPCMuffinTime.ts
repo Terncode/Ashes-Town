@@ -37,7 +37,7 @@ export const muffinTimeDialogues: SpeechDialogueDesc = {
 			{ message: 'But since recently, the record is now 37.', type: MessageType.NPC},
 		],
 		[
-			{ message: 'You wouldn\'t sell me food from these walkin\' stinky zombies, would you?', type: MessageType.NPC, rare: 4},
+			{ message: 'You wouldn\'t sell me food from these walkin\' stinky zombies, would you?', type: MessageType.NPC, rare: 100}, // super rare
 		],
 	],
 	maxTime: 50, // seconds
