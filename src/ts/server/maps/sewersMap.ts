@@ -40,8 +40,9 @@ function removeSeasonalObjects(world: World, map: ServerMap) {
 		world.removeEntity(entity, map);
 	}
 }
-
+let deadlyChaseNpcRef: DeadlyChaseNPC[] = [];
 function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holiday: Holiday) {
+	deadlyChaseNpcRef.forEach(e => world.aiController.remove(e));
 	const isHalloween = holiday === Holiday.Halloween;
 
 	function add(entity: ServerEntity) {
@@ -554,8 +555,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 
 		add(entities.graffitiGrippa(47.75, 99));
 		add(entities.triggerManhole(61.5, 6.625)).trigger = (_, client) => goToMap(world, client, 'main', 'manhole-top');
-
-		[
+		deadlyChaseNpcRef = [
 			// Tier 1
 			new DeadlyChaseNPC(tier1Encounter, map, world, behaviourLow),
 			new DeadlyChaseNPC(tier1Right, map, world, behaviourLow),
@@ -591,7 +591,8 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 			new DeadlyChaseNPC(spawnableRandomArea9, map, world, behaviourLow),
 			new DeadlyChaseNPC(spawnableRandomAreaLochness1, map, world, behaviourMed),
 			new DeadlyChaseNPC(spawnableRandomAreaLochness2, map, world, behaviourMed),
-		].forEach(e => world.aiController!.add(e));
+		];
+		deadlyChaseNpcRef.forEach(e => world.aiController!.add(e));
 	} else {
 		//Spawn top
 		add(entities.sewersLadder(29, 60)); //boat
