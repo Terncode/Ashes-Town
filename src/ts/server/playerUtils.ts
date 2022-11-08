@@ -1052,11 +1052,7 @@ export function drinkBeverage(client: IClient) {
 	}
 	if (/*hasFlag(client.map.flags, MapFlags.EnableMelee) &&*/ options.hold) {
 		const n = healthFood.get(options.hold);
-		if (n > 0) {
-			const o =  Math.ceil(random(n * 0.75, n || 1));
-			const current = client.health.current + o;
-			client.health.set(current);
-		} else {
+		if (n) {
 			const o =  Math.floor(random(n * 0.75, n || 1));
 			const current = client.health.current + o;
 			client.health.set(current);
@@ -1346,10 +1342,11 @@ export function eatHeldItem(client: IClient) {
 		return saySystem(client, 'You cannot eat this item');
 	}
 
-	if (/*hasFlag(client.map.flags, MapFlags.EnableMelee) && */options.hold) {
+	if (/*hasFlag(client.map.flags, MapFlags.EnableMelee) && */options.hold) { // TODO: move into a function //NOTE: check drink beverage
 		const n = healthFood.get(options.hold);
 		if (n) {
-			const current = client.health.current + n;
+			const o =  Math.floor(random(n * 0.75, n || 1));
+			const current = client.health.current + o;
 			client.health.set(current);
 		}
 	}
