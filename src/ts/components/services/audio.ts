@@ -223,6 +223,7 @@ export class TrackPlayer {
 	private tracks: TrackWithSrc[] = [];
 	private preparing = false;
 	private interrupted = false;
+	private destroyed = false
 	constructor(private fade: boolean) {
 		this.fade;
 	}
@@ -233,6 +234,7 @@ export class TrackPlayer {
 	initTracks(tracks: string[]) {
 		this.destroyInstance();
 		this.tracks = tracks.map(name => ({ name, src: [getUrl(`music/${name}.webm`), getUrl(`music/${name}.mp3`)]}));
+		this.destroyed = false;
 		this.playNext();
 	}
 	private getRandomTrack() {
@@ -266,6 +268,10 @@ export class TrackPlayer {
 			const trackBase: TrackBase = {
 				name: next.name,
 			};
+			if (this.destroyed) {
+				return;
+			}
+
 			if (this.interrupted) {
 				this.interrupted = false;
 				this.playNext();
@@ -311,6 +317,7 @@ export class TrackPlayer {
 	destroy() {
 		this.destroyInstance();
 		this.tracks = [];
+		this.destroyed = true;
 	}
 	private fadeOutTrack(instance: Instance) {
 		if (instance.howl && instance.howl.playing()) {
