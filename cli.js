@@ -908,7 +908,7 @@ function correctState() {
 	let i = 0;
 
 	const updates = [];
-	iterate(db.Character.find({}, '_id account state'), async doc => {
+	iterate(db.Character.find({}, '_id state'), async doc => {
 		i++;
 		if( i % 10000 === 0) {
 			console.log(i);
