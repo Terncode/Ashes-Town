@@ -1329,11 +1329,11 @@ healthFood.set(entities.beermug3.type, -1);
 healthFood.set(entities.beermug2.type, -1);
 
 function affectHealthFood(client: IClient) {
-	if (client.pony.options?.hold) { // TODO: move into a function //NOTE: check drink beverage
+	if (client.pony.options?.hold) {
 		const n = healthFood.get(client.pony.options.hold);
 		if (n) {
 			const r = n > 0 ? Math.ceil : Math.floor;
-			const o =  random(n * 0.75, n || 1);
+			const o = random(n * 0.75, n || 1);
 			const current = client.health.current + o;
 			client.health.set(r(current));
 		}
