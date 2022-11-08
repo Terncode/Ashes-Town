@@ -6,6 +6,7 @@ const _ = require('lodash');
 const { decompressPony } = require('./src/scripts/common/compressPony');
 const ponyInfo = require('./src/scripts/common/ponyInfo');
 const db = require('./src/scripts/server/db');
+const { get } = require('lodash');
 const config = require('./src/scripts/server/config').config;
 
 const argv = require('yargs')
@@ -776,7 +777,7 @@ function correctItems() {
 			if(cc % 10000 === 0) {
 				console.log(`Scanned ${cc} characters`);
 			}
-			const chId = doc.chId;
+			const chId = doc._id.toString();
 			const account = doc.account;
 			const state = doc.state;
 			if (state) {
@@ -886,7 +887,82 @@ function inspectItems() {
 
 }
 
-if (argv.settingsstats) {
+function correctState() {
+	const removeServer = [
+		//'main',
+		//'ru',
+		//'es',
+		//'event',
+  		'test',
+  		'dev',
+  		'safe',
+  		'ru_safe',
+  		'saferu',
+  		'mainru'
+	];
+	const removeHeld = [
+		'fence-1',
+		'confetti-1'
+	];
+
+	let i = 0;
+
+	const updates = [];
+	iterate(db.Character.find({}, '_id account state'), async doc => {
+		i++;
+		if( i % 10000 === 0) {
+			console.log(i);
+		}
+		if (doc.state) {
+			const state = doc.state;
+			let updateState = false;
+			//const copy = JSON.parse(JSON.stringify(state));
+			for (let i = 0; i < removeServer.length; i++) {
+				const server = removeServer[i];
+				if (state[server]) {
+					delete state[server];
+					updateState = true;
+				}
+			}
+			const obj = Object.values(doc.state);
+			for (const value of obj) {
+				if (value.hold) {
+					if (removeHeld.includes(value.hold)) {
+						updateState = true;
+						delete value.hold;
+					}
+				}
+			}
+			if (updateState) {
+				const chrId = doc._id.toString();
+				const fn = async () => {
+					await db.Character.updateOne({ _id: chrId }, { state }).exec();
+				};
+				updates.push(fn);
+			}
+		}
+	}, async () => {
+		console.log('iteration completed');
+		console.log(`Running update on ${updates.length} characters`);
+		let len = updates.length;
+		for (let i = 0; i < updates.length; i++) {
+			if (i % 100 === 0 || i === 0) {
+				console.log(`${i}/${len} (${Math.round(i / len * 100)}%)`);
+			}
+			try {
+				await updates[i]();
+			} catch (error) {
+				console.error(error);
+			}
+		}
+		console.log(`Done`);
+		process.exit(1);
+	});
+
+}
+if (argv.correctstate) {
+	correctState();
+} else if (argv.settingsstats) {
 	settingsStats();
 } else if (argv.shift) {
 	updateCharacterPositions();
