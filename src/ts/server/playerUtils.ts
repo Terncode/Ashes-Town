@@ -1052,8 +1052,13 @@ export function drinkBeverage(client: IClient) {
 	}
 	if (/*hasFlag(client.map.flags, MapFlags.EnableMelee) &&*/ options.hold) {
 		const n = healthFood.get(options.hold);
-		if (n) {
-			const current = client.health.current + n;
+		if (n > 0) {
+			const o =  Math.ceil(random(n * 0.75, n || 1));
+			const current = client.health.current + o;
+			client.health.set(current);
+		} else {
+			const o =  Math.floor(random(n * 0.75, n || 1));
+			const current = client.health.current + o;
 			client.health.set(current);
 		}
 	}
@@ -1268,27 +1273,26 @@ const eatableType = [
 export function isEatable(type: number|undefined) {
 	return type !== undefined && includes(eatableType, type);
 }
-
 const healthFood = new Map<number, number>();
-healthFood.set(entities.pizzaHeld0.type, 5);
-healthFood.set(entities.pizzaHeld1.type, 5);
-healthFood.set(entities.pizzaHeld2.type, 5);
-healthFood.set(entities.carrotHeld.type, 2); //free, spawns
-healthFood.set(entities.apple.type, 2); //free, spawns
-healthFood.set(entities.apple2.type, 2); //free, spawns
-healthFood.set(entities.appleGreen.type, 2); //free, spawns
-healthFood.set(entities.appleGreen2.type, 2); //free, spawns
-healthFood.set(entities.lime.type, 2);
-healthFood.set(entities.lemon.type, 2);
-healthFood.set(entities.mango.type, 2);
-healthFood.set(entities.muffin1.type, 3);
-healthFood.set(entities.mre1.type, 5);
-healthFood.set(entities.orange.type, 2); //free, spawns
-healthFood.set(entities.orange2.type, 2); //free, spawns
-healthFood.set(entities.pear.type, 2); //free, spawns
-healthFood.set(entities.banana.type, 2); //free, spawns
-healthFood.set(entities.candyCane1.type, 2); //free, storeable
-healthFood.set(entities.candyCane2.type, 2); //free, storeable
+healthFood.set(entities.pizzaHeld0.type, 7);
+healthFood.set(entities.pizzaHeld1.type, 7);
+healthFood.set(entities.pizzaHeld2.type, 7);
+healthFood.set(entities.carrotHeld.type, 7); //free, spawns
+healthFood.set(entities.apple.type, 4); //free, spawns
+healthFood.set(entities.apple2.type, 4); //free, spawns
+healthFood.set(entities.appleGreen.type, 4); //free, spawns
+healthFood.set(entities.appleGreen2.type, 4); //free, spawns
+healthFood.set(entities.lime.type, 4);
+healthFood.set(entities.lemon.type, 4);
+healthFood.set(entities.mango.type, 4);
+healthFood.set(entities.muffin1.type, 5);
+healthFood.set(entities.mre1.type, 9);
+healthFood.set(entities.orange.type, 4); //free, spawns
+healthFood.set(entities.orange2.type, 4); //free, spawns
+healthFood.set(entities.pear.type, 4); //free, spawns
+healthFood.set(entities.banana.type, 4); //free, spawns
+healthFood.set(entities.candyCane1.type, 1); //free, storeable
+healthFood.set(entities.candyCane2.type, 1); //free, storeable
 healthFood.set(entities.cookie.type, 1); //free, storeable
 healthFood.set(entities.cookiePony.type, 1); //free, storeable
 healthFood.set(entities.chicken1held.type, 2);
@@ -1306,13 +1310,13 @@ healthFood.set(entities.sparklecola1Inv.type, 1);
 healthFood.set(entities.drapis1Inv.type, 1);
 healthFood.set(entities.lemonade2Inv.type, 1);
 healthFood.set(entities.drinkpink1Inv.type, 1);
-healthFood.set(entities.lemonade2.type, 2);
-healthFood.set(entities.sparklecola1.type, 2);
+healthFood.set(entities.lemonade2.type, 1);
+healthFood.set(entities.sparklecola1.type, 1);
 healthFood.set(entities.drinkpink1.type, 1);
 healthFood.set(entities.drapis1.type, 1);
 healthFood.set(entities.lemonade1held.type, 1);
 healthFood.set(entities.water2held.type, 1); //free, non-storeable
-healthFood.set(entities.medicine_carex.type, 33); //loot only FOR NOW
+healthFood.set(entities.medicine_carex.type, 49); //loot only FOR NOW
 
 // reduce health
 healthFood.set(entities.stick1meat1.type, -15); //raw meat, free, requires free stick
