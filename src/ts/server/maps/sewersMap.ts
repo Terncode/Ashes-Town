@@ -2037,6 +2037,11 @@ export function createSewersMap(world: World): ServerMap {
 	map.spawns.set('qq', rect(95, 10, 1, 1));
 	map.spawns.set('ww', rect(48, 75, 1, 1));
 
+	// Memorial
+	// here lies Death Grip 2022-2022? Or 2020-2022? Anyway,
+	// May she haunt players
+	add(entities.gripPostHall2022(45.40625, 99.375));
+
 	const ctrls = map.controllers;
 
 

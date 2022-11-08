@@ -6824,7 +6824,7 @@ export const retrochairleftB = doodad(n('retrochairleftB'), sprites.retro_chairl
 export const retrochairrightB = doodad(n('retrochairrightB'), sprites.retro_chairright, 23, 32, 1, mixColliderRect(4, 5, 22, 25));
 export const retrotvsquare = doodad(n('retrotvsquare'), sprites.retro_tv, 18, 38, 0, mixColliderRect(-26, -8, 52, 10));
 export const retrotvsquarenoise = registerMix(n('tvtestnoise'), mixAnimation(sprites.microtvnoise, 7, 12, 15), mixLight(0x5d534620, 4, 9, 60, 44), mixOrder(1));
-export const retrotvsquarenoiseTransparent = registerMix(n('tvtestnoiseTransparent'), mixAnimation(sprites.microtvnoiseTransparent, 7, 12, 15), mixLight(0x597d5d20, 4, 9, 60, 44), mixOrder(2));
+export const retrotvsquarenoiseTransparent = registerMix(n('tvtestnoiseTransparent'), mixAnimation(sprites.microtvnoiseTransparent, 7, 12, 15), mixOrder(2));
 
 const tvShowFrames = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 54, 54, 55, 55, 55, 56, 56, 56, 56, 56, 56, 56, 56, 56, 57, 57, 57, 57, 57, 57, 57, 57, 57, 58, 58, 58, 58, 58, 58, 58,  58, 58, 59, 59, 59, 59, 59, 59, 59, 59, 59, 60, 60, 60, 60, 60, 60, 60, 60, 60, 61, 61, 61, 61, 61, 61, 61, 61, 61];
 export const tvShow = registerMix(n('tvShow'), mixAnimation(sprites.tvShow, 9, 12, 15, { animations: [tvShowFrames] }), mixOrder(1));
@@ -7022,6 +7022,7 @@ export const deadChar3 = doodad(n('deadChar3'), sprites.deadChar2_dead3, 12, 13,
 export const drownedChar1 = registerMix(n('drownedChar1'),
 	mixAnimation(sprites.drowned, 2, 0, -5), mixFlags(EntityFlags.StaticY), mixColliderRounded(-12, 1, 74, 36, 4, false));
 export const drownedChar1Winter = doodad(n('drownedChar1Winter'), sprites.deadChar3_drownedwinter, 0, -5, 0, mixColliderRounded(-12, 1, 74, 36, 4, false));
+export const gripPostHall2022 = doodad(n('gripPostHall2022'), sprites.deadChar3_grip2022, 16, 20, 0, mixLightSprite(sprites.light_grip2022, 0x3cfe43ff, 16, 20), ...skullParts, mixOrder(1));
 
 export const satana1 = doodad(n('satana1'), sprites.halloweenBlood_satana1, 0, -6, 0);
 export const satana2 = doodad(n('satana2'), sprites.halloweenBlood_satana2, 0, -6, 0);

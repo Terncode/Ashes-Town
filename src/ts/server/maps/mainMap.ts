@@ -2615,11 +2615,6 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.bloodfloorGrip2(91.875, 19.417));
 		add(entities.bloodfloorGrip1(94.3125, 38));
 
-		add(entities.retrotvsquare(96.71875, 139.792));
-		add(entities.retrotvsquarenoiseTransparent(96.71875, 139.792));
-		add(entities.deathgripTv(96.71875, 139.792));
-		add(entities.deadSpritebotHeadTall2(96.5625, 139.792));
-		add(entities.deathgripTv2(96.71875, 139.792));
 	} else {
 		add(entities.manhole(40.75, 32));
 		add(entities.triggerManhole(40.75 + tmX, 32 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance1');
@@ -2638,7 +2633,11 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.manhole(127.8125, 46.75));
 		add(entities.triggerManhole(127.8125 + tmX, 46.75 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-topright');
 	}
-
+	add(entities.retrotvsquare(96.71875, 139.792));
+	add(entities.retrotvsquarenoiseTransparent(96.71875, 139.792));
+	//add(entities.deathgripTv(96.71875, 139.792));
+	add(entities.deadSpritebotHeadTall2(96.5625, 139.792));
+	add(entities.deathgripTv2(96.71875, 139.792));
 
 	house3(118.59375, 35.75, 2, true, true, true, add);
 	add(entities.boards1B(119.21875, 35.75));
