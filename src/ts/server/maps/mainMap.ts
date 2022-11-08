@@ -1127,8 +1127,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.lightsourceNitro1(20.719, 13.750));
 		add(entities.lightsourceNitro2(17.90625, 14.750));
 		add(entities.lightsourceNitro3(17.78125, 13.55));
-		add(entities.deadHanged1Xmas(97.09375, 45));
-		add(createSignWithText(97.5625, 39.5, 'Hanged pony', `What in the goddamn...?`, entities.deadHangedInteract));
 		add(entities.toysLightRed(97.78125, 40.625));
 		add(entities.toysLightRed(97.46875, 38.167));
 		add(entities.toysLightRed(97.78125, 37.417));
@@ -1140,11 +1138,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.toysLightGreen(97.46875, 37.417));
 		add(entities.toysLightGreen(97.65625, 38.625));
 		add(entities.toysLightGreen(97.375, 40.584));
-	} else if (isHalloween) {
-		add(entities.deadHangedEmpty(97.09375, 45));
-	} else {
-		add(entities.deadHanged1(97.09375, 45));
-		add(createSignWithText(97.5625, 39.5, 'Hanged pony', `A dried-blood writing on its chest says "RAIDER".`, entities.deadHangedInteract));
 	}
 }
 
@@ -2638,6 +2631,8 @@ export function createMainMap(world: World): ServerMap {
 	//add(entities.deathgripTv(96.71875, 139.792));
 	add(entities.deadSpritebotHeadTall2(96.5625, 139.792));
 	add(entities.deathgripTv2(96.71875, 139.792));
+
+	add(entities.deadHangedEmpty(97.09375, 45));
 
 	house3(118.59375, 35.75, 2, true, true, true, add);
 	add(entities.boards1B(119.21875, 35.75));
@@ -4728,11 +4723,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.cageBroken1(101.28125, 44.75));
 	add(entities.cageBroken2(99.46875, 46));
 
-	add(entities.deadHangedShadow(97.09375, 44.625));
-	add(entities.deadHangedBlood(97.09375, 45));
-
 	add(entities.shells7(99.0625, 46.375));
-	add(entities.combatKnifeBlood(104.125, 46.875));
 
 	add(entities.katushka(83.03125, 135.125));
 	add(entities.benchtableTaburetB(81.125, 133.125));
