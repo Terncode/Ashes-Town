@@ -242,7 +242,7 @@ export class TrackPlayer {
 		}
 		return sample(this.tracks);
 	}
-	async playNext(fade = true) {
+	playNext = async () => {
 		const next = this.getRandomTrack();
 		this.destroyInstance();
 		if (this.preparing) {
@@ -268,12 +268,10 @@ export class TrackPlayer {
 			};
 			if (this.interrupted) {
 				this.interrupted = false;
-				this.playNext(fade);
+				this.playNext();
 				return;
 			}
-			howl.on('end', () => {
-				this.playNext(this.fade);
-			});
+			howl.on('end', this.playNext);
 			this.destroyInstance(true);
 			const id = howl.play();
 			this.instance = {
@@ -318,6 +316,11 @@ export class TrackPlayer {
 		if (instance.howl && instance.howl.playing()) {
 			fadeOut(instance.howl, instance.id, this.volume);
 		}
+		instance.howl.off('end', this.playNext);
+		setTimeout(() => {
+			instance.howl.volume(0, instance.id);
+			instance.howl.stop(instance.id);
+		}, 1000);
 	}
 	setVolume(volume: number) {
 		this.volume = volume / 100;
