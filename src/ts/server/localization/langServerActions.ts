@@ -7,15 +7,15 @@ export const lBanMessageText = DefinedLocalization.define({
 
 export const lYouNeedToWait = DefinedLocalization.define({
 	default: 'You need to wait after previous placement',
-	// ru: '',
+	ru: 'Вам нужно подождать после предыдущей установки',
 });
 
 export const lCannotPlaceFireEntity = DefinedLocalization.define({
 	default: 'Unable to place fire',
-	// ru: '',
+	ru: 'Невозможно поставить костёр',
 });
 
 export const lCannotPlaceWhileMoving = DefinedLocalization.define({
 	default: 'Cannot place fire in movement',
-	// ru: '',
+	ru: 'Невозможно поставить костёр во время движения',
 });
