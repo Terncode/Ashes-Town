@@ -1050,14 +1050,7 @@ export function drinkBeverage(client: IClient) {
 	if (!isDrink(options.hold)) {
 		return saySystem(client, 'You cannot drink this item');
 	}
-	if (/*hasFlag(client.map.flags, MapFlags.EnableMelee) &&*/ options.hold) {
-		const n = healthFood.get(options.hold);
-		if (n) {
-			const o =  Math.floor(random(n * 0.75, n || 1));
-			const current = client.health.current + o;
-			client.health.set(current);
-		}
-	}
+	affectHealthFood(client);
 
 	sendAction(client.pony, Action.HoldPoof); //TODO: replace with something else
 	switch (options.hold) {
@@ -1335,6 +1328,17 @@ healthFood.set(entities.whiskey1Inv.type, -5);
 healthFood.set(entities.beermug3.type, -1);
 healthFood.set(entities.beermug2.type, -1);
 
+function affectHealthFood(client: IClient) {
+	if (client.pony.options?.hold) { // TODO: move into a function //NOTE: check drink beverage
+		const n = healthFood.get(client.pony.options.hold);
+		if (n) {
+			const r = n > 0 ? Math.ceil : Math.floor;
+			const o =  random(n * 0.75, n || 1);
+			const current = client.health.current + o;
+			client.health.set(r(current));
+		}
+	}
+}
 
 export function eatHeldItem(client: IClient) {
 	const options = client.pony.options || {};
@@ -1342,14 +1346,7 @@ export function eatHeldItem(client: IClient) {
 		return saySystem(client, 'You cannot eat this item');
 	}
 
-	if (/*hasFlag(client.map.flags, MapFlags.EnableMelee) && */options.hold) { // TODO: move into a function //NOTE: check drink beverage
-		const n = healthFood.get(options.hold);
-		if (n) {
-			const o =  Math.floor(random(n * 0.75, n || 1));
-			const current = client.health.current + o;
-			client.health.set(current);
-		}
-	}
+	affectHealthFood(client);
 
 	sendAction(client.pony, Action.HoldPoof);
 	switch (options.hold) {
