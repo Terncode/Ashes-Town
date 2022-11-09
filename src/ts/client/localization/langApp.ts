@@ -769,6 +769,19 @@ export const lSupThank = definedLocalization.define({
 	ru: 'Благодарим за Вашу поддержку!',
 });
 
+
+export const lCharFrontHooves = definedLocalization.define({
+	default: 'Front hooves',
+	// ru: '',
+});
+
+
+export const lCharBackHooves = definedLocalization.define({
+	default: 'Back hooves',
+	// ru: '',
+});
+
+
 export const lPreviewOptions = definedLocalization.define({
 	default: 'Preview options',
 	// ru: '',
