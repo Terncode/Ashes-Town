@@ -1,19 +1,21 @@
-import { Component } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Model, getPonyTag } from '../../services/model';
-import { defaultPonyState } from '../../../client/ponyHelpers';
+import { defaultPonyState, updateStateHeld } from '../../../client/ponyHelpers';
 import { GameService } from '../../services/gameService';
 import { OAuthProvider, PonyObject } from '../../../common/interfaces';
 import { stand } from '../../../client/ponyAnimations';
 import { urlRegexTexts } from '../../../common/filterUtils';
 import { getTimer } from '../../../common/utils';
 import { symPonyInfo } from '../../../common/symbols';
+import { Subscription } from 'rxjs';
+import { SettingsService } from '../../services/settingsService';
 
 @Component({
 	selector: 'home',
 	templateUrl: 'home.pug',
 	styleUrls: ['home.scss'],
 })
-export class Home {
+export class Home implements  OnDestroy, OnInit {
 	state = defaultPonyState();
 	previewPony: PonyObject | undefined = undefined;
 	error?: string;
@@ -21,9 +23,11 @@ export class Home {
 	private interval?: any;
 	private regExp = new RegExp(urlRegexTexts.join('|'), 'ui');
 	private lastReg: string[] = [];
+	private gameServiceSub?: Subscription;
 	constructor(
 		private gameService: GameService,
 		private model: Model,
+		private settings: SettingsService
 	) {
 	}
 	get authError() {
@@ -76,11 +80,15 @@ export class Home {
 	get previewTag() {
 		return getPonyTag(this.previewPony || this.pony, this.account);
 	}
+	private updateHeld() {
+		updateStateHeld(this.state, this.settings.browser, this.previewPony || this.pony, this.gameService.server?.id);
+	}
 	signIn(provider: OAuthProvider) {
 		this.model.signIn(provider);
 	}
 	ngOnInit() {
 		let last = Date.now();
+		this.gameServiceSub = this.gameService.onSelected.subscribe(() => this.updateHeld());
 		this.interval = setInterval(() => {
 			const now = Date.now();
 			this.update((now - last) / 1000);
@@ -88,6 +96,9 @@ export class Home {
 		}, 1000 / 24);
 	}
 	ngOnDestroy() {
+		if (this.gameServiceSub) {
+			this.gameServiceSub.unsubscribe();
+		}
 		clearInterval(this.interval);
 	}
 	update(delta: number) {
@@ -95,5 +106,6 @@ export class Home {
 		const animation = stand;
 		this.state.animation = animation;
 		this.state.animationFrame = Math.floor(this.animationTime * animation.fps) % animation.frames.length;
+		this.updateHeld();
 	}
 }

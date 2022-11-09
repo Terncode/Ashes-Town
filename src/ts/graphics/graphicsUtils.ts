@@ -470,17 +470,17 @@ export function drawHealthBars(batch: PaletteSpriteBatch, entities: Entity[], pl
 			// 	continue;
 			// }
 			let { x, y } = getHealthBarXY(e, camera);
+			const numbers = healthBar.numbers;
+
+			const healthPercent = healthBar.health / max;
+			// const [ax, ay, bx, by] = getHealthBarRect(x, y); // Might have performance impact due object creation on destructuring
 			const ax = x + healthBarTaperOffset.x;
 			const ay = y + healthBarTaperOffset.y;
 			const bx = healthBarTaperOffset.w;
 			const by = healthBarTaperOffset.h;
-			const numbers = healthBar.numbers;
-
-
-			drawOutline(batch, self ? 0xFFFFFF72 : 0x000000d9, ax, ay, bx, by);
-			const healthPercent = healthBar.health / max;
-			const healthWidth = bx * healthPercent;
 			if (healthBar.diff) {
+				const healthWidth = bx * healthPercent;
+				drawHealthBarOutline(batch, self, ax, ay, bx, by);
 				const transitionPercentage = clamp(easeInCirc(healthBar.time / 1), 0, 1) ;
 				if (healthBar.diff < 0) {
 					const damagePercent = Math.abs(healthBar.diff) / max;
@@ -502,9 +502,7 @@ export function drawHealthBars(batch: PaletteSpriteBatch, entities: Entity[], pl
 					batch.drawRect(healthBarsGradient[healthBarIndexColor], ax, ay, iBx, by);
 				}
 			} else {
-				const healthBarIndexColor = Math.ceil((healthBarsGradient.length - 1) * healthPercent);
-				batch.drawRect(healthBarsGradient[healthBarIndexColor], ax, ay, healthWidth, by);
-				batch.drawRect(healthBackground, ax + healthWidth, ay, bx - healthWidth, by);
+				drawHealthBar(batch, self, healthPercent, ax, ay, bx, by);
 			}
 			//drawOutlinedText(batch, `${healthBar.health} / ${max}`, fontSmallPal, WHITE, BLACK, ax, ay, textOptions);
 			for (const number of numbers) {
@@ -517,6 +515,25 @@ export function drawHealthBars(batch: PaletteSpriteBatch, entities: Entity[], pl
 	}
 }
 
+export function drawHealthBar(batch: PaletteSpriteBatch, self: boolean, healthPercent: number, ax: number, ay: number, bx: number, by: number) {
+	const healthWidth = bx * healthPercent;
+	const healthBarIndexColor = Math.ceil((healthBarsGradient.length - 1) * healthPercent);
+	drawHealthBarOutline(batch, self, ax, ay, bx, by);
+	batch.drawRect(healthBarsGradient[healthBarIndexColor], ax, ay, healthWidth, by);
+	batch.drawRect(healthBackground, ax + healthWidth, ay, bx - healthWidth, by);
+}
+export function getHealthBarRect(x: number, y: number) {
+	return [
+		x + healthBarTaperOffset.x,
+		y + healthBarTaperOffset.y,
+		healthBarTaperOffset.w,
+		healthBarTaperOffset.h,
+	];
+}
+
+export function drawHealthBarOutline(batch: PaletteSpriteBatch, self: boolean,ax: number, ay: number, bx: number, by: number) {
+	drawOutline(batch, self ? 0xFFFFFF72 : 0x000000d9, ax, ay, bx, by);
+}
 
 export function drawNPCtags(batch: PaletteSpriteBatch, entities: Entity[], healthBarEntities: Entity[], camera: Camera, common: CommonPalettes, hover: Point, drawingHeathBars: boolean) {
 	if (!entities.length) return;

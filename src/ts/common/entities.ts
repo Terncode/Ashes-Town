@@ -3155,7 +3155,7 @@ export const radroach = registerMix(n('radroach'),
 export const radroachDeath = createMirror(
 	registerMix(n('radroachDeath'), mixAnimation(sprites.radroach_death, 12, 12, 17, {repeat: false}), mixFlags(EntityFlags.StaticY)),
 	registerMix(n('radroachDeath-m'), mixAnimation(sprites.radroach_death, 12, 12, 17, {repeat: false, flipped: true}), mixFlags(EntityFlags.StaticY)),
-)
+);
 
 //stablekitty
 export const enum StableKittyAnimation {
@@ -8413,6 +8413,22 @@ export const gunShotSmall2: CreateMirrorEntity = createMirror(
 	registerMix(n('gunShotSmall2'), mixAnimation(sprites.gunshots_small2, 16, 11, 32, {lightSprite: sprites.light_gunShot_small2, repeat: false}), gunshotSmallLight),
 	registerMix(n('gunShotSmall2-m'), mixAnimation(sprites.gunshots_small2, 16, 11, 32, {lightSprite: sprites.light_gunShot_small2, repeat: false, flipped: true}), gunshotSmallLight),
 );
+
+
+// Items that will render out of bounds on character editor. For these items canvas will resize its bounds to fit these items
+export const longHoldItems = new Set<number>();
+export const minLongSize = 310;
+if (!SERVER) {
+	longHoldItems.add(nukaSign.type);
+	longHoldItems.add(knifeSpear.type);
+	longHoldItems.add(scythe.type);
+	longHoldItems.add(spear.type);
+	longHoldItems.add(sparkleSign.type);
+	longHoldItems.add(stopsign.type);
+	longHoldItems.add(xmasstopsign.type);
+	longHoldItems.add(xmasknifeSpear.type);
+}
+
 
 // =================================================================================
 // Leave this code always at the bottom of this file

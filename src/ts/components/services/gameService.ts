@@ -14,6 +14,7 @@ import { meetsRequirement } from '../../common/accountUtils';
 import { isLanguage, isFocused, sortServersForRussian, sortServersForSpanish } from '../../client/clientUtils';
 import { StorageService } from './storageService';
 import { symGameSelected, symGameServiceSelected, symModelFriends } from '../../common/symbols';
+import { Subject } from 'rxjs';
 
 export interface ClientSocketService extends SocketService<ClientActions, IServerActions> { }
 
@@ -46,6 +47,7 @@ export class GameService {
 	servers: ServerInfo[] = [];
 	error?: string;
 	leftMessage?: string;
+	onSelected = new Subject<ServerInfo | undefined>();
 	private safelyLeft = false;
 	private gameLoop?: GameLoop;
 	private disconnectedTimeout?: any;
@@ -60,6 +62,7 @@ export class GameService {
 		private errorReporter: ErrorReporter,
 		private storage: StorageService,
 	) {
+		model.setGameService(this);
 		this.pollStatus().then(async () => {
 			if (DEVELOPMENT) {
 				const queryParams = new URLSearchParams(location.search);
@@ -324,6 +327,7 @@ export class GameService {
 		if (!includes(this.servers, this.server)) {
 			this.server = undefined;
 		}
+		this.onSelected.next(this.server);
 	}
 	private handleGameError(error: Error) {
 		this.errorReporter.captureEvent({ name: 'handleGameError', error: error.message });

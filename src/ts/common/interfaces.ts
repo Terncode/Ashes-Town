@@ -913,6 +913,9 @@ export interface BrowserSettings {
 	disableDoublePressSprint?: boolean;
 	disableAdvancedMobileHud?: boolean;
 	disableHouseToolsShortcuts?: boolean;
+
+	charRenderHeld?: boolean;
+
 	vibrate?: boolean;
 	vibrateIntensity?: number;
 	timestamp?: '24' | '12';
@@ -1789,11 +1792,18 @@ export interface PonyObject {
 	tag?: string;
 	site?: string;
 	desc?: string;
+	states?: {
+		[state: string]: PonyObjectState;
+	}
 	lastUsed?: string;
 	creator?: string;
 	[symPonyInfo]?: PonyInfo;
 	hideSupport?: boolean;
 	respawnAtSpawn?: boolean;
+}
+
+export interface PonyObjectState {
+	hold: number;
 }
 
 export interface SpriteSetBase {

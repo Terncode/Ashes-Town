@@ -68,6 +68,12 @@ page-loader(*ngIf="!playing")
 								(checkedChange)="darkenLockedOutlinesChanged($event)")
 								| {{getLang(lang.lCharDontDarkenOutlines)}}
 
+					.row.form-group
+						label.col-sm-4.col-form-label {{getLang(lang.lPreviewOptions)}}
+						.col-sm-8.text-muted.pt-1
+							custom-checkbox([(checked)]="charRenderHeld")
+								| {{getLang(lang.lRenderHold)}}
+
 					.row.form-group(*ngIf="debug")
 						label.col-sm-4.col-form-label Debug options
 						.col-sm-8

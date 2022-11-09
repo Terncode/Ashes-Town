@@ -181,7 +181,7 @@ export function createSpeechDialogue(options: SpeechDialogOptions): DialogHandle
 		if (rareDialogs.length && --rareDialogueCooldown < 0) {
 			const rareDialog = sample(rareDialogs)!;
 			const oneRareDialog = rareDialog.find(d => d.rare);
-			const	selectedRateDialog = oneRareDialog && oneRareDialog.rare! === random(0, oneRareDialog.rare!) ? rareDialog : undefined;
+			const selectedRateDialog = oneRareDialog && oneRareDialog.rare! === random(0, oneRareDialog.rare!) ? rareDialog : undefined;
 
 			if (selectedRateDialog) {
 				dialogue = rareDialog;

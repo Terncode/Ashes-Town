@@ -768,3 +768,13 @@ export const lSupThank = definedLocalization.define({
 	default: 'Thank you for your support!',
 	ru: 'Благодарим за Вашу поддержку!',
 });
+
+export const lPreviewOptions = definedLocalization.define({
+	default: 'Preview options',
+	// ru: '',
+});
+
+export const lRenderHold = definedLocalization.define({
+	default: 'Render held item',
+	// ru: '',
+});

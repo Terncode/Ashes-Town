@@ -245,6 +245,7 @@ export class PonyTownGame implements Game {
 	playerId: number | undefined = undefined;
 	playerName: string | undefined = undefined;
 	playerInfo: string | undefined = undefined;
+	playerCharId: string | undefined = undefined;
 	playerCRC: number | undefined = undefined;
 	[symGameSelected]: Pony | undefined = undefined;
 	party: PartyInfo | undefined = undefined;
@@ -918,6 +919,7 @@ export class PonyTownGame implements Game {
 		}
 	}
 	release() {
+		this.model.updatePonyObjectState(this);
 		this.settings.saving(() => false);
 		this.loaded = false;
 		this.fullyLoaded = false;
@@ -1273,6 +1275,7 @@ export class PonyTownGame implements Game {
 		this.screenEffects.onOptionsUpdate(true);
 		this.send(server => server.loaded());
 		this.triggerDeadScreen();
+		this.model.updatePonyObjectState(this);
 	}
 	setupMap() {
 		this.bg = colorToFloatArray(getTileColor(this[symGameMap].defaultTile, this.season));

@@ -34,6 +34,7 @@ export function resetGameFields(game: PonyTownGame) {
 	game.whisperTo = undefined;
 	game.messageQueue = [];
 	game.lastWhisperFrom = undefined;
+	game.playerCharId = undefined;
 	game.onPartyUpdate.next();
 	game.fallbackPonies.clear();
 }

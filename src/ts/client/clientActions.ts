@@ -58,6 +58,7 @@ export class ClientActions implements SocketClient {
 		this.game.send(server => server.actionParam2(Action.Info, info));
 	}
 	disconnected() {
+		this.model.updatePonyObjectState(this.game);
 		resetGameFields(this.game);
 		this.apply(() => this.gameService.disconnected());
 	}
@@ -112,6 +113,9 @@ export class ClientActions implements SocketClient {
 		this.game.playerId = id;
 		this.game.playerName = name;
 		this.game.playerInfo = info;
+
+		this.game.model.updatePonyObjectState(this.game);
+		this.game.playerCharId = characterId;
 
 		const pony = findById(this.model.ponies, characterId);
 
@@ -233,6 +237,7 @@ export class ClientActions implements SocketClient {
 	}
 	@Method({ binary: [Bin.U8] })
 	left(reason: LeaveReason) {
+		this.model.updatePonyObjectState(this.game);
 		this.game.player = undefined;
 		this.game[symGameMap] = createWorldMap();
 		this.apply(() => this.gameService.left('clientActions.left', reason));

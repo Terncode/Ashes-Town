@@ -110,8 +110,7 @@ export function createClient(
 	client.ip = origin && origin.ip || '';
 	client.country = origin && origin.country || '??';
 	client.userAgent = client.originalRequest && client.originalRequest.headers['user-agent'];
-	client.language = parseLanguage(client.originalRequest);
-
+	client.language = parseLanguage(client.originalRequest?.headers['accept-language']);
 	client.isMobile = isMobileUserAgent(client.userAgent);
 	client.accountId = account._id.toString();
 	client.accountName = account.name;
@@ -1792,24 +1791,13 @@ export function killPlayer(client: IClient, localizationIndex: string | number) 
 	removeFromRegion(client.pony, client.pony.region!, client.map);
 }
 
-
-interface AcceptLanguageHeaders {
-	headers: {
-		'accept-language'?: string;
-	};
-}
-
-export function parseLanguage(req?: AcceptLanguageHeaders): Language | undefined {
-	if (!req || !req.headers['accept-language'] || typeof req.headers['accept-language'] !== 'string') {
+export function parseLanguage(language?: string): Language | undefined {
+	if (!language || typeof language !== 'string') { // eg: en-US,en;q=0.5
 		return undefined;
 	}
-	const raw = req.headers['accept-language']; // eg: en-US,en;q=0.5
-	if (!raw) {
-		return undefined;
-	}
-	const lang = (raw.split(',')[0] || '');
-	const iso = lang.split('-')[0];
-	return { iso: iso.toUpperCase() , lang };
+	const lang = (language.split(',')[0] || ''); // en-US
+	const iso = lang.split('-')[0]; // EN
+	return { iso: iso.toUpperCase(), lang };
 }
 
 export function clearEffects(client: IClient) {

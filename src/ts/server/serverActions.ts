@@ -911,7 +911,7 @@ export class ServerActions implements IServerActions, SocketServer {
 		await this.accountService.updateSettings(this.account, settings);
 		const lang = this.account.settings && this.account.settings.language;
 		if (this.client.accountSettings.language !== lang) {
-			this.client.localization.setLang(lang);
+			this.client.localization.setupLanguage(lang || this.client);
 		}
 
 		this.client.accountSettings = { ...this.account.settings };
