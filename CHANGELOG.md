@@ -1,16 +1,15 @@
 #### v1.23.3 11-08-2022
-- Added more russian localization
-- Added 2 newmanes
+- Added 2 new manes
 - Added 2 new back manes
 - Added 1 new ear
 - Added 1 new ear pattern to some ears
 - Added melee swing animation
 - Added books to be storable in inventory
+- Added more russian localization
 - Reworked how items affect health
 - Improved some sprites
 - Improved UI
-- Removed some NPCs
-- Removed not being able to fly in sewers
+- Removed raider NPC and its aquintances
 - Fixed phantom NPCs tags
 - Fixed some rendering issues
 - Fixed map errors
