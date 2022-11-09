@@ -486,6 +486,18 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 	};
 
 	if (isHalloween) {
+		//halloween teleporter blockers
+		add(entities.crate1A(51.844, 26.75));
+		add(entities.barrel1blue(53.375, 26.75));
+		add(entities.barrel1red(52.938, 26));
+		add(entities.collider2x1nofly(51.5, 25));
+		add(entities.fridge2(84.156, 80.75));
+		add(entities.mrebox(82.688, 80.458));
+		add(entities.mreboxTall(82.781, 80.458));
+		add(entities.bloodfloor2(83.406, 80.75));
+		add(entities.skull3(83.25, 80.625));
+		add(entities.collider2x2nofly(82.5, 79));
+
 		const sewersLadder1 = add(entities.sewersLadder(29, 60)); //boat
 		const sewersLadder2 = add(entities.sewersLadder(47.5, 27)); //upper
 		const sewersLadder5 = add(entities.sewersLadder(42, 99)); //bottom left
@@ -2021,18 +2033,6 @@ export function createSewersMap(world: World): ServerMap {
 		point(93, 12),
 	]));
 */
-	//halloween teleporter blockers
-	add(entities.crate1A(51.844, 26.75));
-	add(entities.barrel1blue(53.375, 26.75));
-	add(entities.barrel1red(52.938, 26));
-	add(entities.collider2x1nofly(51.5, 25));
-	add(entities.fridge2(84.156, 80.75));
-	add(entities.mrebox(82.688, 80.458));
-	add(entities.mreboxTall(82.781, 80.458));
-	add(entities.bloodfloor2(83.406, 80.75));
-	add(entities.skull3(83.25, 80.625));
-	add(entities.collider2x2nofly(82.5, 79));
-
 
 	map.spawns.set('qq', rect(95, 10, 1, 1));
 	map.spawns.set('ww', rect(48, 75, 1, 1));
