@@ -1,3 +1,20 @@
+#### v1.23.3 11-08-2022
+- Added more russian localization
+- Added 2 newmanes
+- Added 2 new back manes
+- Added 1 new ear
+- Added 1 new ear pattern to some ears
+- Added melee swing animation
+- Added books to be storable in inventory
+- Reworked how items affect health
+- Improved some sprites
+- Improved UI
+- Removed some NPCs
+- Removed not being able to fly in sewers
+- Fixed phantom NPCs tags
+- Fixed some rendering issues
+- Fixed map errors
+
 #### v1.23.2 10-31-2022
 - Tweaked health regeneration
 - Increased the drop rate of <b>CareX</b>
