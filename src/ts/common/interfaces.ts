@@ -1816,7 +1816,11 @@ export interface PonyInfoBase<T, SET> {
 	horn: SET | undefined;
 	wings: SET | undefined;
 	frontHooves: SET | undefined;
+	frontHoovesRight: SET | undefined;
+	unlockFrontHooves: boolean | undefined;
 	backHooves: SET | undefined;
+	backHoovesRight: SET | undefined;
+	unlockBackHooves: boolean | undefined;
 	frontLegRight: SET | undefined;
 	backLegRight: SET | undefined;
 	unlockSleeves: boolean | undefined;

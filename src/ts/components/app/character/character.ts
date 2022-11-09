@@ -320,6 +320,18 @@ export class Character implements OnInit, OnDestroy {
 	set lockEyelashColor(value) {
 		this.info.unlockEyelashColor = !value;
 	}
+	}
+	get lockFrontHooves() {
+		return !this.info.unlockFrontHooves;
+	}
+	set lockFrontHooves(value) {
+		this.info.unlockFrontHooves = !value;
+	}
+	get lockBackHooves() {
+		return !this.info.unlockBackHooves;
+	}
+	set lockBackHooves(value) {
+		this.info.unlockBackHooves = !value;
 	icon(id: string) {
 		return getProviderIcon(id);
 	}

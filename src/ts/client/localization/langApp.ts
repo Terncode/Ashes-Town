@@ -246,6 +246,22 @@ export const lCharFrontLegExtraAccessoryLeft = definedLocalization.define({
 	default: 'Front leg extra accessory (left)',
 	ru: 'Передняя нога доп. (левая)',
 });
+export const lCharFrontHoofRight = definedLocalization.define({
+	default: 'Hoof (front, right)',
+	ru: 'Копыто (переднее, правое)',
+});
+export const lCharFrontHoofLeft = definedLocalization.define({
+	default: 'Hoof (front, left)',
+	ru: 'Копыто (переднее, левое)',
+});
+export const lCharBackHoofRight = definedLocalization.define({
+	default: 'Hoof (back, right)',
+	ru: 'Копыто (заднее, правое)',
+});
+export const lCharBackHoofLeft = definedLocalization.define({
+	default: 'Hoof (back, left)',
+	ru: 'Копыто (заднее, левое)',
+});
 export const lCharEyeshadow = definedLocalization.define({
 	default: 'Eyeshadow',
 	ru: 'Тени',
@@ -442,6 +458,14 @@ export const lCharBothBackLegsTop = definedLocalization.define({
 export const lCharBothBackLegsBottom = definedLocalization.define({
 	default: 'for both back legs bottom',
 	ru: 'обе задние ноги, низ',
+});
+export const lCharMatchFrontHooves = definedLocalization.define({
+	default: 'Match front hooves',
+	ru: 'Одинаковые передние копыта',
+});
+export const lCharMatchBackHooves = definedLocalization.define({
+	default: 'Match back hooves',
+	ru: 'Одинаковые задние копыта',
 });
 export const lCharMatchEars = definedLocalization.define({
 	default: 'Match ears',

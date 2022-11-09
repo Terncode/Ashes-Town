@@ -515,7 +515,8 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		drawLeg(batch, backBehindX, backBehindY, frame.backFarLeg, sprites.backLegs,
 			sprites.backLegHooves, sprites.backLegAccessories,
 		flipped ? info.backLegs : info.backLegRight || info.backLegs,
-		flipped ? info.backLegAccessory : info.backLegAccessoryRight, info.backHooves, backHoovesInFront, FAR_COLOR,
+		flipped ? info.backLegAccessory : info.backLegAccessoryRight,
+		flipped ? info.backHooves : info.backHoovesRight || info.backHooves, backHoovesInFront, FAR_COLOR,
 		undefined, false, 0, 0);
 	}
 
@@ -524,7 +525,8 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		drawLeg(batch, frontBehindX, frontBehindY, frame.frontFarLeg, sprites.frontLegs,
 			frontHooves, sprites.frontLegAccessories,
 			flipped ? info.frontLegs : info.frontLegRight || info.frontLegs,
-			flipped ? info.frontLegAccessory : info.frontLegAccessoryRight, info.frontHooves, frontHoovesInFront, FAR_COLOR,
+			flipped ? info.frontLegAccessory : info.frontLegAccessoryRight,
+			flipped ? info.frontHooves : info.frontHoovesRight || info.frontHooves, frontHoovesInFront, FAR_COLOR,
 			undefined, false, 0, 0);
 	}
 
@@ -608,7 +610,8 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	if (draw(options, NoDraw.BackLeg)) {
 		drawLeg(
 			batch, backX, backY, frame.backLeg, sprites.backLegs, sprites.backLegHooves, sprites.backLegAccessories,
-			flipped ? info.backLegRight : info.backLegs, flipped ? info.backLegAccessoryRight : info.backLegAccessory, info.backHooves, backHoovesInFront, WHITE,
+			flipped ? info.backLegRight : info.backLegs, flipped ? info.backLegAccessoryRight : info.backLegAccessory,
+			flipped ? info.backHoovesRight : info.backHooves, backHoovesInFront, WHITE,
 			info.cmPalette, flipped && !!info.cmFlip, x + cmOffset.x, y + cmOffset.y);
 	}
 	if (!hasChestAndBack || !chestAccCoat) {
@@ -657,7 +660,8 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		drawLeg(
 			batch, frontX, frontY, frame.frontLeg, sprites.frontLegs, hooves, sprites.frontLegAccessories,
 			flipped ? info.frontLegRight || info.frontLegs: info.frontLegs,
-			flipped ? info.frontLegAccessoryRight : info.frontLegAccessory, info.frontHooves, frontHoovesInFront, WHITE,
+			flipped ? info.frontLegAccessoryRight : info.frontLegAccessory,
+			flipped? info.frontHoovesRight || info.frontHooves : info.frontHooves, frontHoovesInFront, WHITE,
 			undefined, false, 0, 0);
 	}
 
@@ -715,7 +719,8 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		drawLeg(
 			batch, backX, backY, frame.backLeg, sprites.backLegs2, sprites.backLegHooves2, sprites.backLegAccessories2,
 			flipped ? info.backLegRight : info.backLegs,
-			flipped ? info.backLegAccessoryRight : info.backLegAccessory, info.backHooves, backHoovesInFront, WHITE,
+			flipped ? info.backLegAccessoryRight : info.backLegAccessory, 
+			flipped ? info.backHoovesRight : info.backHooves, backHoovesInFront, WHITE,
 			undefined, false, 0, 0);
 	}
 
