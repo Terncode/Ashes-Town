@@ -5324,36 +5324,49 @@ export const toysLightBlue = registerMix(n('toysLightBlue'), mixLight(0x4849b120
 export const toysLightGreen = registerMix(n('toysLightGreen'), mixLight(0x5cb14820, 0, 0, 40, 40));
 export const toysLightYellow = registerMix(n('toysLightYellow'), mixLight(0xb1924820, 0, 0, 40, 40));
 
-export const buildingSaloonSign = registerMix(n('buildingSaloonSign'),
-	mixDraw(sprites.building_saloon_sign, 0, 168),
-	mixLightSprite(sprites.saloon_sign, WHITE, 0, 168),
+export const buildingSaloon2Sign = registerMix(n('buildingSaloon2Sign'),
+	mixDraw(sprites.building_saloonNew_sign, 90, 157),
+	mixLightSprite(sprites.light_saloon_signNew, WHITE, 90, 157),
 	mixFlags(EntityFlags.StaticY), mixOrder(1));
-
-export const buildingSaloonWindow = registerMix(n('buildingSaloonWindow'),
-	mixDraw(sprites.building_saloon_window, 0, 77),
-	mixLightSprite(sprites.saloon_window, WHITE, 0, 77),
+export const buildingSaloon2Piece1 = registerMix(n('buildingSaloon2Piece'),
+	mixDraw(sprites.building_saloonNew_wall_piece1, 0, 77),
+	mixLightSprite(sprites.light_saloon_windowNew, WHITE, -25, 65),
 	mixFlags(EntityFlags.StaticY), mixOrder(1));
+export const buildingSaloon2Piece2 = registerMix(n('buildingSaloon2Piece2'),
+	mixDraw(sprites.building_saloonNew_wall_piece2, 0, 77),
+	mixLightSprite(sprites.light_saloon_windowNew, WHITE, -17, 65),
+	mixFlags(EntityFlags.StaticY), mixOrder(1));
+export const buildingSaloon2Piece3 = registerMix(n('buildingSaloon2Piece3'),
+	mixDraw(sprites.building_saloonNew_wall_piece3, 0, 77),
+	mixLightSprite(sprites.light_saloon_windowNew, WHITE, -17, 65),
+	mixFlags(EntityFlags.StaticY), mixOrder(1));
+export const buildingSaloon2Piece4 = registerMix(n('buildingSaloon2Piece4'),
+	mixDraw(sprites.building_saloonNew_wall_piece4, 0, 77),
+	mixLightSprite(sprites.light_saloon_windowNew, WHITE, -10, 65),
+	mixFlags(EntityFlags.StaticY), mixOrder(1));
+export const buildingSaloon2Piece5 = registerMix(n('buildingSaloon2Piece5'),
+	mixDraw(sprites.building_saloonNew_wall_piece5, 0, 77),
+	mixLightSprite(sprites.light_saloon_doorNew, WHITE, 2, 53),
+	mixFlags(EntityFlags.StaticY), mixOrder(1));
+export const buildingSaloon2EntranceDay = doodad(n('buildingSaloon2EntranceDay'), sprites.building_saloonNew_entrance_doors_day, 0, 26, 0);
+export const buildingSaloon2EntranceNight = doodad(n('buildingSaloon2EntranceNight'), sprites.building_saloonNew_entrance_doors_night, 0, 26, 0);
+export const buildingSaloon2Roof1 = doodad(n('buildingSaloon2Roof1'), sprites.building_saloonNew_roof_piece1, 0, 184, 0, mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
+export const buildingSaloon2Roof2 = doodad(n('buildingSaloon2Roof2'), sprites.building_saloonNew_roof_piece2, 0, 184, 0, mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
+export const buildingSaloon2Roof3 = doodad(n('buildingSaloon2Roof3'), sprites.building_saloonNew_roof_piece3, 0, 184, 0, mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
+export const buildingSaloon2Roof4 = doodad(n('buildingSaloon2Roof4'), sprites.building_saloonNew_roof_piece4, 0, 184, 0, mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
 
-export const buildingSaloonEntrance = registerMix(n('buildingSaloonEntrance'),
-	mixDraw(sprites.building_saloon_entrance, 0, 77),
-	mixLightSprite(sprites.saloon_entrance, WHITE, 0, 77),
-	mixFlags(EntityFlags.StaticY));
+export const buildingSaloon2ShadowDay1 = registerMix(n('buildingSaloon2ShadowDay1'), mixDraw(sprites.building_saloonNew_shadow_day1, 0, 88));
+export const buildingSaloon2ShadowDay2 = registerMix(n('buildingSaloon2ShadowDay2'), mixDraw(sprites.building_saloonNew_shadow_day2, 0, 88));
+export const buildingSaloon2ShadowDay3 = registerMix(n('buildingSaloon2ShadowDay3'), mixDraw(sprites.building_saloonNew_shadow_day3, 0, 88));
+export const buildingSaloon2ShadowDay4 = registerMix(n('buildingSaloon2ShadowDay4'), mixDraw(sprites.building_saloonNew_shadow_day4, 0, 88));
+export const buildingSaloon2ShadowNight1 = registerMix(n('buildingSaloon2ShadowNight1'), mixDraw(sprites.building_saloonNew_shadow_night1, 0, 88));
+export const buildingSaloon2ShadowNight2 = registerMix(n('buildingSaloon2ShadowNight2'), mixDraw(sprites.building_saloonNew_shadow_night2, 0, 88));
+export const buildingSaloon2ShadowNight3 = registerMix(n('buildingSaloon2ShadowNight3'), mixDraw(sprites.building_saloonNew_shadow_night3, 0, 88));
+export const buildingSaloon2ShadowNight4 = registerMix(n('buildingSaloon2ShadowNight4'), mixDraw(sprites.building_saloonNew_shadow_night4, 0, 88));
 
-export const buildingSaloonEntranceDay = doodad(n('buildingSaloonEntranceDay'), sprites.building_saloon_entranceDoorsDay, 0, 25, 0);
-export const buildingSaloonEntranceNight = doodad(n('buildingSaloonEntranceNight'), sprites.building_saloon_entranceDoorsNight, 0, 25, 0);
-
-export const buildingSaloonRoof = doodad(n('buildingSaloonRoof'), sprites.building_saloon_roof, 0, 176, 0, mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
-export const buildingSaloonRoofLeft = doodad(n('buildingSaloonRoofLeft'), sprites.building_saloon_roof_left, 0, 176, 0, mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
-export const buildingSaloonRoofRight = doodad(n('buildingSaloonRoofRight'), sprites.building_saloon_roof_right, 0, 176, 0, mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
-
-export const buildingSaloonPiece1 = doodad(n('buildingSaloonPiece1'), sprites.building_saloon_piece1, 0, 77, 0, mixFlags(EntityFlags.StaticY));
-export const buildingSaloonPiece2 = doodad(n('buildingSaloonPiece2'), sprites.building_saloon_piece2, 0, 77, 0, mixFlags(EntityFlags.StaticY));
-export const buildingSaloonPiece3 = doodad(n('buildingSaloonPiece3'), sprites.building_saloon_piece3, 0, 77, 0, mixFlags(EntityFlags.StaticY));
-export const buildingSaloonPiece4 = doodad(n('buildingSaloonPiece4'), sprites.building_saloon_piece4, 0, 77, 0, mixFlags(EntityFlags.StaticY));
-export const buildingSaloonPiece5 = doodad(n('buildingSaloonPiece5'), sprites.building_saloon_piece5, 0, 77, 0, mixFlags(EntityFlags.StaticY));
-
-export const buildingSaloonShadowDay = registerMix(n('buildingSaloonShadowDay'), mixDraw(sprites.building_saloon_shadowDay1, 0, 86));
-export const buildingSaloonShadowNight = registerMix(n('buildingSaloonShadowNight'), mixDrawShadow(sprites.building_saloon_shadowNight1, 0, 81));
+export const buildingSaloon2ShadowDoor = registerMix(n('buildingSaloon2ShadowDoor'),
+	mixDrawShadow(sprites.building_saloonNew_entrance_shadow, 0, 52),
+	mixFlags(EntityFlags.Decal | EntityFlags.StaticY), mixOrder(1));
 
 export const salooncabinet1 = doodad(n('salooncabinet1'), sprites.cabinet_saloon1, 26, 72, 0, mixColliderRect(-33, -8, 67, 15), mixOrder(1));
 export const salooncabinet2 = doodad(n('salooncabinet2'), sprites.cabinet_saloon1, 26, 72, 1, mixColliderRect(-33, -8, 67, 15), mixOrder(1));
