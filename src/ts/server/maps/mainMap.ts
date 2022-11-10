@@ -2992,13 +2992,13 @@ export function createMainMap(world: World): ServerMap {
 	cycleEntity({
 		entity: {
 			entity: entities.dummy,
-			x: 38.75,
-			y: 70.375,
+			x: 38.53125,
+			y: 70,
 		},
 		otherEntity: {
 			entity: entities.buildingSaloon2ShadowDoor,
-			x: 38.75,
-			y: 70.375,
+			x: 38.53125,
+			y: 70,
 		}
 	}, world, map, (_delta, time) => isNight(time));
 

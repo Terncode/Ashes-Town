@@ -5365,8 +5365,8 @@ export const buildingSaloon2ShadowNight3 = registerMix(n('buildingSaloon2ShadowN
 export const buildingSaloon2ShadowNight4 = registerMix(n('buildingSaloon2ShadowNight4'), mixDraw(sprites.building_saloonNew_shadow_night4, 0, 88));
 
 export const buildingSaloon2ShadowDoor = registerMix(n('buildingSaloon2ShadowDoor'),
-	mixDrawShadow(sprites.building_saloonNew_entrance_shadow, 0, 52),
-	mixFlags(EntityFlags.Decal | EntityFlags.StaticY), mixOrder(1));
+	mixDrawShadow(sprites.building_saloonNew_entrance_shadow, 0, 53),
+	mixFlags(EntityFlags.Decal | EntityFlags.StaticY), mixOrder(2));
 
 export const salooncabinet1 = doodad(n('salooncabinet1'), sprites.cabinet_saloon1, 26, 72, 0, mixColliderRect(-33, -8, 67, 15), mixOrder(1));
 export const salooncabinet2 = doodad(n('salooncabinet2'), sprites.cabinet_saloon1, 26, 72, 1, mixColliderRect(-33, -8, 67, 15), mixOrder(1));
