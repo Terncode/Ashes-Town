@@ -5,7 +5,6 @@ require('source-map-support').install();
 
 (global as any).BETA = false;
 (global as any).SERVER = true;
-(global as any).TESTS = false;
 
 import * as fs from 'fs';
 import * as path from 'path';

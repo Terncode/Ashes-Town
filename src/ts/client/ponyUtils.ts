@@ -2,10 +2,13 @@
 
 import { range, dropRight, compact, max, zip } from 'lodash';
 import {
-	Eye, Iris, Muzzle, ExpressionExtra, Sprite, ColorExtraSets, PonyInfoBase, SpriteSetBase, ColorExtra, ColorExtraSet, Pony
+	Eye, Iris, Muzzle, ExpressionExtra, Sprite, ColorExtraSets, PonyInfoBase, SpriteSetBase, ColorExtra, ColorExtraSet, Pony, BrowserSettings, EntityWorldState, Holiday, PonyObject, PonyState, Season
 } from '../common/interfaces';
 import * as sprites from '../generated/sprites';
 import { HEAD_ACCESSORY_OFFSETS, EXTRA_ACCESSORY_OFFSETS, EAR_ACCESSORY_OFFSETS } from '../common/offsets';
+import { createAnEntity } from '../common/entities';
+import { mockPaletteManager } from '../common/ponyInfo';
+import { empty } from '../common/utils';
 
 export const PONY_WIDTH = 80;
 export const PONY_HEIGHT = 70;
@@ -201,4 +204,24 @@ function assertSizes(name: string, a: any[], b: any[]) {
 
 export function getPonyHoldType(pony?: Pony) {
 	return (pony && pony.hold) || 0;
+}
+
+
+const mockWorldState: EntityWorldState = { season: Season.Spring, holiday: Holiday.None };
+
+export function updateStateHeld(state: PonyState, browser: BrowserSettings, pony?: PonyObject, serverId?: string) {
+	const charRenderHeld = browser.charRenderHeld === undefined ? true : browser.charRenderHeld;
+
+	if (serverId && pony && pony.states && pony.states[serverId]) {
+		const ponyState = pony.states[serverId];
+		if(charRenderHeld) {
+			if (state.holding?.type !== ponyState?.hold) {
+				state.holding = ponyState?.hold ? createAnEntity(ponyState.hold, 0, 0, 0, empty, mockPaletteManager, mockWorldState) : undefined;
+			}
+		} else {
+			state.holding = undefined;
+		}
+	} else {
+		state.holding = undefined;
+	}
 }

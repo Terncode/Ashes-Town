@@ -1,9 +1,6 @@
-import { BrowserSettings, DrawPonyOptions, EntityWorldState, Holiday, NoDraw, PonyObject, PonyState, PonyStateFlags, Season, SwimType } from '../common/interfaces';
+import { DrawPonyOptions,  NoDraw, PonyState, PonyStateFlags, SwimType } from '../common/interfaces';
 import { SHADOW_COLOR, blushColor } from '../common/colors';
 import { stand } from './ponyAnimations';
-import { createAnEntity } from '../common/entities';
-import { mockPaletteManager } from '../common/ponyInfo';
-import { empty } from '../common/utils';
 
 const defaultBlushColor = blushColor(0);
 
@@ -58,23 +55,4 @@ export function defaultDrawPonyOptions(): DrawPonyOptions {
 		useAllHooves: false,
 		gameTime: 0,
 	};
-}
-
-const mockWorldState: EntityWorldState = { season: Season.Spring, holiday: Holiday.None };
-
-export function updateStateHeld(state: PonyState, browser: BrowserSettings, pony?: PonyObject, serverId?: string) {
-	const charRenderHeld = browser.charRenderHeld === undefined ? true : browser.charRenderHeld;
-
-	if (serverId && pony && pony.states && pony.states[serverId]) {
-		const ponyState = pony.states[serverId];
-		if(charRenderHeld) {
-			if (state.holding?.type !== ponyState?.hold) {
-				state.holding = ponyState?.hold ? createAnEntity(ponyState.hold, 0, 0, 0, empty, mockPaletteManager, mockWorldState) : undefined;
-			}
-		} else {
-			state.holding = undefined;
-		}
-	} else {
-		state.holding = undefined;
-	}
 }
