@@ -133,7 +133,6 @@ export const GAMESTAFF: GameStaff[] = [
 
 export const GAMEMODERATOR: GameModerator[] = [
 	{ name: 'Axel', links: [`https://www.twitter.com/AtoliMoonTree`] },
-	{ name: 'Yakira Kimyra' },
 	{ name: 'Pony#1128' },
 	{ name: 'Multi', links: [`https://www.twitter.com/multihalocombat`] },
 	{ name: 'Shyclone' },
