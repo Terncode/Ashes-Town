@@ -50,6 +50,9 @@ export class Debugger implements OnInit {
 		if (DEVELOPMENT) {
 			this.booleanDebugFlag = [
 				{name: 'Show helpers', flag: 'showHelpers'},
+				{name: 'Show collider map', flag: 'showColliderMap'},
+				{name: 'Show interact bounds', flag: 'interact'},
+				{name: 'Show triggers', flag: 'trigger'},
 				{name: 'Show detailed info', flag: 'detailedInfo'},
 				{name: 'Show palette', flag: 'showPalette'},
 				{name: 'Show regions', flag: 'showRegions'},
@@ -60,15 +63,10 @@ export class Debugger implements OnInit {
 				{name: 'Show colliders', flag: 'collider'},
 				{name: 'Show entities ids', flag: 'id'},
 				{name: 'Show cover bounds', flag: 'cover'},
-				{name: 'Show interact bounds', flag: 'interact'},
-				{name: 'Show triggers', flag: 'trigger'},
 				{name: 'Show tap to look', flag: 'look'},
 				{name: 'Show debug graph', flag: 'showGraph'},
-
-				{name: 'Show collider map', flag: 'showColliderMap'},
 				{name: 'Show highlight map', flag: 'showHeightmap'},
 				{name: 'Show walkable map', flag: 'showWalkableMap'},
-
 				{name: 'Show tile grid', flag: 'tileGrid'},
 				{name: 'Show tile indices', flag: 'tileIndices'},
 				// {name: 'Show grid lines', flag: 'gridLines'}, // Layered tiles
@@ -122,7 +120,7 @@ export class Debugger implements OnInit {
 				this.game.cameraShiftTarget = 400;
 			}};
 			this.actionDebugFlags.push(r);
-			this.actionDebugFlags.push({name: 'What am I looking?', fn: () => {
+			this.actionDebugFlags.push({name: 'What am I looking at?', fn: () => {
 				if (this.game.player) {
 					const bounds = getInteractBounds(this.game.player);
 					const entities = this.game[symGameMap].entities.filter(e =>
