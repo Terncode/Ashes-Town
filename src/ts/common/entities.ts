@@ -1620,37 +1620,37 @@ const bathColLayered = mixColliders(collider(-10, -19, 7, 18), collider(-10, 0, 
 
 export const toilet1 = doodad(n('toilet1'), sprites.misc3_toilet, 9, 22, 0, toiletCol);
 export const sink1 = doodad(n('sink1'), sprites.misc3_sink, 14, 30, 0, sinkCol);
-export const toilet1ruined = doodad(n('toilet1ruined'), sprites.misc3_toiletRuined, 9, 22, 0, toiletCol);
-export const sink1ruined = doodad(n('sink1ruined'), sprites.misc3_sinkRuined, 14, 30, 0, sinkCol);
-export const sinkOld = doodad(n('sinkOld'), sprites.misc3_sinkOld, 14, 30, 0, sinkCol);
-export const toiletOld = doodad(n('toiletOld'), sprites.misc3_toiletOld, 9, 22, 0, toiletCol);
+export const toilet1ruined = doodad(n('toilet1ruined'), sprites.misc3_toilet_ruined, 9, 22, 0, toiletCol);
+export const sink1ruined = doodad(n('sink1ruined'), sprites.misc3_sink_ruined, 14, 30, 0, sinkCol);
+export const sinkOld = doodad(n('sinkOld'), sprites.misc3_sink_old, 14, 30, 0, sinkCol);
+export const toiletOld = doodad(n('toiletOld'), sprites.misc3_toilet_old, 9, 22, 0, toiletCol);
 
-export const toiletRuinedSide = doodad(n('toiletRuinedSide'), sprites.misc3_toiletRuinedSide, 15, 19, 0, toiletSideCol);
-export const toiletSide = doodad(n('toiletSide'), sprites.misc3_toiletSide, 15, 19, 0, toiletSideCol);
-export const sinkRuinedSide = doodad(n('sinkRuinedSide'), sprites.misc3_sinkRuinedSide, 9, 14, 0, sinkSideCol);
-export const sinkSide = doodad(n('sinkSide'), sprites.misc3_sinkSide, 9, 14, 0, sinkSideCol);
-export const sinkOldSide = doodad(n('sinkOldSide'), sprites.misc3_sinkOldSide, 9, 14, 0, sinkSideCol);
-export const toiletOldSide = doodad(n('toiletOldSide'), sprites.misc3_toiletOldSide, 15, 19, 0, toiletSideCol);
+export const toiletRuinedSide = doodad(n('toiletRuinedSide'), sprites.misc3_toilet_ruined_side, 15, 19, 0, toiletSideCol);
+export const toiletSide = doodad(n('toiletSide'), sprites.misc3_toilet_side, 15, 19, 0, toiletSideCol);
+export const sinkRuinedSide = doodad(n('sinkRuinedSide'), sprites.misc3_sink_ruined_side, 9, 14, 0, sinkSideCol);
+export const sinkSide = doodad(n('sinkSide'), sprites.misc3_sink_side, 9, 14, 0, sinkSideCol);
+export const sinkOldSide = doodad(n('sinkOldSide'), sprites.misc3_sink_old_side, 9, 14, 0, sinkSideCol);
+export const toiletOldSide = doodad(n('toiletOldSide'), sprites.misc3_toilet_old_side, 15, 19, 0, toiletSideCol);
 
-export const toiletRuinedSide2 = doodad(n('toiletRuinedSide2'), sprites.misc3_toiletRuinedSide2, 15, 19, 0, toiletSide2Col);
-export const toiletSide2 = doodad(n('toiletSide2'), sprites.misc3_toiletSide2, 15, 19, 0, toiletSide2Col);
-export const sinkRuinedSide2 = doodad(n('sinkRuinedSide2'), sprites.misc3_sinkRuinedSide2, 9, 14, 0, sinkSideCol);
-export const sinkSide2 = doodad(n('sinkSide2'), sprites.misc3_sinkSide2, 9, 14, 0, sinkSideCol);
-export const sinkOldSide2 = doodad(n('sinkOldSide2'), sprites.misc3_sinkOldSide2, 9, 14, 0, sinkSideCol);
-export const toiletOldSide2 = doodad(n('toiletOldSide2'), sprites.misc3_toiletOldSide2, 15, 19, 0, toiletSide2Col);
+export const toiletRuinedSide2 = doodad(n('toiletRuinedSide2'), sprites.misc3_toilet_ruined_side2, 15, 19, 0, toiletSide2Col);
+export const toiletSide2 = doodad(n('toiletSide2'), sprites.misc3_toilet_side2, 15, 19, 0, toiletSide2Col);
+export const sinkRuinedSide2 = doodad(n('sinkRuinedSide2'), sprites.misc3_sink_ruined_side2, 9, 14, 0, sinkSideCol);
+export const sinkSide2 = doodad(n('sinkSide2'), sprites.misc3_sink_side2, 9, 14, 0, sinkSideCol);
+export const sinkOldSide2 = doodad(n('sinkOldSide2'), sprites.misc3_sink_old_side2, 9, 14, 0, sinkSideCol);
+export const toiletOldSide2 = doodad(n('toiletOldSide2'), sprites.misc3_toilet_old_side2, 15, 19, 0, toiletSide2Col);
 
 export const bath = doodad(n('bath'), sprites.misc3_bath, 14, 30, 0, bathCol);
-export const bathRuined = doodad(n('bathRuined'), sprites.misc3_bathRuined, 14, 30, 0, bathCol);
-export const bathOld = doodad(n('bathOld'), sprites.misc3_bathOld, 14, 30, 0, bathCol);
+export const bathRuined = doodad(n('bathRuined'), sprites.misc3_bath_ruined, 14, 30, 0, bathCol);
+export const bathOld = doodad(n('bathOld'), sprites.misc3_bath_old, 14, 30, 0, bathCol);
 
-export const bathSide = doodad(n('bathSide'), sprites.misc3_bathSideFront, 14, 30, 0, mixChildrenDraw([
-	{ drawMix: mixDraw(sprites.misc3_bathSideBehind, 14, 18), /* xOffset: 0, */ yOffset: -0.5, /* zOffset: 0*/ }, // Experimental
+export const bathSide = doodad(n('bathSide'), sprites.misc3_bath_side_front, 14, 30, 0, mixChildrenDraw([
+	{ drawMix: mixDraw(sprites.misc3_bath_side_behind, 14, 18), /* xOffset: 0, */ yOffset: -0.5, /* zOffset: 0*/ }, // Experimental
 ]), bathColLayered);
-export const bathRuinedSide = doodad(n('bathRuinedSide'), sprites.misc3_bathSideRuinedFront, 14, 30, 0, mixChildrenDraw([
-	{ drawMix: mixDraw(sprites.misc3_bathSideRuinedBehind, 14, 18), yOffset: -0.5},
+export const bathRuinedSide = doodad(n('bathRuinedSide'), sprites.misc3_bath_side_ruined_front, 14, 30, 0, mixChildrenDraw([
+	{ drawMix: mixDraw(sprites.misc3_bath_side_ruined_behind, 14, 18), yOffset: -0.5},
 ]), bathColLayered);
-export const bathOldSide = doodad(n('bathOldSide'), sprites.misc3_bathSideOldFront, 14, 30, 0, mixChildrenDraw([
-	{ drawMix: mixDraw(sprites.misc3_bathSideOldBehind, 14, 18), yOffset: -0.5},
+export const bathOldSide = doodad(n('bathOldSide'), sprites.misc3_bath_side_old_front, 14, 30, 0, mixChildrenDraw([
+	{ drawMix: mixDraw(sprites.misc3_bath_side_old_behind, 14, 18), yOffset: -0.5},
 ]), bathColLayered);
 
 export const fridge1 = doodad(n('fridge1'), sprites.fridge_mediumold, 15, 52, 0, mixColliderRect(-18, -8, 36, 14));
