@@ -772,22 +772,22 @@ export const lSupThank = definedLocalization.define({
 
 export const lCharFrontHooves = definedLocalization.define({
 	default: 'Front hooves',
-	// ru: '',
+	ru: 'Передние копыта',
 });
 
 
 export const lCharBackHooves = definedLocalization.define({
 	default: 'Back hooves',
-	// ru: '',
+	ru: 'Задние копыта',
 });
 
 
 export const lPreviewOptions = definedLocalization.define({
 	default: 'Preview options',
-	// ru: '',
+	ru: 'Настройки предпросмотра',
 });
 
 export const lRenderHold = definedLocalization.define({
 	default: 'Render held item',
-	// ru: '',
+	ru: 'Показывать удерживаемый предмет',
 });
