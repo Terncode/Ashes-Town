@@ -190,7 +190,9 @@ export class Character implements OnInit, OnDestroy {
 		fangs.timestamp = Date.now();
 	}
 	updateHeld() {
-		updateStateHeld(this.state, this.settings.browser, this.previewPony || this.pony, this.gameService.server?.id);
+		if (!this.gameService.playing) {
+			updateStateHeld(this.state, this.settings.browser, this.previewPony || this.pony, this.gameService.server?.id);
+		}
 	}
 	get account() {
 		return this.model.account;
@@ -498,6 +500,7 @@ export class Character implements OnInit, OnDestroy {
 			this.pony = cloneDeep(this.pony);
 			this.pony.name = '';
 			this.pony.id = '';
+			delete this.pony.states;
 		}
 	}
 	export(index?: number) {

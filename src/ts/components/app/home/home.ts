@@ -82,7 +82,9 @@ export class Home implements  OnDestroy, OnInit {
 		return getPonyTag(this.previewPony || this.pony, this.account);
 	}
 	private updateHeld() {
-		updateStateHeld(this.state, this.settings.browser, this.previewPony || this.pony, this.gameService.server?.id);
+		if (!this.gameService.playing) {
+			updateStateHeld(this.state, this.settings.browser, this.previewPony || this.pony, this.gameService.server?.id);
+		}
 	}
 	signIn(provider: OAuthProvider) {
 		this.model.signIn(provider);

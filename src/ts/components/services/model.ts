@@ -369,6 +369,9 @@ export class Model {
 					};
 				}
 				foundPony.states[serverId].hold = game.player.hold;
+				if (this._pony.id === game.playerCharId) { // TOFIX: Check why object is not cloned
+					this._pony.states = foundPony.states;
+				}
 				//foundPony.states[serverId].health = game.player.healthBar!.health || 100;
 			}
 		}
