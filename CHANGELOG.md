@@ -1,4 +1,6 @@
 #### v1.23.3 11-08-2022
+- Added held item preview to character editor
+- Added toggle option for held item preview to character editor
 - Added 2 new manes
 - Added 2 new back manes
 - Added 1 new ear
@@ -7,6 +9,7 @@
 - Added books to be storable in inventory
 - Added more russian localization
 - Reworked how items affect health
+- Tweaked NPC tag offsets
 - Improved some sprites
 - Improved UI
 - Removed raider NPC and its aquintances
