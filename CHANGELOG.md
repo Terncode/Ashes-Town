@@ -12,7 +12,7 @@
 - Tweaked NPC tag offsets
 - Improved some sprites
 - Improved UI
-- Removed raider NPC and its aquintances
+- Removed raider NPC and its acquaintances
 - Fixed phantom NPCs tags
 - Fixed some rendering issues
 - Fixed map errors
