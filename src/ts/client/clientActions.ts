@@ -86,10 +86,14 @@ export class ClientActions implements SocketClient {
 	}
 	@Method({ binary: [Bin.Obj] })
 	mapUpdate(state: MapState) {
+		const weatherChange = this.game[symGameMap].state.weather !== state.weather;
 		this.game[symGameMap].state = state;
 		this.game.lightData = createLightData(this.game.season, this.game.holiday);
 		this.game.weatherHandler.updateWeather();
 		this.game.forceClear();
+		if (weatherChange) {
+			this.game.audio.initTracks(this.game.season, this.game.holiday, this.game[symGameMap].type, this.game[symGameMap].state.weather);
+		}
 	}
 	@Method({ binary: [] })
 	mapSwitching() {
