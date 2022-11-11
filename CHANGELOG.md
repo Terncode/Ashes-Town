@@ -1,4 +1,4 @@
-#### v1.23.3 11-08-2022
+#### v1.23.3 11-10-2022
 - Added held item preview to character editor
 - Added toggle option for held item preview to character editor
 - Added ability to separate front hooves
