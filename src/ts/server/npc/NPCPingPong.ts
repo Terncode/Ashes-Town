@@ -170,7 +170,7 @@ createPrice('landmine',  { default: 122, halloween: 74, christmas: 74 },  Define
 createPrice('grenade',   { default: 122, halloween: 74, christmas: 74 },  DefinedLocalization.define({default: 'Grenade', ru: 'Граната'}));
 createPrice('raven',     { default: 230, halloween: 194, christmas: 206 },  DefinedLocalization.define({default: 'Raven', ru: 'Ворон'}));
 createPrice('radroach',  { default: 230, halloween: 194, christmas: 206 },  DefinedLocalization.define({default: 'Radroach', ru: 'Радтаракан'}));
-+
+
 createPrice('pumpkin',   { default: 158, halloween: 146, christmas: 158 },  DefinedLocalization.define({default: 'Pumpkin', ru: 'Тыква'}));
 createPrice('jacko',     { default: 206, halloween: 182, christmas: 206 },  DefinedLocalization.define({default: 'Jacko', ru: 'Тыква-светильник'}));
 createPrice('bloodwing', { default: 230, halloween: 194, christmas: 230 },  DefinedLocalization.define({default: 'Bloodwing', ru: 'Кровокрыл'}));
