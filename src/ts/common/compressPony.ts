@@ -191,8 +191,8 @@ const setFields: SetDefinition[] = [
 	{ name: 'sleeveAccessoryRight', sets: sprites.frontLegSleeves[1]!, preserveOnZero: true, omit: info => !info.unlockSleeves },
 
 
-	{ name: 'frontHoovesRight', sets: frontHooves[1]!, preserveOnZero: true, minColors: 1, omit: info => !info.unlockBackHooves },
-	{ name: 'backHoovesRight', sets: sprites.backLegHooves[1]!, omit: info => !info.unlockBackHooves },
+	{ name: 'frontHoovesRight', sets: frontHooves[1]!, preserveOnZero: true, minColors: 1 },
+	{ name: 'backHoovesRight', sets: sprites.backLegHooves[1]! },
 ];
 
 const booleanFields: FieldDefinition<boolean>[] = [
