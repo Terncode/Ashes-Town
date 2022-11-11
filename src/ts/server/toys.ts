@@ -109,7 +109,7 @@ export function convertToysToNewFormat(value: number[] | number | undefined): nu
 
 function getToyChunk(type: number, chunks: number[]) {
 	//const index = toys.findIndex(t => t.type === type);
-	const index = type + 1;
+	const index = type - 1;
 	const chunkIndex = Math.floor(index / CHUNK_SIZE);
 	const chunk = toInt(chunks[chunkIndex] || 0);
 	return {index, chunkIndex, chunk };
