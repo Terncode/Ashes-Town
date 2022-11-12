@@ -172,19 +172,23 @@
 
 .money {
 	display: flex;
+	flex-direction: column;
 }
 
 .money-dis {
 	display: inline;
 	width: 100%;
 }
+.money-btns {
+	margin: auto;
+} 
 
 .money-btn {
 	border-radius: 2px;
 	padding: 2px;
 	margin: 2px;
 	transition: background-color 0.5s;
-	width: 30px;
+	width: fit-content;
 	text-align: center;
 	&:hover {
 		background-color: rgba(255, 255, 255, 0.25);
