@@ -3,11 +3,11 @@ import { remove, compact } from 'lodash';
 import {
 	TileType, WorldState, Season, Holiday, WorldStateFlags, LeaveReason, NotificationFlags, UpdateFlags, Action, counterNow, Weather, WallType, Rect
 } from '../common/interfaces';
-import { removeItem, distance, clamp, randomPoint, includes, fromNow, attachDebugMethod } from '../common/utils';
+import { removeItem, distance, clamp, randomPoint, includes, fromNow, attachDebugMethod, } from '../common/utils';
 import { HOUR_LENGTH, DAY_LENGTH } from '../common/timeUtils';
 import {
 	AFK_TIMEOUT, MAP_DISCARD_TIMEOUT, JOINS_PER_UPDATE, REMOVE_INTERVAL, REMOVE_TIMEOUT,
-	MAP_SWITCHES_PER_UPDATE, MINUTE, SERVER_FPS, HOUR
+	MAP_SWITCHES_PER_UPDATE, MINUTE, SERVER_FPS, HOUR, HEALTH_DAMAGE_COOLDOWN, HEALTH_HEAL_TIMER, MAX_HEALTH, HEALTH_HEAL_RANDOM, AFK_DEAD_TIMEOUT, NEXT_WATER_DAMAGE
 } from '../common/constants';
 import {
 	IClient, ServerEntity, Controller, GetSettings, ServerNotification, SocketStats, ServerMap, MapUsage, MapIdPublic, MapId
@@ -22,7 +22,7 @@ import { fixPosition, updateEntity, pushRemoveEntityToClient, pushUpdateEntityTo
 import { isBanned, isShadowed } from '../common/adminUtils';
 import {
 	createAndUpdateCharacterState, setEntityExpression, reloadFriends, updateEntityPlayerState, resetClientUpdates,
-	isMutedOrShadowed, decreasesDrunk, applyDrunkExpression, bindMapUndoRedo, setDrunkAndState, removeMintAltEffect, addMintAltEffect, removeTheFence
+	isMutedOrShadowed, decreasesDrunk, applyDrunkExpression, bindMapUndoRedo, setDrunkAndState, removeMintAltEffect, addMintAltEffect, removeTheFence, killPlayer
 } from './playerUtils';
 import {
 	sparseRegionUpdate, addToRegion, removeFromRegion, unsubscribeFromOutOfRangeRegions,
@@ -61,7 +61,11 @@ import { WallController } from './controllers/wallController';
 import { FreezeService } from './services/freezeService';
 import { InventoriesHandler } from './inventoriesHandler';
 import { correctedClientInventory } from './inventoryServerUtils';
-import { lShrunkInventory } from './localization/langMisc';
+import { lDeathDrowned, lDeathRadioActive, lShrunkInventory } from './localization/langMisc';
+import { isFlying } from '../common/entityUtils';
+import { random } from '../lodash';
+import { isWalkable } from '../common/walkable';
+import { AIcontroller } from './controllers/aiController';
 
 interface MapSwitch {
 	map: ServerMap;
@@ -103,6 +107,7 @@ export class World {
 	private maxId = 0 >>> 0;
 	offlineClients: IClient[] = []; // TODO: Optimize....
 	private baseTime = 0;
+	aiController = new AIcontroller();
 	private entityById = new Map<number, ServerEntity>();
 	private reservedIds = new Map<number, string>();
 	private reservedIdsByKey = new Map<string, ReservedID>();
@@ -232,18 +237,18 @@ export class World {
 
 		return this.maxId;
 	}
-	addEntity(entity: ServerEntity, map: ServerMap) {
+	addEntity(entity: ServerEntity, map: ServerMap, deadClient = false) {
 		if (DEVELOPMENT) {
 			if (entity.update) {
 				console.error('Entity update() method is only for client-side use');
 			}
 
-			if (entity.id && this.entityById.has(entity.id)) {
+			if (entity.id && this.entityById.has(entity.id) && !deadClient) {
 				console.error(`Entity already added to the world ${getEntityTypeName(entity.type)} [${entity.id}]`);
 			}
 		}
 		if (entity.client) {
-			map.clientCount++;
+			//map.clientCount++;
 		}
 
 
@@ -268,7 +273,7 @@ export class World {
 			entity.despawnTimeout = undefined;
 		}
 		if (entity.client && removed) {
-			map.clientCount--;
+			//map.clientCount--;
 		}
 
 		this.entityById.delete(entity.id);
@@ -326,7 +331,7 @@ export class World {
 		unsubscribeFromAllRegions(client, false);
 
 		if (client.pony.region) {
-			client.map.clientCount--;
+			//client.map.clientCount--;
 			removeFromRegion(client.pony, client.pony.region, client.map);
 		}
 
@@ -352,7 +357,7 @@ export class World {
 		bindMapUndoRedo(client, map, !!this.server.flags.editor);
 
 		addToRegion(client.pony, getRegionGlobal(map, x, y), map);
-		map.clientCount++;
+		//map.clientCount++;
 		fixPosition(client.pony, map, x, y, true);
 		this.freezeService.clientConnectOrMapChange(client);
 		client.reporter.systemLog(`Switched map to [${client.map.id}]`);
@@ -491,14 +496,29 @@ export class World {
 			} else if (client.mintAlsTimeout !== undefined) {
 				client.mintAlsTimeout--;
 			}
-			if (client.death !== undefined && client.death.time  <= 0) {
-				client.map = this.getMainMap();
-				this.resetToSpawn(client);
-				this.kick(client, client.death.reason, client.death.leaveReason);
-			} else if (client.death !== undefined) {
-				client.death.time--;
-			}
 
+			if (!client.dead) {
+				const h = client.health.current;
+				if ((client.map === this.publicMaps.cave || client.map === this.publicMaps.sewers) && client.lastWaterDamage < now) {
+					const tile = getTile(client.map, client.pony.x, client.pony.y);
+					const inWater = tile === TileType.SewerWater || tile === TileType.SwampWater;
+					const inRadioActive = tile === TileType.SwampWater;
+					const inWalkable = isWalkable(client.pony.x, client.pony.y, client.map);
+					if (inWater && !inWalkable && !isFlying(client.pony)) {
+						client.lastWaterDamage = now + NEXT_WATER_DAMAGE;
+						const newHealth = h - 1;
+						if (newHealth <= 0) {
+							killPlayer(client, inRadioActive ? lDeathRadioActive : lDeathDrowned);
+						} else {
+							client.health.set(newHealth);
+						}
+					}
+				}
+				if (h < MAX_HEALTH && ((now - client.health.lastTakenDamage) > HEALTH_DAMAGE_COOLDOWN) && ((now - client.health.lastUpdate) > HEALTH_HEAL_TIMER)) {
+					client.health.set(h + random(HEALTH_HEAL_RANDOM[0], HEALTH_HEAL_RANDOM[1]));
+				}
+
+			}
 		}
 		timingEnd();
 
@@ -587,7 +607,11 @@ export class World {
 
 		timingStart('kick afk clients');
 		for (const client of this.clients) {
-			if ((now - client.lastPacket) > this.getClientAfkTimeout(client)) {
+			if (client.dead && now - client.dead > AFK_DEAD_TIMEOUT) {
+				client.map = this.publicMaps.main;
+				this.resetToSpawn(client);
+				this.kick(client, 'afk on death screen');
+			} else 	if ((now - client.lastPacket) > this.getClientAfkTimeout(client) /*&& client.mod < RoleState.Op*/) {
 				this.kick(client, 'afk');
 			}
 		}

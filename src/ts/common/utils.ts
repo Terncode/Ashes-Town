@@ -4,6 +4,9 @@ import { Point, Rect, Entity, Dict, Holiday, Season } from './interfaces';
 import { tileWidth, tileHeight, SECOND, MINUTE, HOUR, DAY } from './constants';
 import { ACCESS_ERROR, NOT_FOUND_ERROR, OFFLINE_ERROR, PROTECTION_ERROR } from './errors';
 import * as moment from 'moment';
+
+export const empty = {};
+
 // enum
 
 export function invalidEnum(value: never) {
@@ -625,6 +628,29 @@ export function attachDebugMethod(name: string, method: any) {
 		}
 	}
 }
+/* istanbul ignore next */
+export function attachDebugMethodToDebugger(method: () => void, getName: string | (() => string)) {
+	if (DEVELOPMENT) {
+		if (!SERVER) {
+			if (!(window as any).runtimeDebugger) {
+				(window as any).runtimeDebugger = [];
+			}
+
+			const runtimeDebugger: {name: number, fn?: () => string}[] = (window as any).runtimeDebugger;
+			const name: (() => string) = typeof getName === 'string' ? () => getName : getName;
+			const ref = {
+				name: name(),
+				fn: () => {
+					method();
+					ref.name = name();
+				},
+			};
+			runtimeDebugger.push(ref as any);
+
+		}
+	}
+}
+
 export function getXandYFromDegrees(degrees: number, radius: number) {
 	const radians = degrees * (Math.PI / 180);
 	const x = Math.cos(radians) * radius;

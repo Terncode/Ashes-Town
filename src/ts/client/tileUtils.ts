@@ -146,11 +146,11 @@ export function createTileSets(paletteManager: PaletteManager, season: Season, m
 	const isSpringOrWinter = season === Season.Spring || season === Season.Winter;
 	const isAutumn = season === Season.Autumn;
 	const isCave = mapType === MapType.Cave;
-	//const isStable = mapType === MapType.Stable;
+	const isStable = mapType === MapType.Stable;
 	const isSewers = mapType === MapType.Sewers;
 
 	const grassTiles = getTileSprites(season, mapType);
-	const grassPalette = grassTiles.palettes[(isCave || isSewers) ? 0 : (isAutumn ? 1 : 0)];
+	const grassPalette = grassTiles.palettes[(isCave || isSewers || isStable) ? 0 : (isAutumn ? 1 : 0)];
 	const icePaletteIndex = isSpringOrWinter ? 2 : (isAutumn ? 1 : 0);
 	const waterPaletteIndex = isCave ? 6 : (isSpringOrWinter ? 2 : (isAutumn ? 1 : 0));
 	const waterPalette = sprites.waterTiles1.palettes[waterPaletteIndex];
@@ -410,12 +410,12 @@ export function drawTilesDebugInfo(batch: PaletteSpriteBatch, region: Region, ca
 				const rx = (x + regionX) * tileWidth;
 				const ry = (y + regionY) * tileHeight;
 
-				if (options.tileIndices) {
+				if (options.debug.tileIndices) {
 					drawPixelText(batch, rx + 2, ry + 2, 0x000000ff, `${tileTypeNumber}:${tileSpriteIndex}`);
 					drawPixelText(batch, rx + 2, ry + 2 + 7, 0x555555ff, `${region.tiles[x + REGION_SIZE * y]}`);
 				}
 
-				if (options.tileGrid) {
+				if (options.debug.tileGrid) {
 					batch.drawRect(y !== 0 ? 0x00000011 : 0x00000022, rx, ry, tileWidth, 1);
 					batch.drawRect(x !== 0 ? 0x00000011 : 0x00000022, rx, ry + 1, 1, tileHeight - 1);
 				}
@@ -486,7 +486,7 @@ export function drawTilesNew(
 					batch.drawRect(OUTLINE_COLOR, tx, ty + tileHeight - 1, tileWidth, 1);
 				}
 
-				if (options.gridLines) {
+				if (options.debug.gridLines) {
 					batch.drawRect(OUTLINE_COLOR, tx + tileWidth - 1, ty, 1, tileHeight);
 					batch.drawRect(OUTLINE_COLOR, tx, ty + tileHeight - 1, tileWidth - 1, 1);
 					// drawPixelText(batch, tx + 1, ty + 1, OUTLINE_COLOR, elevation.toString(10));

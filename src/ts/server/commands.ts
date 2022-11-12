@@ -1,6 +1,6 @@
 import { range, compact, escapeRegExp, random, sample } from 'lodash';
 import {
-	MessageType, ChatType, Expression, Eye, Muzzle, Action, Weather, toAnnouncementMessageType, Season, LeaveReason, NotificationFlags, CreateInventoryItem
+	MessageType, ChatType, Expression, Eye, Muzzle, Action, Weather, toAnnouncementMessageType, Season, NotificationFlags, CreateInventoryItem
 } from '../common/interfaces';
 import { hasRole } from '../common/accountUtils';
 import { intercom, polemega, firefly, bat, spritebot, radio1Tall, radio1, cloud, getEntityType, getEntityTypeName, radio1Tall3 } from '../common/entities';
@@ -14,11 +14,11 @@ import { parseExpression, expression } from '../common/expressionUtils';
 import { filterBadWords } from '../common/swears';
 import { randomString } from '../common/stringUtils';
 import {
-	getCounter, getCollectedToysCount, holdItem, playerBlush, exprLock,
+	getCounter, holdItem, playerBlush, exprLock,
 	setEntityExpression, execAction, teleportTo, shootConfetti, setDrunk, drinkBeverage,
 	drunkAnimation, getDrunkenness, togglePlayerLove, togglePlayerCry, togglePlayerSleep, applyDrunkExpression,
 	isValidMapForEditing, generateLimitMessage, getMapObjectLimit, mapEditableObjectLimit, getMapWallLimit, mapEditableWallLimit,
-	togglePlayerDrunk, eatHeldItem, isDrink, isEatable, killPlayer, hasToyUnlocked, toys, clearEffects
+	togglePlayerDrunk, eatHeldItem, isDrink, isEatable, killPlayer, clearEffects
 } from './playerUtils';
 import { ServerLiveSettings, GameServerSettings } from '../common/adminInterfaces';
 import { isCommand, processCommand, clamp, flatten, includes, randomPoint, parseSeason, parseHoliday, removeItem } from '../common/utils';
@@ -46,6 +46,7 @@ import { inventoryStoreHoldableItem } from './inventoryServerUtils';
 import { inventoryItems } from '../common/inventory';
 import { InventoriesHandler } from './inventoriesHandler';
 import { clearMap, deserializeMap, SerializedMap, serializeMap, serializeMapIgnore } from './mapSaving';
+import { getCollectedToysCount, hasToyUnlocked, toysCount } from './toys';
 
 export interface CommandContext {
 	world: World;
@@ -238,7 +239,7 @@ export function createCommands(world: World): Command[] {
 		command(['drop'], '/drop - drop held item', '', ({ }, client, _, __, ___, settings) => {
 			execAction(client, Action.Drop, settings, world);
 		}),
-		command(['remove', 'rrr'], '/remove - remove held item', '', ({ }, client, _, __, ___, settings) => {
+		command(['remove', 'rrr', 'rm'], '/remove - remove held item', '', ({ }, client, _, __, ___, settings) => {
 			execAction(client, Action.Remove, settings, world);
 		}),
 		command(['droptoy'], '/droptoy - drop held toy', '', ({ }, client, _, __, ___, settings) => {
@@ -530,7 +531,12 @@ export function createCommands(world: World): Command[] {
 			if (client.frozen) {
 				return saySystem(client, 'Command disabled');
 			}
+
 			const [id = '', instance] = message.split(' ');
+			if (id === '') {
+				saySystem(client, 'Usage of command "/goto" is deprecated.\nUse "/goto main" instead');
+				return;
+			}
 			const map = world.maps.find(map => map.id === id && map.instance === instance);
 
 			if (map) {
@@ -765,7 +771,7 @@ export function createCommands(world: World): Command[] {
 		}),
 
 		//objectlimits
-		command(['time'], '/time <hour> - change server time', DEVELOPMENT ? '' : 'admin', ({ world }, _client, message) => {
+		command(['time', 'tiem'], '/time <hour> - change server time', DEVELOPMENT ? '' : 'admin', ({ world }, _client, message) => {
 			if (!/^\d+$/.test(message)) {
 				throw new UserError('invalid parameter');
 			}
@@ -849,7 +855,7 @@ export function createCommands(world: World): Command[] {
 				}
 			}
 		}, true),
-		command(['consume'], '/consume - consume held item', '', ({}, client) => {
+		command(['consume'], '/consume - consume held item', '', ({ }, client) => {
 			const hold = client.pony.options!.hold || 0;
 			if (!hold) return saySystem(client, 'You aren\'t holding anything');
 
@@ -863,7 +869,7 @@ export function createCommands(world: World): Command[] {
 			}
 			return saySystem(client, 'You cannot consume this item');
 		}),
-		command(['drink'], '/drink - drink held item', '', ({}, client) => {
+		command(['drink'], '/drink - drink held item', '', ({ }, client) => {
 			drinkBeverage(client);
 		}),
 		command(['eat'], '/eat - eat held item', '', ({}, client) => {
@@ -995,7 +1001,7 @@ export function createCommands(world: World): Command[] {
 		}),
 		command(['toy'], '/toy <number> - hold toy', '', ({ }, client, message) => {
 			const type = clamp(parseInt(message, 10) || 0, 0, Number.MAX_SAFE_INTEGER);
-			if (type > toys.length) {
+			if (type > toysCount) {
 				return saySystem(client, 'This toy doesn\'t exist');
 			}
 
@@ -1075,12 +1081,36 @@ export function createCommands(world: World): Command[] {
 			inventoryStoreHoldableItem(client);
 		}),
 
-		DEVELOPMENT && command(['kill'], '/kill - test kill', '', ({}, client, message) => {
-			if (message.includes('instant')) {
-				killPlayer(client, LeaveReason.None, true);
+		command(['dangerus-remove'], '', 'admin', ({ world, notifications }, client, message) => {
+			const int = parseInt(message, 10);
+			const entity = world.getEntityById(int);
+			if (entity) {
+				const name = entity.name;
+				const type = entity.type;
+				const id = notifications.addNotification(client, {
+					id: 0,
+					sender: client,
+					name: `Entity removal`,
+					entityId: entity.id,
+					message: `Are you sure you want to remove entity from map ${name ? name + ' ': ''}type ${type}.\nThis action is irreversable!`,
+					flags: NotificationFlags.Accept | NotificationFlags.Reject | NotificationFlags.Ignore |
+						(client.pony.nameBad ? NotificationFlags.NameBad : 0),
+					accept: () => {
+						world.removeEntityFromSomeMap(entity);
+						notifications.removeNotification(client, id);
+					},
+					reject: () => {
+						notifications.removeNotification(client, id);
+					},
+				});
 			} else {
-				killPlayer(client, LeaveReason.None);
+				saySystem(client, 'Entity under this name does not exist');
+				return;
 			}
+		}),
+
+		DEVELOPMENT && command(['kill'], '/kill - test kill', '', ({}, client) => {
+			killPlayer(client, 'Killed by command');
 		}),
 		DEVELOPMENT && command(['testparty'], '', 'superadmin', ({ party }, client) => {
 			const entities = findEntities(client.map, e => !!e.client && /^debug/.test(e.name || ''));

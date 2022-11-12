@@ -1,4 +1,4 @@
-import { DrawPonyOptions, NoDraw, PonyState, PonyStateFlags, SwimType } from '../common/interfaces';
+import { DrawPonyOptions,  NoDraw, PonyState, PonyStateFlags, SwimType } from '../common/interfaces';
 import { SHADOW_COLOR, blushColor } from '../common/colors';
 import { stand } from './ponyAnimations';
 
@@ -18,6 +18,7 @@ export function defaultPonyState(): PonyState {
 		holding: undefined,
 		expression: undefined,
 		drawFaceExtra: undefined,
+		muzzleFlashesMouth: [],
 		flags: PonyStateFlags.None,
 	};
 }
@@ -34,6 +35,7 @@ export function isStateEqual(a: PonyState, b: PonyState) {
 		a.blushColor === b.blushColor &&
 		a.holding === b.holding &&
 		a.expression === b.expression &&
+		a.muzzleFlashesMouth.length === b.muzzleFlashesMouth.length && // find better way to compare array
 		a.drawFaceExtra === b.drawFaceExtra &&
 		a.flags === b.flags;
 }

@@ -43,4 +43,16 @@ export class PonyInfo implements OnChanges {
 	click() {
 		console.log(this.pony);
 	}
+	get state() {
+		return this.pony?.state;
+	}
+	get stateData() {
+		return Object.entries(this.pony!.state!).map(e=> {
+			return {
+				server: e[0],
+				hold: e[1]?.hold,
+			};
+		});
+	}
+
 }

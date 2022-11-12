@@ -130,6 +130,9 @@ export {
 	faGlasses,
 	faList,
 	faRobot,
+	faBug,
+	faSmog,
+	faLightbulb,
 } from '../generated/fa-icons';
 
 import {

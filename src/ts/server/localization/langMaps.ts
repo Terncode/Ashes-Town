@@ -14,7 +14,7 @@ export const lStableFloorName = [1, 2, 3].map(n => DefinedLocalization.define({
 
 export const lOutOfOrder = DefinedLocalization.define({
 	default: 'Out of order',
-	// ru: ''
+	ru: 'РЕМОНТ'
 });
 
 export const lFoodTraderMessage = definedLocalization.define({
@@ -27,10 +27,10 @@ export const lToyTraderMessage = DefinedLocalization.define({
 	ru: 'Смешные игрушки на ваши макушки!'
 });
 
-// export const lToyTraderMessageHolidaySale = DefinedLocalization.define({
-// 	default: 'Holidays sale!',
-// 	ru: 'Праздничные скидки!'
-// });
+ export const lToyTraderMessageHolidaySale = DefinedLocalization.define({
+ 	default: 'Holidays sale!',
+ 	ru: 'Праздничные скидки!'
+ });
 
 export const lGunsTraderMessage = definedLocalization.define({
 	default: 'There\'s no such thing as "too many guns".',

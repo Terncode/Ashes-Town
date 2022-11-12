@@ -63,10 +63,25 @@ export const lSwap = definedLocalization.define({
 
 export const lYes = definedLocalization.define({
 	default: 'Yes',
-	// ru: '',
+	ru: 'Да',
 });
 
 export const lNo = definedLocalization.define({
 	default: 'No',
-	// ru: '',
+	ru: 'Нет',
+});
+
+export const lYouDied = definedLocalization.define({
+	default: 'YOU DIED!',
+	ru: 'ВЫ УМЕРЛИ!',
+});
+
+export const lQuit = definedLocalization.define({
+	default: 'Quit',
+	ru: 'Выход',
+});
+
+export const lRespawn = definedLocalization.define({
+	default: 'Respawn',
+	ru: 'Возрождение',
 });

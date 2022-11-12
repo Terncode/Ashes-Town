@@ -464,6 +464,14 @@ export const invGrapesPurpleEaten5 = describeInventoryItem('grapes_purple_eaten5
 		sprite: sprites.grapes_6,
 	}
 });
+export const invGrapesPurpleEaten6 = describeInventoryItem('grapes_purple_eaten6', { default: 'Grapes (purple)', ru: 'Виноград (фиолетовый)'}, {
+	holdableType: [entities.grapesPurple[6].type],
+	invAction: InvAction.Hold,
+	maxQuantity: 16,
+	icon: {
+		sprite: sprites.grapes_7,
+	}
+});
 export const invChicken = describeInventoryItem('chicken', { default: 'Chicken', ru: 'Курица'}, {
 	holdableType: [entities.chicken1held.type],
 	invAction: InvAction.Hold,
@@ -751,7 +759,13 @@ export const invNukaSign = describeInventoryItem('nuka_sign', { default: 'Nuka s
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.wepmel$icons_nukasignSmall,
-		offset: {x: 11 }
+		offset: {x: 11 },
+		lightSprite: {
+			color: 0xff401dff,
+			sprite: sprites.light_inv_nukaSign,
+			dx: 0,
+			dy: 0,
+	   }
 	}
 });
 export const invSparkleSign = describeInventoryItem('sparkle_sign', { default: 'Sparkle sign', ru: 'Спаркл-дробилка'}, {
@@ -760,7 +774,13 @@ export const invSparkleSign = describeInventoryItem('sparkle_sign', { default: '
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.wepmel$icons_sparklesignSmall,
-		offset: { x: 11 }
+		offset: { x: 11 },
+		lightSprite: {
+			color: 0x8d2fadff,
+			sprite: sprites.light_inv_sparkleSign,
+			dx: 0,
+			dy: 0,
+	   }
 	}
 });
 export const invStopSign = describeInventoryItem('stop_sign', { default: 'Stop sign', ru: 'Знак стоп'}, {
@@ -921,6 +941,12 @@ export const invPlasmaPistol = describeInventoryItem('plasma_pistol', { default:
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.weprang_plasma,
+		lightSprite: {
+			color: 0x5cb14820,
+			sprite: sprites.light_plasmagun,
+			dx: 0,
+			dy: 0,
+	   }
 	}
 });
 export const invFlareGun = describeInventoryItem('flare_gun', { default: 'Flare gun', ru: 'Сигнальный пистолет'}, {
@@ -972,6 +998,12 @@ export const invCigar2 = describeInventoryItem('cigar2', { default: 'Cigar', ru:
 	maxQuantity: 64,
 	icon: {
 		sprite: sprites.inventoryAnimated_cigar2,
+		lightSprite: {
+			color: 0xffc000fa,
+			sprite: sprites.light_inv_cigar2,
+			dx: 2,
+			dy: 20,
+	   }
 	}
 });
 export const invCigar3 = describeInventoryItem('cigar3', { default: 'Cigar', ru: 'Окурок'}, {
@@ -1030,14 +1062,27 @@ export const invLantern = describeInventoryItem('lantern', { default: 'Lantern',
 	maxQuantity: 64,
 	icon: {
 		sprite: sprites.inventoryAnimated_lantern,
+		lightSprite: {
+			color: 0xffc000fa,
+			sprite: sprites.light_inv_lantern,
+			dx: 0,
+			dy: 0,
+	   }
 	}
 });
+
 export const invCrystal = describeInventoryItem('crystal', { default: 'Crystal', ru: 'Кристалл'}, {
 	holdableType: [entities.crystalHeld.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.crystals_held,
+		lightSprite: {
+			color: 0xdf6c5efa,
+			sprite: sprites.light_crystals_held,
+			dx: 7,
+			dy: 4,
+	   }
 	}
 });
 export const invCrystalLantern = describeInventoryItem('crystal_lantern', { default: 'Crystal lantern', ru: 'Кристальный фонарь'}, {
@@ -1046,6 +1091,12 @@ export const invCrystalLantern = describeInventoryItem('crystal_lantern', { defa
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.crystal_lantern,
+		lightSprite: {
+			color: 0xdf6c5efa,
+			sprite: sprites.light_crystal_lantern,
+			dx: 4,
+			dy: 15,
+	   }
 	}
 });
 export const invPickaxe = describeInventoryItem('pickaxe', { default: 'Pickaxe', ru: 'Кирка'}, {
@@ -1075,13 +1126,64 @@ export const invMedkit2 = describeInventoryItem('medkit2', { default: 'Medkit', 
 		sprite: sprites.misc6_medkitHeld2,
 	}
 });
+export const invBookRed = describeInventoryItem('book_red', { default: 'Book', ru: 'Книга'}, {
+	holdableType: [entities.bookHeldRed.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.books_held,
+		palletIndex: 4,
+	}
+});
+export const invBookBrown = describeInventoryItem('book_brown', { default: 'Book', ru: 'Книга'}, {
+	holdableType: [entities.bookHeldBrown.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.books_held,
+		palletIndex: 3,
+	}
+});
+export const bookHeldGreen = describeInventoryItem('book_green', { default: 'Book', ru: 'Книга'}, {
+	holdableType: [entities.bookHeldGreen.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.books_held,
+		palletIndex: 1,
+	}
+});
+export const invBookBlue = describeInventoryItem('book_blue', { default: 'Book', ru: 'Книга'}, {
+	holdableType: [entities.bookHeldBlue.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.books_held,
+		palletIndex: 0,
+	}
+});
+export const invBookPurple = describeInventoryItem('book_purple', { default: 'Book', ru: 'Книга'}, {
+	holdableType: [entities.bookHeldPurple.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.books_held,
+		palletIndex: 2,
+	}
+});
 export const invFlare = describeInventoryItem('flare', { default: 'Flare (burning)', ru: 'Файер (горящий)'}, {
 	holdableType: [entities.flare1.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 16,
 	icon: {
 		sprite: sprites.inventoryAnimated_flare1,
-		offset: { x: 3 }
+		offset: { x: 3 },
+		/*lightSprite: {
+			color: 0xff0000ff,
+			sprite: sprites.light_inv_flare,
+			dx: 0,
+			dy: 0,
+	   }*/
 	}
 });
 export const invFlare2 = describeInventoryItem('flare2', { default: 'Flare (burning)', ru: 'Файер (горящий)'}, {
@@ -1090,7 +1192,13 @@ export const invFlare2 = describeInventoryItem('flare2', { default: 'Flare (burn
 	maxQuantity: 16,
 	icon: {
 		sprite: sprites.inventoryAnimated_flare2,
-		offset: { x: 3 }
+		offset: { x: 3 },
+		/*lightSprite: {
+			color: 0xff0000ff,
+			sprite: sprites.light_inv_flare,
+			dx: 0,
+			dy: 0,
+	   }*/
 	}
 });
 export const invFlareOff = describeInventoryItem('flareoff1', { default: 'Flare', ru: 'Файер'}, {
@@ -1163,6 +1271,12 @@ export const invChemRed = describeInventoryItem('chem_red', { default: 'Chemligh
 	maxQuantity: 16,
 	icon: {
 		sprite: sprites.chemlight_red,
+		lightSprite: {
+			color: 0xff2e00fa,
+			sprite: sprites.light_inv_chemlight,
+			dx: -7,
+			dy: 0,
+	   }
 	}
 });
 export const invChemGreen = describeInventoryItem('chem_green', { default: 'Chemlight (green)', ru: 'Химсвет (зелёный)'}, {
@@ -1171,6 +1285,12 @@ export const invChemGreen = describeInventoryItem('chem_green', { default: 'Chem
 	maxQuantity: 16,
 	icon: {
 		sprite: sprites.chemlight_green,
+		lightSprite: {
+			color: 0x01f118fa,
+			sprite: sprites.light_inv_chemlight,
+			dx: -7,
+			dy: 0,
+	   }
 	}
 });
 export const invChemYellow = describeInventoryItem('chem_yellow', { default: 'Chemlight (yellow)', ru: 'Химсвет (жёлтый)'}, {
@@ -1179,6 +1299,12 @@ export const invChemYellow = describeInventoryItem('chem_yellow', { default: 'Ch
 	maxQuantity: 16,
 	icon: {
 		sprite: sprites.chemlight_yellow,
+		lightSprite: {
+			color: 0xffd700fa,
+			sprite: sprites.light_inv_chemlight,
+			dx: -7,
+			dy: 0,
+	   }
 	}
 });
 export const invChemBlue = describeInventoryItem('chem_blue', { default: 'Chemlight (blue)', ru: 'Химсвет (синий)'}, {
@@ -1187,6 +1313,12 @@ export const invChemBlue = describeInventoryItem('chem_blue', { default: 'Chemli
 	maxQuantity: 16,
 	icon: {
 		sprite: sprites.chemlight_blue,
+		lightSprite: {
+			color: 0x0062fffa,
+			sprite: sprites.light_inv_chemlight,
+			dx: -7,
+			dy: 0,
+	   }
 	}
 });
 export const invPotionRed = describeInventoryItem('potion_red', { default: 'Potion (red)', ru: 'Зелье (красное)'}, {
@@ -1488,6 +1620,79 @@ export const invXmasStopSign = describeInventoryItem('xmas_stop_sign', { default
 		offset: { x: 10 }
 	}
 });
+//unique loot
+export const inv_wpn_melee_unique_krivbekhavi = describeInventoryItem('wpn_melee_unique_krivbekhavi', { default: '💎 Krivbekhavi', ru: '💎 Кривбекчави'}, {
+	holdableType: [entities.wpn_melee_unique_krivbekhavi.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.wepmel$sharp_grippa_looted,
+		offset: { x: 2 },
+		light: {
+ 			color: 0x3cfe43ff,
+ 			dx: -8,
+ 			dy: -3,
+ 			h: 20,
+ 			w: 40
+ 		},
+ 		lightSprite: {
+ 			color: 0x3cfe43ff,
+ 			sprite: sprites.light_grippa_looted,
+ 			dx: 9,
+ 			dy: 2,
+		}
+	}
+});
+//new
+export const inv_medicine_carex = describeInventoryItem('medicine_carex', { default: '⚕ CareX', ru: '⚕ CareX'}, {
+	holdableType: [entities.medicine_carex.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 8,
+	icon: {
+		sprite: sprites.carex_icon,
+		light: {
+ 			color: 0xc5003aff,
+ 			dx: -6,
+ 			dy: -5,
+ 			h: 54,
+ 			w: 50
+ 		},
+ 		lightSprite: {
+ 			color: 0xc5003aff,
+ 			sprite: sprites.light_carex_icon,
+ 			dx: 5,
+ 			dy: 2,
+		}
+	}
+});
+//lightsprites:
+//TODO: xmasweapons
+//!BROKEN: both flares (inventory seem to be picking random frames for the normal sprite thus mismatching the light sprite), nukaSign and sparkleSign often render as messy colors when dropped
+
+//DONE: plasma_pistol, lantern, crystal, lantern, cigar2, crystal_lantern, crystal, chemlights
+
+
+/*export const lightTest = describeInventoryItem('__DEV_LIGHT_TEST__', { default: 'DEV_LIGHT_TEST' }, {
+ 	invAction: InvAction.None,
+ 	maxQuantity: 8,
+ 	icon: {
+ 		sprite: sprites.halloween_skeleon,
+ 		light: {
+ 			color: 0x80281eff,
+ 			dx: 0,
+ 			dy: 0,
+ 			h: 192,
+ 			w: 144
+ 		},
+ 		lightSprite: {
+ 			color: 0xff7373ff,
+ 			sprite: sprites.light_skeleon,
+ 			dx: 6,
+ 			dy: 10,
+ 		}
+ 	},
+ });*/
+
 
 if (DEVELOPMENT) {
 	// test item with durability, only appears in development...

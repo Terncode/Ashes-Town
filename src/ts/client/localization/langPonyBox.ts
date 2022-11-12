@@ -7,71 +7,71 @@ import * as lCommon from './langCommon';
 
 export const lIgnorePlayer = definedLocalization.define({
 	default: 'Ignore player',
-	// ru: '',
+	ru: 'Игнорировать игрока',
 });
 
 export const lUnignorePlayer = definedLocalization.define({
 	default: 'Unignore player',
-	// ru: '',
+	ru: 'Отменить игнорирование',
 });
 
 
-export const lHidePlayer24 = definedLocalization.define({
-	default: 'Unignore player',
-	// ru: '',
+export const lHidePlayer24 = definedLocalization.define({ //unused?
+	default: 'Hide player',
+	ru: 'Скрыть игрока',
 });
 
 export const lHidePlayer = definedLocalization.define({
 	default: 'Hide player',
-	// ru: '',
+	ru: 'Скрыть игрока',
 });
 
 export const l24Hours = definedLocalization.define({
 	default: '24 hours',
-	// ru: '',
+	ru: '24 часа',
 });
 
 export const lPerma = definedLocalization.define({
 	default: 'permanent',
-	// ru: '',
+	ru: 'навсегда',
 });
 
 export const lSendWhisper = definedLocalization.define({
 	default: 'Send whisper',
-	// ru: '',
+	ru: 'Отправить шёпот',
 });
 
 export const lSendFriendRequest = definedLocalization.define({
 	default: 'Send friend request',
-	// ru: '',
+	ru: 'Добавить в друзья',
 });
 
 export const lRemoveFromFriends = definedLocalization.define({
-	default: 'Send friend request',
-	// ru: '',
+	default: 'Remove from friends',
+	ru: 'Убрать из друзей',
 });
 
 export const lGiveItem = definedLocalization.define({
 	default: 'Give item',
-	// ru: '',
+	ru: 'Передать предмет',
 });
 
 export const lTooFarAway = definedLocalization.define({
 	default: 'too far away',
-	// ru: '',
+	ru: 'слишком далеко',
 });
 export const lTransferCaps = definedLocalization.define({
 	default: 'Transfer caps',
-	// ru: '',
+	ru: 'Передать крышки',
 });
 
 export const lAreYouSureYouWantToTransfer = definedLocalization.define({
 	default: 'Are you sure you want to transfer',
-	// ru: '',
+	ru: 'Вы уверены что хотите передать',
 });
 export const lMoneyCurrency = definedLocalization.define({
 	default: 'caps',
-	// ru: '',
+	ru: 'крышек',
 });
 
 // Supporter options
@@ -81,27 +81,27 @@ export const lMoneyCurrency = definedLocalization.define({
 */
 export const lFriend = definedLocalization.define({
 	default: 'Friend',
-	// ru: '',
+	ru: 'Друг',
 });
 
 export const lNPC = definedLocalization.define({
 	default: 'NPC',
-	// ru: '',
+	ru: 'NPC',
 });
 
 export const lInviteToParty = definedLocalization.define({
 	default: 'Invite to party',
-	// ru: '',
+	ru: 'Пригласить в пати',
 });
 
 export const lRemoveFromParty = definedLocalization.define({
 	default: 'Remove from party',
-	// ru: '',
+	ru: 'Убрать из пати',
 });
 
 export const lPromoteToLeader = definedLocalization.define({
 	default: 'Promote to leader',
-	// ru: '',
+	ru: 'Сделать лидером',
 });
 
 export const lCancel = lCommon.lCancel;

@@ -78,7 +78,11 @@ export function createBasePony(): PonyInfo {
 		horn: spriteSet(0, true, 'ff0000'),
 		wings: spriteSet(0, true, 'ff0000'),
 		frontHooves: spriteSet(0, false, 'ffa500', ['ffff00', '32cd32', 'da70d6', 'dc143c', '7fffd4']),
+		frontHoovesRight: spriteSet(0, false, 'ffa500', ['ffff00', '32cd32', 'da70d6', 'dc143c', '7fffd4', 'ffff00', '0000ff']),
+		unlockFrontHooves: false,
 		backHooves: spriteSet(0, true, 'ffa500'),
+		backHoovesRight: spriteSet(0, true, 'ffa500'),
+		unlockBackHooves: false,
 		frontLegRight: spriteSet(0, true, 'ff0000'),
 		backLegRight: spriteSet(0, true, 'ff0000'),
 		matchFrontLegsPatterns: false,
@@ -287,14 +291,24 @@ function syncLockedBasePonyInfo<T>(
 		info.eyelashColorLeft = info.eyelashColor;
 	}
 
+	if (!info.unlockFrontHooves) {
+		info.frontHoovesRight = info.frontHooves ? cloneSpriteSet(info.frontHooves) : undefined;
+	}
+	if (!info.unlockBackHooves) {
+		info.backHoovesRight = info.backHooves ? cloneSpriteSet(info.backHooves) : undefined;
+	}
+
 	syncLockedSpriteSet<T>(info.head, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
 	syncLockedSpriteSet<T>(info.nose, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
 	syncLockedSpriteSet<T>(info.ears, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
 	syncLockedSpriteSet<T>(info.horn, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
 	syncLockedSpriteSet<T>(info.wings, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
 	syncLockedSpriteSet<T>(info.frontHooves, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
+	syncLockedSpriteSet<T>(info.frontHoovesRight, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
 	syncLockedSpriteSet<T>(
 		info.backHooves, customOutlines, fillToOutline, getBaseFill(info.frontHooves), getBaseOutline(info.frontHooves));
+	syncLockedSpriteSet<T>(
+		info.backHoovesRight, customOutlines, fillToOutline, getBaseFill(info.backHooves), getBaseOutline(info.backHooves));
 	syncLockedSpriteSet<T>(info.frontLegRight, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
 	syncLockedSpriteSet<T>(info.backLegRight, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
 	syncLockedSpriteSet<T>(info.bodyExtras, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
@@ -565,7 +579,11 @@ export function toPaletteGeneric<T>(
 		frontLegs: toSet(defaultSet, sprites.frontLegs[1]),
 		backLegs: toSet(defaultSet, sprites.backLegs[1]),
 		frontHooves: toSet(info.frontHooves, frontHooves),
+		frontHoovesRight: toSet(info.unlockFrontHooves ? info.frontHoovesRight : info.frontHooves, frontHooves),
+		unlockFrontHooves: info.unlockFrontHooves,
 		backHooves: toSet(info.backHooves, backHooves),
+		backHoovesRight: toSet(info.unlockBackHooves ? info.backHoovesRight : info.backHooves, backHooves),
+		unlockBackHooves: info.unlockBackHooves,
 		frontLegRight: toSet(info.matchFrontLegsPatterns ? info.frontLegRight : info.frontLegs || defaultSet, sprites.frontLegs[1]),
 		backLegRight: toSet(info.matchBackLegsPatterns ? backLegRight : backLegs || defaultSet, sprites.backLegs[1]),
 		matchBackLegsPatterns: info.matchBackLegsPatterns,

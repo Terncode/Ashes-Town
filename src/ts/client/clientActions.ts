@@ -6,10 +6,10 @@ import {
 } from '../common/interfaces';
 import { hasFlag, findById, getTimer } from '../common/utils';
 import { createPony, isPony } from '../common/pony';
-import { setTileAtRegion, findEntityById, createWorldMap, removeRegions } from '../common/worldMap';
+import { setTileAtRegion, findEntityById, createWorldMap, removeRegions, } from '../common/worldMap';
 import { GameService } from '../components/services/gameService';
 import { PonyTownGame } from './game';
-import { isAutomatedBrowser, isInIncognitoMode } from './clientUtils';
+import { supportsLetAndConst, isInIncognitoMode } from './clientUtils';
 import { savePlayerPosition, setAclCookie } from './sec';
 import { updateParty } from './partyUtils';
 import { addNotification, removeNotification, markGameAsLoaded, resetGameFields, isSelected } from './gameUtils';
@@ -53,11 +53,12 @@ export class ClientActions implements SocketClient {
 		const info = 0 |
 			(isInIncognitoMode ? InfoFlags.Incognito : 0) |
 			(supportsWasm ? InfoFlags.SupportsWASM : 0) |
-			(isAutomatedBrowser() ? InfoFlags.AutomatedBrowser : 0);
+			(supportsLetAndConst() ? InfoFlags.SupportsLetAndConst : 0);
 
 		this.game.send(server => server.actionParam2(Action.Info, info));
 	}
 	disconnected() {
+		this.model.updatePonyObjectState(this.game);
 		resetGameFields(this.game);
 		this.apply(() => this.gameService.disconnected());
 	}
@@ -78,16 +79,21 @@ export class ClientActions implements SocketClient {
 		this.game[symGameMap] = createWorldMap(info, state);
 		this.game.player = undefined;
 		this.game.setupMap();
+		//this.game.drawHealthBars = hasFlag(info.flags, MapFlags.EnableMelee);
 		this.game.lightData = createLightData(this.game.season, this.game.holiday);
 		this.game.weatherHandler.updateWeather(true);
 		this.game.mapEditing.setupMap();
 	}
 	@Method({ binary: [Bin.Obj] })
 	mapUpdate(state: MapState) {
+		const weatherChange = this.game[symGameMap].state.weather !== state.weather;
 		this.game[symGameMap].state = state;
 		this.game.lightData = createLightData(this.game.season, this.game.holiday);
 		this.game.weatherHandler.updateWeather();
 		this.game.forceClear();
+		if (weatherChange) {
+			this.game.audio.initTracks(this.game.season, this.game.holiday, this.game[symGameMap].type, this.game[symGameMap].state.weather);
+		}
 	}
 	@Method({ binary: [] })
 	mapSwitching() {
@@ -111,7 +117,9 @@ export class ClientActions implements SocketClient {
 		this.game.playerId = id;
 		this.game.playerName = name;
 		this.game.playerInfo = info;
-		this.game.playerCRC = crc;
+
+		this.game.model.updatePonyObjectState(this.game);
+		this.game.playerCharId = characterId;
 
 		const pony = findById(this.model.ponies, characterId);
 
@@ -233,6 +241,7 @@ export class ClientActions implements SocketClient {
 	}
 	@Method({ binary: [Bin.U8] })
 	left(reason: LeaveReason) {
+		this.model.updatePonyObjectState(this.game);
 		this.game.player = undefined;
 		this.game[symGameMap] = createWorldMap();
 		this.apply(() => this.gameService.left('clientActions.left', reason));
@@ -319,6 +328,21 @@ export class ClientActions implements SocketClient {
 		this.game.inventory = inventory;
 		this.game.onInventoryUpdate.next(inventory);
 		DEVELOPMENT && console.log('Inventory updated');
+	}
+	@Method({binary: [BinEntityId, Bin.Str]})
+	announceDeath(id: number, message?: string) {
+		const self = this.game.player && this.game.player.id === id;
+		if (self) {
+			this.game.triggerDeadScreen(message);
+		}
+		const entity = this.game[symGameMap].entitiesById.get(id);
+		if (entity) {
+			if (entity.healthBar) {
+				entity.healthBar.health = 0;
+			}
+			//playEffect(this.game, entity, poof.type);
+			//removeEntity(this.game[symGameMap], entity);
+		}
 	}
 	@Method({ binary: [Bin.Obj] })
 	testPositions(data: { frame: number; x: number | undefined; y: number | undefined; moved: boolean; }[]) {

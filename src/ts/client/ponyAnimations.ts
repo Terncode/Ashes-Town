@@ -713,6 +713,12 @@ export const nod = createHeadAnimation('nod', 16, false, [
 	[0, 0, 3, 3, 0]
 ], (HeadAnimationProperties.DontChangeMouth | HeadAnimationProperties.DontIncreaseEyeOpenness));
 
+export const meleeSwing = createHeadAnimation('melee_swing', 16, false, [ // Ehh?
+	[0, 0, 7, 7],
+	...repeat(4, [0, 1, 9, 9]),
+	...repeat(3, [0, 0, 7, 7])
+], (HeadAnimationProperties.DontChangeMouth | HeadAnimationProperties.DontIncreaseEyeOpenness));
+
 export const excite_meno = createHeadAnimation('excite_meno', 8, false, [
 	...repeat(2, [0, 0, 2, 2, 0]),
 	[0, 1, 6, 6, 0],
@@ -774,7 +780,7 @@ export const kissFlyBug = createHeadAnimation('kiss-fly-bug', 24, false, [
 ], HeadAnimationProperties.DontIncreaseEyeOpenness);
 
 export const headAnimations = [
-	smile, nom, laugh, yawn, surprise, surpriseSad, sneeze, excite, nod, kiss, kissFly, kissFlyBug
+	smile, nom, laugh, yawn, surprise, surpriseSad, sneeze, excite, nod, kiss, kissFly, kissFlyBug, meleeSwing
 ];
 
 // default animations

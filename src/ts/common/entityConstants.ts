@@ -1,0 +1,47 @@
+import * as entities from './entities';
+
+// Entities where fire entity is allowed to place or ignored durning placement
+export const fireEntitiesIgnore = new Set<number>();
+fireEntitiesIgnore.add(entities.utilitypole.type),
+fireEntitiesIgnore.add(entities.utilitywire1.type),
+fireEntitiesIgnore.add(entities.utilitywire2.type),
+fireEntitiesIgnore.add(entities.utilitywire3.type),
+fireEntitiesIgnore.add(entities.utilitywire4.type),
+fireEntitiesIgnore.add(entities.utilitywiredown.type),
+fireEntitiesIgnore.add(entities.utilitywiredownfix.type),
+fireEntitiesIgnore.add(entities.utilitywireshadow1.type),
+fireEntitiesIgnore.add(entities.utilitywireshadow2.type),
+fireEntitiesIgnore.add(entities.utilitywireshadow3.type),
+fireEntitiesIgnore.add(entities.spritebot.type),
+fireEntitiesIgnore.add(entities.clover1.type),
+fireEntitiesIgnore.add(entities.clover2.type),
+fireEntitiesIgnore.add(entities.clover3.type),
+fireEntitiesIgnore.add(entities.clover4.type),
+fireEntitiesIgnore.add(entities.cloverPatch3.type);
+fireEntitiesIgnore.add(entities.cloverPatch4.type);
+fireEntitiesIgnore.add(entities.cloverPatch5.type);
+fireEntitiesIgnore.add(entities.cloverPatch6.type);
+fireEntitiesIgnore.add(entities.cloverPatch7.type);
+fireEntitiesIgnore.add(entities.saloonLights.type);
+
+export const snowEntities = [
+	entities.snowflake1,
+	entities.snowflake2,
+	entities.snowflake3
+];
+
+export const weatherEntities = new Set<number>();
+
+weatherEntities.add(entities.rain.type);
+weatherEntities.add(entities.raindrop.type);
+weatherEntities.add(entities.fog.type);
+weatherEntities.add(entities.cloud.type);
+weatherEntities.add(entities.canada.type);
+weatherEntities.add(entities.canada2.type);
+snowEntities.forEach(e => weatherEntities.add(e.type));
+
+export const massiveLights = new Set<number>();
+massiveLights.add(entities.saloonLightInsideBig.type);
+massiveLights.add(entities.saloonLightInsideSquare.type);
+massiveLights.add(entities.saloonLightInsideRound.type);
+massiveLights.add(entities.neonStableNone.type);

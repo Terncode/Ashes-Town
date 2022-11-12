@@ -11,16 +11,6 @@ import { Wind } from '../../client/weather/wind';
 import * as entities from '../../common/entities';
 import { symGameMap } from '../../common/symbols';
 
-export const WEATHER_ENTITIES = [
-	entities.rain.type,
-	entities.raindrop.type,
-	entities.fog.type,
-	entities.cloud.type,
-	entities.canada.type,
-	entities.canada2.type,
-	...Snow.SNOW.map(e => e.type)
-];
-
 export class WeatherHandler {
 
 	private indoor = false;
@@ -65,7 +55,6 @@ export class WeatherHandler {
 		const updateProps = () => {
 			this.weather = this.mapWeather;
 			this.indoor = indoor;
-			this.updateTracks();
 		};
 		if (indoor) {
 			updateProps();
@@ -129,10 +118,6 @@ export class WeatherHandler {
 			default:
 				return false;
 		}
-	}
-	private updateTracks() {
-		this.game.audio.initTracks(this.game.season, this.game.holiday, this.game[symGameMap].type, this.game[symGameMap].state.weather);
-		this.game.audio.playNextIfNotSameAll();
 	}
 	private canDoTransition(weather: Weather): boolean {
 		if (this.weather !== weather) return false;

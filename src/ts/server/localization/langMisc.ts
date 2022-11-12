@@ -1,5 +1,5 @@
 import { DefinedLocalization } from '../../common/localization';
-import { currencyName } from './langMoneyTransfer';
+import { currencyName, currencyNameRu1 } from './langMoneyTransfer';
 
 export const lUnauthorizedApp = DefinedLocalization.define({
 	default: [
@@ -43,6 +43,11 @@ export const lYouAlreadyHoldingInventoryItem = DefinedLocalization.define({
 	ru: 'Вы держите предмет инвентаря'
 });
 
+export const lYourMouthNotEmpty = DefinedLocalization.define({
+	default: 'You are already holding something',
+	ru: 'Вы уже что-то держите'
+});
+
 export const lTooFarAway = DefinedLocalization.define({
 	default: 'You are too far away',
 	ru: 'Вы находитесь слишком далеко'
@@ -50,20 +55,65 @@ export const lTooFarAway = DefinedLocalization.define({
 
 export const lPlayerIsOffline = DefinedLocalization.define({
 	default:  'Player is offline',
-	//ru: '',
+	ru: 'Игрок не в сети',
 });
 
 export const lYouDonNotHaveEnoughMoney = DefinedLocalization.define({
 	default: `You don't have enough ${currencyName}`,
-	//ru: `You don't have enough ${currencyNameRu}`,
+	ru: `У вас недостаточно ${currencyNameRu1}`,
 });
 
 export const lReachedRejectionLimit = DefinedLocalization.define({
 	default: `Reached rejection limit`,
-	//ru: ''
+	ru: 'Достигнут лимит отказов'
 });
 
 export const lTargetPlayerIsTooFarAway = DefinedLocalization.define({
 	default: 'Target player is too far away',
-	//ru: ''
+	ru: 'Выбранный игрок слишком далеко'
+});
+
+export const lDeathLandMine = DefinedLocalization.define({
+	default: 'You died from stepping on a landmine! Watch your step next time.',
+	ru: 'Вы умерли от взрыва мины! В следующий раз смотрите себе под ноги.',
+});
+
+export const lDeathAlcoholOverdose = DefinedLocalization.define({
+	default: 'You died from drinking way more than necessary!',
+	ru: 'Вы умерли от перебора алкоголя!',
+});
+
+export const lDeathMintAlsOverdose = DefinedLocalization.define({
+	default: 'You died from a Mint-als overdose!',
+	ru: 'Вы умерли от передозировки Минт-алками!',
+});
+
+export const lDeathOutOfHealth = DefinedLocalization.define({
+	default: 'You ran out of health!',
+	ru: 'У вас закончилось здоровье!',
+});
+
+export const lDeathOutOfBounds = DefinedLocalization.define({
+	default: 'You have fallen into a third dimension and Death Grip\'s ghost has consumed your soul.',
+	ru: 'Вы провалились в третье измерение и призрак Death Grip сожрал вашу душу.',
+});
+
+export const lDeathDrowned = DefinedLocalization.define({
+	default: 'You drowned.',
+	ru: 'Вы утонули.',
+});
+
+export const lDeathRadioActive = DefinedLocalization.define({
+	default: 'You died from radiation.',
+	ru: 'Вы умерли от радиации.',
+});
+
+export const lDeathDoor = DefinedLocalization.define({
+	default: 'You got slammed by the door.',
+	ru: 'Вас раздавила дверь.',
+});
+
+export const lReceiveItemFailedInvHold = DefinedLocalization.define({
+	default: 'Unable to receive item because you are holding an inventory item',
+	ru: 'Невозможно принять предмет потому что вы держите инвентарный предмет'
 });

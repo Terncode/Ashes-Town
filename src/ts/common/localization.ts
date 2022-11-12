@@ -61,13 +61,27 @@ export function useLocale(indexOrString: LocaleIndex | string, definedLocalizati
 	return typeof indexOrString === 'number' ? definedLocalization.get(indexOrString) : indexOrString;
 }
 
+export function isClientLang(obj: any): obj is ClientLang {
+	return 'country' in obj;
+}
+
 const defined: LocalizedText[] = [];
 export class DefinedLocalization {
 	private lang?: Lang;
 
-	constructor(lang?: ClientLang | string) {
+	constructor(lang?: ClientLang | Language | string) {
+		this.setupLanguage(lang);
+	}
+	setupLanguage(lang?: ClientLang | Language | string) {
 		if (typeof lang === 'object') {
-			this.lang = this.getClientLang(lang);
+			if (isClientLang(lang)) {
+				this.lang = this.getClientLang(lang);
+			} else {
+				this.lang = {
+					full: lang.lang.toLowerCase(),
+					short: lang.iso.toLowerCase(),
+				};
+			}
 		} else if (typeof lang === 'string') {
 			this.setLang(lang);
 		} else {

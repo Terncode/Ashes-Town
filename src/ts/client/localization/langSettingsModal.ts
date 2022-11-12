@@ -143,22 +143,22 @@ export const lHideHudHelp = definedLocalization.define({
 
 export const lTouchHud = definedLocalization.define({
 	default: 'Disable advanced touch HUD',
-	// ru: '',
+	ru: 'Отключить продвинутый интерфейс',
 });
 
 export const lTouchHudHelp = definedLocalization.define({
-	default: 'Enables/Disables advacned touch joystick HUD',
-	// ru: '',
+	default: 'Enables/Disables advanced touch joystick HUD',
+	ru: 'Включает/выключает продвинутое управление джойстиком', //ru: need to see in action
 });
 
-export const lGpu = definedLocalization.define({ // is this even translateable?
+export const lGpu = definedLocalization.define({ // is this even translateable? //if you unscramble it
 	default: 'GPU',
-	// ru: '',
+	ru: 'Графический процессор',
 });
 
 export const lGpuNotice = definedLocalization.define({
 	default: 'Note that your browser might incorrectly report the model of your GPU',
-	// ru: '',
+	ru: 'Заметка: ваш браузер может отображать неверную модель вашего графического процессора',
 });
 
 //Tab 3 - Chat
@@ -342,10 +342,22 @@ export const lDisableInvItemRenderingHelp = definedLocalization.define({
 
 export const lDisableDoubleTapToSprint = definedLocalization.define({
 	default: 'Disable quick sprint',
-	// ru: '',
+	ru: 'Отключить быстрый спринт',
 });
 
 export const lDisableDoubleTapToSprintHelp = definedLocalization.define({
 	default: 'Enables/Disables double press to sprint',
-	// ru: '',
+	ru: 'Включает/выключает спринт двойным нажатием',
 });
+
+
+export const lVibrate = definedLocalization.define({
+	default: 'Device vibrate',
+	ru: 'Вибрация устройства',
+});
+
+export const lVibrateHelp = definedLocalization.define({
+	default: 'Enables/Disables vibration actuators if your device supports it',
+	ru: 'Включает/выключает вибрацию если ваше устройство это поддерживает',
+});
+

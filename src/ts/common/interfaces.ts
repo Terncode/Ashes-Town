@@ -56,6 +56,8 @@ export const enum MapFlags {
 	EditableTiles = 4,
 	EdibleGrass = 8,
 	EditableEntitiesFire = 16,
+	EnableMelee = 32,
+	NoFly = 64,
 }
 
 export const enum NotificationFlags {
@@ -674,7 +676,25 @@ export interface EntityPart {
 
 	//animation duration
 	animationTime?: number;
+
+	maxHealth?: number;
+	healthBar?: HealthBar;
 }
+
+export interface HealthBar {
+	numbers: HealthBarFloatingNumber[];
+	health: number;
+	time: number;
+	diff: number;
+}
+
+export interface HealthBarFloatingNumber {
+	time: number;
+	color: number;
+	value: string;
+	offset: number;
+}
+
 
 export interface Entity extends EntityPart {
 	id: number;
@@ -731,6 +751,7 @@ export interface Pony extends Entity {
 	swimming: boolean;
 	inTheAirDelay: number;
 	hold: number;
+	attackAnimation: number;
 	//palettePonyInfo: PalettePonyInfo | undefined;
 	[symPalettePonyInfo]: PalettePonyInfo | undefined
 	headAnimation: HeadAnimation | undefined;
@@ -892,6 +913,11 @@ export interface BrowserSettings {
 	disableDoublePressSprint?: boolean;
 	disableAdvancedMobileHud?: boolean;
 	disableHouseToolsShortcuts?: boolean;
+
+	charRenderHeld?: boolean;
+
+	vibrate?: boolean;
+	vibrateIntensity?: number;
 	timestamp?: '24' | '12';
 }
 
@@ -1100,6 +1126,7 @@ export interface PonyOptions {
 	// mod/extra info
 	site?: SocialSite;
 	modInfo?: ModInfo;
+	maxHealth?: number;
 }
 
 export interface NPCOptions {
@@ -1145,7 +1172,7 @@ export const enum LeaveReason {
 	AlcoholOverdose,
 	MintAlsOverdose,
 	Outbounds,
-
+	OutOfHealth,
 	Custom,
 }
 
@@ -1183,6 +1210,7 @@ export interface DecodedUpdate {
 	action: Action | undefined;
 	switchRegion: boolean;
 	playerState: EntityPlayerState | undefined;
+	health: number;
 }
 
 export interface DecodedRegionUpdate {
@@ -1382,11 +1410,13 @@ export interface WorldMap extends IMap<Region | undefined> {
 	entities: Entity[];
 	entitiesDrawable: Entity[];
 	entitiesWithNames: Entity[];
+	entitiesWithAlwaysVisibleTags: Entity[];
 	entitiesWithChat: Entity[];
 	entitiesMoving: Entity[];
 	entitiesTriggers: Entity[];
 	entitiesLight: Entity[];
 	entitiesLightSprite: Entity[];
+	entitiesWithHealth: Entity[];
 	entitiesById: Map<number, Entity>;
 	poniesToDecode: Pony[];
 	width: number;
@@ -1497,6 +1527,19 @@ export interface DrawableInstructions {
 		x?: number,
 		y?: number,
 	};
+	light?: {
+		color: number;
+		dx: number;
+		dy: number;
+		w: number;
+		h: number;
+	}
+	lightSprite?: {
+		sprite: Sprite;
+		color: number;
+		dx: number;
+		dy: number;
+	}
 }
 
 export interface InventoryItemServer extends InventoryItem {
@@ -1618,6 +1661,7 @@ export const enum Action {
 	Nod,
 	ToggleTallWalls,
 	Shoot,
+	MeleeAttack,
 
 	HoldTool,
 	MoveEntity,
@@ -1635,7 +1679,7 @@ export const enum InfoFlags {
 	None = 0,
 	Incognito = 1,
 	SupportsWASM = 2,
-	AutomatedBrowser = 4,
+	SupportsLetAndConst = 4,
 }
 
 export function isExpressionAction(action: Action) {
@@ -1699,6 +1743,7 @@ export const enum SelectFlags {
 }
 
 export interface IServerActions {
+	ping(): Promise<void>;
 	say(entityId: number, text: string, type: ChatType): void;
 	select(entityId: number, flags: SelectFlags): void;
 	interact(entityId: number, shift: boolean): void;
@@ -1735,6 +1780,7 @@ export interface IServerActions {
 	leave(): void;
 	editorAction(action: EditorAction): void;
 	interactInterface(type: IntractableInterface['type'], intractableId: number, id: string, param?: IntractableParam): Promise<void>;
+	respawn(): Promise<boolean>;
 }
 
 // Pony
@@ -1746,11 +1792,18 @@ export interface PonyObject {
 	tag?: string;
 	site?: string;
 	desc?: string;
+	states?: {
+		[state: string]: PonyObjectState;
+	}
 	lastUsed?: string;
 	creator?: string;
 	[symPonyInfo]?: PonyInfo;
 	hideSupport?: boolean;
 	respawnAtSpawn?: boolean;
+}
+
+export interface PonyObjectState {
+	hold: number;
 }
 
 export interface SpriteSetBase {
@@ -1773,7 +1826,11 @@ export interface PonyInfoBase<T, SET> {
 	horn: SET | undefined;
 	wings: SET | undefined;
 	frontHooves: SET | undefined;
+	frontHoovesRight: SET | undefined;
+	unlockFrontHooves: boolean | undefined;
 	backHooves: SET | undefined;
+	backHoovesRight: SET | undefined;
+	unlockBackHooves: boolean | undefined;
 	frontLegRight: SET | undefined;
 	backLegRight: SET | undefined;
 	unlockSleeves: boolean | undefined;
@@ -1993,9 +2050,15 @@ export interface PonyState {
 	blinkFrame: number;
 	expression: Expression | undefined;
 	holding: Entity | undefined;
+	muzzleFlashesMouth: MuzzleFlash[];
 	blushColor: number;
 	drawFaceExtra?: ((batch: PaletteSpriteBatch) => void) | undefined;
 	flags: PonyStateFlags;
+}
+
+export interface MuzzleFlash {
+	entity: Entity;
+	lastTime: number;
 }
 
 export const enum NoDraw {
@@ -2343,13 +2406,7 @@ export interface DrawOptions {
 	lightColor: number;
 	shadowColor: number;
 	drawHidden: boolean;
-	showColliderMap: boolean;
-	showHeightmap: boolean;
-	showWalkableMap: boolean;
 	debug: DebugFlags;
-	gridLines: boolean;
-	tileIndices: boolean;
-	tileGrid: boolean;
 	engine: Engine;
 	season: Season;
 	holiday: Holiday;
@@ -2365,13 +2422,7 @@ export const defaultDrawOptions: DrawOptions = {
 	lightColor: WHITE,
 	shadowColor: SHADOW_COLOR,
 	drawHidden: false,
-	showColliderMap: false,
-	showHeightmap: false,
-	showWalkableMap: false,
 	debug: {},
-	gridLines: false,
-	tileIndices: false,
-	tileGrid: false,
 	engine: Engine.Default,
 	season: Season.Summer,
 	holiday: Holiday.None,
@@ -2489,10 +2540,18 @@ export interface DebugFlags {
 	bounds?: boolean;
 	collider?: boolean;
 	id?: boolean;
+	grayscale?: boolean;
 	cover?: boolean;
 	interact?: boolean;
 	trigger?: boolean;
 	showGraph?: boolean;
+	showColliderMap?: boolean;
+	showHeightmap?: boolean;
+	showWalkableMap?: boolean;
+	tileIndices?: boolean;
+	gridLines?: boolean;
+	tileGrid?: boolean;
+	detailedInfo?: boolean;
 }
 
 export const enum UpdateFlags {
@@ -2507,8 +2566,9 @@ export const enum UpdateFlags {
 	Action = 128,
 	Name = 256,
 	NameBad = 512,
-	PlayerState = 1024,
-	SwitchRegion = 2048,
+	Health = 1024,
+	PlayerState = 2048,
+	SwitchRegion = 4096,
 	// max 32768
 }
 
@@ -2609,4 +2669,31 @@ export interface AnimatedRenderable {
 	frames: Sprite[];
 	shadow?: Sprite;
 	palette: Uint32Array;
+}
+
+
+export interface WeaponDescription {
+	type: number;
+	specifications: WeaponSpeciation;
+	barrel: Point;
+	muzzleFlash?: {
+		entities: CreateMirrorEntity[],
+		offset: Point,
+	}
+	weaponDamage?: WeaponDamage;
+}
+
+export interface WeaponSpeciation {
+	damage: number;
+	fireRate: number;
+	accuracy: number;
+}
+
+export interface WeaponDamage {
+	min?: number;
+	max: number;
+}
+
+export interface DeathScreen {
+	message: string;
 }

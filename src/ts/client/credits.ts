@@ -83,10 +83,10 @@ export const CREDITS: Credit[] = [
 		links: ['https://twitter.com/terncode']
 	},
 	{
-		name: 'LexsFled',
+		name: 'Stripes',
 		title: 'Artist',
 		avatarIndex: 6	,
-		links: ['https://twitter.com/LexsFled']
+		links: ['https://twitter.com/stripesz3bra']
 	},
 	{
 		name: 'Galliard',
@@ -133,21 +133,20 @@ export const GAMESTAFF: GameStaff[] = [
 
 export const GAMEMODERATOR: GameModerator[] = [
 	{ name: 'Axel', links: [`https://www.twitter.com/AtoliMoonTree`] },
-	{ name: 'Yakira Kimyra' },
 	{ name: 'Pony#1128' },
 	{ name: 'Multi', links: [`https://www.twitter.com/multihalocombat`] },
 	{ name: 'Shyclone' },
 	{ name: 'Starfire' },
+	{ name: 'Luna',  links: [`https://twitter.com/OrbitingDaMoon`] },
+	{ name: 'PinkChalk ' },
 ];
 
 export const GAMEOPERATOR: GameOperator[] = [
 	{ name: 'DuskieMoo' },
 	{ name: 'nertle' },
 	{ name: 'Polterghost' },
-	{ name: 'Luna' },
 	{ name: 'ube' },
 	{ name: 'pistolparty' },
-	{ name: 'PinkChalk ' },
 ];
 
 export const PASTSTAFFGROUP: PastStaffGroup[] = [
@@ -332,6 +331,10 @@ export const ARTISTS: Contributors[] = [
 				name: 'Lime Mint',
 				title: 'Improved mane #56',
 				links: ['https://vk.com/lememente']
+			},
+			{
+				name: 'ube',
+				title: 'Manes 62-63, back manes 38-39',
 			},
 		],
 	},

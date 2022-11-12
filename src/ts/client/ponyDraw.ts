@@ -2,7 +2,7 @@ import {
 	PonyEye, PonyState, PalettePonyInfo, PaletteSpriteSet, Palette, HeadAnimationFrame,
 	Eye, Iris, ColorExtraSets, ExpressionExtra, BodyAnimationFrame, DrawPonyOptions, Muzzle, BodyShadow, DrawOptions,
 	NoDraw, PaletteSpriteBatch, defaultDrawOptions, PonyStateFlags, PaletteManager, Matrix2D, HeadAnimationProperties,
-	getEyeOpenness, Expression, getMuzzleOpenness, Entity, SwimType, TileType, Season, getClosedMouth,
+	getEyeOpenness, Expression, getMuzzleOpenness, Entity, SwimType, TileType, Season, getClosedMouth, MuzzleFlash,
 } from '../common/interfaces';
 import { WHITE, SHINES_COLOR, FAR_COLOR, TRANSPARENT, fillToOutlineColor, getTileColor } from '../common/colors';
 import { toInt, hasFlag, /*repeat,*/ flatten, point, includes } from '../common/utils';
@@ -34,6 +34,12 @@ const holdingDrawOptions: DrawOptions = {
 	...defaultDrawOptions,
 	shadowColor: TRANSPARENT,
 };
+
+const flashDrawOptionsTemplate: DrawOptions = {
+	...defaultDrawOptions,
+	shadowColor: TRANSPARENT,
+};
+
 
 function checker(parts: number[]) {
 	const set = new Set(parts);
@@ -383,6 +389,9 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		batch.drawSprite(wake.behind.frames[wakeFrame], wakeColor, info.waterPalette, wakeX, wakeY);
 		batch.crop(-40, -70, cropW, cropH);
 	}
+	if (state.muzzleFlashesMouth.length) {
+		drawMuzzleFlashes(batch, state.muzzleFlashesMouth, x, y, options);
+	}
 
 	// selection
 	if (options.selected) {
@@ -506,7 +515,8 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		drawLeg(batch, backBehindX, backBehindY, frame.backFarLeg, sprites.backLegs,
 			sprites.backLegHooves, sprites.backLegAccessories,
 		flipped ? info.backLegs : info.backLegRight || info.backLegs,
-		flipped ? info.backLegAccessory : info.backLegAccessoryRight, info.backHooves, backHoovesInFront, FAR_COLOR,
+		flipped ? info.backLegAccessory : info.backLegAccessoryRight,
+		flipped ? info.backHooves : info.backHoovesRight || info.backHooves, backHoovesInFront, FAR_COLOR,
 		undefined, false, 0, 0);
 	}
 
@@ -515,7 +525,8 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		drawLeg(batch, frontBehindX, frontBehindY, frame.frontFarLeg, sprites.frontLegs,
 			frontHooves, sprites.frontLegAccessories,
 			flipped ? info.frontLegs : info.frontLegRight || info.frontLegs,
-			flipped ? info.frontLegAccessory : info.frontLegAccessoryRight, info.frontHooves, frontHoovesInFront, FAR_COLOR,
+			flipped ? info.frontLegAccessory : info.frontLegAccessoryRight,
+			flipped ? info.frontHooves : info.frontHoovesRight || info.frontHooves, frontHoovesInFront, FAR_COLOR,
 			undefined, false, 0, 0);
 	}
 
@@ -533,6 +544,11 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	// far leg accessory in front
 	if (draw(options, NoDraw.FrontFarLeg) && (hasLegAccessoryInFront || hasLegAccessoryInFrontRight)) {
 		drawSet(batch, at(sprites.frontLegAccessoriesFront, frame.frontFarLeg), flipped ? info.frontLegAccessory : info.frontLegAccessoryRight, frontBehindX, frontBehindY, FAR_COLOR);
+	}
+
+	// far leg front extra
+	if (draw(options, NoDraw.FrontFarLeg)) {
+		drawSet(batch, at(sprites.frontLegExtraAccessories, frame.frontFarLeg), flipped ? info.frontLegExtraAccessory : info.frontLegExtraAccessoryRight, frontBehindX, frontBehindY, FAR_COLOR);
 	}
 
 	// far leg armor extra top
@@ -553,11 +569,6 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	// far leg armor extra bottom back
 	if (draw(options, NoDraw.BackFarLeg)) {
 		drawSet(batch, at(sprites.bottomBackLegArmorAccessories, frame.backFarLeg), flipped ? info.bottomBackLegArmorAccessory : info.bottomBackLegArmorAccessoryRight, backBehindX, backBehindY, FAR_COLOR);
-	}
-
-	// far leg front extra
-	if (draw(options, NoDraw.FrontFarLeg)) {
-		drawSet(batch, at(sprites.frontLegExtraAccessories, frame.frontFarLeg), flipped ? info.frontLegExtraAccessory : info.frontLegExtraAccessoryRight, frontBehindX, frontBehindY, FAR_COLOR);
 	}
 
 	// tail
@@ -599,7 +610,8 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	if (draw(options, NoDraw.BackLeg)) {
 		drawLeg(
 			batch, backX, backY, frame.backLeg, sprites.backLegs, sprites.backLegHooves, sprites.backLegAccessories,
-			flipped ? info.backLegRight : info.backLegs, flipped ? info.backLegAccessoryRight : info.backLegAccessory, info.backHooves, backHoovesInFront, WHITE,
+			flipped ? info.backLegRight : info.backLegs, flipped ? info.backLegAccessoryRight : info.backLegAccessory,
+			flipped ? info.backHoovesRight : info.backHooves, backHoovesInFront, WHITE,
 			info.cmPalette, flipped && !!info.cmFlip, x + cmOffset.x, y + cmOffset.y);
 	}
 	if (!hasChestAndBack || !chestAccCoat) {
@@ -648,7 +660,8 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		drawLeg(
 			batch, frontX, frontY, frame.frontLeg, sprites.frontLegs, hooves, sprites.frontLegAccessories,
 			flipped ? info.frontLegRight || info.frontLegs: info.frontLegs,
-			flipped ? info.frontLegAccessoryRight : info.frontLegAccessory, info.frontHooves, frontHoovesInFront, WHITE,
+			flipped ? info.frontLegAccessoryRight : info.frontLegAccessory,
+			flipped? info.frontHoovesRight || info.frontHooves : info.frontHooves, frontHoovesInFront, WHITE,
 			undefined, false, 0, 0);
 	}
 
@@ -706,7 +719,8 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		drawLeg(
 			batch, backX, backY, frame.backLeg, sprites.backLegs2, sprites.backLegHooves2, sprites.backLegAccessories2,
 			flipped ? info.backLegRight : info.backLegs,
-			flipped ? info.backLegAccessoryRight : info.backLegAccessory, info.backHooves, backHoovesInFront, WHITE,
+			flipped ? info.backLegAccessoryRight : info.backLegAccessory, 
+			flipped ? info.backHoovesRight : info.backHooves, backHoovesInFront, WHITE,
 			undefined, false, 0, 0);
 	}
 
@@ -970,7 +984,6 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	if (info.mane?.type === 25 && includes(pumpkinToyTypes, options.toy) && !hasNoEarHatAccessory) { //bloodwing
 		extraY = 1;
 	}
-
 	//const toyType = info.extraAccessory ? info.extraAccessory.type : -1;
 
 	if (toy !== undefined) {
@@ -1062,6 +1075,7 @@ export function drawHead(
 	animationProperties: HeadAnimationProperties, { blinkFrame, expression, holding, blushColor, drawFaceExtra }: State,
 	options: Options, flip: boolean, maneOffsetY: number, extraX: number, extraY: number, inFront: boolean, shouldDrawMouth = true
 ) {
+
 	if (draw(options, NoDraw.Body)) {
 		if (draw(options, NoDraw.Head)) {
 			drawSet(batch, headSprites, info.head, x, y, WHITE);
@@ -1242,6 +1256,17 @@ function drawMouth(batch: Batch, info: Info, options: Options, holding: Entity |
 
 		if (info.fangs && nose.fangs) {
 			batch.drawSprite(nose.fangs, WHITE, info.defaultPalette, x, y);
+		}
+	}
+}
+
+function drawMuzzleFlashes(batch: Batch, muzzleFlashes: MuzzleFlash[], x: number, y: number, options: Options) {
+	for (const muzzleFlash of muzzleFlashes) {
+		if (muzzleFlash.entity.draw) {
+			muzzleFlash.entity.x = toWorldX(x + toInt(muzzleFlash.entity.pickableX));
+			muzzleFlash.entity.y = toWorldY(y + toInt(muzzleFlash.entity.pickableY));
+			flashDrawOptionsTemplate.gameTime = options.gameTime;
+			muzzleFlash.entity.draw(batch, flashDrawOptionsTemplate);
 		}
 	}
 }

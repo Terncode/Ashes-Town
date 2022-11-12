@@ -12,13 +12,13 @@ import { TileType, MapType, MapFlags, Season, Holiday, ServerFlags } from '../..
 import { rect } from '../../common/rect';
 import { /*createAddLight, createSignWithText, createBoxOfLanterns*/ createWoodenFenceMaker } from '../controllerUtils';
 import { setEntityName, updateEntityOptions, setEntityAnimation } from '../entityUtils';
-import { getNextToyOrExtra /*, holdItem*/ } from '../playerUtils';
 //import { tileWidth, tileHeight } from '../../common/constants';
 import { LightController, UpdateController } from '../controllers';
 import { resetRegionUpdates } from '../serverRegion';
 import { point } from '../../common/utils';
 import { ParticleRadiationAnimation } from '../../common/entities';
 import { partyhouse, pierBridge, tent2blue, woodenbridge, tent3 } from '../mapBuildings';
+import { getNextToyOrExtra } from '../toys';
 
 const islandMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'island.json'), 'utf8'));
 
@@ -534,7 +534,7 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	add(entities.waterRock8(10.719, 21.083));
 
 
-	addEntities(createRadroach([
+	add(createRadroach([
 		point(19.97, 38.17),
 		point(21.31, 32.33),
 		point(28.63, 31.38),

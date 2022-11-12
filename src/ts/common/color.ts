@@ -542,3 +542,27 @@ export function darkenForOutline(color: number) {
 	const a = getAlpha(color);
 	return colorFromRGBA(r, g, b, a);
 }
+
+export function generateLinerGradient(color: number, color2: number) {
+	const colors: number[] = [];
+	const start = colorToRGBA(color);
+	const end = colorToRGBA(color2);
+	const keys = Object.keys(start) as (keyof RGBA)[];
+	const max = Math.max.apply(null, keys.map(key => Math.abs(start[key] - end[key])));
+	for (let i = 1; i < max; i++) {
+		let percentage =  i / max;
+		const rgba: Partial<RGBA> = {};
+		for (const key of keys) {
+			const sum = start[key] > end[key];
+			const value = Math.abs(start[key] - end[key]) * percentage;
+			if (sum) {
+				rgba[key] = Math.round(start[key] + value);
+			} else {
+				rgba[key] = Math.round(start[key] - value);
+			}
+		}
+		const genColor = colorFromRGBA(rgba.r!, rgba.g!, rgba.b!, rgba.a!);
+		colors.push(genColor);
+	}
+	return colors;
+}

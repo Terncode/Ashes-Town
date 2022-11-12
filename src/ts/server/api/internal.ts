@@ -44,7 +44,7 @@ function toAccountStatus(client: IClient | undefined, server: ServerConfig): Acc
 		online: true,
 		character: client.characterName,
 		server: server.id,
-		automatedBrowser: client.automatedBrowser,
+		supportsLetAndConst: client.supportsLetAndConst,
 		map: client.map.id || '-',
 		x: Math.round(client.pony.x),
 		y: Math.round(client.pony.y),
@@ -380,7 +380,7 @@ function getSupportStats(world: World): StatsTable {
 			wasmNo++;
 		}
 
-		if (client.automatedBrowser) {
+		if (client.supportsLetAndConst) {
 			letAndConstYes++;
 		} else {
 			letAndConstNo++;

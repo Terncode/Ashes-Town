@@ -1,7 +1,7 @@
 import { Component, OnInit, Input, OnChanges } from '@angular/core';
 import { AdminModel } from '../../../services/adminModel';
 import { Account, AccountStatus as IAccountStatus } from '../../../../common/adminInterfaces';
-import { faUserSecret, faRobot } from '../../../../client/icons';
+import { faUserSecret } from '../../../../client/icons';
 import { Language } from '../../../../common/localization';
 
 
@@ -11,7 +11,6 @@ import { Language } from '../../../../common/localization';
 })
 export class AccountStatus implements OnInit, OnChanges {
 	readonly incognitoIcon = faUserSecret;
-	readonly automatedBrowserIcon = faRobot;
 	@Input() account!: Account;
 	@Input() verbose = false;
 	status: IAccountStatus[] | undefined = undefined;

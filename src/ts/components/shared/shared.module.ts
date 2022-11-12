@@ -87,13 +87,17 @@ import { ChangelogModal } from './changelog-modal/changelog-modal';
 import { TOSModal } from './tos-modal/tos-modal';
 import { ChangelogPopupButton } from './changelog-popup/changelog-popup-button';
 import { MoneyText } from './money-text/money-text';
+import { HealthBar } from './health-bar/health-bar';
+import { WeaponActivator } from './weapon-activator/weapon-activator';
 import { Ng2OdometerModule } from 'ng2-odometer';
 import { PickableModal } from './pickable-modal/pickable-modal';
 import { InventoryItem } from './inventory-item/inventory-item';
 import { InventoryItemSlot } from './inventory-item-slot/inventory-item-slot';
 import { InventoryItemTooltip } from './inventory-item-tooltip/inventory-item-tooltip';
+import { DeathScreen } from './death-screen/death-screen';
 
 import { WarpModal } from './warp-modal/warp-modal';
+import { Debugger } from '../app/debugger/debugger';
 
 const declarations = [
 	ActionBar,
@@ -155,6 +159,7 @@ const declarations = [
 	InventoryItem,
 	InventoryItemSlot,
 	InventoryItemTooltip,
+	DeathScreen,
 	SiteLinks,
 	AllBars,
 	NotificationItem,
@@ -179,6 +184,9 @@ const declarations = [
 	SaveActiveTab,
 	SiteNamePipe,
 	MoneyText,
+	WeaponActivator,
+	HealthBar,
+	Debugger,
 ];
 
 @NgModule({

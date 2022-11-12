@@ -1,13 +1,21 @@
 import { Injectable } from '@angular/core';
-import { Howl } from 'howler';
-import { sample } from 'lodash';
+import { Howl, Howler } from 'howler';
+import { last, sample } from 'lodash';
 import { Season, Holiday, MapType, Weather } from '../../common/interfaces';
 import { getUrl } from '../../client/rev';
 
-interface Track {
+const cache = new Map<string, string>();
+interface TrackDefinition {
 	name: string;
+	src: string;
+	ex: string;
+}
+
+interface TrackBase {
+	name: string;
+}
+interface TrackWithSrc extends TrackBase {
 	src: string[];
-	howl?: Howl;
 }
 
 function getMusicTracks(season: Season, holiday: Holiday, map: MapType, _weather: Weather) {
@@ -158,40 +166,24 @@ function getAmbientTracks(_season: Season, __holiday: Holiday, map: MapType, wea
 	}
 }
 
-const FADE_TRACKS = true;
-
-function fadeOut(track: Track, id: number, volume: number) {
-	const howl = track && track.howl;
-
-	if (howl) {
-		if (FADE_TRACKS) {
-			howl
-				.fade(volume, 0, 1000, id)
-				.once('fade', () => howl.pause(id).stop(id), id);
-		} else {
-			howl
-				.volume(0, id)
-				.pause(id)
-				.stop(id);
-		}
-	}
+function fadeOut(howl: Howl, id: number, volume: number) {
+	howl.fade(volume, 0, 1000, id).once('fade', () => howl.pause(id).stop(id), id);
 }
 
-function fadeIn(track: Track, id: number, volume: number) {
-	if (track && track.howl) {
-		track.howl.fade(0, volume, 1000, id);
-	}
+function fadeIn(howl: Howl, id: number, volume: number) {
+	howl.fade(0, volume, 1000, id);
 }
 
 interface Instance {
 	id: number;
-	track: Track;
+	track: TrackBase;
+	howl: Howl;
 }
 
 @Injectable({ providedIn: 'root' })
 export class Audio {
-	private _musicPlayer = new TrackPlayer();
-	private _ambientPlayer = new TrackPlayer();
+	private _musicPlayer = new TrackPlayer(true);
+	private _ambientPlayer = new TrackPlayer(false);
 	private players: TrackPlayer[] = [
 		this._musicPlayer,
 		this._ambientPlayer
@@ -208,19 +200,13 @@ export class Audio {
 		this._ambientPlayer.initTracks(getAmbientTracks(season, holiday, map, weather));
 	}
 	playRandomTrackAll() {
-		this.players.forEach(p => p.playRandomTrack());
+		this.players.forEach(p => p.playNext());
 	}
-	playNextIfNotSameAll() {
-		this.players.forEach(p => p.playNextIfNotSame());
+	pauseAll() {
+		this.players.forEach(p => p.pause());
 	}
-	touchAll() {
-		this.players.forEach(p => p.touch());
-	}
-	stopAll() {
-		this.players.forEach(p => p.stop());
-	}
-	playOrSwitchToRandomTrackAll() {
-		this.players.forEach(p => p.playOrSwitchToRandomTrack());
+	destroy() {
+		this.players.forEach(p => p.destroy());
 	}
 	get musicPlayer() {
 		return this._musicPlayer;
@@ -232,179 +218,162 @@ export class Audio {
 }
 
 export class TrackPlayer {
-	private tracks: Track[] = [];
 	private volume = 0;
-	private playing = false;
-	private stopped: Instance[] = [];
 	private instance?: Instance;
+	private tracks: TrackWithSrc[] = [];
+	private preparing = false;
+	private interrupted = false;
+	private destroyed = false
+	constructor(private fade: boolean) {
+		this.fade;
+	}
+
 	get trackName() {
 		return this.instance && this.volume ? this.instance.track.name : '';
 	}
 	initTracks(tracks: string[]) {
-		if (tracks.length === 1) {
-			tracks.push(tracks[0]);
-		}
-		// Make new tracks more frequent
-		// const duplicateTracks = tracks.filter(t => t === 'ghost' || t === 'pumpkin');
-		// tracks.push(...duplicateTracks);
-		// tracks.push(...duplicateTracks);
+		this.destroyInstance();
 		this.tracks = tracks.map(name => ({ name, src: [getUrl(`music/${name}.webm`), getUrl(`music/${name}.mp3`)]}));
-		if (this.tracks.length === 0) {
-			this.stopInstance(this.instance);
-			this.instance = undefined;
-			this.playing = false;
+		this.destroyed = false;
+		this.playNext();
+	}
+	private getRandomTrack() {
+		if (this.instance) {
+			const filtered = this.tracks.filter(e => e.name !== this.instance!.track.name);
+			return sample(filtered) || this.tracks[0];
 		}
+		return sample(this.tracks);
 	}
-	setVolume(volume: number) {
-		this.volume = volume / 100;
-
-		if (this.playing) {
-			if (this.instance) {
-				this.setInstanceVolume(this.instance, this.volume);
-			} else if (this.volume) {
-				this.playRandomTrack();
-			}
-		}
-	}
-	play() {
-		if (!this.tracks.length) return;
-		try {
-			if (!this.playing) {
-				this.playing = true;
-
-				if (this.volume) {
-					if (this.instance) {
-						this.resumeInstance(this.instance);
-					} else {
-						this.playRandomTrack();
-					}
-				}
-			}
-		} catch (e) {
-			console.error(e);
-		}
-	}
-	playOrSwitchToRandomTrack() {
-		if (FADE_TRACKS) {
-			if (this.playing && this.volume) {
-				this.playRandomTrack();
-			} else {
-				this.play();
-			}
-		} else {
-			this.play();
-		}
-	}
-	stop() {
-		if (this.playing) {
-			this.playing = false;
-			this.stopInstance(this.instance);
-		}
-	}
-	forcePlay() {
-		if (!this.instance || !this.instance.track.howl!.playing(this.instance.id)) {
-			this.playRandomTrack();
-		}
-	}
-	touch() {
-		this.stopInstances();
-		this.setInstanceVolume(this.instance, this.volume);
-	}
-	private switchToTrack(track: Track) {
-		if (this.instance && this.instance.track === track) {
-			return false;
-		} else {
-			this.stopInstance(this.instance);
-			this.instance = this.playTrack(track);
-			return true;
-		}
-	}
-	playNextIfNotSame() {
-		if (!this.tracks.length) return;
-		if (!this.volume) {
-			this.prepareNext();
+	playNext = async () => {
+		const next = this.getRandomTrack();
+		this.destroyInstance();
+		if (this.preparing) {
+			this.interrupted = true;
 			return;
 		}
-		const instance = this.instance;
-		if (instance && this.tracks.find(t => areTracksEqual(t, instance.track))) {
+		if (this.volume === 0)
 			return;
-		}
-		if (this.tracks.length > 1) {
-			while (!this.switchToTrack(sample(this.tracks)!))
-				;
-		}
-		this.playing = true;
-	}
-	playRandomTrack() {
 		if (!this.tracks.length) return;
-		if (!this.volume) {
-			this.prepareNext();
-			return;
-		}
-		if (this.tracks.length > 1) {
-			while (!this.switchToTrack(sample(this.tracks)!))
-				;
-		}
-	}
-	private prepareNext() {
-		this.stopInstance(this.instance);
-		const track = sample(this.tracks)!;
-		this.prepareTrack(track);
-	}
-	private playTrack(track: Track): Instance {
-		this.prepareTrack(track);
-		const id = track.howl!.play();
-		fadeIn(track, id, this.volume);
-		return { id, track };
-	}
-	private resumeInstance({ track, id }: Instance) {
-		track.howl!.play(id);
-		fadeIn(track, id, this.volume);
-	}
-	private stopInstance(instance: Instance | undefined) {
-		if (instance) {
-			this.stopped.push(instance);
-		}
 
-		this.stopInstances();
-	}
-	private stopInstances() {
-		this.stopped.forEach(({ track, id }) => fadeOut(track, id, this.volume));
-		this.stopped = this.stopped.filter(({ track, id }) => track.howl!.playing(id));
-	}
-	private setInstanceVolume(instance: Instance | undefined, volume: number) {
-		if (instance) {
-			const howl = instance.track.howl!;
-			howl.volume(volume, instance.id);
-
-			if (volume && !howl.playing(instance.id)) {
-				howl.play(instance.id);
-			} else if (!volume && howl.playing(instance.id)) {
-				howl.pause(instance.id);
-			}
-		}
-	}
-	private prepareTrack(track: Track) {
-		if (!track.howl) {
-			track.howl = new Howl({
-				src: track.src,
+		if (next) {
+			this.preparing = true;
+			const src = await fetchTrack(next) || next.src;
+			this.preparing = false;
+			const howl = new Howl({
+				src,
 				loop: false,
 				volume: this.volume,
 				html5: true,
 			});
+			const trackBase: TrackBase = {
+				name: next.name,
+			};
+			if (this.destroyed) {
+				return;
+			}
 
-			track.howl.on('end', () => this.onEnd());
+			if (this.interrupted) {
+				this.interrupted = false;
+				this.playNext();
+				return;
+			}
+			howl.on('end', this.playNext);
+			this.destroyInstance(true);
+			const id = howl.play();
+			this.instance = {
+				id, track: trackBase, howl
+			};
+			howl.volume(0, id);
+			fadeIn(howl, id, this.volume);
 		}
 	}
-	private onEnd() {
-		if (this.volume && this.playing) {
-			this.playRandomTrack();
+	pause() {
+		if (this.instance) {
+			if (this.instance.howl.playing(this.instance.id)) {
+				this.instance.howl.pause(this.instance.id);
+			}
+		}
+	}
+	resume() {
+		if (this.instance) {
+			if (!this.instance.howl.playing(this.instance.id)) {
+				this.instance.howl.play(this.instance.id);
+			}
 		} else {
-			this.stopInstance(this.instance);
+			this.playNext();
+		}
+	}
+	private destroyInstance(force = false) {
+		if (this.instance) {
+			if (force) {
+				this.instance.howl.pause(this.instance.id).stop(this.instance.id);
+				this.fadeOutTrack(this.instance);
+			} else {
+				this.fadeOutTrack(this.instance);
+			}
+			this.instance = undefined;
+		}
+	}
+	destroy() {
+		this.destroyInstance();
+		this.tracks = [];
+		this.destroyed = true;
+	}
+	private fadeOutTrack(instance: Instance) {
+		if (instance.howl && instance.howl.playing()) {
+			fadeOut(instance.howl, instance.id, this.volume);
+		}
+		instance.howl.off('end', this.playNext);
+		setTimeout(() => {
+			instance.howl.volume(0, instance.id);
+			instance.howl.stop(instance.id);
+		}, 1000);
+	}
+	setVolume(volume: number) {
+		this.volume = volume / 100;
+		if (this.volume === 0) {
+			this.pause();
+		} else {
+			this.resume();
+			if (this.instance) {
+				this.instance.howl.volume(this.volume, this.instance.id);
+			}
 		}
 	}
 }
 
-function areTracksEqual(track: Track, compare: Track) {
-	return track.name === compare.name && track.src.includes(compare.src[0]);
+async function fetchTrack(track: TrackWithSrc) {
+	const tracks = convertTrack(track);
+	for (const track of tracks) {
+		if (Howler.codecs(track.ex)) {
+			return loadWithForcedCached(track);
+		}
+	}
+	return undefined;
+}
+
+
+async function loadWithForcedCached(track: TrackDefinition) {
+	const existing = cache.get(track.src);
+	if (existing) {
+		return existing;
+	}
+	const res = await fetch(track.src, {
+		cache: 'force-cache'
+	});
+	const blob = await res.blob();
+	const url = URL.createObjectURL(blob);
+	cache.set(track.src, url);
+	return url;
+}
+
+function convertTrack(track: TrackWithSrc): TrackDefinition[] {
+	return track.src.map(src => {
+		const t: TrackDefinition = {
+			name: track.name,
+			ex: last(src.split('.'))!,
+			src
+		};
+		return t;
+	});
 }

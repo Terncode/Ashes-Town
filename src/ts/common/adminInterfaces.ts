@@ -439,6 +439,7 @@ export interface CharacterState {
 	hold?: string;
 	drunk?: number;
 	mintAls?: number;
+	health?: number;
 }
 
 export interface CharacterBase<ID> extends TimestampsBase {
@@ -504,7 +505,7 @@ export interface AccountStatus {
 	server?: string;
 	map?: string;
 	incognito?: boolean;
-	automatedBrowser?: boolean;
+	supportsLetAndConst?: boolean;
 	character?: string;
 	x?: number;
 	y?: number;

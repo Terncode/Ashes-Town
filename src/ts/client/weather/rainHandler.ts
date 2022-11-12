@@ -1,5 +1,7 @@
 import { removeEntity, forEachRegion, removeEntityDirectly, addEntity, getRegionBoundsCords, getAnyBounds, getRegionsAroundRegion } from '../../common/worldMap';
-import { caveEPlanks1, caveEPlanks2, tent1top1, tent1top2, tent1top3, tent1topcut1a, tent1topcut2a, tent1topcut3a, tent1topcut1, tent1topcut2, tent1topcut3, pierPier, tent3top, tent2bottom, campfireOn, bench1, tower4overlay, raindrop, cliffWall1, cliffWall2, cliffWall3, cliffWallDiag1, cliffWallDiag2, RAIN_HEIGHT, rain, bridgeperila, manhole } from '../../common/entities';
+import { caveEPlanks1, caveEPlanks2, tent1top1, tent1top2, tent1top3, tent1topcut1a, tent1topcut2a, tent1topcut3a, tent1topcut1, tent1topcut2,
+	tent1topcut3, pierPier, tent3top, tent2bottom, campfireOn, bench1, tower4overlay, raindrop, cliffWall1, cliffWall2, cliffWall3, cliffWallDiag1,
+	cliffWallDiag2, RAIN_HEIGHT, rain, bridgeperila, manhole } from '../../common/entities';
 import { random, clamp, sampleSize } from '../../lodash';
 import { PonyTownGame } from '../game';
 import { Entity, Region, GraphicsQuality, WorldMap, WeatherHandler, WeatherDetails, Weather, PaletteSpriteBatch, Camera } from '../../common/interfaces';
@@ -10,6 +12,7 @@ import { includes } from '../../common/utils';
 import { BLACK } from '../../common/colors';
 import { withAlphaFloat } from '../../common/color';
 import { symGameMap } from '../../common/symbols';
+import { setPaletteManager } from '../../common/mixins';
 
 type Raindrop = {
 	entity: Entity;
@@ -128,6 +131,7 @@ export class RainHandler implements WeatherHandler {
 		if (this.game.settings.browser.graphicsQuality === GraphicsQuality.High ) {
 			size = this.dropsPerRegions;
 		}
+		setPaletteManager(this.game.paletteManager);
 		const regions = sampleSize(this.game[symGameMap].regions.filter(r => r) as Region[], size);
 		for (let i = 0; i < regions.length; i++) {
 			const region = regions[i];
@@ -188,6 +192,7 @@ export class RainHandler implements WeatherHandler {
 	}
 	private addRainEffectToRegion(map: WorldMap, region: Region) {
 		if (this.rainSprites.has(region)) return;
+		setPaletteManager(this.game.paletteManager);
 		const {xMin, xMax, yMin, yMax} = getRegionBoundsCords(region);
 		const RAIN_WIDTH = 25;
 		const rainHightCalculated = RAIN_HEIGHT / tileHeight;

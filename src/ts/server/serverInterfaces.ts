@@ -3,7 +3,7 @@ import { ClientActions } from '../client/clientActions';
 import {
 	Entity, ServerFlags, AccountSettings, NotificationFlags, Expression, Camera, SayData, Region, TileUpdate,
 	Rect, IMap, MapType, TileType, MapState, UpdateFlags, Action, EntityOrPonyOptions, EntityPlayerState, MapFlags,
-	HistoryActionResult, WallType, Point, Pony, LeaveReason, Holiday, Season, CreateEntityMethod, RoleState, Trade, InventoryObject, SupporterData, PickableData
+	HistoryActionResult, WallType, Point, Pony, Holiday, Season, CreateEntityMethod, RoleState, Trade, InventoryObject, SupporterData, PickableData, PonyOptions, NPCOptions
 } from '../common/interfaces';
 import { IAccount, ICharacter, ID, UpdateAccount } from './db';
 import { AccountUpdate, CharacterState, GameServerSettings, OriginInfo, Suspicious } from '../common/adminInterfaces';
@@ -26,6 +26,7 @@ export interface EntityUpdate {
 	action: Action;
 	playerState: EntityPlayerState;
 	options: EntityOrPonyOptions | undefined;
+	health: number;
 }
 
 export type EntityUpdateBase = Partial<EntityUpdate> & { entity: ServerEntity; flags: UpdateFlags; };
@@ -171,6 +172,7 @@ export interface ServerMap extends IMap<ServerRegion> {
 	editableWallLimits?: number;
 	editableObjectLimits: number;
 	tileChangeRange: number;
+	killable: KillableServerEntity[]
 
 	updateMap?: (world: World, map: ServerMap, season: Season, holiday: Holiday) => void;
 }
@@ -197,7 +199,7 @@ export interface IClient extends ClientActions, ClientExtensions {
 	// browser info
 	incognito?: boolean;
 	supportsWasm?: boolean;
-	automatedBrowser?: boolean;
+	supportsLetAndConst?: boolean;
 
 	// quick access account fields
 	accountId: string;
@@ -233,9 +235,10 @@ export interface IClient extends ClientActions, ClientExtensions {
 		sync: () => void,
 		size: () => number;
 	};
+	health: HealthHandler;
 	money: {
 		get: () => number,
-		set: (value: number) => void,
+		set: (value: number, client?: IClient) => void,
 	};
 	reporter: Reporter;
 	notifications: ServerNotification[];
@@ -304,12 +307,26 @@ export interface IClient extends ClientActions, ClientExtensions {
 	mintAlsTimeout?: number;
 	mintAlsDeathIncoming?: boolean;
 
-	death?: {leaveReason: LeaveReason, reason: string, time: number };
-
+	lastWaterDamage: number;
+	dead?: number;
 	mapUndo?: MapUndo;
+
+
+	lastShot: number;
+}
+
+export interface HealthHandler  {
+	set: (value: number, client?: IClient) => number;
+	current: number;
+	lastUpdate: number;
+	lastTakenDamage: number;
 }
 
 export type Interact = (target: ServerEntity, client: IClient) => void;
+
+export interface KillableServerEntity extends ServerEntity {
+	healthHandler: HealthHandler;
+}
 
 export interface ServerEntity extends Entity {
 	// flags
@@ -355,9 +372,14 @@ export interface ServerEntity extends Entity {
 
 	// update
 	serverUpdate?: (delte: number, now: number) => void;
+	reset?: () => void;
 }
 
-export type NPC = Omit<(ServerEntity & Pony), 'client'>;
+export interface NPC extends Omit<(ServerEntity & Pony), 'client'> {
+	options: PonyOptions & NPCOptions;
+	destroy?: (world: World) => void;
+	onWorldStateChange: (world: World, map: ServerMap, season: Season, holiday: Holiday) => void;
+}
 
 export interface ServerEntityWithClient extends ServerEntity {
 	client: IClient;
@@ -425,6 +447,7 @@ export interface ActiveIntractableInterface extends Point {
 
 export interface ActiveTrader extends ActiveIntractableInterface {
 	trades: Trade[];
+	map: ServerMap;
 	message?: number | string;
 	onTrade?: (event: ITradeEvent) => void;
 }

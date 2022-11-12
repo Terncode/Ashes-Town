@@ -183,7 +183,6 @@
 						[(checked)]="browser.disableDoublePressSprint"
 						[help]="getLang(lang.lDisableDoubleTapToSprintHelp)")
 						| {{getLang(lang.lDisableDoubleTapToSprint)}}
-
 				.form-group
 					custom-checkbox(
 						[(checked)]="account.disableInvItemRendering"
@@ -194,16 +193,21 @@
 						[(checked)]="account.disableInvItemPickups"
 						[help]="getLang(lang.lDisableInvItemPickupsHelp)")
 						| {{getLang(lang.lDisableInvItemPickups)}}
-				.form-group(*ngIf="!account.disableInvItemRendering")
-					custom-checkbox(
-						[(checked)]="account.disableInvItemPickups"
-						[help]="getLang(lang.lDisableInvItemPickupsHelp)")
-						| {{getLang(lang.lDisableInvItemPickups)}}
 				.form-group(*ngIf="isUsingTouch") 
 					custom-checkbox(
 						[(checked)]="browser.disableAdvancedMobileHud"
 						[help]="getLang(lang.lTouchHudHelp)")
 						| {{getLang(lang.lTouchHud)}}	
+				.form-group
+					custom-checkbox(
+						[(checked)]="browser.vibrate"
+						[help]="getLang(lang. lVibrateHelp)")
+						| {{getLang(lang. lVibrate)}}
+					div(*ngIf="browser.vibrate")
+						slider-bar.mr-2(
+							[(value)]="browser.vibrateIntensity" [min]="0" [max]="100" [step]="1"
+							style="max-width: 300px" labelledBy="vibrate-intensity-label")
+						| {{browser.vibrateIntensity}}%
 
 
 .modal-footer.d-flex

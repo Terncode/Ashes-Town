@@ -78,6 +78,15 @@ footer {
 	left: 10px;
 }
 
+#health-bar {
+	position: fixed;
+	z-index: 1;
+	width: 100%;
+	touch-action: none;
+	user-select: none;
+	pointer-events: none;
+}
+
 $chat-pad: 5px;
 
 #chat-box {
@@ -110,6 +119,14 @@ $chat-pad: 5px;
 	position: fixed;
 	left: $chat-pad + 45px;
 	bottom: 0;
+}
+
+#debugger {
+	position: fixed;
+	width: 0;
+	height: 0;
+	top: 5px;
+	right: 168px;
 }
 
 #party-list {

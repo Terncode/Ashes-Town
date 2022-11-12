@@ -38,6 +38,7 @@ export class PortraitBox implements AfterViewInit, OnChanges {
 	@Input() pony: PalettePonyInfo | undefined = undefined;
 	@ViewChild('canvas', { static: true }) canvas!: ElementRef;
 	private frame = 0;
+	private initial = true
 	private batch?: ContextSpriteBatch;
 	constructor(private zone: NgZone) {
 	}
@@ -61,7 +62,9 @@ export class PortraitBox implements AfterViewInit, OnChanges {
 
 		const context = canvas.getContext('2d');
 
-		if (context) {
+		const shouldDraw = this.pony ? true : this.initial;
+		if (context && shouldDraw) {
+			this.initial = false;
 			context.save();
 			context.fillStyle = '#444';
 			context.fillRect(0, 0, canvas.width, canvas.height);

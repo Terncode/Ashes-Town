@@ -14,6 +14,7 @@ import { pathTo } from '../paths';
 import { lUnauthorizedApp } from '../localization/langMisc';
 
 
+// TODO: Move to config
 const blockApps: string[] = [
 	'ru.etysoft.ponytown', //  "3.1v" app version
 	'ru.etysoft.ponytownre', // "3.4v" app version
@@ -109,8 +110,8 @@ export default function (server: ServerConfig, settings: Settings) {
 					handleJSON(server, req, res, accountData);
 				} else {
 					const data = accountData as AccountData;
-					const language = parseLanguage({headers: {'accept-language': req.header('accept-language')}});
-					const definedLocalization = new DefinedLocalization({ language, country: 'US' });
+					const language = parseLanguage(req.header('accept-language'));
+					const definedLocalization = new DefinedLocalization(language);
 					data.warningAlert = definedLocalization.get(lUnauthorizedApp);
 				}
 				handleJSON(server, req, res, accountData);

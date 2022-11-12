@@ -1,12 +1,12 @@
 import { PONY_WIDTH, PONY_HEIGHT, BLINK_FRAMES, canFly } from '../client/ponyUtils';
-import { stand, sneeze, defaultHeadAnimation, defaultBodyFrame, defaultHeadFrame } from '../client/ponyAnimations';
+import { stand, sneeze, defaultHeadAnimation, defaultBodyFrame, defaultHeadFrame, meleeSwing } from '../client/ponyAnimations';
 import {
 	PaletteSpriteBatch, Pony, BodyAnimation, EntityState, SpriteBatch, ExpressionExtra, HeadAnimation, Palette,
 	PaletteManager, DrawOptions, Rect, EntityFlags, IMap, Entity, DoAction, Muzzle, Expression, getEyeOpenness,
-	Iris, EntityPlayerState, WorldMap, SwimType,
+	Iris, EntityPlayerState, WorldMap, SwimType, HealthBar, PonyState, MuzzleFlash, WeaponDescription,
 } from './interfaces';
-import { hasFlag, setFlag } from './utils';
-import { blinkFps, PONY_SPEED_SPRINT, PONY_SPEED_WALK, PONY_TYPE } from './constants';
+import { hasFlag, pushUniq, removeItem, setFlag } from './utils';
+import { blinkFps, MAX_HEALTH, PONY_SPEED_TROT, PONY_TYPE, SECOND } from './constants';
 import { releasePalettes } from './ponyInfo';
 import { createAnEntity, boopSplashRight, boopSplashLeft, boopSplashSewerRight,
 	boopSplashSewerLeft, boopSplashSwampRight, boopSplashSwampLeft,
@@ -14,13 +14,13 @@ import { createAnEntity, boopSplashRight, boopSplashLeft, boopSplashSewerRight,
 import {
 	createAnimationPlayer, isAnimationPlaying, drawAnimation, playAnimation, updateAnimation, playOneOfAnimations
 } from './animationPlayer';
-import { blushColor, WHITE, MAGIC_ALPHA, HEARTS_COLOR } from './colors';
+import { blushColor, WHITE, MAGIC_ALPHA, HEARTS_COLOR, RED, GREEN } from './colors';
 import { encodeExpression, decodeExpression } from './encoders/expressionEncoder';
 import { toScreenX, toWorldX, toWorldY, toScreenYWithZ } from './positionUtils';
 import { getPonyAnimationFrame, getHeadY, drawPony, getPonyHeadPosition, createHeadTransform } from '../client/ponyDraw';
 import {
 	isPonySitting, isPonyFlying, isPonyLying, isPonyStanding, isPonyLandedOrCanLand, isIdle, isIdleAnimation,
-	isFacingRight, releaseEntity, canFly as canFly2, isPonyDrunkStanding, isPonyDrunkSitting, isPonyDrunk
+	isFacingRight, releaseEntity, canFly as canFly2, isPonyDrunkStanding, isPonyDrunkSitting, isPonyDrunk, hasHeadTurned
 } from './entityUtils';
 import {
 	getAnimation, getAnimationFrame, setAnimatorState, updateAnimator, createAnimator, AnimatorState,
@@ -39,7 +39,7 @@ import {
 import { rect } from './rect';
 import { addOrRemoveFromEntityList, getTile } from './worldMap';
 import { hasDrawLight, hasLightSprite } from '../client/draw';
-import { ponyColliders, ponyCollidersBounds } from './mixins';
+import { ponyColliders, ponyCollidersBounds, setPaletteManager } from './mixins';
 import { PonyTownGame } from '../client/game';
 import { playEffect } from '../client/handlers';
 import * as sprites from '../generated/sprites';
@@ -48,6 +48,8 @@ import { isSewerTile, isSwampTile } from '../client/tileUtils';
 import { MapType } from './interfaces';
 import { updateGunHold } from '../client/guns/gunsLogic';
 import { symGameMap, symPalettePonyInfo } from './symbols';
+import { random, sample } from '../lodash';
+import { holdWeapons } from './weapons/weaponCommon';
 
 const flyY = 15;
 const lightExtentX = 100;
@@ -95,6 +97,7 @@ export function createPony(
 		site: undefined,
 		modInfo: undefined,
 		hold: 0,
+		attackAnimation: 0,
 		[symPalettePonyInfo]: undefined,
 		[symPalettePonyInfo]: undefined,
 		headAnimation: undefined,
@@ -128,6 +131,13 @@ export function createPony(
 		paletteManager,
 		lastBoopSplash: 0,
 		magicColor: 0,
+		maxHealth: MAX_HEALTH,
+		healthBar: {
+			numbers: [],
+			time: 100,
+			diff: 0,
+			health: MAX_HEALTH
+		}
 	};
 
 	pony.ponyState.drawFaceExtra = batch => drawFaceExtra(batch, pony);
@@ -194,7 +204,7 @@ export function getPonyChatHeight(pony: Pony) {
 export function updatePonyInfo<I>(pony: Pony, info: string | Uint8Array, map: IMap<I>, apply: () => void) {
 	pony.info = info;
 
-	if (pony[symPalettePonyInfo] !== undefined || pony[symPalettePonyInfo] !== undefined) {
+	if (pony[symPalettePonyInfo] !== undefined) {
 		releasePalettePonyInfo(pony);
 		ensurePonyInfoDecoded(pony);
 		pony.discardBatch = true;
@@ -218,7 +228,7 @@ export function isPonyBug(pony: Pony) {
 }
 
 export function ensurePonyInfoDecoded(pony: Pony) {
-	if (pony.info && (pony[symPalettePonyInfo] === undefined || pony[symPalettePonyInfo] === undefined)) {
+	if (pony.info && (pony[symPalettePonyInfo] === undefined)) {
 		const palettePonyInfo = pony[symPalettePonyInfo] = decodePonyInfo(pony.info, pony.paletteManager);
 		pony.info = null; // we don't need this after we decode info
 		const wingType = palettePonyInfo.wings && palettePonyInfo.wings.type || 0;
@@ -287,6 +297,68 @@ export function setHeadAnimation(pony: Pony, headAnimation: HeadAnimation | unde
 		pony.headAnimation = headAnimation;
 	}
 }
+
+
+export function setSwingAnimation(pony: Pony) {
+	if (pony.headAnimation !== meleeSwing) {
+		pony.headTime = 0;
+		pony.headAnimation = meleeSwing;
+
+		const swingTime = SECOND / 24 * 3;
+		const animateOnce = hasHeadTurned(pony);
+		pony.discardBatch = true;
+		if (animateOnce) {
+			setTimeout(() => {
+				pony.state = pony.state ^ EntityState.HeadTurned;
+				pony.discardBatch = true;
+			}, swingTime);
+		} else {
+			pony.state = pony.state ^ EntityState.HeadTurned;
+			setTimeout(() => {
+				pony.state = pony.state ^ EntityState.HeadTurned;
+				pony.discardBatch = true;
+			}, swingTime);
+		}
+	}
+}
+
+function createSwingEffect(weapon: WeaponDescription, pony: Pony, paletteManager: PaletteManager) {
+	const muzzleFlash = weapon.muzzleFlash;
+	if (muzzleFlash) {
+		const flashEntityRan = sample(muzzleFlash.entities)!;
+		setPaletteManager(paletteManager);
+		const flashEntity = flashEntityRan(weapon.barrel.x, weapon.barrel.y);
+		flashEntity.pickableX = muzzleFlash.offset.x;
+		flashEntity.pickableY = muzzleFlash.offset.y;
+		const flashObject: MuzzleFlash = {
+			entity: flashEntity,
+			lastTime: performance.now(),
+		};
+		pony.ponyState.muzzleFlashesMouth.push(flashObject);
+		setTimeout(() => {
+			releaseEntity(flashObject.entity);
+			removeItem(pony.ponyState.muzzleFlashesMouth, flashObject);
+		}, (flashEntity.animationTime || SECOND));
+		return flashEntity;
+	}
+	return undefined;
+}
+
+
+export function animateSwing(game: PonyTownGame, pony: Pony, inner = false) {
+	if (!inner && pony === game.player)
+		return;
+
+	const weapon = holdWeapons.get(pony.hold);
+	if (weapon) {
+		if (pony === game.player) {
+			game.vibrate(100);
+		}
+		setSwingAnimation(pony);
+		createSwingEffect(weapon, pony, game.paletteManager);
+	}
+}
+
 
 export function drawPonyEntity(batch: PaletteSpriteBatch, pony: Pony, drawOptions: DrawOptions, map: WorldMap) {
 	if (pony.discardBatch && pony.batch !== undefined) {
@@ -374,6 +446,7 @@ export function drawPonyEntity(batch: PaletteSpriteBatch, pony: Pony, drawOption
 			pony.drunkEffect.dirty = false;
 			pony.magicEffect.dirty = false;
 			Object.assign(pony.lastState, ponyState);
+			pony.lastState.muzzleFlashesMouth = [...ponyState.muzzleFlashesMouth];
 		}
 	}
 }
@@ -442,13 +515,13 @@ export function drawPonyEntityLightSprite(batch: SpriteBatch, pony: Pony, option
 }
 
 function getWalkType(speed: number) {
-	switch (speed) {
-		case PONY_SPEED_WALK:
-			return walking;
-		case PONY_SPEED_SPRINT:
-			return trotting;
-	}
-	return trotting;
+	// switch (speed) {
+	// 	case PONY_SPEED_WALK:
+	// 		return walking;
+	// 	case PONY_SPEED_SPRINT:
+	// 		return trotting;
+	// }
+	return PONY_SPEED_TROT <= speed ? trotting : walking;
 }
 
 export function flagsToState(state: EntityState, movingSpeed: number, isSwimming: boolean): AnimatorState<BodyAnimation> {
@@ -602,7 +675,7 @@ export function updatePonyEntity(pony: Pony, delta: number, gameTime: number, sa
 			pony.lastRight !== right ||
 			pony.zzzEffect.dirty || pony.cryEffect.dirty || pony.sneezeEffect.dirty || pony.holdPoofEffect.dirty ||
 			pony.heartsEffect.dirty || pony.magicEffect.dirty || pony.confettiShootEffect.dirty || pony.drunkEffect.dirty ||
-			options.flipped !== right || options.selected !== pony.selected || options.extra !== pony.extra ||
+			options.flipped !== right || options.selected !== pony.selected || options.extra !== pony.extra || state.muzzleFlashesMouth.length ||
 			options.toy !== pony.toy ||
 			!isStateEqual(pony.lastState, state)
 		) {
@@ -610,6 +683,7 @@ export function updatePonyEntity(pony: Pony, delta: number, gameTime: number, sa
 		}
 	}
 
+	updateFlashes(pony.ponyState, delta, gameTime);
 	// update bounds
 	const flying = isPonyFlying(pony);
 	const flyingUpOrDown = isFlyingUpOrDown(pony.animator.state);
@@ -738,9 +812,7 @@ function transformBatch(batch: SpriteBatch | PaletteSpriteBatch, entity: Entity)
 function releasePalettePonyInfo(pony: Pony) {
 	if (pony[symPalettePonyInfo] !== undefined) {
 		releasePalettes(pony[symPalettePonyInfo]!);
-		if (!pony.selected) {
-			pony[symPalettePonyInfo] = undefined;
-		}
+		pony[symPalettePonyInfo] = undefined;
 	}
 }
 
@@ -769,4 +841,46 @@ function getSwimType(map: WorldMap, pony: Pony) {
 	}
 
 	return SwimType.Normal;
+}
+
+export function updateHealthBar(entity: Entity, game: PonyTownGame, health: number) {
+	const healthBar: Partial<HealthBar> = entity.healthBar || {
+		numbers: [],
+	};
+
+	const max = entity.maxHealth ?? MAX_HEALTH;
+	const newHealth = health;
+	const oldHealth = healthBar.health ?? max;
+	healthBar.diff = newHealth < oldHealth ? newHealth - oldHealth : Math.abs(oldHealth - newHealth);
+	if (healthBar.diff !== 0) {
+		healthBar.numbers!.push({
+			time: 0,
+			color: oldHealth > newHealth ? RED : GREEN,
+			value: oldHealth > newHealth ? healthBar.diff.toString() : `+${healthBar.diff}`,
+			offset: random(0, 45),
+		});
+	}
+	// if (oldHealth > newHealth) {
+	// 	game.audioEngine.playOnEntity('damage_sound', entity.id, 100);
+	// }
+	healthBar.time = 0;
+	healthBar.health = health;
+	entity.healthBar = healthBar as HealthBar;
+	pushUniq(game[symGameMap].entitiesWithHealth, entity);
+	if (entity === game.player) {
+		game.onHealthUpdate.next([oldHealth, newHealth]);
+	}
+}
+
+function updateFlashes(state: PonyState, delta: number, gameTime: number) {
+	if (!state.muzzleFlashesMouth.length)
+		return;
+	const updateFlash = (flash: MuzzleFlash) => {
+		if (flash.entity.update) {
+			flash.entity.update(delta, gameTime);
+		}
+	};
+	for (const flash of state.muzzleFlashesMouth) {
+		updateFlash(flash);
+	}
 }

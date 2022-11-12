@@ -9,7 +9,7 @@ import { CharacterFlags, CharacterState, ServerConfig, CharacterStateFlags } fro
 import { hasFlag, randomPoint, bitmask, computeCRC, cloneDeep, distance } from '../common/utils';
 import { log, systemMessage, logger } from './logger';
 import { World } from './world';
-import { ServerEntity, ServerMap, IClient } from './serverInterfaces';
+import { ServerEntity, ServerMap, IClient, TokenData } from './serverInterfaces';
 import { pony as ponyEntity, getEntityType, getEntityTypeName } from '../common/entities';
 import { PONY_INFO_KEY, SECOND, SWAP_TIMEOUT } from '../common/constants';
 import { decompressPony, compressPony } from '../common/compressPony';
@@ -19,7 +19,7 @@ import { replaceEmojis } from '../client/emoji';
 import { setEntityName, pushUpdateEntity, updateEntityState } from './entityUtils';
 import { saySystem } from './chat';
 import { isPonyFlying, isDrunk, isDrunkSittingState, isDrunkStandingState, setPonyState } from '../common/entityUtils';
-import { createCharacterState, updateClientCharacter, setDrunkAndState, addMintAltEffect, removeTheFence } from './playerUtils';
+import { createCharacterState, updateClientCharacter, setDrunkAndState, addMintAltEffect, removeTheFence, getHoldItemName } from './playerUtils';
 import { encodeExpression } from '../common/encoders/expressionEncoder';
 
 export const defaultCharacterState: CharacterState = { x: 0, y: 0 };
@@ -49,8 +49,13 @@ export function getCharacterState(character: ICharacter, serverId: string, map: 
 	return character.state && character.state[serverId] || createDefaultCharacterState(map);
 }
 
+function removeHealthFromState(state: CharacterState) {
+	const cloneState = { ...state };
+	delete cloneState.health;
+	return cloneState;
+}
 export async function updateCharacterState(characterId: string, serverId: string, state: CharacterState) {
-	await Character.updateOne({ _id: characterId }, { [`state.${serverId}`]: state }).exec();
+	await Character.updateOne({ _id: characterId }, { [`state.${serverId}`]: removeHealthFromState(state) }).exec();
 }
 
 export function getLastState(characterId: string, accountId: string, world: World): CharacterState | undefined {
@@ -206,8 +211,9 @@ export async function swapCharacter(client: IClient, world: World, query: MongoQ
 	if (client.isSwitchingMap)
 		return;
 
-	if (client.death)
+	if (client.dead) {
 		return;
+	}
 
 	if ((Date.now() - client.lastSwap) < SWAP_TIMEOUT) {
 		return;
@@ -275,7 +281,7 @@ export async function swapCharacter(client: IClient, world: World, query: MongoQ
 	}
 	removeTheFence(client);
 	updateOffline(); //updating before swap
-	const state = createCharacterState(client.pony, client.map);
+	const state = createCharacterState(client.pony, client.map, client.health.current);
 	updateCharacterState(client.characterId, server.id, state)
 		.catch(logger.error);
 	Character.updateOne({ _id: character._id }, { lastUsed: new Date() }).exec()
@@ -295,10 +301,14 @@ export async function swapCharacter(client: IClient, world: World, query: MongoQ
 	if (!options.mintAls) {
 		options.mintAls = undefined;
 	}
+
 	removeTheFence(client, true);
 	updateOffline(); //updating after swap
 	options.expr = encodeExpression(undefined);
 
+	const td = client.tokenData as TokenData;
+	td.character = client.character;
+	td.accountId = client.characterId;
 
 	client.pony.state &= ~EntityState.Magic;
 
@@ -320,7 +330,8 @@ export async function swapCharacter(client: IClient, world: World, query: MongoQ
 
 	cleanupPonyOptions(client.pony);
 	client.myEntity(client.pony.id, client.characterName, client.character.info!, client.characterId, client.pony.crc || 0);
-	client.reporter.systemLog(`Swapped to "${client.characterName}"`);
+	const holdItem = getHoldItemName(client.pony);
+	client.reporter.systemLog(`Swapped to "${client.characterName}" (h:${holdItem}) cid: ${client.characterId}`);
 	client.lastSwap = Date.now();
 }
 function getSimilarityScore(obj: any, obj2: any): number {

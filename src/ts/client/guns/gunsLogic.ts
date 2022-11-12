@@ -135,6 +135,7 @@ function createFlash(weapon: WeaponDescription, map: WorldMap, barrel: Point, fl
 		if (flipped && flashEntity.bounds) {
 			flashEntity.x += toWorldX(flashEntity.bounds.w);
 		}
+		// TOFIX: set game palette manager
 		addEntity(map, flashEntity);
 		setTimeout(() => {
 			removeEntity(map, flashEntity);

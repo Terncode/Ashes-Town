@@ -135,10 +135,10 @@ function drawTheMap(canvas: HTMLCanvasElement, map: WorldMap, info: ToolsMapOthe
 
 		const drawOptions: DrawOptions = {
 			...defaultDrawOptions,
-			tileGrid: grid,
 			shadowColor: getShadowColor(lightData, HOUR_LENGTH * 12),
 			season: info.season
 		};
+		drawOptions.debug.tileGrid = grid;
 
 		const ignoreTypes = [
 			cloud, pony, apple, apple2, appleGreen, appleGreen2, orange, orange2, candy, gift1, gift2, bunny, sewersVoidDev

@@ -5,13 +5,14 @@ import {
 	setPonyState, canBoop, isPonyLying, isPonyFlying, isPonyStanding, isPonySitting, getInteractBounds,
 	isFacingRight, closestEntity, entityInRange, isPonyDrunkStanding, isPonyDrunkSitting, isPonyDrunk
 } from '../common/entityUtils';
-import { EntityState, Action, Pony, ChatType, EntityFlags, Point, Rect } from '../common/interfaces';
+import { EntityState, Action, Pony, ChatType, EntityFlags, Point, Rect, MapFlags } from '../common/interfaces';
 import { FLY_DELAY, } from '../common/constants';
 import { randomString } from '../common/stringUtils';
 import { pickEntitiesByRect, pickAnyEntities  } from '../common/worldMap';
 import { centerPoint } from '../common/rect';
 import { pointToWorld, roundPositionX, roundPositionY } from '../common/positionUtils';
 import { symGameMap } from '../common/symbols';
+import { massiveLights } from '../common/entityConstants';
 
 export function handleActionCommand(message: string, game: PonyTownGame): boolean {
 	if (isCommand(message)) {
@@ -139,7 +140,7 @@ export function lieAction(player: Pony, game: PonyTownGame) {
 export function flyAction(player: Pony, game: PonyTownGame) {
 	if (game.frozen)
 		return;
-	if (canPonyFlyUp(player, game[symGameMap]) && game.send(server => server.action(Action.Fly))) {
+	if (canPonyFlyUp(player, game[symGameMap]) && !hasFlag(game[symGameMap].flags, MapFlags.NoFly) && game.send(server => server.action(Action.Fly))) {
 		player.state = setPonyState(player.state, EntityState.PonyFlying);
 		player.inTheAirDelay = FLY_DELAY;
 		game.stateOverride = EntityState.PonyFlying;
@@ -196,12 +197,20 @@ export function interact(game: PonyTownGame, shift: boolean) {
 	}
 }
 
+function applyAdditionalFilterToEntities(game: PonyTownGame) {
+	if (game.editor.ignoreClientSide) {
+		game.editor.selectedEntities = game.editor.selectedEntities.filter(e => e.id !== 0);
+	}
+	if (game.editor.ignoreGiantLights) {
+		game.editor.selectedEntities = game.editor.selectedEntities.filter(e => !massiveLights.has(e.type));
+	}
+}
+
 export function editorSelectEntities(game: PonyTownGame, rect: Rect, shift: boolean, ctrl: boolean) {
 	const x = rect.x;
 	const y = rect.y;
 	const xw = rect.x + rect.w;
 	const yh = rect.y + rect.h;
-
 	game.apply(() => {
 		let entities = game[symGameMap].entities.filter(e => e.x > x && e.y > y && e.x < xw && e.y < yh);
 		if (!shift) {
@@ -226,6 +235,7 @@ export function editorSelectEntities(game: PonyTownGame, rect: Rect, shift: bool
 			} else {
 				game.editor.selectedEntities = entities;
 			}
+			applyAdditionalFilterToEntities(game);
 			return;
 		}
 
@@ -237,6 +247,7 @@ export function editorSelectEntities(game: PonyTownGame, rect: Rect, shift: bool
 			const entity = entities[(index + 1) % entities.length];
 			game.editor.selectedEntities = entity ? [entity] : [];
 		}
+		applyAdditionalFilterToEntities(game);
 	});
 }
 

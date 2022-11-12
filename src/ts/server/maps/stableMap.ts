@@ -8,13 +8,14 @@ import { TileType, MapType, Holiday, ServerFlags, Season } from '../../common/in
 import { hasFlag } from '../../common/utils';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
-import { setEntityName } from '../entityUtils';
-import { createCoolDownGive, createHoverVoid } from '../controllerUtils';
+import { setEntityAnimation, setEntityName } from '../entityUtils';
+import { createCoolDownGive, createHoverVoid, createSignWithText } from '../controllerUtils';
 import * as ctrl from '../controllers';
 import { vendingMachineTradeItems } from '../tradeItems';
-import { holdItem } from '../playerUtils';
+import { holdItem, decreasesDrunk } from '../playerUtils';
 import { createWarp, createWarpFromPoint, createWarpToPoint, linkWarp, Warp, WarpFrom, WarpTo } from '../../common/warp';
 import { lOutOfOrder, lStableElevator, lStableFloorName } from '../localization/langMaps';
+import { stableFurnitureDrinkFountainAnimation } from '../../common/entities';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable1.json'), 'utf8'));
 
@@ -48,11 +49,15 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 	}
 
 	if (isHalloween) {
-		add(entities.bloodwall2(29.3, 35.05));
-		add(entities.bloodfloor2(38.75, 38));
-		add(entities.bloodfloor3(29.4375, 28.2083));
-
-		add(entities.jackoOn(25.3125, 34.042));
+		add(createSignWithText(29.594, 35, 'Days without an accident', `"0"`, entities.halloweenNoteAccident));
+		add(entities.bloodfloor3(27.594, 34.5));
+		add(entities.bloodfloor2(27.938, 34.708));
+		add(entities.halloweenBannerJackosTall(29.531, 35));
+		add(entities.jacko75(20.156, 36.959));
+		add(entities.jacko47(45.469, 27.625));
+		add(entities.jacko27(24.188, 15.5));
+		add(entities.halloweenBannerBloodwingsTall(16.5, 26));
+		add(entities.halloweenBannerBatsTall(42.46875, 26));
 	}
 
 	if (isChristmas || isNewYears) {
@@ -100,6 +105,45 @@ export function createStableMap(world: World): ServerMap {
 
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 
+	const drinkingFountain = (x: number, y: number, type: 'right' | 'left') => {
+		let fountainType = entities.dummy;
+		let water = entities.dummy(x, y);
+		let delay = 5;
+
+		switch(type) {
+			case 'right':
+				fountainType = entities.stableFurnitureDrinkFountainRight;
+				water = entities.stableFurnitureDrinkFountainWaterRight(x, y);
+				break;
+			case 'left':
+				fountainType = entities.stableFurnitureDrinkFountainLeft;
+				water = entities.stableFurnitureDrinkFountainWaterLeft(x, y);
+				break;
+		}
+		add(water);
+		const fountain = world.addEntity(fountainType(x, y), map);
+
+		fountain.serverUpdate = delta => {
+			delay -= delta;
+			fountain.interact = (_, client ) => {
+				if (delay < 0) {
+					setEntityAnimation(water, stableFurnitureDrinkFountainAnimation.water);
+					delay = 5;
+					decreasesDrunk(client, 1);
+					const options = client.pony.options;
+					if (options && (options.hold === entities.emptyglassHeld.type)) {
+						holdItem(client.pony, entities.water2held.type);
+					}
+				} else if (delay < 1) {
+					setEntityAnimation(water, stableFurnitureDrinkFountainAnimation.nowater);
+				}
+			};
+		};
+		//setEntityName(fountain, 'Drinking fountain');
+		return fountain;
+	};
+	drinkingFountain(11.3125, 30.5, 'right');
+	drinkingFountain(45.53125, 30.5, 'left');
 	//stable door open
 	add(entities.stableWallDoorNoCol(27, 35));
 	add(entities.stableWallDoorArc(28.5, 35));
@@ -412,7 +456,6 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.benchMetal(11.5, 31));
 	add(entities.neonStable2(11.09375, 29));
 	add(entities.neonStable2(11.09375, 33));
-	add(entities.stableFurnitureDrinkFountainRight(11.3125, 30.5));
 	add(entities.benchMetal2(14, 35));
 	add(entities.benchMetal2(17, 35));
 	add(entities.stableWallLong(19, 35));
@@ -434,7 +477,7 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.erTech1(23.28125, 36.959));
 	add(entities.erTech4(22.09375, 36.75));
 	add(entities.cardboardbox(19.875, 36.75));
-	add(entities.mreboxTall2(19.84375, 36.959));
+	add(entities.mreboxTall2(19.84375, 36.917));
 	add(entities.stableWallTopMiddleTop(33.75, 35));
 	add(entities.stableWall(33, 35));
 	// Added: 230 / 337
@@ -475,7 +518,6 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.benchMetal(45.5, 31));
 	add(entities.neonStable3(45.875, 29));
 	add(entities.neonStable3(45.875, 33));
-	add(entities.stableFurnitureDrinkFountainLeft(45.53125, 30.5));
 	add(entities.benchMetal2(43, 35));
 	add(entities.stableWallTopMiddleSideRight(23, 44));
 	add(entities.stableWallHalfRight1(22, 44));

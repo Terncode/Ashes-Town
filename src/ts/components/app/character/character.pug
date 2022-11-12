@@ -68,6 +68,12 @@ page-loader(*ngIf="!playing")
 								(checkedChange)="darkenLockedOutlinesChanged($event)")
 								| {{getLang(lang.lCharDontDarkenOutlines)}}
 
+					.row.form-group
+						label.col-sm-4.col-form-label {{getLang(lang.lPreviewOptions)}}
+						.col-sm-8.text-muted.pt-1
+							custom-checkbox([(checked)]="charRenderHeld")
+								| {{getLang(lang.lRenderHold)}}
+
 					.row.form-group(*ngIf="debug")
 						label.col-sm-4.col-form-label Debug options
 						.col-sm-8
@@ -170,6 +176,20 @@ page-loader(*ngIf="!playing")
 						[base]="coatFill" [set]="info.frontLegRight" [sets]="frontLegRight" [darken]="darken"
 						[onlyPatterns]="true" (change)="changed()")
 					set-selection(*ngIf="!matchBackLegsPatterns"
+					.col-sm-8.text-muted.pt-2
+						.mb-2
+							custom-checkbox([(checked)]="lockFrontHooves")
+								| {{getLang(lang.lCharMatchFrontHooves)}}
+					hr(*ngIf='info.unlockFrontHooves')
+					set-selection(*ngIf="info.unlockFrontHooves"
+					hr
+					.col-sm-8.text-muted.pt-2
+						.mb-2
+							custom-checkbox([(checked)]="lockBackHooves")
+								| {{getLang(lang.lCharMatchBackHooves)}}
+					set-selection(
+					hr(*ngIf='info.unlockBackHooves')
+					set-selection(*ngIf="info.unlockBackHooves"
 						[label]="getLang(lang.lCharHorn)" [base]="coatFill" [set]="info.horn" [sets]="horns" [compact]="true" (change)="changed()"
 						[darken]="darken")
 					hr

@@ -1,7 +1,7 @@
 import { Component, OnInit, NgZone, TemplateRef, OnDestroy } from '@angular/core';
 import { BsModalService, BsModalRef } from 'ngx-bootstrap/modal';
 import { random } from 'lodash';
-import { OFFLINE_PONY, CM_SIZE, SUPPORTER_PONY, DEFAULT_CHATLOG_OPACITY, WEEK } from '../../../common/constants';
+import { OFFLINE_PONY, CM_SIZE, SUPPORTER_PONY, DEFAULT_CHATLOG_OPACITY, WEEK, MAX_HEALTH } from '../../../common/constants';
 import { toPalette, mockPaletteManager, getBaseFill, syncLockedPonyInfo } from '../../../common/ponyInfo';
 import * as sprites from '../../../generated/sprites';
 import { PonyTownGame, redrawActionButtons } from '../../../client/game';
@@ -58,6 +58,7 @@ export class ToolsUI implements OnInit, OnDestroy {
 	readonly lockIcon = faLock;
 	isHidden = isHidden;
 	isIgnored = isIgnored;
+	healthBar = false;
 	focusTrap = true;
 	tails = tails;
 	cmSize = CM_SIZE;
@@ -266,6 +267,16 @@ export class ToolsUI implements OnInit, OnDestroy {
 				return 'Admin';
 			default:
 				return 'Unknown';
+		}
+	}
+	toggleHealthBar() {
+		this.healthBar = !this.healthBar;
+		if (this.healthBar) {
+			this.selected.maxHealth = MAX_HEALTH;
+			//this.selected.health = 25;
+		} else {
+			this.selected.maxHealth = undefined;
+			//this.selected.health = undefined;
 		}
 	}
 	toggleAlert() {

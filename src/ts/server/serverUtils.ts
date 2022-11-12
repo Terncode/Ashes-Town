@@ -10,7 +10,7 @@ import { supporterData, isPastSupporter } from '../common/adminUtils';
 import { hasFlag, cloneDeep, formatISODate } from '../common/utils';
 import * as paths from './paths';
 import { World } from './world';
-import { deathgripGhost, halloweenGhoul, halloweenGhoulFlipped, spawnPole, trigger2x2 } from '../common/entities';
+import { deathgripGhost, getEntityType, halloweenGhoul, halloweenGhoulFlipped, spawnPole, trigger2x2 } from '../common/entities';
 import { updateAccountState } from './accountUtils';
 
 export function tokenService(socket: Server): TokenService {
@@ -47,22 +47,41 @@ export function toAccountData(account: IAccount): AccountData {
 	};
 }
 
-export const toPonyObjectFields = '_id name info desc site tag lastUsed flags';
+export const toPonyObjectFields = '_id name info desc site tag lastUsed flags state';
 
 export function toPonyObject(character: ICharacter): PonyObject;
 export function toPonyObject(character: ICharacter | undefined): PonyObject | null;
 export function toPonyObject(character: ICharacter | undefined): PonyObject | null {
-	return character ? {
-		id: character._id.toString(),
-		name: character.name,
-		desc: character.desc || '',
-		info: character.info || '',
-		site: character.site ? character.site.toString() : undefined,
-		tag: character.tag || undefined,
-		lastUsed: character.lastUsed && character.lastUsed.toISOString(),
-		hideSupport: hasFlag(character.flags, CharacterFlags.HideSupport) ? true : undefined,
-		respawnAtSpawn: hasFlag(character.flags, CharacterFlags.RespawnAtSpawn) ? true : undefined,
-	} : null;
+	if (character) {
+		const ponyObject:PonyObject = {
+			id: character._id.toString(),
+			name: character.name,
+			desc: character.desc || '',
+			info: character.info || '',
+			site: character.site ? character.site.toString() : undefined,
+			tag: character.tag || undefined,
+			lastUsed: character.lastUsed && character.lastUsed.toISOString(),
+			hideSupport: hasFlag(character.flags, CharacterFlags.HideSupport) ? true : undefined,
+			respawnAtSpawn: hasFlag(character.flags, CharacterFlags.RespawnAtSpawn) ? true : undefined,
+		};
+		if (character.state) {
+			const stateObj = Object.entries(character.state);
+			for (const [name, state] of stateObj) {
+				const hold = getEntityType(state?.hold || '');
+				if (hold) {
+					if (!ponyObject.states) {
+						ponyObject.states = {};
+					}
+					ponyObject.states[name] = {
+						hold: getEntityType(state?.hold || ''),
+					};
+				}
+			}
+		}
+		return ponyObject;
+	}
+
+	return null;
 }
 
 export function toPonyObjectAdmin(character: ICharacter): PonyObject;

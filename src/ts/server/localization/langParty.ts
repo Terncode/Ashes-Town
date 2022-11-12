@@ -2,44 +2,44 @@ import { DefinedLocalization } from '../../common/localization';
 
 export const lReachedInviteRejectionLimit = DefinedLocalization.define({
 	default: 'Reached invite rejection limit',
-	//ru: '',
+	ru: 'Достигнут лимит отказов приглашений в пати',
 });
 
 export const lCannotInvite = DefinedLocalization.define({
 	default: 'Cannot invite',
-	//ru: '',
+	ru: 'Невозможно пригласить',
 });
 
 export const lYouNeedToBePartyLeader = DefinedLocalization.define({
 	default: 'You need to be party leader',
-	//ru: '',
+	ru: 'Вы должны быть лидером пати',
 });
 
 export const lPartyIsFull = DefinedLocalization.define({
 	default: 'Party is full',
-	//ru: '',
+	ru: 'Пати переполнена',
 });
 
 export const lAlreadyInAParty = DefinedLocalization.define({
 	default: 'Already in a party',
-	//ru: '',
+	ru: 'Уже в пати',
 });
 export const lAlreadyInvited = DefinedLocalization.define({
 	default: 'Already invited',
-	//ru: '',
+	ru: 'Уже приглашен(а)',
 });
 
 export const lTooManyPendingInvites = DefinedLocalization.define({
 	default:  'Too many pending invites',
-	//ru: '',
+	ru: 'Слишком много неотвеченных приглашений',
 });
 
 export const lNotInTheParty = DefinedLocalization.define({
 	default:  'Not in the party',
-	//ru: '',
+	ru: 'Не в пати',
 });
 
 export const lPartyNotification = DefinedLocalization.define({
 	default:  `<div class="text-party"><b>Party invite</b></div><b>#NAME#</b> invited you to a party`,
-	//ru: `<div class="text-party"><b>RUSSIAN TEXT</b></div><b>#NAME#</b> RUSSIAN TEXT`, // Keep formatting
+	ru: `<div class="text-party"><b>Приглашение в пати</b></div><b>#NAME#</b> приглашает вас в пати`,
 });

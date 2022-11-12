@@ -23,6 +23,8 @@ export const PONY_SPEED_TROT = 4; // tiles per sec
 export const PONY_SPEED_WALK = 1.75; // tiles per sec
 export const PONY_IN_WATER_HEIGHT = -0.25;
 
+export const NEXT_WATER_DAMAGE = SECOND;
+
 export const SAYS_TIME_MIN = 5; // sec
 export const SAYS_TIME_MAX = 8; // sec
 
@@ -90,6 +92,9 @@ export const SWAP_TIMEOUT = 1000;
 export const MAP_LOAD_SAVE_TIMEOUT = 5000;
 
 export const HIDES_PER_PAGE = 20;
+export const RESPAWN_TIME = SECOND * 5;
+export const AFK_DEAD_TIMEOUT = MINUTE;
+export const PING = SECOND * 7;
 
 export const INVENTORY_ROW_SIZE = 12;
 export const SUPPORTED_INV_ROWS = {
@@ -150,6 +155,9 @@ export const tileElevation = 20; // 24;
 export const REGION_SIZE = 8; // in tiles
 export const REGION_WIDTH = REGION_SIZE * tileWidth;
 export const REGION_HEIGHT = REGION_SIZE * tileHeight;
+export const HEALTH_DAMAGE_COOLDOWN = SECOND * 12;
+export const HEALTH_HEAL_TIMER = SECOND * 4;
+export const HEALTH_HEAL_RANDOM = [/* min */2,/* max */ 4];
 export const REGION_BORDER = 1; // in tiles
 export const TILES_RESTORE_MIN_SEC = 8; // max: TILES_RESTORE_MAX_SEC - 1
 export const TILES_RESTORE_MAX_SEC = 15; // max: 255
@@ -169,6 +177,8 @@ export const EDITOR_SELECTION_SENSITIVITY = 2;
 export const MAX_EDITOR_BRUSH_SIZE = 2;
 export const WATER_SURFACE_DEPTH = 2;
 export const MAX_MONEY_TRANSFER = 100;
+export const MAX_HEALTH = 100;
+export const KILL_DISTANCE = 1.5;
 
 export const TIMEOUTS = [
 	{ value: MINUTE * 10, label: '10 minutes' },

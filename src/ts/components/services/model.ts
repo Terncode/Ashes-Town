@@ -9,7 +9,7 @@ import {
 	OAuthProvider, EntitiesEditorInfo, FriendData, PalettePonyInfo, HiddenPlayer, RoleState
 } from '../../common/interfaces';
 import { createDefaultPony, syncLockedPonyInfo, mockPaletteManager } from '../../common/ponyInfo';
-import { removeById, observableToPromise, delay, computeFriendsCRC, parseISODate, createValidBirthDate, attachDebugMethod } from '../../common/utils';
+import { removeById, observableToPromise, delay, computeFriendsCRC, parseISODate, createValidBirthDate, attachDebugMethod, findById } from '../../common/utils';
 import { getModState, getSupporterInviteLimit, getCharacterLimit } from '../../common/accountUtils';
 import {
 	NAME_ERROR, ACCESS_ERROR, CHARACTER_SAVING_ERROR, NOT_AUTHENTICATED_ERROR, OFFLINE_ERROR, PROTECTION_ERROR
@@ -29,6 +29,8 @@ import { Placable } from '../../common/entities';
 import { definedLocalization } from '../../client/gameUtils';
 import { Changelog } from '../../generated/changelog/changelog';
 import { symModelFriends, symPonyInfo, symModelSavePony } from '../../common/symbols';
+import { GameService } from './gameService';
+import { PonyTownGame } from '../../client/game';
 
 export interface Friend extends FriendData {
 	entityId: number;
@@ -148,6 +150,7 @@ export class Model {
 	updatingTakesLongTime = false;
 	suffix = '';
 	[symModelFriends]: Friend[] | undefined = undefined;
+	private gameService?: GameService
 	private lastChangelog: {lang: string, changelog?: Changelog} = {
 		lang: '',
 	};
@@ -180,6 +183,9 @@ export class Model {
 			attachDebugMethod('ddos', () => this.protectionErrors.next());
 			attachDebugMethod('userModel', this);
 		}
+	}
+	setGameService(gameService: GameService) {
+		this.gameService = gameService;
 	}
 	private initialize() {
 		this.loading = true;
@@ -345,6 +351,30 @@ export class Model {
 		if (!this.age) return false;
 		if (this.age > 12) return false;
 		return true;
+	}
+	updatePonyObjectState(game: PonyTownGame) {
+		if (!this.gameService || !game.player || !game.playerCharId)
+			return;
+
+		const serverId = this.gameService.server?.id;
+		if (serverId) {
+			const foundPony = findById(this.ponies, game.playerCharId);
+			if (foundPony) {
+				if (!foundPony.states) {
+					foundPony.states = {};
+				}
+				if (!foundPony.states[serverId]) {
+					foundPony.states[serverId] = {
+						hold: 0,
+					};
+				}
+				foundPony.states[serverId].hold = game.player.hold;
+				if (this._pony.id === game.playerCharId) { // TOFIX: Check why object is not cloned
+					this._pony.states = foundPony.states;
+				}
+				//foundPony.states[serverId].health = game.player.healthBar!.health || 100;
+			}
+		}
 	}
 
 	computeFriendsCRC() {

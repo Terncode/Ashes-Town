@@ -371,7 +371,7 @@ export class ChatBox implements AfterViewInit, OnDestroy {
 		}
 	}
 	private open() {
-		if (!this.isOpen) {
+		if (!this.isOpen && !this.game.player?.dead) {
 			this.isOpen = true;
 			this.chatBox.nativeElement.hidden = false;
 		}
