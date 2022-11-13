@@ -8,7 +8,6 @@ import { WHITE, SHINES_COLOR, FAR_COLOR, TRANSPARENT, fillToOutlineColor, getTil
 import { toInt, hasFlag, /*repeat,*/ flatten, point, includes } from '../common/utils';
 import * as sprites from '../generated/sprites';
 import * as offsets from '../common/offsets';
-//mlem import * as offsetsExtra from '../common/offsets';
 import { defaultHeadAnimation, defaultBodyFrame, defaultHeadFrame } from './ponyAnimations';
 import { toWorldX, toWorldY } from '../common/positionUtils';
 import {
@@ -355,12 +354,17 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	const backLegOffset = at(offsets.backLegOffsets, body)!;
 	const wingOffset = at(offsets.wingOffsets, body)!;
 	const chestOffset = at(offsets.chestAccessoryOffsets, body)!;
-	const chestX = x + chestOffset.x;
+	let chestX = x + chestOffset.x;
 	const chestY = y + chestOffset.y;
 	//mlem
 	//const chestOffset2 = at(offsetsExtra.chestAccessoryHugeCoatOffsets, body)!;
 	//const chestX2 = x + chestOffset2.x;
 	//const chestY2 = y + chestOffset2.y;
+
+	if (info.chestAccessory ? info.chestAccessory.type === 12 || info.chestAccessory.type === 13 : false) {
+		chestX += 10;
+	}
+
 	const shadow = atDef(state.animation.shadow, state.animationFrame, defaultShadow);
 	const backOffset = at(offsets.backAccessoryOffsets, body)!;
 	const wing = at(wings, frame.wing);
@@ -508,7 +512,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	const backBehindY = behindY + backLegOffset.y + frame.backFarLegY;
 	const wearsPants = info.backAccessory && info.backAccessory.type === 5 || info.backAccessory && info.backAccessory.type === 6;
 	const wearsCoat = info.chestAccessory && info.chestAccessory.type === 9;
-	//mlem const wearsBigCoat = info.chestAccessory && info.chestAccessory.type === 12 || info.chestAccessory && info.chestAccessory.type === 13;
+
 
 	// far leg back
 	if (draw(options, NoDraw.BackFarLeg)) {
