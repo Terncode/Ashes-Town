@@ -33,7 +33,7 @@ import {
 import { spawnGhoul, spawnDeathGrip } from '../serverUtils';
 import { dogDialogueFull, createRandomDialogue, } from '../dialogues';
 
-import { invWhiskey, invVodka, invMRE, invBanana, invApple, invPear, invMango, invMuffin, invLime, invCarrot, invLemon, invPizzaSpoiled, inv_medicine_carex } from '../../common/inventory';
+import { invWhiskey, invVodka, invMRE, invBanana, invApple, invPear, invMango, invMuffin, invLime, invCarrot, invLemon, invPizzaSpoiled, invMedicineCarex } from '../../common/inventory';
 import { Spawnable, ChaserBehavior, DeadlyChaseNPC } from '../npc/npcUtils/deadlyChaseNPC';
 import { holdWeapons } from '../../common/weapons/weaponCommon';
 import { createNPCSihayhamo } from '../npc/NPCSihayhamo';
@@ -5092,7 +5092,7 @@ export function createMainMap(world: World): ServerMap {
 		onSpawnEntity: 	entities.enemySpawn,
 		weapons,
 		dropItems: [
-			{ inv: inv_medicine_carex, chance: 33 },
+			{ inv: invMedicineCarex, chance: 33 },
 			{ inv: invPizzaSpoiled, chance: 50 },
 		],
 		overrideHealth: 250,

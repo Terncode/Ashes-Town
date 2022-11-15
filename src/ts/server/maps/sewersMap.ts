@@ -18,7 +18,7 @@ import { SECOND, MINUTE } from '../../common/constants';
 import { hasFlag, point } from '../../common/utils';
 import { spawnGhoul } from '../serverUtils';
 import { placeInColumn } from '../mapBuildings';
-import { inv_wpn_melee_unique_krivbekhavi, invRose, invMRE, invBanana, invApple, invPear, invMango, invMuffin, invLime, invCarrot, invLemon, inv_medicine_carex } from '../../common/inventory';
+import { invWpnMeleeUniqueKrivbekhavi, invRose, invMRE, invBanana, invApple, invPear, invMango, invMuffin, invLime, invCarrot, invLemon, invMedicineCarex } from '../../common/inventory';
 import { holdWeapons } from '../../common/weapons/weaponCommon';
 import { ChaserBehavior, createTriggerPoint, DeadlyChaseNPC, Spawnable, SpawnableEntity } from '../npc/npcUtils/deadlyChaseNPC';
 
@@ -231,7 +231,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 			{ inv: invCarrot, chance: 6 },
 			{ inv: invLemon, chance: 6 },
 			{ inv: invMRE, chance: 22 },
-			{ inv: inv_medicine_carex, chance: 30 }
+			{ inv: invMedicineCarex, chance: 30 }
 		],
 		overrideHealth: 145,
 		additionalDamage: 5,
@@ -247,7 +247,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		weapons: weaponsHigh!,
 		dropItems: [
 			{ inv: invMRE, chance: 22 },
-			{ inv: inv_medicine_carex, chance: 78 }
+			{ inv: invMedicineCarex, chance: 78 }
 		],
 		overrideHealth: 170,
 		additionalDamage: 15,
@@ -262,7 +262,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		onSpawnEntity: 	entities.deathgripSpawn,
 		weapons: [weaponGrip!],
 		dropItems: [
-			{ inv: inv_wpn_melee_unique_krivbekhavi, chance: 99 },
+			{ inv: invWpnMeleeUniqueKrivbekhavi, chance: 99 },
 			{ inv: invRose, chance: 1 }
 		],
 		overrideHealth: 250,

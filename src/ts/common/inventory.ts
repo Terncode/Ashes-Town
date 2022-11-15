@@ -1621,7 +1621,7 @@ export const invXmasStopSign = describeInventoryItem('xmas_stop_sign', { default
 	}
 });
 //unique loot
-export const inv_wpn_melee_unique_krivbekhavi = describeInventoryItem('wpn_melee_unique_krivbekhavi', { default: '💎 Krivbekhavi', ru: '💎 Кривбекчави'}, {
+export const invWpnMeleeUniqueKrivbekhavi = describeInventoryItem('wpn_melee_unique_krivbekhavi', { default: '💎 Krivbekhavi', ru: '💎 Кривбекчави'}, {
 	holdableType: [entities.wpn_melee_unique_krivbekhavi.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
@@ -1644,7 +1644,7 @@ export const inv_wpn_melee_unique_krivbekhavi = describeInventoryItem('wpn_melee
 	}
 });
 //new
-export const inv_medicine_carex = describeInventoryItem('medicine_carex', { default: '⚕ CareX', ru: '⚕ CareX'}, {
+export const invMedicineCarex = describeInventoryItem('medicine_carex', { default: '⚕ CareX', ru: '⚕ CareX'}, {
 	holdableType: [entities.medicine_carex.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 8,
