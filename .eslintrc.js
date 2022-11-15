@@ -46,6 +46,7 @@ module.exports = {
 			  'allowSingleExtends': true
 			}
 		],
+		'camelcase': 'warn',
 		'no-trailing-spaces': 'warn',
 		'no-unused-labels': 'error',
 		'no-new-wrappers': 'error',
