@@ -134,7 +134,7 @@ createPrice('stable_gift4', { default: 182, halloween: 158, christmas: 98 }, Def
 // hanging thing
 createPrice('bell',      { default: 62, halloween: 50, christmas: 38 }, DefinedLocalization.define({default: 'Bell', ru: 'Колокольчик'}));
 createPrice('mistletoe', { default: 62, halloween: 62, christmas: 38 }, DefinedLocalization.define({default: 'Mistletoe', ru: 'Омела'}));
-createPrice('cookie',    { default: 122, halloween: 98, christmas: 74 }, DefinedLocalization.define({default: 'Cookie', ru: 'Печенька'}));
+createPrice('cookie',    { default: 122, halloween: 98, christmas: 74 }, DefinedLocalization.define({default: 'Cookie', 'en-gb': 'Biscuit',  ru: 'Печенька'}));
 createPrice('spider',    { default: 170, halloween: 74, christmas: 158 }, DefinedLocalization.define({default: 'Spider', ru: 'Паук'}));
 
 createPrice('teddy0',    { default: 98, halloween: 86, christmas: 86 }, DefinedLocalization.define({default: 'Teddy (brown)', ru: 'Мишка (коричневый)'}));
