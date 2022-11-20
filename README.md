@@ -4,8 +4,6 @@ A [Pony Town](https://pony.town) custom server
 
 ## Prerequisites
 
- In order to build you will need a copy of `sprites.ts`. You can always download the latest version from this google drive link [here](https://drive.google.com/file/d/1W0AD8WJ5WGk1ym0L1SG80mvL4D2lcEH4/view?usp=sharing)
-
 * [Node.js](https://nodejs.org/download/release/v14.17.5/) (version 14)
 * gulp `npm install -g gulp`
 * MongoDB (4.4): [download link](https://www.mongodb.com/download-center/community) and [installation instructions](https://docs.mongodb.com/manual/administration/install-community/)
