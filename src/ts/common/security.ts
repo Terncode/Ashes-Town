@@ -125,10 +125,14 @@ function comparePonyInfoFields(a: any, b: any): boolean {
 
 // forbidden messages
 
-export function isForbiddenMessage(_message: string): boolean {
+
+const c0 = /f[ae]nt[ae]sy *.? *t..n/i;
+const c1 = /ф[аэе]нт[ае][зс]и *.? *т..н/i;
+export function isForbiddenMessage(message: string): boolean {
 	// NOTE: uncomment, to filter offensive messages
 	// if (/niggers$/.test(_message) || /faggots?/.test(_message)) return true;
 
+	if (c0.test(message) || c1.test(message)) return true;
 	// NOTE: add more filters here
 
 	return false;
@@ -136,13 +140,14 @@ export function isForbiddenMessage(_message: string): boolean {
 
 // forbidden name
 
-export function isForbiddenName(_value: string): boolean {
+export function isForbiddenName(value: string): boolean {
 	// NOTE: uncomment, to filter offensive names
 	// if (/niggers$/.test(_value) || /faggots?/.test(_value) || /hitler/.test(_value)) return true;
 
 	// NOTE: uncomment, to filter links in names
 	// if (ipRegex.test(_value) && !ipExceptionRegex.test(_value)) return true;
 	// if (urlRegex.test(_value) && !urlExceptionRegex.test(_value)) return true;
+	if (c0.test(value) || c1.test(value)) return true;
 
 	// NOTE: add more filters here
 
