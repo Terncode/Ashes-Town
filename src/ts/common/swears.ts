@@ -202,6 +202,7 @@ function createBadWords(fast: boolean) {
 		]),
 		// russian
 		'pisda', // cunt
+		'ф[аэе]нт[ае][зс]и *.? *т..н', //fantasy town
 		...(fast ? [] : [
 			'бл[*]{2,}ь', // whore
 			'б[л*]я(?:.ь|[яа]*)', // whore
@@ -238,6 +239,7 @@ function createBadWords(fast: boolean) {
 		`(?:^| )${alts('nigger')}(?: |$)`, // nigger
 		'nigger',
 		'childrapist', // rape
+		'f[ae]nt[ae]sy *.? *t..n', //fantasy town
 	];
 
 	const badWordsSpecific = [
