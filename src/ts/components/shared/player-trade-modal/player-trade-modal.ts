@@ -257,7 +257,7 @@ export class PlayerTradeModal implements OnInit, OnDestroy {
 		return this.tradeData.name ?  this.getLang(lang.lTradeWith).replace('$NAME', this.tradeData.name) : this.getLang(lang.lTradeWithBadName);
 	}
 	confirm() {
-		if (this.sendQueue.length || this.tradeData.invalid || this.isHot)
+		if (!this.canConfirm)
 			return;
 		const hash = calculateTradesHash(this.tradeData.receiver, this.tradeData.sender);
 		this.sendInteract({ type: 'confirm', value: true, hash });
@@ -383,6 +383,10 @@ export class PlayerTradeModal implements OnInit, OnDestroy {
 
 	get showAlter() {
 		return this.tradeData.message ? '' : 'display-none';
+	}
+
+	get canConfirm() {
+		return !(this.tradeData.invalid || this.sendQueue.length || this.isHot);
 	}
 
 	scrollTouch(slide: Point) {

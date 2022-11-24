@@ -59,7 +59,7 @@
 .modal-footer.d-flex
 
 	.flex-grow-1
-		button.btn.btn-outline-secondary.mr-4([ngClass]="confirmClass" (click)="confirm()" [disabled]="tradeData.invalid || this.sendQueue.length || this.isHot") 
+		button.btn.btn-outline-secondary.mr-4([ngClass]="confirmClass" (click)="confirm()" [disabled]="!canConfirm") 
 			fa-icon([icon]="confirmIcon" [fixedWidth]="true")
 			| {{ getLang(lang.lConfirm) }} {{coolDownTime}}
 		button.btn.btn-outline-secondary.mr-4.text-danger((click)="reject()") 
