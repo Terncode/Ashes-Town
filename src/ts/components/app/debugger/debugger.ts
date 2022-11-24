@@ -88,6 +88,7 @@ export class Debugger implements OnInit {
 				game.send(s => s.say(0, '/time 23', ChatType.Say));
 			}});
 
+			// eslint-disable-next-line camelcase
 			let loseContext: WEBGL_lose_context | null = null;
 			const loseContextObj: DebugDef = {name: 'Lose context', fn: () => {
 				if (loseContext) {

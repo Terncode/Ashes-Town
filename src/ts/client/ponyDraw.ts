@@ -723,7 +723,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		drawLeg(
 			batch, backX, backY, frame.backLeg, sprites.backLegs2, sprites.backLegHooves2, sprites.backLegAccessories2,
 			flipped ? info.backLegRight : info.backLegs,
-			flipped ? info.backLegAccessoryRight : info.backLegAccessory, 
+			flipped ? info.backLegAccessoryRight : info.backLegAccessory,
 			flipped ? info.backHoovesRight : info.backHooves, backHoovesInFront, WHITE,
 			undefined, false, 0, 0);
 	}

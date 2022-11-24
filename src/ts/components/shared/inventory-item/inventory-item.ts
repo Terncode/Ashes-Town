@@ -1,15 +1,16 @@
 import { Component, ElementRef, Input, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { disableImageSmoothing } from '../../../client/canvasUtils';
 import { CreateInventoryItem, InventoryItem as InvItem, Point } from '../../../common/interfaces';
-import { missing_texture } from '../../../generated/sprites';
-import { ContextSpriteBatch } from '../../../graphics/contextSpriteBatch';
 import * as sprites from '../../../generated/sprites';
+import { ContextSpriteBatch } from '../../../graphics/contextSpriteBatch';
 import { TRANSPARENT, WHITE } from '../../../common/colors';
 import { mockPaletteManager } from '../../../common/ponyInfo';
 import { createPalette } from '../../../graphics/paletteManager';
 import { createCanvas } from '../../../client/canvasUtils';
 import { getInventoryItemById } from '../../../common/inventory';
 import { point } from '../../../common/utils';
+
+const missingTexture = sprites.missing_texture;
 
 const cache = new Map<String, HTMLCanvasElement>();
 @Component({
@@ -28,7 +29,7 @@ export class InventoryItem implements  OnInit, OnDestroy {
 
 	private drawableItem: Pick<CreateInventoryItem, 'icon'> = {
 		icon: {
-			sprite: missing_texture,
+			sprite: missingTexture,
 		}
 	};
 	private itemRef: CreateInventoryItem | undefined;

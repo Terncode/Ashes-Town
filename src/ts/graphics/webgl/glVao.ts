@@ -26,6 +26,7 @@ interface WebGL extends WebGLRenderingContext {
 	deleteVertexArray?: any;
 }
 
+// eslint-disable-next-line camelcase
 function extensionShim(gl: WebGL): OES_vertex_array_object {
 	return {
 		bindVertexArrayOES: gl.bindVertexArray.bind(gl),
@@ -48,6 +49,7 @@ class VAONative implements VAO {
 	private maxAttribs: number;
 	constructor(
 		public gl: WebGLRenderingContext,
+		// eslint-disable-next-line camelcase
 		private ext: OES_vertex_array_object,
 		public handle: WebGLVertexArrayObjectOES,
 	) {

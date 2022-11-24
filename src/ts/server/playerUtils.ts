@@ -1255,7 +1255,7 @@ const eatableType = [
 	entities.flareOff2.type,
 	...entities.grapesGreen.map(g => g.type),
 	...entities.grapesPurple.map(g => g.type),
-	entities.medicine_carex.type,
+	entities.medicineCarex.type,
 ];
 
 export function isEatable(type: number|undefined) {
@@ -1304,7 +1304,7 @@ healthFood.set(entities.drinkpink1.type, 1);
 healthFood.set(entities.drapis1.type, 1);
 healthFood.set(entities.lemonade1held.type, 1);
 healthFood.set(entities.water2held.type, 1); //free, non-storeable
-healthFood.set(entities.medicine_carex.type, 49); //loot only FOR NOW
+healthFood.set(entities.medicineCarex.type, 49); //loot only FOR NOW
 
 // reduce health
 healthFood.set(entities.stick1meat1.type, -15); //raw meat, free, requires free stick

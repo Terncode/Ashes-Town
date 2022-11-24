@@ -468,7 +468,7 @@ export const house = registerMix(n('house'),
 	),
 	mixInteract(-35, -49, 32, 49, 3));
 
-export const house_broken = registerMix(n('house_broken'),
+export const houseBroken = registerMix(n('house_broken'),
 	mixDrawSeasonal({
 		summer: { sprite: sprites.house_broken, dx: 55, dy: 40, palette: 0 },
 		winter: { sprite: sprites.house_broken_winter, dx: 55, dy: 40, palette: 0 },
@@ -479,7 +479,7 @@ export const house_broken = registerMix(n('house_broken'),
 		collider(65, 0, 15, 70, true),
 	));
 
-export const house_broken_front = doodad(n('house_broken_front'), sprites.house_broken_front, 55, 40, 0,
+export const houseBrokenFront = doodad(n('house_broken_front'), sprites.house_broken_front, 55, 40, 0,
 	mixDrawSeasonal({
 		summer: { sprite: sprites.house_broken_front, dx: 55, dy: 40, palette: 0 },
 		winter: { sprite: sprites.house_broken_front_winter, dx: 55, dy: 40, palette: 0 },
@@ -1286,10 +1286,10 @@ export const mreTall = doodad(n('mreTall'), sprites.food3_mreheld, 5, 37, 0, mix
 export const drinksStellar = doodad(n('drinksStellar'), sprites.drinksTall_stellar1, 17, 67, 0, mixOrder(1));
 export const drinksStellar2 = doodad(n('drinksStellar2'), sprites.drinksTall_stellar2, 17, 70, 0, mixOrder(1));
 export const fruitStellar = doodad(n('fruitStellar'), sprites.foodFruit_stellar1, 19, 60, 0, mixOrder(1));
-export const wpn_melee_unique_krivbekhavi = doodad(n('wpn_melee_unique_krivbekhavi'), sprites.wepmel$sharp_grippa_looted, 9, 2, 0, mixPickable(27, 42),  mixLightSprite(sprites.light_grippa_looted, 0x3cfe43ff, 9, 2));
+export const wpnMeleeUniqueKrivbekhavi = doodad(n('wpn_melee_unique_krivbekhavi'), sprites.wepmel$sharp_grippa_looted, 9, 2, 0, mixPickable(27, 42),  mixLightSprite(sprites.light_grippa_looted, 0x3cfe43ff, 9, 2));
 
-export const wpn_melee_npc_grippa = doodad(n('wpn_melee_npc_grippa'), sprites.grippa, 17, 3, 0, mixPickable(35, 38), mixLightSprite(sprites.light_grippa, 0x3cfe43ff, 17, 4));
-export const wpn_melee_npc_ghoulbite = registerMix(n('wpn_melee_npc_ghoulbite'));
+export const wpnMeleeNPCGrippa = doodad(n('wpn_melee_npc_grippa'), sprites.grippa, 17, 3, 0, mixPickable(35, 38), mixLightSprite(sprites.light_grippa, 0x3cfe43ff, 17, 4));
+export const wpnMeleeNpcGhoulbite = registerMix(n('wpn_melee_npc_ghoulbite'));
 
 export const meleeBotGr = doodad(n('meleeBotGr'), sprites.wepmel_bottle_green, 6, 5, 0, mixPickable(27, 44));
 export const meleeBotGrSh = doodad(n('meleeBotGrSh'), sprites.wepmel_bottle_greenshattered, 6, 5, 0, mixPickable(27, 44));
@@ -3990,7 +3990,7 @@ export const potiongreen = collectable(n('potion-green'), sprites.potions_green,
 export const potionpurple = collectable(n('potion-purple'), sprites.potions_purple, 0, mixPickable(29, 46));
 export const potionmagenta = collectable(n('potion-magenta'), sprites.potions_magenta, 0, mixPickable(29, 46));
 export const potionorange = collectable(n('potion-orange'), sprites.potions_orange, 0, mixPickable(29, 46));
-export const medicine_carex = doodad(n('medicine_carex'), sprites.carex, 5, 2, 0, mixPickable(31, 43), mixLightSprite(sprites.light_carex, 0xc5003aff, 5, 2), mixFlags(EntityFlags.Usable));
+export const medicineCarex = doodad(n('medicine_carex'), sprites.carex, 5, 2, 0, mixPickable(31, 43), mixLightSprite(sprites.light_carex, 0xc5003aff, 5, 2), mixFlags(EntityFlags.Usable));
 
 export const clipboardheld = collectable(n('clipboard-held'), sprites.clipboardheld, 0, mixPickable(29, 50));
 
@@ -7277,9 +7277,9 @@ export const lightsourceToyTrader3 = registerMix(n('lightsourceToyTrader3'),
 	mixFlags(EntityFlags.StaticY), mixOrder(1));
 
 const coppercapsTreeFrames = [0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
-const light_xmas_coppercapsTree: AnimatedRenderable1 = { frames: sprites.light_xmas_coppercapsTree.frames };
+const lightXmasCoppercapsTree: AnimatedRenderable1 = { frames: sprites.light_xmas_coppercapsTree.frames };
 export const lightsourceCopperCapsTree = registerMix(n('lightsourceCopperCapsTree'),
-	mixAnimation(sprites.lightsources_coppercapsTree, 6, 0, 40, { lightSprite: light_xmas_coppercapsTree, animations: [coppercapsTreeFrames] }), mixOrder(1));
+	mixAnimation(sprites.lightsources_coppercapsTree, 6, 0, 40, { lightSprite: lightXmasCoppercapsTree, animations: [coppercapsTreeFrames] }), mixOrder(1));
 export const lightsourceCopperCaps = registerMix(n('lightsourceCopperCaps'),
 	mixDraw(sprites.lightsources_coppercaps, 0, 65),
 	mixLightSprite(sprites.light_xmas_coppercaps, WHITE, 0, 65),
@@ -8332,60 +8332,60 @@ export const unnamedgun3Firing = registerMix(n('unnamedgun3Firing'), mixAnimatio
 //export const gunflashSmall1 = registerMix(n('gunflashSmall1'), mixAnimation(sprites.guns_smallguns_flash1, 32, 8, 36));
 
 
-export const wpn_mouth_meleeSwing1_purple: CreateMirrorEntity = createMirror(
+export const wpnMouthMeleeSwing1Purple: CreateMirrorEntity = createMirror(
 	registerMix(n('wpn_mouth_meleeSwing1_purple'), mixAnimation(sprites.weapons_melee_swing1, 24, 11, 40, {color: 0x80417cff, repeat: false}), mixOrder(1)),
 	registerMix(n('wpn_mouth_meleeSwing1_purple-m'), mixAnimation(sprites.weapons_melee_swing1, 24, 11, 40, {color: 0x80417cff, repeat: false, flipped: true}), mixOrder(1))
 );
-export const wpn_mouth_meleeSwing1_red: CreateMirrorEntity = createMirror(
+export const wpnWouthMeleeSwing1Red: CreateMirrorEntity = createMirror(
 	registerMix(n('wpn_mouth_meleeSwing1_red'), mixAnimation(sprites.weapons_melee_swing1, 24, 11, 40, {color: 0xa31f2cff, repeat: false}), mixOrder(1)),
 	registerMix(n('wpn_mouth_meleeSwing1_red-m'), mixAnimation(sprites.weapons_melee_swing1, 24, 11, 40, {color: 0xa31f2cff, repeat: false, flipped: true}), mixOrder(1))
 );
-export const wpn_mouth_meleeSwing1_wood: CreateMirrorEntity = createMirror(
+export const wpnMouthMeleeSwing1Wood: CreateMirrorEntity = createMirror(
 	registerMix(n('wpn_mouth_meleeSwing1_wood'), mixAnimation(sprites.weapons_melee_swing1, 24, 11, 40, {color: 0xcfac7fff, repeat: false}), mixOrder(1)),
 	registerMix(n('wpn_mouth_meleeSwing1_wood-m'), mixAnimation(sprites.weapons_melee_swing1, 24, 11, 40, {color: 0xcfac7fff, repeat: false, flipped: true}), mixOrder(1))
 );
-export const wpn_mouth_meleeSwing1_gray: CreateMirrorEntity = createMirror(
+export const wpnMouthMeleeSwing1Gray: CreateMirrorEntity = createMirror(
 	registerMix(n('wpn_mouth_meleeSwing1_gray'), mixAnimation(sprites.weapons_melee_swing1, 24, 11, 40, {color: 0x767676ff, repeat: false}), mixOrder(1)),
 	registerMix(n('wpn_mouth_meleeSwing1_gray-m'), mixAnimation(sprites.weapons_melee_swing1, 24, 11, 40, {color: 0x767676ff, repeat: false, flipped: true}), mixOrder(1))
 );
-export const wpn_mouth_meleeSwing1_gray2: CreateMirrorEntity = createMirror(
+export const wpnMouthMeleeSwing1Gray2: CreateMirrorEntity = createMirror(
 	registerMix(n('wpn_mouth_meleeSwing1_gray2'), mixAnimation(sprites.weapons_melee_swing1, 24, 11, 40, {color: 0x818277ff, repeat: false}), mixOrder(1)),
 	registerMix(n('wpn_mouth_meleeSwing1_gray2-m'), mixAnimation(sprites.weapons_melee_swing1, 24, 11, 40, {color: 0x818277ff, repeat: false, flipped: true}), mixOrder(1))
 );
-export const wpn_mouth_meleeSwing1_gray3: CreateMirrorEntity = createMirror(
+export const wpnMouthMeleeSwing1Gray3: CreateMirrorEntity = createMirror(
 	registerMix(n('wpn_mouth_meleeSwing1_gray3'), mixAnimation(sprites.weapons_melee_swing1, 24, 11, 40, {color: 0x3b3b3bff, repeat: false}), mixOrder(1)),
 	registerMix(n('wpn_mouth_meleeSwing1_gray3-m'), mixAnimation(sprites.weapons_melee_swing1, 24, 11, 40, {color: 0x3b3b3bff, repeat: false, flipped: true}), mixOrder(1))
 );
-export const wpn_mouth_meleeSwing1_white: CreateMirrorEntity = createMirror(
+export const wpnMouthMeleeSwing1White: CreateMirrorEntity = createMirror(
 	registerMix(n('wpn_mouth_meleeSwing1_white'), mixAnimation(sprites.weapons_melee_swing1, 24, 11, 40, {color: 0xd9d9d9ff, repeat: false}), mixOrder(1)),
 	registerMix(n('wpn_mouth_meleeSwing1_white-m'), mixAnimation(sprites.weapons_melee_swing1, 24, 11, 40, {color: 0xd9d9d9ff, repeat: false, flipped: true}), mixOrder(1))
 );
-export const wpn_mouth_meleeSwing1_brown: CreateMirrorEntity = createMirror(
+export const wpnMouthMeleeSwing1Brown: CreateMirrorEntity = createMirror(
 	registerMix(n('wpn_mouth_meleeSwing1_brown'), mixAnimation(sprites.weapons_melee_swing1, 24, 11, 40, {color: 0x624c46ff, repeat: false}), mixOrder(1)),
 	registerMix(n('wpn_mouth_meleeSwing1_brown-m'), mixAnimation(sprites.weapons_melee_swing1, 24, 11, 40, {color: 0x624c46ff, repeat: false, flipped: true}), mixOrder(1))
 );
-export const wpn_mouth_meleeSwing1_blue: CreateMirrorEntity = createMirror(
+export const wpnMouthMeleeSwing1Blue: CreateMirrorEntity = createMirror(
 	registerMix(n('wpn_mouth_meleeSwing1_blue'), mixAnimation(sprites.weapons_melee_swing1, 24, 11, 40, {color: 0x2e7b77ff, repeat: false}), mixOrder(1)),
 	registerMix(n('wpn_mouth_meleeSwing1_blue-m'), mixAnimation(sprites.weapons_melee_swing1, 24, 11, 40, {color: 0x2e7b77ff, repeat: false, flipped: true}), mixOrder(1))
 );
 
-export const wpn_mouth_meleeSwing1_blueLight: CreateMirrorEntity = createMirror(
+export const wpnMouthMeleeSwing1BlueLight: CreateMirrorEntity = createMirror(
 	registerMix(n('wpn_mouth_meleeSwing1_blueLight'), mixAnimation(sprites.weapons_melee_swing1, 24, 11, 40, {color: 0x2e7b77ff, repeat: false, lightSprite: sprites.light_melee_swing1}), mixOrder(1)),
 	registerMix(n('wpn_mouth_meleeSwing1_blueLight-m'), mixAnimation(sprites.weapons_melee_swing1, 24, 11, 40, {color: 0x2e7b77ff, repeat: false, lightSprite: sprites.light_melee_swing1, flipped: true}), mixOrder(1))
 );
-export const wpn_mouth_meleeSwing1_greenLight: CreateMirrorEntity = createMirror(
+export const wpnMouthMeleeSwing1GreenLight: CreateMirrorEntity = createMirror(
 	registerMix(n('wpn_mouth_meleeSwing1_greenLight'), mixAnimation(sprites.weapons_melee_swing1, 24, 11, 40, {color: 0x86c586ff, repeat: false, lightSprite: sprites.light_melee_swing1}), mixOrder(1)),
 	registerMix(n('wpn_mouth_meleeSwing1_greenLight-m'), mixAnimation(sprites.weapons_melee_swing1, 24, 11, 40, {color: 0x86c586ff, repeat: false, lightSprite: sprites.light_melee_swing1, flipped: true}), mixOrder(1))
 );
-export const wpn_mouth_meleeSwing1_redLight: CreateMirrorEntity = createMirror(
+export const wpnMouthMeleeSwing1RedLight: CreateMirrorEntity = createMirror(
 	registerMix(n('wpn_mouth_meleeSwing1_redLight'), mixAnimation(sprites.weapons_melee_swing1, 24, 11, 40, {color: 0xa31f2cff, repeat: false, lightSprite: sprites.light_melee_swing1}), mixOrder(1)),
 	registerMix(n('wpn_mouth_meleeSwing1_redLight-m'), mixAnimation(sprites.weapons_melee_swing1, 24, 11, 40, {color: 0xa31f2cff, repeat: false, lightSprite: sprites.light_melee_swing1, flipped: true}), mixOrder(1))
 );
-export const wpn_mouth_meleeSwing1_purpleLight: CreateMirrorEntity = createMirror(
+export const wpnMouthMeleeSwing1PurpleLight: CreateMirrorEntity = createMirror(
 	registerMix(n('wpn_mouth_meleeSwing1_purpleLight'), mixAnimation(sprites.weapons_melee_swing1, 24, 11, 40, {color: 0x80417cff, repeat: false, lightSprite: sprites.light_melee_swing1}), mixOrder(1)),
 	registerMix(n('wpn_mouth_meleeSwing1_purpleLight-m'), mixAnimation(sprites.weapons_melee_swing1, 24, 11, 40, {color: 0x80417cff, repeat: false, lightSprite: sprites.light_melee_swing1, flipped: true}), mixOrder(1))
 );
-export const wpn_mouth_meleeGhoulBite: CreateMirrorEntity = createMirror(
+export const wpnMouthMeleeGhoulBite: CreateMirrorEntity = createMirror(
 	registerMix(n('wpn_mouth_meleeGhoulBite'), mixAnimation(sprites.weapons_melee_bite, 24, 11, 40, {repeat: false}), mixOrder(1)),
 	registerMix(n('wpn_mouth_meleeGhoulBite-m'), mixAnimation(sprites.weapons_melee_bite, 24, 11, 40, {repeat: false, flipped: true}), mixOrder(1))
 );

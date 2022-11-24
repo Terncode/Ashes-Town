@@ -21,8 +21,11 @@ const rollbarConfig = {
 		version: version, // NOTE: workaround for compilation issue
 		client: {
 			javascript: {
+				// eslint-disable-next-line camelcase
 				source_map_enabled: true,
+				// eslint-disable-next-line camelcase
 				guess_uncaught_frames: true,
+				// eslint-disable-next-line camelcase
 				code_version: HASH,
 			},
 		},

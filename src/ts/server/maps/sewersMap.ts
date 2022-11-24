@@ -53,7 +53,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 	const weaponsLow = [holdWeapons.get(entities.board1.type)!, holdWeapons.get(entities.board2.type)!, holdWeapons.get(entities.wrench.type)!, holdWeapons.get(entities.knife.type)!, holdWeapons.get(entities.baton.type)!, holdWeapons.get(entities.cleaver.type)!];
 	const weaponsMed = [holdWeapons.get(entities.combatKnife.type)!, holdWeapons.get(entities.combatKnifeBlood.type)!, holdWeapons.get(entities.sickle.type)!, holdWeapons.get(entities.baseballbat2.type)!, holdWeapons.get(entities.combatKnife.type)!];
 	const weaponsHigh = [holdWeapons.get(entities.hatchet1.type)!, holdWeapons.get(entities.hatchet2.type)!, holdWeapons.get(entities.machetev1.type)!, holdWeapons.get(entities.machetev2.type)!, holdWeapons.get(entities.fireaxe.type)!, holdWeapons.get(entities.sledgehammer.type)!];
-	const weaponGrip = holdWeapons.get(entities.wpn_melee_npc_grippa.type);
+	const weaponGrip = holdWeapons.get(entities.wpnMeleeNPCGrippa.type);
 	//low tier: wrench, board1-2, poolcue, kitchen knife
 	//med tier: combat knife, combat knife2, sickle, bat with nails
 	//high tier: hatchet1-2, machete1-2, fireaxe, sledgehammer

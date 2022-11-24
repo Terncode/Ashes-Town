@@ -31,6 +31,7 @@ export interface FrameBuffer {
 	colorType: number;
 	useDepth: boolean;
 	useStencil: boolean;
+	// eslint-disable-next-line camelcase
 	ext: WEBGL_draw_buffers | null;
 }
 
@@ -64,16 +65,16 @@ export function createFrameBuffer(gl: WebGL, width: number, height: number, opti
 	}
 
 	let colorType = gl.UNSIGNED_BYTE;
-	const OES_texture_float = gl.getExtension('OES_texture_float');
+	const OEStextureFloat = gl.getExtension('OES_texture_float');
 
 	if (float && numColors > 0) {
-		if (!OES_texture_float) {
+		if (!OEStextureFloat) {
 			throw new Error('Context does not support floating point textures');
 		}
 
 		colorType = gl.FLOAT;
 	} else if (preferFloat && numColors > 0) {
-		if (OES_texture_float) {
+		if (OEStextureFloat) {
 			colorType = gl.FLOAT;
 		}
 	}
@@ -197,12 +198,12 @@ function rebuild(fbo: FrameBuffer) {
 		}
 	}
 
-	const WEBGL_depth_texture = gl.getExtension('WEBGL_depth_texture');
+	const WEBGLDepthTexture = gl.getExtension('WEBGL_depth_texture');
 
-	if (WEBGL_depth_texture) {
+	if (WEBGLDepthTexture) {
 		if (useStencil) {
 			fbo.depth = initTexture(
-				gl, width, height, WEBGL_depth_texture.UNSIGNED_INT_24_8_WEBGL, gl.DEPTH_STENCIL, gl.DEPTH_STENCIL_ATTACHMENT);
+				gl, width, height, WEBGLDepthTexture.UNSIGNED_INT_24_8_WEBGL, gl.DEPTH_STENCIL, gl.DEPTH_STENCIL_ATTACHMENT);
 		} else if (useDepth) {
 			fbo.depth = initTexture(gl, width, height, gl.UNSIGNED_SHORT, gl.DEPTH_COMPONENT, gl.DEPTH_ATTACHMENT);
 		}
@@ -258,6 +259,7 @@ function restoreFBOState(gl: WebGL, [fbo, rbo, tex]: FBOState) {
 	gl.bindTexture(gl.TEXTURE_2D, tex);
 }
 
+// eslint-disable-next-line camelcase
 function lazyInitColorAttachments(gl: WebGL, ext: WEBGL_draw_buffers) {
 	const maxColorAttachments = gl.getParameter(ext.MAX_COLOR_ATTACHMENTS_WEBGL);
 	colorAttachmentArrays = [];

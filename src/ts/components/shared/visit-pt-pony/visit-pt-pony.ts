@@ -2,7 +2,7 @@ import { Component, OnInit, OnDestroy, Input, ViewChild } from '@angular/core';
 import { defaultExpression } from '../../../client/ponyUtils';
 import { defaultPonyState } from '../../../client/ponyHelpers';
 import { Expression, Muzzle, HeadAnimation, BodyAnimation, Eye } from '../../../common/interfaces';
-import { excite_meno, happy_tongue_meno, stand, boop, happy_tongue_meno_2 } from '../../../client/ponyAnimations';
+import { exciteMeno, happyTongueMeno, stand, boop, happyTongueMeno2 } from '../../../client/ponyAnimations';
 import { FrameService, FrameLoop } from '../../services/frameService';
 import { CharacterPreview } from '../character-preview/character-preview';
 import { decompressPonyString } from '../../../common/compressPony';
@@ -55,13 +55,13 @@ export class VisitPTPony implements OnInit, OnDestroy {
 
 		const headRandom = Math.random();
 		if (headRandom < 0.5) {
-			this.headAnimation = excite_meno;
+			this.headAnimation = exciteMeno;
 		}
 		else if (headRandom < 0.8) {
-			this.headAnimation = happy_tongue_meno;
+			this.headAnimation = happyTongueMeno;
 		}
 		else {
-			this.headAnimation = happy_tongue_meno_2;
+			this.headAnimation = happyTongueMeno2;
 		}
 	}
 	reset() {

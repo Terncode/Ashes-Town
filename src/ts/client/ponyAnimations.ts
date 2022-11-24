@@ -719,7 +719,7 @@ export const meleeSwing = createHeadAnimation('melee_swing', 16, false, [ // Ehh
 	...repeat(3, [0, 0, 7, 7])
 ], (HeadAnimationProperties.DontChangeMouth | HeadAnimationProperties.DontIncreaseEyeOpenness));
 
-export const excite_meno = createHeadAnimation('excite_meno', 8, false, [
+export const exciteMeno = createHeadAnimation('excite_meno', 8, false, [
 	...repeat(2, [0, 0, 2, 2, 0]),
 	[0, 1, 6, 6, 0],
 	...repeat(10, [0, 0, 1, 1, 5])
@@ -737,19 +737,19 @@ export const sneeze = createHeadAnimation('sneeze', 12, false, [
 	...repeat(4, [0, 0, 18, 18, 7]),
 ], HeadAnimationProperties.DontIncreaseEyeOpenness);
 
-export const happy_tongue = createHeadAnimation('happy_tongue', 12, false, [
+export const happyTongue = createHeadAnimation('happy_tongue', 12, false, [
 	...repeat(3, [0, 0, 1, 1, 0]),
 	[0, 1, 6, 6, 0],
 	...repeat(8, [0, 0, 14, 14, 4]),
 ]);
 
-export const happy_tongue_meno = createHeadAnimation('happy_tongue_meno', 12, false, [
+export const happyTongueMeno = createHeadAnimation('happy_tongue_meno', 12, false, [
 	...repeat(3, [0, 0, 2, 2, 0]),
 	[0, 1, 6, 6, 0],
 	...repeat(8, [0, 0, 12, 12, 4]),
 ]);
 
-export const happy_tongue_meno_2 = createHeadAnimation('happy_tongue_meno_2', 12, false, [
+export const happyTongueMeno2 = createHeadAnimation('happy_tongue_meno_2', 12, false, [
 	...repeat(3, [0, 0, 2, 2, 0]),
 	[0, 1, 6, 6, 0],
 	...repeat(8, [0, 0, 11, 11, 4]),

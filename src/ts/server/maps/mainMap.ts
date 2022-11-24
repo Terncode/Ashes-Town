@@ -1950,13 +1950,13 @@ export function createMainMap(world: World): ServerMap {
 	const shortPlank = () => sample(entities.planksShort)!;*/
 
 	//houses
-	add(entities.house_broken(64.6, 54));
-	add(entities.house_broken_front(64.59375, 57));
-	add(entities.house_broken_front(78.28125, 57.2083));
-	add(entities.house_broken(65.15625, 66.0416));
-	add(entities.house_broken(55, 80));
-	add(entities.house_broken_front(60.59375, 83));
-	add(entities.house_broken(60.6, 80));
+	add(entities.houseBroken(64.6, 54));
+	add(entities.houseBrokenFront(64.59375, 57));
+	add(entities.houseBrokenFront(78.28125, 57.2083));
+	add(entities.houseBroken(65.15625, 66.0416));
+	add(entities.houseBroken(55, 80));
+	add(entities.houseBrokenFront(60.59375, 83));
+	add(entities.houseBroken(60.6, 80));
 
 	add(entities.safeburied1 (91.875, 52.75));
 
@@ -5032,7 +5032,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.trigger4x3(9, 8));
 
 
-	const weapons = [holdWeapons.get(entities.wpn_melee_npc_ghoulbite.type)!];
+	const weapons = [holdWeapons.get(entities.wpnMeleeNpcGhoulbite.type)!];
 	if (!weapons[0]) throw new Error('Missing weapon');
 
 	const spawnableGhoul: Spawnable = {

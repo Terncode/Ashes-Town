@@ -61,9 +61,7 @@ import { timeStart, timeEnd, timingCollate, timeReset } from './timing';
 import { createFrameBuffer, bindFrameBuffer, unbindFrameBuffer, disposeFrameBuffer } from '../graphics/webgl/frameBuffer';
 import { WebGL, initWebGL, disposeWebGL, initWebGLResources } from './webgl';
 import { bindTexture } from '../graphics/webgl/texture2d';
-import {
-	normalSpriteSheet, paletteSpriteSheet, defaultPalette, wall_h_placeholder, wall_v_placeholder
-} from '../generated/sprites';
+import * as sprites from '../generated/sprites';
 import { createMat4, ortho } from '../common/mat4';
 import { Model } from '../components/services/model';
 import { filterEntityName } from './handlers';
@@ -76,6 +74,7 @@ import { ScreenEffects } from './screenEffects';
 import { DrunkInput } from './input/drinkInput';
 import { symGameMap, symGameSelected, symModelFriends, symPalettePonyInfo, symGameSocket } from '../common/symbols';
 import { holdWeapons } from '../common/weapons/weaponCommon';
+const { normalSpriteSheet, paletteSpriteSheet,  defaultPalette } = sprites;
 
 interface Minimap {
 	width: number;
@@ -1642,15 +1641,15 @@ export class PonyTownGame implements Game {
 			if (x >= 0 && y >= 0 && x < this[symGameMap].width && y < this[symGameMap].height) {
 				if (dx > dy) {
 					if ((dx + dy) < 1) {
-						paletteBatch.drawSprite(wall_h_placeholder.color, color, palette, screenX, screenY - 15);
+						paletteBatch.drawSprite(sprites.wall_h_placeholder.color, color, palette, screenX, screenY - 15);
 					} else {
-						paletteBatch.drawSprite(wall_v_placeholder.color, color, palette, screenX + tileWidth - 4, screenY - 12);
+						paletteBatch.drawSprite(sprites.wall_v_placeholder.color, color, palette, screenX + tileWidth - 4, screenY - 12);
 					}
 				} else {
 					if ((dx + dy) < 1) {
-						paletteBatch.drawSprite(wall_v_placeholder.color, color, palette, screenX - 4, screenY - 12);
+						paletteBatch.drawSprite(sprites.wall_v_placeholder.color, color, palette, screenX - 4, screenY - 12);
 					} else {
-						paletteBatch.drawSprite(wall_h_placeholder.color, color, palette, screenX, screenY + tileHeight - 15);
+						paletteBatch.drawSprite(sprites.wall_h_placeholder.color, color, palette, screenX, screenY + tileHeight - 15);
 					}
 				}
 			}

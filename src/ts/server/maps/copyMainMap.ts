@@ -329,7 +329,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 				});
 			}
 			traderMethods.trader.trades.push({
-				
+
 				type: TradeType.Custom, buyPrice: inf ? Number.MAX_SAFE_INTEGER : getCapsCounterClient(client) + 1, sellPrice: 0, id: mappedEnum.oc, name: `${obfuscatedName}'s OC`
 			});
 			traderMethods.trader.trades.push({
@@ -2042,14 +2042,14 @@ export function createCopyMainMap(world: World): ServerMap {
 	add(entities.radiosetMicOnly(60, 18));
 	add(entities.radio2(61, 18));
 
-	add(entities.wpn_mouth_meleeSwing1_blue(79.000, 25.000));
-	add(entities.wpn_mouth_meleeSwing1_brown(80.000, 25.000));
-	add(entities.wpn_mouth_meleeSwing1_gray(81.000, 25.000));
-	add(entities.wpn_mouth_meleeSwing1_gray2(82.000, 25.000));
-	add(entities.wpn_mouth_meleeSwing1_gray3(83.000, 25.000));
-	add(entities.wpn_mouth_meleeSwing1_purple(84.000, 25.000));
-	add(entities.wpn_mouth_meleeSwing1_red(85.000, 25.000));
-	add(entities.wpn_mouth_meleeSwing1_wood(86.000, 25.000));
+	add(entities.wpnMouthMeleeSwing1Blue(79.000, 25.000));
+	add(entities.wpnMouthMeleeSwing1Brown(80.000, 25.000));
+	add(entities.wpnMouthMeleeSwing1Gray(81.000, 25.000));
+	add(entities.wpnMouthMeleeSwing1Gray2(82.000, 25.000));
+	add(entities.wpnMouthMeleeSwing1Gray3(83.000, 25.000));
+	add(entities.wpnMouthMeleeSwing1Purple(84.000, 25.000));
+	add(entities.wpnWouthMeleeSwing1Red(85.000, 25.000));
+	add(entities.wpnMouthMeleeSwing1Wood(86.000, 25.000));
 	//add(entities.wpn_mouth_meleeSwing1_blue1(87, 25.000));
 	//add(entities.wpn_mouth_meleeSwing1_blue2(88, 25.000));
 

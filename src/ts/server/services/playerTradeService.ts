@@ -276,6 +276,7 @@ export class PlayerTradeService {
 	cancelTrade(client: IClient) {
 		const tradeObj = this.getClientTrade(client);
 		if (tradeObj) {
+			// eslint-disable-next-line @typescript-eslint/no-unused-vars
 			const [_, id, self, other] = tradeObj;
 			this.destroyTrade(id);
 			const l = client.pony.nameBad ? lTradePlayerCanceledTradeBad : lTradePlayerCanceledTrade;
