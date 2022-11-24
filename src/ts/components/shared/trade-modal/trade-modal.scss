@@ -20,12 +20,10 @@
     max-height: 310px;
     overflow: auto;
 
-
     &::-webkit-scrollbar {
         width: 10px;
-      }
+    }
       
-
     &::-webkit-scrollbar-track {
       background: #373b37; 
       border-radius: 2px;

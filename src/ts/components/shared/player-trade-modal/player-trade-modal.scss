@@ -1,0 +1,100 @@
+@import '../../../../styles/partials/variables';
+
+:host {
+	width: fit-content;
+	background-color: red;
+}
+
+.inv-slot {
+	background-color: rgba(0, 0, 0, 0.5);
+	margin: 2px;
+	min-width: 36px;
+	min-height: 36px;
+	border-radius: 2px;
+	box-shadow: 0 0 4px rgba(0, 0, 0, 0.8);
+	transition: background-color 250ms;
+}
+
+.price {
+	transition: background-color 250ms;
+	width: fit-content;
+	border-radius: 2px;
+}
+
+.confirmation-msg {
+	height: 15px;
+	@media only screen and (max-width: 450px) {
+		width: 100%; // (36 * 8) + (4 * 8)
+	}
+}
+
+.inv-scroller {
+	overflow: auto;
+    &::-webkit-scrollbar {
+        width: 10px;
+    }
+      
+    &::-webkit-scrollbar-track {
+      background: #373b37; 
+      border-radius: 2px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: #868785; 
+        border-radius: 2px;
+    }
+      
+    &::-webkit-scrollbar-thumb:hover {
+        background: #555; 
+    }
+}
+.inv-box {
+	display: flex;
+	flex-wrap: wrap;
+	width: 480px; // (36 * 12) + (4 * 12)
+	margin: auto;
+}
+
+.trade-inv-box {
+	display: flex;
+	flex-wrap: wrap;
+	width: 320px; // (36 * 8) + (4 * 8)
+	@media only screen and (max-width: 400px) {
+		width: 160px; // (36 * 8) + (4 * 8)
+	}
+}
+
+.modal-body {
+	width: auto;
+}
+
+.modal-dialog {
+	width: auto;
+	max-width: 960px; // Optional if you would like to restrict the width to a maximum
+}
+
+.user-box {
+	margin: 5px;
+	padding: 5px;
+	border-radius: 2px;
+}
+
+.pending {
+	background-color: rgba(255, 0, 0, 0.25);
+}
+
+.confirmed {
+	background-color: rgba(0, 255, 0, 0.25);;
+}
+
+.unavailable {
+	cursor: not-allowed;
+}
+
+.change {
+	background: rgba(128, 128, 128, 0.5);
+}
+
+.fixed-warning {
+	min-height: 50px;
+}

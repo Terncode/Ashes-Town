@@ -133,6 +133,7 @@ export {
 	faBug,
 	faSmog,
 	faLightbulb,
+	faDoorOpen,
 } from '../generated/fa-icons';
 
 import {

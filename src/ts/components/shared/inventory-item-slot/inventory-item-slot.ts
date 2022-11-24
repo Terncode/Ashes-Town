@@ -75,6 +75,8 @@ export class InventoryItemSlot implements OnInit, OnDestroy  {
 	@Output() released = new EventEmitter<ReleaseMove>();
 	@Output() use = new EventEmitter();
 	@Output() canceledMove = new EventEmitter<Point>();
+	@Input() selectiveUse = false;
+	@Output() onSelectiveUse = new EventEmitter<number>();
 	@ViewChild('ref', { static: true }) ref!: ElementRef<HTMLDivElement>;
 	private action = Action.None;
 	@ViewChild('mobileControl', { static: true }) mobileControl!: ElementRef<HTMLDivElement>;
@@ -98,7 +100,6 @@ export class InventoryItemSlot implements OnInit, OnDestroy  {
 
 	//getXandYFromDegrees
 
-	constructor() {}
 
 	ngOnInit(): void {
 		pushUniq(refs, this);
@@ -294,7 +295,7 @@ export class InventoryItemSlot implements OnInit, OnDestroy  {
 	}
 
 	private startHover(x: number, y: number, touch: boolean, action: Action) {
-		if (!this.canMove) {
+		if (!this.canMove && !this.selectiveUse) {
 			return;
 		}
 		if (activeHover) {
@@ -306,6 +307,15 @@ export class InventoryItemSlot implements OnInit, OnDestroy  {
 		const thatItem = this.item!;
 		const item = getInventoryItemById(thatItem.id)!;
 		let quantity = [0, thatItem.quantity];
+
+		if (this.selectiveUse && !touch) {
+			if (action === Action.TakeHalf) {
+				action = Action.TakeOne;
+			} else if (action === Action.TakeOne) {
+				action = Action.TakeHalf;
+			}
+		}
+
 		if (thatItem.quantity > 1 && !thatItem.damage && action === Action.TakeHalf) {
 			quantity = this.split(thatItem.quantity);
 		} else if (!thatItem.damage && action === Action.TakeOne) {
@@ -316,6 +326,13 @@ export class InventoryItemSlot implements OnInit, OnDestroy  {
 				quantity = [0, 1];
 			}
 		}
+		if (this.selectiveUse) {
+			const value = quantity[1];
+			thatItem.quantity = quantity[0] + quantity[1];
+			this.onSelectiveUse.emit(value);
+			return;
+		}
+
 		this.hovering = {
 			...point(x, y),
 			touch,
@@ -337,6 +354,9 @@ export class InventoryItemSlot implements OnInit, OnDestroy  {
 		const x = touchEvent.touches[0].clientX;
 		const y = touchEvent.touches[0].clientY;
 		this.firstClick = point(x, y);
+
+		if (!this.canMove && !this.selectiveUse)
+			return;
 		this.definedLongClick(x, y, () => {
 			this.action = Action.None;
 			if (activeHover)

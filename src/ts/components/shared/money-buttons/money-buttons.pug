@@ -1,0 +1,8 @@
+.money-btns
+		button.money-btn.money-btn-add((click)="incrementDecrementMoney(1)") 1+
+		button.money-btn.money-btn-rem((click)="incrementDecrementMoney(-1)") 1-
+		button.money-btn.money-btn-add((click)="incrementDecrementMoney(10)") 10+
+		button.money-btn.money-btn-rem((click)="incrementDecrementMoney(-10)") 10-
+		ng-template([ngIf]="render100")
+			button.money-btn.money-btn-add((click)="incrementDecrementMoney(100)") 100+
+			button.money-btn.money-btn-rem((click)="incrementDecrementMoney(-100)") 100-

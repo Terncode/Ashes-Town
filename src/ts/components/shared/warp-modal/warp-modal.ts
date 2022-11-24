@@ -2,7 +2,7 @@ import { Component, Output, EventEmitter, OnInit, OnDestroy, HostListener } from
 import { Subscription } from 'rxjs';
 import { PonyTownGame } from '../../../client/game';
 import { BsModalService } from 'ngx-bootstrap/modal';
-import { WarpData, WarpPoint } from '../../../common/interfaces';
+import { IntractableInterfaceType, WarpData, WarpPoint } from '../../../common/interfaces';
 import { definedLocalization } from '../../../client/gameUtils';
 import * as lang from '../../../client/localization/langTradeModal';
 import { symGameSocket } from '../../../common/symbols';
@@ -28,6 +28,12 @@ export class WarpModal implements OnInit, OnDestroy {
 	ngOnInit() {
 		this.warpData = this.modalService.config.initialState as WarpData;
 		this.subscriptions.push(this.game.onLeft.subscribe(() => this.close.emit()));
+		this.subscriptions.push(this.game.onInterface.subscribe(data => {
+			if (data && data.type === 'warp') {
+				this.warpData = data.data;
+			}
+		}));
+
 		// not using timeout here causes some event ordering issues on mobile devices, and the modal stucks being open
 		// in case it still happens on some devices (unlikely), would make sense to increse the delay
 		setTimeout(() => this.notify.emit(), 250);
@@ -101,7 +107,7 @@ export class WarpModal implements OnInit, OnDestroy {
 			return this.close.emit();
 		}
 		try {
-			await this.game[symGameSocket]!.server.interactInterface('warp', this.warpData!.id, warp.id.toString());
+			await this.game[symGameSocket]!.server.interactInterface(IntractableInterfaceType.Warp, this.warpData!.id, warp.id);
 		} catch (error) {
 			DEVELOPMENT && console.error(error);
 

@@ -1,6 +1,6 @@
 import { IClient, MapUsage, ServerEntity, ServerMap } from './serverInterfaces';
 import { InventoryItem, InvAction, InventoryObject, InventoryItemFlags, ItemsOptions, Flying, TileType } from '../common/interfaces';
-import { getInventoryItemById, getInventorySlotsCount, getItemFromHoldable } from '../common/inventory';
+import { addOneItemToInventory, getInventoryItemById, getInventorySlotsCount, getItemFromHoldable } from '../common/inventory';
 import { logger } from './logger';
 import { INV_DESPAWN_TIME } from '../common/constants';
 import { saySystem } from './chat';
@@ -22,49 +22,10 @@ export function removeNegativeItem(inventoryObject: InventoryObject, inventoryIt
 	}
 }
 
-//Returns true if item has been added to inventory otherwise it returns false becurse inventory it's full
-export function addItemToInventory(inventoryItem: InventoryItem, inventory: InventoryObject, inventorySize: number): boolean {
-	const createInventoryItem = getInventoryItemById(inventoryItem.id);
-	if (!createInventoryItem) {
-		throw new Error(`Inventory item "${inventoryItem.id}" does not exist!`);
-	}
-	const maxQuantity = createInventoryItem.maxQuantity!;
 
-	if (inventoryItem.damage) {
-		for (let i = 0; (inventorySize - 1) < inventory.items.length; i++) {
-			if (!inventory.items[i]) {
-				inventory.items[i] = createInventoryItem(1, inventoryItem.damage);
-				inventoryItem.quantity -= 1;
-				return true;
-			}
-		}
-	}
-
-	// find existing item that its quantity is below max allowed quantity
-	const existingItem = inventory.items.filter(i => i && i.id === inventoryItem.id)
-		.find(i => i && i.quantity < maxQuantity && !i.damage);
-
-	// If existing item it increment the number;
-	if (existingItem) {
-		inventoryItem.quantity--;
-		existingItem.quantity++;
-		return true;
-	} else {
-		// finds first empty space in inventory and adds item
-		for (let i = 0; i < inventorySize; i++) {
-			if (!inventory.items[i]) {
-				inventory.items[i] = createInventoryItem(1, inventoryItem.damage);
-				inventoryItem.quantity -= 1;
-				return true;
-			}
-		}
-
-	}
-	return false;
-}
 export function addItemToInventoryClient(client: IClient, inventoryItem: InventoryItem) {
 	const inv = client.inventory.get();
-	const added = addItemToInventory(inventoryItem, inv, client.inventory.size());
+	const added = addOneItemToInventory(inventoryItem, inv, client.inventory.size());
 	if (added) {
 		return client.inventory.save(inv);
 	}
@@ -166,7 +127,7 @@ export function inventoryItemUse(client: IClient, inventoryItemPos: number) {
 					return;
 				}
 
-				const added = addItemToInventory(createItem(1), inventory, client.inventory.size());
+				const added = addOneItemToInventory(createItem(1), inventory, client.inventory.size());
 				if (!added) {
 					return saySystem(client, client.localization.get(lYourMouthNotEmpty));
 				}
@@ -215,7 +176,7 @@ export function inventoryStoreHoldableItem(client: IClient, index?: number) {
 			return;
 		}
 
-		if (addItemToInventory(item, inv, client.inventory.size())) {
+		if (addOneItemToInventory(item, inv, client.inventory.size())) {
 			unholdItem(client.pony);
 			client.inventory.save(inv);
 			client.inventory.sync();
@@ -383,7 +344,7 @@ export function dropInventoryItem(invItem: InventoryItem, x: number, y: number, 
 					break;
 				}
 				while (items[i]!.quantity >= 0) {
-					const added = addItemToInventory(items[i]!, clientInteractInventory, clientInteractInvSize);
+					const added = addOneItemToInventory(items[i]!, clientInteractInventory, clientInteractInvSize);
 					if (added) {
 						const itemID = items[i]!.damage ? `${items[i]!.id}:${items[i]!.damage}` : items[i]!.id;
 						if (itemsAdded[itemID] === undefined) {
@@ -486,4 +447,20 @@ export function moveItemInInventoryClient(client: IClient, firstInvIndex: number
 function revertInventoryAndLog(client: IClient, errorMessage: string) {
 	client.reporter.systemLog(errorMessage);
 	client.inventory.sync();
+}
+
+export function stringifyItems(items: (InventoryItem | null)[]) {
+	const itemStrings: string[] = [];
+	for (let i = 0; i < items.length; i++) {
+		if (items[i]) {
+			itemStrings.push(`[${items[i]!.id}(${items[i]!.quantity}${items[i]!.damage ? `${items[i]!.damage}` : ''})]`);
+		} else {
+			itemStrings.push(`[]`);
+		}
+	}
+	return `[${itemStrings.join(',')}]`;
+}
+
+export function stringifyInventory(inventory: InventoryObject) {
+	return stringifyItems(inventory.items);
 }

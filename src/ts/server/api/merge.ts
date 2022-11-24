@@ -14,10 +14,10 @@ import {
 import { kickFromAllServers } from './admin';
 import { InventoryItem, InventoryObject } from '../../common/interfaces';
 import { InventoriesHandler } from '../inventoriesHandler';
-import { addItemToInventory } from '../inventoryServerUtils';
 import { IClient } from '../serverInterfaces';
 import { INVENTORY_ROW_SIZE } from '../../common/constants';
 import { convertToysToNewFormat } from '../toys';
+import { addOneItemToInventory } from '../../common/inventory';
 
 function mergeBan(a: number | undefined, b: number | undefined): number {
 	return (a === -1 || b === -1) ? -1 : Math.max(a || 0, b || 0);
@@ -106,7 +106,7 @@ function mergeInventories(a: InventoryObject | undefined, b: InventoryObject | u
 			for (const item of inv.items) {
 				if (item) {
 					while (item!.quantity > 0) {
-						const added = addItemToInventory(item, newInventory, INVENTORY_ROW_SIZE);
+						const added = addOneItemToInventory(item, newInventory, INVENTORY_ROW_SIZE);
 						if (!added) {
 							const existingItem = unableToAddItems.find(i => i.id === item.id && !item.damage);
 							if (existingItem) {

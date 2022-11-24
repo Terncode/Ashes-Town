@@ -13,3 +13,14 @@ button.btn.btn-secondary.m-2((click)="shuffle()") Shuffle
 			(use)="itemUse(item)"
 			)
 	
+
+
+.d-flex.flex-wrap(*ngIf="ready")
+	inventory-item-slot(
+		[item]="inventoryItems[0]"
+		[canMove]="false"
+		[selectiveUse]="true"
+		(onSelectiveUse)="selectiveUse($event)"
+		)
+
+

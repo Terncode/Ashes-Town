@@ -11,7 +11,7 @@
 	interaction-manager#interaction-manager([hidden]="disabledUI || dead")
 	swap-box#swap-box([hidden]="disabledUI || dead")
 	notification-list#notifications([notifications]="notifications" [notificationsLength]="notifications.length")
-	chat-log#chat-log(*ngIf="playing" (toggleType)="chatBox.setChatType($event)" (nameClick)="chatLogNameClick(chatBox, $event)" [hidden]="disabledUI || dead")
+	chat-log.on-top#chat-log(*ngIf="playing" (toggleType)="chatBox.setChatType($event)" (nameClick)="chatLogNameClick(chatBox, $event)" [hidden]="disabledUI || dead")
 	friends-box#friends-box((sendMessage)="messageToFriend(chatBox, $event)" [hidden]="disabledUI || dead")
 	all-bars#all-bars(*ngIf="showActionBar" [ngClass]="disabledUI || dead ? 'hidden' : ''" [isHidden]="disabledUI || dead" [blurred]="chatBox.isOpen")
 	debugger#debugger(*ngIf="dev" [hidden]="disabledUI")

@@ -5,7 +5,7 @@ import { Model } from '../../services/model';
 import { PonyTownGame } from '../../../client/game';
 import {
 	partyLeaderIcon, faUserPlus, faUserTimes, faCheck, faMicrophoneSlash, faEyeSlash, faStar, faUserMinus,
-	faUserCog, faComment, faGift, faShoppingBasket, faMoneyBillWave
+	faUserCog, faComment, faGift, faShoppingBasket, faMoneyBillWave, faExchangeAlt
 } from '../../../client/icons';
 import { DAY, GIVE_ITEM_RANGE, MAX_HEALTH, MAX_MONEY_TRANSFER } from '../../../common/constants';
 import { isPonyInParty, isPartyLeader } from '../../../client/partyUtils';
@@ -35,6 +35,7 @@ export class PonyBox {
 	readonly addFriendIcon = faUserPlus;
 	readonly removeFriendIcon = faUserMinus;
 	readonly messageIcon = faComment;
+	readonly tradeIcon = faExchangeAlt;
 	readonly shopIcon = faShoppingBasket;
 	readonly capsIcon = faMoneyBillWave;
 	readonly npcFlag = EntityFlags.NPC;
@@ -103,6 +104,9 @@ export class PonyBox {
 	}
 	addFriend() {
 		this.playerAction(PlayerAction.AddFriend);
+	}
+	trade() {
+		this.playerAction(PlayerAction.Trade);
 	}
 	removeFriend() {
 		this.playerAction(PlayerAction.RemoveFriend);
@@ -174,6 +178,9 @@ export class PonyBox {
 	}
 	get giveItemText() {
 		return `${this.getLang(this.lang.lGiveItem)} ${this.isHoldingItem() && !this.isInRageForGiveItem() ? ` (${this.getLang(this.lang.lTooFarAway)})` : ''}`;
+	}
+	get tradeText() {
+		return `${this.getLang(this.lang.lTrade)} ${this.isHoldingItem() && !this.isInRageForGiveItem() ? ` (${this.getLang(this.lang.lTooFarAway)})` : ''}`;
 	}
 	get transferMoneyText() {
 		return `${this.getLang(this.lang.lTransferCaps)} ${!this.isInRageForGiveItem() ? ` (${this.getLang(this.lang.lTooFarAway)})` : ''}`;

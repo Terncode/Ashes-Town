@@ -20,7 +20,6 @@ import { bloatSpriteAnimation, RadroachAnimation, DogBrightAnimation, StableKitt
 import { UpdateController } from './controllers';
 import { createTrade, openClientTrade } from './trade';
 import * as inv from '../common/inventory';
-import { addItemToInventory } from './inventoryServerUtils';
 import { DefinedLocalization } from '../common/localization';
 import { TradeDescription } from './tradeItems';
 import { lDeathDoor, lDeathLandMine } from './localization/langMisc';
@@ -186,7 +185,7 @@ export function pickUpEntity(client: IClient, entity: number) {
 	if (hold) {
 		const invItemEntity = inv.holdableMap.get(entity);
 		if (invItemEntity) {
-			const added = addItemToInventory(invItemEntity(1), inventory, client.inventory.size());
+			const added = inv.addOneItemToInventory(invItemEntity(1), inventory, client.inventory.size());
 			if (!added) {
 				saySystem(client, 'Full Inventory and mouth');
 				return false;

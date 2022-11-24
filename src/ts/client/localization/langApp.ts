@@ -791,3 +791,8 @@ export const lRenderHold = definedLocalization.define({
 	default: 'Render held item',
 	ru: 'Показывать удерживаемый предмет',
 });
+
+export const lSecondShort = definedLocalization.define({
+	default: 's',
+	//ru: ''
+});

@@ -21,6 +21,7 @@ type ModalsKeyRef = {
 })
 export class InteractionManager implements OnInit, OnDestroy {
 	@ViewChild('tradeModal', { static: true }) tradeModal!: TemplateRef<any>;
+	@ViewChild('userTradeModal', { static: true }) playerTradeModal!: TemplateRef<any>;
 	@ViewChild('warpModal', { static: true }) warpModal!: TemplateRef<any>;
 	@ViewChild('pickableModal', { static: true }) pickableModel!: TemplateRef<any>;
 	private readonly OPEN_DELAY = SECOND * 2.5;
@@ -28,11 +29,13 @@ export class InteractionManager implements OnInit, OnDestroy {
 		pickable: undefined,
 		trade: undefined,
 		warp: undefined,
+		playerTrade: undefined,
 	};
 	private modalMap: ModalsKeyRef = {
 		pickable: () => this.pickableModel,
 		trade: () => this.tradeModal,
 		warp: () => this.warpModal,
+		playerTrade: () => this.playerTradeModal,
 	};
 	private lastOpened = 0;
 	private subscriptions: Subscription[] = [];
@@ -51,12 +54,16 @@ export class InteractionManager implements OnInit, OnDestroy {
 				return;
 			}
 			const ref = this.modalMap[interactionData.type];
-			this.openModel(() => {
-				if (!this.modals[interactionData.type]) {
-					this.game.input.addWalkDisabler(this.disableWalker);
-					this.modals[interactionData.type] = this.modalService.show(ref(), { ignoreBackdropClick: true, initialState: interactionData.data });
-				}
-			});
+			const modal = this.modals[interactionData.type];
+			if (!modal) {
+				this.openModel(() => {
+					if (!this.modals[interactionData.type]) {
+						this.game.input.addWalkDisabler(this.disableWalker);
+						this.modals[interactionData.type] = this.modalService.show(ref(), { ignoreBackdropClick: true, initialState: interactionData.data });
+					}
+				});
+			}
+
 		}));
 		this.subscriptions.push(this.modalService.onHide.subscribe(() => {
 			this.game.input.removeWalkDisabler(this.disableWalker);

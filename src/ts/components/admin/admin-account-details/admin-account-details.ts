@@ -61,7 +61,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 	readonly tempNumber = 1000;
 	readonly trashIndex = this.tempNumber * 2;
 	invChanged = false;
-	ages = [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18];
+	ages: number[] = [];
 	account?: Account;
 	duplicates?: DuplicateResult[];
 	ponyNames?: string[];
@@ -113,6 +113,11 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 	private accountSubscription?: Subscription;
 	private originsSubscription?: Subscription;
 	constructor(private route: ActivatedRoute, private model: AdminModel) {
+
+		for (let i = 0; i < 100; i++) {
+			this.ages.push(i);
+		}
+
 	}
 	get canRemove() {
 		return hasRole(this.model.account, 'superadmin');

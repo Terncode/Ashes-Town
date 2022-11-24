@@ -2,7 +2,7 @@ import { NgZone } from '@angular/core';
 import { Method, SocketClient, Bin, getMethods } from 'ag-sockets/dist/browser';
 import {
 	MapInfo, WorldState, PartyMember, PartyFlags, Action, NotificationFlags, Pony, LeaveReason,
-	SayData, MapState, Apply, InfoFlags, PonyData, FriendStatusData, WorldMap, IntractableInterface
+	SayData, MapState, Apply, InfoFlags, PonyData, FriendStatusData, WorldMap
 } from '../common/interfaces';
 import { hasFlag, findById, getTimer } from '../common/utils';
 import { createPony, isPony } from '../common/pony';
@@ -25,7 +25,8 @@ import { mockPaletteManager } from '../common/ponyInfo';
 import { defaultPalette } from '../generated/sprites';
 import { shoot } from './guns/gunsLogic';
 import { symGameMap } from '../common/symbols';
-import { decodeInventory } from '../common/encoders/inventoryEncoder';
+import { decodeIntractableInterface } from '../common/encoders/interactableDecoder';
+import { decodeInventory } from '../common/encoders/inventoryDecoder';
 
 const BinEntityId = Bin.U32;
 const BinEntityPlayerState = Bin.U8;
@@ -305,8 +306,9 @@ export class ClientActions implements SocketClient {
 	entityInfo(id: number, name: string, crc: number, nameBad: boolean) {
 		handleEntityInfo(this.game, id, name, crc, nameBad);
 	}
-	@Method({ binary: [Bin.Obj] })
-	interactableInterface(intractable: IntractableInterface | undefined ) { // undefined or null is for closing all the interactable menus
+	@Method({ binary: [Bin.U8Array] })
+	interactableInterface(buffer: Uint8Array ) {
+		const intractable = decodeIntractableInterface(buffer);
 		if (!intractable) {
 			this.game.onInterface.next(undefined);
 			return;

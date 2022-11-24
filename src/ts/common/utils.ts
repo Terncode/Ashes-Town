@@ -658,7 +658,7 @@ export function getXandYFromDegrees(degrees: number, radius: number) {
 	return point(x, y);
 }
 
-
+// TODO: Move utility classes to separate file
 export class FixLengthArray<I = any> {
 	protected array: I[] = [];
 	constructor(private _length: number, preFill?: I) {
@@ -752,5 +752,43 @@ export class SelfCleaningStringSet {
 	}
 	get size() {
 		return Object.keys(this.object).length;
+	}
+}
+
+export class DedupedQueue<Item = any> {
+	private queue: Item[] = [];
+	constructor(private isSame: (a: Item, b:Item) => boolean) {}
+
+	private removeSame(item: Item) {
+		const found = this.queue.filter(i => this.isSame(i, item));
+		for (const obj of found) {
+			removeItem(this.queue, obj);
+		}
+	}
+	push(item: Item) {
+		this.removeSame(item);
+		this.queue.push(item);
+	}
+	unshift(item: Item) {
+		this.removeSame(item);
+		this.queue.unshift(item);
+	}
+	remove(item: Item){
+		return removeItem(this.queue, item);
+	}
+	clear() {
+		this.queue.length = 0;
+	}
+	pop() {
+		return this.queue.pop();
+	}
+	shift() {
+		return this.queue.shift();
+	}
+	get ref() {
+		return this.queue;
+	}
+	get length() {
+		return this.queue.length;
 	}
 }

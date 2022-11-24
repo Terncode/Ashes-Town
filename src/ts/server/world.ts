@@ -66,6 +66,7 @@ import { isFlying } from '../common/entityUtils';
 import { random } from '../lodash';
 import { isWalkable } from '../common/walkable';
 import { AIcontroller } from './controllers/aiController';
+import { PlayerTradeService } from './services/playerTradeService';
 
 interface MapSwitch {
 	map: ServerMap;
@@ -117,6 +118,7 @@ export class World {
 		private readonly friendsService: FriendsService,
 		public readonly hidingService: HidingService,
 		public readonly freezeService: FreezeService,
+		public readonly playerTradeService: PlayerTradeService,
 		private readonly notifications: NotificationService,
 		private readonly getSettings: GetSettings,
 		private readonly liveSettings: ServerLiveSettings,
@@ -884,6 +886,8 @@ export class World {
 			}
 		}
 		this.freezeService.clientConnectOrMapChange(client, true);
+		this.playerTradeService.clientConnected(client);
+
 		timingEnd();
 	}
 	getClientByEntityId(entityId: number) {

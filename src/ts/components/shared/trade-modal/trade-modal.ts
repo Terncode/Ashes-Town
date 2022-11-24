@@ -2,12 +2,13 @@ import { Component, Output, EventEmitter, OnInit, OnDestroy } from '@angular/cor
 import { Subscription } from 'rxjs';
 import { PonyTownGame } from '../../../client/game';
 import { BsModalService } from 'ngx-bootstrap/modal';
-import { DetailedTrade, EntityButtonAction, ItemButtonAction,  ToyButtonAction,  TradeData, TradeType } from '../../../common/interfaces';
-import { canAddItemToInventory, countItemInInventory, getInventoryItemById, getInventorySlotsCount } from '../../../common/inventory';
+import { DetailedTrade, EntityButtonAction, IntractableInterfaceType, ItemButtonAction,  ToyButtonAction,  TradeData, TradeType } from '../../../common/interfaces';
+import { canAddItemToInventory, countItemsInInventoryByHash, getInventoryItemByHash, getInventorySlotsCount } from '../../../common/inventory';
 import * as lang from '../../../client/localization/langTradeModal';
 import { definedLocalization } from '../../../client/gameUtils';
 import { entityButtonAction, getItemButton, toyButtonAction } from '../../../client/buttonActions';
 import { symGameSocket } from '../../../common/symbols';
+import { encodeTradeHash } from '../../../common/encoders/userInteractable';
 
 @Component({
 	selector: 'trade-modal',
@@ -19,8 +20,8 @@ export class TradeModal implements OnInit, OnDestroy {
 	readonly moneyEmoji = '🍀';
 	@Output() close = new EventEmitter();
 	@Output() notify = new EventEmitter();
-	private haveCache = new Map<string, number>();
-	private canAdd = new Map<string, boolean>();
+	private haveCache = new Map<number, number>();
+	private canAdd = new Map<number, boolean>();
 	selected?: DetailedTrade;
 	error = '';
 	tradeData: TradeData = { trades: [], id: -1 };
@@ -30,6 +31,14 @@ export class TradeModal implements OnInit, OnDestroy {
 	constructor(private game: PonyTownGame, public modalService: BsModalService) { }
 	ngOnInit() {
 		this.tradeData = this.modalService.config.initialState as TradeData;
+		this.subscriptions.push(this.game.onInterface.subscribe(data => {
+			if (data && data.type === 'trade') {
+				this.tradeData = data.data;
+				this.clearCache();
+				//this.selectFirstAvailableTrade();
+			}
+		}));
+
 		const hasInventoryItem = !!this.tradeData.trades.find(t => this.isInventoryTrade(t));
 		if (hasInventoryItem) {
 			this.game.onToggleBars.next({relative: false, number: 1});
@@ -64,7 +73,7 @@ export class TradeModal implements OnInit, OnDestroy {
 		if (trade.type === TradeType.Inventory) {
 			const c = this.haveCache.get(trade.id);
 			if (c === undefined) {
-				const count = countItemInInventory(trade.id, this.game.inventory);
+				const count = countItemsInInventoryByHash(trade.id, this.game.inventory);
 				this.haveCache.set(trade.id, count);
 				return count;
 			} else {
@@ -91,7 +100,7 @@ export class TradeModal implements OnInit, OnDestroy {
 					this.canAdd.set(trade.id, true);
 					return true;
 				}
-				const item = getInventoryItemById(trade.id)!;
+				const item = getInventoryItemByHash(trade.id)!;
 				const value = canAddItemToInventory(item(1)!, this.game.inventory, getInventorySlotsCount(this.game.model.supporter));
 				this.canAdd.set(trade.id, value);
 			}
@@ -118,7 +127,7 @@ export class TradeModal implements OnInit, OnDestroy {
 						this.fullInv = false;
 						return false;
 					}
-					const item = getInventoryItemById(trade.id)!;
+					const item = getInventoryItemByHash(trade.id)!;
 					const value = canAddItemToInventory(item(1)!, this.game.inventory, getInventorySlotsCount(this.game.model.supporter));
 
 					const result = value || this.canSellTrade(trade);
@@ -187,7 +196,7 @@ export class TradeModal implements OnInit, OnDestroy {
 		}
 		try {
 			const price = (sell ? trade.sellPrice : trade.buyPrice) || 0;
-			await this.game[symGameSocket]!.server.interactInterface('trade', this.tradeData.id, trade.id, { price, sell });
+			await this.game[symGameSocket]!.server.interactInterface(IntractableInterfaceType.Trade, this.tradeData.id, trade.id, encodeTradeHash(price, sell));
 			this.haveCache.clear();
 			this.canAdd.clear();
 			if (this.selected && !this.canTrade(this.selected)) {
@@ -199,12 +208,12 @@ export class TradeModal implements OnInit, OnDestroy {
 		}
 	}
 	getInvButton(trade: DetailedTrade): ItemButtonAction {
-		const inv = getInventoryItemById(trade.id)!;
+		const inv = getInventoryItemByHash(trade.id)!;
 		return getItemButton(inv(1));
 	}
 	getName(trade: DetailedTrade) {
 		if (this.isInventoryTrade(trade)) {
-			const item = getInventoryItemById(trade.id);
+			const item = getInventoryItemByHash(trade.id);
 			if (!item)
 				return 'Unknown';
 			return definedLocalization.get(item.displayedName!);

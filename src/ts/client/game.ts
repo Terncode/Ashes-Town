@@ -69,7 +69,7 @@ import { Model } from '../components/services/model';
 import { filterEntityName } from './handlers';
 import { WeatherHandler } from './weather/weatherHandler';
 import { MapEditing } from './mapEditing';
-import { holdableMap } from '../common/inventory';
+import { emptyInventory, holdableMap } from '../common/inventory';
 import { definedLocalization } from './gameUtils';
 import * as lang from './localization/langIngameNotifications';
 import { ScreenEffects } from './screenEffects';
@@ -337,9 +337,7 @@ export class PonyTownGame implements Game {
 		sprintActivated: false,
 	}
 
-	inventory: InventoryObject = {
-		items: [],
-	};
+	inventory: InventoryObject = emptyInventory();
 	money = 0;
 	mapEditing: MapEditing;
 	placeEntity = 0;

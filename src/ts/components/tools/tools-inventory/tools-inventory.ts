@@ -98,6 +98,9 @@ export class ToolsInventory implements OnInit, OnDestroy {
 	shuffle() {
 		this.inventoryItems.sort(() => Math.random() > 0.5 ? 1 : -1);
 	}
+	selectiveUse(any: any) {
+		console.log(any);
+	}
 
 	private createSpecialItem(createInventoryItem: CreateInventoryItem, quantity: number): Item {
 		const item: Item = {

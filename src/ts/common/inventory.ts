@@ -154,6 +154,11 @@ export function countItemInInventory(id: InventoryItem['id'], inventory: Invento
 	return count;
 }
 
+export function countItemsInInventoryByHash(hash: number, inventory: InventoryObject) {
+	return countItemInInventory(inventoryItemsHash.get(hash)!.id, inventory);
+}
+
+
 export function canAddItemToInventory(inventoryItem: InventoryItem, inventory: InventoryObject, inventorySize: number) {
 	const item = getInventoryItemById(inventoryItem.id);
 	if (!item) {
@@ -195,6 +200,70 @@ export function getInventorySlotsCount(supporterData?: SupporterData) {
 export function getItemFromHoldable(entityType: CreateEntityMethod['type']): CreateInventoryItem | undefined {
 	return holdableMap.get(entityType);
 }
+
+export function emptyInventory(): InventoryObject {
+	return {
+		items :[]
+	};
+}
+
+//Returns true if item has been added to inventory otherwise it returns false becurse inventory it's full
+export function addOneItemToInventory(inventoryItem: InventoryItem, inventory: InventoryObject, inventorySize: number): boolean {
+	const createInventoryItem = getInventoryItemById(inventoryItem.id);
+	if (!createInventoryItem) {
+		throw new Error(`Inventory item "${inventoryItem.id}" does not exist!`);
+	}
+	const maxQuantity = createInventoryItem.maxQuantity!;
+
+	if (inventoryItem.damage) {
+		for (let i = 0; (inventorySize - 1) < inventory.items.length; i++) {
+			if (!inventory.items[i]) {
+				inventory.items[i] = createInventoryItem(1, inventoryItem.damage);
+				inventoryItem.quantity -= 1;
+				return true;
+			}
+		}
+	}
+
+	// find existing item that its quantity is below max allowed quantity
+	const existingItem = inventory.items.filter(i => i && i.id === inventoryItem.id)
+		.find(i => i && i.quantity < maxQuantity && !i.damage);
+
+	// If existing item it increment the number;
+	if (existingItem) {
+		inventoryItem.quantity--;
+		existingItem.quantity++;
+		return true;
+	} else {
+		// finds first empty space in inventory and adds item
+		for (let i = 0; i < inventorySize; i++) {
+			if (!inventory.items[i]) {
+				inventory.items[i] = createInventoryItem(1, inventoryItem.damage);
+				inventoryItem.quantity -= 1;
+				return true;
+			}
+		}
+
+	}
+	return false;
+}
+
+// Gets client inventory clone
+export function cloneInventory(inventory: InventoryObject) {
+	const inv = emptyInventory();
+	for (let i = 0; i < inventory.items.length; i++) {
+		const item = inventory.items[i];
+		if (item) {
+			const actualItem = getInventoryItemById(item.id)!(item.quantity, item.damage);
+			inv.items.push(actualItem);
+		} else {
+			inv.items.push(null);
+		}
+	}
+	return inv;
+}
+
+
 // Food
 export const invApple = describeInventoryItem('apple', { default: 'Apple', ru: 'Яблоко' }, {
 	holdableType: [entities.apple.type, entities.apple2.type],

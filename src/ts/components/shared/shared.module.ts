@@ -98,6 +98,8 @@ import { DeathScreen } from './death-screen/death-screen';
 
 import { WarpModal } from './warp-modal/warp-modal';
 import { Debugger } from '../app/debugger/debugger';
+import { PlayerTradeModal } from './player-trade-modal/player-trade-modal';
+import { MoneyButtons } from './money-buttons/money-buttons';
 
 const declarations = [
 	ActionBar,
@@ -135,6 +137,8 @@ const declarations = [
 	TradeModal,
 	PickableModal,
 	WarpModal,
+	PlayerTradeModal,
+	MoneyButtons,
 	PonyBox,
 	ModBox,
 	PartyBox,
