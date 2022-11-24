@@ -176,3 +176,23 @@ export function encodeUpdateSimple(region: ServerRegion) {
 export function encodeRegionSimple(region: ServerRegion, client: IClient) {
 	return writeBinary(writer => writeRegion(writer, region, client));
 }
+
+
+/*
+
+binary cheat sheet
+
+type		   bits		max
+Int8:   		1 		127+-
+Uit8:   		1 		255+
+
+Int16:  		2 		32767+-
+Uit16:  		2 		65534+
+
+Int32   		4  		2147483647+-
+Uint32  		4 		4294967294
+
+writeFloat32	4		00000000(8).00000000000000000000000(23)
+writeFloat64	8		00000000000(11).0000000000000000000000000000000000000000000000000000(52)
+
+*/
