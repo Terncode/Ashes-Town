@@ -359,7 +359,7 @@ export class PlayerTradeService {
 				// check player calculate hash with server calculated hash to ensure player is trading data is sync with server
 				if (serverHash === hash) {
 					playerTrade.confirmed = value;
-					client.reporter.systemLog(`[PLAYER TRADE CONFIRMED] ${hash} ${JSON.stringify({playerData}, null, 2)}`);
+					client.reporter.systemLog(`[PLAYER TRADE CONFIRMED]`);
 				} else {
 					client.reporter.systemLog('[PLAYER CONFIRMATION ERROR] mismatch hash');
 				}
