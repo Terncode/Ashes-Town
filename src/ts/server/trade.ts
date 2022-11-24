@@ -5,11 +5,12 @@ import { distance, removeItem } from '../common/utils';
 import { saySystem } from './chat';
 import { TradeDescription } from './tradeItems';
 import { addItemToInventoryClient, removeOneFromInventoryByBehind } from './inventoryServerUtils';
-import { getInventoryItemById } from '../common/inventory';
+import { getInventoryItemByHash } from '../common/inventory';
 import { DEFINED_RANDOM_SEED5 } from '../generated/seededRandom';
 import { SeededMath } from './seededMath';
 import { lItemCannotBeBought, lItemCannotBeSold, lTraderNoLongerExist, lToFarAwayFromTheTrader, lTradeDoesNotExist } from './localization/langTrade';
 import { lYouDonNotHaveEnoughMoney } from './localization/langMisc';
+import { encodeIntractableInterface, INTERACTION_CLOSE } from '../common/encoders/interactableEncoder';
 
 let tradeId = 0;
 export interface TraderMethods {
@@ -93,24 +94,24 @@ export function openClientTrade(client: IClient, trader: ActiveTrader) {
 		data: tradeData
 	};
 
-	client.interactableInterface(interactableData);
+	client.interactableInterface(encodeIntractableInterface(interactableData));
 }
 
-export async function trade(client: IClient, tradeID: number, id: string, price: number, sell: boolean) {
+export async function trade(client: IClient, tradeID: number, id: number, price: number, sell: boolean) {
 	if (client.isSwitchingMap || client.frozen) {
 		return;
 	}
 
 	const trader =  traders.find(t => t.id === tradeID);
 	if (!trader) {
-		client.interactableInterface(undefined);
+		client.interactableInterface(INTERACTION_CLOSE);
 		return saySystem(client, client.localization.get(lTraderNoLongerExist));
 	}
 
 	const maxDistance = 7;
 	const tooFar = distance(client.pony, trader) > maxDistance;
 	if (tooFar) {
-		client.interactableInterface(undefined);
+		client.interactableInterface(INTERACTION_CLOSE);
 		return saySystem(client, client.localization.get(lToFarAwayFromTheTrader));
 	}
 
@@ -135,7 +136,7 @@ export async function trade(client: IClient, tradeID: number, id: string, price:
 			}
 
 			if (trade.type === TradeType.Inventory) {
-				const removed = removeOneFromInventoryByBehind(client, trade.id);
+				const removed = removeOneFromInventoryByBehind(client, getInventoryItemByHash(trade.id)!.id);
 				if (removed) {
 					client.inventory.sync();
 					const newCapsValue = client.money.get() + trade.sellPrice;
@@ -167,7 +168,7 @@ export async function trade(client: IClient, tradeID: number, id: string, price:
 				}
 			}
 			if (trade.type === TradeType.Inventory) {
-				const createItem = getInventoryItemById(trade.id);
+				const createItem = getInventoryItemByHash(trade.id);
 				if (!createItem) {
 					throw new Error(`Item ${trade.id} does not exist!`);
 				}

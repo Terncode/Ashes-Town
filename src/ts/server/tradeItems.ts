@@ -1,10 +1,10 @@
 import  * as inv from '../common/inventory';
 import { removeItem } from '../common/utils';
 
-const tradeItems = new Map<string, TradeDescription>();
+const tradeItems = new Map<number, TradeDescription>();
 
 export interface TradeDescription {
-		id:	string;	//	inventory	id
+		id:	number;	//	inventory	id
 		sellPrice:	{
 			percentage?:	number;
 			min?:	number;
@@ -17,11 +17,11 @@ export interface TradeDescription {
 }
 
 export const vendingMachineTradeItems: TradeDescription[] = [
-	{ id: inv.invWater.id, sellPrice: { max: 0 }, buyPrice: { max: 5} },
-	{ id: inv.invSparkleCola.id, sellPrice: { max: 0 }, buyPrice: { max: 3} },
-	{ id: inv.invLemonade.id, sellPrice: { max: 0 }, buyPrice: { max: 3} },
-	{ id: inv.invDrinkPink.id, sellPrice: { max: 0 }, buyPrice: { max: 5} },
-	{ id: inv.invDrapis.id, sellPrice: { max: 0 }, buyPrice: { max: 5} },
+	{ id: inv.invWater.hash, sellPrice: { max: 0 }, buyPrice: { max: 5} },
+	{ id: inv.invSparkleCola.hash, sellPrice: { max: 0 }, buyPrice: { max: 3} },
+	{ id: inv.invLemonade.hash, sellPrice: { max: 0 }, buyPrice: { max: 3} },
+	{ id: inv.invDrinkPink.hash, sellPrice: { max: 0 }, buyPrice: { max: 5} },
+	{ id: inv.invDrapis.hash, sellPrice: { max: 0 }, buyPrice: { max: 5} },
 ];
 
 
@@ -58,5 +58,5 @@ export function removeTrades(...trades: TradeDescription[]) {
 
 export function getTradeEntity(type: number): TradeDescription | undefined {
 	const invItem = inv.holdableMap.get(type);
-	return invItem && tradeItems.get(invItem.id);
+	return invItem && tradeItems.get(invItem.hash);
 }

@@ -4,6 +4,7 @@ import { goToMap, World } from '../server/world';
 import { IClient, MapId, ServerMap } from '../server/serverInterfaces';
 import { distance, randomPoint, removeItem } from './utils';
 import { saySystem } from '../server/chat';
+import { encodeIntractableInterface } from './encoders/interactableEncoder';
 
 
 export interface Warp {
@@ -56,14 +57,14 @@ export function createWarp(warp: WarpDefinition) {
 				warps.push(warpPoint);
 			}
 
-			client.interactableInterface({
+			client.interactableInterface(encodeIntractableInterface({
 				type: 'warp',
 				data: {
 					id,
 					name: useLocale(warp.name, client.localization),
 					warps,
 				}
-			});
+			}));
 		};
 	}
 
@@ -86,15 +87,15 @@ export function linkWarp(warpFrom: WarpFrom, warpTo: WarpTo) {
 }
 
 
-export function warpInteraction(client: IClient, intractableId: number, id: string) {
+export function warpInteraction(client: IClient, intractableId: number, id: number) {
 	const warp = definedWarps[intractableId];
 	const dist = 3;
 	const un = 'Unavailable';
 	if (!warp) {
 		return saySystem(client, un);
 	}
-	const numericId = parseInt(id, 10);
-	const to = warp.warps.to[numericId];
+
+	const to = warp.warps.to[id];
 	if (!to) {
 		return saySystem(client, un);
 	}

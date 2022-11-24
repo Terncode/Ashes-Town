@@ -59,44 +59,44 @@ const nitroExpressDialogueFullChristmas: SpeechDialogueDesc = {
 };
 
 export const meleeWeaponsTrade: TradeDescription[] = [
-	{ id: inv.invKnife.id,   sellPrice: { percentage: 0.3 }, buyPrice: {min: 1, max: 5} },
-	{ id: inv.invKnife2.id,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 1, max: 5} },
-	{ id: inv.invRazor.id,   sellPrice: { percentage: 0.3 }, buyPrice: {min: 1, max: 5} },
-	{ id: inv.invCleaver.id, sellPrice: { percentage: 0.3 }, buyPrice: {min: 1, max: 5} },
-	{ id: inv.invBoard.id,   sellPrice: { percentage: 0.3 }, buyPrice: {min: 1, max: 5} },
+	{ id: inv.invKnife.hash,   sellPrice: { percentage: 0.3 }, buyPrice: {min: 1, max: 5} },
+	{ id: inv.invKnife2.hash,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 1, max: 5} },
+	{ id: inv.invRazor.hash,   sellPrice: { percentage: 0.3 }, buyPrice: {min: 1, max: 5} },
+	{ id: inv.invCleaver.hash, sellPrice: { percentage: 0.3 }, buyPrice: {min: 1, max: 5} },
+	{ id: inv.invBoard.hash,   sellPrice: { percentage: 0.3 }, buyPrice: {min: 1, max: 5} },
 
-	// { id: inv.invPoolcue.id,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 1, max: 5} }, // available in saloon
+	// { id: inv.invPoolcue.hash,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 1, max: 5} }, // available in saloon
 
-	{ id: inv.invBat.id,           sellPrice: { percentage: 0.3 }, buyPrice: {min: 3, max: 8} },
-	{ id: inv.invBat2.id,          sellPrice: { percentage: 0.3 }, buyPrice: {min: 3, max: 8} },
-	{ id: inv.invBat3.id,          sellPrice: { percentage: 0.3 }, buyPrice: {min: 3, max: 8} },
-	{ id: inv.invBoard2.id,        sellPrice: { percentage: 0.3 }, buyPrice: {min: 3, max: 8} },
+	{ id: inv.invBat.hash,           sellPrice: { percentage: 0.3 }, buyPrice: {min: 3, max: 8} },
+	{ id: inv.invBat2.hash,          sellPrice: { percentage: 0.3 }, buyPrice: {min: 3, max: 8} },
+	{ id: inv.invBat3.hash,          sellPrice: { percentage: 0.3 }, buyPrice: {min: 3, max: 8} },
+	{ id: inv.invBoard2.hash,        sellPrice: { percentage: 0.3 }, buyPrice: {min: 3, max: 8} },
 
-	{ id: inv.invWrench.id,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 10} },
-	// { id: inv.invBaton.id,         sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 10} },
-	// { id: inv.invKitchenKnife.id,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 10} },
-	{ id: inv.invHatchet.id,       sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 10} },
-	{ id: inv.invHatchet2.id,      sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 10} },
-	{ id: inv.invMachete2.id,      sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 10} },
-	{ id: inv.invSickle.id,       sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 10} },
-	{ id: inv.invKnifeSpear.id,       sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 10} },
-	{ id: inv.invSpear.id,       sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 10} },
-	// { id: inv.invPan.id,           sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 10} },
-	// { id: inv.invPan2.id,          sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 10} },
+	{ id: inv.invWrench.hash,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 10} },
+	// { id: inv.invBaton.hash,         sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 10} },
+	// { id: inv.invKitchenKnife.hash,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 10} },
+	{ id: inv.invHatchet.hash,       sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 10} },
+	{ id: inv.invHatchet2.hash,      sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 10} },
+	{ id: inv.invMachete2.hash,      sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 10} },
+	{ id: inv.invSickle.hash,       sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 10} },
+	{ id: inv.invKnifeSpear.hash,       sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 10} },
+	{ id: inv.invSpear.hash,       sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 10} },
+	// { id: inv.invPan.hash,           sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 10} },
+	// { id: inv.invPan2.hash,          sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 10} },
 
-	{ id: inv.invSledgeHammer.id,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 10, max: 20} },
-	{ id: inv.invFireAxe.id,      sellPrice: { percentage: 0.3 }, buyPrice: {min: 10, max: 20} },
-	{ id: inv.invGolfclub.id,     sellPrice: { percentage: 0.3 }, buyPrice: {min: 10, max: 20} },
-	{ id: inv.invHockeyStick.id,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 10, max: 20} },
-	{ id: inv.invKatana.id,       sellPrice: { percentage: 0.3 }, buyPrice: {min: 10, max: 20} },
-	{ id: inv.invMachete.id,      sellPrice: { percentage: 0.3 }, buyPrice: {min: 10, max: 20} },
+	{ id: inv.invSledgeHammer.hash,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 10, max: 20} },
+	{ id: inv.invFireAxe.hash,      sellPrice: { percentage: 0.3 }, buyPrice: {min: 10, max: 20} },
+	{ id: inv.invGolfclub.hash,     sellPrice: { percentage: 0.3 }, buyPrice: {min: 10, max: 20} },
+	{ id: inv.invHockeyStick.hash,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 10, max: 20} },
+	{ id: inv.invKatana.hash,       sellPrice: { percentage: 0.3 }, buyPrice: {min: 10, max: 20} },
+	{ id: inv.invMachete.hash,      sellPrice: { percentage: 0.3 }, buyPrice: {min: 10, max: 20} },
 
-	{ id: inv.invElectroProd.id,       sellPrice: { percentage: 0.3 }, buyPrice: {min: 25, max: 35} },
+	{ id: inv.invElectroProd.hash,       sellPrice: { percentage: 0.3 }, buyPrice: {min: 25, max: 35} },
 
-	{ id: inv.invRipper.id,       sellPrice: { percentage: 0.3 }, buyPrice: {min: 30, max: 50} },
-	{ id: inv.invNukaSign.id,    sellPrice: { percentage: 0.3 }, buyPrice: {min: 30, max: 50} },
-	{ id: inv.invSparkleSign.id, sellPrice: { percentage: 0.3 }, buyPrice: {min: 30, max: 50} },
-	{ id: inv.invStopSign.id,    sellPrice: { percentage: 0.3 }, buyPrice: {min: 30, max: 50} },
+	{ id: inv.invRipper.hash,       sellPrice: { percentage: 0.3 }, buyPrice: {min: 30, max: 50} },
+	{ id: inv.invNukaSign.hash,    sellPrice: { percentage: 0.3 }, buyPrice: {min: 30, max: 50} },
+	{ id: inv.invSparkleSign.hash, sellPrice: { percentage: 0.3 }, buyPrice: {min: 30, max: 50} },
+	{ id: inv.invStopSign.hash,    sellPrice: { percentage: 0.3 }, buyPrice: {min: 30, max: 50} },
 
 	//{ id: inv.invScythe.id,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 60, max: 90} },
 ];
@@ -104,27 +104,27 @@ export const meleeWeaponsTrade: TradeDescription[] = [
 addTrades(...meleeWeaponsTrade);
 
 export const rangedWeaponsTrade: TradeDescription[] = [
-	{ id: inv.invFlareGun.id,     sellPrice: { percentage: 0.3 }, buyPrice: {min: 3, max: 5} },
-	{ id: inv.invDiyPistol.id,   sellPrice: { percentage: 0.3 }, buyPrice: {min: 3, max: 5} },
-	{ id: inv.invDiyRevolver.id, sellPrice: { percentage: 0.3 }, buyPrice: {min: 3, max: 5} },
-	{ id: inv.invDiySmg.id,      sellPrice: { percentage: 0.3 }, buyPrice: {min: 3, max: 5} },
-	{ id: inv.inv10mmPistol.id,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 10, max: 20} },
-	{ id: inv.inv10mmSmg.id,     sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 8} },
-	{ id: inv.inv127mmPistol.id, sellPrice: { percentage: 0.3 }, buyPrice: {min: 10, max: 20} },
-	{ id: inv.inv9mmPistol.id,   sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 8} },
-	{ id: inv.inv9mmSmg.id,      sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 8} },
-	{ id: inv.inv44magnum.id,    sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 8} },
+	{ id: inv.invFlareGun.hash,     sellPrice: { percentage: 0.3 }, buyPrice: {min: 3, max: 5} },
+	{ id: inv.invDiyPistol.hash,   sellPrice: { percentage: 0.3 }, buyPrice: {min: 3, max: 5} },
+	{ id: inv.invDiyRevolver.hash, sellPrice: { percentage: 0.3 }, buyPrice: {min: 3, max: 5} },
+	{ id: inv.invDiySmg.hash,      sellPrice: { percentage: 0.3 }, buyPrice: {min: 3, max: 5} },
+	{ id: inv.inv10mmPistol.hash,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 10, max: 20} },
+	{ id: inv.inv10mmSmg.hash,     sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 8} },
+	{ id: inv.inv127mmPistol.hash, sellPrice: { percentage: 0.3 }, buyPrice: {min: 10, max: 20} },
+	{ id: inv.inv9mmPistol.hash,   sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 8} },
+	{ id: inv.inv9mmSmg.hash,      sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 8} },
+	{ id: inv.inv44magnum.hash,    sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 8} },
 
-	{ id: inv.invLaserPistol.id,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 30, max: 50} },
-	{ id: inv.invPlasmaPistol.id, sellPrice: { percentage: 0.3 }, buyPrice: {min: 30, max: 50} },
+	{ id: inv.invLaserPistol.hash,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 30, max: 50} },
+	{ id: inv.invPlasmaPistol.hash, sellPrice: { percentage: 0.3 }, buyPrice: {min: 30, max: 50} },
 ];
 
 addTrades(...rangedWeaponsTrade);
 
 export const explosiveWeapons: TradeDescription[] = [
-	{ id: inv.invMolotov.id,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 10, max: 20} },
-	{ id: inv.invDynamite.id, sellPrice: { percentage: 0.3 }, buyPrice: {min: 10, max: 20} },
-	{ id: inv.invGrenade.id,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 10, max: 20} },
+	{ id: inv.invMolotov.hash,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 10, max: 20} },
+	{ id: inv.invDynamite.hash, sellPrice: { percentage: 0.3 }, buyPrice: {min: 10, max: 20} },
+	{ id: inv.invGrenade.hash,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 10, max: 20} },
 ];
 
 addTrades(...explosiveWeapons);

@@ -997,7 +997,7 @@ export interface Trade {
 	type: TradeType;
 	buyPrice?: number;
 	sellPrice?: number;
-	id: string;
+	id: number;
 	entity?: number;
 	name?: string;
 }
@@ -1012,19 +1012,12 @@ export interface TradeData {
 	message?: string;
 }
 
-export interface TradeIntractableInterface extends IntractableInterfaceBase<TradeData> {
-	type: 'trade';
-}
-
 export interface ItemPickableData {
 	id: number;
-	items: PickableData[];
+	items: number[];
 	message?: string;
 }
-export interface PickableData {
-	id: string;
-	type: number;
-}
+
 export interface WarpData {
 	id: number;
 	name: string;
@@ -1037,6 +1030,33 @@ export interface WarpPoint {
 	disabled?: string;
 }
 
+export interface PlayerTrade {
+	items: (InventoryItem | null)[];
+	price: number;
+	confirmed: boolean;
+}
+
+export interface UserTrades {
+	sender: PlayerTrade;
+	receiver: PlayerTrade;
+	message?: string;
+	invalid?: boolean;
+	pointers: ItemPointerSlot[];
+	name: string;
+}
+
+export enum IntractableInterfaceType {
+	None,
+	Trade,
+	Pickable,
+	Warp,
+	PlayerTrade,
+}
+
+export interface TradeIntractableInterface extends IntractableInterfaceBase<TradeData> {
+	type: 'trade';
+}
+
 export interface PickableIntractableInterface extends IntractableInterfaceBase<ItemPickableData> {
 	type: 'pickable';
 }
@@ -1045,8 +1065,12 @@ export interface WarpIntractableInterface extends IntractableInterfaceBase<WarpD
 	type: 'warp';
 }
 
+export interface PlayerTradeIntractableInterface extends IntractableInterfaceBase<UserTrades> {
+	type: 'playerTrade';
+}
 
-export type IntractableInterface = TradeIntractableInterface | PickableIntractableInterface | WarpIntractableInterface;
+
+export type IntractableInterface = TradeIntractableInterface | PickableIntractableInterface | WarpIntractableInterface | PlayerTradeIntractableInterface;
 
 export interface AccountData extends AccountDataExtra {
 	id: string;
@@ -1070,6 +1094,15 @@ export interface SupporterData {
 
 export interface InventoryObject {
 	items: (InventoryItem | null)[];
+}
+
+export interface ItemPointerSlot extends ItemPointer {
+	selfIndex: number;
+}
+
+export interface ItemPointer {
+	index: number;
+	count: number;
 }
 
 export interface UpdateAccountData {
@@ -1151,6 +1184,7 @@ export const enum PlayerAction {
 	AddFriend,
 	RemoveFriend,
 	TransferMoney,
+	Trade,
 }
 
 export const enum ModAction {
@@ -1779,7 +1813,7 @@ export interface IServerActions {
 	setWalls(startX: number, startY: number, endX: number, endY: number, type: WallType): void;
 	leave(): void;
 	editorAction(action: EditorAction): void;
-	interactInterface(type: IntractableInterface['type'], intractableId: number, id: string, param?: IntractableParam): Promise<void>;
+	interactInterface(type: IntractableInterfaceType, intractableId: number, id: number, dataBuffer?: Uint8Array): Promise<void>;
 	respawn(): Promise<boolean>;
 }
 
@@ -2626,6 +2660,34 @@ export const enum SupporterTierFlags {
 	Supporter3 = 4,
 }
 
+export enum PlayerTradeType {
+	Cancel,
+	Price,
+	Confirm,
+	Inventory,
+}
+
+export interface PlayerTradePrice {
+	type: 'price';
+	value: number;
+}
+
+export interface PlayerTradeConfirmation {
+	type: 'confirm';
+	value: boolean;
+	hash?: number; // hash to ensure player confirmed what they see
+}
+
+export interface PlayerTradeCancel {
+	type: 'cancel';
+}
+
+export interface PlayerTradeInventoryPointers {
+	type: 'inventory',
+	value: ItemPointerSlot[]
+}
+export type PlayerTradeDeal = PlayerTradePrice | PlayerTradeConfirmation | PlayerTradeInventoryPointers | PlayerTradeCancel;
+
 export interface TradeDeal {
 	price: number;
 	sell: boolean;
@@ -2636,7 +2698,7 @@ export interface PicableDeal {
 	sell: boolean;
 }
 
-export type IntractableParam = TradeDeal;
+export type IntractableParam = TradeDeal | PlayerTradeDeal;
 
 export const enum AnimationPhase {
 	Starting,

@@ -1,3 +1,4 @@
+import { encodeIntractableInterface, INTERACTION_CLOSE } from '../../common/encoders/interactableEncoder';
 import { setPonyState } from '../../common/entityUtils';
 import { EntityState, Holiday, MessageType, Trade, TradeData, TradeIntractableInterface, TradeType } from '../../common/interfaces';
 import { DefinedLocalization } from '../../common/localization';
@@ -206,7 +207,7 @@ export function createNPCPingPong(x: number, y: number, world: World, map: Serve
 		const l = new DefinedLocalization();
 		for (let i = 0; i < prices.length; i++) {
 			trades.push({
-				id: prices[i].id,
+				id: i,
 				buyPrice: getPrice(prices[i].prices, holiday),
 				type: TradeType.Toy,
 				entity: i + 1,
@@ -252,6 +253,7 @@ export function createNPCPingPong(x: number, y: number, world: World, map: Serve
 		}
 
 		if (!clientAvailableTrades.length) {
+			client.interactableInterface(INTERACTION_CLOSE);
 			return saySystem(client, client.localization.get(lAllUnlocked));
 		}
 
@@ -265,7 +267,7 @@ export function createNPCPingPong(x: number, y: number, world: World, map: Serve
 			data: tradeData
 		};
 
-		client.interactableInterface(interactableData);
+		client.interactableInterface(encodeIntractableInterface(interactableData));
 	};
 
 	traderMethods.trader.onTrade = (event) => {
@@ -276,7 +278,6 @@ export function createNPCPingPong(x: number, y: number, world: World, map: Serve
 		const collectedToys = client.account.state && client.account.state.toys;
 		const index = traderMethods.trader.trades.indexOf(event.trade);
 		const toyType = index + 1;
-		client.interactableInterface(undefined);
 		if (hasToyUnlocked(toyType, collectedToys)) {
 			event.preventDefault();
 			saySystem(client, client.localization.get(lAlreadyUnlocked));

@@ -2,7 +2,7 @@ import { Socket, Method, SocketServer, Bin, getMethods } from 'ag-sockets';
 import {
 	PlayerAction, ModAction, ChatType, PonyData, IServerActions, TileType, Action, EditorAction, Entity,
 	EntityOrPonyOptions, LeaveReason, SupporterInvite, InfoFlags, AccountSettings, FriendStatusFlags,
-	SelectFlags, UpdateFlags, isValidModTile, isValidTile, MapFlags, EntityState, WallType, ServerFlags, RoleState, IntractableInterface, IntractableParam, TradeDeal,
+	SelectFlags, UpdateFlags, isValidModTile, isValidTile, MapFlags, EntityState, WallType, ServerFlags, RoleState, IntractableInterfaceType,
 } from '../common/interfaces';
 import { ServerConfig } from '../common/adminInterfaces';
 import { OFFLINE_PONY, MIN_HIDE_TIME, MAX_HIDE_TIME, PONY_TYPE, KEEP_ALIVE_SECURITY_DELAY, SECOND, DAY, YEAR, RESPAWN_TIME, MAX_HEALTH } from '../common/constants';
@@ -38,11 +38,13 @@ import { isDrunk, canPlaceFireEntity, isMoving } from '../common/entityUtils';
 import { banMessage } from '../common/adminUtils';
 import { FreezeService } from './services/freezeService';
 import * as moment from 'moment';
-import { picableInteraction } from './pickableIntractable';
+import { pickableInteraction } from './pickableIntractable';
 import { inventoryItemUse, inventoryItemRemove as invItemRemove, dropItemFromInventory as invItemDrop, inventoryStoreHoldableItem, moveItemInInventoryClient } from './inventoryServerUtils';
 import { warpInteraction } from '../common/warp';
 import { lBanMessageText, lCannotPlaceWhileMoving, lYouNeedToWait, lCannotPlaceFireEntity } from './localization/langServerActions';
 import { holdWeapons } from '../common/weapons/weaponCommon';
+import { PlayerTradeService } from './services/playerTradeService';
+import { decodePlayerTradeDeal, decodeTradeHash } from '../common/encoders/userInteractable';
 
 interface AddedEntity {
 	name: string;
@@ -89,6 +91,7 @@ export class ServerActions implements IServerActions, SocketServer {
 		private readonly notificationService: NotificationService,
 		private readonly partyService: PartyService,
 		private readonly supporterInvites: SupporterInvitesService,
+		private readonly playerTradeService: PlayerTradeService,
 		private readonly moneyTransferService: MoneyTransferService,
 		private readonly freezeService: FreezeService,
 		private readonly getSettings: GetSettings,
@@ -158,6 +161,7 @@ export class ServerActions implements IServerActions, SocketServer {
 		this.partyService.clientDisconnected(this.client);
 		this.friends.clientDisconnected(this.client);
 		this.freezeService.clientDisconnected(this.client);
+		this.playerTradeService.clientDisconnected(this.client);
 		//this.client.reporter.systemLog(`Left inventory: ${JSON.stringify(this.client.inventory.get())}`);
 
 		await Promise.all([
@@ -585,29 +589,60 @@ export class ServerActions implements IServerActions, SocketServer {
 			{ id: 'c', info: OFFLINE_PONY, name: 'Molly', active: false },
 		];
 	}
-	@Method({ promise: true, binary: [Bin.Str, Bin.I8, Bin.Str, Bin.Obj] })
-	async interactInterface(type: IntractableInterface['type'], intractableId: number, id: string, param: IntractableParam): Promise<void> {
-		validateString(type, 'type');
+	@Method({ promise: true, binary: [Bin.I8, Bin.I8, Bin.I32, Bin.U8Array] })
+	async interactInterface(type: IntractableInterfaceType, intractableId: number, id: number, dataBuffer: Uint8Array): Promise<void> {
+		validateNumber(type, 'type');
 		validateNumber(intractableId, 'intractableId');
-		validateString(id, 'id');
+		validateNumber(id, 'id');
 		if (this.client.isSwitchingMap || this.client.dead) {
 			return;
 		}
 		switch (type) {
-			case 'trade': {
-				validateObject(param, 'obj');
-				const data = param as TradeDeal;
-				validateNumber(data.price, 'data.price');
-				validateBoolean(data.sell, 'data.sell');
+			case IntractableInterfaceType.Trade: {
+				validateObject(dataBuffer, 'obj');
+				const data = decodeTradeHash(dataBuffer);
 				return trade(this.client, intractableId, id, data.price, data.sell);
 			}
-			case 'pickable': {
-				picableInteraction(this.client, intractableId, id);
+			case IntractableInterfaceType.Pickable: {
+				pickableInteraction(this.client, intractableId, id);
 				return;
 			}
-			case 'warp' : {
+			case IntractableInterfaceType.Warp: {
 				warpInteraction(this.client,intractableId, id);
 				return;
+			}
+			case IntractableInterfaceType.PlayerTrade: {
+				validateObject(dataBuffer, 'obj');
+				const data = decodePlayerTradeDeal(dataBuffer);
+				validateString(data.type, 'data.type');
+				switch (data.type) {
+					case 'cancel': {
+						this.playerTradeService.cancelTrade(this.client);
+						break;
+					}
+					case 'confirm': {
+						validateBoolean(data.value, 'data.value');
+						if (data.value) {
+							validateNumber(data.hash!, 'data.hash');
+						}
+						this.playerTradeService.confirmTrade(this.client, data.value, data.hash!);
+						break;
+					}
+					case 'price': {
+						validateNumber(data.value, 'data.value');
+						this.playerTradeService.updateTradePrice(this.client, data.value);
+						break;
+					}
+					case 'inventory': {
+						validateObject(data.value, 'data.value');
+						this.playerTradeService.updateTradePointers(this.client, data.value);
+						break;
+					}
+					default: {
+						throw new Error('Invalid player trade');
+					}
+				}
+				break;
 			}
 			default:
 				throw new Error('Invalid interaction interface');
@@ -692,6 +727,9 @@ export class ServerActions implements IServerActions, SocketServer {
 			case PlayerAction.TransferMoney:
 				validateNumber(param as number, 'param');
 				this.moneyTransferService.moneyTransferMoney(this.client, target, param as number);
+				break;
+			case PlayerAction.Trade:
+				this.playerTradeService.requestTrade(this.client, target);
 				break;
 			default:
 				throw new Error(`Invalid player action (${playerActionNames[action]}) [${action}]`);

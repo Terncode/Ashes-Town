@@ -25,11 +25,11 @@ const bartenderDialogueFull: DialogueDesc = {
 
 export const alcoholTradeItems: TradeDescription[] = [
 	vendingMachineTradeItems[0],
-	{ id: inv.invBeer.id,       sellPrice: { percentage: 0.3 }, buyPrice: { max: 8  }},
-	{ id: inv.invBeer2.id,      sellPrice: { percentage: 0.3 }, buyPrice: { max: 8  }},
-	{ id: inv.invWhiskey.id,    sellPrice: { percentage: 0.3 }, buyPrice: { max: 15 }},
-	{ id: inv.invVodka.id,      sellPrice: { percentage: 0.3 }, buyPrice: { max: 15 }},
-	{ id: inv.invEvergrain.id,  sellPrice: { percentage: 0.3 }, buyPrice: { max: 25 }},
+	{ id: inv.invBeer.hash,       sellPrice: { percentage: 0.3 }, buyPrice: { max: 8  }},
+	{ id: inv.invBeer2.hash,      sellPrice: { percentage: 0.3 }, buyPrice: { max: 8  }},
+	{ id: inv.invWhiskey.hash,    sellPrice: { percentage: 0.3 }, buyPrice: { max: 15 }},
+	{ id: inv.invVodka.hash,      sellPrice: { percentage: 0.3 }, buyPrice: { max: 15 }},
+	{ id: inv.invEvergrain.hash,  sellPrice: { percentage: 0.3 }, buyPrice: { max: 25 }},
 ];
 addTrades(...alcoholTradeItems);
 

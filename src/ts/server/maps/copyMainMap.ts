@@ -3,7 +3,7 @@ import { sample, random } from 'lodash';
 import { pathTo } from '../paths';
 import { World, goToMap } from '../world';
 import { createServerMap, deserializeMap, snapshotTiles, setTile, lockTile, lockTiles } from '../serverMap';
-import { TileType, Season, MapType, WallType, Holiday, MessageType, ServerFlags, MapFlags, LeaveReason, EntityFlags, EntityState, Point, TradeType, UpdateFlags, ExpressionExtra, Eye, Iris, Muzzle } from '../../common/interfaces';
+import { TileType, Season, MapType, WallType, Holiday, MessageType, ServerFlags, MapFlags, LeaveReason, EntityFlags, EntityState, Point, TradeType, UpdateFlags, ExpressionExtra, Eye, Iris, Muzzle, PlayerTradeIntractableInterface } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
@@ -17,14 +17,14 @@ import {
 	createWhiteFence, createWoodenFenceMaker, createBarberedFence, createStoneWallFenceMaker, createSign, createLadder, createSignWithText, /*createAddLight,*/
 	boopLight, /* createBoxOfLanterns,*/ giveBypassTrade, give
 } from '../controllerUtils';
-import { ServerEntity, IClient, ServerMap, NPC } from '../serverInterfaces';
+import { ServerEntity, IClient, ServerMap, NPC, EntityUpdateBase } from '../serverInterfaces';
 import { logger } from '../logger';
 import { getEntityTypeName, GhostAnimation, CatAnimation, DogDarkAnimation, SignIcon, knife } from '../../common/entities';
 import { holdItem, teleportTo } from '../playerUtils';
 import { hasFlag, point } from '../../common/utils';
 import { saySystem, sayToAll, sayToClientTest } from '../chat';
 import { MINUTE, SECOND, tileHeight } from '../../common/constants';
-import { setEntityName, updateEntityOptions, setEntityAnimation, updateEntityState, updateEntityVelocity, pushUpdateEntity } from '../entityUtils';
+import { setEntityName, updateEntityOptions, setEntityAnimation, updateEntityState, updateEntityVelocity, pushUpdateEntity, pushUpdateEntityToClient } from '../entityUtils';
 import { toWorldX } from '../../common/positionUtils';
 import { deserializeTiles } from '../../common/compress';
 import * as ctrl from '../controllers';
@@ -39,7 +39,7 @@ import { compressPony, compressPonyString, decompressPony, decompressPonyString 
 import { SeededMath } from '../seededMath';
 import { DEFINED_RANDOM_SEED } from '../../generated/seededRandom';
 import { holdWeapons } from '../../common/weapons/weaponCommon';
-import { invApple, invGrape, invKnife, invMeatStickEmpty, invOrange } from '../../common/inventory';
+import * as inv from '../../common/inventory';
 import { createTestHealthNPC } from '../npc/npcUtils/healthTestAi';
 import { ChaserBehavior, DeadlyChaseNPC, Spawnable } from '../npc/npcUtils/deadlyChaseNPC';
 import { createDummyAI } from '../npc/npcUtils/dummyAI';
@@ -47,6 +47,9 @@ import { PathFinder } from '../npc/npcUtils/pathFinder';
 import { createFollowNpc } from '../npc/npcUtils/followAI';
 import { createNPCMuffinTime } from '../npc/NPCMuffinTime';
 import { getNextToyOrExtra } from '../toys';
+import { encodeIntractableInterface, INTERACTION_CLOSE } from '../../common/encoders/interactableEncoder';
+import { createNpc } from '../npc/npcUtils/npcUtils';
+import { decodeIntractableInterface } from '../../common/encoders/interactableDecoder';
 
 const copyMainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'copy3.json'), 'utf8'));
 const mainMapTiles = deserializeTiles(copyMainMapData.tiles);
@@ -310,22 +313,30 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 		const traderMethods = createTrade(x, y, map);
 
+		const mappedEnum = {
+			hat: 1,
+			kick: 2,
+			floor: 3,
+			oc: 4,
+		};
+
 		const getAndOpenTrade = (client: IClient, inf = false) => {
 			traderMethods.trader.message = `What can I give you today ${client.pony.name}`;
 			traderMethods.trader.trades = [];
 			if (hasHat) {
 				traderMethods.trader.trades.push({
-					type: TradeType.Custom, buyPrice: 100000, sellPrice: 0, id: 'hat', name: `${obfuscatedName}'s Hat`
+					type: TradeType.Custom, buyPrice: 100000, sellPrice: 0, id: mappedEnum.hat, name: `${obfuscatedName}'s Hat`
 				});
 			}
 			traderMethods.trader.trades.push({
-				type: TradeType.Custom, buyPrice: inf ? Number.MAX_SAFE_INTEGER : getCapsCounterClient(client) + 1, sellPrice: 0, id: 'oc', name: `${obfuscatedName}'s OC`
+				
+				type: TradeType.Custom, buyPrice: inf ? Number.MAX_SAFE_INTEGER : getCapsCounterClient(client) + 1, sellPrice: 0, id: mappedEnum.oc, name: `${obfuscatedName}'s OC`
 			});
 			traderMethods.trader.trades.push({
-				type: TradeType.Custom, buyPrice: 1000, sellPrice: 0, id: 'kick', name: `Kick`, entity: knife.type,
+				type: TradeType.Custom, buyPrice: 1000, sellPrice: 0, id: mappedEnum.kick, name: `Kick`, entity: knife.type,
 			});
 			traderMethods.trader.trades.push({
-				type: TradeType.Custom, buyPrice: 10000, sellPrice: 0, id: 'floor3', name: `Goto floor 3`
+				type: TradeType.Custom, buyPrice: 10000, sellPrice: 0, id: mappedEnum.floor, name: `Goto floor 3`
 			});
 
 			openClientTrade(client, traderMethods.trader);
@@ -337,7 +348,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 			const client = event.client;
 			switch (event.trade.id) {
-				case 'oc':
+				case mappedEnum.oc:
 					event.preventDefault();
 					if (event.trade.buyPrice === Number.MAX_SAFE_INTEGER) {
 						event.client.money.set(0);
@@ -348,17 +359,17 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 					}
 					getAndOpenTrade(event.client, true);
 					return;
-				case 'floor3':
-					client.interactableInterface(undefined);
+				case mappedEnum.floor:
+					client.interactableInterface(INTERACTION_CLOSE);
 					goToMap(world, client, 'stable3', 'stableFloor3');
 					return;
-				case 'kick':
-					client.interactableInterface(undefined);
+				case mappedEnum.kick:
+					client.interactableInterface(INTERACTION_CLOSE);
 					setTimeout(() => {
 						world.kick(client, 'trade kick', LeaveReason.Custom, false, 'You paid me to kick you!');
 					}, SECOND);
 					return;
-				case 'hat':
+				case mappedEnum.hat:
 					const info = event.client.pony.info;
 					if (!info) {
 						event.preventDefault();
@@ -393,7 +404,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 						flags: UpdateFlags.Info | UpdateFlags.Name | UpdateFlags.Options | UpdateFlags.State,
 					});
 					client.myEntity(client.pony.id, client.characterName, client.character.info!, client.characterId, client.pony.crc || 0);
-					client.interactableInterface(undefined);
+					client.interactableInterface(INTERACTION_CLOSE);
 					client.character.save();
 					const msg = 'Here is my hat. Refresh the game if you want to keep it.';
 					sayToClientTest(client, traderEntity!, msg, msg, MessageType.Chat, {} as any);
@@ -2237,7 +2248,7 @@ export function createCopyMainMap(world: World): ServerMap {
 			onSpawnEntity: 	entities.landmineExplosion,
 			weapons,
 			dropItems: [
-				{ inv: invMeatStickEmpty, chance: 100 }
+				{ inv: inv.invMeatStickEmpty, chance: 100 }
 			], // optional
 			//overrideHealth: 250, // Override max health
 			//overrideDamage: 1,
@@ -2276,16 +2287,81 @@ export function createCopyMainMap(world: World): ServerMap {
 			...behaviour,
 			dropItems: [
 				// All chance should have sum 100
-				{ inv: invApple, chance:  20 },
-				{ inv: invGrape, chance:  20 },
-				{ inv: invOrange, chance: 30 },
-				{ inv: invKnife, chance: 20, amount: 10 },
-				{ inv: invKnife, chance: 10, amount: 20 },
+				{ inv: inv.invApple, chance:  20 },
+				{ inv: inv.invGrape, chance:  20 },
+				{ inv: inv.invOrange, chance: 30 },
+				{ inv: inv.invKnife, chance: 20, amount: 10 },
+				{ inv: inv.invKnife, chance: 10, amount: 20 },
 			],
 			overrideDamage: 1,
 			overrideHealth: 1,
 		};
 
+
+		// SELF TRADE TESTCODE:  This is test code do not attempt copy and reuse!
+		if (DEVELOPMENT) {
+			// Self trading will fail becuse of the fake data being feed to a client which is resulting in hash miscalulcation!
+			const selfTrade = createNpc(67, 32 , 'Self trade', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', {
+				interact: {
+					fn: (client) => {
+						selfTrade.infoSafe = client.pony.infoSafe;
+						selfTrade.info = client.pony.info;
+						selfTrade.encryptedInfoSafe = client.pony.encryptedInfoSafe;
+						const region = selfTrade.region;
+						if (region) {
+							const update: EntityUpdateBase ={
+								entity: selfTrade,
+								flags: UpdateFlags.State | UpdateFlags.Info
+							};
+							for (let i = 0; i < region.clients.length; i++) {
+								pushUpdateEntityToClient(region.clients[i], update);
+							}
+						}
+						const selfClient = new Proxy(client, {
+							get(target, p) {
+								switch (p) {
+									case 'interactableInterface': {
+										// send update to reconnected client insted of offline one
+										return (buffer: any) => {
+											const current = world.clients.find(c => c.accountId === client.accountId) || client;
+											const selfBuffer = decodeIntractableInterface(buffer) as unknown as PlayerTradeIntractableInterface;
+											selfBuffer.data.receiver = selfBuffer.data.sender;
+											current.interactableInterface(encodeIntractableInterface(selfBuffer));
+										};
+									}
+								}
+								// @ts-ignore
+								return target[p];
+							}
+						});
+						const fakeClient = new Proxy(client, {
+							get(target, p) {
+								switch (p) {
+									case 'accountId':
+										return `s${target[p]}`;
+									case 'interactableInterface': {
+										return () => {};
+									}
+									case 'addNotification': {
+										return target[p];
+									}
+									default:
+										break;
+								}
+								// @ts-ignore
+								if (typeof target[p] === 'function') return () => {	};
+								// @ts-ignore
+								return target[p];
+							}
+						});
+						setTimeout(() => {
+							world['playerTradeService'/* accesing private propery */].requestTrade(selfClient, fakeClient);
+						});
+					}
+				}
+			 });
+			add(selfTrade);
+		}
 		world.aiController!.add(new DeadlyChaseNPC(spawnable2, map, world, beahaviour2));
 		world.aiController!.add(new DeadlyChaseNPC(spawnable3, map, world, beahaviour2));
 
