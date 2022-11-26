@@ -729,11 +729,11 @@ export class World {
 			client.disconnect(false, true);
 			return;
 		}
-
-		const { tokenId } = client;
+		const tokenId = client.tokenId;
+		const accountId = client.accountId;
 
 		function findClientsToKick(clients: IClient[]) {
-			return clients.filter(c => c.tokenId === tokenId);
+			return clients.filter(c => c.tokenId === tokenId || c.accountId === accountId);
 		}
 
 		const clientsToKick = [
