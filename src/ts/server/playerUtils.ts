@@ -6,7 +6,7 @@ import * as entities from '../common/entities';
 import { isShadowed, isMuted, supporterData } from '../common/adminUtils';
 import { getCapsCounterClient, handlePromiseDefault, setCapsCounterClient } from './serverUtils';
 import {
-	removeItem, hasFlag, distance, toInt, includes, containsPointWitBorder, distanceXY, setFlag, invalidEnum, SelfCleaningStringSet
+	removeItem, hasFlag, distance, toInt, includes, containsPointWitBorder, distanceXY, setFlag, invalidEnum
 } from '../common/utils';
 import { CharacterState, ServerConfig, AccountState, CharacterStateFlags, GameServerSettings } from '../common/adminInterfaces';
 import {
@@ -49,6 +49,7 @@ import { lDeathAlcoholOverdose, lDeathMintAlsOverdose, lDeathOutOfHealth, lNotFe
 import { encodeInventory } from '../common/encoders/inventoryEncoder';
 import { removeFromRegion } from './regionUtils';
 import { unholdToy } from './toys';
+import { SelfCleaningStringSet } from '../common/utilClasses';
 
 export function isMutedOrShadowed(client: IClient) {
 	return client.shadowed || isMuted(client.account);

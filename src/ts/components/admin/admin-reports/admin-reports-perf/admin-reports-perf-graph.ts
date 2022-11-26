@@ -1,5 +1,5 @@
 import { Component, ElementRef, Input, OnDestroy, OnInit, ViewChild, } from '@angular/core';
-import { DebugArray } from '../../../../common/utils';
+import { DebugArray } from '../../../../common/utilClasses';
 
 @Component({
 	selector: 'admin-reports-perf-graph',

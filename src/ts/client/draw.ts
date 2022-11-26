@@ -13,13 +13,14 @@ import { getInteractBounds, sortEntities, isHidden, getSitOnBounds } from '../co
 import { drawTiles, drawTilesNew, drawTilesDebugInfo, waterHeight } from './tileUtils';
 import { withAlphaFloat } from '../common/color';
 import { timeStart, timeEnd } from './timing';
-import { DebugArray, hasFlag } from '../common/utils';
+import { hasFlag } from '../common/utils';
 import { hasFeatureFlag } from './clientUtils';
 import { fog, item, rain } from '../common/entities';
 import { PonyTownGame } from './game';
 import { font } from './fonts';
 import { drawOutlinedText } from '../graphics/spriteFont';
 import { symGameMap, symGameSelected, symGameSocket } from '../common/symbols';
+import { DebugArray } from '../common/utilClasses';
 
 const SELECTED_ENTITY_BOUNDS = withAlphaFloat(ORANGE, 0.5);
 

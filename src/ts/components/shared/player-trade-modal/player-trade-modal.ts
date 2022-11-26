@@ -6,12 +6,13 @@ import { DetailedTrade, IntractableInterfaceType, InventoryItem, ItemPointerSlot
 import * as lang from '../../../client/localization/langTradeModal';
 import { definedLocalization } from '../../../client/gameUtils';
 import { faCheck, faTimes, faDoorOpen } from '../../../client/icons';
-import { attachDebugMethod, DedupedQueue, pushUniq, removeItem, times } from '../../../common/utils';
+import { attachDebugMethod, pushUniq, removeItem, times } from '../../../common/utils';
 import { addOneItemToInventory, cloneInventory, emptyInventory, getInventoryItemById } from '../../../common/inventory';
 import { SECOND, TRADE_SLOTS } from '../../../common/constants';
 import { calculateTradeHash, calculateTradesHash } from '../../../common/hash';
 import { encodePlayerDeal } from '../../../common/encoders/userInteractable';
 import { lSecondShort } from '../../../client/localization/langApp';
+import { DedupedQueue } from '../../../common/utilClasses';
 
 @Component({
 	selector: 'player-trade-modal',

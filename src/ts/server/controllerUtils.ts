@@ -6,11 +6,12 @@ import { MessageType, CreateEntityMethod, EntityState, setAnimationToEntityState
 import { World } from './world';
 import * as entities from '../common/entities';
 import { setEntityName, updateEntityState } from './entityUtils';
-import { hasFlag, repeat, SelfCleaningStringSet } from '../common/utils';
+import { hasFlag, repeat } from '../common/utils';
 import { getTradeEntity } from './tradeItems';
 import { holdableMap } from '../common/inventory';
 import { lPickupCoolDownMessage, lYouHaveToDropItemBefPick } from './langServer';
 import { FREE_ITEMS_COOLDOWN } from '../common/constants';
+import { SelfCleaningStringSet } from '../common/utilClasses';
 
 export function validateItem(type: number) {
 	const trade = getTradeEntity(type);

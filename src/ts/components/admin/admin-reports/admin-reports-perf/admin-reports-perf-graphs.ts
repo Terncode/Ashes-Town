@@ -1,8 +1,8 @@
 import { AdminModel } from '../../../services/adminModel';
 import { Component, OnDestroy } from '@angular/core';
 import { Subscription } from '../../../../common/interfaces';
-import { DebugArray } from '../../../../common/utils';
 import { debounce } from 'lodash';
+import { DebugArray } from '../../../../common/utilClasses';
 
 @Component({
 	selector: 'admin-reports-perf-graphs',
