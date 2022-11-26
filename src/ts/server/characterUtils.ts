@@ -214,10 +214,12 @@ export async function swapCharacter(client: IClient, world: World, query: MongoQ
 	if (client.dead) {
 		return;
 	}
+	const now = Date.now();
 
-	if ((Date.now() - client.lastSwap) < SWAP_TIMEOUT) {
+	if ((now - client.lastSwap) < SWAP_TIMEOUT) {
 		return;
 	}
+	client.lastSwap = now;
 
 	if (client.frozen) {
 		saySystem(client, `You cannot swap character right now`);

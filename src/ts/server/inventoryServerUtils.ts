@@ -2,7 +2,7 @@ import { IClient, MapUsage, ServerEntity, ServerMap } from './serverInterfaces';
 import { InventoryItem, InvAction, InventoryObject, InventoryItemFlags, ItemsOptions, Flying, TileType } from '../common/interfaces';
 import { addOneItemToInventory, getInventoryItemById, getInventorySlotsCount, getItemFromHoldable } from '../common/inventory';
 import { logger } from './logger';
-import { INV_DESPAWN_TIME } from '../common/constants';
+import { INV_DESPAWN_TIME, SWAP_TIMEOUT } from '../common/constants';
 import { saySystem } from './chat';
 import { World } from './world';
 import { holdItem, unholdItem } from './playerUtils';
@@ -110,6 +110,9 @@ export function inventoryItemUse(client: IClient, inventoryItemPos: number) {
 
 	switch (createItemMethod.invAction) {
 		case  InvAction.Hold:
+			if (Date.now() - client.lastSwap < SWAP_TIMEOUT) {
+				return;
+			}
 			const holdable = createItemMethod.holdableType;
 			if (client.pony.options && client.pony.options.hold) {
 

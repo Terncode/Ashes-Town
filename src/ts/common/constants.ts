@@ -90,7 +90,7 @@ export const UNHIDE_TIMEOUT = HOUR;
 export const MIN_HIDE_TIME = HOUR;
 export const MAX_HIDE_TIME = 10 * DAY;
 
-export const SWAP_TIMEOUT = 1000;
+export const SWAP_TIMEOUT = SECOND * 2;
 export const MAP_LOAD_SAVE_TIMEOUT = 5000;
 
 export const HIDES_PER_PAGE = 20;
