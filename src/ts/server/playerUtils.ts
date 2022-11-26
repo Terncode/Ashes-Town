@@ -130,6 +130,7 @@ export function createClient(
 	client.character = character;
 	client.pony = pony;
 	client.map = defaultMap;
+	client.map.clientCount++;
 	client.isSwitchingMap = false;
 	client.inventory = createClientInventory(client, inventoriesHandler);
 	client.money = createMoneyHandler(client);

@@ -186,7 +186,7 @@ function getClientCountOnMainMap(world: World) {
 	let count = 0;
 	const map = world.getMainMap();
 
-	for (const client of world.clients) {
+	for (const client of world.activeClients.clients) {
 		if (client.map === map) {
 			count++;
 		}
@@ -211,9 +211,9 @@ export const createGetServerState =
 				dead: false,
 				shutdown: live.shutdown,
 				maps: world.maps.length,
-				online: world.clients.length,
+				online: world.activeClients.clients.length,
 				onMain: getClientCountOnMainMap(world),
-				queued: world.joinQueue.length,
+				queued: world.joinQueue.clients.length,
 				settings: getSettings(),
 			});
 
@@ -360,7 +360,7 @@ export function createInternalApi(
 function getCountryStats(world: World): StatsTable {
 	return [
 		['country', 'users'],
-		...toPairs(groupBy(world.clients, c => c.country))
+		...toPairs(groupBy(world.activeClients.clients, c => c.country))
 			.map(([key, value]) => ({ key, count: value.length }))
 			.sort((a, b) => b.count - a.count)
 			.map(({ key, count }) => [key, count.toString()]),
@@ -373,7 +373,7 @@ function getSupportStats(world: World): StatsTable {
 	let letAndConstYes = 0;
 	let letAndConstNo = 0;
 
-	for (const client of world.clients) {
+	for (const client of world.activeClients.clients) {
 		if (client.supportsWasm) {
 			wasmYes++;
 		} else {
@@ -408,7 +408,7 @@ function getMapStats(world: World): StatsTable {
 				map.id,
 				map.instance || '',
 				entities.toString(),
-				`${world.clients.reduce((sum, c) => sum + (c.map === map ? 1 : 0), 0).toString()} (d${map.clientCount})`,
+				`${world.activeClients.clients.reduce((sum, c) => sum + (c.map === map ? 1 : 0), 0).toString()} (d${map.clientCount})`,
 				`${(memory / 1024).toFixed()} kb`,
 			];
 		}),

@@ -67,6 +67,7 @@ import { random } from '../lodash';
 import { isWalkable } from '../common/walkable';
 import { AIcontroller } from './controllers/aiController';
 import { PlayerTradeService } from './services/playerTradeService';
+import { QuickClientAccess } from './serverUtils';
 
 interface MapSwitch {
 	map: ServerMap;
@@ -97,9 +98,8 @@ export class World {
 	options = {
 		restoreTerrain: !DEVELOPMENT,
 	};
-	clients: IClient[] = [];
-	clientsByAccount = new Map<string, IClient>();
-	joinQueue: IClient[] = [];
+	activeClients = new QuickClientAccess();
+	joinQueue = new QuickClientAccess();
 	mapSwitchQueue: MapSwitch[] = [];
 	now = 0;
 	start = 0;
@@ -225,7 +225,7 @@ export class World {
 	private updateWorldState() {
 		const state = this.getState();
 
-		for (const client of this.clients) {
+		for (const client of this.activeClients.clients) {
 			client.worldState(state, false);
 		}
 	}
@@ -249,10 +249,6 @@ export class World {
 				console.error(`Entity already added to the world ${getEntityTypeName(entity.type)} [${entity.id}]`);
 			}
 		}
-		if (entity.client) {
-			//map.clientCount++;
-		}
-
 
 		entity.id = entity.id || this.getNewEntityId();
 		entity.timestamp = this.now / 1000;
@@ -273,9 +269,6 @@ export class World {
 		if (entity.despawnTimeout) {
 			clearTimeout(entity.despawnTimeout);
 			entity.despawnTimeout = undefined;
-		}
-		if (entity.client && removed) {
-			//map.clientCount--;
 		}
 
 		this.entityById.delete(entity.id);
@@ -333,7 +326,6 @@ export class World {
 		unsubscribeFromAllRegions(client, false);
 
 		if (client.pony.region) {
-			//client.map.clientCount--;
 			removeFromRegion(client.pony, client.pony.region, client.map);
 		}
 
@@ -343,7 +335,9 @@ export class World {
 		resetClientUpdates(client);
 
 		client.mapState(getMapInfo(map), map.state);
+		client.map.clientCount--;
 		client.map = map;
+		client.map.clientCount++;
 		client.pony.x = x;
 		client.pony.y = y;
 		client.safeX = x;
@@ -359,7 +353,6 @@ export class World {
 		bindMapUndoRedo(client, map, !!this.server.flags.editor);
 
 		addToRegion(client.pony, getRegionGlobal(map, x, y), map);
-		//map.clientCount++;
 		fixPosition(client.pony, map, x, y, true);
 		this.freezeService.clientConnectOrMapChange(client);
 		client.reporter.systemLog(`Switched map to [${client.map.id}]`);
@@ -443,7 +436,7 @@ export class World {
 		timingEnd();
 
 		timingStart('updateCamera + updateSubscriptions');
-		for (const client of this.clients) {
+		for (const client of this.activeClients.clients) {
 			if (updateClientCamera(client)) {
 				unsubscribeFromOutOfRangeRegions(client);
 				subscribeToRegionsInRange(client);
@@ -476,7 +469,7 @@ export class World {
 		timingEnd();
 
 		timingStart('timeoutEntityExpression + inTheAirDelay');
-		for (const client of this.clients) {
+		for (const client of this.activeClients.clients) {
 			// timeout expressions
 			if (client.pony.exprTimeout && client.pony.exprTimeout < now) {
 				setEntityExpression(client.pony, undefined); // NOTE: creates updates
@@ -538,7 +531,7 @@ export class World {
 		let totalSays = 0;
 
 		timingStart(`send updates`);
-		for (const client of this.clients) {
+		for (const client of this.activeClients.clients) {
 			const { updateQueue, regionUpdates, saysQueue, unsubscribes, subscribes } = client;
 			const updateBuffer = updateQueue.offset ? getWriterBuffer(updateQueue) : null;
 			const total = updateQueue.offset + regionUpdates.length + saysQueue.length + unsubscribes.length + subscribes.length;
@@ -563,7 +556,7 @@ export class World {
 
 		timingStart('joinQueuedClients');
 		if (Date.now() < (started + (1000 / SERVER_FPS))) {
-			for (let i = 0; i < JOINS_PER_UPDATE && this.joinQueue.length > 0; i++) {
+			for (let i = 0; i < JOINS_PER_UPDATE && this.joinQueue.clients.length > 0; i++) {
 				this.joinClientToWorld(this.joinQueue.shift()!); // NOTE: creates adds
 			}
 		}
@@ -576,7 +569,7 @@ export class World {
 		timingEnd();
 
 		const { sent, received, sentPackets, receivedPackets } = this.socketStats.stats();
-		updateWorldPerfStats(statsStart, this.clients.length, movingEntities, regionsCount, mapsCount, this.joinQueue.length,
+		updateWorldPerfStats(statsStart, this.activeClients.clients.length, movingEntities, regionsCount, mapsCount, this.joinQueue.clients.length,
 			controllersCount, clientsWithAdds, clientsWithUpdates, clientsWithSays, totalSays,
 			sent, received, sentPackets, receivedPackets);
 	}
@@ -608,9 +601,11 @@ export class World {
 		timingEnd();
 
 		timingStart('kick afk clients');
-		for (const client of this.clients) {
+		for (const client of this.activeClients.clients) {
 			if (client.dead && now - client.dead > AFK_DEAD_TIMEOUT) {
+				client.map.clientCount--;
 				client.map = this.publicMaps.main;
+				client.map.clientCount++;
 				this.resetToSpawn(client);
 				this.kick(client, 'afk on death screen');
 			} else 	if ((now - client.lastPacket) > this.getClientAfkTimeout(client) /*&& client.mod < RoleState.Op*/) {
@@ -620,8 +615,8 @@ export class World {
 		timingEnd();
 
 		timingStart('send queue status (join)');
-		for (let i = 0; i < this.joinQueue.length; i++) {
-			this.joinQueue[i].queue(i + 1);
+		for (let i = 0; i < this.joinQueue.clients.length; i++) {
+			this.joinQueue.clients[i].queue(i + 1);
 		}
 		timingEnd();
 
@@ -732,24 +727,22 @@ export class World {
 		const tokenId = client.tokenId;
 		const accountId = client.accountId;
 
-		function findClientsToKick(clients: IClient[]) {
-			return clients.filter(c => c.tokenId === tokenId || c.accountId === accountId);
-		}
-
 		const clientsToKick = [
-			...findClientsToKick(this.clients),
-			...findClientsToKick(this.joinQueue),
+			this.activeClients.getClientByTokenOrAccountId(tokenId!) || this.activeClients.getClientByTokenOrAccountId(accountId),
+			this.joinQueue.getClientByTokenOrAccountId(tokenId!) || this.joinQueue.getClientByTokenOrAccountId(accountId)
 		];
 
 		for (const client of clientsToKick) {
-			const reason = client.tokenId === tokenId ? 'kicked [joining again]' : 'kicked [alone on ip]';
-			this.kick(client, reason, LeaveReason.None, true);
+			if (client) {
+				const reason = client.tokenId === tokenId ? 'kicked [joining again]' : 'kicked [alone on ip]';
+				this.kick(client, reason, LeaveReason.None, true);
+			}
 		}
 
 		// TODO: wait for all clients to be kicked before adding to the queue
 		//       another queue before joinQueue
 
-		this.joinQueue.push(client);
+		this.joinQueue.pushClient(client);
 	}
 	joinClientToWorld(client: IClient) {
 		timingStart('joinClientToWorld()');
@@ -767,8 +760,7 @@ export class World {
 
 		client.myEntity(client.pony.id, client.characterName, client.character.info!, client.characterId, client.pony.crc || 0);
 
-		this.clients.push(client);
-		this.clientsByAccount.set(client.accountId, client);
+		this.activeClients.pushClient(client);
 		this.partyService.clientConnected(client);
 		this.hidingService.connected(client);
 
@@ -792,8 +784,9 @@ export class World {
 
 		client.pony.x = roundPositionXMidPixel(client.pony.x);
 		client.pony.y = roundPositionYMidPixel(client.pony.y);
+		client.map.clientCount--;
 		client.map = map;
-
+		client.map.clientCount++;
 		centerCameraOn(client.camera, client.pony);
 
 		client.worldState(this.getState(), true);
@@ -842,7 +835,7 @@ export class World {
 
 		const visibleOnlineFriends: IClient[] = [];
 
-		for (const c of this.clients) {
+		for (const c of this.activeClients.clients) {
 			if (c.selected && c.selected.client && c.selected.client.accountId === client.accountId) {
 				c.updateSelection(c.selected.id, client.pony.id);
 			}
@@ -873,11 +866,12 @@ export class World {
 		}
 
 		// TEMP: duplicate pony bug
+		// Should be fixed?
 		if (client.map.instance) {
 			for (const region of client.map.regions) {
 				for (const entity of region.entities) {
 					if (entity.client !== undefined && entity !== client.pony && entity.client.accountId === client.accountId) {
-						const sameClients = this.clients.filter(c => c.accountId === client.accountId).length;
+						const sameClients = this.activeClients.clients.filter(c => c.accountId === client.accountId).length;
 
 						client.reporter.systemLog(`Client pony already on map ` +
 							`(old: ${entity.id}, new: ${client.pony.id}, sameClients: ${sameClients})`);
@@ -895,7 +889,7 @@ export class World {
 			return undefined;
 		} else {
 			const byPonyId = (c: IClient) => c.pony.id === entityId;
-			return this.clients.find(byPonyId) || this.offlineClients.find(byPonyId);
+			return this.activeClients.clients.find(byPonyId) || this.offlineClients.find(byPonyId);
 		}
 	}
 	private removeEntityFromAnyMap(entity: ServerEntity) {
@@ -935,9 +929,8 @@ export class World {
 		}
 
 		unsubscribeFromAllRegions(client, true);
-		removeItem(this.joinQueue, client);
-		removeItem(this.clients, client);
-		this.clientsByAccount.delete(client.accountId);
+		this.joinQueue.removeClient(client);
+		this.activeClients.removeClient(client);
 		const existing = this.offlineClients.find(c => c.accountId === client.accountId && c.characterId === client.characterId);
 		if (existing) {
 			removeItem(this.offlineClients, existing);
@@ -964,10 +957,10 @@ export class World {
 	}
 	kick(client: IClient | undefined, leaveReason = 'kicked', reason = LeaveReason.None, force = false, reasonString?: string) {
 		if (client) {
-			if (!includes(this.joinQueue, client)) {
+			if (!this.joinQueue.has(client)) {
 				client.actionParam(-1, Action.KickReason, undefined, reasonString);
 			}
-			removeItem(this.joinQueue, client);
+			this.joinQueue.removeClient(client);
 			this.notifications.rejectAll(client);
 			this.leaveClient(client);
 			client.leaveReason = leaveReason;
@@ -987,9 +980,13 @@ export class World {
 		return !!client;
 	}
 	kickAll() {
-		this.clients.slice().forEach(c => this.kick(c, 'kickAll'));
-		this.joinQueue.slice().forEach(c => c.disconnect());
-		this.joinQueue = [];
+		for (const client of [...this.activeClients.clients]) {
+			this.kick(client, 'kickAll');
+		}
+		for (const client of [...this.joinQueue.clients]) {
+			client.disconnect();
+			this.joinQueue.removeClient(client);
+		}
 	}
 	kickByAccount(accountId: string, reason?: string) {
 		const action = reason ? LeaveReason.Custom : undefined;
@@ -1006,7 +1003,7 @@ export class World {
 		if (client) {
 			this.updateClientAccount(client, account);
 
-			for (const c of this.clients) {
+			for (const c of this.activeClients.clients) {
 				if (c.mod && c.selected === client.pony) {
 					pushUpdateEntityToClient(c, { entity: client.pony, flags: UpdateFlags.Options, options: { modInfo: getModInfo(client, c, this.freezeService) } });
 				}
@@ -1059,12 +1056,12 @@ export class World {
 	}
 	// update notification
 	notifyUpdate() {
-		for (const client of this.clients) {
+		for (const client of this.activeClients.clients) {
 			this.notifications.addNotification(client, updateNotification());
 		}
 	}
 	saveClientStates() {
-		for (const client of this.clients) {
+		for (const client of this.activeClients.clients) {
 			createAndUpdateCharacterState(client, this.server);
 		}
 	}
@@ -1259,17 +1256,17 @@ export function findAllOnlineFriends(world: World, client: IClient) {
 }
 
 export function findClientByAccountId(world: World, accountId: string) {
-	return world.clientsByAccount.get(accountId);
+	return world.activeClients.getClientByAccountId(accountId);
 }
 
 export function findClientByCharacterId(world: World, characterId: string) {
-	return world.clients.find(c => c.characterId === characterId);
+	return world.activeClients.clients.find(c => c.characterId === characterId);
 }
 
 export function findClientsAroundAccountId(world: World, accountId: string): AroundEntry[] {
 	const client = findClientByAccountId(world, accountId);
 
-	return client ? world.clients
+	return client ? world.activeClients.clients
 		.filter(c => c !== client && c.map === client.map)
 		.map(c => ({
 			account: c.accountId,

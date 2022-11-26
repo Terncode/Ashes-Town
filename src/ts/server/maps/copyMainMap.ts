@@ -2322,7 +2322,7 @@ export function createCopyMainMap(world: World): ServerMap {
 									case 'interactableInterface': {
 										// send update to reconnected client insted of offline one
 										return (buffer: any) => {
-											const current = world.clients.find(c => c.accountId === client.accountId) || client;
+											const current = world.activeClients.getClientByTokenOrAccountId(client.accountId) || client;
 											const selfBuffer = decodeIntractableInterface(buffer) as unknown as PlayerTradeIntractableInterface;
 											selfBuffer.data.receiver = selfBuffer.data.sender;
 											current.interactableInterface(encodeIntractableInterface(selfBuffer));

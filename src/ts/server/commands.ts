@@ -758,8 +758,8 @@ export function createCommands(world: World): Command[] {
 				flags: NotificationFlags.Ok,
 			};
 
-			for (let i = 0; i < world.clients.length; i++) {
-				const reciver = world.clients[i];
+			for (let i = 0; i < world.activeClients.clients.length; i++) {
+				const reciver = world.activeClients.clients[i];
 				const id = notifications.addNotification(reciver, {
 					...templateObject,
 					accept : () => {
@@ -980,7 +980,7 @@ export function createCommands(world: World): Command[] {
 					interval = undefined;
 				} else {
 					interval = setInterval(() => {
-						if (includes(world.clients, client)) {
+						if (includes(world.activeClients.clients, client)) {
 							const message = range(random(1, 10)).map(() => randomString(random(1, 10))).join(' ');
 							sayToEveryone(client, message, message, MessageType.Chat, settings);
 						} else {

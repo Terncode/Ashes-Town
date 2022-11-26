@@ -33,7 +33,7 @@ export class CollectableController implements Controller {
 		if (this.active()) {
 			let limit = this.limit;
 			if (this.scaleFactor !== undefined) {
-				const clientsOnMap = this.world.clients.filter(c => c.map === this.map);
+				const clientsOnMap = this.world.activeClients.clients.filter(c => c.map === this.map);
 				limit = Math.floor(clientsOnMap.length * this.scaleFactor + this.limit);
 			}
 			for (let i = 0; i < this.tries; i++) {

@@ -131,10 +131,13 @@ export class ServerActions implements IServerActions, SocketServer {
 	}
 	async disconnected() {
 		if (this.client.dead) {
+			this.client.map.clientCount--;
 			this.client.map = this.world.publicMaps.main;
+			this.client.map.clientCount++;
 			this.client.health.set(MAX_HEALTH);
 			this.world.resetToSpawn(this.client);
 		}
+		this.client.map.clientCount--;
 
 		const state = createCharacterState(this.pony, this.client.map, this.client.health.current);
 
@@ -358,7 +361,7 @@ export class ServerActions implements IServerActions, SocketServer {
 							this.world.removeEntityFromSomeMap(entity);
 						} else if (this.client.mod) {
 							const ownership = entity.options.ownership;
-							const target = this.world.clients.find(c => c.accountId === ownership);
+							const target = this.world.activeClients.getClientByAccountId(ownership);
 							if (target) {
 								removeItem(target.placedEntities, entity);
 								this.world.removeEntityFromSomeMap(entity);
@@ -478,7 +481,7 @@ export class ServerActions implements IServerActions, SocketServer {
 							addMapEditCooldown(this.client, SECOND * 2, now);
 						} else if (this.client.mod) {
 							const ownership = entity.options.ownership;
-							const target = this.world.clients.find(c => c.accountId === ownership);
+							const target = this.world.activeClients.getClientByAccountId(ownership);
 							const entities = flatten(this.map.regions.map(r => r.entities));
 							if (target) {
 								if (canPlaceFireEntity(point(param.x, param.y), this.pony, this.client.accountId, this.map, entities)) {

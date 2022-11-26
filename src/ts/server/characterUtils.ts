@@ -398,7 +398,7 @@ function isCopyingCharacter(client: IClient, world: World, character: ICharacter
 			return true;
 		}
 	}
-	const victims = world.clients.filter(c => c !== client && c.map === client.map && distance(client.pony, c.pony) < COPY_DISTANCE);
+	const victims = world.activeClients.clients.filter(c => c !== client && c.map === client.map && distance(client.pony, c.pony) < COPY_DISTANCE);
 	for (const victim of victims) {
 		const score = getScore(clientPonyInfo, character.info, victim);
 		if (score > COPY_MATCH) {

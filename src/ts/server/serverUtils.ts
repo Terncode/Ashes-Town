@@ -7,7 +7,7 @@ import { IAccount, ICharacter, IAuth } from './db';
 import { TokenService, TokenData, ServerEntity, ServerMap, IClient } from './serverInterfaces';
 import { AccountFlags, AccountState, CharacterFlags, InternalGameServerState } from '../common/adminInterfaces';
 import { supporterData, isPastSupporter } from '../common/adminUtils';
-import { hasFlag, cloneDeep, formatISODate } from '../common/utils';
+import { hasFlag, cloneDeep, formatISODate, removeItem } from '../common/utils';
 import * as paths from './paths';
 import { World } from './world';
 import { deathgripGhost, getEntityType, halloweenGhoul, halloweenGhoulFlipped, spawnPole, trigger2x2 } from '../common/entities';
@@ -283,4 +283,59 @@ export function getStateCounter(account: IAccount, counterType: keyof AccountSta
 		return value || 0;
 	}
 	return 0;
+}
+
+
+export class QuickClientAccess {
+	private _clients: IClient[] = [];
+	private mappedByAccountId = new Map<string, IClient>();
+	private mappedByTokenId = new Map<string, IClient>();
+	private set = new Set<IClient>();
+
+	getClientByAccountId(accountId: string) {
+		return this.mappedByAccountId.get(accountId);
+	}
+
+	getClientByTokenId(tokenId: string) {
+		return this.mappedByTokenId.get(tokenId);
+	}
+
+	getClientByTokenOrAccountId(id: string) {
+		return this.getClientByTokenId(id) || this.getClientByAccountId(id);
+	}
+
+	removeClient(client: IClient) {
+		removeItem(this._clients, client);
+		this.mappedByAccountId.delete(client.accountId);
+		this.mappedByTokenId.delete(client.tokenId!);
+		this.set.delete(client);
+	}
+
+	pushClient(client: IClient) {
+		const existingClient = this.mappedByAccountId.get(client.accountId) || this.mappedByTokenId.get(client.tokenId!);
+		if (existingClient) {
+			this.set.delete(existingClient);
+			client.reporter.danger('UNHANDLED: Client added to the same array!');
+		}
+		this._clients.push(client);
+		this.mappedByAccountId.set(client.accountId, client);
+		this.mappedByTokenId.set(client.tokenId!, client);
+		this.set.add(client);
+	}
+
+	has(client: IClient) {
+		return this.set.has(client);
+	}
+
+	shift() {
+		const client = this.clients.shift();
+		if (client) {
+			this.removeClient(client);
+		}
+		return client;
+	}
+
+	get clients() {
+		return this._clients;
+	}
 }
