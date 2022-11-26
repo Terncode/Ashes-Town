@@ -42,9 +42,9 @@ import { pickableInteraction } from './pickableIntractable';
 import { inventoryItemUse, inventoryItemRemove as invItemRemove, dropItemFromInventory as invItemDrop, inventoryStoreHoldableItem, moveItemInInventoryClient } from './inventoryServerUtils';
 import { warpInteraction } from '../common/warp';
 import { lBanMessageText, lCannotPlaceWhileMoving, lYouNeedToWait, lCannotPlaceFireEntity } from './localization/langServerActions';
-import { holdWeapons } from '../common/weapons/weaponCommon';
 import { PlayerTradeService } from './services/playerTradeService';
 import { decodePlayerTradeDeal, decodeTradeHash } from '../common/encoders/userInteractable';
+import { holdWeapons } from '../common/weapons';
 
 interface AddedEntity {
 	name: string;

@@ -35,7 +35,7 @@ import { dogDialogueFull, createRandomDialogue, } from '../dialogues';
 
 import { invWhiskey, invVodka, invMRE, invBanana, invApple, invPear, invMango, invMuffin, invLime, invCarrot, invLemon, invPizzaSpoiled, invMedicineCarex } from '../../common/inventory';
 import { Spawnable, ChaserBehavior, DeadlyChaseNPC } from '../npc/npcUtils/deadlyChaseNPC';
-import { holdWeapons } from '../../common/weapons/weaponCommon';
+import * as weapons from '../../common/weapons';
 import { createNPCSihayhamo } from '../npc/NPCSihayhamo';
 import { createNPCNitroExpress } from '../npc/NPCNitroExpress';
 import { createNPCCopperCaps } from '../npc/NPCCopperCaps';
@@ -5032,8 +5032,9 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.trigger4x3(9, 8));
 
 
-	const weapons = [holdWeapons.get(entities.wpnMeleeNpcGhoulbite.type)!];
-	if (!weapons[0]) throw new Error('Missing weapon');
+	const entityWeapons = [
+		weapons.wpnMeleeNPCGhoulbite
+	];
 
 	const spawnableGhoul: Spawnable = {
 		spawnables: [
@@ -5069,7 +5070,7 @@ export function createMainMap(world: World): ServerMap {
 		onDespawnEntity: entities.enemyDespawn,
 		onKillEntity: 	entities.enemyDeath,
 		onSpawnEntity: 	entities.enemySpawn,
-		weapons,
+		weapons: entityWeapons,
 		dropItems: [
 			{ inv: invBanana, chance: 22 },
 			{ inv: invApple, chance: 22 },
@@ -5090,7 +5091,7 @@ export function createMainMap(world: World): ServerMap {
 		onDespawnEntity: entities.enemyDespawn, // in case if it gets stuck it will despawn
 		onKillEntity: 	entities.enemyDeath,
 		onSpawnEntity: 	entities.enemySpawn,
-		weapons,
+		weapons: entityWeapons,
 		dropItems: [
 			{ inv: invMedicineCarex, chance: 33 },
 			{ inv: invPizzaSpoiled, chance: 50 },

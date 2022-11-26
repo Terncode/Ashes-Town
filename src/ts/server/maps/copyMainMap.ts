@@ -38,7 +38,7 @@ import { setInterval } from 'timers';
 import { compressPony, compressPonyString, decompressPony, decompressPonyString } from '../../common/compressPony';
 import { SeededMath } from '../seededMath';
 import { DEFINED_RANDOM_SEED } from '../../generated/seededRandom';
-import { holdWeapons } from '../../common/weapons/weaponCommon';
+
 import * as inv from '../../common/inventory';
 import { createTestHealthNPC } from '../npc/npcUtils/healthTestAi';
 import { ChaserBehavior, DeadlyChaseNPC, Spawnable } from '../npc/npcUtils/deadlyChaseNPC';
@@ -50,6 +50,7 @@ import { getNextToyOrExtra } from '../toys';
 import { encodeIntractableInterface, INTERACTION_CLOSE } from '../../common/encoders/interactableEncoder';
 import { createNpc } from '../npc/npcUtils/npcUtils';
 import { decodeIntractableInterface } from '../../common/encoders/interactableDecoder';
+import { wpnMeleeSledgehammer } from '../../common/weapons';
 
 const copyMainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'copy3.json'), 'utf8'));
 const mainMapTiles = deserializeTiles(copyMainMapData.tiles);
@@ -2217,8 +2218,6 @@ export function createCopyMainMap(world: World): ServerMap {
 		add(fromEt);
 		add(toEt);
 		add(sign);
-		const weapons = [holdWeapons.get(entities.sledgehammer.type)!];
-		if (!weapons[0]) throw new Error('Missing weapon');
 
 		const spawnable: Spawnable = {
 			spawnables: [
@@ -2246,7 +2245,7 @@ export function createCopyMainMap(world: World): ServerMap {
 			onDespawnEntity: entities.enemyDespawn, // in case if it gets stuck it will despawn
 			onKillEntity: 	entities.enemyDeath,
 			onSpawnEntity: 	entities.landmineExplosion,
-			weapons,
+			weapons: [wpnMeleeSledgehammer],
 			dropItems: [
 				{ inv: inv.invMeatStickEmpty, chance: 100 }
 			], // optional

@@ -19,7 +19,7 @@ import { hasFlag, point } from '../../common/utils';
 import { spawnGhoul } from '../serverUtils';
 import { placeInColumn } from '../mapBuildings';
 import { invWpnMeleeUniqueKrivbekhavi, invRose, invMRE, invBanana, invApple, invPear, invMango, invMuffin, invLime, invCarrot, invLemon, invMedicineCarex } from '../../common/inventory';
-import { holdWeapons } from '../../common/weapons/weaponCommon';
+import * as weapons from '../../common/weapons';
 import { ChaserBehavior, createTriggerPoint, DeadlyChaseNPC, Spawnable, SpawnableEntity } from '../npc/npcUtils/deadlyChaseNPC';
 
 //const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'sewersExpanded.json'), 'utf8'));
@@ -50,10 +50,29 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		return world.addEntity(entity, map);
 	}
 
-	const weaponsLow = [holdWeapons.get(entities.board1.type)!, holdWeapons.get(entities.board2.type)!, holdWeapons.get(entities.wrench.type)!, holdWeapons.get(entities.knife.type)!, holdWeapons.get(entities.baton.type)!, holdWeapons.get(entities.cleaver.type)!];
-	const weaponsMed = [holdWeapons.get(entities.combatKnife.type)!, holdWeapons.get(entities.combatKnifeBlood.type)!, holdWeapons.get(entities.sickle.type)!, holdWeapons.get(entities.baseballbat2.type)!, holdWeapons.get(entities.combatKnife.type)!];
-	const weaponsHigh = [holdWeapons.get(entities.hatchet1.type)!, holdWeapons.get(entities.hatchet2.type)!, holdWeapons.get(entities.machetev1.type)!, holdWeapons.get(entities.machetev2.type)!, holdWeapons.get(entities.fireaxe.type)!, holdWeapons.get(entities.sledgehammer.type)!];
-	const weaponGrip = holdWeapons.get(entities.wpnMeleeNPCGrippa.type);
+	const weaponsLow = [
+		weapons.wpnMeleeBoard1,
+		weapons.wpnMeleeBoard2,
+		weapons.wpnMeleeWrench,
+		weapons.wpnMeleeKnife,
+		weapons.wpnMeleeBaton,
+		weapons.wpnMeleeCleaver];
+	const weaponsMed = [
+		weapons.wpnMeleeCombatKnife,
+		weapons.wpnMeleeCombatKnifeBlood,
+		weapons.wpnMeleeSickle,
+		weapons.wpnMeleeBaseballbat2,
+		weapons.wpnMeleeCombatKnife
+	];
+	const weaponsHigh = [
+		weapons.wpnMeleeHatchet1,
+		weapons.wpnMeleeHatchet2,
+		weapons.wpnMeleeMachetev1,
+		weapons.wpnMeleeMachetev2,
+		weapons.wpnMeleeFireaxe,
+		weapons.wpnMeleeSledgehammer
+	];
+	const weaponGrip = weapons.wpnMeleeNPCGrippa;
 	//low tier: wrench, board1-2, poolcue, kitchen knife
 	//med tier: combat knife, combat knife2, sickle, bat with nails
 	//high tier: hatchet1-2, machete1-2, fireaxe, sledgehammer

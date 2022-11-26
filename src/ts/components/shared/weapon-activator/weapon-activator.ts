@@ -1,7 +1,7 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { PonyTownGame } from '../../../client/game';
 import { symGameMap } from '../../../common/symbols';
-import { holdWeapons } from '../../../common/weapons/weaponCommon';
+import { holdWeapons } from '../../../common/weapons';
 import { hasFlag } from '../../../common/utils';
 import { MapFlags } from '../../../common/interfaces';
 

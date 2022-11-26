@@ -49,7 +49,7 @@ import { MapType } from './interfaces';
 import { updateGunHold } from '../client/guns/gunsLogic';
 import { symGameMap, symPalettePonyInfo } from './symbols';
 import { random, sample } from '../lodash';
-import { holdWeapons } from './weapons/weaponCommon';
+import { holdWeapons } from './weapons';
 
 const flyY = 15;
 const lightExtentX = 100;
