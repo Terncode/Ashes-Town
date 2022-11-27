@@ -28,7 +28,7 @@ import { setEntityName, updateEntityOptions, setEntityAnimation, updateEntitySta
 import { toWorldX } from '../../common/positionUtils';
 import { deserializeTiles } from '../../common/compress';
 import * as ctrl from '../controllers';
-import { getCapsCounterClient, setCapsCounterClient, spawnGhoul } from '../serverUtils';
+import { getCapsCounterClient, spawnGhoul } from '../serverUtils';
 import { createSpeechDialogue } from '../dialogues';
 import { encryptInfo } from '../characterUtils';
 import { WallController } from '../controllers';
@@ -260,10 +260,9 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 
 	function CHEATER(_: any, client: IClient) {
-		const newValue = getCapsCounterClient(client) + 100;
-		setCapsCounterClient(client, newValue);
+		const newValue = client.money.get() + 100;
+		client.money.set(newValue);
 		saySystem(client, `${newValue} 🍀`);
-
 	}
 	// function CHEATER2(_: any, client: IClient) {
 	// 	if (client.account.state) {
