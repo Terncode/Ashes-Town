@@ -1,4 +1,4 @@
-import { last, repeat } from 'lodash';
+import { repeat } from 'lodash';
 import { toByteArray } from 'base64-js';
 import { encodeString } from 'ag-sockets/dist/utf8';
 import { PonyOptions, EntityState, UpdateFlags, PonyInfoNumber } from '../common/interfaces';
@@ -59,15 +59,13 @@ export async function updateCharacterState(characterId: string, serverId: string
 }
 
 export function getLastState(characterId: string, accountId: string, world: World): CharacterState | undefined {
-	const byAccountAndCharacterId = (c: IClient) => c.accountId === accountId && c.characterId === characterId;
-
 	// const online = world.clients.find(byAccountAndCharacterId);
 	// if (online) {
 	// 	return online.characterState;
 	// }
-	const offlines =  world.offlineClients.filter(byAccountAndCharacterId);
-	if (offlines.length) {
-		return last(offlines)!.characterState;
+	const offline =  world.offlineClients.getClientByCharacterId(accountId, characterId);
+	if (offline) {
+		return offline.characterState;
 	}
 
 	return undefined;
@@ -207,7 +205,7 @@ const COPY_DISTANCE = 20;
 const COPY_DETECTION = SECOND * 30;
 const COPY_MATCH = 0.5; // 80%
 export async function swapCharacter(client: IClient, world: World, query: MongoQuery<ICharacter>) {
-	const { server, offlineClients } = world;
+	const { server, offlineClients, activeClients } = world;
 	if (client.isSwitchingMap)
 		return;
 
@@ -226,7 +224,7 @@ export async function swapCharacter(client: IClient, world: World, query: MongoQ
 		return;
 	}
 	const updateOffline = () => {
-		const offlineClient = offlineClients.find(c => c.accountId === client.accountId && c.characterId === client.characterId);
+		const offlineClient = offlineClients.getClientByCharacterId(client.accountId, client.characterId);
 		if (offlineClient) {
 			offlineClient.pony.options = client.pony.options;
 			// Cloning is necessary to prevent overwriting
@@ -284,13 +282,16 @@ export async function swapCharacter(client: IClient, world: World, query: MongoQ
 	removeTheFence(client);
 	updateOffline(); //updating before swap
 	const state = createCharacterState(client.pony, client.map, client.health.current);
+
 	updateCharacterState(client.characterId, server.id, state)
 		.catch(logger.error);
 	Character.updateOne({ _id: character._id }, { lastUsed: new Date() }).exec()
 		.catch(logger.error);
+	const oldCharacterId = client.characterId;
 	updateClientCharacter(client, character);
+	activeClients.updateClientByCharacterId(client, oldCharacterId);
 	updatePony(client.pony, client.account, client.character);
-	updatePonyFromState(client.pony, getCharacterState(character, server.id, client.map));
+	updatePonyFromState(client.pony, getCharacterState(character, server.id, client.map));//
 	const options = client.pony.options as PonyOptions;
 	if (!options.tag) {
 		options.tag = undefined;
@@ -313,6 +314,7 @@ export async function swapCharacter(client: IClient, world: World, query: MongoQ
 	td.accountId = client.characterId;
 
 	client.pony.state &= ~EntityState.Magic;
+	console.log(client.pony.id);
 
 	if (!isDrunk(options.drunk || 0) && isDrunkSittingState(client.pony.state)) {
 		updateEntityState(client.pony, setPonyState(client.pony.state, EntityState.PonySitting));

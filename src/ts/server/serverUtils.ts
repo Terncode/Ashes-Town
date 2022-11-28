@@ -286,11 +286,15 @@ export function getStateCounter(account: IAccount, counterType: keyof AccountSta
 }
 
 
-export class QuickClientAccess {
+export class ClientsMapper {
 	private _clients: IClient[] = [];
 	private mappedByAccountId = new Map<string, IClient>();
 	private mappedByTokenId = new Map<string, IClient>();
-	private set = new Set<IClient>();
+	private mappedByCharacterId = new Map<string, IClient>();
+	private mappedByPonyId = new Map<number, IClient>();
+	private clientSet = new Set<IClient>();
+	private duplicated = new Map<string, Set<IClient>>();
+	constructor(private allowDuplicates = false) {}
 
 	getClientByAccountId(accountId: string) {
 		return this.mappedByAccountId.get(accountId);
@@ -300,31 +304,87 @@ export class QuickClientAccess {
 		return this.mappedByTokenId.get(tokenId);
 	}
 
+	getClientByCharacterId(accountId: string, characterId: string) {
+		const client = this.mappedByCharacterId.get(characterId);
+		if (client && client.accountId === accountId) {
+			return client;
+		}
+		return undefined;
+	}
+
+	updateClientByCharacterId(client: IClient, oldId: string) {
+		const foundClient = this.mappedByCharacterId.get(oldId);
+		console.log(!!foundClient, oldId, client.characterId);
+		if (foundClient?.accountId === client.accountId) {
+			this.mappedByCharacterId.delete(oldId);
+			this.mappedByCharacterId.set(client.characterId, client);
+		} else {
+			client.reporter.systemLog('Character id on client that they do not own');
+		}
+	}
+
 	getClientByTokenOrAccountId(id: string) {
 		return this.getClientByTokenId(id) || this.getClientByAccountId(id);
 	}
 
+	getClientByPonyId(ponyId: number) {
+		return this.mappedByPonyId.get(ponyId);
+	}
+
 	removeClient(client: IClient) {
 		removeItem(this._clients, client);
+		this.clientSet.delete(client);
+		if (this.duplicated) {
+			const set = this.duplicated.get(client.accountId);
+			if (set) {
+				set.delete(client);
+
+				this.mappedByTokenId.delete(client.tokenId!);
+				this.mappedByCharacterId.delete(client.characterId!);
+				if (client.pony.id) {
+					this.mappedByPonyId.delete(client.pony.id);
+				}
+				if (set.size > 0) {
+					return;
+				} else {
+					this.duplicated.delete(client.accountId);
+				}
+			}
+		}
+
 		this.mappedByAccountId.delete(client.accountId);
 		this.mappedByTokenId.delete(client.tokenId!);
-		this.set.delete(client);
+		this.mappedByCharacterId.delete(client.characterId!);
+		if (client.pony.id) {
+			this.mappedByPonyId.delete(client.pony.id);
+		}
 	}
 
 	pushClient(client: IClient) {
-		const existingClient = this.mappedByAccountId.get(client.accountId) || this.mappedByTokenId.get(client.tokenId!);
-		if (existingClient) {
-			this.set.delete(existingClient);
-			client.reporter.danger('UNHANDLED: Client added to the same array!');
+		if (this.allowDuplicates) {
+			const set = this.duplicated.get(client.accountId) || new Set();
+			set.add(client);
+			this.duplicated.set(client.accountId, set);
+		} else {
+			const existingClient = this.mappedByAccountId.get(client.accountId) || this.mappedByTokenId.get(client.tokenId!);
+			if (existingClient) {
+				this.clientSet.delete(existingClient);
+				client.reporter.danger('UNHANDLED: Client added to the same array!');
+			}
 		}
+
 		this._clients.push(client);
 		this.mappedByAccountId.set(client.accountId, client);
 		this.mappedByTokenId.set(client.tokenId!, client);
-		this.set.add(client);
+		this.mappedByCharacterId.set(client.characterId, client);
+		if (client.pony.id) {
+			this.mappedByPonyId.set(client.pony.id, client);
+		}
+		this.clientSet.add(client);
 	}
 
 	has(client: IClient) {
-		return this.set.has(client);
+		return this.clientSet.has(client);
 	}
 
 	shift() {

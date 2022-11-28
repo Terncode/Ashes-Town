@@ -1,9 +1,9 @@
 import { getWriterBuffer } from 'ag-sockets';
-import { remove, compact } from 'lodash';
+import { compact } from 'lodash';
 import {
 	TileType, WorldState, Season, Holiday, WorldStateFlags, LeaveReason, NotificationFlags, UpdateFlags, Action, counterNow, Weather, WallType, Rect
 } from '../common/interfaces';
-import { removeItem, distance, clamp, randomPoint, includes, fromNow, attachDebugMethod, } from '../common/utils';
+import { distance, clamp, randomPoint, includes, fromNow, attachDebugMethod, } from '../common/utils';
 import { HOUR_LENGTH, DAY_LENGTH } from '../common/timeUtils';
 import {
 	AFK_TIMEOUT, MAP_DISCARD_TIMEOUT, JOINS_PER_UPDATE, REMOVE_INTERVAL, REMOVE_TIMEOUT,
@@ -67,7 +67,7 @@ import { random } from '../lodash';
 import { isWalkable } from '../common/walkable';
 import { AIcontroller } from './controllers/aiController';
 import { PlayerTradeService } from './services/playerTradeService';
-import { QuickClientAccess } from './serverUtils';
+import { ClientsMapper } from './serverUtils';
 
 interface MapSwitch {
 	map: ServerMap;
@@ -98,15 +98,15 @@ export class World {
 	options = {
 		restoreTerrain: !DEVELOPMENT,
 	};
-	activeClients = new QuickClientAccess();
-	joinQueue = new QuickClientAccess();
+	activeClients = new ClientsMapper();
+	joinQueue = new ClientsMapper();
 	mapSwitchQueue: MapSwitch[] = [];
 	now = 0;
 	start = 0;
 	inventories: InventoriesHandler;
 	// mapPools = new Map<string, Pool<ServerMap>>();
 	private maxId = 0 >>> 0;
-	offlineClients: IClient[] = []; // TODO: Optimize....
+	offlineClients = new ClientsMapper(true);
 	private baseTime = 0;
 	aiController = new AIcontroller();
 	private entityById = new Map<number, ServerEntity>();
@@ -563,7 +563,7 @@ export class World {
 		timingEnd();
 
 		timingStart(`cleanupOfflineClients`);
-		this.cleanupOfflineClients();
+		this.cleanupOfflineClients(now);
 		timingEnd();
 
 		timingEnd();
@@ -707,15 +707,22 @@ export class World {
 		return AFK_TIMEOUT.default;
 	}
 	// clients
-	private lastCleanup = 0;
-	private cleanupOfflineClients() {
-		const now = Date.now();
+	private lastOfflineCleanup = 0;
+	private cleanupOfflineClients(now: number) {
+		if ((now - this.lastOfflineCleanup) > REMOVE_INTERVAL) {
 
-		if ((now - this.lastCleanup) > REMOVE_INTERVAL) {
-			this.lastCleanup = now;
+			this.lastOfflineCleanup = now;
 			const removeFrom = now - REMOVE_TIMEOUT;
-
-			remove(this.offlineClients, c => c.offline && !c.party && c.offlineAt && c.offlineAt.getTime() < removeFrom);
+			const removes: IClient[] = [];
+			for (let i = 0; i < this.offlineClients.clients.length; i++) {
+				const c = this.offlineClients.clients[i];
+				if (c.offline && !c.party && c.offlineAt && c.offlineAt.getTime() < removeFrom) {
+					removes.push(c);
+				}
+			}
+			for (let i = 0; i < removes.length; i++) {
+				this.offlineClients.removeClient(removes[i]);
+			}
 		}
 	}
 	joinClientToQueue(client: IClient) {
@@ -888,8 +895,7 @@ export class World {
 		if (entityId === 0) {
 			return undefined;
 		} else {
-			const byPonyId = (c: IClient) => c.pony.id === entityId;
-			return this.activeClients.clients.find(byPonyId) || this.offlineClients.find(byPonyId);
+			return this.activeClients.getClientByPonyId(entityId) || this.activeClients.getClientByPonyId(entityId);
 		}
 	}
 	private removeEntityFromAnyMap(entity: ServerEntity) {
@@ -931,11 +937,11 @@ export class World {
 		unsubscribeFromAllRegions(client, true);
 		this.joinQueue.removeClient(client);
 		this.activeClients.removeClient(client);
-		const existing = this.offlineClients.find(c => c.accountId === client.accountId && c.characterId === client.characterId);
+		const existing = this.offlineClients.getClientByCharacterId(client.accountId, client.characterId);
 		if (existing) {
-			removeItem(this.offlineClients, existing);
+			this.offlineClients.removeClient(existing);
 		}
-		this.offlineClients.push(client);
+		this.offlineClients.pushClient(client);
 
 		const index = this.mapSwitchQueue.findIndex(x => x.client === client);
 

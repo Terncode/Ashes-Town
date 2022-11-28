@@ -86,7 +86,7 @@ export const createGetClientData =
 					connectedTime: client.connectedTime,
 					accountSettings: client.accountSettings,
 					selected: client.selected ? (world.getEntityById(client.selected.id)?.client?.accountId) : null,
-					offlineClientsCount: world.offlineClients.filter(e => e.accountId === accountId).length,
+					offlineClientsCount: world.offlineClients.clients.filter(e => e.accountId === accountId).length,
 				};
 			}
 			return {};
