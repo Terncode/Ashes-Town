@@ -46,12 +46,12 @@ export class DeathScreen implements OnInit, OnDestroy {
 	get respawnTime() {
 		const res = RESPAWN_TIME - (Date.now() - this.buttonEnable);
 		if (res <= 0) return '';
-		return ` (${Math.round(res / 1000)}${this.getLang(lSecondShort)}})`;
+		return ` (${Math.round(res / 1000)}${this.getLang(lSecondShort)})`;
 	}
 	get quitTimer() {
 		const res = AFK_DEAD_TIMEOUT - (Date.now() - this.kickTimeout);
 		if (res <= 0) return '';
-		return ` (${Math.round(res / 1000)}${this.getLang(lSecondShort)}})`;
+		return ` (${Math.round(res / 1000)}${this.getLang(lSecondShort)})`;
 	}
 
 	async respawn() {
