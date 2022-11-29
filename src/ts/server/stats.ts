@@ -192,7 +192,9 @@ export class StatsTracker {
 			try {
 				fs.mkdirSync(path.dirname(this.statsPath), { recursive: true });
 			} catch (e) {
-				if (e.code !== 'EEXIST') throw e;
+				if(e && typeof e === 'object') {
+					if ((e as any).code !== 'EEXIST') throw e;
+				}
 			}
 			fs.writeFileSync(this.statsPath, encodeCSV(statsHeaders), { encoding: 'utf8' });
 		}

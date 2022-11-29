@@ -8,7 +8,7 @@ import {
 	FakeEntity, SelectFlags, WorldMap, MapType, MapFlags, GraphicsQuality, WeatherDetails, Expression, Iris, ExpressionExtra, Point, ServerFlags, Action, RoleState, InventoryObject, LeftToggleSubscription, IntractableInterface, DeathScreen
 } from '../common/interfaces';
 import {
-	clamp, lengthOfXY, setFlag, hasFlag, point, toInt, lerpColor, distance, removeItem, attachDebugMethod
+	clamp, lengthOfXY, setFlag, hasFlag, point, toInt, lerpColor, distance, removeItem, attachDebugMethod, isErrorAlike
 } from '../common/utils';
 import {
 	OFFLINE_PONY, MAX_SCALE, SUPPORTER_PONY, DISCORD_PONY, HOUR, MIN_SCALE, CAMERA_WIDTH_MIN, CAMERA_WIDTH_MAX,
@@ -882,11 +882,14 @@ export class PonyTownGame implements Game {
 			this.discordPony = createPony(0, 0, DISCORD_PONY, palettes.defaultPalette, this.paletteManager);
 			initializeToys(this.paletteManager);
 			initializeGuns(this.paletteManager);
-		} catch (e) {
-			this.errorReporter.captureEvent({ name: 'failed game.initWebGL', error: e.message, stack: e.stack });
-			this.releaseWebGL();
-			DEVELOPMENT && console.error(e);
-			throw new Error(`Failed to initialize graphics device (${e.message})`);
+		} catch (error) {
+			if (isErrorAlike(error)) {
+				this.errorReporter.captureEvent({ name: 'failed game.initWebGL', error: error.message, stack: error.stack });
+				DEVELOPMENT && console.error(error);
+				throw new Error(`Failed to initialize graphics device (${error.message})`);
+			} else {
+				throw error;
+			}
 		}
 	}
 	private releaseWebGL() {
@@ -1624,8 +1627,12 @@ export class PonyTownGame implements Game {
 				const y = this.input.pointerY / scale;
 				const height = getMapHeightAt(this[symGameMap], this.hover.x, this.hover.y, this.time);
 				drawText(paletteBatch, `${height.toFixed(2)}`, fontSmallPal, BLACK, x, y);
-			} catch (e) {
-				console.warn(e.message);
+			} catch (error) {
+				if (isErrorAlike(error)) {
+					console.warn(error.message);
+				} else {
+					console.error(error);
+				}
 			}
 		}
 

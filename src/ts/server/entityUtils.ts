@@ -201,7 +201,7 @@ export function pushAddEntityToClient(client: IClient, entity: ServerEntity) {
 			writeOneEntity(writer, entity, client);
 			break;
 		} catch (e) {
-			resizePreserveWriter(e, writer, offset);
+			resizePreserveWriter(e as Error, writer, offset);
 		}
 	}
 }
@@ -217,7 +217,7 @@ export function pushUpdateEntityToClient(client: IClient, update: EntityUpdateBa
 			writeOneUpdate(writer, entity, flags, x, y, vx, vy, options, action, playerState, health);
 			break;
 		} catch (e) {
-			resizePreserveWriter(e, writer, offset);
+			resizePreserveWriter(e as Error, writer, offset);
 		}
 	}
 }
@@ -232,7 +232,7 @@ export function pushRemoveEntityToClient(client: IClient, entity: ServerEntity) 
 			writeUint32(writer, entity.id);
 			break;
 		} catch (e) {
-			resizePreserveWriter(e, writer, offset);
+			resizePreserveWriter(e as Error, writer, offset);
 		}
 	}
 }
@@ -249,7 +249,7 @@ export function pushUpdateTileToClient(client: IClient, x: number, y: number, ty
 			writeUint8(writer, type);
 			break;
 		} catch (e) {
-			resizePreserveWriter(e, writer, offset);
+			resizePreserveWriter(e as Error, writer, offset);
 		}
 	}
 }

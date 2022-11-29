@@ -589,7 +589,7 @@ export function moveEntity(entity: ServerEntity, x: number, y: number, map: Serv
 
 export function setWalls(serverMap: ServerMap, startX: number, startY: number, endX: number, endY: number, isXAxis: boolean, wallType: WallType): WallsHistory[] | undefined {
 	const wallController = serverMap.controllers.find(w => w instanceof WallController) as WallController | undefined;
-	if (wallController && wallController.toggleWall) {
+	if (wallController) {
 		if (startX > endX) {
 			let temp = startX;
 			startX = endX;
@@ -622,7 +622,7 @@ export function setWalls(serverMap: ServerMap, startX: number, startY: number, e
 
 export function setWall(serverMap: ServerMap, x: number, y: number, isXAxis: boolean, wallType: WallType): WallsHistory[] | undefined {
 	const wallController = serverMap.controllers.find(w => w instanceof WallController) as WallController | undefined;
-	if (wallController && wallController.toggleWall) {
+	if (wallController) {
 		const type = wallController.setWall(x, y, isXAxis, wallType);
 		return [{ x, y, type, isXAxis }];
 	}
@@ -631,7 +631,7 @@ export function setWall(serverMap: ServerMap, x: number, y: number, isXAxis: boo
 
 export function setWallsToHistory(serverMap: ServerMap, history: WallsHistory[]): WallsHistory[] | undefined {
 	const wallController = serverMap.controllers.find(w => w instanceof WallController) as WallController | undefined;
-	if (wallController && wallController.toggleWall) {
+	if (wallController) {
 		const wallsHistory: WallsHistory[] = [];
 		for (const {x, y, isXAxis, type } of history) {
 			const prevType = wallController.setWall(x, y, isXAxis, type);

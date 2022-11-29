@@ -166,6 +166,7 @@ export class PlayBox implements OnInit {
 		this.gameService.leave('Cancelled joining');
 	}
 	reload() {
+		// @ts-ignore passing true in reload hards reload on firefox
 		location.reload(true);
 	}
 	hardReload() {

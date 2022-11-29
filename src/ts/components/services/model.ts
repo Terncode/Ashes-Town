@@ -9,7 +9,7 @@ import {
 	OAuthProvider, EntitiesEditorInfo, FriendData, PalettePonyInfo, HiddenPlayer, RoleState
 } from '../../common/interfaces';
 import { createDefaultPony, syncLockedPonyInfo, mockPaletteManager } from '../../common/ponyInfo';
-import { removeById, observableToPromise, delay, computeFriendsCRC, parseISODate, createValidBirthDate, attachDebugMethod, findById } from '../../common/utils';
+import { removeById, observableToPromise, delay, computeFriendsCRC, parseISODate, createValidBirthDate, attachDebugMethod, findById, isErrorAlike } from '../../common/utils';
 import { getModState, getSupporterInviteLimit, getCharacterLimit } from '../../common/accountUtils';
 import {
 	NAME_ERROR, ACCESS_ERROR, CHARACTER_SAVING_ERROR, NOT_AUTHENTICATED_ERROR, OFFLINE_ERROR, PROTECTION_ERROR
@@ -384,10 +384,14 @@ export class Model {
 		try {
 			const ponyInfo = decompressPonyString(pony.info, true);
 			return { [symPonyInfo]: ponyInfo, ...pony };
-		} catch (e) {
-			this.errorReporter.reportError(e, { ponyInfo: pony.info });
-			this.errorReporter.reportError('Pony info reading error', { originalError: e.message, ponyInfo: pony.info });
-			throw new Error('Error while reading pony info');
+		} catch (error) {
+			if (isErrorAlike(error)) {
+				this.errorReporter.reportError(error, { ponyInfo: pony.info });
+				this.errorReporter.reportError('Pony info reading error', { originalError: error.message, ponyInfo: pony.info });
+				throw new Error('Error while reading pony info');
+			} else {
+				throw error;
+			}
 		}
 	}
 	selectPony(pony: PonyObject) {

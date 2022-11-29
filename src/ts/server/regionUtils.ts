@@ -55,7 +55,7 @@ function encodeUpdate(region: ServerRegion): Uint8Array {
 			result = commitUpdatesWriter(writer);
 			break;
 		} catch (e) {
-			resizeUpdatesBuffer(e);
+			resizeUpdatesBuffer(e as Error);
 		}
 	}
 
@@ -76,7 +76,7 @@ function encodeRegion(region: ServerRegion, client: IClient): Uint8Array {
 			result = commitUpdatesWriter(writer);
 			break;
 		} catch (e) {
-			resizeUpdatesBuffer(e);
+			resizeUpdatesBuffer(e as Error);
 		}
 	}
 

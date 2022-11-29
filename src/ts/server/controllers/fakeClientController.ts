@@ -8,7 +8,7 @@ import { World } from '../world';
 import { Character, Account } from '../db';
 import { createClientAndPony } from '../playerUtils';
 import { ServerConfig } from '../../common/adminInterfaces';
-import { removeItem, times } from '../../common/utils';
+import { isErrorAlike, removeItem, times } from '../../common/utils';
 import { timingStart, timingEnd } from '../timing';
 
 interface Options {
@@ -125,7 +125,7 @@ async function joinFakeClient(token: any, server: ServerConfig, world: World): P
 
 					break;
 				} catch (e) {
-					if (e instanceof RangeError || /DataView/.test(e.message)) {
+					if (e instanceof RangeError || (isErrorAlike(e) && /DataView/.test(e.message))) {
 						resizeWriter(packetWriter);
 					} else {
 						throw e;

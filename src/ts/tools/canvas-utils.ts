@@ -172,7 +172,8 @@ export function isCanvasEmpty(canvas: ExtCanvas | undefined): boolean {
 export function saveCanvas(filePath: string, canvas: HTMLCanvasElement) {
 	try {
 		fs.mkdirSync(path.dirname(filePath), { recursive: true });
-	} catch (e) {
+	} catch (error) {
+		const e = error as any;
 		if (e.code !== 'EEXIST') throw e;
 	}
 

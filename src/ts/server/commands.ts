@@ -21,7 +21,7 @@ import {
 	togglePlayerDrunk, eatHeldItem, isDrink, isEatable, killPlayer, clearEffects
 } from './playerUtils';
 import { ServerLiveSettings, GameServerSettings } from '../common/adminInterfaces';
-import { isCommand, processCommand, clamp, flatten, includes, randomPoint, parseSeason, parseHoliday, removeItem } from '../common/utils';
+import { isCommand, processCommand, clamp, flatten, includes, randomPoint, parseSeason, parseHoliday, removeItem, isErrorAlike } from '../common/utils';
 import { createNotifyUpdate, createShutdownServer } from './api/internal';
 import { logger } from './logger';
 import { pathTo } from './paths';
@@ -962,7 +962,9 @@ export function createCommands(world: World): Command[] {
 
 				deserializeMap(world, client.map, data);
 			} catch (error) {
-				saySystem(client, error.message);
+				if (isErrorAlike(error)) {
+					saySystem(client, error.message);
+				}
 			}
 		}),
 		(EXPERIMENTAL || DEVELOPMENT) && command(['experimental.clearmap'], '/experimental.clearmap - clears map', 'superadmin', async  ( { world }, client) => {
@@ -1212,7 +1214,7 @@ export const createRunCommand =
 					return false;
 				}
 			} catch (e) {
-				if (isUserError(e)) {
+				if (isErrorAlike(e) && isUserError(e as Error)) {
 					saySystem(client, e.message);
 				} else {
 					throw e;

@@ -1,3 +1,5 @@
+import { isErrorAlike } from '../common/utils';
+
 export interface Game {
 	fps: number;
 	load(): any;
@@ -44,7 +46,11 @@ export function startGameLoop(game: Game, onError = (e: Error) => console.error(
 				game.draw();
 			}
 		} catch (e) {
-			onError(e);
+			if(isErrorAlike(e)) {
+				onError(e as Error);
+			} else {
+				throw e;
+			}
 		}
 
 		last = now;

@@ -657,3 +657,11 @@ export function getXandYFromDegrees(degrees: number, radius: number) {
 	const y = Math.sin(radians) * radius;
 	return point(x, y);
 }
+
+
+export function isErrorAlike(errorQuestionMark: unknown): errorQuestionMark is { message: string, stack?: string } {
+	if (errorQuestionMark && typeof errorQuestionMark === 'object') {
+		return 'message' in errorQuestionMark || 'stack' in errorQuestionMark;
+	}
+	return false;
+}

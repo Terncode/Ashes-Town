@@ -4,7 +4,7 @@ import { uniq, truncate } from 'lodash';
 import { AccountState, AccountFlags, AuthBase, ServerConfig } from '../common/adminInterfaces';
 import { Profile, ModInfo, AccountDataFlags, RoleState } from '../common/interfaces';
 import { ACCOUNT_NAME_MAX_LENGTH, DAY } from '../common/constants';
-import { fromNow, includes, hasFlag } from '../common/utils';
+import { fromNow, includes, hasFlag, isErrorAlike } from '../common/utils';
 import {
 	isAdmin, getCharacterLimit as getCharacterLimitInternal, getSupporterInviteLimit as getSupporterInviteLimitInternal, hasRole
 } from '../common/accountUtils';
@@ -136,8 +136,12 @@ async function checkNewAccount(account: IAccount, options: CreateAccountOptions)
 					options.mod(account._id, `Potential duplicate`);
 				}
 			}
-		} catch (e) {
-			options.warn(account._id, `Error when checking new account`, e.message);
+		} catch (error) {
+			if (isErrorAlike(error)) {
+				options.warn(account._id, `Error when checking new account`, error.message);
+			} else {
+				options.warn(account._id, `Error when checking new account`, JSON.stringify(error)); // ?
+			}
 		}
 	});
 }

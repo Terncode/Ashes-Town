@@ -1,6 +1,6 @@
 import { SECOND } from '../common/constants';
 import { InventoryObject } from '../common/interfaces';
-import { /* cloneDeep, */ attachDebugMethod, repeat } from '../common/utils';
+import { /* cloneDeep, */ attachDebugMethod, isErrorAlike, repeat } from '../common/utils';
 import { updateAccount } from './db';
 import { createReporter } from './reporter';
 import { IClient } from './serverInterfaces';
@@ -105,7 +105,11 @@ export class InventoriesHandler {
 			try {
 				await this.updateAccount(accountId, { inventory: obj.inventory});
 			} catch (error) {
-				createReporter(this.world.server, accountId).error(error, 'Unable to save inventory');
+				if (isErrorAlike(error)) {
+					createReporter(this.world.server, accountId).error(error as Error, 'Unable to save inventory');
+				} else {
+					createReporter(this.world.server, accountId).error(new Error(JSON.stringify(error)), 'Unable to save inventory');
+				}
 				setTimeout(() => {
 					this.forceSaveInventoryByAccountId(accountId);
 				}, SECOND * 10);
@@ -147,7 +151,11 @@ export class InventoriesHandler {
 				return;
 			}
 		} catch (error) {
-			createReporter(this.world.server, accountId).error(error, 'Unable to save inventory');
+			if (isErrorAlike(error)) {
+				createReporter(this.world.server, accountId).error(error as Error, 'Unable to save inventory');
+			} else {
+				createReporter(this.world.server, accountId).error(new Error(JSON.stringify(error)), 'Unable to save inventory');
+			}
 			obj.debounceSave();
 		}
 	}

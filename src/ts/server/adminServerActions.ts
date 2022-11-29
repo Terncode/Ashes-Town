@@ -2,7 +2,7 @@ import * as moment from 'moment';
 import { Socket, SocketServer, Method, ClientExtensions } from 'ag-sockets';
 import { AccountCounters, InventoryItem, InventoryObject, Subscription } from '../common/interfaces';
 import { HOUR } from '../common/constants';
-import { fromNow, removeItem, formatDuration, pushUniq } from '../common/utils';
+import { fromNow, removeItem, formatDuration, pushUniq, isErrorAlike } from '../common/utils';
 import { hasRole } from '../common/accountUtils';
 import {
 	Settings, UpdateOrigin, AccountUpdate, OriginInfo, AccountOrigins, IAdminServerActions, FindPonyQuery,
@@ -236,7 +236,7 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 				const d = await readAuditLog(id, dateString);
 				data[id] = d;
 			} catch (error) {
-				if (error && error.code !== 'ENOENT') {
+				if (error && (error as any).code !== 'ENOENT') {
 					console.error(error);
 				}
 			}
@@ -772,7 +772,11 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 			try {
 				account = await findAccount(accountId);
 			} catch (error) {
-				createReporter(this.server, this.account.id).error(error, `Unable get account ${accountId}`);
+				if (isErrorAlike(error)) {
+					createReporter(this.server, this.account.id).error(error as Error, `Unable get account ${accountId}`);
+				} else {
+					console.error(error);
+				}
 			}
 		}
 		createReporter(this.server, this.account.id).mod.auditLog(action, desc, account, pony);

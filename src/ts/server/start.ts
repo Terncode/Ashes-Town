@@ -32,6 +32,7 @@ import { createShelter1 } from './maps/shelter1';
 import { createSewersMap } from './maps/sewersMap';
 import { createHouse2Map } from './maps/house2Map';
 import { MapIdPublic, ServerMap } from './serverInterfaces';
+import { isErrorAlike } from '../common/utils';
 
 export function start(world: World, server: ServerConfig) {
 	const data = readFileSync(pathTo('src', 'ts', 'generated', 'pony.bin'));
@@ -40,7 +41,7 @@ export function start(world: World, server: ServerConfig) {
 		width: 512,
 		height: 512,
 		data: new Uint8ClampedArray(data.buffer, data.byteOffset, data.byteLength),
-	};
+	} as any;
 
 	initializeTileHeightmaps();
 
@@ -134,7 +135,9 @@ export function start(world: World, server: ServerConfig) {
 				world.sparseUpdate(now);
 			}
 		} catch (e) {
-			createReporter(server).danger(e.message);
+			if(isErrorAlike(e)) {
+				createReporter(server).danger(e.message);
+			}
 			logger.error(e);
 		}
 

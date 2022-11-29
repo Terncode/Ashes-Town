@@ -1,5 +1,6 @@
 import { repeat } from 'lodash';
 import { charsToCodes } from '../common/stringUtils';
+import { isErrorAlike } from './utils';
 
 const otherChars = 'ąăãçćıłńęśóöøğüțţťżź';
 const wordBreakRU = `[^a-zA-Z\u0400-\u04FF${otherChars}}]`;
@@ -275,8 +276,10 @@ const ascii = createBadWords(true);
 function tryRegex(value: string, flags: string) {
 	try {
 		return new RegExp(value, flags);
-	} catch (e) {
-		console.error(e.message);
+	} catch (error) {
+		if (isErrorAlike(error)) {
+			console.error(error.message);
+		}
 		return new RegExp(/(?!.*)/);
 	}
 }
