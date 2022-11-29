@@ -691,6 +691,25 @@ export function isOnPlaceableGround<T>(x: number, y: number, map: IMap<T>): bool
 	return (tile === TileType.Water);
 }
 
+function waterSplash(map: WorldMap, x: number, y: number) {
+	const tile = getTile(map, x, y);
+	const sewerTile = isSewerTile(tile);
+	const swampTile = isSwampTile(tile);
+
+	switch (map.type) {
+		case MapType.Cave: {
+			if (sewerTile) {
+				return splashRadioactive;
+			}
+			break;
+		}
+		case MapType.Sewers: {
+			return splashSewer;
+		}
+	}
+	return swampTile ? splashSwamp : splash;
+}
+
 export function updateEntities(game: PonyTownGame, gameTime: number, delta: number, safe: boolean) {
 	TIMING && timeStart('updateEntities');
 
@@ -733,20 +752,15 @@ export function updateEntities(game: PonyTownGame, gameTime: number, delta: numb
 			//pony.swimming = !isPonyFlying(pony) && !!pickAnyEntities(map, point(pony.x, pony.y)).length && isInWaterAt(map, pony.x, pony.y, PONY_IN_WATER_HEIGHT, false);
 
 			if (wasSwimming !== pony.swimming) {
-				const tile = getTile(map, pony.x, pony.y);
-				const sewerTile = isSewerTile(tile);
-				const swampTile = isSwampTile(tile);
-				let waterSplash = splash;
-				if (sewerTile) {
-					waterSplash = splashSewer;
-				} else if (swampTile) {
-					waterSplash = map.type === MapType.Cave ? splashRadioactive : splashSwamp;
-				}
-
+				const splashEffect = waterSplash(map, pony.x, pony.y);
 				if (isFlyingDown(pony.animator.state)) {
-					setTimeout(() => playEffect(game, pony, waterSplash.type), 400);
+					setTimeout(() => {
+						if(pony.swimming) {
+							playEffect(game, pony, splashEffect.type);
+						}
+					}, 400);
 				} else {
-					playEffect(game, pony, waterSplash.type);
+					playEffect(game, pony, splashEffect.type);
 				}
 			}
 		} else if (entity.update !== undefined) {
