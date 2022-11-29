@@ -666,7 +666,7 @@ export function updateMap(map: WorldMap, delta: number) {
 }
 
 export function getMapHeightAt(map: WorldMap, x: number, y: number, gameTime: number) {
-	return getTileHeight(getTile(map, x, y), getTileIndex(map, x, y), x, y, gameTime, map.type);
+	return isWalkable(x,y, map) === WalkableState.Walkable ? 0 : getTileHeight(getTile(map, x, y), getTileIndex(map, x, y), x, y, gameTime, map.type);
 }
 
 export function isInWaterAt(map: IMap<Region | undefined>, x: number, y: number, depth: number,
