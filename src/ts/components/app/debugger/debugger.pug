@@ -3,12 +3,13 @@
 		fa-icon([icon]="debuggerIcon")
 .debug-wnd(#wnd [ngStyle]="style" [hidden]="!enabled")
 	.debug-inner
-		.debug-title((mousedown)="down($event)" (touchstart)="touchDown($event)") 
-			h4 
-				fa-icon([icon]="debuggerIcon")
-				| Debugger
-				button.float-right((mouseup)="disable()")
-					fa-icon([icon]="exitIcon")
+		.debug-title 
+			.debug-drag((mousedown)="down($event)" (touchstart)="touchDown($event)")
+				h4 
+					fa-icon.mr-2([icon]="debuggerIcon")
+					| Debugger
+			button.float-right((mouseup)="disable()")
+				fa-icon.m-2([icon]="exitIcon")
 
 		.debug-body
 			ng-template(ngIf="runtimeDebugger.length")

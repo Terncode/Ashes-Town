@@ -11,9 +11,14 @@
 	background-color: rgba(0, 0, 0, 0.75);
 	// min-width: 150px;
 	// min-height: 30px;
-	cursor: grab;
 	user-select: none;
 	padding: 2px 4px;
+	display: flex;
+}
+
+.debug-drag {
+	cursor: grab;
+	flex-grow: 1;
 }
 
 .debug-body {
@@ -48,6 +53,7 @@
 	position: fixed;
 	z-index: 9999999;
 	border: 2px solid;
+	width: max-content;
 }
 
 .debug-option {
