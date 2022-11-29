@@ -735,8 +735,8 @@ export class World {
 		const accountId = client.accountId;
 
 		const clientsToKick = [
-			this.activeClients.getClientByTokenOrAccountId(tokenId!) || this.activeClients.getClientByTokenOrAccountId(accountId),
-			this.joinQueue.getClientByTokenOrAccountId(tokenId!) || this.joinQueue.getClientByTokenOrAccountId(accountId)
+			this.activeClients.getClientByTokenId(tokenId!), this.activeClients.getClientByAccountId(accountId),
+			this.joinQueue.getClientByTokenId(tokenId!), this.joinQueue.getClientByAccountId(accountId)
 		];
 
 		for (const client of clientsToKick) {
@@ -748,13 +748,12 @@ export class World {
 
 		// TODO: wait for all clients to be kicked before adding to the queue
 		//       another queue before joinQueue
-
 		this.joinQueue.pushClient(client);
 	}
 	joinClientToWorld(client: IClient) {
 		timingStart('joinClientToWorld()');
 
-		const key = `${client.accountId}:${client.characterId}`;
+		const key = this.getReserveKey(client);
 		const reserved = this.reservedIdsByKey.get(key);
 
 		if (reserved) {
@@ -921,8 +920,11 @@ export class World {
 			}
 		}
 
-		this.reservedIds.set(client.pony.id, client.accountId);
-		this.reservedIdsByKey.set(`${client.accountId}:${client.characterId}`, { id: client.pony.id, time: Date.now() });
+		const hasBeenInGame = client.pony.id !== 0;
+		if (hasBeenInGame) {
+			this.reservedIds.set(client.pony.id, client.accountId);
+			this.reservedIdsByKey.set(this.getReserveKey(client), { id: client.pony.id, time: Date.now() });
+		}
 
 		if (!this.removeEntity(client.pony, client.map)) {
 			const map = this.removeEntityFromAnyMap(client.pony);
@@ -941,13 +943,19 @@ export class World {
 		if (existing) {
 			this.offlineClients.removeClient(existing);
 		}
-		this.offlineClients.pushClient(client);
+		if (hasBeenInGame) {
+			this.offlineClients.pushClient(client);
+		}
 
 		const index = this.mapSwitchQueue.findIndex(x => x.client === client);
 
 		if (index !== -1) {
 			this.mapSwitchQueue.splice(index, 1);
 		}
+	}
+
+	getReserveKey(client: IClient) {
+		return `${client.accountId}:${client.characterId}`;
 	}
 	notifyHidden(by: string, who: string) {
 		const byClient = findClientByAccountId(this, by);

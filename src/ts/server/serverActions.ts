@@ -138,6 +138,7 @@ export class ServerActions implements IServerActions, SocketServer {
 			this.world.resetToSpawn(this.client);
 		}
 		this.client.map.clientCount--;
+		const hasBeenInGame = this.client.pony.id !== 0;
 
 		const state = createCharacterState(this.pony, this.client.map, this.client.health.current);
 
@@ -166,12 +167,15 @@ export class ServerActions implements IServerActions, SocketServer {
 		this.freezeService.clientDisconnected(this.client);
 		this.playerTradeService.clientDisconnected(this.client);
 		//this.client.reporter.systemLog(`Left inventory: ${JSON.stringify(this.client.inventory.get())}`);
-
-		await Promise.all([
+		const promises: Promise<any>[] = [
 			this.accountService.updateAccount(this.client.accountId, { lastVisit: new Date(), state: this.account.state }),
-			this.accountService.updateCharacterState(this.client.characterId, state),
 			this.world.inventories.clientLeave(this.client)
-		]);
+		];
+		if (hasBeenInGame) {
+			promises.push(this.accountService.updateCharacterState(this.client.characterId, state));
+		}
+
+		await Promise.all(promises);
 	}
 	@Method({ rateLimit: '1/s', binary: [], promise: true })
 	async ping() {}
