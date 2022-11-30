@@ -5,6 +5,7 @@ import { getEntityTypeName } from '../common/entities';
 import { INVENTORY_ROW_SIZE, INV_DEFAULT_STACK, SUPPORTED_INV_ROWS } from './constants';
 import { definedLocalization } from '../client/gameUtils';
 import { LocalizedText } from './localization';
+import { repeat } from './utils';
 
 export const inventoryItems = new Map<string, CreateInventoryItem>();
 export const inventoryItemsHash = new Map<number, CreateInventoryItem>();
@@ -201,9 +202,9 @@ export function getItemFromHoldable(entityType: CreateEntityMethod['type']): Cre
 	return holdableMap.get(entityType);
 }
 
-export function emptyInventory(): InventoryObject {
+export function emptyInventory(size = getInventorySlotsCount()): InventoryObject {
 	return {
-		items :[]
+		items: repeat(size, null)
 	};
 }
 
@@ -250,14 +251,14 @@ export function addOneItemToInventory(inventoryItem: InventoryItem, inventory: I
 
 // Gets client inventory clone
 export function cloneInventory(inventory: InventoryObject) {
-	const inv = emptyInventory();
+	const inv = emptyInventory(inventory.items.length);
 	for (let i = 0; i < inventory.items.length; i++) {
 		const item = inventory.items[i];
 		if (item) {
 			const actualItem = getInventoryItemById(item.id)!(item.quantity, item.damage);
-			inv.items.push(actualItem);
+			inv.items[i] = actualItem;
 		} else {
-			inv.items.push(null);
+			inv.items [i] = null;
 		}
 	}
 	return inv;

@@ -18,11 +18,10 @@ import { CreateInventoryItem, Subscription } from '../../../common/interfaces';
 import { showTextInNewTab } from '../../../client/htmlUtils';
 import { INVENTORY_ROW_SIZE, MIN_ADULT_AGE, SECOND } from '../../../common/constants';
 import { InventoryItem, InventoryObject } from '../../../common/interfaces';
-import { getInventoryItemById, inventoryItems, isOverStack } from '../../../common/inventory';
+import { emptyInventory, getInventoryItemById, inventoryItems, isOverStack } from '../../../common/inventory';
 import { getItemButton, getMaxDurability } from '../../../client/buttonActions';
 import { loadAndInitSpriteSheets } from '../../../client/spriteUtils';
 import { ReleaseMove } from '../../shared/inventory-item-slot/inventory-item-slot';
-
 
 const defaultLimit = 15;
 const defaultDuplicatesLimit = 10;
@@ -615,7 +614,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 				`\tcharacters: ${JSON.stringify(account.characters)}`,
 				`\tfriends: ${JSON.stringify(account.friends)}`,
 				`\tignores: ${JSON.stringify(account.ignores)}`,
-				`\tinventory: ${JSON.stringify(account.inventory)}`,
+				`\tinventory: ${stringifyInventory(account.inventory || emptyInventory())}`,
 			].join('\n');
 		}
 
@@ -695,7 +694,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 	}
 	private appendUnableToAddItems(mergeData: MergeInfo['data'], string: string, prettify = true) {
 		if (mergeData && mergeData.unableToAddItems) {
-			const data = prettify ? JSON.stringify(mergeData.unableToAddItems, undefined, 2) : JSON.stringify(mergeData.unableToAddItems);
+			const data = prettify ? stringifyItems(mergeData.unableToAddItems || emptyInventory().items) : JSON.stringify(mergeData.unableToAddItems);
 			return `Unable to add to inv:\n ${data}\n${string}`;
 		} else {
 			return string;
@@ -843,4 +842,19 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 		this.genRows();
 	}
 
+}
+
+function stringifyItems(items: (InventoryItem | null)[]) {
+	const itemStrings: string[] = [];
+	for (let i = 0; i < items.length; i++) {
+		if (items[i]) {
+			itemStrings.push(`[${items[i]!.id}(${items[i]!.quantity}${items[i]!.damage ? `${items[i]!.damage}` : ''})]`);
+		} else {
+			itemStrings.push(`[]`);
+		}
+	}
+	return `[${itemStrings.join(',')}]`;
+}
+function stringifyInventory(inventory: InventoryObject) {
+	return stringifyItems(inventory.items);
 }
