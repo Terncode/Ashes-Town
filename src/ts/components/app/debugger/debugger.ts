@@ -77,6 +77,11 @@ export class Debugger implements OnInit {
 			} else {
 				(window as any).runtimeDebugger = this.runtimeDebugger;
 			}
+			const minimapDebug: DebugDef = { name: 'Show Minimap', fn: () => {
+				this.game.showMinimap = !this.game.showMinimap;
+				minimapDebug.active = this.game.showMinimap;
+			}};
+			this.actionDebugFlags.push(minimapDebug);
 
 			this.actionDebugFlags.push({name: 'Clear weather', fn: () => {
 				game.send(s => s.say(0, '/gw none', ChatType.Say));
@@ -108,7 +113,7 @@ export class Debugger implements OnInit {
 			this.actionDebugFlags.push(loseContextObj);
 			const wallsDebug: DebugDef = { name: 'Toggle walls', fn: () => {
 				wallsDebug.active = !toggleWalls();
-			} };
+			}};
 			this.actionDebugFlags.push(wallsDebug);
 			const chatLogRangeDebug: DebugDef = {name: 'Toggle chatlog range preview', fn: () => {
 				showingRange = !showingRange;
