@@ -2,12 +2,13 @@ import { Component, Output, EventEmitter } from '@angular/core';
 import { faCog, faUserFriends, faUserPlus, faUserCog, faCircle } from '../../../client/icons';
 import { Model, Friend } from '../../services/model';
 import { PonyTownGame } from '../../../client/game';
-import { PlayerAction, Action } from '../../../common/interfaces';
+import { PlayerAction, Action, Pony, FakeEntity } from '../../../common/interfaces';
 import { removeItem } from '../../../common/utils';
 import { SettingsService } from '../../services/settingsService';
 import * as lang from './../../../client/localization/langFriendsBox';
 import { definedLocalization } from '../../../client/gameUtils';
-import { symModelFriends, symPonyInfo } from '../../../common/symbols';
+import { symGameMap, symModelFriends, symPonyInfo } from '../../../common/symbols';
+import { PONY_TYPE } from '../../../common/constants';
 
 @Component({
 	selector: 'friends-box',
@@ -21,6 +22,7 @@ export class FriendsBox {
 	readonly addToPartyIcon = faUserPlus;
 	readonly userOptionsIcon = faUserCog;
 	readonly statusIcon = faCircle;
+	private lastClick?: { friend: Friend, time: number };
 	@Output() sendMessage = new EventEmitter<Friend>();
 	removing?: Friend;
 	constructor(private settings: SettingsService, private model: Model, private game: PonyTownGame) {
@@ -67,5 +69,21 @@ export class FriendsBox {
 	}
 	getPonyInfo(friend: Friend) {
 		return friend[symPonyInfo];
+	}
+	friendClick(friend: Friend) {
+		if (friend.online && this.lastClick && this.lastClick.friend === friend) {
+			if (friend.entityId && Date.now() - this.lastClick.time < 250) {
+				const pony = this.game[symGameMap].entitiesById.get(friend.entityId) as Pony;
+				if (pony) {
+					this.game.select(pony);
+				} else {
+					const pony = { fake: true, type: PONY_TYPE, id: friend.entityId, name: friend.name } as FakeEntity as any;
+					this.game.select(pony);
+				}
+			}
+			this.lastClick = undefined;
+		} else {
+			this.lastClick = { friend, time: Date.now()};
+		}
 	}
 }
