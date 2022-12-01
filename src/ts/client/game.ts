@@ -71,7 +71,7 @@ import { emptyInventory, holdableMap } from '../common/inventory';
 import { definedLocalization } from './gameUtils';
 import * as lang from './localization/langIngameNotifications';
 import { ScreenEffects } from './screenEffects';
-import { DrunkInput } from './input/drinkInput';
+import { DrunkInput } from './input/drunkInput';
 import { symGameMap, symGameSelected, symModelFriends, symPalettePonyInfo, symGameSocket } from '../common/symbols';
 import { holdWeapons } from '../common/weapons';
 import { DebugArray } from '../common/utilClasses';
