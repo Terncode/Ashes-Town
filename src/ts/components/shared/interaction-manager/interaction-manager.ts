@@ -59,7 +59,12 @@ export class InteractionManager implements OnInit, OnDestroy {
 				this.openModel(() => {
 					if (!this.modals[interactionData.type]) {
 						this.game.input.addWalkDisabler(this.disableWalker);
-						this.modals[interactionData.type] = this.modalService.show(ref(), { ignoreBackdropClick: true, initialState: interactionData.data });
+						const keyboard = interactionData.type !== 'playerTrade';
+						this.modals[interactionData.type] = this.modalService.show(ref(), {
+							ignoreBackdropClick: true,
+							initialState: interactionData.data,
+							keyboard
+						});
 					}
 				});
 			}
