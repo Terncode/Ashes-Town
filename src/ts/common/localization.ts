@@ -133,6 +133,7 @@ export class DefinedLocalization {
 		if (!object) {
 			if (DEVELOPMENT) {
 				console.error(`Missing localization index ${index}`);
+				return '<MISSING LOCALIZATION>';
 			}
 			return '';
 		}
