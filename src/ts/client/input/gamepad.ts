@@ -1,5 +1,5 @@
 import { GAMEPAD_MAPPINGS, GamepadAxes, GamepadButtons, GamepadMapping } from '../../generated/gamepad-mappings';
-import { Key, InputController } from './input';
+import { InputController, KeyString } from './input';
 import { InputManager } from './inputManager';
 import { isFocused } from '../clientUtils';
 
@@ -68,7 +68,7 @@ export class GamePadController implements InputController {
 	private gamepadIndex = -1;
 	private zeroed1 = false;
 	private zeroed2 = false;
-	constructor(private manager: InputManager) {
+	constructor(private manager: InputManager, private onGamepadConnection: (gamepadConnected: boolean) => void) {
 	}
 	initialize() {
 		if (!this.initialized) {
@@ -98,21 +98,21 @@ export class GamePadController implements InputController {
 		const pad = createGamepad(gamepad);
 
 		this.zeroed1 = readAxis(
-			this.manager, Key.GAMEPAD_AXIS1_X, Key.GAMEPAD_AXIS1_Y,
+			this.manager, KeyString.GAMEPAD_AXIS1_X, KeyString.GAMEPAD_AXIS1_Y,
 			axis(pad, GamepadAxes.LeftStickX), axis(pad, GamepadAxes.LeftStickY), this.zeroed1);
 		this.zeroed2 = readAxis(
-			this.manager, Key.GAMEPAD_AXIS2_X, Key.GAMEPAD_AXIS2_Y,
+			this.manager, KeyString.GAMEPAD_AXIS2_X, KeyString.GAMEPAD_AXIS2_Y,
 			axis(pad, GamepadAxes.RightStickX), axis(pad, GamepadAxes.RightStickY), this.zeroed2);
 
-		this.manager.setValue(Key.GAMEPAD_BUTTON_X, button(pad, GamepadButtons.X) ? 1 : 0);
-		this.manager.setValue(Key.GAMEPAD_BUTTON_Y, button(pad, GamepadButtons.Y) ? 1 : 0);
-		this.manager.setValue(Key.GAMEPAD_BUTTON_A, button(pad, GamepadButtons.A) ? 1 : 0);
-		this.manager.setValue(Key.GAMEPAD_BUTTON_B, button(pad, GamepadButtons.B) ? 1 : 0);
+		this.manager.setValue(KeyString.GAMEPAD_BUTTON_X, button(pad, GamepadButtons.X) ? 1 : 0);
+		this.manager.setValue(KeyString.GAMEPAD_BUTTON_Y, button(pad, GamepadButtons.Y) ? 1 : 0);
+		this.manager.setValue(KeyString.GAMEPAD_BUTTON_A, button(pad, GamepadButtons.A) ? 1 : 0);
+		this.manager.setValue(KeyString.GAMEPAD_BUTTON_B, button(pad, GamepadButtons.B) ? 1 : 0);
 
-		this.manager.setValue(Key.GAMEPAD_BUTTON_DOWN, button(pad, GamepadButtons.DpadDown) ? 1 : 0);
-		this.manager.setValue(Key.GAMEPAD_BUTTON_LEFT, button(pad, GamepadButtons.DpadLeft) ? 1 : 0);
-		this.manager.setValue(Key.GAMEPAD_BUTTON_RIGHT, button(pad, GamepadButtons.DpadRight) ? 1 : 0);
-		this.manager.setValue(Key.GAMEPAD_BUTTON_UP, button(pad, GamepadButtons.DpadUp) ? 1 : 0);
+		this.manager.setValue(KeyString.GAMEPAD_BUTTON_DOWN, button(pad, GamepadButtons.DpadDown) ? 1 : 0);
+		this.manager.setValue(KeyString.GAMEPAD_BUTTON_LEFT, button(pad, GamepadButtons.DpadLeft) ? 1 : 0);
+		this.manager.setValue(KeyString.GAMEPAD_BUTTON_RIGHT, button(pad, GamepadButtons.DpadRight) ? 1 : 0);
+		this.manager.setValue(KeyString.GAMEPAD_BUTTON_UP, button(pad, GamepadButtons.DpadUp) ? 1 : 0);
 	}
 	clear() {
 	}
@@ -133,15 +133,20 @@ export class GamePadController implements InputController {
 	}
 	private gamepadconnected = (e: Event) => {
 		this.gamepadIndex = (e as GamepadEvent).gamepad.index;
+		this.setGamepadUsage();
 	}
 	private gamepaddisconnected = (e: Event) => {
 		if (this.gamepadIndex === (e as GamepadEvent).gamepad.index) {
 			this.scanGamepads();
 		}
+		this.setGamepadUsage();
+	}
+	setGamepadUsage() {
+		this.onGamepadConnection(this.gamepadIndex !== -1);
 	}
 }
 
-function readAxis(manager: InputManager, keyX: Key, keyY: Key, axisX: number, axisY: number, zeroed: boolean): boolean {
+function readAxis(manager: InputManager, keyX: KeyString, keyY: KeyString, axisX: number, axisY: number, zeroed: boolean): boolean {
 	const dist = Math.sqrt(axisX * axisX + axisY * axisY);
 
 	if (dist > JOYSTICK_THRESHHOLD) {

@@ -1,0 +1,5 @@
+kbd-key(*ngIf="render" [ngClass]="gamepadClass" [title]="title") 
+	ng-container(*ngIf="icon; else elseBlock")
+		fa-icon([icon]="icon")
+	ng-template(#elseBlock)
+		|{{ keyName }}

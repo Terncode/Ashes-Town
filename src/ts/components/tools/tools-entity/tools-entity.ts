@@ -7,7 +7,7 @@ import { parseColor, withAlphaFloat } from '../../../common/color';
 import { PaletteManager, releasePalette } from '../../../graphics/paletteManager';
 import { PaletteSpriteBatch, Rect, PaletteRenderable, Dict, Entity, EntityPart, DrawOptions } from '../../../common/interfaces';
 import { SHADOW_COLOR, WHITE, BLACK, TRANSPARENT, RED, ORANGE, PURPLE } from '../../../common/colors';
-import { Key } from '../../../client/input/input';
+import { KeyString } from '../../../client/input/input';
 import { drawOutline } from '../../../graphics/graphicsUtils';
 import { drawCanvas, ContextSpriteBatch } from '../../../graphics/contextSpriteBatch';
 import { loadAndInitSpriteSheets } from '../../../client/spriteUtils';
@@ -119,18 +119,18 @@ export class ToolsEntity implements OnInit {
 	}
 	@HostListener('window:keydown', ['$event'])
 	keydown(e: KeyboardEvent) {
-		if (!isKeyEventInvalid(e) && this.handleKey(e.keyCode)) {
+		if (!isKeyEventInvalid(e) && this.handleKey(e.code)) {
 			e.preventDefault();
 		}
 	}
-	handleKey(keyCode: number) {
-		if (keyCode === Key.UP) {
+	handleKey(keyCode: string) {
+		if (keyCode === KeyString.ARROW_UP) {
 			this.movePart(0, -1);
-		} else if (keyCode === Key.DOWN) {
+		} else if (keyCode === KeyString.ARROW_DOWN) {
 			this.movePart(0, 1);
-		} else if (keyCode === Key.LEFT) {
+		} else if (keyCode === KeyString.ARROW_LEFT) {
 			this.movePart(-1, 0);
-		} else if (keyCode === Key.RIGHT) {
+		} else if (keyCode === KeyString.ARROW_RIGHT) {
 			this.movePart(1, 0);
 		} else {
 			return false;

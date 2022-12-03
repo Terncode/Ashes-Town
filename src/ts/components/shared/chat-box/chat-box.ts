@@ -2,7 +2,7 @@ import { Component, ElementRef, NgZone, AfterViewInit, ViewChild, OnDestroy, Inp
 import { Subscription } from 'rxjs';
 import { ChatType, isPartyChat, Entity, FakeEntity, SupporterData } from '../../../common/interfaces';
 import { SAY_MAX_LENGTH, MAX_DRUNK, SECOND } from '../../../common/constants';
-import { Key } from '../../../client/input/input';
+import { KeyString } from '../../../client/input/input';
 import { PonyTownGame } from '../../../client/game';
 import { cleanMessage, isSpamMessage } from '../../../client/clientUtils';
 import { faComment, faAngleDoubleRight } from '../../../client/icons';
@@ -168,11 +168,11 @@ export class ChatBox implements AfterViewInit, OnDestroy {
 		}
 	}
 	keydown(e: KeyboardEvent) {
-		if (e.keyCode !== Key.TAB && e.keyCode !== Key.SHIFT) {
+		if (e.code !== KeyString.TAB && e.code !== KeyString.SHIFT_LEFT && e.code !== KeyString.SHIFT_RIGHT) {
 			this.state.lastEmoji = undefined;
 		}
 
-		if (e.keyCode === Key.TAB) {
+		if (e.code === KeyString.TAB) {
 			if (this.message) {
 				if (/^\/(w|whisper) .+$/i.test(this.message)) {
 					const space = this.message.indexOf(' ');
@@ -187,12 +187,12 @@ export class ChatBox implements AfterViewInit, OnDestroy {
 			}
 
 			e.preventDefault();
-		} else if (e.keyCode === Key.ENTER && this.isOpen) {
+		} else if ((e.code === KeyString.ENTER || e.code === KeyString.NUMPAD_ENTER) && this.isOpen) {
 			this.send(e);
-		} else if (e.keyCode === Key.ESCAPE) {
+		} else if (e.code === KeyString.ESCAPE) {
 			this.close();
 			e.preventDefault();
-		} else if (e.keyCode === Key.SPACE) {
+		} else if (e.code === KeyString.SPACE) {
 			if (!this.message)
 				return;
 

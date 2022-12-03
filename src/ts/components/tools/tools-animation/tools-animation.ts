@@ -11,7 +11,7 @@ import {
 } from '../../../common/interfaces';
 import { removeItem, repeat, isKeyEventInvalid, cloneDeep, array, hasFlag } from '../../../common/utils';
 import { toPalette, createDefaultPony, syncLockedPonyInfo } from '../../../common/ponyInfo';
-import { Key } from '../../../client/input/input';
+import { KeyString } from '../../../client/input/input';
 import { defaultPonyState, defaultDrawPonyOptions } from '../../../client/ponyHelpers';
 import {
 	headAnimations, animations, createBodyFrame, createHeadFrame, stand, sit, mergeAnimations,
@@ -412,7 +412,7 @@ export class ToolsAnimation implements OnInit, OnDestroy {
 	}
 	@HostListener('window:keydown', ['$event'])
 	keydown(e: KeyboardEvent) {
-		if (!isKeyEventInvalid(e) && this.handleKey(e.keyCode)) {
+		if (!isKeyEventInvalid(e) && this.handleKey(e.code)) {
 			e.preventDefault();
 		}
 	}
@@ -430,12 +430,12 @@ export class ToolsAnimation implements OnInit, OnDestroy {
 		});
 		this.update();
 	}
-	handleKey(keyCode: number) {
-		if (keyCode === Key.OPEN_BRACKET || keyCode === Key.LEFT || keyCode === Key.COMMA) {
+	handleKey(keyCode: string) {
+		if (keyCode === KeyString.BRACKET_LEFT || keyCode === KeyString.ARROW_LEFT || keyCode === KeyString.COMMA) {
 			this.prevFrame();
-		} else if (keyCode === Key.CLOSE_BRACKET || keyCode === Key.RIGHT || keyCode === Key.PERIOD) {
+		} else if (keyCode === KeyString.BRACKET_RIGHT || keyCode === KeyString.ARROW_RIGHT || keyCode === KeyString.PERIOD) {
 			this.nextFrame();
-		} else if (keyCode === Key.ENTER) {
+		} else if (keyCode === KeyString.ENTER) {
 			this.playing = !this.playing;
 		} else {
 			return false;

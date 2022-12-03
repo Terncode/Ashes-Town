@@ -31,34 +31,26 @@ h1(focusTitle) Help
 					b combat 
 					.pl-2.mb-1.
 						#[b melee attack] - 
-						#[kbd-key(title="E key") E] ,
+						#[kbd-key-mapped([inputEvent]="eventInteract")],
 						you must have to #[b hold a melee weapon] in order to do that
 				li
 					b inventory 
 					.pl-2.mb-1.
 						#[b switch between inventory and actions] - 
-						#[kbd-key(title="Q key") Q] ,
+						#[kbd-key-mapped([inputEvent]="eventSwitchBars")],
 						or press on an arrow icon in the bottom left
 				li
 					b movement
 					.pl-2.mb-1.
 						Use
-						#[kbd-key(title="up arrow key"): fa-icon([icon]="upIcon")]
-						#[kbd-key(title="left arrow key"): fa-icon([icon]="leftIcon")]
-						#[kbd-key(title="down arrow key"): fa-icon([icon]="downIcon")]
-						#[kbd-key(title="right arrow key"): fa-icon([icon]="rightIcon")]
-						,
-						#[kbd-key(title="W key") W]
-						#[kbd-key(title="A key") A]
-						#[kbd-key(title="S key") S]
-						#[kbd-key(title="D key") D]
-						,
+						#[kbd-key-mapped-multiple([inputEvents]="eventSwitchMove")],
+
 						#[kbd-key.gamepad.gamepad-stick(title="Gamepad left stick") L#[.t]#[.l]#[.r]#[.b]]
 						or #[b touch and drag] to move
 						#[br]
-						Hold #[kbd-key(title="shift key") shift] to walk slowly
+						Hold #[kbd-key-mapped([inputEvent]="eventWalkOrTrot")] to walk slowly
 						#[br]
-						Hold #[kbd-key(title="R key") R], #[kbd-key(title="Space key") space] or double-press one of the movement keys to sprint (Quick sprint must be enabled in the settings)
+						Hold #[kbd-key-mapped([inputEvent]="eventSprint")] or double-press one of the movement keys to sprint (Quick sprint must be enabled in the settings)
 				li
 					b stable elevators
 					.pl-2.mb-1.
@@ -85,82 +77,84 @@ h1(focusTitle) Help
 						to cancel the message
 				li
 					b expression
-					.pl-2.mb-1.
-						Use keys from #[kbd-key(title="Num 1") Num 1] to #[kbd-key(title="Num 9") Num 9] to change eye direction
-						#[br]
-						Use #[kbd-key(title="Num *") Num *] to toggle tears
-						#[br]
-						Use #[kbd-key(title="Num /") Num /] to toggle crying
-						#[br]
-						Use #[kbd-key(title="Num 0") Num 0] to toggle sleeping
-						#[br]
-						Use #[kbd-key(title="Num Enter") Num Enter] to toggle blush
-						#[br]
-						Use #[kbd-key(title="Num Delete") Num Delete] to toggle hearts
+					.pl-2.mb-1
+						ng-container(*ngIf="isDefaultEyeDirections; else elseBlock")
+							| Use keys from #[kbd-key(title="Num 1") Num 1] to #[kbd-key(title="Num 9") Num 9] to change eye direction
+						ng-template(#elseBlock)
+							| Use keys from #[kbd-key-mapped-multiple([inputEvents]="eventEyeDirection")] to change eye direction
+	
+							
+
+						| #[br]
+						| Use #[kbd-key-mapped([inputEvent]="eventTears")], to toggle tears
+						| #[br]
+						| Use #[kbd-key-mapped([inputEvent]="eventCry")] to toggle crying
+						| #[br]
+						| Use #[kbd-key-mapped([inputEvent]="eventSleep")] to toggle sleeping
+						| #[br]
+						| Use #[kbd-key-mapped([inputEvent]="eventBlush")] to toggle blush
+						| #[br]
+						| Use #[kbd-key-mapped([inputEvent]="eventHearts")] to toggle hearts
 				li.
 					hold #[kbd-key(title="shift key") shift] to be able to click on ground and items behind other players
 				li.
 					#[b boop] - 
-					#[kbd-key(title="B key") B] ,
-					#[kbd-key.gamepad.gamepad-red(title="Gamepad B button") B] ,
+					#[kbd-key-mapped([inputEvent]="eventBoop")] ,
 					#[b two finger tap]
 					or #[code /boop] command
 				li.
-					#[b interact] or #[b use item/weapon] - #[kbd-key(title="E key") E] or
-					#[kbd-key.gamepad.gamepad-green(title="Gamepad A button") A]
+					#[b interact] or #[b use item/weapon] - #[kbd-key-mapped([inputEvent]="eventInteract")]
 				li.
 					#[b land]  or #[b sit down] or #[b lie down] - 
-					#[kbd-key(title="X key") X] ,
-					#[kbd-key.gamepad.gamepad-dpad(title="Gamepad dpad down button") #[.dpad-down]]
+					#[kbd-key-mapped([inputEvent]="eventActionDown")]
 					or #[code /stand] and #[code /sit] and #[code /lie] commands
 				li.
 					#[b sit up] or #[b stand up] or #[b fly up] - 
-					#[kbd-key(title="C key") C] ,
-					#[kbd-key.gamepad.gamepad-dpad(title="Gamepad dpad up button") #[.dpad-up]]
+					#[kbd-key-mapped([inputEvent]="eventActionUp")]
 					or #[code /sit] and #[code /stand] and #[code /fly] commands
 				li.
 					#[b turn head] - 
-					#[kbd-key(title="H key") H]
+					#[kbd-key-mapped([inputEvent]="eventTurnHead")]
 					or #[kbd-key.gamepad.gamepad-stick(title="Gamepad right stick") R#[.t]#[.l]#[.r]#[.b]]
 					or #[code /turn] command
 				li.
 					#[b zoom in / out] -
-					#[kbd-key(title="P key") P] and #[kbd-key(title="O key") O]
-					or #[kbd-key.gamepad.gamepad-yellow(title="Gamepad Y button") Y]
+					#[kbd-key-mapped([inputEvent]="eventZoomIn")] and #[kbd-key-mapped([inputEvent]="eventZoomOut")]
+					or #[kbd-key-mapped([inputEvent]="eventZoomCycle")]
 				li.
-					#[b undo map edit] - #[kbd-key(title="Z key") Z]
+					#[b undo map edit] - #[kbd-key-mapped([inputEvent]="eventUndo")]
 				li.
-					#[b redo map edit] - #[kbd-key(title="Y key") Y]
+					#[b redo map edit] - #[kbd-key-mapped([inputEvent]="eventRedo")]
 				li.
-					#[b toggle floor (shovel) tool] - #[kbd-key(title="J key") J]
+					#[b toggle floor (shovel) tool] - #[kbd-key-mapped([inputEvent]="eventPlaceEntities")]
 				li.
-					#[b toggle place (hammer) tool] - #[kbd-key(title="F key") F]
+					#[b toggle place (hammer) tool] - #[kbd-key-mapped([inputEvent]="eventToolTile")]
 					#[.pl-2.mb-1 Hold #[kbd-key(title="Shift") shift] to clone objects]
 					#[.pl-2.mb-1 Hold #[kbd-key(title="Crtl") ctrl] to move objects]
 				li.
-					#[b toggle remove (broom) tool] - #[kbd-key(title="G key") G]
+					#[b toggle remove (broom) tool] - #[kbd-key-mapped([inputEvent]="eventToolRemove")]
 				li.
-					#[b toggle between move (crowbar) and clode (wand) tools] - #[kbd-key(title="V key") Q]
+					#[b toggle between move (crowbar) and clode (wand) tools] - #[kbd-key-mapped([inputEvent]="eventToolMove")]
 				li.
-					#[b toggle wall (saw) tool] - #[kbd-key(title="F key") F]
+					#[b toggle wall (saw) tool] - #[kbd-key-mapped([inputEvent]="eventToolWall")]
 				li.
 					#[b hide all text] -
-					#[kbd-key(title="F2 key") F2]
+					#[kbd-key-mapped([inputEvent]="eventHideAllText")]
 				li.
 					#[b hide public chat] -
-					#[kbd-key(title="F3 key") F3]
+					#[kbd-key-mapped([inputEvent]="eventHidePublicChat")]
 				li.
 					#[b see through objects] -
-					#[kbd-key(title="F4 key") F4]
+					#[kbd-key-mapped([inputEvent]="eventSeeThroughObject")]
 				li.
 					#[b hide in game-ui] -
-					#[kbd-key(title="F6 key") F6]
+					#[kbd-key-mapped([inputEvent]="eventSeeThroughObject")]
 				li.
 					#[b enable/disable double click/tap to look] -
-					#[kbd-key(title="F9 key") F9]
+					#[kbd-key-mapped([inputEvent]="eventDisableUI")]
 				li.
 					#[b enable/disable brighter darkness] -
-					#[kbd-key(title="F10 key") F10]
+					#[kbd-key-mapped([inputEvent]="eventBrightnessNight")]
 				li
 					| #[b fullscreen] - 
 					span(*ngIf="!mac")

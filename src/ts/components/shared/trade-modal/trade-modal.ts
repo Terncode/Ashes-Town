@@ -109,7 +109,6 @@ export class TradeModal implements OnInit, OnDestroy {
 
 		return this.money >= trade.buyPrice;
 	}
-
 	canSellTrade(trade: DetailedTrade) {
 		return !!this.have(trade);
 	}
@@ -117,7 +116,6 @@ export class TradeModal implements OnInit, OnDestroy {
 		if (this.fullInv !== undefined) {
 			return this.fullInv;
 		}
-
 
 		if (this.fullInv === undefined) {
 			for (const trade of this.tradeData.trades) {
@@ -144,7 +142,6 @@ export class TradeModal implements OnInit, OnDestroy {
 		this.fullInv = true;
 		return true;
 	}
-
 	get canBuy() {
 		if (!this.selected) return false;
 		return this.canBuyTrade(this.selected);

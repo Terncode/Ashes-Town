@@ -134,6 +134,7 @@ export {
 	faSmog,
 	faLightbulb,
 	faDoorOpen,
+	faKeyboard,
 } from '../generated/fa-icons';
 
 import {

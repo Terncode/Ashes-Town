@@ -100,6 +100,11 @@ import { WarpModal } from './warp-modal/warp-modal';
 import { Debugger } from '../app/debugger/debugger';
 import { PlayerTradeModal } from './player-trade-modal/player-trade-modal';
 import { MoneyButtons } from './money-buttons/money-buttons';
+import { KeybindingModal } from './keybinding-modal/keybinding-modal';
+import { KbdKeyMapped } from './kbd-key-mapped/kbd-key-mapped';
+import { KbdKeyMappedMultiple } from './kbd-key-mapped-multiple/kbd-key-mapped-multiple';
+import { KbdKeyAuto } from './kbd-key-auto/kbd-key.auto';
+
 
 const declarations = [
 	ActionBar,
@@ -146,6 +151,10 @@ const declarations = [
 	SiteInfo,
 	SettingsBox,
 	SettingsModal,
+	KbdKeyAuto,
+	KbdKeyMapped,
+	KbdKeyMappedMultiple,
+	KeybindingModal,
 	FillOutline,
 	FriendsBox,
 	InstallButton,

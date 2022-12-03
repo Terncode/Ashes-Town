@@ -1,4 +1,4 @@
-import { Key, InputController } from './input';
+import { InputController, KeyString } from './input';
 import { Point } from '../../common/interfaces';
 import { lengthOfXY, setTransform } from '../../common/utils';
 import { InputManager } from './inputManager';
@@ -158,7 +158,7 @@ export class TouchController implements InputController {
 		this.touchId = -1;
 		this.touchStart = this.touchCurrent = { x: 0, y: 0 };
 		this.touchIsDrag = false;
-		this.manager.setValue(Key.TOUCH_START, 0);
+		this.manager.setValue(KeyString.TOUCH_START, 0);
 		this.clearLongTouch();
 		this.updateInput();
 	}
@@ -172,12 +172,12 @@ export class TouchController implements InputController {
 			this.touchIsDrag = true;
 			const x = -Math.cos(theta) * scaledDist;
 			const y = -Math.sin(theta) * scaledDist;
-			this.manager.setValue(Key.GAMEPAD_AXIS1_X, x);
-			this.manager.setValue(Key.GAMEPAD_AXIS1_Y, y);
+			this.manager.setValue(KeyString.GAMEPAD_AXIS1_X, x);
+			this.manager.setValue(KeyString.GAMEPAD_AXIS1_Y, y);
 			this.updateOriginRange(x, y);
 		} else {
-			this.manager.setValue(Key.GAMEPAD_AXIS1_X, 0);
-			this.manager.setValue(Key.GAMEPAD_AXIS1_Y, 0);
+			this.manager.setValue(KeyString.GAMEPAD_AXIS1_X, 0);
+			this.manager.setValue(KeyString.GAMEPAD_AXIS1_Y, 0);
 			this.updateOriginRange(0, 0);
 		}
 	}
@@ -194,9 +194,9 @@ export class TouchController implements InputController {
 				this.tapInvalidated = false;
 				this.touchId = touch.identifier;
 				this.touchStart = this.touchCurrent = this.getTouchXY(touch);
-				this.manager.setValue(Key.MOUSE_X, this.touchStart.x);
-				this.manager.setValue(Key.MOUSE_Y, this.touchStart.y);
-				this.manager.setValue(Key.TOUCH_START, 1);
+				this.manager.setValue(KeyString.MOUSE_X, this.touchStart.x);
+				this.manager.setValue(KeyString.MOUSE_Y, this.touchStart.y);
+				this.manager.setValue(KeyString.TOUCH_START, 1);
 				this.clearLongTouch();
 				this.longTouchTimeout = setTimeout(this.setLongTouch, SECOND);
 			}
@@ -217,9 +217,9 @@ export class TouchController implements InputController {
 
 		if (touch) {
 			this.touchCurrent = this.getTouchXY(touch);
-			this.manager.setValue(Key.MOUSE_X, this.touchCurrent.x);
-			this.manager.setValue(Key.MOUSE_Y, this.touchCurrent.y);
-			this.manager.setValue(Key.TOUCH_MOVE, 1);
+			this.manager.setValue(KeyString.MOUSE_X, this.touchCurrent.x);
+			this.manager.setValue(KeyString.MOUSE_Y, this.touchCurrent.y);
+			this.manager.setValue(KeyString.TOUCH_MOVE, 1);
 			this.updateInput();
 			this.clearLongTouch();
 		}
@@ -232,24 +232,24 @@ export class TouchController implements InputController {
 
 		if (touch) {
 			if (!this.touchIsDrag && !this.tapInvalidated) {
-				this.manager.setValue(Key.MOUSE_X, this.touchStart.x);
-				this.manager.setValue(Key.MOUSE_Y, this.touchStart.y);
-				this.manager.setValue(Key.TOUCH_CLICK, 1);
+				this.manager.setValue(KeyString.MOUSE_X, this.touchStart.x);
+				this.manager.setValue(KeyString.MOUSE_Y, this.touchStart.y);
+				this.manager.setValue(KeyString.TOUCH_CLICK, 1);
 			}
-			this.manager.setValue(Key.TOUCH_END, 1);
+			this.manager.setValue(KeyString.TOUCH_END, 1);
 			this.resetTouch();
 		}
 
 		const touch2 = getTouch(e, this.touch2Id);
 
 		if (touch2) {
-			this.manager.setValue(Key.TOUCH_SECOND_CLICK, 1);
+			this.manager.setValue(KeyString.TOUCH_SECOND_CLICK, 1);
 			this.touch2Id = -1;
 		}
 	}
 	private setLongTouch = () => {
 		this.clearLongTouch();
-		this.manager.setValue(Key.TOUCH_LONG_TAP, 1);
+		this.manager.setValue(KeyString.TOUCH_LONG_TAP, 1);
 		this.resetTouch();
 	}
 

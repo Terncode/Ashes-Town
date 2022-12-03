@@ -1,6 +1,6 @@
 import { Component, Output, EventEmitter, ViewChild, ElementRef, OnInit, Input, NgZone } from '@angular/core';
 import { uniq } from 'lodash';
-import { Key } from '../../../client/input/input';
+import { KeyString } from '../../../client/input/input';
 import { PonyObject } from '../../../common/interfaces';
 import { clamp, flatten } from '../../../common/utils';
 import { isUsingTouch } from '../../../client/data';
@@ -85,7 +85,7 @@ export class CharacterList implements OnInit {
 		}
 	}
 	keydown(e: KeyboardEvent) {
-		if (e.keyCode === Key.ESCAPE) {
+		if (e.code === KeyString.ESCAPE) {
 			if (this.search) {
 				e.preventDefault();
 				e.stopPropagation();
@@ -94,7 +94,7 @@ export class CharacterList implements OnInit {
 			} else {
 				this.closed();
 			}
-		} else if (e.keyCode === Key.ENTER) {
+		} else if (e.code === KeyString.ENTER || e.code === KeyString.NUMPAD_ENTER) {
 			const pony = this.ponies[this.selectedIndex];
 
 			if (pony) {
@@ -102,9 +102,9 @@ export class CharacterList implements OnInit {
 			} else {
 				this.closed();
 			}
-		} else if (e.keyCode === Key.UP) {
+		} else if (e.code === KeyString.ARROW_UP) {
 			this.setSelectedIndex(this.selectedIndex <= 0 ? (this.ponies.length - 1) : (this.selectedIndex - 1));
-		} else if (e.keyCode === Key.DOWN) {
+		} else if (e.code === KeyString.ARROW_DOWN) {
 			this.setSelectedIndex(this.selectedIndex === (this.ponies.length - 1) ? 0 : (this.selectedIndex + 1));
 		}
 	}

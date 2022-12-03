@@ -76,8 +76,7 @@ export class App implements OnInit, OnDestroy {
 		private router: Router,
 		private activatedRoute: ActivatedRoute,
 		private errorReporter: ErrorReporter,
-	) {
-	}
+	) {	}
 	get canInstall() {
 		return false;
 	}

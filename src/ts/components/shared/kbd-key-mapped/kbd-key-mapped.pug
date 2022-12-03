@@ -1,0 +1,18 @@
+ng-container(*ngIf="showOne")
+	kbd-key-auto([key]="keys[single]")
+ng-template([ngIf]="!showOne")
+	ng-container([ngSwitch]="keys.length")
+		ng-template([ngSwitchCase]="0")
+			kbd-key-auto.mx-1(key="none")
+		ng-template([ngSwitchCase]="1")
+			kbd-key-auto.mx-1([key]="keys[0]") 
+		ng-template([ngSwitchCase]="2")
+			kbd-key-auto.mx-1([key]="keys[0]") 
+			| or
+			kbd-key-auto.mx-1([key]="keys[1]") 
+		ng-template([ngSwitchCase]="3")
+			kbd-key-auto.mx-1([key]="keys[0]") 
+			| , 
+			kbd-key-auto.mx-1([key]="keys[1]") 
+			| or
+			kbd-key-auto.mx-1([key]="keys[2]") 

@@ -1,4 +1,4 @@
-import { Component, Output, Input, EventEmitter, OnInit, OnDestroy } from '@angular/core';
+import { Component, Output, Input, EventEmitter, OnInit, OnDestroy, TemplateRef, ViewChild } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { AccountSettings, BrowserSettings, GraphicsQuality, WeatherDetails } from '../../../common/interfaces';
 import { SettingsService } from '../../services/settingsService';
@@ -14,6 +14,8 @@ import * as lang from '../../../client/localization/langSettingsModal';
 import { definedLocalization } from '../../../client/gameUtils';
 import { Lang, languages } from '../../../client/localization/langApp';
 import { isUsingTouch } from '../../../client/data';
+import { faKeyboard } from '../../../generated/fa-icons';
+import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 
 
 @Component({
@@ -22,6 +24,7 @@ import { isUsingTouch } from '../../../client/data';
 	styleUrls: ['settings-modal.scss'],
 })
 export class SettingsModal implements OnInit, OnDestroy {
+	@ViewChild('keybindingModal', { static: true }) keybindingModal!: TemplateRef<any>;
 	readonly lang = lang;
 	readonly maxChatlogRange = MAX_CHATLOG_RANGE;
 	readonly minChatlogRange = MIN_CHATLOG_RANGE;
@@ -36,7 +39,9 @@ export class SettingsModal implements OnInit, OnDestroy {
 	readonly exportIcon = faDownload;
 	readonly infoIcon = faInfoCircle;
 	readonly importIcon = faUpload;
+	readonly keybindsIcon = faKeyboard;
 	readonly languages = languages;
+	modalRef?: BsModalRef;
 	language: Lang = this.languages[0];
 	@Output() close = new EventEmitter();
 	@Input() hideGraphicSettings = false;
@@ -51,6 +56,7 @@ export class SettingsModal implements OnInit, OnDestroy {
 		private settingsService: SettingsService,
 		private storage: StorageService,
 		private game: PonyTownGame,
+		private modalService: BsModalService
 	) {
 		if (game.webgl) {
 			if (game.webgl.failedFBO) {
@@ -259,7 +265,9 @@ export class SettingsModal implements OnInit, OnDestroy {
 		}
 		return '';
 	}
-
+	openKeybinds() {
+		this.modalRef = this.modalService.show(this.keybindingModal, { ignoreBackdropClick: false });
+	}
 	langChange() {
 		this.account.language = this.language.short;
 		definedLocalization.setLang(this.language.short);

@@ -1,0 +1,14 @@
+ng-container(*ngIf="hasAnyMapping(0)")
+    ng-container(*ngFor="let input of inputEvents")
+        kbd-key-mapped.mx-1(single="0" [inputEvent]="input")
+    ng-template([ngIf]="hasAnyMapping(1)")
+        |,
+ng-container(*ngIf="hasAnyMapping(1)")
+    ng-container(*ngFor="let input of inputEvents")
+        kbd-key-mapped.mx-1(single="1" [inputEvent]="input")
+    ng-template([ngIf]="hasAnyMapping(2)") 
+        |,
+ng-container(*ngIf="hasAnyMapping(2)")
+    ng-container(*ngFor="let input of inputEvents")
+        kbd-key-mapped.m-1(single="2" [inputEvent]="input")
+        

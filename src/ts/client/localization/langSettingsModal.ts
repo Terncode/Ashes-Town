@@ -361,3 +361,14 @@ export const lVibrateHelp = definedLocalization.define({
 	ru: 'Включает/выключает вибрацию если ваше устройство это поддерживает',
 });
 
+//Tab 5 - Keybinds
+
+export const lKeybinds = definedLocalization.define({
+	default: 'Keybinds',
+	//ru: '',
+});
+
+export const lSetupKeybinds = definedLocalization.define({
+	default: 'Setup keybinds',
+	//ru: '',
+});

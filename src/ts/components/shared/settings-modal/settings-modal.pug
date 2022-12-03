@@ -1,3 +1,8 @@
+ng-template(#keybindingModal)
+	.box
+		keybinding-modal((close)="modalRef.hide()" (keydown)="$event.stopPropagation()")
+
+
 .modal-header.d-none.d-sm-block.d-none-for-low-height
 	h4.modal-title(labelledBy=".modal")
 		| {{getLang(lang.lSettings)}}
@@ -161,6 +166,11 @@
 
 		tab([title]="getLang(lang.lControls)" [icon]="controlsIcon")
 			div(*tabContent)
+				.form-group
+					label {{getLang(lang.lKeybinds)}}:
+					button.btn.btn-primary.m-2((click)="openKeybinds()")
+						fa-icon.mr-2([icon]="keybindsIcon" [fixedWidth]="true")
+						| {{getLang(lang.lSetupKeybinds)}}
 				.form-group
 					custom-checkbox(
 						[(checked)]="browser.disableGamepad"

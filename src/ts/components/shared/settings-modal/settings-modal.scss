@@ -10,3 +10,18 @@
 		min-width: 100px;	
 	}
 }
+
+table {
+	width: 100%;
+	border: $primary 1px solid;
+}
+
+.keymap-btn {
+	border: $primary 1px solid;
+	height: 45px;
+	width: 125px;
+}
+
+.binding {
+	background-color: $primary;
+}

@@ -4,7 +4,7 @@ import { rect } from '../../../common/rect';
 import { AgDragEvent } from '../../shared/directives/agDrag';
 import { updateCamera, centerCameraOn, isAreaVisible, createCamera } from '../../../common/camera';
 import { tileWidth, tileHeight, PONY_SPEED_TROT } from '../../../common/constants';
-import { Key } from '../../../client/input/input';
+import { KeyString } from '../../../client/input/input';
 import { Rect, Point } from '../../../common/interfaces';
 import { toWorldX, toWorldY } from '../../../common/positionUtils';
 
@@ -125,28 +125,28 @@ export class ToolsRegions implements OnInit, OnDestroy {
 	private down = false;
 	@HostListener('window:keydown', ['$event'])
 	keydown(e: KeyboardEvent) {
-		if (e.keyCode === Key.KEY_P) {
+		if (e.code === KeyString.KEY_P) {
 			this.zoom = this.zoom === 4 ? 1 : (this.zoom + 1);
 			this.update();
-		} else if (e.keyCode === Key.RIGHT) {
+		} else if (e.code === KeyString.ARROW_RIGHT) {
 			this.right = true;
-		} else if (e.keyCode === Key.LEFT) {
+		} else if (e.code === KeyString.ARROW_LEFT) {
 			this.left = true;
-		} else if (e.keyCode === Key.UP) {
+		} else if (e.code === KeyString.ARROW_UP) {
 			this.up = true;
-		} else if (e.keyCode === Key.DOWN) {
+		} else if (e.code === KeyString.ARROW_DOWN) {
 			this.down = true;
 		}
 	}
 	@HostListener('window:keyup', ['$event'])
 	keyup(e: KeyboardEvent) {
-		if (e.keyCode === Key.RIGHT) {
+		if (e.code === KeyString.ARROW_RIGHT) {
 			this.right = false;
-		} else if (e.keyCode === Key.LEFT) {
+		} else if (e.code === KeyString.ARROW_LEFT) {
 			this.left = false;
-		} else if (e.keyCode === Key.UP) {
+		} else if (e.code === KeyString.ARROW_UP) {
 			this.up = false;
-		} else if (e.keyCode === Key.DOWN) {
+		} else if (e.code === KeyString.ARROW_DOWN) {
 			this.down = false;
 		}
 	}

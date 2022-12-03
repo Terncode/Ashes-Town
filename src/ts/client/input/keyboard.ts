@@ -1,39 +1,36 @@
-import { InputController, Key } from './input';
+import { InputController, KeyString } from './input';
 import { InputManager } from './inputManager';
 import { removeItem, includes } from '../../common/utils';
-
-const firefox = !SERVER && /firefox/i.test(navigator.userAgent);
 
 function isKeyEventInvalid(e: KeyboardEvent) {
 	return e.target && /^(input|textarea|select)$/i.test((e.target as HTMLElement).tagName);
 }
 
-function allowKey(key: number) {
-	return key === Key.ESCAPE || key === Key.F5 || key === Key.F12 || key === Key.F11 || key === Key.TAB || key === Key.KEY_C || key === Key.KEY_I;
+function allowKey(key: string) {
+	return key === KeyString.ESCAPE || key === KeyString.F5 ||
+	key === KeyString.F12 || key === KeyString.F11 || key === KeyString.TAB ||
+	key === KeyString.KEY_C || key === KeyString.KEY_I;
 }
 
-function fixKeyCode(key: number) {
-	if (firefox) {
-		if (key === 173) return Key.DASH;
-		if (key === 61) return Key.EQUALS;
-	}
-
-	return key;
-}
-
-const iosKeyToKeyCode: { [key: string]: number | undefined; } = {
-	UIKeyInputEscape: Key.ESCAPE,
-	UIKeyInputUpArrow: Key.UP,
-	UIKeyInputLeftArrow: Key.LEFT,
-	UIKeyInputRightArrow: Key.RIGHT,
-	UIKeyInputDownArrow: Key.DOWN,
+const iosKeyToKeyCode: { [key: string]: KeyString; } = {
+	UIKeyInputEscape:     KeyString.ESCAPE,
+	UIKeyInputUpArrow:    KeyString.ARROW_UP,
+	UIKeyInputLeftArrow:  KeyString.ARROW_LEFT,
+	UIKeyInputRightArrow: KeyString.ARROW_RIGHT,
+	UIKeyInputDownArrow:  KeyString.ARROW_DOWN,
 };
 
-const iosHandledKeyCodes = [Key.ESCAPE, Key.UP, Key.LEFT, Key.RIGHT, Key.DOWN];
+const iosHandledKeyCodes = [
+	KeyString.ESCAPE,
+	KeyString.ARROW_UP,
+	KeyString.ARROW_LEFT,
+	KeyString.ARROW_RIGHT,
+	KeyString.ARROW_DOWN
+];
 
 export class KeyboardController implements InputController {
 	private initialized = false;
-	private stack: number[] = [];
+	private stack: string[] = [];
 	constructor(private manager: InputManager) {
 	}
 	initialize() {
@@ -58,7 +55,8 @@ export class KeyboardController implements InputController {
 	}
 	private keydown = (e: KeyboardEvent) => {
 		if (!this.manager.disabledKeyboard && !isKeyEventInvalid(e)) {
-			const code = fixKeyCode(e.keyCode);
+			const code = e.code;
+			this.manager.setControlKeys(e.ctrlKey, e.altKey, e.shiftKey);
 			this.manager.setValue(code, 1);
 
 			if (!allowKey(code)) {
@@ -72,14 +70,15 @@ export class KeyboardController implements InputController {
 		}
 	}
 	private keyup = (e: KeyboardEvent) => {
-		let code = fixKeyCode(e.keyCode);
-
+		let code = e.code;
+		this.manager.setControlKeys(e.ctrlKey, e.altKey, e.shiftKey);
+		this.manager.emitRawKey(code);
 		// fix keyCode on iOS bluetooth keyboard
-		if (code === 0) {
-			code = iosKeyToKeyCode[e.key] || 0;
+		if (e.keyCode === 0) {
+			code = iosKeyToKeyCode[e.key] || e.key;
 
-			if (code === 0) {
-				code = this.stack.pop() || 0;
+			if (e.keyCode === 0) {
+				code = this.stack.pop() || '';
 			}
 		}
 
