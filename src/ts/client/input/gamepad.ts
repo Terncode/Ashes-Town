@@ -8,6 +8,23 @@ interface GamepadInstance {
 	mapping: GamepadMapping;
 }
 
+const keyUpdated: [KeyString, GamepadButtons][] = [
+	[KeyString.GAMEPAD_BUTTON_A, GamepadButtons.A],
+	[KeyString.GAMEPAD_BUTTON_B, GamepadButtons.B],
+	[KeyString.GAMEPAD_BUTTON_X, GamepadButtons.X],
+	[KeyString.GAMEPAD_BUTTON_Y, GamepadButtons.Y],
+	[KeyString.GAMEPAD_BUTTON_L1, GamepadButtons.LeftTrigger],
+	[KeyString.GAMEPAD_BUTTON_R1, GamepadButtons.RightTrigger],
+	[KeyString.GAMEPAD_BUTTON_L2, GamepadButtons.LeftShoulder],
+	[KeyString.GAMEPAD_BUTTON_R2, GamepadButtons.RightShoulder],
+	[KeyString.GAMEPAD_BUTTON_START, GamepadButtons.Start],
+	[KeyString.GAMEPAD_BUTTON_SELECT, GamepadButtons.Home],
+	[KeyString.GAMEPAD_BUTTON_UP, GamepadButtons.DpadUp],
+	[KeyString.GAMEPAD_BUTTON_DOWN, GamepadButtons.DpadDown],
+	[KeyString.GAMEPAD_BUTTON_LEFT, GamepadButtons.DpadLeft],
+	[KeyString.GAMEPAD_BUTTON_RIGHT, GamepadButtons.DpadRight],
+];
+
 const JOYSTICK_THRESHHOLD = 0.2;
 
 function createGamepad(gamepad: Gamepad): GamepadInstance {
@@ -104,15 +121,13 @@ export class GamePadController implements InputController {
 			this.manager, KeyString.GAMEPAD_AXIS2_X, KeyString.GAMEPAD_AXIS2_Y,
 			axis(pad, GamepadAxes.RightStickX), axis(pad, GamepadAxes.RightStickY), this.zeroed2);
 
-		this.manager.setValue(KeyString.GAMEPAD_BUTTON_X, button(pad, GamepadButtons.X) ? 1 : 0);
-		this.manager.setValue(KeyString.GAMEPAD_BUTTON_Y, button(pad, GamepadButtons.Y) ? 1 : 0);
-		this.manager.setValue(KeyString.GAMEPAD_BUTTON_A, button(pad, GamepadButtons.A) ? 1 : 0);
-		this.manager.setValue(KeyString.GAMEPAD_BUTTON_B, button(pad, GamepadButtons.B) ? 1 : 0);
-
-		this.manager.setValue(KeyString.GAMEPAD_BUTTON_DOWN, button(pad, GamepadButtons.DpadDown) ? 1 : 0);
-		this.manager.setValue(KeyString.GAMEPAD_BUTTON_LEFT, button(pad, GamepadButtons.DpadLeft) ? 1 : 0);
-		this.manager.setValue(KeyString.GAMEPAD_BUTTON_RIGHT, button(pad, GamepadButtons.DpadRight) ? 1 : 0);
-		this.manager.setValue(KeyString.GAMEPAD_BUTTON_UP, button(pad, GamepadButtons.DpadUp) ? 1 : 0);
+		for (const key of keyUpdated) {
+			const value = button(pad, key[1]);
+			if (value) {
+				this.manager.emitRawKey(key[0]);
+			}
+			this.manager.setValue(key[0], value ? 1 : 0);
+		}
 	}
 	clear() {
 	}

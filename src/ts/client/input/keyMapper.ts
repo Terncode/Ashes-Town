@@ -59,25 +59,22 @@ export class KeyMapper {
 		this.map = new Map<string, InputUserEvent>();
 		this.assign(KeyString.KEY_W,					InputUserEvent.UP, KeyType.FirstKey);
 		this.assign(KeyString.ARROW_UP,					InputUserEvent.UP, KeyType.SecondKey);
-		this.assign(KeyString.GAMEPAD_BUTTON_UP,		InputUserEvent.UP, KeyType.GamePadKey);
 
 		this.assign(KeyString.KEY_S,					InputUserEvent.DOWN, KeyType.FirstKey);
 		this.assign(KeyString.ARROW_DOWN, 				InputUserEvent.DOWN, KeyType.SecondKey);
-		this.assign(KeyString.GAMEPAD_BUTTON_DOWN,		InputUserEvent.DOWN, KeyType.GamePadKey);
 
 		this.assign(KeyString.KEY_D,					InputUserEvent.RIGHT, KeyType.FirstKey);
 		this.assign(KeyString.ARROW_RIGHT, 				InputUserEvent.RIGHT, KeyType.SecondKey);
-		this.assign(KeyString.GAMEPAD_BUTTON_RIGHT,		InputUserEvent.RIGHT, KeyType.GamePadKey);
 
 		this.assign(KeyString.KEY_A,					InputUserEvent.LEFT, KeyType.FirstKey);
 		this.assign(KeyString.ARROW_LEFT, 				InputUserEvent.LEFT, KeyType.SecondKey);
-		this.assign(KeyString.GAMEPAD_BUTTON_LEFT,		InputUserEvent.LEFT, KeyType.GamePadKey);
 
 		this.assign(KeyString.NUMPAD_DIVIDE,			InputUserEvent.CRY, KeyType.FirstKey);
 		this.assign(KeyString.NUMPAD_MULTIPLY,			InputUserEvent.TEARS, KeyType.FirstKey);
 		this.assign(KeyString.NUMPAD_0,					InputUserEvent.SLEEP, KeyType.FirstKey);
 		this.assign(KeyString.NUMPAD_DECIMAL,			InputUserEvent.HEARTS, KeyType.FirstKey);
 		this.assign(KeyString.NUMPAD_ENTER,				InputUserEvent.BLUSH, KeyType.FirstKey);
+
 
 		this.assign(KeyString.DIGIT_1,		InputUserEvent.ACTION_1, KeyType.FirstKey);
 		this.assign(KeyString.DIGIT_2,		InputUserEvent.ACTION_2, KeyType.FirstKey);
@@ -162,10 +159,15 @@ export class KeyMapper {
 		this.assign(KeyString.KEY_Z,		 		InputUserEvent.UNDO, KeyType.FirstKey);
 		this.assign(KeyString.KEY_Y,		 		InputUserEvent.REDO, KeyType.FirstKey);
 
+		this.assign(KeyString.GAMEPAD_AXIS1_X,	InputUserEvent.GAMEPAD_AXIS1_X, KeyType.Reserved);
+		this.assign(KeyString.GAMEPAD_AXIS1_Y,	InputUserEvent.GAMEPAD_AXIS1_Y, KeyType.Reserved);
+		this.assign(KeyString.GAMEPAD_AXIS2_X,	InputUserEvent.GAMEPAD_AXIS2_X, KeyType.Reserved);
+		this.assign(KeyString.GAMEPAD_AXIS2_Y,	InputUserEvent.GAMEPAD_AXIS2_Y, KeyType.Reserved);
+
 		if (DEVELOPMENT) {
-			this.assign(KeyString.BACKSPACE,		InputUserEvent.EDITOR_UNDO, KeyType.Reserved);
-			this.assign(KeyString.DELETE,			InputUserEvent.EDITOR_DELETE, KeyType.Reserved);
-			this.assign(KeyString.F12,				InputUserEvent.DEBUGGER, KeyType.Reserved);
+			this.assign(KeyString.BACKSPACE,			InputUserEvent.EDITOR_UNDO, KeyType.Reserved);
+			this.assign(KeyString.DELETE,				InputUserEvent.EDITOR_DELETE, KeyType.Reserved);
+			this.assign(KeyString.F12,					InputUserEvent.DEBUGGER, KeyType.Reserved);
 
 			this.assign(KeyString.BRACKET_RIGHT,	InputUserEvent.EDITOR_BRUSH_INCREASE, KeyType.Reserved);
 			this.assign(KeyString.BRACKET_LEFT,		InputUserEvent.EDITOR_BRUSH_DECREASE, KeyType.Reserved);
