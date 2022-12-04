@@ -21,6 +21,7 @@ export class KeybindingModal implements  OnDestroy, OnInit {
 	lang = lang
 	availableKeyBinds: [InputUserEvent, string | number][] = localizeInputs;
 	selected?: [InputUserEvent, string | number, (event: string) => void];
+	private mappingCopy: string = '';
 	readonly exportIcon = faDownload;
 	readonly importIcon = faUpload;
 	constructor(
@@ -36,6 +37,8 @@ export class KeybindingModal implements  OnDestroy, OnInit {
 		const modal = this.ref.nativeElement.parentElement!.parentElement!.parentElement!; // TODO: Find better solution
 		const s = modal.style;
 		s.width = s.maxWidth = s.minWidth = '600px';
+
+		this.mappingCopy = this.game.input.keyMapper.stringify();
 	}
 	ngOnDestroy() {
 		document.body.classList.remove('keybind-modal-opened');
@@ -68,18 +71,13 @@ export class KeybindingModal implements  OnDestroy, OnInit {
 		this.selected = [event, pos, keyMapper];
 	}
 	reset() {
-		// TODO: implement
-
 		this.game.input.keyMapper.resetDefaults();
 	}
 	cancel() {
-		// TODO: implement
-
+		this.game.input.keyMapper.parse(this.mappingCopy);
 		this.close.emit();
 	}
 	ok() {
-		// TODO: implement
-
 		this.close.emit();
 	}
 	get input() {

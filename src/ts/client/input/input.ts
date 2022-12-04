@@ -141,6 +141,8 @@ export enum KeyString {
 	TOUCH_END =					'_TouchEnd',
 }
 
+
+// Reordering or removing will mess up players keybinding
 export const enum InputUserEvent {
 	NONE,
 	UP,
@@ -171,7 +173,7 @@ export const enum InputUserEvent {
 	SLEEP,
 	TURN_HEAD,
 
-	ESCAPE, // Unappable
+	ESCAPE, // Unmappable
 	OPEN_CHAT,
 	TOGGLE_CHAT,
 
