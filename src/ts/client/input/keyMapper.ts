@@ -164,6 +164,24 @@ export class KeyMapper {
 		this.assign(KeyString.GAMEPAD_AXIS2_X,	InputUserEvent.GAMEPAD_AXIS2_X, KeyType.Reserved);
 		this.assign(KeyString.GAMEPAD_AXIS2_Y,	InputUserEvent.GAMEPAD_AXIS2_Y, KeyType.Reserved);
 
+		this.assign(KeyString.MOUSE_WHEEL_X,	InputUserEvent.MOUSE_WHEEL_X, KeyType.Reserved);
+		this.assign(KeyString.MOUSE_WHEEL_Y,	InputUserEvent.MOUSE_WHEEL_Y, KeyType.Reserved);
+
+		this.assign(KeyString.MOUSE_BUTTON1,	InputUserEvent.MOUSE_BUTTON_1, KeyType.Reserved);
+		this.assign(KeyString.MOUSE_BUTTON2,	InputUserEvent.MOUSE_BUTTON_2, KeyType.Reserved);
+		this.assign(KeyString.MOUSE_BUTTON3,	InputUserEvent.MOUSE_BUTTON_3, KeyType.Reserved);
+
+		this.assign(KeyString.MOUSE_BUTTON1,	InputUserEvent.MOUSE_BUTTON_1, KeyType.Reserved);
+		this.assign(KeyString.MOUSE_BUTTON2,	InputUserEvent.MOUSE_BUTTON_2, KeyType.Reserved);
+		this.assign(KeyString.MOUSE_BUTTON3,	InputUserEvent.MOUSE_BUTTON_3, KeyType.Reserved);
+
+		this.assign(KeyString.TOUCH_START, InputUserEvent.TOUCH_START, KeyType.Reserved);
+		this.assign(KeyString.TOUCH_CLICK, InputUserEvent.TOUCH_CLICK, KeyType.Reserved);
+		this.assign(KeyString.TOUCH_SECOND_CLICK, InputUserEvent.TOUCH_SECOND_CLICK, KeyType.Reserved);
+		this.assign(KeyString.TOUCH_LONG_TAP, InputUserEvent.TOUCH_LONG_TAP, KeyType.Reserved);
+		this.assign(KeyString.TOUCH_MOVE, InputUserEvent.TOUCH_MOVE, KeyType.Reserved);
+		this.assign(KeyString.TOUCH_END, InputUserEvent.TOUCH_END, KeyType.Reserved);
+
 		if (DEVELOPMENT) {
 			this.assign(KeyString.BACKSPACE,			InputUserEvent.EDITOR_UNDO, KeyType.Reserved);
 			this.assign(KeyString.DELETE,				InputUserEvent.EDITOR_DELETE, KeyType.Reserved);

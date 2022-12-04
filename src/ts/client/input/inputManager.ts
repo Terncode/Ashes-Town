@@ -3,7 +3,7 @@ import { KeyboardController } from './keyboard';
 import { MouseController } from './mouse';
 import { TouchController } from './touch';
 import { GamePadController } from './gamepad';
-import { InputController, InputUserEvent } from './input';
+import { InputController, InputUserEvent, KeyString } from './input';
 import { pushUniq, removeItem } from '../../common/utils';
 import { KeyMapper } from './keyMapper';
 
@@ -111,12 +111,12 @@ export class InputManager {
 		});
 
 
-		// this.setValue(StringKey.TOUCH_CLICK.key, 0);
-		// this.setValue(StringKey.TOUCH_SECOND_CLICK.key, 0);
-		// this.setValue(StringKey.TOUCH_LONG_TAP.key, 0);
-		// this.setValue(StringKey.MOUSE_WHEEL_X.key, 0);
-		// this.setValue(StringKey.MOUSE_WHEEL_Y.key, 0);
-		// this.setValue(StringKey.TOUCH_END.key, 0);
+		this.setValue(KeyString.TOUCH_CLICK, 0);
+		this.setValue(KeyString.TOUCH_SECOND_CLICK, 0);
+		this.setValue(KeyString.TOUCH_LONG_TAP, 0);
+		this.setValue(KeyString.MOUSE_WHEEL_X, 0);
+		this.setValue(KeyString.MOUSE_WHEEL_Y, 0);
+		this.setValue(KeyString.TOUCH_END, 0);
 	}
 	clear() {
 		this.state.clear();
