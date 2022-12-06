@@ -1,5 +1,4 @@
 import { Component, Input } from '@angular/core';
-import { definedLocalization } from '../../../client/gameUtils';
 import { faArrowDown, faArrowLeft, faArrowRight, faArrowUp } from '../../../client/icons';
 import { KeyString } from '../../../client/input/input';
 import { localizeKeyMap } from '../../../client/localization/langInput';
@@ -10,7 +9,7 @@ import { includes } from '../../../common/utils';
 	templateUrl: 'kbd-key-auto.pug',
 })
 export class KbdKeyAuto {
-	@Input() key = KeyString.ARROW_DOWN;
+	@Input() keys = [KeyString.ARROW_DOWN];
 
 	readonly leftIcon = faArrowLeft;
 	readonly rightIcon = faArrowRight;
@@ -45,17 +44,17 @@ export class KbdKeyAuto {
 		KeyString.GAMEPAD_BUTTON_DOWN,
 		KeyString.GAMEPAD_BUTTON_LEFT,
 		KeyString.GAMEPAD_BUTTON_RIGHT,
-	]
+	];
 
 	constructor() {}
 
-	get render() {
-		return !!this.key || includes(this.gamepadThumbsticks, this.key);
+	render(key: KeyString) {
+		return !!key || includes(this.gamepadThumbsticks, key);
 	}
 
-	get keyName() {
-		if (this.key) {
-			switch (this.key) {
+	keyName(key: KeyString) {
+		if (key) {
+			switch (key) {
 				case KeyString.GAMEPAD_BUTTON_A:
 					return 'A';
 				case KeyString.GAMEPAD_BUTTON_B:
@@ -65,28 +64,25 @@ export class KbdKeyAuto {
 				case KeyString.GAMEPAD_BUTTON_Y:
 					return 'Y';
 				case KeyString.GAMEPAD_BUTTON_DOWN:
-					return 'V';
 				case KeyString.GAMEPAD_BUTTON_UP:
-					return '/\\';
 				case KeyString.GAMEPAD_BUTTON_LEFT:
-					return '<';
 				case KeyString.GAMEPAD_BUTTON_RIGHT:
-					return '>';
+					return '';
 				default:
-					const locale = localizeKeyMap.get(this.key as any);
-					return locale ? typeof locale === 'string' ? locale : definedLocalization.get(locale) : this.key;
+					const named = localizeKeyMap.get(key as any);
+					return named ? named : key;
 			}
 
 		}
 		return `[?]`;
 	}
-	get title() {
-		return this.key;
+	title(key: KeyString) {
+		return key;
 	}
 
-	get gamepadClass() {
-		if (includes(this.gamepadsKeys, this.key)) {
-			switch (this.key) {
+	gamepadClass(key: KeyString) {
+		if (includes(this.gamepadsKeys, key)) {
+			switch (key) {
 				case KeyString.GAMEPAD_BUTTON_A:
 					return 'gamepad gamepad-green';
 				case KeyString.GAMEPAD_BUTTON_B:
@@ -107,8 +103,8 @@ export class KbdKeyAuto {
 		}
 		return '';
 	}
-	get icon() {
-		switch (this.key) {
+	icon(key: KeyString) {
+		switch (key) {
 			case KeyString.ARROW_UP:
 				return faArrowUp;
 			case KeyString.ARROW_LEFT:
@@ -119,5 +115,19 @@ export class KbdKeyAuto {
 				return faArrowRight;
 		}
 		return undefined;
+	}
+
+	special(key: KeyString) {
+		switch (key) {
+			case KeyString.GAMEPAD_BUTTON_DOWN:
+				return 'dpad-down';
+			case KeyString.GAMEPAD_BUTTON_UP:
+				return 'dpad-up';
+			case KeyString.GAMEPAD_BUTTON_LEFT:
+				return 'dpad-left';
+			case KeyString.GAMEPAD_BUTTON_RIGHT:
+				return 'dpad-right';
+		}
+		return '';
 	}
 }

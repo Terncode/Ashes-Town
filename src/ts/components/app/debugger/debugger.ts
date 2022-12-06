@@ -14,7 +14,7 @@ import { symGameMap } from '../../../common/symbols';
 import { setHeadAnimation } from '../../../common/pony';
 import { nom } from '../../../client/ponyAnimations';
 import { REGION_SIZE } from '../../../common/constants';
-import { InputUserEvent } from '../../../client/input/input';
+import { UserInput } from '../../../client/input/input';
 
 interface DebugDef {
 	name: string;
@@ -228,7 +228,7 @@ export class Debugger implements OnInit {
 			this.actionDebugFlags.push({name: 'Delta multiplayer 2x', fn: () => {
 				this.game.deltaMultiplier = 2;
 		   	}});
-			game.input.onPressed(InputUserEvent.DEBUGGER, () => {
+			game.input.onPressed(UserInput.DEBUGGER, () => {
 				this.enabled = true;
 			});
 		}

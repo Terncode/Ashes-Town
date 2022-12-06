@@ -1,77 +1,146 @@
-import { Component, ElementRef, EventEmitter, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
-import { SettingsService } from '../../services/settingsService';
-import { StorageService } from '../../services/storageService';
+import { Component, ElementRef, EventEmitter, HostListener, OnInit, Output, ViewChild } from '@angular/core';
 import { PonyTownGame } from '../../../client/game';
-import { definedLocalization } from '../../../client/gameUtils';
 import { isUsingTouch } from '../../../client/data';
-import { InputUserEvent, KeyString } from '../../../client/input/input';
-import { localizeInputs, localizeKeyMap } from '../../../client/localization/langInput';
+import { UserInput, KeyString } from '../../../client/input/input';
 import * as lang from '../../../client/localization/langKeybinds';
 import { faDownload, faUpload } from '../../../generated/fa-icons';
-import { attachDebugMethod } from '../../../common/utils';
+import { readFileAsText } from '../../../client/clientUtils';
+import { includes, last, pushUniq, removeItem } from '../../../common/utils';
+import { localizeInputs, localizeKeyMap } from '../../../client/localization/langInput';
+import { definedLocalization } from '../../../client/gameUtils';
+
+type KeySelector = {
+	userInput: UserInput;
+	pos: number;
+	keys: string[];
+	callback: (event: string, value: number) => void
+};
 
 @Component({
 	selector: 'keybinding-modal',
 	templateUrl: 'keybinding-modal.pug',
 	styleUrls: ['keybinding-modal.scss'],
 })
-export class KeybindingModal implements  OnDestroy, OnInit {
+export class KeybindingModal implements OnInit {
+	lang = lang
 	@ViewChild('ref', { static: true }) ref!: ElementRef<HTMLDivElement>;
 	@Output() close = new EventEmitter();
-	lang = lang
-	availableKeyBinds: [InputUserEvent, string | number][] = localizeInputs;
-	selected?: [InputUserEvent, string | number, (event: string) => void];
-	private mappingCopy: string = '';
+	availableKeyBinds: [UserInput, string | number][] = localizeInputs;
+	selected?: KeySelector;
+	modifiersKeys = [
+		KeyString.ALT_LEFT,
+		KeyString.ALT_RIGHT,
+		KeyString.SHIFT_LEFT,
+		KeyString.SHIFT_RIGHT,
+		KeyString.CONTROL_LEFT,
+		KeyString.CONTROL_RIGHT,
+	];
+	private mappingCopy = '';
 	readonly exportIcon = faDownload;
 	readonly importIcon = faUpload;
+	dupes: Set<string>;
 	constructor(
-		private settingsService: SettingsService,
-		private storage: StorageService,
 		private game: PonyTownGame,
 	) {
-		this.settingsService;
-		this.storage;
-		attachDebugMethod('key', this);
+		this.dupes = this.game.input.keyMapper.getDuplicates();
 	}
 	ngOnInit() {
-		const modal = this.ref.nativeElement.parentElement!.parentElement!.parentElement!; // TODO: Find better solution
-		const s = modal.style;
-		s.width = s.maxWidth = s.minWidth = '600px';
-
+		this.adjustModal();
 		this.mappingCopy = this.game.input.keyMapper.stringify();
 	}
-	ngOnDestroy() {
-		document.body.classList.remove('keybind-modal-opened');
+	@HostListener('window:resize', ['$event'])
+	adjustModal() {
+		const modal = this.ref.nativeElement.parentElement!.parentElement!.parentElement!; // TODO: Find better solution
+		const s = modal.style;
+		if (window.innerWidth > 750) {
+			s.minWidth = '750px';
+			s.marginLeft = `-125px`;
+			s.width = '100%';
+		} else {
+			s.minWidth = s.marginLeft = s.width = '';
+		}
 	}
 
-	getKey(event: InputUserEvent, pos: number) {
-		const key = this.game.input.keyMapper.getAssigned(event, pos);
-		if (key) {
-			const locale = localizeKeyMap.get(key as any);
-			return locale ? this.getLang(locale) : key;
-		}
-		return `[ ${this.getLang(lang.lNotAssigned)} ]`;
+	private localizeMap(keys: string[]) {
+		return keys.map(key => {
+			const k = localizeKeyMap.get(key);
+			return k ? definedLocalization.get(k) || key : key;
+		}).join(' + ');
 	}
-	setKey(event: InputUserEvent, pos: number) {
+	getKey(event: UserInput, pos: number) {
+		if	(this.selected && this.selected.userInput === event && this.selected.pos === pos) {
+			return this.localizeMap(this.selected.keys);
+		}
+		const keys = this.game.input.keyMapper.getAssigned(event, pos);
+		if (keys.length) {
+			return this.localizeMap(keys);
+		}
+		return `[ Not assigned ]`;
+	}
+	setKey(userInput: UserInput, pos: number) {
 		if (this.selected) {
 			return;
 		}
-		const keyMapper = (key: string) => {
-			this.game.input.keyMapper.unassign(event,  pos);
-			if (key !== KeyString.ESCAPE) {
-				this.game.input.keyMapper.assign(key as KeyString, event,  pos);
+		const pressed: KeyString[] = [];
+		this.game.input.keyMapper.unassign(userInput,  pos);
+		const keys: string[] = [];
+		const confirm = () => {
+			if (keys.length === 1) {
+				this.game.input.keyMapper.assign(keys[0], userInput,  pos);
+			} else {
+				this.game.input.keyMapper.assignCombo(keys, userInput,  pos);
 			}
 			this.selected = undefined;
-			setTimeout(() => {
-				this.game.input.keyBind();
-			}, 250);
-			//if (event.code === KeyString.ESCAPE) {}
+			this.dupes = this.game.input.keyMapper.getDuplicates();
+		};
+
+
+		const keyMapper = (key: string, value: number): boolean => {
+			if (value) {
+				pushUniq(pressed, key);
+			}  else {
+				removeItem(pressed, key);
+			}
+			if (!this.selected) {
+				if (!pressed.length) {
+					this.game.input.keyBind();
+				}
+				return false;
+			}
+
+			if (key === KeyString.ESCAPE) {
+				this.selected = undefined;
+				return false;
+			}
+			if (value) {
+				pushUniq(keys, key);
+				if (!includes(this.modifiersKeys, key)) {
+					confirm();
+				}
+			} else {
+				if (last(keys) === key) {
+					if (keys.length === 1) {
+						confirm();
+						return false;
+					}
+					removeItem(keys, key);
+				} else {
+					confirm();
+				}
+			}
+			return true;
 		};
 		this.game.input.keyBind(keyMapper);
-		this.selected = [event, pos, keyMapper];
+		this.selected = {
+			callback: keyMapper,
+			keys,
+			pos,
+			userInput
+		};
 	}
 	reset() {
 		this.game.input.keyMapper.resetDefaults();
+		this.dupes = this.game.input.keyMapper.getDuplicates();
 	}
 	cancel() {
 		this.game.input.keyMapper.parse(this.mappingCopy);
@@ -83,16 +152,28 @@ export class KeybindingModal implements  OnDestroy, OnInit {
 	get input() {
 		return this.game.input;
 	}
-	getKeyBidingClass(event: InputUserEvent, pos: number) {
-		return this.selected && this.selected[0] === event && this.selected[1] === pos ? 'binding' : '';
-	}
-	getLang(index: number | string) {
-		return typeof index === 'string' ? index : definedLocalization.get(index);
+	getKeyBidingClass(event: UserInput, pos: number) {
+		return this.selected && this.selected.userInput === event && this.selected.pos === pos ? 'binding' :
+		this.dupes.has(this.game.input.keyMapper.getAssigned(event, pos).join('')) ? 'dupe' : '';
 	}
 	get isUsingTouch() {
 		return isUsingTouch;
 	}
 	get hasGamepadConnected() {
 		return this.game.input.hasGamepadConnected;
+	}
+	export() {
+		const data = JSON.stringify(this.game.input.keyMapper.stringify());
+		saveAs(new Blob([data], { type: 'text/plain;charset=utf-8' }), `ashes-town-keymappings.json`);
+	}
+	async import(file: File | undefined) {
+		if (file) {
+			const text = await readFileAsText(file);
+			const data = JSON.parse(text) as any;
+			this.game.input.keyMapper.parse(data);
+		}
+	}
+	getLang(index: number | string) {
+		return typeof index === 'string' ? index : definedLocalization.get(index);
 	}
 }

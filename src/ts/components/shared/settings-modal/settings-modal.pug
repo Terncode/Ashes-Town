@@ -166,7 +166,7 @@ ng-template(#keybindingModal)
 
 		tab([title]="getLang(lang.lControls)" [icon]="controlsIcon")
 			div(*tabContent)
-				.form-group
+				.form-group(*ngIf="showKeybinderButton")
 					label {{getLang(lang.lKeybinds)}}:
 					button.btn.btn-primary.m-2((click)="openKeybinds()")
 						fa-icon.mr-2([icon]="keybindsIcon" [fixedWidth]="true")

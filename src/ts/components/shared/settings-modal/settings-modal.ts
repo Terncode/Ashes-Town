@@ -13,7 +13,7 @@ import { faSlidersH, faCommentSlash, faGamepad, faImage, faDownload, faUpload, f
 import * as lang from '../../../client/localization/langSettingsModal';
 import { definedLocalization } from '../../../client/gameUtils';
 import { Lang, languages } from '../../../client/localization/langApp';
-import { isUsingTouch } from '../../../client/data';
+import { isUsingKeyboard, isUsingTouch } from '../../../client/data';
 import { faKeyboard } from '../../../generated/fa-icons';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 
@@ -277,5 +277,11 @@ export class SettingsModal implements OnInit, OnDestroy {
 	}
 	get isUsingTouch() {
 		return isUsingTouch;
+	}
+	get showKeybinderButton() {
+		if (isUsingTouch) {
+			return (isUsingKeyboard || this.game.input.hasGamepadConnected);
+		}
+		return true;
 	}
 }

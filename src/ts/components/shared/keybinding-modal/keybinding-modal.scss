@@ -3,7 +3,12 @@
 .modal-body {
 	min-height: 450px;
 	font-size: 16px;
+	@media screen and (max-width: 750px) {
+		min-width: 300px;
+		overflow: auto;
+	}
 }
+
 
 .modal-footer {
 	.btn-wide {

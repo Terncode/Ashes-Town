@@ -15,7 +15,7 @@ ng-template(#actionsModal)
 		[action]="a.action"
 		[active]="a.action && activeAction === a"
 		[editable]="editable"
-		[shortcut]="shortcuts[i] || ''"
+		[shortcut]="getShortcut(i)"
 		(draggableDrop)="drop($event, i)"
 		(use)="use(a.action)"
 		cdkDrag [cdkDragData]="a" [cdkDragDisabled]="!editable" (cdkDragMoved)="dragMoved($event)" (cdkDragReleased)="dragReleased()" (cdkDragDropped)="dragDropped($event)"

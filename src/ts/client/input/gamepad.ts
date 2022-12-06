@@ -1,5 +1,5 @@
 import { GAMEPAD_MAPPINGS, GamepadAxes, GamepadButtons, GamepadMapping } from '../../generated/gamepad-mappings';
-import { InputController, KeyString } from './input';
+import { InputController, KeyString, UserInput } from './input';
 import { InputManager } from './inputManager';
 import { isFocused } from '../clientUtils';
 
@@ -115,18 +115,15 @@ export class GamePadController implements InputController {
 		const pad = createGamepad(gamepad);
 
 		this.zeroed1 = readAxis(
-			this.manager, KeyString.GAMEPAD_AXIS1_X, KeyString.GAMEPAD_AXIS1_Y,
+			this.manager, UserInput.GAMEPAD_AXIS1_X, UserInput.GAMEPAD_AXIS1_Y,
 			axis(pad, GamepadAxes.LeftStickX), axis(pad, GamepadAxes.LeftStickY), this.zeroed1);
 		this.zeroed2 = readAxis(
-			this.manager, KeyString.GAMEPAD_AXIS2_X, KeyString.GAMEPAD_AXIS2_Y,
+			this.manager, UserInput.GAMEPAD_AXIS2_X, UserInput.GAMEPAD_AXIS2_Y,
 			axis(pad, GamepadAxes.RightStickX), axis(pad, GamepadAxes.RightStickY), this.zeroed2);
 
 		for (const key of keyUpdated) {
-			const value = button(pad, key[1]);
-			if (value) {
-				this.manager.emitRawKey(key[0]);
-			}
-			this.manager.setValue(key[0], value ? 1 : 0);
+			const value = button(pad, key[1]) ? 1 : 0;
+			this.manager.emitRawKey(key[0], value);
 		}
 	}
 	clear() {
@@ -161,7 +158,7 @@ export class GamePadController implements InputController {
 	}
 }
 
-function readAxis(manager: InputManager, keyX: KeyString, keyY: KeyString, axisX: number, axisY: number, zeroed: boolean): boolean {
+function readAxis(manager: InputManager, keyX: UserInput, keyY: UserInput, axisX: number, axisY: number, zeroed: boolean): boolean {
 	const dist = Math.sqrt(axisX * axisX + axisY * axisY);
 
 	if (dist > JOYSTICK_THRESHHOLD) {

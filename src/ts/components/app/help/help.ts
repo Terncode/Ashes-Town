@@ -3,7 +3,7 @@ import { emojis } from '../../../client/emoji';
 import { faArrowLeft, faArrowRight, faArrowUp, faArrowDown } from '../../../client/icons';
 import { contactEmail } from '../../../client/data';
 import { ActivatedRoute } from '@angular/router';
-import { InputUserEvent, KeyString } from '../../../client/input/input';
+import { UserInput, KeyString } from '../../../client/input/input';
 import { PonyTownGame } from '../../../client/game';
 
 @Component({
@@ -12,59 +12,59 @@ import { PonyTownGame } from '../../../client/game';
 	styleUrls: ['help.scss'],
 })
 export class Help {
-	readonly eventInteract = InputUserEvent.INTERACT;
-	readonly eventSwitchBars = InputUserEvent.SWITCH_BARS;
+	readonly eventInteract = UserInput.INTERACT;
+	readonly eventSwitchBars = UserInput.SWITCH_BARS;
 	readonly eventSwitchMove = [
-		InputUserEvent.UP,
-		InputUserEvent.LEFT,
-		InputUserEvent.DOWN,
-		InputUserEvent.RIGHT
+		UserInput.UP,
+		UserInput.LEFT,
+		UserInput.DOWN,
+		UserInput.RIGHT
 	]
 	readonly eventEyeDirection = [
-		InputUserEvent.LOOK_DOWN_LEFT,
-		InputUserEvent.LOOK_DOWN,
-		InputUserEvent.LOOK_DOWN_RIGHT,
-		InputUserEvent.LOOK_LEFT,
-		InputUserEvent.LOOK_MIDDLE,
-		InputUserEvent.LOOK_RIGHT,
-		InputUserEvent.LOOK_UP_LEFT,
-		InputUserEvent.LOOK_UP,
-		InputUserEvent.LOOK_UP_RIGHT,
+		UserInput.LOOK_DOWN_LEFT,
+		UserInput.LOOK_DOWN,
+		UserInput.LOOK_DOWN_RIGHT,
+		UserInput.LOOK_LEFT,
+		UserInput.LOOK_MIDDLE,
+		UserInput.LOOK_RIGHT,
+		UserInput.LOOK_UP_LEFT,
+		UserInput.LOOK_UP,
+		UserInput.LOOK_UP_RIGHT,
 	]
 
-	readonly eventTears = InputUserEvent.TEARS;
-	readonly eventCry = InputUserEvent.CRY;
-	readonly eventSleep = InputUserEvent.SLEEP;
-	readonly eventBlush = InputUserEvent.BLUSH;
-	readonly eventHearts = InputUserEvent.HEARTS;
-	readonly eventWalkOrTrot = InputUserEvent.TROT_OR_WALK;
-	readonly eventSprint = InputUserEvent.SPRINT;
+	readonly eventTears = UserInput.TEARS;
+	readonly eventCry = UserInput.CRY;
+	readonly eventSleep = UserInput.SLEEP;
+	readonly eventBlush = UserInput.BLUSH;
+	readonly eventHearts = UserInput.HEARTS;
+	readonly eventWalkOrTrot = UserInput.TROT_OR_WALK;
+	readonly eventSprint = UserInput.SPRINT;
 
-	readonly eventBoop = InputUserEvent.BOOP;
-	readonly eventActionUp = InputUserEvent.ACTION_UP;
-	readonly eventActionDown = InputUserEvent.ACTION_DOWN;
+	readonly eventBoop = UserInput.BOOP;
+	readonly eventActionUp = UserInput.ACTION_UP;
+	readonly eventActionDown = UserInput.ACTION_DOWN;
 
-	readonly eventTurnHead = InputUserEvent.TURN_HEAD;
+	readonly eventTurnHead = UserInput.TURN_HEAD;
 
-	readonly eventZoomIn = InputUserEvent.ZOOM_IN;
-	readonly eventZoomOut = InputUserEvent.ZOOM_OUT;
-	readonly eventZoomCycle = InputUserEvent.ZOOM_CYCLE;
+	readonly eventZoomIn = UserInput.ZOOM_IN;
+	readonly eventZoomOut = UserInput.ZOOM_OUT;
+	readonly eventZoomCycle = UserInput.ZOOM_CYCLE;
 
-	readonly eventUndo = InputUserEvent.UNDO;
-	readonly eventRedo = InputUserEvent.REDO;
+	readonly eventUndo = UserInput.UNDO;
+	readonly eventRedo = UserInput.REDO;
 
 
-	readonly eventToolTile = InputUserEvent.TOOL_TILE
-	readonly eventPlaceEntities = InputUserEvent.TOOL_PLACE_ENTITIES
-	readonly eventToolRemove = InputUserEvent.TOOL_REMOVE_ENTITIES;
-	readonly eventToolMove = InputUserEvent.TOOL_MOVE_ENTITIES;
-	readonly eventToolWall = InputUserEvent.TOOL_CHANGE_WALLS;
-	readonly eventHideAllText = InputUserEvent.IGNORE_ALL_CHAT;
-	readonly eventHidePublicChat = InputUserEvent.IGNORE_PUBLIC_CHAT;
-	readonly eventSeeThroughObject = InputUserEvent.SEE_THROUGH_OBJECTS;
-	readonly eventDisableUI = InputUserEvent.DISABLE_UI;
-	readonly eventDisableTapToLook = InputUserEvent.DISABLE_TAP_TO_LOOK;
-	readonly eventBrightnessNight = InputUserEvent.BRIGHT_NIGHT;
+	readonly eventToolTile = UserInput.TOOL_TILE
+	readonly eventPlaceEntities = UserInput.TOOL_PLACE_ENTITIES
+	readonly eventToolRemove = UserInput.TOOL_REMOVE_ENTITIES;
+	readonly eventToolMove = UserInput.TOOL_MOVE_ENTITIES;
+	readonly eventToolWall = UserInput.TOOL_CHANGE_WALLS;
+	readonly eventHideAllText = UserInput.IGNORE_ALL_CHAT;
+	readonly eventHidePublicChat = UserInput.IGNORE_PUBLIC_CHAT;
+	readonly eventSeeThroughObject = UserInput.SEE_THROUGH_OBJECTS;
+	readonly eventDisableUI = UserInput.DISABLE_UI;
+	readonly eventDisableTapToLook = UserInput.DISABLE_TAP_TO_LOOK;
+	readonly eventBrightnessNight = UserInput.BRIGHT_NIGHT;
 
 
 	readonly defaultEyes = [

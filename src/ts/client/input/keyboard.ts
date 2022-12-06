@@ -36,14 +36,17 @@ export class KeyboardController implements InputController {
 	initialize() {
 		if (!this.initialized) {
 			this.initialized = true;
-			window.addEventListener('keydown', this.keydown);
+			// passing true here as keydown is not registered when keybinding modal is open
+			window.addEventListener('keydown', this.keydownTrue, true);
+			window.addEventListener('keydown', this.keydownFalse);
 			window.addEventListener('keyup', this.keyup);
 			window.addEventListener('blur', this.blur);
 		}
 	}
 	release() {
 		this.initialized = false;
-		window.removeEventListener('keydown', this.keydown);
+		window.addEventListener('keydown', this.keydownTrue, true);
+		window.addEventListener('keydown', this.keydownFalse);
 		window.removeEventListener('keyup', this.keyup);
 		window.removeEventListener('blur', this.blur);
 		this.clear();
@@ -53,11 +56,22 @@ export class KeyboardController implements InputController {
 	clear() {
 		this.stack.length = 0;
 	}
-	private keydown = (e: KeyboardEvent) => {
+	private keydownTrue = (e: KeyboardEvent) => {
+		if (this.manager.activeKeyMapper) {
+			this.keydown(e);
+		}
+	}
+	private keydownFalse = (e: KeyboardEvent) => {
+		if (!this.manager.activeKeyMapper) {
+			this.keydown(e);
+		}
+	}
+
+	private keydown(e: KeyboardEvent) {
 		if (!this.manager.disabledKeyboard && !isKeyEventInvalid(e)) {
 			const code = e.code;
 			this.manager.setControlKeys(e.ctrlKey, e.altKey, e.shiftKey);
-			this.manager.setValue(code, 1);
+			this.manager.emitRawKey(code, 1);
 
 			if (!allowKey(code)) {
 				e.preventDefault();
@@ -72,7 +86,6 @@ export class KeyboardController implements InputController {
 	private keyup = (e: KeyboardEvent) => {
 		let code = e.code;
 		this.manager.setControlKeys(e.ctrlKey, e.altKey, e.shiftKey);
-		this.manager.emitRawKey(code);
 		// fix keyCode on iOS bluetooth keyboard
 		if (e.keyCode === 0) {
 			code = iosKeyToKeyCode[e.key] || e.key;
@@ -82,7 +95,7 @@ export class KeyboardController implements InputController {
 			}
 		}
 
-		if (this.manager.setValue(code, 0)) {
+		if (this.manager.emitRawKey(code, 0)) {
 			e.preventDefault();
 			e.stopPropagation();
 		}

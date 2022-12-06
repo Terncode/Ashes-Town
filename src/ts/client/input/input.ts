@@ -143,7 +143,7 @@ export enum KeyString {
 
 
 // Reordering or removing will mess up players keybinding
-export const enum InputUserEvent {
+export const enum UserInput {
 	NONE,
 	UP,
 	RIGHT,

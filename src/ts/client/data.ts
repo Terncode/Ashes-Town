@@ -18,6 +18,7 @@ function json<T>(id: string, def: string): T {
 }
 
 export let isUsingTouch = false;
+export let isUsingKeyboard = false;
 export const sw = attr('data-sw') === 'true';
 export const host = attr('data-host')!;
 export const local = attr('data-local') === 'true';
@@ -58,6 +59,12 @@ function setTouch() {
 }
 
 /* istanbul ignore next */
+function setKeyboard() {
+	isUsingKeyboard = true;
+	window.removeEventListener('keydown', setTouch);
+}
+
+/* istanbul ignore next */
 if (typeof window !== 'undefined') {
 	if (!/windows/i.test(navigator.userAgent)) {
 		window.addEventListener('touchstart', setTouch);
@@ -70,4 +77,6 @@ if (typeof window !== 'undefined') {
 	if (/YaBrowser/.test(navigator.userAgent)) {
 		document.body.classList.add('is-yandex');
 	}
+
+	window.addEventListener('keydown', setKeyboard);
 }

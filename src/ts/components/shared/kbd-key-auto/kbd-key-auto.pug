@@ -1,5 +1,9 @@
-kbd-key(*ngIf="render" [ngClass]="gamepadClass" [title]="title") 
-	ng-container(*ngIf="icon; else elseBlock")
-		fa-icon([icon]="icon")
-	ng-template(#elseBlock)
-		|{{ keyName }}
+ng-container(*ngFor="let key of keys; let i = index")
+	kbd-key(*ngIf="render(key)" [ngClass]="gamepadClass(key)" [title]="title(key)") 
+		ng-container(*ngIf="special(key); else iconBlock")
+			span([ngClass]="special(key)")
+		ng-container(#iconBlock *ngIf="icon(key); else elseBlock")
+			fa-icon([icon]="icon(key)")
+		ng-template(#elseBlock)
+			|{{ keyName(key) }}
+	span.mx-1(*ngIf="keys[i + 1]") +

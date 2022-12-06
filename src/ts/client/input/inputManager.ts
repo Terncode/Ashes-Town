@@ -3,11 +3,12 @@ import { KeyboardController } from './keyboard';
 import { MouseController } from './mouse';
 import { TouchController } from './touch';
 import { GamePadController } from './gamepad';
-import { InputController, InputUserEvent, KeyString } from './input';
+import { InputController, UserInput } from './input';
 import { pushUniq, removeItem } from '../../common/utils';
 import { KeyMapper } from './keyMapper';
+import { StorageService } from '../../components/services/storageService';
 
-type Handler = (input: InputUserEvent, value: number) => boolean | void;
+type Handler = (input: UserInput, value: number) => boolean | void;
 
 type WalkDisable = () => boolean;
 
@@ -20,12 +21,11 @@ enum InputState {
 
 export class InputManager {
 	disabledGamepad = false;
-	disabledKeyboard = false; // ?what
-	disableArrows = false;
+	disabledKeyboard = false;
 	usingTouch = false;
-    private state = new Map<InputUserEvent, number>();
-    private prevState  = new Map<InputUserEvent, number>();
-    private actions =  new Map<InputUserEvent, Handler[]>();
+    private state = new Map<UserInput, number>();
+    private prevState  = new Map<UserInput, number>();
+    private actions =  new Map<UserInput, Handler[]>();
 	private controllers: InputController[] = [];
 	private disabledWalkings: WalkDisable[] = [];
 
@@ -36,49 +36,53 @@ export class InputManager {
 	private _shift = false;
 	private _gamepadConnected = false;
 	private inputState = InputState.Off;
-	private keybindHandler?: (key: string) => void;
-	keyMapper = new KeyMapper();
+	private keybindHandler?: (key: string, value: number) => boolean;
+	keyMapper: KeyMapper;
 
-
-	constructor(private advancedHud: () => boolean) {}
+	constructor(storage: StorageService, private advancedHud: () => boolean) {
+		this.keyMapper = new KeyMapper(storage);
+	}
 	get axisX() {
-		const axisX = this.getRange(InputUserEvent.GAMEPAD_AXIS1_X);
-		const left = this.getState(InputUserEvent.LEFT);
-		const right = this.getState(InputUserEvent.RIGHT);
+		const axisX = this.getRange(UserInput.GAMEPAD_AXIS1_X);
+		const left = this.getState(UserInput.LEFT);
+		const right = this.getState(UserInput.RIGHT);
 		const x =  axisX + (left ? -1 : (right ? 1 : 0));
 		return clamp(x, -1, 1);
 	}
 	get axisY() {
-		const axisY = this.getRange(InputUserEvent.GAMEPAD_AXIS1_Y);
-		const up = this.getState(InputUserEvent.UP);
-		const down = this.getState(InputUserEvent.DOWN);
+		const axisY = this.getRange(UserInput.GAMEPAD_AXIS1_Y);
+		const up = this.getState(UserInput.UP);
+		const down = this.getState(UserInput.DOWN);
 		const y = axisY + (up ? -1 : (down ? 1 : 0));
 		return clamp(y, -1, 1);
 	}
 	get isMovementFromButtons() {
-		const up = this.getState(InputUserEvent.UP);
-		const down = this.getState(InputUserEvent.DOWN);
-		const left = this.getState(InputUserEvent.LEFT);
-		const right = this.getState(InputUserEvent.RIGHT);
+		const up = this.getState(UserInput.UP);
+		const down = this.getState(UserInput.DOWN);
+		const left = this.getState(UserInput.LEFT);
+		const right = this.getState(UserInput.RIGHT);
 		return up || down || left || right;
 	}
 	get axis2X() {
-		return clamp(this.getRange(InputUserEvent.GAMEPAD_AXIS2_X), -1, 1);
+		return clamp(this.getRange(UserInput.GAMEPAD_AXIS2_X), -1, 1);
 	}
 	get axis2Y() {
-		return clamp(this.getRange(InputUserEvent.GAMEPAD_AXIS2_Y), -1, 1);
+		return clamp(this.getRange(UserInput.GAMEPAD_AXIS2_Y), -1, 1);
 	}
 	get pointerX() {
-		return this.getRange(InputUserEvent.MOUSE_X);
+		return this.getRange(UserInput.MOUSE_X);
 	}
 	get pointerY() {
-		return this.getRange(InputUserEvent.MOUSE_Y);
+		return this.getRange(UserInput.MOUSE_Y);
 	}
 	get wheelX() {
-		return this.getRange(InputUserEvent.MOUSE_WHEEL_X);
+		return this.getRange(UserInput.MOUSE_WHEEL_X);
 	}
 	get wheelY() {
-		return this.getRange(InputUserEvent.MOUSE_WHEEL_Y);
+		return this.getRange(UserInput.MOUSE_WHEEL_Y);
+	}
+	get activeKeyMapper() {
+		return !!this.keybindHandler;
 	}
 	initialize(element: HTMLElement, state = InputState.Off) {
 		this.controllers = [
@@ -111,12 +115,12 @@ export class InputManager {
 		});
 
 
-		this.setValue(KeyString.TOUCH_CLICK, 0);
-		this.setValue(KeyString.TOUCH_SECOND_CLICK, 0);
-		this.setValue(KeyString.TOUCH_LONG_TAP, 0);
-		this.setValue(KeyString.MOUSE_WHEEL_X, 0);
-		this.setValue(KeyString.MOUSE_WHEEL_Y, 0);
-		this.setValue(KeyString.TOUCH_END, 0);
+		this.setValue(UserInput.TOUCH_CLICK, 0);
+		this.setValue(UserInput.TOUCH_SECOND_CLICK, 0);
+		this.setValue(UserInput.TOUCH_LONG_TAP, 0);
+		this.setValue(UserInput.MOUSE_WHEEL_X, 0);
+		this.setValue(UserInput.MOUSE_WHEEL_Y, 0);
+		this.setValue(UserInput.TOUCH_END, 0);
 	}
 	clear() {
 		this.state.clear();
@@ -126,7 +130,7 @@ export class InputManager {
 			controller.clear();
 		}
 	}
-	keyBind(handler?: (key: string) => void) {
+	keyBind(handler?: (key: string, value: number) => boolean) {
 		if (this.keybindHandler) {
 			if(this.inputState === InputState.Temp) {
 				this.release();
@@ -140,13 +144,22 @@ export class InputManager {
 
 		}
 	}
-	emitRawKey(key: string) {
+	emitRawKey(key: string, value: number): boolean {
 		if (this.keybindHandler) {
-			this.keybindHandler(key);
+			return this.keybindHandler(key, value);
+		} else {
+			const inputs = this.keyMapper.getUserInput(key, !!value);
+			let returnValue = false;
+			for (const input of inputs) {
+				if (this.setValue(input, value)) {
+					returnValue = true;
+				}
+			}
+			return returnValue;
 		}
 	}
-	onPressed(inputs: InputUserEvent[] | InputUserEvent, handler: () => void) {
-		const fn = (_InputUserEvent: InputUserEvent, value: number) => {
+	onPressed(inputs: UserInput[] | UserInput, handler: () => void) {
+		const fn = (_InputUserEvent: UserInput, value: number) => {
 			if (value === 1) {
 				handler();
 			}
@@ -154,8 +167,8 @@ export class InputManager {
 		this.onPressedMap.set(handler, fn);
 		this.onAction(inputs, fn);
 	}
-	onReleased(inputs: InputUserEvent[] | InputUserEvent, handler: () => void) {
-		const fn = (_InputUserEvent: InputUserEvent, value: number) => {
+	onReleased(inputs: UserInput[] | UserInput, handler: () => void) {
+		const fn = (_InputUserEvent: UserInput, value: number) => {
 			if (value === 0) {
 				handler();
 			}
@@ -163,27 +176,27 @@ export class InputManager {
 		this.onReleasedMap.set(handler, fn);
 		this.onAction(inputs, fn);
 	}
-	offPressed(inputs: InputUserEvent[] | InputUserEvent, handler: () => void) {
+	offPressed(inputs: UserInput[] | UserInput, handler: () => void) {
 		const handle = this.onPressedMap.get(handler);
 		if (handle) {
 			this.onPressedMap.delete(handler);
 			this.offAction(inputs, handle);
 		}
 	}
-	offReleased(inputs: InputUserEvent[] | InputUserEvent, handler: () => void) {
+	offReleased(inputs: UserInput[] | UserInput, handler: () => void) {
 		const handle = this.onReleasedMap.get(handler);
 		if (handle) {
 			this.onReleasedMap.delete(handler);
 			this.offAction(inputs, handle);
 		}
 	}
-	isPressed(input: InputUserEvent) {
+	isPressed(input: UserInput) {
 		return this.state.get(input) !== 0;
 	}
-	wasPressed(input: InputUserEvent): boolean {
+	wasPressed(input: UserInput): boolean {
 		return this.state.get(input) === 1 && this.prevState.get(input) === 0;
 	}
-	private onAction(inputs: InputUserEvent[] | InputUserEvent, handler: Handler) {
+	private onAction(inputs: UserInput[] | UserInput, handler: Handler) {
 		const inputsArray = Array.isArray(inputs) ? inputs : [inputs];
 
 		for (const i of inputsArray) {
@@ -192,7 +205,7 @@ export class InputManager {
 			this.actions.set(i, array);
 		}
 	}
-	private offAction(inputs: InputUserEvent[] | InputUserEvent, handler: Handler) {
+	private offAction(inputs: UserInput[] | UserInput, handler: Handler) {
 		const inputsArray = Array.isArray(inputs) ? inputs : [inputs];
 
 		for (const i of inputsArray) {
@@ -203,7 +216,7 @@ export class InputManager {
 			}
 		}
 	}
-	private getState(...inputs: InputUserEvent[]): boolean {
+	private getState(...inputs: UserInput[]): boolean {
 		for (const i of inputs) {
 			if ((this.state.get(i) || 0) !== 0) {
 				return true;
@@ -211,7 +224,7 @@ export class InputManager {
 		}
 		return false;
 	}
-	private getRange(input: InputUserEvent): number {
+	private getRange(input: UserInput): number {
 		return this.state.get(input) || 0;
 	}
 	setControlKeys(ctrl: boolean, alt: boolean, shift: boolean) {
@@ -219,14 +232,7 @@ export class InputManager {
 		this._alt = alt;
 		this._shift = shift;
 	}
-	setValue(inputString: string, value: number): boolean {
-		if (this.keybindHandler)
-			return false;
-		const input = this.keyMapper.get(inputString);
-		if (!input) {
-			return false;
-		}
-
+	setValue(input: UserInput, value: number): boolean {
 		if (this.state.get(input) !== value) {
 			this.state.set(input, value);
 
@@ -240,7 +246,7 @@ export class InputManager {
 
 		return false;
 	}
-	addValue(input: InputUserEvent, value: number) {
+	addValue(input: UserInput, value: number) {
 		this.state.set(input, value);
 	}
 	addWalkDisabler(dn: WalkDisable) {
