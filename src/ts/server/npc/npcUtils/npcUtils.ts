@@ -51,7 +51,7 @@ export function createNpc(x: number, y: number, name: string, info: string, opti
 		} else {
 			switch(interact.interactType) {
 				case 'left':
-					npc.options.npcInteractBounds = rect(20, -50, 70, 52);
+					npc.options.npcInteractBounds = rect(-50, -50, 70, 52);
 					break;
 				case 'right':
 					npc.options.npcInteractBounds = rect(-20, -50, 70, 52);

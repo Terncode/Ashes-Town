@@ -2880,7 +2880,7 @@ export function createMainMap(world: World): ServerMap {
 		entity: {
 			entity: entities.buildingSaloon2ShadowNight1,
 			x: 30.40625,
-			y: 70.375,
+			y: 70.25,
 		},
 		otherEntity: {
 			entity: entities.buildingSaloon2ShadowDay1,
@@ -2892,7 +2892,7 @@ export function createMainMap(world: World): ServerMap {
 		entity: {
 			entity: entities.buildingSaloon2ShadowNight2,
 			x: 33.1875,
-			y: 70.375,
+			y: 70.25,
 		},
 		otherEntity: {
 			entity: entities.buildingSaloon2ShadowDay2,
@@ -2904,7 +2904,7 @@ export function createMainMap(world: World): ServerMap {
 		entity: {
 			entity: entities.buildingSaloon2ShadowNight3,
 			x: 35.96875,
-			y: 70.375,
+			y: 70.25,
 		},
 		otherEntity: {
 			entity: entities.buildingSaloon2ShadowDay3,
@@ -2916,7 +2916,7 @@ export function createMainMap(world: World): ServerMap {
 		entity: {
 			entity: entities.buildingSaloon2ShadowNight4,
 			x: 38.75,
-			y: 70.375,
+			y: 70.25,
 		},
 		otherEntity: {
 			entity: entities.buildingSaloon2ShadowDay4,

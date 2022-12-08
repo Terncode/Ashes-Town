@@ -1396,7 +1396,8 @@ export const invPotionRed = describeInventoryItem('potion_red', { default: 'Poti
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.potions_red,
+		palletIndex: 1,
+		sprite: sprites.potions_potion,
 	}
 });
 export const invPotionPurple = describeInventoryItem('potion_purple', { default: 'Potion (purple)', ru: 'Зелье (фиолетовое)'}, {
@@ -1404,7 +1405,8 @@ export const invPotionPurple = describeInventoryItem('potion_purple', { default:
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.potions_purple,
+		palletIndex: 4,
+		sprite: sprites.potions_potion,
 	}
 });
 export const invPotionMagenta = describeInventoryItem('potion_magenta', { default: 'Potion (magenta)', ru: 'Зелье (магентовое)'}, {
@@ -1412,7 +1414,8 @@ export const invPotionMagenta = describeInventoryItem('potion_magenta', { defaul
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.potions_magenta,
+		palletIndex: 3,
+		sprite: sprites.potions_potion,
 	}
 });
 export const invPotionOrange = describeInventoryItem('potion_orange', { default: 'Potion (orange)', ru: 'Зелье (оранжевое)'}, {
@@ -1420,7 +1423,8 @@ export const invPotionOrange = describeInventoryItem('potion_orange', { default:
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.potions_orange,
+		palletIndex: 2,
+		sprite: sprites.potions_potion,
 	}
 });
 export const invPotionGreen = describeInventoryItem('potion_green', { default: 'Potion (green)', ru: 'Зелье (зелёное)'}, {
@@ -1428,7 +1432,7 @@ export const invPotionGreen = describeInventoryItem('potion_green', { default: '
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.potions_green,
+		sprite: sprites.potions_potion,
 	}
 });
 

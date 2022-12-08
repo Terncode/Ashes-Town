@@ -72,7 +72,7 @@ export const meleeWeaponsTrade: TradeDescription[] = [
 	{ id: inv.invBat3.hash,          sellPrice: { percentage: 0.3 }, buyPrice: {min: 3, max: 8} },
 	{ id: inv.invBoard2.hash,        sellPrice: { percentage: 0.3 }, buyPrice: {min: 3, max: 8} },
 
-	{ id: inv.invWrench.hash,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 10} },
+	//{ id: inv.invWrench.hash,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 10} },
 	// { id: inv.invBaton.hash,         sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 10} },
 	// { id: inv.invKitchenKnife.hash,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 10} },
 	{ id: inv.invHatchet.hash,       sellPrice: { percentage: 0.3 }, buyPrice: {min: 5, max: 10} },

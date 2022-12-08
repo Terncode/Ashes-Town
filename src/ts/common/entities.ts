@@ -1279,7 +1279,8 @@ export const board1Tall2 = doodad(n('board1Tall2'), sprites.wepmel$blunt_board1,
 export const board1Tall3 = doodad(n('board1Tall3'), sprites.wepmel$blunt_board1, 6, 34, 0, mixOrder(1));
 export const gunsmithRifleFlippedTall = doodad(n('gunsmithRifleFlippedTall'), sprites.gunsmith_rifleFlipped, 20, 26, 0, mixOrder(1));
 export const wrenchTall = doodad(n('wrenchTall'), sprites.wepmel$blunt_wrench, 0, 8, 0, mixOrder(1));
-export const screwdriverFlippedTall = doodad(n('screwdriverFlippedTall'), sprites.wepmel$blunt_screwdriverFlipped, 8, 15, 0, mixOrder(1));
+export const screwdriverProp = doodad(n('screwdriverProp'), sprites.wepmel$decorations_screwdriverProp, 9, 0, 0, mixOrder(1));
+export const screwdriverPropFlippedTall = doodad(n('screwdriverPropFlippedTall'), sprites.wepmel$decorations_screwdriverPropFlipped, 8, 15, 0, mixOrder(1));
 export const baseballbat1Tall = doodad(n('baseballbat1Tall'), sprites.wepmel$blunt_baseballbat1, 12, 55, 0, mixOrder(1));
 //stable kitchen
 export const mreTall = doodad(n('mreTall'), sprites.food3_mreheld, 5, 37, 0, mixOrder(1));
@@ -3985,11 +3986,11 @@ export const syringeblue = collectable(n('syringe-blue'), sprites.syringe_blue, 
 export const syringegreen = collectable(n('syringe-green'), sprites.syringe_green, 0, mixPickable(29, 43));
 export const syringeorange = collectable(n('syringe-orange'), sprites.syringe_orange, 0, mixPickable(29, 43));
 
-export const potionred = collectable(n('potion-red'), sprites.potions_red, 0, mixPickable(29, 46));
-export const potiongreen = collectable(n('potion-green'), sprites.potions_green, 0, mixPickable(29, 46));
-export const potionpurple = collectable(n('potion-purple'), sprites.potions_purple, 0, mixPickable(29, 46));
-export const potionmagenta = collectable(n('potion-magenta'), sprites.potions_magenta, 0, mixPickable(29, 46));
-export const potionorange = collectable(n('potion-orange'), sprites.potions_orange, 0, mixPickable(29, 46));
+export const potiongreen = collectable(n('potion-green'), sprites.potions_potion, 0, mixPickable(29, 46));
+export const potionred = collectable(n('potion-red'), sprites.potions_potion, 1, mixPickable(29, 46));
+export const potionorange = collectable(n('potion-orange'), sprites.potions_potion, 2, mixPickable(29, 46));
+export const potionmagenta = collectable(n('potion-magenta'), sprites.potions_potion, 3, mixPickable(29, 46));
+export const potionpurple = collectable(n('potion-purple'), sprites.potions_potion, 4, mixPickable(29, 46));
 export const medicineCarex = doodad(n('medicine_carex'), sprites.carex, 5, 2, 0, mixPickable(31, 43), mixLightSprite(sprites.light_carex, 0xc5003aff, 5, 2), mixFlags(EntityFlags.Usable));
 
 export const clipboardheld = collectable(n('clipboard-held'), sprites.clipboardheld, 0, mixPickable(29, 50));
@@ -4258,9 +4259,6 @@ export const sewersWallCornerRight2 = doodad(n('sewersWallCornerRight2'), sprite
 	mixColliderRounded(-6, -68, 18, 70, 0, true),
 	mixFlags(EntityFlags.StaticY));
 
-export const sewersLadder = doodad(n('sewersLadder'), sprites.sewersyellow_ladder, 13, 58, 0, mixFlags(EntityFlags.StaticY), mixOrder(2));
-export const sewersLadder4 = doodad(n('sewersLadder4'), sprites.sewersyellow_ladder, 13, 22, 0, mixFlags(EntityFlags.StaticY), mixOrder(2));
-
 export const sewerSign = doodad(n('sewerSign'), sprites.sewersyellow_sign, 9, 32, 0, mixOrder(2));
 
 export const sewerDrenagefloor = doodad(n('sewerDrenagefloor'), sprites.sewers_drenagefloor, 0, -1, 0);
@@ -4412,10 +4410,10 @@ export const sewersVoidDev = registerMix(n('sewersVoidDev'), mixDraw(sprites.til
 export const sewersVoidTall = registerMix(n('sewersVoidTall'), mixDraw(sprites.tile_none, 0, 96), mixFlags(EntityFlags.StaticY), mixOrder(1));
 export const sewersVoidTall2 = registerMix(n('sewersVoidTall2'), mixDraw(sprites.tile_none, 0, 120), mixFlags(EntityFlags.StaticY), mixOrder(1));
 
-export const sewersRail1 = doodad(n('sewersRail1'), sprites.sewersother_rail1, 25, 37, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-25, -3, 64, 6));
-export const sewersRail2 = doodad(n('sewersRail2'), sprites.sewersother_rail2, 31, 37, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-31, -3, 54, 6));
-export const sewersRail3 = doodad(n('sewersRail3'), sprites.sewersother_rail3, 31, 37, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-31, -3, 53, 6));
-export const sewersRailNo = doodad(n('sewersRailNo'), sprites.sewersother_railNo, 1, 29, 0, mixOrder(1), mixFlags(EntityFlags.StaticY));
+export const sewersRail1 = doodad(n('sewersRail1'), sprites.sewersother_rail1, 25, 34, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-25, -3, 64, 6));
+export const sewersRail2 = doodad(n('sewersRail2'), sprites.sewersother_rail2, 31, 34, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-31, -3, 54, 6));
+export const sewersRail3 = doodad(n('sewersRail3'), sprites.sewersother_rail3, 31, 34, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-31, -3, 53, 6));
+export const sewersRailNo = doodad(n('sewersRailNo'), sprites.sewersother_railNo, 1, 26, 0, mixOrder(1), mixFlags(EntityFlags.StaticY));
 
 export const sewersTrash1 = doodad(n('sewersTrash1'), sprites.trash_planks1, 19, -6, 0);
 export const sewersTrash2 = doodad(n('sewersTrash2'), sprites.trash_planks2, 19, -6, 0);
@@ -5302,7 +5300,7 @@ export const guardpost1 = doodad(n('guardpost1'), sprites.guardpost_guardpost1, 
 	));
 //export const guardpost2= doodad(n('guardpost2'), sprites.guardpost_guardpost2, 24, -10, 0);
 export const guardpost2 = doodad(n('guardpost2'), sprites.guardpost_guardpost2, 29, 66, 0);
-export const guardpost3 = doodad(n('guardpost3'), sprites.guardpost_guardpost3, 26, 56, 0);
+export const guardpost3 = doodad(n('guardpost3'), sprites.guardpost_guardpost3, 26, 57, 0);
 export const guardpostBlock = doodad(n('guardpostBlock'), sprites.guardpost_guardpostblock, 8, 33, 0, mixColliderRect(-12, -13, 140, 20, true, true));
 export const guardpostWall1 = doodad(n('guardpostWall1'), sprites.guardpost_wall1, 34, 114, 0);
 export const guardpostWall2 = doodad(n('guardpostWall2'), sprites.guardpost_wall2, -34, 114, 0);
@@ -5359,10 +5357,10 @@ export const buildingSaloon2ShadowDay1 = registerMix(n('buildingSaloon2ShadowDay
 export const buildingSaloon2ShadowDay2 = registerMix(n('buildingSaloon2ShadowDay2'), mixDraw(sprites.building_saloonNew_shadow_day2, 0, 88));
 export const buildingSaloon2ShadowDay3 = registerMix(n('buildingSaloon2ShadowDay3'), mixDraw(sprites.building_saloonNew_shadow_day3, 0, 88));
 export const buildingSaloon2ShadowDay4 = registerMix(n('buildingSaloon2ShadowDay4'), mixDraw(sprites.building_saloonNew_shadow_day4, 0, 88));
-export const buildingSaloon2ShadowNight1 = registerMix(n('buildingSaloon2ShadowNight1'), mixDraw(sprites.building_saloonNew_shadow_night1, 0, 88));
-export const buildingSaloon2ShadowNight2 = registerMix(n('buildingSaloon2ShadowNight2'), mixDraw(sprites.building_saloonNew_shadow_night2, 0, 88));
-export const buildingSaloon2ShadowNight3 = registerMix(n('buildingSaloon2ShadowNight3'), mixDraw(sprites.building_saloonNew_shadow_night3, 0, 88));
-export const buildingSaloon2ShadowNight4 = registerMix(n('buildingSaloon2ShadowNight4'), mixDraw(sprites.building_saloonNew_shadow_night4, 0, 88));
+export const buildingSaloon2ShadowNight1 = registerMix(n('buildingSaloon2ShadowNight1'), mixDraw(sprites.building_saloonNew_shadow_night1, 0, 85));
+export const buildingSaloon2ShadowNight2 = registerMix(n('buildingSaloon2ShadowNight2'), mixDraw(sprites.building_saloonNew_shadow_night2, 0, 85));
+export const buildingSaloon2ShadowNight3 = registerMix(n('buildingSaloon2ShadowNight3'), mixDraw(sprites.building_saloonNew_shadow_night3, 0, 85));
+export const buildingSaloon2ShadowNight4 = registerMix(n('buildingSaloon2ShadowNight4'), mixDraw(sprites.building_saloonNew_shadow_night4, 0, 85));
 
 export const buildingSaloon2ShadowDoor = registerMix(n('buildingSaloon2ShadowDoor'),
 	mixDrawShadow(sprites.building_saloonNew_entrance_shadow, 0, 53),
@@ -5821,7 +5819,7 @@ export const particlesRadiation2 = registerMix(n('particlesRadiation2'),
 		lightSprite: sprites.radiation2_light,
 	}));
 
-export const ducttape = collectable(n('ducttape'), sprites.misc3_ducttape, 0, mixPickable(30, 49));
+export const ducttape = collectable(n('ducttape'), sprites.misc3_ducttape, 0, mixPickable(30, 48));
 export const ducttapeTall1 = doodad(n('ducttapeTall1'), sprites.misc3_ducttape, 0, 34, 0, mixInteract(-1, -35, 11, 11, 2), mixOrder(1));
 
 export const knifeTall = doodad(n('knifeTall'), sprites.wepmel$sharp_knife, 6, 34, 0,
@@ -6651,8 +6649,10 @@ export const pierRight = doodad(n('pierRight'), sprites.pier_pierright, 0, -17, 
 export const wallhole1 = doodad(n('wallhole1'), sprites.mainmapHouses3_wallhole1, 0, 31, 0, mixOrder(1));
 export const wallhole2 = doodad(n('wallhole2'), sprites.mainmapHouses3_wallhole2, 0, 33, 0, mixOrder(1));
 
-export const sewersLadder2 = doodad(n('sewersLadder2'), sprites.sewersyellow_ladder2, 13, -8, 0, mixFlags(EntityFlags.StaticY), mixOrder(1));
-export const sewersLadder3 = doodad(n('sewersLadder3'), sprites.sewersyellow_ladder3, 13, -15, 0, mixFlags(EntityFlags.StaticY), mixOrder(1));
+export const sewersLadder = doodad(n('sewersLadder'), sprites.sewersyellow_ladder, 13, 62, 0, mixFlags(EntityFlags.StaticY), mixOrder(2));
+export const sewersLadder2 = doodad(n('sewersLadder2'), sprites.sewersyellow_ladder2, 13, -4, 0, mixFlags(EntityFlags.StaticY), mixOrder(1));
+export const sewersLadder3 = doodad(n('sewersLadder3'), sprites.sewersyellow_ladder3, 13, -13, 0, mixFlags(EntityFlags.StaticY), mixOrder(1));
+export const sewersLadder4 = doodad(n('sewersLadder4'), sprites.sewersyellow_ladder, 13, 22, 0, mixFlags(EntityFlags.StaticY), mixOrder(2));
 export const sewersPlatform1 = doodad(n('sewersPlatform1'), sprites.sewers_platform, 0, -1 - 21 - 24, 1, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater), mixWalkableRect(6, 0 + 21 + 24, 20, 100, true), mixOrder(1));
 export const sewersPlatform2 = doodad(n('sewersPlatform2'), sprites.sewers_platform, 0, -1 - 21 - 24, 2, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater), mixWalkableRect(6, 0 + 21 + 24, 20, 100, true), mixOrder(1));
 export const sewersBed1 = doodad(n('sewersBed1'), sprites.misc7_cardb1, 0, -1, 0);
@@ -7562,18 +7562,18 @@ export const stableLabPencil2 = doodad(n('stableLabPencil2'), sprites.stableLab_
 export const stableLabShelf = doodad(n('stableLabShelf'), sprites.stableLab_shelf, 0, 41, 0, mixColliderRect(-6, 0, 67, 8));
 export const stableLabTable = doodad(n('stableLabTable'), sprites.stableLab_table, 0, 12, 0, mixColliderRect(-8, 2, 95, 38));
 export const stableLabWhiteboard = doodad(n('stableLabWhiteboard'), sprites.stableLab_whiteboard, 52, 72, 0, mixColliderRect(-64, -3, 129, 17));
-export const stableLabPotionMixing = doodad(n('stableLabPotionMixing'), sprites.stableLab_potionsMixing, 0, 25, 0, mixOrder(1));
 export const stableLabGorelka = doodad(n('stableLabGorelka'), sprites.stableLab_gorelka, 0, 0, 0, mixOrder(1));
-export const stableLabPotion1Green = doodad(n('stableLabPotion1Green'), sprites.stableLab_potion1green, 0, 0, 0, mixOrder(1));
-export const stableLabPotion1Red = doodad(n('stableLabPotion1Red'), sprites.stableLab_potion1red, 0, 0, 0, mixOrder(1));
-export const stableLabPotion1Yellow = doodad(n('stableLabPotion1Yellow'), sprites.stableLab_potion1yellow, 0, 46, 0, mixOrder(1));
-export const stableLabPotion2Green = doodad(n('stableLabPotion2Green'), sprites.stableLab_potion2green, 0, 0, 0, mixOrder(1));
-export const stableLabPotion2Red = doodad(n('stableLabPotion2Red'), sprites.stableLab_potion2red, 0, 46, 0, mixOrder(1));
-export const stableLabPotion2Yellow = doodad(n('stableLabPotion2Yellow'), sprites.stableLab_potion2yellow, 0, 0, 0, mixOrder(1));
-export const stableLabPotion3Green = doodad(n('stableLabPotion3Green'), sprites.stableLab_potion3green, 0, 4, 0, mixOrder(1));
-export const stableLabPotion3Red = doodad(n('stableLabPotion3Red'), sprites.stableLab_potion3red, 0, 0, 0, mixOrder(1));
-export const stableLabPotion3Yellow = doodad(n('stableLabPotion3Yellow'), sprites.stableLab_potion3yellow, 0, 0, 0, mixOrder(1));
-export const stableLabPotion4Green = doodad(n('stableLabPotion4Green'), sprites.stableLab_potion4green, 0, 0, 0, mixOrder(1));
+export const stableLabPotionMixing = doodad(n('stableLabPotionMixing'), sprites.potions$decor_potionsMixing, 0, 25, 0, mixOrder(1));
+export const stableLabPotion1Green = doodad(n('stableLabPotion1Green'), sprites.potions$decor_potion1, 0, 0, 0, mixOrder(1));
+export const stableLabPotion1Red = doodad(n('stableLabPotion1Red'), sprites.potions$decor_potion1, 0, 0, 1, mixOrder(1));
+export const stableLabPotion1Yellow = doodad(n('stableLabPotion1Yellow'), sprites.potions$decor_potion1, 0, 46, 2, mixOrder(1));
+export const stableLabPotion2Green = doodad(n('stableLabPotion2Green'), sprites.potions$decor_potion2, 0, 0, 0, mixOrder(1));
+export const stableLabPotion2Red = doodad(n('stableLabPotion2Red'), sprites.potions$decor_potion2, 0, 46, 1, mixOrder(1));
+export const stableLabPotion2Yellow = doodad(n('stableLabPotion2Yellow'), sprites.potions$decor_potion2, 0, 0, 2, mixOrder(1));
+export const stableLabPotion3Green = doodad(n('stableLabPotion3Green'), sprites.potions$decor_potion3, 0, 4, 0, mixOrder(1));
+export const stableLabPotion3Red = doodad(n('stableLabPotion3Red'), sprites.potions$decor_potion3, 0, 0, 1, mixOrder(1));
+export const stableLabPotion3Yellow = doodad(n('stableLabPotion3Yellow'), sprites.potions$decor_potion3, 0, 0, 2, mixOrder(1));
+export const stableLabPotion4Green = doodad(n('stableLabPotion4Green'), sprites.potions$decor_potion4, 0, 0, 0, mixOrder(1));
 export const stableLabShelfStuff = doodad(n('stableLabShelfStuff'), sprites.stableLab_shelfStuff, 0, 26, 0, mixOrder(2));
 export const stableLabMicroscope = doodad(n('stableLabMicroscope'), sprites.stableLab_microscope, 0, 15, 0, mixOrder(1));
 

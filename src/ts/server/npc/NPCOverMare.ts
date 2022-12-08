@@ -59,15 +59,8 @@ export const overmareDialogueFullHalloween: DialogueDesc = {
 
 
 export function createNPCOvermare(x: number, y: number, world: World) {
-	const getInfo = (holiday: Holiday) => {
-		if (holiday === Holiday.Halloween) {
-			return NPC_INFO_HALLOWEEN;
-		} else if (holiday === Holiday.Christmas || holiday === Holiday.NewYears) {
-			return NPC_INFO_XMAS_NEWYEAR;
-		}
+	const getInfo = (holiday: Holiday) => (holiday === Holiday.Christmas || holiday === Holiday.NewYears) ? NPC_INFO_XMAS_NEWYEAR : holiday === Holiday.Halloween ? NPC_INFO_HALLOWEEN : NPC_INFO_DEFAULT;
 
-		return NPC_INFO_DEFAULT;
-	};
 	const getDialogue = (holiday: Holiday) => {
 		if (holiday === Holiday.Halloween) {
 			return createRandomDialogue({...overmareDialogueFullHalloween, entity: npc});
