@@ -1,16 +1,19 @@
-import { EntityState, MessageType, Point } from '../../common/interfaces';
-import { ServerMap } from '../serverInterfaces';
+import { EntityState, Holiday, MessageType, Point, UpdateFlags } from '../../common/interfaces';
+import { EntityUpdateBase, ServerMap } from '../serverInterfaces';
 import { createTrade, openClientTrade, removeTrader } from '../trade';
 import { addTrades, TradeDescription, vendingMachineTradeItems } from '../tradeItems';
 import { createNpc } from './npcUtils/npcUtils';
 import  * as inv from '../../common/inventory';
 import { lBartenderMessage } from '../localization/langMaps';
-import { setEntityAnimation, updateEntityState, updateEntityVelocity } from '../entityUtils';
+import { pushUpdateEntityToClient, setEntityAnimation, updateEntityState, updateEntityVelocity } from '../entityUtils';
 import { createRandomDialogue, Dialogue, DialogueDesc } from '../dialogues';
 import { random } from 'lodash';
+import { World } from '../world';
+import { encryptInfo } from '../characterUtils';
 
 const NPC_NAME = 'Whiskey Shot';
-const NPC_INFO = 'IBjUroJcOSrm2cSij0UiIiKUNzdzJyd8KyuGNDR6LS3f2cXPx63KwqjDup+ckW07OztORj+DNxvXrSRMTExhXlJHQDpCOzXGrk93pKQAUhAIAyAAV6ACf/AAOAAcIAG3RIHQbwhMUmV8EAwEEJCr4QaAtjXPD/GAEMUARoREJLn4YSLo1CEFG1+IAc+Xj+A=';
+const NPC_INFO_DEFAULT = 'IBjUroJcOSrm2cSij0UiIiKUNzdzJyd8KyuGNDR6LS3f2cXPx63KwqjDup+ckW07OztORj+DNxvXrSRMTExhXlJHQDpCOzXGrk93pKQAUhAIAyAAV6ACf/AAOAAcIAG3RIHQbwhMUmV8EAwEEJCr4QaAtjXPD/GAEMUARoREJLn4YSLo1CEFG1+IAc+Xj+A=';
+const NPC_INFO_XMAS_NEWYEAR = 'IBbUroJcOSrm2cSij0UiIiKUNzdzJyd8KyuGNDR6LS3l5eWpDg7f2cXPx607OztORj+DNxvXrSRMTExhXlJHQDrGrk93pKQAUhAIAyAAV6ACf/AAOAAcIAG3RIHQbwhMUmV8EAwjhkFsYz5BCQreEEjXcYAPxQBChEQi2XhhI2bQIQS1xADnzbfwAA==';
 
 const bartenderDialogue: Dialogue[] = [
 	{ message: 'Welcome to the Chipped Hoof!', type: MessageType.NPC },
@@ -33,11 +36,12 @@ export const alcoholTradeItems: TradeDescription[] = [
 ];
 addTrades(...alcoholTradeItems);
 
-export function createNPCWhiskeyShot(waypoints: Point[], map: ServerMap) {
+export function createNPCWhiskeyShot(waypoints: Point[], map: ServerMap, world: World) {
+	const getInfo = (holiday: Holiday) => (holiday === Holiday.Christmas || holiday === Holiday.NewYears) ? NPC_INFO_XMAS_NEWYEAR : NPC_INFO_DEFAULT;
 	const { x, y } = waypoints[0];
 	const traderMethods = createTrade(x, y, map);
 	traderMethods.updateTrades(alcoholTradeItems, lBartenderMessage);
-	const npc = createNpc(x, y, NPC_NAME, NPC_INFO, {
+	const npc = createNpc(x, y, NPC_NAME, getInfo(world.holiday), {
 		interact: {
 			fn: client => openClientTrade(client, traderMethods.trader),
 			interactType: 'down',
@@ -93,6 +97,20 @@ export function createNPCWhiskeyShot(waypoints: Point[], map: ServerMap) {
 
 	npc.destroy = () => {
 		removeTrader(traderMethods.trader);
+	};
+
+	npc.onWorldStateChange = (_, __, ___, holiday) => {
+		npc.encryptedInfoSafe = encryptInfo(getInfo(holiday));
+		const region = npc.region;
+		if (region) {
+			const update: EntityUpdateBase ={
+				entity: npc,
+				flags: UpdateFlags.Info
+			};
+			for (let i = 0; i < region.clients.length; i++) {
+				pushUpdateEntityToClient(region.clients[i], update);
+			}
+		}
 	};
 
 	return npc;

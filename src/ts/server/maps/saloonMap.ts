@@ -358,7 +358,7 @@ export function createSaloonMap(world: World): ServerMap {
 		point(13, 5.375),
 		point(16.5, 5.375),
 		point(20, 5.375),
-	], map));
+	], map, world));
 
 	//add(entities.lanternOnWall(13, 4.25));
 
