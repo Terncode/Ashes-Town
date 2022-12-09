@@ -75,7 +75,7 @@ export class KeybindingModal implements OnInit {
 		if (keys.length) {
 			return this.localizeMap(keys);
 		}
-		return `[ Not assigned ]`;
+		return `[ ${this.getLang(lang.lNotAssigned)} ]`;
 	}
 	setKey(userInput: UserInput, pos: number) {
 		if (this.selected) {
@@ -94,7 +94,6 @@ export class KeybindingModal implements OnInit {
 			this.dupes = this.game.input.keyMapper.getDuplicates();
 		};
 
-
 		const keyMapper = (key: string, value: number): boolean => {
 			if (value) {
 				pushUniq(pressed, key);
@@ -108,7 +107,7 @@ export class KeybindingModal implements OnInit {
 				return false;
 			}
 
-			if (key === KeyString.ESCAPE) {
+			if (key === KeyString.ESCAPE || key === KeyString.GAMEPAD_BUTTON_BACK) {
 				this.selected = undefined;
 				return false;
 			}
@@ -153,8 +152,17 @@ export class KeybindingModal implements OnInit {
 		return this.game.input;
 	}
 	getKeyBidingClass(event: UserInput, pos: number) {
-		return this.selected && this.selected.userInput === event && this.selected.pos === pos ? 'binding' :
-		this.dupes.has(this.game.input.keyMapper.getAssigned(event, pos).join('')) ? 'dupe' : '';
+		if (this.selected && this.selected.userInput === event && this.selected.pos === pos) {
+			return 'binding';
+		} else {
+			const key = this.game.input.keyMapper.getAssigned(event, pos).join('');
+			if (this.dupes.has(key)) {
+				return 'dupe';
+			} else if (!key) {
+				return 'not-assigned';
+			}
+			return '';
+		}
 	}
 	get isUsingTouch() {
 		return isUsingTouch;

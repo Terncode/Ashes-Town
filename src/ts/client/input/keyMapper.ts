@@ -63,18 +63,18 @@ export class KeyMapper {
 		this.assign(KeyString.NUMPAD_ENTER, UserInput.BLUSH, KeyType.FirstKey);
 
 
-		this.assign(KeyString.DIGIT_1, UserInput.ACTION_1, KeyType.FirstKey);
-		this.assign(KeyString.DIGIT_2, UserInput.ACTION_2, KeyType.FirstKey);
-		this.assign(KeyString.DIGIT_3, UserInput.ACTION_3, KeyType.FirstKey);
-		this.assign(KeyString.DIGIT_4, UserInput.ACTION_4, KeyType.FirstKey);
-		this.assign(KeyString.DIGIT_5, UserInput.ACTION_5, KeyType.FirstKey);
-		this.assign(KeyString.DIGIT_6, UserInput.ACTION_6, KeyType.FirstKey);
-		this.assign(KeyString.DIGIT_7, UserInput.ACTION_7, KeyType.FirstKey);
-		this.assign(KeyString.DIGIT_8, UserInput.ACTION_8, KeyType.FirstKey);
-		this.assign(KeyString.DIGIT_9, UserInput.ACTION_9, KeyType.FirstKey);
-		this.assign(KeyString.DIGIT_0, UserInput.ACTION_10, KeyType.FirstKey);
-		this.assign(KeyString.MINUS, UserInput.ACTION_11, KeyType.FirstKey);
-		this.assign(KeyString.EQUAL, UserInput.ACTION_12, KeyType.FirstKey);
+		this.assign(KeyString.DIGIT_1, UserInput.ACTION_0, KeyType.FirstKey);
+		this.assign(KeyString.DIGIT_2, UserInput.ACTION_1, KeyType.FirstKey);
+		this.assign(KeyString.DIGIT_3, UserInput.ACTION_2, KeyType.FirstKey);
+		this.assign(KeyString.DIGIT_4, UserInput.ACTION_3, KeyType.FirstKey);
+		this.assign(KeyString.DIGIT_5, UserInput.ACTION_4, KeyType.FirstKey);
+		this.assign(KeyString.DIGIT_6, UserInput.ACTION_5, KeyType.FirstKey);
+		this.assign(KeyString.DIGIT_7, UserInput.ACTION_6, KeyType.FirstKey);
+		this.assign(KeyString.DIGIT_8, UserInput.ACTION_7, KeyType.FirstKey);
+		this.assign(KeyString.DIGIT_9, UserInput.ACTION_8, KeyType.FirstKey);
+		this.assign(KeyString.DIGIT_0, UserInput.ACTION_9, KeyType.FirstKey);
+		this.assign(KeyString.MINUS, UserInput.ACTION_10, KeyType.FirstKey);
+		this.assign(KeyString.EQUAL, UserInput.ACTION_11, KeyType.FirstKey);
 
 		this.assign(KeyString.NUMPAD_1, UserInput.LOOK_DOWN_LEFT, KeyType.FirstKey);
 		this.assign(KeyString.NUMPAD_2, UserInput.LOOK_DOWN, KeyType.FirstKey);
@@ -244,10 +244,12 @@ export class KeyMapper {
 			for (const key of keys) {
 				if (key) {
 					const s = key.type === KeyInterface.Single ? key.key : key.keys.join('');
-					if (checker.has(s)) {
-						duplicates.add(s);
+					if (s) {
+						if (checker.has(s)) {
+							duplicates.add(s);
+						}
+						checker.add(s);
 					}
-					checker.add(s);
 				}
 			}
 		}

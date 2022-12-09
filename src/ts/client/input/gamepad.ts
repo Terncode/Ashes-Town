@@ -18,6 +18,7 @@ const keyUpdated: [KeyString, GamepadButtons][] = [
 	[KeyString.GAMEPAD_BUTTON_L2, GamepadButtons.LeftShoulder],
 	[KeyString.GAMEPAD_BUTTON_R2, GamepadButtons.RightShoulder],
 	[KeyString.GAMEPAD_BUTTON_START, GamepadButtons.Start],
+	[KeyString.GAMEPAD_BUTTON_BACK, GamepadButtons.Back],
 	[KeyString.GAMEPAD_BUTTON_SELECT, GamepadButtons.Home],
 	[KeyString.GAMEPAD_BUTTON_UP, GamepadButtons.DpadUp],
 	[KeyString.GAMEPAD_BUTTON_DOWN, GamepadButtons.DpadDown],
@@ -85,7 +86,12 @@ export class GamePadController implements InputController {
 	private gamepadIndex = -1;
 	private zeroed1 = false;
 	private zeroed2 = false;
+	private lastState = new Map<string, number>()
 	constructor(private manager: InputManager, private onGamepadConnection: (gamepadConnected: boolean) => void) {
+		for (const [key] of keyUpdated) {
+			this.lastState.set(key, 0);
+		}
+
 	}
 	initialize() {
 		if (!this.initialized) {
@@ -123,9 +129,17 @@ export class GamePadController implements InputController {
 
 		for (const key of keyUpdated) {
 			const value = button(pad, key[1]) ? 1 : 0;
-			this.manager.emitRawKey(key[0], value);
+			this.emitRaw(key[0], value);
 		}
 	}
+	emitRaw(key: string, value: number) {
+		const lastValue = this.lastState.get(key);
+		if (lastValue !== value) {
+			this.manager.emitRawKey(key, value);
+		}
+		this.lastState.set(key, value);
+	}
+
 	clear() {
 	}
 	private scanGamepads() {

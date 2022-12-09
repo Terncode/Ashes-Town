@@ -2,7 +2,7 @@ import { definedLocalization } from '../gameUtils';
 import * as lang from './langCommon';
 import * as langSettings from './langSettingsModal';
 
-export const lKeybinds = langSettings.lKeybinds
+export const lKeybinds = langSettings.lKeybinds;
 export const lKey = definedLocalization.define({
 	default: 'Key',
 	//ru: '',
@@ -19,7 +19,7 @@ export const lSecondKey = definedLocalization.define({
 });
 
 export const lThirdKey = definedLocalization.define({
-	default: 'gamepad keybinds',
+	default: 'Gamepad keybinds',
 	//ru: '',
 });
 

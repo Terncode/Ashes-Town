@@ -709,7 +709,6 @@ export class PonyTownGame implements Game {
 				UserInput.ACTION_9,
 				UserInput.ACTION_10,
 				UserInput.ACTION_11,
-				UserInput.ACTION_12,
 			].forEach((key, index) => this.input.onPressed(key, () => {
 				if (this.actions[index]) {
 					this.zone.run(() => useAction(this, this.actions[index].action));

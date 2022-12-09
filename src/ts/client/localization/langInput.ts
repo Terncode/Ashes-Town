@@ -81,7 +81,6 @@ localizeInput(UserInput.ACTION_7, { default: 'Action shortcut 8', /*ru: ''*/ });
 localizeInput(UserInput.ACTION_8, { default: 'Action shortcut 9', /*ru: ''*/ });
 localizeInput(UserInput.ACTION_10, { default: 'Action shortcut 10', /*ru: ''*/ });
 localizeInput(UserInput.ACTION_11, { default: 'Action shortcut 11', /*ru: ''*/ });
-localizeInput(UserInput.ACTION_12, { default: 'Action shortcut 12', /*ru: ''*/ });
 
 localizeInput(UserInput.UNDO, { default: 'Undo', /*ru: ''*/ });
 localizeInput(UserInput.REDO, { default: 'Redo', /*ru: ''*/ });

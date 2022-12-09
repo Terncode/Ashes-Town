@@ -124,6 +124,7 @@ export enum KeyString {
 	GAMEPAD_BUTTON_L2 =			'_GamePadKeyL2',
 	GAMEPAD_BUTTON_R2 =			'_GamePadKeyR2',
 	GAMEPAD_BUTTON_START =		'_GamePadKeyStart',
+	GAMEPAD_BUTTON_BACK =		'_GamePadKeyBack',
 	GAMEPAD_BUTTON_SELECT =		'_GamePadKeySelect',
 	GAMEPAD_BUTTON_ANALOG1 =	'_GamePadKeyAnalog1',
 	GAMEPAD_BUTTON_ANALOG2 =	'_GamePadKeyAnalog2',
@@ -145,6 +146,23 @@ export enum KeyString {
 // Reordering or removing will mess up players keybinding
 export const enum UserInput {
 	NONE,
+
+	TOUCH_START,
+	TOUCH_CLICK,
+	TOUCH_SECOND_CLICK,
+	TOUCH_LONG_TAP,
+	TOUCH_MOVE,
+	TOUCH_END,
+
+	MOUSE_X,
+	MOUSE_Y,
+	MOUSE_WHEEL_X,
+	MOUSE_WHEEL_Y,
+
+	MOUSE_BUTTON_1,
+	MOUSE_BUTTON_2,
+	MOUSE_BUTTON_3,
+
 	UP,
 	RIGHT,
 	LEFT,
@@ -195,7 +213,6 @@ export const enum UserInput {
 	ACTION_9,
 	ACTION_10,
 	ACTION_11,
-	ACTION_12,
 
 	LOOK_UP_LEFT,
 	LOOK_UP,
@@ -207,21 +224,6 @@ export const enum UserInput {
 	LOOK_DOWN,
 	LOOK_DOWN_RIGHT,
 
-	TOUCH_START,
-	TOUCH_CLICK,
-	TOUCH_SECOND_CLICK,
-	TOUCH_LONG_TAP,
-	TOUCH_MOVE,
-	TOUCH_END,
-
-	MOUSE_X,
-	MOUSE_Y,
-	MOUSE_WHEEL_X,
-	MOUSE_WHEEL_Y,
-
-	MOUSE_BUTTON_1,
-	MOUSE_BUTTON_2,
-	MOUSE_BUTTON_3,
 
 	IGNORE_ALL_CHAT,
 	IGNORE_PUBLIC_CHAT,

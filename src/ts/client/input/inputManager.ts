@@ -84,7 +84,7 @@ export class InputManager {
 	get activeKeyMapper() {
 		return !!this.keybindHandler;
 	}
-	initialize(element: HTMLElement, state = InputState.Off) {
+	initialize(element: HTMLElement, state = InputState.On) {
 		this.controllers = [
 			new KeyboardController(this),
 			new MouseController(this),
@@ -132,7 +132,7 @@ export class InputManager {
 	}
 	keyBind(handler?: (key: string, value: number) => boolean) {
 		if (this.keybindHandler) {
-			if(this.inputState === InputState.Temp) {
+			if (this.inputState === InputState.Temp) {
 				this.release();
 			}
 			this.keybindHandler = undefined;
@@ -191,10 +191,10 @@ export class InputManager {
 		}
 	}
 	isPressed(input: UserInput) {
-		return this.state.get(input) !== 0;
+		return (this.state.get(input) || 0) !== 0;
 	}
 	wasPressed(input: UserInput): boolean {
-		return this.state.get(input) === 1 && this.prevState.get(input) === 0;
+		return this.state.get(input) === 1 && (this.prevState.get(input) || 0) === 0;
 	}
 	private onAction(inputs: UserInput[] | UserInput, handler: Handler) {
 		const inputsArray = Array.isArray(inputs) ? inputs : [inputs];
