@@ -37,7 +37,9 @@ export const alcoholTradeItems: TradeDescription[] = [
 addTrades(...alcoholTradeItems);
 
 export function createNPCWhiskeyShot(waypoints: Point[], map: ServerMap, world: World) {
-	const getInfo = (holiday: Holiday) => (holiday === Holiday.Christmas || holiday === Holiday.NewYears) ? NPC_INFO_XMAS_NEWYEAR : NPC_INFO_DEFAULT;
+	const getInfo = (holiday: Holiday) => {
+		return (holiday === Holiday.Christmas || holiday === Holiday.NewYears) ? NPC_INFO_XMAS_NEWYEAR : NPC_INFO_DEFAULT;
+	};
 	const { x, y } = waypoints[0];
 	const traderMethods = createTrade(x, y, map);
 	traderMethods.updateTrades(alcoholTradeItems, lBartenderMessage);

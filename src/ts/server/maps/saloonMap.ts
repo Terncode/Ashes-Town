@@ -353,12 +353,12 @@ export function createSaloonMap(world: World): ServerMap {
 	saloonRounded(add, remove, 23.375, 15.5);
 
 	//NPCs
-
-	add(createNPCWhiskeyShot([
+	const whiskeyShot = createNPCWhiskeyShot([
 		point(13, 5.375),
 		point(16.5, 5.375),
 		point(20, 5.375),
-	], map, world));
+	], map, world);
+	add(whiskeyShot);
 
 	//add(entities.lanternOnWall(13, 4.25));
 
@@ -527,8 +527,10 @@ export function createSaloonMap(world: World): ServerMap {
 	map.controllers.push(new UpdateController(map));
 
 	updateSaloonMapSeason(world, map, world.season, world.holiday);
-	map.updateMap = updateSaloonMapSeason;
-
+	map.updateMap = (world, map, season, holiday) => {
+		updateSaloonMapSeason(world, map, season, holiday);
+		whiskeyShot.onWorldStateChange(world, map, season, holiday);
+	};
 	if (DEVELOPMENT) {
 		addSpawnPointIndicators(world, map);
 	}
