@@ -32,99 +32,95 @@ export const lItemCannotBeBought = DefinedLocalization.define({
 
 export const lCannotTrade = DefinedLocalization.define({
 	default: `Cannot trade`,
-	// ru: ``
+	ru: `Невозможно торговать`
 });
 
 export const lTradeNotification = DefinedLocalization.define({
 	default: `<div class="text-item"><b>Trade</b></div><b>#NAME#</b> wants to trade`,
-	// ru: '',
+	ru: '<div class="text-item"><b>Торговля</b></div><b>#NAME#</b> хочет поторговать',
 });
 
 export const lSentTradeRequest = DefinedLocalization.define({
-	default: `Sent trade request $NAME`,
-	// ru: ''
+	default: `Sent trade request to $NAME`,
+	ru: 'Отправлен запрос на торговлю для $NAME'
 });
 
 export const lSentTradeRequestBadName = DefinedLocalization.define({
 	default: `Sent trade request`,
-	// ru: ''
+	ru: 'Отправлен запрос на торговлю'
 });
 
 
 export const lSentTradeReject = DefinedLocalization.define({
-	default: `$NAME rejected item request`,
-	// ru: ''
+	default: `$NAME rejected trade`,
+	ru: '$NAME отменил торг'
 });
 
 export const lSentTradeRejectBadName = DefinedLocalization.define({
 	default: `Trade request rejected`,
-	// ru: ''
+	ru: 'Запрос на торговлю отменён игроком'
 });
 
-export const lTradePlayerOffline = DefinedLocalization.define({
-	default: `Player is offline`,
-	// ru: ''
+
+export const lYouOfferlTradePlayersBalanceTooLowBad = DefinedLocalization.define({
+	default: `Player does not have enough caps for this trade`,
+	ru: 'У игрока недостаточно крышек для этой сделки'
 });
 
-export const lTradePlayersBalanceToLowBad = DefinedLocalization.define({
-	default: `Player's does not have enough caps for this trade.`,
-	// ru: ''
-});
-
-export const lTradePlayersBalanceToLow = DefinedLocalization.define({
-	default: `$NAME's does not have enough caps for this trade.`,
-	// ru: ''
+export const lYouOfferlTradePlayersBalanceTooLow = DefinedLocalization.define({
+	default: `$NAME does not have enough caps for this trade`,
+	ru: 'У $NAME недостаточно крышек для этой сделки'
 });
 
 export const lTradeYourBalanceIsLow = DefinedLocalization.define({ // bad name version
 	default: `You do not have enough caps for this trade`,
-	// ru: ''
+	ru: 'У вас недостаточно крышек для этой сделки'
 });
 
 export const lTradeNotEnoughSpaceInInventory = DefinedLocalization.define({
-	default: `$NAME's does not have enough space in inventory`,
-	// ru: ''
+	default: `$NAME does not have enough space in inventory`,
+	ru: 'У $NAME недостаточно свободного места в инвентаре'
 });
 
 export const lTradeNotEnoughSpaceInInventoryBad = DefinedLocalization.define({// bad name version
-	default: `Trader does not have enough space in inventory`,
-	// ru: ''
+	default: `Player does not have enough space in inventory`,
+	ru: 'У игрока недостаточно свободного места в инвентаре'
 });
 
 export const lTradeYouDoNotEnoughSpaceInInventory = DefinedLocalization.define({
-	default: `Not have enough space in inventory`,
-	// ru: ''
+	default: `You don't have enough space in inventory`,
+	ru: 'У вас недостаточно свободного места в инвентаре'
 });
 
 // auto closes trade after 10 min
 export const lTradeTimeout = DefinedLocalization.define({
-	default: `Trade timeout. Try again layer`,
-	// ru: ''
+	default: `Trade timeout. Try again later`,
+	ru: 'Время ожидания торговли истекло. Попробуйте позже'
 });
 
 export const lTradeCancelTrade = DefinedLocalization.define({
-	default: `Trade has been cancel`,
-	// ru: ''
+	default: `Trade has been canceled`,
+	ru: 'Торговля отменена'
 });
 
 export const lTradePlayerCanceledTrade = DefinedLocalization.define({
-	default: `$NAME's has canceled the trade`,
-	// ru: ''
+	default: `$NAME has canceled the trade`,
+	ru: '$NAME отменил торг'
 });
 
 export const lTradeYouCanceledTrade = DefinedLocalization.define({
 	default: `You have canceled the trade`,
-	// ru: ''
+	ru: 'Вы отменили торг'
 });
 
 export const lTradePlayerCanceledTradeBad = DefinedLocalization.define({ // bad name version
-	default: `Trader has canceled the trade`,
-	// ru: ''
+	default: `Player has canceled the trade`,
+	ru: 'Торговец отменил торг'
 });
 
 export const lTradeSuccess = DefinedLocalization.define({ // bad name version
-	default: `Trade successfully completed`,
-	// ru: ''
+	default: `Trade successful`,
+	ru: 'Торг успешно завершён'
 });
 
 
@@ -133,5 +129,5 @@ export const lTradeFailed = DefinedLocalization.define({
 	default: `Server rejected the trade. Try again later`, // Needs rephrasing?
 	// default: `Trade did not process securely.\nOffer has ben rejected.\nTry again later.`,
 	// default: 'Server anti-cheat has been triggered and therefor trade has failed.\nTry again later.'
-	// ru: ''
+	ru: 'Торг отменён сервером. Попробуйте позже'
 });

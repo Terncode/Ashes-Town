@@ -58,7 +58,7 @@ export const lGiveItem = definedLocalization.define({
 
 export const lTrade = definedLocalization.define({
 	default: 'Trade',
-	// ru: 'Передать предмет',
+	ru: 'Торговать',
 });
 
 export const lTooFarAway = definedLocalization.define({

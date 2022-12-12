@@ -32,58 +32,58 @@ export const lInventoryFull = definedLocalization.define({
 // src/ts/components/shared/player-trade-modal/player-trade-modal.ts
 
 export const lAwaitingConfirmation = definedLocalization.define({
-	default: 'Awaiting confirmation from user',
-	// ru: '',
+	default: 'Awaiting confirmation from player',
+	ru: 'Ожидание подтверждения от игрока',
 });
 
 export const lConfirmationRequired = definedLocalization.define({
 	default: 'You have to confirm this trade',
-	// ru: ''
+	ru: 'Вы должны подтвердить готовность'
 });
 
 export const lReject = definedLocalization.define({
 	default: 'Reject',
-	// ru: ''
+	ru: 'Отказ'
 });
 
 export const lConfirm = definedLocalization.define({
 	default: 'Confirm',
-	// ru: ''
+	ru: 'Подтвердить'
 });
 
 export const lTradeWith = definedLocalization.define({
 	default: 'Trade with $NAME',
-	// ru: ''
+	ru: 'Торговля с $NAME'
 });
 
 
 export const lTradeWithBadName = definedLocalization.define({
 	default: 'Trading',
-	// ru: ''
+	ru: 'Торговля'
 });
 
 export const lNotEnoughInventorySpace = definedLocalization.define({
 	default: 'You don\'t have enough space in your inventory to accept this trade',
-	// ru: ''
+	ru: 'У вас недостаточно места в инвентаре чтобы принять эту сделку'
 });
 
 export const lYouReceive = definedLocalization.define({
 	default: 'You receive',
-	// ru: ''
+	ru: 'Вы получаете'
 });
 
-export const lYouProvide = definedLocalization.define({
-	default: 'You receive',
-	// ru: ''
+export const lYouOffer = definedLocalization.define({
+	default: 'You offer',
+	ru: 'Вы предлагаете'
 });
 
-export const lCaps = definedLocalization.define({ // NOTE: should reuse variable from other file
+export const lCaps = definedLocalization.define({ // NOTE: should reuse variable from other file ZNOTE: other variable is not capitalized
 	default: 'Caps',
-	// ru: ''
+	ru: 'Крышки'
 });
 
 
-export const lInventory = definedLocalization.define({ // NOTE: should reuse variable from other file
+export const lInventory = definedLocalization.define({ // NOTE: should reuse variable from other file ZNOTE: there is no other variable
 	default: 'Inventory',
-	// ru: ''
+	ru: 'Инвентарь'
 });
