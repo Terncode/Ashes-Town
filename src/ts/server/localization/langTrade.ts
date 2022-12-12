@@ -53,7 +53,7 @@ export const lSentTradeRequestBadName = DefinedLocalization.define({
 
 export const lSentTradeReject = DefinedLocalization.define({
 	default: `$NAME rejected trade`,
-	ru: '$NAME отменил торг'
+	ru: '$NAME отменил(а) торг'
 });
 
 export const lSentTradeRejectBadName = DefinedLocalization.define({
@@ -99,28 +99,28 @@ export const lTradeTimeout = DefinedLocalization.define({
 });
 
 export const lTradeCancelTrade = DefinedLocalization.define({
-	default: `Trade has been canceled`,
+	default: `Trade has been cancelled`,
 	ru: 'Торговля отменена'
 });
 
 export const lTradePlayerCanceledTrade = DefinedLocalization.define({
-	default: `$NAME has canceled the trade`,
-	ru: '$NAME отменил торг'
+	default: `$NAME has cancelled the trade`,
+	ru: '$NAME отменил(а) торг'
 });
 
 export const lTradeYouCanceledTrade = DefinedLocalization.define({
-	default: `You have canceled the trade`,
+	default: `You have cancelled the trade`,
 	ru: 'Вы отменили торг'
 });
 
 export const lTradePlayerCanceledTradeBad = DefinedLocalization.define({ // bad name version
-	default: `Player has canceled the trade`,
-	ru: 'Торговец отменил торг'
+	default: `Player has cancelled the trade`,
+	ru: 'Игрок отменил торг'
 });
 
 export const lTradeSuccess = DefinedLocalization.define({ // bad name version
 	default: `Trade successful`,
-	ru: 'Торг успешно завершён'
+	ru: 'Сделка успешно завершена'
 });
 
 
