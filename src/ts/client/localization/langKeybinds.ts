@@ -4,28 +4,28 @@ import * as langSettings from './langSettingsModal';
 
 export const lKeybinds = langSettings.lKeybinds;
 export const lKey = definedLocalization.define({
-	default: 'Key',
-	//ru: '',
+	default: 'Action',
+	ru: 'Действие',
 });
 
 export const lFirstKey = definedLocalization.define({
-	default: 'First Key',
-	//ru: '',
+	default: 'Shortcut',
+	ru: 'Клавиша',
 });
 
 export const lSecondKey = definedLocalization.define({
-	default: 'Second key',
-	//ru: '',
+	default: 'Alternative',
+	ru: 'Альтернатива',
 });
 
 export const lThirdKey = definedLocalization.define({
 	default: 'Gamepad keybinds',
-	//ru: '',
+	ru: 'Клавиши геймпада',
 });
 
 export const lNotAssigned = definedLocalization.define({
 	default: 'not assigned',
-	//ru: '',
+	ru: 'не назначено',
 });
 
 export const lCancel = lang.lCancel;

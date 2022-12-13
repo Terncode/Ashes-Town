@@ -365,10 +365,10 @@ export const lVibrateHelp = definedLocalization.define({
 
 export const lKeybinds = definedLocalization.define({
 	default: 'Keybinds',
-	//ru: '',
+	ru: 'Клавиатура',
 });
 
 export const lSetupKeybinds = definedLocalization.define({
 	default: 'Setup keybinds',
-	//ru: '',
+	ru: 'Настройка клавиш',
 });
