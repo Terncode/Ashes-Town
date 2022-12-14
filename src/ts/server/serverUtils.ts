@@ -314,7 +314,6 @@ export class ClientsMapper {
 
 	updateClientByCharacterId(client: IClient, oldId: string) {
 		const foundClient = this.mappedByCharacterId.get(oldId);
-		console.log(!!foundClient, oldId, client.characterId);
 		if (foundClient?.accountId === client.accountId) {
 			this.mappedByCharacterId.delete(oldId);
 			this.mappedByCharacterId.set(client.characterId, client);
