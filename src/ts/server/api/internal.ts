@@ -1,5 +1,5 @@
 import {
-	GameServerState, AccountStatus, ServerConfig, InternalApi, ServerLiveSettings, Stats, StatsTable, ClientData
+	GameServerState, AccountStatus, ServerConfig, InternalApi, ServerLiveSettings, Stats, StatsTable, ClientData, TruncatedClient, ClientsMapperData
 } from '../../common/adminInterfaces';
 import { isBanned, supporterData } from '../../common/adminUtils';
 import { IClient, TokenService, GetSettings } from '../serverInterfaces';
@@ -22,6 +22,7 @@ import { teleportTo } from '../playerUtils';
 import { getWorldPerfStats } from '../worldPerfStats';
 import { InventoryObject } from '../../common/interfaces';
 import { encodeInventory } from '../../common/encoders/inventoryEncoder';
+import { ClientsMapper } from '../serverUtils';
 
 export const createAccountChanged =
 	(world: World, tokens: TokenService, findAccount: FindAccountSafe) =>
@@ -353,6 +354,57 @@ export function createInternalApi(
 		setTimingEnabled: async (isEnabled: boolean) => setTimingEnabled(isEnabled),
 		getWorldPerfStats: async () => getWorldPerfStats(),
 		teleportTo: createTeleportTo(world),
+
+		// temporarily
+		internalsExpose: async (selfCorrectActive, selfCorrectOffline, selfJoinQueue) => {
+			const truncateClient = (client: IClient): TruncatedClient => {
+				return {
+					accountId: client.accountId,
+					characterId: client.characterId,
+					ponyId: client.pony.id,
+					tokenId: client.tokenId || '',
+				};
+			};
+			const mapClientData = (clients: ClientsMapper): ClientsMapperData => {
+				return {
+					clients: clients.clients.map(truncateClient),
+					clientSet: Array.from(clients['clientSet']).map(truncateClient),
+					mappedByAccountId: Array.from(clients['mappedByAccountId']).map(c => [c[0], truncateClient(c[1])]),
+					mappedByPonyId: Array.from(clients['mappedByPonyId']).map(c => [c[0], truncateClient(c[1])]),
+					mappedByCharacterId: Array.from(clients['mappedByCharacterId']).map(c => [c[0], truncateClient(c[1])]),
+					mappedByTokenId: Array.from(clients['mappedByTokenId']).map(c => [c[0], truncateClient(c[1])]),
+				};
+			};
+
+			const reMap = (clients: ClientsMapper) => {
+				clients['mappedByAccountId'].clear();
+				clients['mappedByCharacterId'].clear();
+				clients['mappedByPonyId'].clear();
+				clients['mappedByTokenId'].clear();
+				for (const client of clients.clients) {
+					clients['mappedByAccountId'].set(client.accountId, client);
+					clients['mappedByCharacterId'].set(client.characterId, client);
+					clients['mappedByPonyId'].set(client.pony.id, client);
+					if (client.tokenId) {
+						clients['mappedByTokenId'].set(client.tokenId, client);
+					}
+				}
+			};
+			if (selfCorrectActive) {
+				reMap(world.activeClients);
+			}
+			if (selfCorrectOffline) {
+				reMap(world.offlineClients);
+			}
+			if (selfJoinQueue) {
+				reMap(world.joinQueue);
+			}
+			return {
+				active: mapClientData(world.activeClients),
+				joinQueue: mapClientData(world.joinQueue),
+				offline: mapClientData(world.offlineClients)
+			};
+		},
 	};
 }
 
