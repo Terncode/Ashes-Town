@@ -2,7 +2,7 @@ import { Holiday, MessageType, UpdateFlags } from '../../common/interfaces';
 import { encryptInfo } from '../characterUtils';
 import { createSpeechDialogue, SpeechDialogueDesc } from '../dialogues';
 import { pushUpdateEntityToClient } from '../entityUtils';
-import { lFoodTraderMessage } from '../localization/langMaps';
+import { lMechanicTraderMessage } from '../localization/langMaps';
 import { EntityUpdateBase, ServerMap } from '../serverInterfaces';
 import { createTrade, openClientTrade } from '../trade';
 import  * as inv from '../../common/inventory';
@@ -37,7 +37,7 @@ addTrades(...mechanixItemTrade);
 export function createNPCMehanika(x: number, y: number, map: ServerMap, world: World) {
 	const getInfo = (holiday: Holiday) => (holiday === Holiday.Christmas || holiday === Holiday.NewYears) ? NPC_INFO_XMAS_NEWYEAR : NPC_INFO_DEFAULT;
 	const trader = createTrade(x, y, map);
-	trader.updateTrades(mechanixItemTrade, lFoodTraderMessage);
+	trader.updateTrades(mechanixItemTrade, lMechanicTraderMessage);
 
 	const npc  = createNpc(x, y, NPC_NAME, getInfo(world.holiday), {
 		interact: {
