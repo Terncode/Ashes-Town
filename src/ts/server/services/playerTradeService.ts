@@ -45,7 +45,7 @@ export class PlayerTradeService {
 	private readonly expirations = new Map<number, NodeJS.Timeout>();
 	private tradeTracker = new Map<number, TradeTracker>();
 	private tradeTrackerAccountRef = new Map<string, number>();
-	private lastId = 0;
+	private lastId = 1;
 
 	constructor(
 		private readonly notifications: NotificationService,
@@ -250,7 +250,7 @@ export class PlayerTradeService {
 
 	destroyTradeByClient(accountId: string) {
 		const id = this.tradeTrackerAccountRef.get(accountId);
-		if (id) {
+		if (id !== undefined) {
 			this.destroyTrade(id);
 		}
 	}
@@ -288,7 +288,7 @@ export class PlayerTradeService {
 
 	private getClientTrade(client: IClient): [TradeTracker, number, PlayerTracker, PlayerTracker] | undefined {
 		const tradeId = this.tradeTrackerAccountRef.get(client.accountId);
-		if (tradeId) {
+		if (tradeId !== undefined) {
 			const trade = this.tradeTracker.get(tradeId);
 			if (trade) {
 				const requesterPlayerTrader = [trade.player0, trade.player1].find(player => player.client.accountId === client.accountId)!;
