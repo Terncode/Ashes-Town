@@ -20,6 +20,10 @@ export const lInviteToParty = definedLocalization.define({
 	default: 'Invite to party',
 	ru: 'Пригласить в пати',
 });
+export const lOpenProfile = definedLocalization.define({
+	default: 'Open profile',
+	ru: 'Открыть профиль',
+});
 export const lShowAsOffline = definedLocalization.define({
 	default: 'Show as offline',
 	ru: 'Отображать как "не в сети"',

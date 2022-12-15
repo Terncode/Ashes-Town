@@ -30,7 +30,7 @@
 					[hookToCanvas]="true"
 					[focusOnOpen]="false"
 					[focusOnClose]="false")
-					button.d-flex(dropdownToggle (click)="friendClick(f)")
+					button.d-flex(dropdownToggle)
 						portrait-box.mr-2([pony]="getPonyInfo(f)" size="small" [noBorder]="true")
 						.flex-grow-1.friends-item-details
 							.friends-item-name {{f.actualName}}&#160;
@@ -45,6 +45,7 @@
 							| {{getLang(lang.lConfirmRemove)}}
 					//- span.badge.badge-none.friends-item-server PG
 					.options-dropdown-menu.dropdown-menu(*dropdownMenu)
+						button.dropdown-item((click)="friendClick(f)" [disabled]="!f.online") {{getLang(lang.lOpenProfile)}}
 						button.dropdown-item((click)="sendMessageTo(f)" [disabled]="!f.online") {{getLang(lang.lSendWhisper)}}
 						button.dropdown-item((click)="inviteToParty(f)" [disabled]="!f.online") {{getLang(lang.lInviteToParty)}}
 						.dropdown-divider
