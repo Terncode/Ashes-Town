@@ -39,6 +39,11 @@ export const lTransferred = DefinedLocalization.define({
 	ru: `Передано $AMOUNT ${currencyNameRu1}`
 });
 
+export const lReceived = DefinedLocalization.define({
+	default: `Received $AMOUNT ${currencyName}`,
+	ru: `Получено $AMOUNT ${currencyNameRu1}`
+});
+
 export const lTransferredFailedYouDoNotHaveEnoughCaps = DefinedLocalization.define({
 	default: `Transferred failed. You do not have enough ${currencyName}!`,
 	ru: `Передача неудалась. У вас нехватает ${currencyNameRu1}!`

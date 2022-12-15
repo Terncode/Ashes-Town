@@ -55,9 +55,9 @@
 						.money(*ngIf="!sendingConfirmTransaction && sendingMoney")
 							.money-dis {{moneyCount}}
 							money-buttons([(value)]="moneyCount")
-						button.money-btn.money-btn-l(*ngIf="!sendingConfirmTransaction && sendingMoney" (click)="pay()") Transfer
+						button.money-btn.money-btn-l(*ngIf="!sendingConfirmTransaction && sendingMoney" (click)="pay()") {{getLang(lang.lTransfer)}}
 						div(*ngIf="sendingConfirmTransaction && sendingMoney")
-							| {{getLang(lang.lAreYouSureYouWantToTransfer)}} {{moneyCount}} {{getLang(lang.lMoneyCurrency)}}
+							| {{getLang(lang.lAreYouSureYouWantToTransfer)}} {{moneyCount}} {{getLang(lang.lMoneyCurrency)}} ?
 							.money-btns
 								button.money-btn.money-btn-a((click)="pay()") {{getLang(lang.lYes)}}
 								button.money-btn.money-btn-a((click)="sendingConfirmTransaction = false") {{getLang(lang.lNo)}}

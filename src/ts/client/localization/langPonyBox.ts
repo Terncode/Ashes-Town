@@ -78,6 +78,10 @@ export const lMoneyCurrency = definedLocalization.define({
 	default: 'caps',
 	ru: 'крышек',
 });
+export const lTransfer = definedLocalization.define({
+	default: 'Transfer',
+	ru: 'Передать',
+});
 
 // Supporter options
 
