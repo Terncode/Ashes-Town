@@ -129,6 +129,13 @@ export const GAMESTAFF: GameStaff[] = [
 		links: []
 	},
 
+	{
+		name: 'Phoneyogurt',
+		title: 'Admin',
+		avatarIndex: 12,
+		links: []
+	},
+
 ];
 
 export const GAMEMODERATOR: GameModerator[] = [
