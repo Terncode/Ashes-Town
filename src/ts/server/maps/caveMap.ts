@@ -1099,7 +1099,7 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.stalactite3(35.38, 11.83));
 	add(entities.stalactite2(35.28, 12.21));
 	add(entities.stalactite1(34.94, 11.79));
-	add(entities.stalactite3(15.25, 22.34));
+	add(entities.stalactite3(15.3125, 22.17));
 	add(entities.stalactite1(15.59375, 21.875));
 
 	// storage room
