@@ -250,7 +250,7 @@ export const lTiles = definedLocalization.define({
 });
 export const lChatLogRangeHelp = definedLocalization.define({
 	default: 'Only show messages in chatlog from players near you (doesn\'t affect party chat or whispers)',
-	ru: 'Показывать в чате сообщения только от игроков которые находятся рядом с вами (не влияет на пати чат и шёпот)',
+	ru: 'Показывает в чате сообщения только от игроков которые находятся рядом с вами (не влияет на пати чат и шёпот)',
 });
 
 //Tab 4 - Filters
