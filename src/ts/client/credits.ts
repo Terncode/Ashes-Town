@@ -151,7 +151,6 @@ export const GAMEMODERATOR: GameModerator[] = [
 export const GAMEOPERATOR: GameOperator[] = [
 	{ name: 'DuskieMoo' },
 	{ name: 'nertle' },
-	{ name: 'Polterghost' },
 	{ name: 'ube' },
 	{ name: 'pistolparty' },
 ];
