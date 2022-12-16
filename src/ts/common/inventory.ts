@@ -1054,7 +1054,7 @@ export const invGrenade = describeInventoryItem('grenade', { default: 'Grenade',
 	}
 });
 // Misc items
-export const invCigar1 = describeInventoryItem('cigar1', { default: 'Cigar', ru: 'Сигарета'}, {
+export const invCigar1 = describeInventoryItem('cigar1', { default: 'Cigarette', ru: 'Сигарета'}, {
 	holdableType: [entities.cigar1.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 64,
@@ -1062,7 +1062,7 @@ export const invCigar1 = describeInventoryItem('cigar1', { default: 'Cigar', ru:
 		sprite: sprites.cigar1,
 	}
 });
-export const invCigar2 = describeInventoryItem('cigar2', { default: 'Cigar', ru: 'Сигарета'}, {
+export const invCigar2 = describeInventoryItem('cigar2', { default: 'Cigarette', ru: 'Сигарета'}, {
 	holdableType: [entities.cigar2.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 64,
@@ -1076,7 +1076,7 @@ export const invCigar2 = describeInventoryItem('cigar2', { default: 'Cigar', ru:
 	   }
 	}
 });
-export const invCigar3 = describeInventoryItem('cigar3', { default: 'Cigar', ru: 'Окурок'}, {
+export const invCigar3 = describeInventoryItem('cigar3', { default: 'Cigarette butt', ru: 'Окурок'}, {
 	holdableType: [entities.cigar3.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 64,
