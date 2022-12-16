@@ -4,10 +4,6 @@ export const lCancel = definedLocalization.define({
 	default: 'Cancel',
 	ru: 'Отмена',
 });
-export const lOk = definedLocalization.define({
-	default: 'OK',
-	ru: 'ОК',
-});
 export const lReset = definedLocalization.define({
 	default: 'Reset',
 	ru: 'Сброс настроек',
@@ -60,28 +56,45 @@ export const lSwap = definedLocalization.define({
 	default: 'Swap',
 	ru: 'Сменить',
 });
-
-export const lYes = definedLocalization.define({
-	default: 'Yes',
-	ru: 'Да',
-});
-
-export const lNo = definedLocalization.define({
-	default: 'No',
-	ru: 'Нет',
-});
-
 export const lYouDied = definedLocalization.define({
 	default: 'YOU DIED!',
 	ru: 'ВЫ УМЕРЛИ!',
 });
-
 export const lQuit = definedLocalization.define({
 	default: 'Quit',
 	ru: 'Выход',
 });
-
 export const lRespawn = definedLocalization.define({
 	default: 'Respawn',
 	ru: 'Возрождение',
+});
+export const lAccept = definedLocalization.define({
+	default: 'Accept',
+	ru: 'Принять',
+});
+export const lReject = definedLocalization.define({ //move to common
+	default: 'Reject',
+	ru: 'Отказ'
+});
+
+export const lConfirm = definedLocalization.define({ //move to common
+	default: 'Confirm',
+	ru: 'Подтвердить'
+});
+
+export const lClose = definedLocalization.define({  //move to common
+	default: 'Close',
+	ru: 'Закрыть',
+});
+export const lYes = definedLocalization.define({
+	default: 'Yes',
+	ru: 'Да',
+});
+export const lNo = definedLocalization.define({
+	default: 'No',
+	ru: 'Нет',
+});
+export const lOk = definedLocalization.define({
+	default: 'OK',
+	ru: 'ОК',
 });

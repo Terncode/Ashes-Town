@@ -4,13 +4,15 @@ import { PonyTownGame } from '../../../client/game';
 import { hasFlag, setFlag } from '../../../common/utils';
 import { faBan } from '../../../client/icons';
 import { getPaletteInfo } from '../../../common/pony';
-
+import { definedLocalization } from '../../../client/gameUtils';
+import * as lang from '../../../client/localization/langCommon';
 @Component({
 	selector: 'notification-item',
 	templateUrl: 'notification-item.pug',
 	styleUrls: ['notification-item.scss'],
 })
 export class NotificationItem implements OnDestroy {
+	readonly lang = lang;
 	readonly banIcon = faBan;
 	@Input() notification!: Notification;
 	constructor(private game: PonyTownGame) {
@@ -64,5 +66,9 @@ export class NotificationItem implements OnDestroy {
 			this.game.send(server => server.playerAction(pony.id, PlayerAction.Ignore, undefined));
 			pony.playerState = setFlag(pony.playerState, EntityPlayerState.Ignored, true);
 		}
+	}
+
+	getLang(index: number) {
+		return definedLocalization.get(index);
 	}
 }

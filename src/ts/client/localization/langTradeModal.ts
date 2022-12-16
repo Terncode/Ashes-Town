@@ -13,7 +13,7 @@ export const lSell = definedLocalization.define({
 	 ru: 'Продать',
 });
 
-export const lClose = definedLocalization.define({
+export const lClose = definedLocalization.define({  //move to common
 	default: 'Close',
 	 ru: 'Закрыть',
 });
@@ -41,12 +41,12 @@ export const lConfirmationRequired = definedLocalization.define({
 	ru: 'Вы должны подтвердить готовность'
 });
 
-export const lReject = definedLocalization.define({
+export const lReject = definedLocalization.define({ //move to common
 	default: 'Reject',
 	ru: 'Отказ'
 });
 
-export const lConfirm = definedLocalization.define({
+export const lConfirm = definedLocalization.define({ //move to common
 	default: 'Confirm',
 	ru: 'Подтвердить'
 });

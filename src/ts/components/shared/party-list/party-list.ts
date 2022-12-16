@@ -6,6 +6,8 @@ import { PonyTownGame } from '../../../client/game';
 import { partyLeaderIcon, faCog, faEllipsisV } from '../../../client/icons';
 import { clamp } from '../../../common/utils';
 import { isPartyLeader } from '../../../client/partyUtils';
+import * as lang from '../../../server/localization/langParty';
+import { definedLocalization } from '../../../client/gameUtils';
 
 function visibleMembers(members: PartyMember[], max: number, start: number) {
 	return members.length > max ? Math.max(max - (start > 0 ? 2 : 1), 1) : max;
@@ -17,6 +19,7 @@ function visibleMembers(members: PartyMember[], max: number, start: number) {
 	styleUrls: ['party-list.scss'],
 })
 export class PartyList implements OnInit, OnDestroy {
+	readonly lang = lang;
 	readonly ellipsisIcon = faEllipsisV;
 	readonly leaderIcon = partyLeaderIcon;
 	readonly cogIcon = faCog;
@@ -90,5 +93,9 @@ export class PartyList implements OnInit, OnDestroy {
 		}
 
 		this.start = start;
+	}
+
+	getLang(index: number) {
+		return definedLocalization.get(index);
 	}
 }

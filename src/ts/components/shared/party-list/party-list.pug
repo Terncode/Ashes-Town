@@ -5,11 +5,11 @@
 			fa-icon(*ngIf="isLeader" [icon]="leaderIcon" [fixedWidth]="true" title="You are party leader")
 		.dropdown-menu(*dropdownMenu)
 			.dropdown-header(*ngIf="isLeader")
-				| You are party leader
+				| {{getLang(lang.lYouArePartyLeader)}}
 			a.dropdown-item((click)="leave()")
-				| Leave party
+				| {{getLang(lang.lLeaveParty)}}
 			a.dropdown-item((click)="hidden = !hidden")
-				| {{hidden ? 'Show party' : 'Hide party'}}
+				| {{hidden ? getLang(lang.lShowParty) : getLang(lang.lHideParty)}}
 
 	.party-list-items.pt-1(*ngIf="!hidden")
 		.game-button.party-list-ellipsis.mb-1(*ngIf="start" (click)="prev()")
