@@ -1,5 +1,5 @@
 import { ActionLimiter, LimiterResult } from './actionLimiter';
-import { HOUR, TRADE_RANGE, MINUTE, TRADE_SLOTS } from '../../common/constants';
+import { HOUR, TRADE_RANGE, MINUTE, TRADE_SLOTS, MAX_MONEY_TRANSFER } from '../../common/constants';
 import { IClient } from '../serverInterfaces';
 import { saySystem } from '../chat';
 import { isHiddenBy } from '../playerUtils';
@@ -399,7 +399,13 @@ export class PlayerTradeService {
 		const player1C = tradeTracker.player1.client;
 
 		// self defending
-		if (player0C.offline || player1C.offline || !tradeTracker.player0.confirmed || !tradeTracker.player1.confirmed || tradeTracker.player1.hash === -1 || tradeTracker.player0.hash === -1 || !this.validatePointers(player0C, tradeTracker.player0.invPointers) || !this.validatePointers(player1C, tradeTracker.player1.invPointers)) {
+		if (
+			player0C.offline || player1C.offline || !tradeTracker.player0.confirmed || !tradeTracker.player1.confirmed
+			|| tradeTracker.player1.hash === -1 || tradeTracker.player0.hash === -1 ||
+			!this.validatePointers(player0C, tradeTracker.player0.invPointers) ||
+			!this.validatePointers(player1C, tradeTracker.player1.invPointers) ||
+			tradeTracker.player1.price > MAX_MONEY_TRANSFER || tradeTracker.player0.price > MAX_MONEY_TRANSFER
+		) {
 			this.failTrade(tradeTracker, 'Invalid data');
 			return;
 		}
