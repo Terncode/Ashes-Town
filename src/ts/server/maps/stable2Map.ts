@@ -169,20 +169,49 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 	].reverse();
 
 	if (isChristmas || isNewYears) {
-		add(entities.gingerbreadhouseTall(-18.5, -25.5));
-		add(entities.table1metal(-18.5, -25.75));
+		add(entities.stablexmastree2(49, 73.5));
+		add(entities.stablexmastreestump(49 - 0.03125, 73.5 - 0.125));
+		add(entities.giftPilePine(48.90625, 74.125));
 
-		add(entities.stablexmastree2(-14.40625, -16.625));
-		//stableKittyxmas
-
-		addEntities(createstableKittyXmas(catWaypoints));
-		//left column
-		add(entities.meshura2left(-28.28125, -7.579999999999998));
-		add(entities.meshura1(-23, -8));
-		add(entities.meshura2right(-21.96875, -7.579999999999998));
+		add(entities.meshuraVertical(44.000, 64.000));
+		add(entities.meshuraVertical(45.000, 64.000));
+		add(entities.meshuraVertical(46.000, 64.000));
+		add(entities.meshuraVertical(47.000, 64.000));
+		add(entities.meshuraVertical(48.000, 64.000));
+		add(entities.meshuraVertical(49.000, 64.000));
+		add(entities.meshuraVertical(50.000, 64.000));
+		add(entities.meshuraVertical(51.000, 64.000));
+		add(entities.meshuraVertical(52.000, 64.000));
+		add(entities.meshuraVertical(53.000, 64.000));
+		add(entities.meshuraCorner3(44.000, 64.000));
+		add(entities.meshuraHorizontalRight(44.000, 63.000));
+		add(entities.meshuraHorizontalRight(44.000, 62.000));
+		add(entities.meshuraHorizontalRight(44.000, 61.000));
+		add(entities.meshuraHorizontalRight(44.000, 60.000));
+		add(entities.meshuraHorizontalRight(44.000, 59.000));
+		add(entities.meshuraHorizontalRight(44.000, 58.000));
+		add(entities.meshuraCorner1(44.000, 58.000));
+		add(entities.meshuraCorner2(54.000, 58));
+		add(entities.meshuraHorizontalLeft(54.000, 58.000));
+		add(entities.meshuraHorizontalLeft(54.000, 59.000));
+		add(entities.meshuraHorizontalLeft(54.000, 60.000));
+		add(entities.meshuraHorizontalLeft(54.000, 61.000));
+		add(entities.meshuraHorizontalLeft(54.000, 62.000));
+		add(entities.meshuraHorizontalLeft(54.000, 63.000));
+		add(entities.meshuraCorner4(53.938, 64.000));
+		//add(entities.gingerbreadhouseTall(-18.5, -25.5));
+		//add(entities.table1metal(-18.5, -25.75));
 	} else {
-		add(entities.pizzaBoxPineapple(-18.5, -25.7));
-		add(entities.table1metal(-18.5, -25.75));
+		//add(entities.pizzaBoxPineapple(-18.5, -25.7));
+		//add(entities.table1metal(-18.5, -25.75));
+	}
+
+	if (isChristmas || isNewYears) {
+		add(entities.neonStable3Tempo(43.875, 61.5));
+		add(entities.neonStable2Tempo(54.09375, 61.5));
+	} else if (isHalloween) {
+		add(entities.neonStable3(43.875, 61));
+		add(entities.neonStable2(54.09375, 61));
 	}
 
 	if (isChristmas || isNewYears) {
@@ -192,6 +221,106 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 	} else {
 		addEntities(createstableKitty(catWaypoints));
 	}
+
+	if (isNewYears) {
+		add(entities.newYearBannerSaloon(49, 64));
+		add(entities.confetti1(42.250, 64.958));
+		add(entities.confetti1(49.125, 77.167));
+		add(entities.confetti1(38.469, 77.583));
+		add(entities.confetti1(50.500, 86.083));
+		add(entities.confetti1(59.438, 79.875));
+		add(entities.confetti1(56.563, 55.792));
+		add(entities.confetti1(52.938, 30.625));
+		add(entities.confetti4(48.938, 30.250));
+		add(entities.confetti3(44.938, 31.500));
+		add(entities.confetti2(42.250, 30.000));
+		add(entities.confetti5(42.844, 42.208));
+		add(entities.confetti3(38.063, 46.708));
+		add(entities.confetti5(40.406, 38.083));
+		add(entities.confetti1(57.250, 36.458));
+		add(entities.confetti2(54.156, 43.417));
+		add(entities.confetti3(48.594, 44.417));
+		add(entities.confetti5(43.406, 55.958));
+		add(entities.confetti2(20.719, 66.083));
+		add(entities.confetti3(19.219, 69.417));
+		add(entities.confetti3(39.750, 69.125));
+		add(entities.confetti3(55.969, 67.292));
+		add(entities.confetti3(59.094, 74.125));
+		add(entities.confetti3(48.688, 79.125));
+		add(entities.confetti3(50.531, 70.083));
+		add(entities.confetti3(47.563, 67.083));
+		add(entities.confetti3(42.500, 77.500));
+		add(entities.confetti3(39.656, 81.417));
+		add(entities.confetti2(39.906, 67.875));
+		add(entities.confetti2(41.813, 72.708));
+		add(entities.confetti2(47.969, 68.417));
+		add(entities.confetti2(50.063, 67.042));
+		add(entities.confetti2(49.906, 82.542));
+		add(entities.confetti2(41.969, 84.000));
+		add(entities.confetti2(49.688, 92.417));
+		add(entities.confetti5(45.000, 97.792));
+		add(entities.confetti5(37.000, 91.792));
+		add(entities.confetti5(58.531, 85.875));
+		add(entities.confetti5(30.813, 90.208));
+		add(entities.confettiPile4(47.875, 75.625));
+		add(entities.confettiPile3(50.313, 70.167));
+		add(entities.confettiPile3(42.344, 69.583));
+		add(entities.confettiPile4(56.156, 77.500));
+		add(entities.confettiPile4(57.094, 69.333));
+		add(entities.confettiPile1(41.875, 76.708));
+		add(entities.confettiPile1(48.313, 81.333));
+		add(entities.confettiPile1(47.781, 70.667));
+		add(entities.confettiPile2(49.875, 68.625));
+		add(entities.confettiPile2(50.125, 79.917));
+		add(entities.confettiPile2(40.969, 80.542));
+		add(entities.confettiPile2(38.875, 75.917));
+		add(entities.confettiPile4(56.625, 72.625));
+		add(entities.confettiPile3(55.313, 70.500));
+		add(entities.confettiPile3(50.563, 76.583));
+		add(entities.confettiPile3(46.781, 84.375));
+		add(entities.confetti5(46.219, 81.250));
+		add(entities.confetti5(46.063, 73.667));
+		add(entities.confetti3(52.719, 73.583));
+		add(entities.confetti3(51.750, 65.750));
+		add(entities.confetti3(37.563, 65.000));
+		add(entities.confetti2(40.594, 56.375));
+		add(entities.confetti4(67.344, 56.083));
+		add(entities.confetti2(77.375, 67.750));
+		add(entities.confetti1(72.219, 76.167));
+		add(entities.confetti1(68.031, 90.917));
+		add(entities.confettiPile3(67.594, 96.250));
+		add(entities.confetti5(75.563, 91.208));
+		add(entities.confetti2(75.938, 95.750));
+		add(entities.confetti4(71.875, 95.667));
+		add(entities.confetti2(37.406, 96.000));
+		add(entities.confetti2(55.375, 98.917));
+		add(entities.confetti3(60.469, 95.917));
+		add(entities.confetti5(43.375, 89.292));
+		add(entities.confetti1(26.125, 95.292));
+		add(entities.confetti2(18.438, 82.417));
+		add(entities.confettiPile1(16.625, 72.625));
+		add(entities.confettiPile2(30.781, 62.000));
+		add(entities.confettiPile4(30.156, 54.792));
+		add(entities.confetti4(29.563, 43.750));
+		add(entities.confetti2(34.750, 31.875));
+		add(entities.confettiPile4(28.938, 31.458));
+		add(entities.confettiPile3(26.938, 32.458));
+		add(entities.confettiPile1(61.531, 31.125));
+		add(entities.confetti5(70.438, 31.417));
+		add(entities.confetti3(68.375, 32.417));
+		add(entities.confettiPile2(69.125, 41.458));
+		add(entities.confettiPile4(62.969, 40.917));
+		add(entities.confettiPile1(63.500, 42.583));
+		add(entities.confetti2(71.094, 42.042));
+		add(entities.confetti4(57.594, 47.833));
+		add(entities.confetti2(69.156, 47.792));
+		add(entities.confetti3(62.906, 46.583));
+		add(entities.confetti2(72.625, 69.667));
+		add(entities.confetti5(69.750, 84.708));
+		add(entities.confettiPile1(60.563, 84.375));
+		add(entities.confettiPile3(57.844, 93.958));
+		add(entities.confettiPile4(14.188, 64.625));
+	} 
 
 	if (isHalloween) {
 
@@ -1134,7 +1263,6 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallHalfRight2(39, 58));
 	add(entities.stableWallHalfLeft2(44, 58));
 	add(entities.neonStable2(40.09375, 61));
-	add(entities.neonStable3(43.875, 61));
 	add(entities.stableWallHalf(50, 58));
 	add(entities.stableWallHalfSingle(49, 58));
 	add(entities.stableWallHalfSingle(48, 58));
@@ -1151,7 +1279,6 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallHalfLeft2(58, 58));
 
 	add(entities.neonStable3(57.875, 61));
-	add(entities.neonStable2(54.09375, 61));
 	add(entities.stableWallHalf(62, 58));
 	add(entities.stableWallTopSideShortDouble(65.75, 60));
 	add(entities.stableWallTopSide(65.75, 63));

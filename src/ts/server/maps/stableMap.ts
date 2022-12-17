@@ -61,12 +61,31 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 	}
 
 	if (isChristmas || isNewYears) {
-		//const boxOfXmas = add(entities.crateXmasWeapons(29.75, 36));
-		//setEntityName(boxOfXmas, 'Box of holiday weapons!');
-
-		add(entities.stablexmastree2(36.3125, 38.375));
-		add(entities.stablexmastreestump(36.34375, 38.25));
-		add(entities.giftPilePine(36.25, 39.25));
+		add(entities.meshuraVertical(24, 35));
+		add(entities.meshuraVertical(25, 35));
+		add(entities.meshuraVertical(26, 35));
+		add(entities.meshuraVertical(27, 35));
+		add(entities.meshuraVertical(28, 35));
+		add(entities.meshuraVertical(29, 35));
+		add(entities.meshuraVertical(30, 35));
+		add(entities.meshuraVertical(31, 35));
+		add(entities.meshuraVertical(32, 35));
+		add(entities.meshuraVertical(13, 26));
+		add(entities.meshuraVertical(14, 26));
+		add(entities.meshuraVertical(15, 26));
+		add(entities.meshuraVertical(16, 26));
+		add(entities.meshuraVertical(17, 26));
+		add(entities.meshuraVertical(39, 26));
+		add(entities.meshuraVertical(40, 26));
+		add(entities.meshuraVertical(41, 26));
+		add(entities.meshuraVertical(42, 26));
+		add(entities.meshuraVertical(43, 26));
+		add(entities.meshuraVerticalEndLeft(23, 35));
+		add(entities.meshuraVerticalEndLeft(12, 26));
+		add(entities.meshuraVerticalEndLeft(38, 26));
+		add(entities.meshuraVerticalEndRight(44, 26));
+		add(entities.meshuraVerticalEndRight(33, 35));
+		add(entities.meshuraVerticalEndRight(18, 26));
 	}
 
 	if (isNewYears) {

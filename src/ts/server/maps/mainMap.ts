@@ -82,6 +82,71 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 			d && addHolly(x + 2.8, y);
 		}
 	}*/
+	const addRaven = (x: number, y: number, name: string, raisedZ = false) => {
+		const entity = raisedZ ? add(entities.ravenZ(x, y)) :  add(entities.ravenSaloon(x, y));
+		setEntityName(entity, name);
+		entity.options = { npc: true };
+		const MAX_TIME = 30;
+		const MIN_TIME = 10;
+
+		let headDelay = 0;
+		let ravenLeft = false;
+		let ravenTurning = false;
+
+		entity.serverUpdate = delta => {
+			headDelay -= delta;
+
+			if (headDelay < 0) {
+				if (ravenTurning) {
+					setEntityAnimation(entity, ravenLeft ? ravenAnimation.ravenleft : ravenAnimation.ravenRight);
+					ravenLeft = !ravenLeft;
+					ravenTurning = false;
+					headDelay = random(MIN_TIME, MAX_TIME);
+				} else {
+					ravenTurning = true;
+					setEntityAnimation(entity, ravenLeft ? ravenAnimation.ravenTurnLeft : ravenAnimation.ravenTurnRight );
+					headDelay = 0.5;
+				}
+			}
+		};
+	};
+
+	const addRavenSaloonXmas = (x: number, y: number, name: string) => {
+		const entity = add(entities.ravenSaloonXmas(x, y));
+		setEntityName(entity, name);
+		entity.options = { npc: true };
+		const MAX_TIME = 30;
+		const MIN_TIME = 10;
+
+		let headDelay = 0;
+		let ravenLeft = false;
+		let ravenTurning = false;
+
+		entity.serverUpdate = delta => {
+			headDelay -= delta;
+
+			if (headDelay < 0) {
+				if (ravenTurning) {
+					setEntityAnimation(entity, ravenLeft ? ravenAnimation.ravenleft : ravenAnimation.ravenRight);
+					ravenLeft = !ravenLeft;
+					ravenTurning = false;
+					headDelay = random(MIN_TIME, MAX_TIME);
+				} else {
+					ravenTurning = true;
+					setEntityAnimation(entity, ravenLeft ? ravenAnimation.ravenTurnLeft : ravenAnimation.ravenTurnRight );
+					headDelay = 0.5;
+				}
+			}
+		};
+	};
+
+
+	addRaven(146.90625, 15.84, 'Dodo', true);
+	if (isChristmas || isNewYears) {
+		addRavenSaloonXmas(42.0625, 71, 'Chirp');
+	} else {
+		addRaven(42.0625, 71, 'Chirp');
+	}
 
 	function addSnowpony(x: number, y: number, type: number) {
 		const snowpony = entities.snowponies[type - 1];
@@ -489,9 +554,9 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 		add(entities.snowTower3(135.375, 65.2917));
 
-		add(entities.snowSaloon1(39.28125, 69.875));
-		add(entities.snowSaloon2(32.25, 69.875));
-		add(entities.snowSaloon3(36.9375, 69.875));
+		add(entities.snowSaloon1(39.28125, 70));
+		add(entities.snowSaloon2(32.25, 70.125));
+		add(entities.snowSaloon3(36.9375, 70));
 		add(entities.snowTower4(5.875, 68.0417));
 		add(entities.snowGuardpost1(7.59375, 68));
 
@@ -598,7 +663,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addSnowPile(entities.snowPileBig(116.5625, 78.459));
 		addSnowPile(entities.snowPileSmall(122.19, 83.38));
 		addSnowPile(entities.snowPileSmall(137.90625, 67.17));
-		addSnowPile(entities.snowPileBig(150.25, 99.125));
+		addSnowPile(entities.snowPileBig(144.3125, 107));
 		addSnowPile(entities.snowPileMedium(143.21875, 106.67));
 		addSnowPile(entities.snowPileSmall(148.5, 98.88));
 		addSnowPile(entities.snowPileMedium(115.75, 97.75));
@@ -1087,38 +1152,23 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	}
 
 	if (isChristmas || isNewYears) {
-		add(entities.giftBig1(12.625, 83.125));
-		add(entities.giftBig2(15.0625, 83.75));
-		add(entities.giftBig3(12.46875, 83.625));
-		add(entities.gift3(15.84375, 83.75));
+		add(entities.giftBig1(12.625, 82.125));
+		add(entities.xmasTreeTiny3(15.34375, 82.875));
+		add(entities.giftBig3(12.46875, 82.8));
+		add(entities.gift3(15.84375, 82.209));
 
-		add(entities.holly(32, 69.875));
-		add(entities.holly(35.71875, 69.875));
-		add(entities.holly(37.5, 69.875));
-		add(entities.holly(40.625, 69.875));
-
-		add(entities.bloodfloor4(104.5, 149.8));
-
+		add(entities.holly(30.59375, 70));
+		add(entities.holly(35.84375, 70));
+		add(entities.holly(37.59375, 70));
+		add(entities.holly(40.4375, 70));
+		add(entities.holly(41.28125, 70));
 
 		addDogDarkXmas(40.8125, 44.625);
 	} else {
 		addDogDark(40.8125, 44.625);
-
-		add(entities.deadPony(62.44, 131.25));
-		add(entities.skeleton2(59, 112.92));
-		add(entities.bloodfloor4(104.5, 149.8));
-		add(entities.skeleton2(59.71875, 159));
-		add(entities.skeleton2(150.25, 98.75));
 	}
 	//add(entities.deadPony(126.75, 85.92));
 	//add(entities.deadPony(100.94, 44.96));
-
-	add(entities.skeleton2(135.47, 27.33));
-
-	add(entities.cruxi1(113.375, 40));
-	add(entities.cruxi1(54.78125, 133.25));
-	add(entities.cruxi2(93.625, 95.5));
-	add(entities.deadPony(103.3, 150));
 
 	if (isChristmas || isNewYears) {
 		add(entities.lightsourceCopperCaps(37.25, 41.625));
@@ -4769,37 +4819,6 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.chipper(3.34375, 137.75));
 	add(entities.bloodchipper(4.125, 138.5));
 
-	const addRaven = (x: number, y: number, name: string, raisedZ = false) => {
-		const entity = raisedZ ? add(entities.ravenZ(x, y)) :  add(entities.ravenSaloon(x, y));
-		setEntityName(entity, name);
-		entity.options = { npc: true };
-		const MAX_TIME = 30;
-		const MIN_TIME = 10;
-
-		let headDelay = 0;
-		let ravenLeft = false;
-		let ravenTurning = false;
-
-		entity.serverUpdate = delta => {
-			headDelay -= delta;
-
-			if (headDelay < 0) {
-				if (ravenTurning) {
-					setEntityAnimation(entity, ravenLeft ? ravenAnimation.ravenleft : ravenAnimation.ravenRight);
-					ravenLeft = !ravenLeft;
-					ravenTurning = false;
-					headDelay = random(MIN_TIME, MAX_TIME);
-				} else {
-					ravenTurning = true;
-					setEntityAnimation(entity, ravenLeft ? ravenAnimation.ravenTurnLeft : ravenAnimation.ravenTurnRight );
-					headDelay = 0.5;
-				}
-			}
-		};
-	};
-	addRaven(42.0625, 71, 'Chirp');
-	addRaven(146.90625, 15.84, 'Dodo', true);
-
 	const remove = (entity: ServerEntity) => world.removeEntity(entity, map);
 
 	//createLandmine(49.125, 18.625, map, add, remove);
@@ -5031,6 +5050,16 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.trigger4x4(9, 4));
 	add(entities.trigger4x3(9, 8));
 
+	add(entities.deadPony(62.44, 131.25));
+	add(entities.skeleton2(59, 112.92));
+	add(entities.skeleton2(59.71875, 159));
+	add(entities.skeleton2(150.25, 98.75));
+	add(entities.skeleton2(135.47, 27.33));
+	add(entities.cruxi1(113.375, 40));
+	add(entities.cruxi1(54.78125, 133.25));
+	add(entities.cruxi2(93.625, 95.5));
+	add(entities.deadPony(103.3, 150));
+	add(entities.bloodfloor4(104.5, 149.8));
 
 	const entityWeapons = [
 		weapons.wpnMeleeNPCGhoulbite

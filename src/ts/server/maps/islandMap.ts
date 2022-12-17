@@ -108,7 +108,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.giftPile1(36.3125, 26.125));
 		add(entities.giftPile4(33.25, 19.875));
 		add(entities.giftPile5(21.1875, 26.375));
-		add(entities.gift3(36.875, 38.25));
+		add(entities.gift3(37.25, 38.25));
 	}
 
 	if (isAutumn) {

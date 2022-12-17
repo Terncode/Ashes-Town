@@ -1086,7 +1086,7 @@ export const neonRusty3off = registerMix(n('neonRusty3off'),
 export const neonStable1 = registerMix(n('neonStable1'),
 	mixDraw(sprites.neon_stable1, -2, 68),
 	mixLightSprite(sprites.rusty1_light, WHITE, -2, 68),
-	mixLight(WHITE, -16, -25, 500, 500), mixOrder(2));
+	mixLight(WHITE, -16, -25, 500, 500), mixOrder(4));
 export const neonStable2 = registerMix(n('neonStable2'),
 	mixDraw(sprites.neon_stable2, 3, 81),
 	mixLightSprite(sprites.rusty2_light, WHITE, 3, 80),
@@ -1099,6 +1099,15 @@ export const neonStableNone = registerMix(n('neonStableNone'),
 	mixLight(WHITE, 0, -25, 500, 500));
 export const neonStableNoneLibrary = registerMix(n('neonStableNoneLibrary'),
 	mixLight(0xffffff80, 0, 0, 175, 175));
+
+export const neonStable2Tempo = registerMix(n('neonStable2Tempo'),
+	mixDraw(sprites.neon_stable2, 3, 93),
+	mixLightSprite(sprites.rusty2_light, WHITE, 3, 92),
+	mixLight(WHITE, -40, 0, 300, 500), mixOrder(1));
+export const neonStable3Tempo = registerMix(n('neonStable3Tempo'),
+	mixDraw(sprites.neon_stable3, 2, 93),
+	mixLightSprite(sprites.rusty3_light, WHITE, 2, 92),
+	mixLight(WHITE, 40, 0, 300, 500), mixOrder(1));
 
 export const basket = doodad(n('egg-basket-1'), sprites.egg_basket_1, 6, 13, 0, mixColliderRect(-5, -5, 11, 6));
 
@@ -2700,7 +2709,7 @@ export const snowpony7 = doodad(n('snowpony-7'), sprites.snowpony_7, 12, 36, 0, 
 export const snowpony8 = doodad(n('snowpony-8'), sprites.snowpony_8, 12, 27, 0, snowponyCollider);
 export const snowpony9 = doodad(n('snowpony-9'), sprites.snowpony_9, 12, 31, 0, snowponyCollider);
 export const mistletoe = doodad(n('mistletoe'), sprites.mistletoe, 5, 65);
-export const holly = doodad(n('holly'), sprites.holly, 5, 25, 0, mixOrder(1));
+export const holly = doodad(n('holly'), sprites.holly, 5, 25, 0, mixOrder(2));
 
 export const snowponies = [
 	snowpony1,
@@ -3763,11 +3772,17 @@ export const pipe = doodad(n('pipe'), sprites.pipe, 7, 65, 0,
 export const stabletec = doodad(n('stabletec'), sprites.stabletec, 39, 53, 0, mixOrder(1));
 
 //ashesxmas
-export const meshura1 = doodad(n('meshura1'), sprites.xmasdec1, 0, 65, 0, mixOrder(3));
-export const meshura1kitchen = doodad(n('meshura1kitchen'), sprites.xmasdec1, 0, 60, 0, mixOrder(3));
-export const meshura2left = doodad(n('meshura2left'), sprites.xmasdec2left, 0, 168, 0);
-export const meshura2right = doodad(n('meshura2right'), sprites.xmasdec2right, 0, 168, 0);
-export const meshura2rightSaloon = doodad(n('meshura2rightSaloon'), sprites.xmasdecsaloon, 0, 102, 0);
+export const meshuraVertical = doodad(n('meshuraVertical'), sprites.meshura_vertical, 0, 65, 0, mixOrder(2));
+export const meshuraVerticalEndRight = doodad(n('meshuraVerticalEndRight'), sprites.meshura_verticalEndRight, 0, 65, 0, mixOrder(2));
+export const meshuraVerticalEndLeft = doodad(n('meshuraVerticalEndLeft'), sprites.meshura_verticalEndLeft, -29, 65, 0, mixOrder(2));
+export const meshuraHorizontalLeft = doodad(n('meshuraHorizontalLeft'), sprites.meshura_horizontalLeft, 0, 65, 0, mixOrder(2));
+export const meshuraHorizontalRight = doodad(n('meshuraHorizontalRight'), sprites.meshura_horizontalRight, 5, 65, 0, mixOrder(2));
+export const meshuraCorner1 = doodad(n('meshuraCorner1'), sprites.meshura_corner1, 5, 69, 0, mixOrder(2));
+export const meshuraCorner2 = doodad(n('meshuraCorner2'), sprites.meshura_corner2, 0, 69, 0, mixOrder(2));
+export const meshuraCorner3 = doodad(n('meshuraCorner3'), sprites.meshura_corner3, 5, 65, 0, mixOrder(2));
+export const meshuraCorner4 = doodad(n('meshuraCorner4'), sprites.meshura_corner4, 0, 65, 0, mixOrder(2));
+export const meshuraSaloon = doodad(n('meshuraSaloon'), sprites.meshura_saloon, 0, 102, 0);
+
 export const stablexmastree2 = doodad(n('stablexmastree2'), sprites.stable_xmastree2, 41, 95, 0,
 	mixColliderRounded(-43, -4, 85, 25, 6),
 	mixCover(-23, -68, 0, 0),
@@ -7023,6 +7038,7 @@ export const deadHanged1 = doodad(n('deadHanged1'), sprites.deadChar_hangedwinte
 export const deadHanged1Xmas = doodad(n('deadHanged1Xmas'), sprites.deadChar_hangedwinterxmas, -2, 184, 0, mixFlags(EntityFlags.StaticY), mixOrder(1), mixLightSprite(sprites.hangedwinterxmas_light, WHITE, -2, 184));
 export const deadHangedEmpty = doodad(n('deadHangedEmpty'), sprites.deadChar_hangedEmpty, -2, 184, 0,
 	mixFlags(EntityFlags.StaticY), mixOrder(1));
+export const deathGripXmas = doodad(n('deathGripXmas'), sprites.xmashat, 3, 20, 0, mixFlags(EntityFlags.StaticY), mixOrder(2));
 
 export const deadHanged2 = doodad(n('deadHanged2'), sprites.deadChar_hanged, -2, 184, 1, mixFlags(EntityFlags.StaticY), mixOrder(1));
 export const deadHangedBlood = doodad(n('deadHangedBlood'), sprites.deadChar_hangedblood, -10, 125, 0, mixOrder(2), mixFlags(EntityFlags.StaticY));
@@ -7250,6 +7266,12 @@ export const ravenZ = registerMix(n('ravenZ'),
 export const ravenSaloon = registerMix(n('ravenSaloon'),
 	mixAnimation(sprites.raven, 8, 9, 164, {
 		lightSprite: sprites.raven_light,
+		animations: [ravenleft, ravenTurnRight, ravenRight, ravenTurnLeft]}),
+	mixFlags(EntityFlags.Critter), mixOrder(1));
+
+export const ravenSaloonXmas = registerMix(n('ravenSaloonXmas'),
+	mixAnimation(sprites.ravenXmas, 9, 10, 169, {
+		lightSprite: sprites.ravenXmas_light,
 		animations: [ravenleft, ravenTurnRight, ravenRight, ravenTurnLeft]}),
 	mixFlags(EntityFlags.Critter), mixOrder(1));
 

@@ -44,6 +44,8 @@ let deadlyChaseNpcRef: DeadlyChaseNPC[] = [];
 function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holiday: Holiday) {
 	deadlyChaseNpcRef.forEach(e => world.aiController.remove(e));
 	const isHalloween = holiday === Holiday.Halloween;
+	const isNewYears = holiday === Holiday.NewYears;
+	const isChristmas = holiday === Holiday.Christmas;
 
 	function add(entity: ServerEntity) {
 		entity.serverFlags! |= ServerFlags.Seasonal;
@@ -648,6 +650,10 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		add(entities.triggerManhole(29, 59.625)).trigger = (_, client) => goToMap(world, client, 'main', 'manhole-boat');
 	}
 
+	if (isChristmas || isNewYears) {
+		add(entities.deathGripXmas(45.40625, 99.375));
+	}
+	
 	add(entities.sewersLadder(61.5, 7)); //top
 	add(entities.sewersLadder(96.5, 41)); //topright
 	add(entities.sewersLadder(91, 81)); //bottomright

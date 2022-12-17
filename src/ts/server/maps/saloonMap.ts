@@ -56,8 +56,8 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		add(entities.xmasTreeTiny3(25.688, 14.375));
 		xmasTree(15.9375, 15.875, add);
 		add(entities.giftPilePine(15.84375, 16.75));
-		placeInRow(4.09375, 8.125, 6, 1, entities.meshura1, add);
-		add(entities.meshura2rightSaloon(10.03125, 8.125));
+		placeInRow(4.09375, 8.125, 6, 1, entities.meshuraVertical, add);
+		add(entities.meshuraSaloon(10.03125, 8.125));
 		add(entities.jukeboxOn(6.125, 8.5));
 	} else {
 		saloonRounded(add, remove, 15.9375, 15.5);
@@ -66,6 +66,27 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 
 	if (isNewYears) {
 		add(entities.newYearBannerSaloon(7.84375, 8.125));
+		add(entities.confetti2(29.906, 8.000));
+		add(entities.confettiPile1(22.750, 7.417));
+		add(entities.confettiPile1(10.688, 18.375));
+		add(entities.confettiPile1(10.844, 6.417));
+		add(entities.confettiPile4(34.469, 17.583));
+		add(entities.confettiPile3(18.250, 22.333));
+		add(entities.confetti1(12.906, 9.542));
+		add(entities.confetti1(27.438, 17.458));
+		add(entities.confetti2(5.594, 17.250));
+		add(entities.confetti2(19.219, 15.875));
+		add(entities.confetti3(31.656, 12.208));
+		add(entities.confetti3(17.563, 9.292));
+		add(entities.confetti4(26.125, 9.625));
+		add(entities.confettiPile1(28.875, 4.875));
+		add(entities.confetti2(20.094, 8.083));
+		add(entities.confetti5(15.438, 8.333));
+		add(entities.confetti5(13.313, 16.667));
+		add(entities.confetti5(32.281, 22.583));
+		add(entities.confetti2(12.594, 21.125));
+		add(entities.confetti1(20.719, 18.458));
+		add(entities.confetti5(9.688, 14.583));
 	}
 
 }
