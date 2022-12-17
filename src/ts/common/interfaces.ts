@@ -1535,7 +1535,7 @@ export interface ActionButtonAction {
 	title: string;
 	action: string;
 	sendAction: Action;
-	key?: string;
+	key?: number;
 }
 
 export interface HouseButtonAction {

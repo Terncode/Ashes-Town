@@ -3,7 +3,7 @@ import { definedLocalization } from '../gameUtils';
 import { UserInput, KeyString } from '../input/input';
 
 export const localizeInputs: [UserInput, LocaleIndex | string][] = [];
-export const localizeKeyMap = new Map<string, LocaleIndex>();
+export const localizeKeyMap = new Map<string, LocaleIndex | string>();
 
 function localizeInput(inputUserEvent: UserInput, text: LocalizedText | string) {
 	if (typeof text === 'string') {
@@ -13,8 +13,12 @@ function localizeInput(inputUserEvent: UserInput, text: LocalizedText | string) 
 	}
 }
 
-function localizeKey(definedKey: KeyString, text: LocalizedText) {
-	localizeKeyMap.set(definedKey, definedLocalization.define(text));
+function localizeKey(definedKey: KeyString, text: LocalizedText | string) {
+	if (typeof text === 'string') {
+		localizeKeyMap.set(definedKey, text);
+	} else {
+		localizeKeyMap.set(definedKey, definedLocalization.define(text));
+	}
 }
 
 localizeInput(UserInput.UP, { default: 'Up', ru: 'Вверх' });
@@ -94,9 +98,9 @@ if (DEVELOPMENT) {
 }
 
 
-localizeKey(KeyString.BACKSPACE, { default: 'Backspace' });
-localizeKey(KeyString.TAB, { default: 'Tab'});
-localizeKey(KeyString.ENTER, { default: 'Enter'});
+localizeKey(KeyString.BACKSPACE, 'Backspace');
+localizeKey(KeyString.TAB, 'Tab');
+localizeKey(KeyString.ENTER, 'Enter');
 
 localizeKey(KeyString.SHIFT_RIGHT, { default: 'Shift right', ru: 'Правый Shift'});
 localizeKey(KeyString.SHIFT_LEFT, { default: 'Shift left', ru: 'Левый Shift'});
@@ -104,110 +108,110 @@ localizeKey(KeyString.CONTROL_RIGHT, { default: 'Ctrl right', ru: 'Правый 
 localizeKey(KeyString.CONTROL_LEFT, { default: 'Ctrl left', ru: 'Левый Ctrl'});
 localizeKey(KeyString.ALT_RIGHT, { default: 'Alt right', ru: 'Правый Alt'});
 localizeKey(KeyString.ALT_LEFT, { default: 'Alt left', ru: 'Левый Alt'});
-localizeKey(KeyString.CAPS_LOCK, { default: 'Caps Lock'});
+localizeKey(KeyString.CAPS_LOCK, 'Caps Lock');
 
-localizeKey(KeyString.PAGE_DOWN, { default: 'Page Down'});
-localizeKey(KeyString.PAGE_UP, { default: 'Page Up'});
-localizeKey(KeyString.HOME, { default: 'Home'});
-localizeKey(KeyString.END, { default: 'End'});
-localizeKey(KeyString.DELETE, { default: 'Delete'});
-localizeKey(KeyString.INSERT, { default: 'Insert'});
+localizeKey(KeyString.PAGE_DOWN, 'Page Down');
+localizeKey(KeyString.PAGE_UP, 'Page Up');
+localizeKey(KeyString.HOME, 'Home');
+localizeKey(KeyString.END, 'End');
+localizeKey(KeyString.DELETE, 'Delete');
+localizeKey(KeyString.INSERT, 'Insert');
 
 localizeKey(KeyString.ARROW_UP, { default: 'Arrow Up', ru: 'Стрелка Вверх'});
 localizeKey(KeyString.ARROW_LEFT, { default: 'Arrow Left', ru: 'Стрелка Влево'});
 localizeKey(KeyString.ARROW_RIGHT, { default: 'Arrow Right', ru: 'Стрелка Вправо'});
 localizeKey(KeyString.ARROW_DOWN, { default: 'Arrow Down', ru: 'Стрелка Вниз'});
 
-localizeKey(KeyString.METALEFT, { default: 'Meta'}); // Windows key
+localizeKey(KeyString.METALEFT, 'Meta'); // Windows key
 localizeKey(KeyString.SPACE, { default: 'Space bar', ru: 'Пробел'});
-localizeKey(KeyString.DIGIT_1, { default: '1'});
-localizeKey(KeyString.DIGIT_0, { default: '0'});
-localizeKey(KeyString.DIGIT_2, { default: '2'});
-localizeKey(KeyString.DIGIT_3, { default: '3'});
-localizeKey(KeyString.DIGIT_4, { default: '4'});
-localizeKey(KeyString.DIGIT_5, { default: '5'});
-localizeKey(KeyString.DIGIT_6, { default: '6'});
-localizeKey(KeyString.DIGIT_7, { default: '7'});
-localizeKey(KeyString.DIGIT_8, { default: '8'});
-localizeKey(KeyString.DIGIT_9, { default: '9'});
-localizeKey(KeyString.KEY_A, { default: 'A'});
-localizeKey(KeyString.KEY_B, { default: 'B'});
-localizeKey(KeyString.KEY_C, { default: 'C'});
-localizeKey(KeyString.KEY_D, { default: 'D'});
-localizeKey(KeyString.KEY_E, { default: 'E'});
-localizeKey(KeyString.KEY_F, { default: 'F'});
-localizeKey(KeyString.KEY_G, { default: 'G'});
-localizeKey(KeyString.KEY_H, { default: 'H'});
-localizeKey(KeyString.KEY_I, { default: 'I'});
-localizeKey(KeyString.KEY_J, { default: 'J'});
-localizeKey(KeyString.KEY_K, { default: 'K'});
-localizeKey(KeyString.KEY_L, { default: 'L'});
-localizeKey(KeyString.KEY_M, { default: 'M'});
-localizeKey(KeyString.KEY_N, { default: 'N'});
-localizeKey(KeyString.KEY_O, { default: 'O'});
-localizeKey(KeyString.KEY_P, { default: 'P'});
-localizeKey(KeyString.KEY_Q, { default: 'Q'});
-localizeKey(KeyString.KEY_R, { default: 'R'});
-localizeKey(KeyString.KEY_S, { default: 'S'});
-localizeKey(KeyString.KEY_U, { default: 'U'});
-localizeKey(KeyString.KEY_X, { default: 'X'});
-localizeKey(KeyString.KEY_Z, { default: 'Z'});
-localizeKey(KeyString.KEY_V, { default: 'V'});
-localizeKey(KeyString.KEY_Y, { default: 'Y'});
-localizeKey(KeyString.KEY_T, { default: 'T'});
-localizeKey(KeyString.KEY_W, { default: 'W'});
-localizeKey(KeyString.NUMPAD_0, { default: 'Num 0'});
-localizeKey(KeyString.NUMPAD_1, { default: 'Num 1'});
-localizeKey(KeyString.NUMPAD_2, { default: 'Num 2'});
-localizeKey(KeyString.NUMPAD_3, { default: 'Num 3'});
-localizeKey(KeyString.NUMPAD_4, { default: 'Num 4'});
-localizeKey(KeyString.NUMPAD_5, { default: 'Num 5'});
-localizeKey(KeyString.NUMPAD_6, { default: 'Num 6'});
-localizeKey(KeyString.NUMPAD_7, { default: 'Num 7'});
-localizeKey(KeyString.NUMPAD_8, { default: 'Num 8'});
-localizeKey(KeyString.NUMPAD_9, { default: 'Num 9'});
+localizeKey(KeyString.DIGIT_1, '1');
+localizeKey(KeyString.DIGIT_0, '0');
+localizeKey(KeyString.DIGIT_2, '2');
+localizeKey(KeyString.DIGIT_3, '3');
+localizeKey(KeyString.DIGIT_4, '4');
+localizeKey(KeyString.DIGIT_5, '5');
+localizeKey(KeyString.DIGIT_6, '6');
+localizeKey(KeyString.DIGIT_7, '7');
+localizeKey(KeyString.DIGIT_8, '8');
+localizeKey(KeyString.DIGIT_9, '9');
+localizeKey(KeyString.KEY_A, 'A');
+localizeKey(KeyString.KEY_B, 'B');
+localizeKey(KeyString.KEY_C, 'C');
+localizeKey(KeyString.KEY_D, 'D');
+localizeKey(KeyString.KEY_E, 'E');
+localizeKey(KeyString.KEY_F, 'F');
+localizeKey(KeyString.KEY_G, 'G');
+localizeKey(KeyString.KEY_H, 'H');
+localizeKey(KeyString.KEY_I, 'I');
+localizeKey(KeyString.KEY_J, 'J');
+localizeKey(KeyString.KEY_K, 'K');
+localizeKey(KeyString.KEY_L, 'L');
+localizeKey(KeyString.KEY_M, 'M');
+localizeKey(KeyString.KEY_N, 'N');
+localizeKey(KeyString.KEY_O, 'O');
+localizeKey(KeyString.KEY_P, 'P');
+localizeKey(KeyString.KEY_Q, 'Q');
+localizeKey(KeyString.KEY_R, 'R');
+localizeKey(KeyString.KEY_S, 'S');
+localizeKey(KeyString.KEY_U, 'U');
+localizeKey(KeyString.KEY_X, 'X');
+localizeKey(KeyString.KEY_Z, 'Z');
+localizeKey(KeyString.KEY_V, 'V');
+localizeKey(KeyString.KEY_Y, 'Y');
+localizeKey(KeyString.KEY_T, 'T');
+localizeKey(KeyString.KEY_W, 'W');
+localizeKey(KeyString.NUMPAD_0, 'Num 0');
+localizeKey(KeyString.NUMPAD_1, 'Num 1');
+localizeKey(KeyString.NUMPAD_2, 'Num 2');
+localizeKey(KeyString.NUMPAD_3, 'Num 3');
+localizeKey(KeyString.NUMPAD_4, 'Num 4');
+localizeKey(KeyString.NUMPAD_5, 'Num 5');
+localizeKey(KeyString.NUMPAD_6, 'Num 6');
+localizeKey(KeyString.NUMPAD_7, 'Num 7');
+localizeKey(KeyString.NUMPAD_8, 'Num 8');
+localizeKey(KeyString.NUMPAD_9, 'Num 9');
 localizeKey(KeyString.NUMPAD_MULTIPLY, { default: 'Num *'});
 localizeKey(KeyString.NUMPAD_ADD, { default: 'Num +'});
 localizeKey(KeyString.NUMPAD_SUBTRACT, { default: 'Num -'});
 localizeKey(KeyString.NUMPAD_DIVIDE, { default: 'Num /'});
 localizeKey(KeyString.NUMPAD_ENTER, { default: 'Num	Enter'});
 localizeKey(KeyString.NUMPAD_DECIMAL, { default: 'Num .', ru: 'Num .'}); // . or , depends on region
-localizeKey(KeyString.F1, { default: 'F1'});
-localizeKey(KeyString.F2, { default: 'F2'});
-localizeKey(KeyString.F3, { default: 'F3'});
-localizeKey(KeyString.F4, { default: 'F4'});
-localizeKey(KeyString.F5, { default: 'F5'});
-localizeKey(KeyString.F6, { default: 'F6'});
-localizeKey(KeyString.F7, { default: 'F7'});
-localizeKey(KeyString.F8, { default: 'F8'});
-localizeKey(KeyString.F9, { default: 'F9'});
-localizeKey(KeyString.F10, { default: 'F10'});
-localizeKey(KeyString.F11, { default: 'F11'});
-localizeKey(KeyString.F12, { default: 'F12'});
-localizeKey(KeyString.MINUS, { default: '-'});
-localizeKey(KeyString.EQUAL, { default: '='});
-localizeKey(KeyString.SEMICOLON, { default: ';'});
-localizeKey(KeyString.COMMA, { default: ','});
-localizeKey(KeyString.BACK_QUOTE, { default: '`'});
-localizeKey(KeyString.SLASH, { default: '/'});
-localizeKey(KeyString.PERIOD, { default: '.'});
-localizeKey(KeyString.BACK_SLASH, { default: '\\'});
-localizeKey(KeyString.QUOTE, { default: '"'});
+localizeKey(KeyString.F1, 'F1');
+localizeKey(KeyString.F2, 'F2');
+localizeKey(KeyString.F3, 'F3');
+localizeKey(KeyString.F4, 'F4');
+localizeKey(KeyString.F5, 'F5');
+localizeKey(KeyString.F6, 'F6');
+localizeKey(KeyString.F7, 'F7');
+localizeKey(KeyString.F8, 'F8');
+localizeKey(KeyString.F9, 'F9');
+localizeKey(KeyString.F10, 'F10');
+localizeKey(KeyString.F11, 'F11');
+localizeKey(KeyString.F12, 'F12');
+localizeKey(KeyString.MINUS, '-');
+localizeKey(KeyString.EQUAL, '=');
+localizeKey(KeyString.SEMICOLON, ';');
+localizeKey(KeyString.COMMA, ',');
+localizeKey(KeyString.BACK_QUOTE, '`');
+localizeKey(KeyString.SLASH, '/');
+localizeKey(KeyString.PERIOD, '.');
+localizeKey(KeyString.BACK_SLASH, '\\');
+localizeKey(KeyString.QUOTE, '"');
 
-localizeKey(KeyString.GAMEPAD_BUTTON_A, { default:  'Gamepad A'});
-localizeKey(KeyString.GAMEPAD_BUTTON_B, { default:  'Gamepad B'});
-localizeKey(KeyString.GAMEPAD_BUTTON_X, { default:  'Gamepad X'});
-localizeKey(KeyString.GAMEPAD_BUTTON_Y, { default:  'Gamepad Y'});
-localizeKey(KeyString.GAMEPAD_BUTTON_L1, { default: 'Gamepad L1'});
-localizeKey(KeyString.GAMEPAD_BUTTON_R1, { default: 'Gamepad R1'});
-localizeKey(KeyString.GAMEPAD_BUTTON_L2, { default: 'Gamepad L2'});
-localizeKey(KeyString.GAMEPAD_BUTTON_R2, { default: 'Gamepad R2'});
-localizeKey(KeyString.GAMEPAD_BUTTON_START, { default: 'Gamepad start'});
-localizeKey(KeyString.GAMEPAD_BUTTON_SELECT, { default: 'Gamepad select'});
-localizeKey(KeyString.GAMEPAD_BUTTON_ANALOG1, { default: 'Gamepad analog1'}); // ?
-localizeKey(KeyString.GAMEPAD_BUTTON_ANALOG2, { default: 'Gamepad analog2'}); // ?
-localizeKey(KeyString.GAMEPAD_BUTTON_UP, { default: 'Gamepad up'});
-localizeKey(KeyString.GAMEPAD_BUTTON_DOWN, { default: 'Gamepad down'});
-localizeKey(KeyString.GAMEPAD_BUTTON_LEFT, { default: 'Gamepad left'});
-localizeKey(KeyString.GAMEPAD_BUTTON_RIGHT, { default: 'Gamepad right'});
+localizeKey(KeyString.GAMEPAD_BUTTON_A, 'Gamepad A');
+localizeKey(KeyString.GAMEPAD_BUTTON_B, 'Gamepad B');
+localizeKey(KeyString.GAMEPAD_BUTTON_X, 'Gamepad X');
+localizeKey(KeyString.GAMEPAD_BUTTON_Y, 'Gamepad Y');
+localizeKey(KeyString.GAMEPAD_BUTTON_L1, 'Gamepad L1');
+localizeKey(KeyString.GAMEPAD_BUTTON_R1, 'Gamepad R1');
+localizeKey(KeyString.GAMEPAD_BUTTON_L2, 'Gamepad L2');
+localizeKey(KeyString.GAMEPAD_BUTTON_R2, 'Gamepad R2');
+localizeKey(KeyString.GAMEPAD_BUTTON_START, 'Gamepad start');
+localizeKey(KeyString.GAMEPAD_BUTTON_SELECT, 'Gamepad select');
+localizeKey(KeyString.GAMEPAD_BUTTON_ANALOG1, 'Gamepad analog1'); // ?
+localizeKey(KeyString.GAMEPAD_BUTTON_ANALOG2, 'Gamepad analog2'); // ?
+localizeKey(KeyString.GAMEPAD_BUTTON_UP,    'Gamepad up');
+localizeKey(KeyString.GAMEPAD_BUTTON_DOWN,  'Gamepad down');
+localizeKey(KeyString.GAMEPAD_BUTTON_LEFT,  'Gamepad left');
+localizeKey(KeyString.GAMEPAD_BUTTON_RIGHT, 'Gamepad right');
 

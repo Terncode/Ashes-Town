@@ -15,7 +15,7 @@
 					action-button.mb-0.mr-2(cdkDrag [cdkDragData]="a" [action]="a" [shadow]="false")
 					b.description {{a.title}}
 					div(*ngIf="a.key")
-						kbd-key.ml-2.mb-1 {{a.key}}
+						kbd-key-mapped([inputEvent]="a.key" single="0").ml-2.mb-1
 		tab(title="Building" [icon]="houseIcon")
 			.action-columns(*tabContent
 				cdkDropList id="DDactionList" [cdkDropListConnectedTo]="['DDactionBarList']" [cdkDropListData]="actions"
@@ -25,7 +25,7 @@
 					action-button.mb-0.mr-2(cdkDrag [cdkDragData]="a" [action]="a" [shadow]="false")
 					b.description {{a.title}}
 					div(*ngIf="a.key")
-						kbd-key.ml-2.mb-1 {{a.key}}
+						kbd-key-mapped([inputEvent]="a.key" single="0").ml-2.mb-1
 
 		tab(title="Expressions" [icon]="expressionsIcon")
 			div(*tabContent

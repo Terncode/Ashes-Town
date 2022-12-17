@@ -34,6 +34,7 @@ import { getEntityTypesFromName } from '../components/services/model';
 import { toWorldY, toWorldX } from '../common/positionUtils';
 import { getInventoryIcon, getInventoryItemById, holdableMap } from '../common/inventory';
 import { symGameMap } from '../common/symbols';
+import { UserInput } from './input/input';
 
 const CANVAS_SIZE = 29;
 const ICON_SIZE = 16;
@@ -94,7 +95,7 @@ export function commandButtonAction(command: string, icon: string, title?: strin
 	return { type: 'command', command, title: title || command, icon,  };
 }
 
-export function actionButtonAction(action: string, title: string, sendAction = Action.None, key?: string): ActionButtonAction {
+export function actionButtonAction(action: string, title: string, sendAction = Action.None, key?: UserInput): ActionButtonAction {
 	return { type: 'action', action, title, sendAction, key };
 }
 
@@ -114,10 +115,10 @@ export function toyButtonAction(name: string, index: number): ToyButtonAction {
 }
 
 const actionActions = [
-	actionButtonAction('down', 'Sit down / Land', 0, 'X'),
-	actionButtonAction('up', 'Stand up / Fly up', 0, 'C'),
-	actionButtonAction('boop', 'Boop', 0, 'B'),
-	actionButtonAction('turn-head', 'Turn head', 0, 'H'),
+	actionButtonAction('down', 'Sit down / Land', 0, UserInput.ACTION_DOWN),
+	actionButtonAction('up', 'Stand up / Fly up', 0, UserInput.UP),
+	actionButtonAction('boop', 'Boop', 0, UserInput.BOOP),
+	actionButtonAction('turn-head', 'Turn head', 0, UserInput.TURN_HEAD),
 	actionButtonAction('sneeze', 'Sneeze', Action.Sneeze),
 	actionButtonAction('sleep', 'Sleep', Action.Sleep),
 	actionButtonAction('yawn', 'Yawn', Action.Yawn),
@@ -132,7 +133,7 @@ const actionActions = [
 	actionButtonAction('drop', 'Drop item', Action.Drop),
 	actionButtonAction('drop-toy', 'Drop toy', Action.DropToy),
 	actionButtonAction('magic', 'Magic', Action.Magic),
-	actionButtonAction('interact', 'Use item / Interact', 0, 'E'),
+	actionButtonAction('interact', 'Use item / Interact', 0, UserInput.INTERACT),
 ];
 if (DEVELOPMENT) {
 	actionActions.push(
@@ -146,18 +147,18 @@ const actionCommandActions = [
 ];
 
 const houseActions = [
-	actionButtonAction('undo', 'Undo', 0, 'Z'),
-	actionButtonAction('redo', 'Redo', 0, 'Y'),
+	actionButtonAction('undo', 'Undo', 0, UserInput.UNDO),
+	actionButtonAction('redo', 'Redo', 0, UserInput.REDO),
 	actionButtonAction('next-tool', 'Next tool'),
-	actionButtonAction('next-object', 'Next object', 0, 'F'),
+	actionButtonAction('next-object', 'Next object', 0, UserInput.TOOL_PLACE_ENTITIES),
 	actionButtonAction('previous-object', 'Previous object'),
-	actionButtonAction('paint-object', 'Switch object type', 0, 'F'),
-	actionButtonAction('move-object', 'Move object', 0, 'V'),
-	actionButtonAction('clone-object', 'Clone object', 0, 'V'),
-	actionButtonAction('remove-object', 'Remove object', 0, 'G'),
-	actionButtonAction('next-tile', 'Next tile', 0, 'Q'),
+	actionButtonAction('paint-object', 'Switch object type', 0, UserInput.NEXT_ENTITY_TYPE),
+	actionButtonAction('move-object', 'Move object', 0, UserInput.TOOL_MOVE_ENTITIES),
+	actionButtonAction('clone-object', 'Clone object', 0, UserInput.TOOL_MOVE_ENTITIES),
+	actionButtonAction('remove-object', 'Remove object', 0, UserInput.TOOL_REMOVE_ENTITIES),
+	actionButtonAction('next-tile', 'Next tile', 0, UserInput.TOOL_TILE),
 	actionButtonAction('previous-tile', 'Previous tile'),
-	actionButtonAction('next-wall', 'Next wall', 0, 'T'),
+	actionButtonAction('next-wall', 'Next wall', 0, UserInput.TOOL_CHANGE_WALLS),
 	actionButtonAction('previous-wall', 'Previous wall'),
 	actionButtonAction('change-wall', 'Change wall mode'),
 

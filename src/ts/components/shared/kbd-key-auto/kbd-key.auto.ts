@@ -1,4 +1,5 @@
 import { Component, Input } from '@angular/core';
+import { definedLocalization } from '../../../client/gameUtils';
 import { faArrowDown, faArrowLeft, faArrowRight, faArrowUp } from '../../../client/icons';
 import { KeyString } from '../../../client/input/input';
 import { localizeKeyMap } from '../../../client/localization/langInput';
@@ -70,7 +71,7 @@ export class KbdKeyAuto {
 					return '';
 				default:
 					const named = localizeKeyMap.get(key as any);
-					return named ? named : key;
+					return named ? typeof named === 'string' ? named : definedLocalization.get(named) : key;
 			}
 
 		}

@@ -206,7 +206,7 @@ export class ActionBar {
 			if (keys) {
 				return keys.map(key => {
 					const k = localizeKeyMap.get(key);
-					return k ? definedLocalization.get(k) : k;
+					return k ? typeof k === 'string' ? k : definedLocalization.get(k) : k;
 				}).join(' + ');
 			}
 		}

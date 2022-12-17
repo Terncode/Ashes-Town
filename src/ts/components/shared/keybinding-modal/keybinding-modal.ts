@@ -64,7 +64,7 @@ export class KeybindingModal implements OnInit {
 	private localizeMap(keys: string[]) {
 		return keys.map(key => {
 			const k = localizeKeyMap.get(key);
-			return k ? definedLocalization.get(k) || key : key;
+			return k ? typeof k === 'string' ? k : definedLocalization.get(k) || key : key;
 		}).join(' + ');
 	}
 	getKey(event: UserInput, pos: number) {
