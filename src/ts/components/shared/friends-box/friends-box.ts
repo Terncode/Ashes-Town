@@ -71,11 +71,17 @@ export class FriendsBox {
 	}
 	friendClick(friend: Friend) {
 		const pony = this.game[symGameMap].entitiesById.get(friend.entityId) as Pony;
+		const fakePony = { fake: true, type: PONY_TYPE, id: friend.entityId, name: friend.name } as FakeEntity as any;
 		if (pony) {
 			this.game.select(pony);
 		} else {
-			const pony = { fake: true, type: PONY_TYPE, id: friend.entityId, name: friend.name } as FakeEntity as any;
-			this.game.select(pony);
+			if (this.game.party) {
+				const partyMember = this.game.party.members.find(p => p.id === friend.entityId);
+				this.game.select(partyMember ? partyMember.pony : fakePony);
+			} else {
+				this.game.select(fakePony);
+
+			}
 		}
 	}
 }
