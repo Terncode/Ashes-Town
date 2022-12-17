@@ -1521,7 +1521,7 @@ export function execAction(client: IClient, action: Action, settings: GameServer
 						}
 					}
 				} else {
-					saySystem(client, 'You cannot drop this item. Use /remove if you want to remove it');
+					saySystem(client, 'You cannot drop this item. Use /remove, /rrr or /rm if you want to remove it');
 				}
 			} else {
 				saySystem(client, 'You are not holding anything');
