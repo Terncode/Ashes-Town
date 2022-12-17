@@ -16,7 +16,7 @@ export class MoneyButtons {
 
 	incrementDecrementMoney(value: number) {
 		const maxTransaction = this.game.money < MAX_MONEY_TRANSFER ? this.game.money : MAX_MONEY_TRANSFER;
-		const newValue = clamp(this.value + value, 0 , maxTransaction);
+		const newValue = clamp(this.value + value, 0, maxTransaction);
 		this.valueChange.emit(newValue);
 		this.value = newValue;
 	}

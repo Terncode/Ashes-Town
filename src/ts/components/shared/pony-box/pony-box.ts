@@ -160,6 +160,9 @@ export class PonyBox {
 		this.moneyCount = clamp(this.moneyCount + value, 1, maxTransaction);
 	}
 	pay() {
+		if(this.moneyCount <= 0) {
+			return;
+		}
 		if (!this.sendingConfirmTransaction) {
 			this.sendingConfirmTransaction = true;
 			return;
