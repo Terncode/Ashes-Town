@@ -4,7 +4,7 @@ export const symGameMap = Symbol(DEVELOPMENT ? 'map'  : undefined);
 export const symGameSelected = Symbol(DEVELOPMENT ? 'selected'  : undefined);
 export const symGameSocket = Symbol(DEVELOPMENT ? 'socket'  : undefined);
 
-export const symGameServiceSelected = Symbol(DEVELOPMENT ? 'selected'  : undefined);
+export const symGameServiceSelected = Symbol(DEVELOPMENT ? 'serviceSelected'  : undefined);
 
 export const symModelSavePony = Symbol(DEVELOPMENT ? 'savePony'  : undefined);
 export const symModelFriends = Symbol(DEVELOPMENT ? 'friends'  : undefined);
