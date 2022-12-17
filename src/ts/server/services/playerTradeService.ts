@@ -9,13 +9,14 @@ import { isFriend } from './friends';
 import { lPlayerIsOffline, lReachedRejectionLimit, lTargetPlayerIsTooFarAway } from '../localization/langMisc';
 import { lCannotTrade, lTradePlayerCanceledTrade, lTradePlayerCanceledTradeBad, lYouOfferlTradePlayersBalanceTooLow,
 	lYouOfferlTradePlayersBalanceTooLowBad, lSentTradeRequest, lSentTradeRequestBadName, lTradeFailed, lTradeNotification,
-	lTradeSuccess, lTradeYouCanceledTrade, lTradeYouDoNotEnoughSpaceInInventory, lTradeYourBalanceIsLow, lSentTradeRejectBadName, lSentTradeReject } from '../localization/langTrade';
+	lTradeSuccess, lTradeYouCanceledTrade, lTradeYouDoNotEnoughSpaceInInventory, lTradeYourBalanceIsLow, lSentTradeRejectBadName, lSentTradeReject, emptyTradeEasterEggs, lTradeEmpty } from '../localization/langTrade';
 import { addOneItemToInventory, cloneInventory, getInventoryItemById } from '../../common/inventory';
 import { attachDebugMethod, times } from '../../common/utils';
 import { calculateTradesHash } from '../../common/hash';
 import { encodeIntractableInterface, INTERACTION_CLOSE } from '../../common/encoders/interactableEncoder';
 import { LocaleIndex, useLocale } from '../../common/localization';
 import { stringifyItems } from '../inventoryServerUtils';
+import { random, sample } from 'lodash';
 
 const DECLINE_WINDOW = HOUR;
 const DECLINE_LIMIT = 8;
@@ -429,6 +430,12 @@ export class PlayerTradeService {
 		const player1Inv = cloneInventory(player1C.inventory.get());
 		const items0 = this.pointersToInvItems(player0Inv, tradeTracker.player0.invPointers, true);
 		const items1 = this.pointersToInvItems(player1Inv, tradeTracker.player1.invPointers, true);
+		if (tradeTracker.player0.price === 0 && tradeTracker.player1.price === 0 && items0.filter(i => i).length === 0 && items1.filter(i => i).length === 0) {
+			const message = random(1, 100) > 75 ? sample(emptyTradeEasterEggs)! : lTradeEmpty;
+			this.failTrade(tradeTracker, 'Empty trade',  message, message);
+			return;
+		}
+
 		const items0str = stringifyItems(items1!);
 		const items1str = stringifyItems(items0!);
 		for (let i = 0; i < items0.length; i++) {

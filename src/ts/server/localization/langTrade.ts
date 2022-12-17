@@ -131,3 +131,37 @@ export const lTradeFailed = DefinedLocalization.define({
 	// default: 'Server anti-cheat has been triggered and therefor trade has failed.\nTry again later.'
 	ru: 'Торг отменён сервером. Попробуйте позже'
 });
+
+
+export const lTradeEmpty = DefinedLocalization.define({
+	default: `Trade failed`,
+	//ru: ''
+});
+
+export const lTradeEmpty2 = DefinedLocalization.define({
+	default: `Trade failed successfully`,
+	//ru: ''
+});
+
+export const lTradeEmpty3 = DefinedLocalization.define({
+	default: `Trade finished. What an offer`,
+	//ru: ''
+});
+
+export const lTradeEmpty4 = DefinedLocalization.define({
+	default: `Trade finished. The best traded of all time.`,
+	//ru: ''
+});
+
+export const lTradeEmpty5 = DefinedLocalization.define({
+	default: `Trade finished. You received nothing and I received nothing.`,
+	//ru: ''
+});
+
+export const emptyTradeEasterEggs = [
+	lTradeEmpty2,
+	lTradeEmpty3,
+	lTradeEmpty4,
+	lTradeEmpty5
+];
+
