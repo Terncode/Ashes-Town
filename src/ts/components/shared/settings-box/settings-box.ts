@@ -106,10 +106,12 @@ export class SettingsBox implements OnInit, OnDestroy {
 	ngOnDestroy() {
 		this.subscription && this.subscription.unsubscribe();
 	}
-	toggleMusicVolume() {
+	toggleMusicVolume(event: Event) {
+		event.stopPropagation();
 		this.musicVolume = this.musicVolume === 0 ? 50 : 0;
 	}
-	toggleAmbientVolume() {
+	toggleAmbientVolume(event: Event) {
+		event.stopPropagation();
 		this.ambientVolume = this.ambientVolume === 0 ? 50 : 0;
 	}
 	musicVolumeStarted() {
