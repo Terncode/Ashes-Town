@@ -199,6 +199,33 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		add(entities.meshuraHorizontalLeft(54.000, 62.000));
 		add(entities.meshuraHorizontalLeft(54.000, 63.000));
 		add(entities.meshuraCorner4(53.938, 64.000));
+		add(entities.giftPile1(38.969, 46.333));
+		add(entities.giftPile4(51.250, 29.375));
+		add(entities.gift1(40.875, 29.417));
+		add(entities.giftPile5(43.000, 22.167));
+		add(entities.gift3(42.063, 22.333));
+		add(entities.giftPile1(50.906, 13.917));
+		add(entities.giftPile4(69.031, 54.458));
+		add(entities.giftPile2(11.844, 72.083));
+		add(entities.giftPile3(27.688, 93.833));
+		add(entities.giftBig2(19.500, 80.917));
+		add(entities.gift1(15.281, 90.333));
+		add(entities.giftPile1(54.500, 92.708));
+		add(entities.giftPile4(79.219, 95.000));
+		add(entities.gift1(78.938, 94.708));
+		add(entities.gift3(70.500, 89.375));
+		add(entities.giftBig2(86.375, 65.417));
+		add(entities.gift1(80.906, 64.500));
+		add(entities.giftBig1(64.844, 65.375));
+		add(entities.xmasTreeTiny1(68.375, 74.083));
+		add(entities.xmasTreeTiny3(44.844, 92.375));
+		add(entities.xmasTreeTiny2(17.531, 68.292));
+		add(entities.xmasTreeTiny1(38.688, 30.792));
+		add(entities.xmasTreeTiny2(52.625, 11.250));
+		add(entities.gift1(37.969, 16.125));
+		add(entities.giftBig1(32.656, 13.750));
+		add(entities.gift3(39.750, 14.083));
+		add(entities.giftPile2(60.281, 16.917));
 		//add(entities.gingerbreadhouseTall(-18.5, -25.5));
 		//add(entities.table1metal(-18.5, -25.75));
 	} else {
@@ -352,12 +379,6 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		// 	addEntities(createstableKitty(catWaypoints));
 		// }
 	}*/
-
-	if (isNewYears) {
-		add(entities.newYearBanner(-5.65625, -17.958));
-
-		add(entities.confetti4(-32.78125, -29.75));
-	}
 	add(createSignWithText(45.625, 92.08333333333333, 'Statuette', `Be Unwavering.`, entities.overmareWorkplaceStatuette));
 }
 
