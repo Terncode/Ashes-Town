@@ -1076,7 +1076,7 @@ export const invCigar2 = describeInventoryItem('cigar2', { default: 'Cigarette',
 	   }
 	}
 });
-export const invCigar3 = describeInventoryItem('cigar3', { default: 'Cigarette butt', ru: 'Окурок'}, {
+export const invCigar3 = describeInventoryItem('cigar3', { default: 'Cigarette butt', 'en-gb': 'Cigarette end', ru: 'Окурок'}, {
 	holdableType: [entities.cigar3.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 64,
