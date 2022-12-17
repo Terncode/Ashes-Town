@@ -241,6 +241,10 @@ export function initializeToys(paletteManager: PaletteManager) {
 		set(26, 0, [0xa9a694ff, 0x7a3428ff, 0xe68e4aff, 0xbf6936ff, 0x9b4e2eff]), //pumpkin
 		set(27, 0, [0xa9a694ff, 0x7a3428ff, 0xe68e4aff, 0xbf6936ff, 0x9b4e2eff, 0x551e14ff]), //jacko
 		set(28, 0, [0xc8001dff, 0x2e2e2eff, 0xffffffff]), //bloodwing
+
+		set(29, 0, [0xf6a6aaff, 0xbcaf3dff, 0x848f8fff]), //rat gray
+		set(29, 0, [0xf6a6aaff, 0x3db42fff, 0x896d50ff]), //rat brown
+		set(29, 0, [0xf6a6aaff, 0x69000fff, 0xffffffff]), //rat albino
 	];
 }
 

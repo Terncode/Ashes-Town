@@ -60,15 +60,19 @@ const pingPongDialoguesFull: SpeechDialogueDesc = {
 		[
 			{ message: 'Have you seen that funny cap that no one can reach?', type: MessageType.NPC, rare: 100 },
 		],
-		[
+		/*[
 			{ message: 'You don\'t have to buy all forty four, you know.', type: MessageType.NPC },
 			{ message: 'Oh no, did I say forty four?', type: MessageType.NPCThinking },
 			{ message: 'You can\'t get forty four because there is no forty four.', type: MessageType.NPC },
 			{ message: 'I assure you.', type: MessageType.NPC },
 		],
-		//[
-		//	{ message: 'The raven and the kittens are the most wanted ones.', type: MessageType.NPC},
-		//],
+		[
+			{ message: 'The raven and the kittens are the most wanted ones.', type: MessageType.NPC},
+		],*/
+		[
+			{ message: 'Rats, they\'re rats...', type: MessageType.NPCThinking },
+			{ message: 'they are the rats...', type: MessageType.NPCThinking },
+		],
 		[
 			{ message: 'The landmine and the grenade are just props. You can\'t "use" them.', type: MessageType.NPC },
 			{ message: 'They used to work in the past, but I pulled out all the explosives.', type: MessageType.NPC },
@@ -89,8 +93,8 @@ const pingPongDialoguesFull: SpeechDialogueDesc = {
 			{ message: 'Anyway, he snapped his fingers and the Stable went upside-down!', type: MessageType.NPC },
 		],
 	],
-	minTime: 20,
-	maxTime: 45
+	minTime: 40,
+	maxTime: 60
 };
 const pingpongDialogueHalloween: Dialogue[] = [
 	{ message: 'Nightmare Night!', type: MessageType.NPC },
@@ -175,6 +179,10 @@ createPrice('radroach',  { default: 230, halloween: 194, christmas: 206 },  Defi
 createPrice('pumpkin',   { default: 158, halloween: 146, christmas: 158 },  DefinedLocalization.define({default: 'Pumpkin', ru: 'Тыква'}));
 createPrice('jacko',     { default: 206, halloween: 182, christmas: 206 },  DefinedLocalization.define({default: 'Jacko', ru: 'Тыква-светильник'}));
 createPrice('bloodwing', { default: 230, halloween: 194, christmas: 230 },  DefinedLocalization.define({default: 'Bloodwing', ru: 'Кровокрыл'}));
+
+createPrice('rat0',		 { default: 206, halloween: 182, christmas: 182 },  DefinedLocalization.define({default: 'Rat (gray)', ru: 'Крыса (серая)'}));
+createPrice('rat1',		 { default: 206, halloween: 182, christmas: 182 },  DefinedLocalization.define({default: 'Rat (brown)', ru: 'Крыса (коричневая)'}));
+createPrice('rat2',		 { default: 218, halloween: 194, christmas: 194 },  DefinedLocalization.define({default: 'Rat (albino)', ru: 'Крыса (альбинос)'}));
 
 function createPrice(id: string, pricing: Pricing, name: number) {
 	return prices.push({ id, prices: pricing, locale: name });
