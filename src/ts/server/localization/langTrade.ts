@@ -135,27 +135,27 @@ export const lTradeFailed = DefinedLocalization.define({
 
 export const lTradeEmpty = DefinedLocalization.define({
 	default: `Trade failed`,
-	//ru: ''
+	ru: 'Сделка не удалась'
 });
 
 export const lTradeEmpty2 = DefinedLocalization.define({
 	default: `Trade failed successfully`,
-	//ru: ''
+	ru: 'Сделка успешно провалена'
 });
 
 export const lTradeEmpty3 = DefinedLocalization.define({
-	default: `Trade finished. What an offer`,
-	//ru: ''
+	default: `Trade successful. What an offer.`,
+	ru: 'Сделка успешно завершена. Ну и "обмен"...'
 });
 
 export const lTradeEmpty4 = DefinedLocalization.define({
-	default: `Trade finished. The best traded of all time.`,
-	//ru: ''
+	default: `Trade successful. The best trade of all time.`,
+	ru: 'Сделка успешно завершена. Самый лучший обмен в истории.'
 });
 
 export const lTradeEmpty5 = DefinedLocalization.define({
-	default: `Trade finished. You received nothing and I received nothing.`,
-	//ru: ''
+	default: `Trade successful. You received nothing and I received nothing.`,
+	ru: 'Сделка успешно завершена. Тебе ничего, и мне ничего.'
 });
 
 export const emptyTradeEasterEggs = [
