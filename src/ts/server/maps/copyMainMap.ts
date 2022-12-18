@@ -23,7 +23,7 @@ import { getEntityTypeName, GhostAnimation, CatAnimation, DogDarkAnimation, Sign
 import { holdItem, teleportTo } from '../playerUtils';
 import { hasFlag, point } from '../../common/utils';
 import { saySystem, sayToAll, sayToClientTest } from '../chat';
-import { MINUTE, SECOND, tileHeight } from '../../common/constants';
+import { MINUTE, SECOND } from '../../common/constants';
 import { setEntityName, updateEntityOptions, setEntityAnimation, updateEntityState, updateEntityVelocity, pushUpdateEntity, pushUpdateEntityToClient } from '../entityUtils';
 import { toWorldX } from '../../common/positionUtils';
 import { deserializeTiles } from '../../common/compress';
@@ -135,7 +135,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		return entities.map(add);
 	}
 
-	function addHolly(x: number, y: number) {
+	/*function addHolly(x: number, y: number) {
 		add(entities.holly(x, y + (1 / tileHeight)));
 	}
 
@@ -151,6 +151,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	addHollyDecoration(65.00, 71.00, true, false, true, false);
 	addHollyDecoration(64.00, 76.00);
 	addHollyDecoration(55.00, 76.50, true, false);
+	*/
 
 	add(entities.giftPile1(142.000, 149.000));
 	add(entities.giftPile2(146.000, 149.000));

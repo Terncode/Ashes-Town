@@ -94,6 +94,9 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		add(entities.giftPile3(25.344, 35.417));
 		add(entities.giftBig1(34.469, 35.708));
 		add(entities.gift2(37.563, 35.667));
+
+		add(entities.xmasMeshuraWall2(12.40625, 27));
+		add(entities.xmasMeshuraWall1(43.1875, 27));
 	}
 
 	if (isNewYears) {

@@ -226,11 +226,19 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		add(entities.giftBig1(32.656, 13.750));
 		add(entities.gift3(39.750, 14.083));
 		add(entities.giftPile2(60.281, 16.917));
-		//add(entities.gingerbreadhouseTall(-18.5, -25.5));
-		//add(entities.table1metal(-18.5, -25.75));
-	} else {
-		//add(entities.pizzaBoxPineapple(-18.5, -25.7));
-		//add(entities.table1metal(-18.5, -25.75));
+
+		add(entities.xmasMeshuraWall1(44.5, 68.5));
+		add(entities.xmasMeshuraWall1(52.5, 68.5));
+		add(entities.xmasMeshuraWall2(44.5, 83.5));
+		add(entities.xmasMeshuraWall1(52.5, 83.5));
+		add(entities.xmasMeshuraWall1(12.96875, 92.125));
+		add(entities.xmasMeshuraWall1(41.03125, 15.875));
+		add(entities.xmasMeshuraWall2(67.5625, 30));
+		add(entities.xmasMeshuraWall1(72.28125, 61));
+		add(entities.xmasMeshuraWall2(83.875, 64.625));
+		add(entities.xmasMeshuraWall2(74.5625, 83));
+		add(entities.xmasMeshuraWall1(78.5625, 83));
+		add(entities.xmasMeshuraWall2(82.5625, 83));
 	}
 
 	if (isChristmas || isNewYears) {
@@ -347,7 +355,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		add(entities.confettiPile1(60.563, 84.375));
 		add(entities.confettiPile3(57.844, 93.958));
 		add(entities.confettiPile4(14.188, 64.625));
-	} 
+	}
 
 	if (isHalloween) {
 
@@ -370,7 +378,11 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		add(entities.jacko90(46.906, 91.833));
 		add(entities.jackoOn(45.375, 75.375));
 	}
-
+	if (isChristmas && isNewYears) {
+		add(entities.gingerbreadhouse(52.96875, 78.59));
+	} else {
+		add(entities.pizzaBoxMeat(52.96875, 78.45833333333333));
+	}
 	/*if (!isChristmas && !isNewYears) {
 		addEntities(createstableKitty(catWaypoints));
 		// for (let i = 0; i < catWaypoints.length; i++) {
@@ -1670,7 +1682,6 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.benchMetal(51.4375, 74.5));
 	add(entities.table2metal(52.96875, 74.5));
 	add(entities.lemonade2(52.53125, 72.25));
-	add(entities.pizzaBoxMeat(52.96875, 78.45833333333333));
 	add(entities.croissant1(53.40625, 74.54166666666667));
 
 	add(entities.stableWallMiddleNoCollider(61, 77));
