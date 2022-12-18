@@ -51,8 +51,7 @@ localizeInput(UserInput.OPEN_CHAT, { default: 'Open chat', ru: 'Открыть �
 localizeInput(UserInput.TOGGLE_CHAT, { default: 'Toggle chat', ru: 'Переключить чат' });
 
 localizeInput(UserInput.TOOL_TILE, { default: 'Hold Change tile tool', ru: 'Инструмент для редактирования земли' });
-localizeInput(UserInput.TOOL_ENTITIES, { default: 'Hold object placement tool', ru: 'Инструмент для установки объектов' });
-localizeInput(UserInput.TOOL_CHANGE_WALLS, { default: 'Hold Change wall tool', ru: 'Инструмент для редактирования стен' });
+localizeInput(UserInput.TOOL_CHANGE_WALLS, { default: 'Hold change wall tool', ru: 'Инструмент для редактирования стен' });
 localizeInput(UserInput.TOOL_MOVE_ENTITIES, { default: 'Hold move entity tool', ru: 'Инструмент для передвижения объектов' });
 localizeInput(UserInput.TOOL_REMOVE_ENTITIES, { default: 'Hold remove entity tool', ru: 'Инструмент для удаления объектов' });
 localizeInput(UserInput.NEXT_ENTITY_TYPE, { default: 'Change entity type', ru: 'Инструмент для смены типа объектов' });
@@ -89,11 +88,18 @@ localizeInput(UserInput.ACTION_11, { default: 'Action shortcut 11', ru: 'Дей�
 localizeInput(UserInput.UNDO, { default: 'Undo', ru: 'Отмена' });
 localizeInput(UserInput.REDO, { default: 'Redo', ru: 'Повтор' });
 
-if (DEVELOPMENT) {
+if (BETA) {
 	localizeInput(UserInput.EDITOR_UNDO, 'Editor undo');
 	localizeInput(UserInput.EDITOR_DELETE, 'Editor delete');
 	localizeInput(UserInput.EDITOR_BRUSH_INCREASE, 'Editor brush increase');
 	localizeInput(UserInput.EDITOR_BRUSH_DECREASE, 'Editor brush decrease');
+	localizeInput(UserInput.EDITOR_LEFT, 'Editor left');
+	localizeInput(UserInput.EDITOR_RIGHT, 'Editor right');
+	localizeInput(UserInput.EDITOR_UP, 'Editor up');
+	localizeInput(UserInput.EDITOR_DOWN, 'Editor down');
+}
+
+if (DEVELOPMENT) {
 	localizeInput(UserInput.DEBUGGER, 'Debugger');
 }
 

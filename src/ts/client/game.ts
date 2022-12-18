@@ -746,10 +746,10 @@ export class PonyTownGame implements Game {
 				}));
 
 				[
-					{ key: UserInput.LEFT,	dx: -1 / tileWidth, dy: 0 },
-					{ key: UserInput.RIGHT,	dx: 1 / tileWidth, 	dy: 0 },
-					{ key: UserInput.UP, 		dx: 0,				dy: -1 / tileHeight },
-					{ key: UserInput.DOWN, 	dx: 0,				dy: 1 / tileHeight },
+					{ key: UserInput.EDITOR_LEFT,	dx: -1 / tileWidth, dy: 0 },
+					{ key: UserInput.EDITOR_RIGHT,	dx: 1 / tileWidth, 	dy: 0 },
+					{ key: UserInput.EDITOR_UP, 		dx: 0,				dy: -1 / tileHeight },
+					{ key: UserInput.EDITOR_DOWN, 	dx: 0,				dy: 1 / tileHeight },
 				].forEach(({ key: ev, dx, dy }) => this.input.onPressed(ev, () => {
 					this.editor.selectedEntities.forEach(({ id, x, y }) => {
 						this.send(server => server.editorAction({

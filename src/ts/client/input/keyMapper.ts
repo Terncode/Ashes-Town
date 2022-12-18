@@ -136,13 +136,26 @@ export class KeyMapper {
 		this.assign(KeyString.KEY_Z, UserInput.UNDO, KeyType.FirstKey);
 		this.assign(KeyString.KEY_Y, UserInput.REDO, KeyType.FirstKey);
 
-		if (DEVELOPMENT) {
-			this.assign(KeyString.BACKSPACE, UserInput.EDITOR_UNDO, KeyType.FirstKey);
-			this.assign(KeyString.DELETE, UserInput.EDITOR_DELETE, KeyType.FirstKey);
-			this.assign(KeyString.F12, UserInput.DEBUGGER, KeyType.FirstKey);
+		this.assign(KeyString.BACKSPACE, UserInput.EDITOR_UNDO, KeyType.FirstKey);
+		this.assign(KeyString.DELETE, UserInput.EDITOR_DELETE, KeyType.FirstKey);
 
+		if (BETA) {
 			this.assign(KeyString.BRACKET_RIGHT, UserInput.EDITOR_BRUSH_INCREASE, KeyType.FirstKey);
 			this.assign(KeyString.BRACKET_LEFT, UserInput.EDITOR_BRUSH_DECREASE, KeyType.FirstKey);
+
+			this.unassign(UserInput.UP, KeyType.SecondKey);
+			this.unassign(UserInput.DOWN, KeyType.SecondKey);
+			this.unassign(UserInput.RIGHT, KeyType.SecondKey);
+			this.unassign(UserInput.LEFT, KeyType.SecondKey);
+
+			this.assign(KeyString.ARROW_UP, UserInput.EDITOR_UP, KeyType.FirstKey);
+			this.assign(KeyString.ARROW_DOWN, UserInput.EDITOR_DOWN, KeyType.FirstKey);
+			this.assign(KeyString.ARROW_RIGHT, UserInput.EDITOR_RIGHT, KeyType.FirstKey);
+			this.assign(KeyString.ARROW_LEFT, UserInput.EDITOR_LEFT, KeyType.FirstKey);
+		}
+		if (DEVELOPMENT) {
+			this.assign(KeyString.F12, UserInput.DEBUGGER, KeyType.FirstKey);
+
 		}
 		this.assignReserved();
 
