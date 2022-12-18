@@ -54,7 +54,7 @@ localizeInput(UserInput.TOOL_TILE, { default: 'Hold Change tile tool', ru: 'Ин
 localizeInput(UserInput.TOOL_CHANGE_WALLS, { default: 'Hold change wall tool', ru: 'Инструмент для редактирования стен' });
 localizeInput(UserInput.TOOL_MOVE_ENTITIES, { default: 'Hold move/clone entity tool', ru: 'Инструмент для передвижения/клонирования объектов' });
 localizeInput(UserInput.TOOL_REMOVE_ENTITIES, { default: 'Hold remove entity tool', ru: 'Инструмент для удаления объектов' });
-localizeInput(UserInput.NEXT_ENTITY_TYPE, { default: 'Change entity type', ru: 'Инструмент для смены типа объектов' });
+localizeInput(UserInput.NEXT_ENTITY_TYPE, { default: 'Change entity type', ru: 'Сменить тип объекта' });
 
 localizeInput(UserInput.IGNORE_ALL_CHAT, { default: 'Toggle ignore all chat', ru: 'Переключить игнор. всего чата' });
 localizeInput(UserInput.IGNORE_PUBLIC_CHAT, { default: 'Toggle ignore public chat', ru: 'Переключить игнор. публичного чата' });
