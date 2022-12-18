@@ -31,7 +31,7 @@ export class Help {
 		UserInput.LOOK_UP,
 		UserInput.LOOK_UP_RIGHT,
 	]
-
+	readonly eventElevator = [UserInput.UP, UserInput.DOWN];
 	readonly eventTears = UserInput.TEARS;
 	readonly eventCry = UserInput.CRY;
 	readonly eventSleep = UserInput.SLEEP;

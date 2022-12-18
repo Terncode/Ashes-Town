@@ -6,6 +6,7 @@ import { IntractableInterfaceType, WarpData, WarpPoint } from '../../../common/i
 import { definedLocalization } from '../../../client/gameUtils';
 import * as lang from '../../../client/localization/langTradeModal';
 import { symGameSocket } from '../../../common/symbols';
+import { UserInput } from '../../../client/input/input';
 
 @Component({
 	selector: 'warp-modal',
@@ -18,8 +19,7 @@ export class WarpModal implements OnInit, OnDestroy {
 	warpData?: WarpData;
 	@Output() close = new EventEmitter();
 	@Output() notify = new EventEmitter();
-	private readonly downKeys = ['KeyS', 'ArrowDown'];
-	private readonly upKeys = ['KeyW', 'ArrowUp'];
+
 	private readonly confirmKeys = ['Space', 'Enter'];
 	private activate = false;
 	private subscriptions: Subscription[] = [];
@@ -33,7 +33,8 @@ export class WarpModal implements OnInit, OnDestroy {
 				this.warpData = data.data;
 			}
 		}));
-
+		this.game.input.onPressed(UserInput.DOWN, this.next);
+		this.game.input.onPressed(UserInput.UP, this.previous);
 		// not using timeout here causes some event ordering issues on mobile devices, and the modal stucks being open
 		// in case it still happens on some devices (unlikely), would make sense to increse the delay
 		setTimeout(() => this.notify.emit(), 250);
@@ -44,7 +45,15 @@ export class WarpModal implements OnInit, OnDestroy {
 		for (const sub of this.subscriptions) {
 			sub.unsubscribe();
 		}
+		this.game.input.offPressed(UserInput.DOWN, this.next);
+		this.game.input.offPressed(UserInput.UP, this.previous);
 		this.notify.emit();
+	}
+	next = () => {
+		this.highlightedWarp = this.selectNext(false);
+	}
+	previous = () => {
+		this.highlightedWarp = this.selectNext(true);
 	}
 	selectNext(up: boolean) {
 		const warpData = this.warpData!;
@@ -83,11 +92,7 @@ export class WarpModal implements OnInit, OnDestroy {
 			const code = event.code;
 			event.preventDefault();
 			event.stopPropagation();
-			if (this.downKeys.includes(code)) {
-				this.highlightedWarp = this.selectNext(false);
-			} else if (this.upKeys.includes(code)) {
-				this.highlightedWarp = this.selectNext(true);
-			} else if (this.confirmKeys.includes(code)) {
+			if (this.confirmKeys.includes(code)) {
 				if (!this.highlightedWarp) {
 					this.highlightedWarp = this.warpData.warps[0];
 				} else {

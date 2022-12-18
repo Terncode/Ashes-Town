@@ -55,11 +55,7 @@ h1(focusTitle) Help
 					b stable elevators
 					.pl-2.mb-1.
 						Use
-						#[kbd-key(title="up arrow key"): fa-icon([icon]="upIcon")]
-						#[kbd-key(title="down arrow key"): fa-icon([icon]="downIcon")]
-						or
-						#[kbd-key(title="W key") W]
-						#[kbd-key(title="S key") S]
+						#[kbd-key-mapped-multiple([inputEvents]="eventElevator")] 
 						to switch between selected floor
 						#[br]
 						Use #[kbd-key(title="enter key") enter]
