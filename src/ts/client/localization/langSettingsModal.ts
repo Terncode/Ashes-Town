@@ -205,8 +205,8 @@ export const lShowTypingBubble = definedLocalization.define({
 	ru: 'Отображать индикатор набора текста',
 });
 export const lShowTypingBubbleHelp = definedLocalization.define({
-	default: 'Displays typing bubble when you are typing a message.',
-	ru: 'Отображает индикатор набора сообщения над вашим персонажем когда вы печатаете.',
+	default: 'Displays typing bubble when you are typing a message',
+	ru: 'Отображает индикатор набора сообщения над вашим персонажем когда вы печатаете',
 });
 
 export const lTimestamp = definedLocalization.define({
@@ -226,7 +226,7 @@ export const lTwentyTwoHourFormat = definedLocalization.define({
 });
 export const lTimestampHelp = definedLocalization.define({
 	default: 'Displays a timestamp in front of chatlog messages',
-	ru: 'Отображает метку времени перед сообщениями чата',
+	ru: 'Отображает отметку времени перед сообщениями чата',
 });
 export const lChatlogBackgroundOpacity = definedLocalization.define({
 	default: 'Chatlog background opacity',
