@@ -152,7 +152,7 @@ const houseActions = [
 	actionButtonAction('next-tool', 'Next tool'),
 	actionButtonAction('next-object', 'Next object', 0, UserInput.TOOL_PLACE_ENTITIES),
 	actionButtonAction('previous-object', 'Previous object'),
-	actionButtonAction('paint-object', 'Switch object type', 0, UserInput.NEXT_ENTITY_TYPE),
+	actionButtonAction('paint-object', 'Switch object type', 0, UserInput.TOOL_SWITCH_OBJECT_TYPE),
 	actionButtonAction('move-object', 'Move object', 0, UserInput.TOOL_MOVE_ENTITIES),
 	actionButtonAction('clone-object', 'Clone object', 0, UserInput.TOOL_MOVE_ENTITIES),
 	actionButtonAction('remove-object', 'Remove object', 0, UserInput.TOOL_REMOVE_ENTITIES),

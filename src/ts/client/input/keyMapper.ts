@@ -125,6 +125,7 @@ export class KeyMapper {
 		this.assign(KeyString.KEY_V, UserInput.TOOL_MOVE_ENTITIES, KeyType.FirstKey);
 		this.assign(KeyString.KEY_G, UserInput.TOOL_REMOVE_ENTITIES, KeyType.FirstKey);
 		this.assign(KeyString.SPACE, UserInput.NEXT_ENTITY_TYPE, KeyType.FirstKey);
+		this.assign(KeyString.KEY_N, UserInput.TOOL_SWITCH_OBJECT_TYPE, KeyType.FirstKey);
 
 
 		this.assign(KeyString.SPACE, UserInput.SPRINT, KeyType.FirstKey);
@@ -133,8 +134,10 @@ export class KeyMapper {
 		this.assign(KeyString.SHIFT_LEFT, UserInput.TROT_OR_WALK, KeyType.FirstKey);
 
 
-		this.assign(KeyString.KEY_Z, UserInput.UNDO, KeyType.FirstKey);
-		this.assign(KeyString.KEY_Y, UserInput.REDO, KeyType.FirstKey);
+		this.assignCombo([KeyString.CONTROL_LEFT, KeyString.KEY_Z], UserInput.UNDO, KeyType.FirstKey);
+		this.assignCombo([KeyString.CONTROL_LEFT, KeyString.KEY_Y], UserInput.REDO, KeyType.FirstKey);
+		this.assignCombo([KeyString.CONTROL_RIGHT, KeyString.KEY_Z], UserInput.UNDO, KeyType.SecondKey);
+		this.assignCombo([KeyString.CONTROL_RIGHT, KeyString.KEY_Y], UserInput.REDO, KeyType.SecondKey);
 
 		this.assign(KeyString.BACKSPACE, UserInput.EDITOR_UNDO, KeyType.FirstKey);
 		this.assign(KeyString.DELETE, UserInput.EDITOR_DELETE, KeyType.FirstKey);

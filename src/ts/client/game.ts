@@ -655,7 +655,11 @@ export class PonyTownGame implements Game {
 						this.send(server => server.action(Action.Remove));
 					}
 				}
-				if (this.player!.hold === placeEntitiesTool.type) {
+			});
+			this.input.onReleased(UserInput.TOOL_SWITCH_OBJECT_TYPE, () => {
+				if (holdableMap.has(this.player!.hold) || this.settings.browser.disableHouseToolsShortcuts)
+					return;
+				if (this.player!.hold !== colorEntitiesTool.type) {
 					this.send(server => server.action(Action.SwitchToColorEntitiesTool));
 					this.showSystemMessage(definedLocalization.get(lang.lScrewdriver));
 				}
