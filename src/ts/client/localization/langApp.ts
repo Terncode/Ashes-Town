@@ -794,5 +794,5 @@ export const lRenderHold = definedLocalization.define({
 
 export const lSecondShort = definedLocalization.define({
 	default: 's',
-	//ru: ''
+	ru: 'сек'
 });

@@ -10,7 +10,7 @@ export const lYouNeedToBePartyLeader = lAlreadyInAParty;
 
 export const lCannotTransfer = DefinedLocalization.define({
 	default: `Cannot transfer ${currencyName}`,
-	ru: `Cannot transfer ${currencyNameRu2}`
+	ru: `Невозможно передать ${currencyNameRu2}`
 });
 
 export const lTransferMoneyNotification = DefinedLocalization.define({
@@ -37,6 +37,11 @@ export const lTransferFailedPlayerOffline = DefinedLocalization.define({
 export const lTransferred = DefinedLocalization.define({
 	default: `Transferred $AMOUNT ${currencyName}`,
 	ru: `Передано $AMOUNT ${currencyNameRu1}`
+});
+
+export const lReceived = DefinedLocalization.define({
+	default: `Received $AMOUNT ${currencyName}`,
+	ru: `Получено $AMOUNT ${currencyNameRu1}`
 });
 
 export const lTransferredFailedYouDoNotHaveEnoughCaps = DefinedLocalization.define({

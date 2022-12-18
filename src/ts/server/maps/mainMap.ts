@@ -70,18 +70,71 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		return entities.map(add);
 	}*/
 
-	/*function addHolly(x: number, y: number) {
-		add(entities.holly(x, y + (1 / tileHeight)));
-	}
+	const addRaven = (x: number, y: number, name: string, raisedZ = false) => {
+		const entity = raisedZ ? add(entities.ravenZ(x, y)) :  add(entities.ravenSaloon(x, y));
+		setEntityName(entity, name);
+		entity.options = { npc: true };
+		const MAX_TIME = 30;
+		const MIN_TIME = 10;
 
-	function addHollyDecoration(x: number, y: number, a = true, b = true, c = true, d = true) {
-		if (isChristmas) {
-			a && addHolly(x - 2.8, y);
-			b && addHolly(x - 1, y);
-			c && addHolly(x + 1, y);
-			d && addHolly(x + 2.8, y);
-		}
-	}*/
+		let headDelay = 0;
+		let ravenLeft = false;
+		let ravenTurning = false;
+
+		entity.serverUpdate = delta => {
+			headDelay -= delta;
+
+			if (headDelay < 0) {
+				if (ravenTurning) {
+					setEntityAnimation(entity, ravenLeft ? ravenAnimation.ravenleft : ravenAnimation.ravenRight);
+					ravenLeft = !ravenLeft;
+					ravenTurning = false;
+					headDelay = random(MIN_TIME, MAX_TIME);
+				} else {
+					ravenTurning = true;
+					setEntityAnimation(entity, ravenLeft ? ravenAnimation.ravenTurnLeft : ravenAnimation.ravenTurnRight );
+					headDelay = 0.5;
+				}
+			}
+		};
+	};
+
+	const addRavenSaloonXmas = (x: number, y: number, name: string) => {
+		const entity = add(entities.ravenSaloonXmas(x, y));
+		setEntityName(entity, name);
+		entity.options = { npc: true };
+		const MAX_TIME = 30;
+		const MIN_TIME = 10;
+
+		let headDelay = 0;
+		let ravenLeft = false;
+		let ravenTurning = false;
+
+		entity.serverUpdate = delta => {
+			headDelay -= delta;
+
+			if (headDelay < 0) {
+				if (ravenTurning) {
+					setEntityAnimation(entity, ravenLeft ? ravenAnimation.ravenleft : ravenAnimation.ravenRight);
+					ravenLeft = !ravenLeft;
+					ravenTurning = false;
+					headDelay = random(MIN_TIME, MAX_TIME);
+				} else {
+					ravenTurning = true;
+					setEntityAnimation(entity, ravenLeft ? ravenAnimation.ravenTurnLeft : ravenAnimation.ravenTurnRight );
+					headDelay = 0.5;
+				}
+			}
+		};
+	};
+
+
+	addRaven(146.90625, 15.84, 'Dodo', true);
+	if (isChristmas || isNewYears) {
+		addRavenSaloonXmas(42.0625, 71, 'Chirp');
+	} else {
+		addRaven(42.0625, 71, 'Chirp');
+	}
 
 	function addSnowpony(x: number, y: number, type: number) {
 		const snowpony = entities.snowponies[type - 1];
@@ -489,9 +542,9 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 		add(entities.snowTower3(135.375, 65.2917));
 
-		add(entities.snowSaloon1(39.28125, 69.875));
-		add(entities.snowSaloon2(32.25, 69.875));
-		add(entities.snowSaloon3(36.9375, 69.875));
+		add(entities.snowSaloon1(39.28125, 70));
+		add(entities.snowSaloon2(32.25, 70.125));
+		add(entities.snowSaloon3(36.9375, 70));
 		add(entities.snowTower4(5.875, 68.0417));
 		add(entities.snowGuardpost1(7.59375, 68));
 
@@ -598,7 +651,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addSnowPile(entities.snowPileBig(116.5625, 78.459));
 		addSnowPile(entities.snowPileSmall(122.19, 83.38));
 		addSnowPile(entities.snowPileSmall(137.90625, 67.17));
-		addSnowPile(entities.snowPileBig(150.25, 99.125));
+		addSnowPile(entities.snowPileBig(144.3125, 107));
 		addSnowPile(entities.snowPileMedium(143.21875, 106.67));
 		addSnowPile(entities.snowPileSmall(148.5, 98.88));
 		addSnowPile(entities.snowPileMedium(115.75, 97.75));
@@ -1087,57 +1140,54 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	}
 
 	if (isChristmas || isNewYears) {
-		add(entities.giftBig1(12.625, 83.125));
-		add(entities.giftBig2(15.0625, 83.75));
-		add(entities.giftBig3(12.46875, 83.625));
-		add(entities.gift3(15.84375, 83.75));
-
-		add(entities.holly(32, 69.875));
-		add(entities.holly(35.71875, 69.875));
-		add(entities.holly(37.5, 69.875));
-		add(entities.holly(40.625, 69.875));
-
-		add(entities.bloodfloor4(104.5, 149.8));
-
-
 		addDogDarkXmas(40.8125, 44.625);
 	} else {
 		addDogDark(40.8125, 44.625);
-
-		add(entities.deadPony(62.44, 131.25));
-		add(entities.skeleton2(59, 112.92));
-		add(entities.bloodfloor4(104.5, 149.8));
-		add(entities.skeleton2(59.71875, 159));
-		add(entities.skeleton2(150.25, 98.75));
 	}
 	//add(entities.deadPony(126.75, 85.92));
 	//add(entities.deadPony(100.94, 44.96));
 
-	add(entities.skeleton2(135.47, 27.33));
-
-	add(entities.cruxi1(113.375, 40));
-	add(entities.cruxi1(54.78125, 133.25));
-	add(entities.cruxi2(93.625, 95.5));
-	add(entities.deadPony(103.3, 150));
-
 	if (isChristmas || isNewYears) {
+		add(entities.giftBig1(12.625, 82.125));
+		add(entities.xmasTreeTiny3(15.34375, 82.875));
+		add(entities.giftBig3(12.46875, 82.8));
+		add(entities.gift3(15.84375, 82.209));
+
 		add(entities.lightsourceCopperCaps(37.25, 41.625));
 		add(entities.lightsourceCopperCapsTree(36.28125, 41.625));
 		add(entities.powergenerator1(39.84375, 41.042));
 		add(entities.lightsourceNitro1(20.719, 13.750));
 		add(entities.lightsourceNitro2(17.90625, 14.750));
 		add(entities.lightsourceNitro3(17.78125, 13.55));
-		add(entities.toysLightRed(97.78125, 40.625));
-		add(entities.toysLightRed(97.46875, 38.167));
-		add(entities.toysLightRed(97.78125, 37.417));
-		add(entities.toysLightYellow(97.46875, 39));
-		add(entities.toysLightYellow(97.375, 37.709));
-		add(entities.toysLightBlue(97.53125, 40.792));
-		add(entities.toysLightBlue(97.65625, 39.34));
-		add(entities.toysLightBlue(97.625, 37.875));
-		add(entities.toysLightGreen(97.46875, 37.417));
-		add(entities.toysLightGreen(97.65625, 38.625));
-		add(entities.toysLightGreen(97.375, 40.584));
+
+		add(entities.xmasMeshuraUtility1(42.0625, 71));
+		add(entities.xmasMeshuraUtility2(42.0625, 71));
+		add(entities.xmasMeshuraUtility3(42.0625, 71));
+		add(entities.xmasMeshuraUtility4(42.0625, 71));
+		add(entities.xmasMeshuraUtility5(42.0625, 71));
+
+		add(entities.xmasMeshuraTrader1(37, 48));
+		add(entities.xmasMeshuraTrader2(40, 48));
+
+		addSnowPile(entities.xmasDeadRanger(134.91, 4.46));
+
+		addSnowPile(entities.xmasMeshuraSaloonEntrance(38.875, 70));
+
+		addSnowPile(entities.xmasMeshuraWall1(31.21875, 70));
+		addSnowPile(entities.xmasMeshuraWall2(32.71875, 70));
+		addSnowPile(entities.xmasMeshuraWall1(34.25, 70));
+		addSnowPile(entities.xmasMeshuraWall2(36.21875, 70));
+
+		add(entities.xmasMeshuraDetailed(49, 19.625));
+		add(entities.xmasMeshuraDetailedLong(20.875, 6.625));
+		add(entities.xmasMeshuraDetailedLong(100, 27.625));
+		add(entities.xmasMeshuraDetailed(48, 75));
+		add(entities.xmasMeshuraDetailed(104.46875, 100.584));
+		add(entities.xmasMeshuraDetailedLong(46, 53));
+		add(entities.xmasMeshuraDetailedLong(65, 71));
+		add(entities.xmasMeshuraDetailedLong(86.43, 100.58));
+		add(entities.xmasMeshuraDetailedLong(64, 76));
+		add(entities.xmasMeshuraDetailedLong(55, 76));
 	}
 }
 
@@ -2711,9 +2761,9 @@ export function createMainMap(world: World): ServerMap {
 
 	//utility poles and wires
 	const utilityPoleWireDown = (x: number, y: number, addFix = false) => {
-		add(entities.utilitywiredown(x, y));
+		add(entities.utilityWiredown(x, y));
 		if (addFix) {
-			add(entities.utilitywiredownfix(x, y));
+			add(entities.utilityWiredownfix(x, y));
 		}
 	};
 
@@ -2721,61 +2771,79 @@ export function createMainMap(world: World): ServerMap {
 		const wX = 7.5;
 		const wY = 0.25;
 
-		add(entities.utilitywire1(x + wX, y + wY));
-		add(entities.utilitywireshadow1(x + wX, y + wY + 0.5));
+		add(entities.utilityWire1(x + wX, y + wY));
+		add(entities.utilityWireShadow1(x + wX, y + wY + 0.5));
 	};
 
 	const utilityPoleWire2 = (x: number, y: number) => {
 		const wX = 7.5;
 		const wY = 0.25;
 
-		add(entities.utilitywire2(x + wX, y + wY));
-		add(entities.utilitywireshadow2(x + wX, y + wY - 0.625));
+		add(entities.utilityWire2(x + wX, y + wY));
+		add(entities.utilityWireShadow2(x + wX, y + wY - 0.625));
 	};
 
-	add(entities.utilitywire4(50.844, 44.959));
-	add(entities.utilitypole(52, 45));
+	add(entities.utilityWire4(50.844, 44.959));
+	add(entities.utilitypoleBaseLong1(52, 45));
+	add(entities.utilitypoleElectro(52, 45));
 	add(entities.trigger2x2(52, 45));
 	utilityPoleWire1(52, 45);
 	add(entities.powergenerator1(50.71875, 45.17));
-	add(entities.utilitypole(67, 45));
+	add(entities.utilitypoleBaseLong2(67, 45));
+	add(entities.utilitypoleElectro(67, 45));
 	add(entities.trigger2x2(67, 45));
 	utilityPoleWire1(67, 45);
-	add(entities.utilitypole(82, 45));
+	add(entities.utilitypoleBaseLong2(82, 45));
+	add(entities.utilitypoleElectro(82, 45));
 	add(entities.trigger2x2(82, 45));
 	utilityPoleWire2(82, 45);
-	add(entities.utilitywire3(84.90625, 44.917));
-	add(entities.utilitywire4(95.875, 44.959));
-	add(entities.utilitypole(97, 45));
+	add(entities.utilityWire3(84.90625, 44.917));
+	add(entities.utilityWire4(95.875, 44.959));
+	add(entities.utilitypoleBaseLong1(97, 45));
+	add(entities.utilitypoleElectro(97, 45));
 	add(entities.trigger2x2(97, 45));
 	utilityPoleWire1(97, 45);
-	add(entities.utilitypole(112, 45));
+	add(entities.utilitypoleBaseLong2(112, 45));
+	add(entities.utilitypoleElectro(112, 45));
 	add(entities.trigger2x2(112, 45));
 	utilityPoleWire1(112, 45);
-	add(entities.utilitypole(127, 45));
+	add(entities.utilitypoleBaseLong1(127, 45));
+	add(entities.utilitypoleElectro(127, 45));
 	add(entities.trigger2x2(127, 45));
-	add(entities.utilitywire3(129.9375, 44.917));
+	add(entities.utilityWire3(129.9375, 44.917));
 	add(entities.polebroken(142, 45));
-	add(entities.utilitywire4(155.875, 44.959));
-	add(entities.utilitypole(157, 45));
+	add(entities.utilityWire4(155.875, 44.959));
+	add(entities.utilitypoleBaseLong1(157, 45));
+	add(entities.utilitypoleElectro(157, 45));
 	add(entities.trigger2x2(157, 45));
 
-	add(entities.utilitypole(127, 15));
+	add(entities.utilitypoleBaseLong1(127, 15));
+	add(entities.utilitypoleElectro(127, 15));
 	add(entities.trigger2x2(127, 15));
-	add(entities.utilitywireHouse(127.75, 15.584));
-	add(entities.utilitywireHouse2(127.78125, 14.459));
-	add(entities.utilitypole(127, 30));
+	add(entities.utilityWireHouse(127.75, 15.584));
+	add(entities.utilityWireHouse2(127.78125, 14.459));
+	add(entities.utilitypoleBaseLong2(127, 30));
+	add(entities.utilitypoleElectro(127, 30));
 	add(entities.trigger2x2(127, 30));
 	utilityPoleWireDown(126.219, 41.375, false);
-	add(entities.utilitywireshadow3(126.1875, 44.792));
+	add(entities.utilityWireShadow3(126.1875, 44.792));
 	utilityPoleWireDown(126.219, 33.875, false);
 	utilityPoleWireDown(126.219, 26.375, true);
 	utilityPoleWireDown(126.219, 18.875, true);
 	utilityPoleWireDown(127.78125, 41.375, false);
-	add(entities.utilitywireshadow3(127.75, 44.792));
+	add(entities.utilityWireShadow3(127.75, 44.792));
 	utilityPoleWireDown(127.78125, 33.875, false);
 	utilityPoleWireDown(127.78125, 26.375, true);
 	utilityPoleWireDown(127.78125, 18.875, true);
+
+	add(entities.utilitypoleElectroShadow(51, 44.25));
+	add(entities.utilitypoleElectroShadow(81, 44.25));
+	add(entities.utilitypoleElectroShadow(96, 44.25));
+	add(entities.utilitypoleElectroShadow(111, 44.25));
+	add(entities.utilitypoleElectroShadow(126, 44.25));
+	add(entities.utilitypoleElectroShadow(126, 29.25));
+	add(entities.utilitypoleElectroShadow(126, 14.25));
+	add(entities.utilitypoleElectroShadow(156, 44.25));
 
 	//saloon
 	const saloon2 = (x: number, y: number) => {
@@ -2818,22 +2886,25 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.triggerLadder(39, 70.05)).trigger = (_, client) => goToMap(world, client, 'saloon', 'saloonMain');
 
 	add(entities.powergenerator1(26.8125, 67.625));
-	add(entities.utilitypole(28, 68));
+	add(entities.utilitypoleBaseLong1(28, 68));
+	add(entities.utilitypoleElectro(28, 68));
 	add(entities.trigger2x2(28, 68));
-	add(entities.utilitywire4(26.84375, 67.2917));
-	add(entities.utilitywire3(30.9375, 67.917));
+	add(entities.utilityWire4(26.84375, 67.2917));
+	add(entities.utilityWire3(30.9375, 67.917));
+	add(entities.utilitypoleElectroShadow(66, 44.250));
+	add(entities.utilitypoleElectroShadow(27, 67.25));
 
-	add(entities.polebase(42, 71));
-	add(entities.polemega(42, 71));
+	add(entities.utilitypoleBase2(42, 71));
+	add(entities.utilitypoleMega(42, 71));
 
 	cycleEntity({
 		entity: {
-			entity: entities.polelamplit,
+			entity: entities.utilitypoleLampLit,
 			x: 42,
 			y: 71,
 		},
 		otherEntity: {
-			entity: entities.polelamp,
+			entity: entities.utilitypoleLamp,
 			x: 42,
 			y: 71,
 		}
@@ -2846,7 +2917,7 @@ export function createMainMap(world: World): ServerMap {
 			y: 70.792,
 		},
 		otherEntity: {
-			entity: entities.polelampshadow,
+			entity: entities.utilitypoleLampShadow,
 			x: 41.8125,
 			y: 70.792,
 		}
@@ -2858,7 +2929,7 @@ export function createMainMap(world: World): ServerMap {
 			y: 70.5,
 		},
 		otherEntity: {
-			entity: entities.polemegashadow,
+			entity: entities.utilitypoleMegaShadow,
 			x: 41.46875,
 			y: 70.5,
 		}
@@ -2880,7 +2951,7 @@ export function createMainMap(world: World): ServerMap {
 		entity: {
 			entity: entities.buildingSaloon2ShadowNight1,
 			x: 30.40625,
-			y: 70.375,
+			y: 70.25,
 		},
 		otherEntity: {
 			entity: entities.buildingSaloon2ShadowDay1,
@@ -2892,7 +2963,7 @@ export function createMainMap(world: World): ServerMap {
 		entity: {
 			entity: entities.buildingSaloon2ShadowNight2,
 			x: 33.1875,
-			y: 70.375,
+			y: 70.25,
 		},
 		otherEntity: {
 			entity: entities.buildingSaloon2ShadowDay2,
@@ -2904,7 +2975,7 @@ export function createMainMap(world: World): ServerMap {
 		entity: {
 			entity: entities.buildingSaloon2ShadowNight3,
 			x: 35.96875,
-			y: 70.375,
+			y: 70.25,
 		},
 		otherEntity: {
 			entity: entities.buildingSaloon2ShadowDay3,
@@ -2916,7 +2987,7 @@ export function createMainMap(world: World): ServerMap {
 		entity: {
 			entity: entities.buildingSaloon2ShadowNight4,
 			x: 38.75,
-			y: 70.375,
+			y: 70.25,
 		},
 		otherEntity: {
 			entity: entities.buildingSaloon2ShadowDay4,
@@ -4769,37 +4840,6 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.chipper(3.34375, 137.75));
 	add(entities.bloodchipper(4.125, 138.5));
 
-	const addRaven = (x: number, y: number, name: string, raisedZ = false) => {
-		const entity = raisedZ ? add(entities.ravenZ(x, y)) :  add(entities.ravenSaloon(x, y));
-		setEntityName(entity, name);
-		entity.options = { npc: true };
-		const MAX_TIME = 30;
-		const MIN_TIME = 10;
-
-		let headDelay = 0;
-		let ravenLeft = false;
-		let ravenTurning = false;
-
-		entity.serverUpdate = delta => {
-			headDelay -= delta;
-
-			if (headDelay < 0) {
-				if (ravenTurning) {
-					setEntityAnimation(entity, ravenLeft ? ravenAnimation.ravenleft : ravenAnimation.ravenRight);
-					ravenLeft = !ravenLeft;
-					ravenTurning = false;
-					headDelay = random(MIN_TIME, MAX_TIME);
-				} else {
-					ravenTurning = true;
-					setEntityAnimation(entity, ravenLeft ? ravenAnimation.ravenTurnLeft : ravenAnimation.ravenTurnRight );
-					headDelay = 0.5;
-				}
-			}
-		};
-	};
-	addRaven(42.0625, 71, 'Chirp');
-	addRaven(146.90625, 15.84, 'Dodo', true);
-
 	const remove = (entity: ServerEntity) => world.removeEntity(entity, map);
 
 	//createLandmine(49.125, 18.625, map, add, remove);
@@ -5031,6 +5071,16 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.trigger4x4(9, 4));
 	add(entities.trigger4x3(9, 8));
 
+	add(entities.deadPony(62.44, 131.25));
+	add(entities.skeleton2(59, 112.92));
+	add(entities.skeleton2(59.71875, 159));
+	add(entities.skeleton2(150.25, 98.75));
+	add(entities.skeleton2(135.47, 27.33));
+	add(entities.cruxi1(113.375, 40));
+	add(entities.cruxi1(54.78125, 133.25));
+	add(entities.cruxi2(93.625, 95.5));
+	add(entities.deadPony(103.3, 150));
+	add(entities.bloodfloor4(104.5, 149.8));
 
 	const entityWeapons = [
 		weapons.wpnMeleeNPCGhoulbite

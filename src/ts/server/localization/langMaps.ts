@@ -22,6 +22,11 @@ export const lFoodTraderMessage = definedLocalization.define({
 	ru: 'Как насчёт подкрепиться?'
 });
 
+export const lMechanicTraderMessage = definedLocalization.define({
+	default: '...',
+	ru: '...'
+});
+
 export const lToyTraderMessage = DefinedLocalization.define({
 	default: 'I have toys that everyone enjoys!',
 	ru: 'Смешные игрушки на ваши макушки!'

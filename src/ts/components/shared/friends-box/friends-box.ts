@@ -22,7 +22,6 @@ export class FriendsBox {
 	readonly addToPartyIcon = faUserPlus;
 	readonly userOptionsIcon = faUserCog;
 	readonly statusIcon = faCircle;
-	private lastClick?: { friend: Friend, time: number };
 	@Output() sendMessage = new EventEmitter<Friend>();
 	removing?: Friend;
 	constructor(private settings: SettingsService, private model: Model, private game: PonyTownGame) {
@@ -71,19 +70,18 @@ export class FriendsBox {
 		return friend[symPonyInfo];
 	}
 	friendClick(friend: Friend) {
-		if (friend.online && this.lastClick && this.lastClick.friend === friend) {
-			if (friend.entityId && Date.now() - this.lastClick.time < 250) {
-				const pony = this.game[symGameMap].entitiesById.get(friend.entityId) as Pony;
-				if (pony) {
-					this.game.select(pony);
-				} else {
-					const pony = { fake: true, type: PONY_TYPE, id: friend.entityId, name: friend.name } as FakeEntity as any;
-					this.game.select(pony);
-				}
-			}
-			this.lastClick = undefined;
+		const pony = this.game[symGameMap].entitiesById.get(friend.entityId) as Pony;
+		const fakePony = { fake: true, type: PONY_TYPE, id: friend.entityId, name: friend.name } as FakeEntity as any;
+		if (pony) {
+			this.game.select(pony);
 		} else {
-			this.lastClick = { friend, time: Date.now()};
+			if (this.game.party) {
+				const partyMember = this.game.party.members.find(p => p.id === friend.entityId);
+				this.game.select(partyMember ? partyMember.pony : fakePony);
+			} else {
+				this.game.select(fakePony);
+
+			}
 		}
 	}
 }

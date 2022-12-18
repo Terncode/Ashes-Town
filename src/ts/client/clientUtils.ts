@@ -111,7 +111,13 @@ export function replaceRomaji(match: string): string {
 }
 
 export function cleanName(name: string | undefined): string {
-	return filterString(name, isValidForName)
+	// correct apple smart punctuation quotes
+	// TODO: Make them work?
+	const corrected = (name || '')
+		.replace(/“|”/g, '"')
+		.replace(/‘|’|‘/g, '\'');
+
+	return filterString(corrected, isValidForName)
 		.replace(matchOtherWhitespace, ' ') // whitespace characters
 		.replace(/\s+/g, ' ')
 		.replace(matchRomaji, replaceRomaji)

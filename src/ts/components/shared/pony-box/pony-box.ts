@@ -160,6 +160,9 @@ export class PonyBox {
 		this.moneyCount = clamp(this.moneyCount + value, 1, maxTransaction);
 	}
 	pay() {
+		if(this.moneyCount <= 0) {
+			return;
+		}
 		if (!this.sendingConfirmTransaction) {
 			this.sendingConfirmTransaction = true;
 			return;
@@ -180,7 +183,7 @@ export class PonyBox {
 		return `${this.getLang(this.lang.lGiveItem)} ${this.isHoldingItem() && !this.isInRageForGiveItem() ? ` (${this.getLang(this.lang.lTooFarAway)})` : ''}`;
 	}
 	get tradeText() {
-		return `${this.getLang(this.lang.lTrade)} ${this.isHoldingItem() && !this.isInRageForGiveItem() ? ` (${this.getLang(this.lang.lTooFarAway)})` : ''}`;
+		return `${this.getLang(this.lang.lTrade)} ${!this.isInRageForGiveItem() ? ` (${this.getLang(this.lang.lTooFarAway)})` : ''}`;
 	}
 	get transferMoneyText() {
 		return `${this.getLang(this.lang.lTransferCaps)} ${!this.isInRageForGiveItem() ? ` (${this.getLang(this.lang.lTooFarAway)})` : ''}`;

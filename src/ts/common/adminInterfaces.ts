@@ -142,6 +142,11 @@ export interface InternalApi extends InternalCommonApi {
 	getWorldPerfStats(): Promise<any>;
 	inventoryModifier(accountId: string, modify: boolean, inventory?: InventoryObject): Promise<InventoryObject | undefined>;
 	teleportTo(adminAccountId: string, targetAccountId: string, them: boolean): Promise<void>;
+	internalsExpose(selfCorrectActive: boolean,selfCorrectOffline: boolean, selfJoinQueue: boolean): Promise<{
+		active: ClientsMapperData;
+		offline: ClientsMapperData;
+		joinQueue: ClientsMapperData;
+	}>;
 }
 
 export interface InternalLoginApi extends InternalCommonApi {
@@ -704,6 +709,26 @@ export interface DuplicateInfoEntry {
 export interface ClientData {
 	[key: string]: any;
 }
+
+
+// temps
+
+export interface TruncatedClient {
+	accountId: string;
+	characterId: string;
+	tokenId: string;
+	ponyId: number;
+}
+
+export interface ClientsMapperData {
+	clients: TruncatedClient[];
+	mappedByAccountId: [string, TruncatedClient][];
+	mappedByTokenId: [string, TruncatedClient][];
+	mappedByCharacterId: [string, TruncatedClient][];
+	mappedByPonyId: [number, TruncatedClient][];
+	clientSet: TruncatedClient[];
+}
+// temps end
 
 export interface AroundEntry {
 	account: string;

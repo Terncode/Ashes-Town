@@ -1,22 +1,22 @@
 import { ActionLimiter, LimiterResult } from './actionLimiter';
-import { HOUR, TRADE_RANGE, MINUTE, TRADE_SLOTS } from '../../common/constants';
+import { HOUR, TRADE_RANGE, MINUTE, TRADE_SLOTS, MAX_MONEY_TRANSFER } from '../../common/constants';
 import { IClient } from '../serverInterfaces';
 import { saySystem } from '../chat';
 import { isHiddenBy } from '../playerUtils';
 import { NotificationService } from './notification';
 import { InventoryItem, InventoryObject, ItemPointerSlot, NotificationFlags, PlayerTrade, } from '../../common/interfaces';
 import { isFriend } from './friends';
-import { lSentItemGiveReject, lSentItemGiveRejectBadName } from '../localization/langItemService';
-import { lReachedRejectionLimit, lTargetPlayerIsTooFarAway } from '../localization/langMisc';
-import { lCannotTrade, lTradePlayerCanceledTrade, lTradePlayerCanceledTradeBad, lTradePlayersBalanceToLow,
-	lTradePlayersBalanceToLowBad, lSentTradeRequest, lSentTradeRequestBadName, lTradeFailed, lTradeNotification,
-	lTradePlayerOffline, lTradeSuccess, lTradeYouCanceledTrade, lTradeYouDoNotEnoughSpaceInInventory, lTradeYourBalanceIsLow } from '../localization/langTrade';
+import { lPlayerIsOffline, lReachedRejectionLimit, lTargetPlayerIsTooFarAway } from '../localization/langMisc';
+import { lCannotTrade, lTradePlayerCanceledTrade, lTradePlayerCanceledTradeBad, lYouOfferlTradePlayersBalanceTooLow,
+	lYouOfferlTradePlayersBalanceTooLowBad, lSentTradeRequest, lSentTradeRequestBadName, lTradeFailed, lTradeNotification,
+	lTradeSuccess, lTradeYouCanceledTrade, lTradeYouDoNotEnoughSpaceInInventory, lTradeYourBalanceIsLow, lSentTradeRejectBadName, lSentTradeReject, emptyTradeEasterEggs, lTradeEmpty } from '../localization/langTrade';
 import { addOneItemToInventory, cloneInventory, getInventoryItemById } from '../../common/inventory';
 import { attachDebugMethod, times } from '../../common/utils';
 import { calculateTradesHash } from '../../common/hash';
 import { encodeIntractableInterface, INTERACTION_CLOSE } from '../../common/encoders/interactableEncoder';
 import { LocaleIndex, useLocale } from '../../common/localization';
 import { stringifyItems } from '../inventoryServerUtils';
+import { random, sample } from 'lodash';
 
 const DECLINE_WINDOW = HOUR;
 const DECLINE_LIMIT = 8;
@@ -46,7 +46,7 @@ export class PlayerTradeService {
 	private readonly expirations = new Map<number, NodeJS.Timeout>();
 	private tradeTracker = new Map<number, TradeTracker>();
 	private tradeTrackerAccountRef = new Map<string, number>();
-	private lastId = 0;
+	private lastId = 1;
 
 	constructor(
 		private readonly notifications: NotificationService,
@@ -187,7 +187,7 @@ export class PlayerTradeService {
 			let invalid = false;
 			const offline = tradeTrack.player0.client.offline || tradeTrack.player1.client.offline;
 			if (offline) {
-				message = lTradePlayerOffline;
+				message = lPlayerIsOffline;
 				invalid = true;
 			}
 
@@ -251,7 +251,7 @@ export class PlayerTradeService {
 
 	destroyTradeByClient(accountId: string) {
 		const id = this.tradeTrackerAccountRef.get(accountId);
-		if (id) {
+		if (id !== undefined) {
 			this.destroyTrade(id);
 		}
 	}
@@ -289,7 +289,7 @@ export class PlayerTradeService {
 
 	private getClientTrade(client: IClient): [TradeTracker, number, PlayerTracker, PlayerTracker] | undefined {
 		const tradeId = this.tradeTrackerAccountRef.get(client.accountId);
-		if (tradeId) {
+		if (tradeId !== undefined) {
 			const trade = this.tradeTracker.get(tradeId);
 			if (trade) {
 				const requesterPlayerTrader = [trade.player0, trade.player1].find(player => player.client.accountId === client.accountId)!;
@@ -399,7 +399,13 @@ export class PlayerTradeService {
 		const player1C = tradeTracker.player1.client;
 
 		// self defending
-		if (player0C.offline || player1C.offline || !tradeTracker.player0.confirmed || !tradeTracker.player1.confirmed || tradeTracker.player1.hash === -1 || tradeTracker.player0.hash === -1 || !this.validatePointers(player0C, tradeTracker.player0.invPointers) || !this.validatePointers(player1C, tradeTracker.player1.invPointers)) {
+		if (
+			player0C.offline || player1C.offline || !tradeTracker.player0.confirmed || !tradeTracker.player1.confirmed
+			|| tradeTracker.player1.hash === -1 || tradeTracker.player0.hash === -1 ||
+			!this.validatePointers(player0C, tradeTracker.player0.invPointers) ||
+			!this.validatePointers(player1C, tradeTracker.player1.invPointers) ||
+			tradeTracker.player1.price > MAX_MONEY_TRANSFER || tradeTracker.player0.price > MAX_MONEY_TRANSFER
+		) {
 			this.failTrade(tradeTracker, 'Invalid data');
 			return;
 		}
@@ -412,13 +418,13 @@ export class PlayerTradeService {
 		let player1NewMoney = player1C.money.get() - tradeTracker.player1.price;
 
 		if (player0NewMoney < 0) {
-			const loc = tradeTracker.player0.client.pony.nameBad ? lTradePlayersBalanceToLowBad: lTradePlayersBalanceToLow;
+			const loc = tradeTracker.player0.client.pony.nameBad ? lYouOfferlTradePlayersBalanceTooLowBad: lYouOfferlTradePlayersBalanceTooLow;
 			const p1msg = useLocale(loc, tradeTracker.player1.client.localization).replace('$NAME', tradeTracker.player0.client.pony.name || '');
 			this.failTrade(tradeTracker, 'Not enough caps', lTradeYourBalanceIsLow, p1msg);
 			return;
 		}
 		if (player1NewMoney < 0) {
-			const loc = tradeTracker.player1.client.pony.nameBad ? lTradePlayersBalanceToLowBad : lTradePlayersBalanceToLow;
+			const loc = tradeTracker.player1.client.pony.nameBad ? lYouOfferlTradePlayersBalanceTooLowBad : lYouOfferlTradePlayersBalanceTooLow;
 			const p1msg = useLocale(loc, tradeTracker.player0.client.localization).replace('$NAME', tradeTracker.player1.client.pony.name || '');
 			this.failTrade(tradeTracker, 'Not enough caps', p1msg, lTradeYourBalanceIsLow);
 			return;
@@ -430,13 +436,19 @@ export class PlayerTradeService {
 		const player1Inv = cloneInventory(player1C.inventory.get());
 		const items0 = this.pointersToInvItems(player0Inv, tradeTracker.player0.invPointers, true);
 		const items1 = this.pointersToInvItems(player1Inv, tradeTracker.player1.invPointers, true);
+		if (tradeTracker.player0.price === 0 && tradeTracker.player1.price === 0 && items0.filter(i => i).length === 0 && items1.filter(i => i).length === 0) {
+			const message = random(1, 100) > 75 ? sample(emptyTradeEasterEggs)! : lTradeEmpty;
+			this.failTrade(tradeTracker, 'Empty trade',  message, message);
+			return;
+		}
+
 		const items0str = stringifyItems(items1!);
 		const items1str = stringifyItems(items0!);
 		for (let i = 0; i < items0.length; i++) {
 			if (items0[i]) {
 				while(items0[i]!.quantity){
 					if (!addOneItemToInventory(items0[i]!, player1Inv, player1Inv.items.length)) {
-						const loc = tradeTracker.player0.client.pony.nameBad ? lTradePlayersBalanceToLow : lTradePlayersBalanceToLowBad;
+						const loc = tradeTracker.player0.client.pony.nameBad ? lYouOfferlTradePlayersBalanceTooLow : lYouOfferlTradePlayersBalanceTooLowBad;
 						const p1msg = useLocale(loc, tradeTracker.player1.client.localization).replace('$NAME', tradeTracker.player0.client.pony.name || '');
 						this.failTrade(tradeTracker, 'Unable to add item in to player\'s inventory', lTradeYouDoNotEnoughSpaceInInventory, p1msg);
 						return;
@@ -449,7 +461,7 @@ export class PlayerTradeService {
 			if (items1[i]) {
 				while(items1[i]!.quantity) {
 					if (!addOneItemToInventory(items1[i]!, player0Inv, player0Inv.items.length)) {
-						const loc = tradeTracker.player1.client.pony.nameBad ? lTradePlayersBalanceToLow : lTradePlayersBalanceToLowBad;
+						const loc = tradeTracker.player1.client.pony.nameBad ? lYouOfferlTradePlayersBalanceTooLow : lYouOfferlTradePlayersBalanceTooLowBad;
 						const p1msg = useLocale(loc, tradeTracker.player0.client.localization).replace('$NAME', tradeTracker.player1.client.pony.name || '');
 						this.failTrade(tradeTracker, 'Unable to add item in to player\'s inventory', p1msg, lTradeYouDoNotEnoughSpaceInInventory);
 						return;
@@ -506,8 +518,8 @@ export class PlayerTradeService {
 		this.clearExpiration(id);
 		sender.reporter.systemLog(`Sent trade request rejected`);
 		const message = receiver.pony.nameBad ?
-		sender.localization.get(lSentItemGiveRejectBadName) :
-		sender.localization.get(lSentItemGiveReject).replace(/\$NAME/g, receiver.pony.name || '');
+		sender.localization.get(lSentTradeRejectBadName) :
+		sender.localization.get(lSentTradeReject).replace(/\$NAME/g, receiver.pony.name || '');
 
 		saySystem(sender, message);
 

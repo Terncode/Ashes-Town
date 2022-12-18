@@ -205,8 +205,8 @@ export const lShowTypingBubble = definedLocalization.define({
 	ru: 'Отображать индикатор набора текста',
 });
 export const lShowTypingBubbleHelp = definedLocalization.define({
-	default: 'Displays typing bubble when you are typing a message.',
-	ru: 'Отображает индикатор набора сообщения над вашим персонажем когда вы печатаете.',
+	default: 'Displays typing bubble when you are typing a message',
+	ru: 'Отображает индикатор набора сообщения над вашим персонажем когда вы печатаете',
 });
 
 export const lTimestamp = definedLocalization.define({
@@ -226,7 +226,7 @@ export const lTwentyTwoHourFormat = definedLocalization.define({
 });
 export const lTimestampHelp = definedLocalization.define({
 	default: 'Displays a timestamp in front of chatlog messages',
-	ru: 'Отображает метку времени перед сообщениями чата',
+	ru: 'Отображает отметку времени перед сообщениями чата',
 });
 export const lChatlogBackgroundOpacity = definedLocalization.define({
 	default: 'Chatlog background opacity',
@@ -250,7 +250,7 @@ export const lTiles = definedLocalization.define({
 });
 export const lChatLogRangeHelp = definedLocalization.define({
 	default: 'Only show messages in chatlog from players near you (doesn\'t affect party chat or whispers)',
-	ru: 'Показывать в чате сообщения только от игроков которые находятся рядом с вами (не влияет на пати чат и шёпот)',
+	ru: 'Показывает в чате сообщения только от игроков которые находятся рядом с вами (не влияет на пати чат и шёпот)',
 });
 
 //Tab 4 - Filters

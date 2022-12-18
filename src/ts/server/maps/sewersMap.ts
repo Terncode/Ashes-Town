@@ -44,6 +44,8 @@ let deadlyChaseNpcRef: DeadlyChaseNPC[] = [];
 function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holiday: Holiday) {
 	deadlyChaseNpcRef.forEach(e => world.aiController.remove(e));
 	const isHalloween = holiday === Holiday.Halloween;
+	const isNewYears = holiday === Holiday.NewYears;
+	const isChristmas = holiday === Holiday.Christmas;
 
 	function add(entity: ServerEntity) {
 		entity.serverFlags! |= ServerFlags.Seasonal;
@@ -648,6 +650,10 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		add(entities.triggerManhole(29, 59.625)).trigger = (_, client) => goToMap(world, client, 'main', 'manhole-boat');
 	}
 
+	if (isChristmas || isNewYears) {
+		add(entities.deathGripXmas(45.40625, 99.375));
+	}
+	
 	add(entities.sewersLadder(61.5, 7)); //top
 	add(entities.sewersLadder(96.5, 41)); //topright
 	add(entities.sewersLadder(91, 81)); //bottomright
@@ -1209,42 +1215,42 @@ export function createSewersMap(world: World): ServerMap {
 
 	add(entities.sewersBridgeVertical(52, 48.0417));
 
-	add(entities.sewersRail3(59.1875, 31.8));
-	add(entities.sewersRail2(42, 31.8));
-	add(entities.sewersRail1(43.5, 31.8));
-	add(entities.sewersRail1(48, 31.8));
-	add(entities.sewersRail2(52, 31.8));
-	add(entities.sewersRail1(57, 31.8));
+	add(entities.sewersRail3(59.1875, 31.67));
+	add(entities.sewersRail2(42, 31.67));
+	add(entities.sewersRail1(43.5, 31.67));
+	add(entities.sewersRail1(48, 31.67));
+	add(entities.sewersRail2(52, 31.67));
+	add(entities.sewersRail1(57, 31.67));
 
-	add(entities.sewersRailNo(56.21875, 31.8));
-	add(entities.sewersRailNo(52.75, 31.8));
+	add(entities.sewersRailNo(56.21875, 31.67));
+	add(entities.sewersRailNo(52.75, 31.67));
 
-	add(entities.sewersRailNo(47.21875, 31.8));
-	add(entities.sewersRailNo(49.25, 31.8));
-	add(entities.sewersRailNo(44.75, 31.8));
+	add(entities.sewersRailNo(47.21875, 31.67));
+	add(entities.sewersRailNo(49.25, 31.67));
+	add(entities.sewersRailNo(44.75, 31.67));
 
-	add(entities.sewersRail2(37, 43.8));
-	add(entities.sewersRail1(38.5, 43.8));
-	add(entities.sewersRail1(40.5, 43.8));
-	add(entities.sewersRail3(42.6875, 43.8));
+	add(entities.sewersRail2(37, 43.67));
+	add(entities.sewersRail1(38.5, 43.67));
+	add(entities.sewersRail1(40.5, 43.67));
+	add(entities.sewersRail3(42.6875, 43.67));
 
-	add(entities.sewersRail2(47.59375, 43.8));
-	add(entities.sewersRail3(49.28125, 43.8));
+	add(entities.sewersRail2(47.59375, 43.67));
+	add(entities.sewersRail3(49.28125, 43.67));
 
-	add(entities.sewersRail2(73.96875, 44.8));
-	add(entities.sewersRail1(75.46875, 44.8));
-	add(entities.sewersRail1(77.46875, 44.8));
-	add(entities.sewersRail1(79.46875, 44.8));
+	add(entities.sewersRail2(73.96875, 44.67));
+	add(entities.sewersRail1(75.46875, 44.67));
+	add(entities.sewersRail1(77.46875, 44.67));
+	add(entities.sewersRail1(79.46875, 44.67));
 
-	add(entities.sewersRail1(81.46875, 44.8));
-	add(entities.sewersRail3(83.65625, 44.8));
+	add(entities.sewersRail1(81.46875, 44.67));
+	add(entities.sewersRail3(83.65625, 44.67));
 
-	add(entities.sewersRailNo(86.8125, 44.8));
-	add(entities.sewersRail1(87.59375, 44.8));
-	add(entities.sewersRailNo(88.84375, 44.8));
+	add(entities.sewersRailNo(86.8125, 44.67));
+	add(entities.sewersRail1(87.59375, 44.67));
+	add(entities.sewersRailNo(88.84375, 44.67));
 
-	add(entities.sewersRail2(92.59375, 44.8));
-	add(entities.sewersRail3(94.28125, 44.8));
+	add(entities.sewersRail2(92.59375, 44.67));
+	add(entities.sewersRail3(94.28125, 44.67));
 
 	add(entities.sewersBridgeHorizontal(41, 57));
 	add(entities.sewersBridgeHorizontal(43, 57));
@@ -1544,7 +1550,7 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.deadSpritebot1(22.28125, 45.125));
 	add(entities.deadSpritebot2(22.28125, 44.917));
 	add(entities.deadSpritebotHead(24.1875, 45.375));
-	add(entities.screwdriver(22.9375, 45.75));
+	add(entities.screwdriverProp(22.9375, 45.75));
 	add(entities.blowtorch(24.4375, 45.5));
 	add(entities.bloodfloor3(21.84375, 44.917));
 

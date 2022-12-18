@@ -91,7 +91,7 @@ export function unholdToy(entity: ServerEntity) {
 //export const toysCount = toys.length;
 
 // Server has no idea what toys are there on client check ponyDraw for length of the toy
-export const toysCount = 43;
+export const toysCount = 46;
 
 const CHUNK_SIZE = 31;
 export function convertToysToNewFormat(value: number[] | number | undefined): number[] {

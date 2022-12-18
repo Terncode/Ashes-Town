@@ -1323,7 +1323,7 @@ healthFood.set(entities.evergrain1.type, -20);
 healthFood.set(entities.whiskey1.type, -5);
 healthFood.set(entities.bottle1Inv.type, -1);
 healthFood.set(entities.bottle2Inv.type, -1);
-healthFood.set(entities.vodka1Inv.type, -1);
+healthFood.set(entities.vodka1Inv.type, -5);
 healthFood.set(entities.evergrain1Inv.type, -20);
 healthFood.set(entities.whiskey1Inv.type, -5);
 healthFood.set(entities.beermug3.type, -1);
@@ -1521,7 +1521,7 @@ export function execAction(client: IClient, action: Action, settings: GameServer
 						}
 					}
 				} else {
-					saySystem(client, 'You cannot drop this item. Use /remove if you want to remove it');
+					saySystem(client, 'You cannot drop this item. Use /remove, /rrr or /rm if you want to remove it');
 				}
 			} else {
 				saySystem(client, 'You are not holding anything');

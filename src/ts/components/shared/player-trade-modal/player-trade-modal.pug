@@ -21,7 +21,7 @@
 					emote-box.m-1([emote]="moneyEmoji")
 		div.user-box([ngClass]="getConfirmationClass(tradeData.sender.confirmed)")
 			.row.m-2
-				h3.mr-auto {{ getLang(lang.lYouProvide) }}: 
+				h3.mr-auto {{ getLang(lang.lYouOffer) }}: 
 				.confirmation-msg {{ selfMessageText }}
 			.trade-inv-box
 					.inv-slot(*ngFor="let item of tradeData.sender.items; index as i; ")

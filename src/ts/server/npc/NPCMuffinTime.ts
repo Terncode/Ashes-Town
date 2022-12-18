@@ -13,6 +13,7 @@ import { addTrades, TradeDescription } from '../tradeItems';
 const NPC_NAME = 'Muffin Time';
 const NPC_INFO_DEFAULT = 'IBS0h2KeQBdRMCTnyI48HA3///86RmJNVHtHV3ySYTrMhhf/rhLGawDGaACIb0U5HA+EcEd1m83M4/1LY4F7IJUEEAAVggEAA24AJ+AAYAB0FIQsEpSwilKCkADE4AHIQqAhCEGQjhIk0AAwAoBUoIQWC2NdgBXvBAhCviQpCglOQAUlQA==';
 const NPC_INFO_HALLOWEEN = 'IBK0h2KeQBdRMCTnyI48HA1KSUrfYiOSYTrMhhf/rhLGawDGaACIb0U5HA+EcEd1m83M4/1LY4F7IJUEEAAVggEAA24AJ+AAYAB0FIQsEpSwilKCkMhjk4AGIQqAYxjHMjhIY8AAwAoBQgIQWCVLZgBWtA4hCteQpCghGAAShIA=';
+const NPC_INFO_XMAS_NEWYEAR = 'IBS0h2KeQBdRMCTnyI48HA3l5eWgABl4ABP///+SYTrMhhf/rhLGawDGaACIb0U5HA+EcEd1m83M4/1LY4F7IJUEEAAVggEAA24AJ+AAYAB0FIQsEpSwilKCOGAMc5zE4AIIQrcdKOEh0wADACgFSghBYLY12AFe8ECEK+JCkKCU5ABSVA==';
 
 export const muffinTimeDialogues: SpeechDialogueDesc = {
 	speech: [
@@ -73,7 +74,7 @@ export const foodItemTrade: TradeDescription[] = [
 addTrades(...foodItemTrade);
 
 export function createNPCMuffinTime(x: number, y: number, map: ServerMap, world: World) {
-	const getInfo = (holiday: Holiday) => holiday === Holiday.Halloween ? NPC_INFO_HALLOWEEN : NPC_INFO_DEFAULT;
+	const getInfo = (holiday: Holiday) => (holiday === Holiday.Christmas || holiday === Holiday.NewYears) ? NPC_INFO_XMAS_NEWYEAR : holiday === Holiday.Halloween ? NPC_INFO_HALLOWEEN : NPC_INFO_DEFAULT;
 	const trader = createTrade(x, y, map);
 	trader.updateTrades(foodItemTrade, lFoodTraderMessage);
 

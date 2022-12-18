@@ -766,6 +766,11 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 			formatString,
 		};
 	}
+	@Method({promise: true})
+	async internalsExpose (serverId: string, selfCorrectActive: boolean, selfCorrectOffline: boolean, selfJoinQueue: boolean) {
+		const server = getServer(serverId);
+		return server.api.internalsExpose(selfCorrectActive, selfCorrectOffline, selfJoinQueue);
+	}
 	private async auditLog(action: AuditLogAction, desc?: string, accountId?: string, pony?: string) {
 		let account: IAccount | undefined = undefined;
 		if (accountId) {

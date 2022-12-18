@@ -43,3 +43,23 @@ export const lPartyNotification = DefinedLocalization.define({
 	default:  `<div class="text-party"><b>Party invite</b></div><b>#NAME#</b> invited you to a party`,
 	ru: `<div class="text-party"><b>Приглашение в пати</b></div><b>#NAME#</b> приглашает вас в пати`,
 });
+
+export const lYouArePartyLeader = DefinedLocalization.define({
+	default: 'You are party leader',
+	ru: 'Вы лидер пати',
+});
+
+export const lLeaveParty = DefinedLocalization.define({
+	default: 'Leave party',
+	ru: 'Покинуть пати',
+});
+
+export const lHideParty = DefinedLocalization.define({
+	default: 'Hide party',
+	ru: 'Скрыть пати',
+});
+
+export const lShowParty = DefinedLocalization.define({
+	default: 'Show party',
+	ru: 'Показать пати',
+});

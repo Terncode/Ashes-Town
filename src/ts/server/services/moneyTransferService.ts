@@ -7,7 +7,7 @@ import { NotificationService } from './notification';
 import { NotificationFlags } from '../../common/interfaces';
 import { isFriend } from './friends';
 import { getCapsCounter } from '../serverUtils';
-import { lCannotTransfer, lSendTransferRequest, lSendTransferRequestBadName,
+import { lCannotTransfer, lReceived, lSendTransferRequest, lSendTransferRequestBadName,
 	lTransferFailedPlayerOffline, lTransferMoneyNotification,
 	lTransferred, lTransferredFailedSenderNotEnoughCaps, lTransferredFailedYouDoNotHaveEnoughCaps,
 	lTransferRejected, lTransferRejectedBadName } from '../localization/langMoneyTransfer';
@@ -70,8 +70,8 @@ export class MoneyTransferService {
 		};
 
 		const message = target.pony.nameBad ?
-			target.localization.get(lSendTransferRequestBadName) :
-			target.localization.get(lSendTransferRequest).replace(/\$NAME/g, target.pony.name || '');
+			client.localization.get(lSendTransferRequestBadName) :
+			client.localization.get(lSendTransferRequest).replace(/\$NAME/g, target.pony.name || '');
 
 		saySystem(client, message);
 		client.reporter.systemLog(`Transfer ${amount} ${this.currencyName} request to [${target.accountId}]`);
@@ -131,7 +131,7 @@ export class MoneyTransferService {
 			receiver.money.set(newReceiverMoney);
 
 			saySystem(sender, sender.localization.get(lTransferred).replace(/\$AMOUNT/g, amount.toString()));
-			saySystem(receiver, sender.localization.get(lTransferred).replace(/\$AMOUNT/g, amount.toString()));
+			saySystem(receiver, receiver.localization.get(lReceived).replace(/\$AMOUNT/g, amount.toString()));
 
 			sender.reporter.systemLog(`Transfer accepted by [${receiver.accountId}](${amount}). Caps ${senderMoney} -> ${newSenderMoney}`);
 			receiver.reporter.systemLog(`Received ${amount} ${this.currencyName} from [${sender.accountId}]. ${receiverMoney} -> ${newReceiverMoney}`);

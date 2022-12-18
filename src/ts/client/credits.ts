@@ -129,6 +129,13 @@ export const GAMESTAFF: GameStaff[] = [
 		links: []
 	},
 
+	{
+		name: 'Phoneyogurt',
+		title: 'Admin',
+		avatarIndex: 12,
+		links: []
+	},
+
 ];
 
 export const GAMEMODERATOR: GameModerator[] = [
@@ -144,7 +151,6 @@ export const GAMEMODERATOR: GameModerator[] = [
 export const GAMEOPERATOR: GameOperator[] = [
 	{ name: 'DuskieMoo' },
 	{ name: 'nertle' },
-	{ name: 'Polterghost' },
 	{ name: 'ube' },
 	{ name: 'pistolparty' },
 ];
