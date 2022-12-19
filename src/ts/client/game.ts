@@ -215,7 +215,7 @@ export class PonyTownGame implements Game {
 		fullInvOpen: false,
 	};
 	onChat = new Subject<void>();
-	onToggleChat = new Subject<void | boolean>();
+	onToggleChat = new Subject<void | boolean>(); // TODO: remove?
 	onToggleOverrideChatLog = new Subject<LeftToggleSubscription | undefined>();
 	onToggleInv = new Subject<number | undefined>();
 	onToggleBars = new Subject<{relative?: boolean, number: number}>();
@@ -562,7 +562,7 @@ export class PonyTownGame implements Game {
 
 			this.input.onPressed(UserInput.OPEN_CHAT, () => this.onChat.next());
 			this.input.onPressed(UserInput.ESCAPE, () => this.escape());
-			this.input.onPressed(UserInput.TOGGLE_CHAT, () => this.onToggleChat.next());
+			this.input.onPressed(UserInput.TOGGLE_CHAT, () => this.onToggleOverrideChatLog.next(undefined));
 			// this.input.onPressed(Key.BACKSPACE, () => this.backspace());
 			this.input.onPressed(UserInput.TURN_HEAD, () => turnHeadAction(this));
 			this.input.onPressed(UserInput.COMMAND, () => this.onCommand.next());
