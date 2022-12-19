@@ -704,6 +704,7 @@ export class PonyTownGame implements Game {
 			[
 				UserInput.ACTION_0,
 				UserInput.ACTION_1,
+				UserInput.ACTION_2,
 				UserInput.ACTION_3,
 				UserInput.ACTION_4,
 				UserInput.ACTION_5,
