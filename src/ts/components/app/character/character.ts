@@ -599,10 +599,20 @@ export class Character implements OnInit, OnDestroy {
 			const lines = text.split(/\r?\n/g);
 			let imported = 0;
 			let failed = 0;
+			const duplicate = new Set<string>();
 			for (const line of lines) {
 				try {
 					const [name, info, desc = ''] = line.split(/\t/g);
-
+					if (duplicate.has(info)) {
+						failed++;
+						continue;
+					}
+					duplicate.add(info);
+					const exist = this.model.account?.ponies?.some(p => p.info === info);
+					if (exist) {
+						failed++;
+						continue;
+					}
 					if (name && info) {
 						const pony: PonyObject = {
 							name,
