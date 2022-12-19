@@ -143,9 +143,13 @@ export class KeybindingModal implements OnInit {
 	}
 	cancel() {
 		this.game.input.keyMapper.parse(this.mappingCopy);
+		this.selected = undefined;
+		this.game.input.keyBind();
 		this.close.emit();
 	}
 	ok() {
+		this.selected = undefined;
+		this.game.input.keyBind();
 		this.close.emit();
 	}
 	get input() {
