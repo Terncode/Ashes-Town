@@ -463,7 +463,8 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		}
 
 		if (draw(options, NoDraw.FarEar)) {
-			drawSet(batch, sprites.earAccessoriesBehind, info.earAccessory, 0, 0, WHITE);
+			const earAccessoryOffset = at(EAR_ACCESSORY_OFFSETS, info.ears && info.ears.type)!;
+			drawSet(batch, sprites.earAccessoriesBehind, info.earAccessory, earAccessoryOffset.x, earAccessoryOffset.y, WHITE);
 		}
 	}
 
@@ -1234,9 +1235,8 @@ export function drawHead(
 			faceAccessory.palette, faceAccessory.extraPalette, x, y, WHITE);
 	}
 
-	const earAccessoryOffset = at(EAR_ACCESSORY_OFFSETS, info.ears && info.ears.type)!;
-
 	const frontEarAccessory = info.mane && !includes(drawEarAccessoriesBehindManes, info.mane.type); // info.earAccessory !== undefined && info.earAccessory.type === 13;
+	const earAccessoryOffset = at(EAR_ACCESSORY_OFFSETS, info.ears && info.ears.type)!;
 
 	if (!frontEarAccessory && draw(options, NoDraw.Front) && draw(options, NoDraw.CloseEar)) {
 		drawSet(batch, sprites.earAccessories, info.earAccessory, x + earAccessoryOffset.x, y + earAccessoryOffset.y, WHITE);
