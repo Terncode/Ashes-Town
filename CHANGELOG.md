@@ -1,3 +1,27 @@
+#### v1.23.4 12-19-2022
+- Winter!
+- Hearth's Warming Event!
+- Added player-to-player trading system
+- Added ability to customize controls in settings
+- Added 1 new body accessory
+- Added 3 new toys
+- Added new NPC to the Stable
+- Added old missing items to Copper Caps' trades: <br>— 2 potions <br>— 1 syringe
+- Added ability to open player profiles from friend list
+- Added more russian localization
+- Renamed "cigar" to "cigarette"
+- Increased maximum amount of caps to be transferred to 10000
+- Improved UI
+- Improved some manes
+- Improved some backmanes
+- Improved some tail patterns
+- Improved and updated some sprites
+- Updated Team section
+- Fixed clicking sound icon in settings closing the settings menu
+- Fixed quotes being removed from a name in some cases
+- Fixed map errors
+- Optimized server performance 
+
 #### v1.23.3 11-10-2022
 - Added held item preview to character editor
 - Added toggle option for held item preview to character editor
