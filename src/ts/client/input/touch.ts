@@ -1,4 +1,4 @@
-import { InputController, UserInput } from './input';
+import { InputController, KeyString, UserInput } from './input';
 import { Point } from '../../common/interfaces';
 import { lengthOfXY, setTransform } from '../../common/utils';
 import { InputManager } from './inputManager';
@@ -39,6 +39,8 @@ export class TouchController implements InputController {
 	private positionTransform?: string;
 	private element?: HTMLElement;
 	private longTouchTimeout?: NodeJS.Timeout;
+	private secondTouch = 0;
+
 	constructor(private manager: InputManager, private advancedHud: () => boolean) {
 	}
 	initialize(element: HTMLElement) {
@@ -227,7 +229,6 @@ export class TouchController implements InputController {
 	private touchend = (e: any) => {
 		e.preventDefault();
 		e.stopPropagation();
-
 		const touch = getTouch(e, this.touchId);
 
 		if (touch) {
@@ -242,10 +243,16 @@ export class TouchController implements InputController {
 
 		const touch2 = getTouch(e, this.touch2Id);
 
+		let secondTouch = 0;
 		if (touch2) {
-			this.manager.setValue(UserInput.TOUCH_SECOND_CLICK, 1);
+			secondTouch = 1;
 			this.touch2Id = -1;
 		}
+		if (this.secondTouch !== secondTouch) {
+			this.secondTouch = secondTouch;
+			this.manager.emitRawKey(KeyString.TOUCH_SECOND_CLICK, secondTouch);
+		}
+
 	}
 	private setLongTouch = () => {
 		this.clearLongTouch();
