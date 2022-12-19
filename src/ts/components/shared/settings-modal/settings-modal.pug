@@ -99,9 +99,9 @@ ng-template(#keybindingModal)
 						[(checked)]="account.ignorePublicChat"
 						help="Don't show any public chat messages, only party chat and whispes will be visible")
 						[help]="getLang(lang.lHideAllChatHelp)")
-						| {{getLang(lang.lHideAllChat)}}
+						| {{getLang(lang.lHideAllChat)}} #[kbd-key-mapped([inputEvent]="eventIgnoreChat" single="0").ml-2.mb-1]
 						[help]="getLang(lang.lHideAllPublicChatMessagesHelp)")
-						| {{getLang(lang.lHideAllPublicChatMessages)}}
+						| {{getLang(lang.lHideAllPublicChatMessages)}} #[kbd-key-mapped([inputEvent]="eventIgnorePublicChat" single="0").ml-2.mb-1]
 				.form-group
 					custom-checkbox(
 						[(checked)]="account.ignoreNonFriendWhispers"
@@ -182,7 +182,7 @@ ng-template(#keybindingModal)
 						[help]="getLang(lang.lDisableFunctionKeysHelp)")
 						| {{getLang(lang.lDisableFunctionKeys)}}
 						[help]="getLang(lang.lDisableDoubleClickToLookHelp)")
-						| {{getLang(lang.lDisableDoubleClickToLook)}}
+						| {{getLang(lang.lDisableDoubleClickToLook)}}  #[kbd-key-mapped([inputEvent]="eventDisableTapToLook" single="0").ml-2.mb-1]
 				.form-group
 					custom-checkbox(
 						[(checked)]="browser.disableHouseToolsShortcuts"

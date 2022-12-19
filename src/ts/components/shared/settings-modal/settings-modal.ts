@@ -16,6 +16,7 @@ import { Lang, languages } from '../../../client/localization/langApp';
 import { isUsingKeyboard, isUsingTouch } from '../../../client/data';
 import { faKeyboard } from '../../../generated/fa-icons';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
+import { UserInput } from '../../../client/input/input';
 
 
 @Component({
@@ -25,6 +26,9 @@ import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 })
 export class SettingsModal implements OnInit, OnDestroy {
 	@ViewChild('keybindingModal', { static: true }) keybindingModal!: TemplateRef<any>;
+	readonly eventIgnoreChat = UserInput.IGNORE_ALL_CHAT
+	readonly eventIgnorePublicChat = UserInput.IGNORE_PUBLIC_CHAT
+	readonly eventDisableTapToLook = UserInput.DISABLE_TAP_TO_LOOK
 	readonly lang = lang;
 	readonly maxChatlogRange = MAX_CHATLOG_RANGE;
 	readonly minChatlogRange = MIN_CHATLOG_RANGE;

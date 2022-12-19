@@ -173,16 +173,16 @@ export const lHideAllChat = definedLocalization.define({
 	ru: 'Скрыть все сообщения чата',
 });
 export const lHideAllChatHelp = definedLocalization.define({
-	default: 'Don\'t show any chat messages [F2]',
-	ru: 'Не показывать сообщения чата [F2]',
+	default: 'Don\'t show any chat messages',
+	ru: 'Не показывать сообщения чата',
 });
 export const lHideAllPublicChatMessages = definedLocalization.define({
 	default: 'Hide all public chat messages',
 	ru: 'Скрыть все сообщения общего чата',
 });
 export const lHideAllPublicChatMessagesHelp = definedLocalization.define({
-	default: 'Only party chat, whispers and messages from friends will be visible [F3]',
-	ru: 'Будет виден только пати чат, шёпот и сообщения от друзей [F3]',
+	default: 'Only party chat, whispers and messages from friends will be visible',
+	ru: 'Будет виден только пати чат, шёпот и сообщения от друзей',
 });
 export const lOnlyAllowWhispersFromFriends = definedLocalization.define({
 	default: 'Only allow whispers from friends',
@@ -312,8 +312,8 @@ export const lDisableDoubleClickToLook = definedLocalization.define({
 	ru: 'Отключить двойной клик для изменить положения глаз',
 });
 export const lDisableDoubleClickToLookHelp = definedLocalization.define({
-	default: 'Disables double click/tap changing eye direction [F9]',
-	ru: 'Отключает изменение направления глаз при двойном нажатии [F9]',
+	default: 'Disables double click/tap changing eye direction',
+	ru: 'Отключает изменение направления глаз при двойном нажатии',
 });
 export const lDisableInvItemPickups = definedLocalization.define({
 	default: 'Disable item pickups',
