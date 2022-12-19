@@ -314,7 +314,6 @@ export async function swapCharacter(client: IClient, world: World, query: MongoQ
 	td.accountId = client.characterId;
 
 	client.pony.state &= ~EntityState.Magic;
-	console.log(client.pony.id);
 
 	if (!isDrunk(options.drunk || 0) && isDrunkSittingState(client.pony.state)) {
 		updateEntityState(client.pony, setPonyState(client.pony.state, EntityState.PonySitting));
