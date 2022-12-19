@@ -2501,20 +2501,23 @@ const giftInteractive = mixInteract(-9, -15, 18, 20, 1.5);
 const giftPickable = mixPickable(32, 53);
 const giftOffsetX = 7;
 const giftOffsetY = 15;
-
+const giftCol = mixColliderRounded(-10, -3, 17, 8, 5);
 export const gift1 = doodad(n('gift-1'), sprites.gift_1, giftOffsetX, giftOffsetY, 0,
 	giftInteractive,
 	giftPickable,
-	mixFlags(EntityFlags.Usable));
+	mixFlags(EntityFlags.Usable), giftCol);
 
 export const gift2 = doodad(n('gift-2'), sprites.gift_2, giftOffsetX, giftOffsetY, 0,
 	giftInteractive,
 	giftPickable,
-	mixFlags(EntityFlags.Usable));
+	mixFlags(EntityFlags.Usable), giftCol);
 
 export const gift3 = doodad(n('gift-3'), sprites.gift_2, giftOffsetX, giftOffsetY, 1,
 	giftInteractive,
-	giftPickable);
+	giftPickable, giftCol);
+
+export const gift4 = doodad(n('gift4'), sprites.gift_1, 7, 12, 2, giftCol);
+export const gift4NoCol = doodad(n('gift4NoCol'), sprites.gift_1, 7, 12, 2);
 
 // confetti gun
 
@@ -2542,14 +2545,10 @@ export const giftPile4 = doodad(n('giftpile-4'), sprites.giftpile_4, 26, 16, 0, 
 export const giftPile5 = doodad(n('giftpile-5'), sprites.giftpile_5, 20, 20, 0, mixColliderRect(-19, -7, 40, 25));
 export const giftPile6 = doodad(n('giftpile-6'), sprites.giftpile_6, 19, 23, 0, mixColliderRect(-19, -9, 38, 30));
 
-export const giftBig1 = doodad(n('giftBig1'), sprites.giftpile_gift1, 12, 17, 0/*, mixColliderRect(-17, -3, 37, 18)*/);
-export const giftBig2 = doodad(n('giftBig2'), sprites.giftpile_gift2, 12, 20, 0/*, mixColliderRect(-18, -3, 37, 12)*/);
-export const giftBig3 = doodad(n('giftBig3'), sprites.giftpile_gift3, 7, 12, 0);
-
-export const giftPileInteractive = doodad(n('giftpile-5-interactive'), sprites.giftpile_5, 20, 20, 0,
-	mixColliderRect(-19, -7, 40, 25),
-	mixFlags(EntityFlags.Interactive),
-	base => base.interactRange = 5);
+export const giftBig1 = doodad(n('giftBig1'), sprites.giftpile_gift1, 12, 17, 0, mixColliderRounded(-17, -3, 37, 18, 3));
+export const giftBig1NoCol = doodad(n('giftBig1NoCol'), sprites.giftpile_gift1, 12, 17, 0);
+export const giftBig2 = doodad(n('giftBig2'), sprites.giftpile_gift2, 12, 20, 0, mixColliderRounded(-18, -3, 37, 12, 4));
+export const giftBig2NoCol = doodad(n('giftBig2NoCol'), sprites.giftpile_gift2, 12, 20, 0);
 
 // confetti
 

@@ -1148,9 +1148,9 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	//add(entities.deadPony(100.94, 44.96));
 
 	if (isChristmas || isNewYears) {
-		add(entities.giftBig1(12.625, 82.125));
+		add(entities.giftBig1NoCol(12.625, 82.125));
 		add(entities.xmasTreeTiny3(15.34375, 82.875));
-		add(entities.giftBig3(12.46875, 82.8));
+		add(entities.gift4(12.46875, 82.8));
 		add(entities.gift3(15.84375, 82.209));
 
 		add(entities.lightsourceCopperCaps(37.25, 41.625));

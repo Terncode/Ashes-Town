@@ -89,7 +89,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		add(entities.xmasTreeTiny1(14.281, 26.250));
 		add(entities.xmasTreeTiny3(34.188, 15.917));
 		add(entities.giftPile1(39.094, 26.292));
-		add(entities.giftBig3(14.531, 26.542));
+		add(entities.gift4(14.531, 26.542));
 		add(entities.giftPile4(18.063, 26.042));
 		add(entities.giftPile3(25.344, 35.417));
 		add(entities.giftBig1(34.469, 35.708));
