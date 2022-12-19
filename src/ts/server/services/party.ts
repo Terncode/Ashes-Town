@@ -12,6 +12,7 @@ import { isFriend } from './friends';
 import { setMapLimits } from '../serverMap';
 import { lReachedInviteRejectionLimit, lCannotInvite, lYouNeedToBePartyLeader, lPartyIsFull, lAlreadyInAParty, lAlreadyInvited, lTooManyPendingInvites, lPartyNotification, lNotInTheParty } from '../localization/langParty';
 import { lPlayerIsOffline } from '../localization/langMisc';
+import { isHiddenBy } from '../playerUtils';
 
 export const LEADER_TIMEOUT = 5 * SECOND;
 export const INVITE_LIMIT = 5;
@@ -319,6 +320,11 @@ export class PartyService {
 		const removed = remove(party.pending, p => p.client === client)[0];
 
 		if (!client.party && removed) {
+			if (isHiddenBy(client, party.leader)) {
+				party.leader.reporter.systemLog(`Party join failed because leader is hiding invited player`);
+				return;
+			}
+
 			party.leader.reporter.systemLog(`Invite accepted by [${client.accountId}]`);
 			party.clients.push(client);
 			client.party = party;
