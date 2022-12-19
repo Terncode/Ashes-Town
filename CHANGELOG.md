@@ -19,6 +19,7 @@
 - Updated Team section
 - Fixed clicking sound icon in settings closing the settings menu
 - Fixed quotes being removed from a name in some cases
+- Fixed ear accessory offsets for the far ear
 - Fixed map errors
 - Optimized server performance 
 
