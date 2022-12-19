@@ -187,7 +187,7 @@ export class ChatBox implements AfterViewInit, OnDestroy {
 			}
 
 			e.preventDefault();
-		} else if ((e.code === KeyString.ENTER || e.code === KeyString.NUMPAD_ENTER) && this.isOpen) {
+		} else if ((e.code === KeyString.ENTER || e.code === KeyString.NUMPAD_ENTER || e.key === KeyString.ENTER || e.key === KeyString.NUMPAD_ENTER) && this.isOpen) {
 			this.send(e);
 		} else if (e.code === KeyString.ESCAPE) {
 			this.close();
