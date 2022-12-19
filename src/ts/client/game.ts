@@ -568,9 +568,8 @@ export class PonyTownGame implements Game {
 			this.input.onPressed(UserInput.COMMAND, () => this.onCommand.next());
 			this.input.onPressed(UserInput.BOOP, () => boopAction(this));
 			//	forbids booping on gamepad and mobiles when holding hammer
-			this.input.onPressed( UserInput.TOOL_PLACE_ENTITIES, () => {
-				const holdingPlaceTool = this.player && this.player.hold === placeEntitiesTool.type;
-				if (!holdingPlaceTool) {
+			this.input.onPressed(UserInput.TOUCH_SECOND_CLICK, () => {
+				if (!(this.player && this.player.hold === placeEntitiesTool.type)) {
 					boopAction(this);
 				}
 			});
@@ -648,12 +647,10 @@ export class PonyTownGame implements Game {
 				if (holdableMap.has(this.player!.hold) || this.settings.browser.disableHouseToolsShortcuts)
 					return;
 				if (this.player!.hold !== placeEntitiesTool.type) {
-					if (this.player!.hold !== colorEntitiesTool.type) {
-						this.send(server => server.action(Action.SwitchToPlaceTool));
-						this.showSystemMessage(definedLocalization.get(lang.lHammer));
-					} else {
-						this.send(server => server.action(Action.Remove));
-					}
+					this.send(server => server.action(Action.SwitchToPlaceTool));
+					this.showSystemMessage(definedLocalization.get(lang.lHammer));
+				} else {
+					this.send(server => server.action(Action.Remove));
 				}
 			});
 			this.input.onReleased(UserInput.TOOL_SWITCH_OBJECT_TYPE, () => {
@@ -662,9 +659,10 @@ export class PonyTownGame implements Game {
 				if (this.player!.hold !== colorEntitiesTool.type) {
 					this.send(server => server.action(Action.SwitchToColorEntitiesTool));
 					this.showSystemMessage(definedLocalization.get(lang.lScrewdriver));
+				} else {
+					this.send(server => server.action(Action.Remove));
 				}
 			});
-			//InputUserEvent.TOOL_PLACE_ENTITIES
 			this.input.onReleased(UserInput.TOOL_CHANGE_WALLS, () => {
 				if (holdableMap.has(this.player!.hold) || this.settings.browser.disableHouseToolsShortcuts)
 					return;
