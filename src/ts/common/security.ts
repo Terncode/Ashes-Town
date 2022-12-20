@@ -138,7 +138,14 @@ const forbiddenMessageFilter = [
 ];
 
 const forbiddenNamesFilter = [
-	...forbiddenMessageFilter
+	...forbiddenMessageFilter,
+	/[o○о0σõø][tţțťтᴛ7][cсćčçḉĉɕċƈȼ¢ς©ᴄ][o○о0σõø][cсćčçḉĉɕċƈȼ¢ς©ᴄ]/i, //suck off
+	/[cсćčçḉĉɕċƈȼ¢ς©ᴄ][eе3єεęėëê€é][kĸкḱǩķⱪꝃḳƙḵᶄꝁꝅʞκᴋ][cсćčçḉĉɕċƈȼ¢ς©ᴄ]/i, //sex
+	/[cсćčçḉĉɕċƈȼ¢ς©ᴄ]п[eе3єεęėëê€é][рp][mм][aаáα@4åα]/i, //sperm
+	/[dgд][pр][o○о0σõø][4ч]/i, //masturbation
+	/[шw]лю[xх][aаáα@4åα]/i, //slut
+	/[шw]лю[шw][kĸкḱǩķⱪꝃḳƙḵᶄꝁꝅʞκᴋ][aаáα@4åα]/i, //slut
+	/[пnηɴñń][pр][o○о0σõø][cсćčçḉĉɕċƈȼ¢ς©ᴄ][tţțťтᴛ][иυuúŭǔûṷüǘǚǜǖṳụűȕùủưứựừửữȗūṻųᶙůũṹṵᴜ][tţțťтᴛ7][уy][tţțťтᴛ7]/i //prostitute
 ];
 
 export function isForbiddenMessage(message: string): boolean {
