@@ -168,7 +168,7 @@ export class KeyMapper {
 	}
 
 	private assignReserved() {
-		this.assign(KeyString.TOUCH_SECOND_CLICK, UserInput.BOOP, KeyType.Reserved);
+		this.assign(KeyString.TOUCH_SECOND_CLICK, UserInput.TOUCH_SECOND_CLICK, KeyType.Reserved);
 	}
 
 	assign(key: string, event: UserInput, pos: KeyType) {
