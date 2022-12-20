@@ -504,7 +504,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	const backAccNone = backAccessoryType === 0 || backAccessoryType === -1;
 	const backAccBow = backAccessoryType === 1;
 	const chestAccessoryType = info.chestAccessory ? info.chestAccessory.type : -1;
-	const chestAccCoat = chestAccessoryType === 9;
+	const chestAccCoat = (chestAccessoryType === 9) || (chestAccessoryType === 12);
 	const hasChestAndBack = info.chestAccessory === undefined && (info.backAccessory === undefined || !backAccBow);
 	const hasSleeves = sleevedAccessory(info.chestAccessory);
 	const hasBackSleeves = sleevedBackAccessory(info.backAccessory);
@@ -612,7 +612,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 			flipped ? info.backHoovesRight : info.backHooves, backHoovesInFront, WHITE,
 			info.cmPalette, flipped && !!info.cmFlip, x + cmOffset.x, y + cmOffset.y);
 	}
-	if (!hasChestAndBack || !chestAccCoat) {
+	if (!(hasChestAndBack || chestAccCoat)) {
 		drawSet(batch, sprites.bodyExtrasBehind[body], info.bodyExtras, chestX, chestY, WHITE);
 	}
 	if (!wearsPants) {
