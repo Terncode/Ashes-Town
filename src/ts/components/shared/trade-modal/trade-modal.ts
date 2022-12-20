@@ -61,6 +61,7 @@ export class TradeModal implements OnInit, OnDestroy {
 		for (const sub of this.subscriptions) {
 			sub.unsubscribe();
 		}
+		this.game.onInterface.next(undefined);
 		this.notify.emit();
 	}
 	getColor(trade: DetailedTrade) {
