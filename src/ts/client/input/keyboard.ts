@@ -94,7 +94,7 @@ export class KeyboardController implements InputController {
 				code = this.stack.pop() || '';
 			}
 		}
-		if (!isKeyEventInvalid(e) && this.manager.emitRawKey(code, 0)) {
+		if (this.manager.emitRawKey(code, isKeyEventInvalid(e) ? -1 : 0)) {
 			e.preventDefault();
 			e.stopPropagation();
 		}

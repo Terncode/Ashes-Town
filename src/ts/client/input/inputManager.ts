@@ -145,14 +145,20 @@ export class InputManager {
 		}
 	}
 	emitRawKey(key: string, value: number): boolean {
+		const invalid = value === -1;
+		value = value === -1 ? 0 : value;
 		if (this.keybindHandler) {
 			return this.keybindHandler(key, value);
 		} else {
 			const inputs = this.keyMapper.getUserInput(key, !!value);
 			let returnValue = false;
 			for (const input of inputs) {
-				if (this.setValue(input, value)) {
-					returnValue = true;
+				if (invalid) {
+					this.state.set(input, value);
+				} else {
+					if (this.setValue(input, value)) {
+						returnValue = true;
+					}
 				}
 			}
 			return returnValue;
