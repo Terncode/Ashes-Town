@@ -174,6 +174,7 @@ export class Snow {
 	}
 	private addEntity(entity: EntityLife, region: Region) {
 		const entities = this.snowflakeMap.get(region) || [];
+		setPaletteManager(this.game.paletteManager);
 		if (!entities.includes(entity)) {
 			pushUniq(entities, entity);
 			addEntity(this.game[symGameMap], entity.entity);
@@ -182,6 +183,7 @@ export class Snow {
 		}
 	}
 	private removeEntity(entity: EntityLife, region: Region) {
+		setPaletteManager(this.game.paletteManager);
 		const entities = this.snowflakeMap.get(region) || [];
 		removeItem(entities, entity);
 		this.snowflakeMap.set(region, entities);
@@ -191,6 +193,7 @@ export class Snow {
 		}
 	}
 	private updateRegion(entity: EntityLife, region: Region) {
+		setPaletteManager(this.game.paletteManager);
 		const newRegion = getRegionGlobal(this.game[symGameMap], entity.entity.x, entity.entity.y - this.Y_OFFSET);
 		if (newRegion === region) {
 			return region;
