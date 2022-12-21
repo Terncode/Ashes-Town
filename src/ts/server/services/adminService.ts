@@ -69,18 +69,18 @@ export class AdminService {
 		this.accounts = new LiveList<Account>(db.Account, {
 			fields: [
 				'_id', 'updatedAt', 'createdAt', 'lastVisit', 'name', 'birthdate', 'origins', 'ignores', 'emails', 'note',
-				'counters', 'mute', 'shadow', 'ban', 'flags', 'roles', 'characterCount', 'supporterTier', 'supporter',
+				'counters', 'mute', 'shadow', 'ban', 'flags', 'roles', 'characterCount', 'supporterLevel', 'supporterFlags',
 				'supporterDeclinedSince', 'lastBrowserId', 'noteUpdated', 'alert', 'birthyear'
 			],
 			clean: ({
 				_id, createdAt, updatedAt, lastVisit, name, birthdate, origins, ignoresCount, emails, note, counters, mute,
-				shadow, ban, flags, roles, characterCount, supporterTier, supporter, supporterDeclinedSince, auths, noteUpdated,
+				shadow, ban, flags, roles, characterCount, supporterLevel, supporterFlags, supporterDeclinedSince, auths, noteUpdated,
 				alert, birthyear,
 			}) =>
 				({
 					_id, createdAt, updatedAt, lastVisit, name, birthdate, origins, ignoresCount: toInt(ignoresCount),
 					emails, note, counters, mute, shadow, ban, flags: toInt(flags), roles, birthyear,
-					characterCount: toInt(characterCount), supporterTier: toInt(supporterTier), supporter: toInt(supporter),
+					characterCount: toInt(characterCount), supporterTier: toInt(supporterLevel), supporter: toInt(supporterFlags),
 					supporterDeclinedSince, noteUpdated, alert,
 				}),
 			fix: account => {
@@ -147,12 +147,12 @@ export class AdminService {
 					oldAccount.alert = undefined;
 				}
 
-				if (newAccount.supporterTier === undefined) {
-					oldAccount.supporterTier = undefined;
+				if (newAccount.supporterLevel === undefined) {
+					oldAccount.supporterLevel = undefined;
 				}
 
-				if (newAccount.supporter === undefined) {
-					oldAccount.supporter = undefined;
+				if (newAccount.supporterFlags === undefined) {
+					oldAccount.supporterFlags = undefined;
 				}
 
 				this.updateOriginRefs(oldAccount);

@@ -1087,7 +1087,7 @@ export interface AccountData extends AccountDataExtra {
 }
 
 export interface SupporterData {
-	level: SupporterTierFlags;
+	level: SupporterLevel;
 	actualLevel: number;
 }
 
@@ -2652,7 +2652,7 @@ export interface LeftToggleSubscription {
 	toggled: boolean;
 }
 
-export const enum SupporterTierFlags {
+export const enum SupporterLevel {
 	None = 0,
 	Supporter0 = 1,
 	Supporter1 = 2,
@@ -2759,3 +2759,4 @@ export interface WeaponDamage {
 export interface DeathScreen {
 	message: string;
 }
+

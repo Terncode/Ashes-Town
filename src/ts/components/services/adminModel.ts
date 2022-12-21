@@ -7,8 +7,8 @@ import { DAY, MINUTE, SECOND } from '../../common/constants';
 import { AccountData, AccountCounters, InventoryObject } from '../../common/interfaces';
 import {
 	Account, Auth, Character, Origin, OriginInfo, Event, AdminState, UpdateOrigin, AccountFlags, IAdminServerActions,
-	FindPonyQuery, AuthUpdate, ItemCounts, SupporterFlags, GameServerSettings, Settings,
-	AccountState, MergeAccountData, FindAccountQuery, ClearOrignsOptions, OriginInfoBase, PonyIdDateName, Stats, BaseValues, ModsEventTypes as ModEventTypes, WorldPerfStats,
+	FindPonyQuery, AuthUpdate, ItemCounts, GameServerSettings, Settings,
+	AccountState, MergeAccountData, FindAccountQuery, ClearOrignsOptions, OriginInfoBase, PonyIdDateName, Stats, BaseValues, ModsEventTypes as ModEventTypes, WorldPerfStats, SupporterFlags,
 } from '../../common/adminInterfaces';
 import { ClientAdminActions } from '../../client/clientAdminActions';
 import { LiveCollection } from './liveCollection';
@@ -480,8 +480,8 @@ export class AdminModel {
 	setAccountFlags(accountId: string, flags: AccountFlags) {
 		return this.checkError(this.server.updateAccount(accountId, { flags }));
 	}
-	setSupporterFlags(accountId: string, supporter: SupporterFlags) {
-		return this.checkError(this.server.updateAccount(accountId, { supporter }));
+	setSupporterFlags(accountId: string, supporterFlags: SupporterFlags) {
+		return this.checkError(this.server.updateAccount(accountId, { supporterFlags }));
 	}
 	setAccountBanField(accountId: string, field: string, value: number) {
 		return this.checkError(this.server.updateAccount(accountId, { [field]: value }, banMessage(field, value)));

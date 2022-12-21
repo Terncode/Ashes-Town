@@ -665,3 +665,20 @@ export function isErrorAlike(errorQuestionMark: unknown): errorQuestionMark is {
 	}
 	return false;
 }
+
+// This function mutates array
+export function deduplicateInPlace<A = any>(array: A[]): A[] {
+	const monitoringSet = new Set<A>();
+	const removes: A[] = [];
+	for (let index = 0; index < array.length; index++) {
+		const element = array[index];
+		if (monitoringSet.has(element)) {
+			removes.push(element);
+		}
+		monitoringSet.add(element);
+	}
+	for (const remove of removes) {
+		removeItem(array, remove);
+	}
+	return array;
+}

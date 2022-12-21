@@ -4,7 +4,7 @@ import { compact } from 'lodash';
 import { DAY, MINUTE, ALERT_EXPIRES } from '../../../../common/constants';
 import { hasFlag, fromNow, toInt, setFlag } from '../../../../common/utils';
 import {
-	Account, AccountFlags, accountCounters, accountFlags, SupporterFlags, supporterFlags, BannedMuted, DuplicatesInfo
+	Account, AccountFlags, accountCounters, accountFlags, supporterFlags, BannedMuted, DuplicatesInfo, SupporterFlags
 } from '../../../../common/adminInterfaces';
 import { supporterData, storedSupporterLevel, getAge, isPastSupporter } from '../../../../common/adminUtils';
 import { AdminModel } from '../../../services/adminModel';
@@ -147,7 +147,7 @@ export class AccountInfo implements OnInit, OnChanges {
 
 		if (this.account.flags) {
 			return 'text-banned';
-		} else if (!counters && !this.account.supporter) {
+		} else if (!counters && !this.account.supporterFlags) {
 			return 'text-muted';
 		} else if (counters && ((counters.spam || 0) > 100 || (counters.swears || 0) > 10)) {
 			return 'text-alert';
@@ -242,13 +242,13 @@ export class AccountInfo implements OnInit, OnChanges {
 	}
 	// supporters
 	get hasSupporterInfo() {
-		return !!(this.account.supporterTier || this.account.supporter || this.account.supporterDeclinedSince);
+		return !!(this.account.supporterLevel || this.account.supporterFlags || this.account.supporterDeclinedSince);
 	}
 	get supporterClass() {
 		return supporterData(this.account) ? 'badge-success' : 'badge-warning';
 	}
 	get supporterTitle() {
-		const supporter = this.account.supporter!;
+		const supporter = this.account.supporterFlags!;
 		const flagSupporter = (supporter & SupporterFlags.SupporterMask) !== 0;
 		const levelSupporter = storedSupporterLevel(this.account);
 		const ignoreLevel = hasFlag(supporter, SupporterFlags.IgnoreSupporterLevel);
@@ -264,15 +264,15 @@ export class AccountInfo implements OnInit, OnChanges {
 	}
 	get supporterIcon() {
 		const hasLevel = storedSupporterLevel(this.account);
-		const hasIgnoreFlag = hasFlag(this.account.supporter, SupporterFlags.IgnoreSupporterLevel);
+		const hasIgnoreFlag = hasFlag(this.account.supporterFlags, SupporterFlags.IgnoreSupporterLevel);
 		const hasDeclined = !!this.account.supporterDeclinedSince;
 		return hasLevel ? faCertificate : ((hasIgnoreFlag || !hasDeclined) ? faFlag : faClock);
 	}
 	get hasAnySupporter() {
-		return (this.account.supporter! & SupporterFlags.SupporterMask) !== 0;
+		return (this.account.supporterFlags! & SupporterFlags.SupporterMask) !== 0;
 	}
 	get hasPastSupporter() {
-		return hasFlag(this.account.supporter, SupporterFlags.PastSupporter);
+		return hasFlag(this.account.supporterFlags, SupporterFlags.PastSupporter);
 	}
 	get supporterLevel() {
 		return supporterData(this.account)?.actualLevel || 0;
@@ -282,33 +282,33 @@ export class AccountInfo implements OnInit, OnChanges {
 		return level ? level : (isPastSupporter(this.account) ? 'P' : '');
 	}
 	isSupporter(level: number) {
-		return (this.account.supporter! & SupporterFlags.SupporterMask) === level;
+		return (this.account.supporterFlags! & SupporterFlags.SupporterMask) === level;
 	}
 	setSupporter(level: number) {
-		const supporter = (this.account.supporter! & ~SupporterFlags.SupporterMask) | level;
+		const supporter = (this.account.supporterFlags! & ~SupporterFlags.SupporterMask) | level;
 		this.model.setSupporterFlags(this.account._id, supporter);
 	}
 	hasSupporterFlag(value: SupporterFlags) {
-		return hasFlag(this.account.supporter, value);
+		return hasFlag(this.account.supporterFlags, value);
 	}
 	toggleSupporterFlag(value: SupporterFlags) {
-		this.model.setSupporterFlags(this.account._id, this.account.supporter! ^ value);
+		this.model.setSupporterFlags(this.account._id, this.account.supporterFlags! ^ value);
 	}
 	// past supporter
 	get isForcePastSupporter() {
-		return hasFlag(this.account.supporter, SupporterFlags.ForcePastSupporter);
+		return hasFlag(this.account.supporterFlags, SupporterFlags.ForcePastSupporter);
 	}
 	get isIgnorePastSupporter() {
-		return hasFlag(this.account.supporter, SupporterFlags.IgnorePastSupporter);
+		return hasFlag(this.account.supporterFlags, SupporterFlags.IgnorePastSupporter);
 	}
 	toggleForcePastSupporter() {
-		const has = hasFlag(this.account.supporter, SupporterFlags.ForcePastSupporter);
-		const supporter = setFlag(this.account.supporter, SupporterFlags.ForcePastSupporter, !has);
+		const has = hasFlag(this.account.supporterFlags, SupporterFlags.ForcePastSupporter);
+		const supporter = setFlag(this.account.supporterFlags, SupporterFlags.ForcePastSupporter, !has);
 		this.model.setSupporterFlags(this.account._id, supporter);
 	}
 	toggleIgnorePastSupporter() {
-		const has = hasFlag(this.account.supporter, SupporterFlags.IgnorePastSupporter);
-		const supporter = setFlag(this.account.supporter, SupporterFlags.IgnorePastSupporter, !has);
+		const has = hasFlag(this.account.supporterFlags, SupporterFlags.IgnorePastSupporter);
+		const supporter = setFlag(this.account.supporterFlags, SupporterFlags.IgnorePastSupporter, !has);
 		this.model.setSupporterFlags(this.account._id, supporter);
 	}
 }

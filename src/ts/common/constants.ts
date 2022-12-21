@@ -280,4 +280,7 @@ export const MOVING = {
 	sprint: 0.9
 } ;
 
+export const FETCH_TIMEOUT = 1000;
+export const SUPPORTER_LOG_LIMIT = 1000;
+
 export const TOSDate = 'June 11, 2021';

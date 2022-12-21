@@ -15,7 +15,7 @@ import {
 } from './db';
 import { assignAuth } from './authUtils';
 import { UserError } from './userError';
-import { system, logger } from './logger';
+import { logSystem, logger } from './logger';
 import { isActive, supporterData, isPastSupporter } from '../common/adminUtils';
 import { IClient } from './serverInterfaces';
 import { providers } from './oauth';
@@ -192,7 +192,7 @@ export async function findOrCreateAccount(auth: IAuth, profile: Profile, options
 
 	if (isNew) {
 		await account.save();
-		system(account._id, `created account "${account.name}"`);
+		logSystem(account._id, `created account "${account.name}"`);
 		checkNewAccount(account, options);
 	} else {
 		const { name, emails, lastVisit, lastUserAgent, lastBrowserId } = account;

@@ -7,7 +7,7 @@ import {
 import { oauthProviders } from '../../../client/data';
 import { Model } from '../../services/model';
 import { getProviderIcon } from '../../shared/sign-in-box/sign-in-box';
-import { faStar, faExclamationCircle, faSync } from '../../../client/icons';
+import { faStar, faExclamationCircle, faSync, faInfoCircle } from '../../../client/icons';
 import { definedLocalization } from '../../../client/gameUtils';
 import * as lang from '../../../client/localization/langApp';
 
@@ -21,6 +21,7 @@ export class Account implements OnInit, OnDestroy {
 	readonly refreshIcon = faSync;
 	readonly starIcon = faStar;
 	readonly alertIcon = faExclamationCircle;
+	readonly infoIcon = faInfoCircle;
 	readonly providers = oauthProviders.filter(p => !p.disabled);
 	readonly nameMinLength = ACCOUNT_NAME_MIN_LENGTH;
 	readonly nameMaxLength = ACCOUNT_NAME_MAX_LENGTH;
@@ -38,8 +39,8 @@ export class Account implements OnInit, OnDestroy {
 	accountSaved = false;
 	hides: HiddenPlayer[] | undefined = undefined;
 	page = 0;
-	constructor(private model: Model) {
-	}
+	constructor(private model: Model) {}
+
 	ngOnInit() {
 		const account = this.account!;
 		this.sites = account.sites && account.sites.map(toSocialSiteInfo);
@@ -132,4 +133,5 @@ export class Account implements OnInit, OnDestroy {
 	getLang(index: number) {
 		return definedLocalization.get(index);
 	}
+
 }

@@ -71,11 +71,11 @@ function adminMessage(accountId: ID, message: string) {
 	return formatMessage(accountId, '[admin]', message);
 }
 
-export function system(accountId: ID, message: string) {
+export function logSystem(accountId: ID, message: string) {
 	log(systemMessage(accountId, message));
 }
 
-export function admin(accountId: ID, message: string) {
+export function logAdmin(accountId: ID, message: string) {
 	log(adminMessage(accountId, message));
 }
 

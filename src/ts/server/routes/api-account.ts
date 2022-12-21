@@ -4,7 +4,7 @@ import {
 	createUpdateAccount, createRemoveSite, createUpdateSettings, createGetAccountCharacters, removeHide, getHides, getFriends
 } from '../api/account';
 import { findAccountSafe, findAuth, findAllCharacters, countAllVisibleAuths, IAccount } from '../db';
-import { system } from '../logger';
+import { logSystem } from '../logger';
 import { Settings, ServerConfig } from '../../common/adminInterfaces';
 
 export default function (server: ServerConfig, settings: Settings) {
@@ -13,9 +13,9 @@ export default function (server: ServerConfig, settings: Settings) {
 	const app = Router();
 
 	const getAccountCharacters = createGetAccountCharacters(findAllCharacters);
-	const updateAccount = createUpdateAccount(findAccountSafe, system);
+	const updateAccount = createUpdateAccount(findAccountSafe, logSystem);
 	const updateSettings = createUpdateSettings(findAccountSafe);
-	const removeSite = createRemoveSite(findAuth, countAllVisibleAuths, system);
+	const removeSite = createRemoveSite(findAuth, countAllVisibleAuths, logSystem);
 
 	app.post('/account-characters', offline, hash, validAccount, limit(60, 60), wrap(server, req =>
 		getAccountCharacters(req.user as IAccount)));

@@ -9,6 +9,10 @@ import { FriendData } from '../common/interfaces';
 import { replaceEmojis } from '../client/emoji';
 import { filterForbidden } from './characterUtils';
 import { filterName } from '../common/swears';
+import { isErrorAlike } from '../common/utils';
+import { MongoError } from 'mongodb';
+import { createReporter } from './reporter';
+import { server } from './config';
 
 //set('debug', true); // debug mongoose
 
@@ -113,7 +117,10 @@ const accountSchema = new Schema({
 	settings: { type: Schema.Types.Mixed, default: () => ({}) },
 	counters: { type: Schema.Types.Mixed, default: () => ({}) },
 	inventory: {type: Schema.Types.Mixed },
-	supporter: Number,
+
+	supporterLevel : Number,
+	supporterFlags: Number,
+
 	supporterLog: [logEntry],
 	supporterTotal: Number,
 	supporterDeclinedSince: Date,
@@ -484,3 +491,53 @@ export async function addHide(source: ID, target: ID, name: string) {
 		await HideRequest.create({ source, target, name, date: new Date() });
 	}
 }
+
+
+// TODO: create global error handler function
+export function dbCatch() {
+	return (error: any) => {
+		const errorReporter = createReporter(server).danger;
+		if (isErrorAlike(error)) {
+			const errorObj = error as any;
+			if (errorObj instanceof MongoError) {
+				errorReporter(errorObj.name, `${errorObj.code} ${errorObj.message}`);
+			} else if (errorObj instanceof Error || errorObj instanceof SyntaxError || errorObj instanceof RangeError) {
+				errorReporter(errorObj.name, `${errorObj.message}\n${errorObj.stack}`);
+			} else {
+				errorReporter(errorObj.name, `${errorObj.message}.\n${errorObj.stack}`);
+			}
+		} else {
+			errorReporter('Unknown error', `Variable dump: ${JSON.stringify(error)}`);
+		}
+	};
+}
+
+
+/*
+	Polyfilled mongoose types.
+	Remove them on update mongoose update
+
+	https://github.com/Automattic/mongoose/blob/master/types/index.d.ts
+*/
+
+declare class NativeDate extends Date { }
+
+export type _LeanDocument<T> = {
+    [K in keyof T]: LeanDocumentElement<T[K]>;
+  };
+export type LeanDocument<T> = Omit<_LeanDocument<T>, Exclude<keyof Document, '_id' | 'id' | '__v'> | '$isSingleNested'>;
+
+export type LeanDocumentElement<T> =
+T extends unknown[] ? LeanArray<T> : // Array
+  T extends Document ? LeanDocument<T> : // Subdocument
+	T;
+export type LeanArray<T extends unknown[]> = T extends unknown[][] ? LeanArray<T[number]>[] : LeanType<T[number]>[];
+
+export type LeanType<T> =
+0 extends (1 & T) ? T : // any
+  T extends TreatAsPrimitives ? T : // primitives
+	T extends Types.Subdocument ? Omit<LeanDocument<T>, '$isSingleNested' | 'ownerDocument' | 'parent'> :
+	  LeanDocument<T>; // Documents and everything else
+
+export type actualPrimitives = string | boolean | number | bigint | symbol | null | undefined;
+export type TreatAsPrimitives = actualPrimitives | NativeDate | RegExp | symbol | Error | BigInt | Types.ObjectId;

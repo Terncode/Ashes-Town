@@ -3,8 +3,8 @@ import { escape, escapeRegExp, startsWith, range, uniq, compact } from 'lodash';
 import { fromNow, toInt, hasFlag, compareDates, removeItem, includes } from './utils';
 import { DAY } from './constants';
 import {
-	Account, OriginInfo, Document, OriginRef, SupporterFlags, BannedMuted, AccountBase, LogEntry,
-	DuplicateResult, DuplicateBase, Duplicate, Auth, MergeInfo
+	Account, OriginInfo, Document, OriginRef, BannedMuted, AccountBase, LogEntry,
+	DuplicateResult, DuplicateBase, Duplicate, Auth, MergeInfo, SupporterFlags
 } from './adminInterfaces';
 import { hasRole } from './accountUtils';
 import { filterBadWordsPartial } from './swears';
@@ -306,7 +306,7 @@ export function createFilter2(showOnly: string): ((account: Account) => boolean)
 	} else if (showOnly === 'notes') {
 		return i => !!i.note;
 	} else if (showOnly === 'supporters') {
-		return i => !!(i.supporterTier || i.supporter || i.supporterDeclinedSince);
+		return i => !!(i.supporterLevel || i.supporterFlags || i.supporterDeclinedSince);
 	} else {
 		return undefined;
 	}
@@ -415,11 +415,11 @@ export function duplicatesCollector(duplicates: string[]) {
 }
 
 export function storedSupporterLevel(account: AccountBase<any>) {
-	return (account.supporterTier! & 0xf);
+	return (account.supporterLevel! & 0xf);
 }
 
 export function supporterData(account: AccountBase<any>): SupporterData | undefined {
-	const flags = account.supporter!;
+	const flags = account.supporterFlags!;
 	const ignore = hasFlag(flags, SupporterFlags.IgnoreSupporterLevel);
 	const levelSupporter = storedSupporterLevel(account);
 	const flagsSupporter = flags & 0xf;
@@ -434,7 +434,7 @@ export function supporterData(account: AccountBase<any>): SupporterData | undefi
 }
 
 export function isPastSupporter(account: AccountBase<any>) {
-	const flags = account.supporter!;
+	const flags = account.supporterFlags!;
 	return (hasFlag(flags, SupporterFlags.PastSupporter) || hasFlag(flags, SupporterFlags.ForcePastSupporter)) &&
 		!hasFlag(flags, SupporterFlags.IgnorePastSupporter);
 }

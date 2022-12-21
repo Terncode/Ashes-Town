@@ -6,6 +6,7 @@ import * as Logger from './logger';
 import { OriginInfo, ServerConfig } from '../common/adminInterfaces';
 import { getOrigin } from './originUtils';
 import { writeAuditLog } from './logger';
+import { server } from './config';
 
 const maxDescLength = 300;
 const maxExtendedDescriptionLen = 2048;
@@ -63,7 +64,7 @@ export function createReporter(server: ServerConfig, account?: ID, pony?: ID, or
 		log('warning', message, desc, undefined, undefined, truncate);
 
 		if (ignoreWarnings.indexOf(message) === -1) {
-			Logger.system(accountId, message);
+			Logger.logSystem(accountId, message);
 		}
 	};
 	const warnLog = (message: string) => {
@@ -82,10 +83,10 @@ export function createReporter(server: ServerConfig, account?: ID, pony?: ID, or
 				log('info', message, desc);
 			}
 
-			Logger.system(accountId, message);
+			Logger.logSystem(accountId, message);
 		},
 		systemLog = (message: string) => {
-			Logger.system(accountId, message);
+			Logger.logSystem(accountId, message);
 			DEVELOPMENT && Logger.logger.log(message);
 		},
 		setPony = (newPony: any) => {
@@ -124,3 +125,6 @@ export function createFromRequest(server: ServerConfig, req: Request, pony?: any
 	const origin = req ? getOrigin(req) : undefined;
 	return createReporter(server, account, pony, origin);
 }
+
+
+export const globalReporter = createReporter(server);
