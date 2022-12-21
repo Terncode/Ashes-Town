@@ -17,7 +17,7 @@
 						[canMove]="false"
 					)
 			.price.m-1.p-1([ngClass]="invChangeClass(-1)")
-				span {{getLang(lang.lCaps)}} {{ tradeData.receiver.price }}
+				span(translate="no") {{getLang(lang.lCaps)}} {{ tradeData.receiver.price }}
 					emote-box.m-1([emote]="moneyEmoji")
 		div.user-box([ngClass]="getConfirmationClass(tradeData.sender.confirmed)")
 			.row.m-2
@@ -35,7 +35,7 @@
 						)
 			.price.m-1.p-1
 				.p-1
-					span {{getLang(lang.lCaps)}} {{ tradeData.sender.price }}
+					span(translate="no") {{getLang(lang.lCaps)}} {{ tradeData.sender.price }}
 						emote-box.m-1([emote]="moneyEmoji")
 				money-buttons([(value)]="sendPrice")
 		.list-group
