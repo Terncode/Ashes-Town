@@ -145,8 +145,15 @@ const forbiddenNamesFilter = [
 	/[dgд][pр][o○о0σõø][4ч]/i, //masturbation
 	/[шw]лю[xх][aаáα@4åα]/i, //slut
 	/[шw]лю[шw][kĸкḱǩķⱪꝃḳƙḵᶄꝁꝅʞκᴋ][aаáα@4åα]/i, //slut
-	/[пnηɴñń][pр][o○о0σõø][cсćčçḉĉɕċƈȼ¢ς©ᴄ][tţțťтᴛ][иυuúŭǔûṷüǘǚǜǖṳụűȕùủưứựừửữȗūṻųᶙůũṹṵᴜ][tţțťтᴛ7][уy][tţțťтᴛ7]/i //prostitute
+	/[пnηɴñń][pр][o○о0σõø][cсćčçḉĉɕċƈȼ¢ς©ᴄ][tţțťтᴛ][иυuúŭǔûṷüǘǚǜǖṳụűȕùủưứựừửữȗūṻųᶙůũṹṵᴜ][tţțťтᴛ7][уy][tţțťтᴛ7]/i, //prostitute
+	/[хx][aаáα@4åαo○о0σõø][хx][o○о0σõø]л/i, //hohol
+	/[хx][aаáα@4åαo○о0σõø][хx]л[o○о0σõø]/i, //hohlo
+	/[хx][aаáα@4åαo○о0σõø][хx]л[ыьb]/i, //hohly
+	/[мmnηɴñń][aаáα@4åαo○о0σõø][cсćčçḉĉɕċƈȼ¢ς©ᴄ][kĸкḱǩķⱪꝃḳƙḵᶄꝁꝅʞκᴋ][aаáα@4åα]л/i //moskal
 ];
+//[tţțťтᴛ7][рp][aаáα@4åα][xх] //trah - страх
+//[wшvвb][aаáα@4åα][гrg][пnηɴñńhн][eе3єεęėëê€é][rгрp]/i, //wagner
+//[aаáα@4åα][z3з][o○о0σõø][wшvв]/i, //azov - газов, базовый, назови
 
 export function isForbiddenMessage(message: string): boolean {
 	return forbiddenMessageFilter.some(r => r.test(message));
