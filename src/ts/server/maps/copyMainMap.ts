@@ -1001,7 +1001,6 @@ export function createCopyMainMap(world: World): ServerMap {
 	add(plank()(110.63, 38.58));
 	add(shortPlank()(112.50, 38.58));
 	add(entities.plankShadow(111.46, 38.50));
-	add(entities.pierLeg(111.46, 38.50));
 
 	add(entities.collider3x1(110, 36));
 	add(entities.collider3x1(110, 39));

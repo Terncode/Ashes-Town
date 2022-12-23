@@ -1089,7 +1089,7 @@ export const invDuctTape = describeInventoryItem('duct_tape', { default: 'Duct t
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.misc3_ducttape,
+		sprite: sprites.mischeld1_ducttape,
 	}
 });
 export const invBlowtorch = describeInventoryItem('blowtorch', { default: 'Blowtorch', ru: 'Паяльник'}, {
@@ -1097,7 +1097,7 @@ export const invBlowtorch = describeInventoryItem('blowtorch', { default: 'Blowt
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.misc3_blowtorch,
+		sprite: sprites.mischeld1_blowtorch,
 	}
 });
 export const invRose = describeInventoryItem('rose', { default: 'Rose', ru: 'Роза'}, {
@@ -1292,7 +1292,7 @@ export const invExtinguisher = describeInventoryItem('extinguisher', { default: 
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.heldmisc1_extinguisherheld,
+		sprite: sprites.mischeld1_extinguisherheld,
 	}
 });
 export const invClipboard = describeInventoryItem('clipboard', { default: 'Clipboard', ru: 'Планшет'}, {

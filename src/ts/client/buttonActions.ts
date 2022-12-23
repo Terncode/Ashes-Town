@@ -896,8 +896,8 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 								break;
 							}
 							case 'switch-misc': {
-								const palette = mockPaletteManager.addArray(sprites.heldmisc1_heldMedkit.palettes![0]);
-								batch.drawSprite(sprites.heldmisc1_heldMedkit.color, WHITE, palette, 3, 3);
+								const palette = mockPaletteManager.addArray(sprites.mischeld1_heldMedkit.palettes![0]);
+								batch.drawSprite(sprites.mischeld1_heldMedkit.color, WHITE, palette, 3, 3);
 								break;
 							}
 							case 'switch-edibles': {
