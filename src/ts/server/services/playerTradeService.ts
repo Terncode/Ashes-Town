@@ -56,7 +56,7 @@ export class PlayerTradeService {
 	}
 	requestTrade(client: IClient, target: IClient) {
 		if (target === client) {
-			client.reporter.warn('Attempting to trade with self');
+			client.reporter.warn('Player trade: Attempting to trade with self');
 			return;
 		}
 
@@ -93,7 +93,7 @@ export class PlayerTradeService {
 			client.localization.get(lSentTradeRequest).replace(/\$NAME/g, target.pony.name || '');
 
 		saySystem(client, message);
-		client.reporter.systemLog(`Trade request to sent to [${target.accountId}]`);
+		client.reporter.systemLog(`Player trade: Trade request to sent to [${target.accountId}]`);
 	}
 
 	private getRefusal(client: IClient, target: IClient): string | undefined {
@@ -151,7 +151,7 @@ export class PlayerTradeService {
 					}
 				}
 			} else {
-				throw new Error('Invalid inventory pointer');
+				throw new Error('Player trade: Invalid inventory pointer');
 			}
 		}
 		while (items.length < TRADE_SLOTS) {
@@ -297,7 +297,7 @@ export class PlayerTradeService {
 					const receiverPlayerTrader2 = [trade.player0, trade.player1].find(player => player.client.accountId !== client.accountId)!;
 					return [trade, tradeId, requesterPlayerTrader, receiverPlayerTrader2];
 				} else {
-					client.reporter.mod.other('Trade tampering detected!');
+					client.reporter.mod.other('Player trade: Trade tampering detected!');
 				}
 			}
 		}
@@ -309,11 +309,12 @@ export class PlayerTradeService {
 		if (tradeObj) {
 			const [trade, tradeId, playerTracker] = tradeObj;
 			if (price < 0) {
-				client.reporter.mod.other('Attempted to set negative trade price!');
+				client.reporter.mod.other('Player trade: Attempted to set negative trade price!');
 				return;
 			}
-			if (price > client.money.get()) {
-				client.reporter.mod.other('Attempted to price that it does not have!');
+			const have = client.money.get();
+			if (price > have) {
+				client.reporter.mod.other(`Player trade: Attempted to set price that they do not have! ${price} > ${have}`);
 				client.money.set(client.money.get()); // correcting
 				return;
 			}
@@ -360,13 +361,13 @@ export class PlayerTradeService {
 				// check player calculate hash with server calculated hash to ensure player is trading data is sync with server
 				if (serverHash === hash) {
 					playerTrade.confirmed = value;
-					client.reporter.systemLog(`[PLAYER TRADE CONFIRMED]`);
+					client.reporter.systemLog(`Player trade: Confirmed`);
 				} else {
-					client.reporter.systemLog('[PLAYER CONFIRMATION ERROR] mismatch hash');
+					client.reporter.systemLog('Player trade: Error (mismatch hash)');
 				}
 			} else {
 				playerTrade.confirmed = value;
-				client.reporter.systemLog('[PLAYER TRADE REJECTED]');
+				client.reporter.systemLog('Player trade: Rejected');
 			}
 
 			this.updateInterface(id);
@@ -386,8 +387,8 @@ export class PlayerTradeService {
 	private failTrade(tradeTracker: TradeTracker, serverMessage: string, player0Msg?: LocaleIndex | string, player2Msg?: LocaleIndex | string) {
 		const player0C = tradeTracker.player0.client;
 		const player1C = tradeTracker.player1.client;
-		player0C.reporter.systemLog(`User trade [${player1C.accountId}] failed: ${serverMessage}`);
-		player1C.reporter.systemLog(`User trade [${player0C.accountId}] failed: ${serverMessage}`);
+		player0C.reporter.systemLog(`Player trade: [${player1C.accountId}] failed: ${serverMessage}`);
+		player1C.reporter.systemLog(`Player trade: [${player0C.accountId}] failed: ${serverMessage}`);
 		this.closeInteract(player0C);
 		this.closeInteract(player1C);
 		saySystem(player0C, player0Msg ? useLocale(player0Msg, player0C.localization) : useLocale(lTradeFailed, player0C.localization));
@@ -410,8 +411,8 @@ export class PlayerTradeService {
 			return;
 		}
 
-		player0C.reporter.systemLog(`Executing user trade with [${player1C.accountId}]`);
-		player1C.reporter.systemLog(`Executing user trade with [${player0C.accountId}]`);
+		player0C.reporter.systemLog(`Player trade: executing user trade with [${player1C.accountId}]`);
+		player1C.reporter.systemLog(`Player trade: executing user trade with [${player0C.accountId}]`);
 
 
 		let player0NewMoney = player0C.money.get() - tradeTracker.player0.price;
@@ -470,8 +471,8 @@ export class PlayerTradeService {
 			}
 		}
 
-		player0C.reporter.systemLog(`Traded with ${player1C.accountId} items: ${items0str} and caps: ${tradeTracker.player1.price}`);
-		player1C.reporter.systemLog(`Traded with ${player0C.accountId} items: ${items1str} and caps: ${tradeTracker.player0.price}`);
+		player0C.reporter.systemLog(`Player trade: Traded with ${player1C.accountId} items: ${items0str} and caps: ${tradeTracker.player1.price}`);
+		player1C.reporter.systemLog(`Player trade: Traded with ${player0C.accountId} items: ${items1str} and caps: ${tradeTracker.player0.price}`);
 		player0C.inventory.save(player0Inv);
 		player1C.inventory.save(player1Inv);
 		player1C.money.set(player1NewMoney);
@@ -493,7 +494,7 @@ export class PlayerTradeService {
 		for (let i = 0; i < pointers.length; i++) {
 			const pointer = pointers[i];
 			if (pointer.count <= 0) {
-				client.reporter.mod.other(`Sent invalid item pointer ${pointer}[${i}]`);
+				client.reporter.mod.other(`Player trade: Sent invalid item pointer ${pointer}[${i}]`);
 				return false;
 			}
 			if (pointer.selfIndex < 0 || pointer.selfIndex > TRADE_SLOTS) {
@@ -505,7 +506,7 @@ export class PlayerTradeService {
 			}
 			item.quantity -= pointer.count;
 			if (item.quantity < 0) {
-				client.reporter.mod.other(`Sent invalid item pointer ${JSON.stringify(pointer, null, 2)}`);
+				client.reporter.mod.other(`Player trade: Sent invalid item pointer ${JSON.stringify(pointer, null, 2)}`);
 			}
 			if (item.quantity === 0) {
 				inventory.items[pointer.index] = null;
@@ -516,7 +517,7 @@ export class PlayerTradeService {
 
 	private rejectInvitation(id: number, sender: IClient, receiver: IClient) {
 		this.clearExpiration(id);
-		sender.reporter.systemLog(`Sent trade request rejected`);
+		sender.reporter.systemLog(`Player trade: Sent trade request rejected`);
 		const message = receiver.pony.nameBad ?
 		sender.localization.get(lSentTradeRejectBadName) :
 		sender.localization.get(lSentTradeReject).replace(/\$NAME/g, receiver.pony.name || '');
@@ -532,7 +533,7 @@ export class PlayerTradeService {
 		const timer = this.expirations.get(requestId);
 
 		if (timer === undefined) {
-			DEVELOPMENT && console.error(`Request ${requestId} has no expiration`);
+			DEVELOPMENT && console.error(`Player trade: Request ${requestId} has no expiration`);
 			return;
 		}
 
