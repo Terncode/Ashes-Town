@@ -243,7 +243,7 @@ export class SettingsModal implements OnInit, OnDestroy {
 		const account = { ...this.account, actions: undefined };
 		const browser = this.browser;
 		const data = JSON.stringify({ account, browser });
-		saveAs(new Blob([data], { type: 'text/plain;charset=utf-8' }), `pony-town-settings.json`);
+		saveAs(new Blob([data], { type: 'text/plain;charset=utf-8' }), `ashes-town-settings.json`);
 	}
 	async import(file: File | undefined) {
 		if (file) {
