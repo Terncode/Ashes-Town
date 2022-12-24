@@ -45,7 +45,6 @@ import { ChaserBehavior, DeadlyChaseNPC, Spawnable } from '../npc/npcUtils/deadl
 import { createDummyAI } from '../npc/npcUtils/dummyAI';
 import { PathFinder } from '../npc/npcUtils/pathFinder';
 import { createFollowNpc } from '../npc/npcUtils/followAI';
-import { createNPCMuffinTime } from '../npc/NPCMuffinTime';
 import { getNextToyOrExtra } from '../toys';
 import { encodeIntractableInterface, INTERACTION_CLOSE } from '../../common/encoders/interactableEncoder';
 import { createNpc } from '../npc/npcUtils/npcUtils';
@@ -418,14 +417,8 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		entities.forEach(e => add(e));
 	};
 
-	const createFoodTrader = (x: number, y: number) => {
-		add(createNPCMuffinTime(x, y, map, world));
-	};
-
-
 	createInventoryTrader(42, 29);
 	createCustomTrader(45, 29);
-	createFoodTrader(51, 29);
 
 	// function donateCaps(_: any, client: IClient) {
 	// 	if (client.account.state && client.account.state.caps) {
