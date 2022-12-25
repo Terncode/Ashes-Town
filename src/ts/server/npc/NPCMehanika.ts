@@ -19,9 +19,24 @@ export const mehanikaDialogues: SpeechDialogueDesc = {
 		[
 			{ message: 'Hmm.', type: MessageType.NPC},
 		],
-		//[
-		//	{ message: 'You wouldn\'t sell me food from these walkin\' stinky zombies, would you?', type: MessageType.NPC, rare: 100}, // super rare
-		//],
+		[
+			{ message: 'Arr zerr fings you kan\'t fiks viva duck teip?', type: MessageType.NPC},
+			{ message: 'O\' a blu toch?', type: MessageType.NPC},
+		],
+		[
+			{ message: 'Saved my drroog viva duck teip once,', type: MessageType.NPC},
+			{ message: 'One piz as a bandaj,', type: MessageType.NPC},
+			{ message: 'One piz as a turrnicket.', type: MessageType.NPC},
+		],
+		[
+			{ message: 'Up grraid o\' rrepairr?', type: MessageType.NPC},
+			{ message: 'Vsyo zaherrachim...', type: MessageType.NPC},
+			{ message: 'Viva blu duck teip!', type: MessageType.NPC},
+			{ message: 'Hahahahah', type: MessageType.NPC},
+		],
+		[
+			{ message: 'Trrast me, amma enginea!', type: MessageType.NPC, rare: 100}, // super rare
+		],
 	],
 	maxTime: 360, // seconds
 	minTime: 180, //
