@@ -2490,12 +2490,12 @@ const giftPickable = mixPickable(32, 53);
 const giftOffsetX = 7;
 const giftOffsetY = 15;
 const giftCol = mixColliderRounded(-10, -3, 17, 8, 5);
-export const gift1 = doodad(n('gift-1'), sprites.gift_1, giftOffsetX, giftOffsetY, 0,
+export const gift1 = doodad(n('gift-1'), sprites.gift_1, giftOffsetX, giftOffsetY, 4, //has toys
 	giftInteractive,
 	giftPickable,
 	mixFlags(EntityFlags.Usable), giftCol);
 
-export const gift2 = doodad(n('gift-2'), sprites.gift_2, giftOffsetX, giftOffsetY, 0,
+export const gift2 = doodad(n('gift-2'), sprites.gift_2, giftOffsetX, giftOffsetY, 4,  //has toys
 	giftInteractive,
 	giftPickable,
 	mixFlags(EntityFlags.Usable), giftCol);
@@ -2507,6 +2507,15 @@ export const gift3 = doodad(n('gift-3'), sprites.gift_2, giftOffsetX, giftOffset
 export const gift4 = doodad(n('gift4'), sprites.gift_1, 7, 12, 2, giftCol);
 export const gift4NoCol = doodad(n('gift4NoCol'), sprites.gift_1, 7, 12, 2);
 
+export const gift5 = doodad(n('gift-5'), sprites.gift_1, giftOffsetX, giftOffsetY, 0,
+	giftInteractive,
+	giftPickable, 
+	mixFlags(EntityFlags.Usable), giftCol);
+
+export const gift6 = doodad(n('gift-6'), sprites.gift_2, giftOffsetX, giftOffsetY, 0,
+	giftInteractive,
+	giftPickable,
+	mixFlags(EntityFlags.Usable), giftCol);
 // confetti gun
 
 const confettiInteractive = mixInteract(-9, -15, 18, 20, 1.5);
@@ -3151,7 +3160,10 @@ export const radroachDeath = createMirror(
 	registerMix(n('radroachDeath'), mixAnimation(sprites.radroach_death, 12, 12, 17, {repeat: false}), mixFlags(EntityFlags.StaticY)),
 	registerMix(n('radroachDeath-m'), mixAnimation(sprites.radroach_death, 12, 12, 17, {repeat: false, flipped: true}), mixFlags(EntityFlags.StaticY)),
 );
-
+export const radroachXmas = registerMix(n('radroachXmas'),
+	mixAnimation(sprites.radroachXmas, 14, 13, 13, {
+		animations: [radroachStill, radroachWalk, radroachHeadIdle, radroachWingsIdle],
+	}));
 //stablekitty
 export const enum StableKittyAnimation {
 	Still = 0,
@@ -7316,6 +7328,12 @@ export const xmasTreeTiny2 = doodad(n('xmasTreeTiny2'), sprites.xmasTreeTiny_1, 
 export const xmasTreeTiny3 = doodad(n('xmasTreeTiny3'), sprites.xmasTreeTiny_1, 11, 40, 2, xmasTreeTinyCollider);
 export const xmasDeadRanger = doodad(n('xmasDeadRanger'), sprites.xmas_deadguy, 49, 32, 0, mixFlags(EntityFlags.StaticY), mixColliderRounded(-52, -8, 61, 16, 5));
 
+export const xmasPingPongGifts = doodad(n('xmasPingPongGifts'), sprites.xmas_PingPongGifts, 20, 17, 0,
+	mixInteract(-23, -9, 48, 57, 2),
+	mixFlags(EntityFlags.Interactive), mixOrder(1),
+	mixLightSprite(sprites.light_xmas_PingPongGifts, WHITE, 20, 17));
+export const xmasPingPongGiftsSign = doodad(n('xmasPingPongGiftsSign'), sprites.xmas_PingPongGiftsSign, 8, 42, 0,
+	mixLightSprite(sprites.light_xmas_PingPongGiftsSign, WHITE, 8, 42));
 
 export const testmap = doodad(n('testmap'), sprites.dev_testmap, 44, 124, 0, mixLightSprite(sprites.testmap_lights, WHITE, 44, 124), mixLight(0x916a32ff, 0, 0, 384, 288), mixOrder(5));
 //export const sewersManholeLight = registerMix(n('sewersManholeLight'),

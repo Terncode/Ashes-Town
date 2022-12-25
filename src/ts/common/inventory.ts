@@ -1454,10 +1454,21 @@ export const invBandagesDirty = describeInventoryItem('bandages_dirty', { defaul
 });
 
 // previous state counters
-export const invGift = describeInventoryItem('gift', { default: 'Gift', ru: 'Подарок'}, {
+//toys
+export const invGift = describeInventoryItem('gift', { default: '🎄 Gift (toy)', ru: '🎄 Подарок (игрушка)'}, {
 	holdableType: [entities.gift2.type, entities.gift1.type],
 	invAction: InvAction.Hold,
-	maxQuantity: 64,
+	maxQuantity: 8,
+	icon: {
+		sprite: sprites.gift_1,
+		palletIndex: 3
+	}
+});
+//weapons
+export const invGiftWeapons = describeInventoryItem('gift-weapons', { default: '🎄 Gift (weapon)', ru: '🎄 Подарок (оружие)'}, {
+	holdableType: [entities.gift6.type, entities.gift5.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 8,
 	icon: {
 		sprite: sprites.gift_1,
 	}
@@ -1741,7 +1752,6 @@ export const invMedicineCarex = describeInventoryItem('medicine_carex', { defaul
 });
 //lightsprites:
 //TODO: xmasweapons
-//!BROKEN: both flares (inventory seem to be picking random frames for the normal sprite thus mismatching the light sprite), nukaSign and sparkleSign often render as messy colors when dropped
 
 //DONE: plasma_pistol, lantern, crystal, lantern, cigar2, crystal_lantern, crystal, chemlights
 

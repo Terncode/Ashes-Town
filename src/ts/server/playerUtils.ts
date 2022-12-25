@@ -715,9 +715,13 @@ export function interactWith(client: IClient, target: ServerEntity | undefined) 
 export function useHeldItem(client: IClient) {
 	const hold = client.pony.options!.hold || 0;
 
-	// if (isGift(hold)) {
-	// 	openGift(client);
-	// }
+	 if (isGift(hold)) {
+	 	openGift(client);
+	 }
+
+	 if (isGiftWeapons(hold)) {
+		openGiftWeapons(client);
+	}
 
 	if (isConfettiGun(hold)) {
 		shootConfetti(client);
@@ -944,45 +948,53 @@ export function makeSober(entity: ServerEntity) {
 }
 
 export function openGift(_client: IClient) {
-	//const options = client.pony.options || {};
+	/*const options = client.pony.options || {};
 
-	// if (isGift(options.hold)) {
-	// 	let toyType = 0;
+	 if (isGift(options.hold)) {
+	 	let toyType = 0;
 
-	// 	do {
-	// 		toyType = sample(toyTypes)!;
-	// 	} while (toyType === options.toy);
+	 	do {
+	 		toyType = sample(toyTypes)!;
+	 	} while (toyType === options.toy);
 
-	// 	sendAction(client.pony, Action.PresentPoof);
-	// 	unholdItem(client.pony);
-	// 	setTimeout(() => holdToy(client.pony, toyType), 200);
+	 	sendAction(client.pony, Action.PresentPoof);
+	 	unholdItem(client.pony);
+	 	setTimeout(() => holdToy(client.pony, toyType), 200);
 
-	// 	const state = client.account.state || {};
+	 	const state = client.account.state || {};
 
-	// 	if (!hasToyUnlocked(toyType, state.toys)) {
-	// 		updateAccountState(client.account, state => {
-	// 			state.toys = unlockToy(toyType, state.toys);
-	// 		});
-	// 	}
-	// }
+	 	if (!hasToyUnlocked(toyType, state.toys)) {
+	 		updateAccountState(client.account, state => {
+	 			state.toys = unlockToy(toyType, state.toys);
+	 		});
+	 	}
+	 }
 
-	//if (client.account.state && client.account.state.gifts !== undefined && client.account.state.gifts > 1) {
-	//	holdItem(client.pony, entities.gift2.type);
-	//}
+	if (client.account.state && client.account.state.gifts !== undefined && client.account.state.gifts > 1) {
+		holdItem(client.pony, entities.gift2.type);
+	}
 
-	// if (client.account.state && client.account.state.gifts) {
-	// 	let count = 0;
-	// 	const { collected, total } = getCollectedToysCount(client);
+	 if (client.account.state && client.account.state.gifts) {
+	 	let count = 0;
+	 	const { collected, total } = getCollectedToysCount(client);
 		
-	// 	updateAccountState(client.account, state => state.gifts = count = Math.max(0, toInt(state.gifts) - 1));
-	// 	saySystem(client, `${count} 🎁 | ${collected}/${total} toys`);
-	// }
+	 	updateAccountState(client.account, state => state.gifts = count = Math.max(0, toInt(state.gifts) - 1));
+	 	saySystem(client, `${count} 🎁 | ${collected}/${total} toys`);
+	 }*/
+}
+export function openGiftWeapons(_client: IClient) {
+
 }
 
-const giftTypes = [entities.gift2.type];
+const giftWeaponsTypes = [entities.gift1.type, entities.gift2.type];
+const giftTypes = [entities.gift3.type];
+//const xmasWeapons = [entities.xmasstopsign.type, entities.xmasknifeSpear.type, entities.xmasgolfclub.type, entities.xmascandystick1.type, entities.xmascandystick1.type, entities.baseballbatxmas.type, entities.xmashockeystick.type]
 
 export function isGift(type: number | undefined) {
 	return type !== undefined && includes(giftTypes, type);
+}
+export function isGiftWeapons(type: number | undefined) {
+	return type !== undefined && includes(giftWeaponsTypes, type);
 }
 
 // confetti guna

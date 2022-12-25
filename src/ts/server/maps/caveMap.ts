@@ -2,7 +2,7 @@ import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators, createAnimatedSkeleton, createBloatSprite } from '../mapUtils';
+import { addSpawnPointIndicators, createAnimatedSkeleton, createBloatSprite, createPingPongGifts } from '../mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { TileType, MapType, Holiday, ServerFlags, WallType, Season } from '../../common/interfaces';
 import { rect } from '../../common/rect';
@@ -12,8 +12,8 @@ import { WallController } from '../controllers/wallController';
 import { /*createBoxOfLanterns, */ createCoolDownGive } from '../controllerUtils';
 //import { holdItem } from '../playerUtils';
 import { hasFlag, point } from '../../common/utils';
-import { setEntityAnimation } from '../entityUtils';
-import { ParticleRadiationAnimation } from '../../common/entities';
+import { setEntityAnimation, setEntityName } from '../entityUtils';
+import { ParticleRadiationAnimation, RadroachAnimation } from '../../common/entities';
 import { random } from 'lodash';
 import { caveElevator } from '../mapBuildings';
 import { SECOND, MINUTE } from '../../common/constants';
@@ -21,18 +21,41 @@ import { spawnGhoul } from '../serverUtils';
 import { lDeathOutOfBounds } from '../localization/langMisc';
 import { createNPCPingPong } from '../npc/NPCPingPong';
 import { killPlayer } from '../playerUtils';
+import { pingPongGiftsTradeItems } from '../tradeItems';
 //import { definedLocalization } from '../../client/gameUtils';
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'cave2.json'), 'utf8'));
 
 
 function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 	const isHalloween = holiday === Holiday.Halloween;
+	const isChristmas = holiday === Holiday.Christmas;
+	const isNewYears = holiday === Holiday.NewYears;
 
 	function add(entity: ServerEntity) {
 		entity.serverFlags! |= ServerFlags.Seasonal;
 		return world.addEntity(entity, map);
 	}
+	const addRadroachXmas = (x: number, y: number) => {
+		const entity = add(entities.radroachXmas(x, y));
+		setEntityName(entity, 'Guard');
+		let delay = 5;
 
+		entity.serverUpdate = delta => {
+			delay -= delta;
+
+			if (delay < 0) {
+				const rand = Math.random();
+
+				if (rand < 0.5) {
+					setEntityAnimation(entity, RadroachAnimation.Still);
+					delay = random(5, 10, true);
+				} else {
+					setEntityAnimation(entity, RadroachAnimation.WingsIdle);
+					delay = random(15, 20, true);
+				}
+			}
+		};
+	};
 	if (!isHalloween) {
 		add(entities.deadPony(14.0625, 6.625));
 	}
@@ -60,6 +83,25 @@ function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 		add(entities.jacko90(38.46875, 26));
 	} else {
 		add(entities.posterPinkie(22, 19.5));
+	}
+
+	if(isChristmas || isNewYears) {
+		add(entities.table2metal(20.6875, 13.375));
+		addRadroachXmas(21.09375, 14.125);
+		createPingPongGifts(20.6875, 13.375, world, map, pingPongGiftsTradeItems);
+		add(entities.xmasPingPongGiftsSign(20.6875, 13.375));
+		add(entities.saloonLogoLightYellow(21.5, 13.875));
+		add(entities.saloonLogoLightYellow(21.46875, 14.625));
+		add(entities.saloonLogoLightYellow(21.65625, 15));
+		add(entities.saloonLogoLightBlue(20.40625, 12.125));
+		add(entities.saloonLogoLightYellow(21.15625, 11.5));
+		add(entities.saloonLogoLightGreen(21.3125, 12.125));
+		add(entities.saloonLogoLightYellow(20.5, 13.375));
+		add(entities.saloonLogoLightYellow(20.5, 13.375));
+	} else {
+		add(entities.chemlightGreen(20.875, 14));
+		add(entities.benchMetal2(21.375, 15));
+		add(entities.toytraderToy3(20.5, 15));
 	}
 }
 
@@ -783,7 +825,6 @@ export function createCaveMap(world: World): ServerMap {
 
 	add(entities.chemlightBlue(13.78125, 13.5));
 	add(entities.chemlightRed(17.625, 15));
-	add(entities.chemlightGreen(20.875, 14));
 
 	add(entities.bed2Right(21.5, 10.2));
 	add(entities.posterVictoryTall(21.125, 10.375));
@@ -844,10 +885,6 @@ export function createCaveMap(world: World): ServerMap {
 
 	add(entities.toytraderToy1(20.53125, 13.25));
 	add(entities.toytraderToy2(21.9375, 14.125));
-	add(entities.toytraderToy3(20.5, 15));
-
-
-	add(entities.benchMetal2(21.375, 15));
 
 
 	function railsH(x: number, y: number, length: number) {
