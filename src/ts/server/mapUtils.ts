@@ -950,6 +950,25 @@ export function createVendingMachine(x: number, y: number, type: 'left' | 'right
 	}
 }
 
+const lPingPongGifts = DefinedLocalization.define({
+	default: 'Gifts',
+	ru: 'Подарки',
+});
+export function createPingPongGifts(x: number, y: number, world: World, map: ServerMap, tradeDescription?: TradeDescription[]) {
+	let vendingEntity = entities.xmasPingPongGifts;
+
+	const vending = world.addEntity(vendingEntity(x, y), map);
+	setEntityName(vending, 'Gifts');
+
+
+	if (tradeDescription) {
+		const traderMethods = createTrade(x, y, map);
+		traderMethods.updateTrades(tradeDescription, lPingPongGifts);
+
+		vending.interact = (_, c) => openClientTrade(c, traderMethods.trader);
+	}
+}
+
 interface SkeletonState {
 	state: AnimatedSkeletonAnimation;
 	percentage: number;
