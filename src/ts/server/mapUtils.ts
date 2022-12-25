@@ -1,8 +1,8 @@
-import { ServerEntity, ServerMap, IClient, CreateEntityDescription } from './serverInterfaces';
+import { ServerEntity, ServerMap, IClient, CreateEntityDescription, EntityUpdateBase } from './serverInterfaces';
 import { World } from './world';
-import { Rect, SignEntityOptions, MessageType, CreateEntityMethod, PonyOptions, Point, ServerFlags, Entity, MapFlags, CreateMirrorEntity } from '../common/interfaces';
+import { Rect, SignEntityOptions, MessageType, CreateEntityMethod, PonyOptions, Point, ServerFlags, Entity, MapFlags, CreateMirrorEntity, UpdateFlags, TileType } from '../common/interfaces';
 import { roundPosition } from '../common/positionUtils';
-import { getRegionGlobal, isEntityInBounds } from '../common/worldMap';
+import { getRegionGlobal, getTile, isEntityInBounds } from '../common/worldMap';
 import { /*getEntityType, */ AnimatedSkeletonAnimation, landmineAnimation, stableDoorAlarmAnimation, stableDoorAnimation } from '../common/entities';
 import { addEntityToRegion, getRegionTiles, removeEntityFromRegion } from './serverRegion';
 import * as entities from '../common/entities';
@@ -10,11 +10,11 @@ import { updateTileIndices } from '../client/tileUtils';
 import { generateRegionCollider, generateRegionWalkableMap } from '../common/region';
 import { PONY_TYPE, tileWidth, tileHeight, REGION_SIZE, MAX_HEALTH, MINUTE, SECOND } from '../common/constants';
 import { sayTo, saySystem } from './chat';
-import { setEntityName, updateEntityVelocity, setEntityAnimation, stopMoving } from './entityUtils';
-import { includes, hasFlag, distanceXY, pushUniq, removeItem } from '../common/utils';
+import { setEntityName, updateEntityVelocity, setEntityAnimation, stopMoving, pushUpdateEntityToClient } from './entityUtils';
+import { includes, hasFlag, distanceXY, pushUniq, removeItem, delay, point } from '../common/utils';
 import { holdItem, killPlayer, teleportTo } from './playerUtils';
 import { random, sample, clamp, noop } from 'lodash';
-import { findEntities } from './serverMap';
+import { findEntities, setTile } from './serverMap';
 import { randomPosition } from './controllers/collectableController';
 import { bloatSpriteAnimation, RadroachAnimation, DogBrightAnimation, StableKittyAnimation, StableKittyXmasAnimation } from '../common/entities';
 import { UpdateController } from './controllers';
@@ -1188,4 +1188,159 @@ export function createLandmine(x: number, y: number, map: ServerMap, add: (entit
 		}
 	};
 	createLandMineTriggerZone();
+}
+
+export async function effectEntity(entity: ServerEntity, map: ServerMap, world: World, lifetime: number) {
+	world.addEntity(entity, map);
+	await delay(lifetime);
+	world.removeEntity(entity, map);
+}
+
+interface CountDownSign {
+	entity: ServerEntity;
+    reset: () => void;
+    pause: () => void;
+    resume: () => void;
+	setTime: (time: number) => void;
+	setText: (text: string) => void;
+}
+
+export function formatSeconds(second: number) {
+	const SECOND = 1;
+	const MINUTE = SECOND * 60;
+	const HOUR = MINUTE * 60;
+	const DAY = HOUR * 24;
+
+	second = Math.ceil(second);
+	if (second > DAY) {
+		const d = Math.ceil(second / DAY) - 1;
+		return `${d} day${second > 1 ? 's' : ''}`;
+	}
+	if (second > HOUR) {
+		const h = Math.ceil(second / HOUR) - 1;
+		return `${h} hours${second > 1 ? 's' : ''}`;
+	}
+	if (second > MINUTE) {
+		const m = Math.ceil(second / MINUTE) - 1;
+		return `${m} minute${second > 1 ? 's' : ''}`;
+	}
+	return `${second} second${second > 1 ? 's' : ''}`;
+}
+
+export function createCountDownSign(x: number, y: number, seconds: number, map: ServerMap, world: World, onTrigger: (obj: CountDownSign) => void, update?: (obj: CountDownSign, delta: number, now: number) => void) {
+
+	const sign = world.addEntity(entities.sign(x, y), map);
+	let currentTime = seconds;
+	let paused = false;
+
+
+	let signMessage = '';
+	const setText = (text: string) =>{
+		if (text !== signMessage) {
+			setEntityName(sign, signMessage);
+
+			if (sign.region) {
+				const update: EntityUpdateBase = {
+					entity: sign,
+					flags: UpdateFlags.Name | UpdateFlags.NameBad
+				};
+				for (let i = 0; i < sign.region.clients.length; i++) {
+					pushUpdateEntityToClient(sign.region.clients[i], update);
+				}
+			}
+			signMessage = text;
+		}
+	};
+
+	const reset = () => {
+		currentTime = seconds;
+		paused = false;
+	};
+
+	const setTime = (newTime: number) => {
+		currentTime = newTime;
+		paused = false;
+	};
+
+	const returnable: CountDownSign = {
+		entity: sign,
+		setTime,
+		reset,
+		pause: () => {
+			paused = true;
+		},
+		resume: () => {
+			if (currentTime > 0) {
+				paused = false;
+			}
+		},
+		setText,
+	};
+
+	sign.serverUpdate = (delta, now) => {
+		if (update) {
+			update(returnable, delta, now);
+		}
+		if (paused)
+			return;
+
+		currentTime -= delta;
+		setText(formatSeconds(Math.floor(clamp(currentTime, 0, Number.MAX_SAFE_INTEGER))));
+		if (currentTime < 0) {
+			paused = true;
+			onTrigger(returnable);
+		}
+	};
+
+	return returnable;
+}
+
+
+type TileBreakageSpecification = {
+	[K in TileType]?: {
+		effect?: CreateEntityMethod;
+		replacerTile: TileType
+	}
+}
+
+export function breakTilesInRadius(x: number, y: number, degrees: number, def: TileBreakageSpecification, map: ServerMap, world: World) {
+	const callPos = (degrees: number, radius: number) => {
+		const radians = degrees * (Math.PI / 180);
+		const x = Math.cos(radians) * radius;
+		const y = Math.sin(radians) * radius;
+		return point(x, y);
+	};
+	const restore: { x: number, y: number, tile: TileType }[] = [];
+	for (let i = 0; i < degrees; i += 0.5) {
+		for (let j = 0; j < 360; j += 5) {
+			const result = callPos(j, i);
+			const xx = Math.round(x + result.x);
+			const yy = Math.round(y + result.y);
+			const tile = getTile(map, xx, yy);
+			const replacer = def[tile];
+			if (replacer) {
+				if (replacer.effect) {
+					const r = replacer.effect(xx, yy);
+					effectEntity(r, map, world, SECOND);
+				}
+				restore.push({x: xx, y:yy, tile});
+				setTile(map, xx, yy, replacer.replacerTile);
+
+			}
+		}
+	}
+	restore.sort(() => Math.random() > 0.5 ? 1 : -1);
+	return (size?: number): boolean => {
+		if (!size) {
+			size = restore.length;
+		}
+		for (let i = 0; i < size; i++) {
+			const r = restore.shift();
+			if (!r) {
+				return true;
+			}
+			setTile(map, r.x, r.y, r.tile);
+		}
+		return !restore.length;
+	};
 }

@@ -3,12 +3,13 @@ import { sample, random } from 'lodash';
 import { pathTo } from '../paths';
 import { World, goToMap } from '../world';
 import { createServerMap, deserializeMap, snapshotTiles, setTile, lockTile, lockTiles } from '../serverMap';
-import { TileType, Season, MapType, Holiday, MessageType, ServerFlags, MapFlags } from '../../common/interfaces';
+import { TileType, Season, MapType, Holiday, MessageType, ServerFlags, MapFlags  } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
 	addSpawnPointIndicators, pickEntity,
-	pickCap, pickCapPurse, pickCapMedkit, createRadroach, removeSeasonalObjects, cycleEntity, pickUpEntity, createAnimatedSkeleton, createLandmine, convertToKillable } from '../mapUtils';
+	pickCap, pickCapPurse, pickCapMedkit, createRadroach, removeSeasonalObjects,
+	cycleEntity, pickUpEntity, createAnimatedSkeleton, createLandmine, convertToKillable } from '../mapUtils';
 import {
 	give, createWoodenFenceMaker, createBarberedFence, createParkFenceMaker, createStoneWallFenceMaker, createSign, createSignWithText,
 	createCoolDownGive
@@ -17,8 +18,8 @@ import { ServerEntity, IClient, ServerMap, KillableServerEntity } from '../serve
 import { logger } from '../logger';
 import { getEntityTypeName, /* GhostAnimation,*/ DogDarkAnimation, CatAnimation,
 	ParticleRadiationAnimation, ravenAnimation } from '../../common/entities';
-import { holdItem, teleportTo } from '../playerUtils';
-import { point } from '../../common/utils';
+import { holdItem,  teleportTo } from '../playerUtils';
+import {  point } from '../../common/utils';
 import { sayToAll } from '../chat';
 import { /*tileHeight,*/ SECOND, MINUTE, DAY } from '../../common/constants';
 import { setEntityName, updateEntityOptions, setEntityAnimation } from '../entityUtils';
@@ -34,12 +35,13 @@ import { spawnGhoul, spawnDeathGrip } from '../serverUtils';
 import { dogDialogueFull, createRandomDialogue, } from '../dialogues';
 
 import { invWhiskey, invVodka, invMRE, invBanana, invApple, invPear, invMango, invMuffin, invLime, invCarrot, invLemon, invPizzaSpoiled, invMedicineCarex } from '../../common/inventory';
-import { Spawnable, ChaserBehavior, DeadlyChaseNPC } from '../npc/npcUtils/deadlyChaseNPC';
 import * as weapons from '../../common/weapons';
 import { createNPCSihayhamo } from '../npc/NPCSihayhamo';
 import { createNPCNitroExpress } from '../npc/NPCNitroExpress';
 import { createNPCCopperCaps } from '../npc/NPCCopperCaps';
 import { getNextToyOrExtra } from '../toys';
+import { AutoChaserBehavior, AutoSpawnable, DeadlyChaseNPCAutoSpawnable } from '../npc/npcUtils/deadlyChaseNPCAutoSpawnable';
+
 
 //const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'main1.json'), 'utf8'));
 const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'main1.json'), 'utf8'));
@@ -5086,7 +5088,7 @@ export function createMainMap(world: World): ServerMap {
 		weapons.wpnMeleeNPCGhoulbite
 	];
 
-	const spawnableGhoul: Spawnable = {
+	const spawnableGhoul: AutoSpawnable = {
 		spawnables: [
 			{ name: 'Ghoul', info: 'IBZnNjaslZVwQ0NTAgJxOjlxWTlbICBHGBhcMjFkKyFsMTBTIyJbLy5GHh5VKChdSyhbJCRZaVNVIyNWYTIkliBAFxfTAoxWoKYAAMhAIAwAAS6ACfhAIU0YKAToAAAgNgEqWxoEAnAXPhGMJQBwMJTpAHAyhWhNEgE6AAgDgazhKAOBpO0AAA==' }, ///red
 			{ name: 'Ghoul', info: 'IC2QmWB/e3ejl2eKnGO4vGJtVSw7FhaBkVWApExRiyZxhW42R1Zwajs2QEhFQBk4SFVoT02BcEqbkFFem14VLRWBcjI2azAiORFxXyA/txGOgFF8fis41A+sxyBmagaWf1tmWkdmR0eHg01rWDKLfWOFdVeCcE5rXUN1ZESBcFB+aUNmWD14aEvWjOwOoCgAAVAgBBiAACjD3wAT/4ABxgoEEleAAC7CAYACKKgGAmmmmAHAnnnnQgkMNED4FmKKSfhCCwUVWX5hALU2Wm/4A4AFx15/8AcDA5DF8miQBjk4AQBMYnIfgDgYoIXPwglNED5yzTgAT0U1AV1UUgAWWzg=' }, //stablesuit
@@ -5105,7 +5107,7 @@ export function createMainMap(world: World): ServerMap {
 		 defaultTrigger: entities.trigger1x1,
 	};
 
-	const spawnableFeralGhoul: Spawnable = {
+	const spawnableFeralGhoul: AutoSpawnable = {
 		spawnables: [
 			{ name: 'Feral ghoul', info: 'IByIejyVZlawhmxQSDGggTrEdjpXTDFLQSlPRCkpIhJ8XDZ8bzZWNRtsSBCubjnPYw+JTU1BOCIpIxOPcB9/ZSB/QyBOQiZfUzdhJg1THwpmKRBuKw/XhKAGoAIAAUhAIAwAAS6ACf/AAOaJAJTcAAigA9ECggKYoMIA4DYBbGsd8lAI+DGIFGU+IAcADStbWr/gBwC1rWrQP8CCEl8YEAOAWrSlK2/wA4Ba1s63z+A=' }
 		],
@@ -5116,7 +5118,7 @@ export function createMainMap(world: World): ServerMap {
 		boundary: rect(0, 148.375, 19.75, 11.625),
 		defaultTrigger: entities.trigger2x2,
 	};
-	const behaviourGhoul: ChaserBehavior = {
+	const behaviourGhoul: AutoChaserBehavior = {
 		onDespawnEntity: entities.enemyDespawn,
 		onKillEntity: 	entities.enemyDeath,
 		onSpawnEntity: 	entities.enemySpawn,
@@ -5137,7 +5139,7 @@ export function createMainMap(world: World): ServerMap {
 		respawnTime: MINUTE * 1.5,
 		despawnRespawnTime: SECOND,
 	};
-	const behaviourFeralGhoul: ChaserBehavior = {
+	const behaviourFeralGhoul: AutoChaserBehavior = {
 		onDespawnEntity: entities.enemyDespawn, // in case if it gets stuck it will despawn
 		onKillEntity: 	entities.enemyDeath,
 		onSpawnEntity: 	entities.enemySpawn,
@@ -5152,15 +5154,15 @@ export function createMainMap(world: World): ServerMap {
 		despawnRespawnTime: SECOND * 10,
 	};
 	[
-		new DeadlyChaseNPC(spawnableGhoul, map, world, behaviourGhoul),
-		new DeadlyChaseNPC(spawnableGhoul, map, world, behaviourGhoul),
-		new DeadlyChaseNPC(spawnableGhoul, map, world, behaviourGhoul),
-		new DeadlyChaseNPC(spawnableGhoul, map, world, behaviourGhoul),
-		new DeadlyChaseNPC(spawnableGhoul, map, world, behaviourGhoul),
-		new DeadlyChaseNPC(spawnableGhoul, map, world, behaviourGhoul),
-		new DeadlyChaseNPC(spawnableGhoul, map, world, behaviourGhoul),
-		new DeadlyChaseNPC(spawnableGhoul, map, world, behaviourGhoul),
-		new DeadlyChaseNPC(spawnableFeralGhoul, map, world, behaviourFeralGhoul),
+		new DeadlyChaseNPCAutoSpawnable(spawnableGhoul, map, world, behaviourGhoul),
+		new DeadlyChaseNPCAutoSpawnable(spawnableGhoul, map, world, behaviourGhoul),
+		new DeadlyChaseNPCAutoSpawnable(spawnableGhoul, map, world, behaviourGhoul),
+		new DeadlyChaseNPCAutoSpawnable(spawnableGhoul, map, world, behaviourGhoul),
+		new DeadlyChaseNPCAutoSpawnable(spawnableGhoul, map, world, behaviourGhoul),
+		new DeadlyChaseNPCAutoSpawnable(spawnableGhoul, map, world, behaviourGhoul),
+		new DeadlyChaseNPCAutoSpawnable(spawnableGhoul, map, world, behaviourGhoul),
+		new DeadlyChaseNPCAutoSpawnable(spawnableGhoul, map, world, behaviourGhoul),
+		new DeadlyChaseNPCAutoSpawnable(spawnableFeralGhoul, map, world, behaviourFeralGhoul),
 	].forEach(e => world.aiController?.add(e));
 
 	const apples = [entities.apple, entities.apple2, entities.apple, entities.apple2, entities.appleGreen, entities.appleGreen2];

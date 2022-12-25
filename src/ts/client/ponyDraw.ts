@@ -342,7 +342,7 @@ const maneTypeCase1 = [1, 2, 11, 17, 18, 23];
 const maneTypeCase3 = [0, 16, 33, 34];
 const maneTypeCase4 = [20, 21, 26, 29, 35, 36, 38, 40, 45, 46];
 const maneTypeCase5 = [22, 25];
-
+const transformCache = new Map<number, Float32Array>();
 
 export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, ponyY: number, options: Options) {
 	const frame = getPonyAnimationFrame(state.animation, state.animationFrame, defaultBodyFrame);
@@ -364,6 +364,17 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	//const chestOffset2 = at(offsetsExtra.chestAccessoryHugeCoatOffsets, body)!;
 	//const chestX2 = x + chestOffset2.x;
 	//const chestY2 = y + chestOffset2.y;
+
+	if (options.size && options.size !== 1) {
+		batch.save();
+		let sizeMat = transformCache.get(options.size);
+		if (!sizeMat) {
+			sizeMat = createMat2D();
+			scaleMat2D(sizeMat, sizeMat, options.size, options.size);
+			transformCache.set(options.size, sizeMat);
+		}
+		batch.multiplyTransform(sizeMat);
+	}
 
 	if (info.chestAccessory ? info.chestAccessory.type === 12 || info.chestAccessory.type === 13 : false) {
 		chestX += 10;
@@ -1065,6 +1076,9 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		}
 	} else if (swimming) {
 		batch.drawSprite(wake.front.frames[wakeFrame], wakeColor, info.waterPalette, wakeX, wakeY);
+	}
+	if (options.size && options.size !== 1) {
+		batch.restore();
 	}
 }
 

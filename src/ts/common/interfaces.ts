@@ -215,6 +215,7 @@ export const enum EntityState {
 	PonySprinting = 6 << 4,
 	PonyDrunkStanding = 7 << 4,
 	PonyDrunkSitting = 8 << 4,
+	PonyJumping = 9 << 4,
 	PonyStateMask = 0xf << 4,
 
 	// animated entities
@@ -748,6 +749,7 @@ export interface Pony extends Entity {
 	currentExpression: number;
 	extra: boolean;
 	toy: number;
+	size?: number;
 	swimming: boolean;
 	inTheAirDelay: number;
 	hold: number;
@@ -1156,6 +1158,8 @@ export interface PonyOptions {
 	blur?: number;
 	vignette?: number;
 	dead?: boolean;
+
+	size?: number
 	// mod/extra info
 	site?: SocialSite;
 	modInfo?: ModInfo;
@@ -2140,6 +2144,7 @@ export interface DrawPonyOptions {
 	shadowColor: number;
 	noEars: boolean;
 	gameTime: number;
+	size?: number;
 
 	// sheet generation switches
 	no: NoDraw;

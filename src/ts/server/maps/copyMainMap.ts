@@ -3,12 +3,12 @@ import { sample, random } from 'lodash';
 import { pathTo } from '../paths';
 import { World, goToMap } from '../world';
 import { createServerMap, deserializeMap, snapshotTiles, setTile, lockTile, lockTiles } from '../serverMap';
-import { TileType, Season, MapType, WallType, Holiday, MessageType, ServerFlags, MapFlags, LeaveReason, EntityFlags, EntityState, Point, TradeType, UpdateFlags, ExpressionExtra, Eye, Iris, Muzzle, PlayerTradeIntractableInterface } from '../../common/interfaces';
+import { TileType, Season, MapType, WallType, Holiday, MessageType, ServerFlags, MapFlags, LeaveReason, EntityFlags, EntityState, Point, TradeType, UpdateFlags, ExpressionExtra, Eye, Iris, Muzzle, PlayerTradeIntractableInterface, Weather } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
 	addSpawnPointIndicators, createDirectionSign, pickEntity, /*checkNotCollecting,*/ pickGift, checkLantern,
-	pickCandy, pickCap, createDogBright, createLandmine,
+	pickCandy, pickCap, createDogBright, createLandmine, createCountDownSign, effectEntity, breakTilesInRadius,
 } from '../mapUtils';
 import {
 	electrostation, antennae, farmhouse, caveElevator, cargo, cargoH, house3, house4, house5, house6, tent2blue, tent2brown, tent2green, tent1greenlong, tent1bluelong, tent1brownlong, tent1greenshort, tent1blueshort, tent1brownshort,
@@ -17,11 +17,11 @@ import {
 	createWhiteFence, createWoodenFenceMaker, createBarberedFence, createStoneWallFenceMaker, createSign, createLadder, createSignWithText, /*createAddLight,*/
 	boopLight, /* createBoxOfLanterns,*/ giveBypassTrade, give
 } from '../controllerUtils';
-import { ServerEntity, IClient, ServerMap, NPC, EntityUpdateBase } from '../serverInterfaces';
+import { ServerEntity, IClient, ServerMap, NPC, EntityUpdateBase, ServerRegion, KillableServerEntity } from '../serverInterfaces';
 import { logger } from '../logger';
 import { getEntityTypeName, GhostAnimation, CatAnimation, DogDarkAnimation, SignIcon, knife } from '../../common/entities';
-import { holdItem, teleportTo } from '../playerUtils';
-import { hasFlag, point } from '../../common/utils';
+import { holdItem, killPlayer, teleportTo } from '../playerUtils';
+import { delay, distanceXY, hasFlag, point } from '../../common/utils';
 import { saySystem, sayToAll, sayToClientTest } from '../chat';
 import { MINUTE, SECOND } from '../../common/constants';
 import { setEntityName, updateEntityOptions, setEntityAnimation, updateEntityState, updateEntityVelocity, pushUpdateEntity, pushUpdateEntityToClient } from '../entityUtils';
@@ -34,14 +34,13 @@ import { encryptInfo } from '../characterUtils';
 import { WallController } from '../controllers';
 import { createTrade, openClientTrade } from '../trade';
 import { allTrades } from '../tradeItems';
-import { setInterval } from 'timers';
+import { setInterval, setTimeout } from 'timers';
 import { compressPony, compressPonyString, decompressPony, decompressPonyString } from '../../common/compressPony';
 import { SeededMath } from '../seededMath';
 import { DEFINED_RANDOM_SEED } from '../../generated/seededRandom';
 
 import * as inv from '../../common/inventory';
 import { createTestHealthNPC } from '../npc/npcUtils/healthTestAi';
-import { ChaserBehavior, DeadlyChaseNPC, Spawnable } from '../npc/npcUtils/deadlyChaseNPC';
 import { createDummyAI } from '../npc/npcUtils/dummyAI';
 import { PathFinder } from '../npc/npcUtils/pathFinder';
 import { createFollowNpc } from '../npc/npcUtils/followAI';
@@ -50,6 +49,11 @@ import { encodeIntractableInterface, INTERACTION_CLOSE } from '../../common/enco
 import { createNpc } from '../npc/npcUtils/npcUtils';
 import { decodeIntractableInterface } from '../../common/encoders/interactableDecoder';
 import { wpnMeleeSledgehammer } from '../../common/weapons';
+import { AutoChaserBehavior, AutoSpawnable, DeadlyChaseNPCAutoSpawnable } from '../npc/npcUtils/deadlyChaseNPCAutoSpawnable';
+import * as weapons from '../../common/weapons';
+import { DeadlyChaseNPCObservable, IDeadlyChaseNPCObservable } from '../npc/npcUtils/deadlyChaseNPCObservable';
+import { setPonyState } from '../../common/entityUtils';
+import { getRegionGlobal, getTile } from '../../common/worldMap';
 
 const copyMainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'copy3.json'), 'utf8'));
 const mainMapTiles = deserializeTiles(copyMainMapData.tiles);
@@ -433,6 +437,248 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	// 	}
 	// }
 
+	// Creates different sized ponies
+	const sizes = 10;
+	let tx = 143;
+	const ty = 140;
+	for (let i = 0; i < sizes; i++) {
+		const size = 0.5 + (i * 0.25);
+		tx += 1 + size;
+		const textDummy = createNpc(tx,ty, `Size ${size}`, 'IAf/AADapSD/1wD/pQA2W36/s04E/wR7AJIAEyFhABPwADAAMIAOCAYIBIAAgAQgoXaAAQQgBwAACAAIAA==');
+		textDummy.options.size = size;
+		add(textDummy);
+	}
+
+	// # Giant code start
+	const npcObserve: IDeadlyChaseNPCObservable = {};
+
+	const giant = new DeadlyChaseNPCObservable({
+		spawnables: [
+			{
+				name: 'Giant',
+				info: 'IAf/AADapSD/1wD/pQA2W36/s04E/wR7AJIAEyFhABPwADAAMIAOCAYIBIAAgAQgoXaAAQQgBwAACAAIAA==',
+				options: {
+					size: 2,// Use power of 2. float will not look good on high settings
+				}
+			}
+		],
+		speed: 'walker',
+	}, map, world, {
+		onDespawnEntity: entities.dummyMirror,
+		onKillEntity: 	entities.dummyMirror,
+		onSpawnEntity: 	entities.dummyMirror,
+		overrideHealth: 5000,
+		weapons: [
+			weapons.wpnMeleeBoard1,
+			weapons.wpnMeleeBoard2,
+			weapons.wpnMeleeWrench,
+			weapons.wpnMeleeKnife,
+			weapons.wpnMeleeBaton,
+			weapons.wpnMeleeCleaver
+		],
+		dropItems: [
+			{ inv: inv.invApple, chance: 1 },
+		],
+	}, npcObserve);
+	world.aiController.add(giant);
+	const bossXY = point(106, 23);
+	let active = false;
+	// after 20 seconds of runtime the sign will start showing rubbish
+	const rubbish = [ // Dunno I just thought it might be cool to have ¯\_(ツ)_/¯
+		'oh no',
+		'The boss is here',
+		'Never give up',
+		'Your fait is your hooves',
+		'This text is moving do damn fast',
+		'Screenshot is a great way to cheat the system',
+		'bezaubernd',
+		'Привет, мир',
+		'- . .-. -. -.-. --- -.. .',
+		'The magical sign',
+		'Hello world',
+		'Can you believe it guys? christmas!',
+		'-.-. -- -.-. ...-- -... ..-. ..-.',
+		'Never give up, never surrender!',
+		'Remember, no goal is too big and no dream is too bold.',
+		'Floor 4 is coming out soon. :thinking:',
+
+		'You\'ll never be able to take me down. I\'m too powerful.',
+		'I am the boss, and you will do as I say.',
+		'You\'re just a small cog in the machine. Don\'t try to defy me.',
+		'I won\'t let anyone stand in my way, especially not you.',
+		'You\'re not worth my time. Just do as you\'re told and don\'t question me.',
+		'I am untouchable. No one can challenge me and come out on top.',
+		'You\'re just trying to cause trouble. Don\'t try to go against me, or you\'ll regret it.',
+		'I won\'t let anyone undermine my authority. You\'d be wise to remember that.',
+		'I have all the resources and connections I need to crush anyone who stands in my way.',
+		'You\'re not worthy of going up against me. Just do your job and stay out of my way.',
+
+		'Why do we even have office plants? They just gather dust.',
+		'I don\'t see the point in using sticky notes. My memory is just fine.',
+		'Who needs a to-do list? I just wing it and it always works out.',
+		'I don\'t see why we have to have meetings. Can\'t we just email each other?',
+		'Why do we need a dress code? I like wearing pajamas to work.',
+		'Why do we have to use computers? Pen and paper works just fine for me.',
+		'I don\'t see the point in having a company mission statement. We just do whatever we feel like.',
+		'Why do we have to have office parties? Can\'t we just do our work and go home?',
+		'I don\'t see the point in having a budget. Just spend what we need to and worry about it later.',
+		'Why do we need to plan for the future? Let\'s just take it one day at a time.',
+	];
+	const resetObserse = () => {
+		delete npcObserve.onDeath;
+		delete npcObserve.onDespawn;
+		delete npcObserve.onHurt;
+		active = false;
+	};
+	let nextMsg = 0;
+	let nextJump = 0;
+	const calculateDamage = (x1: number, y1: number, x2: number, y2: number) => {
+		const range = 10;
+		const distance = distanceXY(x1, y1, x2, y2);
+		if (distance < range) {
+			return Math.round((range - distance) * 10);
+		}
+		return 0;
+	};
+
+	const damageInRange = (x: number, y: number ,region: ServerRegion, deathLocale: string | number) => {
+		const damagedClients: IClient[] = [];
+		for (const client of region.clients) {
+			if (!client.dead && !client.isSwitchingMap) {
+				const dmg = calculateDamage(x, y, client.pony.x, client.pony.y);
+				if (dmg) {
+					const newHealth = client.health.current - dmg;
+					if (newHealth < 0) {
+						killPlayer(client, deathLocale);
+					} else {
+						client.health.set(newHealth);
+						damagedClients.push(client);
+					}
+				}
+			}
+		}
+		for (const killable of map.killable) {
+			if (giant.npc && (killable) !== giant.npc as unknown as KillableServerEntity) {
+				const dmg = calculateDamage(x, y, killable.x, killable.y);
+				if (dmg) {
+					killable.healthHandler.set(killable.healthHandler.current - dmg);
+				}
+			}
+		}
+		return damagedClients;
+	};
+	const animateShake = async (clients: IClient[]) =>  {
+		const levels = [4, /*3, 2, 1,*/ 0];
+		for (let i = 0; i < levels.length; i++) {
+			const level = levels[i];
+			for (const client of clients) {
+				const option = { shaking: level };
+				if (!client.dead && !client.offline && !client.isSwitchingMap){
+					updateEntityOptions(client.pony, option);
+				}
+			}
+			await delay(SECOND * 2);
+		}
+	};
+
+	const jump = () => {
+		if (giant.npc && giant.npc.region && giant.npc.region.clients.length) {
+			// Do not jump while in water
+			const tile = getTile(map, giant.npc.x, giant.npc.y);
+			if (tile === TileType.Water || tile === TileType.WalkableWater ||
+				tile === TileType.SewerWater || tile === TileType.StableWater ||
+				tile === TileType.SwampWater) {
+				nextJump = -random(2, 7);
+				return;
+			}
+			giant.suspend(); // suspending AI
+			effectEntity(entities.landmineExplosion(giant.npc.x, giant.npc.y), map, world, SECOND); // before jump entity
+			updateEntityState(giant.npc, setPonyState(giant.npc.state, EntityState.PonyJumping));
+			setTimeout(() => {
+				effectEntity(entities.landmineExplosion(giant.npc.x, giant.npc.y), map, world, SECOND); // after jump entity
+				const dmgc = damageInRange(giant.npc.x, giant.npc.y, getRegionGlobal(map, bossXY.x, bossXY.y), 'You got stumped');
+				animateShake(dmgc);
+				const restore = breakTilesInRadius(giant.npc.x, giant.npc.y, 7, {
+					[TileType.Ice]: {
+						replacerTile: TileType.Water,
+						effect: entities.poof, // ice breakage effect
+					},
+					[TileType.SnowOnIce]: {
+						replacerTile: TileType.Water,
+						//effect: entities.poof, // eh?
+					},
+					[TileType.Grass]: {
+						replacerTile: TileType.Dirt,
+					},
+					[TileType.Grass2]: {
+						replacerTile: TileType.Dirt,
+					}
+				}, map, world);
+				setTimeout(async() => {
+					// restoration code
+					while(!restore(32)) { // how many tile should it restore each "tick"
+						await delay(250); // delay of each "tick"
+					}
+				}, SECOND * 5);
+
+				updateEntityState(giant.npc, setPonyState(giant.npc.state, EntityState.PonyStanding));
+				setTimeout(() => {
+					for (const client of dmgc) {
+						updateEntityOptions(client.pony, { shaking: 0 });
+					}
+					giant.resume();  // resuming ai AI
+					nextJump = -random(2, 7);
+				}, SECOND * 0.25);
+			}, SECOND);
+		} else  {
+			nextJump = -random(2, 7);
+		}
+	};
+
+	createCountDownSign(bossXY.x, bossXY.y, 30, map, world, async (obj) => {
+		if (obj.entity.region!.clients.length === 0) {
+			obj.reset();
+			return;
+		}
+		if (!giant.handleAutoSpawn(106, 23)) {
+			obj.reset();
+			return;
+		}
+		effectEntity(entities.landmineExplosion(106, 23), map, world, SECOND);
+		damageInRange(bossXY.x, bossXY.y, getRegionGlobal(map, bossXY.x, bossXY.y), 'You died on giant spawn');
+		active = true;
+		world.setTime(0); // settings time
+		world.setWeather(Weather.Snow); // Changing weather
+		obj.setText('Oh no');
+
+		nextMsg = -20;
+		await delay(SECOND);
+		npcObserve.onDeath = () => {
+			active = false;
+			resetObserse();
+			obj.reset();
+		};
+		npcObserve.onDespawn = () => {
+			active = false;
+			resetObserse();
+			obj.reset();
+			obj.setTime(10);
+		};
+
+	}, (obj, delta) => {
+		if (active) {
+			nextJump += delta;
+			if (nextJump > 5) {
+				jump();
+				nextJump = -999;
+			}
+			nextMsg += delta;
+			if (nextMsg > 2) {
+				obj.setText(sample(rubbish)!); // idk why I did this
+			}
+		}
+	});
+	// # Giant code end
 
 	const wallController = new WallController(world, map);
 	map.controllers.push(wallController);
@@ -2210,7 +2456,7 @@ export function createCopyMainMap(world: World): ServerMap {
 		add(toEt);
 		add(sign);
 
-		const spawnable: Spawnable = {
+		const spawnable: AutoSpawnable = {
 			spawnables: [
 				// add as many varianats as you want
 				{
@@ -2232,7 +2478,7 @@ export function createCopyMainMap(world: World): ServerMap {
 			speed: 'walker' // declare speed "sprinter" or "walker"
 		};
 
-		const behaviour: ChaserBehavior = {
+		const behaviour: AutoChaserBehavior = {
 			onDespawnEntity: entities.enemyDespawn, // in case if it gets stuck it will despawn
 			onKillEntity: 	entities.enemyDeath,
 			onSpawnEntity: 	entities.landmineExplosion,
@@ -2249,7 +2495,7 @@ export function createCopyMainMap(world: World): ServerMap {
 			overrideHealth: 250,
 			additionalDamage: 15,
 		};
-		const dc = new DeadlyChaseNPC(spawnable, map, world, behaviour);
+		const dc = new DeadlyChaseNPCAutoSpawnable(spawnable, map, world, behaviour);
 
 		// Ignore this function this is for faking player count in dev
 		const copy = dc.activate;
@@ -2261,19 +2507,19 @@ export function createCopyMainMap(world: World): ServerMap {
 		world.aiController!.add(dc);
 
 
-		const spawnable2: Spawnable = {
+		const spawnable2: AutoSpawnable = {
 			...spawnable,
 			speed: 'walker',
 			automaticArea: rect(130, 23, 5, 5),
 		};
 
-		const spawnable3: Spawnable = {
+		const spawnable3: AutoSpawnable = {
 			...spawnable,
 			speed: 'walker',
 			automaticArea: rect(164, 41, 15, 15),
 		};
 
-		const beahaviour2: ChaserBehavior = {
+		const beahaviour2: AutoChaserBehavior = {
 			...behaviour,
 			dropItems: [
 				// All chance should have sum 100
@@ -2352,14 +2598,14 @@ export function createCopyMainMap(world: World): ServerMap {
 			 });
 			add(selfTrade);
 		}
-		world.aiController!.add(new DeadlyChaseNPC(spawnable2, map, world, beahaviour2));
-		world.aiController!.add(new DeadlyChaseNPC(spawnable3, map, world, beahaviour2));
+		world.aiController!.add(new DeadlyChaseNPCAutoSpawnable(spawnable2, map, world, beahaviour2));
+		world.aiController!.add(new DeadlyChaseNPCAutoSpawnable(spawnable3, map, world, beahaviour2));
 
 
 		if (DEVELOPMENT) {
 			const xx = 57;
 			const yy = 140;
-			const max= 10;
+			const max = 10;
 			const step = 0.5;
 			for (let x = xx; x < xx + max; x += step) {
 				for (let y = yy; y < yy + max; y += step) {

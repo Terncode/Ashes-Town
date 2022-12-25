@@ -258,6 +258,8 @@ export const npc = registerMix(n('npc'),
 	mixFlags(EntityFlags.Interactive));
 
 export const dummy = registerMix(n('dummy'));
+export const dummyMirror = createMirror(dummy, dummy);
+
 
 // triggers
 

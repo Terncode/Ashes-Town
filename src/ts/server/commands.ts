@@ -1152,7 +1152,7 @@ export function createCommands(world: World): Command[] {
 					updateEntityOptions(client.pony, { ghosting : effectLevel }); // TODO: Replace with something else like in playerUtils
 					break;
 				case 'shake':
-					if (effectLevel > 10) {
+					if (effectLevel > 3) {
 						return saySystem(client, `${bigNumber}${10}`);
 					}
 					updateEntityOptions(client.pony, { shaking : effectLevel }); // TODO: Replace with something else like in playerUtils

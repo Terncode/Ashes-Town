@@ -438,7 +438,11 @@ export function drawNames(
 			const chatBounds = e.chatBounds || bounds;
 
 			if (chatBounds !== undefined && bounds !== undefined && contains(e.x, e.y, bounds, hover)) {
-				const { x, y } = worldToScreen(camera, e);
+				let { x, y } = worldToScreen(camera, e);
+				if (isPony(e) && e.size && e.size !== 1) {
+					y -= (e.size * 50) - 50;
+				}
+
 				const tag = (isHidden(e) && drawHidden) ? isHiddenByThem(e) ? 'hiddenThem' : 'hiddenYou' : isNpc(e as Pony) ? 'npc' : e.tag;
 				const healthBarOffset = drawingHeathBars ? tag ? healthBarTaperOffset.h + 15 : healthBarTaperOffset.h + 5 : 0;
 				const nameOffset = nameOffsetBase - getChatHeight(e) + healthBarOffset;
@@ -471,6 +475,9 @@ export function drawHealthBars(batch: PaletteSpriteBatch, entities: Entity[], pl
 			// }
 			let { x, y } = getHealthBarXY(e, camera);
 			const numbers = healthBar.numbers;
+			if (isPony(e) && e.size && e.size !== 1) {
+				y -= (e.size * 50) - 50;
+			}
 
 			const healthPercent = healthBar.health / max;
 			// const [ax, ay, bx, by] = getHealthBarRect(x, y); // Might have performance impact due object creation on destructuring
@@ -549,7 +556,10 @@ export function drawNPCtags(batch: PaletteSpriteBatch, entities: Entity[], healt
 			const chatBounds = e.chatBounds || bounds;
 
 			if (chatBounds && bounds && !contains(e.x, e.y, bounds, hover)) {
-				const { x, y } = worldToScreen(camera, e);
+				let { x, y } = worldToScreen(camera, e);
+				if (isPony(e) && e.size && e.size !== 1) {
+					y -= (e.size * 50) - 50;
+				}
 				const healthBarOffset = drawingHeathBars ? tag ? healthBarTaperOffset.h + 15 : healthBarTaperOffset.h + 5 : 0;
 				const nameOffset = nameOffsetBase - getChatHeight(e) + healthBarOffset;
 				const xa = x;
@@ -558,6 +568,7 @@ export function drawNPCtags(batch: PaletteSpriteBatch, entities: Entity[], healt
 					ya -= healthBarTaperOffset.h + 9;
 				}
 				const yy = ya - fontPal.letterHeight + 6 - (tag ? 3 : 0);
+
 				if (tag) {
 					const tagSize = measureText(tag.label, fontSmallPal);
 					const textX = xa - Math.round(tagSize.w / 2);

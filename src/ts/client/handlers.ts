@@ -104,6 +104,10 @@ function handleAddEntity(game: PonyTownGame, region: Region, update: DecodedUpda
 		if (!initial) {
 			game.onPonyAddOrUpdate.next(entity);
 		}
+		if (options.size && options.size !== 1) {
+			entity.drawingOptions.size = options.size;
+		}
+
 	}
 	if (options.npc) {
 		entity.npc = options.npc;
