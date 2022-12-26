@@ -47,6 +47,7 @@ import { inventoryItems } from '../common/inventory';
 import { InventoriesHandler } from './inventoriesHandler';
 import { clearMap, deserializeMap, SerializedMap, serializeMap, serializeMapIgnore } from './mapSaving';
 import { getCollectedToysCount, hasToyUnlocked, toysCount } from './toys';
+import { toys } from '../common/toys';
 
 export interface CommandContext {
 	world: World;
@@ -1014,7 +1015,7 @@ export function createCommands(world: World): Command[] {
 			} else {
 				if (hasToyUnlocked(type, collectedToys)) {
 					updateEntityOptions(client.pony, { extra: false, toy: type });
-					saySystem(client, `Holding toy ${type}`);
+					saySystem(client, `Holding toy ${type} ${client.localization.get(toys[type - 1].localized)}`);
 				} else {
 					saySystem(client, 'This toy isn\'t unlocked');
 				}
