@@ -524,7 +524,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		'I don\'t see the point in having a budget. Just spend what we need to and worry about it later.',
 		'Why do we need to plan for the future? Let\'s just take it one day at a time.',
 	];
-	const resetObserse = () => {
+	const resetObserve = () => {
 		delete npcObserve.onDeath;
 		delete npcObserve.onDespawn;
 		delete npcObserve.onHurt;
@@ -655,12 +655,12 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		await delay(SECOND);
 		npcObserve.onDeath = () => {
 			active = false;
-			resetObserse();
+			resetObserve();
 			obj.reset();
 		};
 		npcObserve.onDespawn = () => {
 			active = false;
-			resetObserse();
+			resetObserve();
 			obj.reset();
 			obj.setTime(10);
 		};
@@ -673,8 +673,9 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 				nextJump = -999;
 			}
 			nextMsg += delta;
-			if (nextMsg > 2) {
+			if (nextMsg > 0.5) {
 				obj.setText(sample(rubbish)!); // idk why I did this
+				nextMsg = 0;
 			}
 		}
 	});

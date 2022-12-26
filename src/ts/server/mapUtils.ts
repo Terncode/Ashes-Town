@@ -1237,7 +1237,7 @@ export function createCountDownSign(x: number, y: number, seconds: number, map: 
 	let signMessage = '';
 	const setText = (text: string) =>{
 		if (text !== signMessage) {
-			setEntityName(sign, signMessage);
+			setEntityName(sign, text);
 
 			if (sign.region) {
 				const update: EntityUpdateBase = {
@@ -1285,10 +1285,11 @@ export function createCountDownSign(x: number, y: number, seconds: number, map: 
 			return;
 
 		currentTime -= delta;
-		setText(formatSeconds(Math.floor(clamp(currentTime, 0, Number.MAX_SAFE_INTEGER))));
 		if (currentTime < 0) {
 			paused = true;
 			onTrigger(returnable);
+		} else {
+			setText(formatSeconds(Math.floor(clamp(currentTime, 0, Number.MAX_SAFE_INTEGER))));
 		}
 	};
 
