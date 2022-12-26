@@ -1,6 +1,7 @@
 
 // toy
 
+import { toys } from '../common/toys';
 import { hasFlag, toInt } from '../common/utils';
 import { updateEntityOptions } from './entityUtils';
 import { IClient, ServerEntity } from './serverInterfaces';
@@ -90,8 +91,7 @@ export function unholdToy(entity: ServerEntity) {
 
 //export const toysCount = toys.length;
 
-// Server has no idea what toys are there on client check ponyDraw for length of the toy
-export const toysCount = 46;
+export const toysCount = toys.length;
 
 const CHUNK_SIZE = 31;
 export function convertToysToNewFormat(value: number[] | number | undefined): number[] {
@@ -99,7 +99,7 @@ export function convertToysToNewFormat(value: number[] | number | undefined): nu
 		// If value is negative it means that number exceeded int32 limit.
 		// In this case we unlock first 32 toys for player.
 		if (value && value < 0) {
-			value = [2147483647, 1]; // Max int32 === 2147483647 ;
+			value = [0x7fffffff, 1]; // Max int32 === 0x7fffffff;
 		} else {
 			value = [toInt(value)];
 		}

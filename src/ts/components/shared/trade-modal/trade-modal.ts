@@ -9,6 +9,7 @@ import { definedLocalization } from '../../../client/gameUtils';
 import { entityButtonAction, getItemButton, toyButtonAction } from '../../../client/buttonActions';
 import { symGameSocket } from '../../../common/symbols';
 import { encodeTradeHash } from '../../../common/encoders/userInteractable';
+import { toys } from '../../../common/toys';
 
 @Component({
 	selector: 'trade-modal',
@@ -215,6 +216,15 @@ export class TradeModal implements OnInit, OnDestroy {
 			if (!item)
 				return 'Unknown';
 			return definedLocalization.get(item.displayedName!);
+		}
+		if (trade.type === TradeType.Toy) {
+			const toyId = trade.id - 1;
+			const toy = toys[toyId];
+			let textName = 'Unknown toy';
+			if (toy) {
+				textName = definedLocalization.get(toy.localized) || 'Unknown toy';
+			}
+			return `(${trade.id}) ${textName}`;
 		}
 		return trade.name || 'Unknown';
 	}

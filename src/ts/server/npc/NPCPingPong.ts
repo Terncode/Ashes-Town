@@ -14,10 +14,11 @@ import { hasToyUnlocked, toysCount, unlockToy } from '../toys';
 import { createTrade, removeTrader } from '../trade';
 import { World } from '../world';
 import { createNpc } from './npcUtils/npcUtils';
+import { Toy } from '../../common/toys';
+import * as toys from '../../common/toys';
 
 interface ToyDef {
-    id: string;
-    locale: number;
+    toy: Toy;
     prices: Pricing;
 }
 interface Pricing {
@@ -119,73 +120,68 @@ const pingpongDialogueFullChristmas: SpeechDialogueDesc = {
 };
 
 
-createPrice('hat0',     { default: 2, halloween: 2, christmas: 2 }, DefinedLocalization.define({default: 'Hearth\'s Warming hat (red)'  , ru: 'Шапка Согревающего Очага (красная)'}));
-createPrice('hat1',     { default: 62, halloween: 50, christmas: 14 }, DefinedLocalization.define({default: 'Hearth\'s Warming hat (green)', ru: 'Шапка Согревающего Очага (зелёная)'}));
-createPrice('hat2',     { default: 62, halloween: 50, christmas: 14 }, DefinedLocalization.define({default: 'Hearth\'s Warming hat (blue)' , ru: 'Шапка Согревающего Очага (синяя)'}));
-createPrice('hat3',     { default: 62, halloween: 50, christmas: 14 }, DefinedLocalization.define({default: 'Hearth\'s Warming hat (pink)' , ru: 'Шапка Согревающего Очага (розовая)'}));
+createPrice(toys.toyHat, { default: 2, halloween: 2, christmas: 2 });
+createPrice(toys.toyHat2, { default: 62, halloween: 50, christmas: 14 });
+createPrice(toys.toyHat3, { default: 62, halloween: 50, christmas: 14 });
+createPrice(toys.toyHat4, { default: 62, halloween: 50, christmas: 14 });
 
-// snowpony
-createPrice('snow_pony0', { default: 62, halloween: 50, christmas: 38 }, DefinedLocalization.define({default: 'Snowpony', ru: 'Снегопони'}));
-createPrice('snow_pony1', { default: 122, halloween: 110, christmas: 62 }, DefinedLocalization.define({default: 'Snowpony (clothes)', ru: 'Снегопони (одежда)'})); // clothes
-createPrice('snow_pony3', { default: 206, halloween: 158, christmas: 146 }, DefinedLocalization.define({default: 'Snowpony (evil)', ru: 'Снегопони (злой)'})); // evil
-// gift
-const lGift = DefinedLocalization.define({default: 'Gift', ru: 'Подарок'}); // Merging in to single variable since it is mentioned more times
-createPrice('stable_gift0', { default: 122, halloween: 110, christmas: 50 }, lGift);
-createPrice('stable_gift1', { default: 122, halloween: 110, christmas: 50 }, lGift);
-createPrice('stable_gift2', { default: 122, halloween: 110, christmas: 50 }, lGift);
-createPrice('stable_gift3', { default: 122, halloween: 110, christmas: 50 }, lGift);
-createPrice('stable_gift4', { default: 182, halloween: 158, christmas: 98 }, DefinedLocalization.define({default: 'Gift (Stable-Tec)', ru: 'Подарок (Стойл-Тек)'}));
+createPrice(toys.toySnowPony0, { default: 62, halloween: 50, christmas: 38 });
+createPrice(toys.toySnowPony1, { default: 122, halloween: 110, christmas: 62 });
+createPrice(toys.toySnowPony2, { default: 206, halloween: 158, christmas: 146 });
 
-// hanging thing
-createPrice('bell',      { default: 62, halloween: 50, christmas: 38 }, DefinedLocalization.define({default: 'Bell', ru: 'Колокольчик'}));
-createPrice('mistletoe', { default: 62, halloween: 62, christmas: 38 }, DefinedLocalization.define({default: 'Mistletoe', ru: 'Омела'}));
-createPrice('cookie',    { default: 122, halloween: 98, christmas: 74 }, DefinedLocalization.define({default: 'Cookie', 'en-gb': 'Biscuit',  ru: 'Печенька'}));
-createPrice('spider',    { default: 170, halloween: 74, christmas: 158 }, DefinedLocalization.define({default: 'Spider', ru: 'Паук'}));
+createPrice(toys.toyStableGift0, { default: 122, halloween: 110, christmas: 50 });
+createPrice(toys.toyStableGift1, { default: 122, halloween: 110, christmas: 50 });
+createPrice(toys.toyStableGift2, { default: 122, halloween: 110, christmas: 50 });
+createPrice(toys.toyStableGift3, { default: 122, halloween: 110, christmas: 50 });
+createPrice(toys.toyStableGift4, { default: 182, halloween: 158, christmas: 98 });
 
-createPrice('teddy0',    { default: 98, halloween: 86, christmas: 86 }, DefinedLocalization.define({default: 'Teddy (brown)', ru: 'Мишка (коричневый)'}));
-createPrice('teddy1',    { default: 98, halloween: 86, christmas: 86 }, DefinedLocalization.define({default: 'Teddy (brown, angel)', ru: 'Мишка (коричневый, ангел)'}));
-createPrice('teddy2',    { default: 98, halloween: 86, christmas: 86 }, DefinedLocalization.define({default: 'Teddy (black)', ru: 'Мишка (чёрный)'}));
-createPrice('teddy3',    { default: 98, halloween: 98, christmas: 86 }, DefinedLocalization.define({default: 'Teddy (black, angel)', ru: 'Мишка (чёрный, ангел)'}));
-createPrice('teddy4',    { default: 122, halloween: 86, christmas: 62 }, DefinedLocalization.define({default: 'Teddy (brown, clothes)', ru: 'Мишка (коричневый, одежда)'}));
-createPrice('teddy5',    { default: 122, halloween: 86, christmas: 62 }, DefinedLocalization.define({default: 'Teddy (black, clothes)', ru: 'Мишка (чёрный, одежда)'}));
-createPrice('teddy6',    { default: 158, halloween: 146, christmas: 74 }, DefinedLocalization.define({default: 'Teddy (white, clothes)', ru: 'Мишка (белый, одежда)'}));
+createPrice(toys.toyBell, { default: 62, halloween: 50, christmas: 38 });
+createPrice(toys.toyMistleToe, { default: 62, halloween: 62, christmas: 38 });
+createPrice(toys.toyCookie, { default: 122, halloween: 98, christmas: 74 });
+createPrice(toys.toySpider, { default: 170, halloween: 74, christmas: 158 });
 
-const lHearthsWarmingTree = DefinedLocalization.define({ default: 'Hearth\'s Warming tree', ru: 'Древо Согревающего Очага' });
-createPrice('xmas_tree0', { default: 122, halloween: 110, christmas: 74 }, lHearthsWarmingTree);
-createPrice('xmas_tree1', { default: 122, halloween: 110, christmas: 74 }, lHearthsWarmingTree);
+createPrice(toys.toyTeddy0, { default: 98, halloween: 86, christmas: 86 });
+createPrice(toys.toyTeddy1, { default: 98, halloween: 86, christmas: 86 });
+createPrice(toys.toyTeddy2, { default: 98, halloween: 86, christmas: 86 });
+createPrice(toys.toyTeddy3, { default: 98, halloween: 98, christmas: 86 });
+createPrice(toys.toyTeddy4, { default: 122, halloween: 86, christmas: 62 });
+createPrice(toys.toyTeddy5, { default: 122, halloween: 86, christmas: 62 });
+createPrice(toys.toyTeddy6, { default: 158, halloween: 146, christmas: 74 });
 
-createPrice('deer0',     { default: 122, halloween: 98, christmas: 74 }, DefinedLocalization.define({ default: 'Deer', ru: 'Олень' }));
-createPrice('deer1',     { default: 182, halloween: 170, christmas: 98 }, DefinedLocalization.define({ default: 'Deer (clothes)', ru: 'Олень (одежда)' }));
+createPrice(toys.toyXmasTree0, { default: 122, halloween: 110, christmas: 74 });
+createPrice(toys.toyXmasTree1, { default: 122, halloween: 110, christmas: 74 });
 
-const lCandyCanes = DefinedLocalization.define({default: 'Candy canes', ru: 'Леденцы'});
-createPrice('candy_horns0', { default: 62, halloween: 50, christmas: 38 }, DefinedLocalization.define({default: 'Candy cane', ru: 'Леденец'}));
-createPrice('candy_horns1', { default: 122, halloween: 110, christmas: 86 }, lCandyCanes);
-createPrice('candy_horns2', { default: 182, halloween: 170, christmas: 122 }, lCandyCanes);
+createPrice(toys.toyDeer0, { default: 122, halloween: 98, christmas: 74 } );
+createPrice(toys.toyDeer1, { default: 182, halloween: 170, christmas: 98 });
 
-createPrice('star',      { default: 122, halloween: 74, christmas: 74 },  DefinedLocalization.define({default: 'Star', ru: 'Звезда'}));
+createPrice(toys.toyCandyHorns0, { default: 62, halloween: 50, christmas: 38 });
+createPrice(toys.toyCandyHorns1, { default: 122, halloween: 110, christmas: 86 });
+createPrice(toys.toyCandyHorns2, { default: 182, halloween: 170, christmas: 122 });
 
-createPrice('halo',      { default: 122, halloween: 74, christmas: 98 },  DefinedLocalization.define({default: 'Halo', ru: 'Нимб'}));
+createPrice(toys.toyStar, { default: 122, halloween: 74, christmas: 74 });
 
-createPrice('kepler0',   { default: 218, halloween: 194, christmas: 194 },  DefinedLocalization.define({default: 'Stable Kitty', ru: 'Стойло-котик'}));
-createPrice('kepler1',   { default: 230, halloween: 230, christmas: 218 },  DefinedLocalization.define({default: 'Stable Kitty (Nightmare Night)', ru: 'Стойло-котик (Ночь Кошмаров)'}));
-createPrice('kepler2',   { default: 230, halloween: 230, christmas: 146 },  DefinedLocalization.define({default: 'Stable Kitty (Hearth\'s Warming)', ru: 'Стойло-котик (Согревающий Очаг)'}));
+createPrice(toys.toyHalo, { default: 122, halloween: 74, christmas: 98 });
 
-createPrice('cap',       { default: 62, halloween: 26, christmas: 50 },  DefinedLocalization.define({default: 'Cap', ru: 'Крышка'}));
-createPrice('landmine',  { default: 122, halloween: 74, christmas: 74 },  DefinedLocalization.define({default: 'Landmine', ru: 'Мина'}));
-createPrice('grenade',   { default: 122, halloween: 74, christmas: 74 },  DefinedLocalization.define({default: 'Grenade', ru: 'Граната'}));
-createPrice('raven',     { default: 230, halloween: 194, christmas: 206 },  DefinedLocalization.define({default: 'Raven', ru: 'Ворон'}));
-createPrice('radroach',  { default: 230, halloween: 194, christmas: 206 },  DefinedLocalization.define({default: 'Radroach', ru: 'Радтаракан'}));
+createPrice(toys.toyKepler0, { default: 218, halloween: 194, christmas: 194 });
+createPrice(toys.toyKepler1, { default: 230, halloween: 230, christmas: 218 });
+createPrice(toys.toyKepler2, { default: 230, halloween: 230, christmas: 146 });
 
-createPrice('pumpkin',   { default: 158, halloween: 146, christmas: 158 },  DefinedLocalization.define({default: 'Pumpkin', ru: 'Тыква'}));
-createPrice('jacko',     { default: 206, halloween: 182, christmas: 206 },  DefinedLocalization.define({default: 'Jacko', ru: 'Тыква-светильник'}));
-createPrice('bloodwing', { default: 230, halloween: 194, christmas: 230 },  DefinedLocalization.define({default: 'Bloodwing', ru: 'Кровокрыл'}));
+createPrice(toys.toyCap, { default: 62, halloween: 26, christmas: 50 });
+createPrice(toys.toyLandmine, { default: 122, halloween: 74, christmas: 74 });
+createPrice(toys.toyGrenade, { default: 122, halloween: 74, christmas: 74 });
+createPrice(toys.toyRaven, { default: 230, halloween: 194, christmas: 206 });
+createPrice(toys.toyRadroach, { default: 230, halloween: 194, christmas: 206 });
 
-createPrice('rat0',		 { default: 206, halloween: 182, christmas: 182 },  DefinedLocalization.define({default: 'Rat (gray)', ru: 'Крыса (серая)'}));
-createPrice('rat1',		 { default: 206, halloween: 182, christmas: 182 },  DefinedLocalization.define({default: 'Rat (brown)', ru: 'Крыса (коричневая)'}));
-createPrice('rat2',		 { default: 218, halloween: 194, christmas: 194 },  DefinedLocalization.define({default: 'Rat (albino)', ru: 'Крыса (альбинос)'}));
+createPrice(toys.toyPumpkin, { default: 158, halloween: 146, christmas: 158 });
+createPrice(toys.toyJacko, { default: 206, halloween: 182, christmas: 206 });
+createPrice(toys.toyBloodwing, { default: 230, halloween: 194, christmas: 230 });
 
-function createPrice(id: string, pricing: Pricing, name: number) {
-	return prices.push({ id, prices: pricing, locale: name });
+createPrice(toys.toyRat0, { default: 206, halloween: 182, christmas: 182 });
+createPrice(toys.toyRat1, { default: 206, halloween: 182, christmas: 182 });
+createPrice(toys.toyRat2, { default: 218, halloween: 194, christmas: 194 });
+
+function createPrice(toy: Toy, pricing: Pricing) {
+	return prices.push({ prices: pricing, toy });
 }
 
 export function createNPCPingPong(x: number, y: number, world: World, map: ServerMap) {
@@ -212,14 +208,12 @@ export function createNPCPingPong(x: number, y: number, world: World, map: Serve
 
 	const createTrades = (holiday: Holiday) => {
 		const trades: Trade[] = [];
-		const l = new DefinedLocalization();
 		for (let i = 0; i < prices.length; i++) {
 			trades.push({
-				id: i,
+				id: prices[i].toy.index,
 				buyPrice: getPrice(prices[i].prices, holiday),
 				type: TradeType.Toy,
 				entity: i + 1,
-				name: l.get(prices[i].locale)
 			});
 		}
 		return trades;
@@ -255,7 +249,7 @@ export function createNPCPingPong(x: number, y: number, world: World, map: Serve
 					buyPrice: trades[i].buyPrice,
 					type: TradeType.Toy,
 					entity: i + 1,
-					name: client.localization.get(prices[i].locale)
+					// name: client.localization.get(prices[i].toy.localized)
 				});
 			}
 		}
@@ -284,8 +278,7 @@ export function createNPCPingPong(x: number, y: number, world: World, map: Serve
 		const client = event.client;
 
 		const collectedToys = client.account.state && client.account.state.toys;
-		const index = traderMethods.trader.trades.indexOf(event.trade);
-		const toyType = index + 1;
+		const toyType = event.trade.id;
 		if (hasToyUnlocked(toyType, collectedToys)) {
 			event.preventDefault();
 			saySystem(client, client.localization.get(lAlreadyUnlocked));
@@ -295,7 +288,8 @@ export function createNPCPingPong(x: number, y: number, world: World, map: Serve
 			updateAccountState(client.account, state => {
 				state.toys = unlockToy(toyType, state.toys);
 			});
-			const toyName = client.localization.get(prices[index].locale);
+			const price = prices.find(p => p.toy.index === toyType);
+			const toyName = `(${toyType}) ${client.localization.get(price!.toy.localized)}`;
 			saySystem(client, client.localization.get(lBought).replace('$TOY', toyName));
 			updateEntityOptions(client.pony, { extra: false, toy: toyType });
 			interact(client);
