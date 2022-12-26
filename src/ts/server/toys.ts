@@ -1,7 +1,7 @@
 
 // toy
 
-import { toys } from '../common/toys';
+import { Toy, toys } from '../common/toys';
 import { hasFlag, toInt } from '../common/utils';
 import { updateEntityOptions } from './entityUtils';
 import { IClient, ServerEntity } from './serverInterfaces';
@@ -126,6 +126,11 @@ export function hasToyUnlocked(type: number, collectedToys: number[] | number | 
 	return hasToyUnlockedChunk(index, chunk);
 }
 
+export function hasToyUnlocked2(toy: Toy, collectedToys: number[] | number | undefined) {
+	return hasToyUnlocked(toy.index, collectedToys);
+}
+
+
 function unlockToyChunk(index: number, chunk: number) {
 	index = index % CHUNK_SIZE;
 	return chunk | (1 << index);
@@ -137,6 +142,10 @@ export function unlockToy(type: number, collectedToys: number[] | number | undef
 	collectedToys[chunkIndex] = unlockToyChunk(index, chunk);
 	return collectedToys;
 }
+export function unlockToy2(toy: Toy, collectedToys: number[] | number | undefined): number[] {
+	return unlockToy(toy.index, collectedToys);
+}
+
 
 function getCollectedToysCountChunk(chunk: number, max: number) {
 	let collected = 0;

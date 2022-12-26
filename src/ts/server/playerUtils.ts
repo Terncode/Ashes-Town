@@ -45,11 +45,12 @@ import { getInventorySlotsCount, holdableMap } from '../common/inventory';
 import { handleItemDrop } from './inventoryServerUtils';
 import { lPickupCoolDownMessage, lYouHaveToDropItemBefAction, lYouHaveToDropItemBefPick } from './langServer';
 import { validateItem } from './controllerUtils';
-import { lDeathAlcoholOverdose, lDeathMintAlsOverdose, lDeathOutOfHealth, lNotFeelingGood } from './localization/langMisc';
+import { lAllToysUnlockedOnGiftOpen, lDeathAlcoholOverdose, lDeathMintAlsOverdose, lDeathOutOfHealth, lNotFeelingGood } from './localization/langMisc';
 import { encodeInventory } from '../common/encoders/inventoryEncoder';
 import { removeFromRegion } from './regionUtils';
-import { unholdToy } from './toys';
+import { hasToyUnlocked2, holdToy, unholdToy, unlockToy2 } from './toys';
 import { SelfCleaningStringSet } from '../common/utilClasses';
+import { Toy, toys } from '../common/toys';
 
 export function isMutedOrShadowed(client: IClient) {
 	return client.shadowed || isMuted(client.account);
@@ -719,10 +720,6 @@ export function useHeldItem(client: IClient) {
 	 	openGift(client);
 	 }
 
-	 if (isGiftWeapons(hold)) {
-		openGiftWeapons(client);
-	}
-
 	if (isConfettiGun(hold)) {
 		shootConfetti(client);
 	}
@@ -947,7 +944,25 @@ export function makeSober(entity: ServerEntity) {
 	}
 }
 
-export function openGift(_client: IClient) {
+const giftWeaponsTypes = [
+	entities.gift1.type,
+	entities.gift2.type
+];
+const giftToysTypes = [
+	entities.gift5.type,
+	entities.gift6.type
+];
+
+const openableGift = [...giftWeaponsTypes, ...giftToysTypes];
+
+export function openGift(client: IClient) {
+	const type = client.pony.options?.hold || 0;
+	if (includes(giftWeaponsTypes, type)) {
+		openGiftWeapons(client);
+	} else if (includes(giftToysTypes, type)) {
+		openGiftToy(client);
+	}
+
 	/*const options = client.pony.options || {};
 
 	 if (isGift(options.hold)) {
@@ -982,19 +997,44 @@ export function openGift(_client: IClient) {
 	 	saySystem(client, `${count} 🎁 | ${collected}/${total} toys`);
 	 }*/
 }
-export function openGiftWeapons(_client: IClient) {
 
+const xmasWeapons = [
+	entities.xmasstopsign.type,
+	entities.xmasknifeSpear.type,
+	entities.xmasgolfclub.type,
+	entities.xmascandystick1.type,
+	entities.xmascandystick1.type,
+	entities.baseballbatxmas.type,
+	entities.xmashockeystick.type
+];
+
+function openGiftWeapons(client: IClient) {
+	sendAction(client.pony, Action.PresentPoof);
+	holdItem(client.pony, sample(xmasWeapons)!);
 }
 
-const giftWeaponsTypes = [entities.gift1.type, entities.gift2.type];
-const giftTypes = [entities.gift3.type];
-//const xmasWeapons = [entities.xmasstopsign.type, entities.xmasknifeSpear.type, entities.xmasgolfclub.type, entities.xmascandystick1.type, entities.xmascandystick1.type, entities.baseballbatxmas.type, entities.xmashockeystick.type]
+function openGiftToy(client: IClient) {
+	const lockedToys: Toy[] = [];
+	for (const toy of toys) {
+		if (!hasToyUnlocked2(toy, client.account.state?.toys)) {
+			lockedToys.push(toy);
+		}
+	}
+	const randomToy = sample(lockedToys);
+	if (!randomToy) {
+		saySystem(client, client.localization.get(lAllToysUnlockedOnGiftOpen));
+		return;
+	}
+	sendAction(client.pony, Action.PresentPoof);
+	unholdItem(client.pony);
+	unlockToy2(randomToy, client.account.state?.toys);
+
+	saySystem(client, `Unlocked toy ${randomToy.index} ${client.localization.get(randomToy.localized)}`);
+	setTimeout(() => holdToy(client.pony, randomToy.index), 200);
+}
 
 export function isGift(type: number | undefined) {
-	return type !== undefined && includes(giftTypes, type);
-}
-export function isGiftWeapons(type: number | undefined) {
-	return type !== undefined && includes(giftWeaponsTypes, type);
+	return type !== undefined && includes(openableGift, type);
 }
 
 // confetti guna

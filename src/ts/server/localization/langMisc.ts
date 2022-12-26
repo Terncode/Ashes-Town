@@ -117,3 +117,9 @@ export const lReceiveItemFailedInvHold = DefinedLocalization.define({
 	default: 'Unable to receive item because you are holding an inventory item',
 	ru: 'Невозможно принять предмет потому что вы держите инвентарный предмет'
 });
+
+
+export const lAllToysUnlockedOnGiftOpen = DefinedLocalization.define({
+	default: 'You have all the toys, you should gift this to someone else!',
+	//ru: ''
+});
