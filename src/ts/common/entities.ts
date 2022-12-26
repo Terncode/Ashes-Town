@@ -1290,6 +1290,8 @@ export const wpnMeleeUniqueKrivbekhavi = doodad(n('wpn_melee_unique_krivbekhavi'
 
 export const wpnNPCGrippa = doodad(n('wpn_melee_npc_grippa'), sprites.grippa, 17, 3, 0, mixPickable(35, 38), mixLightSprite(sprites.light_grippa, 0x3cfe43ff, 17, 4));
 export const wpnNPCGhoulbite = registerMix(n('wpn_melee_npc_ghoulbite'));
+export const wpnNPCXmasTree = doodad(n('wpn_melee_npc_xmas_tree'), sprites.xmasTreeTiny_weapon, 0, 0, 0, mixPickable(-12, 32), mixLightSprite(sprites.light_xmasTreeTiny_weapon, 0x3cfe43ff, 0, 0));
+export const wpn999 = doodad(n('wpn999'), sprites.admin_banhammer, 0, 0, 0,	mixPickable(8, 31), mixLight(0xef0000fa, -17, -13, 100, 130));
 
 export const meleeBotGr = doodad(n('meleeBotGr'), sprites.wepmel_bottle_green, 6, 5, 0, mixPickable(27, 44));
 export const meleeBotGrSh = doodad(n('meleeBotGrSh'), sprites.wepmel_bottle_greenshattered, 6, 5, 0, mixPickable(27, 44));
@@ -8415,7 +8417,30 @@ export const gunShotSmall2: CreateMirrorEntity = createMirror(
 	registerMix(n('gunShotSmall2-m'), mixAnimation(sprites.gunshots_small2, 16, 11, 32, {lightSprite: sprites.light_gunShot_small2, repeat: false, flipped: true}), gunshotSmallLight),
 );
 
+export const enum npcAttackJumpingAnim {
+	npcAttackJumpingFrames = 0,
+}
+const npcAttackJumpingFrames = [ 22, 22, 22, 22, 22, 22, 22, 22, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22 ];
+const npcAttackLandingAttackFrames = [1, 2, 3, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 11, 11, 12, 12, 12, 12, 13, 13, 13, 13, 13, 14, 14, 14, 14, 14, 15]
+export const npcAttackLanding = registerMix(n('npcAttackLanding'),
+	mixAnimation(sprites.npc_attackLanding, 70, 225, 168, {
+		repeat: false,
+		//lightSprite: sprites.light_landmineExplosion,
+		animations: [npcAttackLandingAttackFrames],
+	}));
+export const npcAttackJumping = registerMix(n('npcAttackJumping'),
+	mixAnimation(sprites.npc_attackJumping, 15, 26, 26, {
+		repeat: false,
+		animations: [npcAttackJumpingFrames],
+	}));
+export const npcAttackLandingSnowCrash = registerMix(n('npcAttackLandingSnowCrash'),
+	mixAnimation(sprites.npc_attackLanding_snowCrash, 12, 16, 24, {
+		repeat: false
+	}));
+export const npcAttackJumpingTile = doodad(n('npcAttackJumpingTile'), sprites.npc_enemyGroundAttack1, 0, -12, 0);
 
+export const tileTest = decal(n('tileTest'), sprites.dev_tile, 0); //decals are broken?
+export const tileTest2 = doodad(n('tileTest2'), sprites.dev_tile, 0, 0, 0);
 // Items that will render out of bounds on character editor. For these items canvas will resize its bounds to fit these items
 export const longHoldItems = new Set<number>();
 export const minLongSize = 310;

@@ -164,7 +164,8 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	add(entities.giftPile6(150.000, 154.000));
 	add(entities.giftPileTree(27.531, 23.417));
 
-
+	add(entities.tileTest(155, 43));
+	add(entities.tileTest2(157, 43));
 	//stable door
 
 	const remove = (entity: ServerEntity) => world.removeEntity(entity, map);
@@ -455,8 +456,8 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	const giant = new DeadlyChaseNPCObservable({
 		spawnables: [
 			{
-				name: 'Giant',
-				info: 'IAf/AADapSD/1wD/pQA2W36/s04E/wR7AJIAEyFhABPwADAAMIAOCAYIBIAAgAQgoXaAAQQgBwAACAAIAA==',
+				name: 'Ghoulinch',
+				info: 'ICBUq09oSgDapSAhKyFniziAlTcicR55ji+SpUKNlEH+9dO3Jyf/+N57GBj/twWLAwMqjgRGFRUjdD97Ih768t52IiLUz717Y0CDkjKCnjdynDp7gTJ3ZEKAij//9NsZfgXbAIoNIBSQQAgAwAABMYAJ+EAgoMAKAwoPMADzQDhAMEKBBIKEACoQABRwwBZhhhqUAhx8oZEESKAEpoGCZ6iswpFj4oirwCQArDLTYhgEQAA4IwUHXgUIJH4ACAAUELFddeEAAYQABAA=',
 				options: {
 					size: 2,// Use power of 2. float will not look good on high settings
 				}
@@ -468,16 +469,16 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		onKillEntity: 	entities.dummyMirror,
 		onSpawnEntity: 	entities.dummyMirror,
 		overrideHealth: 5000,
+		//healthScaleFactor: 5,
+		damageScaleFactor: 0.5,
 		weapons: [
-			weapons.wpnMeleeBoard1,
-			weapons.wpnMeleeBoard2,
-			weapons.wpnMeleeWrench,
-			weapons.wpnMeleeKnife,
-			weapons.wpnMeleeBaton,
-			weapons.wpnMeleeCleaver
+			weapons.wpnMeleeNPCXmasTree
 		],
 		dropItems: [
-			{ inv: inv.invApple, chance: 1 },
+			{ inv: inv.invApple, chance: 100 },
+			{ inv: inv.invApple, chance: 100 },
+			{ inv: inv.invApple, chance: 100 },
+			{ inv: inv.invApple, chance: 100 },
 		],
 	}, npcObserve);
 	world.aiController.add(giant);
@@ -485,44 +486,31 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	let active = false;
 	// after 20 seconds of runtime the sign will start showing rubbish
 	const rubbish = [ // Dunno I just thought it might be cool to have ¯\_(ツ)_/¯
-		'oh no',
-		'The boss is here',
-		'Never give up',
-		'Your fait is your hooves',
-		'This text is moving do damn fast',
-		'Screenshot is a great way to cheat the system',
-		'bezaubernd',
-		'Привет, мир',
-		'- . .-. -. -.-. --- -.. .',
-		'The magical sign',
-		'Hello world',
-		'Can you believe it guys? christmas!',
+		'HO HO HO',
+		'Can you believe it guys? Christmas!',
 		'-.-. -- -.-. ...-- -... ..-. ..-.',
-		'Never give up, never surrender!',
-		'Remember, no goal is too big and no dream is too bold.',
-		'Floor 4 is coming out soon. :thinking:',
-
-		'You\'ll never be able to take me down. I\'m too powerful.',
-		'I am the boss, and you will do as I say.',
-		'You\'re just a small cog in the machine. Don\'t try to defy me.',
-		'I won\'t let anyone stand in my way, especially not you.',
-		'You\'re not worth my time. Just do as you\'re told and don\'t question me.',
-		'I am untouchable. No one can challenge me and come out on top.',
-		'You\'re just trying to cause trouble. Don\'t try to go against me, or you\'ll regret it.',
-		'I won\'t let anyone undermine my authority. You\'d be wise to remember that.',
-		'I have all the resources and connections I need to crush anyone who stands in my way.',
-		'You\'re not worthy of going up against me. Just do your job and stay out of my way.',
-
-		'Why do we even have office plants? They just gather dust.',
-		'I don\'t see the point in using sticky notes. My memory is just fine.',
-		'Who needs a to-do list? I just wing it and it always works out.',
-		'I don\'t see why we have to have meetings. Can\'t we just email each other?',
-		'Why do we need a dress code? I like wearing pajamas to work.',
-		'Why do we have to use computers? Pen and paper works just fine for me.',
-		'I don\'t see the point in having a company mission statement. We just do whatever we feel like.',
-		'Why do we have to have office parties? Can\'t we just do our work and go home?',
-		'I don\'t see the point in having a budget. Just spend what we need to and worry about it later.',
-		'Why do we need to plan for the future? Let\'s just take it one day at a time.',
+		'This text is moving do damn fast',
+		'The guy in the mall is a real Santa!',
+		'Santa is thankful for the cookies and the milk',
+		'Don\'t forget about the hard-working elves wrapping all the gifts!',
+		'Yellow snow is NOT frozen lemonade',
+		'Three stages of a man growing up: \n1. Enjoy Santa \n2. Don\'t believe in Santa \n3. Become Santa',
+		'- . .-. -. -.-. --- -.. .',
+		'I get coal under my tree each year, I wonder why.',
+		'Go and ruin some kid\'s holiday, tell them the truth!',
+		'.-. .- -- . -. --- --- -.. .-.. . ...',
+		'Never gonna gift you coal and hurt you',
+		'Who says "oh oh oh"? Santael Clauson',
+		'Why is Rudolph\'s nose red? To signal the planes flying around to prevent collisions',
+		'What do elves eat between their breaks? Santa-wiches',
+		'What does Santa eat for breakfast? Mistle-toast',
+		'DESTROY THE GHOULINCH',
+		'STOP READING',
+		'Screenshot is a great way to cheat the system',
+		'Bet you asked someone to provide all the text\nas it is too fast for you to read it',
+		'(Ping-Pong works for the Santa)',
+		'"Denying the Santa should be made a federal crime" - Z',
+		'(You) are on the naughty list'
 	];
 	const resetObserve = () => {
 		delete npcObserve.onDeath;
@@ -592,10 +580,10 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 				return;
 			}
 			giant.suspend(); // suspending AI
-			effectEntity(entities.landmineExplosion(giant.npc.x, giant.npc.y), map, world, SECOND); // before jump entity
+			effectEntity(entities.npcAttackJumping(giant.npc.x, giant.npc.y), map, world, SECOND); // before jump entity
 			updateEntityState(giant.npc, setPonyState(giant.npc.state, EntityState.PonyJumping));
 			setTimeout(() => {
-				effectEntity(entities.landmineExplosion(giant.npc.x, giant.npc.y), map, world, SECOND); // after jump entity
+				effectEntity(entities.npcAttackLanding(giant.npc.x, giant.npc.y), map, world, SECOND); // after jump entity
 				const dmgc = damageInRange(giant.npc.x, giant.npc.y, getRegionGlobal(map, bossXY.x, bossXY.y), 'You got stumped');
 				animateShake(dmgc);
 				const restore = breakTilesInRadius(giant.npc.x, giant.npc.y, 7, {
@@ -609,9 +597,11 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 					},
 					[TileType.Grass]: {
 						replacerTile: TileType.Dirt,
+						effect: entities.npcAttackLandingSnowCrash,
 					},
 					[TileType.Grass2]: {
 						replacerTile: TileType.Dirt,
+						effect: entities.npcAttackLandingSnowCrash,
 					}
 				}, map, world);
 				setTimeout(async() => {

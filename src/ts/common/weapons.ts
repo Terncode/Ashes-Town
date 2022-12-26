@@ -413,6 +413,13 @@ export const wpnMeleeNPCGhoulbite = new WeaponBuilder(entities.wpnNPCGhoulbite)
 	.specification.setFireRate(2500)
 	.registerAsHeldWeapon();
 
+export const wpnMeleeNPCXmasTree = new WeaponBuilder(entities.wpnNPCXmasTree)
+	.setMuzzleFlash([entities.wpnMouthMeleeSwing1GreenLight], point(4, 70))
+	.setBarrel(0.71875, 0)
+	.specification.setDamage(60)
+	.specification.setFireRate(4444)
+	.registerAsHeldWeapon();
+
 //unique
 export const wpnMeleeUniqueKrivbekhavi = new WeaponBuilder(entities.wpnMeleeUniqueKrivbekhavi)
 	.setMuzzleFlash([entities.wpnMouthMeleeSwing1GreenLight], point(27, 70))
@@ -422,10 +429,17 @@ export const wpnMeleeUniqueKrivbekhavi = new WeaponBuilder(entities.wpnMeleeUniq
 	.registerAsHeldWeapon();
 
 //other
-export const WpnBanhammer = new WeaponBuilder(entities.banhammer)
+export const wpnBanhammer = new WeaponBuilder(entities.banhammer)
 	.setMuzzleFlash([entities.wpnMouthMeleeSwing1RedLight], point(14, 70))
 	.setBarrel(0.71875, 0)
 	.specification.setDamage(150)
+	.specification.setFireRate(500)
+	.registerAsHeldWeapon();
+
+export const wpn999 = new WeaponBuilder(entities.wpn999)
+	.setMuzzleFlash([entities.wpnMouthMeleeSwing1RedLight], point(14, 70))
+	.setBarrel(0.71875, 0)
+	.specification.setDamage(1337)
 	.specification.setFireRate(500)
 	.registerAsHeldWeapon();
 
