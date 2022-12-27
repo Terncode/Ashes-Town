@@ -1204,6 +1204,7 @@ interface CountDownSign {
 	changeSign: (entity: CreateEntityMethod) => void;
 	setTime: (time: number) => void;
 	setText: (text: string) => void;
+	textVisibility: (state: boolean) => void;
 }
 
 export function formatSeconds(second: number) {
@@ -1229,11 +1230,14 @@ export function formatSeconds(second: number) {
 }
 
 export function createCountDownSign(x: number, y: number, seconds: number, map: ServerMap, world: World, onTrigger: (obj: CountDownSign) => void, update?: (obj: CountDownSign, delta: number, now: number) => void, signEntity = entities.sign) {
-
+	let textVisible = true;
 	let sign = world.addEntity(signEntity(x, y), map);
 	let currentTime = seconds;
 	let paused = false;
-
+	if (!sign.options) {
+		sign.options = {};
+	}
+	sign.options.nameVisible = textVisible;
 
 	let signMessage = '';
 	const setText = (text: string) =>{
@@ -1263,6 +1267,24 @@ export function createCountDownSign(x: number, y: number, seconds: number, map: 
 		paused = false;
 	};
 
+	const textVisibility = (state: boolean) => {
+		if (textVisible === state)
+			return;
+		textVisible = state;
+		if (!sign.options) {
+			sign.options = {};
+		}
+		sign.options.nameVisible = textVisible;
+		if (sign.region) {
+			const update: EntityUpdateBase = {
+				entity: sign,
+				flags: UpdateFlags.Options
+			};
+			for (let i = 0; i < sign.region.clients.length; i++) {
+				pushUpdateEntityToClient(sign.region.clients[i], update);
+			}
+		}
+	};
 
 	const serverUpdate = (delta: number, now: number) => {
 		if (update) {
@@ -1291,6 +1313,10 @@ export function createCountDownSign(x: number, y: number, seconds: number, map: 
 		}
 		world.removeEntity(sign, map);
 		sign = entity(x, y);
+		if (!sign.options) {
+			sign.options = {};
+		}
+		sign.options.nameVisible = textVisible;
 		sign.serverUpdate = serverUpdate;
 		if (updateController) {
 			updateController.addEntity(sign);
@@ -1302,6 +1328,7 @@ export function createCountDownSign(x: number, y: number, seconds: number, map: 
 		entity: sign,
 		setTime,
 		changeSign,
+		textVisibility,
 		reset,
 		pause: () => {
 			paused = true;

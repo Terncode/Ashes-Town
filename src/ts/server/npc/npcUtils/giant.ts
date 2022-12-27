@@ -191,7 +191,9 @@ export function createGiantWithCountDownSign(x: number, y: number, world: World,
 		world.setTime(0); // settings time
 		world.setWeather(Weather.Snow); // Changing weather
 		obj.setText('Oh no');
-
+		setTimeout(() => {
+			sign.textVisibility(false);
+		}, SECOND * 10);
 		nextMsg = -20;
 		await delay(SECOND);
 		npcObserve.onDeath = () => {
@@ -199,6 +201,7 @@ export function createGiantWithCountDownSign(x: number, y: number, world: World,
 			resetObserve();
 			obj.reset();
 			world.setWeather(Weather.None);
+			sign.textVisibility(true);
 			if (props.cooldownSign) {
 				sign.changeSign(props.cooldownSign);
 			}
@@ -208,6 +211,7 @@ export function createGiantWithCountDownSign(x: number, y: number, world: World,
 			resetObserve();
 			obj.reset();
 			obj.setTime(10);
+			sign.textVisibility(true);
 			if (props.cooldownSign) {
 				sign.changeSign(props.cooldownSign);
 			}

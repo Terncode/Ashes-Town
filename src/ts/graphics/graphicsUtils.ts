@@ -437,7 +437,7 @@ export function drawNames(
 			const bounds = e.interactBounds || e.bounds;
 			const chatBounds = e.chatBounds || bounds;
 
-			if (chatBounds !== undefined && bounds !== undefined && contains(e.x, e.y, bounds, hover)) {
+			if (chatBounds !== undefined && bounds !== undefined && (e.nameVisible || contains(e.x, e.y, bounds, hover))) {
 				let { x, y } = worldToScreen(camera, e);
 				if (isPony(e) && e.size && e.size !== 1) {
 					y -= (e.size * 50) - 50;

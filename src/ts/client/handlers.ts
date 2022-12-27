@@ -115,6 +115,10 @@ function handleAddEntity(game: PonyTownGame, region: Region, update: DecodedUpda
 			entity.interactBounds = options.npcInteractBounds;
 		}
 	}
+	if (options.nameVisible) {
+		entity.nameVisible = options.nameVisible;
+		pushUniq(game[symGameMap].entitiesWithNames, entity);
+	}
 	if (health) {
 		entity.maxHealth = options.maxHealth;
 		entity.healthBar = {
@@ -1111,6 +1115,10 @@ function createEntityOrPony(
 }
 
 function updateEntityOptionsInternal(entity: Entity, options: Partial<EntityOrPonyOptions>, game: PonyTownGame) {
+	if (entity.nameVisible && !options.nameVisible) {
+		entity.nameVisible = options.nameVisible;
+	}
+
 	Object.assign(entity, options);
 
 	if (isPony(entity)) {

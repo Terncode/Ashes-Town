@@ -680,6 +680,7 @@ export interface EntityPart {
 
 	maxHealth?: number;
 	healthBar?: HealthBar;
+	nameVisible?: boolean;
 }
 
 export interface HealthBar {
@@ -2513,6 +2514,7 @@ export interface ItemsOptions {
 
 export interface EntityOpts {
 	editable?: boolean;
+	nameVisible?: boolean;
 }
 
 export type EntityOptions = PonyEntityOptions | SpiderEntityOptions | SignEntityOptions | ItemsOptions | {};
