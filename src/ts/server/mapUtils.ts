@@ -1227,9 +1227,9 @@ export function formatSeconds(second: number) {
 	return `${second} second${second > 1 ? 's' : ''}`;
 }
 
-export function createCountDownSign(x: number, y: number, seconds: number, map: ServerMap, world: World, onTrigger: (obj: CountDownSign) => void, update?: (obj: CountDownSign, delta: number, now: number) => void) {
+export function createCountDownSign(x: number, y: number, seconds: number, map: ServerMap, world: World, onTrigger: (obj: CountDownSign) => void, update?: (obj: CountDownSign, delta: number, now: number) => void, signEntity = entities.sign) {
 
-	const sign = world.addEntity(entities.sign(x, y), map);
+	const sign = world.addEntity(signEntity(x, y), map);
 	let currentTime = seconds;
 	let paused = false;
 
@@ -1293,7 +1293,18 @@ export function createCountDownSign(x: number, y: number, seconds: number, map: 
 		}
 	};
 
-	return returnable;
+	const destroy = () => {
+		world.removeEntity(sign, map);
+		const updateController = world.controllers.find(e => e instanceof UpdateController) as UpdateController;
+		if (updateController) {
+			updateController.removeEntity(sign);
+		}
+	};
+
+	return {
+		...returnable,
+		destroy
+	};
 }
 
 

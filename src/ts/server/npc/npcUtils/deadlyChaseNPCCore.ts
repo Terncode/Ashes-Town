@@ -195,15 +195,20 @@ export class DeadlyChaseNPCCore implements AI {
 			setTimeout(() => {
 				this.remove(deSpawnEntity);
 			}, SECOND);
-			if (client && this.generatedDropItems.length) { // Will not drop if entity wasn't killed by player (ex landmine)
-				const dropItem = sample(this.generatedDropItems)!;
-				if (dropItem) {
-					dropInventoryItem(dropItem(), this.entity.x, this.entity.y, this.world, this.serverMap);
-				}
-			}
+
+			this.dropItemsOnDeath(this.entity.x, this.entity.y, client);
 		}
 		this.reset();
 	}
+	protected dropItemsOnDeath(x: number, y: number, client?: IClient) {
+		if (client && this.generatedDropItems.length) { // Will not drop if entity wasn't killed by player (ex landmine)
+			const dropItem = sample(this.generatedDropItems)!;
+			if (dropItem) {
+				dropInventoryItem(dropItem(), x, y, this.world, this.serverMap);
+			}
+		}
+	}
+
 	private clearTimeout() {
 		if (this.timeout) {
 			clearTimeout(this.timeout);

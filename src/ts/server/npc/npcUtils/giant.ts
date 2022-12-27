@@ -1,0 +1,209 @@
+import { delay } from 'bluebird';
+import { random, sample } from 'lodash';
+import { SECOND } from '../../../common/constants';
+import { setPonyState } from '../../../common/entityUtils';
+import { TileType, EntityState, Weather, CreateEntityMethod } from '../../../common/interfaces';
+import { distanceXY } from '../../../common/utils';
+import { getTile, getRegionGlobal } from '../../../common/worldMap';
+import { updateEntityOptions, updateEntityState } from '../../entityUtils';
+import { effectEntity, breakTilesInRadius, createCountDownSign } from '../../mapUtils';
+import { killPlayer } from '../../playerUtils';
+import { IClient, KillableServerEntity, ServerMap, ServerRegion } from '../../serverInterfaces';
+import { World } from '../../world';
+import { IDeadlyChaseNPCObservable, DeadlyChaseNPCObservable } from './deadlyChaseNPCObservable';
+import * as entities from '../../../common/entities';
+import { ChaserBehavior, Spawnable } from './deadlyChaseNPCCore';
+
+export interface GiantProperties {
+    propsAI: {
+        spawnable: Spawnable;
+        beahviour: ChaserBehavior;
+    }
+    bigCooldown: number; // on killed
+    smallCooldown: number; // despawned
+    cooldownSign?: CreateEntityMethod;
+
+    rubbishText?: {
+        change: number;
+        text: string[];
+    };
+}
+
+export function createGiantWithCountDownSign(x: number, y: number, world: World, map: ServerMap, props: GiantProperties) {
+	const npcObserve: IDeadlyChaseNPCObservable = {};
+	const npcAI = new DeadlyChaseNPCObservable(props.propsAI.spawnable, map, world, props.propsAI.beahviour, npcObserve);
+
+	world.aiController.add(npcAI);
+
+	let active = false;
+
+	const resetObserve = () => {
+		delete npcObserve.onDeath;
+		delete npcObserve.onDespawn;
+		delete npcObserve.onHurt;
+		active = false;
+	};
+
+	let nextMsg = 0;
+	let nextJump = 0;
+	const calculateDamage = (x1: number, y1: number, x2: number, y2: number) => {
+		const range = 10;
+		const distance = distanceXY(x1, y1, x2, y2);
+		if (distance < range) {
+			return Math.round((range - distance) * 10);
+		}
+		return 0;
+	};
+
+	const damageInRange = (x: number, y: number ,region: ServerRegion, deathLocale: string | number) => {
+		const damagedClients: IClient[] = [];
+		for (const client of region.clients) {
+			if (!client.dead && !client.isSwitchingMap) {
+				const dmg = calculateDamage(x, y, client.pony.x, client.pony.y);
+				if (dmg) {
+					const newHealth = client.health.current - dmg;
+					if (newHealth < 0) {
+						killPlayer(client, deathLocale);
+					} else {
+						client.health.set(newHealth);
+						damagedClients.push(client);
+					}
+				}
+			}
+		}
+		for (const killable of map.killable) {
+			if (npcAI.npc && (killable) !== npcAI.npc as unknown as KillableServerEntity) {
+				const dmg = calculateDamage(x, y, killable.x, killable.y);
+				if (dmg) {
+					killable.healthHandler.set(killable.healthHandler.current - dmg);
+				}
+			}
+		}
+		return damagedClients;
+	};
+	const animateShake = async (clients: IClient[]) =>  {
+		const levels = [4, /*3, 2, 1,*/ 0];
+		for (let i = 0; i < levels.length; i++) {
+			const level = levels[i];
+			for (const client of clients) {
+				const option = { shaking: level };
+				if (!client.dead && !client.offline && !client.isSwitchingMap){
+					updateEntityOptions(client.pony, option);
+				}
+			}
+			await delay(SECOND * 2);
+		}
+	};
+
+	const jump = () => {
+		if (npcAI.npc && npcAI.npc.region && npcAI.npc.region.clients.length) {
+			// Do not jump while in water
+			const tile = getTile(map, npcAI.npc.x, npcAI.npc.y);
+			if (tile === TileType.Water || tile === TileType.WalkableWater ||
+				tile === TileType.SewerWater || tile === TileType.StableWater ||
+				tile === TileType.SwampWater) {
+				nextJump = -random(2, 7);
+				return;
+			}
+			npcAI.suspend(); // suspending AI
+			effectEntity(entities.npcAttackJumping(npcAI.npc.x, npcAI.npc.y), map, world, SECOND); // before jump entity
+			updateEntityState(npcAI.npc, setPonyState(npcAI.npc.state, EntityState.PonyJumping));
+			setTimeout(() => {
+				effectEntity(entities.npcAttackLanding(npcAI.npc.x, npcAI.npc.y), map, world, SECOND); // after jump entity
+				const dmgc = damageInRange(npcAI.npc.x, npcAI.npc.y, getRegionGlobal(map, x, y), 'You got stumped');
+				animateShake(dmgc);
+				const restore = breakTilesInRadius(npcAI.npc.x, npcAI.npc.y, 7, {
+					[TileType.Ice]: {
+						replacerTile: TileType.Water,
+						effect: entities.poof, // ice breakage effect
+					},
+					[TileType.SnowOnIce]: {
+						replacerTile: TileType.Water,
+						effect: entities.poof, // eh?
+					},
+					[TileType.Grass]: {
+						replacerTile: TileType.Dirt,
+						effect: entities.npcAttackLandingSnowCrash,
+					},
+					[TileType.Grass2]: {
+						replacerTile: TileType.Dirt,
+						effect: entities.npcAttackLandingSnowCrash,
+					}
+				}, map, world);
+				setTimeout(async() => {
+					// restoration code
+					while(!restore(32)) { // how many tile should it restore each "tick"
+						await delay(250); // delay of each "tick"
+					}
+				}, SECOND * 5);
+
+				updateEntityState(npcAI.npc, setPonyState(npcAI.npc.state, EntityState.PonyStanding));
+				setTimeout(() => {
+					for (const client of dmgc) {
+						updateEntityOptions(client.pony, { shaking: 0 });
+					}
+					npcAI.resume();  // resuming ai AI
+					nextJump = -random(2, 7);
+				}, SECOND * 0.25);
+			}, SECOND);
+		} else  {
+			nextJump = -random(2, 7);
+		}
+	};
+
+	const sign = createCountDownSign(x, y, 30, map, world, async (obj) => {
+		if (obj.entity.region!.clients.length === 0) {
+			obj.reset();
+			return;
+		}
+		if (!npcAI.handleAutoSpawn(106, 23)) {
+			obj.reset();
+			return;
+		}
+		effectEntity(entities.landmineExplosion(106, 23), map, world, SECOND);
+		damageInRange(x, y, getRegionGlobal(map, x, y), 'You died on giant spawn');
+		active = true;
+		world.setTime(0); // settings time
+		world.setWeather(Weather.Snow); // Changing weather
+		obj.setText('Oh no');
+
+		nextMsg = -20;
+		await delay(SECOND);
+		npcObserve.onDeath = () => {
+			active = false;
+			resetObserve();
+			obj.reset();
+			world.setWeather(Weather.None);
+		};
+		npcObserve.onDespawn = () => {
+			active = false;
+			resetObserve();
+			obj.reset();
+			obj.setTime(10);
+		};
+
+	}, (obj, delta) => {
+		if (active) {
+			nextJump += delta;
+			if (nextJump > 5) {
+				jump();
+				nextJump = -999;
+			}
+			if (props.rubbishText) {
+				nextMsg += delta;
+				if (nextMsg > props.rubbishText.change) {
+					const text = sample(props.rubbishText.text)!;
+					obj.setText(text);
+					nextMsg = 0;
+				}
+			}
+		}
+	}, props.cooldownSign);
+
+
+	return () => {
+		npcAI.deactivate();
+		world.aiController.remove(npcAI);
+		sign.destroy();
+	};
+}
