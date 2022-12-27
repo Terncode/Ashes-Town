@@ -153,7 +153,7 @@ export class DeadlyChaseNPCCore implements AI {
 		this.entity = killable;
 		pushUniq(this.serverMap.killable, killable);
 		this.add(killable);
-		this.automaticallyDespawn = setTimeout(this.despawn, this.MAX_LIFE_TIME);
+		this.automaticallyDespawn = setTimeout(() => this.despawn(), this.MAX_LIFE_TIME);
 	}
 
 	protected removeNPCfromMap() {
