@@ -1,6 +1,6 @@
 .main(*ngIf="render" [ngStyle]="mainStyle")
     .content([ngClass]="shake")
         .bar([ngClass]="testClass") 
-            .inner-bar-text {{ healthText }}
+            .inner-bar-text(translate="no") {{ healthText }}
             .inner-bar([ngStyle]="barStyle")
 
