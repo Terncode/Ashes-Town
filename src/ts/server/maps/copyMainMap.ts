@@ -450,14 +450,14 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(textDummy);
 	}
 
-	// # Giant code start
+	//################################################## Giant code start
 	const npcObserve: IDeadlyChaseNPCObservable = {};
-
+	const npcObserveMinion: IDeadlyChaseNPCObservable = {};
 	const giant = new DeadlyChaseNPCObservable({
 		spawnables: [
 			{
 				name: 'Ghoulinch',
-				info: 'ICBUq09oSgDapSAhKyFniziAlTcicR55ji+SpUKNlEH+9dO3Jyf/+N57GBj/twWLAwMqjgRGFRUjdD97Ih768t52IiLUz717Y0CDkjKCnjdynDp7gTJ3ZEKAij//9NsZfgXbAIoNIBSQQAgAwAABMYAJ+EAgoMAKAwoPMADzQDhAMEKBBIKEACoQABRwwBZhhhqUAhx8oZEESKAEpoGCZ6iswpFj4oirwCQArDLTYhgEQAA4IwUHXgUIJH4ACAAUELFddeEAAYQABAA=',
+				info: 'ICBUq09oSgDapSAhKyFniziAlTcicR55ji90pUKNlEH+9dO3Jyf/+N57GBj/twWLAwMqjgQNRBkjdD97Ih768t4SWSLUz717Y0CDkjKCnjdynDp7gTJ3ZEKAij//9NsZfgXbAIoNIBSQQAgAwAABMYAJ+EAgoMAKAwoPMADzQDhAMEKBBIKEACoQABRwwBZhhhqUAhx8oZEESKAEpoGCZ6isxDBY88+KIq8AkAKwy02IYBEAAOCMFB14FCCR+AAgAFBCxXXXhAAGEAAQAA==',
 				options: {
 					size: 2,// Use power of 2. float will not look good on high settings
 				}
@@ -469,7 +469,31 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		onKillEntity: 	entities.dummyMirror,
 		onSpawnEntity: 	entities.dummyMirror,
 		overrideHealth: 5000,
-		//healthScaleFactor: 5,
+		healthScaleFactor: 5,
+		damageScaleFactor: 0.5,
+		weapons: [
+			weapons.wpnMeleeNPCXmasTreeBig
+		],
+		dropItems: [
+			{ inv: inv.invApple, chance: 100 },
+			{ inv: inv.invApple, chance: 100 },
+			{ inv: inv.invApple, chance: 100 },
+			{ inv: inv.invApple, chance: 100 },
+		],
+	}, npcObserve);
+	const deadmoroz = new DeadlyChaseNPCObservable({
+		spawnables: [
+			{
+				name: 'Dead Moroz',
+				info: 'IA+sz84gbNqx8v98np1Bc5hxnb3/pQC63vg+PIv96p5maK4xQ4xBSmtdba/37aF7AJIAdRAgPCACfgABIABoABYIBkhgWVlIAAdMAEfBsJqbJgAxGAGxQBiYhh3/8EUTmfAQxREEIAiAHFUREAABAADg',
+			}
+		],
+		speed: 'sprinter',
+	}, map, world, {
+		onDespawnEntity: entities.dummyMirror,
+		onKillEntity: 	entities.dummyMirror,
+		onSpawnEntity: 	entities.dummyMirror,
+		overrideHealth: 333,
 		damageScaleFactor: 0.5,
 		weapons: [
 			weapons.wpnMeleeNPCXmasTree
@@ -480,8 +504,34 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 			{ inv: inv.invApple, chance: 100 },
 			{ inv: inv.invApple, chance: 100 },
 		],
-	}, npcObserve);
+	}, npcObserveMinion);
+	const santaclaws = new DeadlyChaseNPCObservable({
+		spawnables: [
+			{
+				name: 'Santa Claws',
+				info: 'IA3PgoK5Kir/uLhvISH/pQD/6t2vXV396p5wHx9ZHyKGLjOUPT337aF7AJIAhRAgPCACfgAGAAaAASCAYQBIAAVIADZgQDxMyTABKMAKigC0xDDN3YIomZ0IQBAAAEAAKAA=',
+			}
+		],
+		speed: 'sprinter',
+	}, map, world, {
+		onDespawnEntity: entities.dummyMirror,
+		onKillEntity: 	entities.dummyMirror,
+		onSpawnEntity: 	entities.dummyMirror,
+		overrideHealth: 333,
+		damageScaleFactor: 0.5,
+		weapons: [
+			weapons.wpnMeleeNPCXmasTree
+		],
+		dropItems: [
+			{ inv: inv.invApple, chance: 100 },
+			{ inv: inv.invApple, chance: 100 },
+			{ inv: inv.invApple, chance: 100 },
+			{ inv: inv.invApple, chance: 100 },
+		],
+	}, npcObserveMinion);
 	world.aiController.add(giant);
+	world.aiController.add(deadmoroz);
+	world.aiController.add(santaclaws);
 	const bossXY = point(106, 23);
 	let active = false;
 	// after 20 seconds of runtime the sign will start showing rubbish
@@ -507,9 +557,10 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		'DESTROY THE GHOULINCH',
 		'STOP READING',
 		'Screenshot is a great way to cheat the system',
+		'... - .-. .. .--. . ...',
 		'Bet you asked someone to provide all the text\nas it is too fast for you to read it',
 		'(Ping-Pong works for the Santa)',
-		'"Denying the Santa should be made a federal crime" - Z',
+		'"Denying Santa should be made a federal crime" - Z',
 		'(You) are on the naughty list'
 	];
 	const resetObserve = () => {
@@ -593,7 +644,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 					},
 					[TileType.SnowOnIce]: {
 						replacerTile: TileType.Water,
-						//effect: entities.poof, // eh?
+						effect: entities.poof, // eh?
 					},
 					[TileType.Grass]: {
 						replacerTile: TileType.Dirt,
@@ -647,6 +698,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 			active = false;
 			resetObserve();
 			obj.reset();
+			world.setWeather(Weather.None);
 		};
 		npcObserve.onDespawn = () => {
 			active = false;
@@ -669,7 +721,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 			}
 		}
 	});
-	// # Giant code end
+	//################################################## Giant code end
 
 	const wallController = new WallController(world, map);
 	map.controllers.push(wallController);

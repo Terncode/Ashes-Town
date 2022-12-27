@@ -1290,7 +1290,8 @@ export const wpnMeleeUniqueKrivbekhavi = doodad(n('wpn_melee_unique_krivbekhavi'
 
 export const wpnNPCGrippa = doodad(n('wpn_melee_npc_grippa'), sprites.grippa, 17, 3, 0, mixPickable(35, 38), mixLightSprite(sprites.light_grippa, 0x3cfe43ff, 17, 4));
 export const wpnNPCGhoulbite = registerMix(n('wpn_melee_npc_ghoulbite'));
-export const wpnNPCXmasTree = doodad(n('wpn_melee_npc_xmas_tree'), sprites.xmasTreeTiny_weapon, 0, 0, 0, mixPickable(-12, 32), mixLightSprite(sprites.light_xmasTreeTiny_weapon, 0x3cfe43ff, 0, 0));
+export const wpnNPCXmasTree = doodad(n('wpn_melee_npc_xmas_tree'), sprites.xmasTreeTiny_weapon, 0, 0, 0, mixPickable(-12, 32), mixLightSprite(sprites.light_xmasTreeTiny_weapon, 0x3cfe43ff, 0, 0), mixLight(0xe6d33afa, -19, -13, 130, 90));
+export const wpnNPCXmasTreeBig = doodad(n('wpn_melee_npc_xmas_tree_big'), sprites.xmasTreeTiny_weapon, 0, 0, 0, mixPickable(-12, 32), mixLight(0xe6d33afa, 24, 15, 320, 190));
 export const wpn999 = doodad(n('wpn999'), sprites.admin_banhammer, 0, 0, 0,	mixPickable(8, 31), mixLight(0xef0000fa, -17, -13, 100, 130));
 
 export const meleeBotGr = doodad(n('meleeBotGr'), sprites.wepmel_bottle_green, 6, 5, 0, mixPickable(27, 44));
