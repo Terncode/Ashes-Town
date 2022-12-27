@@ -1,6 +1,6 @@
 import { last, random, sample } from 'lodash';
 import { isEntityColliding } from '../../../common/collision';
-import { MAX_HEALTH, MINUTE, PONY_SPEED_SPRINT, PONY_SPEED_TROT, PONY_SPEED_WALK, REGION_SIZE, SECOND } from '../../../common/constants';
+import { HOUR, MAX_HEALTH, MINUTE, PONY_SPEED_SPRINT, PONY_SPEED_TROT, PONY_SPEED_WALK, REGION_SIZE, SECOND } from '../../../common/constants';
 import { encodeExpression } from '../../../common/encoders/expressionEncoder';
 import * as entities from '../../../common/entities';
 import { isFacingRight } from '../../../common/entityUtils';
@@ -153,7 +153,12 @@ export class DeadlyChaseNPCCore implements AI {
 		this.entity = killable;
 		pushUniq(this.serverMap.killable, killable);
 		this.add(killable);
-		this.automaticallyDespawn = setTimeout(() => this.despawn(), this.MAX_LIFE_TIME);
+		if (this.spawnable.doNotDespawn) {
+			this.automaticallyDespawn = setTimeout(() => this.despawn(), HOUR);
+		} else {
+			this.automaticallyDespawn = setTimeout(() => this.despawn(), this.MAX_LIFE_TIME);
+
+		}
 	}
 
 	protected removeNPCfromMap() {
