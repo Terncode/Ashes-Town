@@ -1739,6 +1739,27 @@ export const invMedicineCarex = describeInventoryItem('medicine_carex', { defaul
 		}
 	}
 });
+
+if (DEVELOPMENT) {
+	describeInventoryItem('op_ban_hamer', { default: 'Ban hammer' }, {
+		holdableType: [entities.wpn999.type],
+		invAction: InvAction.Hold,
+		maxQuantity: 1,
+		icon: {
+			offset: {
+				x: 7
+			},
+			sprite: sprites.admin_banhammer,
+			light: {
+				 color: 0xef0000fa,
+				 dx: -17,
+				 dy: -13,
+				 h: 100,
+				 w: 130
+			 },
+		}
+	});
+}
 //lightsprites:
 //TODO: xmasweapons
 //!BROKEN: both flares (inventory seem to be picking random frames for the normal sprite thus mismatching the light sprite), nukaSign and sparkleSign often render as messy colors when dropped
