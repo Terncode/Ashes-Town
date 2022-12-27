@@ -1115,7 +1115,6 @@ export function createCommands(world: World): Command[] {
 			killPlayer(client, 'Killed by command');
 		}),
 		DEVELOPMENT && command(['godmode'], '/godmode - Turn on godmode', 'admin', ({}, client, message) => {
-			console.log(message);
 			if (message === 'disable') {
 				if ((client as any).godMode) {
 					delete (client as any).godMode;
