@@ -665,3 +665,13 @@ export function isErrorAlike(errorQuestionMark: unknown): errorQuestionMark is {
 	}
 	return false;
 }
+
+// Mutates the array
+export function shuffle<A = any>(array: A[]) {
+	return array.sort(() => Math.random() > 0.5 ? 1 : -1);
+}
+
+// Does not mutate the array
+export function shuffleSafe<A = any>(array: A[]) {
+	return shuffle([...array]);
+}

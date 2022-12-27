@@ -11,7 +11,7 @@ import { generateRegionCollider, generateRegionWalkableMap } from '../common/reg
 import { PONY_TYPE, tileWidth, tileHeight, REGION_SIZE, MAX_HEALTH, MINUTE, SECOND } from '../common/constants';
 import { sayTo, saySystem } from './chat';
 import { setEntityName, updateEntityVelocity, setEntityAnimation, stopMoving, pushUpdateEntityToClient } from './entityUtils';
-import { includes, hasFlag, distanceXY, pushUniq, removeItem, delay, point } from '../common/utils';
+import { includes, hasFlag, distanceXY, pushUniq, removeItem, delay, point, shuffle } from '../common/utils';
 import { holdItem, killPlayer, teleportTo } from './playerUtils';
 import { random, sample, clamp, noop } from 'lodash';
 import { findEntities, setTile } from './serverMap';
@@ -1330,7 +1330,7 @@ export function breakTilesInRadius(x: number, y: number, degrees: number, def: T
 			}
 		}
 	}
-	restore.sort(() => Math.random() > 0.5 ? 1 : -1);
+	shuffle(restore);
 	return (size?: number): boolean => {
 		if (!size) {
 			size = restore.length;

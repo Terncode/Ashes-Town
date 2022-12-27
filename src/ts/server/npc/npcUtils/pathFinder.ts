@@ -1,7 +1,7 @@
 import { isEntityColliding } from '../../../common/collision';
 import { REGION_SIZE } from '../../../common/constants';
 import { Point } from '../../../common/interfaces';
-import { distance, distanceXY, includes, point, pushUniq, removeItem } from '../../../common/utils';
+import { distance, distanceXY, includes, point, pushUniq, removeItem, shuffle } from '../../../common/utils';
 import { ServerMap } from '../../serverInterfaces';
 
 
@@ -39,7 +39,7 @@ export class PathFinder {
 				}
 			}
 			if (points.length) {
-				points.sort(_ => Math.random() > 0.5 ? 1 : -1);
+				shuffle(points);
 				const p = points[0];
 				toX = p.x;
 				toY = p.y;

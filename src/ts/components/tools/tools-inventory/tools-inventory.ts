@@ -4,7 +4,7 @@ import { getInventoryItemById, inventoryItems } from '../../../common/inventory'
 import { getItemButton } from '../../../client/buttonActions';
 import { CreateInventoryItem, InventoryItem } from '../../../common/interfaces';
 import { loadAndInitSpriteSheets } from '../../../client/spriteUtils';
-import { times } from '../../../common/utils';
+import { shuffle, times } from '../../../common/utils';
 import { ReleaseMove } from '../../shared/inventory-item-slot/inventory-item-slot';
 
 interface Item {
@@ -96,7 +96,7 @@ export class ToolsInventory implements OnInit, OnDestroy {
 		return getItemButton(inventoryItem);
 	}
 	shuffle() {
-		this.inventoryItems.sort(() => Math.random() > 0.5 ? 1 : -1);
+		shuffle(this.inventoryItems);
 	}
 	selectiveUse(any: any) {
 		console.log(any);

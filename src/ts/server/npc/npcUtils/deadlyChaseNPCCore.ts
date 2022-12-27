@@ -5,7 +5,7 @@ import { encodeExpression } from '../../../common/encoders/expressionEncoder';
 import * as entities from '../../../common/entities';
 import { isFacingRight } from '../../../common/entityUtils';
 import { Action, CreateEntityMethod, CreateInventoryItem, CreateMirrorEntity, EntityFlags, Expression, InventoryItem, Point, PonyOptions, Rect, WeaponDescription } from '../../../common/interfaces';
-import { /*attachDebugMethod,*/ clamp, distance, distanceXY, point, pushUniq, removeItem, times } from '../../../common/utils';
+import { /*attachDebugMethod,*/ clamp, distance, distanceXY, point, pushUniq, removeItem, shuffle, times } from '../../../common/utils';
 import { getRegionGlobal } from '../../../common/worldMap';
 import { encryptInfo } from '../../characterUtils';
 import { AI } from '../../controllers/aiController';
@@ -121,11 +121,10 @@ export class DeadlyChaseNPCCore implements AI {
 					const fn = () => inv(amount || 1);
 					times(chance, () => this.generatedDropItems.push(fn));
 				}
-				this.generatedDropItems.sort(() => Math.random() > 0.5 ? 1 : -1);
+				shuffle(this.generatedDropItems);
 			}
 		}
 
-		//attachDebugMethod('chaser', this);
 	}
 
 	protected add(entity: ServerEntity) {
@@ -196,7 +195,6 @@ export class DeadlyChaseNPCCore implements AI {
 			setTimeout(() => {
 				this.remove(deSpawnEntity);
 			}, SECOND);
-
 			if (client && this.generatedDropItems.length) { // Will not drop if entity wasn't killed by player (ex landmine)
 				const dropItem = sample(this.generatedDropItems)!;
 				if (dropItem) {
@@ -456,7 +454,7 @@ export class DeadlyChaseNPCCore implements AI {
 							}
 						}
 					}
-					points.sort(() => Math.random() > 0.5 ? 1 : -1);
+					shuffle(points);
 					for (const { x, y } of points) {
 						if (!isEntityColliding(x, y, this.serverMap, false)){
 							fixPosition(this.entity, this.serverMap, x, y, false);
