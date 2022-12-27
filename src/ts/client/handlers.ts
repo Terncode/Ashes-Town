@@ -1116,7 +1116,8 @@ function createEntityOrPony(
 
 function updateEntityOptionsInternal(entity: Entity, options: Partial<EntityOrPonyOptions>, game: PonyTownGame) {
 	if (entity.nameVisible && !options.nameVisible) {
-		entity.nameVisible = options.nameVisible;
+		delete entity.nameVisible;
+		removeItem(game[symGameMap].entitiesWithNames, entity);
 	}
 
 	Object.assign(entity, options);

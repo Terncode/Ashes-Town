@@ -193,7 +193,7 @@ export function createGiantWithCountDownSign(x: number, y: number, world: World,
 		obj.setText('Oh no');
 		setTimeout(() => {
 			sign.textVisibility(false);
-		}, SECOND * 10);
+		}, SECOND * 20);
 		nextMsg = -20;
 		await delay(SECOND);
 		npcObserve.onDeath = () => {

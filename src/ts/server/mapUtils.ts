@@ -1278,6 +1278,7 @@ export function createCountDownSign(x: number, y: number, seconds: number, map: 
 		if (sign.region) {
 			const update: EntityUpdateBase = {
 				entity: sign,
+				options: sign.options,
 				flags: UpdateFlags.Options
 			};
 			for (let i = 0; i < sign.region.clients.length; i++) {
