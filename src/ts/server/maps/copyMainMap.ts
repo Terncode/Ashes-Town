@@ -483,6 +483,10 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 			},
 			dropItems: 64,
 		},
+		// sign
+		cooldownActive: entities.fence1,
+		cooldownSign: entities.sign,
+
 		bigCooldown: 30,
 		smallCooldown: 15,
 		rubbishText: {

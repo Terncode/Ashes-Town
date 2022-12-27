@@ -24,6 +24,7 @@ export interface GiantProperties {
     bigCooldown: number; // on killed
     smallCooldown: number; // despawned
     cooldownSign?: CreateEntityMethod;
+    cooldownActive?: CreateEntityMethod;
 
     rubbishText?: {
         change: number;
@@ -181,6 +182,9 @@ export function createGiantWithCountDownSign(x: number, y: number, world: World,
 			obj.reset();
 			return;
 		}
+		if (props.cooldownActive) {
+			sign.changeSign(props.cooldownActive);
+		}
 		effectEntity(entities.landmineExplosion(106, 23), map, world, SECOND);
 		damageInRange(x, y, getRegionGlobal(map, x, y), 'You died on giant spawn');
 		active = true;
@@ -195,12 +199,18 @@ export function createGiantWithCountDownSign(x: number, y: number, world: World,
 			resetObserve();
 			obj.reset();
 			world.setWeather(Weather.None);
+			if (props.cooldownSign) {
+				sign.changeSign(props.cooldownSign);
+			}
 		};
 		npcObserve.onDespawn = () => {
 			active = false;
 			resetObserve();
 			obj.reset();
 			obj.setTime(10);
+			if (props.cooldownSign) {
+				sign.changeSign(props.cooldownSign);
+			}
 		};
 
 	}, (obj, delta) => {

@@ -1201,6 +1201,7 @@ interface CountDownSign {
     reset: () => void;
     pause: () => void;
     resume: () => void;
+	changeSign: (entity: CreateEntityMethod) => void;
 	setTime: (time: number) => void;
 	setText: (text: string) => void;
 }
@@ -1229,7 +1230,7 @@ export function formatSeconds(second: number) {
 
 export function createCountDownSign(x: number, y: number, seconds: number, map: ServerMap, world: World, onTrigger: (obj: CountDownSign) => void, update?: (obj: CountDownSign, delta: number, now: number) => void, signEntity = entities.sign) {
 
-	const sign = world.addEntity(signEntity(x, y), map);
+	let sign = world.addEntity(signEntity(x, y), map);
 	let currentTime = seconds;
 	let paused = false;
 
@@ -1262,22 +1263,8 @@ export function createCountDownSign(x: number, y: number, seconds: number, map: 
 		paused = false;
 	};
 
-	const returnable: CountDownSign = {
-		entity: sign,
-		setTime,
-		reset,
-		pause: () => {
-			paused = true;
-		},
-		resume: () => {
-			if (currentTime > 0) {
-				paused = false;
-			}
-		},
-		setText,
-	};
 
-	sign.serverUpdate = (delta, now) => {
+	const serverUpdate = (delta: number, now: number) => {
 		if (update) {
 			update(returnable, delta, now);
 		}
@@ -1292,6 +1279,41 @@ export function createCountDownSign(x: number, y: number, seconds: number, map: 
 			setText(formatSeconds(Math.floor(clamp(currentTime, 0, Number.MAX_SAFE_INTEGER))));
 		}
 	};
+	sign.serverUpdate = serverUpdate;
+
+	const changeSign = (entity: CreateEntityMethod) => {
+		if(sign.type === entity.type)
+			return;
+		world.removeEntity(sign, map);
+		const updateController = world.controllers.find(e => e instanceof UpdateController) as UpdateController;
+		if (updateController) {
+			updateController.removeEntity(sign);
+		}
+		world.removeEntity(sign, map);
+		sign = entity(x, y);
+		sign.serverUpdate = serverUpdate;
+		if (updateController) {
+			updateController.addEntity(sign);
+		}
+		world.addEntity(sign, map);
+	};
+
+	const returnable: CountDownSign = {
+		entity: sign,
+		setTime,
+		changeSign,
+		reset,
+		pause: () => {
+			paused = true;
+		},
+		resume: () => {
+			if (currentTime > 0) {
+				paused = false;
+			}
+		},
+		setText,
+	};
+
 
 	const destroy = () => {
 		world.removeEntity(sign, map);
