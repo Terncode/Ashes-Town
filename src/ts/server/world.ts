@@ -190,7 +190,15 @@ export class World {
 				weatherController.resume();
 			}
 		}
-
+	}
+	unfreezeTimeInstant(time?: number) {
+		if (this.frozenTime) {
+			this.frozenTime = undefined;
+			if (time) {
+				this.baseTime = time;
+			}
+			this.updateWorldState(true);
+		}
 	}
 	setTile(map: ServerMap, x: number, y: number, type: TileType) {
 		if (!BETA && map.tilesLocked)
@@ -232,11 +240,11 @@ export class World {
 			}
 		}
 	}
-	private updateWorldState() {
+	private updateWorldState(instant = false) {
 		const state = this.getState();
 
 		for (const client of this.activeClients.clients) {
-			client.worldState(state, false);
+			client.worldState(state, instant);
 		}
 	}
 	getEntityById(id: number) {

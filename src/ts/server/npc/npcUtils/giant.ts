@@ -192,7 +192,7 @@ export function createGiantWithCountDownSign(x: number, y: number, world: World,
 		effectEntity(entities.landmineExplosion(106, 23), map, world, SECOND);
 		damageInRange(x, y, getRegionGlobal(map, x, y), 'You died on giant spawn');
 		active = true;
-		//const time = world.time;
+		const time = world.time;
 		world.setTime(0);
 		world.setFreezeTime(true);
 		world.setWeather(Weather.Blizzard, true); // Changing weather
@@ -227,8 +227,7 @@ export function createGiantWithCountDownSign(x: number, y: number, world: World,
 				sign.changeSign(props.cooldownSign);
 			}
 			world.setWeather(Weather.Blizzard, false);
-			world.setFreezeTime(false);
-			// world.setTime(time);
+			world.unfreezeTimeInstant(time);
 		};
 		npcObserve.onDespawn = () => {
 			active = false;
@@ -240,8 +239,7 @@ export function createGiantWithCountDownSign(x: number, y: number, world: World,
 				sign.changeSign(props.cooldownSign);
 			}
 			world.setWeather(Weather.Blizzard, false);
-			world.setFreezeTime(false);
-			// world.setTime(time); 
+			world.unfreezeTimeInstant(time);
 		};
 
 	}, (obj, delta) => {
