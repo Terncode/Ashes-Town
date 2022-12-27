@@ -18,10 +18,10 @@ import {
 	setEntityExpression, execAction, teleportTo, shootConfetti, setDrunk, drinkBeverage,
 	drunkAnimation, getDrunkenness, togglePlayerLove, togglePlayerCry, togglePlayerSleep, applyDrunkExpression,
 	isValidMapForEditing, generateLimitMessage, getMapObjectLimit, mapEditableObjectLimit, getMapWallLimit, mapEditableWallLimit,
-	togglePlayerDrunk, eatHeldItem, isDrink, isEatable, killPlayer, clearEffects
+	togglePlayerDrunk, eatHeldItem, isDrink, isEatable, killPlayer, clearEffects, createHealthHandler
 } from './playerUtils';
 import { ServerLiveSettings, GameServerSettings } from '../common/adminInterfaces';
-import { isCommand, processCommand, clamp, flatten, includes, randomPoint, parseSeason, parseHoliday, removeItem, isErrorAlike } from '../common/utils';
+import { isCommand, processCommand, clamp, flatten, includes, randomPoint, parseSeason, parseHoliday, removeItem, isErrorAlike, delay } from '../common/utils';
 import { createNotifyUpdate, createShutdownServer } from './api/internal';
 import { logger } from './logger';
 import { pathTo } from './paths';
@@ -31,7 +31,7 @@ import {
 	findEntities, loadMapFromFile, saveMapToFile, saveEntitiesToFile, getSizeOfMap,
 	saveMapToFileBinaryAlt, saveRegionCollider, saveMap, loadMap, isPrivateMap, getWallsCount, setMapLimits
 } from './serverMap';
-import { tileWidth, tileHeight, MAX_DRUNK, MAX_GHOSTING, } from '../common/constants';
+import { tileWidth, tileHeight, MAX_DRUNK, MAX_GHOSTING, MAX_HEALTH, } from '../common/constants';
 import { PartyService } from './services/party';
 import { getRegionGlobal } from '../common/worldMap';
 import { swapCharacter } from './characterUtils';
@@ -1113,6 +1113,49 @@ export function createCommands(world: World): Command[] {
 
 		DEVELOPMENT && command(['kill'], '/kill - test kill', '', ({}, client) => {
 			killPlayer(client, 'Killed by command');
+		}),
+		DEVELOPMENT && command(['godmode'], '/godmode - Turn on godmode', 'admin', ({}, client, message) => {
+			console.log(message);
+			if (message === 'disable') {
+				if ((client as any).godMode) {
+					delete (client as any).godMode;
+					client.health = createHealthHandler(client, MAX_HEALTH);
+					saySystem(client, 'Godmode is disabled!');
+				} else {
+					saySystem(client, 'Godmode is not enabled');
+				}
+				return;
+			}
+
+			if((client as any).godMode) {
+				saySystem(client, 'Godmode is already enabled');
+				return;
+			}
+			client.health.set(MAX_HEALTH);
+			const currentHealth = client.health;
+			client.health = {
+				set: (value, _) => {
+					const v = currentHealth.set(clamp(value, 1, MAX_HEALTH));
+					client.health.lastTakenDamage = currentHealth.lastTakenDamage;
+					client.health.lastUpdate = currentHealth.lastUpdate;
+					return v;
+				},
+				current: MAX_HEALTH,
+				lastTakenDamage: currentHealth.lastTakenDamage,
+				lastUpdate: currentHealth.lastUpdate
+			};
+			(client as any).godMode = true;
+			(async () => {
+				while(!client.offlineAt || !(client as any).godMode) {
+					if (currentHealth.current < MAX_HEALTH) {
+						const h = clamp(currentHealth.current + 1, 0, MAX_HEALTH);
+						currentHealth.set(h);
+					}
+					await delay(100);
+				}
+			})();
+
+			saySystem(client, 'Godmode enabled');
 		}),
 		DEVELOPMENT && command(['testparty'], '', 'superadmin', ({ party }, client) => {
 			const entities = findEntities(client.map, e => !!e.client && /^debug/.test(e.name || ''));
