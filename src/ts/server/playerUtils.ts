@@ -944,11 +944,12 @@ export function makeSober(entity: ServerEntity) {
 	}
 }
 
-const giftWeaponsTypes = [
+export const giftWeaponsTypes = [
 	entities.gift1.type,
 	entities.gift2.type
 ];
-const giftToysTypes = [
+
+export const giftToysTypes = [
 	entities.gift5.type,
 	entities.gift6.type
 ];

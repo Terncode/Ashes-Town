@@ -8,7 +8,7 @@ import { ChaserBehavior, DeadlyChaseNPCCore, DropItem, Spawnable } from './deadl
 
 export interface IDeadlyChaseNPCObservable {
 	onDeath?: () => void;
-	onHurt?: (chaser?: KillableServerEntity) => void;
+	onHurt?: (damage: number, client?: IClient | undefined, chaser?: KillableServerEntity) => void;
 	onDespawn?: () => void;
 	dropItemsOnDeath?: (x: number, y: number, client: IClient | undefined, items: DropItem[] | undefined, internalRandomizerArr: (() => InventoryItem)[] ) => void;
 }
@@ -29,10 +29,10 @@ export class DeadlyChaseNPCObservable extends DeadlyChaseNPCCore {
 	}
 
 	// override
-	protected onHurt(client?: IClient | undefined): void {
-		super.onHurt(client);
+	protected onHurt(damage: number, client?: IClient | undefined): void {
+		super.onHurt(damage, client);
 		if (this.NPCObservable.onHurt) {
-			this.NPCObservable.onHurt(this.entity);
+			this.NPCObservable.onHurt(damage, client, this.entity);
 		}
 	}
 

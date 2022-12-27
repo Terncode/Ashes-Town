@@ -25,6 +25,10 @@ export interface GiantProperties {
     smallCooldown: number; // despawned
     cooldownSign?: CreateEntityMethod;
     cooldownActive?: CreateEntityMethod;
+	rewardOnDamage?: {
+		damage: number,
+		fn: (client: IClient) => void;
+	};
 
     rubbishText?: {
         change: number;
@@ -196,6 +200,21 @@ export function createGiantWithCountDownSign(x: number, y: number, world: World,
 		}, SECOND * 20);
 		nextMsg = -20;
 		await delay(SECOND);
+
+		if (props.rewardOnDamage) {
+			const clientDamageMap = new Map<string, number>();
+			npcObserve.onHurt = (damage, client) => {
+				if (client) {
+					let currentDamage = clientDamageMap.get(client.accountId) || 0;
+					currentDamage += damage;
+					if (currentDamage > props.rewardOnDamage!.damage) {
+						props.rewardOnDamage!.fn(client);
+						currentDamage = 0;
+					}
+					clientDamageMap.set(client.accountId, currentDamage);
+				}
+			};
+		}
 		npcObserve.onDeath = () => {
 			active = false;
 			resetObserve();

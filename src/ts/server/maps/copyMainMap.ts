@@ -45,7 +45,7 @@ import { createTestHealthNPC } from '../npc/npcUtils/healthTestAi';
 import { createDummyAI } from '../npc/npcUtils/dummyAI';
 import { PathFinder } from '../npc/npcUtils/pathFinder';
 import { createFollowNpc } from '../npc/npcUtils/followAI';
-import { getNextToyOrExtra } from '../toys';
+import { getNextToyOrExtra, hasToyUnlocked2 } from '../toys';
 import { encodeIntractableInterface, INTERACTION_CLOSE } from '../../common/encoders/interactableEncoder';
 import { createNpc } from '../npc/npcUtils/npcUtils';
 import { decodeIntractableInterface } from '../../common/encoders/interactableDecoder';
@@ -54,6 +54,9 @@ import { AutoChaserBehavior, AutoSpawnable, DeadlyChaseNPCAutoSpawnable } from '
 import * as weapons from '../../common/weapons';
 import { createGiantWithCountDownSign, GiantProperties } from '../npc/npcUtils/giant';
 import { ChaserBehavior, DeadlyChaseNPCCore } from '../npc/npcUtils/deadlyChaseNPCCore';
+import { toys } from '../../common/toys';
+import { addOneItemToInventory, invGift, invGiftWeapons } from '../../common/inventory';
+import { dropInventoryItem } from '../inventoryServerUtils';
 
 const copyMainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'copy3.json'), 'utf8'));
 const mainMapTiles = deserializeTiles(copyMainMapData.tiles);
@@ -482,6 +485,40 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 				doNotDespawn: true,
 			},
 			dropItems: 64,
+		},
+		rewardOnDamage: {
+			damage: 200,
+			fn: (client) => {
+				let canHaveToys = false;
+				for (const toy of toys) {
+					if (!hasToyUnlocked2(toy, client.account.state?.toys)) {
+						canHaveToys = true;
+						break;
+					}
+				}
+
+				if (canHaveToys) {
+					const inv = client.inventory.get();
+					if (addOneItemToInventory(invGiftWeapons(1), inv, client.inventory.size())) {
+						saySystem(client, 'Gift toy was given to you because you dealt 200+ damage');
+						client.inventory.save(inv);
+					} else if (addOneItemToInventory(invGift(1), inv, client.inventory.size())) {
+						saySystem(client, 'Gift weapon was given to you because you dealt 200+ damage');
+						client.inventory.save(inv);
+					} else {
+						dropInventoryItem(invGiftWeapons(1), client.pony.x, client.pony.y, world, map);
+					}
+				} else {
+					const inv = client.inventory.get();
+					if (addOneItemToInventory(invGiftWeapons(1), inv, client.inventory.size())) {
+						saySystem(client, 'Gift weapon was given to you because you dealt 200+ damage');
+						client.inventory.save(inv);
+					} else {
+						saySystem(client, 'Your inventory is full!\nDropping item on ground');
+						dropInventoryItem(invGiftWeapons(1), client.pony.x, client.pony.y, world, map);
+					}
+				}
+			}
 		},
 		// sign
 		cooldownActive: entities.fence1,

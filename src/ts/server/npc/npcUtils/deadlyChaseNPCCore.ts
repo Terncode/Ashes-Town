@@ -149,7 +149,7 @@ export class DeadlyChaseNPCCore implements AI {
 			maxHealth = clamp(Math.round(newMaxHealth), 0, this.MAX_HEALTH);
 		}
 
-		const killable = createNpcHealthHandler(npc, (client) => this.onHurt(client), (client) => this.onDeath(client), maxHealth);
+		const killable = createNpcHealthHandler(npc, (damage, client) => this.onHurt(damage, client), (client) => this.onDeath(client), maxHealth);
 		this.entity = killable;
 		pushUniq(this.serverMap.killable, killable);
 		this.add(killable);
@@ -180,7 +180,7 @@ export class DeadlyChaseNPCCore implements AI {
 		}
 	}
 
-	protected onHurt(client?: IClient) {
+	protected onHurt(_damage: number, client?: IClient) {
 		if (client && this.entity) {
 			if (!this.target) {
 				this.target = client;
