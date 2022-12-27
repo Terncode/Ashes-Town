@@ -36,6 +36,7 @@ export const enum Weather {
 	Fog,
 	AutumnWind,
 	Snow,
+	Blizzard,
 }
 
 

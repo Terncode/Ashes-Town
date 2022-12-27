@@ -1,4 +1,4 @@
-import { Entity, Region, WeatherDetails, Weather } from '../../common/interfaces';
+import { Entity, Region, WeatherDetails, Weather, CreateEntityMethod } from '../../common/interfaces';
 import { pushUniq, removeItem } from '../../common/utils';
 import { addEntity, addEntityToRegion, getRegionBoundsCords, getRegionGlobal, removeEntity, removeEntityFromRegion } from '../../common/worldMap';
 import { clamp, random, sample } from '../../lodash';
@@ -6,15 +6,12 @@ import { PonyTownGame } from '../game';
 import { toWorldY } from '../../common/positionUtils';
 import { symGameMap } from '../../common/symbols';
 import { setPaletteManager } from '../../common/mixins';
-import { snowEntities } from '../../common/entityConstants';
-
 interface EntityLife {
 	entity: Entity;
 	speed: number;
 }
 
 export class Snow {
-	static readonly SNOW = snowEntities;
 	private readonly Y_OFFSET = toWorldY(200);
 	private readonly TRANSITION_TIME = 0.008;
 	private readonly REGION_SAFE_OFFSET = 0.05;
@@ -29,7 +26,7 @@ export class Snow {
 	private currentWeatherDetails: WeatherDetails | undefined = WeatherDetails.Medium;
 	private active = false;
 
-	constructor(private game: PonyTownGame) {
+	constructor(private game: PonyTownGame, private readonly snowEntities: CreateEntityMethod[] ) {
 		this.setDirection(random(0, 90));
 	}
 
@@ -156,7 +153,7 @@ export class Snow {
 		const {xMin, xMax, yMin, yMax} = getRegionBoundsCords(region);
 		let y = random(yMax - this.REGION_SAFE_OFFSET, yMin + this.REGION_SAFE_OFFSET, true);
 		let x = random(xMax - this.REGION_SAFE_OFFSET, xMin + this.REGION_SAFE_OFFSET, true);
-		const entity = sample(Snow.SNOW)!(x, y);
+		const entity = sample(this.snowEntities)!(x, y);
 		const entityLife: EntityLife = { entity, speed: random(0.90, 1.10) };
 		this.addEntity(entityLife, region);
 	}
