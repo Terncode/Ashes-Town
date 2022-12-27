@@ -1,9 +1,9 @@
 import { delay } from 'bluebird';
-import { random, sample } from 'lodash';
+import { random, sample, sampleSize } from 'lodash';
 import { SECOND } from '../../../common/constants';
 import { setPonyState } from '../../../common/entityUtils';
-import { TileType, EntityState, Weather, CreateEntityMethod } from '../../../common/interfaces';
-import { distanceXY } from '../../../common/utils';
+import { TileType, EntityState, Weather, CreateEntityMethod, Flying } from '../../../common/interfaces';
+import { distanceXY, point } from '../../../common/utils';
 import { getTile, getRegionGlobal } from '../../../common/worldMap';
 import { updateEntityOptions, updateEntityState } from '../../entityUtils';
 import { effectEntity, breakTilesInRadius, createCountDownSign } from '../../mapUtils';
@@ -13,11 +13,13 @@ import { World } from '../../world';
 import { IDeadlyChaseNPCObservable, DeadlyChaseNPCObservable } from './deadlyChaseNPCObservable';
 import * as entities from '../../../common/entities';
 import { ChaserBehavior, Spawnable } from './deadlyChaseNPCCore';
+import { dropInventoryItem } from '../../inventoryServerUtils';
 
 export interface GiantProperties {
     propsAI: {
         spawnable: Spawnable;
         beahviour: ChaserBehavior;
+        dropItems: number;
     }
     bigCooldown: number; // on killed
     smallCooldown: number; // despawned
@@ -42,6 +44,19 @@ export function createGiantWithCountDownSign(x: number, y: number, world: World,
 		delete npcObserve.onDespawn;
 		delete npcObserve.onHurt;
 		active = false;
+	};
+
+	npcObserve.dropItemsOnDeath = (x, y, _client, _items, internalRanomizerItems) => {
+		const items = sampleSize(internalRanomizerItems, props.propsAI.dropItems);
+		for (const item of items) {
+			const xx = x + random(-3, 3, true);
+			const yy = y + random(-2, 2, true);
+			const flying: Flying = {
+				start: point(xx, yy - 0.75),
+				end: point(xx, yy),
+			};
+			dropInventoryItem(item(), xx, yy, world, map, flying, false);
+		}
 	};
 
 	let nextMsg = 0;
@@ -213,3 +228,5 @@ export function createGiantWithCountDownSign(x: number, y: number, world: World,
 		sign.destroy();
 	};
 }
+
+
