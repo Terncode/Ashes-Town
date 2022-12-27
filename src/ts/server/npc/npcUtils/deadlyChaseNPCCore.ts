@@ -34,6 +34,7 @@ export interface SpawnableEntity {
 
 export interface Spawnable {
 	speed: 'trotter' | 'sprinter' | 'walker';
+	doNotDespawn?: boolean ;
 	spawnables: SpawnableEntity[];
 	boundary?: Rect;
 }
@@ -349,9 +350,11 @@ export class DeadlyChaseNPCCore implements AI {
 	}
 
 	private despawnIfNeeded(): boolean {
-		if (this.nextClientAttempt > this.ATTEMPTS_TO_FIX_NEXT || this.stuckCounter > this.UNSTUCK_AT || this.pathFindFailed > this.UNSUCCEFULL_PATH_ATTEMPTS) {
-			this.despawn();
-			return true;
+		if (!this.spawnable.doNotDespawn) {
+			if (this.nextClientAttempt > this.ATTEMPTS_TO_FIX_NEXT || this.stuckCounter > this.UNSTUCK_AT || this.pathFindFailed > this.UNSUCCEFULL_PATH_ATTEMPTS) {
+				this.despawn();
+				return true;
+			}
 		}
 		return false;
 	}

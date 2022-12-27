@@ -479,6 +479,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 					options: { size: 2 }
 				}],
 				speed: 'walker',
+				doNotDespawn: true,
 			},
 			dropItems: 64,
 		},
