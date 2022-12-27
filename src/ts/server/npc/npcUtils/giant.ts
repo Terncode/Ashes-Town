@@ -109,6 +109,12 @@ export function createGiantWithCountDownSign(x: number, y: number, world: World,
 			effectEntity(entities.npcAttackJumping(npcAI.npc.x, npcAI.npc.y), map, world, SECOND); // before jump entity
 			updateEntityState(npcAI.npc, setPonyState(npcAI.npc.state, EntityState.PonyJumping));
 			setTimeout(() => {
+				if (!(npcAI.npc && npcAI.npc.region)) {
+					// The AI was killed durning jump faze. exiting out to prevent errors
+					npcAI.resume();
+					nextJump = -random(2, 7);
+					return;
+				}
 				effectEntity(entities.npcAttackLanding(npcAI.npc.x, npcAI.npc.y), map, world, SECOND); // after jump entity
 				const dmgc = damageInRange(npcAI.npc.x, npcAI.npc.y, getRegionGlobal(map, x, y), 'You got stumped');
 				animateShake(dmgc);
@@ -133,7 +139,7 @@ export function createGiantWithCountDownSign(x: number, y: number, world: World,
 				setTimeout(async() => {
 					// restoration code
 					while(!restore(32)) { // how many tile should it restore each "tick"
-						await delay(250); // delay of each "tick"
+						await delay(SECOND); // delay of each "tick"
 					}
 				}, SECOND * 5);
 

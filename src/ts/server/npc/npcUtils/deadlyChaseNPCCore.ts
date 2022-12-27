@@ -68,12 +68,13 @@ export class DeadlyChaseNPCCore implements AI {
 	private readonly UNSUCCEFULL_PATH_ATTEMPTS = 10;
 	private readonly pathFinderRate: number;
 	private readonly speed: number;
+	protected generatedDropItems: (() => InventoryItem)[] = [];
+	protected entity?: KillableServerEntity;
+	protected target?: IClient;
 	private pathFindFailed = 0;
 	private _active = false;
 	private _running = false;
 	private timeout?: NodeJS.Timeout;
-	protected entity?: KillableServerEntity;
-	protected target?: IClient;
 	private lastAttack = 0;
 	private nextClientAttempt = 0;
 	private nextPathTime = 0;
@@ -82,7 +83,6 @@ export class DeadlyChaseNPCCore implements AI {
 	private lastY = 0;
 	private stuckCounter = 0;
 	private selectedWeapon: WeaponDescription;
-	private generatedDropItems: (() => InventoryItem)[] = [];
 	private automaticallyDespawn?: NodeJS.Timeout;
 	private getPlayerCount: () => number = () => 0;
 

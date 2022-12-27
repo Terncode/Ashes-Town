@@ -1,14 +1,16 @@
+import { InventoryItem } from '../../../common/interfaces';
 import { stopMoving } from '../../entityUtils';
 import { IClient, KillableServerEntity, NPC, ServerMap } from '../../serverInterfaces';
 
 import { World } from '../../world';
-import { ChaserBehavior, DeadlyChaseNPCCore, Spawnable } from './deadlyChaseNPCCore';
+import { ChaserBehavior, DeadlyChaseNPCCore, DropItem, Spawnable } from './deadlyChaseNPCCore';
 
 
 export interface IDeadlyChaseNPCObservable {
 	onDeath?: () => void;
 	onHurt?: (chaser?: KillableServerEntity) => void;
 	onDespawn?: () => void;
+	dropItemsOnDeath?: (x: number, y: number, client: IClient | undefined, items: DropItem[] | undefined, internalRandomizerArr: (() => InventoryItem)[] ) => void;
 }
 
 export class DeadlyChaseNPCObservable extends DeadlyChaseNPCCore {
@@ -17,6 +19,8 @@ export class DeadlyChaseNPCObservable extends DeadlyChaseNPCCore {
 	constructor(spawnable: Spawnable, serverMap: ServerMap, world: World, behavior: ChaserBehavior, private NPCObservable: IDeadlyChaseNPCObservable) {
 		super(spawnable, serverMap, world, behavior);
 	}
+
+	// override
 	protected onDeath(client?: IClient | undefined): void {
 		super.onDeath(client);
 		if (this.NPCObservable.onDeath) {
@@ -24,6 +28,7 @@ export class DeadlyChaseNPCObservable extends DeadlyChaseNPCCore {
 		}
 	}
 
+	// override
 	protected onHurt(client?: IClient | undefined): void {
 		super.onHurt(client);
 		if (this.NPCObservable.onHurt) {
@@ -31,6 +36,7 @@ export class DeadlyChaseNPCObservable extends DeadlyChaseNPCCore {
 		}
 	}
 
+	// override
 	despawn(): void {
 		super.despawn();
 		if (this.NPCObservable.onDespawn) {
@@ -38,9 +44,19 @@ export class DeadlyChaseNPCObservable extends DeadlyChaseNPCCore {
 		}
 	}
 
+	// override
 	tick(delta: number, now: number) {
 		if (!this.suspended) {
 			super.tick(delta, now);
+		}
+	}
+
+	// override
+	protected dropItemsOnDeath(x: number, y: number, client?: IClient | undefined): void {
+		if(this.NPCObservable.dropItemsOnDeath) {
+			this.NPCObservable.dropItemsOnDeath(x, y, client, this.behavior.dropItems, this.generatedDropItems);
+		} else {
+			super.dropItemsOnDeath(x, y, client);
 		}
 	}
 
