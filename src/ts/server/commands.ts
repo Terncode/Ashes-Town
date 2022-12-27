@@ -118,6 +118,7 @@ function parseWeather(value: string): Weather | undefined {
 		case 'fog': return Weather.Fog;
 		case 'autumnwind': return Weather.AutumnWind;
 		case 'snow': return Weather.Snow;
+		case 'blizzard': return Weather.Blizzard;
 		default: return undefined;
 	}
 }

@@ -7020,6 +7020,10 @@ export const snowflake1 = doodad(n('snowflake1'), sprites.snow_snowflake1, 0, 20
 export const snowflake2 = doodad(n('snowflake2'), sprites.snow_snowflake2, 0, 200, 0, mixFlags(EntityFlags.StaticY));
 export const snowflake3 = doodad(n('snowflake3'), sprites.snow_snowflake3, 0, 200, 0, mixFlags(EntityFlags.StaticY));
 
+export const snowflakeGroup1 = doodad(n('snowflake-group1'), sprites.snow_snowflakeGroup1, 0, 200, 0, mixFlags(EntityFlags.StaticY));
+// export const snowflakeGroup2 = doodad(n('snowflake-group2'), sprites.snow_snowflakeGroup2, 0, 200, 0, mixFlags(EntityFlags.StaticY));
+// export const snowflakeGroup3 = doodad(n('snowflake-group3'), sprites.snow_snowflakeGroup3, 0, 200, 0, mixFlags(EntityFlags.StaticY));
+
 export const deadSpritebotHead = doodad(n('deadSpritebotHead'), sprites.halloween2_spritebothead, 11, 21, 0, mixColliderRect(-18, -10, 40, 11));
 export const deadSpritebot1 = doodad(n('deadSpritebot1'), sprites.halloween2_spritebot1, 0, 34, 0, mixColliderRect(-5, -10, 38, 15), mixOrder(1));
 export const deadSpritebot2 = doodad(n('deadSpritebot2'), sprites.halloween2_spritebot2, 0, -6, 0);

@@ -68,6 +68,7 @@ import { isWalkable } from '../common/walkable';
 import { AIcontroller } from './controllers/aiController';
 import { PlayerTradeService } from './services/playerTradeService';
 import { ClientsMapper } from './serverUtils';
+import { WeatherController } from './controllers';
 
 interface MapSwitch {
 	map: ServerMap;
@@ -160,7 +161,7 @@ export class World {
 		this.baseTime = newBaseTime;
 		this.updateWorldState();
 	}
-	setWeather(weather: Weather) {
+	setWeather(weather: Weather, lock = false) {
 		this.maps.forEach(map => {
 			const cloudControllers = map.controllers.filter(c => c instanceof CloudController) as CloudController[];
 			cloudControllers.forEach(cloudController => {
@@ -181,6 +182,15 @@ export class World {
 				});
 			});
 		});
+		const weatherController = this.controllers.find(c => c instanceof WeatherController) as WeatherController;
+		if (weatherController) {
+			if (lock) {
+				weatherController.suspend();
+			} else {
+				weatherController.resume();
+			}
+		}
+
 	}
 	setTile(map: ServerMap, x: number, y: number, type: TileType) {
 		if (!BETA && map.tilesLocked)

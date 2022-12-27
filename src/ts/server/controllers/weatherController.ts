@@ -54,6 +54,7 @@ const autumn: WeatherDescription[] = [
 export class WeatherController implements Controller {
 	private readonly MIN_TIME_SPAWN = 3600; // 1 hour
 	private readonly MAX_TIME_SPAWN = 5400; // 2 hours
+	private suspended = false;
 	private readonly defaultWeatherDescription = {
 		weather: Weather.None,
 		probability: 100,
@@ -137,6 +138,9 @@ export class WeatherController implements Controller {
 		this.setRandomWeather();
 	}
 	update(delta: number, _: number) {
+		if (this.suspended) {
+			return;
+		}
 		timingStart('WeatherController.update()');
 
 		this.currentTime += delta;
@@ -223,5 +227,12 @@ export class WeatherController implements Controller {
 			case Holiday.None:
 				return 'none';
 		}
+	}
+
+	suspend() {
+		this.suspended = true;
+	}
+	resume() {
+		this.suspended = false;
 	}
 }
