@@ -55,7 +55,7 @@ export interface ChaserBehavior {
 export class DeadlyChaseNPCCore implements AI {
 	protected readonly MAX_DISTANCE = REGION_SIZE * 3;
 	private readonly MAX_DAMAGE = 90;
-	private readonly MAX_HEALTH = 1000;
+	private readonly MAX_HEALTH = 0xFFFF;
 	private readonly MAX_LIFE_TIME = MINUTE * 10;
 	private readonly UNSTUCK_RANGE = 4;
 	private readonly ATTACK_RANGE = 2;
