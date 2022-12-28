@@ -3,16 +3,16 @@ import { random, sample, sampleSize } from 'lodash';
 import { SECOND } from '../../../common/constants';
 import { setPonyState } from '../../../common/entityUtils';
 import { TileType, EntityState, Weather, CreateEntityMethod, Flying } from '../../../common/interfaces';
-import { distanceXY, point, randomBoolean } from '../../../common/utils';
+import { distanceXY, includes, point, randomBoolean } from '../../../common/utils';
 import { getTile, getRegionGlobal } from '../../../common/worldMap';
 import { updateEntityOptions, updateEntityState } from '../../entityUtils';
 import { effectEntity, breakTilesInRadius, createCountDownSign } from '../../mapUtils';
 import { killPlayer } from '../../playerUtils';
-import { IClient, KillableServerEntity, ServerMap, ServerRegion } from '../../serverInterfaces';
+import { IClient, ServerMap, ServerRegion } from '../../serverInterfaces';
 import { World } from '../../world';
 import { IDeadlyChaseNPCObservable, DeadlyChaseNPCObservable } from './deadlyChaseNPCObservable';
 import * as entities from '../../../common/entities';
-import { ChaserBehavior, Spawnable } from './deadlyChaseNPCCore';
+import { ChaserBehavior, DeadlyChaseNPCCore, Spawnable } from './deadlyChaseNPCCore';
 import { dropInventoryItem } from '../../inventoryServerUtils';
 import { toys } from '../../../common/toys';
 import { hasToyUnlocked2 } from '../../toys';
@@ -46,12 +46,16 @@ export const lGiftDroppedOnGround = DefinedLocalization.define({
 	//ru: ''
 });
 
+interface AIProps {
+    spawnable: Spawnable;
+    beahviour: ChaserBehavior;
+}
+interface MainAIProps extends AIProps {
+	dropItems: number;
+}
 export interface GiantProperties {
-    propsAI: {
-        spawnable: Spawnable;
-        beahviour: ChaserBehavior;
-        dropItems: number;
-    }
+    propsAI: MainAIProps;
+	additionalNpc?: AIProps[];
     bigCooldown: number; // on killed
     smallCooldown: number; // despawned
     cooldownSign?: CreateEntityMethod;
@@ -72,6 +76,15 @@ export function createGiantWithCountDownSign(x: number, y: number, world: World,
 	const npcAI = new DeadlyChaseNPCObservable(props.propsAI.spawnable, map, world, props.propsAI.beahviour, npcObserve);
 
 	world.aiController.add(npcAI);
+	const additionalNpcs: DeadlyChaseNPCCore[] = [];
+
+	if (props.additionalNpc) {
+		for (const npcProp of props.additionalNpc) {
+			const npc = new DeadlyChaseNPCCore(npcProp.spawnable, map, world, npcProp.beahviour);
+			additionalNpcs.push(npc);
+			world.aiController.add(npc);
+		}
+	}
 
 	let active = false;
 
@@ -122,8 +135,9 @@ export function createGiantWithCountDownSign(x: number, y: number, world: World,
 				}
 			}
 		}
+		const ignore = [npcAI.npc, ...additionalNpcs.map(ai => ai.killableNPC)];
 		for (const killable of map.killable) {
-			if (npcAI.npc && (killable) !== npcAI.npc as unknown as KillableServerEntity) {
+			if (!includes(ignore, killable)) {
 				const dmg = calculateDamage(x, y, killable.x, killable.y);
 				if (dmg) {
 					killable.healthHandler.set(killable.healthHandler.current - dmg);
@@ -213,10 +227,19 @@ export function createGiantWithCountDownSign(x: number, y: number, world: World,
 			obj.reset();
 			return;
 		}
-		if (!npcAI.handleAutoSpawn(106, 23)) {
+		if (!npcAI.handleAutoSpawn(x, y)) {
 			obj.reset();
 			return;
 		}
+		nextJump = -random(2, 7);
+		for (const npc of additionalNpcs) {
+			for (let i = 0; i < 10; i++) {
+				if (npc.handleAutoSpawn(x + random(-5, 5, true), y + random(-5, 5, true))) {
+					break;
+				}
+			}
+		}
+
 		if (props.cooldownActive) {
 			sign.changeSign(props.cooldownActive);
 		}
@@ -248,7 +271,7 @@ export function createGiantWithCountDownSign(x: number, y: number, world: World,
 				}
 			};
 		}
-		npcObserve.onDeath = () => {
+		const onDisappear = () => {
 			active = false;
 			resetObserve();
 			obj.reset();
@@ -257,28 +280,25 @@ export function createGiantWithCountDownSign(x: number, y: number, world: World,
 			if (props.cooldownSign) {
 				sign.changeSign(props.cooldownSign);
 			}
-			world.setWeather(Weather.Blizzard, false);
+			world.setWeather(Weather.None, false);
 			world.unfreezeTimeInstant(time);
-		};
-		npcObserve.onDespawn = () => {
-			active = false;
-			resetObserve();
-			obj.reset();
-			obj.setTime(10);
-			sign.textVisibility(true);
-			if (props.cooldownSign) {
-				sign.changeSign(props.cooldownSign);
+			for (const npc of additionalNpcs) {
+				npc.despawn();
 			}
-			world.setWeather(Weather.Blizzard, false);
-			world.unfreezeTimeInstant(time);
+		};
+
+		npcObserve.onDeath = () => onDisappear();
+		npcObserve.onDespawn = () => {
+			obj.setTime(10);
+			onDisappear();
 		};
 
 	}, (obj, delta) => {
 		if (active) {
 			nextJump += delta;
 			if (nextJump > 5) {
+				nextJump = -60;
 				jump();
-				nextJump = -999;
 			}
 			if (props.rubbishText) {
 				nextMsg += delta;
@@ -295,6 +315,9 @@ export function createGiantWithCountDownSign(x: number, y: number, world: World,
 	return () => {
 		npcAI.deactivate();
 		world.aiController.remove(npcAI);
+		for (const npc of additionalNpcs) {
+			world.aiController.remove(npc);
+		}
 		sign.destroy();
 	};
 }

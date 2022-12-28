@@ -22,7 +22,7 @@ import { ServerEntity, IClient, ServerMap, NPC, EntityUpdateBase } from '../serv
 import { logger } from '../logger';
 import { getEntityTypeName, GhostAnimation, CatAnimation, DogDarkAnimation, SignIcon, knife } from '../../common/entities';
 import { holdItem, teleportTo } from '../playerUtils';
-import { attachDebugMethod, hasFlag, point } from '../../common/utils';
+import { hasFlag, point } from '../../common/utils';
 import { saySystem, sayToAll, sayToClientTest } from '../chat';
 import { MINUTE, SECOND } from '../../common/constants';
 import { setEntityName, updateEntityOptions, setEntityAnimation, updateEntityState, updateEntityVelocity, pushUpdateEntity, pushUpdateEntityToClient } from '../entityUtils';
@@ -53,7 +53,7 @@ import { wpnMeleeSledgehammer } from '../../common/weapons';
 import { AutoChaserBehavior, AutoSpawnable, DeadlyChaseNPCAutoSpawnable } from '../npc/npcUtils/deadlyChaseNPCAutoSpawnable';
 import * as weapons from '../../common/weapons';
 import { createGiantWithCountDownSign, createRewardWithGifts, GiantProperties } from '../npc/npcUtils/giant';
-import { ChaserBehavior, DeadlyChaseNPCCore } from '../npc/npcUtils/deadlyChaseNPCCore';
+import { ChaserBehavior } from '../npc/npcUtils/deadlyChaseNPCCore';
 
 const copyMainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'copy3.json'), 'utf8'));
 const mainMapTiles = deserializeTiles(copyMainMapData.tiles);
@@ -482,6 +482,26 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		],
 	};
 
+	const beahviourAcitionalEntities: ChaserBehavior = {
+		onDespawnEntity: entities.dummyMirror,
+		onKillEntity: 	entities.dummyMirror,
+		onSpawnEntity: 	entities.dummyMirror,
+		overrideHealth: 100,
+		healthScaleFactor: 5,
+		damageScaleFactor: 0.5,
+		killableConfig: {
+			hitboxRadius: 3,
+			landmineImmunity: true,
+		} ,
+		weapons: [
+			weapons.wpnMeleeNPCXmasTreeBig
+		],
+		dropItems: [
+			{ inv: inv.invMeatStickEmpty, chance: 50 },
+			{ inv: inv.invMeatStick2Empty, chance: 50 },
+		],
+	};
+
 	const giantProps: GiantProperties = {
 		propsAI: {
 			beahviour,
@@ -497,6 +517,28 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 			},
 			dropItems: 64,
 		},
+		additionalNpc: [
+			{
+				beahviour: beahviourAcitionalEntities,
+				spawnable: {
+					spawnables:[{
+						name: 'Dead Moroz',
+						info: 'IA+sz84gbNqx8v98np1Bc5hxnb3/pQC63vg+PIv96p5maK4xQ4xBSmtdba/37aF7AJIAdRAgPCACfgABIABoABYIBkhgWVlIAAdMAEfBsJqbJgAxGAGxQBiYhh3/8EUTmfAQxREEIAiAHFUREAABAADg',
+					}],
+					speed:'sprinter'
+				},
+			},
+			{
+				beahviour: beahviourAcitionalEntities,
+				spawnable: {
+					spawnables:[{
+						name: 'Santa Claws',
+						info: 'IA3PgoK5Kir/uLhvISH/pQD/6t2vXV396p5wHx9ZHyKGLjOUPT337aF7AJIAhRAgPCACfgAGAAaAASCAYQBIAAVIADZgQDxMyTABKMAKigC0xDDN3YIomZ0IQBAAAEAAKAA=',
+					}],
+					speed:'sprinter'
+				},
+			},
+		],
 		rewardOnDamage: createRewardWithGifts(200, world, map),
 		// sign
 		cooldownActive: entities.fence1,
@@ -542,36 +584,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	if (false) {
 		destroyFunction();
 	}
-
-	const deadMorozAI = new DeadlyChaseNPCCore({
-		spawnables:[{
-			name: 'Dead Moroz',
-			info: 'IA+sz84gbNqx8v98np1Bc5hxnb3/pQC63vg+PIv96p5maK4xQ4xBSmtdba/37aF7AJIAdRAgPCACfgABIABoABYIBkhgWVlIAAdMAEfBsJqbJgAxGAGxQBiYhh3/8EUTmfAQxREEIAiAHFUREAABAADg',
-		}],
-		speed:'sprinter'
-	}, map, world, beahviour);
-
-	const santaClawsAI = new DeadlyChaseNPCCore({
-		spawnables:[{
-			name: 'Santa Claws',
-			info: 'IA3PgoK5Kir/uLhvISH/pQD/6t2vXV396p5wHx9ZHyKGLjOUPT337aF7AJIAhRAgPCACfgAGAAaAASCAYQBIAAVIADZgQDxMyTABKMAKigC0xDDN3YIomZ0IQBAAAEAAKAA=',
-		}],
-		speed:'sprinter'
-	}, map, world, beahviour);
-
-	world.aiController.add(deadMorozAI);
-	world.aiController.add(santaClawsAI);
-
-	if (false) {
-		deadMorozAI.handleAutoSpawn(40, 32);
-		santaClawsAI.handleAutoSpawn(50, 32);
-	}
-
-	// Spawn them with debugger
-	attachDebugMethod('spawnAIonCopyMap', () => {
-		deadMorozAI.handleAutoSpawn(40, 32);
-		santaClawsAI.handleAutoSpawn(50, 32);
-	});
 	//################################################## Giant code end
 
 	const wallController = new WallController(world, map);

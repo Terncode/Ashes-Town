@@ -550,4 +550,7 @@ export class DeadlyChaseNPCCore implements AI {
 	get active() {
 		return this._active;
 	}
+	get killableNPC() {
+		return this.entity;
+	}
 }
