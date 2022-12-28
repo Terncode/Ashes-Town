@@ -50,6 +50,10 @@ export interface ChaserBehavior {
 	onSpawnEntity: CreateEntityMethod;
 	onDespawnEntity: CreateMirrorEntity;
 	onKillEntity: CreateMirrorEntity;
+	killableConfig?: {
+		hitboxRadius?: number;
+		landmineImmunity?: boolean
+	}
 }
 
 export class DeadlyChaseNPCCore implements AI {
@@ -151,6 +155,11 @@ export class DeadlyChaseNPCCore implements AI {
 
 		const killable = createNpcHealthHandler(npc, (damage, client) => this.onHurt(damage, client), (client) => this.onDeath(client), maxHealth);
 		this.entity = killable;
+		if (this.behavior.killableConfig) {
+			this.entity.hitboxRadius = this.behavior.killableConfig.hitboxRadius;
+			this.entity.landmineImmunity = this.behavior.killableConfig.landmineImmunity;
+		}
+
 		pushUniq(this.serverMap.killable, killable);
 		this.add(killable);
 		if (this.spawnable.doNotDespawn) {

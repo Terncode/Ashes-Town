@@ -458,6 +458,10 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		overrideHealth: 5000,
 		healthScaleFactor: 5,
 		damageScaleFactor: 0.5,
+		killableConfig: {
+			hitboxRadius: 3,
+			landmineImmunity: true,
+		} ,
 		weapons: [
 			weapons.wpnMeleeNPCXmasTreeBig
 		],

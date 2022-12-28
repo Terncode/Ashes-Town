@@ -1680,8 +1680,8 @@ export function attack(client: IClient, weapon: WeaponDescription) {
 			const y = pony.y;
 			const closest = [...map.killable].sort((a,b) => distanceXY(a.x, a.y, x, y) > distanceXY(b.x, b.y, x, y) ? 1 : -1)[0];
 			const dist = distance(closest, client.pony);
-			if (right && x < closest.x || !right && x > closest.x || dist < 1 ) {
-				if (dist < KILL_DISTANCE) {
+			if (right && x < closest.x || !right && x > closest.x || dist < 1) {
+				if (dist < (closest.hitboxRadius ?? KILL_DISTANCE)) {
 					const health = closest.healthHandler.current;
 					const maxDamage = weapon.specifications.damage;
 					const damage =  random(maxDamage * 0.75, maxDamage || 1);
