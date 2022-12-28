@@ -19,7 +19,7 @@ import { isWorldPointWithPaddingVisible } from '../common/camera';
 import { tileWidth } from '../common/constants';
 import { isDrunk } from '../common/entityUtils';
 import { isPrivateMap } from './serverMap';
-import { DefinedLocalization } from '../common/localization';
+import { DefinedLocalization, LocaleIndex } from '../common/localization';
 
 const allChatsDisabledMessage = DefinedLocalization.define({
 	default: `You have all chats disabled in the game settings (F2), other players will not see your messages`,
@@ -275,6 +275,10 @@ export function sayTo(client: IClient, { id }: ServerEntity, message: string, ty
 
 export function saySystem(client: IClient, message: string) {
 	sayTo(client, client.pony, message, MessageType.System);
+}
+
+export function saySystemLocalized(client: IClient, localeIndex: LocaleIndex) {
+	sayTo(client, client.pony, client.localization.get(localeIndex), MessageType.System);
 }
 
 function sayToClient(

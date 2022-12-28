@@ -3,7 +3,7 @@ import { random, sample, sampleSize } from 'lodash';
 import { SECOND } from '../../../common/constants';
 import { setPonyState } from '../../../common/entityUtils';
 import { TileType, EntityState, Weather, CreateEntityMethod, Flying } from '../../../common/interfaces';
-import { distanceXY, point } from '../../../common/utils';
+import { distanceXY, point, randomBoolean } from '../../../common/utils';
 import { getTile, getRegionGlobal } from '../../../common/worldMap';
 import { updateEntityOptions, updateEntityState } from '../../entityUtils';
 import { effectEntity, breakTilesInRadius, createCountDownSign } from '../../mapUtils';
@@ -14,6 +14,37 @@ import { IDeadlyChaseNPCObservable, DeadlyChaseNPCObservable } from './deadlyCha
 import * as entities from '../../../common/entities';
 import { ChaserBehavior, Spawnable } from './deadlyChaseNPCCore';
 import { dropInventoryItem } from '../../inventoryServerUtils';
+import { toys } from '../../../common/toys';
+import { hasToyUnlocked2 } from '../../toys';
+import { addOneItemToInventory, invGift, invGiftWeapons } from '../../../common/inventory';
+import { saySystem } from '../../chat';
+import { DefinedLocalization } from '../../../common/localization';
+
+export const lDiedOnGiantSpawn = DefinedLocalization.define({
+	default: 'You died on Giant spawn',
+	//ru: ''
+});
+
+export const lDeadStomp = DefinedLocalization.define({
+	default: 'You have been stomped',
+	//ru: ''
+});
+
+
+export const lGiftToyGiven = DefinedLocalization.define({
+	default: 'Gift (toy) was given to you because you dealt $DAMAGE+HP damage.',
+	//ru: ''
+});
+
+export const lGiftWeaponGiven = DefinedLocalization.define({
+	default: 'Gift (weapon) was given to you because you dealt $DAMAGE+HP damage.',
+	//ru: ''
+});
+
+export const lGiftDroppedOnGround = DefinedLocalization.define({
+	default: 'Failed to add into inventory. Gift was dropped on ground',
+	//ru: ''
+});
 
 export interface GiantProperties {
     propsAI: {
@@ -136,7 +167,7 @@ export function createGiantWithCountDownSign(x: number, y: number, world: World,
 					return;
 				}
 				effectEntity(entities.npcAttackLanding(npcAI.npc.x, npcAI.npc.y), map, world, SECOND); // after jump entity
-				const dmgc = damageInRange(npcAI.npc.x, npcAI.npc.y, getRegionGlobal(map, x, y), 'You got stumped');
+				const dmgc = damageInRange(npcAI.npc.x, npcAI.npc.y, getRegionGlobal(map, x, y), lDeadStomp);
 				animateShake(dmgc);
 				const restore = breakTilesInRadius(npcAI.npc.x, npcAI.npc.y, 7, {
 					[TileType.Ice]: {
@@ -190,7 +221,7 @@ export function createGiantWithCountDownSign(x: number, y: number, world: World,
 			sign.changeSign(props.cooldownActive);
 		}
 		effectEntity(entities.landmineExplosion(106, 23), map, world, SECOND);
-		damageInRange(x, y, getRegionGlobal(map, x, y), 'You died on giant spawn');
+		damageInRange(x, y, getRegionGlobal(map, x, y), lDiedOnGiantSpawn);
 		active = true;
 		const time = world.time;
 		world.setTime(0);
@@ -268,4 +299,59 @@ export function createGiantWithCountDownSign(x: number, y: number, world: World,
 	};
 }
 
+function giveToyGift(client: IClient, damage: number, world: World, map: ServerMap) {
+	const inv = client.inventory.get();
+	if (addOneItemToInventory(invGift(1), inv, client.inventory.size())) {
+		const giftMessage = client.localization.get(lGiftToyGiven).replace('$DAMAGE', damage.toString());
+		saySystem(client, giftMessage);
+		client.inventory.save(inv);
+	} else {
+		const fallback = client.localization.get(lGiftDroppedOnGround);
+		const giftMessage = client.localization.get(lGiftToyGiven).replace('$DAMAGE', damage.toString());
+		saySystem(client, `${giftMessage}\n${fallback}`);
+		dropInventoryItem(invGift(1), client.pony.x, client.pony.y, world, map);
+	}
+}
 
+function giveWeaponGift(client: IClient, damage: number, world: World, map: ServerMap) {
+	const inv = client.inventory.get();
+	if (addOneItemToInventory(invGiftWeapons(1), inv, client.inventory.size())) {
+		const giftMessage = client.localization.get(lGiftWeaponGiven).replace('$DAMAGE', damage.toString());
+		saySystem(client, giftMessage);
+		client.inventory.save(inv);
+	} else {
+		const fallback = client.localization.get(lGiftDroppedOnGround);
+		const weaponMessage = client.localization.get(lGiftWeaponGiven).replace('$DAMAGE', damage.toString());
+		saySystem(client, `${weaponMessage}\n${fallback}`);
+		dropInventoryItem(invGiftWeapons(1), client.pony.x, client.pony.y, world, map);
+	}
+}
+
+
+export function createRewardWithGifts(onDamageDealt: number, world: World, map: ServerMap): GiantProperties['rewardOnDamage'] {
+	const fn = (client: IClient) => {
+		let canHaveToys = false;
+		for (const toy of toys) {
+			if (!hasToyUnlocked2(toy, client.account.state?.toys)) {
+				canHaveToys = true;
+				break;
+			}
+		}
+		if (canHaveToys) {
+			const toyGift = randomBoolean();
+
+			if (toyGift) {
+				giveToyGift(client, onDamageDealt, world, map);
+			} else {
+				giveWeaponGift(client, onDamageDealt, world, map);
+			}
+		} else {
+			giveWeaponGift(client, onDamageDealt, world, map);
+		}
+	};
+
+	return {
+		damage: onDamageDealt,
+		fn,
+	};
+}
