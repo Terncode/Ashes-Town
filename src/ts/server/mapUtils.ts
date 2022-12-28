@@ -1136,7 +1136,7 @@ export function createLandmine(x: number, y: number, map: ServerMap, add: (entit
 			if (map.killable) {
 				const killableInRange = map.killable.filter(e => distanceXY(e.x, e.y, x,y) < (e.hitboxRadius ?? max));
 				for (const killable of killableInRange) {
-					if(killable.landMineImmunity) continue;
+					if (killable.landmineImmunity) continue;
 					const dist = distanceXY(killable.x, killable.y, x,y);
 					const h = killable.healthHandler.current;
 					const a = 1 - (dist / max);
