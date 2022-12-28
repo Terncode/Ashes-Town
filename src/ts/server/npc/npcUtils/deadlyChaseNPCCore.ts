@@ -9,6 +9,7 @@ import { /*attachDebugMethod,*/ clamp, distance, distanceXY, point, pointInRect,
 import { getRegionGlobal } from '../../../common/worldMap';
 import { encryptInfo } from '../../characterUtils';
 import { AI } from '../../controllers/aiController';
+import { createRandomDialogue, createSpeechDialogue, DialogHandler, RandomDialogueOptions, SpeechDialogOptions } from '../../dialogues';
 import { fixPosition, moveTowards, sendAction, setEntityName, stopMoving } from '../../entityUtils';
 import { dropInventoryItem } from '../../inventoryServerUtils';
 import { holdItem } from '../../playerUtils';
@@ -18,6 +19,14 @@ import { World } from '../../world';
 import { createNpcHealthHandler } from './npcUtils';
 import { PathFinder } from './pathFinder';
 
+
+interface SpeechDialog {
+	speech?: Omit<SpeechDialogOptions, 'entity'>;
+}
+
+interface Dialog {
+	dialogue?: Omit<RandomDialogueOptions, 'entity'>;
+}
 
 export interface DropItem {
 	inv: CreateInventoryItem,
@@ -30,6 +39,7 @@ export interface SpawnableEntity {
 	info: string;
 	expression?: Expression;
 	options?: PonyOptions,
+	dialog?: SpeechDialog & Dialog;
 }
 
 export interface Spawnable {
@@ -91,6 +101,7 @@ export class DeadlyChaseNPCCore implements AI {
 	private selectedWeapon: WeaponDescription;
 	private automaticallyDespawn?: NodeJS.Timeout;
 	private getPlayerCount: () => number = () => 0;
+	private dialogHandler?: DialogHandler;
 
 	constructor(protected spawnable: Spawnable, protected serverMap: ServerMap, protected world: World, protected behavior: ChaserBehavior) {
 		this.selectedWeapon = sample(behavior.weapons)!;
@@ -178,6 +189,7 @@ export class DeadlyChaseNPCCore implements AI {
 			this.remove(this.entity);
 			removeItem(this.serverMap.killable, this.entity);
 			this.entity = undefined;
+			this.dialogHandler = undefined;
 		}
 		this.target = undefined;
 		this.waypoints = [];
@@ -250,7 +262,7 @@ export class DeadlyChaseNPCCore implements AI {
 
 	spawn(target: IClient, x: number, y: number) {
 		const START_TIME = SECOND;
-		const { name, info, expression, options = {} } = sample(this.spawnable.spawnables)!;
+		const { name, info, expression, dialog , options = {} } = sample(this.spawnable.spawnables)!;
 
 		this.selectedWeapon = sample(this.behavior.weapons)!;
 		const spawnEntity = this.add(this.behavior.onSpawnEntity(x, y));
@@ -264,6 +276,19 @@ export class DeadlyChaseNPCCore implements AI {
 		setEntityName(entity, name);
 		holdItem(entity, this.selectedWeapon.type);
 		setTimeout(() => this.remove(spawnEntity), START_TIME * 0.5);
+		if (dialog) {
+			if (dialog.speech) {
+				this.dialogHandler = createSpeechDialogue({
+					...dialog.speech,
+					entity,
+				});
+			} else if (dialog.dialogue) {
+				this.dialogHandler = createRandomDialogue({
+					...dialog.dialogue,
+					entity,
+				});
+			}
+		}
 
 		this.setTimeout(() => {
 			this.addNPCtoMap(entity);
@@ -520,6 +545,10 @@ export class DeadlyChaseNPCCore implements AI {
 		timingStart('DeadlyChaseNPC.tick()');
 		if (!this.entity || this.despawnIfNeeded())
 			return;
+
+		if (this.dialogHandler) {
+			this.dialogHandler.update(delta);
+		}
 
 		this.validateTarget(now);
 		if (this.checkBoundary(now)) {

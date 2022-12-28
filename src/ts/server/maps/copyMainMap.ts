@@ -524,6 +524,22 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 					spawnables:[{
 						name: 'Dead Moroz',
 						info: 'IA+sz84gbNqx8v98np1Bc5hxnb3/pQC63vg+PIv96p5maK4xQ4xBSmtdba/37aF7AJIAdRAgPCACfgABIABoABYIBkhgWVlIAAdMAEfBsJqbJgAxGAGxQBiYhh3/8EUTmfAQxREEIAiAHFUREAABAADg',
+						dialog: {
+							dialogue: {
+								dialogs: [
+									{
+										message: 'get lost',
+										type: MessageType.NPC,
+									},
+									{
+										message: 'get lost 1',
+										type: MessageType.NPC,
+									}
+								],
+								maxTime: 10,
+								minTime: 5,
+							},
+						},
 					}],
 					speed:'sprinter'
 				},
