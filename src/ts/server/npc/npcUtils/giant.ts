@@ -167,7 +167,7 @@ export function createGiantWithCountDownSign(x: number, y: number, world: World,
 					return;
 				}
 				effectEntity(entities.npcAttackLanding(npcAI.npc.x, npcAI.npc.y), map, world, SECOND); // after jump entity
-				const dmgc = damageInRange(npcAI.npc.x, npcAI.npc.y, getRegionGlobal(map, x, y), lDeadStomp);
+				const dmgc = damageInRange(npcAI.npc.x, npcAI.npc.y, getRegionGlobal(map, npcAI.npc.x, npcAI.npc.y), lDeadStomp);
 				animateShake(dmgc);
 				const restore = breakTilesInRadius(npcAI.npc.x, npcAI.npc.y, 7, {
 					[TileType.Ice]: {
