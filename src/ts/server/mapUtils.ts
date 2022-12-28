@@ -1385,15 +1385,28 @@ type TileBreakageSpecification = {
 	}
 }
 
-export function breakTilesInRadius(x: number, y: number, degrees: number, def: TileBreakageSpecification, map: ServerMap, world: World) {
+interface TileRestore {
+	x: number;
+	y: number;
+	tile: TileType;
+}
+interface TileAnimator {
+	at: number;
+	delay: number;
+}
+
+
+export async function animateBreakTilesInRadius(x: number, y: number, degrees: number, def: TileBreakageSpecification, map: ServerMap, world: World, restore: TileRestore[], animator: TileAnimator) {
 	const callPos = (degrees: number, radius: number) => {
 		const radians = degrees * (Math.PI / 180);
 		const x = Math.cos(radians) * radius;
 		const y = Math.sin(radians) * radius;
 		return point(x, y);
 	};
-	const restore: { x: number, y: number, tile: TileType }[] = [];
 	for (let i = 0; i < degrees; i += 0.5) {
+		if (animator.at % i) {
+			await delay(animator.delay);
+		}
 		for (let j = 0; j < 360; j += 5) {
 			const result = callPos(j, i);
 			const xx = Math.round(x + result.x);
@@ -1407,12 +1420,16 @@ export function breakTilesInRadius(x: number, y: number, degrees: number, def: T
 				}
 				restore.push({x: xx, y:yy, tile});
 				setTile(map, xx, yy, replacer.replacerTile);
-
 			}
 		}
 	}
-	shuffle(restore);
+}
+
+export function breakTilesInRadius(x: number, y: number, degrees: number, def: TileBreakageSpecification, map: ServerMap, world: World) {
+	const restore: TileRestore[] = [];
+	animateBreakTilesInRadius(x, y, degrees, def, map, world, restore, {at: 5, delay: 50});
 	return (size?: number): boolean => {
+		shuffle(restore);
 		if (!size) {
 			size = restore.length;
 		}
