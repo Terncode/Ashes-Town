@@ -451,6 +451,15 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	}
 
 	//################################################## Giant code start
+	const restrictedAreas = rect(123, 30, 10, 10);
+	[
+		world.addEntity(entities.spawnPole(restrictedAreas.x, restrictedAreas.y), map),
+		world.addEntity(entities.spawnPole(restrictedAreas.x + restrictedAreas.w, restrictedAreas.y), map),
+		world.addEntity(entities.spawnPole(restrictedAreas.x, restrictedAreas.y + restrictedAreas.h), map),
+		world.addEntity(entities.spawnPole(restrictedAreas.x + restrictedAreas.w, restrictedAreas.y + restrictedAreas.h), map),
+	].forEach(e => setEntityName(e, 'Restricted area'));
+
+
 	const beahviour: ChaserBehavior = {
 		onDespawnEntity: entities.dummyMirror,
 		onKillEntity: 	entities.dummyMirror,
@@ -484,6 +493,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 				}],
 				speed: 'walker',
 				doNotDespawn: true,
+				restrictedAreas: [restrictedAreas]
 			},
 			dropItems: 64,
 		},

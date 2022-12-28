@@ -1,7 +1,7 @@
 import { isEntityColliding } from '../../../common/collision';
 import { REGION_SIZE } from '../../../common/constants';
-import { Point } from '../../../common/interfaces';
-import { distance, distanceXY, includes, point, pushUniq, removeItem, shuffle } from '../../../common/utils';
+import { Point, Rect } from '../../../common/interfaces';
+import { distance, distanceXY, includes, point, pointInRect, pushUniq, removeItem, shuffle } from '../../../common/utils';
 import { ServerMap } from '../../serverInterfaces';
 
 
@@ -23,7 +23,7 @@ export class PathFinder {
 	private lastNode?: PathNode;
 	unsuccessful = false;
 
-	constructor(private map: ServerMap, from: Point, to: Point, private readonly airline = false) {
+	constructor(private map: ServerMap, from: Point, to: Point, private restrictedArea?: Rect[], private readonly airline = false) {
 		let toX = Math.round(to.x);
 		let toY = Math.round(to.y);
 
@@ -124,7 +124,15 @@ export class PathFinder {
 				if (node) {
 					nodes.push(node);
 				} else {
-					const collider = isEntityColliding(xx, yy, this.map, this.airline);
+					let collider = isEntityColliding(xx, yy, this.map, this.airline);
+					if (this.restrictedArea) {
+						for (const rect of this.restrictedArea) {
+							if (pointInRect(xx, yy, rect)) {
+								collider = true;
+								break;
+							}
+						}
+					}
 					const node = new PathNode(xx, yy, !collider);
 					node.fromDist = distanceXY(this.from.x, this.from.y, xx, yy);
 					node.toDist = distanceXY(this.to.x, this.to.y, xx, yy);

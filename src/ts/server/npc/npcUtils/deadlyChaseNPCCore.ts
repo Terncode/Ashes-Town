@@ -5,7 +5,7 @@ import { encodeExpression } from '../../../common/encoders/expressionEncoder';
 import * as entities from '../../../common/entities';
 import { isFacingRight } from '../../../common/entityUtils';
 import { Action, CreateEntityMethod, CreateInventoryItem, CreateMirrorEntity, EntityFlags, Expression, InventoryItem, Point, PonyOptions, Rect, WeaponDescription } from '../../../common/interfaces';
-import { /*attachDebugMethod,*/ clamp, distance, distanceXY, point, pushUniq, removeItem, shuffle, times } from '../../../common/utils';
+import { /*attachDebugMethod,*/ clamp, distance, distanceXY, point, pointInRect, pushUniq, removeItem, shuffle, times } from '../../../common/utils';
 import { getRegionGlobal } from '../../../common/worldMap';
 import { encryptInfo } from '../../characterUtils';
 import { AI } from '../../controllers/aiController';
@@ -37,6 +37,7 @@ export interface Spawnable {
 	doNotDespawn?: boolean ;
 	spawnables: SpawnableEntity[];
 	boundary?: Rect;
+	restrictedAreas?: Rect[];
 }
 
 export interface ChaserBehavior {
@@ -239,7 +240,7 @@ export class DeadlyChaseNPCCore implements AI {
 		const region = getRegionGlobal(this.serverMap, x, y);
 		const targets = [...region.clients]
 			.sort((a,b) => distanceXY(x, y, a.pony.x, a.pony.y) > distanceXY(x, y, b.pony.x, b.pony.y) ? 1 : -1)
-			.filter(e => !e.isSwitchingMap && !e.dead && (distanceXY(e.pony.x, e.pony.y, x, y) < this.MAX_DISTANCE) && (this.spawnable.boundary ? this.isInbounds(e.pony, this.spawnable.boundary) : true));
+			.filter(e => !e.isSwitchingMap && !e.dead && (distanceXY(e.pony.x, e.pony.y, x, y) < this.MAX_DISTANCE) && (this.spawnable.boundary ? pointInRect(e.pony.x, e.pony.y, this.spawnable.boundary) : true));
 		if (targets && targets[0]) {
 			this.spawn(targets[0], x, y);
 			return true;
@@ -335,11 +336,14 @@ export class DeadlyChaseNPCCore implements AI {
 	protected findNextSuitableTargets(region: ServerRegion) {
 		return [...region.clients]
 			.sort((a,b) => distance(this.entity!, a.pony) > distance(this.entity!, b.pony) ? 1 : -1)
-			.filter(e => !e.isSwitchingMap && !e.dead && (distance(e.pony, this.entity!) < this.MAX_DISTANCE) && (this.spawnable.boundary ? this.isInbounds(e.pony, this.spawnable.boundary) : true));
+			.filter(e => !e.isSwitchingMap &&
+				!e.dead && (distance(e.pony, this.entity!) < this.MAX_DISTANCE) &&
+				(this.spawnable.boundary ? pointInRect(e.pony.x, e.pony.y, this.spawnable.boundary) : true) &&
+				(this.spawnable.restrictedAreas ? !this.spawnable.restrictedAreas.some(r => pointInRect(e.pony.x, e.pony.y, r)) : true));
 	}
 
 	private findNextIfNeeded(random = false) {
-		if (!this.target && this.entity && this.entity.region || this.spawnable.boundary && this.target && this.entity && this.entity.region && !this.isInbounds(this.target.pony, this.spawnable.boundary)) {
+		if (!this.target && this.entity && this.entity.region || this.spawnable.boundary && this.target && this.entity && this.entity.region && !pointInRect(this.target.pony.x, this.target.pony.y, this.spawnable.boundary)) {
 
 			const inRange = this.findNextSuitableTargets(this.entity.region);
 			const closest = random ? sample(inRange) : inRange[0];
@@ -401,22 +405,8 @@ export class DeadlyChaseNPCCore implements AI {
 		}
 		return false;
 	}
-
-	protected isInbounds(point: Point, rect: Rect) {
-		const x = rect.x;
-		const y = rect.y;
-		const w = x + rect.w;
-		const h = y + rect.h;
-
-		if (point.x < x || point.y < y || point.x > w || point.y > h) {
-			return false;
-		}
-		return true;
-	}
-
 	private checkBoundary(now: number): boolean {
-
-		if (this.spawnable.boundary && this.entity && !this.isInbounds(this.entity, this.spawnable.boundary)) {
+		if (this.spawnable.boundary && this.entity && !pointInRect(this.entity.x, this.entity.y, this.spawnable.boundary)) {
 			stopMoving(this.entity, now);
 			this.stuckCounter++;
 			this.waypoints = [];
@@ -498,7 +488,7 @@ export class DeadlyChaseNPCCore implements AI {
 			if (this.target && this.entity) {
 				const dist = distance(this.target.pony, this.entity);
 				if (dist > this.MOVE_DISTANCE) {
-					const pathFinder = new PathFinder(this.serverMap, this.entity, this.target.pony);
+					const pathFinder = new PathFinder(this.serverMap, this.entity, this.target.pony, this.spawnable.restrictedAreas);
 					pathFinder.find();
 					const waypoints = pathFinder.unsuccessful ? [] : pathFinder.trace();
 

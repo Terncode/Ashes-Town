@@ -2,7 +2,7 @@ import { isEntityColliding } from '../../../common/collision';
 import { spawnPole, trigger1x1 } from '../../../common/entities';
 import { CreateEntityMethod, Expression, Point, Rect, } from '../../../common/interfaces';
 import { rect } from '../../../common/rect';
-import { distance, randomPoint } from '../../../common/utils';
+import { distance, pointInRect, randomPoint } from '../../../common/utils';
 import { sample } from '../../../lodash';
 import { setEntityName } from '../../entityUtils';
 
@@ -192,7 +192,10 @@ export class DeadlyChaseNPCAutoSpawnable extends DeadlyChaseNPCCore {
 	protected findNextSuitableTargets(region: ServerRegion) {
 		return [...region.clients]
 			.sort((a,b) => distance(this.entity!, a.pony) > distance(this.entity!, b.pony) ? 1 : -1)
-			.filter(e => !e.isSwitchingMap && !e.dead && (distance(e.pony, this.entity!) < this.MAX_DISTANCE) && (this.spawnable.boundary ? this.isInbounds(e.pony, this.spawnable.boundary) : true));
+			.filter(e => !e.isSwitchingMap &&
+				!e.dead && (distance(e.pony, this.entity!) < this.MAX_DISTANCE) &&
+				 (this.spawnable.boundary ? pointInRect(e.pony.x, e.pony.y, this.spawnable.boundary) : true) &&
+				 (this.spawnable.restrictedAreas ? !this.spawnable.restrictedAreas.some(r => pointInRect(e.pony.x, e.pony.y, r)) : true));
 	}
 
 	private removeTriggers() {
