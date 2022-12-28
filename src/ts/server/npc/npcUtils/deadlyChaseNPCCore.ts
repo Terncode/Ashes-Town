@@ -342,7 +342,7 @@ export class DeadlyChaseNPCCore implements AI {
 				(this.spawnable.restrictedAreas ? !this.spawnable.restrictedAreas.some(r => pointInRect(e.pony.x, e.pony.y, r)) : true));
 	}
 
-	private findNextIfNeeded(random = false) {
+	private findNextIfNeeded(now: number, random = false) {
 		if (!this.target && this.entity && this.entity.region || this.spawnable.boundary && this.target && this.entity && this.entity.region && !pointInRect(this.target.pony.x, this.target.pony.y, this.spawnable.boundary)) {
 
 			const inRange = this.findNextSuitableTargets(this.entity.region);
@@ -351,6 +351,9 @@ export class DeadlyChaseNPCCore implements AI {
 				this.target = closest;
 				this.nextClientAttempt = 0;
 			} else {
+				if (this.spawnable.doNotDespawn) {
+					stopMoving(this.entity, now);
+				}
 				this.nextClientAttempt++;
 			}
 		} else {
@@ -504,7 +507,7 @@ export class DeadlyChaseNPCCore implements AI {
 						this.waypoints = [];
 						moveTowards(this.entity, this.target.pony.x, this.target.pony.y, dist < this.MOVE_DISTANCE ? PONY_SPEED_WALK : this.speed, now);
 						this.target = undefined;
-						this.findNextIfNeeded(true);
+						this.findNextIfNeeded(now, true);
 						return;
 					}
 				}
@@ -523,7 +526,7 @@ export class DeadlyChaseNPCCore implements AI {
 			timingEnd();
 			return;
 		}
-		this.findNextIfNeeded();
+		this.findNextIfNeeded(now);
 		this.hurtPlayerIfInRange(now);
 		this.walk(delta, now);
 
