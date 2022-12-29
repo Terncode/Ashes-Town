@@ -1,6 +1,6 @@
-import { ServerEntity, ServerMap, IClient, CreateEntityDescription, EntityUpdateBase } from '../../serverInterfaces';
+import { ServerEntity, ServerMap, IClient, CreateEntityDescription, Controller } from '../../serverInterfaces';
 import { World } from '../../world';
-import { Rect, SignEntityOptions, MessageType, CreateEntityMethod, PonyOptions, Point, ServerFlags, Entity, MapFlags, CreateMirrorEntity, UpdateFlags } from '../../../common/interfaces';
+import { Rect, SignEntityOptions, MessageType, CreateEntityMethod, PonyOptions, Point, ServerFlags, Entity, MapFlags, CreateMirrorEntity } from '../../../common/interfaces';
 import { roundPosition } from '../../../common/positionUtils';
 import { getRegionGlobal, isEntityInBounds } from '../../../common/worldMap';
 import { /*getEntityType, */ AnimatedSkeletonAnimation, landmineAnimation, stableDoorAlarmAnimation, stableDoorAnimation } from '../../../common/entities';
@@ -10,7 +10,7 @@ import { updateTileIndices } from '../../../client/tileUtils';
 import { generateRegionCollider, generateRegionWalkableMap } from '../../../common/region';
 import { PONY_TYPE, tileWidth, tileHeight, REGION_SIZE, MAX_HEALTH, MINUTE, SECOND } from '../../../common/constants';
 import { sayTo, saySystem } from '../../chat';
-import { setEntityName, updateEntityVelocity, setEntityAnimation, stopMoving, pushUpdateEntityToClient } from '../../entityUtils';
+import { setEntityName, updateEntityVelocity, setEntityAnimation, stopMoving } from '../../entityUtils';
 import { includes, hasFlag, distanceXY, pushUniq, removeItem, delay } from '../../../common/utils';
 import { holdItem, killPlayer, teleportTo } from '../../playerUtils';
 import { random, sample, clamp, noop } from 'lodash';
@@ -1225,163 +1225,16 @@ export async function effectEntities(entities: ServerEntity[], map: ServerMap, w
 	}
 }
 
-interface CountDownSign {
-	entity: ServerEntity;
-    reset: () => void;
-    pause: () => void;
-    resume: () => void;
-	changeSign: (entity: CreateEntityMethod) => void;
-	setTime: (time: number) => void;
-	setText: (text: string) => void;
-	textVisibility: (state: boolean) => void;
+export function getMapController<T = Controller>(controllers: Controller[], Controller: new (...args: any[]) => T): T | undefined {
+	return controllers.find(c => c instanceof Controller) as T | undefined;
 }
 
-export function formatSeconds(second: number) {
-	const SECOND = 1;
-	const MINUTE = SECOND * 60;
-	const HOUR = MINUTE * 60;
-	const DAY = HOUR * 24;
-
-	second = Math.ceil(second);
-	if (second > DAY) {
-		const d = Math.ceil(second / DAY) - 1;
-		return `${d} day${second > 1 ? 's' : ''}`;
+export function getOrCreateMapController<T = Controller>(controllers: Controller[], Controller: new (...args: any[]) => T): T {
+	let ctrl = getMapController(controllers, Controller);
+	if (!ctrl) {
+		ctrl = new Controller();
+		(ctrl as unknown as Controller).initialize(Date.now());
+		controllers.push(ctrl as unknown as Controller);
 	}
-	if (second > HOUR) {
-		const h = Math.ceil(second / HOUR) - 1;
-		return `${h} hours${second > 1 ? 's' : ''}`;
-	}
-	if (second > MINUTE) {
-		const m = Math.ceil(second / MINUTE) - 1;
-		return `${m} minute${second > 1 ? 's' : ''}`;
-	}
-	return `${second} second${second > 1 ? 's' : ''}`;
-}
-
-export function createCountDownSign(x: number, y: number, seconds: number, map: ServerMap, world: World, onTrigger: (obj: CountDownSign) => void, update?: (obj: CountDownSign, delta: number, now: number) => void, signEntity = entities.sign) {
-	let textVisible = true;
-	let sign = world.addEntity(signEntity(x, y), map);
-	let currentTime = seconds;
-	let paused = false;
-	if (!sign.options) {
-		sign.options = {};
-	}
-	sign.options.nameVisible = textVisible;
-
-	let signMessage = '';
-	const setText = (text: string) =>{
-		if (text !== signMessage) {
-			setEntityName(sign, text);
-
-			if (sign.region) {
-				const update: EntityUpdateBase = {
-					entity: sign,
-					flags: UpdateFlags.Name | UpdateFlags.NameBad
-				};
-				for (let i = 0; i < sign.region.clients.length; i++) {
-					pushUpdateEntityToClient(sign.region.clients[i], update);
-				}
-			}
-			signMessage = text;
-		}
-	};
-
-	const reset = () => {
-		currentTime = seconds;
-		paused = false;
-	};
-
-	const setTime = (newTime: number) => {
-		currentTime = newTime;
-		paused = false;
-	};
-
-	const textVisibility = (state: boolean) => {
-		if (textVisible === state)
-			return;
-		textVisible = state;
-		if (!sign.options) {
-			sign.options = {};
-		}
-		sign.options.nameVisible = textVisible;
-		if (sign.region) {
-			const update: EntityUpdateBase = {
-				entity: sign,
-				options: sign.options,
-				flags: UpdateFlags.Options
-			};
-			for (let i = 0; i < sign.region.clients.length; i++) {
-				pushUpdateEntityToClient(sign.region.clients[i], update);
-			}
-		}
-	};
-
-	const serverUpdate = (delta: number, now: number) => {
-		if (update) {
-			update(returnable, delta, now);
-		}
-		if (paused)
-			return;
-
-		currentTime -= delta;
-		if (currentTime < 0) {
-			paused = true;
-			onTrigger(returnable);
-		} else {
-			setText(formatSeconds(Math.floor(clamp(currentTime, 0, Number.MAX_SAFE_INTEGER))));
-		}
-	};
-	sign.serverUpdate = serverUpdate;
-
-	const changeSign = (entity: CreateEntityMethod) => {
-		if(sign.type === entity.type)
-			return;
-		world.removeEntity(sign, map);
-		const updateController = world.controllers.find(e => e instanceof UpdateController) as UpdateController;
-		if (updateController) {
-			updateController.removeEntity(sign);
-		}
-		world.removeEntity(sign, map);
-		sign = entity(x, y);
-		if (!sign.options) {
-			sign.options = {};
-		}
-		sign.options.nameVisible = textVisible;
-		sign.serverUpdate = serverUpdate;
-		if (updateController) {
-			updateController.addEntity(sign);
-		}
-		world.addEntity(sign, map);
-	};
-
-	const returnable: CountDownSign = {
-		entity: sign,
-		setTime,
-		changeSign,
-		textVisibility,
-		reset,
-		pause: () => {
-			paused = true;
-		},
-		resume: () => {
-			if (currentTime > 0) {
-				paused = false;
-			}
-		},
-		setText,
-	};
-
-
-	const destroy = () => {
-		world.removeEntity(sign, map);
-		const updateController = world.controllers.find(e => e instanceof UpdateController) as UpdateController;
-		if (updateController) {
-			updateController.removeEntity(sign);
-		}
-	};
-
-	return {
-		...returnable,
-		destroy
-	};
+	return ctrl;
 }

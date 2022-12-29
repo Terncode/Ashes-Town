@@ -6,7 +6,7 @@ import { TileType, EntityState, Weather, CreateEntityMethod, Flying } from '../.
 import { distanceXY, includes, point, randomBoolean } from '../../../common/utils';
 import { getTile, getRegionGlobal } from '../../../common/worldMap';
 import { updateEntityOptions, updateEntityState } from '../../entityUtils';
-import { effectEntity, createCountDownSign, effectEntities } from '../../maps/utils/mapUtils';
+import { effectEntity, effectEntities } from '../../maps/utils/mapUtils';
 import { killPlayer } from '../../playerUtils';
 import { IClient, ServerMap, ServerRegion } from '../../serverInterfaces';
 import { World } from '../../world';
@@ -20,6 +20,7 @@ import { addOneItemToInventory, invGift, invGiftWeapons } from '../../../common/
 import { saySystem } from '../../chat';
 import { DefinedLocalization } from '../../../common/localization';
 import { CircularTileBreakageInRadius } from '../../maps/utils/circularTileBreakage';
+import { CountDownSign } from '../../maps/utils/countDownSign';
 
 export const lDiedOnGiantSpawn = DefinedLocalization.define({
 	default: 'You died on Giant spawn',
@@ -255,7 +256,8 @@ export function createGiantWithCountDownSign(x: number, y: number, world: World,
 		}
 	};
 
-	const sign = createCountDownSign(x, y, 30, map, world, async (obj) => {
+	const sign = new CountDownSign(x, y, 30, map, world);
+	sign.onTrigger = async (obj) => {
 		if (obj.entity.region!.clients.length === 0) {
 			obj.reset();
 			return;
@@ -274,7 +276,7 @@ export function createGiantWithCountDownSign(x: number, y: number, world: World,
 		}
 
 		if (props.cooldownActive) {
-			sign.changeSign(props.cooldownActive);
+			sign.changeSignEntity(props.cooldownActive);
 		}
 		effectEntity(entities.landmineExplosion(106, 23), map, world, SECOND);
 		damageInRange(x, y, getRegionGlobal(map, x, y), lDiedOnGiantSpawn);
@@ -311,7 +313,7 @@ export function createGiantWithCountDownSign(x: number, y: number, world: World,
 			world.setWeather(Weather.None);
 			sign.textVisibility(true);
 			if (props.cooldownSign) {
-				sign.changeSign(props.cooldownSign);
+				sign.changeSignEntity(props.cooldownSign);
 			}
 			world.setWeather(Weather.None, false);
 			world.unfreezeTimeInstant(time);
@@ -326,7 +328,9 @@ export function createGiantWithCountDownSign(x: number, y: number, world: World,
 			onDisappear();
 		};
 
-	}, (obj, delta) => {
+	};
+
+	sign.onUpdate = (obj, delta) => {
 		if (active) {
 			nextJump += delta;
 			if (nextJump > 5) {
@@ -342,8 +346,7 @@ export function createGiantWithCountDownSign(x: number, y: number, world: World,
 				}
 			}
 		}
-	}, props.cooldownSign);
-
+	};
 
 	return () => {
 		npcAI.deactivate();
