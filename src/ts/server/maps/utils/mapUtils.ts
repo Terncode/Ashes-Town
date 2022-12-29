@@ -1,8 +1,8 @@
 import { ServerEntity, ServerMap, IClient, CreateEntityDescription, EntityUpdateBase } from '../../serverInterfaces';
 import { World } from '../../world';
-import { Rect, SignEntityOptions, MessageType, CreateEntityMethod, PonyOptions, Point, ServerFlags, Entity, MapFlags, CreateMirrorEntity, UpdateFlags, TileType } from '../../../common/interfaces';
+import { Rect, SignEntityOptions, MessageType, CreateEntityMethod, PonyOptions, Point, ServerFlags, Entity, MapFlags, CreateMirrorEntity, UpdateFlags } from '../../../common/interfaces';
 import { roundPosition } from '../../../common/positionUtils';
-import { getRegionGlobal, getTile, isEntityInBounds } from '../../../common/worldMap';
+import { getRegionGlobal, isEntityInBounds } from '../../../common/worldMap';
 import { /*getEntityType, */ AnimatedSkeletonAnimation, landmineAnimation, stableDoorAlarmAnimation, stableDoorAnimation } from '../../../common/entities';
 import { addEntityToRegion, getRegionTiles, removeEntityFromRegion } from '../../serverRegion';
 import * as entities from '../../../common/entities';
@@ -11,10 +11,10 @@ import { generateRegionCollider, generateRegionWalkableMap } from '../../../comm
 import { PONY_TYPE, tileWidth, tileHeight, REGION_SIZE, MAX_HEALTH, MINUTE, SECOND } from '../../../common/constants';
 import { sayTo, saySystem } from '../../chat';
 import { setEntityName, updateEntityVelocity, setEntityAnimation, stopMoving, pushUpdateEntityToClient } from '../../entityUtils';
-import { includes, hasFlag, distanceXY, pushUniq, removeItem, delay, point, shuffle } from '../../../common/utils';
+import { includes, hasFlag, distanceXY, pushUniq, removeItem, delay } from '../../../common/utils';
 import { holdItem, killPlayer, teleportTo } from '../../playerUtils';
 import { random, sample, clamp, noop } from 'lodash';
-import { findEntities, setTile } from '../../serverMap';
+import { findEntities, } from '../../serverMap';
 import { randomPosition } from '../../controllers/collectableController';
 import { bloatSpriteAnimation, RadroachAnimation, DogBrightAnimation, StableKittyAnimation, StableKittyXmasAnimation } from '../../../common/entities';
 import { UpdateController } from '../../controllers';
@@ -1215,6 +1215,15 @@ export async function effectEntity(entity: ServerEntity, map: ServerMap, world: 
 	await delay(lifetime);
 	world.removeEntity(entity, map);
 }
+export async function effectEntities(entities: ServerEntity[], map: ServerMap, world: World, lifetime: number) {
+	for (const entity of entities) {
+		world.addEntity(entity, map);
+	}
+	await delay(lifetime);
+	for (const entity of entities) {
+		world.removeEntity(entity, map);
+	}
+}
 
 interface CountDownSign {
 	entity: ServerEntity;
@@ -1374,72 +1383,5 @@ export function createCountDownSign(x: number, y: number, seconds: number, map: 
 	return {
 		...returnable,
 		destroy
-	};
-}
-
-
-type TileBreakageSpecification = {
-	[K in TileType]?: {
-		effect?: CreateEntityMethod;
-		replacerTile: TileType
-	}
-}
-
-interface TileRestore {
-	x: number;
-	y: number;
-	tile: TileType;
-}
-interface TileAnimator {
-	at: number;
-	delay: number;
-}
-
-
-export async function animateBreakTilesInRadius(x: number, y: number, degrees: number, def: TileBreakageSpecification, map: ServerMap, world: World, restore: TileRestore[], animator: TileAnimator) {
-	const callPos = (degrees: number, radius: number) => {
-		const radians = degrees * (Math.PI / 180);
-		const x = Math.cos(radians) * radius;
-		const y = Math.sin(radians) * radius;
-		return point(x, y);
-	};
-	for (let i = 0; i < degrees; i += 0.5) {
-		if (animator.at % i) {
-			await delay(animator.delay);
-		}
-		for (let j = 0; j < 360; j += 5) {
-			const result = callPos(j, i);
-			const xx = Math.round(x + result.x);
-			const yy = Math.round(y + result.y);
-			const tile = getTile(map, xx, yy);
-			const replacer = def[tile];
-			if (replacer) {
-				if (replacer.effect) {
-					const r = replacer.effect(xx, yy);
-					effectEntity(r, map, world, SECOND);
-				}
-				restore.push({x: xx, y:yy, tile});
-				setTile(map, xx, yy, replacer.replacerTile);
-			}
-		}
-	}
-}
-
-export function breakTilesInRadius(x: number, y: number, degrees: number, def: TileBreakageSpecification, map: ServerMap, world: World) {
-	const restore: TileRestore[] = [];
-	animateBreakTilesInRadius(x, y, degrees, def, map, world, restore, {at: 5, delay: 50});
-	return (size?: number): boolean => {
-		shuffle(restore);
-		if (!size) {
-			size = restore.length;
-		}
-		for (let i = 0; i < size; i++) {
-			const r = restore.shift();
-			if (!r) {
-				return true;
-			}
-			setTile(map, r.x, r.y, r.tile);
-		}
-		return !restore.length;
 	};
 }

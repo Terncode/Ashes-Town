@@ -6,7 +6,7 @@ import { TileType, EntityState, Weather, CreateEntityMethod, Flying } from '../.
 import { distanceXY, includes, point, randomBoolean } from '../../../common/utils';
 import { getTile, getRegionGlobal } from '../../../common/worldMap';
 import { updateEntityOptions, updateEntityState } from '../../entityUtils';
-import { effectEntity, breakTilesInRadius, createCountDownSign } from '../../maps/utils/mapUtils';
+import { effectEntity, createCountDownSign, effectEntities } from '../../maps/utils/mapUtils';
 import { killPlayer } from '../../playerUtils';
 import { IClient, ServerMap, ServerRegion } from '../../serverInterfaces';
 import { World } from '../../world';
@@ -19,6 +19,7 @@ import { hasToyUnlocked2 } from '../../toys';
 import { addOneItemToInventory, invGift, invGiftWeapons } from '../../../common/inventory';
 import { saySystem } from '../../chat';
 import { DefinedLocalization } from '../../../common/localization';
+import { CircularTileBreakageInRadius } from '../../maps/utils/circularTileBreakage';
 
 export const lDiedOnGiantSpawn = DefinedLocalization.define({
 	default: 'You died on Giant spawn',
@@ -181,12 +182,45 @@ export function createGiantWithCountDownSign(x: number, y: number, world: World,
 				return;
 			}
 
+
+			const tileBreaker = new CircularTileBreakageInRadius(npcAI.npc.x, npcAI.npc.y, 7, {
+				[TileType.Ice]: {
+					replacerTile: TileType.Water,
+					effect: {
+						entity: entities.poof
+					},
+				},
+				[TileType.SnowOnIce]: {
+					replacerTile: TileType.Water,
+					effect: {
+						entity: entities.poof
+					},
+				},
+				[TileType.Grass]: {
+					replacerTile: TileType.Dirt,
+					effect: {
+						entity: entities.npcAttackLandingSnowCrash
+					},
+				},
+				[TileType.Grass2]: {
+					replacerTile: TileType.Dirt,
+					effect: {
+						entity: entities.npcAttackLandingSnowCrash
+					},
+				}
+			}, map, world);
+
+			const tileCircle = tileBreaker.getAffectedTiles();
+			for (const circle of tileCircle) {
+				const tileEntities = circle.map(e => entities.npcAttackJumpingTile(e.x, e.y));
+				effectEntities(tileEntities, map, world, SECOND * 3);
+			}
+
 			npcAI.suspend(); // suspending AI
 			effectEntity(entities.landmineExplosion(npcAI.npc.x, npcAI.npc.y), map, world, SECOND); // charge animation
 			await delay(SECOND * 2);
 			if (isJumpCancelled())
 				return;
-
 
 			effectEntity(entities.npcAttackJumping(npcAI.npc.x, npcAI.npc.y), map, world, SECOND); // before jump entity
 			updateEntityState(npcAI.npc, setPonyState(npcAI.npc.state, EntityState.PonyJumping));
@@ -199,27 +233,10 @@ export function createGiantWithCountDownSign(x: number, y: number, world: World,
 			effectEntity(entities.npcAttackLanding(npcAI.npc.x, npcAI.npc.y), map, world, SECOND); // after jump entity
 			const dmgc = damageInRange(npcAI.npc.x, npcAI.npc.y, getRegionGlobal(map, npcAI.npc.x, npcAI.npc.y), lDeadStomp);
 			animateShake(dmgc);
-			const restore = breakTilesInRadius(npcAI.npc.x, npcAI.npc.y, 7, {
-				[TileType.Ice]: {
-					replacerTile: TileType.Water,
-					effect: entities.poof, // ice breakage effect
-				},
-				[TileType.SnowOnIce]: {
-					replacerTile: TileType.Water,
-					effect: entities.poof, // eh?
-				},
-				[TileType.Grass]: {
-					replacerTile: TileType.Dirt,
-					effect: entities.npcAttackLandingSnowCrash,
-				},
-				[TileType.Grass2]: {
-					replacerTile: TileType.Dirt,
-					effect: entities.npcAttackLandingSnowCrash,
-				}
-			}, map, world);
+			tileBreaker.breakTiles();
 			setTimeout(async() => {
 				// restoration code
-				while(!restore(32)) { // how many tile should it restore each "tick"
+				while(!tileBreaker.restore(32)) { // how many tile should it restore each "tick"
 					await delay(SECOND); // delay of each "tick"
 				}
 			}, SECOND * 5);
