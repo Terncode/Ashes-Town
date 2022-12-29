@@ -460,7 +460,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	].forEach(e => setEntityName(e, 'Restricted area'));
 
 
-	const beahviour: ChaserBehavior = {
+	const behavior: ChaserBehavior = {
 		onDespawnEntity: entities.dummyMirror,
 		onKillEntity: 	entities.dummyMirror,
 		onSpawnEntity: 	entities.dummyMirror,
@@ -482,7 +482,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		],
 	};
 
-	const beahviourAcitionalEntities: ChaserBehavior = {
+	const behaviorAdditionalEnemies: ChaserBehavior = {
 		onDespawnEntity: entities.dummyMirror,
 		onKillEntity: 	entities.dummyMirror,
 		onSpawnEntity: 	entities.dummyMirror,
@@ -494,7 +494,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 			landmineImmunity: true,
 		} ,
 		weapons: [
-			weapons.wpnMeleeNPCXmasTreeBig
+			weapons.wpnMeleeNPCXmasTree
 		],
 		dropItems: [
 			{ inv: inv.invMeatStickEmpty, chance: 50 },
@@ -504,7 +504,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 	const giantProps: GiantProperties = {
 		propsAI: {
-			beahviour,
+			behavior,
 			spawnable: {
 				spawnables: [{
 					name: 'Ghoulinch',
@@ -519,7 +519,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		},
 		additionalNpc: [
 			{
-				beahviour: beahviourAcitionalEntities,
+				behavior: behaviorAdditionalEnemies,
 				spawnable: {
 					spawnables:[{
 						name: 'Dead Moroz',
@@ -545,7 +545,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 				},
 			},
 			{
-				beahviour: beahviourAcitionalEntities,
+				behavior: behaviorAdditionalEnemies,
 				spawnable: {
 					spawnables:[{
 						name: 'Santa Claws',

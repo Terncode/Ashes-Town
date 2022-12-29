@@ -48,7 +48,7 @@ export const lGiftDroppedOnGround = DefinedLocalization.define({
 
 interface AIProps {
     spawnable: Spawnable;
-    beahviour: ChaserBehavior;
+    behavior: ChaserBehavior;
 }
 interface MainAIProps extends AIProps {
 	dropItems: number;
@@ -73,14 +73,14 @@ export interface GiantProperties {
 
 export function createGiantWithCountDownSign(x: number, y: number, world: World, map: ServerMap, props: GiantProperties) {
 	const npcObserve: IDeadlyChaseNPCObservable = {};
-	const npcAI = new DeadlyChaseNPCObservable(props.propsAI.spawnable, map, world, props.propsAI.beahviour, npcObserve);
+	const npcAI = new DeadlyChaseNPCObservable(props.propsAI.spawnable, map, world, props.propsAI.behavior, npcObserve);
 
 	world.aiController.add(npcAI);
 	const additionalNpcs: DeadlyChaseNPCCore[] = [];
 
 	if (props.additionalNpc) {
 		for (const npcProp of props.additionalNpc) {
-			const npc = new DeadlyChaseNPCCore(npcProp.spawnable, map, world, npcProp.beahviour);
+			const npc = new DeadlyChaseNPCCore(npcProp.spawnable, map, world, npcProp.behavior);
 			additionalNpcs.push(npc);
 			world.aiController.add(npc);
 		}
