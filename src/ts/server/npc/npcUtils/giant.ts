@@ -160,7 +160,17 @@ export function createGiantWithCountDownSign(x: number, y: number, world: World,
 		}
 	};
 
-	const jump = () => {
+	const jump = async () => {
+		const shouldCancelJump = (): boolean => {
+			if (!(npcAI.npc && npcAI.npc.region)) {
+				// The AI was killed durning jump faze. exiting out to prevent errors
+				npcAI.resume();
+				nextJump = -random(2, 7);
+				return true;
+			}
+			return false;
+		};
+
 		if (npcAI.npc && npcAI.npc.region && npcAI.npc.region.clients.length) {
 			// Do not jump while in water
 			const tile = getTile(map, npcAI.npc.x, npcAI.npc.y);
@@ -170,53 +180,60 @@ export function createGiantWithCountDownSign(x: number, y: number, world: World,
 				nextJump = -random(2, 7);
 				return;
 			}
+
 			npcAI.suspend(); // suspending AI
+			effectEntity(entities.landmineExplosion(npcAI.npc.x, npcAI.npc.y), map, world, SECOND); // charge animation
+			await delay(SECOND * 2);
+			if (shouldCancelJump()) {
+				return;
+			}
+
 			effectEntity(entities.npcAttackJumping(npcAI.npc.x, npcAI.npc.y), map, world, SECOND); // before jump entity
 			updateEntityState(npcAI.npc, setPonyState(npcAI.npc.state, EntityState.PonyJumping));
-			setTimeout(() => {
-				if (!(npcAI.npc && npcAI.npc.region)) {
-					// The AI was killed durning jump faze. exiting out to prevent errors
-					npcAI.resume();
-					nextJump = -random(2, 7);
-					return;
-				}
-				effectEntity(entities.npcAttackLanding(npcAI.npc.x, npcAI.npc.y), map, world, SECOND); // after jump entity
-				const dmgc = damageInRange(npcAI.npc.x, npcAI.npc.y, getRegionGlobal(map, npcAI.npc.x, npcAI.npc.y), lDeadStomp);
-				animateShake(dmgc);
-				const restore = breakTilesInRadius(npcAI.npc.x, npcAI.npc.y, 7, {
-					[TileType.Ice]: {
-						replacerTile: TileType.Water,
-						effect: entities.poof, // ice breakage effect
-					},
-					[TileType.SnowOnIce]: {
-						replacerTile: TileType.Water,
-						effect: entities.poof, // eh?
-					},
-					[TileType.Grass]: {
-						replacerTile: TileType.Dirt,
-						effect: entities.npcAttackLandingSnowCrash,
-					},
-					[TileType.Grass2]: {
-						replacerTile: TileType.Dirt,
-						effect: entities.npcAttackLandingSnowCrash,
-					}
-				}, map, world);
-				setTimeout(async() => {
-					// restoration code
-					while(!restore(32)) { // how many tile should it restore each "tick"
-						await delay(SECOND); // delay of each "tick"
-					}
-				}, SECOND * 5);
+			await delay(SECOND);
 
-				updateEntityState(npcAI.npc, setPonyState(npcAI.npc.state, EntityState.PonyStanding));
-				setTimeout(() => {
-					for (const client of dmgc) {
-						updateEntityOptions(client.pony, { shaking: 0 });
-					}
-					npcAI.resume();  // resuming ai AI
-					nextJump = -random(2, 7);
-				}, SECOND * 0.25);
-			}, SECOND);
+			// The AI was killed durning jump faze. exiting out to prevent errors
+			if(shouldCancelJump()) {
+				return;
+			}
+
+			effectEntity(entities.npcAttackLanding(npcAI.npc.x, npcAI.npc.y), map, world, SECOND); // after jump entity
+			const dmgc = damageInRange(npcAI.npc.x, npcAI.npc.y, getRegionGlobal(map, npcAI.npc.x, npcAI.npc.y), lDeadStomp);
+			animateShake(dmgc);
+			const restore = breakTilesInRadius(npcAI.npc.x, npcAI.npc.y, 7, {
+				[TileType.Ice]: {
+					replacerTile: TileType.Water,
+					effect: entities.poof, // ice breakage effect
+				},
+				[TileType.SnowOnIce]: {
+					replacerTile: TileType.Water,
+					effect: entities.poof, // eh?
+				},
+				[TileType.Grass]: {
+					replacerTile: TileType.Dirt,
+					effect: entities.npcAttackLandingSnowCrash,
+				},
+				[TileType.Grass2]: {
+					replacerTile: TileType.Dirt,
+					effect: entities.npcAttackLandingSnowCrash,
+				}
+			}, map, world);
+			setTimeout(async() => {
+				// restoration code
+				while(!restore(32)) { // how many tile should it restore each "tick"
+					await delay(SECOND); // delay of each "tick"
+				}
+			}, SECOND * 5);
+
+			updateEntityState(npcAI.npc, setPonyState(npcAI.npc.state, EntityState.PonyStanding));
+			setTimeout(() => {
+				for (const client of dmgc) {
+					updateEntityOptions(client.pony, { shaking: 0 });
+				}
+				npcAI.resume();  // resuming ai AI
+				nextJump = -random(2, 7);
+			}, SECOND * 0.25);
+
 		} else  {
 			nextJump = -random(2, 7);
 		}
