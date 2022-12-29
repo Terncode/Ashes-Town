@@ -6,7 +6,7 @@ import { TileType, EntityState, Weather, CreateEntityMethod, Flying } from '../.
 import { distanceXY, includes, point, randomBoolean } from '../../../common/utils';
 import { getTile, getRegionGlobal } from '../../../common/worldMap';
 import { updateEntityOptions, updateEntityState } from '../../entityUtils';
-import { effectEntity, breakTilesInRadius, createCountDownSign } from '../../mapUtils';
+import { effectEntity, breakTilesInRadius, createCountDownSign } from '../../maps/utils/mapUtils';
 import { killPlayer } from '../../playerUtils';
 import { IClient, ServerMap, ServerRegion } from '../../serverInterfaces';
 import { World } from '../../world';
@@ -161,7 +161,7 @@ export function createGiantWithCountDownSign(x: number, y: number, world: World,
 	};
 
 	const jump = async () => {
-		const shouldCancelJump = (): boolean => {
+		const isJumpCancelled = (): boolean => {
 			if (!(npcAI.npc && npcAI.npc.region)) {
 				// The AI was killed durning jump faze. exiting out to prevent errors
 				npcAI.resume();
@@ -184,18 +184,17 @@ export function createGiantWithCountDownSign(x: number, y: number, world: World,
 			npcAI.suspend(); // suspending AI
 			effectEntity(entities.landmineExplosion(npcAI.npc.x, npcAI.npc.y), map, world, SECOND); // charge animation
 			await delay(SECOND * 2);
-			if (shouldCancelJump()) {
+			if (isJumpCancelled())
 				return;
-			}
+
 
 			effectEntity(entities.npcAttackJumping(npcAI.npc.x, npcAI.npc.y), map, world, SECOND); // before jump entity
 			updateEntityState(npcAI.npc, setPonyState(npcAI.npc.state, EntityState.PonyJumping));
 			await delay(SECOND);
 
 			// The AI was killed durning jump faze. exiting out to prevent errors
-			if(shouldCancelJump()) {
+			if (isJumpCancelled())
 				return;
-			}
 
 			effectEntity(entities.npcAttackLanding(npcAI.npc.x, npcAI.npc.y), map, world, SECOND); // after jump entity
 			const dmgc = damageInRange(npcAI.npc.x, npcAI.npc.y, getRegionGlobal(map, npcAI.npc.x, npcAI.npc.y), lDeadStomp);

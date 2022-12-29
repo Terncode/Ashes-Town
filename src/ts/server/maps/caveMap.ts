@@ -2,7 +2,7 @@ import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators, createAnimatedSkeleton, createBloatSprite, createPingPongGifts } from '../mapUtils';
+import { addSpawnPointIndicators, createAnimatedSkeleton, createBloatSprite, createPingPongGifts } from './utils/mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { TileType, MapType, Holiday, ServerFlags, WallType, Season } from '../../common/interfaces';
 import { rect } from '../../common/rect';

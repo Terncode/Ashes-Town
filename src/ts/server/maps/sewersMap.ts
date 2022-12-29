@@ -8,7 +8,7 @@ import { createServerMap, deserializeMap, snapshotTiles } from '../serverMap';
 import { World, goToMap } from '../world';
 import { ServerMap, ServerEntity, MapUsage } from '../serverInterfaces';
 import { pathTo } from '../paths';
-import { addSpawnPointIndicators, convertToKillable, createRadroach, pickCandy, /*createNpcCrazy*/ } from '../mapUtils';
+import { addSpawnPointIndicators, convertToKillable, createRadroach, pickCandy, /*createNpcCrazy*/ } from './utils/mapUtils';
 import { createSignWithText, createHoverVoid } from '../controllerUtils';
 import { randomPosition } from '../controllers';
 import { teleportTo } from '../playerUtils';

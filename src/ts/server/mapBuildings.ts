@@ -3,7 +3,7 @@ import { ServerEntity, ServerMap } from './serverInterfaces';
 import { CreateEntityMethod } from '../common/interfaces';
 import { World, goToMap } from './world';
 import { lockTile } from './serverMap';
-import { AddFunction } from './mapUtils';
+import { AddFunction } from './maps/utils/mapUtils';
 
 
 export function cargo(x: number, y: number, red: boolean, door: number, tall: boolean, backdoor: number, add: AddFunction) {

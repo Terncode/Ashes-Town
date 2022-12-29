@@ -6,7 +6,7 @@ import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
 import {
 	addSpawnPointIndicators, generateTileIndicesAndCollidersAndWaterMap, removePonies, worldForTemplates, createRadroach, removeSeasonalObjects
-} from '../mapUtils';
+} from './utils/mapUtils';
 import { serverMapInstanceFromTemplate, createServerMap, copyMapTiles, deserializeMap } from '../serverMap';
 import { TileType, MapType, MapFlags, Season, Holiday, ServerFlags } from '../../common/interfaces';
 import { rect } from '../../common/rect';
