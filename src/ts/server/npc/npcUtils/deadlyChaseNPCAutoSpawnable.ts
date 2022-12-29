@@ -1,5 +1,5 @@
 import { isEntityColliding } from '../../../common/collision';
-import { spawnPole, trigger1x1 } from '../../../common/entities';
+import { devPolePurple, trigger1x1 } from '../../../common/entities';
 import { CreateEntityMethod, Expression, Point, Rect, } from '../../../common/interfaces';
 import { rect } from '../../../common/rect';
 import { distance, pointInRect, randomPoint } from '../../../common/utils';
@@ -91,25 +91,25 @@ export class DeadlyChaseNPCAutoSpawnable extends DeadlyChaseNPCCore {
 				const h = spawnableNew.boundary.y + spawnableNew.boundary.h;
 				const ets: ServerEntity[] = [];
 				for (let i = x; i < w; i += 1) {
-					ets.push(world.addEntity(spawnPole(i, y), serverMap));
+					ets.push(world.addEntity(devPolePurple(i, y), serverMap));
 				}
 				for (let i = y; i < h; i += 1) {
-					ets.push(world.addEntity(spawnPole(x, i), serverMap));
+					ets.push(world.addEntity(devPolePurple(x, i), serverMap));
 				}
 				for (let i = x; i < w; i += 1) {
-					ets.push(world.addEntity(spawnPole(i, h), serverMap));
+					ets.push(world.addEntity(devPolePurple(i, h), serverMap));
 				}
 				for (let i = y; i < h; i += 1) {
-					ets.push(world.addEntity(spawnPole(w, i), serverMap));
+					ets.push(world.addEntity(devPolePurple(w, i), serverMap));
 				}
 				ets.forEach(e => setEntityName(e, `Entity boundary`));
 			}
 			if (this.area) {
 				[
-					world.addEntity(spawnPole(this.area!.x, this.area!.y), serverMap),
-					world.addEntity(spawnPole(this.area!.x + this.area!.w, this.area!.y), serverMap),
-					world.addEntity(spawnPole(this.area!.x, this.area!.y + this.area!.h), serverMap),
-					world.addEntity(spawnPole(this.area!.x + this.area!.w, this.area!.y + this.area!.h), serverMap),
+					world.addEntity(devPolePurple(this.area!.x, this.area!.y), serverMap),
+					world.addEntity(devPolePurple(this.area!.x + this.area!.w, this.area!.y), serverMap),
+					world.addEntity(devPolePurple(this.area!.x, this.area!.y + this.area!.h), serverMap),
+					world.addEntity(devPolePurple(this.area!.x + this.area!.w, this.area!.y + this.area!.h), serverMap),
 				].forEach(e => setEntityName(e, `Entity spawn anchor`));
 			}
 		}

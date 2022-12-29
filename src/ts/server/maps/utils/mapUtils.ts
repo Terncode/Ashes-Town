@@ -50,12 +50,12 @@ export const worldForTemplates: any = {
 
 export function addSpawnPointIndicators(world: World, map: ServerMap) {
 	const addSpawn = ({ x, y, w, h }: Rect) => {
-		world.addEntity(entities.spawnPole(x, y), map);
+		world.addEntity(entities.devPoleYellow(x, y), map);
 
 		if (w && h) {
-			world.addEntity(entities.spawnPole(x + w, y), map);
-			world.addEntity(entities.spawnPole(x, y + h), map);
-			world.addEntity(entities.spawnPole(x + w, y + h), map);
+			world.addEntity(entities.devPoleYellow(x + w, y), map);
+			world.addEntity(entities.devPoleYellow(x, y + h), map);
+			world.addEntity(entities.devPoleYellow(x + w, y + h), map);
 		}
 	};
 

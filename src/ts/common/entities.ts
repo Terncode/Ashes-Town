@@ -5,7 +5,7 @@ import {
 	CreateEntityMethod, CreateEntity, EntityFlags, MixinEntity, EntityWorldState, defaultWorldState, ColorExtra, InteractAction, WallType, Season, CreateMirrorEntity, AnimatedRenderable,
 } from './interfaces';
 import { tileWidth, tileHeight, ENTITY_TYPE_LIMIT, WATER_FPS, PONY_TYPE, WATER_HEIGHT } from './constants';
-import { CLOUD_SHADOW_COLOR, WHITE } from './colors';
+import { CLOUD_SHADOW_COLOR, WHITE, YELLOW, GREEN, RED, PURPLE, BLUE } from './colors';
 import {
 	mixDrawSpider, setPaletteManager,
 	AnimatedRenderable1, collider, taperColliderSW, taperColliderNE, taperColliderSE,
@@ -2222,8 +2222,11 @@ function woodenFenceBeamV(name: string, sprite: PaletteRenderable, spriteWinter:
 		mixOrder(2));
 }
 
-export const spawnPole = doodad(n('spawn-pole'), sprites.dev_pole, 2, 14, 0, mixFlags(EntityFlags.Debug));
-export const routePole = doodad(n('route-pole'), sprites.dev_pole, 2, 14, 1, mixFlags(EntityFlags.Debug));
+export const devPoleYellow = doodad(n('devPoleYellow'), sprites.dev_pole, 3, 14, 0, mixLightSprite(sprites.light_dev_pole, YELLOW, 3, 14), mixFlags(EntityFlags.Debug));
+export const devPoleRed = doodad(n('devPoleRed'), sprites.dev_pole, 3, 14, 1, mixLightSprite(sprites.light_dev_pole, RED, 3, 14), mixFlags(EntityFlags.Debug));
+export const devPolePurple = doodad(n('devPolePurple'), sprites.dev_pole, 3, 14, 2, mixLightSprite(sprites.light_dev_pole, PURPLE, 3, 14), mixFlags(EntityFlags.Debug));
+export const devPoleBlue = doodad(n('devPoleBlue'), sprites.dev_pole, 3, 14, 3, mixLightSprite(sprites.light_dev_pole, BLUE, 3, 14), mixFlags(EntityFlags.Debug));
+export const devPoleGreen = doodad(n('devPoleGreen'), sprites.dev_pole, 3, 14, 4, mixLightSprite(sprites.light_dev_pole, GREEN, 3, 14), mixFlags(EntityFlags.Debug));
 
 export const woodenFencePole1 = woodenFencePole(n('wooden-fence-pole-1'),
 	sprites.wooden_fence_pole1, sprites.wooden_fence_winter_pole1);
