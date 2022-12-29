@@ -52,8 +52,9 @@ import { decodeIntractableInterface } from '../../common/encoders/interactableDe
 import { wpnMeleeSledgehammer } from '../../common/weapons';
 import { AutoChaserBehavior, AutoSpawnable, DeadlyChaseNPCAutoSpawnable } from '../npc/npcUtils/deadlyChaseNPCAutoSpawnable';
 import * as weapons from '../../common/weapons';
-import { createGiantWithCountDownSign, createRewardWithGifts, GiantProperties } from '../npc/npcUtils/giant';
+import { GiantProperties, GiantAI } from '../npc/npcUtils/giantAI';
 import { ChaserBehavior } from '../npc/npcUtils/deadlyChaseNPCCore';
+import { createRewardWithGifts } from '../npc/npcUtils/giftReward';
 
 const copyMainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'copy3.json'), 'utf8'));
 const mainMapTiles = deserializeTiles(copyMainMapData.tiles);
@@ -595,10 +596,10 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		}
 	};
 
-	const destroyFunction = createGiantWithCountDownSign(106, 23, world, map, giantProps);
+	const giantAi = new GiantAI(106, 23, world, map, giantProps);
 
 	if (false) {
-		destroyFunction();
+		giantAi.destroy();
 	}
 	//################################################## Giant code end
 

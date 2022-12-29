@@ -102,6 +102,7 @@ export class DeadlyChaseNPCCore implements AI {
 	private automaticallyDespawn?: NodeJS.Timeout;
 	private getPlayerCount: () => number = () => 0;
 	private dialogHandler?: DialogHandler;
+	private suspended = false;
 
 	constructor(protected spawnable: Spawnable, protected serverMap: ServerMap, protected world: World, protected behavior: ChaserBehavior) {
 		this.selectedWeapon = sample(behavior.weapons)!;
@@ -542,6 +543,9 @@ export class DeadlyChaseNPCCore implements AI {
 	}
 
 	tick(delta: number, now: number) {
+		if (this.suspended) {
+			return;
+		}
 		timingStart('DeadlyChaseNPC.tick()');
 		if (!this.entity || this.despawnIfNeeded())
 			return;
@@ -581,5 +585,14 @@ export class DeadlyChaseNPCCore implements AI {
 	}
 	get killableNPC() {
 		return this.entity;
+	}
+	suspend(now: number = Date.now()) {
+		if (this.entity) {
+			stopMoving(this.entity, now);
+		}
+		this.suspended = true;
+	}
+	resume() {
+		this.suspended = false;
 	}
 }

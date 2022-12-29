@@ -6,7 +6,7 @@ import * as entities from '../common/entities';
 import { isShadowed, isMuted, supporterData } from '../common/adminUtils';
 import { getCapsCounterClient, handlePromiseDefault, setCapsCounterClient } from './serverUtils';
 import {
-	removeItem, hasFlag, distance, toInt, includes, containsPointWitBorder, distanceXY, setFlag, invalidEnum
+	removeItem, hasFlag, distance, toInt, includes, containsPointWitBorder, distanceXY, setFlag, invalidEnum, delay
 } from '../common/utils';
 import { CharacterState, ServerConfig, AccountState, CharacterStateFlags, GameServerSettings } from '../common/adminInterfaces';
 import {
@@ -1961,4 +1961,19 @@ export function removeTheFence(client: IClient, refund = false) {
 export function getHoldItemName(serverEntity: ServerEntity) {
 	const n = serverEntity.options?.hold;
 	return n ? entities.getEntityTypeName(n) : 'none';
+}
+
+
+export async function animateShake(clients: IClient[]) {
+	const levels = [4, /*3, 2, 1,*/ 0];
+	for (let i = 0; i < levels.length; i++) {
+		const level = levels[i];
+		for (const client of clients) {
+			const option = { shaking: level };
+			if (!client.dead && !client.offline && !client.isSwitchingMap){
+				updateEntityOptions(client.pony, option);
+			}
+		}
+		await delay(SECOND * 2);
+	}
 }

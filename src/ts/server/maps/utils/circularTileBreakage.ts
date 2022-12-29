@@ -18,7 +18,7 @@ export interface TileBreakageAnimator {
 	delay: number;
 }
 
-type TileBreakageInRadiusSpecification = {
+export type TileBreakageInRadiusSpecification = {
 	[K in TileType]?: {
 		effect?: {
             entity: CreateEntityMethod;

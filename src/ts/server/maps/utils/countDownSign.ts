@@ -7,7 +7,12 @@ import { pushUpdateEntityToClient, setEntityName } from '../../entityUtils';
 import { CreateEntityMethod, UpdateFlags } from '../../../common/interfaces';
 import { clamp } from '../../../common/utils';
 
-export class CountDownSign {
+export interface SignMethods {
+    onTrigger: (_self: CountDownSign, _delta: number, _now: number) => void;
+    onUpdate: (_self: CountDownSign, _delta: number, _now: number) => void;
+}
+
+export class CountDownSign implements SignMethods {
     private readonly SECOND = 1;
     private readonly MINUTE = this.SECOND * 60;
     private readonly HOUR = this.MINUTE * 60;
