@@ -575,12 +575,14 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 						name: 'Dead Moroz',
 						info: 'IBOsz84gbNqx8v9qh4ZBc5h5q8+b1f//pQC63vg+PIv96p5maK4xQ4xmZmY5OTlKYdhBSmtdba/37aHDApAJADqEAgDwgAn4AAJAANAAFggGSGUMc5AACEwAJ+DYKWphMADYgKA58HvhGAEYoAamIYSnOcIJWwEMSEIIQBEAOKkIQgAAQRRLWzgABAA=',
 					}],
+					doNotDespawn: true,
 					speed:'sprinter'
 				},
 			},
 			{
 				behavior: behaviorAdditionalEnemies,
 				spawnable: {
+					doNotDespawn: true,
 					spawnables:[{
 						name: 'Santa Claws',
 						info: 'IBLPgoK5Kir/uLjfrQ1vISHIgINmZmaamppqHiP/6t2vXV396p5wHx//AACGLjOUPT337aHAlAfZAIABMAYhQgEAeMAE/BABIABoAAsEA0QEMVDCQ6IYCnhABMkAKzAgFsa1qsAh3TAA0igB6YhhCMYwRRLWxCEAQgABIABAAKGAsoQASAA=',
