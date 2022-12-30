@@ -476,10 +476,8 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 			weapons.wpnMeleeNPCXmasTreeBig
 		],
 		dropItems: [
-			{ inv: inv.invApple, chance: 100 },
-			{ inv: inv.invApple, chance: 100 },
-			{ inv: inv.invApple, chance: 100 },
-			{ inv: inv.invApple, chance: 100 },
+			{ inv: inv.invGift, chance: 100 },
+			{ inv: inv.invGiftWeapons, chance: 100 },
 		],
 	};
 
@@ -498,8 +496,8 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 			weapons.wpnMeleeNPCXmasTree
 		],
 		dropItems: [
-			{ inv: inv.invMeatStickEmpty, chance: 50 },
-			{ inv: inv.invMeatStick2Empty, chance: 50 },
+			{ inv: inv.invGift, chance: 50 },
+			{ inv: inv.invGiftWeapons, chance: 50 },
 		],
 	};
 
@@ -510,7 +508,43 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 				spawnables: [{
 					name: 'Ghoulinch',
 					info: 'ICBUq09oSgDapSAhKyFniziAlTcicR55ji90pUKNlEH+9dO3Jyf/+N57GBj/twWLAwMqjgQNRBkjdD97Ih768t4SWSLUz717Y0CDkjKCnjdynDp7gTJ3ZEKAij//9NsZfgXbAIoNIBSQQAgAwAABMYAJ+EAgoMAKAwoPMADzQDhAMEKBBIKEACoQABRwwBZhhhqUAhx8oZEESKAEpoGCZ6isxDBY88+KIq8AkAKwy02IYBEAAOCMFB14FCCR+AAgAFBCxXXXhAAGEAAQAA==',
-					options: { size: 2 }
+					options: { size: 2 },
+					dialog: {
+						dialogue: {
+							dialogs: [
+								{
+									message: 'Santa isn\'t real!',
+									type: MessageType.NPC,
+								},
+								{
+									message: 'The gifts are from your parents',
+									type: MessageType.NPC,
+								},
+								{
+									message: 'Parents all over the world participate in the same conspiracy',
+									type: MessageType.NPC,
+								},
+								{
+									message: 'Santa in the mall is just a dressed up guy',
+									type: MessageType.NPC,
+								},
+								{
+									message: 'Parents scare their kids with "coal gifts" to make them behave',
+									type: MessageType.NPC,
+								},
+								{
+									message: 'Milk is drank and cookies are eaten by your parents',
+									type: MessageType.NPC,
+								},
+								{
+									message: 'YOU ARE ON THE NAUGHTY LIST',
+									type: MessageType.NPCRed,
+								}
+							],
+							maxTime: 60,
+							minTime: 15,
+						},
+					},
 				}],
 				speed: 'walker',
 				doNotDespawn: true,
@@ -524,23 +558,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 				spawnable: {
 					spawnables:[{
 						name: 'Dead Moroz',
-						info: 'IA+sz84gbNqx8v98np1Bc5hxnb3/pQC63vg+PIv96p5maK4xQ4xBSmtdba/37aF7AJIAdRAgPCACfgABIABoABYIBkhgWVlIAAdMAEfBsJqbJgAxGAGxQBiYhh3/8EUTmfAQxREEIAiAHFUREAABAADg',
-						dialog: {
-							dialogue: {
-								dialogs: [
-									{
-										message: 'get lost',
-										type: MessageType.NPC,
-									},
-									{
-										message: 'get lost 1',
-										type: MessageType.NPC,
-									}
-								],
-								maxTime: 10,
-								minTime: 5,
-							},
-						},
+						info: 'IBOsz84gbNqx8v9qh4ZBc5h5q8+b1f//pQC63vg+PIv96p5maK4xQ4xmZmY5OTlKYdhBSmtdba/37aHDApAJADqEAgDwgAn4AAJAANAAFggGSGUMc5AACEwAJ+DYKWphMADYgKA58HvhGAEYoAamIYSnOcIJWwEMSEIIQBEAOKkIQgAAQRRLWzgABAA=',
 					}],
 					speed:'sprinter'
 				},
@@ -550,7 +568,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 				spawnable: {
 					spawnables:[{
 						name: 'Santa Claws',
-						info: 'IA3PgoK5Kir/uLhvISH/pQD/6t2vXV396p5wHx9ZHyKGLjOUPT337aF7AJIAhRAgPCACfgAGAAaAASCAYQBIAAVIADZgQDxMyTABKMAKigC0xDDN3YIomZ0IQBAAAEAAKAA=',
+						info: 'IBLPgoK5Kir/uLjfrQ1vISHIgINmZmaamppqHiP/6t2vXV396p5wHx//AACGLjOUPT337aHAlAfZAIABMAYhQgEAeMAE/BABIABoAAsEA0QEMVDCQ6IYCnhABMkAKzAgFsa1qsAh3TAA0igB6YhhCMYwRRLWxCEAQgABIABAAKGAsoQASAA=',
 					}],
 					speed:'sprinter'
 				},
@@ -558,8 +576,8 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		],
 		rewardOnDamage: createRewardWithGifts(200, world, map),
 		// sign
-		cooldownActive: entities.fence1,
-		cooldownSign: entities.sign,
+		cooldownActivated: entities.npcGrinchSpawn2,
+		cooldownSign: entities.npcGrinchSpawn1,
 
 		bigCooldown: 30,
 		smallCooldown: 15,

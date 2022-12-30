@@ -40,7 +40,7 @@ export interface GiantProperties {
     bigCooldown: number; // on killed
     smallCooldown: number; // despawned
     cooldownSign?: CreateEntityMethod;
-    cooldownActive?: CreateEntityMethod;
+    cooldownActivated?: CreateEntityMethod;
 	rewardOnDamage?: {
 		damage: number,
 		fn: (client: IClient) => void;
@@ -141,8 +141,8 @@ export class GiantAI extends DeadlyChaseNPCCore implements SignMethods {
 			}
 		}
 
-		if (this.props.cooldownActive) {
-			this.countDownSign.changeSignEntity(this.props.cooldownActive);
+		if (this.props.cooldownActivated) {
+			this.countDownSign.changeSignEntity(this.props.cooldownActivated);
 		}
 		effectEntity(entities.landmineExplosion(this.x, this.y), this.map, this.world, SECOND);
 		this.damageInRange(this.x, this.y, getRegionGlobal(this.map, this.x, this.y), lDiedOnGiantSpawn);
@@ -199,8 +199,8 @@ export class GiantAI extends DeadlyChaseNPCCore implements SignMethods {
 	protected dropItemsOnDeath(x: number, y: number): void {
 		const items = sampleSize(this.generatedDropItems, this.props.propsAI.dropItems);
 		for (const item of items) {
-			const xx = x + random(-3, 3, true);
-			const yy = y + random(-2, 2, true);
+			const xx = x + random(-20, 20, true);
+			const yy = y + random(-20, 20, true);
 			const flying: Flying = {
 				start: point(xx, yy - 0.75),
 				end: point(xx, yy),

@@ -2517,7 +2517,7 @@ export const gift4NoCol = doodad(n('gift4NoCol'), sprites.gift_1, 7, 12, 2);
 
 export const gift5 = doodad(n('gift-5'), sprites.gift_1, giftOffsetX, giftOffsetY, 0,
 	giftInteractive,
-	giftPickable, 
+	giftPickable,
 	mixFlags(EntityFlags.Usable), giftCol);
 
 export const gift6 = doodad(n('gift-6'), sprites.gift_2, giftOffsetX, giftOffsetY, 0,
@@ -8463,7 +8463,11 @@ export const npcAttackLandingSnowCrash = registerMix(n('npcAttackLandingSnowCras
 	mixAnimation(sprites.npc_attackLanding_snowCrash, 12, 16, 24, {
 		repeat: false
 	}));
-export const npcAttackJumpingTile = doodad(n('npcAttackJumpingTile'), sprites.npc_enemyGroundAttack1, 0, -12, 0);
+export const npcAttackJumpingTile = doodad(n('npcAttackJumpingTile'), sprites.npc_enemyGroundAttack, 0, -12, 0);
+
+export const npcGrinchSpawn1 = doodad(n('npcGrinchSpawn1'), sprites.xmasTreeTiny_grinchspawn, 10, 42, 0, mixColliderRounded(-18, -4, 36, 10, 5), mixLightSprite(sprites.light_grinchspawn, WHITE, 10, 42));
+export const npcGrinchSpawn2 = doodad(n('npcGrinchSpawn2'), sprites.xmasTreeTiny_grinchspawn2, 10, 42, 0, mixColliderRounded(-18, -4, 36, 10, 5));
+export const npcGrinchBag = doodad(n('npcGrinchBag'), sprites.grinchbag, 23, 14, 0, mixColliderRounded(-27, -7, 52, 16, 5));
 
 export const tileTest = decal(n('tileTest'), sprites.dev_tile, 0); //decals are broken?
 export const tileTest2 = doodad(n('tileTest2'), sprites.dev_tile, 0, 0, 0);
