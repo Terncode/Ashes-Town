@@ -1,5 +1,5 @@
 import { delay } from 'bluebird';
-import { random, sample, sampleSize } from 'lodash';
+import { clamp, random, sample, sampleSize } from 'lodash';
 import { SECOND } from '../../../common/constants';
 import { setPonyState } from '../../../common/entityUtils';
 import { TileType, EntityState, Weather, CreateEntityMethod, Flying } from '../../../common/interfaces';
@@ -16,6 +16,7 @@ import { dropInventoryItem } from '../../inventoryServerUtils';
 import { CircularTileBreakageInRadius, TileBreakageInRadiusSpecification } from '../../maps/utils/circularTileBreakage';
 import { CountDownSign, SignMethods } from '../../maps/utils/countDownSign';
 import { DefinedLocalization } from '../../../common/localization';
+import { isEntityColliding } from '../../../common/collision';
 
 export const lDiedOnGiantSpawn = DefinedLocalization.define({
 	default: 'You died on Giant spawn',
@@ -198,14 +199,25 @@ export class GiantAI extends DeadlyChaseNPCCore implements SignMethods {
 
 	protected dropItemsOnDeath(x: number, y: number): void {
 		const items = sampleSize(this.generatedDropItems, this.props.propsAI.dropItems);
+		const dropRange = 20; // 20 is a bit hight isn't?
 		for (const item of items) {
-			const xx = x + random(-20, 20, true);
-			const yy = y + random(-20, 20, true);
-			const flying: Flying = {
-				start: point(xx, yy - 0.75),
-				end: point(xx, yy),
-			};
-			dropInventoryItem(item(), xx, yy, this.world, this.map, flying, false);
+			let dynamicDropRage = dropRange;
+			for (let i = 0; i < 25; i++) {
+				const xx = x + random(-dynamicDropRage, dynamicDropRage, true);
+				const yy = y + random(-dynamicDropRage, dynamicDropRage, true);
+				if (!isEntityColliding(xx,yy, this.map, false)) {
+					const flying: Flying = {
+						start: point(xx, yy - 0.75),
+						end: point(xx, yy),
+					};
+					dropInventoryItem(item(), xx, yy, this.world, this.map, flying, false);
+					break;
+				}
+				if(i % 5 === 0) {
+					dynamicDropRage -= dropRange * 0.15;
+					dynamicDropRage = clamp(dynamicDropRage, 2, dropRange);
+				}
+			}
 		}
 	}
 
