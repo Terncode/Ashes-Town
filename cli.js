@@ -887,6 +887,160 @@ function inspectItems() {
 
 }
 
+async function renameInventoryItems(dictionary) {
+	return new Promise(async r => {
+		let i = 0;
+		const updates = [];
+		const total = await db.Account.countDocuments({}).exec();
+		console.log(`Running inventory item updater on ${total} accounts.`);
+
+		for (const [from, to] of dictionary) {
+			console.log(`${from} -> ${to}`);
+		}
+		iterate(db.Account.find({}, '_id inventory'), async doc => {
+			i++;
+			if( i % 10000 === 0) {
+				console.log(`[${Math.floor(i / total * 100)}%] Scanning inventories ${i}/${total}`);
+			}
+			// const clone = JSON.parse(JSON.stringify(doc.inventory || {}));
+			let newInventory;
+			if (doc.inventory) {
+				const inventory = doc.inventory;
+				for (let i = 0; i < inventory.items.length; i++) {
+					const item = inventory.items[i];
+					if (item) {
+						for (const [from, to] of dictionary) {
+							if (item.id === from) {
+								item.id = to;
+								newInventory = inventory;
+							}
+						}
+					}
+				}
+			}
+
+			if (newInventory) {
+				const accId = doc._id.toString();
+				const fn = async () => {
+				 	await db.Account.updateOne({ _id: accId }, { inventory: newInventory }).exec();
+				};
+				updates.push(fn);
+			}
+
+		}, async () => {
+			console.log('='.repeat(32));
+			console.log('Iteration completed!');
+			console.log(`Running inventory update on ${updates.length} accounts`);
+			let len = updates.length;
+			for (let i = 0; i < updates.length; i++) {
+				if (i % 100 === 0 || i === 0) {
+					console.log(`[${Math.floor(i / len * 100)}%]: Inventory update ${i}/${len}`);
+				}
+				try {
+					await updates[i]();
+				} catch (error) {
+					console.error(error);
+					await new Promise(r => setTimeout(r, 1000));
+				}
+			}
+			console.log(`[100%]: Inventory update`);
+			console.log(`Inventory update done`);
+			r();
+		});
+	});
+}
+
+async function renameStateItems(dictionary) {
+	return new Promise(async r => {
+		let i = 0;
+		const updates = [];
+		const total = await db.Character.countDocuments({}).exec();
+		console.log(`Running character hold state updater on ${total} characters.`);
+
+		for (const [from, to] of dictionary) {
+			console.log(`${from} -> ${to}`);
+		}
+		iterate(db.Character.find({}, '_id state'), async doc => {
+			i++;
+			if( i % 10000 === 0) {
+				console.log(`[${Math.floor(i / total * 100)}%] Scanning states ${i}/${total}`);
+			}
+			//const clone = JSON.parse(JSON.stringify(doc.state || {}));
+			let newState;
+			if (doc.state) {
+				const state = doc.state;
+				const keys = Object.keys(state);
+				if(keys.length) {
+					for (const key of keys) {
+						if(state[key] && state[key].hold) {
+							for (const [from, to] of dictionary) {
+								if (state[key].hold === from) {
+									state[key].hold = to;
+									newState = state;
+								}
+							}
+						}
+					}
+				}
+			}
+
+			if (newState) {
+				const chrId = doc._id.toString();
+				const fn = async () => {
+					await db.Character.updateOne({ _id: chrId }, { state: newState }).exec();
+				};
+				updates.push(fn);
+			}
+
+		}, async () => {
+			console.log('='.repeat(32));
+			console.log('Iteration completed!');
+			console.log(`Running state update on ${updates.length} characters`);
+			let len = updates.length;
+			for (let i = 0; i < updates.length; i++) {
+				if (i % 100 === 0 || i === 0) {
+					console.log(`[${Math.floor(i / len * 100)}%]: State update ${i}/${len}`);
+				}
+				try {
+					await updates[i]();
+				} catch (error) {
+					console.error(error);
+					await new Promise(r => setTimeout(r, 1000));
+				}
+			}
+			console.log(`[100%]: State update ${i}/${len}`);
+			console.log(`State update done`);
+			r();
+		});
+	});
+}
+
+
+async function renameStateAndInv() {
+	const inventoryItemsRenameDictionary = [
+		// old        new
+		['gift', 'gift-toy'],
+	];
+	const heldItemRenameDictionary = [
+		// old        new
+		['gift-5', 'gift-2'],
+		['gift-6', 'gift-3'],
+	];
+
+	await new Promise(r => setTimeout(r, 1000));
+	console.log('='.repeat(32));
+	await renameInventoryItems(inventoryItemsRenameDictionary);
+	console.log('='.repeat(32));
+	await renameStateItems(heldItemRenameDictionary);
+	console.log('='.repeat(32));
+	console.log('Cooling down...');
+	setTimeout(() => {
+		console.log('Done');
+		process.exit(0);
+	}, 1000 * 10);
+}
+
+
 function correctState() {
 	const removeServer = [
 		//'main',
@@ -960,7 +1114,10 @@ function correctState() {
 	});
 
 }
-if (argv.correctstate) {
+
+if (argv.renamedb) {
+	renameStateAndInv();
+} else if (argv.correctstate) {
 	correctState();
 } else if (argv.settingsstats) {
 	settingsStats();
