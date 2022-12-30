@@ -507,6 +507,7 @@ export class PlayerTradeService {
 			item.quantity -= pointer.count;
 			if (item.quantity < 0) {
 				client.reporter.mod.other(`Player trade: Sent invalid item pointer ${JSON.stringify(pointer, null, 2)}`);
+				return false;
 			}
 			if (item.quantity === 0) {
 				inventory.items[pointer.index] = null;
