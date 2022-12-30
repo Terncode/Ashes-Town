@@ -1473,7 +1473,7 @@ export const invGiftWeapons = describeInventoryItem('gift-weapons', { default: '
 		sprite: sprites.gift_1,
 	}
 });
-export const invConfetti = describeInventoryItem('confetti', { default: 'Confetti', ru: 'Конфетти'}, {
+export const invConfetti = describeInventoryItem('confetti', { default: '🎄 Confetti', ru: '🎄 Конфетти'}, {
 	holdableType: [entities.confettiGun.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 64,
