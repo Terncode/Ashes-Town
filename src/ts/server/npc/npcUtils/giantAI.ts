@@ -19,13 +19,13 @@ import { DefinedLocalization } from '../../../common/localization';
 import { isEntityColliding } from '../../../common/collision';
 
 export const lDiedOnGiantSpawn = DefinedLocalization.define({
-	default: 'You died on Giant spawn',
-	//ru: ''
+	default: 'Standing near suspicious objects is not a good idea',
+	ru: 'Стоять рядом с подозрительными объектами - не очень хорошая идея'
 });
 
 export const lDeadStomp = DefinedLocalization.define({
 	default: 'You have been stomped',
-	//ru: ''
+	ru: 'Вас раздавили'
 });
 
 interface AIProps {

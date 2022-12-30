@@ -11,18 +11,18 @@ import { GiantProperties } from './giantAI';
 
 
 export const lGiftToyGiven = DefinedLocalization.define({
-	default: 'Gift (toy) was given to you because you dealt $DAMAGE+HP damage.',
-	//ru: ''
+	default: 'You\'ve managed to snatch 🎄 Gift (toy)!',
+	ru: 'Вам получилось урвать 🎄 Подарок (игрушка)!'
 });
 
 export const lGiftWeaponGiven = DefinedLocalization.define({
-	default: 'Gift (weapon) was given to you because you dealt $DAMAGE+HP damage.',
-	//ru: ''
+	default: 'You\'ve managed to snatch 🎄 Gift (weapon)!',
+	ru: 'Вам получилось урвать 🎄 Подарок (оружие)!'
 });
 
 export const lGiftDroppedOnGround = DefinedLocalization.define({
 	default: 'Failed to add into inventory. Gift was dropped on ground',
-	//ru: ''
+	ru: 'Не вышло добавить в инвентарь. Подарок упал на землю'
 });
 
 function giveToyGift(client: IClient, damage: number, world: World, map: ServerMap) {

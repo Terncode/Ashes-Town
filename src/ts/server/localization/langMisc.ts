@@ -121,5 +121,5 @@ export const lReceiveItemFailedInvHold = DefinedLocalization.define({
 
 export const lAllToysUnlockedOnGiftOpen = DefinedLocalization.define({
 	default: 'You have all the toys, you should gift this to someone else!',
-	//ru: ''
+	ru: 'У вас открыты все игрушки, подарите это кому-нибудь другому!'
 });
