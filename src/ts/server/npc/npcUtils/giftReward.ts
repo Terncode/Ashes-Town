@@ -31,6 +31,7 @@ function giveToyGift(client: IClient, damage: number, world: World, map: ServerM
 		const giftMessage = client.localization.get(lGiftToyGiven).replace('$DAMAGE', damage.toString());
 		saySystem(client, giftMessage);
 		client.inventory.save(inv);
+		client.inventory.sync();
 	} else {
 		const fallback = client.localization.get(lGiftDroppedOnGround);
 		const giftMessage = client.localization.get(lGiftToyGiven).replace('$DAMAGE', damage.toString());
@@ -45,6 +46,7 @@ function giveWeaponGift(client: IClient, damage: number, world: World, map: Serv
 		const giftMessage = client.localization.get(lGiftWeaponGiven).replace('$DAMAGE', damage.toString());
 		saySystem(client, giftMessage);
 		client.inventory.save(inv);
+		client.inventory.sync();
 	} else {
 		const fallback = client.localization.get(lGiftDroppedOnGround);
 		const weaponMessage = client.localization.get(lGiftWeaponGiven).replace('$DAMAGE', damage.toString());
