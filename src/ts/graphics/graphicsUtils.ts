@@ -475,9 +475,6 @@ export function drawHealthBars(batch: PaletteSpriteBatch, entities: Entity[], pl
 			// }
 			let { x, y } = getHealthBarXY(e, camera);
 			const numbers = healthBar.numbers;
-			if (isPony(e) && e.size && e.size !== 1) {
-				y -= (e.size * 50) - 50;
-			}
 
 			const healthPercent = healthBar.health / max;
 			// const [ax, ay, bx, by] = getHealthBarRect(x, y); // Might have performance impact due object creation on destructuring
@@ -597,7 +594,10 @@ export function getChatBallonXY(e: Entity, camera: Camera): Point {
 	const offset = (nameOffset + 6) + (e.tag ? 5 : 0);
 	const yy = screen.y + (chatBounds ? chatBounds.y : 0) - offset;
 	const x = screen.x + toInt(e.chatX);
-	const y = yy + toInt(e.chatY);
+	let y = yy + toInt(e.chatY);
+	if (isPony(e) && e.size && e.size !== 1) {
+		y -= (e.size * 50) - 50;
+	}
 	return { x, y };
 }
 

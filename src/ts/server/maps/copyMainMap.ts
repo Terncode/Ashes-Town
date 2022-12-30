@@ -443,13 +443,28 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	const sizes = 10;
 	let tx = 143;
 	const ty = 140;
+	const customNpcs: NPC[]  = [];
 	for (let i = 0; i < sizes; i++) {
 		const size = 0.5 + (i * 0.25);
 		tx += 1 + size;
-		const textDummy = createNpc(tx,ty, `Size ${size}`, 'IAf/AADapSD/1wD/pQA2W36/s04E/wR7AJIAEyFhABPwADAAMIAOCAYIBIAAgAQgoXaAAQQgBwAACAAIAA==');
-		textDummy.options.size = size;
-		add(textDummy);
+		const customNpc = createNpc(tx,ty, `Size ${size}`, 'IAf/AADapSD/1wD/pQA2W36/s04E/wR7AJIAEyFhABPwADAAMIAOCAYIBIAAgAQgoXaAAQQgBwAACAAIAA==');
+		customNpc.options.size = size;
+		add(customNpc);
+		customNpcs.push(customNpc);
 	}
+	const dummyUpdater = add(entities.dummy(143, 140));
+	let d = 0;
+	dummyUpdater.serverUpdate = (delta) => {
+		if (dummyUpdater.region?.clients.length) {
+			d += delta;
+			if (d > 5) {
+				d = 0;
+				for (const npc of customNpcs) {
+					sayToAll(npc, 'Test', 'Test', MessageType.NPC, {});
+				}
+			}
+		}
+	};
 
 	//################################################## Giant code start
 	const restrictedAreas = rect(123, 30, 10, 10);
