@@ -491,8 +491,8 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 			weapons.wpnMeleeNPCXmasTreeBig
 		],
 		dropItems: [
-			{ inv: inv.invGift, chance: 50 },
-			{ inv: inv.invGiftWeapons, chance: 50 },
+			{ inv: inv.invGift, chance: 30 },
+			{ inv: inv.invGiftWeapons, chance: 70 },
 		],
 	};
 
@@ -540,7 +540,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 									type: MessageType.NPC,
 								},
 								{
-									message: 'Santa in the mall is just a dressed up guy',
+									message: 'Santa in the mall is just a random dressed up guy',
 									type: MessageType.NPC,
 								},
 								{
