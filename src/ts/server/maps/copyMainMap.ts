@@ -491,8 +491,8 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 			weapons.wpnMeleeNPCXmasTreeBig
 		],
 		dropItems: [
-			{ inv: inv.invGift, chance: 100 },
-			{ inv: inv.invGiftWeapons, chance: 100 },
+			{ inv: inv.invGift, chance: 50 },
+			{ inv: inv.invGiftWeapons, chance: 50 },
 		],
 	};
 
