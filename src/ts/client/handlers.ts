@@ -106,6 +106,13 @@ function handleAddEntity(game: PonyTownGame, region: Region, update: DecodedUpda
 		}
 		if (options.size && options.size !== 1) {
 			entity.drawingOptions.size = options.size;
+			if (entity.interactBounds) {
+				const w = entity.interactBounds.w * options.size;
+				const h = entity.interactBounds.h * options.size;
+				const x = entity.interactBounds.x * options.size;
+				const y = entity.interactBounds.y * options.size;
+				entity.interactBounds = rect(x, y, w, h);
+			}
 		}
 
 	}
