@@ -41,7 +41,10 @@ import { createNPCNitroExpress } from '../npc/NPCNitroExpress';
 import { createNPCCopperCaps } from '../npc/NPCCopperCaps';
 import { getNextToyOrExtra } from '../toys';
 import { AutoChaserBehavior, AutoSpawnable, DeadlyChaseNPCAutoSpawnable } from '../npc/npcUtils/deadlyChaseNPCAutoSpawnable';
-
+import { GiantAI, GiantProperties } from '../npc/npcUtils/giantAI';
+import { ChaserBehavior } from '../npc/npcUtils/deadlyChaseNPCCore';
+import * as inv from '../../common/inventory';
+import { createRewardWithGifts } from '../npc/npcUtils/giftReward';
 
 //const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'main1.json'), 'utf8'));
 const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'main1.json'), 'utf8'));
@@ -259,6 +262,175 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 			}
 		};
 	};
+
+	//################################################## Giant code start
+	const restrictedAreaCave = rect(71, 29, 8, 10);
+	const restrictedAreaCopper = rect(33, 38, 10, 10);
+	const restrictedAreaNitro = rect(16, 9, 11.5, 12);
+	/*if (DEVELOPMENT) {
+		[
+			world.addEntity(entities.devPoleGreen(restrictedAreaCopper.x, restrictedAreaCopper.y), map),
+			world.addEntity(entities.devPoleGreen(restrictedAreaCopper.x + restrictedAreaCopper.w, restrictedAreaCopper.y), map),
+			world.addEntity(entities.devPoleGreen(restrictedAreaCopper.x, restrictedAreaCopper.y + restrictedAreaCopper.h), map),
+			world.addEntity(entities.devPoleGreen(restrictedAreaCopper.x + restrictedAreaCopper.w, restrictedAreaCopper.y + restrictedAreaCopper.h), map),
+		].forEach(e => setEntityName(e, 'Restricted area'));
+	}*/
+
+	const behavior: ChaserBehavior = {
+		onDespawnEntity: entities.dummyMirror,
+		onKillEntity: 	entities.dummyMirror,
+		onSpawnEntity: 	entities.dummyMirror,
+		overrideHealth: 5000,
+		healthScaleFactor: 5,
+		damageScaleFactor: 0.5,
+		killableConfig: {
+			hitboxRadius: 3,
+			landmineImmunity: true,
+		} ,
+		weapons: [
+			weapons.wpnMeleeNPCXmasTreeBig
+		],
+		dropItems: [
+			{ inv: inv.invGift, chance: 30 },
+			{ inv: inv.invGiftWeapons, chance: 70 },
+		],
+	};
+
+	const behaviorAdditionalEnemies: ChaserBehavior = {
+		onDespawnEntity: entities.dummyMirror,
+		onKillEntity: 	entities.dummyMirror,
+		onSpawnEntity: 	entities.dummyMirror,
+		overrideHealth: 100,
+		healthScaleFactor: 5,
+		damageScaleFactor: 0.5,
+		killableConfig: {
+			hitboxRadius: 3,
+			landmineImmunity: true,
+		} ,
+		weapons: [
+			weapons.wpnMeleeNPCXmasTree
+		],
+		dropItems: [
+			{ inv: inv.invGift, chance: 50 },
+			{ inv: inv.invGiftWeapons, chance: 50 },
+		],
+	};
+
+	const giantProps: GiantProperties = {
+		propsAI: {
+			behavior,
+			spawnable: {
+				spawnables: [{
+					name: 'Ghoulinch',
+					info: 'ICBUq09oSgDapSAhKyFniziAlTcicR55ji90pUKNlEH+9dO3Jyf/+N57GBj/twWLAwMqjgQNRBkjdD97Ih768t4SWSLUz717Y0CDkjKCnjdynDp7gTJ3ZEKAij//9NsZfgXbAIoNIBSQQAgAwAABMYAJ+EAgoMAKAwoPMADzQDhAMEKBBIKEACoQABRwwBZhhhqUAhx8oZEESKAEpoGCZ6isxDBY88+KIq8AkAKwy02IYBEAAOCMFB14FCCR+AAgAFBCxXXXhAAGEAAQAA==',
+					options: { size: 2 },
+					dialog: {
+						dialogue: {
+							dialogs: [
+								{
+									message: 'Santa isn\'t real!',
+									type: MessageType.NPC,
+								},
+								{
+									message: 'The gifts are from your parents',
+									type: MessageType.NPC,
+								},
+								{
+									message: 'Parents all over the world participate in the same conspiracy',
+									type: MessageType.NPC,
+								},
+								{
+									message: 'Santa in the mall is just a random dressed up guy',
+									type: MessageType.NPC,
+								},
+								{
+									message: 'Parents scare their kids with "coal gifts" to make them behave',
+									type: MessageType.NPC,
+								},
+								{
+									message: 'Milk is drank and cookies are eaten by your parents',
+									type: MessageType.NPC,
+								},
+								{
+									message: 'YOU ARE ON THE NAUGHTY LIST',
+									type: MessageType.NPCRed,
+								}
+							],
+							maxTime: 60,
+							minTime: 15,
+						},
+					},
+				}],
+				speed: 'walker',
+				doNotDespawn: true,
+				restrictedAreas: [restrictedAreaCave, restrictedAreaNitro, restrictedAreaCopper]
+			},
+			dropItems: 64,
+		},
+		additionalNpc: [
+			{
+				behavior: behaviorAdditionalEnemies,
+				spawnable: {
+					spawnables:[{
+						name: 'Dead Moroz',
+						info: 'IBOsz84gbNqx8v9qh4ZBc5h5q8+b1f//pQC63vg+PIv96p5maK4xQ4xmZmY5OTlKYdhBSmtdba/37aHDApAJADqEAgDwgAn4AAJAANAAFggGSGUMc5AACEwAJ+DYKWphMADYgKA58HvhGAEYoAamIYSnOcIJWwEMSEIIQBEAOKkIQgAAQRRLWzgABAA=',
+					}],
+					doNotDespawn: true,
+					speed:'sprinter'
+				},
+			},
+			{
+				behavior: behaviorAdditionalEnemies,
+				spawnable: {
+					doNotDespawn: true,
+					spawnables:[{
+						name: 'Santa Claws',
+						info: 'IBLPgoK5Kir/uLjfrQ1vISHIgINmZmaamppqHiP/6t2vXV396p5wHx//AACGLjOUPT337aHAlAfZAIABMAYhQgEAeMAE/BABIABoAAsEA0QEMVDCQ6IYCnhABMkAKzAgFsa1qsAh3TAA0igB6YhhCMYwRRLWxCEAQgABIABAAKGAsoQASAA=',
+					}],
+					speed:'sprinter'
+				},
+			},
+		],
+		rewardOnDamage: createRewardWithGifts(200, world, map),
+		// sign
+		cooldownActivated: entities.npcGrinchSpawn2,
+		cooldownSign: entities.npcGrinchSpawn1,
+
+		bigCooldown: 30,
+		smallCooldown: 15,
+		rubbishText: {
+			change: 0.5,
+			text: [
+				'HO HO HO',
+				'Can you believe it guys? Christmas!',
+				'-.-. -- -.-. ...-- -... ..-. ..-.',
+				'This text is moving do damn fast',
+				'The guy in the mall is a real Santa!',
+				'Santa is thankful for the cookies and the milk',
+				'Don\'t forget about the hard-working elves wrapping all the gifts!',
+				'Yellow snow is NOT frozen lemonade',
+				'Three stages of a man growing up: \n1. Enjoy Santa \n2. Don\'t believe in Santa \n3. Become Santa',
+				'- . .-. -. -.-. --- -.. .',
+				'I get coal under my tree each year, I wonder why.',
+				'Go and ruin some kid\'s holiday, tell them the truth!',
+				'.-. .- -- . -. --- --- -.. .-.. . ...',
+				'Never gonna gift you coal and hurt you',
+				'Who says "oh oh oh"? Santael Clauson',
+				'Why is Rudolph\'s nose red? To signal the planes flying around to prevent collisions',
+				'What do elves eat between their breaks? Santa-wiches',
+				'What does Santa eat for breakfast? Mistle-toast',
+				'DESTROY THE GHOULINCH',
+				'STOP READING',
+				'Screenshot is a great way to cheat the system',
+				'... - .-. .. .--. . ...',
+				'Bet you asked someone to provide all the text\nas it is too fast for you to read it',
+				'(Ping-Pong works for the Santa)',
+				'"Denying Santa should be made a federal crime" - Z',
+				'(You) are on the naughty list'
+			]
+		}
+	};
+	//################################################## Giant code end
 
 	if (isAutumn) {
 		add(entities.leaves2(68, 45));
@@ -1190,6 +1362,21 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.xmasMeshuraDetailedLong(86.43, 100.58));
 		add(entities.xmasMeshuraDetailedLong(64, 76));
 		add(entities.xmasMeshuraDetailedLong(55, 76));
+	}
+
+	if(isNewYears) {
+		add(entities.chemlightRed(62.094, 71.708));
+		add(entities.chemlightYellow(75.375, 81.750));
+		add(entities.chemlightGreen(88.594, 89.500));
+		add(entities.chemlightBlue(101.531, 94.750));
+		const giantX = 107;
+		const giantY = 95;
+		const giantAi = new GiantAI(giantX, giantY, world, map, giantProps);
+		add(entities.npcGrinchBag(giantX - 0.625, giantY - 0.25));
+		add(entities.gift1(giantX - 0.5625, giantY + 0.25));
+		if (false) {
+    		giantAi.destroy();
+		}
 	}
 }
 
