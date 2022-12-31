@@ -297,9 +297,9 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	};
 
 	const behaviorAdditionalEnemies: ChaserBehavior = {
-		onDespawnEntity: entities.dummyMirror,
-		onKillEntity: 	entities.dummyMirror,
-		onSpawnEntity: 	entities.dummyMirror,
+		onDespawnEntity: entities.npcDespawn,
+		onKillEntity: 	entities.npcDeathSnow,
+		onSpawnEntity: 	entities.npcSpawn,
 		overrideHealth: 100,
 		healthScaleFactor: 5,
 		damageScaleFactor: 0.5,
@@ -391,13 +391,13 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 				},
 			},
 		],
-		rewardOnDamage: createRewardWithGifts(200, world, map),
+		rewardOnDamage: createRewardWithGifts(333, world, map),
 		// sign
 		cooldownActivated: entities.npcGrinchSpawn2,
 		cooldownSign: entities.npcGrinchSpawn1,
 
-		bigCooldown: 30,
-		smallCooldown: 15,
+		bigCooldown: 28800, //spawns each 8 hours after death
+		smallCooldown: 999,
 		rubbishText: {
 			change: 0.5,
 			text: [
@@ -412,19 +412,18 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 				'Three stages of a man growing up: \n1. Enjoy Santa \n2. Don\'t believe in Santa \n3. Become Santa',
 				'- . .-. -. -.-. --- -.. .',
 				'I get coal under my tree each year, I wonder why.',
-				'Go and ruin some kid\'s holiday, tell them the truth!',
 				'.-. .- -- . -. --- --- -.. .-.. . ...',
 				'Never gonna gift you coal and hurt you',
 				'Who says "oh oh oh"? Santael Clauson',
 				'Why is Rudolph\'s nose red? To signal the planes flying around to prevent collisions',
 				'What do elves eat between their breaks? Santa-wiches',
 				'What does Santa eat for breakfast? Mistle-toast',
-				'DESTROY THE GHOULINCH',
+				'DESTROY GHOULINCH',
 				'STOP READING',
 				'Screenshot is a great way to cheat the system',
 				'... - .-. .. .--. . ...',
 				'Bet you asked someone to provide all the text\nas it is too fast for you to read it',
-				'(Ping-Pong works for the Santa)',
+				'(Ping-Pong secretly works for Santa)',
 				'"Denying Santa should be made a federal crime" - Z',
 				'(You) are on the naughty list'
 			]
@@ -5306,9 +5305,9 @@ export function createMainMap(world: World): ServerMap {
 		defaultTrigger: entities.trigger2x2,
 	};
 	const behaviourGhoul: AutoChaserBehavior = {
-		onDespawnEntity: entities.enemyDespawn,
-		onKillEntity: 	entities.enemyDeath,
-		onSpawnEntity: 	entities.enemySpawn,
+		onDespawnEntity: entities.npcDespawn,
+		onKillEntity: 	entities.npcDeathBlood,
+		onSpawnEntity: 	entities.npcSpawnBlack,
 		weapons: entityWeapons,
 		dropItems: [
 			{ inv: invBanana, chance: 22 },
@@ -5327,9 +5326,9 @@ export function createMainMap(world: World): ServerMap {
 		despawnRespawnTime: SECOND,
 	};
 	const behaviourFeralGhoul: AutoChaserBehavior = {
-		onDespawnEntity: entities.enemyDespawn, // in case if it gets stuck it will despawn
-		onKillEntity: 	entities.enemyDeath,
-		onSpawnEntity: 	entities.enemySpawn,
+		onDespawnEntity: entities.npcDespawn, // in case if it gets stuck it will despawn
+		onKillEntity: 	entities.npcDeathBlood,
+		onSpawnEntity: 	entities.npcSpawnBlack,
 		weapons: entityWeapons,
 		dropItems: [
 			{ inv: invMedicineCarex, chance: 33 },

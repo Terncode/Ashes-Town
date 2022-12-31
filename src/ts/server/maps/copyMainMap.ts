@@ -2437,8 +2437,8 @@ export function createCopyMainMap(world: World): ServerMap {
 		};
 
 		const behaviour: AutoChaserBehavior = {
-			onDespawnEntity: entities.enemyDespawn, // in case if it gets stuck it will despawn
-			onKillEntity: 	entities.enemyDeath,
+			onDespawnEntity: entities.npcDespawn, // in case if it gets stuck it will despawn
+			onKillEntity: 	entities.npcDeathBlood,
 			onSpawnEntity: 	entities.landmineExplosion,
 			weapons: [wpnMeleeSledgehammer],
 			dropItems: [

@@ -7107,21 +7107,27 @@ export const deathgripDespawn = createMirror(
 	registerMix(n('deathgripDespawn-m'), mixAnimation(sprites.deathgrip_spawn, 30, 22, 49, { animations: [deathgripFramesDespawn], repeat: false, lightSprite: sprites.light_deathgrip_spawn, flipped: true })),
 );
 
-export const enemySpawn = registerMix(n('enemySpawn'),
-	mixAnimation(sprites.enemy_spawn, 18, 20, 46, { animations: [enemyFramesSpawn], repeat: false, color:0x000000ff }));
-export const enemySewersGhoulsSpawn = registerMix(n('enemySewersGhoulsSpawn'),
-	mixAnimation(sprites.enemy_spawn, 18, 20, 46, { animations: [enemyFramesSpawn], repeat: false, color:0x377031ff, lightSprite: sprites.light_enemy_spawn }));
-export const enemyDeath = createMirror(
-	registerMix(n('enemyDeath'), mixAnimation(sprites.enemy_death, 18, 23, 51, { repeat: false })),
-	registerMix(n('enemyDeath-m'), mixAnimation(sprites.enemy_death, 18, 23, 51, { repeat: false, flipped: true }))
+export const npcSpawn = registerMix(n('npcSpawn'),
+	mixAnimation(sprites.npc_spawn, 18, 20, 46, { animations: [enemyFramesSpawn], repeat: false }));
+export const npcSpawnBlack = registerMix(n('npcSpawnBlack'),
+	mixAnimation(sprites.npc_spawn, 18, 20, 46, { animations: [enemyFramesSpawn], repeat: false, color:0x000000ff }));
+export const npcSpawnGreen = registerMix(n('npcSpawnGreen'),
+	mixAnimation(sprites.npc_spawn, 18, 20, 46, { animations: [enemyFramesSpawn], repeat: false, color:0x377031ff, lightSprite: sprites.light_enemy_spawn }));
+export const npcDeathBlood = createMirror(
+	registerMix(n('npcDeathBlood'), mixAnimation(sprites.npc_deathBlood, 18, 23, 51, { repeat: false })),
+	registerMix(n('npcDeathBlood-m'), mixAnimation(sprites.npc_deathBlood, 18, 23, 51, { repeat: false, flipped: true }))
 );
-export const enemyDespawn = createMirror(
-	registerMix(n('enemyDespawn'), mixAnimation(sprites.enemy_spawn, 18, 20, 46, { animations: [enemyFramesDespawn], repeat: false, color:0x000000ff })),
-	registerMix(n('enemyDespawn-m'), mixAnimation(sprites.enemy_spawn, 18, 20, 46, { animations: [enemyFramesDespawn], repeat: false, color:0x000000ff, flipped: true }))
+export const npcDeathSnow = createMirror(
+	registerMix(n('npcDeathSnow'), mixAnimation(sprites.npc_deathSnow, 13, 14, 46, { repeat: false })),
+	registerMix(n('npcDeathSnow-m'), mixAnimation(sprites.npc_deathSnow, 13, 14, 46, { repeat: false, flipped: true }))
 );
-export const enemySewersGhoulsDespawn = createMirror(
-	registerMix(n('enemySewersGhoulsDespawn'), mixAnimation(sprites.enemy_spawn, 18, 20, 46, { animations: [enemyFramesDespawn], repeat: false, color:0x377031ff, lightSprite: sprites.light_enemy_spawn })),
-	registerMix(n('enemySewersGhoulsDespawn-m'), mixAnimation(sprites.enemy_spawn, 18, 20, 46, { animations: [enemyFramesDespawn], repeat: false, color:0x377031ff, lightSprite: sprites.light_enemy_spawn, flipped: true }))
+export const npcDespawn = createMirror(
+	registerMix(n('npcDespawn'), mixAnimation(sprites.npc_spawn, 18, 20, 46, { animations: [enemyFramesDespawn], repeat: false, color:0x000000ff })),
+	registerMix(n('npcDespawn-m'), mixAnimation(sprites.npc_spawn, 18, 20, 46, { animations: [enemyFramesDespawn], repeat: false, color:0x000000ff, flipped: true }))
+);
+export const npcDespawnGreen = createMirror(
+	registerMix(n('npcDespawnGreen'), mixAnimation(sprites.npc_spawn, 18, 20, 46, { animations: [enemyFramesDespawn], repeat: false, color:0x377031ff, lightSprite: sprites.light_enemy_spawn })),
+	registerMix(n('npcDespawnGreen-m'), mixAnimation(sprites.npc_spawn, 18, 20, 46, { animations: [enemyFramesDespawn], repeat: false, color:0x377031ff, lightSprite: sprites.light_enemy_spawn, flipped: true }))
 );
 
 export const bedBunk1Left = doodad(n('bedBunk1Left'), sprites.bed_bunk1left, 38, 34, 0, mixColliderRect(-49, -2, 96, 33));

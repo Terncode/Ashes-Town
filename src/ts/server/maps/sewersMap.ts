@@ -218,9 +218,9 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		]
 	};
 	const behaviourLow: AutoChaserBehavior = {
-		onDespawnEntity: entities.enemySewersGhoulsDespawn,
-		onKillEntity: 	entities.enemyDeath,
-		onSpawnEntity: 	entities.enemySewersGhoulsSpawn,
+		onDespawnEntity: entities.npcDespawnGreen,
+		onKillEntity: 	entities.npcDeathBlood,
+		onSpawnEntity: 	entities.npcSpawnGreen,
 		weapons: weaponsLow!,
 		dropItems: [
 			{ inv: invBanana, chance: 15 },
@@ -239,9 +239,9 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		healthScaleFactor: 0.7,
 	};
 	const behaviourMed: AutoChaserBehavior = {
-		onDespawnEntity: entities.enemySewersGhoulsDespawn,
-		onKillEntity: 	entities.enemyDeath,
-		onSpawnEntity: 	entities.enemySewersGhoulsSpawn,
+		onDespawnEntity: entities.npcDespawnGreen,
+		onKillEntity: 	entities.npcDeathBlood,
+		onSpawnEntity: 	entities.npcSpawnGreen,
 		weapons: weaponsMed!,
 		dropItems: [
 			{ inv: invBanana, chance: 6 },
@@ -263,9 +263,9 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		healthScaleFactor: 1.5,
 	};
 	const behaviourHigh: AutoChaserBehavior = {
-		onDespawnEntity: entities.enemySewersGhoulsDespawn,
-		onKillEntity: 	entities.enemyDeath,
-		onSpawnEntity: 	entities.enemySewersGhoulsSpawn,
+		onDespawnEntity: entities.npcDespawnGreen,
+		onKillEntity: 	entities.npcDeathBlood,
+		onSpawnEntity: 	entities.npcSpawnGreen,
 		weapons: weaponsHigh!,
 		dropItems: [
 			{ inv: invMRE, chance: 22 },
