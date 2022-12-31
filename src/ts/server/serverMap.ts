@@ -157,7 +157,7 @@ export function snapshotTiles(map: ServerMap) {
 }
 
 export function lockTile(map: ServerMap, x: number, y: number) {
-	const index = ((x | 0) + (y | 0) * map.width) | 0;
+	const index = getTileKey(x, y, map);
 	map.lockedTiles.add(index);
 }
 
@@ -170,8 +170,12 @@ export function lockTiles(map: ServerMap, x: number, y: number, w: number, h: nu
 }
 
 export function isTileLocked(map: ServerMap, x: number, y: number) {
-	const index = ((x | 0) + (y | 0) * map.width) | 0;
+	const index = getTileKey(x, y, map);
 	return map.lockedTiles.has(index);
+}
+
+export function getTileKey(x: number, y: number, map: ServerMap) {
+	return ((x | 0) + (y | 0) * map.width);
 }
 
 export function serializeTiles(map: ServerMap) {

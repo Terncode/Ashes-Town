@@ -3,7 +3,7 @@ import { CreateEntityMethod, TileType } from '../../../common/interfaces';
 import { delay, getXandYFromDegrees, last, shuffle } from '../../../common/utils';
 import { getTile } from '../../../common/worldMap';
 import { ServerMap } from '../../serverInterfaces';
-import { setTile } from '../../serverMap';
+import { getTileKey, isTileLocked, setTile } from '../../serverMap';
 import { World } from '../../world';
 import { effectEntity } from './mapUtils';
 
@@ -41,7 +41,7 @@ export class CircularTileBreakageInRadius {
     }
 
     private createAffectedTiles() {
-    	const memory = new Set<string>();
+    	const memory = new Set<number>();
     	const circles: TileLocation[][] = [[]];
     	for (let i = 0; i < this.degrees; i += 0.5) {
     		if (this.tileBreakageAnimator.at % i) {
@@ -52,21 +52,13 @@ export class CircularTileBreakageInRadius {
     			const result = getXandYFromDegrees(j, i);
     			const xx = Math.round(this.x + result.x);
     			const yy = Math.round(this.y + result.y);
-    			const key = `${xx}-${yy}`;
+    			const key = getTileKey(xx, yy, this.map);
     			if (memory.has(key))
     				continue;
     			memory.add(key);
 
     			const tile = getTile(this.map, xx, yy);
     			lastArray.push({ x:xx, y:yy, tile });
-    			// if (replacer) {
-    			//     if (replacer.effect) {
-    			//         const r = replacer.effect(xx, yy);
-    			//         effectEntity(r, map, world, SECOND);
-    			//     }
-    			//     restore.push({x: xx, y:yy, tile});
-    			//     setTile(map, xx, yy, replacer.replacerTile);
-    			// }
     		}
     	}
     	return circles;
@@ -78,6 +70,9 @@ export class CircularTileBreakageInRadius {
     async breakTiles() {
     	for (const circle of this.affectedTiles) {
     		for (const {x, y} of circle) {
+    			if (isTileLocked(this.map, x, y)) {
+    				continue;
+    			}
     			const tile = getTile(this.map, x, y);
     			const replacer = this.def[tile];
         		if (replacer) {
