@@ -79,6 +79,17 @@ export class ScreenEffects {
 			player.hueRotating = undefined;
 		}
 
+		if (this.game.canvas) {
+			this.game.canvas.classList.forEach(e => {
+				if (e.startsWith('shake-lvl-')) {
+					this.game.canvas!.classList.remove(e);
+				}
+			});
+			if (player.shaking) {
+				this.game.canvas.classList.add(`shake-lvl-${player.shaking}`);
+			}
+		}
+
 		const drunk = player.drunk;
 		const hueRotating = player.hueRotating;
 		const vignette = player.vignette;

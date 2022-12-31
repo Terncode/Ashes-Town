@@ -1,5 +1,5 @@
 #app-game.app-game([hidden]="!playing")
-	canvas#canvas.unselectable.pixelart
+	canvas#canvas.unselectable.pixelart.animate-transform
 	span#stats.d-inline(style="top: 0; width:100%; text-align:center; font-size: 15px;")
 	pony-box#pony-box(*ngIf="selected" [pony]="selected" (sendMessage)="messageToPony(chatBox, $event)" [hidden]="dead")
 	editor-box#editor(*hasFeature="'editor'; also playing && showEditor" [hidden]="disabledUI || dead")

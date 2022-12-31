@@ -85,7 +85,7 @@ export const dogDialogueFull: DialogueDesc = {
 	maxTime: 16,
 };
 
-interface DialogHandler {
+export interface DialogHandler {
 	update: (delta: number) => boolean;
 	reset: () => void;
 }

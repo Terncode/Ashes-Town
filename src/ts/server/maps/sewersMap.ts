@@ -8,7 +8,7 @@ import { createServerMap, deserializeMap, snapshotTiles } from '../serverMap';
 import { World, goToMap } from '../world';
 import { ServerMap, ServerEntity, MapUsage } from '../serverInterfaces';
 import { pathTo } from '../paths';
-import { addSpawnPointIndicators, convertToKillable, createRadroach, pickCandy, /*createNpcCrazy*/ } from '../mapUtils';
+import { addSpawnPointIndicators, convertToKillable, createRadroach, pickCandy, /*createNpcCrazy*/ } from './utils/mapUtils';
 import { createSignWithText, createHoverVoid } from '../controllerUtils';
 import { randomPosition } from '../controllers';
 import { teleportTo } from '../playerUtils';
@@ -20,7 +20,8 @@ import { spawnGhoul } from '../serverUtils';
 import { placeInColumn } from '../mapBuildings';
 import { invWpnMeleeUniqueKrivbekhavi, invRose, invMRE, invBanana, invApple, invPear, invMango, invMuffin, invLime, invCarrot, invLemon, invMedicineCarex } from '../../common/inventory';
 import * as weapons from '../../common/weapons';
-import { ChaserBehavior, createTriggerPoint, DeadlyChaseNPC, Spawnable, SpawnableEntity } from '../npc/npcUtils/deadlyChaseNPC';
+import { AutoChaserBehavior, AutoSpawnable, DeadlyChaseNPCAutoSpawnable, createTriggerPoint } from '../npc/npcUtils/deadlyChaseNPCAutoSpawnable';
+import { SpawnableEntity, Spawnable } from '../npc/npcUtils/deadlyChaseNPCCore';
 
 //const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'sewersExpanded.json'), 'utf8'));
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'sewers.json'), 'utf8'));
@@ -40,7 +41,7 @@ function removeSeasonalObjects(world: World, map: ServerMap) {
 		world.removeEntity(entity, map);
 	}
 }
-let deadlyChaseNpcRef: DeadlyChaseNPC[] = [];
+let deadlyChaseNpcRef: DeadlyChaseNPCAutoSpawnable[] = [];
 function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holiday: Holiday) {
 	deadlyChaseNpcRef.forEach(e => world.aiController.remove(e));
 	const isHalloween = holiday === Holiday.Halloween;
@@ -91,7 +92,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		{ name: 'Nuktorne',      info: 'ICxxanR+c2aIX1+Eu1xpgVg7FhZiQR9IjWI8r1IL/TlkW3hPWnNJa3ZDh3Est1kl6R42R1ZwajtZa1lAQEBYWCozP09tbD1VVC5HRjyGcIuFVzd6Wix1VTqHhzhmZicVzS5oiTZinipem14VLRWBcjI2azAiORFsPVJqBgZxTGpMZVEtqj7OjewNQFAASKBACDEAAFGHvgAn/wADkBQIJK+sNALMNOPQ/vhYmHIfVFAGGnHofAJwSIpaMFBNRXxgoLLsdFFQEWUkkkf4QSIpcBsA02C479DDQHnn4IYv0QA4QWEcks3TkAOAUU0001A/xBAOEAldmAIABooypYA=' }, //batty bat
 	];
 	/*
-	const lowtier: Spawnable = {
+	const lowtier: AutoSpawnable = {
 		spawnables: groupNpcType1,
 		automaticArea: rect(38, 74, 2, 2),
 		spawnSafe: point(43, 42),
@@ -121,7 +122,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		triggerSafe: point(42, 100),
 		speed: 'sprinter'
 	};*/
-	const spawnableRandomArea1: Spawnable = {
+	const spawnableRandomArea1: AutoSpawnable = {
 		spawnables: groupNpcType1,
 		spawnSafe: point(29, 61.5),
 		triggerSafe: point(29, 61.5),
@@ -129,7 +130,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		automaticArea: rect(23, 60, 14, 2),
 		defaultTrigger: entities.trigger1x1,
 	};
-	const spawnableRandomArea2: Spawnable = {
+	const spawnableRandomArea2: AutoSpawnable = {
 		spawnables: groupNpcType1,
 		spawnSafe: point(82, 42),
 		triggerSafe: point(82, 42),
@@ -137,7 +138,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		automaticArea: rect(70.25, 41.5, 25, 2),
 		defaultTrigger: entities.trigger1x1,
 	};
-	const spawnableRandomArea3: Spawnable = {
+	const spawnableRandomArea3: AutoSpawnable = {
 		spawnables: groupNpcType1,
 		spawnSafe: point(83, 43),
 		triggerSafe: point(83, 43),
@@ -145,7 +146,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		automaticArea: rect(70.25, 41.5, 25, 3),
 		defaultTrigger: entities.trigger1x1,
 	};
-	const spawnableRandomArea4: Spawnable = {
+	const spawnableRandomArea4: AutoSpawnable = {
 		spawnables: groupNpcType1,
 		spawnSafe: point(79, 83),
 		triggerSafe: point(79, 83),
@@ -153,7 +154,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		automaticArea: rect(69, 68, 29, 15),
 		defaultTrigger: entities.trigger1x1,
 	};
-	const spawnableRandomArea5: Spawnable = {
+	const spawnableRandomArea5: AutoSpawnable = {
 		spawnables: groupNpcType2,
 		spawnSafe: point(53.5, 100.5),
 		triggerSafe: point(53.5, 100.5),
@@ -161,7 +162,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		automaticArea: rect(35, 90, 35, 11),
 		defaultTrigger: entities.trigger1x1,
 	};
-	const spawnableRandomArea6: Spawnable = {
+	const spawnableRandomArea6: AutoSpawnable = {
 		spawnables: groupNpcType1,
 		spawnSafe: point(55.5, 61.5),
 		triggerSafe: point(55.5, 61.5),
@@ -169,7 +170,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		automaticArea: rect(50.5, 55, 21, 7),
 		defaultTrigger: entities.trigger1x1,
 	};
-	const spawnableRandomArea7: Spawnable = {
+	const spawnableRandomArea7: AutoSpawnable = {
 		spawnables: groupNpcType1,
 		spawnSafe: point(29, 61.5),
 		triggerSafe: point(29, 61.5),
@@ -177,7 +178,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		automaticArea: rect(36, 41, 16, 3),
 		defaultTrigger: entities.trigger1x1,
 	};
-	const spawnableRandomArea8: Spawnable = {
+	const spawnableRandomArea8: AutoSpawnable = {
 		spawnables: groupNpcType1,
 		spawnSafe: point(52, 75),
 		triggerSafe: point(52, 75),
@@ -185,7 +186,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		automaticArea: rect(47.5, 73.5, 13, 3),
 		defaultTrigger: entities.trigger1x1,
 	};
-	const spawnableRandomArea9: Spawnable = {
+	const spawnableRandomArea9: AutoSpawnable = {
 		spawnables: groupNpcType1,
 		spawnSafe: point(52, 75),
 		triggerSafe: point(52, 75),
@@ -194,7 +195,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		defaultTrigger: entities.trigger1x1,
 	};
 
-	const spawnableRandomAreaLochness1: Spawnable = {
+	const spawnableRandomAreaLochness1: AutoSpawnable = {
 		spawnables: groupNpcType2,
 		spawnSafe: point(44, 55),
 		triggerSafe: point(45, 47),
@@ -205,7 +206,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 			point(44, 55)
 		]
 	};
-	const spawnableRandomAreaLochness2: Spawnable = {
+	const spawnableRandomAreaLochness2: AutoSpawnable = {
 		spawnables: groupNpcType2,
 		spawnSafe: point(82, 54),
 		triggerSafe: point(88, 49),
@@ -216,10 +217,10 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 			point(82, 54)
 		]
 	};
-	const behaviourLow: ChaserBehavior = {
-		onDespawnEntity: entities.enemySewersGhoulsDespawn,
-		onKillEntity: 	entities.enemyDeath,
-		onSpawnEntity: 	entities.enemySewersGhoulsSpawn,
+	const behaviourLow: AutoChaserBehavior = {
+		onDespawnEntity: entities.npcDespawnGreen,
+		onKillEntity: 	entities.npcDeathBlood,
+		onSpawnEntity: 	entities.npcSpawnGreen,
 		weapons: weaponsLow!,
 		dropItems: [
 			{ inv: invBanana, chance: 15 },
@@ -237,10 +238,10 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		damageScaleFactor: 0.2,
 		healthScaleFactor: 0.7,
 	};
-	const behaviourMed: ChaserBehavior = {
-		onDespawnEntity: entities.enemySewersGhoulsDespawn,
-		onKillEntity: 	entities.enemyDeath,
-		onSpawnEntity: 	entities.enemySewersGhoulsSpawn,
+	const behaviourMed: AutoChaserBehavior = {
+		onDespawnEntity: entities.npcDespawnGreen,
+		onKillEntity: 	entities.npcDeathBlood,
+		onSpawnEntity: 	entities.npcSpawnGreen,
 		weapons: weaponsMed!,
 		dropItems: [
 			{ inv: invBanana, chance: 6 },
@@ -261,10 +262,10 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		damageScaleFactor: 0.2,
 		healthScaleFactor: 1.5,
 	};
-	const behaviourHigh: ChaserBehavior = {
-		onDespawnEntity: entities.enemySewersGhoulsDespawn,
-		onKillEntity: 	entities.enemyDeath,
-		onSpawnEntity: 	entities.enemySewersGhoulsSpawn,
+	const behaviourHigh: AutoChaserBehavior = {
+		onDespawnEntity: entities.npcDespawnGreen,
+		onKillEntity: 	entities.npcDeathBlood,
+		onSpawnEntity: 	entities.npcSpawnGreen,
 		weapons: weaponsHigh!,
 		dropItems: [
 			{ inv: invMRE, chance: 22 },
@@ -277,7 +278,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		damageScaleFactor: 0.4,
 		healthScaleFactor: 4,
 	};
-	const behaviourGrip: ChaserBehavior = {
+	const behaviourGrip: AutoChaserBehavior = {
 		onDespawnEntity: entities.deathgripDespawn,
 		onKillEntity: 	entities.deathgripDespawn,
 		onSpawnEntity: 	entities.deathgripSpawn,
@@ -299,7 +300,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		spawnables: groupNpcType1,
 	} as Spawnable;
 
-	const tier1Encounter: Spawnable = { // first encounter tier1
+	const tier1Encounter: AutoSpawnable = { // first encounter tier1
 		...tier1Common,
 		predefinedTriggers: [
 			createTriggerPoint(61.5, 16, entities.trigger3x2)
@@ -309,7 +310,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		]
 	};
 
-	const tier1Right: Spawnable = { //  encounter2 right tier1
+	const tier1Right: AutoSpawnable = { //  encounter2 right tier1
 		...tier1Common,
 		predefinedTriggers: [
 			createTriggerPoint(61.5, 34, entities.trigger3x2),
@@ -319,7 +320,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 			point(62, 43)
 		]
 	};
-	const tier1Left: Spawnable = {//encounter2 left tier1
+	const tier1Left: AutoSpawnable = {//encounter2 left tier1
 		...tier1Common,
 		predefinedTriggers: [
 			createTriggerPoint(32.875, 38, entities.trigger4x1)
@@ -334,7 +335,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		spawnables: groupNpcType2,
 	} as Spawnable;
 
-	const tier2lochness: Spawnable = { //lochness 2 tier1
+	const tier2lochness: AutoSpawnable = { //lochness 2 tier1
 		...tier2Common,
 		predefinedTriggers: [
 			createTriggerPoint(90.03125, 47, entities.trigger2x1)
@@ -344,7 +345,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		]
 	};
 
-	const tier2triplecage: Spawnable = { //triplecage tier2
+	const tier2triplecage: AutoSpawnable = { //triplecage tier2
 		...tier2Common,
 		predefinedTriggers: [
 			createTriggerPoint(51.5, 59, entities.trigger2x1),
@@ -356,7 +357,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		]
 	};
 
-	const tier2doubleHorizontal: Spawnable = { //double horizontal tier2
+	const tier2doubleHorizontal: AutoSpawnable = { //double horizontal tier2
 		...tier2Common,
 		predefinedTriggers: [
 			createTriggerPoint(37.5, 73, entities.trigger4x4),
@@ -367,7 +368,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		]
 	};
 
-	const tier2preguard: Spawnable = { //preguard tier2
+	const tier2preguard: AutoSpawnable = { //preguard tier2
 		...tier2Common,
 		predefinedTriggers: [
 			createTriggerPoint(34.5, 69, entities.trigger4x4),
@@ -379,7 +380,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		]
 	};
 
-	const tier2doubleCorner: Spawnable = { //double corner tier2
+	const tier2doubleCorner: AutoSpawnable = { //double corner tier2
 		...tier2Common,
 		predefinedTriggers: [
 			createTriggerPoint(86, 81, entities.trigger3x3),
@@ -396,7 +397,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 	} as Spawnable;
 
 
-	const tier3doubleCornerGuard: Spawnable = { //double corner guard tier3
+	const tier3doubleCornerGuard: AutoSpawnable = { //double corner guard tier3
 		...tier3Common,
 		predefinedTriggers: [
 			createTriggerPoint(71.5, 84 , entities.trigger3x3),
@@ -407,7 +408,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		]
 	};
 
-	const tier3gripWithGuard: Spawnable = { //grip with guard tier3
+	const tier3gripWithGuard: AutoSpawnable = { //grip with guard tier3
 		...tier3Common,
 		predefinedTriggers: [
 			createTriggerPoint(60.5, 94, entities.trigger3x3),
@@ -418,7 +419,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		]
 	};
 
-	const tier3guard: Spawnable = { //guard tier3
+	const tier3guard: AutoSpawnable = { //guard tier3
 		...tier3Common,
 		predefinedTriggers: [
 			createTriggerPoint(36.5, 82, entities.trigger3x1)
@@ -433,7 +434,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		spawnables: groupNpcType2,
 	} as Spawnable;
 
-	const lochness1: Spawnable = { //lochness 1 tier1
+	const lochness1: AutoSpawnable = { //lochness 1 tier1
 		...LochnessCommon,
 		predefinedTriggers: [
 			createTriggerPoint(45.5625, 46, entities.trigger2x1)
@@ -443,7 +444,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		]
 	};
 
-	const lochness3: Spawnable = { //lochness3 tier1
+	const lochness3: AutoSpawnable = { //lochness3 tier1
 		...LochnessCommon,
 		predefinedTriggers: [
 			createTriggerPoint(50, 79.5, entities.trigger2x1),
@@ -457,7 +458,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		]
 	};
 
-	const tierGrip: Spawnable = {
+	const tierGrip: AutoSpawnable = {
 		speed: 'sprinter',
 		spawnables: deathgripNpcType,
 		predefinedTriggersWithSpawns: [
@@ -590,40 +591,40 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		add(entities.triggerManhole(61.5, 6.625)).trigger = (_, client) => goToMap(world, client, 'main', 'manhole-top');
 		deadlyChaseNpcRef = [
 			// Tier 1
-			new DeadlyChaseNPC(tier1Encounter, map, world, behaviourLow),
-			new DeadlyChaseNPC(tier1Right, map, world, behaviourLow),
-			new DeadlyChaseNPC(tier1Left, map, world, behaviourLow),
+			new DeadlyChaseNPCAutoSpawnable(tier1Encounter, map, world, behaviourLow),
+			new DeadlyChaseNPCAutoSpawnable(tier1Right, map, world, behaviourLow),
+			new DeadlyChaseNPCAutoSpawnable(tier1Left, map, world, behaviourLow),
 
 			// Tier 2
-			new DeadlyChaseNPC(tier2lochness, map, world, behaviourMed),
-			new DeadlyChaseNPC(tier2triplecage, map, world, behaviourMed),
-			new DeadlyChaseNPC(tier2doubleHorizontal, map, world, behaviourMed),
-			new DeadlyChaseNPC(tier2preguard, map, world, behaviourMed),
-			new DeadlyChaseNPC(tier2doubleCorner, map, world, behaviourMed),
+			new DeadlyChaseNPCAutoSpawnable(tier2lochness, map, world, behaviourMed),
+			new DeadlyChaseNPCAutoSpawnable(tier2triplecage, map, world, behaviourMed),
+			new DeadlyChaseNPCAutoSpawnable(tier2doubleHorizontal, map, world, behaviourMed),
+			new DeadlyChaseNPCAutoSpawnable(tier2preguard, map, world, behaviourMed),
+			new DeadlyChaseNPCAutoSpawnable(tier2doubleCorner, map, world, behaviourMed),
 
 			// Tier 3
-			new DeadlyChaseNPC(tier3doubleCornerGuard, map, world, behaviourHigh),
-			new DeadlyChaseNPC(tier3gripWithGuard, map, world, behaviourHigh),
-			new DeadlyChaseNPC(tier3guard, map, world, behaviourHigh),
+			new DeadlyChaseNPCAutoSpawnable(tier3doubleCornerGuard, map, world, behaviourHigh),
+			new DeadlyChaseNPCAutoSpawnable(tier3gripWithGuard, map, world, behaviourHigh),
+			new DeadlyChaseNPCAutoSpawnable(tier3guard, map, world, behaviourHigh),
 
 			// Lochness1
-			new DeadlyChaseNPC(lochness1, map, world, behaviourMed),
-			new DeadlyChaseNPC(lochness3, map, world, behaviourMed),
+			new DeadlyChaseNPCAutoSpawnable(lochness1, map, world, behaviourMed),
+			new DeadlyChaseNPCAutoSpawnable(lochness3, map, world, behaviourMed),
 
-			new DeadlyChaseNPC(tierGrip, map, world, behaviourGrip),
+			new DeadlyChaseNPCAutoSpawnable(tierGrip, map, world, behaviourGrip),
 
 			//randomized triggers
-			new DeadlyChaseNPC(spawnableRandomArea1, map, world, behaviourLow),
-			new DeadlyChaseNPC(spawnableRandomArea2, map, world, behaviourLow),
-			new DeadlyChaseNPC(spawnableRandomArea3, map, world, behaviourLow),
-			new DeadlyChaseNPC(spawnableRandomArea4, map, world, behaviourMed),
-			new DeadlyChaseNPC(spawnableRandomArea5, map, world, behaviourLow),
-			new DeadlyChaseNPC(spawnableRandomArea6, map, world, behaviourLow),
-			new DeadlyChaseNPC(spawnableRandomArea7, map, world, behaviourLow),
-			new DeadlyChaseNPC(spawnableRandomArea8, map, world, behaviourLow),
-			new DeadlyChaseNPC(spawnableRandomArea9, map, world, behaviourLow),
-			new DeadlyChaseNPC(spawnableRandomAreaLochness1, map, world, behaviourMed),
-			new DeadlyChaseNPC(spawnableRandomAreaLochness2, map, world, behaviourMed),
+			new DeadlyChaseNPCAutoSpawnable(spawnableRandomArea1, map, world, behaviourLow),
+			new DeadlyChaseNPCAutoSpawnable(spawnableRandomArea2, map, world, behaviourLow),
+			new DeadlyChaseNPCAutoSpawnable(spawnableRandomArea3, map, world, behaviourLow),
+			new DeadlyChaseNPCAutoSpawnable(spawnableRandomArea4, map, world, behaviourMed),
+			new DeadlyChaseNPCAutoSpawnable(spawnableRandomArea5, map, world, behaviourLow),
+			new DeadlyChaseNPCAutoSpawnable(spawnableRandomArea6, map, world, behaviourLow),
+			new DeadlyChaseNPCAutoSpawnable(spawnableRandomArea7, map, world, behaviourLow),
+			new DeadlyChaseNPCAutoSpawnable(spawnableRandomArea8, map, world, behaviourLow),
+			new DeadlyChaseNPCAutoSpawnable(spawnableRandomArea9, map, world, behaviourLow),
+			new DeadlyChaseNPCAutoSpawnable(spawnableRandomAreaLochness1, map, world, behaviourMed),
+			new DeadlyChaseNPCAutoSpawnable(spawnableRandomAreaLochness2, map, world, behaviourMed),
 		];
 		deadlyChaseNpcRef.forEach(e => world.aiController!.add(e));
 	} else {
@@ -653,7 +654,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 	if (isChristmas || isNewYears) {
 		add(entities.deathGripXmas(45.40625, 99.375));
 	}
-	
+
 	add(entities.sewersLadder(61.5, 7)); //top
 	add(entities.sewersLadder(96.5, 41)); //topright
 	add(entities.sewersLadder(91, 81)); //bottomright

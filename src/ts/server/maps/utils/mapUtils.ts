@@ -1,31 +1,31 @@
-import { ServerEntity, ServerMap, IClient, CreateEntityDescription } from './serverInterfaces';
-import { World } from './world';
-import { Rect, SignEntityOptions, MessageType, CreateEntityMethod, PonyOptions, Point, ServerFlags, Entity, MapFlags, CreateMirrorEntity } from '../common/interfaces';
-import { roundPosition } from '../common/positionUtils';
-import { getRegionGlobal, isEntityInBounds } from '../common/worldMap';
-import { /*getEntityType, */ AnimatedSkeletonAnimation, landmineAnimation, stableDoorAlarmAnimation, stableDoorAnimation } from '../common/entities';
-import { addEntityToRegion, getRegionTiles, removeEntityFromRegion } from './serverRegion';
-import * as entities from '../common/entities';
-import { updateTileIndices } from '../client/tileUtils';
-import { generateRegionCollider, generateRegionWalkableMap } from '../common/region';
-import { PONY_TYPE, tileWidth, tileHeight, REGION_SIZE, MAX_HEALTH, MINUTE, SECOND } from '../common/constants';
-import { sayTo, saySystem } from './chat';
-import { setEntityName, updateEntityVelocity, setEntityAnimation, stopMoving } from './entityUtils';
-import { includes, hasFlag, distanceXY, pushUniq, removeItem } from '../common/utils';
-import { holdItem, killPlayer, teleportTo } from './playerUtils';
+import { ServerEntity, ServerMap, IClient, CreateEntityDescription, Controller } from '../../serverInterfaces';
+import { World } from '../../world';
+import { Rect, SignEntityOptions, MessageType, CreateEntityMethod, PonyOptions, Point, ServerFlags, Entity, MapFlags, CreateMirrorEntity } from '../../../common/interfaces';
+import { roundPosition } from '../../../common/positionUtils';
+import { getRegionGlobal, isEntityInBounds } from '../../../common/worldMap';
+import { /*getEntityType, */ AnimatedSkeletonAnimation, landmineAnimation, stableDoorAlarmAnimation, stableDoorAnimation } from '../../../common/entities';
+import { addEntityToRegion, getRegionTiles, removeEntityFromRegion } from '../../serverRegion';
+import * as entities from '../../../common/entities';
+import { updateTileIndices } from '../../../client/tileUtils';
+import { generateRegionCollider, generateRegionWalkableMap } from '../../../common/region';
+import { PONY_TYPE, tileWidth, tileHeight, REGION_SIZE, MAX_HEALTH, MINUTE, SECOND } from '../../../common/constants';
+import { sayTo, saySystem } from '../../chat';
+import { setEntityName, updateEntityVelocity, setEntityAnimation, stopMoving } from '../../entityUtils';
+import { includes, hasFlag, distanceXY, pushUniq, removeItem, delay } from '../../../common/utils';
+import { holdItem, killPlayer, teleportTo } from '../../playerUtils';
 import { random, sample, clamp, noop } from 'lodash';
-import { findEntities } from './serverMap';
-import { randomPosition } from './controllers/collectableController';
-import { bloatSpriteAnimation, RadroachAnimation, DogBrightAnimation, StableKittyAnimation, StableKittyXmasAnimation } from '../common/entities';
-import { UpdateController } from './controllers';
-import { createTrade, openClientTrade } from './trade';
-import * as inv from '../common/inventory';
-import { DefinedLocalization } from '../common/localization';
-import { TradeDescription } from './tradeItems';
-import { lDeathDoor, lDeathLandMine } from './localization/langMisc';
-import { isFacingRight, isInTheAir } from '../common/entityUtils';
-import { isEntityColliding } from '../common/collision';
-import { createNpcHealthHandler } from './npc/npcUtils/npcUtils';
+import { findEntities, } from '../../serverMap';
+import { randomPosition } from '../../controllers/collectableController';
+import { bloatSpriteAnimation, RadroachAnimation, DogBrightAnimation, StableKittyAnimation, StableKittyXmasAnimation } from '../../../common/entities';
+import { UpdateController } from '../../controllers';
+import { createTrade, openClientTrade } from '../../trade';
+import * as inv from '../../../common/inventory';
+import { DefinedLocalization } from '../../../common/localization';
+import { TradeDescription } from '../../tradeItems';
+import { lDeathDoor, lDeathLandMine } from '../../localization/langMisc';
+import { isFacingRight, isInTheAir } from '../../../common/entityUtils';
+import { isEntityColliding } from '../../../common/collision';
+import { createNpcHealthHandler } from '../../npc/npcUtils/npcUtils';
 
 export type AddFunction = (entity: ServerEntity) => ServerEntity;
 export const worldForTemplates: any = {
@@ -50,12 +50,12 @@ export const worldForTemplates: any = {
 
 export function addSpawnPointIndicators(world: World, map: ServerMap) {
 	const addSpawn = ({ x, y, w, h }: Rect) => {
-		world.addEntity(entities.spawnPole(x, y), map);
+		world.addEntity(entities.devPoleYellow(x, y), map);
 
 		if (w && h) {
-			world.addEntity(entities.spawnPole(x + w, y), map);
-			world.addEntity(entities.spawnPole(x, y + h), map);
-			world.addEntity(entities.spawnPole(x + w, y + h), map);
+			world.addEntity(entities.devPoleYellow(x + w, y), map);
+			world.addEntity(entities.devPoleYellow(x, y + h), map);
+			world.addEntity(entities.devPoleYellow(x + w, y + h), map);
 		}
 	};
 
@@ -1134,8 +1134,9 @@ export function createLandmine(x: number, y: number, map: ServerMap, add: (entit
 				}
 			}
 			if (map.killable) {
-				const killableInRange = map.killable.filter(e => distanceXY(e.x, e.y, x,y) < max);
+				const killableInRange = map.killable.filter(e => distanceXY(e.x, e.y, x,y) < (e.hitboxRadius ?? max));
 				for (const killable of killableInRange) {
+					if (killable.landmineImmunity) continue;
 					const dist = distanceXY(killable.x, killable.y, x,y);
 					const h = killable.healthHandler.current;
 					const a = 1 - (dist / max);
@@ -1207,4 +1208,33 @@ export function createLandmine(x: number, y: number, map: ServerMap, add: (entit
 		}
 	};
 	createLandMineTriggerZone();
+}
+
+export async function effectEntity(entity: ServerEntity, map: ServerMap, world: World, lifetime: number) {
+	world.addEntity(entity, map);
+	await delay(lifetime);
+	world.removeEntity(entity, map);
+}
+export async function effectEntities(entities: ServerEntity[], map: ServerMap, world: World, lifetime: number) {
+	for (const entity of entities) {
+		world.addEntity(entity, map);
+	}
+	await delay(lifetime);
+	for (const entity of entities) {
+		world.removeEntity(entity, map);
+	}
+}
+
+export function getMapController<T = Controller>(controllers: Controller[], Controller: new (...args: any[]) => T): T | undefined {
+	return controllers.find(c => c instanceof Controller) as T | undefined;
+}
+
+export function getOrCreateMapController<T = Controller>(controllers: Controller[], Controller: new (...args: any[]) => T): T {
+	let ctrl = getMapController(controllers, Controller);
+	if (!ctrl) {
+		ctrl = new Controller();
+		(ctrl as unknown as Controller).initialize(Date.now());
+		controllers.push(ctrl as unknown as Controller);
+	}
+	return ctrl;
 }

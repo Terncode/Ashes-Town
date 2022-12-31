@@ -31,6 +31,11 @@ export const snowEntities = [
 	entities.snowflake2,
 	entities.snowflake3
 ];
+export const blizzardEntities = [
+	entities.snowflakeGroup1,
+	//entities.snowflakeGroup2,
+	//entities.snowflakeGroup3
+];
 
 export const weatherEntities = new Set<number>();
 
@@ -41,6 +46,8 @@ weatherEntities.add(entities.cloud.type);
 weatherEntities.add(entities.canada.type);
 weatherEntities.add(entities.canada2.type);
 snowEntities.forEach(e => weatherEntities.add(e.type));
+blizzardEntities.forEach(e => weatherEntities.add(e.type));
+
 
 export const massiveLights = new Set<number>();
 massiveLights.add(entities.saloonLightInsideBig.type);

@@ -23,7 +23,7 @@ export class PlayerTradeModal implements OnInit, OnDestroy {
 	@ViewChild('inv', { static: true }) inv!: ElementRef<HTMLDivElement>;
 	private readonly COOLDOWN = SECOND * 3;
 	private readonly CHANGE_BLINK = SECOND * 0.75;
-	private readonly UPDATE = SECOND;
+	private readonly UPDATE = SECOND * 0.5;
 	readonly lang = lang;
 	readonly moneyEmoji = '🍀';
 	@Output() close = new EventEmitter();
@@ -287,6 +287,7 @@ export class PlayerTradeModal implements OnInit, OnDestroy {
 	}
 
 	useItem(i: number, count?: number) {
+		if (this.sendQueue.length) return;
 		if (i >= this.offset) {
 			const actualIndex = i - this.offset;
 			const pointers = this.pointers.filter(a => a.selfIndex === actualIndex).reverse();

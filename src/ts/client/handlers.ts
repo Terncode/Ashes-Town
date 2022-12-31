@@ -104,12 +104,27 @@ function handleAddEntity(game: PonyTownGame, region: Region, update: DecodedUpda
 		if (!initial) {
 			game.onPonyAddOrUpdate.next(entity);
 		}
+		if (options.size && options.size !== 1) {
+			entity.drawingOptions.size = options.size;
+			if (entity.interactBounds) {
+				const w = entity.interactBounds.w * options.size;
+				const h = entity.interactBounds.h * options.size;
+				const x = entity.interactBounds.x * options.size;
+				const y = entity.interactBounds.y * options.size;
+				entity.interactBounds = rect(x, y, w, h);
+			}
+		}
+
 	}
 	if (options.npc) {
 		entity.npc = options.npc;
 		if (options.npcInteractBounds) {
 			entity.interactBounds = options.npcInteractBounds;
 		}
+	}
+	if (options.nameVisible) {
+		entity.nameVisible = options.nameVisible;
+		pushUniq(game[symGameMap].entitiesWithNames, entity);
 	}
 	if (health) {
 		entity.maxHealth = options.maxHealth;
@@ -1107,6 +1122,11 @@ function createEntityOrPony(
 }
 
 function updateEntityOptionsInternal(entity: Entity, options: Partial<EntityOrPonyOptions>, game: PonyTownGame) {
+	if (entity.nameVisible && !options.nameVisible) {
+		delete entity.nameVisible;
+		removeItem(game[symGameMap].entitiesWithNames, entity);
+	}
+
 	Object.assign(entity, options);
 
 	if (isPony(entity)) {

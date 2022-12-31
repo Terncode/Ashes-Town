@@ -6,7 +6,7 @@ import * as entities from '../common/entities';
 import { isShadowed, isMuted, supporterData } from '../common/adminUtils';
 import { getCapsCounterClient, handlePromiseDefault, setCapsCounterClient } from './serverUtils';
 import {
-	removeItem, hasFlag, distance, toInt, includes, containsPointWitBorder, distanceXY, setFlag, invalidEnum
+	removeItem, hasFlag, distance, toInt, includes, containsPointWitBorder, distanceXY, setFlag, invalidEnum, delay
 } from '../common/utils';
 import { CharacterState, ServerConfig, AccountState, CharacterStateFlags, GameServerSettings } from '../common/adminInterfaces';
 import {
@@ -944,11 +944,12 @@ export function makeSober(entity: ServerEntity) {
 	}
 }
 
-const giftWeaponsTypes = [
+export const giftWeaponsTypes = [
 	entities.gift1.type,
 	entities.gift2.type
 ];
-const giftToysTypes = [
+
+export const giftToysTypes = [
 	entities.gift5.type,
 	entities.gift6.type
 ];
@@ -1679,8 +1680,8 @@ export function attack(client: IClient, weapon: WeaponDescription) {
 			const y = pony.y;
 			const closest = [...map.killable].sort((a,b) => distanceXY(a.x, a.y, x, y) > distanceXY(b.x, b.y, x, y) ? 1 : -1)[0];
 			const dist = distance(closest, client.pony);
-			if (right && x < closest.x || !right && x > closest.x || dist < 1 ) {
-				if (dist < KILL_DISTANCE) {
+			if (right && x < closest.x || !right && x > closest.x || dist < 1) {
+				if (dist < (closest.hitboxRadius ?? KILL_DISTANCE)) {
 					const health = closest.healthHandler.current;
 					const maxDamage = weapon.specifications.damage;
 					const damage =  random(maxDamage * 0.75, maxDamage || 1);
@@ -1960,4 +1961,19 @@ export function removeTheFence(client: IClient, refund = false) {
 export function getHoldItemName(serverEntity: ServerEntity) {
 	const n = serverEntity.options?.hold;
 	return n ? entities.getEntityTypeName(n) : 'none';
+}
+
+
+export async function animateShake(clients: IClient[]) {
+	const levels = [4, /*3, 2, 1,*/ 0];
+	for (let i = 0; i < levels.length; i++) {
+		const level = levels[i];
+		for (const client of clients) {
+			const option = { shaking: level };
+			if (!client.dead && !client.offline && !client.isSwitchingMap){
+				updateEntityOptions(client.pony, option);
+			}
+		}
+		await delay(SECOND * 2);
+	}
 }

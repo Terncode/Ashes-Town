@@ -326,6 +326,8 @@ export type Interact = (target: ServerEntity, client: IClient) => void;
 
 export interface KillableServerEntity extends ServerEntity {
 	healthHandler: HealthHandler;
+	hitboxRadius?: number;
+	landmineImmunity?: boolean;
 }
 
 export interface ServerEntity extends Entity {

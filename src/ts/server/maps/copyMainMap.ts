@@ -3,13 +3,14 @@ import { sample, random } from 'lodash';
 import { pathTo } from '../paths';
 import { World, goToMap } from '../world';
 import { createServerMap, deserializeMap, snapshotTiles, setTile, lockTile, lockTiles } from '../serverMap';
-import { TileType, Season, MapType, WallType, Holiday, MessageType, ServerFlags, MapFlags, LeaveReason, EntityFlags, EntityState, Point, TradeType, UpdateFlags, ExpressionExtra, Eye, Iris, Muzzle, PlayerTradeIntractableInterface } from '../../common/interfaces';
+import { TileType, Season, MapType, WallType, Holiday, MessageType, ServerFlags, MapFlags, LeaveReason, EntityFlags,
+	EntityState, Point, TradeType, UpdateFlags, ExpressionExtra, Eye, Iris, Muzzle, PlayerTradeIntractableInterface } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
 	addSpawnPointIndicators, createDirectionSign, pickEntity, /*checkNotCollecting,*/ pickGift, checkLantern,
-	pickCandy, pickCap, createDogBright, createLandmine,
-} from '../mapUtils';
+	pickCandy, pickCap, createDogBright, createLandmine
+} from './utils/mapUtils';
 import {
 	electrostation, antennae, farmhouse, caveElevator, cargo, cargoH, house3, house4, house5, house6, tent2blue, tent2brown, tent2green, tent1greenlong, tent1bluelong, tent1brownlong, tent1greenshort, tent1blueshort, tent1brownshort,
 } from '../mapBuildings';
@@ -34,14 +35,13 @@ import { encryptInfo } from '../characterUtils';
 import { WallController } from '../controllers';
 import { createTrade, openClientTrade } from '../trade';
 import { allTrades } from '../tradeItems';
-import { setInterval } from 'timers';
+import { setInterval, setTimeout } from 'timers';
 import { compressPony, compressPonyString, decompressPony, decompressPonyString } from '../../common/compressPony';
 import { SeededMath } from '../seededMath';
 import { DEFINED_RANDOM_SEED } from '../../generated/seededRandom';
 
 import * as inv from '../../common/inventory';
 import { createTestHealthNPC } from '../npc/npcUtils/healthTestAi';
-import { ChaserBehavior, DeadlyChaseNPC, Spawnable } from '../npc/npcUtils/deadlyChaseNPC';
 import { createDummyAI } from '../npc/npcUtils/dummyAI';
 import { PathFinder } from '../npc/npcUtils/pathFinder';
 import { createFollowNpc } from '../npc/npcUtils/followAI';
@@ -50,6 +50,11 @@ import { encodeIntractableInterface, INTERACTION_CLOSE } from '../../common/enco
 import { createNpc } from '../npc/npcUtils/npcUtils';
 import { decodeIntractableInterface } from '../../common/encoders/interactableDecoder';
 import { wpnMeleeSledgehammer } from '../../common/weapons';
+import { AutoChaserBehavior, AutoSpawnable, DeadlyChaseNPCAutoSpawnable } from '../npc/npcUtils/deadlyChaseNPCAutoSpawnable';
+import * as weapons from '../../common/weapons';
+import { GiantProperties, GiantAI } from '../npc/npcUtils/giantAI';
+import { ChaserBehavior } from '../npc/npcUtils/deadlyChaseNPCCore';
+import { createRewardWithGifts } from '../npc/npcUtils/giftReward';
 
 const copyMainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'copy3.json'), 'utf8'));
 const mainMapTiles = deserializeTiles(copyMainMapData.tiles);
@@ -160,7 +165,8 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	add(entities.giftPile6(150.000, 154.000));
 	add(entities.giftPileTree(27.531, 23.417));
 
-
+	add(entities.tileTest(155, 43));
+	add(entities.tileTest2(157, 43));
 	//stable door
 
 	const remove = (entity: ServerEntity) => world.removeEntity(entity, map);
@@ -433,6 +439,204 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	// 	}
 	// }
 
+	// Creates different sized ponies
+	const sizes = 10;
+	let tx = 143;
+	const ty = 140;
+	const customNpcs: NPC[]  = [];
+	for (let i = 0; i < sizes; i++) {
+		const size = 0.5 + (i * 0.25);
+		tx += 1 + size;
+		const customNpc = createNpc(tx,ty, `Size ${size}`, 'IAf/AADapSD/1wD/pQA2W36/s04E/wR7AJIAEyFhABPwADAAMIAOCAYIBIAAgAQgoXaAAQQgBwAACAAIAA==');
+		customNpc.options.size = size;
+		add(customNpc);
+		customNpcs.push(customNpc);
+	}
+	const dummyUpdater = add(entities.dummy(143, 140));
+	let d = 0;
+	dummyUpdater.serverUpdate = (delta) => {
+		if (dummyUpdater.region?.clients.length) {
+			d += delta;
+			if (d > 5) {
+				d = 0;
+				for (const npc of customNpcs) {
+					sayToAll(npc, 'Test', 'Test', MessageType.NPC, {});
+				}
+			}
+		}
+	};
+
+	//################################################## Giant code start
+	const restrictedAreas = rect(123, 30, 10, 10);
+	[
+		world.addEntity(entities.devPoleGreen(restrictedAreas.x, restrictedAreas.y), map),
+		world.addEntity(entities.devPoleGreen(restrictedAreas.x + restrictedAreas.w, restrictedAreas.y), map),
+		world.addEntity(entities.devPoleGreen(restrictedAreas.x, restrictedAreas.y + restrictedAreas.h), map),
+		world.addEntity(entities.devPoleGreen(restrictedAreas.x + restrictedAreas.w, restrictedAreas.y + restrictedAreas.h), map),
+	].forEach(e => setEntityName(e, 'Restricted area'));
+
+
+	const behavior: ChaserBehavior = {
+		onDespawnEntity: entities.dummyMirror,
+		onKillEntity: 	entities.dummyMirror,
+		onSpawnEntity: 	entities.dummyMirror,
+		overrideHealth: 5000,
+		healthScaleFactor: 5,
+		damageScaleFactor: 0.5,
+		killableConfig: {
+			hitboxRadius: 3,
+			landmineImmunity: true,
+		} ,
+		weapons: [
+			weapons.wpnMeleeNPCXmasTreeBig
+		],
+		dropItems: [
+			{ inv: inv.invGift, chance: 30 },
+			{ inv: inv.invGiftWeapons, chance: 70 },
+		],
+	};
+
+	const behaviorAdditionalEnemies: ChaserBehavior = {
+		onDespawnEntity: entities.dummyMirror,
+		onKillEntity: 	entities.dummyMirror,
+		onSpawnEntity: 	entities.dummyMirror,
+		overrideHealth: 100,
+		healthScaleFactor: 5,
+		damageScaleFactor: 0.5,
+		killableConfig: {
+			hitboxRadius: 3,
+			landmineImmunity: true,
+		} ,
+		weapons: [
+			weapons.wpnMeleeNPCXmasTree
+		],
+		dropItems: [
+			{ inv: inv.invGift, chance: 50 },
+			{ inv: inv.invGiftWeapons, chance: 50 },
+		],
+	};
+
+	const giantProps: GiantProperties = {
+		propsAI: {
+			behavior,
+			spawnable: {
+				spawnables: [{
+					name: 'Ghoulinch',
+					info: 'ICBUq09oSgDapSAhKyFniziAlTcicR55ji90pUKNlEH+9dO3Jyf/+N57GBj/twWLAwMqjgQNRBkjdD97Ih768t4SWSLUz717Y0CDkjKCnjdynDp7gTJ3ZEKAij//9NsZfgXbAIoNIBSQQAgAwAABMYAJ+EAgoMAKAwoPMADzQDhAMEKBBIKEACoQABRwwBZhhhqUAhx8oZEESKAEpoGCZ6isxDBY88+KIq8AkAKwy02IYBEAAOCMFB14FCCR+AAgAFBCxXXXhAAGEAAQAA==',
+					options: { size: 2 },
+					dialog: {
+						dialogue: {
+							dialogs: [
+								{
+									message: 'Santa isn\'t real!',
+									type: MessageType.NPC,
+								},
+								{
+									message: 'The gifts are from your parents',
+									type: MessageType.NPC,
+								},
+								{
+									message: 'Parents all over the world participate in the same conspiracy',
+									type: MessageType.NPC,
+								},
+								{
+									message: 'Santa in the mall is just a random dressed up guy',
+									type: MessageType.NPC,
+								},
+								{
+									message: 'Parents scare their kids with "coal gifts" to make them behave',
+									type: MessageType.NPC,
+								},
+								{
+									message: 'Milk is drank and cookies are eaten by your parents',
+									type: MessageType.NPC,
+								},
+								{
+									message: 'YOU ARE ON THE NAUGHTY LIST',
+									type: MessageType.NPCRed,
+								}
+							],
+							maxTime: 60,
+							minTime: 15,
+						},
+					},
+				}],
+				speed: 'walker',
+				doNotDespawn: true,
+				restrictedAreas: [restrictedAreas]
+			},
+			dropItems: 64,
+		},
+		additionalNpc: [
+			{
+				behavior: behaviorAdditionalEnemies,
+				spawnable: {
+					spawnables:[{
+						name: 'Dead Moroz',
+						info: 'IBOsz84gbNqx8v9qh4ZBc5h5q8+b1f//pQC63vg+PIv96p5maK4xQ4xmZmY5OTlKYdhBSmtdba/37aHDApAJADqEAgDwgAn4AAJAANAAFggGSGUMc5AACEwAJ+DYKWphMADYgKA58HvhGAEYoAamIYSnOcIJWwEMSEIIQBEAOKkIQgAAQRRLWzgABAA=',
+					}],
+					doNotDespawn: true,
+					speed:'sprinter'
+				},
+			},
+			{
+				behavior: behaviorAdditionalEnemies,
+				spawnable: {
+					doNotDespawn: true,
+					spawnables:[{
+						name: 'Santa Claws',
+						info: 'IBLPgoK5Kir/uLjfrQ1vISHIgINmZmaamppqHiP/6t2vXV396p5wHx//AACGLjOUPT337aHAlAfZAIABMAYhQgEAeMAE/BABIABoAAsEA0QEMVDCQ6IYCnhABMkAKzAgFsa1qsAh3TAA0igB6YhhCMYwRRLWxCEAQgABIABAAKGAsoQASAA=',
+					}],
+					speed:'sprinter'
+				},
+			},
+		],
+		rewardOnDamage: createRewardWithGifts(200, world, map),
+		// sign
+		cooldownActivated: entities.npcGrinchSpawn2,
+		cooldownSign: entities.npcGrinchSpawn1,
+
+		bigCooldown: 30,
+		smallCooldown: 15,
+		rubbishText: {
+			change: 0.5,
+			text: [
+				'HO HO HO',
+				'Can you believe it guys? Christmas!',
+				'-.-. -- -.-. ...-- -... ..-. ..-.',
+				'This text is moving do damn fast',
+				'The guy in the mall is a real Santa!',
+				'Santa is thankful for the cookies and the milk',
+				'Don\'t forget about the hard-working elves wrapping all the gifts!',
+				'Yellow snow is NOT frozen lemonade',
+				'Three stages of a man growing up: \n1. Enjoy Santa \n2. Don\'t believe in Santa \n3. Become Santa',
+				'- . .-. -. -.-. --- -.. .',
+				'I get coal under my tree each year, I wonder why.',
+				'Go and ruin some kid\'s holiday, tell them the truth!',
+				'.-. .- -- . -. --- --- -.. .-.. . ...',
+				'Never gonna gift you coal and hurt you',
+				'Who says "oh oh oh"? Santael Clauson',
+				'Why is Rudolph\'s nose red? To signal the planes flying around to prevent collisions',
+				'What do elves eat between their breaks? Santa-wiches',
+				'What does Santa eat for breakfast? Mistle-toast',
+				'DESTROY THE GHOULINCH',
+				'STOP READING',
+				'Screenshot is a great way to cheat the system',
+				'... - .-. .. .--. . ...',
+				'Bet you asked someone to provide all the text\nas it is too fast for you to read it',
+				'(Ping-Pong works for the Santa)',
+				'"Denying Santa should be made a federal crime" - Z',
+				'(You) are on the naughty list'
+			]
+		}
+	};
+
+	const giantAi = new GiantAI(106, 23, world, map, giantProps);
+
+	if (false) {
+		giantAi.destroy();
+	}
+	//################################################## Giant code end
 
 	const wallController = new WallController(world, map);
 	map.controllers.push(wallController);
@@ -2210,7 +2414,7 @@ export function createCopyMainMap(world: World): ServerMap {
 		add(toEt);
 		add(sign);
 
-		const spawnable: Spawnable = {
+		const spawnable: AutoSpawnable = {
 			spawnables: [
 				// add as many varianats as you want
 				{
@@ -2232,9 +2436,9 @@ export function createCopyMainMap(world: World): ServerMap {
 			speed: 'walker' // declare speed "sprinter" or "walker"
 		};
 
-		const behaviour: ChaserBehavior = {
-			onDespawnEntity: entities.enemyDespawn, // in case if it gets stuck it will despawn
-			onKillEntity: 	entities.enemyDeath,
+		const behaviour: AutoChaserBehavior = {
+			onDespawnEntity: entities.npcDespawn, // in case if it gets stuck it will despawn
+			onKillEntity: 	entities.npcDeathBlood,
 			onSpawnEntity: 	entities.landmineExplosion,
 			weapons: [wpnMeleeSledgehammer],
 			dropItems: [
@@ -2249,7 +2453,7 @@ export function createCopyMainMap(world: World): ServerMap {
 			overrideHealth: 250,
 			additionalDamage: 15,
 		};
-		const dc = new DeadlyChaseNPC(spawnable, map, world, behaviour);
+		const dc = new DeadlyChaseNPCAutoSpawnable(spawnable, map, world, behaviour);
 
 		// Ignore this function this is for faking player count in dev
 		const copy = dc.activate;
@@ -2261,19 +2465,19 @@ export function createCopyMainMap(world: World): ServerMap {
 		world.aiController!.add(dc);
 
 
-		const spawnable2: Spawnable = {
+		const spawnable2: AutoSpawnable = {
 			...spawnable,
 			speed: 'walker',
 			automaticArea: rect(130, 23, 5, 5),
 		};
 
-		const spawnable3: Spawnable = {
+		const spawnable3: AutoSpawnable = {
 			...spawnable,
 			speed: 'walker',
 			automaticArea: rect(164, 41, 15, 15),
 		};
 
-		const beahaviour2: ChaserBehavior = {
+		const beahaviour2: AutoChaserBehavior = {
 			...behaviour,
 			dropItems: [
 				// All chance should have sum 100
@@ -2352,14 +2556,14 @@ export function createCopyMainMap(world: World): ServerMap {
 			 });
 			add(selfTrade);
 		}
-		world.aiController!.add(new DeadlyChaseNPC(spawnable2, map, world, beahaviour2));
-		world.aiController!.add(new DeadlyChaseNPC(spawnable3, map, world, beahaviour2));
+		world.aiController!.add(new DeadlyChaseNPCAutoSpawnable(spawnable2, map, world, beahaviour2));
+		world.aiController!.add(new DeadlyChaseNPCAutoSpawnable(spawnable3, map, world, beahaviour2));
 
 
 		if (DEVELOPMENT) {
 			const xx = 57;
 			const yy = 140;
-			const max= 10;
+			const max = 10;
 			const step = 0.5;
 			for (let x = xx; x < xx + max; x += step) {
 				for (let y = yy; y < yy + max; y += step) {

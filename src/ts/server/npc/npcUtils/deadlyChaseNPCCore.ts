@@ -1,15 +1,15 @@
 import { last, random, sample } from 'lodash';
 import { isEntityColliding } from '../../../common/collision';
-import { MAX_HEALTH, MINUTE, PONY_SPEED_SPRINT, PONY_SPEED_TROT, PONY_SPEED_WALK, REGION_SIZE, SECOND } from '../../../common/constants';
+import { HOUR, MAX_HEALTH, MINUTE, PONY_SPEED_SPRINT, PONY_SPEED_TROT, PONY_SPEED_WALK, REGION_SIZE, SECOND } from '../../../common/constants';
 import { encodeExpression } from '../../../common/encoders/expressionEncoder';
 import * as entities from '../../../common/entities';
-import { spawnPole, trigger1x1 } from '../../../common/entities';
 import { isFacingRight } from '../../../common/entityUtils';
-import { Action, CreateEntityMethod, CreateInventoryItem, CreateMirrorEntity, EntityFlags, Expression, InventoryItem, Point, Rect, WeaponDescription } from '../../../common/interfaces';
-import { rect } from '../../../common/rect';
-import { /*attachDebugMethod,*/ clamp, distance, distanceXY, point, pushUniq, randomPoint, removeItem, times } from '../../../common/utils';
+import { Action, CreateEntityMethod, CreateInventoryItem, CreateMirrorEntity, EntityFlags, Expression, InventoryItem, Point, PonyOptions, Rect, WeaponDescription } from '../../../common/interfaces';
+import { /*attachDebugMethod,*/ clamp, distance, distanceXY, point, pointInRect, pushUniq, removeItem, shuffle, times } from '../../../common/utils';
+import { getRegionGlobal } from '../../../common/worldMap';
 import { encryptInfo } from '../../characterUtils';
 import { AI } from '../../controllers/aiController';
+import { createRandomDialogue, createSpeechDialogue, DialogHandler, RandomDialogueOptions, SpeechDialogOptions } from '../../dialogues';
 import { fixPosition, moveTowards, sendAction, setEntityName, stopMoving } from '../../entityUtils';
 import { dropInventoryItem } from '../../inventoryServerUtils';
 import { holdItem } from '../../playerUtils';
@@ -19,6 +19,14 @@ import { World } from '../../world';
 import { createNpcHealthHandler } from './npcUtils';
 import { PathFinder } from './pathFinder';
 
+
+interface SpeechDialog {
+	speech?: Omit<SpeechDialogOptions, 'entity'>;
+}
+
+interface Dialog {
+	dialogue?: Omit<RandomDialogueOptions, 'entity'>;
+}
 
 export interface DropItem {
 	inv: CreateInventoryItem,
@@ -30,20 +38,16 @@ export interface SpawnableEntity {
 	name: string;
 	info: string;
 	expression?: Expression;
+	options?: PonyOptions,
+	dialog?: SpeechDialog & Dialog;
 }
 
 export interface Spawnable {
-	spawnables: SpawnableEntity[];
-	automaticArea?: Rect;
-	spawnSafe?: Point;
-	triggerSafe?: Point;
 	speed: 'trotter' | 'sprinter' | 'walker';
-	predefinedTriggers?: (PointWithTrigger)[];
-	predefinedSpawns?: (Point)[];
-	predefinedDespawnTriggers?: (PointWithTrigger)[];
-	predefinedTriggersWithSpawns?: predefinedTriggersWithSpawn[];
+	doNotDespawn?: boolean ;
+	spawnables: SpawnableEntity[];
 	boundary?: Rect;
-	defaultTrigger?: CreateEntityMethod;
+	restrictedAreas?: Rect[];
 }
 
 export interface ChaserBehavior {
@@ -57,30 +61,17 @@ export interface ChaserBehavior {
 	onSpawnEntity: CreateEntityMethod;
 	onDespawnEntity: CreateMirrorEntity;
 	onKillEntity: CreateMirrorEntity;
-	respawnTime: number;
-	despawnRespawnTime?: number;
+	killableConfig?: {
+		hitboxRadius?: number;
+		landmineImmunity?: boolean
+	}
 }
 
-export interface PointWithTrigger extends Point {
-	trigger?: CreateEntityMethod;
-}
-
-export interface predefinedTriggersWithSpawn  {
-	triggers: PointWithTrigger[];
-	spawns: Point[]
-}
-
-
-export function createTriggerPoint(x: number, y: number, trigger: CreateEntityMethod) {
-	return { x, y, trigger };
-}
-
-export class DeadlyChaseNPC implements AI {
-	private readonly ATTEMPTS = 250;
+export class DeadlyChaseNPCCore implements AI {
+	protected readonly MAX_DISTANCE = REGION_SIZE * 3;
 	private readonly MAX_DAMAGE = 90;
-	private readonly MAX_HEALTH = 1000;
+	private readonly MAX_HEALTH = 0xFFFF;
 	private readonly MAX_LIFE_TIME = MINUTE * 10;
-	private readonly MAX_DISTANCE = REGION_SIZE * 3;
 	private readonly UNSTUCK_RANGE = 4;
 	private readonly ATTACK_RANGE = 2;
 	private readonly MOVE_DISTANCE = 0.8;
@@ -93,15 +84,13 @@ export class DeadlyChaseNPC implements AI {
 	private readonly UNSUCCEFULL_PATH_ATTEMPTS = 10;
 	private readonly pathFinderRate: number;
 	private readonly speed: number;
-	private readonly defaultTrigger = trigger1x1;
+	protected generatedDropItems: (() => InventoryItem)[] = [];
+	protected entity?: KillableServerEntity;
+	protected target?: IClient;
 	private pathFindFailed = 0;
 	private _active = false;
 	private _running = false;
-	private triggers: ServerEntity[] = [];
-	private despawnTriggers: ServerEntity[] = [];
 	private timeout?: NodeJS.Timeout;
-	private entity?: KillableServerEntity;
-	private target?: IClient;
 	private lastAttack = 0;
 	private nextClientAttempt = 0;
 	private nextPathTime = 0;
@@ -109,14 +98,13 @@ export class DeadlyChaseNPC implements AI {
 	private lastX = 0;
 	private lastY = 0;
 	private stuckCounter = 0;
-	private area?: Rect;
 	private selectedWeapon: WeaponDescription;
 	private automaticallyDespawn?: NodeJS.Timeout;
-	private generatedDropItems: (() => InventoryItem)[] = [];
 	private getPlayerCount: () => number = () => 0;
+	private dialogHandler?: DialogHandler;
+	private suspended = false;
 
-	constructor(private spawnable: Spawnable, private serverMap: ServerMap, private world: World, private behavior: ChaserBehavior) {
-		this.area = spawnable.automaticArea;
+	constructor(protected spawnable: Spawnable, protected serverMap: ServerMap, protected world: World, protected behavior: ChaserBehavior) {
 		this.selectedWeapon = sample(behavior.weapons)!;
 		switch(this.spawnable.speed) {
 			case 'sprinter': {
@@ -135,32 +123,11 @@ export class DeadlyChaseNPC implements AI {
 				break;
 			}
 		}
-		if (spawnable.defaultTrigger) {
-			this.defaultTrigger = spawnable.defaultTrigger;
-		}
 
 		if (behavior.weapons.find((e => !e))) {
 			throw new Error('Missing weapon');
 		}
 
-		if (!spawnable.automaticArea && (!spawnable.predefinedTriggers?.length || !spawnable.predefinedSpawns?.length) && !spawnable.predefinedTriggersWithSpawns?.length) {
-			throw new Error('Missing entity area or predefined spawns');
-		}
-
-		if (!spawnable.predefinedTriggers?.length && !spawnable.triggerSafe && !spawnable.predefinedTriggersWithSpawns) {
-			throw new Error('Missing triggerSafe, predefined or predefinedTriggersWithSpawn');
-		}
-
-		if (!spawnable.predefinedSpawns?.length && !spawnable.spawnSafe && !spawnable.automaticArea && !spawnable.predefinedTriggersWithSpawns) {
-			throw new Error('Missing spawn safe, predefinedSpawns, automaticArea or predefinedTriggersWithSpawn');
-		}
-		if (spawnable.predefinedTriggersWithSpawns) {
-			for (const c of spawnable.predefinedTriggersWithSpawns) {
-				if (!c.spawns.length && !c.triggers) {
-					throw new Error('predefinedTriggersWithSpawn invalid');
-				}
-			}
-		}
 
 		if (behavior.dropItems) {
 			if (behavior.dropItems.length === 0) {
@@ -172,59 +139,21 @@ export class DeadlyChaseNPC implements AI {
 					const fn = () => inv(amount || 1);
 					times(chance, () => this.generatedDropItems.push(fn));
 				}
-				this.generatedDropItems.sort(() => Math.random() > 0.5 ? 1 : -1);
+				shuffle(this.generatedDropItems);
 			}
 		}
 
-		if (DEVELOPMENT) {
-			if (this.spawnable.predefinedSpawns) {
-				for (const { x, y } of this.spawnable.predefinedSpawns) {
-					const spawn = world.addEntity(spawnPole(x, y), serverMap);
-					setEntityName(spawn, `Predefined spawn`);
-				}
-			}
-
-			if (this.spawnable.boundary) {
-				const x =  this.spawnable.boundary.x;
-				const y =  this.spawnable.boundary.y;
-				const w =  this.spawnable.boundary.x + this.spawnable.boundary.w;
-				const h =  this.spawnable.boundary.y + this.spawnable.boundary.h;
-				const ets: ServerEntity[] = [];
-				for (let i = x; i < w; i += 1) {
-					ets.push(world.addEntity(spawnPole(i, y), serverMap));
-				}
-				for (let i = y; i < h; i += 1) {
-					ets.push(world.addEntity(spawnPole(x, i), serverMap));
-				}
-				for (let i = x; i < w; i += 1) {
-					ets.push(world.addEntity(spawnPole(i, h), serverMap));
-				}
-				for (let i = y; i < h; i += 1) {
-					ets.push(world.addEntity(spawnPole(w, i), serverMap));
-				}
-				ets.forEach(e => setEntityName(e, `Entity boundary`));
-			}
-			if (this.area) {
-				[
-					world.addEntity(spawnPole(this.area!.x, this.area!.y), serverMap),
-					world.addEntity(spawnPole(this.area!.x + this.area!.w, this.area!.y), serverMap),
-					world.addEntity(spawnPole(this.area!.x, this.area!.y + this.area!.h), serverMap),
-					world.addEntity(spawnPole(this.area!.x + this.area!.w, this.area!.y + this.area!.h), serverMap),
-				].forEach(e => setEntityName(e, `Entity spawn anchor`));
-			}
-		}
-		//attachDebugMethod('chaser', this);
 	}
 
-	private add(entity: ServerEntity) {
+	protected add(entity: ServerEntity) {
 		return this.world.addEntity(entity, this.serverMap);
 	}
 
-	private remove(entity: ServerEntity) {
+	protected remove(entity: ServerEntity) {
 		return this.world.removeEntity(entity, this.serverMap);
 	}
 
-	private addNPCtoMap(npc: ServerEntity) {
+	protected addNPCtoMap(npc: NPC) {
 		this.removeNPCfromMap();
 		this._running = true;
 		this.nextClientAttempt = 0;
@@ -237,34 +166,32 @@ export class DeadlyChaseNPC implements AI {
 			maxHealth = clamp(Math.round(newMaxHealth), 0, this.MAX_HEALTH);
 		}
 
-		const killable = createNpcHealthHandler(npc, this.onHurt, this.onDeath, maxHealth);
+		const killable = createNpcHealthHandler(npc, (damage, client) => this.onHurt(damage, client), (client) => this.onDeath(client), maxHealth);
 		this.entity = killable;
+		if (this.behavior.killableConfig) {
+			this.entity.hitboxRadius = this.behavior.killableConfig.hitboxRadius;
+			this.entity.landmineImmunity = this.behavior.killableConfig.landmineImmunity;
+		}
+
 		pushUniq(this.serverMap.killable, killable);
 		this.add(killable);
-		if (this.spawnable.predefinedDespawnTriggers) {
-			for (const { x, y, trigger} of this.spawnable.predefinedDespawnTriggers) {
-				const triggerMethod = trigger || this.defaultTrigger;
-				const despawnTrigger = this.add(triggerMethod(x, y));
-				this.despawnTriggers.push(despawnTrigger);
-				despawnTrigger.trigger = this.despawnTrigger;
-			}
+		if (this.spawnable.doNotDespawn) {
+			this.automaticallyDespawn = setTimeout(() => this.despawn(), HOUR);
+		} else {
+			this.automaticallyDespawn = setTimeout(() => this.despawn(), this.MAX_LIFE_TIME);
+
 		}
-		this.automaticallyDespawn = setTimeout(this.despawn, this.MAX_LIFE_TIME);
 	}
 
-	private removeNPCfromMap() {
+	protected removeNPCfromMap() {
 		this._running = false;
 		this.clearAutomaticallyDespawnTimeout();
 		if (this.entity) {
 			this.remove(this.entity);
 			removeItem(this.serverMap.killable, this.entity);
 			this.entity = undefined;
+			this.dialogHandler = undefined;
 		}
-		for (const trigger of this.despawnTriggers) {
-			this.remove(trigger);
-		}
-		this.despawnTriggers = [] ;
-
 		this.target = undefined;
 		this.waypoints = [];
 	}
@@ -276,14 +203,7 @@ export class DeadlyChaseNPC implements AI {
 		}
 	}
 
-	private despawnTrigger = (_target: ServerEntity, client: IClient) => {
-		if (this.target === client) {
-			this.despawn();
-		}
-	};
-
-
-	private onHurt = (client?: IClient) => {
+	protected onHurt(_damage: number, client?: IClient) {
 		if (client && this.entity) {
 			if (!this.target) {
 				this.target = client;
@@ -296,7 +216,7 @@ export class DeadlyChaseNPC implements AI {
 		}
 	}
 
-	private onDeath = (client?: IClient) => {
+	protected onDeath(client?: IClient) {
 		if (this.entity) {
 			const right = isFacingRight(this.entity);
 			const kEntity = right ? this.behavior.onKillEntity.mirrored : this.behavior.onKillEntity;
@@ -305,129 +225,80 @@ export class DeadlyChaseNPC implements AI {
 				this.remove(deSpawnEntity);
 			}, SECOND);
 
-			if (client && this.generatedDropItems.length) { // Will not drop if entity wasn't killed by player (ex landmine)
-				const dropItem = sample(this.generatedDropItems)!;
-				if (dropItem) {
-					dropInventoryItem(dropItem(), this.entity.x, this.entity.y, this.world, this.serverMap);
-				}
-			}
+			this.dropItemsOnDeath(this.entity.x, this.entity.y, client);
 		}
 		this.reset();
 	}
-
-	private spawnTriggers() {
-		if (this.spawnable.predefinedTriggersWithSpawns && this.spawnable.predefinedTriggersWithSpawns.length) {
-			for (const { triggers, spawns } of this.spawnable.predefinedTriggersWithSpawns) {
-				for (const triggerObj of triggers) {
-					const triggerMethod = triggerObj?.trigger || this.defaultTrigger;
-					const serverEntity = this.add(triggerMethod(triggerObj.x, triggerObj.y));
-					serverEntity.trigger = (_, client) => {
-						if	(client.shadowed)
-							return;
-						const closest = spawns.sort((a, b) => distance(client.pony, a) > distance(client.pony, b) ? 1 : -1)[0];
-						this.removeTriggers();
-						this.actualSpawn(client, closest.x, closest.y);
-					};
-					this.triggers.push(serverEntity);
-				}
-			}
-		} else if (this.spawnable.predefinedTriggers && this.spawnable.predefinedTriggers.length) {
-			for (const { x, y, trigger } of this.spawnable.predefinedTriggers) {
-				const triggerMethod = trigger || this.defaultTrigger;
-				const serverEntity = this.add(triggerMethod(x,y));
-				serverEntity.trigger = this.spawn;
-				this.triggers.push(serverEntity);
-			}
-		} else {
-			const m = 3;
-			const triggerCount = Math.ceil((this.area!.h / m + this.area!.h / m) || 1);
-			for (let i = 0; i < this.ATTEMPTS && triggerCount > this.triggers.length ; i++) {
-				const { x, y } = randomPoint(this.area!);
-				if (!isEntityColliding(x + 0.5, y + 0.5, this.serverMap, false)) {
-					const trigger = this.add(this.defaultTrigger(x,y));
-					trigger.trigger = this.spawn;
-					this.triggers.push(trigger);
-				}
-			}
-			if (this.triggers.length === 0) {
-				const trigger = this.add(this.defaultTrigger(this.spawnable.triggerSafe!.x, this.spawnable.triggerSafe!.y));
-				trigger.trigger = this.spawn;
-				this.triggers.push(trigger);
+	protected dropItemsOnDeath(x: number, y: number, client?: IClient) {
+		if (client && this.generatedDropItems.length) { // Will not drop if entity wasn't killed by player (ex landmine)
+			const dropItem = sample(this.generatedDropItems)!;
+			if (dropItem) {
+				dropInventoryItem(dropItem(), x, y, this.world, this.serverMap);
 			}
 		}
 	}
 
-	private clearTimeout = () => {
+	private clearTimeout() {
 		if (this.timeout) {
 			clearTimeout(this.timeout);
 		}
 	}
 
-	private setTimeout(fn: () => void, time: number) {
+	protected setTimeout(fn: () => void, time: number) {
 		this.clearTimeout();
 		this.timeout = setTimeout(fn, time);
 	}
 
-	private spawn = (_target: ServerEntity, client: IClient) => {
-		if	(client.shadowed)
-			return;
-		this.removeTriggers();
-		this.selectedWeapon = sample(this.behavior.weapons)!;
-		let x: number;
-		let y: number;
-
-		if (this.spawnable.predefinedSpawns && this.spawnable.predefinedSpawns.length) {
-			this.spawnable.predefinedSpawns.sort((a, b) => distance(a, client.pony) > distance(b, client.pony) ? 1 : -1);
-			const closest = this.spawnable.predefinedSpawns.filter(p => distance(p, client.pony) < 5);
-			if (closest.length) {
-				const random = sample(closest)!;
-				x = random.x;
-				y = random.y;
-			} else {
-				const first = this.spawnable.predefinedSpawns[0];
-				x = first.x;
-				y = first.y;
-			}
-		} else {
-			const s = this.spawnable.spawnSafe!;
-			x = s?.x || client.pony.x;
-			y = s?.y || client.pony.y;
-			const a = 5;
-			const area = this.area || rect(client.pony.x - a, client.pony.y - a, a * 2, a * 2);
-			for (let i = 0; i < this.ATTEMPTS ; i++) {
-				const s = randomPoint(area);
-				if(!isEntityColliding(s.x, s.y, this.serverMap, false)) {
-					x = s.x;
-					y = s.y;
-					break;
-				}
-			}
+	handleAutoSpawn(x: number, y: number): boolean {
+		const region = getRegionGlobal(this.serverMap, x, y);
+		const targets = [...region.clients]
+			.sort((a,b) => distanceXY(x, y, a.pony.x, a.pony.y) > distanceXY(x, y, b.pony.x, b.pony.y) ? 1 : -1)
+			.filter(e => !e.isSwitchingMap && !e.dead && (distanceXY(e.pony.x, e.pony.y, x, y) < this.MAX_DISTANCE) && (this.spawnable.boundary ? pointInRect(e.pony.x, e.pony.y, this.spawnable.boundary) : true));
+		if (targets && targets[0]) {
+			this.spawn(targets[0], x, y);
+			return true;
 		}
-		this.actualSpawn(client, x, y);
+		return false;
 	}
-	private actualSpawn(client: IClient, x: number, y: number) {
-		const START_TIME = SECOND;
-		const { name, info, expression } = sample(this.spawnable.spawnables)!;
 
+	spawn(target: IClient, x: number, y: number) {
+		const START_TIME = SECOND;
+		const { name, info, expression, dialog , options = {} } = sample(this.spawnable.spawnables)!;
+
+		this.selectedWeapon = sample(this.behavior.weapons)!;
 		const spawnEntity = this.add(this.behavior.onSpawnEntity(x, y));
 		const entity = entities.pony(x, y) as NPC;
 		entity.flags |= EntityFlags.NPC;
 		entity.encryptedInfoSafe = encryptInfo(info);
-		entity.options = { npc: true, hold: this.selectedWeapon.type};
+		entity.options = { npc: true, hold: this.selectedWeapon.type, ...options};
 		if (expression) {
 			entity.options.expr = encodeExpression(expression);
 		}
 		setEntityName(entity, name);
 		holdItem(entity, this.selectedWeapon.type);
 		setTimeout(() => this.remove(spawnEntity), START_TIME * 0.5);
+		if (dialog) {
+			if (dialog.speech) {
+				this.dialogHandler = createSpeechDialogue({
+					...dialog.speech,
+					entity,
+				});
+			} else if (dialog.dialogue) {
+				this.dialogHandler = createRandomDialogue({
+					...dialog.dialogue,
+					entity,
+				});
+			}
+		}
 
 		this.setTimeout(() => {
 			this.addNPCtoMap(entity);
 			this.lastX = entity.x;
 			this.lastY = entity.y;
-			this.target = client;
+			this.target = target;
 		}, START_TIME * 0.5);
 	}
+
 
 	private validateTarget(now: number) {
 		if (this.target && this.entity) {
@@ -480,13 +351,6 @@ export class DeadlyChaseNPC implements AI {
 		}
 	}
 
-	private removeTriggers() {
-		while(this.triggers.length) {
-			const trigger = this.triggers.pop()!;
-			this.remove(trigger);
-		}
-	}
-
 	private hurtPlayerIfInRange(now: number) {
 		if(this.target && this.entity) {
 			const dist = distance(this.target.pony, this.entity);
@@ -495,49 +359,54 @@ export class DeadlyChaseNPC implements AI {
 			}
 		}
 	}
-	private findNextSuitableTarget(region: ServerRegion) {
+	protected findNextSuitableTargets(region: ServerRegion) {
 		return [...region.clients]
 			.sort((a,b) => distance(this.entity!, a.pony) > distance(this.entity!, b.pony) ? 1 : -1)
-			.filter(e => !e.isSwitchingMap && !e.dead && (distance(e.pony, this.entity!) < this.MAX_DISTANCE) && (this.spawnable.boundary ? this.isInbounds(e.pony, this.spawnable.boundary) : true));
+			.filter(e => !e.isSwitchingMap &&
+				!e.dead && (distance(e.pony, this.entity!) < this.MAX_DISTANCE) &&
+				(this.spawnable.boundary ? pointInRect(e.pony.x, e.pony.y, this.spawnable.boundary) : true) &&
+				(this.spawnable.restrictedAreas ? !this.spawnable.restrictedAreas.some(r => pointInRect(e.pony.x, e.pony.y, r)) : true));
 	}
 
-	private findNextIfNeeded(random = false) {
-		if (!this.target && this.entity && this.entity.region || this.spawnable.boundary && this.target && this.entity && this.entity.region && !this.isInbounds(this.target.pony, this.spawnable.boundary)) {
+	private findNextIfNeeded(now: number, random = false) {
+		if (!this.target && this.entity && this.entity.region || this.spawnable.boundary && this.target && this.entity && this.entity.region && !pointInRect(this.target.pony.x, this.target.pony.y, this.spawnable.boundary)) {
 
-			const inRange = this.findNextSuitableTarget(this.entity.region);
+			const inRange = this.findNextSuitableTargets(this.entity.region);
 			const closest = random ? sample(inRange) : inRange[0];
 			if (closest) {
 				this.target = closest;
 				this.nextClientAttempt = 0;
 			} else {
+				if (this.spawnable.doNotDespawn) {
+					stopMoving(this.entity, now);
+				}
 				this.nextClientAttempt++;
 			}
 		} else {
 			this.nextClientAttempt = 0;
 		}
 	}
-	reset(despawn = false) {
-		this.removeTriggers();
+
+	reset() {
 		this.removeNPCfromMap();
 		this.target = undefined;
 		this.nextClientAttempt = 0;
 		this.stuckCounter = 0;
 		this.pathFindFailed = 0;
 		this.clearTimeout();
-		this.setTimeout(() => {
-			this.spawnTriggers();
-		}, despawn ? this.behavior.despawnRespawnTime || this.behavior.respawnTime : this.behavior.respawnTime);
 	}
 
 	private despawnIfNeeded(): boolean {
-		if (this.nextClientAttempt > this.ATTEMPTS_TO_FIX_NEXT || this.stuckCounter > this.UNSTUCK_AT || this.pathFindFailed > this.UNSUCCEFULL_PATH_ATTEMPTS) {
-			this.despawn();
-			return true;
+		if (!this.spawnable.doNotDespawn) {
+			if (this.nextClientAttempt > this.ATTEMPTS_TO_FIX_NEXT || this.stuckCounter > this.UNSTUCK_AT || this.pathFindFailed > this.UNSUCCEFULL_PATH_ATTEMPTS) {
+				this.despawn();
+				return true;
+			}
 		}
 		return false;
 	}
 
-	private despawn = () => {
+	despawn() {
 		if (this.entity) {
 			const right = isFacingRight(this.entity);
 			const despawnEnt = right ? this.behavior.onDespawnEntity.mirrored : this.behavior.onDespawnEntity;
@@ -546,7 +415,7 @@ export class DeadlyChaseNPC implements AI {
 				this.remove(deSpawnEntity);
 			}, SECOND);
 		}
-		this.reset(true);
+		this.reset();
 	}
 
 	private slowlyApproach(now: number) {
@@ -565,22 +434,8 @@ export class DeadlyChaseNPC implements AI {
 		}
 		return false;
 	}
-
-	private isInbounds(point: Point, rect: Rect) {
-		const x = rect.x;
-		const y = rect.y;
-		const w = x + rect.w;
-		const h = y + rect.h;
-
-		if (point.x < x || point.y < y || point.x > w || point.y > h) {
-			return false;
-		}
-		return true;
-	}
-
 	private checkBoundary(now: number): boolean {
-
-		if (this.spawnable.boundary && this.entity && !this.isInbounds(this.entity, this.spawnable.boundary)) {
+		if (this.spawnable.boundary && this.entity && !pointInRect(this.entity.x, this.entity.y, this.spawnable.boundary)) {
 			stopMoving(this.entity, now);
 			this.stuckCounter++;
 			this.waypoints = [];
@@ -640,7 +495,7 @@ export class DeadlyChaseNPC implements AI {
 							}
 						}
 					}
-					points.sort(() => Math.random() > 0.5 ? 1 : -1);
+					shuffle(points);
 					for (const { x, y } of points) {
 						if (!isEntityColliding(x, y, this.serverMap, false)){
 							fixPosition(this.entity, this.serverMap, x, y, false);
@@ -662,7 +517,7 @@ export class DeadlyChaseNPC implements AI {
 			if (this.target && this.entity) {
 				const dist = distance(this.target.pony, this.entity);
 				if (dist > this.MOVE_DISTANCE) {
-					const pathFinder = new PathFinder(this.serverMap, this.entity, this.target.pony);
+					const pathFinder = new PathFinder(this.serverMap, this.entity, this.target.pony, this.spawnable.restrictedAreas);
 					pathFinder.find();
 					const waypoints = pathFinder.unsuccessful ? [] : pathFinder.trace();
 
@@ -678,7 +533,7 @@ export class DeadlyChaseNPC implements AI {
 						this.waypoints = [];
 						moveTowards(this.entity, this.target.pony.x, this.target.pony.y, dist < this.MOVE_DISTANCE ? PONY_SPEED_WALK : this.speed, now);
 						this.target = undefined;
-						this.findNextIfNeeded(true);
+						this.findNextIfNeeded(now, true);
 						return;
 					}
 				}
@@ -688,16 +543,23 @@ export class DeadlyChaseNPC implements AI {
 	}
 
 	tick(delta: number, now: number) {
+		if (this.suspended) {
+			return;
+		}
 		timingStart('DeadlyChaseNPC.tick()');
 		if (!this.entity || this.despawnIfNeeded())
 			return;
+
+		if (this.dialogHandler) {
+			this.dialogHandler.update(delta);
+		}
 
 		this.validateTarget(now);
 		if (this.checkBoundary(now)) {
 			timingEnd();
 			return;
 		}
-		this.findNextIfNeeded();
+		this.findNextIfNeeded(now);
 		this.hurtPlayerIfInRange(now);
 		this.walk(delta, now);
 
@@ -705,20 +567,12 @@ export class DeadlyChaseNPC implements AI {
 		this.lastY = this.entity.y;
 		timingEnd();
 	}
-
 	activate(getPlayerCount: (serverMap: ServerMap) => number) {
 		this.getPlayerCount = () => getPlayerCount(this.serverMap);
 		this.deactivate();
 		this._active = true;
-		this.spawnTriggers();
 	}
-
 	deactivate() {
-		this.removeTriggers();
-		for (const trigger of this.despawnTriggers) {
-			this.remove(trigger);
-		}
-		this.despawnTriggers = [];
 		this.removeNPCfromMap();
 		this.clearTimeout();
 		this._active = false;
@@ -726,9 +580,19 @@ export class DeadlyChaseNPC implements AI {
 	get running() {
 		return this._running;
 	}
-
 	get active() {
 		return this._active;
 	}
-
+	get killableNPC() {
+		return this.entity;
+	}
+	suspend(now: number = Date.now()) {
+		if (this.entity) {
+			stopMoving(this.entity, now);
+		}
+		this.suspended = true;
+	}
+	resume() {
+		this.suspended = false;
+	}
 }

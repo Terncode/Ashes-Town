@@ -307,10 +307,10 @@ export function handleItemDrop(client: IClient, invItem: InventoryItem, world: W
 	return true;
 }
 
-export function dropInventoryItem(invItem: InventoryItem, x: number, y: number, world: World, map: ServerMap, flying?: Flying) {
+export function dropInventoryItem(invItem: InventoryItem, x: number, y: number, world: World, map: ServerMap, flying?: Flying, merge = true) {
 	const p = point(x, y);
 	const region = getRegionGlobal(map, x, y);
-	const existingItem = region.entities.find(e => e.type === item.type ? distance(p, e) < 1 : false);
+	const existingItem = merge ? region.entities.find(e => e.type === item.type ? distance(p, e) < 1 : false) : undefined;
 	let items: InventoryItem[] = [];
 	if (existingItem) {
 		clearTimeout(existingItem.despawnTimeout!);

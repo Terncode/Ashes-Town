@@ -5,7 +5,7 @@ import {
 	CreateEntityMethod, CreateEntity, EntityFlags, MixinEntity, EntityWorldState, defaultWorldState, ColorExtra, InteractAction, WallType, Season, CreateMirrorEntity, AnimatedRenderable,
 } from './interfaces';
 import { tileWidth, tileHeight, ENTITY_TYPE_LIMIT, WATER_FPS, PONY_TYPE, WATER_HEIGHT } from './constants';
-import { CLOUD_SHADOW_COLOR, WHITE } from './colors';
+import { CLOUD_SHADOW_COLOR, WHITE, YELLOW, GREEN, RED, PURPLE, BLUE } from './colors';
 import {
 	mixDrawSpider, setPaletteManager,
 	AnimatedRenderable1, collider, taperColliderSW, taperColliderNE, taperColliderSE,
@@ -258,6 +258,8 @@ export const npc = registerMix(n('npc'),
 	mixFlags(EntityFlags.Interactive));
 
 export const dummy = registerMix(n('dummy'));
+export const dummyMirror = createMirror(dummy, dummy);
+
 
 // triggers
 
@@ -1288,6 +1290,9 @@ export const wpnMeleeUniqueKrivbekhavi = doodad(n('wpn_melee_unique_krivbekhavi'
 
 export const wpnNPCGrippa = doodad(n('wpn_melee_npc_grippa'), sprites.grippa, 17, 3, 0, mixPickable(35, 38), mixLightSprite(sprites.light_grippa, 0x3cfe43ff, 17, 4));
 export const wpnNPCGhoulbite = registerMix(n('wpn_melee_npc_ghoulbite'));
+export const wpnNPCXmasTree = doodad(n('wpn_melee_npc_xmas_tree'), sprites.xmasTreeTiny_weapon, 0, 0, 0, mixPickable(-12, 32), mixLightSprite(sprites.light_xmasTreeTiny_weapon, 0x3cfe43ff, 0, 0), mixLight(0xe6d33afa, -19, -13, 130, 90));
+export const wpnNPCXmasTreeBig = doodad(n('wpn_melee_npc_xmas_tree_big'), sprites.xmasTreeTiny_weapon, 0, 0, 0, mixPickable(-12, 32), mixLight(0xe6d33afa, 24, 15, 320, 190));
+export const wpn999 = doodad(n('wpn999'), sprites.admin_banhammer, 0, 0, 0,	mixPickable(8, 31), mixLight(0xef0000fa, -17, -13, 100, 130));
 
 export const meleeBotGr = doodad(n('meleeBotGr'), sprites.wepmel_bottle_green, 6, 5, 0, mixPickable(27, 44));
 export const meleeBotGrSh = doodad(n('meleeBotGrSh'), sprites.wepmel_bottle_greenshattered, 6, 5, 0, mixPickable(27, 44));
@@ -2217,8 +2222,11 @@ function woodenFenceBeamV(name: string, sprite: PaletteRenderable, spriteWinter:
 		mixOrder(2));
 }
 
-export const spawnPole = doodad(n('spawn-pole'), sprites.dev_pole, 2, 14, 0, mixFlags(EntityFlags.Debug));
-export const routePole = doodad(n('route-pole'), sprites.dev_pole, 2, 14, 1, mixFlags(EntityFlags.Debug));
+export const devPoleYellow = doodad(n('devPoleYellow'), sprites.dev_pole, 3, 14, 0, mixLightSprite(sprites.light_dev_pole, YELLOW, 3, 14), mixFlags(EntityFlags.Debug));
+export const devPoleRed = doodad(n('devPoleRed'), sprites.dev_pole, 3, 14, 1, mixLightSprite(sprites.light_dev_pole, RED, 3, 14), mixFlags(EntityFlags.Debug));
+export const devPolePurple = doodad(n('devPolePurple'), sprites.dev_pole, 3, 14, 2, mixLightSprite(sprites.light_dev_pole, PURPLE, 3, 14), mixFlags(EntityFlags.Debug));
+export const devPoleBlue = doodad(n('devPoleBlue'), sprites.dev_pole, 3, 14, 3, mixLightSprite(sprites.light_dev_pole, BLUE, 3, 14), mixFlags(EntityFlags.Debug));
+export const devPoleGreen = doodad(n('devPoleGreen'), sprites.dev_pole, 3, 14, 4, mixLightSprite(sprites.light_dev_pole, GREEN, 3, 14), mixFlags(EntityFlags.Debug));
 
 export const woodenFencePole1 = woodenFencePole(n('wooden-fence-pole-1'),
 	sprites.wooden_fence_pole1, sprites.wooden_fence_winter_pole1);
@@ -2509,7 +2517,7 @@ export const gift4NoCol = doodad(n('gift4NoCol'), sprites.gift_1, 7, 12, 2);
 
 export const gift5 = doodad(n('gift-5'), sprites.gift_1, giftOffsetX, giftOffsetY, 0,
 	giftInteractive,
-	giftPickable, 
+	giftPickable,
 	mixFlags(EntityFlags.Usable), giftCol);
 
 export const gift6 = doodad(n('gift-6'), sprites.gift_2, giftOffsetX, giftOffsetY, 0,
@@ -7015,6 +7023,10 @@ export const snowflake1 = doodad(n('snowflake1'), sprites.snow_snowflake1, 0, 20
 export const snowflake2 = doodad(n('snowflake2'), sprites.snow_snowflake2, 0, 200, 0, mixFlags(EntityFlags.StaticY));
 export const snowflake3 = doodad(n('snowflake3'), sprites.snow_snowflake3, 0, 200, 0, mixFlags(EntityFlags.StaticY));
 
+export const snowflakeGroup1 = doodad(n('snowflake-group1'), sprites.snow_snowflakeGroup1, 0, 200, 0, mixFlags(EntityFlags.StaticY));
+// export const snowflakeGroup2 = doodad(n('snowflake-group2'), sprites.snow_snowflakeGroup2, 0, 200, 0, mixFlags(EntityFlags.StaticY));
+// export const snowflakeGroup3 = doodad(n('snowflake-group3'), sprites.snow_snowflakeGroup3, 0, 200, 0, mixFlags(EntityFlags.StaticY));
+
 export const deadSpritebotHead = doodad(n('deadSpritebotHead'), sprites.halloween2_spritebothead, 11, 21, 0, mixColliderRect(-18, -10, 40, 11));
 export const deadSpritebot1 = doodad(n('deadSpritebot1'), sprites.halloween2_spritebot1, 0, 34, 0, mixColliderRect(-5, -10, 38, 15), mixOrder(1));
 export const deadSpritebot2 = doodad(n('deadSpritebot2'), sprites.halloween2_spritebot2, 0, -6, 0);
@@ -7095,21 +7107,27 @@ export const deathgripDespawn = createMirror(
 	registerMix(n('deathgripDespawn-m'), mixAnimation(sprites.deathgrip_spawn, 30, 22, 49, { animations: [deathgripFramesDespawn], repeat: false, lightSprite: sprites.light_deathgrip_spawn, flipped: true })),
 );
 
-export const enemySpawn = registerMix(n('enemySpawn'),
-	mixAnimation(sprites.enemy_spawn, 18, 20, 46, { animations: [enemyFramesSpawn], repeat: false, color:0x000000ff }));
-export const enemySewersGhoulsSpawn = registerMix(n('enemySewersGhoulsSpawn'),
-	mixAnimation(sprites.enemy_spawn, 18, 20, 46, { animations: [enemyFramesSpawn], repeat: false, color:0x377031ff, lightSprite: sprites.light_enemy_spawn }));
-export const enemyDeath = createMirror(
-	registerMix(n('enemyDeath'), mixAnimation(sprites.enemy_death, 18, 23, 51, { repeat: false })),
-	registerMix(n('enemyDeath-m'), mixAnimation(sprites.enemy_death, 18, 23, 51, { repeat: false, flipped: true }))
+export const npcSpawn = registerMix(n('npcSpawn'),
+	mixAnimation(sprites.npc_spawn, 18, 20, 46, { animations: [enemyFramesSpawn], repeat: false }));
+export const npcSpawnBlack = registerMix(n('npcSpawnBlack'),
+	mixAnimation(sprites.npc_spawn, 18, 20, 46, { animations: [enemyFramesSpawn], repeat: false, color:0x000000ff }));
+export const npcSpawnGreen = registerMix(n('npcSpawnGreen'),
+	mixAnimation(sprites.npc_spawn, 18, 20, 46, { animations: [enemyFramesSpawn], repeat: false, color:0x377031ff, lightSprite: sprites.light_enemy_spawn }));
+export const npcDeathBlood = createMirror(
+	registerMix(n('npcDeathBlood'), mixAnimation(sprites.npc_deathBlood, 18, 23, 51, { repeat: false })),
+	registerMix(n('npcDeathBlood-m'), mixAnimation(sprites.npc_deathBlood, 18, 23, 51, { repeat: false, flipped: true }))
 );
-export const enemyDespawn = createMirror(
-	registerMix(n('enemyDespawn'), mixAnimation(sprites.enemy_spawn, 18, 20, 46, { animations: [enemyFramesDespawn], repeat: false, color:0x000000ff })),
-	registerMix(n('enemyDespawn-m'), mixAnimation(sprites.enemy_spawn, 18, 20, 46, { animations: [enemyFramesDespawn], repeat: false, color:0x000000ff, flipped: true }))
+export const npcDeathSnow = createMirror(
+	registerMix(n('npcDeathSnow'), mixAnimation(sprites.npc_deathSnow, 13, 14, 46, { repeat: false })),
+	registerMix(n('npcDeathSnow-m'), mixAnimation(sprites.npc_deathSnow, 13, 14, 46, { repeat: false, flipped: true }))
 );
-export const enemySewersGhoulsDespawn = createMirror(
-	registerMix(n('enemySewersGhoulsDespawn'), mixAnimation(sprites.enemy_spawn, 18, 20, 46, { animations: [enemyFramesDespawn], repeat: false, color:0x377031ff, lightSprite: sprites.light_enemy_spawn })),
-	registerMix(n('enemySewersGhoulsDespawn-m'), mixAnimation(sprites.enemy_spawn, 18, 20, 46, { animations: [enemyFramesDespawn], repeat: false, color:0x377031ff, lightSprite: sprites.light_enemy_spawn, flipped: true }))
+export const npcDespawn = createMirror(
+	registerMix(n('npcDespawn'), mixAnimation(sprites.npc_spawn, 18, 20, 46, { animations: [enemyFramesDespawn], repeat: false, color:0x000000ff })),
+	registerMix(n('npcDespawn-m'), mixAnimation(sprites.npc_spawn, 18, 20, 46, { animations: [enemyFramesDespawn], repeat: false, color:0x000000ff, flipped: true }))
+);
+export const npcDespawnGreen = createMirror(
+	registerMix(n('npcDespawnGreen'), mixAnimation(sprites.npc_spawn, 18, 20, 46, { animations: [enemyFramesDespawn], repeat: false, color:0x377031ff, lightSprite: sprites.light_enemy_spawn })),
+	registerMix(n('npcDespawnGreen-m'), mixAnimation(sprites.npc_spawn, 18, 20, 46, { animations: [enemyFramesDespawn], repeat: false, color:0x377031ff, lightSprite: sprites.light_enemy_spawn, flipped: true }))
 );
 
 export const bedBunk1Left = doodad(n('bedBunk1Left'), sprites.bed_bunk1left, 38, 34, 0, mixColliderRect(-49, -2, 96, 33));
@@ -8431,7 +8449,42 @@ export const gunShotSmall2: CreateMirrorEntity = createMirror(
 	registerMix(n('gunShotSmall2-m'), mixAnimation(sprites.gunshots_small2, 16, 11, 32, {lightSprite: sprites.light_gunShot_small2, repeat: false, flipped: true}), gunshotSmallLight),
 );
 
+export const enum npcAttackJumpingAnim {
+	npcAttackJumpingFrames = 0,
+}
+const npcAttackJumpingFrames = [ 22, 22, 22, 22, 22, 22, 22, 22, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22 ];
+const npcAttackLandingAttackFrames = [1, 2, 3, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 11, 11, 12, 12, 12, 12, 13, 13, 13, 13, 13, 14, 14, 14, 14, 14, 15]
+export const npcAttackLanding = registerMix(n('npcAttackLanding'),
+	mixAnimation(sprites.npc_attackLanding, 70, 225, 168, {
+		repeat: false,
+		//lightSprite: sprites.light_landmineExplosion,
+		animations: [npcAttackLandingAttackFrames],
+	}));
+export const npcAttackJumping = registerMix(n('npcAttackJumping'),
+	mixAnimation(sprites.npc_attackJumping, 15, 26, 26, {
+		repeat: false,
+		animations: [npcAttackJumpingFrames],
+	}));
+export const npcAttackLandingSnowCrash = registerMix(n('npcAttackLandingSnowCrash'),
+	mixAnimation(sprites.npc_attackLanding_snowCrash, 12, 16, 24, {
+		repeat: false
+	}));
+export const npcAttackJumpingTile = doodad(n('npcAttackJumpingTile'), sprites.npc_enemyGroundAttack, 0, -12, 0);
 
+
+export const enum npcGrinchDeathAnim {
+	npcGrinchDeathFrames = 0,
+}
+const npcGrinchDeathFrames = [ 1, 1, 1, 2, 3, 4, 5, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 8 ];
+export const npcGrinchSpawn1 = doodad(n('npcGrinchSpawn1'), sprites.xmasTreeTiny_grinchspawn, 10, 42, 0, mixColliderRounded(-18, -4, 36, 10, 5), mixLightSprite(sprites.light_grinchspawn, WHITE, 10, 42));
+export const npcGrinchSpawn2 = doodad(n('npcGrinchSpawn2'), sprites.xmasTreeTiny_grinchspawn2, 10, 42, 0, mixColliderRounded(-18, -4, 36, 10, 5));
+export const npcGrinchBag = doodad(n('npcGrinchBag'), sprites.grinchbag, 23, 14, 0, mixColliderRounded(-27, -7, 52, 16, 5));
+export const npcGrinchDeath = createMirror(
+	registerMix(n('npcGrinchDeath'), mixAnimation(sprites.npc_deathGrinch, 8, 20, 104, { repeat: false, animations: [npcGrinchDeathFrames] })),
+	registerMix(n('npcGrinchDeath-m'), mixAnimation(sprites.npc_deathGrinch, 8, 20, 104, { repeat: false, animations: [npcGrinchDeathFrames], flipped: true }))
+);
+export const tileTest = decal(n('tileTest'), sprites.dev_tile, 0); //decals are broken?
+export const tileTest2 = doodad(n('tileTest2'), sprites.dev_tile, 0, 0, 0);
 // Items that will render out of bounds on character editor. For these items canvas will resize its bounds to fit these items
 export const longHoldItems = new Set<number>();
 export const minLongSize = 310;

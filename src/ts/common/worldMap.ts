@@ -558,8 +558,7 @@ export function addOrRemoveFromEntityList(list: Entity[], entity: Entity, had: b
 export function updateEntitiesWithNames(map: WorldMap, hover: Point, player: Entity) {
 	for (let i = map.entitiesWithNames.length - 1; i >= 0; i--) {
 		const entity = map.entitiesWithNames[i];
-
-		if (!pickAny(entity, hover)) {
+		if (!entity.nameVisible && !pickAny(entity, hover)) {
 			map.entitiesWithNames.splice(i, 1);
 		}
 	}
@@ -578,7 +577,7 @@ export function updateEntitiesWithNames(map: WorldMap, hover: Point, player: Ent
 
 			if (region !== undefined) {
 				for (const e of region.entities) {
-					if (e.name !== undefined && pickAny(e, hover)) {
+					if (e.name !== undefined && (e.nameVisible || pickAny(e, hover))) {
 						if (e !== player) {
 							pushUniq(map.entitiesWithNames, e);
 						}

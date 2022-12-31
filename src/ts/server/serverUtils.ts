@@ -10,7 +10,7 @@ import { supporterData, isPastSupporter } from '../common/adminUtils';
 import { hasFlag, cloneDeep, formatISODate, removeItem } from '../common/utils';
 import * as paths from './paths';
 import { World } from './world';
-import { deathgripGhost, getEntityType, halloweenGhoul, halloweenGhoulFlipped, spawnPole, trigger2x2 } from '../common/entities';
+import { deathgripGhost, getEntityType, halloweenGhoul, halloweenGhoulFlipped, devPoleYellow, trigger2x2 } from '../common/entities';
 import { updateAccountState } from './accountUtils';
 
 export function tokenService(socket: Server): TokenService {
@@ -176,7 +176,7 @@ export function spawnGhoul(args: {
 	const add = (entity: ServerEntity) => args.world.addEntity(entity, args.map);
 
 	if (DEVELOPMENT) {
-		args.points.forEach(p => add(spawnPole(p.x, p.y)));
+		args.points.forEach(p => add(devPoleYellow(p.x, p.y)));
 	}
 	let trigger: ServerEntity | undefined;
 	let lastPoint: Point | undefined;
@@ -224,7 +224,7 @@ export function spawnDeathGrip(args: {
 	const add = (entity: ServerEntity) => args.world.addEntity(entity, args.map);
 
 	if (DEVELOPMENT) {
-		args.points.forEach(p => add(spawnPole(p.x, p.y)));
+		args.points.forEach(p => add(devPoleYellow(p.x, p.y)));
 	}
 	let trigger: ServerEntity | undefined;
 	let lastPoint: Point | undefined;

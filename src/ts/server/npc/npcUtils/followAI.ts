@@ -2,7 +2,7 @@ import { isEntityColliding } from '../../../common/collision';
 import { REGION_SIZE, PONY_SPEED_SPRINT } from '../../../common/constants';
 import { pony } from '../../../common/entities';
 import { EntityFlags, Point } from '../../../common/interfaces';
-import { pushUniq, distanceXY, point, distance, last } from '../../../common/utils';
+import { pushUniq, distanceXY, point, distance, last, shuffle } from '../../../common/utils';
 import { encryptInfo } from '../../characterUtils';
 import { fixPosition, moveTowards, setEntityName, stopMoving } from '../../entityUtils';
 import { ServerMap, NPC, IClient, ServerRegion } from '../../serverInterfaces';
@@ -116,7 +116,7 @@ export function createFollowNpc(x: number, y: number, name: string, info: string
 						}
 					}
 				}
-				points.sort(() => Math.random() > 0.5 ? 1 : -1);
+				shuffle(points);
 				for (const {x , y} of points) {
 					if (!isEntityColliding(x,y,serverMap, false)){
 						fixPosition(entity, serverMap, x, y, false);

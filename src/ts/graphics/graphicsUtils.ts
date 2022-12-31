@@ -437,8 +437,12 @@ export function drawNames(
 			const bounds = e.interactBounds || e.bounds;
 			const chatBounds = e.chatBounds || bounds;
 
-			if (chatBounds !== undefined && bounds !== undefined && contains(e.x, e.y, bounds, hover)) {
-				const { x, y } = worldToScreen(camera, e);
+			if (chatBounds !== undefined && bounds !== undefined && (e.nameVisible || contains(e.x, e.y, bounds, hover))) {
+				let { x, y } = worldToScreen(camera, e);
+				if (isPony(e) && e.size && e.size !== 1) {
+					y -= (e.size * 50) - 50;
+				}
+
 				const tag = (isHidden(e) && drawHidden) ? isHiddenByThem(e) ? 'hiddenThem' : 'hiddenYou' : isNpc(e as Pony) ? 'npc' : e.tag;
 				const healthBarOffset = drawingHeathBars ? tag ? healthBarTaperOffset.h + 15 : healthBarTaperOffset.h + 5 : 0;
 				const nameOffset = nameOffsetBase - getChatHeight(e) + healthBarOffset;
@@ -549,7 +553,10 @@ export function drawNPCtags(batch: PaletteSpriteBatch, entities: Entity[], healt
 			const chatBounds = e.chatBounds || bounds;
 
 			if (chatBounds && bounds && !contains(e.x, e.y, bounds, hover)) {
-				const { x, y } = worldToScreen(camera, e);
+				let { x, y } = worldToScreen(camera, e);
+				if (isPony(e) && e.size && e.size !== 1) {
+					y -= (e.size * 50) - 50;
+				}
 				const healthBarOffset = drawingHeathBars ? tag ? healthBarTaperOffset.h + 15 : healthBarTaperOffset.h + 5 : 0;
 				const nameOffset = nameOffsetBase - getChatHeight(e) + healthBarOffset;
 				const xa = x;
@@ -558,6 +565,7 @@ export function drawNPCtags(batch: PaletteSpriteBatch, entities: Entity[], healt
 					ya -= healthBarTaperOffset.h + 9;
 				}
 				const yy = ya - fontPal.letterHeight + 6 - (tag ? 3 : 0);
+
 				if (tag) {
 					const tagSize = measureText(tag.label, fontSmallPal);
 					const textX = xa - Math.round(tagSize.w / 2);
@@ -586,7 +594,10 @@ export function getChatBallonXY(e: Entity, camera: Camera): Point {
 	const offset = (nameOffset + 6) + (e.tag ? 5 : 0);
 	const yy = screen.y + (chatBounds ? chatBounds.y : 0) - offset;
 	const x = screen.x + toInt(e.chatX);
-	const y = yy + toInt(e.chatY);
+	let y = yy + toInt(e.chatY);
+	if (isPony(e) && e.size && e.size !== 1) {
+		y -= (e.size * 50) - 50;
+	}
 	return { x, y };
 }
 

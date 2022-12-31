@@ -28,7 +28,7 @@ import {
 } from './animator';
 import {
 	trotting, flying, hovering, toBoopState, isFlyingUpOrDown, isFlyingDown, isSittingDown, isSittingUp, swinging,
-	standing, sitting, lying, swimming, isSwimmingState, swimmingToFlying, toKissState, drunkStanding, drunkSitting, walking, //isDrunk,
+	standing, sitting, lying, swimming, isSwimmingState, swimmingToFlying, toKissState, drunkStanding, drunkSitting, walking, jumping, //isDrunk,
 } from '../client/ponyStates';
 import { decodePonyInfo } from './compressPony';
 import { defaultPonyState, defaultDrawPonyOptions, isStateEqual } from '../client/ponyHelpers';
@@ -397,6 +397,7 @@ export function drawPonyEntity(batch: PaletteSpriteBatch, pony: Pony, drawOption
 		options.selected = pony.selected === true;
 		options.extra = pony.extra;
 		options.toy = pony.toy;
+		options.size = pony.size;
 		options.swimming = swimming ? getSwimType(map, pony) : SwimType.None;
 		options.shadow = !pony.swimming;
 		options.gameTime = drawOptions.gameTime + pony.id * 0.1;
@@ -545,6 +546,7 @@ export function flagsToState(state: EntityState, movingSpeed: number, isSwimming
 			case EntityState.PonyFlying: return hovering;
 			case EntityState.PonyDrunkStanding: return drunkStanding;
 			case EntityState.PonyDrunkSitting: return drunkSitting;
+			case EntityState.PonyJumping: return jumping;
 			default:
 				throw new Error(`Invalid pony state (${ponyState})`);
 		}
