@@ -1,3 +1,16 @@
+#### v1.23.5 12-31-2022
+- Happy New Year!!!
+- Added holiday event to main map
+- Added function to open gifts
+- Added purchaseable gifts from Ping-Pong
+- Added holiday mark to gifts and confettis
+- Added blizzard weather
+- Added dialogues to Mehanika
+- Fixed healthbar not updating in some cases
+- Fixed caps not updating during trading in some cases
+- Fixed various issues with controls
+- Fixed some issues with sprites
+
 #### v1.23.4 12-19-2022
 - Winter!
 - Hearth's Warming Event!
