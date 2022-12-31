@@ -624,7 +624,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 			info.cmPalette, flipped && !!info.cmFlip, x + cmOffset.x, y + cmOffset.y);
 	}
 
-	if (!hasChestAndBack && !chestAccCoat) {
+	if ((backAccBow || !hasChestAndBack) && !chestAccCoat) {
 		drawSet(batch, sprites.bodyExtrasBehind[body], info.bodyExtras, chestX, chestY, WHITE);
 	}
 	if (!wearsPants) {
