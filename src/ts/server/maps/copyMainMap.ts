@@ -578,6 +578,8 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 					doNotDespawn: true,
 					speed:'sprinter'
 				},
+				x: 20,
+				y: 41.
 			},
 			{
 				behavior: behaviorAdditionalEnemies,
@@ -589,6 +591,8 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 					}],
 					speed:'sprinter'
 				},
+				x: 125,
+				y: 154.
 			},
 		],
 		rewardOnDamage: createRewardWithGifts(200, world, map),

@@ -249,12 +249,15 @@ export class DeadlyChaseNPCCore implements AI {
 		this.timeout = setTimeout(fn, time);
 	}
 
-	handleAutoSpawn(x: number, y: number): boolean {
+	handleAutoSpawn(x: number, y: number, force = false): boolean {
+		if (isEntityColliding(x, y, this.serverMap, false)) {
+			return false;
+		}
 		const region = getRegionGlobal(this.serverMap, x, y);
 		const targets = [...region.clients]
 			.sort((a,b) => distanceXY(x, y, a.pony.x, a.pony.y) > distanceXY(x, y, b.pony.x, b.pony.y) ? 1 : -1)
 			.filter(e => !e.isSwitchingMap && !e.dead && (distanceXY(e.pony.x, e.pony.y, x, y) < this.MAX_DISTANCE) && (this.spawnable.boundary ? pointInRect(e.pony.x, e.pony.y, this.spawnable.boundary) : true));
-		if (targets && targets[0]) {
+		if (force || (targets && targets[0])) {
 			this.spawn(targets[0], x, y);
 			return true;
 		}

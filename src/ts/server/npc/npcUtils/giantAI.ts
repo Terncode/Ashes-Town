@@ -34,6 +34,11 @@ export interface AIProps {
     behavior: ChaserBehavior;
 }
 
+export interface AIAdditionalProps extends AIProps {
+	x: number;
+	y: number;
+}
+
 export interface AIPropsAutoSpawn {
     spawnable: AutoSpawnable;
     behavior: AutoChaserBehavior;
@@ -43,7 +48,7 @@ export interface MainAIProps extends AIProps {
 }
 export interface GiantProperties {
     propsAI: MainAIProps;
-	additionalNpc?: AIProps[];
+	additionalNpc?: AIAdditionalProps[];
 	additionalNpcAutoSpawn?: AIPropsAutoSpawn[];
     bigCooldown: number; // on killed
     smallCooldown: number; // despawned
@@ -90,7 +95,7 @@ const tileBreakerSpec: TileBreakageInRadiusSpecification = {
 export class GiantAI extends DeadlyChaseNPCCore implements SignMethods {
 	private isGiantOnMap = false;
 	private countDownSign: CountDownSign;
-	private additionalNpcs: DeadlyChaseNPCCore[] = [];
+	private additionalNpcs: {x: number, y: number, ai: DeadlyChaseNPCCore}[] = [];
 	private additionalNpcsAuto: DeadlyChaseNPCCore[] = [];
 	private lastTime = 0;
 	private clientDamageMap = new Map<string, number>();
@@ -105,7 +110,7 @@ export class GiantAI extends DeadlyChaseNPCCore implements SignMethods {
 		if (props.additionalNpc) {
 			for (const npcProp of props.additionalNpc) {
 				const npc = new DeadlyChaseNPCCore(npcProp.spawnable, map, world, npcProp.behavior);
-				this.additionalNpcs.push(npc);
+				this.additionalNpcs.push({ai: npc, x:npcProp.x, y:npcProp.y});
 				world.aiController.add(npc);
 			}
 		}
@@ -143,16 +148,26 @@ export class GiantAI extends DeadlyChaseNPCCore implements SignMethods {
 			sign.reset();
 			return;
 		}
-		if (!this.handleAutoSpawn(this.x, this.y)) {
+		if (!this.handleAutoSpawn(this.x, this.y - 2)) {
 			sign.reset();
+			sign.setTime(this.props.smallCooldown);
 			return;
 		}
 		this.nextJump = -random(2, 7);
 		for (const npc of this.additionalNpcs) {
 			for (let i = 0; i < 10; i++) {
-				if (npc.handleAutoSpawn(this.x + random(-5, 5, true), this.y + random(-5, 5, true))) {
+				const x = npc.x + random(-3, 3, true);
+				const y = npc.y + random(-3, 3, true);
+				if (npc.ai.handleAutoSpawn(x, y, true)) {
 					break;
 				}
+			}
+			if (!npc.ai.killableNPC) {
+				npc.ai.handleAutoSpawn(npc.x, npc.y, true);
+			}
+			if (!npc.ai.killableNPC) {
+				console.log('failed to spawn');
+
 			}
 		}
 
@@ -212,7 +227,7 @@ export class GiantAI extends DeadlyChaseNPCCore implements SignMethods {
 		this.world.setWeather(Weather.None, false);
 		this.world.unfreezeTimeInstant(this.lastTime);
 		for (const npc of this.additionalNpcs) {
-			npc.despawn();
+			npc.ai.despawn();
 		}
 		for (const autoSpawnNpc of this.additionalNpcsAuto) {
 			this.world.aiController.remove(autoSpawnNpc);
@@ -284,7 +299,7 @@ export class GiantAI extends DeadlyChaseNPCCore implements SignMethods {
 		}
 		const ignore = [
 			this.killableNPC,
-			...this.additionalNpcs.map(ai => ai.killableNPC),
+			...this.additionalNpcs.map(obj => obj.ai.killableNPC),
 			...this.additionalNpcsAuto.map(ai => ai.killableNPC).filter(e => e)
 		];
 		for (const killable of this.map.killable) {
@@ -364,7 +379,7 @@ export class GiantAI extends DeadlyChaseNPCCore implements SignMethods {
 		this.deactivate();
 		this.world.aiController.remove(this);
 		for (const npc of this.additionalNpcs) {
-			this.world.aiController.remove(npc);
+			this.world.aiController.remove(npc.ai);
 		}
 		for (const autoSpawnNpc of this.additionalNpcsAuto) {
 			this.world.aiController.remove(autoSpawnNpc);

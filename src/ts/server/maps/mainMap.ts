@@ -3,7 +3,7 @@ import { sample, random } from 'lodash';
 import { pathTo } from '../paths';
 import { World, goToMap } from '../world';
 import { createServerMap, deserializeMap, snapshotTiles, setTile, lockTile, lockTiles } from '../serverMap';
-import { TileType, Season, MapType, Holiday, MessageType, ServerFlags, MapFlags, Rect, Point  } from '../../common/interfaces';
+import { TileType, Season, MapType, Holiday, MessageType, ServerFlags, MapFlags } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
@@ -41,7 +41,7 @@ import { createNPCNitroExpress } from '../npc/NPCNitroExpress';
 import { createNPCCopperCaps } from '../npc/NPCCopperCaps';
 import { getNextToyOrExtra } from '../toys';
 import { AutoChaserBehavior, AutoSpawnable, DeadlyChaseNPCAutoSpawnable } from '../npc/npcUtils/deadlyChaseNPCAutoSpawnable';
-import { AIPropsAutoSpawn, GiantAI, GiantProperties } from '../npc/npcUtils/giantAI';
+import { GiantAI, GiantProperties } from '../npc/npcUtils/giantAI';
 import { ChaserBehavior } from '../npc/npcUtils/deadlyChaseNPCCore';
 import * as inv from '../../common/inventory';
 import { createRewardWithGifts } from '../npc/npcUtils/giftReward';
@@ -325,42 +325,42 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 			{ inv: inv.invGiftWeapons, chance: 50 },
 		],
 	};
-	//						area 					trigger safe
-	const topLeft = 	[rect(14, 23, 10, 10), point(14, 23,)];
-	const topRight = 	[rect(128, 16, 10, 10), point(128, 16,)];
-	const bottomLeft = 	[rect(0, 134, 10, 10), point(0, 134,)];
-	const bottomRight = [rect(116, 139, 10, 10), point(116, 139,)];
+	// //						area 					trigger safe
+	// const topLeft = 	[rect(14, 23, 10, 10), point(14, 23,)];
+	// const topRight = 	[rect(128, 16, 10, 10), point(128, 16,)];
+	// const bottomLeft = 	[rect(0, 134, 10, 10), point(0, 134,)];
+	// const bottomRight = [rect(116, 139, 10, 10), point(116, 139,)];
+	// const additionalNpcAutoSpawn: AIPropsAutoSpawn[] = [
+		// 	topLeft,
+	// 	topRight,
+	// 	bottomLeft,
+	// 	bottomRight,
+	// ].map(def => {
+	// 	const automaticArea = def[0] as Rect;
+	// 	const triggerSafe = def[1] as Point;
+	// 	const obj: AIPropsAutoSpawn= {
+	// 		behavior: {
+	// 			...behaviorAdditionalEnemies,
+	// 			respawnTime: SECOND * 15,
+	// 		},
+	// 		spawnable: {
+	// 			spawnables:[{
+	// 				name: 'Santa Claws',
+	// 				info: 'IBLPgoK5Kir/uLjfrQ1vISHIgINmZmaamppqHiP/6t2vXV396p5wHx//AACGLjOUPT337aHAlAfZAIABMAYhQgEAeMAE/BABIABoAAsEA0QEMVDCQ6IYCnhABMkAKzAgFsa1qsAh3TAA0igB6YhhCMYwRRLWxCEAQgABIABAAKGAsoQASAA=',
+	// 			},
+	// 			{
+	// 				name: 'Dead Moroz',
+	// 				info: 'IBOsz84gbNqx8v9qh4ZBc5h5q8+b1f//pQC63vg+PIv96p5maK4xQ4xmZmY5OTlKYdhBSmtdba/37aHDApAJADqEAgDwgAn4AAJAANAAFggGSGUMc5AACEwAJ+DYKWphMADYgKA58HvhGAEYoAamIYSnOcIJWwEMSEIIQBEAOKkIQgAAQRRLWzgABAA=',
+	// 			}],
+	// 			speed: 'walker',
+	// 			restrictedAreas,
+	// 			automaticArea,
+	// 			triggerSafe
+	// 		}
+	// 	};
+	// 	return obj;
+	// });
 	const restrictedAreas = [restrictedAreaCave, restrictedAreaNitro, restrictedAreaCopper];
-	const additionalNpcAutoSpawn: AIPropsAutoSpawn[] = [
-		topLeft,
-		topRight,
-		bottomLeft,
-		bottomRight,
-	].map(def => {
-		const automaticArea = def[0] as Rect;
-		const triggerSafe = def[1] as Point;
-		const obj: AIPropsAutoSpawn= {
-			behavior: {
-				...behaviorAdditionalEnemies,
-				respawnTime: SECOND * 15,
-			},
-			spawnable: {
-				spawnables:[{
-					name: 'Santa Claws',
-					info: 'IBLPgoK5Kir/uLjfrQ1vISHIgINmZmaamppqHiP/6t2vXV396p5wHx//AACGLjOUPT337aHAlAfZAIABMAYhQgEAeMAE/BABIABoAAsEA0QEMVDCQ6IYCnhABMkAKzAgFsa1qsAh3TAA0igB6YhhCMYwRRLWxCEAQgABIABAAKGAsoQASAA=',
-				},
-				{
-					name: 'Dead Moroz',
-					info: 'IBOsz84gbNqx8v9qh4ZBc5h5q8+b1f//pQC63vg+PIv96p5maK4xQ4xmZmY5OTlKYdhBSmtdba/37aHDApAJADqEAgDwgAn4AAJAANAAFggGSGUMc5AACEwAJ+DYKWphMADYgKA58HvhGAEYoAamIYSnOcIJWwEMSEIIQBEAOKkIQgAAQRRLWzgABAA=',
-				}],
-				speed: 'walker',
-				restrictedAreas,
-				automaticArea,
-				triggerSafe
-			}
-		};
-		return obj;
-	});
 
 	const giantProps: GiantProperties = {
 		propsAI: {
@@ -425,6 +425,8 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 					speed:'sprinter',
 					restrictedAreas,
 				},
+				x: 20,
+				y: 41.
 			},
 			{
 				behavior: behaviorAdditionalEnemies,
@@ -437,9 +439,11 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 					speed:'sprinter',
 					restrictedAreas,
 				},
+				x: 125,
+				y: 154.
 			},
 		],
-		additionalNpcAutoSpawn,
+
 		rewardOnDamage: createRewardWithGifts(333, world, map),
 		// sign
 		cooldownActivated: entities.npcGrinchSpawn2,
