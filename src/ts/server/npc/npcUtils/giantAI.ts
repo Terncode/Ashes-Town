@@ -17,6 +17,7 @@ import { CircularTileBreakageInRadius, TileBreakageInRadiusSpecification } from 
 import { CountDownSign, SignMethods } from '../../maps/utils/countDownSign';
 import { DefinedLocalization } from '../../../common/localization';
 import { isEntityColliding } from '../../../common/collision';
+import { AutoChaserBehavior, AutoSpawnable, DeadlyChaseNPCAutoSpawnable } from './deadlyChaseNPCAutoSpawnable';
 
 export const lDiedOnGiantSpawn = DefinedLocalization.define({
 	default: 'Standing near suspicious objects is not a good idea',
@@ -28,16 +29,22 @@ export const lDeadStomp = DefinedLocalization.define({
 	ru: 'Вас раздавили'
 });
 
-interface AIProps {
+export interface AIProps {
     spawnable: Spawnable;
     behavior: ChaserBehavior;
 }
-interface MainAIProps extends AIProps {
+
+export interface AIPropsAutoSpawn {
+    spawnable: AutoSpawnable;
+    behavior: AutoChaserBehavior;
+}
+export interface MainAIProps extends AIProps {
 	dropItems: number;
 }
 export interface GiantProperties {
     propsAI: MainAIProps;
 	additionalNpc?: AIProps[];
+	additionalNpcAutoSpawn?: AIPropsAutoSpawn[];
     bigCooldown: number; // on killed
     smallCooldown: number; // despawned
     cooldownSign?: CreateEntityMethod;
@@ -84,6 +91,7 @@ export class GiantAI extends DeadlyChaseNPCCore implements SignMethods {
 	private isGiantOnMap = false;
 	private countDownSign: CountDownSign;
 	private additionalNpcs: DeadlyChaseNPCCore[] = [];
+	private additionalNpcsAuto: DeadlyChaseNPCCore[] = [];
 	private lastTime = 0;
 	private clientDamageMap = new Map<string, number>();
 	private nextRubbishMessage = 0;
@@ -99,6 +107,12 @@ export class GiantAI extends DeadlyChaseNPCCore implements SignMethods {
 				const npc = new DeadlyChaseNPCCore(npcProp.spawnable, map, world, npcProp.behavior);
 				this.additionalNpcs.push(npc);
 				world.aiController.add(npc);
+			}
+		}
+		if (props.additionalNpcAutoSpawn) {
+			for (const npcProp of props.additionalNpcAutoSpawn) {
+				const npc = new DeadlyChaseNPCAutoSpawnable(npcProp.spawnable, map, world, npcProp.behavior);
+				this.additionalNpcsAuto.push(npc);
 			}
 		}
 		this.countDownSign = new CountDownSign(x, y, props.bigCooldown, map, world, props.cooldownSign);
@@ -145,6 +159,11 @@ export class GiantAI extends DeadlyChaseNPCCore implements SignMethods {
 		if (this.props.cooldownActivated) {
 			this.countDownSign.changeSignEntity(this.props.cooldownActivated);
 		}
+
+		for (const autoSpawnNpc of this.additionalNpcsAuto) {
+			this.world.aiController.add(autoSpawnNpc);
+		}
+
 		effectEntity(entities.landmineExplosion(this.x, this.y), this.map, this.world, SECOND);
 		this.damageInRange(this.x, this.y, getRegionGlobal(this.map, this.x, this.y), lDiedOnGiantSpawn);
 		this.isGiantOnMap = true;
@@ -194,6 +213,9 @@ export class GiantAI extends DeadlyChaseNPCCore implements SignMethods {
 		this.world.unfreezeTimeInstant(this.lastTime);
 		for (const npc of this.additionalNpcs) {
 			npc.despawn();
+		}
+		for (const autoSpawnNpc of this.additionalNpcsAuto) {
+			this.world.aiController.remove(autoSpawnNpc);
 		}
 	}
 
@@ -339,6 +361,9 @@ export class GiantAI extends DeadlyChaseNPCCore implements SignMethods {
 		this.world.aiController.remove(this);
 		for (const npc of this.additionalNpcs) {
 			this.world.aiController.remove(npc);
+		}
+		for (const autoSpawnNpc of this.additionalNpcsAuto) {
+			this.world.aiController.remove(autoSpawnNpc);
 		}
 	}
 }
