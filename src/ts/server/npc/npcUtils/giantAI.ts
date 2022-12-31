@@ -282,7 +282,11 @@ export class GiantAI extends DeadlyChaseNPCCore implements SignMethods {
 				}
 			}
 		}
-		const ignore = [this.killableNPC, ...this.additionalNpcs.map(ai => ai.killableNPC)];
+		const ignore = [
+			this.killableNPC,
+			...this.additionalNpcs.map(ai => ai.killableNPC),
+			...this.additionalNpcsAuto.map(ai => ai.killableNPC).filter(e => e)
+		];
 		for (const killable of this.map.killable) {
 			if (!includes(ignore, killable)) {
 				const dmg = this.calculateDamage(x, y, killable.x, killable.y, range);
