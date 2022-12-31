@@ -277,8 +277,8 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	}*/
 
 	const behavior: ChaserBehavior = {
-		onDespawnEntity: entities.dummyMirror,
-		onKillEntity: 	entities.dummyMirror,
+		onDespawnEntity: entities.npcGrinchDeath,
+		onKillEntity: 	entities.npcGrinchDeath,
 		onSpawnEntity: 	entities.dummyMirror,
 		overrideHealth: 5000,
 		healthScaleFactor: 5,
@@ -396,7 +396,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		cooldownActivated: entities.npcGrinchSpawn2,
 		cooldownSign: entities.npcGrinchSpawn1,
 
-		bigCooldown: 28800, //spawns each 8 hours after death
+		bigCooldown: 1, //spawns each 8 hours after death 28800
 		smallCooldown: 999,
 		rubbishText: {
 			change: 0.5,
