@@ -140,7 +140,7 @@ export class CountDownSign implements SignMethods {
     	}
     	if (second > this.HOUR) {
     		const h = Math.ceil(second / this.HOUR) - 1;
-    		return `${h} hours${second > 1 ? 's' : ''}`;
+    		return `${h} hour${second > 1 ? 's' : ''}`;
     	}
     	if (second > this.MINUTE) {
     		const m = Math.ceil(second / this.MINUTE) - 1;
