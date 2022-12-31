@@ -271,14 +271,20 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	const restrictedAreaCave = rect(71, 29, 8, 10);
 	const restrictedAreaCopper = rect(33, 38, 10, 10);
 	const restrictedAreaNitro = rect(16, 9, 11.5, 12);
-	/*if (DEVELOPMENT) {
-		[
-			world.addEntity(entities.devPoleGreen(restrictedAreaCopper.x, restrictedAreaCopper.y), map),
-			world.addEntity(entities.devPoleGreen(restrictedAreaCopper.x + restrictedAreaCopper.w, restrictedAreaCopper.y), map),
-			world.addEntity(entities.devPoleGreen(restrictedAreaCopper.x, restrictedAreaCopper.y + restrictedAreaCopper.h), map),
-			world.addEntity(entities.devPoleGreen(restrictedAreaCopper.x + restrictedAreaCopper.w, restrictedAreaCopper.y + restrictedAreaCopper.h), map),
-		].forEach(e => setEntityName(e, 'Restricted area'));
-	}*/
+	if (DEVELOPMENT) {
+		// [
+		// 	restrictedAreaCave,
+		// 	restrictedAreaCopper,
+		// 	restrictedAreaNitro,
+		// ].forEach(area => {
+		// 	[
+		// 		world.addEntity(entities.devPoleGreen(area.x, area.y), map),
+		// 		world.addEntity(entities.devPoleGreen(area.x + area.w, area.y), map),
+		// 		world.addEntity(entities.devPoleGreen(area.x, area.y + area.h), map),
+		// 		world.addEntity(entities.devPoleGreen(area.x + area.w, area.y + area.h), map),
+		// 	].forEach(e => setEntityName(e, 'Restricted area'));
+		// });
+	}
 
 	const behavior: ChaserBehavior = {
 		onDespawnEntity: entities.npcGrinchDeath,
@@ -380,7 +386,8 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 						info: 'IBOsz84gbNqx8v9qh4ZBc5h5q8+b1f//pQC63vg+PIv96p5maK4xQ4xmZmY5OTlKYdhBSmtdba/37aHDApAJADqEAgDwgAn4AAJAANAAFggGSGUMc5AACEwAJ+DYKWphMADYgKA58HvhGAEYoAamIYSnOcIJWwEMSEIIQBEAOKkIQgAAQRRLWzgABAA=',
 					}],
 					doNotDespawn: true,
-					speed:'sprinter'
+					speed:'sprinter',
+					restrictedAreas: [restrictedAreaCave, restrictedAreaNitro, restrictedAreaCopper]
 				},
 			},
 			{
@@ -391,7 +398,8 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 						name: 'Santa Claws',
 						info: 'IBLPgoK5Kir/uLjfrQ1vISHIgINmZmaamppqHiP/6t2vXV396p5wHx//AACGLjOUPT337aHAlAfZAIABMAYhQgEAeMAE/BABIABoAAsEA0QEMVDCQ6IYCnhABMkAKzAgFsa1qsAh3TAA0igB6YhhCMYwRRLWxCEAQgABIABAAKGAsoQASAA=',
 					}],
-					speed:'sprinter'
+					speed:'sprinter',
+					restrictedAreas: [restrictedAreaCave, restrictedAreaNitro, restrictedAreaCopper]
 				},
 			},
 		],
