@@ -4,8 +4,13 @@ import * as entities from '../../../common/entities';
 import { UpdateController } from '../../controllers';
 import { getMapController, getOrCreateMapController } from './mapUtils';
 import { pushUpdateEntityToClient, setEntityName } from '../../entityUtils';
-import { CreateEntityMethod, UpdateFlags } from '../../../common/interfaces';
+import { CreateEntityMethod, TradeType, UpdateFlags } from '../../../common/interfaces';
 import { clamp } from '../../../common/utils';
+import { hasRole } from '../../../common/accountUtils';
+import { createTrade, openClientTrade, removeTrader, TraderMethods } from '../../trade';
+import { saySystem } from '../../chat';
+import { INTERACTION_CLOSE } from '../../../common/encoders/interactableEncoder';
+import { last } from 'lodash';
 
 export interface SignMethods {
     onTrigger: (_self: CountDownSign, _delta: number, _now: number) => void;
@@ -24,9 +29,44 @@ export class CountDownSign implements SignMethods {
     private currentTime = 0;
     private paused = false;
     entity: ServerEntity;
+	private ui: TraderMethods;
+	private tradeIds = new Map<number, () => void>()
 
-    constructor(private x: number, private y: number, private seconds: number, private map: ServerMap, private world: World, signEntity = entities.sign) {
-    	this.currentTime = seconds;
+	constructor(private x: number, private y: number, private seconds: number, private map: ServerMap, private world: World, signEntity = entities.sign) {
+		this.ui = createTrade(x, y, map);
+		const setCountDown = (setNewTime: number) => {
+			this.setText('Manually override');
+			this.currentTime = clamp(setNewTime, 60, this.DAY * 30);
+		};
+		this.createUIAdmin('+ 1 minute', () => setCountDown(this.currentTime + 60));
+		this.createUIAdmin('- 1 minute', () => setCountDown(this.currentTime - 60));
+		this.createUIAdmin('+ 30 minutes', () => setCountDown(this.currentTime + (60 * 30)));
+		this.createUIAdmin('- 30 minute', () => setCountDown(this.currentTime - (60 * 30)));
+		this.createUIAdmin('+ 1 hour', () => setCountDown(this.currentTime + (60 * 60)));
+		this.createUIAdmin('- 1 hour', () => setCountDown(this.currentTime - (60 * 60)));
+		this.createUIAdmin('Trigger', () => {
+			this.currentTime = 0;
+			this.paused = true;
+			this.setText('Manually triggered');
+			this.onTrigger(this, 0, Date.now());
+		});
+		this.ui.trader.message = 'Coutdown sign';
+		this.ui.trader.onTrade = (event) => {
+			event.preventDefault();
+			if (hasRole(event.client.account, 'superadmin')) {
+				const fn = this.tradeIds.get(event.trade.id);
+				if (fn) {
+					fn();
+					event.client.interactableInterface(INTERACTION_CLOSE);
+				} else {
+					saySystem(event.client, 'Invalid option');
+				}
+
+			} else {
+				event.client.reporter.danger('Attempted to configure cooldown sign!');
+			}
+		};
+		this.currentTime = seconds;
     	this.textVisible = true;
     	this.entity = signEntity(x, y);
     	this.correctOptions();
@@ -39,9 +79,16 @@ export class CountDownSign implements SignMethods {
     		entity: this.entity,
     		flags: UpdateFlags.Name | UpdateFlags.NameBad
     	};
-    }
+	}
 
-    private correctOptions() {
+	private createUIAdmin(name: string,  fn: () => void) {
+		let lastId = last(Array.from(this.tradeIds).map(e => e[0])) || 0;
+		lastId++;
+		this.ui.trader.trades.push({ type: TradeType.Custom, buyPrice: 1, sellPrice: 0, id: lastId, name: name});
+		this.tradeIds.set(lastId, fn);
+	}
+
+	private correctOptions() {
     	if (!this.entity.options) {
     		this.entity.options = {
     			nameVisible: this.textVisible,
@@ -49,17 +96,23 @@ export class CountDownSign implements SignMethods {
     	} else {
     		this.entity.options.nameVisible = this.textVisible;
     	}
-    }
+		this.entity.interact = (_, client) => {
+			if (hasRole(client.account, 'superadmin') && client.pony.options?.hold === entities.screwdriver.type) {
+				openClientTrade(client, this.ui.trader);
+			}
+		};
+	}
 
-    destroy() {
+	destroy() {
     	this.world.removeEntity(this.entity, this.map);
     	const updateCtrl = getMapController(this.map.controllers, UpdateController);
     	if (updateCtrl) {
     		updateCtrl.removeEntity(this.entity);
     	}
-    }
+		removeTrader(this.ui.trader);
+	}
 
-    setText(text: string) {
+	setText(text: string) {
     	if (text !== this.signText) {
     		setEntityName(this.entity, text);
 
@@ -70,19 +123,19 @@ export class CountDownSign implements SignMethods {
     		}
     		this.signText = text;
     	}
-    }
+	}
 
-    reset() {
+	reset() {
     	this.currentTime = this.seconds;
     	this.paused = false;
-    }
+	}
 
-    setTime(newTime: number){
+	setTime(newTime: number){
     	this.currentTime = newTime;
     	this.paused = false;
-    }
+	}
 
-    textVisibility(state: boolean) {
+	textVisibility(state: boolean) {
     	if (this.textVisible === state)
     		return;
     	this.textVisible = state;
@@ -97,9 +150,9 @@ export class CountDownSign implements SignMethods {
     			pushUpdateEntityToClient(this.entity.region.clients[i], update);
     		}
     	}
-    }
+	}
 
-    changeSignEntity(entity: CreateEntityMethod) {
+	changeSignEntity(entity: CreateEntityMethod) {
     	if (this.entity.type === entity.type)
     		return;
 
@@ -117,9 +170,9 @@ export class CountDownSign implements SignMethods {
     		flags: UpdateFlags.Name | UpdateFlags.NameBad
     	};
     	this.world.addEntity(this.entity, this.map);
-    }
+	}
 
-    private serverUpdate(delta: number, now: number) {
+	private serverUpdate(delta: number, now: number) {
     	this.onUpdate(this, delta, now);
     	if (this.paused)
     		return;
@@ -131,10 +184,10 @@ export class CountDownSign implements SignMethods {
     	} else {
     		this.setText(this.formatSeconds(Math.floor(clamp(this.currentTime, 0, Number.MAX_SAFE_INTEGER))));
     	}
-    }
+	}
 
 
-    private formatSeconds(second: number) {
+	private formatSeconds(second: number) {
     	second = Math.ceil(second);
 
     	const s = Math.ceil(second) % 60;
@@ -144,7 +197,7 @@ export class CountDownSign implements SignMethods {
     	const days = `${d} day${second > 1 ? 's' : ''}`;
     	const hours = `${h} hour${second > 1 ? 's' : ''}`;
     	const minutes = `${m} minute${second > 1 ? 's' : ''}`;
-		const seconds = `${s} second${second > 1 ? 's' : ''}`;
+    	const seconds = `${s} second${second > 1 ? 's' : ''}`;
     	if (second > this.DAY) {
     		return days;
     	}
@@ -155,7 +208,7 @@ export class CountDownSign implements SignMethods {
     		return `${minutes} ${seconds}`;
     	}
     	return seconds;
-    }
+	}
 
     onTrigger = (_self: CountDownSign, _delta: number, _now: number) => {};
     onUpdate = (_self: CountDownSign, _delta: number, _now: number) => {};
