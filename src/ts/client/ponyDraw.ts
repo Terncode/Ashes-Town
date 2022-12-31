@@ -516,7 +516,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	const backAccBow = backAccessoryType === 1;
 	const chestAccessoryType = info.chestAccessory ? info.chestAccessory.type : -1;
 	const chestAccCoat = (chestAccessoryType === 9) || (chestAccessoryType === 12);
-	const hasChestAndBack = info.chestAccessory === undefined && (info.backAccessory === undefined || !backAccBow);
+	const hasChestAndBack =  doesSetExist(info.chestAccessory) && (doesSetExist(info.backAccessory) || !backAccBow);
 	const hasSleeves = sleevedAccessory(info.chestAccessory);
 	const hasBackSleeves = sleevedBackAccessory(info.backAccessory);
 	const hasLegAccessoryInFront = legAccessoryInFront(info.frontLegAccessory);
@@ -1450,6 +1450,10 @@ function drawTypePattern(
 			}
 		}
 	}
+}
+
+function doesSetExist(set: PaletteSpriteSet | undefined) {
+	return set ? !!set.type : false;
 }
 
 export function drawToy(batch: PaletteSpriteBatch, toyIndex: number, bufferSize: number) {
