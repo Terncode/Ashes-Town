@@ -26,9 +26,11 @@ export class CountDownSign implements SignMethods {
     entity: ServerEntity;
 
     constructor(private x: number, private y: number, private seconds: number, private map: ServerMap, private world: World, signEntity = entities.sign) {
+    	this.currentTime = seconds;
     	this.textVisible = true;
-    	this.entity = world.addEntity(signEntity(x, y), map);
+    	this.entity = signEntity(x, y);
     	this.correctOptions();
+    	world.addEntity(this.entity, map);
     	const controller = getOrCreateMapController(map.controllers, UpdateController);
     	controller.addEntity(this.entity);
     	this.entity.serverUpdate = (delta, now) => this.serverUpdate(delta, now);

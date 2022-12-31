@@ -334,11 +334,11 @@ export class GiantAI extends DeadlyChaseNPCCore implements SignMethods {
 	}
 
 	destroy() {
+		this.countDownSign.destroy();
 		this.deactivate();
 		this.world.aiController.remove(this);
 		for (const npc of this.additionalNpcs) {
 			this.world.aiController.remove(npc);
 		}
-		this.countDownSign.destroy();
 	}
 }

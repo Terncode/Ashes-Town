@@ -52,12 +52,16 @@ const mainMapTiles = deserializeTiles(mainMapData.tiles);
 // const mainMapTiles =  upscaleTiles(20, 50, deserializeTiles(mainMapData.tiles), TileType.Grass);
 
 
+interface AIRefs {
+	giantAi?: GiantAI;
+}
+
 /*function createCookieTable(x: number, y: number) {
 	return entities.cookieTable(x, y + 0.5) as ServerEntity;
 }*/
 
 const copperCapsPos = point(38.375, 41.625);
-function addSeasonalObjects(world: World, map: ServerMap, season: Season, holiday: Holiday) {
+function addSeasonalObjects(world: World, map: ServerMap, season: Season, holiday: Holiday, aiRefs: AIRefs) {
 	const isWinter = season === Season.Winter;
 	const isAutumn = season === Season.Autumn;
 	const isSpring = season === Season.Spring;
@@ -396,7 +400,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		cooldownActivated: entities.npcGrinchSpawn2,
 		cooldownSign: entities.npcGrinchSpawn1,
 
-		bigCooldown: 28800, //spawns each 8 hours after death 28800
+		bigCooldown: 28800,//28800, //spawns each 8 hours after death 28800
 		smallCooldown: 999,
 		rubbishText: {
 			change: 0.5,
@@ -1370,18 +1374,25 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.chemlightBlue(101.531, 94.750));
 		const giantX = 107;
 		const giantY = 95;
+		if (aiRefs.giantAi) {
+			aiRefs.giantAi.destroy();
+			aiRefs.giantAi = undefined;
+		}
 		const giantAi = new GiantAI(giantX, giantY, world, map, giantProps);
+		aiRefs.giantAi = giantAi;
 		add(entities.npcGrinchBag(giantX - 0.625, giantY - 0.25));
 		add(entities.gift1(giantX - 0.5625, giantY + 0.25));
-		if (false) {
-    		giantAi.destroy();
+	} else {
+		if (aiRefs.giantAi) {
+			aiRefs.giantAi.destroy();
+			aiRefs.giantAi = undefined;
 		}
 	}
 }
 
-function updateMainMapSeason(world: World, map: ServerMap, season: Season, holiday: Holiday) {
+function updateMainMapSeason(world: World, map: ServerMap, season: Season, holiday: Holiday, aiRef: AIRefs) {
 	removeSeasonalObjects(world, map);
-	addSeasonalObjects(world, map, season, holiday);
+	addSeasonalObjects(world, map, season, holiday, aiRef);
 
 	const isWinter = season === Season.Winter;
 
@@ -1481,6 +1492,10 @@ export function createMainMap(world: World): ServerMap {
 		createNPCNitroExpress(22.5, 14.875, map, world, DAY),
 	];
 	npcs.forEach(npc => add(npc));
+
+	const aiRef: AIRefs  = {
+		giantAi: undefined
+	};
 
 	const copperCaps = createNPCCopperCaps(copperCapsPos.x, copperCapsPos.y, map, world, DAY);
 	npcs.push(copperCaps.npc);
@@ -5413,9 +5428,9 @@ export function createMainMap(world: World): ServerMap {
 		isActive: () => world.season !== Season.Winter,
 	}));
 
-	updateMainMapSeason(world, map, world.season, world.holiday);
+	updateMainMapSeason(world, map, world.season, world.holiday, aiRef);
 	map.updateMap = (world, map, season, holiday) => {
-		updateMainMapSeason(world, map, season, holiday);
+		updateMainMapSeason(world, map, season, holiday, aiRef);
 		npcs.forEach(npc => npc.onWorldStateChange && npc.onWorldStateChange(world, map, season, holiday));
 	};
 
