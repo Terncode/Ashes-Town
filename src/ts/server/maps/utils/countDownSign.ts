@@ -133,22 +133,28 @@ export class CountDownSign implements SignMethods {
     	}
     }
 
-    private formatSeconds(second: number) {
 
+    private formatSeconds(second: number) {
     	second = Math.ceil(second);
+
+    	const s = Math.ceil(second) % 60;
+    	const d = (Math.ceil(second / this.DAY) - 1) % 60;
+    	const m = (Math.ceil(second / this.MINUTE) - 1) % 60;
+    	const h = (Math.ceil(second / this.HOUR) - 1) % 24;
+    	const days = `${d} day${second > 1 ? 's' : ''}`;
+    	const hours = `${h} hour${second > 1 ? 's' : ''}`;
+    	const minutes = `${m} minute${second > 1 ? 's' : ''}`;
+		const seconds = `${s} second${second > 1 ? 's' : ''}`;
     	if (second > this.DAY) {
-    		const d = Math.ceil(second / this.DAY) - 1;
-    		return `${d} day${second > 1 ? 's' : ''}`;
+    		return days;
     	}
     	if (second > this.HOUR) {
-    		const h = Math.ceil(second / this.HOUR) - 1;
-    		return `${h} hour${second > 1 ? 's' : ''}`;
+    		return `${hours} ${minutes} ${seconds}`;
     	}
     	if (second > this.MINUTE) {
-    		const m = Math.ceil(second / this.MINUTE) - 1;
-    		return `${m} minute${second > 1 ? 's' : ''}`;
+    		return `${minutes} ${seconds}`;
     	}
-    	return `${second} second${second > 1 ? 's' : ''}`;
+    	return seconds;
     }
 
     onTrigger = (_self: CountDownSign, _delta: number, _now: number) => {};
