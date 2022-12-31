@@ -320,7 +320,7 @@ export class GiantAI extends DeadlyChaseNPCCore implements SignMethods {
 			}
 
 			this.suspend(); // suspending AI
-			effectEntity(entities.landmineExplosion(this.killableNPC.x, this.killableNPC.y), this.map, this.world, SECOND); // charge animation
+			//effectEntity(entities.landmineExplosion(this.killableNPC.x, this.killableNPC.y), this.map, this.world, SECOND); // charge animation
 
 			await delay(SECOND * 2);
 			if (this.shouldCancelJump())
