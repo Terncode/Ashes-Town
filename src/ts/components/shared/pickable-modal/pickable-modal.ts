@@ -40,6 +40,7 @@ export class PickableModal implements OnInit, OnDestroy {
 		for (const sub of this.subscriptions) {
 			sub.unsubscribe();
 		}
+		this.game.onInterface.next(undefined);
 		this.notify.emit();
 	}
 	getEntityName(entity: number) {
