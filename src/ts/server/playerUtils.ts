@@ -945,13 +945,13 @@ export function makeSober(entity: ServerEntity) {
 }
 
 export const giftWeaponsTypes = [
-	entities.gift1.type,
-	entities.gift2.type
+	entities.gift5.type,
+	entities.gift6.type
 ];
 
 export const giftToysTypes = [
-	entities.gift5.type,
-	entities.gift6.type
+	entities.gift1.type,
+	entities.gift2.type
 ];
 
 const openableGift = [...giftWeaponsTypes, ...giftToysTypes];
