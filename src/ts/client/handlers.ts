@@ -1125,6 +1125,9 @@ function updateEntityOptionsInternal(entity: Entity, options: Partial<EntityOrPo
 	if (entity.nameVisible && !options.nameVisible) {
 		delete entity.nameVisible;
 		removeItem(game[symGameMap].entitiesWithNames, entity);
+	} else if (options.nameVisible) {
+		pushUniq(game[symGameMap].entitiesWithNames, entity);
+		entity.nameVisible = true;
 	}
 
 	Object.assign(entity, options);

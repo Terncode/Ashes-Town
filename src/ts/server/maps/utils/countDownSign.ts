@@ -128,6 +128,7 @@ export class CountDownSign implements SignMethods {
 	reset() {
     	this.currentTime = this.seconds;
     	this.paused = false;
+		this.textVisibility(true);
 	}
 
 	setTime(newTime: number){
@@ -140,7 +141,7 @@ export class CountDownSign implements SignMethods {
     		return;
     	this.textVisible = state;
     	this.correctOptions();
-    	if (this.entity.region) {
+		if (this.entity.region) {
     		const update: EntityUpdateBase = {
     			entity: this.entity,
     			options: this.entity.options,
@@ -161,10 +162,10 @@ export class CountDownSign implements SignMethods {
     	updateController.removeEntity(this.entity);
 
     	this.world.removeEntity(this.entity, this.map);
-    	this.correctOptions();
     	this.entity = entity(this.x, this.y);
     	this.entity.serverUpdate = (delta, now) => this.serverUpdate(delta, now);
     	updateController.addEntity(this.entity);
+    	this.correctOptions();
     	this.signUpdateObj = {
     		entity: this.entity,
     		flags: UpdateFlags.Name | UpdateFlags.NameBad
