@@ -25,7 +25,7 @@ export const vendingMachineTradeItems: TradeDescription[] = [
 ];
 
 export const pingPongGiftsTradeItems: TradeDescription[] = [
-	{ id: inv.invGift.hash, sellPrice: { max: 0 }, buyPrice: { max: 150} },
+	{ id: inv.invGift.hash, sellPrice: { max: 0 }, buyPrice: { max: 300} },
 	{ id: inv.invGiftWeapons.hash, sellPrice: { max: 0 }, buyPrice: { max: 50} },
 ];
 
