@@ -150,7 +150,7 @@ export class GiantAI extends DeadlyChaseNPCCore implements SignMethods {
 			sign.reset();
 			return;
 		}
-		if (!this.handleAutoSpawn(this.x, this.y - 2)) {
+		if (!this.handleAutoSpawn(this.x, this.y - 2, false, true)) {
 			sign.reset();
 			sign.setTime(this.props.smallCooldown);
 			return;

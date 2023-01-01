@@ -249,8 +249,8 @@ export class DeadlyChaseNPCCore implements AI {
 		this.timeout = setTimeout(fn, time);
 	}
 
-	handleAutoSpawn(x: number, y: number, force = false): boolean {
-		if (isEntityColliding(x, y, this.serverMap, false)) {
+	handleAutoSpawn(x: number, y: number, force = false, ignoreCollision = false): boolean {
+		if (!ignoreCollision && isEntityColliding(x, y, this.serverMap, false)) {
 			return false;
 		}
 		const region = getRegionGlobal(this.serverMap, x, y);
