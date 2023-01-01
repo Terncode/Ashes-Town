@@ -108,7 +108,7 @@ export class World {
 	// mapPools = new Map<string, Pool<ServerMap>>();
 	private maxId = 0 >>> 0;
 	offlineClients = new ClientsMapper(true);
-	private baseTime = 0;
+	baseTime = 0;
 	aiController = new AIcontroller();
 	private entityById = new Map<number, ServerEntity>();
 	private reservedIds = new Map<number, string>();
