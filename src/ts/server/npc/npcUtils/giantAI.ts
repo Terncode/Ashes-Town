@@ -1,6 +1,6 @@
 import { delay } from 'bluebird';
 import { clamp, random, sample, sampleSize } from 'lodash';
-import { SECOND } from '../../../common/constants';
+import { MAX_HEALTH, SECOND } from '../../../common/constants';
 import { setPonyState } from '../../../common/entityUtils';
 import { TileType, EntityState, Weather, CreateEntityMethod, Flying } from '../../../common/interfaces';
 import { distanceXY, includes, point } from '../../../common/utils';
@@ -93,6 +93,8 @@ const tileBreakerSpec: TileBreakageInRadiusSpecification = {
 };
 
 export class GiantAI extends DeadlyChaseNPCCore implements SignMethods {
+	private SPAWN_DAMAGE_MULTIPLAYER = 1.1;
+	private JUMP_DAMAGE_MULTIPLAYER = 1.25;
 	private isGiantOnMap = false;
 	private countDownSign: CountDownSign;
 	private additionalNpcs: {x: number, y: number, ai: DeadlyChaseNPCCore}[] = [];
@@ -101,7 +103,7 @@ export class GiantAI extends DeadlyChaseNPCCore implements SignMethods {
 	private clientDamageMap = new Map<string, number>();
 	private nextRubbishMessage = 0;
 	private nextJump = 0;
-	private jumpDamageArea = 7;
+	private jumpDamageArea = 10;
 
 	constructor(private x: number, private y: number, world: World, private map: ServerMap,private  props: GiantProperties) {
 		super(props.propsAI.spawnable, map, world, props.propsAI.behavior);
@@ -179,7 +181,7 @@ export class GiantAI extends DeadlyChaseNPCCore implements SignMethods {
 		}
 
 		effectEntity(entities.landmineExplosion(this.x, this.y), this.map, this.world, SECOND);
-		this.damageInRange(this.x, this.y, getRegionGlobal(this.map, this.x, this.y), lDiedOnGiantSpawn);
+		this.damageInRange(this.x, this.y, getRegionGlobal(this.map, this.x, this.y), lDiedOnGiantSpawn, this.SPAWN_DAMAGE_MULTIPLAYER);
 		this.isGiantOnMap = true;
 		this.lastBaseTime = this.world.baseTime;
 		this.world.setTime(0);
@@ -270,7 +272,7 @@ export class GiantAI extends DeadlyChaseNPCCore implements SignMethods {
 	private calculateDamage(x1: number, y1: number, x2: number, y2: number, range = 10) {
 		const distance = distanceXY(x1, y1, x2, y2);
 		if (distance < range) {
-			return Math.round((range - distance) * 10);
+			return Math.round(((range - distance) / range)  * 100);
 		}
 		return 0;
 	}
@@ -280,11 +282,11 @@ export class GiantAI extends DeadlyChaseNPCCore implements SignMethods {
 		super.despawn();
 	}
 
-	private damageInRange(x: number, y: number, region: ServerRegion, deathLocale: string | number, range?: number) {
+	private damageInRange(x: number, y: number, region: ServerRegion, deathLocale: string | number, multiplayer =  1,  range?: number) {
 		const damagedClients: IClient[] = [];
 		for (const client of region.clients) {
 			if (!client.dead && !client.isSwitchingMap) {
-				const dmg = this.calculateDamage(x, y, client.pony.x, client.pony.y, range);
+				const dmg = clamp(this.calculateDamage(x, y, client.pony.x, client.pony.y, range) * multiplayer, 0, MAX_HEALTH);
 				if (dmg) {
 					const newHealth = client.health.current - dmg;
 					if (newHealth < 0) {
@@ -349,7 +351,7 @@ export class GiantAI extends DeadlyChaseNPCCore implements SignMethods {
 
 			tileBreaker.breakTiles();
 			effectEntity(entities.npcAttackLanding(this.killableNPC.x, this.killableNPC.y), this.map, this.world, SECOND); // after jump entity
-			const dmgc = this.damageInRange(this.killableNPC.x, this.killableNPC.y, getRegionGlobal(this.map, this.killableNPC.x, this.killableNPC.y), lDeadStomp, this.jumpDamageArea);
+			const dmgc = this.damageInRange(this.killableNPC.x, this.killableNPC.y, getRegionGlobal(this.map, this.killableNPC.x, this.killableNPC.y), lDeadStomp, this.JUMP_DAMAGE_MULTIPLAYER, this.jumpDamageArea);
 			animateShake(dmgc);
 			setTimeout(async() => {
 				// restoration code
