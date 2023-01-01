@@ -105,7 +105,7 @@ export function createNPCCopperCaps(x: number, y: number, map: ServerMap, world:
 		}
 
 		let holidayTrades: TradeDescription[] = [];
-		if (holiday === Holiday.Christmas) {
+		if (holiday === Holiday.Christmas || holiday === Holiday.NewYears) {
 			const maxWinterTrades = 3;
 			const gen = [...fixPriceTradeItemsXmas]
 				.filter(e => !trades.find(t => t.id === e.id))
