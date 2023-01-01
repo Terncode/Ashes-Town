@@ -2,7 +2,7 @@ import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators, pickConfetti, createVendingMachine } from './utils/mapUtils';
+import { addSpawnPointIndicators, createVendingMachine } from './utils/mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { TileType, MapType, Holiday, ServerFlags, Season } from '../../common/interfaces';
 import { hasFlag } from '../../common/utils';
@@ -100,15 +100,18 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 	}
 
 	if (isNewYears) {
-		add(entities.confetti1(32.65625, 29.084));
-		add(entities.confetti1(35.6875, 30.1668));
-		add(entities.confetti1(19.59375, 37.833333333333336));
-		add(entities.confetti2(17, 38.125));
-		add(entities.confetti2(18.875, 35.833333333333336));
-		add(entities.confetti1(24.875, 35.5414));
-		add(entities.confetti1(27.0625, 37.792));
+		add(entities.newYearBanner(24.375, 27));
+		add(entities.confetti1(28.84375, 26.125));
+		add(entities.confetti4(32.75, 30.75));
+		add(entities.confetti1(40.125, 28.5));
+		add(entities.confetti3(43.03125, 31.75));
+		add(entities.confetti2(20.84375, 40));
+		add(entities.confetti2(14.40625, 27.625));
+		add(entities.confetti2(18.65625, 31));
+		add(entities.confetti1(24.875, 29));
+		add(entities.confetti2(27.0625, 36));
 		add(entities.confetti1(35.375, 38.5414));
-		add(entities.confetti1(33.28125, 37.167));
+		add(entities.confetti1(29.75, 44.75));
 		add(entities.confetti1(37.65625, 36.5414));
 	}
 }
@@ -260,10 +263,6 @@ export function createStableMap(world: World): ServerMap {
 	add(kuler(30.78125, 21.71));
 
 	const ctrls = map.controllers;
-
-	ctrls.push(new ctrl.CollectableController(
-		world, map, [entities.confettiGun], 3, pickConfetti, undefined, undefined, undefined,
-		() => world.holiday === Holiday.NewYears));
 
 	ctrls.push(new ctrl.UpdateController(map));
 	add(entities.intercom(20.5, 16));
