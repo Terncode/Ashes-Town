@@ -77,7 +77,7 @@ export class CountDownSign implements SignMethods {
 
     	this.signUpdateObj = {
     		entity: this.entity,
-    		flags: UpdateFlags.Name | UpdateFlags.NameBad
+    		flags: UpdateFlags.Name
     	};
 	}
 
@@ -168,7 +168,7 @@ export class CountDownSign implements SignMethods {
     	this.correctOptions();
     	this.signUpdateObj = {
     		entity: this.entity,
-    		flags: UpdateFlags.Name | UpdateFlags.NameBad
+    		flags: UpdateFlags.Name
     	};
     	this.world.addEntity(this.entity, this.map);
 	}
