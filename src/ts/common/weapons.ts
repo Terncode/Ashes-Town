@@ -417,13 +417,13 @@ export const wpnMeleeNPCXmasTree = new WeaponBuilder(entities.wpnNPCXmasTree)
 	.setMuzzleFlash([entities.wpnMouthMeleeSwing1GreenLight], point(4, 70))
 	.setBarrel(0.71875, 0)
 	.specification.setDamage(45)
-	.specification.setFireRate(3333)
+	.specification.setFireRate(2222)
 	.registerAsHeldWeapon();
 export const wpnMeleeNPCXmasTreeBig = new WeaponBuilder(entities.wpnNPCXmasTreeBig)
 	.setMuzzleFlash([entities.wpnMouthMeleeSwing1GreenLight], point(4, 70))
 	.setBarrel(0.71875, 0)
 	.specification.setDamage(67)
-	.specification.setFireRate(5555)
+	.specification.setFireRate(4444)
 	.registerAsHeldWeapon();
 
 //unique

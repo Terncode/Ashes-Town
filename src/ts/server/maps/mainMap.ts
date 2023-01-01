@@ -291,7 +291,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		onKillEntity: 	entities.npcGrinchDeath,
 		onSpawnEntity: 	entities.dummyMirror,
 		overrideHealth: 5000,
-		healthScaleFactor: 5,
+		healthScaleFactor: 75,
 		damageScaleFactor: 0.5,
 		killableConfig: {
 			hitboxRadius: 3,
@@ -310,11 +310,11 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		onDespawnEntity: entities.npcDespawn,
 		onKillEntity: 	entities.npcDeathSnow,
 		onSpawnEntity: 	entities.npcSpawn,
-		overrideHealth: 100,
-		healthScaleFactor: 5,
+		overrideHealth: 300,
+		healthScaleFactor: 50,
 		damageScaleFactor: 0.5,
 		killableConfig: {
-			hitboxRadius: 3,
+			hitboxRadius: 2,
 			landmineImmunity: true,
 		} ,
 		weapons: [
