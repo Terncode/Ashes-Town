@@ -1770,7 +1770,7 @@ export const utilityWireShadow3 = registerMix(n('utilityWireShadow3'),
 	mixDrawShadow(sprites.wires_utility_down_shadow, Math.floor(wireSprite3.w / 2), wireSprite3.h, CLOUD_SHADOW_COLOR),
 	mixFlags(EntityFlags.StaticY | EntityFlags.Decal));
 
-export const powergenerator1 = doodad(n('powergenerator1'), sprites.misc1_powergenerator, 15, 29, 0, mixColliderRect(-17, -15, 36, 22));
+export const powergenerator1 = doodad(n('powergenerator1'), sprites.misc5_powergenerator, 17, 28, 0, mixColliderRect(-20, -10, 40, 19));
 
 export const wallMap = doodad(n('wall-map'), sprites.wall_map, 20, 51, 0, mixLightSprite(sprites.light_map, WHITE, 15, 44), mixFlags(EntityFlags.StaticY));
 
