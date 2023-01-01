@@ -1648,8 +1648,14 @@ export const invXmasHockeyStick = describeInventoryItem('xmas_hockey_stick', { d
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.wepmelxmas_hockeystick,
-		offset: { x: 8 }
-	}
+		offset: { x: 8 },
+		lightSprite: {
+			color: 0xf5e065ff,
+			sprite: sprites.light_xmas_hockeystick,
+			dx: 9,
+			dy: 2,
+	   }
+	},
 });
 export const invXmasBaseballBat = describeInventoryItem('xmas_baseball_bat', { default: '🎄 Bat', ru: '🎄 Бита'}, {
 	holdableType: [entities.baseballbatxmas.type],
@@ -1702,7 +1708,13 @@ export const invXmasStopSign = describeInventoryItem('xmas_stop_sign', { default
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.wepmelxmas_stopsignSmall,
-		offset: { x: 10 }
+		offset: { x: 10 },
+		lightSprite: {
+			color: 0xffffffff,
+			sprite: sprites.light_xmas_stopsignSmall,
+			dx: 0,
+			dy: 0,
+	   }
 	}
 });
 //unique loot
@@ -1771,32 +1783,6 @@ if (DEVELOPMENT) {
 		}
 	});
 }
-//lightsprites:
-//TODO: xmasweapons
-
-//DONE: plasma_pistol, lantern, crystal, lantern, cigar2, crystal_lantern, crystal, chemlights
-
-
-/*export const lightTest = describeInventoryItem('__DEV_LIGHT_TEST__', { default: 'DEV_LIGHT_TEST' }, {
- 	invAction: InvAction.None,
- 	maxQuantity: 8,
- 	icon: {
- 		sprite: sprites.halloween_skeleon,
- 		light: {
- 			color: 0x80281eff,
- 			dx: 0,
- 			dy: 0,
- 			h: 192,
- 			w: 144
- 		},
- 		lightSprite: {
- 			color: 0xff7373ff,
- 			sprite: sprites.light_skeleon,
- 			dx: 6,
- 			dy: 10,
- 		}
- 	},
- });*/
 
 
 if (DEVELOPMENT) {
