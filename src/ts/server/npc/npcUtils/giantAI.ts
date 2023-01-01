@@ -155,6 +155,9 @@ export class GiantAI extends DeadlyChaseNPCCore implements SignMethods {
 		}
 		this.nextJump = -random(2, 7);
 		for (const npc of this.additionalNpcs) {
+			if (npc.ai.killableNPC) {
+				continue;
+			}
 			for (let i = 0; i < 10; i++) {
 				const x = npc.x + random(-3, 3, true);
 				const y = npc.y + random(-3, 3, true);
@@ -164,10 +167,6 @@ export class GiantAI extends DeadlyChaseNPCCore implements SignMethods {
 			}
 			if (!npc.ai.killableNPC) {
 				npc.ai.handleAutoSpawn(npc.x, npc.y, true);
-			}
-			if (!npc.ai.killableNPC) {
-				console.log('failed to spawn');
-
 			}
 		}
 
@@ -226,9 +225,9 @@ export class GiantAI extends DeadlyChaseNPCCore implements SignMethods {
 		}
 		this.world.setWeather(Weather.None, false);
 		this.world.unfreezeTimeInstant(this.lastBaseTime);
-		for (const npc of this.additionalNpcs) {
-			npc.ai.despawn();
-		}
+		// for (const npc of this.additionalNpcs) {
+		// 	npc.ai.despawn();
+		// }
 		for (const autoSpawnNpc of this.additionalNpcsAuto) {
 			this.world.aiController.remove(autoSpawnNpc);
 		}
