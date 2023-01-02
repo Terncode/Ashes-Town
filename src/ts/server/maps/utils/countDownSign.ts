@@ -1,4 +1,4 @@
-import { EntityUpdateBase, ServerEntity, ServerMap } from '../../serverInterfaces';
+import { EntityUpdateBase, IClient, ServerEntity, ServerMap } from '../../serverInterfaces';
 import { World } from '../../world';
 import * as entities from '../../../common/entities';
 import { UpdateController } from '../../controllers';
@@ -11,6 +11,7 @@ import { createTrade, openClientTrade, removeTrader, TraderMethods } from '../..
 import { saySystem } from '../../chat';
 import { INTERACTION_CLOSE } from '../../../common/encoders/interactableEncoder';
 import { last } from 'lodash';
+import { teleportTo } from '../../playerUtils';
 
 export interface SignMethods {
     onTrigger: (_self: CountDownSign, _delta: number, _now: number) => void;
@@ -30,7 +31,7 @@ export class CountDownSign implements SignMethods {
     private paused = false;
     entity: ServerEntity;
 	private ui: TraderMethods;
-	private tradeIds = new Map<number, () => void>()
+	private tradeIds = new Map<number, (client: IClient) => void>()
 
 	constructor(private x: number, private y: number, private seconds: number, private map: ServerMap, private world: World, signEntity = entities.sign) {
 		this.ui = createTrade(x, y, map);
@@ -44,10 +45,11 @@ export class CountDownSign implements SignMethods {
 		this.createUIAdmin('- 30 minute', () => setCountDown(this.currentTime - (60 * 30)));
 		this.createUIAdmin('+ 1 hour', () => setCountDown(this.currentTime + (60 * 60)));
 		this.createUIAdmin('- 1 hour', () => setCountDown(this.currentTime - (60 * 60)));
-		this.createUIAdmin('Trigger', () => {
+		this.createUIAdmin('Trigger', (client) => {
 			this.currentTime = 0;
 			this.paused = true;
 			this.setText('Manually triggered');
+			teleportTo(client, this.x + 10, this.y);
 			this.onTrigger(this, 0, Date.now());
 		});
 		this.ui.trader.message = 'Coutdown sign';
@@ -56,7 +58,7 @@ export class CountDownSign implements SignMethods {
 			if (hasRole(event.client.account, 'superadmin')) {
 				const fn = this.tradeIds.get(event.trade.id);
 				if (fn) {
-					fn();
+					fn(event.client);
 					event.client.interactableInterface(INTERACTION_CLOSE);
 				} else {
 					saySystem(event.client, 'Invalid option');
@@ -81,7 +83,7 @@ export class CountDownSign implements SignMethods {
     	};
 	}
 
-	private createUIAdmin(name: string,  fn: () => void) {
+	private createUIAdmin(name: string,  fn: (client: IClient) => void) {
 		let lastId = last(Array.from(this.tradeIds).map(e => e[0])) || 0;
 		lastId++;
 		this.ui.trader.trades.push({ type: TradeType.Custom, buyPrice: 1, sellPrice: 0, id: lastId, name: name});
