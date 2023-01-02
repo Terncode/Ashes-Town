@@ -93,7 +93,7 @@ const tileBreakerSpec: TileBreakageInRadiusSpecification = {
 };
 
 export class GiantAI extends DeadlyChaseNPCCore implements SignMethods {
-	private SPAWN_DAMAGE_MULTIPLAYER = 1.1;
+	private SPAWN_DAMAGE_MULTIPLAYER = 2;
 	private JUMP_DAMAGE_MULTIPLAYER = 1.25;
 	private isGiantOnMap = false;
 	private countDownSign: CountDownSign;
@@ -289,7 +289,7 @@ export class GiantAI extends DeadlyChaseNPCCore implements SignMethods {
 				const dmg = clamp(this.calculateDamage(x, y, client.pony.x, client.pony.y, range) * multiplayer, 0, MAX_HEALTH);
 				if (dmg) {
 					const newHealth = client.health.current - dmg;
-					if (newHealth < 0) {
+					if (newHealth <= 0) {
 						killPlayer(client, deathLocale);
 					} else {
 						client.health.set(newHealth);
