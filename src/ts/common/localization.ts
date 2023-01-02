@@ -145,6 +145,10 @@ export class DefinedLocalization {
 
 		return object[key.full] || object[key.short] || object.default;
 	}
+	static getDefault(index: number) {
+		const object = defined[index];
+		return object ? object.default : '';
+	}
 	static getDefinitions(index: number): string[] {
 		const object = defined[index];
 		if (!object) {

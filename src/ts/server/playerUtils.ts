@@ -1840,8 +1840,10 @@ export function killPlayer(client: IClient, localizationIndex: string | number) 
 	clearEffects(client);
 	const id = client.pony.id;
 	stopMoving(client.pony, Date.now());
-	client.reporter.systemLog(`Killed`);
-	client.announceDeath(id,  typeof localizationIndex === 'string' ? localizationIndex : client.localization.get(localizationIndex));
+	const msg = typeof localizationIndex === 'string' ? localizationIndex : client.localization.get(localizationIndex);
+	const log = typeof localizationIndex === 'string' ? localizationIndex : DefinedLocalization.getDefault(localizationIndex);
+	client.reporter.systemLog(`Killed "${log}"`);
+	client.announceDeath(id, msg);
 
 	removeFromRegion(client.pony, client.pony.region!, client.map);
 }
