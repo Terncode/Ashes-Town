@@ -93,8 +93,8 @@ const tileBreakerSpec: TileBreakageInRadiusSpecification = {
 };
 
 export class GiantAI extends DeadlyChaseNPCCore implements SignMethods {
-	private SPAWN_DAMAGE_MULTIPLAYER = 2;
-	private JUMP_DAMAGE_MULTIPLAYER = 1.25;
+	private SPAWN_DAMAGE_MULTIPLAYER = 1.40;
+	private JUMP_DAMAGE_MULTIPLAYER = 1.50;
 	private isGiantOnMap = false;
 	private countDownSign: CountDownSign;
 	private additionalNpcs: {x: number, y: number, ai: DeadlyChaseNPCCore}[] = [];
