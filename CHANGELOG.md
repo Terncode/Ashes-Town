@@ -1,3 +1,12 @@
+#### v1.23.6 01-02-2023
+- Sent event NPCs to gym, they are now STRONGer
+- Improved inventory items rendering
+- Improved some sprites
+- Fixed boat travelling between dimensions
+- Fixed Sign count being censored with "bad words" filter setting
+- Fixed Copper Caps' Christmas stock not arriving
+- Fixed map errors
+
 #### v1.23.5 12-31-2022
 - Happy New Year!!!
 - Added holiday event to main map
