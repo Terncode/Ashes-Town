@@ -35,7 +35,7 @@ export class Debugger implements OnInit {
 	x = 0;
 	y = 0;
 	runtimeDebugger: DebugDef[] = [];
-	booleanDebugFlag: {name: string, flag: keyof DebugFlags }[] = [];
+	booleanDebugFlag: {name: string, flag: keyof DebugFlags, userInput?: UserInput }[] = [];
 	actionDebugFlags: DebugDef[] = [];
 
 	//engine?: number;
@@ -49,28 +49,35 @@ export class Debugger implements OnInit {
 	) {
 		if (DEVELOPMENT) {
 			this.booleanDebugFlag = [
-				{name: 'Show helpers', flag: 'showHelpers'},
-				{name: 'Show collider map', flag: 'showColliderMap'},
-				{name: 'Show interact bounds', flag: 'interact'},
-				{name: 'Show triggers', flag: 'trigger'},
-				{name: 'Show detailed info', flag: 'detailedInfo'},
-				{name: 'Show palette', flag: 'showPalette'},
-				{name: 'Show regions', flag: 'showRegions'},
-				{name: 'Show info', flag: 'showInfo'},
-				{name: 'Toggle grayscale', flag: 'grayscale'},
+				{name: 'Show helpers', flag: 'showHelpers', userInput: UserInput.DEBUGGER_SHOW_HELPERS},
+				{name: 'Show collider map', flag: 'showColliderMap', userInput: UserInput.DEBUGGER_SHOW_COLLIDERS_MAP},
+				{name: 'Show interact bounds', flag: 'interact', userInput: UserInput.DEBUGGER_SHOW_INTERACT_BOUNDS},
+				{name: 'Show triggers', flag: 'trigger', userInput: UserInput.DEBUGGER_SHOW_TRIGGERS},
+				{name: 'Show detailed info', flag: 'detailedInfo', userInput: UserInput.DEBUGGER_SHOW_DETAILS_INFO},
+				{name: 'Show palette', flag: 'showPalette', userInput: UserInput.DEBUGGER_SHOW_PALETTE},
+				{name: 'Show regions', flag: 'showRegions', userInput: UserInput.DEBUGGER_SHOW_REGION},
+				{name: 'Show info', flag: 'showInfo', userInput: UserInput.DEBUGGER_SHOW_INFO},
+				{name: 'Toggle grayscale', flag: 'grayscale', userInput: UserInput.DEBUGGER_TOGGLE_GRAYSCALE},
 				// {name: 'Debug camera', flag: 'debugCamera'}, // not implemented
-				{name: 'Show bounds', flag: 'bounds'},
-				{name: 'Show colliders', flag: 'collider'},
-				{name: 'Show entities ids', flag: 'id'},
-				{name: 'Show cover bounds', flag: 'cover'},
-				{name: 'Show tap to look', flag: 'look'},
-				{name: 'Show debug graph', flag: 'showGraph'},
-				{name: 'Show highlight map', flag: 'showHeightmap'},
-				{name: 'Show walkable map', flag: 'showWalkableMap'},
-				{name: 'Show tile grid', flag: 'tileGrid'},
-				{name: 'Show tile indices', flag: 'tileIndices'},
+				{name: 'Show bounds', flag: 'bounds', userInput: UserInput.DEBUGGER_SHOW_BOUNDS},
+				{name: 'Show colliders', flag: 'collider', userInput: UserInput.DEBUGGER_SHOW_COLLIDERS},
+				{name: 'Show entities ids', flag: 'id', userInput: UserInput.DEBUGGER_SHOW_ENTITIES_IDS},
+				{name: 'Show cover bounds', flag: 'cover', userInput: UserInput.DEBUGGER_SHOW_COVER_BOUNDS},
+				{name: 'Show tap to look', flag: 'look', userInput: UserInput.DEBUGGER_SHOW_TAP_TO_LOOK},
+				{name: 'Show debug graph', flag: 'showGraph', userInput: UserInput.DEBUGGER_SHOW_DEBUG_GRAPH},
+				{name: 'Show highlight map', flag: 'showHeightmap', userInput: UserInput.DEBUGGER_SHOW_HIGHLIGHT_MAP},
+				{name: 'Show walkable map', flag: 'showWalkableMap', userInput: UserInput.DEBUGGER_SHOW_SHOW_WALKABLE_MAP},
+				{name: 'Show tile grid', flag: 'tileGrid', userInput: UserInput.DEBUGGER_SHOW_TILE_GRID},
+				{name: 'Show tile indices', flag: 'tileIndices', userInput: UserInput.DEBUGGER_SHOW_TILE_INDICES},
 				// {name: 'Show grid lines', flag: 'gridLines'}, // Layered tiles
 			];
+			for (const flag of this.booleanDebugFlag) {
+				if (flag.userInput) {
+					this.game.input.onPressed(flag.userInput, () => {
+						this.toggleBooleanOption(flag.flag);
+					});
+				}
+			}
 
 			if ((window as any).runtimeDebugger) {
 				this.runtimeDebugger = (window as any).runtimeDebugger;
@@ -349,7 +356,7 @@ export class Debugger implements OnInit {
 	getBooleanOption2(booleanFlag: boolean) {
 		return booleanFlag ? 'active' : '';
 	}
-	setBooleanOption(booleanFlag: keyof DebugFlags) {
+	toggleBooleanOption(booleanFlag: keyof DebugFlags) {
 		if(DEVELOPMENT) {
 			const requiresShowHelpers: (keyof DebugFlags)[] = ['id', 'interact', 'trigger', 'look', 'collider', 'bounds', 'cover'];
 

@@ -102,6 +102,26 @@ if (BETA) {
 
 if (DEVELOPMENT) {
 	localizeInput(UserInput.DEBUGGER, 'Debugger');
+
+	localizeInput(UserInput.DEBUGGER_SHOW_HELPERS, 'DEV show helpers');
+	localizeInput(UserInput.DEBUGGER_SHOW_COLLIDERS_MAP, 'DEV show colliders map');
+	localizeInput(UserInput.DEBUGGER_SHOW_INTERACT_BOUNDS, 'DEV show interact bounds');
+	localizeInput(UserInput.DEBUGGER_SHOW_TRIGGERS, 'DEV show triggers');
+	localizeInput(UserInput.DEBUGGER_SHOW_DETAILS_INFO, 'DEV show details info');
+	localizeInput(UserInput.DEBUGGER_SHOW_PALETTE, 'DEV show palette');
+	localizeInput(UserInput.DEBUGGER_SHOW_REGION, 'DEV show region');
+	localizeInput(UserInput.DEBUGGER_SHOW_INFO, 'DEV show info');
+	localizeInput(UserInput.DEBUGGER_TOGGLE_GRAYSCALE, 'DEV toggle grayscale');
+	localizeInput(UserInput.DEBUGGER_SHOW_BOUNDS, 'DEV show bounds');
+	localizeInput(UserInput.DEBUGGER_SHOW_COLLIDERS, 'DEV show colliders');
+	localizeInput(UserInput.DEBUGGER_SHOW_ENTITIES_IDS, 'DEV show entities ids');
+	localizeInput(UserInput.DEBUGGER_SHOW_COVER_BOUNDS, 'DEV show cover bounds');
+	localizeInput(UserInput.DEBUGGER_SHOW_TAP_TO_LOOK, 'DEV show tap to look');
+	localizeInput(UserInput.DEBUGGER_SHOW_DEBUG_GRAPH, 'DEV show debug graph');
+	localizeInput(UserInput.DEBUGGER_SHOW_HIGHLIGHT_MAP, 'DEV show highlight map');
+	localizeInput(UserInput.DEBUGGER_SHOW_SHOW_WALKABLE_MAP, 'DEV show show walkable map');
+	localizeInput(UserInput.DEBUGGER_SHOW_TILE_GRID, 'DEV show tile grid');
+	localizeInput(UserInput.DEBUGGER_SHOW_TILE_INDICES, 'DEV show tile indices');
 }
 
 
