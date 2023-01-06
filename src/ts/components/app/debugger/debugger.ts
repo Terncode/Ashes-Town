@@ -91,15 +91,16 @@ export class Debugger implements OnInit {
 					game.send(s => s.say(0, '/godmode', ChatType.Say));
 				}
 			});
-
-			const godModeDebug: DebugDef = { name: 'Godmode', fn: () => {
-				godMode = !godMode;
-				this.storage.setBoolean('godmode', godMode);
-				game.send(s => s.say(0, `/godmode ${godMode ? '' : 'disable'}`, ChatType.Say));
-				godModeDebug.active = this.storage.getBoolean('godmode');
-			}};
-			godModeDebug.active = godMode;
-			this.actionDebugFlags.push(godModeDebug);
+			if (game.model.account?.roles?.includes('admin') || game.model.account?.roles?.includes('superadmin')) {
+				const godModeDebug: DebugDef = { name: 'Godmode', fn: () => {
+					godMode = !godMode;
+					this.storage.setBoolean('godmode', godMode);
+					game.send(s => s.say(0, `/godmode ${godMode ? '' : 'disable'}`, ChatType.Say));
+					godModeDebug.active = this.storage.getBoolean('godmode');
+				}};
+				godModeDebug.active = godMode;
+				this.actionDebugFlags.push(godModeDebug);
+			}
 
 			const minimapDebug: DebugDef = { name: 'Show Minimap', fn: () => {
 				this.game.showMinimap = !this.game.showMinimap;
