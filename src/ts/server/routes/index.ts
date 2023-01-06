@@ -140,6 +140,9 @@ export function createIndex(assetsPath: string, adminAssetsPath: string) {
 		if (DEVELOPMENT) {
 			const address = config.local.split(':')[0];
 			const webpackPort = '8091';
+			if (true) { // DEV LOADER
+				loader = loader.replace('bootloader.js', 'dev-bootloader.js');
+			}
 			//loader = `http://${address}:${webpackPort}${loader}`;
 			scripts.push({src: `http://${address}:${webpackPort}/assets/scripts/vendor.js`, contentLength: 0});
 			scripts.push({src: `http://${address}:${webpackPort}${script.src.replace('/adm/', '/')}`, contentLength: 0});
