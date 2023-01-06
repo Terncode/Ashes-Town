@@ -37,6 +37,7 @@ export class KeyMapper {
 		const data = this.storageService.getItem(this.storageKey);
 		if (data) {
 			this.parse(data);
+			this.assignReserved();
 		} else {
 			this.resetDefaults();
 		}
