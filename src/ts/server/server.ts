@@ -351,6 +351,16 @@ if (args.login) {
 	app.use('/api-internal-login', internal(config, server), wrapApi(server, loginApi));
 
 	app.get('/assets-admin/*', notFound);
+	if (DEVELOPMENT) {
+		app.get('/assets/scripts/dev-bootloader.js', (_req, res,_next) => {
+			const scriptFile = pathTo('src', 'scripts', 'bootloader.js');
+			const modedFile = fs.readFileSync(scriptFile, 'utf8')
+				.replace('DEVELOPMENT', DEVELOPMENT.toString());
+			res.send(modedFile);
+		});
+	}
+
+
 	app.get('/assets/*', notFound);
 	app.get('/auth/*', notFound);
 	app.get('/api/*', notFound);
