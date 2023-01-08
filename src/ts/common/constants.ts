@@ -278,7 +278,8 @@ export const MOVING = {
 	walk: 0.15,
 	trot: 0.4,
 	sprint: 0.9
-} ;
+};
+
 
 export const FETCH_TIMEOUT = 1000;
 export const SUPPORTER_LOG_LIMIT = 1000;
