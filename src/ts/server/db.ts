@@ -11,8 +11,8 @@ import { filterForbidden } from './characterUtils';
 import { filterName } from '../common/swears';
 import { isErrorAlike } from '../common/utils';
 import { MongoError } from 'mongodb';
-import { createReporter } from './reporter';
-import { server } from './config';
+import { globalReporter } from './reporter';
+
 
 //set('debug', true); // debug mongoose
 
@@ -493,21 +493,19 @@ export async function addHide(source: ID, target: ID, name: string) {
 }
 
 
-// TODO: create global error handler function
 export function dbCatch() {
 	return (error: any) => {
-		const errorReporter = createReporter(server).danger;
 		if (isErrorAlike(error)) {
 			const errorObj = error as any;
 			if (errorObj instanceof MongoError) {
-				errorReporter(errorObj.name, `${errorObj.code} ${errorObj.message}`);
+				globalReporter.danger(errorObj.name, `${errorObj.code} ${errorObj.message}`);
 			} else if (errorObj instanceof Error || errorObj instanceof SyntaxError || errorObj instanceof RangeError) {
-				errorReporter(errorObj.name, `${errorObj.message}\n${errorObj.stack}`);
+				globalReporter.danger(errorObj.name, `${errorObj.message}\n${errorObj.stack}`);
 			} else {
-				errorReporter(errorObj.name, `${errorObj.message}.\n${errorObj.stack}`);
+				globalReporter.danger(errorObj.name, `${errorObj.message}.\n${errorObj.stack}`);
 			}
 		} else {
-			errorReporter('Unknown error', `Variable dump: ${JSON.stringify(error)}`);
+			globalReporter.danger('Unknown error', `Variable dump: ${JSON.stringify(error)}`);
 		}
 	};
 }
