@@ -947,7 +947,6 @@ export interface AccountDataExtra {
 	sites?: SocialSite[];
 	ponies?: PonyObject[];
 	supporterInvited?: boolean;
-	editor?: EntitiesEditorInfo;
 	alert?: string;
 }
 

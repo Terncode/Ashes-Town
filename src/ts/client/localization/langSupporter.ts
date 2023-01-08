@@ -146,3 +146,9 @@ export const lPastSupporterRewards = [
 		ru: `${ADDITIONAL_CHARACTERS_PAST_SUPPORTER} дополнительных слотов для сохранения персонажей`,
 	}),
 ];
+
+export const lSupporterThanks = definedLocalization.define({
+	default: 'Thank you for supporting us!',
+	// ru: ''
+});
+

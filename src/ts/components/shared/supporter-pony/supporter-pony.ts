@@ -11,7 +11,8 @@ import { decompressPonyString } from '../../../common/compressPony';
 const BLEP: Expression = {
 	...defaultExpression,
 	muzzle: Muzzle.Blep,
-	left: Eye.Angry
+	left: Eye.Angry,
+	right: Eye.Angry
 };
 
 const EXCITED: Expression = {
