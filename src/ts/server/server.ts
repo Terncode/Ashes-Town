@@ -406,7 +406,6 @@ app.use((err: any, req: any, res: express.Response, next: any) => {
 });
 
 reloadSettings().then(() => {
-
 	if (args.login || args.game) {
 		stats.startStatTracking();
 	}
