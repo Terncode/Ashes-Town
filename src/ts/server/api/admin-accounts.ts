@@ -88,7 +88,7 @@ export async function reportFriendLimitAccount(accountId: string) {
 
 export async function updateAccountSafe(accountId: string, update: AccountUpdate) {
 	const keys = Object.keys(update);
-	const allowAdmin = arraysEqual(keys, ['note']) || arraysEqual(keys, ['supporter']);
+	const allowAdmin = arraysEqual(keys, ['note']) || arraysEqual(keys, ['supporterFlags']);
 	const account = await findAccountSafe(accountId);
 
 	if (!allowAdmin) {
