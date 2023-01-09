@@ -14,7 +14,7 @@ import { AuditLogAction, TokenData } from './serverInterfaces';
 import { toAccountData, toPonyObjectAdmin } from './serverUtils';
 import {
 	IAccount, Account, ICharacter, Character, Auth, checkIfAdmin, ID, findCharacterById, updateAuth, queryAuths,
-	nullToUndefined, findAccount, findFriendIds
+	nullToUndefined, findAccount, findFriendIds, updateAccount
 } from './db';
 import {
 	updateAccountSafe, setRole, addEmail, removeEmail, removeIgnore, updateAccountCounter, timeoutAccount,

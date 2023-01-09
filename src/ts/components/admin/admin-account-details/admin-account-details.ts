@@ -174,7 +174,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 		this.accountSubscription && this.accountSubscription.unsubscribe();
 		this.originsSubscription && this.originsSubscription.unsubscribe();
 	}
-	refresh() {
+	refresh = () => {
 		const account = this.account;
 
 		this.ponyNames = [];

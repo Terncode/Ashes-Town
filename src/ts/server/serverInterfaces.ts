@@ -38,7 +38,7 @@ export type AuditLogAction = 'Ban' | 'UnBan' | 'Kick' | 'KickAll' | 'Inventory u
 	'Remove all origins for accounts' | 'Add origin' | 'Add email' | 'Remove email' |
 	'Remove ignore' | 'Add ignore' | 'Set state' | 'Add friend' | 'Remove friend' | 'Reset supporter' | 'Supporter update' |
 	'Flags' | 'Mute' | 'Unmute' | 'Merge accounts' | 'Unmerge accounts' | 'Counter update' | 'Set note' | 'Set alert' |
-	'Timeout account' | 'sign-out';
+	'Timeout account' | 'sign-out' | ;
 
 export interface Reporter {
 	info(message: string, desc?: string): void;

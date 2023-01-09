@@ -1,3 +1,4 @@
+import { Types } from 'mongoose';
 import {
 	PonyInfo, AccountSettings, AccountData, PonyObject, AccountCounters, ServerFeatureFlags, Dict,
 	Subscription, InventoryObject, InventoryItem, SupporterLevel
@@ -957,3 +958,31 @@ export interface IAdminServerActions {
 }
 
 
+/*
+	Polyfilled mongoose types.
+	Remove them on update mongoose update
+
+	https://github.com/Automattic/mongoose/blob/master/types/index.d.ts
+*/
+
+declare class NativeDate extends Date { }
+
+export type _LeanDocument<T> = {
+    [K in keyof T]: LeanDocumentElement<T[K]>;
+  };
+export type LeanDocument<T> = Omit<_LeanDocument<T>, Exclude<keyof Document, '_id' | 'id' | '__v'> | '$isSingleNested'>;
+
+export type LeanDocumentElement<T> =
+T extends unknown[] ? LeanArray<T> : // Array
+  T extends Document ? LeanDocument<T> : // Subdocument
+	T;
+export type LeanArray<T extends unknown[]> = T extends unknown[][] ? LeanArray<T[number]>[] : LeanType<T[number]>[];
+
+export type LeanType<T> =
+0 extends (1 & T) ? T : // any
+  T extends TreatAsPrimitives ? T : // primitives
+	T extends Types.Subdocument ? Omit<LeanDocument<T>, '$isSingleNested' | 'ownerDocument' | 'parent'> :
+	  LeanDocument<T>; // Documents and everything else
+
+export type actualPrimitives = string | boolean | number | bigint | symbol | null | undefined;
+export type TreatAsPrimitives = actualPrimitives | NativeDate | RegExp | symbol | Error | BigInt | Types.ObjectId;
