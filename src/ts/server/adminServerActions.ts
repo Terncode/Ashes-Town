@@ -37,7 +37,7 @@ import { getDuplicateEntries, getAllDuplicatesQuickInfo, getAllDuplicatesWithInf
 import { splitAccounts } from './api/merge';
 import { removeAuth, assignAuth } from './api/admin-auths';
 import { removeFriend, addFriend } from './accountUtils';
-import { createReporter } from './reporter';
+import { createReporter, globalReporter } from './reporter';
 import { getInventoryItemById, getInventorySlotsCount } from '../common/inventory';
 import { supporterData } from '../common/adminUtils';
 

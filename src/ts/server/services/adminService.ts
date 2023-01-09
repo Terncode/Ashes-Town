@@ -75,13 +75,13 @@ export class AdminService {
 			clean: ({
 				_id, createdAt, updatedAt, lastVisit, name, birthdate, origins, ignoresCount, emails, note, counters, mute,
 				shadow, ban, flags, roles, characterCount, supporterLevel, supporterFlags, supporterDeclinedSince, auths, noteUpdated,
-				alert, birthyear,
+				alert, birthyear
 			}) =>
 				({
 					_id, createdAt, updatedAt, lastVisit, name, birthdate, origins, ignoresCount: toInt(ignoresCount),
 					emails, note, counters, mute, shadow, ban, flags: toInt(flags), roles, birthyear,
-					characterCount: toInt(characterCount), supporterTier: toInt(supporterLevel), supporter: toInt(supporterFlags),
-					supporterDeclinedSince, noteUpdated, alert,
+					characterCount: toInt(characterCount), supporterTier: toInt(supporterLevel), supporterFlags: toInt(supporterFlags),
+					supporterDeclinedSince, noteUpdated, alert
 				}),
 			fix: account => {
 				account._id = accountId(account._id);
