@@ -1036,7 +1036,7 @@ function updateDatabase() {
 		}
 		i++;
 
-		if (doc.supporter) {
+		if (doc.supporter !== undefined) {
 			const update = {};
 			if (doc.supporter) {
 				update.supporterFlags = doc.supporter;
@@ -1048,7 +1048,7 @@ function updateDatabase() {
 			}, {
 				...update,
 				$unset: {
-					supporter: null,
+					supporter: 1,
 				}
 			}).exec());
 		}
