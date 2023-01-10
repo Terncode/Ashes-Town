@@ -9,7 +9,8 @@ import { Model } from '../../services/model';
 import { getProviderIcon } from '../../shared/sign-in-box/sign-in-box';
 import { faStar, faExclamationCircle, faSync, faInfoCircle } from '../../../client/icons';
 import { definedLocalization } from '../../../client/gameUtils';
-import * as lang from '../../../client/localization/langApp';
+import * as langApp from '../../../client/localization/langApp';
+import * as lang from '../../../client/localization/langSupporter';
 
 @Component({
 	selector: 'account',
@@ -18,6 +19,7 @@ import * as lang from '../../../client/localization/langApp';
 })
 export class Account implements OnInit, OnDestroy {
 	readonly lang = lang;
+	readonly langApp = langApp;
 	readonly refreshIcon = faSync;
 	readonly starIcon = faStar;
 	readonly alertIcon = faExclamationCircle;

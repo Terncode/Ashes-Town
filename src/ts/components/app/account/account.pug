@@ -1,21 +1,21 @@
-h1(focusTitle) {{getLang(lang.lAccSettings)}}
+h1(focusTitle) {{getLang(langApp.lAccSettings)}}
 
 .row.text-large
 	.col-md-6
 		form(name="form" (submit)="submit()" style="max-width: 400px; margin-bottom: 100px")
 			.form-group
-				h3 {{getLang(lang.lAccDetails)}}
+				h3 {{getLang(langApp.lAccDetails)}}
 			.form-group
-				label(for="account-id") {{getLang(lang.lAccID)}}
+				label(for="account-id") {{getLang(langApp.lAccID)}}
 				input#account-id.form-control([value]="account?.id" readonly)
 			.form-group
-				label(for="account-name") {{getLang(lang.lAccName)}}
+				label(for="account-name") {{getLang(langApp.lAccName)}}
 				input#account-name.form-control(
 					type="text" name="name" [(ngModel)]="data.name" required [maxlength]="nameMaxLength")
-				small.form-text.text-warning {{getLang(lang.lAccNameHelp)}}
+				small.form-text.text-warning {{getLang(langApp.lAccNameHelp)}}
 			.form-group(*ngIf="!isUnder13")
 				label(for="birthdate")
-					| {{getLang(lang.lAccBirthday)}}
+					| {{getLang(langApp.lAccBirthday)}}
 					fa-icon.ml-1.text-danger(*ngIf="showAccountAlert" [icon]="alertIcon" title="Missing field value")
 				date-picker([(date)]="data.birthdate")
 			.form-group(*ngIf="accountError")
@@ -23,18 +23,18 @@ h1(focusTitle) {{getLang(lang.lAccSettings)}}
 					| {{accountError}}
 			.form-group(*ngIf="accountSaved")
 				.alert.alert-success
-					| {{getLang(lang.lAccSaved)}}
+					| {{getLang(langApp.lAccSaved)}}
 			.form-group.text-right
 				button.btn.btn-default(type="submit" [disabled]="!canSubmit" style="min-width: 100px;")
-					| {{getLang(lang.lAccSave)}}
+					| {{getLang(langApp.lAccSave)}}
 
 		div(style="margin-bottom: 100px;")
 			.form-group
-				h3 {{getLang(lang.lAccSocial)}}
+				h3 {{getLang(langApp.lAccSocial)}}
 
 			.form-group
 				p.text-muted.
-					{{getLang(lang.lAccSocialHelp)}}
+					{{getLang(langApp.lAccSocialHelp)}}
 
 			.form-group
 				ul.list-unstyled
@@ -47,14 +47,14 @@ h1(focusTitle) {{getLang(lang.lAccSettings)}}
 
 			.form-group
 				p.text-danger.
-					{{getLang(lang.lAccSocial1)}}
-					{{getLang(lang.lAccSocial2)}}
-					{{getLang(lang.lAccSocial3)}}
+					{{getLang(langApp.lAccSocial1)}}
+					{{getLang(langApp.lAccSocial2)}}
+					{{getLang(langApp.lAccSocial3)}}
 				p.text-danger.
-					{{getLang(lang.lAccSocial4)}}
+					{{getLang(langApp.lAccSocial4)}}
 				.dropdown(dropdown)
 					button.btn.btn-default.dropdown-toggle(dropdownToggle)
-						| {{getLang(lang.lAccConnectSocial)}}
+						| {{getLang(langApp.lAccConnectSocial)}}
 					.dropdown-menu(*dropdownMenu)
 						button.dropdown-item(*ngFor="let p of providers" (click)="connectSite(p)")
 							fa-icon.mr-1([icon]="icon(p.id)" [fixedWidth]="true")
@@ -74,7 +74,7 @@ h1(focusTitle) {{getLang(lang.lAccSettings)}}
 
 			.form-group(*ngIf="removedAccount")
 				.alert.alert-success
-					| {{getLang(lang.lAccRemoveSuccess)}}
+					| {{getLang(langApp.lAccRemoveSuccess)}}
 
 	.col-md-6
 		div(style="margin-bottom: 100px;")
@@ -82,35 +82,35 @@ h1(focusTitle) {{getLang(lang.lAccSettings)}}
 				.form-group
 					h3
 						fa-icon.mr-2([icon]="starIcon" [ngClass]="supporterClass")
-						| {{getLang(lang.lSupThank)}}
+						| {{getLang(langApp.lSupThank)}}
 
 
 				.form-group
-					p {{getLang(lang.supRewardTier)}} #[b {{supporterTitle}}]
-					p {{getLang(lang.lSupRewardList)}}
+					p {{getLang(langApp.supRewardTier)}} #[b {{supporterTitle}}]
+					p {{getLang(langApp.lSupRewardList)}}
 					ul
 						li(*ngFor="let r of supporterRewards")
 							| {{getLang(r)}}
 
 				p(*ngIf="supporter > 0")
-					| {{getLang(lang.lSupChatColor1a)}} <code>/ss hello</code> {{getLang(lang.lSupChatColor1b)}}
+					| {{getLang(langApp.lSupChatColor1a)}} <code>/ss hello</code> {{getLang(langApp.lSupChatColor1b)}}
 
 				p(*ngIf="supporter > 1")
-					| {{getLang(lang.lSupChatColor2a)}} <code>/s1 hello</code> {{getLang(lang.lSupChatColor2b)}} <code>/s2 hello</code> {{getLang(lang.lSupChatColor2c)}}
+					| {{getLang(langApp.lSupChatColor2a)}} <code>/s1 hello</code> {{getLang(langApp.lSupChatColor2b)}} <code>/s2 hello</code> {{getLang(langApp.lSupChatColor2c)}}
 
 
 		div(style="margin-bottom: 100px;")
 			.form-group
 				.float-right
-					span.text-muted {{getLang(lang.lAccPage)}}: {{page + 1}}
+					span.text-muted {{getLang(langApp.lAccPage)}}: {{page + 1}}
 					button.btn.btn-sm.btn-outline-secondary.ml-2((click)="page = page - 1; pageChanged()" [disabled]="!hides || page === 0")
-						| {{getLang(lang.lAccPrevPage)}}
+						| {{getLang(langApp.lAccPrevPage)}}
 					button.btn.btn-sm.btn-outline-secondary.ml-1((click)="page = page + 1; pageChanged()" [disabled]="!hides || hides.length < hidesPerPage")
-						| {{getLang(lang.lAccNextPage)}}
-				h3 {{getLang(lang.lAccHiddenPlayers)}}
+						| {{getLang(langApp.lAccNextPage)}}
+				h3 {{getLang(langApp.lAccHiddenPlayers)}}
 
 			div(*ngIf="!hides")
-				.text-muted.text-center.p-4 {{getLang(lang.lAccLoading)}}
+				.text-muted.text-center.p-4 {{getLang(langApp.lAccLoading)}}
 
 			ul.list-unstyled(*ngIf="hides")
 				.text-muted.text-center.p-4(*ngIf="!hides.length") 
@@ -118,4 +118,4 @@ h1(focusTitle) {{getLang(lang.lAccSettings)}}
 					b.flex-grow-1 {{h.name}}
 					span.text-muted.mr-2 hidden {{h.date}}
 					button.btn.btn-sm.btn-danger((click)="unhidePlayer(h)")
-						| {{getLang(lang.lAccUnhidePlayer)}}
+						| {{getLang(langApp.lAccUnhidePlayer)}}
