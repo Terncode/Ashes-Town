@@ -184,6 +184,8 @@ div(*ngIf="account")
 											| Split off #[b account]
 
 			h5 Support #[span.text-muted ({{support?.length || 0}})]
+			div
+				.m2 #[b Level]: {{ supporterLevel }}
 			table.table.table-sm(*ngIf="support?.length")
 				thead
 					tr

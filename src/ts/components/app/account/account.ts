@@ -70,7 +70,7 @@ export class Account implements OnInit, OnDestroy {
 		return this.model.account;
 	}
 	get supporter() {
-		return this.model.supporter?.actualLevel;
+		return this.model.supporter;
 	}
 	get showSupporter() {
 		return isSupporterOrPastSupporter(this.account);

@@ -10,7 +10,7 @@ import { oauthProviders, isUsingTouch } from './data';
 import { Subject } from '../../../node_modules/rxjs';
 import { PonyTownGame } from './game';
 import { toScreenX, toScreenY } from '../common/positionUtils';
-import { hasFlag, point } from '../common/utils';
+import { hasFlag, point, isNullUndefined } from '../common/utils';
 import { SettingsService } from '../components/services/settingsService';
 import { lPastSupporterRewards, lSupporterRewards } from './localization/langSupporter';
 
@@ -564,8 +564,8 @@ export function isSupporterOrPastSupporter(account: AccountData | undefined) {
 }
 
 export function supporterTitle(account: AccountData | undefined) {
-	if (account && account.supporter !== undefined) {
-		return `Supporter Tier ${account.supporter.actualLevel}`;
+	if (account && !isNullUndefined(account.supporter)) {
+		return `Supporter Tier ${account.supporter}`;
 	} else if (account && hasFlag(account.flags, AccountDataFlags.PastSupporter)) {
 		return 'Past supporter';
 	} else {
@@ -574,8 +574,8 @@ export function supporterTitle(account: AccountData | undefined) {
 }
 
 export function supporterClass(account: AccountData | undefined) {
-	if (account && account.supporter !== undefined) {
-		return `supporter-${account.supporter.actualLevel}`;
+	if (account && !isNullUndefined(account.supporter)) {
+		return `supporter-${account.supporter}`;
 	} else if (account && hasFlag(account.flags, AccountDataFlags.PastSupporter)) {
 		return 'supporter-past';
 	} else {
@@ -584,8 +584,8 @@ export function supporterClass(account: AccountData | undefined) {
 }
 
 export function supporterRewards(account: AccountData | undefined) {
-	if (account && account.supporter) {
-		return lSupporterRewards[account.supporter.actualLevel];
+	if (account && !isNullUndefined(account.supporter)) {
+		return lSupporterRewards[account.supporter!];
 	} else if (account && hasFlag(account.flags, AccountDataFlags.PastSupporter)) {
 		return lPastSupporterRewards;
 	} else {

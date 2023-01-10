@@ -2,7 +2,7 @@ import { Component, Input, OnChanges, SimpleChanges, OnInit, TemplateRef, ViewCh
 import { BsModalService, BsModalRef } from 'ngx-bootstrap/modal';
 import { compact } from 'lodash';
 import { DAY, MINUTE, ALERT_EXPIRES } from '../../../../common/constants';
-import { hasFlag, fromNow, toInt, setFlag } from '../../../../common/utils';
+import { hasFlag, fromNow, toInt, setFlag, isNullUndefined } from '../../../../common/utils';
 import {
 	Account, AccountFlags, accountCounters, accountFlags, supporterFlags, BannedMuted, DuplicatesInfo, SupporterFlags
 } from '../../../../common/adminInterfaces';
@@ -275,11 +275,11 @@ export class AccountInfo implements OnInit, OnChanges {
 		return hasFlag(this.account.supporterFlags, SupporterFlags.PastSupporter);
 	}
 	get supporterLevel() {
-		return supporterData(this.account)?.actualLevel || 0;
+		return supporterData(this.account);
 	}
 	get supporterLevelString() {
-		const level = supporterData(this.account)?.actualLevel || 0;
-		return level ? level : (isPastSupporter(this.account) ? 'P' : '');
+		const level = supporterData(this.account);
+		return isNullUndefined(level) ? (isPastSupporter(this.account) ? 'P' : '') : level;
 	}
 	isSupporter(level: number) {
 		return (this.account.supporterFlags! & SupporterFlags.SupporterMask) === level;
@@ -293,6 +293,9 @@ export class AccountInfo implements OnInit, OnChanges {
 	}
 	toggleSupporterFlag(value: SupporterFlags) {
 		this.model.setSupporterFlags(this.account._id, this.account.supporterFlags! ^ value);
+	}
+	resetSupporterFlags() {
+		this.model.setSupporterFlags(this.account._id, 0);
 	}
 	// past supporter
 	get isForcePastSupporter() {

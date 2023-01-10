@@ -80,7 +80,7 @@ export class AdminService {
 				({
 					_id, createdAt, updatedAt, lastVisit, name, birthdate, origins, ignoresCount: toInt(ignoresCount),
 					emails, note, counters, mute, shadow, ban, flags: toInt(flags), roles, birthyear,
-					characterCount: toInt(characterCount), supporterTier: toInt(supporterLevel), supporterFlags: toInt(supporterFlags),
+					characterCount: toInt(characterCount), supporterLevel, supporterFlags: toInt(supporterFlags),
 					supporterDeclinedSince, noteUpdated, alert
 				}),
 			fix: account => {

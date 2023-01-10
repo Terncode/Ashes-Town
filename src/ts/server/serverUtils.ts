@@ -285,7 +285,6 @@ export function getStateCounter(account: IAccount, counterType: keyof AccountSta
 	return 0;
 }
 
-
 export class ClientsMapper {
 	private _clients: IClient[] = [];
 	private mappedByAccountId = new Map<string, IClient>();

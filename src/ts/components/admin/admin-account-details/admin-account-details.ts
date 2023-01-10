@@ -5,7 +5,7 @@ import {
 	Account, Event, Auth, ROLES, Character, MergeInfo, MergeAccountData, SupporterInvite, accountFlags,
 	OriginInfoBase, DuplicateResult, AroundEntry, LogEntry
 } from '../../../common/adminInterfaces';
-import { compareByName, createSupporterChanges, SupporterChange, getTranslationUrl, getAge } from '../../../common/adminUtils';
+import { compareByName, createSupporterChanges, SupporterChange, getTranslationUrl, getAge, supporterData } from '../../../common/adminUtils';
 import { hasRole } from '../../../common/accountUtils';
 import { AdminModel } from '../../services/adminModel';
 import {
@@ -13,7 +13,7 @@ import {
 	faIdBadge, faEnvelope, faFont, faCompressArrowsAlt, faComment, faSignOutAlt, faUsers, faCheckCircle,
 	faDatabase, faCopy, faCalendar, faExclamationCircle, faPlus, faMinus, faGlasses
 } from '../../../client/icons';
-import { flagsToString, includes, flatten, removeItem, writeClipboard, cloneDeep } from '../../../common/utils';
+import { flagsToString, includes, flatten, removeItem, writeClipboard, cloneDeep, isNullUndefined } from '../../../common/utils';
 import { CreateInventoryItem, Subscription } from '../../../common/interfaces';
 import { showTextInNewTab } from '../../../client/htmlUtils';
 import { INVENTORY_ROW_SIZE, MIN_ADULT_AGE, SECOND } from '../../../common/constants';
@@ -842,6 +842,10 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 		this.genRows();
 	}
 
+	get supporterLevel() {
+		const lvl = this.account && supporterData(this.account);
+		return isNullUndefined(lvl) ? 'none' : lvl;
+	}
 }
 
 function stringifyItems(items: (InventoryItem | null)[]) {

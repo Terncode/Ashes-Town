@@ -63,7 +63,7 @@ export function filterUrls(message: string): string {
 
 // non-party messages
 function getMessageType(client: IClient, type: ChatType) {
-	const supporterLevel = client.supporterData?.actualLevel || 0;
+	const supporterLevel = client.supporter ?? -0xF;
 	switch (type) {
 		case ChatType.Say:
 		case ChatType.Party:

@@ -1,7 +1,14 @@
-import { Season, Holiday } from './interfaces';
+import { Season, Holiday, SupporterDict } from './interfaces';
 
 export const SEASON: Season = Season.Spring;
 export const HOLIDAY: Holiday = Holiday.None;
+
+export enum SupporterTier {
+	SupporterTier0 = 0,
+	SupporterTier1 = 1,
+	SupporterTier2 = 2,
+	SupporterTier3 = 3,
+}
 
 export const SECOND = 1000;
 export const MINUTE = SECOND * 60;
@@ -37,12 +44,6 @@ export const FLY_DELAY = 0.4; // sec
 
 export const SERVER_FPS = 10;
 
-export const AFK_TIMEOUT = {
-	default: 15 * MINUTE,
-	Sup1: 30 * MINUTE,
-	Sup2: 45 * MINUTE,
-	Sup3: 75 * MINUTE,
-};
 export const REMOVE_TIMEOUT = 15 * MINUTE;
 export const REMOVE_INTERVAL = 1 * MINUTE;
 export const MAP_DISCARD_TIMEOUT = 15 * MINUTE;
@@ -73,18 +74,6 @@ export const PLAYER_DESC_MAX_LENGTH = 60;
 export const ACCOUNT_NAME_MIN_LENGTH = 1;
 export const ACCOUNT_NAME_MAX_LENGTH = 32;
 export const MAX_FILTER_WORDS_LENGTH = 1000;
-export const PARTY_LIMIT = {
-	default: 50,
-	sup1: 55,
-	sup2: 65,
-	sup3: 100,
-};
-export const FRIENDS_LIMIT = {
-	default: 250,
-	sup2: 300,
-	sup3: 350,
-};
-
 export const HIDE_LIMIT = 1000;
 export const UNHIDE_TIMEOUT = HOUR;
 export const MIN_HIDE_TIME = HOUR;
@@ -99,12 +88,6 @@ export const AFK_DEAD_TIMEOUT = MINUTE;
 export const PING = SECOND * 7;
 
 export const INVENTORY_ROW_SIZE = 12;
-export const SUPPORTED_INV_ROWS = {
-	default: 2,
-	supporter1: 3,
-	supporter2: 4,
-	supporter3: 5, // NOTE: update inventory encoder
-};
 
 export const INV_DEFAULT_STACK = 1;
 export const INV_DESPAWN_TIME = 2 * MINUTE;
@@ -113,19 +96,19 @@ export const FREE_ITEMS_COOLDOWN = 2 * MINUTE;
 
 export const LATEST_CHARACTER_LIMIT = 10;
 export const BASE_CHARACTER_LIMIT = 1000;
-export const ADDITIONAL_CHARACTERS_SUPPORTER0 = 100;
-export const ADDITIONAL_CHARACTERS_SUPPORTER1 = 200;
-export const ADDITIONAL_CHARACTERS_SUPPORTER2 = 300;
-export const ADDITIONAL_CHARACTERS_SUPPORTER3 = 450;
 export const ADDITIONAL_CHARACTERS_PAST_SUPPORTER = 50;
+export const ADDITIONAL_CHARACTERS: SupporterDict<number> = {
+	default: 0,
+	[SupporterTier.SupporterTier0]: 100,
+	[SupporterTier.SupporterTier1]: 200,
+	[SupporterTier.SupporterTier2]: 300,
+	[SupporterTier.SupporterTier3]: 450,
+};
+
 
 export const ADDITIONAL_INVENTORY_SUPPORTER1 = 12;
 export const ADDITIONAL_INVENTORY_SUPPORTER2 = 24;
 export const ADDITIONAL_INVENTORY_SUPPORTER3 = 36;
-
-export const ADDITIONAL_AFK_SUPPORTER1 = 15;
-export const ADDITIONAL_AFK_SUPPORTER2 = 30;
-export const ADDITIONAL_AFK_SUPPORTER3 = 60;
 
 export const ADDITIONAL_PARTYPRESERVE_SUPPORTER2 = 3;
 export const ADDITIONAL_PARTYPRESERVE_SUPPORTER3 = 7;
@@ -266,20 +249,54 @@ export const RU_GENERAL_RULES = [
     `Нарушения этих правил могут привести блокировке на время или навсегда`,
 ];
 
-
-export const PARTY_MAP_HOUSE_LIMITS = {
-	base: 200,
-	supporter1: 250,
-	supporter2: 325,
-	supporter3: 400,
-};
-
 export const MOVING = {
 	walk: 0.15,
 	trot: 0.4,
 	sprint: 0.9
 };
 
+
+export const AFK_TIMEOUT: SupporterDict<number> = {
+	default: 15 * MINUTE,
+	[SupporterTier.SupporterTier1]: 30 * MINUTE,
+	[SupporterTier.SupporterTier2]: 45 * MINUTE,
+	[SupporterTier.SupporterTier3]: 75 * MINUTE,
+};
+// locale
+export const ADDITIONAL_AFK_SUPPORTER1 = 15;
+export const ADDITIONAL_AFK_SUPPORTER2 = 30;
+export const ADDITIONAL_AFK_SUPPORTER3 = 60;
+
+export const SUPPORTED_INV_ROWS: SupporterDict<number> = {
+	default: 2,
+	[SupporterTier.SupporterTier1]: 3,
+	[SupporterTier.SupporterTier2]: 4,
+	[SupporterTier.SupporterTier3]: 5,
+};
+export const PARTY_LIMIT: SupporterDict<number> = {
+	default: 50,
+	[SupporterTier.SupporterTier1]: 55,
+	[SupporterTier.SupporterTier2]: 65,
+	[SupporterTier.SupporterTier3]: 100,
+};
+export const FRIENDS_LIMIT: SupporterDict<number> = {
+	default: 250,
+	[SupporterTier.SupporterTier2]: 300,
+	[SupporterTier.SupporterTier3]: 350,
+};
+
+export const PARTY_LEADER_TIMEOUT: SupporterDict<number> = {
+	default: 5 * SECOND,
+	[SupporterTier.SupporterTier2]: DAY * 3,
+	[SupporterTier.SupporterTier3]: DAY * 7,
+};
+
+export const PARTY_MAP_HOUSE_LIMITS: SupporterDict<number> = {
+	default: 200,
+	[SupporterTier.SupporterTier1]: 250,
+	[SupporterTier.SupporterTier2]: 325,
+	[SupporterTier.SupporterTier3]: 400,
+};
 
 export const FETCH_TIMEOUT = 1000 * 10;
 export const SUPPORTER_LOG_LIMIT = 1000;

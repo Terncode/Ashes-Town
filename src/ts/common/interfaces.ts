@@ -13,6 +13,12 @@ export interface Dict<T> {
 	[key: string]: T;
 }
 
+export interface SupporterDict<T> {
+	default: T;
+	[Level: number]: T;
+}
+
+
 export const enum Season {
 	Summer = 1,
 	Autumn = 2,
@@ -1078,18 +1084,12 @@ export interface AccountData extends AccountDataExtra {
 	birthyear?: number;
 	settings: AccountSettings;
 	characterCount: number;
-	supporter?: SupporterData;
+	supporter?: number;
 	roles?: string[] | undefined;
 	check?: any;
 	flags: AccountDataFlags;
 	warningAlert?: string;
 }
-
-export interface SupporterData {
-	level: SupporterLevel;
-	actualLevel: number;
-}
-
 
 export interface InventoryObject {
 	items: (InventoryItem | null)[];
@@ -2623,13 +2623,6 @@ export interface WeatherHandler {
 	remove?(): void;
 	create?(): void;
 	transition?: number;
-}
-
-export interface MapLimits {
-	base: number;
-	supporter1: number;
-	supporter2: number;
-	supporter3: number;
 }
 
 export enum RoleState {

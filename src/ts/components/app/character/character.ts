@@ -636,13 +636,13 @@ export class Character implements OnInit, OnDestroy {
 	get showHideSupporter() {
 		if (!this.account)
 			return false;
-		const sup = this.account.supporter?.actualLevel ?? -1;
+		const sup = this.account.supporter ?? -0xF;
 		return sup >= 1;
 	}
 	get showExport() {
 		if (!this.account)
 			return false;
-		const sup = this.account.supporter?.actualLevel ?? -1;
+		const sup = this.account.supporter ?? -0xF;
 		return sup >= 0;
 	}
 
