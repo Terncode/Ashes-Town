@@ -413,7 +413,7 @@ export function duplicatesCollector(duplicates: string[]) {
 	};
 }
 
-export function storedSupporterLevel(account: AccountBase<any>) {
+export function getAccSupporterLevel(account: AccountBase<any>) {
 	return isNullUndefined(account.supporterLevel) ? undefined : (account.supporterLevel! & 0xf);
 }
 
@@ -425,7 +425,7 @@ export function getFlagSupporterLevel(flags: number) {
 export function supporterData(account: AccountBase<any>): number | undefined {
 	const flags = account.supporterFlags!;
 	const ignore = hasFlag(flags, SupporterFlags.IgnoreSupporterLevel);
-	const levelSupporter = storedSupporterLevel(account);
+	const levelSupporter = getAccSupporterLevel(account);
 	const flagsSupporter = (flags & 0xf) - 1;
 
 	const level = Math.max(ignore ? 0 : levelSupporter ?? -0xF, flagsSupporter === -1 ? -0xF : flagsSupporter);

@@ -6,12 +6,12 @@ import { hasFlag, fromNow, toInt, setFlag, isNullUndefined } from '../../../../c
 import {
 	Account, AccountFlags, accountCounters, accountFlags, supporterFlags, BannedMuted, DuplicatesInfo, SupporterFlags
 } from '../../../../common/adminInterfaces';
-import { supporterData, storedSupporterLevel, getAge, isPastSupporter } from '../../../../common/adminUtils';
+import { supporterData, getAccSupporterLevel as getSupporterLevel, getAge, isPastSupporter } from '../../../../common/adminUtils';
 import { AdminModel } from '../../../services/adminModel';
 import { AccountCounters } from '../../../../common/interfaces';
 import {
 	faCog, faMinus, faPlus, faCheck, faFlag, faStickyNote, faCertificate, faIdBadge, faEnvelope, faFont,
-	faClock, faBan, faMapMarkerAlt, faLocationArrow
+	faClock, faBan, faMapMarkerAlt, faLocationArrow, faQuestionCircle
 } from '../../../../client/icons';
 
 const EMPTY_ROLES: string[] = [];
@@ -242,7 +242,7 @@ export class AccountInfo implements OnInit, OnChanges {
 	}
 	// supporters
 	get hasSupporterInfo() {
-		return !!(this.account.supporterLevel || this.account.supporterFlags || this.account.supporterDeclinedSince);
+		return !!(!isNullUndefined(this.account.supporterLevel) || this.account.supporterFlags || this.account.supporterDeclinedSince);
 	}
 	get supporterClass() {
 		return supporterData(this.account) ? 'badge-success' : 'badge-warning';
@@ -250,23 +250,29 @@ export class AccountInfo implements OnInit, OnChanges {
 	get supporterTitle() {
 		const supporter = this.account.supporterFlags!;
 		const flagSupporter = (supporter & SupporterFlags.SupporterMask) !== 0;
-		const levelSupporter = storedSupporterLevel(this.account);
+		const levelSupporter = getSupporterLevel(this.account);
 		const ignoreLevel = hasFlag(supporter, SupporterFlags.IgnoreSupporterLevel);
 		const pastSupporter = hasFlag(supporter, SupporterFlags.PastSupporter);
 
+		const source = 'Manual';
+
 		return compact([
 			flagSupporter && 'flags',
-			levelSupporter && `level`,
+			!isNullUndefined(levelSupporter) && source,
 			ignoreLevel && 'ignore',
 			!levelSupporter && this.account.supporterDeclinedSince && 'declined',
 			pastSupporter && 'past',
 		]).join(', ');
 	}
 	get supporterIcon() {
-		const hasLevel = storedSupporterLevel(this.account);
+		const hasSupport = getSupporterLevel(this.account);
 		const hasIgnoreFlag = hasFlag(this.account.supporterFlags, SupporterFlags.IgnoreSupporterLevel);
 		const hasDeclined = !!this.account.supporterDeclinedSince;
-		return hasLevel ? faCertificate : ((hasIgnoreFlag || !hasDeclined) ? faFlag : faClock);
+		if (!isNullUndefined(hasSupport)) {
+			return faQuestionCircle;
+		}
+
+		return ((hasIgnoreFlag || !hasDeclined) ? faFlag : faClock);
 	}
 	get hasAnySupporter() {
 		return (this.account.supporterFlags! & SupporterFlags.SupporterMask) !== 0;
