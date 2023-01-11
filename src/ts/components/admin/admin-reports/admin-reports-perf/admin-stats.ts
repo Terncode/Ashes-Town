@@ -29,8 +29,20 @@ export class AdminStats implements OnInit, OnDestroy {
     	if (this.model.connected) {
     		const obj = await this.model.getAdminStats();
     		if (obj) {
-    			this.adminStatsEntries = Object.entries(obj.adminStats);
-    			this.adminStatusEntries =  Object.entries(obj.adminStatus);
+    			this.updateEntries(this.adminStatsEntries, Object.entries(obj.adminStats));
+    			this.updateEntries(this.adminStatusEntries, Object.entries(obj.adminStatus));
+    		}
+    	}
+    }
+    private updateEntries(old: [string, any][], newObj: [string, any][]) {
+    	for (const [key, value] of newObj) {
+    		const obj = old.find(e => e[0] === key);
+    		if (obj) {
+    			if (obj[1] !== value) {
+    				obj[1] = value;
+    			}
+    		} else {
+    			old.push([key, value]);
     		}
     	}
     }
