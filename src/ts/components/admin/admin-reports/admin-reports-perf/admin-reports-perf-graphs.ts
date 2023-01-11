@@ -8,7 +8,7 @@ import { DebugArray } from '../../../../common/utilClasses';
 	selector: 'admin-reports-perf-graphs',
 	templateUrl: 'admin-reports-perf-graphs.pug',
 })
-export class AdminReportsPerfGraphs implements OnDestroy{
+export class AdminReportsPerfGraphs implements OnDestroy {
 	private sub?: Subscription;
 	private actualSamples = 500;
 	samples = this.actualSamples;

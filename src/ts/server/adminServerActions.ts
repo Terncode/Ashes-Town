@@ -40,6 +40,7 @@ import { removeFriend, addFriend } from './accountUtils';
 import { createReporter } from './reporter';
 import { getInventoryItemById, getInventorySlotsCount } from '../common/inventory';
 import { supporterData } from '../common/adminUtils';
+import { adminServerStatus, adminStats, resetAdminStats } from './adminStats';
 
 @Socket({
 	id: 'admin',
@@ -765,6 +766,15 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 			time: moment().format(formatString),
 			formatString,
 		};
+	}
+	@Method({promise: true})
+	async getAdminStats() {
+		return { adminStats, adminStatus: adminServerStatus };
+	}
+	@Method({promise: true})
+	async resetAdminStats(): Promise<void> {
+		this.auditLog('Reset admin stats');
+		return resetAdminStats();
 	}
 	private async auditLog(action: AuditLogAction, desc?: string, accountId?: string, pony?: string) {
 		let account: IAccount | undefined = undefined;

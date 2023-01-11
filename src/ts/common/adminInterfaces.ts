@@ -853,6 +853,14 @@ export type ModelTypes =
 
 export type ModsEventTypes = 'Mod-Suspicious' | 'Mod-Report' | 'Mod-Other';
 
+export interface IAdminStats {
+	updates: number;
+}
+
+export interface IAdminStatus {
+	update: boolean;
+}
+
 export interface IAdminServerActions {
 	// subscribing
 	subscribe(model: ModelTypes, id: string): void;
@@ -955,6 +963,9 @@ export interface IAdminServerActions {
 	getWorldPerfStats(serverId: string): Promise<any>;
 	teleportTo(accountId: string, them: boolean): Promise<void>;
 	getServerTime(): Promise<{time: string, formatString: string }>;
+
+	getAdminStats(): Promise<{adminStats: IAdminStats, adminStatus: IAdminStatus}>;
+	resetAdminStats(): Promise<void>;
 }
 
 

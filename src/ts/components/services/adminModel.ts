@@ -750,6 +750,14 @@ export class AdminModel {
 		return this.server.getWorldPerfStats(server)
 			.catch(this.handleError);
 	}
+	getAdminStats() {
+		return this.server.getAdminStats()
+			.catch(this.handleError);
+	}
+	resetAdminStats() {
+		return this.server.resetAdminStats()
+			.catch(this.handleError);
+	}
 	teleportTo(accountId: string) {
 		return this.server.teleportTo(accountId, false)
 			.catch(this.handleError);
