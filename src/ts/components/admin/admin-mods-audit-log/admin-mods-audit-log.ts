@@ -63,7 +63,7 @@ const auditLogActions: AuditOptions[] = [
 	'Set note' ,
 	'Set alert',
 	'Timeout account',
-	'Reset admin stats'
+	'Reset admin stats',
 ];
 @Component({
 	selector: 'admin-mods-audit-log',
