@@ -298,7 +298,7 @@ export const PARTY_MAP_HOUSE_LIMITS: SupporterDict<number> = {
 	[SupporterTier.SupporterTier3]: 400,
 };
 
-export const FETCH_TIMEOUT = 1000 * 10;
+export const FETCH_TIMEOUT = SECOND * 60;
 export const SUPPORTER_LOG_LIMIT = 1000;
 
 
