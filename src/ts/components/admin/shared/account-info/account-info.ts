@@ -301,7 +301,9 @@ export class AccountInfo implements OnInit, OnChanges {
 		this.model.setSupporterFlags(this.account._id, this.account.supporterFlags! ^ value);
 	}
 	resetSupporterFlags() {
-		this.model.setSupporterFlags(this.account._id, 0);
+		if (confirm('Are you sure you want to reset supporter flags? This action is irreversible')) {
+			this.model.setSupporterFlags(this.account._id, 0);
+		}
 	}
 	// past supporter
 	get isForcePastSupporter() {
