@@ -961,7 +961,7 @@ function correctState() {
 
 }
 
-function updateDatabase() {
+function updateSupporterDatabase() {
 	const logEntry = {
 		message: String,
 		date: Date,
@@ -1041,7 +1041,6 @@ function updateDatabase() {
 			if (doc.supporter) {
 				update.supporterFlags = doc.supporter;
 			}
-			// console.log(update);
 
 			promises.push(account.updateOne({
 				_id: doc._id,
@@ -1095,8 +1094,8 @@ if (argv.correctstate) {
 	resetSupporters();
 } else if (argv.removeinvitem) {
 	removeInvItem(argv.removeinvitem);
-} if (argv.dbupdate) {
-	updateDatabase();
+} if (argv.dbsupportupdate) {
+	updateSupporterDatabase();
 }  else {
 	console.log('invalid arg');
 	process.exit();
