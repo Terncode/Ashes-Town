@@ -819,8 +819,8 @@ export function createCommands(world: World): Command[] {
 		}),
 
 		command(['weather'], '/weather <none | rain | radstorm | autumnwind | fog> - set island weather', '', ({ }, client, message) => {
-			if (!client.mod && (client.supporter ?? -0xF) <= SupporterTier.SupporterTier2) {
-				saySystem(client, 'Invalid command');
+			if (!client.mod && (client.supporter ?? -0xF) <= SupporterTier.SupporterTier1) {
+				saySystem(client, 'This command is only available for supporters with tier 2 or heigher!');
 				return;
 			}
 			const weather = parseWeather(message);
