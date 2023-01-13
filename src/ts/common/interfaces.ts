@@ -1700,6 +1700,7 @@ export const enum Action {
 	MoveEntity,
 	MoneyUpdate,
 	Freeze,
+	SupportUpdate,
 	KickReason
 }
 export enum HistoryActionResult {
