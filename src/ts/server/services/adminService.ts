@@ -181,7 +181,6 @@ export class AdminService {
 				this.auths.start();
 			},
 		});
-
 		this.origins = new LiveList<Origin>(db.Origin, {
 			fields: ['_id', 'updatedAt', 'ip', 'country', 'mute', 'shadow', 'ban'],
 			clean: ({ _id, updatedAt, ip, country, mute, shadow, ban, accounts }) =>
