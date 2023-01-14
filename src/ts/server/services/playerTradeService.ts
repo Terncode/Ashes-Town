@@ -490,7 +490,7 @@ export class PlayerTradeService {
 		if (inventory.items.length < pointers.length) {
 			return false;
 		}
-
+		const idValidator = new Map<number, string>();
 		for (let i = 0; i < pointers.length; i++) {
 			const pointer = pointers[i];
 			if (pointer.count <= 0) {
@@ -503,6 +503,15 @@ export class PlayerTradeService {
 			const item = inventory.items[pointer.index];
 			if (!item) {
 				return false;
+			}
+			const data = idValidator.get(pointer.selfIndex);
+			if (data) {
+				if (data !== item.id) {
+					client.reporter.mod.other(`Player trade: Sent invalid item pointer! ID difference on selfIndex`);
+					return false;
+				}
+			} else {
+				idValidator.set(pointer.selfIndex, item.id);
 			}
 			item.quantity -= pointer.count;
 			if (item.quantity < 0) {
