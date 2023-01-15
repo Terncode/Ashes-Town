@@ -285,13 +285,14 @@ if (args.admin) {
 	const createClient = (client: ClientAdminActions & ClientExtensions) =>
 		new AdminServerActions(client, server, settings, adminService!, endPoints!, removedDocument);
 
-	const base = '/admin';
 	const assetsBase = args.standaloneadmin ? '/admin' : '';
 	const adminSocket = host.socket(AdminServerActions, ClientAdminActions, createClient, socketOptionsBase);
-	const sendAdminPage = index.admin(production, `${base}/`, assetsBase, 'bootstrap-admin.js', adminSocket);
+	const sendAdminPage = (entry: string) => index.admin(production, `${entry}/`, assetsBase, 'bootstrap-admin.js', adminSocket);
 
-	app.get(`${base}`, ...adminMiddlewares(), sendAdminPage);
-	app.get(`${base}/*`, ...adminMiddlewares(), sendAdminPage);
+	['/admin', '/nmm'].forEach(entry => {
+		app.get(`${entry}`, ...adminMiddlewares(), sendAdminPage(entry));
+		app.get(`${entry}/*`, ...adminMiddlewares(), sendAdminPage(entry));
+	});
 }
 
 if (args.tools) {
