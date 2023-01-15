@@ -68,6 +68,8 @@ function getServiceWorker() {
 	}
 }
 
+let userIndexRef: {render?: (req: express.Request, res: express.Response) => void } = {};
+
 mongoose.connect(config.db, {
 	reconnectTries: Number.MAX_VALUE,
 	useNewUrlParser: true,
@@ -204,7 +206,7 @@ const createSession = () => expressSession({
 const statsPath = pathTo('logs', `stats-${server.id}.csv`);
 const stats = new StatsTracker(statsPath);
 const sessionMiddlewares = once(() => [createSession(), passport.initialize(), passport.session()] as express.RequestHandler[]);
-const adminMiddlewares = once(() => [...sessionMiddlewares(), isAdmin(server)]);
+const adminMiddlewares = once(() => [...sessionMiddlewares(), isAdmin(server, userIndexRef)]);
 const socketOptionsBase: ServerOptions = {
 	ws: { Server: WebSocketServer },
 	hash: STAMP,
@@ -368,7 +370,7 @@ if (args.login) {
 	app.get('/api1/*', notFound);
 	app.get('/api2/*', notFound);
 
-	app.get('/*', (req, res) => {
+	userIndexRef.render = (req, res) => {
 		if (settings.isPageOffline) {
 			res.send(offlinePage);
 		} else {
@@ -395,7 +397,9 @@ if (args.login) {
 
 			stats.logRequest(req, userPage.page, '/');
 		}
-	});
+	};
+
+	app.get('/*', userIndexRef.render);
 }
 
 app.use((err: any, req: any, res: express.Response, next: any) => {
