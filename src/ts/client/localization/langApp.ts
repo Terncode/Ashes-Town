@@ -799,5 +799,5 @@ export const lSecondShort = definedLocalization.define({
 
 export const lActivate = definedLocalization.define({
 	default: 'Activate',
-	//ru: '',
+	ru: 'Активировать',
 });

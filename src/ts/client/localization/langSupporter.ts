@@ -150,6 +150,6 @@ export const lPastSupporterRewards = [
 
 export const lSupporterThanks = definedLocalization.define({
 	default: 'Thank you for supporting us!',
-	// ru: ''
+	ru: 'Благодарим за Вашу поддержку!'
 });
 
