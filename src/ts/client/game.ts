@@ -1609,12 +1609,12 @@ export class PonyTownGame implements Game {
 		}
 
 		if (!this.isConnected) {
-			this.drawMessage(this.webgl, 'Connecting...');
+			this.drawMessage(this.webgl, definedLocalization.get(lang.lConnecting));
 		} else if (!this.loaded) {
 			if (this.placeInQueue) {
-				this.drawMessage(this.webgl, `Waiting in queue (${this.placeInQueue})`);
+				this.drawMessage(this.webgl, `${definedLocalization.get(lang.lWaitingInQueue)} (${this.placeInQueue})`);
 			} else {
-				this.drawMessage(this.webgl, 'Loading...');
+				this.drawMessage(this.webgl, definedLocalization.get(lang.lLoading));
 			}
 		} else if (this[symGameSocket] && (performance.now() - this[symGameSocket]!.lastPacket) > CONNECTION_ISSUE_TIMEOUT) {
 			// this.drawMessage('Connection issues...');
@@ -2026,6 +2026,7 @@ export class PonyTownGame implements Game {
 
 			this.lastStats = performance.now();
 			this.onClock.next(formatHourMinutes(this.time));
+				definedLocalization.get(lang.lEternal) + (isNightTime(this.time) ? definedLocalization.get(lang.lNight) : definedLocalization.get(lang.lDay)) :
 		}
 
 		TIMING && timeReset();

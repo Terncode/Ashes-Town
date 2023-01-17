@@ -6,13 +6,13 @@
 		type="text"
 		[(ngModel)]="pony.name"
 		[maxlength]="maxNameLength"
-		placeholder="Name of your character"
+		placeholder="{{getLang(lang.lCharName)}}"
 		aria-label="Name of your character")
 	.input-group-append
 		button.btn.btn-default(*ngIf="newButton" (click)="createNew()" [disabled]="!canNew" aria-label="Create New character")
-			| new
+			| {{getLang(lang.lCharNew)}}
 		button.btn.btn-default(*ngIf="editButton" (click)="edit()" [disabled]="!canEdit" aria-label="Edit character")
-			| edit
+			| {{getLang(lang.lCharEdit)}}
 
 		.dropdown(dropdown #dropdown="ag-dropdown" (isOpenChange)="onToggle($event)" [focusOnOpen]="false")
 			button.btn.btn-default.dropdown-toggle.br-0(

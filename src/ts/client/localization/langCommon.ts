@@ -144,3 +144,12 @@ export const lYear = definedLocalization.define({
 	default: 'Year',
 	ru: 'Год',
 });
+//character-select
+export const lSearch = definedLocalization.define({
+	default: 'search',
+	ru: 'поиск',
+});
+export const lCharacters = definedLocalization.define({
+	default: 'characters',
+	ru: 'персонажей',
+});

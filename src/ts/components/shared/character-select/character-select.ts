@@ -10,13 +10,15 @@ import { faSpinner, faTrash, faTimes, faCheck } from '../../../client/icons';
 import { focusElementAfterTimeout } from '../../../client/htmlUtils';
 import { delay } from '../../../common/utils';
 import { isUsingTouch } from '../../../client/data';
-
+import * as lang from './../../../client/localization/langApp';
+import { definedLocalization } from './../../../client/gameUtils';
 @Component({
 	selector: 'character-select',
 	templateUrl: 'character-select.pug',
 	styleUrls: ['character-select.scss'],
 })
 export class CharacterSelect {
+	readonly lang = lang;
 	readonly maxNameLength = PLAYER_NAME_MAX_LENGTH;
 	readonly spinnerIcon = faSpinner;
 	readonly deleteIcon = faTrash;
@@ -124,5 +126,8 @@ export class CharacterSelect {
 	private setError(error: string | undefined) {
 		this.error = error;
 		this.errorChange.emit(error);
+	}
+	getLang(index: number) {
+		return definedLocalization.get(index);
 	}
 }

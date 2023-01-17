@@ -94,3 +94,28 @@ export const lWand = definedLocalization.define({
 	default: `Wand: clone object\nPress [spacebar] when cloning to switch type`,
 	ru: `Волшебная палочка: клонирование объектов\nНажмите [пробел] во время клонирования чтобы изменить вид предмета`
 });
+
+export const lLoading = definedLocalization.define({
+	default: `Loading...`,
+	ru: `Загрузка...`
+});
+export const lWaitingInQueue = definedLocalization.define({
+	default: `Waiting in queue`,
+	ru: `Ожидание в очереди`
+});
+export const lConnecting = definedLocalization.define({
+	default: `Connecting...`,
+	ru: `Подключение...`
+});
+export const lEternal = definedLocalization.define({
+	default: `Eternal `,
+	ru: `Бесконечный `
+});
+export const lDay = definedLocalization.define({
+	default: `day`,
+	ru: `день`
+});
+export const lNight = definedLocalization.define({
+	default: `night`,
+	ru: `мрак`
+});

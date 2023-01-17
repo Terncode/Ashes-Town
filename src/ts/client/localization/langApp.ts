@@ -804,3 +804,16 @@ export const lSecondShort = definedLocalization.define({
 	default: 's',
 	ru: 'сек'
 });
+//character-select
+export const lCharNew = definedLocalization.define({
+	default: 'new',
+	ru: 'создать'
+});
+export const lCharEdit = definedLocalization.define({
+	default: 'edit',
+	ru: 'изменить'
+});
+export const lCharName = definedLocalization.define({
+	default: 'Name of your character',
+	ru: 'Введите имя персонажа'
+});
