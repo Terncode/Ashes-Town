@@ -18,6 +18,8 @@ import { PonyTownGame } from '../../../client/game';
 import {CdkDragDrop} from '@angular/cdk/drag-drop';
 import { ActionsCommon } from '../actions-dragdrop/actions-dragdrop';
 import { SettingsService } from '../../services/settingsService';
+import { definedLocalization } from '../../../client/gameUtils';
+import * as lang from './../../../client/localization/langActionsModal';
 
 function eyeSprite(e: PonyEye | undefined) {
 	return createEyeSprite(e, 0, sprites.defaultPalette);
@@ -29,6 +31,7 @@ function eyeSprite(e: PonyEye | undefined) {
 	styleUrls: ['actions-modal.scss'],
 })
 export class ActionsModal implements OnInit, OnDestroy {
+	readonly lang = lang;
 	readonly lockIcon = faLock;
 	readonly actionsIcon = faAppleAlt;
 	readonly houseIcon = faHome;
@@ -198,5 +201,8 @@ export class ActionsModal implements OnInit, OnDestroy {
 	}
 	set canSetExpressionOnEffect(bool: boolean) {
 		this.expressionLock = bool;
+	}
+	getLang(index: number) {
+		return definedLocalization.get(index);
 	}
 }

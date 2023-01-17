@@ -115,6 +115,7 @@ export function toyButtonAction(name: string, index: number): ToyButtonAction {
 }
 
 const actionActions = [
+	//TODO localize
 	actionButtonAction('down', 'Sit down / Land', 0, UserInput.ACTION_DOWN),
 	actionButtonAction('up', 'Stand up / Fly up', 0, UserInput.UP),
 	actionButtonAction('boop', 'Boop', 0, UserInput.BOOP),

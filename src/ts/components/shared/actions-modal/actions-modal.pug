@@ -1,6 +1,6 @@
 .modal-header.d-none.d-sm-block.d-none-for-low-height
 	h4.modal-title(labelledBy=".modal")
-		| Actions
+		| {{getLang(lang.lActions)}}
 
 .modal-body.modal-checkboxes
 	tabset.fixed-height(
@@ -35,10 +35,10 @@
 				.d-flex.mb-3
 					action-button.mb-0.mr-sm-4(cdkDrag [cdkDragData]="emoteAction" [action]="emoteAction" [shadow]="false")
 					.sub-tabset.nav.nav-pills.mb-0
-						button.btn-unstyled.nav-link([class.active]="activeTab === 'right-eye'" (click)="activeTab = 'right-eye'") Right eye
-						button.btn-unstyled.nav-link([class.active]="activeTab === 'left-eye'" (click)="activeTab = 'left-eye'") Left eye
-						button.btn-unstyled.nav-link([class.active]="activeTab === 'mouth'" (click)="activeTab = 'mouth'") Mouth
-						button.btn-unstyled.nav-link([class.active]="activeTab === 'extra'" (click)="activeTab = 'extra'") Extra
+						button.btn-unstyled.nav-link([class.active]="activeTab === 'right-eye'" (click)="activeTab = 'right-eye'") {{getLang(lang.lRightEye)}}
+						button.btn-unstyled.nav-link([class.active]="activeTab === 'left-eye'" (click)="activeTab = 'left-eye'") {{getLang(lang.lLeftEye)}}
+						button.btn-unstyled.nav-link([class.active]="activeTab === 'mouth'" (click)="activeTab = 'mouth'") {{getLang(lang.lMouth)}}
+						button.btn-unstyled.nav-link([class.active]="activeTab === 'extra'" (click)="activeTab = 'extra'") {{getLang(lang.lExtra)}}
 				.fixed-height-tabset
 					div([class.inactive-tab]="activeTab !== 'right-eye'")
 						sprite-selection(
@@ -49,7 +49,7 @@
 
 					div([class.inactive-tab]="activeTab !== 'left-eye'")
 						custom-checkbox.mb-2([(checked)]="lockEyes" (checkedChange)="changed($event)")
-							| Use the same as right one
+							| {{getLang(lang.lUseSameAsRight)}}
 						sprite-selection(
 							[(selected)]="eyeLeft" [sprites]="eyesLeft" [fill]="eyeColor" [disabled]="lockEyes"
 							[circle]="coatFill" [reverseExtra]="true" [skip]="1"
@@ -69,19 +69,19 @@
 							[invisible]="tabIndex !== 2 || activeTab !== 'extra'"
 							[circle]="coatFill" [reverseExtra]="true" (selectedChange)="changed(lockEyes)")
 						custom-checkbox([(checked)]="lockIrises" (checkedChange)="changed(lockEyes)")
-							| Use the same as right one
+							| {{getLang(lang.lUseSameAsRight)}}
 						sprite-selection.mt-2(
 							[(selected)]="irisLeft" [sprites]="irisesLeft" [fill]="eyeColor" [disabled]="lockIrises"
 							[invisible]="tabIndex !== 2 || activeTab !== 'extra'"
 							[circle]="coatFill" [reverseExtra]="true" (selectedChange)="changed(lockEyes)")
 						.d-flex.flex-wrap.mt-3
-							label.text-muted.mr-3 Other options
-							custom-checkbox([(checked)]="blush" (checkedChange)="changed(lockEyes)") Blush
-							custom-checkbox.ml-4([(checked)]="sleeping" (checkedChange)="changed(lockEyes)") Sleeping
-							custom-checkbox.ml-4([(checked)]="tears" (checkedChange)="changed(lockEyes)") Tears
-							custom-checkbox.ml-4([(checked)]="crying" (checkedChange)="changed(lockEyes)") Crying
-							custom-checkbox.ml-4([(checked)]="hearts" (checkedChange)="changed(lockEyes)") Hearts
-							custom-checkbox.ml-4([(checked)]="drunk" (checkedChange)="changed(lockEyes)") Drunk
+							label.text-muted.mr-3 {{getLang(lang.lOtherOptions)}}
+							custom-checkbox([(checked)]="blush" (checkedChange)="changed(lockEyes)") {{getLang(lang.lBlush)}}
+							custom-checkbox.ml-4([(checked)]="sleeping" (checkedChange)="changed(lockEyes)") {{getLang(lang.lSleeping)}}
+							custom-checkbox.ml-4([(checked)]="tears" (checkedChange)="changed(lockEyes)") {{getLang(lang.lTears)}}
+							custom-checkbox.ml-4([(checked)]="crying" (checkedChange)="changed(lockEyes)") {{getLang(lang.lCrying)}}
+							custom-checkbox.ml-4([(checked)]="hearts" (checkedChange)="changed(lockEyes)") {{getLang(lang.lHearts)}}
+							custom-checkbox.ml-4([(checked)]="drunk" (checkedChange)="changed(lockEyes)") {{getLang(lang.lDrunk)}}
 
 		tab(title="Chat" [icon]="chatIcon")
 			.action-columns(*tabContent
@@ -95,21 +95,21 @@
 		tab(title="Options" [icon]="optionsIcon")
 			div(*tabContent)
 				.form-group
-					custom-checkbox([(checked)]="canSetExpressionOnEffect" help="Locks setting your expression while you have effect on you") Lock expression on effect
+					custom-checkbox([(checked)]="canSetExpressionOnEffect" help="{{getLang(lang.lLockExpressionOnEffectTip)}}") {{getLang(lang.lLockExpressionOnEffect)}}
 				button.btn.btn-outline-secondary.mr-2.mb-2((click)="resetToDefault()")
-					| Reset to default actions
+					| {{getLang(lang.lResetDef)}}
 				button.btn.btn-outline-secondary.mr-2.mb-2((click)="clearActionBar()")
-					| Clear action bar
+					| {{getLang(lang.lClearActionBar)}}
 				button.btn.btn-outline-secondary.mr-2.mb-2((click)="undo()")
-					| Undo
+					| {{getLang(lang.lUndo)}}
 				button.btn.btn-outline-secondary.mr-2.mb-2((click)="export()")
-					| Export actions
+					| {{getLang(lang.lExportActions)}}
 				button.btn.btn-outline-secondary.mr-2.mb-2((click)="importFile.click()")
-					| Import actions
+					| {{getLang(lang.lImportActions)}}
 				input.d-none(#importFile type="file" (change)="import(importFile.files[0])")
 
 .modal-footer.d-flex
 	.flex-grow-1
-		em.text-muted Drag actions to the action bar
+		em.text-muted {{getLang(lang.lDragActions)}}
 	button.btn.btn-outline-secondary((click)="ok()")
-		| Close
+		| {{getLang(lang.lClose)}}

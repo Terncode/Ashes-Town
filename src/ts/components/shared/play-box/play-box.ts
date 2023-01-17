@@ -16,7 +16,7 @@ import { ErrorReporter } from '../../services/errorReporter';
 import { REQUEST_DATE_OF_BIRTH } from '../../../common/constants';
 import { symModelSavePony } from '../../../common/symbols';
 import { definedLocalization } from '../../../client/gameUtils';
-import * as lang from './../../../client/localization/langCommon';
+import * as lang from './../../../client/localization/langPlaybox';
 
 const ignoredErrors = [
 	WEBGL_CREATION_ERROR,
