@@ -15,6 +15,8 @@ import { StorageService } from '../../services/storageService';
 import { ErrorReporter } from '../../services/errorReporter';
 import { REQUEST_DATE_OF_BIRTH } from '../../../common/constants';
 import { symModelSavePony } from '../../../common/symbols';
+import { definedLocalization } from '../../../client/gameUtils';
+import * as lang from './../../../client/localization/langCommon';
 
 const ignoredErrors = [
 	WEBGL_CREATION_ERROR,
@@ -35,6 +37,7 @@ const ignoredErrors = [
 	styleUrls: ['play-box.scss'],
 })
 export class PlayBox implements OnInit {
+	readonly lang = lang;
 	readonly spinnerIcon = faSpinner;
 	readonly warningIcon = faExclamationCircle;
 	readonly infoIcon = faInfoCircle;
@@ -190,5 +193,8 @@ export class PlayBox implements OnInit {
 			this.model.updateAccount({ birthdate: this.birthdate });
 			this.birthdateSet = true;
 		}
+	}
+	getLang(index: number) {
+		return definedLocalization.get(index);
 	}
 }

@@ -229,6 +229,22 @@ export const MONTH_NAMES_EN = [
 	'December',
 ];
 
+//TODO add as locale
+export const MONTH_NAMES_RU = [
+	'Январь',
+	'Февраль ',
+	'Март',
+	'Апрель',
+	'Май',
+	'Июнь',
+	'Июль',
+	'Август',
+	'Сентябрь',
+	'Октябрь',
+	'Ноябрь',
+	'Декабрь',
+];
+
 export const OFFLINE_PONY = 'FAKVlZUvLy82QIxojQAn4ADAAYQBQQGCA4ACCIiiKCA=';
 export const SUPPORTER_PONY = 'IAfz9PUFLUnapSD/1wD5aFT/////+e5jAKgpgAJGQlYAIFySAAYABrhnrdCeWGH2ATwBwSgkugAGqFtQtqFtQACA';
 export const DISCORD_PONY = 'IA1yidplAf/U7f/u+P/09vfb8P/h8v8sLjIgIiUvMTY2OT+Xp+Fpa3RnkJBBGIE1ABP/gAHAAPQKANFQ/0xUA2V2P+CKgG6I5/wQDAogCM4ARRgBOKAKogULmfANAXM3f4AkcziCGvz/gNAN0A0N0N0NAN0A0A==';

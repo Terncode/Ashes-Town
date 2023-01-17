@@ -443,6 +443,10 @@ export const lCharSleeves = definedLocalization.define({
 	default: 'Sleeves',
 	ru: 'Рукава',
 });
+export const lCharPantSleeves = definedLocalization.define({
+	default: 'Sleeves',
+	ru: 'Штанины',
+});
 export const lCharBothFrontLegsTop = definedLocalization.define({
 	default: 'for both front legs top',
 	ru: 'обе передние ноги, верх',
@@ -627,6 +631,10 @@ export const lCharRevert = definedLocalization.define({
 export const lCharSave = definedLocalization.define({
 	default: 'Save',
 	ru: 'Сохранить',
+});
+export const lSaveAndPlay = definedLocalization.define({
+	default: 'Save & Play',
+	ru: 'Сохранить и Играть',
 });
 
 export const lAccSettings = definedLocalization.define({

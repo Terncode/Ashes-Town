@@ -33,7 +33,7 @@ page-loader(*ngIf="!playing")
 				button.btn.btn-lg.btn-default.ml-2([disabled]="!canSave" (click)="save()" aria-label="Save character")
 					| {{getLang(lang.lCharSave)}}
 
-			play-box(label="Save & Play" [(error)]="error")
+			play-box([label]="getLang(lang.lSaveAndPlay)" [(error)]="error")
 			play-notice
 
 	.col-lg-6.character-tabs([setOutlineHidden]="!customOutlines" [class.character-tab-warning]="updateWarning")
@@ -472,7 +472,7 @@ page-loader(*ngIf="!playing")
 									[label]="getLang(lang.lCharBackAccessories)" [set]="info.backAccessory" [sets]="backAccessories" [darken]="darken"
 									[nonLockable]="true" (change)="changed()")
 								set-selection(
-									*ngIf="hasBackSleeves(info.backAccessory.type)" label="Sleeves" [set]="info.backLegSleeves" [darken]="darken"
+									*ngIf="hasBackSleeves(info.backAccessory.type)" [label]="getLang(lang.lCharPantSleeves)" [set]="info.backLegSleeves" [darken]="darken"
 									[sets]="backSleeveAccessories" (change)="changed()")
 
 						tab([title]="getLang(lang.lCharWaist)")

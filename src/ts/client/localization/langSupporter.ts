@@ -11,7 +11,7 @@ import { ADDITIONAL_AFK_SUPPORTER1, ADDITIONAL_AFK_SUPPORTER2, ADDITIONAL_AFK_SU
 const SUPPORTER_REWARDS_COMMON = [
 	definedLocalization.define({
 		default: `In-game supporter tag`,
-		ru: `Внутреигровой тег саппортера`
+		ru: `Внутреигровой тэг саппортера`
 	}),
 	definedLocalization.define({
 		default: `Supporter chat color`,

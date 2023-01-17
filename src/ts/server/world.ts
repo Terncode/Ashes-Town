@@ -1111,6 +1111,7 @@ function updateNotification(): ServerNotification {
 	return {
 		id: 0,
 		name: '',
+		//TODO add locale (lUpdateNotif1)
 		message: 'Server will restart shortly for updates and maintenance',
 		flags: NotificationFlags.Ok,
 	};

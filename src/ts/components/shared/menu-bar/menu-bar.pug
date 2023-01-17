@@ -24,27 +24,27 @@ nav.navbar.navbar-expand.justify-content-end(role="navigation")
 
 				.dropdown-menu.dropdown-menu-right(*dropdownMenu)
 					.dropdown-item.d-flex.align-items-center
-						.flex-grow-1.mr-3 Status:
+						.flex-grow-1.mr-3 {{getLang(lang.lStatus)}}
 						.dropdown(dropdown style="width: 65px;")
 							button.online-offline.no-highlight.p-0.dropdown-toggle.no-arrow(dropdownToggle)
-								span.text-success(*ngIf="!hidden") online
-								span.text-muted(*ngIf="hidden") offline
+								span.text-success(*ngIf="!hidden") {{getLang(lang.lOnline).toLowerCase()}}
+								span.text-muted(*ngIf="hidden") {{getLang(lang.lOffline).toLowerCase()}}
 								fa-icon.ml-2([icon]="cogIcon")
 							.dropdown-menu.dropdown-menu-right(*dropdownMenu)
 								button.dropdown-item((click)="setStatus('online')")
 									fa-icon.mr-2.text-success([icon]="statusIcon" size="xs" [fixedWidth]="true")
-									| Online
+									| {{getLang(lang.lOnline)}}
 								button.dropdown-item((click)="setStatus('invisible')")
 									fa-icon.mr-2.text-muted([icon]="statusIcon" size="xs" [fixedWidth]="true")
-									| Show as Offline
+									| {{getLang(lang.lShowAsOffline)}}
 					a.dropdown-item(routerLink="/account" (click)="dropdown.close()" tabindex)
-						| Account settings
+						| {{getLang(lang.lAccountSettings)}}
 						fa-icon.text-danger.ml-1(*ngIf="showAccountAlert" [icon]="alertIcon" aria-hidden="true")
 					a.dropdown-item((click)="openGameSettings(); dropdown.close()" )
-						| Game settings
+						| {{getLang(lang.lGameSettings)}}
 					.dropdown-divider
 					button.dropdown-item((click)="signOut.emit(); dropdown.close()")
-						| Sign out
+						| {{getLang(lang.lSignOut)}}
 
 		.text-muted(*ngIf="loading" style="font-size: 20px; padding: 10px 20px;")
 			fa-icon([icon]="spinnerIcon" [fixedWidth]="true" [spin]="true")
@@ -52,16 +52,16 @@ nav.navbar.navbar-expand.justify-content-end(role="navigation")
 		form.navbar-form.ml-2(*ngIf="!loading && !account")
 			.button-group.dropdown(dropdown)
 				button.btn.btn-default.dropdown-toggle(dropdownToggle [disabled]="!!loadingError")
-					| Sign in
+					| {{getLang(lang.lSignIn)}}
 				.dropdown-menu.dropdown-menu-right(*dropdownMenu)
 					.dropdown-header(*ngIf="signUpProviders.length")
-						| Sign in or sign up
+						| {{getLang(lang.lSignInOrSignUp)}}
 					button.dropdown-item(
 						*ngFor="let p of signUpProviders" (click)="signInTo(p)" title="Sign in using {{p.name}}")
 						fa-icon.mr-1([icon]="icon(p.id)" [fixedWidth]="true")
 						| {{p.name}}
 					.dropdown-header(*ngIf="signInProviders.length")
-						| Sign in only
+						| {{getLang(lang.lSignInOnly)}}
 					button.dropdown-item.sign-in-only(
 						*ngFor="let p of signInProviders" (click)="signInTo(p)" title="Sign in using {{p.name}}")
 						fa-icon.mr-1([icon]="icon(p.id)" [fixedWidth]="true")

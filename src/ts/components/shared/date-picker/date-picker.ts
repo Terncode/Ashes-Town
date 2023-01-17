@@ -2,12 +2,15 @@ import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { times, formatISODate, parseISODate, createValidBirthDate } from '../../../common/utils';
 import { MONTH_NAMES_EN } from '../../../common/constants';
 import { getLocale } from '../../../client/clientUtils';
+import * as lang from './../../../client/localization/langCommon';
+import { definedLocalization } from '../../../client/gameUtils';
 
 @Component({
 	selector: 'date-picker',
 	templateUrl: 'date-picker.pug',
 })
 export class DatePicker {
+	readonly lang = lang;
 	readonly days = times(31, i => i + 1);
 	readonly years: number[] = [];
 	readonly months = getMonthNames();
@@ -38,6 +41,9 @@ export class DatePicker {
 	change() {
 		this.dateChange.emit(this.date);
 	}
+	getLang(index: number) {
+		return definedLocalization.get(index);
+	}
 }
 
 function getMonthNames() {
@@ -50,6 +56,7 @@ function getMonthNames() {
 			return format.format(date);
 		});
 	} catch {
+		//TODO add locale
 		return MONTH_NAMES_EN;
 	}
 }
