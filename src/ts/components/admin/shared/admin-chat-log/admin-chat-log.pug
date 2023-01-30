@@ -1,3 +1,54 @@
+ng-template(#addAccount)
+	.box
+		.modal-body
+			h4 Add account
+			.btn-group.flex-column.my-2()
+				input.acc-input.form-control.mr-2.d-sm-inline-block(
+					#accRef
+					minlength="24"
+					maxlength="24"
+					type="search"
+					placeholder="Account id")
+				button.btn.btn-success.m-2((click)="addAccountFromAddAccountModal(accRef)") Add
+				.mt-1.alert.alert-danger(*ngIf="addAccountError") {{ addAccountError }}
+				
+			div
+				a.badge.badge-none.mr-1(*ngFor="let a of accounts; let i = index" (click)="removeAccount(i)" title="Remove")
+					| [{{i + 1}}] {{a.name}}
+		.modal-footer
+			button.btn.btn-wide.btn-outline-secondary((click)="closeAddAccount()") Close
+ng-template(#chatlogExport)
+	.box
+		.modal-header
+			h4 Advance chatlog export
+		.modal-body
+			input.form-control.form-control-sm.ml-1(#searchInput type="search" placeholder="search" (change)="searchChat($event.target.value)")
+			.mb-1(*ngIf="accounts.length")
+			a.badge.badge-success.mr-1(*ngIf="!fetchingLog" (click)="openAddAccount()") Add
+			a.badge.badge-none.mr-1(*ngFor="let a of accounts; let i = index" (click)="removeAccount(i)" title="Remove")
+				| [{{i + 1}}] {{a.name}}
+			h5.my-2 From
+			input.form-control.form-control-sm.ml-1(type="date" [(ngModel)]="datePicker" [disabled]="fetchingLog")
+			h5.my-2 To
+			input.form-control.form-control-sm.ml-1(type="date" [(ngModel)]="datePickerTo" [disabled]="fetchingLog")
+			.mt-1.alert.alert-danger(*ngIf="exportError") {{ exportError }}
+
+			.progress-bar-container(*ngIf="exportTotal")
+				.progress-bar([ngStyle]="progressBarStyle")
+			div(*ngIf="exportTotal") {{exported}}/{{exportTotal}} ({{ roundExportPercentage }}%)
+			div
+				button.btn.btn-wide.btn-outline-secondary.my-2((click)="exportMultiple()" [disabled]="fetchingLog") Export
+			div.d-flex(*ngIf="exportedData")
+				button.btn.btn-wide.btn-outline-secondary.my-2.mr-2((click)="exportData('console')") Log in console
+				button.btn.btn-wide.btn-outline-secondary.my-2.mr-2((click)="exportData('tab')") Open in new tab
+				button.btn.btn-wide.btn-outline-secondary.my-2.mr-2((click)="exportData('download')") Download
+		
+		.modal-footer
+			button.btn.btn-wide.btn-outline-secondary((click)="closeAdvancedChatLogExport()" [disabled]="fetchingLog") Close
+
+
+
+
 div(*ngIf="open || !canClose")
 	.d-flex.justify-content-between.align-items-center
 		h3
@@ -29,6 +80,8 @@ div(*ngIf="open || !canClose")
 				button.btn.btn-sm.btn-default((click)="showDate(today)")
 					| Load todays chat
 				input.form-control.form-control-sm.ml-1(type="date" [(ngModel)]="datePicker" (change)="onDateChange()")
+			button.btn.btn-sm.btn-default.ml-1((click)="openAddAccount()")
+				fa-icon([icon]="plusIcon" [fixedWidth]="true")
 			button.btn.btn-sm.btn-default.ml-1(*ngIf="canClose" (click)="close()")
 				fa-icon([icon]="closeIcon" [fixedWidth]="true")
 	.mb-1(*ngIf="accounts.length")

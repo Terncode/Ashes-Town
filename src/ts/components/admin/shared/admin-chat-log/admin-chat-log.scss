@@ -12,3 +12,14 @@ input[type="date"] {
 		border-radius: 2px;
 	}
 }
+
+.progress-bar-container {
+	margin: 5px;
+	border: 1px solid #4eb626;
+	width: 100%;
+	height: 10px;
+}
+.progress-bar {
+	background-color: 1px solid #4eb626;
+	height: 10px;
+}

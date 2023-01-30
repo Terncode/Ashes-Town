@@ -1,12 +1,17 @@
-import { Component, Input, OnDestroy, ElementRef } from '@angular/core';
+import { Component, Input, OnDestroy, ElementRef, ViewChild, TemplateRef, OnInit } from '@angular/core';
 import * as moment from 'moment';
 import { AdminModel } from '../../../services/adminModel';
 import { Account } from '../../../../common/adminInterfaces';
 import { ChatDate, createChatDate, replaceSwears } from '../../../../common/adminUtils';
-import { faSearch, faSpinner, faSync, faFileAlt, faTimes, faChevronLeft, faChevronRight } from '../../../../client/icons';
+import { faSearch, faSpinner, faSync, faFileAlt, faTimes, faChevronLeft, faChevronRight, faPlus } from '../../../../client/icons';
 import { removeAllNodes, appendAllNodes, showTextInNewTab } from '../../../../client/htmlUtils';
-import { clamp, includes } from '../../../../common/utils';
+import { delay, includes, pushUniq, times } from '../../../../common/utils';
 import { debounce } from 'lodash';
+import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
+import { DAY, SECOND } from '../../../../common/constants';
+import * as Bluebird from 'bluebird';
+import { random } from '../../../../lodash';
+import { isAccountId } from '../../../adminUtils';
 
 let fetchingLog = false;
 @Component({
@@ -14,7 +19,8 @@ let fetchingLog = false;
 	templateUrl: 'admin-chat-log.pug',
 	styleUrls: ['admin-chat-log.scss'],
 })
-export class AdminChatLog implements OnDestroy {
+export class AdminChatLog implements OnDestroy, OnInit {
+	@Input() account!: Account;
 	readonly searchIcon = faSearch;
 	readonly spinnerIcon = faSpinner;
 	readonly syncIcon = faSync;
@@ -23,7 +29,13 @@ export class AdminChatLog implements OnDestroy {
 	readonly closeIcon = faTimes;
 	readonly chevronLeftIcon = faChevronLeft;
 	readonly chevronRightIcon = faChevronRight;
+	readonly plusIcon = faPlus;
 	readonly datePickerTogglerShown = false;
+	chatlogModal?: BsModalRef;
+	addAccountModal?: BsModalRef;
+
+	@ViewChild('addAccount', { static: true }) addAccount!: TemplateRef<any>;
+	@ViewChild('chatlogExport', { static: true }) chatlogExport!: TemplateRef<any>;
 	@Input() canClose = true;
 	accounts: Account[] = [];
 	search?: string;
@@ -31,11 +43,23 @@ export class AdminChatLog implements OnDestroy {
 	today: ChatDate = createChatDate(moment());
 	date?: ChatDate = createChatDate(moment());
 	datePicker = moment().format('YYYY-MM-DD');
+	exportTotal = 0;
+	exported = 0;
+	exportedData = '';
+	exportError?: string;
+	addAccountError = '';
+	datePickerTo = moment().add(10, 'days').format('YYYY-MM-DD')
 	chatRaw?: string;
 	loading = false;
-	private _account?: Account;
+
 	private refreshInterval?: any;
-	constructor(private model: AdminModel, private element: ElementRef) {}
+	constructor(private model: AdminModel, private element: ElementRef, private modalService: BsModalService) {}
+	ngOnInit(): void {
+		if (this.account) {
+			pushUniq(this.accounts, this.account);
+			this.show();
+		}
+	}
 	get autoRefresh() {
 		return !!this.refreshInterval;
 	}
@@ -49,39 +73,28 @@ export class AdminChatLog implements OnDestroy {
 	get title() {
 		return this.search || (this.account && this.account.name) || 'Chat';
 	}
-	get account() {
-		return this._account;
-	}
-	@Input() set account(value) {
-		const theSame = this._account === value || (value && this._account && value._id === this._account._id);
-		this._account = value;
-
-		if (!theSame) {
-			this.date = undefined;
-			this.setChatlogElements([]);
-		}
-	}
 	ngOnDestroy() {
 		this.close();
 	}
-	show(account?: Account, date?: ChatDate) {
+	show(date?: ChatDate) {
 		this.search = undefined;
-		this.account = account;
 		this.date = date || this.today;
 		this.open = true;
-		this.accounts = [];
+		//this.accounts = [];
 		this.refresh();
 	}
 	add(account: Account) {
-		if (!this.account) {
-			this.show(account);
-		} else if (account !== this.account && !includes(this.accounts, account)) {
+		if (!includes(this.accounts, account)) {
 			this.date = this.date || this.today;
 			this.accounts.push(account);
+			this.show();
 			this.refresh();
 		}
 	}
 	removeAccount(index: number) {
+		if (this.accounts[index] === this.account) {
+			return;
+		}
 		this.accounts.splice(index, 1);
 		this.refresh();
 	}
@@ -100,7 +113,6 @@ export class AdminChatLog implements OnDestroy {
 		this.refresh();
 	}
 	close() {
-		this.account = undefined;
 		this.date = undefined;
 		this.open = false;
 		this.setChatlogElements([]);
@@ -113,9 +125,9 @@ export class AdminChatLog implements OnDestroy {
 	refresh() {
 		const date = this.date && this.date.value;
 
-		if (this.account) {
-			const accounts = [this.account._id, ...this.accounts.map(a => a._id)];
-			this.handleChat(this.model.accountsFormattedChat(accounts, date));
+		if (this.accounts.length) {
+			const accounts = this.accounts.map(a => a._id);
+			this.handleChat(this.model.accountsFormattedChat(accounts, this.search, date));
 		} else if (this.search) {
 			this.handleChat(this.model.searchFormattedChat(this.search, date));
 		}
@@ -124,64 +136,119 @@ export class AdminChatLog implements OnDestroy {
 		showTextInNewTab(`${this.date ? this.date.label : 'none'}\n\n${(this.chatRaw || '').replace(/\t/g, ' ')}`);
 	}
 	async openLogs() {
-		if (fetchingLog) {
+		if (fetchingLog || this.chatlogModal) {
 			return;
 		}
-		const MAX_DAYS = 364;
-		const DATE_FORMAT = 'MMMM Do YYYY';
-		const range = prompt(`How many days? (max ${MAX_DAYS}). Fetching large data can take a bit of time.`);
-		if (!range) {
-			return this.openLog();
-		}
-		const number = parseInt(range, 10);
-		if (isNaN(number)) {
-			return this.openLog();
-		}
-		const clampedNumber = clamp(number, 1, MAX_DAYS);
-		const date = this.date ? moment(this.date.label, DATE_FORMAT).toDate() : new Date();
-		let log = '';
 
-		const temp = document.title;
+		this.chatlogModal = this.modalService.show(this.chatlogExport, { ignoreBackdropClick: true, keyboard: false });
+	}
+	async exportMultiple() {
+		const DATE_FORMAT = 'YYYY-MM-DD';
+		const from = moment(this.datePicker, DATE_FORMAT).toDate();
+		const to = moment(this.datePickerTo, DATE_FORMAT).toDate();
+		if (from.getTime() >= to.getTime()) {
+			this.exportError = 'Malformed dates';
+			return;
+		}
+		const fDay = from.getTime() / DAY;
+		const tDay = to.getTime() / DAY;
+		const totalDays = tDay - fDay + 1;
+		const cap = 364;
+		if (totalDays > cap) {
+			this.exportError = `Cannot export more than ${cap} days`;
+			return;
+		}
+		const buffer = times(totalDays, (i) => {
+			const date = from.getTime() + (DAY * i);
+			return {
+				date,
+				log: '',
+			};
+		});
+		this.exportTotal = totalDays;
+		this.exported = 0;
 		fetchingLog = true;
 		let accounts: string[] =  [];
-		if (this.account) {
-			accounts = [this.account._id, ...this.accounts.map(a => a._id)];
+		if (this.accounts.length) {
+			accounts = this.accounts.map(a => a._id);
 		}
-
-		try {
-			for (let i = clampedNumber; i >= 0; i--) {
-				document.title = `${Math.round(100 - ((i / clampedNumber) * 100))}%`;
-				const targetDate = new Date(date);
-				targetDate.setDate(targetDate.getDate() - i);
-				const stringDate = moment(targetDate).format(DATE_FORMAT);
-				const isoDate = moment(targetDate).toISOString();
-				log += `${stringDate}\n\n`;
-				let result = { raw: ''};
-				if (this.account) {
-					result = await this.model.accountsFormattedChat(accounts, isoDate);
-				} else if (this.search) {
-					result = await this.model.searchFormattedChat(this.search, isoDate);
-				}
-				log += `${result.raw || 'No messages'}\n\n`;
+		await Bluebird.map(buffer, async(item) => {
+			const date = new Date(item.date);
+			const isoDate = moment(date).toISOString();
+			let result: {
+				raw: string;
+				html: HTMLElement[];
+			} = {raw: '', html: []};
+			if (this.account) {
+				result = await this.model.accountsFormattedChat(accounts, this.search, isoDate);
+			} else if (this.search) {
+				result = await this.model.searchFormattedChat(this.search, isoDate);
 			}
-		} catch (error) {
-			console.error(error);
-			alert('Something went wrong!');
-		}
+			item.log = `${date.toDateString()}\n${result.raw ? result.raw : 'No messages'}`;
+			await delay(random(0, SECOND * 1, true)); // TEMP
+			this.exported++;
+		}, { concurrency: 16 });
 		fetchingLog = false;
-		document.title = temp;
-		const text = (log || 'none').replace(/\t/g, ' ');
-		try { // Browser can prevent opening new tab if the text is too large in that case we output in console
-			showTextInNewTab(text);
-		} catch (error) {
-			alert('Unable to open in new tab! Data is available in console!');
-			console.log(text);
+		this.exportTotal = 0;
+		this.exportedData = buffer.map(i => i.log).join('\n');
+	}
+	exportData(type:'console' | 'tab' | 'download') {
+		switch (type) {
+			case 'console':
+				console.log(this.exportedData);
+				break;
+			case 'tab':
+				try {
+					showTextInNewTab(this.exportedData);
+				} catch (error) {
+					this.exportError = 'Unable to open in new tab!';
+				}
+				break;
+			case 'download':
+				const data = this.exportedData;
+				saveAs(new Blob([data], { type: 'text/plain;charset=utf-8' }), `chatlog-export.txt`);
+				break;
+			default:
+				break;
 		}
 	}
+	get progressBarStyle() {
+		return {
+			width: `${this.exportPercentage * 100}%`,
+		};
+	}
+	get roundExportPercentage() {
+		return Math.floor(this.exported / this.exportTotal * 100);
+	}
+	get exportPercentage() {
+		return this.exported / this.exportTotal;
+	}
+	closeAdvancedChatLogExport() {
+		if (this.chatlogModal && !fetchingLog) {
+			this.exportedData = '';
+			this.exportTotal = 0;
+			this.chatlogModal.hide();
+			this.chatlogModal = undefined;
+		}
+	}
+	get fetchingLog() {
+		return fetchingLog;
+	}
+
 	onDateChange = debounce(() => {
 		const chatDate = createChatDate(moment(this.datePicker));
 		this.showDate(chatDate);
 	}, 500);
+	openAddAccount() {
+		this.addAccountModal = this.modalService.show(this.addAccount, { ignoreBackdropClick: true, keyboard: false });
+	}
+	closeAddAccount() {
+		if (this.addAccountModal) {
+			this.addAccountModal.hide();
+			this.addAccountModal = undefined;
+			this.addAccountError = '';
+		}
+	}
 	private handleChat(promise: Promise<{ raw: string; html: HTMLElement[]; }>) {
 		this.loading = true;
 
@@ -216,6 +283,27 @@ export class AdminChatLog implements OnDestroy {
 			] as HTMLElement[];
 			this.atNode = 0;
 			this.processNodes();
+		}
+	}
+	addAccountFromAddAccountModal(input: HTMLInputElement) {
+		if (isAccountId(input.value)) {
+			this.model.getAccount(input.value).then(account => {
+				if (account) {
+					if (this.accounts.some(e => e._id === account._id)) {
+						this.addAccountError = 'This account is already on list';
+					} else {
+						this.add(account);
+						this.addAccountError = '';
+						input.value = '';
+					}
+				} else {
+					this.addAccountError = 'This account does not exist';
+				}
+			}).catch(() => {
+				this.addAccountError = 'An error occurred';
+			});
+		} else {
+			this.addAccountError = 'This does not look like account ID';
 		}
 	}
 	private processNodes() {
