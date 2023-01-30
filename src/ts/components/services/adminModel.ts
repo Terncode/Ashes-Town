@@ -2,7 +2,7 @@ import { NgZone, Injectable } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { merge, remove, repeat, noop, flatten } from 'lodash';
 import { SocketService, createClientSocket } from 'ag-sockets/dist/browser';
-import { fromNow, includes, pushUniq, removeItem } from '../../common/utils';
+import { clamp, fromNow, includes, pushUniq, removeItem } from '../../common/utils';
 import { DAY, MINUTE, SECOND } from '../../common/constants';
 import { AccountData, AccountCounters, InventoryObject } from '../../common/interfaces';
 import {
@@ -11,7 +11,7 @@ import {
 	AccountState, MergeAccountData, FindAccountQuery, ClearOrignsOptions, OriginInfoBase, PonyIdDateName, Stats, BaseValues, ModsEventTypes as ModEventTypes, WorldPerfStats,
 } from '../../common/adminInterfaces';
 import { ClientAdminActions } from '../../client/clientAdminActions';
-import { LiveCollection } from './liveCollection';
+import { LiveCollection, Options as LiveCollectionOptions } from './liveCollection';
 import { socketOptions, token } from '../../client/data';
 import { getUrl } from '../../client/rev';
 import {
@@ -24,7 +24,9 @@ import { hasRole } from '../../common/accountUtils';
 import * as moment from 'moment';
 import { loadAndInitSpriteSheets } from '../../client/spriteUtils';
 import { symPonyInfo } from '../../common/symbols';
-import { Subject } from 'rxjs';
+import { filter, Subject } from 'rxjs';
+import { isModTab } from '../adminUtils';
+import { NavigationEnd, Router } from '@angular/router';
 
 let initializedSprites = false;
 
@@ -63,6 +65,12 @@ export class AdminModel {
 		characters: 0,
 		auths: 0,
 		origins: 0,
+		events: {
+			'Mod-Other': 0,
+			'Mod-Report': 0,
+			'Mod-Suspicious': 0,
+			events: 0
+		}
 	};
 	initialized = false;
 	state: AdminState = {
@@ -107,6 +115,7 @@ export class AdminModel {
 	};
 	private liveCollectionTimeStamp = (new Date(0)).toISOString();
 	private liveEvents: LiveCollection<Event>;
+	private liveModEvents: LiveCollection<Event>;
 	private handleError = (error: Error) => {
 		console.error(error);
 		this.error = error.message;
@@ -122,9 +131,10 @@ export class AdminModel {
 			this.resolveAccount = resolve;
 		});
 	}
-	constructor(private sanitizer: DomSanitizer, private storage: StorageService, zone: NgZone) {
+	private _isModTab = false;
+	constructor(private sanitizer: DomSanitizer, private storage: StorageService, private router: Router, zone: NgZone) {
 		const search = new URLSearchParams(location.search);
-
+		this._isModTab = isModTab(this.router);
 		if (search.has('now')) {
 			this.liveCollectionTimeStamp = (new Date()).toISOString();
 		}
@@ -171,8 +181,7 @@ export class AdminModel {
 		this.accountAuths = new ModelSubscriber<string[]>('accountAuths', this.socket, {}, []);
 		this.accountPonies = new ModelSubscriber<PonyIdDateName[]>('accountPonies', this.socket, {}, []);
 		this.accountOrigins = new ModelSubscriber<OriginInfoBase[]>('accountOrigins', this.socket, {}, []);
-
-		this.liveEvents = new LiveCollection<Event>('events', 1000, getId, {
+		const liveCollectionOptions: LiveCollectionOptions<Event> = {
 			decode: decodeEvent,
 			onUpdated: (added, all) => {
 				if (all.length) {
@@ -183,7 +192,6 @@ export class AdminModel {
 					e.descHTML = this.sanitizer.bypassSecurityTrustHtml(formatEventDesc(e.desc));
 				});
 				const notify: {message: string, desc: string}[] = [];
-
 				for (const event of added) {
 					switch (event.type) {
 						case 'Mod-Suspicious':
@@ -218,14 +226,35 @@ export class AdminModel {
 						}
 					}
 				});
-
-
 			},
 			onDelete: () => this.updateTitle(),
-		}, this.socket, this.liveCollectionTimeStamp);
+		};
 
+		this.liveEvents = new LiveCollection<Event>('events', 1000, getId, liveCollectionOptions, this.socket, this.liveCollectionTimeStamp);
+		this.liveModEvents = new LiveCollection<Event>('mods', 1000, getId, liveCollectionOptions, this.socket, this.liveCollectionTimeStamp);
 		if (!this.socket) {
 			this.initialize(true);
+		}
+	}
+
+	switchLiveCollectionIfNeeded(init = false) {
+		const currentTab = isModTab(this.router);
+		const update = init || currentTab !== this._isModTab;
+		this._isModTab = currentTab;
+		if (update) {
+			if (isModTab(this.router)) {
+
+				this.liveEvents.stop();
+				this.liveModEvents.start();
+
+				document.body.style.filter = 'hue-rotate(290deg) saturate(1.5)';
+			} else {
+				this.liveEvents.start();
+				this.liveModEvents.stop();
+
+				document.body.style.filter = '';
+			}
+			this.updateTitle();
 		}
 	}
 	get timeOffset() {
@@ -236,7 +265,7 @@ export class AdminModel {
 		this.liveEvents.timestamp = this.liveCollectionTimeStamp;
 	}
 	get modEventsCount() {
-		return this.modEvents['Mod-Suspicious'].length + this.modEvents['Mod-Report'].length + this.modEvents['Mod-Other'].length;
+		return this.getCountsByType('Mod-Suspicious') + this.getCountsByType('Mod-Report') + this.getCountsByType('Mod-Other');
 	}
 	get server() {
 		return this.socket.server;
@@ -261,6 +290,16 @@ export class AdminModel {
 		return this.socket.isConnected;
 	}
 	get loaded() {
+		if (this._isModTab) {
+			return this.liveModEvents.finished;
+		} else {
+			return this.liveEvents.finished;
+		}
+	}
+	get modEventsLoaded() {
+		return this.liveModEvents.finished;
+	}
+	get eventsLoaded() {
 		return this.liveEvents.finished;
 	}
 	initialize(live: boolean) {
@@ -277,24 +316,32 @@ export class AdminModel {
 				this.resolveAccount(account);
 
 				if (live) {
-					setTimeout(() => this.liveEvents.live(), 100);
+					setTimeout(() => {
+						this.router.events.pipe(filter((event => event instanceof NavigationEnd))).subscribe(() => {
+							this.switchLiveCollectionIfNeeded();
+						});
+						this.switchLiveCollectionIfNeeded(true);
+					}, 100);
 					setInterval(() => this.checkDuplicateEntries(), 60 * MINUTE);
 					setInterval(() => {
 						if (this.connected) {
 							this.getCounts().then(counts => this.counts = counts || this.counts);
 						}
 					}, 5 * 1000);
+					if (this.connected) {
+						this.getCounts().then(counts => this.counts = counts || this.counts);
+					}
 				}
-			});
-		setTimeout(() => {
-			this.canSendNotifications = true;
-		}, SECOND * 5);
+				setTimeout(() => {
+					this.canSendNotifications = true;
+				}, SECOND * 5);
 
-		const checkDate = async  () => {
-			await this.setServerDate();
-			setTimeout(checkDate, MINUTE);
-		};
-		checkDate();
+				const checkDate = async  () => {
+					await this.setServerDate();
+					setTimeout(checkDate, MINUTE);
+				};
+				checkDate();
+			});
 
 	}
 	connectedToSocket() {
@@ -320,6 +367,40 @@ export class AdminModel {
 		const notification = this.getNotifications(type);
 		this.setNotification(type, !notification);
 	}
+	getCountsByType(type: 'Mod-Suspicious' | 'Mod-Other' | 'Mod-Report' | 'events') {
+		if (type === 'events') {
+			if (!this.liveEvents.finished) {
+				return this.events.length;
+			} else {
+				return Math.max(this.events.length, this.counts.events.events);
+			}
+		} else {
+			if (this.liveModEvents.finished) {
+				return this.modEvents[type].length;
+			} else {
+				return Math.max(this.modEvents[type].length, this.counts.events[type]);
+			}
+		}
+	}
+	getModEventsProgress() {
+		const total = this.getCountsByType('Mod-Suspicious') + this.getCountsByType('Mod-Other') + this.getCountsByType('Mod-Report');
+		const current = this.modEvents['Mod-Suspicious'].length + this.modEvents['Mod-Other'].length + this.modEvents['Mod-Report'].length;
+		if (current >= total) {
+			return `${total}`;
+		}
+		const percent = Math.floor(current / total * 100);
+		return `${current}/${total} ${percent}%`;
+	}
+	getEventsProgress() {
+		const total = this.getCountsByType('events');
+		const current = this.events.length;
+		if (current >= total) {
+			return `${total}`;
+		}
+		const percent = Math.floor(current / total * 100);
+		return `${current}/${total} ${percent}%`;
+	}
+
 	// other
 	getCounts() {
 		return this.checkError(this.server.getCounts());
@@ -697,15 +778,15 @@ export class AdminModel {
 		date = date || (new Date()).toISOString();
 		return search ? this.server.getChat(search, date, caseInsensitive) : Promise.resolve('');
 	}
-	getChatForAccounts(accountIds: string[], date?: string) {
+	getChatForAccounts(accountIds: string[], search?: string, date?: string) {
 		date = date || moment(date).toISOString();
-		return accountIds.length ? this.server.getChatForAccounts(accountIds, date) : Promise.resolve('');
+		return accountIds.length ? this.server.getChatForAccounts(accountIds, search || '', date) : Promise.resolve('');
 	}
 	searchFormattedChat(search: string, date?: string) {
 		return this.formatChat(this.getChat(search, date, true));
 	}
-	accountsFormattedChat(accountIds: string[], date?: string) {
-		return this.formatChat(this.getChatForAccounts(accountIds, date));
+	accountsFormattedChat(accountIds: string[], search?: string, date?: string) {
+		return this.formatChat(this.getChatForAccounts(accountIds, search, date));
 	}
 	private formatChat(promise: Promise<string>) {
 		return this.checkError(promise)
@@ -816,15 +897,23 @@ export class AdminModel {
 	}
 	updateTitle() {
 		const ponies = this.state.gameServers.reduce((sum, s) => sum + s.online, 0);
-		const countOther = this.events.reduce((sum, e) => sum + (e.deleted ? 0 : 1), 0);
-		const inredOther = this.events.reduce((sum, e) => sum + ((!e.deleted && e.count > 9) ? 1 : 0), 0);
 		const modEvents = flatten([this.modEvents['Mod-Suspicious'], this.modEvents['Mod-Report'], this.modEvents['Mod-Other']]);
-		const countMod = modEvents.reduce((sum, e) => sum + (e.deleted ? 0 : 1), 0);
-		const inredMod = modEvents.reduce((sum, e) => sum + ((!e.deleted && e.count > 9) ? 1 : 0), 0);
-		const count = countOther + countMod;
-		const inred = inredOther + inredMod;
+		const prefix = this._isModTab ? '[M]' : '[A]';
+		let count = 0;
+		let inred = 0;
+		if (this._isModTab) {
+			count = modEvents.reduce((sum, e) => sum + (e.deleted ? 0 : 1), 0);
+			inred = modEvents.reduce((sum, e) => sum + ((!e.deleted && e.count > 9) ? 1 : 0), 0);
+		} else {
+			count = this.events.reduce((sum, e) => sum + (e.deleted ? 0 : 1), 0);
+			inred = this.events.reduce((sum, e) => sum + ((!e.deleted && e.count > 9) ? 1 : 0), 0);
+		}
+
 		const flag = this.isLowDiskSpace || this.isLowMemory || this.isOldCertificate;
-		document.title = `${ponies} | ${count}${repeat('!', inred)}${flag ? ' 🚩' : ''}${!this.connected ? ' ⚠' : ''} | Ashes Town`;
+		const title = `${prefix} ${ponies} | ${count}${repeat('!', clamp(inred, 0, 16))}${flag ? ' 🚩' : ''}${!this.connected ? ' ⚠' : ''} | Ashes Town`;
+		if (document.title !== title) {
+			document.title = title;
+		}
 	}
 	private notify(title: string, body: string) {
 		if (this.canSendNotifications && notification.permission === 'granted') {
@@ -842,6 +931,9 @@ export class AdminModel {
 				setTimeout(() => n.close(), 4000);
 			};
 		}
+	}
+	get modTab() {
+		return this._isModTab;
 	}
 }
 

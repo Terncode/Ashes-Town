@@ -79,12 +79,12 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	@Method({ promise: true })
 	async getCounts() {
 		const characters = await Promise.resolve(Character.estimatedDocumentCount() as any);
-
 		return {
 			characters,
 			accounts: this.adminService.accounts.items.length,
 			auths: this.adminService.auths.items.length,
 			origins: this.adminService.origins.items.length,
+			events: this.adminService.eventsCounts
 		};
 	}
 	@Method({ promise: true })
@@ -195,7 +195,7 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	async report(accountId: string, reason: string) {
 		const account = await findAccount(accountId);
 		if (account) {
-			createReporter(this.server, this.account.id).mod.report(this.account, reason);
+			createReporter(this.server, this.account.id).mod.report(account, reason);
 		}
 	}
 	@Method({ promise: true })
@@ -248,8 +248,8 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 		return await getChat(search, date, caseInsensitive);
 	}
 	@Method({ promise: true })
-	async getChatForAccounts(accountIds: string[], date: string) {
-		return await getChatForAccounts(accountIds, date);
+	async getChatForAccounts(accountIds: string[], search: string, date: string) {
+		return await getChatForAccounts(accountIds, search, date);
 	}
 	@Method({ promise: true })
 	async getRequestStats() {

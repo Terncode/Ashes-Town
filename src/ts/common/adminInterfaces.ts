@@ -649,6 +649,12 @@ export interface ItemCounts {
 	characters: number;
 	auths: number;
 	origins: number;
+	events: {
+		'Mod-Suspicious' : number,
+		'Mod-Other': number,
+		'Mod-Report': number,
+		events: number
+	}
 }
 
 export interface FindPonyQuery {
@@ -874,6 +880,8 @@ export type ModelTypes =
 
 export type ModsEventTypes = 'Mod-Suspicious' | 'Mod-Report' | 'Mod-Other';
 
+export type EndPointEvents = 'events' | 'mods';
+
 export interface IAdminServerActions {
 	// subscribing
 	subscribe(model: ModelTypes, id: string): void;
@@ -895,14 +903,14 @@ export interface IAdminServerActions {
 	kickAll(serverId: string): Promise<void>;
 	getAuditLog(dateString: string): Promise<{[key: string]: string}>;
 	getChat(search: string, date: string, caseInsensitive: boolean): Promise<string>;
-	getChatForAccounts(accountIds: string[], date: string): Promise<string>;
+	getChatForAccounts(accountIds: string[], search: string, date: string): Promise<string>;
 	getRequestStats(): Promise<LoginStats>;
 	resetSupporter(accountId: string): Promise<void>;
 	// live
-	get(endPoint: 'events', id: string): Promise<any>;
-	getAll(endPoint: 'events', timestamp?: string): Promise<LiveResponse>;
-	assignAccount(endPoint: 'events', id: string, account: string): Promise<void>;
-	removeItem(endPoint: 'events', id: string): Promise<void>;
+	get(endPoint: EndPointEvents, id: string): Promise<any>;
+	getAll(endPoint: EndPointEvents, timestamp?: string): Promise<LiveResponse>;
+	assignAccount(endPoint: EndPointEvents, id: string, account: string): Promise<void>;
+	removeItem(endPoint: EndPointEvents, id: string): Promise<void>;
 	// events
 	removeEvent(id: string): Promise<void>;
 	// origins

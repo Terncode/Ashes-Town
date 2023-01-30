@@ -13,6 +13,8 @@ import {
 	faCog, faMinus, faPlus, faCheck, faFlag, faStickyNote, faCertificate, faIdBadge, faEnvelope, faFont,
 	faClock, faBan, faMapMarkerAlt, faLocationArrow
 } from '../../../../client/icons';
+import { isModTab } from '../../../adminUtils';
+import { Router } from '@angular/router';
 
 const EMPTY_ROLES: string[] = [];
 const oldTime = fromNow(-14 * DAY).getTime();
@@ -104,7 +106,7 @@ export class AccountInfo implements OnInit, OnChanges {
 	duplicates?: DuplicatesInfo;
 	private alertModalRef?: BsModalRef;
 	private _isNoteOpen = false;
-	constructor(private model: AdminModel, private modalService: BsModalService) {
+	constructor(private model: AdminModel, private modalService: BsModalService, private router: Router) {
 	}
 	ngOnInit() {
 		this.updateDuplicates();
@@ -310,5 +312,8 @@ export class AccountInfo implements OnInit, OnChanges {
 		const has = hasFlag(this.account.supporter, SupporterFlags.IgnorePastSupporter);
 		const supporter = setFlag(this.account.supporter, SupporterFlags.IgnorePastSupporter, !has);
 		this.model.setSupporterFlags(this.account._id, supporter);
+	}
+	get routerLink() {
+		return[isModTab(this.router) ? '/mods' : '/admin', 'accounts', this.account._id];
 	}
 }

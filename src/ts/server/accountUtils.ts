@@ -53,7 +53,7 @@ export function getModInfo(client: IClient, modClient: IClient, freezeService: F
 	const ageLocked = client.account.birthyear && (new Date().getFullYear() - client.account.birthyear);
 
 	return {
-		extra: includeId ? { button: 'Open in admin', url: `/admin/accounts/${client.accountId}` } : undefined,
+		extra: includeId ? { button: 'Open on NMM', url: `/nmm/mods/accounts/${client.accountId}` } : undefined,
 		shadow: getBanInfo(client.account.shadow),
 		mute: getBanInfo(client.account.mute),
 		note: client.account.note,

@@ -73,7 +73,7 @@ ng-template(#alertModal)
 		fa-icon.ml-1(*ngIf="duplicates.perma" [icon]="duplicatePermaIcon")
 
 	a.account-info-name.mr-1(
-		[routerLink]="['/accounts', account._id]"
+		[routerLink]="routerLink"
 		[tooltip]="accountTooltip"
 		[placement]="popoverPlacement || 'top'"
 		containerClass="tooltip-pre tooltip-account")

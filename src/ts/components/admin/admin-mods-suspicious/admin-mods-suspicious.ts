@@ -44,7 +44,9 @@ export class AdminModsSuspicious extends BaseEventTable  {
 	}
 	showChat(e?: ChatEvent) {
 		this.chatEvent = e && e.event;
-		this.chatLog.show(e && e.account);
+		if (e && e.account) {
+			this.chatLog.add(e.account);
+		}
 	}
 	addChat(e: ChatEvent) {
 		if (e.account) {

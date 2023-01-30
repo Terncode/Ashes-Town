@@ -59,39 +59,51 @@ import { ErrorReporter } from '../services/errorReporter';
 import { AdminModsTap } from './admin-mods-tab/admin-mods-tab';
 import { AdminModsReports } from './admin-mods-reports/admin-mods-reports';
 import { AdminModsOthers } from './admin-mods-others/admin-mods-others';
-import { AdminModsAuditLog } from './admin-mods-audit-log/admin-mods-audit-log';
 import { EventClearModal } from './shared/event-clear/event-clear-modal';
 import { AdminReportsPerfGraphs } from './admin-reports/admin-reports-perf/admin-reports-perf-graphs';
 import { AdminReportsPerfGraph } from './admin-reports/admin-reports-perf/admin-reports-perf-graph';
+import { QuickAccount } from './quick-account/quick-account';
+import { AdminModsAuditLog } from './admin-mods-audit-log/admin-mods-audit-log';
+import { AdminUserSettings } from './admin-user-settings/admin-user-settings';
+import { AdminModsChatLog } from './admin-mods-chatlog/admin-mods-chatlog';
 
-export const routes: Routes = [
-	{ path: '', component: AdminState },
-	{ path: 'sign-in', component: AdminSignIn },
-	{ path: 'events', component: AdminEvents },
-	{
-		path: 'mods',
-		component: AdminModsTap,
-		children: [
-			{ path: '', redirectTo: 'suspicious', pathMatch: 'full' },
-			{ path: 'suspicious', component: AdminModsSuspicious },
-			{ path: 'reports', component: AdminModsReports },
-			{ path: 'others', component: AdminModsOthers },
-			{ path: 'audit-log', component: AdminModsAuditLog },
-		],
-	},
+const routesCommon: Routes = [
 	{ path: 'accounts', component: AdminAccounts },
 	{ path: 'accounts/:id', component: AdminAccountDetails },
 	{ path: 'ponies', component: AdminPonies },
 	{ path: 'origins', component: AdminOrigins },
 	{ path: 'origins/:ip/:country', component: AdminOriginDetails },
-	{
-		path: 'reports',
-		component: AdminReports,
-		children: [
-			{ path: '', redirectTo: 'perf', pathMatch: 'full' },
-			{ path: 'perf', component: AdminReportsPerf },
-		],
-	},
+];
+
+export const routes: Routes = [
+	{ path: '', redirectTo: 'admin', pathMatch: 'full' },
+	{ path: 'admin', children: [
+		{ path: '', redirectTo: 'state', pathMatch: 'full' },
+		{ path: 'state', component: AdminState },
+		{ path: 'sign-in', component: AdminSignIn },
+		{ path: 'events', component: AdminEvents },
+		{ path: 'other', component: AdminOther },
+		{ path: 'user-settings', component: AdminUserSettings },
+		{
+			path: 'reports',
+			component: AdminReports,
+			children: [
+				{ path: '', redirectTo: 'perf', pathMatch: 'full' },
+				{ path: 'perf', component: AdminReportsPerf },
+			],
+		},
+		...routesCommon
+	]},
+	{ path: 'mods', children: [
+		{ path: '', redirectTo: 'chat-log', pathMatch: 'full' },
+		{ path: 'chat-log', component: AdminModsChatLog },
+		{ path: 'suspicious', component: AdminModsSuspicious },
+		{ path: 'sus',  component: AdminModsSuspicious },
+		{ path: 'reports', component: AdminModsReports },
+		{ path: 'others', component: AdminModsOthers },
+		{ path: 'audit-log', component: AdminModsAuditLog },
+		...routesCommon
+	]},
 	{ path: 'other', component: AdminOther },
 ];
 
@@ -139,6 +151,7 @@ export const routes: Routes = [
 		TimeField,
 		UAInfo,
 		EventClearModal,
+		QuickAccount,
 		AdminState,
 		AdminEvents,
 		AdminModsSuspicious,
@@ -158,6 +171,8 @@ export const routes: Routes = [
 		AdminOriginDetails,
 		AdminSignIn,
 		AdminApp,
+		AdminUserSettings,
+		AdminModsChatLog,
 	],
 	providers: [
 		ErrorReporter,

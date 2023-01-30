@@ -3,12 +3,13 @@ import { Router } from '@angular/router';
 import { TooltipConfig } from 'ngx-bootstrap/tooltip';
 import { PopoverConfig } from 'ngx-bootstrap/popover';
 import { hasRole } from '../../common/accountUtils';
-import { AdminModel } from '../services/adminModel';
+import { AdminModel} from '../services/adminModel';
 import {
-	faSpinner, faSlidersH, faExclamationCircle, faUsers, faHorseHead, faMapMarkerAlt, faChartPie, faCog, faComment
+	faSpinner, faSlidersH, faExclamationCircle, faUsers, faHorseHead, faMapMarkerAlt, faChartPie, faCog, faComment, faStickyNote, faComments, faFlag
 } from '../../client/icons';
 import { StorageService } from '../../components/services/storageService';
 import * as moment from 'moment';
+import { isModTab } from '../adminUtils';
 
 export function tooltipConfig() {
 	return Object.assign(new TooltipConfig(), { container: 'body' });
@@ -37,6 +38,11 @@ export class AdminApp {
 	readonly originsIcon = faMapMarkerAlt;
 	readonly reportsIcon = faChartPie;
 	readonly otherIcon = faCog;
+	readonly modsSuspiciousIcon = faComments;
+	readonly modsReportsIcon = faFlag;
+	readonly modsChatlog = faComment;
+	readonly auditLogIcon = faStickyNote;
+
 	readonly startOffset = (new Date(0)).toISOString();
 
 	constructor(public model: AdminModel, private router: Router, private storage: StorageService) {
@@ -69,6 +75,13 @@ export class AdminApp {
 		} else if (!this.model.connected) {
 			return 'Connecting';
 		} else if (!this.model.loaded) {
+			if (this.model.modTab) {
+				if (!this.model.modEventsLoaded) {
+					return `Fetching mods events ${this.model.getModEventsProgress()}`;
+				}
+			} else if (!this.model.eventsLoaded) {
+				return `Fetching mods events ${this.model.getEventsProgress()}`;
+			}
 			return 'Loading';
 		} else {
 			return '';
@@ -92,6 +105,15 @@ export class AdminApp {
 	get origins() {
 		return this.model.counts.origins;
 	}
+	get modsSuspiciousCount() {
+		return this.model.getCountsByType('Mod-Suspicious');
+	}
+	get modsReportsCount() {
+		return this.model.getCountsByType('Mod-Report');
+	}
+	get modsOthersCount() {
+		return this.model.getCountsByType('Mod-Other');
+	}
 	get isSuperadmin() {
 		return hasRole(this.model.account, 'superadmin');
 	}
@@ -108,13 +130,29 @@ export class AdminApp {
 	get animatedCounter() {
 		return !!this.storage.getBoolean('animated-counters');
 	}
+	getCounter(counter: number) {
+		return this.animatedCounter ? counter : undefined;
+	}
 	getName(name: string, counter: number) {
-		return this.animatedCounter ? `${name} (${counter})` : name;
+		const num = (counter || 0).toString().replace(/(\d+?)(?=(\d{3})+$)/g, '$1,');
+		return this.animatedCounter ? name : `${name} (${num})`;
 	}
 	get serverTime() {
 		if (this.model.serverTime) {
 			return this.model.serverTime.format('MMMM Do YYYY HH:mm');
 		}
 		return '';
+	}
+	get renderModUI() {
+		return isModTab(this.router);
+	}
+	get switchBtnText() {
+		return this.renderModUI ? 'Mods' : 'Admin';
+	}
+	get switchNavigate() {
+		return this.renderModUI ? 'admin' : 'mods';
+	}
+	goToSettings() {
+		this.router.navigate(['admin', 'user-settings']);
 	}
 }

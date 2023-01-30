@@ -228,6 +228,7 @@ export type ID = Types.ObjectId | string;
 export interface MongoQueryExpr<T> {
 	$exists?: boolean;
 	$ne?: T;
+	$nin?: T[];
 	$in?: T | T[];
 	$gt?: T;
 	$lt?: T;

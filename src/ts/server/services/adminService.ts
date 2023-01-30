@@ -3,9 +3,9 @@ import { remove } from 'lodash';
 import { Subject } from 'rxjs';
 import * as db from '../db';
 import { LiveList } from './liveList';
-import { removeItem, includes, toInt, fromNow } from '../../common/utils';
+import { removeItem, includes, toInt, fromNow, attachDebugMethod } from '../../common/utils';
 import {
-	Account, Auth, Origin, OriginRef, OriginInfo, Character, ListListener, OriginInfoBase, Event, eventFields, PonyIdDateName, ServerConfig
+	Account, Auth, Origin, OriginRef, OriginInfo, Character, ListListener, OriginInfoBase, Event, eventFields, PonyIdDateName, ServerConfig, ItemCounts
 } from '../../common/adminInterfaces';
 import {
 	addToMap, removeFromMap, emailName, getIdsFromNote, compareAccounts, compareOriginRefs, compareByName,
@@ -63,8 +63,16 @@ export class AdminService {
 	private browserIdMap = new Map<string, Account[]>();
 	private unassignedAuths: Auth[] = [];
 	private unassignedPonies: Character[] = [];
+	eventsCounts: ItemCounts['events'] = {
+		'Mod-Suspicious': 0,
+		'Mod-Other': 0,
+		'Mod-Report': 0,
+		events: 0
+	};
+
 	constructor() {
 		const accountId = createIdStore();
+		attachDebugMethod('adminService', this);
 
 		this.accounts = new LiveList<Account>(db.Account, {
 			fields: [
@@ -246,10 +254,26 @@ export class AdminService {
 			// afterAssign: (from, to) => Promise.all([updateCharacterCount(from), updateCharacterCount(to)]),
 		});
 
+		const eventUpdate = (event: Event, increment: boolean) =>  {
+			const c = increment ? 1 : -1;
+			switch (event.type) {
+				case 'Mod-Suspicious':
+				case 'Mod-Report':
+				case 'Mod-Other':
+					this.eventsCounts[event.type] += c;
+					break;
+				default:
+					this.eventsCounts.events += c;
+					break;
+			}
+		};
+
 		this.events = new LiveList<Event>(db.Event, {
 			fields: eventFields,
 			clean: ({ _id, createdAt, updatedAt, message, desc, account, pony, origin }) =>
 				({ _id, createdAt, updatedAt, message, desc, account, pony, origin }),
+			onAdd: (item) => eventUpdate(item, true),
+			onDelete: (item) => eventUpdate(item, false),
 		});
 
 		setTimeout(() => this.events.start(), 100);
