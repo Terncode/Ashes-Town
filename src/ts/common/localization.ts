@@ -118,7 +118,7 @@ export class DefinedLocalization {
 			return false;
 		});
 		if (found) {
-			DEVELOPMENT && console.warn(`Localization "${definedPartial.default}" already exist!`, definedPartial);
+			//DEVELOPMENT && console.warn(`Localization "${definedPartial.default}" already exist!`, definedPartial);
 			return defined.indexOf(found);
 		}
 
