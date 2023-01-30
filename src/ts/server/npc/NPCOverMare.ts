@@ -1,5 +1,6 @@
 import { setPonyState } from '../../common/entityUtils';
 import { EntityState, Holiday, MessageType, UpdateFlags } from '../../common/interfaces';
+import { DefinedLocalization } from '../../common/localization';
 import { encryptInfo } from '../characterUtils';
 import { createRandomDialogue, Dialogue, DialogueDesc } from '../dialogues';
 import { pushUpdateEntityToClient } from '../entityUtils';
@@ -14,23 +15,23 @@ const NPC_INFO_XMAS_NEWYEAR = 'IBP08/SEymvxs8+4kL/l5eWpDg40TGM2W36KpMZsaGa/s043L
 
 
 const overmareDialogue: Dialogue[] = [
-	{ message: 'Don\'t step on the landmines, or you might regret it...', type: MessageType.NPC },
-	{ message: 'Hello there, welcome to Stable 49!', type: MessageType.NPC },
-	{ message: 'Check our Help page to see all available commands!', type: MessageType.NPC }
+	{ message: DefinedLocalization.define({ default : 'Don\'t step on the landmines, or you might regret it...', ru: 'Не наступайте на мины, вы об этом пожалеете...' }), type: MessageType.NPC },
+	{ message: DefinedLocalization.define({ default : 'Hello there, welcome to Stable 49!', ru: 'Привет! Добро пожаловать в Стойло 49!' }), type: MessageType.NPC },
+	{ message: DefinedLocalization.define({ default : 'Check our Help page to see all available commands!', ru: 'Посмотрите все команды на нашей странице Помощи!' }), type: MessageType.NPC },
 ];
 
 const overmareDialogueChristmas: Dialogue[] = [
 	...overmareDialogue,
-	{ message: 'Have a nice Hearth\'s Warming!', type: MessageType.NPC },
-	{ message: 'Happy holidays!', type: MessageType.NPC },
+	{ message: DefinedLocalization.define({ default : 'Have a nice Hearth\'s Warming!', ru: 'Счастливого Согревающего Очага!' }), type: MessageType.NPC },
+	{ message: DefinedLocalization.define({ default : 'Happy holidays!', ru: 'Весёлых праздников!' }), type: MessageType.NPC },
 ];
 const overmareDialogueNewYear: Dialogue[] = [
 	...overmareDialogue,
-	{ message: 'Happy New Year!', type: MessageType.NPC },
+	{ message: DefinedLocalization.define({ default : 'Happy New Year!', ru: 'С Новым Годом!' }), type: MessageType.NPC },
 ];
 const overmareDialogueHalloween: Dialogue[] = [
 	...overmareDialogue,
-	{ message: 'Have some fun on Nightmare Night!', type: MessageType.NPC },
+	{ message: DefinedLocalization.define({ default : 'Have some fun on Nightmare Night!', ru: 'Повеселитесь в Ночь Кошмаров!' }), type: MessageType.NPC },
 ];
 
 export const overmareDialogueFull: DialogueDesc = {

@@ -1537,7 +1537,7 @@ export function createMainMap(world: World): ServerMap {
 			point(23.38, 20.04),
 			point(19.89, 19.38),
 			point(17.88, 16.75),
-		]),
+		], world),
 		createNPCNitroExpress(22.5, 14.875, map, world, DAY),
 	];
 	npcs.forEach(npc => add(npc));

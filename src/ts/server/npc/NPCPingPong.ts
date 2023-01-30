@@ -46,20 +46,19 @@ const lBought = DefinedLocalization.define({
 	ru: 'Куплено $TOY'
 });
 
-
 const pingPongDialoguesFull: SpeechDialogueDesc = {
 	speech: [
 		/*[
 			{ message: 'Brought some new toys!!! Come get some!', type: MessageType.NPCRed },
 		],*/
 		[
-			{ message: 'muny', type: MessageType.NPC, rare: 75 },
+			{ message: DefinedLocalization.define({ default : 'muny', ru: 'клыски'}), type: MessageType.NPC, rare: 75 },
 		],
 		[
-			{ message: 'heh', type: MessageType.NPC, rare: 100 },
+			{ message: DefinedLocalization.define({ default : 'heh', ru: 'хех'}), type: MessageType.NPC, rare: 100 },
 		],
 		[
-			{ message: 'Have you seen that funny cap that no one can reach?', type: MessageType.NPC, rare: 100 },
+			{ message: DefinedLocalization.define({ default : 'Have you seen that funny cap that no one can reach?', ru: 'Видели ту смешную крышку которую никто не может достать?'}), type: MessageType.NPC, rare: 100 },
 		],
 		/*[
 			{ message: 'You don\'t have to buy all forty four, you know.', type: MessageType.NPC },
@@ -75,24 +74,24 @@ const pingPongDialoguesFull: SpeechDialogueDesc = {
 			{ message: 'they are the rats...', type: MessageType.NPCThinking },
 		],
 		[
-			{ message: 'The landmine and the grenade are just props. You can\'t "use" them.', type: MessageType.NPC },
-			{ message: 'They used to work in the past, but I pulled out all the explosives.', type: MessageType.NPC },
-			{ message: 'I mean, I may have forgotten to do so once...', type: MessageType.NPC },
-			{ message: 'Or twice... or...', type: MessageType.NPC },
+			{ message: DefinedLocalization.define({ default : 'The landmine and the grenade are just props. You can\'t "use" them.', ru: 'Гранаты и мины это просто муляж. Их нельзя "использовать".'}), type: MessageType.NPC },
+			{ message: DefinedLocalization.define({ default : 'They used to work in the past, but I pulled out all the explosives.', ru: 'Когда-то они были боеспособны, но я убрала из них всю взрывчатку.'}), type: MessageType.NPC },
+			{ message: DefinedLocalization.define({ default : 'I mean, I may have forgotten to do so once...', ru: 'Ну, я могла забыть сделать это один раз...'}), type: MessageType.NPC },
+			{ message: DefinedLocalization.define({ default : 'Or twice... or...', ru: 'Или два... или...'}), type: MessageType.NPC },
 		],
 		[
-			{ message: 'Once I had a dream about a pink pony with a puffy mane.', type: MessageType.NPC },
-			{ message: 'She said that you can say "slash toy number" outloud and a toy would appear on your head!', type: MessageType.NPC },
-			{ message: 'Don\'t ask me, I dunno what that means.', type: MessageType.NPC },
+			{ message: DefinedLocalization.define({ default : 'Once I had a dream about a pink pony with a puffy mane.', ru: 'Однажды мне приснилась розовая пони с пышной гривой.'}), type: MessageType.NPC },
+			{ message: DefinedLocalization.define({ default : 'She said that you can say "slash toy number" outloud and a toy would appear on your head!', ru: 'Она сказала что если громко сказать "той слэш намба", то на моей голове появится игрушка!'}), type: MessageType.NPC },
+			{ message: DefinedLocalization.define({ default : 'Don\'t ask me, I dunno what that means.', ru: 'Не спрашивай меня что это значило, я и сама не знаю.'}), type: MessageType.NPC },
 		],
 		[
-			{ message: 'No refunds.', type: MessageType.NPC },
+			{ message: DefinedLocalization.define({ default : 'No refunds.', ru: 'Деньги не возвращаем.'}), type: MessageType.NPC },
 		],
-		[
-			{ message: 'I had a dream about a draconequus today.', type: MessageType.NPC },
-			{ message: 'He snapped his... fingers, that\'s how he called them?', type: MessageType.NPC },
-			{ message: 'Anyway, he snapped his fingers and the Stable went upside-down!', type: MessageType.NPC },
-		],
+		/*[
+			{ message: DefinedLocalization.define({ default : 'I had a dream about a draconequus today.', ru: 'xxxxxxxx'}), type: MessageType.NPC },
+			{ message: DefinedLocalization.define({ default : 'He snapped his... fingers, that\'s how he called them?', ru: 'xxxxxxxx'}), type: MessageType.NPC },
+			{ message: DefinedLocalization.define({ default : 'Anyway, he snapped his fingers and the Stable went upside-down!', ru: 'xxxxxxxx'}), type: MessageType.NPC },
+		],*/
 	],
 	minTime: 40,
 	maxTime: 60

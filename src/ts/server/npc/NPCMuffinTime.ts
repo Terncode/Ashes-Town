@@ -9,6 +9,7 @@ import  * as inv from '../../common/inventory';
 import { World } from '../world';
 import { createNpc } from './npcUtils/npcUtils';
 import { addTrades, TradeDescription } from '../tradeItems';
+import { DefinedLocalization } from '../../common/localization';
 
 const NPC_NAME = 'Muffin Time';
 const NPC_INFO_DEFAULT = 'IBS0h2KeQBdRMCTnyI48HA3///86RmJNVHtHV3ySYTrMhhf/rhLGawDGaACIb0U5HA+EcEd1m83M4/1LY4F7IJUEEAAVggEAA24AJ+AAYAB0FIQsEpSwilKCkADE4AHIQqAhCEGQjhIk0AAwAoBUoIQWC2NdgBXvBAhCviQpCglOQAUlQA==';
@@ -18,27 +19,27 @@ const NPC_INFO_XMAS_NEWYEAR = 'IBS0h2KeQBdRMCTnyI48HA3l5eWgABl4ABP///+SYTrMhhf/r
 export const muffinTimeDialogues: SpeechDialogueDesc = {
 	speech: [
 		[
-			{ message: 'Who wants a muffin?', type: MessageType.NPC},
+			{ message: DefinedLocalization.define({ default : 'Who wants a muffin?', ru: 'Кто хочет маффин?' }), type: MessageType.NPC },
 		],
 		[
-			{ message: 'I baked you a pie. Oh colt, what flavour? Pie, pie, pie! 🎵', type: MessageType.NPC, rare: 50},
+			{ message: 'I baked you a pie. Oh colt, what flavour? Pie, pie, pie! 🎵', type: MessageType.NPC, rare: 50 },
 		],
 		[
-			{ message: 'We have pineapple pizza!', type: MessageType.NPC, rare: 10},
+			{ message: DefinedLocalization.define({ default : 'We have pineapple pizza!', ru: 'У нас есть пицца с ананасами!' }), type: MessageType.NPC, rare: 10 },
 		],
 		[
-			{ message: 'Wheat, cocoa beans, wheat. Bam, a cookie!', type: MessageType.NPC, rare: 75},
+			{ message: DefinedLocalization.define({ default : 'Wheat, cocoa beans, wheat. Bam, a cookie!', ru: 'Пшеница, какао бобы, пшеница. Бум, печенька!' }), type: MessageType.NPC, rare: 75 },
 		],
 		[
-			{ message: '"MRE" stands for "Meal Ready-to-Eat".', type: MessageType.NPC, rare: 10},
+			{ message: DefinedLocalization.define({ default : '"MRE" stands for "Meal Ready-to-Eat".', ru: '"ИРП" означает "Индивидуальный Рацион Питания".' }), type: MessageType.NPC, rare: 10 },
 		],
 		[
-			{ message: 'We have a contest on who can eat the most cookies.', type: MessageType.NPC, rare: 75},
-			{ message: 'For a long time, the record was 36.', type: MessageType.NPC},
-			{ message: 'But since recently, the record is now 37.', type: MessageType.NPC},
+			{ message: DefinedLocalization.define({ default : 'We have a contest on who can eat the most cookies.', ru: 'У нас конкурс - кто сможет съесть больше печенья.' }), type: MessageType.NPC, rare: 75 },
+			{ message: DefinedLocalization.define({ default : 'For a long time, the record was 36.', ru: 'Долгое время рекордом было 36 печенюх.' }), type: MessageType.NPC },
+			{ message: DefinedLocalization.define({ default : 'But since recently, the record is now 37.', ru: 'Но недавно его побили, новый рекорд - 37.' }), type: MessageType.NPC },
 		],
 		[
-			{ message: 'You wouldn\'t sell me food from these walkin\' stinky zombies, would you?', type: MessageType.NPC, rare: 100}, // super rare
+			{ message: DefinedLocalization.define({ default : 'You wouldn\'t sell me food from these walkin\' stinky zombies, would you?', ru: 'Надеюсь мне не продают еду с грязных ходячих полутрупов...' }), type: MessageType.NPC, rare: 100 },
 		],
 	],
 	maxTime: 50, // seconds
