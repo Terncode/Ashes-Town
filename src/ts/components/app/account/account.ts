@@ -10,6 +10,8 @@ import { getProviderIcon } from '../../shared/sign-in-box/sign-in-box';
 import { faStar, faExclamationCircle, faSync } from '../../../client/icons';
 import { definedLocalization } from '../../../client/gameUtils';
 import * as lang from '../../../client/localization/langApp';
+import { BsModalService } from 'ngx-bootstrap/modal';
+import { customConfirm } from '../../../client/popups/confirm';
 
 @Component({
 	selector: 'account',
@@ -38,7 +40,7 @@ export class Account implements OnInit, OnDestroy {
 	accountSaved = false;
 	hides: HiddenPlayer[] | undefined = undefined;
 	page = 0;
-	constructor(private model: Model) {
+	constructor(private model: Model, private modalService: BsModalService) {
 	}
 	ngOnInit() {
 		const account = this.account!;
@@ -102,8 +104,8 @@ export class Account implements OnInit, OnDestroy {
 				.then(() => this.accountSaved = true);
 		}
 	}
-	removeSite(site: SocialSiteInfo) {
-		if (confirm('Are you sure you want to remove this social account ?')) {
+	async removeSite(site: SocialSiteInfo) {
+		if (await customConfirm(this.modalService, 'Are you sure you want to remove this social account?')) {
 			this.removingSite = true;
 			this.resetAllMessages();
 			this.model.removeSite(site.id)

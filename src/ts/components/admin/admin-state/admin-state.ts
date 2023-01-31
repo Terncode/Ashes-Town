@@ -6,6 +6,8 @@ import {
 import { hasRole } from '../../../common/accountUtils';
 import { AdminModel } from '../../services/adminModel';
 import { faCog, faSlidersH } from '../../../client/icons';
+import { BsModalService } from 'ngx-bootstrap/modal';
+import { customConfirm } from '../../../client/popups/confirm';
 
 @Component({
 	selector: 'admin-state',
@@ -22,7 +24,7 @@ export class AdminState {
 	requestStats?: RequestStats[];
 	userCounts?: UserCountStats[];
 	showSettings: any = {};
-	constructor(private model: AdminModel) {
+	constructor(private model: AdminModel, private modalService: BsModalService) {
 	}
 	get state() {
 		return this.model.state;
@@ -95,13 +97,13 @@ export class AdminState {
 			.then(stats => stats && this.statsTables.set(server.id, stats));
 	}
 	// updates
-	notifyOfUpdate(server = '*') {
-		if (confirm('Are you sure?')) {
+	async notifyOfUpdate(server = '*') {
+		if (await customConfirm(this.modalService, 'Are you sure?')) {
 			this.model.notifyUpdate(server);
 		}
 	}
-	shutdownServers(server = '*') {
-		if (confirm('Are you sure?')) {
+	async shutdownServers(server = '*') {
+		if (await customConfirm(this.modalService, 'Are you sure?')) {
 			this.model.shutdownServers(server);
 		}
 	}

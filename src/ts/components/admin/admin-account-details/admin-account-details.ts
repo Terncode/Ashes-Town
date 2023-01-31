@@ -22,6 +22,9 @@ import { emptyInventory, getInventoryItemById, inventoryItems, isOverStack } fro
 import { getItemButton, getMaxDurability } from '../../../client/buttonActions';
 import { loadAndInitSpriteSheets } from '../../../client/spriteUtils';
 import { ReleaseMove } from '../../shared/inventory-item-slot/inventory-item-slot';
+import { customPrompt } from '../../../client/popups/prompt';
+import { BsModalService } from 'ngx-bootstrap/modal';
+import { customConfirm } from '../../../client/popups/confirm';
 
 const defaultLimit = 15;
 const defaultDuplicatesLimit = 10;
@@ -111,7 +114,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 	private authsSubscription?: Subscription;
 	private accountSubscription?: Subscription;
 	private originsSubscription?: Subscription;
-	constructor(private route: ActivatedRoute, private model: AdminModel) {
+	constructor(private route: ActivatedRoute, private model: AdminModel, private modal: BsModalService) {
 
 		for (let i = 0; i < 100; i++) {
 			this.ages.push(i);
@@ -313,8 +316,8 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 				.then(result => this.friends = result);
 		}
 	}
-	removeFriend(friendId: string) {
-		if (this.id && confirm('Are you sure ?')) {
+	async removeFriend(friendId: string) {
+		if (this.id && await customConfirm(this.modal, 'Are you sure ?')) {
 			this.model.removeFriend(this.id, friendId)
 				.then(() => this.friends && removeItem(this.friends, friendId));
 		}
@@ -341,13 +344,13 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 	}
 	async updateInventory() {
 		if (this.account && this.inventory) {
-			this.model.getAccountInventory(this.account._id).then(inv => {
-				if(JSON.stringify(this.fetchedInventory) === JSON.stringify(inv)) {
+			this.model.getAccountInventory(this.account._id).then(async inv => {
+				if (JSON.stringify(this.fetchedInventory) === JSON.stringify(inv)) {
 					this.fetchedInventory = cloneDeep(this.inventory);
 					this.invChanged = false;
 					this.model.updateInventory(this.account!._id, this.inventory!);
 				} else {
-					const res = confirm('Inventory has been updated by user. Would you like to forcefully update inventory? This will override user changes!');
+					const res = await customConfirm(this.modal, 'Inventory has been updated by user. Would you like to forcefully update inventory? This will override user changes!');
 					if (res) {
 						this.model.updateInventory(this.account!._id, this.inventory!);
 						this.invChanged = false;
@@ -457,15 +460,15 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 				.then(() => this.refresh());
 		}
 	}
-	merge(accountId: string) {
-		if (this.account && confirm('Are you sure?')) {
+	async merge(accountId: string) {
+		if (this.account &&  await customConfirm(this.modal, 'Are you sure?')) {
 			this.model.mergeAccounts(this.account._id, accountId)
 				.then(() => remove(this.duplicates || [], d => d.account === accountId))
 				.then(() => this.refresh());
 		}
 	}
-	remove() {
-		if (this.account && confirm('Are you sure?')) {
+	async remove() {
+		if (this.account && await customConfirm(this.modal, 'Are you sure?')) {
 			this.model.removeAccount(this.account._id);
 		}
 	}
@@ -484,13 +487,13 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 				});
 		}
 	}
-	removePoniesAboveLimit() {
-		if (this.account && confirm('Are you sure?')) {
+	async removePoniesAboveLimit() {
+		if (this.account && await customConfirm(this.modal, 'Are you sure?')) {
 			this.model.removePoniesAboveLimit(this.account._id);
 		}
 	}
-	removeAllPonies() {
-		if (this.account && confirm('Are you sure?')) {
+	async removeAllPonies() {
+		if (this.account && await customConfirm(this.modal, 'Are you sure?')) {
 			this.model.removeAllPonies(this.account._id);
 		}
 	}
@@ -512,8 +515,8 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 			this.restoringPonies = false;
 		}
 	}
-	removeEmail(email: string) {
-		if (this.account && confirm('Are you sure?')) {
+	async removeEmail(email: string) {
+		if (this.account &&  await customConfirm(this.modal, 'Are you sure?')) {
 			this.model.removeEmail(this.account._id, email);
 		}
 	}
@@ -632,10 +635,10 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 				.then(() => this.refresh());
 		}
 	}
-	setAge(age: number) {
+	async setAge(age: number) {
 		if (this.account) {
 			const isUserUnderage = age < MIN_ADULT_AGE;
-			if (isUserUnderage && !confirm([
+			if (isUserUnderage && ! await customConfirm(this.modal,[
 				`Settings age under ${MIN_ADULT_AGE} will automatically logout the player!`,
 				`Are you sure you want to continue?`,
 			].join('\n'))) {
@@ -648,9 +651,9 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 			}
 		}
 	}
-	addEmail() {
+	async addEmail() {
 		if (this.account) {
-			const email = prompt('enter email');
+			const email = await customPrompt(this.modal, 'Enter email');
 
 			if (email && /@/.test(email)) {
 				this.model.addEmail(this.account._id, email);

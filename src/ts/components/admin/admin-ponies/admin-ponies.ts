@@ -4,6 +4,8 @@ import { Character, FindPonyQuery } from '../../../common/adminInterfaces';
 import { AdminModel } from '../../services/adminModel';
 import { faSync, faFilter, faTrash, faComment, faSpinner } from '../../../client/icons';
 import { cloneDeep, delay } from '../../../common/utils';
+import { BsModalService } from 'ngx-bootstrap/modal';
+import { customConfirm } from '../../../client/popups/confirm';
 
 let currentPage = 1;
 let query: FindPonyQuery = {};
@@ -26,7 +28,7 @@ export class AdminPonies implements OnInit {
 	private lastQuery: FindPonyQuery = {};
 	private totalCount?: number;
 	private execSearch = debounce(() => this.fetchPonies(false), 1000);
-	constructor(private model: AdminModel) {
+	constructor(private model: AdminModel, private modalService: BsModalService) {
 	}
 	get totalItems() {
 		return this.totalCount === undefined ? this.model.counts.characters : this.totalCount;
@@ -67,8 +69,8 @@ export class AdminPonies implements OnInit {
 	refresh() {
 		this.fetchPonies(false);
 	}
-	remove(pony: Character) {
-		if (confirm('Are you sure?')) {
+	async remove(pony: Character) {
+		if (await customConfirm(this.modalService, 'Are you sure?')) {
 			this.model.removePony(pony._id)
 				.then(() => delay(500))
 				.then(() => this.refresh());

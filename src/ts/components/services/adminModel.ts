@@ -27,6 +27,8 @@ import { symPonyInfo } from '../../common/symbols';
 import { filter, Subject } from 'rxjs';
 import { NavigationEnd, Router } from '@angular/router';
 import { AdminTabCommunicatorService } from './adminTabCommunicator';
+import { customConfirm } from '../../client/popups/confirm';
+import { BsModalService } from 'ngx-bootstrap/modal';
 
 let initializedSprites = false;
 
@@ -134,7 +136,11 @@ export class AdminModel {
 	private _isModTab = false;
 	private liveCollectionOptions: LiveCollectionOptions<NMMEvent>;
 	private fetchBoth = new Set<number>();
-	constructor(private sanitizer: DomSanitizer, private storage: StorageService, private router: Router, private tabCom: AdminTabCommunicatorService, zone: NgZone) {
+	constructor(private sanitizer: DomSanitizer,
+		private storage: StorageService,
+		private router: Router,
+		private tabCom: AdminTabCommunicatorService,
+		private modalService: BsModalService, zone: NgZone) {
 		this.tabCom.onStateSwitch((type) => {
 			if (type === 'dummy') {
 				this.liveEvents.stop();
@@ -741,14 +747,14 @@ export class AdminModel {
 			this.updateTitle();
 		}
 	}
-	removeEvents(type: EventTypes, olderThan: number) {
+	async removeEvents(type: EventTypes, olderThan: number) {
 		const date = fromNow(-olderThan);
 		const { events, name } = this.getEvent(type);
 		const oldEvents = events.filter(e => e.updatedAt.getTime() < date.getTime());
 		if (!oldEvents.length)
 			return;
 
-		const result = confirm(`Are you sure you want to delete ${oldEvents.length} ${name} events.`);
+		const result = await customConfirm(this.modalService,`Are you sure you want to delete ${oldEvents.length} ${name} events.`);
 		if (!result)
 			return;
 

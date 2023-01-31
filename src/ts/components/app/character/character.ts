@@ -33,6 +33,9 @@ import * as lang from '../../../client/localization/langApp';
 import { symModelSavePony, symPonyInfo } from '../../../common/symbols';
 import { Subscription } from 'rxjs';
 import { SettingsService } from '../../services/settingsService';
+import { customPrompt } from '../../../client/popups/prompt';
+import { BsModalService } from 'ngx-bootstrap/modal';
+import { customAlert } from '../../../client/popups/alert';
 
 const frontHoofTitles = ['', 'Fetlocks', 'Paws', 'Claws', ''];
 const backHoofTitles = ['', 'Fetlocks', 'Paws', '', ''];
@@ -151,7 +154,7 @@ export class Character implements OnInit, OnDestroy {
 	private interval?: any;
 	private syncTimeout?: any;
 	private animationTime = 0;
-	constructor(private gameService: GameService, private model: Model, private settings: SettingsService) {
+	constructor(private gameService: GameService, private model: Model, private settings: SettingsService, private modalService: BsModalService) {
 		this.createMuzzles();
 		this.updateMuzzles();
 		this.updateHeld();
@@ -531,9 +534,9 @@ export class Character implements OnInit, OnDestroy {
 		const name = animations.length === 1 ? animations[0].name : 'all';
 		saveCanvas(canvas, `${this.pony.name}-${name}.png`);
 	}
-	import() {
+	async import() {
 		if (DEVELOPMENT) {
-			const data = prompt('enter data');
+			const data = await customPrompt(this.modalService, 'Enter data');
 
 			if (data) {
 				this.importPony(data);
@@ -632,15 +635,15 @@ export class Character implements OnInit, OnDestroy {
 			}
 			if (failed) {
 				if (imported) {
-					alert(`✔️ Successfully ${imported} ponies. ✖️ Failed to import ${failed} ponies`);
+					customAlert(this.modalService, `✔️ Successfully ${imported} ponies. ✖️ Failed to import ${failed} ponies`);
 				} else {
-					alert(`✖️ Failed to import ponies`);
+					customAlert(this.modalService, `✖️ Failed to import ponies`);
 				}
 			} else {
-				alert(`✔️ Imported ${imported} ponies`);
+				customAlert(this.modalService, `✔️ Imported ${imported} ponies`);
 			}
 		} else {
-			alert(`✖️ Failed to import ponies`);
+			customAlert(this.modalService, `✖️ Failed to import ponies`);
 		}
 	}
 	get showHideSupporter() {

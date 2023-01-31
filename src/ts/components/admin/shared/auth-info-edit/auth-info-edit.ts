@@ -3,6 +3,8 @@ import { Auth, DuplicateResult } from '../../../../common/adminInterfaces';
 import { Subscription } from '../../../../common/interfaces';
 import { AdminModel } from '../../../services/adminModel';
 import { faInfo, faLock, faTrash, faEyeSlash, faArrowRight } from '../../../../client/icons';
+import { customConfirm } from '../../../../client/popups/confirm';
+import { BsModalService } from 'ngx-bootstrap/modal';
 
 @Component({
 	selector: 'auth-info-edit',
@@ -19,7 +21,7 @@ export class AuthInfoEdit implements OnDestroy {
 	auth?: Auth;
 	private _authId?: string;
 	private subscription?: Subscription;
-	constructor(private model: AdminModel) {
+	constructor(private model: AdminModel, private modalService: BsModalService) {
 	}
 	get authId() {
 		return this._authId;
@@ -35,8 +37,8 @@ export class AuthInfoEdit implements OnDestroy {
 	ngOnDestroy() {
 		this.subscription && this.subscription.unsubscribe();
 	}
-	removeAuth(auth: Auth | undefined) {
-		if (auth && confirm('Are you sure?')) {
+	async removeAuth(auth: Auth | undefined) {
+		if (auth && await customConfirm(this.modalService, 'Are you sure?')) {
 			this.model.removeAuth(auth._id);
 		}
 	}

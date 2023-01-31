@@ -3,6 +3,8 @@ import { Subscription } from '../../../../common/interfaces';
 import { AdminModel } from '../../../services/adminModel';
 import { faTrash, faArrowRight } from '../../../../client/icons';
 import { Character, PonyIdDateName, DuplicateResult } from '../../../../common/adminInterfaces';
+import { BsModalService } from 'ngx-bootstrap/modal';
+import { customConfirm } from '../../../../client/popups/confirm';
 
 @Component({
 	selector: 'pony-list-remote',
@@ -23,7 +25,7 @@ export class PonyListRemote implements OnDestroy {
 	private ponyInfos: PonyIdDateName[] = [];
 	private _accountId?: string;
 	private subscription?: Subscription;
-	constructor(private model: AdminModel) {
+	constructor(private model: AdminModel, private modalService: BsModalService) {
 	}
 	get limitTo() {
 		return this.full ? 999999 : this.limit;
@@ -48,8 +50,8 @@ export class PonyListRemote implements OnDestroy {
 	ngOnDestroy() {
 		this.subscription && this.subscription.unsubscribe();
 	}
-	remove(characterId: string) {
-		if (confirm('Are you sure?')) {
+	async remove(characterId: string) {
+		if (await customConfirm(this.modalService, 'Are you sure?')) {
 			this.model.removePony(characterId);
 		}
 	}

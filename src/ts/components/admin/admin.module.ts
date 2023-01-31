@@ -66,6 +66,9 @@ import { QuickAccount } from './quick-account/quick-account';
 import { AdminModsAuditLog } from './admin-mods-audit-log/admin-mods-audit-log';
 import { AdminUserSettings } from './admin-user-settings/admin-user-settings';
 import { AdminModsChatLog } from './admin-mods-chatlog/admin-mods-chatlog';
+import { AlertModalComponent } from '../../client/popups/alert';
+import { PromptModalComponent } from '../../client/popups/prompt';
+import { ConfirmModalComponent } from '../../client/popups/confirm';
 
 const routesCommon: Routes = [
 	{ path: 'accounts', component: AdminAccounts },
@@ -173,11 +176,19 @@ export const routes: Routes = [
 		AdminApp,
 		AdminUserSettings,
 		AdminModsChatLog,
+		AlertModalComponent,
+		PromptModalComponent,
+		ConfirmModalComponent,
 	],
 	providers: [
 		ErrorReporter,
 	],
 	bootstrap: [AdminApp],
+	entryComponents: [
+		AlertModalComponent,
+		PromptModalComponent,
+		ConfirmModalComponent,
+	]
 })
 export class AdminAppModule {
 }
