@@ -23,7 +23,8 @@ export class AdminTabCommunicatorService {
 		DEMOTE_MASTER: 'demote-master',
 		FIND_MASTER: 'find-master',
 		GET_EVENTS: 'get-events',
-		EVENT_UPDATE: 'get-events',
+		EVENT_UPDATE: 'events-update',
+		EVENT_DELETE: 'events-delete',
 	}
 	private tabCom?: TabCommunicator;
 	private _type: Type = 'unknown';
@@ -206,6 +207,21 @@ export class AdminTabCommunicatorService {
 			const addedEvents = added.map(serializeNMMEvent);
 			const allEvents = all.map(serializeNMMEvent);
 			this.tabCom.emit(this.EVENTS.EVENT_UPDATE, { added: addedEvents, all: allEvents });
+		}
+	}
+
+	returnDelete(callback: (event: NMMEvent) => void) {
+		if (this.tabCom) {
+			this.tabCom.on<string>(this.EVENTS.EVENT_DELETE, (event) => {
+				callback(deserializeNMMEvent(event));
+			});
+		}
+	}
+
+	onDelete(event: NMMEvent) {
+		if (this.tabCom) {
+			const deletedEvent = serializeNMMEvent(event);
+			this.tabCom.emit(this.EVENTS.EVENT_DELETE, deletedEvent);
 		}
 	}
 

@@ -15,7 +15,7 @@ import { LiveCollection, Options as LiveCollectionOptions } from './liveCollecti
 import { socketOptions, token } from '../../client/data';
 import { getUrl } from '../../client/rev';
 import {
-	formatChat, formatEventDesc, getId, banMessage, parsePonies, isModTab
+	formatChat, formatEventDesc, getId, banMessage, parsePonies, isModTab, isModEvent, reReferenceAndUpdateNMMEvent, modEventTypes
 } from '../../common/adminUtils';
 import { StorageService } from './storageService';
 import { decompressPonyString } from '../../common/compressPony';
@@ -47,7 +47,6 @@ const notification = window.Notification;
 // 		.test(e.message);
 //}
 export type EventTypes = 'events' | 'audit-log' | ModEventTypes;
-const modEvents: ModEventTypes[] = ['Mod-Suspicious', 'Mod-Report', 'Mod-Other'];
 
 
 interface AuditLog {
@@ -140,6 +139,9 @@ export class AdminModel {
 			if (type === 'dummy') {
 				this.liveEvents.stop();
 				this.liveModEvents.stop();
+			} else if (type === 'unknown') {
+				this.clearEvents();
+				this.setStateOfLiveCollections(true);
 			} else {
 				this.setStateOfLiveCollections();
 			}
@@ -151,6 +153,13 @@ export class AdminModel {
 				this.setStateOfLiveCollections(true);
 			}
 			return this.allEvents;
+		});
+
+		this.tabCom.returnDelete(event => {
+			this.findAndDeleteEvent(this.events, event);
+			this.findAndDeleteEvent(this.modEvents['Mod-Other'], event);
+			this.findAndDeleteEvent(this.modEvents['Mod-Report'], event);
+			this.findAndDeleteEvent(this.modEvents['Mod-Suspicious'], event);
 		});
 
 		const search = new URLSearchParams(location.search);
@@ -208,7 +217,6 @@ export class AdminModel {
 				if (all.length) {
 					this.log(`events ${all.length}`);
 				}
-
 				all.forEach(e => {
 					e.descHTML = this.sanitizer.bypassSecurityTrustHtml(formatEventDesc(e.desc));
 				});
@@ -240,7 +248,7 @@ export class AdminModel {
 					this.notify(e.message, e.desc);
 				});
 				all.filter(e => e.count === 10).forEach(e => {
-					if (includes(modEvents, e.type)) {
+					if (isModEvent(e)) {
 						if (this.getNotifications(e.type as ModEventTypes)) {
 							this.notify(e.message, e.desc);
 						}
@@ -251,7 +259,7 @@ export class AdminModel {
 					}
 				});
 			},
-			onDelete: () => this.updateTitle(),
+			onDelete: () => this.updateTitle()
 		};
 
 		this.liveEvents = new LiveCollection<NMMEvent>('events', 1000, getId, this.liveCollectionOptions, this.socket, this.liveCollectionTimeStamp);
@@ -353,7 +361,8 @@ export class AdminModel {
 				this.resolveAccount(account);
 				this.tabCom.onReady(() => {
 					this.tabCom.returnUpdated(({added, all}) => {
-						this.liveCollectionOptions.onUpdated!(added, all);
+						console.log(added, all);
+						this.manuallyAddToCollection(added, all);
 					});
 
 					if (live) {
@@ -395,11 +404,9 @@ export class AdminModel {
 			}
 			this.tabCom.fetchEventsFromMaster().then(events => {
 				if (events) {
-					this.events.length = 0;
-					this.modEvents['Mod-Other'].length = 0;
-					this.modEvents['Mod-Report'].length = 0;
-					this.modEvents['Mod-Suspicious'].length = 0;
-					this.liveCollectionOptions.onUpdated!(events, events);
+					this.clearEvents();
+					events.sort((a,b) => a.updatedAt > b.updatedAt ? 1 : -1);
+					this.manuallyAddToCollection(events, events);
 				} else {
 					this.tabCom.destroy();
 				}
@@ -699,23 +706,26 @@ export class AdminModel {
 	// events
 	removeEvent(eventId: string) {
 		// return this.checkError(this.server.removeEvent(eventId))
-		const event = this.liveEvents.items.find(e => e._id === eventId);
+		const event = this.allEvents.find(e => e._id === eventId);
 		const eventType = event && event.type;
 
-		return this.liveEvents.remove(eventId)
-			.then(() => {
-				if (includes(modEvents, eventType)) {
-					const event = this.modEvents[eventType as ModEventTypes].find(e => e._id === eventId);
-					if (event) {
-						removeItem(this.modEvents[eventType as ModEventTypes], event);
-					}
-				} else {
-					const event = this.events.find(e => e._id === eventId);
-					if (event) {
-						removeItem(this.events, event);
-					}
+		const promise = event && isModEvent(event) ? this.liveModEvents.remove(eventId) : this.liveEvents.remove(eventId);
+		return promise.then(() => {
+			if (event) {
+				this.tabCom.onDelete(event);
+			}
+			if (includes(modEventTypes, eventType)) {
+				const event = this.modEvents[eventType as ModEventTypes].find(e => e._id === eventId);
+				if (event) {
+					removeItem(this.modEvents[eventType as ModEventTypes], event);
 				}
-			})
+			} else {
+				const event = this.events.find(e => e._id === eventId);
+				if (event) {
+					removeItem(this.events, event);
+				}
+			}
+		})
 			.then(() => this.callUpdated('events', false))
 			.then(() => this.updateTitle())
 			.catch(this.handleError);
@@ -1001,6 +1011,32 @@ export class AdminModel {
 				setTimeout(() => n.close(), 4000);
 			};
 		}
+	}
+	private manuallyAddToCollection(added: NMMEvent[], all: NMMEvent[]) {
+		added = reReferenceAndUpdateNMMEvent(all, added);
+		all = reReferenceAndUpdateNMMEvent(this.allEvents, all);
+		added = reReferenceAndUpdateNMMEvent(this.allEvents, added);
+		// for (const event of all) {
+		// 	if (!(this.liveCollectionOptions.ignore && this.liveCollectionOptions.ignore(event))) {
+		// 		this.liveEvents.push(event);
+		// 	}
+		// }
+		this.liveCollectionOptions.onUpdated!(added, all);
+	}
+
+
+	private findAndDeleteEvent(events: NMMEvent[], event: NMMEvent) {
+		const foundEvent = events.find(e => e._id === event._id);
+		if (foundEvent) {
+			removeItem(events, foundEvent);
+			this.callUpdated('events', false);
+		}
+	}
+	clearEvents() {
+		this.events.length = 0;
+		this.modEvents['Mod-Other'].length = 0;
+		this.modEvents['Mod-Report'].length = 0;
+		this.modEvents['Mod-Suspicious'].length = 0;
 	}
 	get modTab() {
 		return this._isModTab;

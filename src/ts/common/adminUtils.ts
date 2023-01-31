@@ -4,7 +4,7 @@ import { fromNow, toInt, hasFlag, compareDates, removeItem, includes } from './u
 import { DAY } from './constants';
 import {
 	Account, OriginInfo, Document, OriginRef, SupporterFlags, BannedMuted, AccountBase, LogEntry,
-	DuplicateResult, DuplicateBase, Duplicate, Auth, MergeInfo, NMMEvent
+	DuplicateResult, DuplicateBase, Duplicate, Auth, MergeInfo, NMMEvent, ModsEventTypes
 } from './adminInterfaces';
 import { hasRole } from './accountUtils';
 import { filterBadWordsPartial } from './swears';
@@ -631,4 +631,39 @@ export function deserializeNMMEvent(buffer: string): NMMEvent {
 		sourceAccount: values[11],
 		deleted: values[12],
 	};
+}
+export const modEventTypes: ModsEventTypes[] = ['Mod-Suspicious', 'Mod-Report', 'Mod-Other'];
+export function isModEvent(event: NMMEvent) {
+	return includes(modEventTypes, event.type);
+}
+
+
+export function reReferenceAndUpdateNMMEvent(references: NMMEvent[], updates: NMMEvent[]) {
+	const referenceMap = new Map<string, NMMEvent>();
+	for (const reference of references) {
+		referenceMap.set(reference._id, reference);
+	}
+
+	const newUpdates: NMMEvent[] = [];
+	for (const update of updates) {
+		const exist = referenceMap.get(update._id);
+		if (exist) {
+			exist.updatedAt = update.updatedAt;
+			exist.createdAt = update.createdAt;
+			exist.type = update.type;
+			exist.server = update.server;
+			exist.message = update.message;
+			exist.desc = update.desc;
+			exist.count = update.count;
+			exist.origin = update.origin;
+			exist.account = update.account;
+			exist.pony = update.pony;
+			exist.sourceAccount = update.sourceAccount;
+			exist.deleted = update.deleted;
+			newUpdates.push(exist);
+		} else {
+			newUpdates.push(update);
+		}
+	}
+	return newUpdates;
 }
