@@ -153,7 +153,6 @@ export class AdminTabCommunicatorService {
 		const diff = value !== prvValue;
 		this._type = value;
 		if (diff) {
-			console.log(prvValue, value);
 			if (prvValue === 'unknown') {
 				for (const fn of this.onReadyListeners) {
 					fn();
