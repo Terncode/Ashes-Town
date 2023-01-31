@@ -277,7 +277,6 @@ export class AdminModel {
 						this.liveEvents.stop();
 						this.liveModEvents.start();
 					}
-					document.body.style.filter = 'hue-rotate(290deg) saturate(1.5)';
 				} else {
 					if (this.tabCom.isDummy) {
 						this.fetchEventsFromMaster(true);
@@ -285,7 +284,6 @@ export class AdminModel {
 						this.liveEvents.start();
 						this.liveModEvents.stop();
 					}
-					document.body.style.filter = '';
 				}
 			}
 
