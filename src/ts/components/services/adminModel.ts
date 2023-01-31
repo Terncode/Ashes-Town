@@ -113,6 +113,7 @@ export class AdminModel {
 		'Mod-Report': [],
 		'Mod-Other': [],
 	};
+	private theBeginningRef = (new Date(0)).toISOString();
 	private liveCollectionTimeStamp = (new Date(0)).toISOString();
 	private liveEvents: LiveCollection<NMMEvent>;
 	private liveModEvents: LiveCollection<NMMEvent>;
@@ -430,14 +431,15 @@ export class AdminModel {
 		this.setNotification(type, !notification);
 	}
 	getCountsByType(type: 'Mod-Suspicious' | 'Mod-Other' | 'Mod-Report' | 'events') {
+		const returnReal = this.tabCom.isDummy || this.liveCollectionTimeStamp !== this.theBeginningRef;
 		if (type === 'events') {
-			if (!this.liveEvents.finished || this.tabCom.isDummy) {
+			if (!this.liveEvents.finished || returnReal) {
 				return this.events.length;
 			} else {
 				return Math.max(this.events.length, this.counts.events.events);
 			}
 		} else {
-			if (this.liveModEvents.finished || this.tabCom.isDummy) {
+			if (this.liveModEvents.finished || returnReal) {
 				return this.modEvents[type].length;
 			} else {
 				return Math.max(this.modEvents[type].length, this.counts.events[type]);
