@@ -2,7 +2,7 @@ import { Component, OnInit, OnDestroy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { chunk, remove, uniq } from 'lodash';
 import {
-	Account, Event, Auth, ROLES, Character, MergeInfo, MergeAccountData, SupporterInvite, accountFlags,
+	Account, NMMEvent, Auth, ROLES, Character, MergeInfo, MergeAccountData, SupporterInvite, accountFlags,
 	OriginInfoBase, DuplicateResult, AroundEntry, LogEntry
 } from '../../../common/adminInterfaces';
 import { compareByName, createSupporterChanges, SupporterChange, getTranslationUrl, getAge } from '../../../common/adminUtils';
@@ -71,7 +71,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 	permaHidden?: string[];
 	permaHiddenBy?: string[];
 	friends?: string[];
-	events?: Event[];
+	events?: NMMEvent[];
 	merges?: MergeInfo[];
 	banLog?: LogEntry[];
 	support?: SupporterChange[];

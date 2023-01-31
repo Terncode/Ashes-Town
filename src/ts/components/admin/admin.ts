@@ -8,8 +8,9 @@ import {
 	faSpinner, faSlidersH, faExclamationCircle, faUsers, faHorseHead, faMapMarkerAlt, faChartPie, faCog, faComment, faStickyNote, faComments, faFlag
 } from '../../client/icons';
 import { StorageService } from '../../components/services/storageService';
-import * as moment from 'moment';
-import { isModTab } from '../adminUtils';
+import * as moment from 'moment';import { isModTab } from '../../common/adminUtils';
+import { AdminTabCommunicatorService } from '../services/adminTabCommunicator';
+
 
 export function tooltipConfig() {
 	return Object.assign(new TooltipConfig(), { container: 'body' });
@@ -45,7 +46,7 @@ export class AdminApp {
 
 	readonly startOffset = (new Date(0)).toISOString();
 
-	constructor(public model: AdminModel, private router: Router, private storage: StorageService) {
+	constructor(public model: AdminModel, private router: Router, private storage: StorageService, private tabCom: AdminTabCommunicatorService) {
 		storage.setBoolean('4th-wall', true);
 	}
 	get timeOffset() {
@@ -80,7 +81,7 @@ export class AdminApp {
 					return `Fetching mods events ${this.model.getModEventsProgress()}`;
 				}
 			} else if (!this.model.eventsLoaded) {
-				return `Fetching mods events ${this.model.getEventsProgress()}`;
+				return `Fetching events ${this.model.getEventsProgress()}`;
 			}
 			return 'Loading';
 		} else {
@@ -154,5 +155,15 @@ export class AdminApp {
 	}
 	goToSettings() {
 		this.router.navigate(['admin', 'user-settings']);
+	}
+
+	get tabComActive () {
+		return this.tabCom.type !== 'unknown';
+	}
+	get tabComType() {
+		return this.tabCom.type;
+	}
+	destroyTabAware() {
+		this.tabCom.destroy();
 	}
 }

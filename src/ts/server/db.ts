@@ -1,6 +1,6 @@
 import { model, Schema, Types, Document, Query } from 'mongoose';
 import {
-	TimestampsBase, EventBase, CharacterBase, AccountBase, AuthBase, OriginBase, OriginInfoBase, CharacterState,
+	TimestampsBase, NMMEventBase, CharacterBase, AccountBase, AuthBase, OriginBase, OriginInfoBase, CharacterState,
 	SupporterInviteBase, FriendRequestBase, HideRequestBase, MergeHideData
 } from '../common/adminInterfaces';
 import { logger } from './logger';
@@ -20,7 +20,7 @@ export interface IOriginInfo extends OriginInfoBase { }
 export interface ITimestamps extends TimestampsBase { }
 export interface IAuth extends AuthBase<Types.ObjectId>, Doc { }
 export interface IOrigin extends OriginBase, Doc { }
-export interface IEvent extends EventBase<Types.ObjectId>, Doc { }
+export interface IEvent extends NMMEventBase<Types.ObjectId>, Doc { }
 export interface ISupporterInvite extends SupporterInviteBase<Types.ObjectId>, Doc { }
 export interface IFriendRequest extends FriendRequestBase<Types.ObjectId>, Doc { }
 export interface IHideRequest extends HideRequestBase<Types.ObjectId>, Doc { }

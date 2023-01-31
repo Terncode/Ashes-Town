@@ -461,7 +461,7 @@ export interface CharacterBase<ID> extends TimestampsBase {
 	state?: { [key: string]: CharacterState | undefined; };
 }
 
-export interface EventBase<ID> extends TimestampsBase {
+export interface NMMEventBase<ID> extends TimestampsBase {
 	sourceAccount?: ID;
 	account?: ID;
 	pony?: ID;
@@ -493,7 +493,7 @@ export interface HideRequestBase<ID> {
 	date: Date;
 }
 
-export const eventFields: (keyof Event)[] = [
+export const eventFields: (keyof NMMEvent)[] = [
 	'_id', 'updatedAt', 'createdAt', 'type', 'server', 'message', 'desc', 'count', 'origin', 'account', 'pony', 'sourceAccount'
 ];
 
@@ -582,13 +582,13 @@ export interface OriginRef {
 	last: Date;
 }
 
-export interface Event extends EventBase<string>, Document {
+export interface NMMEvent extends NMMEventBase<string>, Document {
 	deleted?: boolean;
 	descHTML?: any;
 }
 
 export interface ChatEvent {
-	event: Event;
+	event: NMMEvent;
 	account: Account | undefined;
 }
 

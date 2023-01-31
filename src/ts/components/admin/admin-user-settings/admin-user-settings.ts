@@ -1,8 +1,10 @@
 import { Component } from '@angular/core';
+import { TabCommunicator } from '../../../client/tabCommunicator';
 import { StorageService } from '../../services/storageService';
 
 export enum AdminUserSettingsEnum {
 	AnimatedCounters = 'nmm-animated-counters',
+	TabAwareness = 'nmm-tab-awareness',
 }
 
 @Component({
@@ -18,5 +20,14 @@ export class AdminUserSettings {
 	}
 	set animatedCounter(value: boolean) {
 		this.storage.setBoolean(AdminUserSettingsEnum.AnimatedCounters, value);
+	}
+	get tabAwareness() {
+		return !!this.storage.getBoolean(AdminUserSettingsEnum.TabAwareness);
+	}
+	set tabAwareness(value: boolean) {
+		this.storage.setBoolean(AdminUserSettingsEnum.TabAwareness, value);
+	}
+	get tabAwarenessSupport() {
+		return TabCommunicator.available;
 	}
 }

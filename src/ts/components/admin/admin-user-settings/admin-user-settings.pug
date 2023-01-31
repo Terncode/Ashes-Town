@@ -5,3 +5,8 @@ h1 Admin user settings
 		help="Those funny moving numbers")
 		| Animated counters
 
+.form-group(*ngIf="tabAwarenessSupport")
+	custom-checkbox(
+		[(checked)]="tabAwareness"
+		help="Reduces load on server and speeds up client performance by sending data between tabs (Requires reload)")
+		| Tab awareness (Experimental)

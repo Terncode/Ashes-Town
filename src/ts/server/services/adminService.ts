@@ -5,7 +5,7 @@ import * as db from '../db';
 import { LiveList } from './liveList';
 import { removeItem, includes, toInt, fromNow, attachDebugMethod } from '../../common/utils';
 import {
-	Account, Auth, Origin, OriginRef, OriginInfo, Character, ListListener, OriginInfoBase, Event, eventFields, PonyIdDateName, ServerConfig, ItemCounts
+	Account, Auth, Origin, OriginRef, OriginInfo, Character, ListListener, OriginInfoBase, NMMEvent, eventFields, PonyIdDateName, ServerConfig, ItemCounts
 } from '../../common/adminInterfaces';
 import {
 	addToMap, removeFromMap, emailName, getIdsFromNote, compareAccounts, compareOriginRefs, compareByName,
@@ -56,7 +56,7 @@ export class AdminService {
 	readonly origins: LiveList<Origin>;
 	readonly auths: LiveList<Auth>;
 	readonly ponies: LiveList<Character>;
-	readonly events: LiveList<Event>;
+	readonly events: LiveList<NMMEvent>;
 	readonly accountDeleted = new Subject<Account>();
 	private emailMap = new Map<string, Account[]>();
 	private noteRefMap = new Map<string, Account[]>();
@@ -254,7 +254,7 @@ export class AdminService {
 			// afterAssign: (from, to) => Promise.all([updateCharacterCount(from), updateCharacterCount(to)]),
 		});
 
-		const eventUpdate = (event: Event, increment: boolean) =>  {
+		const eventUpdate = (event: NMMEvent, increment: boolean) =>  {
 			const c = increment ? 1 : -1;
 			switch (event.type) {
 				case 'Mod-Suspicious':
@@ -268,7 +268,7 @@ export class AdminService {
 			}
 		};
 
-		this.events = new LiveList<Event>(db.Event, {
+		this.events = new LiveList<NMMEvent>(db.Event, {
 			fields: eventFields,
 			clean: ({ _id, createdAt, updatedAt, message, desc, account, pony, origin }) =>
 				({ _id, createdAt, updatedAt, message, desc, account, pony, origin }),

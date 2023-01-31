@@ -1,5 +1,5 @@
 import { Component, TemplateRef, ViewChild } from '@angular/core';
-import { Event, ChatEvent } from '../../../common/adminInterfaces';
+import { NMMEvent, ChatEvent } from '../../../common/adminInterfaces';
 import { AdminModel, EventTypes } from '../../services/adminModel';
 import { AdminChatLog } from '../shared/admin-chat-log/admin-chat-log';
 import { faClone, faFilter } from '../../../client/icons';
@@ -15,14 +15,14 @@ export class AdminModsSuspicious extends BaseEventTable  {
 
 	readonly duplicateIcon = faClone;
 	@ViewChild('chatLog', { static: true }) chatLog!: AdminChatLog;
-	private chatEvent?: Event;
+	private chatEvent?: NMMEvent;
 
 	@ViewChild('eventClearModal', { static: true }) eventModal!: TemplateRef<any>;
 	private eventModalRef?: BsModalRef;
 	constructor(model: AdminModel, private modalService: BsModalService) {
 		super('Mod-Suspicious', model);
 
-		this.filterItems = (items: Event[], search: string) => {
+		this.filterItems = (items: NMMEvent[], search: string) => {
 			if (search.toLowerCase().startsWith('account:')) {
 				search = search.slice(8);
 				return items.filter(i => i.account && i.account.toString() === search);
@@ -53,7 +53,7 @@ export class AdminModsSuspicious extends BaseEventTable  {
 			this.chatLog.add(e.account);
 		}
 	}
-	removedEvent(e: Event) {
+	removedEvent(e: NMMEvent) {
 		if (this.chatEvent === e) {
 			this.chatLog.close();
 		}

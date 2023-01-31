@@ -6,14 +6,13 @@ import { hasFlag, fromNow, toInt, setFlag } from '../../../../common/utils';
 import {
 	Account, AccountFlags, accountCounters, accountFlags, SupporterFlags, supporterFlags, BannedMuted, DuplicatesInfo
 } from '../../../../common/adminInterfaces';
-import { supporterData, storedSupporterLevel, getAge, isPastSupporter } from '../../../../common/adminUtils';
+import { supporterData, storedSupporterLevel, getAge, isPastSupporter, isModTab } from '../../../../common/adminUtils';
 import { AdminModel } from '../../../services/adminModel';
 import { AccountCounters } from '../../../../common/interfaces';
 import {
 	faCog, faMinus, faPlus, faCheck, faFlag, faStickyNote, faCertificate, faIdBadge, faEnvelope, faFont,
 	faClock, faBan, faMapMarkerAlt, faLocationArrow
 } from '../../../../client/icons';
-import { isModTab } from '../../../adminUtils';
 import { Router } from '@angular/router';
 
 const EMPTY_ROLES: string[] = [];

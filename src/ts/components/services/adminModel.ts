@@ -6,7 +6,7 @@ import { clamp, fromNow, includes, pushUniq, removeItem } from '../../common/uti
 import { DAY, MINUTE, SECOND } from '../../common/constants';
 import { AccountData, AccountCounters, InventoryObject } from '../../common/interfaces';
 import {
-	Account, Auth, Character, Origin, OriginInfo, Event, AdminState, UpdateOrigin, AccountFlags, IAdminServerActions,
+	Account, Auth, Character, Origin, OriginInfo, NMMEvent, AdminState, UpdateOrigin, AccountFlags, IAdminServerActions,
 	FindPonyQuery, AuthUpdate, ItemCounts, SupporterFlags, GameServerSettings, Settings,
 	AccountState, MergeAccountData, FindAccountQuery, ClearOrignsOptions, OriginInfoBase, PonyIdDateName, Stats, BaseValues, ModsEventTypes as ModEventTypes, WorldPerfStats,
 } from '../../common/adminInterfaces';
@@ -15,7 +15,7 @@ import { LiveCollection, Options as LiveCollectionOptions } from './liveCollecti
 import { socketOptions, token } from '../../client/data';
 import { getUrl } from '../../client/rev';
 import {
-	formatChat, formatEventDesc, getId, banMessage, parsePonies
+	formatChat, formatEventDesc, getId, banMessage, parsePonies, isModTab
 } from '../../common/adminUtils';
 import { StorageService } from './storageService';
 import { decompressPonyString } from '../../common/compressPony';
@@ -25,8 +25,8 @@ import * as moment from 'moment';
 import { loadAndInitSpriteSheets } from '../../client/spriteUtils';
 import { symPonyInfo } from '../../common/symbols';
 import { filter, Subject } from 'rxjs';
-import { isModTab } from '../adminUtils';
 import { NavigationEnd, Router } from '@angular/router';
+import { AdminTabCommunicatorService } from './adminTabCommunicator';
 
 let initializedSprites = false;
 
@@ -35,9 +35,9 @@ interface FindPoniesResult {
 	totalCount: number;
 }
 interface ModEvents {
-	'Mod-Suspicious': Event[];
-	'Mod-Report': Event[];
-	'Mod-Other': Event[];
+	'Mod-Suspicious': NMMEvent[];
+	'Mod-Report': NMMEvent[];
+	'Mod-Other': NMMEvent[];
 }
 
 const notification = window.Notification;
@@ -53,7 +53,7 @@ const modEvents: ModEventTypes[] = ['Mod-Suspicious', 'Mod-Report', 'Mod-Other']
 interface AuditLog {
 	lastLoaded?: Date;
 	loadedDate?: Date;
-	events: Event[];
+	events: NMMEvent[];
 }
 
 @Injectable({ providedIn: 'root' })
@@ -103,7 +103,7 @@ export class AdminModel {
 	accountAuths: ModelSubscriber<string[]>;
 	accountPonies: ModelSubscriber<PonyIdDateName[]>;
 	accountOrigins: ModelSubscriber<OriginInfoBase[]>;
-	events: Event[] = [];
+	events: NMMEvent[] = [];
 	eventPrefUpdate = new Subject<WorldPerfStats>();
 	auditLog: AuditLog = {
 		events: []
@@ -114,8 +114,8 @@ export class AdminModel {
 		'Mod-Other': [],
 	};
 	private liveCollectionTimeStamp = (new Date(0)).toISOString();
-	private liveEvents: LiveCollection<Event>;
-	private liveModEvents: LiveCollection<Event>;
+	private liveEvents: LiveCollection<NMMEvent>;
+	private liveModEvents: LiveCollection<NMMEvent>;
 	private handleError = (error: Error) => {
 		console.error(error);
 		this.error = error.message;
@@ -132,10 +132,30 @@ export class AdminModel {
 		});
 	}
 	private _isModTab = false;
-	constructor(private sanitizer: DomSanitizer, private storage: StorageService, private router: Router, zone: NgZone) {
+	private liveCollectionOptions: LiveCollectionOptions<NMMEvent>;
+	private fetchBoth = new Set<number>();
+	constructor(private sanitizer: DomSanitizer, private storage: StorageService, private router: Router, private tabCom: AdminTabCommunicatorService, zone: NgZone) {
+		this.tabCom.onStateSwitch((type) => {
+			if (type === 'dummy') {
+				this.liveEvents.stop();
+				this.liveModEvents.stop();
+			} else {
+				this.setStateOfLiveCollections();
+			}
+		});
+
+		this.tabCom.returnEvents((mod, tab) => {
+			if (isModTab(this.router) !== mod) {
+				this.fetchBoth.add(tab);
+				this.setStateOfLiveCollections(true);
+			}
+			return this.allEvents;
+		});
+
 		const search = new URLSearchParams(location.search);
 		this._isModTab = isModTab(this.router);
 		if (search.has('now')) {
+			this.tabCom.destroy();
 			this.liveCollectionTimeStamp = (new Date()).toISOString();
 		}
 		this.initAccountPromise();
@@ -181,7 +201,7 @@ export class AdminModel {
 		this.accountAuths = new ModelSubscriber<string[]>('accountAuths', this.socket, {}, []);
 		this.accountPonies = new ModelSubscriber<PonyIdDateName[]>('accountPonies', this.socket, {}, []);
 		this.accountOrigins = new ModelSubscriber<OriginInfoBase[]>('accountOrigins', this.socket, {}, []);
-		const liveCollectionOptions: LiveCollectionOptions<Event> = {
+		this.liveCollectionOptions = {
 			decode: decodeEvent,
 			onUpdated: (added, all) => {
 				if (all.length) {
@@ -198,17 +218,20 @@ export class AdminModel {
 						case 'Mod-Report':
 						case 'Mod-Other':
 							this.modEvents[event.type].unshift(event);
-							if (this.getNotifications(event.type)) {
+							if (this.getNotifications(event.type) && !this.tabCom.isDummy) {
 								notify.push({message: event.message, desc: event.desc});
 							}
 							break;
 						default:
 							this.events.unshift(event);
-							if (this.getNotifications('events')) {
+							if (this.getNotifications('events') && !this.tabCom.isDummy) {
 								notify.push({message: event.message, desc: event.desc});
 							}
 							break;
 					}
+				}
+				if (this.tabCom.isMaster) {
+					this.tabCom.onUpdated(added, all);
 				}
 				this.callUpdated('events', !!added);
 				this.updateTitle();
@@ -230,30 +253,42 @@ export class AdminModel {
 			onDelete: () => this.updateTitle(),
 		};
 
-		this.liveEvents = new LiveCollection<Event>('events', 1000, getId, liveCollectionOptions, this.socket, this.liveCollectionTimeStamp);
-		this.liveModEvents = new LiveCollection<Event>('mods', 1000, getId, liveCollectionOptions, this.socket, this.liveCollectionTimeStamp);
+		this.liveEvents = new LiveCollection<NMMEvent>('events', 1000, getId, this.liveCollectionOptions, this.socket, this.liveCollectionTimeStamp);
+		this.liveModEvents = new LiveCollection<NMMEvent>('mods', 1000, getId, this.liveCollectionOptions, this.socket, this.liveCollectionTimeStamp);
 		if (!this.socket) {
 			this.initialize(true);
 		}
 	}
 
-	switchLiveCollectionIfNeeded(init = false) {
+	setStateOfLiveCollections(init = false) {
 		const currentTab = isModTab(this.router);
 		const update = init || currentTab !== this._isModTab;
 		this._isModTab = currentTab;
 		if (update) {
-			if (isModTab(this.router)) {
-
-				this.liveEvents.stop();
+			if (this.fetchBoth.size && !this.tabCom.isDummy) {
+				this.liveEvents.start();
 				this.liveModEvents.start();
 
-				document.body.style.filter = 'hue-rotate(290deg) saturate(1.5)';
 			} else {
-				this.liveEvents.start();
-				this.liveModEvents.stop();
-
-				document.body.style.filter = '';
+				if (isModTab(this.router)) {
+					if(this.tabCom.isDummy) {
+						this.fetchEventsFromMaster(true);
+					} else {
+						this.liveEvents.stop();
+						this.liveModEvents.start();
+					}
+					document.body.style.filter = 'hue-rotate(290deg) saturate(1.5)';
+				} else {
+					if (this.tabCom.isDummy) {
+						this.fetchEventsFromMaster(true);
+					} else {
+						this.liveEvents.start();
+						this.liveModEvents.stop();
+					}
+					document.body.style.filter = '';
+				}
 			}
+
 			this.updateTitle();
 		}
 	}
@@ -290,6 +325,9 @@ export class AdminModel {
 		return this.socket.isConnected;
 	}
 	get loaded() {
+		if (this.tabCom.isDummy) {
+			return true;
+		}
 		if (this._isModTab) {
 			return this.liveModEvents.finished;
 		} else {
@@ -314,36 +352,62 @@ export class AdminModel {
 				this.account = account;
 				this.updateState();
 				this.resolveAccount(account);
+				this.tabCom.onReady(() => {
+					this.tabCom.returnUpdated(({added, all}) => {
+						this.liveCollectionOptions.onUpdated!(added, all);
+					});
 
-				if (live) {
-					setTimeout(() => {
-						this.router.events.pipe(filter((event => event instanceof NavigationEnd))).subscribe(() => {
-							this.switchLiveCollectionIfNeeded();
-						});
-						this.switchLiveCollectionIfNeeded(true);
-					}, 100);
-					setInterval(() => this.checkDuplicateEntries(), 60 * MINUTE);
-					setInterval(() => {
+					if (live) {
+						setTimeout(() => {
+							this.router.events.pipe(filter((event => event instanceof NavigationEnd))).subscribe(() => {
+								this.setStateOfLiveCollections();
+							});
+							this.setStateOfLiveCollections(true);
+						}, 100);
+						setInterval(() => this.checkDuplicateEntries(), 60 * MINUTE);
+						setInterval(() => {
+							if (this.connected) {
+								this.getCounts().then(counts => this.counts = counts || this.counts);
+							}
+						}, 5 * 1000);
 						if (this.connected) {
 							this.getCounts().then(counts => this.counts = counts || this.counts);
 						}
-					}, 5 * 1000);
-					if (this.connected) {
-						this.getCounts().then(counts => this.counts = counts || this.counts);
 					}
-				}
-				setTimeout(() => {
-					this.canSendNotifications = true;
-				}, SECOND * 5);
+					setTimeout(() => {
+						this.canSendNotifications = true;
+					}, SECOND * 5);
 
-				const checkDate = async  () => {
-					await this.setServerDate();
-					setTimeout(checkDate, MINUTE);
-				};
-				checkDate();
+					const checkDate = async  () => {
+						await this.setServerDate();
+						setTimeout(checkDate, MINUTE);
+					};
+					checkDate();
+				});
 			});
 
 	}
+	private fetchEventsFromMaster(check = false) {
+		if (this.tabCom.isDummy) {
+			if (check) {
+				if (this.events.length && (this.modEvents['Mod-Other'].length || this.modEvents['Mod-Suspicious'].length || this.modEvents['Mod-Report'].length)) {
+					return;
+				}
+			}
+			this.tabCom.fetchEventsFromMaster().then(events => {
+				if (events) {
+					this.events.length = 0;
+					this.modEvents['Mod-Other'].length = 0;
+					this.modEvents['Mod-Report'].length = 0;
+					this.modEvents['Mod-Suspicious'].length = 0;
+					this.liveCollectionOptions.onUpdated!(events, events);
+				} else {
+					this.tabCom.destroy();
+				}
+			}).catch(this.tabCom.destroy);
+		}
+	}
+
 	connectedToSocket() {
 		this.accounts.connected();
 		this.origins.connected();
@@ -369,13 +433,13 @@ export class AdminModel {
 	}
 	getCountsByType(type: 'Mod-Suspicious' | 'Mod-Other' | 'Mod-Report' | 'events') {
 		if (type === 'events') {
-			if (!this.liveEvents.finished) {
+			if (!this.liveEvents.finished || this.tabCom.isDummy) {
 				return this.events.length;
 			} else {
 				return Math.max(this.events.length, this.counts.events.events);
 			}
 		} else {
-			if (this.liveModEvents.finished) {
+			if (this.liveModEvents.finished || this.tabCom.isDummy) {
 				return this.modEvents[type].length;
 			} else {
 				return Math.max(this.modEvents[type].length, this.counts.events[type]);
@@ -385,8 +449,11 @@ export class AdminModel {
 	getModEventsProgress() {
 		const total = this.getCountsByType('Mod-Suspicious') + this.getCountsByType('Mod-Other') + this.getCountsByType('Mod-Report');
 		const current = this.modEvents['Mod-Suspicious'].length + this.modEvents['Mod-Other'].length + this.modEvents['Mod-Report'].length;
+		if (current === total && total === 0 ) {
+			return '';
+		}
 		if (current >= total) {
-			return `${total}`;
+			return `${Math.max(current, total)}`;
 		}
 		const percent = Math.floor(current / total * 100);
 		return `${current}/${total} ${percent}%`;
@@ -394,8 +461,11 @@ export class AdminModel {
 	getEventsProgress() {
 		const total = this.getCountsByType('events');
 		const current = this.events.length;
+		if (current === total && total === 0 ) {
+			return '';
+		}
 		if (current >= total) {
-			return `${total}`;
+			return `${Math.max(current, total)}`;
 		}
 		const percent = Math.floor(current / total * 100);
 		return `${current}/${total} ${percent}%`;
@@ -675,7 +745,7 @@ export class AdminModel {
 		return Promise.all(oldEvents.map(e => this.removeEvent(e._id)));
 	}
 	getEvent(type: EventTypes) {
-		let events: Event[] = [];
+		let events: NMMEvent[] = [];
 		let name = '';
 		switch (type) {
 			case 'Mod-Suspicious':
@@ -706,8 +776,8 @@ export class AdminModel {
 		const dateString = date || moment().toISOString();
 		const dataRaw = await this.server.getAuditLog(dateString);
 		const entries = Object.entries(dataRaw);
-		const events: Partial<Event>[] = [];
-		let event: Partial<Event> = {};
+		const events: Partial<NMMEvent>[] = [];
+		let event: Partial<NMMEvent> = {};
 
 		for (const [id, entry] of entries) {
 			const dataSplit = entry.split('\n');
@@ -749,7 +819,7 @@ export class AdminModel {
 			const dateFirst = (a.createdAt && a.createdAt.getTime()) || 0;
 			const dateSecond = (b.createdAt && b.createdAt.getTime()) || 0;
 			return dateFirst < dateSecond ? 1 : -1;
-		}) as Event[];
+		}) as NMMEvent[];
 		return events;
 	}
 	// state
@@ -947,7 +1017,7 @@ function decodeDate(value: number | undefined, base: string | undefined): Date {
 	}
 }
 
-export function decodeEvent(values: any[], base: BaseValues): Event {
+export function decodeEvent(values: any[], base: BaseValues): NMMEvent {
 	return {
 		_id: values[0],
 		updatedAt: decodeDate(values[1], base.updatedAt!),

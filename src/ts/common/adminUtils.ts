@@ -4,13 +4,14 @@ import { fromNow, toInt, hasFlag, compareDates, removeItem, includes } from './u
 import { DAY } from './constants';
 import {
 	Account, OriginInfo, Document, OriginRef, SupporterFlags, BannedMuted, AccountBase, LogEntry,
-	DuplicateResult, DuplicateBase, Duplicate, Auth, MergeInfo
+	DuplicateResult, DuplicateBase, Duplicate, Auth, MergeInfo, NMMEvent
 } from './adminInterfaces';
 import { hasRole } from './accountUtils';
 import { filterBadWordsPartial } from './swears';
 import { faPlusCircle, faClock, faMinusCircle, faCaretSquareUp, faCaretSquareDown } from '../client/icons';
 import { element, textNode } from '../client/htmlUtils';
 import { SupporterData } from './interfaces';
+import { Router } from '@angular/router';
 
 interface UpdatedAt {
 	updatedAt: Date;
@@ -584,4 +585,50 @@ export function createIdStore() {
 export function getTranslationUrl(text: string) {
 	return `https://translate.google.com/#view=home&op=translate&sl=auto&tl=en&text=${encodeURIComponent(text)}`;
 	// return `https://translate.google.com/#auto/en/${encodeURIComponent(text)}`;
+}
+
+export function isAccountId(id: string) {
+	return id.length === 24 && /^[A-Fa-f0-9]{24}$/.test(id);
+}
+
+export function isModTab(router: Router) {
+	return router.url.startsWith('/mods');
+}
+
+
+export function serializeNMMEvent(event: NMMEvent): string {
+	return JSON.stringify([
+		event._id,
+		event.updatedAt.toString(),
+		event.createdAt ? event.createdAt.toString() : undefined,
+		event.type,
+		event.server,
+		event.message,
+		event.desc,
+		event.count,
+		event.origin,
+		event.account,
+		event.pony,
+		event.sourceAccount,
+		event.deleted,
+	]);
+}
+
+export function deserializeNMMEvent(buffer: string): NMMEvent {
+	const values = JSON.parse(buffer) as any[];
+	return {
+		_id: values[0],
+		updatedAt: new Date(values[1]),
+		createdAt:values[1] ? new Date(values[1]) : undefined,
+		type: values[3],
+		server: values[4],
+		message: values[5],
+		desc: values[6],
+		count: values[7] | 0,
+		origin: values[8],
+		account: values[9],
+		pony: values[10],
+		sourceAccount: values[11],
+		deleted: values[12],
+	};
 }
