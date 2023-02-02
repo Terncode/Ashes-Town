@@ -4310,7 +4310,6 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.tree3(82.3125, 116.75));
 	add(entities.tree3(105.1875, 113.75));
 	addEntities(entities.pine4(108.5, 126.5, 0));
-	addEntities(entities.pine(108.84375, 119.125, 0));
 	addEntities(entities.tree5(79.90625, 118.25, 0));
 	addEntities(entities.tree5(99.21875, 112, 0));
 	addEntities(entities.pine4(87.5, 111.5, 0));
@@ -4323,13 +4322,13 @@ export function createMainMap(world: World): ServerMap {
 	//addWoodenFence(79, 124, 12, false);
 
 	addParkFence(79, 111, 14, false);
-	addParkFence(79, 111, 16, true, true, false);
+	addParkFence(79, 111, 16, true, true, true);
 	addParkFence(110, 111, 19, false, false, true);
-	addParkFence(98, 111, 12, true, true, false);
+	addParkFence(98, 111, 12, true, true, true);
 	addParkFence(79, 127, 3, false);
 	addParkFence(79, 130, 26, true, true, false);
 	addParkFence(107, 130, 3, true, false, false);
-	add(entities.parkFenceEntrance1 (95, 111));
+	add(entities.parkFenceEntrance1(95, 111));
 	add(entities.parkfenceBeamHBroken1(105.125, 130));
 	add(entities.parkfenceBeamHBroken2(106.40625, 130));
 	add(entities.colliderFence(98.1875, 111));

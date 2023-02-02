@@ -5550,24 +5550,40 @@ export const lamppostRight = doodad(n('lamppostRight'), sprites.lamppost_right, 
 export const lamppostLeftShadow = registerMix(n('lamppostLeftShadow'), mixDrawShadow(sprites.lamppost_leftshadow, 0, -4));
 export const lamppostRightShadow = registerMix(n('lamppostRightShadow'), mixDrawShadow(sprites.lamppost_rightshadow, 0, -4));
 
-export const parkFenceEntrance1 = doodad(n('parkFenceEntrance1'), sprites.parkfence_entrance1, 4, 99, 0, mixOrder(4));
+export const parkFenceEntrance1 = registerMix(n('parkFenceEntrance1'),
+	mixDrawSeasonal({
+		summer: { sprite: sprites.parkfence_entrance1, dx: 4, dy: 100, palette: 0 },
+		winter: { sprite: sprites.parkfence_entrance1_winter, dx: 6, dy: 102, palette: 0 },
+	}), mixColliders(collider(-4, -3, 8, 6, true), collider(90, -3, 8, 6, true)));
 export const parkFencePole1 = woodenFencePole(n('parkFencePole1'),
-	sprites.parkfence_pole1, sprites.parkfence_pole1);
+	sprites.parkfence_pole1, sprites.parkfence_pole1_winter);
+export const parkFencePole2 = woodenFencePole(n('parkFencePole2'),
+	sprites.parkfence_pole2, sprites.parkfence_pole2_winter);
+export const parkFencePole3 = woodenFencePole(n('parkFencePole3'),
+	sprites.parkfence_pole3, sprites.parkfence_pole3_winter);
 
 export const parkFenceBeamH1 = woodenFenceBeamH(n('parkFenceBeamH1'),
-	sprites.parkfence_beamh1, sprites.parkfence_beamh1);
+	sprites.parkfence_beamh1, sprites.parkfence_beamh1_winter);
 
 export const parkFenceBeamH2 = woodenFenceBeamH(n('parkFenceBeamH2'),
-	sprites.parkfence_beamh2, sprites.parkfence_beamh2);
+	sprites.parkfence_beamh2, sprites.parkfence_beamh2_winter);
 
 export const parkFenceBeamH3 = woodenFenceBeamH(n('parkFenceBeamH3'),
-	sprites.parkfence_beamh3, sprites.parkfence_beamh3);
+	sprites.parkfence_beamh3, sprites.parkfence_beamh3_winter);
 
 export const parkFenceBeamV1 = woodenFenceBeamV(n('parkFenceBeamV1'),
-	sprites.parkfence_beamv1, sprites.parkfence_beamv1);
+	sprites.parkfence_beamv1, sprites.parkfence_beamv1_winter);
 
-export const parkfenceBeamHBroken1 = doodad(n('parkfenceBeamHBroken1'), sprites.parkfence_beambroken1, 0, 21, 0);
-export const parkfenceBeamHBroken2 = doodad(n('parkfenceBeamHBroken2'), sprites.parkfence_beambroken2, 0, 21, 0);
+export const parkfenceBeamHBroken1 = registerMix(n('parkfenceBeamHBroken1'),
+	mixDrawSeasonal({
+		summer: { sprite: sprites.parkfence_beambroken1, dx: 0, dy: 21, palette: 0 },
+		winter: { sprite: sprites.parkfence_beambroken1_winter, dx: 0, dy: 24, palette: 0 },
+	}));
+export const parkfenceBeamHBroken2 = registerMix(n('parkfenceBeamHBroken2'),
+	mixDrawSeasonal({
+		summer: { sprite: sprites.parkfence_beambroken2, dx: 0, dy: 21, palette: 0 },
+		winter: { sprite: sprites.parkfence_beambroken2_winter, dx: 0, dy: 24, palette: 0 },
+	}));
 
 //boats rental
 export const buildingDock = doodad(n('buildingDock'), sprites.building_dock_dock, 73, 64, 0);

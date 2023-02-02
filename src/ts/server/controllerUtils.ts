@@ -272,11 +272,9 @@ export function createHoverVoid(world: World, map: ServerMap) {
 
 export function createParkFenceMaker(world: World, map: ServerMap) {
 	return createFenceMaker(world, map, 1, [
-		//		...repeat(2, entities.woodenFencePole1),
-		//		...repeat(2, entities.woodenFencePole2),
-		//		...repeat(2, entities.woodenFencePole3),
-		//		...repeat(2, entities.woodenFencePole4),
-		entities.parkFencePole1,
+		...repeat(7, entities.parkFencePole1),
+		...repeat(4, entities.parkFencePole3),
+		entities.parkFencePole2,
 	], [
 		...repeat(1, entities.parkFenceBeamH2),
 		...repeat(1, entities.parkFenceBeamH3),
