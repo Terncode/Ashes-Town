@@ -2197,8 +2197,7 @@ function woodenFencePole(name: string, sprite: PaletteRenderable, spriteWinter: 
 			winter: { sprite: spriteWinter, dx: 4, dy: 26, palette: 0 },
 		}),
 		mixColliderRect(-4, -3, 8, 6, woodenFenceTall),
-		woodenFenceMinimap,
-		mixOrder(1));
+		woodenFenceMinimap);
 }
 
 function woodenFenceBeamH(name: string, sprite: PaletteRenderable, spriteWinter: PaletteRenderable) {
@@ -2208,7 +2207,7 @@ function woodenFenceBeamH(name: string, sprite: PaletteRenderable, spriteWinter:
 			winter: { sprite: spriteWinter, dx: 12, dy: 23, palette: 0 },
 		}),
 		mixColliderRect(-12, -3, 24, 6, woodenFenceTall),
-		woodenFenceMinimap);
+		woodenFenceMinimap, mixOrder(1));
 }
 
 function woodenFenceBeamV(name: string, sprite: PaletteRenderable, spriteWinter: PaletteRenderable) {
@@ -5404,10 +5403,10 @@ export const saloonhorns = doodad(n('saloonhorns'), sprites.saloon_horns, 26, 60
 export const cabinetglass1 = doodad(n('cabinetglass1'), sprites.glass_cabinetglass1, 18, 38, 0, mixOrder(1));
 export const cabinetglass2 = doodad(n('cabinetglass2'), sprites.glass_cabinetglass2, 20, 53, 0, mixOrder(3));
 export const cabinetglass2ruined1 = doodad(n('cabinetglass2ruined1'), sprites.glass_saloonruined1, 20, 53, 0, mixOrder(3));
-export const drinksshelf = doodad(n('drinksshelf'), sprites.saloon_drinksshelf, 26, 62, 0);
-export const drinksshelflower = doodad(n('drinksshelflower'), sprites.saloon_drinksshelf, 26, 40, 0,
+export const drinksshelf = doodad(n('drinksshelf'), sprites.saloon_drinksshelf, 27, 62, 0);
+export const drinksshelflower = doodad(n('drinksshelflower'), sprites.saloon_drinksshelf, 27, 40, 0,
 	mixFlags(EntityFlags.Interactive),
-	mixInteract(-32, -68, 160, 50, 3));
+	mixInteract(-33, -68, 160, 50, 3));
 export const saloonsofa4 = doodad(n('saloonsofa4'), sprites.sofa$sofaseat_sofaseatLeft, 0, 3, 0, mixFlags(EntityFlags.StaticY));
 export const saloonsofa5 = doodad(n('saloonsofa5'), sprites.sofa$sofaseat_sofaseatRight, 0, 3, 0, mixFlags(EntityFlags.StaticY));
 export const saloonsofaback = doodad(n('saloonsofaback'), sprites.sofa$sofaseat_sofaseatBack, 3, 90, 0, mixColliderRect(-7, -62, 20, 64, true), mixFlags(EntityFlags.StaticY));

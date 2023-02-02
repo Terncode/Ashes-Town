@@ -450,7 +450,7 @@ export function createSaloonMap(world: World): ServerMap {
 
 	add(entities.cabinetglass2(26.875, 14.625));
 
-	add(entities.saloonCabinetHigh(11.90625, 4.25));
+	add(entities.saloonCabinetHigh(11.875, 4.25));
 	add(entities.saloonCabinetHigh(18.09375, 4.25));
 
 	add(entities.collider3x1nofly(11.21875, 5.417));
