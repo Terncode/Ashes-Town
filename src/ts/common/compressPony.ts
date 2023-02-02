@@ -34,6 +34,7 @@ interface FieldDefinition<T> {
 	default?: T;
 	omit?: (info: PonyInfoBase<any, SpriteSet<any>>) => boolean;
 	dontSave?: boolean;
+	skipFirstPatternColor?: boolean;
 }
 
 interface SetDefinition extends FieldDefinition<PrecompressedSet> {
@@ -190,7 +191,7 @@ const setFields: SetDefinition[] = [
 	{ name: 'backLegRight', sets: sprites.backLegs[1]!, preserveOnZero: true, omit: omitBackLegs, skipLastPatternColor: true },
 	// { name: 'backLegRight', sets: sprites.frontLegs[1]!, preserveOnZero: true, omit: info => !info.unlockBackLegs  },
 	{ name: 'sleeveAccessoryRight', sets: sprites.frontLegSleeves[1]!, preserveOnZero: true, omit: info => !info.unlockSleeves },
-	{ name: 'headMarkings', sets: sprites.headMarkings!, allowAlpha: true},
+	{ name: 'extraFaceMarkings', sets: sprites.head1[1]!, allowAlpha: true, preserveOnZero: true },
 ];
 
 const booleanFields: FieldDefinition<boolean>[] = [
@@ -220,6 +221,7 @@ const booleanFields: FieldDefinition<boolean>[] = [
 	{ name: 'unlockSleeves'},
 	{ name: 'matchFrontLegsPatterns'},
 	{ name: 'matchBackLegsPatterns'},
+	{ name: 'hasExtraFaceMarkings'},
 ];
 
 const numberFields: FieldDefinition<number>[] = [

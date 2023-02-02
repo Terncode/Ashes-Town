@@ -73,7 +73,7 @@ export function createDefaultPony(): PonyInfo {
 export function createBasePony(): PonyInfo {
 	return syncLockedPonyInfo({
 		head: spriteSet(0, true, 'ff0000', ['800000', '32cd32', 'da70d6', 'dc143c', '7fffd4']),
-		headMarkings: spriteSet(0, true, 'ff0000'),
+		extraFaceMarkings: spriteSet(0, true, '000000', ['800000', '32cd32', 'da70d6', 'dc143c', '7fffd4', 'ffff00', '0000ff']),
 		nose: spriteSet(0, true, 'ff0000', ['800000', '32cd32', 'da70d6', 'dc143c', '7fffd4']),
 		ears: spriteSet(0, true, 'ff0000'),
 		horn: spriteSet(0, true, 'ff0000'),
@@ -171,6 +171,7 @@ export function createBasePony(): PonyInfo {
 		darkenLockedOutlines: false,
 
 		faceAccAboveMask: false,
+		hasExtraFaceMarkings: false,
 	});
 }
 
@@ -289,6 +290,7 @@ function syncLockedBasePonyInfo<T>(
 	}
 
 	syncLockedSpriteSet<T>(info.head, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
+	syncLockedSpriteSet<T>(info.extraFaceMarkings, customOutlines, fillToOutline);
 	syncLockedSpriteSet<T>(info.nose, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
 	syncLockedSpriteSet<T>(info.ears, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
 	syncLockedSpriteSet<T>(info.horn, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
@@ -558,7 +560,7 @@ export function toPaletteGeneric<T>(
 	return {
 		body: toSet(defaultSet, sprites.body[1]),
 		head: toSet(info.head || defaultSet, sprites.head0[1]),
-		/*    */ headMarkings: toSet(info.headMarkings || defaultSet, sprites.headMarkings0),
+		/*    */ extraFaceMarkings: toSet(info.extraFaceMarkings || defaultSet, sprites.head0[1]),
 		nose: toSet(info.nose, sprites.noses[0]),
 		ears: toSet(info.ears || defaultSet, sprites.ears),
 		horn: toSet(info.horn, sprites.horns),
@@ -680,6 +682,7 @@ export function toPaletteGeneric<T>(
 		waterPalette: manager.addArray(sprites.pony_wake_1.palette),
 
 		faceAccAboveMask: info.faceAccAboveMask,
+		hasExtraFaceMarkings: info.hasExtraFaceMarkings,
 	};
 }
 

@@ -202,10 +202,6 @@ export const charFacePattern = definedLocalization.define({
 	default: 'Markings',
 	ru: 'Лицо',
 });
-export const charFaceMarkings = definedLocalization.define({
-	default: 'Second face marking',
-	// ru: '',
-});
 
 export const charFacialHair = definedLocalization.define({
 	default: 'Facial hair',
@@ -484,6 +480,10 @@ export const charSleeveRight = definedLocalization.define({
 export const charSameSleeves = definedLocalization.define({
 	default: 'Use the same sleeves',
 	ru: 'Исп. одинаковые рукава',
+});
+export const charExtraPattern = definedLocalization.define({
+	default: 'Extra pattern',
+	ru: 'Дополнительный окрас',
 });
 export const charNoFly = definedLocalization.define({
 	default: 'This wing combination doesn\'t allow you to fly',

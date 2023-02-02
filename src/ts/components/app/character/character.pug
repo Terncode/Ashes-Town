@@ -307,12 +307,14 @@ page-loader(*ngIf="!playing")
 					set-selection(
 						[label]="getLang(lang.charFacePattern)" [base]="coatFill" [set]="info.head" [sets]="heads" [darken]="darken"
 						[onlyPatterns]="true" (change)="changed()")
-					hr
+					.form-group.d-flex.justify-content-center.pt-2
+						custom-checkbox([(checked)]="info.hasExtraFaceMarkings" (change)="changed()")
+							| {{getLang(lang.charExtraPattern)}}
 
-					set-selection(
-						[label]="getLang(lang.charFaceMarkings)" [base]="coatFill" [set]="info.headMarkings" [sets]="headMarkings" [compact]="true" (change)="changed()"
-						 [darken]="darken" allowTransparent="true")
-
+						br
+					set-selection(*ngIf="info.hasExtraFaceMarkings"
+						[label]="getLang(lang.charFacePattern)" [base]="coatFill" [set]="info.extraFaceMarkings" [sets]="heads" [darken]="darken"
+						[onlyPatterns]="true" (change)="changed()" allowTransparent="true")
 					hr
 					.row.form-group
 						label#fangs.col-sm-4.col-form-label {{getLang(lang.charFangs)}}

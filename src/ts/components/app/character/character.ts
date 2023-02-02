@@ -120,7 +120,7 @@ export class Character implements OnInit, OnDestroy {
 	readonly eyesRight: ColorExtraSet = sprites.eyeRight.map(e => e && e[0]).map(eyeSprite);
 	readonly noses = noses;
 	readonly heads = sprites.head1[1];
-	readonly headMarkings = sprites.headMarkings0;
+	readonly extraFaceMarkings = sprites.head1[1];
 	readonly frontLegRight = sprites.frontLegs[1];
 	readonly backLegRight = sprites.backLegs[1];
 	readonly buttMarkState: ButtMarkEditorState = {
