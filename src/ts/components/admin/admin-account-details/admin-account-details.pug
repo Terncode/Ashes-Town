@@ -389,10 +389,8 @@ div(*ngIf="account")
 					h5 Force hidden #[span.text-muted ({{account.hides.length}})]
 
 				.mb-2
-					.mb-1.d-flex.align-items-center(*ngFor="let a of account.hides")
-						account-info-remote([accountId]="a")
-						button.btn.btn-xs.btn-default((click)="unhide(a)" title="Unhide")
-							fa-icon([icon]="unhideIcon" [fixedWidth]="true")
+					admin-account-hides-list([account]="account" [list]="account.hides" (update)="fetchHidden()")
+
 				hr
 
 			//- hides
