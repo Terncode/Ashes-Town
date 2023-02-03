@@ -400,6 +400,12 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 				});
 		}
 	}
+	async unhide(accountId: string) {
+		if(this.account && await customConfirm(this.modal, 'Are you sure that you want to unhide this player?')) {
+			await this.model.removeHide(this.account._id, accountId);
+			this.fetchHidden();
+		}
+	}
 	fetchFriends() {
 		if (this.id) {
 			this.model.getAccountFriends(this.id)

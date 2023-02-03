@@ -70,7 +70,7 @@ import { AlertModalComponent } from '../../client/popups/alert';
 import { PromptModalComponent } from '../../client/popups/prompt';
 import { ConfirmModalComponent } from '../../client/popups/confirm';
 import { SmartNumberInput } from '../shared/smart-number-input/smart-number-input';
-import { AdminAccountHides } from './admin-account-hides/admin-account-hides';
+import { AdminAccountsList } from './admin-account-list/admin-account-list';
 
 const routesCommon: Routes = [
 	{ path: 'accounts', component: AdminAccounts },
@@ -179,7 +179,7 @@ export const routes: Routes = [
 		AdminUserSettings,
 		AdminModsChatLog,
 		AlertModalComponent,
-		AdminAccountHides,
+		AdminAccountsList,
 		PromptModalComponent,
 		ConfirmModalComponent,
 		SmartNumberInput,

@@ -364,12 +364,7 @@ div(*ngIf="account")
 					fa-icon([icon]="syncIcon" [fixedWidth]="true")
 
 			.mb-2
-				.mb-1.d-flex.align-items-center(*ngFor="let a of friends | slice:0:friendsLimit")
-					account-info-remote([accountId]="a")
-					button.btn.btn-xs.btn-default.ml-1((click)="removeFriend(a)" title="Remove friend")
-						fa-icon([icon]="unfriendIcon")
-				a.text-muted(*ngIf="friends && friends.length > friendsLimit" (click)="friendsLimit = 9999999")
-					| more ...
+				admin-account-list([account]="account" [list]="friends" [icon]="unfriendIcon" btnTitle="unfriend" (btnClick)="removeFriend($event)")
 
 			//- supporter invites
 			//- h5 Supporter invites #[span.text-muted ({{invites?.length || 0}})]
@@ -389,7 +384,7 @@ div(*ngIf="account")
 					h5 Force hidden #[span.text-muted ({{account.hides.length}})]
 
 				.mb-2
-					admin-account-hides-list([account]="account" [list]="account.hides" (update)="fetchHidden()")
+					admin-account-list([account]="account" [list]="account.hides" (update)="fetchHidden()")
 
 				hr
 
@@ -400,23 +395,23 @@ div(*ngIf="account")
 					fa-icon([icon]="syncIcon" [fixedWidth]="true")
 
 			.mb-2
-				admin-account-hides-list([account]="account" [list]="hiddenBy" (update)="fetchHidden()")
+				admin-account-list([account]="account" [list]="hiddenBy" [icon]="unhideIcon" btnTitle="unhide" (btnClick)="unhide($event)")
 
 				h5 Hides users #[span.text-muted ({{hidden ? hidden.length : '?'}})]
 			.mb-2
-				admin-account-hides-list([account]="account" [list]="hidden" (update)="fetchHidden()")
+				admin-account-list([account]="account" [list]="hidden" [icon]="unhideIcon" btnTitle="unhide" (btnClick)="unhide($event)")
 
 			//- hides (perma)
 			.d-flex.justify-content-between.align-items-start
 				h5 Perma hidden by #[span.text-muted ({{permaHiddenBy ? permaHiddenBy.length : '?'}})]
 
 			.mb-2
-				admin-account-hides-list([account]="account" [list]="permaHiddenBy" (update)="fetchHidden()")
+				admin-account-list([account]="account" [list]="permaHiddenBy" [icon]="unhideIcon" btnTitle="unhide" (btnClick)="unhide($event)")
 			
 
 				h5 Perma hides users #[span.text-muted ({{permaHidden ? permaHidden.length : '?'}})]
 			.mb-2
-				admin-account-hides-list([account]="account" [list]="permaHidden" (update)="fetchHidden()")
+				admin-account-list([account]="account" [list]="permaHidden" [icon]="unhideIcon" btnTitle="unhide" (btnClick)="unhide($event)")
 		
 
 			hr
@@ -428,21 +423,13 @@ div(*ngIf="account")
 					fa-icon([icon]="syncIcon" [fixedWidth]="true")
 
 			.mb-2
-				.mb-1.d-flex.align-items-center(*ngFor="let a of ignoredBy | slice:0:ignoredByLimit")
-					account-info-remote([accountId]="a")
-					button.btn.btn-xs.btn-default.ml-1((click)="removeIgnore(a, account._id)" title="Remove ignore")
-						fa-icon([icon]="trashIcon")
-				a.text-muted(*ngIf="ignoredBy && ignoredBy.length > ignoredByLimit" (click)="ignoredByLimit = 9999999")
-					| more ...
+				admin-account-list([account]="account" [list]="ignoredBy" [icon]="trashIcon" btnTitle="Remove ignore" (btnClick)="removeIgnore(a, account._id)")
+			
 
 			h5 Ignores users #[span.text-muted ({{ignores ? ignores.length : '?'}})]
 			.mb-2
-				.mb-1.d-flex.align-items-center(*ngFor="let a of ignores | slice:0:ignoresLimit")
-					account-info-remote([accountId]="a")
-					button.btn.btn-xs.btn-default.ml-1((click)="removeIgnore(account._id, a)" title="Remove ignore")
-						fa-icon([icon]="trashIcon")
-				a.text-muted(*ngIf="ignores && ignores.length > ignoresLimit" (click)="ignoresLimit = 9999999")
-					| more ...
+				admin-account-list([account]="account" [list]="ignores" [icon]="trashIcon" btnTitle="Remove ignore" (btnClick)="removeIgnore(account._id, a)")
+
 
 		.col-md-3
 			//- emails

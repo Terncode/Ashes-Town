@@ -1,0 +1,5 @@
+virtual-list.virtual-list([itemSize]="21")
+	.mb-1.d-flex.align-items-center.virtual-item(*virtualFor="let id of list")
+		button.btn.btn-xs.btn-default.m-2((click)="click(id)" title="btnTitle || ''")
+				fa-icon([icon]="icon" [fixedWidth]="true")
+		account-info-remote([accountId]="id" [popoverPlacement]="right" [adaptivePosition]="false")
