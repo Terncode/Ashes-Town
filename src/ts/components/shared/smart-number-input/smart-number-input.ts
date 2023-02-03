@@ -1,0 +1,169 @@
+import { Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { createMeasureText } from '../../../client/htmlUtils';
+import { fixStringForCalculation, calculateMathExpression, canEvaluateMathExpression } from '../../../common/mathExpressionProcessor';
+import { clamp } from '../../../common/utils';
+import { faArrowDown, faArrowUp } from '../../../generated/fa-icons';
+
+enum InputStatus {
+	OK,
+	NeedsUpdating,
+	Errored
+}
+
+@Component({
+	selector: 'smart-number-input',
+	templateUrl: 'smart-number-input.pug',
+	styleUrls: ['smart-number-input.scss'],
+})
+export class SmartNumberInput implements OnInit {
+	upIcon = faArrowUp;
+	downIcon = faArrowDown;
+
+	readonly fontSize = 16
+	@ViewChild('input', { static: true }) input!: ElementRef<HTMLInputElement>;
+	status = InputStatus.OK;
+	_value = '';
+	private minInputSize = 75;
+	width = this.minInputSize;
+	hasError = false;
+	colors = {
+		[InputStatus.OK]: '',
+		[InputStatus.NeedsUpdating]: '#cee5ff',
+		[InputStatus.Errored]: '#ff0000',
+	}
+
+	measureText: (value: string) => number = (value) =>  value.length * this.fontSize;
+
+	@Input() min = Number.MIN_SAFE_INTEGER;
+	@Input() max = Number.MAX_SAFE_INTEGER;
+	@Input() integer: string | boolean = true;
+	@Input() renderArrows: string | boolean = true;
+	@Input() value = 0;
+	@Output() valueChange = new EventEmitter<number>();
+
+
+	ngOnInit(): void {
+		this.measureText = createMeasureText(this.input.nativeElement);
+		this.input.nativeElement.value = this._value = this.value.toString();
+		this.resizeInput();
+	}
+
+	get renderButtons() {
+		return typeof this.renderArrows === 'boolean' ? this.renderArrows : this.renderArrows === 'true';
+	}
+
+	get actualValue() {
+		return this.value;
+	}
+	set actualValue(value: number) {
+		value = clamp(value, this.min, this.max);
+		if (!this.floats) {
+			value = Math.round(value);
+		}
+		const diff = this.value !== value;
+
+		this.value = value;
+		if (diff) {
+			this.valueChange.emit(value);
+		}
+	}
+
+	get floats() {
+		return typeof this.integer === 'boolean' ? !this.integer : this.integer !== 'true';
+	}
+
+	onBlur() {
+		this.trigger();
+	}
+
+	onKeyDown(event: KeyboardEvent) {
+		switch (event.key.toLowerCase()) {
+			case 'arrowup':
+			case 'arrowdown':
+				event.preventDefault();
+				break;
+			default:
+				break;
+		}
+	}
+
+	onKeyUp(key: string) {
+		this.hasError = false;
+		switch (key.toLowerCase()) {
+			case 'enter':
+				this.trigger();
+				break;
+			case 'arrowup':
+				this.trigger();
+				this.incrementDecrement(true);
+				break;
+			case 'arrowdown':
+				this.trigger();
+				this.incrementDecrement(false);
+				break;
+			default:
+				break;
+		}
+	}
+
+	incrementDecrement(increment: boolean) {
+		if(this.status === InputStatus.OK) {
+			if (increment) {
+				this.actualValue++;
+			} else {
+				this.actualValue--;
+			}
+			this.input.nativeElement.value = this._value = this.actualValue.toString();
+		}
+	}
+
+	trigger() {
+		try {
+			const number = calculateMathExpression(this._value);
+
+			this.actualValue = number;
+			this._value = this.actualValue.toString();
+			this.status = InputStatus.OK;
+			this.input.nativeElement.value = this._value;
+		} catch (error) {
+			this.hasError = true;
+			this.status = InputStatus.Errored;
+		}
+	}
+
+	inputChanged(value: string) {
+		value = value || '0';
+		this._value = fixStringForCalculation(value);
+		if (!canEvaluateMathExpression(this._value)) {
+			this.actualValue = parseFloat(this._value);
+		}
+		this.updateStatus();
+		this.resizeInput();
+		return this._value;
+	}
+
+	resizeInput() {
+		const padding = this.fontSize;
+		const size = this.measureText(this._value) + padding;
+		this.width = clamp(size, this.minInputSize, padding * 0xFF );
+	}
+
+	getStyle() {
+		const color = this.colors[this.status];
+		return {
+			width: `${this.width}px`,
+			border: color ? `3px solid ${color}` : '',
+			outlineColor: color,
+		};
+	}
+
+	private updateStatus() {
+		if (!this.hasError) {
+			if (this._value.length !== 0 && canEvaluateMathExpression(this._value)) {
+				this.status = InputStatus.NeedsUpdating;
+			} else {
+				this.status = InputStatus.OK;
+			}
+		}
+	}
+}

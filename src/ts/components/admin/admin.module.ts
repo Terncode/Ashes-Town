@@ -69,6 +69,7 @@ import { AdminModsChatLog } from './admin-mods-chatlog/admin-mods-chatlog';
 import { AlertModalComponent } from '../../client/popups/alert';
 import { PromptModalComponent } from '../../client/popups/prompt';
 import { ConfirmModalComponent } from '../../client/popups/confirm';
+import { SmartNumberInput } from '../shared/smart-number-input/smart-number-input';
 
 const routesCommon: Routes = [
 	{ path: 'accounts', component: AdminAccounts },
@@ -179,6 +180,7 @@ export const routes: Routes = [
 		AlertModalComponent,
 		PromptModalComponent,
 		ConfirmModalComponent,
+		SmartNumberInput,
 	],
 	providers: [
 		ErrorReporter,

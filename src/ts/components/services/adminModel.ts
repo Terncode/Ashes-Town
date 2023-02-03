@@ -656,7 +656,7 @@ export class AdminModel {
 	setAccountCounter(accountId: string, name: keyof AccountCounters, value: number) {
 		return this.checkError(this.server.updateAccountCounter(accountId, name, value));
 	}
-	setCounter(accountId: string, name: string, value: number) {
+	setCounter(accountId: string, name: string, value: number | number[]) {
 		return this.checkError(this.server.updateCounter(accountId, name, value));
 	}
 	updateAccount(accountId: string, update: Partial<Account>) {
