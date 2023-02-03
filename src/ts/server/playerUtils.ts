@@ -48,9 +48,9 @@ import { validateItem } from './controllerUtils';
 import { lAllToysUnlockedOnGiftOpen, lDeathAlcoholOverdose, lDeathMintAlsOverdose, lDeathOutOfHealth, lNotFeelingGood } from './localization/langMisc';
 import { encodeInventory } from '../common/encoders/inventoryEncoder';
 import { removeFromRegion } from './regionUtils';
-import { hasToyUnlocked2, holdToy, unholdToy, unlockToy2 } from './toys';
 import { SelfCleaningStringSet } from '../common/utilClasses';
-import { Toy, toys } from '../common/toys';
+import { hasToyUnlocked2, Toy, toys, unlockToy2 } from '../common/toys';
+import { holdToy, unholdToy } from './toysServer';
 
 export function isMutedOrShadowed(client: IClient) {
 	return client.shadowed || isMuted(client.account);

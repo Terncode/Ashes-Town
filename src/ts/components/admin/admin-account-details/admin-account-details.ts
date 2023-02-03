@@ -11,24 +11,36 @@ import { AdminModel } from '../../services/adminModel';
 import {
 	faCog, faSync, faLanguage, faTrash, faGlobe, faTerminal, faSpinner,
 	faIdBadge, faEnvelope, faFont, faCompressArrowsAlt, faComment, faSignOutAlt, faUsers, faCheckCircle,
-	faDatabase, faCopy, faCalendar, faExclamationCircle, faPlus, faMinus, faGlasses
+	faDatabase, faCopy, faCalendar, faExclamationCircle, faPlus, faMinus, faGlasses, faLock, faUnlock
 } from '../../../client/icons';
 import { flagsToString, includes, flatten, removeItem, writeClipboard, cloneDeep } from '../../../common/utils';
-import { CreateInventoryItem, Subscription } from '../../../common/interfaces';
+import { CreateInventoryItem, Subscription, ToyButtonAction } from '../../../common/interfaces';
 import { showTextInNewTab } from '../../../client/htmlUtils';
 import { INVENTORY_ROW_SIZE, MIN_ADULT_AGE, SECOND } from '../../../common/constants';
 import { InventoryItem, InventoryObject } from '../../../common/interfaces';
 import { emptyInventory, getInventoryItemById, inventoryItems, isOverStack } from '../../../common/inventory';
-import { getItemButton, getMaxDurability } from '../../../client/buttonActions';
+import { getItemButton, getMaxDurability, toyButtonAction } from '../../../client/buttonActions';
 import { loadAndInitSpriteSheets } from '../../../client/spriteUtils';
 import { ReleaseMove } from '../../shared/inventory-item-slot/inventory-item-slot';
 import { customPrompt } from '../../../client/popups/prompt';
 import { BsModalService } from 'ngx-bootstrap/modal';
 import { customConfirm } from '../../../client/popups/confirm';
+import { convertToysToNewFormat, hasToyUnlocked2, Toy, toys, unlockToy2 } from '../../../common/toys';
+import { DefinedLocalization } from '../../../common/localization';
+import { initializeToys } from '../../../client/ponyDraw';
+import { mockPaletteManager } from '../../../common/ponyInfo';
+import { redrawActionButtons } from '../../../client/game';
 
 const defaultLimit = 15;
 const defaultDuplicatesLimit = 10;
 const year = (new Date()).getFullYear();
+
+interface ToyObj {
+		toy: Toy,
+		name: string,
+		action: ToyButtonAction,
+		unlocked: boolean,
+}
 
 @Component({
 	selector: 'admin-account-details',
@@ -38,6 +50,8 @@ const year = (new Date()).getFullYear();
 export class AdminAccountDetails implements OnInit, OnDestroy {
 	readonly cogIcon = faCog;
 	readonly syncIcon = faSync;
+	readonly lockIcon = faLock;
+	readonly unlockIcon = faUnlock;
 	readonly langIcon = faLanguage;
 	readonly trashIcon = faTrash;
 	readonly glassesIcon = faGlasses;
@@ -87,6 +101,12 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 	auths: string[] = [];
 	origins: OriginInfoBase[] = [];
 	counters: { key: string; value: any; }[] = [];
+	toys: {
+		toy: Toy,
+		name: string,
+		action: ToyButtonAction,
+		unlocked: boolean,
+	}[] = [];
 	authLimit = defaultLimit;
 	emailLimit = defaultLimit;
 	loadingDuplicates = false;
@@ -106,6 +126,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 	copyToolTip = '';
 	inventories: CreateInventoryItem[] = [];
 	adminStorage: InventoryItem[][] = [];
+	showToys = false;
 	private id?: string;
 	private aroundMap = new Map<string, AroundEntry[]>();
 	private duplicatesLimits = new Map<string, number>();
@@ -166,7 +187,9 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 			this.update();
 		});
 
-		loadAndInitSpriteSheets();
+		loadAndInitSpriteSheets().then(() => {
+			initializeToys(mockPaletteManager);
+		});
 
 		this.model.updated = () => this.update();
 		this.update();
@@ -199,6 +222,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 		this.auths = [];
 		this.origins = [];
 		this.counters = [];
+		this.toys = [];
 
 		this.friends = undefined;
 		this.hidden = undefined;
@@ -256,15 +280,78 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 				});
 		}
 	}
-	refreshDetails() {
-		function createCounter(key: string, value: any) {
-			if (key === 'toys') {
-				if (Array.isArray(value)) {
-					value = value.map(v => (v >>> 0).toString(2).padStart(32, '0')).reverse().join('');
-				} else {
-					value = (value >>> 0).toString(2).padStart(32, '0');
+	async addCounter() {
+		const counterName = await customPrompt(this.modal,'Name counter name');
+		if (counterName) {
+			if (this.counters.some(c => c.key.toLowerCase() === counterName.toLowerCase())) {
+				await customPrompt(this.modal, `Counter ${counterName} already exist!`);
+			} else {
+				const counters = {
+					key: counterName,
+					value: 0,
+				};
+				this.counters.push(counters);
+				this.setCounter(counters);
+			}
+		}
+	}
+	createToys(value: number | number[]) {
+		this.toys = [];
+		for (const toy of toys) {
+			const defaultName = DefinedLocalization.getDefault(toy.localized);
+			this.toys.push({
+				toy,
+				name: defaultName,
+				action: toyButtonAction(DefinedLocalization.getDefault(toy.localized), toy.index),
+				unlocked: hasToyUnlocked2(toy, value)
+			});
+		}
+		this.redrawToys();
+	}
+	toggleToys() {
+		this.showToys = !this.showToys;
+		this.redrawToys();
+	}
+	redrawToys() {
+		if (this.showToys) {
+			requestAnimationFrame(() => {
+				redrawActionButtons(true);
+			});
+		}
+	}
+
+	getToyStyle(toy: ToyObj) {
+		return {
+			filter: toy.unlocked ? '' : 'grayscale(1)'
+		};
+	}
+	getIcon(toy: ToyObj) {
+		return toy.unlocked ? this.unlockIcon : this.lockIcon;
+	}
+	toggleUnlockToy(toy: ToyObj) {
+		toy.unlocked = !toy.unlocked;
+	}
+	updateToys() {
+		if (this.account) {
+			const toyArray = convertToysToNewFormat(0);
+			for (const toyDef of this.toys) {
+				if (toyDef.unlocked) {
+					unlockToy2(toyDef.toy, toyArray);
 				}
 			}
+			this.model.setCounter(this.account._id, 'toys', toyArray)
+				.then(() => this.refresh());
+		}
+	}
+	refreshDetails() {
+		function createCounter(key: string, value: any) {
+			// if (key === 'toys') {
+			// 	if (Array.isArray(value)) {
+			// 		value = value.map(v => (v >>> 0).toString(2).padStart(32, '0')).reverse().join('');
+			// 	} else {
+			// 		value = (value >>> 0).toString(2).padStart(32, '0');
+			// 	}
+			// }
 
 			return { key, value };
 		}
@@ -281,7 +368,8 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 							...details.invitesReceived!.map(i => ({ ...i, type: 'recv' })),
 						];
 						const state = details.state as any;
-						this.counters = Object.keys(state).map(key => createCounter(key, state[key]));
+						this.createToys(state.toys);
+						this.counters = Object.keys(state).filter(e => e !== 'toys').map(key => createCounter(key, state[key]));
 					}
 				});
 		}
@@ -660,18 +748,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 			}
 		}
 	}
-	decrementCounter(counter: { key: string; value: number; }) {
-		if (this.account) {
-			if (counter.value > 0) {
-				counter.value--;
-			}
-		}
-	}
-	incrementCounter(counter: { key: string; value: number; }) {
-		if (this.account) {
-			counter.value++;
-		}
-	}
+
 	setCounter(counter: { key: string; value: number; }) {
 		if (this.account) {
 			let number = counter.value;

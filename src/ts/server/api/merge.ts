@@ -13,8 +13,8 @@ import {
 } from '../../common/adminInterfaces';
 import { kickFromAllServers } from './admin';
 import { InventoryItem, InventoryObject } from '../../common/interfaces';
-import { convertToysToNewFormat } from '../toys';
 import { addOneItemToInventory, cloneInventory, emptyInventory } from '../../common/inventory';
+import { convertToysToNewFormat } from '../../common/toys';
 
 function mergeBan(a: number | undefined, b: number | undefined): number {
 	return (a === -1 || b === -1) ? -1 : Math.max(a || 0, b || 0);
@@ -298,8 +298,6 @@ export async function split(
 		...(split.hides || []).map(hide => ({ source: unmerge._id, target: hide.id, name: hide.name, date: new Date(hide.date) }))
 	]);
 
-	
-	
 	// other
 
 	if (mergeId) {

@@ -40,6 +40,8 @@ import { removeFriend, addFriend } from './accountUtils';
 import { createReporter } from './reporter';
 import { getInventoryItemById, getInventorySlotsCount } from '../common/inventory';
 import { supporterData } from '../common/adminUtils';
+import { convertToysToNewFormat, hasToyUnlocked2, Toy, toys } from '../common/toys';
+import { DefinedLocalization } from '../common/localization';
 
 @Socket({
 	id: 'admin',
@@ -542,11 +544,43 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 		this.auditLog('Counter update', `${name} ${oldValue} -> ${value}`, accountId);
 	}
 	@Method({ promise: true })
-	async updateCounter(accountId: string, name: keyof AccountState, value: number) {
+	async updateCounter(accountId: string, name: keyof AccountState, value: number | number[]) {
 		const account = await findAccount(accountId);
-		const oldValue = (account && account.state && account.state[name]) || 0;
-		await updateCounter(accountId, name, value);
-		this.auditLog('State counter update', `${name} ${oldValue} -> ${value}`, accountId);
+		if (Array.isArray(value)) {
+			if (name === 'toys') {
+				const accountToys = convertToysToNewFormat((account && account.state && account.state[name]) || 0);
+				const unlockedToys: Toy[] = [];
+				const lockedToys: Toy[] = [];
+				for (const toy of toys) {
+					const unlocked = hasToyUnlocked2(toy, value);
+					if (hasToyUnlocked2(toy, accountToys) !== unlocked) {
+						if (unlocked) {
+							unlockedToys.push(toy);
+						} else {
+							lockedToys.push(toy);
+						}
+					}
+				}
+				const stringBuilder: string[] = [];
+				for (const toy of unlockedToys) {
+					stringBuilder.push(`[UNLOCKED] [${toy.index}] ${DefinedLocalization.getDefault(toy.localized)}`);
+				}
+				for (const toy of lockedToys) {
+					stringBuilder.push(`[LOCKED] [${toy.index}] ${DefinedLocalization.getDefault(toy.localized)}`);
+				}
+				await updateCounter(accountId, name, value);
+				this.auditLog('Toy unlocks', `${stringBuilder.join('\n')}`, accountId);
+			} else {
+				throw new Error(`Provided array object ${name}`);
+			}
+		} else {
+			if (name === 'toys') {
+				throw new Error('provided toy number');
+			}
+			const oldValue = (account && account.state && account.state[name]) || 0;
+			await updateCounter(accountId, name, value);
+			this.auditLog('State counter update', `${name} ${oldValue} -> ${value}`, accountId);
+		}
 	}
 	@Method({ promise: true })
 	async mergeAccounts(accountId: string, withId: string) {

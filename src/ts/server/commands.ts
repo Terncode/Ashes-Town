@@ -46,8 +46,8 @@ import { inventoryStoreHoldableItem } from './inventoryServerUtils';
 import { inventoryItems } from '../common/inventory';
 import { InventoriesHandler } from './inventoriesHandler';
 import { clearMap, deserializeMap, SerializedMap, serializeMap, serializeMapIgnore } from './mapSaving';
-import { getCollectedToysCount, hasToyUnlocked, toysCount } from './toys';
-import { toys } from '../common/toys';
+import { hasToyUnlocked, toys, toysCount } from '../common/toys';
+import { getCollectedToysCount } from './toysServer';
 
 export interface CommandContext {
 	world: World;

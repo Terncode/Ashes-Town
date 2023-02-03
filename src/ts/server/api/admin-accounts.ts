@@ -51,7 +51,7 @@ export function updateAccountCounter(accountId: string, counter: keyof AccountCo
 	return updateAccountAndNotify(accountId, { [`counters.${counter}`]: value });
 }
 
-export async function updateCounter(accountId: string, name: string, value: number) {
+export async function updateCounter(accountId: string, name: string, value: number | number[]) {
 	await updateAccount(accountId, { [`state.${name}`]: value });
 	await accountChanged(accountId);
 }

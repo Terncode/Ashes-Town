@@ -92,21 +92,32 @@ div(*ngIf="account")
 			.d-flex.justify-content-between.align-items-start
 				h5 Counters
 				div
+					button.btn.btn-xs.btn-default.ml-1((click)="addCounter()" title="Add counter")
+						fa-icon([icon]="plusIcon" [fixedWidth]="true")
 					button.btn.btn-xs.btn-default.ml-1((click)="refreshDetails()" title="Refresh account details")
 						fa-icon([icon]="syncIcon" [fixedWidth]="true")
 			.mb-2
 				div(*ngFor="let counter of counters")
-					span.text-muted {{counter.key}}:
-	
-					input.form-control.form-control-sm.admin-search(*ngIf="counter.key !== 'toys'" type="number" [(ngModel)]="counter.value")
-					span.ml-1(*ngIf="counter.key === 'toys'") {{counter.value}}
-					button.btn.btn-xs.btn-default.ml-1(*ngIf="counter.key !== 'toys'" (click)="decrementCounter(counter)")
-						fa-icon([icon]="minusIcon")
-					button.btn.btn-xs.btn-default.ml-1(*ngIf="counter.key !== 'toys'" (click)="incrementCounter(counter)")
-						fa-icon([icon]="plusIcon")
-					button.btn.btn-xs.btn-default.ml-1(*ngIf="counter.key !== 'toys'" (click)="setCounter(counter)")
-						| set
-
+					span.text-muted.d-inline.mr-2 {{ counter.key }}:
+						smart-number-input([(value)]="counter.value" min="0" max="2147483647" integer="true")
+						button.btn.btn-sm.btn-default.ml-2((click)="setCounter(counter)")
+							| set
+			div 
+				span.text-muted.mr-2 toys:
+					button.btn.btn-xs.btn-default.ml-2((click)="toggleToys()")
+						| {{ showToys ? "Hide toys" : "Show toys" }}
+					div.toy-flex-box(*ngIf="showToys")
+						div.m-1(*ngFor="let toy of toys")
+							.abs
+								fa-icon.lock-icon([icon]="getIcon(toy)" [fixedWidth]="true")
+							action-button( 
+							[tooltip]="toy.name" 
+							[action]="toy.action"
+							[ngStyle]="getToyStyle(toy)"
+							(click)="toggleUnlockToy(toy)"
+							)
+					button.btn.btn-xs.btn-default.m-2(*ngIf="showToys" (click)="updateToys()") Update toys
+		
 			.d-flex.justify-content-between.align-items-start
 				h5 Status
 				div

@@ -10,7 +10,6 @@ import { updateEntityOptions } from '../entityUtils';
 import { lToyTraderMessage, lToyTraderMessageHolidaySale } from '../localization/langMaps';
 import { lToFarAwayFromTheTrader } from '../localization/langTrade';
 import { IClient, ServerMap } from '../serverInterfaces';
-import { hasToyUnlocked, toysCount, unlockToy } from '../toys';
 import { createTrade, removeTrader } from '../trade';
 import { World } from '../world';
 import { createNpc } from './npcUtils/npcUtils';
@@ -184,7 +183,7 @@ function createPrice(toy: Toy, pricing: Pricing) {
 }
 
 export function createNPCPingPong(x: number, y: number, world: World, map: ServerMap) {
-	if (prices.length !== toysCount) {
+	if (prices.length !== toys.toysCount) {
 		throw new Error('Incorrectly specified toys');
 	}
 
@@ -242,7 +241,7 @@ export function createNPCPingPong(x: number, y: number, world: World, map: Serve
 
 		const trades = traderMethods.trader.trades;
 		for (let i = 0; i < trades.length; i++) {
-			if (!hasToyUnlocked(i + 1, collectedToys)) {
+			if (!toys.hasToyUnlocked(i + 1, collectedToys)) {
 				clientAvailableTrades.push({
 					id: trades[i].id,
 					buyPrice: trades[i].buyPrice,
@@ -278,14 +277,14 @@ export function createNPCPingPong(x: number, y: number, world: World, map: Serve
 
 		const collectedToys = client.account.state && client.account.state.toys;
 		const toyType = event.trade.id;
-		if (hasToyUnlocked(toyType, collectedToys)) {
+		if (toys.hasToyUnlocked(toyType, collectedToys)) {
 			event.preventDefault();
 			saySystem(client, client.localization.get(lAlreadyUnlocked));
 			interact(client);
 			return;
 		} else {
 			updateAccountState(client.account, state => {
-				state.toys = unlockToy(toyType, state.toys);
+				state.toys = toys.unlockToy(toyType, state.toys);
 			});
 			const price = prices.find(p => p.toy.index === toyType);
 			const toyName = `(${toyType}) ${client.localization.get(price!.toy.localized)}`;
