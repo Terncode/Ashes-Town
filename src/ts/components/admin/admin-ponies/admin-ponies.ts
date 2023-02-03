@@ -70,7 +70,7 @@ export class AdminPonies implements OnInit {
 		this.fetchPonies(false);
 	}
 	async remove(pony: Character) {
-		if (await customConfirm(this.modalService, 'Are you sure?')) {
+		if (await customConfirm(this.modalService, `Are you sure that you want to remove ${pony.name}[${pony._id}]?`)) {
 			this.model.removePony(pony._id)
 				.then(() => delay(500))
 				.then(() => this.refresh());

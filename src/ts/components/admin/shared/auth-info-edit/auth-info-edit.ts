@@ -38,7 +38,7 @@ export class AuthInfoEdit implements OnDestroy {
 		this.subscription && this.subscription.unsubscribe();
 	}
 	async removeAuth(auth: Auth | undefined) {
-		if (auth && await customConfirm(this.modalService, 'Are you sure?')) {
+		if (auth && await customConfirm(this.modalService, `Are you sure that you want to remove auth\n${auth.provider}: ${auth.name}?`)) {
 			this.model.removeAuth(auth._id);
 		}
 	}

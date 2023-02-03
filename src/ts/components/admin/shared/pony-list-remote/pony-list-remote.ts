@@ -51,7 +51,7 @@ export class PonyListRemote implements OnDestroy {
 		this.subscription && this.subscription.unsubscribe();
 	}
 	async remove(characterId: string) {
-		if (await customConfirm(this.modalService, 'Are you sure?')) {
+		if (await customConfirm(this.modalService, 'Are you sure that you want to remove this pony?')) {
 			this.model.removePony(characterId);
 		}
 	}

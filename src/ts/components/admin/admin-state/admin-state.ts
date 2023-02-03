@@ -98,12 +98,12 @@ export class AdminState {
 	}
 	// updates
 	async notifyOfUpdate(server = '*') {
-		if (await customConfirm(this.modalService, 'Are you sure?')) {
+		if (await customConfirm(this.modalService, 'Are you sure that you want to notify update?')) {
 			this.model.notifyUpdate(server);
 		}
 	}
 	async shutdownServers(server = '*') {
-		if (await customConfirm(this.modalService, 'Are you sure?')) {
+		if (await customConfirm(this.modalService, 'Are you sure that you want to shutdown server?')) {
 			this.model.shutdownServers(server);
 		}
 	}

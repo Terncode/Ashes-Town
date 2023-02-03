@@ -331,7 +331,7 @@ export class ToolsAnimation implements OnInit, OnDestroy {
 	removeAnimation() {
 		const animations = this.animations;
 
-		if (animations.length && confirm('are you sure ?')) {
+		if (animations.length && confirm('are you sure that you want to remove animation?')) {
 			removeItem(animations, this.animation);
 			this.selectAnimation(animations[0]);
 		}

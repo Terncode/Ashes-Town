@@ -406,7 +406,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 		}
 	}
 	async removeFriend(friendId: string) {
-		if (this.id && await customConfirm(this.modal, 'Are you sure ?')) {
+		if (this.id && await customConfirm(this.modal, 'Are you sure that you want to remove friend?')) {
 			this.model.removeFriend(this.id, friendId)
 				.then(() => this.friends && removeItem(this.friends, friendId));
 		}
@@ -550,14 +550,14 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 		}
 	}
 	async merge(accountId: string) {
-		if (this.account &&  await customConfirm(this.modal, 'Are you sure?')) {
+		if (this.account &&  await customConfirm(this.modal, 'Are you sure that you want to merge?')) {
 			this.model.mergeAccounts(this.account._id, accountId)
 				.then(() => remove(this.duplicates || [], d => d.account === accountId))
 				.then(() => this.refresh());
 		}
 	}
 	async remove() {
-		if (this.account && await customConfirm(this.modal, 'Are you sure?')) {
+		if (this.account && await customConfirm(this.modal, `Are you sure you want to remove account\n[${this.account._id}] ${this.account.name}?`)) {
 			this.model.removeAccount(this.account._id);
 		}
 	}
@@ -577,12 +577,12 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 		}
 	}
 	async removePoniesAboveLimit() {
-		if (this.account && await customConfirm(this.modal, 'Are you sure?')) {
+		if (this.account && await customConfirm(this.modal, 'Are you sure that you want to remove ponies above limit?')) {
 			this.model.removePoniesAboveLimit(this.account._id);
 		}
 	}
 	async removeAllPonies() {
-		if (this.account && await customConfirm(this.modal, 'Are you sure?')) {
+		if (this.account && await customConfirm(this.modal, 'Are you sure that you want to remove all ponies?')) {
 			this.model.removeAllPonies(this.account._id);
 		}
 	}
@@ -605,7 +605,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 		}
 	}
 	async removeEmail(email: string) {
-		if (this.account &&  await customConfirm(this.modal, 'Are you sure?')) {
+		if (this.account &&  await customConfirm(this.modal, `Are you sure that you want to remove email\n ${email}?`)) {
 			this.model.removeEmail(this.account._id, email);
 		}
 	}
