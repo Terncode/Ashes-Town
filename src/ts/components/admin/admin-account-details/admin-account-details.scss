@@ -40,12 +40,6 @@ input::-webkit-inner-spin-button {
   margin: 0;
 }
 
-/* Firefox */
-input[type=number] {
-
-  -moz-appearance: textfield;
-}
-
 input{
 	margin: 0 5px;
 	min-width: 5px;

@@ -2,13 +2,13 @@ import { NgZone, Injectable } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { merge, remove, repeat, noop, flatten } from 'lodash';
 import { SocketService, createClientSocket } from 'ag-sockets/dist/browser';
-import { clamp, fromNow, includes, pushUniq, removeItem } from '../../common/utils';
+import { clamp, delay, fromNow, includes, pushUniq, removeItem } from '../../common/utils';
 import { DAY, MINUTE, SECOND } from '../../common/constants';
 import { AccountData, AccountCounters, InventoryObject } from '../../common/interfaces';
 import {
 	Account, Auth, Character, Origin, OriginInfo, NMMEvent, AdminState, UpdateOrigin, AccountFlags, IAdminServerActions,
 	FindPonyQuery, AuthUpdate, ItemCounts, SupporterFlags, GameServerSettings, Settings,
-	AccountState, MergeAccountData, FindAccountQuery, ClearOrignsOptions, OriginInfoBase, PonyIdDateName, Stats, BaseValues, ModsEventTypes as ModEventTypes, WorldPerfStats,
+	AccountState, MergeAccountData, FindAccountQuery, ClearOrignsOptions, OriginInfoBase, PonyIdDateName, Stats, BaseValues, ModsEventTypes as ModEventTypes, WorldPerfStats, CharacterStateEx,
 } from '../../common/adminInterfaces';
 import { ClientAdminActions } from '../../client/clientAdminActions';
 import { LiveCollection, Options as LiveCollectionOptions } from './liveCollection';
@@ -59,6 +59,7 @@ interface AuditLog {
 
 @Injectable({ providedIn: 'root' })
 export class AdminModel {
+	private entities: { type: number, name: string }[] = [];
 	serverTime?: moment.Moment;
 	account?: AccountData;
 	counts: ItemCounts = {
@@ -703,6 +704,21 @@ export class AdminModel {
 	}
 	getServerTime() {
 		return this.checkError(this.server.getServerTime());
+	}
+	updateCharacterState(characterId: string, accountId: string, state: Partial<CharacterStateEx>) {
+		return this.checkError(this.server.updateCharacterState(characterId, accountId, state));
+	}
+	async getEntityMapping() {
+		if (!this.entities.length) {
+			while (!this.initialized) {
+				await delay(SECOND); // TODO add listener on ready?
+			}
+			const data = await this.checkError(this.server.getEntitiesMapping());
+			if (data) {
+				this.entities = data;
+			}
+		}
+		return this.entities;
 	}
 	private async setServerDate() {
 		if (this.socket.isConnected) {

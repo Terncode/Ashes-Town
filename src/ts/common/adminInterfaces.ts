@@ -1,6 +1,6 @@
 import {
 	PonyInfo, AccountSettings, AccountData, PonyObject, AccountCounters, ServerFeatureFlags, Dict,
-	Subscription, InventoryObject, InventoryItem, SupporterTierFlags
+	Subscription, InventoryObject, InventoryItem, SupporterTierFlags, PonyObjectState
 } from './interfaces';
 import { Language } from './localization';
 import { symPonyInfo } from './symbols';
@@ -134,6 +134,7 @@ export interface InternalApi extends InternalCommonApi {
 	accountStatus(accountId: string): Promise<AccountStatus>;
 	accountAround(accountId: string): Promise<AroundEntry[]>;
 	accountHidden(accountId: string): Promise<HidingStats>;
+	characterStateUpdate(accountId: string, characterId: string, state: Partial<CharacterStateEx>): Promise<void>;
 	getClientData(accountId: string): Promise<Partial<ClientData>>;
 	notifyUpdate(): Promise<void>;
 	cancelUpdate(): Promise<void>;
@@ -143,6 +144,8 @@ export interface InternalApi extends InternalCommonApi {
 	getWorldPerfStats(): Promise<any>;
 	inventoryModifier(accountId: string, modify: boolean, inventory?: InventoryObject): Promise<InventoryObject | undefined>;
 	teleportTo(adminAccountId: string, targetAccountId: string, them: boolean): Promise<void>;
+
+	// debug
 	internalsExpose(selfCorrectActive: boolean,selfCorrectOffline: boolean, selfJoinQueue: boolean): Promise<{
 		active: ClientsMapperData;
 		offline: ClientsMapperData;
@@ -443,9 +446,17 @@ export interface CharacterState {
 	confetti?: number;
 	flags?: CharacterStateFlags;
 	hold?: string;
+
+	// move TODO: move to separate object?
 	drunk?: number;
 	mintAls?: number;
-	health?: number;
+
+	health?: number; // fake
+}
+
+export interface CharacterStateEx extends CharacterState {
+	server: string;
+	effects: { name: string, level: number }[]
 }
 
 export interface CharacterBase<ID> extends TimestampsBase {
@@ -513,6 +524,7 @@ export interface AccountStatus {
 	incognito?: boolean;
 	supportsLetAndConst?: boolean;
 	character?: string;
+	characterId?: string;
 	x?: number;
 	y?: number;
 	userAgent?: string;
@@ -570,6 +582,9 @@ export interface Auth extends AuthBase<string>, Document {
 
 export interface Character extends CharacterBase<string>, Document {
 	[symPonyInfo]?: PonyInfo;
+	states: {
+		[state: string]: PonyObjectState;
+	}
 	deleted?: boolean;
 }
 
@@ -932,6 +947,7 @@ export interface IAdminServerActions {
 	removePony(id: string): Promise<void>;
 	removePoniesAboveLimit(accountId: string): Promise<void>;
 	removeAllPonies(accountId: string): Promise<void>;
+	updateCharacterState(characterId: string, accountId: string, state: Partial<CharacterStateEx>): Promise<void>;
 	// auths
 	getAuth(id: string): Promise<Auth | undefined>;
 	getAuthsForAccount(accountId: string): Promise<Auth[]>;
@@ -986,4 +1002,6 @@ export interface IAdminServerActions {
 	getWorldPerfStats(serverId: string): Promise<any>;
 	teleportTo(accountId: string, them: boolean): Promise<void>;
 	getServerTime(): Promise<{time: string, formatString: string }>;
+	getEntitiesMapping(): Promise<{ name: string, type: number }[]>
+
 }

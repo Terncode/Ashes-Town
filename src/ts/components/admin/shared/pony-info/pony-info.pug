@@ -12,6 +12,6 @@ ng-template(#tooltip)
 				| {{data.hold}}
 
 span.cursor-pointer.badge(
-	[ngClass]="labelClass" [class.deleted]="pony?.deleted" [class.badge-highlight]="highlight" (click)="click()"
+	[ngClass]="labelClass" [class.deleted]="pony?.deleted" [class.badge-highlight]="highlight" [routerLink]="routerLink"
 	[tooltip]="tooltip" (onShown)="onShown()" containerClass="tooltip-pony")
 	| {{pony?.name || '...'}}

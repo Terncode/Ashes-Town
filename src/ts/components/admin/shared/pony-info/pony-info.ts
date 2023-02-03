@@ -4,6 +4,8 @@ import { Character, CharacterFlags } from '../../../../common/adminInterfaces';
 import { isForbiddenName } from '../../../../common/security';
 import { AdminModel } from '../../../services/adminModel';
 import { symPonyInfo } from '../../../../common/symbols';
+import { isModTab } from '../../../../common/adminUtils';
+import { Router } from '@angular/router';
 
 @Component({
 	selector: 'pony-info',
@@ -15,7 +17,7 @@ export class PonyInfo implements OnChanges {
 	@Input() highlight = false;
 	labelClass = 'badge-none';
 	private promise?: Promise<void>;
-	constructor(private model: AdminModel) {
+	constructor(private model: AdminModel, private router: Router) {
 	}
 	get isBadCM() {
 		return !!this.pony && hasFlag(this.pony.flags, CharacterFlags.BadCM);
@@ -40,9 +42,9 @@ export class PonyInfo implements OnChanges {
 	get ponyInfo() {
 		return this.pony?.[symPonyInfo];
 	}
-	click() {
-		console.log(this.pony);
-	}
+	// click() {
+	// 	//console.log(this.pony);
+	// }
 	get state() {
 		return this.pony?.state;
 	}
@@ -54,5 +56,11 @@ export class PonyInfo implements OnChanges {
 			};
 		});
 	}
-
+	get routerLink() {
+		if(this.pony) {
+			return [isModTab(this.router) ? '/mods' : '/admin', 'characters', this.pony!._id];
+		} else {
+			return false;
+		}
+	}
 }

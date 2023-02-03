@@ -71,6 +71,7 @@ import { PromptModalComponent } from '../../client/popups/prompt';
 import { ConfirmModalComponent } from '../../client/popups/confirm';
 import { SmartNumberInput } from '../shared/smart-number-input/smart-number-input';
 import { AdminAccountsList } from './admin-account-list/admin-account-list';
+import { AdminCharacterEditor } from './admin-character-editor/admin-character-editor';
 
 const routesCommon: Routes = [
 	{ path: 'accounts', component: AdminAccounts },
@@ -78,6 +79,7 @@ const routesCommon: Routes = [
 	{ path: 'ponies', component: AdminPonies },
 	{ path: 'origins', component: AdminOrigins },
 	{ path: 'origins/:ip/:country', component: AdminOriginDetails },
+	{ path: 'characters/:id', component: AdminCharacterEditor }
 ];
 
 export const routes: Routes = [
@@ -178,8 +180,9 @@ export const routes: Routes = [
 		AdminApp,
 		AdminUserSettings,
 		AdminModsChatLog,
-		AlertModalComponent,
 		AdminAccountsList,
+		AdminCharacterEditor,
+		AlertModalComponent,
 		PromptModalComponent,
 		ConfirmModalComponent,
 		SmartNumberInput,

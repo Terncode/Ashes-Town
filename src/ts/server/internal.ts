@@ -1,7 +1,7 @@
 import * as request from 'request-promise';
 import { noop, flatMap, uniq } from 'lodash';
 import {
-	InternalGameServerState, ServerStatus, InternalLoginApi, InternalLoginServerState, InternalApi, HidingStats
+	InternalGameServerState, ServerStatus, InternalLoginApi, InternalLoginServerState, InternalApi, HidingStats, CharacterStateEx
 } from '../common/adminInterfaces';
 import { isMod } from '../common/accountUtils';
 import { findById, flatten, delay } from '../common/utils';
@@ -138,10 +138,19 @@ export async function accountChanged(accountId: string) {
 		await mapGameServers(s => {
 			s.api.accountChanged(accountId).catch(noop);
 		});
+	}
+}
+
+export async function characterStateChanged(accountId: string, characterId: string, state: Partial<CharacterStateEx>) {
+	if (args.login || args.admin) {
+		await mapGameServers(s => {
+			s.api.characterStateUpdate(accountId, characterId, state).catch(noop);
+		});
 	} else {
 		await accountChangedHandler(accountId);
 	}
 }
+
 
 export async function accountHidesChanged(accountId: string, hideId: string) {
 	if (args.login || args.admin) {

@@ -557,7 +557,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 		}
 	}
 	async merge(accountId: string) {
-		if (this.account &&  await customConfirm(this.modal, 'Are you sure that you want to merge?')) {
+		if (this.account && await customConfirm(this.modal, 'Are you sure that you want to merge?')) {
 			this.model.mergeAccounts(this.account._id, accountId)
 				.then(() => remove(this.duplicates || [], d => d.account === accountId))
 				.then(() => this.refresh());

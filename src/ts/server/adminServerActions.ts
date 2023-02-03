@@ -7,14 +7,14 @@ import { hasRole } from '../common/accountUtils';
 import {
 	Settings, UpdateOrigin, AccountUpdate, OriginInfo, AccountOrigins, IAdminServerActions, FindPonyQuery,
 	AuthUpdate, PonyCreator, ServerConfig, GameServerSettings, AccountState, AuthDetails, MergeAccountData,
-	FindAccountQuery, AdminCache, ClearOrignsOptions, ModelTypes, Stats
+	FindAccountQuery, AdminCache, ClearOrignsOptions, ModelTypes, Stats, CharacterStateEx, CharacterState
 } from '../common/adminInterfaces';
 import { ClientAdminActions, ClientUpdate } from '../client/clientAdminActions';
 import { AuditLogAction, TokenData } from './serverInterfaces';
 import { toAccountData, toPonyObjectAdmin } from './serverUtils';
 import {
 	IAccount, Account, ICharacter, Character, Auth, checkIfAdmin, ID, findCharacterById, updateAuth, queryAuths,
-	nullToUndefined, findAccount, findFriendIds, removeHides
+	nullToUndefined, findAccount, findFriendIds, removeHides, findCharacter
 } from './db';
 import {
 	updateAccountSafe, setRole, addEmail, removeEmail, removeIgnore, updateAccountCounter, timeoutAccount,
@@ -29,7 +29,7 @@ import {
 import {
 	findPonies, removeCharactersAboveLimit, createCharacter, removeCharacter, assignCharacter, removeAllCharacters
 } from './api/ponies';
-import { accountStatus, accountAround, getServer, getLoginServer, RemovedDocument, accountHidden, getAccountInventory, getClientData, accountChanged, setAccountInventory, accountHidesChanged } from './internal';
+import { accountStatus, accountAround, getServer, getLoginServer, RemovedDocument, accountHidden, getAccountInventory, getClientData, accountChanged, setAccountInventory, accountHidesChanged, characterStateChanged } from './internal';
 import { readAuditLog, system } from './logger';
 import { AdminService } from './services/adminService';
 import { getOriginStats, clearOrigins, removeAllOrigins, removeOrigins, addOrigin, clearOriginsForAccounts } from './api/origins';
@@ -42,6 +42,8 @@ import { getInventoryItemById, getInventorySlotsCount } from '../common/inventor
 import { supporterData } from '../common/adminUtils';
 import { convertToysToNewFormat, hasToyUnlocked2, Toy, toys } from '../common/toys';
 import { DefinedLocalization } from '../common/localization';
+import { getEntityTypesAndNames } from '../common/entities';
+import { updateCharacterState } from './characterUtils';
 
 @Socket({
 	id: 'admin',
@@ -375,9 +377,45 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 		system(account, `Removed all ponies ${this.by()}`);
 		this.auditLog('Remove all ponies', '', account);
 	}
+	@Method({promise: true})
+	async updateCharacterState(characterId: string, accountId: string, state: Partial<CharacterStateEx>) {
+		const character = await findCharacter(characterId, accountId);
+		if (character) {
+			if (character) {
+				if (character.state && state.server && character.state[state.server]) {
+					const allowedModifiers: (keyof CharacterState)[] = ['toy', 'hold', 'drunk', 'mintAls'];
+
+					const changes: string[] = [];
+					const stateChanges: Partial<CharacterStateEx> = {
+						server: state.server
+					};
+
+					for (const key of allowedModifiers) {
+						if (key in state) {
+							if (state[key] !== character.state[state.server]![key]) {
+								const change = `[${key}] ${state[key]} -> ${character.state[state.server]![key]}`;
+								changes.push(change);
+								(character.state[state.server]![key] as any) = state[key];
+								(stateChanges[key] as any) = state[key];
+							}
+						}
+					}
+					if (changes) {
+						await updateCharacterState(characterId, state.server, character.state[state.server]!);
+						characterStateChanged(accountId, characterId, stateChanges);
+
+						this.auditLog('Character state update', changes.join('\n'), accountId, characterId);
+					}
+				} else {
+					throw new Error(`updateCharacterState() Failed! Unable to modify state for server ${state.server}`);
+				}
+			}
+		}
+
+	}
 	// auths
 	@Method({ promise: true })
-	async	getAuth(id: string) {
+	async getAuth(id: string) {
 		return await Auth.findById(id).exec().then(nullToUndefined) as any;
 	}
 	@Method({ promise: true })
@@ -808,9 +846,13 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 		};
 	}
 	@Method({promise: true})
-	async internalsExpose (serverId: string, selfCorrectActive: boolean, selfCorrectOffline: boolean, selfJoinQueue: boolean) {
+	async internalsExpose(serverId: string, selfCorrectActive: boolean, selfCorrectOffline: boolean, selfJoinQueue: boolean) {
 		const server = getServer(serverId);
 		return server.api.internalsExpose(selfCorrectActive, selfCorrectOffline, selfJoinQueue);
+	}
+	@Method({promise: true})
+	async getEntitiesMapping() {
+		return getEntityTypesAndNames();
 	}
 	private async auditLog(action: AuditLogAction, desc?: string, accountId?: string, pony?: string) {
 		let account: IAccount | undefined = undefined;
