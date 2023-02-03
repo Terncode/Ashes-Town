@@ -617,9 +617,11 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 		}
 	}
 
-	removeIgnore(account: string, ignoredAccount: string) {
-		this.model.removeIgnore(account, ignoredAccount)
-			.then(() => this.fetchIgnores());
+	async removeIgnore(account: string, ignoredAccount: string) {
+		if (await customConfirm(this.modal, 'Are you sure that you want to remove ignore?')) {
+			this.model.removeIgnore(account, ignoredAccount)
+				.then(() => this.fetchIgnores());
+		}
 	}
 	highlighCharacter = (char: Character | undefined): boolean => {
 		return !!char && includes(this.ponyNames, char.name.toLowerCase());
