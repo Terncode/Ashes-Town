@@ -11,7 +11,7 @@ import { AdminModel } from '../../services/adminModel';
 import {
 	faCog, faSync, faLanguage, faTrash, faGlobe, faTerminal, faSpinner,
 	faIdBadge, faEnvelope, faFont, faCompressArrowsAlt, faComment, faSignOutAlt, faUsers, faCheckCircle,
-	faDatabase, faCopy, faCalendar, faExclamationCircle, faPlus, faMinus, faGlasses, faLock, faUnlock, faUserMinus
+	faDatabase, faCopy, faCalendar, faExclamationCircle, faPlus, faMinus, faGlasses, faLock, faUnlock, faUserMinus, faEyeSlash
 } from '../../../client/icons';
 import { flagsToString, includes, flatten, removeItem, writeClipboard, cloneDeep } from '../../../common/utils';
 import { CreateInventoryItem, Subscription, ToyButtonAction } from '../../../common/interfaces';
@@ -52,6 +52,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 	readonly syncIcon = faSync;
 	readonly lockIcon = faLock;
 	readonly unlockIcon = faUnlock;
+	readonly unhideIcon = faEyeSlash;
 	readonly langIcon = faLanguage;
 	readonly trashIcon = faTrash;
 	readonly unfriendIcon = faUserMinus;
@@ -609,6 +610,13 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 			this.model.removeEmail(this.account._id, email);
 		}
 	}
+	async unhide(accountId: string) {
+		if(this.account && await customConfirm(this.modal, 'Are you sure that you want to unhide this player?')) {
+			await this.model.removeHide(this.account._id, accountId);
+			this.fetchHidden();
+		}
+	}
+
 	removeIgnore(account: string, ignoredAccount: string) {
 		this.model.removeIgnore(account, ignoredAccount)
 			.then(() => this.fetchIgnores());

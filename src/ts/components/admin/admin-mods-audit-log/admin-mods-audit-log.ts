@@ -64,6 +64,7 @@ const auditLogActions: AuditOptions[] = [
 	'Set alert',
 	'Timeout account',
 	'Toy unlocks',
+	'Unhide',
 ];
 @Component({
 	selector: 'admin-mods-audit-log',

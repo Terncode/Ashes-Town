@@ -485,3 +485,12 @@ export async function addHide(source: ID, target: ID, name: string) {
 		await HideRequest.create({ source, target, name, date: new Date() });
 	}
 }
+
+export async function removeHide(account: IAccount, hideId: string) {
+	await HideRequest.deleteOne({ source: account._id, _id: hideId }).exec();
+}
+
+export async function removeHides(accountId: string, hideId: string) {
+	await HideRequest.deleteOne({ source: accountId, target: hideId }).exec();
+	await HideRequest.deleteOne({ source: hideId, target: accountId }).exec();
+}

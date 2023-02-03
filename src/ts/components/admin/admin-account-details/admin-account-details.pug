@@ -391,7 +391,8 @@ div(*ngIf="account")
 				.mb-2
 					.mb-1.d-flex.align-items-center(*ngFor="let a of account.hides")
 						account-info-remote([accountId]="a")
-
+						button.btn.btn-xs.btn-default((click)="unhide(a)" title="Unhide")
+							fa-icon([icon]="unhideIcon" [fixedWidth]="true")
 				hr
 
 			//- hides
@@ -403,6 +404,8 @@ div(*ngIf="account")
 			.mb-2
 				.mb-1.d-flex.align-items-center(*ngFor="let a of hiddenBy | slice:0:hiddenByLimit")
 					account-info-remote([accountId]="a")
+					button.btn.btn-xs.btn-default((click)="unhide(a)" title="Unhide")
+							fa-icon([icon]="unhideIcon" [fixedWidth]="true")
 				a.text-muted(*ngIf="hiddenBy && hiddenBy.length > hiddenByLimit" (click)="hiddenByLimit = 9999999")
 					| more ...
 
@@ -410,6 +413,8 @@ div(*ngIf="account")
 			.mb-2
 				.mb-1.d-flex.align-items-center(*ngFor="let a of hidden | slice:0:hiddenLimit")
 					account-info-remote([accountId]="a")
+					button.btn.btn-xs.btn-default((click)="unhide(a)" title="Unhide")
+							fa-icon([icon]="unhideIcon" [fixedWidth]="true")
 				a.text-muted(*ngIf="hidden && hidden.length > hiddenLimit" (click)="hiddenLimit = 9999999")
 					| more ...
 
@@ -420,6 +425,9 @@ div(*ngIf="account")
 			.mb-2
 				.mb-1.d-flex.align-items-center(*ngFor="let a of permaHiddenBy | slice:0:permaHiddenByLimit")
 					account-info-remote([accountId]="a")
+					button.btn.btn-xs.btn-default((click)="unhide(a)" title="Unhide")
+							fa-icon([icon]="unhideIcon" [fixedWidth]="true")
+					
 				a.text-muted(*ngIf="permaHiddenBy && permaHiddenBy.length > permaHiddenByLimit" (click)="permaHiddenByLimit = 9999999")
 					| more ...
 
@@ -427,6 +435,8 @@ div(*ngIf="account")
 			.mb-2
 				.mb-1.d-flex.align-items-center(*ngFor="let a of permaHidden | slice:0:permaHiddenLimit")
 					account-info-remote([accountId]="a")
+					button.btn.btn-xs.btn-default((click)="unhide(a)" title="Unhide")
+							fa-icon([icon]="unhideIcon" [fixedWidth]="true")
 				a.text-muted(*ngIf="permaHidden && permaHidden.length > permaHiddenLimit" (click)="permaHiddenLimit = 9999999")
 					| more ...
 

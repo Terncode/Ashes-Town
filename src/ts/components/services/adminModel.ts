@@ -680,6 +680,9 @@ export class AdminModel {
 	addIgnores(accountId: string, ignores: string[]) {
 		return this.checkError(this.server.addIgnores(accountId, ignores));
 	}
+	removeHide(accountId: string, friendId: string) {
+		return this.checkError(this.server.removeHide(accountId, friendId));
+	}
 	removeFriend(accountId: string, friendId: string) {
 		return this.checkError(this.server.removeFriend(accountId, friendId));
 	}

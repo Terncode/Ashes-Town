@@ -143,6 +143,14 @@ export async function accountChanged(accountId: string) {
 	}
 }
 
+export async function accountHidesChanged(accountId: string, hideId: string) {
+	if (args.login || args.admin) {
+		await mapGameServers(s => {
+			s.api.accountHidesChanged(accountId, hideId).catch(noop);
+		});
+	}
+}
+
 export async function accountMerged(accountId: string, mergedId: string) {
 	await mapGameServers(s => { s.api.accountMerged(accountId, mergedId).catch(noop); });
 }

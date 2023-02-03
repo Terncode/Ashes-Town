@@ -35,6 +35,18 @@ export const createAccountChanged =
 			}
 		};
 
+
+export const createAccountHidesChanged =
+		(world: World, hideService: HidingService) =>
+			async (accountId: string, hideId: string) => {
+				const accountClient = world.activeClients.getClientByAccountId(accountId);
+				const hideClient = world.activeClients.getClientByAccountId(hideId);
+				if (accountClient && hideClient) {
+					hideService.unhide(accountClient, hideClient);
+					hideService.unhide(hideClient, accountClient);
+				}
+			};
+
 export const createAccountMerged =
 	(hiding: HidingService) =>
 		async (accountId: string, mergedId: string) =>
@@ -354,7 +366,7 @@ export function createInternalApi(
 		setTimingEnabled: async (isEnabled: boolean) => setTimingEnabled(isEnabled),
 		getWorldPerfStats: async () => getWorldPerfStats(),
 		teleportTo: createTeleportTo(world),
-
+		accountHidesChanged: createAccountHidesChanged(world, hiding),
 		// temporarily
 		internalsExpose: async (selfCorrectActive, selfCorrectOffline, selfJoinQueue) => {
 			const truncateClient = (client: IClient): TruncatedClient => {

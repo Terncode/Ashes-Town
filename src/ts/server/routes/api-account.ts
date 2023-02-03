@@ -1,9 +1,9 @@
 import { Router } from 'express';
 import { offline as createOffline, validAccount as createValidAccount, hash, wrap, limit } from '../requestUtils';
 import {
-	createUpdateAccount, createRemoveSite, createUpdateSettings, createGetAccountCharacters, removeHide, getHides, getFriends
+	createUpdateAccount, createRemoveSite, createUpdateSettings, createGetAccountCharacters, getHides, getFriends
 } from '../api/account';
-import { findAccountSafe, findAuth, findAllCharacters, countAllVisibleAuths, IAccount } from '../db';
+import { findAccountSafe, findAuth, findAllCharacters, countAllVisibleAuths, IAccount, removeHide } from '../db';
 import { system } from '../logger';
 import { Settings, ServerConfig } from '../../common/adminInterfaces';
 

@@ -303,7 +303,3 @@ export const createRemoveSite =
 
 			return {};
 		};
-
-export async function removeHide(account: IAccount, hideId: string) {
-	await HideRequest.deleteOne({ source: account._id, _id: hideId }).exec();
-}

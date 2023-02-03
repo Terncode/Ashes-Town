@@ -14,7 +14,7 @@ import { AuditLogAction, TokenData } from './serverInterfaces';
 import { toAccountData, toPonyObjectAdmin } from './serverUtils';
 import {
 	IAccount, Account, ICharacter, Character, Auth, checkIfAdmin, ID, findCharacterById, updateAuth, queryAuths,
-	nullToUndefined, findAccount, findFriendIds
+	nullToUndefined, findAccount, findFriendIds, removeHides
 } from './db';
 import {
 	updateAccountSafe, setRole, addEmail, removeEmail, removeIgnore, updateAccountCounter, timeoutAccount,
@@ -29,7 +29,7 @@ import {
 import {
 	findPonies, removeCharactersAboveLimit, createCharacter, removeCharacter, assignCharacter, removeAllCharacters
 } from './api/ponies';
-import { accountStatus, accountAround, getServer, getLoginServer, RemovedDocument, accountHidden, getAccountInventory, getClientData, accountChanged, setAccountInventory } from './internal';
+import { accountStatus, accountAround, getServer, getLoginServer, RemovedDocument, accountHidden, getAccountInventory, getClientData, accountChanged, setAccountInventory, accountHidesChanged } from './internal';
 import { readAuditLog, system } from './logger';
 import { AdminService } from './services/adminService';
 import { getOriginStats, clearOrigins, removeAllOrigins, removeOrigins, addOrigin, clearOriginsForAccounts } from './api/origins';
@@ -698,11 +698,18 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 
 		return { ignores, ignoredBy };
 	}
+
 	// accounts - friends
 	@Method({ promise: true })
 	async removeFriend(accountId: string, friendId: string) {
 		await removeFriend(accountId, friendId);
 		this.auditLog('Remove friend', `friendID: ${friendId}`, accountId);
+	}
+	@Method({ promise: true })
+	async removeHide(accountId: string, unhideId: string) {
+		await removeHides(accountId, unhideId);
+		accountHidesChanged(accountId, unhideId);
+		this.auditLog('Unhide', `unhide player ID: ${unhideId}`, accountId);
 	}
 	@Method({ promise: true })
 	async addFriend(accountId: string, friendId: string) {

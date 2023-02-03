@@ -129,6 +129,7 @@ export interface InternalApi extends InternalCommonApi {
 	kick(accountId: string | undefined, characterId: string | undefined, string?: string): Promise<boolean>;
 	kickAll(): Promise<void>;
 	accountChanged(accountId: string): Promise<void>;
+	accountHidesChanged(accountId: string, hideId: string): Promise<void>;
 	accountMerged(accountId: string, mergeId: string): Promise<void>;
 	accountStatus(accountId: string): Promise<AccountStatus>;
 	accountAround(accountId: string): Promise<AroundEntry[]>;
@@ -968,6 +969,7 @@ export interface IAdminServerActions {
 	getAccountAround(accountId: string): Promise<AroundEntry[]>;
 	getAccountHidden(accountId: string): Promise<HidingStats>;
 	getAccountFriends(accountId: string): Promise<string[]>;
+	removeHide(accountId: string, playerId: string): Promise<void>;
 	removeAccount(accountId: string): Promise<void>;
 	setAlert(accountId: string, message: string, expiresIn: number): Promise<void>;
 	getIgnoresAndIgnoredBy(accountId: string): Promise<{ ignores: string[]; ignoredBy: string[]; }>;
