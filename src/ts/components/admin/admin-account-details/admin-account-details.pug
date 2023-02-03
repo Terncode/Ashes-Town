@@ -451,7 +451,7 @@ div(*ngIf="account")
 			.mb-2
 				.mb-1.d-flex.align-items-center(*ngFor="let a of ignoredBy | slice:0:ignoredByLimit")
 					account-info-remote([accountId]="a")
-					button.btn.btn-xs.btn-default.ml-1((click)="removeIgnore(a._id, account._id)" title="Remove ignore")
+					button.btn.btn-xs.btn-default.ml-1((click)="removeIgnore(a, account._id)" title="Remove ignore")
 						fa-icon([icon]="trashIcon")
 				a.text-muted(*ngIf="ignoredBy && ignoredBy.length > ignoredByLimit" (click)="ignoredByLimit = 9999999")
 					| more ...
@@ -460,7 +460,7 @@ div(*ngIf="account")
 			.mb-2
 				.mb-1.d-flex.align-items-center(*ngFor="let a of ignores | slice:0:ignoresLimit")
 					account-info-remote([accountId]="a")
-					button.btn.btn-xs.btn-default.ml-1((click)="removeIgnore(account._id, a._id)" title="Remove ignore")
+					button.btn.btn-xs.btn-default.ml-1((click)="removeIgnore(account._id, a)" title="Remove ignore")
 						fa-icon([icon]="trashIcon")
 				a.text-muted(*ngIf="ignores && ignores.length > ignoresLimit" (click)="ignoresLimit = 9999999")
 					| more ...
