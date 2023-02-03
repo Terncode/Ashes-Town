@@ -11,7 +11,7 @@ import { AdminModel } from '../../services/adminModel';
 import {
 	faCog, faSync, faLanguage, faTrash, faGlobe, faTerminal, faSpinner,
 	faIdBadge, faEnvelope, faFont, faCompressArrowsAlt, faComment, faSignOutAlt, faUsers, faCheckCircle,
-	faDatabase, faCopy, faCalendar, faExclamationCircle, faPlus, faMinus, faGlasses, faLock, faUnlock
+	faDatabase, faCopy, faCalendar, faExclamationCircle, faPlus, faMinus, faGlasses, faLock, faUnlock, faUserMinus
 } from '../../../client/icons';
 import { flagsToString, includes, flatten, removeItem, writeClipboard, cloneDeep } from '../../../common/utils';
 import { CreateInventoryItem, Subscription, ToyButtonAction } from '../../../common/interfaces';
@@ -54,6 +54,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 	readonly unlockIcon = faUnlock;
 	readonly langIcon = faLanguage;
 	readonly trashIcon = faTrash;
+	readonly unfriendIcon = faUserMinus;
 	readonly glassesIcon = faGlasses;
 	readonly signOutIcon = faSignOutAlt;
 	readonly duplicateNoteIcon = faExclamationCircle;

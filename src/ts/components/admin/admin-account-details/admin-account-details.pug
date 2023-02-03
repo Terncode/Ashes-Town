@@ -367,7 +367,7 @@ div(*ngIf="account")
 				.mb-1.d-flex.align-items-center(*ngFor="let a of friends | slice:0:friendsLimit")
 					account-info-remote([accountId]="a")
 					button.btn.btn-xs.btn-default.ml-1((click)="removeFriend(a)" title="Remove friend")
-						fa-icon([icon]="trashIcon")
+						fa-icon([icon]="unfriendIcon")
 				a.text-muted(*ngIf="friends && friends.length > friendsLimit" (click)="friendsLimit = 9999999")
 					| more ...
 
