@@ -364,7 +364,7 @@ div(*ngIf="account")
 					fa-icon([icon]="syncIcon" [fixedWidth]="true")
 
 			.mb-2
-				admin-account-list([account]="account" [list]="friends" [icon]="unfriendIcon" btnTitle="unfriend" (btnClick)="removeFriend($event)")
+				admin-account-list([account]="account" [list]="friends" [icon]="unfriendIcon" btnTitle="Unfriend" (btnClick)="removeFriend($event)")
 
 			//- supporter invites
 			//- h5 Supporter invites #[span.text-muted ({{invites?.length || 0}})]
@@ -395,23 +395,23 @@ div(*ngIf="account")
 					fa-icon([icon]="syncIcon" [fixedWidth]="true")
 
 			.mb-2
-				admin-account-list([account]="account" [list]="hiddenBy" [icon]="unhideIcon" btnTitle="unhide" (btnClick)="unhide($event)")
+				admin-account-list([account]="account" [list]="hiddenBy" [icon]="unhideIcon" btnTitle="Unhide" (btnClick)="unhide($event)")
 
 				h5 Hides users #[span.text-muted ({{hidden ? hidden.length : '?'}})]
 			.mb-2
-				admin-account-list([account]="account" [list]="hidden" [icon]="unhideIcon" btnTitle="unhide" (btnClick)="unhide($event)")
+				admin-account-list([account]="account" [list]="hidden" [icon]="unhideIcon" btnTitle="Unhide" (btnClick)="unhide($event)")
 
 			//- hides (perma)
 			.d-flex.justify-content-between.align-items-start
 				h5 Perma hidden by #[span.text-muted ({{permaHiddenBy ? permaHiddenBy.length : '?'}})]
 
 			.mb-2
-				admin-account-list([account]="account" [list]="permaHiddenBy" [icon]="unhideIcon" btnTitle="unhide" (btnClick)="unhide($event)")
+				admin-account-list([account]="account" [list]="permaHiddenBy" [icon]="unhideIcon" btnTitle="Unhide" (btnClick)="unhide($event)")
 			
 
 				h5 Perma hides users #[span.text-muted ({{permaHidden ? permaHidden.length : '?'}})]
 			.mb-2
-				admin-account-list([account]="account" [list]="permaHidden" [icon]="unhideIcon" btnTitle="unhide" (btnClick)="unhide($event)")
+				admin-account-list([account]="account" [list]="permaHidden" [icon]="unhideIcon" btnTitle="Unhide" (btnClick)="unhide($event)")
 		
 
 			hr
