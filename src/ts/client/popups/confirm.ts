@@ -36,7 +36,6 @@ export class ConfirmModalComponent {
 
 export function customConfirm(modalService: BsModalService, message: string) {
 	return new Promise<boolean>(r => {
-        console.log(message);
 		const initialState = {
 			title: 'Confirm',
 			message,
