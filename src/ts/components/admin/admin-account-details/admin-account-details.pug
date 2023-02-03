@@ -402,23 +402,23 @@ div(*ngIf="account")
 					fa-icon([icon]="syncIcon" [fixedWidth]="true")
 
 			.mb-2
-				admin-account-hides([account]="account" [list]="hiddenBy" (update)="fetchHidden()")
+				admin-account-hides-list([account]="account" [list]="hiddenBy" (update)="fetchHidden()")
 
 				h5 Hides users #[span.text-muted ({{hidden ? hidden.length : '?'}})]
 			.mb-2
-				admin-account-hides([account]="account" [list]="hidden" (update)="fetchHidden()")
+				admin-account-hides-list([account]="account" [list]="hidden" (update)="fetchHidden()")
 
 			//- hides (perma)
 			.d-flex.justify-content-between.align-items-start
 				h5 Perma hidden by #[span.text-muted ({{permaHiddenBy ? permaHiddenBy.length : '?'}})]
 
 			.mb-2
-				admin-account-hides([account]="account" [list]="permaHiddenBy" (update)="fetchHidden()")
+				admin-account-hides-list([account]="account" [list]="permaHiddenBy" (update)="fetchHidden()")
 			
 
 				h5 Perma hides users #[span.text-muted ({{permaHidden ? permaHidden.length : '?'}})]
 			.mb-2
-				admin-account-hides([account]="account" [list]="permaHidden" (update)="fetchHidden()")
+				admin-account-hides-list([account]="account" [list]="permaHidden" (update)="fetchHidden()")
 		
 
 			hr

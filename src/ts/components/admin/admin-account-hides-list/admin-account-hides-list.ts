@@ -7,11 +7,11 @@ import { AdminModel } from '../../services/adminModel';
 
 
 @Component({
-	selector: 'admin-account-hides',
-	templateUrl: 'admin-account-hides.pug',
-	styleUrls: ['admin-account-hides.scss'],
+	selector: 'admin-account-hides-list',
+	templateUrl: 'admin-account-hides-list.pug',
+	styleUrls: ['admin-account-hides-list.scss'],
 })
-export class AdminAccountHides {
+export class AdminAccountHidesList {
 	readonly unhideIcon = faEyeSlash;
 	@Input() account?: IAccount;
 	@Input() list: string[] = [];
