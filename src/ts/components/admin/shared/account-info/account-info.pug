@@ -75,6 +75,7 @@ ng-template(#alertModal)
 	a.account-info-name.mr-1(
 		[routerLink]="routerLink"
 		[tooltip]="accountTooltip"
+		[adaptivePosition]="adaptivePosition"
 		[placement]="popoverPlacement || 'top'"
 		containerClass="tooltip-pre tooltip-account")
 		| {{account.name || '[none]'}} [{{account._id | slice:-3}}]

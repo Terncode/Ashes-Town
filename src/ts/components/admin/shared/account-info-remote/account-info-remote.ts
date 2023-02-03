@@ -10,6 +10,7 @@ import { AdminModel } from '../../../services/adminModel';
 export class AccountInfoRemote implements OnDestroy {
 	@Input() extendedAuths = false;
 	@Input() popoverPlacement?: string;
+	@Input() adaptivePosition?: boolean;
 	@Input() showDuplicates = false;
 	@Input() basic = false;
 	@Input() basicClickable = false;

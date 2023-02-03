@@ -402,43 +402,24 @@ div(*ngIf="account")
 					fa-icon([icon]="syncIcon" [fixedWidth]="true")
 
 			.mb-2
-				.mb-1.d-flex.align-items-center(*ngFor="let a of hiddenBy | slice:0:hiddenByLimit")
-					account-info-remote([accountId]="a")
-					button.btn.btn-xs.btn-default((click)="unhide(a)" title="Unhide")
-							fa-icon([icon]="unhideIcon" [fixedWidth]="true")
-				a.text-muted(*ngIf="hiddenBy && hiddenBy.length > hiddenByLimit" (click)="hiddenByLimit = 9999999")
-					| more ...
+				admin-account-hides([account]="account" [list]="hiddenBy" (update)="fetchHidden()")
 
-			h5 Hides users #[span.text-muted ({{hidden ? hidden.length : '?'}})]
+				h5 Hides users #[span.text-muted ({{hidden ? hidden.length : '?'}})]
 			.mb-2
-				.mb-1.d-flex.align-items-center(*ngFor="let a of hidden | slice:0:hiddenLimit")
-					account-info-remote([accountId]="a")
-					button.btn.btn-xs.btn-default((click)="unhide(a)" title="Unhide")
-							fa-icon([icon]="unhideIcon" [fixedWidth]="true")
-				a.text-muted(*ngIf="hidden && hidden.length > hiddenLimit" (click)="hiddenLimit = 9999999")
-					| more ...
+				admin-account-hides([account]="account" [list]="hidden" (update)="fetchHidden()")
 
 			//- hides (perma)
 			.d-flex.justify-content-between.align-items-start
 				h5 Perma hidden by #[span.text-muted ({{permaHiddenBy ? permaHiddenBy.length : '?'}})]
 
 			.mb-2
-				.mb-1.d-flex.align-items-center(*ngFor="let a of permaHiddenBy | slice:0:permaHiddenByLimit")
-					account-info-remote([accountId]="a")
-					button.btn.btn-xs.btn-default((click)="unhide(a)" title="Unhide")
-							fa-icon([icon]="unhideIcon" [fixedWidth]="true")
-					
-				a.text-muted(*ngIf="permaHiddenBy && permaHiddenBy.length > permaHiddenByLimit" (click)="permaHiddenByLimit = 9999999")
-					| more ...
+				admin-account-hides([account]="account" [list]="permaHiddenBy" (update)="fetchHidden()")
+			
 
-			h5 Perma hides users #[span.text-muted ({{permaHidden ? permaHidden.length : '?'}})]
+				h5 Perma hides users #[span.text-muted ({{permaHidden ? permaHidden.length : '?'}})]
 			.mb-2
-				.mb-1.d-flex.align-items-center(*ngFor="let a of permaHidden | slice:0:permaHiddenLimit")
-					account-info-remote([accountId]="a")
-					button.btn.btn-xs.btn-default((click)="unhide(a)" title="Unhide")
-							fa-icon([icon]="unhideIcon" [fixedWidth]="true")
-				a.text-muted(*ngIf="permaHidden && permaHidden.length > permaHiddenLimit" (click)="permaHiddenLimit = 9999999")
-					| more ...
+				admin-account-hides([account]="account" [list]="permaHidden" (update)="fetchHidden()")
+		
 
 			hr
 

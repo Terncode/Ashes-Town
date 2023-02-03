@@ -610,13 +610,6 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 			this.model.removeEmail(this.account._id, email);
 		}
 	}
-	async unhide(accountId: string) {
-		if(this.account && await customConfirm(this.modal, 'Are you sure that you want to unhide this player?')) {
-			await this.model.removeHide(this.account._id, accountId);
-			this.fetchHidden();
-		}
-	}
-
 	async removeIgnore(account: string, ignoredAccount: string) {
 		if (await customConfirm(this.modal, 'Are you sure that you want to remove ignore?')) {
 			this.model.removeIgnore(account, ignoredAccount)
