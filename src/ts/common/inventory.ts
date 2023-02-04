@@ -110,6 +110,55 @@ function describeInventoryItem(id: string, locale: LocalizedText, invItem: Omit<
 	return method as CreateInventoryItem;
 }
 
+export function sortInventory(inventory: InventoryObject) {
+	const inv = cloneInventory(inventory);
+	for (let i = 0; i < inventory.items.length; i++) {
+		inventory.items[i] = null;
+	}
+	for (let i = 0; i < inv.items.length; i++) {
+		if (inv.items[i]) {
+			const def = getInventoryItemById(inv.items[i]!.id);
+			if (def && def.maxDurability) {
+				let added = false;
+				for (let j = 0; j < inventory.items.length; j++) {
+					if (!inventory.items[j]) {
+						inventory.items[j] = inv.items[i];
+						added = true;
+						break;
+					}
+				}
+				if (!added) {
+					inventory.items.push(inv.items[i]);
+				}
+				inv.items[i] = null;
+			} else {
+				const stack = def && def.maxQuantity || INV_DEFAULT_STACK;
+				for (let j = 0; j < inventory.items.length; j++) {
+					const slot = inventory.items[j];
+					if (!slot && def) {
+						inventory.items[j] = inv.items[i];
+						inv.items[i] = null;
+						break;
+					} else if (inv.items[i] && slot && slot.id === inv.items[i]!.id && slot.quantity < stack) {
+						const howMuchCanAdd = stack - slot.quantity;
+						const toAdd = Math.min(howMuchCanAdd, inv.items[i]!.quantity);
+						slot.quantity += toAdd;
+						inv.items[i]!.quantity -= toAdd;
+						if (inv.items[i] && inv.items[i]!.quantity <= 0) {
+							inv.items[i] = null;
+							break;
+						}
+					}
+				}
+				if (inv.items[i] && inv.items[i]!.quantity && def) {
+					inventory.items.push(inv.items[i]);
+				}
+			}
+		}
+	}
+	return inventory;
+}
+
 export function getInventoryItemById(id: string): CreateInventoryItem | undefined {
 	return inventoryItems.get(id);
 }

@@ -43,7 +43,7 @@ import { WeatherController } from './controllers/weatherController';
 import { isDrunk } from '../common/entityUtils';
 import { updateEntityOptions } from './entityUtils';
 import { inventoryStoreHoldableItem } from './inventoryServerUtils';
-import { inventoryItems } from '../common/inventory';
+import { inventoryItems, sortInventory } from '../common/inventory';
 import { InventoriesHandler } from './inventoriesHandler';
 import { clearMap, deserializeMap, SerializedMap, serializeMap, serializeMapIgnore } from './mapSaving';
 import { hasToyUnlocked, toys, toysCount } from '../common/toys';
@@ -1084,7 +1084,12 @@ export function createCommands(world: World): Command[] {
 		command(['store'], '/store - store item in inventory', '', ({ }, client) => {
 			inventoryStoreHoldableItem(client);
 		}),
-
+		BETA && command(['sortinventort', 'sortinv', 'invsort', 'inventorysort'], '/sortinventort - sorts invenotry', '', ({}, client) => {
+			const inv = client.inventory.get();
+			const sorted = sortInventory(inv);
+			client.inventory.save(sorted);
+			client.inventory.sync();
+		}),
 		command(['dangerus-remove'], '', 'admin', ({ world, notifications }, client, message) => {
 			const int = parseInt(message, 10);
 			const entity = world.getEntityById(int);
