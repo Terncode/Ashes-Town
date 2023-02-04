@@ -23,7 +23,7 @@ b, strong, th {
 }
 
 ::-webkit-scrollbar-track {
-	background: transparent;//$body-bg;
+	background: transparentize($color: $body-bg, $amount: 0.5);
 }
 
 ::-webkit-scrollbar-thumb {
