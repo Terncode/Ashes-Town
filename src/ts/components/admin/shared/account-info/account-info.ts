@@ -99,7 +99,7 @@ export class AccountInfo implements OnInit, OnChanges {
 	@Input() account!: Account;
 	@Input() extendedAuths = false;
 	@Input() popoverPlacement?: string;
-	@Input() adaptivePosition? = true;
+	@Input() adaptivePosition?: boolean;
 	@Input() showDuplicates = false;
 	@ViewChild('alertModal', { static: true }) alertModal!: TemplateRef<any>;
 	note?: string;

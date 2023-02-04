@@ -72,6 +72,7 @@ import { ConfirmModalComponent } from '../../client/popups/confirm';
 import { SmartNumberInput } from '../shared/smart-number-input/smart-number-input';
 import { AdminAccountsList } from './admin-account-list/admin-account-list';
 import { AdminCharacterEditor } from './admin-character-editor/admin-character-editor';
+import { PonyListRemoteItem } from './shared/pony-list-remote-item/pony-list-remote-item';
 
 const routesCommon: Routes = [
 	{ path: 'accounts', component: AdminAccounts },
@@ -182,6 +183,7 @@ export const routes: Routes = [
 		AdminModsChatLog,
 		AdminAccountsList,
 		AdminCharacterEditor,
+		PonyListRemoteItem,
 		AlertModalComponent,
 		PromptModalComponent,
 		ConfirmModalComponent,

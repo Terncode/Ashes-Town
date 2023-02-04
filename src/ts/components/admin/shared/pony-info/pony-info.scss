@@ -1,14 +1,5 @@
 @import 'partials/variables';
 
-:host {
-	::ng-deep entity-box {
-		.entity-box {
-			margin: 5000px;
-			background-color: red;
-		}
-	}
-}
-
 .entity-info-text {
 	width: 15px;
 	height: 15px;

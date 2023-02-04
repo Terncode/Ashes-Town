@@ -83,7 +83,7 @@ div(*ngIf="character")
 									span.ml-2 {{ entity.name }}
 				div.mr-2.d-flex
 					span.text-muted Map:
-					span.ml-1 {{ selectedState.map }}
+					span.ml-1 {{ selectedState.map || 'main' }}
 				div.mr-flex
 					span.text-muted x:
 					span.ml-1 {{ selectedState.x }}

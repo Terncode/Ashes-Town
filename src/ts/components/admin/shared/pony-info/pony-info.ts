@@ -16,6 +16,8 @@ let entities: EntitiesMapping;
 export class PonyInfo implements OnChanges {
 	@Input() pony?: Character;
 	@Input() highlight = false;
+	@Input() popoverPlacement?: string;
+	@Input() adaptivePosition?: boolean;
 	labelClass = 'badge-none';
 	private promise?: Promise<void>;
 	constructor(private model: AdminModel, private router: Router) {

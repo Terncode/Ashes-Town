@@ -9,7 +9,7 @@
 }
 
 .virtual-list {
-	width: fit-content;
+    min-width: 100%;
 	max-height: 200px;
     direction: rtl; 
 }
