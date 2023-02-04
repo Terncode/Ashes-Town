@@ -1,5 +1,5 @@
 
-span.pony-list-item.mr-1
+span.mr-1
 	pony-info-remote(#info [ponyId]="ponyId" [highlight]="highlight(info.pony)" [popoverPlacement]="popoverPlacement" [adaptivePosition]="adaptivePosition")
 	a.ml-1.icon-button.cursor-pointer([class.deletable]="deletable" (click)="remove(ponyId)" title="Delete character")
 		fa-icon.text-muted([icon]="trashIcon" [fixedWidth]="true")
