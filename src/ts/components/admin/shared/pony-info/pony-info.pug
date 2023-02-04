@@ -1,6 +1,6 @@
 ng-template(#tooltip)
 	.character-tooltip(style="position: relative")
-		.state(*ngIf="state") 
+		.state(*ngIf="state && ponyInfo") 
 			div(*ngFor="let data of stateData")
 				.entity-box(*ngIf="data.hold")
 					.entity-info-text

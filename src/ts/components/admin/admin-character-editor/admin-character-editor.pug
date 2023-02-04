@@ -22,8 +22,16 @@ div(*ngIf="character")
 					from-now.ml-1([time]="character.lastUsed")
 					span.text-muted.ml-1 ({{character.lastUsed | date}})
 				div
-					span.text-muted bad cm:
-					span.ml-1 {{ isBadCM ? "true" : "false" }}
+					span.text-muted forbidden name:
+					span.ml-1 {{ isForbidden ? "true" : "false" }}
+				div
+					span.text-muted hides supporter:
+					span.ml-1 {{ isHideSupport ? "true" : "false" }}
+				div
+					span.text-muted respawns at spawn point:
+					span.ml-1 {{ isRespawnAtSpawn  ? "true" : "false" }}
+					
+
 			.mb-2.d-flex(*ngIf="account")
 				button.btn.btn-xs.btn-default.ml-1((click)="accountStatus.refresh()" title="Refresh status")
 					fa-icon([icon]="syncIcon" [fixedWidth]="true")
@@ -37,6 +45,13 @@ div(*ngIf="character")
 				button.btn.btn-sm.btn-default.ml-2((click)="info()") Log in console
 		.col-auto(*ngIf="cm")
 				bitmap-box([bitmap]="cm" [width]="cmSize" [height]="cmSize")
+				div
+					span.text-muted bad cm:
+					span.ml-1 {{ isBadCM ? "true" : "false" }}
+				div
+					span.text-muted flip butt mark:
+					span.ml-1 {{ flipCm  ? "true" : "false" }}
+
 
 		.col-auto.server-container
 			.d-flex.justify-content-between.align-items-start
@@ -70,15 +85,15 @@ div(*ngIf="character")
 					entity-box(*ngIf="entityType" [type]="entityType" [size]="25" background="#484646")
 					span.text-muted.m-2(*ngIf="!entityType") None
 					.d-inline-block.dropdown(dropdown [autoClose]="false")
-						button.btn.btn-xs.btn-default(dropdownToggle)
+						button.btn.btn-xs.btn-default.ml-2(dropdownToggle)
 							fa-icon([icon]="settingIcon" [fixedWidth]="true")
 						.dropdown-menu.entity(*dropdownMenu)
 							button.btn.btn-secondary.btn-xs.m-2(*ngIf="selectedState.hold" (click)="removeHeld(selectedState)" dropdownToggle) Remove
 							input.form-control.my-2([(ngModel)]="value" placeholder="Filter")
 
 							virtual-list.virtual-list([itemSize]="25")
-								.entity-item(*virtualFor="let entity of filteredEntities" (click)="setHeld(selectedState, entity)" dropdownToggle)
-									.entity
+								.entity-item.ml-1(*virtualFor="let entity of filteredEntities" (click)="setHeld(selectedState, entity)" dropdownToggle)
+									.entity.ml-1
 										entity-box([type]="entity.type" [size]="20" background="#484646")
 									span.ml-2 {{ entity.name }}
 				div.mr-2.d-flex

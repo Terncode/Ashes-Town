@@ -129,12 +129,16 @@ export class AdminCharacterEditor implements OnInit, OnDestroy {
 	}
 	removeHeld(state: CharacterStateEx) {
 		if (this.character) {
+			const charState = this.character.state?.[state.server];
 			const stateStates = this.serversStates.find(s => s.server === this.server);
 			if (state) {
 				delete state.hold;
 			}
 			if (stateStates) {
 				delete stateStates.hold;
+			}
+			if (charState) {
+				delete charState.hold;
 			}
 		}
 		this.updateStateAndOptions();
@@ -323,6 +327,18 @@ export class AdminCharacterEditor implements OnInit, OnDestroy {
 	}
 	get isBadCM() {
 		return !!this.character && hasFlag(this.character.flags, CharacterFlags.BadCM);
+	}
+	get isForbidden() {
+		return !!this.character && hasFlag(this.character.flags, CharacterFlags.ForbiddenName);
+	}
+	get isHideSupport() {
+		return !!this.character && hasFlag(this.character.flags, CharacterFlags.HideSupport);
+	}
+	get isRespawnAtSpawn() {
+		return !!this.character && hasFlag(this.character.flags, CharacterFlags.RespawnAtSpawn);
+	}
+	get flipCm() {
+		return !!(this.character && this.character[symPonyInfo] && this.character[symPonyInfo]?.cmFlip);
 	}
 	updateFilter = debounce(() => {
 		const low = this._value.toLowerCase();
