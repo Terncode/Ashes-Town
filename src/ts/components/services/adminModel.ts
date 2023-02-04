@@ -2,7 +2,7 @@ import { NgZone, Injectable } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { merge, remove, repeat, noop, flatten } from 'lodash';
 import { SocketService, createClientSocket } from 'ag-sockets/dist/browser';
-import { clamp, delay, fromNow, includes, pushUniq, removeItem } from '../../common/utils';
+import { clamp, fromNow, includes, pushUniq, removeItem } from '../../common/utils';
 import { DAY, MINUTE, SECOND } from '../../common/constants';
 import { AccountData, AccountCounters, InventoryObject } from '../../common/interfaces';
 import {
@@ -50,6 +50,10 @@ const notification = window.Notification;
 //}
 export type EventTypes = 'events' | 'audit-log' | ModEventTypes;
 
+export interface EntitiesMapping {
+	entities: { type: number, name: string }[];
+	entitiesMap: Map<string, number>;
+}
 
 interface AuditLog {
 	lastLoaded?: Date;
@@ -59,7 +63,7 @@ interface AuditLog {
 
 @Injectable({ providedIn: 'root' })
 export class AdminModel {
-	private entities: { type: number, name: string }[] = [];
+	private entities?: EntitiesMapping;
 	serverTime?: moment.Moment;
 	account?: AccountData;
 	counts: ItemCounts = {
@@ -137,6 +141,9 @@ export class AdminModel {
 	private _isModTab = false;
 	private liveCollectionOptions: LiveCollectionOptions<NMMEvent>;
 	private fetchBoth = new Set<number>();
+	private fetchingEntities?: (() => void)
+	private pendingEntitiesFetches: ((entities: EntitiesMapping) => void)[] = [];
+
 	constructor(private sanitizer: DomSanitizer,
 		private storage: StorageService,
 		private router: Router,
@@ -366,12 +373,14 @@ export class AdminModel {
 				this.account = account;
 				this.updateState();
 				this.resolveAccount(account);
+				if (this.fetchingEntities) {
+					this.fetchingEntities();
+				}
+
 				this.tabCom.onReady(() => {
 					this.tabCom.returnUpdated(({added, all}) => {
-						console.log(added, all);
 						this.manuallyAddToCollection(added, all);
 					});
-
 					if (live) {
 						setTimeout(() => {
 							this.router.events.pipe(filter((event => event instanceof NavigationEnd))).subscribe(() => {
@@ -708,14 +717,49 @@ export class AdminModel {
 	updateCharacterState(characterId: string, accountId: string, state: Partial<CharacterStateEx>) {
 		return this.checkError(this.server.updateCharacterState(characterId, accountId, state));
 	}
-	async getEntityMapping() {
-		if (!this.entities.length) {
-			while (!this.initialized) {
-				await delay(SECOND); // TODO add listener on ready?
+
+	private async getEntityData(): Promise<EntitiesMapping> {
+		const data = await this.checkError(this.server.getEntitiesMapping());
+		if (data) {
+			const entitiesMapping: EntitiesMapping = {
+				entities: data,
+				entitiesMap: new Map<string, number>(),
+			};
+			for (const { type, name } of data) {
+				entitiesMapping.entitiesMap.set(name, type);
 			}
-			const data = await this.checkError(this.server.getEntitiesMapping());
-			if (data) {
-				this.entities = data;
+			return entitiesMapping;
+		}
+		throw new Error('Data not received');
+	}
+
+	private updatePendingEntitiesFetches(data: EntitiesMapping) {
+		for (const fn of this.pendingEntitiesFetches) {
+			fn(data);
+		}
+		this.pendingEntitiesFetches.length = 0;
+	}
+
+	async getEntityMapping() {
+		if (!this.entities) {
+
+			if (this.fetchingEntities) {
+				return new Promise<EntitiesMapping>(r => {
+					this.pendingEntitiesFetches.push(r);
+				});
+			} else {
+				if (this.account) {
+					this.entities = await this.getEntityData();
+					this.updatePendingEntitiesFetches(this.entities);
+				} else {
+					return new Promise<EntitiesMapping>(r => {
+						this.fetchingEntities = async () => {
+							this.entities = await this.getEntityData();
+							r(this.entities);
+							this.updatePendingEntitiesFetches(this.entities);
+						};
+					});
+				}
 			}
 		}
 		return this.entities;

@@ -105,7 +105,7 @@
 								div(style="position: absolute; left: 5px; top: 5px;")
 									button.btn([ngStyle]="isFav(e) ? {} : {color: 'gray'}" (click)="setFav(e)")
 										fa-icon([icon]="star")
-							entity-box([type]="e.type" [size]="120" background="#484646" (click)="entityClick(e)" style="cursor: pointer")
+							entity-box([type]="e.type" [size]="120" background="#484646" (click)="entityClick(e)" style="cursor: pointer; padding: 10px")
 							span(style="display: inline-block; width: 90%; overflow: hidden; text-overflow: ellipsis;" [tooltip]="e.name") {{ e.name }}
 						div
 							div([ngStyle]="getVirtualScrollStyle(false)")

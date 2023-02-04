@@ -31,7 +31,6 @@ interface EntityMap {
 	name: string;
 	type: number;
 }
-
 @Component({
 	selector: 'admin-character-editor',
 	templateUrl: 'admin-character-editor.pug',
@@ -88,13 +87,13 @@ export class AdminCharacterEditor implements OnInit, OnDestroy {
 			npc.type,
 			item.type,
 		];
-		this.filteredEntities = this.entities = [...data].filter(e => e.type &&
+		this.entities = data.entities;
+		this.filteredEntities = [...data.entities].filter(e => e.type &&
 			!disallowed.includes(e.type) &&
 			createAnEntity(e.type, 0, 0, 0, empty, mockPaletteManager, mockWorldState).draw);
 		for (const { name, type } of this.entities) {
 			this.entityMap.set(name, type);
 		}
-
 		await loadAndInitSpriteSheets();
 		initializeToys(mockPaletteManager);
 		this.route.params.subscribe(({ id }) => {
