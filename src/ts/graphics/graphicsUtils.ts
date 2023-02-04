@@ -5,7 +5,7 @@ import {
 } from '../common/interfaces';
 import { clamp, contains, intersect, toInt, hasFlag, includes } from '../common/utils';
 import { BLACK, WHITE, OUTLINE_COLOR, getMessageColor, PARTY_COLOR, MESSAGE_COLOR, FRIENDS_COLOR } from '../common/colors';
-import { tileWidth, tileHeight, tileElevation, PONY_TYPE, MAX_HEALTH } from '../common/constants';
+import { tileWidth, tileHeight, tileElevation, PONY_TYPE, MAX_HEALTH, CM_SIZE } from '../common/constants';
 import {
 	HAlign, VAlign, TextOptions, lineBreak, drawTextAligned, measureText, drawText, drawOutlinedText
 } from '../graphics/spriteFont';
@@ -409,6 +409,23 @@ export function fillRect(context: CanvasRenderingContext2D, color: string, x: nu
 
 export function drawPixelTextOnCanvas(context: CanvasRenderingContext2D, x: number, y: number, color: number, text: string) {
 	drawPixelTextBase((color, x, y, w, h) => fillRect(context, colorToCSS(color), x, y, w, h), x, y, color, text);
+}
+
+export function drawCM(context: CanvasRenderingContext2D, x: number, y: number, size: number, cm: string[]) {
+	// context.strokeStyle = `#000000ff`;
+	// context.strokeRect(x, y, size * CM_SIZE, size * CM_SIZE);
+	// context.fillStyle = `#00000080`;
+	// context.fillRect(x, y, size * CM_SIZE, size * CM_SIZE);
+	for (let i = 0, yy = 0; yy < CM_SIZE; yy++) {
+		for (let xx = 0; xx < CM_SIZE; xx++, i++) {
+			if (cm[i]) {
+				const xxx = (xx + x) + (xx * size) - xx;
+				const yyy = (yy + y) + (yy * size) - yy;
+				context.fillStyle = `#${cm[i]}`;
+				context.fillRect(xxx, yyy, size, size);
+			}
+		}
+	}
 }
 
 interface Say {

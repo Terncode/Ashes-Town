@@ -7,7 +7,7 @@ ng-template(#tooltip)
 						.entity-info-text-escape 
 							.entity-info-text-inner #[b {{data.server}}]: {{data.hold}}
 					entity-box(*ngIf="getEntityType(data.hold)" [type]="getEntityType(data.hold)" resize="1.5" [size]="40" background="#90ee90")
-		character-preview([pony]="ponyInfo" [passive]="true")
+		character-preview([pony]="ponyInfo" [passive]="true" [cmOptions]="[180, 10, 5]")
 		.character-tooltip-indicator(*ngIf="isBadCM") &bull;
 		.character-tooltip-date
 			from-now([time]="pony?.lastUsed")
