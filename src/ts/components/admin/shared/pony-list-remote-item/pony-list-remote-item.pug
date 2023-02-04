@@ -6,8 +6,7 @@ span.mr-1
 	.btn-group.dropdown(dropdown *ngIf="duplicates && duplicates.length")
 		a.ml-1.icon-button.cursor-pointer([class.deletable]="deletable" dropdownToggle title="Assign to another account")
 			fa-icon.text-muted([icon]="assignIcon" [fixedWidth]="true")
-		.dropdown-menu-pos(*dropdownMenu)
-			.dropdown-menu-fix
-				button.dropdown-item(*ngFor="let d of duplicates" (click)="assignTo(p, d.account)")
-					span.text-muted assign to
-					account-info-remote.ml-1([accountId]="d.account" [basic]="true")
+		.dropdown-menu.dropdown-menu-right.position-sticky(*dropdownMenu)
+			button.dropdown-item(*ngFor="let d of duplicates" (click)="assignTo(p, d.account)")
+				span.text-muted assign to
+				account-info-remote.ml-1([accountId]="d.account" [basic]="true")

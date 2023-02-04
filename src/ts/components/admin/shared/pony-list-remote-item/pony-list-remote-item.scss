@@ -9,24 +9,3 @@
 .deletable {
 	display: inline;
 }
-
-.dropdown-menu-pos {
-	width: 1px;
-	height: 1px;
-    direction: rtl;
-}
-
-.dropdown-menu-fix {
-	color: $primary;
-	background-color: $default;
-	position: fixed;
-	direction: ltr;
-	margin-top: 25px;
-	z-index: 2000;
-	padding: 2px;
-	border-radius: 2px;
-}
-
-.dropdown-item {
-	color: $primary;
-}
