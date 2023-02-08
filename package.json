@@ -43,6 +43,7 @@
     "test-ts": "node --max-old-space-size=8192 ./node_modules/mocha/bin/mocha \"src/ts/tests/**/*.spec.ts\" -r ts-node/register -R progress --exit",
     "test-ts-watch": "npm run test -- --watch --watch-extensions ts",
     "test-inspect": "mocha \"src/scripts/tests/**/*.spec.js\" -R progress --inspect --exit --watch",
+    "validate-files": "node src/scripts/experiments/validate-imports.js",
     "check-filters": "node src/scripts/experiments/checkFilters.js",
     "check-names": "node src/scripts/experiments/checkNames.js",
     "check-links": "node src/scripts/experiments/checkLinks.js",
