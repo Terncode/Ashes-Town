@@ -11,7 +11,7 @@ import { getTradeEntity } from './tradeItems';
 import { holdableMap } from '../common/inventory';
 import { lPickupCoolDownMessage, lYouHaveToDropItemBefPick } from './langServer';
 import { FREE_ITEMS_COOLDOWN } from '../common/constants';
-import { SelfCleaningStringSet } from '../common/utilClasses';
+import { SelfCleaningSet } from '../common/utilClasses';
 
 export function validateItem(type: number) {
 	const trade = getTradeEntity(type);
@@ -53,7 +53,7 @@ export function createCoolDownGive(type: number, message?: string) {
 	if (fn)
 		return fn;
 
-	const users = new SelfCleaningStringSet(FREE_ITEMS_COOLDOWN);
+	const users = new SelfCleaningSet<string>(FREE_ITEMS_COOLDOWN);
 	validateItem(type);
 
 	const method = (e: ServerEntity, client: IClient) => {

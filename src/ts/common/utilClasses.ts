@@ -64,40 +64,39 @@ export class DebugArray extends FixLengthArray<number> {
 	}
 }
 
-export class SelfCleaningStringSet {
-	private object: {[key: string]: NodeJS.Timeout} = {};
+export class SelfCleaningSet<V> {
+	private map = new Map<V, NodeJS.Timeout>();
 	constructor(private time = 1000) {}
 
-	add(value: string) {
+	add (value: V) {
 		this.delete(value);
-		this.object[value] = setTimeout(() => {
+		this.map.set(value,setTimeout(() => {
 			this.delete(value);
-		}, this.time);
-
+		}, this.time));
 		return this;
 	}
 
-	has(value: string) {
-		return !!this.object[value];
+	has(value: V) {
+		return !!this.map.has(value);
 	}
 
 	clear() {
-		const keys = Object.keys(this.object);
-		for (let i = 0; i < keys.length; i++) {
-			clearTimeout(this.object[keys[i]]);
-			delete this.object[keys[i]];
-		}
+		this.map.forEach((value) => {
+			clearTimeout(value);
+		})
+		this.map.clear();
 	}
 
-	delete(value: string) {
-		if (this.object[value]) {
-			clearTimeout(this.object[value]);
-			delete this.object[value];
+	delete(value: V) {
+		const timeout = this.map.get(value);
+		if (timeout) {
+			clearTimeout(timeout);
+			this.map.delete(value);
 		}
 	}
 
 	get size() {
-		return Object.keys(this.object).length;
+		return this.map.size;
 	}
 }
 

@@ -49,7 +49,7 @@ import { lAllToysUnlockedOnGiftOpen, lDeathAlcoholOverdose, lDeathMintAlsOverdos
 import { encodeInventory } from '../common/encoders/inventoryEncoder';
 import { removeFromRegion } from './regionUtils';
 import { hasToyUnlocked2, holdToy, unholdToy, unlockToy2 } from './toys';
-import { SelfCleaningStringSet } from '../common/utilClasses';
+import { SelfCleaningSet } from '../common/utilClasses';
 import { Toy, toys } from '../common/toys';
 
 export function isMutedOrShadowed(client: IClient) {
@@ -530,7 +530,7 @@ const candies2TypesFiltered = entities.candies2Types.filter(e => filterTradeItem
 const bookHeldTypesFiltered = entities.bookHeldTypes.filter(e => filterTradeItems(e, 'book types'));
 
 function createFreeItemGive() {
-	const users = new SelfCleaningStringSet(FREE_ITEMS_COOLDOWN);
+	const users = new SelfCleaningSet<string>(FREE_ITEMS_COOLDOWN);
 	return (client: IClient, hold: boolean, callback: (hold: boolean) => void) => {
 		const clientHolding = (client.pony.options &&  client.pony.options.hold);
 		if (hold) {
@@ -557,7 +557,7 @@ function createFreeItemGive() {
 	};
 }
 function createFreeItemGiveRotating() {
-	const users = new SelfCleaningStringSet(FREE_ITEMS_COOLDOWN);
+	const users = new SelfCleaningSet<string>(FREE_ITEMS_COOLDOWN);
 	return (client: IClient, hold: boolean, callback: (hold: boolean) => void) => {
 		const shouldReturn = () => {
 			if (users.has(client.accountId)) {
