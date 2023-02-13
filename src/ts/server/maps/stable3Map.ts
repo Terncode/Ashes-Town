@@ -295,16 +295,7 @@ export function createStable3Map(world: World): ServerMap {
 			add(entities.gardenLeika4(7.344 + gardenX, 70.625 + gardenY));
 
 			const keks = 3.54166666667;
-			const applesX1 = 5.84375;
-			const applesX2 = 8.09375;
-			const applesX3 = 10.34375;
-			const applesX4 = 12.6875;
-			const applesX5 = 14.84375;
-			const applesX6 = 17;
-			const applesY1 = 60;
-			const applesY2 = 60+keks;
-			const applesY3 = 60+keks*2;
-			const applesY4 = 60+keks*3;
+
 
 			add(entities.gardenZemlya1(7 + gardenX, 60 + gardenY));
 			add(entities.gardenZemlya1(11.5 + gardenX, 60 + gardenY));
@@ -324,60 +315,7 @@ export function createStable3Map(world: World): ServerMap {
 			
 			add(entities.gardenZemlya2(28 + gardenX, 63 + gardenY));
 			add(entities.gardenZemlya2(25 + gardenX, 63 + gardenY));
-			
-			
-			add(entities.gardenTree1A(applesX1 + gardenX, applesY1 + gardenY));
-			add(entities.gardenApples11(applesX1 + gardenX, applesY1 + gardenY));
-			add(entities.gardenTree2A(applesX2 + gardenX, applesY1 + gardenY));
-			add(entities.gardenApples23(applesX2 + gardenX, applesY1 + gardenY));
-			add(entities.gardenTree3B(applesX3 + gardenX, applesY1 + gardenY));
-			add(entities.gardenApples31(applesX3 + gardenX, applesY1 + gardenY));
-			add(entities.gardenTree1A(applesX4 + gardenX, applesY1 + gardenY));
-			add(entities.gardenApples12(applesX4 + gardenX, applesY1 + gardenY));
-			add(entities.gardenTree2C(applesX5 + gardenX, applesY1 + gardenY));
-			add(entities.gardenApples21(applesX5 + gardenX, applesY1 + gardenY));
-			add(entities.gardenTree3B(applesX6 + gardenX, applesY1 + gardenY));
-			add(entities.gardenApples31(applesX6 + gardenX, applesY1 + gardenY));
-			
-			add(entities.gardenTree3B(applesX1 + gardenX, applesY2 + gardenY));
-			add(entities.gardenApples31(applesX1 + gardenX, applesY2 + gardenY));
-			add(entities.gardenTree1A(applesX2 + gardenX, applesY2 + gardenY));
-			add(entities.gardenApples13(applesX2 + gardenX, applesY2 + gardenY));
-			add(entities.gardenTree2B(applesX3 + gardenX, applesY2 + gardenY));
-			add(entities.gardenApples22(applesX3 + gardenX, applesY2 + gardenY));
-			add(entities.gardenTree3B(applesX4 + gardenX, applesY2 + gardenY));
-			add(entities.gardenApples33(applesX4 + gardenX, applesY2 + gardenY));
-			add(entities.gardenTree1A(applesX5 + gardenX, applesY2 + gardenY));
-			add(entities.gardenApples12(applesX5 + gardenX, applesY2 + gardenY));
-			add(entities.gardenTree2B(applesX6 + gardenX, applesY2 + gardenY));
-			add(entities.gardenApples21(applesX6 + gardenX, applesY2 + gardenY));
-			
-			add(entities.gardenTree2A(applesX1 + gardenX, applesY3 + gardenY));
-			add(entities.gardenApples21(applesX1 + gardenX, applesY3 + gardenY));
-			add(entities.gardenTree3B(applesX2 + gardenX, applesY3 + gardenY));
-			add(entities.gardenApples33(applesX2 + gardenX, applesY3 + gardenY));
-			add(entities.gardenTree1A(applesX3 + gardenX, applesY3 + gardenY));
-			add(entities.gardenApples12(applesX3 + gardenX, applesY3 + gardenY));
-			add(entities.gardenTree3C(applesX4 + gardenX, applesY3 + gardenY));
-			add(entities.gardenApples32(applesX4 + gardenX, applesY3 + gardenY));
-			add(entities.gardenTree3A(applesX5 + gardenX, applesY3 + gardenY));
-			add(entities.gardenApples33(applesX5 + gardenX, applesY3 + gardenY));
-			add(entities.gardenTree1B(applesX6 + gardenX, applesY3 + gardenY));
-			add(entities.gardenApples11(applesX6 + gardenX, applesY3 + gardenY));
-			
-			
-			add(entities.gardenTree1B(applesX1 + gardenX, applesY4 + gardenY));
-			add(entities.gardenApples11(applesX1 + gardenX, applesY4 + gardenY));
-			add(entities.gardenTree2A(applesX2 + gardenX, applesY4 + gardenY));
-			add(entities.gardenApples21(applesX2 + gardenX, applesY4 + gardenY));
-			add(entities.gardenTree2C(applesX3 + gardenX, applesY4 + gardenY));
-			add(entities.gardenApples22(applesX3 + gardenX, applesY4 + gardenY));
-			add(entities.gardenTree1B(applesX4 + gardenX, applesY4 + gardenY));
-			add(entities.gardenApples13(applesX4 + gardenX, applesY4 + gardenY));
-			add(entities.gardenTree1A(applesX5 + gardenX, applesY4 + gardenY));
-			add(entities.gardenApples12(applesX5 + gardenX, applesY4 + gardenY));
-			add(entities.gardenTree3B(applesX6 + gardenX, applesY4 + gardenY));
-			add(entities.gardenApples31(applesX6 + gardenX, applesY4 + gardenY));
+
 		}
 	}
 
@@ -474,18 +412,18 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.stableWallHalfSecurity(8.250, 15.000));
 
 	add(entities.stableWallNoCover(16, 15));
-	add(entities.stableWallNoCover(18, 15));
-	add(entities.stableWallNoCover(20, 15));
+	add(entities.stableWallNoCover(19, 15));
 	add(entities.stableWallNoCover(22, 15));
-	add(entities.stableWallNoCover(24, 15));
-	add(entities.stableWallNoCover(26, 15));
+	add(entities.stableWallNoCover(25, 15));
 	add(entities.stableWallNoCover(28, 15));
+	add(entities.stableWallNoCover(31, 15));
+	add(entities.stableWallNoCover(34, 15));
 
 	add(entities.stablePipes1(16, 15));
-	add(entities.stablePipes2(18, 15));
-	add(entities.stablePipes3(20, 15));
-	add(entities.stablePipes4(22, 15));
-	add(entities.stablePipes5(24, 15));
+	add(entities.stablePipes2(19, 15));
+	add(entities.stablePipes3(22, 15));
+	add(entities.stablePipes4(25, 15));
+	add(entities.stablePipes5(28, 15));
 
 	add(entities.stableWallHalfLeftCorner1(8.000, 20.000));
 	add(entities.stableWallHalfRightCorner1(10.000, 20.000));
@@ -503,6 +441,45 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.stableWallTall(17.000, 21.000));
 
 	add(entities.superlight(6, 12));
+
+
+	add(entities.gardenTree1A(15.000, 36.000));
+	add(entities.gardenTree1A(22.000, 36.000));
+	add(entities.gardenTree1A(29.000, 36.000));
+	add(entities.gardenTree1B(17.000, 36.000));
+	add(entities.gardenTree1B(24.000, 36.000));
+	add(entities.gardenTree1B(31.000, 36.000));
+	add(entities.gardenTree1C(19.000, 36.000));
+	add(entities.gardenTree1C(26.000, 36.000));
+	add(entities.gardenTree1C(33.000, 36.000));
+	add(entities.gardenTree2A(15.000, 40.000));
+	add(entities.gardenTree2A(22.000, 40.000));
+	add(entities.gardenTree2A(29.000, 40.000));
+	add(entities.gardenTree2B(17.000, 40.000));
+	add(entities.gardenTree2B(24.000, 40.000));
+	add(entities.gardenTree2B(31.000, 40.000));
+	add(entities.gardenTree2C(19.000, 40.000));
+	add(entities.gardenTree2C(26.000, 40.000));
+	add(entities.gardenTree2C(33.000, 40.000));
+	add(entities.gardenTree3A(15.000, 44.000));
+	add(entities.gardenTree3A(22.000, 44.000));
+	add(entities.gardenTree3A(29.000, 44.000));
+	add(entities.gardenTree3B(17.000, 44.000));
+	add(entities.gardenTree3B(24.000, 44.000));
+	add(entities.gardenTree3B(31.000, 44.000));
+	add(entities.gardenTree3C(33.000, 44.000));
+	add(entities.gardenTree3C(26.000, 44.000));
+	add(entities.gardenTree3C(19.000, 44.000));
+	add(entities.gardenTree1A(36.000, 36.000));
+	add(entities.gardenTree1B(38.000, 36.000));
+	add(entities.gardenTree1C(40.000, 36.000));
+	add(entities.gardenTree2A(36.000, 40.000));
+	add(entities.gardenTree2B(38.000, 40.000));
+	add(entities.gardenTree2C(40.000, 40.000));
+	add(entities.gardenTree3A(36.000, 44.000));
+	add(entities.gardenTree3B(38.000, 44.000));
+	add(entities.gardenTree3C(40.000, 44.000));
+
 
 	if (DEVELOPMENT) {
 		addSpawnPointIndicators(world, map);
