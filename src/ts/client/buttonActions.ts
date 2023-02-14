@@ -88,8 +88,9 @@ export const actionExpressionDefaultPalette = mockPaletteManager.add(Array.from(
 expressionPony.defaultPalette = actionExpressionDefaultPalette;
 expressionPony.defaultPalette.colors[4] = 0xe16200ff; // tongue color
 
+const resetExpression = DefinedLocalization.define({ default: 'Reset expression', /* ru: ''*/ })
 export function expressionButtonAction(expression: Expression | undefined): ExpressionButtonAction {
-	return { type: 'expression', expression, title: expression ? '' : 'Reset expression' };
+	return { type: 'expression', expression, title: expression ? '' : resetExpression };
 }
 
 export function commandButtonAction(command: string, icon: string, title?: LocaleIndex | string): CommandButtonAction {
@@ -144,8 +145,8 @@ if (DEVELOPMENT) {
 }
 
 const actionCommandActions = [
-	commandButtonAction('/consume', '🥣', 'Consume'),
-	commandButtonAction('/store', '📦', 'Store'),
+	commandButtonAction('/consume', '🥣', DefinedLocalization.define({ default: 'Consume', /*ru: ""*/ })),
+	commandButtonAction('/store', '📦',   DefinedLocalization.define({ default: 'Store', /*ru: ""*/ })),
 ];
 
 const houseActions = [
