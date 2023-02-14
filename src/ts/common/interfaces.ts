@@ -1520,25 +1520,25 @@ export interface ChatMessage {
 }
 
 export interface CommonButtonAction {
-	title?: string;
+	title?: LocaleIndex |string;
 }
 
 export interface ExpressionButtonAction {
 	type: 'expression';
 	expression: Expression | undefined;
-	title?: string;
+	title?: LocaleIndex |string;
 }
 
 export interface CommandButtonAction {
 	type: 'command';
-	title: string;
+	title: LocaleIndex |string;
 	icon: string;
 	command: string;
 }
 
 export interface ActionButtonAction {
 	type: 'action';
-	title: string;
+	title: LocaleIndex | string;
 	action: string;
 	sendAction: Action;
 	key?: number;
@@ -1546,7 +1546,7 @@ export interface ActionButtonAction {
 
 export interface HouseButtonAction {
 	type: 'house';
-	title: string;
+	title: LocaleIndex |string;
 	action: string;
 	sendAction: Action;
 }
@@ -1556,7 +1556,7 @@ export interface ItemButtonAction {
 	id: string;
 	icon?: DrawableInstructions;
 	count?: number;
-	title?: string;
+	title?: LocaleIndex | string;
 }
 
 export interface DrawableInstructions {

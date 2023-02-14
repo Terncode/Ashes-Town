@@ -7,7 +7,8 @@ import {
 import * as sprites from '../../../generated/sprites';
 import {
 	Eye, Muzzle, ColorExtraSet, ColorExtra, Iris, ExpressionExtra, PonyEye, ButtonAction, Action,
-	ButtonActionSlot
+	ButtonActionSlot,
+	LocaleIndex
 } from '../../../common/interfaces';
 import { createExpression, readFileAsText } from '../../../client/clientUtils';
 import { ACTION_EXPRESSION_BG, ACTION_EXPRESSION_EYE_COLOR, fillToOutline } from '../../../common/colors';
@@ -20,6 +21,7 @@ import { ActionsCommon } from '../actions-dragdrop/actions-dragdrop';
 import { SettingsService } from '../../services/settingsService';
 import { definedLocalization } from '../../../client/gameUtils';
 import * as lang from './../../../client/localization/langActionsModal';
+import { useLocale } from '../../../common/localization';
 
 function eyeSprite(e: PonyEye | undefined) {
 	return createEyeSprite(e, 0, sprites.defaultPalette);
@@ -202,7 +204,7 @@ export class ActionsModal implements OnInit, OnDestroy {
 	set canSetExpressionOnEffect(bool: boolean) {
 		this.expressionLock = bool;
 	}
-	getLang(index: number) {
-		return definedLocalization.get(index);
+	getLang(index: LocaleIndex | string) {
+		return useLocale(index, definedLocalization);
 	}
 }

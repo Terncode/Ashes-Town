@@ -13,7 +13,7 @@
 			)
 				.d-flex.align-items-center.mb-2(*ngFor="let a of actions; let i = index")
 					action-button.mb-0.mr-2(cdkDrag [cdkDragData]="a" [action]="a" [shadow]="false")
-					b.description {{a.title}}
+					b.description {{ getLang(a.title) }}
 					div(*ngIf="a.key")
 						kbd-key-mapped([inputEvent]="a.key" single="0").ml-2.mb-1
 		tab(title="Building" [icon]="houseIcon")
@@ -23,7 +23,7 @@
 			)
 				.d-flex.align-items-center.mb-2(*ngFor="let a of house; let i = index")
 					action-button.mb-0.mr-2(cdkDrag [cdkDragData]="a" [action]="a" [shadow]="false")
-					b.description {{a.title}}
+					b.description {{ getLang(a.title) }}
 					div(*ngIf="a.key")
 						kbd-key-mapped([inputEvent]="a.key" single="0").ml-2.mb-1
 
@@ -90,7 +90,7 @@
 			)
 				.d-flex.align-items-center.mb-2(*ngFor="let a of commands")
 					action-button.mb-0.mr-2(cdkDrag [cdkDragData]="a" [action]="a" [shadow]="false")
-					b.description {{a.title}}
+					b.description {{ getLang(a.title) }}
 
 		tab(title="Options" [icon]="optionsIcon")
 			div(*tabContent)
