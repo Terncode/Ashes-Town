@@ -2,7 +2,7 @@ import { repeat } from 'lodash';
 import { isForbiddenMessage, createIsSuspiciousMessage } from '../common/security';
 import {
 	ChatType, MessageType, Action, LeaveReason, isPublicChat, isPartyChat, isPublicMessage, isPartyMessage,
-	toMessageType, isWhisper, isWhisperTo, isPublicTyping, isPartyTyping, isWhisperTyping, isTypingMessage
+	toMessageType, isWhisper, isWhisperTo, isPublicTyping, isPartyTyping, isWhisperTyping, isTypingMessage, LocaleIndex
 } from '../common/interfaces';
 import { trimRepeatedLetters, urlRegexTexts, ipRegexText, urlExceptionRegex } from '../common/filterUtils';
 import { parseExpression } from '../common/expressionUtils';
@@ -19,7 +19,7 @@ import { isWorldPointWithPaddingVisible } from '../common/camera';
 import { tileWidth } from '../common/constants';
 import { isDrunk } from '../common/entityUtils';
 import { isPrivateMap } from './serverMap';
-import { DefinedLocalization, LocaleIndex } from '../common/localization';
+import { DefinedLocalization } from '../common/localization';
 
 const allChatsDisabledMessage = DefinedLocalization.define({
 	default: `You have all chats disabled in the game settings (F2), other players will not see your messages`,

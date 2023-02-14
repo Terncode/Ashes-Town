@@ -1,4 +1,4 @@
-export type LocaleIndex = number;
+import { LocaleIndex } from "./interfaces";
 
 export interface Language {
 	iso: string;

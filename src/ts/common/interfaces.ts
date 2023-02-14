@@ -1,7 +1,7 @@
 import { Texture2D } from '../graphics/webgl/texture2d';
 import { WHITE, SHADOW_COLOR } from './colors';
 import { Animator } from './animator';
-import { Language, LocaleIndex } from './localization';
+import { Language } from './localization';
 import { symPalettePonyInfo, symPonyInfo } from './symbols';
 
 export type Log = (...args: any[]) => void;
@@ -2769,3 +2769,5 @@ export interface WeaponDamage {
 export interface DeathScreen {
 	message: string;
 }
+
+export type LocaleIndex = number;

@@ -4,7 +4,7 @@ import { IClient } from '../serverInterfaces';
 import { saySystem } from '../chat';
 import { isHiddenBy } from '../playerUtils';
 import { NotificationService } from './notification';
-import { InventoryItem, InventoryItemFlags, InventoryObject, ItemPointerSlot, NotificationFlags, PlayerTrade, } from '../../common/interfaces';
+import { InventoryItem, InventoryItemFlags, InventoryObject, ItemPointerSlot, LocaleIndex, NotificationFlags, PlayerTrade, } from '../../common/interfaces';
 import { isFriend } from './friends';
 import { lPlayerIsOffline, lReachedRejectionLimit, lTargetPlayerIsTooFarAway } from '../localization/langMisc';
 import { lCannotTrade, lTradePlayerCanceledTrade, lTradePlayerCanceledTradeBad, lYouOfferlTradePlayersBalanceTooLow,
@@ -14,7 +14,7 @@ import { addOneItemToInventory, cloneInventory, getInventoryItemById } from '../
 import { attachDebugMethod, hasFlag, isErrorAlike, times } from '../../common/utils';
 import { calculateTradesHash } from '../../common/hash';
 import { encodeIntractableInterface, INTERACTION_CLOSE } from '../../common/encoders/interactableEncoder';
-import { LocaleIndex, useLocale } from '../../common/localization';
+import { useLocale } from '../../common/localization';
 import { stringifyItems } from '../inventoryServerUtils';
 import { random, sample } from 'lodash';
 
