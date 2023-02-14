@@ -11,6 +11,7 @@ import { SeededMath } from './seededMath';
 import { lItemCannotBeBought, lItemCannotBeSold, lTraderNoLongerExist, lToFarAwayFromTheTrader, lTradeDoesNotExist } from './localization/langTrade';
 import { lYouDonNotHaveEnoughMoney } from './localization/langMisc';
 import { encodeIntractableInterface, INTERACTION_CLOSE } from '../common/encoders/interactableEncoder';
+import { useLocale } from '../common/localization';
 
 let tradeId = 0;
 export interface TraderMethods {
@@ -75,11 +76,7 @@ export function openClientTrade(client: IClient, trader: ActiveTrader) {
 
 	let message: string | undefined;
 	if (trader.message) {
-		if (typeof trader.message === 'number') {
-			message = client.localization.get(trader.message);
-		} else if (typeof trader.message === 'string') {
-			message = trader.message;
-		}
+		message = useLocale(trader.message, client.localization)
 	}
 
 	const tradeData: TradeData = {
