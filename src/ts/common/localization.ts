@@ -122,6 +122,9 @@ export class DefinedLocalization {
 			return defined.indexOf(found);
 		}
 
+		if (DEVELOPMENT) {
+			definedPartial.dev = `<${definedPartial.default}>`;
+		}
 		const index = defined.push(definedPartial as LocalizedText);
 		return index - 1;
 	}
