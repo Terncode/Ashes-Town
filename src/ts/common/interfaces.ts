@@ -1649,7 +1649,8 @@ export interface InventoryItem {
 export enum InventoryItemFlags {
 	None = 0,
 	CannotDropOnPublicMap = 1,
-	Salable = 2,
+	CannotDropOnPrivateMap = 2,
+	ForbidSelling = 4,
 }
 
 

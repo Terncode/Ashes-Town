@@ -1776,6 +1776,7 @@ if (DEVELOPMENT) {
 	describeInventoryItem('op_ban_hamer', { default: 'Ban hammer' }, {
 		holdableType: [entities.wpn999.type],
 		invAction: InvAction.Hold,
+		flags: InventoryItemFlags.CannotDropOnPublicMap | InventoryItemFlags.CannotDropOnPrivateMap | InventoryItemFlags.ForbidSelling,
 		maxQuantity: 1,
 		icon: {
 			offset: {

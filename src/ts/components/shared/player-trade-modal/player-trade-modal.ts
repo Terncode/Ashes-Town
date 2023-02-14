@@ -2,11 +2,11 @@ import { Component, Output, EventEmitter, OnInit, OnDestroy, ViewChild, ElementR
 import { Subscription } from 'rxjs';
 import { PonyTownGame } from '../../../client/game';
 import { BsModalService } from 'ngx-bootstrap/modal';
-import { DetailedTrade, IntractableInterfaceType, InventoryItem, ItemPointerSlot, PlayerTrade, PlayerTradeDeal, PlayerTradePrice, Point, UserTrades} from '../../../common/interfaces';
+import { CreateInventoryItem, DetailedTrade, IntractableInterfaceType, InventoryItem, InventoryItemFlags, ItemPointerSlot, PlayerTrade, PlayerTradeDeal, PlayerTradePrice, Point, UserTrades} from '../../../common/interfaces';
 import * as lang from '../../../client/localization/langTradeModal';
 import { definedLocalization } from '../../../client/gameUtils';
 import { faCheck, faTimes, faDoorOpen } from '../../../client/icons';
-import { attachDebugMethod, pushUniq, removeItem, times } from '../../../common/utils';
+import { attachDebugMethod, hasFlag, pushUniq, removeItem, times } from '../../../common/utils';
 import { addOneItemToInventory, cloneInventory, emptyInventory, getInventoryItemById } from '../../../common/inventory';
 import { SECOND, TRADE_SLOTS } from '../../../common/constants';
 import { calculateTradeHash, calculateTradesHash } from '../../../common/hash';
@@ -288,6 +288,15 @@ export class PlayerTradeModal implements OnInit, OnDestroy {
 
 	useItem(i: number, count?: number) {
 		if (this.sendQueue.length) return;
+		const item = this.inventory[i];
+		let invDes: CreateInventoryItem;
+		if (item) {
+			invDes = getInventoryItemById(item.id)!;
+			if (invDes && hasFlag(invDes.flags, InventoryItemFlags.ForbidSelling)) {
+				return;
+			}
+		}
+
 		if (i >= this.offset) {
 			const actualIndex = i - this.offset;
 			const pointers = this.pointers.filter(a => a.selfIndex === actualIndex).reverse();
@@ -305,8 +314,8 @@ export class PlayerTradeModal implements OnInit, OnDestroy {
 				if (this.inventory[pointer.index]) {
 					this.inventory[pointer.index]!.quantity += count;
 				} else {
-					const invDes = getInventoryItemById(selfItem.id!)!;
-					this.inventory[pointer.index] = invDes(count, selfItem.damage);
+				
+					this.inventory[pointer.index] = invDes!(count, selfItem.damage);
 				}
 				if (this.tradeData.sender.items[pointer.selfIndex]!.quantity <= 0) {
 					this.tradeData.sender.items[pointer.selfIndex] = null;
@@ -314,10 +323,9 @@ export class PlayerTradeModal implements OnInit, OnDestroy {
 				this.updatePointers();
 			}
 		} else {
-			const item = this.inventory[i];
 			if (item) {
 				const found = this.tradeData.sender.items.find(slot => slot && slot.id === item.id && !slot.damage &&
-					getInventoryItemById(item.id!)!.maxQuantity! > slot.quantity);
+					getInventoryItemById(item.id)!.maxQuantity! > slot.quantity);
 				let index = -1;
 				if (found) {
 					index = this.tradeData.sender.items.indexOf(found);
@@ -326,7 +334,7 @@ export class PlayerTradeModal implements OnInit, OnDestroy {
 					index = this.tradeData.sender.items.indexOf(null);
 				}
 				if (index !== -1) {
-					const itemDes = getInventoryItemById(item.id!)!;
+					const itemDes = getInventoryItemById(item.id)!;
 					const maxQuantity = itemDes.maxQuantity!;
 					let c = 1;
 					if (count === undefined) {
@@ -360,6 +368,11 @@ export class PlayerTradeModal implements OnInit, OnDestroy {
 	}
 	invChangeClass(number: number) {
 		return this.changes.get(number) ? 'change' : '';
+	}
+	unavailable(item: InventoryItem | null) {
+		if (!item) return false;
+		const itemDes = getInventoryItemById(item.id)!;
+		return !itemDes || hasFlag(itemDes.flags, InventoryItemFlags.ForbidSelling);
 	}
 
 	get valid() {

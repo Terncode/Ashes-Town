@@ -4,14 +4,14 @@ import { IClient } from '../serverInterfaces';
 import { saySystem } from '../chat';
 import { isHiddenBy } from '../playerUtils';
 import { NotificationService } from './notification';
-import { InventoryItem, InventoryObject, ItemPointerSlot, NotificationFlags, PlayerTrade, } from '../../common/interfaces';
+import { InventoryItem, InventoryItemFlags, InventoryObject, ItemPointerSlot, NotificationFlags, PlayerTrade, } from '../../common/interfaces';
 import { isFriend } from './friends';
 import { lPlayerIsOffline, lReachedRejectionLimit, lTargetPlayerIsTooFarAway } from '../localization/langMisc';
 import { lCannotTrade, lTradePlayerCanceledTrade, lTradePlayerCanceledTradeBad, lYouOfferlTradePlayersBalanceTooLow,
 	lYouOfferlTradePlayersBalanceTooLowBad, lSentTradeRequest, lSentTradeRequestBadName, lTradeFailed, lTradeNotification,
 	lTradeSuccess, lTradeYouCanceledTrade, lTradeYouDoNotEnoughSpaceInInventory, lTradeYourBalanceIsLow, lSentTradeRejectBadName, lSentTradeReject, emptyTradeEasterEggs, lTradeEmpty } from '../localization/langTrade';
 import { addOneItemToInventory, cloneInventory, getInventoryItemById } from '../../common/inventory';
-import { attachDebugMethod, isErrorAlike, times } from '../../common/utils';
+import { attachDebugMethod, hasFlag, isErrorAlike, times } from '../../common/utils';
 import { calculateTradesHash } from '../../common/hash';
 import { encodeIntractableInterface, INTERACTION_CLOSE } from '../../common/encoders/interactableEncoder';
 import { LocaleIndex, useLocale } from '../../common/localization';
@@ -157,7 +157,12 @@ export class PlayerTradeService {
 				}
 				const currentItem = items[pointer.selfIndex];
 				if (currentItem) {
-					const invItem = getInventoryItemById(currentItem.id)
+					const invItem = getInventoryItemById(currentItem.id);
+
+					if (invItem && hasFlag(invItem.flags, InventoryItemFlags.ForbidSelling)) {
+						throw new Error('Player trade: Invalid pointer item flag forbid selling');
+					}
+
 					if ((invItem && (invItem.maxQuantity || INV_DEFAULT_STACK) < currentItem.quantity) || (invItem && invItem.maxDurability && invItem.maxDurability >= (currentItem.damage || 0))) {
 						throw new Error('Player trade: Invalid pointer over stack');
 					}
