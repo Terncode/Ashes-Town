@@ -1,0 +1,7 @@
+.spoiler-content
+	.spoiler-bar.p-2.d-flex((click)="open = !open") 
+		.icon([class.rotated]="open")
+			fa-icon( [icon]="spoilerIcon" [fixedWidth]="true")
+		| {{ msg }}
+	.content([class.height-100]="open" [class.height-0]="!open")
+		ng-content
