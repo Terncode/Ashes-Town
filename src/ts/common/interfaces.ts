@@ -1,7 +1,7 @@
 import { Texture2D } from '../graphics/webgl/texture2d';
 import { WHITE, SHADOW_COLOR } from './colors';
 import { Animator } from './animator';
-import { Language } from './localization';
+import { Language, LocaleIndex } from './localization';
 import { symPalettePonyInfo, symPonyInfo } from './symbols';
 
 export type Log = (...args: any[]) => void;
@@ -1629,6 +1629,7 @@ export interface CreateInventoryItem extends InvItemDes {
 
 export interface InvItemDes {
 	id: string;
+	description?: LocaleIndex;
 	invAction: InvAction;
 	hash: number;
 	flags?: InventoryItemFlags;

@@ -27,3 +27,8 @@
     border: 2px solid $primary;
     overflow: none;
 }
+
+.description { 
+    width: 250px;
+    white-space: pre-wrap;
+}

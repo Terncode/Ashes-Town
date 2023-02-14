@@ -12,8 +12,13 @@ export const inventoryItemsHash = new Map<number, CreateInventoryItem>();
 export const holdableMap = new Map<number, CreateInventoryItem>();
 
 let hash = 0;
+
+interface InvItem extends Omit<InvItemDes, 'displayedName' | 'id' | 'hash' | 'description'> {
+	description?: LocalizedText;
+}
+
 // Function return function for creating an inventory item and binds inventory item properties to function
-function describeInventoryItem(id: string, locale: LocalizedText, invItem: Omit<InvItemDes, 'displayedName' | 'id' | 'hash'>): CreateInventoryItem {
+function describeInventoryItem(id: string, locale: LocalizedText, invItem: InvItem): CreateInventoryItem {
 	const itemHash = ++hash;
 	// checks if id is lowercase other wise it will convert
 	if (id.toLowerCase() !== id) {
@@ -59,6 +64,10 @@ function describeInventoryItem(id: string, locale: LocalizedText, invItem: Omit<
 
 	// binds id to function
 	method.id = id;
+
+	if (invItem.description) {
+		method.description = definedLocalization.define(invItem.description);
+	}
 
 	// binds maxQuantity to function if is not provided the default value is used. if maxDurability exist item is not stackable
 	const maxQuantity = method.maxQuantity = invItem.maxQuantity || (invItem.maxDurability ? 1 : INV_DEFAULT_STACK);
@@ -1787,7 +1796,7 @@ if (DEVELOPMENT) {
 
 if (DEVELOPMENT) {
 	// test item with durability, only appears in development...
-	describeInventoryItem('leaf-with-durability', { default: 'Leaf', ru: 'Листочек'}, {
+	describeInventoryItem('leaf-with-durability', { default: 'Leaf', ru: 'Листочек'}, { // DEVNOTE: You do not need to translte dev items
 		invAction: InvAction.Hold,
 		holdableType: [entities.leaves1.type],
 		icon: {
@@ -1795,4 +1804,20 @@ if (DEVELOPMENT) {
 		},
 		maxDurability: 200,
 	});
+	describeInventoryItem('test-description', { default: 'Description tester'}, {
+		description: { default: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.' },
+		invAction: InvAction.None,
+		icon: {
+			sprite: sprites.leaf_1,
+		},
+	});
+
+	describeInventoryItem('test-description-new-lines', { default: 'Description tester'}, {
+		description: { default: 'Lorem ipsum dolor sit amet,\nconsectetur adipiscing elit,\nsed do eiusmod tempor\nincididunt\nut\nlabore\net\ndolore\nmagna\naliqua.' },
+		invAction: InvAction.None,
+		icon: {
+			sprite: sprites.leaf_1,
+		},
+	});
+
 }
