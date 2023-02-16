@@ -15,10 +15,10 @@ const argv = require('yargs')
 	.option('removeheld', { type: 'array'}).argv;
 
 mongoose.connect(config.db, {
-	reconnectTries: Number.MAX_VALUE,
-	useNewUrlParser: true,
-	useCreateIndex: true,
-	useFindAndModify: false,
+	//reconnectTries: Number.MAX_VALUE,
+	//useNewUrlParser: true,
+	//useCreateIndex: true,
+	//useFindAndModify: false,
 });
 
 function iterate(query, onData, onEnd = () => process.exit()) {
