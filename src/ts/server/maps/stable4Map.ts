@@ -2,7 +2,6 @@ import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators, pickConfetti, createStableDoor, createVendingMachine } from '../mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { TileType, MapType, Holiday, ServerFlags, Season } from '../../common/interfaces';
 import { hasFlag } from '../../common/utils';
@@ -14,6 +13,7 @@ import * as ctrl from '../controllers';
 //import { placeInRow, placeInColumn } from '../mapBuildings';
 import { vendingMachineTradeItems } from '../tradeItems';
 import { holdItem } from '../playerUtils';
+import { createStableDoor, createVendingMachine, pickConfetti, addSpawnPointIndicators } from './utils/mapUtils';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable4.json'), 'utf8'));
 
