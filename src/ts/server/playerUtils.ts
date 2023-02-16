@@ -11,7 +11,7 @@ import {
 import { CharacterState, ServerConfig, AccountState, CharacterStateFlags, GameServerSettings } from '../common/adminInterfaces';
 import {
 	EntityState, Expression, PonyOptions, Action, ExpressionExtra, Eye, Muzzle, getMuzzleOpenness,
-	isExpressionAction, EntityPlayerState, UpdateFlags, InteractAction, Rect, HistoryActionResult, MapFlags, MapLimits, MessageType, InventoryObject, WeaponDescription
+	isExpressionAction, EntityPlayerState, UpdateFlags, InteractAction, Rect, HistoryActionResult, MapFlags, MapLimits, MessageType, InventoryObject, WeaponDescriptionMelee
 } from '../common/interfaces';
 import { encodeExpression, EMPTY_EXPRESSION, decodeExpression } from '../common/encoders/expressionEncoder';
 import { EXPRESSION_TIMEOUT, DAY, FLY_DELAY, SECOND, PONY_TYPE, MAX_DRUNK, MAP_LOAD_SAVE_TIMEOUT, PARTY_MAP_HOUSE_LIMITS, FREE_ITEMS_COOLDOWN, MAX_HEALTH, KILL_DISTANCE } from '../common/constants';
@@ -1667,8 +1667,8 @@ export function switchTool(client: IClient, reverse: boolean) {
 	}
 }
 
-export function attack(client: IClient, weapon: WeaponDescription) {
-	if (Date.now() - client.lastShot > weapon.specifications.fireRate) {
+export function meleeAttack(client: IClient, weapon: WeaponDescriptionMelee) {
+	if (Date.now() - client.lastShot > weapon.specifications.rate) {
 		if (client.map.killable.length) {
 			client.lastShot = Date.now();
 			const pony = client.pony;

@@ -3,7 +3,7 @@ import { stand, sneeze, defaultHeadAnimation, defaultBodyFrame, defaultHeadFrame
 import {
 	PaletteSpriteBatch, Pony, BodyAnimation, EntityState, SpriteBatch, ExpressionExtra, HeadAnimation, Palette,
 	PaletteManager, DrawOptions, Rect, EntityFlags, IMap, Entity, DoAction, Muzzle, Expression, getEyeOpenness,
-	Iris, EntityPlayerState, WorldMap, SwimType, HealthBar, PonyState, MuzzleFlash, WeaponDescription,
+	Iris, EntityPlayerState, WorldMap, SwimType, HealthBar, PonyState, MuzzleFlash, WeaponDescriptionMelee,
 } from './interfaces';
 import { hasFlag, pushUniq, removeItem, setFlag } from './utils';
 import { blinkFps, MAX_HEALTH, PONY_SPEED_TROT, PONY_TYPE, SECOND } from './constants';
@@ -49,7 +49,7 @@ import { MapType } from './interfaces';
 import { updateGunHold } from '../client/guns/gunsLogic';
 import { symGameMap, symPalettePonyInfo } from './symbols';
 import { random, sample } from '../lodash';
-import { holdWeapons } from './weapons';
+import { holdWeapons, isMeleeWeapon } from './weapons';
 
 const flyY = 15;
 const lightExtentX = 100;
@@ -322,12 +322,12 @@ export function setSwingAnimation(pony: Pony) {
 	}
 }
 
-function createSwingEffect(weapon: WeaponDescription, pony: Pony, paletteManager: PaletteManager) {
-	const muzzleFlash = weapon.muzzleFlash;
+function createSwingEffect(weapon: WeaponDescriptionMelee, pony: Pony, paletteManager: PaletteManager) {
+	const muzzleFlash = weapon.swingEffect;
 	if (muzzleFlash) {
 		const flashEntityRan = sample(muzzleFlash.entities)!;
 		setPaletteManager(paletteManager);
-		const flashEntity = flashEntityRan(weapon.barrel.x, weapon.barrel.y);
+		const flashEntity = flashEntityRan(weapon.ancor.x, weapon.ancor.y);
 		flashEntity.pickableX = muzzleFlash.offset.x;
 		flashEntity.pickableY = muzzleFlash.offset.y;
 		const flashObject: MuzzleFlash = {
@@ -351,11 +351,13 @@ export function animateSwing(game: PonyTownGame, pony: Pony, inner = false) {
 
 	const weapon = holdWeapons.get(pony.hold);
 	if (weapon) {
-		if (pony === game.player) {
-			game.vibrate(100);
+		if (isMeleeWeapon(weapon)) {
+			if (pony === game.player) {
+				game.vibrate(100);
+			}
+			setSwingAnimation(pony);
+			createSwingEffect(weapon, pony, game.paletteManager);
 		}
-		setSwingAnimation(pony);
-		createSwingEffect(weapon, pony, game.paletteManager);
 	}
 }
 

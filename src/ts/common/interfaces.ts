@@ -2743,22 +2743,51 @@ export interface AnimatedRenderable {
 	palette: Uint32Array;
 }
 
-
-export interface WeaponDescription {
-	type: number;
-	specifications: WeaponSpeciation;
-	barrel: Point;
-	muzzleFlash?: {
-		entities: CreateMirrorEntity[],
-		offset: Point,
-	}
-	weaponDamage?: WeaponDamage;
+export enum WeaponType{
+	Melee = 1,
+	Firearm
 }
 
-export interface WeaponSpeciation {
-	damage: number;
-	fireRate: number;
+export interface WeaponDescriptionBase<WS extends WeaponSpeciationBase> {
+	type: WeaponType;
+	entityType: number;
+	weaponDamage?: WeaponDamage;
+	specifications: WS;
+}
+
+export interface WeaponDescriptionMelee extends WeaponDescriptionBase<WeaponSpeciationMelee> {
+	type: WeaponType.Melee;
+	specifications: WeaponSpeciationMelee;
+	ancor: Point;
+	swingEffect?: {
+		entities: CreateMirrorEntity[];
+		offset: Point;
+	}
+}
+
+export interface WeaponDescriptionFirearm extends WeaponDescriptionBase<WeaponSpeciationFirearm> {
+	type: WeaponType.Melee;
+	specifications: WeaponSpeciationFirearm;
+	barrel: Point;
+	muzzleFlash?: {
+		entities: CreateMirrorEntity[];
+		offset: Point;
+	}
+}
+
+export type WeaponDescription = WeaponDescriptionFirearm | WeaponDescriptionMelee;
+
+export interface WeaponSpeciationFirearm extends WeaponSpeciationBase {
 	accuracy: number;
+}
+
+export interface WeaponSpeciationMelee extends WeaponSpeciationBase {
+	range: number;
+}
+
+export interface WeaponSpeciationBase {
+	damage: number;
+	rate: number;
 }
 
 export interface WeaponDamage {
