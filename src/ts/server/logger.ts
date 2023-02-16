@@ -106,7 +106,7 @@ export function chat(
 	}
 
 	const message = formatMessage(
-		client.accountId, `[${server.id}][${client.map.id || 'main'}][${client.characterName}]${mod}`, `${prefix}${text}`);
+		client.accountId, `[${server.id}][${client.map.id}][${client.characterName}]${mod}`, `${prefix}${text}`);
 
 	log(message);
 }

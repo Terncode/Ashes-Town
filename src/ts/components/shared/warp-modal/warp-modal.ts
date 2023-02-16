@@ -2,10 +2,11 @@ import { Component, Output, EventEmitter, OnInit, OnDestroy, HostListener } from
 import { Subscription } from 'rxjs';
 import { PonyTownGame } from '../../../client/game';
 import { BsModalService } from 'ngx-bootstrap/modal';
-import { WarpData, WarpPoint } from '../../../common/interfaces';
+import { IntractableInterfaceType, WarpData, WarpPoint } from '../../../common/interfaces';
 import { definedLocalization } from '../../../client/gameUtils';
-import * as lang from '../../../client/localizationStrings/langTradeModal';
-
+import * as lang from '../../../client/localization/langTradeModal';
+import { symGameSocket } from '../../../common/symbols';
+import { UserInput } from '../../../client/input/input';
 @Component({
 	selector: 'warp-modal',
 	styleUrls: ['warp-modal.scss'],
@@ -17,8 +18,6 @@ export class WarpModal implements OnInit, OnDestroy {
 	warpData?: WarpData;
 	@Output() close = new EventEmitter();
 	@Output() notify = new EventEmitter();
-	private readonly downKeys = ['KeyS', 'ArrowDown'];
-	private readonly upKeys = ['KeyW', 'ArrowUp'];
 	private readonly confirmKeys = ['Space', 'Enter'];
 	private activate = false;
 	private subscriptions: Subscription[] = [];
@@ -27,6 +26,14 @@ export class WarpModal implements OnInit, OnDestroy {
 	ngOnInit() {
 		this.warpData = this.modalService.config.initialState as WarpData;
 		this.subscriptions.push(this.game.onLeft.subscribe(() => this.close.emit()));
+
+		this.subscriptions.push(this.game.onInterface.subscribe(data => {
+			if (data && data.type === 'warp') {
+				this.warpData = data.data;
+			}
+		}));
+		this.game.input.onPressed(UserInput.DOWN, this.next);
+		this.game.input.onPressed(UserInput.UP, this.previous);
 		// not using timeout here causes some event ordering issues on mobile devices, and the modal stucks being open
 		// in case it still happens on some devices (unlikely), would make sense to increse the delay
 		setTimeout(() => this.notify.emit(), 250);
@@ -37,7 +44,16 @@ export class WarpModal implements OnInit, OnDestroy {
 		for (const sub of this.subscriptions) {
 			sub.unsubscribe();
 		}
+
+		this.game.input.offPressed(UserInput.DOWN, this.next);
+		this.game.input.offPressed(UserInput.UP, this.previous);
 		this.notify.emit();
+	}
+	next = () => {
+		this.highlightedWarp = this.selectNext(false);
+	}
+	previous = () => {
+		this.highlightedWarp = this.selectNext(true);
 	}
 	selectNext(up: boolean) {
 		const warpData = this.warpData!;
@@ -76,11 +92,7 @@ export class WarpModal implements OnInit, OnDestroy {
 			const code = event.code;
 			event.preventDefault();
 			event.stopPropagation();
-			if (this.downKeys.includes(code)) {
-				this.highlightedWarp = this.selectNext(false);
-			} else if (this.upKeys.includes(code)) {
-				this.highlightedWarp = this.selectNext(true);
-			} else if (this.confirmKeys.includes(code)) {
+			if (this.confirmKeys.includes(code)) {
 				if (!this.highlightedWarp) {
 					this.highlightedWarp = this.warpData.warps[0];
 				} else {
@@ -96,11 +108,11 @@ export class WarpModal implements OnInit, OnDestroy {
 	// 	return definedLocalization.get(index);
 	// }
 	async action(warp: WarpPoint) {
-		if ((!this.game.socket || !this.game.socket.isConnected)) {
+		if ((!this.game[symGameSocket] || !this.game[symGameSocket]!.isConnected)) {
 			return this.close.emit();
 		}
 		try {
-			await this.game.socket.server.interactInterface('warp', this.warpData!.id, warp.id.toString());
+			await this.game[symGameSocket]!.server.interactInterface(IntractableInterfaceType.Warp, this.warpData!.id, warp.id);
 		} catch (error) {
 			DEVELOPMENT && console.error(error);
 

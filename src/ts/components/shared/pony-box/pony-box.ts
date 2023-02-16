@@ -5,14 +5,17 @@ import { Model } from '../../services/model';
 import { PonyTownGame } from '../../../client/game';
 import {
 	partyLeaderIcon, faUserPlus, faUserTimes, faCheck, faMicrophoneSlash, faEyeSlash, faStar, faUserMinus,
-	faUserCog, faComment, faGift, faShoppingBasket, faMoneyBillWave
+	faUserCog, faComment, faGift, faShoppingBasket, faMoneyBillWave, faExchangeAlt
 } from '../../../client/icons';
-import { DAY, GIVE_ITEM_RANGE, MAX_MONEY_TRANSFER } from '../../../common/constants';
+import { DAY, GIVE_ITEM_RANGE, MAX_HEALTH, MAX_MONEY_TRANSFER } from '../../../common/constants';
 import { isPonyInParty, isPartyLeader } from '../../../client/partyUtils';
 import { getTag } from '../../../common/tags';
 import { isIgnored, isHidden, isFriend, isNpc, getInteractBounds, entityInRange } from '../../../common/entityUtils';
 import { setFlag, clamp } from '../../../common/utils';
 import { pickEntitiesByRect } from '../../../common/worldMap';
+import { symGameMap, symGameSelected } from '../../../common/symbols';
+import { definedLocalization } from '../../../client/gameUtils';
+import * as lang from '../../../client/localization/langPonyBox';
 
 @Component({
 	selector: 'pony-box',
@@ -20,6 +23,7 @@ import { pickEntitiesByRect } from '../../../common/worldMap';
 	styleUrls: ['pony-box.scss'],
 })
 export class PonyBox {
+	readonly lang = lang;
 	readonly leaderIcon = partyLeaderIcon;
 	readonly inviteIcon = faUserPlus;
 	readonly removeIcon = faUserTimes;
@@ -31,6 +35,7 @@ export class PonyBox {
 	readonly addFriendIcon = faUserPlus;
 	readonly removeFriendIcon = faUserMinus;
 	readonly messageIcon = faComment;
+	readonly tradeIcon = faExchangeAlt;
 	readonly shopIcon = faShoppingBasket;
 	readonly capsIcon = faMoneyBillWave;
 	readonly npcFlag = EntityFlags.NPC;
@@ -100,6 +105,9 @@ export class PonyBox {
 	addFriend() {
 		this.playerAction(PlayerAction.AddFriend);
 	}
+	trade() {
+		this.playerAction(PlayerAction.Trade);
+	}
 	removeFriend() {
 		this.playerAction(PlayerAction.RemoveFriend);
 	}
@@ -132,7 +140,7 @@ export class PonyBox {
 
 		if (this.dateNow + 500 < now) {
 			const bounds = getInteractBounds(player);
-			const npc = pickEntitiesByRect(this.game.map, bounds, false, false).find(e => e === this.pony);
+			const npc = pickEntitiesByRect(this.game[symGameMap], bounds, false, false).find(e => e === this.pony);
 
 			this.dateNow = now;
 			this.lastCheck = !!npc && entityInRange(npc, player);
@@ -140,8 +148,8 @@ export class PonyBox {
 		return this.lastCheck;
 	}
 	interact() {
-		if (this.canShowShopIcon && this.game.selected) {
-			const selected = this.game.selected;
+		if (this.canShowShopIcon && this.game[symGameSelected]) {
+			const selected = this.game[symGameSelected]!;
 			this.game.send(server => server.interact(selected.id, false));
 		} else {
 			this.game.showSystemMessage('NPC is out of range');
@@ -152,6 +160,9 @@ export class PonyBox {
 		this.moneyCount = clamp(this.moneyCount + value, 1, maxTransaction);
 	}
 	pay() {
+		if (this.moneyCount <= 0) {
+			return;
+		}
 		if (!this.sendingConfirmTransaction) {
 			this.sendingConfirmTransaction = true;
 			return;
@@ -164,5 +175,39 @@ export class PonyBox {
 				server.playerAction(ponyId, PlayerAction.TransferMoney, this.moneyCount);
 			});
 		}
+	}
+	get ignoredText() {
+		return isIgnored(this.pony!) ? this.getLang(this.lang.lUnignorePlayer) : this.getLang(this.lang.lIgnorePlayer);
+	}
+	get giveItemText() {
+		return `${this.getLang(this.lang.lGiveItem)} ${this.isHoldingItem() && !this.isInRageForGiveItem() ? ` (${this.getLang(this.lang.lTooFarAway)})` : ''}`;
+	}
+	get tradeText() {
+		return `${this.getLang(this.lang.lTrade)} ${!this.isInRageForGiveItem() ? ` (${this.getLang(this.lang.lTooFarAway)})` : ''}`;
+	}
+	get transferMoneyText() {
+		return `${this.getLang(this.lang.lTransferCaps)} ${!this.isInRageForGiveItem() ? ` (${this.getLang(this.lang.lTooFarAway)})` : ''}`;
+	}
+	get renderHealthBar() {
+		return this.game.drawHealthBars && this.pony && this.pony.healthBar !== undefined;
+	}
+	get healthBarStyle() {
+		return {
+			width: this.pony ? `${Math.round((this.pony.healthBar?.health || 0) / (this.pony.maxHealth || MAX_HEALTH) * 100)}%` : '100%'
+		};
+	}
+	get healthText() {
+		return this.pony ? `${this.pony.healthBar?.health} / ${this.pony.maxHealth	|| MAX_HEALTH}` : '';
+	}
+	get alignButtons() {
+		if (this.renderHealthBar) {
+			return {
+				top: '80px',
+			};
+		}
+		return {};
+	}
+	getLang(index: number) {
+		return definedLocalization.get(index);
 	}
 }

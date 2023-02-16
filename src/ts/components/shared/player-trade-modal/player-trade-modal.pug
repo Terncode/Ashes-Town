@@ -1,0 +1,72 @@
+.modal-body
+	div.m-2.row
+			h5.modal-title.mr-auto(labelledBy=".modal")
+				| {{tradeText}}
+			h3.modal-title()
+				ng2-odometer([number]="money")
+				emote-box.m-1([emote]="moneyEmoji")
+	div.list-group
+		div.user-box([ngClass]="getConfirmationClass(tradeData.receiver.confirmed)")
+			.row.m-2
+				h3.mr-auto {{getLang(lang.lYouReceive)}}: 
+				.confirmation-msg {{ confirmationText }}
+			.trade-inv-box
+				.inv-slot(*ngFor="let item of tradeData.receiver.items; index as i;" [ngClass]="invChangeClass(i)")
+					inventory-item-slot.inv-ani(
+						[item]="item"
+						[canMove]="false"
+					)
+			.price.m-1.p-1([ngClass]="invChangeClass(-1)")
+				span(translate="no") {{getLang(lang.lCaps)}} {{ tradeData.receiver.price }}
+					emote-box.m-1([emote]="moneyEmoji")
+		div.user-box([ngClass]="getConfirmationClass(tradeData.sender.confirmed)")
+			.row.m-2
+				h3.mr-auto {{ getLang(lang.lYouOffer) }}: 
+				.confirmation-msg {{ selfMessageText }}
+			.trade-inv-box
+					.inv-slot(*ngFor="let item of tradeData.sender.items; index as i; ")
+						inventory-item-slot.inv-ani(
+							[item]="item"
+							[index]="i + offset"
+							[canMove]="false"
+							[selectiveUse]="true"
+							(use)="useItem(i + offset)"
+							(onSelectiveUse)="useItem(i + offset, $event)"
+						)
+			.price.m-1.p-1
+				.p-1
+					span(translate="no") {{getLang(lang.lCaps)}} {{ tradeData.sender.price }}
+						emote-box.m-1([emote]="moneyEmoji")
+				money-buttons([(value)]="sendPrice")
+		.list-group
+	h3 {{getLang(lang.lInventory)}}
+	.inv-scroller(#inv)
+		.inv-box
+			.inv-slot(*ngFor="let item of inventory; index as i; ")
+					inventory-item-slot.inv-ani(
+						[class.unavailable]="unavailable(item)"
+						[item]="item"
+						[index]="i"
+						[canMove]="false"
+						[selectiveUse]="true"
+						(use)="useItem(i)"
+						(onSelectiveUse)="useItem(i, $event)"
+						(canceledMove)="scrollTouch($event)" 
+					)
+
+	.fixed-warning.mt-3
+		.alert.alert-warning(*ngIf="tradeData.message") {{tradeData.message}}
+	
+.modal-footer.d-flex
+
+	.flex-grow-1
+		button.btn.btn-outline-secondary.mr-4([ngClass]="confirmClass" (click)="confirm()" [disabled]="!canConfirm") 
+			fa-icon([icon]="confirmIcon" [fixedWidth]="true")
+			| {{ getLang(lang.lConfirm) }} {{coolDownTime}}
+		button.btn.btn-outline-secondary.mr-4.text-danger((click)="reject()") 
+			fa-icon([icon]="rejectIcon" [fixedWidth]="true")
+			| {{ getLang(lang.lReject) }}
+	button.btn.btn-outline-secondary((click)="closeFn()")
+		fa-icon([icon]="closeIcon" [fixedWidth]="true")
+		| {{ getLang(lang.lClose) }}
+	

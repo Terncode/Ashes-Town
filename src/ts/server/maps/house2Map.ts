@@ -2,7 +2,7 @@ import * as entities from '../../common/entities';
 import { rect } from '../../common/rect';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators } from '../mapUtils';
+import { addSpawnPointIndicators } from './utils/mapUtils';
 import { TileType, MapType, MapFlags, EntityState, WallType } from '../../common/interfaces';
 import { createServerMap, setTile, MapData, saveMap, lockTile } from '../serverMap';
 import { WallController, LightController, UpdateController } from '../controllers';
@@ -103,7 +103,7 @@ export function createHouse2Map(world: World, _template = false): ServerMap {
 	wallController.lockWall(5, 15, 'yAxis');
 
 	add(entities.triggerDoor(5, map.height))
-		.trigger = (_, client) => goToMap(world, client, '', 'house');
+		.trigger = (_, client) => goToMap(world, client, 'main', 'house');
 
 	addEditable(entities.window1(2, windowY));
 	addEditable(entities.window1(5, windowY));

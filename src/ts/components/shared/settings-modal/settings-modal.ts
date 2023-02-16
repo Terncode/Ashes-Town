@@ -1,4 +1,4 @@
-import { Component, Output, Input, EventEmitter, OnInit, OnDestroy } from '@angular/core';
+import { Component, Output, Input, EventEmitter, OnInit, OnDestroy, TemplateRef, ViewChild } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { AccountSettings, BrowserSettings, GraphicsQuality, WeatherDetails } from '../../../common/interfaces';
 import { SettingsService } from '../../services/settingsService';
@@ -9,11 +9,14 @@ import { StorageService } from '../../services/storageService';
 import { cloneDeep } from '../../../common/utils';
 import { PonyTownGame } from '../../../client/game';
 import { updateRangeIndicator, readFileAsText } from '../../../client/clientUtils';
-import { faSlidersH, faCommentSlash, faGamepad, faImage, faDownload, faUpload, faComment } from '../../../client/icons';
-import * as lang from '../../../client/localizationStrings/langSettingsModal';
+import { faSlidersH, faCommentSlash, faGamepad, faImage, faDownload, faUpload, faComment, faInfoCircle } from '../../../client/icons';
+import * as lang from '../../../client/localization/langSettingsModal';
 import { definedLocalization } from '../../../client/gameUtils';
-import { Lang, languages } from '../../../client/localizationStrings/langApp';
-import { isMobile } from '../../../client/data';
+import { Lang, languages } from '../../../client/localization/langApp';
+import { isUsingKeyboard, isUsingTouch } from '../../../client/data';
+import { faKeyboard } from '../../../generated/fa-icons';
+import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
+import { UserInput } from '../../../client/input/input';
 
 
 @Component({
@@ -22,6 +25,10 @@ import { isMobile } from '../../../client/data';
 	styleUrls: ['settings-modal.scss'],
 })
 export class SettingsModal implements OnInit, OnDestroy {
+	@ViewChild('keybindingModal', { static: true }) keybindingModal!: TemplateRef<any>;
+	readonly eventIgnoreChat = UserInput.IGNORE_ALL_CHAT
+	readonly eventIgnorePublicChat = UserInput.IGNORE_PUBLIC_CHAT
+	readonly eventDisableTapToLook = UserInput.DISABLE_TAP_TO_LOOK
 	readonly lang = lang;
 	readonly maxChatlogRange = MAX_CHATLOG_RANGE;
 	readonly minChatlogRange = MIN_CHATLOG_RANGE;
@@ -34,8 +41,11 @@ export class SettingsModal implements OnInit, OnDestroy {
 	readonly controlsIcon = faGamepad;
 	readonly graphicsIcon = faImage;
 	readonly exportIcon = faDownload;
+	readonly infoIcon = faInfoCircle;
 	readonly importIcon = faUpload;
+	readonly keybindsIcon = faKeyboard;
 	readonly languages = languages;
+	modalRef?: BsModalRef;
 	language: Lang = this.languages[0];
 	@Output() close = new EventEmitter();
 	@Input() hideGraphicSettings = false;
@@ -43,12 +53,14 @@ export class SettingsModal implements OnInit, OnDestroy {
 	browser: BrowserSettings = {};
 	accountBackup: AccountSettings = {};
 	browserBackup: BrowserSettings = {};
+	private _gpu = '';
 	private done = false;
 	private subscription?: Subscription;
 	constructor(
 		private settingsService: SettingsService,
 		private storage: StorageService,
 		private game: PonyTownGame,
+		private modalService: BsModalService
 	) {
 		if (game.webgl) {
 			if (game.webgl.failedFBO) {
@@ -212,14 +224,26 @@ export class SettingsModal implements OnInit, OnDestroy {
 			this.browser.showTypingBubble = true;
 		}
 		if (this.browser.hideHud === undefined) {
-			this.browser.hideHud = isMobile ? true : false;
+			this.browser.hideHud = isUsingTouch ? true : false;
+		}
+
+		if (this.browser.disableDoublePressSprint === undefined) {
+			this.browser.disableDoublePressSprint = true;
+		}
+
+		if (this.browser.vibrate === undefined) {
+			this.browser.vibrate = true;
+		}
+
+		if (this.browser.vibrateIntensity === undefined) {
+			this.browser.vibrateIntensity = 50;
 		}
 	}
 	export() {
 		const account = { ...this.account, actions: undefined };
 		const browser = this.browser;
 		const data = JSON.stringify({ account, browser });
-		saveAs(new Blob([data], { type: 'text/plain;charset=utf-8' }), `pony-town-settings.json`);
+		saveAs(new Blob([data], { type: 'text/plain;charset=utf-8' }), `ashes-town-settings.json`);
 	}
 	async import(file: File | undefined) {
 		if (file) {
@@ -230,11 +254,38 @@ export class SettingsModal implements OnInit, OnDestroy {
 			Object.assign(this.browser, browser);
 		}
 	}
+	get gpu(): string {
+		if (this._gpu) {
+			return this._gpu;
+		}
+		if (this.game.webgl) {
+			const gl = this.game.webgl!.gl;
+			const debugInfo = gl.getExtension('webgl_debug_renderer_info');
+			const data = gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL);
+			if (typeof data === 'string') {
+				this._gpu = data;
+			}
+			return this._gpu;
+		}
+		return '';
+	}
+	openKeybinds() {
+		this.modalRef = this.modalService.show(this.keybindingModal, { ignoreBackdropClick: false });
+	}
 	langChange() {
 		this.account.language = this.language.short;
 		definedLocalization.setLang(this.language.short);
 	}
 	getLang(index: number) {
 		return definedLocalization.get(index);
+	}
+	get isUsingTouch() {
+		return isUsingTouch;
+	}
+	get showKeybinderButton() {
+		if (isUsingTouch) {
+			return (isUsingKeyboard || this.game.input.hasGamepadConnected);
+		}
+		return true;
 	}
 }

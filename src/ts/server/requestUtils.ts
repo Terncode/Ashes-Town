@@ -83,16 +83,20 @@ export const auth: RequestHandler = (req, res, next) => {
 	}
 };
 
-export const admin = (server: ServerConfig): RequestHandler => (req, res, next) => {
+export const admin = (server: ServerConfig, ref?: {render?: (req: Request, res: Response) => void}): RequestHandler => (req, res, next) => {
 	if (req.isAuthenticated() && req.user && isAdmin(req.user)) {
 		next(null);
 	} else {
 		if (!/Googlebot/.test(req.get('User-Agent')!)) {
 			createFromRequest(server, req).warn(`Unauthorized access (admin)`, req.originalUrl);
+			if (ref && ref.render) {
+				return ref.render(req, res);
+			}
+		} else {
+			res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+			res.sendStatus(403);
 		}
 
-		res.setHeader('X-Robots-Tag', 'noindex, nofollow');
-		res.sendStatus(403);
 	}
 };
 

@@ -125,26 +125,42 @@ function comparePonyInfoFields(a: any, b: any): boolean {
 
 // forbidden messages
 
-export function isForbiddenMessage(_message: string): boolean {
-	// NOTE: uncomment, to filter offensive messages
-	// if (/niggers$/.test(_message) || /faggots?/.test(_message)) return true;
 
-	// NOTE: add more filters here
+// forbidden messages
+const forbiddenMessageFilter = [
+	/f[ae]nt[ae]sy *.? *t..n/i,
+	/ф[аэе]нт[ае][зс]и *.? *т..н/i,
+	/д[её]рг[ёеу]н/i,
+	/д[её]рганс?[ т]/i,
+	/д ?[её] ?р ?г ?[у] ?н/i,
+	/d[еeu*]rg[eua]n/i,
+	/d ?e ?r ?g ?u ?n/i
+];
 
-	return false;
+const forbiddenNamesFilter = [
+	...forbiddenMessageFilter,
+	/[o○о0σõø][tţțťтᴛ7][cсćčçḉĉɕċƈȼ¢ς©ᴄ][o○о0σõø][cсćčçḉĉɕċƈȼ¢ς©ᴄ]/i, //suck off
+	/[cсćčçḉĉɕċƈȼ¢ς©ᴄ][eе3єεęėëê€é][kĸкḱǩķⱪꝃḳƙḵᶄꝁꝅʞκᴋ][cсćčçḉĉɕċƈȼ¢ς©ᴄ]/i, //sex
+	/[cсćčçḉĉɕċƈȼ¢ς©ᴄ]п[eе3єεęėëê€é][рp][mм][aаáα@4åα]/i, //sperm
+	/[dgд][pр][o○о0σõø][4ч]/i, //masturbation
+	/[шw]лю[xх][aаáα@4åα]/i, //slut
+	/[шw]лю[шw][kĸкḱǩķⱪꝃḳƙḵᶄꝁꝅʞκᴋ][aаáα@4åα]/i, //slut
+	/[пnηɴñń][pр][o○о0σõø][cсćčçḉĉɕċƈȼ¢ς©ᴄ][tţțťтᴛ][иυuúŭǔûṷüǘǚǜǖṳụűȕùủưứựừửữȗūṻųᶙůũṹṵᴜ][tţțťтᴛ7][уy][tţțťтᴛ7]/i, //prostitute
+	/[хx][aаáα@4åαo○о0σõø][хx][o○о0σõø]л/i, //hohol
+	/[хx][aаáα@4åαo○о0σõø][хx]л[o○о0σõø]/i, //hohlo
+	/[хx][aаáα@4åαo○о0σõø][хx]л[ыьb]/i, //hohly
+	/[мmnηɴñń][aаáα@4åαo○о0σõø][cсćčçḉĉɕċƈȼ¢ς©ᴄ][kĸкḱǩķⱪꝃḳƙḵᶄꝁꝅʞκᴋ][aаáα@4åα]л/i, //moskal
+	/[nηɴñńпн][ıιi!1íĭǐîïḯịȉìỉȋīįᶖɨĩḭᴉᵢ¡İ|ɪиn][гrg][гrg][eе3єεęėëê€é][pргr]/i, //nigger
+	/[nηɴñńпн][ıιi!1íĭǐîïḯịȉìỉȋīįᶖɨĩḭᴉᵢ¡İ|ɪиn][гrg][eе3єεęėëê€é][pргr]/i //niger
+];
+//[tţțťтᴛ7][рp][aаáα@4åα][xх] //trah - страх
+//[wшvвb][aаáα@4åα][гrg][пnηɴñńhн][eе3єεęėëê€é][rгрp]/i, //wagner
+//[aаáα@4åα][z3з][o○о0σõø][wшvв]/i, //azov - газов, базовый, назови
+
+export function isForbiddenMessage(message: string): boolean {
+	return forbiddenMessageFilter.some(r => r.test(message));
 }
 
-// forbidden name
-
-export function isForbiddenName(_value: string): boolean {
-	// NOTE: uncomment, to filter offensive names
-	// if (/niggers$/.test(_value) || /faggots?/.test(_value) || /hitler/.test(_value)) return true;
-
-	// NOTE: uncomment, to filter links in names
-	// if (ipRegex.test(_value) && !ipExceptionRegex.test(_value)) return true;
-	// if (urlRegex.test(_value) && !urlExceptionRegex.test(_value)) return true;
-
-	// NOTE: add more filters here
-
-	return false;
+export function isForbiddenName(value: string): boolean {
+	return forbiddenNamesFilter.some(r => r.test(value));
 }

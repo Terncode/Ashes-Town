@@ -49,12 +49,12 @@ export const unsupportedCode: PageOptions['unsupportedCode'] = {
 	// Update hash if code is changed
 	code: [
 		'window.onerror=function(){',
-		'try{new Function("let _=()=>{for(const _ of[new Map(),new Set(),new WeakMap()]){class __ {}}}")}',
+		'try{new Function("let a=Symbol();(async()=>{for(let c of[new Map,new Set,new WeakMap]){class b{}b[a]={}}})()")}',
 		'catch(_) {var d=document,i="getElementById";',
 		'd[i]("loading-text").textContent="You are using a browser that is no longer supported!\\nInstall newer browser to play";',
 		'd[i]("loading-error").hidden=true}}',
 	].join(''),
-	integrity: 'sha256-dGGZyWWz3Q4fJtuFi72C2QsFc23DmXFiRzqup3M34Ss=',
+	integrity:'sha256-R868IoNRScZld1Y1lg0okYhQ+TeXzy4t9T3eUBm5USs=',
 };
 
 function getFiles(urlBase: string, dir: string, sub: string): RevFile[] {
@@ -140,6 +140,9 @@ export function createIndex(assetsPath: string, adminAssetsPath: string) {
 		if (DEVELOPMENT) {
 			const address = config.local.split(':')[0];
 			const webpackPort = '8091';
+			if (true) { // DEV LOADER
+				loader = loader.replace('bootloader.js', 'dev-bootloader.js');
+			}
 			//loader = `http://${address}:${webpackPort}${loader}`;
 			scripts.push({src: `http://${address}:${webpackPort}/assets/scripts/vendor.js`, contentLength: 0});
 			scripts.push({src: `http://${address}:${webpackPort}${script.src.replace('/adm/', '/')}`, contentLength: 0});

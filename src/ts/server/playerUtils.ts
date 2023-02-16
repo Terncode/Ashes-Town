@@ -1,20 +1,20 @@
 import { sample } from 'lodash';
 import { createBinaryWriter, resetWriter } from 'ag-sockets';
-import { IClient, ServerEntity, Reporter, TokenData, ServerMap, HistoryAction } from './serverInterfaces';
+import { IClient, ServerEntity, Reporter, TokenData, ServerMap, HistoryAction, HealthHandler } from './serverInterfaces';
 import { IAccount, ICharacter, UpdateAccount, IOriginInfo, findFriendIds } from './db';
 import * as entities from '../common/entities';
 import { isShadowed, isMuted, supporterData } from '../common/adminUtils';
 import { getCapsCounterClient, handlePromiseDefault, setCapsCounterClient } from './serverUtils';
 import {
-	removeItem, hasFlag, distance, toInt, includes, containsPointWitBorder, distanceXY, setFlag, invalidEnum, SelfCleaningStringSet
+	removeItem, hasFlag, distance, toInt, includes, containsPointWitBorder, distanceXY, setFlag, invalidEnum, delay
 } from '../common/utils';
 import { CharacterState, ServerConfig, AccountState, CharacterStateFlags, GameServerSettings } from '../common/adminInterfaces';
 import {
 	EntityState, Expression, PonyOptions, Action, ExpressionExtra, Eye, Muzzle, getMuzzleOpenness,
-	isExpressionAction, EntityPlayerState, UpdateFlags, InteractAction, Rect, HistoryActionResult, MapFlags, MapLimits, LeaveReason, MessageType, InventoryObject
+	isExpressionAction, EntityPlayerState, UpdateFlags, InteractAction, Rect, HistoryActionResult, MapFlags, MapLimits, MessageType, InventoryObject, WeaponDescription
 } from '../common/interfaces';
 import { encodeExpression, EMPTY_EXPRESSION, decodeExpression } from '../common/encoders/expressionEncoder';
-import { EXPRESSION_TIMEOUT, DAY, FLY_DELAY, SECOND, PONY_TYPE, MAX_DRUNK, MAP_LOAD_SAVE_TIMEOUT, PARTY_MAP_HOUSE_LIMITS, FREE_ITEMS_COOLDOWN } from '../common/constants';
+import { EXPRESSION_TIMEOUT, DAY, FLY_DELAY, SECOND, PONY_TYPE, MAX_DRUNK, MAP_LOAD_SAVE_TIMEOUT, PARTY_MAP_HOUSE_LIMITS, FREE_ITEMS_COOLDOWN, MAX_HEALTH, KILL_DISTANCE } from '../common/constants';
 import { World } from './world';
 import { centerCameraOn, createCamera } from '../common/camera';
 import { findEntitiesInBounds, isMapEditCooled, addMapEditCooldown } from './serverMap';
@@ -24,19 +24,19 @@ import { getOriginFromHTTP } from './originUtils';
 import { createPony, getAndFixCharacterState, updateCharacterState } from './characterUtils';
 import {
 	updateEntityOptions, canBoopEntity, findPlayersThetCanBeSitOn, updateEntityState, updateEntityExpression,
-	sendAction, pushUpdateEntityToClient, fixPosition, isHoldingGrapes
+	sendAction, pushUpdateEntityToClient, fixPosition, isHoldingGrapes, stopMoving, updateEntityHealth
 } from './entityUtils';
 import { replaceEmojis } from '../client/emoji';
 import { expression, parseExpression } from '../common/expressionUtils';
 import {
 	canBoopOrKiss, isPonySitting, isPonyStanding, getBoopRect, canStand, isPonyFlying, setPonyState, canSit,
-	canLie, getKissRect, getSneezeRect, isPonyDrunkStanding, isPonyDrunkSitting, isDrunk, canLand
+	canLie, getKissRect, getSneezeRect, isPonyDrunkStanding, isPonyDrunkSitting, isDrunk, canLand, isFacingRight, hasHeadTurned
 } from '../common/entityUtils';
 import { withBorder } from '../common/rect';
 import { isOnlineFriend } from './services/friends';
 import { grapePurple, grapeGreen, tools /*, melee, misc, explosives, edibles*/ } from '../common/entities';
 import { saySystem, sayTo } from './chat';
-import { random } from '../lodash';
+import { clamp, random } from '../lodash';
 import { WallController } from './controllers/wallController';
 import { Language, DefinedLocalization } from '../common/localization';
 import { InventoriesHandler } from './inventoriesHandler';
@@ -45,12 +45,12 @@ import { getInventorySlotsCount, holdableMap } from '../common/inventory';
 import { handleItemDrop } from './inventoryServerUtils';
 import { lPickupCoolDownMessage, lYouHaveToDropItemBefAction, lYouHaveToDropItemBefPick } from './langServer';
 import { validateItem } from './controllerUtils';
-
-const notFeelingGood = DefinedLocalization.define({
-	default: 'I don\'t feel so good...',
-	ru: 'Что-то мне нехорошо...',
-});
-
+import { lAllToysUnlockedOnGiftOpen, lDeathAlcoholOverdose, lDeathMintAlsOverdose, lDeathOutOfHealth, lNotFeelingGood } from './localization/langMisc';
+import { encodeInventory } from '../common/encoders/inventoryEncoder';
+import { removeFromRegion } from './regionUtils';
+import { hasToyUnlocked2, holdToy, unholdToy, unlockToy2 } from './toys';
+import { SelfCleaningSet } from '../common/utilClasses';
+import { Toy, toys } from '../common/toys';
 
 export function isMutedOrShadowed(client: IClient) {
 	return client.shadowed || isMuted(client.account);
@@ -105,15 +105,14 @@ function isMobileUserAgent(userAgent?: string) {
 
 export function createClient(
 	client: IClient, account: IAccount, friends: string[], hides: string[], character: ICharacter, pony: ServerEntity,
-	defaultMap: ServerMap, reporter: Reporter, origin: IOriginInfo | undefined, inventoriesHandler: InventoriesHandler
+	defaultMap: ServerMap, reporter: Reporter, origin: IOriginInfo | undefined, inventoriesHandler: InventoriesHandler,
 ): IClient {
 	updateClientCharacter(client, character);
 
 	client.ip = origin && origin.ip || '';
 	client.country = origin && origin.country || '??';
 	client.userAgent = client.originalRequest && client.originalRequest.headers['user-agent'];
-	client.language = parseLanguage(client.originalRequest);
-
+	client.language = parseLanguage(client.originalRequest?.headers['accept-language']);
 	client.isMobile = isMobileUserAgent(client.userAgent);
 	client.accountId = account._id.toString();
 	client.accountName = account.name;
@@ -132,9 +131,13 @@ export function createClient(
 	client.character = character;
 	client.pony = pony;
 	client.map = defaultMap;
+	client.map.clientCount++;
 	client.isSwitchingMap = false;
 	client.inventory = createClientInventory(client, inventoriesHandler);
 	client.money = createMoneyHandler(client);
+	client.health = createHealthHandler(client, client.characterState.health || MAX_HEALTH);
+	client.lastWaterDamage = 0;
+	client.lastShot = 0;
 
 	client.notifications = [];
 	client.regions = [];
@@ -258,7 +261,7 @@ export function resetClientUpdates(client: IClient) {
 	client.subscribes.length = 0;
 }
 
-export function createCharacterState(entity: ServerEntity, map: ServerMap): CharacterState {
+export function createCharacterState(entity: ServerEntity, map: ServerMap, health: number): CharacterState {
 	const options = entity.options as PonyOptions;
 	const flags: CharacterStateFlags =
 		(hasFlag(entity.state, EntityState.FacingRight) ? CharacterStateFlags.Right : 0) |
@@ -288,12 +291,13 @@ export function createCharacterState(entity: ServerEntity, map: ServerMap): Char
 	if (options.mintAls) {
 		state.mintAls = options.mintAls;
 	}
+	state.health = health;
 
 	return state;
 }
 
 export async function createAndUpdateCharacterState(client: IClient, server: ServerConfig) {
-	const state = createCharacterState(client.pony, client.map);
+	const state = createCharacterState(client.pony, client.map, client.health.current);
 	await updateCharacterState(client.characterId, server.id, state);
 }
 
@@ -523,10 +527,10 @@ function filterTradeItems(type: number, name: string ) {
 //const ediblesTypes = entities.edibles.map(f => f.type).filter(e => filterTradeItems(e, 'ediblesTypes'));
 const candies1TypesFiltered = entities.candies1Types.filter(e => filterTradeItems(e, 'candy types'));
 const candies2TypesFiltered = entities.candies2Types.filter(e => filterTradeItems(e, 'candy 2 types'));
-//const pizzaTypes = entities.pizzaItems.map(f => f.type).filter(e => filterTradeItems(e, 'pizzaTypes'));
+const bookHeldTypesFiltered = entities.bookHeldTypes.filter(e => filterTradeItems(e, 'book types'));
 
 function createFreeItemGive() {
-	const users = new SelfCleaningStringSet(FREE_ITEMS_COOLDOWN);
+	const users = new SelfCleaningSet<string>(FREE_ITEMS_COOLDOWN);
 	return (client: IClient, hold: boolean, callback: (hold: boolean) => void) => {
 		const clientHolding = (client.pony.options &&  client.pony.options.hold);
 		if (hold) {
@@ -553,7 +557,7 @@ function createFreeItemGive() {
 	};
 }
 function createFreeItemGiveRotating() {
-	const users = new SelfCleaningStringSet(FREE_ITEMS_COOLDOWN);
+	const users = new SelfCleaningSet<string>(FREE_ITEMS_COOLDOWN);
 	return (client: IClient, hold: boolean, callback: (hold: boolean) => void) => {
 		const shouldReturn = () => {
 			if (users.has(client.accountId)) {
@@ -597,6 +601,7 @@ const giveCookie1 = createFreeItemGiveRotating();
 const giveCookie2 = createFreeItemGiveRotating();
 const giveMedkit1 = createFreeItemGive();
 const giveMedkit2 = createFreeItemGive();
+const giveBook = createFreeItemGiveRotating();
 
 
 const medkit1 = validateItem(entities.heldMedkit1.type);
@@ -688,6 +693,19 @@ export function interactWith(client: IClient, target: ServerEntity | undefined) 
 					});
 					break;
 				}
+				case InteractAction.GiveBook: {
+					const isHoldingBook = !!bookHeldTypesFiltered.find(e => e === hold);
+					giveBook(client, isHoldingBook, () => {
+						const hold = client.pony.options!.hold;
+						let book = hold;
+
+						while (hold === book) {
+							book = sample(bookHeldTypesFiltered)!;
+						}
+						holdItem(client.pony, book!);
+					});
+					break;
+				}
 				default:
 					invalidEnum(target.interactAction);
 			}
@@ -698,9 +716,9 @@ export function interactWith(client: IClient, target: ServerEntity | undefined) 
 export function useHeldItem(client: IClient) {
 	const hold = client.pony.options!.hold || 0;
 
-	// if (isGift(hold)) {
-	// 	openGift(client);
-	// }
+	 if (isGift(hold)) {
+	 	openGift(client);
+	 }
 
 	if (isConfettiGun(hold)) {
 		shootConfetti(client);
@@ -822,6 +840,7 @@ export function stand(client: IClient) {
 	}
 }
 
+
 const SIT_MAX_TIME = 2 * SECOND;
 const SIT_MAX_DIST = 1;
 const SIT_MAX_COUNT = 5;
@@ -835,7 +854,7 @@ function checkSuspiciousSitting(client: IClient) {
 		client.sitCount++;
 
 		if (client.sitCount > SIT_MAX_COUNT) {
-			client.reporter.warn(`Suspicious sitting`);
+			client.reporter.mod.other(`Suspicious sitting`);
 			client.sitCount = 0;
 		}
 	} else {
@@ -868,7 +887,7 @@ export function lie(client: IClient) {
 }
 
 export function fly(client: IClient) {
-	if (canPerformAction(client) && !isDrunk(getDrunkenness(client)) && client.pony.canFly && !isPonyFlying(client.pony)) {
+	if (canPerformAction(client) && !isDrunk(getDrunkenness(client)) && !hasFlag(client.map.flags, MapFlags.NoFly) && client.pony.canFly && !isPonyFlying(client.pony)) {
 		cancelEntityExpression(client.pony);
 		updateEntityState(client.pony, setPonyState(client.pony.state, EntityState.PonyFlying));
 		client.pony.inTheAirDelay = FLY_DELAY;
@@ -901,6 +920,15 @@ export function unholdItem(entity: ServerEntity) {
 	}
 }
 
+export function holdUnholdItem(entity: ServerEntity, hold: number) {
+	validateItem(hold);
+	if (entity.options && entity.options.hold === hold) {
+		unholdItem(entity);
+	} else if (entity.options && !entity.options.hold) {
+		holdItem(entity, hold);
+	}
+}
+
 export function getDrunkenness({ pony }: IClient) {
 	return pony.options ? pony.options.drunk || 0 : 0;
 }
@@ -916,217 +944,98 @@ export function makeSober(entity: ServerEntity) {
 	}
 }
 
-// toy
-
-export function holdToy(entity: ServerEntity, toy: number) {
-	if (entity.options && entity.options.toy !== toy) {
-		updateEntityOptions(entity, { toy });
-	}
-}
-
-export function unholdToy(entity: ServerEntity) {
-	if (entity.options && entity.options.toy) {
-		updateEntityOptions(entity, { toy: 0 });
-		delete entity.options.toy;
-	}
-}
-
-// gifts and toys
-
-const giftTypes = [entities.gift2.type];
-
-export const toys = [
-	// hat
-	{ type: 0, multiplier: 20 }, //20, on NMN: 20, on Xmas: 20
-	{ type: 0, multiplier: 15 }, //15, on NMN: 16, on Xmas: 19
-	{ type: 0, multiplier: 15 }, //15, on NMN: 16, on Xmas: 19
-	{ type: 0, multiplier: 15 }, // 15, on NMN: 16, on Xmas: 19
-	// snowpony
-	{ type: 0, multiplier: 15 }, //15, on NMN: 16, on Xmas: 17
-	{ type: 0, multiplier: 10 }, // clothes 10, on NMN: 11, on Xmas: 15
-	{ type: 0, multiplier: 3 }, // evil 3, on NMN: 7, on Xmas: 8
-	// gift
-	{ type: 0, multiplier: 10 }, //10, on NMN: 11, on Xmas: 16
-	{ type: 0, multiplier: 10 }, //10, on NMN: 11, on Xmas: 16
-	{ type: 0, multiplier: 10 }, //10, on NMN: 11, on Xmas: 16
-	{ type: 0, multiplier: 10 }, //10, on NMN: 11, on Xmas: 16
-	{ type: 0, multiplier: 5 }, //stable gift 5, on NMN: 7, on Xmas: 12
-	// hanging thing
-	{ type: 0, multiplier: 15 }, // bell 15, on NMN: 16, on Xmas: 17
-	{ type: 0, multiplier: 15 }, // mistletoe 15 , on NMN: 16, on Xmas: 17
-	{ type: 0, multiplier: 10 }, // cookie 10, on NMN: 12, on Xmas: 14
-	{ type: 0, multiplier: 6 }, // spider 6, on NMN: 14, on Xmas: 7
-	// teddy
-	{ type: 0, multiplier: 12 }, // brown 12, on NMN: 13, on Xmas: 13
-	{ type: 0, multiplier: 12 }, // brown angel 12, on NMN: 13, on Xmas: 13
-	{ type: 0, multiplier: 12 }, // black 12, on NMN: 13, on Xmas: 13
-	{ type: 0, multiplier: 12 }, // black angel 12, on NMN: 13, on Xmas: 13
-	{ type: 0, multiplier: 10 }, // brown clothes 10, on NMN: 13, on Xmas: 15
-	{ type: 0, multiplier: 10 }, // black clothes 10, on NMN: 13, on Xmas: 15
-	{ type: 0, multiplier: 7 }, // white santa 7, on NMN: 8, on Xmas: 14
-	// xmas tree
-	{ type: 0, multiplier: 10 }, //10, on NMN: 11, on Xmas: 14
-	{ type: 0, multiplier: 10 }, //10, on NMN: 11, on Xmas: 14
-	// deer
-	{ type: 0, multiplier: 10 }, //10, on NMN: 11, on Xmas: 14
-	{ type: 0, multiplier: 5 }, // with clothes 5, on NMN: 6, on Xmas: 12
-	// candy horns
-	{ type: 0, multiplier: 15 }, // one 15, on NMN: 16, on Xmas: 17
-	{ type: 0, multiplier: 10 }, // two 10, on NMN: 11, on Xmas: 13
-	{ type: 0, multiplier: 5 }, // two (alt) 5, on NMN: 6, on Xmas: 10
-	// star
-	{ type: 0, multiplier: 10 }, //10, on NMN: 14, on Xmas: 14
-	// halo
-	{ type: 0, multiplier: 10 }, //10, on NMN: 14, on Xmas: 12
-	//kepler
-	{ type: 0, multiplier: 2 }, //stablekitty 2, on NMN: 4, on Xmas: 4
-	{ type: 0, multiplier: 1 }, //stablekitty halloween 1, on NMN: 8, on Xmas: 2
-	{ type: 0, multiplier: 1 }, //stablekitty xmas 1, on NMN: 2, on Xmas: 8
-	// hanging stuff
-	{ type: 0, multiplier: 15 }, //cap 15, on NMN: 18, on Xmas: 16
-	{ type: 0, multiplier: 10 }, //landmine 10, on NMN: 14, on Xmas: 14
-	{ type: 0, multiplier: 10 }, //grenade 10, on NMN: 14, on Xmas: 14
-	{ type: 0, multiplier: 1 }, //raven 1, on NMN: 4, on Xmas: 3
-	{ type: 0, multiplier: 1 }, //radroach 1, on NMN: 4, on Xmas: 3
-
-	{ type: 0, multiplier: 7 }, //pumpkin 7, on NMN: 8, on Xmas: 7
-	{ type: 0, multiplier: 3 }, //jacko 3, on NMN: 5, on Xmas: 4
-	{ type: 0, multiplier: 1 }, //bloodwing 1, on NMN: 4, on Xmas: 2
+export const giftWeaponsTypes = [
+	entities.gift5.type,
+	entities.gift6.type
 ];
-//rare (3-6): black snowpony, stable gift, spider, deer clothes, colored candycanes
-//super rare (1-2): all 3 keplers, raven
 
-toys.forEach((toy, i) => toy.type = i + 1);
+export const giftToysTypes = [
+	entities.gift1.type,
+	entities.gift2.type
+];
 
-// const toyTypes = flatten(toys.map(x => array(x.multiplier, x.type)));
+const openableGift = [...giftWeaponsTypes, ...giftToysTypes];
 
-const CHUNK_SIZE = 31;
-export function convertToysToNewFormat(value: number[] | number | undefined): number[] {
-	if (!Array.isArray(value)) {
-		// If value is negative it means that number exceeded int32 limit.
-		// In this case we unlock first 32 toys for player.
-		if (value && value < 0) {
-			value = [2147483647, 1]; // Max int32 === 2147483647 ;
-		} else {
-			value = [toInt(value)];
-		}
-	}
-	return value;
-}
-
-function getToyChunk(type: number, chunks: number[]) {
-	const index = toys.findIndex(t => t.type === type);
-	const chunkIndex = Math.floor(index / CHUNK_SIZE);
-	const chunk = toInt(chunks[chunkIndex] || 0);
-	return {index, chunkIndex, chunk };
-}
-
-function hasToyUnlockedChunk(index: number, chunk: number) {
-	index = index % CHUNK_SIZE;
-	return hasFlag(chunk, 1 << index);
-}
-
-export function hasToyUnlocked(type: number, collectedToys: number[] | number | undefined) {
-	collectedToys = convertToysToNewFormat(collectedToys);
-	const { index, chunk } = getToyChunk(type, collectedToys);
-	return hasToyUnlockedChunk(index, chunk);
-}
-
-function unlockToyChunk(index: number, chunk: number) {
-	index = index % CHUNK_SIZE;
-	return chunk | (1 << index);
-}
-
-export function unlockToy(type: number, collectedToys: number[] | number | undefined): number[] {
-	collectedToys = convertToysToNewFormat(collectedToys);
-	const { index, chunk, chunkIndex } = getToyChunk(type, collectedToys);
-	collectedToys[chunkIndex] = unlockToyChunk(index, chunk);
-	return collectedToys;
-}
-
-function getCollectedToysCountChunk(chunk: number, max: number) {
-	let collected = 0;
-
-	for (let i = 0, bit = 1; i < max; i++ , bit <<= 1) {
-		if (chunk & bit) {
-			collected++;
-		}
-	}
-	return collected;
-}
-
-export function getCollectedToysCount(client: IClient) {
-	const stateToys = convertToysToNewFormat(client.account.state && client.account.state.toys);
-	const total = toys.length;
-	let len = total;
-	let collected = 0;
-	for (let i = 0; i < stateToys.length; i++) {
-		len -= CHUNK_SIZE;
-		const totalChunk = len < 0 ? CHUNK_SIZE + len : CHUNK_SIZE;
-		collected += getCollectedToysCountChunk(stateToys[i], totalChunk);
+export function openGift(client: IClient) {
+	const type = client.pony.options?.hold || 0;
+	if (includes(giftWeaponsTypes, type)) {
+		openGiftWeapons(client);
+	} else if (includes(giftToysTypes, type)) {
+		openGiftToy(client);
 	}
 
-	return { collected, total };
-}
+	/*const options = client.pony.options || {};
 
-export function getNextToyOrExtra(client: IClient) {
-	const collectedToys = client.account.state && client.account.state.toys;
-	const options = client.pony.options || {};
-	const extra = !!options.extra;
-	const toy = toInt(options.toy);
+	 if (isGift(options.hold)) {
+	 	let toyType = 0;
 
-	if (extra) {
-		return { extra: false, toy: 0 };
-	} else {
-		for (let i = toys.findIndex(t => t.type === toy) + 1; i < toys.length; i++) {
-			const type = toys[i].type;
-			if (hasToyUnlocked(type, collectedToys)) {
-				return { extra: false, toy: type };
-			}
-		}
+	 	do {
+	 		toyType = sample(toyTypes)!;
+	 	} while (toyType === options.toy);
 
-		return { extra: true, toy: 0 };
+	 	sendAction(client.pony, Action.PresentPoof);
+	 	unholdItem(client.pony);
+	 	setTimeout(() => holdToy(client.pony, toyType), 200);
+
+	 	const state = client.account.state || {};
+
+	 	if (!hasToyUnlocked(toyType, state.toys)) {
+	 		updateAccountState(client.account, state => {
+	 			state.toys = unlockToy(toyType, state.toys);
+	 		});
+	 	}
+	 }
+
+	if (client.account.state && client.account.state.gifts !== undefined && client.account.state.gifts > 1) {
+		holdItem(client.pony, entities.gift2.type);
 	}
-}
 
-export function openGift(_client: IClient) {
-	//const options = client.pony.options || {};
-
-	// if (isGift(options.hold)) {
-	// 	let toyType = 0;
-
-	// 	do {
-	// 		toyType = sample(toyTypes)!;
-	// 	} while (toyType === options.toy);
-
-	// 	sendAction(client.pony, Action.PresentPoof);
-	// 	unholdItem(client.pony);
-	// 	setTimeout(() => holdToy(client.pony, toyType), 200);
-
-	// 	const state = client.account.state || {};
-
-	// 	if (!hasToyUnlocked(toyType, state.toys)) {
-	// 		updateAccountState(client.account, state => {
-	// 			state.toys = unlockToy(toyType, state.toys);
-	// 		});
-	// 	}
-	// }
-
-	//if (client.account.state && client.account.state.gifts !== undefined && client.account.state.gifts > 1) {
-	//	holdItem(client.pony, entities.gift2.type);
-	//}
-
-	// if (client.account.state && client.account.state.gifts) {
-	// 	let count = 0;
-	// 	const { collected, total } = getCollectedToysCount(client);
+	 if (client.account.state && client.account.state.gifts) {
+	 	let count = 0;
+	 	const { collected, total } = getCollectedToysCount(client);
 		
-	// 	updateAccountState(client.account, state => state.gifts = count = Math.max(0, toInt(state.gifts) - 1));
-	// 	saySystem(client, `${count} 🎁 | ${collected}/${total} toys`);
-	// }
+	 	updateAccountState(client.account, state => state.gifts = count = Math.max(0, toInt(state.gifts) - 1));
+	 	saySystem(client, `${count} 🎁 | ${collected}/${total} toys`);
+	 }*/
+}
+
+const xmasWeapons = [
+	entities.xmasstopsign.type,
+	entities.xmasknifeSpear.type,
+	entities.xmasgolfclub.type,
+	entities.xmascandystick1.type,
+	entities.xmascandystick1.type,
+	entities.baseballbatxmas.type,
+	entities.xmashockeystick.type
+];
+
+function openGiftWeapons(client: IClient) {
+	sendAction(client.pony, Action.PresentPoof);
+	holdItem(client.pony, sample(xmasWeapons)!);
+}
+
+function openGiftToy(client: IClient) {
+	const lockedToys: Toy[] = [];
+	for (const toy of toys) {
+		if (!hasToyUnlocked2(toy, client.account.state?.toys)) {
+			lockedToys.push(toy);
+		}
+	}
+	const randomToy = sample(lockedToys);
+	if (!randomToy) {
+		saySystem(client, client.localization.get(lAllToysUnlockedOnGiftOpen));
+		return;
+	}
+	sendAction(client.pony, Action.PresentPoof);
+	unholdItem(client.pony);
+	unlockToy2(randomToy, client.account.state?.toys);
+
+	saySystem(client, `Unlocked toy ${randomToy.index} ${client.localization.get(randomToy.localized)}`);
+	setTimeout(() => holdToy(client.pony, randomToy.index), 200);
 }
 
 export function isGift(type: number | undefined) {
-	return type !== undefined && includes(giftTypes, type);
+	return type !== undefined && includes(openableGift, type);
 }
 
 // confetti guna
@@ -1195,6 +1104,8 @@ export function drinkBeverage(client: IClient) {
 	if (!isDrink(options.hold)) {
 		return saySystem(client, 'You cannot drink this item');
 	}
+	affectHealthFood(client);
+
 	sendAction(client.pony, Action.HoldPoof); //TODO: replace with something else
 	switch (options.hold) {
 		case entities.evergrain1.type:
@@ -1310,11 +1221,11 @@ export function increaseDrunk(client: IClient, level?: number) {
 	if (drunkLevel >= MAX_DRUNK) {
 		drunkLevel = MAX_DRUNK;
 		if (client.drunkDeathIncoming) {
-			killPlayer(client, LeaveReason.AlcoholOverdose);
+			killPlayer(client, lDeathAlcoholOverdose);
 			return;
 		} else {
 			client.drunkDeathIncoming = true;
-			sayTo(client, client.pony, client.localization.get(notFeelingGood), MessageType.Thinking);
+			sayTo(client, client.pony, client.localization.get(lNotFeelingGood), MessageType.Thinking);
 		}
 	}
 
@@ -1399,10 +1310,88 @@ const eatableType = [
 	entities.flareOff2.type,
 	...entities.grapesGreen.map(g => g.type),
 	...entities.grapesPurple.map(g => g.type),
+	entities.medicineCarex.type,
 ];
 
 export function isEatable(type: number|undefined) {
 	return type !== undefined && includes(eatableType, type);
+}
+const healthFood = new Map<number, number>();
+healthFood.set(entities.pizzaHeld0.type, 7);
+healthFood.set(entities.pizzaHeld1.type, 7);
+healthFood.set(entities.pizzaHeld2.type, 7);
+healthFood.set(entities.carrotHeld.type, 7); //free, spawns
+healthFood.set(entities.apple.type, 4); //free, spawns
+healthFood.set(entities.apple2.type, 4); //free, spawns
+healthFood.set(entities.appleGreen.type, 4); //free, spawns
+healthFood.set(entities.appleGreen2.type, 4); //free, spawns
+healthFood.set(entities.lime.type, 4);
+healthFood.set(entities.lemon.type, 4);
+healthFood.set(entities.mango.type, 4);
+healthFood.set(entities.muffin1.type, 5);
+healthFood.set(entities.mre1.type, 9);
+healthFood.set(entities.orange.type, 4); //free, spawns
+healthFood.set(entities.orange2.type, 4); //free, spawns
+healthFood.set(entities.pear.type, 4); //free, spawns
+healthFood.set(entities.banana.type, 4); //free, spawns
+healthFood.set(entities.candyCane1.type, 1); //free, storeable
+healthFood.set(entities.candyCane2.type, 1); //free, storeable
+healthFood.set(entities.cookie.type, 1); //free, storeable
+healthFood.set(entities.cookiePony.type, 1); //free, storeable
+healthFood.set(entities.chicken1held.type, 2);
+healthFood.set(entities.chicken1held2.type, 2);
+healthFood.set(entities.chicken1held3.type, 2);
+healthFood.set(entities.stick1meat2.type, 2); //free, requires free stick, requires "cooking"
+healthFood.set(entities.stick2meat2.type, 2); //free, requires free stick, requires "cooking"
+healthFood.set(entities.grapeGreen.type, 1);
+healthFood.set(entities.grapePurple.type, 1);
+entities.grapesGreen.forEach(g => healthFood.set(g.type, 1));
+entities.grapesPurple.forEach(g => healthFood.set(g.type, 1));
+healthFood.set(entities.water1.type, 1);
+healthFood.set(entities.waterInv.type, 1);
+healthFood.set(entities.sparklecola1Inv.type, 1);
+healthFood.set(entities.drapis1Inv.type, 1);
+healthFood.set(entities.lemonade2Inv.type, 1);
+healthFood.set(entities.drinkpink1Inv.type, 1);
+healthFood.set(entities.lemonade2.type, 1);
+healthFood.set(entities.sparklecola1.type, 1);
+healthFood.set(entities.drinkpink1.type, 1);
+healthFood.set(entities.drapis1.type, 1);
+healthFood.set(entities.lemonade1held.type, 1);
+healthFood.set(entities.water2held.type, 1); //free, non-storeable
+healthFood.set(entities.medicineCarex.type, 49); //loot only FOR NOW
+
+// reduce health
+healthFood.set(entities.stick1meat1.type, -15); //raw meat, free, requires free stick
+healthFood.set(entities.stick2meat1.type, -15); //raw meat, free, requires free stick
+healthFood.set(entities.pizzaHeld3.type, -25); //spoiled pizza, free
+healthFood.set(entities.candy1.type, -5); //mintals
+healthFood.set(entities.cigar1.type, -1);
+healthFood.set(entities.cigar2.type, -1);
+healthFood.set(entities.cigar3.type, -1);
+healthFood.set(entities.bottle1.type, -1);
+healthFood.set(entities.bottle2.type, -1);
+healthFood.set(entities.vodka1.type, -5);
+healthFood.set(entities.evergrain1.type, -20);
+healthFood.set(entities.whiskey1.type, -5);
+healthFood.set(entities.bottle1Inv.type, -1);
+healthFood.set(entities.bottle2Inv.type, -1);
+healthFood.set(entities.vodka1Inv.type, -5);
+healthFood.set(entities.evergrain1Inv.type, -20);
+healthFood.set(entities.whiskey1Inv.type, -5);
+healthFood.set(entities.beermug3.type, -1);
+healthFood.set(entities.beermug2.type, -1);
+
+function affectHealthFood(client: IClient) {
+	if (client.pony.options?.hold) {
+		const n = healthFood.get(client.pony.options.hold);
+		if (n) {
+			const r = n > 0 ? Math.ceil : Math.floor;
+			const o = random(n * 0.75, n || 1);
+			const current = client.health.current + o;
+			client.health.set(r(current));
+		}
+	}
 }
 
 export function eatHeldItem(client: IClient) {
@@ -1410,6 +1399,8 @@ export function eatHeldItem(client: IClient) {
 	if (!isEatable(options.hold)) {
 		return saySystem(client, 'You cannot eat this item');
 	}
+
+	affectHealthFood(client);
 
 	sendAction(client.pony, Action.HoldPoof);
 	switch (options.hold) {
@@ -1441,6 +1432,26 @@ export function eatHeldItem(client: IClient) {
 		case entities.flareOff2.type:
 			holdItem(client.pony, entities.flare2.type);
 			break;
+		case entities.grapesGreen[0].type:
+		case entities.grapesGreen[1].type:
+		case entities.grapesGreen[2].type:
+		case entities.grapesGreen[3].type:
+		case entities.grapesGreen[4].type:
+		case entities.grapesGreen[5].type:
+			holdItem(client.pony, greenGrapeTypes[greenGrapeTypes.indexOf(client.pony.options!.hold || 0) + 1]);
+			break;
+		case entities.grapesPurple[0].type:
+		case entities.grapesPurple[1].type:
+		case entities.grapesPurple[2].type:
+		case entities.grapesPurple[3].type:
+		case entities.grapesPurple[4].type:
+		case entities.grapesPurple[5].type:
+			holdItem(client.pony, purpleGrapeTypes[purpleGrapeTypes.indexOf(client.pony.options!.hold || 0) + 1]);
+			break;
+		case entities.grapesGreen[6].type:
+		case entities.grapesPurple[6].type:
+			unholdItem(client.pony);
+			break;
 		default:
 			return unholdItem(client.pony);
 	}
@@ -1452,11 +1463,11 @@ export function addMintAltEffect(client: IClient) {
 	mintAls++;
 	if (mintAls > MAX_MINT_ALS_LEVEL) {
 		if (client.mintAlsDeathIncoming) {
-			killPlayer(client, LeaveReason.MintAlsOverdose);
+			killPlayer(client, lDeathMintAlsOverdose);
 			return;
 		} else {
 			client.mintAlsDeathIncoming = true;
-			sayTo(client, client.pony, client.localization.get(notFeelingGood), MessageType.Thinking);
+			sayTo(client, client.pony, client.localization.get(lNotFeelingGood), MessageType.Thinking);
 		}
 		mintAls = MAX_MINT_ALS_LEVEL;
 	}
@@ -1558,11 +1569,12 @@ export function execAction(client: IClient, action: Action, settings: GameServer
 					} else {
 						const result = handleItemDrop(client, inv(1), world);
 						if (result) {
+							client.reporter.systemLog(`Dropped item from mouth ${inv.id} ${client.pony.x} ${client.pony.y}`);
 							unholdItem(client.pony);
 						}
 					}
 				} else {
-					saySystem(client, 'You cannot drop this item. Use /remove if you want to remove it');
+					saySystem(client, 'You cannot drop this item. Use /remove, /rrr or /rm if you want to remove it');
 				}
 			} else {
 				saySystem(client, 'You are not holding anything');
@@ -1652,6 +1664,35 @@ export function switchTool(client: IClient, reverse: boolean) {
 		holdItem(client.pony, tool.type);
 		const text = (client.isMobile && tool.textMobile) ? tool.textMobile : tool.text;
 		saySystem(client, client.localization.get(text));
+	}
+}
+
+export function attack(client: IClient, weapon: WeaponDescription) {
+	if (Date.now() - client.lastShot > weapon.specifications.fireRate) {
+		if (client.map.killable.length) {
+			client.lastShot = Date.now();
+			const pony = client.pony;
+			const right = isFacingRight(pony);
+			const map = client.map;
+			const offset = 1;
+			const xOff = right ? -offset : offset;
+			const x = pony.x - xOff;
+			const y = pony.y;
+			const closest = [...map.killable].sort((a,b) => distanceXY(a.x, a.y, x, y) > distanceXY(b.x, b.y, x, y) ? 1 : -1)[0];
+			const dist = distance(closest, client.pony);
+			if (right && x < closest.x || !right && x > closest.x || dist < 1) {
+				if (dist < (closest.hitboxRadius ?? KILL_DISTANCE)) {
+					const health = closest.healthHandler.current;
+					const maxDamage = weapon.specifications.damage;
+					const damage =  random(maxDamage * 0.75, maxDamage || 1);
+					closest.healthHandler.set(Math.round(health - damage), client);
+				}
+			}
+		}
+		if (hasHeadTurned(client.pony)) {
+			client.pony.state ^ EntityState.HeadTurned;
+		}
+		sendAction(client.pony, Action.MeleeAttack);
 	}
 }
 
@@ -1787,50 +1828,33 @@ export function getMapWallLimit(_mapId: string): MapLimits | undefined {
 	return undefined;
 }
 
-export function killPlayer(client: IClient, leaveReason: LeaveReason, instant = false) {
-	if (client.death) {
+
+export function killPlayer(client: IClient, localizationIndex: string | number) {
+	if (client.dead) {
 		return;
 	}
-	if (!instant) {
-		updateEntityOptions(client.pony, { dead : true });
-	}
+
+	client.dead = Date.now();
 	makeSober(client.pony);
 	removeMintAltEffect(client);
+	clearEffects(client);
+	const id = client.pony.id;
+	stopMoving(client.pony, Date.now());
+	const msg = typeof localizationIndex === 'string' ? localizationIndex : client.localization.get(localizationIndex);
+	const log = typeof localizationIndex === 'string' ? localizationIndex : DefinedLocalization.getDefault(localizationIndex);
+	client.reporter.systemLog(`Killed "${log}"`);
+	client.announceDeath(id, msg);
 
-	let leaveReasonString = 'killed';
-	switch (leaveReason) {
-		case LeaveReason.LandMine:
-			leaveReasonString = 'Stepped on landmine';
-			break;
-		case LeaveReason.AlcoholOverdose:
-			leaveReasonString = 'Alcohol overdose';
-			break;
-	}
-
-	client.death = {
-		leaveReason,
-		reason: leaveReasonString,
-		time: instant ? 1 : 5,
-	};
+	removeFromRegion(client.pony, client.pony.region!, client.map);
 }
 
-interface AcceptLanguageHeaders {
-	headers: {
-		'accept-language'?: string;
-	};
-}
-
-export function parseLanguage(req?: AcceptLanguageHeaders): Language | undefined {
-	if (!req || !req.headers['accept-language'] || typeof req.headers['accept-language'] !== 'string') {
+export function parseLanguage(language?: string): Language | undefined {
+	if (!language || typeof language !== 'string') { // eg: en-US,en;q=0.5
 		return undefined;
 	}
-	const raw = req.headers['accept-language']; // eg: en-US,en;q=0.5
-	if (!raw) {
-		return undefined;
-	}
-	const lang = (raw.split(',')[0] || '');
-	const iso = lang.split('-')[0];
-	return { iso: iso.toUpperCase() , lang };
+	const lang = (language.split(',')[0] || ''); // en-US
+	const iso = lang.split('-')[0]; // EN
+	return { iso: iso.toUpperCase(), lang };
 }
 
 export function clearEffects(client: IClient) {
@@ -1872,7 +1896,7 @@ export function createClientInventory(client: IClient, inventoriesHandler: Inven
 		save: (inv: InventoryObject) => inventoriesHandler.storeInventoryClient(client, inv),
 		sync: () => {
 			const inv = inventoriesHandler.getClientInventory(client);
-			client.syncInventory(inv);
+			client.syncInventory(encodeInventory(inv));
 		},
 		size: () => getInventorySlotsCount(client.supporterData),
 	};
@@ -1887,6 +1911,42 @@ export function createMoneyHandler(client: IClient): IClient['money'] {
 		},
 	};
 }
+
+export function createHealthHandler(client: IClient, currentHealth: number): HealthHandler {
+	const ref: HealthHandler = {
+		current: currentHealth,
+		set: (value: number) => {
+			if (client.dead && value !== 100)
+				return 0;
+
+			if (ref.current === value)
+				return ref.current;
+
+			const now = Date.now();
+			if (ref.current > value) {
+				ref.lastTakenDamage = now;
+			}
+			ref.lastUpdate = now;
+
+			const newHealth = clamp(value, 0, MAX_HEALTH);
+			if (newHealth === ref.current) {
+				return ref.current;
+			}
+
+			ref.current = newHealth;
+			if (ref.current <= 0) {
+				killPlayer(client, lDeathOutOfHealth);
+				return 0;
+			} else {
+				updateEntityHealth(client.pony, ref.current);
+			}
+			return ref.current;
+		},
+		lastTakenDamage: 0,
+		lastUpdate: 0,
+	};
+	return ref;
+}
 export function removeTheFence(client: IClient, refund = false) {
 	const fenceRefundPrice = 10;
 	const hold = client.pony.options && client.pony.options.hold;
@@ -1896,5 +1956,26 @@ export function removeTheFence(client: IClient, refund = false) {
 			const caps = client.money.get();
 			client.money.set(caps + fenceRefundPrice);
 		}
+	}
+}
+
+
+export function getHoldItemName(serverEntity: ServerEntity) {
+	const n = serverEntity.options?.hold;
+	return n ? entities.getEntityTypeName(n) : 'none';
+}
+
+
+export async function animateShake(clients: IClient[]) {
+	const levels = [4, /*3, 2, 1,*/ 0];
+	for (let i = 0; i < levels.length; i++) {
+		const level = levels[i];
+		for (const client of clients) {
+			const option = { shaking: level };
+			if (!client.dead && !client.offline && !client.isSwitchingMap){
+				updateEntityOptions(client.pony, option);
+			}
+		}
+		await delay(SECOND * 2);
 	}
 }

@@ -1,11 +1,11 @@
 import { SECOND } from '../common/constants';
 import { InventoryObject } from '../common/interfaces';
-import { /* cloneDeep, */ attachDebugMethod, repeat } from '../common/utils';
+import { /* cloneDeep, */ attachDebugMethod, isErrorAlike } from '../common/utils';
 import { updateAccount } from './db';
 import { createReporter } from './reporter';
 import { IClient } from './serverInterfaces';
 import { World } from './world';
-import { getInventorySlotsCount } from '../common/inventory';
+import { emptyInventory, getInventorySlotsCount } from '../common/inventory';
 import { debounce } from 'lodash';
 
 /*
@@ -40,10 +40,7 @@ export class InventoriesHandler {
 		attachDebugMethod('InventoriesHandler', this);
 	}
 	public static emptyInventoryObject(client?: IClient): InventoryObject {
-		const items = repeat(getInventorySlotsCount(client ? client.supporterData : undefined), null);
-		return {
-			items,
-		};
+		return emptyInventory(getInventorySlotsCount(client ? client.supporterData : undefined));
 	}
 	async clientJoin(client: IClient) {
 		if (this.inventoryMap[client.accountId])
@@ -105,7 +102,11 @@ export class InventoriesHandler {
 			try {
 				await this.updateAccount(accountId, { inventory: obj.inventory});
 			} catch (error) {
-				createReporter(this.world.server, accountId).error(error, 'Unable to save inventory');
+				if (isErrorAlike(error)) {
+					createReporter(this.world.server, accountId).error(error as Error, 'Unable to save inventory');
+				} else {
+					createReporter(this.world.server, accountId).error(new Error(JSON.stringify(error)), 'Unable to save inventory');
+				}
 				setTimeout(() => {
 					this.forceSaveInventoryByAccountId(accountId);
 				}, SECOND * 10);
@@ -147,7 +148,11 @@ export class InventoriesHandler {
 				return;
 			}
 		} catch (error) {
-			createReporter(this.world.server, accountId).error(error, 'Unable to save inventory');
+			if (isErrorAlike(error)) {
+				createReporter(this.world.server, accountId).error(error as Error, 'Unable to save inventory');
+			} else {
+				createReporter(this.world.server, accountId).error(new Error(JSON.stringify(error)), 'Unable to save inventory');
+			}
 			obj.debounceSave();
 		}
 	}

@@ -6,9 +6,9 @@ export const lPickupCoolDownMessage = DefinedLocalization.define({
 });
 export const lYouHaveToDropItemBefPick = DefinedLocalization.define({
 	default: 'You have to drop or store item in your mouth before you can pick this item up',
-	ru: 'Вам нужно выбросить или убрать в инвентарь удерживаемую вами вещь перед тем как поднять эту'
+	ru: 'Вам нужно выбросить или убрать в инвентарь удерживаемую вами вещь перед тем как взять эту'
 });
 export const lYouHaveToDropItemBefAction = DefinedLocalization.define({
 	default: 'You have to drop or store item in your mouth to use this action',
-	ru: 'Вам нужно выбросить или убрать удерживаемую вами вещь перед тем воспользоваться этим'
+	ru: 'Вам нужно выбросить или убрать удерживаемую вами вещь перед тем как воспользоваться этим'
 });

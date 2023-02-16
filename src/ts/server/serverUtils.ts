@@ -7,10 +7,10 @@ import { IAccount, ICharacter, IAuth } from './db';
 import { TokenService, TokenData, ServerEntity, ServerMap, IClient } from './serverInterfaces';
 import { AccountFlags, AccountState, CharacterFlags, InternalGameServerState } from '../common/adminInterfaces';
 import { supporterData, isPastSupporter } from '../common/adminUtils';
-import { hasFlag, cloneDeep, formatISODate } from '../common/utils';
+import { hasFlag, cloneDeep, formatISODate, removeItem } from '../common/utils';
 import * as paths from './paths';
 import { World } from './world';
-import { deathgripGhost, halloweenGhoul, halloweenGhoulFlipped, spawnPole, trigger2x2 } from '../common/entities';
+import { deathgripGhost, getEntityType, halloweenGhoul, halloweenGhoulFlipped, devPoleYellow, trigger2x2 } from '../common/entities';
 import { updateAccountState } from './accountUtils';
 
 export function tokenService(socket: Server): TokenService {
@@ -47,22 +47,41 @@ export function toAccountData(account: IAccount): AccountData {
 	};
 }
 
-export const toPonyObjectFields = '_id name info desc site tag lastUsed flags';
+export const toPonyObjectFields = '_id name info desc site tag lastUsed flags state';
 
 export function toPonyObject(character: ICharacter): PonyObject;
 export function toPonyObject(character: ICharacter | undefined): PonyObject | null;
 export function toPonyObject(character: ICharacter | undefined): PonyObject | null {
-	return character ? {
-		id: character._id.toString(),
-		name: character.name,
-		desc: character.desc || '',
-		info: character.info || '',
-		site: character.site ? character.site.toString() : undefined,
-		tag: character.tag || undefined,
-		lastUsed: character.lastUsed && character.lastUsed.toISOString(),
-		hideSupport: hasFlag(character.flags, CharacterFlags.HideSupport) ? true : undefined,
-		respawnAtSpawn: hasFlag(character.flags, CharacterFlags.RespawnAtSpawn) ? true : undefined,
-	} : null;
+	if (character) {
+		const ponyObject:PonyObject = {
+			id: character._id.toString(),
+			name: character.name,
+			desc: character.desc || '',
+			info: character.info || '',
+			site: character.site ? character.site.toString() : undefined,
+			tag: character.tag || undefined,
+			lastUsed: character.lastUsed && character.lastUsed.toISOString(),
+			hideSupport: hasFlag(character.flags, CharacterFlags.HideSupport) ? true : undefined,
+			respawnAtSpawn: hasFlag(character.flags, CharacterFlags.RespawnAtSpawn) ? true : undefined,
+		};
+		if (character.state) {
+			const stateObj = Object.entries(character.state);
+			for (const [name, state] of stateObj) {
+				const hold = getEntityType(state?.hold || '');
+				if (hold) {
+					if (!ponyObject.states) {
+						ponyObject.states = {};
+					}
+					ponyObject.states[name] = {
+						hold: getEntityType(state?.hold || ''),
+					};
+				}
+			}
+		}
+		return ponyObject;
+	}
+
+	return null;
 }
 
 export function toPonyObjectAdmin(character: ICharacter): PonyObject;
@@ -157,7 +176,7 @@ export function spawnGhoul(args: {
 	const add = (entity: ServerEntity) => args.world.addEntity(entity, args.map);
 
 	if (DEVELOPMENT) {
-		args.points.forEach(p => add(spawnPole(p.x, p.y)));
+		args.points.forEach(p => add(devPoleYellow(p.x, p.y)));
 	}
 	let trigger: ServerEntity | undefined;
 	let lastPoint: Point | undefined;
@@ -190,7 +209,7 @@ export function spawnGhoul(args: {
 				}, args.reSpawnTime());
 			}, args.presenceTime());
 		};
-		//DEVELOPMENT && console.log(`Trigger has been created at ${lastPoint.x}, ${lastPoint.y}: ${args.map.id || 'main'}`);
+		//DEVELOPMENT && console.log(`Trigger has been created at ${lastPoint.x}, ${lastPoint.y}: ${args.map.id}`);
 	};
 	createRandomTrigger();
 }
@@ -205,7 +224,7 @@ export function spawnDeathGrip(args: {
 	const add = (entity: ServerEntity) => args.world.addEntity(entity, args.map);
 
 	if (DEVELOPMENT) {
-		args.points.forEach(p => add(spawnPole(p.x, p.y)));
+		args.points.forEach(p => add(devPoleYellow(p.x, p.y)));
 	}
 	let trigger: ServerEntity | undefined;
 	let lastPoint: Point | undefined;
@@ -237,7 +256,7 @@ export function spawnDeathGrip(args: {
 				}, args.reSpawnTime());
 			}, args.presenceTime());
 		};
-	//DEVELOPMENT && console.log(`Trigger has been created at ${lastPoint.x}, ${lastPoint.y}: ${args.map.id || 'main'}`);
+	//DEVELOPMENT && console.log(`Trigger has been created at ${lastPoint.x}, ${lastPoint.y}: ${args.map.id}`);
 	};
 	createRandomTrigger();
 }
@@ -264,4 +283,118 @@ export function getStateCounter(account: IAccount, counterType: keyof AccountSta
 		return value || 0;
 	}
 	return 0;
+}
+
+
+export class ClientsMapper {
+	private _clients: IClient[] = [];
+	private mappedByAccountId = new Map<string, IClient>();
+	private mappedByTokenId = new Map<string, IClient>();
+	private mappedByCharacterId = new Map<string, IClient>();
+	private mappedByPonyId = new Map<number, IClient>();
+	private clientSet = new Set<IClient>();
+	private duplicated = new Map<string, Set<IClient>>();
+	constructor(private allowDuplicates = false) {}
+
+	getClientByAccountId(accountId: string) {
+		return this.mappedByAccountId.get(accountId);
+	}
+
+	getClientByTokenId(tokenId: string) {
+		return this.mappedByTokenId.get(tokenId);
+	}
+
+	getClientByCharacterId(accountId: string, characterId: string) {
+		const client = this.mappedByCharacterId.get(characterId);
+		if (client && client.accountId === accountId) {
+			return client;
+		}
+		return undefined;
+	}
+
+	updateClientByCharacterId(client: IClient, oldId: string) {
+		const foundClient = this.mappedByCharacterId.get(oldId);
+		if (foundClient?.accountId === client.accountId) {
+			this.mappedByCharacterId.delete(oldId);
+			this.mappedByCharacterId.set(client.characterId, client);
+		} else {
+			client.reporter.systemLog('Character id on client that they do not own');
+		}
+	}
+
+	getClientByTokenOrAccountId(id: string) {
+		return this.getClientByTokenId(id) || this.getClientByAccountId(id);
+	}
+
+	getClientByPonyId(ponyId: number) {
+		return this.mappedByPonyId.get(ponyId);
+	}
+
+	removeClient(client: IClient) {
+		removeItem(this._clients, client);
+		this.clientSet.delete(client);
+		if (this.duplicated) {
+			const set = this.duplicated.get(client.accountId);
+			if (set) {
+				set.delete(client);
+
+				this.mappedByTokenId.delete(client.tokenId!);
+				this.mappedByCharacterId.delete(client.characterId!);
+				if (client.pony.id) {
+					this.mappedByPonyId.delete(client.pony.id);
+				}
+				if (set.size > 0) {
+					return;
+				} else {
+					this.duplicated.delete(client.accountId);
+				}
+			}
+		}
+
+		this.mappedByAccountId.delete(client.accountId);
+		this.mappedByTokenId.delete(client.tokenId!);
+		this.mappedByCharacterId.delete(client.characterId!);
+		if (client.pony.id) {
+			this.mappedByPonyId.delete(client.pony.id);
+		}
+	}
+
+	pushClient(client: IClient) {
+		if (this.allowDuplicates) {
+			const set = this.duplicated.get(client.accountId) || new Set();
+			set.add(client);
+			this.duplicated.set(client.accountId, set);
+		} else {
+			const existingClient = this.mappedByAccountId.get(client.accountId) || this.mappedByTokenId.get(client.tokenId!);
+			if (existingClient) {
+				this.clientSet.delete(existingClient);
+				client.reporter.danger('UNHANDLED: Client added to the same array!');
+			}
+		}
+
+		this._clients.push(client);
+		this.mappedByAccountId.set(client.accountId, client);
+		this.mappedByTokenId.set(client.tokenId!, client);
+		this.mappedByCharacterId.set(client.characterId, client);
+		if (client.pony.id) {
+			this.mappedByPonyId.set(client.pony.id, client);
+		}
+		this.clientSet.add(client);
+	}
+
+	has(client: IClient) {
+		return this.clientSet.has(client);
+	}
+
+	shift() {
+		const client = this.clients.shift();
+		if (client) {
+			this.removeClient(client);
+		}
+		return client;
+	}
+
+	get clients() {
+		return this._clients;
+	}
 }

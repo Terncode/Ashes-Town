@@ -3,25 +3,26 @@ import { sample, random } from 'lodash';
 import { pathTo } from '../paths';
 import { World, goToMap } from '../world';
 import { createServerMap, deserializeMap, snapshotTiles, setTile, lockTile, lockTiles } from '../serverMap';
-import { TileType, Season, MapType, Holiday, MessageType, ServerFlags, MapFlags, LeaveReason, EntityState, Action, EntityFlags, Point } from '../../common/interfaces';
+import { TileType, Season, MapType, Holiday, MessageType, ServerFlags, MapFlags } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
-	addSpawnPointIndicators, pickEntity, checkNotCollecting,
-	pickCap, pickCapPurse, pickCapMedkit, createRadroach, removeSeasonalObjects, cycleEntity, createNpc, pickUpEntity, createAnimatedSkeleton } from '../mapUtils';
+	addSpawnPointIndicators, pickEntity,
+	pickCap, pickCapPurse, pickCapMedkit, createRadroach, removeSeasonalObjects,
+	cycleEntity, pickUpEntity, createAnimatedSkeleton, createLandmine, convertToKillable } from './utils/mapUtils';
 import {
 	give, createWoodenFenceMaker, createBarberedFence, createParkFenceMaker, createStoneWallFenceMaker, createSign, createSignWithText,
 	createCoolDownGive
 } from '../controllerUtils';
-import { ServerEntity, IClient, ServerMap, NPC } from '../serverInterfaces';
+import { ServerEntity, IClient, ServerMap, KillableServerEntity } from '../serverInterfaces';
 import { logger } from '../logger';
 import { getEntityTypeName, /* GhostAnimation,*/ DogDarkAnimation, CatAnimation,
-	ParticleRadiationAnimation, TraderAnimation, landmineAnimation, ravenAnimation } from '../../common/entities';
-import { holdItem, getNextToyOrExtra, teleportTo, killPlayer } from '../playerUtils';
-import { point } from '../../common/utils';
+	ParticleRadiationAnimation, ravenAnimation } from '../../common/entities';
+import { holdItem,  teleportTo } from '../playerUtils';
+import {  point } from '../../common/utils';
 import { sayToAll } from '../chat';
 import { /*tileHeight,*/ SECOND, MINUTE, DAY } from '../../common/constants';
-import { setEntityName, updateEntityOptions, setEntityAnimation, updateEntityState, updateEntityVelocity, sendAction } from '../entityUtils';
+import { setEntityName, updateEntityOptions, setEntityAnimation } from '../entityUtils';
 //import { toWorldX } from '../../common/positionUtils';
 import { deserializeTiles } from '../../common/compress';
 import * as ctrl from '../controllers';
@@ -30,15 +31,20 @@ import { isNight, isNightTime } from '../../common/timeUtils';
 import {
 	placeInRow, partyhouse, tower, grave, woodenbridge, antennae, caveElevator, pierBridge, house2, house3, house4, house5, house6, house7, barracks, tent1brownlong, tent1blueshort, tent1greenlong, tent2blue, tent2green, tent2brown, tent3, cargo,
 } from '../mapBuildings';
-import { encryptInfo } from '../characterUtils';
 import { spawnGhoul, spawnDeathGrip } from '../serverUtils';
-import { dogDialogueFull, traderDialogueFull, traderDialogueFullWinter, createRandomDialogue, createSpeechDialogue, nitroExpressDialogues, sihayhamoDialogues } from '../dialogues';
-import { createTrade, openClientTrade } from '../trade';
-import { meleeWeaponsTrade, rangedWeaponsTrade, explosiveWeapons, miscItems, lanternTradeItem, TradeDescription, mintAltsTradeItem, fixPriceTradeItemsHoliday } from '../tradeItems';
-import { definedLocalization } from '../../client/gameUtils';
-import { setPonyState } from '../../common/entityUtils';
-import { SeededMath } from '../seededMath';
-import { DEFINED_RANDOM_SEED } from '../../generated/seededRandom';
+import { dogDialogueFull, createRandomDialogue, } from '../dialogues';
+
+import { invWhiskey, invVodka, invMRE, invBanana, invApple, invPear, invMango, invMuffin, invLime, invCarrot, invLemon, invPizzaSpoiled, invMedicineCarex } from '../../common/inventory';
+import * as weapons from '../../common/weapons';
+import { createNPCSihayhamo } from '../npc/NPCSihayhamo';
+import { createNPCNitroExpress } from '../npc/NPCNitroExpress';
+import { createNPCCopperCaps } from '../npc/NPCCopperCaps';
+import { getNextToyOrExtra } from '../toys';
+import { AutoChaserBehavior, AutoSpawnable, DeadlyChaseNPCAutoSpawnable } from '../npc/npcUtils/deadlyChaseNPCAutoSpawnable';
+import { GiantAI, GiantProperties } from '../npc/npcUtils/giantAI';
+import { ChaserBehavior } from '../npc/npcUtils/deadlyChaseNPCCore';
+import * as inv from '../../common/inventory';
+import { createRewardWithGifts } from '../npc/npcUtils/giftReward';
 
 //const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'main1.json'), 'utf8'));
 const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'main1.json'), 'utf8'));
@@ -46,224 +52,16 @@ const mainMapTiles = deserializeTiles(mainMapData.tiles);
 // const mainMapTiles =  upscaleTiles(20, 50, deserializeTiles(mainMapData.tiles), TileType.Grass);
 
 
+interface AIRefs {
+	giantAi?: GiantAI;
+}
+
 /*function createCookieTable(x: number, y: number) {
 	return entities.cookieTable(x, y + 0.5) as ServerEntity;
 }*/
 
-const seededRandomizer = new SeededMath(DEFINED_RANDOM_SEED);
-
-// Copper caps
 const copperCapsPos = point(38.375, 41.625);
-
-const traderLocation = point(copperCapsPos.x, copperCapsPos.y);
-const traderCooperCapsRef = createTrade(traderLocation.x, traderLocation.y);
-const traderMessage = definedLocalization.define({
-	default: 'Here is what I have for sale today!',
-	ru: 'Во, глянь, чё у меня есть сёдня!'
-});
-
-function updateTradesCopperCaps(season: Season) {
-	const trades = traderCooperCapsRef.trader.trades;
-	const generated: TradeDescription[] = [];
-	const availableTrades: TradeDescription[] = miscItems
-		.filter(e => !trades.find(t => t.id === e.id))
-		.sort(() => seededRandomizer.random() > 0.5 ? 1 : -1) ;
-	const maxTrades = 5;
-	const len = availableTrades.length > maxTrades ? maxTrades : availableTrades.length;
-	for (let i = 0; i < len; i++) {
-		generated.push(availableTrades.pop()!);
-	}
-
-	let seasonTrades: TradeDescription[] = [];
-	if (season === Season.Winter) {
-		const maxWinterTrades = 3;
-		const gen = [...fixPriceTradeItemsHoliday]
-			.filter(e => !trades.find(t => t.id === e.id))
-			.sort(() => seededRandomizer.random() > 0.5 ? 1 : -1);
-
-		const len = gen.length > maxWinterTrades ? maxWinterTrades : gen.length;
-		for (let i = 0; i < len; i++) {
-			seasonTrades.push(gen.pop()!);
-		}
-	}
-
-
-	const newTrades = [...generated, lanternTradeItem, mintAltsTradeItem, ...seasonTrades];
-	traderCooperCapsRef.updateTrades(newTrades, traderMessage, seededRandomizer);
-}
-
-function addNPCTrader(season: Season, holiday: Holiday,  add: (entity: ServerEntity) => ServerEntity) {
-	const { x, y } = copperCapsPos;
-	const entity = add(entities.npcTrader(x, y)) as NPC;
-	setEntityName(entity, 'Copper Caps');
-	if (holiday === Holiday.Halloween) {
-		entity.encryptedInfoSafe = encryptInfo('IAdwTBP/AACyfDM1NTVCMSVSOgAE/wR7AJUAIAAMyE3ABPwADAANQAOCAYIBBfAEJwAoQQBEBhcEIAcA');
-	} else if (season === (Season.Spring || Season.Winter)) {
-		entity.encryptedInfoSafe = encryptInfo('IA9wTBP/AAChUgeyfDNCMSWxi0zMr28wXxlfGSAvKCM+Pj4zJBq3rGg4LidSOgB7AJUAIAAMxAmoAJ+AADgAGoAESwCD4EisUwA8UJImMFCrWKAMRQoLvQwDAYXxAAIA');
-	} else {
-		entity.encryptedInfoSafe = encryptInfo('IAdwTBP/AACyfDNCMSW3rGhSOgAE/wR7AJUAIAAMyE3ABPwADAANQAOCAYIBBFAEJwAgRQElgAGAwuCEAOA=');
-	}
-	add(entities.npcTrader2(copperCapsPos.x - 0.78125, copperCapsPos.y + 0.875));
-
-	entity.options = { npc: true, npcInteract: true, npcInteractBounds: rect(-30, -10, 60, 50)};
-
-	const entityBlink = add(entities.npcTraderBlink(x, y));
-
-	let blinkDelay = 5;
-
-	entity.interact = (_, client) => openClientTrade(client, traderCooperCapsRef.trader);
-
-	const dialogues = createRandomDialogue(season === Season.Winter ? {...traderDialogueFullWinter, entity} : {...traderDialogueFull, entity});
-
-	entity.serverUpdate = delta => {
-		blinkDelay -= delta;
-		dialogues.update(delta);
-		if (blinkDelay < 0) {
-			setEntityAnimation(entityBlink, TraderAnimation.Blink);
-			blinkDelay = random(4, 6, true);
-		}
-	};
-}
-
-// Nitro express
-
-function createGunsTrader(add: (e: ServerEntity) => ServerEntity) {
-	const { x, y } = gunsTraderPos;
-	const npc = createNpc(x, y,
-		'Nitro Express', 'down', 'IBJ3aE+Iq1JlU0GjgmJIPDFRQDA9PT2eg2QnPRs3VkElQy8qOiY1Rje4n3gnPihMZ04cOR49XkB7AJIEIwgE1ABPwADAAPIMAMhTEyBgTkGOSGdRBAIAjBQSpcUAMRRUBrnwjKGAHBBAIA==',
-		add, true, client => openClientTrade(client, gunsTraderRef.trader));
-
-	npc.state = setPonyState(npc.state, EntityState.PonySitting);
-
-	const dialogue = createSpeechDialogue({
-		...nitroExpressDialogues,
-		entity: npc,
-	});
-	holdItem(npc, entities.cigar2.type);
-
-	let sleepUntil = 0;
-	let yawn = 5;
-
-	npc.serverUpdate = (delta, now) => {
-		dialogue.update(delta);
-		yawn -= delta;
-
-		if (yawn < 0) {
-			sendAction(npc, Action.Yawn);
-			yawn = random(40, 180);
-		}
-
-		if (sleepUntil > now)
-			return;
-	};
-}
-
-// Nitro express
-const gunsTraderPos = point(22.5, 14.875);
-const gunsTraderMessage = definedLocalization.define({
-	default: 'There\'s no such thing as "too many guns".',
-	ru: 'Пушек много не бывает.'
-});
-
-
-const gunsTraderRef = createTrade(gunsTraderPos.x, gunsTraderPos.y);
-
-function updateGunsTrades() {
-	const trades = gunsTraderRef.trader.trades;
-	const melee = meleeWeaponsTrade.filter(e => !trades.find(t => t.id === e.id)).sort(() => seededRandomizer.random() > 0.5 ? 1 : -1);
-	const ranged = rangedWeaponsTrade.filter(e => !trades.find(t => t.id === e.id)).sort(() => seededRandomizer.random() > 0.5 ? 1 : -1);
-	const explosive = explosiveWeapons
-		.filter(e => /*!trades.find(t => t.id === e.id) */ e) // need to have more than 3 explosive items;
-		.sort(() => seededRandomizer.random() > 0.5 ? 1 : -1);
-	melee.length = 2;
-	ranged.length = 4;
-	explosive.length = 2;
-
-	gunsTraderRef.updateTrades([...melee, ...ranged, ...explosive], gunsTraderMessage, seededRandomizer);
-}
-
-// Sihayhamo
-
-export function createNpcGuard(waypoints: Point[], add: (e: ServerEntity) => ServerEntity) {
-	const { x, y } = waypoints[0];
-
-	const info = 'ICFHPjimTU3/AADnsln44eHkn5+NTEz24eHlvb+vZmmNTVDMqqpkKSnekpK0a2tANS5CNSNmV0MtJiZQRzxAOC0yMCYjHxnr0dHFk5MjICCRXQBEODRPT08iIiKKPTSVhW9nS0N+gJIAdAQAg5oAJ/8EACYgUBRh/kGwIJKL/GQhhvREwBFOP9DCQFDhgIIJwgADCwEiKWRQAnohIorywuklvgABfAbAMMsMM/EEKKbXIAABlsFAbcddef/ggJBDkEJFVNBCRVTA';
-	const npc = createNpc(x, y, 'Sihayhamo', 'none', info, add);
-
-	npc.wayPoints = waypoints;
-
-	npc.flags |= EntityFlags.NPC;
-	//here lies Death Grip 2020-2020 entity.encryptedInfoSafe = encryptInfo('IA9hSmyaRaT/rq5CeUdrWU87MCW+sqKxoKNANSovLy8lJSUbIxUwJBlNO1ZYTDyXhLKgqAADqIEByQAT/4ABwAD3gBOIA5IBg0igFZ4j5OAE0YKFVfigDKOEk7wADgGYdwj4hAGAIIAd4A==');
-	npc.encryptedInfoSafe = encryptInfo('ICFHPjimTU3/AADnsln44eHkn5+NTEz24eHlvb+vZmmNTVDMqqpkKSnekpK0a2tANS5CNSNmV0MtJiZQRzxAOC0yMCYjHxnr0dHFk5MjICCRXQBEODRPT08iIiKKPTSVhW9nS0N+gJIAdAQAg5oAJ/8EACYgUBRh/kGwIJKL/GQhhvREwBFOP9DCQFDhgIIJwgADCwEiKWRQAnohIorywuklvgABfAbAMMsMM/EEKKbXIAABlsFAbcddef/ggJBDkEJFVNBCRVTA');
-	npc.options = { npc: true };
-	const npcSpeed = 1.75;
-	//holdItem(entity, getEntityType('combat-knife-blood'));
-
-	let waypoint = 0;
-	let sleepUntil = 0;
-	let headTurn = 5;
-	let headTurned = 666;
-
-	const dialogue = createRandomDialogue({
-		...sihayhamoDialogues,
-		entity: npc,
-	});
-
-
-	npc.serverUpdate = (delta, now) => {
-		dialogue.update(delta);
-		headTurn -= delta;
-		headTurned -= delta;
-
-		if (headTurn < 0) {
-			updateEntityState(npc, npc.state ^ EntityState.HeadTurned);
-			headTurn = 666;
-			headTurned = random(1, 4);
-		}
-		if (headTurned < 0) {
-			updateEntityState(npc, npc.state ^ EntityState.HeadTurned);
-			headTurn = random(10, 30);
-			headTurned = 666;
-		}
-
-		if (sleepUntil > now)
-			return;
-
-		let { x, y } = waypoints[waypoint];
-
-		const reachedX = Math.abs(npc.x - x) < 0.2;
-		const reachedY = Math.abs(npc.y - y) < 0.2;
-
-		if (reachedX && reachedY) {
-			const rand = Math.random();
-			updateEntityVelocity(npc, 0, 0, now);
-
-			if (rand < 0.9) {
-				//updateEntityState(entity, EntityState.PonyLying);
-				sleepUntil = now + 2;
-			} else {
-				waypoint = (waypoint + 1) % waypoints.length;
-				sleepUntil = now + random(4, 6, true);
-			}
-		} else {
-			const vx = reachedX ? 0 : (x < npc.x ? -npcSpeed : npcSpeed);
-			const vy = reachedY ? 0 : (y < npc.y ? -npcSpeed : npcSpeed);
-
-			if (npc.vx !== vx || npc.vy !== vy) {
-				updateEntityVelocity(npc, vx, vy, now);
-				setEntityAnimation(npc, EntityState.PonyWalking, vx === 0 ? undefined : vx > 0);
-			}
-		}
-	};
-}
-
-
-function regenerateTrades(season: Season) {
-	updateTradesCopperCaps(season);
-	updateGunsTrades();
-}
-
-function addSeasonalObjects(world: World, map: ServerMap, season: Season, holiday: Holiday) {
+function addSeasonalObjects(world: World, map: ServerMap, season: Season, holiday: Holiday, aiRefs: AIRefs) {
 	const isWinter = season === Season.Winter;
 	const isAutumn = season === Season.Autumn;
 	const isSpring = season === Season.Spring;
@@ -271,7 +69,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	const isHalloween = holiday === Holiday.Halloween;
 	const isChristmas = holiday === Holiday.Christmas;
 	const isNewYears = holiday === Holiday.NewYears;
-	const isEaster = holiday === Holiday.Easter;
 
 	function add(entity: ServerEntity) {
 		entity.serverFlags! |= ServerFlags.Seasonal;
@@ -282,18 +79,71 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		return entities.map(add);
 	}*/
 
-	/*function addHolly(x: number, y: number) {
-		add(entities.holly(x, y + (1 / tileHeight)));
-	}
+	const addRaven = (x: number, y: number, name: string, raisedZ = false) => {
+		const entity = raisedZ ? add(entities.ravenZ(x, y)) :  add(entities.ravenSaloon(x, y));
+		setEntityName(entity, name);
+		entity.options = { npc: true };
+		const MAX_TIME = 30;
+		const MIN_TIME = 10;
 
-	function addHollyDecoration(x: number, y: number, a = true, b = true, c = true, d = true) {
-		if (isChristmas) {
-			a && addHolly(x - 2.8, y);
-			b && addHolly(x - 1, y);
-			c && addHolly(x + 1, y);
-			d && addHolly(x + 2.8, y);
-		}
-	}*/
+		let headDelay = 0;
+		let ravenLeft = false;
+		let ravenTurning = false;
+
+		entity.serverUpdate = delta => {
+			headDelay -= delta;
+
+			if (headDelay < 0) {
+				if (ravenTurning) {
+					setEntityAnimation(entity, ravenLeft ? ravenAnimation.ravenleft : ravenAnimation.ravenRight);
+					ravenLeft = !ravenLeft;
+					ravenTurning = false;
+					headDelay = random(MIN_TIME, MAX_TIME);
+				} else {
+					ravenTurning = true;
+					setEntityAnimation(entity, ravenLeft ? ravenAnimation.ravenTurnLeft : ravenAnimation.ravenTurnRight );
+					headDelay = 0.5;
+				}
+			}
+		};
+	};
+
+	const addRavenSaloonXmas = (x: number, y: number, name: string) => {
+		const entity = add(entities.ravenSaloonXmas(x, y));
+		setEntityName(entity, name);
+		entity.options = { npc: true };
+		const MAX_TIME = 30;
+		const MIN_TIME = 10;
+
+		let headDelay = 0;
+		let ravenLeft = false;
+		let ravenTurning = false;
+
+		entity.serverUpdate = delta => {
+			headDelay -= delta;
+
+			if (headDelay < 0) {
+				if (ravenTurning) {
+					setEntityAnimation(entity, ravenLeft ? ravenAnimation.ravenleft : ravenAnimation.ravenRight);
+					ravenLeft = !ravenLeft;
+					ravenTurning = false;
+					headDelay = random(MIN_TIME, MAX_TIME);
+				} else {
+					ravenTurning = true;
+					setEntityAnimation(entity, ravenLeft ? ravenAnimation.ravenTurnLeft : ravenAnimation.ravenTurnRight );
+					headDelay = 0.5;
+				}
+			}
+		};
+	};
+
+
+	addRaven(146.90625, 15.84, 'Dodo', true);
+	if (isChristmas || isNewYears) {
+		addRavenSaloonXmas(42.0625, 71, 'Chirp');
+	} else {
+		addRaven(42.0625, 71, 'Chirp');
+	}
 
 	function addSnowpony(x: number, y: number, type: number) {
 		const snowpony = entities.snowponies[type - 1];
@@ -340,7 +190,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	//trader dog
 	const addDogDark = (x: number, y: number) => {
 		const entity = add(entities.dogDark(x, y));
-		if(entity.serverFlags === undefined) {
+		if (entity.serverFlags === undefined) {
 			entity.serverFlags = ServerFlags.Seasonal;
 		} else {
 			entity.serverFlags! |= ServerFlags.Seasonal;
@@ -379,7 +229,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 	const addDogDarkXmas = (x: number, y: number) => {
 		const entity = add(entities.dogDarkXmas(x, y));
-		if(entity.serverFlags === undefined) {
+		if (entity.serverFlags === undefined) {
 			entity.serverFlags = ServerFlags.Seasonal;
 		} else {
 			entity.serverFlags! |= ServerFlags.Seasonal;
@@ -416,6 +266,223 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 			}
 		};
 	};
+
+	//################################################## Giant code start
+	const restrictedAreaCave = rect(71, 29, 8, 10);
+	const restrictedAreaCopper = rect(33, 38, 10, 10);
+	const restrictedAreaNitro = rect(16, 9, 11.5, 12);
+	if (DEVELOPMENT) {
+		// [
+		// 	restrictedAreaCave,
+		// 	restrictedAreaCopper,
+		// 	restrictedAreaNitro,
+		// ].forEach(area => {
+		// 	[
+		// 		world.addEntity(entities.devPoleGreen(area.x, area.y), map),
+		// 		world.addEntity(entities.devPoleGreen(area.x + area.w, area.y), map),
+		// 		world.addEntity(entities.devPoleGreen(area.x, area.y + area.h), map),
+		// 		world.addEntity(entities.devPoleGreen(area.x + area.w, area.y + area.h), map),
+		// 	].forEach(e => setEntityName(e, 'Restricted area'));
+		// });
+	}
+
+	const behavior: ChaserBehavior = {
+		onDespawnEntity: entities.npcGrinchDeath,
+		onKillEntity: 	entities.npcGrinchDeath,
+		onSpawnEntity: 	entities.dummyMirror,
+		overrideHealth: 5000,
+		healthScaleFactor: 75,
+		damageScaleFactor: 0.5,
+		killableConfig: {
+			hitboxRadius: 3,
+			landmineImmunity: true,
+		} ,
+		weapons: [
+			weapons.wpnMeleeNPCXmasTreeBig
+		],
+		dropItems: [
+			{ inv: inv.invGift, chance: 30 },
+			{ inv: inv.invGiftWeapons, chance: 70 },
+		],
+	};
+
+	const behaviorAdditionalEnemies: ChaserBehavior = {
+		onDespawnEntity: entities.npcDespawn,
+		onKillEntity: 	entities.npcDeathSnow,
+		onSpawnEntity: 	entities.npcSpawn,
+		overrideHealth: 300,
+		healthScaleFactor: 50,
+		damageScaleFactor: 0.5,
+		killableConfig: {
+			hitboxRadius: 2,
+			landmineImmunity: true,
+		} ,
+		weapons: [
+			weapons.wpnMeleeNPCXmasTree
+		],
+		dropItems: [
+			{ inv: inv.invGift, chance: 50 },
+			{ inv: inv.invGiftWeapons, chance: 50 },
+		],
+	};
+	// //						area 					trigger safe
+	// const topLeft = 	[rect(14, 23, 10, 10), point(14, 23,)];
+	// const topRight = 	[rect(128, 16, 10, 10), point(128, 16,)];
+	// const bottomLeft = 	[rect(0, 134, 10, 10), point(0, 134,)];
+	// const bottomRight = [rect(116, 139, 10, 10), point(116, 139,)];
+	// const additionalNpcAutoSpawn: AIPropsAutoSpawn[] = [
+		// 	topLeft,
+	// 	topRight,
+	// 	bottomLeft,
+	// 	bottomRight,
+	// ].map(def => {
+	// 	const automaticArea = def[0] as Rect;
+	// 	const triggerSafe = def[1] as Point;
+	// 	const obj: AIPropsAutoSpawn= {
+	// 		behavior: {
+	// 			...behaviorAdditionalEnemies,
+	// 			respawnTime: SECOND * 15,
+	// 		},
+	// 		spawnable: {
+	// 			spawnables:[{
+	// 				name: 'Santa Claws',
+	// 				info: 'IBLPgoK5Kir/uLjfrQ1vISHIgINmZmaamppqHiP/6t2vXV396p5wHx//AACGLjOUPT337aHAlAfZAIABMAYhQgEAeMAE/BABIABoAAsEA0QEMVDCQ6IYCnhABMkAKzAgFsa1qsAh3TAA0igB6YhhCMYwRRLWxCEAQgABIABAAKGAsoQASAA=',
+	// 			},
+	// 			{
+	// 				name: 'Dead Moroz',
+	// 				info: 'IBOsz84gbNqx8v9qh4ZBc5h5q8+b1f//pQC63vg+PIv96p5maK4xQ4xmZmY5OTlKYdhBSmtdba/37aHDApAJADqEAgDwgAn4AAJAANAAFggGSGUMc5AACEwAJ+DYKWphMADYgKA58HvhGAEYoAamIYSnOcIJWwEMSEIIQBEAOKkIQgAAQRRLWzgABAA=',
+	// 			}],
+	// 			speed: 'walker',
+	// 			restrictedAreas,
+	// 			automaticArea,
+	// 			triggerSafe
+	// 		}
+	// 	};
+	// 	return obj;
+	// });
+	const restrictedAreas = [restrictedAreaCave, restrictedAreaNitro, restrictedAreaCopper];
+
+	const giantProps: GiantProperties = {
+		propsAI: {
+			behavior,
+			spawnable: {
+				spawnables: [{
+					name: 'Ghoulinch',
+					info: 'ICBUq09oSgDapSAhKyFniziAlTcicR55ji90pUKNlEH+9dO3Jyf/+N57GBj/twWLAwMqjgQNRBkjdD97Ih768t4SWSLUz717Y0CDkjKCnjdynDp7gTJ3ZEKAij//9NsZfgXbAIoNIBSQQAgAwAABMYAJ+EAgoMAKAwoPMADzQDhAMEKBBIKEACoQABRwwBZhhhqUAhx8oZEESKAEpoGCZ6isxDBY88+KIq8AkAKwy02IYBEAAOCMFB14FCCR+AAgAFBCxXXXhAAGEAAQAA==',
+					options: { size: 2 },
+					dialog: {
+						dialogue: {
+							dialogs: [
+								{
+									message: 'Santa isn\'t real!',
+									type: MessageType.NPC,
+								},
+								{
+									message: 'The gifts are from your parents',
+									type: MessageType.NPC,
+								},
+								{
+									message: 'Parents all over the world participate in the same conspiracy',
+									type: MessageType.NPC,
+								},
+								{
+									message: 'Santa in the mall is just a random dressed up guy',
+									type: MessageType.NPC,
+								},
+								{
+									message: 'Parents scare their kids with "coal gifts" to make them behave',
+									type: MessageType.NPC,
+								},
+								{
+									message: 'Milk is drank and cookies are eaten by your parents',
+									type: MessageType.NPC,
+								},
+								{
+									message: 'YOU ARE ON THE NAUGHTY LIST',
+									type: MessageType.NPCRed,
+								}
+							],
+							maxTime: 60,
+							minTime: 15,
+						},
+					},
+				}],
+				speed: 'walker',
+				doNotDespawn: true,
+				restrictedAreas,
+			},
+			dropItems: 64,
+		},
+		additionalNpc: [
+			{
+				behavior: behaviorAdditionalEnemies,
+				spawnable: {
+					spawnables:[{
+						name: 'Dead Moroz',
+						info: 'IBOsz84gbNqx8v9qh4ZBc5h5q8+b1f//pQC63vg+PIv96p5maK4xQ4xmZmY5OTlKYdhBSmtdba/37aHDApAJADqEAgDwgAn4AAJAANAAFggGSGUMc5AACEwAJ+DYKWphMADYgKA58HvhGAEYoAamIYSnOcIJWwEMSEIIQBEAOKkIQgAAQRRLWzgABAA=',
+					}],
+					doNotDespawn: true,
+					speed:'sprinter',
+					restrictedAreas,
+				},
+				x: 20,
+				y: 41.
+			},
+			{
+				behavior: behaviorAdditionalEnemies,
+				spawnable: {
+					doNotDespawn: true,
+					spawnables:[{
+						name: 'Santa Claws',
+						info: 'IBLPgoK5Kir/uLjfrQ1vISHIgINmZmaamppqHiP/6t2vXV396p5wHx//AACGLjOUPT337aHAlAfZAIABMAYhQgEAeMAE/BABIABoAAsEA0QEMVDCQ6IYCnhABMkAKzAgFsa1qsAh3TAA0igB6YhhCMYwRRLWxCEAQgABIABAAKGAsoQASAA=',
+					}],
+					speed:'sprinter',
+					restrictedAreas,
+				},
+				x: 125,
+				y: 154.
+			},
+		],
+
+		rewardOnDamage: createRewardWithGifts(333, world, map),
+		// sign
+		cooldownActivated: entities.npcGrinchSpawn2,
+		cooldownSign: entities.npcGrinchSpawn1,
+
+		bigCooldown: 28800, //spawns each 8 hours after death 28800
+		smallCooldown: 999,
+		rubbishText: {
+			change: 0.5,
+			text: [
+				'HO HO HO',
+				'Can you believe it guys? Christmas!',
+				'-.-. -- -.-. ...-- -... ..-. ..-.',
+				'This text is moving do damn fast',
+				'The guy in the mall is a real Santa!',
+				'Santa is thankful for the cookies and the milk',
+				'Don\'t forget about the hard-working elves wrapping all the gifts!',
+				'Yellow snow is NOT frozen lemonade',
+				'Three stages of a man growing up: \n1. Enjoy Santa \n2. Don\'t believe in Santa \n3. Become Santa',
+				'- . .-. -. -.-. --- -.. .',
+				'I get coal under my tree each year, I wonder why.',
+				'.-. .- -- . -. --- --- -.. .-.. . ...',
+				'Never gonna gift you coal and hurt you',
+				'Who says "oh oh oh"? Santael Clauson',
+				'Why is Rudolph\'s nose red? To signal the planes flying around to prevent collisions',
+				'What do elves eat between their breaks? Santa-wiches',
+				'What does Santa eat for breakfast? Mistle-toast',
+				'DESTROY GHOULINCH',
+				'STOP READING',
+				'Screenshot is a great way to cheat the system',
+				'... - .-. .. .--. . ...',
+				'Bet you asked someone to provide all the text\nas it is too fast for you to read it',
+				'(Ping-Pong secretly works for Santa)',
+				'"Denying Santa should be made a federal crime" - Z',
+				'(You) are on the naughty list'
+			]
+		}
+	};
+	//################################################## Giant code end
 
 	if (isAutumn) {
 		add(entities.leaves2(68, 45));
@@ -516,7 +583,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.leaves2(32.19, 35.04));
 		add(entities.leaves2(31.84375, 26.5));
 		add(entities.leaves2(15.71875, 47.542));
-		add(entities.leaves5(20.84, 6.17));
+		add(entities.leaves5(22.65625, 4.625));
 		add(entities.leaves5(46.9375, 5.5));
 		add(entities.leaves4(1.3125, 14.67));
 		add(entities.leaves4(38.94, 5.75));
@@ -670,8 +737,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.leaves2(138.188, 3.750));
 	}
 
-	addNPCTrader(world.season, world.holiday, add);
-
 	if (isWinter) {
 		add(entities.snowGraveyard1(149.875, 98.125));
 		add(entities.snowGraveyard2(143.25, 98.125));
@@ -703,15 +768,15 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 		add(entities.snowTower3(135.375, 65.2917));
 
-		add(entities.snowSaloon1(39.28125, 69.875));
-		add(entities.snowSaloon2(32.25, 69.875));
-		add(entities.snowSaloon3(36.9375, 69.875));
+		add(entities.snowSaloon1(39.28125, 70));
+		add(entities.snowSaloon2(32.25, 70.125));
+		add(entities.snowSaloon3(36.9375, 70));
 		add(entities.snowTower4(5.875, 68.0417));
 		add(entities.snowGuardpost1(7.59375, 68));
 
 		add(entities.snowBarrel(2.9375, 70.417));
 		add(entities.snowBarrel(14.4375, 65.917));
-		add(entities.snowBarrel(9.125, 74.17));
+		add(entities.snowBarrel(9.3125, 74.17));
 		add(entities.snowBarrel(117.28125, 139.125));
 		add(entities.snowBarrel(150.875, 139));
 		add(entities.snowBarrel(18.28125, 155));
@@ -792,7 +857,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addSnowpony(3, 150.63, 8);
 		addSnowpony(35.09, 151.63, 1);
 		addSnowpony(25.5, 125.5, 2);
-		addSnowpony(15.719, 49.500, 7);
+		addSnowpony(15.719, 49.5, 7);
 		addSnowpony(26.469, 19.625, 3);
 		addSnowpony(52.125, 17.833, 1);
 		addSnowpony(60.938, 8.875, 7);
@@ -812,7 +877,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addSnowPile(entities.snowPileBig(116.5625, 78.459));
 		addSnowPile(entities.snowPileSmall(122.19, 83.38));
 		addSnowPile(entities.snowPileSmall(137.90625, 67.17));
-		addSnowPile(entities.snowPileBig(150.25, 99.125));
+		addSnowPile(entities.snowPileBig(144.3125, 107));
 		addSnowPile(entities.snowPileMedium(143.21875, 106.67));
 		addSnowPile(entities.snowPileSmall(148.5, 98.88));
 		addSnowPile(entities.snowPileMedium(115.75, 97.75));
@@ -1131,19 +1196,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 	if (isHalloween) {
 		// caveeyes
-		spawnDeathGrip({
-			points: [
-				point(100, 47),
-				point(96, 47.5),
-				point(99, 42),
-				point(102, 44),
-			],
-			map,
-			world,
-			presenceTime: () => SECOND * 1.75,
-			reSpawnTime: () => random(MINUTE * 40, MINUTE * 70),
-		});
-		add(entities.bloodfloortriangle(98.5125, 45.625));
 
 		createAnimatedSkeleton(63.4375, 5.25, add);
 		createAnimatedSkeleton(59.25, 146.5, add);
@@ -1267,7 +1319,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.jacko90(48.84375, 5.25));
 
 		add(entities.jackoOn(15.1875, 83.792));
-		add(entities.jacko32(8.59375, 74.792));
+		add(entities.jacko32(9.6875, 74.792));
 		add(entities.jacko90(9.75, 68.042));
 		add(entities.jacko65(54.03125, 134.917));
 		add(entities.jacko65(47.8125, 142.92));
@@ -1297,90 +1349,99 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.lanternTrader(copperCapsPos.x - 0.5, copperCapsPos.y + 0.875));
 		add(entities.rock2(50, 87));
 		add(entities.statuelunaFountain(96.46875, 118.584));
+		spawnDeathGrip({
+			points: [
+				point(100, 47),
+				point(96, 47.5),
+				point(99, 42),
+				point(102, 44),
+			],
+			map,
+			world,
+			presenceTime: () => SECOND * 1.75,
+			reSpawnTime: () => random(MINUTE * 40, MINUTE * 70),
+		});
+		add(entities.bloodfloortriangle(98.5125, 45.625));
 
 	}
 
 	if (isChristmas || isNewYears) {
-		add(entities.giftBig1(12.625, 83.125));
-		add(entities.giftBig2(15.0625, 83.75));
-		add(entities.giftBig3(12.46875, 83.625));
-		add(entities.gift3(15.84375, 83.75));
-
-		add(entities.holly(32, 69.875));
-		add(entities.holly(35.71875, 69.875));
-		add(entities.holly(37.5, 69.875));
-		add(entities.holly(40.625, 69.875));
-
-		add(entities.bloodfloor4(104.5, 149.8));
-
-
 		addDogDarkXmas(40.8125, 44.625);
 	} else {
 		addDogDark(40.8125, 44.625);
-
-		add(entities.deadPony(62.44, 131.25));
-		add(entities.skeleton2(59, 112.92));
-		add(entities.bloodfloor4(104.5, 149.8));
-		add(entities.skeleton2(59.71875, 159));
-		add(entities.skeleton2(150.25, 98.75));
 	}
 	//add(entities.deadPony(126.75, 85.92));
 	//add(entities.deadPony(100.94, 44.96));
 
-	add(entities.skeleton2(135.47, 27.33));
-
-	add(entities.cruxi1(113.375, 40));
-	add(entities.cruxi1(54.78125, 133.25));
-	add(entities.cruxi2(93.625, 95.5));
-	add(entities.deadPony(103.3, 150));
-
-	if (isEaster) {
-		const giveBasket = createCoolDownGive(entities.basket.type);
-
-		// spot 1
-		add(entities.basketBin(73, 74)).interact = giveBasket;
-		add(entities.eggBasket2(73.53, 74.88));
-		add(entities.eggBasket3(74.41, 73.92));
-		add(entities.eggBasket4(74.16, 74.17));
-		add(createSign(74, 73.80, 'Egg baskets', giveBasket, entities.signQuest));
-
-		// spot 2
-		add(entities.basketBin(33 + 70, 34 + 53)).interact = giveBasket;
-		add(entities.eggBasket2(33.53 + 70, 34.88 + 53));
-		add(entities.eggBasket3(34.41 + 70, 33.92 + 53));
-		add(entities.eggBasket4(34.16 + 70, 34.17 + 53));
-		add(createSign(34 + 70, 33.8 + 53, 'Egg baskets', giveBasket, entities.signQuest));
-	}
-
 	if (isChristmas || isNewYears) {
-		add(entities.lightsourceCopperCaps(37.250, 41.625));
+		add(entities.giftBig1NoCol(12.625, 82.125));
+		add(entities.xmasTreeTiny3(15.34375, 82.875));
+		add(entities.gift4(12.46875, 82.8));
+		add(entities.gift3(15.84375, 82.209));
+
+		add(entities.lightsourceCopperCaps(37.25, 41.625));
 		add(entities.lightsourceCopperCapsTree(36.28125, 41.625));
 		add(entities.powergenerator1(39.84375, 41.042));
 		add(entities.lightsourceNitro1(20.719, 13.750));
 		add(entities.lightsourceNitro2(17.90625, 14.750));
 		add(entities.lightsourceNitro3(17.78125, 13.55));
-		add(entities.deadHanged1Xmas(97.09375, 45));
-		add(createSignWithText(97.5625, 39.5, 'Hanged pony', `What in the goddamn...?`, entities.deadHangedInteract));
-		add(entities.toysLightRed(97.78125, 40.625));
-		add(entities.toysLightRed(97.46875, 38.167));
-		add(entities.toysLightRed(97.78125, 37.417));
-		add(entities.toysLightYellow(97.46875, 39));
-		add(entities.toysLightYellow(97.375, 37.709));
-		add(entities.toysLightBlue(97.53125, 40.792));
-		add(entities.toysLightBlue(97.65625, 39.34));
-		add(entities.toysLightBlue(97.625, 37.875));
-		add(entities.toysLightGreen(97.46875, 37.417));
-		add(entities.toysLightGreen(97.65625, 38.625));
-		add(entities.toysLightGreen(97.375, 40.584));
+
+		add(entities.xmasMeshuraUtility1(42.0625, 71));
+		add(entities.xmasMeshuraUtility2(42.0625, 71));
+		add(entities.xmasMeshuraUtility3(42.0625, 71));
+		add(entities.xmasMeshuraUtility4(42.0625, 71));
+		add(entities.xmasMeshuraUtility5(42.0625, 71));
+
+		add(entities.xmasMeshuraTrader1(37, 48));
+		add(entities.xmasMeshuraTrader2(40, 48));
+
+		addSnowPile(entities.xmasDeadRanger(134.91, 4.46));
+
+		addSnowPile(entities.xmasMeshuraSaloonEntrance(38.875, 70));
+
+		addSnowPile(entities.xmasMeshuraWall1(31.21875, 70));
+		addSnowPile(entities.xmasMeshuraWall2(32.71875, 70));
+		addSnowPile(entities.xmasMeshuraWall1(34.25, 70));
+		addSnowPile(entities.xmasMeshuraWall2(36.21875, 70));
+
+		add(entities.xmasMeshuraDetailed(49, 19.625));
+		add(entities.xmasMeshuraDetailedLong(20.875, 6.625));
+		add(entities.xmasMeshuraDetailedLong(100, 27.625));
+		add(entities.xmasMeshuraDetailed(48, 75));
+		add(entities.xmasMeshuraDetailed(104.46875, 100.584));
+		add(entities.xmasMeshuraDetailedLong(46, 53));
+		add(entities.xmasMeshuraDetailedLong(65, 71));
+		add(entities.xmasMeshuraDetailedLong(86.43, 100.58));
+		add(entities.xmasMeshuraDetailedLong(64, 76));
+		add(entities.xmasMeshuraDetailedLong(55, 76));
+	}
+
+	if (isNewYears) {
+		add(entities.chemlightRed(62.094, 71.708));
+		add(entities.chemlightYellow(75.375, 81.750));
+		add(entities.chemlightGreen(88.594, 89.500));
+		add(entities.chemlightBlue(101.531, 94.750));
+		const giantX = 107;
+		const giantY = 95;
+		if (aiRefs.giantAi) {
+			aiRefs.giantAi.destroy();
+			aiRefs.giantAi = undefined;
+		}
+		const giantAi = new GiantAI(giantX, giantY, world, map, giantProps);
+		aiRefs.giantAi = giantAi;
+		add(entities.npcGrinchBag(giantX - 0.625, giantY - 0.25));
+		add(entities.gift1(giantX - 0.5625, giantY + 0.25));
 	} else {
-		add(entities.deadHanged1(97.09375, 45));
-		add(createSignWithText(97.5625, 39.5, 'Hanged pony', `A dried-blood writing on its chest says "RAIDER".`, entities.deadHangedInteract));
+		if (aiRefs.giantAi) {
+			aiRefs.giantAi.destroy();
+			aiRefs.giantAi = undefined;
+		}
 	}
 }
 
-function updateMainMapSeason(world: World, map: ServerMap, season: Season, holiday: Holiday) {
+function updateMainMapSeason(world: World, map: ServerMap, season: Season, holiday: Holiday, aiRef: AIRefs) {
 	removeSeasonalObjects(world, map);
-	addSeasonalObjects(world, map, season, holiday);
+	addSeasonalObjects(world, map, season, holiday, aiRef);
 
 	const isWinter = season === Season.Winter;
 
@@ -1413,26 +1474,17 @@ function updateMainMapSeason(world: World, map: ServerMap, season: Season, holid
 	}
 }
 
-let rollingTrades = false;
 export function createMainMap(world: World): ServerMap {
-	if (!rollingTrades) {
-		setInterval(() => {
-			regenerateTrades(world.season);
-		}, DAY);
-		regenerateTrades(world.season);
-		rollingTrades = true;
-	}
-
 	const mapSize = 20;
-	const map = createServerMap('', MapType.None, mapSize, mapSize, TileType.Grass);
+	const map = createServerMap('main', MapType.None, mapSize, mapSize, TileType.Grass);
 
-	map.flags |= MapFlags.EdibleGrass | MapFlags.EditableEntitiesFire;
+	map.flags |= MapFlags.EdibleGrass | MapFlags.EditableEntitiesFire | MapFlags.EnableMelee;
 	map.tileChangeRange = 20;
 	// spawns
 
 	map.spawnArea = rect(73, 33, 4, 2);
 
-	map.spawns.set('harbor', rect(13.25, 80.625, 1.5, 1));
+	map.spawns.set('harbor', rect(13.25, 80, 1.5, 1));
 	map.spawns.set('cave', rect(74, 32.5, 2, 2));
 	map.spawns.set('house', rect(131, 16.5, 2, 0.75));
 	map.spawns.set('mischouseinterior2exit', rect(146.75, 140, 1, 1));
@@ -1457,7 +1509,7 @@ export function createMainMap(world: World): ServerMap {
 	map.spawns.set('village', rect(140, 21, 2, 2));
 	map.spawns.set('raidcamp', rect(60, 135, 3, 3));
 	map.spawns.set('park', rect(90, 119, 2, 4));
-	map.spawns.set('saloon', rect(37.5, 71, 2.75, 1));
+	map.spawns.set('saloon', rect(37.5, 71.25, 2.75, 1));
 	map.spawns.set('base', rect(91, 5, 2, 1));
 	map.spawns.set('tents', rect(119, 95, 2, 1));
 	map.spawns.set('river', rect(90, 146, 1, 1));
@@ -1472,6 +1524,32 @@ export function createMainMap(world: World): ServerMap {
 	map.spawns.set('manhole-bottomleft', rect(30, 136.5, 2, 1.25));
 	map.spawns.set('manhole-bottomright', rect(119.5, 125.25, 2, 1.25));
 	map.spawns.set('manhole-topright', rect(126.875, 45.5, 2, 1.25));
+
+	// npcs
+	const npcs = [
+		createNPCSihayhamo([
+			point(24.5, 16.6),
+			point(25, 19),
+			point(20.52, 18.6),
+			point(24.67, 23.1),
+			point(18.94, 22.79),
+			point(21.17, 22.77),
+			point(23.38, 20.04),
+			point(19.89, 19.38),
+			point(17.88, 16.75),
+		], world),
+		createNPCNitroExpress(22.5, 14.875, map, world, DAY),
+	];
+	npcs.forEach(npc => add(npc));
+
+	const aiRef: AIRefs  = {
+		giantAi: undefined
+	};
+
+	const copperCaps = createNPCCopperCaps(copperCapsPos.x, copperCapsPos.y, map, world, DAY);
+	npcs.push(copperCaps.npc);
+	add(copperCaps.npc);
+	copperCaps.entities.forEach(e => add(e));
 
 	// tiles
 
@@ -1507,7 +1585,7 @@ export function createMainMap(world: World): ServerMap {
 		return world.addEntity(entity, map);
 	}
 
-	function addEntities(entities: ServerEntity[]) {
+	function addEntities(entities: (ServerEntity | KillableServerEntity)[]) {
 		return entities.map(add);
 	}
 
@@ -1536,7 +1614,7 @@ export function createMainMap(world: World): ServerMap {
 		entity.interact = (_, c) => holdMeat(c);
 	};
 	const addCampfire = (x: number, y: number) => {
-		const campFire = add(entities.campfire(x - 0.03125, y - 0.75));
+		const campFire = add(entities.campfireInteractible(x - 0.03125, y - 0.75));
 
 		campFire.interact = (_, client) => {
 			const hold = client.pony.options && client.pony.options.hold;
@@ -2082,19 +2160,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.gunsmithRifle(22.6875, 14.917));
 	add(entities.gunsmithMess(21.53125, 14.5));
 
-	createGunsTrader(add);
 
-	createNpcGuard([
-		point(24.5, 16.6),
-		point(25, 19),
-		point(20.52, 18.6),
-		point(24.67, 23.1),
-		point(18.94, 22.79),
-		point(21.17, 22.77),
-		point(23.38, 20.04),
-		point(19.89, 19.38),
-		point(17.88, 16.75),
-	], add);
 	add(entities.trigger4x4(16.5, 15.75));
 	add(entities.trigger4x4(20.5, 15.75));
 	add(entities.trigger4x4(16.5, 19.75));
@@ -2180,19 +2246,19 @@ export function createMainMap(world: World): ServerMap {
 	addStoneWall(65.5, 2, 3, false, true, true);
 	addStoneWall(59.5, 8, 1);
 	addStoneWall(63.5, 8, 1);
-	add(entities.pizzalyingspoiled(64.09375, 3.042));
+	add(entities.pizzaSpoiledLying(64.65625, 2.96));
 
 	/*const plank = () => sample(entities.planks)!;
 	const shortPlank = () => sample(entities.planksShort)!;*/
 
 	//houses
-	add(entities.house_broken(64.6, 54));
-	add(entities.house_broken_front(64.59375, 57));
-	add(entities.house_broken_front(78.28125, 57.2083));
-	add(entities.house_broken(65.15625, 66.0416));
-	add(entities.house_broken(55, 80));
-	add(entities.house_broken_front(60.59375, 83));
-	add(entities.house_broken(60.6, 80));
+	add(entities.houseBroken(64.6, 54));
+	add(entities.houseBrokenFront(64.59375, 57));
+	add(entities.houseBrokenFront(78.28125, 57.2083));
+	add(entities.houseBroken(65.15625, 66.0416));
+	add(entities.houseBroken(55, 80));
+	add(entities.houseBrokenFront(60.59375, 83));
+	add(entities.houseBroken(60.6, 80));
 
 	add(entities.safeburied1 (91.875, 52.75));
 
@@ -2209,7 +2275,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.benchtableBenchRuined2(124, 90.75));
 	add(entities.skull2(125.375, 93.875));
 	add(entities.sparkleCola1Tall(125, 93));
-	add(entities.bowlGreyTall(123.21875, 93));
+	add(entities.bowlGreyTall1(123.21875, 93));
 
 	add(entities.benchtableTableRuined(154, 154));
 	add(entities.benchtableBenchRuined2(154, 154.5));
@@ -2322,24 +2388,24 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.collider3x05(110.15625, 36.5));
 	add(entities.collider3x05(110.03125, 39.042));*/
 
-	add(entities.pierMetal(6.0625, 77.209));
+	add(entities.pierMetal(6.0625, 77.209 - 0.5));
 
-	pierBridge(4.375, 75.084, true, false, add);
-	pierBridge(12.40625, 76.175, false, true, add);
-	add(entities.triggerBoat(13.9375, 83.67)).trigger = (_, client) => goToMap(world, client, 'island');
+	pierBridge(4.375 - 0.5, 75.084 - 0.5, true, false, add);
+	pierBridge(12.40625 - 0.5, 75.209, false, true, add);
+	add(entities.triggerBoat(13.9375, 82.875)).trigger = (_, client) => goToMap(world, client, 'island');
 	add(createSignWithText(16.3125, 75.5, 'Party Island',
 		`Hop on the boat to travel to an island, that is unique to your party`));
 
 	add(entities.crate1A(10.188, 73.292));
-	add(entities.crate1B(9.094, 74.125));
+	add(entities.crate1B(9.4375, 74.125));
 	add(entities.crate1BTall(10.313, 73.875));
 	add(entities.crateCover4(10.188, 73.292));
 	add(entities.crateCover2Tall(10.313, 73.875));
-	add(entities.crateCover3(9.094, 74.125));
-	add(entities.crate2A(5.719, 81.125));
+	add(entities.crateCover3(9.4375, 74.125));
+	add(entities.crate2A(5.719, 80.625));
 	add(entities.crate2B(10.844, 73.875));
-	add(entities.crate3A(8.625, 74.792));
-	add(entities.crate1B(5.219, 80.5));
+	add(entities.crate3A(9.90625, 74.792));
+	add(entities.crate1B(5.219, 80));
 
 	add(entities.barrel1red(4.063, 70.292));
 	add(entities.barrelburied1yellow(3.531, 71.833));
@@ -2700,10 +2766,10 @@ export function createMainMap(world: World): ServerMap {
 	addEntities(entities.tree4(117.03, 8.42, 0));
 	addEntities(entities.tree4(109.47, 25.83, 1));
 	addEntities(entities.tree7(1.4375, 46, 0));
-	addEntities(entities.tree4(29.34, 66.25, 1));
+	addEntities(entities.tree4(28.96875, 66, 1));
 	addEntities(entities.tree4(25.59, 84.79, 2));
 	addEntities(entities.pine4(10.625, 74, 0));
-	add(entities.tree2(7.40625, 74.5));
+	add(entities.tree2(7.59375, 74.5));
 	add(entities.tree3(14.75, 68));
 	addEntities(entities.pine4(10.81, 99.63, 0));
 	addEntities(entities.pine4(19.47, 127.13, 0));
@@ -2816,24 +2882,59 @@ export function createMainMap(world: World): ServerMap {
 	const tmX = 0.094;
 	const tmY = 0.292;
 
-	add(entities.manhole(40.75, 32));
-	add(entities.triggerManhole(40.75 + tmX, 32 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance1');
+	add(entities.triggerManhole(68.78125 + tmX, 16 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-top');
+	if (isHalloween) {
+		const manholeClosed1 = add(entities.manholeClosed(40.75, 32));
+		const manholeClosed2 = add(entities.manholeClosed(19.15625, 93));
+		const manholeClosed3 = add(entities.manholeClosed(31, 138));
+		const manholeClosed4 = add(entities.manholeClosed(120.5, 127));
+		const manholeClosed5 = add(entities.manholeClosed(127.8125, 46.75));
+		setEntityName(manholeClosed1, "Maybe there's another way in");
+		setEntityName(manholeClosed2, "Maybe there's another way in");
+		setEntityName(manholeClosed3, "Maybe there's another way in");
+		setEntityName(manholeClosed4, "Maybe there's another way in");
+		setEntityName(manholeClosed5, "Maybe there's another way in");
+		add(entities.manholeGlow(68.78125, 16));
+		add(entities.manhole(68.78125, 16));
+		addRadiationParticles(68.96875, 16.625);
+		addRadiationParticle(69.375, 16);
+		addRadiationParticle(68.25, 16.5);
+		addRadiationParticle(68.625, 17.5);
+		addRadiationParticle(69.6875, 17);
+		addRadiationParticle(69.21875, 17.375);
+		addRadiationParticle(82.5625, 21.25);
+		addRadiationParticle(90.34375, 28.75);
+		addRadiationParticle(96.75, 45.34);
+		add(entities.bloodfloorGrip4(69.844, 15.917));
+		add(entities.bloodfloorGrip3(79.531, 20.708));
+		add(entities.bloodfloorGrip2(91.875, 19.417));
+		add(entities.bloodfloorGrip1(94.3125, 38));
 
-	add(entities.manhole(68.78125, 16));
-	add(entities.triggerManhole(68.78125  + tmX, 16 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-top');
+	} else {
+		add(entities.manhole(40.75, 32));
+		add(entities.triggerManhole(40.75 + tmX, 32 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance1');
 
-	add(entities.manhole(19.15625, 93));
-	add(entities.triggerManhole(19.15625 + tmX, 93 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-left');
+		add(entities.manhole(68.78125, 16));//top
 
-	add(entities.manhole(31, 138));
-	add(entities.triggerManhole(31 + tmX, 138 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-bottomleft');
+		add(entities.manhole(19.15625, 93));
+		add(entities.triggerManhole(19.15625 + tmX, 93 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-left');
 
-	add(entities.manhole(120.5, 127));
-	add(entities.triggerManhole(120.5 + tmX, 127 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-bottomright');
+		add(entities.manhole(31, 138));
+		add(entities.triggerManhole(31 + tmX, 138 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-bottomleft');
 
-	add(entities.manhole(127.8125, 46.75));
-	add(entities.triggerManhole(127.8125 + tmX, 46.75 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-topright');
+		add(entities.manhole(120.5, 127));
+		add(entities.triggerManhole(120.5 + tmX, 127 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-bottomright');
 
+		add(entities.manhole(127.8125, 46.75));
+		add(entities.triggerManhole(127.8125 + tmX, 46.75 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-topright');
+	}
+	add(entities.retrotvsquare(96.71875, 139.792));
+	add(entities.retrotvsquarenoiseTransparent(96.71875, 139.792));
+	//add(entities.deathgripTv(96.71875, 139.792));
+	add(entities.deadSpritebotHeadTall2(96.5625, 139.792));
+	add(entities.deathgripTv2(96.71875, 139.792));
+
+	add(entities.deadHangedEmpty(97.09375, 45));
 
 	house3(118.59375, 35.75, 2, true, true, true, add);
 	add(entities.boards1B(119.21875, 35.75));
@@ -2912,9 +3013,9 @@ export function createMainMap(world: World): ServerMap {
 
 	//utility poles and wires
 	const utilityPoleWireDown = (x: number, y: number, addFix = false) => {
-		add(entities.utilitywiredown(x, y));
+		add(entities.utilityWiredown(x, y));
 		if (addFix) {
-			add(entities.utilitywiredownfix(x, y));
+			add(entities.utilityWiredownfix(x, y));
 		}
 	};
 
@@ -2922,150 +3023,140 @@ export function createMainMap(world: World): ServerMap {
 		const wX = 7.5;
 		const wY = 0.25;
 
-		add(entities.utilitywire1(x + wX, y + wY));
-		add(entities.utilitywireshadow1(x + wX, y + wY + 0.5));
+		add(entities.utilityWire1(x + wX, y + wY));
+		add(entities.utilityWireShadow1(x + wX, y + wY + 0.5));
 	};
 
 	const utilityPoleWire2 = (x: number, y: number) => {
 		const wX = 7.5;
 		const wY = 0.25;
 
-		add(entities.utilitywire2(x + wX, y + wY));
-		add(entities.utilitywireshadow2(x + wX, y + wY - 0.625));
+		add(entities.utilityWire2(x + wX, y + wY));
+		add(entities.utilityWireShadow2(x + wX, y + wY - 0.625));
 	};
 
-	add(entities.utilitywire4(50.844, 44.959));
-	add(entities.utilitypole(52, 45));
+	add(entities.utilityWire4(50.844, 44.959));
+	add(entities.utilitypoleBaseLong1(52, 45));
+	add(entities.utilitypoleElectro(52, 45));
 	add(entities.trigger2x2(52, 45));
 	utilityPoleWire1(52, 45);
 	add(entities.powergenerator1(50.71875, 45.17));
-	add(entities.utilitypole(67, 45));
+	add(entities.utilitypoleBaseLong2(67, 45));
+	add(entities.utilitypoleElectro(67, 45));
 	add(entities.trigger2x2(67, 45));
 	utilityPoleWire1(67, 45);
-	add(entities.utilitypole(82, 45));
+	add(entities.utilitypoleBaseLong2(82, 45));
+	add(entities.utilitypoleElectro(82, 45));
 	add(entities.trigger2x2(82, 45));
 	utilityPoleWire2(82, 45);
-	add(entities.utilitywire3(84.90625, 44.917));
-	add(entities.utilitywire4(95.875, 44.959));
-	add(entities.utilitypole(97, 45));
+	add(entities.utilityWire3(84.90625, 44.917));
+	add(entities.utilityWire4(95.875, 44.959));
+	add(entities.utilitypoleBaseLong1(97, 45));
+	add(entities.utilitypoleElectro(97, 45));
 	add(entities.trigger2x2(97, 45));
 	utilityPoleWire1(97, 45);
-	add(entities.utilitypole(112, 45));
+	add(entities.utilitypoleBaseLong2(112, 45));
+	add(entities.utilitypoleElectro(112, 45));
 	add(entities.trigger2x2(112, 45));
 	utilityPoleWire1(112, 45);
-	add(entities.utilitypole(127, 45));
+	add(entities.utilitypoleBaseLong1(127, 45));
+	add(entities.utilitypoleElectro(127, 45));
 	add(entities.trigger2x2(127, 45));
-	add(entities.utilitywire3(129.9375, 44.917));
+	add(entities.utilityWire3(129.9375, 44.917));
 	add(entities.polebroken(142, 45));
-	add(entities.utilitywire4(155.875, 44.959));
-	add(entities.utilitypole(157, 45));
+	add(entities.utilityWire4(155.875, 44.959));
+	add(entities.utilitypoleBaseLong1(157, 45));
+	add(entities.utilitypoleElectro(157, 45));
 	add(entities.trigger2x2(157, 45));
 
-	add(entities.utilitypole(127, 15));
+	add(entities.utilitypoleBaseLong1(127, 15));
+	add(entities.utilitypoleElectro(127, 15));
 	add(entities.trigger2x2(127, 15));
-	add(entities.utilitywireHouse(127.75, 15.584));
-	add(entities.utilitywireHouse2(127.78125, 14.459));
-	add(entities.utilitypole(127, 30));
+	add(entities.utilityWireHouse(127.75, 15.584));
+	add(entities.utilityWireHouse2(127.78125, 14.459));
+	add(entities.utilitypoleBaseLong2(127, 30));
+	add(entities.utilitypoleElectro(127, 30));
 	add(entities.trigger2x2(127, 30));
 	utilityPoleWireDown(126.219, 41.375, false);
-	add(entities.utilitywireshadow3(126.1875, 44.792));
+	add(entities.utilityWireShadow3(126.1875, 44.792));
 	utilityPoleWireDown(126.219, 33.875, false);
 	utilityPoleWireDown(126.219, 26.375, true);
 	utilityPoleWireDown(126.219, 18.875, true);
 	utilityPoleWireDown(127.78125, 41.375, false);
-	add(entities.utilitywireshadow3(127.75, 44.792));
+	add(entities.utilityWireShadow3(127.75, 44.792));
 	utilityPoleWireDown(127.78125, 33.875, false);
 	utilityPoleWireDown(127.78125, 26.375, true);
 	utilityPoleWireDown(127.78125, 18.875, true);
 
-
-	add(entities.saloonLogoLightRed(33.25, 64.125));
-	add(entities.saloonLogoLightRed(37.34375, 63.25));
-	add(entities.saloonLogoLightBlue(32.40625, 63.875));
-	add(entities.saloonLogoLightBlue(35.8125, 64.125));
-	add(entities.saloonLogoLightBlue(36, 65.5));
-	add(entities.saloonLogoLightGreen(34.25, 64.292));
-	add(entities.saloonLogoLightGreen(31.875, 64.09));
-	add(entities.saloonLogoLightGreen(37.21875, 65.667));
-	add(entities.saloonLogoLightYellow(35.125, 64.25));
-	add(entities.saloonLogoLightYellow(36.8125, 63.959));
+	add(entities.utilitypoleElectroShadow(51, 44.25));
+	add(entities.utilitypoleElectroShadow(81, 44.25));
+	add(entities.utilitypoleElectroShadow(96, 44.25));
+	add(entities.utilitypoleElectroShadow(111, 44.25));
+	add(entities.utilitypoleElectroShadow(126, 44.25));
+	add(entities.utilitypoleElectroShadow(126, 29.25));
+	add(entities.utilitypoleElectroShadow(126, 14.25));
+	add(entities.utilitypoleElectroShadow(156, 44.25));
 
 	//saloon
-	const saloon = (x: number, y: number) => {
-		const sPos1 = 69.875;
-		add(entities.buildingSaloonShadow(x + 7.03125, sPos1));
-		add(entities.collider3x1nofly(x - 0.5, y - 4.5));
-		add(entities.collider3x1nofly(x + 2.5, y - 4.5));
-		add(entities.collider3x1nofly(x + 5.5, y - 4.5));
-		add(entities.collider3x1nofly(x + 6.5, y - 4.5));
-		add(entities.collider3x1nofly(x - 0.5, y - 0.5));
-		add(entities.collider3x1nofly(x + 2.5, y - 0.5));
-		add(entities.collider3x1nofly(x + 5.5, y - 0.5));
-		add(entities.collider3x1nofly(x + 6.5, y - 0.5));
-		add(entities.collider1x3nofly(x + 9.4, y - 4.5));
-		add(entities.collider1x3nofly(x + 9.4, y - 2.5));
-		add(entities.collider1x3nofly(x - 0.5, y - 4.5));
-		add(entities.collider1x3nofly(x - 0.5, y - 2.5));
-		placeInRow(31.71875, sPos1, 18, 0.50, entities.buildingSaloonRoof, add);
-		add(entities.buildingSaloonEntrance(38.28125, sPos1));
-		add(entities.buildingSaloonPiece5(39.63, sPos1));
-		add(entities.buildingSaloonPiece4(37.13, sPos1));
-		add(entities.buildingSaloonPiece3(35.34375, sPos1));
-		add(entities.buildingSaloonPiece2(33.84375, sPos1));
-		add(entities.buildingSaloonPiece1(31.38, sPos1));
-		add(entities.buildingSaloonWindow(32.78125, sPos1));
-		add(entities.buildingSaloonWindow(34.28125, sPos1));
-		add(entities.buildingSaloonWindow(36.0625, sPos1));
-		add(entities.buildingSaloonRoofLeft(31.38, sPos1));
-		add(entities.buildingSaloonRoofRight(40.71875, sPos1));
-		add(entities.buildingSaloonSign(31.72, 70.042));
+	const saloon2 = (x: number, y: number) => {
+		const top = 30;
+		const kek = 60;
+		add(entities.saloonLogoLightBlue(top + 5.250, kek + 4.583));
+		add(entities.saloonLogoLightBlue(top + 5.469, kek + 5.833));
+		add(entities.saloonLogoLightBlue(top + 1.844, kek + 4.458));
+		add(entities.saloonLogoLightGreen(top + 6.531, kek + 6.042));
+		add(entities.saloonLogoLightGreen(top + 3.531, kek + 4.667));
+		add(entities.saloonLogoLightGreen(top + 1.094, kek + 4.333));
+		add(entities.saloonLogoLightRed(top + 6.7, kek + 3.55));
+		add(entities.saloonLogoLightRed(top + 2.594, kek + 4.583));
+		add(entities.saloonLogoLightYellow(top + 4.406, kek + 4.708));
+		add(entities.saloonLogoLightYellow(top + 6, kek + 4.333));
 
-		lockTile(map, x, y);
-		lockTile(map, x + 1, y);
-		lockTile(map, x + 2, y);
-		lockTile(map, x + 3, y);
-		lockTile(map, x + 4, y);
-		lockTile(map, x + 5, y);
-		lockTile(map, x + 6, y);
-		lockTile(map, x + 7, y);
-		lockTile(map, x + 8, y);
-		lockTile(map, x + 9, y);
-		lockTile(map, x + 10, y);
-		lockTile(map, x, y + 1);
-		lockTile(map, x + 1, y + 1);
-		lockTile(map, x + 2, y + 1);
-		lockTile(map, x + 3, y + 1);
-		lockTile(map, x + 4, y + 1);
-		lockTile(map, x + 5, y + 1);
-		lockTile(map, x + 6, y + 1);
-		lockTile(map, x + 7, y + 1);
-		lockTile(map, x + 8, y + 1);
-		lockTile(map, x + 9, y + 1);
-		lockTile(map, x + 10, y + 1);
+		add(entities.buildingSaloon2Piece1(x, y));
+		add(entities.buildingSaloon2Piece2(x + 1.75, y));
+		add(entities.buildingSaloon2Piece3(x + 3.28125, y));
+		add(entities.buildingSaloon2Piece4(x + 5.46875, y));
+		add(entities.buildingSaloon2Piece5(x + 8.03125, y));
+
+		add(entities.buildingSaloon2Sign(x + 3.375, y));
+		add(entities.buildingSaloon2Roof1(x - 0.125, y));
+		add(entities.buildingSaloon2Roof2(x + 2.6875, y));
+		add(entities.buildingSaloon2Roof3(x + 5.5, y));
+		add(entities.buildingSaloon2Roof4(x + 8.3125, y));
+
+		add(entities.collider4x4nofly(top - 0.25, kek + 6.250));
+		add(entities.collider4x4nofly(top + 3.750, kek + 6.250));
+		add(entities.collider4x4nofly(top + 7.750, kek + 6.250));
+		add(entities.collider1x4nofly(top + 11.250, kek + 6.250));
+		add(entities.collider4x2nofly(top - 0.25, kek + 4.250));
+		add(entities.collider4x2nofly(top + 3.750, kek + 4.250));
+		add(entities.collider4x2nofly(top + 7.750, kek + 4.250));
+		add(entities.collider1x2nofly(top + 11.250, kek + 4.250));
+		lockTiles(map, top, kek + 4, 12, 7);
 	};
-	saloon(31.375, 69.5);
-	add(entities.triggerLadder(38.96875, 69.875)).trigger = (_, client) => goToMap(world, client, 'saloon', 'saloonMain');
-	add(entities.collider3x3nofly(31.875, 66));
-	add(entities.collider3x3nofly(34.875, 66));
-	add(entities.collider3x3nofly(37.875, 66));
+	saloon2(30.5, 70);
+	add(entities.triggerLadder(39, 70.05)).trigger = (_, client) => goToMap(world, client, 'saloon', 'saloonMain');
 
 	add(entities.powergenerator1(26.8125, 67.625));
-	add(entities.utilitypole(28, 68));
+	add(entities.utilitypoleBaseLong1(28, 68));
+	add(entities.utilitypoleElectro(28, 68));
 	add(entities.trigger2x2(28, 68));
-	add(entities.utilitywire4(26.84375, 67.2917));
-	add(entities.utilitywire3(30.9375, 67.917));
+	add(entities.utilityWire4(26.84375, 67.2917));
+	add(entities.utilityWire3(30.9375, 67.917));
+	add(entities.utilitypoleElectroShadow(66, 44.250));
+	add(entities.utilitypoleElectroShadow(27, 67.25));
 
-	add(entities.polebase(42, 71));
-	add(entities.polemega(42, 71));
+	add(entities.utilitypoleBase2(42, 71));
+	add(entities.utilitypoleMega(42, 71));
 
 	cycleEntity({
 		entity: {
-			entity: entities.polelamplit,
+			entity: entities.utilitypoleLampLit,
 			x: 42,
 			y: 71,
 		},
 		otherEntity: {
-			entity: entities.polelamp,
+			entity: entities.utilitypoleLamp,
 			x: 42,
 			y: 71,
 		}
@@ -3078,7 +3169,7 @@ export function createMainMap(world: World): ServerMap {
 			y: 70.792,
 		},
 		otherEntity: {
-			entity: entities.polelampshadow,
+			entity: entities.utilitypoleLampShadow,
 			x: 41.8125,
 			y: 70.792,
 		}
@@ -3090,7 +3181,7 @@ export function createMainMap(world: World): ServerMap {
 			y: 70.5,
 		},
 		otherEntity: {
-			entity: entities.polemegashadow,
+			entity: entities.utilitypoleMegaShadow,
 			x: 41.46875,
 			y: 70.5,
 		}
@@ -3098,37 +3189,74 @@ export function createMainMap(world: World): ServerMap {
 
 	cycleEntity({
 		entity: {
-			entity: entities.buildingSaloonEntranceNight,
-			x: 38.40625,
-			y: 69.875,
+			entity: entities.buildingSaloon2EntranceNight,
+			x: 38.53125,
+			y: 70,
 		},
 		otherEntity: {
-			entity: entities.buildingSaloonEntranceDay,
-			x: 38.40625,
-			y: 69.875,
+			entity: entities.buildingSaloon2EntranceDay,
+			x: 38.53125,
+			y: 70,
 		}
 	}, world, map, (_delta, time) => isNight(time));
 	cycleEntity({
 		entity: {
-			entity: entities.buildingSaloonShadowNight,
-			x: 31.40625,
-			y: 69.96,
+			entity: entities.buildingSaloon2ShadowNight1,
+			x: 30.40625,
+			y: 70.25,
 		},
 		otherEntity: {
-			entity: entities.buildingSaloonShadowDay,
-			x: 31.40625,
-			y: 70.21,
+			entity: entities.buildingSaloon2ShadowDay1,
+			x: 30.40625,
+			y: 70.375,
 		}
 	}, world, map, (_delta, time) => isNight(time));
+	cycleEntity({
+		entity: {
+			entity: entities.buildingSaloon2ShadowNight2,
+			x: 33.1875,
+			y: 70.25,
+		},
+		otherEntity: {
+			entity: entities.buildingSaloon2ShadowDay2,
+			x: 33.1875,
+			y: 70.375,
+		}
+	}, world, map, (_delta, time) => isNight(time));
+	cycleEntity({
+		entity: {
+			entity: entities.buildingSaloon2ShadowNight3,
+			x: 35.96875,
+			y: 70.25,
+		},
+		otherEntity: {
+			entity: entities.buildingSaloon2ShadowDay3,
+			x: 35.96875,
+			y: 70.375,
+		}
+	}, world, map, (_delta, time) => isNight(time));
+	cycleEntity({
+		entity: {
+			entity: entities.buildingSaloon2ShadowNight4,
+			x: 38.75,
+			y: 70.25,
+		},
+		otherEntity: {
+			entity: entities.buildingSaloon2ShadowDay4,
+			x: 38.75,
+			y: 70.375,
+		}
+	}, world, map, (_delta, time) => isNight(time));
+	//windows
 	cycleEntity({
 		entity: {
 			entity: entities.saloonLights,
-			x: 33.25,
+			x: 31.71875,
 			y: 68.67,
 		},
 		otherEntity: {
 			entity: entities.dummy,
-			x: 33.25,
+			x: 31.71875,
 			y: 68.67,
 		}
 	}, world, map, (_delta, time) => isNight(time));
@@ -3136,12 +3264,12 @@ export function createMainMap(world: World): ServerMap {
 	cycleEntity({
 		entity: {
 			entity: entities.saloonLights,
-			x: 34.78125,
+			x: 33.21875,
 			y: 68.67,
 		},
 		otherEntity: {
 			entity: entities.dummy,
-			x: 34.78125,
+			x: 33.21875,
 			y: 68.67,
 		}
 	}, world, map, (_delta, time) => isNight(time));
@@ -3149,16 +3277,29 @@ export function createMainMap(world: World): ServerMap {
 	cycleEntity({
 		entity: {
 			entity: entities.saloonLights,
-			x: 36.53125,
+			x: 34.75,
 			y: 68.67,
 		},
 		otherEntity: {
 			entity: entities.dummy,
-			x: 36.53125,
+			x: 34.75,
 			y: 68.67,
 		}
 	}, world, map, (_delta, time) => isNight(time));
 
+	cycleEntity({
+		entity: {
+			entity: entities.saloonLights,
+			x: 36.71875,
+			y: 68.67,
+		},
+		otherEntity: {
+			entity: entities.dummy,
+			x: 36.71875,
+			y: 68.67,
+		}
+	}, world, map, (_delta, time) => isNight(time));
+	//door
 	cycleEntity({
 		entity: {
 			entity: entities.saloonLightsDoor,
@@ -3169,6 +3310,18 @@ export function createMainMap(world: World): ServerMap {
 			entity: entities.dummy,
 			x: 39,
 			y: 69,
+		}
+	}, world, map, (_delta, time) => isNight(time));
+	cycleEntity({
+		entity: {
+			entity: entities.dummy,
+			x: 38.53125,
+			y: 70,
+		},
+		otherEntity: {
+			entity: entities.buildingSaloon2ShadowDoor,
+			x: 38.53125,
+			y: 70,
 		}
 	}, world, map, (_delta, time) => isNight(time));
 
@@ -3867,15 +4020,15 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.waterRock3(108, 83.25));
 
 	// sea
-	add(entities.waterRock1(3.875, 76));
-	add(entities.waterRock1(9.09375, 77.125));
+	add(entities.waterRock1(3.34375, 76));
+	add(entities.waterRock1(8.78125, 77.125));
 	add(entities.waterRock1(5.34, 95.42));
 	add(entities.waterRock3(4.91, 95.71));
 	add(entities.waterRock4(9.5625, 88.5));
 	add(entities.waterRock10(9.96875, 88.25));
-	add(entities.waterRock4(12.125, 77.58));
+	add(entities.waterRock4(11.6875, 76.75));
 	add(entities.waterRock5(7.22, 90.79));
-	add(entities.waterRock6(11.71875, 78.04));
+	add(entities.waterRock6(11.40625, 77.209));
 	add(entities.waterRock3(15.44, 85.79));
 	add(entities.waterRock2(15.97, 86));
 	add(entities.waterRock7(15.25, 86.38));
@@ -4113,7 +4266,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.statuelunapieces3(94.46875, 118.375));
 	add(entities.statuelunapieces3(94.9375, 120.375));
 	add(entities.statuelunapieces3(97.875, 122));
-	add(entities.campfire(87, 119));
+	addCampfire(87, 119);
 
 	add(entities.collider1x1SEnofly(94.40625, 118.0417));
 	add(entities.collider1x1SWnofly(97.71875, 118.0417));
@@ -4157,7 +4310,6 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.tree3(82.3125, 116.75));
 	add(entities.tree3(105.1875, 113.75));
 	addEntities(entities.pine4(108.5, 126.5, 0));
-	addEntities(entities.pine(108.84375, 119.125, 0));
 	addEntities(entities.tree5(79.90625, 118.25, 0));
 	addEntities(entities.tree5(99.21875, 112, 0));
 	addEntities(entities.pine4(87.5, 111.5, 0));
@@ -4170,13 +4322,13 @@ export function createMainMap(world: World): ServerMap {
 	//addWoodenFence(79, 124, 12, false);
 
 	addParkFence(79, 111, 14, false);
-	addParkFence(79, 111, 16, true, true, false);
+	addParkFence(79, 111, 16, true, true, true);
 	addParkFence(110, 111, 19, false, false, true);
-	addParkFence(98, 111, 12, true, true, false);
+	addParkFence(98, 111, 12, true, true, true);
 	addParkFence(79, 127, 3, false);
 	addParkFence(79, 130, 26, true, true, false);
 	addParkFence(107, 130, 3, true, false, false);
-	add(entities.parkFenceEntrance1 (95, 111));
+	add(entities.parkFenceEntrance1(95, 111));
 	add(entities.parkfenceBeamHBroken1(105.125, 130));
 	add(entities.parkfenceBeamHBroken2(106.40625, 130));
 	add(entities.colliderFence(98.1875, 111));
@@ -4186,7 +4338,7 @@ export function createMainMap(world: World): ServerMap {
 	addTree(102.3125, 102, 3);
 
 	//above middle map lake
-	addEntities(createRadroach([
+	add(convertToKillable(createRadroach([
 		point(70.453125, 49.9375),
 		point(69, 49.3125),
 		point(75, 48),
@@ -4201,10 +4353,10 @@ export function createMainMap(world: World): ServerMap {
 		point(72.5, 56.75),
 		point(69, 55.25),
 		point(75.25, 54),
-	]));
+	]), map, world, 40, entities.radroachDeath));
 
 	//goes around huge lake on the right
-	addEntities(createRadroach([
+	add(convertToKillable(createRadroach([
 		point(111.84, 63.92),
 		point(114.81, 64.79),
 		point(115.94, 69.58),
@@ -4265,10 +4417,10 @@ export function createMainMap(world: World): ServerMap {
 		point(106.97, 62.38),
 		point(111.09, 60.42),
 		point(112.84, 62.63),
-	]));
+	]), map, world, 40, entities.radroachDeath));
 
 	//goes near the park and around the tents
-	addEntities(createRadroach([
+	add(convertToKillable(createRadroach([
 		//point(85, 88.54),
 		point(85.25, 90),
 		point(85.81, 95.04),
@@ -4353,10 +4505,10 @@ export function createMainMap(world: World): ServerMap {
 		point(86.19, 83.83),
 		point(89.47, 84.04),
 		point(86.28, 86.33),
-	]));
+	]), map, world, 40, entities.radroachDeath));
 
 	//goes around island above raidcamp
-	addEntities(createRadroach([
+	add(convertToKillable(createRadroach([
 		point(44.47, 115.46),
 		point(50.94, 116.83),
 		point(61.63, 116.79),
@@ -4403,10 +4555,10 @@ export function createMainMap(world: World): ServerMap {
 		point(60.5, 116.71),
 		point(53, 116.83),
 		point(48.72, 120.54),
-	]));
+	]), map, world, 40, entities.radroachDeath));
 
 	//goes around raidcamp
-	addEntities(createRadroach([
+	add(convertToKillable(createRadroach([
 		point(65.28, 127.13),
 		point(62.63, 129.54),
 		point(67.25, 130.13),
@@ -4442,11 +4594,11 @@ export function createMainMap(world: World): ServerMap {
 		point(56.31, 129),
 		point(56.22, 130.42),
 		point(59.56, 130.38),
-	]));
+	]), map, world, 40, entities.radroachDeath));
 
 
 	//goes to the right of the raidcamp
-	addEntities(createRadroach([
+	add(convertToKillable(createRadroach([
 		point(62.75, 128.29),
 		point(66.16, 128.46),
 		point(67.94, 129.42),
@@ -4463,10 +4615,10 @@ export function createMainMap(world: World): ServerMap {
 		point(93, 145.5),
 		point(80.5, 147),
 		point(67.41, 134.38),
-	]));
+	]), map, world, 40, entities.radroachDeath));
 
 	//goes to the right around raidcamp too
-	addEntities(createRadroach([
+	add(convertToKillable(createRadroach([
 		point(66.56, 130.17),
 		point(67.41, 128.33),
 		point(66.25, 127.21),
@@ -4498,10 +4650,10 @@ export function createMainMap(world: World): ServerMap {
 		point(66.75, 138.88),
 		point(67.09, 135.96),
 		point(63.63, 133.46),
-	]));
+	]), map, world, 40, entities.radroachDeath));
 
 	//goes on the left side of the map, above the rad wastes
-	addEntities(createRadroach([
+	add(convertToKillable(createRadroach([
 		point(9.09, 102.54),
 		point(6.84, 104),
 		point(8.75, 105),
@@ -4543,10 +4695,10 @@ export function createMainMap(world: World): ServerMap {
 		point(11.47, 104.83),
 		point(11.63, 102.63),
 		point(10.34, 103.17),
-	]));
+	]), map, world, 40, entities.radroachDeath));
 
 	//goes around saloon
-	addEntities(createRadroach([
+	add(convertToKillable(createRadroach([
 		point(21.72, 63.5),
 		point(23.09, 65.46),
 		point(24.53, 63.54),
@@ -4572,10 +4724,10 @@ export function createMainMap(world: World): ServerMap {
 		point(22.88, 61.5),
 		point(23, 63.38),
 		point(25.78, 62.88),
-	]));
+	]), map, world, 40, entities.radroachDeath));
 
 	//goes all around top hills
-	addEntities(createRadroach([
+	add(convertToKillable(createRadroach([
 		point(19.13, 45.71),
 		point(12.31, 44.83),
 		point(15.47, 41.88),
@@ -4611,10 +4763,10 @@ export function createMainMap(world: World): ServerMap {
 		point(31.91, 58.75),
 		point(28.03, 54.71),
 		point(20.75, 54.83),
-	]));
+	]), map, world, 40, entities.radroachDeath));
 
 	//goes around village
-	addEntities(createRadroach([
+	add(convertToKillable(createRadroach([
 		point(133.75, 6.38),
 		point(131.81, 5.29),
 		point(128.88, 5.42),
@@ -4651,7 +4803,7 @@ export function createMainMap(world: World): ServerMap {
 		point(139.94, 19.17),
 		point(136.41, 17),
 		point(136.78, 14.25),
-	]));
+	]), map, world, 40, entities.radroachDeath));
 
 	//bottom right
 	woodenbridge(126.25, 126.375, add);
@@ -4924,11 +5076,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.cageBroken1(101.28125, 44.75));
 	add(entities.cageBroken2(99.46875, 46));
 
-	add(entities.deadHangedShadow(97.09375, 44.625));
-	add(entities.deadHangedBlood(97.09375, 45));
-
 	add(entities.shells7(99.0625, 46.375));
-	add(entities.combatKnifeBlood(104.125, 46.875));
 
 	add(entities.katushka(83.03125, 135.125));
 	add(entities.benchtableTaburetB(81.125, 133.125));
@@ -4943,201 +5091,20 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.chipper(3.34375, 137.75));
 	add(entities.bloodchipper(4.125, 138.5));
 
-	const addRaven = (x: number, y: number, name: string, raisedZ = false) => {
-		const entity = raisedZ ? add(entities.ravenZ(x, y)) :  add(entities.ravenSaloon(x, y));
-		setEntityName(entity, name);
-		entity.options = { npc: true };
-		const MAX_TIME = 30;
-		const MIN_TIME = 10;
-
-		let headDelay = 0;
-		let ravenLeft = false;
-		let ravenTurning = false;
-
-		entity.serverUpdate = delta => {
-			headDelay -= delta;
-
-			if (headDelay < 0) {
-				if (ravenTurning) {
-					setEntityAnimation(entity, ravenLeft ? ravenAnimation.ravenleft : ravenAnimation.ravenRight);
-					ravenLeft = !ravenLeft;
-					ravenTurning = false;
-					headDelay = random(MIN_TIME, MAX_TIME);
-				} else {
-					ravenTurning = true;
-					setEntityAnimation(entity, ravenLeft ? ravenAnimation.ravenTurnLeft : ravenAnimation.ravenTurnRight );
-					headDelay = 0.5;
-				}
-			}
-		};
-	};
-	addRaven(42.0625, 71, 'Chirp');
-	addRaven(146.90625, 15.84, 'Dodo', true);
-
 	const remove = (entity: ServerEntity) => world.removeEntity(entity, map);
 
-	const createLandmine = (x: number, y: number) => {
-		const DETONATION_TIME = 1.5;
-		const EXPLOSION_DURATION = 0.5;
-		const PRESENCE_OF_EXPLOSION_ENTITY = 1;
-		const LIGHT_TIME = 0.21;
-		const PRESENCE_ASH = 20;
-		const getRespawnTime = () => random(34, 45);
-
-		let activated = false;
-		let detonating = false;
-		let detonationTime = 0;
-
-		let exploding = false;
-		let explodingTime = 0;
-
-		let respawning = false;
-		let respawningTime = 0;
-
-		let explosionEntity: ServerEntity | undefined;
-		let explosionEntityTime = 0;
-		let lightTime = 0;
-
-		let ash: ServerEntity | undefined;
-		let ashTime = 0;
-		const landmine = add(entities.landmineAnimated(x, y));
-		const trigger: ServerEntity = entities.triggerManhole(x + 0.15625, y - 0.125);
-		let triggerOnMap = false;
-		let explosionArea: ServerEntity | undefined;
-		let light: ServerEntity | undefined;
-
-		const addLight = () => {
-			lightTime = LIGHT_TIME;
-			if(light)
-				remove(light);
-			light = add(entities.landmineExplosionLight(x, y));
-		};
-		const removeLandMineTrigger = () => {
-			if (triggerOnMap) {
-				remove(trigger);
-				trigger.id = 0;
-				triggerOnMap = false;
-			}
-		};
-		const createLandMineTriggerZone = () => {
-			removeLandMineTrigger();
-			if (!triggerOnMap) {
-				add(trigger);
-				triggerOnMap = true;
-			}
-		};
-		const removeExplosionArea = () => {
-			if (explosionArea) {
-				remove(explosionArea);
-				explosionArea.id = 0;
-				explosionArea = undefined;
-			}
-		};
-		const addExplosionArea = () => {
-			removeExplosionArea();
-			explosionArea = add(entities.triggerLandmine(x - 1.5625, y - 2.625));
-			return explosionArea;
-		};
-
-		trigger.trigger = () => {
-			if (!activated) {
-				activated = true;
-				removeLandMineTrigger();
-			}
-		};
-		const explode = () => {
-			activated = false;
-			detonating = false;
-			detonationTime = 0;
-			exploding = true;
-			explodingTime = EXPLOSION_DURATION;
-			setEntityAnimation(landmine, landmineAnimation.landgone);
-			respawning = true;
-			addLight();
-			respawningTime = getRespawnTime();
-			if (!ash) {
-				ash = add(entities.landmineAsh(x - 0.75, y - 0.875));
-				ashTime = PRESENCE_ASH;
-			}
-			if (!explosionEntity) {
-				explosionEntity = add(entities.landmineExplosion(x, y));
-				explosionEntityTime = PRESENCE_OF_EXPLOSION_ENTITY;
-			}
-			addExplosionArea().trigger = (_, client) => {
-				killPlayer(client, LeaveReason.LandMine, true);
-			};
-		};
-		landmine.serverUpdate = delta => {
-			if (activated) {
-				if (detonating) {
-					if (detonationTime > 0) {
-						detonationTime -= delta;
-					} else if (detonating && detonationTime < 0) {
-						explode();
-					}
-				} else {
-					detonating = true;
-					setEntityAnimation(landmine, landmineAnimation.landbeep);
-					detonationTime = DETONATION_TIME;
-				}
-			}
-			if(lightTime) {
-				lightTime -=delta;
-				if(lightTime < 0) {
-					if(light) {
-						remove(light);
-					}
-					lightTime = 0;
-				}
-			}
-			if (exploding) {
-				explodingTime -= delta;
-				if (explodingTime < 0) {
-					exploding = false;
-					explodingTime = 0;
-					removeExplosionArea();
-				}
-			}
-			if (respawning) {
-				respawningTime -= delta;
-				if (respawningTime < 0) {
-					respawning = false;
-					respawningTime = 0;
-					setEntityAnimation(landmine, landmineAnimation.landexists);
-					createLandMineTriggerZone();
-				}
-			}
-			if (explosionEntity) {
-				explosionEntityTime -= delta;
-				if (explosionEntityTime < 0) {
-					remove(explosionEntity);
-					explosionEntity = undefined;
-					explosionEntityTime = 0;
-				}
-			}
-			if (ash) {
-				ashTime -= delta;
-				if (ashTime < 0) {
-					remove(ash);
-					ash = undefined;
-					ashTime = 0;
-				}
-			}
-		};
-		createLandMineTriggerZone();
-	};
-	//createLandmine(49.125, 18.625);
-	createLandmine(151.688, 122.75);
-	createLandmine(156.906, 125.458);
-	createLandmine(148.469, 128.875);
-	createLandmine(139.813, 129.75);
-	createLandmine(120.719, 116.625);
-	createLandmine(145.25, 36.375);
-	createLandmine(139.25, 4.875);
-	createLandmine(7.75, 144.583);
-	createLandmine(16.844, 131.958);
-	createLandmine(121.5, 26.625);
-	createLandmine(5.71875, 149.625);
+	//createLandmine(49.125, 18.625, map, add, remove);
+	createLandmine(151.688, 122.75,  map, add, remove);
+	createLandmine(156.906, 125.458, map, add, remove);
+	createLandmine(148.469, 128.875, map, add, remove);
+	createLandmine(139.813, 129.75,  map, add, remove);
+	createLandmine(120.719, 116.625, map, add, remove);
+	createLandmine(145.25,  36.375,  map, add, remove);
+	createLandmine(139.25,  4.875,   map, add, remove);
+	createLandmine(7.75,    144.583, map, add, remove);
+	createLandmine(16.844,  131.958, map, add, remove);
+	createLandmine(121.5,   26.625,  map, add, remove);
+	createLandmine(5.71875, 149.625, map, add, remove);
 
 
 	add(entities.landmineAsh (151.59375, 57.75));
@@ -5164,7 +5131,7 @@ export function createMainMap(world: World): ServerMap {
 	//island above raidcamp
 
 	tent1brownlong(42.125, 112, add);
-	add(entities.campfireOn(40.719, 118.917));
+	addCampfire(40.719, 118.917);
 	add(entities.shelterSofaFront(40.188, 117.125));
 	add(entities.mreboxTall(38.969, 117.583));
 	add(entities.mrebox(38.438, 118.542));
@@ -5244,6 +5211,65 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.waterRock7(35.969, 119.125));
 	add(entities.waterRock3(36.281, 119.417));
 
+	add(entities.trashCan1(129.313, 132.25));
+	add(entities.trashBychki4(139.781, 153.5));
+	add(entities.trashCan1(140.938, 154.458));
+	add(entities.bottle1(140.438, 153.750));
+	add(entities.trashBychki3(156.406, 141.042));
+	add(entities.trashCan1(152.938, 138.292));
+	add(entities.trashCan10(153.156, 137.958));
+	add(entities.trashCan1(149.5, 101));
+	add(entities.trashBychki4(143.750, 98.833));
+	add(entities.trashBychki3(148.844, 104.917));
+	add(entities.trashBychki2(146.469, 101.542));
+	add(entities.trashBychki1(150.094, 100.708));
+	add(entities.trashCan5(151.25, 99.25));
+	add(entities.trashCan11(142.25, 108));
+	add(entities.trashCan2(142.125, 107.833));
+	add(entities.trashCan5(151.594, 107.750));
+	add(entities.trashBychki1(150.344, 106.333));
+	add(entities.trashCan6(76.656, 57.375));
+	add(entities.trashBychki1(66.094, 57.125));
+	add(entities.trashCan1(66.156, 57.208));
+	add(entities.trashCan10(15.281, 67.292));
+	add(entities.trashCan1(3.313, 42.25));
+	add(entities.trashCan10(3.5, 42.375));
+	add(entities.trashCan1(48.125, 6.167));
+	add(entities.bottle2(48.281, 6.333));
+	add(entities.drapis1(48.438, 6.125));
+	add(entities.trashBychki4(29.438, 104.792));
+	add(entities.trashCan3(26.688, 107.833));
+	add(entities.trashCan6(26.781, 108.042));
+	add(entities.trashCan7(12.469, 149.792));
+	add(entities.trashCan7(13.406, 157.125));
+	add(entities.trashCan7(18, 155.25));
+	add(entities.trashCan9(6.594, 153.458));
+	add(entities.trashCan9(7.781, 157.792));
+	add(entities.trashPizzaBox(16.281, 158.417));
+	add(entities.trashCan8(12.375, 153.917));
+	add(entities.trashCan4(15.719, 156.625));
+	add(entities.trashCan2(18.156, 155.5));
+	add(entities.trashCan4(3.188, 157.125));
+	add(entities.trashCan3(3, 156.958));
+	add(entities.trashCan1(4.688, 149.458));
+	add(entities.trashCan1(7.563, 158));
+	add(entities.trashCan1(15.406, 159));
+	add(entities.trashCan1(19.469, 150.333));
+	add(entities.trashBychki1(19.25, 150.333));
+	add(entities.trashBychki2(14.25, 149.667));
+	add(entities.trashBychki4(2.563, 148.583));
+	add(entities.trashBychki1(2.938, 157.125));
+	add(entities.trashBychki1(13.844, 157.125));
+	add(entities.trashBychki1(102.375, 125.208));
+	add(entities.trashCan1(96, 120.458));
+	add(entities.trashCan10(98.156, 111.208));
+	add(entities.trashBychki4(84.094, 134.417));
+	add(entities.trashBychki3(82.969, 131.875));
+	add(entities.trashBychki1(81.813, 133.958));
+	add(entities.trashBychki1(84.031, 132.5));
+	add(entities.trashBychki2(81.531, 134.208));
+	add(entities.trashCan1(83.438, 135.208));
+
 
 	function shelter(x: number, y: number) {
 		add(entities.shelterEntrance(x, y));
@@ -5280,7 +5306,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.trigger15x1(147.125, 140));
 	add(entities.trigger4x4(72.5, 31.5));
 	add(entities.trigger1x4(76.5, 31.5));
-	add(entities.trigger3x2(38.875, 70.125));
+	add(entities.trigger3x2(38.875, 70.5));
 	add(entities.trigger3x3(31, 135));
 	add(entities.trigger3x3(40.75, 29.25));
 	add(entities.trigger3x3(68.75, 13));
@@ -5296,6 +5322,98 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.trigger4x4(9, 4));
 	add(entities.trigger4x3(9, 8));
 
+	add(entities.deadPony(62.44, 131.25));
+	add(entities.skeleton2(59, 112.92));
+	add(entities.skeleton2(59.71875, 159));
+	add(entities.skeleton2(150.25, 98.75));
+	add(entities.skeleton2(135.47, 27.33));
+	add(entities.cruxi1(113.375, 40));
+	add(entities.cruxi1(54.78125, 133.25));
+	add(entities.cruxi2(93.625, 95.5));
+	add(entities.deadPony(103.3, 150));
+	add(entities.bloodfloor4(104.5, 149.8));
+
+	const entityWeapons = [
+		weapons.wpnMeleeNPCGhoulbite
+	];
+
+	const spawnableGhoul: AutoSpawnable = {
+		spawnables: [
+			{ name: 'Ghoul', info: 'IBZnNjaslZVwQ0NTAgJxOjlxWTlbICBHGBhcMjFkKyFsMTBTIyJbLy5GHh5VKChdSyhbJCRZaVNVIyNWYTIkliBAFxfTAoxWoKYAAMhAIAwAAS6ACfhAIU0YKAToAAAgNgEqWxoEAnAXPhGMJQBwMJTpAHAyhWhNEgE6AAgDgazhKAOBpO0AAA==' }, ///red
+			{ name: 'Ghoul', info: 'IC2QmWB/e3ejl2eKnGO4vGJtVSw7FhaBkVWApExRiyZxhW42R1Zwajs2QEhFQBk4SFVoT02BcEqbkFFem14VLRWBcjI2azAiORFxXyA/txGOgFF8fis41A+sxyBmagaWf1tmWkdmR0eHg01rWDKLfWOFdVeCcE5rXUN1ZESBcFB+aUNmWD14aEvWjOwOoCgAAVAgBBiAACjD3wAT/4ABxgoEEleAAC7CAYACKKgGAmmmmAHAnnnnQgkMNED4FmKKSfhCCwUVWX5hALU2Wm/4A4AFx15/8AcDA5DF8miQBjk4AQBMYnIfgDgYoIXPwglNED5yzTgAT0U1AV1UUgAWWzg=' }, //stablesuit
+			{ name: 'Ghoul', info: 'IBuskpJeNjb/hYU9KCiefHyJXl6EYWF1T09XOjpwU2WrOjqRdnZxQUF8Xl6NX1+JZmamiIiKV1ehd0W5qTG1dl+XaVx8UkaeenqQekh+i0qgfUPTAIAGoAQAAMhAIAwAAS6ACfhAIU00SB0JABQARSwIDYBjXPgBANARlOk4AcAra97VxAExlnQACAJjOkoA4HUs7AA=' }, //boom collar
+			{ name: 'Ghoul', info: 'ICiOb12eRUVgJydrOzt0Ly89KCh2SEiDWlp5PT13FhZxQUGOQECDUFBxPz+AYU+PeE9VjTx8TUJaTwBwjmGKPTSGUTmVUUCeWkebTTiRXTuEVUlqSjOOjV2Cjl2EYWF1T09XOjqDyU6FglxWOTGOgV2Ofl2Ocl2OYF3QCMgGoAIQA1AgBBiAABijXQAT8IBAR5AUCCSgAAIBIAEsw04CATgAJ6CKSaisAOALLsMMtNwBMXHXiMFB+CEAIAmAMUckAOAyuvTT0AA=' }, //one-eyed
+			{ name: 'Ghoul', info: 'ICqmrJJZTjqmiHI9KCiPlnpyeGBvelabr3RuWVljbE+XmnmBeWxaRUWbenpka056g16gamqWnnyPooCXllm5ekqZmHgvZSd6qkBhXVGZo3iTnm+DjlyOmGuVnXuPmXt8iGVwWVldRkZHbkJwWUmSh2E28xxQbk14gkVjdC6BkRDRAIoGoCgIAMggBABgAACXQAT8IBBRpoSDkQAASwgGEEhRaKADIgBCkAhpwECuAnoIooIgQC0FJNRVaAJiuwzADgLTbjrwJICg/AUghJDEAQBwMcks0AcDPRTUAA==' } //collar+armor piece
+		],
+		spawnSafe: point(16.359375, 147.8125),
+		triggerSafe: point(15.65625, 135.625),
+		speed: 'walker',
+		automaticArea: rect(0.015625, 134, 32, 26),
+		boundary: rect(0.015625, 134, 34, 26), // Area where entity is alowed to moved. If target corses this area it will atempt to find next sutable target in the bounds
+		//predefinedDespawnTriggers: [point(55, 81)], // when target walks on depsawn trigger it will despawn entity
+		//predefinedTriggers: [point(52, 84), point(55, 89), point(50, 91), point(46, 89), point(47, 84)], // manually set triggers ingores automaticArea
+		//predefinedSpawns: [point(51, 88)], // will find closest point to target and spawn entity there ignores automaticArea
+		 defaultTrigger: entities.trigger1x1,
+	};
+
+	const spawnableFeralGhoul: AutoSpawnable = {
+		spawnables: [
+			{ name: 'Feral ghoul', info: 'IByIejyVZlawhmxQSDGggTrEdjpXTDFLQSlPRCkpIhJ8XDZ8bzZWNRtsSBCubjnPYw+JTU1BOCIpIxOPcB9/ZSB/QyBOQiZfUzdhJg1THwpmKRBuKw/XhKAGoAIAAUhAIAwAAS6ACf/AAOaJAJTcAAigA9ECggKYoMIA4DYBbGsd8lAI+DGIFGU+IAcADStbWr/gBwC1rWrQP8CCEl8YEAOAWrSlK2/wA4Ba1s63z+A=' }
+		],
+		spawnSafe: point(9, 153),
+		triggerSafe: point(15.84375, 148.375),
+		speed: 'sprinter',
+		automaticArea: rect(0.015625, 151, 16, 9),
+		boundary: rect(0, 148.375, 19.75, 11.625),
+		defaultTrigger: entities.trigger2x2,
+	};
+	const behaviourGhoul: AutoChaserBehavior = {
+		onDespawnEntity: entities.npcDespawn,
+		onKillEntity: 	entities.npcDeathBlood,
+		onSpawnEntity: 	entities.npcSpawnBlack,
+		weapons: entityWeapons,
+		dropItems: [
+			{ inv: invBanana, chance: 22 },
+			{ inv: invApple, chance: 22 },
+			{ inv: invPear, chance: 22 },
+			{ inv: invMango, chance: 22 },
+			{ inv: invMuffin, chance: 22 },
+			{ inv: invLime, chance: 22 },
+			{ inv: invCarrot, chance: 22 },
+			{ inv: invLemon, chance: 22 },
+			{ inv: invMRE, chance: 7 },
+			{ inv: invWhiskey, chance: 5 },
+			{ inv: invVodka, chance: 5 },
+		],
+		respawnTime: MINUTE * 1.5,
+		despawnRespawnTime: SECOND,
+	};
+	const behaviourFeralGhoul: AutoChaserBehavior = {
+		onDespawnEntity: entities.npcDespawn, // in case if it gets stuck it will despawn
+		onKillEntity: 	entities.npcDeathBlood,
+		onSpawnEntity: 	entities.npcSpawnBlack,
+		weapons: entityWeapons,
+		dropItems: [
+			{ inv: invMedicineCarex, chance: 33 },
+			{ inv: invPizzaSpoiled, chance: 50 },
+		],
+		overrideHealth: 250,
+		overrideDamage: 45,
+		respawnTime: MINUTE * 7,
+		despawnRespawnTime: SECOND * 10,
+	};
+	[
+		new DeadlyChaseNPCAutoSpawnable(spawnableGhoul, map, world, behaviourGhoul),
+		new DeadlyChaseNPCAutoSpawnable(spawnableGhoul, map, world, behaviourGhoul),
+		new DeadlyChaseNPCAutoSpawnable(spawnableGhoul, map, world, behaviourGhoul),
+		new DeadlyChaseNPCAutoSpawnable(spawnableGhoul, map, world, behaviourGhoul),
+		new DeadlyChaseNPCAutoSpawnable(spawnableGhoul, map, world, behaviourGhoul),
+		new DeadlyChaseNPCAutoSpawnable(spawnableGhoul, map, world, behaviourGhoul),
+		new DeadlyChaseNPCAutoSpawnable(spawnableGhoul, map, world, behaviourGhoul),
+		new DeadlyChaseNPCAutoSpawnable(spawnableGhoul, map, world, behaviourGhoul),
+		new DeadlyChaseNPCAutoSpawnable(spawnableFeralGhoul, map, world, behaviourFeralGhoul),
+	].forEach(e => world.aiController?.add(e));
+
 	const apples = [entities.apple, entities.apple2, entities.apple, entities.apple2, entities.appleGreen, entities.appleGreen2];
 	const otherFruits = [entities.orange, entities.orange2, entities.pear, entities.banana];
 	const guns = [entities.flaregun, entities.blowtorch];
@@ -5306,10 +5424,10 @@ export function createMainMap(world: World): ServerMap {
 	ctrls.push(new ctrl.UpdateController(map));
 	ctrls.push(new ctrl.LightController(world, map));
 	ctrls.push(new ctrl.CloudController(world, map, 5));
-	ctrls.push(new ctrl.CollectableController(world, map, apples, 3, pickEntity, checkNotCollecting));
-	ctrls.push(new ctrl.CollectableController(world, map, otherFruits, 1, pickEntity, checkNotCollecting));
-	ctrls.push(new ctrl.CollectableController(world, map, guns, 3, pickEntity, checkNotCollecting));
-	ctrls.push(new ctrl.CollectableController(world, map, sticks, 8, pickEntity, checkNotCollecting));
+	ctrls.push(new ctrl.CollectableController(world, map, apples, 3, pickEntity));
+	ctrls.push(new ctrl.CollectableController(world, map, otherFruits, 1, pickEntity));
+	ctrls.push(new ctrl.CollectableController(world, map, guns, 3, pickEntity));
+	ctrls.push(new ctrl.CollectableController(world, map, sticks, 8, pickEntity));
 
 	//ctrls.push(new ctrl.CollectableController(
 	//	world, map, [entities.gift1, entities.gift2], 50, pickGift, undefined, undefined, undefined,
@@ -5324,11 +5442,11 @@ export function createMainMap(world: World): ServerMap {
 	// 	() => world.holiday === Holiday.Easter));
 
 	ctrls.push(new ctrl.CollectableController(
-		world, map, [entities.cap], 5, pickCap, checkNotCollecting, 1, undefined, undefined, 0.08));
+		world, map, [entities.cap], 5, pickCap, undefined, 1, undefined, undefined, 0.08));
 	ctrls.push(new ctrl.CollectableController(
-		world, map, [entities.capPurse], 0.8, pickCapPurse, checkNotCollecting, 1, undefined, undefined, 0.02));
+		world, map, [entities.capPurse], 0.8, pickCapPurse, undefined, 1, undefined, undefined, 0.02));
 	ctrls.push(new ctrl.CollectableController(
-		world, map, [entities.capMedkit], 0.05, pickCapMedkit, checkNotCollecting, 1, undefined, undefined, 0.009));
+		world, map, [entities.capMedkit], 0.05, pickCapMedkit, undefined, 1, undefined, undefined, 0.009));
 
 	ctrls.push(new ctrl.PlantController(world, map, {
 		area: rect(136, 29.25, 4.5, 0.75),
@@ -5358,8 +5476,11 @@ export function createMainMap(world: World): ServerMap {
 		isActive: () => world.season !== Season.Winter,
 	}));
 
-	updateMainMapSeason(world, map, world.season, world.holiday);
-	map.updateMap = updateMainMapSeason;
+	updateMainMapSeason(world, map, world.season, world.holiday, aiRef);
+	map.updateMap = (world, map, season, holiday) => {
+		updateMainMapSeason(world, map, season, holiday, aiRef);
+		npcs.forEach(npc => npc.onWorldStateChange && npc.onWorldStateChange(world, map, season, holiday));
+	};
 
 	map.controllers.push(new FlyingCritterController(world, map, entities.spritebot, 2, 6, () => true, true));
 	ctrls.push(new ctrl.FlyingCritterController(

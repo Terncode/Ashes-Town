@@ -1,6 +1,6 @@
 import { Component, ElementRef, NgZone, ViewChild } from '@angular/core';
 import { debounce, uniq } from 'lodash';
-import { faEdit, faCog, faDrawPolygon, faTrash, emptyIcon, faCheck, faMapMarkerAlt, faStar } from '../../../client/icons';
+import { faEdit, faCog, faDrawPolygon, faTrash, emptyIcon, faCheck, faMapMarkerAlt, faStar, faTimes, faSmog, faLightbulb } from '../../../client/icons';
 import { PonyTownGame, engines } from '../../../client/game';
 import { StorageService } from '../../services/storageService';
 import { Model, getEntityNameFromType, getEntityNames, getEntityTypesFromName } from '../../services/model';
@@ -24,8 +24,11 @@ export class EditorBox {
 	readonly editIcon = faEdit;
 	readonly selectIcon = faDrawPolygon;
 	readonly deleteIcon = faTrash;
+	readonly clearIcon = faTimes;
 	readonly checkIcon = faCheck;
 	readonly emptyIcon = emptyIcon;
+	readonly clientEntitiesIcon = faSmog;
+	readonly lightIcon = faLightbulb;
 	readonly wayPointsIcon = faMapMarkerAlt;
 	readonly tiles = ['---', ...tileTypeNames];
 	readonly engines = engines;
@@ -128,6 +131,18 @@ export class EditorBox {
 	}
 	set selectingEntities(value) {
 		this.game.editor.selectingEntities = value;
+	}
+	get ignoreClientSide() {
+		return !this.game.editor.ignoreClientSide;
+	}
+	set ignoreClientSide(value: boolean) {
+		this.game.editor.ignoreClientSide = !value;
+	}
+	get ignoreGiantLights() {
+		return !this.game.editor.ignoreGiantLights;
+	}
+	set ignoreGiantLights(value: boolean) {
+		this.game.editor.ignoreGiantLights = !value;
 	}
 	get editingWayPoints() {
 		return this.game.editor.editingWayPoints;
@@ -248,21 +263,53 @@ export class EditorBox {
 			this.showEditor = !this.showEditor;
 			this.game.editor.active = this.showEditor;
 			this.game.mapEditing.setupMap();
+			this.selectingEntities = false;
+			this.editingWayPoints = false;
 			this.storage.setBoolean('show-editor', this.showEditor);
 		});
 	}
 	toggleSelecting() {
 		this.selectingEntities = !this.selectingEntities;
 		this.editingWayPoints = false;
+		if (!this.selectingEntities) {
+			this.game.editor.ignoreClientSide = true;
+			this.game.editor.ignoreGiantLights = true;
+		}
 
 		if (this.editor.selectedPoints.length) {
 			this.editor.selectedPoints.length = 0;
 		}
 	}
+	toggleIgnoreClientEntities() {
+		this.game.editor.ignoreClientSide = !this.game.editor.ignoreClientSide;
+		if (!this.game.editor.ignoreClientSide) {
+			this.selectingEntities = true;
+		}
+	}
+	toggleGiantLightsEntities() {
+		this.game.editor.ignoreGiantLights = !this.game.editor.ignoreGiantLights;
+		if (!this.game.editor.ignoreGiantLights) {
+			this.selectingEntities = true;
+		}
+	}
+	private wayPointMonitor?: NodeJS.Timeout;
 	toggleWapPoints() {
 		this.editingWayPoints = !this.editingWayPoints;
 		this.selectingEntities = false;
+		if (this.wayPointMonitor) {
+			clearInterval(this.wayPointMonitor);
+		}
 
+		if (this.editingWayPoints) {
+			this.wayPointMonitor = setInterval(() => {
+				this.game.send(async s => {
+					const path = await s.changeWayPoints();
+					if (path.length > 2) {
+						this.game.editor.wayPoints = path.filter(e => e.length > 2 );
+					}
+				});
+			}, 100);
+		}
 		if (this.editingWayPoints && !this.game.editor.wayPoints[0].length) {
 			this.game.send(async s => {
 				this.game.editor.wayPoints = await s.changeWayPoints();
@@ -279,6 +326,9 @@ export class EditorBox {
 		const entities = this.editor.selectedEntities.map(e => e.id);
 		this.game.send(server => server.editorAction({ type: 'remove', entities }));
 		this.editor.selectedEntities.length = 0;
+	}
+	clearEntities() {
+		this.editor.selectedEntities = [];
 	}
 	showEntitiesInfo() {
 		console.log(this.editor.selectedEntities);
@@ -319,13 +369,13 @@ export class EditorBox {
 	}
 	setFav({ name }: EntityTypeName) {
 		const array = this.storage.getJSON<string[]>(this.editorFav, []);
-		if(includes(array, name)) {
+		if (includes(array, name)) {
 			removeItem(array, name);
 		} else {
 			pushUniq(array, name);
 		}
 		this.storage.setJSON(this.editorFav, array);
-		if(this.showFav) {
+		if (this.showFav) {
 			this.filterEntities();
 		}
 	}

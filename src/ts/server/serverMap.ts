@@ -10,7 +10,7 @@ import { getEntityTypeName, getEntityType, createAnEntity, placeableHouseEntitie
 import { deserializeTiles } from '../common/compress';
 import { rect } from '../common/rect';
 import { snapshotRegionTiles, setRegionTile, createServerRegion, getSizeOfRegion, cloneServerRegion } from './serverRegion';
-import { ServerEntity, ServerRegion, ServerMap, MapUsage, WallsHistory, IClient } from './serverInterfaces';
+import { ServerEntity, ServerRegion, ServerMap, MapUsage, WallsHistory, IClient, MapId } from './serverInterfaces';
 import { getTileColor } from '../common/colors';
 import { World } from './world';
 import { REGION_SIZE, REGION_HEIGHT, REGION_WIDTH, tileWidth, tileHeight } from '../common/constants';
@@ -61,7 +61,7 @@ export interface MapSaveOptions {
 }
 
 export function createServerMap(
-	id: string, type: MapType, regionsX: number, regionsY: number, defaultTile = TileType.None, usage = MapUsage.Public,
+	id: MapId, type: MapType, regionsX: number, regionsY: number, defaultTile = TileType.None, usage = MapUsage.Public,
 	initRegions = true
 ): ServerMap {
 	const width = regionsX * REGION_SIZE;
@@ -80,7 +80,7 @@ export function createServerMap(
 		id, usage, type, flags: MapFlags.None, width, height, state, regions, regionsX, regionsY, defaultTile, spawnArea,
 		lockedTiles, spawns: new Map(), instance: undefined, lastUsed: Date.now(), controllers: [],
 		dontUpdateTilesAndColliders: false, tilesLocked: false,
-		editingLocked: false, clientCount: 0, editableWallLimits: 0,
+		editingLocked: false, clientCount: 0, editableWallLimits: 0, killable: [],
 
 		hasHouse: false, tileChangeRange: 0, editableEntitiesCount: 0, editableObjectLimits: 0};
 
@@ -107,7 +107,7 @@ export function serverMapInstanceFromTemplate(map: ServerMap): ServerMap {
 		lockedTiles, spawns: new Map(), instance: undefined, lastUsed: Date.now(), controllers: [],
 		dontUpdateTilesAndColliders: true, tilesLocked: map.tilesLocked,
 		editingLocked: false, hasHouse: false, tileChangeRange: 0, editableEntitiesCount: 0,
-		editableObjectLimits: 0, clientCount: 0,
+		editableObjectLimits: 0, clientCount: 0, killable: [],
 	};
 }
 
@@ -157,7 +157,7 @@ export function snapshotTiles(map: ServerMap) {
 }
 
 export function lockTile(map: ServerMap, x: number, y: number) {
-	const index = ((x | 0) + (y | 0) * map.width) | 0;
+	const index = getTileKey(x, y, map);
 	map.lockedTiles.add(index);
 }
 
@@ -170,8 +170,12 @@ export function lockTiles(map: ServerMap, x: number, y: number, w: number, h: nu
 }
 
 export function isTileLocked(map: ServerMap, x: number, y: number) {
-	const index = ((x | 0) + (y | 0) * map.width) | 0;
+	const index = getTileKey(x, y, map);
 	return map.lockedTiles.has(index);
+}
+
+export function getTileKey(x: number, y: number, map: ServerMap) {
+	return ((x | 0) + (y | 0) * map.width);
 }
 
 export function serializeTiles(map: ServerMap) {
@@ -331,6 +335,10 @@ export function loadMap(world: World, map: ServerMap, data: MapData, loadOptions
 
 				if (loadOptions.loadEntitiesAsEditable) {
 					entity.state |= EntityState.Editable;
+					if (!entity.options) {
+						entity.options = {};
+					}
+					entity.options.editable = true;
 				}
 
 				world.addEntity(entity, map);
@@ -585,7 +593,7 @@ export function moveEntity(entity: ServerEntity, x: number, y: number, map: Serv
 
 export function setWalls(serverMap: ServerMap, startX: number, startY: number, endX: number, endY: number, isXAxis: boolean, wallType: WallType): WallsHistory[] | undefined {
 	const wallController = serverMap.controllers.find(w => w instanceof WallController) as WallController | undefined;
-	if (wallController && wallController.toggleWall) {
+	if (wallController) {
 		if (startX > endX) {
 			let temp = startX;
 			startX = endX;
@@ -618,7 +626,7 @@ export function setWalls(serverMap: ServerMap, startX: number, startY: number, e
 
 export function setWall(serverMap: ServerMap, x: number, y: number, isXAxis: boolean, wallType: WallType): WallsHistory[] | undefined {
 	const wallController = serverMap.controllers.find(w => w instanceof WallController) as WallController | undefined;
-	if (wallController && wallController.toggleWall) {
+	if (wallController) {
 		const type = wallController.setWall(x, y, isXAxis, wallType);
 		return [{ x, y, type, isXAxis }];
 	}
@@ -627,7 +635,7 @@ export function setWall(serverMap: ServerMap, x: number, y: number, isXAxis: boo
 
 export function setWallsToHistory(serverMap: ServerMap, history: WallsHistory[]): WallsHistory[] | undefined {
 	const wallController = serverMap.controllers.find(w => w instanceof WallController) as WallController | undefined;
-	if (wallController && wallController.toggleWall) {
+	if (wallController) {
 		const wallsHistory: WallsHistory[] = [];
 		for (const {x, y, isXAxis, type } of history) {
 			const prevType = wallController.setWall(x, y, isXAxis, type);

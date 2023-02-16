@@ -1,4 +1,6 @@
 import { CreateEntityMethod, Entity, Region, WeatherDetails } from '../../common/interfaces';
+import { setPaletteManager } from '../../common/mixins';
+import { symGameMap } from '../../common/symbols';
 import { pushUniq, removeItem } from '../../common/utils';
 import { addEntity, addEntityToRegion, getRegionBoundsCords, getRegionGlobal, removeEntity, removeEntityFromRegion } from '../../common/worldMap';
 import { clamp, random, sample } from '../../lodash';
@@ -35,7 +37,7 @@ export class Wind {
 		this.removeAllLeaves();
 		this.nextRegionCheck = 0;
 		const waitForRegions = () => {
-			const regions = this.game.map.regions.filter(r => r) as Region[];
+			const regions = this.game[symGameMap].regions.filter(r => r) as Region[];
 			if (!regions.length) {
 				requestAnimationFrame(waitForRegions);
 				return;
@@ -98,7 +100,7 @@ export class Wind {
 
 		const { speedX, speedY } = this.calculateSpeed();
 
-		let existingRegions = this.game.map.regions.filter(r => r) as Region[];
+		let existingRegions = this.game[symGameMap].regions.filter(r => r) as Region[];
 		const missingRegions: Region[] = [...existingRegions];
 		this.leavesMap.forEach((entities, region) => {
 			for (const entity of entities) {
@@ -172,6 +174,7 @@ export class Wind {
 	}
 
 	private addRandomLeaveToRegion(region: Region) {
+		setPaletteManager(this.game.paletteManager);
 		const {xMin, xMax, yMin, yMax} = getRegionBoundsCords(region);
 		let y = random(yMax - this.REGION_SAFE_OFFSET, yMin + this.REGION_SAFE_OFFSET, true);
 		let x = random(xMax - this.REGION_SAFE_OFFSET, xMin + this.REGION_SAFE_OFFSET, true);
@@ -195,7 +198,7 @@ export class Wind {
 		const entities = this.leavesMap.get(region) || [];
 		if (!entities.includes(entity)) {
 			pushUniq(entities, entity);
-			addEntity(this.game.map, entity.entity);
+			addEntity(this.game[symGameMap], entity.entity);
 			this.leavesMap.set(region, entities);
 		}
 	}
@@ -203,25 +206,25 @@ export class Wind {
 		const entities = this.leavesMap.get(region) || [];
 		removeItem(entities, entity);
 		this.leavesMap.set(region, entities);
-		removeEntity(this.game.map, entity.entity);
+		removeEntity(this.game[symGameMap], entity.entity);
 		if (!entities.length) {
 			this.leavesMap.delete(region);
 		}
 	}
 	private updateRegion(entity: EntityLife, region: Region) {
-		const newRegion = getRegionGlobal(this.game.map, entity.entity.x, entity.entity.y);
+		const newRegion = getRegionGlobal(this.game[symGameMap], entity.entity.x, entity.entity.y);
 		if (newRegion === region) {
 			return region;
 		}
 		if (newRegion) {
 			const entities = this.leavesMap.get(region) || [];
 			removeItem(entities, entity);
-			removeEntityFromRegion(region, entity.entity, this.game.map);
+			removeEntityFromRegion(region, entity.entity, this.game[symGameMap]!);
 			this.leavesMap.set(region, entities);
 
 			const newEntities = this.leavesMap.get(newRegion) || [];
 			pushUniq(newEntities, entity);
-			addEntityToRegion(newRegion, entity.entity, this.game.map);
+			addEntityToRegion(newRegion, entity.entity, this.game[symGameMap]!);
 			this.leavesMap.set(newRegion, newEntities);
 		} else {
 			this.removeEntity(entity, region);

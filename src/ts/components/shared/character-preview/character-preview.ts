@@ -16,6 +16,8 @@ import { drawNamePlate, commonPalettes, DrawNameFlags } from '../../../graphics/
 import { drawPony } from '../../../client/ponyDraw';
 import { paletteSpriteSheet } from '../../../generated/sprites';
 import { replaceEmojis } from '../../../client/emoji';
+import { clamp } from '../../../common/utils';
+import { longHoldItems, minLongSize } from '../../../common/entities';
 
 const DEFAULT_STATE = defaultPonyState();
 const DEFAULT_OPTIONS = defaultDrawPonyOptions();
@@ -113,8 +115,10 @@ export class CharacterPreview implements OnDestroy, OnChanges, AfterViewInit {
 
 		const canvas = this.canvas.nativeElement as HTMLCanvasElement;
 
+		const state = this.state || DEFAULT_STATE;
 		const { width, height } = canvas.getBoundingClientRect();
-		resizeCanvasWithRatio(canvas, width, height, false);
+		const c = (size: number) => state.holding && longHoldItems.has(state.holding.type) ? clamp(width, minLongSize, Number.MAX_SAFE_INTEGER) : size;
+		resizeCanvasWithRatio(canvas, c(width), c(height), false);
 
 		const scale = this.scale * getPixelRatio();
 		const bufferWidth = Math.round(canvas.width / scale);
@@ -178,15 +182,23 @@ export class CharacterPreview implements OnDestroy, OnChanges, AfterViewInit {
 			const name = replaceEmojis(this.name);
 			const scale = 2 * getPixelRatio();
 			const nameBufferWidth = Math.round(canvas.width / scale);
-			this.nameBatch = this.nameBatch || new ContextSpriteBatch(createCanvas(nameBufferWidth, 25));
-			resizeCanvas(this.nameBatch.canvas, nameBufferWidth, 25);
+			const a = 100;
+			this.nameBatch = this.nameBatch || new ContextSpriteBatch(createCanvas(nameBufferWidth, a));
+			resizeCanvas(this.nameBatch.canvas, nameBufferWidth, a);
 			this.nameBatch.start(paletteSpriteSheet, TRANSPARENT);
 			drawNamePlate(this.nameBatch, name, nameBufferWidth / 2, 11, DrawNameFlags.None, commonPalettes, this.tag);
+
+			// if (this.state?.health && this.state?.health !== -1) {
+			// 	const h = nameBufferWidth / 2;
+			// 	const [ax, ay, bx, by] = getHealthBarRect(h, 25);
+			// 	drawHealthBar(this.nameBatch, false, this.state?.health, ax - 12, ay, bx, by);
+			// }
 			this.nameBatch.end();
 			viewContext.save();
 			viewContext.scale(scale, scale);
 			viewContext.drawImage(this.nameBatch.canvas, 0, 10);
 			viewContext.restore();
+
 		}
 	}
 }

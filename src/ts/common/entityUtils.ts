@@ -11,14 +11,11 @@ import { rect } from './rect';
 import { addOrRemoveFromEntityList, getTile, isEntityInBounds, } from './worldMap';
 import { PONY_TYPE, DRUNK_ANIMATION, SAYS_TIME_MIN, SAY_MAX_LENGTH } from './constants';
 import { isStaticCollision, isStaticCollisionForFlying } from './collision';
-import { utilitypole, utilitywire1, utilitywire2, utilitywire3,
-	utilitywire4, utilitywiredown, utilitywiredownfix, utilitywireshadow1,
-	utilitywireshadow2,	utilitywireshadow3, clover1, clover2, clover3,
-	clover4, cloverPatch3, cloverPatch4, cloverPatch5, cloverPatch6, cloverPatch7,
-	spritebot, placeableHouseEntitiesMap, placeableFireEntitiesMap, placeableEntitiesIslandMap,
-	campfire, campfireOff, campfireOn, saloonLights
+import { placeableHouseEntitiesMap, placeableFireEntitiesMap, placeableEntitiesIslandMap,
+	campfire, campfireOff, campfireOn
 } from './entities';
 import { ServerEntity } from '../server/serverInterfaces';
+import { fireEntitiesIgnore } from './entityConstants';
 
 export function releaseEntity(entity: Entity) {
 	if (isPony(entity)) {
@@ -291,34 +288,9 @@ export function isEditable({ type }: Entity) {
 	return placeableHouseEntitiesMap.get(type) || placeableFireEntitiesMap.get(type) || placeableEntitiesIslandMap.get(type);
 }
 
-
-const PLACE_FIRE_ENTITIES_IGNORE = [
-	utilitypole.type,
-	utilitywire1.type,
-	utilitywire2.type,
-	utilitywire3.type,
-	utilitywire4.type,
-	utilitywiredown.type,
-	utilitywiredownfix.type,
-	utilitywireshadow1.type,
-	utilitywireshadow2.type,
-	utilitywireshadow3.type,
-	spritebot.type,
-	clover1.type,
-	clover2.type,
-	clover3.type,
-	clover4.type,
-	cloverPatch3.type,
-	cloverPatch4.type,
-	cloverPatch5.type,
-	cloverPatch6.type,
-	cloverPatch7.type,
-	saloonLights.type,
-];
-
 const ignoreFilePlacementTiles = [TileType.Water, TileType.Boat, TileType.WalkableWater, TileType.SewerWater, TileType.SwampWater, TileType.StableWater, TileType.None];
 const campfires = [campfire.type, campfireOff.type, campfireOn.type];
-export function canPlaceFireEntity<T>(campfirePoint: Point, playerPos: Point, accountId: string, map: IMap<T>, entities: (Entity | ServerEntity)[], weatherEntities?: Entity['type'][]) {
+export function canPlaceFireEntity<T>(campfirePoint: Point, playerPos: Point, accountId: string, map: IMap<T>, entities: (Entity | ServerEntity)[], weatherEntities?: Set<Entity['type']>) {
 	const placementRange = 10;
 
 	if (distance(campfirePoint, playerPos) > placementRange) return false;
@@ -329,9 +301,9 @@ export function canPlaceFireEntity<T>(campfirePoint: Point, playerPos: Point, ac
 	const distanceBetweenEntities = 0.5;
 	const filtered = entities.filter(e => {
 		if (e && e.options && (e.options.ownership === accountId)) return false;
-		if (weatherEntities && includes(weatherEntities, e.type)) return false;
+		if (weatherEntities && weatherEntities.has(e.type)) return false;
 		if (isEntityInBounds(e, campfirePoint, distanceBetweenEntities)) {
-			return !includes(PLACE_FIRE_ENTITIES_IGNORE, e.type);
+			return !fireEntitiesIgnore.has(e.type);
 		}
 		return false;
 	});

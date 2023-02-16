@@ -2,7 +2,7 @@ import {
 	Component, Directive, TemplateRef, Input, ContentChild, ContentChildren, QueryList, Output, EventEmitter
 } from '@angular/core';
 import { uniqueId } from 'lodash';
-import { Key } from '../../../client/input/input';
+import { KeyString } from '../../../client/input/input';
 
 @Directive({
 	selector: '[tabTitle]'
@@ -66,7 +66,7 @@ export class Tabset {
 		}
 	}
 	keydown(e: KeyboardEvent) {
-		const index = this.handleKey(e.keyCode);
+		const index = this.handleKey(e.code);
 
 		if (index !== undefined) {
 			e.preventDefault();
@@ -75,14 +75,14 @@ export class Tabset {
 			this.select(index);
 		}
 	}
-	private handleKey(keyCode: number) {
-		if (keyCode === Key.LEFT) {
+	private handleKey(keyCode: string) {
+		if (keyCode === KeyString.ARROW_LEFT) {
 			return this.activeIndex === 0 ? this.tabs.length - 1 : this.activeIndex - 1;
-		} else if (keyCode === Key.RIGHT) {
+		} else if (keyCode === KeyString.ARROW_RIGHT) {
 			return this.activeIndex === this.tabs.length - 1 ? 0 : this.activeIndex + 1;
-		} else if (keyCode === Key.HOME) {
+		} else if (keyCode === KeyString.HOME) {
 			return 0;
-		} else if (keyCode === Key.END) {
+		} else if (keyCode === KeyString.END) {
 			return this.tabs.length - 1;
 		} else {
 			return undefined;

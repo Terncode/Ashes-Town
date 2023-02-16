@@ -3,7 +3,7 @@ import { pathTo } from '../paths';
 //import { sample } from 'lodash';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators } from '../mapUtils';
+import { addSpawnPointIndicators } from './utils/mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { WallController } from '../controllers';
 import { TileType, MapType, WallType, ServerFlags, Holiday, Season } from '../../common/interfaces';
@@ -174,7 +174,7 @@ export function createHouseInterior3(world: World): ServerMap {
 
 	wallController.lockOuterWalls = true;
 
-	add(entities.trigger3x1(5, 12.75)).trigger = (_, client) => goToMap(world, client, '', 'mischouseinterior3exit');
+	add(entities.trigger3x1(5, 12.75)).trigger = (_, client) => goToMap(world, client, 'main', 'mischouseinterior3exit');
 
 	if (DEVELOPMENT) {
 		addSpawnPointIndicators(world, map);

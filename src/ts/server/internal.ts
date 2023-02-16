@@ -116,8 +116,9 @@ async function join(joinServer: InternalGameServerState, account: IAccount, char
 		}
 
 		return await joinServer.api.join(account._id.toString(), character._id.toString());
-	} catch (error) {
-		if (error.error && error.error.userError) {
+	} catch (e) {
+		const error = e as any;
+		if (error && error.error && error.error.userError) {
 			throw new UserError(error.error.error);
 		} else {
 			logger.error(error);

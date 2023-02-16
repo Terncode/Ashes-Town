@@ -1,0 +1,39 @@
+.modal-header.d-none.d-sm-block.d-none-for-low-height(#ref)
+	h4.modal-title(labelledBy=".modal")
+		| {{ getLang(lang.lKeybinds) }}
+
+.modal-body
+	table
+		thead
+			tr.m-2
+				th.m-2.p-2 {{ getLang(lang.lKey) }}
+				th.m-2.p-2 {{ getLang(lang.lFirstKey) }}
+				th.m-2.p-2 {{ getLang(lang.lSecondKey) }}
+				th.m-2.p-2(*ngIf="hasGamepadConnected") {{ getLang(lang.lThirdKey) }}
+		tbody
+			tr(*ngFor="let key of availableKeyBinds")
+				td.m-2.p-2 {{ getLang(key[1]) }}
+				td.m-2.p-2
+					button.keymap-btn([ngClass]="getKeyBidingClass(key[0], 0)" (click)="setKey(key[0], 0)")
+						| {{ getKey(key[0], 0) }}
+				td.m-2.p-2 
+					button.keymap-btn([ngClass]="getKeyBidingClass(key[0], 1)" (click)="setKey(key[0], 1)")
+						| {{ getKey(key[0], 1) }}
+				td.m-2.p-2(*ngIf="hasGamepadConnected")
+					button.keymap-btn([ngClass]="getKeyBidingClass(key[0], 2)" (click)="setKey(key[0], 2)")
+						| {{ getKey(key[0], 2) }}
+
+
+.modal-footer.d-flex
+	button.btn.btn-wide.btn-outline-secondary.d-none.d-sm-block((click)="reset()")
+		| {{getLang(lang.lReset)}}
+	button.btn.btn-outline-secondary.d-none.d-sm-block((click)="export()" title="Export settings")
+		fa-icon([icon]="exportIcon" [fixedWidth]="true")
+	button.btn.btn-outline-secondary.d-none.d-sm-block((click)="importFile.click()" title="Import settings")
+		fa-icon([icon]="importIcon" [fixedWidth]="true")
+		input.d-none(#importFile type="file" (change)="import(importFile.files[0])")
+	.flex-grow-1
+	button.btn.btn-wide.btn-outline-secondary((click)="cancel()")
+		| {{getLang(lang.lCancel)}}
+	button.btn.btn-wide.btn-outline-secondary.ml-2((click)="ok()")
+		| {{getLang(lang.lOk)}}

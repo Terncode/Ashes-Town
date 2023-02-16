@@ -217,7 +217,7 @@ async function handleAuth(
 		}
 	} catch (e) {
 		const message = merge ? 'Account merge error' : 'Authentication error';
-		handleErrorAndRedirect(server, merge ? '/account' : '/', message, e, req, res);
+		handleErrorAndRedirect(server, merge ? '/account' : '/', message, e as any, req, res);
 	}
 }
 

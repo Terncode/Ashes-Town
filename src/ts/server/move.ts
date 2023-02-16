@@ -113,7 +113,7 @@ export const createMove =
 
 function checkOutsideMap(client: IClient, x: number, y: number): boolean {
 	if (isOutsideMap(x, y, client.map)) {
-		const message = `map: [${client.map.id || 'main'}] coords: [${x.toFixed(2)}, ${y.toFixed(2)}]`;
+		const message = `map: [${client.map.id}] coords: [${x.toFixed(2)}, ${y.toFixed(2)}]`;
 
 		if (!client.shadowed) {
 			client.reporter.warn(`Outside map`, message);

@@ -4,11 +4,11 @@ import { merge, remove, repeat, noop, flatten } from 'lodash';
 import { SocketService, createClientSocket } from 'ag-sockets/dist/browser';
 import { fromNow, includes, pushUniq, removeItem } from '../../common/utils';
 import { DAY, MINUTE, SECOND } from '../../common/constants';
-import { AccountData, AccountCounters } from '../../common/interfaces';
+import { AccountData, AccountCounters, InventoryObject } from '../../common/interfaces';
 import {
 	Account, Auth, Character, Origin, OriginInfo, Event, AdminState, UpdateOrigin, AccountFlags, IAdminServerActions,
 	FindPonyQuery, AuthUpdate, ItemCounts, SupporterFlags, GameServerSettings, Settings,
-	AccountState, MergeAccountData, FindAccountQuery, ClearOrignsOptions, OriginInfoBase, PonyIdDateName, Stats, BaseValues, ModsEventTypes as ModEventTypes,
+	AccountState, MergeAccountData, FindAccountQuery, ClearOrignsOptions, OriginInfoBase, PonyIdDateName, Stats, BaseValues, ModsEventTypes as ModEventTypes, WorldPerfStats,
 } from '../../common/adminInterfaces';
 import { ClientAdminActions } from '../../client/clientAdminActions';
 import { LiveCollection } from './liveCollection';
@@ -23,6 +23,8 @@ import { ModelSubscriber } from './modelSubscriber';
 import { hasRole } from '../../common/accountUtils';
 import * as moment from 'moment';
 import { loadAndInitSpriteSheets } from '../../client/spriteUtils';
+import { symPonyInfo } from '../../common/symbols';
+import { Subject } from 'rxjs';
 
 let initializedSprites = false;
 
@@ -94,6 +96,7 @@ export class AdminModel {
 	accountPonies: ModelSubscriber<PonyIdDateName[]>;
 	accountOrigins: ModelSubscriber<OriginInfoBase[]>;
 	events: Event[] = [];
+	eventPrefUpdate = new Subject<WorldPerfStats>();
 	auditLog: AuditLog = {
 		events: []
 	};
@@ -102,7 +105,7 @@ export class AdminModel {
 		'Mod-Report': [],
 		'Mod-Other': [],
 	};
-
+	private liveCollectionTimeStamp = (new Date(0)).toISOString();
 	private liveEvents: LiveCollection<Event>;
 	private handleError = (error: Error) => {
 		console.error(error);
@@ -120,6 +123,11 @@ export class AdminModel {
 		});
 	}
 	constructor(private sanitizer: DomSanitizer, private storage: StorageService, zone: NgZone) {
+		const search = new URLSearchParams(location.search);
+
+		if (search.has('now')) {
+			this.liveCollectionTimeStamp = (new Date()).toISOString();
+		}
 		this.initAccountPromise();
 		this.socket = createClientSocket<ClientAdminActions, IAdminServerActions>(
 			{ ...socketOptions() }, token, undefined, zone.run.bind(zone));
@@ -214,11 +222,18 @@ export class AdminModel {
 
 			},
 			onDelete: () => this.updateTitle(),
-		}, this.socket);
+		}, this.socket, this.liveCollectionTimeStamp);
 
 		if (!this.socket) {
 			this.initialize(true);
 		}
+	}
+	get timeOffset() {
+		return this.liveCollectionTimeStamp;
+	}
+	resetOffsets() {
+		this.liveCollectionTimeStamp = new Date(0).toISOString();
+		this.liveEvents.timestamp = this.liveCollectionTimeStamp;
 	}
 	get modEventsCount() {
 		return this.modEvents['Mod-Suspicious'].length + this.modEvents['Mod-Report'].length + this.modEvents['Mod-Other'].length;
@@ -343,7 +358,7 @@ export class AdminModel {
 			.then(data => {
 				if (data) {
 					pony.info = data.info;
-					pony.ponyInfo = decompressPonyString(data.info, false);
+					pony[symPonyInfo] = decompressPonyString(data.info, false);
 					pony.lastUsed = data.lastUsed ? new Date(data.lastUsed) : undefined;
 					pony.creator = data.creator;
 				}
@@ -416,11 +431,8 @@ export class AdminModel {
 	getAccountInventory(accountId: string) {
 		return this.checkError(this.server.getAccountInventory(accountId));
 	}
-	addItemToAccountInventory(accountId: string, itemId: string, quantity: number, damage?: number) {
-		return this.checkError(this.server.addItemIntoInventory(accountId, itemId, quantity, damage));
-	}
-	removeItemFromInventory(accountId: string, pos: number, itemId: string, quantity: number, damage?: number) {
-		return this.checkError(this.server.removeItemFromInventory(accountId, pos, itemId, quantity, damage));
+	updateInventory(accountId: string, inventory: InventoryObject) {
+		return this.checkError(this.server.updateInventory(accountId, inventory));
 	}
 	getAccountHidden(accountId: string) {
 		return this.checkError(this.server.getAccountHidden(accountId));

@@ -4,10 +4,10 @@ import { config } from './config';
 import { logger } from './logger';
 import { OriginInfoBase } from '../common/adminInterfaces';
 
-const get_ip = require('ipware')().get_ip;
+const getIpWare = require('ipware')().get_ip;
 
 export function getIP(req: { headers: any; }) {
-	return req.headers['cf-connecting-ip'] || (get_ip(req) ? get_ip(req).clientIp : null);
+	return req.headers['cf-connecting-ip'] || (getIpWare(req) ? getIpWare(req).clientIp : null);
 }
 
 export function getOriginFromHTTP(req: { headers: any; }): IOriginInfo {

@@ -118,10 +118,16 @@ function load() {
 	const scriptsData = document.getElementById('bootloader-data');
 	if (!scriptsData) return console.error('Unable load!');
 	const scripts = JSON.parse(scriptsData.innerHTML) as ScriptDescription[];
-	if (typeof ReadableStream === 'undefined') {
-		scripts.forEach(s => loadScript(s.src));
-	} else {
+	let showProgressBar = typeof ReadableStream !== 'undefined';
+
+	if (DEVELOPMENT) {
+		showProgressBar = new URLSearchParams(location.search).has('progress-loader');
+	}
+
+	if (showProgressBar) {
 		startReading(scripts);
+	} else {
+		scripts.forEach(s => loadScript(s.src));
 	}
 }
 load();

@@ -2,11 +2,12 @@ import { Component, Output, EventEmitter, OnInit, OnDestroy, ViewChild, ElementR
 import { Subscription } from 'rxjs';
 import { PonyTownGame } from '../../../client/game';
 import { BsModalService } from 'ngx-bootstrap/modal';
-import { ItemPickableData, PickableData } from '../../../common/interfaces';
-import * as lang from '../../../client/localizationStrings/langTradeModal';
+import { IntractableInterfaceType, ItemPickableData } from '../../../common/interfaces';
+import * as lang from '../../../client/localization/langTradeModal';
 import { definedLocalization } from '../../../client/gameUtils';
 import { attachDebugMethod } from '../../../common/utils';
 import { getLocalizedEntityName } from '../../../common/entityNamers';
+import { symGameSocket } from '../../../common/symbols';
 
 @Component({
 	selector: 'pickable-modal',
@@ -39,15 +40,16 @@ export class PickableModal implements OnInit, OnDestroy {
 		for (const sub of this.subscriptions) {
 			sub.unsubscribe();
 		}
+		this.game.onInterface.next(undefined);
 		this.notify.emit();
 	}
 	getEntityName(entity: number) {
 		return getLocalizedEntityName(entity);
 	}
-	async itemClick(item: PickableData) {
-		if (this.game.socket) {
+	async itemClick(item: number) {
+		if (this.game[symGameSocket]) {
 			try {
-				await this.game.socket.server.interactInterface('pickable', this.itemPickableData.id, item.id);
+				await this.game[symGameSocket]!.server.interactInterface(IntractableInterfaceType.Pickable, this.itemPickableData.id, item);
 			} catch (error) {
 				if (DEVELOPMENT) {
 					console.error(error);

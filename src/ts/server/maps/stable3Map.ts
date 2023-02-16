@@ -2,7 +2,7 @@ import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { ServerMap, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators, createStableDoor, upscaleTiles } from '../mapUtils';
+import { addSpawnPointIndicators, createStableDoor, upscaleTiles } from './utils/mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { TileType, MapType } from '../../common/interfaces';
 import { rect } from '../../common/rect';

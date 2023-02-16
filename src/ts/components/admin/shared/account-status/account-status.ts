@@ -4,6 +4,7 @@ import { Account, AccountStatus as IAccountStatus } from '../../../../common/adm
 import { faUserSecret } from '../../../../client/icons';
 import { Language } from '../../../../common/localization';
 
+
 @Component({
 	selector: 'account-status',
 	templateUrl: 'account-status.pug',

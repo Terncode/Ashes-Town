@@ -1,5 +1,5 @@
 import {
-	GameServerState, AccountStatus, ServerConfig, InternalApi, ServerLiveSettings, Stats, StatsTable, ClientData
+	GameServerState, AccountStatus, ServerConfig, InternalApi, ServerLiveSettings, Stats, StatsTable, ClientData, TruncatedClient, ClientsMapperData
 } from '../../common/adminInterfaces';
 import { isBanned, supporterData } from '../../common/adminUtils';
 import { IClient, TokenService, GetSettings } from '../serverInterfaces';
@@ -21,6 +21,8 @@ import { getSizeOfMap } from '../serverMap';
 import { teleportTo } from '../playerUtils';
 import { getWorldPerfStats } from '../worldPerfStats';
 import { InventoryObject } from '../../common/interfaces';
+import { encodeInventory } from '../../common/encoders/inventoryEncoder';
+import { ClientsMapper } from '../serverUtils';
 
 export const createAccountChanged =
 	(world: World, tokens: TokenService, findAccount: FindAccountSafe) =>
@@ -43,6 +45,7 @@ function toAccountStatus(client: IClient | undefined, server: ServerConfig): Acc
 		online: true,
 		character: client.characterName,
 		server: server.id,
+		supportsLetAndConst: client.supportsLetAndConst,
 		map: client.map.id || '-',
 		x: Math.round(client.pony.x),
 		y: Math.round(client.pony.y),
@@ -84,7 +87,7 @@ export const createGetClientData =
 					connectedTime: client.connectedTime,
 					accountSettings: client.accountSettings,
 					selected: client.selected ? (world.getEntityById(client.selected.id)?.client?.accountId) : null,
-					offlineClientsCount: world.offlineClients.filter(e => e.accountId === accountId).length,
+					offlineClientsCount: world.offlineClients.clients.filter(e => e.accountId === accountId).length,
 				};
 			}
 			return {};
@@ -184,7 +187,7 @@ function getClientCountOnMainMap(world: World) {
 	let count = 0;
 	const map = world.getMainMap();
 
-	for (const client of world.clients) {
+	for (const client of world.activeClients.clients) {
 		if (client.map === map) {
 			count++;
 		}
@@ -209,9 +212,9 @@ export const createGetServerState =
 				dead: false,
 				shutdown: live.shutdown,
 				maps: world.maps.length,
-				online: world.clients.length,
+				online: world.activeClients.clients.length,
 				onMain: getClientCountOnMainMap(world),
-				queued: world.joinQueue.length,
+				queued: world.joinQueue.clients.length,
 				settings: getSettings(),
 			});
 
@@ -312,8 +315,8 @@ export const createInventoryModifier =
 						world.inventories.storeInventory(accountId, inventory);
 						const client = findClientByAccountId(world, accountId);
 						if (client) {
-							const updateInv = await world.inventories.getClientInventory(client);
-							client.syncInventory(updateInv);
+							const updateInv = world.inventories.getClientInventory(client);
+							client.syncInventory(encodeInventory(updateInv));
 						}
 					}
 					return undefined;
@@ -351,6 +354,57 @@ export function createInternalApi(
 		setTimingEnabled: async (isEnabled: boolean) => setTimingEnabled(isEnabled),
 		getWorldPerfStats: async () => getWorldPerfStats(),
 		teleportTo: createTeleportTo(world),
+
+		// temporarily
+		internalsExpose: async (selfCorrectActive, selfCorrectOffline, selfJoinQueue) => {
+			const truncateClient = (client: IClient): TruncatedClient => {
+				return {
+					accountId: client.accountId,
+					characterId: client.characterId,
+					ponyId: client.pony.id,
+					tokenId: client.tokenId || '',
+				};
+			};
+			const mapClientData = (clients: ClientsMapper): ClientsMapperData => {
+				return {
+					clients: clients.clients.map(truncateClient),
+					clientSet: Array.from(clients['clientSet']).map(truncateClient),
+					mappedByAccountId: Array.from(clients['mappedByAccountId']).map(c => [c[0], truncateClient(c[1])]),
+					mappedByPonyId: Array.from(clients['mappedByPonyId']).map(c => [c[0], truncateClient(c[1])]),
+					mappedByCharacterId: Array.from(clients['mappedByCharacterId']).map(c => [c[0], truncateClient(c[1])]),
+					mappedByTokenId: Array.from(clients['mappedByTokenId']).map(c => [c[0], truncateClient(c[1])]),
+				};
+			};
+
+			const reMap = (clients: ClientsMapper) => {
+				clients['mappedByAccountId'].clear();
+				clients['mappedByCharacterId'].clear();
+				clients['mappedByPonyId'].clear();
+				clients['mappedByTokenId'].clear();
+				for (const client of clients.clients) {
+					clients['mappedByAccountId'].set(client.accountId, client);
+					clients['mappedByCharacterId'].set(client.characterId, client);
+					clients['mappedByPonyId'].set(client.pony.id, client);
+					if (client.tokenId) {
+						clients['mappedByTokenId'].set(client.tokenId, client);
+					}
+				}
+			};
+			if (selfCorrectActive) {
+				reMap(world.activeClients);
+			}
+			if (selfCorrectOffline) {
+				reMap(world.offlineClients);
+			}
+			if (selfJoinQueue) {
+				reMap(world.joinQueue);
+			}
+			return {
+				active: mapClientData(world.activeClients),
+				joinQueue: mapClientData(world.joinQueue),
+				offline: mapClientData(world.offlineClients)
+			};
+		},
 	};
 }
 
@@ -358,7 +412,7 @@ export function createInternalApi(
 function getCountryStats(world: World): StatsTable {
 	return [
 		['country', 'users'],
-		...toPairs(groupBy(world.clients, c => c.country))
+		...toPairs(groupBy(world.activeClients.clients, c => c.country))
 			.map(([key, value]) => ({ key, count: value.length }))
 			.sort((a, b) => b.count - a.count)
 			.map(({ key, count }) => [key, count.toString()]),
@@ -371,7 +425,7 @@ function getSupportStats(world: World): StatsTable {
 	let letAndConstYes = 0;
 	let letAndConstNo = 0;
 
-	for (const client of world.clients) {
+	for (const client of world.activeClients.clients) {
 		if (client.supportsWasm) {
 			wasmYes++;
 		} else {
@@ -403,10 +457,10 @@ function getMapStats(world: World): StatsTable {
 			const { entities, memory } = getSizeOfMap(map);
 
 			return [
-				map.id || 'main',
+				map.id,
 				map.instance || '',
 				entities.toString(),
-				/*map.clientCount.toString(),*/  world.clients.reduce((sum, c) => sum + (c.map === map ? 1 : 0), 0).toString(),
+				`${world.activeClients.clients.reduce((sum, c) => sum + (c.map === map ? 1 : 0), 0).toString()} (d${map.clientCount})`,
 				`${(memory / 1024).toFixed()} kb`,
 			];
 		}),

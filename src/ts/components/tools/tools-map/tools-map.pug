@@ -6,9 +6,9 @@
 	.form-group
 		label.ml-2 map
 		.btn-group.dropdown.ml-1(dropdown)
-			button.btn.btn-default.dropdown-toggle(dropdownToggle) {{selectedMap || 'main'}}
+			button.btn.btn-default.dropdown-toggle(dropdownToggle) {{selectedMap}}
 			.dropdown-menu(*dropdownMenu)
-				button.dropdown-item(*ngFor="let m of maps" (click)="selectMap(m)") {{m || 'main'}}
+				button.dropdown-item(*ngFor="let m of maps" (click)="selectMap(m)") {{m}}
 
 	.form-group
 		label.ml-2 type

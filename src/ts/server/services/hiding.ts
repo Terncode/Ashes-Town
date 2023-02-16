@@ -1,7 +1,7 @@
 import * as fs from 'fs';
 import { Subject } from 'rxjs';
 import { HIDE_LIMIT, MINUTE } from '../../common/constants';
-import { NotificationFlags } from '../../common/interfaces';
+import { NotificationFlags, RoleState } from '../../common/interfaces';
 import { IClient, ServerNotification } from '../serverInterfaces';
 import { systemMessage, logger } from '../logger';
 import { NotificationService } from './notification';
@@ -10,55 +10,14 @@ import { isFriend } from './friends';
 import { pathTo } from '../paths';
 import { addHide } from '../db';
 import { HidingStats } from '../../common/adminInterfaces';
-import { getEntityName } from '../entityUtils';
+import { getEntityName, pushRemoveEntityToClient } from '../entityUtils';
 import { saySystem } from '../chat';
-import { DefinedLocalization } from '../../common/localization';
+import { cannotHideYourself, cannotHidePlayerInParty, cannotHideFriends, hidePlayerLimit, hideConfirmation, unhideAllLimit, unhideAllLimitNote, unhideConfirmation, unhideConfirmationNote, unhideAll } from '../localization/langHidding';
 
 interface Hide {
 	by: string;
 	who: string;
 }
-
-const hidePlayerLimit = DefinedLocalization.define({
-	default: 'Cannot hide any more players.',
-	ru: 'Достигнут лимит скрытия игроков.'
-});
-const cannotHidePlayerInParty = DefinedLocalization.define({
-	default: 'Cannot hide players from your party.',
-	ru: 'Невозможно скрыть участников вашей пати.'
-});
-const cannotHideFriends = DefinedLocalization.define({
-	default: 'Cannot hide friends.',
-	ru: 'Невозможно скрыть ваших друзей.'
-});
-const unhideAllLimit = DefinedLocalization.define({
-	default: 'Cannot unhide hidden players, try again later.',
-	ru: 'Невозможно раскрыть скрытых игроков, попробуйте позже.'
-});
-const unhideAllLimitNote = DefinedLocalization.define({
-	default: 'You can only do this once per hour.',
-	ru: 'Вы можете делать это только один раз в час.'
-});
-const cannotHideYourself = DefinedLocalization.define({
-	default: 'Cannot hide yourself',
-	ru: 'Невозможно скрыть самого себя'
-});
-const hideConfirmation = DefinedLocalization.define({
-	default: `Are you sure you want to hide <b>#NAME#</b> ?`,
-	ru: `Вы уверены что хотите скрыть <b>#NAME#</b> ?`
-});
-const unhideConfirmation = DefinedLocalization.define({
-	default: 'Are you sure you want to unhide all temporarily hidden players ?',
-	ru: 'Вы уверены что хотите раскрыть всех временно скрытых игроков?'
-});
-const unhideConfirmationNote = DefinedLocalization.define({
-	default: 'You can only do this once per hour. This action will require re-joining the game.',
-	ru: 'Вы можете делать это только раз в час. При раскрытии игроков нужно будет перезайти в игру.'
-});
-const unhideAll = DefinedLocalization.define({
-	default: 'unhide all',
-	ru: 'раскрыть всех'
-});
 
 
 function clientInfo({ accountId, account, characterName }: IClient) {
@@ -205,6 +164,13 @@ export class HidingService {
 			if (timeout === 0) {
 				message += ' (permanent)';
 			}
+			if (requester.mod <= RoleState.Op) {
+				pushRemoveEntityToClient(requester, target.pony);
+			}
+			if (target.mod <= RoleState.Op) {
+				pushRemoveEntityToClient(target, requester.pony);
+			}
+
 			this.log(systemMessage(requester.accountId, message));
 		}
 	}
@@ -219,6 +185,11 @@ export class HidingService {
 		return this.isHidden(who.accountId, from.accountId);
 	}
 	hide(byClient: IClient, whoClient: IClient, timeout: number) {
+		if (byClient.friends.has(whoClient.accountId)) {
+			saySystem(byClient, byClient.localization.get(cannotHideFriends));
+			return false;
+		}
+
 		const by = byClient.accountId;
 		const who = whoClient.accountId;
 

@@ -1,0 +1,27 @@
+span Show graphs
+button.btn.btn-primary.m-4((click)="enableDisable()") {{ btnText }}
+span samples: 
+input([(ngModel)]="samplesInput" style="background-color: transparent; border: 1px solid #40961f; color: #40961f; border-radius: 2px;")
+//- div(*ngIf="!enabled")
+
+
+div.m-4(*ngIf="enabled")
+    admin-reports-perf-graph(name="lastUpdateTime" [debugArray]="lastUpdateTime")
+    admin-reports-perf-graph(name="maxUpdateTime" [debugArray]="maxUpdateTime")
+    admin-reports-perf-graph(name="minUpdateTime" [debugArray]="minUpdateTime")
+    admin-reports-perf-graph(name="avgUpdateTime" [debugArray]="avgUpdateTime")
+    admin-reports-perf-graph(name="clients" [debugArray]="clients")
+    admin-reports-perf-graph(name="movingEntities" [debugArray]="movingEntities")
+    admin-reports-perf-graph(name="regionsCount" [debugArray]="regionsCount")
+    admin-reports-perf-graph(name="mapsCount" [debugArray]="mapsCount")
+    admin-reports-perf-graph(name="clientQueue" [debugArray]="clientQueue")
+    admin-reports-perf-graph(name="controllersCount" [debugArray]="controllersCount")
+    admin-reports-perf-graph(name="clientsWithAdds" [debugArray]="clientsWithAdds")
+    admin-reports-perf-graph(name="clientsWithUpdates" [debugArray]="clientsWithUpdates")
+    admin-reports-perf-graph(name="clientsWithSays" [debugArray]="clientsWithSays")
+    admin-reports-perf-graph(name="totalSays" [debugArray]="totalSays")
+    admin-reports-perf-graph(name="sent" [debugArray]="sent")
+    admin-reports-perf-graph(name="received" [debugArray]="received")
+    admin-reports-perf-graph(name="sentPackets" [debugArray]="sentPackets")
+    admin-reports-perf-graph(name="receivedPackets" [debugArray]="receivedPackets")
+    admin-reports-perf-graph(name="entities" [debugArray]="entities")

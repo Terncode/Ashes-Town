@@ -213,14 +213,14 @@ const sitShadow = [0, 0, 0, 1, 1, 2, 3, 4, 5, 6, 6].map(offset => [0, offset]);
 
 export const sitDown = createBodyAnimation('sit-down', 24, false, [
 	[1, 1, 0, 0, 1, 1, 1, 1],
-	...repeat(2, [2, 1, 0, 0, 29, 29, 1, 1]),
-	...repeat(2, [3, 1, 0, 0, 30, 30, 21, 21]),
-	[4, 1, 0, 0, 31, 31, 22, 22],
-	[5, 1, 0, 1, 32, 32, 23, 23],
+	...repeat(2, [2, 1, 0, 0, 29, 29, 1, 1, 0, 0, 0, 1]),
+	...repeat(2, [3, 1, 0, 0, 30, 30, 21, 21, 0, 0, 0, 1]),
+	[4, 1, 0, 0, 31, 31, 22, 22, 0, 0, 1, 1],
+	[5, 1, 0, 1, 32, 32, 23, 23, 0, 0, 1, 1],
 	[6, 1, 1, 2, 33, 33, 24, 24],
 	[7, 1, 2, 2, 34, 34, 25, 25],
 	[8, 1, 2, 2, 34, 34, 25, 25],
-	[9, 1, 2, 2, 34, 34, 26, 26],
+	[9, 1, 2, 2, 34, 34, 26, 26]
 ], sitShadow);
 
 export const standUp = createBodyAnimation('stand-up', 24, false, [
@@ -228,10 +228,10 @@ export const standUp = createBodyAnimation('stand-up', 24, false, [
 	[8, 1, 2, 2, 34, 34, 25, 25],
 	[7, 1, 2, 2, 34, 34, 25, 25],
 	[6, 1, 1, 2, 33, 33, 24, 24],
-	[5, 1, 0, 1, 32, 32, 23, 23],
-	[4, 1, 0, 0, 31, 31, 22, 22],
-	...repeat(2, [3, 1, 0, 0, 30, 30, 21, 21]),
-	[1, 1, 0, 0, 1, 1, 1, 1],
+	[5, 1, 0, 1, 32, 32, 23, 23, 0, 0, 1, 1],
+	[4, 1, 0, 0, 31, 31, 22, 22, 0, 0, 1, 1],
+	...repeat(2, [2, 1, 0, 0, 29, 29, 21, 21, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1]),
+	[1, 1, 0, 0, 1, 1, 1, 1]
 ], sitShadow.slice(2).reverse());
 
 export const sitToTrot = createBodyAnimation('sit-to-trot', 24, false, [
@@ -333,6 +333,26 @@ export const flyUp = createBodyAnimation('fly-up', 16, false, [
 	[1, 1, 11, 0, 8, 10, 6, 5, 0, -18],
 	[1, 1, 12, 0, 8, 10, 6, 5, 0, -17],
 ]);
+
+export const jump = createBodyAnimation('jump', 16, false, [
+	[1, 1, 11, 0, 1, 1, 1, 1],
+	[1, 1, 12, 0, 1, 1, 1, 1, 0, 1, 0, 0, 0, -1, 0, -1, 0, -1, 0, -1],
+	[2, 1, 3, 0, 29, 29, 21, 21, 0, 2, 0, 2, 0, -2, 0, -2, 2, -2, 2, -2],
+	[2, 1, 4, 0, 29, 29, 21, 21, 0, 2, 0, 2, 0, -2, 0, -2, 2, -2, 2, -2],
+	[2, 1, 5, 0, 29, 29, 21, 21, 0, 2, 0, 2, 0, -2, 0, -2, 2, -2, 2, -2],
+	[1, 1, 6, 0, 1, 1, 1, 1],
+	[1, 1, 7, 0, 6, 7, 5, 5, 0, -10, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1],
+	[1, 1, 8, 0, 8, 10, 6, 5, 0, -15],
+	[1, 1, 9, 0, 8, 10, 6, 5, 0, -17],
+	[1, 1, 10, 0, 8, 10, 6, 5, 0, -18],
+	[1, 1, 11, 0, 8, 10, 6, 5, 0, -18],
+	[1, 1, 12, 0, 8, 10, 6, 5, 0, -17],
+	[1, 1, 8, 0, 8, 10, 6, 5, 0, -15],
+	[1, 1, 7, 0, 6, 7, 5, 5, 0, -10, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1],
+	[1, 1, 12, 0, 1, 1, 1, 1, 0, 1, 0, 0, 0, -1, 0, -1, 0, -1, 0, -1],
+	...repeat(4, [1, 1, 11, 0, 1, 1, 1, 1])
+]);
+
 
 export const trotToFly = createBodyAnimation('trot-to-fly', 20, false, [
 	[1, 1, 11, 0, 6, 14, 6, 14, 0, -2],
@@ -643,7 +663,7 @@ export const animations = [
 	stand, trot, boop, boopSit, boopLie, boopSwim, boopFly, boopFlyBug, sit, sitDown, standUp, lie, lieDown, sitUp,
 	fly, flyBug, flyUp, flyUpBug, flyDown, flyDownBug, sitToTrot, lieToTrot, flyToTrot, flyToTrotBug,
 	swim, trotToSwim, swimToTrot, flyToSwim, swimToFly, kissBody, kissLiftHoofBody, kissFlyBody, kissFlyBugBody, kissLieBody,
-	kissSitBody, kissSwimBody, kissToTrot, drunk, drunkSit, walk,
+	kissSitBody, kissSwimBody, kissToTrot, drunk, drunkSit, walk, jump
 ];
 
 export const sitDownUp = mergeAnimations('sit', 24, false, [...repeat(12, stand), sitDown, ...repeat(12, sit), standUp]);
@@ -713,7 +733,13 @@ export const nod = createHeadAnimation('nod', 16, false, [
 	[0, 0, 3, 3, 0]
 ], (HeadAnimationProperties.DontChangeMouth | HeadAnimationProperties.DontIncreaseEyeOpenness));
 
-export const excite_meno = createHeadAnimation('excite_meno', 8, false, [
+export const meleeSwing = createHeadAnimation('melee_swing', 16, false, [ // Ehh?
+	[0, 0, 7, 7],
+	...repeat(4, [0, 1, 9, 9]),
+	...repeat(3, [0, 0, 7, 7])
+], (HeadAnimationProperties.DontChangeMouth | HeadAnimationProperties.DontIncreaseEyeOpenness));
+
+export const exciteMeno = createHeadAnimation('excite_meno', 8, false, [
 	...repeat(2, [0, 0, 2, 2, 0]),
 	[0, 1, 6, 6, 0],
 	...repeat(10, [0, 0, 1, 1, 5])
@@ -731,19 +757,19 @@ export const sneeze = createHeadAnimation('sneeze', 12, false, [
 	...repeat(4, [0, 0, 18, 18, 7]),
 ], HeadAnimationProperties.DontIncreaseEyeOpenness);
 
-export const happy_tongue = createHeadAnimation('happy_tongue', 12, false, [
+export const happyTongue = createHeadAnimation('happy_tongue', 12, false, [
 	...repeat(3, [0, 0, 1, 1, 0]),
 	[0, 1, 6, 6, 0],
 	...repeat(8, [0, 0, 14, 14, 4]),
 ]);
 
-export const happy_tongue_meno = createHeadAnimation('happy_tongue_meno', 12, false, [
+export const happyTongueMeno = createHeadAnimation('happy_tongue_meno', 12, false, [
 	...repeat(3, [0, 0, 2, 2, 0]),
 	[0, 1, 6, 6, 0],
 	...repeat(8, [0, 0, 12, 12, 4]),
 ]);
 
-export const happy_tongue_meno_2 = createHeadAnimation('happy_tongue_meno_2', 12, false, [
+export const happyTongueMeno2 = createHeadAnimation('happy_tongue_meno_2', 12, false, [
 	...repeat(3, [0, 0, 2, 2, 0]),
 	[0, 1, 6, 6, 0],
 	...repeat(8, [0, 0, 11, 11, 4]),
@@ -774,7 +800,7 @@ export const kissFlyBug = createHeadAnimation('kiss-fly-bug', 24, false, [
 ], HeadAnimationProperties.DontIncreaseEyeOpenness);
 
 export const headAnimations = [
-	smile, nom, laugh, yawn, surprise, surpriseSad, sneeze, excite, nod, kiss, kissFly, kissFlyBug
+	smile, nom, laugh, yawn, surprise, surpriseSad, sneeze, excite, nod, kiss, kissFly, kissFlyBug, meleeSwing
 ];
 
 // default animations

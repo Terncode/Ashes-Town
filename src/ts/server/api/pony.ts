@@ -12,6 +12,7 @@ import { CHARACTER_SAVING_ERROR, CHARACTER_LIMIT_ERROR } from '../../common/erro
 import { decompressPony, compressPony } from '../../common/compressPony';
 import { getCharacterLimit } from '../accountUtils';
 import { PLAYER_DESC_MAX_LENGTH } from '../../common/constants';
+import { isErrorAlike } from '../../common/utils';
 
 function colorToText(c: number): string {
 	return c ? colorToHexRGB(c) : '';
@@ -88,12 +89,20 @@ export const createSavePony =
 				character.name = data.name;
 				character.tag = data.tag;
 				character.site = auth ? auth._id : null;
+				const edited = character.info !== info;
 				character.info = info;
+				if (edited) {
+					character.lastEdited = new Date();
+				}
 				character.flags = flags;
 				character.lastUsed = new Date();
 			} catch (error) {
 				const message = DEVELOPMENT ? `${CHARACTER_SAVING_ERROR} (${error})` : CHARACTER_SAVING_ERROR;
-				throw new UserError(message, { error, data: { pony: data }, desc: `info: "${data.info}"` });
+				if (isErrorAlike(error)) {
+					throw new UserError(message, { error: error as Error, data: { pony: data }, desc: `info: "${data.info}"` });
+				} else {
+					throw error;
+				}
 			}
 
 			const count = created ? await characterCount(account._id) : 0;

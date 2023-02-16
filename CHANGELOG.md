@@ -1,4 +1,185 @@
-#### v1.22.0 03-05-2021
+#### v1.23.6 01-02-2023
+- Sent event NPCs to gym, they are now STRONGer
+- Improved inventory items rendering
+- Improved some sprites
+- Fixed boat travelling between dimensions
+- Fixed Sign count being censored with "bad words" filter setting
+- Fixed Copper Caps' Christmas stock not arriving
+- Fixed map errors
+
+#### v1.23.5 12-31-2022
+- Happy New Year!!!
+- Added holiday event to main map
+- Added function to open gifts
+- Added purchaseable gifts from Ping-Pong
+- Added holiday mark to gifts and confettis
+- Added blizzard weather
+- Added dialogues to Mehanika
+- Fixed healthbar not updating in some cases
+- Fixed caps not updating during trading in some cases
+- Fixed various issues with controls
+- Fixed some issues with sprites
+
+#### v1.23.4 12-19-2022
+- Winter!
+- Hearth's Warming Event!
+- Added player-to-player trading system
+- Added ability to customize controls in settings
+- Added 1 new body accessory
+- Added 3 new toys
+- Added new NPC to the Stable
+- Added old missing items to Copper Caps' trades: <br>— 2 potions <br>— 1 syringe
+- Added ability to open player profiles from friend list
+- Added more russian localization
+- Renamed "cigar" to "cigarette"
+- Increased maximum amount of caps to be transferred to 10000
+- Improved UI
+- Improved some manes
+- Improved some backmanes
+- Improved some tail patterns
+- Improved and updated some sprites
+- Updated Team section
+- Fixed clicking sound icon in settings closing the settings menu
+- Fixed quotes being removed from a name in some cases
+- Fixed ear accessory offsets for the far ear
+- Fixed map errors
+- Optimized server performance 
+
+#### v1.23.3 11-10-2022
+- Added held item preview to character editor
+- Added toggle option for held item preview to character editor
+- Added ability to separate front hooves
+- Added ability to separate back hooves
+- Added 2 new manes
+- Added 2 new back manes
+- Added 1 new ear
+- Added 1 new ear pattern to some ears
+- Added melee swing animation
+- Added books to be storable in inventory
+- Added more russian localization
+- Reworked how items affect health
+- Tweaked NPC tag offsets
+- Improved some sprites
+- Improved UI
+- Removed raider NPC and its acquaintances
+- Fixed phantom NPCs tags
+- Fixed some rendering issues
+- Fixed map errors
+
+#### v1.23.2 10-31-2022
+- Tweaked health regeneration
+- Increased the drop rate of <b>CareX</b>
+- NPCs now show the <b>NPC</b> tag at all times
+- Improved inventory items rendering
+- Improved some sprites
+- Fixed player-placed campfires preventing interactions near them
+- Fixed music playing when disabled in some cases
+- Fixed ambient tracks mismatching current map in some cases 
+- Fixed purple grape branch with a single grape on it not being storable
+- Fixed incorrect popup text when attempting to hold an item when you are already holding something
+- Fixed map errors
+- Optimized server performance
+- Optimized game performance
+
+#### v1.23.1 10-30-2022
+- Sewers enemy NPCs health and damage increases depending on player count on the map
+- Increased amount of enemy NPCs
+- Increased speed of enemy NPCs
+- Increased visual varity of main map enemy NPCs
+- Improved inventory items rendering
+- Improved some sprites
+- Slightly decreased enemy NPCs and radroaches respawn time
+- Fixed sometiems being teleported back to initial joining position in a case of a reconnect
+- Fixed being unable to send/receive whispers in some cases
+- Fixed being unable to move after respawning in some cases
+- Fixed party member character portraits disappearing if members are not visible on screen
+- Fix profile box not being updated if player is selected
+- Fixed walking enemy NPCs having trotting animation
+- Fixed poof animation appearing when selecting offline party member
+- Fixed being able to receive items when holding an inventory item
+- Fixed map errors
+- Optimized game performance
+
+#### v1.23.0 10-28-2022
+- <b>Nightmare Night!</b>
+- Autumn!
+- Suspicious activity near military base
+- Suspicious activity near radioactive waste dump
+- Radroaches now have life!
+- Food/drinks now affect your health
+- Killing enemies has a random chance to drop loot
+- Ping-Pong's toys on sale for the event!
+- Double-tap to sprint is now disabled by default
+- Contaminated water can now damage you
+- Added ability to cause violence
+- Added more russian localization
+- Added health system
+- Added death screen
+- Added haptic vibration feedback
+- Added settings: <br>— Vibration <br>— Disable advanced joystick for mobile devices <br>— Disable double press to sprint
+- Added interactable drinking fountains to Stable
+- Added being able to store partly-consumed branches of grapes
+- Added CareX healing item (obtainable via loot)
+- Added ping info to statistics
+- Adjusted prices for some items
+- Improved inventory items rendering
+- Improved UI
+- Updated branches of grapes to be consumed by one instead of whole
+- Updated landmine behavior
+- Updated Help page
+- Updated Team page
+- Updated character import function
+- Removed mechanical safety checks of Stable doors
+- Fixed some sprite issues
+- Fixed map errors
+- Fixed being able to friend a hidden player in some cases
+- Fixed layering issues when combining front leg armor and pipbucks
+- Fixed inventory blocking interactions in some cases
+- Optimized game performance
+
+#### v1.22.2 06-14-2022
+- <b>It's now Summer!</b>
+- Added double press to sprint
+- Added UI to Stable elevators
+- Added being able to use keyboard with Stable elevators UI
+- Added smoke animation to lit cigarette
+- Added more russian localization
+- Updated Stable entrance floor
+- Updated inventory UI
+- Updated Team section
+- Improved inventory item UI tooltip
+- Improved inventory support for mobile
+- Improved mobile controls UI
+- Fixed pizza box variants missing from house items
+- Fixed unable to remove some objects from house
+- Fixed some issues with sprinting
+- Fixed issues with some accessory patterns
+- Fixed issues with some mane patterns
+- Fixed map errors
+
+#### v1.22.1 04-02-2022
+- Added pickable books to Stable
+- Added new house items: <br>— Light, dark and rustic wooden doors <br>— Pineapple pizza box
+- Added shelter walls to house walls
+- Added more littering to main, sewers and cave maps
+- Made dock planks wider
+- Improved mug and pizza sprites
+- Improved sitting up and down animations
+- Improved shelter map
+- Fixed problems with NPC seasonal outfits
+- Fixed characters missing front right leg in some cases
+- Fixed problems with house wall sprites
+- Fixed stop and holiday stop signs not matching positions when held
+- Fixed Stable doors' green light "lagging behind" its terminal
+- Fixed neck parts of masks not following the body when sitting or lying down
+- Fixed some colors missing from some chest accessories when walking
+- Fixed not being able to get cookies from Stable
+- Fixed not being able to get water glasses from Stable
+- Fixed bowls that were supposed to be grey being blue
+- Fixed being able to clip through some houses
+- Fixed map errors
+
+#### v1.22.0 03-05-2022
 - Spring time!
 - New Years event is over
 - Added rain to be present during spring

@@ -4,6 +4,7 @@ import { SECOND } from '../../../common/constants';
 import { createHtmlNodes, removeAllNodes, element } from '../../../client/htmlUtils';
 import { Subscription } from 'rxjs';
 import { SettingsService } from '../../../components/services/settingsService';
+import { symGameSocket } from '../../../common/symbols';
 @Component({
 	selector: 'money-text',
 	templateUrl: 'money-text.pug',
@@ -34,7 +35,7 @@ export class MoneyText implements OnInit, OnDestroy {
 		return this.moneyText.nativeElement;
 	}
 	get style() {
-		if (!(this.game.socket && this.game.socket.isConnected)) {
+		if (!(this.game[symGameSocket] && this.game[symGameSocket]!.isConnected)) {
 			return { opacity: 0 };
 		}
 		if (this.lastUpdated + this.SHOW_TIME > Date.now()) {

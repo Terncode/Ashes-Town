@@ -151,6 +151,7 @@ const characterSchema = new Schema({
 	tag: String,
 	info: String,
 	flags: { type: Number, default: 0 },
+	lastEdited: { type: Date },
 	lastUsed: { type: Date, index: true },
 	creator: String,
 	state: Object,

@@ -16,6 +16,24 @@
 	text-overflow: ellipsis;
 }
 
+.overflow {
+	overflow: auto;
+}
+
+.inv-slot {
+	background-color: rgba(0, 0, 0, 0.5);
+	margin: 0 2px;
+	min-width: 36px;
+	min-height: 36px;
+	border-radius: 2px;
+	box-shadow: 0 0 4px rgba(0, 0, 0, 0.8);
+}
+
+.inv-slot-fixed-size {
+	width: 36px;
+	height: 36px;
+}
+
 input::-webkit-outer-spin-button,
 input::-webkit-inner-spin-button {
   -webkit-appearance: none;

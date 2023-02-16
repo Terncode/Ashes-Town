@@ -125,6 +125,13 @@ export function updateEntityVelocity(entity: ServerEntity, vx: number, vy: numbe
 	}
 }
 
+
+export function stopMoving(serverEntity: ServerEntity, now: number) {
+	if (serverEntity.vx !== 0 && serverEntity.vy !== 0) {
+		updateEntityVelocity(serverEntity, 0, 0, now);
+	}
+}
+
 export function updateEntity(entity: ServerEntity, switchRegion: boolean) {
 	const flags = UpdateFlags.Position | UpdateFlags.State | (switchRegion ? UpdateFlags.SwitchRegion : 0);
 	const { x, y, vx, vy } = entity;
@@ -139,6 +146,11 @@ export function updateEntityState(entity: ServerEntity, state: EntityState) {
 export function updateEntityOptions(entity: ServerEntity, options: Partial<EntityOrPonyOptions>) {
 	entity.options = Object.assign(entity.options || {}, options) as any;
 	pushUpdateEntity({ entity, flags: UpdateFlags.Options, options });
+}
+
+
+export function updateEntityHealth(entity: ServerEntity, health: number, ) {
+	pushUpdateEntity({ entity, flags: UpdateFlags.Health, health });
 }
 
 export function updateEntityNameInfo(entity: ServerEntity) {
@@ -189,7 +201,7 @@ export function pushAddEntityToClient(client: IClient, entity: ServerEntity) {
 			writeOneEntity(writer, entity, client);
 			break;
 		} catch (e) {
-			resizePreserveWriter(e, writer, offset);
+			resizePreserveWriter(e as Error, writer, offset);
 		}
 	}
 }
@@ -197,15 +209,15 @@ export function pushAddEntityToClient(client: IClient, entity: ServerEntity) {
 export function pushUpdateEntityToClient(client: IClient, update: EntityUpdateBase) {
 	const writer = client.updateQueue;
 	const offset = writer.offset;
-	const { entity, flags, x = 0, y = 0, vx = 0, vy = 0, options, action = 0, playerState = 0 } = update;
+	const { entity, flags, x = 0, y = 0, vx = 0, vy = 0, options, action = 0, playerState = 0, health = 0 } = update;
 
 	while (true) {
 		try {
 			writeUint8(writer, UpdateType.UpdateEntity);
-			writeOneUpdate(writer, entity, flags, x, y, vx, vy, options, action, playerState);
+			writeOneUpdate(writer, entity, flags, x, y, vx, vy, options, action, playerState, health);
 			break;
 		} catch (e) {
-			resizePreserveWriter(e, writer, offset);
+			resizePreserveWriter(e as Error, writer, offset);
 		}
 	}
 }
@@ -220,7 +232,7 @@ export function pushRemoveEntityToClient(client: IClient, entity: ServerEntity) 
 			writeUint32(writer, entity.id);
 			break;
 		} catch (e) {
-			resizePreserveWriter(e, writer, offset);
+			resizePreserveWriter(e as Error, writer, offset);
 		}
 	}
 }
@@ -237,7 +249,7 @@ export function pushUpdateTileToClient(client: IClient, x: number, y: number, ty
 			writeUint8(writer, type);
 			break;
 		} catch (e) {
-			resizePreserveWriter(e, writer, offset);
+			resizePreserveWriter(e as Error, writer, offset);
 		}
 	}
 }

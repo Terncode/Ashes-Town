@@ -1,4 +1,4 @@
-export type LocaleIndex = number;
+import { LocaleIndex } from './interfaces';
 
 export interface Language {
 	iso: string;
@@ -61,13 +61,26 @@ export function useLocale(indexOrString: LocaleIndex | string, definedLocalizati
 	return typeof indexOrString === 'number' ? definedLocalization.get(indexOrString) : indexOrString;
 }
 
+export function isClientLang(obj: any): obj is ClientLang {
+	return 'country' in obj;
+}
 const defined: LocalizedText[] = [];
 export class DefinedLocalization {
 	private lang?: Lang;
 
-	constructor(lang?: ClientLang | string) {
+	constructor(lang?: ClientLang | Language | string) {
+		this.setupLanguage(lang);
+	}
+	setupLanguage(lang?: ClientLang | Language | string) {
 		if (typeof lang === 'object') {
-			this.lang = this.getClientLang(lang);
+			if (isClientLang(lang)) {
+				this.lang = this.getClientLang(lang);
+			} else {
+				this.lang = {
+					full: lang.lang.toLowerCase(),
+					short: lang.iso.toLowerCase(),
+				};
+			}
 		} else if (typeof lang === 'string') {
 			this.setLang(lang);
 		} else {
@@ -91,12 +104,26 @@ export class DefinedLocalization {
 				throw new Error('Trying to add missing localization!');
 			}
 		}
-		const found = defined.find(e => e.default === definedPartial.default);
+		const found = defined.find(e => {
+			if (e.default === definedPartial.default) {
+				const definedPartialV = Object.keys(definedPartial);
+				for (const key of definedPartialV) {
+					if (e[key] !== definedPartial[key]) {
+						return false;
+					}
+				}
+				return true;
+			}
+			return false;
+		});
 		if (found) {
+			//DEVELOPMENT && console.warn(`Localization "${definedPartial.default}" already exist!`, definedPartial);
 			return defined.indexOf(found);
-			// console.warn(`Localization "${definedPartial.default}" already exist!`);
 		}
 
+		if (DEVELOPMENT) {
+			definedPartial.dev = `<${definedPartial.default}>`;
+		}
 		const index = defined.push(definedPartial as LocalizedText);
 		return index - 1;
 	}
@@ -108,6 +135,7 @@ export class DefinedLocalization {
 		if (!object) {
 			if (DEVELOPMENT) {
 				console.error(`Missing localization index ${index}`);
+				return '<MISSING LOCALIZATION>';
 			}
 			return '';
 		}
@@ -118,6 +146,10 @@ export class DefinedLocalization {
 			return object.default;
 
 		return object[key.full] || object[key.short] || object.default;
+	}
+	static getDefault(index: number) {
+		const object = defined[index];
+		return object ? object.default : '';
 	}
 	static getDefinitions(index: number): string[] {
 		const object = defined[index];

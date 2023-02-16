@@ -1,7 +1,7 @@
 import { Component, Input, Output, EventEmitter, ElementRef } from '@angular/core';
 import { uniqueId } from 'lodash';
 import { ColorExtra } from '../../../common/interfaces';
-import { Key } from '../../../client/input/input';
+import { KeyString } from '../../../client/input/input';
 import { focusElementAfterTimeout } from '../../../client/htmlUtils';
 
 const MAX = 999999;
@@ -64,30 +64,30 @@ export class SpriteSelection {
 		this.limit = MAX;
 	}
 	keydown(e: KeyboardEvent) {
-		const select = this.handleKey(e.keyCode);
+		const select = this.handleKey(e.code);
 
 		if (select !== undefined) {
 			e.preventDefault();
 			this.select(select, true);
 		}
 	}
-	private handleKey(keyCode: number): number | undefined {
+	private handleKey(keyCode: string): number | undefined {
 		if (this.sprites) {
-			if (keyCode === Key.RIGHT || keyCode === Key.DOWN) {
+			if (keyCode === KeyString.ARROW_RIGHT || keyCode === KeyString.ARROW_DOWN) {
 				if (this.selected >= (this.sprites.length - 1)) {
 					return this.skip;
 				} else {
 					return this.selected + 1;
 				}
-			} else if (keyCode === Key.LEFT || keyCode === Key.UP) {
+			} else if (keyCode === KeyString.ARROW_LEFT || keyCode === KeyString.ARROW_UP) {
 				if (this.selected <= this.skip) {
 					return this.sprites.length - 1;
 				} else {
 					return this.selected - 1;
 				}
-			} else if (keyCode === Key.HOME) {
+			} else if (keyCode === KeyString.HOME) {
 				return this.skip;
-			} else if (keyCode === Key.END) {
+			} else if (keyCode === KeyString.END) {
 				return this.sprites.length - 1;
 			}
 		}

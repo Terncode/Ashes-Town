@@ -2,6 +2,7 @@ import { Notification } from '../common/interfaces';
 import { PonyTownGame } from './game';
 import { attachDebugMethod, removeById } from '../common/utils';
 import { DefinedLocalization } from '../common/localization';
+import { symGameSelected } from '../common/symbols';
 
 export function addNotification({ notifications }: PonyTownGame, notification: Notification) {
 	const open = notifications.length === 0;
@@ -33,6 +34,7 @@ export function resetGameFields(game: PonyTownGame) {
 	game.whisperTo = undefined;
 	game.messageQueue = [];
 	game.lastWhisperFrom = undefined;
+	game.playerCharId = undefined;
 	game.onPartyUpdate.next();
 	game.fallbackPonies.clear();
 }
@@ -46,7 +48,7 @@ export function markGameAsLoaded(game: PonyTownGame) {
 }
 
 export function isSelected(game: PonyTownGame, id: number) {
-	return game.selected && game.selected.id === id;
+	return game[symGameSelected] && game[symGameSelected]!.id === id;
 }
 
 export const definedLocalization = new DefinedLocalization();

@@ -3,7 +3,7 @@ ng-template(#actionsModal)
 		actions-modal((close)="closeActions()" (notify)="actionsModalNotify()" (keydown)="$event.stopPropagation()")
 
 .action-bar(
-	[class.has-scroller]="hasScroller" [class.is-mobile]="mobile" [class.is-blurred]="blurred"
+	[class.has-scroller]="hasScroller" [class.is-using-touch]="isUsingTouch" [class.is-blurred]="blurred"
 	#scroller (mousewheel)="scroll($event)" (wheel)="scroll($event)" (scroll)="true"
 	cdkDropList id="DDactionBarList" [cdkDropListConnectedTo]="['DDactionList','DDexpressionList','DDchatList','DDdevList']" [cdkDropListData]="actions"
 	cdkDropListOrientation="horizontal" (cdkDropListDropped)="dropListDropped($event)"
@@ -15,7 +15,7 @@ ng-template(#actionsModal)
 		[action]="a.action"
 		[active]="a.action && activeAction === a"
 		[editable]="editable"
-		[shortcut]="shortcuts[i] || ''"
+		[shortcut]="getShortcut(i)"
 		(draggableDrop)="drop($event, i)"
 		(use)="use(a.action)"
 		cdkDrag [cdkDragData]="a" [cdkDragDisabled]="!editable" (cdkDragMoved)="dragMoved($event)" (cdkDragReleased)="dragReleased()" (cdkDragDropped)="dragDropped($event)"

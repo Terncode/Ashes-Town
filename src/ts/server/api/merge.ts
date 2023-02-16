@@ -1,4 +1,4 @@
-import { assignWith, uniq, uniqBy, clone, mapValues, difference, cloneDeep } from 'lodash';
+import { assignWith, uniq, uniqBy, clone, mapValues, difference } from 'lodash';
 import { toInt, maxDate, minDate, compareDates } from '../../common/utils';
 import { updateCharacterCount, checkIfNotAdmin } from '../accountUtils';
 import {
@@ -12,13 +12,11 @@ import {
 	AccountBase, MergeData, MergeAccountData, AccountState, AccountFlags, MergeHideData
 } from '../../common/adminInterfaces';
 import { kickFromAllServers } from './admin';
-import { convertToysToNewFormat } from '../playerUtils';
 import { InventoryItem, InventoryObject } from '../../common/interfaces';
-import { InventoriesHandler } from '../inventoriesHandler';
-import { addItemToInventory } from '../inventoryServerUtils';
-import { IClient } from '../serverInterfaces';
-import { INVENTORY_ROW_SIZE } from '../../common/constants';
+import { convertToysToNewFormat } from '../toys';
+import { addOneItemToInventory, cloneInventory, emptyInventory } from '../../common/inventory';
 import { UpdateQuery } from 'mongoose';
+
 
 function mergeBan(a: number | undefined, b: number | undefined): number {
 	return (a === -1 || b === -1) ? -1 : Math.max(a || 0, b || 0);
@@ -97,32 +95,24 @@ function mergeStates(a: AccountState | undefined, b: AccountState | undefined) {
 	}
 }
 
-function mergeInventories(a: InventoryObject | undefined, b: InventoryObject | undefined) {
-	const newInventory = InventoriesHandler.emptyInventoryObject({ supporterData: { actualLevel: 0} } as IClient);
-	const unableToAddItems: InventoryItem[] = [];
-	const inventories = [a, b];
+function mergeInventory(inv1: InventoryObject, inv2: InventoryObject) {
+	const target = cloneInventory(inv1);
+	const merger = cloneInventory(inv2);
 
-	for (const inv of inventories) {
-		if (inv) {
-			for (const item of inv.items) {
-				if (item) {
-					while (item!.quantity > 0) {
-						const added = addItemToInventory(item, newInventory, INVENTORY_ROW_SIZE);
-						if (!added) {
-							const existingItem = unableToAddItems.find(i => i.id === item.id && !item.damage);
-							if (existingItem) {
-								existingItem.quantity += item.quantity;
-							} else {
-								unableToAddItems.push(item);
-							}
-							break;
-						}
-					}
+	for (let i = 0; i < merger.items.length; i++) {
+		if (merger.items[i]) {
+			while (merger.items[i]!.quantity) {
+				if (!addOneItemToInventory(merger.items[i]!, target, target.items.length)) {
+					break;
 				}
+			}
+			if (!merger.items[i]!.quantity) {
+				merger.items[i] = null;
 			}
 		}
 	}
-	return { inventory: newInventory, unableToAddItems};
+	const unableToAddItems = merger.items.filter(i => i) as InventoryItem[];
+	return { inventory: target, unableToAddItems};
 }
 
 async function merge(
@@ -165,7 +155,7 @@ async function merge(
 	const merges = mergeLists(account.merges, merge.merges, 20);
 	const birthyear = account.birthyear && merge.birthyear && account.birthyear > merge.birthyear ? account.birthyear : merge.birthyear || account.birthyear;
 
-	const { inventory, unableToAddItems } = mergeInventories(account.inventory && cloneDeep(account.inventory), merge.inventory && cloneDeep(merge.inventory));
+	const { inventory, unableToAddItems } = mergeInventory(account.inventory || emptyInventory(), merge.inventory || emptyInventory());
 	const state = mergeStates(account.state, merge.state);
 	const alert = account.alert || merge.alert;
 	if (unableToAddItems.length) {
@@ -236,6 +226,8 @@ async function removeDuplicateFriendRequests(id: string) {
 export async function split(
 	accountId: string, mergeId: string | undefined, split: MergeAccountData, keep: MergeAccountData, reason: string
 ) {
+	//TODO: split inventory
+
 	const start = Date.now();
 	const account = await findAccountSafe(accountId);
 	const unmerge = await Account.create({
@@ -325,3 +317,4 @@ export async function split(
 
 export const mergeAccounts = makeQueued(merge);
 export const splitAccounts = makeQueued(split);
+

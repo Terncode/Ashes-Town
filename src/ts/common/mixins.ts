@@ -36,6 +36,8 @@ const predefinedSteps = [
 
 let paletteManager: PaletteManager | undefined;
 
+// This function produces side effects on client side as the game occasionally likes to change global palette manager
+// resulting in breaking entities textures. Use game.paletteManager.addArray
 export function createPalette(palette: Uint32Array | undefined): Palette | undefined {
 	return palette && paletteManager && paletteManager.addArray(palette);
 }
@@ -52,7 +54,7 @@ export function fakePaletteManager<T>(action: () => T): T {
 	return result;
 }
 
-function getBounds(sprite: Sprite | undefined, ox: number, oy: number): Rect {
+export function getBounds(sprite: Sprite | undefined, ox: number, oy: number): Rect {
 	return sprite ? rect(sprite.ox + ox, sprite.oy + oy, sprite.w, sprite.h) : rect(0, 0, 0, 0);
 }
 
@@ -983,6 +985,7 @@ let fullWalls = true;
 
 export function toggleWalls() {
 	fullWalls = !fullWalls;
+	return fullWalls;
 }
 
 export function mixDrawWall(

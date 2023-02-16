@@ -3,7 +3,7 @@ import {
 	trot, stand, sit, sitDown, standUp, lie, lieDown, sitUp, flyBug, fly, flyUp, flyDown, flyUpBug, flyDownBug,
 	boop, boopSit, swim, sitToTrot, lieToTrot, boopLie, trotToFly, trotToFlyBug, boopFly, boopFlyBug,
 	flyToTrot, flyToTrotBug, swing, swimToTrot, trotToSwim, swimToFly, flyToSwim, boopSwim, swimToFlyBug, flyToSwimBug,
-	kissBody, kissLiftHoofBody, kissFlyBody, kissFlyBugBody, kissLieBody, kissSitBody, kissSwimBody, kissToTrot, drunk, drunkSit, walk,
+	kissBody, kissLiftHoofBody, kissFlyBody, kissFlyBugBody, kissLieBody, kissSitBody, kissSwimBody, kissToTrot, drunk, drunkSit, walk, jump,
 } from './ponyAnimations';
 import { BodyAnimation } from '../common/interfaces';
 
@@ -58,6 +58,8 @@ export const flyingToTrotting = state(n('flying-to-trotting'), flyToTrot, { bug:
 
 export const swinging = state(n('swinging'), swing);
 
+export const jumping = state(n('jump'), jump);
+
 export const ponyStates = [
 	anyState, standing, trotting,  walking, swimming, swimmingToTrotting, trottingToSwimming,
 	booping, boopingSitting, boopingLying, boopingFlying,
@@ -65,7 +67,8 @@ export const ponyStates = [
 	lying, lyingDown, sittingUp, lyingToTrotting,
 	hovering, flying, flyingUp, flyingDown, trottingToFlying, flyingToTrotting,
 	swinging, swimmingToFlying, flyingToSwimming, boopingSwimming, kissing, kissingHoof,
-	kissingFlying, kissingLying, kissingSitting, kissingSwimming, kissingToTrotting, drunkStanding, drunkSitting
+	kissingFlying, kissingLying, kissingSitting, kissingSwimming, kissingToTrotting, drunkStanding, drunkSitting,
+	jumping,
 ];
 
 transition(hovering, flyingDown, { exitAfter: 0 });
@@ -185,6 +188,9 @@ transition(drunkStanding, standing);
 
 transition(sitting, drunkSitting);
 transition(drunkSitting, sitting);
+
+transition(standing, jumping);
+transition(jumping, standing);
 
 export function isFlyingUp(state: AnimatorState<BodyAnimation> | undefined) {
 	return state === flyingUp || state === trottingToFlying || state === swimmingToFlying;

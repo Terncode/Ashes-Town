@@ -8,6 +8,8 @@ import { supporterClass, supporterTitle, isSupporterOrPastSupporter } from '../.
 import { SettingsService } from '../../services/settingsService';
 import { REQUEST_DATE_OF_BIRTH } from '../../../common/constants';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
+import { definedLocalization } from '../../../client/gameUtils';
+import * as lang from './../../../client/localization/langCommon';
 
 @Component({
 	selector: 'menu-bar',
@@ -15,6 +17,7 @@ import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 	styleUrls: ['menu-bar.scss'],
 })
 export class MenuBar {
+	readonly lang = lang;
 	readonly signUpProviders = signUpProviders;
 	readonly signInProviders = signInProviders;
 	readonly starIcon = faStar;
@@ -63,5 +66,8 @@ export class MenuBar {
 	}
 	openGameSettings() {
 		this.modalRef = this.modalService.show(this.settingsModal, { ignoreBackdropClick: true });
+	}
+	getLang(index: number) {
+		return definedLocalization.get(index);
 	}
 }

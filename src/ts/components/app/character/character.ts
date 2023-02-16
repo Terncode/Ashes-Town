@@ -8,7 +8,7 @@ import {
 import { findById, toInt, cloneDeep, delay } from '../../../common/utils';
 import {
 	SLEEVED_ACCESSORIES, frontHooves, mergedBackManes, mergedManes, mergedFacialHair, mergedMasks, mergedEarAccessories,
-	mergedChestAccessories, mergedFaceAccessories, mergedBackAccessories, mergedExtraAccessories, mergedHeadAccessories, SLEEVED_BACK_ACCESSORIES, BATTLE_SADDLE, canFly, mergedFrontLegAccessories
+	mergedChestAccessories, mergedFaceAccessories, mergedBackAccessories, mergedExtraAccessories, mergedHeadAccessories, SLEEVED_BACK_ACCESSORIES, BATTLE_SADDLE, canFly, mergedFrontLegAccessories, updateStateHeld
 } from '../../../client/ponyUtils';
 import { defaultPonyState, defaultDrawPonyOptions } from '../../../client/ponyHelpers';
 import { toPalette, getBaseFill, syncLockedPonyInfo } from '../../../common/ponyInfo';
@@ -29,7 +29,10 @@ import { emptyTag, getAvailableTags } from '../../../common/tags';
 import { ButtMarkEditorState } from '../../shared/butt-mark-editor/butt-mark-editor';
 import { parseColorWithAlpha } from '../../../common/color';
 import { definedLocalization } from '../../../client/gameUtils';
-import * as lang from '../../../client/localizationStrings/langApp';
+import * as lang from '../../../client/localization/langApp';
+import { symModelSavePony, symPonyInfo } from '../../../common/symbols';
+import { Subscription } from 'rxjs';
+import { SettingsService } from '../../services/settingsService';
 
 const frontHoofTitles = ['', 'Fetlocks', 'Paws', 'Claws', ''];
 const backHoofTitles = ['', 'Fetlocks', 'Paws', '', ''];
@@ -139,17 +142,19 @@ export class Character implements OnInit, OnDestroy {
 	deleting = false;
 	fixed = false;
 	previewExtra = false;
-	previewPony: PonyObject | undefined = undefined;
+	_previewPony: PonyObject | undefined = undefined;
 	sites: SocialSiteInfo[] = [];
 	error?: string;
 	canSaveFiles = isFileSaverSupported();
+	private gameServiceSub?: Subscription;
 	private savingLocked = false;
 	private interval?: any;
 	private syncTimeout?: any;
 	private animationTime = 0;
-	constructor(private gameService: GameService, private model: Model) {
+	constructor(private gameService: GameService, private model: Model, private settings: SettingsService) {
 		this.createMuzzles();
 		this.updateMuzzles();
+		this.updateHeld();
 	}
 	private getMuzzleType() {
 		return clamp(toInt(this.info && this.info.nose && this.info.nose.type), 0, sprites.noses[0].length);
@@ -184,6 +189,11 @@ export class Character implements OnInit, OnDestroy {
 		fangs.extra = happy.fangs;
 		fangs.timestamp = Date.now();
 	}
+	updateHeld() {
+		if (!this.gameService.playing) {
+			updateStateHeld(this.state, this.settings.browser, this.previewPony || this.pony, this.gameService.server?.id);
+		}
+	}
 	get account() {
 		return this.model.account;
 	}
@@ -197,11 +207,34 @@ export class Character implements OnInit, OnDestroy {
 		return this.gameService.playing;
 	}
 	get previewInfo() {
-		return this.previewPony ? this.previewPony.ponyInfo : this.pony.ponyInfo;
+		return this.previewPony ? this.previewPony[symPonyInfo] : this.pony[symPonyInfo];
 	}
 	get previewName() {
 		return this.previewPony ? this.previewPony.name : this.pony.name;
 	}
+	get previewPony() {
+		return this._previewPony;
+	}
+	set previewPony(previewPony: PonyObject | undefined) {
+		this._previewPony = previewPony;
+		this.updateHeld();
+	}
+	get charRenderHeld() {
+		return this.settings.browser.charRenderHeld === undefined ? true : this.settings.browser.charRenderHeld;
+	}
+	set charRenderHeld(value: boolean) {
+		this.settings.browser.charRenderHeld = value;
+		this.settings.saveBrowserSettings();
+		this.updateHeld();
+	}
+	// get charRenderHealth() {
+	// 	return this.settings.browser.charRenderHealth === undefined ? true : this.settings.browser.charRenderHealth;
+	// }
+	// set charRenderHealth(value: boolean) {
+	// 	this.settings.browser.charRenderHealth = value;
+	// 	this.settings.saveBrowserSettings();
+	// 	this.updateHeld();
+	// }
 	get previewTag() {
 		return getPonyTag(this.previewPony || this.pony, this.account);
 	}
@@ -218,7 +251,7 @@ export class Character implements OnInit, OnDestroy {
 		this.model.selectPony(value);
 	}
 	get info() {
-		return this.pony.ponyInfo!;
+		return this.pony[symPonyInfo]!;
 	}
 	get maneFill() {
 		return getBaseFill(this.info.mane);
@@ -319,6 +352,18 @@ export class Character implements OnInit, OnDestroy {
 	set lockEyelashColor(value) {
 		this.info.unlockEyelashColor = !value;
 	}
+	}
+	get lockFrontHooves() {
+		return !this.info.unlockFrontHooves;
+	}
+	set lockFrontHooves(value) {
+		this.info.unlockFrontHooves = !value;
+	}
+	get lockBackHooves() {
+		return !this.info.unlockBackHooves;
+	}
+	set lockBackHooves(value) {
+		this.info.unlockBackHooves = !value;
 	icon(id: string) {
 		return getProviderIcon(id);
 	}
@@ -341,6 +386,8 @@ export class Character implements OnInit, OnDestroy {
 
 		let last = Date.now();
 
+		this.gameServiceSub = this.gameService.onSelected.subscribe(() => this.updateHeld());
+
 		return loadAndInitSpriteSheets().then(() => {
 			this.loaded = true;
 			this.interval = setInterval(() => {
@@ -352,6 +399,9 @@ export class Character implements OnInit, OnDestroy {
 	}
 	ngOnDestroy() {
 		clearInterval(this.interval);
+		if (this.gameServiceSub) {
+			this.gameServiceSub.unsubscribe();
+		}
 	}
 	changed() {
 		if (!this.syncTimeout) {
@@ -374,6 +424,7 @@ export class Character implements OnInit, OnDestroy {
 		if (this.playAnimation) {
 			this.state.animationFrame = Math.floor(this.animationTime * animation.fps) % animation.frames.length;
 		}
+		this.updateHeld();
 	}
 	copyCoatColorToTail() {
 		if (this.info.tail && this.info.tail.fills) {
@@ -426,7 +477,7 @@ export class Character implements OnInit, OnDestroy {
 			this.deleting = false;
 			this.savingLocked = true;
 
-			this.model.savePony(this.pony)
+			this.model[symModelSavePony](this.pony)
 				.catch((e: Error) => this.error = e.message)
 				.then(() => delay(2000))
 				.then(() => this.savingLocked = false);
@@ -449,6 +500,7 @@ export class Character implements OnInit, OnDestroy {
 			this.pony = cloneDeep(this.pony);
 			this.pony.name = '';
 			this.pony.id = '';
+			delete this.pony.states;
 		}
 	}
 	export(index?: number) {
@@ -490,7 +542,7 @@ export class Character implements OnInit, OnDestroy {
 	}
 	private importPony(data: string) {
 		if (DEVELOPMENT) {
-			this.pony.ponyInfo = decompressPonyString(data, true);
+			this.pony[symPonyInfo] = decompressPonyString(data, true);
 			const t = decompressPonyString(data, false);
 			console.log(JSON.stringify(t, undefined, 2));
 		}
@@ -533,41 +585,65 @@ export class Character implements OnInit, OnDestroy {
 	}
 	exportPony() {
 		const data = ponyToExport(this.pony) + '\r\n';
-		saveAs(new Blob([data], { type: 'text/plain;charset=utf-8' }), `ashes_${this.pony.name}.txt`);
+		saveAs(new Blob([data], { type: 'text/plain;charset=utf-8' }), `ashes_${this.pony.name}.at`);
 	}
 	exportPonies() {
 		const data = this.ponies.map(ponyToExport).join('\r\n') + '\r\n';
-		saveAs(new Blob([data], { type: 'text/plain;charset=utf-8' }), 'ashes_ponies.txt');
+		saveAs(new Blob([data], { type: 'text/plain;charset=utf-8' }), 'ashes_ponies.at');
 	}
-	async importPonies(file: File | undefined) {
-		if (file!.name.includes('ashes') && file !== undefined) {
+	async importPonies(input: HTMLInputElement) {
+		const file = input.files ? input.files[0] : undefined;
+		const name = file ? file.name.toLowerCase() : '';
+
+		if (file && (name.startsWith('ashes') || name.endsWith('.at'))) {
 			const text = await readFileAsText(file);
 			const lines = text.split(/\r?\n/g);
 			let imported = 0;
-
+			let failed = 0;
+			const duplicate = new Set<string>();
 			for (const line of lines) {
 				try {
 					const [name, info, desc = ''] = line.split(/\t/g);
-
+					if (duplicate.has(info)) {
+						failed++;
+						continue;
+					}
+					duplicate.add(info);
+					const exist = this.model.account?.ponies?.some(p => p.info === info);
+					if (exist) {
+						failed++;
+						continue;
+					}
 					if (name && info) {
 						const pony: PonyObject = {
 							name,
 							id: '',
 							info,
 							desc,
-							ponyInfo: decompressPonyString(info, true),
+							[symPonyInfo]: decompressPonyString(info, true),
 						};
 
-						await this.model.savePony(pony, true);
+						await this.model[symModelSavePony](pony, true);
 						imported++;
 					}
 				} catch (e) {
+					failed++;
 					DEVELOPMENT && console.error(e);
 				}
 			}
-
-			alert(`Imported ${imported} ponies`);
+			if (failed) {
+				if (imported) {
+					alert(`✔️ Successfully ${imported} ponies. ✖️ Failed to import ${failed} ponies`);
+				} else {
+					alert(`✖️ Failed to import ponies`);
+				}
+			} else {
+				alert(`✔️ Imported ${imported} ponies`);
+			}
+		} else {
+			alert(`✖️ Failed to import ponies`);
 		}
+		input.value = '';
 	}
 	get showHideSupporter() {
 		if (!this.account)

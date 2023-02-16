@@ -6,8 +6,9 @@ import { faClock, faExchangeAlt } from '../../../client/icons';
 import { toPalette, mockPaletteManager } from '../../../common/ponyInfo';
 import { Model } from '../../services/model';
 // import { SWAP_TIMEOUT, SECOND } from '../../../common/constants';
-import * as lang from '../../../client/localizationStrings/langCommon';
+import * as lang from '../../../client/localization/langCommon';
 import { definedLocalization } from '../../../client/gameUtils';
+import { symPonyInfo } from '../../../common/symbols';
 
 @Component({
 	selector: 'swap-box',
@@ -40,7 +41,7 @@ export class SwapBox {
 		// }
 	}
 	preview(pony: PonyObject | undefined) {
-		const info = pony && pony.ponyInfo;
+		const info = pony && pony[symPonyInfo];
 		this.previewInfo = info && toPalette(info, mockPaletteManager);
 	}
 	getLang(index: number) {

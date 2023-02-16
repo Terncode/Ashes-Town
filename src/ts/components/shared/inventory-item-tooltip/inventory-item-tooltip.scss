@@ -1,0 +1,34 @@
+@import '../../../../styles/partials/variables';
+
+.inv-tooltip {
+    position: fixed;
+    z-index: 999;
+    user-select: none;
+    pointer-events: none;
+    touch-action: none;
+    background-color: rgba(17,2,16, 0.90);
+
+    border-radius: 4px;
+    user-select: none;
+    pointer-events: none;
+    touch-action: none;
+    min-width: 25px;
+    text-align: left;
+    overflow: none;
+    z-index: 99999;
+}
+
+.inv-tooltip-inner {
+    position: relative;
+    display: flex;
+    padding: 2px;
+    margin: 2px;
+    flex-direction: column;
+    border: 2px solid $primary;
+    overflow: none;
+}
+
+.description { 
+    width: 250px;
+    white-space: pre-wrap;
+}

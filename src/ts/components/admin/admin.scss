@@ -12,3 +12,13 @@
 	top: 10px;
 	width: 400px;
 }
+
+.event-time-offset-warning {
+	position: fixed;
+	bottom: 0;
+	left: 0;
+	z-index: 9999999;
+	border: 1px solid $primary;
+	padding: 3px;
+	font-weight: bolder;
+}

@@ -6,19 +6,19 @@ import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
 import {
 	addSpawnPointIndicators, generateTileIndicesAndCollidersAndWaterMap, removePonies, worldForTemplates, createRadroach, removeSeasonalObjects
-} from '../mapUtils';
+} from './utils/mapUtils';
 import { serverMapInstanceFromTemplate, createServerMap, copyMapTiles, deserializeMap } from '../serverMap';
 import { TileType, MapType, MapFlags, Season, Holiday, ServerFlags } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import { /*createAddLight, createSignWithText, createBoxOfLanterns*/ createWoodenFenceMaker } from '../controllerUtils';
 import { setEntityName, updateEntityOptions, setEntityAnimation } from '../entityUtils';
-import { getNextToyOrExtra /*, holdItem*/ } from '../playerUtils';
 //import { tileWidth, tileHeight } from '../../common/constants';
 import { LightController, UpdateController } from '../controllers';
 import { resetRegionUpdates } from '../serverRegion';
 import { point } from '../../common/utils';
 import { ParticleRadiationAnimation } from '../../common/entities';
 import { partyhouse, pierBridge, tent2blue, woodenbridge, tent3 } from '../mapBuildings';
+import { getNextToyOrExtra } from '../toys';
 
 const islandMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'island.json'), 'utf8'));
 
@@ -108,7 +108,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.giftPile1(36.3125, 26.125));
 		add(entities.giftPile4(33.25, 19.875));
 		add(entities.giftPile5(21.1875, 26.375));
-		add(entities.gift3(36.875, 38.25));
+		add(entities.gift3(37.25, 38.25));
 	}
 
 	if (isAutumn) {
@@ -173,7 +173,7 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 		createServerMap('island', MapType.Island, 7, 7, TileType.Water, instanced ? MapUsage.Party : MapUsage.Public);
 
 	map.usage = instanced ? MapUsage.Party : MapUsage.Public;
-	map.spawnArea = rect(38.1875, 35.875, 1.5, 0.5);
+	map.spawnArea = rect(38.6875, 35.875, 1.5, 0.5);
 	map.flags |= MapFlags.EdibleGrass | MapFlags.EditableEntitiesFire;
 	map.spawns.set('house', rect(38, 27, 2, 1));
 
@@ -295,7 +295,7 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 
 	//pier
 	pierBridge(37.34375, 31.209, false, true, add);
-	add(entities.triggerBoat(38.875, 38.875)).interact = (_, client) => goToMap(world, client, '', 'harbor');
+	add(entities.triggerBoat(39.25, 38.9375)).interact = (_, client) => goToMap(world, client, 'main', 'harbor');
 	add(entities.lanternOn(40.09375, 38.75));
 	//island
 	addEntities(entities.tree(34.09375, 45.875, 0));
@@ -407,7 +407,7 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	add(entities.buildingToilet(17, 46.5));
 
 	addEntities(entities.tree(24.59375, 34.5, 0));
-	addEntities(entities.tree5(41.5, 31, 0));
+	addEntities(entities.tree5(42.5, 30.75, 0));
 	addEntities(entities.pine(45.094, 20, 0));
 	addEntities(entities.pine(30.625, 35, 0));
 	addEntities(entities.pine3(25.906, 36.917, 0));
@@ -490,8 +490,7 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	add(entities.waterRock4(22.969, 44.375));
 	add(entities.waterRock4(27.406, 53.167));
 	add(entities.waterRock5(33.813, 52.042));
-	add(entities.waterRock5(36, 32.958));
-	add(entities.waterRock4(35.750, 33.208));
+	add(entities.waterRock5(36.75, 33.09));
 	add(entities.waterRock5(49.781, 29));
 	add(entities.waterRock5(32.094, 15.375));
 	add(entities.waterRock5(12.125, 15));
@@ -501,8 +500,8 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	add(entities.waterRock6(37.063, 49.25));
 	add(entities.waterRock6(13.219, 19.833));
 	add(entities.waterRock6(50.156, 29.292));
-	add(entities.waterRock6(41.0625, 32.917));
-	add(entities.waterRock10(40.6875, 33.042));
+	add(entities.waterRock6(42.0625, 33.875));
+	add(entities.waterRock10(41.75, 34.25));
 	add(entities.waterRock7(36.813, 48.958));
 	add(entities.waterRock7(20.156, 23.208));
 	add(entities.waterRock8(19.719, 23.417));
@@ -535,7 +534,7 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	add(entities.waterRock8(10.719, 21.083));
 
 
-	addEntities(createRadroach([
+	add(createRadroach([
 		point(19.97, 38.17),
 		point(21.31, 32.33),
 		point(28.63, 31.38),

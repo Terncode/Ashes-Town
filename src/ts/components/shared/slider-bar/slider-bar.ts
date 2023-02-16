@@ -3,7 +3,7 @@ import {
 } from '@angular/core';
 import { clamp } from 'lodash';
 import { AgDragEvent } from '../directives/agDrag';
-import { Key } from '../../../client/input/input';
+import { KeyString } from '../../../client/input/input';
 
 @Component({
 	selector: 'slider-bar',
@@ -62,16 +62,16 @@ export class SliderBar {
 
 		const step = this.step || 1;
 
-		if (e.keyCode === Key.LEFT || e.keyCode === Key.DOWN || e.keyCode === Key.PAGE_DOWN) {
+		if (e.code === KeyString.ARROW_LEFT || e.code === KeyString.ARROW_DOWN || e.code === KeyString.PAGE_DOWN) {
 			e.preventDefault();
-			this.setValue(this.value - step * (e.keyCode === Key.PAGE_DOWN ? this.largeStep : 1), true);
-		} else if (e.keyCode === Key.RIGHT || e.keyCode === Key.UP || e.keyCode === Key.PAGE_UP) {
+			this.setValue(this.value - step * (e.code === KeyString.PAGE_DOWN ? this.largeStep : 1), true);
+		} else if (e.code === KeyString.ARROW_RIGHT || e.code === KeyString.ARROW_UP || e.code === KeyString.PAGE_UP) {
 			e.preventDefault();
-			this.setValue(this.value + step * (e.keyCode === Key.PAGE_UP ? this.largeStep : 1), true);
-		} else if (e.keyCode === Key.HOME) {
+			this.setValue(this.value + step * (e.code === KeyString.PAGE_UP ? this.largeStep : 1), true);
+		} else if (e.code === KeyString.HOME) {
 			e.preventDefault();
 			this.setValue(this.min, true);
-		} else if (e.keyCode === Key.END) {
+		} else if (e.code === KeyString.END) {
 			e.preventDefault();
 			this.setValue(this.max, true);
 		}

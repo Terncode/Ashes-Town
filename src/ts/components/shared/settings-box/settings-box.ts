@@ -12,7 +12,7 @@ import {
 } from '../../../client/icons';
 import { SettingsService } from '../../services/settingsService';
 import { Audio } from '../../services/audio';
-import * as lang from '../../../client/localizationStrings/langSettingsBox';
+import * as lang from '../../../client/localization/langSettingsBox';
 import { definedLocalization } from '../../../client/gameUtils';
 
 
@@ -106,24 +106,26 @@ export class SettingsBox implements OnInit, OnDestroy {
 	ngOnDestroy() {
 		this.subscription && this.subscription.unsubscribe();
 	}
-	toggleMusicVolume() {
+	toggleMusicVolume(event: Event) {
+		event.stopPropagation();
 		this.musicVolume = this.musicVolume === 0 ? 50 : 0;
 	}
-	toggleAmbientVolume() {
+	toggleAmbientVolume(event: Event) {
+		event.stopPropagation();
 		this.ambientVolume = this.ambientVolume === 0 ? 50 : 0;
 	}
 	musicVolumeStarted() {
-		this.game.audio.musicPlayer.forcePlay();
+		this.game.audio.musicPlayer.playNext();
 	}
-	ambientVolumeStarted() {
-		this.game.audio.ambientPlayer.forcePlay();
-	}
+	// ambientVolumeStarted() {
+	// 	this.game.audio.ambientPlayer.forcePlay();
+	// }
 	nextMusicTrack() {
-		this.game.audio.musicPlayer.playRandomTrack();
+		this.game.audio.musicPlayer.playNext();
 	}
-	nextAmbientTrack() {
-		this.game.audio.ambientPlayer.playRandomTrack();
-	}
+	// nextAmbientTrack() {
+	// 	this.game.audio.ambientPlayer.playRandomTrack();
+	// }
 	leave() {
 		if (this.game.frozen)
 			return;

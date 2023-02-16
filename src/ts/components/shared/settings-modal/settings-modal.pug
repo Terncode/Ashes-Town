@@ -1,3 +1,8 @@
+ng-template(#keybindingModal)
+	.box
+		keybinding-modal((close)="modalRef.hide()" (keydown)="$event.stopPropagation()")
+
+
 .modal-header.d-none.d-sm-block.d-none-for-low-height
 	h4.modal-title(labelledBy=".modal")
 		| {{getLang(lang.lSettings)}}
@@ -32,11 +37,6 @@
 						[(checked)]="browser.walkByDefault"
 						[help]="getLang(lang.lPreferWalkingToRunningHelp)")
 						| {{getLang(lang.lPreferWalkingToRunning)}}
-				.form-group
-					custom-checkbox(
-						[(checked)]="browser.isDesktop"
-						[help]="getLang(lang.lFixForConstantSprintingHelp)")
-						| {{getLang(lang.lFixForConstantSprinting)}}
 
 		tab([title]="getLang(lang.lGraphics)" [icon]="graphicsIcon")
 			div(*tabContent)
@@ -85,6 +85,12 @@
 						[(checked)]="browser.hideHud"
 						[help]="getLang(lang.lHideHudHelp)")
 						| {{getLang(lang.lHideHud)}}
+				div(*ngIf="gpu")
+					small.form-text.text-muted.mt-0 
+						div 
+							b {{getLang(lang.lGpu)}}: 
+							fa-icon.text-muted([icon]="infoIcon" [fixedWidth]="true" [tooltip]="getLang(lang.lGpuNotice)" )
+						span {{gpu}}	 
 
 		tab([title]="getLang(lang.lChat)" [icon]="chatIcon")
 			div(*tabContent)
@@ -93,9 +99,9 @@
 						[(checked)]="account.ignorePublicChat"
 						help="Don't show any public chat messages, only party chat and whispes will be visible")
 						[help]="getLang(lang.lHideAllChatHelp)")
-						| {{getLang(lang.lHideAllChat)}}
+						| {{getLang(lang.lHideAllChat)}} #[kbd-key-mapped([inputEvent]="eventIgnoreChat" single="0").ml-2.mb-1]
 						[help]="getLang(lang.lHideAllPublicChatMessagesHelp)")
-						| {{getLang(lang.lHideAllPublicChatMessages)}}
+						| {{getLang(lang.lHideAllPublicChatMessages)}} #[kbd-key-mapped([inputEvent]="eventIgnorePublicChat" single="0").ml-2.mb-1]
 				.form-group
 					custom-checkbox(
 						[(checked)]="account.ignoreNonFriendWhispers"
@@ -160,6 +166,11 @@
 
 		tab([title]="getLang(lang.lControls)" [icon]="controlsIcon")
 			div(*tabContent)
+				.form-group(*ngIf="showKeybinderButton")
+					label {{getLang(lang.lKeybinds)}}:
+					button.btn.btn-primary.m-2((click)="openKeybinds()")
+						fa-icon.mr-2([icon]="keybindsIcon" [fixedWidth]="true")
+						| {{getLang(lang.lSetupKeybinds)}}
 				.form-group
 					custom-checkbox(
 						[(checked)]="browser.disableGamepad"
@@ -171,12 +182,17 @@
 						[help]="getLang(lang.lDisableFunctionKeysHelp)")
 						| {{getLang(lang.lDisableFunctionKeys)}}
 						[help]="getLang(lang.lDisableDoubleClickToLookHelp)")
-						| {{getLang(lang.lDisableDoubleClickToLook)}}
+						| {{getLang(lang.lDisableDoubleClickToLook)}}  #[kbd-key-mapped([inputEvent]="eventDisableTapToLook" single="0").ml-2.mb-1]
 				.form-group
 					custom-checkbox(
 						[(checked)]="browser.disableHouseToolsShortcuts"
 						[help]="getLang(lang.lDisableHouseToolsShortcutsHelp)")
 						| {{getLang(lang.lDisableHouseToolsShortcuts)}}
+				.form-group
+					custom-checkbox(
+						[(checked)]="browser.disableDoublePressSprint"
+						[help]="getLang(lang.lDisableDoubleTapToSprintHelp)")
+						| {{getLang(lang.lDisableDoubleTapToSprint)}}
 				.form-group
 					custom-checkbox(
 						[(checked)]="account.disableInvItemRendering"
@@ -187,6 +203,22 @@
 						[(checked)]="account.disableInvItemPickups"
 						[help]="getLang(lang.lDisableInvItemPickupsHelp)")
 						| {{getLang(lang.lDisableInvItemPickups)}}
+				.form-group(*ngIf="isUsingTouch") 
+					custom-checkbox(
+						[(checked)]="browser.disableAdvancedMobileHud"
+						[help]="getLang(lang.lTouchHudHelp)")
+						| {{getLang(lang.lTouchHud)}}	
+				.form-group
+					custom-checkbox(
+						[(checked)]="browser.vibrate"
+						[help]="getLang(lang. lVibrateHelp)")
+						| {{getLang(lang. lVibrate)}}
+					div(*ngIf="browser.vibrate")
+						slider-bar.mr-2(
+							[(value)]="browser.vibrateIntensity" [min]="0" [max]="100" [step]="1"
+							style="max-width: 300px" labelledBy="vibrate-intensity-label")
+						| {{browser.vibrateIntensity}}%
+
 
 .modal-footer.d-flex
 	button.btn.btn-wide.btn-outline-secondary.d-none.d-sm-block((click)="reset()")

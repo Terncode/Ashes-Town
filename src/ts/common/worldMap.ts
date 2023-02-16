@@ -26,6 +26,7 @@ import { isWalkable, WalkableState, hasWalkableFlag } from './walkable';
 import { canPickup } from '../client/clientUtils';
 import { canAddItemToInventory, getInventorySlotsCount } from './inventory';
 import { updateBullets } from '../client/guns/gunsLogic';
+import { symGameMap, symPalettePonyInfo } from './symbols';
 
 
 const defaultMapInfo: MapInfo = {
@@ -47,6 +48,8 @@ export function createWorldMap(info = defaultMapInfo, state: MapState = { ...def
 		entitiesDrawable: [],
 		entitiesWithNames: [],
 		entitiesWithChat: [],
+		entitiesWithAlwaysVisibleTags: [],
+		entitiesWithHealth: [],
 		entitiesMoving: [],
 		entitiesTriggers: [],
 		entitiesLight: [],
@@ -409,7 +412,7 @@ export function addEntityToMapRegion(map: WorldMap, region: Region, entity: Enti
 		map.entitiesById.set(entity.id, entity);
 	}
 
-	if (isPony(entity) && entity.palettePonyInfo === undefined) {
+	if (isPony(entity) && entity[symPalettePonyInfo] === undefined) {
 		map.poniesToDecode.push(entity);
 	}
 
@@ -441,6 +444,9 @@ export function addEntityToMapRegion(map: WorldMap, region: Region, entity: Enti
 	if (entity.triggerBounds !== undefined) {
 		pushUniq(map.entitiesTriggers, entity);
 	}
+	if (entity.npc) {
+		pushUniq(map.entitiesWithAlwaysVisibleTags, entity);
+	}
 }
 
 function removeEntityFromEntities(map: WorldMap, entity: Entity) {
@@ -448,6 +454,7 @@ function removeEntityFromEntities(map: WorldMap, entity: Entity) {
 	removeItemFast(map.entities, entity);
 	removeItem(map.entitiesWithChat, entity);
 	removeItem(map.entitiesWithNames, entity);
+	removeItem(map.entitiesWithHealth, entity);
 
 	if (isDrawable(entity)) {
 		removeItem(map.entitiesDrawable, entity);
@@ -477,6 +484,10 @@ function removeEntityFromEntities(map: WorldMap, entity: Entity) {
 	if (entity.triggerBounds !== undefined) {
 		removeItemFast(map.entitiesTriggers, entity);
 	}
+
+	if (entity.npc) {
+		removeItemFast(map.entitiesWithAlwaysVisibleTags, entity);
+	}
 }
 
 function removeEntitiesFromEntities(map: WorldMap, set: Set<Entity>) {
@@ -486,6 +497,8 @@ function removeEntitiesFromEntities(map: WorldMap, set: Set<Entity>) {
 		map.entitiesDrawable = map.entitiesDrawable.filter(filter);
 		map.entitiesWithChat = map.entitiesWithChat.filter(filter);
 		map.entitiesWithNames = map.entitiesWithNames.filter(filter);
+		map.entitiesWithHealth = map.entitiesWithHealth.filter(filter);
+		map.entitiesWithAlwaysVisibleTags = map.entitiesWithAlwaysVisibleTags.filter(filter);
 		map.entitiesMoving = map.entitiesMoving.filter(filter);
 		map.poniesToDecode = map.poniesToDecode.filter(filter);
 		map.entitiesLight = map.entitiesLight.filter(filter);
@@ -545,8 +558,7 @@ export function addOrRemoveFromEntityList(list: Entity[], entity: Entity, had: b
 export function updateEntitiesWithNames(map: WorldMap, hover: Point, player: Entity) {
 	for (let i = map.entitiesWithNames.length - 1; i >= 0; i--) {
 		const entity = map.entitiesWithNames[i];
-
-		if (!pickAny(entity, hover)) {
+		if (!entity.nameVisible && !pickAny(entity, hover)) {
 			map.entitiesWithNames.splice(i, 1);
 		}
 	}
@@ -565,8 +577,13 @@ export function updateEntitiesWithNames(map: WorldMap, hover: Point, player: Ent
 
 			if (region !== undefined) {
 				for (const e of region.entities) {
-					if (e.name !== undefined && e !== player && pickAny(e, hover)) {
-						pushUniq(map.entitiesWithNames, e);
+					if (e.name !== undefined && (e.nameVisible || pickAny(e, hover))) {
+						if (e !== player) {
+							pushUniq(map.entitiesWithNames, e);
+						}
+						if (e.healthBar !== undefined) {
+							pushUniq(map.entitiesWithHealth, e);
+						}
 					}
 				}
 			}
@@ -648,7 +665,7 @@ export function updateMap(map: WorldMap, delta: number) {
 }
 
 export function getMapHeightAt(map: WorldMap, x: number, y: number, gameTime: number) {
-	return getTileHeight(getTile(map, x, y), getTileIndex(map, x, y), x, y, gameTime, map.type);
+	return isWalkable(x,y, map) === WalkableState.Walkable ? 0 : getTileHeight(getTile(map, x, y), getTileIndex(map, x, y), x, y, gameTime, map.type);
 }
 
 export function isInWaterAt(map: IMap<Region | undefined>, x: number, y: number, depth: number,
@@ -673,10 +690,29 @@ export function isOnPlaceableGround<T>(x: number, y: number, map: IMap<T>): bool
 	return (tile === TileType.Water);
 }
 
+function waterSplash(map: WorldMap, x: number, y: number) {
+	const tile = getTile(map, x, y);
+	const sewerTile = isSewerTile(tile);
+	const swampTile = isSwampTile(tile);
+
+	switch (map.type) {
+		case MapType.Cave: {
+			if (sewerTile) {
+				return splashRadioactive;
+			}
+			break;
+		}
+		case MapType.Sewers: {
+			return splashSewer;
+		}
+	}
+	return swampTile ? splashSwamp : splash;
+}
+
 export function updateEntities(game: PonyTownGame, gameTime: number, delta: number, safe: boolean) {
 	TIMING && timeStart('updateEntities');
 
-	const map = game.map;
+	const map = game[symGameMap];
 
 	for (const entity of map.entitiesMoving) {
 		updatePosition(entity, delta, map);
@@ -715,20 +751,15 @@ export function updateEntities(game: PonyTownGame, gameTime: number, delta: numb
 			//pony.swimming = !isPonyFlying(pony) && !!pickAnyEntities(map, point(pony.x, pony.y)).length && isInWaterAt(map, pony.x, pony.y, PONY_IN_WATER_HEIGHT, false);
 
 			if (wasSwimming !== pony.swimming) {
-				const tile = getTile(map, pony.x, pony.y);
-				const sewerTile = isSewerTile(tile);
-				const swampTile = isSwampTile(tile);
-				let waterSplash = splash;
-				if (sewerTile) {
-					waterSplash = splashSewer;
-				} else if (swampTile) {
-					waterSplash = map.type === MapType.Cave ? splashRadioactive : splashSwamp;
-				}
-
+				const splashEffect = waterSplash(map, pony.x, pony.y);
 				if (isFlyingDown(pony.animator.state)) {
-					setTimeout(() => playEffect(game, pony, waterSplash.type), 400);
+					setTimeout(() => {
+						if (pony.swimming) {
+							playEffect(game, pony, splashEffect.type);
+						}
+					}, 400);
 				} else {
-					playEffect(game, pony, waterSplash.type);
+					playEffect(game, pony, splashEffect.type);
 				}
 			}
 		} else if (entity.update !== undefined) {
@@ -779,6 +810,22 @@ export function updateEntities(game: PonyTownGame, gameTime: number, delta: numb
 		}
 	}
 
+	for (let i = map.entitiesWithHealth.length - 1; i >= 0; i--) {
+		const entity = map.entitiesWithHealth[i];
+		const healthBar = entity.healthBar!;
+		healthBar.time += delta * 2;
+		if (healthBar.time > 10) {
+			entity.healthBar!.diff = 0;
+			map.entitiesWithHealth.splice(i, 1);
+		}
+		for (let j = healthBar.numbers.length - 1; j >= 0; j--) {
+			healthBar.numbers[j].time += delta * 25;
+			if (healthBar.numbers[j]!.time > 50) {
+				healthBar.numbers.splice(j, 1);
+			}
+		}
+	}
+
 	TIMING && timeEnd();
 }
 
@@ -814,7 +861,7 @@ export function ensureAllVisiblePoniesAreDecoded(map: WorldMap, camera: Camera, 
 	}
 
 	map.poniesToDecode = poniesToDecode.filter((pony, i) => {
-		if (pony.palettePonyInfo !== undefined) {
+		if (pony[symPalettePonyInfo] !== undefined) {
 			return false;
 		} else if (decode.has(i)) {
 			ensurePonyInfoDecoded(pony);

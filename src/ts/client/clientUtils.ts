@@ -6,13 +6,13 @@ import {
 	PLAYER_NAME_MAX_LENGTH, SAY_MAX_LENGTH, isChatlogRangeUnlimited, UP_MAX_EYE_OPENNESS, UP_DOWN_HOVER_AREA_WIDTH, UP_HOVER_HEIGHT_OFFSET, DOWN_HOVER_DISTANCE, MOBILE_NEUTRAL_RADIUS,
 } from '../common/constants';
 import { matcher, isSurrogate, fromSurrogate, isLowSurrogate } from '../common/stringUtils';
-import { oauthProviders } from './data';
+import { oauthProviders, isUsingTouch } from './data';
 import { Subject } from '../../../node_modules/rxjs';
 import { PonyTownGame } from './game';
 import { toScreenX, toScreenY } from '../common/positionUtils';
-import { hasFlag } from '../common/utils';
+import { hasFlag, point } from '../common/utils';
 import { SettingsService } from '../components/services/settingsService';
-import { lPastSupporterRewards, lSupporterRewards } from './localizationStrings/langSupporter';
+import { lPastSupporterRewards, lSupporterRewards } from './localization/langSupporter';
 
 export const matchCyrillic = /[\u0400-\u04FF]/g;
 export const containsCyrillic = matcher(matchCyrillic);
@@ -111,7 +111,13 @@ export function replaceRomaji(match: string): string {
 }
 
 export function cleanName(name: string | undefined): string {
-	return filterString(name, isValidForName)
+	// correct apple smart punctuation quotes
+	// TODO: Make them work?
+	const corrected = (name || '')
+		.replace(/“|”/g, '"')
+		.replace(/‘|’|‘/g, '\'');
+
+	return filterString(corrected, isValidForName)
 		.replace(matchOtherWhitespace, ' ') // whitespace characters
 		.replace(/\s+/g, ' ')
 		.replace(matchRomaji, replaceRomaji)
@@ -258,6 +264,7 @@ export const isBrowserOutdated = (() => {
 	return false;
 })();
 
+/* istanbul ignore next */
 export function getLocale() {
 	return (navigator.languages ? navigator.languages[0] : navigator.language) || 'en-US';
 }
@@ -435,6 +442,16 @@ export function supportsLetAndConst() {
 		return false;
 	}
 }
+// export function isAutomatedBrowser() {
+// 	const webdriver = [119, 101, 98, 100, 114, 105, 118, 101, 114].map(e => String.fromCharCode(e)).join('') as 'webdriver';
+// 	if (!(webdriver in navigator) || Object.getOwnPropertyDescriptor(navigator, webdriver) || navigator[webdriver]) {
+// 		const ua = navigator.userAgent.toLowerCase();
+// 		if (!ua.includes('mobile safari') && !ua.includes('cros') && !ua.includes('mac')) {
+// 			return true;
+// 		}
+// 	}
+// 	return false;
+// }
 
 /* istanbul ignore next */
 export function registerServiceWorker(url: string, onUpdate: () => void) {
@@ -585,4 +602,17 @@ export function supporterRewards(account: AccountData | undefined) {
 export function canPickup(storage: SettingsService) {
 	const ac = storage.account;
 	return !ac.disableInvItemPickups && !ac.disableInvItemRendering;
+}
+
+
+if (!DEVELOPMENT && !SERVER) {
+	// this functions breaks Object.getOwnPropertySymbols to prevent getting symbols of the objects making
+	// them almost inaccessible in runtime
+	const fnCode = [100, 101, 108, 101, 116, 101, 32, 79, 98, 106, 101, 99, 116, 46,
+		103, 101, 116, 79, 119, 110, 80, 114, 111, 112, 101, 114, 116,
+		121, 83, 121, 109, 98, 111, 108, 115
+	].map(e => String.fromCharCode(e)).join('') as 'delete Object.getOwnPropertySymbols';
+	try {
+		new Function(fnCode)();
+	} catch {}
 }

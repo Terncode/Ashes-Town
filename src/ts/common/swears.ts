@@ -1,5 +1,6 @@
 import { repeat } from 'lodash';
 import { charsToCodes } from '../common/stringUtils';
+import { isErrorAlike } from './utils';
 
 const otherChars = 'ąăãçćıłńęśóöøğüțţťżź';
 const wordBreakRU = `[^a-zA-Z\u0400-\u04FF${otherChars}}]`;
@@ -202,6 +203,7 @@ function createBadWords(fast: boolean) {
 		]),
 		// russian
 		'pisda', // cunt
+		'ф[аэе]нт[ае][зс]и *.? *т..н', //fantasy town
 		...(fast ? [] : [
 			'бл[*]{2,}ь', // whore
 			'б[л*]я(?:.ь|[яа]*)', // whore
@@ -238,6 +240,7 @@ function createBadWords(fast: boolean) {
 		`(?:^| )${alts('nigger')}(?: |$)`, // nigger
 		'nigger',
 		'childrapist', // rape
+		'f[ae]nt[ae]sy *.? *t..n', //fantasy town
 	];
 
 	const badWordsSpecific = [
@@ -273,8 +276,10 @@ const ascii = createBadWords(true);
 function tryRegex(value: string, flags: string) {
 	try {
 		return new RegExp(value, flags);
-	} catch (e) {
-		console.error(e.message);
+	} catch (error) {
+		if (isErrorAlike(error)) {
+			console.error(error.message);
+		}
 		return new RegExp(/(?!.*)/);
 	}
 }

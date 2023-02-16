@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { faTimes } from '../../../client/icons';
 import { InstallService } from '../../services/installService';
-import { isMobile } from '../../../client/data';
+import { isUsingTouch } from '../../../client/data';
 
 @Component({
 	selector: 'install-button',
@@ -16,7 +16,7 @@ export class InstallButton {
 		return false;
 	}
 	get isMobile() {
-		return isMobile;
+		return isUsingTouch;
 	}
 	install() {
 		this.installService.install();

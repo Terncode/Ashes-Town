@@ -6,11 +6,12 @@ import { MessageType, CreateEntityMethod, EntityState, setAnimationToEntityState
 import { World } from './world';
 import * as entities from '../common/entities';
 import { setEntityName, updateEntityState } from './entityUtils';
-import { hasFlag, repeat, SelfCleaningStringSet } from '../common/utils';
+import { hasFlag, repeat } from '../common/utils';
 import { getTradeEntity } from './tradeItems';
 import { holdableMap } from '../common/inventory';
 import { lPickupCoolDownMessage, lYouHaveToDropItemBefPick } from './langServer';
 import { FREE_ITEMS_COOLDOWN } from '../common/constants';
+import { SelfCleaningSet } from '../common/utilClasses';
 
 export function validateItem(type: number) {
 	const trade = getTradeEntity(type);
@@ -52,7 +53,7 @@ export function createCoolDownGive(type: number, message?: string) {
 	if (fn)
 		return fn;
 
-	const users = new SelfCleaningStringSet(FREE_ITEMS_COOLDOWN);
+	const users = new SelfCleaningSet<string>(FREE_ITEMS_COOLDOWN);
 	validateItem(type);
 
 	const method = (e: ServerEntity, client: IClient) => {
@@ -253,7 +254,7 @@ export function createWallMaker(
 
 
 export function createHoverVoid(world: World, map: ServerMap) {
-	if(DEVELOPMENT) {
+	if (DEVELOPMENT) {
 		return createWallMaker(world, map, 1, [
 			entities.sewersVoidDev,
 		], [
@@ -271,11 +272,9 @@ export function createHoverVoid(world: World, map: ServerMap) {
 
 export function createParkFenceMaker(world: World, map: ServerMap) {
 	return createFenceMaker(world, map, 1, [
-		//		...repeat(2, entities.woodenFencePole1),
-		//		...repeat(2, entities.woodenFencePole2),
-		//		...repeat(2, entities.woodenFencePole3),
-		//		...repeat(2, entities.woodenFencePole4),
-		entities.parkFencePole1,
+		...repeat(7, entities.parkFencePole1),
+		...repeat(4, entities.parkFencePole3),
+		entities.parkFencePole2,
 	], [
 		...repeat(1, entities.parkFenceBeamH2),
 		...repeat(1, entities.parkFenceBeamH3),

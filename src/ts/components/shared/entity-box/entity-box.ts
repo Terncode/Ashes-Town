@@ -1,4 +1,4 @@
-import {	AfterViewInit, Component, ElementRef, Input, ViewChild } from '@angular/core';
+import {	AfterViewInit, Component, ElementRef, Input, OnChanges, SimpleChanges, ViewChild } from '@angular/core';
 import { disableImageSmoothing } from '../../../client/canvasUtils';
 import { PonyTownGame } from '../../../client/game';
 import { createAnEntity, item } from '../../../common/entities';
@@ -16,16 +16,25 @@ import { PONY_TYPE } from '../../../common/constants';
 	templateUrl: 'entity-box.pug',
 	styleUrls: ['entity-box.scss'],
 })
-export class EntityBox implements AfterViewInit {
+export class EntityBox implements AfterViewInit, OnChanges {
 	@ViewChild('canvas', { static: true }) canvasRef!: ElementRef<HTMLCanvasElement>;
 	@Input() type = 0;
 	@Input() size = 128;
 	@Input() resize = 1;
 	@Input() background: string | undefined;
-
+	private _type = -1;
 	constructor(private game: PonyTownGame) {}
+	ngOnChanges(_changes: SimpleChanges): void {
+		if (this._type !== -1) {
+			this.drawAuto();
+		}
+	}
 	ngAfterViewInit() {
-		if (this.type !== 0 && this.type !== item.type && this.type !== PONY_TYPE) {
+		this.drawAuto();
+	}
+	drawAuto() {
+		if (this.type !== this._type && this.type !== 0 && this.type !== item.type && this.type !== PONY_TYPE) {
+			this._type = this.type;
 			if (!this.resize || this.resize === 1) {
 				this.draw();
 			} else {
@@ -36,7 +45,6 @@ export class EntityBox implements AfterViewInit {
 	draw(canvas?: HTMLCanvasElement, drawBackground = true) {
 		canvas = canvas || this.canvas;
 		const context = canvas.getContext('2d');
-
 		if (!context)
 			return;
 
@@ -57,7 +65,9 @@ export class EntityBox implements AfterViewInit {
 			context.fillStyle = this.background;
 			context.fillRect(0, 0, canvas.width, canvas.height);
 		}
+
 		context.drawImage(buffer, 0, 0);
+		context.restore();
 	}
 	drawUpscaled() {
 		const context = this.canvas.getContext('2d');

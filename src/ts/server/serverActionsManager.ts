@@ -33,6 +33,7 @@ import { config } from './config';
 import { parseSeason, parseHoliday } from '../common/utils';
 import { MoneyTransferService } from './services/moneyTransferService';
 import { FreezeService } from './services/freezeService';
+import { PlayerTradeService } from './services/playerTradeService';
 
 async function refreshSettings(account: IAccount) {
 	const a = await Account.findOne({ _id: account._id }, 'settings').exec();
@@ -47,16 +48,19 @@ export function createServerActionsFactory(
 ) {
 	const reportInviteLimitFunc = reportInviteLimit(reportInviteLimitAccount, `Party invite limit`);
 	const reportFriendLimitFunc = reportInviteLimit(reportFriendLimitAccount, `Friend request limit`);
+	const moneyTransferLimitFunc = reportInviteLimit(reportFriendLimitAccount, `Caps request limit`);
+	const tradeLimitFunc = reportInviteLimit(reportFriendLimitAccount, `Trade request limit`);
 	const notifications = new NotificationService();
 	const party = new PartyService(notifications, reportInviteLimitFunc);
-	const moneyTransfer = new MoneyTransferService(notifications, reportInviteLimitFunc);
+	const moneyTransfer = new MoneyTransferService(notifications, moneyTransferLimitFunc);
+	const playerTradeService = new PlayerTradeService(notifications, tradeLimitFunc);
 	const supporterInvites = new SupporterInvitesService(SupporterInvite, notifications, log);
 	const friends = new FriendsService(notifications, reportFriendLimitFunc);
 	let world: World;
 	const hiding = new HidingService(UNHIDE_TIMEOUT, notifications, accountId => findClientByAccountId(world, accountId), log);
 	const ignorePlayer = createIgnorePlayer(updateAccount);
 	const freezeService = new FreezeService(notifications, hiding, ignorePlayer, () => world);
-	world = new World(server, party, friends, hiding, freezeService, notifications, getSettings, liveSettings, socketStats);
+	world = new World(server, party, friends, hiding, freezeService, playerTradeService, notifications, getSettings, liveSettings, socketStats);
 	const spamCounter = new CounterService<string>(2 * HOUR);
 	const rapidCounter = new CounterService<number>(1 * MINUTE);
 	const swearsCounter = new CounterService<string>(2 * HOUR);
@@ -114,7 +118,7 @@ export function createServerActionsFactory(
 		createClientAndPony(client, friendIds, hideIds, server, world);
 
 		return new ServerActions(
-			client, world, notifications, party, supporterInvites, itemsService, moneyTransfer, freezeService, getSettings, server, say, move, hiding,
+			client, world, notifications, party, supporterInvites, itemsService, playerTradeService, moneyTransfer, freezeService, getSettings, server, say, move, hiding,
 			accountService, ignorePlayer, findClientByEntityId, friends
 		);
 	}

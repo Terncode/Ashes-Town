@@ -23,6 +23,10 @@ export const PONY_SPEED_TROT = 4; // tiles per sec
 export const PONY_SPEED_WALK = 1.75; // tiles per sec
 export const PONY_IN_WATER_HEIGHT = -0.25;
 
+export const TRADE_SLOTS = 8;
+
+export const NEXT_WATER_DAMAGE = SECOND;
+
 export const SAYS_TIME_MIN = 5; // sec
 export const SAYS_TIME_MAX = 8; // sec
 
@@ -86,17 +90,20 @@ export const UNHIDE_TIMEOUT = HOUR;
 export const MIN_HIDE_TIME = HOUR;
 export const MAX_HIDE_TIME = 10 * DAY;
 
-export const SWAP_TIMEOUT = 1000;
+export const SWAP_TIMEOUT = SECOND * 2;
 export const MAP_LOAD_SAVE_TIMEOUT = 5000;
 
 export const HIDES_PER_PAGE = 20;
+export const RESPAWN_TIME = SECOND * 5;
+export const AFK_DEAD_TIMEOUT = MINUTE;
+export const PING = SECOND * 7;
 
 export const INVENTORY_ROW_SIZE = 12;
 export const SUPPORTED_INV_ROWS = {
 	default: 2,
 	supporter1: 3,
 	supporter2: 4,
-	supporter3: 5,
+	supporter3: 5, // NOTE: update inventory encoder
 };
 
 export const INV_DEFAULT_STACK = 1;
@@ -150,6 +157,9 @@ export const tileElevation = 20; // 24;
 export const REGION_SIZE = 8; // in tiles
 export const REGION_WIDTH = REGION_SIZE * tileWidth;
 export const REGION_HEIGHT = REGION_SIZE * tileHeight;
+export const HEALTH_DAMAGE_COOLDOWN = SECOND * 12;
+export const HEALTH_HEAL_TIMER = SECOND * 4;
+export const HEALTH_HEAL_RANDOM = [/* min */2,/* max */ 4];
 export const REGION_BORDER = 1; // in tiles
 export const TILES_RESTORE_MIN_SEC = 8; // max: TILES_RESTORE_MAX_SEC - 1
 export const TILES_RESTORE_MAX_SEC = 15; // max: 255
@@ -168,7 +178,9 @@ export const MAX_GHOSTING = 10;
 export const EDITOR_SELECTION_SENSITIVITY = 2;
 export const MAX_EDITOR_BRUSH_SIZE = 2;
 export const WATER_SURFACE_DEPTH = 2;
-export const MAX_MONEY_TRANSFER = 100;
+export const MAX_MONEY_TRANSFER = 10000;
+export const MAX_HEALTH = 100;
+export const KILL_DISTANCE = 1.5;
 
 export const TIMEOUTS = [
 	{ value: MINUTE * 10, label: '10 minutes' },
@@ -217,6 +229,22 @@ export const MONTH_NAMES_EN = [
 	'December',
 ];
 
+//TODO add as locale
+export const MONTH_NAMES_RU = [
+	'Январь',
+	'Февраль ',
+	'Март',
+	'Апрель',
+	'Май',
+	'Июнь',
+	'Июль',
+	'Август',
+	'Сентябрь',
+	'Октябрь',
+	'Ноябрь',
+	'Декабрь',
+];
+
 export const OFFLINE_PONY = 'FAKVlZUvLy82QIxojQAn4ADAAYQBQQGCA4ACCIiiKCA=';
 export const SUPPORTER_PONY = 'IAfz9PUFLUnapSD/1wD5aFT/////+e5jAKgpgAJGQlYAIFySAAYABrhnrdCeWGH2ATwBwSgkugAGqFtQtqFtQACA';
 export const DISCORD_PONY = 'IA1yidplAf/U7f/u+P/09vfb8P/h8v8sLjIgIiUvMTY2OT+Xp+Fpa3RnkJBBGIE1ABP/gAHAAPQKANFQ/0xUA2V2P+CKgG6I5/wQDAogCM4ARRgBOKAKogULmfANAXM3f4AkcziCGvz/gNAN0A0N0N0NAN0A0A==';
@@ -261,5 +289,11 @@ export const PARTY_MAP_HOUSE_LIMITS = {
 	supporter2: 325,
 	supporter3: 400,
 };
+
+export const MOVING = {
+	walk: 0.15,
+	trot: 0.4,
+	sprint: 0.9
+} ;
 
 export const TOSDate = 'June 11, 2021';

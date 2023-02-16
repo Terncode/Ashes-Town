@@ -1,16 +1,16 @@
 import { getWriterBuffer } from 'ag-sockets';
-import { remove, compact } from 'lodash';
+import { compact } from 'lodash';
 import {
 	TileType, WorldState, Season, Holiday, WorldStateFlags, LeaveReason, NotificationFlags, UpdateFlags, Action, counterNow, Weather, WallType, Rect
 } from '../common/interfaces';
-import { removeItem, distance, clamp, randomPoint, includes, fromNow, attachDebugMethod } from '../common/utils';
+import { distance, clamp, randomPoint, includes, fromNow, attachDebugMethod, } from '../common/utils';
 import { HOUR_LENGTH, DAY_LENGTH } from '../common/timeUtils';
 import {
 	AFK_TIMEOUT, MAP_DISCARD_TIMEOUT, JOINS_PER_UPDATE, REMOVE_INTERVAL, REMOVE_TIMEOUT,
-	MAP_SWITCHES_PER_UPDATE, MINUTE, SERVER_FPS, HOUR
+	MAP_SWITCHES_PER_UPDATE, MINUTE, SERVER_FPS, HOUR, HEALTH_DAMAGE_COOLDOWN, HEALTH_HEAL_TIMER, MAX_HEALTH, HEALTH_HEAL_RANDOM, AFK_DEAD_TIMEOUT, NEXT_WATER_DAMAGE
 } from '../common/constants';
 import {
-	IClient, ServerEntity, Controller, GetSettings, ServerNotification, SocketStats, ServerMap, MapUsage
+	IClient, ServerEntity, Controller, GetSettings, ServerNotification, SocketStats, ServerMap, MapUsage, MapIdPublic, MapId
 } from './serverInterfaces';
 import { isTileLocked, getMapInfo, setTile, hasAnyClients, createMinimap, loadMap, setMapLimits, addLightToLightController, removeLightFromLightController } from './serverMap';
 import { getModInfo } from './accountUtils';
@@ -22,7 +22,7 @@ import { fixPosition, updateEntity, pushRemoveEntityToClient, pushUpdateEntityTo
 import { isBanned, isShadowed } from '../common/adminUtils';
 import {
 	createAndUpdateCharacterState, setEntityExpression, reloadFriends, updateEntityPlayerState, resetClientUpdates,
-	isMutedOrShadowed, decreasesDrunk, applyDrunkExpression, bindMapUndoRedo, setDrunkAndState, removeMintAltEffect, addMintAltEffect, removeTheFence
+	isMutedOrShadowed, decreasesDrunk, applyDrunkExpression, bindMapUndoRedo, setDrunkAndState, removeMintAltEffect, addMintAltEffect, removeTheFence, killPlayer
 } from './playerUtils';
 import {
 	sparseRegionUpdate, addToRegion, removeFromRegion, unsubscribeFromOutOfRangeRegions,
@@ -61,7 +61,14 @@ import { WallController } from './controllers/wallController';
 import { FreezeService } from './services/freezeService';
 import { InventoriesHandler } from './inventoriesHandler';
 import { correctedClientInventory } from './inventoryServerUtils';
-import { DefinedLocalization } from '../common/localization';
+import { lDeathDrowned, lDeathRadioActive, lShrunkInventory } from './localization/langMisc';
+import { isFlying } from '../common/entityUtils';
+import { random } from '../lodash';
+import { isWalkable } from '../common/walkable';
+import { AIcontroller } from './controllers/aiController';
+import { PlayerTradeService } from './services/playerTradeService';
+import { ClientsMapper } from './serverUtils';
+import { WeatherController } from './controllers';
 
 interface MapSwitch {
 	map: ServerMap;
@@ -77,30 +84,32 @@ interface ReservedID {
 
 const MAP_SOFT_LIMIT = 10000;
 
-const shrunkInventory = DefinedLocalization.define({
-	default: 'You have lost your supporter inventory slots, removing any item from them will shrink your inventory.',
-	ru: 'Вы потеряли свои саппортерские слоты инвентаря, удаление предметов из дополнительных слотов приведёт к уменьшению вашего инвентаря.'
-});
+
+type MapDef = {
+	[key in Exclude<MapIdPublic, ''>]: ServerMap;
+};
+
 
 export class World {
 	season = Season.Summer;
 	holiday = Holiday.None;
 	maps: ServerMap[] = [];
 	controllers: Controller[] = [];
+	publicMaps: MapDef = {} as MapDef;
 	options = {
 		restoreTerrain: !DEVELOPMENT,
 	};
-	clients: IClient[] = [];
-	clientsByAccount = new Map<string, IClient>();
-	joinQueue: IClient[] = [];
+	activeClients = new ClientsMapper();
+	joinQueue = new ClientsMapper();
 	mapSwitchQueue: MapSwitch[] = [];
 	now = 0;
 	start = 0;
 	inventories: InventoriesHandler;
 	// mapPools = new Map<string, Pool<ServerMap>>();
 	private maxId = 0 >>> 0;
-	offlineClients: IClient[] = []; // TODO: Optimize....
-	private baseTime = 0;
+	offlineClients = new ClientsMapper(true);
+	baseTime = 0;
+	aiController = new AIcontroller();
 	private entityById = new Map<number, ServerEntity>();
 	private reservedIds = new Map<number, string>();
 	private reservedIdsByKey = new Map<string, ReservedID>();
@@ -110,6 +119,7 @@ export class World {
 		private readonly friendsService: FriendsService,
 		public readonly hidingService: HidingService,
 		public readonly freezeService: FreezeService,
+		public readonly playerTradeService: PlayerTradeService,
 		private readonly notifications: NotificationService,
 		private readonly getSettings: GetSettings,
 		private readonly liveSettings: ServerLiveSettings,
@@ -151,7 +161,7 @@ export class World {
 		this.baseTime = newBaseTime;
 		this.updateWorldState();
 	}
-	setWeather(weather: Weather) {
+	setWeather(weather: Weather, lock = false) {
 		this.maps.forEach(map => {
 			const cloudControllers = map.controllers.filter(c => c instanceof CloudController) as CloudController[];
 			cloudControllers.forEach(cloudController => {
@@ -172,6 +182,23 @@ export class World {
 				});
 			});
 		});
+		const weatherController = this.controllers.find(c => c instanceof WeatherController) as WeatherController;
+		if (weatherController) {
+			if (lock) {
+				weatherController.suspend();
+			} else {
+				weatherController.resume();
+			}
+		}
+	}
+	unfreezeTimeInstant(time?: number) {
+		if (this.frozenTime) {
+			this.frozenTime = undefined;
+			if (time) {
+				this.baseTime = time;
+			}
+			this.updateWorldState(true);
+		}
 	}
 	setTile(map: ServerMap, x: number, y: number, type: TileType) {
 		if (!BETA && map.tilesLocked)
@@ -213,11 +240,11 @@ export class World {
 			}
 		}
 	}
-	private updateWorldState() {
+	private updateWorldState(instant = false) {
 		const state = this.getState();
 
-		for (const client of this.clients) {
-			client.worldState(state, false);
+		for (const client of this.activeClients.clients) {
+			client.worldState(state, instant);
 		}
 	}
 	getEntityById(id: number) {
@@ -230,13 +257,13 @@ export class World {
 
 		return this.maxId;
 	}
-	addEntity(entity: ServerEntity, map: ServerMap) {
+	addEntity(entity: ServerEntity, map: ServerMap, deadClient = false) {
 		if (DEVELOPMENT) {
 			if (entity.update) {
 				console.error('Entity update() method is only for client-side use');
 			}
 
-			if (entity.id && this.entityById.has(entity.id)) {
+			if (entity.id && this.entityById.has(entity.id) && !deadClient) {
 				console.error(`Entity already added to the world ${getEntityTypeName(entity.type)} [${entity.id}]`);
 			}
 		}
@@ -290,44 +317,8 @@ export class World {
 	getMainMap() {
 		return this.maps[0];
 	}
-
-	getCopyMainMap() {
-		return this.maps.find(v => v.id === 'secondmap')!;
-	}
-
-	getCaveMap() {
-		return this.maps.find(v => v.id === 'cave')!;
-	}
-
-	getSewersMap() {
-		return this.maps.find(v => v.id === 'sewers')!;
-	}
-
-	getStableMap() {
-		return this.maps.find(v => v.id === 'stable')!;
-	}
-
-	getStable2Map() {
-		return this.maps.find(v => v.id === 'stable2')!;
-	}
-	
-	getStable3Map() {
-		return this.maps.find(v => v.id === 'stable3')!;
-	}
-	getStable4Map() {
-		return this.maps.find(v => v.id === 'stable4')!;
-	}
-
-	getMisc2Map() {
-		return this.maps.find(v => v.id === 'mischouseinterior2')!;
-	}
-
-	getMisc3Map() {
-		return this.maps.find(v => v.id === 'mischouseinterior3')!;
-	}
-
-	getJailMap() {
-		return this.maps.find(v => v.id === 'jailMap')!;
+	getPublicMap(mapType:MapIdPublic) {
+		return this.publicMaps[mapType];
 	}
 
 	switchToMap(client: IClient, map: ServerMap, x: number, y: number) {
@@ -342,8 +333,6 @@ export class World {
 		}
 
 		this.mapSwitchQueue.push({ client, map, x, y });
-
-		client.map.clientCount--;
 		client.isSwitchingMap = true;
 		client.mapUndo = undefined;
 		client.pony.vx = 0;
@@ -364,7 +353,9 @@ export class World {
 		resetClientUpdates(client);
 
 		client.mapState(getMapInfo(map), map.state);
+		client.map.clientCount--;
 		client.map = map;
+		client.map.clientCount++;
 		client.pony.x = x;
 		client.pony.y = y;
 		client.safeX = x;
@@ -377,13 +368,12 @@ export class World {
 		client.lastCameraW = 0;
 		client.lastCameraH = 0;
 		client.isSwitchingMap = false;
-		client.map.clientCount++;
 		bindMapUndoRedo(client, map, !!this.server.flags.editor);
 
 		addToRegion(client.pony, getRegionGlobal(map, x, y), map);
 		fixPosition(client.pony, map, x, y, true);
 		this.freezeService.clientConnectOrMapChange(client);
-		client.reporter.systemLog(`Switched map to [${client.map.id || 'main'}]`);
+		client.reporter.systemLog(`Switched map to [${client.map.id}]`);
 	}
 	// main
 	initialize(now: number) {
@@ -464,7 +454,7 @@ export class World {
 		timingEnd();
 
 		timingStart('updateCamera + updateSubscriptions');
-		for (const client of this.clients) {
+		for (const client of this.activeClients.clients) {
 			if (updateClientCamera(client)) {
 				unsubscribeFromOutOfRangeRegions(client);
 				subscribeToRegionsInRange(client);
@@ -497,7 +487,7 @@ export class World {
 		timingEnd();
 
 		timingStart('timeoutEntityExpression + inTheAirDelay');
-		for (const client of this.clients) {
+		for (const client of this.activeClients.clients) {
 			// timeout expressions
 			if (client.pony.exprTimeout && client.pony.exprTimeout < now) {
 				setEntityExpression(client.pony, undefined); // NOTE: creates updates
@@ -519,14 +509,29 @@ export class World {
 			} else if (client.mintAlsTimeout !== undefined) {
 				client.mintAlsTimeout--;
 			}
-			if (client.death !== undefined && client.death.time  <= 0) {
-				client.map = this.getMainMap();
-				this.resetToSpawn(client);
-				this.kick(client, client.death.reason, client.death.leaveReason);
-			} else if (client.death !== undefined) {
-				client.death.time--;
-			}
 
+			if (!client.dead) {
+				const h = client.health.current;
+				if ((client.map === this.publicMaps.cave || client.map === this.publicMaps.sewers) && client.lastWaterDamage < now) {
+					const tile = getTile(client.map, client.pony.x, client.pony.y);
+					const inWater = tile === TileType.SewerWater || tile === TileType.SwampWater;
+					const inRadioActive = tile === TileType.SwampWater;
+					const inWalkable = isWalkable(client.pony.x, client.pony.y, client.map);
+					if (inWater && !inWalkable && !isFlying(client.pony)) {
+						client.lastWaterDamage = now + NEXT_WATER_DAMAGE;
+						const newHealth = h - 1;
+						if (newHealth <= 0) {
+							killPlayer(client, inRadioActive ? lDeathRadioActive : lDeathDrowned);
+						} else {
+							client.health.set(newHealth);
+						}
+					}
+				}
+				if (h < MAX_HEALTH && ((now - client.health.lastTakenDamage) > HEALTH_DAMAGE_COOLDOWN) && ((now - client.health.lastUpdate) > HEALTH_HEAL_TIMER)) {
+					client.health.set(h + random(HEALTH_HEAL_RANDOM[0], HEALTH_HEAL_RANDOM[1]));
+				}
+
+			}
 		}
 		timingEnd();
 
@@ -544,7 +549,7 @@ export class World {
 		let totalSays = 0;
 
 		timingStart(`send updates`);
-		for (const client of this.clients) {
+		for (const client of this.activeClients.clients) {
 			const { updateQueue, regionUpdates, saysQueue, unsubscribes, subscribes } = client;
 			const updateBuffer = updateQueue.offset ? getWriterBuffer(updateQueue) : null;
 			const total = updateQueue.offset + regionUpdates.length + saysQueue.length + unsubscribes.length + subscribes.length;
@@ -569,20 +574,20 @@ export class World {
 
 		timingStart('joinQueuedClients');
 		if (Date.now() < (started + (1000 / SERVER_FPS))) {
-			for (let i = 0; i < JOINS_PER_UPDATE && this.joinQueue.length > 0; i++) {
+			for (let i = 0; i < JOINS_PER_UPDATE && this.joinQueue.clients.length > 0; i++) {
 				this.joinClientToWorld(this.joinQueue.shift()!); // NOTE: creates adds
 			}
 		}
 		timingEnd();
 
 		timingStart(`cleanupOfflineClients`);
-		this.cleanupOfflineClients();
+		this.cleanupOfflineClients(now);
 		timingEnd();
 
 		timingEnd();
 
 		const { sent, received, sentPackets, receivedPackets } = this.socketStats.stats();
-		updateWorldPerfStats(statsStart, this.clients.length, movingEntities, regionsCount, mapsCount, this.joinQueue.length,
+		updateWorldPerfStats(statsStart, this.activeClients.clients.length, movingEntities, regionsCount, mapsCount, this.joinQueue.clients.length,
 			controllersCount, clientsWithAdds, clientsWithUpdates, clientsWithSays, totalSays,
 			sent, received, sentPackets, receivedPackets);
 	}
@@ -614,16 +619,22 @@ export class World {
 		timingEnd();
 
 		timingStart('kick afk clients');
-		for (const client of this.clients) {
-			if ((now - client.lastPacket) > this.getClientAfkTimeout(client)) {
+		for (const client of this.activeClients.clients) {
+			if (client.dead && now - client.dead > AFK_DEAD_TIMEOUT) {
+				client.map.clientCount--;
+				client.map = this.publicMaps.main;
+				client.map.clientCount++;
+				this.resetToSpawn(client);
+				this.kick(client, 'afk on death screen');
+			} else 	if ((now - client.lastPacket) > this.getClientAfkTimeout(client) /*&& client.mod < RoleState.Op*/) {
 				this.kick(client, 'afk');
 			}
 		}
 		timingEnd();
 
 		timingStart('send queue status (join)');
-		for (let i = 0; i < this.joinQueue.length; i++) {
-			this.joinQueue[i].queue(i + 1);
+		for (let i = 0; i < this.joinQueue.clients.length; i++) {
+			this.joinQueue.clients[i].queue(i + 1);
 		}
 		timingEnd();
 
@@ -714,15 +725,22 @@ export class World {
 		return AFK_TIMEOUT.default;
 	}
 	// clients
-	private lastCleanup = 0;
-	private cleanupOfflineClients() {
-		const now = Date.now();
+	private lastOfflineCleanup = 0;
+	private cleanupOfflineClients(now: number) {
+		if ((now - this.lastOfflineCleanup) > REMOVE_INTERVAL) {
 
-		if ((now - this.lastCleanup) > REMOVE_INTERVAL) {
-			this.lastCleanup = now;
+			this.lastOfflineCleanup = now;
 			const removeFrom = now - REMOVE_TIMEOUT;
-
-			remove(this.offlineClients, c => c.offline && !c.party && c.offlineAt && c.offlineAt.getTime() < removeFrom);
+			const removes: IClient[] = [];
+			for (let i = 0; i < this.offlineClients.clients.length; i++) {
+				const c = this.offlineClients.clients[i];
+				if (c.offline && !c.party && c.offlineAt && c.offlineAt.getTime() < removeFrom) {
+					removes.push(c);
+				}
+			}
+			for (let i = 0; i < removes.length; i++) {
+				this.offlineClients.removeClient(removes[i]);
+			}
 		}
 	}
 	joinClientToQueue(client: IClient) {
@@ -731,32 +749,29 @@ export class World {
 			client.disconnect(false, true);
 			return;
 		}
-
-		const { tokenId } = client;
-
-		function findClientsToKick(clients: IClient[]) {
-			return clients.filter(c => c.tokenId === tokenId);
-		}
+		const tokenId = client.tokenId;
+		const accountId = client.accountId;
 
 		const clientsToKick = [
-			...findClientsToKick(this.clients),
-			...findClientsToKick(this.joinQueue),
+			this.activeClients.getClientByTokenId(tokenId!), this.activeClients.getClientByAccountId(accountId),
+			this.joinQueue.getClientByTokenId(tokenId!), this.joinQueue.getClientByAccountId(accountId)
 		];
 
 		for (const client of clientsToKick) {
-			const reason = client.tokenId === tokenId ? 'kicked [joining again]' : 'kicked [alone on ip]';
-			this.kick(client, reason, LeaveReason.None, true);
+			if (client) {
+				const reason = client.tokenId === tokenId ? 'kicked [joining again]' : 'kicked [alone on ip]';
+				this.kick(client, reason, LeaveReason.None, true);
+			}
 		}
 
 		// TODO: wait for all clients to be kicked before adding to the queue
 		//       another queue before joinQueue
-
-		this.joinQueue.push(client);
+		this.joinQueue.pushClient(client);
 	}
 	joinClientToWorld(client: IClient) {
 		timingStart('joinClientToWorld()');
 
-		const key = `${client.accountId}:${client.characterId}`;
+		const key = this.getReserveKey(client);
 		const reserved = this.reservedIdsByKey.get(key);
 
 		if (reserved) {
@@ -769,12 +784,11 @@ export class World {
 
 		client.myEntity(client.pony.id, client.characterName, client.character.info!, client.characterId, client.pony.crc || 0);
 
-		this.clients.push(client);
-		this.clientsByAccount.set(client.accountId, client);
+		this.activeClients.pushClient(client);
 		this.partyService.clientConnected(client);
 		this.hidingService.connected(client);
 
-		let map = findOrCreateMapForClient(this, client.characterState.map || '', client);
+		let map = findOrCreateMapForClient(this, (client.characterState.map as MapId) || 'main', client);
 		if (!map) {
 			map = this.getMainMap();
 			const { x, y } = randomPoint(map.spawnArea);
@@ -783,7 +797,7 @@ export class World {
 		}
 
 		bindMapUndoRedo(client, map, !!this.server.flags.editor);
-		map.clientCount++;
+
 		if (isStaticCollision(client.pony, map)) {
 			if (!fixCollision(client.pony, map)) {
 				const { x, y } = randomPoint(map.spawnArea);
@@ -794,8 +808,9 @@ export class World {
 
 		client.pony.x = roundPositionXMidPixel(client.pony.x);
 		client.pony.y = roundPositionYMidPixel(client.pony.y);
+		client.map.clientCount--;
 		client.map = map;
-
+		client.map.clientCount++;
 		centerCameraOn(client.camera, client.pony);
 
 		client.worldState(this.getState(), true);
@@ -810,7 +825,7 @@ export class World {
 				name: '',
 				ponyInfo: client.pony.info,
 				entityId: client.pony.id,
-				message: client.localization.get(shrunkInventory),
+				message: client.localization.get(lShrunkInventory),
 				flags: NotificationFlags.Accept,
 				accept : () => {
 					this.notifications.removeNotification(client, id);
@@ -844,7 +859,7 @@ export class World {
 
 		const visibleOnlineFriends: IClient[] = [];
 
-		for (const c of this.clients) {
+		for (const c of this.activeClients.clients) {
 			if (c.selected && c.selected.client && c.selected.client.accountId === client.accountId) {
 				c.updateSelection(c.selected.id, client.pony.id);
 			}
@@ -875,11 +890,12 @@ export class World {
 		}
 
 		// TEMP: duplicate pony bug
+		// Should be fixed?
 		if (client.map.instance) {
 			for (const region of client.map.regions) {
 				for (const entity of region.entities) {
 					if (entity.client !== undefined && entity !== client.pony && entity.client.accountId === client.accountId) {
-						const sameClients = this.clients.filter(c => c.accountId === client.accountId).length;
+						const sameClients = this.activeClients.clients.filter(c => c.accountId === client.accountId).length;
 
 						client.reporter.systemLog(`Client pony already on map ` +
 							`(old: ${entity.id}, new: ${client.pony.id}, sameClients: ${sameClients})`);
@@ -888,14 +904,15 @@ export class World {
 			}
 		}
 		this.freezeService.clientConnectOrMapChange(client, true);
+		this.playerTradeService.clientConnected(client);
+
 		timingEnd();
 	}
 	getClientByEntityId(entityId: number) {
 		if (entityId === 0) {
 			return undefined;
 		} else {
-			const byPonyId = (c: IClient) => c.pony.id === entityId;
-			return this.clients.find(byPonyId) || this.offlineClients.find(byPonyId);
+			return this.activeClients.getClientByPonyId(entityId) || this.activeClients.getClientByPonyId(entityId);
 		}
 	}
 	private removeEntityFromAnyMap(entity: ServerEntity) {
@@ -921,32 +938,42 @@ export class World {
 			}
 		}
 
-		this.reservedIds.set(client.pony.id, client.accountId);
-		this.reservedIdsByKey.set(`${client.accountId}:${client.characterId}`, { id: client.pony.id, time: Date.now() });
+		const hasBeenInGame = client.pony.id !== 0;
+		if (hasBeenInGame) {
+			this.reservedIds.set(client.pony.id, client.accountId);
+			this.reservedIdsByKey.set(this.getReserveKey(client), { id: client.pony.id, time: Date.now() });
+		}
 
 		if (!this.removeEntity(client.pony, client.map)) {
 			const map = this.removeEntityFromAnyMap(client.pony);
-			client.reporter.systemLog(`Removing from any map (` +
-				`expected: ${client.map && client.map.id} [${client.map && client.map.instance}], ` +
-				`actual: ${map && map.id} [${map && map.instance}])`);
+			const expected = client.map && client.map.id;
+			const expectedInstance = `${client.map && client.map.instance || 'None'}`;
+			const actual = map && map.id || 'None';
+			const actualInstance = map && map.id || 'None';
+
+			client.reporter.systemLog(`Removing from any map (expected: ${expected} [${expectedInstance}], actual: ${actual} [${actualInstance}])`);
 		}
-		client.map.clientCount--;
 
 		unsubscribeFromAllRegions(client, true);
-		removeItem(this.joinQueue, client);
-		removeItem(this.clients, client);
-		this.clientsByAccount.delete(client.accountId);
-		const existing = this.offlineClients.find(c => c.accountId === client.accountId && c.characterId === client.characterId);
+		this.joinQueue.removeClient(client);
+		this.activeClients.removeClient(client);
+		const existing = this.offlineClients.getClientByCharacterId(client.accountId, client.characterId);
 		if (existing) {
-			removeItem(this.offlineClients, existing);
+			this.offlineClients.removeClient(existing);
 		}
-		this.offlineClients.push(client);
+		if (hasBeenInGame) {
+			this.offlineClients.pushClient(client);
+		}
 
 		const index = this.mapSwitchQueue.findIndex(x => x.client === client);
 
 		if (index !== -1) {
 			this.mapSwitchQueue.splice(index, 1);
 		}
+	}
+
+	getReserveKey(client: IClient) {
+		return `${client.accountId}:${client.characterId}`;
 	}
 	notifyHidden(by: string, who: string) {
 		const byClient = findClientByAccountId(this, by);
@@ -962,10 +989,10 @@ export class World {
 	}
 	kick(client: IClient | undefined, leaveReason = 'kicked', reason = LeaveReason.None, force = false, reasonString?: string) {
 		if (client) {
-			if (!includes(this.joinQueue, client)) {
+			if (!this.joinQueue.has(client)) {
 				client.actionParam(-1, Action.KickReason, undefined, reasonString);
 			}
-			removeItem(this.joinQueue, client);
+			this.joinQueue.removeClient(client);
 			this.notifications.rejectAll(client);
 			this.leaveClient(client);
 			client.leaveReason = leaveReason;
@@ -985,9 +1012,13 @@ export class World {
 		return !!client;
 	}
 	kickAll() {
-		this.clients.slice().forEach(c => this.kick(c, 'kickAll'));
-		this.joinQueue.slice().forEach(c => c.disconnect());
-		this.joinQueue = [];
+		for (const client of [...this.activeClients.clients]) {
+			this.kick(client, 'kickAll');
+		}
+		for (const client of [...this.joinQueue.clients]) {
+			client.disconnect();
+			this.joinQueue.removeClient(client);
+		}
 	}
 	kickByAccount(accountId: string, reason?: string) {
 		const action = reason ? LeaveReason.Custom : undefined;
@@ -1004,7 +1035,7 @@ export class World {
 		if (client) {
 			this.updateClientAccount(client, account);
 
-			for (const c of this.clients) {
+			for (const c of this.activeClients.clients) {
 				if (c.mod && c.selected === client.pony) {
 					pushUpdateEntityToClient(c, { entity: client.pony, flags: UpdateFlags.Options, options: { modInfo: getModInfo(client, c, this.freezeService) } });
 				}
@@ -1057,12 +1088,12 @@ export class World {
 	}
 	// update notification
 	notifyUpdate() {
-		for (const client of this.clients) {
+		for (const client of this.activeClients.clients) {
 			this.notifications.addNotification(client, updateNotification());
 		}
 	}
 	saveClientStates() {
-		for (const client of this.clients) {
+		for (const client of this.activeClients.clients) {
 			createAndUpdateCharacterState(client, this.server);
 		}
 	}
@@ -1080,6 +1111,7 @@ function updateNotification(): ServerNotification {
 	return {
 		id: 0,
 		name: '',
+		//TODO add locale (lUpdateNotif1)
 		message: 'Server will restart shortly for updates and maintenance',
 		flags: NotificationFlags.Ok,
 	};
@@ -1095,7 +1127,7 @@ export function refreshMap(world: World, client: IClient) {
 	}
 }
 
-export function goToMap(world: World, client: IClient, id: string, spawn?: string) {
+export function goToMap(world: World, client: IClient, id: MapId, spawn?: string) {
 	const map = findOrCreateMapForClient(world, id, client);
 
 	if (map) {
@@ -1110,8 +1142,7 @@ export function goToMapByCords(world: World, map: ServerMap, client: IClient, ar
 	world.switchToMap(client, map, x, y);
 }
 
-
-function findOrCreateMapInstance(world: World, id: string, instance: string) {
+function findOrCreateMapInstance(world: World, id: MapId, instance: string) {
 	let map = world.maps.find(m => m.id === id && m.instance === instance);
 
 	if (!map) {
@@ -1120,6 +1151,8 @@ function findOrCreateMapInstance(world: World, id: string, instance: string) {
 		// if (!pool) {
 		// 	throw new Error(`Invalid map id: ${id}`);
 		// }
+
+		// NOTE: Check if this giant switch statement is really needed
 
 		switch (id) {
 			case 'house':
@@ -1143,14 +1176,14 @@ function findOrCreateMapInstance(world: World, id: string, instance: string) {
 			case 'stable4':
 				map = createStableMap(world);
 				break;
-			case 'copyMainMap':
+			case 'secondmap':
 				map = createCopyMainMap(world);
 				break;
 			case 'saloon':
 				map = createSaloonMap(world);
 				break;
-			case 'saloonSpawn':
-				map = createSaloonMap(world);
+				// case 'saloonSpawn':
+				// 	map = createSaloonMap(world);
 				break;
 			case 'sewers':
 				map = createSewersMap(world);
@@ -1199,7 +1232,7 @@ function findOrCreateMapInstance(world: World, id: string, instance: string) {
 	return map;
 }
 
-function findOrCreateMapForClient(world: World, id: string, client: IClient) {
+function findOrCreateMapForClient(world: World, id: MapId, client: IClient) {
 	const map = world.maps.find(m => !m.instance && m.id === id);
 
 	if (map) {
@@ -1258,17 +1291,17 @@ export function findAllOnlineFriends(world: World, client: IClient) {
 }
 
 export function findClientByAccountId(world: World, accountId: string) {
-	return world.clientsByAccount.get(accountId);
+	return world.activeClients.getClientByAccountId(accountId);
 }
 
 export function findClientByCharacterId(world: World, characterId: string) {
-	return world.clients.find(c => c.characterId === characterId);
+	return world.activeClients.clients.find(c => c.characterId === characterId);
 }
 
 export function findClientsAroundAccountId(world: World, accountId: string): AroundEntry[] {
 	const client = findClientByAccountId(world, accountId);
 
-	return client ? world.clients
+	return client ? world.activeClients.clients
 		.filter(c => c !== client && c.map === client.map)
 		.map(c => ({
 			account: c.accountId,

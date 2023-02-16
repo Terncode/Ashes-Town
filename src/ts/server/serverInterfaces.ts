@@ -3,7 +3,7 @@ import { ClientActions } from '../client/clientActions';
 import {
 	Entity, ServerFlags, AccountSettings, NotificationFlags, Expression, Camera, SayData, Region, TileUpdate,
 	Rect, IMap, MapType, TileType, MapState, UpdateFlags, Action, EntityOrPonyOptions, EntityPlayerState, MapFlags,
-	HistoryActionResult, WallType, Point, Pony, LeaveReason, Holiday, Season, CreateEntityMethod, RoleState, Trade, InventoryObject, SupporterData, PickableData
+	HistoryActionResult, WallType, Point, Pony, Holiday, Season, CreateEntityMethod, RoleState, Trade, InventoryObject, SupporterData, PonyOptions, NPCOptions
 } from '../common/interfaces';
 import { IAccount, ICharacter, ID, UpdateAccount } from './db';
 import { AccountUpdate, CharacterState, GameServerSettings, OriginInfo, Suspicious } from '../common/adminInterfaces';
@@ -26,6 +26,7 @@ export interface EntityUpdate {
 	action: Action;
 	playerState: EntityPlayerState;
 	options: EntityOrPonyOptions | undefined;
+	health: number;
 }
 
 export type EntityUpdateBase = Partial<EntityUpdate> & { entity: ServerEntity; flags: UpdateFlags; };
@@ -133,8 +134,16 @@ export const enum MapEditedState {
 	Dirty,
 }
 
+export type MapIdPublic =	'main' | 'secondmap' | 'cave' | 'sewers' | 'shelter1' |
+							'stable' | 'saloon' | 'stable2' | 'stable3' | 'boatrentals' |
+							'mischouseinterior1' | 'mischouseinterior2' | 'mischouseinterior3' | 'jail' | 'jailMap';
+export type MapIdTest = 'public-island' | 'public-house2' | 'public-house'
+export type MapIdParty = 'house' | 'house2' | 'island';
+export type MapIdDev = 'palette' | 'custom';
+export type MapId = MapIdPublic | MapIdParty | MapIdTest | MapIdDev;
+
 export interface ServerMap extends IMap<ServerRegion> {
-	id: string;
+	id: MapId;
 	usage: MapUsage;
 	flags: MapFlags;
 	readonly type: MapType;
@@ -163,6 +172,7 @@ export interface ServerMap extends IMap<ServerRegion> {
 	editableWallLimits?: number;
 	editableObjectLimits: number;
 	tileChangeRange: number;
+	killable: KillableServerEntity[]
 
 	updateMap?: (world: World, map: ServerMap, season: Season, holiday: Holiday) => void;
 }
@@ -225,9 +235,10 @@ export interface IClient extends ClientActions, ClientExtensions {
 		sync: () => void,
 		size: () => number;
 	};
+	health: HealthHandler;
 	money: {
 		get: () => number,
-		set: (value: number) => void,
+		set: (value: number, client?: IClient) => void,
 	};
 	reporter: Reporter;
 	notifications: ServerNotification[];
@@ -296,12 +307,28 @@ export interface IClient extends ClientActions, ClientExtensions {
 	mintAlsTimeout?: number;
 	mintAlsDeathIncoming?: boolean;
 
-	death?: {leaveReason: LeaveReason, reason: string, time: number };
-
+	lastWaterDamage: number;
+	dead?: number;
 	mapUndo?: MapUndo;
+
+
+	lastShot: number;
+}
+
+export interface HealthHandler  {
+	set: (value: number, client?: IClient) => number;
+	current: number;
+	lastUpdate: number;
+	lastTakenDamage: number;
 }
 
 export type Interact = (target: ServerEntity, client: IClient) => void;
+
+export interface KillableServerEntity extends ServerEntity {
+	healthHandler: HealthHandler;
+	hitboxRadius?: number;
+	landmineImmunity?: boolean;
+}
 
 export interface ServerEntity extends Entity {
 	// flags
@@ -347,9 +374,14 @@ export interface ServerEntity extends Entity {
 
 	// update
 	serverUpdate?: (delte: number, now: number) => void;
+	reset?: () => void;
 }
 
-export type NPC = Omit<(ServerEntity & Pony), 'client'>;
+export interface NPC extends Omit<(ServerEntity & Pony), 'client'> {
+	options: PonyOptions & NPCOptions;
+	destroy?: (world: World) => void;
+	onWorldStateChange: (world: World, map: ServerMap, season: Season, holiday: Holiday) => void;
+}
 
 export interface ServerEntityWithClient extends ServerEntity {
 	client: IClient;
@@ -417,13 +449,14 @@ export interface ActiveIntractableInterface extends Point {
 
 export interface ActiveTrader extends ActiveIntractableInterface {
 	trades: Trade[];
+	map: ServerMap;
 	message?: number | string;
 	onTrade?: (event: ITradeEvent) => void;
 }
 
 
 export interface ActivePickable extends ActiveIntractableInterface {
-	data: PickableData[];
+	data: number[];
 	message?: number | string;
 	onInteract?: (event: ITradeEvent) => void;
 }

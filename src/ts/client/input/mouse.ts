@@ -1,8 +1,12 @@
-import { Key, InputController } from './input';
+import { InputController, UserInput } from './input';
 import { InputManager } from './inputManager';
 import { clamp } from '../../common/utils';
 
-const MOUSE_BUTTONS = [Key.MOUSE_BUTTON1, Key.MOUSE_BUTTON3, Key.MOUSE_BUTTON2];
+const MOUSE_BUTTONS = [
+	UserInput.MOUSE_BUTTON_1,
+	UserInput.MOUSE_BUTTON_3,
+	UserInput.MOUSE_BUTTON_2
+];
 
 export class MouseController implements InputController {
 	private initialized = false;
@@ -46,8 +50,8 @@ export class MouseController implements InputController {
 	private mousemove = (e: MouseEvent) => {
 		if (this.element) {
 			const rect = this.element.getBoundingClientRect();
-			this.manager.setValue(Key.MOUSE_X, Math.floor(e.clientX - rect.left));
-			this.manager.setValue(Key.MOUSE_Y, Math.floor(e.clientY - rect.top));
+			this.manager.setValue(UserInput.MOUSE_X, Math.floor(e.clientX - rect.left));
+			this.manager.setValue(UserInput.MOUSE_Y, Math.floor(e.clientY - rect.top));
 		}
 	}
 	private mousedown = (e: MouseEvent) => {
@@ -69,9 +73,9 @@ export class MouseController implements InputController {
 			this.manager.setValue(button, 0);
 		}
 	}
-	private mousewheel: any = (e: MouseWheelEvent) => {
-		this.manager.addValue(Key.MOUSE_WHEEL_X, clamp(e.deltaX, -1, 1));
-		this.manager.addValue(Key.MOUSE_WHEEL_Y, clamp(e.deltaY, -1, 1));
+	private mousewheel: any = (e: WheelEvent) => {
+		this.manager.addValue(UserInput.MOUSE_WHEEL_X, clamp(e.deltaX, -1, 1));
+		this.manager.addValue(UserInput.MOUSE_WHEEL_Y, clamp(e.deltaY, -1, 1));
 	}
 	private contextmenu = (e: Event) => {
 		e.preventDefault();

@@ -2,7 +2,7 @@ import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators } from '../mapUtils';
+import { addSpawnPointIndicators } from './utils/mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { WallController, LightController, UpdateController } from '../controllers';
 import { TileType, MapType, WallType } from '../../common/interfaces';
@@ -101,7 +101,7 @@ export function createHouseInterior1(world: World): ServerMap {
 	wallController.lockOuterWalls = true;
 	wallController.lockAllWalls = true;
 
-	add(entities.trigger3x1(13, 13.25)).trigger = (_, client) => goToMap(world, client, '', 'mischouseinterior1exit');
+	add(entities.trigger3x1(13, 13.25)).trigger = (_, client) => goToMap(world, client, 'main', 'mischouseinterior1exit');
 
 	if (DEVELOPMENT) {
 		addSpawnPointIndicators(world, map);

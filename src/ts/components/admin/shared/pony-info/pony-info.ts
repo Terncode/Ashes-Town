@@ -3,6 +3,7 @@ import { hasFlag } from '../../../../common/utils';
 import { Character, CharacterFlags } from '../../../../common/adminInterfaces';
 import { isForbiddenName } from '../../../../common/security';
 import { AdminModel } from '../../../services/adminModel';
+import { symPonyInfo } from '../../../../common/symbols';
 
 @Component({
 	selector: 'pony-info',
@@ -31,12 +32,27 @@ export class PonyInfo implements OnChanges {
 		}
 	}
 	onShown() {
-		if (this.pony && !this.pony.ponyInfo && !this.promise) {
+		if (this.pony && !this.pony[symPonyInfo] && !this.promise) {
 			this.promise = this.model.getPonyInfo(this.pony)
 				.finally(() => this.promise = undefined);
 		}
 	}
+	get ponyInfo() {
+		return this.pony?.[symPonyInfo];
+	}
 	click() {
 		console.log(this.pony);
 	}
+	get state() {
+		return this.pony?.state;
+	}
+	get stateData() {
+		return Object.entries(this.pony!.state!).map(e=> {
+			return {
+				server: e[0],
+				hold: e[1]?.hold,
+			};
+		});
+	}
+
 }

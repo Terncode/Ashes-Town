@@ -1,8 +1,8 @@
 import { IClient, MapUsage, ServerEntity, ServerMap } from './serverInterfaces';
 import { InventoryItem, InvAction, InventoryObject, InventoryItemFlags, ItemsOptions, Flying, TileType } from '../common/interfaces';
-import { getInventoryItemById, getInventorySlotsCount, getItemFromHoldable } from '../common/inventory';
+import { addOneItemToInventory, getInventoryItemById, getInventorySlotsCount, getItemFromHoldable } from '../common/inventory';
 import { logger } from './logger';
-import { INV_DESPAWN_TIME } from '../common/constants';
+import { INV_DESPAWN_TIME, SWAP_TIMEOUT } from '../common/constants';
 import { saySystem } from './chat';
 import { World } from './world';
 import { holdItem, unholdItem } from './playerUtils';
@@ -11,6 +11,7 @@ import { item } from '../common/entities';
 import { isFacingRight } from '../common/entityUtils';
 import { getRegionGlobal, getTile } from '../common/worldMap';
 import { isEntityColliding } from '../common/collision';
+import { lYourMouthNotEmpty } from './localization/langMisc';
 
 export function removeNegativeItem(inventoryObject: InventoryObject, inventoryItem: InventoryItem) {
 	if (inventoryItem.quantity <= 0) {
@@ -21,49 +22,10 @@ export function removeNegativeItem(inventoryObject: InventoryObject, inventoryIt
 	}
 }
 
-//Returns true if item has been added to inventory otherwise it returns false becurse inventory it's full
-export function addItemToInventory(inventoryItem: InventoryItem, inventory: InventoryObject, inventorySize: number): boolean {
-	const createInventoryItem = getInventoryItemById(inventoryItem.id);
-	if (!createInventoryItem) {
-		throw new Error(`Inventory item "${inventoryItem.id}" does not exist!`);
-	}
-	const maxQuantity = createInventoryItem.maxQuantity!;
 
-	if (inventoryItem.damage) {
-		for (let i = 0; (inventorySize - 1) < inventory.items.length; i++) {
-			if (!inventory.items[i]) {
-				inventory.items[i] = createInventoryItem(1, inventoryItem.damage);
-				inventoryItem.quantity -= 1;
-				return true;
-			}
-		}
-	}
-
-	// find existing item that its quantity is below max allowed quantity
-	const existingItem = inventory.items.filter(i => i && i.id === inventoryItem.id)
-		.find(i => i && i.quantity < maxQuantity && !i.damage);
-
-	// If existing item it increment the number;
-	if (existingItem) {
-		inventoryItem.quantity--;
-		existingItem.quantity++;
-		return true;
-	} else {
-		// finds first empty space in inventory and adds item
-		for (let i = 0; i < inventorySize; i++) {
-			if (!inventory.items[i]) {
-				inventory.items[i] = createInventoryItem(1, inventoryItem.damage);
-				inventoryItem.quantity -= 1;
-				return true;
-			}
-		}
-
-	}
-	return false;
-}
 export function addItemToInventoryClient(client: IClient, inventoryItem: InventoryItem) {
 	const inv = client.inventory.get();
-	const added = addItemToInventory(inventoryItem, inv, client.inventory.size());
+	const added = addOneItemToInventory(inventoryItem, inv, client.inventory.size());
 	if (added) {
 		return client.inventory.save(inv);
 	}
@@ -148,13 +110,15 @@ export function inventoryItemUse(client: IClient, inventoryItemPos: number) {
 
 	switch (createItemMethod.invAction) {
 		case  InvAction.Hold:
+			if (Date.now() - client.lastSwap < SWAP_TIMEOUT) {
+				return;
+			}
 			const holdable = createItemMethod.holdableType;
 			if (client.pony.options && client.pony.options.hold) {
 
 				const createItem = getItemFromHoldable(client.pony.options.hold);
-				const mouthNotEmpty = 'Your mouth is not empty';
 				if (!createItem) {
-					return saySystem(client, mouthNotEmpty);
+					return saySystem(client, client.localization.get(lYourMouthNotEmpty));
 				}
 				if (holdable && holdable[0] && holdable[0] === client.pony.options.hold) {
 					if (item.id === createItem.id && item.quantity < createItem.maxQuantity!) {
@@ -166,9 +130,9 @@ export function inventoryItemUse(client: IClient, inventoryItemPos: number) {
 					return;
 				}
 
-				const added = addItemToInventory(createItem(1), inventory, client.inventory.size());
+				const added = addOneItemToInventory(createItem(1), inventory, client.inventory.size());
 				if (!added) {
-					return saySystem(client, mouthNotEmpty);
+					return saySystem(client, client.localization.get(lYourMouthNotEmpty));
 				}
 				client.inventory.save(inventory);
 			}
@@ -215,7 +179,7 @@ export function inventoryStoreHoldableItem(client: IClient, index?: number) {
 			return;
 		}
 
-		if (addItemToInventory(item, inv, client.inventory.size())) {
+		if (addOneItemToInventory(item, inv, client.inventory.size())) {
 			unholdItem(client.pony);
 			client.inventory.save(inv);
 			client.inventory.sync();
@@ -257,7 +221,6 @@ export function inventoryItemRemove(client: IClient, inventoryItemPos: number, a
 	removeExtraSlots(inventoryItems, client.inventory.size());
 	client.inventory.save(inventoryItems);
 	client.inventory.sync();
-
 	client.reporter.systemLog(`removed ${item.id}(${amount})${item.damage ? `(${item.damage})` : ''}`);
 	return true;
 }
@@ -289,7 +252,11 @@ export function dropItemFromInventory(client: IClient, inventoryItemPos: number,
 		return false;
 	}
 	if (hasFlag(createItemMethod.flags, InventoryItemFlags.CannotDropOnPublicMap) && client.map.usage === MapUsage.Public) {
-		saySystem(client, 'You can only drop this item in party house');
+		if (hasFlag(createItemMethod.flags, InventoryItemFlags.CannotDropOnPrivateMap)) {
+			saySystem(client, 'You cannot drop this item');
+		} else {
+			saySystem(client, 'You can only drop this item in party house');
+		}
 		return false;
 	}
 
@@ -300,7 +267,7 @@ export function dropItemFromInventory(client: IClient, inventoryItemPos: number,
 	}
 	const result = handleItemDrop(client, invItem, world, amount);
 	if (result) {
-		client.reporter.systemLog(`dropped item ${invItem.id}(${amount})${invItem.damage ? `(${invItem.damage})` : ''}`);
+		client.reporter.systemLog(`Dropped item from inv ${invItem.id}(${amount})${invItem.damage ? `(${invItem.damage})` : ''} ${client.pony.x} ${client.pony.y}`);
 		removeNegativeItem(inventoryItems, invItem);
 		removeExtraSlots(inventoryItems, client.inventory.size());
 		client.inventory.save(inventoryItems);
@@ -344,10 +311,10 @@ export function handleItemDrop(client: IClient, invItem: InventoryItem, world: W
 	return true;
 }
 
-export function dropInventoryItem(invItem: InventoryItem, x: number, y: number, world: World, map: ServerMap, flying?: Flying) {
+export function dropInventoryItem(invItem: InventoryItem, x: number, y: number, world: World, map: ServerMap, flying?: Flying, merge = true) {
 	const p = point(x, y);
 	const region = getRegionGlobal(map, x, y);
-	const existingItem = region.entities.find(e => e.type === item.type ? distance(p, e) < 1 : false);
+	const existingItem = merge ? region.entities.find(e => e.type === item.type ? distance(p, e) < 1 : false) : undefined;
 	let items: InventoryItem[] = [];
 	if (existingItem) {
 		clearTimeout(existingItem.despawnTimeout!);
@@ -384,7 +351,7 @@ export function dropInventoryItem(invItem: InventoryItem, x: number, y: number, 
 					break;
 				}
 				while (items[i]!.quantity >= 0) {
-					const added = addItemToInventory(items[i]!, clientInteractInventory, clientInteractInvSize);
+					const added = addOneItemToInventory(items[i]!, clientInteractInventory, clientInteractInvSize);
 					if (added) {
 						const itemID = items[i]!.damage ? `${items[i]!.id}:${items[i]!.damage}` : items[i]!.id;
 						if (itemsAdded[itemID] === undefined) {
@@ -401,11 +368,16 @@ export function dropInventoryItem(invItem: InventoryItem, x: number, y: number, 
 					}
 				}
 			}
-			clientInteract.reporter.systemLog(`picked up ${JSON.stringify(itemsAdded)}`);
+			clientInteract.reporter.systemLog(`Picked up ${JSON.stringify(itemsAdded)} ${serverEntity.x} ${serverEntity.y}`);
 			if (entity.despawnTimeout) {
 				clearTimeout(entity.despawnTimeout);
 				entity.despawnTimeout = undefined;
 			}
+			// invalidating inventory item
+			serverEntity.trigger = (_, client) => {
+				// Should not be possible
+				client.reporter.systemLog('Attempted to pickup destroyed dropped inventory item');
+			};
 			world.removeEntity(serverEntity, map);
 			items = items.filter(e => e);
 			if (items.length) {
@@ -432,84 +404,70 @@ export function dropInventoryItem(invItem: InventoryItem, x: number, y: number, 
 	entity.options.flying = undefined;
 }
 
-
-type Counter = {id: string, quantity: number };
-// should prevent item duplications or loss items
-
-/**
- * @deprecated inventory validator should not be used like this!
-*/
-export function verifyAndUpdateInventory(client: IClient, inventoryObjectNew: InventoryObject) {
-	const inventoryObjectOld = client.inventory.get();
-	const counterOldItems: Counter[] = [];
-	const counterNewItems: Counter[] = [];
-
-	const negativeItem = inventoryObjectNew.items.find(i => i && i.quantity <= 0);
-	if (negativeItem) {
-		return revertInventoryAndLog(client, `ID: ${client.accountId} has item value less than 0. Inventory item ID: ${negativeItem.id}`);
-	}
-	let error: string | undefined = undefined;
-	const counter = (counter: Counter[], inventoryObject: InventoryObject) => {
-		for (let i = 0; i < inventoryObject.items.length; i++) {
-			if (!inventoryObject.items[i]) continue;
-			if (counter.find(j => j && j.id === inventoryObject.items[i]!.id)) continue;
-			const keys = Object.keys(inventoryObject.items[i]!);
-			if	(keys.length > 2) {
-				error = `Incorrectly sent inventory update: ${JSON.stringify(inventoryObject.items[i])}.`;
-				return;
-			}
-
-			const items = inventoryObject.items.filter(j => j && j.id === inventoryObject.items[i]!.id);
-			let count = 0;
-			for (let j = 0; j < items.length; j++) {
-				if (!items[j])
-					continue;
-
-				if (items[j]!.damage) {
-					if (items[j]!.quantity !== 1) {
-						error = `Had more than one damaged inventory type of same kind ID: ${items[j]!.id}.`;
-						return;
-					} else {
-						items[j]!.damage = Math.floor(items[j]!.damage!);
-					}
-				}
-
-					// In case someone would send float number we always round it down!
-					items[j]!.quantity = Math.floor(items[j]!.quantity);
-					count += items[j]!.quantity;
-
-			}
-			counter.push({id: inventoryObject.items[i]!.id, quantity: count});
-		}
-	};
-
-	counter(counterOldItems, inventoryObjectOld);
-	counter(counterNewItems, inventoryObjectNew);
-	if (error) {
-		return revertInventoryAndLog(client, error);
+export function moveItemInInventoryClient(client: IClient, firstInvIndex: number, secondInvIndex: number, amount: number) {
+	if (firstInvIndex === secondInvIndex || amount <= 0) {
+		DEVELOPMENT && console.warn('Tried to move same or 0 items');
+		client.inventory.sync();
+		return;
 	}
 
-	for (const oldCounterEntry of counterOldItems) {
-		const newCounterEntry = counterNewItems.find(i => i.id === oldCounterEntry.id);
+	const inventoryObject = client.inventory.get();
+	const firstItem = inventoryObject.items[firstInvIndex];
+	const secondItem = inventoryObject.items[secondInvIndex];
 
-		if (!newCounterEntry) {
-			return revertInventoryAndLog(client, `had missing item in inventory. Inventory item ID: ${oldCounterEntry.id}`);
-		}
-		if (oldCounterEntry.quantity > newCounterEntry.quantity) {
-			return revertInventoryAndLog(client, `had decreased amount of items in inventory. Inventory item ID: ${oldCounterEntry.id}`);
-		}
+	if (!firstItem) { // first item always have to be presented!
+		return revertInventoryAndLog(client, 'Missing first item');
+	}
 
-		if (oldCounterEntry.quantity < newCounterEntry.quantity) {
-			return revertInventoryAndLog(client, `had increased amount of items in inventory. Inventory item ID: ${oldCounterEntry.id}`);
+	const createInvItem =  getInventoryItemById(firstItem.id);
+	if (!createInvItem) { // Should not happen but if it does
+		return revertInventoryAndLog(client, `MoveItemValidator: Has ${firstItem.id} item that is not available in player inventory!`);
+	}
+
+	if (firstItem && secondItem) {
+		if (firstItem.id !== secondItem.id) { // item merging has to have same id
+			return revertInventoryAndLog(client, `MoveItemValidator: Tried to merge item ${firstItem.id} to ${secondItem.id}`);
 		}
 	}
-	//client.reporter.systemLog(`Rearranged inv ${JSON.stringify(inventoryObjectOld)} -> ${JSON.stringify(inventoryObjectNew)}`);
 
-	client.inventory.save(inventoryObjectNew);
+	if (firstItem.quantity < amount) {
+		return revertInventoryAndLog(client, 'MoveItemValidator: Tried to move more item that are in inventory');
+	}
+	const secondItemQuantity = (secondItem && secondItem.quantity) || 0;
+
+	const endQuantity = secondItemQuantity + amount;
+
+	if (endQuantity > createInvItem.maxQuantity!) {
+		return revertInventoryAndLog(client, 'MoveItemValidator: Exceeded stack limit');
+	}
+	firstItem.quantity -= amount;
+
+	if (secondItem) {
+		secondItem.quantity += amount;
+	} else {
+		inventoryObject.items[secondInvIndex] = createInvItem(amount);
+	}
+	removeNegativeItem(inventoryObject, firstItem);
 	client.inventory.sync();
 }
 
 function revertInventoryAndLog(client: IClient, errorMessage: string) {
 	client.reporter.systemLog(errorMessage);
 	client.inventory.sync();
+}
+
+export function stringifyItems(items: (InventoryItem | null)[]) {
+	const itemStrings: string[] = [];
+	for (let i = 0; i < items.length; i++) {
+		if (items[i]) {
+			itemStrings.push(`[${items[i]!.id}(${items[i]!.quantity}${items[i]!.damage ? `${items[i]!.damage}` : ''})]`);
+		} else {
+			itemStrings.push(`[]`);
+		}
+	}
+	return `[${itemStrings.join(',')}]`;
+}
+
+export function stringifyInventory(inventory: InventoryObject) {
+	return stringifyItems(inventory.items);
 }

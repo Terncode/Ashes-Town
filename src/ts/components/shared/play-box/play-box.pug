@@ -28,12 +28,12 @@
 .form-group(*ngIf="model.missingBirthdate && !birthdateSet && requestBirthdate")
 	.alert.alert-warning.text-left(role="alert")
 		label(for="birthdate")
-			| Set your date of birth
+			| {{getLang(lang.lSetYourDob1)}}
 		date-picker([(date)]="birthdate")
 		.mt-2.text-right
-			button.btn.btn-default.px-4((click)="saveBirthdate()") Save
+			button.btn.btn-default.px-4((click)="saveBirthdate()") {{getLang(lang.lSave)}}
 		p.mb-0.mt-2
-			| Please fill-in your #[b date of birth] to be able to play.
+			| {{getLang(lang.lSetYourDob2)}} #[b {{getLang(lang.lSetYourDob3)}}] {{getLang(lang.lErrorClientOutdated2)}}.
 
 .form-group(*ngIf="!model.missingBirthdate")
 	.form-group.dropdown(dropdown)
@@ -42,11 +42,11 @@
 				#playButton (click)="joining ? cancel() : play()" [disabled]="!canPlay && !joining" [hidden]="!canShowPlayButton")
 				div(*ngIf="joining")
 					fa-icon.mr-1([icon]="spinnerIcon" [spin]="true")
-					| Cancel
+					| {{getLang(lang.lCancel)}}
 				div(*ngIf="!joining && server")
-					| #[strong {{label || 'Play'}}] on #[span {{server.name}}]
+					| #[strong {{label || getLang(lang.lPlay)}}] {{getLang(lang.lOn).toLowerCase()}} #[span {{server.name}}]
 				.text-faded(*ngIf="!joining && !server")
-					| select server to play
+					| {{getLang(lang.lSelectServerToPlay)}}
 			button.btn.btn-lg.btn-success.flex-grow-0.dropdown-toggle(
 				*ngIf="canShowPlayButton" dropdownToggle aria-label="select server" [disabled]="joining" style="position: relative")
 
@@ -95,54 +95,54 @@
 
 .form-group(*ngIf="!model.isUnder13 && server?.offline && server?.alert !== 'underage'")
 	.alert.alert-info(role="alert")
-		| Selected server is offline, try again later
+		| {{getLang(lang.lSelectedServerOffline)}}
 
 .form-group(*ngIf="offline")
 	.alert.alert-info(role="alert")
-		| Server is offline, try again later
+		| {{getLang(lang.lServerOffline)}}
 
 .form-group(*ngIf="protectionError && !offline")
 	.alert.alert-info(role="alert")
-		| Cloudflare error, #[button.btn.btn-sm.btn-outline-default((click)="reload()") reload] to continue.
+		| {{getLang(lang.lCloudflareError)}}, #[button.btn.btn-sm.btn-outline-default((click)="reload()") {{getLang(lang.lReload2).toLowerCase()}}] {{getLang(lang.lToContinue)}}.
 
 .form-group(*ngIf="updateWarning")
 	.alert.alert-warning(role="alert")
-		| Server will restart shortly for updates and maintenance.
-		| Save your character to avoid losing any progress.
+		| {{getLang(lang.lUpdateNotif1)}}
+		| {{getLang(lang.lUpdateNotif2)}}
 
 .form-group(*ngIf="isBrowserOutdated")
 	.alert.alert-warning(role="alert")
 		button.close.float-right((click)="dismissOutdatedBrowser()" aria-label="Close" style="font-size: 20px;") &times;
-		| Your browser is outdated and is known to have issues running Ashes Town.
-		| Make sure you have latest version installed.
+		| {{getLang(lang.lErrorBrowserOutdated2)}}.
+		| {{getLang(lang.lErrorBrowserOutdated3)}}.
 
 .form-group(*ngIf="invalidVersion && !offline")
 	.alert.alert-danger(role="alert")
-		| Your client version is outdated, #[button.btn.btn-sm.btn-outline-default((click)="reload()") reload] to be able to play.
+		| {{getLang(lang.lErrorClientOutdated1)}}, #[button.btn.btn-sm.btn-outline-default((click)="reload()") {{getLang(lang.lReload2).toLowerCase()}}] {{getLang(lang.lErrorClientOutdated2)}}.
 
 .form-group(*ngIf="isAccessError")
 	.alert.alert-danger(role="alert")
-		| You're no longer signed-in, #[button.btn.btn-sm.btn-outline-default((click)="reload()") reload] to be able to sign-in again.
+		| {{getLang(lang.lErrorSignedIn1)}}, #[button.btn.btn-sm.btn-outline-default((click)="reload()") {{getLang(lang.lReload2).toLowerCase()}}] {{getLang(lang.lErrorSignedIn2)}}.
 
 .form-group(*ngIf="failedToLoadImages")
 	.alert.alert-danger(role="alert")
-		| Failed to load game assets, #[button.btn.btn-sm.btn-outline-default((click)="hardReload()") reload] to retry.
+		| {{getLang(lang.lErrorAssets)}}, #[button.btn.btn-sm.btn-outline-default((click)="hardReload()") {{getLang(lang.lReload2).toLowerCase()}}] {{getLang(lang.lToRetry)}}.
 
 .form-group(*ngIf="isWebGLError")
 	.alert.alert-danger(role="alert")
-		| Failed to create WebGL context. Your graphics card drivers or browser are outdated or graphics
-		| acceleration is disabled. Go to #[a.alert-link(href="http://webglreport.com/" tabindex) WebGL Report] to
-		| check WebGL support in your browser.
+		| {{getLang(lang.lErrorWebgl1)}}
+		| {{getLang(lang.lErrorWebgl2)}} #[a.alert-link(href="http://webglreport.com/" tabindex) WebGL Report] {{getLang(lang.lTo).toLowerCase()}}
+		| {{getLang(lang.lErrorWebgl3)}} 
 
 .form-group(*ngIf="isBrowserError")
 	.alert.alert-danger(role="alert")
-		| Your browser is outdated, make sure you have the latest version installed.
+		| {{getLang(lang.lErrorBrowserOutdated1)}}.
 
 .form-group(*ngIf="isOtherError")
 	.alert.alert-danger(role="alert")
 		| {{error}}
 
 .form-group.text-left.text-large(*ngIf="server")
-	h5 Server rules
+	h5 {{getLang(lang.lServerRules)}}
 	p.text-muted.list-rules
 		| {{server.desc}}

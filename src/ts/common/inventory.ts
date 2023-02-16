@@ -5,13 +5,21 @@ import { getEntityTypeName } from '../common/entities';
 import { INVENTORY_ROW_SIZE, INV_DEFAULT_STACK, SUPPORTED_INV_ROWS } from './constants';
 import { definedLocalization } from '../client/gameUtils';
 import { LocalizedText } from './localization';
+import { repeat } from './utils';
 
 export const inventoryItems = new Map<string, CreateInventoryItem>();
+export const inventoryItemsHash = new Map<number, CreateInventoryItem>();
 export const holdableMap = new Map<number, CreateInventoryItem>();
 
-// Function return function for creating an inventory item and binds inventory item properties to function
-function describeInventoryItem(id: string, locale: LocalizedText, invItem: Omit<InvItemDes, 'displayedName' | 'id'>): CreateInventoryItem {
+let hash = 0;
 
+interface InvItem extends Omit<InvItemDes, 'displayedName' | 'id' | 'hash' | 'description'> {
+	description?: LocalizedText;
+}
+
+// Function return function for creating an inventory item and binds inventory item properties to function
+function describeInventoryItem(id: string, locale: LocalizedText, invItem: InvItem): CreateInventoryItem {
+	const itemHash = ++hash;
 	// checks if id is lowercase other wise it will convert
 	if (id.toLowerCase() !== id) {
 		id = id.toLowerCase();
@@ -41,6 +49,10 @@ function describeInventoryItem(id: string, locale: LocalizedText, invItem: Omit<
 			quantity,
 		};
 		if (invItem.maxDurability) {
+			if (invItem.maxDurability > 0xFF) {
+				// update inventory encoder src/ts/common/encoders/inventoryEncoder.ts
+				console.error(`Exceeded durability for item ${locale.default}`);
+			}
 			if (damaged) {
 				item.damage = damaged;
 			} else {
@@ -53,15 +65,24 @@ function describeInventoryItem(id: string, locale: LocalizedText, invItem: Omit<
 	// binds id to function
 	method.id = id;
 
+	if (invItem.description) {
+		method.description = definedLocalization.define(invItem.description);
+	}
+
 	// binds maxQuantity to function if is not provided the default value is used. if maxDurability exist item is not stackable
 	const maxQuantity = method.maxQuantity = invItem.maxQuantity || (invItem.maxDurability ? 1 : INV_DEFAULT_STACK);
-
+	if (maxQuantity > 0xFF) {
+		// update inventory encoder src/ts/common/encoders/inventoryEncoder.ts
+		throw new Error(`Exceeded max stack to high for item ${locale.default}`);
+	}
 	// binds inventory action to function if doesn't exist it binds None
 	method.invAction = invItem.invAction || InvAction.None;
 
 	// binds inventory flags to function if doesn't exist it binds None
 	method.flags = invItem.flags || InventoryItemFlags.None;
 
+	// hash
+	method.hash = itemHash;
 	// binds max durability if it exist to function
 	if (invItem.maxDurability) {
 		if (maxQuantity > 1) {
@@ -94,11 +115,22 @@ function describeInventoryItem(id: string, locale: LocalizedText, invItem: Omit<
 	}
 
 	inventoryItems.set(id, method as CreateInventoryItem);
+	inventoryItemsHash.set(itemHash, method as CreateInventoryItem);
 	return method as CreateInventoryItem;
 }
 
 export function getInventoryItemById(id: string): CreateInventoryItem | undefined {
 	return inventoryItems.get(id);
+}
+export function getInventoryItemByHash(hash: number): CreateInventoryItem | undefined {
+	return inventoryItemsHash.get(hash);
+}
+
+export function isOverStack(item: InventoryItem, count?: number) {
+	if (count === undefined) {
+		count = item.quantity;
+	}
+	return count > getMaxQuantity(item);
 }
 
 export function getMaxQuantity(item: InventoryItem): number {
@@ -131,6 +163,11 @@ export function countItemInInventory(id: InventoryItem['id'], inventory: Invento
 	}
 	return count;
 }
+
+export function countItemsInInventoryByHash(hash: number, inventory: InventoryObject) {
+	return countItemInInventory(inventoryItemsHash.get(hash)!.id, inventory);
+}
+
 
 export function canAddItemToInventory(inventoryItem: InventoryItem, inventory: InventoryObject, inventorySize: number) {
 	const item = getInventoryItemById(inventoryItem.id);
@@ -173,6 +210,70 @@ export function getInventorySlotsCount(supporterData?: SupporterData) {
 export function getItemFromHoldable(entityType: CreateEntityMethod['type']): CreateInventoryItem | undefined {
 	return holdableMap.get(entityType);
 }
+
+export function emptyInventory(size = getInventorySlotsCount()): InventoryObject {
+	return {
+		items: repeat(size, null)
+	};
+}
+
+//Returns true if item has been added to inventory otherwise it returns false becurse inventory it's full
+export function addOneItemToInventory(inventoryItem: InventoryItem, inventory: InventoryObject, inventorySize: number): boolean {
+	const createInventoryItem = getInventoryItemById(inventoryItem.id);
+	if (!createInventoryItem) {
+		throw new Error(`Inventory item "${inventoryItem.id}" does not exist!`);
+	}
+	const maxQuantity = createInventoryItem.maxQuantity!;
+
+	if (inventoryItem.damage) {
+		for (let i = 0; (inventorySize - 1) < inventory.items.length; i++) {
+			if (!inventory.items[i]) {
+				inventory.items[i] = createInventoryItem(1, inventoryItem.damage);
+				inventoryItem.quantity -= 1;
+				return true;
+			}
+		}
+	}
+
+	// find existing item that its quantity is below max allowed quantity
+	const existingItem = inventory.items.filter(i => i && i.id === inventoryItem.id)
+		.find(i => i && i.quantity < maxQuantity && !i.damage);
+
+	// If existing item it increment the number;
+	if (existingItem) {
+		inventoryItem.quantity--;
+		existingItem.quantity++;
+		return true;
+	} else {
+		// finds first empty space in inventory and adds item
+		for (let i = 0; i < inventorySize; i++) {
+			if (!inventory.items[i]) {
+				inventory.items[i] = createInventoryItem(1, inventoryItem.damage);
+				inventoryItem.quantity -= 1;
+				return true;
+			}
+		}
+
+	}
+	return false;
+}
+
+// Gets client inventory clone
+export function cloneInventory(inventory: InventoryObject) {
+	const inv = emptyInventory(inventory.items.length);
+	for (let i = 0; i < inventory.items.length; i++) {
+		const item = inventory.items[i];
+		if (item) {
+			const actualItem = getInventoryItemById(item.id)!(item.quantity, item.damage);
+			inv.items[i] = actualItem;
+		} else {
+			inv.items [i] = null;
+		}
+	}
+	return inv;
+}
+
+
 // Food
 export const invApple = describeInventoryItem('apple', { default: 'Apple', ru: 'Яблоко' }, {
 	holdableType: [entities.apple.type, entities.apple2.type],
@@ -254,7 +355,7 @@ export const invCookie = describeInventoryItem('cookie', { default: 'Cookie', ru
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.cookie,
+		sprite: sprites.candy_cookie,
 	}
 });
 export const invCookie2 = describeInventoryItem('cookie2', { default: 'Cookie pony', ru: 'Печенюшечная пони'}, {
@@ -262,7 +363,7 @@ export const invCookie2 = describeInventoryItem('cookie2', { default: 'Cookie po
 	invAction: InvAction.Hold,
 	maxQuantity: 16,
 	icon: {
-		sprite: sprites.cookie_pony,
+		sprite: sprites.candy_cookiePony,
 	}
 });
 export const invCandyCane = describeInventoryItem('candy_cane', { default: 'Candy cane', ru: 'Леденец'}, {
@@ -270,7 +371,7 @@ export const invCandyCane = describeInventoryItem('candy_cane', { default: 'Cand
 	invAction: InvAction.Hold,
 	maxQuantity: 16,
 	icon: {
-		sprite: sprites.candy_cane_1,
+		sprite: sprites.candy_candyCane1,
 	}
 });
 export const invCandyCane2 = describeInventoryItem('candy_cane2', { default: 'Candy cane', ru: 'Леденец'}, {
@@ -278,7 +379,7 @@ export const invCandyCane2 = describeInventoryItem('candy_cane2', { default: 'Ca
 	invAction: InvAction.Hold,
 	maxQuantity: 16,
 	icon: {
-		sprite: sprites.candy_cane_2,
+		sprite: sprites.candy_candyCane2,
 	}
 });
 export const invPizza1 = describeInventoryItem('pizza1', { default: 'Pizza', ru: 'Пицца'}, {
@@ -286,7 +387,7 @@ export const invPizza1 = describeInventoryItem('pizza1', { default: 'Pizza', ru:
 	invAction: InvAction.Hold,
 	maxQuantity: 16,
 	icon: {
-		sprite: sprites.pizza_pizza1,
+		sprite: sprites.pizza_pizzaMeat,
 	}
 });
 export const invPizza2 = describeInventoryItem('pizza2', { default: 'Pizza', ru: 'Пицца'}, {
@@ -294,7 +395,7 @@ export const invPizza2 = describeInventoryItem('pizza2', { default: 'Pizza', ru:
 	invAction: InvAction.Hold,
 	maxQuantity: 16,
 	icon: {
-		sprite: sprites.pizza_pizza2,
+		sprite: sprites.pizza_pizzaPineapple,
 	}
 });
 export const invPizzaSpoiled = describeInventoryItem('pizza_spoiled', { default: 'Pizza (spoiled)', ru: 'Пицца (тухлая)'}, {
@@ -302,7 +403,7 @@ export const invPizzaSpoiled = describeInventoryItem('pizza_spoiled', { default:
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.pizza_pizza3,
+		sprite: sprites.pizza_pizzaSpoiled,
 	}
 });
 export const invMuffin = describeInventoryItem('muffin', { default: 'Muffin', ru: 'Маффин'}, {
@@ -345,6 +446,109 @@ export const invGrape2 = describeInventoryItem('grape_purple', { default: 'Grape
 	maxQuantity: 16,
 	icon: {
 		sprite: sprites.grapes_one,
+	}
+});
+
+export const invGrapesGreenEaten1 = describeInventoryItem('grapes_green_eaten1', { default: 'Grapes (green)', ru: 'Виноград (зелёный)'}, {
+	holdableType: [entities.grapesGreen[1].type],
+	invAction: InvAction.Hold,
+	maxQuantity: 16,
+	icon: {
+		sprite: sprites.grapes_2,
+		palletIndex: 1,
+	}
+});
+export const invGrapesGreenEaten2 = describeInventoryItem('grapes_green_eaten2', { default: 'Grapes (green)', ru: 'Виноград (зелёный)'}, {
+	holdableType: [entities.grapesGreen[2].type],
+	invAction: InvAction.Hold,
+	maxQuantity: 16,
+	icon: {
+		sprite: sprites.grapes_3,
+		palletIndex: 1,
+	}
+});
+export const invGrapesGreenEaten3 = describeInventoryItem('grapes_green_eaten3', { default: 'Grapes (green)', ru: 'Виноград (зелёный)'}, {
+	holdableType: [entities.grapesGreen[3].type],
+	invAction: InvAction.Hold,
+	maxQuantity: 16,
+	icon: {
+		sprite: sprites.grapes_4,
+		palletIndex: 1,
+	}
+});
+export const invGrapesGreenEaten4 = describeInventoryItem('grapes_green_eaten4', { default: 'Grapes (green)', ru: 'Виноград (зелёный)'}, {
+	holdableType: [entities.grapesGreen[4].type],
+	invAction: InvAction.Hold,
+	maxQuantity: 16,
+	icon: {
+		sprite: sprites.grapes_5,
+		palletIndex: 1,
+	}
+});
+export const invGrapesGreenEaten5 = describeInventoryItem('grapes_green_eaten5', { default: 'Grapes (green)', ru: 'Виноград (зелёный)'}, {
+	holdableType: [entities.grapesGreen[5].type],
+	invAction: InvAction.Hold,
+	maxQuantity: 16,
+	icon: {
+		sprite: sprites.grapes_6,
+		palletIndex: 1,
+	}
+});
+export const invGrapesGreenEaten6 = describeInventoryItem('grapes_green_eaten6', { default: 'Grapes (green)', ru: 'Виноград (зелёный)'}, {
+	holdableType: [entities.grapesGreen[6].type],
+	invAction: InvAction.Hold,
+	maxQuantity: 16,
+	icon: {
+		sprite: sprites.grapes_7,
+		palletIndex: 1,
+	}
+});
+export const invGrapesPurpleEaten1 = describeInventoryItem('grapes_purple_eaten1', { default: 'Grapes (purple)', ru: 'Виноград (фиолетовый)'}, {
+	holdableType: [entities.grapesPurple[1].type],
+	invAction: InvAction.Hold,
+	maxQuantity: 16,
+	icon: {
+		sprite: sprites.grapes_2,
+	}
+});
+export const invGrapesPurpleEaten2 = describeInventoryItem('grapes_purple_eaten2', { default: 'Grapes (purple)', ru: 'Виноград (фиолетовый)'}, {
+	holdableType: [entities.grapesPurple[2].type],
+	invAction: InvAction.Hold,
+	maxQuantity: 16,
+	icon: {
+		sprite: sprites.grapes_3,
+	}
+});
+export const invGrapesPurpleEaten3 = describeInventoryItem('grapes_purple_eaten3', { default: 'Grapes (purple)', ru: 'Виноград (фиолетовый)'}, {
+	holdableType: [entities.grapesPurple[3].type],
+	invAction: InvAction.Hold,
+	maxQuantity: 16,
+	icon: {
+		sprite: sprites.grapes_4,
+	}
+});
+export const invGrapesPurpleEaten4 = describeInventoryItem('grapes_purple_eaten4', { default: 'Grapes (purple)', ru: 'Виноград (фиолетовый)'}, {
+	holdableType: [entities.grapesPurple[4].type],
+	invAction: InvAction.Hold,
+	maxQuantity: 16,
+	icon: {
+		sprite: sprites.grapes_5,
+	}
+});
+export const invGrapesPurpleEaten5 = describeInventoryItem('grapes_purple_eaten5', { default: 'Grapes (purple)', ru: 'Виноград (фиолетовый)'}, {
+	holdableType: [entities.grapesPurple[5].type],
+	invAction: InvAction.Hold,
+	maxQuantity: 16,
+	icon: {
+		sprite: sprites.grapes_6,
+	}
+});
+export const invGrapesPurpleEaten6 = describeInventoryItem('grapes_purple_eaten6', { default: 'Grapes (purple)', ru: 'Виноград (фиолетовый)'}, {
+	holdableType: [entities.grapesPurple[6].type],
+	invAction: InvAction.Hold,
+	maxQuantity: 16,
+	icon: {
+		sprite: sprites.grapes_7,
 	}
 });
 export const invChicken = describeInventoryItem('chicken', { default: 'Chicken', ru: 'Курица'}, {
@@ -392,7 +596,7 @@ export const invMug = describeInventoryItem('mug', { default: 'Mug', ru: 'Чаш
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.food2_mug1,
+		sprite: sprites.drinks2_mug1,
 	}
 });
 export const invMRE = describeInventoryItem('mre', { default: 'MRE', ru: 'ИРП'}, {
@@ -634,7 +838,13 @@ export const invNukaSign = describeInventoryItem('nuka_sign', { default: 'Nuka s
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.wepmel$icons_nukasignSmall,
-		offset: {x: 11 }
+		offset: {x: 11 },
+		lightSprite: {
+			color: 0xff401dff,
+			sprite: sprites.light_inv_nukaSign,
+			dx: 0,
+			dy: 0,
+	   }
 	}
 });
 export const invSparkleSign = describeInventoryItem('sparkle_sign', { default: 'Sparkle sign', ru: 'Спаркл-дробилка'}, {
@@ -643,7 +853,13 @@ export const invSparkleSign = describeInventoryItem('sparkle_sign', { default: '
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.wepmel$icons_sparklesignSmall,
-		offset: { x: 11 }
+		offset: { x: 11 },
+		lightSprite: {
+			color: 0x8d2fadff,
+			sprite: sprites.light_inv_sparkleSign,
+			dx: 0,
+			dy: 0,
+	   }
 	}
 });
 export const invStopSign = describeInventoryItem('stop_sign', { default: 'Stop sign', ru: 'Знак стоп'}, {
@@ -804,6 +1020,12 @@ export const invPlasmaPistol = describeInventoryItem('plasma_pistol', { default:
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.weprang_plasma,
+		lightSprite: {
+			color: 0x5cb14820,
+			sprite: sprites.light_plasmagun,
+			dx: 0,
+			dy: 0,
+	   }
 	}
 });
 export const invFlareGun = describeInventoryItem('flare_gun', { default: 'Flare gun', ru: 'Сигнальный пистолет'}, {
@@ -841,7 +1063,7 @@ export const invGrenade = describeInventoryItem('grenade', { default: 'Grenade',
 	}
 });
 // Misc items
-export const invCigar1 = describeInventoryItem('cigar1', { default: 'Cigar', ru: 'Сигарета'}, {
+export const invCigar1 = describeInventoryItem('cigar1', { default: 'Cigarette', ru: 'Сигарета'}, {
 	holdableType: [entities.cigar1.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 64,
@@ -849,15 +1071,21 @@ export const invCigar1 = describeInventoryItem('cigar1', { default: 'Cigar', ru:
 		sprite: sprites.cigar1,
 	}
 });
-export const invCigar2 = describeInventoryItem('cigar2', { default: 'Cigar', ru: 'Сигарета'}, {
+export const invCigar2 = describeInventoryItem('cigar2', { default: 'Cigarette', ru: 'Сигарета'}, {
 	holdableType: [entities.cigar2.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 64,
 	icon: {
 		sprite: sprites.inventoryAnimated_cigar2,
+		lightSprite: {
+			color: 0xffc000fa,
+			sprite: sprites.light_inv_cigar2,
+			dx: 2,
+			dy: 20,
+	   }
 	}
 });
-export const invCigar3 = describeInventoryItem('cigar3', { default: 'Cigar', ru: 'Окурок'}, {
+export const invCigar3 = describeInventoryItem('cigar3', { default: 'Cigarette butt', 'en-gb': 'Cigarette end', ru: 'Окурок'}, {
 	holdableType: [entities.cigar3.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 64,
@@ -870,7 +1098,7 @@ export const invDuctTape = describeInventoryItem('duct_tape', { default: 'Duct t
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.misc3_ducttape,
+		sprite: sprites.mischeld1_ducttape,
 	}
 });
 export const invBlowtorch = describeInventoryItem('blowtorch', { default: 'Blowtorch', ru: 'Паяльник'}, {
@@ -878,7 +1106,7 @@ export const invBlowtorch = describeInventoryItem('blowtorch', { default: 'Blowt
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.misc3_blowtorch,
+		sprite: sprites.mischeld1_blowtorch,
 	}
 });
 export const invRose = describeInventoryItem('rose', { default: 'Rose', ru: 'Роза'}, {
@@ -913,14 +1141,27 @@ export const invLantern = describeInventoryItem('lantern', { default: 'Lantern',
 	maxQuantity: 64,
 	icon: {
 		sprite: sprites.inventoryAnimated_lantern,
+		lightSprite: {
+			color: 0xffc000fa,
+			sprite: sprites.light_inv_lantern,
+			dx: 0,
+			dy: 0,
+	   }
 	}
 });
+
 export const invCrystal = describeInventoryItem('crystal', { default: 'Crystal', ru: 'Кристалл'}, {
 	holdableType: [entities.crystalHeld.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.crystals_held,
+		lightSprite: {
+			color: 0xdf6c5efa,
+			sprite: sprites.light_crystals_held,
+			dx: 7,
+			dy: 4,
+	   }
 	}
 });
 export const invCrystalLantern = describeInventoryItem('crystal_lantern', { default: 'Crystal lantern', ru: 'Кристальный фонарь'}, {
@@ -929,6 +1170,12 @@ export const invCrystalLantern = describeInventoryItem('crystal_lantern', { defa
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.crystal_lantern,
+		lightSprite: {
+			color: 0xdf6c5efa,
+			sprite: sprites.light_crystal_lantern,
+			dx: 4,
+			dy: 15,
+	   }
 	}
 });
 export const invPickaxe = describeInventoryItem('pickaxe', { default: 'Pickaxe', ru: 'Кирка'}, {
@@ -958,13 +1205,64 @@ export const invMedkit2 = describeInventoryItem('medkit2', { default: 'Medkit', 
 		sprite: sprites.misc6_medkitHeld2,
 	}
 });
+export const invBookRed = describeInventoryItem('book_red', { default: 'Book', ru: 'Книга'}, {
+	holdableType: [entities.bookHeldRed.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.books_held,
+		palletIndex: 4,
+	}
+});
+export const invBookBrown = describeInventoryItem('book_brown', { default: 'Book', ru: 'Книга'}, {
+	holdableType: [entities.bookHeldBrown.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.books_held,
+		palletIndex: 3,
+	}
+});
+export const bookHeldGreen = describeInventoryItem('book_green', { default: 'Book', ru: 'Книга'}, {
+	holdableType: [entities.bookHeldGreen.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.books_held,
+		palletIndex: 1,
+	}
+});
+export const invBookBlue = describeInventoryItem('book_blue', { default: 'Book', ru: 'Книга'}, {
+	holdableType: [entities.bookHeldBlue.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.books_held,
+		palletIndex: 0,
+	}
+});
+export const invBookPurple = describeInventoryItem('book_purple', { default: 'Book', ru: 'Книга'}, {
+	holdableType: [entities.bookHeldPurple.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.books_held,
+		palletIndex: 2,
+	}
+});
 export const invFlare = describeInventoryItem('flare', { default: 'Flare (burning)', ru: 'Файер (горящий)'}, {
 	holdableType: [entities.flare1.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 16,
 	icon: {
 		sprite: sprites.inventoryAnimated_flare1,
-		offset: { x: 3 }
+		offset: { x: 3 },
+		/*lightSprite: {
+			color: 0xff0000ff,
+			sprite: sprites.light_inv_flare,
+			dx: 0,
+			dy: 0,
+	   }*/
 	}
 });
 export const invFlare2 = describeInventoryItem('flare2', { default: 'Flare (burning)', ru: 'Файер (горящий)'}, {
@@ -973,7 +1271,13 @@ export const invFlare2 = describeInventoryItem('flare2', { default: 'Flare (burn
 	maxQuantity: 16,
 	icon: {
 		sprite: sprites.inventoryAnimated_flare2,
-		offset: { x: 3 }
+		offset: { x: 3 },
+		/*lightSprite: {
+			color: 0xff0000ff,
+			sprite: sprites.light_inv_flare,
+			dx: 0,
+			dy: 0,
+	   }*/
 	}
 });
 export const invFlareOff = describeInventoryItem('flareoff1', { default: 'Flare', ru: 'Файер'}, {
@@ -997,7 +1301,7 @@ export const invExtinguisher = describeInventoryItem('extinguisher', { default: 
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.heldmisc1_extinguisherheld,
+		sprite: sprites.mischeld1_extinguisherheld,
 	}
 });
 export const invClipboard = describeInventoryItem('clipboard', { default: 'Clipboard', ru: 'Планшет'}, {
@@ -1046,6 +1350,12 @@ export const invChemRed = describeInventoryItem('chem_red', { default: 'Chemligh
 	maxQuantity: 16,
 	icon: {
 		sprite: sprites.chemlight_red,
+		lightSprite: {
+			color: 0xff2e00fa,
+			sprite: sprites.light_inv_chemlight,
+			dx: -7,
+			dy: 0,
+	   }
 	}
 });
 export const invChemGreen = describeInventoryItem('chem_green', { default: 'Chemlight (green)', ru: 'Химсвет (зелёный)'}, {
@@ -1054,6 +1364,12 @@ export const invChemGreen = describeInventoryItem('chem_green', { default: 'Chem
 	maxQuantity: 16,
 	icon: {
 		sprite: sprites.chemlight_green,
+		lightSprite: {
+			color: 0x01f118fa,
+			sprite: sprites.light_inv_chemlight,
+			dx: -7,
+			dy: 0,
+	   }
 	}
 });
 export const invChemYellow = describeInventoryItem('chem_yellow', { default: 'Chemlight (yellow)', ru: 'Химсвет (жёлтый)'}, {
@@ -1062,6 +1378,12 @@ export const invChemYellow = describeInventoryItem('chem_yellow', { default: 'Ch
 	maxQuantity: 16,
 	icon: {
 		sprite: sprites.chemlight_yellow,
+		lightSprite: {
+			color: 0xffd700fa,
+			sprite: sprites.light_inv_chemlight,
+			dx: -7,
+			dy: 0,
+	   }
 	}
 });
 export const invChemBlue = describeInventoryItem('chem_blue', { default: 'Chemlight (blue)', ru: 'Химсвет (синий)'}, {
@@ -1070,6 +1392,12 @@ export const invChemBlue = describeInventoryItem('chem_blue', { default: 'Chemli
 	maxQuantity: 16,
 	icon: {
 		sprite: sprites.chemlight_blue,
+		lightSprite: {
+			color: 0x0062fffa,
+			sprite: sprites.light_inv_chemlight,
+			dx: -7,
+			dy: 0,
+	   }
 	}
 });
 export const invPotionRed = describeInventoryItem('potion_red', { default: 'Potion (red)', ru: 'Зелье (красное)'}, {
@@ -1077,7 +1405,8 @@ export const invPotionRed = describeInventoryItem('potion_red', { default: 'Poti
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.potions_red,
+		palletIndex: 1,
+		sprite: sprites.potions_potion,
 	}
 });
 export const invPotionPurple = describeInventoryItem('potion_purple', { default: 'Potion (purple)', ru: 'Зелье (фиолетовое)'}, {
@@ -1085,7 +1414,8 @@ export const invPotionPurple = describeInventoryItem('potion_purple', { default:
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.potions_purple,
+		palletIndex: 4,
+		sprite: sprites.potions_potion,
 	}
 });
 export const invPotionMagenta = describeInventoryItem('potion_magenta', { default: 'Potion (magenta)', ru: 'Зелье (магентовое)'}, {
@@ -1093,7 +1423,8 @@ export const invPotionMagenta = describeInventoryItem('potion_magenta', { defaul
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.potions_magenta,
+		palletIndex: 3,
+		sprite: sprites.potions_potion,
 	}
 });
 export const invPotionOrange = describeInventoryItem('potion_orange', { default: 'Potion (orange)', ru: 'Зелье (оранжевое)'}, {
@@ -1101,7 +1432,8 @@ export const invPotionOrange = describeInventoryItem('potion_orange', { default:
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.potions_orange,
+		palletIndex: 2,
+		sprite: sprites.potions_potion,
 	}
 });
 export const invPotionGreen = describeInventoryItem('potion_green', { default: 'Potion (green)', ru: 'Зелье (зелёное)'}, {
@@ -1109,7 +1441,7 @@ export const invPotionGreen = describeInventoryItem('potion_green', { default: '
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.potions_green,
+		sprite: sprites.potions_potion,
 	}
 });
 
@@ -1131,15 +1463,26 @@ export const invBandagesDirty = describeInventoryItem('bandages_dirty', { defaul
 });
 
 // previous state counters
-export const invGift = describeInventoryItem('gift', { default: 'Gift', ru: 'Подарок'}, {
+//toys
+export const invGift = describeInventoryItem('gift', { default: '🎄 Gift (toy)', ru: '🎄 Подарок (игрушка)'}, {
 	holdableType: [entities.gift2.type, entities.gift1.type],
 	invAction: InvAction.Hold,
-	maxQuantity: 64,
+	maxQuantity: 8,
+	icon: {
+		sprite: sprites.gift_1,
+		palletIndex: 3
+	}
+});
+//weapons
+export const invGiftWeapons = describeInventoryItem('gift-weapons', { default: '🎄 Gift (weapon)', ru: '🎄 Подарок (оружие)'}, {
+	holdableType: [entities.gift6.type, entities.gift5.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 8,
 	icon: {
 		sprite: sprites.gift_1,
 	}
 });
-export const invConfetti = describeInventoryItem('confetti', { default: 'Confetti', ru: 'Конфетти'}, {
+export const invConfetti = describeInventoryItem('confetti', { default: '🎄 Confetti', ru: '🎄 Конфетти'}, {
 	holdableType: [entities.confettiGun.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 64,
@@ -1152,7 +1495,7 @@ export const invMintAlts = describeInventoryItem('mint_als', { default: 'Mint-al
 	invAction: InvAction.Hold,
 	maxQuantity: 64,
 	icon: {
-		sprite: sprites.candy1,
+		sprite: sprites.mintal1,
 	}
 });
 export const invWater = describeInventoryItem('water', { default: 'Water', ru: 'Вода'}, {
@@ -1160,7 +1503,7 @@ export const invWater = describeInventoryItem('water', { default: 'Water', ru: '
 	invAction: InvAction.Hold,
 	maxQuantity: 64,
 	icon: {
-		sprite: sprites.drinks2_water,
+		sprite: sprites.drinks_water,
 	}
 });
 export const invBeer = describeInventoryItem('beer', { default: 'Beer', ru: 'Пиво'}, {
@@ -1200,7 +1543,7 @@ export const invEvergrain = describeInventoryItem('evergrain', { default: 'Everg
 	invAction: InvAction.Hold,
 	maxQuantity: 64,
 	icon: {
-		sprite: sprites.drinks2_everclear,
+		sprite: sprites.drinks_everclear,
 	}
 });
 
@@ -1295,7 +1638,7 @@ export const invLemonade = describeInventoryItem('lemonade2', { default: 'Lemona
 	invAction: InvAction.Hold,
 	maxQuantity: 64,
 	icon: {
-		sprite: sprites.drinks_lemonade2,
+		sprite: sprites.drinks_lemonade,
 	}
 });
 export const invDrapis = describeInventoryItem('drapis', { default: 'Drapis', ru: 'Драпис'}, {
@@ -1314,8 +1657,14 @@ export const invXmasHockeyStick = describeInventoryItem('xmas_hockey_stick', { d
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.wepmelxmas_hockeystick,
-		offset: { x: 8 }
-	}
+		offset: { x: 8 },
+		lightSprite: {
+			color: 0xf5e065ff,
+			sprite: sprites.light_xmas_hockeystick,
+			dx: 9,
+			dy: 2,
+	   }
+	},
 });
 export const invXmasBaseballBat = describeInventoryItem('xmas_baseball_bat', { default: '🎄 Bat', ru: '🎄 Бита'}, {
 	holdableType: [entities.baseballbatxmas.type],
@@ -1368,13 +1717,87 @@ export const invXmasStopSign = describeInventoryItem('xmas_stop_sign', { default
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.wepmelxmas_stopsignSmall,
-		offset: { x: 10 }
+		offset: { x: 10 },
+		lightSprite: {
+			color: 0xffffffff,
+			sprite: sprites.light_xmas_stopsignSmall,
+			dx: 0,
+			dy: 0,
+	   }
+	}
+});
+//unique loot
+export const invWpnMeleeUniqueKrivbekhavi = describeInventoryItem('wpn_melee_unique_krivbekhavi', { default: '💎 Krivbekhavi', ru: '💎 Кривбекчави'}, {
+	holdableType: [entities.wpnMeleeUniqueKrivbekhavi.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.wepmel$sharp_grippa_looted,
+		offset: { x: 2 },
+		light: {
+ 			color: 0x3cfe43ff,
+ 			dx: -8,
+ 			dy: -3,
+ 			h: 20,
+ 			w: 40
+ 		},
+ 		lightSprite: {
+ 			color: 0x3cfe43ff,
+ 			sprite: sprites.light_grippa_looted,
+ 			dx: 9,
+ 			dy: 2,
+		}
+	}
+});
+//new
+export const invMedicineCarex = describeInventoryItem('medicine_carex', { default: '⚕ CareX', ru: '⚕ CareX'}, {
+	holdableType: [entities.medicineCarex.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 8,
+	icon: {
+		sprite: sprites.carex_icon,
+		light: {
+ 			color: 0xc5003aff,
+ 			dx: -6,
+ 			dy: -5,
+ 			h: 54,
+ 			w: 50
+ 		},
+ 		lightSprite: {
+ 			color: 0xc5003aff,
+ 			sprite: sprites.light_carex_icon,
+ 			dx: 5,
+ 			dy: 2,
+		}
 	}
 });
 
 if (DEVELOPMENT) {
+	describeInventoryItem('op_ban_hamer', { default: 'Ban hammer' }, {
+		holdableType: [entities.wpn999.type],
+		invAction: InvAction.Hold,
+		flags: InventoryItemFlags.CannotDropOnPublicMap | InventoryItemFlags.CannotDropOnPrivateMap | InventoryItemFlags.ForbidSelling,
+		maxQuantity: 1,
+		icon: {
+			offset: {
+				x: 7
+			},
+			sprite: sprites.admin_banhammer,
+			light: {
+				 color: 0xef0000fa,
+				 dx: -17,
+				 dy: -13,
+				 h: 100,
+				 w: 130
+			 },
+		}
+	});
+}
+
+
+if (DEVELOPMENT) {
 	// test item with durability, only appears in development...
-	describeInventoryItem('leaf-with-durability', { default: 'Leaf', ru: 'Листочек'}, {
+	describeInventoryItem('leaf-with-durability', { default: 'Leaf', ru: 'Листочек'}, { // DEVNOTE: You do not need to translte dev items
 		invAction: InvAction.Hold,
 		holdableType: [entities.leaves1.type],
 		icon: {
@@ -1382,4 +1805,20 @@ if (DEVELOPMENT) {
 		},
 		maxDurability: 200,
 	});
+	describeInventoryItem('test-description', { default: 'Description tester'}, {
+		description: { default: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.' },
+		invAction: InvAction.None,
+		icon: {
+			sprite: sprites.leaf_1,
+		},
+	});
+
+	describeInventoryItem('test-description-new-lines', { default: 'Description tester'}, {
+		description: { default: 'Lorem ipsum dolor sit amet,\nconsectetur adipiscing elit,\nsed do eiusmod tempor\nincididunt\nut\nlabore\net\ndolore\nmagna\naliqua.' },
+		invAction: InvAction.None,
+		icon: {
+			sprite: sprites.leaf_1,
+		},
+	});
+
 }

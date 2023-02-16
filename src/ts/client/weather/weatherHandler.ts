@@ -9,16 +9,8 @@ import { LightData } from '../../common/timeUtils';
 import { Snow } from './snow';
 import { Wind } from '../../client/weather/wind';
 import * as entities from '../../common/entities';
-
-export const WEATHER_ENTITIES = [
-	entities.rain.type,
-	entities.raindrop.type,
-	entities.fog.type,
-	entities.cloud.type,
-	entities.canada.type,
-	entities.canada2.type,
-	...Snow.SNOW.map(e => e.type)
-];
+import { symGameMap } from '../../common/symbols';
+import { blizzardEntities, snowEntities } from '../../common/entityConstants';
 
 export class WeatherHandler {
 
@@ -32,6 +24,8 @@ export class WeatherHandler {
 	private flashHandler: FlashHandler;
 	private leafWind: Wind;
 	private snow: Snow;
+	private blizzard: Snow;
+
 	constructor(private game: PonyTownGame) {
 		this.lightHandler = new LightHandler(game);
 		this.flashHandler = new FlashHandler(game, this.lightHandler);
@@ -39,10 +33,11 @@ export class WeatherHandler {
 		this.radStorm = new FogHandler(game, this.lightHandler, this.flashHandler, true);
 		this.fog = new FogHandler(game, this.lightHandler, this.flashHandler, false);
 		this.leafWind = new Wind(game, [entities.canada, entities.canada2]);
-		this.snow = new Snow(game);
+		this.snow = new Snow(game, snowEntities);
+		this.blizzard = new Snow(game, blizzardEntities);
 
-		this.weather = game.map.state.weather;
-		this.indoor = this.isIndoor(game.map.type);
+		this.weather = game[symGameMap].state.weather;
+		this.indoor = this.isIndoor(game[symGameMap].type);
 	}
 	tick (delta: number) {
 		if (!this.indoor) {
@@ -51,6 +46,7 @@ export class WeatherHandler {
 			this.fog.update(delta, this.canDoTransition(Weather.Fog));
 			this.leafWind.update(delta, this.canDoTransition(Weather.AutumnWind));
 			this.snow.update(delta, this.canDoTransition(Weather.Snow));
+			this.blizzard.update(delta, this.canDoTransition(Weather.Blizzard));
 			this.flashHandler.update(delta);
 		}
 		if (!this.isWeatherInProgress) {
@@ -64,7 +60,6 @@ export class WeatherHandler {
 		const updateProps = () => {
 			this.weather = this.mapWeather;
 			this.indoor = indoor;
-			this.updateTracks();
 		};
 		if (indoor) {
 			updateProps();
@@ -129,10 +124,6 @@ export class WeatherHandler {
 				return false;
 		}
 	}
-	private updateTracks() {
-		this.game.audio.initTracks(this.game.season, this.game.holiday, this.game.map.type, this.game.map.state.weather);
-		this.game.audio.playNextIfNotSameAll();
-	}
 	private canDoTransition(weather: Weather): boolean {
 		if (this.weather !== weather) return false;
 		switch (weather) {
@@ -149,6 +140,7 @@ export class WeatherHandler {
 				if (this.rainHandler.transition !== 0 || this.radStorm.transition !== 0 || this.fog.transition !== 0) return false;
 				return true;
 			case Weather.Snow:
+			case Weather.Blizzard:
 				return true;
 			default:
 				return false;
@@ -164,9 +156,9 @@ export class WeatherHandler {
 		return false;
 	}
 	private get mapWeather() {
-		return this.game.map.state.weather;
+		return this.game[symGameMap].state.weather;
 	}
 	private get mapType() {
-		return this.game.map.type;
+		return this.game[symGameMap].type;
 	}
 }

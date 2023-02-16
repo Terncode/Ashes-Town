@@ -102,9 +102,9 @@ function omitGuns(info: PonyInfoNumber) {
 	return !info.waistBattleAccessory || !includes(BATTLE_SADDLE, toInt(info.waistBattleAccessory.type));
 }
 
-function omitFrontHooves(info: PonyInfoNumber) {
-	return empty(info.frontHooves) && emptyOrUnlocked(info.backHooves);
-}
+//function omitFrontHooves(info: PonyInfoNumber) {
+//	return empty(info.frontHooves) && emptyOrUnlocked(info.backHooves);
+//}
 
 function readTimes(read: ReadBits, count: number, bitsPerItem: number): number[] {
 	const result: number[] = [];
@@ -126,7 +126,7 @@ const setFields: SetDefinition[] = [
 	{ name: 'tail', sets: sprites.tails[0]! },
 	{ name: 'horn', sets: sprites.horns! },
 	{ name: 'wings', sets: sprites.wings[0]! },
-	{ name: 'frontHooves', sets: frontHooves[1]!, preserveOnZero: true, minColors: 1, omit: omitFrontHooves },
+	{ name: 'frontHooves', sets: frontHooves[1]!, preserveOnZero: true, minColors: 1 },
 	{ name: 'backHooves', sets: sprites.backLegHooves[1]! },
 	{ name: 'facialHair', sets: mergedFacialHair! },
 	{ name: 'headAccessory', sets: mergedHeadAccessories },
@@ -189,6 +189,10 @@ const setFields: SetDefinition[] = [
 	{ name: 'backLegRight', sets: sprites.backLegs[1]!, preserveOnZero: true, omit: omitBackLegs, skipLastPatternColor: true },
 	// { name: 'backLegRight', sets: sprites.frontLegs[1]!, preserveOnZero: true, omit: info => !info.unlockBackLegs  },
 	{ name: 'sleeveAccessoryRight', sets: sprites.frontLegSleeves[1]!, preserveOnZero: true, omit: info => !info.unlockSleeves },
+
+
+	{ name: 'frontHoovesRight', sets: frontHooves[1]!, preserveOnZero: true, minColors: 1 },
+	{ name: 'backHoovesRight', sets: sprites.backLegHooves[1]! },
 ];
 
 const booleanFields: FieldDefinition<boolean>[] = [
@@ -218,6 +222,8 @@ const booleanFields: FieldDefinition<boolean>[] = [
 	{ name: 'unlockSleeves'},
 	{ name: 'matchFrontLegsPatterns'},
 	{ name: 'matchBackLegsPatterns'},
+	{ name: 'unlockFrontHooves' },
+	{ name: 'unlockBackHooves' },
 ];
 
 const numberFields: FieldDefinition<number>[] = [

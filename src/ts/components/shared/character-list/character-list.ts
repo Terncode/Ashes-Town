@@ -1,12 +1,14 @@
 import { Component, Output, EventEmitter, ViewChild, ElementRef, OnInit, Input, NgZone } from '@angular/core';
 import { uniq } from 'lodash';
-import { Key } from '../../../client/input/input';
+import { KeyString } from '../../../client/input/input';
 import { PonyObject } from '../../../common/interfaces';
 import { clamp, flatten } from '../../../common/utils';
-import { isMobile } from '../../../client/data';
+import { isUsingTouch } from '../../../client/data';
 import { Model } from '../../services/model';
 import { LATEST_CHARACTER_LIMIT } from '../../../common/constants';
 import { faHashtag } from '../../../client/icons';
+import { definedLocalization } from '../../../client/gameUtils';
+import * as lang from './../../../client/localization/langCommon';
 
 function getSortTag(pony: PonyObject) {
 	const match = pony.desc && /(?:^| )@(top|end|\d+)(?:$| )/.exec(pony.desc);
@@ -48,6 +50,7 @@ function comparePonies(a: PonyObject, b: PonyObject) {
 	styleUrls: ['character-list.scss'],
 })
 export class CharacterList implements OnInit {
+	readonly lang = lang;
 	readonly hashIcon = faHashtag;
 	@Input() inGame = false;
 	@Input() canNew = false;
@@ -71,7 +74,7 @@ export class CharacterList implements OnInit {
 		return this.model.ponies.length > LATEST_CHARACTER_LIMIT;
 	}
 	get placeholder() {
-		return `search (${this.model.ponies.length} / ${this.model.characterLimit} ponies)`;
+		return `${definedLocalization.get(lang.lSearch)} (${this.model.ponies.length} / ${this.model.characterLimit} ${definedLocalization.get(lang.lCharacters)})`;
 	}
 	ngOnInit() {
 		this.updatePonies();
@@ -80,12 +83,12 @@ export class CharacterList implements OnInit {
 			.filter(x => /^#/.test(x)))
 			.sort();
 
-		if (!isMobile) {
+		if (!isUsingTouch) {
 			setTimeout(() => this.searchInput.nativeElement.focus());
 		}
 	}
 	keydown(e: KeyboardEvent) {
-		if (e.keyCode === Key.ESCAPE) {
+		if (e.code === KeyString.ESCAPE) {
 			if (this.search) {
 				e.preventDefault();
 				e.stopPropagation();
@@ -94,7 +97,7 @@ export class CharacterList implements OnInit {
 			} else {
 				this.closed();
 			}
-		} else if (e.keyCode === Key.ENTER) {
+		} else if (e.code === KeyString.ENTER || e.code === KeyString.NUMPAD_ENTER) {
 			const pony = this.ponies[this.selectedIndex];
 
 			if (pony) {
@@ -102,9 +105,9 @@ export class CharacterList implements OnInit {
 			} else {
 				this.closed();
 			}
-		} else if (e.keyCode === Key.UP) {
+		} else if (e.code === KeyString.ARROW_UP) {
 			this.setSelectedIndex(this.selectedIndex <= 0 ? (this.ponies.length - 1) : (this.selectedIndex - 1));
-		} else if (e.keyCode === Key.DOWN) {
+		} else if (e.code === KeyString.ARROW_DOWN) {
 			this.setSelectedIndex(this.selectedIndex === (this.ponies.length - 1) ? 0 : (this.selectedIndex + 1));
 		}
 	}
@@ -168,5 +171,8 @@ export class CharacterList implements OnInit {
 				this.unsetPreview(this.previewPony);
 			}
 		});
+	}
+	getLang(index: number) {
+		return definedLocalization.get(index);
 	}
 }

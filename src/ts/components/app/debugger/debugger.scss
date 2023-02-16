@@ -1,0 +1,70 @@
+@import 'partials/variables';
+
+.debug-inner {
+	position: relative;
+	display: block;
+	min-width: 200px;
+    // min-height: 300px;
+}
+
+.debug-title {
+	background-color: rgba(0, 0, 0, 0.75);
+	// min-width: 150px;
+	// min-height: 30px;
+	user-select: none;
+	padding: 2px 4px;
+	display: flex;
+}
+
+.debug-drag {
+	cursor: grab;
+	flex-grow: 1;
+}
+
+.debug-body {
+	padding: 2px 4px;
+	max-height: 425px;
+	overflow: auto;
+	&::-webkit-scrollbar {
+		height: 8px;
+		width: 8px;
+	}
+	
+	&::-webkit-scrollbar-track {
+		background: transparent;
+	}
+	
+	&::-webkit-scrollbar-thumb {
+		background: lighten($primary, 10%);
+		overflow-x: auto;
+	
+		&:hover {
+			background: lighten($primary, 20%);
+		}
+			
+		&:active {
+			background: lighten($primary, 30%);
+		}
+	}
+}
+
+.debug-wnd {
+	background-color: rgba(0, 0, 0, 0.5);
+	position: fixed;
+	z-index: 9999999;
+	border: 2px solid;
+	width: max-content;
+}
+
+.debug-option {
+	cursor: pointer;
+	border: 1px solid green;
+	margin: 2px;
+	padding: 2px;
+	user-select: none;
+}
+
+.active {
+	background-color: green;
+	color: black;
+}

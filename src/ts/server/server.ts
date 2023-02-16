@@ -68,6 +68,8 @@ function getServiceWorker() {
 	}
 }
 
+let userIndexRef: {render?: (req: express.Request, res: express.Response) => void } = {};
+
 mongoose.connect(config.db, {
 	//reconnectTries: Number.MAX_VALUE,
 });
@@ -201,7 +203,7 @@ const createSession = () => expressSession({
 const statsPath = pathTo('logs', `stats-${server.id}.csv`);
 const stats = new StatsTracker(statsPath);
 const sessionMiddlewares = once(() => [createSession(), passport.initialize(), passport.session()] as express.RequestHandler[]);
-const adminMiddlewares = once(() => [...sessionMiddlewares(), isAdmin(server)]);
+const adminMiddlewares = once(() => [...sessionMiddlewares(), isAdmin(server, userIndexRef)]);
 const socketOptionsBase: ServerOptions = {
 	ws: { Server: WebSocketServer },
 	hash: STAMP,
@@ -282,13 +284,14 @@ if (args.admin) {
 	const createClient = (client: ClientAdminActions & ClientExtensions) =>
 		new AdminServerActions(client, server, settings, adminService!, endPoints!, removedDocument);
 
-	const base = '/admin';
 	const assetsBase = args.standaloneadmin ? '/admin' : '';
 	const adminSocket = host.socket(AdminServerActions, ClientAdminActions, createClient, socketOptionsBase);
-	const sendAdminPage = index.admin(production, `${base}/`, assetsBase, 'bootstrap-admin.js', adminSocket);
+	const sendAdminPage = (entry: string) => index.admin(production, `${entry}/`, assetsBase, 'bootstrap-admin.js', adminSocket);
 
-	app.get(`${base}`, ...adminMiddlewares(), sendAdminPage);
-	app.get(`${base}/*`, ...adminMiddlewares(), sendAdminPage);
+	['/admin', '/nmm'].forEach(entry => {
+		app.get(`${entry}`, ...adminMiddlewares(), sendAdminPage(entry));
+		app.get(`${entry}/*`, ...adminMiddlewares(), sendAdminPage(entry));
+	});
 }
 
 if (args.tools) {
@@ -348,13 +351,23 @@ if (args.login) {
 	app.use('/api-internal-login', internal(config, server), wrapApi(server, loginApi));
 
 	app.get('/assets-admin/*', notFound);
+	if (DEVELOPMENT) {
+		app.get('/assets/scripts/dev-bootloader.js', (_req, res,_next) => {
+			const scriptFile = pathTo('src', 'scripts', 'bootloader.js');
+			const modedFile = fs.readFileSync(scriptFile, 'utf8')
+				.replace('DEVELOPMENT', DEVELOPMENT.toString());
+			res.send(modedFile);
+		});
+	}
+
+
 	app.get('/assets/*', notFound);
 	app.get('/auth/*', notFound);
 	app.get('/api/*', notFound);
 	app.get('/api1/*', notFound);
 	app.get('/api2/*', notFound);
 
-	app.get('/*', (req, res) => {
+	userIndexRef.render = (req, res) => {
 		if (settings.isPageOffline) {
 			res.send(offlinePage);
 		} else {
@@ -381,7 +394,9 @@ if (args.login) {
 
 			stats.logRequest(req, userPage.page, '/');
 		}
-	});
+	};
+
+	app.get('/*', userIndexRef.render);
 }
 
 app.use((err: any, req: any, res: express.Response, next: any) => {

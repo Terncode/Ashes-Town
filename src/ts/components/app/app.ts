@@ -19,8 +19,9 @@ import { isPony } from '../../common/pony';
 import { findEntityById } from '../../common/worldMap';
 import { isSelected } from '../../client/gameUtils';
 import { SettingsService } from '../services/settingsService';
-import * as lang from '../../client/localizationStrings/langApp';
+import * as lang from '../../client/localization/langApp';
 import { definedLocalization } from '../../client/gameUtils';
+import { symGameMap, symGameServiceSelected } from '../../common/symbols';
 
 export function tooltipConfig() {
 	return Object.assign(new TooltipConfig(), { container: 'body' });
@@ -45,6 +46,7 @@ export class App implements OnInit, OnDestroy {
 	@ViewChild('reloadModal', { static: true }) reloadModal!: TemplateRef<any>;
 	@ViewChild('signInModal', { static: true }) signInModal!: TemplateRef<any>;
 	@ViewChild('tosModal', { static: true }) tosModal!: TemplateRef<any>;
+	dev = DEVELOPMENT;
 	readonly lang = lang;
 	readonly version = version;
 	readonly date = new Date();
@@ -74,8 +76,7 @@ export class App implements OnInit, OnDestroy {
 		private router: Router,
 		private activatedRoute: ActivatedRoute,
 		private errorReporter: ErrorReporter,
-	) {
-	}
+	) {	}
 	get canInstall() {
 		return false;
 	}
@@ -96,7 +97,7 @@ export class App implements OnInit, OnDestroy {
 		return this.game.notifications;
 	}
 	get selected() {
-		return this.gameService.selected;
+		return this.gameService[symGameServiceSelected];
 	}
 	get playing() {
 		return this.gameService.playing;
@@ -195,7 +196,7 @@ export class App implements OnInit, OnDestroy {
 			return;
 		}
 
-		let entity = findEntityById(this.game.map, message.entityId);
+		let entity = findEntityById(this.game[symGameMap], message.entityId);
 
 		if (entity && (!isPony(entity) || entity === this.game.player)) {
 			return;
@@ -226,6 +227,9 @@ export class App implements OnInit, OnDestroy {
 	}
 	get disabledUI() {
 		return this.settingsService.browser.disableUI;
+	}
+	get dead() {
+		return this.game.player && this.game.player.dead;
 	}
 	getLang(index: number) {
 		return definedLocalization.get(index);

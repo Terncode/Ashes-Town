@@ -1,6 +1,6 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { remove, uniq } from 'lodash';
+import { chunk, remove, uniq } from 'lodash';
 import {
 	Account, Event, Auth, ROLES, Character, MergeInfo, MergeAccountData, SupporterInvite, accountFlags,
 	OriginInfoBase, DuplicateResult, AroundEntry, LogEntry
@@ -13,14 +13,15 @@ import {
 	faIdBadge, faEnvelope, faFont, faCompressArrowsAlt, faComment, faSignOutAlt, faUsers, faCheckCircle,
 	faDatabase, faCopy, faCalendar, faExclamationCircle, faPlus, faMinus, faGlasses
 } from '../../../client/icons';
-import { flagsToString, includes, flatten, removeItem, writeClipboard, clamp } from '../../../common/utils';
+import { flagsToString, includes, flatten, removeItem, writeClipboard, cloneDeep } from '../../../common/utils';
 import { CreateInventoryItem, Subscription } from '../../../common/interfaces';
 import { showTextInNewTab } from '../../../client/htmlUtils';
-import { SECOND } from '../../../common/constants';
+import { INVENTORY_ROW_SIZE, MIN_ADULT_AGE, SECOND } from '../../../common/constants';
 import { InventoryItem, InventoryObject } from '../../../common/interfaces';
-import { canAddItemToInventory, getInventorySlotsCount, inventoryItems } from '../../../common/inventory';
+import { emptyInventory, getInventoryItemById, inventoryItems, isOverStack } from '../../../common/inventory';
 import { getItemButton, getMaxDurability } from '../../../client/buttonActions';
-import { actionButtons } from '../../../client/game';
+import { loadAndInitSpriteSheets } from '../../../client/spriteUtils';
+import { ReleaseMove } from '../../shared/inventory-item-slot/inventory-item-slot';
 
 const defaultLimit = 15;
 const defaultDuplicatesLimit = 10;
@@ -55,7 +56,11 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 	readonly plusIcon = faPlus;
 	readonly minusIcon = faMinus;
 	readonly roles = ROLES;
-	ages = [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18];
+	readonly inventoryRowSize = INVENTORY_ROW_SIZE;
+	readonly tempNumber = 1000;
+	readonly trashIndex = this.tempNumber * 2;
+	invChanged = false;
+	ages: number[] = [];
 	account?: Account;
 	duplicates?: DuplicateResult[];
 	ponyNames?: string[];
@@ -73,6 +78,9 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 	rawData?: string;
 	invites?: SupporterInvite[];
 	inventory?: InventoryObject;
+	fetchedInventory?: InventoryObject;
+	inventoryRow?: (InventoryItem | null)[][];
+	helperInv: (InventoryItem | null)[] = new Array(4);
 	auths: string[] = [];
 	origins: OriginInfoBase[] = [];
 	counters: { key: string; value: any; }[] = [];
@@ -94,9 +102,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 	permaHiddenLimit = defaultLimit;
 	copyToolTip = '';
 	inventories: CreateInventoryItem[] = [];
-	addInventory?: InventoryItem;
-	removeInventory?: number;
-	selectedItem?: CreateInventoryItem;
+	adminStorage: InventoryItem[][] = [];
 	private id?: string;
 	private aroundMap = new Map<string, AroundEntry[]>();
 	private duplicatesLimits = new Map<string, number>();
@@ -106,6 +112,11 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 	private accountSubscription?: Subscription;
 	private originsSubscription?: Subscription;
 	constructor(private route: ActivatedRoute, private model: AdminModel) {
+
+		for (let i = 0; i < 100; i++) {
+			this.ages.push(i);
+		}
+
 	}
 	get canRemove() {
 		return hasRole(this.model.account, 'superadmin');
@@ -152,6 +163,8 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 			this.update();
 		});
 
+		loadAndInitSpriteSheets();
+
 		this.model.updated = () => this.update();
 		this.update();
 	}
@@ -168,6 +181,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 		this.banLog = undefined;
 		this.merges = undefined;
 		this.inventory = undefined;
+		this.inventoryRow = [];
 		this.support = undefined;
 		this.invites = undefined;
 		this.accountObject = undefined;
@@ -219,6 +233,13 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 			this.ignores = [];
 			this.ignoredBy = [];
 		}
+	}
+	activateAdminStorage() {
+		const inv: InventoryItem[] = [];
+		inventoryItems.forEach((value) => {
+			inv.push(value(value.maxQuantity || 0));
+		});
+		this.adminStorage = chunk(inv, INVENTORY_ROW_SIZE);
 	}
 	refreshAround() {
 		const account = this.account;
@@ -298,89 +319,47 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 				.then(() => this.friends && removeItem(this.friends, friendId));
 		}
 	}
-	get canAddItem() {
-		if (this.addInventory && this.inventory) {
-			return canAddItemToInventory(this.addInventory, this.inventory, getInventorySlotsCount((this.model.account && this.model.account.supporter)));
+	private genRows() {
+		if (this.inventory) {
+			this.inventoryRow = chunk(this.inventory.items, INVENTORY_ROW_SIZE);
 		}
-		return false;
 	}
 	fetchInventory() {
 		if (this.account) {
 			this.model.getAccountInventory(this.account._id).then(inv => {
-				this.model.loadAndInitSpriteSheets().then(() => {
-					this.addInventory = undefined;
-					this.removeInventory = undefined;
-					this.inventory = inv;
-					if (!this.inventories.length) {
-						inventoryItems.forEach(item => {
-							this.inventories.push(item);
-						});
+				this.invChanged = false;
+				this.inventory = inv;
+				this.fetchedInventory = cloneDeep(this.inventory);
+				this.genRows();
+				if (!this.inventories.length) {
+					inventoryItems.forEach(item => {
+						this.inventories.push(item);
+					});
+				}
+			});
+		}
+	}
+	async updateInventory() {
+		if (this.account && this.inventory) {
+			this.model.getAccountInventory(this.account._id).then(inv => {
+				if (JSON.stringify(this.fetchedInventory) === JSON.stringify(inv)) {
+					this.fetchedInventory = cloneDeep(this.inventory);
+					this.invChanged = false;
+					this.model.updateInventory(this.account!._id, this.inventory!);
+				} else {
+					const res = confirm('Inventory has been updated by user. Would you like to forcefully update inventory? This will override user changes!');
+					if (res) {
+						this.model.updateInventory(this.account!._id, this.inventory!);
+						this.invChanged = false;
+						this.fetchedInventory = cloneDeep(this.inventory);
+					} else {
+						this.fetchedInventory = cloneDeep(inv);
+						this.inventory = inv;
 					}
-					this.redrawActions();
-				});
+				}
+				this.genRows();
 			});
 		}
-	}
-	addItemQuantityChange(number: string) {
-		const shouldBeNumber = parseInt(number, 10);
-		if (isNaN(shouldBeNumber) || this.addInventory!.damage !== undefined) {
-			this.addInventory!.quantity = 1;
-		} else {
-			this.addInventory!.quantity = clamp(shouldBeNumber, 1, this.selectedItem!.maxQuantity!);
-		}
-	}
-	addItemDamageChange(number: string) {
-		const shouldBeNumber = parseInt(number, 10);
-
-		if (isNaN(shouldBeNumber)) {
-			this.addInventory!.damage = 0;
-		} else {
-			this.addInventory!.damage = clamp(shouldBeNumber, 0, this.selectedItem!.maxDurability!);
-		}
-		this.addInventory!.quantity = 1;
-	}
-	addInventoryItem() {
-		if (this.account && this.addInventory) {
-			const item = this.addInventory;
-			this.model.addItemToAccountInventory(this.account._id, item.id, item.quantity, item.damage).then(inventory => {
-				this.addInventory = undefined;
-				this.removeInventory = undefined;
-				this.inventory = inventory;
-				this.redrawActions();
-			});
-		} else {
-			this.selectedItem = this.inventories[0];
-			this.addInventory = this.selectedItem(1);
-		}
-		this.redrawActions();
-	}
-	removeInventoryItem(index?: number, remove?: boolean) {
-		if (remove) {
-			if (this.account && this.removeInventory !== undefined) {
-				const item = this.inventory!.items[this.removeInventory]!;
-				this.model.removeItemFromInventory(this.account._id, this.removeInventory, item.id, item.quantity, item.damage).then(inventory => {
-					this.addInventory = undefined;
-					this.removeInventory = undefined;
-					this.inventory = inventory;
-					this.redrawActions();
-				});
-			}
-		} else {
-			this.removeInventory = index || 0;
-		}
-
-		this.redrawActions();
-	}
-	selectInvItemChange() {
-		this.addInventory = this.selectedItem!(this.addInventory!.quantity, this.addInventory!.damage);
-		this.redrawActions();
-	}
-	redrawActions() {
-		setTimeout(() => {
-			actionButtons.forEach((a) => {
-				a.draw();
-			});
-		});
 	}
 	getItemButton(inventoryItem?: InventoryItem) {
 		return getItemButton(inventoryItem);
@@ -635,7 +614,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 				`\tcharacters: ${JSON.stringify(account.characters)}`,
 				`\tfriends: ${JSON.stringify(account.friends)}`,
 				`\tignores: ${JSON.stringify(account.ignores)}`,
-				`\tinventory: ${JSON.stringify(account.inventory)}`,
+				`\tinventory: ${stringifyInventory(account.inventory || emptyInventory())}`,
 			].join('\n');
 		}
 
@@ -655,7 +634,18 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 	}
 	setAge(age: number) {
 		if (this.account) {
+			const isUserUnderage = age < MIN_ADULT_AGE;
+			if (isUserUnderage && !confirm([
+				`Settings age under ${MIN_ADULT_AGE} will automatically logout the player!`,
+				`Are you sure you want to continue?`,
+			].join('\n'))) {
+			 	return;
+			}
 			this.model.setAge(this.account._id, age);
+			if (isUserUnderage) {
+				this.model.kick(this.account._id, '');
+				this.clearSessions();
+			}
 		}
 	}
 	addEmail() {
@@ -704,7 +694,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 	}
 	private appendUnableToAddItems(mergeData: MergeInfo['data'], string: string, prettify = true) {
 		if (mergeData && mergeData.unableToAddItems) {
-			const data = prettify ? JSON.stringify(mergeData.unableToAddItems, undefined, 2) : JSON.stringify(mergeData.unableToAddItems);
+			const data = prettify ? stringifyItems(mergeData.unableToAddItems || emptyInventory().items) : JSON.stringify(mergeData.unableToAddItems);
 			return `Unable to add to inv:\n ${data}\n${string}`;
 		} else {
 			return string;
@@ -742,4 +732,129 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 			this.copyToolTip = '';
 		}, result ? SECOND * 2 : SECOND * 30);
 	}
+	onMove(releaseMove: ReleaseMove) {
+		if (!this.inventory) return;
+
+		if (releaseMove.to) {
+			const tempIndexTo = releaseMove.to.index - this.tempNumber;
+			const tempIndexFrom = releaseMove.from.index - this.tempNumber;
+			if (releaseMove.to.index === this.trashIndex) {
+				if (releaseMove.from.index >= this.tempNumber) {
+					if (this.helperInv[tempIndexFrom]) {
+						this.helperInv[tempIndexFrom]!.quantity = releaseMove.from.count;
+						if (this.helperInv[tempIndexFrom]!.quantity <= 0) {
+							this.helperInv[tempIndexFrom] = null;
+						}
+					}
+				} else if (this.inventory.items[releaseMove.from.index]) {
+					this.inventory.items[releaseMove.from.index]!.quantity = releaseMove.from.count;
+					if (this.inventory.items[releaseMove.from.index]!.quantity <= 0) {
+						this.inventory.items[releaseMove.from.index] = null;
+					}
+					this.invChanged = true;
+				}
+				this.genRows();
+				return;
+			}
+
+			// admin storage
+			if (releaseMove.from.index < 0) {
+				const actualIndex = Math.abs(releaseMove.from.index + 1);
+				const index = actualIndex % INVENTORY_ROW_SIZE;
+				const row = Math.floor(actualIndex / INVENTORY_ROW_SIZE);
+				this.adminStorage[row][index];
+				if (releaseMove.to.index >= this.tempNumber) {
+					if (this.helperInv[tempIndexTo]) {
+						this.helperInv[tempIndexTo]!.quantity = releaseMove.to.count;
+					} else {
+						const createInventoryItem = getInventoryItemById(this.adminStorage[row][index]!.id)!;
+						this.helperInv[tempIndexTo]! = createInventoryItem(releaseMove.to.count);
+					}
+				} else if (releaseMove.to.index > 0) {
+					if (this.inventory.items[releaseMove.to.index]) {
+						this.inventory.items[releaseMove.to.index]!.quantity = releaseMove.to.count;
+					} else {
+						const createInventoryItem = getInventoryItemById(this.adminStorage[row][index]!.id)!;
+						this.inventory.items[releaseMove.to.index]! = createInventoryItem(releaseMove.to.count);
+					}
+					this.invChanged = true;
+				}
+				// if index is bigger tempNumber we are moving item to temporary inventory
+			} else if (releaseMove.to.index >= this.tempNumber) {
+				// move item to pos
+				if (this.helperInv[tempIndexTo]) {
+					this.helperInv[tempIndexTo]!.quantity = releaseMove.to.count;
+				} else {
+					let createInventoryItem: CreateInventoryItem;
+					if (releaseMove.from.index >= this.tempNumber) {
+						createInventoryItem = getInventoryItemById(this.helperInv[tempIndexFrom]!.id)!;
+					} else {
+						createInventoryItem = getInventoryItemById(this.inventory.items[releaseMove.from.index]!.id)!;
+					}
+					this.helperInv[tempIndexTo] = createInventoryItem(releaseMove.to.count);
+				}
+
+				// correct existing
+				if (releaseMove.from.index >= this.tempNumber) {
+					this.helperInv[tempIndexFrom]!.quantity = releaseMove.from.count;
+					if (this.helperInv[tempIndexFrom]!.quantity <= 0) {
+						this.helperInv[tempIndexFrom] = null;
+					}
+				} else {
+					this.inventory.items[releaseMove.from.index]!.quantity = releaseMove.from.count;
+					if (this.inventory.items[releaseMove.from.index]!.quantity <= 0) {
+						this.inventory.items[releaseMove.from.index] = null;
+						this.invChanged = true;
+					}
+				}
+			} else if (releaseMove.from.index >= this.tempNumber) {
+				if (this.inventory.items[releaseMove.to.index]) {
+					this.inventory.items[releaseMove.to.index]!.quantity = releaseMove.to.count;
+					this.invChanged = true;
+				} else {
+					const createInventoryItem = getInventoryItemById(this.helperInv[tempIndexFrom]!.id)!;
+					this.inventory.items[releaseMove.to.index] = createInventoryItem(releaseMove.to.count);
+					this.invChanged = true;
+				}
+				if (this.helperInv[tempIndexFrom]) {
+					this.helperInv[tempIndexFrom]!.quantity =  releaseMove.from.count;
+					if (this.helperInv[tempIndexFrom]!.quantity <= 0) {
+						this.helperInv[tempIndexFrom] = null;
+					}
+				}
+			} else {
+				if (releaseMove.from.item && isOverStack(releaseMove.from.item, releaseMove.from.count)) return;
+				if (releaseMove.to.item && isOverStack(releaseMove.to.item, releaseMove.to.count)) return;
+
+				const createInventoryItem = getInventoryItemById(this.inventory.items[releaseMove.from.index]!.id)!;
+				this.inventory.items[releaseMove.from.index]!.quantity = releaseMove.from.count;
+				this.inventory.items[releaseMove.to.index] = createInventoryItem(releaseMove.to.count);
+
+				this.invChanged = true;
+				if (this.inventory.items[releaseMove.from.index]?.quantity === 0) {
+					this.inventory.items[releaseMove.from.index] = null;
+				}
+				if (releaseMove.to && this.inventory.items[releaseMove.to.index]?.quantity === 0) {
+					this.inventory.items[releaseMove.to.index] = null;
+				}
+			}
+		}
+		this.genRows();
+	}
+
+}
+
+function stringifyItems(items: (InventoryItem | null)[]) {
+	const itemStrings: string[] = [];
+	for (let i = 0; i < items.length; i++) {
+		if (items[i]) {
+			itemStrings.push(`[${items[i]!.id}(${items[i]!.quantity}${items[i]!.damage ? `${items[i]!.damage}` : ''})]`);
+		} else {
+			itemStrings.push(`[]`);
+		}
+	}
+	return `[${itemStrings.join(',')}]`;
+}
+function stringifyInventory(inventory: InventoryObject) {
+	return stringifyItems(inventory.items);
 }

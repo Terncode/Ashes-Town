@@ -31,3 +31,11 @@ try {
 		(window as any).devicePixelRatio = 1;
 	}
 } catch { }
+
+if (DEVELOPMENT) { // Fix for firefox in dev
+	try {
+		if (!('TouchEvent' in window)) {
+			(window as any).TouchEvent = Event;
+		}
+	} catch {}
+}

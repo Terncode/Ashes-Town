@@ -46,8 +46,10 @@ module.exports = {
 			  'allowSingleExtends': true
 			}
 		],
+		'camelcase': 'warn',
 		'no-trailing-spaces': 'warn',
 		'no-unused-labels': 'error',
+		'keyword-spacing': ['warn', { 'before': true, 'after': true }],
 		'no-new-wrappers': 'error',
 		'no-debugger': 'error',
 		'no-eval': 'error',

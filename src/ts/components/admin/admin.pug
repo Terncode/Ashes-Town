@@ -20,6 +20,9 @@
 
 	.admin-view.mt-5
 		router-outlet
+	.event-time-offset-warning(*ngIf="timeOffset") 
+		span Event offset is active ({{ timeOffset }})
+		button.btn.btn-secondary.btn-sm.p-2.m-2((click)="resetOffset()") Reset offset
 
 .admin-error(*ngIf="model.error")
 	.alert.alert-danger

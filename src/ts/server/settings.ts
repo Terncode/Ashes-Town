@@ -17,11 +17,13 @@ export async function loadSettings() {
 	try {
 		const json = await readFileAsync(settingsPath, 'utf8');
 		return JSON.parse(json) as Settings;
-	} catch (e) {
-		if (e.code === 'ENOENT') {
+	} catch (error) {
+		const e = error as any;
+		if ('code' in e && e.code === 'ENOENT') {
 			try {
 				await mkdirAsync(paths.pathTo('settings'));
-			} catch (e2) {
+			} catch (error2) {
+				const e2 = error2 as any;
 				if (e2.code !== 'EEXIST') throw e;
 			}
 		} else {

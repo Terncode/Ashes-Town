@@ -2,7 +2,7 @@ import { repeat } from 'lodash';
 import { isForbiddenMessage, createIsSuspiciousMessage } from '../common/security';
 import {
 	ChatType, MessageType, Action, LeaveReason, isPublicChat, isPartyChat, isPublicMessage, isPartyMessage,
-	toMessageType, isWhisper, isWhisperTo, isPublicTyping, isPartyTyping, isWhisperTyping, isTypingMessage
+	toMessageType, isWhisper, isWhisperTo, isPublicTyping, isPartyTyping, isWhisperTyping, isTypingMessage, LocaleIndex
 } from '../common/interfaces';
 import { trimRepeatedLetters, urlRegexTexts, ipRegexText, urlExceptionRegex } from '../common/filterUtils';
 import { parseExpression } from '../common/expressionUtils';
@@ -277,6 +277,10 @@ export function saySystem(client: IClient, message: string) {
 	sayTo(client, client.pony, message, MessageType.System);
 }
 
+export function saySystemLocalized(client: IClient, localeIndex: LocaleIndex) {
+	sayTo(client, client.pony, client.localization.get(localeIndex), MessageType.System);
+}
+
 function sayToClient(
 	client: IClient, entity: ServerEntity, message: string, censoredMessage: string, type: MessageType,
 	settings: GameServerSettings
@@ -324,6 +328,11 @@ function sayWhisper(
 	if (target === undefined || target.shadowed || isHiddenBy(client, target)) {
 		saySystem(client, `Couldn't find this player`);
 	} else {
+		if (target.dead) {
+			saySystem(client, `Player is dead`);
+			return;
+		}
+
 		const friend = isFriend(client, target);
 
 		if (!friend && client.accountSettings.ignoreNonFriendWhispers) {

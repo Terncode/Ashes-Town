@@ -1,12 +1,26 @@
 a.btn.btn-default(routerLink="/")
 	fa-icon([icon]="homeIcon")
 
+button.btn.btn-secondary.m-2((click)="hideName = !hideName") Show/hide names
+button.btn.btn-secondary.m-2((click)="shuffle()") Shuffle
+
 .d-flex.flex-wrap(*ngIf="ready")
-	div.m-2(*ngFor="let item of inventoryItems; index as i")
-		action-button(
-			[action]="getItemButton(item)"
-			[damage]="item.damage"
-			[maxDurability]="item.maxDurability"
+	div.item(*ngFor="let item of inventoryItems; index as i")
+		inventory-item-slot(
+			[item]="item"
+			[index]="i"
+			(released)="onMove($event)"
+			(use)="itemUse(item)"
 			)
-		span {{item.id}}
 	
+
+
+.d-flex.flex-wrap(*ngIf="ready")
+	inventory-item-slot(
+		[item]="inventoryItems[0]"
+		[canMove]="false"
+		[selectiveUse]="true"
+		(onSelectiveUse)="selectiveUse($event)"
+		)
+
+

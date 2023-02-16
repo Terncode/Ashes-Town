@@ -4,6 +4,9 @@ import { Point, Rect, Entity, Dict, Holiday, Season } from './interfaces';
 import { tileWidth, tileHeight, SECOND, MINUTE, HOUR, DAY } from './constants';
 import { ACCESS_ERROR, NOT_FOUND_ERROR, OFFLINE_ERROR, PROTECTION_ERROR } from './errors';
 import * as moment from 'moment';
+
+export const empty = {};
+
 // enum
 
 export function invalidEnum(value: never) {
@@ -625,100 +628,54 @@ export function attachDebugMethod(name: string, method: any) {
 		}
 	}
 }
-
-
-export class FixLengthArray<I = any> {
-	protected array: I[] = [];
-	constructor(private _length: number, preFill?: I) {
-		if (preFill !== undefined) {
-			for (let i = 0; i < _length; i++) {
-				this.push(preFill);
+/* istanbul ignore next */
+export function attachDebugMethodToDebugger(method: () => void, getName: string | (() => string)) {
+	if (DEVELOPMENT) {
+		if (!SERVER) {
+			if (!(window as any).runtimeDebugger) {
+				(window as any).runtimeDebugger = [];
 			}
-		}
-	}
 
-	push(...items: I[]) {
-		this.array.push(...items);
-		while (this.array.length > this._length) {
-			this.array.shift();
-		}
+			const runtimeDebugger: {name: number, fn?: () => string}[] = (window as any).runtimeDebugger;
+			const name: (() => string) = typeof getName === 'string' ? () => getName : getName;
+			const ref = {
+				name: name(),
+				fn: () => {
+					method();
+					ref.name = name();
+				},
+			};
+			runtimeDebugger.push(ref as any);
 
-		return this.array.length - 1;
-	}
-	unshift(...items: I[]) {
-		this.array.unshift(...items);
-		while (this.array.length > this._length) {
-			this.array.pop();
 		}
-		return this.array.length - 1;
-	}
-	index(i: number) {
-		return this.array[i];
-	}
-	get length() {
-		return this.array.length;
-	}
-	set length(value: number) {
-		this.array.length = value;
-	}
-	setMaxLength(value: number) {
-		this._length = value;
-	}
-}
-export class DebugArray extends FixLengthArray<number> {
-	private _max = 0;
-	constructor(size: number, preFill = 0) {
-		super(size, preFill);
-	}
-
-	getAvg(): number {
-		return this.array.reduce((a, b) => a + b, 0) / this.length;
-	}
-	push(...items: number[]) {
-		items.forEach(e => {
-			if (this._max < e) {
-				this._max = e;
-			}
-		});
-		return super.push.apply(this, items);
-	}
-	resetMax() {
-		this._max = Math.max.apply(null, this.array);
-	}
-	get max() {
-		return this._max;
 	}
 }
 
-export class SelfCleaningStringSet {
-	private object: {[key: string]: NodeJS.Timeout} = {};
-	constructor(private time = 1000) {}
+export function getXandYFromDegrees(degrees: number, radius: number) {
+	const radians = degrees * (Math.PI / 180);
+	const x = Math.cos(radians) * radius;
+	const y = Math.sin(radians) * radius;
+	return point(x, y);
+}
 
-	add(value: string) {
-		this.delete(value);
-		this.object[value] = setTimeout(() => {
-			this.delete(value);
-		}, this.time);
 
-		return this;
+export function isErrorAlike(errorQuestionMark: unknown): errorQuestionMark is { message: string, stack?: string } {
+	if (errorQuestionMark && typeof errorQuestionMark === 'object') {
+		return 'message' in errorQuestionMark || 'stack' in errorQuestionMark;
 	}
-	has(value: string) {
-		return !!this.object[value];
-	}
-	clear() {
-		const keys = Object.keys(this.object);
-		for (let i = 0; i < keys.length; i++) {
-			clearTimeout(this.object[keys[i]]);
-			delete this.object[keys[i]];
-		}
-	}
-	delete(value: string) {
-		if (this.object[value]) {
-			clearTimeout(this.object[value]);
-			delete this.object[value];
-		}
-	}
-	get size() {
-		return Object.keys(this.object).length;
-	}
+	return false;
+}
+
+export function randomBoolean() {
+	return Math.random() > 0.5;
+}
+
+// Mutates the array
+export function shuffle<A = any>(array: A[]) {
+	return array.sort(() => randomBoolean() ? 1 : -1);
+}
+
+// Does not mutate the array
+export function shuffleSafe<A = any>(array: A[]) {
+	return shuffle([...array]);
 }

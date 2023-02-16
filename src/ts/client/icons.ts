@@ -8,6 +8,7 @@ import {
 } from '../generated/fa-icons';
 
 export {
+	faMousePointer,
 	faHashtag,
 	faCog,
 	faCogs,
@@ -128,6 +129,12 @@ export {
 	faBoxOpen,
 	faGlasses,
 	faList,
+	faRobot,
+	faBug,
+	faSmog,
+	faLightbulb,
+	faDoorOpen,
+	faKeyboard,
 } from '../generated/fa-icons';
 
 import {

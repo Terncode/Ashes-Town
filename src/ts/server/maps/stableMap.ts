@@ -2,19 +2,21 @@ import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators, pickConfetti, createVendingMachine } from '../mapUtils';
+import { addSpawnPointIndicators, createVendingMachine } from './utils/mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { TileType, MapType, Holiday, ServerFlags, Season } from '../../common/interfaces';
 import { hasFlag } from '../../common/utils';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
-import { setEntityName } from '../entityUtils';
-import { createCoolDownGive, createHoverVoid } from '../controllerUtils';
+import { setEntityAnimation, setEntityName } from '../entityUtils';
+import { createCoolDownGive, createHoverVoid, createSignWithText } from '../controllerUtils';
 import * as ctrl from '../controllers';
 import { vendingMachineTradeItems } from '../tradeItems';
-import { holdItem } from '../playerUtils';
-import { DefinedLocalization } from '../../common/localization';
+import { holdItem, decreasesDrunk } from '../playerUtils';
 import { createWarp, createWarpFromPoint, createWarpToPoint, linkWarp, Warp, WarpFrom, WarpTo } from '../../common/warp';
+import { lOutOfOrder, lStableElevator, lStableFloorName } from '../localization/langMaps';
+import { stableFurnitureDrinkFountainAnimation } from '../../common/entities';
+
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable1.json'), 'utf8'));
 
@@ -48,20 +50,54 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 	}
 
 	if (isHalloween) {
-		add(entities.bloodwall2(29.3, 35.05));
-		add(entities.bloodfloor2(38.75, 38));
-		add(entities.bloodfloor3(29.4375, 28.2083));
-
-		add(entities.jackoOn(25.3125, 34.042));
+		add(createSignWithText(29.594, 35, 'Days without an accident', `"0"`, entities.halloweenNoteAccident));
+		add(entities.bloodfloor3(27.594, 34.5));
+		add(entities.bloodfloor2(27.938, 34.708));
+		add(entities.halloweenBannerJackosTall(29.531, 35));
+		add(entities.jacko75(20.156, 36.959));
+		add(entities.jacko47(45.469, 27.625));
+		add(entities.jacko27(24.188, 15.5));
+		add(entities.halloweenBannerBloodwingsTall(16.5, 26));
+		add(entities.halloweenBannerBatsTall(42.46875, 26));
 	}
 
 	if (isChristmas || isNewYears) {
-		//const boxOfXmas = add(entities.crateXmasWeapons(29.75, 36));
-		//setEntityName(boxOfXmas, 'Box of holiday weapons!');
+		add(entities.meshuraVertical(24, 35));
+		add(entities.meshuraVertical(25, 35));
+		add(entities.meshuraVertical(26, 35));
+		add(entities.meshuraVertical(27, 35));
+		add(entities.meshuraVertical(28, 35));
+		add(entities.meshuraVertical(29, 35));
+		add(entities.meshuraVertical(30, 35));
+		add(entities.meshuraVertical(31, 35));
+		add(entities.meshuraVertical(32, 35));
+		add(entities.meshuraVertical(13, 26));
+		add(entities.meshuraVertical(14, 26));
+		add(entities.meshuraVertical(15, 26));
+		add(entities.meshuraVertical(16, 26));
+		add(entities.meshuraVertical(17, 26));
+		add(entities.meshuraVertical(39, 26));
+		add(entities.meshuraVertical(40, 26));
+		add(entities.meshuraVertical(41, 26));
+		add(entities.meshuraVertical(42, 26));
+		add(entities.meshuraVertical(43, 26));
+		add(entities.meshuraVerticalEndLeft(23, 35));
+		add(entities.meshuraVerticalEndLeft(12, 26));
+		add(entities.meshuraVerticalEndLeft(38, 26));
+		add(entities.meshuraVerticalEndRight(44, 26));
+		add(entities.meshuraVerticalEndRight(33, 35));
+		add(entities.meshuraVerticalEndRight(18, 26));
+		add(entities.xmasTreeTiny1(14.281, 26.250));
+		add(entities.xmasTreeTiny3(34.188, 15.917));
+		add(entities.giftPile1(39.094, 26.292));
+		add(entities.gift4(14.531, 26.542));
+		add(entities.giftPile4(18.063, 26.042));
+		add(entities.giftPile3(25.344, 35.417));
+		add(entities.giftBig1(34.469, 35.708));
+		add(entities.gift6(37.563, 35.667));
 
-		add(entities.stablexmastree2(36.3125, 38.375));
-		add(entities.stablexmastreestump(36.34375, 38.25));
-		add(entities.giftPilePine(36.25, 39.25));
+		add(entities.xmasMeshuraWall2(12.40625, 27));
+		add(entities.xmasMeshuraWall1(43.1875, 27));
 	}
 
 	if (isNewYears) {
@@ -74,6 +110,21 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		add(entities.confetti1(27.0625, 37.792));
 		add(entities.confetti1(35.375, 38.5414));
 		add(entities.confetti1(33.28125, 37.167));
+
+		// master 160223
+		// add(entities.newYearBanner(24.375, 27));
+		// add(entities.confetti1(28.84375, 26.125));
+		// add(entities.confetti4(32.75, 30.75));
+		// add(entities.confetti1(40.125, 28.5));
+		// add(entities.confetti3(43.03125, 31.75));
+		// add(entities.confetti2(20.84375, 40));
+		// add(entities.confetti2(14.40625, 27.625));
+		// add(entities.confetti2(18.65625, 31));
+		// add(entities.confetti1(24.875, 29));
+		// add(entities.confetti2(27.0625, 36));
+		// add(entities.confetti1(35.375, 38.5414));
+		// add(entities.confetti1(29.75, 44.75));
+
 		add(entities.confetti1(37.65625, 36.5414));
 	}
 }
@@ -90,16 +141,56 @@ export function updateStableMapSeason(world: World, map: ServerMap, season: Seas
 export function createStableMap(world: World): ServerMap {
 	const map = createServerMap('stable', MapType.Stable, 7, 6, TileType.None, MapUsage.Public);
 
-	map.spawnArea = rect(27.5, 29, 3, 2);
+
+	map.spawnArea = rect(27, 29, 3, 2);
 	map.tilesLocked = true;
 
 	deserializeMap(map, mapData);
-	map.spawns.set('stableFloor1cave', rect(27.5, 45, 2, 0.75));
+	map.spawns.set('stableFloor1Cave', rect(27.5, 45, 2, 0.75));
 	map.spawns.set('stableFloor1Left', rect(15, 27, 1, 1));
 	map.spawns.set('stableFloor1Right', rect(41, 27, 1, 1));
 
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 
+	const drinkingFountain = (x: number, y: number, type: 'right' | 'left') => {
+		let fountainType = entities.dummy;
+		let water = entities.dummy(x, y);
+		let delay = 5;
+
+		switch (type) {
+			case 'right':
+				fountainType = entities.stableFurnitureDrinkFountainRight;
+				water = entities.stableFurnitureDrinkFountainWaterRight(x, y);
+				break;
+			case 'left':
+				fountainType = entities.stableFurnitureDrinkFountainLeft;
+				water = entities.stableFurnitureDrinkFountainWaterLeft(x, y);
+				break;
+		}
+		add(water);
+		const fountain = world.addEntity(fountainType(x, y), map);
+
+		fountain.serverUpdate = delta => {
+			delay -= delta;
+			fountain.interact = (_, client ) => {
+				if (delay < 0) {
+					setEntityAnimation(water, stableFurnitureDrinkFountainAnimation.water);
+					delay = 5;
+					decreasesDrunk(client, 1);
+					const options = client.pony.options;
+					if (options && (options.hold === entities.emptyglassHeld.type)) {
+						holdItem(client.pony, entities.water2held.type);
+					}
+				} else if (delay < 1) {
+					setEntityAnimation(water, stableFurnitureDrinkFountainAnimation.nowater);
+				}
+			};
+		};
+		//setEntityName(fountain, 'Drinking fountain');
+		return fountain;
+	};
+	drinkingFountain(11.3125, 30.5, 'right');
+	drinkingFountain(45.53125, 30.5, 'left');
 	//stable door open
 	add(entities.stableWallDoorNoCol(27, 35));
 	add(entities.stableWallDoorArc(28.5, 35));
@@ -107,7 +198,8 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.terminalDoorOff(27.3125, 35));
 
 	add(entities.vaultdoorInside (24.4375, 59));
-	add(entities.trigger4x1(26.5, 46.5)).trigger = (_, client) => goToMap(world, client, 'cave', 'stableEntrance');
+
+	add(entities.trigger4x1(26.5, 46.5)).trigger = (_, client) => goToMap(world, client, 'cave', 'stableEntranceCave');
 
 	//elevators
 	add(entities.elevatorFloor(15.5, 23.75));
@@ -186,10 +278,6 @@ export function createStableMap(world: World): ServerMap {
 	add(kuler(30.78125, 21.71));
 
 	const ctrls = map.controllers;
-
-	ctrls.push(new ctrl.CollectableController(
-		world, map, [entities.confettiGun], 3, pickConfetti, undefined, undefined, undefined,
-		() => world.holiday === Holiday.NewYears));
 
 	ctrls.push(new ctrl.UpdateController(map));
 	add(entities.intercom(20.5, 16));
@@ -412,7 +500,9 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.benchMetal(11.5, 31));
 	add(entities.neonStable2(11.09375, 29));
 	add(entities.neonStable2(11.09375, 33));
+
 	add(entities.stableFurnitureDrinkFountainRight(11.3125, 30.5));
+
 	add(entities.benchMetal2(14, 35));
 	add(entities.benchMetal2(17, 35));
 	add(entities.stableWallLong(19, 35));
@@ -435,6 +525,8 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.erTech4(22.09375, 36.75));
 	add(entities.cardboardbox(19.875, 36.75));
 	add(entities.mreboxTall2(19.84375, 36.959));
+	// add(entities.mreboxTall2(19.84375, 36.917)); // master 160223
+
 	add(entities.stableWallTopMiddleTop(33.75, 35));
 	add(entities.stableWall(33, 35));
 	// Added: 230 / 337
@@ -475,7 +567,9 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.benchMetal(45.5, 31));
 	add(entities.neonStable3(45.875, 29));
 	add(entities.neonStable3(45.875, 33));
+
 	add(entities.stableFurnitureDrinkFountainLeft(45.53125, 30.5));
+
 	add(entities.benchMetal2(43, 35));
 	add(entities.stableWallTopMiddleSideRight(23, 44));
 	add(entities.stableWallHalfRight1(22, 44));
@@ -571,17 +665,6 @@ export function createStableMap(world: World): ServerMap {
 	return map;
 }
 
-const lStableElevator = DefinedLocalization.define({
-	default: 'Stable elevator',
-	ru: 'Лифт Стойла',
-	'en-gb': 'Stable lift'
-});
-
-const lStableFloorName = [1, 2, 3].map(n => DefinedLocalization.define({
-	default: `Floor ${n}`,
-	ru: `Этаж ${n}`,
-}));
-
 export function createStableElevators(world: World, stable1: ServerMap, stable2: ServerMap, stable3?: ServerMap) {
 	createWarp({
 		name: lStableElevator, world,
@@ -595,11 +678,6 @@ export function createStableElevators(world: World, stable1: ServerMap, stable2:
 	});
 
 }
-
-const outOfOrder = DefinedLocalization.define({
-	default: 'Out of order',
-	// ru: ''
-});
 
 const trigger = entities.triggerHouseDoor;
 function createLeftElevator(stable1: ServerMap, stable2: ServerMap, stable3?: ServerMap): Warp {
@@ -619,7 +697,8 @@ function createLeftElevator(stable1: ServerMap, stable2: ServerMap, stable3?: Se
 	from.push(stable2El.from);
 	to.push(stable2El.to);
 
-	if(stable3) {
+	if (stable3) {
+
 		const stable3El = linkWarp(
 			createWarpFromPoint(stable3, 10.5, 6, trigger),
 			createWarpToPoint('stable3', lStableFloorName[2], 'stableFloor3Left'));
@@ -631,7 +710,7 @@ function createLeftElevator(stable1: ServerMap, stable2: ServerMap, stable3?: Se
 			createWarpFromPoint(stable2, 10.5, 6, trigger),
 			//createWarpToPoint('stable3', lStableFloorName[2], 'stableFloor3Left'));
 			createWarpToPoint('stable2', lStableFloorName[2], 'stableFloor2Left'));
-		stable3El.to.disabled = outOfOrder;
+		stable3El.to.disabled = lOutOfOrder;
 		from.push(stable3El.from);
 		to.push(stable3El.to);
 	}
@@ -656,7 +735,7 @@ function createRightElevator(stable1: ServerMap, stable2: ServerMap, stable3?: S
 	from.push(stable2El.from);
 	to.push(stable2El.to);
 
-	if(stable3) {
+	if (stable3) {
 		const stable3El = linkWarp(
 			createWarpFromPoint(stable3, 36, 5, trigger),
 			createWarpToPoint('stable3', lStableFloorName[2], 'stableFloor3Right'));
@@ -668,7 +747,7 @@ function createRightElevator(stable1: ServerMap, stable2: ServerMap, stable3?: S
 			createWarpFromPoint(stable2, 36, 5, trigger),
 			//createWarpToPoint('stable3', lStableFloorName[2], 'stableFloor3Right'));
 			createWarpToPoint('stable2', lStableFloorName[2], 'stableFloor2Right'));
-		stable3El.to.disabled = outOfOrder;
+		stable3El.to.disabled = lOutOfOrder;
 		from.push(stable3El.from);
 		to.push(stable3El.to);
 	}

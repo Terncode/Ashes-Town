@@ -14,6 +14,9 @@ import { loadAndInitSpriteSheets } from '../../../client/spriteUtils';
 import { StorageService } from '../../services/storageService';
 import { ErrorReporter } from '../../services/errorReporter';
 import { REQUEST_DATE_OF_BIRTH } from '../../../common/constants';
+import { symModelSavePony } from '../../../common/symbols';
+import { definedLocalization } from '../../../client/gameUtils';
+import * as lang from './../../../client/localization/langPlaybox';
 
 const ignoredErrors = [
 	WEBGL_CREATION_ERROR,
@@ -34,6 +37,7 @@ const ignoredErrors = [
 	styleUrls: ['play-box.scss'],
 })
 export class PlayBox implements OnInit {
+	readonly lang = lang;
 	readonly spinnerIcon = faSpinner;
 	readonly warningIcon = faExclamationCircle;
 	readonly infoIcon = faInfoCircle;
@@ -143,7 +147,7 @@ export class PlayBox implements OnInit {
 			const delayTime = (!DEVELOPMENT && this.gameService.wasPlaying) ? 1500 : 10;
 
 			delay(delayTime) // delay joing if user reloaded the game instead of leaving cleanly
-				.then(() => this.model.savePony(this.model.pony))
+				.then(() => this.model[symModelSavePony](this.model.pony))
 				.then(pony => this.joining ? this.gameService.join(pony.id) : Promise.resolve())
 				.catch((e: RequestError) => {
 					if (!/^Cancelled/.test(e.message)) {
@@ -165,6 +169,7 @@ export class PlayBox implements OnInit {
 		this.gameService.leave('Cancelled joining');
 	}
 	reload() {
+		// @ts-ignore passing true in reload hards reload on firefox
 		location.reload(true);
 	}
 	hardReload() {
@@ -188,5 +193,8 @@ export class PlayBox implements OnInit {
 			this.model.updateAccount({ birthdate: this.birthdate });
 			this.birthdateSet = true;
 		}
+	}
+	getLang(index: number) {
+		return definedLocalization.get(index);
 	}
 }

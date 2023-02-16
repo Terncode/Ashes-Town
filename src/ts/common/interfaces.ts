@@ -2,6 +2,7 @@ import { Texture2D } from '../graphics/webgl/texture2d';
 import { WHITE, SHADOW_COLOR } from './colors';
 import { Animator } from './animator';
 import { Language } from './localization';
+import { symPalettePonyInfo, symPonyInfo } from './symbols';
 
 export type Log = (...args: any[]) => void;
 export type Apply = (func: () => void) => void;
@@ -35,6 +36,7 @@ export const enum Weather {
 	Fog,
 	AutumnWind,
 	Snow,
+	Blizzard,
 }
 
 
@@ -55,6 +57,8 @@ export const enum MapFlags {
 	EditableTiles = 4,
 	EdibleGrass = 8,
 	EditableEntitiesFire = 16,
+	EnableMelee = 32,
+	NoFly = 64,
 }
 
 export const enum NotificationFlags {
@@ -181,6 +185,7 @@ export const enum EntityFlags {
 	BobbingWater = 262144,
 	WalkableWater = 524288,
 	NPC = 1048576,
+	HouseRemovable = 2097152,
 }
 
 export const enum EntityState {
@@ -211,6 +216,7 @@ export const enum EntityState {
 	PonySprinting = 6 << 4,
 	PonyDrunkStanding = 7 << 4,
 	PonyDrunkSitting = 8 << 4,
+	PonyJumping = 9 << 4,
 	PonyStateMask = 0xf << 4,
 
 	// animated entities
@@ -571,6 +577,7 @@ export const enum InteractAction {
 	GiveCookie2,
 	GiveMedkit1,
 	GiveMedkit2,
+	GiveBook,
 }
 
 export interface EntityPart {
@@ -671,7 +678,26 @@ export interface EntityPart {
 
 	//animation duration
 	animationTime?: number;
+
+	maxHealth?: number;
+	healthBar?: HealthBar;
+	nameVisible?: boolean;
 }
+
+export interface HealthBar {
+	numbers: HealthBarFloatingNumber[];
+	health: number;
+	time: number;
+	diff: number;
+}
+
+export interface HealthBarFloatingNumber {
+	time: number;
+	color: number;
+	value: string;
+	offset: number;
+}
+
 
 export interface Entity extends EntityPart {
 	id: number;
@@ -720,15 +746,18 @@ export const enum DoAction {
 }
 
 export interface Pony extends Entity {
-	info: string | Uint8Array | undefined;
+	info: string | Uint8Array | undefined | null;
 	expr: number;
 	currentExpression: number;
 	extra: boolean;
 	toy: number;
+	size?: number;
 	swimming: boolean;
 	inTheAirDelay: number;
 	hold: number;
-	palettePonyInfo: PalettePonyInfo | undefined;
+	attackAnimation: number;
+	//palettePonyInfo: PalettePonyInfo | undefined;
+	[symPalettePonyInfo]: PalettePonyInfo | undefined
 	headAnimation: HeadAnimation | undefined;
 	batch: Batch | undefined;
 	discardBatch: boolean;
@@ -882,11 +911,17 @@ export interface BrowserSettings {
 	powerSaving?: boolean;
 	scale?: number;
 	walkByDefault?: boolean;
-	isDesktop?: boolean;
 	brightNight?: boolean;
 	disableUI?: boolean;
 	showTypingBubble?: boolean;
+	disableDoublePressSprint?: boolean;
+	disableAdvancedMobileHud?: boolean;
 	disableHouseToolsShortcuts?: boolean;
+
+	charRenderHeld?: boolean;
+
+	vibrate?: boolean;
+	vibrateIntensity?: number;
 	timestamp?: '24' | '12';
 }
 
@@ -966,7 +1001,7 @@ export interface Trade {
 	type: TradeType;
 	buyPrice?: number;
 	sellPrice?: number;
-	id: string;
+	id: number;
 	entity?: number;
 	name?: string;
 }
@@ -981,19 +1016,12 @@ export interface TradeData {
 	message?: string;
 }
 
-export interface TradeIntractableInterface extends IntractableInterfaceBase<TradeData> {
-	type: 'trade';
-}
-
 export interface ItemPickableData {
 	id: number;
-	items: PickableData[];
+	items: number[];
 	message?: string;
 }
-export interface PickableData {
-	id: string;
-	type: number;
-}
+
 export interface WarpData {
 	id: number;
 	name: string;
@@ -1006,6 +1034,33 @@ export interface WarpPoint {
 	disabled?: string;
 }
 
+export interface PlayerTrade {
+	items: (InventoryItem | null)[];
+	price: number;
+	confirmed: boolean;
+}
+
+export interface UserTrades {
+	sender: PlayerTrade;
+	receiver: PlayerTrade;
+	message?: string;
+	invalid?: boolean;
+	pointers: ItemPointerSlot[];
+	name: string;
+}
+
+export enum IntractableInterfaceType {
+	None,
+	Trade,
+	Pickable,
+	Warp,
+	PlayerTrade,
+}
+
+export interface TradeIntractableInterface extends IntractableInterfaceBase<TradeData> {
+	type: 'trade';
+}
+
 export interface PickableIntractableInterface extends IntractableInterfaceBase<ItemPickableData> {
 	type: 'pickable';
 }
@@ -1014,8 +1069,12 @@ export interface WarpIntractableInterface extends IntractableInterfaceBase<WarpD
 	type: 'warp';
 }
 
+export interface PlayerTradeIntractableInterface extends IntractableInterfaceBase<UserTrades> {
+	type: 'playerTrade';
+}
 
-export type IntractableInterface = TradeIntractableInterface | PickableIntractableInterface | WarpIntractableInterface;
+
+export type IntractableInterface = TradeIntractableInterface | PickableIntractableInterface | WarpIntractableInterface | PlayerTradeIntractableInterface;
 
 export interface AccountData extends AccountDataExtra {
 	id: string;
@@ -1039,6 +1098,15 @@ export interface SupporterData {
 
 export interface InventoryObject {
 	items: (InventoryItem | null)[];
+}
+
+export interface ItemPointerSlot extends ItemPointer {
+	selfIndex: number;
+}
+
+export interface ItemPointer {
+	index: number;
+	count: number;
 }
 
 export interface UpdateAccountData {
@@ -1092,9 +1160,12 @@ export interface PonyOptions {
 	blur?: number;
 	vignette?: number;
 	dead?: boolean;
+
+	size?: number
 	// mod/extra info
 	site?: SocialSite;
 	modInfo?: ModInfo;
+	maxHealth?: number;
 }
 
 export interface NPCOptions {
@@ -1119,6 +1190,7 @@ export const enum PlayerAction {
 	AddFriend,
 	RemoveFriend,
 	TransferMoney,
+	Trade,
 }
 
 export const enum ModAction {
@@ -1140,7 +1212,7 @@ export const enum LeaveReason {
 	AlcoholOverdose,
 	MintAlsOverdose,
 	Outbounds,
-
+	OutOfHealth,
 	Custom,
 }
 
@@ -1178,6 +1250,7 @@ export interface DecodedUpdate {
 	action: Action | undefined;
 	switchRegion: boolean;
 	playerState: EntityPlayerState | undefined;
+	health: number;
 }
 
 export interface DecodedRegionUpdate {
@@ -1223,6 +1296,7 @@ export const enum WallType {
 	Stable = 9,
 	Interior3 = 10,
 	Rusty = 11,
+	Shelter = 12,
 }
 
 export const enum TileType {
@@ -1343,6 +1417,7 @@ export const editableWallsHouse: PlaceableWalls[] = [
 	{ type: WallType.Woodboard, name: 'Wood (dark)' },
 	{ type: WallType.Woodboard2, name: 'Wood (light)' },
 	{ type: WallType.Stable, name: 'Stable' },
+	{ type: WallType.Shelter, name: 'Shelter' },
 ];
 
 
@@ -1375,11 +1450,13 @@ export interface WorldMap extends IMap<Region | undefined> {
 	entities: Entity[];
 	entitiesDrawable: Entity[];
 	entitiesWithNames: Entity[];
+	entitiesWithAlwaysVisibleTags: Entity[];
 	entitiesWithChat: Entity[];
 	entitiesMoving: Entity[];
 	entitiesTriggers: Entity[];
 	entitiesLight: Entity[];
 	entitiesLightSprite: Entity[];
+	entitiesWithHealth: Entity[];
 	entitiesById: Map<number, Entity>;
 	poniesToDecode: Pony[];
 	width: number;
@@ -1443,33 +1520,33 @@ export interface ChatMessage {
 }
 
 export interface CommonButtonAction {
-	title?: string;
+	title?: LocaleIndex |string;
 }
 
 export interface ExpressionButtonAction {
 	type: 'expression';
 	expression: Expression | undefined;
-	title?: string;
+	title?: LocaleIndex |string;
 }
 
 export interface CommandButtonAction {
 	type: 'command';
-	title: string;
+	title: LocaleIndex |string;
 	icon: string;
 	command: string;
 }
 
 export interface ActionButtonAction {
 	type: 'action';
-	title: string;
+	title: LocaleIndex | string;
 	action: string;
 	sendAction: Action;
-	key?: string;
+	key?: number;
 }
 
 export interface HouseButtonAction {
 	type: 'house';
-	title: string;
+	title: LocaleIndex |string;
 	action: string;
 	sendAction: Action;
 }
@@ -1479,7 +1556,7 @@ export interface ItemButtonAction {
 	id: string;
 	icon?: DrawableInstructions;
 	count?: number;
-	title?: string;
+	title?: LocaleIndex | string;
 }
 
 export interface DrawableInstructions {
@@ -1490,6 +1567,19 @@ export interface DrawableInstructions {
 		x?: number,
 		y?: number,
 	};
+	light?: {
+		color: number;
+		dx: number;
+		dy: number;
+		w: number;
+		h: number;
+	}
+	lightSprite?: {
+		sprite: Sprite;
+		color: number;
+		dx: number;
+		dy: number;
+	}
 }
 
 export interface InventoryItemServer extends InventoryItem {
@@ -1539,7 +1629,9 @@ export interface CreateInventoryItem extends InvItemDes {
 
 export interface InvItemDes {
 	id: string;
+	description?: LocaleIndex;
 	invAction: InvAction;
+	hash: number;
 	flags?: InventoryItemFlags;
 	maxQuantity?: number;
 	holdableType?: number[];
@@ -1557,7 +1649,8 @@ export interface InventoryItem {
 export enum InventoryItemFlags {
 	None = 0,
 	CannotDropOnPublicMap = 1,
-	Salable = 2,
+	CannotDropOnPrivateMap = 2,
+	ForbidSelling = 4,
 }
 
 
@@ -1610,6 +1703,7 @@ export const enum Action {
 	Nod,
 	ToggleTallWalls,
 	Shoot,
+	MeleeAttack,
 
 	HoldTool,
 	MoveEntity,
@@ -1691,6 +1785,7 @@ export const enum SelectFlags {
 }
 
 export interface IServerActions {
+	ping(): Promise<void>;
 	say(entityId: number, text: string, type: ChatType): void;
 	select(entityId: number, flags: SelectFlags): void;
 	interact(entityId: number, shift: boolean): void;
@@ -1703,7 +1798,7 @@ export interface IServerActions {
 	replaceEntity(entityId: number, type: number, flags: ServerFlags): void;
 	inventoryItemUse(inventoryItemPos: number): void;
 	inventoryItemRemove(inventoryItemPos: number, amount: number, drop: boolean): Promise<boolean>;
-	inventoryChange(inventoryObject: InventoryObject): void;
+	inventoryItemMove(moveItemIndex: number, toMoveItemIndex: number, amount: number): void;
 	getInvites(): Promise<SupporterInvite[]>;
 	expression(expression: number): void;
 	playerAction(entityId: number, action: PlayerAction, param: any): void;
@@ -1726,7 +1821,8 @@ export interface IServerActions {
 	setWalls(startX: number, startY: number, endX: number, endY: number, type: WallType): void;
 	leave(): void;
 	editorAction(action: EditorAction): void;
-	interactInterface(type: IntractableInterface['type'], intractableId: number, id: string, param?: IntractableParam): Promise<void>;
+	interactInterface(type: IntractableInterfaceType, intractableId: number, id: number, dataBuffer?: Uint8Array): Promise<void>;
+	respawn(): Promise<boolean>;
 }
 
 // Pony
@@ -1738,11 +1834,18 @@ export interface PonyObject {
 	tag?: string;
 	site?: string;
 	desc?: string;
+	states?: {
+		[state: string]: PonyObjectState;
+	}
 	lastUsed?: string;
 	creator?: string;
-	ponyInfo?: PonyInfo;
+	[symPonyInfo]?: PonyInfo;
 	hideSupport?: boolean;
 	respawnAtSpawn?: boolean;
+}
+
+export interface PonyObjectState {
+	hold: number;
 }
 
 export interface SpriteSetBase {
@@ -1765,7 +1868,11 @@ export interface PonyInfoBase<T, SET> {
 	horn: SET | undefined;
 	wings: SET | undefined;
 	frontHooves: SET | undefined;
+	frontHoovesRight: SET | undefined;
+	unlockFrontHooves: boolean | undefined;
 	backHooves: SET | undefined;
+	backHoovesRight: SET | undefined;
+	unlockBackHooves: boolean | undefined;
 	frontLegRight: SET | undefined;
 	backLegRight: SET | undefined;
 	unlockSleeves: boolean | undefined;
@@ -1985,9 +2092,15 @@ export interface PonyState {
 	blinkFrame: number;
 	expression: Expression | undefined;
 	holding: Entity | undefined;
+	muzzleFlashesMouth: MuzzleFlash[];
 	blushColor: number;
 	drawFaceExtra?: ((batch: PaletteSpriteBatch) => void) | undefined;
 	flags: PonyStateFlags;
+}
+
+export interface MuzzleFlash {
+	entity: Entity;
+	lastTime: number;
 }
 
 export const enum NoDraw {
@@ -2035,6 +2148,7 @@ export interface DrawPonyOptions {
 	shadowColor: number;
 	noEars: boolean;
 	gameTime: number;
+	size?: number;
 
 	// sheet generation switches
 	no: NoDraw;
@@ -2335,13 +2449,7 @@ export interface DrawOptions {
 	lightColor: number;
 	shadowColor: number;
 	drawHidden: boolean;
-	showColliderMap: boolean;
-	showHeightmap: boolean;
-	showWalkableMap: boolean;
 	debug: DebugFlags;
-	gridLines: boolean;
-	tileIndices: boolean;
-	tileGrid: boolean;
 	engine: Engine;
 	season: Season;
 	holiday: Holiday;
@@ -2357,13 +2465,7 @@ export const defaultDrawOptions: DrawOptions = {
 	lightColor: WHITE,
 	shadowColor: SHADOW_COLOR,
 	drawHidden: false,
-	showColliderMap: false,
-	showHeightmap: false,
-	showWalkableMap: false,
 	debug: {},
-	gridLines: false,
-	tileIndices: false,
-	tileGrid: false,
 	engine: Engine.Default,
 	season: Season.Summer,
 	holiday: Holiday.None,
@@ -2413,8 +2515,13 @@ export interface ItemsOptions {
 	flying?: Flying;
 }
 
+export interface EntityOpts {
+	editable?: boolean;
+	nameVisible?: boolean;
+}
+
 export type EntityOptions = PonyEntityOptions | SpiderEntityOptions | SignEntityOptions | ItemsOptions | {};
-export type EntityOrPonyOptions = Partial<PonyOptions> & Partial<NPCOptions> & EntityOptions & OwnableEntity;
+export type EntityOrPonyOptions = Partial<PonyOptions> & Partial<NPCOptions> & EntityOptions & OwnableEntity & EntityOpts;
 
 export interface EntityWorldState {
 	season: Season;
@@ -2477,10 +2584,18 @@ export interface DebugFlags {
 	bounds?: boolean;
 	collider?: boolean;
 	id?: boolean;
+	grayscale?: boolean;
 	cover?: boolean;
 	interact?: boolean;
 	trigger?: boolean;
 	showGraph?: boolean;
+	showColliderMap?: boolean;
+	showHeightmap?: boolean;
+	showWalkableMap?: boolean;
+	tileIndices?: boolean;
+	gridLines?: boolean;
+	tileGrid?: boolean;
+	detailedInfo?: boolean;
 }
 
 export const enum UpdateFlags {
@@ -2495,8 +2610,9 @@ export const enum UpdateFlags {
 	Action = 128,
 	Name = 256,
 	NameBad = 512,
-	PlayerState = 1024,
-	SwitchRegion = 2048,
+	Health = 1024,
+	PlayerState = 2048,
+	SwitchRegion = 4096,
 	// max 32768
 }
 
@@ -2554,6 +2670,34 @@ export const enum SupporterTierFlags {
 	Supporter3 = 4,
 }
 
+export enum PlayerTradeType {
+	Cancel,
+	Price,
+	Confirm,
+	Inventory,
+}
+
+export interface PlayerTradePrice {
+	type: 'price';
+	value: number;
+}
+
+export interface PlayerTradeConfirmation {
+	type: 'confirm';
+	value: boolean;
+	hash?: number; // hash to ensure player confirmed what they see
+}
+
+export interface PlayerTradeCancel {
+	type: 'cancel';
+}
+
+export interface PlayerTradeInventoryPointers {
+	type: 'inventory',
+	value: ItemPointerSlot[]
+}
+export type PlayerTradeDeal = PlayerTradePrice | PlayerTradeConfirmation | PlayerTradeInventoryPointers | PlayerTradeCancel;
+
 export interface TradeDeal {
 	price: number;
 	sell: boolean;
@@ -2564,7 +2708,7 @@ export interface PicableDeal {
 	sell: boolean;
 }
 
-export type IntractableParam = TradeDeal;
+export type IntractableParam = TradeDeal | PlayerTradeDeal;
 
 export const enum AnimationPhase {
 	Starting,
@@ -2598,3 +2742,32 @@ export interface AnimatedRenderable {
 	shadow?: Sprite;
 	palette: Uint32Array;
 }
+
+
+export interface WeaponDescription {
+	type: number;
+	specifications: WeaponSpeciation;
+	barrel: Point;
+	muzzleFlash?: {
+		entities: CreateMirrorEntity[],
+		offset: Point,
+	}
+	weaponDamage?: WeaponDamage;
+}
+
+export interface WeaponSpeciation {
+	damage: number;
+	fireRate: number;
+	accuracy: number;
+}
+
+export interface WeaponDamage {
+	min?: number;
+	max: number;
+}
+
+export interface DeathScreen {
+	message: string;
+}
+
+export type LocaleIndex = number;

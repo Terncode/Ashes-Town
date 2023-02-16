@@ -83,10 +83,10 @@ export const CREDITS: Credit[] = [
 		links: ['https://twitter.com/terncode']
 	},
 	{
-		name: 'LexsFled',
+		name: 'Stripes',
 		title: 'Artist',
 		avatarIndex: 6	,
-		links: ['https://twitter.com/LexsFled']
+		links: ['https://twitter.com/stripesz3bra']
 	},
 	{
 		name: 'Galliard',
@@ -129,28 +129,37 @@ export const GAMESTAFF: GameStaff[] = [
 		links: []
 	},
 
+	{
+		name: 'Phoneyogurt',
+		title: 'Admin',
+		avatarIndex: 12,
+		links: []
+	},
+
 ];
 
 export const GAMEMODERATOR: GameModerator[] = [
 	{ name: 'Axel', links: [`https://www.twitter.com/AtoliMoonTree`] },
-	{ name: 'Yakira Kimyra' },
+	{ name: 'Pony#1128' },
+	{ name: 'Multi', links: [`https://www.twitter.com/multihalocombat`] },
 	{ name: 'Shyclone' },
-	{ name: 'Starfire', links: [`https://twitter.com/Vavalonian_Jeep`] },
-	{ name: 'Mellia' },
+	{ name: 'Starfire' },
+	{ name: 'Luna',  links: [`https://twitter.com/OrbitingDaMoon`] },
+	{ name: 'PinkChalk ' },
 ];
 
 export const GAMEOPERATOR: GameOperator[] = [
-	{ name: 'Multi', links: [`https://www.twitter.com/multihalocombat`] },
 	{ name: 'DuskieMoo' },
 	{ name: 'nertle' },
-	{ name: 'Polterghost' },
+	{ name: 'ube' },
+	{ name: 'pistolparty' },
 ];
 
 export const PASTSTAFFGROUP: PastStaffGroup[] = [
 	{
 		group: 'Artists',
 		paststaffgroup: [
-			{ name: 'Suri Moon', links: ['https://twitter.com/SuriTheMoon/'] },
+			{ name: 'Suri Moon', links: ['https://vk.com/cloudy_overcast'] },
 			{ name: 'Electron', links: ['https://twitter.com/FR_Electron49'] },
 			{ name: 'Makeba', links: ['https://twitter.com/makebazebra'] },
 			{ name: '3eLEHblN' },
@@ -234,12 +243,12 @@ export const ARTISTS: Contributors[] = [
 			},
 			{
 				name: 'Lina Restr',
-				title: 'Improved the Velvet Remedy style mane, mane #38, back mane #33, tail #36, improved hood and held pizza sprites, improved barrels, patterns and animation for tail #37, improved mane #35 and #36',
+				title: 'Improved the Velvet Remedy style mane, mane #38, back mane #33, tail #36, improved hood, improved held pizza sprites (deprecated/removed), improved barrels, patterns and animation for tail #37, improved mane #35 and #36',
 				links: ['https://vk.com/id446993696']
 			},
 			{
 				name: 'Shizumi Miller',
-				title: 'Two pizza slices',
+				title: 'Two pizza slices (deprecated/removed)',
 				links: ['https://vk.com/shizumiseiko', 'https://twitter.com/ShiSei_kun']
 			},
 			{
@@ -259,7 +268,7 @@ export const ARTISTS: Contributors[] = [
 			},
 			{
 				name: 'Kriss Sandie',
-				title: 'Spoiled pizza slices and pizza box, cave entrance',
+				title: 'Pizza box (pizza sprite deprecated/removed, box kept), spoiled pizza (deprecated/removed), cave entrance (deprecated/removed)',
 				links: ['https://twitter.com/krisssandie', 'https://www.youtube.com/channel/UC4CnxzNjJb3oi87U4kQ-7Cw']
 			},
 			{
@@ -279,7 +288,7 @@ export const ARTISTS: Contributors[] = [
 			},
 			{
 				name: 'Alouis',
-				title: 'Three drinks: bottled lemonade, "Sugar Bomb" and "Drapis"',
+				title: 'Bottled lemonade, "Sugar Bomb" and "Drapis"',
 				links: ['https://twitter.com/alouisvin']
 			},
 			{
@@ -329,6 +338,10 @@ export const ARTISTS: Contributors[] = [
 				title: 'Improved mane #56',
 				links: ['https://vk.com/lememente']
 			},
+			{
+				name: 'ube',
+				title: 'Manes 62-63, back manes 38-39',
+			},
 		],
 	},
 ];
@@ -368,9 +381,9 @@ export const PROGRAMMERS: Contributors[] = [
 				links: ['https://www.deviantart.com/chiramii-chan', 'https://chirachan-art.tumblr.com/']
 			},
 			{
-				name: 'Neon Shy',
+				name: 'Neon',
 				title: 'Contributed part of a code for screen effects',
-				links: ['https://twitter.com/neonshy02']
+				links: ['https://twitter.com/neonn02']
 			}
 		],
 	},

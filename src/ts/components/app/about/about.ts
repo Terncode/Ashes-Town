@@ -8,7 +8,7 @@ import { ActivatedRoute } from '@angular/router';
 import { definedLocalization } from '../../../client/gameUtils';
 import { Model } from '../../services/model';
 import { attachDebugMethod } from '../../../common/utils';
-import * as lang from '../../../client/localizationStrings/langSupporter';
+import * as lang from '../../../client/localization/langSupporter';
 import { faList, faSpinner } from '../../../generated/fa-icons';
 import * as moment from 'moment';
 

@@ -1,10 +1,11 @@
 import { Component, OnInit, ElementRef, ViewChild, OnDestroy } from '@angular/core';
 import { faHome } from '../../../client/icons';
-import { inventoryItems } from '../../../common/inventory';
+import { getInventoryItemById, inventoryItems } from '../../../common/inventory';
 import { getItemButton } from '../../../client/buttonActions';
 import { CreateInventoryItem, InventoryItem } from '../../../common/interfaces';
 import { loadAndInitSpriteSheets } from '../../../client/spriteUtils';
-import { actionButtons } from '../../../client/game';
+import { shuffle, times } from '../../../common/utils';
+import { ReleaseMove } from '../../shared/inventory-item-slot/inventory-item-slot';
 
 interface Item {
 	id: string;
@@ -21,23 +22,27 @@ interface Item {
 })
 export class ToolsInventory implements OnInit, OnDestroy {
 	readonly homeIcon = faHome;
-	readonly inventoryItems: Item[] = [];
+	readonly inventoryItems: (Item | undefined)[] = [];
 	private frame: NodeJS.Timeout | undefined;
+	hideName = true;
 	ready = false;
 	@ViewChild('canvas', { static: true }) canvas!: ElementRef;
 	constructor() {
 		inventoryItems.forEach(createInventoryItem => {
-			const item: Item = {
-				quantity: createInventoryItem.maxQuantity!,
-				icon: createInventoryItem.icon,
-				id: createInventoryItem.id
-			};
-			if (createInventoryItem.maxDurability) {
-				item.damage = createInventoryItem.maxDurability;
-				item.maxDurability = createInventoryItem.maxDurability;
-			}
-			this.inventoryItems.push(item);
+			this.inventoryItems.push(this.createSpecialItem(createInventoryItem, createInventoryItem.maxQuantity!));
 		});
+		times(32, () => this.inventoryItems.push(undefined));
+
+		for (const item of [...this.inventoryItems].sort(() => Math.random() > 0.5 ? 1 : -1)) {
+			if (item && item.quantity === 64) {
+				const createInventoryItem = getInventoryItemById(item.id)!;
+
+				for (const count of [64, 32, 16, 8, 4, 2, 1]) {
+					this.inventoryItems.push(this.createSpecialItem(createInventoryItem, count));
+				}
+				break;
+			}
+		}
 	}
 	ngOnDestroy(): void {
 		if (this.frame) {
@@ -47,24 +52,66 @@ export class ToolsInventory implements OnInit, OnDestroy {
 	ngOnInit() {
 		loadAndInitSpriteSheets().then(() => {
 				this.ready = true;
-				setTimeout(() => {
-					actionButtons.forEach((a) => {
-						a.draw();
-					});
-				}, 1);
 		});
-		this.frame = setInterval(this.animateDamage, 10);
+		this.frame = setInterval(this.animateDamage, 100);
 	}
 
 	animateDamage = () => {
-		const items = this.inventoryItems.filter(e => e.maxDurability);
+		const items = this.inventoryItems.filter(e => e && e.maxDurability) as Item[];
 		for (const item of items) {
 			const calculated = Math.round(item.damage! - (item.maxDurability! / 100));
 			item.damage = calculated > 0 ? calculated : item.maxDurability!;
 		}
 	}
+	private isOverStack(item: Item | InventoryItem | undefined, count: number) {
+		if (item) {
+			return count > getInventoryItemById(item.id)!.maxQuantity!;
+		}
+		return false;
+	}
+
+	onMove(releaseMove: ReleaseMove) {
+		if (releaseMove.to) {
+			if (this.isOverStack(releaseMove.from.item, releaseMove.from.count)) return;
+			if (this.isOverStack(releaseMove.to.item, releaseMove.to.count)) return;
+
+
+			const createInventoryItem = getInventoryItemById(this.inventoryItems[releaseMove.from.index]!.id)!;
+			this.inventoryItems[releaseMove.from.index]!.quantity = releaseMove.from.count;
+			this.inventoryItems[releaseMove.to.index] = this.createSpecialItem(createInventoryItem, releaseMove.to.count);
+
+			if (this.inventoryItems[releaseMove.from.index]?.quantity === 0) {
+				this.inventoryItems[releaseMove.from.index] = undefined;
+			}
+			if (this.inventoryItems[releaseMove.to.index]?.quantity === 0) {
+				this.inventoryItems[releaseMove.to.index] = undefined;
+			}
+		}
+	}
+	itemUse(item: Item) {
+		console.log('use', item);
+	}
 
 	getItemButton(inventoryItem?: InventoryItem) {
 		return getItemButton(inventoryItem);
+	}
+	shuffle() {
+		shuffle(this.inventoryItems);
+	}
+	selectiveUse(any: any) {
+		console.log(any);
+	}
+
+	private createSpecialItem(createInventoryItem: CreateInventoryItem, quantity: number): Item {
+		const item: Item = {
+			quantity,
+			icon: createInventoryItem.icon,
+			id: createInventoryItem.id
+		};
+		if (createInventoryItem.maxDurability) {
+			item.damage = createInventoryItem.maxDurability;
+			item.maxDurability = createInventoryItem.maxDurability;
+		}
+		return item;
 	}
 }

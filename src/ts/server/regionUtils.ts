@@ -11,8 +11,9 @@ import { isRectVisible } from '../common/camera';
 import { timingStart, timingEnd } from './timing';
 import { getRegion } from '../common/worldMap';
 import { logger } from './logger';
-import { EntityFlags } from '../common/interfaces';
+import { EntityFlags, RoleState } from '../common/interfaces';
 import { REGION_SIZE } from '../common/constants';
+import { isHiddenBy } from './playerUtils';
 
 let updatesBuffer = new ArrayBuffer(4096);
 let updatesBufferOffset = 0;
@@ -54,7 +55,7 @@ function encodeUpdate(region: ServerRegion): Uint8Array {
 			result = commitUpdatesWriter(writer);
 			break;
 		} catch (e) {
-			resizeUpdatesBuffer(e);
+			resizeUpdatesBuffer(e as Error);
 		}
 	}
 
@@ -75,7 +76,7 @@ function encodeRegion(region: ServerRegion, client: IClient): Uint8Array {
 			result = commitUpdatesWriter(writer);
 			break;
 		} catch (e) {
-			resizeUpdatesBuffer(e);
+			resizeUpdatesBuffer(e as Error);
 		}
 	}
 
@@ -245,7 +246,9 @@ export function addToRegion(entity: ServerEntity, region: ServerRegion, map: Ser
 		pushAddEntityToClient(entity.client, entity);
 	} else {
 		for (const client of region.clients) {
-			pushAddEntityToClient(client, entity);
+			if (!entity.client || client.mod >= RoleState.Op || !isHiddenBy(entity.client, client)) {
+				pushAddEntityToClient(client, entity);
+			}
 		}
 	}
 }

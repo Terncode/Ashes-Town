@@ -14,6 +14,7 @@ interface ChangeLog {
 	templateUrl: 'changelog-modal.pug',
 })
 export class ChangelogModal implements OnInit, OnDestroy {
+	private readonly MAX_LINES = 60;
 	@Output() notify = new EventEmitter();
 	@Output() close = new EventEmitter();
 	version = CHANGELOG.default[0].version;
@@ -24,11 +25,23 @@ export class ChangelogModal implements OnInit, OnDestroy {
 		const v = this.version.split('.');
 		const versionSeek = `${v[0]}.${v[1]}`;
 		const keys = definedLocalization.getLangKeys();
+		let lines = 0;
 		for (const key of keys) {
 			if (CHANGELOG[key]) {
 				this.changelogs = CHANGELOG[key].filter(c => c.version.includes(versionSeek)) as ChangeLog[];
 				break;
 			}
+		}
+		lines += this.changelogs.length * 2;
+		for (const {changes} of this.changelogs) {
+			lines += changes.length;
+		}
+		while (this.changelogs.length > 1 && lines > this.MAX_LINES) {
+			const log = this.changelogs.pop();
+			if (!log)
+				break;
+			lines -= 2;
+			lines -= log.changes.length;
 		}
 		try {
 			const gif = getUrl('images/update.gif');

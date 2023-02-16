@@ -116,6 +116,36 @@
 	white-space: nowrap;
 }
 
+.pony-box-health-bar {
+	position: absolute;
+	top: 60px;
+	left: 25px;
+	white-space: nowrap;
+	width: 210px;
+	height: 15px;
+	text-align: center;
+	border: 2px solid $default;
+	border-top: none;
+	border-bottom-right-radius: 5px;
+	background-color: black;
+}
+
+.pony.box-health-text {
+	position: absolute;
+	height: 100%;
+	width: 100%;
+	text-align: center;
+	text-shadow: 1px 1px #000000, -1px -1px #000000, -1px 1px #000000, 1px -1px #000000;
+	font-size: 10px;
+}
+
+.pony-box-health-bar-inner {
+	position: absolute;
+	height: 100%;
+	background-color: orange;
+	transition: width 250ms;
+}
+
 .pony-box-avatar {
 	position: absolute;
 }
@@ -142,19 +172,23 @@
 
 .money {
 	display: flex;
+	flex-direction: column;
 }
 
 .money-dis {
 	display: inline;
 	width: 100%;
 }
+.money-btns {
+	margin: auto;
+} 
 
 .money-btn {
 	border-radius: 2px;
 	padding: 2px;
 	margin: 2px;
 	transition: background-color 0.5s;
-	width: 30px;
+	width: fit-content;
 	text-align: center;
 	&:hover {
 		background-color: rgba(255, 255, 255, 0.25);

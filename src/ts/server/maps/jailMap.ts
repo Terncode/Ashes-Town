@@ -3,7 +3,7 @@ import { pathTo } from '../paths';
 //import { sample } from 'lodash';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators } from '../mapUtils';
+import { addSpawnPointIndicators } from './utils/mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { WallController } from '../controllers';
 import { TileType, MapType, WallType, /*LeaveReason*/ } from '../../common/interfaces';
@@ -176,7 +176,7 @@ export function createJailMap(world: World): ServerMap {
 	//	killPlayer(client, LeaveReason.Outbounds, true);
 	//}
 
-	add(entities.trigger3x1(7.5, 22.75)).trigger = (_, client) => goToMap(world, client, '', 'boats');
+	add(entities.trigger3x1(7.5, 22.75)).trigger = (_, client) => goToMap(world, client, 'main', 'boats');
 
 	if (DEVELOPMENT) {
 		addSpawnPointIndicators(world, map);

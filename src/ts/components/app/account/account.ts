@@ -9,7 +9,7 @@ import { Model } from '../../services/model';
 import { getProviderIcon } from '../../shared/sign-in-box/sign-in-box';
 import { faStar, faExclamationCircle, faSync } from '../../../client/icons';
 import { definedLocalization } from '../../../client/gameUtils';
-import * as lang from '../../../client/localizationStrings/langApp';
+import * as lang from '../../../client/localization/langApp';
 
 @Component({
 	selector: 'account',

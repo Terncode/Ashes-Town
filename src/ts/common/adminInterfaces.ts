@@ -3,6 +3,7 @@ import {
 	Subscription, InventoryObject, InventoryItem, SupporterTierFlags
 } from './interfaces';
 import { Language } from './localization';
+import { symPonyInfo } from './symbols';
 
 export const ITEM_LIMIT = 1000;
 
@@ -141,6 +142,11 @@ export interface InternalApi extends InternalCommonApi {
 	getWorldPerfStats(): Promise<any>;
 	inventoryModifier(accountId: string, modify: boolean, inventory?: InventoryObject): Promise<InventoryObject | undefined>;
 	teleportTo(adminAccountId: string, targetAccountId: string, them: boolean): Promise<void>;
+	internalsExpose(selfCorrectActive: boolean,selfCorrectOffline: boolean, selfJoinQueue: boolean): Promise<{
+		active: ClientsMapperData;
+		offline: ClientsMapperData;
+		joinQueue: ClientsMapperData;
+	}>;
 }
 
 export interface InternalLoginApi extends InternalCommonApi {
@@ -438,6 +444,7 @@ export interface CharacterState {
 	hold?: string;
 	drunk?: number;
 	mintAls?: number;
+	health?: number;
 }
 
 export interface CharacterBase<ID> extends TimestampsBase {
@@ -450,6 +457,7 @@ export interface CharacterBase<ID> extends TimestampsBase {
 	flags: CharacterFlags;
 	lastUsed?: Date;
 	creator?: string;
+	lastEdited?: Date;
 	state?: { [key: string]: CharacterState | undefined; };
 }
 
@@ -502,6 +510,7 @@ export interface AccountStatus {
 	server?: string;
 	map?: string;
 	incognito?: boolean;
+	supportsLetAndConst?: boolean;
 	character?: string;
 	x?: number;
 	y?: number;
@@ -559,7 +568,7 @@ export interface Auth extends AuthBase<string>, Document {
 }
 
 export interface Character extends CharacterBase<string>, Document {
-	ponyInfo?: PonyInfo;
+	[symPonyInfo]?: PonyInfo;
 	deleted?: boolean;
 }
 
@@ -700,6 +709,26 @@ export interface DuplicateInfoEntry {
 export interface ClientData {
 	[key: string]: any;
 }
+
+
+// temps
+
+export interface TruncatedClient {
+	accountId: string;
+	characterId: string;
+	tokenId: string;
+	ponyId: number;
+}
+
+export interface ClientsMapperData {
+	clients: TruncatedClient[];
+	mappedByAccountId: [string, TruncatedClient][];
+	mappedByTokenId: [string, TruncatedClient][];
+	mappedByCharacterId: [string, TruncatedClient][];
+	mappedByPonyId: [number, TruncatedClient][];
+	clientSet: TruncatedClient[];
+}
+// temps end
 
 export interface AroundEntry {
 	account: string;
@@ -938,8 +967,7 @@ export interface IAdminServerActions {
 	getAllDuplicates(accountId: string): Promise<DuplicateResult[]>;
 	getDuplicateEntries(force: boolean): Promise<string[]>;
 	getAccountInventory(accountId: string): Promise<InventoryObject>;
-	addItemIntoInventory(accountId: string, itemId: string, quantity: number, damage?: number): Promise<InventoryObject>;
-	removeItemFromInventory(accountId: string, itemPos: number, itemId: string, quantity: number, damage?: number): Promise<InventoryObject>;
+	updateInventory(accountId: string, inventory: InventoryObject): Promise<InventoryObject>;
 	clearSessions(accountId: string): Promise<void>;
 	getClientData(accountId: string): Promise<Partial<ClientData>>;
 	// other

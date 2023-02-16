@@ -289,11 +289,22 @@ $argentina-blue: #74acdf;
 		}
 }
 
-.is-mobile action-button, action-button.draggable-dragging {
+.is-using-touch action-button, action-button.draggable-dragging {
 	.shortcut {
 		display: none;
 	}
 }
+
+.user-trade-modal-opened {
+	.modal-content {
+		min-width: 532px;
+		@media (max-width: 550px) {
+			min-width: auto;
+			width: auto;
+        }
+	}
+}
+
 
 // TODO: make $action-bar-space 46px on desktop
 
@@ -314,7 +325,7 @@ $argentina-blue: #74acdf;
     }
 }
 
-.is-mobile.actions-modal-opened {
+.is-using-touch.actions-modal-opened {
     .modal-backdrop, .modal {
        bottom: 85px;
     }
@@ -349,13 +360,72 @@ $argentina-blue: #74acdf;
     margin-left: auto;
     margin-right: auto;
     max-width: 500px;
-    @media (min-width: 576px) {
-        min-width: 500px;
-    }
+	body:not(.user-trade-modal-opened) {
+		@media (min-width: 576px) {
+			min-width: 500px;
+		}
+	}
 }
 
 
 .modal.show .modal-dialog{
     margin: auto;
     height: auto;
+}
+
+.animate-transform {
+	transform: 0.25ms;
+}
+
+.shake-lvl-1 {
+	animation: 'shake-lvl-1' 0.25s;
+    animation-iteration-count: infinite;
+}
+
+@keyframes 'shake-lvl-1' {
+	0% { transform: translate(0, 0) rotate(0deg); }
+	25% { transform: translate(0.25px, 0.25px) rotate(0.25deg); }
+	50% { transform: translate(0, 0) rotate(0deg); }
+	75% { transform: translate(-0.25px, 0.25px) rotate(-0.25deg); }
+	100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+.shake-lvl-2 {
+	animation: 'shake-lvl-2' 0.25s;
+    animation-iteration-count: infinite;
+}
+
+@keyframes 'shake-lvl-2' {
+	0% { transform: translate(0, 0) rotate(0deg); }
+	25% { transform: translate(0.5px, 0.5px) rotate(0.5deg); }
+	50% { transform: translate(0, 0) rotate(0deg); }
+	75% { transform: translate(-0.5px, 0.5px) rotate(-0.5deg); }
+	100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+.shake-lvl-3 {
+	animation: 'shake-lvl-3' 0.25s;
+    animation-iteration-count: infinite;
+}
+
+@keyframes 'shake-lvl-3' {
+	0% { transform: translate(0, 0) rotate(0deg); }
+	25% { transform: translate(0.75px, 0.75px) rotate(0.75deg); }
+	50% { transform: translate(0, 0) rotate(0deg); }
+	75% { transform: translate(-0.75px, 0.75px) rotate(-0.75deg); }
+	100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+
+.shake-lvl-4 {
+	animation: 'shake-lvl-4' 0.25s;
+    animation-iteration-count: infinite;
+}
+
+@keyframes 'shake-lvl-4' {
+	0% { transform: translate(0, 0) rotate(0deg); }
+	25% { transform: translate(3px, 3px) rotate(3deg); }
+	50% { transform: translate(0, 0) rotate(0deg); }
+	75% { transform: translate(3px, 3px) rotate(3deg); }
+	100% { transform: translate(0, 0) rotate(0deg); }
 }

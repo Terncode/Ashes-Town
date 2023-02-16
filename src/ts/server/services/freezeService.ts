@@ -348,7 +348,7 @@ export class FreezeService {
 
 	private validateMap(frozen: FrozeState, clientFast?: IClient): MapStatus {
 		const world = this.getWorld();
-		const client = clientFast ? clientFast : world.clients.find(c => c.accountId === frozen.id);
+		const client = clientFast ? clientFast : world.activeClients.getClientByAccountId(frozen.id);
 		if (!client)
 			return MapStatus.ClientNotExist;
 
@@ -401,7 +401,7 @@ export class FreezeService {
 	}
 	private pushModInfoUpdate(client: IClient) {
 		const world = this.getWorld();
-		for (const c of world.clients) {
+		for (const c of world.activeClients.clients) {
 			if (c.mod && c.selected === client.pony) {
 				pushUpdateEntityToClient(c, { entity: client.pony, flags: UpdateFlags.Options, options: { modInfo: getModInfo(client, c, this) } });
 			}

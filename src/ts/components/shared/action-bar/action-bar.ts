@@ -2,7 +2,7 @@ import { Component, Input, ViewChild, ElementRef } from '@angular/core';
 import { BsModalService, BsModalRef } from 'ngx-bootstrap/modal';
 import { ButtonAction } from '../../../common/interfaces';
 import { PonyTownGame } from '../../../client/game';
-import { isMobile } from '../../../client/data';
+import { isUsingTouch } from '../../../client/data';
 import { useAction, serializeActions } from '../../../client/buttonActions';
 import { SettingsService } from '../../services/settingsService';
 import { ACTIONS_LIMIT } from '../../../common/constants';
@@ -10,6 +10,9 @@ import { last } from '../../../common/utils';
 import { faCog } from '../../../client/icons';
 import { CdkDragDrop, CdkDragMove } from '@angular/cdk/drag-drop';
 import { ActionsCommon } from '../actions-dragdrop/actions-dragdrop';
+import { UserInput } from '../../../client/input/input';
+import { localizeKeyMap } from '../../../client/localization/langInput';
+import { definedLocalization } from '../../../client/gameUtils';
 
 @Component({
 	selector: 'action-bar',
@@ -23,7 +26,20 @@ export class ActionBar {
 	@Input() isHidden = false;
 	readonly cogIcon = faCog;
 	activeAction: ButtonAction | undefined = undefined;
-	shortcuts = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '='];
+	shortcuts = [
+		UserInput.ACTION_0,
+		UserInput.ACTION_1,
+		UserInput.ACTION_2,
+		UserInput.ACTION_3,
+		UserInput.ACTION_4,
+		UserInput.ACTION_5,
+		UserInput.ACTION_6,
+		UserInput.ACTION_7,
+		UserInput.ACTION_8,
+		UserInput.ACTION_9,
+		UserInput.ACTION_10,
+		UserInput.ACTION_11,
+	];
 	private modalRef?: BsModalRef;
 	private _editable = false;
 	private isWaitingForActionsModal = false;
@@ -45,14 +61,14 @@ export class ActionBar {
 	get actions() {
 		return this.game.actions;
 	}
-	get mobile() {
-		return isMobile;
+	get isUsingTouch() {
+		return isUsingTouch;
 	}
 	get hasScroller() {
-		return this.editable && isMobile;
+		return this.editable && isUsingTouch;
 	}
 	get blurCount() {
-		const boxWidth = isMobile ? 50 : 40;
+		const boxWidth = isUsingTouch ? 50 : 40;
 		const width = 400 + this.scroller.nativeElement.scrollLeft;
 		return Math.floor(width / boxWidth);
 	}
@@ -182,5 +198,18 @@ export class ActionBar {
 				actions.pop();
 			}
 		}
+	}
+	getShortcut(index: number) {
+		const action = this.shortcuts[index];
+		if (action) {
+			const keys = this.game.input.keyMapper.getAssignedAll(action).find(a => a);
+			if (keys) {
+				return keys.map(key => {
+					const k = localizeKeyMap.get(key);
+					return k ? typeof k === 'string' ? k : definedLocalization.get(k) : k;
+				}).join(' + ');
+			}
+		}
+		return '';
 	}
 }

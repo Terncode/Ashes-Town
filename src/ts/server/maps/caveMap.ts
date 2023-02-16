@@ -1,10 +1,10 @@
 import * as fs from 'fs';
 import { pathTo } from '../paths';
-import { ServerMap, MapUsage, ServerEntity, IClient } from '../serverInterfaces';
+import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators, createAnimatedSkeleton, createBloatSprite, createNpc } from '../mapUtils';
+import { addSpawnPointIndicators, createAnimatedSkeleton, createBloatSprite, createPingPongGifts } from './utils/mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
-import { TileType, MapType, Holiday, ServerFlags, WallType, Season, Trade, TradeData, TradeType, EntityState, LeaveReason, TradeIntractableInterface } from '../../common/interfaces';
+import { TileType, MapType, Holiday, ServerFlags, WallType, Season } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import { LightController, FlyingCritterController, UpdateController } from '../controllers';
 import * as entities from '../../common/entities';
@@ -12,37 +12,50 @@ import { WallController } from '../controllers/wallController';
 import { /*createBoxOfLanterns, */ createCoolDownGive } from '../controllerUtils';
 //import { holdItem } from '../playerUtils';
 import { hasFlag, point } from '../../common/utils';
-import { setEntityAnimation, updateEntityOptions } from '../entityUtils';
-import { ParticleRadiationAnimation } from '../../common/entities';
+import { setEntityAnimation, setEntityName } from '../entityUtils';
+import { ParticleRadiationAnimation, RadroachAnimation } from '../../common/entities';
 import { random } from 'lodash';
 import { caveElevator } from '../mapBuildings';
 import { SECOND, MINUTE } from '../../common/constants';
 import { spawnGhoul } from '../serverUtils';
-import { updateAccountState } from '../accountUtils';
-import { saySystem } from '../chat';
-import { toys, hasToyUnlocked, unlockToy, killPlayer, holdToy } from '../playerUtils';
-import { createTrade } from '../trade';
-import { setPonyState } from '../../common/entityUtils';
-import { createSpeechDialogue, pingPongDialogues } from '../dialogues';
+import { lDeathOutOfBounds } from '../localization/langMisc';
+import { createNPCPingPong } from '../npc/NPCPingPong';
+import { killPlayer } from '../playerUtils';
+import { pingPongGiftsTradeItems } from '../tradeItems';
 //import { definedLocalization } from '../../client/gameUtils';
-import { DefinedLocalization } from '../../common/localization';
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'cave2.json'), 'utf8'));
 
-const toyTraderMessage = DefinedLocalization.define({
-	//default: 'I have toys that everyone enjoys!',
-	//ru: 'Смешные игрушки на ваши макушки!'
-	default: 'Holidays sale!',
-	ru: 'Праздничные скидки!'
-});
 
 function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 	const isHalloween = holiday === Holiday.Halloween;
+	const isChristmas = holiday === Holiday.Christmas;
+	const isNewYears = holiday === Holiday.NewYears;
 
 	function add(entity: ServerEntity) {
 		entity.serverFlags! |= ServerFlags.Seasonal;
 		return world.addEntity(entity, map);
 	}
+	const addRadroachXmas = (x: number, y: number) => {
+		const entity = add(entities.radroachXmas(x, y));
+		setEntityName(entity, 'Guard');
+		let delay = 5;
 
+		entity.serverUpdate = delta => {
+			delay -= delta;
+
+			if (delay < 0) {
+				const rand = Math.random();
+
+				if (rand < 0.5) {
+					setEntityAnimation(entity, RadroachAnimation.Still);
+					delay = random(5, 10, true);
+				} else {
+					setEntityAnimation(entity, RadroachAnimation.WingsIdle);
+					delay = random(15, 20, true);
+				}
+			}
+		};
+	};
 	if (!isHalloween) {
 		add(entities.deadPony(14.0625, 6.625));
 	}
@@ -67,9 +80,28 @@ function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 		add(entities.bloodwall4(21.844, 10.34));
 		add(entities.posterPinkieTall(20.6875, 10.17));
 		add(entities.bloodPoster(20.25, 10.17));
-		add(entities.jacko65(38.40625, 25.5));
+		add(entities.jacko90(38.46875, 26));
 	} else {
 		add(entities.posterPinkie(22, 19.5));
+	}
+
+	if (isChristmas || isNewYears) {
+		add(entities.table2metal(20.6875, 13.375));
+		addRadroachXmas(21.09375, 14.125);
+		createPingPongGifts(20.6875, 13.375, world, map, pingPongGiftsTradeItems);
+		add(entities.xmasPingPongGiftsSign(20.6875, 13.375));
+		add(entities.saloonLogoLightYellow(21.5, 13.875));
+		add(entities.saloonLogoLightYellow(21.46875, 14.625));
+		add(entities.saloonLogoLightYellow(21.65625, 15));
+		add(entities.saloonLogoLightBlue(20.40625, 12.125));
+		add(entities.saloonLogoLightYellow(21.15625, 11.5));
+		add(entities.saloonLogoLightGreen(21.3125, 12.125));
+		add(entities.saloonLogoLightYellow(20.5, 13.375));
+		add(entities.saloonLogoLightYellow(20.5, 13.375));
+	} else {
+		add(entities.chemlightGreen(20.875, 14));
+		add(entities.benchMetal2(21.375, 15));
+		add(entities.toytraderToy3(20.5, 15));
 	}
 }
 
@@ -101,7 +133,7 @@ export function createCaveMap(world: World): ServerMap {
 	map.tilesLocked = true;
 
 	deserializeMap(map, mapData);
-	map.spawns.set('stableEntrance', rect(9, 8, 4, 2));
+	map.spawns.set('stableEntranceCave', rect(9.5, 8, 3, 1.5));
 	map.spawns.set('toys', rect(17, 14, 0.5, 0.5));
 
 	// for (let y = 0; y < map.height; y++) {
@@ -534,154 +566,6 @@ export function createCaveMap(world: World): ServerMap {
 
 	caveSWSection(30, 31, 2);
 
-	const createToyTrader = (x: number, y: number) => {
-		const traderMethods = createTrade(x, y);
-		const msg = toyTraderMessage;
-		traderMethods.trader.message = msg;
-
-		const trades: Trade[] = traderMethods.trader.trades = [
-			{ type: TradeType.Toy, id: 'hat0', buyPrice: 0, name: 'Hearth\'s Warming hat (red)'},
-			{ type: TradeType.Toy, id: 'hat1', buyPrice: 0, name: 'Hearth\'s Warming hat (green)'},
-			{ type: TradeType.Toy, id: 'hat2', buyPrice: 0, name: 'Hearth\'s Warming hat (blue)'},
-			{ type: TradeType.Toy, id: 'hat3', buyPrice: 0, name: 'Hearth\'s Warming hat (pink)' },
-
-			// snowpony
-			{ type: TradeType.Toy, id: 'snow_pony0',  buyPrice: 0, name: 'Snowpony' },
-			{ type: TradeType.Toy, id: 'snow_pony1', buyPrice:  0, name: 'Snowpony (clothes)' }, // clothes
-			{ type: TradeType.Toy, id: 'snow_pony3', buyPrice:  0, name: 'Snowpony (evil)' }, // evil
-			// gift
-			{ type: TradeType.Toy, id: 'stable_gift0', buyPrice: 0, name: 'Gift ' },
-			{ type: TradeType.Toy, id: 'stable_gift1', buyPrice: 0, name: 'Gift' },
-			{ type: TradeType.Toy, id: 'stable_gift2', buyPrice: 0, name: 'Gift' },
-			{ type: TradeType.Toy, id: 'stable_gift3', buyPrice: 0, name: 'Gift' },
-			{ type: TradeType.Toy, id: 'stable_gift4', buyPrice: 0, name: 'Gift (Stable-Tec)' },
-
-			// hanging thing
-			{ type: TradeType.Toy, id: 'bell',      buyPrice: 0, name: 'Bell' },
-			{ type: TradeType.Toy, id: 'mistletoe', buyPrice: 0, name: 'Mistletoe' },
-			{ type: TradeType.Toy, id: 'cookie',    buyPrice: 0, name: 'Cookie' },
-			{ type: TradeType.Toy, id: 'spider',    buyPrice: 0, name: 'Spider' },
-
-			{ type: TradeType.Toy, id: 'teddy0', buyPrice: 0, name: 'Teddy (brown)' },
-			{ type: TradeType.Toy, id: 'teddy1', buyPrice: 0, name: 'Teddy (brown, angel)' },
-			{ type: TradeType.Toy, id: 'teddy2', buyPrice: 0, name: 'Teddy (black)' },
-			{ type: TradeType.Toy, id: 'teddy3', buyPrice: 0, name: 'Teddy (black, angel)' },
-			{ type: TradeType.Toy, id: 'teddy4', buyPrice: 0, name: 'Teddy (brown, clothes)' },
-			{ type: TradeType.Toy, id: 'teddy5', buyPrice: 0, name: 'Teddy (black, clothes)' },
-			{ type: TradeType.Toy, id: 'teddy6', buyPrice: 0, name: 'Teddy (white, clothes)' },
-
-			{ type: TradeType.Toy, id: 'xmas_tree0', buyPrice: 0, name: 'Hearth\'s Warming tree' },
-			{ type: TradeType.Toy, id: 'xmas_tree1', buyPrice: 0, name: 'Hearth\'s Warming tree' },
-
-			{ type: TradeType.Toy, id: 'deer0', buyPrice: 0, name: 'Deer' },
-			{ type: TradeType.Toy, id: 'deer1', buyPrice: 0, name: 'Deer (clothes)' },
-
-			{ type: TradeType.Toy, id: 'candy_horns0', buyPrice: 0, name: 'Candy cane' },
-			{ type: TradeType.Toy, id: 'candy_horns1', buyPrice: 0, name: 'Candy canes' },
-			{ type: TradeType.Toy, id: 'candy_horns2', buyPrice: 0, name: 'Candy canes' },
-
-			{ type: TradeType.Toy, id: 'start', buyPrice: 0, name: 'Star' },
-
-			{ type: TradeType.Toy, id: 'halo', buyPrice: 0, name: 'Halo' },
-
-			{ type: TradeType.Toy, id: 'kepler0', buyPrice: 0, name: 'Stable Kitty' },
-			{ type: TradeType.Toy, id: 'kepler1', buyPrice: 0, name: 'Stable Kitty (Nightmare Night)' },
-			{ type: TradeType.Toy, id: 'kepler2', buyPrice: 0, name: 'Stable Kitty (Hearth\'s Warming)' },
-
-			{ type: TradeType.Toy, id: 'cap',      buyPrice: 0, name: 'Cap' },
-			{ type: TradeType.Toy, id: 'landmine', buyPrice: 0, name: 'Landmine' },
-			{ type: TradeType.Toy, id: 'grenade',  buyPrice: 0, name: 'Grenade' },
-			{ type: TradeType.Toy, id: 'raven',    buyPrice: 0, name: 'Raven' },
-			{ type: TradeType.Toy, id: 'radroach', buyPrice: 0, name: 'Radroach' },
-
-			{ type: TradeType.Toy, id: 'pumpkin',    buyPrice: 0, name: 'Pumpkin' },
-			{ type: TradeType.Toy, id: 'jacko',    buyPrice: 0, name: 'Jacko' },
-			{ type: TradeType.Toy, id: 'bloodwing',    buyPrice: 0, name: 'Bloodwing' },
-		];
-		if (trades.length !== toys.length) {
-			throw new Error('Incorrectly specified toys');
-		}
-
-		// auto generate prices
-		const priceMultiplayer = 12;
-		const basePrice = 2;
-		const highestMultiplier = [...toys].sort((a, b) => a.multiplier < b.multiplier ? 1 : -1)[0].multiplier;
-		for (let i = 0; i < trades.length; i++) {
-			if (toys[i]) {
-				const m = highestMultiplier - toys[i].multiplier;
-				trades[i].buyPrice = Math.round((m * priceMultiplayer) + basePrice);
-			}
-		}
-
-		// set types
-		for (let i = 0; i < trades.length; i++) {
-			if (toys[i]) {
-				trades[i].entity = toys[i].type;
-			}
-		}
-		// prefix toys with their id numbers
-		for (let i = 0; i < trades.length; i++) {
-			if (trades[i].name) {
-				trades[i].name = `${i + 1}: ${trades[i].name}`;
-			}
-		}
-
-		const interactMethod = (client: IClient) => {
-			const collectedToys = client.account.state && client.account.state.toys;
-			const filteredToys = trades.filter((_, i) => !hasToyUnlocked(toys[i].type, collectedToys));
-
-			if (!filteredToys.length) {
-				return saySystem(client, `You have unlocked all the toys!`);
-			}
-
-			const tradeData: TradeData = {
-				id: traderMethods.trader.id,
-				trades: filteredToys,
-			};
-			tradeData.message = client.localization.get(toyTraderMessage);
-			const interactableData: TradeIntractableInterface = {
-				type: 'trade',
-				data: tradeData
-			};
-
-			client.interactableInterface(interactableData);
-		};
-
-		traderMethods.trader.onTrade = (event) => {
-			if (event.sell)
-				return;
-			const client = event.client;
-			const collectedToys = client.account.state && client.account.state.toys;
-			const index = trades.indexOf(event.trade) + 1;
-			client.interactableInterface(undefined);
-			if (hasToyUnlocked(index, collectedToys)) {
-				event.preventDefault();
-				saySystem(client, `You already have this toy unlocked`);
-				interactMethod(client);
-				return;
-			} else {
-				updateAccountState(client.account, state => {
-					state.toys = unlockToy(index, state.toys);
-				});
-				saySystem(client, `Bought ${event.trade.name || ''}`);
-				updateEntityOptions(client.pony, { extra: false, toy: index });
-				interactMethod(client);
-			}
-		};
-
-		const info = 'IBPXqeMApf9wZc2novU3meSYV7UAZt9WSW6hQ5DohNf////+4mhXRm2dOI/25m9PO2UnLV66h8fLacuTAJKhEAACGEApIAJ+AAYABulIMkchCDlhgSEGOaFApjhpDAISpbAjBQa58IVAg9MIPQxQCIve+IAYDY2UgAEIJJvA';
-		const npc = createNpc(x, y, 'Ping-Pong', 'down', info, add, false, interactMethod);
-		npc.state = setPonyState(npc.state, EntityState.PonySitting);
-		holdToy(npc, 40);
-
-		const dialogue = createSpeechDialogue({ ...pingPongDialogues, entity: npc});
-
-		npc.serverUpdate = (delta) => {
-			dialogue.update(delta);
-		};
-	};
-
-
 	//bloatnests
 	add(entities.bloatnest(6.0625, 45.625));
 	add(entities.bloatnest(46.625, 7.625));
@@ -878,7 +762,7 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.caveFill(25, 12));
 	add(entities.caveFill(21, 27));
 
-	//add(entities.trigger3x1(27.5, 55)).trigger = (_, client) => goToMap(world, client, '', 'cave');
+	//add(entities.trigger3x1(27.5, 55)).trigger = (_, client) => goToMap(world, client, 'main', 'cave');
 	//add(entities.triggerOops(16, 2)).trigger = (_, client) => goToMap(world, client, 'cave', 'stable');
 
 	add(entities.lanternOn(15.5, 7.375));
@@ -934,13 +818,13 @@ export function createCaveMap(world: World): ServerMap {
 	// top rooms
 	//add(createBoxOfLanterns(15.3125, 10.625));
 	add(entities.vendingToyTrader(18.28125, 13.375));
-	createToyTrader(18.78125, 12.9);
+	const npcPingPong = createNPCPingPong(18.78125, 12.9, world, map);
+	add(npcPingPong);
 	add(entities.collider1x1nofly(16.75, 12.7));
 	add(entities.collider1x1nofly(20.40625, 12.7));
 
 	add(entities.chemlightBlue(13.78125, 13.5));
 	add(entities.chemlightRed(17.625, 15));
-	add(entities.chemlightGreen(20.875, 14));
 
 	add(entities.bed2Right(21.5, 10.2));
 	add(entities.posterVictoryTall(21.125, 10.375));
@@ -955,10 +839,10 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.lightsourceToyTrader3(21.625, 13.375));
 
 	add(entities.trigger3x3(18.5, 10.125)).trigger = (_, client) => {
-		killPlayer(client, LeaveReason.Outbounds, true);
+		killPlayer(client, lDeathOutOfBounds);
 	};
 	add(entities.trigger3x3(21.40625, 10.125)).trigger = (_, client) => {
-		killPlayer(client, LeaveReason.Outbounds, true);
+		killPlayer(client, lDeathOutOfBounds);
 	};
 
 	add(entities.powergenerator1(22.15625, 14.125));
@@ -1001,10 +885,6 @@ export function createCaveMap(world: World): ServerMap {
 
 	add(entities.toytraderToy1(20.53125, 13.25));
 	add(entities.toytraderToy2(21.9375, 14.125));
-	add(entities.toytraderToy3(20.5, 15));
-
-
-	add(entities.benchMetal2(21.375, 15));
 
 
 	function railsH(x: number, y: number, length: number) {
@@ -1256,7 +1136,9 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.stalactite3(35.38, 11.83));
 	add(entities.stalactite2(35.28, 12.21));
 	add(entities.stalactite1(34.94, 11.79));
-	add(entities.stalactite3(15.25, 22.34));
+	add(entities.stalactite3(15.3125, 22.17));
+	add(entities.collider1x1SEnofly(16.3125, 23.42));
+	add(entities.collider1x1SWnofly(17.71875, 23.42));
 	add(entities.stalactite1(15.59375, 21.875));
 
 	// storage room
@@ -1451,8 +1333,9 @@ export function createCaveMap(world: World): ServerMap {
 
 
 	const stableEntrance = add(entities.vaultdoorOutside(8.375, 5.34));
-	stableEntrance.interact = (_, client) => goToMap(world, client, 'stable');
-	add(entities.triggerHouseDoor(11.25, 6.8)).trigger = (_, client) => goToMap(world, client, 'stable', 'stableFloor1cave');
+	stableEntrance.interact = (_, client) => goToMap(world, client, 'stable', 'stableFloor1Cave');
+	add(entities.triggerHouseDoor(11.25, 6.8)).trigger = (_, client) => goToMap(world, client, 'stable', 'stableFloor1Cave');
+
 	add(entities.collider3x1nofly(8.5, 5.75));
 	add(entities.collider3x1nofly(11.28125, 5.875));
 	add(entities.collider3x3nofly(9.3125, 3));
@@ -1578,6 +1461,21 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.bloodfloor2(48.34375, 30.417));
 	add(entities.bloodwall4(48.75, 30.167));
 	add(entities.bloodwall5(48.90625, 30.375));
+
+	add(entities.trashCan3(33.469, 24.125));
+	add(entities.trashCan6(33.219, 24.375));
+	add(entities.trashCan5(51.750, 40.5));
+	add(entities.trashbottlebroken2(25.688, 39.042));
+	add(entities.trashBychki3(25.5, 38.125));
+	add(entities.trashBychki1(32.688, 24.625));
+	add(entities.bottle1(36.906, 25.208));
+	add(entities.trashBychki3(46.25, 8.792));
+	add(entities.trashCan2(48.406, 9.167));
+	add(entities.trashCan3(48.656, 9.417));
+	add(entities.trashCan7(47.844, 9.375));
+	add(entities.trashCan9(45.5, 9.167));
+	add(entities.trashCan1(47.719, 8.333));
+
 	spawnGhoul({
 		points: [
 			point(39.65625, 13),
@@ -1600,7 +1498,9 @@ export function createCaveMap(world: World): ServerMap {
 	}
 
 	updateCaveMapSeason(world, map, world.season, world.holiday);
-	map.updateMap = updateCaveMapSeason;
-
+	map.updateMap = (world, map, season, holiday) => {
+		npcPingPong.onWorldStateChange(world, map, season, holiday);
+		updateCaveMapSeason(world, map, season, holiday);
+	};
 	return map;
 }
