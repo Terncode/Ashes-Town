@@ -43,7 +43,7 @@ export class AdminReportsPerfGraphs implements OnDestroy{
 
 	constructor(private model: AdminModel) {}
 	enableDisable() {
-		if(this.sub) {
+		if (this.sub) {
 			this.sub.unsubscribe();
 		} else {
 			this.sub = this.model.eventPrefUpdate.subscribe(e => {
@@ -80,7 +80,7 @@ export class AdminReportsPerfGraphs implements OnDestroy{
 	}
 	set samplesInput(value: string) {
 		const int = parseInt(value, 10);
-		if(isNaN(int)) {
+		if (isNaN(int)) {
 			return;
 		}
 		if (int > 10 && int < 10000 ) {

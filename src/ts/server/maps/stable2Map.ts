@@ -629,7 +629,7 @@ export function createStable2Map(world: World): ServerMap {
 		let water = entities.dummy(x, y);
 		let delay = 5;
 
-		switch(type) {
+		switch (type) {
 			case 'right':
 				fountainType = entities.stableFurnitureDrinkFountainRight;
 				water = entities.stableFurnitureDrinkFountainWaterRight(x, y);
@@ -2668,7 +2668,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stablePowerMainframeRed(47.9375, 91.75));
 	add(entities.stablePowerMainframeTerminal(46.5, 91.75));
 
-	if(!DEVELOPMENT) {
+	if (!DEVELOPMENT) {
 		add(entities.neonStableNone(45, 75));
 		add(entities.neonStableNone(53, 75));
 		add(entities.neonStableNone(47, 38));

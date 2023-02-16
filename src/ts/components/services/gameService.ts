@@ -67,8 +67,8 @@ export class GameService {
 			if (DEVELOPMENT) {
 				const queryParams = new URLSearchParams(location.search);
 				if (queryParams.has('autojoin')) {
-					while(true) {
-						if(this.server && this.model.pony.id) {
+					while (true) {
+						if (this.server && this.model.pony.id) {
 							this.join(this.model.pony.id);
 							break;
 						}

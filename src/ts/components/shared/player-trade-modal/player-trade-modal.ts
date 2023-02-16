@@ -314,7 +314,6 @@ export class PlayerTradeModal implements OnInit, OnDestroy {
 				if (this.inventory[pointer.index]) {
 					this.inventory[pointer.index]!.quantity += count;
 				} else {
-				
 					this.inventory[pointer.index] = invDes!(count, selfItem.damage);
 				}
 				if (this.tradeData.sender.items[pointer.selfIndex]!.quantity <= 0) {

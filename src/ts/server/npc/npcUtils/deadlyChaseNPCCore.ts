@@ -106,7 +106,7 @@ export class DeadlyChaseNPCCore implements AI {
 
 	constructor(protected spawnable: Spawnable, protected serverMap: ServerMap, protected world: World, protected behavior: ChaserBehavior) {
 		this.selectedWeapon = sample(behavior.weapons)!;
-		switch(this.spawnable.speed) {
+		switch (this.spawnable.speed) {
 			case 'sprinter': {
 				this.pathFinderRate = 0.25;
 				this.speed = PONY_SPEED_SPRINT + 1;
@@ -355,7 +355,7 @@ export class DeadlyChaseNPCCore implements AI {
 	}
 
 	private hurtPlayerIfInRange(now: number) {
-		if(this.target && this.entity) {
+		if (this.target && this.entity) {
 			const dist = distance(this.target.pony, this.entity);
 			if (dist < this.ATTACK_RANGE) {
 				this.attack(now);

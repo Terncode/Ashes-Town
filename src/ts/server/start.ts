@@ -135,7 +135,7 @@ export function start(world: World, server: ServerConfig) {
 				world.sparseUpdate(now);
 			}
 		} catch (e) {
-			if(isErrorAlike(e)) {
+			if (isErrorAlike(e)) {
 				createReporter(server).danger(e.message);
 			}
 			logger.error(e);

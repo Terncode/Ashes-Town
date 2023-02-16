@@ -643,7 +643,7 @@ export class Character implements OnInit, OnDestroy {
 		} else {
 			alert(`✖️ Failed to import ponies`);
 		}
-		input.value = "";
+		input.value = '';
 	}
 	get showHideSupporter() {
 		if (!this.account)

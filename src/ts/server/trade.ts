@@ -76,7 +76,7 @@ export function openClientTrade(client: IClient, trader: ActiveTrader) {
 
 	let message: string | undefined;
 	if (trader.message) {
-		message = useLocale(trader.message, client.localization)
+		message = useLocale(trader.message, client.localization);
 	}
 
 	const tradeData: TradeData = {

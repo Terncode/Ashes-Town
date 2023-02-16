@@ -25,7 +25,7 @@ export class EntityBox implements AfterViewInit, OnChanges {
 	private _type = -1;
 	constructor(private game: PonyTownGame) {}
 	ngOnChanges(_changes: SimpleChanges): void {
-		if(this._type !== -1) {
+		if (this._type !== -1) {
 			this.drawAuto();
 		}
 	}

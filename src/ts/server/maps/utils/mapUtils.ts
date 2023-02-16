@@ -764,7 +764,7 @@ export function createStableDoor(x: number, y: number, type: 'medical' | 'securi
 	let doorTimer = 0;
 	let wallEntity = entities.stableWallDoor;
 
-	switch(type) {
+	switch (type) {
 		case 'medical':
 			wallEntity = entities.stableWallDoorMedical;
 			break;
@@ -920,7 +920,7 @@ export function createVendingMachine(x: number, y: number, type: 'left' | 'right
 	const add = (entity: Entity) => world.addEntity(entity, map);
 	let vendingEntity = entities.vending1;
 
-	switch(type) {
+	switch (type) {
 		case '':
 			add(entities.vendingGlass(x, y));
 			break;
@@ -1058,7 +1058,7 @@ export function createLandmine(x: number, y: number, map: ServerMap, add: (entit
 
 	const addLight = () => {
 		lightTime = LIGHT_TIME;
-		if(light)
+		if (light)
 			remove(light);
 		light = add(entities.landmineExplosionLight(x, y));
 	};
@@ -1116,7 +1116,7 @@ export function createLandmine(x: number, y: number, map: ServerMap, add: (entit
 		// addExplosionArea().trigger = (_, client) => {
 		// 	killPlayer(client, LeaveReason.LandMine, true);
 		// };
-		if(hasFlag(map.flags, MapFlags.EnableMelee)) {
+		if (hasFlag(map.flags, MapFlags.EnableMelee)) {
 			const max = 5;
 			if (ash.region && ash.region.clients) {
 				const clients = ash.region.clients.filter(c => distanceXY(c.pony.x, c.pony.y, x,y) < max);
@@ -1164,10 +1164,10 @@ export function createLandmine(x: number, y: number, map: ServerMap, add: (entit
 				detonationTime = DETONATION_TIME;
 			}
 		}
-		if(lightTime) {
+		if (lightTime) {
 			lightTime -=delta;
-			if(lightTime < 0) {
-				if(light) {
+			if (lightTime < 0) {
+				if (light) {
 					remove(light);
 				}
 				lightTime = 0;

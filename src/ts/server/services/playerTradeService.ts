@@ -26,7 +26,7 @@ const TRADE_TIMEOUT = 10 * MINUTE;
 
 // Inv pointer
 // selfIndex pointing at trade slot bar
-// index is pointing at inventory 
+// index is pointing at inventory
 // count the amount of items it can transfer
 
 
@@ -259,7 +259,7 @@ export class PlayerTradeService {
 				tracker.client.reporter.mod.other('Player trade error: Cannot convert pointer to inv');
 			}
 			tracker.invPointers = [];
-			items = times(TRADE_SLOTS, () => null);;
+			items = times(TRADE_SLOTS, () => null);
 		}
 		return {
 			confirmed: tracker.confirmed,
@@ -492,7 +492,7 @@ export class PlayerTradeService {
 		const items1str = stringifyItems(items0!);
 		for (let i = 0; i < items0.length; i++) {
 			if (items0[i]) {
-				while(items0[i]!.quantity){
+				while (items0[i]!.quantity){
 					if (!addOneItemToInventory(items0[i]!, player1Inv, player1Inv.items.length)) {
 						const loc = tradeTracker.player0.client.pony.nameBad ? lYouOfferlTradePlayersBalanceTooLow : lYouOfferlTradePlayersBalanceTooLowBad;
 						const p1msg = useLocale(loc, tradeTracker.player1.client.localization).replace('$NAME', tradeTracker.player0.client.pony.name || '');
@@ -505,7 +505,7 @@ export class PlayerTradeService {
 
 		for (let i = 0; i < items1.length; i++) {
 			if (items1[i]) {
-				while(items1[i]!.quantity) {
+				while (items1[i]!.quantity) {
 					if (!addOneItemToInventory(items1[i]!, player0Inv, player0Inv.items.length)) {
 						const loc = tradeTracker.player1.client.pony.nameBad ? lYouOfferlTradePlayersBalanceTooLow : lYouOfferlTradePlayersBalanceTooLowBad;
 						const p1msg = useLocale(loc, tradeTracker.player0.client.localization).replace('$NAME', tradeTracker.player1.client.pony.name || '');

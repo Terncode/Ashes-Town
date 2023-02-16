@@ -251,7 +251,7 @@ export class GiantAI extends DeadlyChaseNPCCore implements SignMethods {
 					dropInventoryItem(item(), xx, yy, this.world, this.map, flying, false);
 					break;
 				}
-				if(i % 5 === 0) {
+				if (i % 5 === 0) {
 					dynamicDropRage -= dropRange * 0.15;
 					dynamicDropRage = clamp(dynamicDropRage, 2, dropRange);
 				}
@@ -355,7 +355,7 @@ export class GiantAI extends DeadlyChaseNPCCore implements SignMethods {
 			animateShake(dmgc);
 			setTimeout(async() => {
 				// restoration code
-				while(!tileBreaker.restore(32)) { // how many tile should it restore each "tick"
+				while (!tileBreaker.restore(32)) { // how many tile should it restore each "tick"
 					await delay(SECOND); // delay of each "tick"
 				}
 			}, SECOND * 5);

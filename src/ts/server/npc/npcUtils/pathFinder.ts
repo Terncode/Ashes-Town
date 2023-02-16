@@ -66,11 +66,11 @@ export class PathFinder {
 	}
 
 	find() {
-		if(this.unsuccessful)
+		if (this.unsuccessful)
 			return;
 		this.open.push(this.from);
 
-		while(this.open.length) {
+		while (this.open.length) {
 			const current = this.open.sort((a,b) => a.calc < b.calc ? -1 : 1)[0];
 			removeItem(this.open, current);
 			pushUniq(this.closed, current);
@@ -103,7 +103,7 @@ export class PathFinder {
 	}
 
 	trace() {
-		if(this.lastNode) {
+		if (this.lastNode) {
 			const path: Point[] = [];
 			this.lastNode.buildPath(path);
 			return path;

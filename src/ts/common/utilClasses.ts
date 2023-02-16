@@ -83,7 +83,7 @@ export class SelfCleaningSet<V> {
 	clear() {
 		this.map.forEach((value) => {
 			clearTimeout(value);
-		})
+		});
 		this.map.clear();
 	}
 

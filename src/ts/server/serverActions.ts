@@ -1043,7 +1043,7 @@ export class ServerActions implements IServerActions, SocketServer {
 		validateNumber(d, 'd');
 		validateNumber(e, 'e');
 		this.updateLastAction();
-		if(this.client.dead) {
+		if (this.client.dead) {
 			return;
 		}
 

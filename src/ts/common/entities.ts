@@ -186,7 +186,7 @@ function mixChildrenDraw(mixDraws: { drawMix: MixinEntity, xOffset?: number, yOf
 					parentLinker(child, 'z', () => parentEntity.z + z);
 					parentLinker(child, 'order', () => parentEntity.order);
 					parentLinker(child, 'id', () => parentEntity.id);
-					if(!parentEntity.children[i]) {
+					if (!parentEntity.children[i]) {
 						parentEntity.children.push(child as any);
 					}
 				}
@@ -8468,7 +8468,7 @@ export const enum npcAttackJumpingAnim {
 	npcAttackJumpingFrames = 0,
 }
 const npcAttackJumpingFrames = [ 22, 22, 22, 22, 22, 22, 22, 22, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22 ];
-const npcAttackLandingAttackFrames = [1, 2, 3, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 11, 11, 12, 12, 12, 12, 13, 13, 13, 13, 13, 14, 14, 14, 14, 14, 15]
+const npcAttackLandingAttackFrames = [1, 2, 3, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 11, 11, 12, 12, 12, 12, 13, 13, 13, 13, 13, 14, 14, 14, 14, 14, 15];
 export const npcAttackLanding = registerMix(n('npcAttackLanding'),
 	mixAnimation(sprites.npc_attackLanding, 70, 225, 168, {
 		repeat: false,

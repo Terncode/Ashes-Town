@@ -143,7 +143,7 @@ export function createStableMap(world: World): ServerMap {
 		let water = entities.dummy(x, y);
 		let delay = 5;
 
-		switch(type) {
+		switch (type) {
 			case 'right':
 				fountainType = entities.stableFurnitureDrinkFountainRight;
 				water = entities.stableFurnitureDrinkFountainWaterRight(x, y);
@@ -675,7 +675,7 @@ function createLeftElevator(stable1: ServerMap, stable2: ServerMap, stable3?: Se
 	from.push(stable2El.from);
 	to.push(stable2El.to);
 
-	if(stable3) {
+	if (stable3) {
 		const stable3El = linkWarp(
 			createWarpFromPoint(stable3, 10.5, 6, trigger),
 			createWarpToPoint('stable3', lStableFloorName[2], 'stableFloor3Left'));
@@ -712,7 +712,7 @@ function createRightElevator(stable1: ServerMap, stable2: ServerMap, stable3?: S
 	from.push(stable2El.from);
 	to.push(stable2El.to);
 
-	if(stable3) {
+	if (stable3) {
 		const stable3El = linkWarp(
 			createWarpFromPoint(stable3, 36, 5, trigger),
 			createWarpToPoint('stable3', lStableFloorName[2], 'stableFloor3Right'));

@@ -1056,11 +1056,11 @@ export class PonyTownGame implements Game {
 		if (player && this.loaded) {
 			if (input.isMovementFromButtons) {
 				if (!this.sprintActivator.wasWaking) {
-					if(this.sprintActivator.doublePressToSprint) {
+					if (this.sprintActivator.doublePressToSprint) {
 						clearTimeout(this.sprintActivator.doublePressToSprint);
 					}
 					this.sprintActivator.presses++;
-					if(this.sprintActivator.presses > 1) {
+					if (this.sprintActivator.presses > 1) {
 						this.sprintActivator.sprintActivated = true;
 					}
 					this.sprintActivator.doublePressToSprint = setTimeout(() => {
@@ -2128,7 +2128,7 @@ export class PonyTownGame implements Game {
 		}
 	}
 	private clearPingTimeout() {
-		if(this.pingTimeout) {
+		if (this.pingTimeout) {
 			clearTimeout(this.pingTimeout);
 			this.pingTimeout = undefined;
 		}

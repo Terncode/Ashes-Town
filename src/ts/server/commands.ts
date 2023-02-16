@@ -1128,7 +1128,7 @@ export function createCommands(world: World): Command[] {
 				return;
 			}
 
-			if((client as any).godMode) {
+			if ((client as any).godMode) {
 				saySystem(client, 'Godmode is already enabled');
 				return;
 			}
@@ -1147,7 +1147,7 @@ export function createCommands(world: World): Command[] {
 			};
 			(client as any).godMode = true;
 			(async () => {
-				while(!client.offlineAt || !(client as any).godMode) {
+				while (!client.offlineAt || !(client as any).godMode) {
 					if (currentHealth.current < MAX_HEALTH) {
 						const h = clamp(currentHealth.current + 1, 0, MAX_HEALTH);
 						currentHealth.set(h);

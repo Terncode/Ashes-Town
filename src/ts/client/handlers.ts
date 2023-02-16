@@ -74,7 +74,7 @@ function handleAddEntity(game: PonyTownGame, region: Region, update: DecodedUpda
 		entity = pony;
 	} else {
 		entity = createEntityOrPony(game, type, id, x, y, options, crc, filteredName, info, state);
-		if(options.editable) {
+		if (options.editable) {
 			entity.flags |= EntityFlags.HouseRemovable;
 		}
 	}
@@ -410,7 +410,7 @@ function createItemEntity(options: any, id: number, x: number, y: number, palett
 			} else {
 				sprite = sprite || sprites.missing_texture;
 				const spritePalette = att(sprite.palettes, (item.icon && item.icon.palletIndex) || 0);
-				if(spritePalette) {
+				if (spritePalette) {
 					const palette = paletteManager.addArray(spritePalette);
 					defaultPalette && entity.palettes.push(defaultPalette);
 					palette && entity.palettes.push(palette);

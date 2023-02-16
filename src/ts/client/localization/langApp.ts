@@ -11,7 +11,7 @@ export const languages: Lang[] = [
 ];
 
 if (DEVELOPMENT) {
-	languages.push({ fullName: "DEVELOPMENT", short: "dev" });
+	languages.push({ fullName: 'DEVELOPMENT', short: 'dev' });
 }
 
 // Localization for file

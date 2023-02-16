@@ -88,7 +88,7 @@ export const actionExpressionDefaultPalette = mockPaletteManager.add(Array.from(
 expressionPony.defaultPalette = actionExpressionDefaultPalette;
 expressionPony.defaultPalette.colors[4] = 0xe16200ff; // tongue color
 
-const resetExpression = DefinedLocalization.define({ default: 'Reset expression', /* ru: ''*/ })
+const resetExpression = DefinedLocalization.define({ default: 'Reset expression', /* ru: ''*/ });
 export function expressionButtonAction(expression: Expression | undefined): ExpressionButtonAction {
 	return { type: 'expression', expression, title: expression ? '' : resetExpression };
 }

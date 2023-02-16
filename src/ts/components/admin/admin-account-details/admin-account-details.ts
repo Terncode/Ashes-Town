@@ -342,7 +342,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 	async updateInventory() {
 		if (this.account && this.inventory) {
 			this.model.getAccountInventory(this.account._id).then(inv => {
-				if(JSON.stringify(this.fetchedInventory) === JSON.stringify(inv)) {
+				if (JSON.stringify(this.fetchedInventory) === JSON.stringify(inv)) {
 					this.fetchedInventory = cloneDeep(this.inventory);
 					this.invChanged = false;
 					this.model.updateInventory(this.account!._id, this.inventory!);
@@ -786,7 +786,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 					this.helperInv[tempIndexTo]!.quantity = releaseMove.to.count;
 				} else {
 					let createInventoryItem: CreateInventoryItem;
-					if(releaseMove.from.index >= this.tempNumber) {
+					if (releaseMove.from.index >= this.tempNumber) {
 						createInventoryItem = getInventoryItemById(this.helperInv[tempIndexFrom]!.id)!;
 					} else {
 						createInventoryItem = getInventoryItemById(this.inventory.items[releaseMove.from.index]!.id)!;
@@ -818,7 +818,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 				}
 				if (this.helperInv[tempIndexFrom]) {
 					this.helperInv[tempIndexFrom]!.quantity =  releaseMove.from.count;
-					if(this.helperInv[tempIndexFrom]!.quantity <= 0) {
+					if (this.helperInv[tempIndexFrom]!.quantity <= 0) {
 						this.helperInv[tempIndexFrom] = null;
 					}
 				}

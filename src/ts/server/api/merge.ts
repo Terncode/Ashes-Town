@@ -298,8 +298,6 @@ export async function split(
 		...(split.hides || []).map(hide => ({ source: unmerge._id, target: hide.id, name: hide.name, date: new Date(hide.date) }))
 	]);
 
-	
-	
 	// other
 
 	if (mergeId) {

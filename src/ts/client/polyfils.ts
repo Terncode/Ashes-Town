@@ -37,5 +37,5 @@ if (DEVELOPMENT) { // Fix for firefox in dev
 		if (!('TouchEvent' in window)) {
 			(window as any).TouchEvent = Event;
 		}
-	} catch{}
+	} catch {}
 }

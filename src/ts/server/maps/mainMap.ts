@@ -190,7 +190,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	//trader dog
 	const addDogDark = (x: number, y: number) => {
 		const entity = add(entities.dogDark(x, y));
-		if(entity.serverFlags === undefined) {
+		if (entity.serverFlags === undefined) {
 			entity.serverFlags = ServerFlags.Seasonal;
 		} else {
 			entity.serverFlags! |= ServerFlags.Seasonal;
@@ -229,7 +229,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 	const addDogDarkXmas = (x: number, y: number) => {
 		const entity = add(entities.dogDarkXmas(x, y));
-		if(entity.serverFlags === undefined) {
+		if (entity.serverFlags === undefined) {
 			entity.serverFlags = ServerFlags.Seasonal;
 		} else {
 			entity.serverFlags! |= ServerFlags.Seasonal;
@@ -1416,7 +1416,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.xmasMeshuraDetailedLong(55, 76));
 	}
 
-	if(isNewYears) {
+	if (isNewYears) {
 		add(entities.chemlightRed(62.094, 71.708));
 		add(entities.chemlightYellow(75.375, 81.750));
 		add(entities.chemlightGreen(88.594, 89.500));

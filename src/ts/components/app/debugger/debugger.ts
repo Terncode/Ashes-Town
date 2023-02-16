@@ -208,7 +208,7 @@ export class Debugger implements OnInit {
 			this.actionDebugFlags.push(light);
 
 			this.actionDebugFlags.push({name: 'log position (console)', fn: () => {
-				if(this.game.player) {
+				if (this.game.player) {
 					const msg = `position: ${this.game.player.x.toFixed(2)}, ${this.game.player.y.toFixed(2)} ` +
 					`region: ${Math.floor(this.game.player.x / REGION_SIZE)}, ${Math.floor(this.game.player.y / REGION_SIZE)}`;
 					console.log(msg);
@@ -358,7 +358,7 @@ export class Debugger implements OnInit {
 		return booleanFlag ? 'active' : '';
 	}
 	toggleBooleanOption(booleanFlag: keyof DebugFlags) {
-		if(DEVELOPMENT) {
+		if (DEVELOPMENT) {
 			const requiresShowHelpers: (keyof DebugFlags)[] = ['id', 'interact', 'trigger', 'look', 'collider', 'bounds', 'cover'];
 
 			(this.game.debug[booleanFlag] as any) = !this.game.debug[booleanFlag];

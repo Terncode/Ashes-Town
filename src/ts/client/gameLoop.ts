@@ -46,7 +46,7 @@ export function startGameLoop(game: Game, onError = (e: Error) => console.error(
 				game.draw();
 			}
 		} catch (e) {
-			if(isErrorAlike(e)) {
+			if (isErrorAlike(e)) {
 				onError(e as Error);
 			} else {
 				throw e;

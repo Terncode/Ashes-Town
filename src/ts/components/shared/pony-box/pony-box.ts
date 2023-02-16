@@ -160,7 +160,7 @@ export class PonyBox {
 		this.moneyCount = clamp(this.moneyCount + value, 1, maxTransaction);
 	}
 	pay() {
-		if(this.moneyCount <= 0) {
+		if (this.moneyCount <= 0) {
 			return;
 		}
 		if (!this.sendingConfirmTransaction) {
@@ -200,7 +200,7 @@ export class PonyBox {
 		return this.pony ? `${this.pony.healthBar?.health} / ${this.pony.maxHealth	|| MAX_HEALTH}` : '';
 	}
 	get alignButtons() {
-		if(this.renderHealthBar) {
+		if (this.renderHealthBar) {
 			return {
 				top: '80px',
 			};

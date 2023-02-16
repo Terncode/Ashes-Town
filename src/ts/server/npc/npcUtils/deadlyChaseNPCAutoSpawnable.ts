@@ -199,7 +199,7 @@ export class DeadlyChaseNPCAutoSpawnable extends DeadlyChaseNPCCore {
 	}
 
 	private removeTriggers() {
-		while(this.triggers.length) {
+		while (this.triggers.length) {
 			const trigger = this.triggers.pop()!;
 			this.remove(trigger);
 		}

@@ -254,7 +254,7 @@ export function createWallMaker(
 
 
 export function createHoverVoid(world: World, map: ServerMap) {
-	if(DEVELOPMENT) {
+	if (DEVELOPMENT) {
 		return createWallMaker(world, map, 1, [
 			entities.sewersVoidDev,
 		], [
