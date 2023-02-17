@@ -5,6 +5,7 @@ import { faTrash, faArrowRight } from '../../../../client/icons';
 import { Character, PonyIdDateName, DuplicateResult } from '../../../../common/adminInterfaces';
 import { BsModalService } from 'ngx-bootstrap/modal';
 import { customConfirm } from '../../../../client/popups/confirm';
+import { debounce } from '../../../../lodash';
 
 @Component({
 	selector: 'pony-list-remote',
@@ -19,6 +20,7 @@ export class PonyListRemote implements OnDestroy {
 	@Input() deletable = false;
 	@Input() highlight: (pony: Character) => boolean = () => false;
 	@Input() duplicates?: DuplicateResult[];
+	_filter = '';
 	full = false;
 	ponies: string[] = [];
 	loading = false;
@@ -34,6 +36,7 @@ export class PonyListRemote implements OnDestroy {
 		return this._accountId;
 	}
 	@Input() set accountId(value: string | undefined) {
+		this._filter = '';
 		if (this.accountId !== value) {
 			this._accountId = value;
 			this.ponies = [];
@@ -47,6 +50,17 @@ export class PonyListRemote implements OnDestroy {
 			}) : undefined;
 		}
 	}
+
+	get filter() {
+		return this._filter;
+	}
+	set filter(value: string) {
+		this._filter = value;
+		this.updateDebounce();
+	}
+	updateDebounce = debounce(() => {
+		this.updatePonies();
+	}, 250)
 	ngOnDestroy() {
 		this.subscription && this.subscription.unsubscribe();
 	}
@@ -62,9 +76,13 @@ export class PonyListRemote implements OnDestroy {
 	assignTo(pony: string, account: string) {
 		this.model.assignPony(pony, account);
 	}
+	get showFilter() {
+		return this.ponyInfos.length > 20;
+	}
 	private updatePonies() {
 		const compare = this.full ? compareNames : compareDates;
-		this.ponies = this.ponyInfos.sort(compare).map(p => p.id);
+		const v = this._filter.toLowerCase();
+		this.ponies = this.ponyInfos.sort(compare).filter(pi => this.showFilter ? pi.name.toLowerCase().includes(v) : true).map(p => p.id);
 	}
 }
 

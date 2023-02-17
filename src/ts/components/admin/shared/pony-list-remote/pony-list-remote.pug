@@ -4,8 +4,10 @@ div([class.pony-list-expanded]="expanded" [class.pony-list-deletable]="deletable
 		pony-list-remote-item(*ngFor="let p of ponies | slice:0:limitTo" [ponyId]="p" [highlight]="highlight" [duplicates]="duplicates" [deletable]="deletable")
 
 	//- if scrollable we can list render virtual list
-	virtual-list.virtual-list(*ngIf="expanded" [itemSize]="20")
-		pony-list-remote-item.pony-list-item(*virtualFor="let p of ponies" [ponyId]="p" [highlight]="highlight" [duplicates]="duplicates" [deletable]="deletable"  [adaptivePosition]="false")
+	ng-template([ngIf]="expanded")
+		input.form-control.form-control-sm.my-2.w-auto(*ngIf="showFilter" [(ngModel)]="filter" placeholder="Filter ponies")
+		virtual-list.virtual-list( [itemSize]="20")
+			pony-list-remote-item.pony-list-item(*virtualFor="let p of ponies" [ponyId]="p" [highlight]="highlight" [duplicates]="duplicates" [deletable]="deletable"  [adaptivePosition]="false")
 
 ng-template([ngIf]="!expanded")
 	a.text-muted.mr-1(*ngIf="!full && ponies.length > limit" (click)="toggleFull()")
