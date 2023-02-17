@@ -327,7 +327,7 @@ function createSwingEffect(weapon: WeaponDescriptionMelee, pony: Pony, paletteMa
 	if (muzzleFlash) {
 		const flashEntityRan = sample(muzzleFlash.entities)!;
 		setPaletteManager(paletteManager);
-		const flashEntity = flashEntityRan(weapon.ancor.x, weapon.ancor.y);
+		const flashEntity = flashEntityRan(weapon.anchor.x, weapon.anchor.y);
 		flashEntity.pickableX = muzzleFlash.offset.x;
 		flashEntity.pickableY = muzzleFlash.offset.y;
 		const flashObject: MuzzleFlash = {

@@ -104,7 +104,7 @@ class WeaponBuilderMelee extends WeaponBuilderBase<WeaponSpeciationMelee, Weapon
 	}
 
 	setAnchor(x: number, y: number) {
-		this.base.ancor = point(x, y);
+		this.base.anchor = point(x, y);
 		return this;
 	}
 
@@ -117,8 +117,8 @@ class WeaponBuilderMelee extends WeaponBuilderBase<WeaponSpeciationMelee, Weapon
 	}
 
 	build() {
-		if (!('ancor' in this.base))
-			throw new Error('ancor is missing');
+		if (!('anchor' in this.base))
+			throw new Error('anchor is missing');
 		return super.build();
 	}
 }
