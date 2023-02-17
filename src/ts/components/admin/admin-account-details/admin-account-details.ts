@@ -1,6 +1,6 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { chunk, remove, uniq } from 'lodash';
+import { chunk, debounce, remove, uniq } from 'lodash';
 import {
 	Account, NMMEvent, Auth, ROLES, Character, MergeInfo, MergeAccountData, SupporterInvite, accountFlags,
 	OriginInfoBase, DuplicateResult, AroundEntry, LogEntry
@@ -11,14 +11,15 @@ import { AdminModel } from '../../services/adminModel';
 import {
 	faCog, faSync, faLanguage, faTrash, faGlobe, faTerminal, faSpinner,
 	faIdBadge, faEnvelope, faFont, faCompressArrowsAlt, faComment, faSignOutAlt, faUsers, faCheckCircle,
-	faDatabase, faCopy, faCalendar, faExclamationCircle, faPlus, faMinus, faGlasses, faLock, faUnlock, faUserMinus, faEyeSlash
+	faDatabase, faCopy, faCalendar, faExclamationCircle, faPlus, faMinus, faGlasses, faLock, faUnlock, faUserMinus,
+	faEyeSlash, faEraser, faSortAmountUp
 } from '../../../client/icons';
 import { flagsToString, includes, flatten, removeItem, writeClipboard, cloneDeep } from '../../../common/utils';
 import { CreateInventoryItem, Subscription, ToyButtonAction } from '../../../common/interfaces';
 import { showTextInNewTab } from '../../../client/htmlUtils';
-import { INVENTORY_ROW_SIZE, MIN_ADULT_AGE, SECOND } from '../../../common/constants';
+import { INVENTORY_ROW_SIZE, MIN_ADULT_AGE, SECOND, SUPPORTED_INV_ROWS } from '../../../common/constants';
 import { InventoryItem, InventoryObject } from '../../../common/interfaces';
-import { emptyInventory, getInventoryItemById, inventoryItems, isOverStack } from '../../../common/inventory';
+import { emptyInventory, getInventoryItemById, inventoryItems, isOverStack, sortInventory } from '../../../common/inventory';
 import { getItemButton, getMaxDurability, toyButtonAction } from '../../../client/buttonActions';
 import { loadAndInitSpriteSheets } from '../../../client/spriteUtils';
 import { ReleaseMove } from '../../shared/inventory-item-slot/inventory-item-slot';
@@ -30,6 +31,7 @@ import { DefinedLocalization } from '../../../common/localization';
 import { initializeToys } from '../../../client/ponyDraw';
 import { mockPaletteManager } from '../../../common/ponyInfo';
 import { redrawActionButtons } from '../../../client/game';
+import { customAlert } from '../../../client/popups/alert';
 
 const defaultLimit = 15;
 const defaultDuplicatesLimit = 10;
@@ -48,8 +50,11 @@ interface ToyObj {
 	styleUrls: ['admin-account-details.scss'],
 })
 export class AdminAccountDetails implements OnInit, OnDestroy {
+	readonly maxSlots = INVENTORY_ROW_SIZE + (INVENTORY_ROW_SIZE * SUPPORTED_INV_ROWS.supporter3);
 	readonly cogIcon = faCog;
 	readonly syncIcon = faSync;
+	readonly clearInvIcon = faEraser;
+	readonly sortIcon = faSortAmountUp;
 	readonly lockIcon = faLock;
 	readonly unlockIcon = faUnlock;
 	readonly unhideIcon = faEyeSlash;
@@ -129,6 +134,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 	inventories: CreateInventoryItem[] = [];
 	adminStorage: InventoryItem[][] = [];
 	showToys = false;
+	_invFilter = ''
 	private id?: string;
 	private aroundMap = new Map<string, AroundEntry[]>();
 	private duplicatesLimits = new Map<string, number>();
@@ -264,12 +270,26 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 		}
 	}
 	activateAdminStorage() {
+		const lower = this._invFilter.toLowerCase();
 		const inv: InventoryItem[] = [];
 		inventoryItems.forEach((value) => {
-			inv.push(value(value.maxQuantity || 0));
+			if (value.id.toLowerCase().includes(lower) || DefinedLocalization.getDefault(value.displayedName!).toLowerCase().includes(lower)) {
+				inv.push(value(value.maxQuantity || 0));
+			}
 		});
 		this.adminStorage = chunk(inv, INVENTORY_ROW_SIZE);
 	}
+	get invFilter() {
+		return this._invFilter;
+	}
+	set invFilter(value: string) {
+		this._invFilter = value;
+		this.filterUpdate();
+	}
+	filterUpdate = debounce(() => {
+		this.activateAdminStorage();
+	}, 500)
+
 	refreshAround() {
 		const account = this.account;
 
@@ -418,9 +438,47 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 				.then(() => this.friends && removeItem(this.friends, friendId));
 		}
 	}
+
 	private genRows() {
 		if (this.inventory) {
 			this.inventoryRow = chunk(this.inventory.items, INVENTORY_ROW_SIZE);
+		}
+	}
+	addSlot() {
+		if (this.inventory) {
+			const max = INVENTORY_ROW_SIZE + (INVENTORY_ROW_SIZE * SUPPORTED_INV_ROWS.supporter3);
+			if (this.inventory.items.length >= max) {
+				customAlert(this.modal, 'Max numbers of slots exceeded');
+			} else {
+				this.inventory.items.push(null);
+				this.updateInvUI();
+			}
+		}
+	}
+	removeEmptySlot() {
+		if (this.inventory) {
+			if (!this.inventory.items.length) {
+				customAlert(this.modal, 'There is nothing to remove');
+				return;
+			}
+			const index = this.inventory.items.indexOf(null);
+			if (index === -1) {
+				customAlert(this.modal, "Only empty slots can be removed. You don't have any");
+			} else {
+				this.inventory.items.splice(index, 1);
+				this.updateInvUI();
+			}
+		}
+	}
+	async clearInventory() {
+		if (await customConfirm(this.modal, 'Are you sure you want to clear this inventory?')) {
+			if (this.inventory) {
+				for (let i = 0; i < this.inventory.items.length; i++) {
+					this.inventory.items[i] = null;
+				}
+				this.invChanged = true;
+				this.updateInvUI();
+			}
 		}
 	}
 	fetchInventory() {
@@ -429,12 +487,22 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 				this.invChanged = false;
 				this.inventory = inv;
 				this.fetchedInventory = cloneDeep(this.inventory);
-				this.genRows();
-				if (!this.inventories.length) {
-					inventoryItems.forEach(item => {
-						this.inventories.push(item);
-					});
-				}
+				this.updateInvUI();
+			});
+		}
+	}
+	sortInventory() {
+		if (this.account && this.inventory) {
+			sortInventory(this.inventory);
+			this.updateInvUI();
+		}
+	}
+
+	updateInvUI() {
+		this.genRows();
+		if (!this.inventories.length) {
+			inventoryItems.forEach(item => {
+				this.inventories.push(item);
 			});
 		}
 	}

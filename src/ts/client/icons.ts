@@ -136,6 +136,7 @@ export {
 	faDoorOpen,
 	faKeyboard,
 	faUnlock,
+	faSortAmountUp,
 } from '../generated/fa-icons';
 
 import {

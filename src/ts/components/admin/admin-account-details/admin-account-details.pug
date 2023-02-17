@@ -45,8 +45,17 @@ div(*ngIf="account")
 			.d-flex.justify-content-between.align-items-start
 				h5 Inventory
 		
-				button.btn.btn-xs.btn-default.ml-1((click)="fetchInventory()" title="Fetch account inventory")
-					fa-icon([icon]="syncIcon" [fixedWidth]="true")
+				.btn-groups
+					button.btn.btn-xs.btn-default.ml-1(*ngIf="inventory" (click)="sortInventory()" title="Sort inventory")
+						fa-icon([icon]="sortIcon" [fixedWidth]="true")
+					button.btn.btn-xs.btn-default.ml-1(*ngIf="inventory" (click)="removeEmptySlot()" title="Remove slot")
+						fa-icon([icon]="minusIcon" [fixedWidth]="true")
+					button.btn.btn-xs.btn-default.ml-1(*ngIf="inventory" (click)="addSlot()" title="Add slot")
+						fa-icon([icon]="plusIcon" [fixedWidth]="true")
+					button.btn.btn-xs.btn-default.ml-1(*ngIf="inventory" (click)="clearInventory()" title="Clear inventory")
+						fa-icon([icon]="clearInvIcon" [fixedWidth]="true")
+					button.btn.btn-xs.btn-default.ml-1((click)="fetchInventory()" title="Fetch account inventory")
+						fa-icon([icon]="syncIcon" [fixedWidth]="true")
 			.mb-2(*ngIf="inventory")
 				.border.border-success.overflow.b-2.m-2
 					h3.m-2 {{account.name}} Inventory
@@ -81,6 +90,7 @@ div(*ngIf="account")
 				button.btn.btn-success.btn-sm.m-1(*ngIf="!adminStorage.length" (click)="activateAdminStorage()") Open infinity storage
 				.border.border-warning.overflow.b-2.m-2(*ngIf="adminStorage.length")
 					h3.m-2 Infinity storage
+					input.form-control.form-control-sm.ml-2.inv-search(type="text" [(ngModel)]="invFilter" placeholder="Item filter")
 					.d-flex.m-2(*ngFor="let row of adminStorage; index as rowIndex; ")
 						inventory-item-slot.inv-slot(
 							*ngFor="let item of row; index as i; "

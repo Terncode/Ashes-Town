@@ -1,7 +1,7 @@
 import * as moment from 'moment';
 import { Socket, SocketServer, Method, ClientExtensions } from 'ag-sockets';
 import { AccountCounters, InventoryItem, InventoryObject, Subscription } from '../common/interfaces';
-import { HOUR } from '../common/constants';
+import { HOUR, INVENTORY_ROW_SIZE, SUPPORTED_INV_ROWS } from '../common/constants';
 import { fromNow, removeItem, formatDuration, pushUniq, isErrorAlike } from '../common/utils';
 import { hasRole } from '../common/accountUtils';
 import {
@@ -38,8 +38,7 @@ import { splitAccounts } from './api/merge';
 import { removeAuth, assignAuth } from './api/admin-auths';
 import { removeFriend, addFriend } from './accountUtils';
 import { createReporter } from './reporter';
-import { getInventoryItemById, getInventorySlotsCount } from '../common/inventory';
-import { supporterData } from '../common/adminUtils';
+import { getInventoryItemById } from '../common/inventory';
 import { convertToysToNewFormat, hasToyUnlocked2, Toy, toys } from '../common/toys';
 import { DefinedLocalization } from '../common/localization';
 import { getEntityTypesAndNames } from '../common/entities';
@@ -786,9 +785,9 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 		if (!account) {
 			throw new Error(`Account does not exist!`);
 		}
-		const slots = getInventorySlotsCount(supporterData(account));
+		const slots = INVENTORY_ROW_SIZE + (INVENTORY_ROW_SIZE * SUPPORTED_INV_ROWS.supporter3);
 
-		if (inventoryObject.items.length !== slots) throw new Error(`Got inventory slots than expected`);
+		if (inventoryObject.items.length > slots) throw new Error(`Got inventory too many inventory slots`);
 
 		const strItem = (inv?: InventoryItem | null) => inv ? `${inv.id}(${(inv.quantity)})${inv.damage && inv.damage > 0 ? `[${inv.damage}]` : ''}` : 'empty';
 
