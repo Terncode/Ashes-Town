@@ -304,8 +304,10 @@ export function cloneInventory(inventory: InventoryObject) {
 	for (let i = 0; i < inventory.items.length; i++) {
 		const item = inventory.items[i];
 		if (item) {
-			const actualItem = getInventoryItemById(item.id)!(item.quantity, item.damage);
-			inv.items[i] = actualItem;
+			const createItem = getInventoryItemById(item.id)!;
+			if (createItem) {
+				inv.items[i] = createItem!(item.quantity, item.damage);
+			}
 		} else {
 			inv.items [i] = null;
 		}
