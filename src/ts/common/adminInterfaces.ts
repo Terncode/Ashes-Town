@@ -133,6 +133,7 @@ export interface InternalApi extends InternalCommonApi {
 	accountMerged(accountId: string, mergeId: string): Promise<void>;
 	accountStatus(accountId: string): Promise<AccountStatus>;
 	accountAround(accountId: string): Promise<AroundEntry[]>;
+	accountParty(accountId: string): Promise<AccountParty | null>;
 	accountHidden(accountId: string): Promise<HidingStats>;
 	characterStateUpdate(accountId: string, characterId: string, state: Partial<CharacterStateEx>): Promise<void>;
 	getClientData(accountId: string): Promise<Partial<ClientData>>;
@@ -754,6 +755,12 @@ export interface ClientsMapperData {
 }
 // temps end
 
+export interface AccountParty {
+	partyId: string;
+	leader: string;
+	members: string[]
+}
+
 export interface AroundEntry {
 	account: string;
 	distance: number;
@@ -985,6 +992,7 @@ export interface IAdminServerActions {
 	setAccountState(accountId: string, state: AccountState): Promise<void>;
 	getAccountStatus(accountId: string): Promise<AccountStatus[]>;
 	getAccountAround(accountId: string): Promise<AroundEntry[]>;
+	getAccountParty(accountId: string): Promise<AccountParty[]>;
 	getAccountHidden(accountId: string): Promise<HidingStats>;
 	getAccountFriends(accountId: string): Promise<string[]>;
 	removeHide(accountId: string, playerId: string): Promise<void>;

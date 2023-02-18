@@ -366,6 +366,20 @@ div(*ngIf="account")
 						fa-icon([icon]="commentIcon" [fixedWidth]="true")
 
 			hr
+			
+			//- party
+			.d-flex.justify-content-between.align-items-start
+				h5 Party #[span.text-muted ({{parties ? sumPartyMembers(parties) : '?'}})]
+				button.btn.btn-xs.btn-default((click)="refreshParty()" title="Refresh party")
+					fa-icon([icon]="syncIcon" [fixedWidth]="true")
+
+			.mb-2
+				div(*ngFor="let party of parties")
+					span Party ID: #[span.text-muted {{party.partyId}}]
+					.mb-1.d-flex.align-items-center()
+						admin-account-list([account]="account" [list]="party.members")
+
+			hr
 
 			//- friends
 			.d-flex.justify-content-between.align-items-start

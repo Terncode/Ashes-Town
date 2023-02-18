@@ -3,7 +3,7 @@ import { ActivatedRoute } from '@angular/router';
 import { chunk, debounce, remove, uniq } from 'lodash';
 import {
 	Account, NMMEvent, Auth, ROLES, Character, MergeInfo, MergeAccountData, SupporterInvite, accountFlags,
-	OriginInfoBase, DuplicateResult, AroundEntry, LogEntry
+	OriginInfoBase, DuplicateResult, AroundEntry, LogEntry, AccountParty
 } from '../../../common/adminInterfaces';
 import { compareByName, createSupporterChanges, SupporterChange, getTranslationUrl, getAge } from '../../../common/adminUtils';
 import { hasRole } from '../../../common/accountUtils';
@@ -135,6 +135,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 	adminStorage: InventoryItem[][] = [];
 	showToys = false;
 	_invFilter = ''
+	parties?: AccountParty[];
 	private id?: string;
 	private aroundMap = new Map<string, AroundEntry[]>();
 	private duplicatesLimits = new Map<string, number>();
@@ -302,6 +303,33 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 				});
 		}
 	}
+
+	refreshParty() {
+		const account = this.account;
+
+		if (account) {
+			this.model.getAccountParty(account._id)
+				.then(parties => {
+					if (parties) {
+						const accountParty: AccountParty[] = [];
+						for (const party of parties) {
+							const leader = party.leader;
+							const members = party.members.filter(m => m !== leader);
+							accountParty.push({
+								leader,
+								members: [leader, ...members],
+								partyId: party.partyId,
+							});
+						}
+						this.parties = accountParty;
+					}
+				});
+		}
+	}
+	sumPartyMembers(parties: AccountParty[]) {
+		return parties ? parties.reduce((sum, party) => sum + party.members.length, 0) : 0;
+	}
+
 	async addCounter() {
 		const counterName = await customPrompt(this.modal,'Name counter name');
 		if (counterName) {

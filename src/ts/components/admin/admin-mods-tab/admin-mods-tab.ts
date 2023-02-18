@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { AdminModel } from '../../services/adminModel';
 import { StorageService } from '../../services/storageService';
+import { AdminUserSettingsEnum } from '../admin-user-settings/admin-user-settings';
 
 
 @Component({
@@ -23,7 +24,7 @@ export class AdminModsTap {
 		return this.model.modEvents['Mod-Other'].length;
 	}
 	get animatedCounters() {
-		return !this.storage.getBoolean('animated-counters');
+		return !this.storage.getBoolean(AdminUserSettingsEnum.AnimatedCounters);
 	}
 	set search(value: string) {
 		if (this._search !== value) {

@@ -17,7 +17,7 @@ import { getModInfo } from './accountUtils';
 import { IAccount } from './db';
 import { PartyService } from './services/party';
 import { NotificationService } from './services/notification';
-import { AroundEntry, ServerLiveSettings, ServerConfig } from '../common/adminInterfaces';
+import { AroundEntry, ServerLiveSettings, ServerConfig, AccountParty } from '../common/adminInterfaces';
 import { fixPosition, updateEntity, pushRemoveEntityToClient, pushUpdateEntityToClient, pushUpdateEntity } from './entityUtils';
 import { isBanned, isShadowed } from '../common/adminUtils';
 import {
@@ -1309,4 +1309,17 @@ export function findClientsAroundAccountId(world: World, accountId: string): Aro
 		.filter(x => x.distance < 5 || x.party)
 		.sort((a, b) => a.distance - b.distance)
 		.slice(0, 12) : [];
+}
+
+export function getClientPartyMembers(world: World, accountId: string): AccountParty | null {
+	const client = findClientByAccountId(world, accountId);
+	if (client && client.party) {
+		return {
+			leader: client.party.leader.accountId,
+			members: client.party.clients.map(c => c.accountId),
+			partyId: client.party.id,
+		};
+	}
+
+	return null;
 }

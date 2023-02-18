@@ -150,6 +150,7 @@ export class AdminModel {
 		private router: Router,
 		private tabCom: AdminTabCommunicatorService,
 		private modalService: BsModalService, zone: NgZone) {
+
 		this.tabCom.onStateSwitch((type) => {
 			if (type === 'dummy') {
 				this.liveEvents.stop();
@@ -602,6 +603,9 @@ export class AdminModel {
 	}
 	getAccountAround(accountId: string) {
 		return this.checkError(this.server.getAccountAround(accountId));
+	}
+	getAccountParty(accountId: string) {
+		return this.checkError(this.server.getAccountParty(accountId));
 	}
 	getAccountInventory(accountId: string) {
 		return this.checkError(this.server.getAccountInventory(accountId));

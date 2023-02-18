@@ -17,7 +17,11 @@ interface AccountMap {
 	styleUrls: ['admin-account-list.scss'],
 })
 export class AdminAccountsList implements OnInit, OnDestroy {
-	@Input() icon: string[] = [];
+	@Input() icon?: {
+		prefix: string;
+		iconName: string;
+		icon: (string | number | never[])[];
+	};
 	@Input() account?: IAccount;
 	@Input() btnTitle?: string;
 	@Output() btnClick = new EventEmitter<string>();

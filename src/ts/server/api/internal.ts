@@ -7,7 +7,7 @@ import {
 	ICharacter, IAccount, FindAccountSafe, FindAuth, FindCharacterSafe, findAccountSafe, findCharacterSafe,
 	findAuth, HasActiveSupporterInvites, hasActiveSupporterInvites
 } from '../db';
-import { World, findClientsAroundAccountId, findClientByAccountId } from '../world';
+import { World, findClientsAroundAccountId, findClientByAccountId, getClientPartyMembers } from '../world';
 import { HidingService, saveHidingData } from '../services/hiding';
 import { meetsRequirement } from '../../common/accountUtils';
 import { StatsTracker } from '../stats';
@@ -81,6 +81,11 @@ export const createAccountAround =
 	(world: World) =>
 		async (accountId: string) =>
 			findClientsAroundAccountId(world, accountId);
+
+export const createAccountParty =
+	(world: World) =>
+		async (accountId: string) =>
+			getClientPartyMembers(world, accountId);
 
 export const createCharacterStateUpdate =
  (world: World) =>
@@ -419,6 +424,7 @@ export function createInternalApi(
 		accountMerged: createAccountMerged(hiding),
 		accountStatus: createAccountStatus(world, server),
 		accountAround: createAccountAround(world),
+		accountParty: createAccountParty(world),
 		characterStateUpdate: createCharacterStateUpdate(world),
 		getClientData: createGetClientData(world),
 		notifyUpdate: createNotifyUpdate(world, liveSettings),
