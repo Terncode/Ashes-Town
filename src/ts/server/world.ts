@@ -835,7 +835,9 @@ export class World {
 
 		client.inventory.sync();
 		client.actionParam(-1, Action.MoneyUpdate, client.money.get());
-		//client.reporter.systemLog(`Join inventory: ${JSON.stringify(client.inventory.get())}`);
+		if (this.getSettings().verboseLogging) {
+			client.reporter.systemLog(`Join inventory: ${JSON.stringify(client.inventory.get())}`);
+		}
 
 		if (BETA) {
 			timingStart('minimap');
@@ -931,6 +933,10 @@ export class World {
 	}
 	leaveClient(client: IClient) {
 		const friends = findAllOnlineFriends(this, client);
+
+		if (this.getSettings().verboseLogging) {
+			client.reporter.systemLog(`Leave inventory: ${JSON.stringify(client.inventory.get())}`);
+		}
 
 		if (!client.accountSettings.hidden) {
 			for (const friend of friends) {

@@ -89,6 +89,7 @@ export interface GameServerSettings {
 	fixTeleporting?: boolean;
 	kickLagging?: boolean;
 	reportSitting?: boolean;
+	verboseLogging?: boolean;
 }
 
 export interface Settings extends GeneralSettings {
@@ -114,6 +115,7 @@ export const SERVER_SETTINGS: { id: keyof GameServerSettings; label: string; }[]
 	{ id: 'fixTeleporting', label: 'Fix teleporting players' },
 	{ id: 'kickLagging', label: 'Kick lagging players' },
 	{ id: 'reportSitting', label: 'Report sitting' },
+	{ id: 'verboseLogging', label: 'Verbose logging' },
 ];
 
 export interface InternalCommonApi {
