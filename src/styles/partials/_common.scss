@@ -37,6 +37,10 @@ h1, h2 {
 	color: $headers-color;
 }
 
+.pre-wrap {
+	white-space: pre-wrap;
+}
+
 .pointer-none {
 	pointer-events: none;
 }
@@ -368,7 +372,7 @@ $argentina-blue: #74acdf;
 }
 
 .line-break {
-	white-space: pre;
+	white-space: pre-wrap;
 }
 
 .popup-text {
