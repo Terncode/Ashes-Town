@@ -20,10 +20,10 @@ export class AdminUserSettings {
 	updateBackground() {
 		if (this.backgroundAdjust) {
 			document.body.classList.add('bg-fix');
-			console.log('add')
+			console.log('add');
 		} else {
 			document.body.classList.remove('bg-fix');
-			console.log('remove')
+			console.log('remove');
 		}
 	}
 	get animatedCounter() {
