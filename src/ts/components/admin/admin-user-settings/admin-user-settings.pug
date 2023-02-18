@@ -2,13 +2,13 @@ h1 Admin user settings
 .form-group
 	custom-checkbox(
 		[(checked)]="animatedCounter"
-		help="Those funny moving numbers")
+		help="Makes numbers moving like they do on odometer")
 		| Animated counters
 
 .form-group()
 	custom-checkbox(
 		[(checked)]="backgroundAdjust"
-		help="Adjust background image")
+		help="Fixes background images to always fit the screen. It also makes area wider")
 		| Adjust background image
 
 .form-group(*ngIf="tabAwarenessSupport")
