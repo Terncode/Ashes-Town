@@ -10,6 +10,7 @@ import {
 import { StorageService } from '../../components/services/storageService';
 import * as moment from 'moment';import { isModTab } from '../../common/adminUtils';
 import { AdminTabCommunicatorService } from '../services/adminTabCommunicator';
+import { AdminUserSettingsEnum } from './admin-user-settings/admin-user-settings';
 
 
 export function tooltipConfig() {
@@ -129,7 +130,7 @@ export class AdminApp {
 		window.location.href = '/';
 	}
 	get animatedCounter() {
-		return !!this.storage.getBoolean('animated-counters');
+		return !!this.storage.getBoolean(AdminUserSettingsEnum.AnimatedCounters);
 	}
 	getCounter(counter: number) {
 		return this.animatedCounter ? counter : undefined;
