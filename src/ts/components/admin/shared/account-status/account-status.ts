@@ -20,7 +20,6 @@ export class AccountStatus implements OnInit, OnChanges {
 		this.refresh();
 	}
 	ngOnChanges() {
-		this.model.eventsLoaded
 		this.status = undefined;
 		this.refresh();
 	}
