@@ -10,6 +10,8 @@ import * as entities from '../../common/entities';
 import { placeInColumn, placeInRow } from '../mapBuildings';
 import * as ctrl from '../controllers';
 import { deserializeTiles } from '../../common/compress';
+import { setEntityAnimation, stopMoving } from '../entityUtils';
+import { stableDoorAlarmAnimation } from '../../common/entities';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable3.json'), 'utf8'));
 upscaleTiles(8, 12, deserializeTiles(mapData.tiles), TileType.Grate);
@@ -391,16 +393,57 @@ export function createStable3Map(world: World): ServerMap {
 		add(entities.triggerHouseDoor(0 + xxx + xxx4, 0 + yyy + yyy4)).trigger = (_, client) => goToMap(world, client, 'stable4', 'stableFloor4');
 		add(entities.triggerHouseDoor(0 + xxx + xxx4, 0 + yyy + yyy4)).trigger = (_, client) => goToMap(world, client, 'stable4', 'stableFloor4');
 		add(entities.triggerHouseDoor(0 + xxx + xxx4, 0 + yyy + yyy4)).trigger = (_, client) => goToMap(world, client, 'stable4', 'stableFloor4');
-	
-		add(entities.stableElevatorOpen(35, 5))
+
+		add(entities.stableElevatorOpen(35, 5));
 		add(entities.stableElevatorOpen(60, 5));
 		add(entities.testmap3(14, 3));
 
-		add(entities.stableWallArcDecontamination(18, 11));
-		add(entities.stableDoorAlarmDecontamination(18, 11));
-		add(entities.trigger15x1(18, 10.417));
-		//add(entities.testmap3(18, 11));
+
+		const decontaminationArc = (x: number, y: number) => {
+			const alarm = entities.stableDoorAlarmDecontamination(x, y);
+			const spray = entities.stableDoorDecontaminationSpray(x, y);
+			let delay = 5;
+			add(entities.stableWallArcDecontamination(x, y));
+			const trigger: ServerEntity = entities.triggerDoor(x, y - 0.25);
+			let activated = false;
+			add(trigger);
+			add(alarm);
+
+			trigger.serverUpdate = delta => {
+				delay -= delta;
+				trigger.trigger = (_, client ) => {
+					stopMoving(client.pony, Date.now());
+					if (!activated) {
+					//if (delay < 0) {
+						setEntityAnimation(alarm, stableDoorAlarmAnimation.sDoorAon);
+						add(spray);
+						remove(trigger);
+						activated = true;
+						delay = 5;
+					}
+				};
+				if (activated && delay < 0) {
+					remove(spray);
+					add(trigger);
+					setEntityAnimation(alarm, stableDoorAlarmAnimation.sDoorAblank);
+					activated = false;
+				}
+			};
+			return trigger;
+		};
+
+		const remove = (entity: ServerEntity) => world.removeEntity(entity, map);
+		decontaminationArc(41.5, 20.5);
+		decontaminationArc(41.5, 24.25);
 	}
+	add(entities.stableWall(39.000, 17.000));
+	add(entities.stableWall(43.000, 17.000));
+	add(entities.stableWallDoor(40.000, 17.000));
+	add(entities.stableWallDoor(40.000, 28.000));
+	add(entities.stableWall(39.000, 28.000));
+	add(entities.stableWall(43.000, 28.000));
+	add(entities.stableWallDoorArc(41.500, 17.000));
+	add(entities.stableWallDoorArc(41.500, 28.000));
 
 	add(entities.stableDrain1(10, 16));
 	add(entities.stablePoolWatertile(10, 16));

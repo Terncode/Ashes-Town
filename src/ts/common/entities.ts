@@ -8055,11 +8055,6 @@ export const stableDoorLightGreen = registerMix(n('stable-door-lightGreen'), mix
 export const stableDoorLightRed = registerMix(n('stable-door-lightRed'), mixLight(0xff0000ff, 0, 0, 50, 50));
 
 export const stableWallDoorArc = doodad(n('stableWallDoorArc'), sprites.stableWalls$arcs_wallDoorArc, 31, 65, 0, mixFlags(EntityFlags.StaticY));
-export const stableWallArcDecontamination = doodad(n('stableWallArcDecontamination'), sprites.stableWalls$arcs_wallDoorArcDecontamination, 35, 70, 0,
-	mixColliders(
-		collider(-34, -10, 10, 17, true),
-		collider(32, -10, 10, 17, true)));
-
 export const stableWallDoor = doodad(n('stable-wallDoor'), sprites.stableWalls$palettes_wallDoor, 0, 72, 0,
 	mixColliders(
 		collider(12, 0, 10, 0, true),
@@ -8150,11 +8145,19 @@ export const stableDoorAlarm = registerMix(n('stableDoorAlarm'),
 	}),
 	mixFlags(EntityFlags.SeeThrough));
 
+export const stableWallArcDecontamination = doodad(n('stableWallArcDecontamination'), sprites.stableWalls$arcs_wallDoorArcDecontamination, 39, 68, 0,
+	mixColliders(
+		collider(-34, -16, 10, 23, true),
+		collider(24, -16, 10, 23, true)));
 export const stableDoorAlarmDecontamination = registerMix(n('stableDoorAlarmDecontamination'),
 	mixOrder(2),
-	mixAnimation(sprites.stableDoorAlarmDecontamination, 8, 16, 73, {
+	mixAnimation(sprites.stableDoorAlarmDecontamination, 8, 16, 71, {
 		repeat: false,
 		animations: [ stableDoorAlarmBlank, stableDoorAlarmOnDecontamination ]
+	}));
+export const stableDoorDecontaminationSpray = registerMix(n('stableDoorDecontaminationSpray'),
+	mixAnimation(sprites.stableWallArcDecontamination_spray, 16, 26, 56, {
+		repeat: false,
 	}));
 
 export const stableElevatorOpen = doodad(n('stable-elevator-open'), sprites.stableWalls_wallElevator, 0, 72, 0,
