@@ -39,7 +39,7 @@ export class CharacterPreview implements OnDestroy, OnChanges, AfterViewInit {
 	@Input() extra = false;
 	@Input() passive = false;
 	@Input() blinks = true;
-	@Input() cmOptions?: number[]; // x, y, size
+	@Input() renderCm = false;
 	@Input() options = DEFAULT_OPTIONS;
 	@ViewChild('canvas', { static: true }) canvas!: ElementRef;
 	private batch?: ContextSpriteBatch;
@@ -179,8 +179,8 @@ export class CharacterPreview implements OnDestroy, OnChanges, AfterViewInit {
 		viewContext.drawImage(this.batch.canvas, 0, 0);
 		viewContext.restore();
 
-		if (this.cmOptions && this.pony?.cm) {
-			drawCM(viewContext, this.cmOptions[0], this.cmOptions[1], this.cmOptions[2], this.pony?.cm);
+		if (this.renderCm && this.pony?.cm) {
+			drawCM(viewContext, 53 * scale, 2 * scale, 2 * scale, this.pony?.cm);
 		}
 		// draw name plate
 		if (!this.noShadow && this.name) {
