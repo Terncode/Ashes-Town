@@ -9,6 +9,7 @@ import { AccountFlags, AccountState, CharacterFlags, InternalGameServerState } f
 import { supporterData, isPastSupporter } from '../common/adminUtils';
 import { hasFlag, cloneDeep, formatISODate, removeItem } from '../common/utils';
 import * as paths from './paths';
+import * as os from 'os';
 import { World } from './world';
 import { deathgripGhost, getEntityType, halloweenGhoul, halloweenGhoulFlipped, devPoleYellow, trigger2x2 } from '../common/entities';
 import { updateAccountState } from './accountUtils';
@@ -119,9 +120,47 @@ export async function logErrorToFile(message: string, data: any) {
 
 /* istanbul ignore next */
 export async function getDiskSpace() {
-	// NOTE: add your own code here
-	return '';
+	if (process.platform === 'win32') {
+		return getWindowsDiskSpace();
+	} else {
+		return getLinuxDiskSpace();
+	}
 }
+
+/* istanbul ignore next */
+function getLinuxDiskSpace(): Promise<string> {
+	return new Promise((resolve) => {
+		exec('df -h /', (err, stdout) => {
+			if (err) {
+				return resolve('Errored');
+			}
+			const output = stdout.toString();
+			const lines = output.split('\n');
+			const parts = lines[1].split(' ').filter((part) => part !== '');
+			const percentUsed = parseInt(parts[4], 10);
+			return resolve(`${percentUsed}%`);
+		});
+	});
+}
+
+/* istanbul ignore next */
+function getWindowsDiskSpace(): Promise<string> {
+	return new Promise((resolve) => {
+		exec('wmic logicaldisk get FreeSpace^,Size^,Caption', (err, stdout) => {
+			if (err) {
+				return resolve('Errored');
+			}
+			const output = stdout.toString();
+			const lines = output.split('\r\r\n');
+			const parts = lines[1].split(/\s+/);
+			const freeSpace = parseInt(parts[0], 10);
+			const totalSpace = parseInt(parts[1], 10);
+			const percentUsed = (totalSpace - freeSpace) / totalSpace * 100;
+			return resolve(`${percentUsed.toFixed(1)}%`);
+		});
+	});
+}
+
 
 /* istanbul ignore next */
 export async function getCertificateExpirationDate() {
@@ -131,8 +170,16 @@ export async function getCertificateExpirationDate() {
 
 /* istanbul ignore next */
 export async function getMemoryUsage() {
-	// NOTE: add your own code here
-	return `0%`;
+	try {
+		const totalMemory = os.totalmem();
+		const freeMemory = os.freemem();
+
+		const usedMemory = totalMemory - freeMemory;
+		const percentUsedMemory = (usedMemory / totalMemory) * 100;
+		return `${percentUsedMemory.toFixed(1)}%`;
+	} catch(_) {
+		return `Errored`;
+	}
 }
 
 /* istanbul ignore next */
