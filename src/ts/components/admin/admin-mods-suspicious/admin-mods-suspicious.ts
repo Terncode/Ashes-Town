@@ -12,8 +12,8 @@ import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 })
 export class AdminModsSuspicious extends BaseEventTable  {
 	readonly filterIcon = faFilter;
-
 	readonly duplicateIcon = faClone;
+
 	@ViewChild('chatLog', { static: true }) chatLog!: AdminChatLog;
 	private chatEvent?: NMMEvent;
 

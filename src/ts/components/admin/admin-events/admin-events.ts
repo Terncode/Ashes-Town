@@ -1,6 +1,6 @@
 import { Component, TemplateRef, ViewChild } from '@angular/core';
 import { AdminModel, EventTypes } from '../../services/adminModel';
-import { faHdd, faMicrochip, faCertificate, faClone, faFilter, faMemory } from '../../../client/icons';
+import { faClone, faFilter } from '../../../client/icons';
 import { BaseEventTable } from '../base-event-tab';
 import { NMMEvent } from '../../../common/adminInterfaces';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
@@ -10,10 +10,6 @@ import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 })
 export class AdminEvents extends BaseEventTable {
 	readonly filterIcon = faFilter;
-	readonly hddIcon = faHdd;
-	readonly ramIcon = faMemory;
-	readonly cpuIcon = faMicrochip ;
-	readonly certificateIcon = faCertificate;
 	readonly duplicateIcon = faClone;
 	@ViewChild('eventClearModal', { static: true }) eventModal!: TemplateRef<any>;
 	private eventModalRef?: BsModalRef;

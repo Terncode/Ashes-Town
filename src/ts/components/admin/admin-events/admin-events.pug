@@ -29,20 +29,6 @@ ng-template(#searchTooltip)
 				fa-icon.mr-1([icon]="clockIcon" size="lg")
 				| Delete events
 
-		span.text-muted.d-none.d-sm-inline
-			span.ml-3(title="Used disk space" [class.text-danger]="isLowDiskSpace")
-				fa-icon.mr-2([icon]="hddIcon")
-				| {{status.diskSpace}}
-			span.ml-3(title="Memory usage" [class.text-danger]="isLowMemory")
-				fa-icon.mr-2([icon]="ramIcon")
-				| {{status.memoryUsage}}
-			span.ml-3(title="Cpu usage" [class.text-danger]="isLowMemory")
-				fa-icon.mr-2([icon]="cpuIcon")
-				| {{status.cpuUsage}}
-			span.ml-3(title="Certificate expires in" [class.text-danger]="isOldCertificate")
-				fa-icon.mr-2([icon]="certificateIcon")
-				from-now([time]="status.certificateExpiration")
-
 	pagination(
 		[totalItems]="filtered.length" [itemsPerPage]="itemsPerPage" [maxSize]="15" [(ngModel)]="currentPage"
 		[directionLinks]="false" [boundaryLinks]="true")
