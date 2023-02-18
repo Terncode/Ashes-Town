@@ -36,6 +36,9 @@ ng-template(#searchTooltip)
 			span.ml-3(title="Memory usage" [class.text-danger]="isLowMemory")
 				fa-icon.mr-2([icon]="ramIcon")
 				| {{status.memoryUsage}}
+			span.ml-3(title="Cpu usage" [class.text-danger]="isLowMemory")
+				fa-icon.mr-2([icon]="cpuIcon")
+				| {{status.cpuUsage}}
 			span.ml-3(title="Certificate expires in" [class.text-danger]="isOldCertificate")
 				fa-icon.mr-2([icon]="certificateIcon")
 				from-now([time]="status.certificateExpiration")

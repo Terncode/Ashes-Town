@@ -50,6 +50,7 @@ export {
 	faComments,
 	faCommentSlash,
 	faHdd,
+	faMemory,
 	faMicrochip,
 	faUser,
 	faUsers,

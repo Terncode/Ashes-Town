@@ -219,6 +219,7 @@ export interface InternalGameServerState extends InternalServerState {
 export interface ServerStatus {
 	diskSpace: string;
 	memoryUsage: string;
+	cpuUsage: string;
 	certificateExpiration: string;
 }
 

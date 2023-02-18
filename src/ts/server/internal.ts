@@ -22,6 +22,7 @@ import { InventoriesHandler } from './inventoriesHandler';
 export const serverStatus: ServerStatus = {
 	diskSpace: '',
 	memoryUsage: '',
+	cpuUsage: '',
 	certificateExpiration: '',
 };
 

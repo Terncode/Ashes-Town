@@ -119,6 +119,27 @@ export async function logErrorToFile(message: string, data: any) {
 }
 
 /* istanbul ignore next */
+export async function getCpuUsage() {
+	const cpus = os.cpus();
+	const usage = cpus.reduce((acc, cpu) => {
+		  const times = cpu.times;
+		  acc.user += times.user;
+		  acc.nice += times.nice;
+		  acc.sys += times.sys;
+		  acc.idle += times.idle;
+		  acc.irq += times.irq;
+		  return acc;
+	}, { user: 0, nice: 0, sys: 0, idle: 0, irq: 0 });
+	const totalUsage = usage.user + usage.nice + usage.sys + usage.irq;
+	const total = totalUsage + usage.idle;
+	const percentUsage = (totalUsage / total) * 100;
+	console.log(`${percentUsage.toFixed(1)}%`);
+	return `${percentUsage.toFixed(1)}%`;
+
+}
+
+
+/* istanbul ignore next */
 export async function getDiskSpace() {
 	if (process.platform === 'win32') {
 		return getWindowsDiskSpace();

@@ -83,6 +83,7 @@ export class AdminModel {
 		status: {
 			diskSpace: '',
 			memoryUsage: '',
+			cpuUsage: '',
 			certificateExpiration: '',
 		},
 		loginServers: [
@@ -1013,6 +1014,9 @@ export class AdminModel {
 	}
 	get isLowMemory() {
 		return parseInt(this.state.status.memoryUsage || '0', 10) > 90;
+	}
+	get isCpuUsageHeigh() {
+		return parseInt(this.state.status.cpuUsage || '0', 10) > 90;
 	}
 	get isOldCertificate() {
 		const date = this.state.status.certificateExpiration;
