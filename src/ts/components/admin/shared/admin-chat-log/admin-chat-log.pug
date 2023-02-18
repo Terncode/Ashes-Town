@@ -28,9 +28,9 @@ ng-template(#chatlogExport)
 			a.badge.badge-none.mr-1(*ngFor="let a of accounts; let i = index" (click)="removeAccount(i)" title="Remove")
 				| [{{i + 1}}] {{a.name}}
 			h5.my-2 From
-			input.form-control.form-control-sm.ml-1(type="date" [(ngModel)]="datePicker" [disabled]="fetchingLog")
+			input.form-control.form-control-sm.ml-1(type="date" [(ngModel)]="datePickerFrom" [disabled]="fetchingLog")
 			h5.my-2 To
-			input.form-control.form-control-sm.ml-1(type="date" [(ngModel)]="datePickerTo" [disabled]="fetchingLog")
+			input.form-control.form-control-sm.ml-1(type="date" [(ngModel)]="datePicker" [disabled]="fetchingLog")
 			.mt-1.alert.alert-danger(*ngIf="exportError") {{ exportError }}
 
 			.progress-bar-container(*ngIf="exportTotal")

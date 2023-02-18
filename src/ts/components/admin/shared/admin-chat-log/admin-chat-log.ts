@@ -5,12 +5,11 @@ import { Account } from '../../../../common/adminInterfaces';
 import { ChatDate, createChatDate, isAccountId, replaceSwears } from '../../../../common/adminUtils';
 import { faSearch, faSpinner, faSync, faFileAlt, faTimes, faChevronLeft, faChevronRight, faPlus } from '../../../../client/icons';
 import { removeAllNodes, appendAllNodes, showTextInNewTab } from '../../../../client/htmlUtils';
-import { delay, includes, pushUniq, times } from '../../../../common/utils';
+import { includes, pushUniq, times } from '../../../../common/utils';
 import { debounce } from 'lodash';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
-import { DAY, SECOND } from '../../../../common/constants';
+import { DAY} from '../../../../common/constants';
 import * as Bluebird from 'bluebird';
-import { random } from '../../../../lodash';
 
 let fetchingLog = false;
 @Component({
@@ -47,7 +46,7 @@ export class AdminChatLog implements OnDestroy, OnInit {
 	exportedData = '';
 	exportError?: string;
 	addAccountError = '';
-	datePickerTo = moment().add(10, 'days').format('YYYY-MM-DD')
+	datePickerFrom = moment().subtract(10, 'days').format('YYYY-MM-DD')
 	chatRaw?: string;
 	loading = false;
 
@@ -143,15 +142,15 @@ export class AdminChatLog implements OnDestroy, OnInit {
 	}
 	async exportMultiple() {
 		const DATE_FORMAT = 'YYYY-MM-DD';
-		const from = moment(this.datePicker, DATE_FORMAT).toDate();
-		const to = moment(this.datePickerTo, DATE_FORMAT).toDate();
+		const from = moment(this.datePickerFrom, DATE_FORMAT).toDate();
+		const to = moment(this.datePicker, DATE_FORMAT).toDate();
 		if (from.getTime() >= to.getTime()) {
 			this.exportError = 'Malformed dates';
 			return;
 		}
 		const fDay = from.getTime() / DAY;
 		const tDay = to.getTime() / DAY;
-		const totalDays = tDay - fDay + 1;
+		const totalDays = Math.ceil(tDay - fDay + 1);
 		const cap = 364;
 		if (totalDays > cap) {
 			this.exportError = `Cannot export more than ${cap} days`;
@@ -184,12 +183,11 @@ export class AdminChatLog implements OnDestroy, OnInit {
 				result = await this.model.searchFormattedChat(this.search, isoDate);
 			}
 			item.log = `${date.toDateString()}\n${result.raw ? result.raw : 'No messages'}`;
-			await delay(random(0, SECOND * 1, true)); // TEMP
 			this.exported++;
 		}, { concurrency: 16 });
 		fetchingLog = false;
 		this.exportTotal = 0;
-		this.exportedData = buffer.map(i => i.log).join('\n');
+		this.exportedData = buffer.map(i => i.log.trim()).reverse().join('\n\n');
 	}
 	exportData(type:'console' | 'tab' | 'download') {
 		switch (type) {
