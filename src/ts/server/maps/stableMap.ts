@@ -17,7 +17,6 @@ import { createWarp, createWarpFromPoint, createWarpToPoint, linkWarp, Warp, War
 import { lOutOfOrder, lStableElevator, lStableFloorName } from '../localization/langMaps';
 import { stableFurnitureDrinkFountainAnimation } from '../../common/entities';
 
-
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable1.json'), 'utf8'));
 
 function removeSeasonalObjects(world: World, map: ServerMap) {
@@ -101,30 +100,18 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 	}
 
 	if (isNewYears) {
-		add(entities.confetti1(32.65625, 29.084));
-		add(entities.confetti1(35.6875, 30.1668));
-		add(entities.confetti1(19.59375, 37.833333333333336));
-		add(entities.confetti2(17, 38.125));
-		add(entities.confetti2(18.875, 35.833333333333336));
-		add(entities.confetti1(24.875, 35.5414));
-		add(entities.confetti1(27.0625, 37.792));
+		add(entities.newYearBanner(24.375, 27));
+		add(entities.confetti1(28.84375, 26.125));
+		add(entities.confetti4(32.75, 30.75));
+		add(entities.confetti1(40.125, 28.5));
+		add(entities.confetti3(43.03125, 31.75));
+		add(entities.confetti2(20.84375, 40));
+		add(entities.confetti2(14.40625, 27.625));
+		add(entities.confetti2(18.65625, 31));
+		add(entities.confetti1(24.875, 29));
+		add(entities.confetti2(27.0625, 36));
 		add(entities.confetti1(35.375, 38.5414));
-		add(entities.confetti1(33.28125, 37.167));
-
-		// master 160223
-		// add(entities.newYearBanner(24.375, 27));
-		// add(entities.confetti1(28.84375, 26.125));
-		// add(entities.confetti4(32.75, 30.75));
-		// add(entities.confetti1(40.125, 28.5));
-		// add(entities.confetti3(43.03125, 31.75));
-		// add(entities.confetti2(20.84375, 40));
-		// add(entities.confetti2(14.40625, 27.625));
-		// add(entities.confetti2(18.65625, 31));
-		// add(entities.confetti1(24.875, 29));
-		// add(entities.confetti2(27.0625, 36));
-		// add(entities.confetti1(35.375, 38.5414));
-		// add(entities.confetti1(29.75, 44.75));
-
+		add(entities.confetti1(29.75, 44.75));
 		add(entities.confetti1(37.65625, 36.5414));
 	}
 }
@@ -140,7 +127,6 @@ export function updateStableMapSeason(world: World, map: ServerMap, season: Seas
 
 export function createStableMap(world: World): ServerMap {
 	const map = createServerMap('stable', MapType.Stable, 7, 6, TileType.None, MapUsage.Public);
-
 
 	map.spawnArea = rect(27, 29, 3, 2);
 	map.tilesLocked = true;
@@ -198,7 +184,6 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.terminalDoorOff(27.3125, 35));
 
 	add(entities.vaultdoorInside (24.4375, 59));
-
 	add(entities.trigger4x1(26.5, 46.5)).trigger = (_, client) => goToMap(world, client, 'cave', 'stableEntranceCave');
 
 	//elevators
@@ -500,9 +485,6 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.benchMetal(11.5, 31));
 	add(entities.neonStable2(11.09375, 29));
 	add(entities.neonStable2(11.09375, 33));
-
-	add(entities.stableFurnitureDrinkFountainRight(11.3125, 30.5));
-
 	add(entities.benchMetal2(14, 35));
 	add(entities.benchMetal2(17, 35));
 	add(entities.stableWallLong(19, 35));
@@ -524,9 +506,7 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.erTech1(23.28125, 36.959));
 	add(entities.erTech4(22.09375, 36.75));
 	add(entities.cardboardbox(19.875, 36.75));
-	add(entities.mreboxTall2(19.84375, 36.959));
-	// add(entities.mreboxTall2(19.84375, 36.917)); // master 160223
-
+	add(entities.mreboxTall2(19.84375, 36.917));
 	add(entities.stableWallTopMiddleTop(33.75, 35));
 	add(entities.stableWall(33, 35));
 	// Added: 230 / 337
@@ -567,9 +547,6 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.benchMetal(45.5, 31));
 	add(entities.neonStable3(45.875, 29));
 	add(entities.neonStable3(45.875, 33));
-
-	add(entities.stableFurnitureDrinkFountainLeft(45.53125, 30.5));
-
 	add(entities.benchMetal2(43, 35));
 	add(entities.stableWallTopMiddleSideRight(23, 44));
 	add(entities.stableWallHalfRight1(22, 44));
@@ -679,6 +656,7 @@ export function createStableElevators(world: World, stable1: ServerMap, stable2:
 
 }
 
+
 const trigger = entities.triggerHouseDoor;
 function createLeftElevator(stable1: ServerMap, stable2: ServerMap, stable3?: ServerMap): Warp {
 	const from: WarpFrom[] = [];
@@ -698,7 +676,6 @@ function createLeftElevator(stable1: ServerMap, stable2: ServerMap, stable3?: Se
 	to.push(stable2El.to);
 
 	if (stable3) {
-
 		const stable3El = linkWarp(
 			createWarpFromPoint(stable3, 10.5, 6, trigger),
 			createWarpToPoint('stable3', lStableFloorName[2], 'stableFloor3Left'));
