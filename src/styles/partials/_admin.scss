@@ -9,6 +9,11 @@ body {
 	overflow-y: scroll;
 }
 
+.bg-fix {
+	min-width: 100%;
+    width: fit-content;
+}
+
 a {
 	cursor: pointer;
 }

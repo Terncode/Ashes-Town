@@ -5,6 +5,7 @@ import { StorageService } from '../../services/storageService';
 export enum AdminUserSettingsEnum {
 	AnimatedCounters = 'nmm-animated-counters',
 	TabAwareness = 'nmm-tab-awareness',
+	backgroundAdjust = 'nmm-background-adjust',
 }
 
 @Component({
@@ -13,13 +14,30 @@ export enum AdminUserSettingsEnum {
 	styleUrls: ['admin-user-settings.scss'],
 })
 export class AdminUserSettings {
-	constructor(private storage: StorageService) {}
-
+	constructor(private storage: StorageService) {
+		this.updateBackground();
+	}
+	updateBackground() {
+		if (this.backgroundAdjust) {
+			document.body.classList.add('bg-fix');
+			console.log('add')
+		} else {
+			document.body.classList.remove('bg-fix');
+			console.log('remove')
+		}
+	}
 	get animatedCounter() {
 		return !!this.storage.getBoolean(AdminUserSettingsEnum.AnimatedCounters);
 	}
 	set animatedCounter(value: boolean) {
 		this.storage.setBoolean(AdminUserSettingsEnum.AnimatedCounters, value);
+	}
+	get backgroundAdjust() {
+		return !!this.storage.getBoolean(AdminUserSettingsEnum.backgroundAdjust);
+	}
+	set backgroundAdjust(value: boolean) {
+		this.storage.setBoolean(AdminUserSettingsEnum.backgroundAdjust, value);
+		this.updateBackground();
 	}
 	get tabAwareness() {
 		return !!this.storage.getBoolean(AdminUserSettingsEnum.TabAwareness);

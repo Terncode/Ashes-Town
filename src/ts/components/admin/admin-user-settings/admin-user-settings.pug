@@ -5,6 +5,12 @@ h1 Admin user settings
 		help="Those funny moving numbers")
 		| Animated counters
 
+.form-group()
+	custom-checkbox(
+		[(checked)]="backgroundAdjust"
+		help="Adjust background image")
+		| Adjust background image
+
 .form-group(*ngIf="tabAwarenessSupport")
 	custom-checkbox(
 		[(checked)]="tabAwareness"
