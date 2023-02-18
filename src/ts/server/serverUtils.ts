@@ -133,7 +133,6 @@ export async function getCpuUsage() {
 	const totalUsage = usage.user + usage.nice + usage.sys + usage.irq;
 	const total = totalUsage + usage.idle;
 	const percentUsage = (totalUsage / total) * 100;
-	console.log(`${percentUsage.toFixed(1)}%`);
 	return `${percentUsage.toFixed(1)}%`;
 
 }
