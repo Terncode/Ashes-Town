@@ -1066,7 +1066,7 @@ export class AdminModel {
 			inred = this.events.reduce((sum, e) => sum + ((!e.deleted && e.count > 9) ? 1 : 0), 0);
 		}
 
-		const flag = this.isLowDiskSpace || this.isLowMemory || this.isOldCertificate;
+		const flag = this._isModTab ? 0 : this.isLowDiskSpace || this.isCpuUsageHeigh || this.isLowMemory || this.isOldCertificate;
 		const title = `${prefix} ${ponies} | ${count}${repeat('!', clamp(inred, 0, 16))}${flag ? ' 🚩' : ''}${!this.connected ? ' ⚠' : ''} | Ashes Town`;
 		if (document.title !== title) {
 			document.title = title;
