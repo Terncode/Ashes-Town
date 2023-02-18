@@ -59,6 +59,7 @@ function toAccountStatus(client: IClient | undefined, server: ServerConfig): Acc
 		online: true,
 		character: client.characterName,
 		characterId: client.characterId,
+		characterHold: client.pony.options?.hold,
 		server: server.id,
 		supportsLetAndConst: client.supportsLetAndConst,
 		map: client.map.id || '-',

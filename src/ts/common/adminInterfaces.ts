@@ -525,6 +525,7 @@ export interface AccountStatus {
 	incognito?: boolean;
 	supportsLetAndConst?: boolean;
 	character?: string;
+	characterHold?: number
 	characterId?: string;
 	x?: number;
 	y?: number;
