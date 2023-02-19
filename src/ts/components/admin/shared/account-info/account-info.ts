@@ -314,6 +314,6 @@ export class AccountInfo implements OnInit, OnChanges {
 		this.model.setSupporterFlags(this.account._id, supporter);
 	}
 	get routerLink() {
-		return[isModTab(this.router) ? '/mods' : '/admin', 'accounts', this.account._id];
+		return [isModTab(this.router) ? '/mods' : '/admin', 'accounts', this.account._id];
 	}
 }

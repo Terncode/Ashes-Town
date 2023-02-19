@@ -70,7 +70,7 @@ export class PonyInfo implements OnChanges {
 		});
 	}
 	get routerLink() {
-		if(this.pony) {
+		if (this.pony) {
 			return [isModTab(this.router) ? '/mods' : '/admin', 'characters', this.pony!._id];
 		} else {
 			return false;

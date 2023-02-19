@@ -72,7 +72,7 @@ function processExpression(expression: string) {
 		}  else {
 			let op = last(stack)!;
 			stack.pop();
-			while(op && op !== '(') {
+			while (op && op !== '(') {
 				postExpression.push(op);
 				op = last(stack)!;
 				stack.pop();

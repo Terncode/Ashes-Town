@@ -197,7 +197,7 @@ export async function getMemoryUsage() {
 		const usedMemory = totalMemory - freeMemory;
 		const percentUsedMemory = (usedMemory / totalMemory) * 100;
 		return `${percentUsedMemory.toFixed(1)}%`;
-	} catch(_) {
+	} catch (_) {
 		return `Errored`;
 	}
 }

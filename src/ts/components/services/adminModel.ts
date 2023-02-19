@@ -296,7 +296,7 @@ export class AdminModel {
 
 			} else {
 				if (isModTab(this.router)) {
-					if(this.tabCom.isDummy) {
+					if (this.tabCom.isDummy) {
 						this.fetchEventsFromMaster(true);
 					} else {
 						this.liveEvents.stop();

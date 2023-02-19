@@ -294,7 +294,7 @@ export class TabCommunicator {
     		}
     	};
     	this.on(eventKey, callback);
-    	if(this.channel) {
+    	if (this.channel) {
     		this.channel.postMessage(payload);
     	}
     	await delay(timeout);

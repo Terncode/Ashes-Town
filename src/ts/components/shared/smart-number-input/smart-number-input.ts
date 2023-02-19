@@ -107,7 +107,7 @@ export class SmartNumberInput implements OnInit {
 	}
 
 	incrementDecrement(increment: boolean) {
-		if(this.status === InputStatus.OK) {
+		if (this.status === InputStatus.OK) {
 			if (increment) {
 				this.actualValue++;
 			} else {

@@ -135,7 +135,7 @@ export const createCharacterStateUpdate =
  					}
  				}
  				if ('toy' in state) {
- 					if(state.toy) {
+ 					if (state.toy) {
  						holdToy(pony,state.toy);
  					} else {
  						unholdToy(pony);
