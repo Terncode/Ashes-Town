@@ -293,8 +293,12 @@ export function createStableMap(world: World): ServerMap {
 	// Added: 20 / 337
 	add(entities.table1metalstableonly(24.375, 15.5));
 	add(entities.stableWallLongNoCover(30, 15));
-	add(entities.stableWallLongNoCover(27, 15));
-	add(entities.stableWallLongNoCover(33, 15));
+	add(entities.stableWallNoCover(27, 15));
+	add(entities.stableWallNoCover(28, 15));
+	add(entities.stableWallNoBordersNoCover(29, 15));
+	add(entities.stableWallNoCover(33, 15));
+	add(entities.stableWallNoCover(34, 15));
+	add(entities.stableWallNoBordersNoCover(35, 15));
 	add(entities.stableWallTopMiddleTop(26.75, 15));
 	add(entities.stableWallTopMiddleTop(30, 15));
 	add(entities.stableWallMiddleNoCollider(26.75, 18));
@@ -354,7 +358,7 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.stableInWallConcreteNoCover(13, 26));
 	// Added: 80 / 337
 	add(entities.stableWallTopCorner2(19, 26));
-	add(entities.stableWallNoCover(18, 26));
+	add(entities.stableWallNoBordersNoCover(18, 26));
 	add(entities.stableWallHalfLeft1(20, 21));
 	add(entities.stableWallHalf(21, 21));
 	add(entities.stableWallHalfSingle(25, 21));
@@ -470,11 +474,11 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.benchMetal(45.5, 28));
 	// Added: 190 / 337
 	add(entities.stableInWallConcreteNoCover(43, 26));
-	add(entities.stableWallNoCover(44, 26));
+	add(entities.stableWallNoBordersNoCover(44, 26));
 	add(entities.stableWallTopCorner3(10.75, 35));
 	add(entities.stableWallHalf(13, 36));
 	add(entities.stableWallHalfLeft2(12, 36));
-	add(entities.stableWall(11, 35));
+	add(entities.stableWallNoBorders(11, 35));
 	add(entities.stableWallHalfSingle(17, 36));
 	add(entities.stableWallHalfSingle(16, 36));
 	add(entities.stableWallTopCorner2(12, 35));
