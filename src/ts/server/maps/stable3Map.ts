@@ -182,9 +182,12 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.neonStable2(65.09375, 23));
 	// Added: 100 / 2037
 	add(entities.neonStable1(66, 19));
-	add(entities.stableWallLongNoCover(74, 19));
+	add(entities.stableWallLeftNoCover(74, 19));
+	add(entities.stableWallNoCover(75, 19));
+	add(entities.stableWallNoBordersNoCover(76, 19));
 	add(entities.stableWallLongNoCover(68, 18));
-	add(entities.stableWallLongNoCover(71, 18));
+	add(entities.stableWallNoCover(72, 18));
+	add(entities.stableWallNoBordersNoCover(73, 18));
 	add(entities.stableWallTopCorner2(74, 18));
 	add(entities.stableWallTopCorner3(74, 19));
 	add(entities.gardenZemlya1(71.03125, 18.75));
@@ -1235,7 +1238,7 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.stableWallHalfSideCornerRight(89, 53));
 	add(entities.stableWallHalfSideCornerRight(87, 54));
 	add(entities.stableWallHalfLeft2(85, 55));
-	add(entities.stableWallNoBordersNoCover(84, 55));
+	add(entities.stableWallNoBorders(84, 55));
 	// Added: 1060 / 2037
 	add(entities.stableLabTable2(84.46875, 49.708333333333336));
 	add(entities.stableLabMicroscope(84.8125, 49.75));
