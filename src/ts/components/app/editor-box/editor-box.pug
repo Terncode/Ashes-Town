@@ -141,9 +141,13 @@
 					fa-icon.position-relative([icon]="lightIcon")
 
 
-		button.btn.btn-sm.btn-default.ml-1(
-			[btnHighlight]="editingWayPoints" (click)="toggleWapPoints()" title="Edit way points")
-			fa-icon([icon]="wayPointsIcon")
+		.btn-group.ml-1
+			button.btn.btn-sm.btn-default(
+				[btnHighlight]="editingWayPoints" (click)="toggleWapPoints()" title="Edit waypoints")
+				fa-icon([icon]="wayPointsIcon")
+			button.btn.btn-sm.btn-default(
+				[btnHighlight]="liveWayPointsTimeout" (click)="liveWapPoints()" title="Live update")
+				fa-icon([icon]="wayPointLiveRefresh")
 
 		.dropdown.ml-1(dropdown)
 			button.btn.btn-sm.btn-default.dropdown-toggle(dropdownToggle)

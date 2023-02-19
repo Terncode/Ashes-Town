@@ -158,7 +158,7 @@ export function getPaletteInfo(pony: Pony) {
 }
 
 export function releasePony(pony: Pony) {
-	if (pony.ponyState.holding) {
+	if (pony.ponyState && pony.ponyState.holding) {
 		releaseEntity(pony.ponyState.holding);
 	}
 
