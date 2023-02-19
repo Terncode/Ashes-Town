@@ -17,4 +17,13 @@ export class AdminReports {
 	get status() {
 		return this.model.state.status;
 	}
+	get isLowDiskSpace() {
+		return this.model.isLowDiskSpace;
+	}
+	get isLowMemory() {
+		return this.model.isLowMemory;
+	}
+	get isOldCertificate() {
+		return this.model.isOldCertificate;
+	}
 }

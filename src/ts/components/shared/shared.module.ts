@@ -106,9 +106,9 @@ import { KbdKeyMappedMultiple } from './kbd-key-mapped-multiple/kbd-key-mapped-m
 import { KbdKeyAuto } from './kbd-key-auto/kbd-key-auto';
 import { Spoiler } from './spoiler/spoiler';
 import { SupportLogos } from './support-logos/support-logos';
+import { AlertModalComponent } from '../../client/popups/alert';
 import { ConfirmModalComponent } from '../../client/popups/confirm';
 import { PromptModalComponent } from '../../client/popups/prompt';
-import { AlertModalComponent } from '../../client/popups/alert';
 import { SmartNumberInput } from './smart-number-input/smart-number-input';
 
 const declarations = [

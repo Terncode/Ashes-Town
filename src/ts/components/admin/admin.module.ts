@@ -186,7 +186,7 @@ export const routes: Routes = [
 	providers: [
 		ErrorReporter,
 	],
-	bootstrap: [AdminApp]
+	bootstrap: [AdminApp],
 })
 export class AdminAppModule {
 }
