@@ -7,6 +7,8 @@
 		.form
 			.form-group(*ngFor="let field of fields")
 				label {{field.title}}
+				div(*ngIf="field.warning")
+					.text-danger(style="white-space: pre-wrap") {{field.warning}}
 				textarea.form-control([(ngModel)]="field.value" rows="4" style="width: 400px;")
 			.form-group
 				button.btn.btn-primary(type="button" (click)="saveFields()") Save

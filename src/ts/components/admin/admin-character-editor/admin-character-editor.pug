@@ -1,0 +1,120 @@
+div(*ngIf="character")
+	.row
+		.col-md-12
+			h2
+				| {{ character.name }}
+				small.text-muted.ml-1
+					em {{ character.name | translit }}
+
+		.col-auto
+			.mb-2(*ngIf="account")
+				account-info-remote([accountId]="account._id" [extendedAuths]="true")
+			.mb-2
+				code.text-muted(*ngIf="copyToolTip" [tooltip]="copyToolTip" ) {{character._id}}
+				code.text-muted(*ngIf="!copyToolTip" (click)="copyCharacterId(character._id)" style="cursor: pointer;") {{character._id}}
+			.mb-2
+				div
+					span.text-muted created:
+					from-now.ml-1([time]="character.createdAt")
+					span.text-muted.ml-1 ({{character.createdAt | date}})
+				div
+					span.text-muted last used:
+					from-now.ml-1([time]="character.lastUsed")
+					span.text-muted.ml-1 ({{character.lastUsed | date}})
+				div
+					span.text-muted forbidden name:
+					span.ml-1 {{ isForbidden ? "true" : "false" }}
+				div
+					span.text-muted hides supporter:
+					span.ml-1 {{ isHideSupport ? "true" : "false" }}
+				div
+					span.text-muted respawns at spawn point:
+					span.ml-1 {{ isRespawnAtSpawn  ? "true" : "false" }}
+					
+
+			.mb-2.d-flex(*ngIf="account")
+				button.btn.btn-xs.btn-default.ml-1((click)="accountStatus.refresh()" title="Refresh status")
+					fa-icon([icon]="syncIcon" [fixedWidth]="true")
+				account-status.m-2(#accountStatus [account]="account" [verbose]="false")
+
+			.mb-2
+				character-preview([pony]="previewInfo" [state]="state" [passive]="false" [options]="options" [extra]="extra")
+			.m-2
+				button.btn.btn-sm.btn-default.ml-2((click)="exportPony()") Export
+				button.btn.btn-sm.btn-default.ml-2((click)="remove()") Delete
+				button.btn.btn-sm.btn-default.ml-2((click)="info()") Log in console
+		.col-auto(*ngIf="cm")
+				bitmap-box([bitmap]="cm" [width]="cmSize" [height]="cmSize")
+				div
+					span.text-muted bad cm:
+					span.ml-1 {{ isBadCM ? "true" : "false" }}
+				div
+					span.text-muted flip butt mark:
+					span.ml-1 {{ flipCm  ? "true" : "false" }}
+
+
+		.col-auto.server-container
+			.d-flex.justify-content-between.align-items-start
+				h5 Servers
+			
+				button.btn.btn-xs.btn-default
+					fa-icon([icon]="syncIcon" [fixedWidth]="true")
+				
+			.btn-group
+				button.btn.btn-secondary(*ngFor="let state of serversStates" [ngClass]="getActiveServerClass(state.server)" (click)="selectServer(state.server)") {{ state.server }}
+			ng-template([ngIf]="selectedState")
+				//- div.m-2.d-flex
+				//- 	h5.mr-2.mt-2 Toy:
+				//- 	action-button.mr-2( 
+				//- 		*ngIf="toys[selectedState.toy] && toys[selectedState.toy].action"
+				//- 		[tooltip]="toys[selectedState.toy].name" 
+				//- 		[action]="toys[selectedState.toy].action"
+				//- 		)
+				//- 	span.text-muted.mr-2(*ngIf="toys[selectedState.toy] && selectedState.toy === 0") Plush
+				//- 	span.text-muted.mr-2(*ngIf="!toys[selectedState.toy]") None
+				//- 	.d-inline-block.dropdown(dropdown)
+				//- 		button.btn.btn-default.btn-xs(dropdownToggle)
+				//- 			fa-icon([icon]="settingIcon" [fixedWidth]="true")
+				//- 		.dropdown-menu.dropdown-menu-toys(*dropdownMenu)
+				//- 			button.btn.btn-secondary.btn-xs.m-2((click)="changeToy(selectedState)") None
+				//- 			virtual-list.virtual-list([itemSize]="28")
+				//- 				button.dropdown-item.toy(*virtualFor="let toy of toys" (click)="changeToy(selectedState, toy)")
+				//- 					| [{{ toy.ref.index }}] {{ toy.name }}
+				div.m-2.d-flex
+					h5.mr-2.mt-2 Held:
+					entity-box(*ngIf="entityType" [type]="entityType" [size]="25" background="#484646")
+					span.text-muted.m-2(*ngIf="!entityType") None
+					.d-inline-block.dropdown(dropdown [autoClose]="false")
+						button.btn.btn-xs.btn-default.ml-2(dropdownToggle)
+							fa-icon([icon]="settingIcon" [fixedWidth]="true")
+						.dropdown-menu.entity(*dropdownMenu)
+							button.btn.btn-secondary.btn-xs.m-2(*ngIf="selectedState.hold" (click)="removeHeld(selectedState)" dropdownToggle) Remove
+							input.form-control.my-2([(ngModel)]="value" placeholder="Filter")
+
+							virtual-list.virtual-list([itemSize]="25")
+								.entity-item.ml-1(*virtualFor="let entity of filteredEntities" (click)="setHeld(selectedState, entity)" dropdownToggle)
+									.entity.ml-1
+										entity-box([type]="entity.type" [size]="20" background="#484646")
+									span.ml-2 {{ entity.name }}
+				div.mr-2.d-flex
+					span.text-muted Map:
+					span.ml-1 {{ selectedState.map || 'main' }}
+				div.mr-flex
+					span.text-muted x:
+					span.ml-1 {{ selectedState.x }}
+				div.mr-2.d-flex
+					span.text-muted y:
+					span.ml-1 {{ selectedState.y }}
+				div.m-2(*ngIf="selectedState.effects.length")
+					h5 Effects 
+					div.d-flex(*ngFor="let effect of selectedState.effects") 
+						span.text-muted {{ effect.name }}:
+						span.ml-1 {{ effect.level }}
+				button.btn.btn-primary.m-2((click)="updateState()") Update
+				.col-md-4
+					div
+						span.text-muted.state-info
+							| Character states are saved when player leaves the game.
+							| The state that you are looking might outdated!
+			.alert.alert-warning.m-2(*ngIf="!selectedState") This character has not been in the game yet
+	.empty

@@ -821,3 +821,8 @@ export const lCharName = definedLocalization.define({
 	default: 'Name of your character',
 	ru: 'Введите имя персонажа'
 });
+
+export const lActivate = definedLocalization.define({
+	default: 'Activate',
+	ru: 'Активировать',
+});

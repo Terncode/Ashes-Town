@@ -39,7 +39,7 @@ import * as weapons from '../../common/weapons';
 import { createNPCSihayhamo } from '../npc/NPCSihayhamo';
 import { createNPCNitroExpress } from '../npc/NPCNitroExpress';
 import { createNPCCopperCaps } from '../npc/NPCCopperCaps';
-import { getNextToyOrExtra } from '../toys';
+import { getNextToyOrExtra } from '../toysServer';
 import { AutoChaserBehavior, AutoSpawnable, DeadlyChaseNPCAutoSpawnable } from '../npc/npcUtils/deadlyChaseNPCAutoSpawnable';
 import { GiantAI, GiantProperties } from '../npc/npcUtils/giantAI';
 import { ChaserBehavior } from '../npc/npcUtils/deadlyChaseNPCCore';

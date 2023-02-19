@@ -18,7 +18,7 @@ import { resetRegionUpdates } from '../serverRegion';
 import { point } from '../../common/utils';
 import { ParticleRadiationAnimation } from '../../common/entities';
 import { partyhouse, pierBridge, tent2blue, woodenbridge, tent3 } from '../mapBuildings';
-import { getNextToyOrExtra } from '../toys';
+import { getNextToyOrExtra } from '../toysServer';
 
 const islandMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'island.json'), 'utf8'));
 

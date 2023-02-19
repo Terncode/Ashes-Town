@@ -1,4 +1,4 @@
-import { Router } from 'express';
+import { Router, Request } from 'express';
 import { isArray, noop } from 'lodash';
 import { findAllCharacters, findAllVisibleAuths, IAccount, Account } from '../db';
 import { offline, hash, handleJSON, limit, notFound } from '../requestUtils';
@@ -39,7 +39,7 @@ export default function (server: ServerConfig, settings: Settings) {
 
 	const getAccountData = createGetAccountData(findAllCharacters, findAllVisibleAuths);
 
-	async function handleAccountRequest(account: IAccount, userAgent?: string, browserId?: string) {
+	async function handleAccountRequest(req: Request, account: IAccount, userAgent?: string, browserId?: string) {
 		if (requests < MAX_CONCURRENT_REQUESTS) {
 			requests++;
 
@@ -54,7 +54,7 @@ export default function (server: ServerConfig, settings: Settings) {
 					Account.updateOne({ _id: account._id }, { lastUserAgent, lastBrowserId }, noop);
 				}
 
-				return await getAccountData(account);
+				return await getAccountData(req, account);
 			} finally {
 				requests--;
 			}
@@ -105,7 +105,7 @@ export default function (server: ServerConfig, settings: Settings) {
 		if (!account || (settings.blockWebView && isWebView && includes(blockApps, requestedWith))) {
 			handleJSON(server, req, res, null);
 		} else if (includes(showAlertOnApps, requestedWith) || !userAgent || /^[0-9]+connection$/.test(userAgent) || userAgent === 'random' ) {
-			handleAccountRequest(account, userAgent, browserId).then(accountData => {
+			handleAccountRequest(req, account, userAgent, browserId).then(accountData => {
 				if ((accountData as { limit: boolean }).limit !== undefined) {
 					handleJSON(server, req, res, accountData);
 				} else {
@@ -117,7 +117,7 @@ export default function (server: ServerConfig, settings: Settings) {
 				handleJSON(server, req, res, accountData);
 			});
 		} else {
-			handleJSON(server, req, res, handleAccountRequest(account, userAgent, browserId));
+			handleJSON(server, req, res, handleAccountRequest(req, account, userAgent, browserId));
 		}
 	});
 	const changelog = createChangelogs();

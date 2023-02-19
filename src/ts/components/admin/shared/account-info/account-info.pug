@@ -73,8 +73,9 @@ ng-template(#alertModal)
 		fa-icon.ml-1(*ngIf="duplicates.perma" [icon]="duplicatePermaIcon")
 
 	a.account-info-name.mr-1(
-		[routerLink]="['/accounts', account._id]"
+		[routerLink]="routerLink"
 		[tooltip]="accountTooltip"
+		[adaptivePosition]="adaptivePosition"
 		[placement]="popoverPlacement || 'top'"
 		containerClass="tooltip-pre tooltip-account")
 		| {{account.name || '[none]'}} [{{account._id | slice:-3}}]
@@ -148,6 +149,10 @@ ng-template(#alertModal)
 					.btn-group.supporter-buttons
 						button.btn.btn-xs.btn-info([class.active]="isForcePastSupporter" (click)="toggleForcePastSupporter()") force
 						button.btn.btn-xs.btn-info([class.active]="isIgnorePastSupporter" (click)="toggleIgnorePastSupporter()") ignore
+			a.dropdown-item
+				.d-flex.justify-content-between
+					div
+						span((click)="resetSupporterFlags()") Reset supporter flags
 			.dropdown-divider
 			.dropdown-item.counter-item(*ngFor="let c of counters")
 				span.text-muted {{c.label}}:

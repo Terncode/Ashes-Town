@@ -217,7 +217,6 @@ export class HidingService {
 			return true;
 		}
 	}
-	// TODO: remove ?
 	unhide(byClient: IClient, whoClient: IClient) {
 		const by = byClient.accountId;
 		const who = whoClient.accountId;

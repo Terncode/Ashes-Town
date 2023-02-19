@@ -5,8 +5,8 @@ import {
 } from '../common/adminInterfaces';
 import { fromNow, delay } from '../common/utils';
 import { logPerformance } from './logger';
-import { Auth, updateAccounts, queryAuths, Account, SupporterInvite } from './db';
-import { getDiskSpace, getCertificateExpirationDate, getMemoryUsage } from './serverUtils';
+import { Auth, updateAccounts, queryAuths, Account, SupporterInvite  } from './db';
+import { getDiskSpace, getCertificateExpirationDate, getMemoryUsage, getCpuUsage } from './serverUtils';
 import { HOUR, MINUTE, DAY, SECOND, YEAR } from '../common/constants';
 import { servers, serverStatus, loginServers, RemovedDocument } from './internal';
 import * as paths from './paths';
@@ -125,6 +125,8 @@ export const pollDiskSpace = () => pollImmediate(() =>
 	getDiskSpace().then(value => serverStatus.diskSpace = value), HOUR);
 export const pollMemoryUsage = () => pollImmediate(() =>
 	getMemoryUsage().then(value => serverStatus.memoryUsage = value), 10 * MINUTE);
+export const pollCpuUsage = () => pollImmediate(() =>
+	getCpuUsage().then(value => serverStatus.cpuUsage = value), MINUTE);
 export const pollCertificateExpirationDate = () => pollImmediate(() =>
 	getCertificateExpirationDate().then(value => serverStatus.certificateExpiration = value), HOUR);
 
@@ -158,3 +160,4 @@ export function startClearVeryOldOrigns(adminService: AdminService) {
 		}
 	}, DAY + 50 * MINUTE);
 }
+

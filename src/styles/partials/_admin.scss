@@ -9,6 +9,11 @@ body {
 	overflow-y: scroll;
 }
 
+.bg-fix {
+	min-width: 100%;
+    width: fit-content;
+}
+
 a {
 	cursor: pointer;
 }
@@ -23,7 +28,7 @@ b, strong, th {
 }
 
 ::-webkit-scrollbar-track {
-	background: transparent;//$body-bg;
+	background: transparentize($color: $body-bg, $amount: 0.5);
 }
 
 ::-webkit-scrollbar-thumb {

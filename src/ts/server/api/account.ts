@@ -16,6 +16,8 @@ import { includes, clamp, createValidBirthDate, parseISODate, formatISODate } fr
 import { getAccountAlertMessage } from '../accountUtils';
 import { getAge } from '../../common/adminUtils';
 import { UpdateQuery } from 'mongoose';
+import { getOriginFromHTTP } from '../originUtils';
+import { Request } from 'express';
 
 export type GetAccountCharacters = ReturnType<typeof createGetAccountCharacters>;
 export type UpdateAccount = ReturnType<typeof createUpdateAccount>;
@@ -179,7 +181,7 @@ function fixAccountSettings(settings: AccountSettings | undefined) {
 
 export const createGetAccountData =
 	(findCharacters: FindCharacters, findAuths: FindAuths) =>
-		async (account: IAccount): Promise<AccountData> => {
+		async (req: Request, account: IAccount): Promise<AccountData> => {
 			const [ponies, auths] = await Promise.all([
 				findCharacters(account._id, toPonyObjectFields),
 				findAuths(account._id, toSocialSiteFields),
@@ -189,7 +191,8 @@ export const createGetAccountData =
 			data.ponies = ponies.map(toPonyObject) as any;
 			data.sites = auths.map(toSocialSite);
 			data.alert = getAccountAlertMessage(account);
-
+			const origin = getOriginFromHTTP(req);
+			const country = origin.country.toUpperCase();
 			const mod = getModState(account);
 			if (mod) {
 				if (mod > 1) {
@@ -304,7 +307,3 @@ export const createRemoveSite =
 
 			return {};
 		};
-
-export async function removeHide(account: IAccount, hideId: string) {
-	await HideRequest.deleteOne({ source: account._id, _id: hideId }).exec();
-}

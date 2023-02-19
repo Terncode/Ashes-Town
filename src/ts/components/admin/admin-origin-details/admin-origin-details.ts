@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { Event } from '../../../common/adminInterfaces';
+import { NMMEvent } from '../../../common/adminInterfaces';
 import { AdminModel } from '../../services/adminModel';
 
 @Component({
@@ -8,7 +8,7 @@ import { AdminModel } from '../../services/adminModel';
 	templateUrl: 'admin-origin-details.pug',
 })
 export class AdminOriginDetails implements OnInit {
-	events?: Event[];
+	events?: NMMEvent[];
 	accounts: string[] = [];
 	ip?: string;
 	constructor(private route: ActivatedRoute, private model: AdminModel) {

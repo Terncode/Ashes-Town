@@ -1,6 +1,7 @@
+import { Types } from 'mongoose';
 import {
 	PonyInfo, AccountSettings, AccountData, PonyObject, AccountCounters, ServerFeatureFlags, Dict,
-	Subscription, InventoryObject, InventoryItem, SupporterTierFlags
+	Subscription, InventoryObject, InventoryItem, SupporterLevel, PonyObjectState
 } from './interfaces';
 import { Language } from './localization';
 import { symPonyInfo } from './symbols';
@@ -44,6 +45,7 @@ export interface GeneralSettings {
 	autoMergeDuplicates?: boolean;
 	reportSuspiciousApps?: boolean;
 
+	suspiciousMessagesRegex?: string;
 	suspiciousNames?: string;
 	suspiciousPonies?: string;
 	suspiciousMessages?: string;
@@ -53,6 +55,7 @@ export interface GeneralSettings {
 	suspiciousSafeInstantMessages?: string;
 	suspiciousSafeInstantWholeMessages?: string;
 	suspiciousAuths?: string;
+
 }
 
 // NOTE: also update createLoginServerStatus()
@@ -89,6 +92,7 @@ export interface GameServerSettings {
 	fixTeleporting?: boolean;
 	kickLagging?: boolean;
 	reportSitting?: boolean;
+	verboseLogging?: boolean;
 }
 
 export interface Settings extends GeneralSettings {
@@ -114,6 +118,7 @@ export const SERVER_SETTINGS: { id: keyof GameServerSettings; label: string; }[]
 	{ id: 'fixTeleporting', label: 'Fix teleporting players' },
 	{ id: 'kickLagging', label: 'Kick lagging players' },
 	{ id: 'reportSitting', label: 'Report sitting' },
+	{ id: 'verboseLogging', label: 'Verbose logging' },
 ];
 
 export interface InternalCommonApi {
@@ -129,10 +134,13 @@ export interface InternalApi extends InternalCommonApi {
 	kick(accountId: string | undefined, characterId: string | undefined, string?: string): Promise<boolean>;
 	kickAll(): Promise<void>;
 	accountChanged(accountId: string): Promise<void>;
+	accountHidesChanged(accountId: string, hideId: string): Promise<void>;
 	accountMerged(accountId: string, mergeId: string): Promise<void>;
 	accountStatus(accountId: string): Promise<AccountStatus>;
 	accountAround(accountId: string): Promise<AroundEntry[]>;
+	accountParty(accountId: string): Promise<AccountParty | null>;
 	accountHidden(accountId: string): Promise<HidingStats>;
+	characterStateUpdate(accountId: string, characterId: string, state: Partial<CharacterStateEx>): Promise<void>;
 	getClientData(accountId: string): Promise<Partial<ClientData>>;
 	notifyUpdate(): Promise<void>;
 	cancelUpdate(): Promise<void>;
@@ -142,6 +150,8 @@ export interface InternalApi extends InternalCommonApi {
 	getWorldPerfStats(): Promise<any>;
 	inventoryModifier(accountId: string, modify: boolean, inventory?: InventoryObject): Promise<InventoryObject | undefined>;
 	teleportTo(adminAccountId: string, targetAccountId: string, them: boolean): Promise<void>;
+
+	// debug
 	internalsExpose(selfCorrectActive: boolean,selfCorrectOffline: boolean, selfJoinQueue: boolean): Promise<{
 		active: ClientsMapperData;
 		offline: ClientsMapperData;
@@ -215,6 +225,7 @@ export interface InternalGameServerState extends InternalServerState {
 export interface ServerStatus {
 	diskSpace: string;
 	memoryUsage: string;
+	cpuUsage: string;
 	certificateExpiration: string;
 }
 
@@ -354,16 +365,16 @@ export const accountFlags = [
 ];
 
 export const enum SupporterFlags {
-	None = 0, // 0                            0000000000
-	Supporter0 = 1, // 01                     0000000001
-	Supporter1 = 2, // 10                     0000000010
-	Supporter2 = 3, // 11                     0000000011
-	Supporter3 = 4, // 100                    0000000100
-	SupporterMask = 0x0007, // 7              0000000111
-	IgnoreSupporterLevel = 0x0080, // 128            0001000000
-	PastSupporter = 0x0100, // 265            0010000000
-	ForcePastSupporter = 0x0200, // 512       0100000000
-	IgnorePastSupporter = 0x0400, // 1024     1000000000
+	None = 0, // 0                            000000000000
+	Supporter0 = 1, // 01                     000000000001
+	Supporter1 = 2, // 10                     000000000010
+	Supporter2 = 3, // 11                     000000000011
+	Supporter3 = 4, // 100                    000000000100
+	SupporterMask = 0x0007, // 7              000000000111
+	IgnoreSupporterLevel = 0x0080, // 128            000001000000
+	PastSupporter = 0x0100, // 265            000010000000
+	ForcePastSupporter = 0x0200, // 512       000100000000
+	IgnorePastSupporter = 0x0400, // 1024     001000000000
 }
 
 export const supporterFlags = [
@@ -401,8 +412,10 @@ export interface AccountBase<ID> extends TimestampsBase, BannedMuted {
 	flags: AccountFlags;
 	counters?: AccountCounters;
 	characterCount: number;
-	supporterTier?: SupporterTierFlags;
-	supporter?: SupporterFlags;
+
+	supporterLevel?: SupporterLevel;
+	supporterFlags?: SupporterFlags
+
 	supporterLog?: LogEntry[];
 	supporterTotal?: number;
 	supporterDeclinedSince?: Date;
@@ -442,9 +455,17 @@ export interface CharacterState {
 	confetti?: number;
 	flags?: CharacterStateFlags;
 	hold?: string;
+
+	// move TODO: move to separate object?
 	drunk?: number;
 	mintAls?: number;
-	health?: number;
+
+	health?: number; // fake
+}
+
+export interface CharacterStateEx extends CharacterState {
+	server: string;
+	effects: { name: string, level: number }[]
 }
 
 export interface CharacterBase<ID> extends TimestampsBase {
@@ -461,7 +482,7 @@ export interface CharacterBase<ID> extends TimestampsBase {
 	state?: { [key: string]: CharacterState | undefined; };
 }
 
-export interface EventBase<ID> extends TimestampsBase {
+export interface NMMEventBase<ID> extends TimestampsBase {
 	sourceAccount?: ID;
 	account?: ID;
 	pony?: ID;
@@ -493,7 +514,7 @@ export interface HideRequestBase<ID> {
 	date: Date;
 }
 
-export const eventFields: (keyof Event)[] = [
+export const eventFields: (keyof NMMEvent)[] = [
 	'_id', 'updatedAt', 'createdAt', 'type', 'server', 'message', 'desc', 'count', 'origin', 'account', 'pony', 'sourceAccount'
 ];
 
@@ -512,6 +533,8 @@ export interface AccountStatus {
 	incognito?: boolean;
 	supportsLetAndConst?: boolean;
 	character?: string;
+	characterHold?: number
+	characterId?: string;
 	x?: number;
 	y?: number;
 	userAgent?: string;
@@ -569,6 +592,9 @@ export interface Auth extends AuthBase<string>, Document {
 
 export interface Character extends CharacterBase<string>, Document {
 	[symPonyInfo]?: PonyInfo;
+	states: {
+		[state: string]: PonyObjectState;
+	}
 	deleted?: boolean;
 }
 
@@ -582,13 +608,13 @@ export interface OriginRef {
 	last: Date;
 }
 
-export interface Event extends EventBase<string>, Document {
+export interface NMMEvent extends NMMEventBase<string>, Document {
 	deleted?: boolean;
 	descHTML?: any;
 }
 
 export interface ChatEvent {
-	event: Event;
+	event: NMMEvent;
 	account: Account | undefined;
 }
 
@@ -609,7 +635,7 @@ export interface AccountUpdate extends BannedMuted {
 	note?: string;
 	alert?: AccountAlert;
 	flags?: number;
-	supporter?: number;
+	supporterFlags?: number;
 }
 
 export interface BaseValues {
@@ -649,6 +675,12 @@ export interface ItemCounts {
 	characters: number;
 	auths: number;
 	origins: number;
+	events: {
+		'Mod-Suspicious' : number,
+		'Mod-Other': number,
+		'Mod-Report': number,
+		events: number
+	}
 }
 
 export interface FindPonyQuery {
@@ -729,6 +761,12 @@ export interface ClientsMapperData {
 	clientSet: TruncatedClient[];
 }
 // temps end
+
+export interface AccountParty {
+	partyId: string;
+	leader: string;
+	members: string[]
+}
 
 export interface AroundEntry {
 	account: string;
@@ -874,6 +912,16 @@ export type ModelTypes =
 
 export type ModsEventTypes = 'Mod-Suspicious' | 'Mod-Report' | 'Mod-Other';
 
+export type EndPointEvents = 'events' | 'mods';
+
+export interface IAdminStats {
+	updates: number;
+}
+
+export interface IAdminStatus {
+	update: boolean;
+}
+
 export interface IAdminServerActions {
 	// subscribing
 	subscribe(model: ModelTypes, id: string): void;
@@ -895,14 +943,14 @@ export interface IAdminServerActions {
 	kickAll(serverId: string): Promise<void>;
 	getAuditLog(dateString: string): Promise<{[key: string]: string}>;
 	getChat(search: string, date: string, caseInsensitive: boolean): Promise<string>;
-	getChatForAccounts(accountIds: string[], date: string): Promise<string>;
+	getChatForAccounts(accountIds: string[], search: string, date: string): Promise<string>;
 	getRequestStats(): Promise<LoginStats>;
 	resetSupporter(accountId: string): Promise<void>;
 	// live
-	get(endPoint: 'events', id: string): Promise<any>;
-	getAll(endPoint: 'events', timestamp?: string): Promise<LiveResponse>;
-	assignAccount(endPoint: 'events', id: string, account: string): Promise<void>;
-	removeItem(endPoint: 'events', id: string): Promise<void>;
+	get(endPoint: EndPointEvents, id: string): Promise<any>;
+	getAll(endPoint: EndPointEvents, timestamp?: string): Promise<LiveResponse>;
+	assignAccount(endPoint: EndPointEvents, id: string, account: string): Promise<void>;
+	removeItem(endPoint: EndPointEvents, id: string): Promise<void>;
 	// events
 	removeEvent(id: string): Promise<void>;
 	// origins
@@ -923,6 +971,7 @@ export interface IAdminServerActions {
 	removePony(id: string): Promise<void>;
 	removePoniesAboveLimit(accountId: string): Promise<void>;
 	removeAllPonies(accountId: string): Promise<void>;
+	updateCharacterState(characterId: string, accountId: string, state: Partial<CharacterStateEx>): Promise<void>;
 	// auths
 	getAuth(id: string): Promise<Auth | undefined>;
 	getAuthsForAccount(accountId: string): Promise<Auth[]>;
@@ -942,7 +991,7 @@ export interface IAdminServerActions {
 	updateAccount(accountId: string, update: AccountUpdate, message?: string): Promise<void>;
 	timeoutAccount(accountId: string, timeout: number): Promise<void>;
 	updateAccountCounter(accountId: string, name: keyof AccountCounters, value: number): Promise<void>;
-	updateCounter(accountId: string, name: string, value: number): Promise<void>;
+	updateCounter(accountId: string, name: string, value: number | number[]): Promise<void>;
 	removeAllOrigins(accountId: string): Promise<void>;
 	removeOriginsForAccount(accountId: string, ips: string[]): Promise<void>;
 	removeOriginsForAccounts(origins: AccountOrigins[]): Promise<void>;
@@ -958,8 +1007,10 @@ export interface IAdminServerActions {
 	setAccountState(accountId: string, state: AccountState): Promise<void>;
 	getAccountStatus(accountId: string): Promise<AccountStatus[]>;
 	getAccountAround(accountId: string): Promise<AroundEntry[]>;
+	getAccountParty(accountId: string): Promise<AccountParty[]>;
 	getAccountHidden(accountId: string): Promise<HidingStats>;
 	getAccountFriends(accountId: string): Promise<string[]>;
+	removeHide(accountId: string, playerId: string): Promise<void>;
 	removeAccount(accountId: string): Promise<void>;
 	setAlert(accountId: string, message: string, expiresIn: number): Promise<void>;
 	getIgnoresAndIgnoredBy(accountId: string): Promise<{ ignores: string[]; ignoredBy: string[]; }>;
@@ -976,4 +1027,38 @@ export interface IAdminServerActions {
 	getWorldPerfStats(serverId: string): Promise<any>;
 	teleportTo(accountId: string, them: boolean): Promise<void>;
 	getServerTime(): Promise<{time: string, formatString: string }>;
+	getEntitiesMapping(): Promise<{ name: string, type: number }[]>
+
+	getAdminStats(): Promise<{adminStats: IAdminStats, adminStatus: IAdminStatus}>;
+	resetAdminStats(): Promise<void>;
 }
+
+
+/*
+	Polyfilled mongoose types.
+	Remove them on update mongoose update
+
+	https://github.com/Automattic/mongoose/blob/master/types/index.d.ts
+*/
+
+declare class NativeDate extends Date { }
+
+export type _LeanDocument<T> = {
+    [K in keyof T]: LeanDocumentElement<T[K]>;
+  };
+export type LeanDocument<T> = Omit<_LeanDocument<T>, Exclude<keyof Document, '_id' | 'id' | '__v'> | '$isSingleNested'>;
+
+export type LeanDocumentElement<T> =
+T extends unknown[] ? LeanArray<T> : // Array
+  T extends Document ? LeanDocument<T> : // Subdocument
+	T;
+export type LeanArray<T extends unknown[]> = T extends unknown[][] ? LeanArray<T[number]>[] : LeanType<T[number]>[];
+
+export type LeanType<T> =
+0 extends (1 & T) ? T : // any
+  T extends TreatAsPrimitives ? T : // primitives
+	T extends Types.Subdocument ? Omit<LeanDocument<T>, '$isSingleNested' | 'ownerDocument' | 'parent'> :
+	  LeanDocument<T>; // Documents and everything else
+
+export type actualPrimitives = string | boolean | number | bigint | symbol | null | undefined;
+export type TreatAsPrimitives = actualPrimitives | NativeDate | RegExp | symbol | Error | BigInt | Types.ObjectId;

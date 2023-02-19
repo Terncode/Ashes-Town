@@ -1,5 +1,5 @@
 import { OnInit, OnDestroy } from '@angular/core';
-import { Event } from '../../common/adminInterfaces';
+import { NMMEvent } from '../../common/adminInterfaces';
 import { AdminModel, EventTypes } from '../services/adminModel';
 import { BaseTable, BaseTableState } from './base-table';
 import { faClock, faTrash, faComments, faSync, faBell } from '../../client/icons';
@@ -11,7 +11,7 @@ type BaseTableStateDesc = {
 
 let state: BaseTableStateDesc = {};
 
-export class BaseEventTable extends BaseTable<Event> implements OnInit, OnDestroy {
+export class BaseEventTable extends BaseTable<NMMEvent> implements OnInit, OnDestroy {
 	readonly bellIcon = faBell;
 	readonly clockIcon = faClock;
 	readonly trashIcon = faTrash;

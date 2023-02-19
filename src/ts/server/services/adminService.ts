@@ -3,9 +3,9 @@ import { remove } from 'lodash';
 import { Subject } from 'rxjs';
 import * as db from '../db';
 import { LiveList } from './liveList';
-import { removeItem, includes, toInt, fromNow } from '../../common/utils';
+import { removeItem, includes, toInt, fromNow, attachDebugMethod } from '../../common/utils';
 import {
-	Account, Auth, Origin, OriginRef, OriginInfo, Character, ListListener, OriginInfoBase, Event, eventFields, PonyIdDateName, ServerConfig
+	Account, Auth, Origin, OriginRef, OriginInfo, Character, ListListener, OriginInfoBase, eventFields, PonyIdDateName, ServerConfig, NMMEvent, ItemCounts
 } from '../../common/adminInterfaces';
 import {
 	addToMap, removeFromMap, emailName, getIdsFromNote, compareAccounts, compareOriginRefs, compareByName,
@@ -56,32 +56,40 @@ export class AdminService {
 	readonly origins: LiveList<Origin>;
 	readonly auths: LiveList<Auth>;
 	readonly ponies: LiveList<Character>;
-	readonly events: LiveList<Event>;
+	readonly events: LiveList<NMMEvent>;
 	readonly accountDeleted = new Subject<Account>();
 	private emailMap = new Map<string, Account[]>();
 	private noteRefMap = new Map<string, Account[]>();
 	private browserIdMap = new Map<string, Account[]>();
 	private unassignedAuths: Auth[] = [];
 	private unassignedPonies: Character[] = [];
+	eventsCounts: ItemCounts['events'] = {
+		'Mod-Suspicious': 0,
+		'Mod-Other': 0,
+		'Mod-Report': 0,
+		events: 0
+	};
+
 	constructor() {
 		const accountId = createIdStore();
+		attachDebugMethod('adminService', this);
 
 		this.accounts = new LiveList<Account>(db.Account, {
 			fields: [
 				'_id', 'updatedAt', 'createdAt', 'lastVisit', 'name', 'birthdate', 'origins', 'ignores', 'emails', 'note',
-				'counters', 'mute', 'shadow', 'ban', 'flags', 'roles', 'characterCount', 'supporterTier', 'supporter',
+				'counters', 'mute', 'shadow', 'ban', 'flags', 'roles', 'characterCount', 'supporterLevel', 'supporterFlags',
 				'supporterDeclinedSince', 'lastBrowserId', 'noteUpdated', 'alert', 'birthyear'
 			],
 			clean: ({
 				_id, createdAt, updatedAt, lastVisit, name, birthdate, origins, ignoresCount, emails, note, counters, mute,
-				shadow, ban, flags, roles, characterCount, supporterTier, supporter, supporterDeclinedSince, auths, noteUpdated,
-				alert, birthyear,
+				shadow, ban, flags, roles, characterCount, supporterLevel, supporterFlags, supporterDeclinedSince, auths, noteUpdated,
+				alert, birthyear
 			}) =>
 				({
 					_id, createdAt, updatedAt, lastVisit, name, birthdate, origins, ignoresCount: toInt(ignoresCount),
 					emails, note, counters, mute, shadow, ban, flags: toInt(flags), roles, birthyear,
-					characterCount: toInt(characterCount), supporterTier: toInt(supporterTier), supporter: toInt(supporter),
-					supporterDeclinedSince, noteUpdated, alert,
+					characterCount: toInt(characterCount), supporterLevel, supporterFlags: toInt(supporterFlags),
+					supporterDeclinedSince, noteUpdated, alert
 				}),
 			fix: account => {
 				account._id = accountId(account._id);
@@ -147,12 +155,12 @@ export class AdminService {
 					oldAccount.alert = undefined;
 				}
 
-				if (newAccount.supporterTier === undefined) {
-					oldAccount.supporterTier = undefined;
+				if (newAccount.supporterLevel === undefined) {
+					oldAccount.supporterLevel = undefined;
 				}
 
-				if (newAccount.supporter === undefined) {
-					oldAccount.supporter = undefined;
+				if (newAccount.supporterFlags === undefined) {
+					oldAccount.supporterFlags = undefined;
 				}
 
 				this.updateOriginRefs(oldAccount);
@@ -181,7 +189,6 @@ export class AdminService {
 				this.auths.start();
 			},
 		});
-
 		this.origins = new LiveList<Origin>(db.Origin, {
 			fields: ['_id', 'updatedAt', 'ip', 'country', 'mute', 'shadow', 'ban'],
 			clean: ({ _id, updatedAt, ip, country, mute, shadow, ban, accounts }) =>
@@ -246,10 +253,26 @@ export class AdminService {
 			// afterAssign: (from, to) => Promise.all([updateCharacterCount(from), updateCharacterCount(to)]),
 		});
 
-		this.events = new LiveList<Event>(db.Event, {
+		const eventUpdate = (event: NMMEvent, increment: boolean) =>  {
+			const c = increment ? 1 : -1;
+			switch (event.type) {
+				case 'Mod-Suspicious':
+				case 'Mod-Report':
+				case 'Mod-Other':
+					this.eventsCounts[event.type] += c;
+					break;
+				default:
+					this.eventsCounts.events += c;
+					break;
+			}
+		};
+
+		this.events = new LiveList<NMMEvent>(db.Event, {
 			fields: eventFields,
 			clean: ({ _id, createdAt, updatedAt, message, desc, account, pony, origin }) =>
 				({ _id, createdAt, updatedAt, message, desc, account, pony, origin }),
+			onAdd: (item) => eventUpdate(item, true),
+			onDelete: (item) => eventUpdate(item, false),
 		});
 
 		setTimeout(() => this.events.start(), 100);

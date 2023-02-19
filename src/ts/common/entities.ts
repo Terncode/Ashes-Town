@@ -21,6 +21,7 @@ import { DefinedLocalization } from './localization';
 
 export const emptyOptions = {};
 const entities: EntityDescriptor[] = [];
+export const entityNameMap = new Map<string, number>();
 export const entitySpawnMap = new Map<CreateEntityMethod['type'], Rect>();
 
 export function createBaseEntity(type: number, id: number, x: number, y: number): Entity {
@@ -44,17 +45,20 @@ function register(typeName: string, create: CreateEntity): CreateEntityMethod {
 		throw new Error(`Exceeded entity limit of ${ENTITY_TYPE_LIMIT} with (${typeName})`);
 	}
 
-	if (DEVELOPMENT && entities.some(e => e.typeName === typeName)) {
+	if (DEVELOPMENT && entityNameMap.has(typeName)) {
 		throw new Error(`Entity name already registered (${typeName})`);
 	}
 
 	const type = entities.length;
 	entities.push({ type, typeName, create });
+
 	const method: any = (x: number, y: number, options: EntityOptions = {}, worldState: EntityWorldState = defaultWorldState) =>
 		createEntity(type, 0, x, y, options, worldState);
 	method.type = type;
 	method.typeName = typeName;
-
+	if (SERVER) {
+		entityNameMap.set(typeName, type);
+	}
 	return method;
 }
 

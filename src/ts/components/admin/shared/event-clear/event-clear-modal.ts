@@ -1,7 +1,7 @@
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { fromNow, pushUniq } from '../../../../common/utils';
 import { AdminModel, EventTypes } from '../../../services/adminModel';
-import { Event } from '../../../../common/adminInterfaces';
+import { NMMEvent } from '../../../../common/adminInterfaces';
 import { BsModalService } from 'ngx-bootstrap/modal';
 import { includes } from 'lodash';
 
@@ -45,7 +45,7 @@ export class EventClearModal implements OnInit {
 
 	];
 	selectedClearTime = this.clearTimes[0];
-	events: Event[] = [];
+	events: NMMEvent[] = [];
 	promisedEvents: Promise<void | undefined>[] = [];
 
 	@Output() close = new EventEmitter();

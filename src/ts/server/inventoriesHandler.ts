@@ -40,7 +40,7 @@ export class InventoriesHandler {
 		attachDebugMethod('InventoriesHandler', this);
 	}
 	public static emptyInventoryObject(client?: IClient): InventoryObject {
-		return emptyInventory(getInventorySlotsCount(client ? client.supporterData : undefined));
+		return emptyInventory(getInventorySlotsCount(client ? client.supporter : undefined));
 	}
 	async clientJoin(client: IClient) {
 		if (this.inventoryMap[client.accountId])
@@ -131,7 +131,7 @@ export class InventoriesHandler {
 			return existingInventory.inventory; // faster but can be risky if database cannot catch up
 		}
 		createReporter(this.world.server, accountId).error(new Error('Unable to obtain client inventory'));
-		return InventoriesHandler.emptyInventoryObject({ supporterData: undefined} as IClient);
+		return InventoriesHandler.emptyInventoryObject({ supporter: undefined} as IClient);
 	}
 	async storeInventoryDebounce(accountId: string) {
 		if (!this.inventoryMap[accountId])

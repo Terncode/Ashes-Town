@@ -330,7 +330,7 @@ export class DeadlyChaseNPCCore implements AI {
 	}
 
 	private attack(now: number) {
-		if (((now - this.lastAttack) * 1000) > this.selectedWeapon.specifications.fireRate && this.entity && this.entity.region) {
+		if (((now - this.lastAttack) * 1000) > this.selectedWeapon.specifications.rate && this.entity && this.entity.region) {
 			this.lastAttack = now;
 			let damage = this.behavior.overrideDamage || (this.selectedWeapon.specifications.damage + (this.behavior.additionalDamage || 0)) || this.selectedWeapon.specifications.damage;
 			if (this.behavior.damageScaleFactor) {

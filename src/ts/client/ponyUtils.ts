@@ -207,7 +207,7 @@ export function getPonyHoldType(pony?: Pony) {
 }
 
 
-const mockWorldState: EntityWorldState = { season: Season.Spring, holiday: Holiday.None };
+export const mockWorldState: EntityWorldState = { season: Season.Spring, holiday: Holiday.None };
 
 export function updateStateHeld(state: PonyState, browser: BrowserSettings, pony?: PonyObject, serverId?: string) {
 	const charRenderHeld = browser.charRenderHeld === undefined ? true : browser.charRenderHeld;

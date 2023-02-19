@@ -52,9 +52,15 @@ export function updateAccountCounter(accountId: string, counter: keyof AccountCo
 	return updateAccountAndNotify(accountId, { [`counters.${counter}`]: value });
 }
 
-export async function updateCounter(accountId: string, name: string, value: number) {
-	await updateAccount(accountId, { [`state.${name}`]: value });
-	await accountChanged(accountId);
+export async function updateCounter(accountId: string, name: string, value: number | number[]) {
+	const account = await findAccount(accountId);
+	if (account) {
+		const state = account?.state || {};
+		const key = name as keyof AccountState;
+		state[key] = value as any;
+		await updateAccount(accountId, { state });
+		await accountChanged(accountId);
+	}
 }
 
 let logSwearing: () => void = noop;
@@ -89,7 +95,7 @@ export async function reportFriendLimitAccount(accountId: string) {
 
 export async function updateAccountSafe(accountId: string, update: AccountUpdate) {
 	const keys = Object.keys(update);
-	const allowAdmin = arraysEqual(keys, ['note']) || arraysEqual(keys, ['supporter']);
+	const allowAdmin = arraysEqual(keys, ['note']) || arraysEqual(keys, ['supporterFlags']);
 	const account = await findAccountSafe(accountId);
 
 	if (!allowAdmin) {

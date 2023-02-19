@@ -1,0 +1,17 @@
+.input-box
+    input.form-control.form-control-sm(
+        #input
+        type="text"
+        spellcheck="false"
+        (blur)="onBlur()"
+        (keydown)="onKeyDown($event)"
+        (keyup)="onKeyUp($event.key)"
+        (input)="input.value = inputChanged(input.value)"
+        [ngStyle]="getStyle()"
+        )
+    .btn-group-vertical(*ngIf="renderButtons")
+        button.btn.btn-xs.btn-default.ml-1((click)="trigger(); incrementDecrement(true)")
+            fa-icon([icon]="upIcon" [fixedWidth]="true")
+        button.btn.btn-xs.btn-default.ml-1((click)="trigger(); incrementDecrement(false)")
+            fa-icon([icon]="downIcon" [fixedWidth]="true")
+        

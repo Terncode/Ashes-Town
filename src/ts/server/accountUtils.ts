@@ -15,7 +15,7 @@ import {
 } from './db';
 import { assignAuth } from './authUtils';
 import { UserError } from './userError';
-import { system, logger } from './logger';
+import { logSystem, logger } from './logger';
 import { isActive, supporterData, isPastSupporter } from '../common/adminUtils';
 import { IClient } from './serverInterfaces';
 import { providers } from './oauth';
@@ -53,7 +53,7 @@ export function getModInfo(client: IClient, modClient: IClient, freezeService: F
 	const ageLocked = client.account.birthyear && (new Date().getFullYear() - client.account.birthyear);
 
 	return {
-		extra: includeId ? { button: 'Open in admin', url: `/admin/accounts/${client.accountId}` } : undefined,
+		extra: includeId ? { button: 'Open on NMM', url: `/nmm/mods/accounts/${client.accountId}` } : undefined,
 		shadow: getBanInfo(client.account.shadow),
 		mute: getBanInfo(client.account.mute),
 		note: client.account.note,
@@ -192,7 +192,7 @@ export async function findOrCreateAccount(auth: IAuth, profile: Profile, options
 
 	if (isNew) {
 		await account.save();
-		system(account._id, `created account "${account.name}"`);
+		logSystem(account._id, `created account "${account.name}"`);
 		checkNewAccount(account, options);
 	} else {
 		const { name, emails, lastVisit, lastUserAgent, lastBrowserId } = account;

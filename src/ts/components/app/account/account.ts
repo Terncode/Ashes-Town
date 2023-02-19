@@ -7,9 +7,12 @@ import {
 import { oauthProviders } from '../../../client/data';
 import { Model } from '../../services/model';
 import { getProviderIcon } from '../../shared/sign-in-box/sign-in-box';
-import { faStar, faExclamationCircle, faSync } from '../../../client/icons';
+import { faStar, faExclamationCircle, faSync, faInfoCircle } from '../../../client/icons';
 import { definedLocalization } from '../../../client/gameUtils';
-import * as lang from '../../../client/localization/langApp';
+import * as langApp from '../../../client/localization/langApp';
+import * as lang from '../../../client/localization/langSupporter';
+import { customConfirm } from '../../../client/popups/confirm';
+import { BsModalService } from 'ngx-bootstrap/modal';
 
 @Component({
 	selector: 'account',
@@ -18,9 +21,11 @@ import * as lang from '../../../client/localization/langApp';
 })
 export class Account implements OnInit, OnDestroy {
 	readonly lang = lang;
+	readonly langApp = langApp;
 	readonly refreshIcon = faSync;
 	readonly starIcon = faStar;
 	readonly alertIcon = faExclamationCircle;
+	readonly infoIcon = faInfoCircle;
 	readonly providers = oauthProviders.filter(p => !p.disabled);
 	readonly nameMinLength = ACCOUNT_NAME_MIN_LENGTH;
 	readonly nameMaxLength = ACCOUNT_NAME_MAX_LENGTH;
@@ -38,8 +43,8 @@ export class Account implements OnInit, OnDestroy {
 	accountSaved = false;
 	hides: HiddenPlayer[] | undefined = undefined;
 	page = 0;
-	constructor(private model: Model) {
-	}
+	constructor(private model: Model, private modalService: BsModalService) {}
+
 	ngOnInit() {
 		const account = this.account!;
 		this.sites = account.sites && account.sites.map(toSocialSiteInfo);
@@ -67,7 +72,7 @@ export class Account implements OnInit, OnDestroy {
 		return this.model.account;
 	}
 	get supporter() {
-		return this.model.supporter?.actualLevel;
+		return this.model.supporter;
 	}
 	get showSupporter() {
 		return isSupporterOrPastSupporter(this.account);
@@ -102,8 +107,8 @@ export class Account implements OnInit, OnDestroy {
 				.then(() => this.accountSaved = true);
 		}
 	}
-	removeSite(site: SocialSiteInfo) {
-		if (confirm('Are you sure you want to remove this social account ?')) {
+	async removeSite(site: SocialSiteInfo) {
+		if (await customConfirm(this.modalService, 'Are you sure you want to remove this social account?')) {
 			this.removingSite = true;
 			this.resetAllMessages();
 			this.model.removeSite(site.id)
@@ -132,4 +137,5 @@ export class Account implements OnInit, OnDestroy {
 	getLang(index: number) {
 		return definedLocalization.get(index);
 	}
+
 }

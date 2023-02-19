@@ -1,5 +1,7 @@
 import { Component } from '@angular/core';
 import { Model } from '../../services/model';
+import * as lang from '../../../client/localization/langSupporter';
+import { definedLocalization } from '../../../client/gameUtils';
 
 @Component({
 	selector: 'support-button',
@@ -7,9 +9,14 @@ import { Model } from '../../services/model';
 	styleUrls: ['support-button.scss'],
 })
 export class SupportButton {
-	constructor(private model: Model) {
-	}
+	readonly lang = lang;
+
+	constructor(private model: Model) {	}
 	get supporter() {
 		return this.model.supporter;
+	}
+
+	getLang(index: number) {
+		return definedLocalization.get(index);
 	}
 }

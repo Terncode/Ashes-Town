@@ -1,17 +1,20 @@
 ng-template(#tooltip)
 	.character-tooltip(style="position: relative")
-		character-preview([pony]="ponyInfo" [passive]="true")
+		.state(*ngIf="state && ponyInfo") 
+			div(*ngFor="let data of stateData")
+				.entity-box(*ngIf="data.hold")
+					.entity-info-text
+						.entity-info-text-escape 
+							.entity-info-text-inner #[b {{data.server}}]: {{data.hold}}
+					entity-box(*ngIf="getEntityType(data.hold)" [type]="getEntityType(data.hold)" resize="1.5" [size]="40" background="#90ee90")
+		character-preview([pony]="ponyInfo" [passive]="true" [renderCm]="true")
 		.character-tooltip-indicator(*ngIf="isBadCM") &bull;
 		.character-tooltip-date
 			from-now([time]="pony?.lastUsed")
 			span.ml-1(*ngIf="pony?.deleted") [deleted]
-	.state(*ngIf="state") 
-		div(*ngFor="let data of stateData")
-			span(*ngIf="data.hold")
-				b {{data.server}}:
-				| {{data.hold}}
 
 span.cursor-pointer.badge(
-	[ngClass]="labelClass" [class.deleted]="pony?.deleted" [class.badge-highlight]="highlight" (click)="click()"
-	[tooltip]="tooltip" (onShown)="onShown()" containerClass="tooltip-pony")
+	[ngClass]="labelClass" [class.deleted]="pony?.deleted" [class.badge-highlight]="highlight" [routerLink]="routerLink"
+	[tooltip]="tooltip" [placement]="popoverPlacement || 'top'" [adaptivePosition]="adaptivePosition ?? true"
+	 (onShown)="onShown()" containerClass="tooltip-pony")
 	| {{pony?.name || '...'}}

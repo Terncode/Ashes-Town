@@ -1,5 +1,5 @@
 import * as Promise from 'bluebird';
-import { Model } from 'mongoose';
+import { FilterQuery, Model } from 'mongoose';
 import { remove, noop } from 'lodash';
 import { ITEM_LIMIT, LiveResponse, BaseValues } from '../common/adminInterfaces';
 import { MINUTE } from '../common/constants';
@@ -22,10 +22,11 @@ interface DeletedId {
 	id: string;
 }
 
-interface LiveEndPointConfig<T extends Doc> {
+export interface LiveEndPointConfig<T extends Doc> {
 	model: Model<T>;
 	fields: string[];
 	fix?: boolean;
+	query?: FilterQuery<T>,
 	encode: (items: T[], base: BaseValues) => any[][];
 	beforeDelete?: (item: T) => any;
 	afterDelete?: (item: T) => any;
@@ -34,7 +35,7 @@ interface LiveEndPointConfig<T extends Doc> {
 }
 
 export function createLiveEndPoint<T extends Doc>(
-	{ model, fields, encode, beforeDelete, afterDelete, beforeAssign, afterAssign, fix = false }: LiveEndPointConfig<T>
+	{ model, fields, encode, beforeDelete, afterDelete, beforeAssign, afterAssign, fix = false, query = {}}: LiveEndPointConfig<T>
 ): LiveEndPoint {
 	const removedItems: DeletedId[] = [];
 	let fixing = false;
@@ -75,7 +76,7 @@ export function createLiveEndPoint<T extends Doc>(
 	}
 
 	function findItems(from: Date): Promise<T[]> {
-		return Promise.resolve(model.find({ updatedAt: { $gt: from } } as any, fields.join(' '))
+		return Promise.resolve(model.find({ ...query, updatedAt: { $gt: from } } as any, fields.join(' '))
 			// .sort([['updatedAt', 1], ['id', 1]])
 			.sort({ updatedAt: 1 })
 			.limit(ITEM_LIMIT + 1)
@@ -84,7 +85,7 @@ export function createLiveEndPoint<T extends Doc>(
 	}
 
 	function findItemsExact(date: Date): Promise<T[]> {
-		return Promise.resolve(model.find({ updatedAt: date } as any, fields.join(' '))
+		return Promise.resolve(model.find({ ...query, updatedAt: date } as any, fields.join(' '))
 			.lean()
 			.exec() as any);
 	}

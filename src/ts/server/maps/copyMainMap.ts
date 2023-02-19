@@ -45,7 +45,7 @@ import { createTestHealthNPC } from '../npc/npcUtils/healthTestAi';
 import { createDummyAI } from '../npc/npcUtils/dummyAI';
 import { PathFinder } from '../npc/npcUtils/pathFinder';
 import { createFollowNpc } from '../npc/npcUtils/followAI';
-import { getNextToyOrExtra } from '../toys';
+import { getNextToyOrExtra } from '../toysServer';
 import { encodeIntractableInterface, INTERACTION_CLOSE } from '../../common/encoders/interactableEncoder';
 import { createNpc } from '../npc/npcUtils/npcUtils';
 import { decodeIntractableInterface } from '../../common/encoders/interactableDecoder';
