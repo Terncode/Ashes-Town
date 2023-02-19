@@ -1,6 +1,6 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { lastValueFrom, Observable } from 'rxjs';
-import { Point, Rect, Entity, Dict, Holiday, Season } from './interfaces';
+import { Point, Rect, Entity, Dict, Holiday, Season, SupporterDict } from './interfaces';
 import { tileWidth, tileHeight, SECOND, MINUTE, HOUR, DAY } from './constants';
 import { ACCESS_ERROR, NOT_FOUND_ERROR, OFFLINE_ERROR, PROTECTION_ERROR } from './errors';
 import * as moment from 'moment';
@@ -658,6 +658,16 @@ export function getXandYFromDegrees(degrees: number, radius: number) {
 	return point(x, y);
 }
 
+export function isNullUndefined(value: any): value is null | undefined {
+	return (value === null || value === undefined);
+}
+
+export function getSupData<T>(data: SupporterDict<T>, level?: number): T {
+	if (level !== undefined && level !== null) {
+		return data[level] || data.default;
+	}
+	return data.default;
+}
 
 export function isErrorAlike(errorQuestionMark: unknown): errorQuestionMark is { message: string, stack?: string } {
 	if (errorQuestionMark && typeof errorQuestionMark === 'object') {
@@ -678,4 +688,21 @@ export function shuffle<A = any>(array: A[]) {
 // Does not mutate the array
 export function shuffleSafe<A = any>(array: A[]) {
 	return shuffle([...array]);
+}
+
+// This function mutates array
+export function deduplicateInPlace<A = any>(array: A[]): A[] {
+	const monitoringSet = new Set<A>();
+	const removes: A[] = [];
+	for (let index = 0; index < array.length; index++) {
+		const element = array[index];
+		if (monitoringSet.has(element)) {
+			removes.push(element);
+		}
+		monitoringSet.add(element);
+	}
+	for (const remove of removes) {
+		removeItem(array, remove);
+	}
+	return array;
 }

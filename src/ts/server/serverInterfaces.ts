@@ -3,7 +3,7 @@ import { ClientActions } from '../client/clientActions';
 import {
 	Entity, ServerFlags, AccountSettings, NotificationFlags, Expression, Camera, SayData, Region, TileUpdate,
 	Rect, IMap, MapType, TileType, MapState, UpdateFlags, Action, EntityOrPonyOptions, EntityPlayerState, MapFlags,
-	HistoryActionResult, WallType, Point, Pony, Holiday, Season, CreateEntityMethod, RoleState, Trade, InventoryObject, SupporterData, PonyOptions, NPCOptions
+	HistoryActionResult, WallType, Point, Pony, Holiday, Season, CreateEntityMethod, RoleState, Trade, InventoryObject, PonyOptions, NPCOptions
 } from '../common/interfaces';
 import { IAccount, ICharacter, ID, UpdateAccount } from './db';
 import { AccountUpdate, CharacterState, GameServerSettings, OriginInfo, Suspicious } from '../common/adminInterfaces';
@@ -38,7 +38,8 @@ export type AuditLogAction = 'Ban' | 'UnBan' | 'Kick' | 'KickAll' | 'Inventory u
 	'Remove all origins for accounts' | 'Add origin' | 'Add email' | 'Remove email' |
 	'Remove ignore' | 'Add ignore' | 'Set state' | 'Add friend' | 'Remove friend' | 'Reset supporter' | 'Supporter update' |
 	'Flags' | 'Mute' | 'Unmute' | 'Merge accounts' | 'Unmerge accounts' | 'Counter update' | 'Set note' | 'Set alert' |
-	'Timeout account' | 'sign-out' | 'Toy unlocks' | 'Unhide' | 'Character state update';
+	'Unhide' | 'Toy unlocks' | 'Character state update' |
+	'Timeout account' | 'sign-out' | 'Reset admin stats';
 
 export interface Reporter {
 	info(message: string, desc?: string): void;
@@ -219,7 +220,7 @@ export interface IClient extends ClientActions, ClientExtensions {
 	mod: RoleState;
 	shadowed: boolean;
 	frozen: boolean;
-	supporterData?: SupporterData;
+	supporter?: number;
 	pony: ServerEntity;
 	regions: ServerRegion[];
 	map: ServerMap;
@@ -460,3 +461,4 @@ export interface ActivePickable extends ActiveIntractableInterface {
 	message?: number | string;
 	onInteract?: (event: ITradeEvent) => void;
 }
+

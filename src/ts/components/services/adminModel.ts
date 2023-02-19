@@ -6,9 +6,9 @@ import { clamp, fromNow, includes, pushUniq, removeItem } from '../../common/uti
 import { DAY, MINUTE, SECOND } from '../../common/constants';
 import { AccountData, AccountCounters, InventoryObject } from '../../common/interfaces';
 import {
-	Account, Auth, Character, Origin, OriginInfo, NMMEvent, AdminState, UpdateOrigin, AccountFlags, IAdminServerActions,
-	FindPonyQuery, AuthUpdate, ItemCounts, SupporterFlags, GameServerSettings, Settings,
-	AccountState, MergeAccountData, FindAccountQuery, ClearOrignsOptions, OriginInfoBase, PonyIdDateName, Stats, BaseValues, ModsEventTypes as ModEventTypes, WorldPerfStats, CharacterStateEx,
+	Account, Auth, Character, Origin, OriginInfo, AdminState, UpdateOrigin, AccountFlags, IAdminServerActions,
+	FindPonyQuery, AuthUpdate, ItemCounts, GameServerSettings, Settings,
+	AccountState, MergeAccountData, FindAccountQuery, ClearOrignsOptions, OriginInfoBase, PonyIdDateName, Stats, BaseValues, ModsEventTypes as ModEventTypes, WorldPerfStats, SupporterFlags, NMMEvent, CharacterStateEx,
 } from '../../common/adminInterfaces';
 import { ClientAdminActions } from '../../client/clientAdminActions';
 import { LiveCollection, Options as LiveCollectionOptions } from './liveCollection';
@@ -659,8 +659,8 @@ export class AdminModel {
 	setAccountFlags(accountId: string, flags: AccountFlags) {
 		return this.checkError(this.server.updateAccount(accountId, { flags }));
 	}
-	setSupporterFlags(accountId: string, supporter: SupporterFlags) {
-		return this.checkError(this.server.updateAccount(accountId, { supporter }));
+	setSupporterFlags(accountId: string, supporterFlags: SupporterFlags) {
+		return this.checkError(this.server.updateAccount(accountId, { supporterFlags }));
 	}
 	setAccountBanField(accountId: string, field: string, value: number) {
 		return this.checkError(this.server.updateAccount(accountId, { [field]: value }, banMessage(field, value)));
@@ -983,6 +983,14 @@ export class AdminModel {
 	}
 	getWorldPerfStats(server: string) {
 		return this.server.getWorldPerfStats(server)
+			.catch(this.handleError);
+	}
+	getAdminStats() {
+		return this.server.getAdminStats()
+			.catch(this.handleError);
+	}
+	resetAdminStats() {
+		return this.server.resetAdminStats()
 			.catch(this.handleError);
 	}
 	teleportTo(accountId: string) {

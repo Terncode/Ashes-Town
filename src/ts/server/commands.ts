@@ -31,7 +31,7 @@ import {
 	findEntities, loadMapFromFile, saveMapToFile, saveEntitiesToFile, getSizeOfMap,
 	saveMapToFileBinaryAlt, saveRegionCollider, saveMap, loadMap, isPrivateMap, getWallsCount, setMapLimits
 } from './serverMap';
-import { tileWidth, tileHeight, MAX_DRUNK, MAX_GHOSTING, MAX_HEALTH, } from '../common/constants';
+import { tileWidth, tileHeight, MAX_DRUNK, MAX_GHOSTING, SupporterTier, MAX_HEALTH, } from '../common/constants';
 import { PartyService } from './services/party';
 import { getRegionGlobal } from '../common/worldMap';
 import { swapCharacter } from './characterUtils';
@@ -73,7 +73,7 @@ export interface Command {
 function hasRoleNull(client: IClient, role: string) {
 	if (!role || hasRole(client.account, role))
 		return true;
-	const supporterLevel = client.supporterData?.actualLevel || 0;
+	const supporterLevel = client.supporter ?? -0xF;
 
 	return (role === 'sup1' && (supporterLevel >= 1 || client.mod)) ||
 		(role === 'sup2' && (supporterLevel >= 2 || client.mod)) ||
@@ -820,9 +820,9 @@ export function createCommands(world: World): Command[] {
 			}
 		}),
 
-		command(['weather'], '/weather <none | rain | radstorm | autumnwind | fog | snow | blizzard> - set island weather', '', ({ }, client, message) => {
-			if (!client.mod && (client.supporterData?.actualLevel || 0) < 2) {
-				saySystem(client, 'Invalid command');
+		command(['weather'], '/weather <none | rain | radstorm | autumnwind | fog> - set island weather', '', ({ }, client, message) => {
+			if (!client.mod && (client.supporter ?? -0xF) <= SupporterTier.SupporterTier1) {
+				saySystem(client, 'This command is only available for supporters with tier 2 or heigher!');
 				return;
 			}
 			const weather = parseWeather(message);

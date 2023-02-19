@@ -2,10 +2,10 @@ import { Component, OnInit, OnDestroy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { chunk, debounce, remove, uniq } from 'lodash';
 import {
-	Account, NMMEvent, Auth, ROLES, Character, MergeInfo, MergeAccountData, SupporterInvite, accountFlags,
-	OriginInfoBase, DuplicateResult, AroundEntry, LogEntry, AccountParty
+	Account, Auth, ROLES, Character, MergeInfo, MergeAccountData, SupporterInvite, accountFlags,
+	OriginInfoBase, DuplicateResult, AroundEntry, LogEntry, AccountParty, NMMEvent
 } from '../../../common/adminInterfaces';
-import { compareByName, createSupporterChanges, SupporterChange, getTranslationUrl, getAge } from '../../../common/adminUtils';
+import { compareByName, createSupporterChanges, SupporterChange, getTranslationUrl, getAge, supporterData } from '../../../common/adminUtils';
 import { hasRole } from '../../../common/accountUtils';
 import { AdminModel } from '../../services/adminModel';
 import {
@@ -14,10 +14,10 @@ import {
 	faDatabase, faCopy, faCalendar, faExclamationCircle, faPlus, faMinus, faGlasses, faLock, faUnlock, faUserMinus,
 	faEyeSlash, faEraser, faSortAmountUp
 } from '../../../client/icons';
-import { flagsToString, includes, flatten, removeItem, writeClipboard, cloneDeep } from '../../../common/utils';
+import { flagsToString, includes, flatten, removeItem, writeClipboard, cloneDeep, isNullUndefined, getSupData } from '../../../common/utils';
 import { CreateInventoryItem, Subscription, ToyButtonAction } from '../../../common/interfaces';
 import { showTextInNewTab } from '../../../client/htmlUtils';
-import { INVENTORY_ROW_SIZE, MIN_ADULT_AGE, SECOND, SUPPORTED_INV_ROWS } from '../../../common/constants';
+import { INVENTORY_ROW_SIZE, MIN_ADULT_AGE, SECOND, SUPPORTED_INV_ROWS, SupporterTier } from '../../../common/constants';
 import { InventoryItem, InventoryObject } from '../../../common/interfaces';
 import { emptyInventory, getInventoryItemById, inventoryItems, isOverStack, sortInventory } from '../../../common/inventory';
 import { getItemButton, getMaxDurability, toyButtonAction } from '../../../client/buttonActions';
@@ -50,7 +50,7 @@ interface ToyObj {
 	styleUrls: ['admin-account-details.scss'],
 })
 export class AdminAccountDetails implements OnInit, OnDestroy {
-	readonly maxSlots = INVENTORY_ROW_SIZE + (INVENTORY_ROW_SIZE * SUPPORTED_INV_ROWS.supporter3);
+	readonly maxSlots = INVENTORY_ROW_SIZE + (INVENTORY_ROW_SIZE * getSupData(SUPPORTED_INV_ROWS, SupporterTier.SupporterTier3));
 	readonly cogIcon = faCog;
 	readonly syncIcon = faSync;
 	readonly clearInvIcon = faEraser;
@@ -209,7 +209,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 		this.accountSubscription && this.accountSubscription.unsubscribe();
 		this.originsSubscription && this.originsSubscription.unsubscribe();
 	}
-	refresh() {
+	refresh = () => {
 		const account = this.account;
 
 		this.ponyNames = [];
@@ -474,7 +474,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 	}
 	addSlot() {
 		if (this.inventory) {
-			const max = INVENTORY_ROW_SIZE + (INVENTORY_ROW_SIZE * SUPPORTED_INV_ROWS.supporter3);
+			const max = INVENTORY_ROW_SIZE + (INVENTORY_ROW_SIZE * getSupData(SUPPORTED_INV_ROWS, SupporterTier.SupporterTier3));
 			if (this.inventory.items.length >= max) {
 				customAlert(this.modal, 'Max numbers of slots exceeded');
 			} else {
@@ -1028,6 +1028,10 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 		this.genRows();
 	}
 
+	get supporterLevel() {
+		const lvl = this.account && supporterData(this.account);
+		return isNullUndefined(lvl) ? 'none' : lvl;
+	}
 }
 
 function stringifyItems(items: (InventoryItem | null)[]) {

@@ -1,16 +1,15 @@
 import * as moment from 'moment';
 import { escape, escapeRegExp, startsWith, range, uniq, compact } from 'lodash';
-import { fromNow, toInt, hasFlag, compareDates, removeItem, includes } from './utils';
+import { fromNow, toInt, hasFlag, compareDates, removeItem, includes, isNullUndefined } from './utils';
 import { DAY } from './constants';
 import {
-	Account, OriginInfo, Document, OriginRef, SupporterFlags, BannedMuted, AccountBase, LogEntry,
-	DuplicateResult, DuplicateBase, Duplicate, Auth, MergeInfo, NMMEvent, ModsEventTypes
+	Account, OriginInfo, Document, OriginRef, BannedMuted, AccountBase, LogEntry,
+	DuplicateResult, DuplicateBase, Duplicate, Auth, MergeInfo, SupporterFlags, NMMEvent, ModsEventTypes
 } from './adminInterfaces';
 import { hasRole } from './accountUtils';
 import { filterBadWordsPartial } from './swears';
 import { faPlusCircle, faClock, faMinusCircle, faCaretSquareUp, faCaretSquareDown } from '../client/icons';
 import { element, textNode } from '../client/htmlUtils';
-import { SupporterData } from './interfaces';
 import { Router } from '@angular/router';
 
 interface UpdatedAt {
@@ -307,7 +306,7 @@ export function createFilter2(showOnly: string): ((account: Account) => boolean)
 	} else if (showOnly === 'notes') {
 		return i => !!i.note;
 	} else if (showOnly === 'supporters') {
-		return i => !!(i.supporterTier || i.supporter || i.supporterDeclinedSince);
+		return i => !!(i.supporterLevel || i.supporterFlags || i.supporterDeclinedSince);
 	} else {
 		return undefined;
 	}
@@ -415,27 +414,30 @@ export function duplicatesCollector(duplicates: string[]) {
 	};
 }
 
-export function storedSupporterLevel(account: AccountBase<any>) {
-	return (account.supporterTier! & 0xf);
+export function getAccSupporterLevel(account: AccountBase<any>) {
+	return isNullUndefined(account.supporterLevel) ? undefined : (account.supporterLevel! & 0xf);
 }
 
-export function supporterData(account: AccountBase<any>): SupporterData | undefined {
-	const flags = account.supporter!;
+export function getFlagSupporterLevel(flags: number) {
+	const flagsSupporter = (flags & 0xf) - 1;
+	return flagsSupporter === -1 ? undefined : flagsSupporter;
+}
+
+export function supporterData(account: AccountBase<any>): number | undefined {
+	const flags = account.supporterFlags!;
 	const ignore = hasFlag(flags, SupporterFlags.IgnoreSupporterLevel);
-	const levelSupporter = storedSupporterLevel(account);
-	const flagsSupporter = flags & 0xf;
-	const level = Math.max(ignore ? 0 : levelSupporter, flagsSupporter);
-	if (level === 0) {
+	const levelSupporter = getAccSupporterLevel(account);
+	const flagsSupporter = (flags & 0xf) - 1;
+
+	const level = Math.max(ignore ? 0 : levelSupporter ?? -0xF, flagsSupporter === -1 ? -0xF : flagsSupporter);
+	if (level === -0xF) {
 		return undefined;
 	}
-	return {
-		level,
-		actualLevel: level - 1,
-	};
+	return level;
 }
 
 export function isPastSupporter(account: AccountBase<any>) {
-	const flags = account.supporter!;
+	const flags = account.supporterFlags!;
 	return (hasFlag(flags, SupporterFlags.PastSupporter) || hasFlag(flags, SupporterFlags.ForcePastSupporter)) &&
 		!hasFlag(flags, SupporterFlags.IgnorePastSupporter);
 }

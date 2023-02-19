@@ -6,15 +6,16 @@ import * as entities from '../common/entities';
 import { isShadowed, isMuted, supporterData } from '../common/adminUtils';
 import { getCapsCounterClient, handlePromiseDefault, setCapsCounterClient } from './serverUtils';
 import {
-	removeItem, hasFlag, distance, toInt, includes, containsPointWitBorder, distanceXY, setFlag, invalidEnum, delay
+	removeItem, hasFlag, distance, toInt, includes, containsPointWitBorder, distanceXY, setFlag, invalidEnum, getSupData, delay
 } from '../common/utils';
 import { CharacterState, ServerConfig, AccountState, CharacterStateFlags, GameServerSettings } from '../common/adminInterfaces';
 import {
 	EntityState, Expression, PonyOptions, Action, ExpressionExtra, Eye, Muzzle, getMuzzleOpenness,
-	isExpressionAction, EntityPlayerState, UpdateFlags, InteractAction, Rect, HistoryActionResult, MapFlags, MapLimits, MessageType, InventoryObject, WeaponDescriptionMelee
+	isExpressionAction, EntityPlayerState, UpdateFlags, InteractAction, Rect, HistoryActionResult, MapFlags, MessageType, InventoryObject,
+	SupporterDict, WeaponDescriptionMelee
 } from '../common/interfaces';
 import { encodeExpression, EMPTY_EXPRESSION, decodeExpression } from '../common/encoders/expressionEncoder';
-import { EXPRESSION_TIMEOUT, DAY, FLY_DELAY, SECOND, PONY_TYPE, MAX_DRUNK, MAP_LOAD_SAVE_TIMEOUT, PARTY_MAP_HOUSE_LIMITS, FREE_ITEMS_COOLDOWN, MAX_HEALTH, KILL_DISTANCE } from '../common/constants';
+import { EXPRESSION_TIMEOUT, DAY, FLY_DELAY, SECOND, PONY_TYPE, MAX_DRUNK, MAP_LOAD_SAVE_TIMEOUT, PARTY_MAP_HOUSE_LIMITS, FREE_ITEMS_COOLDOWN, MAX_HEALTH, KILL_DISTANCE, SupporterTier } from '../common/constants';
 import { World } from './world';
 import { centerCameraOn, createCamera } from '../common/camera';
 import { findEntitiesInBounds, isMapEditCooled, addMapEditCooldown } from './serverMap';
@@ -122,7 +123,7 @@ export function createClient(
 	client.friends = new Set(friends);
 	client.friendsCRC = undefined;
 	client.accountSettings = { ...account.settings };
-	client.supporterData = supporterData(account);
+	client.supporter = supporterData(account);
 	client.mod = getModState(account);
 	client.localization = new DefinedLocalization(client.accountSettings.language || client);
 
@@ -1765,63 +1766,42 @@ export function isValidMapForEditing(map: ServerMap, client: IClient, checkTimeo
 	return true;
 }
 
-export function generateLimitMessage(client: IClient, { base, supporter1, supporter2, supporter3 }: MapLimits ) {
-	const sup = client.supporterData?.actualLevel || 0;
+export function generateLimitMessage(client: IClient, dict: SupporterDict<number> ) {
+	const sup = client.supporter;
+
 	return [
 		`-------------------`,
-		`base: ${base}${!sup ? ' (*)' : ''}`,
-		`supporter 1: ${supporter1}${sup === 1 ? ' (*)' : ''}`,
-		`supporter 2: ${supporter2}${sup === 2 ? ' (*)' : ''}`,
-		`supporter 3: ${supporter3}${sup === 3 ? ' (*)' : ''}`,
+		`base: ${dict.default}${!sup ? ' (*)' : ''}`,
+		`supporter 1: ${dict[SupporterTier.SupporterTier1]}${sup === SupporterTier.SupporterTier1 ? ' (*)' : ''}`,
+		`supporter 2: ${dict[SupporterTier.SupporterTier2]}${sup === SupporterTier.SupporterTier2 ? ' (*)' : ''}`,
+		`supporter 3: ${dict[SupporterTier.SupporterTier3]}${sup === SupporterTier.SupporterTier3 ? ' (*)' : ''}`,
 	].join('\n');
 }
 
-
 export function mapEditableObjectLimit(map: ServerMap, client: IClient) {
-	const sup = client.supporterData?.actualLevel || 0;
-
 	const limits = getMapObjectLimit(map.id);
-	if (!limits) return undefined;
+	if (!limits)
+		return undefined;
 
-	switch (sup) {
-		case 1:
-			return limits.supporter1;
-		case 2:
-			return limits.supporter2;
-		case 3:
-			return limits.supporter3;
-	}
-
-	return limits.base;
+	return getSupData(limits, client.supporter);
 }
 
 export function mapEditableWallLimit(map: ServerMap, client: IClient) {
-	const sup = client.supporterData?.actualLevel || 0;
-
 	const limits = getMapWallLimit(map.id);
-	if (!limits) return undefined;
-
-	switch (sup) {
-		case 1:
-			return limits.supporter1;
-		case 2:
-			return limits.supporter2;
-		case 3:
-			return limits.supporter3;
-	}
-
-	return limits.base;
+	if (!limits)
+		return undefined;
+	return getSupData(limits, client.supporter);
 }
 
 
-export function getMapObjectLimit(mapId: string): MapLimits | undefined {
+export function getMapObjectLimit(mapId: string): SupporterDict<number> | undefined {
 	if (mapId === 'house' || mapId === 'house2') {
 		return PARTY_MAP_HOUSE_LIMITS;
 	}
 	return undefined;
 }
 
-export function getMapWallLimit(_mapId: string): MapLimits | undefined {
+export function getMapWallLimit(_mapId: string): SupporterDict<number> | undefined {
 	// if (mapId === 'island') {
 	// 	return PARTY_MAP_ISLAND_LIMITS;
 	// }
@@ -1898,7 +1878,7 @@ export function createClientInventory(client: IClient, inventoriesHandler: Inven
 			const inv = inventoriesHandler.getClientInventory(client);
 			client.syncInventory(encodeInventory(inv));
 		},
-		size: () => getInventorySlotsCount(client.supporterData),
+		size: () => getInventorySlotsCount(client.supporter),
 	};
 }
 

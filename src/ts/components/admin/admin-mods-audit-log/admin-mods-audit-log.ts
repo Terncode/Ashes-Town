@@ -65,7 +65,10 @@ const auditLogActions: AuditOptions[] = [
 	'Timeout account',
 	'Toy unlocks',
 	'Unhide',
+	'Character state update',
+	'Reset admin stats',
 ];
+
 @Component({
 	selector: 'admin-mods-audit-log',
 	templateUrl: 'admin-mods-audit-log.pug',

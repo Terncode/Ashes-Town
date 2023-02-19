@@ -1,11 +1,11 @@
-import { InvAction, InventoryItem, CreateEntityMethod, CreateInventoryItem, InventoryItemFlags, InvItemDes, DrawableInstructions, InventoryObject, SupporterData } from './interfaces';
+import { InvAction, InventoryItem, CreateEntityMethod, CreateInventoryItem, InventoryItemFlags, InvItemDes, DrawableInstructions, InventoryObject } from './interfaces';
 import * as sprites from '../generated/sprites';
 import * as entities from '../common/entities';
 import { getEntityTypeName } from '../common/entities';
 import { INVENTORY_ROW_SIZE, INV_DEFAULT_STACK, SUPPORTED_INV_ROWS } from './constants';
 import { definedLocalization } from '../client/gameUtils';
 import { LocalizedText } from './localization';
-import { repeat } from './utils';
+import { getSupData, repeat } from './utils';
 
 export const inventoryItems = new Map<string, CreateInventoryItem>();
 export const inventoryItemsHash = new Map<number, CreateInventoryItem>();
@@ -243,17 +243,8 @@ export function canAddItemToInventory(inventoryItem: InventoryItem, inventory: I
 	return false;
 }
 
-export function getInventorySlotsCount(supporterData?: SupporterData) {
-	if (supporterData) {
-		switch (supporterData.actualLevel) {
-			case 1: return INVENTORY_ROW_SIZE + (INVENTORY_ROW_SIZE * SUPPORTED_INV_ROWS.supporter1);
-			case 2: return INVENTORY_ROW_SIZE + (INVENTORY_ROW_SIZE * SUPPORTED_INV_ROWS.supporter2);
-			case 3: return INVENTORY_ROW_SIZE + (INVENTORY_ROW_SIZE * SUPPORTED_INV_ROWS.supporter3);
-			default:
-				break;
-		}
-	}
-	return INVENTORY_ROW_SIZE + (INVENTORY_ROW_SIZE * SUPPORTED_INV_ROWS.default);
+export function getInventorySlotsCount(level?: number) {
+	return INVENTORY_ROW_SIZE + (INVENTORY_ROW_SIZE * getSupData(SUPPORTED_INV_ROWS, level));
 }
 
 export function getItemFromHoldable(entityType: CreateEntityMethod['type']): CreateInventoryItem | undefined {

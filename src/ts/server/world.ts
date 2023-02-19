@@ -3,7 +3,7 @@ import { compact } from 'lodash';
 import {
 	TileType, WorldState, Season, Holiday, WorldStateFlags, LeaveReason, NotificationFlags, UpdateFlags, Action, counterNow, Weather, WallType, Rect
 } from '../common/interfaces';
-import { distance, clamp, randomPoint, includes, fromNow, attachDebugMethod, } from '../common/utils';
+import { distance, clamp, randomPoint, includes, fromNow, attachDebugMethod, isNullUndefined } from '../common/utils';
 import { HOUR_LENGTH, DAY_LENGTH } from '../common/timeUtils';
 import {
 	AFK_TIMEOUT, MAP_DISCARD_TIMEOUT, JOINS_PER_UPDATE, REMOVE_INTERVAL, REMOVE_TIMEOUT,
@@ -19,7 +19,7 @@ import { PartyService } from './services/party';
 import { NotificationService } from './services/notification';
 import { AroundEntry, ServerLiveSettings, ServerConfig, AccountParty } from '../common/adminInterfaces';
 import { fixPosition, updateEntity, pushRemoveEntityToClient, pushUpdateEntityToClient, pushUpdateEntity } from './entityUtils';
-import { isBanned, isShadowed } from '../common/adminUtils';
+import { isBanned, isShadowed, supporterData } from '../common/adminUtils';
 import {
 	createAndUpdateCharacterState, setEntityExpression, reloadFriends, updateEntityPlayerState, resetClientUpdates,
 	isMutedOrShadowed, decreasesDrunk, applyDrunkExpression, bindMapUndoRedo, setDrunkAndState, removeMintAltEffect, addMintAltEffect, removeTheFence, killPlayer
@@ -69,6 +69,7 @@ import { AIcontroller } from './controllers/aiController';
 import { PlayerTradeService } from './services/playerTradeService';
 import { ClientsMapper } from './serverUtils';
 import { WeatherController } from './controllers';
+import { saySystem } from './chat';
 
 interface MapSwitch {
 	map: ServerMap;
@@ -712,15 +713,8 @@ export class World {
 		return { totalUpdates, reusedUpdates };
 	}
 	private getClientAfkTimeout(client: IClient) {
-		if (client.supporterData) {
-			switch (client.supporterData.actualLevel) {
-				case 1:
-					return AFK_TIMEOUT.Sup1;
-				case 2:
-					return AFK_TIMEOUT.Sup2;
-				case 3:
-					return AFK_TIMEOUT.Sup3;
-			}
+		if (client.supporter !== undefined) {
+			return AFK_TIMEOUT[client.supporter] || AFK_TIMEOUT.default;
 		}
 		return AFK_TIMEOUT.default;
 	}
@@ -1074,6 +1068,22 @@ export class World {
 
 		const money = client.account && client.account.state && client.account.state.caps ? client.account.state.caps : 0;
 		client.actionParam(-1, Action.MoneyUpdate, money);
+		const sup = supporterData(newAccount);
+		if (client.account && sup !== client.supporter) {
+			const prev = client.supporter;
+			client.supporter = sup;
+			if (isNullUndefined(prev)) {
+				saySystem(client, `Supporter has been given to your account. Level ${sup}`);
+			} else if (isNullUndefined(sup)) {
+				saySystem(client, `Supporter has been removed from your account`);
+			} else if (prev > sup) {
+				saySystem(client, `Your supporter has been lowered from tier ${prev} to tier ${sup}`);
+			} else if (prev < sup) {
+				saySystem(client, `Your supporter has been increased from tier ${sup} to tier ${prev}`);
+			}
+			client.actionParam(-1, Action.SupportUpdate, sup);
+		}
+
 		if (shouldSendAcl) {
 			sendAcl(client);
 		}

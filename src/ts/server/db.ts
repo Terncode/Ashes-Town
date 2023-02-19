@@ -1,7 +1,7 @@
 import { model, Schema, Types, Document, Query } from 'mongoose';
 import {
-	TimestampsBase, NMMEventBase, CharacterBase, AccountBase, AuthBase, OriginBase, OriginInfoBase, CharacterState,
-	SupporterInviteBase, FriendRequestBase, HideRequestBase, MergeHideData
+	TimestampsBase, CharacterBase, AccountBase, AuthBase, OriginBase, OriginInfoBase, CharacterState,
+	SupporterInviteBase, FriendRequestBase, HideRequestBase, MergeHideData, NMMEventBase
 } from '../common/adminInterfaces';
 import { logger } from './logger';
 import { isAdmin } from '../common/accountUtils';
@@ -9,6 +9,10 @@ import { FriendData } from '../common/interfaces';
 import { replaceEmojis } from '../client/emoji';
 import { filterForbidden } from './characterUtils';
 import { filterName } from '../common/swears';
+import { globalReporter } from './reporter';
+import { MongoError } from 'mongodb';
+import { isErrorAlike } from '../common/utils';
+
 
 //set('debug', true); // debug mongoose
 
@@ -113,7 +117,10 @@ const accountSchema = new Schema({
 	settings: { type: Schema.Types.Mixed, default: () => ({}) },
 	counters: { type: Schema.Types.Mixed, default: () => ({}) },
 	inventory: {type: Schema.Types.Mixed },
-	supporter: Number,
+
+	supporterLevel : Number,
+	supporterFlags: Number,
+
 	supporterLog: [logEntry],
 	supporterTotal: Number,
 	supporterDeclinedSince: Date,
@@ -493,4 +500,21 @@ export async function removeHide(account: IAccount, hideId: string) {
 export async function removeHides(accountId: string, hideId: string) {
 	await HideRequest.deleteOne({ source: accountId, target: hideId }).exec();
 	await HideRequest.deleteOne({ source: hideId, target: accountId }).exec();
+}
+
+export function dbCatch() {
+	return (error: any) => {
+		if (isErrorAlike(error)) {
+			const errorObj = error as any;
+			if (errorObj instanceof MongoError) {
+				globalReporter.danger(errorObj.name, `${errorObj.code} ${errorObj.message}`);
+			} else if (errorObj instanceof Error || errorObj instanceof SyntaxError || errorObj instanceof RangeError) {
+				globalReporter.danger(errorObj.name, `${errorObj.message}\n${errorObj.stack}`);
+			} else {
+				globalReporter.danger(errorObj.name, `${errorObj.message}.\n${errorObj.stack}`);
+			}
+		} else {
+			globalReporter.danger('Unknown error', `Variable dump: ${JSON.stringify(error)}`);
+		}
+	};
 }

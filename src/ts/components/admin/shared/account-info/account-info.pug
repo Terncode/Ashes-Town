@@ -149,6 +149,10 @@ ng-template(#alertModal)
 					.btn-group.supporter-buttons
 						button.btn.btn-xs.btn-info([class.active]="isForcePastSupporter" (click)="toggleForcePastSupporter()") force
 						button.btn.btn-xs.btn-info([class.active]="isIgnorePastSupporter" (click)="toggleIgnorePastSupporter()") ignore
+			a.dropdown-item
+				.d-flex.justify-content-between
+					div
+						span((click)="resetSupporterFlags()") Reset supporter flags
 			.dropdown-divider
 			.dropdown-item.counter-item(*ngFor="let c of counters")
 				span.text-muted {{c.label}}:

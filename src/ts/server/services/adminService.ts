@@ -5,7 +5,7 @@ import * as db from '../db';
 import { LiveList } from './liveList';
 import { removeItem, includes, toInt, fromNow, attachDebugMethod } from '../../common/utils';
 import {
-	Account, Auth, Origin, OriginRef, OriginInfo, Character, ListListener, OriginInfoBase, NMMEvent, eventFields, PonyIdDateName, ServerConfig, ItemCounts
+	Account, Auth, Origin, OriginRef, OriginInfo, Character, ListListener, OriginInfoBase, eventFields, PonyIdDateName, ServerConfig, NMMEvent, ItemCounts
 } from '../../common/adminInterfaces';
 import {
 	addToMap, removeFromMap, emailName, getIdsFromNote, compareAccounts, compareOriginRefs, compareByName,
@@ -77,19 +77,19 @@ export class AdminService {
 		this.accounts = new LiveList<Account>(db.Account, {
 			fields: [
 				'_id', 'updatedAt', 'createdAt', 'lastVisit', 'name', 'birthdate', 'origins', 'ignores', 'emails', 'note',
-				'counters', 'mute', 'shadow', 'ban', 'flags', 'roles', 'characterCount', 'supporterTier', 'supporter',
+				'counters', 'mute', 'shadow', 'ban', 'flags', 'roles', 'characterCount', 'supporterLevel', 'supporterFlags',
 				'supporterDeclinedSince', 'lastBrowserId', 'noteUpdated', 'alert', 'birthyear'
 			],
 			clean: ({
 				_id, createdAt, updatedAt, lastVisit, name, birthdate, origins, ignoresCount, emails, note, counters, mute,
-				shadow, ban, flags, roles, characterCount, supporterTier, supporter, supporterDeclinedSince, auths, noteUpdated,
-				alert, birthyear,
+				shadow, ban, flags, roles, characterCount, supporterLevel, supporterFlags, supporterDeclinedSince, auths, noteUpdated,
+				alert, birthyear
 			}) =>
 				({
 					_id, createdAt, updatedAt, lastVisit, name, birthdate, origins, ignoresCount: toInt(ignoresCount),
 					emails, note, counters, mute, shadow, ban, flags: toInt(flags), roles, birthyear,
-					characterCount: toInt(characterCount), supporterTier: toInt(supporterTier), supporter: toInt(supporter),
-					supporterDeclinedSince, noteUpdated, alert,
+					characterCount: toInt(characterCount), supporterLevel, supporterFlags: toInt(supporterFlags),
+					supporterDeclinedSince, noteUpdated, alert
 				}),
 			fix: account => {
 				account._id = accountId(account._id);
@@ -155,12 +155,12 @@ export class AdminService {
 					oldAccount.alert = undefined;
 				}
 
-				if (newAccount.supporterTier === undefined) {
-					oldAccount.supporterTier = undefined;
+				if (newAccount.supporterLevel === undefined) {
+					oldAccount.supporterLevel = undefined;
 				}
 
-				if (newAccount.supporter === undefined) {
-					oldAccount.supporter = undefined;
+				if (newAccount.supporterFlags === undefined) {
+					oldAccount.supporterFlags = undefined;
 				}
 
 				this.updateOriginRefs(oldAccount);
@@ -189,7 +189,6 @@ export class AdminService {
 				this.auths.start();
 			},
 		});
-
 		this.origins = new LiveList<Origin>(db.Origin, {
 			fields: ['_id', 'updatedAt', 'ip', 'country', 'mute', 'shadow', 'ban'],
 			clean: ({ _id, updatedAt, ip, country, mute, shadow, ban, accounts }) =>

@@ -138,6 +138,7 @@ export {
 	faKeyboard,
 	faUnlock,
 	faSortAmountUp,
+	faBolt,
 } from '../generated/fa-icons';
 
 import {

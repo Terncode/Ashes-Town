@@ -1,6 +1,7 @@
+import { Types } from 'mongoose';
 import {
 	PonyInfo, AccountSettings, AccountData, PonyObject, AccountCounters, ServerFeatureFlags, Dict,
-	Subscription, InventoryObject, InventoryItem, SupporterTierFlags, PonyObjectState
+	Subscription, InventoryObject, InventoryItem, SupporterLevel, PonyObjectState
 } from './interfaces';
 import { Language } from './localization';
 import { symPonyInfo } from './symbols';
@@ -54,6 +55,7 @@ export interface GeneralSettings {
 	suspiciousSafeInstantMessages?: string;
 	suspiciousSafeInstantWholeMessages?: string;
 	suspiciousAuths?: string;
+
 }
 
 // NOTE: also update createLoginServerStatus()
@@ -363,16 +365,16 @@ export const accountFlags = [
 ];
 
 export const enum SupporterFlags {
-	None = 0, // 0                            0000000000
-	Supporter0 = 1, // 01                     0000000001
-	Supporter1 = 2, // 10                     0000000010
-	Supporter2 = 3, // 11                     0000000011
-	Supporter3 = 4, // 100                    0000000100
-	SupporterMask = 0x0007, // 7              0000000111
-	IgnoreSupporterLevel = 0x0080, // 128            0001000000
-	PastSupporter = 0x0100, // 265            0010000000
-	ForcePastSupporter = 0x0200, // 512       0100000000
-	IgnorePastSupporter = 0x0400, // 1024     1000000000
+	None = 0, // 0                            000000000000
+	Supporter0 = 1, // 01                     000000000001
+	Supporter1 = 2, // 10                     000000000010
+	Supporter2 = 3, // 11                     000000000011
+	Supporter3 = 4, // 100                    000000000100
+	SupporterMask = 0x0007, // 7              000000000111
+	IgnoreSupporterLevel = 0x0080, // 128            000001000000
+	PastSupporter = 0x0100, // 265            000010000000
+	ForcePastSupporter = 0x0200, // 512       000100000000
+	IgnorePastSupporter = 0x0400, // 1024     001000000000
 }
 
 export const supporterFlags = [
@@ -410,8 +412,10 @@ export interface AccountBase<ID> extends TimestampsBase, BannedMuted {
 	flags: AccountFlags;
 	counters?: AccountCounters;
 	characterCount: number;
-	supporterTier?: SupporterTierFlags;
-	supporter?: SupporterFlags;
+
+	supporterLevel?: SupporterLevel;
+	supporterFlags?: SupporterFlags
+
 	supporterLog?: LogEntry[];
 	supporterTotal?: number;
 	supporterDeclinedSince?: Date;
@@ -631,7 +635,7 @@ export interface AccountUpdate extends BannedMuted {
 	note?: string;
 	alert?: AccountAlert;
 	flags?: number;
-	supporter?: number;
+	supporterFlags?: number;
 }
 
 export interface BaseValues {
@@ -910,6 +914,14 @@ export type ModsEventTypes = 'Mod-Suspicious' | 'Mod-Report' | 'Mod-Other';
 
 export type EndPointEvents = 'events' | 'mods';
 
+export interface IAdminStats {
+	updates: number;
+}
+
+export interface IAdminStatus {
+	update: boolean;
+}
+
 export interface IAdminServerActions {
 	// subscribing
 	subscribe(model: ModelTypes, id: string): void;
@@ -1017,4 +1029,36 @@ export interface IAdminServerActions {
 	getServerTime(): Promise<{time: string, formatString: string }>;
 	getEntitiesMapping(): Promise<{ name: string, type: number }[]>
 
+	getAdminStats(): Promise<{adminStats: IAdminStats, adminStatus: IAdminStatus}>;
+	resetAdminStats(): Promise<void>;
 }
+
+
+/*
+	Polyfilled mongoose types.
+	Remove them on update mongoose update
+
+	https://github.com/Automattic/mongoose/blob/master/types/index.d.ts
+*/
+
+declare class NativeDate extends Date { }
+
+export type _LeanDocument<T> = {
+    [K in keyof T]: LeanDocumentElement<T[K]>;
+  };
+export type LeanDocument<T> = Omit<_LeanDocument<T>, Exclude<keyof Document, '_id' | 'id' | '__v'> | '$isSingleNested'>;
+
+export type LeanDocumentElement<T> =
+T extends unknown[] ? LeanArray<T> : // Array
+  T extends Document ? LeanDocument<T> : // Subdocument
+	T;
+export type LeanArray<T extends unknown[]> = T extends unknown[][] ? LeanArray<T[number]>[] : LeanType<T[number]>[];
+
+export type LeanType<T> =
+0 extends (1 & T) ? T : // any
+  T extends TreatAsPrimitives ? T : // primitives
+	T extends Types.Subdocument ? Omit<LeanDocument<T>, '$isSingleNested' | 'ownerDocument' | 'parent'> :
+	  LeanDocument<T>; // Documents and everything else
+
+export type actualPrimitives = string | boolean | number | bigint | symbol | null | undefined;
+export type TreatAsPrimitives = actualPrimitives | NativeDate | RegExp | symbol | Error | BigInt | Types.ObjectId;
