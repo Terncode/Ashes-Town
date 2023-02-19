@@ -33,15 +33,6 @@ export class AdminEvents extends BaseEventTable {
 			return items.filter(i => (i.desc && i.desc.toLowerCase().includes(search.toLowerCase()) || (i.message && i.message.toLowerCase().includes(search.toLowerCase()) )));
 		};
 	}
-	get isLowDiskSpace() {
-		return this.model.isLowDiskSpace;
-	}
-	get isLowMemory() {
-		return this.model.isLowMemory;
-	}
-	get isOldCertificate() {
-		return this.model.isOldCertificate;
-	}
 	openModal() {
 		this.eventModalRef = this.modalService.show(this.eventModal, { ignoreBackdropClick: true , initialState: 'events' as EventTypes });
 	}

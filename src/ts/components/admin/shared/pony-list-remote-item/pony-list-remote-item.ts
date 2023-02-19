@@ -20,8 +20,8 @@ export class PonyListRemoteItem {
 	@Input() popoverPlacement?: string;
 	@Input() adaptivePosition?: boolean;
 	constructor(private model: AdminModel, private modalService: BsModalService) {}
-	async remove(characterId: string) {
-		if (await customConfirm(this.modalService, 'Are you sure that you want to remove this pony?')) {
+	async remove(characterId?: string) {
+		if (characterId && await customConfirm(this.modalService, 'Are you sure that you want to remove this pony?')) {
 			this.model.removePony(characterId);
 		}
 	}

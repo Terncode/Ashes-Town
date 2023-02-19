@@ -104,6 +104,10 @@ import { KbdKeyMapped } from './kbd-key-mapped/kbd-key-mapped';
 import { KbdKeyMappedMultiple } from './kbd-key-mapped-multiple/kbd-key-mapped-multiple';
 import { KbdKeyAuto } from './kbd-key-auto/kbd-key-auto';
 import { Spoiler } from './spoiler/spoiler';
+import { AlertModalComponent } from '../../client/popups/alert';
+import { ConfirmModalComponent } from '../../client/popups/confirm';
+import { PromptModalComponent } from '../../client/popups/prompt';
+import { SmartNumberInput } from './smart-number-input/smart-number-input';
 
 const declarations = [
 	ActionBar,
@@ -200,6 +204,10 @@ const declarations = [
 	HealthBar,
 	Debugger,
 	Spoiler,
+	SmartNumberInput,
+	AlertModalComponent,
+	PromptModalComponent,
+	ConfirmModalComponent,
 ];
 
 @NgModule({
@@ -217,6 +225,11 @@ const declarations = [
 		// ScrollingModule,
 	],
 	declarations: declarations,
+	entryComponents: [
+		AlertModalComponent,
+		PromptModalComponent,
+		ConfirmModalComponent,
+	],
 	exports: [declarations, DragDropModule]
 })
 export class SharedModule {

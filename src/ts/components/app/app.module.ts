@@ -60,9 +60,6 @@ export const routes: Routes = [
 		Account,
 		Character,
 		EditorBox,
-		AlertModalComponent,
-		PromptModalComponent,
-		ConfirmModalComponent,
 	],
 	providers: [
 		{ provide: RollbarService, useFactory: rollbarFactory },

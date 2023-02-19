@@ -1,7 +1,6 @@
-
 span.mr-1
 	pony-info-remote(#info [ponyId]="ponyId" [highlight]="highlight(info.pony)" [popoverPlacement]="popoverPlacement" [adaptivePosition]="adaptivePosition")
-	a.ml-1.icon-button.cursor-pointer([class.deletable]="deletable" (click)="remove(ponyId)" title="Delete character")
+	a.ml-1.icon-button.cursor-pointer(*ngIf="ponyId" [class.deletable]="deletable" (click)="remove(ponyId)" title="Delete character")
 		fa-icon.text-muted([icon]="trashIcon" [fixedWidth]="true")
 	.btn-group.dropdown(dropdown *ngIf="duplicates && duplicates.length")
 		a.ml-1.icon-button.cursor-pointer([class.deletable]="deletable" dropdownToggle title="Assign to another account")
