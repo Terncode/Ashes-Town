@@ -681,13 +681,13 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	const sleeverobocompatible2 = sleeveType === 3 || sleeveType === -1;
 	const frontLegAccessoryType = info.frontLegAccessory ? info.frontLegAccessory.type : -1;
 	const roboleg = frontLegAccessoryType === 4;
-	if(roboleg && sleeverobocompatible1) {
+	if (roboleg && sleeverobocompatible1) {
 		if (draw(options, NoDraw.FrontLeg)) {
 			drawSet(batch, at(sprites.robolegs1, frame.frontLeg), flipped ? info.frontLegAccessoryRight : info.frontLegAccessory, frontX, frontY, WHITE);
 			drawSet(batch, at(sprites.robolegs2, frame.frontLeg), flipped ? info.frontLegAccessoryRight : info.frontLegAccessory, frontX, frontY, WHITE);
 		}
 	}
-	if(roboleg && (sleeverobocompatible2)) {
+	if (roboleg && (sleeverobocompatible2)) {
 		if (draw(options, NoDraw.FrontLeg)) {
 			drawSet(batch, at(sprites.robolegs2, frame.frontLeg), flipped ? info.frontLegAccessoryRight : info.frontLegAccessory, frontX, frontY, WHITE);
 		}
@@ -1374,7 +1374,7 @@ function getMouthFrame(holding: boolean, expression: Expression | undefined, hea
 	if (holding) {
 		if (expression) {
 			return getClosedMouth(expression.muzzle);
-		  } else if(currentMuzzle) {
+		  } else if (currentMuzzle) {
 			return getClosedMouth(currentMuzzle);
 		  } else {
 			return Muzzle.Neutral;

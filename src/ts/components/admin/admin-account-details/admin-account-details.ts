@@ -449,7 +449,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 		}
 	}
 	async unhide(accountId: string) {
-		if(this.account && await customConfirm(this.modal, 'Are you sure that you want to unhide this player?')) {
+		if (this.account && await customConfirm(this.modal, 'Are you sure that you want to unhide this player?')) {
 			await this.model.removeHide(this.account._id, accountId);
 			this.fetchHidden();
 		}
@@ -972,7 +972,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 					this.helperInv[tempIndexTo]!.quantity = releaseMove.to.count;
 				} else {
 					let createInventoryItem: CreateInventoryItem;
-					if(releaseMove.from.index >= this.tempNumber) {
+					if (releaseMove.from.index >= this.tempNumber) {
 						createInventoryItem = getInventoryItemById(this.helperInv[tempIndexFrom]!.id)!;
 					} else {
 						createInventoryItem = getInventoryItemById(this.inventory.items[releaseMove.from.index]!.id)!;
@@ -1004,7 +1004,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 				}
 				if (this.helperInv[tempIndexFrom]) {
 					this.helperInv[tempIndexFrom]!.quantity =  releaseMove.from.count;
-					if(this.helperInv[tempIndexFrom]!.quantity <= 0) {
+					if (this.helperInv[tempIndexFrom]!.quantity <= 0) {
 						this.helperInv[tempIndexFrom] = null;
 					}
 				}

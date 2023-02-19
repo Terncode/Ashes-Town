@@ -15,7 +15,7 @@ import { PartyService } from './services/party';
 import { World, findClientByAccountId, findAllOnlineFriends, goToMap } from './world';
 import { HidingService } from './services/hiding';
 import { createCharacterState, interactWith, useHeldItem, setEntityExpression, getPlayerState, execAction,
-	updateEntityPlayerState, exprLock, getDrunkenness, getOriginFromClient, teleportTo, isHiddenBy, getHoldItemName, attack } from './playerUtils';
+	updateEntityPlayerState, exprLock, getDrunkenness, getOriginFromClient, teleportTo, isHiddenBy, getHoldItemName, meleeAttack } from './playerUtils';
 import { allEntities } from './api/account';
 import { decodeExpression, isCancellableExpression } from '../common/encoders/expressionEncoder';
 import { updateEntity, pushUpdateEntityToClient, pushUpdateTileToClient, getWayPoints, fixPosition, pushRemoveEntityToClient } from './entityUtils';
@@ -44,7 +44,7 @@ import { warpInteraction } from '../common/warp';
 import { lBanMessageText, lCannotPlaceWhileMoving, lYouNeedToWait, lCannotPlaceFireEntity } from './localization/langServerActions';
 import { PlayerTradeService } from './services/playerTradeService';
 import { decodePlayerTradeDeal, decodeTradeHash } from '../common/encoders/userInteractable';
-import { holdWeapons } from '../common/weapons';
+import { holdWeapons, isMeleeWeapon } from '../common/weapons';
 
 interface AddedEntity {
 	name: string;
@@ -275,7 +275,9 @@ export class ServerActions implements IServerActions, SocketServer {
 				if (pony.options && pony.options.hold) {
 					const weapon = holdWeapons.get(pony.options.hold);
 					if (weapon) {
-						attack(this.client, weapon);
+						if (isMeleeWeapon(weapon)) {
+							meleeAttack(this.client, weapon);
+						}
 					}
 				}
 				break;
@@ -1043,7 +1045,7 @@ export class ServerActions implements IServerActions, SocketServer {
 		validateNumber(d, 'd');
 		validateNumber(e, 'e');
 		this.updateLastAction();
-		if(this.client.dead) {
+		if (this.client.dead) {
 			return;
 		}
 

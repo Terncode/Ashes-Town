@@ -132,7 +132,7 @@ function getTileSprites(season: Season, mapType: MapType): TileSprites {
 		case MapType.Sewers:
 			return sprites.sewerTiles;
 		default:
-			if(season === Season.Spring || season === Season.Winter) {
+			if (season === Season.Spring || season === Season.Winter) {
 				return sprites.snowTiles;
 			}
 			return sprites.grassTiles;

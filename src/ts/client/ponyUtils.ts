@@ -214,7 +214,7 @@ export function updateStateHeld(state: PonyState, browser: BrowserSettings, pony
 
 	if (serverId && pony && pony.states && pony.states[serverId]) {
 		const ponyState = pony.states[serverId];
-		if(charRenderHeld) {
+		if (charRenderHeld) {
 			if (state.holding?.type !== ponyState?.hold) {
 				state.holding = ponyState?.hold ? createAnEntity(ponyState.hold, 0, 0, 0, empty, mockPaletteManager, mockWorldState) : undefined;
 			}

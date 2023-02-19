@@ -157,7 +157,7 @@ export const HEAD_ACCESSORY_OFFSETS = createPoints([
 	[0, -6],
 	[1, -4],
 	[0, -4],
-	[0, -5],
+	[0, -4],
 	[0, -4], // 10
 	[0, -4],
 	[0, -3],
@@ -173,43 +173,43 @@ export const HEAD_ACCESSORY_OFFSETS = createPoints([
 	[0, -5],
 	[0, -5],
 	[0, -4],
-	[1, -3], // 25
+	[1, -4], // 25
 	[0, -5],
 	[0, -4],
 	[0, -4],
 	[0, -4],
 	[0, -4], // 30
+	[0, -3],
 	[0, -4],
-	[0, -5],
 	[0, -3],
 	[0, -3],
-	[0, -4], // 35
-	[0, -4],
-	[0, -4],
-	[0, -4],
-	[0, -4],
-	[0, -4], //40
+	[0, -3], // 35
+	[0, -3],
+	[0, -3],
+	[0, -3],
+	[0, -3],
+	[0, -3], //40
 	[0, -2], //griff1
 	[0, -2], //griff2
 	[0, -2], //griffback1
 	[0, -2], //griffback2
-	[0, -3], //45 dreads1
-	[0, -3], //dreads2
-	[0, -6], //native
-	[0, -4], //cupcakes
+	[0, -1], //45 dreads1
+	[0, -1], //dreads2
+	[0, -5], //native
+	[0, -3], //cupcakes
 	[0, -3], //karen
 	[0, -4], //50 nitro express
-	[0, -2], //short army
-	[0, -4], //copy
-	[0, -5], //elvis
-	[0, -6], //elvis short
+	[0, -1], //short army
+	[0, -2], //copy
+	[0, -3], //elvis
+	[0, -4], //elvis short
 	[0, -6], //55 colt
-	[0, -4], //ermelya
-	[0, -4], //2007
-	[0, -4], //memegirl
-	[0, -5], //bulochka
+	[0, -3], //ermelya
+	[0, -3], //2007
+	[0, -3], //memegirl
+	[0, -3], //bulochka
 	[0, -4], //60 horsewife
-	[0, -4], //native
-	[0, -5], //ube1
-	[0, -5], //ube2 boo
+	[0, -3], //native
+	[0, -3], //ube1
+	[0, -3], //ube2 boo
 ]);

@@ -1,8 +1,10 @@
 import { Component, Input, ViewChild, ElementRef, ChangeDetectionStrategy, Output, EventEmitter } from '@angular/core';
-import { ButtonAction } from '../../../common/interfaces';
+import { ButtonAction, LocaleIndex } from '../../../common/interfaces';
 import { PonyTownGame, actionButtons } from '../../../client/game';
 import { drawAction } from '../../../client/buttonActions';
 import { removeItem } from '../../../common/utils';
+import { definedLocalization } from '../../../client/gameUtils';
+import { useLocale } from '../../../common/localization';
 @Component({
 	selector: 'action-button',
 	templateUrl: 'action-button.pug',
@@ -63,5 +65,8 @@ export class ActionButton {
 			width: `${Math.round(percentage * 100)}%`,
 			backgroundColor: `rgb(${r}, ${g}, 64)`,
 		};
+	}
+	getLang(index: LocaleIndex | string) {
+		return useLocale(index, definedLocalization);
 	}
 }

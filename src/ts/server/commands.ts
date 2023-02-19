@@ -802,7 +802,7 @@ export function createCommands(world: World): Command[] {
 				if (weatherControler) weatherControler.setRandomWeather();
 			}
 		}),
-		command(['gw', 'gweather', 'globalweather'], '/globalweather <none | rain | radstorm | autumnwind | fog> - set global weather', 'admin', ({ world }, _, message) => {
+		command(['gw', 'gweather', 'globalweather'], '/globalweather <none | rain | radstorm | autumnwind | fog | snow | blizzard> - set global weather', 'admin', ({ world }, _, message) => {
 			const weather = parseWeather(message);
 			if (world.season !== Season.Autumn && weather === Weather.AutumnWind) {
 				throw new UserError('This weather cannot only be set in autumn');
@@ -820,7 +820,7 @@ export function createCommands(world: World): Command[] {
 			}
 		}),
 
-		command(['weather'], '/weather <none | rain | radstorm | autumnwind | fog> - set island weather', '', ({ }, client, message) => {
+		command(['weather'], '/weather <none | rain | radstorm | autumnwind | fog | snow | blizzard> - set island weather', '', ({ }, client, message) => {
 			if (!client.mod && (client.supporterData?.actualLevel || 0) < 2) {
 				saySystem(client, 'Invalid command');
 				return;
@@ -837,7 +837,7 @@ export function createCommands(world: World): Command[] {
 			}
 
 			if (weather === undefined) {
-				throw new UserError('Available weather: none | rain | radstorm | autumnwind | fog');
+				throw new UserError('Available weather: none | rain | radstorm | autumnwind | fog | snow | blizzard');
 			} else {
 				if (client.party) {
 					const partyId = client.party.id;
@@ -1133,7 +1133,7 @@ export function createCommands(world: World): Command[] {
 				return;
 			}
 
-			if((client as any).godMode) {
+			if ((client as any).godMode) {
 				saySystem(client, 'Godmode is already enabled');
 				return;
 			}
@@ -1152,7 +1152,7 @@ export function createCommands(world: World): Command[] {
 			};
 			(client as any).godMode = true;
 			(async () => {
-				while(!client.offlineAt || !(client as any).godMode) {
+				while (!client.offlineAt || !(client as any).godMode) {
 					if (currentHealth.current < MAX_HEALTH) {
 						const h = clamp(currentHealth.current + 1, 0, MAX_HEALTH);
 						currentHealth.set(h);

@@ -594,7 +594,8 @@ export class Character implements OnInit, OnDestroy {
 		const data = this.ponies.map(ponyToExport).join('\r\n') + '\r\n';
 		saveAs(new Blob([data], { type: 'text/plain;charset=utf-8' }), 'ashes_ponies.at');
 	}
-	async importPonies(file: File | undefined) {
+	async importPonies(input: HTMLInputElement) {
+		const file = input.files ? input.files[0] : undefined;
 		const name = file ? file.name.toLowerCase() : '';
 
 		if (file && (name.startsWith('ashes') || name.endsWith('.at'))) {
@@ -645,6 +646,7 @@ export class Character implements OnInit, OnDestroy {
 		} else {
 			customAlert(this.modalService, `✖️ Failed to import ponies`);
 		}
+		input.value = '';
 	}
 	get showHideSupporter() {
 		if (!this.account)

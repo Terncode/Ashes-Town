@@ -300,7 +300,7 @@ export class EditorBox {
 			clearInterval(this.wayPointMonitor);
 		}
 
-		if(this.editingWayPoints) {
+		if (this.editingWayPoints) {
 			this.wayPointMonitor = setInterval(() => {
 				this.game.send(async s => {
 					const path = await s.changeWayPoints();
@@ -369,13 +369,13 @@ export class EditorBox {
 	}
 	setFav({ name }: EntityTypeName) {
 		const array = this.storage.getJSON<string[]>(this.editorFav, []);
-		if(includes(array, name)) {
+		if (includes(array, name)) {
 			removeItem(array, name);
 		} else {
 			pushUniq(array, name);
 		}
 		this.storage.setJSON(this.editorFav, array);
-		if(this.showFav) {
+		if (this.showFav) {
 			this.filterEntities();
 		}
 	}

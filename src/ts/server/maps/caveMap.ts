@@ -85,7 +85,7 @@ function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 		add(entities.posterPinkie(22, 19.5));
 	}
 
-	if(isChristmas || isNewYears) {
+	if (isChristmas || isNewYears) {
 		add(entities.table2metal(20.6875, 13.375));
 		addRadroachXmas(21.09375, 14.125);
 		createPingPongGifts(20.6875, 13.375, world, map, pingPongGiftsTradeItems);

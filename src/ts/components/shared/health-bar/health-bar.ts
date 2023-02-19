@@ -75,7 +75,7 @@ export class HealthBar {
 		return (this.game.player && this.game.player.maxHealth) ?? MAX_HEALTH;
 	}
 	get healthText() {
-		if(this.currentHealth === 0) {
+		if (this.currentHealth === 0) {
 			return 'XcX';
 		}
 		return `${this.currentHealth} / ${this.maxHealth}`;

@@ -10,6 +10,10 @@ export const languages: Lang[] = [
 	{ fullName: 'Русский', short: 'ru' },
 ];
 
+if (DEVELOPMENT) {
+	languages.push({ fullName: 'DEVELOPMENT', short: 'dev' });
+}
+
 // Localization for file
 // .src\ts\components\app\app.pug
 

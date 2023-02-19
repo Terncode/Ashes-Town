@@ -55,7 +55,7 @@ export class WeaponActivator implements OnInit, OnDestroy {
 			};
 		}
 		return {
-			width: `${this.coolDown / w.specifications.fireRate * 100}%`,
+			width: `${this.coolDown / w.specifications.rate * 100}%`,
 			cursor: 'not-allowed',
 		};
 	}
@@ -66,8 +66,8 @@ export class WeaponActivator implements OnInit, OnDestroy {
 		const now = Date.now();
 		const w = this.weapon;
 		if (w) {
-			if (now - this.game.lastShoot < w.specifications.fireRate) {
-				return Math.round(w.specifications.fireRate - (now - this.game.lastShoot));
+			if (now - this.game.lastShoot < w.specifications.rate) {
+				return Math.round(w.specifications.rate - (now - this.game.lastShoot));
 			}
 		}
 		return 0;

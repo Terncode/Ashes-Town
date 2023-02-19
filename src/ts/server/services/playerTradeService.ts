@@ -1,20 +1,20 @@
 import { ActionLimiter, LimiterResult } from './actionLimiter';
-import { HOUR, TRADE_RANGE, MINUTE, TRADE_SLOTS, MAX_MONEY_TRANSFER } from '../../common/constants';
+import { HOUR, TRADE_RANGE, MINUTE, TRADE_SLOTS, MAX_MONEY_TRANSFER, INV_DEFAULT_STACK } from '../../common/constants';
 import { IClient } from '../serverInterfaces';
 import { saySystem } from '../chat';
 import { isHiddenBy } from '../playerUtils';
 import { NotificationService } from './notification';
-import { InventoryItem, InventoryObject, ItemPointerSlot, NotificationFlags, PlayerTrade, } from '../../common/interfaces';
+import { InventoryItem, InventoryItemFlags, InventoryObject, ItemPointerSlot, LocaleIndex, NotificationFlags, PlayerTrade, } from '../../common/interfaces';
 import { isFriend } from './friends';
 import { lPlayerIsOffline, lReachedRejectionLimit, lTargetPlayerIsTooFarAway } from '../localization/langMisc';
 import { lCannotTrade, lTradePlayerCanceledTrade, lTradePlayerCanceledTradeBad, lYouOfferlTradePlayersBalanceTooLow,
 	lYouOfferlTradePlayersBalanceTooLowBad, lSentTradeRequest, lSentTradeRequestBadName, lTradeFailed, lTradeNotification,
 	lTradeSuccess, lTradeYouCanceledTrade, lTradeYouDoNotEnoughSpaceInInventory, lTradeYourBalanceIsLow, lSentTradeRejectBadName, lSentTradeReject, emptyTradeEasterEggs, lTradeEmpty } from '../localization/langTrade';
 import { addOneItemToInventory, cloneInventory, getInventoryItemById } from '../../common/inventory';
-import { attachDebugMethod, times } from '../../common/utils';
+import { attachDebugMethod, hasFlag, isErrorAlike, times } from '../../common/utils';
 import { calculateTradesHash } from '../../common/hash';
 import { encodeIntractableInterface, INTERACTION_CLOSE } from '../../common/encoders/interactableEncoder';
-import { LocaleIndex, useLocale } from '../../common/localization';
+import { useLocale } from '../../common/localization';
 import { stringifyItems } from '../inventoryServerUtils';
 import { random, sample } from 'lodash';
 
@@ -22,6 +22,12 @@ const DECLINE_WINDOW = HOUR;
 const DECLINE_LIMIT = 8;
 const REQUEST_LIFETIME = MINUTE;
 const TRADE_TIMEOUT = 10 * MINUTE;
+
+
+// Inv pointer
+// selfIndex pointing at trade slot bar
+// index is pointing at inventory
+// count the amount of items it can transfer
 
 
 interface PlayerTracker {
@@ -39,7 +45,6 @@ interface TradeTracker {
 	player0: PlayerTracker;
 	player1: PlayerTracker;
 }
-
 
 export class PlayerTradeService {
 	private readonly declines = new ActionLimiter(DECLINE_WINDOW, DECLINE_LIMIT);
@@ -136,18 +141,37 @@ export class PlayerTradeService {
 	private pointersToInvItems(inventory: InventoryObject, pointers: ItemPointerSlot[], modify: boolean) {
 		const inv = inventory;
 		const items: (InventoryItem | null)[] = times(TRADE_SLOTS, () => null);
-		for (const { index, selfIndex, count } of pointers) {
-			if (inv.items[index]) {
-				if (items[selfIndex]) {
-					items[selfIndex]!.quantity += count;
+		const idValidator = new Map<number, string>(); // Redundant check. This one is already presented in pointer validator!
+		for (const pointer of pointers) {
+			if (inv.items[pointer.index]) {
+				const id = inv.items[pointer.index]!.id;
+				if (idValidator.get(pointer.index) === id) {
+					throw new Error('Player trade: Invalid pointer. Same self index');
+				}
+				idValidator.set(pointer.selfIndex, id);
+
+				if (items[pointer.selfIndex]) {
+					items[pointer.selfIndex]!.quantity += pointer.count;
 				} else {
-					items[selfIndex] = getInventoryItemById(inv.items[index]!.id)!(count);
+					items[pointer.selfIndex] = getInventoryItemById(inv.items[pointer.index]!.id)!(pointer.count);
+				}
+				const currentItem = items[pointer.selfIndex];
+				if (currentItem) {
+					const invItem = getInventoryItemById(currentItem.id);
+
+					if (invItem && hasFlag(invItem.flags, InventoryItemFlags.ForbidSelling)) {
+						throw new Error('Player trade: Invalid pointer item flag forbid selling');
+					}
+
+					if ((invItem && (invItem.maxQuantity || INV_DEFAULT_STACK) < currentItem.quantity) || (invItem && invItem.maxDurability && invItem.maxDurability >= (currentItem.damage || 0))) {
+						throw new Error('Player trade: Invalid pointer over stack');
+					}
 				}
 
 				if (modify) {
-					inv.items[index]!.quantity -= count;
-					if (inv.items[index]!.quantity <= 0) {
-						inv.items[index] = null;
+					inv.items[pointer.index]!.quantity -= pointer.count;
+					if (inv.items[pointer.index]!.quantity <= 0) {
+						inv.items[pointer.index] = null;
 					}
 				}
 			} else {
@@ -224,9 +248,22 @@ export class PlayerTradeService {
 
 	private getPlayerTrade(tracker: PlayerTracker): PlayerTrade {
 		const inv = tracker.client.offline ? tracker.inventoryClone : tracker.client.inventory.get();
+
+		let items: (InventoryItem | null)[];
+		try {
+			items = this.pointersToInvItems(inv, tracker.invPointers, false);
+		} catch (error) {
+			if (isErrorAlike(error)) {
+				tracker.client.reporter.mod.other(error.message);
+			} else {
+				tracker.client.reporter.mod.other('Player trade error: Cannot convert pointer to inv');
+			}
+			tracker.invPointers = [];
+			items = times(TRADE_SLOTS, () => null);
+		}
 		return {
 			confirmed: tracker.confirmed,
-			items: this.pointersToInvItems(inv, tracker.invPointers, false),
+			items,
 			price: tracker.price,
 		};
 	}
@@ -435,8 +472,16 @@ export class PlayerTradeService {
 
 		const player0Inv = cloneInventory(player0C.inventory.get());
 		const player1Inv = cloneInventory(player1C.inventory.get());
-		const items0 = this.pointersToInvItems(player0Inv, tradeTracker.player0.invPointers, true);
-		const items1 = this.pointersToInvItems(player1Inv, tradeTracker.player1.invPointers, true);
+		let items0: (InventoryItem | null)[] = [];
+		let items1: (InventoryItem | null)[] = [];
+		try {
+			items0 = this.pointersToInvItems(player0Inv, tradeTracker.player0.invPointers, true);
+			items1 = this.pointersToInvItems(player1Inv, tradeTracker.player1.invPointers, true);
+		} catch (error) {
+			this.failTrade(tradeTracker, 'Pointer error');
+			return;
+		}
+
 		if (tradeTracker.player0.price === 0 && tradeTracker.player1.price === 0 && items0.filter(i => i).length === 0 && items1.filter(i => i).length === 0) {
 			const message = random(1, 100) > 75 ? sample(emptyTradeEasterEggs)! : lTradeEmpty;
 			this.failTrade(tradeTracker, 'Empty trade',  message, message);
@@ -447,7 +492,7 @@ export class PlayerTradeService {
 		const items1str = stringifyItems(items0!);
 		for (let i = 0; i < items0.length; i++) {
 			if (items0[i]) {
-				while(items0[i]!.quantity){
+				while (items0[i]!.quantity){
 					if (!addOneItemToInventory(items0[i]!, player1Inv, player1Inv.items.length)) {
 						const loc = tradeTracker.player0.client.pony.nameBad ? lYouOfferlTradePlayersBalanceTooLow : lYouOfferlTradePlayersBalanceTooLowBad;
 						const p1msg = useLocale(loc, tradeTracker.player1.client.localization).replace('$NAME', tradeTracker.player0.client.pony.name || '');
@@ -460,7 +505,7 @@ export class PlayerTradeService {
 
 		for (let i = 0; i < items1.length; i++) {
 			if (items1[i]) {
-				while(items1[i]!.quantity) {
+				while (items1[i]!.quantity) {
 					if (!addOneItemToInventory(items1[i]!, player0Inv, player0Inv.items.length)) {
 						const loc = tradeTracker.player1.client.pony.nameBad ? lYouOfferlTradePlayersBalanceTooLow : lYouOfferlTradePlayersBalanceTooLowBad;
 						const p1msg = useLocale(loc, tradeTracker.player0.client.localization).replace('$NAME', tradeTracker.player1.client.pony.name || '');

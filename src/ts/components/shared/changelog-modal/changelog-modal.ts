@@ -36,7 +36,7 @@ export class ChangelogModal implements OnInit, OnDestroy {
 		for (const {changes} of this.changelogs) {
 			lines += changes.length;
 		}
-		while(this.changelogs.length > 1 && lines > this.MAX_LINES) {
+		while (this.changelogs.length > 1 && lines > this.MAX_LINES) {
 			const log = this.changelogs.pop();
 			if (!log)
 				break;

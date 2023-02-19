@@ -190,7 +190,7 @@ function mixChildrenDraw(mixDraws: { drawMix: MixinEntity, xOffset?: number, yOf
 					parentLinker(child, 'z', () => parentEntity.z + z);
 					parentLinker(child, 'order', () => parentEntity.order);
 					parentLinker(child, 'id', () => parentEntity.id);
-					if(!parentEntity.children[i]) {
+					if (!parentEntity.children[i]) {
 						parentEntity.children.push(child as any);
 					}
 				}
@@ -2201,8 +2201,7 @@ function woodenFencePole(name: string, sprite: PaletteRenderable, spriteWinter: 
 			winter: { sprite: spriteWinter, dx: 4, dy: 26, palette: 0 },
 		}),
 		mixColliderRect(-4, -3, 8, 6, woodenFenceTall),
-		woodenFenceMinimap,
-		mixOrder(1));
+		woodenFenceMinimap);
 }
 
 function woodenFenceBeamH(name: string, sprite: PaletteRenderable, spriteWinter: PaletteRenderable) {
@@ -2212,7 +2211,7 @@ function woodenFenceBeamH(name: string, sprite: PaletteRenderable, spriteWinter:
 			winter: { sprite: spriteWinter, dx: 12, dy: 23, palette: 0 },
 		}),
 		mixColliderRect(-12, -3, 24, 6, woodenFenceTall),
-		woodenFenceMinimap);
+		woodenFenceMinimap, mixOrder(1));
 }
 
 function woodenFenceBeamV(name: string, sprite: PaletteRenderable, spriteWinter: PaletteRenderable) {
@@ -5408,10 +5407,10 @@ export const saloonhorns = doodad(n('saloonhorns'), sprites.saloon_horns, 26, 60
 export const cabinetglass1 = doodad(n('cabinetglass1'), sprites.glass_cabinetglass1, 18, 38, 0, mixOrder(1));
 export const cabinetglass2 = doodad(n('cabinetglass2'), sprites.glass_cabinetglass2, 20, 53, 0, mixOrder(3));
 export const cabinetglass2ruined1 = doodad(n('cabinetglass2ruined1'), sprites.glass_saloonruined1, 20, 53, 0, mixOrder(3));
-export const drinksshelf = doodad(n('drinksshelf'), sprites.saloon_drinksshelf, 26, 62, 0);
-export const drinksshelflower = doodad(n('drinksshelflower'), sprites.saloon_drinksshelf, 26, 40, 0,
+export const drinksshelf = doodad(n('drinksshelf'), sprites.saloon_drinksshelf, 27, 62, 0);
+export const drinksshelflower = doodad(n('drinksshelflower'), sprites.saloon_drinksshelf, 27, 40, 0,
 	mixFlags(EntityFlags.Interactive),
-	mixInteract(-32, -68, 160, 50, 3));
+	mixInteract(-33, -68, 160, 50, 3));
 export const saloonsofa4 = doodad(n('saloonsofa4'), sprites.sofa$sofaseat_sofaseatLeft, 0, 3, 0, mixFlags(EntityFlags.StaticY));
 export const saloonsofa5 = doodad(n('saloonsofa5'), sprites.sofa$sofaseat_sofaseatRight, 0, 3, 0, mixFlags(EntityFlags.StaticY));
 export const saloonsofaback = doodad(n('saloonsofaback'), sprites.sofa$sofaseat_sofaseatBack, 3, 90, 0, mixColliderRect(-7, -62, 20, 64, true), mixFlags(EntityFlags.StaticY));
@@ -5554,24 +5553,40 @@ export const lamppostRight = doodad(n('lamppostRight'), sprites.lamppost_right, 
 export const lamppostLeftShadow = registerMix(n('lamppostLeftShadow'), mixDrawShadow(sprites.lamppost_leftshadow, 0, -4));
 export const lamppostRightShadow = registerMix(n('lamppostRightShadow'), mixDrawShadow(sprites.lamppost_rightshadow, 0, -4));
 
-export const parkFenceEntrance1 = doodad(n('parkFenceEntrance1'), sprites.parkfence_entrance1, 4, 99, 0, mixOrder(4));
+export const parkFenceEntrance1 = registerMix(n('parkFenceEntrance1'),
+	mixDrawSeasonal({
+		summer: { sprite: sprites.parkfence_entrance1, dx: 4, dy: 100, palette: 0 },
+		winter: { sprite: sprites.parkfence_entrance1_winter, dx: 6, dy: 102, palette: 0 },
+	}), mixColliders(collider(-4, -3, 8, 6, true), collider(90, -3, 8, 6, true)));
 export const parkFencePole1 = woodenFencePole(n('parkFencePole1'),
-	sprites.parkfence_pole1, sprites.parkfence_pole1);
+	sprites.parkfence_pole1, sprites.parkfence_pole1_winter);
+export const parkFencePole2 = woodenFencePole(n('parkFencePole2'),
+	sprites.parkfence_pole2, sprites.parkfence_pole2_winter);
+export const parkFencePole3 = woodenFencePole(n('parkFencePole3'),
+	sprites.parkfence_pole3, sprites.parkfence_pole3_winter);
 
 export const parkFenceBeamH1 = woodenFenceBeamH(n('parkFenceBeamH1'),
-	sprites.parkfence_beamh1, sprites.parkfence_beamh1);
+	sprites.parkfence_beamh1, sprites.parkfence_beamh1_winter);
 
 export const parkFenceBeamH2 = woodenFenceBeamH(n('parkFenceBeamH2'),
-	sprites.parkfence_beamh2, sprites.parkfence_beamh2);
+	sprites.parkfence_beamh2, sprites.parkfence_beamh2_winter);
 
 export const parkFenceBeamH3 = woodenFenceBeamH(n('parkFenceBeamH3'),
-	sprites.parkfence_beamh3, sprites.parkfence_beamh3);
+	sprites.parkfence_beamh3, sprites.parkfence_beamh3_winter);
 
 export const parkFenceBeamV1 = woodenFenceBeamV(n('parkFenceBeamV1'),
-	sprites.parkfence_beamv1, sprites.parkfence_beamv1);
+	sprites.parkfence_beamv1, sprites.parkfence_beamv1_winter);
 
-export const parkfenceBeamHBroken1 = doodad(n('parkfenceBeamHBroken1'), sprites.parkfence_beambroken1, 0, 21, 0);
-export const parkfenceBeamHBroken2 = doodad(n('parkfenceBeamHBroken2'), sprites.parkfence_beambroken2, 0, 21, 0);
+export const parkfenceBeamHBroken1 = registerMix(n('parkfenceBeamHBroken1'),
+	mixDrawSeasonal({
+		summer: { sprite: sprites.parkfence_beambroken1, dx: 0, dy: 21, palette: 0 },
+		winter: { sprite: sprites.parkfence_beambroken1_winter, dx: 0, dy: 24, palette: 0 },
+	}));
+export const parkfenceBeamHBroken2 = registerMix(n('parkfenceBeamHBroken2'),
+	mixDrawSeasonal({
+		summer: { sprite: sprites.parkfence_beambroken2, dx: 0, dy: 21, palette: 0 },
+		winter: { sprite: sprites.parkfence_beambroken2_winter, dx: 0, dy: 24, palette: 0 },
+	}));
 
 //boats rental
 export const buildingDock = doodad(n('buildingDock'), sprites.building_dock_dock, 73, 64, 0);
@@ -8457,7 +8472,7 @@ export const enum npcAttackJumpingAnim {
 	npcAttackJumpingFrames = 0,
 }
 const npcAttackJumpingFrames = [ 22, 22, 22, 22, 22, 22, 22, 22, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22 ];
-const npcAttackLandingAttackFrames = [1, 2, 3, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 11, 11, 12, 12, 12, 12, 13, 13, 13, 13, 13, 14, 14, 14, 14, 14, 15]
+const npcAttackLandingAttackFrames = [1, 2, 3, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 11, 11, 12, 12, 12, 12, 13, 13, 13, 13, 13, 14, 14, 14, 14, 14, 15];
 export const npcAttackLanding = registerMix(n('npcAttackLanding'),
 	mixAnimation(sprites.npc_attackLanding, 70, 225, 168, {
 		repeat: false,

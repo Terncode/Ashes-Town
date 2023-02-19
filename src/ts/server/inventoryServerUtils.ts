@@ -252,7 +252,11 @@ export function dropItemFromInventory(client: IClient, inventoryItemPos: number,
 		return false;
 	}
 	if (hasFlag(createItemMethod.flags, InventoryItemFlags.CannotDropOnPublicMap) && client.map.usage === MapUsage.Public) {
-		saySystem(client, 'You can only drop this item in party house');
+		if (hasFlag(createItemMethod.flags, InventoryItemFlags.CannotDropOnPrivateMap)) {
+			saySystem(client, 'You cannot drop this item');
+		} else {
+			saySystem(client, 'You can only drop this item in party house');
+		}
 		return false;
 	}
 

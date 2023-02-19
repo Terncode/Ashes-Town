@@ -1056,11 +1056,11 @@ export class PonyTownGame implements Game {
 		if (player && this.loaded) {
 			if (input.isMovementFromButtons) {
 				if (!this.sprintActivator.wasWaking) {
-					if(this.sprintActivator.doublePressToSprint) {
+					if (this.sprintActivator.doublePressToSprint) {
 						clearTimeout(this.sprintActivator.doublePressToSprint);
 					}
 					this.sprintActivator.presses++;
-					if(this.sprintActivator.presses > 1) {
+					if (this.sprintActivator.presses > 1) {
 						this.sprintActivator.sprintActivated = true;
 					}
 					this.sprintActivator.doublePressToSprint = setTimeout(() => {
@@ -2042,7 +2042,7 @@ export class PonyTownGame implements Game {
 				const weapon = holdWeapons.get(this.player.hold);
 				if (weapon) {
 					const now = Date.now();
-					if (now - this.lastShoot > weapon.specifications.fireRate) {
+					if (now - this.lastShoot > weapon.specifications.rate) {
 						animateSwing(this, this.player, true);
 						this.lastShoot = now;
 						this.send(s => s.action(Action.Shoot));
@@ -2128,7 +2128,7 @@ export class PonyTownGame implements Game {
 		}
 	}
 	private clearPingTimeout() {
-		if(this.pingTimeout) {
+		if (this.pingTimeout) {
 			clearTimeout(this.pingTimeout);
 			this.pingTimeout = undefined;
 		}

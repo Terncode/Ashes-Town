@@ -1520,25 +1520,25 @@ export interface ChatMessage {
 }
 
 export interface CommonButtonAction {
-	title?: string;
+	title?: LocaleIndex |string;
 }
 
 export interface ExpressionButtonAction {
 	type: 'expression';
 	expression: Expression | undefined;
-	title?: string;
+	title?: LocaleIndex |string;
 }
 
 export interface CommandButtonAction {
 	type: 'command';
-	title: string;
+	title: LocaleIndex |string;
 	icon: string;
 	command: string;
 }
 
 export interface ActionButtonAction {
 	type: 'action';
-	title: string;
+	title: LocaleIndex | string;
 	action: string;
 	sendAction: Action;
 	key?: number;
@@ -1546,7 +1546,7 @@ export interface ActionButtonAction {
 
 export interface HouseButtonAction {
 	type: 'house';
-	title: string;
+	title: LocaleIndex |string;
 	action: string;
 	sendAction: Action;
 }
@@ -1556,7 +1556,7 @@ export interface ItemButtonAction {
 	id: string;
 	icon?: DrawableInstructions;
 	count?: number;
-	title?: string;
+	title?: LocaleIndex | string;
 }
 
 export interface DrawableInstructions {
@@ -1629,6 +1629,7 @@ export interface CreateInventoryItem extends InvItemDes {
 
 export interface InvItemDes {
 	id: string;
+	description?: LocaleIndex;
 	invAction: InvAction;
 	hash: number;
 	flags?: InventoryItemFlags;
@@ -1648,7 +1649,8 @@ export interface InventoryItem {
 export enum InventoryItemFlags {
 	None = 0,
 	CannotDropOnPublicMap = 1,
-	Salable = 2,
+	CannotDropOnPrivateMap = 2,
+	ForbidSelling = 4,
 }
 
 
@@ -2741,22 +2743,51 @@ export interface AnimatedRenderable {
 	palette: Uint32Array;
 }
 
-
-export interface WeaponDescription {
-	type: number;
-	specifications: WeaponSpeciation;
-	barrel: Point;
-	muzzleFlash?: {
-		entities: CreateMirrorEntity[],
-		offset: Point,
-	}
-	weaponDamage?: WeaponDamage;
+export enum WeaponType{
+	Melee = 1,
+	Firearm
 }
 
-export interface WeaponSpeciation {
-	damage: number;
-	fireRate: number;
+export interface WeaponDescriptionBase<WS extends WeaponSpeciationBase> {
+	type: WeaponType;
+	entityType: number;
+	weaponDamage?: WeaponDamage;
+	specifications: WS;
+}
+
+export interface WeaponDescriptionMelee extends WeaponDescriptionBase<WeaponSpeciationMelee> {
+	type: WeaponType.Melee;
+	specifications: WeaponSpeciationMelee;
+	anchor: Point;
+	swingEffect?: {
+		entities: CreateMirrorEntity[];
+		offset: Point;
+	}
+}
+
+export interface WeaponDescriptionFirearm extends WeaponDescriptionBase<WeaponSpeciationFirearm> {
+	type: WeaponType.Melee;
+	specifications: WeaponSpeciationFirearm;
+	barrel: Point;
+	muzzleFlash?: {
+		entities: CreateMirrorEntity[];
+		offset: Point;
+	}
+}
+
+export type WeaponDescription = WeaponDescriptionFirearm | WeaponDescriptionMelee;
+
+export interface WeaponSpeciationFirearm extends WeaponSpeciationBase {
 	accuracy: number;
+}
+
+export interface WeaponSpeciationMelee extends WeaponSpeciationBase {
+	range: number;
+}
+
+export interface WeaponSpeciationBase {
+	damage: number;
+	rate: number;
 }
 
 export interface WeaponDamage {
@@ -2767,3 +2798,5 @@ export interface WeaponDamage {
 export interface DeathScreen {
 	message: string;
 }
+
+export type LocaleIndex = number;

@@ -262,7 +262,7 @@ export class SettingsModal implements OnInit, OnDestroy {
 			const gl = this.game.webgl!.gl;
 			const debugInfo = gl.getExtension('webgl_debug_renderer_info');
 			const data = gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL);
-			if(typeof data === 'string') {
+			if (typeof data === 'string') {
 				this._gpu = data;
 			}
 			return this._gpu;

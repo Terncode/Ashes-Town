@@ -44,6 +44,7 @@
 		.inv-box
 			.inv-slot(*ngFor="let item of inventory; index as i; ")
 					inventory-item-slot.inv-ani(
+						[class.unavailable]="unavailable(item)"
 						[item]="item"
 						[index]="i"
 						[canMove]="false"

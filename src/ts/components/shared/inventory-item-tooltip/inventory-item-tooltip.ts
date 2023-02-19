@@ -55,6 +55,10 @@ export class InventoryItemTooltip {
 	get tooltipId() {
 		return this.item.id;
 	}
+	get description() {
+		const des = this.itemDef!.description;
+		return des ? definedLocalization.get(des) : undefined;
+	}
 	get additionalInfo() {
 		if (this.item!.damage) {
 			return `Durability: ${this.item!.damage} / ${this.itemDef!.maxDurability}`;

@@ -1,4 +1,5 @@
-import { LocaleIndex, LocalizedText } from '../../common/localization';
+import { LocaleIndex } from '../../common/interfaces';
+import { LocalizedText } from '../../common/localization';
 import { definedLocalization } from '../gameUtils';
 import { UserInput, KeyString } from '../input/input';
 

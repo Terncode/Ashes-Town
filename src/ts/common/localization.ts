@@ -1,4 +1,4 @@
-export type LocaleIndex = number;
+import { LocaleIndex } from './interfaces';
 
 export interface Language {
 	iso: string;
@@ -122,6 +122,9 @@ export class DefinedLocalization {
 			return defined.indexOf(found);
 		}
 
+		if (DEVELOPMENT) {
+			definedPartial.dev = `<${definedPartial.default}>`;
+		}
 		const index = defined.push(definedPartial as LocalizedText);
 		return index - 1;
 	}

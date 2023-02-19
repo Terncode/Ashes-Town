@@ -754,7 +754,7 @@ export function updateEntities(game: PonyTownGame, gameTime: number, delta: numb
 				const splashEffect = waterSplash(map, pony.x, pony.y);
 				if (isFlyingDown(pony.animator.state)) {
 					setTimeout(() => {
-						if(pony.swimming) {
+						if (pony.swimming) {
 							playEffect(game, pony, splashEffect.type);
 						}
 					}, 400);
