@@ -84,7 +84,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 	readonly tempNumber = 1000;
 	readonly trashIndex = this.tempNumber * 2;
 	invChanged = false;
-	ages: number[] = [];
+	ages = [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18];
 	account?: Account;
 	duplicates?: DuplicateResult[];
 	ponyNames?: string[];
@@ -144,13 +144,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 	private authsSubscription?: Subscription;
 	private accountSubscription?: Subscription;
 	private originsSubscription?: Subscription;
-	constructor(private route: ActivatedRoute, private model: AdminModel, private modal: BsModalService) {
-
-		for (let i = 0; i < 100; i++) {
-			this.ages.push(i);
-		}
-
-	}
+	constructor(private route: ActivatedRoute, private model: AdminModel, private modal: BsModalService) {}
 	get canRemove() {
 		return hasRole(this.model.account, 'superadmin');
 	}
@@ -907,6 +901,18 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 			this.permaHiddenByLimit = defaultLimit;
 			this.permaHiddenLimit = defaultLimit;
 			(window as any).$account = account;
+		}
+	}
+	async customAge() {
+		const age = await customPrompt(this.modal, 'Set desired age');
+		if (age) {
+			const number = parseInt(age, 10);
+			if (isNaN(number)) {
+				await customAlert(this.modal, 'Age must be a number!');
+			} else {
+				console.log(number);
+				this.setAge(number);
+			}
 		}
 	}
 	copyAccountId(id: string) {

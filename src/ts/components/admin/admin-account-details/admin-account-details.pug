@@ -41,6 +41,7 @@ div(*ngIf="account")
 								| unset
 							button.dropdown-item(*ngFor="let age of ages" (click)="setAge(age)")
 								| set to #[b {{age}}]yo
+							button.dropdown-item((click)="customAge()") Custom
 
 			.d-flex.justify-content-between.align-items-start
 				h5 Inventory
