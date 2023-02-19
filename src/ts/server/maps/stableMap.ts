@@ -677,14 +677,14 @@ function createLeftElevator(stable1: ServerMap, stable2: ServerMap, stable3?: Se
 
 	if (stable3) {
 		const stable3El = linkWarp(
-			createWarpFromPoint(stable3, 10.5, 6, trigger),
+			createWarpFromPoint(stable3, 39.5, 56, trigger),
 			createWarpToPoint('stable3', lStableFloorName[2], 'stableFloor3Left'));
 		from.push(stable3El.from);
 		to.push(stable3El.to);
 	} else {
 		const stable3El = linkWarp(
 			// warping back to stable2 since stable3 is not ready
-			createWarpFromPoint(stable2, 10.5, 6, trigger),
+			createWarpFromPoint(stable2, 22.5, 56, trigger),
 			//createWarpToPoint('stable3', lStableFloorName[2], 'stableFloor3Left'));
 			createWarpToPoint('stable2', lStableFloorName[2], 'stableFloor2Left'));
 		stable3El.to.disabled = lOutOfOrder;
@@ -714,14 +714,14 @@ function createRightElevator(stable1: ServerMap, stable2: ServerMap, stable3?: S
 
 	if (stable3) {
 		const stable3El = linkWarp(
-			createWarpFromPoint(stable3, 36, 5, trigger),
+			createWarpFromPoint(stable3, 63.5, 56, trigger),
 			createWarpToPoint('stable3', lStableFloorName[2], 'stableFloor3Right'));
 		from.push(stable3El.from);
 		to.push(stable3El.to);
 	} else {
 		const stable3El = linkWarp(
 			// warping back to stable2 since stable3 is not ready
-			createWarpFromPoint(stable2, 36, 5, trigger),
+			createWarpFromPoint(stable2, 22.5, 56, trigger),
 			//createWarpToPoint('stable3', lStableFloorName[2], 'stableFloor3Right'));
 			createWarpToPoint('stable2', lStableFloorName[2], 'stableFloor2Right'));
 		stable3El.to.disabled = lOutOfOrder;
