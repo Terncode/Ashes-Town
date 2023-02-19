@@ -908,7 +908,7 @@ export class World {
 		if (entityId === 0) {
 			return undefined;
 		} else {
-			return this.activeClients.getClientByPonyId(entityId) || this.activeClients.getClientByPonyId(entityId);
+			return this.activeClients.getClientByPonyId(entityId) || this.offlineClients.getClientByPonyId(entityId);
 		}
 	}
 	private removeEntityFromAnyMap(entity: ServerEntity) {
