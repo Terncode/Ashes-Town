@@ -75,6 +75,16 @@ const ignoreErrors = [
 	'An invalid Platform session was found.: An invalid Platform session was found.',
 	`Cannot read property 'id' of undefined`,
 	'User Rate Limit Exceeded. Rate of requests for user exceed configured project quota. You may consider re-evaluating expected per-user traffic to the API and adjust project quota limits accordingly. You may monitor aggregate quota usage and adjust limits in the API Console: https://console.developers.google.com/apis/api/plus.googleapis.com/quotas?project=200390553857',
+	'Invalid "code" in request.', // discord
+	'User authorization failed: user is blocked.', // vk
+	'User is deactivated: invalid access_token (8).', // vk
+	'This section is temporary unavailable: this section is temporary unavailable', //vk
+	// facebook
+	'Unable to Log In: There is a 60-minute delay before new accounts can log in to any applications. Please try again in an hour.', 
+	'No se puede iniciar sesión: Hay un retraso de 60 minutos para que las cuentas nuevas puedan iniciar sesión en las apps. Vuelve a intentarlo en una hora.',
+	'Невозможно войти: Новые аккаунты можно использовать для входа в приложения через 60 минут после регистрации. Повторите попытку через час.',
+	'Giriş Yapılamadı: Yeni hesapların herhangi bir uygulamaya giriş yapabilmesi için 60 dakika bekleme süresi vardır. Lütfen bir saat sonra tekrar dene.',
+	'无法登录: 新帐户必须等待 60 分钟才能登录应用程序，请一个小时后重试。', 
 ];
 
 function kickCurrentUser(req: Request) {
