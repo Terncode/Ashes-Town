@@ -8,6 +8,7 @@ import { isErrorAlike } from '../../../common/utils';
 interface Field {
 	key: keyof GeneralSettings;
 	title: string;
+	warning?: string
 	value: string | undefined;
 }
 
@@ -20,6 +21,12 @@ export class AdminOther implements OnInit, OnDestroy {
 		{ key: 'suspiciousNames', title: 'Suspicious pony names & emails to report', value: undefined },
 		{ key: 'suspiciousAuths', title: 'Suspicious auths to report', value: undefined },
 		{ key: 'suspiciousMessages', title: 'Suspicious messages to report (instant)', value: undefined },
+		{
+			key: 'suspiciousMessagesRegex',
+			title: '[regex] Suspicious messages to report (instant)',
+			value: undefined,
+			warning: 'Complex regex can degrade server performance!',
+		},
 		{ key: 'suspiciousMessagesWordsInSentence', title: 'Suspicious messages to report (words in sentence instant)', value: undefined },
 		{ key: 'suspiciousSafeMessages', title: 'Suspicious messages to report (safe only) (5+)', value: undefined },
 		{ key: 'suspiciousSafeWholeMessages', title: 'Suspicious messages to report (safe only) (5+) (whole words)', value: undefined },

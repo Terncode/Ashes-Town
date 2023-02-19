@@ -44,6 +44,7 @@ export interface GeneralSettings {
 	autoMergeDuplicates?: boolean;
 	reportSuspiciousApps?: boolean;
 
+	suspiciousMessagesRegex?: string;
 	suspiciousNames?: string;
 	suspiciousPonies?: string;
 	suspiciousMessages?: string;
