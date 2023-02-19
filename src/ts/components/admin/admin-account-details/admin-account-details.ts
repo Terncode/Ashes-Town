@@ -325,7 +325,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 	}
 
 	async addCounter() {
-		const counterName = await customPrompt(this.modal,'Name counter name');
+		const counterName = await customPrompt(this.modal,'Counter name');
 		if (counterName) {
 			if (this.counters.some(c => c.key.toLowerCase() === counterName.toLowerCase())) {
 				await customPrompt(this.modal, `Counter ${counterName} already exist!`);
