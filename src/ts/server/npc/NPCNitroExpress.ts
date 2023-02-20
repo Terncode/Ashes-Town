@@ -1,20 +1,19 @@
 import { random } from 'lodash';
 import { cigar2 } from '../../common/entities';
 import { Action, EntityState, Holiday, MessageType, Season, UpdateFlags } from '../../common/interfaces';
-import { DEFINED_RANDOM_SEED } from '../../generated/seededRandom';
 import { createSpeechDialogue, Dialogue, SpeechDialogueDesc } from '../dialogues';
 import { pushUpdateEntityToClient, sendAction } from '../entityUtils';
 import { lGunsTraderMessage } from '../localization/langMaps';
 import { SeededMath } from '../seededMath';
 import { EntityUpdateBase, ServerMap } from '../serverInterfaces';
-import { createTrade, openClientTrade, removeTrader } from '../trade';
+import { createTrade, getDaySeed, openClientTrade, removeTrader } from '../trade';
 import  * as inv from '../../common/inventory';
 import { addTrades, TradeDescription } from '../tradeItems';
 import { World } from '../world';
 import { createNpc } from './npcUtils/npcUtils';
-import { clearInterval } from 'timers';
 import { setPonyState } from '../../common/entityUtils';
 import { DefinedLocalization } from '../../common/localization';
+import { onEveryHour } from '../utils/timeSync';
 
 const NPC_NAME = 'Nitro Express';
 const DEFAULT_INFO = 'IBJ3aE+Iq1JlU0GjgmJIPDFRQDA9PT2eg2QnPRs3VkElQy8qOiY1Rje4n3gnPihMZ04cOR49XkB7AJUEIAAcwgE1ABPwADAAPIMAMhTEyBgTkGOSGdRBAIAjBQSpcUAMRRUBrnwjKGAHBBAIAA==';
@@ -131,9 +130,7 @@ export const explosiveWeapons: TradeDescription[] = [
 
 addTrades(...explosiveWeapons);
 
-export function createNPCNitroExpress(x: number, y : number, map: ServerMap, world: World, rollInterval: number) {
-	const seededRandomizer = new SeededMath(DEFINED_RANDOM_SEED);
-
+export function createNPCNitroExpress(x: number, y : number, map: ServerMap, world: World) {
 	const getInfo = (season: Season) => {
 		if (season === Season.Winter || season === Season.Spring) {
 			return WINTER_SPRING_INFO;
@@ -143,6 +140,7 @@ export function createNPCNitroExpress(x: number, y : number, map: ServerMap, wor
 	const traderMethods = createTrade(x, y, map);
 
 	const updateTrades = () => {
+		const seededRandomizer = new SeededMath(getDaySeed());
 		const trades = traderMethods.trader.trades;
 		const melee = meleeWeaponsTrade.filter(e => !trades.find(t => t.id === e.id)).sort(() => seededRandomizer.random() > 0.5 ? 1 : -1);
 		const ranged = rangedWeaponsTrade.filter(e => !trades.find(t => t.id === e.id)).sort(() => seededRandomizer.random() > 0.5 ? 1 : -1);
@@ -165,7 +163,7 @@ export function createNPCNitroExpress(x: number, y : number, map: ServerMap, wor
 		return createSpeechDialogue({...nitroExpressDialogues, entity: npc});
 	};
 
-	const intervalId = setInterval(updateTrades, rollInterval);
+	const timer = onEveryHour(() => updateTrades());
 
 	const npc = createNpc(x, y, NPC_NAME, getInfo(world.season), {
 		interact: {
@@ -176,7 +174,6 @@ export function createNPCNitroExpress(x: number, y : number, map: ServerMap, wor
 	});
 	npc.state = setPonyState(npc.state, EntityState.PonySitting);
 	let dialogue = getDialogues(world.holiday);
-
 
 	npc.onWorldStateChange = () => {
 		dialogue = getDialogues(world.holiday);
@@ -193,7 +190,7 @@ export function createNPCNitroExpress(x: number, y : number, map: ServerMap, wor
 	};
 
 	npc.destroy = () => {
-		clearInterval(intervalId);
+		timer.destroy();
 		removeTrader(traderMethods.trader);
 	};
 

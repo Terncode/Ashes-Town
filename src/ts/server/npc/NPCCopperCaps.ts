@@ -1,8 +1,7 @@
 import { Holiday, Season, UpdateFlags } from '../../common/interfaces';
-import { DEFINED_RANDOM_SEED } from '../../generated/seededRandom';
 import { SeededMath } from '../seededMath';
 import { EntityUpdateBase, NPC, ServerMap } from '../serverInterfaces';
-import { createTrade, openClientTrade, removeTrader } from '../trade';
+import { createTrade, getDaySeed, openClientTrade, removeTrader } from '../trade';
 import { TradeDescription, addTrades } from '../tradeItems';
 import { World } from '../world';
 import  * as inv from '../../common/inventory';
@@ -13,6 +12,7 @@ import { createRandomDialogue, traderDialogueFull, traderDialogueFullWinter } fr
 import { random } from '../../lodash';
 import { encryptInfo } from '../characterUtils';
 import { rect } from '../../common/rect';
+import { onEveryHour } from '../utils/timeSync';
 
 const NPC_NAME = 'Copper Caps';
 const NPC_INFO_DEFAULT = 'IAdwTBP/AACyfDNCMSW3rGhSOgAE/wR7AJUAIAAMyE3ABPwADAANQAOCAYIBBFAEJwAgRQElgAGAwuCEAOA=';
@@ -79,8 +79,7 @@ addTrades(...miscItems);
 addTrades(...fixPriceTradeItemsXmas);
 addTrades(...fixPriceTradeItemsHalloween);
 
-export function createNPCCopperCaps(x: number, y: number, map: ServerMap, world: World, rollInterval: number) {
-	const seededRandomizer = new SeededMath(DEFINED_RANDOM_SEED);
+export function createNPCCopperCaps(x: number, y: number, map: ServerMap, world: World) {
 	const getInfo = (season: Season, holiday: Holiday) => {
 		if (holiday === Holiday.Halloween) {
 			return NPC_INFO_HALLOWEEN;
@@ -93,6 +92,7 @@ export function createNPCCopperCaps(x: number, y: number, map: ServerMap, world:
 	const traderMethod = createTrade(x, y, map);
 
 	const updateTrades = (holiday: Holiday) => {
+		const seededRandomizer = new SeededMath(getDaySeed());
 		const trades = traderMethod!.trader.trades;
 		const generated: TradeDescription[] = [];
 		const availableTrades: TradeDescription[] = miscItems
@@ -161,11 +161,11 @@ export function createNPCCopperCaps(x: number, y: number, map: ServerMap, world:
 	mockNPC.interact = (_, client) => openClientTrade(client, traderMethod.trader);
 	const hoofLayering = npcTrader2(x - 0.78125, y + 0.875);
 
+	const timer = onEveryHour(() => updateTrades(world.holiday));
 
-	const intervalId = setInterval(() => updateTrades(world.holiday), rollInterval);
 	mockNPC.destroy = () => {
 		removeTrader(traderMethod.trader);
-		clearInterval(intervalId);
+		timer.destroy();
 		setTimeout(() => {
 			world.removeEntityFromSomeMap(eyes);
 		});

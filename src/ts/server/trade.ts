@@ -42,6 +42,16 @@ export function removeTrader(trader: ActiveTrader) {
 	trader.trades = [];
 }
 
+export function getDaySeed() {
+	const date = new Date();
+
+	date.setMilliseconds(0);
+	date.setSeconds(0);
+	date.setMinutes(0);
+	date.setHours(0);
+	return date.getTime();
+}
+
 const seededRandomizer = new SeededMath(DEFINED_RANDOM_SEED5);
 function updateTradersTrades(trader: ActiveTrader, tradeItems: TradeDescription[], message?: number | string, seededMath?: SeededMath) {
 	const math = seededMath || seededRandomizer;
