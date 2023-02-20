@@ -46,7 +46,6 @@ export class App implements OnInit, OnDestroy {
 	@ViewChild('reloadModal', { static: true }) reloadModal!: TemplateRef<any>;
 	@ViewChild('signInModal', { static: true }) signInModal!: TemplateRef<any>;
 	@ViewChild('tosModal', { static: true }) tosModal!: TemplateRef<any>;
-	dev = DEVELOPMENT;
 	readonly lang = lang;
 	readonly version = version;
 	readonly date = new Date();
@@ -107,6 +106,9 @@ export class App implements OnInit, OnDestroy {
 	}
 	get editingActions() {
 		return this.game.editingActions;
+	}
+	get showDebugger() {
+		return (DEVELOPMENT || BETA) && this.isMod;
 	}
 	ngOnInit() {
 		if (typeof ga !== 'undefined') {

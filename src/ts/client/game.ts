@@ -1408,7 +1408,7 @@ export class PonyTownGame implements Game {
 		drawOptions.renderItems = !this.settings.account.disableInvItemRendering;
 		drawOptions.ghosting = ghosting || undefined;
 
-		if (DEVELOPMENT) {
+		if (DEVELOPMENT || BETA) {
 			drawOptions.debug = this.debug;
 		}
 
@@ -1709,8 +1709,8 @@ export class PonyTownGame implements Game {
 		}
 
 		const showFPS = !!this.settings.browser.showFps;
-		const showPalette = DEVELOPMENT && this.debug.showPalette;
-		const showGraph = DEVELOPMENT && this.debug.showGraph;
+		const showPalette = BETA && this.debug.showPalette;
+		const showGraph = BETA && this.debug.showGraph;
 		const showAdditionalStats = false;
 
 		if (showFPS || showPalette || showAdditionalStats || showGraph) {
@@ -1776,7 +1776,7 @@ export class PonyTownGame implements Game {
 
 			TIMING && timeEnd();
 		}
-		if (DEVELOPMENT && this.debug.detailedInfo) {
+		if (BETA && this.debug.detailedInfo) {
 			ortho(this.fboMatrix, 0, gl.drawingBufferWidth / ratio, gl.drawingBufferHeight / ratio, 0, 0, 1000, false);
 			gl.uniformMatrix4fv(spriteShaderWithColor.uniforms.transform, false, this.fboMatrix);
 			gl.uniform2f(spriteShaderWithColor.uniforms.textureSize,

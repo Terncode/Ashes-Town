@@ -219,9 +219,9 @@ export function drawMap(
 // debug
 
 function drawDebugHelpers(batch: PaletteSpriteBatch, entities: Entity[], options: DrawOptions) {
-	if (DEVELOPMENT) {
+	if (BETA) {
 	}
-	if (DEVELOPMENT) {
+	if (BETA) {
 		const textColor = 0x000000b2;
 		const show = options.debug;
 
@@ -266,7 +266,7 @@ function drawDebugHelpers(batch: PaletteSpriteBatch, entities: Entity[], options
 }
 
 function drawDebugInWater(batch: PaletteSpriteBatch, map: WorldMap, camera: Camera) {
-	if (DEVELOPMENT) {
+	if (BETA) {
 		const color = withAlphaFloat(ORANGE, 0.4);
 
 		forEachRegion(map, region => {
@@ -307,7 +307,7 @@ function drawDebugInWater(batch: PaletteSpriteBatch, map: WorldMap, camera: Came
 }
 
 function drawDebugCollider(batch: PaletteSpriteBatch, map: WorldMap, camera: Camera) {
-	if (DEVELOPMENT) {
+	if (BETA) {
 		const color = withAlphaFloat(PURPLE, 0.4);
 
 		forEachRegion(map, ({ x, y, collider }) => {
@@ -349,7 +349,7 @@ function drawDebugCollider(batch: PaletteSpriteBatch, map: WorldMap, camera: Cam
 }
 
 function drawDebugWalkable(batch: PaletteSpriteBatch, map: WorldMap, camera: Camera) {
-	if (DEVELOPMENT) {
+	if (BETA) {
 		const color = withAlphaFloat(BLACK, 0.4);
 
 		forEachRegion(map, ({ x, y, walkableMap: waterMap }) => {
@@ -390,7 +390,7 @@ function drawDebugWalkable(batch: PaletteSpriteBatch, map: WorldMap, camera: Cam
 }
 
 export function drawDebugRegions(batch: SpriteBatch, map: WorldMap, player: Pony, { w, h }: Camera) {
-	if (DEVELOPMENT) {
+	if (BETA) {
 		const rw = 10;
 		const rh = 8;
 		const width = rw * map.regionsX;
@@ -419,7 +419,7 @@ export function drawDebugRegions(batch: SpriteBatch, map: WorldMap, player: Pony
 
 
 export function drawDebugGraph(game: PonyTownGame) {
-	if (DEVELOPMENT) {
+	if (BETA) {
 		const spriteBatch = game.webgl!.spriteBatch;
 		spriteBatch.begin();
 		const MAX_WIDTH = game.camera.w > 250 ? 250 : game.camera.w;
@@ -463,7 +463,7 @@ export function drawDebugGraph(game: PonyTownGame) {
 }
 
 function writeOptions(name: string, object: any, lines: string[]) {
-	if (DEVELOPMENT) {
+	if (BETA) {
 		const objKey: string[] = [];
 		const optionEntries = Object.entries(object);
 		if (optionEntries.length) {
@@ -494,7 +494,7 @@ function writeOptions(name: string, object: any, lines: string[]) {
 }
 
 export function drawDetailedInfo(game: PonyTownGame) {
-	if (DEVELOPMENT) {
+	if (BETA) {
 		const xOffset = 1;
 		const yOffset = 20;
 		//spriteBatch.begin();
