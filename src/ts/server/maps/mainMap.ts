@@ -21,7 +21,7 @@ import { getEntityTypeName, /* GhostAnimation,*/ DogDarkAnimation, CatAnimation,
 import { holdItem,  teleportTo } from '../playerUtils';
 import {  point } from '../../common/utils';
 import { sayToAll } from '../chat';
-import { /*tileHeight,*/ SECOND, MINUTE, DAY } from '../../common/constants';
+import { /*tileHeight,*/ SECOND, MINUTE } from '../../common/constants';
 import { setEntityName, updateEntityOptions, setEntityAnimation } from '../entityUtils';
 //import { toWorldX } from '../../common/positionUtils';
 import { deserializeTiles } from '../../common/compress';
@@ -1538,7 +1538,7 @@ export function createMainMap(world: World): ServerMap {
 			point(19.89, 19.38),
 			point(17.88, 16.75),
 		], world),
-		createNPCNitroExpress(22.5, 14.875, map, world, DAY),
+		createNPCNitroExpress(22.5, 14.875, map, world),
 	];
 	npcs.forEach(npc => add(npc));
 
@@ -1546,7 +1546,7 @@ export function createMainMap(world: World): ServerMap {
 		giantAi: undefined
 	};
 
-	const copperCaps = createNPCCopperCaps(copperCapsPos.x, copperCapsPos.y, map, world, DAY);
+	const copperCaps = createNPCCopperCaps(copperCapsPos.x, copperCapsPos.y, map, world);
 	npcs.push(copperCaps.npc);
 	add(copperCaps.npc);
 	copperCaps.entities.forEach(e => add(e));
