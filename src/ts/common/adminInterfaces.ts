@@ -365,16 +365,16 @@ export const accountFlags = [
 ];
 
 export const enum SupporterFlags {
-	None = 0, // 0                            000000000000
-	Supporter0 = 1, // 01                     000000000001
-	Supporter1 = 2, // 10                     000000000010
-	Supporter2 = 3, // 11                     000000000011
-	Supporter3 = 4, // 100                    000000000100
-	SupporterMask = 0x0007, // 7              000000000111
-	IgnoreSupporterLevel = 0x0080, // 128            000001000000
-	PastSupporter = 0x0100, // 265            000010000000
-	ForcePastSupporter = 0x0200, // 512       000100000000
-	IgnorePastSupporter = 0x0400, // 1024     001000000000
+	None = 0, // 0                            0000000000000
+	Supporter0 = 1, // 01                     0000000000001
+	Supporter1 = 2, // 10                     0000000000010
+	Supporter2 = 3, // 11                     0000000000011
+	Supporter3 = 4, // 100                    0000000000100
+	SupporterMask = 0x0007, // 7              0000000000111
+	IgnoreSupporterLevel = 0x0080, // 128            0000001000000
+	PastSupporter = 0x0100, // 265            0000010000000
+	ForcePastSupporter = 0x0200, // 512       0000100000000
+	IgnorePastSupporter = 0x0400, // 1024     0001000000000
 }
 
 export const supporterFlags = [
