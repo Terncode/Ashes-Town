@@ -311,7 +311,6 @@ export async function swapCharacter(client: IClient, world: World, query: MongoQ
 
 	const td = client.tokenData as TokenData;
 	td.character = client.character;
-	td.accountId = client.characterId;
 
 	client.pony.state &= ~EntityState.Magic;
 
