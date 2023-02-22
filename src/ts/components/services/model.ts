@@ -32,6 +32,7 @@ import { symModelFriends, symPonyInfo, symModelSavePony } from '../../common/sym
 import { GameService } from './gameService';
 import { PonyTownGame } from '../../client/game';
 
+
 export interface Friend extends FriendData {
 	entityId: number;
 	crc: number;
@@ -602,4 +603,5 @@ export class Model {
 
 		return observableToPromise(this.http.post<T>(url, data, { params, headers }));
 	}
+
 }

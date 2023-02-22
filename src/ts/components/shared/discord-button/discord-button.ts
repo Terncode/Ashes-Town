@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { discordLink } from '../../../client/data';
+import { Model } from '../../services/model';
 
 @Component({
 	selector: 'discord-button',
@@ -8,6 +9,10 @@ import { discordLink } from '../../../client/data';
 })
 export class DiscordButton {
 	readonly discordLink = discordLink;
-	constructor() {
+	constructor(private model: Model) {
 	}
+	get show() {
+		return true;
+	}
+
 }

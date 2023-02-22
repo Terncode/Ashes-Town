@@ -14,6 +14,7 @@ import * as langApp from '../../../client/localization/langApp';
 import * as lang from '../../../client/localization/langSupporter';
 import { customConfirm } from '../../../client/popups/confirm';
 import { BsModalService } from 'ngx-bootstrap/modal';
+import { attachDebugMethod } from '../../../common/utils';
 
 @Component({
 	selector: 'account',
@@ -44,7 +45,9 @@ export class Account implements OnInit, OnDestroy {
 	accountSaved = false;
 	hides: HiddenPlayer[] | undefined = undefined;
 	page = 0;
-	constructor(private model: Model, private modalService: BsModalService) {}
+	constructor(private model: Model, private modalService: BsModalService) {
+		attachDebugMethod('tes', this);
+	}
 
 	ngOnInit() {
 		const account = this.account!;

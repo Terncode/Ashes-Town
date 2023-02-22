@@ -1,6 +1,6 @@
 import { Component, OnInit, OnDestroy, Input, ViewChild } from '@angular/core';
 import { defaultExpression } from '../../../client/ponyUtils';
-import { SUPPORTER_PONY } from '../../../common/constants';
+import { DISCORD_PONY, SUPPORTER_PONY } from '../../../common/constants';
 import { Expression, Muzzle, HeadAnimation, Eye } from '../../../common/interfaces';
 import { excite } from '../../../common/ponyAnimations';
 import { FrameService, FrameLoop } from '../../services/frameService';
@@ -34,6 +34,7 @@ const DERP: Expression = {
 export class SupporterPony implements OnInit, OnDestroy {
 	@ViewChild('characterPreview', { static: true }) characterPreview!: CharacterPreview;
 	@Input() scale = 3;
+	@Input() ponyName = '';
 	pony = decompressPonyString(SUPPORTER_PONY);
 	state = defaultPonyState();
 	private expression?: Expression;
@@ -44,6 +45,9 @@ export class SupporterPony implements OnInit, OnDestroy {
 		this.loop = frameService.create(delta => this.tick(delta));
 	}
 	ngOnInit() {
+		if (this.ponyName === 'discord') {
+			this.pony = decompressPonyString(DISCORD_PONY);
+		}
 		this.loop.init();
 	}
 	ngOnDestroy() {
