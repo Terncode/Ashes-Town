@@ -777,7 +777,6 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 			{ $unset: { supporter: 1, supporterTier: 1, supporterDeclinedSince: 1 } }).exec();
 		this.auditLog('Reset supporter', undefined, accountId);
 	}
-
 	@Method({ promise: true })
 	async getAccountInventory(accountId: string) {
 		const inv = await getAccountInventory(accountId);

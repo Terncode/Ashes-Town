@@ -82,4 +82,5 @@ export class AdminOther implements OnInit, OnDestroy {
 	resetSuspiciousPonies() {
 		this.suspiciousPonies = this.model.state.loginServers[0].suspiciousPonies;
 	}
+
 }
