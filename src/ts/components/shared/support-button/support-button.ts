@@ -12,10 +12,17 @@ export class SupportButton {
 	readonly lang = lang;
 
 	constructor(private model: Model) {	}
+
 	get supporter() {
 		return this.model.supporter;
 	}
-
+	get supportUrl() {
+		return '';
+	}
+	get locale() {
+		
+		return '';
+	}
 	getLang(index: number) {
 		return definedLocalization.get(index);
 	}

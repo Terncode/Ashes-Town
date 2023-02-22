@@ -108,6 +108,7 @@ import { AlertModalComponent } from '../../client/popups/alert';
 import { ConfirmModalComponent } from '../../client/popups/confirm';
 import { PromptModalComponent } from '../../client/popups/prompt';
 import { SmartNumberInput } from './smart-number-input/smart-number-input';
+import { SupportLogos } from './support-logos/support-logos';
 
 const declarations = [
 	ActionBar,
@@ -126,6 +127,7 @@ const declarations = [
 	EntityBox,
 	SpriteSelection,
 	SupportButton,
+	SupportLogos,
 	SupporterPony,
 	DiscordButton,
 	DiscordPony,
