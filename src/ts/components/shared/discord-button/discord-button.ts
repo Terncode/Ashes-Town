@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
-import { discordLink } from '../../../client/data';
-import { Model } from '../../services/model';
+import { discordInviteLinkGlobal, discordInviteLinkRu } from '../../../client/data';
+import { faGlobe } from '../../../generated/fa-icons';
 
 @Component({
 	selector: 'discord-button',
@@ -8,11 +8,8 @@ import { Model } from '../../services/model';
 	styleUrls: ['discord-button.scss'],
 })
 export class DiscordButton {
-	readonly discordLink = discordLink;
-	constructor(private model: Model) {
-	}
-	get show() {
-		return true;
-	}
-
+	readonly discordInviteLink = discordInviteLinkGlobal;
+	readonly discordInviteLinkRu = discordInviteLinkRu;
+	readonly globe = faGlobe;
+	constructor() {}
 }

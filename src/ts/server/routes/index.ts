@@ -155,7 +155,10 @@ export function createIndex(assetsPath: string, adminAssetsPath: string) {
 			host: config.host,
 			title: config.title,
 			twitterLink: config.twitterLink,
-			discordLink: config.discordLink,
+			discordInviteLink: {
+				global: config.discord?.inviteLinkGlobal,
+				ru: config.discord?.inviteLinkRu
+			},
 			email: config.contactEmail,
 			logo: `${config.host}${getRevImageURL('logo-120.png')}`,
 			loadingImage: `data:image/gif;base64,${loadingImage.toString('base64')}`,
