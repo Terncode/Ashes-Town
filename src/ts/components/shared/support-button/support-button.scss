@@ -12,20 +12,41 @@
 	}
 }
 
+.sup-dropdown {
+	background-color: black;
+}
+
 
 .logo {
 	position: absolute;
 	left: 8px;
-	top: 5px;
+	top: 2px;
 	width: 30px;
 	height: 30px;
-	
+	font-size: 25px;
+
 	@media (max-width: 320px) {
 		display: none;
 	}
 }
 
+
+.logo2 {
+	position: absolute;
+	left: 340px;
+	top: 2px;
+	width: 30px;
+	height: 30px;
+	font-size: 25px;
+
+	@media (max-width: 320px) {
+		display: none;
+	}
+}
+
+
 .supporter-pony {
+	pointer-events: none;
 	position: absolute;
 	right: 0;
 	bottom: 0;
@@ -47,7 +68,31 @@
 	@media (max-width: 400px) {
 		display: none;
 	}
+}
 
+.supporter-pony-sitting {
+	pointer-events: none;
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	height: 70px;
+	width: 100px;
+	overflow: hidden;
+	border-radius: $border-radius-lg - 2px;
+	
+	> supporter-pony {
+
+		position: absolute;
+		bottom: -87px;
+		left: -25px;
+		@media (max-width: 500px) {
+			left: -5px;
+		}
+	}
+	
+	@media (max-width: 400px) {
+		display: none;
+	}
 }
 
 .text-patch {

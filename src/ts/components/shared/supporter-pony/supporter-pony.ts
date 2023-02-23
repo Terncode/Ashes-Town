@@ -2,11 +2,11 @@ import { Component, OnInit, OnDestroy, Input, ViewChild } from '@angular/core';
 import { defaultExpression } from '../../../client/ponyUtils';
 import { DISCORD_PONY, SUPPORTER_PONY } from '../../../common/constants';
 import { Expression, Muzzle, HeadAnimation, Eye } from '../../../common/interfaces';
-import { excite } from '../../../common/ponyAnimations';
 import { FrameService, FrameLoop } from '../../services/frameService';
 import { CharacterPreview } from '../character-preview/character-preview';
 import { decompressPonyString } from '../../../common/compressPony';
 import { defaultPonyState } from '../../../common/ponyHelpers';
+import { excite, sit } from '../../../common/ponyAnimations';
 
 const BLEP: Expression = {
 	...defaultExpression,
@@ -35,6 +35,7 @@ export class SupporterPony implements OnInit, OnDestroy {
 	@ViewChild('characterPreview', { static: true }) characterPreview!: CharacterPreview;
 	@Input() scale = 3;
 	@Input() ponyName = '';
+	@Input() sitting = false;
 	pony = decompressPonyString(SUPPORTER_PONY);
 	state = defaultPonyState();
 	private expression?: Expression;
@@ -47,6 +48,10 @@ export class SupporterPony implements OnInit, OnDestroy {
 	ngOnInit() {
 		if (this.ponyName === 'discord') {
 			this.pony = decompressPonyString(DISCORD_PONY);
+		}
+		if (this.sitting) {
+			this.state.animation = sit;
+			this.state.animationFrame = 0;
 		}
 		this.loop.init();
 	}
