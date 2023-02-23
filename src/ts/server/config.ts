@@ -4,7 +4,10 @@ import { ServerConfig } from '../common/adminInterfaces';
 export interface AppConfig {
 	title: string;
 	twitterLink?: string;
-	discordLink?: string;
+	discord?: {
+		inviteLinkGlobal?: string;
+		inviteLinkRu?: string;
+	};
 	contactEmail?: string;
 	port: number;
 	adminPort?: number;
