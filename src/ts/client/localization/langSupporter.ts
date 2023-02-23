@@ -153,3 +153,14 @@ export const lSupporterThanks = definedLocalization.define({
 	ru: 'Благодарим за Вашу поддержку!'
 });
 
+
+export const lSupporterSuggestingSupporting = definedLocalization.define({
+	default: 'Want to help the game?',
+	//ru: '',
+});
+
+export const lSupporterSuggestingDiscord = definedLocalization.define({
+	default: 'Support us on Discord!',
+	ru: 'Поддержите нас на Discord!'
+});
+
