@@ -33,7 +33,10 @@ export interface AppConfig {
 	assetsPath?: string;
 	season?: string;
 	holiday?: string;
-	oauth: { [key: string]: any };
+	oauth: {
+		[key: string]: any
+		connectOnly?: boolean;
+	};
 	servers: ServerConfig[];
 	facebookAppId?: string;
 }

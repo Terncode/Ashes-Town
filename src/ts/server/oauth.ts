@@ -56,7 +56,6 @@ const providerList: OAuthProviderInfo[] = [
 		name: 'Google',
 		color: '#DC4A3D',
 		strategy: GoogleStrategy,
-		connectOnly: true,
 	},
 	{
 		id: 'twitter',
@@ -75,7 +74,6 @@ const providerList: OAuthProviderInfo[] = [
 		name: 'GitHub',
 		color: '#800080',
 		strategy: GithubStrategy,
-		connectOnly: true,
 	},
 	{
 		id: 'vkontakte',
@@ -94,7 +92,15 @@ const providerList: OAuthProviderInfo[] = [
 	},
 ];
 
-providerList.forEach(p => p.auth = config.oauth[p.id]);
+providerList.forEach(p => {
+	const oauth = config.oauth[p.id] ? {...config.oauth[p.id]} : undefined;
+	if (oauth) {
+		const connectOnly = oauth.connectOnly;
+		delete oauth.connectOnly;
+		p.auth = config.oauth[p.id];
+		p.connectOnly = !!connectOnly;
+	}
+});
 providerList.filter(p => p.auth && p.auth.connectOnly).forEach(p => p.connectOnly = true);
 
 export const providers = providerList.filter(p => !!p.auth);
