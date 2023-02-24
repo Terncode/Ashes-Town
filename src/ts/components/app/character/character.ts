@@ -604,17 +604,20 @@ export class Character implements OnInit, OnDestroy {
 			let imported = 0;
 			let failed = 0;
 			const duplicate = new Set<string>();
+			let errorMessage = '';
 			for (const line of lines) {
 				try {
 					const [name, info, desc = ''] = line.split(/\t/g);
 					if (duplicate.has(info)) {
 						failed++;
+						DEVELOPMENT && console.error('Duplicate character');
 						continue;
 					}
 					duplicate.add(info);
 					const exist = this.model.account?.ponies?.some(p => p.info === info);
 					if (exist) {
 						failed++;
+						errorMessage = 'Duplicate character have been found that already exist on your account';
 						continue;
 					}
 					if (name && info) {
@@ -631,20 +634,21 @@ export class Character implements OnInit, OnDestroy {
 					}
 				} catch (e) {
 					failed++;
+					errorMessage = 'Failed to read the file';
 					DEVELOPMENT && console.error(e);
 				}
 			}
 			if (failed) {
 				if (imported) {
-					customAlert(this.modalService, `✔️ Successfully ${imported} ponies. ✖️ Failed to import ${failed} ponies`);
+					customAlert(this.modalService, `✔️ Successfully ${imported} ponies. ✖️ Failed to import ${failed} ponies${errorMessage ? `.\n${errorMessage}` : ''}`);
 				} else {
-					customAlert(this.modalService, `✖️ Failed to import ponies`);
+					customAlert(this.modalService, `✖️ Failed to import ponies${errorMessage ? `.\n${errorMessage}` : ''}`);
 				}
 			} else {
 				customAlert(this.modalService, `✔️ Imported ${imported} ponies`);
 			}
 		} else {
-			customAlert(this.modalService, `✖️ Failed to import ponies`);
+			customAlert(this.modalService, `✖️ File does not contain any ponies`);
 		}
 		input.value = '';
 	}
