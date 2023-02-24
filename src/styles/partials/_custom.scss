@@ -169,11 +169,11 @@ code {
 
 @each $color, $value in $theme-colors {
   .btn-group, .input-group-append, .input-group-prepend {
-		> .btn-#{$color}:not(:last-child) {
+		> .btn-#{"" + $color}:not(:last-child) {
 			border-right-color: darken($value, 10%);
 		}
 
-		> .btn-#{$color}:not(:first-child) {
+		> .btn-#{"" + $color}:not(:first-child) {
 			border-left-color: darken($value, 10%);
 		}
 	}
