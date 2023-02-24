@@ -6,7 +6,8 @@ const gulp = require('gulp');
 const _ = require('lodash');
 const gulpif = require('gulp-if');
 const rev = require('gulp-rev');
-const sass = require('gulp-sass');
+const gulpSass = require('gulp-sass');
+const dartSass = require('sass');
 const shell = require('gulp-shell');
 const cssnano = require('gulp-cssnano');
 const imagemin = require('gulp-imagemin');
@@ -23,6 +24,7 @@ const config = require('./config.json');
 const stamp = Math.floor(Math.random() * 0xffffffff);
 const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-';
 const HASH = _.range(0, 10).map(() => chars[Math.floor(Math.random() * chars.length)]).join('');
+const sass = gulpSass(dartSass);
 
 let development = true;
 
@@ -456,6 +458,7 @@ module.exports = {
 	build,
 	dev,
 	sprites: buildSprites,
+	sass: sassTasks,
 	default: dev,
 	test: watchTests,
 	changelog,
