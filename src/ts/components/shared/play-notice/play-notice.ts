@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { discordInviteLinkGlobal } from '../../../client/data';
 import { definedLocalization } from '../../../client/gameUtils';
 import { GENERAL_RULES, RU_GENERAL_RULES } from '../../../common/constants';
+import { Model } from '../../services/model';
 
 
 const generalRules = definedLocalization.define({
@@ -20,8 +21,15 @@ const rules = definedLocalization.define({
 })
 export class PlayNotice {
 	readonly discordLink = discordInviteLinkGlobal;
+	constructor(private model: Model) {	}
 	get generalRules() {
 		return definedLocalization.get(generalRules);
+	}
+	get renderSupNotice() {
+		return this.model.supportWall;
+	}
+	get supporterLevel() {
+		return this.model.account?.supporterAccessOnly;
 	}
 	get rules() {
 		return definedLocalization.get(rules).split('\n');

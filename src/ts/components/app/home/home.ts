@@ -81,6 +81,9 @@ export class Home implements  OnDestroy, OnInit {
 	get previewTag() {
 		return getPonyTag(this.previewPony || this.pony, this.account);
 	}
+	get supportWall() {
+		return this.model.supportWall;
+	}
 	private updateHeld() {
 		if (!this.gameService.playing) {
 			updateStateHeld(this.state, this.settings.browser, this.previewPony || this.pony, this.gameService.server?.id);

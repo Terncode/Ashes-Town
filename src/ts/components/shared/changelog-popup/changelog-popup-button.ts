@@ -27,10 +27,13 @@ export class ChangelogPopupButton implements OnDestroy, OnInit {
 		if (!this.game.model.account)
 			return;
 
-		const changelogVersion = this.game.settings.account.changelogVersion;
-		if (changelogVersion !== CHANGELOG.default[0].version) {
+		const changelogVersion = this.game.settings.account?.changelogVersion;
+		if (this.changelogExist && changelogVersion !== CHANGELOG.default[0].version) {
 			this.openModal();
 		}
+	}
+	get changelogExist() {
+		return !!CHANGELOG.default[0]
 	}
 
 	ngOnDestroy() {

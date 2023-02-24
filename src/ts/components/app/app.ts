@@ -185,6 +185,9 @@ export class App implements OnInit, OnDestroy {
 			}, 500);
 		}
 	}
+	get supportWall() {
+		return this.model.supportWall;
+	}
 	cancelReloadModal() {
 		if (this.reloadModalRef) {
 			this.reloadModalRef.hide();

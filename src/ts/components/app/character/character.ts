@@ -36,6 +36,7 @@ import { SettingsService } from '../../services/settingsService';
 import { customPrompt } from '../../../client/popups/prompt';
 import { BsModalService } from 'ngx-bootstrap/modal';
 import { customAlert } from '../../../client/popups/alert';
+import { Router } from '@angular/router';
 
 const frontHoofTitles = ['', 'Fetlocks', 'Paws', 'Claws', ''];
 const backHoofTitles = ['', 'Fetlocks', 'Paws', '', ''];
@@ -154,7 +155,8 @@ export class Character implements OnInit, OnDestroy {
 	private interval?: any;
 	private syncTimeout?: any;
 	private animationTime = 0;
-	constructor(private gameService: GameService, private model: Model, private settings: SettingsService, private modalService: BsModalService) {
+	constructor(private gameService: GameService, private model: Model, private settings: SettingsService,
+		private modalService: BsModalService, private router: Router) {
 		this.createMuzzles();
 		this.updateMuzzles();
 		this.updateHeld();
@@ -380,6 +382,9 @@ export class Character implements OnInit, OnDestroy {
 		return BATTLE_SADDLE.indexOf(type) !== -1;
 	}
 	ngOnInit() {
+		if (this.model.supportWall) {
+			this.router.navigate(['/']);
+		}
 		if (this.model.account) {
 			this.tags.push(...getAvailableTags(this.model.account));
 		}

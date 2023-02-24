@@ -12,12 +12,13 @@ import {
 } from '../db';
 import { UserError } from '../userError';
 import * as entities from '../../common/entities';
-import { includes, clamp, createValidBirthDate, parseISODate, formatISODate } from '../../common/utils';
+import { includes, clamp, createValidBirthDate, parseISODate, formatISODate, isNullUndefined } from '../../common/utils';
 import { getAccountAlertMessage } from '../accountUtils';
 import { getAge } from '../../common/adminUtils';
 import { UpdateQuery } from 'mongoose';
 import { getOriginFromHTTP } from '../originUtils';
 import { Request } from 'express';
+import { config } from '../config';
 
 export type GetAccountCharacters = ReturnType<typeof createGetAccountCharacters>;
 export type UpdateAccount = ReturnType<typeof createUpdateAccount>;
@@ -193,6 +194,10 @@ export const createGetAccountData =
 			data.alert = getAccountAlertMessage(account);
 			const origin = getOriginFromHTTP(req);
 			const country = origin.country.toUpperCase();
+			if (!isNullUndefined(config.supporterAccessOnly)) {
+				data.supporterAccessOnly = config.supporterAccessOnly;
+			}
+
 			const mod = getModState(account);
 			if (mod) {
 				if (mod > 1) {
