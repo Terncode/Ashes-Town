@@ -617,7 +617,7 @@ export class Character implements OnInit, OnDestroy {
 					const exist = this.model.account?.ponies?.some(p => p.info === info);
 					if (exist) {
 						failed++;
-						errorMessage = 'Duplicate character have been found that already exist on your account';
+						errorMessage = 'Duplicate character has been found that already exists on your account';
 						continue;
 					}
 					if (name && info) {
