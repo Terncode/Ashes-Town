@@ -19,7 +19,8 @@
 	"oauth": {
 		"google": {
 			"clientID": "<CLIENT_ID_HERE>",
-			"clientSecret": "<CLIENT_SECRET_HERE>"
+			"clientSecret": "<CLIENT_SECRET_HERE>",
+			"connectOnly": true
 		}
 	},
 	"assetsPath": "assets-source",
