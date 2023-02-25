@@ -1,16 +1,16 @@
 import { random, sample } from 'lodash';
-import { isEntityColliding } from '../../common/collision';
-import { SECOND } from '../../common/constants';
-import { createAnEntity } from '../../common/entities';
-import { isFacingRight } from '../../common/entityUtils';
-import { Entity, Point, Pony, WorldMap } from '../../common/interfaces';
-import { toWorldX } from '../../common/positionUtils';
-import { point, removeItem } from '../../common/utils';
-import { addEntity, removeEntity } from '../../common/worldMap';
-import { PonyTownGame } from '../game';
-import { weaponDescriptions } from '../../common/gunsDefinitions';
-import { Casing, HoldingGunState, Shoot, ShootEntity, WeaponDescription } from './gunsInterfaces';
-import { symGameMap } from '../../common/symbols';
+import { isEntityColliding } from '../common/collision';
+import { SECOND } from '../common/constants';
+import { createAnEntity } from '../common/entities';
+import { isFacingRight } from '../common/entityUtils';
+import { Entity, Point, Pony, WorldMap } from '../common/interfaces';
+import { toWorldX } from '../common/positionUtils';
+import { point, removeItem } from '../common/utils';
+import { addEntity, removeEntity } from '../common/worldMap';
+import { PonyTownGame } from './game';
+import { weaponDescriptions } from '../common/gunsDefinitions';
+import { Casing, HoldingGunState, Shoot, ShootEntity, WeaponDescription } from '../common/gunsInterfaces';
+import { symGameMap } from '../common/symbols';
 
 const bullets: Shoot[] = [];
 const ponyRestoreGun = new Map<Pony, HoldingGunState>();

@@ -22,7 +22,7 @@ import { nameToHTML } from '../common/emoji';
 import { createLightData } from '../common/timeUtils';
 import { mockPaletteManager } from '../common/ponyInfo';
 import { defaultPalette } from '../generated/sprites';
-import { shoot } from './guns/gunsLogic';
+import { shoot } from './gunsLogic';
 import { symGameMap } from '../common/symbols';
 import { decodeIntractableInterface } from '../common/encoders/interactableDecoder';
 import { decodeInventory } from '../common/encoders/inventoryDecoder';
