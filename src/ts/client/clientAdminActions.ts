@@ -1,16 +1,11 @@
 import { Method } from 'ag-sockets/dist/browser';
 import { AdminModel } from '../components/services/adminModel';
-import { ModelTypes } from '../common/adminInterfaces';
 import { ModelSubscriber } from '../components/services/modelSubscriber';
+import { ClientAdminActionsTemplate , ClientUpdate } from '../common/clientAdminActionsTemplate';
 
-export interface ClientUpdate {
-	type: ModelTypes;
-	id: string;
-	update: any;
-}
-
-export class ClientAdminActions {
+export class ClientAdminActions extends ClientAdminActionsTemplate {
 	constructor(private model: AdminModel) {
+		super();
 	}
 	connected() {
 		this.model.initialize(true);

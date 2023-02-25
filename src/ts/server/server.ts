@@ -22,8 +22,8 @@ import { rollbarCheckIgnore } from '../common/rollbar';
 import { isBanned } from '../common/adminUtils';
 import { includes } from '../common/utils';
 import { STAMP } from '../generated/hash';
-import { ClientActions } from '../client/clientActions';
-import { ClientAdminActions } from '../client/clientAdminActions';
+import { ClientActionsTemplate } from '../common/clientActionsTemplate';
+import { ClientAdminActionsTemplate } from '../common/clientAdminActionsTemplate';
 import { ServerActions } from './serverActions';
 import { AdminServerActions } from './adminServerActions';
 import { Account } from './db';
@@ -257,7 +257,7 @@ if (args.game) {
 		},
 	};
 
-	const gameSocket = host.socket(ServerActions, ClientActions, createServerActions as any, options);
+	const gameSocket = host.socket(ServerActions, ClientActionsTemplate, createServerActions as any, options);
 	const tokens = tokenService(gameSocket);
 
 	start(world, server);
@@ -284,11 +284,11 @@ if (args.admin) {
 		app.use('/api-internal-admin', internal(config, server), wrapApi(server, adminApi));
 	}
 
-	const createClient = (client: ClientAdminActions & ClientExtensions) =>
+	const createClient = (client: ClientAdminActionsTemplate & ClientExtensions) =>
 		new AdminServerActions(client, server, settings, adminService!, endPoints!, removedDocument);
 
 	const assetsBase = args.standaloneadmin ? '/admin' : '';
-	const adminSocket = host.socket(AdminServerActions, ClientAdminActions, createClient, socketOptionsBase);
+	const adminSocket = host.socket(AdminServerActions, ClientAdminActionsTemplate, createClient, socketOptionsBase);
 	const sendAdminPage = (entry: string) => index.admin(production, `${entry}/`, assetsBase, 'bootstrap-admin.js', adminSocket);
 
 	['/admin', '/nmm'].forEach(entry => {
@@ -309,7 +309,7 @@ if (args.tools) {
 }
 
 if (args.login) {
-	const socketOptions = createClientOptions(ServerActions, ClientActions, socketOptionsBase);
+	const socketOptions = createClientOptions(ServerActions, ClientActionsTemplate, socketOptionsBase);
 
 	const userPage = index.user(
 		production, '/', 'style.css', 'bootstrap.js', 'bootstrap-es.js', socketOptions, false, !!args.local, !production);
