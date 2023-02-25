@@ -1,4 +1,3 @@
-import { definedLocalization } from '../client/gameUtils';
 import { getEntityNameFromType } from '../components/services/model';
 import * as entities from './entities';
 import { DefinedLocalization, LocalizedText } from './localization';
@@ -21,7 +20,7 @@ export function localizeEntity(entity: TypeOrEntity, locale: LocalizedText) {
 	localizedNames.set(type, DefinedLocalization.define(locale));
 }
 
-export function getLocalizedEntityName(entity: TypeOrEntity) {
+export function getLocalizedEntityName(entity: TypeOrEntity, definedLocalization: DefinedLocalization) {
 	const id = localizedNames.get(entityType(entity));
 	return id ? definedLocalization.get(id) : '<missing name>';
 }
