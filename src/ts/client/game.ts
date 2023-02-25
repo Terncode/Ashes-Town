@@ -48,7 +48,7 @@ import { ClientSocketService } from '../components/services/gameService';
 import { initFeatureFlags, initLogger, log, createExpression, lookTowardPoint, createTargetedIrisesWithAdjustedEyelids, createExpressionForIrises, hasFeatureFlag } from './clientUtils';
 import { restorePlayerPosition, savePlayerPosition } from './sec';
 import { drawEntityLights, drawEntityLightSprites, drawMap, drawDebugRegions, drawDebugGraph, drawDetailedInfo } from './draw';
-import { updateTileSets, initializeTileHeightmaps } from './tileUtils';
+import { updateTileSets, initializeTileHeightmaps } from '../common/tileUtils';
 import {
 	downAction, upAction, turnHeadAction, boopAction, interact,
 } from './playerActions';

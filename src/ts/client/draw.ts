@@ -10,7 +10,7 @@ import { tileWidth, tileHeight, PONY_TYPE, REGION_SIZE, REGION_WIDTH, REGION_HEI
 import { forEachRegion, getAnyBounds, getRegion, isInWaterAt, isOnIceAt, isFullyInWater, getTile, getMapHeightAt } from '../common/worldMap';
 import { drawPonyEntity, drawPonyEntityLight, drawPonyEntityLightSprite } from '../common/pony';
 import { getInteractBounds, sortEntities, isHidden, getSitOnBounds } from '../common/entityUtils';
-import { drawTiles, drawTilesNew, drawTilesDebugInfo, waterHeight } from './tileUtils';
+import { drawTiles, drawTilesNew, drawTilesDebugInfo, waterHeight } from '../common/tileUtils';
 import { withAlphaFloat } from '../common/color';
 import { timeStart, timeEnd } from './timing';
 import { hasFlag } from '../common/utils';

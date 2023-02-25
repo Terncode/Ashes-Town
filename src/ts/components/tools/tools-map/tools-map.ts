@@ -12,7 +12,7 @@ import { drawCanvas } from '../../../graphics/contextSpriteBatch';
 import { paletteSpriteSheet } from '../../../generated/sprites';
 import { createRegion } from '../../../common/region';
 import { deserializeTiles } from '../../../common/compress';
-import { createTileSets } from '../../../client/tileUtils';
+import { createTileSets } from '../../../common/tileUtils';
 import { createCamera } from '../../../common/camera';
 import { mockPaletteManager } from '../../../common/ponyInfo';
 import { isCritter } from '../../../common/entityUtils';

@@ -40,7 +40,7 @@ import { toFriendOnline, toFriendOffline, FriendsService } from './services/frie
 import { isStaticCollision, fixCollision, updatePosition } from '../common/collision';
 import { HidingService } from './services/hiding';
 import { generateRegionCollider, generateRegionWalkableMap } from '../common/region';
-import { updateTileIndices } from '../client/tileUtils';
+import { updateTileIndices } from '../common/tileUtils';
 import { removeEntityFromRegion, replaceEntityInRegion } from './serverRegion';
 import { createIslandMap } from './maps/islandMap';
 import { createHouseMap } from './maps/houseMap';

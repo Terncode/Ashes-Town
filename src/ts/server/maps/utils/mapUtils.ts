@@ -6,7 +6,7 @@ import { getRegionGlobal, isEntityInBounds } from '../../../common/worldMap';
 import { /*getEntityType, */ AnimatedSkeletonAnimation, landmineAnimation, stableDoorAlarmAnimation, stableDoorAnimation } from '../../../common/entities';
 import { addEntityToRegion, getRegionTiles, removeEntityFromRegion } from '../../serverRegion';
 import * as entities from '../../../common/entities';
-import { updateTileIndices } from '../../../client/tileUtils';
+import { updateTileIndices } from '../../../common/tileUtils';
 import { generateRegionCollider, generateRegionWalkableMap } from '../../../common/region';
 import { PONY_TYPE, tileWidth, tileHeight, REGION_SIZE, MAX_HEALTH, MINUTE, SECOND } from '../../../common/constants';
 import { sayTo, saySystem } from '../../chat';

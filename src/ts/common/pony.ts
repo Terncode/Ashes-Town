@@ -44,7 +44,7 @@ import { PonyTownGame } from '../client/game';
 import { playEffect } from '../client/handlers';
 import * as sprites from '../generated/sprites';
 import { withAlpha } from './color';
-import { isSewerTile, isSwampTile } from '../client/tileUtils';
+import { isSewerTile, isSwampTile } from './tileUtils';
 import { MapType } from './interfaces';
 import { updateGunHold } from '../client/gunsLogic';
 import { symGameMap, symPalettePonyInfo } from './symbols';

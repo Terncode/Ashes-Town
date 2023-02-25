@@ -1,17 +1,17 @@
 import {
 	PaletteManager, Season, TileSets, Region, TileType, Camera, PaletteSpriteBatch, DrawOptions, WorldMap, IMap,
 	Sprite, MapType, TileSprites
-} from '../common/interfaces';
+} from './interfaces';
 import * as sprites from '../generated/sprites';
-import { getRegionTile, getRegionElevation } from '../common/region';
-import { getRegionGlobal } from '../common/worldMap';
-import { tileWidth, tileHeight, tileElevation, WATER_FPS, REGION_SIZE, WATER_HEIGHT, PONY_IN_WATER_HEIGHT } from '../common/constants';
-import { clamp, toInt, at, invalidEnumReturn } from '../common/utils';
-import { isAreaVisible } from '../common/camera';
-import { WHITE } from '../common/colors';
+import { getRegionTile, getRegionElevation } from './region';
+import { getRegionGlobal } from './worldMap';
+import { tileWidth, tileHeight, tileElevation, WATER_FPS, REGION_SIZE, WATER_HEIGHT, PONY_IN_WATER_HEIGHT } from './constants';
+import { clamp, toInt, at, invalidEnumReturn } from './utils';
+import { isAreaVisible } from './camera';
+import { WHITE } from './colors';
 import { releasePalette } from '../graphics/paletteManager';
 import { drawPixelText } from '../graphics/graphicsUtils';
-import { toScreenX, toScreenY, toWorldZ } from '../common/positionUtils';
+import { toScreenX, toScreenY, toWorldZ } from './positionUtils';
 
 const TILE_COUNTS = [[0, 4], [2, 3], [4, 3], [6, 3], [8, 3], [13, 3], [14, 3], [47, 4]];
 export const TILE_COUNT_MAP: number[] = [];

@@ -6,7 +6,7 @@ import { tileWidth, tileHeight, PONY_TYPE, REGION_SIZE, REGION_WIDTH, REGION_HEI
 import { isInTheAir, isFlying } from './entityUtils';
 import { isPony } from './pony';
 import { isWalkable } from './walkable';
-import { isSewerTile } from '../client/tileUtils';
+import { isSewerTile } from './tileUtils';
 
 export function isOutsideMap<T>(x: number, y: number, map: IMap<T>): boolean {
 	return x < 0 || y < 0 || x >= map.width || y >= map.height;
