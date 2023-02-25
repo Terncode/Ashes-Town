@@ -15,7 +15,7 @@ import { PONY_INFO_KEY, SECOND, SWAP_TIMEOUT } from '../common/constants';
 import { decompressPony, compressPony } from '../common/compressPony';
 import { canFly, canMagic } from '../client/ponyUtils';
 import { canUseTag } from '../common/tags';
-import { replaceEmojis } from '../client/emoji';
+import { replaceEmojis } from '../common/emoji';
 import { setEntityName, pushUpdateEntity, updateEntityState } from './entityUtils';
 import { saySystem } from './chat';
 import { isPonyFlying, isDrunk, isDrunkSittingState, isDrunkStandingState, setPonyState } from '../common/entityUtils';

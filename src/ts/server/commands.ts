@@ -5,7 +5,7 @@ import {
 import { hasRole } from '../common/accountUtils';
 import { intercom, utilitypoleMega, firefly, bat, spritebot, radio1Tall, radio1, cloud, getEntityType, getEntityTypeName, radio1Tall3 } from '../common/entities';
 import * as entities from '../common/entities';
-import { emojis } from '../client/emoji';
+import { emojis } from '../common/emoji';
 import { IClient, ServerMap, MapUsage } from './serverInterfaces';
 import { World, goToMap } from './world';
 import { NotificationService } from './services/notification';

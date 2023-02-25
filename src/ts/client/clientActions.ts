@@ -18,7 +18,7 @@ import {
 	updatePonyInfoWithPoof, subscribeRegion, handleUpdates, handleUpdateEntity, handleRemoveEntity, handleSays,
 	handleEntityInfo, handleUpdatePonies, filterEntityName, handleUpdateFriends
 } from './handlers';
-import { nameToHTML } from './emoji';
+import { nameToHTML } from '../common/emoji';
 import { createLightData } from '../common/timeUtils';
 import { mockPaletteManager } from '../common/ponyInfo';
 import { defaultPalette } from '../generated/sprites';

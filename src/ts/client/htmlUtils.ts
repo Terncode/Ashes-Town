@@ -1,4 +1,4 @@
-import { hasEmojis, splitEmojis, findEmoji, getEmojiImageAsync } from './emoji';
+import { hasEmojis, splitEmojis, findEmoji, getEmojiImageAsync } from '../common/emoji';
 import { Dict } from '../common/interfaces';
 import { font } from './fonts';
 import { getCharacterSprite } from '../graphics/spriteFont';

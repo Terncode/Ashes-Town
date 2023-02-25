@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { emojis } from '../../../client/emoji';
+import { emojis } from '../../../common/emoji';
 import { faArrowLeft, faArrowRight, faArrowUp, faArrowDown } from '../../../client/icons';
 import { contactEmail } from '../../../client/data';
 import { ActivatedRoute } from '@angular/router';
