@@ -1,5 +1,5 @@
 import { ClientExtensions, BinaryWriter } from 'ag-sockets';
-import { ClientActions } from '../client/clientActions';
+
 import {
 	Entity, ServerFlags, AccountSettings, NotificationFlags, Expression, Camera, SayData, Region, TileUpdate,
 	Rect, IMap, MapType, TileType, MapState, UpdateFlags, Action, EntityOrPonyOptions, EntityPlayerState, MapFlags,
@@ -10,6 +10,7 @@ import { AccountUpdate, CharacterState, GameServerSettings, OriginInfo, Suspicio
 import { MapUndo } from './playerUtils';
 import { World } from './world';
 import { DefinedLocalization, Language } from '../common/localization';
+import { ClientActionsTemplate } from '../common/clientActionsTemplate';
 
 export interface EntityUpdate {
 	entity: Entity;
@@ -189,7 +190,7 @@ export interface WallsHistory {
 	type: WallType;
 }
 
-export interface IClient extends ClientActions, ClientExtensions {
+export interface IClient extends ClientActionsTemplate, ClientExtensions {
 	// origin info
 	ip: string;
 	country: string;
