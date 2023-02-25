@@ -23,7 +23,6 @@ import {
 import { PonyTownGame } from './game';
 import { setupPlayer, savePlayerPosition } from './sec';
 import { PONY_INFO_KEY, FLY_DELAY, isChatlogRangeUnlimited, SECOND, PONY_TYPE, LIGHT_VOLUME_SCALE } from '../common/constants';
-import { containsCyrillic } from './clientUtils';
 import { dismissSays } from '../graphics/graphicsUtils';
 import { decodeUpdate, readOneUpdate } from '../common/encoders/updateDecoder';
 import { updateEntityVelocity, getSaysTime } from '../common/entityUtils';
@@ -46,6 +45,7 @@ import { BLACK, WHITE } from '../common/colors';
 import { toScreenX, toScreenYWithZ } from '../common/positionUtils';
 import { rect } from '../common/rect';
 import { symGameMap, symGameSelected, symModelFriends, symPonyInfo, symPalettePonyInfo } from '../common/symbols';
+import { containsCyrillic } from '../common/stringUtils';
 
 function log(message: string) {
 	if (DEVELOPMENT && !TESTS) {

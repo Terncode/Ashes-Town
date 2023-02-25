@@ -7,7 +7,6 @@ import {
 import { trimRepeatedLetters, urlRegexTexts, ipRegexText, urlExceptionRegex } from '../common/filterUtils';
 import { parseExpression } from '../common/expressionUtils';
 import { filterBadWords } from '../common/swears';
-import { cleanMessage } from '../client/clientUtils';
 import { parseCommand, getChatPrefix, RunCommand } from './commands';
 import { IClient, OnSuspiciousMessage, ServerEntity, OnMessageSettings } from './serverInterfaces';
 import { World } from './world';
@@ -20,6 +19,7 @@ import { tileWidth } from '../common/constants';
 import { isDrunk } from '../common/entityUtils';
 import { isPrivateMap } from './serverMap';
 import { DefinedLocalization } from '../common/localization';
+import { cleanMessage } from '../common/stringUtils';
 
 const allChatsDisabledMessage = DefinedLocalization.define({
 	default: `You have all chats disabled in the game settings (F2), other players will not see your messages`,

@@ -4,7 +4,6 @@ import { ChatType, isPartyChat, Entity, FakeEntity, SupporterData } from '../../
 import { SAY_MAX_LENGTH, MAX_DRUNK, SECOND } from '../../../common/constants';
 import { KeyString } from '../../../client/input/input';
 import { PonyTownGame } from '../../../client/game';
-import { cleanMessage, isSpamMessage } from '../../../client/clientUtils';
 import { faComment, faAngleDoubleRight } from '../../../client/icons';
 import { isInParty } from '../../../client/partyUtils';
 import { handleActionCommand } from '../../../client/playerActions';
@@ -15,6 +14,7 @@ import { invalidEnumReturn } from '../../../common/utils';
 import { findMatchingEntityNames, findEntityOrMockByAnyMeans, findBestEntityByName } from '../../../client/handlers';
 import { sample } from 'lodash';
 import { random } from '../../../lodash';
+import { cleanMessage, isSpamMessage } from '../../../common/stringUtils';
 
 const chatTypeNames: string[] = [];
 const chatTypeClasses: string[] = [];
