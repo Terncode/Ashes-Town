@@ -1,4 +1,4 @@
-import { definedLocalization } from '../gameUtils';
+import { DefinedLocalization } from '../../common/localization';
 import * as lang from './langCommon';
 
 // Localization for file
@@ -12,35 +12,35 @@ export const lRemove = lang.lRemove;
 export const lConfirmRemove = lang.lConfirmRemove;
 export const lLoading = lang.lLoading;
 
-export const lSendWhisper = definedLocalization.define({
+export const lSendWhisper = DefinedLocalization.define({
 	default: 'Send whisper',
 	ru: 'Отправить шёпот',
 });
-export const lInviteToParty = definedLocalization.define({
+export const lInviteToParty = DefinedLocalization.define({
 	default: 'Invite to party',
 	ru: 'Пригласить в пати',
 });
-export const lOpenProfile = definedLocalization.define({
+export const lOpenProfile = DefinedLocalization.define({
 	default: 'Open profile',
 	ru: 'Открыть профиль',
 });
-export const lShowAsOffline = definedLocalization.define({
+export const lShowAsOffline = DefinedLocalization.define({
 	default: 'Show as offline',
 	ru: 'Отображать как "не в сети"',
 });
-export const lFriends = definedLocalization.define({
+export const lFriends = DefinedLocalization.define({
 	default: 'Friends',
 	ru: 'Друзья',
 });
 
 //     lSelectPlayer1                        lSelectPlayer2
 // select a player and use {{ ICON }} menu to add them to your friends
-export const lSelectPlayer1 = definedLocalization.define({
+export const lSelectPlayer1 = DefinedLocalization.define({
 	default: 'select a player and use',
 	ru: 'Выберите игрока и нажмите на',
 });
 
-export const lSelectPlayer2 = definedLocalization.define({
+export const lSelectPlayer2 = DefinedLocalization.define({
 	default: 'menu to add them to your friends',
 	ru: 'чтобы добавить их в друзья',
 });

@@ -88,9 +88,6 @@ export class DefinedLocalization {
 			this.setLang(undefined);
 		}
 	}
-	define(locale: LocalizedText) {
-		return DefinedLocalization.define(locale);
-	}
 	static define(locale: LocalizedText) {
 		const entries = Object.entries(locale);
 

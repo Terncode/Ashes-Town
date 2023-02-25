@@ -1,4 +1,3 @@
-import { definedLocalization } from '../../client/gameUtils';
 import { DefinedLocalization } from '../../common/localization';
 
 export const lStableElevator = DefinedLocalization.define({
@@ -17,12 +16,12 @@ export const lOutOfOrder = DefinedLocalization.define({
 	ru: 'РЕМОНТ'
 });
 
-export const lFoodTraderMessage = definedLocalization.define({
+export const lFoodTraderMessage = DefinedLocalization.define({
 	default: 'Feeling hungry?',
 	ru: 'Как насчёт подкрепиться?'
 });
 
-export const lMechanicTraderMessage = definedLocalization.define({
+export const lMechanicTraderMessage = DefinedLocalization.define({
 	default: '...',
 	ru: '...'
 });
@@ -37,18 +36,18 @@ export const lToyTraderMessageHolidaySale = DefinedLocalization.define({
  	ru: 'Праздничные скидки!'
 });
 
-export const lGunsTraderMessage = definedLocalization.define({
+export const lGunsTraderMessage = DefinedLocalization.define({
 	default: 'There\'s no such thing as "too many guns".',
 	ru: 'Пушек много не бывает.'
 });
 
 
-export const lTraderMessage = definedLocalization.define({
+export const lTraderMessage = DefinedLocalization.define({
 	default: 'Here is what I have for sale today!',
 	ru: 'Во, глянь, чё у меня есть сёдня!'
 });
 
-export const lBartenderMessage = definedLocalization.define({
+export const lBartenderMessage = DefinedLocalization.define({
 	default: 'Pick your poison.',
 	ru: 'Выбирай, чем будешь травиться сегодня.'
 });

@@ -1,90 +1,90 @@
-import { definedLocalization } from '../gameUtils';
+import { DefinedLocalization } from '../../common/localization';
 
-export const lActions = definedLocalization.define({
+export const lActions = DefinedLocalization.define({
 	default: 'Actions',
 	ru: 'Действия',
 });
-export const lRightEye = definedLocalization.define({
+export const lRightEye = DefinedLocalization.define({
 	default: 'Right eye',
 	ru: 'Правый глаз',
 });
-export const lLeftEye = definedLocalization.define({
+export const lLeftEye = DefinedLocalization.define({
 	default: 'Left eye',
 	ru: 'Левый глаз',
 });
-export const lMouth = definedLocalization.define({
+export const lMouth = DefinedLocalization.define({
 	default: 'Mouth',
 	ru: 'Рот',
 });
-export const lExtra = definedLocalization.define({
+export const lExtra = DefinedLocalization.define({
 	default: 'Extra',
 	ru: 'Экстра',
 });
-export const lUseSameAsRight = definedLocalization.define({
+export const lUseSameAsRight = DefinedLocalization.define({
 	default: 'Use the same as right one',
 	ru: 'Копировать правый глаз',
 });
-export const lOtherOptions = definedLocalization.define({
+export const lOtherOptions = DefinedLocalization.define({
 	default: 'Other options',
 	ru: 'Другие настройки',
 });
-export const lBlush = definedLocalization.define({
+export const lBlush = DefinedLocalization.define({
 	default: 'Blush',
 	ru: 'Румянец',
 });
-export const lSleeping = definedLocalization.define({
+export const lSleeping = DefinedLocalization.define({
 	default: 'Sleeping',
 	ru: 'Сон',
 });
-export const lTears = definedLocalization.define({
+export const lTears = DefinedLocalization.define({
 	default: 'Tears',
 	ru: 'Слёзы',
 });
-export const lCrying = definedLocalization.define({
+export const lCrying = DefinedLocalization.define({
 	default: 'Crying',
 	ru: 'Плач',
 });
-export const lHearts = definedLocalization.define({
+export const lHearts = DefinedLocalization.define({
 	default: 'Hearts',
 	ru: 'Сердечки',
 });
-export const lDrunk = definedLocalization.define({
+export const lDrunk = DefinedLocalization.define({
 	default: 'Drunk',
 	ru: 'Опьянение',
 });
-export const lLockExpressionOnEffect = definedLocalization.define({
+export const lLockExpressionOnEffect = DefinedLocalization.define({
 	default: 'Lock expression on effect',
 	ru: 'Заблокировать выражения при эффекте',
 });
-export const lLockExpressionOnEffectTip = definedLocalization.define({
+export const lLockExpressionOnEffectTip = DefinedLocalization.define({
 	default: 'Locks setting your expression while you have effect on you',
 	ru: 'Запретить смену выражения лица если ваш персонаж находится под эффектом чего-либо',
 });
-export const lResetDef = definedLocalization.define({
+export const lResetDef = DefinedLocalization.define({
 	default: 'Reset to default actions',
 	ru: 'Сбросить панель действий',
 });
-export const lClearActionBar = definedLocalization.define({
+export const lClearActionBar = DefinedLocalization.define({
 	default: 'Clear action bar',
 	ru: 'Очистить панель действий',
 });
-export const lUndo = definedLocalization.define({
+export const lUndo = DefinedLocalization.define({
 	default: 'Undo',
 	ru: 'Отмена',
 });
-export const lExportActions = definedLocalization.define({
+export const lExportActions = DefinedLocalization.define({
 	default: 'Export actions',
 	ru: 'Экспорт действий',
 });
-export const lImportActions = definedLocalization.define({
+export const lImportActions = DefinedLocalization.define({
 	default: 'Import actions',
 	ru: 'Импорт действий',
 });
-export const lDragActions = definedLocalization.define({
+export const lDragActions = DefinedLocalization.define({
 	default: 'Drag actions to the action bar',
 	ru: 'Перетаскивайте действия на панель действий',
 });
-export const lClose = definedLocalization.define({
+export const lClose = DefinedLocalization.define({
 	default: 'Close',
 	ru: 'Закрыть',
 });

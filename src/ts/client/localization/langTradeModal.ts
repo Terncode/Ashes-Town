@@ -1,29 +1,30 @@
-import { definedLocalization } from '../gameUtils';
+import { DefinedLocalization } from '../../common/localization';
 
 // Localization for file
 // .src\ts\components\shared\trade-modal\trade-modal.pug
 
-export const lBuy = definedLocalization.define({
+
+export const lBuy = DefinedLocalization.define({
 	default: 'Buy',
 	 ru: 'Купить',
 });
 
-export const lSell = definedLocalization.define({
+export const lSell = DefinedLocalization.define({
 	default: 'Sell',
 	 ru: 'Продать',
 });
 
-export const lClose = definedLocalization.define({  //move to common
+export const lClose = DefinedLocalization.define({  //move to common
 	default: 'Close',
 	 ru: 'Закрыть',
 });
 
-export const lHave = definedLocalization.define({
+export const lHave = DefinedLocalization.define({
 	default: 'Have',
 	 ru: 'У Вас',
 });
 
-export const lInventoryFull = definedLocalization.define({
+export const lInventoryFull = DefinedLocalization.define({
 	default: 'Inventory full',
 	 ru: 'Инвентарь полон',
 });
@@ -31,59 +32,59 @@ export const lInventoryFull = definedLocalization.define({
 
 // src/ts/components/shared/player-trade-modal/player-trade-modal.ts
 
-export const lAwaitingConfirmation = definedLocalization.define({
+export const lAwaitingConfirmation = DefinedLocalization.define({
 	default: 'Awaiting confirmation from player',
 	ru: 'Ожидание подтверждения от игрока',
 });
 
-export const lConfirmationRequired = definedLocalization.define({
+export const lConfirmationRequired = DefinedLocalization.define({
 	default: 'You have to confirm this trade',
 	ru: 'Вы должны подтвердить готовность'
 });
 
-export const lReject = definedLocalization.define({ //move to common
+export const lReject = DefinedLocalization.define({ //move to common
 	default: 'Reject',
 	ru: 'Отказ'
 });
 
-export const lConfirm = definedLocalization.define({ //move to common
+export const lConfirm = DefinedLocalization.define({ //move to common
 	default: 'Confirm',
 	ru: 'Подтвердить'
 });
 
-export const lTradeWith = definedLocalization.define({
+export const lTradeWith = DefinedLocalization.define({
 	default: 'Trade with $NAME',
 	ru: 'Торговля с $NAME'
 });
 
 
-export const lTradeWithBadName = definedLocalization.define({
+export const lTradeWithBadName = DefinedLocalization.define({
 	default: 'Trading',
 	ru: 'Торговля'
 });
 
-export const lNotEnoughInventorySpace = definedLocalization.define({
+export const lNotEnoughInventorySpace = DefinedLocalization.define({
 	default: 'You don\'t have enough space in your inventory to accept this trade',
 	ru: 'У вас недостаточно места в инвентаре чтобы принять эту сделку'
 });
 
-export const lYouReceive = definedLocalization.define({
+export const lYouReceive = DefinedLocalization.define({
 	default: 'You receive',
 	ru: 'Вы получаете'
 });
 
-export const lYouOffer = definedLocalization.define({
+export const lYouOffer = DefinedLocalization.define({
 	default: 'You offer',
 	ru: 'Вы предлагаете'
 });
 
-export const lCaps = definedLocalization.define({ // NOTE: should reuse variable from other file ZNOTE: other variable is not capitalized
+export const lCaps = DefinedLocalization.define({ // NOTE: should reuse variable from other file ZNOTE: other variable is not capitalized
 	default: 'Caps',
 	ru: 'Крышки'
 });
 
 
-export const lInventory = definedLocalization.define({ // NOTE: should reuse variable from other file ZNOTE: there is no other variable
+export const lInventory = DefinedLocalization.define({ // NOTE: should reuse variable from other file ZNOTE: there is no other variable
 	default: 'Inventory',
 	ru: 'Инвентарь'
 });
