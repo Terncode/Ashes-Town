@@ -458,7 +458,6 @@ module.exports = {
 	build,
 	dev,
 	sprites: buildSprites,
-	sass: sassTasks,
 	default: dev,
 	test: watchTests,
 	changelog,
