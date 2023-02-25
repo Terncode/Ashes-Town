@@ -20,7 +20,6 @@ import { loadAndInitSpriteSheets, addTitles, createEyeSprite, addLabels } from '
 import { GameService } from '../../services/gameService';
 import { TRANSPARENT, BLACK, blushColor } from '../../../common/colors';
 import { precompressPony, compressPonyString, decompressPony, decompressPonyString } from '../../../common/compressPony';
-import { saveCanvas } from '../../../client/canvasUtils';
 import { drawPony } from '../../../client/ponyDraw';
 import { getProviderIcon } from '../../shared/sign-in-box/sign-in-box';
 import { faPlay, faLock, faSave, faCode, faInfoCircle } from '../../../client/icons';
@@ -33,6 +32,7 @@ import * as lang from '../../../client/localization/langApp';
 import { symModelSavePony, symPonyInfo } from '../../../common/symbols';
 import { Subscription } from 'rxjs';
 import { SettingsService } from '../../services/settingsService';
+import { saveAs, saveCanvas } from '../../../client/saveAs';
 
 const frontHoofTitles = ['', 'Fetlocks', 'Paws', 'Claws', ''];
 const backHoofTitles = ['', 'Fetlocks', 'Paws', '', ''];

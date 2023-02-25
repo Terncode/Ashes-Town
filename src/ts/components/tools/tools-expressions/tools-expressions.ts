@@ -3,7 +3,7 @@ import { PonyInfo, PonyState } from '../../../common/interfaces';
 import { toPalette, createDefaultPony, syncLockedPonyInfo } from '../../../common/ponyInfo';
 import { defaultPonyState, defaultDrawPonyOptions } from '../../../client/ponyHelpers';
 import { expressions } from '../../../common/expressions';
-import { createCanvas, disableImageSmoothing, saveCanvas } from '../../../client/canvasUtils';
+import { createCanvas, disableImageSmoothing } from '../../../client/canvasUtils';
 import { ContextSpriteBatch } from '../../../graphics/contextSpriteBatch';
 import { RED } from '../../../common/colors';
 import { loadAndInitSpriteSheets } from '../../../client/spriteUtils';
@@ -11,6 +11,7 @@ import { createBodyAnimation } from '../../../client/ponyAnimations';
 import { drawPony } from '../../../client/ponyDraw';
 import { faHome } from '../../../client/icons';
 import { paletteSpriteSheet } from '../../../generated/sprites';
+import { saveCanvas } from '../../../client/saveAs';
 
 @Component({
 	selector: 'tools-expressions',

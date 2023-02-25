@@ -19,7 +19,7 @@ import {
 } from '../../../client/ponyAnimations';
 import { ContextSpriteBatch } from '../../../graphics/contextSpriteBatch';
 import * as sprites from '../../../generated/sprites';
-import { createCanvas, disableImageSmoothing, saveCanvas } from '../../../client/canvasUtils';
+import { createCanvas, disableImageSmoothing } from '../../../client/canvasUtils';
 import { loadAndInitSpriteSheets, createEyeSprite } from '../../../client/spriteUtils';
 import { drawPony } from '../../../client/ponyDraw';
 import {
@@ -30,6 +30,7 @@ import {
 import { FrameService, FrameLoop } from '../../services/frameService';
 import { StorageService } from '../../services/storageService';
 import { decompressPonyString } from '../../../common/compressPony';
+import { saveCanvas } from '../../../client/saveAs';
 
 const ponyWidth = 80;
 const ponyHeight = 80;

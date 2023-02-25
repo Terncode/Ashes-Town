@@ -1,5 +1,4 @@
 import { max, compact } from 'lodash';
-import { saveAs } from 'file-saver';
 import { Psd, writePsd, Layer } from 'ag-psd';
 import { SpriteSet, PonyInfoNumber, PaletteSpriteSet, NoDraw } from '../../common/interfaces';
 import { times, cloneDeep, setFlag, includes, toInt } from '../../common/utils';
@@ -16,6 +15,7 @@ import * as sprites from '../../generated/sprites';
 import { drawPixelTextOnCanvas, fillRect } from '../../graphics/graphicsUtils';
 import { Sheet, SheetLayer, ignoreSet, DEFAULT_COLOR } from '../../common/sheets';
 import { createHeadAnimation } from '../../client/ponyAnimations';
+import { saveAs } from '../../client/saveAs';
 
 const PONY_X = 30;
 const PONY_Y = 50;
