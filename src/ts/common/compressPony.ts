@@ -1,11 +1,10 @@
 import { findLastIndex, isString, isBoolean, isNumber, merge } from 'lodash';
 import { fromByteArray, toByteArray } from 'base64-js';
-import { PonyInfoNumber, SpriteSet, PonyInfo, PonyInfoBase, PaletteManager, PalettePonyInfo, ColorExtraSet } from './interfaces';
+import { PonyInfoNumber, SpriteSet, PonyInfo, PonyInfoBase, PaletteManager, PalettePonyInfo, ColorExtraSet, ColorExtra } from './interfaces';
 import { syncLockedPonyInfoNumber, syncLockedPonyInfo, createBasePony, toPaletteNumber } from './ponyInfo';
 import { bitWriter, bitReader, ReadBits, WriteBits, countBits, numberToBitCount } from './bitUtils';
 import { BLACK, WHITE, TRANSPARENT } from './colors';
 import { at, toInt, pushUniq, array, clamp, includes, att } from './utils';
-import { getColorCount } from '../client/spriteUtils';
 import * as sprites from '../generated/sprites';
 import { parseColorFast, colorToHexRGB } from './color';
 import {
@@ -659,6 +658,10 @@ function readPonyFromString(info: string): Precompressed {
 		setFields: [],
 		cm: [],
 	};
+}
+
+export function getColorCount(sprite: ColorExtra | undefined): number {
+	return sprite && sprite.colors ? Math.floor((sprite.colors - 1) / 2) : 0;
 }
 
 // compress

@@ -23,10 +23,6 @@ export function createEyeSprite(eye: PonyEye | undefined, iris: number, defaultP
 	return eye && { color: eye.irises[iris]!, colors: 2, extra: eye.base, palettes: [defaultPalette] };
 }
 
-export function getColorCount(sprite: ColorExtra | undefined): number {
-	return sprite && sprite.colors ? Math.floor((sprite.colors - 1) / 2) : 0;
-}
-
 export function createSpriteUtils() {
 	createFonts();
 }
