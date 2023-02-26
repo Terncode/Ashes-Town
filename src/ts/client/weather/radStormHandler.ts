@@ -4,7 +4,7 @@ import { clamp, random } from '../../lodash';
 import { WeatherHandler, WorldMap, Region, WeatherDetails } from '../../common/interfaces';
 import { FlashHandler } from './flashHandler';
 import { REGION_SIZE, tileHeight, tileWidth } from '../../common/constants';
-import {  addEntity, forEachRegion, removeEntityDirectly, getRegionBoundsCords } from '../../common/worldMap';
+import {  addEntity, forEachRegion, removeEntityDirectly, getRegionBoundsCords } from '../worldMap';
 import { fog, /*FOG_HEIGHT, FOG_WIDTH*/ } from '../../common/entities';
 import { symGameMap } from '../../common/symbols';
 import { setPaletteManager } from '../../common/mixins';

@@ -3,7 +3,7 @@ import * as fs from 'fs';
 import { noop, random } from 'lodash';
 import { HOUR,  SEASON, HOLIDAY, UNHIDE_TIMEOUT, MINUTE } from '../common/constants';
 import { ServerConfig, Settings } from '../common/adminInterfaces';
-import { ClientActions } from '../client/clientActions';
+
 import {
 	updateAccountSafe, timeoutAccount, reportInviteLimitAccount, reportSwearingAccount, reportSpammingAccount,
 	reportFriendLimitAccount
@@ -34,6 +34,7 @@ import { parseSeason, parseHoliday } from '../common/utils';
 import { MoneyTransferService } from './services/moneyTransferService';
 import { FreezeService } from './services/freezeService';
 import { PlayerTradeService } from './services/playerTradeService';
+import { ClientActionsTemplate } from '../common/clientActionsTemplate';
 
 async function refreshSettings(account: IAccount) {
 	const a = await Account.findOne({ _id: account._id }, 'settings').exec();
@@ -112,7 +113,7 @@ export function createServerActionsFactory(
 		Math.random, isSuspiciousMessage);
 	const move = createMove(teleportCounter);
 
-	async function createServerActions(client: ClientActions & SocketClient & ClientExtensions & IClient) {
+	async function createServerActions(client: ClientActionsTemplate & SocketClient & ClientExtensions & IClient) {
 		const { account } = client.tokenData as TokenData;
 		const [friendIds, hideIds] = await Promise.all([findFriendIds(account._id), findHideIds(account._id)]);
 		createClientAndPony(client, friendIds, hideIds, server, world);

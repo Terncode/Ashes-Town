@@ -1,29 +1,30 @@
-import { definedLocalization } from '../gameUtils';
+
+import { DefinedLocalization } from '../../common/localization';
 import * as lang from './langCommon';
 import * as langSettings from './langSettingsModal';
 
 export const lKeybinds = langSettings.lKeybinds;
-export const lKey = definedLocalization.define({
+export const lKey = DefinedLocalization.define({
 	default: 'Action',
 	ru: 'Действие',
 });
 
-export const lFirstKey = definedLocalization.define({
+export const lFirstKey = DefinedLocalization.define({
 	default: 'Shortcut',
 	ru: 'Клавиша',
 });
 
-export const lSecondKey = definedLocalization.define({
+export const lSecondKey = DefinedLocalization.define({
 	default: 'Alternative',
 	ru: 'Альтернатива',
 });
 
-export const lThirdKey = definedLocalization.define({
+export const lThirdKey = DefinedLocalization.define({
 	default: 'Gamepad keybinds',
 	ru: 'Клавиши геймпада',
 });
 
-export const lNotAssigned = definedLocalization.define({
+export const lNotAssigned = DefinedLocalization.define({
 	default: 'not assigned',
 	ru: 'не назначено',
 });

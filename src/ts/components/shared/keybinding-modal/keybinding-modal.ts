@@ -8,6 +8,7 @@ import { readFileAsText } from '../../../client/clientUtils';
 import { includes, last, pushUniq, removeItem } from '../../../common/utils';
 import { localizeInputs, localizeKeyMap } from '../../../client/localization/langInput';
 import { definedLocalization } from '../../../client/gameUtils';
+import { saveAs } from '../../../client/saveAs';
 
 type KeySelector = {
 	userInput: UserInput;

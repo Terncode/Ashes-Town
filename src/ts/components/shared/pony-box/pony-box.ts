@@ -1,6 +1,6 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { PlayerAction, Pony, EntityPlayerState, Entity, EntityFlags } from '../../../common/interfaces';
-import { getPaletteInfo } from '../../../common/pony';
+import { getPaletteInfo } from '../../../client/pony';
 import { Model } from '../../services/model';
 import { PonyTownGame } from '../../../client/game';
 import {
@@ -12,10 +12,10 @@ import { isPonyInParty, isPartyLeader } from '../../../client/partyUtils';
 import { getTag } from '../../../common/tags';
 import { isIgnored, isHidden, isFriend, isNpc, getInteractBounds, entityInRange } from '../../../common/entityUtils';
 import { setFlag, clamp } from '../../../common/utils';
-import { pickEntitiesByRect } from '../../../common/worldMap';
 import { symGameMap, symGameSelected } from '../../../common/symbols';
 import { definedLocalization } from '../../../client/gameUtils';
 import * as lang from '../../../client/localization/langPonyBox';
+import { pickEntitiesByRect } from '../../../common/bounds';
 
 @Component({
 	selector: 'pony-box',

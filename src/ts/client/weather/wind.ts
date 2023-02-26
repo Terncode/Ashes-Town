@@ -2,9 +2,10 @@ import { CreateEntityMethod, Entity, Region, WeatherDetails } from '../../common
 import { setPaletteManager } from '../../common/mixins';
 import { symGameMap } from '../../common/symbols';
 import { pushUniq, removeItem } from '../../common/utils';
-import { addEntity, addEntityToRegion, getRegionBoundsCords, getRegionGlobal, removeEntity, removeEntityFromRegion } from '../../common/worldMap';
+import { addEntity, addEntityToRegion, getRegionBoundsCords, removeEntity, removeEntityFromRegion } from '../worldMap';
 import { clamp, random, sample } from '../../lodash';
 import { PonyTownGame } from '../game';
+import { getRegionGlobal } from '../../common/region';
 
 interface EntityLife {
 	entity: Entity;

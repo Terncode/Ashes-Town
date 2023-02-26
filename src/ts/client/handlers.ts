@@ -9,31 +9,30 @@ import {
 } from '../common/interfaces';
 import { bitmask, setFlag, findById, distance, hasFlag, distanceXY, invalidEnum, removeItem, assignAndClean, pushUniq, att, clamp } from '../common/utils';
 import { isChatVisible } from '../common/camera';
-import { createRegion, invalidateRegionsCollider, worldToRegionX, worldToRegionY } from '../common/region';
+import { createRegion, getRegionGlobal, getRegionUnsafe, invalidateRegionsCollider, worldToRegionX, worldToRegionY } from '../common/region';
 import { createAnEntity, item, poof, poof2 } from '../common/entities';
-import { getPonyState, setPonyState, isPonyFlying, addChatBubble, isHidden } from '../common/entityUtils';
+import { getPonyState, setPonyState, isPonyFlying, addChatBubble, isHidden, isPony, addOrRemoveFromEntityList } from '../common/entityUtils';
 import {
-	isPony, createPony, setPonyExpression, updatePonyInfo, updatePonyHold, doPonyAction, hasHeadAnimation,
+	createPony, setPonyExpression, updatePonyInfo, updatePonyHold, doPonyAction, hasHeadAnimation,
 	setHeadAnimation,
 	doBoopPonyAction,
 	isPonyBug,
 	updateHealthBar,
 	animateSwing,
-} from '../common/pony';
+} from './pony';
 import { PonyTownGame } from './game';
 import { setupPlayer, savePlayerPosition } from './sec';
 import { PONY_INFO_KEY, FLY_DELAY, isChatlogRangeUnlimited, SECOND, PONY_TYPE, LIGHT_VOLUME_SCALE } from '../common/constants';
-import { containsCyrillic } from './clientUtils';
 import { dismissSays } from '../graphics/graphicsUtils';
 import { decodeUpdate, readOneUpdate } from '../common/encoders/updateDecoder';
 import { updateEntityVelocity, getSaysTime } from '../common/entityUtils';
 import { decodePonyInfo } from '../common/compressPony';
 import { mockPaletteManager } from '../common/ponyInfo';
-import { yawn, laugh, sneeze, kiss, kissFly, kissFlyBug, excite, nod } from './ponyAnimations';
+import { yawn, laugh, sneeze, kiss, kissFly, kissFlyBug, excite, nod } from '../common/ponyAnimations';
 import {
-	findEntityById, getRegionGlobal, setTile, removeEntity, addEntity, removeEntityDirectly, setRegion,
-	addEntityToMapRegion, switchEntityRegion, getRegionUnsafe, addOrRemoveFromEntityList, forEachRegion,
-} from '../common/worldMap';
+	findEntityById, setTile, removeEntity, addEntity, removeEntityDirectly, setRegion,
+	addEntityToMapRegion, switchEntityRegion, forEachRegion,
+} from './worldMap';
 import { definedLocalization, isSelected } from './gameUtils';
 import { compareFriends } from '../components/services/model';
 import { canCollideWith } from '../common/collision';
@@ -46,6 +45,7 @@ import { BLACK, WHITE } from '../common/colors';
 import { toScreenX, toScreenYWithZ } from '../common/positionUtils';
 import { rect } from '../common/rect';
 import { symGameMap, symGameSelected, symModelFriends, symPonyInfo, symPalettePonyInfo } from '../common/symbols';
+import { containsCyrillic } from '../common/stringUtils';
 
 function log(message: string) {
 	if (DEVELOPMENT && !TESTS) {

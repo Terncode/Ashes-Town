@@ -3,9 +3,9 @@ import * as sprites from '../generated/sprites';
 import * as entities from '../common/entities';
 import { getEntityTypeName } from '../common/entities';
 import { INVENTORY_ROW_SIZE, INV_DEFAULT_STACK, SUPPORTED_INV_ROWS } from './constants';
-import { definedLocalization } from '../client/gameUtils';
-import { LocalizedText } from './localization';
-import { getSupData, repeat } from './utils';
+import { repeat } from 'rxjs';
+import { LocalizedText, DefinedLocalization } from './localization';
+import { getSupData } from './utils';
 
 export const inventoryItems = new Map<string, CreateInventoryItem>();
 export const inventoryItemsHash = new Map<number, CreateInventoryItem>();
@@ -66,7 +66,7 @@ function describeInventoryItem(id: string, locale: LocalizedText, invItem: InvIt
 	method.id = id;
 
 	if (invItem.description) {
-		method.description = definedLocalization.define(invItem.description);
+		method.description = DefinedLocalization.define(invItem.description);
 	}
 
 	// binds maxQuantity to function if is not provided the default value is used. if maxDurability exist item is not stackable
@@ -111,7 +111,7 @@ function describeInventoryItem(id: string, locale: LocalizedText, invItem: InvIt
 			console.error(`Inventory icon for ${id} does not exist!`);
 		}
 		method.icon = invItem.icon;
-		method.displayedName = definedLocalization.define(locale);
+		method.displayedName = DefinedLocalization.define(locale);
 	}
 
 	inventoryItems.set(id, method as CreateInventoryItem);

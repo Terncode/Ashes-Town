@@ -1,7 +1,7 @@
 import { once, noop } from 'lodash';
 import { ColorExtra, ColorExtraSets, PonyEye, SpriteSheet, Sprite } from '../common/interfaces';
 import { spriteSheets } from '../generated/sprites';
-import { loadImage, createCanvas } from '../client/canvasUtils';
+import { loadImage, createCanvas } from '../common/canvasUtils';
 import { getUrl } from './rev';
 import { createFonts } from './fonts';
 
@@ -21,10 +21,6 @@ export function addLabels(sprites: ColorExtraSets, labels: string[]) {
 
 export function createEyeSprite(eye: PonyEye | undefined, iris: number, defaultPalette: Uint32Array): ColorExtra | undefined {
 	return eye && { color: eye.irises[iris]!, colors: 2, extra: eye.base, palettes: [defaultPalette] };
-}
-
-export function getColorCount(sprite: ColorExtra | undefined): number {
-	return sprite && sprite.colors ? Math.floor((sprite.colors - 1) / 2) : 0;
 }
 
 export function createSpriteUtils() {

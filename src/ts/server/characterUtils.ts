@@ -13,12 +13,11 @@ import { ServerEntity, ServerMap, IClient, TokenData } from './serverInterfaces'
 import { pony as ponyEntity, getEntityType, getEntityTypeName } from '../common/entities';
 import { PONY_INFO_KEY, SECOND, SWAP_TIMEOUT } from '../common/constants';
 import { decompressPony, compressPony } from '../common/compressPony';
-import { canFly, canMagic } from '../client/ponyUtils';
 import { canUseTag } from '../common/tags';
-import { replaceEmojis } from '../client/emoji';
+import { replaceEmojis } from '../common/emoji';
 import { setEntityName, pushUpdateEntity, updateEntityState } from './entityUtils';
 import { saySystem } from './chat';
-import { isPonyFlying, isDrunk, isDrunkSittingState, isDrunkStandingState, setPonyState } from '../common/entityUtils';
+import { isPonyFlying, isDrunk, isDrunkSittingState, isDrunkStandingState, setPonyState, canPonyMagic, canPonyFly } from '../common/entityUtils';
 import { createCharacterState, updateClientCharacter, setDrunkAndState, addMintAltEffect, removeTheFence, getHoldItemName } from './playerUtils';
 import { encodeExpression } from '../common/encoders/expressionEncoder';
 import { FilterQuery } from 'mongoose';
@@ -150,8 +149,8 @@ export function updatePony(pony: ServerEntity, account: IAccount, character: ICh
 
 	pony.options = options;
 	pony.extraOptions = createExtraOptions(character);
-	pony.canFly = canFly(ponyInfo);
-	pony.canMagic = canMagic(ponyInfo);
+	pony.canFly = canPonyFly(ponyInfo);
+	pony.canMagic = canPonyMagic(ponyInfo);
 
 	// name
 	setEntityName(pony, allowedName);
@@ -253,7 +252,7 @@ export async function swapCharacter(client: IClient, world: World, query: Filter
 		return saySystem(client, `Cannot switch to same character`);
 	}
 
-	if (isPonyFlying(client.pony) && !canFly(decompressPony(character.info || ''))) {
+	if (isPonyFlying(client.pony) && !canPonyFly(decompressPony(character.info || ''))) {
 		return saySystem(client, `Can't swap to that character in-flight`);
 	}
 
@@ -313,7 +312,6 @@ export async function swapCharacter(client: IClient, world: World, query: Filter
 
 	const td = client.tokenData as TokenData;
 	td.character = client.character;
-	td.accountId = client.characterId;
 
 	client.pony.state &= ~EntityState.Magic;
 

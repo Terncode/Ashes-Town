@@ -7,10 +7,10 @@ import { drawBounds, drawPixelText, drawBoundsOutline, drawOutlineRect, drawWorl
 import { ORANGE, BLUE, PURPLE, BLACK, RED, WHITE, CYAN, HOTPINK, GRAY } from '../common/colors';
 import { toScreenX, toScreenY, toWorldX, toWorldY } from '../common/positionUtils';
 import { tileWidth, tileHeight, PONY_TYPE, REGION_SIZE, REGION_WIDTH, REGION_HEIGHT, PONY_IN_WATER_HEIGHT, WATER_FPS } from '../common/constants';
-import { forEachRegion, getAnyBounds, getRegion, isInWaterAt, isOnIceAt, isFullyInWater, getTile, getMapHeightAt } from '../common/worldMap';
-import { drawPonyEntity, drawPonyEntityLight, drawPonyEntityLightSprite } from '../common/pony';
+import { forEachRegion, getMapHeightAt } from './worldMap';
+import { drawPonyEntity, drawPonyEntityLight, drawPonyEntityLightSprite } from './pony';
 import { getInteractBounds, sortEntities, isHidden, getSitOnBounds } from '../common/entityUtils';
-import { drawTiles, drawTilesNew, drawTilesDebugInfo, waterHeight } from './tileUtils';
+import { drawTiles, drawTilesNew, drawTilesDebugInfo, waterHeight, getTile, isFullyInWater, isInWaterAt, isOnIceAt } from '../common/tileUtils';
 import { withAlphaFloat } from '../common/color';
 import { timeStart, timeEnd } from './timing';
 import { hasFlag } from '../common/utils';
@@ -21,6 +21,8 @@ import { font } from './fonts';
 import { drawOutlinedText } from '../graphics/spriteFont';
 import { symGameMap, symGameSelected, symGameSocket } from '../common/symbols';
 import { DebugArray } from '../common/utilClasses';
+import { getAnyBounds } from '../common/bounds';
+import { getRegion } from '../common/region';
 
 const SELECTED_ENTITY_BOUNDS = withAlphaFloat(ORANGE, 0.5);
 

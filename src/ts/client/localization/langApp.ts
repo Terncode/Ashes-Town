@@ -1,4 +1,5 @@
-import { definedLocalization } from '../gameUtils';
+import { DefinedLocalization } from '../../common/localization';
+
 export interface Lang {
 	fullName: string;
 	short: string | null;
@@ -17,807 +18,807 @@ if (DEVELOPMENT) {
 // Localization for file
 // .src\ts\components\app\app.pug
 
-export const lHome = definedLocalization.define({
+export const lHome = DefinedLocalization.define({
 	default: 'Home',
 	ru: 'Главная'
 });
-export const lHelp = definedLocalization.define({
+export const lHelp = DefinedLocalization.define({
 	default: 'Help',
 	ru: 'Помощь'
 });
-export const lAbout = definedLocalization.define({
+export const lAbout = DefinedLocalization.define({
 	default: 'About',
 	ru: 'Инфо'
 });
-export const lContributors = definedLocalization.define({
+export const lContributors = DefinedLocalization.define({
 	default: 'Contributors',
 	ru: 'Контрибьютеры'
 });
-export const lCharacters = definedLocalization.define({
+export const lCharacters = DefinedLocalization.define({
 	default: 'Characters',
 	ru: 'Персонажи'
 });
-export const lVersion = definedLocalization.define({
+export const lVersion = DefinedLocalization.define({
 	default: 'Version',
 	ru: 'Версия'
 });
-export const lPrivacyPolicy = definedLocalization.define({
+export const lPrivacyPolicy = DefinedLocalization.define({
 	default: 'Privacy policy',
 	ru: 'Политика конфиденциальности'
 });
-export const lTermsOfService = definedLocalization.define({
+export const lTermsOfService = DefinedLocalization.define({
 	default: 'Terms of service',
 	ru: 'Условия использования'
 });
-export const lCharMane = definedLocalization.define({
+export const lCharMane = DefinedLocalization.define({
 	default: 'manes',
 	ru: 'грива',
 });
-export const lCharHead = definedLocalization.define({
+export const lCharHead = DefinedLocalization.define({
 	default: 'head',
 	ru: 'голова',
 });
-export const lCharNeck = definedLocalization.define({
+export const lCharNeck = DefinedLocalization.define({
 	default: 'neck',
 	ru: 'шея',
 });
-export const lCharBody = definedLocalization.define({
+export const lCharBody = DefinedLocalization.define({
 	default: 'body',
 	ru: 'тело',
 });
-export const lCharItems = definedLocalization.define({
+export const lCharItems = DefinedLocalization.define({
 	default: 'items',
 	ru: 'вещи',
 });
-export const lCharTail = definedLocalization.define({
+export const lCharTail = DefinedLocalization.define({
 	default: 'tail',
 	ru: 'хвост',
 });
-export const lCharFace = definedLocalization.define({
+export const lCharFace = DefinedLocalization.define({
 	default: 'face',
 	ru: 'лицо',
 });
-export const lCharLegs = definedLocalization.define({
+export const lCharLegs = DefinedLocalization.define({
 	default: 'legs',
 	ru: 'ноги',
 });
-export const lCharLegsCapital = definedLocalization.define({
+export const lCharLegsCapital = DefinedLocalization.define({
 	default: 'Legs',
 	ru: 'Ноги',
 });
 
-export const lCharChest = definedLocalization.define({
+export const lCharChest = DefinedLocalization.define({
 	default: 'chest',
 	ru: 'перед',
 });
-export const lCharBack = definedLocalization.define({
+export const lCharBack = DefinedLocalization.define({
 	default: 'back',
 	ru: 'зад',
 });
-export const lCharWaist = definedLocalization.define({
+export const lCharWaist = DefinedLocalization.define({
 	default: 'waist',
 	ru: 'пояс',
 });
-export const lCharOther = definedLocalization.define({
+export const lCharOther = DefinedLocalization.define({
 	default: 'other',
 	ru: 'другое',
 });
-export const lCharEars = definedLocalization.define({
+export const lCharEars = DefinedLocalization.define({
 	default: 'Ears',
 	ru: 'Уши',
 });
-export const lCharEarRight = definedLocalization.define({
+export const lCharEarRight = DefinedLocalization.define({
 	default: 'Ear (right)',
 	ru: 'Ухо (правое)',
 });
-export const lCharEarLeft = definedLocalization.define({
+export const lCharEarLeft = DefinedLocalization.define({
 	default: 'Ear (left)',
 	ru: 'Ухо (левое)',
 });
-export const lCharCoat = definedLocalization.define({
+export const lCharCoat = DefinedLocalization.define({
 	default: 'Coat',
 	ru: 'Шерсть',
 });
-export const lCharCoatPattern = definedLocalization.define({
+export const lCharCoatPattern = DefinedLocalization.define({
 	default: 'Coat pattern',
 	ru: 'Шерсть',
 });
-export const lCharLegsBackRightPattern = definedLocalization.define({
+export const lCharLegsBackRightPattern = DefinedLocalization.define({
 	default: 'Back legs right',
 	ru: 'Задняя правая нога',
 });
-export const lCharLegsBackLeftPattern = definedLocalization.define({
+export const lCharLegsBackLeftPattern = DefinedLocalization.define({
 	default: 'Back legs left',
 	ru: 'Задние левая нога',
 });
-export const lCharLegsFrontRightPattern = definedLocalization.define({
+export const lCharLegsFrontRightPattern = DefinedLocalization.define({
 	default: 'Front legs right',
 	ru: 'Передняя правая нога',
 });
-export const lCharLegsFrontLeftPattern = definedLocalization.define({
+export const lCharLegsFrontLeftPattern = DefinedLocalization.define({
 	default: 'Front legs left',
 	ru: 'Передняя левая нога',
 });
-export const lCharLegsBack = definedLocalization.define({
+export const lCharLegsBack = DefinedLocalization.define({
 	default: 'Back legs',
 	ru: 'Задние ноги',
 });
-export const lCharLegsFront = definedLocalization.define({
+export const lCharLegsFront = DefinedLocalization.define({
 	default: 'Front legs',
 	ru: 'Передние ноги',
 });
-export const charHoovesFront = definedLocalization.define({
+export const charHoovesFront = DefinedLocalization.define({
 	default: 'Front hooves',
 	ru: 'Передние копыта',
 });
-export const lCharHoovesBack = definedLocalization.define({
+export const lCharHoovesBack = DefinedLocalization.define({
 	default: 'Back hooves',
 	ru: 'Задние копыта',
 });
-export const lCharHorn = definedLocalization.define({
+export const lCharHorn = DefinedLocalization.define({
 	default: 'Horn',
 	ru: 'Рог',
 });
-export const lCharMagic = definedLocalization.define({
+export const lCharMagic = DefinedLocalization.define({
 	default: 'Magic',
 	ru: 'Магия',
 });
-export const lCharWings = definedLocalization.define({
+export const lCharWings = DefinedLocalization.define({
 	default: 'Wings',
 	ru: 'Крылья',
 });
-export const lCharWingRight = definedLocalization.define({
+export const lCharWingRight = DefinedLocalization.define({
 	default: 'Wing (right)',
 	ru: 'Крыло (правое)',
 });
-export const lCharWingLeft = definedLocalization.define({
+export const lCharWingLeft = DefinedLocalization.define({
 	default: 'Wing (left)',
 	ru: 'Крыло (левое)',
 });
-export const lCharMane2 = definedLocalization.define({
+export const lCharMane2 = DefinedLocalization.define({
 	default: 'Mane',
 	ru: 'Грива',
 });
-export const lCharManeBack = definedLocalization.define({
+export const lCharManeBack = DefinedLocalization.define({
 	default: 'Back mane',
 	ru: 'Загривок',
 });
-export const lCharTail2 = definedLocalization.define({
+export const lCharTail2 = DefinedLocalization.define({
 	default: 'Tail',
 	ru: 'Хвост',
 });
-export const lCharEyes = definedLocalization.define({
+export const lCharEyes = DefinedLocalization.define({
 	default: 'Eyes',
 	ru: 'Глаза',
 });
-export const lCharEyeRight = definedLocalization.define({
+export const lCharEyeRight = DefinedLocalization.define({
 	default: 'Eye (right)',
 	ru: 'Глаз (правый)',
 });
-export const lCharEyeLeft = definedLocalization.define({
+export const lCharEyeLeft = DefinedLocalization.define({
 	default: 'Eye (left)',
 	ru: 'Глаз (левый)',
 });
-export const lCharMuzzle = definedLocalization.define({
+export const lCharMuzzle = DefinedLocalization.define({
 	default: 'Muzzle',
 	ru: 'Нос',
 });
-export const lCharFacePattern = definedLocalization.define({
+export const lCharFacePattern = DefinedLocalization.define({
 	default: 'Markings',
 	ru: 'Лицо',
 });
-export const lCharFacialHair = definedLocalization.define({
+export const lCharFacialHair = DefinedLocalization.define({
 	default: 'Facial hair',
 	ru: 'Лицевая растительность',
 });
-export const lCharMasks = definedLocalization.define({
+export const lCharMasks = DefinedLocalization.define({
 	default: 'Masks',
 	ru: 'Маски',
 });
-export const lCharFrontLegAccessory = definedLocalization.define({
+export const lCharFrontLegAccessory = DefinedLocalization.define({
 	default: 'Front leg accessory',
 	ru: 'Передние ноги',
 });
-export const lCharFrontLegAccessoryRight = definedLocalization.define({
+export const lCharFrontLegAccessoryRight = DefinedLocalization.define({
 	default: 'Front leg accessory (right)',
 	ru: 'Передняя нога (правая)',
 });
-export const lCharFrontLegAccessoryLeft = definedLocalization.define({
+export const lCharFrontLegAccessoryLeft = DefinedLocalization.define({
 	default: 'Front leg accessory (left)',
 	ru: 'Передняя нога (левая)',
 });
-export const lCharBackLegAccessory = definedLocalization.define({
+export const lCharBackLegAccessory = DefinedLocalization.define({
 	default: 'Back leg accessory',
 	ru: 'Задние ноги',
 });
-export const lCharBackLegAccessoryRight = definedLocalization.define({
+export const lCharBackLegAccessoryRight = DefinedLocalization.define({
 	default: 'Back leg accessory (right)',
 	ru: 'Задняя нога (правая)',
 });
-export const lCharBackLegAccessoryLeft = definedLocalization.define({
+export const lCharBackLegAccessoryLeft = DefinedLocalization.define({
 	default: 'Back leg accessory (left)',
 	ru: 'Задняя нога (левая)',
 });
-export const lCharFrontLegExtraAccessory = definedLocalization.define({
+export const lCharFrontLegExtraAccessory = DefinedLocalization.define({
 	default: 'Front leg extra accessory',
 	ru: 'Передняя нога доп.',
 });
-export const lCharFrontLegExtraAccessoryRight = definedLocalization.define({
+export const lCharFrontLegExtraAccessoryRight = DefinedLocalization.define({
 	default: 'Front leg extra accessory (right)',
 	ru: 'Передняя нога доп. (правая)',
 });
-export const lCharFrontLegExtraAccessoryLeft = definedLocalization.define({
+export const lCharFrontLegExtraAccessoryLeft = DefinedLocalization.define({
 	default: 'Front leg extra accessory (left)',
 	ru: 'Передняя нога доп. (левая)',
 });
-export const lCharFrontHoofRight = definedLocalization.define({
+export const lCharFrontHoofRight = DefinedLocalization.define({
 	default: 'Hoof (front, right)',
 	ru: 'Копыто (переднее, правое)',
 });
-export const lCharFrontHoofLeft = definedLocalization.define({
+export const lCharFrontHoofLeft = DefinedLocalization.define({
 	default: 'Hoof (front, left)',
 	ru: 'Копыто (переднее, левое)',
 });
-export const lCharBackHoofRight = definedLocalization.define({
+export const lCharBackHoofRight = DefinedLocalization.define({
 	default: 'Hoof (back, right)',
 	ru: 'Копыто (заднее, правое)',
 });
-export const lCharBackHoofLeft = definedLocalization.define({
+export const lCharBackHoofLeft = DefinedLocalization.define({
 	default: 'Hoof (back, left)',
 	ru: 'Копыто (заднее, левое)',
 });
-export const lCharEyeshadow = definedLocalization.define({
+export const lCharEyeshadow = DefinedLocalization.define({
 	default: 'Eyeshadow',
 	ru: 'Тени',
 });
-export const lCharLegsPattern = definedLocalization.define({
+export const lCharLegsPattern = DefinedLocalization.define({
 	default: 'Leg patterns',
 	ru: 'Ноги (окрас)',
 });
-export const lCharEyelashes = definedLocalization.define({
+export const lCharEyelashes = DefinedLocalization.define({
 	default: 'Eyelashes',
 	ru: 'Ресницы',
 });
-export const lCharEyeColor = definedLocalization.define({
+export const lCharEyeColor = DefinedLocalization.define({
 	default: 'Eye color',
 	'en-gb': 'Eye colour',
 	ru: 'Цвет глаз',
 });
-export const lCharEyeColorLeft = definedLocalization.define({
+export const lCharEyeColorLeft = DefinedLocalization.define({
 	default: 'Eye color (left)',
 	'en-gb': 'Eye colour (left)',
 	ru: 'Цвет глаза (левый)',
 });
-export const lCharEyesclera = definedLocalization.define({
+export const lCharEyesclera = DefinedLocalization.define({
 	default: 'Sclera',
 	ru: 'Склера',
 });
-export const lCharEyescleraLeft = definedLocalization.define({
+export const lCharEyescleraLeft = DefinedLocalization.define({
 	default: 'Sclera (left)',
 	ru: 'Склера (левая)',
 });
-export const lCharBlushColor = definedLocalization.define({
+export const lCharBlushColor = DefinedLocalization.define({
 	default: 'Blush color',
 	'en-gb': 'Blush colour',
 	ru: 'Цвет румянца',
 });
-export const lCharEyelashesColor = definedLocalization.define({
+export const lCharEyelashesColor = DefinedLocalization.define({
 	default: 'Eyelashes color',
 	'en-gb': 'Eyelashes colour',
 	ru: 'Цвет ресниц',
 });
-export const lCharEyelashesColorRight = definedLocalization.define({
+export const lCharEyelashesColorRight = DefinedLocalization.define({
 	default: 'Eyelash color (right)',
 	'en-gb': 'Eyelash colour (right)',
 	ru: 'Цвет ресниц (справа)',
 });
-export const lCharFangs = definedLocalization.define({
+export const lCharFangs = DefinedLocalization.define({
 	default: 'Fangs',
 	ru: 'Клыки',
 });
-export const lCharMouth = definedLocalization.define({
+export const lCharMouth = DefinedLocalization.define({
 	default: 'Mouth',
 	ru: 'Рот',
 });
-export const lCharHeadAccessories = definedLocalization.define({
+export const lCharHeadAccessories = DefinedLocalization.define({
 	default: 'Head accessories',
 	ru: 'Головные уборы',
 });
-export const lCharEarAccessories = definedLocalization.define({
+export const lCharEarAccessories = DefinedLocalization.define({
 	default: 'Ear accessories',
 	ru: 'Серьги',
 });
-export const lCharFaceAccessories = definedLocalization.define({
+export const lCharFaceAccessories = DefinedLocalization.define({
 	default: 'Face accessories',
 	ru: 'Аксессуары для лица',
 });
-export const lCharFaceAccessoriesAbove = definedLocalization.define({
+export const lCharFaceAccessoriesAbove = DefinedLocalization.define({
 	default: 'Show face accessory above mask',
 	ru: 'Отображать аксессуар для лица поверх маски',
 });
-export const lCharMaskAccessoriesAbove = definedLocalization.define({
+export const lCharMaskAccessoriesAbove = DefinedLocalization.define({
 	default: 'Show mask under face accessory',
 	ru: 'Отображать маску под аксессуаром для лица',
 });
-export const lCharToys = definedLocalization.define({
+export const lCharToys = DefinedLocalization.define({
 	default: 'Toys',
 	ru: 'Игрушки',
 });
-export const lCharNeckAccessories = definedLocalization.define({
+export const lCharNeckAccessories = DefinedLocalization.define({
 	default: 'Neck accessories',
 	ru: 'Аксессуары на шею',
 });
-export const lCharChestAccessories = definedLocalization.define({
+export const lCharChestAccessories = DefinedLocalization.define({
 	default: 'Chest accessories',
 	ru: 'Аксессуары на тело',
 });
-export const lCharBackAccessories = definedLocalization.define({
+export const lCharBackAccessories = DefinedLocalization.define({
 	default: 'Back accessories',
 	ru: 'Аксессуары на зад',
 });
-export const lCharWaistAccessories = definedLocalization.define({
+export const lCharWaistAccessories = DefinedLocalization.define({
 	default: 'Waist accessories',
 	ru: 'Аксессуары на пояс',
 });
-export const lCharBattleSaddles = definedLocalization.define({
+export const lCharBattleSaddles = DefinedLocalization.define({
 	default: 'Battle saddles',
 	ru: 'Боевые сёдла',
 });
-export const lCharWeapons = definedLocalization.define({
+export const lCharWeapons = DefinedLocalization.define({
 	default: 'Weapons',
 	ru: 'Оружие',
 });
-export const lCharBodyExtras = definedLocalization.define({
+export const lCharBodyExtras = DefinedLocalization.define({
 	default: 'Extras',
 	ru: 'Дополнительно',
 });
-export const lCharLegFrontArmorTop = definedLocalization.define({
+export const lCharLegFrontArmorTop = DefinedLocalization.define({
 	default: 'Both front top',
 	ru: 'Обе передние сверху',
 });
-export const lCharLegFrontArmorTopLeft = definedLocalization.define({
+export const lCharLegFrontArmorTopLeft = DefinedLocalization.define({
 	default: 'Front top left',
 	ru: 'Передняя верхняя слева',
 });
-export const lCharLegFrontArmorTopRight = definedLocalization.define({
+export const lCharLegFrontArmorTopRight = DefinedLocalization.define({
 	default: 'Front top right',
 	ru: 'Передняя верхняя справа',
 });
-export const lCharLegFrontArmorBottom = definedLocalization.define({
+export const lCharLegFrontArmorBottom = DefinedLocalization.define({
 	default: 'Both front bottom',
 	ru: 'Обе передних снизу',
 });
-export const lCharLegFrontArmorBottomLeft = definedLocalization.define({
+export const lCharLegFrontArmorBottomLeft = DefinedLocalization.define({
 	default: 'Front bottom left',
 	ru: 'Передняя нижняя слева',
 });
-export const lCharLegFrontArmorBottomRight = definedLocalization.define({
+export const lCharLegFrontArmorBottomRight = DefinedLocalization.define({
 	default: 'Front bottom right',
 	ru: 'Передняя нижняя справа',
 });
-export const lCharLegBackArmorTop = definedLocalization.define({
+export const lCharLegBackArmorTop = DefinedLocalization.define({
 	default: 'Both back top',
 	ru: 'Обе задние сверху',
 });
-export const lCharLegBackArmorTopLeft = definedLocalization.define({
+export const lCharLegBackArmorTopLeft = DefinedLocalization.define({
 	default: 'Back top left',
 	ru: 'Задняя верхняя слева',
 });
-export const lCharLegBackArmorTopRight = definedLocalization.define({
+export const lCharLegBackArmorTopRight = DefinedLocalization.define({
 	default: 'Back top right',
 	ru: 'Задняя верхняя справа',
 });
-export const lCharLegBackArmorBottom = definedLocalization.define({
+export const lCharLegBackArmorBottom = DefinedLocalization.define({
 	default: 'Both back bottom',
 	ru: 'Обе задние снизу',
 });
-export const lCharLegBackArmorBottomLeft = definedLocalization.define({
+export const lCharLegBackArmorBottomLeft = DefinedLocalization.define({
 	default: 'Back bottom left',
 	ru: 'Задняя нижняя слева',
 });
-export const lCharLegBackArmorBottomRight = definedLocalization.define({
+export const lCharLegBackArmorBottomRight = DefinedLocalization.define({
 	default: 'Back bottom right',
 	ru: 'Задняя нижняя справа',
 });
-export const lCharFrontAndBackLegs = definedLocalization.define({
+export const lCharFrontAndBackLegs = DefinedLocalization.define({
 	default: 'for front and back legs',
 	ru: 'на передние и задние',
 });
-export const lCharBothFrontLegs = definedLocalization.define({
+export const lCharBothFrontLegs = DefinedLocalization.define({
 	default: 'for both front legs',
 	ru: 'обе передние ноги',
 });
-export const lCharBothBackLegs = definedLocalization.define({
+export const lCharBothBackLegs = DefinedLocalization.define({
 	default: 'for both back legs',
 	ru: 'обе задние ноги',
 });
-export const lCharBothFrontLegsExtra = definedLocalization.define({
+export const lCharBothFrontLegsExtra = DefinedLocalization.define({
 	default: 'for both front legs extra',
 	ru: 'обе передние ноги доп.',
 });
-export const lCharShowPreview = definedLocalization.define({
+export const lCharShowPreview = DefinedLocalization.define({
 	default: 'show preview',
 	ru: 'предпросмотр',
 });
-export const lCharShowPreview2 = definedLocalization.define({
+export const lCharShowPreview2 = DefinedLocalization.define({
 	default: '(you have to enable these accessories in-game)',
 	ru: '(эти игрушки нужно надевать в самой игре)',
 });
-export const lCharSleeves = definedLocalization.define({
+export const lCharSleeves = DefinedLocalization.define({
 	default: 'Sleeves',
 	ru: 'Рукава',
 });
-export const lCharPantSleeves = definedLocalization.define({
+export const lCharPantSleeves = DefinedLocalization.define({
 	default: 'Sleeves',
 	ru: 'Штанины',
 });
-export const lCharBothFrontLegsTop = definedLocalization.define({
+export const lCharBothFrontLegsTop = DefinedLocalization.define({
 	default: 'for both front legs top',
 	ru: 'обе передние ноги, верх',
 });
-export const lCharBothFrontLegsBottom = definedLocalization.define({
+export const lCharBothFrontLegsBottom = DefinedLocalization.define({
 	default: 'for both front legs bottom ',
 	ru: 'обе передние ноги, низ',
 });
-export const lCharBothBackLegsTop = definedLocalization.define({
+export const lCharBothBackLegsTop = DefinedLocalization.define({
 	default: 'for both back legs top',
 	ru: 'обе задние ноги, верх',
 });
-export const lCharBothBackLegsBottom = definedLocalization.define({
+export const lCharBothBackLegsBottom = DefinedLocalization.define({
 	default: 'for both back legs bottom',
 	ru: 'обе задние ноги, низ',
 });
-export const lCharMatchFrontHooves = definedLocalization.define({
+export const lCharMatchFrontHooves = DefinedLocalization.define({
 	default: 'Match front hooves',
 	ru: 'Одинаковые передние копыта',
 });
-export const lCharMatchBackHooves = definedLocalization.define({
+export const lCharMatchBackHooves = DefinedLocalization.define({
 	default: 'Match back hooves',
 	ru: 'Одинаковые задние копыта',
 });
-export const lCharMatchEars = definedLocalization.define({
+export const lCharMatchEars = DefinedLocalization.define({
 	default: 'Match ears',
 	ru: 'Одинаковые уши',
 });
-export const lCharMatchWings = definedLocalization.define({
+export const lCharMatchWings = DefinedLocalization.define({
 	default: 'Match wings',
 	ru: 'Одинаковые крылья',
 });
-export const lCharMatchLegPatterns = definedLocalization.define({
+export const lCharMatchLegPatterns = DefinedLocalization.define({
 	default: 'Match leg patterns',
 	ru: 'Одинаковые окрасы ног',
 });
-export const lCharMatchFrontLegPatterns = definedLocalization.define({
+export const lCharMatchFrontLegPatterns = DefinedLocalization.define({
 	default: 'Match front legs patterns',
 	ru: 'Одинак. окрасы передних ног',
 });
-export const lCharMatchBackLegPatterns = definedLocalization.define({
+export const lCharMatchBackLegPatterns = DefinedLocalization.define({
 	default: 'Match back legs patterns',
 	ru: 'Одинак. окрасы задних ног',
 });
-export const lCharMatchedSleeves = definedLocalization.define({
+export const lCharMatchedSleeves = DefinedLocalization.define({
 	default: 'Both sleeves',
 	ru: 'Одинаковые рукава',
 });
-export const lCharSleeveLeft = definedLocalization.define({
+export const lCharSleeveLeft = DefinedLocalization.define({
 	default: 'Left sleeve',
 	ru: 'Левый рукав',
 });
-export const lCharSleeveRight = definedLocalization.define({
+export const lCharSleeveRight = DefinedLocalization.define({
 	default: 'Right sleeve',
 	ru: 'Правый рукав',
 });
 
-export const lCharSameSleeves = definedLocalization.define({
+export const lCharSameSleeves = DefinedLocalization.define({
 	default: 'Use the same sleeves',
 	ru: 'Исп. одинаковые рукава',
 });
-export const lCharNoFly = definedLocalization.define({
+export const lCharNoFly = DefinedLocalization.define({
 	default: 'This wing combination doesn\'t allow you to fly',
 	ru: 'Эта комбинация крыльев не позволит вам летать',
 });
 
-export const lCharSameAccessory = definedLocalization.define({
+export const lCharSameAccessory = DefinedLocalization.define({
 	default: 'Use the same accessory',
 	ru: 'Исп. одинаковые аксессуары',
 });
-export const lCharColorPattern = definedLocalization.define({
+export const lCharColorPattern = DefinedLocalization.define({
 	default: 'Color pattern',
 	'en-gb': 'Colour pattern',
 	ru: 'Окрас',
 });
-export const lCharColor = definedLocalization.define({
+export const lCharColor = DefinedLocalization.define({
 	default: 'Color',
 	'en-gb': 'Colour',
 	ru: 'Цвет',
 });
-export const lCharImportPony = definedLocalization.define({
+export const lCharImportPony = DefinedLocalization.define({
 	default: 'Import pony',
 	ru: 'Загрузить персонажа',
 });
-export const lCharImportOptions = definedLocalization.define({
+export const lCharImportOptions = DefinedLocalization.define({
 	default: 'Import options',
 	ru: 'Импорт',
 });
-export const lCharShowSocial = definedLocalization.define({
+export const lCharShowSocial = DefinedLocalization.define({
 	default: 'Show social site',
 	ru: 'Отображать соц. сеть',
 });
-export const lCharAdvanced = definedLocalization.define({
+export const lCharAdvanced = DefinedLocalization.define({
 	default: 'Advanced options',
 	ru: 'Расширенные настройки',
 });
-export const lCharRespawn = definedLocalization.define({
+export const lCharRespawn = DefinedLocalization.define({
 	default: 'always respawn inside Stable',
 	ru: 'всегда появляться в Стойле',
 });
-export const lCharOutlines = definedLocalization.define({
+export const lCharOutlines = DefinedLocalization.define({
 	default: 'allow custom outlines',
 	ru: 'изменяемые контуры',
 });
-export const lCharDarkenOutlines = definedLocalization.define({
+export const lCharDarkenOutlines = DefinedLocalization.define({
 	default: 'don\'t darken outlines',
 	ru: 'не затемнять контуры',
 });
-export const lCharDontDarkenOutlines = definedLocalization.define({
+export const lCharDontDarkenOutlines = DefinedLocalization.define({
 	default: 'darken locked outlines',
 	ru: 'затемнять закрытые контуры',
 });
-export const lCharShowSocialDesc = definedLocalization.define({
+export const lCharShowSocialDesc = DefinedLocalization.define({
 	default: 'Shows social site next to your name to prove to others that it\'s your account',
 	ru: 'Отображает выбранную соц. сеть под именем персонажа чтобы доказать другим что это вы',
 });
-export const lCharDesc = definedLocalization.define({
+export const lCharDesc = DefinedLocalization.define({
 	default: 'Description',
 	ru: 'Описание',
 });
-export const lCharAnim = definedLocalization.define({
+export const lCharAnim = DefinedLocalization.define({
 	default: 'Animation',
 	ru: 'Анимация',
 });
-export const lCharSuppOptions = definedLocalization.define({
+export const lCharSuppOptions = DefinedLocalization.define({
 	default: 'Supporter options',
 	ru: 'Саппортерские настр.',
 });
-export const lCharSuppHide = definedLocalization.define({
+export const lCharSuppHide = DefinedLocalization.define({
 	default: 'hide supporter tag',
 	ru: 'скрыть тэг саппортера',
 });
-export const lCharSuppExportOptions = definedLocalization.define({
+export const lCharSuppExportOptions = DefinedLocalization.define({
 	default: 'Export options',
 	ru: 'Экспорт',
 });
-export const lCharSuppExportPony = definedLocalization.define({
+export const lCharSuppExportPony = DefinedLocalization.define({
 	default: 'Export pony',
 	ru: 'Выгрузить персонажа',
 });
-export const lCharDescHelp1 = definedLocalization.define({
+export const lCharDescHelp1 = DefinedLocalization.define({
 	default: 'Description and tags help you organize and search for your ponies.',
 	ru: 'Описание и тэги помогут вам правильно организовать своих персонажей.',
 });
-export const lCharDescHelp2 = definedLocalization.define({
+export const lCharDescHelp2 = DefinedLocalization.define({
 	default: 'Use # tags to be able to quickly find specific ponies like #oc #armor or #winter',
 	ru: 'Используйте символ # чтобы найти нужную группу персонажей, например #броня или #зима',
 });
-export const lCharDescHelp3 = definedLocalization.define({
+export const lCharDescHelp3 = DefinedLocalization.define({
 	default: 'Use @ tags to sort your ponies. @top to put them at the start of the list, @end at the end,',
 	ru: 'Используйте символ @ чтобы сортировать своих персонажей. @top поставит их в начало списка, @end — в конец, ',
 });
-export const lCharDescHelp4 = definedLocalization.define({
+export const lCharDescHelp4 = DefinedLocalization.define({
 	default: 'and @1 @2 @3 ... to order them manually.',
 	ru: 'а @1 @2 @3 и т.д. поможет создать точный порядок.',
 });
-export const lCharTagsExample = definedLocalization.define({
+export const lCharTagsExample = DefinedLocalization.define({
 	default: 'example: has a gun #armor #winter',
 	ru: 'пример: есть оружие #броня #зима',
 });
 
-export const lCharButtmark = definedLocalization.define({
+export const lCharButtmark = DefinedLocalization.define({
 	default: 'Butt mark',
 	ru: 'Метка',
 });
-export const lCharButtmarkNoflip = definedLocalization.define({
+export const lCharButtmarkNoflip = DefinedLocalization.define({
 	default: 'don\'t flip mark on the right side',
 	ru: 'не отзеркаливать метку на правом боку',
 });
-export const lCharPNG = definedLocalization.define({
+export const lCharPNG = DefinedLocalization.define({
 	default: 'Save as PNG',
 	ru: 'Сохранить как PNG',
 });
-export const lCharDuplicate = definedLocalization.define({
+export const lCharDuplicate = DefinedLocalization.define({
 	default: 'Duplicate',
 	ru: 'Клонировать',
 });
-export const lCharRevert = definedLocalization.define({
+export const lCharRevert = DefinedLocalization.define({
 	default: 'Revert',
 	ru: 'Сбросить',
 });
-export const lCharSave = definedLocalization.define({
+export const lCharSave = DefinedLocalization.define({
 	default: 'Save',
 	ru: 'Сохранить',
 });
-export const lSaveAndPlay = definedLocalization.define({
+export const lSaveAndPlay = DefinedLocalization.define({
 	default: 'Save & Play',
 	ru: 'Сохранить и Играть',
 });
 
-export const lAccSettings = definedLocalization.define({
+export const lAccSettings = DefinedLocalization.define({
 	default: 'Account settings',
 	ru: 'Настройки аккаунта',
 });
-export const lAccDetails = definedLocalization.define({
+export const lAccDetails = DefinedLocalization.define({
 	default: 'Account details',
 	ru: 'Информация об аккаунте',
 });
-export const lAccID = definedLocalization.define({
+export const lAccID = DefinedLocalization.define({
 	default: 'Account ID',
 	ru: 'ID аккаунта',
 });
-export const lAccName = definedLocalization.define({
+export const lAccName = DefinedLocalization.define({
 	default: 'Account name',
 	ru: 'Имя аккаунта',
 });
-export const lAccNameHelp = definedLocalization.define({
+export const lAccNameHelp = DefinedLocalization.define({
 	default: 'This name will be visible to other players',
 	ru: 'Это имя будет видно другим игрокам',
 });
-export const lAccBirthday = definedLocalization.define({
+export const lAccBirthday = DefinedLocalization.define({
 	default: 'Date of birth',
 	ru: 'Дата рождения',
 });
-export const lAccSocial = definedLocalization.define({
+export const lAccSocial = DefinedLocalization.define({
 	default: 'Connected social accounts',
 	ru: 'Подключённые аккаунты соц. сетей',
 });
-export const lAccSocialHelp = definedLocalization.define({
+export const lAccSocialHelp = DefinedLocalization.define({
 	default: 'If you remove social account, you won\'t be able to use it to sign-in to the game anymore.',
 	ru: 'Если вы удалите аккаунт соц. сети, то вы более не сможете зайти через него в игру.',
 });
-export const lAccSocial1 = definedLocalization.define({
+export const lAccSocial1 = DefinedLocalization.define({
 	default: 'Please do NOT connect any social sites that do not belong to you!',
 	ru: 'НИКОГДА не подключайте аккаунты соц. сетей которые вам не принадлежат!',
 });
-export const lAccSocial2 = definedLocalization.define({
+export const lAccSocial2 = DefinedLocalization.define({
 	default: 'Connecting social sites belonging to other people may result in unexpected account merge',
 	ru: 'Подключение чужих аккаунтов соц. сетей может повлечь собой слияние обоих аккаунтов',
 });
-export const lAccSocial3 = definedLocalization.define({
+export const lAccSocial3 = DefinedLocalization.define({
 	default: 'and loss of one or both accounts.',
 	ru: ' и потерю одного или обоих из них.',
 });
-export const lAccSocial4 = definedLocalization.define({
+export const lAccSocial4 = DefinedLocalization.define({
 	default: 'Please contact us if you accidentally merge your account with someone else.',
 	ru: 'Свяжитесь с нами если вы случайно соединили свой аккаунт с чужим.',
 });
-export const lAccConnectSocial = definedLocalization.define({
+export const lAccConnectSocial = DefinedLocalization.define({
 	default: 'connect another social site to this account',
 	ru: 'подключить ещё соц. сетей к этому аккаунту',
 });
-export const lAccConnectSuccess = definedLocalization.define({
+export const lAccConnectSuccess = DefinedLocalization.define({
 	default: 'Account connected successfully',
 	ru: 'Аккаунт был привязан успешно',
 });
-export const lAccRemoveSuccess = definedLocalization.define({
+export const lAccRemoveSuccess = DefinedLocalization.define({
 	default: 'Account removed successfully',
 	ru: 'Аккаунт был отвязан успешно',
 });
-export const lAccPage = definedLocalization.define({
+export const lAccPage = DefinedLocalization.define({
 	default: 'Page',
 	ru: 'Страница',
 });
-export const lAccPrevPage = definedLocalization.define({
+export const lAccPrevPage = DefinedLocalization.define({
 	default: 'Previous page',
 	ru: 'Назад',
 });
-export const lAccNextPage = definedLocalization.define({
+export const lAccNextPage = DefinedLocalization.define({
 	default: 'Next page',
 	ru: 'Вперёд',
 });
-export const lAccHiddenPlayers = definedLocalization.define({
+export const lAccHiddenPlayers = DefinedLocalization.define({
 	default: 'Hidden players',
 	ru: 'Скрытые игроки',
 });
-export const lAccUnhidePlayer = definedLocalization.define({
+export const lAccUnhidePlayer = DefinedLocalization.define({
 	default: 'unhide player',
 	ru: 'Раскрыть игрока',
 });
-export const lAccNoHidden = definedLocalization.define({
+export const lAccNoHidden = DefinedLocalization.define({
 	default: 'no hidden players',
 	ru: 'вы никого не скрывали',
 });
 
-export const lAccSave = definedLocalization.define({
+export const lAccSave = DefinedLocalization.define({
 	default: 'Save',
 	ru: 'Сохранить',
 });
-export const lAccSaved = definedLocalization.define({
+export const lAccSaved = DefinedLocalization.define({
 	default: 'Changes saved',
 	ru: 'Изменения сохранены',
 });
-export const lTermsOfServiceUrl = definedLocalization.define({
+export const lTermsOfServiceUrl = DefinedLocalization.define({
 	default: '/termsofservice.html',
 	ru: '/termsofserviceRU.html',
 });
-export const lPrivacyPolicyUrl = definedLocalization.define({
+export const lPrivacyPolicyUrl = DefinedLocalization.define({
 	default: 'privacypolicy.html',
 	ru: 'privacypolicyRU.html',
 });
-export const lAccLoading = definedLocalization.define({
+export const lAccLoading = DefinedLocalization.define({
 	default: 'loading...',
 	ru: 'загрузка...',
 });
-export const lSupChatColor1a = definedLocalization.define({
+export const lSupChatColor1a = DefinedLocalization.define({
 	default: 'Use ',
 	ru: 'Используйте команду',
 });
-export const lSupChatColor1b = definedLocalization.define({
+export const lSupChatColor1b = DefinedLocalization.define({
 	default: ' command to use supporter chat color.',
 	ru: 'чтобы писать текстом саппортера.',
 });
 
-export const lSupChatColor2a = definedLocalization.define({
+export const lSupChatColor2a = DefinedLocalization.define({
 	default: 'Use ',
 	ru: 'Используйте команды ',
 });
-export const lSupChatColor2b = definedLocalization.define({
+export const lSupChatColor2b = DefinedLocalization.define({
 	default: ' and ',
 	ru: ' и ',
 });
-export const lSupChatColor2c = definedLocalization.define({
+export const lSupChatColor2c = DefinedLocalization.define({
 	default: 'commands to use lower tier supporter chat colors.',
 	ru: 'чтобы писать текстом саппортера уровней ниже.',
 });
 
-export const supRewardTier = definedLocalization.define({
+export const supRewardTier = DefinedLocalization.define({
 	default: 'Your reward tier:',
 	ru: 'Ваш уровень награды:',
 });
-export const lSupRewardList = definedLocalization.define({
+export const lSupRewardList = DefinedLocalization.define({
 	default: 'Your rewards include:',
 	ru: 'Ваш список включает в себя:',
 });
-export const lSupThank = definedLocalization.define({
+export const lSupThank = DefinedLocalization.define({
 	default: 'Thank you for your support!',
 	ru: 'Благодарим за Вашу поддержку!',
 });
 
 
-export const lCharFrontHooves = definedLocalization.define({
+export const lCharFrontHooves = DefinedLocalization.define({
 	default: 'Front hooves',
 	ru: 'Передние копыта',
 });
 
 
-export const lCharBackHooves = definedLocalization.define({
+export const lCharBackHooves = DefinedLocalization.define({
 	default: 'Back hooves',
 	ru: 'Задние копыта',
 });
 
 
-export const lPreviewOptions = definedLocalization.define({
+export const lPreviewOptions = DefinedLocalization.define({
 	default: 'Preview options',
 	ru: 'Настройки предпросмотра',
 });
 
-export const lRenderHold = definedLocalization.define({
+export const lRenderHold = DefinedLocalization.define({
 	default: 'Render held item',
 	ru: 'Показывать удерживаемый предмет',
 });
 
-export const lSecondShort = definedLocalization.define({
+export const lSecondShort = DefinedLocalization.define({
 	default: 's',
 	ru: 'сек'
 });
 //character-select
-export const lCharNew = definedLocalization.define({
+export const lCharNew = DefinedLocalization.define({
 	default: 'new',
 	ru: 'создать'
 });
-export const lCharEdit = definedLocalization.define({
+export const lCharEdit = DefinedLocalization.define({
 	default: 'edit',
 	ru: 'изменить'
 });
-export const lCharName = definedLocalization.define({
+export const lCharName = DefinedLocalization.define({
 	default: 'Name of your character',
 	ru: 'Введите имя персонажа'
 });

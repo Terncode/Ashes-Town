@@ -1,10 +1,10 @@
 import { Component, OnInit, ElementRef, ViewChild } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { saveCanvas, disableImageSmoothing, createCanvas } from '../../../client/canvasUtils';
+import { disableImageSmoothing, createCanvas } from '../../../common/canvasUtils';
 import { loadAndInitSpriteSheets } from '../../../client/spriteUtils';
 import { tileHeight, tileWidth, REGION_SIZE } from '../../../common/constants';
 import { faHome } from '../../../client/icons';
-import { updateMap, getTile, createWorldMap, setRegion, setTile } from '../../../common/worldMap';
+import { updateMap, createWorldMap, setRegion, setTile } from '../../../client/worldMap';
 import {
 	Season, DrawOptions, defaultDrawOptions, EntityFlags, Entity, WorldMap, MapType, MapFlags, Holiday
 } from '../../../common/interfaces';
@@ -12,7 +12,7 @@ import { drawCanvas } from '../../../graphics/contextSpriteBatch';
 import { paletteSpriteSheet } from '../../../generated/sprites';
 import { createRegion } from '../../../common/region';
 import { deserializeTiles } from '../../../common/compress';
-import { createTileSets } from '../../../client/tileUtils';
+import { createTileSets, getTile } from '../../../common/tileUtils';
 import { createCamera } from '../../../common/camera';
 import { mockPaletteManager } from '../../../common/ponyInfo';
 import { isCritter } from '../../../common/entityUtils';
@@ -25,6 +25,7 @@ import { getShadowColor, HOUR_LENGTH, createLightData } from '../../../common/ti
 import { StorageService } from '../../services/storageService';
 import { getTileColor } from '../../../common/colors';
 import { colorToCSS } from '../../../common/color';
+import { saveCanvas } from '../../../client/saveAs';
 
 export interface ToolsMapOtherInfo {
 	season: Season;

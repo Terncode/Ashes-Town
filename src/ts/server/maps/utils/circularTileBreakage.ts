@@ -1,7 +1,7 @@
 import { SECOND } from '../../../common/constants';
 import { CreateEntityMethod, TileType } from '../../../common/interfaces';
+import { getTile } from '../../../common/tileUtils';
 import { delay, getXandYFromDegrees, last, shuffle } from '../../../common/utils';
-import { getTile } from '../../../common/worldMap';
 import { ServerMap } from '../../serverInterfaces';
 import { getTileKey, isTileLocked, setTile } from '../../serverMap';
 import { World } from '../../world';

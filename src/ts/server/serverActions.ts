@@ -24,7 +24,6 @@ import { Move } from './move';
 import { logger } from './logger';
 import { findFriends } from './db';
 import { Say, saySystem } from './chat';
-import { getTile } from '../common/worldMap';
 import { updateRegion, getExpectedRegion } from './regionUtils';
 import { findEntities, isMapEditCooled, addMapEditCooldown, clearCoolDown, moveEntity } from './serverMap';
 import { FriendsService, toFriendOnline } from './services/friends';
@@ -45,6 +44,7 @@ import { lBanMessageText, lCannotPlaceWhileMoving, lYouNeedToWait, lCannotPlaceF
 import { PlayerTradeService } from './services/playerTradeService';
 import { decodePlayerTradeDeal, decodeTradeHash } from '../common/encoders/userInteractable';
 import { holdWeapons, isMeleeWeapon } from '../common/weapons';
+import { getTile } from '../common/tileUtils';
 
 interface AddedEntity {
 	name: string;

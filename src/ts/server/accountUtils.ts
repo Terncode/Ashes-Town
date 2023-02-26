@@ -8,7 +8,6 @@ import { fromNow, includes, hasFlag, isErrorAlike } from '../common/utils';
 import {
 	isAdmin, getCharacterLimit as getCharacterLimitInternal, getSupporterInviteLimit as getSupporterInviteLimitInternal, hasRole
 } from '../common/accountUtils';
-import { cleanName } from '../client/clientUtils';
 import {
 	IAccount, IAuth, Account, ID, characterCount as getCharacterCount, findAccount, queryAccount, updateAccount,
 	FriendRequest, IFriendRequest, findAuthByOpenId
@@ -22,6 +21,7 @@ import { providers } from './oauth';
 import { taskQueue } from './utils/taskQueue';
 import { FreezeService } from './services/freezeService';
 import { createReporter } from './reporter';
+import { cleanName } from '../common/stringUtils';
 
 export interface SuspiciousCheckers {
 	isSuspiciousName(name: string): boolean;

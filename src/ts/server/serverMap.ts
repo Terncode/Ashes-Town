@@ -3,7 +3,6 @@ import { fromByteArray } from 'base64-js';
 import {
 	TileType, MapInfo, MapState, defaultMapState, Rect, MapType, ServerFlags, EntityFlags, MapFlags, EntityState, WallType
 } from '../common/interfaces';
-import { getRegionGlobal, getTile, getRegion } from '../common/worldMap';
 import { distanceSquaredXY, containsPoint, hasFlag, removeItem } from '../common/utils';
 import { POSITION_MAX } from '../common/movementUtils';
 import { getEntityTypeName, getEntityType, createAnEntity, placeableHouseEntitiesMap } from '../common/entities';
@@ -19,13 +18,14 @@ import { createCanvas } from './canvasUtilsNode';
 import { mockPaletteManager } from '../common/ponyInfo';
 import { setEntityName, updateEntity } from './entityUtils';
 import { WallController } from './controllers/wallController';
-import { isPony } from '../common/pony';
 import { updateRegion, getExpectedRegion, transferToRegion } from './regionUtils';
 import { isOutsideMap, canCollideWith, } from '../common/collision';
-import { invalidateRegionsCollider, invalidateRegionsWalkable } from '../common/region';
+import { getRegion, getRegionGlobal, invalidateRegionsCollider, invalidateRegionsWalkable } from '../common/region';
 import { hasWalkableFlag } from '../common/walkable';
 import { mapEditableObjectLimit, mapEditableWallLimit } from './playerUtils';
 import { LightController } from './controllers/lightController';
+import { isPony } from '../common/entityUtils';
+import { getTile } from '../common/tileUtils';
 
 
 export interface EntityData {

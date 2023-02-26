@@ -11,13 +11,13 @@ import {
 } from '../graphics/spriteFont';
 import * as sprites from '../generated/sprites';
 import { fontPal, fontSmallPal } from '../client/fonts';
-import { getPonyChatHeight, isPony } from '../common/pony';
+import { getPonyChatHeight } from '../client/pony';
 import { worldToScreen } from '../common/camera';
 import { multiplyColor, colorToCSS, makeTransparent, generateLinerGradient } from '../common/color';
 import { getTag, getTagPalette } from '../common/tags';
 import { rect } from '../common/rect';
 import { mockPaletteManager } from '../common/ponyInfo';
-import { sortEntities, isHidden, isFriend, isNpc, isHiddenByThem } from '../common/entityUtils';
+import { sortEntities, isHidden, isFriend, isNpc, isHiddenByThem, isPony } from '../common/entityUtils';
 
 const baloonTaper = [
 	{ w: 1, y: 2 },

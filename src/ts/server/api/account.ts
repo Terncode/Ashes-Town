@@ -4,7 +4,6 @@ import {
 	UpdateAccountData, AccountSettings, AccountData, ModAction, EntitiesEditorInfo, EntityNameTypes
 } from '../../common/interfaces';
 import { getModState } from '../../common/accountUtils';
-import { cleanName } from '../../client/clientUtils';
 import { toAccountData, toPonyObject, toSocialSite, toPonyObjectFields, toSocialSiteFields } from '../serverUtils';
 import {
 	IAccount, FindAccountSafe, FindAuth, FindAuths, FindCharacters, CountAuths, Auth,
@@ -19,6 +18,8 @@ import { UpdateQuery } from 'mongoose';
 import { getOriginFromHTTP } from '../originUtils';
 import { Request } from 'express';
 import { config } from '../config';
+import { cleanName } from '../../common/stringUtils';
+
 
 export type GetAccountCharacters = ReturnType<typeof createGetAccountCharacters>;
 export type UpdateAccount = ReturnType<typeof createUpdateAccount>;

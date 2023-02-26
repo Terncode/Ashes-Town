@@ -17,10 +17,10 @@ import { StorageService } from '../../services/storageService';
 import { mockPaletteManager, toPalette } from '../../../common/ponyInfo';
 import { OFFLINE_PONY } from '../../../common/constants';
 import { drawPony } from '../../../client/ponyDraw';
-import { defaultPonyState, defaultDrawPonyOptions } from '../../../client/ponyHelpers';
+import { defaultPonyState, defaultDrawPonyOptions } from '../../../common/ponyHelpers';
 import { createBaseEntity } from '../../../common/entities';
 import { decompressPonyString } from '../../../common/compressPony';
-import { disableImageSmoothing } from '../../../client/canvasUtils';
+import { disableImageSmoothing } from '../../../common/canvasUtils';
 import { toScreenX, toScreenYWithZ } from '../../../common/positionUtils';
 
 const COVER = parseColor('DeepSkyBlue');

@@ -1,12 +1,11 @@
 import { Entity, IMap, Region, EntityFlags, Pony, EntityState } from './interfaces';
 import { clamp } from './utils';
 import { toWorldX, toWorldY } from './positionUtils';
-import { getRegionGlobal, getTile, isInWaterAt } from './worldMap';
 import { tileWidth, tileHeight, PONY_TYPE, REGION_SIZE, REGION_WIDTH, REGION_HEIGHT, PONY_IN_WATER_HEIGHT } from './constants';
-import { isInTheAir, isFlying } from './entityUtils';
-import { isPony } from './pony';
+import { isInTheAir, isFlying, isPony } from './entityUtils';
 import { isWalkable } from './walkable';
-import { isSewerTile } from '../client/tileUtils';
+import { getTile, isInWaterAt, isSewerTile } from './tileUtils';
+import { getRegionGlobal } from './region';
 
 export function isOutsideMap<T>(x: number, y: number, map: IMap<T>): boolean {
 	return x < 0 || y < 0 || x >= map.width || y >= map.height;

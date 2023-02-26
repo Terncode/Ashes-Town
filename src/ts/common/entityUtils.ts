@@ -1,14 +1,12 @@
 import { sort } from 'timsort';
 import {
-	Entity, EntityState, BodyAnimation, Point, EntityFlags, IMap, Pony, Says, EntityPlayerState, WorldMap, TileType
+	Entity, EntityState, BodyAnimation, Point, EntityFlags, IMap, Pony, Says, EntityPlayerState, WorldMap, TileType, PonyInfoBase, SpriteSetBase
 } from './interfaces';
-import { hasFlag, distance, pushUniq, setFlag, includes, clamp } from './utils';
-import { stand, sit, lie, fly, flyBug, swim, drunk, drunkSit } from '../client/ponyAnimations';
-import { releasePony, isPony } from './pony';
+import { hasFlag, distance, pushUniq, setFlag, includes, clamp, removeItemFast } from './utils';
+import { stand, sit, lie, fly, flyBug, swim, drunk, drunkSit } from './ponyAnimations';
 import { toScreenX, toScreenY } from './positionUtils';
 import { releasePalette } from '../graphics/paletteManager';
 import { rect } from './rect';
-import { addOrRemoveFromEntityList, getTile, isEntityInBounds, } from './worldMap';
 import { PONY_TYPE, DRUNK_ANIMATION, SAYS_TIME_MIN, SAY_MAX_LENGTH } from './constants';
 import { isStaticCollision, isStaticCollisionForFlying } from './collision';
 import { placeableHouseEntitiesMap, placeableFireEntitiesMap, placeableEntitiesIslandMap,
@@ -16,6 +14,26 @@ import { placeableHouseEntitiesMap, placeableFireEntitiesMap, placeableEntitiesI
 } from './entities';
 import { ServerEntity } from '../server/serverInterfaces';
 import { fireEntitiesIgnore } from './entityConstants';
+import { symPalettePonyInfo } from './symbols';
+import { releasePalettes } from './ponyInfo';
+import { isEntityInBounds } from './bounds';
+import { getTile } from './tileUtils';
+
+export function releasePalettePonyInfo(pony: Pony) {
+	if (pony[symPalettePonyInfo] !== undefined) {
+		releasePalettes(pony[symPalettePonyInfo]!);
+		pony[symPalettePonyInfo] = undefined;
+	}
+}
+
+export function releasePony(pony: Pony) {
+	if (pony.ponyState.holding) {
+		releaseEntity(pony.ponyState.holding);
+	}
+
+	releasePalettePonyInfo(pony);
+}
+
 
 export function releaseEntity(entity: Entity) {
 	if (isPony(entity)) {
@@ -320,6 +338,31 @@ export function canPlaceFireEntity<T>(campfirePoint: Point, playerPos: Point, ac
 export function getSaysTime(message: string): number {
 	return getSaysTimeNumber(message.length);
 }
+
 export function getSaysTimeNumber(length: number): number {
 	return SAYS_TIME_MIN + clamp(length / SAY_MAX_LENGTH, 0, 1) * (SAYS_TIME_MIN - SAYS_TIME_MIN);
+}
+
+export function isPony(entity: Entity): entity is Pony {
+	return entity.type === PONY_TYPE;
+}
+
+export function canPonyFly(info: PonyInfoBase<any, SpriteSetBase>) {
+	const type = info.wings && info.wings.type || 0;
+	return type > 0;
+}
+
+export function canPonyMagic(info: PonyInfoBase<any, SpriteSetBase>) {
+	const type = info.horn && info.horn.type || 0;
+	return type === 1 || type === 2 || type === 3 || type === 14;
+}
+
+export function addOrRemoveFromEntityList(list: Entity[], entity: Entity, had: boolean, has: boolean) {
+	if (had !== has) {
+		if (has) {
+			pushUniq(list, entity);
+		} else {
+			removeItemFast(list, entity);
+		}
+	}
 }

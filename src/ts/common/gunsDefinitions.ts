@@ -2,13 +2,15 @@
 import * as entities from './entities';
 import { pistol10mmFiring, pistol9mmFiring, smg9mmFiring, smg10mmFiring, magnum44Firing, pistol127mmFiring, diypistolFiring, diyrevolverFiring, laserpistolFiring, plasmapistolFiring, diyscrapFiring, unnamedgun1Firing, unnamedgun3Firing } from './entities';
 import { point } from './utils';
-import { WeaponDescriptions } from '../client/guns/gunsInterfaces';
 import { CreateEntityMethod } from './interfaces';
+import { WeaponDescriptions } from './gunsInterfaces';
 export const shootableGuns = new Set<CreateEntityMethod['type']>();
 
 const flashSmall = [entities.gunShotSmall1, entities.gunShotSmall2];
 const flashMedium = [entities.gunShotMedium1, entities.gunShotMedium2];
 const flashBig = [entities.gunShotBig1, entities.gunShotBig2];
+
+// TODO: move guns definitions to weapons
 
 export const weaponDescriptions: WeaponDescriptions = {
 		//pistol111111111111111111111111111111111111111111

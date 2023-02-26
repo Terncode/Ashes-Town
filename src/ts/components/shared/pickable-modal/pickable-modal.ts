@@ -44,7 +44,7 @@ export class PickableModal implements OnInit, OnDestroy {
 		this.notify.emit();
 	}
 	getEntityName(entity: number) {
-		return getLocalizedEntityName(entity);
+		return getLocalizedEntityName(entity, definedLocalization);
 	}
 	async itemClick(item: number) {
 		if (this.game[symGameSocket]) {

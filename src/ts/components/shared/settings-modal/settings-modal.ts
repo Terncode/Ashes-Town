@@ -17,6 +17,7 @@ import { isUsingKeyboard, isUsingTouch } from '../../../client/data';
 import { faKeyboard } from '../../../generated/fa-icons';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { UserInput } from '../../../client/input/input';
+import { saveAs } from '../../../client/saveAs';
 
 
 @Component({

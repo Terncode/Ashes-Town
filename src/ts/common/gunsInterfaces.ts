@@ -1,4 +1,4 @@
-import { CreateMirrorEntity, Point, Entity, Pony } from '../../common/interfaces';
+import { CreateMirrorEntity, Point, Entity, Pony } from './interfaces';
 
 export interface WeaponDescriptions {
 	[type: number]: WeaponDescription;

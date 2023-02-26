@@ -1,12 +1,11 @@
 import { max, compact } from 'lodash';
-import { saveAs } from 'file-saver';
 import { Psd, writePsd, Layer } from 'ag-psd';
 import { SpriteSet, PonyInfoNumber, PaletteSpriteSet, NoDraw } from '../../common/interfaces';
 import { times, cloneDeep, setFlag, includes, toInt } from '../../common/utils';
 import { createDefaultPony, syncLockedPonyInfoNumber, toPaletteNumber, mockPaletteManager } from '../../common/ponyInfo';
 import { Sets } from '../../client/ponyUtils';
-import { defaultDrawPonyOptions, defaultPonyState } from '../../client/ponyHelpers';
-import { createCanvas, disableImageSmoothing } from '../../client/canvasUtils';
+import { defaultDrawPonyOptions, defaultPonyState } from '../../common/ponyHelpers';
+import { createCanvas, disableImageSmoothing } from '../../common/canvasUtils';
 import { ContextSpriteBatch } from '../../graphics/contextSpriteBatch';
 import { BLACK, BLUE, CYAN, WHITE, RED, GREEN, YELLOW, MAGENTA, TRANSPARENT } from '../../common/colors';
 import { colorToCSS } from '../../common/color';
@@ -15,7 +14,8 @@ import { drawPony } from '../../client/ponyDraw';
 import * as sprites from '../../generated/sprites';
 import { drawPixelTextOnCanvas, fillRect } from '../../graphics/graphicsUtils';
 import { Sheet, SheetLayer, ignoreSet, DEFAULT_COLOR } from '../../common/sheets';
-import { createHeadAnimation } from '../../client/ponyAnimations';
+import { createHeadAnimation } from '../../common/ponyAnimations';
+import { saveAs } from '../../client/saveAs';
 
 const PONY_X = 30;
 const PONY_Y = 50;

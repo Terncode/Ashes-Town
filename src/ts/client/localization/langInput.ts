@@ -1,6 +1,5 @@
 import { LocaleIndex } from '../../common/interfaces';
-import { LocalizedText } from '../../common/localization';
-import { definedLocalization } from '../gameUtils';
+import { DefinedLocalization, LocalizedText } from '../../common/localization';
 import { UserInput, KeyString } from '../input/input';
 
 export const localizeInputs: [UserInput, LocaleIndex | string][] = [];
@@ -10,7 +9,7 @@ function localizeInput(inputUserEvent: UserInput, text: LocalizedText | string) 
 	if (typeof text === 'string') {
 		localizeInputs.push([inputUserEvent, text]);
 	} else {
-		localizeInputs.push([inputUserEvent,  definedLocalization.define(text)]);
+		localizeInputs.push([inputUserEvent,  DefinedLocalization.define(text)]);
 	}
 }
 
@@ -18,7 +17,7 @@ function localizeKey(definedKey: KeyString, text: LocalizedText | string) {
 	if (typeof text === 'string') {
 		localizeKeyMap.set(definedKey, text);
 	} else {
-		localizeKeyMap.set(definedKey, definedLocalization.define(text));
+		localizeKeyMap.set(definedKey, DefinedLocalization.define(text));
 	}
 }
 

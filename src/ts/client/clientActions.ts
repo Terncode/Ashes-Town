@@ -1,12 +1,11 @@
 import { NgZone } from '@angular/core';
-import { Method, SocketClient, Bin, getMethods } from 'ag-sockets/dist/browser';
 import {
 	MapInfo, WorldState, PartyMember, PartyFlags, Action, NotificationFlags, Pony, LeaveReason,
 	SayData, MapState, Apply, InfoFlags, PonyData, FriendStatusData, WorldMap
 } from '../common/interfaces';
 import { hasFlag, findById, getTimer } from '../common/utils';
-import { createPony, isPony } from '../common/pony';
-import { setTileAtRegion, findEntityById, createWorldMap, removeRegions, } from '../common/worldMap';
+import { createPony } from './pony';
+import { setTileAtRegion, findEntityById, createWorldMap, removeRegions, } from './worldMap';
 import { GameService } from '../components/services/gameService';
 import { PonyTownGame } from './game';
 import { supportsLetAndConst, isInIncognitoMode } from './clientUtils';
@@ -19,27 +18,25 @@ import {
 	updatePonyInfoWithPoof, subscribeRegion, handleUpdates, handleUpdateEntity, handleRemoveEntity, handleSays,
 	handleEntityInfo, handleUpdatePonies, filterEntityName, handleUpdateFriends
 } from './handlers';
-import { nameToHTML } from './emoji';
+import { nameToHTML } from '../common/emoji';
 import { createLightData } from '../common/timeUtils';
 import { mockPaletteManager } from '../common/ponyInfo';
 import { defaultPalette } from '../generated/sprites';
-import { shoot } from './guns/gunsLogic';
+import { shoot } from './gunsLogic';
 import { symGameMap } from '../common/symbols';
 import { decodeIntractableInterface } from '../common/encoders/interactableDecoder';
 import { decodeInventory } from '../common/encoders/inventoryDecoder';
-
-const BinEntityId = Bin.U32;
-const BinEntityPlayerState = Bin.U8;
-const BinNotificationId = Bin.U16;
-const BinSayDatas = [BinEntityId, Bin.Str, Bin.U8];
+import { ClientActionsTemplate } from '../common/clientActionsTemplate';
+import { isPony } from '../common/entityUtils';
 
 function findPonyById(map: WorldMap, id: number) {
 	const entity = findEntityById(map, id);
 	return entity && isPony(entity) ? entity : undefined;
 }
 
-export class ClientActions implements SocketClient {
+export class ClientActions extends ClientActionsTemplate {
 	constructor(private gameService: GameService, private game: PonyTownGame, private model: Model, private zone: NgZone) {
+		super();
 	}
 	private apply: Apply = func => this.zone.run(func);
 	connected() {
@@ -66,16 +63,16 @@ export class ClientActions implements SocketClient {
 	invalidVersion() {
 		DEVELOPMENT && !TESTS && console.error('Invalid version');
 	}
-	@Method({ binary: [Bin.U32] })
+	// @Method({ binary: [Bin.U32] })
 	queue(place: number) {
 		this.game.placeInQueue = place;
 	}
-	@Method({ binary: [Bin.Obj, Bin.Bool] })
+	// @Method({ binary: [Bin.Obj, Bin.Bool] })
 	worldState(state: WorldState, initial: boolean) {
 		this.game.placeInQueue = 0;
 		this.game.setWorldState(state, initial);
 	}
-	@Method({ binary: [Bin.Obj, Bin.Obj] })
+	// @Method({ binary: [Bin.Obj, Bin.Obj] })
 	mapState(info: MapInfo, state: MapState) {
 		this.game[symGameMap] = createWorldMap(info, state);
 		this.game.player = undefined;
@@ -85,7 +82,7 @@ export class ClientActions implements SocketClient {
 		this.game.weatherHandler.updateWeather(true);
 		this.game.mapEditing.setupMap();
 	}
-	@Method({ binary: [Bin.Obj] })
+	// @Method({ binary: [Bin.Obj] })
 	mapUpdate(state: MapState) {
 		const weatherChange = this.game[symGameMap].state.weather !== state.weather;
 		this.game[symGameMap].state = state;
@@ -96,7 +93,7 @@ export class ClientActions implements SocketClient {
 			this.game.audio.initTracks(this.game.season, this.game.holiday, this.game[symGameMap].type, this.game[symGameMap].state.weather);
 		}
 	}
-	@Method({ binary: [] })
+	// @Method({ binary: [] })
 	mapSwitching() {
 		this.game.loaded = false;
 		this.game.placeInQueue = 0;
@@ -106,14 +103,14 @@ export class ClientActions implements SocketClient {
 			this.game.player.vy = 0;
 		}
 	}
-	@Method({ binary: [Bin.I32, Bin.I32, Bin.U8Array] })
+	// @Method({ binary: [Bin.I32, Bin.I32, Bin.U8Array] })
 	mapTest(width: number, height: number, buffer: Uint8Array) {
 		const data = new Uint32Array(width * height);
 		(new Uint8Array(data.buffer)).set(buffer);
 		this.game.minimap = { width, height, data };
 		this.game.mapEditing.setupMap();
 	}
-	@Method({ binary: [BinEntityId, Bin.Str, Bin.Str, Bin.Str, Bin.U16] })
+	// @Method({ binary: [BinEntityId, Bin.Str, Bin.Str, Bin.Str, Bin.U16] })
 	myEntity(id: number, name: string, info: string, characterId: string, crc: number) {
 		this.game.playerId = id;
 		this.game.playerName = name;
@@ -142,7 +139,7 @@ export class ClientActions implements SocketClient {
 
 		this.game.onActionsUpdate.next();
 	}
-	@Method({ binary: [[Bin.U8], [Bin.U8Array], Bin.U8Array, [Bin.U8Array], BinSayDatas] })
+	// @Method({ binary: [[Bin.U8], [Bin.U8Array], Bin.U8Array, [Bin.U8Array], BinSayDatas] })
 	update(unsubscribes: number[], subscribes: Uint8Array[], updates: Uint8Array | null, regions: Uint8Array[], says: SayData[]) {
 		removeRegions(this.game[symGameMap], unsubscribes, this.game.weatherHandler);
 
@@ -182,7 +179,7 @@ export class ClientActions implements SocketClient {
 			handleSays(this.game, id, message, type);
 		}
 	}
-	@Method({ binary: [Bin.F32, Bin.F32, Bin.Bool] })
+	// @Method({ binary: [Bin.F32, Bin.F32, Bin.Bool] })
 	fixPosition(x: number, y: number, safe: boolean) {
 		if (DEVELOPMENT && !TESTS && !safe) {
 			console.error(`fix position (${x.toFixed(3)}, ${y.toFixed(3)})`);
@@ -198,7 +195,7 @@ export class ClientActions implements SocketClient {
 
 		this.game.send(server => server.fixedPosition());
 	}
-	@Method({ binary: [BinEntityId, Bin.U8, Bin.Obj, Bin.Str, Bin.Str] })
+	// @Method({ binary: [BinEntityId, Bin.U8, Bin.Obj, Bin.Str, Bin.Str] })
 	actionParam(id: number, action: Action, param: any, string?: string, banTimer?: string) {
 		switch (action) {
 			case Action.ACL:
@@ -245,7 +242,7 @@ export class ClientActions implements SocketClient {
 				DEVELOPMENT && !TESTS && console.error(`actionParam: Invalid action: ${action}`);
 		}
 	}
-	@Method({ binary: [Bin.U8] })
+	// @Method({ binary: [Bin.U8] })
 	left(reason: LeaveReason) {
 		this.model.updatePonyObjectState(this.game);
 		this.game.player = undefined;
@@ -253,7 +250,7 @@ export class ClientActions implements SocketClient {
 		this.apply(() => this.gameService.left('clientActions.left', reason));
 		this.game.mapEditing.setupMap();
 	}
-	@Method({ binary: [BinNotificationId, BinEntityId, Bin.Str, Bin.Str, Bin.Str, Bin.U8, Bin.Str] })
+	// @Method({ binary: [BinNotificationId, BinEntityId, Bin.Str, Bin.Str, Bin.Str, Bin.U8, Bin.Str] })
 	addNotification(id: number, entityId: number, name: string, message: string, note: string, flags: NotificationFlags, fallbackPonyInfo?: string) {
 		const defaultCharacter = hasFlag(flags, NotificationFlags.Supporter) ? this.game.supporterPony : this.game.offlinePony;
 		const createOrUseDefaultCharacter = () => {
@@ -265,17 +262,17 @@ export class ClientActions implements SocketClient {
 
 		this.apply(() => addNotification(this.game, { id, message, note, pony, flags, open: false, fresh: true }));
 	}
-	@Method({ binary: [BinNotificationId] })
+	// @Method({ binary: [BinNotificationId] })
 	removeNotification(id: number) {
 		this.apply(() => removeNotification(this.game, id));
 	}
-	@Method({ binary: [BinEntityId, BinEntityId] })
+	// @Method({ binary: [BinEntityId, BinEntityId] })
 	updateSelection(currentId: number, newId: number) {
 		if (isSelected(this.game, currentId)) {
 			this.game.select(newId ? findPonyById(this.game[symGameMap], newId) : undefined);
 		}
 	}
-	@Method({ binary: [[BinEntityId, Bin.U8]] })
+	// @Method({ binary: [[BinEntityId, Bin.U8]] })
 	updateParty(party: [number, PartyFlags][] | undefined) {
 		const members = party && party.map<PartyMember>(([id, flags]) => ({
 			id,
@@ -299,19 +296,19 @@ export class ClientActions implements SocketClient {
 			this.game.onPartyUpdate.next();
 		});
 	}
-	@Method({ binary: [[BinEntityId, Bin.Obj, Bin.U8Array, Bin.U8Array, BinEntityPlayerState, Bin.Bool]] })
+	// @Method({ binary: [[BinEntityId, Bin.Obj, Bin.U8Array, Bin.U8Array, BinEntityPlayerState, Bin.Bool]] })
 	updatePonies(ponies: PonyData[]) {
 		handleUpdatePonies(this.game, ponies);
 	}
-	@Method({ binary: [Bin.Obj, Bin.Bool] })
+	// @Method({ binary: [Bin.Obj, Bin.Bool] })
 	updateFriends(friends: FriendStatusData[], removeMissing: boolean) {
 		handleUpdateFriends(this.game, friends, removeMissing);
 	}
-	@Method({ binary: [BinEntityId, Bin.Str, Bin.U32, Bin.Bool] })
+	// @Method({ binary: [BinEntityId, Bin.Str, Bin.U32, Bin.Bool] })
 	entityInfo(id: number, name: string, crc: number, nameBad: boolean) {
 		handleEntityInfo(this.game, id, name, crc, nameBad);
 	}
-	@Method({ binary: [Bin.U8Array] })
+	// @Method({ binary: [Bin.U8Array] })
 	interactableInterface(buffer: Uint8Array ) {
 		const intractable = decodeIntractableInterface(buffer);
 		if (!intractable) {
@@ -321,7 +318,7 @@ export class ClientActions implements SocketClient {
 		this.game.onInterface.next(intractable);
 		this.game.releaseKeys();
 	}
-	@Method({ binary: [Bin.Obj] })
+	// @Method({ binary: [Bin.Obj] })
 	entityList(value: { name: string; x: number; y: number; }[]) {
 		if (DEVELOPMENT || BETA) {
 			const entitiesText = true; // set this to false if you want old output
@@ -329,14 +326,14 @@ export class ClientActions implements SocketClient {
 			console.log(`ENTITIES:\n${list}`);
 		}
 	}
-	@Method({ binary: [Bin.U8Array] })
+	// @Method({ binary: [Bin.U8Array] })
 	syncInventory(inventoryBuffer: Uint8Array) {
 		const inventory = decodeInventory(inventoryBuffer);
 		this.game.inventory = inventory;
 		this.game.onInventoryUpdate.next(inventory);
 		DEVELOPMENT && console.log('Inventory updated');
 	}
-	@Method({binary: [BinEntityId, Bin.Str]})
+	// @Method({binary: [BinEntityId, Bin.Str]})
 	announceDeath(id: number, message?: string) {
 		const self = this.game.player && this.game.player.id === id;
 		if (self) {
@@ -351,7 +348,7 @@ export class ClientActions implements SocketClient {
 			//removeEntity(this.game[symGameMap], entity);
 		}
 	}
-	@Method({ binary: [Bin.Obj] })
+	// @Method({ binary: [Bin.Obj] })
 	testPositions(data: { frame: number; x: number | undefined; y: number | undefined; moved: boolean; }[]) {
 		if (DEVELOPMENT) {
 			const round = (x: number) => Math.round(x * 100);
@@ -387,11 +384,4 @@ export class ClientActions implements SocketClient {
 				`${log}`);
 		}
 	}
-}
-
-/* istanbul ignore next */
-if (DEVELOPMENT) {
-	getMethods(ClientActions)
-		.filter(m => !m.options.binary)
-		.forEach(m => console.error(`Missing binary encoding for ClientActions.${m.name}()`));
 }

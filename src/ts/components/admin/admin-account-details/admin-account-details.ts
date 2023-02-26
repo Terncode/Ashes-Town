@@ -5,7 +5,6 @@ import {
 	Account, Auth, ROLES, Character, MergeInfo, MergeAccountData, SupporterInvite, accountFlags,
 	OriginInfoBase, DuplicateResult, AroundEntry, LogEntry, AccountParty, NMMEvent
 } from '../../../common/adminInterfaces';
-import { compareByName, createSupporterChanges, SupporterChange, getTranslationUrl, getAge, supporterData } from '../../../common/adminUtils';
 import { hasRole } from '../../../common/accountUtils';
 import { AdminModel } from '../../services/adminModel';
 import {
@@ -32,6 +31,8 @@ import { initializeToys } from '../../../client/ponyDraw';
 import { mockPaletteManager } from '../../../common/ponyInfo';
 import { redrawActionButtons } from '../../../client/game';
 import { customAlert } from '../../../client/popups/alert';
+import { createSupporterChanges } from '../../../client/adminHtmlUtils';
+import { compareByName, getAge, getTranslationUrl, SupporterChange, supporterData } from '../../../common/adminUtils';
 
 const defaultLimit = 15;
 const defaultDuplicatesLimit = 10;

@@ -2,7 +2,7 @@ import { Component, Input, OnDestroy, ElementRef, ViewChild, TemplateRef, OnInit
 import * as moment from 'moment';
 import { AdminModel } from '../../../services/adminModel';
 import { Account } from '../../../../common/adminInterfaces';
-import { ChatDate, createChatDate, isAccountId, replaceSwears } from '../../../../common/adminUtils';
+import { ChatDate, createChatDate, isAccountId } from '../../../../common/adminUtils';
 import { faSearch, faSpinner, faSync, faFileAlt, faTimes, faChevronLeft, faChevronRight, faPlus } from '../../../../client/icons';
 import { removeAllNodes, appendAllNodes, showTextInNewTab } from '../../../../client/htmlUtils';
 import { includes, pushUniq, times } from '../../../../common/utils';
@@ -10,6 +10,8 @@ import { debounce } from 'lodash';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { DAY} from '../../../../common/constants';
 import * as Bluebird from 'bluebird';
+import { replaceSwears } from '../../../../client/adminHtmlUtils';
+
 
 let fetchingLog = false;
 @Component({

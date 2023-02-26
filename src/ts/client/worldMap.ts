@@ -1,33 +1,34 @@
 import {
-	Entity, Point, TileType, Rect, MapInfo, Camera, Region, IMap, MapState, defaultMapState, Pony,
-	MapType, EntityFlags, WorldMap, EntityState, canWalk, MapFlags, CreateEntityMethod,
-} from './interfaces';
-import { contains, removeItem, boundsIntersect, array, pushUniq, containsPoint, removeItemFast, hasFlag } from './utils';
-import { isBoundsVisible, } from './camera';
+	Entity, Point, TileType, Rect, MapInfo, Camera, Region, MapState, defaultMapState, Pony,
+	MapType, EntityFlags, WorldMap, EntityState, canWalk, MapFlags,
+} from '../common/interfaces';
+import { removeItem, array, pushUniq, containsPoint, removeItemFast } from '../common/utils';
+import { isBoundsVisible, } from '../common/camera';
 import {
-	getRegionTile, setRegionTile, setRegionTileDirty, getRegionElevation, setRegionElevation,
-	getRegionTileIndex, worldToRegionX, worldToRegionY, generateRegionCollider, invalidateRegionsCollider, generateRegionWalkableMap, invalidateRegionsWalkable
-} from './region';
-import { splash, splashSewer, splashSwamp, splashRadioactive, item } from './entities';
-import { releaseEntity, isMoving, isHidden, isDrawable, isPonyFlying } from './entityUtils';
-import { updatePonyEntity, invalidatePalettesForPony, ensurePonyInfoDecoded, isPony, isPonyOnTheGround } from './pony';
-import { getTileHeight, updateTileIndices, isInIce, isInWater, waterHeight, isSewerTile, isSwampTile } from '../client/tileUtils';
-import { toScreenX, toScreenY, toScreenYWithZ, rectToScreen, toWorldZ, toWorldY } from './positionUtils';
-import { hasDrawLight, hasLightSprite } from '../client/draw';
-import { PonyTownGame } from '../client/game';
-import { WATER_FPS, PONY_TYPE, REGION_SIZE, tileWidth, tileHeight, PONY_IN_WATER_HEIGHT } from './constants';
-import { updatePosition, canCollideWith } from './collision';
+	getRegionTile, setRegionTile, getRegionElevation, setRegionElevation,
+	worldToRegionX, worldToRegionY, generateRegionCollider, invalidateRegionsCollider,
+	generateRegionWalkableMap, invalidateRegionsWalkable, getRegionGlobal, getRegion, setColliderDirty, doRelativeToRegion, setTilesDirty
+} from '../common/region';
+import { splash, splashSewer, splashSwamp, splashRadioactive, item } from '../common/entities';
+import { releaseEntity, isMoving, isDrawable, isPonyFlying, isPony } from '../common/entityUtils';
+import { updatePonyEntity, invalidatePalettesForPony, ensurePonyInfoDecoded, isPonyOnTheGround } from './pony';
+import { getTileHeight, updateTileIndices, waterHeight, isSewerTile, isSwampTile, getTile, isInWaterAt, getTileIndexFromMap } from '../common/tileUtils';
+import { toScreenX, toScreenY, toScreenYWithZ, toWorldZ, toWorldY } from '../common/positionUtils';
+import { hasDrawLight, hasLightSprite } from './draw';
+import { PonyTownGame } from './game';
+import { WATER_FPS, PONY_TYPE, REGION_SIZE, PONY_IN_WATER_HEIGHT } from '../common/constants';
+import { updatePosition, canCollideWith } from '../common/collision';
 import { PaletteManager } from '../graphics/paletteManager';
-import { timeEnd, timeStart } from '../client/timing';
-import { playEffect } from '../client/handlers';
-import { isFlyingDown } from '../client/ponyStates';
-import { WeatherHandler } from '../client/weather/weatherHandler';
-import { isWalkable, WalkableState, hasWalkableFlag } from './walkable';
-import { canPickup } from '../client/clientUtils';
-import { canAddItemToInventory, getInventorySlotsCount } from './inventory';
-import { updateBullets } from '../client/guns/gunsLogic';
-import { symGameMap, symPalettePonyInfo } from './symbols';
-
+import { timeEnd, timeStart } from './timing';
+import { playEffect } from './handlers';
+import { isFlyingDown } from './ponyStates';
+import { WeatherHandler } from './weather/weatherHandler';
+import { isWalkable, WalkableState, hasWalkableFlag } from '../common/walkable';
+import { canPickup } from './clientUtils';
+import { canAddItemToInventory, getInventorySlotsCount } from '../common/inventory';
+import { updateBullets } from './gunsLogic';
+import { symGameMap, symPalettePonyInfo } from '../common/symbols';
+import { pickAny } from '../common/bounds';
 
 const defaultMapInfo: MapInfo = {
 	type: MapType.None,
@@ -74,70 +75,6 @@ export function createWorldMap(info = defaultMapInfo, state: MapState = { ...def
 	updateMinMaxRegion(map);
 
 	return map;
-}
-
-function pickAny(entity: Entity, point: Point): boolean {
-	const bounds = entity.interactBounds || entity.bounds;
-	return !!bounds && contains(entity.x, entity.y, bounds, point);
-}
-
-export function getAnyBounds(entity: Entity) {
-	return [
-		entity.interactBounds,
-		entity.bounds,
-		entity.lightBounds,
-		entity.lightSpriteBounds,
-		entity.collidersBounds,
-		entity.triggerBounds && rectToScreen(entity.triggerBounds),
-	].filter(x => x && x.w > 0 && x.h > 0)[0];
-}
-
-function pickAnyEvenLights(entity: Entity, point: Point): boolean {
-	const bounds = getAnyBounds(entity);
-	return !!bounds && contains(entity.x, entity.y, bounds, point);
-}
-
-function pick(entity: Entity, point: Point, pickHidden: boolean, pickEditable: boolean, flag: EntityFlags | undefined = undefined): boolean {
-	const editableOrInteractive = pickEditable ?
-		(entity.type !== PONY_TYPE && ((entity.state & EntityState.Editable) !== 0)) :
-		((entity.flags & EntityFlags.Interactive) !== 0);
-
-	if (flag) {
-		return hasFlag(entity.flags, flag) && editableOrInteractive && (!isHidden(entity) || pickHidden) && pickAny(entity, point);
-	}
-
-	return editableOrInteractive && (!isHidden(entity) || pickHidden) && pickAny(entity, point);
-}
-
-export function pickEntity(
-	entity: Entity, point: Point, ignorePonies: boolean, pickHidden: boolean, pickEditable: boolean, flag: EntityFlags | undefined = undefined
-): boolean {
-	return (!ignorePonies || entity.type !== PONY_TYPE) && pick(entity, point, pickHidden, pickEditable, flag);
-}
-
-function pickByBounds(entity: Entity, rect: Rect, pickHidden: boolean): boolean {
-	if ((entity.flags & EntityFlags.Interactive) === 0 || (isHidden(entity) && !pickHidden)) {
-		return false;
-	} else {
-		const bounds = entity.interactBounds || entity.bounds;
-		return !!bounds && boundsIntersect(entity.x, entity.y, bounds, 0, 0, rect);
-	}
-}
-
-function pickEntityByBounds(entity: Entity, rect: Rect, ignorePonies: boolean, pickHidden: boolean): boolean {
-	return (!ignorePonies || entity.type !== PONY_TYPE) && pickByBounds(entity, rect, pickHidden);
-}
-
-export function pickAnyEntities(map: WorldMap, point: Point) {
-	return map.entities.filter(e => pickAnyEvenLights(e, point)).reverse();
-}
-
-export function pickEntities(map: WorldMap, point: Point, ignorePonies: boolean, pickHidden: boolean, pickEditable = false, flag: EntityFlags | undefined = undefined) {
-	return map.entities.filter(e => pickEntity(e, point, ignorePonies, pickHidden, pickEditable, flag)).reverse();
-}
-
-export function pickEntitiesByRect(map: WorldMap, rect: Rect, ignorePonies: boolean, pickHidden: boolean) {
-	return map.entities.filter(e => pickEntityByBounds(e, rect, ignorePonies, pickHidden)).reverse();
 }
 
 export function removeRegions(map: WorldMap, coords: number[], weatherHandler: WeatherHandler) {
@@ -248,41 +185,8 @@ export function setTile(map: WorldMap, worldX: number, worldY: number, type: Til
 	}
 }
 
-export function setColliderDirty(map: IMap<Region | undefined>, region: Region, x: number, y: number) {
-	region.colliderDirty = true;
-
-	if (x === 0) {
-		const r = getRegionUnsafe(map, region.x - 1, region.y);
-		r && (r.colliderDirty = true);
-	} else if (x === (REGION_SIZE - 1)) {
-		const r = getRegionUnsafe(map, region.x + 1, region.y);
-		r && (r.colliderDirty = true);
-	}
-
-	if (y === 0) {
-		const r = getRegionUnsafe(map, region.x, region.y - 1);
-		r && (r.colliderDirty = true);
-	} else if (y === (REGION_SIZE - 1)) {
-		const r = getRegionUnsafe(map, region.x, region.y + 1);
-		r && (r.colliderDirty = true);
-	}
-}
-
 export function setTileAtRegion(map: WorldMap, regionX: number, regionY: number, x: number, y: number, type: TileType) {
 	setTile(map, regionX * REGION_SIZE + x, regionY * REGION_SIZE + y, type);
-}
-
-export function setTilesDirty(map: IMap<Region | undefined>, ox: number, oy: number, w: number, h: number) {
-	for (let y = 0; y < h; y++) {
-		for (let x = 0; x < w; x++) {
-			doRelativeToRegion(map, x + ox, y + oy, (region, x, y) => setRegionTileDirty(region, x, y));
-		}
-	}
-}
-
-function getTileIndex(map: IMap<Region | undefined>, x: number, y: number) {
-	const region = getRegionGlobal(map, x, y);
-	return region ? getRegionTileIndex(region, x - region.x * REGION_SIZE, y - region.y * REGION_SIZE) : 0;
 }
 
 export function getElevation(map: WorldMap, x: number, y: number) {
@@ -325,18 +229,6 @@ function updateMinMaxRegion(map: WorldMap) {
 
 	map.maxRegionX = Math.min(map.maxRegionX, map.regionsX - 1);
 	map.maxRegionY = Math.min(map.maxRegionY, map.regionsY - 1);
-}
-
-function doRelativeToRegion(
-	map: IMap<Region | undefined>, x: number, y: number, action: (region: Region, x: number, y: number) => void
-) {
-	const region = getRegionGlobal(map, x, y);
-
-	if (region) {
-		const regionX = Math.floor(x - region.x * REGION_SIZE);
-		const regionY = Math.floor(y - region.y * REGION_SIZE);
-		action(region, regionX, regionY);
-	}
 }
 
 export function addEntityToRegion(region: Region, entity: Entity, map: WorldMap) {
@@ -511,50 +403,6 @@ function removeEntityFromMapRegion(map: WorldMap, entity: Entity) {
 	forEachRegion(map, region => !removeEntityFromRegion(region, entity, map));
 }
 
-export function getTile<T>(map: IMap<T>, x: number, y: number): TileType {
-	const region = getRegionGlobal(map, x, y) as any as Region;
-
-	if (region) {
-		const regionX = Math.floor(x - region.x * REGION_SIZE);
-		const regionY = Math.floor(y - region.y * REGION_SIZE);
-		return getRegionTile(region, regionX, regionY);
-	} else {
-		return TileType.None;
-	}
-}
-
-export function getRegionGlobal<T>(map: IMap<T>, x: number, y: number): T {
-	const rx = worldToRegionX(x, map);
-	const ry = worldToRegionY(y, map);
-	return getRegion(map, rx, ry);
-}
-
-export function getRegion<T>(map: IMap<T>, x: number, y: number): T {
-	if (x < 0 || y < 0 || x >= map.regionsX || y >= map.regionsY) {
-		throw new Error(`Invalid region coords (${x}, ${y})`);
-	} else {
-		return map.regions[((x | 0) + (y | 0) * map.regionsX) | 0];
-	}
-}
-
-export function getRegionUnsafe<T>(map: IMap<T>, x: number, y: number): T | undefined {
-	if (x < 0 || y < 0 || x >= map.regionsX || y >= map.regionsY) {
-		return undefined;
-	} else {
-		return map.regions[((x | 0) + (y | 0) * map.regionsX) | 0];
-	}
-}
-
-export function addOrRemoveFromEntityList(list: Entity[], entity: Entity, had: boolean, has: boolean) {
-	if (had !== has) {
-		if (has) {
-			pushUniq(list, entity);
-		} else {
-			removeItemFast(list, entity);
-		}
-	}
-}
-
 export function updateEntitiesWithNames(map: WorldMap, hover: Point, player: Entity) {
 	for (let i = map.entitiesWithNames.length - 1; i >= 0; i--) {
 		const entity = map.entitiesWithNames[i];
@@ -665,30 +513,10 @@ export function updateMap(map: WorldMap, delta: number) {
 }
 
 export function getMapHeightAt(map: WorldMap, x: number, y: number, gameTime: number) {
-	return isWalkable(x,y, map) === WalkableState.Walkable ? 0 : getTileHeight(getTile(map, x, y), getTileIndex(map, x, y), x, y, gameTime, map.type);
+	return isWalkable(x,y, map) === WalkableState.Walkable ? 0 :
+	getTileHeight(getTile(map, x, y), getTileIndexFromMap(map, x, y), x, y, gameTime, map.type);
 }
 
-export function isInWaterAt(map: IMap<Region | undefined>, x: number, y: number, depth: number,
-	considerWalkableAsWater: boolean) {
-	const tile = getTile(map, x, y);
-	if (tile === TileType.SewerWater)
-		return true;
-
-	return (tile === TileType.Water || tile === TileType.SwampWater || tile === TileType.StableWater ||
-		considerWalkableAsWater && tile === TileType.WalkableWater)
-			&& isInWater(getTileIndex(map, x, y), x, y, depth);
-}
-
-export function isOnIceAt(map: IMap<Region | undefined>, x: number, y: number, depth: number) {
-	// This could be improved to not return false for something that is sitting on the ice part of a snow-on-ice tile
-	const tile = getTile(map, x, y);
-	return ((tile === TileType.Ice || tile === TileType.WalkableIce) && isInIce(getTileIndex(map, x, y), x, y, depth));
-}
-
-export function isOnPlaceableGround<T>(x: number, y: number, map: IMap<T>): boolean {
-	const tile = getTile(map, x, y);
-	return (tile === TileType.Water);
-}
 
 function waterSplash(map: WorldMap, x: number, y: number) {
 	const tile = getTile(map, x, y);
@@ -888,52 +716,12 @@ export function switchEntityRegion(map: WorldMap, entity: Entity, x: number, y: 
 	}
 }
 
-export function isEntityInBounds(entity: Entity, point: Point, offset: number) {
-	const bound = getAnyBounds(entity);
-	if (!bound) return false;
-	const cx = entity.x + (bound.x / tileWidth) - offset * 0.5;
-	const cy = entity.y + (bound.y / tileHeight) - offset * 0.5;
-	const wx = cx + (bound.w / tileWidth) + offset;
-	const hy = cy + (bound.h / tileHeight) + offset;
-	return !(cx - offset > point.x || cy - offset > point.y || wx + offset < point.x || hy + offset < point.y);
-}
-
-export function pickEntityAroundPoint(entities: Entity[], point: Point, range = 0.1, entitySearcher?: CreateEntityMethod['type'][]) {
-	return entities.find(entity => {
-		if (entitySearcher && !entitySearcher.includes(entity.type)) return false;
-		return isEntityInBounds(entity, point, range);
-	});
-}
-
-export function pickEntitiesAroundPoint(entities: Entity[], point: Point, range = 0.1, entitySearcher?: CreateEntityMethod['type'][]) {
-	return entities.filter(entity => {
-		if (entitySearcher && !entitySearcher.includes(entity.type)) return false;
-		return isEntityInBounds(entity, point, range);
-	});
-}
-
-
 export function getRegionBoundsCords(region: Region) {
 	const xMin = region.x * REGION_SIZE;
 	const xMax = xMin + REGION_SIZE;
 	const yMin = region.y * REGION_SIZE;
 	const yMax = yMin + REGION_SIZE;
 	return {xMin, xMax, yMin, yMax};
-}
-
-export function getRegionsAroundRegion(region: Region, map: WorldMap, ) {
-	const regions = [];
-	for (let x = -1; x < 2; x++) {
-		for (let y = -1; y < 2; y++) {
-			const xr = region.x + x;
-			const yr = region.y + y;
-			const foundRegion = map.regions[((xr | 0) + (yr | 0) * map.regionsX) | 0];
-			if (foundRegion) {
-				regions.push(foundRegion);
-			}
-		}
-	}
-	return regions;
 }
 
 export function pickAnyPoints(points: Point[][], rect: Rect) {
@@ -950,9 +738,4 @@ export function pickAnyPoints(points: Point[][], rect: Rect) {
 		selected.forEach(p => pickedPoints.push(p));
 	}
 	return pickedPoints;
-}
-
-export function isFullyInWater(map: WorldMap, entity: Entity) {
-	const tile = getTile(map, entity.x, entity.y);
-	return tile === TileType.Water;
 }

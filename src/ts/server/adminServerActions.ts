@@ -9,7 +9,6 @@ import {
 	AuthUpdate, PonyCreator, ServerConfig, GameServerSettings, AccountState, AuthDetails, MergeAccountData,
 	FindAccountQuery, AdminCache, ClearOrignsOptions, ModelTypes, Stats, CharacterState, CharacterStateEx
 } from '../common/adminInterfaces';
-import { ClientAdminActions, ClientUpdate } from '../client/clientAdminActions';
 import { AuditLogAction, TokenData } from './serverInterfaces';
 import { toAccountData, toPonyObjectAdmin } from './serverUtils';
 import {
@@ -43,6 +42,8 @@ import { adminServerStatus, adminStats, resetAdminStats } from './adminStats';
 import { getEntityTypesAndNames } from '../common/entities';
 import { DefinedLocalization } from '../common/localization';
 import { convertToysToNewFormat, Toy, toys, hasToyUnlocked2 } from '../common/toys';
+import { ClientAdminActionsTemplate, ClientUpdate } from '../common/clientAdminActionsTemplate';
+
 
 @Socket({
 	id: 'admin',
@@ -56,7 +57,7 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	private cache: AdminCache = {};
 	private subscriptions = new Map<string, Subscription>();
 	constructor(
-		private client: ClientAdminActions & ClientExtensions,
+		private client: ClientAdminActionsTemplate & ClientExtensions,
 		private server: ServerConfig,
 		private settings: Settings,
 		private adminService: AdminService,

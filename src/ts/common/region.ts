@@ -1,10 +1,10 @@
 import { TileType, Region, IMap, EntityFlags } from './interfaces';
 import { clamp, hasFlag } from './utils';
 import { tileWidth, tileHeight, REGION_SIZE, REGION_WIDTH, REGION_HEIGHT } from './constants';
-import { getRegion, getAnyBounds } from './worldMap';
 import { toScreenX, toScreenY } from './positionUtils';
 import { ponyColliders, ponyCollidersBounds } from './mixins';
 import { decompressTiles } from './compress';
+import { getAnyBounds } from './bounds';
 
 const { min, max, floor } = Math;
 
@@ -85,6 +85,20 @@ export function getRegionBounds(x: number, y: number, map: IMap<Region | undefin
 	return  {regionX, regionY, region, insideX, insideY };
 }
 
+export function getRegionGlobal<T>(map: IMap<T>, x: number, y: number): T {
+	const rx = worldToRegionX(x, map);
+	const ry = worldToRegionY(y, map);
+	return getRegion(map, rx, ry);
+}
+
+export function getRegion<T>(map: IMap<T>, x: number, y: number): T {
+	if (x < 0 || y < 0 || x >= map.regionsX || y >= map.regionsY) {
+		throw new Error(`Invalid region coords (${x}, ${y})`);
+	} else {
+		return map.regions[((x | 0) + (y | 0) * map.regionsX) | 0];
+	}
+}
+
 export function invalidateRegionsCollider<T extends Region | undefined>(region: Region, map: IMap<T>) {
 	const minY = max(0, region.y - 1);
 	const maxY = min(map.regionsY - 1, region.y + 1);
@@ -99,6 +113,69 @@ export function invalidateRegionsCollider<T extends Region | undefined>(region: 
 				r.colliderDirty = true;
 			}
 		}
+	}
+}
+
+export function getRegionUnsafe<T>(map: IMap<T>, x: number, y: number): T | undefined {
+	if (x < 0 || y < 0 || x >= map.regionsX || y >= map.regionsY) {
+		return undefined;
+	} else {
+		return map.regions[((x | 0) + (y | 0) * map.regionsX) | 0];
+	}
+}
+
+export function setTilesDirty(map: IMap<Region | undefined>, ox: number, oy: number, w: number, h: number) {
+	for (let y = 0; y < h; y++) {
+		for (let x = 0; x < w; x++) {
+			doRelativeToRegion(map, x + ox, y + oy, (region, x, y) => setRegionTileDirty(region, x, y));
+		}
+	}
+}
+
+export function doRelativeToRegion(
+	map: IMap<Region | undefined>, x: number, y: number, action: (region: Region, x: number, y: number) => void
+) {
+	const region = getRegionGlobal(map, x, y);
+
+	if (region) {
+		const regionX = Math.floor(x - region.x * REGION_SIZE);
+		const regionY = Math.floor(y - region.y * REGION_SIZE);
+		action(region, regionX, regionY);
+	}
+}
+
+export function getRegionsAroundRegion<R>(region: Region, map: IMap<R> ) {
+	const regions = [];
+	for (let x = -1; x < 2; x++) {
+		for (let y = -1; y < 2; y++) {
+			const xr = region.x + x;
+			const yr = region.y + y;
+			const foundRegion = map.regions[((xr | 0) + (yr | 0) * map.regionsX) | 0];
+			if (foundRegion) {
+				regions.push(foundRegion);
+			}
+		}
+	}
+	return regions;
+}
+
+export function setColliderDirty(map: IMap<Region | undefined>, region: Region, x: number, y: number) {
+	region.colliderDirty = true;
+
+	if (x === 0) {
+		const r = getRegionUnsafe(map, region.x - 1, region.y);
+		r && (r.colliderDirty = true);
+	} else if (x === (REGION_SIZE - 1)) {
+		const r = getRegionUnsafe(map, region.x + 1, region.y);
+		r && (r.colliderDirty = true);
+	}
+
+	if (y === 0) {
+		const r = getRegionUnsafe(map, region.x, region.y - 1);
+		r && (r.colliderDirty = true);
+	} else if (y === (REGION_SIZE - 1)) {
+		const r = getRegionUnsafe(map, region.x, region.y + 1);
+		r && (r.colliderDirty = true);
 	}
 }
 

@@ -1,5 +1,3 @@
-import { saveAs } from 'file-saver';
-
 /* istanbul ignore next */
 export let createCanvas = (width: number, height: number): HTMLCanvasElement => {
 	const canvas = document.createElement('canvas');
@@ -82,11 +80,6 @@ export function canvasToSource(canvas: HTMLCanvasElement) {
 			}
 		});
 	});
-}
-
-/* istanbul ignore next */
-export function saveCanvas(canvas: HTMLCanvasElement, name: string) {
-	canvas.toBlob(blob => blob && saveAs(blob, name));
 }
 
 /* istanbul ignore next */

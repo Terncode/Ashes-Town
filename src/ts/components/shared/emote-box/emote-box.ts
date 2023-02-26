@@ -1,5 +1,5 @@
 import { Component, Input, AfterViewInit, ElementRef, ChangeDetectionStrategy, ViewChild, NgZone } from '@angular/core';
-import { findEmoji, getEmojiImageAsync } from '../../../client/emoji';
+import { findEmoji, getEmojiImageAsync } from '../../../common/emoji';
 import { loadAndInitSpriteSheets } from '../../../client/spriteUtils';
 import { font } from '../../../client/fonts';
 import { getCharacterSprite } from '../../../graphics/spriteFont';

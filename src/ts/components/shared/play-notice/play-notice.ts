@@ -3,14 +3,14 @@ import { discordInviteLinkGlobal } from '../../../client/data';
 import { definedLocalization } from '../../../client/gameUtils';
 import { GENERAL_RULES, RU_GENERAL_RULES } from '../../../common/constants';
 import { Model } from '../../services/model';
+import { DefinedLocalization } from '../../../common/localization';
 
-
-const generalRules = definedLocalization.define({
+const generalRules = DefinedLocalization.define({
 	default: 'General rules',
 	ru: 'Основные правила',
 });
 
-const rules = definedLocalization.define({
+const rules = DefinedLocalization.define({
 	default: GENERAL_RULES.join('\n'),
 	ru: RU_GENERAL_RULES.join('\n'),
 });

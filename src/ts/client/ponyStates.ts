@@ -4,7 +4,7 @@ import {
 	boop, boopSit, swim, sitToTrot, lieToTrot, boopLie, trotToFly, trotToFlyBug, boopFly, boopFlyBug,
 	flyToTrot, flyToTrotBug, swing, swimToTrot, trotToSwim, swimToFly, flyToSwim, boopSwim, swimToFlyBug, flyToSwimBug,
 	kissBody, kissLiftHoofBody, kissFlyBody, kissFlyBugBody, kissLieBody, kissSitBody, kissSwimBody, kissToTrot, drunk, drunkSit, walk, jump,
-} from './ponyAnimations';
+} from '../common/ponyAnimations';
 import { BodyAnimation } from '../common/interfaces';
 
 function n(value: string) {

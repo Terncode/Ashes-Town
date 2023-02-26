@@ -22,6 +22,7 @@ import { SettingsService } from '../../services/settingsService';
 import { definedLocalization } from '../../../client/gameUtils';
 import * as lang from './../../../client/localization/langActionsModal';
 import { useLocale } from '../../../common/localization';
+import { saveAs } from '../../../client/saveAs';
 
 function eyeSprite(e: PonyEye | undefined) {
 	return createEyeSprite(e, 0, sprites.defaultPalette);
