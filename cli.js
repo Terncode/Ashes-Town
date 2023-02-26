@@ -1216,8 +1216,6 @@ function updateSupporterDatabase() {
 
 }
 
-
-
 if (argv.correctstate) {
 	correctState();
 } else if (argv.settingsstats) {
@@ -1226,7 +1224,7 @@ if (argv.correctstate) {
 	updateCharacterPositions();
 } else if (argv.correctitems) {
 	correctItems();
-}  else if (argv.inspectitems) {
+} else if (argv.inspectitems) {
 	inspectItems();
 } else if (argv.clearignores) {
 	clearOrphanedIgnores();
@@ -1248,7 +1246,7 @@ if (argv.correctstate) {
 	resetSupporters();
 } else if (argv.removeinvitem) {
 	removeInvItem(argv.removeinvitem);
-} if (argv.dbsupportupdate) {
+} else if (argv.dbsupportupdate) {
 	updateSupporterDatabase();
 }  else {
 	console.log('invalid arg');
