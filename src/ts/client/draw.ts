@@ -538,9 +538,7 @@ export function drawDetailedInfo(game: PonyTownGame) {
 			`LC: #${game.drawOptions.lightColor.toString(16)} TIME: ${Math.round(game.drawOptions.gameTime)}`,
 			``,
 			`XYZ: ${x} / ${y} / ${z}`,
-			`cam: x:${game.camera.animator.x} y:${game.camera.animator.y} w:${game.camera.animator.w} h:${game.camera.animator.h}`,
-			`     x:${game.camera.current.x}  y:${game.camera.current.y} w:${game.camera.current.w} h:${game.camera.current.h}`,
-			`     x:${game.camera.calc.x.toFixed(2)}  y:${game.camera.calc.y.toFixed(2)} w:${game.camera.calc.w.toFixed(2)} h:${game.camera.calc.h.toFixed(2)}`,
+			``,
 		];
 
 		const small = [
@@ -554,6 +552,9 @@ export function drawDetailedInfo(game: PonyTownGame) {
 			`entitiesDrawable: ${game[symGameMap].entitiesDrawable.length}`,
 			`entitiesMoving: ${game[symGameMap].entitiesMoving.length}`,
 			`entitiesLight: ${game[symGameMap].entitiesLight.length}`,
+			`CAM: X:${game.camera.animator.x} Y:${game.camera.animator.actualY} W:${game.camera.animator.w} H:${game.camera.animator.h}`,
+			`      X:${game.camera.current.x}  Y:${game.camera.current.actualY} W:${game.camera.current.w} H:${game.camera.current.h}`,
+			`      X:${game.camera.calc.x.toFixed(2)}  Y:${game.camera.calc.actualY.toFixed(2)} W:${game.camera.calc.w.toFixed(2)} H:${game.camera.calc.h.toFixed(2)}`,
 		];
 		if (game.audio.musicPlayer) {
 			const instance = game.audio.musicPlayer['instance'];
