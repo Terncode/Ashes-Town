@@ -2,11 +2,12 @@ import { Component, Input, OnDestroy, ElementRef } from '@angular/core';
 import * as moment from 'moment';
 import { AdminModel } from '../../../services/adminModel';
 import { Account } from '../../../../common/adminInterfaces';
-import { ChatDate, createChatDate, replaceSwears } from '../../../../common/adminUtils';
+import { ChatDate, createChatDate } from '../../../../common/adminUtils';
 import { faSearch, faSpinner, faSync, faFileAlt, faTimes, faChevronLeft, faChevronRight } from '../../../../client/icons';
 import { removeAllNodes, appendAllNodes, showTextInNewTab } from '../../../../client/htmlUtils';
 import { clamp, includes } from '../../../../common/utils';
 import { debounce } from 'lodash';
+import { replaceSwears } from '../../../../client/adminHtmlUtils';
 
 let fetchingLog = false;
 @Component({

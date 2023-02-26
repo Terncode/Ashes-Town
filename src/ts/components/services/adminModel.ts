@@ -15,7 +15,7 @@ import { LiveCollection } from './liveCollection';
 import { socketOptions, token } from '../../client/data';
 import { getUrl } from '../../client/rev';
 import {
-	formatChat, formatEventDesc, getId, banMessage, parsePonies
+	getId, banMessage, parsePonies
 } from '../../common/adminUtils';
 import { StorageService } from './storageService';
 import { decompressPonyString } from '../../common/compressPony';
@@ -25,6 +25,7 @@ import * as moment from 'moment';
 import { loadAndInitSpriteSheets } from '../../client/spriteUtils';
 import { symPonyInfo } from '../../common/symbols';
 import { Subject } from 'rxjs';
+import { formatChat, formatEventDesc } from '../../client/adminHtmlUtils';
 
 let initializedSprites = false;
 
