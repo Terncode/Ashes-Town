@@ -174,10 +174,11 @@ export class PonyTownGame implements Game {
 	readonly lang = lang;
 	readonly smoothCamConfig = {
 		m: 0.80,
-		cameraMultiplayer: 0.30,
-		cameraMultiplayerPos: 0.75,
+		cameraMultiplayerZoom: 0.3,
+		cameraMultiplayerPos: 0.4,
+		cameraMultiplayerPosZoom: 0.8,
 		posClamp: 0.01,
-		resizeClamp: 0.025,
+		resizeClamp: 0.03,
 	}
 	frozen = false;
 	hasDevEditing = DEVELOPMENT;
@@ -2153,8 +2154,10 @@ export class PonyTownGame implements Game {
 	animateCamera(delta = 10000) {
 		if (this.settings.browser.smoothCamera) {
 			const m = this.zoom * this.smoothCamConfig.m;
-			const cameraMultiplayer = this.smoothCamConfig.cameraMultiplayer * delta * m;
-			const cameraMultiplayerPos = cameraMultiplayer * this.smoothCamConfig.cameraMultiplayerPos;
+			const zoomingOrMoving = this.camera.calc.w !== this.camera.current.w && this.camera.calc.h !== this.camera.current.h;
+			const mzm = zoomingOrMoving ? this.smoothCamConfig.cameraMultiplayerPosZoom :  this.smoothCamConfig.cameraMultiplayerPos;
+			const cameraMultiplayer = this.smoothCamConfig.cameraMultiplayerZoom * delta * m;
+			const cameraMultiplayerPos = cameraMultiplayer * mzm;
 			const posClamp = this.smoothCamConfig.posClamp;
 			const resizeClamp = this.smoothCamConfig.resizeClamp;
 			this.camera.calc.x = animateVariable(this.camera.current.x, this.camera.calc.x, cameraMultiplayerPos, posClamp);
