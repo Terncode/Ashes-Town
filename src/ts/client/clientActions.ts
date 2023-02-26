@@ -4,7 +4,7 @@ import {
 	SayData, MapState, Apply, InfoFlags, PonyData, FriendStatusData, WorldMap
 } from '../common/interfaces';
 import { hasFlag, findById, getTimer } from '../common/utils';
-import { createPony, isPony } from '../common/pony';
+import { createPony } from '../common/pony';
 import { setTileAtRegion, findEntityById, createWorldMap, removeRegions, } from '../common/worldMap';
 import { GameService } from '../components/services/gameService';
 import { PonyTownGame } from './game';
@@ -27,6 +27,7 @@ import { symGameMap } from '../common/symbols';
 import { decodeIntractableInterface } from '../common/encoders/interactableDecoder';
 import { decodeInventory } from '../common/encoders/inventoryDecoder';
 import { ClientActionsTemplate } from '../common/clientActionsTemplate';
+import { isPony } from '../common/entityUtils';
 
 function findPonyById(map: WorldMap, id: number) {
 	const entity = findEntityById(map, id);

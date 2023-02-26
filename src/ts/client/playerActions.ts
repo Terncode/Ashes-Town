@@ -1,9 +1,9 @@
 import { isCommand, processCommand, hasFlag, includes, point, pushUniq, removeItem } from '../common/utils';
-import { canPonyLie, canPonyFlyUp, canPonyStand, canPonySit, doBoopPonyAction, isPony } from '../common/pony';
+import { canPonyLie, canPonyFlyUp, canPonyStand, canPonySit, doBoopPonyAction } from '../common/pony';
 import { PonyTownGame } from './game';
 import {
 	setPonyState, canBoop, isPonyLying, isPonyFlying, isPonyStanding, isPonySitting, getInteractBounds,
-	isFacingRight, closestEntity, entityInRange, isPonyDrunkStanding, isPonyDrunkSitting, isPonyDrunk
+	isFacingRight, closestEntity, entityInRange, isPonyDrunkStanding, isPonyDrunkSitting, isPonyDrunk, isPony
 } from '../common/entityUtils';
 import { EntityState, Action, Pony, ChatType, EntityFlags, Point, Rect, MapFlags } from '../common/interfaces';
 import { FLY_DELAY, } from '../common/constants';

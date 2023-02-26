@@ -11,9 +11,9 @@ import { bitmask, setFlag, findById, distance, hasFlag, distanceXY, invalidEnum,
 import { isChatVisible } from '../common/camera';
 import { createRegion, invalidateRegionsCollider, worldToRegionX, worldToRegionY } from '../common/region';
 import { createAnEntity, item, poof, poof2 } from '../common/entities';
-import { getPonyState, setPonyState, isPonyFlying, addChatBubble, isHidden } from '../common/entityUtils';
+import { getPonyState, setPonyState, isPonyFlying, addChatBubble, isHidden, isPony } from '../common/entityUtils';
 import {
-	isPony, createPony, setPonyExpression, updatePonyInfo, updatePonyHold, doPonyAction, hasHeadAnimation,
+	createPony, setPonyExpression, updatePonyInfo, updatePonyHold, doPonyAction, hasHeadAnimation,
 	setHeadAnimation,
 	doBoopPonyAction,
 	isPonyBug,

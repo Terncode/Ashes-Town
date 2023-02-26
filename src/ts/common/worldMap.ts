@@ -9,8 +9,8 @@ import {
 	getRegionTileIndex, worldToRegionX, worldToRegionY, generateRegionCollider, invalidateRegionsCollider, generateRegionWalkableMap, invalidateRegionsWalkable
 } from './region';
 import { splash, splashSewer, splashSwamp, splashRadioactive, item } from './entities';
-import { releaseEntity, isMoving, isHidden, isDrawable, isPonyFlying } from './entityUtils';
-import { updatePonyEntity, invalidatePalettesForPony, ensurePonyInfoDecoded, isPony, isPonyOnTheGround } from './pony';
+import { releaseEntity, isMoving, isHidden, isDrawable, isPonyFlying, isPony } from './entityUtils';
+import { updatePonyEntity, invalidatePalettesForPony, ensurePonyInfoDecoded, isPonyOnTheGround } from './pony';
 import { getTileHeight, updateTileIndices, isInIce, isInWater, waterHeight, isSewerTile, isSwampTile } from './tileUtils';
 import { toScreenX, toScreenY, toScreenYWithZ, rectToScreen, toWorldZ, toWorldY } from './positionUtils';
 import { hasDrawLight, hasLightSprite } from '../client/draw';
@@ -27,7 +27,6 @@ import { canPickup } from '../client/clientUtils';
 import { canAddItemToInventory, getInventorySlotsCount } from './inventory';
 import { updateBullets } from '../client/gunsLogic';
 import { symGameMap, symPalettePonyInfo } from './symbols';
-
 
 const defaultMapInfo: MapInfo = {
 	type: MapType.None,

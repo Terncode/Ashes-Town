@@ -1,7 +1,7 @@
 import * as entities from '../common/entities';
 import { getEntityTypeName } from '../common/entities';
+import { isPony } from '../common/entityUtils';
 import { TileType } from '../common/interfaces';
-import { isPony } from '../common/pony';
 import { mockPaletteManager } from '../common/ponyInfo';
 import { getTile } from '../common/worldMap';
 import { ServerEntity, ServerMap } from './serverInterfaces';

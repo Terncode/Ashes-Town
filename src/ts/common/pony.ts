@@ -1,4 +1,4 @@
-import { PONY_WIDTH, PONY_HEIGHT, BLINK_FRAMES, canFly } from '../client/ponyUtils';
+import { PONY_WIDTH, PONY_HEIGHT, BLINK_FRAMES} from '../client/ponyUtils';
 import { stand, sneeze, defaultHeadAnimation, defaultBodyFrame, defaultHeadFrame, meleeSwing } from '../client/ponyAnimations';
 import {
 	PaletteSpriteBatch, Pony, BodyAnimation, EntityState, SpriteBatch, ExpressionExtra, HeadAnimation, Palette,
@@ -20,7 +20,8 @@ import { toScreenX, toWorldX, toWorldY, toScreenYWithZ } from './positionUtils';
 import { getPonyAnimationFrame, getHeadY, drawPony, getPonyHeadPosition, createHeadTransform } from '../client/ponyDraw';
 import {
 	isPonySitting, isPonyFlying, isPonyLying, isPonyStanding, isPonyLandedOrCanLand, isIdle, isIdleAnimation,
-	isFacingRight, releaseEntity, canFly as canFly2, isPonyDrunkStanding, isPonyDrunkSitting, isPonyDrunk, hasHeadTurned
+	isFacingRight, releaseEntity, canFly as canFly2, isPonyDrunkStanding, isPonyDrunkSitting, isPonyDrunk, hasHeadTurned,
+	canPonyFly as canPonyFly2
 } from './entityUtils';
 import {
 	getAnimation, getAnimationFrame, setAnimatorState, updateAnimator, createAnimator, AnimatorState,
@@ -145,9 +146,6 @@ export function createPony(
 	return pony;
 }
 
-export function isPony(entity: Entity): entity is Pony {
-	return entity.type === PONY_TYPE;
-}
 
 export function isPonyOnTheGround(pony: Pony) {
 	return !isPonyFlying(pony) && !isFlyingUpOrDown(pony.animator.state);
@@ -166,7 +164,7 @@ export function releasePony(pony: Pony) {
 }
 
 export function canPonyFly<T>(pony: Pony, map: IMap<T>) {
-	return !!pony[symPalettePonyInfo] && canFly(pony[symPalettePonyInfo]!) && canFly2(pony, map) && !isPonyDrunk(pony);
+	return !!pony[symPalettePonyInfo] && canPonyFly2(pony[symPalettePonyInfo]!) && canFly2(pony, map) && !isPonyDrunk(pony);
 }
 
 export function canPonyLie<T>(pony: Pony, map: IMap<T>) {

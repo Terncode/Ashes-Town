@@ -3,8 +3,7 @@ import { clamp } from './utils';
 import { toWorldX, toWorldY } from './positionUtils';
 import { getRegionGlobal, getTile, isInWaterAt } from './worldMap';
 import { tileWidth, tileHeight, PONY_TYPE, REGION_SIZE, REGION_WIDTH, REGION_HEIGHT, PONY_IN_WATER_HEIGHT } from './constants';
-import { isInTheAir, isFlying } from './entityUtils';
-import { isPony } from './pony';
+import { isInTheAir, isFlying, isPony } from './entityUtils';
 import { isWalkable } from './walkable';
 import { isSewerTile } from './tileUtils';
 
