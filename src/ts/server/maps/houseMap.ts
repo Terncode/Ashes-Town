@@ -7,8 +7,8 @@ import { TileType, MapType, MapFlags, EntityState, WallType } from '../../common
 import { createServerMap, setTile, MapData, saveMap, lockTile } from '../serverMap';
 import { WallController, LightController, UpdateController } from '../controllers';
 import { resetRegionUpdates } from '../serverRegion';
-import { getTile } from '../../common/worldMap';
 import { tileHeight } from '../../common/constants';
+import { getTile } from '../../common/tileUtils';
 
 export let defaultHouseSave: MapData | undefined = undefined;
 export let emptyHouseSave: MapData | undefined = undefined;

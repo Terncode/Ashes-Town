@@ -4,7 +4,6 @@ import { MAX_HEALTH, SECOND } from '../../../common/constants';
 import { setPonyState } from '../../../common/entityUtils';
 import { TileType, EntityState, Weather, CreateEntityMethod, Flying } from '../../../common/interfaces';
 import { distanceXY, includes, point } from '../../../common/utils';
-import { getTile, getRegionGlobal } from '../../../common/worldMap';
 import { updateEntityOptions, updateEntityState } from '../../entityUtils';
 import { effectEntity, effectEntities } from '../../maps/utils/mapUtils';
 import { animateShake, killPlayer } from '../../playerUtils';
@@ -18,6 +17,8 @@ import { CountDownSign, SignMethods } from '../../maps/utils/countDownSign';
 import { DefinedLocalization } from '../../../common/localization';
 import { isEntityColliding } from '../../../common/collision';
 import { AutoChaserBehavior, AutoSpawnable, DeadlyChaseNPCAutoSpawnable } from './deadlyChaseNPCAutoSpawnable';
+import { getRegionGlobal } from '../../../common/region';
+import { getTile } from '../../../common/tileUtils';
 
 export const lDiedOnGiantSpawn = DefinedLocalization.define({
 	default: 'Standing near suspicious objects is not a good idea',

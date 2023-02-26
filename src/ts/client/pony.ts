@@ -21,7 +21,8 @@ import {
 	isPonySitting, isPonyFlying, isPonyLying, isPonyStanding, isPonyLandedOrCanLand, isIdle, isIdleAnimation,
 	isFacingRight, releaseEntity, canFly as canFly2, isPonyDrunkStanding, isPonyDrunkSitting, isPonyDrunk, hasHeadTurned,
 	canPonyFly as canPonyFly2,
-	releasePalettePonyInfo
+	releasePalettePonyInfo,
+	addOrRemoveFromEntityList
 } from '../common/entityUtils';
 import {
 	getAnimation, getAnimationFrame, setAnimatorState, updateAnimator, createAnimator, AnimatorState,
@@ -38,14 +39,13 @@ import {
 	confettiShootAnimation, drunkAnimation, presentOpenAnimation
 } from './spriteAnimations';
 import { rect } from '../common/rect';
-import { addOrRemoveFromEntityList, getTile } from '../common/worldMap';
 import { hasDrawLight, hasLightSprite } from './draw';
 import { ponyColliders, ponyCollidersBounds, setPaletteManager } from '../common/mixins';
 import { PonyTownGame } from './game';
 import { playEffect } from './handlers';
 import * as sprites from '../generated/sprites';
 import { withAlpha } from '../common/color';
-import { isSewerTile, isSwampTile } from '../common/tileUtils';
+import { getTile, isSewerTile, isSwampTile } from '../common/tileUtils';
 import { MapType } from '../common/interfaces';
 import { updateGunHold } from './gunsLogic';
 import { symGameMap, symPalettePonyInfo } from '../common/symbols';

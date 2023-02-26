@@ -3,7 +3,7 @@ import { getEntityTypeName } from '../common/entities';
 import { isPony } from '../common/entityUtils';
 import { TileType } from '../common/interfaces';
 import { mockPaletteManager } from '../common/ponyInfo';
-import { getTile } from '../common/worldMap';
+import { getTile } from '../common/tileUtils';
 import { ServerEntity, ServerMap } from './serverInterfaces';
 import { setTile } from './serverMap';
 import { World } from './world';

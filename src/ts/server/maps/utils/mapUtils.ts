@@ -2,12 +2,11 @@ import { ServerEntity, ServerMap, IClient, CreateEntityDescription, Controller }
 import { World } from '../../world';
 import { Rect, SignEntityOptions, MessageType, CreateEntityMethod, PonyOptions, Point, ServerFlags, Entity, MapFlags, CreateMirrorEntity } from '../../../common/interfaces';
 import { roundPosition } from '../../../common/positionUtils';
-import { getRegionGlobal, isEntityInBounds } from '../../../common/worldMap';
 import { /*getEntityType, */ AnimatedSkeletonAnimation, landmineAnimation, stableDoorAlarmAnimation, stableDoorAnimation } from '../../../common/entities';
 import { addEntityToRegion, getRegionTiles, removeEntityFromRegion } from '../../serverRegion';
 import * as entities from '../../../common/entities';
 import { updateTileIndices } from '../../../common/tileUtils';
-import { generateRegionCollider, generateRegionWalkableMap } from '../../../common/region';
+import { generateRegionCollider, generateRegionWalkableMap, getRegionGlobal } from '../../../common/region';
 import { PONY_TYPE, tileWidth, tileHeight, REGION_SIZE, MAX_HEALTH, MINUTE, SECOND } from '../../../common/constants';
 import { sayTo, saySystem } from '../../chat';
 import { setEntityName, updateEntityVelocity, setEntityAnimation, stopMoving } from '../../entityUtils';
@@ -26,6 +25,7 @@ import { lDeathDoor, lDeathLandMine } from '../../localization/langMisc';
 import { isFacingRight, isInTheAir } from '../../../common/entityUtils';
 import { isEntityColliding } from '../../../common/collision';
 import { createNpcHealthHandler } from '../../npc/npcUtils/npcUtils';
+import { isEntityInBounds } from '../../../common/bounds';
 
 export type AddFunction = (entity: ServerEntity) => ServerEntity;
 export const worldForTemplates: any = {

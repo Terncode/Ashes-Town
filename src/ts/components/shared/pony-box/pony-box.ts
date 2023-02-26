@@ -12,10 +12,10 @@ import { isPonyInParty, isPartyLeader } from '../../../client/partyUtils';
 import { getTag } from '../../../common/tags';
 import { isIgnored, isHidden, isFriend, isNpc, getInteractBounds, entityInRange } from '../../../common/entityUtils';
 import { setFlag, clamp } from '../../../common/utils';
-import { pickEntitiesByRect } from '../../../common/worldMap';
 import { symGameMap, symGameSelected } from '../../../common/symbols';
 import { definedLocalization } from '../../../client/gameUtils';
 import * as lang from '../../../client/localization/langPonyBox';
+import { pickEntitiesByRect } from '../../../common/bounds';
 
 @Component({
 	selector: 'pony-box',

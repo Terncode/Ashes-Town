@@ -6,7 +6,7 @@ import { isFacingRight } from '../common/entityUtils';
 import { Entity, Point, Pony, WorldMap } from '../common/interfaces';
 import { toWorldX } from '../common/positionUtils';
 import { point, removeItem } from '../common/utils';
-import { addEntity, removeEntity } from '../common/worldMap';
+import { addEntity, removeEntity } from './worldMap';
 import { PonyTownGame } from './game';
 import { weaponDescriptions } from '../common/gunsDefinitions';
 import { Casing, HoldingGunState, Shoot, ShootEntity, WeaponDescription } from '../common/gunsInterfaces';

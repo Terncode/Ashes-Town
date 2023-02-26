@@ -8,11 +8,11 @@ import {
 import { EntityState, Action, Pony, ChatType, EntityFlags, Point, Rect, MapFlags } from '../common/interfaces';
 import { FLY_DELAY, } from '../common/constants';
 import { randomString } from '../common/stringUtils';
-import { pickEntitiesByRect, pickAnyEntities  } from '../common/worldMap';
 import { centerPoint } from '../common/rect';
 import { pointToWorld, roundPositionX, roundPositionY } from '../common/positionUtils';
 import { symGameMap } from '../common/symbols';
 import { massiveLights } from '../common/entityConstants';
+import { pickAnyEntities, pickEntitiesByRect } from '../common/bounds';
 
 export function handleActionCommand(message: string, game: PonyTownGame): boolean {
 	if (isCommand(message)) {

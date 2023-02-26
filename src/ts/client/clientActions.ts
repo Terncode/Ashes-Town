@@ -5,7 +5,7 @@ import {
 } from '../common/interfaces';
 import { hasFlag, findById, getTimer } from '../common/utils';
 import { createPony } from './pony';
-import { setTileAtRegion, findEntityById, createWorldMap, removeRegions, } from '../common/worldMap';
+import { setTileAtRegion, findEntityById, createWorldMap, removeRegions, } from './worldMap';
 import { GameService } from '../components/services/gameService';
 import { PonyTownGame } from './game';
 import { supportsLetAndConst, isInIncognitoMode } from './clientUtils';

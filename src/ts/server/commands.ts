@@ -3,7 +3,8 @@ import {
 	MessageType, ChatType, Expression, Eye, Muzzle, Action, Weather, toAnnouncementMessageType, Season, NotificationFlags, CreateInventoryItem
 } from '../common/interfaces';
 import { hasRole } from '../common/accountUtils';
-import { intercom, utilitypoleMega, firefly, bat, spritebot, radio1Tall, radio1, cloud, getEntityType, getEntityTypeName, radio1Tall3 } from '../common/entities';
+import { intercom, utilitypoleMega, firefly, bat, spritebot, radio1Tall,
+	radio1, cloud, getEntityType, getEntityTypeName, radio1Tall3 } from '../common/entities';
 import * as entities from '../common/entities';
 import { emojis } from '../common/emoji';
 import { IClient, ServerMap, MapUsage } from './serverInterfaces';
@@ -33,7 +34,6 @@ import {
 } from './serverMap';
 import { tileWidth, tileHeight, MAX_DRUNK, MAX_GHOSTING, MAX_HEALTH, } from '../common/constants';
 import { PartyService } from './services/party';
-import { getRegionGlobal } from '../common/worldMap';
 import { swapCharacter } from './characterUtils';
 import { readFileAsync, writeFile, writeFileAsync } from 'fs';
 import { Account } from './db';
@@ -48,6 +48,7 @@ import { InventoriesHandler } from './inventoriesHandler';
 import { clearMap, deserializeMap, SerializedMap, serializeMap, serializeMapIgnore } from './mapSaving';
 import { getCollectedToysCount, hasToyUnlocked, toysCount } from './toys';
 import { toys } from '../common/toys';
+import { getRegionGlobal } from '../common/region';
 
 export interface CommandContext {
 	world: World;

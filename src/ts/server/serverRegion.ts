@@ -9,8 +9,7 @@ import {
 import { rectToScreen } from '../common/positionUtils';
 import { removeItem, hasFlag } from '../common/utils';
 import { canCollideWith } from '../common/collision';
-import { invalidateRegionsCollider, getRegionTile, invalidateRegionsWalkable } from '../common/region';
-import { setColliderDirty, setTilesDirty } from '../common/worldMap';
+import { invalidateRegionsCollider, getRegionTile, invalidateRegionsWalkable, setColliderDirty, setTilesDirty } from '../common/region';
 import { hasWalkableFlag } from '../common/walkable';
 
 const subscribeBoundsBottomPad = 3;

@@ -1,10 +1,9 @@
 import {
 	PaletteManager, Season, TileSets, Region, TileType, Camera, PaletteSpriteBatch, DrawOptions, WorldMap, IMap,
-	Sprite, MapType, TileSprites
+	Sprite, MapType, TileSprites, Entity
 } from './interfaces';
 import * as sprites from '../generated/sprites';
-import { getRegionTile, getRegionElevation } from './region';
-import { getRegionGlobal } from './worldMap';
+import { getRegionTile, getRegionElevation, getRegionTileIndex, getRegionGlobal } from './region';
 import { tileWidth, tileHeight, tileElevation, WATER_FPS, REGION_SIZE, WATER_HEIGHT, PONY_IN_WATER_HEIGHT } from './constants';
 import { clamp, toInt, at, invalidEnumReturn } from './utils';
 import { isAreaVisible } from './camera';
@@ -836,4 +835,50 @@ export function isSewerTile(tileType: TileType) {
 
 export function isSwampTile(tileType: TileType) {
 	return tileType === TileType.SwampWater;
+}
+
+export function getTileIndexFromMap(map: IMap<Region | undefined>, x: number, y: number) {
+	const region = getRegionGlobal(map, x, y);
+	return region ? getRegionTileIndex(region, x - region.x * REGION_SIZE, y - region.y * REGION_SIZE) : 0;
+}
+
+export function isFullyInWater<T>(map: IMap<T>, entity: Entity) {
+	const tile = getTile(map, entity.x, entity.y);
+	return tile === TileType.Water;
+}
+
+
+export function isInWaterAt(map: IMap<Region | undefined>, x: number, y: number, depth: number,
+	considerWalkableAsWater: boolean) {
+	const tile = getTile(map, x, y);
+	if (tile === TileType.SewerWater)
+		return true;
+
+	return (tile === TileType.Water || tile === TileType.SwampWater || tile === TileType.StableWater ||
+		considerWalkableAsWater && tile === TileType.WalkableWater)
+			&& isInWater(getTileIndexFromMap(map, x, y), x, y, depth);
+}
+
+export function isOnIceAt(map: IMap<Region | undefined>, x: number, y: number, depth: number) {
+	// This could be improved to not return false for something that is sitting on the ice part of a snow-on-ice tile
+	const tile = getTile(map, x, y);
+	return ((tile === TileType.Ice || tile === TileType.WalkableIce) && isInIce(getTileIndexFromMap(map, x, y), x, y, depth));
+}
+
+export function isOnPlaceableGround<T>(x: number, y: number, map: IMap<T>): boolean {
+	const tile = getTile(map, x, y);
+	return (tile === TileType.Water);
+}
+
+
+export function getTile<T>(map: IMap<T>, x: number, y: number): TileType {
+	const region = getRegionGlobal(map, x, y) as any as Region;
+
+	if (region) {
+		const regionX = Math.floor(x - region.x * REGION_SIZE);
+		const regionY = Math.floor(y - region.y * REGION_SIZE);
+		return getRegionTile(region, regionX, regionY);
+	} else {
+		return TileType.None;
+	}
 }

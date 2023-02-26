@@ -2,12 +2,11 @@ import { sort } from 'timsort';
 import {
 	Entity, EntityState, BodyAnimation, Point, EntityFlags, IMap, Pony, Says, EntityPlayerState, WorldMap, TileType, PonyInfoBase, SpriteSetBase
 } from './interfaces';
-import { hasFlag, distance, pushUniq, setFlag, includes, clamp } from './utils';
+import { hasFlag, distance, pushUniq, setFlag, includes, clamp, removeItemFast } from './utils';
 import { stand, sit, lie, fly, flyBug, swim, drunk, drunkSit } from './ponyAnimations';
 import { toScreenX, toScreenY } from './positionUtils';
 import { releasePalette } from '../graphics/paletteManager';
 import { rect } from './rect';
-import { addOrRemoveFromEntityList, getTile, isEntityInBounds, } from './worldMap';
 import { PONY_TYPE, DRUNK_ANIMATION, SAYS_TIME_MIN, SAY_MAX_LENGTH } from './constants';
 import { isStaticCollision, isStaticCollisionForFlying } from './collision';
 import { placeableHouseEntitiesMap, placeableFireEntitiesMap, placeableEntitiesIslandMap,
@@ -17,6 +16,8 @@ import { ServerEntity } from '../server/serverInterfaces';
 import { fireEntitiesIgnore } from './entityConstants';
 import { symPalettePonyInfo } from './symbols';
 import { releasePalettes } from './ponyInfo';
+import { isEntityInBounds } from './bounds';
+import { getTile } from './tileUtils';
 
 export function releasePalettePonyInfo(pony: Pony) {
 	if (pony[symPalettePonyInfo] !== undefined) {
@@ -354,4 +355,14 @@ export function canPonyFly(info: PonyInfoBase<any, SpriteSetBase>) {
 export function canPonyMagic(info: PonyInfoBase<any, SpriteSetBase>) {
 	const type = info.horn && info.horn.type || 0;
 	return type === 1 || type === 2 || type === 3 || type === 14;
+}
+
+export function addOrRemoveFromEntityList(list: Entity[], entity: Entity, had: boolean, has: boolean) {
+	if (had !== has) {
+		if (has) {
+			pushUniq(list, entity);
+		} else {
+			removeItemFast(list, entity);
+		}
+	}
 }
