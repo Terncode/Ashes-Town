@@ -373,12 +373,12 @@ export const lSetupKeybinds = DefinedLocalization.define({
 	ru: 'Настройка клавиш',
 });
 
-export const lSmoothCamHelp = definedLocalization.define({
+export const lSmoothCamHelp = DefinedLocalization.define({
 	default: 'Enables/Disables camera movemnt animation',
 	// ru: '',
 });
 
-export const lSmoothCam = definedLocalization.define({
+export const lSmoothCam = DefinedLocalization.define({
 	default: 'Smooth camera',
 	// ru: '',
 });

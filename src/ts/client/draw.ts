@@ -538,7 +538,9 @@ export function drawDetailedInfo(game: PonyTownGame) {
 			`LC: #${game.drawOptions.lightColor.toString(16)} TIME: ${Math.round(game.drawOptions.gameTime)}`,
 			``,
 			`XYZ: ${x} / ${y} / ${z}`,
-
+			`cam: x:${game.camera.animator.x} y:${game.camera.animator.y} w:${game.camera.animator.w} h:${game.camera.animator.h}`,
+			`     x:${game.camera.current.x}  y:${game.camera.current.y} w:${game.camera.current.w} h:${game.camera.current.h}`,
+			`     x:${game.camera.calc.x.toFixed(2)}  y:${game.camera.calc.y.toFixed(2)} w:${game.camera.calc.w.toFixed(2)} h:${game.camera.calc.h.toFixed(2)}`,
 		];
 
 		const small = [
@@ -617,7 +619,7 @@ export function drawDetailedInfo(game: PonyTownGame) {
 		for (let i = 0; i < small.length; i++) {
 			const a = Math.floor(i / m);
 			const ii = i % m;
-			const y =  (2 * (((a + ii) * 5) + 1)) + 215;
+			const y =  (2 * (((a + ii) * 5) + 1)) + 270;
 			const x = 2 + xOffset + (a * 200);
 			drawOutlinedText(spriteBatch, small[i], font, WHITE, BLACK, x, y);
 		}
