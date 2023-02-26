@@ -14,7 +14,7 @@ import { drawPony } from '../../client/ponyDraw';
 import * as sprites from '../../generated/sprites';
 import { drawPixelTextOnCanvas, fillRect } from '../../graphics/graphicsUtils';
 import { Sheet, SheetLayer, ignoreSet, DEFAULT_COLOR } from '../../common/sheets';
-import { createHeadAnimation } from '../../client/ponyAnimations';
+import { createHeadAnimation } from '../../common/ponyAnimations';
 import { saveAs } from '../../client/saveAs';
 
 const PONY_X = 30;

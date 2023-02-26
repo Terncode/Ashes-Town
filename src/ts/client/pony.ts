@@ -1,5 +1,5 @@
 import { PONY_WIDTH, PONY_HEIGHT, BLINK_FRAMES} from './ponyUtils';
-import { stand, sneeze, defaultHeadAnimation, defaultBodyFrame, defaultHeadFrame, meleeSwing } from './ponyAnimations';
+import { stand, sneeze, defaultHeadAnimation, defaultBodyFrame, defaultHeadFrame, meleeSwing } from '../common/ponyAnimations';
 import {
 	PaletteSpriteBatch, Pony, BodyAnimation, EntityState, SpriteBatch, ExpressionExtra, HeadAnimation, Palette,
 	PaletteManager, DrawOptions, Rect, EntityFlags, IMap, Entity, DoAction, Muzzle, Expression, getEyeOpenness,

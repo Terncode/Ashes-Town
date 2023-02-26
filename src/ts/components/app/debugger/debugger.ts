@@ -12,7 +12,7 @@ import { getInteractBounds } from '../../../common/entityUtils';
 import { getEntityTypeName } from '../../../common/entities';
 import { symGameMap } from '../../../common/symbols';
 import { setHeadAnimation } from '../../../client/pony';
-import { nom } from '../../../client/ponyAnimations';
+import { nom } from '../../../common/ponyAnimations';
 import { REGION_SIZE } from '../../../common/constants';
 import { UserInput } from '../../../client/input/input';
 

@@ -7,7 +7,7 @@ import { createCanvas, disableImageSmoothing } from '../../../client/canvasUtils
 import { ContextSpriteBatch } from '../../../graphics/contextSpriteBatch';
 import { RED } from '../../../common/colors';
 import { loadAndInitSpriteSheets } from '../../../client/spriteUtils';
-import { createBodyAnimation } from '../../../client/ponyAnimations';
+import { createBodyAnimation } from '../../../common/ponyAnimations';
 import { drawPony } from '../../../client/ponyDraw';
 import { faHome } from '../../../client/icons';
 import { paletteSpriteSheet } from '../../../generated/sprites';

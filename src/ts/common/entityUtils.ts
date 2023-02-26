@@ -3,7 +3,7 @@ import {
 	Entity, EntityState, BodyAnimation, Point, EntityFlags, IMap, Pony, Says, EntityPlayerState, WorldMap, TileType, PonyInfoBase, SpriteSetBase
 } from './interfaces';
 import { hasFlag, distance, pushUniq, setFlag, includes, clamp } from './utils';
-import { stand, sit, lie, fly, flyBug, swim, drunk, drunkSit } from '../client/ponyAnimations';
+import { stand, sit, lie, fly, flyBug, swim, drunk, drunkSit } from './ponyAnimations';
 import { toScreenX, toScreenY } from './positionUtils';
 import { releasePalette } from '../graphics/paletteManager';
 import { rect } from './rect';

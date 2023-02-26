@@ -16,7 +16,7 @@ import { defaultPonyState, defaultDrawPonyOptions } from '../../../client/ponyHe
 import {
 	headAnimations, animations, createBodyFrame, createHeadFrame, stand, sit, mergeAnimations,
 	sitDown, lieDown, lie, sitUp, standUp
-} from '../../../client/ponyAnimations';
+} from '../../../common/ponyAnimations';
 import { ContextSpriteBatch } from '../../../graphics/contextSpriteBatch';
 import * as sprites from '../../../generated/sprites';
 import { createCanvas, disableImageSmoothing } from '../../../client/canvasUtils';

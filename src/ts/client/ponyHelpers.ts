@@ -1,6 +1,6 @@
 import { DrawPonyOptions,  NoDraw, PonyState, PonyStateFlags, SwimType } from '../common/interfaces';
 import { SHADOW_COLOR, blushColor } from '../common/colors';
-import { stand } from './ponyAnimations';
+import { stand } from '../common/ponyAnimations';
 
 const defaultBlushColor = blushColor(0);
 
