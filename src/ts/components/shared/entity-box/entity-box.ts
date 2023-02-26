@@ -1,5 +1,5 @@
 import {	AfterViewInit, Component, ElementRef, Input, OnChanges, SimpleChanges, ViewChild } from '@angular/core';
-import { disableImageSmoothing } from '../../../client/canvasUtils';
+import { disableImageSmoothing } from '../../../common/canvasUtils';
 import { PonyTownGame } from '../../../client/game';
 import { createAnEntity, item } from '../../../common/entities';
 import { mockPaletteManager } from '../../../common/ponyInfo';

@@ -11,7 +11,7 @@ import { loadAndInitSpriteSheets } from '../../../client/spriteUtils';
 import { MessageType, FontPalettes, Palette } from '../../../common/interfaces';
 import { faHome, faStar } from '../../../client/icons';
 import * as sprites from '../../../generated/sprites';
-import { disableImageSmoothing } from '../../../client/canvasUtils';
+import { disableImageSmoothing } from '../../../common/canvasUtils';
 import { mockPaletteManager } from '../../../common/ponyInfo';
 import { fontPal, fontSmallPal } from '../../../client/fonts';
 import { measureText, drawText, drawOutlinedText, lineBreak, drawTextAligned, HAlign } from '../../../graphics/spriteFont';

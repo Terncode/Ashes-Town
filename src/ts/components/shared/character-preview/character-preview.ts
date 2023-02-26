@@ -6,7 +6,7 @@ import { toPalette } from '../../../common/ponyInfo';
 import { GRASS_COLOR, TRANSPARENT } from '../../../common/colors';
 import {
 	createCanvas, disableImageSmoothing, getPixelRatio, resizeCanvas, resizeCanvasWithRatio
-} from '../../../client/canvasUtils';
+} from '../../../common/canvasUtils';
 import { BLINK_FRAMES } from '../../../client/ponyUtils';
 import { ContextSpriteBatch } from '../../../graphics/contextSpriteBatch';
 import { colorToCSS } from '../../../common/color';

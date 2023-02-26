@@ -1,6 +1,6 @@
 import { escape } from 'lodash';
 import { Sprite } from './interfaces';
-import { canvasToSource } from '../client/canvasUtils';
+import { canvasToSource } from './canvasUtils';
 import { drawCanvas } from '../graphics/contextSpriteBatch';
 import { WHITE } from './colors';
 import { normalSpriteSheet } from '../generated/sprites';

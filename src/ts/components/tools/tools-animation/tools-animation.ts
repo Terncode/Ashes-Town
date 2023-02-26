@@ -19,7 +19,7 @@ import {
 } from '../../../common/ponyAnimations';
 import { ContextSpriteBatch } from '../../../graphics/contextSpriteBatch';
 import * as sprites from '../../../generated/sprites';
-import { createCanvas, disableImageSmoothing } from '../../../client/canvasUtils';
+import { createCanvas, disableImageSmoothing } from '../../../common/canvasUtils';
 import { loadAndInitSpriteSheets, createEyeSprite } from '../../../client/spriteUtils';
 import { drawPony } from '../../../client/ponyDraw';
 import {

@@ -1,7 +1,7 @@
 import { once, noop } from 'lodash';
 import { ColorExtra, ColorExtraSets, PonyEye, SpriteSheet, Sprite } from '../common/interfaces';
 import { spriteSheets } from '../generated/sprites';
-import { loadImage, createCanvas } from '../client/canvasUtils';
+import { loadImage, createCanvas } from '../common/canvasUtils';
 import { getUrl } from './rev';
 import { createFonts } from './fonts';
 

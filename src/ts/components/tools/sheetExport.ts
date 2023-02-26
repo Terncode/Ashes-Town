@@ -5,7 +5,7 @@ import { times, cloneDeep, setFlag, includes, toInt } from '../../common/utils';
 import { createDefaultPony, syncLockedPonyInfoNumber, toPaletteNumber, mockPaletteManager } from '../../common/ponyInfo';
 import { Sets } from '../../client/ponyUtils';
 import { defaultDrawPonyOptions, defaultPonyState } from '../../common/ponyHelpers';
-import { createCanvas, disableImageSmoothing } from '../../client/canvasUtils';
+import { createCanvas, disableImageSmoothing } from '../../common/canvasUtils';
 import { ContextSpriteBatch } from '../../graphics/contextSpriteBatch';
 import { BLACK, BLUE, CYAN, WHITE, RED, GREEN, YELLOW, MAGENTA, TRANSPARENT } from '../../common/colors';
 import { colorToCSS } from '../../common/color';
