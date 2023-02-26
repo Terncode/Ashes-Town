@@ -10,7 +10,7 @@ import {
 } from './region';
 import { splash, splashSewer, splashSwamp, splashRadioactive, item } from './entities';
 import { releaseEntity, isMoving, isHidden, isDrawable, isPonyFlying, isPony } from './entityUtils';
-import { updatePonyEntity, invalidatePalettesForPony, ensurePonyInfoDecoded, isPonyOnTheGround } from './pony';
+import { updatePonyEntity, invalidatePalettesForPony, ensurePonyInfoDecoded, isPonyOnTheGround } from '../client/pony';
 import { getTileHeight, updateTileIndices, isInIce, isInWater, waterHeight, isSewerTile, isSwampTile } from './tileUtils';
 import { toScreenX, toScreenY, toScreenYWithZ, rectToScreen, toWorldZ, toWorldY } from './positionUtils';
 import { hasDrawLight, hasLightSprite } from '../client/draw';

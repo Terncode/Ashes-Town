@@ -1,56 +1,56 @@
-import { PONY_WIDTH, PONY_HEIGHT, BLINK_FRAMES} from '../client/ponyUtils';
-import { stand, sneeze, defaultHeadAnimation, defaultBodyFrame, defaultHeadFrame, meleeSwing } from '../client/ponyAnimations';
+import { PONY_WIDTH, PONY_HEIGHT, BLINK_FRAMES} from './ponyUtils';
+import { stand, sneeze, defaultHeadAnimation, defaultBodyFrame, defaultHeadFrame, meleeSwing } from './ponyAnimations';
 import {
 	PaletteSpriteBatch, Pony, BodyAnimation, EntityState, SpriteBatch, ExpressionExtra, HeadAnimation, Palette,
 	PaletteManager, DrawOptions, Rect, EntityFlags, IMap, Entity, DoAction, Muzzle, Expression, getEyeOpenness,
 	Iris, EntityPlayerState, WorldMap, SwimType, HealthBar, PonyState, MuzzleFlash, WeaponDescriptionMelee,
-} from './interfaces';
-import { hasFlag, pushUniq, removeItem, setFlag } from './utils';
-import { blinkFps, MAX_HEALTH, PONY_SPEED_TROT, PONY_TYPE, SECOND } from './constants';
-import { releasePalettes } from './ponyInfo';
+} from '../common/interfaces';
+import { hasFlag, pushUniq, removeItem, setFlag } from '../common/utils';
+import { blinkFps, MAX_HEALTH, PONY_SPEED_TROT, PONY_TYPE, SECOND } from '../common/constants';
 import { createAnEntity, boopSplashRight, boopSplashLeft, boopSplashSewerRight,
 	boopSplashSewerLeft, boopSplashSwampRight, boopSplashSwampLeft,
-	boopSplashRadioactiveRight, boopSplashRadioactiveLeft } from './entities';
+	boopSplashRadioactiveRight, boopSplashRadioactiveLeft } from '../common/entities';
 import {
 	createAnimationPlayer, isAnimationPlaying, drawAnimation, playAnimation, updateAnimation, playOneOfAnimations
-} from './animationPlayer';
-import { blushColor, WHITE, MAGIC_ALPHA, HEARTS_COLOR, RED, GREEN } from './colors';
-import { encodeExpression, decodeExpression } from './encoders/expressionEncoder';
-import { toScreenX, toWorldX, toWorldY, toScreenYWithZ } from './positionUtils';
-import { getPonyAnimationFrame, getHeadY, drawPony, getPonyHeadPosition, createHeadTransform } from '../client/ponyDraw';
+} from '../common/animationPlayer';
+import { blushColor, WHITE, MAGIC_ALPHA, HEARTS_COLOR, RED, GREEN } from '../common/colors';
+import { encodeExpression, decodeExpression } from '../common/encoders/expressionEncoder';
+import { toScreenX, toWorldX, toWorldY, toScreenYWithZ } from '../common/positionUtils';
+import { getPonyAnimationFrame, getHeadY, drawPony, getPonyHeadPosition, createHeadTransform } from './ponyDraw';
 import {
 	isPonySitting, isPonyFlying, isPonyLying, isPonyStanding, isPonyLandedOrCanLand, isIdle, isIdleAnimation,
 	isFacingRight, releaseEntity, canFly as canFly2, isPonyDrunkStanding, isPonyDrunkSitting, isPonyDrunk, hasHeadTurned,
-	canPonyFly as canPonyFly2
-} from './entityUtils';
+	canPonyFly as canPonyFly2,
+	releasePalettePonyInfo
+} from '../common/entityUtils';
 import {
 	getAnimation, getAnimationFrame, setAnimatorState, updateAnimator, createAnimator, AnimatorState,
 	resetAnimatorState
-} from './animator';
+} from '../common/animator';
 import {
 	trotting, flying, hovering, toBoopState, isFlyingUpOrDown, isFlyingDown, isSittingDown, isSittingUp, swinging,
 	standing, sitting, lying, swimming, isSwimmingState, swimmingToFlying, toKissState, drunkStanding, drunkSitting, walking, jumping, //isDrunk,
-} from '../client/ponyStates';
-import { decodePonyInfo } from './compressPony';
-import { defaultPonyState, defaultDrawPonyOptions, isStateEqual } from '../client/ponyHelpers';
+} from './ponyStates';
+import { decodePonyInfo } from '../common/compressPony';
+import { defaultPonyState, defaultDrawPonyOptions, isStateEqual } from './ponyHelpers';
 import {
 	sneezeAnimation, holdPoofAnimation, heartsAnimation, tearsAnimation, cryAnimation, zzzAnimations, magicAnimation,
 	confettiShootAnimation, drunkAnimation, presentOpenAnimation
-} from '../client/spriteAnimations';
-import { rect } from './rect';
-import { addOrRemoveFromEntityList, getTile } from './worldMap';
-import { hasDrawLight, hasLightSprite } from '../client/draw';
-import { ponyColliders, ponyCollidersBounds, setPaletteManager } from './mixins';
-import { PonyTownGame } from '../client/game';
-import { playEffect } from '../client/handlers';
+} from './spriteAnimations';
+import { rect } from '../common/rect';
+import { addOrRemoveFromEntityList, getTile } from '../common/worldMap';
+import { hasDrawLight, hasLightSprite } from './draw';
+import { ponyColliders, ponyCollidersBounds, setPaletteManager } from '../common/mixins';
+import { PonyTownGame } from './game';
+import { playEffect } from './handlers';
 import * as sprites from '../generated/sprites';
-import { withAlpha } from './color';
-import { isSewerTile, isSwampTile } from './tileUtils';
-import { MapType } from './interfaces';
-import { updateGunHold } from '../client/gunsLogic';
-import { symGameMap, symPalettePonyInfo } from './symbols';
+import { withAlpha } from '../common/color';
+import { isSewerTile, isSwampTile } from '../common/tileUtils';
+import { MapType } from '../common/interfaces';
+import { updateGunHold } from './gunsLogic';
+import { symGameMap, symPalettePonyInfo } from '../common/symbols';
 import { random, sample } from '../lodash';
-import { holdWeapons, isMeleeWeapon } from './weapons';
+import { holdWeapons, isMeleeWeapon } from '../common/weapons';
 
 const flyY = 15;
 const lightExtentX = 100;
@@ -153,14 +153,6 @@ export function isPonyOnTheGround(pony: Pony) {
 
 export function getPaletteInfo(pony: Pony) {
 	return ensurePonyInfoDecoded(pony);
-}
-
-export function releasePony(pony: Pony) {
-	if (pony.ponyState.holding) {
-		releaseEntity(pony.ponyState.holding);
-	}
-
-	releasePalettePonyInfo(pony);
 }
 
 export function canPonyFly<T>(pony: Pony, map: IMap<T>) {
@@ -809,13 +801,6 @@ function updatePonyExpression(pony: Pony, expr: number, safe: boolean) {
 function transformBatch(batch: SpriteBatch | PaletteSpriteBatch, entity: Entity) {
 	batch.translate(toScreenX(entity.x), toScreenYWithZ(entity.y, entity.z));
 	batch.scale(isFacingRight(entity) ? -1 : 1, 1);
-}
-
-function releasePalettePonyInfo(pony: Pony) {
-	if (pony[symPalettePonyInfo] !== undefined) {
-		releasePalettes(pony[symPalettePonyInfo]!);
-		pony[symPalettePonyInfo] = undefined;
-	}
 }
 
 function makeLightBounds({ x, y, w, h }: Rect) {

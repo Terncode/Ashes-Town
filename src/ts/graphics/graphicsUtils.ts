@@ -11,7 +11,7 @@ import {
 } from '../graphics/spriteFont';
 import * as sprites from '../generated/sprites';
 import { fontPal, fontSmallPal } from '../client/fonts';
-import { getPonyChatHeight } from '../common/pony';
+import { getPonyChatHeight } from '../client/pony';
 import { worldToScreen } from '../common/camera';
 import { multiplyColor, colorToCSS, makeTransparent, generateLinerGradient } from '../common/color';
 import { getTag, getTagPalette } from '../common/tags';

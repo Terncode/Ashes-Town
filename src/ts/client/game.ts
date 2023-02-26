@@ -22,7 +22,7 @@ import { updateCamera, centerCameraOn, screenToWorld, createCamera } from '../co
 import { WHITE, BLACK, SHADOW_COLOR, getTileColor, RED, CAVE_LIGHT, CAVE_SHADOW, STABLE_LIGHT, STABLE_SHADOW, SEWERS_LIGHT, SEWERS_SHADOW } from '../common/colors';
 import { formatHourMinutes, getLightColor, getShadowColor, createLightData } from '../common/timeUtils';
 import { changeTileTool, placeEntitiesTool, colorEntitiesTool, changeWallsTool, cloneEntitiesTool, moveEntitiesTool, removeEntitiesTool } from '../common/entities';
-import { hasExtendedInfo, createPony, animateSwing } from '../common/pony';
+import { hasExtendedInfo, createPony, animateSwing } from './pony';
 import { PaletteManager } from '../graphics/paletteManager';
 import { isWebGL2 } from '../graphics/webgl/webglUtils';
 import { drawFullScreenMessage, drawNames, drawChat, drawHealthBars, drawNPCtags as drawAlwaysVisibleTags } from '../graphics/graphicsUtils';

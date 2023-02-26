@@ -4,7 +4,6 @@ import {
 } from './interfaces';
 import { hasFlag, distance, pushUniq, setFlag, includes, clamp } from './utils';
 import { stand, sit, lie, fly, flyBug, swim, drunk, drunkSit } from '../client/ponyAnimations';
-import { releasePony } from './pony';
 import { toScreenX, toScreenY } from './positionUtils';
 import { releasePalette } from '../graphics/paletteManager';
 import { rect } from './rect';
@@ -16,6 +15,24 @@ import { placeableHouseEntitiesMap, placeableFireEntitiesMap, placeableEntitiesI
 } from './entities';
 import { ServerEntity } from '../server/serverInterfaces';
 import { fireEntitiesIgnore } from './entityConstants';
+import { symPalettePonyInfo } from './symbols';
+import { releasePalettes } from './ponyInfo';
+
+export function releasePalettePonyInfo(pony: Pony) {
+	if (pony[symPalettePonyInfo] !== undefined) {
+		releasePalettes(pony[symPalettePonyInfo]!);
+		pony[symPalettePonyInfo] = undefined;
+	}
+}
+
+export function releasePony(pony: Pony) {
+	if (pony.ponyState.holding) {
+		releaseEntity(pony.ponyState.holding);
+	}
+
+	releasePalettePonyInfo(pony);
+}
+
 
 export function releaseEntity(entity: Entity) {
 	if (isPony(entity)) {
