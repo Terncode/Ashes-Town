@@ -8,7 +8,7 @@ import {
 	FakeEntity, SelectFlags, WorldMap, MapType, MapFlags, GraphicsQuality, WeatherDetails, Expression, Iris, ExpressionExtra, Point, ServerFlags, Action, RoleState, InventoryObject, LeftToggleSubscription, IntractableInterface, DeathScreen
 } from '../common/interfaces';
 import {
-	clamp, lengthOfXY, setFlag, hasFlag, point, toInt, lerpColor, distance, removeItem, attachDebugMethod, isErrorAlike
+	clamp, lengthOfXY, setFlag, hasFlag, point, toInt, lerpColor, distance, removeItem, attachDebugMethod, isErrorAlike, animateVariable,
 } from '../common/utils';
 import {
 	OFFLINE_PONY, MAX_SCALE, SUPPORTER_PONY, DISCORD_PONY, HOUR, MIN_SCALE, CAMERA_WIDTH_MIN, CAMERA_WIDTH_MAX,
@@ -18,7 +18,8 @@ import {
 import {
 	ensureAllVisiblePoniesAreDecoded, invalidatePalettes, updateMap, updateEntities,
 	getMapHeightAt, updateEntitiesWithNames, updateEntitiesCoverLifted, updateEntitiesTriggers, createWorldMap } from './worldMap';
-import { updateCamera, centerCameraOn, screenToWorld, createCamera } from '../common/camera';
+import { updateCamera, centerCameraOn, screenToWorld, createSmoothCamera } from '../common/camera';
+
 import { WHITE, BLACK, SHADOW_COLOR, getTileColor, RED, CAVE_LIGHT, CAVE_SHADOW, STABLE_LIGHT, STABLE_SHADOW, SEWERS_LIGHT, SEWERS_SHADOW } from '../common/colors';
 import { formatHourMinutes, getLightColor, getShadowColor, createLightData } from '../common/timeUtils';
 import { changeTileTool, placeEntitiesTool, colorEntitiesTool, changeWallsTool, cloneEntitiesTool, moveEntitiesTool, removeEntitiesTool } from '../common/entities';
@@ -171,6 +172,13 @@ export function redrawActionButtons(force: boolean) {
 @Injectable({ providedIn: 'root' })
 export class PonyTownGame implements Game {
 	readonly lang = lang;
+	readonly smoothCamConfig = {
+		m: 0.80,
+		cameraMultiplayer: 0.30,
+		cameraMultiplayerPos: 0.75,
+		posClamp: 0.01,
+		resizeClamp: 0.025,
+	}
 	frozen = false;
 	hasDevEditing = DEVELOPMENT;
 	fallbackPonies = new Map<number, Pony>();
@@ -250,13 +258,13 @@ export class PonyTownGame implements Game {
 	[symGameSelected]: Pony | undefined = undefined;
 	party: PartyInfo | undefined = undefined;
 	notifications: Notification[] = [];
-	camera = createCamera();
+	camera = createSmoothCamera();
 	paletteManager = new PaletteManager();
 	tileSets?: TileSets;
 	offlinePony = createPony(0, 0, OFFLINE_PONY, mockPaletteManager.addArray(defaultPalette), mockPaletteManager);
 	supporterPony = createPony(0, 0, SUPPORTER_PONY, mockPaletteManager.addArray(defaultPalette), mockPaletteManager);
 	discordPony = createPony(0, 0, DISCORD_PONY, mockPaletteManager.addArray(defaultPalette), mockPaletteManager);
-	scale: number;
+	zoom: number;
 	rightOverride?: boolean;
 	headTurnedOverride?: boolean;
 	stateOverride?: EntityState;
@@ -295,7 +303,7 @@ export class PonyTownGame implements Game {
 	private viewMatrix = createMat4();
 	private fboMatrix = createMat4();
 	private initialized = false;
-	private changedScale = false;
+	private changedZoom = false;
 	private baseTime = 0;
 	private targetBaseTime = 0;
 	private connectedTime = 0;
@@ -387,8 +395,11 @@ export class PonyTownGame implements Game {
 			settings.browser.vibrateIntensity = 50;
 		}
 
-		this.scale = this.getScale();
 		//this.audio.initTracks(this.season, this.holiday, this[symGameMap].type, this[symGameMap].state.weather);
+
+		this.zoom = this.getZoom();
+		this.audio.initTracks(this.season, this.holiday, this[symGameMap].type, this[symGameMap].state.weather);
+
 		this.audio.musicPlayer.setVolume(this.musicVolume);
 		this.audio.ambientPlayer.setVolume(this.ambientVolume);
 		this.debug = storage.getJSON('debug', {});
@@ -396,7 +407,7 @@ export class PonyTownGame implements Game {
 		this.onActionsUpdate.subscribe(() => this.actionsChanged = true);
 
 		if (DEVELOPMENT) {
-			attachDebugMethod('setScale', (x: number) => this.setScale(x));
+			attachDebugMethod('setZoom', (x: number) => this.setZoom(x));
 			attachDebugMethod('game', this);
 
 		}
@@ -447,17 +458,17 @@ export class PonyTownGame implements Game {
 		return this.zone.run(func);
 	}
 	applyChanges = () => this.zone.run(() => { });
-	private getScale() {
+	private getZoom() {
 		const defaultScale = pixelRatio() > 1 ? 3 : 2;
 		const scale = toInt(this.settings.browser.scale) || defaultScale;
 		return clamp(scale, MIN_SCALE, MAX_SCALE);
 	}
-	private setScale(scale: number) {
-		if (this.scale !== scale) {
-			this.scale = scale;
-			this.settings.browser.scale = this.scale;
+	private setZoom(scale: number) {
+		if (this.zoom !== scale) {
+			this.zoom = scale;
+			this.settings.browser.scale = this.zoom;
 			this.settings.saveBrowserSettings();
-			this.changedScale = true;
+			this.changedZoom = true;
 		}
 	}
 	send<T>(action: (server: IServerActions) => T) {
@@ -467,17 +478,17 @@ export class PonyTownGame implements Game {
 			return undefined;
 		}
 	}
-	changeScale() {
-		this.setScale((this.scale % MAX_SCALE) + 1);
-		this.changedScale = true;
+	changeZoom() {
+		this.setZoom((this.zoom % MAX_SCALE) + 1);
+		this.changedZoom = true;
 	}
 	zoomIn() {
-		let scale = Math.min(MAX_SCALE, this.scale + 1);
-		this.setScale(scale === 5 || scale === 7 ? ++scale : scale);
+		let scale = Math.min(MAX_SCALE, this.zoom + 1);
+		this.setZoom(scale === 5 || scale === 7 ? ++scale : scale);
 	}
 	zoomOut() {
-		let scale = Math.max(1, this.scale - 1);
-		this.setScale(scale === 5 || scale === 7 ? --scale : scale);
+		let scale = Math.max(1, this.zoom - 1);
+		this.setZoom(scale === 5 || scale === 7 ? --scale : scale);
 	}
 	select(pony: Pony | undefined) {
 		if (this[symGameSelected] === pony)
@@ -538,7 +549,7 @@ export class PonyTownGame implements Game {
 				this.errorReporter.captureEvent({ name: 'Context restored' });
 
 				if (this.webgl) {
-					this.webgl = initWebGLResources(this.webgl.gl, this.paletteManager, this.camera);
+					this.webgl = initWebGLResources(this.webgl.gl, this.paletteManager, this.camera.animator);
 				}
 			});
 
@@ -558,7 +569,7 @@ export class PonyTownGame implements Game {
 				const value = this.input.shift ? { relative: true, number: 1}  : { relative: true, number: -1 };
 				this.onToggleBars.next(value);
 			});
-			this.input.onReleased(UserInput.ZOOM_CYCLE, () => this.changeScale());
+			this.input.onReleased(UserInput.ZOOM_CYCLE, () => this.changeZoom());
 
 			this.input.onPressed(UserInput.OPEN_CHAT, () => this.onChat.next());
 			this.input.onPressed(UserInput.ESCAPE, () => this.escape());
@@ -806,11 +817,8 @@ export class PonyTownGame implements Game {
 						}, 1000 / 24);
 					}
 				});*/
-
-
 			} 
 			
-
 			window.addEventListener('resize', () => {
 				this.resized = true;
 				DEVELOPMENT && log(`resized ${window.innerHeight} (${window.scrollY})`);
@@ -875,7 +883,7 @@ export class PonyTownGame implements Game {
 
 		try {
 			this.resizeCamera();
-			this.webgl = initWebGL(this.canvas, this.paletteManager, this.camera);
+			this.webgl = initWebGL(this.canvas, this.paletteManager, this.camera.animator);
 			const { failedFBO, palettes, renderer } = this.webgl;
 
 			if (renderer) {
@@ -917,13 +925,13 @@ export class PonyTownGame implements Game {
 	}
 	private resizeCamera() {
 		if (this.canvas) {
-			const actualScale = this.scale * integerPixelRatio();
-			const w = clamp(Math.ceil(this.canvas.width / actualScale), CAMERA_WIDTH_MIN, CAMERA_WIDTH_MAX);
-			const h = clamp(Math.ceil(this.canvas.height / actualScale), CAMERA_HEIGHT_MIN, CAMERA_HEIGHT_MAX);
+			const actualZoom = this.zoom * integerPixelRatio();
+			const w = clamp(Math.ceil(this.canvas.width / actualZoom), CAMERA_WIDTH_MIN, CAMERA_WIDTH_MAX);
+			const h = clamp(Math.ceil(this.canvas.height / actualZoom), CAMERA_HEIGHT_MIN, CAMERA_HEIGHT_MAX);
 
-			if (this.camera.w !== w || this.camera.h !== h) {
-				this.camera.w = w;
-				this.camera.h = h;
+			if (this.camera.current.w !== w || this.camera.current.h !== h) {
+				this.camera.current.w = w;
+				this.camera.current.h = h;
 				this.resizedCamera = true;
 			}
 		}
@@ -940,7 +948,7 @@ export class PonyTownGame implements Game {
 		this.stateOverride = undefined;
 		this.notifications = [];
 		this[symGameMap] = createWorldMap();
-		this.camera = createCamera();
+		this.camera = createSmoothCamera();
 		this.frozen = false;
 		this.triggerDeadScreen();
 
@@ -987,7 +995,7 @@ export class PonyTownGame implements Game {
 		}
 	}
 	private getPixelScale() {
-		return this.scale * (integerPixelRatio() / pixelRatio());
+		return this.zoom * (integerPixelRatio() / pixelRatio());
 	}
 	update(delta: number, now: number, last: number) {
 		TIMING && timeStart('update');
@@ -1008,10 +1016,10 @@ export class PonyTownGame implements Game {
 
 		const shiftSpeed = delta * 10;
 
-		if (this.cameraShiftOn && this.camera.shiftRatio !== 1) {
-			this.camera.shiftRatio = Math.min(1, this.camera.shiftRatio + shiftSpeed);
-		} else if (!this.cameraShiftOn && this.camera.shiftRatio !== 0) {
-			this.camera.shiftRatio = Math.max(0, this.camera.shiftRatio - shiftSpeed);
+		if (this.cameraShiftOn && this.camera.current.shiftRatio !== 1) {
+			this.camera.current.shiftRatio = Math.min(1, this.camera.current.shiftRatio + shiftSpeed);
+		} else if (!this.cameraShiftOn && this.camera.current.shiftRatio !== 0) {
+			this.camera.current.shiftRatio = Math.max(0, this.camera.current.shiftRatio - shiftSpeed);
 		}
 
 		updateMap(this[symGameMap], delta);
@@ -1028,10 +1036,11 @@ export class PonyTownGame implements Game {
 
 		if (this.resized) {
 			this.resizeCanvas();
+			this.animateCamera();
 		}
 
 		const player = this.player;
-		const camera = this.camera;
+		const camera = this.camera.current;
 		const input = this.input;
 		const server = this[symGameSocket]!.server;
 
@@ -1048,8 +1057,8 @@ export class PonyTownGame implements Game {
 		this.resizeCamera();
 		this.updateCameraShift();
 
-		const actualScale = this.scale * integerPixelRatio();
-		this.camera.offset = this.cameraShiftTarget / actualScale;
+		const actualZoom = this.zoom * integerPixelRatio();
+		this.camera.current.offset = this.cameraShiftTarget / actualZoom;
 
 		let moved = false;
 
@@ -1128,7 +1137,7 @@ export class PonyTownGame implements Game {
 			updateCamera(camera, player, this[symGameMap]);
 
 			const scale = this.getPixelScale();
-			const clicked = screenToWorld(camera, point(input.pointerX / scale, input.pointerY / scale));
+			const clicked = screenToWorld(this.camera.animator, point(input.pointerX / scale, input.pointerY / scale));
 			let hover: Point | undefined = clicked;
 
 			if (input.usingTouch &&
@@ -1167,8 +1176,8 @@ export class PonyTownGame implements Game {
 			savePlayerPosition();
 		}
 
-		if (this.changedScale) {
-			this.changedScale = false;
+		if (this.changedZoom) {
+			this.changedZoom = false;
 			this.resizedCamera = true;
 
 			if (player) {
@@ -1272,7 +1281,10 @@ export class PonyTownGame implements Game {
 	}
 	setPlayer(player: Pony) {
 		this.player = player;
-		centerCameraOn(this.camera, player);
+		centerCameraOn(this.camera.current, player);
+		requestAnimationFrame(() => {
+			this.animateCamera();
+		});
 		this.screenEffects.onOptionsUpdate(true);
 		this.send(server => server.loaded());
 		this.triggerDeadScreen();
@@ -1350,6 +1362,7 @@ export class PonyTownGame implements Game {
 		const delta = now - this.lastDraw;
 		this.lastDraw = now;
 		this.weatherHandler.tick(delta);
+		this.animateCamera(delta);
 		// draw
 		const { gl, frameBuffer, frameBuffer2, spriteBatch, paletteBatch, palettes, failedFBO,
 			paletteShader, spriteShader, spriteShaderWithColor, lightShader } = this.webgl;
@@ -1389,11 +1402,11 @@ export class PonyTownGame implements Game {
 			shadowColor = this.shadowColor;
 		}
 
-		const camera = this.camera;
+		const camera = this.camera.animator;
 		const width = camera.w;
 		const height = camera.h;
 		const ratio = integerPixelRatio();
-		const actualScale = this.scale * ratio;
+		const actualZoom = this.zoom * ratio;
 		const bg = this.bg;
 
 		colorToExistingFloatArray(light, lightColor);
@@ -1416,7 +1429,10 @@ export class PonyTownGame implements Game {
 			drawOptions.engine = this.engine;
 		}
 
-		ortho(this.fboMatrix, 0, gl.drawingBufferWidth / actualScale, gl.drawingBufferHeight / actualScale, 0, 0, 1000, false);
+		let buffWidthZoom = this.camera.current.w / this.camera.animator.w * actualZoom;
+		let buffHeightZoom = this.camera.current.h / this.camera.animator.h * actualZoom;
+
+		ortho(this.fboMatrix, 0, gl.drawingBufferWidth / buffWidthZoom, gl.drawingBufferHeight / buffHeightZoom, 0, 0, 1000, false);
 		TIMING && timeEnd();
 
 		TIMING && timeStart('ensureAllVisiblePon...');
@@ -1511,7 +1527,7 @@ export class PonyTownGame implements Game {
 				gl.uniformMatrix4fv(lightShader.uniforms.transform, false, this.viewMatrix);
 				gl.uniform4fv(lightShader.uniforms.lighting, white);
 				spriteBatch.begin();
-				this.lightEntitiesDrawn = drawEntityLights(spriteBatch, this[symGameMap].entitiesLight, this.camera, drawOptions);
+				this.lightEntitiesDrawn = drawEntityLights(spriteBatch, this[symGameMap].entitiesLight, camera, drawOptions);
 				spriteBatch.end();
 
 				if (useDepthBuffer) {
@@ -1524,7 +1540,7 @@ export class PonyTownGame implements Game {
 					normalSpriteSheet.texture!.width, normalSpriteSheet.texture!.height);
 				bindTexture(gl, 0, normalSpriteSheet.texture);
 				spriteBatch.begin();
-				this.lightSpriteEntitiesDrawn = drawEntityLightSprites(spriteBatch, this[symGameMap].entitiesLightSprite, this.camera, drawOptions);
+				this.lightSpriteEntitiesDrawn = drawEntityLightSprites(spriteBatch, this[symGameMap].entitiesLightSprite, camera, drawOptions);
 				spriteBatch.end();
 				gl.depthFunc(gl.ALWAYS);
 				if (isWebGL2(gl)) {
@@ -1597,15 +1613,15 @@ export class PonyTownGame implements Game {
 		paletteBatch.begin();
 
 		if (this.drawHealthBars && !this.settings.account.ignoreAllChats) {
-			drawHealthBars(paletteBatch, this[symGameMap].entitiesWithHealth, this.player, this.camera, palettes, !!this.mod);
+			drawHealthBars(paletteBatch, this[symGameMap].entitiesWithHealth, this.player, this.camera.animator, palettes, !!this.mod);
 		}
 		if (!this.hideText) {
 			drawNames(
-				paletteBatch, this[symGameMap].entitiesWithNames, this.player, this.party, this.camera, this.hover, !!this.mod, palettes, this.drawHealthBars);
+				paletteBatch, this[symGameMap].entitiesWithNames, this.player, this.party, camera, this.hover, !!this.mod, palettes, this.drawHealthBars);
 			drawAlwaysVisibleTags(paletteBatch, this[symGameMap].entitiesWithAlwaysVisibleTags, this[symGameMap].entitiesWithHealth,camera, palettes, this.hover, this.drawHealthBars);
 			drawChat(
-				paletteBatch, this[symGameMap].entitiesWithChat, this.camera, !!this.mod, palettes, !!this.settings.account.ignorePublicChat,
-				paletteBatch, [this.player], this.camera, !!this.mod, palettes, !!this.settings.account.ignorePublicChat,
+				paletteBatch, this[symGameMap].entitiesWithChat, camera, !!this.mod, palettes, !!this.settings.account.ignorePublicChat,
+				paletteBatch, [this.player], camera, !!this.mod, palettes, !!this.settings.account.ignorePublicChat,
 		}
 
 		if (!this.isConnected) {
@@ -1643,8 +1659,8 @@ export class PonyTownGame implements Game {
 			const dy = this.hover.y - y;
 			const palette = this.webgl.palettes.defaultPalette;
 			const color = makeTransparent(WHITE, 0.6);
-			const screenX = toScreenX(x) - this.camera.x;
-			const screenY = toScreenY(y) - this.camera.actualY;
+			const screenX = toScreenX(x) - camera.x;
+			const screenY = toScreenY(y) - camera.actualY;
 
 			if (x >= 0 && y >= 0 && x < this[symGameMap].width && y < this[symGameMap].height) {
 				if (dx > dy) {
@@ -1678,7 +1694,7 @@ export class PonyTownGame implements Game {
 			spriteBatch.save();
 
 			const { width, height, data } = this.minimap;
-			const scale = 4 / this.scale;
+			const scale = 4 / this.zoom;
 
 			spriteBatch.translate(100, 100);
 			spriteBatch.scale(scale, scale);
@@ -1803,11 +1819,11 @@ export class PonyTownGame implements Game {
 		TIMING && timeEnd();
 	}
 	private drawMessage({ paletteBatch, palettes }: WebGL, message: string) {
-		drawFullScreenMessage(paletteBatch, this.camera, message, palettes.mainFont.white);
+		drawFullScreenMessage(paletteBatch, this.camera.animator, message, palettes.mainFont.white);
 	}
 	private drawMap(webgl: WebGL, map: WorldMap, viewMatrix: Matrix4, lighting: Float32Array, options: DrawOptions) {
 		const { gl, paletteBatch, paletteShader, paletteShaderWithDepth } = webgl;
-
+		const camera = this.camera.animator;
 		const mapPaletteShader = options.useDepthBuffer ? paletteShaderWithDepth : paletteShader;
 
 		TIMING && timeStart('drawMap');
@@ -1816,24 +1832,24 @@ export class PonyTownGame implements Game {
 			const playerScreenY = toScreenYWithZ(this.player.y - 0.85, this.player.z);
 			const playerX = playerScreenX * viewMatrix[0] + playerScreenY * viewMatrix[4] + viewMatrix[12];
 			const playerY = playerScreenX * viewMatrix[1] + playerScreenY * viewMatrix[5] + viewMatrix[13];
-			const actualScale = this.scale * integerPixelRatio();
+			const actualZoom = this.zoom * integerPixelRatio();
 
 			gl.useProgram(mapPaletteShader.program);
 			gl.uniformMatrix4fv(mapPaletteShader.uniforms.transform, false, viewMatrix);
 			gl.uniform4fv(mapPaletteShader.uniforms.lighting, lighting);
 			gl.uniform3f(mapPaletteShader.uniforms.pixelSize_scale,
 				this.paletteManager.pixelSize,
-				this.camera.w / this.camera.h / actualScale,
-				1.0 / actualScale);
+				camera.w / camera.h / actualZoom,
+				1.0 / actualZoom);
 			gl.uniform1f(mapPaletteShader.uniforms.textureSize, 1.0 / paletteSpriteSheet.texture!.width);
 			gl.uniform2f(mapPaletteShader.uniforms.playerPos, playerX, playerY);
 			bindTexture(gl, 0, paletteSpriteSheet.texture);
 			bindTexture(gl, 1, this.paletteManager.texture);
 			paletteBatch.begin();
 			this.entitiesDrawn = drawMap(
-				paletteBatch, map, this.camera, this.player, options, this.tileSets, this.editor.selectedEntities);
+				paletteBatch, map, camera, this.player, options, this.tileSets, this.editor.selectedEntities);
 			if (DEVELOPMENT && this.drawOptions.debug.showHeightmap) {
-				(this.weatherHandler as any).rainHandler.drawDebug(paletteBatch, this[symGameMap], this.camera);
+				(this.weatherHandler as any).rainHandler.drawDebug(paletteBatch, this[symGameMap], camera);
 			}
 			paletteBatch.end();
 
@@ -1923,7 +1939,7 @@ export class PonyTownGame implements Game {
 			const isSizeTooBig = maxSize != null && (width > maxSize || height > maxSize);
 
 			if (isSizeTooBig) {
-				this.setScale(this.scale + 1); // should not happen, useDepthBuffer is also ignored if it does
+				this.setZoom(this.zoom + 1); // should not happen, useDepthBuffer is also ignored if it does
 				DEVELOPMENT && console.warn('Cannot resize framebuffer');
 			} else {
 				disposeFrameBuffer(gl, frameBuffer);
@@ -2036,6 +2052,7 @@ export class PonyTownGame implements Game {
 		paletteBatch!.drawnTrisStats = 0;
 		paletteBatch!.flushes = 0;
 	}
+
 	attack(): boolean {
 		if (hasFlag(this[symGameMap].flags, MapFlags.EnableMelee)) {
 			if (this.player && !this.player.dead && this.player.hold) {
@@ -2132,6 +2149,33 @@ export class PonyTownGame implements Game {
 			clearTimeout(this.pingTimeout);
 			this.pingTimeout = undefined;
 		}
+	}
+	animateCamera(delta = 10000) {
+		if (this.settings.browser.smoothCamera) {
+			const m = this.zoom * this.smoothCamConfig.m;
+			const cameraMultiplayer = this.smoothCamConfig.cameraMultiplayer * delta * m;
+			const cameraMultiplayerPos = cameraMultiplayer * this.smoothCamConfig.cameraMultiplayerPos;
+			const posClamp = this.smoothCamConfig.posClamp;
+			const resizeClamp = this.smoothCamConfig.resizeClamp;
+			this.camera.calc.x = animateVariable(this.camera.current.x, this.camera.calc.x, cameraMultiplayerPos, posClamp);
+			this.camera.calc.actualY = animateVariable(this.camera.current.actualY, this.camera.calc.actualY, cameraMultiplayerPos, posClamp);
+			this.camera.calc.w = animateVariable(this.camera.current.w, this.camera.calc.w, cameraMultiplayer, resizeClamp);
+			this.camera.calc.h = animateVariable(this.camera.current.h, this.camera.calc.h, cameraMultiplayer, resizeClamp);
+			this.camera.animator.x = Math.floor(this.camera.calc.x);
+			this.camera.animator.actualY = Math.floor(this.camera.calc.actualY);
+			this.camera.animator.w = Math.floor(this.camera.calc.w);
+			this.camera.animator.h = Math.floor(this.camera.calc.h);
+		} else {
+			this.camera.animator.x = this.camera.current.x;
+			this.camera.animator.actualY = this.camera.current.actualY;
+			this.camera.animator.w = this.camera.current.w;
+			this.camera.animator.h = this.camera.current.h;
+		}
+		this.camera.animator.y = this.camera.current.y;
+		this.camera.animator.offset = this.camera.current.offset;
+		this.camera.animator.shift = this.camera.current.shift;
+		this.camera.animator.shiftTarget = this.camera.current.shiftTarget;
+		this.camera.animator.shiftRatio = this.camera.current.shiftRatio;
 	}
 	getLang(index: number) {
 		return definedLocalization.get(index);

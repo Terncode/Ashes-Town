@@ -1,6 +1,6 @@
 import {
 	Entity, DrawOptions, Camera, PaletteSpriteBatch, SpriteBatch, TileSets, Engine, Pony, WorldMap, EntityState, Season, EntityFlags,
-	Variant
+	Variant, SmoothCamera
 } from '../common/interfaces';
 import { isBoundsVisible } from '../common/camera';
 import { drawBounds, drawPixelText, drawBoundsOutline, drawOutlineRect, drawWorldBounds } from '../graphics/graphicsUtils';
@@ -11,7 +11,7 @@ import { forEachRegion, getMapHeightAt } from './worldMap';
 import { drawPonyEntity, drawPonyEntityLight, drawPonyEntityLightSprite } from './pony';
 import { getInteractBounds, sortEntities, isHidden, getSitOnBounds } from '../common/entityUtils';
 import { drawTiles, drawTilesNew, drawTilesDebugInfo, waterHeight, getTile, isFullyInWater, isInWaterAt, isOnIceAt } from '../common/tileUtils';
-import { withAlphaFloat } from '../common/color';
+import { withAlpha, withAlphaFloat } from '../common/color';
 import { timeStart, timeEnd } from './timing';
 import { hasFlag } from '../common/utils';
 import { hasFeatureFlag } from './clientUtils';
@@ -23,6 +23,8 @@ import { symGameMap, symGameSelected, symGameSocket } from '../common/symbols';
 import { DebugArray } from '../common/utilClasses';
 import { getAnyBounds } from '../common/bounds';
 import { getRegion } from '../common/region';
+import { rect } from '../common/rect';
+
 
 const SELECTED_ENTITY_BOUNDS = withAlphaFloat(ORANGE, 0.5);
 
@@ -391,14 +393,27 @@ function drawDebugWalkable(batch: PaletteSpriteBatch, map: WorldMap, camera: Cam
 	}
 }
 
-export function drawDebugRegions(batch: SpriteBatch, map: WorldMap, player: Pony, { w, h }: Camera) {
+function drawCam(batch: SpriteBatch, color: number, camera: Camera, map: WorldMap, width: number, height: number, x: number, y: number) {
+	const wMax = map.regionsX * REGION_WIDTH;
+	const cx = x + ((camera.x / wMax) * width);
+	const cw = ((camera.w / wMax) * width);
+
+	const hMax = map.regionsY * REGION_HEIGHT;
+	const cy = y + ((camera.actualY / hMax) * height);
+	const ch = ((camera.h / hMax) * height);
+	batch.drawRect(withAlpha(color, 0x7A), cx, cy, cw, ch);
+	drawOutlineRect(batch, color, rect(cx, cy, cw, ch));
+}
+
+export function drawDebugRegions(batch: SpriteBatch, map: WorldMap, player: Pony, camera: SmoothCamera) {
 	if (DEVELOPMENT) {
 		const rw = 10;
 		const rh = 8;
 		const width = rw * map.regionsX;
 		const height = rh * map.regionsY;
-		const x = w - width - 10;
-		const y = h - height - 30;
+		const currentCam = camera.animator;
+		const x = currentCam.w - width - 10;
+		const y = currentCam.h - height - 30;
 
 		for (let i = 0; i < map.regionsY; i++) {
 			for (let j = 0; j < map.regionsX; j++) {
@@ -416,6 +431,9 @@ export function drawDebugRegions(batch: SpriteBatch, map: WorldMap, player: Pony
 		for (let i = 0; i <= map.regionsX; i++) {
 			batch.drawRect(GRAY, x + rw * i, y, 1, height);
 		}
+
+		drawCam(batch, GREEN, camera.animator, map, width, height, x, y);
+		drawCam(batch, BLUE, camera.current, map, width, height, x, y);
 	}
 }
 
@@ -424,8 +442,8 @@ export function drawDebugGraph(game: PonyTownGame) {
 	if (DEVELOPMENT) {
 		const spriteBatch = game.webgl!.spriteBatch;
 		spriteBatch.begin();
-		const MAX_WIDTH = game.camera.w > 250 ? 250 : game.camera.w;
-		const MAX_HEIGHT = game.camera.h > 200 ? 200 : game.camera.h;
+		const MAX_WIDTH = game.camera.animator.w > 250 ? 250 : game.camera.animator.w;
+		const MAX_HEIGHT = game.camera.animator.h > 200 ? 200 : game.camera.animator.h;
 		const offsetX = 10;
 		const offsetY = 50;
 		const padding = 5;
@@ -515,7 +533,7 @@ export function drawDetailedInfo(game: PonyTownGame) {
 			`${game.drawFps.toFixed()} fps ping ${game.lastPing}ms GQ: ${game.settings.browser.graphicsQuality} T: ${tile}`,
 			`ED: ${game.entitiesDrawn} E: ${game.engine.toFixed()}`,
 			`Socket sent: ${socket ? `${socket.sentSize.toFixed()}kb/s` : 0} received: ${socket ? `${socket.receivedSize.toFixed()}kb/s` : 0}`,
-			`C: ${game[symGameMap].regions.filter(e => e).length}/${game[symGameMap].regions.length} Zoom: ${game.scale}`,
+			`C: ${game[symGameMap].regions.filter(e => e).length}/${game[symGameMap].regions.length} Zoom: ${game.zoom}`,
 			`D: ${game.settings.account.chatlogRange || 'Infinity'}`,
 			`LC: #${game.drawOptions.lightColor.toString(16)} TIME: ${Math.round(game.drawOptions.gameTime)}`,
 			``,
