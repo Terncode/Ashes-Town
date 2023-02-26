@@ -823,22 +823,22 @@ export const lCharName = DefinedLocalization.define({
 	ru: 'Введите имя персонажа'
 });
 
-export const lActivate = definedLocalization.define({
+export const lActivate = DefinedLocalization.define({
 	default: 'Activate',
 	ru: 'Активировать',
 });
 
-export const lJoinOnDiscord = definedLocalization.define({
+export const lJoinOnDiscord = DefinedLocalization.define({
 	default: 'Join us on Discord!',
 	//ru: '',
 });
 
-export const lDiscordMain = definedLocalization.define({
+export const lDiscordMain = DefinedLocalization.define({
 	default: 'Ashes Town main Discord',
 	//ru: '',
 });
 
-export const lDiscordMainRu = definedLocalization.define({
+export const lDiscordMainRu = DefinedLocalization.define({
 	default: 'Ashes Town Russian Discord!',
 	//ru: '',
 });

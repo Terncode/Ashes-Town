@@ -1,11 +1,11 @@
-import { InvAction, InventoryItem, CreateEntityMethod, CreateInventoryItem, InventoryItemFlags, InvItemDes, DrawableInstructions, InventoryObject } from './interfaces';
+import { InvAction, InventoryItem, CreateEntityMethod, CreateInventoryItem,
+	InventoryItemFlags, InvItemDes, DrawableInstructions, InventoryObject } from './interfaces';
 import * as sprites from '../generated/sprites';
 import * as entities from '../common/entities';
 import { getEntityTypeName } from '../common/entities';
 import { INVENTORY_ROW_SIZE, INV_DEFAULT_STACK, SUPPORTED_INV_ROWS } from './constants';
-import { repeat } from 'rxjs';
 import { LocalizedText, DefinedLocalization } from './localization';
-import { getSupData } from './utils';
+import { getSupData, repeat } from './utils';
 
 export const inventoryItems = new Map<string, CreateInventoryItem>();
 export const inventoryItemsHash = new Map<number, CreateInventoryItem>();

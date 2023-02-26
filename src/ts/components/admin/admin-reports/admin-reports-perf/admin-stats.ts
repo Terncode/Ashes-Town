@@ -1,4 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
+import { saveAs } from '../../../../client/saveAs';
 import { SECOND } from '../../../../common/constants';
 import { AdminModel } from '../../../services/adminModel';
 

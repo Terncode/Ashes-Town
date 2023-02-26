@@ -5,15 +5,17 @@ import { toyButtonAction } from '../../../client/buttonActions';
 import { redrawActionButtons } from '../../../client/game';
 import { faPlus, faSync, faWrench } from '../../../client/icons';
 import { initializeToys } from '../../../client/ponyDraw';
-import { defaultDrawPonyOptions, defaultPonyState } from '../../../client/ponyHelpers';
+
 import { mockWorldState } from '../../../client/ponyUtils';
 import { customConfirm } from '../../../client/popups/confirm';
+import { saveAs } from '../../../client/saveAs';
 import { loadAndInitSpriteSheets } from '../../../client/spriteUtils';
 import { Character, Account, CharacterState, CharacterStateEx, CharacterFlags } from '../../../common/adminInterfaces';
 import { CM_SIZE, SECOND } from '../../../common/constants';
 import { createAnEntity, dummy, item, npc, pony } from '../../../common/entities';
 import { Subscription, ToyButtonAction } from '../../../common/interfaces';
 import { DefinedLocalization } from '../../../common/localization';
+import { defaultPonyState, defaultDrawPonyOptions } from '../../../common/ponyHelpers';
 import { mockPaletteManager } from '../../../common/ponyInfo';
 import { symPonyInfo } from '../../../common/symbols';
 import { Toy, toys } from '../../../common/toys';

@@ -11,6 +11,7 @@ import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { DAY} from '../../../../common/constants';
 import * as Bluebird from 'bluebird';
 import { replaceSwears } from '../../../../client/adminHtmlUtils';
+import { saveAs } from '../../../../client/saveAs';
 
 
 let fetchingLog = false;
