@@ -24,7 +24,7 @@ import { drawHead, drawPony, drawToy } from './ponyDraw';
 import { parseColor, toGrayscale, colorToHexRGB } from '../common/color';
 import { rect, centerPoint, addRects } from '../common/rect';
 import { drawTextAligned, HAlign, VAlign } from '../graphics/spriteFont';
-import { fontPal } from '../client/fonts';
+import { fontPal } from './fonts';
 import { isPonyLying, isPonySitting, isPonyStanding, isPonyFlying, isPonyDrunkStanding, isPonyDrunkSitting, isPonyDrunk } from '../common/entityUtils';
 import { canPonyFly } from './pony';
 import { apple2, createAnEntity, placeEntitiesTool, changeTileTool, changeWallsTool, } from '../common/entities';
