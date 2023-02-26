@@ -32,7 +32,7 @@ import {
 	standing, sitting, lying, swimming, isSwimmingState, swimmingToFlying, toKissState, drunkStanding, drunkSitting, walking, jumping, //isDrunk,
 } from './ponyStates';
 import { decodePonyInfo } from '../common/compressPony';
-import { defaultPonyState, defaultDrawPonyOptions, isStateEqual } from './ponyHelpers';
+import { defaultPonyState, defaultDrawPonyOptions, isStateEqual } from '../common/ponyHelpers';
 import {
 	sneezeAnimation, holdPoofAnimation, heartsAnimation, tearsAnimation, cryAnimation, zzzAnimations, magicAnimation,
 	confettiShootAnimation, drunkAnimation, presentOpenAnimation

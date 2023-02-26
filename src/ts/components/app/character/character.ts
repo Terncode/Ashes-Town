@@ -11,7 +11,7 @@ import {
 	mergedChestAccessories, mergedFaceAccessories, mergedBackAccessories, mergedExtraAccessories, mergedHeadAccessories,
 	SLEEVED_BACK_ACCESSORIES, BATTLE_SADDLE, mergedFrontLegAccessories, updateStateHeld
 } from '../../../client/ponyUtils';
-import { defaultPonyState, defaultDrawPonyOptions } from '../../../client/ponyHelpers';
+import { defaultPonyState, defaultDrawPonyOptions } from '../../../common/ponyHelpers';
 import { toPalette, getBaseFill, syncLockedPonyInfo } from '../../../common/ponyInfo';
 import * as sprites from '../../../generated/sprites';
 import { boop, trot, walk, stand, sitDownUp, lieDownUp, fly, flyBug } from '../../../common/ponyAnimations';

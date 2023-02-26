@@ -1,6 +1,6 @@
 import { Component, OnInit, OnDestroy, Input, ViewChild } from '@angular/core';
 import { defaultExpression } from '../../../client/ponyUtils';
-import { defaultPonyState } from '../../../client/ponyHelpers';
+import { defaultPonyState } from '../../../common/ponyHelpers';
 import { SUPPORTER_PONY } from '../../../common/constants';
 import { Expression, Muzzle, HeadAnimation, Eye } from '../../../common/interfaces';
 import { excite } from '../../../common/ponyAnimations';

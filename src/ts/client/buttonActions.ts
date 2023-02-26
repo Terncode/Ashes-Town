@@ -19,7 +19,7 @@ import {
 } from '../common/colors';
 import { resizeCanvasWithRatio, getPixelRatio, disableImageSmoothing } from './canvasUtils';
 import { drawCanvas, ContextSpriteBatch } from '../graphics/contextSpriteBatch';
-import { defaultPonyState, defaultDrawPonyOptions } from './ponyHelpers';
+import { defaultPonyState, defaultDrawPonyOptions } from '../common/ponyHelpers';
 import { drawHead, drawPony, drawToy } from './ponyDraw';
 import { parseColor, toGrayscale, colorToHexRGB } from '../common/color';
 import { rect, centerPoint, addRects } from '../common/rect';

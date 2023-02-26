@@ -8,7 +8,6 @@ import {
 	createCanvas, disableImageSmoothing, getPixelRatio, resizeCanvas, resizeCanvasWithRatio
 } from '../../../client/canvasUtils';
 import { BLINK_FRAMES } from '../../../client/ponyUtils';
-import { defaultPonyState, defaultDrawPonyOptions } from '../../../client/ponyHelpers';
 import { ContextSpriteBatch } from '../../../graphics/contextSpriteBatch';
 import { colorToCSS } from '../../../common/color';
 import { loadAndInitSpriteSheets } from '../../../client/spriteUtils';
@@ -18,6 +17,7 @@ import { paletteSpriteSheet } from '../../../generated/sprites';
 import { replaceEmojis } from '../../../common/emoji';
 import { clamp } from '../../../common/utils';
 import { longHoldItems, minLongSize } from '../../../common/entities';
+import { defaultDrawPonyOptions, defaultPonyState } from '../../../common/ponyHelpers';
 
 const DEFAULT_STATE = defaultPonyState();
 const DEFAULT_OPTIONS = defaultDrawPonyOptions();

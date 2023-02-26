@@ -4,7 +4,7 @@ import {
 import { PalettePonyInfo } from '../../../common/interfaces';
 import { ContextSpriteBatch } from '../../../graphics/contextSpriteBatch';
 import { createCanvas, disableImageSmoothing, getPixelRatio, resizeCanvasWithRatio } from '../../../client/canvasUtils';
-import { defaultDrawPonyOptions, defaultPonyState } from '../../../client/ponyHelpers';
+import { defaultDrawPonyOptions, defaultPonyState } from '../../../common/ponyHelpers';
 import { loadAndInitSpriteSheets } from '../../../client/spriteUtils';
 import { drawPony } from '../../../client/ponyDraw';
 import { paletteSpriteSheet } from '../../../generated/sprites';
