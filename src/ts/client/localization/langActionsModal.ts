@@ -88,3 +88,24 @@ export const lClose = DefinedLocalization.define({
 	default: 'Close',
 	ru: 'Закрыть',
 });
+
+
+export const lBuilding = definedLocalization.define({
+	default: 'Building',
+	ru: 'Строительство',
+});
+
+export const lExpressions = definedLocalization.define({
+	default: 'Expressions',
+	ru: 'Эмоции',
+});
+
+export const lChat = definedLocalization.define({
+	default: 'Chat',
+	ru: 'Чат',
+});
+
+export const lOptions = definedLocalization.define({
+	default: 'Options',
+	ru: 'Настройки',
+});

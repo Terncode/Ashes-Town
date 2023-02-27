@@ -50,7 +50,7 @@ localizeInput(UserInput.SWITCH_BARS, { default: 'Switch actions', ru: 'Инве�
 localizeInput(UserInput.OPEN_CHAT, { default: 'Open chat', ru: 'Открыть чат' });
 localizeInput(UserInput.TOGGLE_CHAT, { default: 'Toggle chat', ru: 'Переключить чат' });
 
-localizeInput(UserInput.TOOL_TILE, { default: 'Hold Change tile tool', ru: 'Инструмент для редактирования земли' });
+localizeInput(UserInput.TOOL_TILE, { default: 'Hold Change tile tool', ru: 'Инструмент для редактирования пола' });
 localizeInput(UserInput.TOOL_CHANGE_WALLS, { default: 'Hold change wall tool', ru: 'Инструмент для редактирования стен' });
 localizeInput(UserInput.TOOL_MOVE_ENTITIES, { default: 'Hold move/clone entity tool', ru: 'Инструмент для передвижения/клонирования объектов' });
 localizeInput(UserInput.TOOL_REMOVE_ENTITIES, { default: 'Hold remove entity tool', ru: 'Инструмент для удаления объектов' });
