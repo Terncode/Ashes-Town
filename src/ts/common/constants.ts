@@ -214,36 +214,6 @@ export const ALERT_EXPIRES = [
 	{ name: '100y', length: -1 },
 ];
 
-export const MONTH_NAMES_EN = [
-	'January',
-	'February ',
-	'March',
-	'April',
-	'May',
-	'June',
-	'July',
-	'August',
-	'September',
-	'October',
-	'November',
-	'December',
-];
-
-//TODO add as locale
-export const MONTH_NAMES_RU = [
-	'Январь',
-	'Февраль ',
-	'Март',
-	'Апрель',
-	'Май',
-	'Июнь',
-	'Июль',
-	'Август',
-	'Сентябрь',
-	'Октябрь',
-	'Ноябрь',
-	'Декабрь',
-];
 
 export const OFFLINE_PONY = 'FAKVlZUvLy82QIxojQAn4ADAAYQBQQGCA4ACCIiiKCA=';
 export const SUPPORTER_PONY = 'IAfz9PUFLUnapSD/1wD5aFT/////+e5jAKgpgAJGQlYAIFySAAYABrhnrdCeWGH2ATwBwSgkugAGqFtQtqFtQACA';

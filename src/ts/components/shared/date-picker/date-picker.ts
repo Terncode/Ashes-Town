@@ -1,9 +1,11 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { times, formatISODate, parseISODate, createValidBirthDate } from '../../../common/utils';
-import { MONTH_NAMES_EN } from '../../../common/constants';
 import { getLocale } from '../../../client/clientUtils';
 import * as lang from './../../../client/localization/langCommon';
 import { definedLocalization } from '../../../client/gameUtils';
+import { lMonthsName } from '../../../client/localization/langApp';
+import { SettingsService } from '../../services/settingsService';
+
 
 @Component({
 	selector: 'date-picker',
@@ -13,12 +15,13 @@ export class DatePicker {
 	readonly lang = lang;
 	readonly days = times(31, i => i + 1);
 	readonly years: number[] = [];
-	readonly months = getMonthNames();
+	readonly months: string[];
 	day = 0;
 	month = 0;
 	year = 0;
 	@Output() dateChange = new EventEmitter<string | undefined>();
-	constructor() {
+	constructor(settings: SettingsService) {
+		this.months = getMonthNames(settings.account.language || '');
 		const minYear = 1914;
 		const maxYear = (new Date()).getFullYear() - 6;
 
@@ -46,17 +49,18 @@ export class DatePicker {
 	}
 }
 
-function getMonthNames() {
+function getMonthNames(lang?: string) {
 	try {
-		const format = new Intl.DateTimeFormat(getLocale(), { month: 'long' });
-
-		return times(12, i => {
-			const date = new Date(523456789);
-			date.setMonth(i);
-			return format.format(date);
-		});
+		if (!lang) {
+			const format = new Intl.DateTimeFormat(getLocale(), { month: 'long' });
+			return times(12, i => {
+				const date = new Date(514800000);
+				date.setMonth(i);
+				return format.format(date);
+			});
+		}
+		return lMonthsName.map(l => definedLocalization.get(l));
 	} catch {
-		//TODO add locale
-		return MONTH_NAMES_EN;
+		return lMonthsName.map(l => definedLocalization.get(l));
 	}
 }
