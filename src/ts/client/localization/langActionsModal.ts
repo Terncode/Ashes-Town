@@ -90,22 +90,22 @@ export const lClose = DefinedLocalization.define({
 });
 
 
-export const lBuilding = definedLocalization.define({
+export const lBuilding = DefinedLocalization.define({
 	default: 'Building',
 	ru: 'Строительство',
 });
 
-export const lExpressions = definedLocalization.define({
+export const lExpressions = DefinedLocalization.define({
 	default: 'Expressions',
 	ru: 'Эмоции',
 });
 
-export const lChat = definedLocalization.define({
+export const lChat = DefinedLocalization.define({
 	default: 'Chat',
 	ru: 'Чат',
 });
 
-export const lOptions = definedLocalization.define({
+export const lOptions = DefinedLocalization.define({
 	default: 'Options',
 	ru: 'Настройки',
 });
