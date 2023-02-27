@@ -41,10 +41,7 @@ export const lToContinue = DefinedLocalization.define({
 	default: 'to continue',
 	ru: 'чтобы продолжить',
 });
-export const lUpdateNotif1 = DefinedLocalization.define({
-	default: 'Server will restart shortly for updates and maintenance.',
-	ru: 'Сервер скоро перезагрузится для обслуживания и обновлений.',
-});
+
 export const lUpdateNotif2 = DefinedLocalization.define({
 	default: 'Save your character to avoid losing any progress.',
 	ru: 'Сохраните вашего персонажа чтобы не потерять прогресс.',

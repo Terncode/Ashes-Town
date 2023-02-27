@@ -17,6 +17,7 @@ import { REQUEST_DATE_OF_BIRTH } from '../../../common/constants';
 import { symModelSavePony } from '../../../common/symbols';
 import { definedLocalization } from '../../../client/gameUtils';
 import * as lang from './../../../client/localization/langPlaybox';
+import { lUpdateNotif1 } from '../../../common/localization/langCommon';
 
 const ignoredErrors = [
 	WEBGL_CREATION_ERROR,
@@ -38,6 +39,7 @@ const ignoredErrors = [
 })
 export class PlayBox implements OnInit {
 	readonly lang = lang;
+	readonly lUpdateNotif1 = lUpdateNotif1;
 	readonly spinnerIcon = faSpinner;
 	readonly warningIcon = faExclamationCircle;
 	readonly infoIcon = faInfoCircle;

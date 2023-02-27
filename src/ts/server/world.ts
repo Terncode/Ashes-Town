@@ -68,6 +68,8 @@ import { AIcontroller } from './controllers/aiController';
 import { PlayerTradeService } from './services/playerTradeService';
 import { ClientsMapper } from './serverUtils';
 import { WeatherController } from './controllers';
+import { lUpdateNotif1 } from '../common/localization/langCommon';
+
 
 interface MapSwitch {
 	map: ServerMap;
@@ -885,7 +887,7 @@ export class World {
 		}
 
 		if (this.liveSettings.updating) {
-			this.notifications.addNotification(client, updateNotification());
+			this.notifications.addNotification(client, updateNotification(client));
 		}
 
 		// TEMP: duplicate pony bug
@@ -1088,7 +1090,7 @@ export class World {
 	// update notification
 	notifyUpdate() {
 		for (const client of this.activeClients.clients) {
-			this.notifications.addNotification(client, updateNotification());
+			this.notifications.addNotification(client, updateNotification(client));
 		}
 	}
 	saveClientStates() {
@@ -1106,12 +1108,11 @@ function sendAcl(client: IClient) {
 	client.actionParam(client.pony.id, Action.ACL, acl.toISOString(), alert && alert.message, banTimer);
 }
 
-function updateNotification(): ServerNotification {
+function updateNotification(client: IClient): ServerNotification {
 	return {
 		id: 0,
 		name: '',
-		//TODO add locale (lUpdateNotif1)
-		message: 'Server will restart shortly for updates and maintenance',
+		message: client.localization.get(lUpdateNotif1),
 		flags: NotificationFlags.Ok,
 	};
 }
