@@ -89,7 +89,6 @@ import { ChangelogPopupButton } from './changelog-popup/changelog-popup-button';
 import { MoneyText } from './money-text/money-text';
 import { HealthBar } from './health-bar/health-bar';
 import { WeaponActivator } from './weapon-activator/weapon-activator';
-import { Ng2OdometerModule } from 'ng2-odometer';
 import { PickableModal } from './pickable-modal/pickable-modal';
 import { InventoryItem } from './inventory-item/inventory-item';
 import { InventoryItemSlot } from './inventory-item-slot/inventory-item-slot';
@@ -105,6 +104,7 @@ import { KbdKeyMapped } from './kbd-key-mapped/kbd-key-mapped';
 import { KbdKeyMappedMultiple } from './kbd-key-mapped-multiple/kbd-key-mapped-multiple';
 import { KbdKeyAuto } from './kbd-key-auto/kbd-key-auto';
 import { Spoiler } from './spoiler/spoiler';
+import { Ng9OdometerModule } from 'ng9-odometer';
 
 
 const declarations = [
@@ -214,8 +214,8 @@ const declarations = [
 		ButtonsModule,
 		ModalModule.forRoot(),
 		FontAwesomeModule,
+		Ng9OdometerModule.forRoot(),
 		DragDropModule,
-		Ng2OdometerModule.forRoot(),
 		// ScrollingModule,
 	],
 	declarations: declarations,

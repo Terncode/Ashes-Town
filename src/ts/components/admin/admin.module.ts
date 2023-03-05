@@ -9,7 +9,7 @@ import { PopoverModule } from 'ngx-bootstrap/popover';
 import { PaginationModule } from 'ngx-bootstrap/pagination';
 import { ButtonsModule } from 'ngx-bootstrap/buttons';
 import { ModalModule } from 'ngx-bootstrap/modal';
-import { Ng2OdometerModule } from 'ng2-odometer';
+//import { Ng2OdometerModule } from 'ng2-odometer';
 
 import { SharedModule } from '../shared/shared.module';
 
@@ -63,6 +63,7 @@ import { AdminModsAuditLog } from './admin-mods-audit-log/admin-mods-audit-log';
 import { EventClearModal } from './shared/event-clear/event-clear-modal';
 import { AdminReportsPerfGraphs } from './admin-reports/admin-reports-perf/admin-reports-perf-graphs';
 import { AdminReportsPerfGraph } from './admin-reports/admin-reports-perf/admin-reports-perf-graph';
+import { Ng9OdometerModule } from 'ng9-odometer';
 
 export const routes: Routes = [
 	{ path: '', component: AdminState },
@@ -109,7 +110,7 @@ export const routes: Routes = [
 		SharedModule,
 		RouterModule.forRoot(routes),
 		FontAwesomeModule,
-		Ng2OdometerModule.forRoot(),
+		Ng9OdometerModule.forRoot()
 	],
 	declarations: [
 		KeysPipe,
