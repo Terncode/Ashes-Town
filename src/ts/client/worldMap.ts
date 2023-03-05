@@ -19,7 +19,7 @@ import { PonyTownGame } from './game';
 import { WATER_FPS, PONY_TYPE, REGION_SIZE, PONY_IN_WATER_HEIGHT } from '../common/constants';
 import { updatePosition, canCollideWith } from '../common/collision';
 import { PaletteManager } from '../graphics/paletteManager';
-import { timeEnd, timeStart } from './timing';
+import { timeEnd, timeStart } from '../common/timing';
 import { playEffect } from './handlers';
 import { isFlyingDown } from './ponyStates';
 import { WeatherHandler } from './weather/weatherHandler';

@@ -12,7 +12,7 @@ import { drawPonyEntity, drawPonyEntityLight, drawPonyEntityLightSprite } from '
 import { getInteractBounds, sortEntities, isHidden, getSitOnBounds } from '../common/entityUtils';
 import { drawTiles, drawTilesNew, drawTilesDebugInfo, waterHeight, getTile, isFullyInWater, isInWaterAt, isOnIceAt } from '../common/tileUtils';
 import { withAlpha, withAlphaFloat } from '../common/color';
-import { timeStart, timeEnd } from './timing';
+import { timeStart, timeEnd } from '../common/timing';
 import { hasFlag } from '../common/utils';
 import { hasFeatureFlag } from './clientUtils';
 import { fog, item, rain } from '../common/entities';
