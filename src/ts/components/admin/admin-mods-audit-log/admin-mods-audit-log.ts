@@ -84,7 +84,8 @@ export class AdminModsAuditLog extends BaseEventTable {
 	}, 500);
 
 	constructor(model: AdminModel) {
-		super('audit-log', model);
+		super(model);
+		this.eventType = 'audit-log';
 
 		this.filterItems = (items: Event[], search: string) => {
 			if (this.executerAccount) {

@@ -17,7 +17,8 @@ export class AdminEvents extends BaseEventTable {
 	@ViewChild('eventClearModal', { static: true }) eventModal!: TemplateRef<any>;
 	private eventModalRef?: BsModalRef;
 	constructor(model: AdminModel, private modalService: BsModalService) {
-		super('events', model);
+		super(model);
+		this.eventType = 'events';
 
 		this.filterItems = (items: Event[], search: string) => {
 			if (!search) {
