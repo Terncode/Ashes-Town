@@ -4,7 +4,7 @@ const { merge } = require('webpack-merge');
 const TerserPlugin = require('terser-webpack-plugin');
 const WrapperPlugin = require('wrapper-webpack-plugin');
 const { BundleAnalyzerPlugin } = require('webpack-bundle-analyzer');
-const { AngularCompilerPlugin } = require('@ngtools/webpack');
+const { AngularWebpackPlugin } = require('@ngtools/webpack');
 const common = require('./webpack.common.js');
 const config = require('./config.json');
 
@@ -42,7 +42,7 @@ function getScripts(args) {
 
 module.exports = (args = {}) =>
 	getScripts(args)
-		.map(([script, entry, outDir, compilerOptions, tsConfigPath, ecma, TOOLS]) => merge(common, {
+		.map(([script, entry, outDir, compilerOptions, tsconfig, ecma, TOOLS]) => merge(common, {
 			mode: 'production',
 			performance: {
 				maxEntrypointSize: 10000000,
@@ -83,8 +83,10 @@ module.exports = (args = {}) =>
 				],
 			},
 			plugins: [
-				new AngularCompilerPlugin({ tsConfigPath, entryModule: `src/ts/components/${entry}`, compilerOptions: { 
-					enableIvy: true
+				new AngularWebpackPlugin({ tsconfig, compilerOptions: {
+					angularCompilerOptions: {
+						entryModule: `src/ts/components/${entry}`
+					}
 				 } }),
 				(script === 'bootstrap' && !args.analyze) ? new WrapperPlugin({ test: /\.js$/, header: analytics }) : undefined,
 				args.analyze ? new BundleAnalyzerPlugin({ analyzerMode: 'static' }) : undefined,
