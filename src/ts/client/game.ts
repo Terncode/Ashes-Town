@@ -52,7 +52,7 @@ import { updateTileSets, initializeTileHeightmaps } from '../common/tileUtils';
 import {
 	downAction, upAction, turnHeadAction, boopAction, interact,
 } from './playerActions';
-import { fontSmallPal, fontSmall, fontMono } from './fonts';
+import { fontSmallPal, fontSmall, fontMono } from '../common/fonts';
 import { drawText, drawOutlinedText, measureText } from '../graphics/spriteFont';
 import { initializeToys, initializeGuns } from './ponyDraw';
 import { ErrorReporter } from '../components/services/errorReporter';

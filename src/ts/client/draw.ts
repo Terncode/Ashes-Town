@@ -17,7 +17,7 @@ import { hasFlag } from '../common/utils';
 import { hasFeatureFlag } from './clientUtils';
 import { fog, item, rain } from '../common/entities';
 import { PonyTownGame } from './game';
-import { font } from './fonts';
+import { font } from '../common/fonts';
 import { drawOutlinedText } from '../graphics/spriteFont';
 import { symGameMap, symGameSelected, symGameSocket } from '../common/symbols';
 import { DebugArray } from '../common/utilClasses';

@@ -3,7 +3,7 @@ import { createCanvas, loadImage } from '../common/canvasUtils';
 import { SpriteSheet } from '../common/interfaces';
 import { spriteSheets } from '../generated/sprites';
 
-import { createFonts } from './fonts';
+import { createFonts } from '../common/fonts';
 import { getUrl } from './rev';
 
 export function createSpriteUtils() {

@@ -21,7 +21,7 @@ import { updatePosition, canCollideWith } from '../common/collision';
 import { PaletteManager } from '../graphics/paletteManager';
 import { timeEnd, timeStart } from '../common/timing';
 import { playEffect } from './handlers';
-import { isFlyingDown } from './ponyStates';
+import { isFlyingDown } from '../common/ponyStates';
 import { WeatherHandler } from './weather/weatherHandler';
 import { isWalkable, WalkableState, hasWalkableFlag } from '../common/walkable';
 import { canPickup } from './clientUtils';
