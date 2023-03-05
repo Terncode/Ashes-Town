@@ -1,7 +1,7 @@
 import { Component, Output, EventEmitter, OnInit, OnDestroy, ViewChild, ElementRef } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { PonyTownGame } from '../../../client/game';
-import { BsModalService } from 'ngx-bootstrap/modal';
+import { BsModalService, ModalOptions } from 'ngx-bootstrap/modal';
 import { CreateInventoryItem, DetailedTrade, IntractableInterfaceType, InventoryItem, InventoryItemFlags, ItemPointerSlot, PlayerTrade, PlayerTradeDeal, PlayerTradePrice, Point, UserTrades} from '../../../common/interfaces';
 import * as lang from '../../../client/localization/langTradeModal';
 import { definedLocalization } from '../../../client/gameUtils';
@@ -61,7 +61,7 @@ export class PlayerTradeModal implements OnInit, OnDestroy {
 		attachDebugMethod('playerTrade', this);
 	 }
 	ngOnInit() {
-		this.tradeData = this.modalService.config.initialState as UserTrades;
+		this.tradeData = (this.modalService.config as ModalOptions<UserTrades>).initialState as UserTrades;
 
 		this.subscriptions.push(this.game.onLeft.subscribe(() => this.close.emit()));
 		this.subscriptions.push(this.game.onInterface.subscribe(data => {
@@ -206,7 +206,7 @@ export class PlayerTradeModal implements OnInit, OnDestroy {
 		if (item) {
 			this.sendInteract(item);
 		}
-	}
+	};
 	private invalidatePointersAtIndex(index: number) {
 		const invalidPointer = this.pointers.filter(p => p.index === index);
 		for (const pointer of invalidPointer) {

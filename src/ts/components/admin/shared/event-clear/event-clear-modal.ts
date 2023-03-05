@@ -2,7 +2,7 @@ import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { fromNow, pushUniq } from '../../../../common/utils';
 import { AdminModel, EventTypes } from '../../../services/adminModel';
 import { Event } from '../../../../common/adminInterfaces';
-import { BsModalService } from 'ngx-bootstrap/modal';
+import { BsModalService, ModalOptions } from 'ngx-bootstrap/modal';
 import { includes } from 'lodash';
 
 interface Time {
@@ -60,7 +60,7 @@ export class EventClearModal implements OnInit {
 		}
 		setTimeout(() => this.notify.emit(), 250);
 
-		const type = this.modalService.config.initialState as EventTypes;
+		const type = (this.modalService.config as ModalOptions<EventTypes>).initialState as EventTypes;
 		if (includes(this.eventTypes, type)) {
 			this.eventType = type;
 		}

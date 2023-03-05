@@ -1,12 +1,19 @@
-const path = require('path');
-const webpack = require('webpack');
-const { merge } = require('webpack-merge');
-const TerserPlugin = require('terser-webpack-plugin');
-const WrapperPlugin = require('wrapper-webpack-plugin');
-const { BundleAnalyzerPlugin } = require('webpack-bundle-analyzer');
-const { AngularWebpackPlugin } = require('@ngtools/webpack');
-const common = require('./webpack.common.js');
-const config = require('./config.json');
+import path from 'path';
+import webpack from 'webpack';
+import { merge } from 'webpack-merge';
+import TerserPlugin from 'terser-webpack-plugin';
+import WrapperPlugin from 'wrapper-webpack-plugin';
+import { BundleAnalyzerPlugin } from 'webpack-bundle-analyzer';
+import { AngularWebpackPlugin } from '@ngtools/webpack';
+import linkerPlugin from '@angular/compiler-cli/linker/babel';
+import common from './webpack.common.js';
+import fs from 'fs';
+import { fileURLToPath } from 'url';
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+const r = p => JSON.parse(fs.readFileSync(p, 'utf8'));
+
+const config = r('./config.json');
 
 const analytics = config.analytics ? `
 	(function(i, s, o, g, r, a, m) {i['GoogleAnalyticsObject']=r; i[r]=i[r]||function() {
@@ -17,8 +24,8 @@ const analytics = config.analytics ? `
 	ga('send', 'pageview');
 ` : ``;
 
-const compilerOptions = require('./tsconfig-aot.json').compilerOptions;
-const compilerOptionsES = require('./tsconfig-aot-es.json').compilerOptions;
+const compilerOptions = r('./tsconfig-aot.json').compilerOptions;
+const compilerOptionsES = r('./tsconfig-aot-es.json').compilerOptions;
 
 const scripts = [
 	['bootloader', 'ts/bootloader', 'assets', compilerOptions, 'tsconfig-aot.json', 5, false],
@@ -40,9 +47,9 @@ function getScripts(args) {
 	}
 }
 
-module.exports = (args = {}) =>
+export default (args = {}) =>
 	getScripts(args)
-		.map(([script, entry, outDir, compilerOptions, tsconfig, ecma, TOOLS]) => merge(common, {
+		.map(([script, entry, outDir, compilerOptions, tsconfig, _ecma, TOOLS]) => merge(common, {
 			mode: 'production',
 			performance: {
 				maxEntrypointSize: 10000000,
@@ -58,6 +65,17 @@ module.exports = (args = {}) =>
 			devtool: script === 'bootstrap' ? 'source-map' : false,
 			module: {
 				rules: [
+					{
+						test: /\.m?js$/,
+						use: {
+						  loader: 'babel-loader',
+						  options: {
+								plugins: [linkerPlugin],
+								compact: false,
+								cacheDirectory: true,
+						  }
+						}
+					},
 					{
 						test: /(?:\.ngfactory\.js|\.ngstyle\.js|\.ts)$/,
 						use: [
@@ -85,7 +103,8 @@ module.exports = (args = {}) =>
 			plugins: [
 				new AngularWebpackPlugin({ tsconfig, compilerOptions: {
 					angularCompilerOptions: {
-						entryModule: `src/ts/components/${entry}`
+						entryModule: `src/ts/components/${entry}`,
+						enableIvy: false
 					}
 				 } }),
 				(script === 'bootstrap' && !args.analyze) ? new WrapperPlugin({ test: /\.js$/, header: analytics }) : undefined,
