@@ -1,8 +1,8 @@
 import * as path from 'path';
 import * as fs from 'fs';
 
-const lookForClient = ['common', 'client' /*, 'graphics'*/];
-const lookForServer = ['common', 'server' /*, 'graphics'*/];
+const lookForClient = ['common', 'client' , 'graphics'];
+const lookForServer = ['common', 'server' , 'graphics'];
 const ignores = [['common', 'encoders']].map(l => path.join(...l));
 
 const base = ['src', 'ts'];
