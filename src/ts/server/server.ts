@@ -8,7 +8,7 @@ import * as bodyParser from 'body-parser';
 import * as expressSession from 'express-session';
 import * as serveFavicon from 'serve-favicon';
 import * as Rollbar from 'rollbar';
-import * as passport from 'passport';
+import { Passport } from 'passport';
 import * as connectMongo from 'connect-mongo';
 import * as express from 'express';
 import { WebSocketServer } from '@clusterws/cws';
@@ -77,6 +77,7 @@ mongoose.connect(config.db, {
 	useFindAndModify: false,
 });
 
+const passport = new Passport();
 const MongoStore = connectMongo(expressSession);
 const app = express();
 const production = app.get('env') === 'production';
@@ -344,7 +345,7 @@ if (args.login) {
 
 	app.use('/assets-admin', ...adminMiddlewares(), express.static(adminAssetsPath, { maxAge, etag }));
 	app.use('/auth', ...sessionMiddlewares(), authRoutes(
-		config.host, server, settings, liveSettings, args.local || DEVELOPMENT, removedDocument));
+		config.host, server, settings, liveSettings, args.local || DEVELOPMENT, removedDocument, passport /* as Authenticator */ as any));
 	app.use('/api', ...sessionMiddlewares(), api(
 		server, settings, { version, host: config.host, debug: DEVELOPMENT, local: !!args.local }, removedDocument));
 	app.use('/api1', ...sessionMiddlewares(), api1(server, settings));
