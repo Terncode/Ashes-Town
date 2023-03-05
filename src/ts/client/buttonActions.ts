@@ -29,13 +29,13 @@ import { isPonyLying, isPonySitting, isPonyStanding, isPonyFlying, isPonyDrunkSt
 import { canPonyFly } from './pony';
 import { apple2, createAnEntity, placeEntitiesTool, changeTileTool, changeWallsTool, } from '../common/entities';
 import { createPalette, fakePaletteManager } from '../common/mixins';
-import { spriteSheetsLoaded } from './spriteUtils';
 import { getEntityTypesFromName } from '../components/services/model';
 import { toWorldY, toWorldX } from '../common/positionUtils';
 import { getInventoryIcon, getInventoryItemById, holdableMap } from '../common/inventory';
 import { symGameMap } from '../common/symbols';
 import { UserInput } from './input/input';
 import { DefinedLocalization } from '../common/localization';
+import { spriteSheetsLoaded } from './loadSprites';
 
 const CANVAS_SIZE = 29;
 const ICON_SIZE = 16;

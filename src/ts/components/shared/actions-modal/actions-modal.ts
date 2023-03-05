@@ -13,7 +13,7 @@ import {
 import { createExpression, readFileAsText } from '../../../client/clientUtils';
 import { ACTION_EXPRESSION_BG, ACTION_EXPRESSION_EYE_COLOR, fillToOutline } from '../../../common/colors';
 import { faLock, faAppleAlt, faHome, faLaughBeam, faComment, faCog, faCogs  } from '../../../client/icons';
-import { createEyeSprite } from '../../../client/spriteUtils';
+
 import { times, hasFlag } from '../../../common/utils';
 import { PonyTownGame } from '../../../client/game';
 import {CdkDragDrop} from '@angular/cdk/drag-drop';
@@ -23,6 +23,7 @@ import { definedLocalization } from '../../../client/gameUtils';
 import * as lang from './../../../client/localization/langActionsModal';
 import { useLocale } from '../../../common/localization';
 import { saveAs } from '../../../client/saveAs';
+import { createEyeSprite } from '../../../common/spriteUtils';
 
 function eyeSprite(e: PonyEye | undefined) {
 	return createEyeSprite(e, 0, sprites.defaultPalette);

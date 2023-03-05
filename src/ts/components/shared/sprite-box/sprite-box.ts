@@ -8,9 +8,9 @@ import { ContextSpriteBatch } from '../../../graphics/contextSpriteBatch';
 import { createCanvas, disableImageSmoothing, resizeCanvas } from '../../../common/canvasUtils';
 import { WHITE } from '../../../common/colors';
 import { addRectSprite, rect } from '../../../common/rect';
-import { loadAndInitSpriteSheets } from '../../../client/spriteUtils';
 import { faTimes } from '../../../client/icons';
 import { paletteSpriteSheet } from '../../../generated/sprites';
+import { loadAndInitSpriteSheets } from '../../../client/loadSprites';
 
 let redrawFrame = 0;
 const forRedraw: SpriteBox[] = [];

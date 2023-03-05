@@ -3,9 +3,9 @@ import { faHome } from '../../../client/icons';
 import { getInventoryItemById, inventoryItems } from '../../../common/inventory';
 import { getItemButton } from '../../../client/buttonActions';
 import { CreateInventoryItem, InventoryItem } from '../../../common/interfaces';
-import { loadAndInitSpriteSheets } from '../../../client/spriteUtils';
 import { shuffle, times } from '../../../common/utils';
 import { ReleaseMove } from '../../shared/inventory-item-slot/inventory-item-slot';
+import { loadAndInitSpriteSheets } from '../../../client/loadSprites';
 
 interface Item {
 	id: string;

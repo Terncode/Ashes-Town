@@ -10,7 +10,6 @@ import {
 import { BLINK_FRAMES } from '../../../client/ponyUtils';
 import { ContextSpriteBatch } from '../../../graphics/contextSpriteBatch';
 import { colorToCSS } from '../../../common/color';
-import { loadAndInitSpriteSheets } from '../../../client/spriteUtils';
 import { drawNamePlate, commonPalettes, DrawNameFlags } from '../../../graphics/graphicsUtils';
 import { drawPony } from '../../../client/ponyDraw';
 import { paletteSpriteSheet } from '../../../generated/sprites';
@@ -18,6 +17,7 @@ import { replaceEmojis } from '../../../common/emoji';
 import { clamp } from '../../../common/utils';
 import { longHoldItems, minLongSize } from '../../../common/entities';
 import { defaultDrawPonyOptions, defaultPonyState } from '../../../common/ponyHelpers';
+import { loadAndInitSpriteSheets } from '../../../client/loadSprites';
 
 const DEFAULT_STATE = defaultPonyState();
 const DEFAULT_OPTIONS = defaultDrawPonyOptions();

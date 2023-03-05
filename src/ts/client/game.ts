@@ -28,7 +28,6 @@ import { PaletteManager } from '../graphics/paletteManager';
 import { isWebGL2 } from '../graphics/webgl/webglUtils';
 import { drawFullScreenMessage, drawNames, drawChat, drawHealthBars, drawNPCtags as drawAlwaysVisibleTags } from '../graphics/graphicsUtils';
 import { UserInput } from './input/input';
-import { loadAndInitSpriteSheets } from './spriteUtils';
 import { version, isUsingTouch } from './data';
 import { Game } from './gameLoop';
 import { Audio } from '../components/services/audio';
@@ -76,6 +75,7 @@ import { DrunkInput } from './input/drunkInput';
 import { symGameMap, symGameSelected, symModelFriends, symPalettePonyInfo, symGameSocket } from '../common/symbols';
 import { holdWeapons } from '../common/weapons';
 import { DebugArray } from '../common/utilClasses';
+import { loadAndInitSpriteSheets } from './loadSprites';
 const { normalSpriteSheet, paletteSpriteSheet,  defaultPalette } = sprites;
 
 interface Minimap {

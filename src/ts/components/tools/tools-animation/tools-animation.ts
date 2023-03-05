@@ -20,7 +20,6 @@ import {
 import { ContextSpriteBatch } from '../../../graphics/contextSpriteBatch';
 import * as sprites from '../../../generated/sprites';
 import { createCanvas, disableImageSmoothing } from '../../../common/canvasUtils';
-import { loadAndInitSpriteSheets, createEyeSprite } from '../../../client/spriteUtils';
 import { drawPony } from '../../../client/ponyDraw';
 import {
 	faLock, faHome, faArrowRight, faArrowLeft, faPause, faPlay, faChevronRight, faChevronLeft, faRetweet,
@@ -31,6 +30,8 @@ import { FrameService, FrameLoop } from '../../services/frameService';
 import { StorageService } from '../../services/storageService';
 import { decompressPonyString } from '../../../common/compressPony';
 import { saveCanvas } from '../../../client/saveAs';
+import { loadAndInitSpriteSheets } from '../../../client/loadSprites';
+import { createEyeSprite } from '../../../common/spriteUtils';
 
 const ponyWidth = 80;
 const ponyHeight = 80;

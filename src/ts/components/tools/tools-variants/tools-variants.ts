@@ -4,11 +4,11 @@ import { createCanvas, disableImageSmoothing } from '../../../common/canvasUtils
 import { toPalette, createDefaultPony, syncLockedPonyInfo } from '../../../common/ponyInfo';
 import { defaultPonyState, defaultDrawPonyOptions } from '../../../common/ponyHelpers';
 import { ContextSpriteBatch } from '../../../graphics/contextSpriteBatch';
-import { loadAndInitSpriteSheets } from '../../../client/spriteUtils';
 import { compressPonyString, decompressPony } from '../../../common/compressPony';
 import { drawPony } from '../../../client/ponyDraw';
 import { faHome } from '../../../client/icons';
 import { paletteSpriteSheet } from '../../../generated/sprites';
+import { loadAndInitSpriteSheets } from '../../../client/loadSprites';
 
 @Component({
 	selector: 'tools-variants',

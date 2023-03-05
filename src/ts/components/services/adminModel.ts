@@ -22,10 +22,10 @@ import { decompressPonyString } from '../../common/compressPony';
 import { ModelSubscriber } from './modelSubscriber';
 import { hasRole } from '../../common/accountUtils';
 import * as moment from 'moment';
-import { loadAndInitSpriteSheets } from '../../client/spriteUtils';
 import { symPonyInfo } from '../../common/symbols';
 import { Subject } from 'rxjs';
 import { formatChat, formatEventDesc } from '../../client/adminHtmlUtils';
+import { loadAndInitSpriteSheets } from '../../client/loadSprites';
 
 let initializedSprites = false;
 

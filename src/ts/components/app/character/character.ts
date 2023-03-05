@@ -17,7 +17,7 @@ import * as sprites from '../../../generated/sprites';
 import { boop, trot, walk, stand, sitDownUp, lieDownUp, fly, flyBug } from '../../../common/ponyAnimations';
 import { drawCanvas } from '../../../graphics/contextSpriteBatch';
 import { Model, getPonyTag } from '../../services/model';
-import { loadAndInitSpriteSheets, addTitles, createEyeSprite, addLabels } from '../../../client/spriteUtils';
+
 import { GameService } from '../../services/gameService';
 import { TRANSPARENT, BLACK, blushColor } from '../../../common/colors';
 import { precompressPony, compressPonyString, decompressPony, decompressPonyString } from '../../../common/compressPony';
@@ -35,6 +35,8 @@ import { Subscription } from 'rxjs';
 import { SettingsService } from '../../services/settingsService';
 import { saveAs, saveCanvas } from '../../../client/saveAs';
 import { canPonyFly } from '../../../common/entityUtils';
+import { loadAndInitSpriteSheets } from '../../../client/loadSprites';
+import { addLabels, addTitles, createEyeSprite } from '../../../common/spriteUtils';
 
 const frontHoofTitles = ['', 'Fetlocks', 'Paws', 'Claws', ''];
 const backHoofTitles = ['', 'Fetlocks', 'Paws', '', ''];

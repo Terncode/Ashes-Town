@@ -20,9 +20,9 @@ import { INVENTORY_ROW_SIZE, MIN_ADULT_AGE, SECOND } from '../../../common/const
 import { InventoryItem, InventoryObject } from '../../../common/interfaces';
 import { emptyInventory, getInventoryItemById, inventoryItems, isOverStack } from '../../../common/inventory';
 import { getItemButton, getMaxDurability } from '../../../client/buttonActions';
-import { loadAndInitSpriteSheets } from '../../../client/spriteUtils';
 import { ReleaseMove } from '../../shared/inventory-item-slot/inventory-item-slot';
 import { createSupporterChanges } from '../../../client/adminHtmlUtils';
+import { loadAndInitSpriteSheets } from '../../../client/loadSprites';
 
 const defaultLimit = 15;
 const defaultDuplicatesLimit = 10;

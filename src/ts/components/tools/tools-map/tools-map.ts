@@ -1,7 +1,6 @@
 import { Component, OnInit, ElementRef, ViewChild } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { disableImageSmoothing, createCanvas } from '../../../common/canvasUtils';
-import { loadAndInitSpriteSheets } from '../../../client/spriteUtils';
 import { tileHeight, tileWidth, REGION_SIZE } from '../../../common/constants';
 import { faHome } from '../../../client/icons';
 import { updateMap, createWorldMap, setRegion, setTile } from '../../../client/worldMap';
@@ -26,6 +25,7 @@ import { StorageService } from '../../services/storageService';
 import { getTileColor } from '../../../common/colors';
 import { colorToCSS } from '../../../common/color';
 import { saveCanvas } from '../../../client/saveAs';
+import { loadAndInitSpriteSheets } from '../../../client/loadSprites';
 
 export interface ToolsMapOtherInfo {
 	season: Season;
