@@ -176,7 +176,6 @@
     "morgan": "^1.9.1",
     "ng9-odometer": "^2.1.0",
     "ngx-bootstrap": "^9.0.0",
-    "node-sass": "^6.0.1",
     "parallel-webpack": "^2.6.0",
     "passport": "^0.6.0",
     "passport-deviantart": "0.0.5",
