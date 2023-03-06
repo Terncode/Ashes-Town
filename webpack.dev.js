@@ -78,7 +78,9 @@ module.exports = merge(common, {
 		},
 	},
 	plugins: [
-		new webpack.HotModuleReplacementPlugin(),
-		new webpack.DefinePlugin({ DEVELOPMENT: true, TOOLS: true, SERVER: false, BETA: true, TIMING: true, TESTS: false, EXPERIMENTAL: true }),
+		new webpack.DefinePlugin({
+			DEVELOPMENT: true, TOOLS: true, SERVER: false,
+			BETA: true, TIMING: true, TESTS: false, EXPERIMENTAL: true
+		}),
 	],
 });
