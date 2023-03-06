@@ -127,7 +127,7 @@
     "concurrently": "^6.2.1",
     "connect-mongo": "^3.0.0",
     "cookie-parser": "^1.4.5",
-    "core-js": "^3.16.4",
+    "core-js": "^3.29.0",
     "del": "^5.1.0",
     "delta-e": "0.0.7",
     "errorhandler": "^1.5.1",
@@ -203,7 +203,7 @@
     "serve-favicon": "^2.5.0",
     "sinon": "^11.1.2",
     "source-list-map": "^2.0.1",
-    "source-map-support": "^0.5.19",
+    "source-map-support": "^0.5.21",
     "timsort": "^0.3.0",
     "tracer": "^1.1.5",
     "transliteration": "1.6.6",
@@ -213,7 +213,7 @@
     "tslib": "^2.3.1",
     "tsutils": "^3.21.0",
     "typescript": "^4.8.4",
-    "ua-parser-js": "^0.7.28",
+    "ua-parser-js": "^1.0.34",
     "webgl-debug": "^2.0.1",
     "webpack": "^5.75.0",
     "webpack-bundle-analyzer": "^4.8.0",
@@ -223,6 +223,6 @@
     "workbox-cli": "^4.3.1",
     "wrapper-webpack-plugin": "^2.2.2",
     "yargs": "^17.1.1",
-    "zone.js": "^0.11.4"
+    "zone.js": "^0.13.0"
   }
 }
