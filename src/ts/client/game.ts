@@ -344,7 +344,6 @@ export class PonyTownGame implements Game {
 		presses: 0,
 		sprintActivated: false,
 	}
-
 	inventory: InventoryObject = emptyInventory();
 	money = 0;
 	mapEditing: MapEditing;
@@ -396,13 +395,10 @@ export class PonyTownGame implements Game {
 			settings.browser.vibrateIntensity = 50;
 		}
 
-		//this.audio.initTracks(this.season, this.holiday, this[symGameMap].type, this[symGameMap].state.weather);
-
 		this.zoom = this.getZoom();
-		this.audio.initTracks(this.season, this.holiday, this[symGameMap].type, this[symGameMap].state.weather);
-
 		this.audio.musicPlayer.setVolume(this.musicVolume);
 		this.audio.ambientPlayer.setVolume(this.ambientVolume);
+
 		this.debug = storage.getJSON('debug', {});
 		this.drawOptions.error = message => errorReporter.reportError(message);
 		this.onActionsUpdate.subscribe(() => this.actionsChanged = true);
