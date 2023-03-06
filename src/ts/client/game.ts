@@ -179,7 +179,7 @@ export class PonyTownGame implements Game {
 		cameraMultiplayerPosZoom: 0.8,
 		posClamp: 0.01,
 		resizeClamp: 0.03,
-	}
+	};
 	frozen = false;
 	hasDevEditing = DEVELOPMENT;
 	fallbackPonies = new Map<number, Pony>();
@@ -343,7 +343,7 @@ export class PonyTownGame implements Game {
 		wasWaking: false,
 		presses: 0,
 		sprintActivated: false,
-	}
+	};
 	inventory: InventoryObject = emptyInventory();
 	money = 0;
 	mapEditing: MapEditing;
@@ -453,7 +453,7 @@ export class PonyTownGame implements Game {
 	}
 	apply = (func: () => void) => {
 		return this.zone.run(func);
-	}
+	};
 	applyChanges = () => this.zone.run(() => { });
 	private getZoom() {
 		const defaultScale = pixelRatio() > 1 ? 3 : 2;
@@ -2140,7 +2140,7 @@ export class PonyTownGame implements Game {
 				this.pingTimeout = setTimeout(this.ping, PING);
 			}
 		}
-	}
+	};
 	private clearPingTimeout() {
 		if (this.pingTimeout) {
 			clearTimeout(this.pingTimeout);

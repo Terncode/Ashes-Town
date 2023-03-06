@@ -223,7 +223,7 @@ export class TrackPlayer {
 	private tracks: TrackWithSrc[] = [];
 	private preparing = false;
 	private interrupted = false;
-	private destroyed = false
+	private destroyed = false;
 	constructor(private fade: boolean) {
 		this.fade;
 	}
@@ -286,7 +286,7 @@ export class TrackPlayer {
 			howl.volume(0, id);
 			fadeIn(howl, id, this.volume);
 		}
-	}
+	};
 	pause() {
 		if (this.instance) {
 			if (this.instance.howl.playing(this.instance.id)) {
