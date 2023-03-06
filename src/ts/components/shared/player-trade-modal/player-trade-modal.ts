@@ -206,7 +206,7 @@ export class PlayerTradeModal implements OnInit, OnDestroy {
 		if (item) {
 			this.sendInteract(item);
 		}
-	}
+	};
 	private invalidatePointersAtIndex(index: number) {
 		const invalidPointer = this.pointers.filter(p => p.index === index);
 		for (const pointer of invalidPointer) {
