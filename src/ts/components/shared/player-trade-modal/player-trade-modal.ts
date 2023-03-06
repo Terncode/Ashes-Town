@@ -289,7 +289,7 @@ export class PlayerTradeModal implements OnInit, OnDestroy {
 	useItem(i: number, count?: number) {
 		if (this.sendQueue.length) return;
 		const item = this.inventory[i];
-		let invDes: CreateInventoryItem;
+		let invDes: CreateInventoryItem | undefined = undefined;
 		if (item) {
 			invDes = getInventoryItemById(item.id)!;
 			if (invDes && hasFlag(invDes.flags, InventoryItemFlags.ForbidSelling)) {
@@ -313,7 +313,7 @@ export class PlayerTradeModal implements OnInit, OnDestroy {
 				this.tradeData.sender.items[pointer.selfIndex]!.quantity -= count;
 				if (this.inventory[pointer.index]) {
 					this.inventory[pointer.index]!.quantity += count;
-				} else {
+				} else if (invDes) {
 					this.inventory[pointer.index] = invDes!(count, selfItem.damage);
 				}
 				if (this.tradeData.sender.items[pointer.selfIndex]!.quantity <= 0) {
