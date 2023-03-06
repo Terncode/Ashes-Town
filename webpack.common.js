@@ -1,5 +1,7 @@
 const webpack = require('webpack');
 const path = require('path');
+const autoprefixer = require('autoprefixer');
+const cssnano = require('cssnano');
 
 module.exports = {
 	context: path.join(__dirname, 'src'),
@@ -43,11 +45,14 @@ module.exports = {
 					{
 						loader: 'postcss-loader',
 						options: {
-							ident: 'postcss',
-							plugins: loader => [
-								require('autoprefixer')('last 2 versions'),
-								require('cssnano')({ discardComments: { removeAll: true } }),
-							],
+							postcssOptions: {
+								ident: 'postcss',
+								plugins: [
+									autoprefixer('last 2 versions'),
+									cssnano({ discardComments: { removeAll: true } }),
+								],
+
+							}
 						},
 					},
 					{
