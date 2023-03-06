@@ -109,7 +109,7 @@
     "@types/yargs": "^17.0.2",
     "@typescript-eslint/eslint-plugin": "^5.54.0",
     "@typescript-eslint/parser": "^5.54.0",
-    "ag-psd": "^6.3.0",
+    "ag-psd": "^15.0.5",
     "ag-sockets": "^4.7.0",
     "angular2-template-loader": "^0.6.2",
     "babel-loader": "^9.1.2",
