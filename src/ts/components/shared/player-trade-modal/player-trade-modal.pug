@@ -3,7 +3,7 @@
 			h5.modal-title.mr-auto(labelledBy=".modal")
 				| {{tradeText}}
 			h3.modal-title()
-				ng9-odometer([number]="money")
+				tm-ng-odometer([number]="money")
 				emote-box.m-1([emote]="moneyEmoji")
 	div.list-group
 		div.user-box([ngClass]="getConfirmationClass(tradeData.receiver.confirmed)")

@@ -23,7 +23,7 @@ import { AuthGuard } from '../services/authGuard';
 import { RollbarService, rollbarFactory, RollbarErrorHandler } from '../services/rollbarErrorHandler';
 import { ErrorReporter } from '../services/errorReporter';
 import { RollbarErrorReporter } from '../services/rollbarErrorReporter';
-import { Ng9OdometerModule } from 'ng9-odometer';
+import { TmNgOdometerModule } from 'odometer-ngx';
 
 export const routes: Routes = [
 	{ path: '', component: Home },
@@ -47,7 +47,7 @@ export const routes: Routes = [
 		// TypeaheadModule.forRoot(),
 		SharedModule,
 		RouterModule.forRoot(routes),
-		Ng9OdometerModule.forRoot(),
+		TmNgOdometerModule,
 		FontAwesomeModule,
 	],
 	declarations: [

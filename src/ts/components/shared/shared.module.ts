@@ -104,8 +104,7 @@ import { KbdKeyMapped } from './kbd-key-mapped/kbd-key-mapped';
 import { KbdKeyMappedMultiple } from './kbd-key-mapped-multiple/kbd-key-mapped-multiple';
 import { KbdKeyAuto } from './kbd-key-auto/kbd-key-auto';
 import { Spoiler } from './spoiler/spoiler';
-import { Ng9OdometerModule } from 'ng9-odometer';
-
+import { TmNgOdometerModule } from 'odometer-ngx';
 
 const declarations = [
 	ActionBar,
@@ -214,7 +213,7 @@ const declarations = [
 		ButtonsModule,
 		ModalModule.forRoot(),
 		FontAwesomeModule,
-		Ng9OdometerModule.forRoot(),
+		TmNgOdometerModule,
 		DragDropModule,
 		// ScrollingModule,
 	],

@@ -63,7 +63,7 @@ import { AdminModsAuditLog } from './admin-mods-audit-log/admin-mods-audit-log';
 import { EventClearModal } from './shared/event-clear/event-clear-modal';
 import { AdminReportsPerfGraphs } from './admin-reports/admin-reports-perf/admin-reports-perf-graphs';
 import { AdminReportsPerfGraph } from './admin-reports/admin-reports-perf/admin-reports-perf-graph';
-import { Ng9OdometerModule } from 'ng9-odometer';
+import { TmNgOdometerModule } from 'odometer-ngx';
 
 export const routes: Routes = [
 	{ path: '', component: AdminState },
@@ -110,7 +110,7 @@ export const routes: Routes = [
 		SharedModule,
 		RouterModule.forRoot(routes),
 		FontAwesomeModule,
-		Ng9OdometerModule.forRoot()
+		TmNgOdometerModule,
 	],
 	declarations: [
 		KeysPipe,
