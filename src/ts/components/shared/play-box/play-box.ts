@@ -10,13 +10,14 @@ import { GameService } from '../../services/gameService';
 import { Model } from '../../services/model';
 import { faSpinner, faExclamationCircle, faInfoCircle, faGlobe, faStar, faWrench } from '../../../client/icons';
 import { isBrowserOutdated, hardReload, isAndroidBrowser } from '../../../client/clientUtils';
-import { loadAndInitSpriteSheets } from '../../../client/spriteUtils';
 import { StorageService } from '../../services/storageService';
 import { ErrorReporter } from '../../services/errorReporter';
 import { REQUEST_DATE_OF_BIRTH } from '../../../common/constants';
 import { symModelSavePony } from '../../../common/symbols';
 import { definedLocalization } from '../../../client/gameUtils';
 import * as lang from './../../../client/localization/langPlaybox';
+import { lUpdateNotif1 } from '../../../common/localization/langCommon';
+import { loadAndInitSpriteSheets } from '../../../client/loadSprites';
 
 const ignoredErrors = [
 	WEBGL_CREATION_ERROR,
@@ -38,6 +39,7 @@ const ignoredErrors = [
 })
 export class PlayBox implements OnInit {
 	readonly lang = lang;
+	readonly lUpdateNotif1 = lUpdateNotif1;
 	readonly spinnerIcon = faSpinner;
 	readonly warningIcon = faExclamationCircle;
 	readonly infoIcon = faInfoCircle;

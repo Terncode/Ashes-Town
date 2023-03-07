@@ -48,7 +48,7 @@ export class SettingsBox implements OnInit, OnDestroy {
 	) {
 	}
 	get scale() {
-		return this.game.scale;
+		return this.game.zoom;
 	}
 	get musicVolume() {
 		return this.game.musicVolume;

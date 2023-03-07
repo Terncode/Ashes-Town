@@ -1,5 +1,5 @@
 import { PONY_WIDTH, PONY_HEIGHT, BLINK_FRAMES} from './ponyUtils';
-import { stand, sneeze, defaultHeadAnimation, defaultBodyFrame, defaultHeadFrame, meleeSwing } from '../common/ponyAnimations';
+import { stand, sneeze, meleeSwing } from '../common/ponyAnimations';
 import {
 	PaletteSpriteBatch, Pony, BodyAnimation, EntityState, SpriteBatch, ExpressionExtra, HeadAnimation, Palette,
 	PaletteManager, DrawOptions, Rect, EntityFlags, IMap, Entity, DoAction, Muzzle, Expression, getEyeOpenness,
@@ -16,7 +16,7 @@ import {
 import { blushColor, WHITE, MAGIC_ALPHA, HEARTS_COLOR, RED, GREEN } from '../common/colors';
 import { encodeExpression, decodeExpression } from '../common/encoders/expressionEncoder';
 import { toScreenX, toWorldX, toWorldY, toScreenYWithZ } from '../common/positionUtils';
-import { getPonyAnimationFrame, getHeadY, drawPony, getPonyHeadPosition, createHeadTransform } from './ponyDraw';
+import { drawPony, getPonyHeadPosition, createHeadTransform } from './ponyDraw';
 import {
 	isPonySitting, isPonyFlying, isPonyLying, isPonyStanding, isPonyLandedOrCanLand, isIdle, isIdleAnimation,
 	isFacingRight, releaseEntity, canFly as canFly2, isPonyDrunkStanding, isPonyDrunkSitting, isPonyDrunk, hasHeadTurned,
@@ -31,7 +31,7 @@ import {
 import {
 	trotting, flying, hovering, toBoopState, isFlyingUpOrDown, isFlyingDown, isSittingDown, isSittingUp, swinging,
 	standing, sitting, lying, swimming, isSwimmingState, swimmingToFlying, toKissState, drunkStanding, drunkSitting, walking, jumping, //isDrunk,
-} from './ponyStates';
+} from '../common/ponyStates';
 import { decodePonyInfo } from '../common/compressPony';
 import { defaultPonyState, defaultDrawPonyOptions, isStateEqual } from '../common/ponyHelpers';
 import {
@@ -181,22 +181,6 @@ export function canPonyStand<T>(pony: Pony, map: IMap<T>) {
 }
 export function canPonyFlyUp<T>(pony: Pony, map: IMap<T>) {
 	return !isPonyFlying(pony) && canPonyFly(pony, map) && !isFlyingUpOrDown(pony.animator.state);
-}
-
-export function getPonyChatHeight(pony: Pony) {
-	const baseHeight = 2;
-	const state = pony.ponyState;
-
-	if (pony.animator.state === trotting || pony.animator.state === walking) {
-		return baseHeight;
-	} else if (pony.animator.state === flying || pony.animator.state === hovering) {
-		return baseHeight - 16;
-	} else {
-		const frame = getPonyAnimationFrame(state.animation, state.animationFrame, defaultBodyFrame);
-		const animation = state.headAnimation || defaultHeadAnimation;
-		const headFrame = getPonyAnimationFrame(animation, state.headAnimationFrame, defaultHeadFrame);
-		return baseHeight + getHeadY(frame, headFrame);
-	}
 }
 
 export function updatePonyInfo<I>(pony: Pony, info: string | Uint8Array, map: IMap<I>, apply: () => void) {

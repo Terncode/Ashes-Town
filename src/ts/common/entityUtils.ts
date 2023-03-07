@@ -1,9 +1,9 @@
 import { sort } from 'timsort';
 import {
-	Entity, EntityState, BodyAnimation, Point, EntityFlags, IMap, Pony, Says, EntityPlayerState, WorldMap, TileType, PonyInfoBase, SpriteSetBase
+	Entity, EntityState, BodyAnimation, Point, EntityFlags, IMap, Pony, Says, EntityPlayerState, WorldMap, TileType, PonyInfoBase, SpriteSetBase, BodyAnimationFrame, HeadAnimationFrame
 } from './interfaces';
 import { hasFlag, distance, pushUniq, setFlag, includes, clamp, removeItemFast } from './utils';
-import { stand, sit, lie, fly, flyBug, swim, drunk, drunkSit } from './ponyAnimations';
+import { stand, sit, lie, fly, flyBug, swim, drunk, drunkSit, defaultBodyFrame, defaultHeadAnimation, defaultHeadFrame } from './ponyAnimations';
 import { toScreenX, toScreenY } from './positionUtils';
 import { releasePalette } from '../graphics/paletteManager';
 import { rect } from './rect';
@@ -18,6 +18,8 @@ import { symPalettePonyInfo } from './symbols';
 import { releasePalettes } from './ponyInfo';
 import { isEntityInBounds } from './bounds';
 import { getTile } from './tileUtils';
+import { trotting, walking, flying, hovering } from './ponyStates';
+import * as offsets from '../common/offsets';
 
 export function releasePalettePonyInfo(pony: Pony) {
 	if (pony[symPalettePonyInfo] !== undefined) {
@@ -365,4 +367,30 @@ export function addOrRemoveFromEntityList(list: Entity[], entity: Entity, had: b
 			removeItemFast(list, entity);
 		}
 	}
+}
+
+
+export function getPonyChatHeight(pony: Pony) {
+	const baseHeight = 2;
+	const state = pony.ponyState;
+
+	if (pony.animator.state === trotting || pony.animator.state === walking) {
+		return baseHeight;
+	} else if (pony.animator.state === flying || pony.animator.state === hovering) {
+		return baseHeight - 16;
+	} else {
+		const frame = getPonyAnimationFrame(state.animation, state.animationFrame, defaultBodyFrame);
+		const animation = state.headAnimation || defaultHeadAnimation;
+		const headFrame = getPonyAnimationFrame(animation, state.headAnimationFrame, defaultHeadFrame);
+		return baseHeight + getHeadY(frame, headFrame);
+	}
+}
+
+export function getHeadY(frame: BodyAnimationFrame, headFrame: HeadAnimationFrame): number {
+	const headOffset = offsets.headOffsets[frame.body];
+	return frame.bodyY + frame.headY + headFrame.headY + headOffset.y;
+}
+
+export function getPonyAnimationFrame<T>({ frames }: { frames: T[] }, frame: number, defaultFrame: T): T {
+	return frames.length > 0 ? frames[Math.max(0, frame) % frames.length] : defaultFrame;
 }

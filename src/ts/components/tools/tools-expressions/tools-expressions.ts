@@ -6,12 +6,12 @@ import { expressions } from '../../../common/expressions';
 import { createCanvas, disableImageSmoothing } from '../../../common/canvasUtils';
 import { ContextSpriteBatch } from '../../../graphics/contextSpriteBatch';
 import { RED } from '../../../common/colors';
-import { loadAndInitSpriteSheets } from '../../../client/spriteUtils';
 import { createBodyAnimation } from '../../../common/ponyAnimations';
 import { drawPony } from '../../../client/ponyDraw';
 import { faHome } from '../../../client/icons';
 import { paletteSpriteSheet } from '../../../generated/sprites';
 import { saveCanvas } from '../../../client/saveAs';
+import { loadAndInitSpriteSheets } from '../../../client/loadSprites';
 
 @Component({
 	selector: 'tools-expressions',

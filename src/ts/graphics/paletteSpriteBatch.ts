@@ -1,8 +1,8 @@
 import { Sprite, Palette, PaletteSpriteBatch as IPaletteSpriteBatch, Matrix2D, Batch } from '../common/interfaces';
 import { BaseSpriteBatch, getColorFloat } from './baseSpriteBatch';
 import { colorFromRGBA, colorToFloat } from '../common/color';
-import { createSprite } from '../client/spriteUtils';
 import { createPalette } from './paletteManager';
+import { createSprite } from '../common/spriteUtils';
 
 const defaultRectSprite = createSprite(0, 0, 1, 1, 0, 0, 3);
 

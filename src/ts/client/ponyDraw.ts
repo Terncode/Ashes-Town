@@ -23,6 +23,7 @@ import { createMat2D, identityMat2D, translateMat2D, copyMat2D, rotateMat2D, sca
 import { nightvisionAdmin } from '../common/entities';
 import { addRectSprite, rect } from '../common/rect';
 import { darkenForOutline } from '../common/color';
+import { getPonyAnimationFrame } from '../common/entityUtils';
 
 type Batch = PaletteSpriteBatch;
 type Info = Readonly<PalettePonyInfo>;
@@ -103,9 +104,6 @@ function atDef<T>(items: T[] | undefined, index: number, def: T): T {
 	return (items && items.length > 0 && index >= 0 && index < items.length) ? items[index | 0] : def;
 }
 
-export function getPonyAnimationFrame<T>({ frames }: { frames: T[] }, frame: number, defaultFrame: T): T {
-	return frames.length > 0 ? frames[Math.max(0, frame) % frames.length] : defaultFrame;
-}
 
 function getHeadXY(x: number, y: number, turned: boolean, frame: BodyAnimationFrame, headFrame: HeadAnimationFrame) {
 	const headOffset = at(offsets.headOffsets, frame.body)!;
@@ -145,10 +143,6 @@ export function createHeadTransform(
 	return headTransform;
 }
 
-export function getHeadY(frame: BodyAnimationFrame, headFrame: HeadAnimationFrame): number {
-	const headOffset = offsets.headOffsets[frame.body];
-	return frame.bodyY + frame.headY + headFrame.headY + headOffset.y;
-}
 
 const defaultShadow: BodyShadow = { frame: 0, offset: 0 };
 /*const hairOffsets = [

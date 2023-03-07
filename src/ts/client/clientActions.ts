@@ -28,6 +28,8 @@ import { decodeIntractableInterface } from '../common/encoders/interactableDecod
 import { decodeInventory } from '../common/encoders/inventoryDecoder';
 import { ClientActionsTemplate } from '../common/clientActionsTemplate';
 import { isPony } from '../common/entityUtils';
+import { toWorldX, toWorldY } from '../common/positionUtils';
+import { centerCameraOn } from '../common/camera';
 
 function findPonyById(map: WorldMap, id: number) {
 	const entity = findEntityById(map, id);
@@ -188,8 +190,13 @@ export class ClientActions extends ClientActionsTemplate {
 		const player = this.game.player;
 
 		if (player) {
+			const correctCam = Math.max(player.x, x) - Math.min(player.x, x) > toWorldX(this.game.camera.current.w)|| Math.max(player.y, y) - Math.min(player.y, y) > toWorldY(this.game.camera.current.h);
 			player.x = x;
 			player.y = y;
+			if (correctCam) {
+				centerCameraOn(this.game.camera.current, player);
+				this.game.animateCamera();
+			}
 			savePlayerPosition();
 		}
 

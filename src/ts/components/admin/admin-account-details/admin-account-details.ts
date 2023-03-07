@@ -20,7 +20,6 @@ import { INVENTORY_ROW_SIZE, MIN_ADULT_AGE, SECOND, SUPPORTED_INV_ROWS, Supporte
 import { InventoryItem, InventoryObject } from '../../../common/interfaces';
 import { emptyInventory, getInventoryItemById, inventoryItems, isOverStack, sortInventory } from '../../../common/inventory';
 import { getItemButton, getMaxDurability, toyButtonAction } from '../../../client/buttonActions';
-import { loadAndInitSpriteSheets } from '../../../client/spriteUtils';
 import { ReleaseMove } from '../../shared/inventory-item-slot/inventory-item-slot';
 import { customPrompt } from '../../../client/popups/prompt';
 import { BsModalService } from 'ngx-bootstrap/modal';
@@ -33,6 +32,7 @@ import { redrawActionButtons } from '../../../client/game';
 import { customAlert } from '../../../client/popups/alert';
 import { createSupporterChanges } from '../../../client/adminHtmlUtils';
 import { compareByName, getAge, getTranslationUrl, SupporterChange, supporterData } from '../../../common/adminUtils';
+import { loadAndInitSpriteSheets } from '../../../client/loadSprites';
 
 const defaultLimit = 15;
 const defaultDuplicatesLimit = 10;
@@ -135,7 +135,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 	inventories: CreateInventoryItem[] = [];
 	adminStorage: InventoryItem[][] = [];
 	showToys = false;
-	_invFilter = ''
+	_invFilter = '';
 	parties?: AccountParty[];
 	private id?: string;
 	private aroundMap = new Map<string, AroundEntry[]>();
@@ -264,7 +264,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 			this.ignores = [];
 			this.ignoredBy = [];
 		}
-	}
+	};
 	activateAdminStorage() {
 		const lower = this._invFilter.toLowerCase();
 		const inv: InventoryItem[] = [];
@@ -284,7 +284,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 	}
 	filterUpdate = debounce(() => {
 		this.activateAdminStorage();
-	}, 500)
+	}, 500);
 
 	refreshAround() {
 		const account = this.account;
@@ -715,7 +715,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 	}
 	highlighCharacter = (char: Character | undefined): boolean => {
 		return !!char && includes(this.ponyNames, char.name.toLowerCase());
-	}
+	};
 	clearSessions() {
 		if (this.account) {
 			this.clearingSessions = true;

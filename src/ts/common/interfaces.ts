@@ -481,6 +481,12 @@ export interface Camera extends Rect {
 	actualY: number;
 }
 
+export interface SmoothCamera {
+	current: Camera;
+	calc: Camera;
+	animator: Camera;
+}
+
 export interface Sprite {
 	x: number;
 	y: number;
@@ -924,10 +930,12 @@ export interface BrowserSettings {
 	disableAdvancedMobileHud?: boolean;
 	disableHouseToolsShortcuts?: boolean;
 
+
 	charRenderHeld?: boolean;
 
 	vibrate?: boolean;
 	vibrateIntensity?: number;
+	smoothCamera?: boolean;
 	timestamp?: '24' | '12';
 }
 

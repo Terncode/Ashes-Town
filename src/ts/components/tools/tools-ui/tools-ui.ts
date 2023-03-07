@@ -9,7 +9,6 @@ import { fromNow, setFlag, times } from '../../../common/utils';
 import { ChatLog } from '../../shared/chat-log/chat-log';
 import { randomString } from '../../../common/stringUtils';
 import { MessageType, Entity, EntityPlayerState, RoleState, ModAction } from '../../../common/interfaces';
-import { loadAndInitSpriteSheets } from '../../../client/spriteUtils';
 import { SettingsService } from '../../services/settingsService';
 import { faHome, faStar, faLock, faHeart } from '../../../client/icons';
 import { decompressPonyString } from '../../../common/compressPony';
@@ -23,6 +22,7 @@ import { ACTION_EXPRESSION_BG, updateActionColor } from '../../../common/colors'
 import { parseColor, colorToCSS, colorNames } from '../../../common/color';
 import { isHidden, isIgnored, isFriend } from '../../../common/entityUtils';
 import { initFeatureFlags } from '../../../client/clientUtils';
+import { loadAndInitSpriteSheets } from '../../../client/loadSprites';
 
 const offlinePonyInfo = decompressPonyString(OFFLINE_PONY, true);
 const offlinePonyPal = toPalette(offlinePonyInfo);

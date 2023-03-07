@@ -67,6 +67,11 @@ ng-template(#keybindingModal)
 						| {{getLang(lang.lBrightNight)}}
 				.form-group
 					custom-checkbox(
+						[(checked)]="smoothCamera"
+						[help]="getLang(lang.lSmoothCamHelp)")
+						| {{getLang(lang.lSmoothCam)}}
+				.form-group
+					custom-checkbox(
 						[(checked)]="browser.powerSaving"
 						[help]="getLang(lang.lPowerSavingHelp)")
 						| {{getLang(lang.lPowerSaving)}}

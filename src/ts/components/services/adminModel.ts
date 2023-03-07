@@ -20,7 +20,6 @@ import { decompressPonyString } from '../../common/compressPony';
 import { ModelSubscriber } from './modelSubscriber';
 import { hasRole } from '../../common/accountUtils';
 import * as moment from 'moment';
-import { loadAndInitSpriteSheets } from '../../client/spriteUtils';
 import { symPonyInfo } from '../../common/symbols';
 import { filter, Subject } from 'rxjs';
 import { NavigationEnd, Router } from '@angular/router';
@@ -29,7 +28,7 @@ import { customConfirm } from '../../client/popups/confirm';
 import { BsModalService } from 'ngx-bootstrap/modal';
 import { formatChat, formatEventDesc } from '../../client/adminHtmlUtils';
 import { isModTab, isModEvent, getId, parsePonies, banMessage, modEventTypes, reReferenceAndUpdateNMMEvent } from '../../common/adminUtils';
-
+import { loadAndInitSpriteSheets } from '../../client/loadSprites';
 
 let initializedSprites = false;
 
@@ -129,7 +128,7 @@ export class AdminModel {
 		console.error(error);
 		this.error = error.message;
 		return undefined;
-	}
+	};
 	private checkError = <T>(promise: Promise<T>) => promise.catch(this.handleError) as Promise<T | undefined>;
 	private running = true;
 	private initializedLive = false;
@@ -143,7 +142,7 @@ export class AdminModel {
 	private _isModTab = false;
 	private liveCollectionOptions: LiveCollectionOptions<NMMEvent>;
 	private fetchBoth = new Set<number>();
-	private fetchingEntities?: (() => void)
+	private fetchingEntities?: (() => void);
 	private pendingEntitiesFetches: ((entities: EntitiesMapping) => void)[] = [];
 
 	constructor(private sanitizer: DomSanitizer,

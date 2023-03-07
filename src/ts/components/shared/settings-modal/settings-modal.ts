@@ -270,6 +270,14 @@ export class SettingsModal implements OnInit, OnDestroy {
 		}
 		return '';
 	}
+	get smoothCamera() {
+		return !!this.browser.smoothCamera;
+	}
+	set smoothCamera(value: boolean) {
+		this.browser.smoothCamera = value;
+		this.game.animateCamera();
+	}
+
 	openKeybinds() {
 		this.modalRef = this.modalService.show(this.keybindingModal, { ignoreBackdropClick: false });
 	}

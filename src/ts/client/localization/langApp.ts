@@ -823,6 +823,7 @@ export const lCharName = DefinedLocalization.define({
 	ru: 'Введите имя персонажа'
 });
 
+
 export const lActivate = DefinedLocalization.define({
 	default: 'Activate',
 	ru: 'Активировать',
@@ -842,3 +843,18 @@ export const lDiscordMainRu = DefinedLocalization.define({
 	default: 'Ashes Town Russian Discord!',
 	//ru: '',
 });
+
+export const lMonthsName = [
+	DefinedLocalization.define({default: 'January', ru: 'Январь'}),
+	DefinedLocalization.define({default: 'February ', ru: 'Февраль '}),
+	DefinedLocalization.define({default: 'March', ru: 'Март'}),
+	DefinedLocalization.define({default: 'April', ru: 'Апрель'}),
+	DefinedLocalization.define({default: 'May', ru: 'Май'}),
+	DefinedLocalization.define({default: 'June', ru: 'Июнь'}),
+	DefinedLocalization.define({default: 'July', ru: 'Июль'}),
+	DefinedLocalization.define({default: 'August', ru: 'Август'}),
+	DefinedLocalization.define({default: 'September', ru: 'Сентябрь'}),
+	DefinedLocalization.define({default: 'October', ru: 'Октябрь'}),
+	DefinedLocalization.define({default: 'November', ru: 'Ноябрь'}),
+	DefinedLocalization.define({default: 'December', ru: 'Декабрь'}),
+];
