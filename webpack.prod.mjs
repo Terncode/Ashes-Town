@@ -77,7 +77,7 @@ export default (args = {}) =>
 						}
 					},
 					{
-						test: /(?:\.ngfactory\.js|\.ngstyle\.js|\.ts)$/,
+						test: /\.[jt]sx?$/,
 						use: [
 							{ loader: '@ngtools/webpack', options: { sourcemap: true, compilerOptions } },
 						],
@@ -104,12 +104,17 @@ export default (args = {}) =>
 				new AngularWebpackPlugin({ tsconfig, compilerOptions: {
 					angularCompilerOptions: {
 						entryModule: `src/ts/components/${entry}`,
-						enableIvy: false
 					}
 				 } }),
 				(script === 'bootstrap' && !args.analyze) ? new WrapperPlugin({ test: /\.js$/, header: analytics }) : undefined,
 				args.analyze ? new BundleAnalyzerPlugin({ analyzerMode: 'static' }) : undefined,
-				new webpack.DefinePlugin({ DEVELOPMENT: false, TOOLS, SERVER: false, BETA: !!args.beta, EXPERIMENTAL: !!args.experimental, TIMING: !!args.timing, TESTS: false }),
+				new webpack.DefinePlugin({
+					DEVELOPMENT: false, TOOLS, SERVER: false, BETA: !!args.beta,
+					EXPERIMENTAL: !!args.experimental, TIMING: !!args.timing, TESTS: false,
+					ngJitMode: false, // NOTE: Enable this if you need more detailed JIT compiler error
+					ngI18nClosureMode: false, // disables localization closure
+					ngDevMode: false, // Disable angular dev
+				}),
 				new webpack.IgnorePlugin({ resourceRegExp: /^\.\/locale$/, contextRegExp: /moment$/ }),
 			].filter(x => x),
 		}));
