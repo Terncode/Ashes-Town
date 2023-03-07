@@ -15,10 +15,6 @@ import { kickFromAllServers } from './admin';
 import { InventoryItem, InventoryObject } from '../../common/interfaces';
 import { convertToysToNewFormat } from '../toys';
 import { addOneItemToInventory, cloneInventory, emptyInventory } from '../../common/inventory';
-import { InventoriesHandler } from '../inventoriesHandler';
-import { addItemToInventory } from '../inventoryServerUtils';
-import { IClient } from '../serverInterfaces';
-import { INVENTORY_ROW_SIZE } from '../../common/constants';
 import { UpdateQuery } from 'mongoose';
 
 function mergeBan(a: number | undefined, b: number | undefined): number {
