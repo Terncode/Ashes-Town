@@ -1,26 +1,32 @@
-require('source-map-support').install();
+import 'source-map-support'
 
-const fs = require('fs');
-const path = require('path');
-const gulp = require('gulp');
-const _ = require('lodash');
-const gulpif = require('gulp-if');
-const rev = require('gulp-rev');
-const gulpSass = require('gulp-sass');
-const dartSass = require('sass');
-const shell = require('gulp-shell');
-const cssnano = require('gulp-cssnano');
-const imagemin = require('gulp-imagemin');
-const autoprefixer = require('gulp-autoprefixer');
-const liveServer = require('gulp-live-server');
-const sizereport = require('gulp-sizereport');
-const markdownTree = require('markdown-tree');
-const del = require('del');
-const mocha = require('gulp-spawn-mocha');
-const remapIstanbul = require('remap-istanbul/lib/gulpRemapIstanbul');
-const spawn = require('child_process').spawn;
-const argv = require('yargs').argv;
-const config = require('./config.json');
+import fs from 'fs';
+import path from 'path';
+import gulp from 'gulp';
+import _ from 'lodash';
+import gulpif from 'gulp-if';
+import rev from 'gulp-rev';
+import gulpSass from 'gulp-sass';
+import dartSass from 'sass';
+import shell from 'gulp-shell';
+import cssnano from 'gulp-cssnano';
+import imagemin from 'gulp-imagemin';
+import autoprefixer from 'gulp-autoprefixer';
+import liveServer from 'gulp-live-server';
+import sizereport from 'gulp-sizereport';
+import markdownTree from 'markdown-tree';
+import del from 'del';
+import mocha from 'gulp-spawn-mocha';
+//import remapIstanbul from 'remap-istanbul/lib/gulpRemapIstanbul';
+import childProcess from 'child_process';
+import yargs from 'yargs';
+
+const readJson = path => JSON.parse(fs.readFileSync(path, 'utf-8'))
+const config = readJson('./config.json');
+
+const spawn = childProcess.spawn;
+const argv = yargs().argv
+
 const stamp = Math.floor(Math.random() * 0xffffffff);
 const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-';
 const HASH = _.range(0, 10).map(() => chars[Math.floor(Math.random() * chars.length)]).join('');
@@ -91,7 +97,7 @@ const manifest = cb => {
 	//fs.writeFile('src/ts/generated/changelog.ts', JSON.stringify(json, null, 2), 'utf8', cb);
 };
 
-const sprites = () => Promise.resolve() // del(['tools/output/images/*'])
+const buildSprites = () => Promise.resolve() // del(['tools/output/images/*'])
 	.then(() => runAsync('node', ['src/scripts/tools/create-sprites.js']))
 	.then(() => gulp.src('tools/output/images/*')
 		.pipe(gulpif(!argv.fast, imagemin()))
@@ -133,7 +139,7 @@ const buildChangelog = (file, truncatedVersions) => {
 };
 
 
-const changelog = async cb => {
+const changelogTask = async cb => {
 	const changelogShowVersions = 3;
 	const changelogDir = path.join('src', 'ts', 'generated', 'changelog');
 	if (!fs.existsSync(changelogDir)) {
@@ -215,7 +221,23 @@ const icons = cb => {
 	const root1 = path.join('node_modules', '@fortawesome', 'free-solid-svg-icons');
 	const root2 = path.join('node_modules', '@fortawesome', 'free-brands-svg-icons');
 
-	const getIconCode = src => JSON.stringify(require(`./${src}`).definition);
+	const parseIcon = path => {
+		const faCode = fs.readFileSync(path, 'utf8');
+		const exports = {};
+
+		// polly filling require since we don't have that in ES module 
+		const fakeRequire = relative => {
+			const splitPath = path.split('/');
+			splitPath.pop();
+			const newPath = `${splitPath.join('/')}/${relative}.js`;
+			return parseIcon(newPath);
+		}
+		const fn = new Function('exports', 'require', faCode);
+		fn(exports, fakeRequire);
+		return exports
+	}
+
+	const getIconCode = src => JSON.stringify(parseIcon(`./${src}`).definition);
 	const iconsTs = readFile('src/ts/client/icons.ts');
 	const matched = _.uniq(iconsTs.match(/\bfa[A-Z]\S*\b/g));
 	const icons = matched.map(m => ({
@@ -318,8 +340,8 @@ const coverage = () => gulp.src(testScripts, { read: false })
 		},
 	}));
 
-const remap = () => gulp.src('coverage/coverage.json')
-	.pipe(remapIstanbul({ reports: { html: 'coverage-remapped' } }));
+// const remap = () => gulp.src('coverage/coverage.json')
+// 	.pipe(remapIstanbul({ reports: { html: 'coverage-remapped' } }));
 
 const size = () => gulp.src([
 	'build/assets/*.js',
@@ -329,7 +351,7 @@ const size = () => gulp.src([
 	'build/assets-admin/styles/*.css',
 ]).pipe(sizereport({ gzip: true, total: true }));
 
-const music = () => gulp.src(path.join(config.assetsPath, 'assets/music/*.wav'), { read: false })
+const musicTask = () => gulp.src(path.join(config.assetsPath, 'assets/music/*.wav'), { read: false })
 	.pipe(shell([
 		'ffmpeg -y -i "<%= file.path %>" -acodec libmp3lame "<%= out(file.path, ".mp3") %>"',
 		'ffmpeg -y -i "<%= file.path %>" -acodec libvorbis "<%= out(file.path, ".webm") %>"',
@@ -398,18 +420,18 @@ const webpackAdmin = npmScript('webpack-admin');
 const sw = npmScript('sw');
 
 const assets = gulp.series(assetsCopy, assetsRev);
-const common = gulp.series(manifest, hash, rollbar, changelog, icons, shaders, assets, sassTasks, seededRandomVars);
-const covRemap = gulp.series(coverage, remap);
+const common = gulp.series(manifest, hash, rollbar, changelogTask, icons, shaders, assets, sassTasks, seededRandomVars);
+//const covRemap = gulp.series(coverage, remap);
 
 const watch = cb => {
-	gulp.watch(['CHANGELOG.md'], changelog);
-	gulp.watch(['changelogs/*'], changelog);
+	gulp.watch(['CHANGELOG.md'], changelogTask);
+	gulp.watch(['changelogs/*'], changelogTask);
 	gulp.watch(['src/ts/client/icons.ts'], icons);
 	gulp.watch(['src/styles/**/*.scss'], sassTasks);
 	gulp.watch(['src/ts/graphics/shaders/*.glsl'], shaders);
 
 	if (argv.coverage || argv.tests) {
-		gulp.watch(['src/scripts/**/*.js'], { debounceDelay: 1000 }, argv.coverage ? covRemap : tests);
+		//gulp.watch(['src/scripts/**/*.js'], { debounceDelay: 1000 }, argv.coverage ? covRemap : tests);
 	}
 
 	cb();
@@ -417,16 +439,16 @@ const watch = cb => {
 
 const watchTools = cb => {
 	if (argv.sprites) {
-		// gulp.watch(['src/scripts/tools/**/*.js'], { debounceDelay: 1000 }, sprites);
-		gulp.watch(['src/ts/tools/trigger.txt'], sprites);
+		// gulp.watch(['src/scripts/tools/**/*.js'], { debounceDelay: 1000 }, buildSprites);
+		gulp.watch(['src/ts/tools/trigger.txt'], buildSprites);
 		gulp.watch(['assets/**/*'], { debounceDelay: 1000, readDelay: 1000 }, assets);
-		// gulp.watch([path.join(config.assetsPath, 'assets/**/*')], { debounceDelay: 1000, readDelay: 1000 }, sprites);
+		// gulp.watch([path.join(config.assetsPath, 'assets/**/*')], { debounceDelay: 1000, readDelay: 1000 }, buildSprites);
 	}
 
 	cb();
 };
 
-const watchTests = cb => {
+const watchTestsTask = cb => {
 	const task = argv.coverage ? covRemap : tests;
 	gulp.watch(['src/scripts/**/*.js', 'src/tests/**/*.txt', 'src/tests/**/*.png'], { debounceDelay: 1000 }, task);
 	cb();
@@ -445,20 +467,18 @@ const setProd = cb => {
 
 const empty = cb => cb();
 const tsTools = gulp.series(/*warnAboutTscBeingDumb,*/ npmScript('ts-tools'));
-const spritesTask = argv.sprites ? sprites : empty;
-const buildSprites = gulp.series(tsTools, sprites);
+const spritesTask = argv.sprites ? buildSprites : empty;
+const buildSpritesTask = gulp.series(tsTools, buildSprites);
 
-const build = gulp.series(clean, setProd, common, ts, webpackProd, sw, size);
-const admin = gulp.series(clearnAdmin, setProd, sassAdmin, ts, webpackAdmin);
-const dev = gulp.series(clean, spritesTask, common, gulp.parallel(serverDev, watch, watchTools));
+const buildTask = gulp.series(clean, setProd, common, ts, webpackProd, sw, size);
+const adminTask = gulp.series(clearnAdmin, setProd, sassAdmin, ts, webpackAdmin);
+const devTask = gulp.series(clean, spritesTask, common, gulp.parallel(serverDev, watch, watchTools));
 
-module.exports = {
-	music,
-	admin,
-	build,
-	dev,
-	sprites: buildSprites,
-	default: dev,
-	test: watchTests,
-	changelog,
-};
+export const music = musicTask;
+export const admin = adminTask;
+export const build = buildTask;
+export const dev = devTask;
+export const sprites = buildSpritesTask;
+export const test = watchTestsTask;
+export const changelog = changelogTask;
+export default devTask;
