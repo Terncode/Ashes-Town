@@ -78,7 +78,7 @@ export async function removeCharacter(service: AdminService, characterId: string
 	const name = character.name;
 	const account = character.account;
 	await kickFromAllServersByCharacter(characterId);
-	await character.remove();
+	await character.deleteOne();
 	await updateCharacterCount(character.account);
 	logRemovedCharacter(character);
 	service.ponies.removed(characterId);
@@ -87,7 +87,7 @@ export async function removeCharacter(service: AdminService, characterId: string
 
 async function removeCharacters(character: ICharacter[], accountId: string, removedDocument: RemovedDocument) {
 	await Bluebird.map(character, async c => {
-		await c.remove();
+		await c.deleteOne();
 		await removedDocument('ponies', c._id.toString());
 		logRemovedCharacter(c);
 	}, { concurrency: 4 });

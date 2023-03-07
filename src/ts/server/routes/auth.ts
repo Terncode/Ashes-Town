@@ -313,7 +313,15 @@ export function authRoutes(
 	}));
 
 	if (mockLogin) {
-		passport.use(new LocalStrategy((login, _pass, done) => Account.findById(login, done)));
+		passport.use(new LocalStrategy(async (login, _pass, done) => {
+			try {
+				const data = await Account.findById(login);
+				done(undefined, data);
+			} catch (error) {
+				done(error);
+			}
+
+		}));
 		app.get('/local', passport.authenticate('local', { successRedirect: '/', failureRedirect: '/failed-login' }));
 	}
 

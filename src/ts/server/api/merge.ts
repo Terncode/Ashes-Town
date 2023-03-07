@@ -180,19 +180,19 @@ async function merge(
 		Promise.all([
 			SupporterInvite.updateMany({ source: merge._id }, { source: account._id }).exec(),
 			SupporterInvite.updateMany({ target: merge._id }, { target: account._id }).exec(),
-		]).then(() => SupporterInvite.remove({ target: account._id, source: account._id }).exec()),
+		]).then(() => SupporterInvite.deleteMany({ target: account._id, source: account._id }).exec()),
 		Promise.all([
 			FriendRequest.updateMany({ source: merge._id }, { source: account._id }).exec(),
 			FriendRequest.updateMany({ target: merge._id }, { target: account._id }).exec(),
-		]).then(() => FriendRequest.remove({ target: account._id, source: account._id }).exec()),
+		]).then(() => FriendRequest.deleteMany({ target: account._id, source: account._id }).exec()),
 		Promise.all([
 			HideRequest.updateMany({ source: merge._id }, { source: account._id }).exec(),
 			HideRequest.updateMany({ target: merge._id }, { target: account._id }).exec(),
-		]).then(() => HideRequest.remove({ target: account._id, source: account._id }).exec()),
+		]).then(() => HideRequest.deleteMany({ target: account._id, source: account._id }).exec()),
 	]);
 
 	await removeDuplicateFriendRequests(id);
-	await merge.remove();
+	await merge.deleteOne();
 	await kickFromAllServers(withId);
 	await removedDocument('accounts', withId);
 	await updateCharacterCount(id);
@@ -218,7 +218,7 @@ async function removeDuplicateFriendRequests(id: string) {
 	}
 
 	if (removeRequests.length) {
-		await FriendRequest.remove({ _id: { $in: removeRequests } }).exec();
+		await FriendRequest.deleteMany({ _id: { $in: removeRequests } }).exec();
 	}
 }
 

@@ -9,7 +9,7 @@ import * as expressSession from 'express-session';
 import * as serveFavicon from 'serve-favicon';
 import * as Rollbar from 'rollbar';
 import { Passport } from 'passport';
-import * as connectMongo from 'connect-mongo';
+import * as MongoStore from 'connect-mongo';
 import * as express from 'express';
 import { WebSocketServer } from '@clusterws/cws';
 //import { WebSocketServer } from 'clusterws-uws';
@@ -70,12 +70,11 @@ function getServiceWorker() {
 
 let userIndexRef: {render?: (req: express.Request, res: express.Response) => void } = {};
 
-mongoose.connect(config.db, {
+const clientP = mongoose.connect(config.db, {
 	//reconnectTries: Number.MAX_VALUE,
-});
+}).then(m => m.connection.getClient());
 
 const passport = new Passport();
-const MongoStore = connectMongo(expressSession);
 const app = express();
 const production = app.get('env') === 'production';
 const maxAge = production ? YEAR : 0;
@@ -163,8 +162,14 @@ app.use(require('cookie-parser')());
 
 if (args.login || args.admin) {
 	passport.serializeUser<string>((account: any, done) => done(null, account._id.toString()));
-	passport.deserializeUser<string>((id, done) =>
-		Account.findById(id, (err: any, a: any) => done(err, a && !isBanned(a) ? a : false)));
+	passport.deserializeUser<string>(async (id, done) => {
+		try {
+			const account = await Account.findById(id).exec();
+			done(undefined, account && !isBanned(account) ? account : false);
+		} catch (error) {
+			done(error);
+		}
+	});
 }
 
 const ignore = [
@@ -198,7 +203,7 @@ const createSession = () => expressSession({
 	cookie: {
 		maxAge: WEEK * 2,
 	},
-	store: new MongoStore({ mongooseConnection: mongoose.connection }),
+	store: new MongoStore({ client: clientP }),
 });
 
 const statsPath = pathTo('logs', `stats-${server.id}.csv`);
