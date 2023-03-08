@@ -1,5 +1,5 @@
 import { BinaryWriter, createBinaryWriter, getWriterBuffer, writeUint16, writeUint32, writeUint8, writeUint8Array } from 'ag-sockets';
-import { encodeString } from 'ag-sockets/dist/utf8';
+import { encodeString } from '../binaryUtils';
 import {
 	DetailedTrade, IntractableInterface, IntractableInterfaceType, PickableIntractableInterface,
 	TradeIntractableInterface, PlayerTradeIntractableInterface, WarpIntractableInterface, WarpPoint,

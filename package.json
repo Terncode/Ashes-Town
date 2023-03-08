@@ -108,7 +108,7 @@
     "@typescript-eslint/eslint-plugin": "^5.54.1",
     "@typescript-eslint/parser": "^5.54.1",
     "ag-psd": "^15.0.5",
-    "ag-sockets": "^4.7.0",
+    "ag-sockets": "^10.3.0",
     "angular2-template-loader": "^0.6.2",
     "babel-loader": "^9.1.2",
     "base64-js": "^1.5.1",
