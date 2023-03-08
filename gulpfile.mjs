@@ -1,4 +1,4 @@
-import 'source-map-support'
+import 'source-map-support';
 
 import fs from 'fs';
 import path from 'path';
@@ -15,7 +15,7 @@ import autoprefixer from 'gulp-autoprefixer';
 import liveServer from 'gulp-live-server';
 import sizereport from 'gulp-sizereport';
 import markdownTree from 'markdown-tree';
-import del from 'del';
+import { deleteAsync } from 'del';
 import mocha from 'gulp-spawn-mocha';
 //import remapIstanbul from 'remap-istanbul/lib/gulpRemapIstanbul';
 import childProcess from 'child_process';
@@ -61,13 +61,13 @@ const npmScript = (name, args = []) => {
 	return func;
 };
 
-const clean = () => del([
+const clean = () => deleteAsync([
 	'build/*',
 	'temp/*',
 	'!temp/.gitignore',
 ]);
 
-const clearnAdmin = () => del([
+const clearnAdmin = () => deleteAsync([
 	'build/assets-admin',
 ]);
 
