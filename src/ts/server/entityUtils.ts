@@ -234,7 +234,6 @@ export function pushRemoveEntityToClient(client: IClient, entity: ServerEntity) 
 
 export function pushUpdateTileToClient(client: IClient, x: number, y: number, type: TileType) {
 	const writer = client.updateQueue;
-	const offset = writer.offset;
 
 	while (true) {
 		try {
@@ -244,7 +243,7 @@ export function pushUpdateTileToClient(client: IClient, x: number, y: number, ty
 			writeUint8(writer, type);
 			break;
 		} catch (e) {
-			resizePreserveWriter(e as Error, writer, offset);
+			resizePreserveWriter(e as Error, writer);
 		}
 	}
 }
