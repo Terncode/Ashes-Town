@@ -21,11 +21,11 @@ import mocha from 'gulp-spawn-mocha';
 import childProcess from 'child_process';
 import yargs from 'yargs';
 
-const readJson = path => JSON.parse(fs.readFileSync(path, 'utf-8'))
+const readJson = path => JSON.parse(fs.readFileSync(path, 'utf-8'));
 const config = readJson('./config.json');
 
 const spawn = childProcess.spawn;
-const argv = yargs().argv
+const argv = yargs().argv;
 
 const stamp = Math.floor(Math.random() * 0xffffffff);
 const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-';
@@ -225,17 +225,17 @@ const icons = cb => {
 		const faCode = fs.readFileSync(path, 'utf8');
 		const exports = {};
 
-		// polly filling require since we don't have that in ES module 
+		// polly filling require since we don't have that in ES module
 		const fakeRequire = relative => {
 			const splitPath = path.split('/');
 			splitPath.pop();
 			const newPath = `${splitPath.join('/')}/${relative}.js`;
 			return parseIcon(newPath);
-		}
+		};
 		const fn = new Function('exports', 'require', faCode);
 		fn(exports, fakeRequire);
-		return exports
-	}
+		return exports;
+	};
 
 	const getIconCode = src => JSON.stringify(parseIcon(`./${src}`).definition);
 	const iconsTs = readFile('src/ts/client/icons.ts');
@@ -449,7 +449,7 @@ const watchTools = cb => {
 };
 
 const watchTestsTask = cb => {
-	const task = argv.coverage ? covRemap : tests;
+	//const task = argv.coverage ? covRemap : tests;
 	gulp.watch(['src/scripts/**/*.js', 'src/tests/**/*.txt', 'src/tests/**/*.png'], { debounceDelay: 1000 }, task);
 	cb();
 };
