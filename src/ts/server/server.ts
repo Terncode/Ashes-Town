@@ -62,9 +62,22 @@ import { World } from './world';
 
 function getServiceWorker() {
 	try {
-		return fs.readFileSync(pathTo('build', 'sw.min.js'));
+		const endpointAndContent: [string, Buffer][] = [];
+		const workboxFiles = fs.readdirSync(pathTo('build')).filter(s => s.startsWith('workbox'));
+		const read = (file: string): [string, Buffer] => [file, fs.readFileSync(pathTo('build', file))];
+		for (const workboxFile of workboxFiles) {
+			if (workboxFile.endsWith('.map')) {
+				if ((DEVELOPMENT || !!args.local)) {
+					endpointAndContent.push(read(workboxFile));
+				}
+			} else {
+				endpointAndContent.push(read(workboxFile));
+			}
+		}
+		endpointAndContent.push(['sw.js', fs.readFileSync(pathTo('build', 'sw.js'))]);
+		return endpointAndContent;
 	} catch {
-		return '';
+		return null;
 	}
 }
 
@@ -137,11 +150,13 @@ app.use(morgan('dev', { skip: (_, res) => res.statusCode < 500 || res.statusCode
 const serviceWorker = getServiceWorker();
 
 if (serviceWorker) {
-	app.get('/sw.js', (_, res) => {
-		res.setHeader('Content-Type', 'application/javascript');
-		res.setHeader('Cache-Control', 'public, max-age=0');
-		res.send(serviceWorker);
-	});
+	for (const [endpoint, buffer] of serviceWorker) {
+		app.get(`/${endpoint}`, (_, res) => {
+			res.setHeader('Content-Type', 'application/javascript');
+			res.setHeader('Cache-Control', 'public, max-age=0');
+			res.send(buffer);
+		});
+	}
 } else {
 	app.get('/sw.js', notFound);
 }
