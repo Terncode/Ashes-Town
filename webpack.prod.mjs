@@ -25,18 +25,22 @@ const analytics = config.analytics ? `
 ` : ``;
 
 const compilerOptions = r('./tsconfig-aot.json').compilerOptions;
-const compilerOptionsES = r('./tsconfig-aot-es.json').compilerOptions;
+//const compilerOptionsES = r('./tsconfig-aot-es.json').compilerOptions;
 
 const scripts = [
-	['bootloader', 'ts/bootloader', 'assets', compilerOptions, 'tsconfig-aot.json', 5, false],
+	['bootloader', 'ts/bootloader', 'assets', compilerOptions, 'tsconfig-bootloader.json', 5, false],
 	['bootstrap', 'app/app.module#AppModule', 'assets', compilerOptions, 'tsconfig-aot.json', 5, false],
-	// ['bootstrap-es', 'app/app.module#AppModule', 'assets', compilerOptionsES, 'tsconfig-aot-es.json', 7, false],
-	['bootstrap-admin', 'admin/admin.module#AdminAppModule', 'assets-admin', compilerOptions, 'tsconfig-aot.json', 5, true],
-	['bootstrap-tools', 'tools/tools.module#ToolsAppModule', 'assets', compilerOptions, 'tsconfig-aot.json', 5, true],
+	//// ['bootstrap-es', 'app/app.module#AppModule', 'assets', compilerOptionsES, 'tsconfig-aot-es.json', 7, false],
+	['bootstrap-admin', 'admin/admin.module#AdminAppModule', 'assets-admin', compilerOptions, 'tsconfig-aot-admin.json', 5, true],
 ];
 
+const toolsScrips =	['bootstrap-tools', 'tools/tools.module#ToolsAppModule', 'assets', compilerOptions, 'tsconfig-aot-admin.json', 5, true];
+const max = Math.max(...([...scripts, toolsScrips].map(e => e[0].length)));
 function getScripts(args) {
-	const { analyze, main, admin } = args;
+	const { analyze, main, admin, tools, beta } = args;
+	if (tools || beta) {
+		return [...scripts, toolsScrips];
+	}
 
 	if (analyze || main) {
 		return [scripts[0]];
@@ -78,9 +82,12 @@ export default (args = {}) =>
 					},
 					{
 						test: /\.[jt]sx?$/,
-						use: [
-							{ loader: '@ngtools/webpack', options: { sourcemap: true, compilerOptions } },
-						],
+						use: [{
+							loader: '@ngtools/webpack', options: {
+								sourcemap: true,
+							 	compilerOptions,
+							}
+						}],
 					},
 				],
 			},
@@ -101,11 +108,14 @@ export default (args = {}) =>
 				],
 			},
 			plugins: [
-				new AngularWebpackPlugin({ tsconfig, compilerOptions: {
-					angularCompilerOptions: {
-						entryModule: `src/ts/components/${entry}`,
-					}
-				 } }),
+				new AngularWebpackPlugin({
+					tsconfig,
+					compilerOptions: {
+						angularCompilerOptions: {
+							entryModule: `src/ts/components/${entry}`,
+						},
+				 }
+				}),
 				(script === 'bootstrap' && !args.analyze) ? new WrapperPlugin({ test: /\.js$/, header: analytics }) : undefined,
 				args.analyze ? new BundleAnalyzerPlugin({ analyzerMode: 'static' }) : undefined,
 				new webpack.DefinePlugin({
@@ -116,5 +126,15 @@ export default (args = {}) =>
 					ngDevMode: false, // Disable angular dev
 				}),
 				new webpack.IgnorePlugin({ resourceRegExp: /^\.\/locale$/, contextRegExp: /moment$/ }),
+				new webpack.ProgressPlugin({
+					handler: (percentage, message, ...args) => {
+					  const fullMsg = `${args.join(' ')} ${message}`.trim();
+					  const p = Math.floor(percentage * 100).toString();
+					  const emp = ' '.repeat(3 - p.length);
+					  const l = script.length;
+					  const emp2 = ' '.repeat(max - l);
+					  console.log(`[${p}%]${emp}[${script}] ${emp2} | ${fullMsg}`);
+					},
+				  }),
 			].filter(x => x),
 		}));
