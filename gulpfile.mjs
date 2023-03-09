@@ -16,7 +16,7 @@ import liveServer from 'gulp-live-server';
 import sizereport from 'gulp-sizereport';
 import markdownTree from 'markdown-tree';
 import { deleteAsync } from 'del';
-import mocha from 'gulp-spawn-mocha';
+//import mocha from 'gulp-spawn-mocha';
 //import remapIstanbul from 'remap-istanbul/lib/gulpRemapIstanbul';
 import childProcess from 'child_process';
 import yargs from 'yargs';
@@ -34,10 +34,10 @@ const sass = gulpSass(dartSass);
 
 let development = true;
 
-function swallowError(e) {
-	console.log(e.message);
-	this.emit('end');
-}
+// function swallowError(e) {
+// 	console.log(e.message);
+// 	this.emit('end');
+// }
 
 const runAsync = (command, args) => new Promise((resolve, reject) => {
 	const proc = spawn(command, args, { shell: true	})
@@ -71,31 +71,31 @@ const clearnAdmin = () => deleteAsync([
 	'build/assets-admin',
 ]);
 
-const manifest = cb => {
-	const json = {
-		name: config.title,
-		short_name: config.title,
-		start_url: '/',
-		scope: '/',
-		theme_color: '#5be16b',
-		background_color: '#5be16b',
-		display: 'standalone',
-		icons: [
-			{
-				src: '/android-chrome-192x192.png',
-				sizes: '192x192',
-				type: 'image/png'
-			},
-			{
-				src: '/android-chrome-512x512.png',
-				sizes: '512x512',
-				type: 'image/png'
-			}
-		]
-	};
-	cb();
-	//fs.writeFile('src/ts/generated/changelog.ts', JSON.stringify(json, null, 2), 'utf8', cb);
-};
+// const manifest = cb => {
+// 	const json = {
+// 		name: config.title,
+// 		short_name: config.title,
+// 		start_url: '/',
+// 		scope: '/',
+// 		theme_color: '#5be16b',
+// 		background_color: '#5be16b',
+// 		display: 'standalone',
+// 		icons: [
+// 			{
+// 				src: '/android-chrome-192x192.png',
+// 				sizes: '192x192',
+// 				type: 'image/png'
+// 			},
+// 			{
+// 				src: '/android-chrome-512x512.png',
+// 				sizes: '512x512',
+// 				type: 'image/png'
+// 			}
+// 		]
+// 	};
+// 	cb();
+// 	//fs.writeFile('src/ts/generated/changelog.ts', JSON.stringify(json, null, 2), 'utf8', cb);
+// };
 
 const buildSprites = () => Promise.resolve() // del(['tools/output/images/*'])
 	.then(() => runAsync('node', ['src/scripts/tools/create-sprites.js']))
@@ -319,26 +319,26 @@ const sassTools = buildSass('tools', 'src/styles/style-tools.scss', 'build/asset
 const sassAdmin = buildSass('admin', 'src/styles/style-admin.scss', 'build/assets-admin');
 const sassTasks = gulp.series(sassMain, sassInline, sassTools, sassAdmin);
 
-const testScripts = ['src/scripts/tests/**/*.js'];
+//const testScripts = ['src/scripts/tests/**/*.js'];
 const ts = npmScript('ts');
 
-const tests = () => gulp.src(testScripts, { read: false })
-	.pipe(mocha({
-		exit: true,
-		reporter: 'progress',
-		timeout: 10000,
-	}))
-	.on('error', swallowError);
+// const tests = () => gulp.src(testScripts, { read: false })
+// 	.pipe(mocha({
+// 		exit: true,
+// 		reporter: 'progress',
+// 		timeout: 10000,
+// 	}))
+// 	.on('error', swallowError);
 
-const coverage = () => gulp.src(testScripts, { read: false })
-	.pipe(mocha({
-		exit: true,
-		reporter: 'progress',
-		timeout: 10000,
-		istanbul: {
-			print: 'none',
-		},
-	}));
+// const coverage = () => gulp.src(testScripts, { read: false })
+// 	.pipe(mocha({
+// 		exit: true,
+// 		reporter: 'progress',
+// 		timeout: 10000,
+// 		istanbul: {
+// 			print: 'none',
+// 		},
+// 	}));
 
 // const remap = () => gulp.src('coverage/coverage.json')
 // 	.pipe(remapIstanbul({ reports: { html: 'coverage-remapped' } }));
@@ -420,7 +420,7 @@ const webpackAdmin = npmScript('webpack-admin');
 const sw = npmScript('sw');
 
 const assets = gulp.series(assetsCopy, assetsRev);
-const common = gulp.series(manifest, hash, rollbar, changelogTask, icons, shaders, assets, sassTasks, seededRandomVars);
+const common = gulp.series(/*manifest,*/ hash, rollbar, changelogTask, icons, shaders, assets, sassTasks, seededRandomVars);
 //const covRemap = gulp.series(coverage, remap);
 
 const watch = cb => {
@@ -448,11 +448,11 @@ const watchTools = cb => {
 	cb();
 };
 
-const watchTestsTask = cb => {
-	//const task = argv.coverage ? covRemap : tests;
-	gulp.watch(['src/scripts/**/*.js', 'src/tests/**/*.txt', 'src/tests/**/*.png'], { debounceDelay: 1000 }, task);
-	cb();
-};
+// const watchTestsTask = cb => {
+// 	//const task = argv.coverage ? covRemap : tests;
+// 	gulp.watch(['src/scripts/**/*.js', 'src/tests/**/*.txt', 'src/tests/**/*.png'], { debounceDelay: 1000 }, task);
+// 	cb();
+// };
 
 const setProd = cb => {
 	development = false;
@@ -473,6 +473,6 @@ export const admin = adminTask;
 export const build = buildTask;
 export const dev = devTask;
 export const sprites = buildSpritesTask;
-export const test = watchTestsTask;
+//export const test = watchTestsTask;
 export const changelog = changelogTask;
 export default devTask;
