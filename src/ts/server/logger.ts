@@ -1,6 +1,6 @@
 
 import { console, dailyfile } from 'tracer';
-import chalk from 'chalk';
+import * as chalk from 'chalk';
 import { ChatType, isPublicChat } from '../common/interfaces';
 import { AuditLogAction, IClient } from './serverInterfaces';
 import { getChatPrefix } from './commands';

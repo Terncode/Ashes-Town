@@ -1,5 +1,5 @@
 import * as moment from 'moment';
-import chalk from 'chalk';
+import * as chalk from 'chalk';
 import { IClient } from './serverInterfaces';
 import { decodeMovement, dirToVector, flagsToSpeed, isMovingRight } from '../common/movementUtils';
 import { setPonyState, isSittingState, isLyingState, isDrunk, isDrunkSittingState } from '../common/entityUtils';
