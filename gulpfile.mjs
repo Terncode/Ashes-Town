@@ -14,12 +14,12 @@ import imagemin from 'gulp-imagemin';
 import autoprefixer from 'gulp-autoprefixer';
 import liveServer from 'gulp-live-server';
 import sizereport from 'gulp-sizereport';
-import markdownTree from 'markdown-tree';
 import { deleteAsync } from 'del';
 //import mocha from 'gulp-spawn-mocha';
 //import remapIstanbul from 'remap-istanbul/lib/gulpRemapIstanbul';
 import childProcess from 'child_process';
 import yargs from 'yargs';
+import { marked } from 'marked';
 
 const readJson = path => JSON.parse(fs.readFileSync(path, 'utf-8'));
 const config = readJson('./config.json');
@@ -105,20 +105,38 @@ const buildSprites = () => Promise.resolve() // del(['tools/output/images/*'])
 
 
 const buildChangelog = (file, truncatedVersions) => {
+	if (config.nochangelog) {
+		return { changelog: [], truncatedChangelog: [] }
+	}
 	const changelogRead = readFile(file);
-	const tree = markdownTree(changelogRead);
-	const changelog = config.nochangelog ? [] : tree.children.map(c => {
+	const tree = marked.lexer(changelogRead);
+	const build = [];
+	let current;
+	for (const token of tree) {
+		if (token.type === 'heading') {
+			if (current) {
+				build.push((current));
+			}
+			current = {};
+			current.text = token.text;
+		} else if (token.type === 'list') {
+			current.tokens = token.items.map(i => i.text);
+		}
+	}
+	if (current) {
+		build.push((current));
+	}
+
+	const changelog = build.map(c => {
 		const split = c.text.split(' ').filter(e => e);
 		return {
 			version: split.find(v => (/[\w\.]*/.test(v)) || c.text).trim(),
 			date: split.find(d => (/\w{1,2}-\w{1,2}-\w{2,4}/g.test(d)))?.trim(),
 			changes: c.tokens
-				.map(t => t.text)
 				.filter(x => x)
 				.map(x => x.replace(/^\[test\]/, '<span class="badge badge-secondary">test</span>')),
 		};
 	});
-
 	const truncatedChangelog = [];
 
 	let leaveMajor = true;
@@ -135,7 +153,7 @@ const buildChangelog = (file, truncatedVersions) => {
 		}
 	}
 
-	return { changelog, truncatedChangelog};
+	return { changelog, truncatedChangelog };
 };
 
 
@@ -160,7 +178,6 @@ const changelogTask = async cb => {
 	};
 
 	fs.writeFileSync('src/ts/generated/changelog/default.json', JSON.stringify(originalChangelog), 'utf8');
-
 	const localisedChangelogs = fs.readdirSync(path.join('changelogs'));
 
 	for (const file of localisedChangelogs) {
