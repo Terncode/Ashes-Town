@@ -817,7 +817,8 @@ export class PonyTownGame implements Game {
 			} 
 			
 			window.addEventListener('resize', () => {
-				this.resized = false;
+				this.resized = true;
+				this.resizedCamera = true;
 				this.resizeCamera();
 				this.animateCamera();
 				DEVELOPMENT && log(`resized ${window.innerHeight} (${window.scrollY})`);
@@ -856,6 +857,8 @@ export class PonyTownGame implements Game {
 		//this.audio.initMusicTrack(this.season, this.holiday, this[symGameMap].type, this[symGameMap].state.weather);
 		//this.audio.playOrSwitchToRandomTrackAll();
 		clearItemCache();
+		this.resizeCamera();
+		this.animateCamera();
 	}
 	togglePixelRatio() {
 		pixelRatioEnabled = !pixelRatioEnabled;
