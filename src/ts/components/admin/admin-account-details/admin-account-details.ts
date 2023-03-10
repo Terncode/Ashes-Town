@@ -18,7 +18,7 @@ import { CreateInventoryItem, Subscription, ToyButtonAction } from '../../../com
 import { showTextInNewTab } from '../../../client/htmlUtils';
 import { INVENTORY_ROW_SIZE, MIN_ADULT_AGE, SECOND, SUPPORTED_INV_ROWS, SupporterTier } from '../../../common/constants';
 import { InventoryItem, InventoryObject } from '../../../common/interfaces';
-import { emptyInventory, getInventoryItemById, inventoryItems, isOverStack, sortInventory } from '../../../common/inventory';
+import { emptyInventory, getInventoryItemById, inventoryItems, isOverStack, sortInventory, stringifyInventory, stringifyItems } from '../../../common/inventory';
 import { getItemButton, getMaxDurability, toyButtonAction } from '../../../client/buttonActions';
 import { ReleaseMove } from '../../shared/inventory-item-slot/inventory-item-slot';
 import { customPrompt } from '../../../client/popups/prompt';
@@ -1039,19 +1039,4 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 		const lvl = this.account && supporterData(this.account);
 		return isNullUndefined(lvl) ? 'none' : lvl;
 	}
-}
-
-function stringifyItems(items: (InventoryItem | null)[]) {
-	const itemStrings: string[] = [];
-	for (let i = 0; i < items.length; i++) {
-		if (items[i]) {
-			itemStrings.push(`[${items[i]!.id}(${items[i]!.quantity}${items[i]!.damage ? `${items[i]!.damage}` : ''})]`);
-		} else {
-			itemStrings.push(`[]`);
-		}
-	}
-	return `[${itemStrings.join(',')}]`;
-}
-function stringifyInventory(inventory: InventoryObject) {
-	return stringifyItems(inventory.items);
 }
