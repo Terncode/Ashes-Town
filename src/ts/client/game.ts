@@ -817,7 +817,9 @@ export class PonyTownGame implements Game {
 			} 
 			
 			window.addEventListener('resize', () => {
-				this.resized = true;
+				this.resized = false;
+				this.resizeCamera();
+				this.animateCamera();
 				DEVELOPMENT && log(`resized ${window.innerHeight} (${window.scrollY})`);
 			});
 
@@ -1916,9 +1918,9 @@ export class PonyTownGame implements Game {
 			canvas.style.width = `${w / ratio}px`;
 			canvas.style.height = `${h / ratio}px`;
 			this.lastCanvasRatio = ratio;
-			this.resized = false;
 			DEVELOPMENT && log(`scrollY: ${window.scrollY}`);
 		}
+		this.resized = false;
 	}
 	private initializeFrameBuffers(
 		{ gl, frameBuffer, frameBuffer2 }: WebGL, width: number, height: number, useDepthBuffer: boolean
