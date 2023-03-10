@@ -69,6 +69,7 @@ import { PlayerTradeService } from './services/playerTradeService';
 import { ClientsMapper } from './serverUtils';
 import { WeatherController } from './controllers';
 import { lUpdateNotif1 } from '../common/localization/langCommon';
+import { stringifyInventory } from '../common/inventory';
 
 import { saySystem } from './chat';
 
@@ -831,7 +832,7 @@ export class World {
 		client.inventory.sync();
 		client.actionParam(-1, Action.MoneyUpdate, client.money.get());
 		if (this.getSettings().verboseLogging) {
-			client.reporter.systemLog(`Join inventory: ${JSON.stringify(client.inventory.get())}`);
+			client.reporter.systemLog(`Join inventory: ${stringifyInventory(client.inventory.get())}`);
 		}
 
 		if (BETA) {
@@ -930,7 +931,7 @@ export class World {
 		const friends = findAllOnlineFriends(this, client);
 
 		if (this.getSettings().verboseLogging) {
-			client.reporter.systemLog(`Leave inventory: ${JSON.stringify(client.inventory.get())}`);
+			client.reporter.systemLog(`Leave inventory: ${stringifyInventory(client.inventory.get())}`);
 		}
 
 		if (!client.accountSettings.hidden) {

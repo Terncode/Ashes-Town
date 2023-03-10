@@ -256,6 +256,23 @@ export function emptyInventory(size = getInventorySlotsCount()): InventoryObject
 	};
 }
 
+export function stringifyItems(items: (InventoryItem | null)[]) {
+	const itemStrings: string[] = [];
+	for (let i = 0; i < items.length; i++) {
+		if (items[i]) {
+			itemStrings.push(`[${items[i]!.id}(${items[i]!.quantity}${items[i]!.damage ? `${items[i]!.damage}` : ''})]`);
+		} else {
+			itemStrings.push(`[]`);
+		}
+	}
+	return `[${itemStrings.join(',')}]`;
+}
+
+export function stringifyInventory(inventory: InventoryObject) {
+	return stringifyItems(inventory.items);
+}
+
+
 //Returns true if item has been added to inventory otherwise it returns false becurse inventory it's full
 export function addOneItemToInventory(inventoryItem: InventoryItem, inventory: InventoryObject, inventorySize: number): boolean {
 	const createInventoryItem = getInventoryItemById(inventoryItem.id);
