@@ -148,12 +148,6 @@ export class AdminApp {
 	get renderModUI() {
 		return isModTab(this.router);
 	}
-	get switchBtnText() {
-		return this.renderModUI ? 'Mods' : 'Admin';
-	}
-	get switchNavigate() {
-		return this.renderModUI ? 'admin' : 'mods';
-	}
 	goToSettings() {
 		this.router.navigate(['admin', 'user-settings']);
 	}

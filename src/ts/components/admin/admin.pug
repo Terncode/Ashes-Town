@@ -1,6 +1,8 @@
 .container-fluid
 	.d-flex
-		a.switch-btn.m-2([routerLink]="switchNavigate") {{ switchBtnText }}
+		.btn-group.mt-2
+			a.btn.switch-btn([class.active]="!renderModUI" [routerLink]="'admin'") Admin
+			a.btn.switch-btn([class.active]="renderModUI" [routerLink]="'mods'") Mods
 
 		.menu-bar.d-flex.flex-wrap.flex-row.m-2.w-100.navbar-nav.justify-content-end
 				ng-template([ngIf]="!renderModUI")
