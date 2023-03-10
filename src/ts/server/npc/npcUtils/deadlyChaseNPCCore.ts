@@ -273,12 +273,12 @@ export class DeadlyChaseNPCCore implements AI {
 		const entity = entities.pony(x, y) as NPC;
 		entity.flags |= EntityFlags.NPC;
 		entity.encryptedInfoSafe = encryptInfo(info);
-		entity.options = { npc: true, hold: this.selectedWeapon.type, ...options};
+		entity.options = { npc: true, hold: this.selectedWeapon.entityType, ...options};
 		if (expression) {
 			entity.options.expr = encodeExpression(expression);
 		}
 		setEntityName(entity, name);
-		holdItem(entity, this.selectedWeapon.type);
+		holdItem(entity, this.selectedWeapon.entityType);
 		setTimeout(() => this.remove(spawnEntity), START_TIME * 0.5);
 		if (dialog) {
 			if (dialog.speech) {
