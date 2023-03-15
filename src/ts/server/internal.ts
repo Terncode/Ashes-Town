@@ -88,7 +88,19 @@ export function createApi<T extends {}>(host: string, url: string, apiToken: str
 					method: 'POST',
 					body: JSON.stringify({ method: key, args }),
 					headers: { 'api-token': apiToken, 'Content-Type': 'application/json' },
-				}).then(res => res.json())),
+				}).then(res => {
+					const contentType = res.headers.get('content-type') || res.headers.get('Content-Type') || '';
+					if (contentType.includes('application/json')) {
+						return res.text().then(res => {
+							try {
+								return JSON.parse(res);
+							} catch {
+								return res || null;
+							}
+						});
+					}
+					return res.text();
+				})),
 	});
 }
 
