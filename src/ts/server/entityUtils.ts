@@ -180,10 +180,11 @@ export function isOverflowError(e: Error) {
 	return e instanceof RangeError || /DataView/.test(e.message);
 }
 
-function resizePreserveWriter(error: Error, writer: BinaryWriter) {
+function resizePreserveWriter(error: Error, writer: BinaryWriter, offset: number) {
 	if (isOverflowError(error)) {
 		resizeWriterWithData(writer);
-		//DEVELOPMENT && console.log(`resize writer to ${writer.view.byteLength} (${error.message})`);
+		writer.offset = offset;
+		// DEVELOPMENT && console.log(`resize writer to ${writer.view.byteLength} (${error.message})`);
 	} else {
 		throw error;
 	}
@@ -191,6 +192,7 @@ function resizePreserveWriter(error: Error, writer: BinaryWriter) {
 
 export function pushAddEntityToClient(client: IClient, entity: ServerEntity) {
 	const writer = client.updateQueue;
+	const offset = writer.offset;
 
 	while (true) {
 		try {
@@ -198,7 +200,7 @@ export function pushAddEntityToClient(client: IClient, entity: ServerEntity) {
 			writeOneEntity(writer, entity, client);
 			break;
 		} catch (e) {
-			resizePreserveWriter(e as Error, writer);
+			resizePreserveWriter(e as Error, writer, offset);
 		}
 	}
 }
@@ -206,6 +208,7 @@ export function pushAddEntityToClient(client: IClient, entity: ServerEntity) {
 export function pushUpdateEntityToClient(client: IClient, update: EntityUpdateBase) {
 	const writer = client.updateQueue;
 	const { entity, flags, x = 0, y = 0, vx = 0, vy = 0, options, action = 0, playerState = 0, health = 0 } = update;
+	const offset = writer.offset;
 
 	while (true) {
 		try {
@@ -213,13 +216,14 @@ export function pushUpdateEntityToClient(client: IClient, update: EntityUpdateBa
 			writeOneUpdate(writer, entity, flags, x, y, vx, vy, options, action, playerState, health);
 			break;
 		} catch (e) {
-			resizePreserveWriter(e as Error, writer);
+			resizePreserveWriter(e as Error, writer, offset);
 		}
 	}
 }
 
 export function pushRemoveEntityToClient(client: IClient, entity: ServerEntity) {
 	const writer = client.updateQueue;
+	const offset = writer.offset;
 
 	while (true) {
 		try {
@@ -227,13 +231,14 @@ export function pushRemoveEntityToClient(client: IClient, entity: ServerEntity) 
 			writeUint32(writer, entity.id);
 			break;
 		} catch (e) {
-			resizePreserveWriter(e as Error, writer);
+			resizePreserveWriter(e as Error, writer, offset);
 		}
 	}
 }
 
 export function pushUpdateTileToClient(client: IClient, x: number, y: number, type: TileType) {
 	const writer = client.updateQueue;
+	const offset = writer.offset;
 
 	while (true) {
 		try {
@@ -243,7 +248,7 @@ export function pushUpdateTileToClient(client: IClient, x: number, y: number, ty
 			writeUint8(writer, type);
 			break;
 		} catch (e) {
-			resizePreserveWriter(e as Error, writer);
+			resizePreserveWriter(e as Error, writer, offset);
 		}
 	}
 }
