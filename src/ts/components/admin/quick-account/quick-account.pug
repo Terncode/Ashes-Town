@@ -1,0 +1,8 @@
+.btn-group.flex-column.my-2()
+	span.text-small Quick account access
+	input.acc-input.form-control.mr-2.d-sm-inline-block(
+		minlength="24"
+		maxlength="24"
+		type="search"
+		placeholder="Account id"
+		(keyup)="onAccountIdChange($event)")

@@ -1,0 +1,16 @@
+:host {
+    display: inline-block;
+}
+
+input {
+    border: none;
+    outline: none;
+    font-size: 16px;
+    display: inline;
+    height: 30px;
+    padding: 2px 4px;
+}
+
+.input-box{
+    width: fit-content;
+}

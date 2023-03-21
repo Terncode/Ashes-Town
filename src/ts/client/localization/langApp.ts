@@ -823,6 +823,11 @@ export const lCharName = DefinedLocalization.define({
 	ru: 'Введите имя персонажа'
 });
 
+export const lActivate = DefinedLocalization.define({
+	default: 'Activate',
+	ru: 'Активировать',
+});
+
 export const lMonthsName = [
 	DefinedLocalization.define({default: 'January', ru: 'Январь'}),
 	DefinedLocalization.define({default: 'February ', ru: 'Февраль '}),

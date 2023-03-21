@@ -9,7 +9,7 @@ import {
 	OAuthProvider, EntitiesEditorInfo, FriendData, PalettePonyInfo, HiddenPlayer, RoleState
 } from '../../common/interfaces';
 import { createDefaultPony, syncLockedPonyInfo, mockPaletteManager } from '../../common/ponyInfo';
-import { removeById, observableToPromise, delay, computeFriendsCRC, parseISODate, createValidBirthDate, attachDebugMethod, findById, isErrorAlike } from '../../common/utils';
+import { removeById, observableToPromise, delay, computeFriendsCRC, parseISODate, createValidBirthDate, attachDebugMethod, findById, isErrorAlike, isNullUndefined } from '../../common/utils';
 import { getModState, getSupporterInviteLimit, getCharacterLimit } from '../../common/accountUtils';
 import {
 	NAME_ERROR, ACCESS_ERROR, CHARACTER_SAVING_ERROR, NOT_AUTHENTICATED_ERROR, OFFLINE_ERROR, PROTECTION_ERROR
@@ -90,7 +90,7 @@ export function createDefaultPonyObject(): PonyObject {
 export function getPonyTag(pony: PonyObject, account: AccountData | undefined) {
 	if (account) {
 		const tag = canUseTag(account, pony.tag || '') ? pony.tag : undefined;
-		return (!tag && account.supporter?.actualLevel && !pony.hideSupport) ? `sup${account.supporter.actualLevel}` : tag;
+		return (!tag && !isNullUndefined(account.supporter) && !pony.hideSupport) ? `sup${account.supporter!}` : tag;
 	} else {
 		return undefined;
 	}

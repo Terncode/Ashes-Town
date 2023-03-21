@@ -33,8 +33,6 @@ ng-template(#duplicatesPopover)
 			button.btn.btn-sm.btn-default.ml-1((click)="openModal()" title="Delete events")
 				fa-icon.mr-1([icon]="clockIcon" size="lg")
 				| Delete events
-		button.btn.btn-sm.btn-default.ml-1((click)="showChat()" title="Show chatlog")
-			fa-icon.mr-1([icon]="commentsIcon" size="lg")
 
 	pagination(
 		[totalItems]="filtered.length" [itemsPerPage]="itemsPerPage" [maxSize]="15" [(ngModel)]="currentPage"

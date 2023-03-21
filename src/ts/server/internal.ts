@@ -1,7 +1,7 @@
 import * as request from 'request-promise';
 import { noop, flatMap, uniq } from 'lodash';
 import {
-	InternalGameServerState, ServerStatus, InternalLoginApi, InternalLoginServerState, InternalApi, HidingStats
+	InternalGameServerState, ServerStatus, InternalLoginApi, InternalLoginServerState, InternalApi, HidingStats, CharacterStateEx, AccountParty
 } from '../common/adminInterfaces';
 import { isMod } from '../common/accountUtils';
 import { findById, flatten, delay } from '../common/utils';
@@ -22,6 +22,7 @@ import { InventoriesHandler } from './inventoriesHandler';
 export const serverStatus: ServerStatus = {
 	diskSpace: '',
 	memoryUsage: '',
+	cpuUsage: '',
 	certificateExpiration: '',
 };
 
@@ -138,8 +139,25 @@ export async function accountChanged(accountId: string) {
 		await mapGameServers(s => {
 			s.api.accountChanged(accountId).catch(noop);
 		});
+	}
+}
+
+export async function characterStateChanged(accountId: string, characterId: string, state: Partial<CharacterStateEx>) {
+	if (args.login || args.admin) {
+		await mapGameServers(s => {
+			s.api.characterStateUpdate(accountId, characterId, state).catch(noop);
+		});
 	} else {
 		await accountChangedHandler(accountId);
+	}
+}
+
+
+export async function accountHidesChanged(accountId: string, hideId: string) {
+	if (args.login || args.admin) {
+		await mapGameServers(s => {
+			s.api.accountHidesChanged(accountId, hideId).catch(noop);
+		});
 	}
 }
 
@@ -159,6 +177,11 @@ export async function getClientData(accountId: string) {
 export async function accountAround(accountId: string) {
 	const users = await mapGameServers(s => s.api.accountAround(accountId).catch(() => []));
 	return flatten(users).sort((a, b) => a.distance - b.distance).slice(0, 10);
+}
+
+export async function accountParty(accountId: string) {
+	const parties = await mapGameServers(s => s.api.accountParty(accountId).catch(() => []));
+	return parties.filter(p => p) as AccountParty[];
 }
 
 export async function accountHidden(accountId: string): Promise<HidingStats> {

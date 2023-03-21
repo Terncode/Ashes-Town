@@ -224,6 +224,11 @@ export class ClientActions extends ClientActionsTemplate {
 			case Action.FriendsCRC:
 				this.game.nextFriendsCRC = 0;
 				break;
+			case Action.SupportUpdate:
+				if (this.model.account) {
+					this.model.account.supporter = param;
+				}
+				break;
 			case Action.MoneyUpdate:
 				this.game.money = param;
 				this.game.onMoneyUpdate.next(this.game.money);

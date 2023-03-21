@@ -9,7 +9,7 @@ import { Account, IAccount, Origin, IOrigin } from '../db';
 import { limit, auth as authRequest, wrap } from '../requestUtils';
 import { CreateAccountOptions, findOrCreateAccount, SuspiciousCheckers, getAccountAlertMessage, isDiscordAccountNew, logYoungDiscordAccount } from '../accountUtils';
 import { createFromRequest, createReporter } from '../reporter';
-import { logger, logServer, system } from '../logger';
+import { logger, logServer, logSystem } from '../logger';
 import { providers, getProfile } from '../oauth';
 import { accountChanged, RemovedDocument } from '../internal';
 import { UserError, isUserError, reportUserError } from '../userError';
@@ -274,7 +274,7 @@ export function authRoutes(
 			const auth = await findOrCreateAuth(profile, mergeAccount, createAccountOptions);
 			const account = await findOrCreateAccount(auth, profile, createAccountOptions);
 			const { ip, userAgent } = createAccountOptions;
-			system(account._id, `signed-in with "${auth.name}" [${auth._id}] [${ip}] [${userAgent}]`);
+			logSystem(account._id, `signed-in with "${auth.name}" [${auth._id}] [${ip}] [${userAgent}]`);
 			return account;
 		}
 

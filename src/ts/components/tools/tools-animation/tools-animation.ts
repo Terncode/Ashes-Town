@@ -32,6 +32,8 @@ import { decompressPonyString } from '../../../common/compressPony';
 import { saveCanvas } from '../../../client/saveAs';
 import { loadAndInitSpriteSheets } from '../../../client/loadSprites';
 import { createEyeSprite } from '../../../common/spriteUtils';
+import { customConfirm } from '../../../client/popups/confirm';
+import { BsModalService } from 'ngx-bootstrap/modal';
 
 const ponyWidth = 80;
 const ponyHeight = 80;
@@ -150,6 +152,7 @@ export class ToolsAnimation implements OnInit, OnDestroy {
 		private http: HttpClient,
 		private route: ActivatedRoute,
 		private storage: StorageService,
+		private bsModalService: BsModalService,
 		frameService: FrameService
 	) {
 		this.mode = storage.getItem('tools-animation-mode') as AnimationMode || 'body';
@@ -330,10 +333,10 @@ export class ToolsAnimation implements OnInit, OnDestroy {
 		animations.push(animation);
 		this.selectAnimation(animation);
 	}
-	removeAnimation() {
+	async removeAnimation() {
 		const animations = this.animations;
 
-		if (animations.length && confirm('are you sure ?')) {
+		if (animations.length && await customConfirm(this.bsModalService, 'Are you sure that you want to remove animation?')) {
 			removeItem(animations, this.animation);
 			this.selectAnimation(animations[0]);
 		}
@@ -375,10 +378,10 @@ export class ToolsAnimation implements OnInit, OnDestroy {
 		this.update();
 		this.frame++;
 	}
-	removeFrame() {
+	async removeFrame() {
 		const frames = this.frames;
 
-		if (frames.length && confirm('are you sure ?')) {
+		if (frames.length && (await customConfirm(this.bsModalService, 'Are you sure that you want to remove frame?'))) {
 			frames.splice(this.frame, 1);
 			this.update();
 			this.frame = Math.min(this.frame, frames.length - 1);

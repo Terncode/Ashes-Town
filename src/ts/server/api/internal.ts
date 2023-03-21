@@ -1,5 +1,5 @@
 import {
-	GameServerState, AccountStatus, ServerConfig, InternalApi, ServerLiveSettings, Stats, StatsTable, ClientData, TruncatedClient, ClientsMapperData
+	GameServerState, AccountStatus, ServerConfig, InternalApi, ServerLiveSettings, Stats, StatsTable, ClientData, TruncatedClient, ClientsMapperData, CharacterStateEx
 } from '../../common/adminInterfaces';
 import { isBanned, supporterData } from '../../common/adminUtils';
 import { IClient, TokenService, GetSettings } from '../serverInterfaces';
@@ -7,7 +7,7 @@ import {
 	ICharacter, IAccount, FindAccountSafe, FindAuth, FindCharacterSafe, findAccountSafe, findCharacterSafe,
 	findAuth, HasActiveSupporterInvites, hasActiveSupporterInvites
 } from '../db';
-import { World, findClientsAroundAccountId, findClientByAccountId } from '../world';
+import { World, findClientsAroundAccountId, findClientByAccountId, getClientPartyMembers } from '../world';
 import { HidingService, saveHidingData } from '../services/hiding';
 import { meetsRequirement } from '../../common/accountUtils';
 import { StatsTracker } from '../stats';
@@ -18,11 +18,13 @@ import { formatDuration, invalidEnum } from '../../common/utils';
 import { timingEntries, setTimingEnabled } from '../timing';
 import { toPairs, groupBy } from 'lodash';
 import { getSizeOfMap } from '../serverMap';
-import { teleportTo } from '../playerUtils';
+import { holdItem, teleportTo, unholdItem } from '../playerUtils';
 import { getWorldPerfStats } from '../worldPerfStats';
 import { InventoryObject } from '../../common/interfaces';
 import { encodeInventory } from '../../common/encoders/inventoryEncoder';
 import { ClientsMapper } from '../serverUtils';
+import { entityNameMap } from '../../common/entities';
+import { holdToy, unholdToy } from '../toysServer';
 
 export const createAccountChanged =
 	(world: World, tokens: TokenService, findAccount: FindAccountSafe) =>
@@ -35,6 +37,18 @@ export const createAccountChanged =
 			}
 		};
 
+
+export const createAccountHidesChanged =
+		(world: World, hideService: HidingService) =>
+			async (accountId: string, hideId: string) => {
+				const accountClient = world.activeClients.getClientByAccountId(accountId);
+				const hideClient = world.activeClients.getClientByAccountId(hideId);
+				if (accountClient && hideClient) {
+					hideService.unhide(accountClient, hideClient);
+					hideService.unhide(hideClient, accountClient);
+				}
+			};
+
 export const createAccountMerged =
 	(hiding: HidingService) =>
 		async (accountId: string, mergedId: string) =>
@@ -44,6 +58,8 @@ function toAccountStatus(client: IClient | undefined, server: ServerConfig): Acc
 	return client ? {
 		online: true,
 		character: client.characterName,
+		characterId: client.characterId,
+		characterHold: client.pony.options?.hold,
 		server: server.id,
 		supportsLetAndConst: client.supportsLetAndConst,
 		map: client.map.id || '-',
@@ -65,6 +81,70 @@ export const createAccountAround =
 	(world: World) =>
 		async (accountId: string) =>
 			findClientsAroundAccountId(world, accountId);
+
+export const createAccountParty =
+	(world: World) =>
+		async (accountId: string) =>
+			getClientPartyMembers(world, accountId);
+
+export const createCharacterStateUpdate =
+ (world: World) =>
+ 	async (accountId: string, characterId: string, state: Partial<CharacterStateEx>) => {
+ 		const serverId = state.server;
+ 		if (!serverId) {
+ 			return;
+ 		}
+ 		const updateClientCharacter = (client: IClient) => {
+ 			if (client.characterId === characterId) {
+ 				const characterState = client.character.state;
+ 				if (characterState) {
+ 					const serverState = characterState![serverId];
+ 					if (serverState) {
+ 						if ('toy' in state) {
+ 							serverState.toy = state.toy;
+ 						}
+ 						if ('hold' in state) {
+ 							serverState.hold = state.hold;
+ 						}
+ 					}
+ 				}
+ 			}
+ 		};
+ 		if (world.server.id === serverId) {
+ 			const onlineClient = world.activeClients.getClientByCharacterId(accountId, characterId);
+ 			const clientOffline = world.offlineClients.getClientByCharacterId(accountId, characterId);
+ 			const queueClient = world.joinQueue.getClientByCharacterId(accountId, characterId);
+ 			if (clientOffline) {
+ 				updateClientCharacter(clientOffline);
+ 			}
+ 			if (queueClient) {
+ 				updateClientCharacter(queueClient);
+ 			}
+
+ 			if (onlineClient) {
+ 				updateClientCharacter(onlineClient);
+ 				const pony = onlineClient.pony;
+ 				if ('hold' in state) {
+ 					if (state.hold) {
+ 						const entity = entityNameMap.get(state.hold);
+ 						if (entity) {
+ 							holdItem(pony, entity);
+ 						}
+ 					} else {
+ 						unholdItem(pony);
+ 					}
+ 				}
+ 				if ('toy' in state) {
+ 					if (state.toy) {
+ 						holdToy(pony,state.toy);
+ 					} else {
+ 						unholdToy(pony);
+ 					}
+ 				}
+ 			}
+ 		}
+ 	};
+
 
 export const createHiddenStats =
 	(hiding: HidingService) =>
@@ -344,6 +424,8 @@ export function createInternalApi(
 		accountMerged: createAccountMerged(hiding),
 		accountStatus: createAccountStatus(world, server),
 		accountAround: createAccountAround(world),
+		accountParty: createAccountParty(world),
+		characterStateUpdate: createCharacterStateUpdate(world),
 		getClientData: createGetClientData(world),
 		notifyUpdate: createNotifyUpdate(world, liveSettings),
 		cancelUpdate: createCancelUpdate(liveSettings),
@@ -354,7 +436,7 @@ export function createInternalApi(
 		setTimingEnabled: async (isEnabled: boolean) => setTimingEnabled(isEnabled),
 		getWorldPerfStats: async () => getWorldPerfStats(),
 		teleportTo: createTeleportTo(world),
-
+		accountHidesChanged: createAccountHidesChanged(world, hiding),
 		// temporarily
 		internalsExpose: async (selfCorrectActive, selfCorrectOffline, selfJoinQueue) => {
 			const truncateClient = (client: IClient): TruncatedClient => {

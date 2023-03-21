@@ -4,7 +4,7 @@ import { createFromRequest } from '../reporter';
 import { createSavePony, createRemovePony } from '../api/pony';
 import { findAuth, findCharacter, characterCount, createCharacter, removeCharacter, IAccount } from '../db';
 import { updateCharacterCount } from '../accountUtils';
-import { system } from '../logger';
+import { logSystem } from '../logger';
 import { kickFromAllServersByCharacter } from '../api/admin';
 import { createIsSuspiciousName, createIsSuspiciousPony } from '../../common/security';
 import { Settings, ServerConfig } from '../../common/adminInterfaces';
@@ -20,7 +20,7 @@ export default function (server: ServerConfig, settings: Settings, removedDocume
 	const isSuspiciousPony = createIsSuspiciousPony(settings);
 
 	const savePonyHandler = createSavePony(
-		findCharacter, findAuth, characterCount, updateCharacterCount, createCharacter, system,
+		findCharacter, findAuth, characterCount, updateCharacterCount, createCharacter, logSystem,
 		isSuspiciousName, isSuspiciousPony);
 
 	const removePonyHandler = createRemovePony(

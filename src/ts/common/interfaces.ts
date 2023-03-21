@@ -13,6 +13,12 @@ export interface Dict<T> {
 	[key: string]: T;
 }
 
+export interface SupporterDict<T> {
+	default: T;
+	[Level: number]: T;
+}
+
+
 export const enum Season {
 	Summer = 1,
 	Autumn = 2,
@@ -959,7 +965,6 @@ export interface AccountDataExtra {
 	sites?: SocialSite[];
 	ponies?: PonyObject[];
 	supporterInvited?: boolean;
-	editor?: EntitiesEditorInfo;
 	alert?: string;
 }
 
@@ -1091,18 +1096,12 @@ export interface AccountData extends AccountDataExtra {
 	birthyear?: number;
 	settings: AccountSettings;
 	characterCount: number;
-	supporter?: SupporterData;
+	supporter?: number;
 	roles?: string[] | undefined;
 	check?: any;
 	flags: AccountDataFlags;
 	warningAlert?: string;
 }
-
-export interface SupporterData {
-	level: SupporterTierFlags;
-	actualLevel: number;
-}
-
 
 export interface InventoryObject {
 	items: (InventoryItem | null)[];
@@ -1717,6 +1716,7 @@ export const enum Action {
 	MoveEntity,
 	MoneyUpdate,
 	Freeze,
+	SupportUpdate,
 	KickReason
 }
 export enum HistoryActionResult {
@@ -2644,13 +2644,6 @@ export interface WeatherHandler {
 	transition?: number;
 }
 
-export interface MapLimits {
-	base: number;
-	supporter1: number;
-	supporter2: number;
-	supporter3: number;
-}
-
 export enum RoleState {
 	None = 0,
 	Op,
@@ -2670,7 +2663,7 @@ export interface LeftToggleSubscription {
 	toggled: boolean;
 }
 
-export const enum SupporterTierFlags {
+export const enum SupporterLevel {
 	None = 0,
 	Supporter0 = 1,
 	Supporter1 = 2,

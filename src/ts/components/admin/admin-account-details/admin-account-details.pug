@@ -41,12 +41,22 @@ div(*ngIf="account")
 								| unset
 							button.dropdown-item(*ngFor="let age of ages" (click)="setAge(age)")
 								| set to #[b {{age}}]yo
+							button.dropdown-item((click)="customAge()") Custom
 
 			.d-flex.justify-content-between.align-items-start
 				h5 Inventory
 		
-				button.btn.btn-xs.btn-default.ml-1((click)="fetchInventory()" title="Fetch account inventory")
-					fa-icon([icon]="syncIcon" [fixedWidth]="true")
+				.btn-groups
+					button.btn.btn-xs.btn-default.ml-1(*ngIf="inventory" (click)="sortInventory()" title="Sort inventory")
+						fa-icon([icon]="sortIcon" [fixedWidth]="true")
+					button.btn.btn-xs.btn-default.ml-1(*ngIf="inventory" (click)="removeEmptySlot()" title="Remove slot")
+						fa-icon([icon]="minusIcon" [fixedWidth]="true")
+					button.btn.btn-xs.btn-default.ml-1(*ngIf="inventory" (click)="addSlot()" title="Add slot")
+						fa-icon([icon]="plusIcon" [fixedWidth]="true")
+					button.btn.btn-xs.btn-default.ml-1(*ngIf="inventory" (click)="clearInventory()" title="Clear inventory")
+						fa-icon([icon]="clearInvIcon" [fixedWidth]="true")
+					button.btn.btn-xs.btn-default.ml-1((click)="fetchInventory()" title="Fetch account inventory")
+						fa-icon([icon]="syncIcon" [fixedWidth]="true")
 			.mb-2(*ngIf="inventory")
 				.border.border-success.overflow.b-2.m-2
 					h3.m-2 {{account.name}} Inventory
@@ -81,6 +91,7 @@ div(*ngIf="account")
 				button.btn.btn-success.btn-sm.m-1(*ngIf="!adminStorage.length" (click)="activateAdminStorage()") Open infinity storage
 				.border.border-warning.overflow.b-2.m-2(*ngIf="adminStorage.length")
 					h3.m-2 Infinity storage
+					input.form-control.form-control-sm.ml-2.inv-search(type="text" [(ngModel)]="invFilter" placeholder="Item filter")
 					.d-flex.m-2(*ngFor="let row of adminStorage; index as rowIndex; ")
 						inventory-item-slot.inv-slot(
 							*ngFor="let item of row; index as i; "
@@ -92,21 +103,32 @@ div(*ngIf="account")
 			.d-flex.justify-content-between.align-items-start
 				h5 Counters
 				div
+					button.btn.btn-xs.btn-default.ml-1((click)="addCounter()" title="Add counter")
+						fa-icon([icon]="plusIcon" [fixedWidth]="true")
 					button.btn.btn-xs.btn-default.ml-1((click)="refreshDetails()" title="Refresh account details")
 						fa-icon([icon]="syncIcon" [fixedWidth]="true")
 			.mb-2
 				div(*ngFor="let counter of counters")
-					span.text-muted {{counter.key}}:
-	
-					input.form-control.form-control-sm.admin-search(*ngIf="counter.key !== 'toys'" type="number" [(ngModel)]="counter.value")
-					span.ml-1(*ngIf="counter.key === 'toys'") {{counter.value}}
-					button.btn.btn-xs.btn-default.ml-1(*ngIf="counter.key !== 'toys'" (click)="decrementCounter(counter)")
-						fa-icon([icon]="minusIcon")
-					button.btn.btn-xs.btn-default.ml-1(*ngIf="counter.key !== 'toys'" (click)="incrementCounter(counter)")
-						fa-icon([icon]="plusIcon")
-					button.btn.btn-xs.btn-default.ml-1(*ngIf="counter.key !== 'toys'" (click)="setCounter(counter)")
-						| set
-
+					span.text-muted.d-inline.mr-2 {{ counter.key }}:
+						smart-number-input([(value)]="counter.value" min="0" max="2147483647" integer="true")
+						button.btn.btn-sm.btn-default.ml-2((click)="setCounter(counter)")
+							| set
+			div 
+				span.text-muted.mr-2 toys:
+					button.btn.btn-xs.btn-default.ml-2((click)="toggleToys()")
+						| {{ showToys ? "Hide toys" : "Show toys" }}
+					div.toy-flex-box(*ngIf="showToys")
+						div.m-1(*ngFor="let toy of toys")
+							.abs
+								fa-icon.lock-icon([icon]="getIcon(toy)" [fixedWidth]="true")
+							action-button( 
+							[tooltip]="toy.name" 
+							[action]="toy.action"
+							[ngStyle]="getToyStyle(toy)"
+							(click)="toggleUnlockToy(toy)"
+							)
+					button.btn.btn-xs.btn-default.m-2(*ngIf="showToys" (click)="updateToys()") Update toys
+		
 			.d-flex.justify-content-between.align-items-start
 				h5 Status
 				div
@@ -197,7 +219,8 @@ div(*ngIf="account")
 						td
 							time-field.mr-2([time]="l.date")
 							span.text-muted ({{l.date | date:'MMM d'}})
-
+			div
+				.m2 #[b Level]: {{ supporterLevel }}
 			h5 Ban log #[span.text-muted ({{banLog?.length || 0}})]
 			table.table.table-sm(*ngIf="banLog?.length")
 				thead
@@ -208,7 +231,6 @@ div(*ngIf="account")
 					tr(*ngFor="let l of banLog")
 						td {{l.message}}
 						td: time-field([time]="l.date")
-
 		.col-md-5
 			//- auths
 			.d-flex.justify-content-between.align-items-start
@@ -345,6 +367,20 @@ div(*ngIf="account")
 						fa-icon([icon]="commentIcon" [fixedWidth]="true")
 
 			hr
+			
+			//- party
+			.d-flex.justify-content-between.align-items-start
+				h5 Party #[span.text-muted ({{parties ? sumPartyMembers(parties) : '?'}})]
+				button.btn.btn-xs.btn-default((click)="refreshParty()" title="Refresh party")
+					fa-icon([icon]="syncIcon" [fixedWidth]="true")
+
+			.mb-2
+				div(*ngFor="let party of parties")
+					span Party ID: #[span.text-muted {{party.partyId}}]
+					.mb-1.d-flex.align-items-center()
+						admin-account-list([account]="account" [list]="party.members")
+
+			hr
 
 			//- friends
 			.d-flex.justify-content-between.align-items-start
@@ -353,12 +389,7 @@ div(*ngIf="account")
 					fa-icon([icon]="syncIcon" [fixedWidth]="true")
 
 			.mb-2
-				.mb-1.d-flex.align-items-center(*ngFor="let a of friends | slice:0:friendsLimit")
-					account-info-remote([accountId]="a")
-					button.btn.btn-xs.btn-default.ml-1((click)="removeFriend(a)" title="Remove friend")
-						fa-icon([icon]="trashIcon")
-				a.text-muted(*ngIf="friends && friends.length > friendsLimit" (click)="friendsLimit = 9999999")
-					| more ...
+				admin-account-list([account]="account" [list]="friends" [icon]="unfriendIcon" btnTitle="Unfriend" (btnClick)="removeFriend($event)")
 
 			//- supporter invites
 			//- h5 Supporter invites #[span.text-muted ({{invites?.length || 0}})]
@@ -378,8 +409,7 @@ div(*ngIf="account")
 					h5 Force hidden #[span.text-muted ({{account.hides.length}})]
 
 				.mb-2
-					.mb-1.d-flex.align-items-center(*ngFor="let a of account.hides")
-						account-info-remote([accountId]="a")
+					admin-account-list([account]="account" [list]="account.hides" (update)="fetchHidden()")
 
 				hr
 
@@ -390,34 +420,24 @@ div(*ngIf="account")
 					fa-icon([icon]="syncIcon" [fixedWidth]="true")
 
 			.mb-2
-				.mb-1.d-flex.align-items-center(*ngFor="let a of hiddenBy | slice:0:hiddenByLimit")
-					account-info-remote([accountId]="a")
-				a.text-muted(*ngIf="hiddenBy && hiddenBy.length > hiddenByLimit" (click)="hiddenByLimit = 9999999")
-					| more ...
+				admin-account-list([account]="account" [list]="hiddenBy" [icon]="unhideIcon" btnTitle="Unhide" (btnClick)="unhide($event)")
 
-			h5 Hides users #[span.text-muted ({{hidden ? hidden.length : '?'}})]
+				h5 Hides users #[span.text-muted ({{hidden ? hidden.length : '?'}})]
 			.mb-2
-				.mb-1.d-flex.align-items-center(*ngFor="let a of hidden | slice:0:hiddenLimit")
-					account-info-remote([accountId]="a")
-				a.text-muted(*ngIf="hidden && hidden.length > hiddenLimit" (click)="hiddenLimit = 9999999")
-					| more ...
+				admin-account-list([account]="account" [list]="hidden" [icon]="unhideIcon" btnTitle="Unhide" (btnClick)="unhide($event)")
 
 			//- hides (perma)
 			.d-flex.justify-content-between.align-items-start
 				h5 Perma hidden by #[span.text-muted ({{permaHiddenBy ? permaHiddenBy.length : '?'}})]
 
 			.mb-2
-				.mb-1.d-flex.align-items-center(*ngFor="let a of permaHiddenBy | slice:0:permaHiddenByLimit")
-					account-info-remote([accountId]="a")
-				a.text-muted(*ngIf="permaHiddenBy && permaHiddenBy.length > permaHiddenByLimit" (click)="permaHiddenByLimit = 9999999")
-					| more ...
+				admin-account-list([account]="account" [list]="permaHiddenBy" [icon]="unhideIcon" btnTitle="Unhide" (btnClick)="unhide($event)")
+			
 
-			h5 Perma hides users #[span.text-muted ({{permaHidden ? permaHidden.length : '?'}})]
+				h5 Perma hides users #[span.text-muted ({{permaHidden ? permaHidden.length : '?'}})]
 			.mb-2
-				.mb-1.d-flex.align-items-center(*ngFor="let a of permaHidden | slice:0:permaHiddenLimit")
-					account-info-remote([accountId]="a")
-				a.text-muted(*ngIf="permaHidden && permaHidden.length > permaHiddenLimit" (click)="permaHiddenLimit = 9999999")
-					| more ...
+				admin-account-list([account]="account" [list]="permaHidden" [icon]="unhideIcon" btnTitle="Unhide" (btnClick)="unhide($event)")
+		
 
 			hr
 
@@ -428,21 +448,13 @@ div(*ngIf="account")
 					fa-icon([icon]="syncIcon" [fixedWidth]="true")
 
 			.mb-2
-				.mb-1.d-flex.align-items-center(*ngFor="let a of ignoredBy | slice:0:ignoredByLimit")
-					account-info-remote([accountId]="a")
-					button.btn.btn-xs.btn-default.ml-1((click)="removeIgnore(a._id, account._id)" title="Remove ignore")
-						fa-icon([icon]="trashIcon")
-				a.text-muted(*ngIf="ignoredBy && ignoredBy.length > ignoredByLimit" (click)="ignoredByLimit = 9999999")
-					| more ...
+				admin-account-list([account]="account" [list]="ignoredBy" [icon]="trashIcon" btnTitle="Remove ignore" (btnClick)="removeIgnore(a, account._id)")
+			
 
 			h5 Ignores users #[span.text-muted ({{ignores ? ignores.length : '?'}})]
 			.mb-2
-				.mb-1.d-flex.align-items-center(*ngFor="let a of ignores | slice:0:ignoresLimit")
-					account-info-remote([accountId]="a")
-					button.btn.btn-xs.btn-default.ml-1((click)="removeIgnore(account._id, a._id)" title="Remove ignore")
-						fa-icon([icon]="trashIcon")
-				a.text-muted(*ngIf="ignores && ignores.length > ignoresLimit" (click)="ignoresLimit = 9999999")
-					| more ...
+				admin-account-list([account]="account" [list]="ignores" [icon]="trashIcon" btnTitle="Remove ignore" (btnClick)="removeIgnore(account._id, a)")
+
 
 		.col-md-3
 			//- emails

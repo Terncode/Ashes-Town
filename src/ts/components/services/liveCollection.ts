@@ -1,6 +1,6 @@
 import { SocketService } from 'ag-sockets/dist/browser';
 import { removeItem } from '../../common/utils';
-import { Document, LiveResponse, IAdminServerActions, BaseValues } from '../../common/adminInterfaces';
+import { Document, LiveResponse, IAdminServerActions, BaseValues, EndPointEvents } from '../../common/adminInterfaces';
 import { ClientAdminActions } from '../../client/clientAdminActions';
 
 export interface Options<T> {
@@ -19,11 +19,11 @@ export interface Options<T> {
 export class LiveCollection<T extends Document> {
 	items: T[] = [];
 	finished = false;
-	private running = true;
+	private _running = false;
 	private itemsMap = new Map<string, T>();
 	private liveTimeout: any;
 	constructor(
-		private name: 'events',
+		private name: EndPointEvents,
 		private rate: number,
 		private getKey: (item: T) => string,
 		private options: Options<T>,
@@ -64,7 +64,7 @@ export class LiveCollection<T extends Document> {
 		return this.server.assignAccount(this.name, id, account);
 	}
 	live(): Promise<void> {
-		if (!this.running)
+		if (!this._running)
 			return Promise.resolve();
 
 		clearTimeout(this.liveTimeout);
@@ -76,7 +76,12 @@ export class LiveCollection<T extends Document> {
 			});
 	}
 	stop() {
-		this.running = false;
+		this._running = false;
+		clearTimeout(this.liveTimeout);
+	}
+	start() {
+		this._running = true;
+		this.live();
 	}
 	read({ updates, deletes, base, more }: LiveResponse, liveFetch = true) {
 		const items = updates.map(i => this.options.decode(i, base));
@@ -141,5 +146,8 @@ export class LiveCollection<T extends Document> {
 		});
 
 		return { added, all };
+	}
+	get running() {
+		return this._running;
 	}
 }

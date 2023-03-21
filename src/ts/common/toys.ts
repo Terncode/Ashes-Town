@@ -1,5 +1,7 @@
 import { DefinedLocalization, LocalizedText } from './localization';
+import { hasFlag, toInt } from './utils';
 
+export const TOY_CHUNK_SIZE = 0x1f;
 export interface Toy {
     id: string;
     index: number;
@@ -92,3 +94,70 @@ export const toyRat1 = createToy('rat1', {default: 'Rat (brown)', ru: 'Крыс�
 export const toyRat2 = createToy('rat2', {default: 'Rat (albino)', ru: 'Крыса (альбинос)'});
 
 localeCache.clear();
+
+export const toysCount = toys.length;
+
+export function convertToysToNewFormat(value: number[] | number | undefined): number[] {
+	if (!Array.isArray(value)) {
+		// If value is negative it means that number exceeded int32 limit.
+		// In this case we unlock first 32 toys for player.
+		if (value && value < 0) {
+			value = [0x7fffffff, 1]; // Max int32 === 0x7fffffff;
+		} else {
+			value = [toInt(value)];
+		}
+	}
+	return value;
+}
+
+function getToyChunk(type: number, chunks: number[]) {
+	//const index = toys.findIndex(t => t.type === type);
+	const index = type - 1;
+	const chunkIndex = Math.floor(index / TOY_CHUNK_SIZE);
+	const chunk = toInt(chunks[chunkIndex] || 0);
+	return {index, chunkIndex, chunk };
+}
+
+function hasToyUnlockedChunk(index: number, chunk: number) {
+	index = index % TOY_CHUNK_SIZE;
+	return hasFlag(chunk, 1 << index);
+}
+
+export function hasToyUnlocked(type: number, collectedToys: number[] | number | undefined) {
+	collectedToys = convertToysToNewFormat(collectedToys);
+	const { index, chunk } = getToyChunk(type, collectedToys);
+	return hasToyUnlockedChunk(index, chunk);
+}
+
+export function hasToyUnlocked2(toy: Toy, collectedToys: number[] | number | undefined) {
+	return hasToyUnlocked(toy.index, collectedToys);
+}
+
+
+function unlockToyChunk(index: number, chunk: number) {
+	index = index % TOY_CHUNK_SIZE;
+	return chunk | (1 << index);
+}
+
+export function unlockToy(type: number, collectedToys: number[] | number | undefined): number[] {
+	collectedToys = convertToysToNewFormat(collectedToys);
+	const { index, chunk, chunkIndex } = getToyChunk(type, collectedToys);
+	collectedToys[chunkIndex] = unlockToyChunk(index, chunk);
+	return collectedToys;
+}
+
+export function unlockToy2(toy: Toy, collectedToys: number[] | number | undefined): number[] {
+	return unlockToy(toy.index, collectedToys);
+}
+
+
+export function getCollectedToysCountChunk(chunk: number, max: number) {
+	let collected = 0;
+
+	for (let i = 0, bit = 1; i < max; i++ , bit <<= 1) {
+		if (chunk & bit) {
+			collected++;
+		}
+	}
+	return collected;
+}

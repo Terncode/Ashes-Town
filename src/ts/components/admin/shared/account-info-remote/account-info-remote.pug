@@ -1,5 +1,7 @@
 account-info(
-	*ngIf="!basic && !basicClickable" [account]="account" [extendedAuths]="extendedAuths" [popoverPlacement]="popoverPlacement"
+	*ngIf="!basic && !basicClickable" [account]="account" [extendedAuths]="extendedAuths" 
+	[popoverPlacement]="popoverPlacement"
+	[adaptivePosition]="adaptivePosition"
 	[showDuplicates]="showDuplicates")
 span(*ngIf="basic && !basicClickable")
 	| {{account?.name || '[none]'}} [{{account?._id | slice:-3}}]

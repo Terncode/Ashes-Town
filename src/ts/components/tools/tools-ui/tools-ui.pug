@@ -71,6 +71,18 @@ ng-template(#modal)
 							.form-group
 								a(href="http://google.com/") should open in new tab
 
+						h3 Smart number input
+						.mb-3
+							.form-group
+								.m-2
+									span integer true
+									smart-number-input(#smartInput integer="true" min="-5" max="2000"  [(value)]="smartInputValue1")
+									span.ml-5 {{ smartInputValue1 }}
+								.m-2
+									span integer false
+									smart-number-input(#smartInput integer="false" min="-5" max="2000" [(value)]="smartInputValue2")
+									span.ml-5 {{ smartInputValue2 }}
+
 					.ml-5(style="width: 400px;")
 						h3 Character preview
 						.mb-3

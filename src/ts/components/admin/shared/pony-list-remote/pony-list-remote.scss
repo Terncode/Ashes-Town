@@ -1,14 +1,13 @@
 .pony-list-expanded {
 	.pony-list-item {
+		height: 22.01px;
 		display: block;
+		direction: ltr;
 	}
 }
 
-.icon-button {
-	display: none;
-	font-size: 12px;
-
-	.pony-list-deletable & {
-		display: inline;
-	}
+.virtual-list{
+	height: 500px;
+	direction: rtl;
+	padding-left: 2px;
 }

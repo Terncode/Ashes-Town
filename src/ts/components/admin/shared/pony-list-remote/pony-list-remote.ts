@@ -3,6 +3,9 @@ import { Subscription } from '../../../../common/interfaces';
 import { AdminModel } from '../../../services/adminModel';
 import { faTrash, faArrowRight } from '../../../../client/icons';
 import { Character, PonyIdDateName, DuplicateResult } from '../../../../common/adminInterfaces';
+import { BsModalService } from 'ngx-bootstrap/modal';
+import { customConfirm } from '../../../../client/popups/confirm';
+import { debounce } from '../../../../lodash';
 
 @Component({
 	selector: 'pony-list-remote',
@@ -17,13 +20,14 @@ export class PonyListRemote implements OnDestroy {
 	@Input() deletable = false;
 	@Input() highlight: (pony: Character) => boolean = () => false;
 	@Input() duplicates?: DuplicateResult[];
+	_filter = '';
 	full = false;
 	ponies: string[] = [];
 	loading = false;
 	private ponyInfos: PonyIdDateName[] = [];
 	private _accountId?: string;
 	private subscription?: Subscription;
-	constructor(private model: AdminModel) {
+	constructor(private model: AdminModel, private modalService: BsModalService) {
 	}
 	get limitTo() {
 		return this.full ? 999999 : this.limit;
@@ -32,6 +36,7 @@ export class PonyListRemote implements OnDestroy {
 		return this._accountId;
 	}
 	@Input() set accountId(value: string | undefined) {
+		this._filter = '';
 		if (this.accountId !== value) {
 			this._accountId = value;
 			this.ponies = [];
@@ -45,11 +50,22 @@ export class PonyListRemote implements OnDestroy {
 			}) : undefined;
 		}
 	}
+
+	get filter() {
+		return this._filter;
+	}
+	set filter(value: string) {
+		this._filter = value;
+		this.updateDebounce();
+	}
+	updateDebounce = debounce(() => {
+		this.updatePonies();
+	}, 250)
 	ngOnDestroy() {
 		this.subscription && this.subscription.unsubscribe();
 	}
-	remove(characterId: string) {
-		if (confirm('Are you sure?')) {
+	async remove(characterId: string) {
+		if (await customConfirm(this.modalService, 'Are you sure that you want to remove this pony?')) {
 			this.model.removePony(characterId);
 		}
 	}
@@ -60,9 +76,13 @@ export class PonyListRemote implements OnDestroy {
 	assignTo(pony: string, account: string) {
 		this.model.assignPony(pony, account);
 	}
+	get showFilter() {
+		return this.ponyInfos.length > 20;
+	}
 	private updatePonies() {
 		const compare = this.full ? compareNames : compareDates;
-		this.ponies = this.ponyInfos.sort(compare).map(p => p.id);
+		const v = this._filter.toLowerCase();
+		this.ponies = this.ponyInfos.sort(compare).filter(pi => this.showFilter ? pi.name.toLowerCase().includes(v) : true).map(p => p.id);
 	}
 }
 

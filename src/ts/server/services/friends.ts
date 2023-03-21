@@ -1,7 +1,7 @@
 import { NotificationFlags, FriendStatusFlags, FriendStatusData } from '../../common/interfaces';
 import { HOUR, FRIENDS_LIMIT } from '../../common/constants';
 import { AccountFlags } from '../../common/adminInterfaces';
-import { hasFlag } from '../../common/utils';
+import { getSupData, hasFlag } from '../../common/utils';
 import { IClient } from '../serverInterfaces';
 import { addFriend, removeFriend } from '../accountUtils';
 import { saySystem } from '../chat';
@@ -147,17 +147,7 @@ export class FriendsService {
 		saySystem(client, client.localization.get(lFriendRequestSentTo).replace(/\$NAME/g, getEntityName(target.pony, client) || ''));
 	}
 	private getFriendsListLimit(client: IClient) {
-		if (client.supporterData) {
-			switch (client.supporterData.actualLevel) {
-				//case 1:
-				//	return FRIENDS_LIMIT.sup1;
-				case 3:
-					return FRIENDS_LIMIT.sup2;
-				case 4:
-					return FRIENDS_LIMIT.sup3;
-			}
-		}
-		return FRIENDS_LIMIT.default;
+		return getSupData(FRIENDS_LIMIT, client.supporter);
 	}
 
 	private acceptInvitation(client: IClient, friend: IClient, notificationId: number) {

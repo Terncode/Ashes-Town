@@ -1,14 +1,14 @@
 import * as moment from 'moment';
 import { escapeRegExp, startsWith, range, uniq, compact } from 'lodash';
-import { fromNow, toInt, hasFlag, compareDates, removeItem, includes } from './utils';
+import { fromNow, toInt, hasFlag, compareDates, removeItem, includes, isNullUndefined } from './utils';
 import { DAY } from './constants';
 import {
-	Account, OriginInfo, Document, OriginRef, SupporterFlags, BannedMuted, AccountBase,
-	DuplicateResult, DuplicateBase, Duplicate, Auth, MergeInfo
+	Account, OriginInfo, Document, OriginRef, BannedMuted, AccountBase,
+	DuplicateResult, DuplicateBase, Duplicate, Auth, MergeInfo, SupporterFlags, NMMEvent, ModsEventTypes
 } from './adminInterfaces';
 import { hasRole } from './accountUtils';
 import { filterBadWordsPartial } from './swears';
-import { SupporterData } from './interfaces';
+import { Router } from '@angular/router';
 
 interface UpdatedAt {
 	updatedAt: Date;
@@ -201,7 +201,7 @@ export function createFilter2(showOnly: string): ((account: Account) => boolean)
 	} else if (showOnly === 'notes') {
 		return i => !!i.note;
 	} else if (showOnly === 'supporters') {
-		return i => !!(i.supporterTier || i.supporter || i.supporterDeclinedSince);
+		return i => !!(i.supporterLevel || i.supporterFlags || i.supporterDeclinedSince);
 	} else {
 		return undefined;
 	}
@@ -309,27 +309,30 @@ export function duplicatesCollector(duplicates: string[]) {
 	};
 }
 
-export function storedSupporterLevel(account: AccountBase<any>) {
-	return (account.supporterTier! & 0xf);
+export function getAccSupporterLevel(account: AccountBase<any>) {
+	return isNullUndefined(account.supporterLevel) ? undefined : (account.supporterLevel! & 0xf);
 }
 
-export function supporterData(account: AccountBase<any>): SupporterData | undefined {
-	const flags = account.supporter!;
+export function getFlagSupporterLevel(flags: number) {
+	const flagsSupporter = (flags & 0xf) - 1;
+	return flagsSupporter === -1 ? undefined : flagsSupporter;
+}
+
+export function supporterData(account: AccountBase<any>): number | undefined {
+	const flags = account.supporterFlags!;
 	const ignore = hasFlag(flags, SupporterFlags.IgnoreSupporterLevel);
-	const levelSupporter = storedSupporterLevel(account);
-	const flagsSupporter = flags & 0xf;
-	const level = Math.max(ignore ? 0 : levelSupporter, flagsSupporter);
-	if (level === 0) {
+	const levelSupporter = getAccSupporterLevel(account);
+	const flagsSupporter = (flags & 0xf) - 1;
+
+	const level = Math.max(ignore ? 0 : levelSupporter ?? -0xF, flagsSupporter === -1 ? -0xF : flagsSupporter);
+	if (level === -0xF) {
 		return undefined;
 	}
-	return {
-		level,
-		actualLevel: level - 1,
-	};
+	return level;
 }
 
 export function isPastSupporter(account: AccountBase<any>) {
-	const flags = account.supporter!;
+	const flags = account.supporterFlags!;
 	return (hasFlag(flags, SupporterFlags.PastSupporter) || hasFlag(flags, SupporterFlags.ForcePastSupporter)) &&
 		!hasFlag(flags, SupporterFlags.IgnorePastSupporter);
 }
@@ -447,4 +450,85 @@ export function createIdStore() {
 export function getTranslationUrl(text: string) {
 	return `https://translate.google.com/#view=home&op=translate&sl=auto&tl=en&text=${encodeURIComponent(text)}`;
 	// return `https://translate.google.com/#auto/en/${encodeURIComponent(text)}`;
+}
+
+export function isAccountId(id: string) {
+	return id.length === 24 && /^[A-Fa-f0-9]{24}$/.test(id);
+}
+
+export function isModTab(router: Router) {
+	return router.url.startsWith('/mods');
+}
+
+
+export function serializeNMMEvent(event: NMMEvent): string {
+	return JSON.stringify([
+		event._id,
+		event.updatedAt.toString(),
+		event.createdAt ? event.createdAt.toString() : undefined,
+		event.type,
+		event.server,
+		event.message,
+		event.desc,
+		event.count,
+		event.origin,
+		event.account,
+		event.pony,
+		event.sourceAccount,
+		event.deleted,
+	]);
+}
+
+export function deserializeNMMEvent(buffer: string): NMMEvent {
+	const values = JSON.parse(buffer) as any[];
+	return {
+		_id: values[0],
+		updatedAt: new Date(values[1]),
+		createdAt:values[1] ? new Date(values[1]) : undefined,
+		type: values[3],
+		server: values[4],
+		message: values[5],
+		desc: values[6],
+		count: values[7] | 0,
+		origin: values[8],
+		account: values[9],
+		pony: values[10],
+		sourceAccount: values[11],
+		deleted: values[12],
+	};
+}
+export const modEventTypes: ModsEventTypes[] = ['Mod-Suspicious', 'Mod-Report', 'Mod-Other'];
+export function isModEvent(event: NMMEvent) {
+	return includes(modEventTypes, event.type);
+}
+
+
+export function reReferenceAndUpdateNMMEvent(references: NMMEvent[], updates: NMMEvent[]) {
+	const referenceMap = new Map<string, NMMEvent>();
+	for (const reference of references) {
+		referenceMap.set(reference._id, reference);
+	}
+
+	const newUpdates: NMMEvent[] = [];
+	for (const update of updates) {
+		const exist = referenceMap.get(update._id);
+		if (exist) {
+			exist.updatedAt = update.updatedAt;
+			exist.createdAt = update.createdAt;
+			exist.type = update.type;
+			exist.server = update.server;
+			exist.message = update.message;
+			exist.desc = update.desc;
+			exist.count = update.count;
+			exist.origin = update.origin;
+			exist.account = update.account;
+			exist.pony = update.pony;
+			exist.sourceAccount = update.sourceAccount;
+			exist.deleted = update.deleted;
+			newUpdates.push(exist);
+		} else {
+			newUpdates.push(update);
+		}
+	}
+	return newUpdates;
 }

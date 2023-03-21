@@ -10,7 +10,7 @@ import {
 import { BLINK_FRAMES } from '../../../client/ponyUtils';
 import { ContextSpriteBatch } from '../../../graphics/contextSpriteBatch';
 import { colorToCSS } from '../../../common/color';
-import { drawNamePlate, commonPalettes, DrawNameFlags } from '../../../graphics/graphicsUtils';
+import { drawNamePlate, commonPalettes, DrawNameFlags, drawCM } from '../../../graphics/graphicsUtils';
 import { drawPony } from '../../../client/ponyDraw';
 import { paletteSpriteSheet } from '../../../generated/sprites';
 import { replaceEmojis } from '../../../common/emoji';
@@ -39,6 +39,8 @@ export class CharacterPreview implements OnDestroy, OnChanges, AfterViewInit {
 	@Input() extra = false;
 	@Input() passive = false;
 	@Input() blinks = true;
+	@Input() renderCm = false;
+	@Input() options = DEFAULT_OPTIONS;
 	@ViewChild('canvas', { static: true }) canvas!: ElementRef;
 	private batch?: ContextSpriteBatch;
 	private nameBatch?: ContextSpriteBatch;
@@ -137,7 +139,7 @@ export class CharacterPreview implements OnDestroy, OnChanges, AfterViewInit {
 			this.batch.start(paletteSpriteSheet, this.noBackground ? TRANSPARENT : GRASS_COLOR);
 
 			try {
-				const options = { ...DEFAULT_OPTIONS, shadow: !this.noShadow, extra: !!this.extra };
+				const options = { ...this.options, shadow: !this.noShadow, extra: !!this.extra };
 				drawPony(this.batch, toPalette(this.pony), this.state || DEFAULT_STATE, x, y, options);
 			} catch (e) {
 				console.error(e);
@@ -177,6 +179,9 @@ export class CharacterPreview implements OnDestroy, OnChanges, AfterViewInit {
 		viewContext.drawImage(this.batch.canvas, 0, 0);
 		viewContext.restore();
 
+		if (this.renderCm && this.pony?.cm) {
+			drawCM(viewContext, 53 * scale, 2 * scale, 2 * scale, this.pony?.cm);
+		}
 		// draw name plate
 		if (!this.noShadow && this.name) {
 			const name = replaceEmojis(this.name);

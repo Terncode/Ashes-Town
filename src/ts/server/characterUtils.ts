@@ -6,7 +6,7 @@ import { ICharacter, IAccount, Character, MongoQuery, queryCharacter } from './d
 import { isForbiddenName } from '../common/security';
 import { supporterData } from '../common/adminUtils';
 import { CharacterFlags, CharacterState, ServerConfig, CharacterStateFlags } from '../common/adminInterfaces';
-import { hasFlag, randomPoint, bitmask, computeCRC, cloneDeep, distance } from '../common/utils';
+import { hasFlag, randomPoint, bitmask, computeCRC, cloneDeep, distance, isNullUndefined } from '../common/utils';
 import { log, systemMessage, logger } from './logger';
 import { World } from './world';
 import { ServerEntity, ServerMap, IClient, TokenData } from './serverInterfaces';
@@ -138,11 +138,11 @@ export function updatePony(pony: ServerEntity, account: IAccount, character: ICh
 	const originalName = replaceEmojis(character.name);
 	const allowedName = filterForbidden(originalName);
 	const options: PonyOptions = {};
-	const level = supporterData(account)?.actualLevel;
+	const level = supporterData(account);
 
 	if (character.tag && canUseTag(account, character.tag)) {
 		options.tag = character.tag;
-	} else if (level && !hasFlag(character.flags, CharacterFlags.HideSupport)) {
+	} else if (!isNullUndefined(level) && !hasFlag(character.flags, CharacterFlags.HideSupport)) {
 		options.tag = `sup${level}`;
 	}
 

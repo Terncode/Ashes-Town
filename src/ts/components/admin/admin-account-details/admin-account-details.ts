@@ -1,26 +1,36 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { chunk, remove, uniq } from 'lodash';
+import { chunk, debounce, remove, uniq } from 'lodash';
 import {
-	Account, Event, Auth, ROLES, Character, MergeInfo, MergeAccountData, SupporterInvite, accountFlags,
-	OriginInfoBase, DuplicateResult, AroundEntry, LogEntry
+	Account, Auth, ROLES, Character, MergeInfo, MergeAccountData, SupporterInvite, accountFlags,
+	OriginInfoBase, DuplicateResult, AroundEntry, LogEntry, AccountParty, NMMEvent
 } from '../../../common/adminInterfaces';
-import { compareByName, SupporterChange, getTranslationUrl, getAge } from '../../../common/adminUtils';
+import { compareByName, SupporterChange, getTranslationUrl, getAge, supporterData } from '../../../common/adminUtils';
 import { hasRole } from '../../../common/accountUtils';
 import { AdminModel } from '../../services/adminModel';
 import {
 	faCog, faSync, faLanguage, faTrash, faGlobe, faTerminal, faSpinner,
 	faIdBadge, faEnvelope, faFont, faCompressArrowsAlt, faComment, faSignOutAlt, faUsers, faCheckCircle,
-	faDatabase, faCopy, faCalendar, faExclamationCircle, faPlus, faMinus, faGlasses
+	faDatabase, faCopy, faCalendar, faExclamationCircle, faPlus, faMinus, faGlasses, faLock, faUnlock, faUserMinus,
+	faEyeSlash, faEraser, faSortAmountUp
 } from '../../../client/icons';
-import { flagsToString, includes, flatten, removeItem, writeClipboard, cloneDeep } from '../../../common/utils';
-import { CreateInventoryItem, Subscription } from '../../../common/interfaces';
+import { flagsToString, includes, flatten, removeItem, writeClipboard, cloneDeep, isNullUndefined, getSupData } from '../../../common/utils';
+import { CreateInventoryItem, Subscription, ToyButtonAction } from '../../../common/interfaces';
 import { showTextInNewTab } from '../../../client/htmlUtils';
-import { INVENTORY_ROW_SIZE, MIN_ADULT_AGE, SECOND } from '../../../common/constants';
+import { INVENTORY_ROW_SIZE, MIN_ADULT_AGE, SECOND, SUPPORTED_INV_ROWS, SupporterTier } from '../../../common/constants';
 import { InventoryItem, InventoryObject } from '../../../common/interfaces';
-import { emptyInventory, getInventoryItemById, inventoryItems, isOverStack } from '../../../common/inventory';
-import { getItemButton, getMaxDurability } from '../../../client/buttonActions';
+import { emptyInventory, getInventoryItemById, inventoryItems, isOverStack, sortInventory } from '../../../common/inventory';
+import { getItemButton, getMaxDurability, toyButtonAction } from '../../../client/buttonActions';
 import { ReleaseMove } from '../../shared/inventory-item-slot/inventory-item-slot';
+import { customPrompt } from '../../../client/popups/prompt';
+import { BsModalService } from 'ngx-bootstrap/modal';
+import { customConfirm } from '../../../client/popups/confirm';
+import { convertToysToNewFormat, hasToyUnlocked2, Toy, toys, unlockToy2 } from '../../../common/toys';
+import { DefinedLocalization } from '../../../common/localization';
+import { initializeToys } from '../../../client/ponyDraw';
+import { mockPaletteManager } from '../../../common/ponyInfo';
+import { redrawActionButtons } from '../../../client/game';
+import { customAlert } from '../../../client/popups/alert';
 import { createSupporterChanges } from '../../../client/adminHtmlUtils';
 import { loadAndInitSpriteSheets } from '../../../client/loadSprites';
 
@@ -28,16 +38,30 @@ const defaultLimit = 15;
 const defaultDuplicatesLimit = 10;
 const year = (new Date()).getFullYear();
 
+interface ToyObj {
+		toy: Toy,
+		name: string,
+		action: ToyButtonAction,
+		unlocked: boolean,
+}
+
 @Component({
 	selector: 'admin-account-details',
 	templateUrl: 'admin-account-details.pug',
 	styleUrls: ['admin-account-details.scss'],
 })
 export class AdminAccountDetails implements OnInit, OnDestroy {
+	readonly maxSlots = INVENTORY_ROW_SIZE + (INVENTORY_ROW_SIZE * getSupData(SUPPORTED_INV_ROWS, SupporterTier.SupporterTier3));
 	readonly cogIcon = faCog;
 	readonly syncIcon = faSync;
+	readonly clearInvIcon = faEraser;
+	readonly sortIcon = faSortAmountUp;
+	readonly lockIcon = faLock;
+	readonly unlockIcon = faUnlock;
+	readonly unhideIcon = faEyeSlash;
 	readonly langIcon = faLanguage;
 	readonly trashIcon = faTrash;
+	readonly unfriendIcon = faUserMinus;
 	readonly glassesIcon = faGlasses;
 	readonly signOutIcon = faSignOutAlt;
 	readonly duplicateNoteIcon = faExclamationCircle;
@@ -61,7 +85,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 	readonly tempNumber = 1000;
 	readonly trashIndex = this.tempNumber * 2;
 	invChanged = false;
-	ages: number[] = [];
+	ages = [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18];
 	account?: Account;
 	duplicates?: DuplicateResult[];
 	ponyNames?: string[];
@@ -72,7 +96,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 	permaHidden?: string[];
 	permaHiddenBy?: string[];
 	friends?: string[];
-	events?: Event[];
+	events?: NMMEvent[];
 	merges?: MergeInfo[];
 	banLog?: LogEntry[];
 	support?: SupporterChange[];
@@ -85,6 +109,12 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 	auths: string[] = [];
 	origins: OriginInfoBase[] = [];
 	counters: { key: string; value: any; }[] = [];
+	toys: {
+		toy: Toy,
+		name: string,
+		action: ToyButtonAction,
+		unlocked: boolean,
+	}[] = [];
 	authLimit = defaultLimit;
 	emailLimit = defaultLimit;
 	loadingDuplicates = false;
@@ -104,6 +134,9 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 	copyToolTip = '';
 	inventories: CreateInventoryItem[] = [];
 	adminStorage: InventoryItem[][] = [];
+	showToys = false;
+	_invFilter = ''
+	parties?: AccountParty[];
 	private id?: string;
 	private aroundMap = new Map<string, AroundEntry[]>();
 	private duplicatesLimits = new Map<string, number>();
@@ -112,13 +145,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 	private authsSubscription?: Subscription;
 	private accountSubscription?: Subscription;
 	private originsSubscription?: Subscription;
-	constructor(private route: ActivatedRoute, private model: AdminModel) {
-
-		for (let i = 0; i < 100; i++) {
-			this.ages.push(i);
-		}
-
-	}
+	constructor(private route: ActivatedRoute, private model: AdminModel, private modal: BsModalService) {}
 	get canRemove() {
 		return hasRole(this.model.account, 'superadmin');
 	}
@@ -164,7 +191,9 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 			this.update();
 		});
 
-		loadAndInitSpriteSheets();
+		loadAndInitSpriteSheets().then(() => {
+			initializeToys(mockPaletteManager);
+		});
 
 		this.model.updated = () => this.update();
 		this.update();
@@ -175,7 +204,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 		this.accountSubscription && this.accountSubscription.unsubscribe();
 		this.originsSubscription && this.originsSubscription.unsubscribe();
 	}
-	refresh() {
+	refresh = () => {
 		const account = this.account;
 
 		this.ponyNames = [];
@@ -197,6 +226,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 		this.auths = [];
 		this.origins = [];
 		this.counters = [];
+		this.toys = [];
 
 		this.friends = undefined;
 		this.hidden = undefined;
@@ -236,12 +266,26 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 		}
 	}
 	activateAdminStorage() {
+		const lower = this._invFilter.toLowerCase();
 		const inv: InventoryItem[] = [];
 		inventoryItems.forEach((value) => {
-			inv.push(value(value.maxQuantity || 0));
+			if (value.id.toLowerCase().includes(lower) || DefinedLocalization.getDefault(value.displayedName!).toLowerCase().includes(lower)) {
+				inv.push(value(value.maxQuantity || 0));
+			}
 		});
 		this.adminStorage = chunk(inv, INVENTORY_ROW_SIZE);
 	}
+	get invFilter() {
+		return this._invFilter;
+	}
+	set invFilter(value: string) {
+		this._invFilter = value;
+		this.filterUpdate();
+	}
+	filterUpdate = debounce(() => {
+		this.activateAdminStorage();
+	}, 500)
+
 	refreshAround() {
 		const account = this.account;
 
@@ -254,15 +298,105 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 				});
 		}
 	}
-	refreshDetails() {
-		function createCounter(key: string, value: any) {
-			if (key === 'toys') {
-				if (Array.isArray(value)) {
-					value = value.map(v => (v >>> 0).toString(2).padStart(32, '0')).reverse().join('');
-				} else {
-					value = (value >>> 0).toString(2).padStart(32, '0');
+
+	refreshParty() {
+		const account = this.account;
+
+		if (account) {
+			this.model.getAccountParty(account._id)
+				.then(parties => {
+					if (parties) {
+						const accountParty: AccountParty[] = [];
+						for (const party of parties) {
+							const leader = party.leader;
+							const members = party.members.filter(m => m !== leader);
+							accountParty.push({
+								leader,
+								members: [leader, ...members],
+								partyId: party.partyId,
+							});
+						}
+						this.parties = accountParty;
+					}
+				});
+		}
+	}
+	sumPartyMembers(parties: AccountParty[]) {
+		return parties ? parties.reduce((sum, party) => sum + party.members.length, 0) : 0;
+	}
+
+	async addCounter() {
+		const counterName = await customPrompt(this.modal,'Counter name');
+		if (counterName) {
+			if (this.counters.some(c => c.key.toLowerCase() === counterName.toLowerCase())) {
+				await customPrompt(this.modal, `Counter ${counterName} already exist!`);
+			} else {
+				const counters = {
+					key: counterName,
+					value: 0,
+				};
+				this.counters.push(counters);
+				this.setCounter(counters);
+			}
+		}
+	}
+	createToys(value: number | number[]) {
+		this.toys = [];
+		for (const toy of toys) {
+			const defaultName = DefinedLocalization.getDefault(toy.localized);
+			this.toys.push({
+				toy,
+				name: defaultName,
+				action: toyButtonAction(DefinedLocalization.getDefault(toy.localized), toy.index),
+				unlocked: hasToyUnlocked2(toy, value)
+			});
+		}
+		this.redrawToys();
+	}
+	toggleToys() {
+		this.showToys = !this.showToys;
+		this.redrawToys();
+	}
+	redrawToys() {
+		if (this.showToys) {
+			requestAnimationFrame(() => {
+				redrawActionButtons(true);
+			});
+		}
+	}
+
+	getToyStyle(toy: ToyObj) {
+		return {
+			filter: toy.unlocked ? '' : 'grayscale(1)'
+		};
+	}
+	getIcon(toy: ToyObj) {
+		return toy.unlocked ? this.unlockIcon : this.lockIcon;
+	}
+	toggleUnlockToy(toy: ToyObj) {
+		toy.unlocked = !toy.unlocked;
+	}
+	updateToys() {
+		if (this.account) {
+			const toyArray = convertToysToNewFormat(0);
+			for (const toyDef of this.toys) {
+				if (toyDef.unlocked) {
+					unlockToy2(toyDef.toy, toyArray);
 				}
 			}
+			this.model.setCounter(this.account._id, 'toys', toyArray)
+				.then(() => this.refresh());
+		}
+	}
+	refreshDetails() {
+		function createCounter(key: string, value: any) {
+			// if (key === 'toys') {
+			// 	if (Array.isArray(value)) {
+			// 		value = value.map(v => (v >>> 0).toString(2).padStart(32, '0')).reverse().join('');
+			// 	} else {
+			// 		value = (value >>> 0).toString(2).padStart(32, '0');
+			// 	}
+			// }
 
 			return { key, value };
 		}
@@ -279,7 +413,8 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 							...details.invitesReceived!.map(i => ({ ...i, type: 'recv' })),
 						];
 						const state = details.state as any;
-						this.counters = Object.keys(state).map(key => createCounter(key, state[key]));
+						this.createToys(state.toys);
+						this.counters = Object.keys(state).filter(e => e !== 'toys').map(key => createCounter(key, state[key]));
 					}
 				});
 		}
@@ -308,21 +443,65 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 				});
 		}
 	}
+	async unhide(accountId: string) {
+		if (this.account && await customConfirm(this.modal, 'Are you sure that you want to unhide this player?')) {
+			await this.model.removeHide(this.account._id, accountId);
+			this.fetchHidden();
+		}
+	}
 	fetchFriends() {
 		if (this.id) {
 			this.model.getAccountFriends(this.id)
 				.then(result => this.friends = result);
 		}
 	}
-	removeFriend(friendId: string) {
-		if (this.id && confirm('Are you sure ?')) {
+	async removeFriend(friendId: string) {
+		if (this.id && await customConfirm(this.modal, 'Are you sure that you want to remove friend?')) {
 			this.model.removeFriend(this.id, friendId)
 				.then(() => this.friends && removeItem(this.friends, friendId));
 		}
 	}
+
 	private genRows() {
 		if (this.inventory) {
 			this.inventoryRow = chunk(this.inventory.items, INVENTORY_ROW_SIZE);
+		}
+	}
+	addSlot() {
+		if (this.inventory) {
+			const max = INVENTORY_ROW_SIZE + (INVENTORY_ROW_SIZE * getSupData(SUPPORTED_INV_ROWS, SupporterTier.SupporterTier3));
+			if (this.inventory.items.length >= max) {
+				customAlert(this.modal, 'Max numbers of slots exceeded');
+			} else {
+				this.inventory.items.push(null);
+				this.updateInvUI();
+			}
+		}
+	}
+	removeEmptySlot() {
+		if (this.inventory) {
+			if (!this.inventory.items.length) {
+				customAlert(this.modal, 'There is nothing to remove');
+				return;
+			}
+			const index = this.inventory.items.indexOf(null);
+			if (index === -1) {
+				customAlert(this.modal, "Only empty slots can be removed. You don't have any");
+			} else {
+				this.inventory.items.splice(index, 1);
+				this.updateInvUI();
+			}
+		}
+	}
+	async clearInventory() {
+		if (await customConfirm(this.modal, 'Are you sure you want to clear this inventory?')) {
+			if (this.inventory) {
+				for (let i = 0; i < this.inventory.items.length; i++) {
+					this.inventory.items[i] = null;
+				}
+				this.invChanged = true;
+				this.updateInvUI();
+			}
 		}
 	}
 	fetchInventory() {
@@ -331,24 +510,34 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 				this.invChanged = false;
 				this.inventory = inv;
 				this.fetchedInventory = cloneDeep(this.inventory);
-				this.genRows();
-				if (!this.inventories.length) {
-					inventoryItems.forEach(item => {
-						this.inventories.push(item);
-					});
-				}
+				this.updateInvUI();
+			});
+		}
+	}
+	sortInventory() {
+		if (this.account && this.inventory) {
+			sortInventory(this.inventory);
+			this.updateInvUI();
+		}
+	}
+
+	updateInvUI() {
+		this.genRows();
+		if (!this.inventories.length) {
+			inventoryItems.forEach(item => {
+				this.inventories.push(item);
 			});
 		}
 	}
 	async updateInventory() {
 		if (this.account && this.inventory) {
-			this.model.getAccountInventory(this.account._id).then(inv => {
+			this.model.getAccountInventory(this.account._id).then(async inv => {
 				if (JSON.stringify(this.fetchedInventory) === JSON.stringify(inv)) {
 					this.fetchedInventory = cloneDeep(this.inventory);
 					this.invChanged = false;
 					this.model.updateInventory(this.account!._id, this.inventory!);
 				} else {
-					const res = confirm('Inventory has been updated by user. Would you like to forcefully update inventory? This will override user changes!');
+					const res = await customConfirm(this.modal, 'Inventory has been updated by user. Would you like to forcefully update inventory? This will override user changes!');
 					if (res) {
 						this.model.updateInventory(this.account!._id, this.inventory!);
 						this.invChanged = false;
@@ -458,15 +647,15 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 				.then(() => this.refresh());
 		}
 	}
-	merge(accountId: string) {
-		if (this.account && confirm('Are you sure?')) {
+	async merge(accountId: string) {
+		if (this.account && await customConfirm(this.modal, 'Are you sure that you want to merge?')) {
 			this.model.mergeAccounts(this.account._id, accountId)
 				.then(() => remove(this.duplicates || [], d => d.account === accountId))
 				.then(() => this.refresh());
 		}
 	}
-	remove() {
-		if (this.account && confirm('Are you sure?')) {
+	async remove() {
+		if (this.account && await customConfirm(this.modal, `Are you sure you want to remove account\n[${this.account._id}] ${this.account.name}?`)) {
 			this.model.removeAccount(this.account._id);
 		}
 	}
@@ -485,13 +674,13 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 				});
 		}
 	}
-	removePoniesAboveLimit() {
-		if (this.account && confirm('Are you sure?')) {
+	async removePoniesAboveLimit() {
+		if (this.account && await customConfirm(this.modal, 'Are you sure that you want to remove ponies above limit?')) {
 			this.model.removePoniesAboveLimit(this.account._id);
 		}
 	}
-	removeAllPonies() {
-		if (this.account && confirm('Are you sure?')) {
+	async removeAllPonies() {
+		if (this.account && await customConfirm(this.modal, 'Are you sure that you want to remove all ponies?')) {
 			this.model.removeAllPonies(this.account._id);
 		}
 	}
@@ -513,14 +702,16 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 			this.restoringPonies = false;
 		}
 	}
-	removeEmail(email: string) {
-		if (this.account && confirm('Are you sure?')) {
+	async removeEmail(email: string) {
+		if (this.account &&  await customConfirm(this.modal, `Are you sure that you want to remove email\n ${email}?`)) {
 			this.model.removeEmail(this.account._id, email);
 		}
 	}
-	removeIgnore(account: string, ignoredAccount: string) {
-		this.model.removeIgnore(account, ignoredAccount)
-			.then(() => this.fetchIgnores());
+	async removeIgnore(account: string, ignoredAccount: string) {
+		if (await customConfirm(this.modal, 'Are you sure that you want to remove ignore?')) {
+			this.model.removeIgnore(account, ignoredAccount)
+				.then(() => this.fetchIgnores());
+		}
 	}
 	highlighCharacter = (char: Character | undefined): boolean => {
 		return !!char && includes(this.ponyNames, char.name.toLowerCase());
@@ -633,10 +824,10 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 				.then(() => this.refresh());
 		}
 	}
-	setAge(age: number) {
+	async setAge(age: number) {
 		if (this.account) {
 			const isUserUnderage = age < MIN_ADULT_AGE;
-			if (isUserUnderage && !confirm([
+			if (isUserUnderage && ! await customConfirm(this.modal,[
 				`Settings age under ${MIN_ADULT_AGE} will automatically logout the player!`,
 				`Are you sure you want to continue?`,
 			].join('\n'))) {
@@ -649,27 +840,16 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 			}
 		}
 	}
-	addEmail() {
+	async addEmail() {
 		if (this.account) {
-			const email = prompt('enter email');
+			const email = await customPrompt(this.modal, 'Enter email');
 
 			if (email && /@/.test(email)) {
 				this.model.addEmail(this.account._id, email);
 			}
 		}
 	}
-	decrementCounter(counter: { key: string; value: number; }) {
-		if (this.account) {
-			if (counter.value > 0) {
-				counter.value--;
-			}
-		}
-	}
-	incrementCounter(counter: { key: string; value: number; }) {
-		if (this.account) {
-			counter.value++;
-		}
-	}
+
 	setCounter(counter: { key: string; value: number; }) {
 		if (this.account) {
 			let number = counter.value;
@@ -722,6 +902,18 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 			this.permaHiddenByLimit = defaultLimit;
 			this.permaHiddenLimit = defaultLimit;
 			(window as any).$account = account;
+		}
+	}
+	async customAge() {
+		const age = await customPrompt(this.modal, 'Set desired age');
+		if (age) {
+			const number = parseInt(age, 10);
+			if (isNaN(number)) {
+				await customAlert(this.modal, 'Age must be a number!');
+			} else {
+				console.log(number);
+				this.setAge(number);
+			}
 		}
 	}
 	copyAccountId(id: string) {
@@ -843,6 +1035,10 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 		this.genRows();
 	}
 
+	get supporterLevel() {
+		const lvl = this.account && supporterData(this.account);
+		return isNullUndefined(lvl) ? 'none' : lvl;
+	}
 }
 
 function stringifyItems(items: (InventoryItem | null)[]) {

@@ -85,6 +85,9 @@ export class ToolsUI implements OnInit, OnDestroy {
 	virtualItems = times(1000, i => ({ value: i, name: `This is item ${i}`, color: colors[i % colors.length] }));
 	virtualItems2 = [{ name: 'An item 0' }];
 	mod = RoleState.None;
+	smartInputValue1 = 50;
+	smartInputValue2 = 50;
+
 	constructor(
 		private game: PonyTownGame,
 		private zone: NgZone,

@@ -2,9 +2,12 @@ import { Component, Input, OnChanges } from '@angular/core';
 import { hasFlag } from '../../../../common/utils';
 import { Character, CharacterFlags } from '../../../../common/adminInterfaces';
 import { isForbiddenName } from '../../../../common/security';
-import { AdminModel } from '../../../services/adminModel';
+import { AdminModel, EntitiesMapping } from '../../../services/adminModel';
 import { symPonyInfo } from '../../../../common/symbols';
+import { isModTab } from '../../../../common/adminUtils';
+import { Router } from '@angular/router';
 
+let entities: EntitiesMapping;
 @Component({
 	selector: 'pony-info',
 	templateUrl: 'pony-info.pug',
@@ -13,10 +16,17 @@ import { symPonyInfo } from '../../../../common/symbols';
 export class PonyInfo implements OnChanges {
 	@Input() pony?: Character;
 	@Input() highlight = false;
+	@Input() popoverPlacement?: string;
+	@Input() adaptivePosition?: boolean;
 	labelClass = 'badge-none';
 	private promise?: Promise<void>;
-	constructor(private model: AdminModel) {
+	constructor(private model: AdminModel, private router: Router) {
 	}
+
+	getEntityType(typeName: string) {
+		return entities && entities.entitiesMap.get(typeName || '');
+	}
+
 	get isBadCM() {
 		return !!this.pony && hasFlag(this.pony.flags, CharacterFlags.BadCM);
 	}
@@ -32,6 +42,11 @@ export class PonyInfo implements OnChanges {
 		}
 	}
 	onShown() {
+		if (!entities) {
+			this.model.getEntityMapping().then(e => {
+				entities = e;
+			});
+		}
 		if (this.pony && !this.pony[symPonyInfo] && !this.promise) {
 			this.promise = this.model.getPonyInfo(this.pony)
 				.finally(() => this.promise = undefined);
@@ -40,9 +55,9 @@ export class PonyInfo implements OnChanges {
 	get ponyInfo() {
 		return this.pony?.[symPonyInfo];
 	}
-	click() {
-		console.log(this.pony);
-	}
+	// click() {
+	// 	//console.log(this.pony);
+	// }
 	get state() {
 		return this.pony?.state;
 	}
@@ -54,5 +69,11 @@ export class PonyInfo implements OnChanges {
 			};
 		});
 	}
-
+	get routerLink() {
+		if (this.pony) {
+			return [isModTab(this.router) ? '/mods' : '/admin', 'characters', this.pony!._id];
+		} else {
+			return false;
+		}
+	}
 }
