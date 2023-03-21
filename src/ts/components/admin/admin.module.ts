@@ -66,10 +66,6 @@ import { QuickAccount } from './quick-account/quick-account';
 import { AdminModsAuditLog } from './admin-mods-audit-log/admin-mods-audit-log';
 import { AdminUserSettings } from './admin-user-settings/admin-user-settings';
 import { AdminModsChatLog } from './admin-mods-chatlog/admin-mods-chatlog';
-import { AlertModalComponent } from '../../client/popups/alert';
-import { PromptModalComponent } from '../../client/popups/prompt';
-import { ConfirmModalComponent } from '../../client/popups/confirm';
-import { SmartNumberInput } from '../shared/smart-number-input/smart-number-input';
 import { AdminAccountsList } from './admin-account-list/admin-account-list';
 import { AdminCharacterEditor } from './admin-character-editor/admin-character-editor';
 import { PonyListRemoteItem } from './shared/pony-list-remote-item/pony-list-remote-item';
@@ -185,21 +181,12 @@ export const routes: Routes = [
 		AdminAccountsList,
 		AdminCharacterEditor,
 		PonyListRemoteItem,
-		AlertModalComponent,
-		PromptModalComponent,
-		ConfirmModalComponent,
-		SmartNumberInput,
 		AdminStats
 	],
 	providers: [
 		ErrorReporter,
 	],
-	bootstrap: [AdminApp],
-	entryComponents: [
-		AlertModalComponent,
-		PromptModalComponent,
-		ConfirmModalComponent,
-	]
+	bootstrap: [AdminApp]
 })
 export class AdminAppModule {
 }

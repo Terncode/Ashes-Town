@@ -23,9 +23,6 @@ import { AuthGuard } from '../services/authGuard';
 import { RollbarService, rollbarFactory, RollbarErrorHandler } from '../services/rollbarErrorHandler';
 import { ErrorReporter } from '../services/errorReporter';
 import { RollbarErrorReporter } from '../services/rollbarErrorReporter';
-import { AlertModalComponent } from '../../client/popups/alert';
-import { ConfirmModalComponent } from '../../client/popups/confirm';
-import { PromptModalComponent } from '../../client/popups/prompt';
 
 export const routes: Routes = [
 	{ path: '', component: Home },
@@ -60,9 +57,6 @@ export const routes: Routes = [
 		Account,
 		Character,
 		EditorBox,
-		AlertModalComponent,
-		PromptModalComponent,
-		ConfirmModalComponent,
 	],
 	providers: [
 		{ provide: RollbarService, useFactory: rollbarFactory },
@@ -70,11 +64,6 @@ export const routes: Routes = [
 		{ provide: ErrorReporter, useClass: RollbarErrorReporter },
 	],
 	bootstrap: [App],
-	entryComponents: [
-		AlertModalComponent,
-		PromptModalComponent,
-		ConfirmModalComponent,
-	]
 })
 export class AppModule {
 }

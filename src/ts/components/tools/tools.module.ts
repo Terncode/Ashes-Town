@@ -35,7 +35,6 @@ import { ToolsMap } from './tools-map/tools-map';
 import { ToolsIndex } from './tools-index/tools-index';
 import { ToolsApp } from './tools';
 import { ToolsInventory } from './tools-inventory/tools-inventory';
-import { SmartNumberInput } from '../shared/smart-number-input/smart-number-input';
 
 export const routes: Routes = [
 	{ path: '', component: ToolsIndex },
@@ -93,7 +92,6 @@ export const routes: Routes = [
 		ToolsUI,
 		ToolsIndex,
 		ToolsApp,
-		SmartNumberInput,
 	],
 	providers: [
 		ErrorReporter,
