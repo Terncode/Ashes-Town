@@ -8238,6 +8238,12 @@ export const gardenFlower2A = doodad(n('gardenFlower2A'), sprites.stableGarden_t
 export const gardenFlower2B = doodad(n('gardenFlower2B'), sprites.stableGarden_trees_flower2B, 4, 12, 0);
 export const gardenFlower2C = doodad(n('gardenFlower2C'), sprites.stableGarden_trees_flower2C, 4, 11, 0);
 
+export const gardenTreeMainBase = doodad(n('gardenTreeMainBase'), sprites.stableGarden_trees_treeMainBase, 98, 18, 0);
+export const gardenTreeMainTrunk = doodad(n('gardenTreeMainTrunk'), sprites.stableGarden_trees_treeMainTrunk, 49, 140, 0, mixCover(-40, -150, 90, 120), mixOrder(1), mixFlags(EntityFlags.SeeThrough));
+export const gardenTreeMainListva = doodad(n('gardenTreeMainListva'), sprites.stableGarden_trees_treeMainListva, 113, 277, 0, mixCover(-100, -256, 218, 194), mixOrder(3), mixFlags(EntityFlags.SeeThrough));
+//export const gardenTreeMainShadow = doodad(n('gardenTreeMainShadow'), sprites.stableGarden_trees_treeMainShadow, 112, 140, 0, mixOrder(3));
+export const gardenTreeMainShadow = registerMix(n('gardenTreeMainShadow'), mixDrawShadow(sprites.stableGarden_trees_treeMainShadow, 112, 140), mixOrder(2));
+
 export const gardenZemlya1 = doodad(n('gardenZemlya1'), sprites.stableGarden_zemlya1, 65, 11, 0, mixColliderRect(-73, -1, 145, 26));
 export const gardenZemlya2 = doodad(n('gardenZemlya2'), sprites.stableGarden_zemlya2, 17, 11, 0, mixColliderRect(-25, -1, 47+2, 128));
 
