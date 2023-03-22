@@ -818,9 +818,6 @@ export class PonyTownGame implements Game {
 			
 			window.addEventListener('resize', () => {
 				this.resized = true;
-				this.resizedCamera = true;
-				this.resizeCamera();
-				this.animateCamera();
 				DEVELOPMENT && log(`resized ${window.innerHeight} (${window.scrollY})`);
 			});
 
@@ -857,8 +854,6 @@ export class PonyTownGame implements Game {
 		//this.audio.initMusicTrack(this.season, this.holiday, this[symGameMap].type, this[symGameMap].state.weather);
 		//this.audio.playOrSwitchToRandomTrackAll();
 		clearItemCache();
-		this.resizeCamera();
-		this.animateCamera();
 	}
 	togglePixelRatio() {
 		pixelRatioEnabled = !pixelRatioEnabled;
@@ -1055,8 +1050,9 @@ export class PonyTownGame implements Game {
 			this.drunkInput.enabled = (!!((player.drunk || 0) >= 5));
 		}
 
-
-		this.resizeCamera();
+		if (!this.resizedCamera) {
+			this.resizeCamera();
+		}
 		this.updateCameraShift();
 
 		const actualZoom = this.zoom * integerPixelRatio();
@@ -1284,9 +1280,8 @@ export class PonyTownGame implements Game {
 	setPlayer(player: Pony) {
 		this.player = player;
 		centerCameraOn(this.camera.current, player);
-		requestAnimationFrame(() => {
-			this.animateCamera();
-		});
+		updateCamera(this.camera.current, player, this[symGameMap]);
+		this.animateCamera();
 		this.screenEffects.onOptionsUpdate(true);
 		this.send(server => server.loaded());
 		this.triggerDeadScreen();
@@ -1915,15 +1910,20 @@ export class PonyTownGame implements Game {
 			h++;
 		}
 
-		if (canvas && w && h && (canvas.width !== w || canvas.height !== h || this.lastCanvasRatio !== ratio)) {
-			canvas.width = w;
-			canvas.height = h;
-			canvas.style.width = `${w / ratio}px`;
-			canvas.style.height = `${h / ratio}px`;
-			this.lastCanvasRatio = ratio;
-			DEVELOPMENT && log(`scrollY: ${window.scrollY}`);
+		if (w && h) {
+			if (canvas && (canvas.width !== w || canvas.height !== h || this.lastCanvasRatio !== ratio)) {
+				canvas.width = w;
+				canvas.height = h;
+				canvas.style.width = `${w / ratio}px`;
+				canvas.style.height = `${h / ratio}px`;
+				this.lastCanvasRatio = ratio;
+				this.resized = false;
+				this.resizeCamera();
+				this.animateCamera();
+				DEVELOPMENT && log(`scrollY: ${window.scrollY}`);
+			}
+			this.resized = false;
 		}
-		this.resized = false;
 	}
 	private initializeFrameBuffers(
 		{ gl, frameBuffer, frameBuffer2 }: WebGL, width: number, height: number, useDepthBuffer: boolean
