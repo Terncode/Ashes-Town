@@ -2153,7 +2153,7 @@ export class PonyTownGame implements Game {
 		}
 	}
 	animateCamera(delta = 10000) {
-		if (this.settings.browser.smoothCamera) {
+		if (this.settings.browser.smoothCamera && !this.player?.ghosting) {
 			const m = this.zoom * this.smoothCamConfig.m;
 			const zoomingOrMoving = this.camera.calc.w !== this.camera.current.w && this.camera.calc.h !== this.camera.current.h;
 			const mzm = zoomingOrMoving ? this.smoothCamConfig.cameraMultiplayerPosZoom :  this.smoothCamConfig.cameraMultiplayerPos;
