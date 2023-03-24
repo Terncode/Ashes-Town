@@ -347,7 +347,7 @@ export const invAppleGreen = describeInventoryItem('apple_green', { default: 'Ap
 	invAction: InvAction.Hold,
 	maxQuantity: 16,
 	icon: {
-		sprite: sprites.foodFruit_apple,
+		sprite: sprites.foodFruit_appleleaf,
 		palletIndex: 1,
 	}
 });
