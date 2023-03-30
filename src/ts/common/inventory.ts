@@ -412,7 +412,7 @@ export const invCarrot = describeInventoryItem('carrot', { default: 'Carrot', ru
 export const invCookie = describeInventoryItem('cookie', { default: 'Cookie', ru: 'Печенье'}, {
 	holdableType: [entities.cookie.type],
 	invAction: InvAction.Hold,
-	maxQuantity: 1,
+	maxQuantity: 16,
 	icon: {
 		sprite: sprites.candy_cookie,
 	}
