@@ -72,7 +72,7 @@ export function createDefaultPony(): PonyInfo {
 export function createBasePony(): PonyInfo {
 	return syncLockedPonyInfo({
 		head: spriteSet(0, true, 'ff0000', ['800000', '32cd32', 'da70d6', 'dc143c', '7fffd4']),
-		extraFaceMarkings: spriteSet(0, true, '000000', ['800000', '32cd32', 'da70d6', 'dc143c', '7fffd4', 'ffff00', '0000ff']),
+		extraFaceMarkings: spriteSet(0, true, 'ffffff00', ['800000', '32cd32', 'da70d6', 'dc143c', '7fffd4', 'ffff00', '0000ff']),
 		nose: spriteSet(0, true, 'ff0000', ['800000', '32cd32', 'da70d6', 'dc143c', '7fffd4']),
 		ears: spriteSet(0, true, 'ff0000'),
 		horn: spriteSet(0, true, 'ff0000'),
@@ -290,11 +290,15 @@ function syncLockedBasePonyInfo<T>(
 
 	syncLockedSpriteSet<T>(info.head, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
 
-	syncLockedSpriteSet<T>(info.extraFaceMarkings, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
-	if (info.extraFaceMarkings && info.extraFaceMarkings.fills) {
-		info.extraFaceMarkings.fills[0] = transparentColor;
+	// TOFIX: syncLockedSpriteSet is improperly handling alpha colors
+	// syncLockedSpriteSet<T>(info.extraFaceMarkings, customOutlines, fillToOutline);
+	if (info.extraFaceMarkings) {
+		for (let i = 0; i < info.extraFaceMarkings.lockOutlines!.length; i++) {
+			if (info.extraFaceMarkings.outlines![i]) {
+				info.extraFaceMarkings.outlines![i] = !customOutlines || info.extraFaceMarkings.lockOutlines![i] ? transparentColor : info.extraFaceMarkings.outlines![i];
+			}
+		}
 	}
-
 	syncLockedSpriteSet<T>(info.nose, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
 	syncLockedSpriteSet<T>(info.ears, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
 	syncLockedSpriteSet<T>(info.horn, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
