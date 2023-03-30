@@ -4125,7 +4125,7 @@ export const pizzaBoxSpoiled = doodad(n('pizzaBoxSpoiled'), sprites.pizza_pizzaB
 
 export const pizzaSpoiledLying = registerMix(n('pizzaSpoiledLying'), mixAnimation(sprites.pizza_pizzaSpoiledLying, 12, 13	, 10),
 	mixFlags(EntityFlags.Interactive),
-	mixInteract(-14, 4, 24, 12, 2),
+	mixInteract(-14, 4, 24, 12, 1),
 	mixInteractAction(InteractAction.GiveSpoiledPizza));
 
 export const gingerbreadhouse = doodad(n('gingerbreadhouse'), sprites.food2_gingerbreadhouse, 14, 19, 0, mixColliderRect(-14, -4, 28, 18, false));
@@ -7750,7 +7750,7 @@ export const stablePoolWatertileBorder = doodad(n('stablePoolWatertileBorder'), 
 export const stablePoolDivingBoard = doodad(n('stablePoolDivingBoard'), sprites.stablePool_divingboard, 0, 2, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater), mixWalkableRect(0, 5, 66, 12));
 
 
-export const stablePowerArtTable = doodad(n('stablePowerArtTable'), sprites.stablePower_arttable, 0, 24, 0, mixColliderRect(-10, 0, 96, 7));
+export const stablePowerArtTable = doodad(n('stablePowerArtTable'), sprites.stablePower_arttable, 0, 24, 0, mixColliderRect(-10, 0, 84, 34));
 export const stablePowerArtTable2 = doodad(n('stablePowerArtTable2'), sprites.stablePower_arttable2, 14, 26, 0, mixColliderRect(-19, 0, 43, 36));
 export const stablePowerArtTable2b = doodad(n('stablePowerArtTable2b'), sprites.stablePower_arttable2b, 14, 26, 0, mixColliderRect(-19, 0, 43, 36));
 export const stablePowerGenerator2 = doodad(n('stablePowerGenerator2'), sprites.stablePower2_generator2, 0, 76, 0, mixColliderRect(-12, -34, 108, 48));
@@ -7954,7 +7954,7 @@ export const stableWallMedicalNoCover = doodad(n('stableWallMedicalNoCover'), sp
 export const stableWallSecurityNoCover = doodad(n('stableWallSecurityNoCover'), sprites.stableWalls$palettes_wallSingle, 0, 72, 1, stableWallCollider, stableWallTopChild);
 
 export const stableWallGardenGraffitiLeft1 = doodad(n('stableWallGardenGraffitiLeft1'), sprites.stableGarden_graffitiLeft1, -8, 109, 0, mixColliderRounded(0, 0, 47*4, 0, 0, true), mixOrder(-1));
-export const stableWallGardenGraffitiLeft2 = doodad(n('stableWallGardenGraffitiLeft2'), sprites.stableGarden_graffitiLeft2, 0, 109, 0, mixColliderRounded(-8, 0, 47*3, 0, 0, true), mixOrder(-1));
+export const stableWallGardenGraffitiLeft2 = doodad(n('stableWallGardenGraffitiLeft2'), sprites.stableGarden_graffitiLeft2, 0, 109, 0, mixColliderRounded(-8, 0, 47*2, 0, 0, true), mixOrder(-1));
 export const stableWallGardenGraffitiRight1 = doodad(n('stableWallGardenGraffitiRight1'), sprites.stableGarden_graffitiRight1, 0, 109, 0, mixColliderRounded(-8, 0, 47*3, 0, 0, true), mixOrder(-1));
 export const stableWallGardenGraffitiRight2 = doodad(n('stableWallGardenGraffitiRight2'), sprites.stableGarden_graffitiRight2, 1, 109, 0, mixColliderRounded(-7, 0, 47*4, 0, 0, true), mixOrder(-1));
 export const stableWallGardenGraffitiMiddle1 = doodad(n('stableWallGardenGraffitiMiddle1'), sprites.stableGarden_graffitiMiddle1, 0, 109, 0, mixColliderRounded(-8, 0, 47*4, 0, 0, true), mixOrder(-1));
@@ -8153,8 +8153,8 @@ export const stableDoorAlarm = registerMix(n('stableDoorAlarm'),
 
 export const stableWallArcDecontamination = doodad(n('stableWallArcDecontamination'), sprites.stableWalls$arcs_wallDoorArcDecontamination, 39, 68, 0,
 	mixColliders(
-		collider(-34, -16, 10, 23, true),
-		collider(24, -16, 10, 23, true)));
+		collider(-54, -16, 30, 23, true),
+		collider(24, -16, 30, 23, true)));
 export const stableDoorAlarmDecontamination = registerMix(n('stableDoorAlarmDecontamination'),
 	mixOrder(2),
 	mixAnimation(sprites.stableDoorAlarmDecontamination, 8, 16, 71, {
@@ -8216,7 +8216,7 @@ export const gardenPochva6 = doodad(n('gardenPochva6'), sprites.stableGarden_poc
 export const gardenTomat = doodad(n('gardenTomat'), sprites.stableGarden_tomat, 4, 7, 0);
 export const gardenTomatPlant = doodad(n('gardenTomatPlant'), sprites.stableGarden_tomatPlant, 17, 62, 0);
 //planted in pot trees = tree1 Y 73+18, tree2 Y 71+18, tree3 Y 72+18
-const stableTreeCollider = mixColliderRounded(-13, 0, 26, 5, 4);
+const stableTreeCollider = mixColliderRounded(-13, -2, 26, 5, 4);
 export const gardenTree1A = doodad(n('gardenTree1A'), sprites.stableGarden_trees_tree1, 25, 75, 0, mixOrder(1), mixFlags(EntityFlags.SeeThrough), stableTreeCollider);
 export const gardenTree1B = doodad(n('gardenTree1B'), sprites.stableGarden_trees_tree1, 25, 75, 1, mixOrder(1), mixFlags(EntityFlags.SeeThrough), stableTreeCollider);
 export const gardenTree1C = doodad(n('gardenTree1C'), sprites.stableGarden_trees_tree1, 25, 75, 2, mixOrder(1), mixFlags(EntityFlags.SeeThrough), stableTreeCollider);
@@ -8239,7 +8239,7 @@ export const gardenFlower2B = doodad(n('gardenFlower2B'), sprites.stableGarden_t
 export const gardenFlower2C = doodad(n('gardenFlower2C'), sprites.stableGarden_trees_flower2C, 4, 11, 0);
 
 export const gardenTreeMainBase = doodad(n('gardenTreeMainBase'), sprites.stableGarden_trees_treeMainBase, 98, 18, 0);
-export const gardenTreeMainTrunk = doodad(n('gardenTreeMainTrunk'), sprites.stableGarden_trees_treeMainTrunk, 49, 140, 0, mixCover(-40, -150, 90, 120), mixOrder(1), mixFlags(EntityFlags.SeeThrough));
+export const gardenTreeMainTrunk = doodad(n('gardenTreeMainTrunk'), sprites.stableGarden_trees_treeMainTrunk, 49, 140, 0, mixCover(-40, -150, 90, 120), mixColliderRounded(-45, -32, 91, 63, 5), mixOrder(1), mixFlags(EntityFlags.SeeThrough));
 export const gardenTreeMainListva = doodad(n('gardenTreeMainListva'), sprites.stableGarden_trees_treeMainListva, 113, 277, 0, mixCover(-100, -256, 218, 194), mixOrder(3), mixFlags(EntityFlags.SeeThrough));
 //export const gardenTreeMainShadow = doodad(n('gardenTreeMainShadow'), sprites.stableGarden_trees_treeMainShadow, 112, 140, 0, mixOrder(3));
 export const gardenTreeMainShadow = registerMix(n('gardenTreeMainShadow'), mixDrawShadow(sprites.stableGarden_trees_treeMainShadow, 112, 140), mixOrder(2));
@@ -8257,7 +8257,7 @@ export const gardenZemlya5 = doodad(n('gardenZemlya5'), sprites.stableGarden_zem
 //], mixOrder(1));
 //export const gardenTree3CCCCCC = doodad(n('gardenTree3CCCCCC'), sprites.stableGarden_trees_tree3, 23, 75, 2, mixOrder(1), mixFlags(EntityFlags.SeeThrough), stableTreeCollider, CCCCCCCCCCC);
 
-export const gardenApples1A = doodad(n('gardenApples1A'), sprites.stableGarden$treefruit_apples1A, 22, 55, 0, mixOrder(2), mixFlags(EntityFlags.SeeThrough));
+export const gardenApples1A = doodad(n('gardenApples1A'), sprites.stableGarden$treefruit_apples1A, 22, 52, 0, mixOrder(2), mixFlags(EntityFlags.SeeThrough));
 export const gardenApples2B = doodad(n('gardenApples2B'), sprites.stableGarden$treefruit_apples2B, 23, 55, 0, mixOrder(2), mixFlags(EntityFlags.SeeThrough));
 export const gardenApples3C = doodad(n('gardenApples3C'), sprites.stableGarden$treefruit_apples3C, 21, 59, 0, mixOrder(2), mixFlags(EntityFlags.SeeThrough));
 export const gardenOranges2C = doodad(n('gardenOranges2C'), sprites.stableGarden$treefruit_oranges2C, 23, 55, 0, mixOrder(2), mixFlags(EntityFlags.SeeThrough));
