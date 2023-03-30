@@ -34,7 +34,6 @@ interface FieldDefinition<T> {
 	default?: T;
 	omit?: (info: PonyInfoBase<any, SpriteSet<any>>) => boolean;
 	dontSave?: boolean;
-	skipFirstPatternColor?: boolean;
 }
 
 interface SetDefinition extends FieldDefinition<PrecompressedSet> {

@@ -48,7 +48,6 @@ export function spriteSet(type: number, lockFirstFill = true, fill = 'ffd700', o
 
 	const fills = [fill, ...otherFills];
 	const outlines = fills.map(fillToOutline);
-
 	return {
 		type,
 		pattern: 0,
@@ -263,7 +262,7 @@ function getOutlineOf2<T>(set: SpriteSet<T> | undefined, defaultColor: T): T | u
 }
 
 function syncLockedBasePonyInfo<T>(
-	info: PonyInfoGeneric<T>, fillToOutline: FillToOutline<T>, defaultColor: T
+	info: PonyInfoGeneric<T>, fillToOutline: FillToOutline<T>, defaultColor: T, transparentColor: T
 ): PonyInfoGeneric<T> {
 	const customOutlines = !!info.customOutlines;
 
@@ -290,7 +289,12 @@ function syncLockedBasePonyInfo<T>(
 	}
 
 	syncLockedSpriteSet<T>(info.head, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
-	syncLockedSpriteSet<T>(info.extraFaceMarkings, customOutlines, fillToOutline);
+
+	syncLockedSpriteSet<T>(info.extraFaceMarkings, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
+	if (info.extraFaceMarkings && info.extraFaceMarkings.fills) {
+		info.extraFaceMarkings.fills[0] = transparentColor;
+	}
+
 	syncLockedSpriteSet<T>(info.nose, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
 	syncLockedSpriteSet<T>(info.ears, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
 	syncLockedSpriteSet<T>(info.horn, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
@@ -396,7 +400,7 @@ function syncLockedBasePonyInfo<T>(
 export function syncLockedPonyInfo(info: PonyInfo): PonyInfo {
 	const darkenLocked = !!info.freeOutlines && !!info.darkenLockedOutlines;
 	const fillToOutlineFunc = darkenLocked ? fillToOutlineWithDarken : fillToOutline;
-	return syncLockedBasePonyInfo<string>(info, fillToOutlineFunc, '000000');
+	return syncLockedBasePonyInfo<string>(info, fillToOutlineFunc, '000000', 'ffffff00');
 }
 
 function fillToOutlineSafe(color: number | undefined) {
@@ -410,7 +414,7 @@ function fillToOutlineSafeWithDarken(color: number | undefined) {
 export function syncLockedPonyInfoNumber(info: PonyInfoNumber): PonyInfoNumber {
 	const darkenLocked = !!info.freeOutlines && !!info.darkenLockedOutlines;
 	const fillToOutlineFunc = darkenLocked ? fillToOutlineSafeWithDarken : fillToOutlineSafe;
-	return syncLockedBasePonyInfo<number>(info, fillToOutlineFunc, BLACK);
+	return syncLockedBasePonyInfo<number>(info, fillToOutlineFunc, BLACK, TRANSPARENT);
 }
 
 // PalettePonyInfo

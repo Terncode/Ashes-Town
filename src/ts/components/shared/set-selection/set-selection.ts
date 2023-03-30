@@ -35,7 +35,6 @@ export class SetSelection implements OnChanges {
 	@Input() compact = false;
 	@Input() onlyPatterns = false;
 	@Input() darken = true;
-	@Input() skipFirstColorPattern = false;
 	@Input() showColorPickers = true;
 	@Input() allowTransparent = false;
 	@Output() change = new EventEmitter<void>();
