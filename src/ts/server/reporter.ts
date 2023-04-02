@@ -9,7 +9,7 @@ import { writeAuditLog } from './logger';
 import { server } from './config';
 
 const maxDescLength = 300;
-const maxExtendedDescriptionLen = 2048;
+const maxExtendedDescriptionLen = 4096;
 
 /* istanbul ignore next */
 const createLogEvent = (config: ServerConfig) =>
@@ -75,7 +75,10 @@ export function createReporter(server: ServerConfig, account?: ID, pony?: ID, or
 		Logger.logger.error(message, desc || '');
 	};
 	const error = (error: Error, desc?: string) => {
-		log('danger', error.message, desc);
+		if (!error.stack)
+			Error.captureStackTrace(error);
+
+		log('danger', error.message, `${error.stack}\n${desc}`, undefined, undefined, false);
 		Logger.logger.error(error, desc || '');
 	};
 	const system = (message: string, desc?: string, logEvent = true) => {
