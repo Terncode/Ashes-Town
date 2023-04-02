@@ -202,7 +202,7 @@ export function logRemovedCharacter({ _id, account, name, info }: ICharacter) {
 
 const COPY_DISTANCE = 20;
 const COPY_DETECTION = SECOND * 30;
-const COPY_MATCH = 0.5; // 80%
+const COPY_MATCH = 0.85; // 85%
 export async function swapCharacter(client: IClient, world: World, query: MongoQuery<ICharacter>) {
 	const { server, offlineClients, activeClients } = world;
 	if (client.isSwitchingMap)
@@ -290,7 +290,7 @@ export async function swapCharacter(client: IClient, world: World, query: MongoQ
 	updateClientCharacter(client, character);
 	activeClients.updateClientByCharacterId(client, oldCharacterId);
 	updatePony(client.pony, client.account, client.character);
-	updatePonyFromState(client.pony, getCharacterState(character, server.id, client.map));//
+	updatePonyFromState(client.pony, getCharacterState(character, server.id, client.map));
 	const options = client.pony.options as PonyOptions;
 	if (!options.tag) {
 		options.tag = undefined;
