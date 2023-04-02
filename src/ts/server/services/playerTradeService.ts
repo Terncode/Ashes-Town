@@ -447,8 +447,8 @@ export class PlayerTradeService {
 			return;
 		}
 
-		player0C.reporter.systemLog(`Player trade: executing user trade with [${player1C.accountId}]`);
-		player1C.reporter.systemLog(`Player trade: executing user trade with [${player0C.accountId}]`);
+		player0C.reporter.systemLog(`Player trade: Executing user trade with [${player1C.accountId}]`);
+		player1C.reporter.systemLog(`Player trade: Executing user trade with [${player0C.accountId}]`);
 
 
 		let player0NewMoney = player0C.money.get() - tradeTracker.player0.price;
