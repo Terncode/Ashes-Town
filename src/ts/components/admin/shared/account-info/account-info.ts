@@ -14,6 +14,7 @@ import {
 	faClock, faBan, faMapMarkerAlt, faLocationArrow, faQuestionCircle
 } from '../../../../client/icons';
 import { Router } from '@angular/router';
+import { customConfirm } from '../../../../client/popups/confirm';
 
 const EMPTY_ROLES: string[] = [];
 const oldTime = fromNow(-14 * DAY).getTime();
@@ -302,8 +303,8 @@ export class AccountInfo implements OnInit, OnChanges {
 	toggleSupporterFlag(value: SupporterFlags) {
 		this.model.setSupporterFlags(this.account._id, this.account.supporterFlags! ^ value);
 	}
-	resetSupporterFlags() {
-		if (confirm('Are you sure you want to reset supporter flags? This action is irreversible')) {
+	async resetSupporterFlags() {
+		if (await customConfirm( this.modalService, 'Are you sure you want to reset supporter flags?\nThis action is irreversible')) {
 			this.model.setSupporterFlags(this.account._id, 0);
 		}
 	}
