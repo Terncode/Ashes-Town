@@ -56,6 +56,7 @@ export interface GeneralSettings {
 	suspiciousSafeInstantWholeMessages?: string;
 	suspiciousAuths?: string;
 
+	verboseLogging?: boolean;
 }
 
 // NOTE: also update createLoginServerStatus()
@@ -65,6 +66,7 @@ export const LOGIN_SERVER_SETTINGS: { id: keyof GeneralSettings; label: string; 
 	{ id: 'reportPotentialDuplicates', label: 'Report potential duplicates' },
 	{ id: 'autoMergeDuplicates', label: 'Auto-merge duplicates' },
 	{ id: 'reportSuspiciousApps', label: 'Report suspicious apps' },
+	{ id: 'verboseLogging', label: 'Verbose logging' },
 ];
 
 export interface ServerLiveSettings {

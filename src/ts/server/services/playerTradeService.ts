@@ -551,7 +551,7 @@ export class PlayerTradeService {
 			const data = idValidator.get(pointer.selfIndex);
 			if (data) {
 				if (data !== item.id) {
-					client.reporter.mod.other(`Player trade: Sent invalid item pointer! ID difference on selfIndex`);
+					client.reporter.systemLog(`Player trade: Sent invalid item pointer! ID difference on selfIndex`);
 					return false;
 				}
 			} else {

@@ -281,7 +281,9 @@ export function authRoutes(
 		use(id, new strategy(options, (req, _accessToken, _refreshToken, oauthProfile, callback) => {
 			const profile = getProfile(id, oauthProfile);
 			if (profile.provider === 'discord' && isDiscordAccountNew(profile)) {
-				logYoungDiscordAccount(server, profile, req.user as IAccount);
+				if (settings.verboseLogging) {
+					logYoungDiscordAccount(server, profile, req.user as IAccount);
+				}
 
 				// callback(new UserError('This discord account is too new', {log: 'account signin blocked because discord is too new'}), null);
 				// return;

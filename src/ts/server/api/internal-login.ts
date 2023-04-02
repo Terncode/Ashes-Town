@@ -23,7 +23,7 @@ export function createLoginServerStatus(settings: Settings, live: ServerLiveSett
 		suspiciousSafeWholeMessages: settings.suspiciousSafeWholeMessages || '',
 		suspiciousSafeInstantMessages: settings.suspiciousSafeInstantMessages || '',
 		suspiciousSafeInstantWholeMessages: settings.suspiciousSafeInstantWholeMessages || '',
-
+		verboseLogging: settings.verboseLogging || false,
 		updating: live.updating,
 		dead: false,
 	};
