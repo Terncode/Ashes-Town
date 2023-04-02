@@ -5,5 +5,5 @@ account-info(
 	[showDuplicates]="showDuplicates")
 span(*ngIf="basic && !basicClickable")
 	| {{account?.name || '[none]'}} [{{account?._id | slice:-3}}]
-a(*ngIf="!basic && basicClickable" [routerLink]="['/accounts', accountId]" )
+a(*ngIf="!basic && basicClickable" [routerLink]="routerLink" )
 	| {{account?.name || '[none]'}} [{{account?._id | slice:-3}}]
