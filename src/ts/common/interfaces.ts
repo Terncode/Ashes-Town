@@ -211,24 +211,24 @@ export const enum EntityState {
 	HeadTurned = 4,
 	Magic = 8,
 	// CanFly ?, // Or in flags ?
-
+	OpenedWings = 16,
 	// pony state
-	PonyStanding = 0 << 4,
-	PonyWalking = 1 << 4,
-	PonyTrotting = 2 << 4,
-	PonySitting = 3 << 4,
-	PonyLying = 4 << 4,
-	PonyFlying = 5 << 4,
-	PonySprinting = 6 << 4,
-	PonyDrunkStanding = 7 << 4,
-	PonyDrunkSitting = 8 << 4,
-	PonyJumping = 9 << 4,
-	PonyStateMask = 0xf << 4,
+	PonyStanding = 0 << 5,
+	PonyWalking = 1 << 5,
+	PonyTrotting = 2 << 5,
+	PonySitting = 3 << 5,
+	PonyLying = 4 << 5,
+	PonyFlying = 5 << 5,
+	PonySprinting = 6 << 5,
+	PonyDrunkStanding = 7 << 5,
+	PonyDrunkSitting = 8 << 5,
+	PonyJumping = 9 << 5,
+	PonyStateMask = 0xf << 5,
 
 	// animated entities
 	AnimationMask = 0xf << 4,
 
-	// max 0xff
+	// max 0xfff
 }
 
 export const enum Variant {
@@ -775,6 +775,7 @@ export interface Pony extends Entity {
 	discardBatch: boolean;
 	headTime: number;
 	blinkTime: number;
+	wingOverrideTime: number;
 	nextBlink: number;
 	ponyState: PonyState;
 	drawingOptions: DrawPonyOptions;
@@ -1711,6 +1712,7 @@ export const enum Action {
 	ToggleTallWalls,
 	Shoot,
 	MeleeAttack,
+	OpenWings,
 
 	HoldTool,
 	MoveEntity,
@@ -2097,6 +2099,7 @@ export interface PonyState {
 	headTurned: boolean;
 	headTilt: number;
 	headTurn: number;
+	wingFrameOverride: number;
 	blinkFrame: number;
 	expression: Expression | undefined;
 	holding: Entity | undefined;
@@ -2420,7 +2423,7 @@ export const enum ExpressionExtra {
 	Cry = 4, // overrides tears
 	Tears = 8,
 	Hearts = 16,
-	Drunk = 32
+	Drunk = 32,
 	//max: 63
 }
 

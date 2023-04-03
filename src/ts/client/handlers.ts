@@ -332,6 +332,9 @@ function createPonyEntity(
 		}
 	}
 
+	if (hasFlag(state, EntityState.OpenedWings)) {
+		pony.ponyState.wingFrameOverride = 5;
+	}
 	return pony;
 }
 

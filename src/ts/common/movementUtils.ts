@@ -78,7 +78,7 @@ export function encodeMovement(
 	const camH = (camera.h & 0xfff) >>> 0;
 
 	const a = pixelX | ((dir & 0xff) << 24);
-	const b = pixelY | ((flags & 0xff) << 24);
+	const b = pixelY | ((flags & 0xfff) << 24);
 	const c = time;
 	const d = (camX << 20) | (camY << 8) | (camW >>> 4);
 	const e = ((camW & 0xf) << 12) | camH;
@@ -105,7 +105,7 @@ export function decodeMovement(a: number, b: number, c: number, d: number, e: nu
 	const x = toWorldX(pixelX + 0.5);
 	const y = toWorldY(pixelY + 0.5);
 	const dir = (a >>> 24) & 0xff;
-	const flags = (b >>> 24) & 0xff;
+	const flags = (b >>> 24) & 0xfff;
 	const time = c;
 
 	const camX = pixelX - ((d >>> 20) & 0xfff);

@@ -3,14 +3,14 @@ import { canPonyLie, canPonyFlyUp, canPonyStand, canPonySit, doBoopPonyAction } 
 import { PonyTownGame } from './game';
 import {
 	setPonyState, canBoop, isPonyLying, isPonyFlying, isPonyStanding, isPonySitting, getInteractBounds,
-	isFacingRight, closestEntity, entityInRange, isPonyDrunkStanding, isPonyDrunkSitting, isPonyDrunk, isPony
+	isFacingRight, closestEntity, entityInRange, isPonyDrunkStanding, isPonyDrunkSitting, isPonyDrunk, isPony, canExtendWingsOnGround
 } from '../common/entityUtils';
 import { EntityState, Action, Pony, ChatType, EntityFlags, Point, Rect, MapFlags } from '../common/interfaces';
 import { FLY_DELAY, } from '../common/constants';
 import { randomString } from '../common/stringUtils';
 import { centerPoint } from '../common/rect';
 import { pointToWorld, roundPositionX, roundPositionY } from '../common/positionUtils';
-import { symGameMap } from '../common/symbols';
+import { symGameMap, symPalettePonyInfo } from '../common/symbols';
 import { massiveLights } from '../common/entityConstants';
 import { pickAnyEntities, pickEntitiesByRect } from '../common/bounds';
 
@@ -49,6 +49,16 @@ export function handleActionCommand(message: string, game: PonyTownGame): boolea
 						standAction(player, game);
 					} else {
 						sitAction(player, game);
+					}
+				}
+				return true;
+			case 'extendwings':
+			case 'extend-wings':
+			case 'open-wings':
+			case 'openwings':
+				if (player) {
+					if (canExtendWingsOnGround(player[symPalettePonyInfo])) {
+						game.send(server => server.action(Action.OpenWings));
 					}
 				}
 				return true;

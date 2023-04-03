@@ -376,7 +376,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 
 	const shadow = atDef(state.animation.shadow, state.animationFrame, defaultShadow);
 	const backOffset = at(offsets.backAccessoryOffsets, body)!;
-	const wing = at(wings, frame.wing);
+	const wing = at(wings, state.wingFrameOverride ? state.wingFrameOverride | 0 : frame.wing);
 	const flipped = options.flipped;
 
 	const headOffset = clamp(state.headTurn, 0, headOffsetsX.length - 1);

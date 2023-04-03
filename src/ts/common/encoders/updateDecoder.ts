@@ -116,7 +116,7 @@ export function readOneUpdate(reader: BinaryReader): DecodedUpdate | undefined {
 	}
 
 	if ((flags & UpdateFlags.State) !== 0) {
-		update.state = readUint8(reader);
+		update.state = readUint16(reader);
 	}
 
 	if ((flags & UpdateFlags.Expression) !== 0) {

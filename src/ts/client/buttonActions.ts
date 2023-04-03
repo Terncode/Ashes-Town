@@ -136,6 +136,9 @@ const actionActions = [
 	actionButtonAction('drop', DefinedLocalization.define({default: 'Drop item', ru: 'Выбросить предмет' }), Action.Drop),
 	actionButtonAction('drop-toy', DefinedLocalization.define({default: 'Drop toy', ru: 'Снять игрушку' }), Action.DropToy),
 	actionButtonAction('magic', DefinedLocalization.define({default: 'Magic', ru: 'Магия' }), Action.Magic),
+
+	actionButtonAction('open-wings', DefinedLocalization.define({default: 'Open wings',/* ru: '' */}), Action.OpenWings),
+
 	actionButtonAction('interact', DefinedLocalization.define({default: 'Use item / Interact', ru: 'Взаимодействие' }), 0, UserInput.INTERACT),
 ];
 if (DEVELOPMENT) {
@@ -859,6 +862,11 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 								const state = { ...createState(), headAnimation: laugh, headAnimationFrame: 3 };
 								drawPony(batch, actionPonyWithHorn, state, 17, 48, defaultDrawPonyOptions());
 								batch.drawSprite(sprites.magic_icon, WHITE, defaultPalette, 4, 2);
+								break;
+							}
+							case 'open-wings': {
+								const state = { ...createState(), animation: fly, frame: 5 };
+								drawPony(batch, actionPonyWithWings, state, 1, 50, defaultDrawPonyOptions());
 								break;
 							}
 							case 'shoot': {

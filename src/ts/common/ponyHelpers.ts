@@ -14,6 +14,7 @@ export function defaultPonyState(): PonyState {
 		headTilt: 0,
 		headTurn: 0,
 		blinkFrame: 0,
+		wingFrameOverride: 0,
 		blushColor: defaultBlushColor,
 		holding: undefined,
 		expression: undefined,
@@ -37,6 +38,7 @@ export function isStateEqual(a: PonyState, b: PonyState) {
 		a.expression === b.expression &&
 		a.muzzleFlashesMouth.length === b.muzzleFlashesMouth.length && // find better way to compare array
 		a.drawFaceExtra === b.drawFaceExtra &&
+		(a.wingFrameOverride) === (b.wingFrameOverride) &&
 		a.flags === b.flags;
 }
 

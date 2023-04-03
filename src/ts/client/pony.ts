@@ -3,9 +3,9 @@ import { stand, sneeze, meleeSwing } from '../common/ponyAnimations';
 import {
 	PaletteSpriteBatch, Pony, BodyAnimation, EntityState, SpriteBatch, ExpressionExtra, HeadAnimation, Palette,
 	PaletteManager, DrawOptions, Rect, EntityFlags, IMap, Entity, DoAction, Muzzle, Expression, getEyeOpenness,
-	Iris, EntityPlayerState, WorldMap, SwimType, HealthBar, PonyState, MuzzleFlash, WeaponDescriptionMelee,
+	Iris, EntityPlayerState, WorldMap, SwimType, HealthBar, PonyState, MuzzleFlash, WeaponDescriptionMelee, PalettePonyInfo,
 } from '../common/interfaces';
-import { hasFlag, pushUniq, removeItem, setFlag } from '../common/utils';
+import { clamp, hasFlag, pushUniq, removeItem, setFlag } from '../common/utils';
 import { blinkFps, MAX_HEALTH, PONY_SPEED_TROT, PONY_TYPE, SECOND } from '../common/constants';
 import { createAnEntity, boopSplashRight, boopSplashLeft, boopSplashSewerRight,
 	boopSplashSewerLeft, boopSplashSwampRight, boopSplashSwampLeft,
@@ -100,12 +100,12 @@ export function createPony(
 		hold: 0,
 		attackAnimation: 0,
 		[symPalettePonyInfo]: undefined,
-		[symPalettePonyInfo]: undefined,
 		headAnimation: undefined,
 		batch: undefined,
 		discardBatch: false,
 		headTime: Math.random() * 5,
 		blinkTime: 0,
+		wingOverrideTime: 0,
 		nextBlink: Math.random() * 5,
 		currentExpression: defaultExpr,
 		drawingOptions: { ...defaultDrawPonyOptions(), shadow: true, bounce: false }, //bounce: BETA
@@ -177,6 +177,7 @@ export function canPonyFlyUp<T>(pony: Pony, map: IMap<T>) {
 
 export function updatePonyInfo<I>(pony: Pony, info: string | Uint8Array, map: IMap<I>, apply: () => void) {
 	pony.info = info;
+	pony.ponyState.wingFrameOverride = 0;
 
 	if (pony[symPalettePonyInfo] !== undefined) {
 		releasePalettePonyInfo(pony);
@@ -633,6 +634,7 @@ export function updatePonyEntity(pony: Pony, delta: number, gameTime: number, sa
 	const blinkFrame = Math.floor((pony.blinkTime - pony.nextBlink) * blinkFps);
 	state.blinkFrame = blinkFrame < BLINK_FRAMES.length ? BLINK_FRAMES[blinkFrame] : 1;
 	state.headTurned = (pony.state & EntityState.HeadTurned) !== 0;
+
 	state.animation = getAnimation(pony.animator) || stand;
 	state.animationFrame = getAnimationFrame(pony.animator);
 
@@ -666,6 +668,8 @@ export function updatePonyEntity(pony: Pony, delta: number, gameTime: number, sa
 	const flying = isPonyFlying(pony);
 	const flyingUpOrDown = isFlyingUpOrDown(pony.animator.state);
 	const flyingOrFlyingUpOrDown = flying || flyingUpOrDown;
+
+	updateWingOverride(state, pony, flyingOrFlyingUpOrDown, pony[symPalettePonyInfo], delta);
 
 	pony.bounds = flyingOrFlyingUpOrDown ? boundsFly : bounds;
 	if (!pony.npc) {
@@ -853,5 +857,22 @@ function updateFlashes(state: PonyState, delta: number, gameTime: number) {
 	};
 	for (const flash of state.muzzleFlashesMouth) {
 		updateFlash(flash);
+	}
+}
+
+const wingOpenPattern = [0, 11, 12, 3, 4, 5];
+function updateWingOverride(state: PonyState, pony: Pony, flying: boolean, paletteInfo: PalettePonyInfo | undefined	, delta: number) {
+	if (paletteInfo && (paletteInfo.wings?.type || paletteInfo?.wingRight)) {
+		const shouldAnimate = (pony.state & EntityState.OpenedWings) !== 0 && !flying;
+		if (shouldAnimate || state.wingFrameOverride) {
+			pony.wingOverrideTime += delta;
+			if (pony.wingOverrideTime > 0.1) {
+				pony.wingOverrideTime = 0;
+				const frameInt = shouldAnimate ? 1 : -1;
+				const index = wingOpenPattern.indexOf(state.wingFrameOverride);
+				const actualFrame = clamp(index + frameInt, 0, wingOpenPattern.length - 1);
+				state.wingFrameOverride = wingOpenPattern[actualFrame];
+			}
+		}
 	}
 }

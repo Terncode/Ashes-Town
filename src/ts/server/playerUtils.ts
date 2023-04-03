@@ -1642,6 +1642,12 @@ export function execAction(client: IClient, action: Action, settings: GameServer
 		case Action.ToggleTallWalls:
 			toggleWallMode(client);
 			break;
+		case Action.OpenWings:
+			if (client.pony.canExtendWings) {
+				const has = hasFlag(client.pony.state, EntityState.OpenedWings);
+				updateEntityState(client.pony, setFlag(client.pony.state, EntityState.OpenedWings, !has));
+			}
+			break;
 		default:
 			if (isExpressionAction(action)) {
 				expressionAction(client, action);

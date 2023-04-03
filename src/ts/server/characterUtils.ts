@@ -17,7 +17,7 @@ import { canUseTag } from '../common/tags';
 import { replaceEmojis } from '../common/emoji';
 import { setEntityName, pushUpdateEntity, updateEntityState } from './entityUtils';
 import { saySystem } from './chat';
-import { isPonyFlying, isDrunk, isDrunkSittingState, isDrunkStandingState, setPonyState, canPonyMagic, canPonyFly } from '../common/entityUtils';
+import { isPonyFlying, isDrunk, isDrunkSittingState, isDrunkStandingState, setPonyState, canPonyMagic, canPonyFly, canExtendWingsOnGround } from '../common/entityUtils';
 import { createCharacterState, updateClientCharacter, setDrunkAndState, addMintAltEffect, removeTheFence, getHoldItemName } from './playerUtils';
 import { encodeExpression } from '../common/encoders/expressionEncoder';
 
@@ -149,6 +149,7 @@ export function updatePony(pony: ServerEntity, account: IAccount, character: ICh
 	pony.options = options;
 	pony.extraOptions = createExtraOptions(character);
 	pony.canFly = canPonyFly(ponyInfo);
+	pony.canExtendWings = canExtendWingsOnGround(ponyInfo);
 	pony.canMagic = canPonyMagic(ponyInfo);
 
 	// name
@@ -312,6 +313,7 @@ export async function swapCharacter(client: IClient, world: World, query: MongoQ
 	td.character = client.character;
 
 	client.pony.state &= ~EntityState.Magic;
+	client.pony.state &= ~EntityState.OpenedWings;
 
 	if (!isDrunk(options.drunk || 0) && isDrunkSittingState(client.pony.state)) {
 		updateEntityState(client.pony, setPonyState(client.pony.state, EntityState.PonySitting));

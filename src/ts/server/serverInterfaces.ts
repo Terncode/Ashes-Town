@@ -336,6 +336,7 @@ export interface ServerEntity extends Entity {
 	// flags
 	serverFlags?: ServerFlags;
 	canFly?: boolean;
+	canExtendWings?: boolean;
 	canMagic?: boolean;
 
 	// state
