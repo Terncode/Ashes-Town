@@ -83,6 +83,10 @@ const ignoreErrors = [
 	'Unable to Log In: There is a 60-minute delay before new accounts can log in to any applications. Please try again in an hour.', 
 	'No se puede iniciar sesión: Hay un retraso de 60 minutos para que las cuentas nuevas puedan iniciar sesión en las apps. Vuelve a intentarlo en una hora.',
 	'Невозможно войти: Новые аккаунты можно использовать для входа в приложения через 60 минут после регистрации. Повторите попытку через час.',
+	'No se puede entrar: Hay un retraso de 60 minutos para que las cuentas nuevas puedan entrar en las aplicaciones. Vuelve a intentarlo dentro de una hora.',
+	'Tidak Dapat Login: Ada penundaan 60 menit sebelum akun baru bisa login ke aplikasi apa pun. Harap coba lagi dalam satu jam.',
+	'Impossibile accedere: C\'è un ritardo di 60 minuti prima che i nuovi account possano accedere alle applicazioni. Riprova tra un\'ora.',
+	'Tidak Dapat Login: Ada penundaan 60 menit sebelum akun baru bisa login ke aplikasi apa pun. Harap coba lagi dalam satu jam.',
 	'Giriş Yapılamadı: Yeni hesapların herhangi bir uygulamaya giriş yapabilmesi için 60 dakika bekleme süresi vardır. Lütfen bir saat sonra tekrar dene.',
 	'无法登录: 新帐户必须等待 60 分钟才能登录应用程序，请一个小时后重试。', 
 ];
