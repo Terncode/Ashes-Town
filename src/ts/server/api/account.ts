@@ -1,7 +1,7 @@
 import * as moment from 'moment';
 import { ACCOUNT_NAME_MAX_LENGTH, ACCOUNT_NAME_MIN_LENGTH, MIN_CHATLOG_RANGE, MAX_CHATLOG_RANGE, HIDES_PER_PAGE } from '../../common/constants';
 import {
-	UpdateAccountData, AccountSettings, AccountData, ModAction, EntitiesEditorInfo, EntityNameTypes
+	UpdateAccountData, AccountSettings, AccountData, ModAction, EntityNameTypes, EntitiesEditorInfo
 } from '../../common/interfaces';
 import { getModState } from '../../common/accountUtils';
 import { toAccountData, toPonyObject, toSocialSite, toPonyObjectFields, toSocialSiteFields } from '../serverUtils';
@@ -36,24 +36,6 @@ export const allEntities = Object.keys(entities)
 	.filter(key => !includes(exclude, key))
 	.filter(key => !key || (entities as any)[key].type !== entities.item.type);
 
-function getEntityNamesToTypes() {
-	const result: EntityNameTypes[] = [];
-
-	for (const name of allEntities) {
-		const created = (entities as any)[name](0, 0);
-		const array = Array.isArray(created) ? created : [created];
-		const types = array.map(e => e.type);
-		result.push({ name, types });
-	}
-
-	return result;
-}
-
-const entitiesInfo: EntitiesEditorInfo = {
-	typeToName: entities.getEntityTypesAndNames(),
-	nameToTypes: getEntityNamesToTypes(),
-	names: allEntities,
-};
 
 interface ModActions {
 	name: string;
@@ -209,13 +191,29 @@ export const createGetAccountData =
 				}
 				data.check = modCheck;
 			}
-
-			if ((BETA || EXPERIMENTAL) && mod) {
-				data.editor = entitiesInfo;
-			}
-
 			return data;
 		};
+
+
+export function createEntityMapper(): EntitiesEditorInfo {
+	const  getEntityNamesToTypes = () => {
+		const result: EntityNameTypes[] = [];
+		for (const name of allEntities) {
+			const created = (entities as any)[name](0, 0);
+			const array = Array.isArray(created) ? created : [created];
+			const types = array.map(e => e.type);
+			result.push({ name, types });
+		}
+
+		return result;
+	};
+
+	return {
+		typeToName: entities.getEntityTypesAndNames(),
+		nameToTypes: getEntityNamesToTypes(),
+		names: allEntities,
+	};
+}
 
 export async function getFriends(account: IAccount) {
 	return findFriends(account._id, true);

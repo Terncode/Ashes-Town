@@ -1,5 +1,6 @@
 import { tileHeight, tileWidth } from '../common/constants';
-import { Entity, Point, ServerFlags } from '../common/interfaces';
+import { Placable } from '../common/entities';
+import { EntitiesEditorInfo, Entity, Point, RoleState, ServerFlags } from '../common/interfaces';
 import { point, removeItem } from '../common/utils';
 import { hasFeatureFlag } from './clientUtils';
 import { PonyTownGame } from './game';
@@ -8,6 +9,7 @@ import { UserInput } from './input/input';
 interface PointDrag extends Point {
 	draggingStart?: Point;
 }
+
 
 export class WorldEditor {
     public active = false;
@@ -28,6 +30,14 @@ export class WorldEditor {
     public wayPoints: PointDrag[][] = [[]];
     public editingWayPoints = false;
     public flags: ServerFlags= 0;
+    private initialized = false;
+    private entityTypeToName = new Map<number, string>();
+    private entityNameToTypes = new Map<string, number[]>();
+    private editorInfo: EntitiesEditorInfo = {
+    	nameToTypes: [],
+    	names: [],
+    	typeToName: [],
+    }
 
     constructor(private game: PonyTownGame) {
     	if (BETA || hasFeatureFlag('editor')) {
@@ -75,7 +85,49 @@ export class WorldEditor {
     		}));
     	}
     }
+    async init() {
+    	if (this.initialized || this.game.model.mod < RoleState.Mod)
+    	 	return false;
+    	this.initialized = true;
+    	try {
+    		const data = await this.game.model.getEntities();
+    		data.typeToName.forEach(({ type, name }) => this.entityTypeToName.set(type, name));
+    		data.nameToTypes.forEach(({ types, name }) => this.entityNameToTypes.set(name, types));
+    		this.editorInfo = data;
+    	} catch (error) {
+    		this.initialized = false;
+    	}
+    	return true;
+    }
     private applied(func: () => void) {
     	return () => this.game.apply(func);
     }
+
+    getEntityNames() {
+    	return this.editorInfo.names;
+    }
+
+    getEntityTypes() {
+    	return this.editorInfo.typeToName;
+    }
+
+    getEntityTypesFromName(name: string) {
+    	return this.entityNameToTypes.get(name);
+    }
+
+    getEntityNameFromType(type: number) {
+    	return this.entityTypeToName.get(type);
+    }
+
+    getEditorEntities(): Placable[] {
+    	const placable: Placable[] = [];
+    	this.getEntityNames().forEach(name => {
+    		const types = this.getEntityTypesFromName(name);
+    		if (types && types.length > 0) {
+    			placable.push({name, types: types});
+    		}
+    	});
+    	return placable;
+    }
+
 }

@@ -25,7 +25,6 @@ import { decompressPonyString, compressPonyString, decodePonyInfo } from '../../
 import { SECOND, PLAYER_DESC_MAX_LENGTH, NEW_ACCOUNT_PONY_NAME } from '../../common/constants';
 import { canUseTag } from '../../common/tags';
 import * as moment from 'moment';
-import { Placable } from '../../common/entities';
 import { definedLocalization } from '../../client/gameUtils';
 import { Changelog } from '../../generated/changelog/changelog';
 import { symModelFriends, symPonyInfo, symModelSavePony } from '../../common/symbols';
@@ -52,11 +51,6 @@ const noneSite: SocialSiteInfo = { id: '', name: 'none', url: '', icon: '', colo
 const modStatus = {
 	mod: RoleState.None,
 	check: {} as any,
-	editor: {
-		names: [],
-		typeToName: [],
-		nameToTypes: [],
-	} as EntitiesEditorInfo,
 } as ModStatus;
 
 function compareStrings(a: string | undefined, b: string | undefined) {
@@ -95,36 +89,6 @@ export function getPonyTag(pony: PonyObject, account: AccountData | undefined) {
 	} else {
 		return undefined;
 	}
-}
-
-const entityTypeToName = new Map<number, string>();
-const entityNameToTypes = new Map<string, number[]>();
-
-export function getEntityNames() {
-	return modStatus.editor.names;
-}
-
-export function getEntityTypes() {
-	return modStatus.editor.typeToName;
-}
-
-export function getEntityTypesFromName(name: string) {
-	return entityNameToTypes.get(name);
-}
-
-export function getEntityNameFromType(type: number) {
-	return entityTypeToName.get(type);
-}
-
-export function getEditorEntities(): Placable[] {
-	const placable: Placable[] = [];
-	getEntityNames().forEach(name => {
-		const types = getEntityTypesFromName(name);
-		if (types && types.length > 0) {
-			placable.push({name, types: types});
-		}
-	});
-	return placable;
 }
 
 export function compareFriends(a: Friend, b: Friend) {
@@ -216,14 +180,7 @@ export class Model {
 				try {
 					modStatus.mod = getModState(account);
 					modStatus.check = account.check;
-					modStatus.editor = account.editor || modStatus.editor;
 				} catch { }
-
-				if (modStatus.editor) {
-					modStatus.editor.typeToName.forEach(({ type, name }) => entityTypeToName.set(type, name));
-					modStatus.editor.nameToTypes.forEach(({ types, name }) => entityNameToTypes.set(name, types));
-				}
-
 				this.account = account;
 				if (this.account.settings.language) {
 					definedLocalization.setLang(this.account.settings.language);
@@ -319,9 +276,6 @@ export class Model {
 	}
 	get modCheck() {
 		return modStatus.check;
-	}
-	get editorInfo() {
-		return modStatus.editor;
 	}
 	get pony() {
 		return this._pony;
@@ -425,6 +379,9 @@ export class Model {
 		} else {
 			location.href = url;
 		}
+	}
+	getEntities() {
+		return this.post<EntitiesEditorInfo>('api1/editor', {}, true);
 	}
 	getAccount() {
 		return this.post<AccountData | { limit: true; } | undefined>('/api1/account', {}, false);

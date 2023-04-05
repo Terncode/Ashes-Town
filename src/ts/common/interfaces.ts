@@ -966,8 +966,9 @@ export interface AccountDataExtra {
 	sites?: SocialSite[];
 	ponies?: PonyObject[];
 	supporterInvited?: boolean;
-	alert?: string;
 }
+
+//	editor?: EntitiesEditorInfo;
 
 export const enum AccountDataFlags {
 	None = 0,

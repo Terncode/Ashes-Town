@@ -1,9 +1,9 @@
-import { Component, ElementRef, NgZone, ViewChild } from '@angular/core';
+import { Component, ElementRef, NgZone, OnInit, ViewChild } from '@angular/core';
 import { debounce, uniq } from 'lodash';
 import { faEdit, faCog, faDrawPolygon, faTrash, emptyIcon, faCheck, faMapMarkerAlt, faStar, faTimes, faSmog, faLightbulb } from '../../../client/icons';
 import { PonyTownGame, engines } from '../../../client/game';
 import { StorageService } from '../../services/storageService';
-import { Model, getEntityNameFromType, getEntityNames, getEntityTypesFromName } from '../../services/model';
+import { Model } from '../../services/model';
 import { getAlpha, withAlpha, colorToHexRGB, parseColor } from '../../../common/color';
 import { BLACK } from '../../../common/colors';
 import { Entity, Engine, EngineInfo, DebugFlags, tileTypeNames, EntityTypeName, Action } from '../../../common/interfaces';
@@ -16,7 +16,7 @@ import { includes, pushUniq, removeItem } from '../../../common/utils';
 	styleUrls: ['editor-box.scss'],
 	templateUrl: 'editor-box.pug',
 })
-export class EditorBox {
+export class EditorBox implements OnInit {
 	@ViewChild('entitiesContainer', { static: false }) entitiesScrollerRef!: ElementRef<HTMLDivElement>;
 	readonly editorFav = 'editor-fav';
 	readonly dev = DEVELOPMENT;
@@ -33,12 +33,12 @@ export class EditorBox {
 	readonly wayPointsIcon = faMapMarkerAlt;
 	readonly tiles = ['---', ...tileTypeNames];
 	readonly engines = engines;
-	readonly editorEntities: EntityTypeName[];
+	editorEntities: EntityTypeName[] = [];
 	private entitySearcher = '';
 	readonly showFields: (keyof DebugFlags)[] = ['id', 'bounds', 'collider', 'cover', 'interact', 'trigger'];
 	readonly editorDisplayWidth = 128;
 	private showEditor = false;
-	private filteredEntities: EntityTypeName[];
+	private filteredEntities: EntityTypeName[] = [];
 	showFav = false;
 	showEntitiesBar = false;
 	constructor(
@@ -50,18 +50,28 @@ export class EditorBox {
 		this.game.editor.type = this.storage.getItem('editor-entity-type') || '';
 		this.entitySearcher = this.storage.getItem('editor-entity-searcher') || '';
 		this.showEditor = this.storage.getBoolean('show-editor');
-		this.editorEntities = getEntityNames()
-			.slice()
-			.sort((a, b) => a < b ? -1 : 1)
-			.map(e => {
-				const type = getEntityTypesFromName(e);
-				const a = {type: type ? type[0] : undefined, name: e };
-				return a;
-			}).filter(e => e.type) as EntityTypeName[];
-		this.filteredEntities = this.editorEntities.slice();
 		this.game.editor.active = this.showEditor;
 		this.game.mapEditing.setupMap();
-		this.filterEntities();
+	}
+	ngOnInit () {
+		this.mapEntities();
+	}
+
+	mapEntities() {
+		if (this.showEditor && !this.editorEntities.length) {
+			this.game.editor.init().then(() => {
+				this.editorEntities = this.game.editor.getEntityNames()
+					.slice()
+					.sort((a, b) => a < b ? -1 : 1)
+					.map(e => {
+						const type = this.game.editor.getEntityTypesFromName(e);
+						const a = {type: type ? type[0] : undefined, name: e };
+						return a;
+					}).filter(e => e.type) as EntityTypeName[];
+				this.filteredEntities = this.editorEntities.slice();
+				this.filterEntities();
+			});
+		}
 	}
 	get editor() {
 		return this.game.editor;
@@ -176,7 +186,7 @@ export class EditorBox {
 		this.game.shadowColor = withAlpha(this.game.shadowColor, value);
 	}
 	private getEntityName(type: number) {
-		return getEntityNameFromType(type);
+		return this.game.editor.getEntityNameFromType(type);
 	}
 	private getEntityValue<T>(map: (entity: Entity) => T) {
 		const entity = this.editor.selectedEntities[0] as any;
@@ -262,6 +272,7 @@ export class EditorBox {
 	toggleEditor() {
 		this.zone.run(() => {
 			this.showEditor = !this.showEditor;
+			this.mapEntities();
 			this.game.editor.active = this.showEditor;
 			this.game.mapEditing.setupMap();
 			this.selectingEntities = false;
@@ -346,7 +357,7 @@ export class EditorBox {
 	isShow(field: keyof DebugFlags) {
 		return !!this.game.debug[field];
 	}
-	get testEntities() {
+	get entities() {
 		return this.filteredEntities.slice(this.entitiesListIndex, this.entitiesListIndex + this.visibleEntities);
 	}
 	entitiesWheelScroll(event: WheelEvent, div: HTMLDivElement) {

@@ -100,7 +100,7 @@
 					(mousewheel)="entitiesWheelScroll($event, entitiesContainer)")
 						div
 							div([ngStyle]="getVirtualScrollStyle(true)")
-						div(*ngFor="let e of testEntities" style="width: 128px")
+						div(*ngFor="let e of entities" style="width: 128px")
 							div(style="position: relative")
 								div(style="position: absolute; left: 5px; top: 5px;")
 									button.btn([ngStyle]="isFav(e) ? {} : {color: 'gray'}" (click)="setFav(e)")

@@ -1,8 +1,7 @@
-import { compact } from 'lodash';
 import {
 	Expression, ExpressionButtonAction, CommandButtonAction, ActionButtonAction, ItemButtonAction,
 	Eye, Muzzle, Iris, ButtonActionSlot, ExpressionExtra, ButtonAction, ChatType, BodyAnimation,
-	Action, isPartyChat, EntityButtonAction, defaultDrawOptions, HeadAnimationProperties, DrawableInstructions, InventoryItem, ToyButtonAction, LocaleIndex
+	Action, isPartyChat, EntityButtonAction, HeadAnimationProperties, DrawableInstructions, InventoryItem, ToyButtonAction, LocaleIndex
 } from '../common/interfaces';
 import * as sprites from '../generated/sprites';
 import { createExpression } from './clientUtils';
@@ -15,22 +14,20 @@ import { boop, defaultHeadFrame, stand, sneeze, yawn, lie, sit, fly, laugh, kiss
 import { createDefaultPony, syncLockedPonyInfo, toPalette, mockPaletteManager } from '../common/ponyInfo';
 import {
 	ACTION_EXPRESSION_EYE_COLOR, ACTION_EXPRESSION_BG, ACTION_ACTION_COAT_COLOR, WHITE, HEARTS_COLOR,
-	ACTION_COMMAND_BG, BLACK, ACTION_ACTION_BG, blushColor, ENTITY_ITEM_BG, TRANSPARENT, RED
+	ACTION_COMMAND_BG, BLACK, ACTION_ACTION_BG, blushColor, RED
 } from '../common/colors';
 import { resizeCanvasWithRatio, getPixelRatio, disableImageSmoothing } from '../common/canvasUtils';
 import { drawCanvas, ContextSpriteBatch } from '../graphics/contextSpriteBatch';
 import { defaultPonyState, defaultDrawPonyOptions } from '../common/ponyHelpers';
 import { drawHead, drawPony, drawToy } from './ponyDraw';
 import { parseColor, toGrayscale, colorToHexRGB } from '../common/color';
-import { rect, centerPoint, addRects } from '../common/rect';
+import { rect } from '../common/rect';
 import { drawTextAligned, HAlign, VAlign } from '../graphics/spriteFont';
 import { fontPal } from '../common/fonts';
 import { isPonyLying, isPonySitting, isPonyStanding, isPonyFlying, isPonyDrunkStanding, isPonyDrunkSitting, isPonyDrunk } from '../common/entityUtils';
 import { canPonyFly } from './pony';
-import { apple2, createAnEntity, placeEntitiesTool, changeTileTool, changeWallsTool, } from '../common/entities';
+import { apple2, placeEntitiesTool, changeTileTool, changeWallsTool, } from '../common/entities';
 import { createPalette, fakePaletteManager } from '../common/mixins';
-import { getEntityTypesFromName } from '../components/services/model';
-import { toWorldY, toWorldX } from '../common/positionUtils';
 import { getInventoryIcon, getInventoryItemById, holdableMap } from '../common/inventory';
 import { symGameMap } from '../common/symbols';
 import { UserInput } from './input/input';
@@ -1068,40 +1065,6 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 				//context.fillRect(0, 0, canvas.width, canvas.height);
 				context.scale(scale, scale);
 				context.drawImage(buffer, -0.5, -0.5);
-				break;
-			}
-			case 'entity': {
-
-				let types: number[] = [];
-				if (BETA && typeof action.entity === 'string') {
-					types = getEntityTypesFromName(action.entity) || [];
-				} else if (typeof action.entity === 'number') {
-					types = [action.entity];
-				}
-				if (!types.length)
-					break;
-
-				const size = bufferSize * scale;
-				const entities = types.map(type => createAnEntity(type, 0, 0, 0, {}, mockPaletteManager, game));
-				// createAnEntity(type, 0, toWorldX(size / 2 - 2), toWorldY(size * 0.75), {}, mockPaletteManager));
-
-				const bounds = compact(entities.map(e => e.bounds)).reduce(addRects, rect(0, 0, 0, 0));
-				const center = centerPoint(bounds);
-				const buffer = drawCanvas(size, size, sprites.paletteSpriteSheet, undefined, batch => {
-					//const buffer = drawCanvasCached(`entity:${types.join('|')}`, batch => {
-					for (const entity of entities) {
-						if (entity.draw) {
-							entity.x += toWorldX(size / 2 - 2 - center.x);
-							entity.y += toWorldY(size / 2 - center.y);
-							entity.draw(batch, { ...defaultDrawOptions, shadowColor: TRANSPARENT });
-						}
-					}
-				});
-
-				context.fillStyle = ENTITY_ITEM_BG;
-				context.fillRect(0, 0, canvas.width, canvas.height);
-				context.drawImage(buffer, 0, 0);
-
 				break;
 			}
 		}
