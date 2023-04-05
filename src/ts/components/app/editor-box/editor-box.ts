@@ -13,6 +13,7 @@ import { includes, pushUniq, removeItem } from '../../../common/utils';
 
 @Component({
 	selector: 'editor-box',
+	styleUrls: ['editor-box.scss'],
 	templateUrl: 'editor-box.pug',
 })
 export class EditorBox {
@@ -338,6 +339,7 @@ export class EditorBox {
 		console.log(`[\n${stringified}\n];`);
 	}
 	toggleShow(field: keyof DebugFlags) {
+		this.game.debug.showHelpers = true;
 		(this.game.debug as any)[field] = !this.isShow(field);
 		this.game.saveDebug();
 	}
