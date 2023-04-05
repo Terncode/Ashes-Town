@@ -4,6 +4,10 @@
 	width: 100%;
 	display: flex;
 	justify-content: safe center;
+	pointer-events: none;
+	touch-action: none;
+}
+:host >* {
 	pointer-events: all;
 	touch-action: auto;
 }
