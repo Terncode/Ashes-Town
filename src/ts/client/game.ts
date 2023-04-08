@@ -771,7 +771,6 @@ export class PonyTownGame implements Game {
 		this.clearPingTimeout();
 	}
 	joined() {
-		console.log('joined');
 		if (this.settings.browser.showTypingBubble === undefined) {
 			// disabling default on mobile because balloons  could cause performance decrease on mobile
 			this.settings.browser.showTypingBubble = !isUsingTouch;
