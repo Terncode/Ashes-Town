@@ -1,6 +1,7 @@
 ng-template(#notePopover)
-	textarea.form-control.note-editor(
-		cols="20" rows="15" agAutoFocus [(ngModel)]="note" (keydown.escape)="blur()" (blur)="blur()")
+	div((keydown.escape)="blur()")
+		textarea.form-control.note-editor(cols="20" rows="15" agAutoFocus [(ngModel)]="note")
+		button.sign((click)="sign($event)" (blur)="blur()") Sign
 
 ng-template(#accountTooltip)
 	account-tooltip([account]="account" [extendedAuths]="extendedAuths")

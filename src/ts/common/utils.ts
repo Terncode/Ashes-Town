@@ -1,6 +1,6 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { lastValueFrom, Observable } from 'rxjs';
-import { Point, Rect, Entity, Dict, Holiday, Season, SupporterDict } from './interfaces';
+import { Point, Rect, Entity, Dict, Holiday, Season, SupporterDict, AccountData } from './interfaces';
 import { tileWidth, tileHeight, SECOND, MINUTE, HOUR, DAY } from './constants';
 import { ACCESS_ERROR, NOT_FOUND_ERROR, OFFLINE_ERROR, PROTECTION_ERROR } from './errors';
 import * as moment from 'moment';
@@ -729,4 +729,12 @@ export function deduplicateInPlace<A = any>(array: A[]): A[] {
 		removeItem(array, remove);
 	}
 	return array;
+}
+
+export function getSignature(account: AccountData) {
+	const d = new Date();
+	const day = d.getDay();
+	const month = d.toLocaleString('default', { month: 'short' });
+	const year = d.getFullYear();
+	return `- ${account.name} ${day}-${month}-${year}`;
 }

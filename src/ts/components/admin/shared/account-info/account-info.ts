@@ -1,8 +1,8 @@
-import { Component, Input, OnChanges, SimpleChanges, OnInit, TemplateRef, ViewChild } from '@angular/core';
+import { Component, Input, OnChanges, SimpleChanges, OnInit, TemplateRef, ViewChild, HostListener } from '@angular/core';
 import { BsModalService, BsModalRef } from 'ngx-bootstrap/modal';
 import { compact } from 'lodash';
 import { DAY, MINUTE, ALERT_EXPIRES } from '../../../../common/constants';
-import { hasFlag, fromNow, toInt, setFlag, isNullUndefined } from '../../../../common/utils';
+import { hasFlag, fromNow, toInt, setFlag, isNullUndefined, getSignature } from '../../../../common/utils';
 import {
 	Account, AccountFlags, accountCounters, accountFlags, supporterFlags, BannedMuted, DuplicatesInfo, SupporterFlags
 } from '../../../../common/adminInterfaces';
@@ -327,5 +327,20 @@ export class AccountInfo implements OnInit, OnChanges {
 	}
 	get routerLink() {
 		return [isModTab(this.router) ? '/mods' : '/admin', 'accounts', this.account._id];
+	}
+	sign() {
+		if (this.model.account && this.note) {
+			const sign = `\n${getSignature(this.model.account)}`;
+			if (!this.note.endsWith(sign)) {
+				this.note += sign;
+			}
+		}
+	}
+	@HostListener('window:click', ['$event'])
+	blurClick(event: PointerEvent) {
+		const ev = event.target as HTMLElement;
+		if (this.isNoteOpen && event.target && ev.tagName === 'DIV') {
+			this.blur();
+		}
 	}
 }

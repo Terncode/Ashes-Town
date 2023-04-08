@@ -119,3 +119,16 @@
 	scrollbar-color: #6be03d transparent;
 	scrollbar-width: thin;
 }
+
+.sign {
+	font-size: 10px;
+	position: absolute;
+	background-color: $default;
+	padding: 4px;
+	border-radius: 4px;
+	border-top-left-radius: 0;
+	border-top-right-radius: 0;
+	border: 1px solid #4eb626;
+	margin-top: 10px;
+	margin-left: -12px;
+}
