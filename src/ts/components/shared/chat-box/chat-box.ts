@@ -57,6 +57,7 @@ export class ChatBox implements AfterViewInit, OnDestroy {
 	@ViewChild('chatBox', { static: true }) chatBox!: ElementRef;
 	@ViewChild('chatBoxInput', { static: true }) chatBoxInput!: ElementRef;
 	isOpen = false;
+	emojiLoaded = false;
 	message: string | undefined = '';
 	chatType = ChatType.Say;
 	chatTypeTyping = ChatType.StartTyping;
@@ -81,7 +82,6 @@ export class ChatBox implements AfterViewInit, OnDestroy {
 				this.close();
 			}),
 		];
-
 		this.game.onCancel = () => this.isOpen ? (zone.run(() => this.close()), true) : false;
 	}
 	@Input() get disabled() {
@@ -104,8 +104,10 @@ export class ChatBox implements AfterViewInit, OnDestroy {
 	ngOnDestroy() {
 		this.subscriptions.forEach(s => s.unsubscribe());
 	}
-	addEmoji(emoji: string) {
-		this.toggleEmojiBox();
+	addEmoji(event: PointerEvent, emoji: string) {
+		if (!event.shiftKey) {
+			this.toggleEmojiBox();
+		}
 		if (!this.message) {
 			this.message = emoji;
 		} else if (this.input.maxLength > this.message.length) {
@@ -115,6 +117,7 @@ export class ChatBox implements AfterViewInit, OnDestroy {
 	toggleEmojiBox() {
 		if (this.emojiBoxState === 'none') {
 			this.emojiBoxState = 'inline-block';
+			this.emojiLoaded = true;
 		} else {
 			this.emojiBoxState = 'none';
 		}

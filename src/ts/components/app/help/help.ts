@@ -5,6 +5,7 @@ import { contactEmail } from '../../../client/data';
 import { ActivatedRoute } from '@angular/router';
 import { UserInput, KeyString } from '../../../client/input/input';
 import { PonyTownGame } from '../../../client/game';
+import { loadAndInitSpriteSheets } from '../../../client/loadSprites';
 
 @Component({
 	selector: 'help',
@@ -12,6 +13,7 @@ import { PonyTownGame } from '../../../client/game';
 	styleUrls: ['help.scss'],
 })
 export class Help {
+	initialized = false;
 	readonly eventInteract = UserInput.INTERACT;
 	readonly eventSwitchBars = UserInput.SWITCH_BARS;
 	readonly eventSwitchMove = [
@@ -93,6 +95,10 @@ export class Help {
 	constructor(private route: ActivatedRoute, private game: PonyTownGame) {}
 
 	ngAfterViewInit() {
+		loadAndInitSpriteSheets()
+			.then(() => {
+				this.initialized = true;
+			});
 		this.route.fragment.subscribe(f => {
 			const element = document.querySelector('#' + f);
 			if (element) setTimeout(() => element.scrollIntoView(), 10);

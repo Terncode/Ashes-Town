@@ -255,7 +255,7 @@ h1(focusTitle) Help
 				You can use emojis in chat by typing their name surrounded by colons #[samp :apple:]
 				or by using unicode characters assigned to them. Available emotes:
 
-			.emotes
+			.emotes(*ngIf="initialized")
 				ul
 					li(*ngFor="let e of emotes")
 						span.emote-sample.mr-2
