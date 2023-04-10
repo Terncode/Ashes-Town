@@ -1,5 +1,5 @@
 .d-flex.align-items-center(*ngIf="origin")
-	a.origin-info-ip.mr-1([routerLink]="['/origins', origin.ip, origin.country]" [title]="origin.ip")
+	a.origin-info-ip.mr-1([routerLink]="routerLink" [title]="origin.ip")
 		| {{origin.ip}}
 	span([title]="countryName") [{{origin.country}}]
 	span.badge.badge-none.ml-1(*ngIf="origin.accountsCount > 1" title="accounts using this IP")

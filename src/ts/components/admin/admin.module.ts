@@ -81,6 +81,7 @@ const routesCommon: Routes = [
 ];
 
 export const routes: Routes = [
+	//...routesCommon,
 	{ path: '', redirectTo: 'admin', pathMatch: 'full' },
 	{ path: 'admin', children: [
 		{ path: '', redirectTo: 'state', pathMatch: 'full' },
