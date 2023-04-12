@@ -118,7 +118,8 @@ const accountSchema = new Schema({
 	counters: { type: Schema.Types.Mixed, default: () => ({}) },
 	inventory: {type: Schema.Types.Mixed },
 
-	supporterLevel : Number,
+	supporterSince: Date,
+	supporterLevel: Number,
 	supporterFlags: Number,
 
 	supporterLog: [logEntry],

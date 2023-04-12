@@ -415,6 +415,7 @@ export interface AccountBase<ID> extends TimestampsBase, BannedMuted {
 	counters?: AccountCounters;
 	characterCount: number;
 
+	supporterSince?: Date;
 	supporterLevel?: SupporterLevel;
 	supporterFlags?: SupporterFlags
 
