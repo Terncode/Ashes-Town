@@ -1306,7 +1306,7 @@ export function findAllOnlineFriends(world: World, client: IClient) {
 }
 
 export function findClientByAccountId(world: World, accountId: string) {
-	return world.activeClients.getClientByAccountId(accountId);
+	return world.activeClients.getClientByAccountId(accountId) || world.offlineClients.getClientByAccountId(accountId);
 }
 
 export function findClientByCharacterId(world: World, characterId: string) {
