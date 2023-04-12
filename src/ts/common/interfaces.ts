@@ -1525,6 +1525,7 @@ export interface ChatMessage {
 	message: string;
 	type: MessageType;
 	isFromFriend: boolean;
+	timestamp: Date;
 	isBroadcast?: boolean;
 }
 

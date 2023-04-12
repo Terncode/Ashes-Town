@@ -188,6 +188,7 @@ export class ToolsUI implements OnInit, OnDestroy {
 			this.spamChatInterval = 1;
 			this.zone.runOutsideAngular(() => this.spamChatInterval = setInterval(() => {
 				chatlog.addMessage({
+					timestamp: new Date(),
 					id: 0,
 					crc: undefined,
 					name: randomString(random(1, 20)),
@@ -215,10 +216,10 @@ export class ToolsUI implements OnInit, OnDestroy {
 		this.settings.account.chatlogOpacity = value;
 	}
 	addMessage(chatlog: ChatLog, message: string) {
-		chatlog.addMessage({ name: 'test name', id: 123, crc: undefined, message, type: MessageType.Chat, isFromFriend: false });
+		chatlog.addMessage({ name: 'test name', timestamp: new Date(), id: 123, crc: undefined, message, type: MessageType.Chat, isFromFriend: false });
 	}
 	addWhisper(chatlog: ChatLog, message: string) {
-		chatlog.addMessage({ name: 'test name', id: 123, crc: undefined, message, type: MessageType.Whisper, isFromFriend: true });
+		chatlog.addMessage({ name: 'test name', timestamp: new Date(), id: 123, crc: undefined, message, type: MessageType.Whisper, isFromFriend: true });
 	}
 	angle = 45;
 	get angleInRad() {

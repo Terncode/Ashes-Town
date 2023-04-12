@@ -911,7 +911,7 @@ export class PonyTownGame implements Game {
 
 		if (DEVELOPMENT) {
 			initLogger(message => this.onMessage.next({
-				id: 1, crc: 1, name: 'log', type: MessageType.System, isFromFriend: false,
+				timestamp: new Date(), id: 1, crc: 1, name: 'log', type: MessageType.System, isFromFriend: false,
 				message: `[${((performance.now() | 0) % 10000)}] ${message}`
 			}));
 		}
