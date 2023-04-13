@@ -133,12 +133,12 @@ export const lShowFpsHelp = DefinedLocalization.define({
 	ru: 'Показать счётчик FPS',
 });
 export const lHideHud = DefinedLocalization.define({
-	default: 'Hide caps counter',
-	ru: 'Скрыть количество крышек',
+	default: 'Auto show/hide hud',
+	//ru: '',
 });
 export const lHideHudHelp = DefinedLocalization.define({
-	default: 'Hide number of collected caps in top right corner',
-	ru: 'Скрыть количество собранных крышек в верхнем правом углу',
+	default: 'Only show caps counter hand health bar on update', // TODO: rephrase
+	//ru: '',
 });
 
 export const lTouchHud = DefinedLocalization.define({
