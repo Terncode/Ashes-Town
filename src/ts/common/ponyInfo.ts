@@ -289,16 +289,7 @@ function syncLockedBasePonyInfo<T>(
 	}
 
 	syncLockedSpriteSet<T>(info.head, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
-
-	// TOFIX: syncLockedSpriteSet is improperly handling alpha colors
-	// syncLockedSpriteSet<T>(info.extraFaceMarkings, customOutlines, fillToOutline);
-	if (info.extraFaceMarkings) {
-		for (let i = 0; i < info.extraFaceMarkings.lockOutlines!.length; i++) {
-			if (info.extraFaceMarkings.outlines![i]) {
-				info.extraFaceMarkings.outlines![i] = !customOutlines || info.extraFaceMarkings.lockOutlines![i] ? transparentColor : info.extraFaceMarkings.outlines![i];
-			}
-		}
-	}
+	syncLockedSpriteSet<T>(info.extraFaceMarkings, customOutlines, fillToOutline, transparentColor, transparentColor);
 	syncLockedSpriteSet<T>(info.nose, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
 	syncLockedSpriteSet<T>(info.ears, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
 	syncLockedSpriteSet<T>(info.horn, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
@@ -442,7 +433,7 @@ export function toColorList(colors: (string | undefined)[]): Uint32Array {
 }
 
 function getColorsGeneric(
-	fillColors: Arr<string>, outlineColors: Arr<string>, defaultColor: string, length: number, darken: boolean
+	fillColors: Arr<string>, outlineColors: Arr<string>, defaultColor: string, length: number, darken: boolean, alpha: boolean
 ): string[] {
 	const fills = fillColors || [];
 	const outlines = outlineColors || [];
@@ -451,7 +442,7 @@ function getColorsGeneric(
 	for (let i = 0; i < length; i++) {
 		colors[i * 2] = fills[i] || defaultColor;
 		if (darken) {
-			colors[i * 2 + 1] = outlines[i] ? colorToHexRGB(darkenForOutline(parseColorFast(outlines[i]!))) : defaultColor;
+			colors[i * 2 + 1] = outlines[i] ? colorToHexRGB(darkenForOutline(alpha ? parseColor(outlines[i]!) : parseColorFast(outlines[i]!)), alpha) : defaultColor;
 		} else {
 			colors[i * 2 + 1] = outlines[i] || defaultColor;
 		}
@@ -460,9 +451,9 @@ function getColorsGeneric(
 	return colors;
 }
 
-export function getColorsFromSet({ fills, outlines }: SpriteSet<string>, defaultColor: string, darken: boolean): string[] {
+export function getColorsFromSet({ fills, outlines }: SpriteSet<string>, defaultColor: string, darken: boolean, alpha: boolean): string[] {
 	const length = Math.max(fills ? fills.length : 0, outlines ? outlines.length : 0);
-	return getColorsGeneric(fills, outlines, defaultColor, length, darken);
+	return getColorsGeneric(fills, outlines, defaultColor, length, darken, alpha);
 }
 
 export function toColorListNumber(colors: (number | undefined)[]): Uint32Array {
@@ -475,10 +466,10 @@ export function toColorListNumber(colors: (number | undefined)[]): Uint32Array {
 	return result;
 }
 
-export type GetColorsForSet<T> = (set: SpriteSet<T>, count: number, darken: boolean) => Uint32Array;
+export type GetColorsForSet<T> = (set: SpriteSet<T>, count: number, darken: boolean, alpha: boolean) => Uint32Array;
 
-export const getColorsForSet: GetColorsForSet<string> = (set, count, darken) => {
-	const t = getColorsGeneric(set.fills, set.outlines, '000000', count, darken);
+export const getColorsForSet: GetColorsForSet<string> = (set, count, darken, alpha) => {
+	const t = getColorsGeneric(set.fills, set.outlines, '000000', count, darken, alpha);
 	return toColorList(t);
 };
 
@@ -509,11 +500,11 @@ function getExtraPalette(pattern: ColorExtra | undefined, manager: PaletteManage
 
 export function toPaletteSet<T>(
 	set: SpriteSet<T>, sets: ColorExtraSets, manager: PaletteManager, getColorsForSet: GetColorsForSet<T>,
-	hasExtra: boolean, darken: boolean
+	hasExtra: boolean, darken: boolean, alpha: boolean
 ): PaletteSpriteSet | undefined {
 	const pattern = att(att(sets, set.type), set.pattern);
 	const colorCount = pattern !== undefined && pattern.colors !== undefined ? ((pattern.colors - 1) >> 1) : 0;
-	const colors = getColorsForSet(set, colorCount, darken);
+	const colors = getColorsForSet(set, colorCount, darken, alpha);
 
 	return {
 		type: toInt(set.type),
@@ -545,16 +536,17 @@ export type ToSet<T> = (set: SpriteSet<T> | undefined, sets: ColorExtraSets, ext
 const defaultPalette = new Uint32Array(sprites.defaultPalette);
 
 export const createToPaletteSet =
-	<T>(manager: PaletteManager, getColorsForSet: GetColorsForSet<T>, extra: boolean, darken: boolean): ToSet<T> =>
-		(set, sets) => set === undefined ? undefined : toPaletteSet(set, sets, manager, getColorsForSet, extra, darken);
+	<T>(manager: PaletteManager, getColorsForSet: GetColorsForSet<T>, extra: boolean, darken: boolean, alpha: boolean): ToSet<T> =>
+		(set, sets) => set === undefined ? undefined : toPaletteSet(set, sets, manager, getColorsForSet, extra, darken, alpha);
 
 export function toPaletteGeneric<T>(
 	info: PonyInfoGeneric<T>, manager: PaletteManager, toColorList: (color: (T | undefined)[]) => Uint32Array,
 	getColorsForSet: GetColorsForSet<T>, blackColor: T, whiteColor: T, parseCMColor: (color: T) => number
 ): PalettePonyInfo {
 	const darken = !info.freeOutlines;
-	const toSet = createToPaletteSet(manager, getColorsForSet, false, darken);
-	const toSetExtra = createToPaletteSet(manager, getColorsForSet, true, darken);
+	const toSet = createToPaletteSet(manager, getColorsForSet, false, darken, false);
+	const toSetAlpha = createToPaletteSet(manager, getColorsForSet, false, darken, true);
+	const toSetExtra = createToPaletteSet(manager, getColorsForSet, true, darken, false);
 
 	const defaultSet = { type: 0, pattern: 0, fills: [info.coatFill], outlines: [info.coatOutline] };
 	// const defaultSet = { type: 0, pattern: 1, fills: [info.coatFill, whiteColor], outlines: [info.coatOutline, blackColor] };
@@ -568,7 +560,7 @@ export function toPaletteGeneric<T>(
 	return {
 		body: toSet(defaultSet, sprites.body[1]),
 		head: toSet(info.head || defaultSet, sprites.head0[1]),
-		/*    */ extraFaceMarkings: toSet(info.extraFaceMarkings || defaultSet, sprites.head0[1]),
+		/*    */ extraFaceMarkings: toSetAlpha(info.extraFaceMarkings || defaultSet, sprites.head0[1]),
 		nose: toSet(info.nose, sprites.noses[0]),
 		ears: toSet(info.ears || defaultSet, sprites.ears),
 		horn: toSet(info.horn, sprites.horns),

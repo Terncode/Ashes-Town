@@ -391,18 +391,18 @@ export function precompressSet<T>(
 }
 
 export function postdecompressSet<T>(
-	set: PrecompressedSet, def: SetDefinition, customOutlines: boolean, colorList: number[], parseColor: (color: number, alpha?: boolean) => T
+	set: PrecompressedSet, def: SetDefinition, customOutlines: boolean, colorList: number[], parseColor: (color: number) => T, parseColorAlpha: (color: number) => T
 ): SpriteSet<T> | undefined {
 
 	return {
 		type: set.type,
 		pattern: set.pattern,
 		lockFills: decompressLockSet(set.fillLocks, set.colors, /*def.defaultLockFills ||*/ ALL_UNLOCKED),
-		fills: postdecompressColorSet(set.fills, set.colors, set.fillLocks, colorList, def.allowAlpha ? (a) => parseColor(a, def.allowAlpha) : parseColor),
+		fills: postdecompressColorSet(set.fills, set.colors, set.fillLocks, colorList, def.allowAlpha ? parseColorAlpha : parseColor),
 		lockOutlines: customOutlines ?
 			decompressLockSet(set.outlineLocks, set.colors, /*def.defaultLockOutlines ||*/ ALL_LOCKED) :
 			ALL_LOCKED,
-		outlines: customOutlines ? postdecompressColorSet(set.outlines, set.colors, set.outlineLocks, colorList, def.allowAlpha ? (a) => parseColor(a, def.allowAlpha) : parseColor) : [],
+		outlines: customOutlines ? postdecompressColorSet(set.outlines, set.colors, set.outlineLocks, colorList, def.allowAlpha ? parseColorAlpha : parseColor) : [],
 	};
 }
 
@@ -499,7 +499,7 @@ export function createPostDecompressPony() {
 			`getColor(dataColors, colors[${i}] - 1) || ${def.default || BLACK} : ${def.default || BLACK};`),
 		'  var customOutlines = !!result.customOutlines;',
 		...setFields.map((def, i) => `  result.${def.name} = sets.length > ${i} && sets[${i}] !== undefined ? ` +
-			`postdecompressSet(sets[${i}], setFields[${i}], customOutlines, data.colors, identity) : undefined;`),
+			`postdecompressSet(sets[${i}], setFields[${i}], customOutlines, data.colors, identity, identity) : undefined;`),
 		`  result.cm = data.cm.length ? getCM(data.cm, dataColors) : undefined;`,
 		...omittableFields.map(def => `  if (omit_${def.name}(result)) result.${def.name} = undefined;`),
 		'  fixVersion(result, data, identity);',
@@ -511,7 +511,7 @@ export function createPostDecompressPony() {
 export const fastPostdecompressPony = createPostDecompressPony()(
 	postdecompressSet, setFields, omittableFields, fixVersion);
 
-export function postdecompressPony<T>(data: Precompressed, parseColor: (color: number, alpha?: boolean) => T): Info<T> {
+export function postdecompressPony<T>(data: Precompressed, parseColor: (color: number) => T, parseColorAlpha: (color: number) => T): Info<T> {
 	// NOTE: when updating also update createPostDecompressPony()
 
 	const result: Info<T> = {} as any;
@@ -521,7 +521,7 @@ export function postdecompressPony<T>(data: Precompressed, parseColor: (color: n
 		(x, def) => parseColor(data.colors[x - 1] || def.default || BLACK));
 	const customOutlines = !!result.customOutlines;
 	postdecompressFields(result, setFields, data.setFields, undefined,
-		(x, def) => x === undefined ? undefined : postdecompressSet(x, def, customOutlines, data.colors, parseColor));
+		(x, def) => x === undefined ? undefined : postdecompressSet(x, def, customOutlines, data.colors, parseColor, parseColorAlpha));
 
 	result.cm = data.cm.length ? data.cm.map(x => parseColor(data.colors[x - 1] || TRANSPARENT)) : undefined;
 
@@ -677,8 +677,12 @@ function parseColorSafe(color: string): number {
 	return color ? parseColor(color) : TRANSPARENT;
 }
 
-function colorToString(color: number, alpha?: boolean): string {
-	return color ? colorToHexRGB(color, alpha) : '';
+function colorToString(color: number): string {
+	return color ? colorToHexRGB(color) : '';
+}
+
+function colorToStringAlpha(color: number): string {
+	return color ? colorToHexRGB(color, true) : '';
 }
 
 export function compressPonyString(info: PonyInfo): string {
@@ -687,7 +691,7 @@ export function compressPonyString(info: PonyInfo): string {
 
 export function decompressPonyString(info: string, editable = false): PonyInfo {
 	const data = readPonyFromString(info);
-	const pony = postdecompressPony(data, colorToString);
+	const pony = postdecompressPony(data, colorToString, colorToStringAlpha);
 	const result = editable ? merge(createBasePony(), pony) : pony;
 	return syncLockedPonyInfo(result);
 }
