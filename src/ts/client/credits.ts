@@ -78,7 +78,7 @@ export const CREDITS: Credit[] = [
 	},
 	{
 		name: 'Terncode',
-		title: 'Programmer',
+		title: 'Lead Programmer',
 		avatarIndex: 2,
 		links: ['https://twitter.com/terncode']
 	},
@@ -87,12 +87,6 @@ export const CREDITS: Credit[] = [
 		title: 'Artist',
 		avatarIndex: 6	,
 		links: ['https://twitter.com/stripesz3bra']
-	},
-	{
-		name: 'Galliard',
-		title: 'Artist',
-		avatarIndex: 5	,
-		links: ['https://twitter.com/JLamapaca']
 	},
 	{
 		name: 'Luka Mynt',
@@ -108,12 +102,6 @@ export const GAMESTAFF: GameStaff[] = [
 		name: 'Sunberry',
 		title: 'Human Resources / Head Admin',
 		avatarIndex: 8,
-		links: []
-	},
-	{
-		name: 'Business Dealer',
-		title: 'Public Relations / Admin',
-		avatarIndex: 10,
 		links: []
 	},
 	{
@@ -159,10 +147,11 @@ export const PASTSTAFFGROUP: PastStaffGroup[] = [
 	{
 		group: 'Artists',
 		paststaffgroup: [
-			{ name: 'Suri Moon', links: ['https://vk.com/cloudy_overcast'] },
 			{ name: 'Electron', links: ['https://twitter.com/FR_Electron49'] },
+			{ name: 'Suri Moon', links: ['https://vk.com/cloudy_overcast'] },
 			{ name: 'Makeba', links: ['https://twitter.com/makebazebra'] },
 			{ name: '3eLEHblN' },
+			{ name: 'Galliard', links: ['https://twitter.com/JLamapaca'] }
 		],
 	}
 ];
