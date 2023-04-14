@@ -239,7 +239,7 @@ export const wpnMeleePickaxe = new WeaponBuilderMelee(entities.pickaxe)
 export const wpnMeleeXmasknifeSpear = new WeaponBuilderMelee(entities.xmasknifeSpear)
 	.setSwingEffect([entities.wpnMouthMeleeSwing1White], point(0, 70))
 	.setAnchor(0.71875, 0)
-	.specification.setDamage(27)
+	.specification.setDamage(29)
 	.specification.setRate(2700)
 	.registerAsHeldWeapon();
 
