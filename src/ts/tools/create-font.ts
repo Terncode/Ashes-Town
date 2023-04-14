@@ -217,7 +217,7 @@ export const ROMAJI = [
 ].map(lengthChecker(32)).join('');
 
 export const EMOJI = [
-	'😍😈👿🤔            ',
+	'😍😈👿🤔😊😄          ',
 	'❤💙💚💛💜🖤💔💖💗💕      ',
 	'🦋🕷🦇👻🐾🐈🐱😺😸😹😻😼😽🙀😿😾',
 	'🌸💮🌲🎄💐🌿🍎🍏🍊🏀🎃🍕🍬🍭🍡🌈',
@@ -225,9 +225,9 @@ export const EMOJI = [
 	'♈♉♊♋♌♍♎♏♐♑♒♓⛎👑☘🍀',
 	'🍪🥚🍐🥭🥕🍇⛏🍌        ',
 	'🎉🎊👐🥐👀⚙🔪🔫💣🚰🍺🥃🍶⚗️ ',
-	'🌒🌓🌔🌖🌗🌘🌕🌑🌍🌎🌏🌙☄️  ',
+	'🌒🌓🌔🌖🌗🌘🌕🌑🌍🌎🌏🌙☄️💀 ',
 	'🐴🦄🦓🧛🐦🦗🐔👍👎👣✔️    ',
-	'🔨🪛🔧🛡⚕⛔          ',
+	'🔨🪛🔧🛡⚕⛔⬆️⬇️⬅️➡️  ',
 ].map(lengthChecker(16)).join('');
 
 function isSurrogate(code: number) {
