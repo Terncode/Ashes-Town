@@ -329,7 +329,7 @@ export const ARTISTS: Contributors[] = [
 			},
 			{
 				name: 'ube',
-				title: 'Manes 62-63, back manes 38-39',
+				title: 'Manes 62-63-65-66, back manes 38-39-42',
 			},
 		],
 	},
