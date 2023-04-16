@@ -178,6 +178,7 @@ export function canPonyFlyUp<T>(pony: Pony, map: IMap<T>) {
 export function updatePonyInfo<I>(pony: Pony, info: string | Uint8Array, map: IMap<I>, apply: () => void) {
 	pony.info = info;
 	pony.ponyState.wingFrameOverride = 0;
+	pony.ponyState.wingFrameRightOverride = 0;
 
 	if (pony[symPalettePonyInfo] !== undefined) {
 		releasePalettePonyInfo(pony);
