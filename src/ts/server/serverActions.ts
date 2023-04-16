@@ -1100,7 +1100,7 @@ export class ServerActions implements IServerActions, SocketServer {
 							entity.y = y;
 							updateEntity(entity, false);
 							updateRegion(entity, this.client.map);
-							getExpectedRegion(entity, this.client.map).colliderDirty = true;
+							getExpectedRegion(entity, this.client.map).colliderWalkablesDirty = true;
 						}
 					}
 					break;

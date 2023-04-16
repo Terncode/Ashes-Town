@@ -9,7 +9,7 @@ import {
 } from '../common/interfaces';
 import { bitmask, setFlag, findById, distance, hasFlag, distanceXY, invalidEnum, removeItem, assignAndClean, pushUniq, att, clamp } from '../common/utils';
 import { isChatVisible } from '../common/camera';
-import { createRegion, getRegionGlobal, getRegionUnsafe, invalidateRegionsCollider, worldToRegionX, worldToRegionY } from '../common/region';
+import { createRegion, getRegionGlobal, getRegionUnsafe, invalidateRegionsColliderAndWalkable, worldToRegionX, worldToRegionY } from '../common/region';
 import { createAnEntity, item, poof, poof2 } from '../common/entities';
 import { getPonyState, setPonyState, isPonyFlying, addChatBubble, isHidden, isPony, addOrRemoveFromEntityList } from '../common/entityUtils';
 import {
@@ -182,7 +182,7 @@ export function handleUpdateEntity(game: PonyTownGame, update: DecodedUpdate) {
 							const region = getRegionUnsafe(game[symGameMap], rx + x, ry + y);
 
 							if (region) {
-								region.colliderDirty = true;
+								region.colliderWalkablesDirty = true;
 							}
 						}
 					}
@@ -268,15 +268,15 @@ export function handleUpdateEntity(game: PonyTownGame, update: DecodedUpdate) {
 
 			forEachRegion(game[symGameMap], region => {
 				if (updateWalkable) {
-					region.walkableMapDirty = true;
+					region.colliderWalkablesDirty = true;
 				}
-				if (oldColliders) {
-					removeItem(region.colliders, entity);
+				if (oldColliders && !updateWalkable) {
+					removeItem(region.collidersWalkables, entity);
 				}
-				invalidateRegionsCollider(region, game[symGameMap]);
+				invalidateRegionsColliderAndWalkable(region, game[symGameMap]);
 			});
 			if (targetRegion && newColliders) {
-				pushUniq(targetRegion.colliders, entity);
+				pushUniq(targetRegion.collidersWalkables, entity);
 			}
 		}
 

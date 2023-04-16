@@ -20,7 +20,7 @@ import { setEntityName, updateEntity } from './entityUtils';
 import { WallController } from './controllers/wallController';
 import { updateRegion, getExpectedRegion, transferToRegion } from './regionUtils';
 import { isOutsideMap, canCollideWith, } from '../common/collision';
-import { getRegion, getRegionGlobal, invalidateRegionsCollider, invalidateRegionsWalkable } from '../common/region';
+import { getRegion, getRegionGlobal, invalidateRegionsColliderAndWalkable } from '../common/region';
 import { hasWalkableFlag } from '../common/walkable';
 import { mapEditableObjectLimit, mapEditableWallLimit } from './playerUtils';
 import { LightController } from './controllers/lightController';
@@ -118,7 +118,7 @@ export function copyMapTiles(target: ServerMap, source: ServerMap) {
 		tgtRegion.tiles.set(srcRegion.tiles);
 		tgtRegion.tileIndices.set(srcRegion.tileIndices);
 		tgtRegion.encodedTiles = srcRegion.encodedTiles;
-		tgtRegion.colliderDirty = true;
+		tgtRegion.colliderWalkablesDirty = true;
 	}
 }
 
@@ -383,7 +383,7 @@ export function saveRegionCollider(region: ServerRegion) {
 
 	for (let y = 0; y < REGION_HEIGHT; y++) {
 		for (let x = 0; x < REGION_WIDTH; x++) {
-			if (region.collider[x + y * REGION_WIDTH]) {
+			if (region.colliderWalkables[x + y * REGION_WIDTH]) {
 				context.fillRect(x, y, 1, 1);
 			}
 		}
@@ -562,25 +562,17 @@ export function moveEntity(entity: ServerEntity, x: number, y: number, map: Serv
 	const afterMoveRegion = getExpectedRegion(entity, map);
 	const regionChanged = beforeMoveRegion === afterMoveRegion;
 	if (beforeMoveRegion) {
-		if (canCollideWith(entity)) {
-			removeItem(beforeMoveRegion.colliders, entity);
-			invalidateRegionsCollider(beforeMoveRegion, map);
-		}
-		if (hasWalkableFlag(entity)) {
-			removeItem(beforeMoveRegion.walkableMaps, entity);
-			invalidateRegionsWalkable(beforeMoveRegion, map);
+		if (canCollideWith(entity) && hasWalkableFlag(entity)) {
+			removeItem(beforeMoveRegion.collidersWalkables, entity);
+			invalidateRegionsColliderAndWalkable(beforeMoveRegion, map);
 		}
 	}
 
 	if (regionChanged) {
 		if (afterMoveRegion) {
-			if (canCollideWith(entity)) {
-				removeItem(beforeMoveRegion.colliders, entity);
-				invalidateRegionsCollider(beforeMoveRegion, map);
-			}
-			if (hasWalkableFlag(entity)) {
-				removeItem(beforeMoveRegion.walkableMaps, entity);
-				invalidateRegionsWalkable(beforeMoveRegion, map);
+			if (canCollideWith(entity) && hasWalkableFlag(entity)) {
+				removeItem(beforeMoveRegion.collidersWalkables, entity);
+				invalidateRegionsColliderAndWalkable(beforeMoveRegion, map);
 			}
 		}
 		transferToRegion(entity, afterMoveRegion, map);

@@ -2,35 +2,23 @@ import { IMap, Region, Entity, EntityFlags } from './interfaces';
 import { tileWidth, tileHeight, REGION_WIDTH, REGION_SIZE, REGION_HEIGHT } from './constants';
 import { isOutsideMap } from './collision';
 import { clamp, hasFlag } from './utils';
-import { getRegionGlobal } from './region';
+import { ColliderWalkableEnum, getRegionGlobal } from './region';
 
-export enum WalkableState {
-	Unset,
-	Walkable,
-	Bobbing,
-}
 
-export function isWalkable<T extends Region | undefined>(x: number, y: number, map: IMap<T>): WalkableState {
+export function isWalkable<T extends Region | undefined>(x: number, y: number, map: IMap<T>): ColliderWalkableEnum {
 	if (isOutsideMap(x, y, map)) {
-		return WalkableState.Unset;
+		return ColliderWalkableEnum.None;
 	}
 
 	const region = getRegionGlobal(map, x, y);
 
 	if (region === undefined) {
-		return WalkableState.Unset;
+		return ColliderWalkableEnum.None;
 	}
 
 	const rx = clamp(Math.floor((x - region.x * REGION_SIZE) * tileWidth), 0, REGION_WIDTH);
 	const ry = clamp(Math.floor((y - region.y * REGION_SIZE) * tileHeight), 0, REGION_HEIGHT);
-	const pixel = region.walkableMap[rx + ry * REGION_WIDTH];
-	switch (pixel) {
-		case 1:
-			return WalkableState.Walkable;
-		case 2:
-			return WalkableState.Bobbing;
-	}
-	return WalkableState.Unset;
+	return region.colliderWalkables[rx + ry * REGION_WIDTH];
 }
 
 

@@ -976,7 +976,7 @@ export function createCommands(world: World): Command[] {
 		}),
 		BETA && command(['test'], '', 'superadmin', ({ }, client) => {
 			client.map.regions.forEach(region => {
-				console.log(region.x, region.y, region.colliders.length);
+				console.log(region.x, region.y, region.colliderWalkables.length);
 			});
 		}),
 		BETA && command(['spamchat'], '/spamchat - spam chat messages', 'superadmin',

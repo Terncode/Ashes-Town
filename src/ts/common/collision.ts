@@ -5,7 +5,7 @@ import { tileWidth, tileHeight, PONY_TYPE, REGION_SIZE, REGION_WIDTH, REGION_HEI
 import { isInTheAir, isFlying, isPony } from './entityUtils';
 import { isWalkable } from './walkable';
 import { getTile, isInWaterAt, isSewerTile } from './tileUtils';
-import { getRegionGlobal } from './region';
+import { ColliderWalkableEnum, getRegionGlobal } from './region';
 
 export function isOutsideMap<T>(x: number, y: number, map: IMap<T>): boolean {
 	return x < 0 || y < 0 || x >= map.width || y >= map.height;
@@ -67,10 +67,16 @@ export function isEntityColliding<T extends Region | undefined>(x: number, y: nu
 
 	const rx = clamp(Math.floor((x - region.x * REGION_SIZE) * tileWidth), 0, REGION_WIDTH);
 	const ry = clamp(Math.floor((y - region.y * REGION_SIZE) * tileHeight), 0, REGION_HEIGHT);
-	const pixel = region.collider[rx + ry * REGION_WIDTH];
-	if (pixel === 4 && flying) return true;
-	const mask = flying ? 2 : 1;
-	return (pixel & mask) !== 0;
+	const pixel = region.colliderWalkables[rx + ry * REGION_WIDTH];
+	if (pixel === ColliderWalkableEnum.ForbidFlying && flying) return true;
+	const mask = flying ? 4 : 1;
+	if (isColliderFlag(pixel))
+		return !!(pixel & mask);
+	return false;
+}
+
+function isColliderFlag(flag: number) {
+	return flag !== ColliderWalkableEnum.None && flag !== ColliderWalkableEnum.Walkable && flag !== ColliderWalkableEnum.Bobbing;
 }
 
 function isColliding(x: number, y: number, mask: number, map: IMap<Region | undefined>) {
@@ -82,10 +88,13 @@ function isColliding(x: number, y: number, mask: number, map: IMap<Region | unde
 		if (region === undefined) {
 			return true;
 		} else {
-			if (region.collider[insideX + insideY * REGION_WIDTH] === 4) {
+			if (region.colliderWalkables[insideX + insideY * REGION_WIDTH] === ColliderWalkableEnum.ForbidFlying) {
 				return mask === 2;
 			}
-			return (region.collider[insideX + insideY * REGION_WIDTH] & mask) !== 0;
+			const flag = region.colliderWalkables[insideX + insideY * REGION_WIDTH];
+			if (isColliderFlag(flag))
+				return flag & mask;
+			return false;
 		}
 	}
 }
@@ -150,7 +159,7 @@ export function updatePosition(entity: Entity, delta: number, map: IMap<Region |
 
 	if (isColliding(actualX, actualY, mask, map)) {
 		const {region, insideX, insideY} = getRegionBounds(actualX, actualY, map);
-		if (region && region.collider[insideX + insideY * REGION_WIDTH] === 4 && flying) {
+		if (region && region.colliderWalkables[insideX + insideY * REGION_WIDTH] === 4 && flying) {
 			if (isPony(entity)) {
 				const pony = entity as Pony;
 				pony.state = EntityState.PonyStanding;

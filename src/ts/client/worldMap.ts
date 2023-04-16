@@ -6,8 +6,8 @@ import { removeItem, array, pushUniq, containsPoint, removeItemFast } from '../c
 import { isBoundsVisible, } from '../common/camera';
 import {
 	getRegionTile, setRegionTile, getRegionElevation, setRegionElevation,
-	worldToRegionX, worldToRegionY, generateRegionCollider, invalidateRegionsCollider,
-	generateRegionWalkableMap, invalidateRegionsWalkable, getRegionGlobal, getRegion, setColliderDirty, doRelativeToRegion, setTilesDirty
+	worldToRegionX, worldToRegionY, invalidateRegionsColliderAndWalkable,
+	getRegionGlobal, getRegion, setColliderDirty, doRelativeToRegion, setTilesDirty, generateRegionColliderAndWalkable, ColliderWalkableEnum
 } from '../common/region';
 import { splash, splashSewer, splashSwamp, splashRadioactive, item } from '../common/entities';
 import { releaseEntity, isMoving, isDrawable, isPonyFlying, isPony } from '../common/entityUtils';
@@ -23,7 +23,7 @@ import { timeEnd, timeStart } from '../common/timing';
 import { playEffect } from './handlers';
 import { isFlyingDown } from '../common/ponyStates';
 import { WeatherHandler } from './weather/weatherHandler';
-import { isWalkable, WalkableState, hasWalkableFlag } from '../common/walkable';
+import { isWalkable, hasWalkableFlag } from '../common/walkable';
 import { canPickup } from './clientUtils';
 import { canAddItemToInventory, getInventorySlotsCount } from '../common/inventory';
 import { updateBullets } from './gunsLogic';
@@ -234,59 +234,40 @@ function updateMinMaxRegion(map: WorldMap) {
 export function addEntityToRegion(region: Region, entity: Entity, map: WorldMap) {
 	region.entities.push(entity);
 
-	if (canCollideWith(entity)) {
-		region.colliders.push(entity);
-		invalidateRegionsCollider(region, map);
+	if (canCollideWith(entity) || hasWalkableFlag(entity)) {
+		pushUniq(region.collidersWalkables, entity);
+		invalidateRegionsColliderAndWalkable(region, map);
 	}
-
-	if (hasWalkableFlag(entity)) {
-		region.walkableMaps.push(entity);
-		invalidateRegionsWalkable(region, map);
-	}
-
 }
 
 export function removeEntityFromRegion(region: Region, entity: Entity, map: WorldMap) {
 	const removed = removeItemFast(region.entities, entity);
 
-	if (removed && canCollideWith(entity)) {
-		removeItemFast(region.colliders, entity);
-		invalidateRegionsCollider(region, map);
-	}
-
-	if (hasWalkableFlag(entity)) {
-		removeItemFast(region.walkableMaps, entity);
-		invalidateRegionsWalkable(region, map);
+	if (removed && canCollideWith(entity) && hasWalkableFlag(entity)) {
+		removeItemFast(region.collidersWalkables, entity);
+		invalidateRegionsColliderAndWalkable(region, map);
 	}
 	return removed;
 }
 
 export function replaceEntityUpdateColliders(region: Region, oldEntity: Entity, newEntity: Entity, map: WorldMap) {
 	let shouldInvalidateCollider = false;
-	let shouldInvalidateWalkable = false;
-	if (canCollideWith(oldEntity)) {
-		removeItemFast(region.colliders, oldEntity);
+
+	if (canCollideWith(oldEntity) && hasWalkableFlag(oldEntity)) {
+		removeItemFast(region.collidersWalkables, oldEntity);
 		shouldInvalidateCollider = true;
-	}
-	if (canCollideWith(newEntity)) {
-		region.colliders.push(newEntity);
-		shouldInvalidateCollider = true;
-	}
-	if (hasWalkableFlag(oldEntity)) {
-		removeItemFast(region.walkableMaps, oldEntity);
-		shouldInvalidateWalkable = true;
-	}
-	if (hasWalkableFlag(newEntity)) {
-		region.walkableMaps.push(newEntity);
-		shouldInvalidateWalkable = true;
 	}
 
+	if (canCollideWith(newEntity) || hasWalkableFlag(newEntity)) {
+		pushUniq(region.collidersWalkables, newEntity);
+		shouldInvalidateCollider = true;
+	}
+
+
 	if (shouldInvalidateCollider) {
-		invalidateRegionsCollider(region, map);
+		invalidateRegionsColliderAndWalkable(region, map);
 	}
-	if (shouldInvalidateWalkable) {
-		invalidateRegionsWalkable(region, map);
-	}
+
 }
 
 export function addEntityToMapRegion(map: WorldMap, region: Region, entity: Entity) {
@@ -500,20 +481,15 @@ export function updateMap(map: WorldMap, delta: number) {
 			updateTileIndices(region, map);
 		}
 
-		if (region.colliderDirty) {
-			generateRegionCollider(region, map);
+		if (region.colliderWalkablesDirty) {
+			generateRegionColliderAndWalkable(region, map);
 		}
-
-		if (region.walkableMapDirty) {
-			generateRegionWalkableMap(region, map);
-		}
-
 	});
 	updateBullets(map, delta);
 }
 
 export function getMapHeightAt(map: WorldMap, x: number, y: number, gameTime: number) {
-	return isWalkable(x,y, map) === WalkableState.Walkable ? 0 :
+	return isWalkable(x,y, map) === ColliderWalkableEnum.Walkable ? 0 :
 	getTileHeight(getTile(map, x, y), getTileIndexFromMap(map, x, y), x, y, gameTime, map.type);
 }
 
@@ -566,7 +542,7 @@ export function updateEntities(game: PonyTownGame, gameTime: number, delta: numb
 				const walkableState = isWalkable(pony.x, pony.y, map);
 				if (walkableState) {
 					pony.swimming = false;
-					if (walkableState === WalkableState.Bobbing && isInWaterAt(map, pony.x, pony.y, PONY_IN_WATER_HEIGHT, false)) {
+					if (walkableState === ColliderWalkableEnum.Bobbing && isInWaterAt(map, pony.x, pony.y, PONY_IN_WATER_HEIGHT, false)) {
 						const frame = (((gameTime / 1000) * WATER_FPS) | 0);
 						pony.z = waterHeight[frame % waterHeight.length];
 					}
