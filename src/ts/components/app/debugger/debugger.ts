@@ -66,6 +66,7 @@ export class Debugger implements OnInit {
 				{name: 'Show tap to look', flag: 'look', userInput: UserInput.DEBUGGER_SHOW_TAP_TO_LOOK},
 				{name: 'Show debug graph', flag: 'showGraph', userInput: UserInput.DEBUGGER_SHOW_DEBUG_GRAPH},
 				{name: 'Show highlight map', flag: 'showHeightmap', userInput: UserInput.DEBUGGER_SHOW_HIGHLIGHT_MAP},
+				{name: 'Show walkable map', flag: 'showWalkableMap', userInput: UserInput.DEBUGGER_SHOW_SHOW_WALKABLE_MAP},
 				{name: 'Show tile grid', flag: 'tileGrid', userInput: UserInput.DEBUGGER_SHOW_TILE_GRID},
 				{name: 'Show tile indices', flag: 'tileIndices', userInput: UserInput.DEBUGGER_SHOW_TILE_INDICES},
 				// {name: 'Show grid lines', flag: 'gridLines'}, // Layered tiles

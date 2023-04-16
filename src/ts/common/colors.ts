@@ -10,7 +10,6 @@ export const BLACK = 0x000000ff;
 export const ORANGE = 0xffa500ff;
 export const BLUE = 0x0000ffff;
 export const GREEN = 0x00ff00ff;
-export const DARK_GREEN = 0x048a5bff;
 export const YELLOW = 0xffff00ff;
 export const MAGENTA = 0xff00ffff;
 export const CYAN = 0x00ffffff;

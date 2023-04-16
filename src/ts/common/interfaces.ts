@@ -835,9 +835,12 @@ export interface Region {
 	lastTileUpdate?: number;
 	randoms: Uint8Array;
 	entities: Entity[];
-	collidersWalkables: Entity[];
-	colliderWalkables: Uint8Array;
-	colliderWalkablesDirty: boolean;
+	colliders: Entity[];
+	collider: Uint8Array;
+	colliderDirty: boolean;
+	walkableMap: Uint8Array;
+	walkableMaps: Entity[];
+	walkableMapDirty: boolean;
 }
 
 export interface CharacterTag {
@@ -2602,6 +2605,7 @@ export interface DebugFlags {
 	showGraph?: boolean;
 	showColliderMap?: boolean;
 	showHeightmap?: boolean;
+	showWalkableMap?: boolean;
 	tileIndices?: boolean;
 	gridLines?: boolean;
 	tileGrid?: boolean;

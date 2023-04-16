@@ -6,7 +6,7 @@ import { /*getEntityType, */ AnimatedSkeletonAnimation, landmineAnimation, stabl
 import { addEntityToRegion, getRegionTiles, removeEntityFromRegion } from '../../serverRegion';
 import * as entities from '../../../common/entities';
 import { updateTileIndices } from '../../../common/tileUtils';
-import { generateRegionColliderAndWalkable, getRegionGlobal } from '../../../common/region';
+import { generateRegionCollider, generateRegionWalkableMap, getRegionGlobal } from '../../../common/region';
 import { PONY_TYPE, tileWidth, tileHeight, REGION_SIZE, MAX_HEALTH, MINUTE, SECOND } from '../../../common/constants';
 import { sayTo, saySystem } from '../../chat';
 import { setEntityName, updateEntityVelocity, setEntityAnimation, stopMoving } from '../../entityUtils';
@@ -76,8 +76,11 @@ export function generateTileIndicesAndCollidersAndWaterMap(map: ServerMap) {
 	}
 
 	for (const region of map.regions) {
-		if (region.colliderWalkablesDirty) {
-			generateRegionColliderAndWalkable(region, map);
+		if (region.colliderDirty) {
+			generateRegionCollider(region, map);
+		}
+		if (region.walkableMapDirty) {
+			generateRegionWalkableMap(region, map);
 		}
 	}
 }

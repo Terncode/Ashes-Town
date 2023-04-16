@@ -4,18 +4,9 @@ import { tileWidth, tileHeight, REGION_SIZE, REGION_WIDTH, REGION_HEIGHT } from 
 import { toScreenX, toScreenY } from './positionUtils';
 import { ponyColliders, ponyCollidersBounds } from './mixins';
 import { decompressTiles } from './compress';
+import { getAnyBounds } from './bounds';
 
 const { min, max, floor } = Math;
-
-export enum ColliderWalkableEnum {
-	None = 0,
-	Collider = 1,
-	ColliderAllowFly = 2,
-	TallCollider = 3,
-	ForbidFlying = 4,
-	Walkable = 5,
-	Bobbing = 6,
-}
 
 export function createRegion(x: number, y: number, tileData?: Uint8Array): Region {
 	const size = REGION_SIZE;
@@ -23,8 +14,8 @@ export function createRegion(x: number, y: number, tileData?: Uint8Array): Regio
 	const tileIndices = new Int16Array(size * size);
 	const randoms = new Uint8Array(size * size);
 	// const elevation = new Uint8Array(size * size);
-	const colliderWalkables = new Uint8Array(size * size * tileWidth * tileHeight);
-
+	const collider = new Uint8Array(size * size * tileWidth * tileHeight);
+	const waterMap = new Uint8Array(size * size * tileWidth * tileHeight);
 
 	if (!tileData) {
 		tiles.fill(TileType.Dirt);
@@ -41,10 +32,13 @@ export function createRegion(x: number, y: number, tileData?: Uint8Array): Regio
 		randoms,
 		// elevation,
 		entities: [],
-		collidersWalkables: [],
-		colliderWalkables,
-		colliderWalkablesDirty: true,
+		colliders: [],
+		collider,
+		colliderDirty: true,
 		tilesDirty: true,
+		walkableMap: waterMap,
+		walkableMaps: [],
+		walkableMapDirty: true,
 	};
 }
 
@@ -105,7 +99,7 @@ export function getRegion<T>(map: IMap<T>, x: number, y: number): T {
 	}
 }
 
-export function invalidateRegionsColliderAndWalkable<T extends Region | undefined>(region: Region, map: IMap<T>) {
+export function invalidateRegionsCollider<T extends Region | undefined>(region: Region, map: IMap<T>) {
 	const minY = max(0, region.y - 1);
 	const maxY = min(map.regionsY - 1, region.y + 1);
 	const minX = max(0, region.x - 1);
@@ -116,7 +110,7 @@ export function invalidateRegionsColliderAndWalkable<T extends Region | undefine
 			const r = getRegion(map, rx, ry);
 
 			if (r) {
-				r.colliderWalkablesDirty = true;
+				r.colliderDirty = true;
 			}
 		}
 	}
@@ -166,30 +160,30 @@ export function getRegionsAroundRegion<R>(region: Region, map: IMap<R> ) {
 }
 
 export function setColliderDirty(map: IMap<Region | undefined>, region: Region, x: number, y: number) {
-	region.colliderWalkablesDirty = true;
+	region.colliderDirty = true;
 
 	if (x === 0) {
 		const r = getRegionUnsafe(map, region.x - 1, region.y);
-		r && (r.colliderWalkablesDirty = true);
+		r && (r.colliderDirty = true);
 	} else if (x === (REGION_SIZE - 1)) {
 		const r = getRegionUnsafe(map, region.x + 1, region.y);
-		r && (r.colliderWalkablesDirty = true);
+		r && (r.colliderDirty = true);
 	}
 
 	if (y === 0) {
 		const r = getRegionUnsafe(map, region.x, region.y - 1);
-		r && (r.colliderWalkablesDirty = true);
+		r && (r.colliderDirty = true);
 	} else if (y === (REGION_SIZE - 1)) {
 		const r = getRegionUnsafe(map, region.x, region.y + 1);
-		r && (r.colliderWalkablesDirty = true);
+		r && (r.colliderDirty = true);
 	}
 }
 
-export function generateRegionColliderAndWalkable<T extends Region | undefined>(region: Region, map: IMap<T>) {
-	const regionCollider = region.colliderWalkables;
+export function generateRegionCollider<T extends Region | undefined>(region: Region, map: IMap<T>) {
+	const regionCollider = region.collider;
 	const tileTypes = region.tiles;
 
-	region.colliderWalkablesDirty = false;
+	region.colliderDirty = false;
 	regionCollider.fill(0);
 
 	for (let ty = 0, i = 0; ty < REGION_SIZE; ty++) {
@@ -232,297 +226,202 @@ export function generateRegionColliderAndWalkable<T extends Region | undefined>(
 			if (r === undefined)
 				continue;
 
-			for (const entity of r.collidersWalkables) {
+			for (const entity of r.colliders) {
 				const entityX = toScreenX(entity.x - baseX) | 0;
 				const entityY = toScreenY(entity.y - baseY) | 0;
 
-				const cBounds = entity.collidersBounds;
-				if (cBounds) {
-					const ecbX = entityX + cBounds.x;
-					const ecbY = entityY + cBounds.y;
+				const cBounds = entity.collidersBounds!;
+				const ecbX = entityX + cBounds.x;
+				const ecbY = entityY + cBounds.y;
 
-					if (!(
-						(ecbX + pbX0) > REGION_WIDTH || (ecbY + pbY0) > REGION_HEIGHT ||
-						(ecbX + cBounds.w + pbX1) < 0 || (ecbY + cBounds.h + pbY1) < 0
-					)) {
+				if (
+					(ecbX + pbX0) > REGION_WIDTH || (ecbY + pbY0) > REGION_HEIGHT ||
+					(ecbX + cBounds.w + pbX1) < 0 || (ecbY + cBounds.h + pbY1) < 0
+				) {
+					continue;
+				}
 
-						if (entity.colliders) {
-							for (const c of entity.colliders) {
-								const value = (c.blockFlying ? ColliderWalkableEnum.ForbidFlying : c.tall ? ColliderWalkableEnum.TallCollider : ColliderWalkableEnum.Collider) | 0;
-								const baseX0 = (entityX + c.x) | 0;
-								const baseY0 = (entityY + c.y) | 0;
-								const baseX1 = (baseX0 + c.w) | 0;
-								const baseY1 = (baseY0 + c.h) | 0;
+				for (const c of entity.colliders!) {
+					const value = (c.blockFlying ? 4 : c.tall ? 3 : 1) | 0;
+					const baseX0 = (entityX + c.x) | 0;
+					const baseY0 = (entityY + c.y) | 0;
+					const baseX1 = (baseX0 + c.w) | 0;
+					const baseY1 = (baseY0 + c.h) | 0;
 
-								if (c.exact) {
-									const x0 = (baseX0 < 0 ? 0 : baseX0) | 0;
-									const y0 = (baseY0 < 0 ? 0 : baseY0) | 0;
-									const x1 = (baseX1 > REGION_WIDTH ? REGION_WIDTH : baseX1) | 0;
-									const y1 = (baseY1 > REGION_HEIGHT ? REGION_HEIGHT : baseY1) | 0;
+					if (c.exact) {
+						const x0 = (baseX0 < 0 ? 0 : baseX0) | 0;
+						const y0 = (baseY0 < 0 ? 0 : baseY0) | 0;
+						const x1 = (baseX1 > REGION_WIDTH ? REGION_WIDTH : baseX1) | 0;
+						const y1 = (baseY1 > REGION_HEIGHT ? REGION_HEIGHT : baseY1) | 0;
 
-									if (x1 > x0 && y1 > y0) {
-										for (let y = y0 | 0; y < y1; y = (y + 1) | 0) {
-											const oy = (y * REGION_WIDTH) | 0;
+						if (x1 > x0 && y1 > y0) {
+							for (let y = y0 | 0; y < y1; y = (y + 1) | 0) {
+								const oy = (y * REGION_WIDTH) | 0;
 
-											for (let x = x0 | 0; x < x1; x = (x + 1) | 0) {
-												regionCollider[(x + oy) | 0] |= value;
-												if (regionCollider[(x + oy) | 0] === 2) {
-													console.log('ec', regionCollider[(x + oy) | 0]);
-												}
-											}
-										}
-									}
-								} else {
-									for (const pc of ponyColliders) {
-										const tx0 = (baseX0 + pc.x) | 0;
-										const ty0 = (baseY0 + pc.y) | 0;
-										const tx1 = (baseX1 + ((pc.x + pc.w) | 0)) | 0;
-										const ty1 = (baseY1 + ((pc.y + pc.h) | 0)) | 0;
-
-										const x0 = (tx0 < 0 ? 0 : tx0) | 0;
-										const y0 = (ty0 < 0 ? 0 : ty0) | 0;
-										const x1 = (tx1 > REGION_WIDTH ? REGION_WIDTH : tx1) | 0;
-										const y1 = (ty1 > REGION_HEIGHT ? REGION_HEIGHT : ty1) | 0;
-
-										if (x1 > x0 && y1 > y0) {
-											for (let y = y0 | 0; y < y1; y = (y + 1) | 0) {
-												const oy = (y * REGION_WIDTH) | 0;
-
-												for (let x = x0 | 0; x < x1; x = (x + 1) | 0) {
-													regionCollider[(x + oy) | 0] |= value;
-													if (regionCollider[(x + oy) | 0]=== 2) {
-														console.log('pc', regionCollider[(x + oy) | 0]);
-													}
-												}
-											}
-										}
-									}
+								for (let x = x0 | 0; x < x1; x = (x + 1) | 0) {
+									regionCollider[(x + oy) | 0] |= value;
 								}
 							}
 						}
-					}
-				} else {
-					let value = 0;
-					if (hasFlag(entity.flags, EntityFlags.WalkableWater)) {
-						value = ColliderWalkableEnum.Walkable;
-					}
-					if (hasFlag(entity.flags, EntityFlags.BobbingWater)) {
-						value = ColliderWalkableEnum.Bobbing;
-					}
-					if (value) {
-						if (entity.walkable) {
-							for (const w of entity.walkable) {
-								const baseX0 = (entityX + w.x) | 0;
-								const baseY0 = (entityY + w.y) | 0;
-								const baseX1 = (baseX0 + w.w) | 0;
-								const baseY1 = (baseY0 + w.h) | 0;
+					} else {
+						for (const pc of ponyColliders) {
+							const tx0 = (baseX0 + pc.x) | 0;
+							const ty0 = (baseY0 + pc.y) | 0;
+							const tx1 = (baseX1 + ((pc.x + pc.w) | 0)) | 0;
+							const ty1 = (baseY1 + ((pc.y + pc.h) | 0)) | 0;
 
+							const x0 = (tx0 < 0 ? 0 : tx0) | 0;
+							const y0 = (ty0 < 0 ? 0 : ty0) | 0;
+							const x1 = (tx1 > REGION_WIDTH ? REGION_WIDTH : tx1) | 0;
+							const y1 = (ty1 > REGION_HEIGHT ? REGION_HEIGHT : ty1) | 0;
 
-								if (w.exact) {
-									const x0 = (baseX0 < 0 ? 0 : baseX0) | 0;
-									const y0 = (baseY0 < 0 ? 0 : baseY0) | 0;
-									const x1 = (baseX1 > REGION_WIDTH ? REGION_WIDTH : baseX1) | 0;
-									const y1 = (baseY1 > REGION_HEIGHT ? REGION_HEIGHT : baseY1) | 0;
+							if (x1 > x0 && y1 > y0) {
+								for (let y = y0 | 0; y < y1; y = (y + 1) | 0) {
+									const oy = (y * REGION_WIDTH) | 0;
 
-									if (x1 > x0 && y1 > y0) {
-										for (let y = y0 | 0; y < y1; y = (y + 1) | 0) {
-											const oy = (y * REGION_WIDTH) | 0;
-
-											for (let x = x0 | 0; x < x1; x = (x + 1) | 0) {
-												regionCollider[(x + oy) | 0] |= value;
-											}
-										}
-									}
-								} else {
-									for (const pc of ponyColliders) {
-										const tx0 = (baseX0 + pc.x) | 0;
-										const ty0 = (baseY0 + pc.y) | 0;
-										const tx1 = (baseX1 + ((pc.x + pc.w) | 0)) | 0;
-										const ty1 = (baseY1 + ((pc.y + pc.h) | 0)) | 0;
-
-										const x0 = (tx0 < 0 ? 0 : tx0) | 0;
-										const y0 = (ty0 < 0 ? 0 : ty0) | 0;
-										const x1 = (tx1 > REGION_WIDTH ? REGION_WIDTH : tx1) | 0;
-										const y1 = (ty1 > REGION_HEIGHT ? REGION_HEIGHT : ty1) | 0;
-
-										if (x1 > x0 && y1 > y0) {
-											for (let y = y0 | 0; y < y1; y = (y + 1) | 0) {
-												const oy = (y * REGION_WIDTH) | 0;
-
-												for (let x = x0 | 0; x < x1; x = (x + 1) | 0) {
-													regionCollider[(x + oy) | 0] |= value;
-												}
-											}
-										}
+									for (let x = x0 | 0; x < x1; x = (x + 1) | 0) {
+										regionCollider[(x + oy) | 0] |= value;
 									}
 								}
 							}
 						}
 					}
 				}
-
-				// const b = getAnyBounds(entity);
-				// if (!b) continue;
-
-				// const baseX0 = (entityX + b.x) | 0;
-				// const baseY0 = (entityY + b.y) | 0;
-				// const baseX1 = (baseX0 + b.w) | 0;
-				// const baseY1 = (baseY0 + b.h) | 0;
-
-				// const tx0 = (baseX0) | 0;
-				// const ty0 = (baseY0) | 0;
-				// const tx1 = (baseX1 | 0) | 0;
-				// const ty1 = (baseY1 | 0) | 0;
-
-				// const x0 = (tx0 < 0 ? 0 : tx0) | 0;
-				// const y0 = (ty0 < 0 ? 0 : ty0) | 0;
-				// const x1 = (tx1 > REGION_WIDTH ? REGION_WIDTH : tx1) | 0;
-				// const y1 = (ty1 > REGION_HEIGHT ? REGION_HEIGHT : ty1) | 0;
-
-				// if (x1 > x0 && y1 > y0) {
-				// 	for (let y = y0 | 0; y < y1; y = (y + 1) | 0) {
-				// 		const oy = (y * REGION_WIDTH) | 0;
-
-				// 		for (let x = x0 | 0; x < x1; x = (x + 1) | 0) {
-				// 			regionCollider[(x + oy) | 0] |= value;
-				// 		}
-				// 	}
-				// }
 			}
 		}
 	}
 }
 
-// export function invalidateRegionsWalkable<T extends Region | undefined>(region: Region, map: IMap<T>) {
-// 	const minY = max(0, region.y - 1);
-// 	const maxY = min(map.regionsY - 1, region.y + 1);
-// 	const minX = max(0, region.x - 1);
-// 	const maxX = min(map.regionsX - 1, region.x + 1);
+export function invalidateRegionsWalkable<T extends Region | undefined>(region: Region, map: IMap<T>) {
+	const minY = max(0, region.y - 1);
+	const maxY = min(map.regionsY - 1, region.y + 1);
+	const minX = max(0, region.x - 1);
+	const maxX = min(map.regionsX - 1, region.x + 1);
 
-// 	for (let ry = minY; ry <= maxY; ry++) {
-// 		for (let rx = minX; rx <= maxX; rx++) {
-// 			const r = getRegion(map, rx, ry);
+	for (let ry = minY; ry <= maxY; ry++) {
+		for (let rx = minX; rx <= maxX; rx++) {
+			const r = getRegion(map, rx, ry);
 
-// 			if (r) {
-// 				r.walkableMapDirty = true;
-// 			}
-// 		}
-// 	}
-// }
+			if (r) {
+				r.walkableMapDirty = true;
+			}
+		}
+	}
+}
 
-// export function generateRegionWalkableMap<T extends Region | undefined>(region: Region, map: IMap<T>) {
-// 	const regionWaterMap = region.walkableMap;
+export function generateRegionWalkableMap<T extends Region | undefined>(region: Region, map: IMap<T>) {
+	const regionWaterMap = region.walkableMap;
 
-// 	region.walkableMapDirty = false;
-// 	regionWaterMap.fill(0);
+	region.walkableMapDirty = false;
+	regionWaterMap.fill(0);
 
-// 	const minY = max(0, region.y - 1);
-// 	const maxY = min(map.regionsY - 1, region.y + 1);
-// 	const minX = max(0, region.x - 1);
-// 	const maxX = min(map.regionsX - 1, region.x + 1);
+	const minY = max(0, region.y - 1);
+	const maxY = min(map.regionsY - 1, region.y + 1);
+	const minX = max(0, region.x - 1);
+	const maxX = min(map.regionsX - 1, region.x + 1);
 
-// 	const baseX = region.x * REGION_SIZE;
-// 	const baseY = region.y * REGION_SIZE;
+	const baseX = region.x * REGION_SIZE;
+	const baseY = region.y * REGION_SIZE;
 
-// 	for (let ry = minY; ry <= maxY; ry++) {
-// 		for (let rx = minX; rx <= maxX; rx++) {
-// 			const r = getRegion(map, rx, ry);
+	for (let ry = minY; ry <= maxY; ry++) {
+		for (let rx = minX; rx <= maxX; rx++) {
+			const r = getRegion(map, rx, ry);
 
-// 			if (r === undefined)
-// 				continue;
+			if (r === undefined)
+				continue;
 
-// 			for (const entity of r.walkableMaps) {
-// 				const entityX = toScreenX(entity.x - baseX) | 0;
-// 				const entityY = toScreenY(entity.y - baseY) | 0;
+			for (const entity of r.walkableMaps) {
+				const entityX = toScreenX(entity.x - baseX) | 0;
+				const entityY = toScreenY(entity.y - baseY) | 0;
 
-// 				let value = 0;
-// 				if (hasFlag(entity.flags, EntityFlags.WalkableWater)) {
-// 					value = 1;
-// 				}
-// 				if (hasFlag(entity.flags, EntityFlags.BobbingWater)) {
-// 					value = 2;
-// 				}
+				let value = 0;
+				if (hasFlag(entity.flags, EntityFlags.WalkableWater)) {
+					value = 1;
+				}
+				if (hasFlag(entity.flags, EntityFlags.BobbingWater)) {
+					value = 2;
+				}
 
-// 				if (!value) continue;
+				if (!value) continue;
 
-// 				if (entity.walkable) {
-// 					for (const w of entity.walkable) {
-// 						const baseX0 = (entityX + w.x) | 0;
-// 						const baseY0 = (entityY + w.y) | 0;
-// 						const baseX1 = (baseX0 + w.w) | 0;
-// 						const baseY1 = (baseY0 + w.h) | 0;
+				if (entity.walkable) {
+					for (const w of entity.walkable) {
+						const baseX0 = (entityX + w.x) | 0;
+						const baseY0 = (entityY + w.y) | 0;
+						const baseX1 = (baseX0 + w.w) | 0;
+						const baseY1 = (baseY0 + w.h) | 0;
 
 
-// 						if (w.exact) {
-// 							const x0 = (baseX0 < 0 ? 0 : baseX0) | 0;
-// 							const y0 = (baseY0 < 0 ? 0 : baseY0) | 0;
-// 							const x1 = (baseX1 > REGION_WIDTH ? REGION_WIDTH : baseX1) | 0;
-// 							const y1 = (baseY1 > REGION_HEIGHT ? REGION_HEIGHT : baseY1) | 0;
+						if (w.exact) {
+							const x0 = (baseX0 < 0 ? 0 : baseX0) | 0;
+							const y0 = (baseY0 < 0 ? 0 : baseY0) | 0;
+							const x1 = (baseX1 > REGION_WIDTH ? REGION_WIDTH : baseX1) | 0;
+							const y1 = (baseY1 > REGION_HEIGHT ? REGION_HEIGHT : baseY1) | 0;
 
-// 							if (x1 > x0 && y1 > y0) {
-// 								for (let y = y0 | 0; y < y1; y = (y + 1) | 0) {
-// 									const oy = (y * REGION_WIDTH) | 0;
+							if (x1 > x0 && y1 > y0) {
+								for (let y = y0 | 0; y < y1; y = (y + 1) | 0) {
+									const oy = (y * REGION_WIDTH) | 0;
 
-// 									for (let x = x0 | 0; x < x1; x = (x + 1) | 0) {
-// 										regionWaterMap[(x + oy) | 0] |= value;
-// 									}
-// 								}
-// 							}
-// 						} else {
-// 							for (const pc of ponyColliders) {
-// 								const tx0 = (baseX0 + pc.x) | 0;
-// 								const ty0 = (baseY0 + pc.y) | 0;
-// 								const tx1 = (baseX1 + ((pc.x + pc.w) | 0)) | 0;
-// 								const ty1 = (baseY1 + ((pc.y + pc.h) | 0)) | 0;
+									for (let x = x0 | 0; x < x1; x = (x + 1) | 0) {
+										regionWaterMap[(x + oy) | 0] |= value;
+									}
+								}
+							}
+						} else {
+							for (const pc of ponyColliders) {
+								const tx0 = (baseX0 + pc.x) | 0;
+								const ty0 = (baseY0 + pc.y) | 0;
+								const tx1 = (baseX1 + ((pc.x + pc.w) | 0)) | 0;
+								const ty1 = (baseY1 + ((pc.y + pc.h) | 0)) | 0;
 
-// 								const x0 = (tx0 < 0 ? 0 : tx0) | 0;
-// 								const y0 = (ty0 < 0 ? 0 : ty0) | 0;
-// 								const x1 = (tx1 > REGION_WIDTH ? REGION_WIDTH : tx1) | 0;
-// 								const y1 = (ty1 > REGION_HEIGHT ? REGION_HEIGHT : ty1) | 0;
+								const x0 = (tx0 < 0 ? 0 : tx0) | 0;
+								const y0 = (ty0 < 0 ? 0 : ty0) | 0;
+								const x1 = (tx1 > REGION_WIDTH ? REGION_WIDTH : tx1) | 0;
+								const y1 = (ty1 > REGION_HEIGHT ? REGION_HEIGHT : ty1) | 0;
 
-// 								if (x1 > x0 && y1 > y0) {
-// 									for (let y = y0 | 0; y < y1; y = (y + 1) | 0) {
-// 										const oy = (y * REGION_WIDTH) | 0;
+								if (x1 > x0 && y1 > y0) {
+									for (let y = y0 | 0; y < y1; y = (y + 1) | 0) {
+										const oy = (y * REGION_WIDTH) | 0;
 
-// 										for (let x = x0 | 0; x < x1; x = (x + 1) | 0) {
-// 											regionWaterMap[(x + oy) | 0] |= value;
-// 										}
-// 									}
-// 								}
-// 							}
-// 						}
-// 					}
-// 					continue;
-// 				}
+										for (let x = x0 | 0; x < x1; x = (x + 1) | 0) {
+											regionWaterMap[(x + oy) | 0] |= value;
+										}
+									}
+								}
+							}
+						}
+					}
+					continue;
+				}
 
-// 				const b = getAnyBounds(entity);
-// 				if (!b) continue;
+				const b = getAnyBounds(entity);
+				if (!b) continue;
 
-// 				const baseX0 = (entityX + b.x) | 0;
-// 				const baseY0 = (entityY + b.y) | 0;
-// 				const baseX1 = (baseX0 + b.w) | 0;
-// 				const baseY1 = (baseY0 + b.h) | 0;
+				const baseX0 = (entityX + b.x) | 0;
+				const baseY0 = (entityY + b.y) | 0;
+				const baseX1 = (baseX0 + b.w) | 0;
+				const baseY1 = (baseY0 + b.h) | 0;
 
-// 				const tx0 = (baseX0) | 0;
-// 				const ty0 = (baseY0) | 0;
-// 				const tx1 = (baseX1 | 0) | 0;
-// 				const ty1 = (baseY1 | 0) | 0;
+				const tx0 = (baseX0) | 0;
+				const ty0 = (baseY0) | 0;
+				const tx1 = (baseX1 | 0) | 0;
+				const ty1 = (baseY1 | 0) | 0;
 
-// 				const x0 = (tx0 < 0 ? 0 : tx0) | 0;
-// 				const y0 = (ty0 < 0 ? 0 : ty0) | 0;
-// 				const x1 = (tx1 > REGION_WIDTH ? REGION_WIDTH : tx1) | 0;
-// 				const y1 = (ty1 > REGION_HEIGHT ? REGION_HEIGHT : ty1) | 0;
+				const x0 = (tx0 < 0 ? 0 : tx0) | 0;
+				const y0 = (ty0 < 0 ? 0 : ty0) | 0;
+				const x1 = (tx1 > REGION_WIDTH ? REGION_WIDTH : tx1) | 0;
+				const y1 = (ty1 > REGION_HEIGHT ? REGION_HEIGHT : ty1) | 0;
 
-// 				if (x1 > x0 && y1 > y0) {
-// 					for (let y = y0 | 0; y < y1; y = (y + 1) | 0) {
-// 						const oy = (y * REGION_WIDTH) | 0;
+				if (x1 > x0 && y1 > y0) {
+					for (let y = y0 | 0; y < y1; y = (y + 1) | 0) {
+						const oy = (y * REGION_WIDTH) | 0;
 
-// 						for (let x = x0 | 0; x < x1; x = (x + 1) | 0) {
-// 							regionWaterMap[(x + oy) | 0] |= value;
-// 						}
-// 					}
-// 				}
-// 			}
-// 		}
-// 	}
-// }
+						for (let x = x0 | 0; x < x1; x = (x + 1) | 0) {
+							regionWaterMap[(x + oy) | 0] |= value;
+						}
+					}
+				}
+			}
+		}
+	}
+}

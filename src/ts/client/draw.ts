@@ -4,7 +4,7 @@ import {
 } from '../common/interfaces';
 import { isBoundsVisible } from '../common/camera';
 import { drawBounds, drawPixelText, drawBoundsOutline, drawOutlineRect, drawWorldBounds } from '../graphics/graphicsUtils';
-import { ORANGE, BLUE, PURPLE, BLACK, RED, WHITE, CYAN, HOTPINK, GRAY, GREEN, YELLOW, DARK_GREEN } from '../common/colors';
+import { ORANGE, BLUE, PURPLE, BLACK, RED, WHITE, CYAN, HOTPINK, GRAY, GREEN } from '../common/colors';
 import { toScreenX, toScreenY, toWorldX, toWorldY } from '../common/positionUtils';
 import { tileWidth, tileHeight, PONY_TYPE, REGION_SIZE, REGION_WIDTH, REGION_HEIGHT, PONY_IN_WATER_HEIGHT, WATER_FPS } from '../common/constants';
 import { forEachRegion, getMapHeightAt } from './worldMap';
@@ -22,7 +22,7 @@ import { drawOutlinedText } from '../graphics/spriteFont';
 import { symGameMap, symGameSelected, symGameSocket } from '../common/symbols';
 import { DebugArray } from '../common/utilClasses';
 import { getAnyBounds } from '../common/bounds';
-import { ColliderWalkableEnum, getRegion } from '../common/region';
+import { getRegion } from '../common/region';
 import { rect } from '../common/rect';
 
 
@@ -213,6 +213,10 @@ export function drawMap(
 		drawDebugInWater(batch, map, camera);
 	}
 
+	if (BETA && options.debug.showWalkableMap) {
+		drawDebugWalkable(batch, map, camera);
+	}
+
 	return entitiesDrawn;
 }
 
@@ -306,21 +310,11 @@ function drawDebugInWater(batch: PaletteSpriteBatch, map: WorldMap, camera: Came
 	}
 }
 
-
-const colliderColor: { [key: number]: number } = {
-	[ColliderWalkableEnum.Collider]: withAlphaFloat(PURPLE, 0.4),
-	[ColliderWalkableEnum.ColliderAllowFly]: withAlphaFloat(HOTPINK, 0.4),
-	[ColliderWalkableEnum.ForbidFlying]: withAlphaFloat(BLUE, 0.4),
-	[ColliderWalkableEnum.TallCollider]: withAlphaFloat(RED, 0.4),
-	[ColliderWalkableEnum.Walkable]: withAlphaFloat(YELLOW, 0.4),
-	[ColliderWalkableEnum.Bobbing]: withAlphaFloat(DARK_GREEN, 0.4),
-};
-
 function drawDebugCollider(batch: PaletteSpriteBatch, map: WorldMap, camera: Camera) {
 	if (DEVELOPMENT) {
 		const color = withAlphaFloat(PURPLE, 0.4);
 
-		forEachRegion(map, ({ x, y, colliderWalkables }) => {
+		forEachRegion(map, ({ x, y, collider }) => {
 			const sx = toScreenX(x * REGION_SIZE);
 			const sy = toScreenY(y * REGION_SIZE);
 			const w = REGION_WIDTH;
@@ -344,18 +338,58 @@ function drawDebugCollider(batch: PaletteSpriteBatch, map: WorldMap, camera: Cam
 
 					const tx = x;
 
-					const type = colliderWalkables[x + y * w];
-					while (colliderWalkables[x + y * w] !== 0 && x < w) {
+					while (collider[x + y * w] !== 0 && x < w) {
 						x++;
 					}
 
 					if (x > tx) {
-						batch.drawRect(colliderColor[type] || color, sx + tx, sy + y, x - tx, 1);
+						batch.drawRect(color, sx + tx, sy + y, x - tx, 1);
 					}
 				}
 			}
 		});
 
+	}
+}
+
+function drawDebugWalkable(batch: PaletteSpriteBatch, map: WorldMap, camera: Camera) {
+	if (DEVELOPMENT) {
+		const color = withAlphaFloat(BLACK, 0.4);
+
+		forEachRegion(map, ({ x, y, walkableMap: waterMap }) => {
+			const sx = toScreenX(x * REGION_SIZE);
+			const sy = toScreenY(y * REGION_SIZE);
+			const w = REGION_WIDTH;
+			const h = REGION_HEIGHT;
+
+			const cameraLeft = camera.x;
+			const cameraRight = camera.x + camera.w;
+			const cameraTop = camera.actualY;
+			const cameraBottom = camera.actualY + camera.h;
+
+			if (sx > cameraRight || sy > cameraBottom || (sx + w) < cameraLeft || (sy + h) < cameraTop)
+				return;
+
+			for (let y = 0; y < h; y++) {
+				if ((sy + y + 1) < cameraTop || (sy + y) > cameraBottom)
+					continue;
+
+				for (let x = 0; x < w; x++) {
+					if ((sx + x + 1) < cameraLeft || (sx + x) > cameraRight)
+						continue;
+
+					const tx = x;
+
+					while (waterMap[x + y * w] !== 0 && x < w) {
+						x++;
+					}
+
+					if (x > tx) {
+						batch.drawRect(color, sx + tx, sy + y, x - tx, 1);
+					}
+				}
+			}
+		});
 	}
 }
 

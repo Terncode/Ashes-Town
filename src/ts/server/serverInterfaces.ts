@@ -109,7 +109,7 @@ export interface ServerRegion extends Region {
 	tiles: Uint8Array;
 	entities: ServerEntity[];
 	movables: ServerEntity[];
-	collidersWalkables: ServerEntity[];
+	colliders: ServerEntity[];
 	// entityAdds: any[];
 	reusedUpdates: number;
 	entityUpdates: EntityUpdate[];

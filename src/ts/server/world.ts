@@ -38,7 +38,7 @@ import { toFriendOnline, toFriendOffline, FriendsService } from './services/frie
 // import { Pool, createPool } from './pool';
 import { isStaticCollision, fixCollision, updatePosition } from '../common/collision';
 import { HidingService } from './services/hiding';
-import { generateRegionColliderAndWalkable, getRegionGlobal } from '../common/region';
+import { generateRegionCollider, generateRegionWalkableMap, getRegionGlobal } from '../common/region';
 import { getTile, updateTileIndices } from '../common/tileUtils';
 import { removeEntityFromRegion, replaceEntityInRegion } from './serverRegion';
 import { createIslandMap } from './maps/islandMap';
@@ -421,8 +421,11 @@ export class World {
 					if (region.tilesDirty) {
 						updateTileIndices(region, map);
 					}
-					if (region.colliderWalkablesDirty) {
-						generateRegionColliderAndWalkable(region, map);
+					if (region.colliderDirty) {
+						generateRegionCollider(region, map);
+					}
+					if (region.walkableMapDirty) {
+						generateRegionWalkableMap(region, map);
 					}
 				}
 			}

@@ -9,7 +9,7 @@ import {
 import { rectToScreen } from '../common/positionUtils';
 import { removeItem, hasFlag } from '../common/utils';
 import { canCollideWith } from '../common/collision';
-import { invalidateRegionsColliderAndWalkable, getRegionTile, setColliderDirty, setTilesDirty } from '../common/region';
+import { invalidateRegionsCollider, getRegionTile, invalidateRegionsWalkable, setColliderDirty, setTilesDirty } from '../common/region';
 import { hasWalkableFlag } from '../common/walkable';
 
 const subscribeBoundsBottomPad = 3;
@@ -20,7 +20,8 @@ export function createServerRegion(x: number, y: number, defaultTile = TileType.
 	const bounds = rect(x * REGION_SIZE, y * REGION_SIZE, REGION_SIZE, REGION_SIZE);
 	const tiles = new Uint8Array(REGION_SIZE * REGION_SIZE);
 	const tileIndices = new Int16Array(REGION_SIZE * REGION_SIZE);
-	const colliderWalkables = new Uint8Array(REGION_SIZE * REGION_SIZE * tileWidth * tileHeight);
+	const collider = new Uint8Array(REGION_SIZE * REGION_SIZE * tileWidth * tileHeight);
+	const waterMap = new Uint8Array(REGION_SIZE * REGION_SIZE * tileWidth * tileHeight);
 
 	tileIndices.fill(-1);
 
@@ -38,9 +39,9 @@ export function createServerRegion(x: number, y: number, defaultTile = TileType.
 		clients: [],
 		entities: [],
 		movables: [],
-		collidersWalkables: [],
-		colliderWalkables,
-		colliderWalkablesDirty: true,
+		colliders: [],
+		collider,
+		colliderDirty: true,
 		randoms,
 		tiles,
 		tileIndices,
@@ -58,6 +59,9 @@ export function createServerRegion(x: number, y: number, defaultTile = TileType.
 
 		// map editing keys
 		tileFilled: false,
+		walkableMap: waterMap,
+		walkableMaps: [],
+		walkableMapDirty: false,
 		lastTileUpdate: 0,
 	};
 }
@@ -75,9 +79,9 @@ export function cloneServerRegion(region: ServerRegion): ServerRegion {
 		clients: [],
 		entities: [],
 		movables: [],
-		collidersWalkables: [],
-		colliderWalkables: region.colliderWalkables,
-		colliderWalkablesDirty: false,
+		colliders: [],
+		collider: region.collider,
+		colliderDirty: false,
 		randoms,
 		tiles,
 		tileIndices: region.tileIndices,
@@ -94,6 +98,9 @@ export function cloneServerRegion(region: ServerRegion): ServerRegion {
 
 		// map editing keys
 		tileFilled: false,
+		walkableMap: region.walkableMap,
+		walkableMaps: [],
+		walkableMapDirty: false,
 		lastTileUpdate: 0,
 	};
 }
@@ -104,16 +111,21 @@ export function getSizeOfRegion(region: ServerRegion) {
 	size += region.tilesSnapshot ? region.tilesSnapshot.byteLength : 0;
 	size += region.tilesTimeouts ? region.tilesTimeouts.byteLength : 0;
 	size += region.encodedTiles ? region.encodedTiles.byteLength : 0;
-	size += region.colliderWalkables ? region.colliderWalkables.byteLength : 0;
+	size += region.collider ? region.collider.byteLength : 0;
 	return size;
 }
 
 export function addEntityToRegion(region: ServerRegion, entity: ServerEntity, map: ServerMap) {
 	region.entities.push(entity);
 
-	if (canCollideWith(entity) || hasWalkableFlag(entity)) {
-		region.collidersWalkables.push(entity);
-		invalidateRegionsColliderAndWalkable(region, map);
+	if (canCollideWith(entity)) {
+		region.colliders.push(entity);
+		invalidateRegionsCollider(region, map);
+	}
+
+	if (hasWalkableFlag(entity)) {
+		region.walkableMaps.push(entity);
+		invalidateRegionsWalkable(region, map);
 	}
 
 	if (hasFlag(entity.flags, EntityFlags.Movable)) {
@@ -124,9 +136,13 @@ export function addEntityToRegion(region: ServerRegion, entity: ServerEntity, ma
 export function removeEntityFromRegion(region: ServerRegion, entity: ServerEntity, map: ServerMap) {
 	const removed = removeItem(region.entities, entity);
 
-	if (canCollideWith(entity) || hasWalkableFlag(entity)) {
-		removeItem(region.collidersWalkables, entity);
-		invalidateRegionsColliderAndWalkable(region, map);
+	if (canCollideWith(entity)) {
+		removeItem(region.colliders, entity);
+		invalidateRegionsCollider(region, map);
+	}
+	if (hasWalkableFlag(entity)) {
+		removeItem(region.walkableMaps, entity);
+		invalidateRegionsWalkable(region, map);
 	}
 
 	removeItem(region.movables, entity);
@@ -134,24 +150,36 @@ export function removeEntityFromRegion(region: ServerRegion, entity: ServerEntit
 }
 
 export function replaceEntityInRegion(region: ServerRegion, oldEntity: ServerEntity, newEntity: ServerEntity, map: ServerMap) {
-	let invalidateCollidersWalkables = false;
+	let invalidateColliders = false;
+	let invalidateWalkable = false;
 
-	if (canCollideWith(oldEntity) && hasWalkableFlag(oldEntity)) {
-		removeItem(region.collidersWalkables, oldEntity);
-		invalidateCollidersWalkables = true;
+	if (canCollideWith(oldEntity)) {
+		removeItem(region.colliders, oldEntity);
+		invalidateColliders = true;
 	}
-
+	if (hasWalkableFlag(oldEntity)) {
+		removeItem(region.walkableMaps, oldEntity);
+		invalidateWalkable = true;
+	}
 	const { vx, vy, x, y, z, id} = oldEntity;
 	Object.assign(oldEntity, newEntity);
 	Object.assign(oldEntity, { vx, vy, x, y, z, id});
 
-	if (canCollideWith(oldEntity) && hasWalkableFlag(oldEntity)) {
-		removeItem(region.collidersWalkables, oldEntity);
-		invalidateCollidersWalkables = true;
+
+	if (canCollideWith(oldEntity)) {
+		removeItem(region.colliders, oldEntity);
+		invalidateColliders = true;
+	}
+	if (hasWalkableFlag(oldEntity)) {
+		removeItem(region.walkableMaps, oldEntity);
+		invalidateWalkable = true;
 	}
 
-	if (invalidateCollidersWalkables) {
-		invalidateRegionsColliderAndWalkable(region, map);
+	if (invalidateColliders) {
+		invalidateRegionsCollider(region, map);
+	}
+	if (invalidateWalkable) {
+		invalidateRegionsWalkable(region, map);
 	}
 }
 
