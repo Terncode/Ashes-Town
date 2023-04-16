@@ -133,6 +133,7 @@ const wingFrames: BodyFrame[] = [
 	{ body: 1, front: 1, back: 1, wing: 11, tail: 0 },
 	{ body: 1, front: 1, back: 1, wing: 12, tail: 0 },
 	{ body: 1, front: 1, back: 1, wing: 13, tail: 0 },
+	{ body: 1, front: 1, back: 1, wing: 14, tail: 0 },
 ];
 
 const exampleCM = [

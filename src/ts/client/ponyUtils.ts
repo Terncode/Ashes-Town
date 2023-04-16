@@ -45,7 +45,7 @@ export const backHoovesInFront = [false, false, true, false, false];
 
 const bodyFrames = sprites.body.length;
 
-export const wings = createCompleteSets(sprites.wings, 3 + 11);
+export const wings = createCompleteSets(sprites.wings, 3 + 12);
 export const tails = createCompleteSets(sprites.tails, 3);
 export const chest = createCompleteSets(sprites.chestAccessories, bodyFrames);
 export const chestBehind = createCompleteSets(sprites.chestAccessoriesBehind, bodyFrames);
