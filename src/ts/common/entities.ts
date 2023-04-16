@@ -7755,23 +7755,23 @@ export const stablePowerArtTable2 = doodad(n('stablePowerArtTable2'), sprites.st
 export const stablePowerArtTable2b = doodad(n('stablePowerArtTable2b'), sprites.stablePower_arttable2b, 14, 26, 0, mixColliderRect(-19, 0, 43, 36));
 export const stablePowerGenerator2 = doodad(n('stablePowerGenerator2'), sprites.stablePower2_generator2, 0, 76, 0, mixColliderRect(-12, -34, 108, 48));
 export const stablePowerGenerator2b = doodad(n('stablePowerGenerator2b'), sprites.stablePower2_generator2b, 0, 76, 0, mixColliderRect(-12, -34, 108, 48));
-export const stablePowerGeneratorGlass = doodad(n('stablePowerGeneratorGlass'), sprites.stablePower2_generatorGlass, 0, 11, 0, mixOrder(2));
-export const stablePowerGeneratorGem = registerMix(n('stablePowerGeneratorGem'), mixAnimation(sprites.stablePower_gem, 2, -3, 11), mixOrder(1), mixLight(0xff000080, -7, 0, 100, 100));
+export const stablePowerGeneratorGlass = doodad(n('stablePowerGeneratorGlass'), sprites.stablePower2_generatorGlass, -4, 11, 0, mixOrder(2));
+export const stablePowerGeneratorGem = registerMix(n('stablePowerGeneratorGem'), mixAnimation(sprites.stablePower_gem, 2, -7, 11), mixOrder(1), mixLight(0xff000080, -7, 0, 100, 100));
 
 export const stablePowerPasteIns = doodad(n('stablePowerPasteIns'), sprites.stablePower2_pasteins, 39, 60, 0, mixColliderRect(-47, -25, 95, 33));
 export const stablePowerPasteIn = doodad(n('stablePowerPasteIn'), sprites.stablePower2_pastein, 3, 31, 0, mixColliderRect(-6, -18, 15, 23));
 export const stablePowerPasteInSide = doodad(n('stablePowerPasteInSide'), sprites.stablePower2_pasteinSide, 14, 18, 0, mixColliderRect(-17, -6, 34, 9));
 
-export const stablePowerGeneratorMonitor = doodad(n('stablePowerGeneratorMonitor'), sprites.stablePower2_monitor, 74, 110, 0, mixColliders(
-	collider(-82, -63, 145, 56),
+export const stablePowerGeneratorMonitor = doodad(n('stablePowerGeneratorMonitor'), sprites.stablePower2_monitor, 74, 111, 0, mixColliders(
+	collider(-84, -63, 147, 64),
 	collider(59, -31, 10, 20),
-	collider(-58, -6, 109, 11),
+	collider(-58, 0, 109, 6),
 	collider(-18, 6, 54, 10),
 ));
-export const stablePowerGeneratorMonitorB = doodad(n('stablePowerGeneratorMonitorB'), sprites.stablePower2_monitorb, 74, 110, 0, mixColliders(
-	collider(-82, -63, 145, 56),
+export const stablePowerGeneratorMonitorB = doodad(n('stablePowerGeneratorMonitorB'), sprites.stablePower2_monitorb, 74, 111, 0, mixColliders(
+	collider(-84, -63, 147, 64),
 	collider(59, -31, 10, 20),
-	collider(-58, -6, 109, 11),
+	collider(-58, 0, 109, 6),
 	collider(-18, 6, 54, 10),
 ));
 export const stablePowerGeneratorMonitorScan = registerMix(n('stablePowerGeneratorMonitorScan'),
@@ -7779,17 +7779,17 @@ export const stablePowerGeneratorMonitorScan = registerMix(n('stablePowerGenerat
 
 export const stablePowerGenerator1 = doodad(n('stablePowerGenerator1'), sprites.stablePower_generator1, 48, 80, 0,
 	mixColliders(
-		collider(-58, -31, 104, 39),
-		collider(-44, 1, 53, 12)
+		collider(-58, -31, 111, 39),
+		collider(-47, 8, 67, 12)
 	));
 
 export const stablePowerPipe = doodad(n('stablePowerPipe'), sprites.stablePower_pipe, -9, 56, 0, mixColliderRect(6, -3, 18, 14), mixOrder(1));
-export const stablePowerTerminal = doodad(n('stablePowerTerminal'), sprites.stablePower_terminal, 19, 55, 0, mixColliderRect(-24, -19, 54, 24),
+export const stablePowerTerminal = doodad(n('stablePowerTerminal'), sprites.stablePower_terminal, 19, 56, 0, mixColliderRect(-24, -19, 54, 24),
 	//mixChildrenDraw([
 	//	{ drawMix: mixAnimation(sprites.stablePower_terminalScan, 24, 6, 20)},
 	//]));
 );
-export const stablePowerTerminalPipes = doodad(n('stablePowerTerminalPipes'), sprites.stablePower_terminalPipes, 12, 64, 0, mixColliderRect(-17, -19, 39, 24));
+export const stablePowerTerminalPipes = doodad(n('stablePowerTerminalPipes'), sprites.stablePower_terminalPipes, 12, 64, 0, mixColliderRect(-17, -19, 39, 30));
 export const stablePowerTerminalScan = registerMix(n('stablePowerTerminalScan'),
 	mixAnimation(sprites.stablePower_terminalScan, 6, 14, 40), mixOrder(2));
 export const stablePowerTerminalPixels = registerMix(n('stablePowerTerminalPixels'),
