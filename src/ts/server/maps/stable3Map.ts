@@ -685,7 +685,6 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.stableWallHalf(31, 36));
 	add(entities.stableWallHalf(28, 36));
 	add(entities.benchtableTableRuinedB(30.65625, 35.458333333333336));
-	add(entities.benchSeat(28.40625, 34.708333333333336));
 	add(entities.crate3ASide(31.59375, 35.458333333333336));
 	add(entities.crate3A(31.75, 33.875));
 	add(entities.neonStable3(37.875, 33));
