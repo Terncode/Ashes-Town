@@ -132,6 +132,7 @@ const wingFrames: BodyFrame[] = [
 	{ body: 1, front: 1, back: 1, wing: 10, tail: 0 },
 	{ body: 1, front: 1, back: 1, wing: 11, tail: 0 },
 	{ body: 1, front: 1, back: 1, wing: 12, tail: 0 },
+	{ body: 1, front: 1, back: 1, wing: 13, tail: 0 },
 ];
 
 const exampleCM = [
@@ -443,7 +444,7 @@ export const sheets: (Sheet | Spacer)[] = [
 			bodyLayer,
 			{ name: 'front', set: 'wings', options: { no: NoDraw.Behind } },
 		],
-		importOffsets: [1, 6, 9, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1].map(i => offsets.wingOffsets[i]),
+		importOffsets: [1, 6, 9, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1].map(i => offsets.wingOffsets[i]),
 	},
 	{
 		name: 'body - tails',
