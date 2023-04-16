@@ -95,7 +95,7 @@ export class HealthBar {
 			return { opacity: 0 };
 		}
 
-		return { opacity: 0.5 };
+		return { opacity: 1 };
 	}
 
 }

@@ -137,7 +137,7 @@ export const lHideHud = DefinedLocalization.define({
 	//ru: '',
 });
 export const lHideHudHelp = DefinedLocalization.define({
-	default: 'Only show caps counter hand health bar on update', // TODO: rephrase
+	default: 'Only show caps counter and health bar on update', // TODO: rephrase
 	//ru: '',
 });
 
