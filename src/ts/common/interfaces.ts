@@ -2099,6 +2099,7 @@ export interface PonyState {
 	headTilt: number;
 	headTurn: number;
 	wingFrameOverride: number;
+	wingFrameRightOverride: number;
 	blinkFrame: number;
 	expression: Expression | undefined;
 	holding: Entity | undefined;

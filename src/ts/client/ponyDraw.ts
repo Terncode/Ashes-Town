@@ -377,6 +377,8 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	const shadow = atDef(state.animation.shadow, state.animationFrame, defaultShadow);
 	const backOffset = at(offsets.backAccessoryOffsets, body)!;
 	const wing = at(wings, state.wingFrameOverride ? state.wingFrameOverride | 0 : frame.wing);
+	const wingRight = at(wings, state.wingFrameRightOverride ? state.wingFrameRightOverride | 0 : frame.wing);
+
 	const flipped = options.flipped;
 
 	const headOffset = clamp(state.headTurn, 0, headOffsetsX.length - 1);
@@ -447,7 +449,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 
 	if (draw(options, NoDraw.Behind)) {
 		// far wing
-		drawSet(batch, wing, info.wings, x + FAR_WING_OX + wingOffset.x, y + FAR_WING_OY + wingOffset.y,
+		drawSet(batch, flipped ? wing : wingRight, info.wings, x + FAR_WING_OX + wingOffset.x, y + FAR_WING_OY + wingOffset.y,
 			FAR_COLOR);
 
 
@@ -791,7 +793,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 
 		drawSet(batch, waistBattleAccessories[waistFrame], info.waistBattleAccessory, x + waistOffset.x, y + waistOffset.y, WHITE);
 
-		drawSet(batch, wing, info.wings, x + wingOffset.x, y + wingOffset.y, WHITE);
+		drawSet(batch, flipped ? wingRight : wing, info.wings, x + wingOffset.x, y + wingOffset.y, WHITE);
 
 		if (swimming) {
 			batch.clearCrop();
@@ -1051,7 +1053,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 
 		drawSet(batch, waistBattleAccessories[waistFrame], info.waistBattleAccessory, x + waistOffset.x, y + waistOffset.y, WHITE);
 
-		drawSet(batch, wing, info.wings, x + wingOffset.x, y + wingOffset.y, WHITE);
+		drawSet(batch, flipped ? wingRight : wing, info.wings, x + wingOffset.x, y + wingOffset.y, WHITE);
 
 		if (swimming) {
 			batch.clearCrop();

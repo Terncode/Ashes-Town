@@ -15,6 +15,7 @@ export function defaultPonyState(): PonyState {
 		headTurn: 0,
 		blinkFrame: 0,
 		wingFrameOverride: 0,
+		wingFrameRightOverride: 0,
 		blushColor: defaultBlushColor,
 		holding: undefined,
 		expression: undefined,

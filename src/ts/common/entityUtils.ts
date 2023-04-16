@@ -355,18 +355,8 @@ export function canPonyFly(info: PonyInfoBase<any, SpriteSetBase>) {
 	return type > 0;
 }
 
-
-export const wingOverrides = [
-	false, //empty
-	true, // normal
-	true, // bat
-	true, // big wings
-	false, // changeling?
-	true, // not-normal
-];
-
 export function canExtendWingsOnGround(info?: PonyInfoBase<any, any>) {
-	return (info && (info.wings || info.wingRight) && (wingOverrides[info.wings?.type || 1] && wingOverrides[info.wingRight?.type || 1]));
+	return (info && (info.wings || info.wingRight));
 }
 
 export function canPonyMagic(info: PonyInfoBase<any, SpriteSetBase>) {

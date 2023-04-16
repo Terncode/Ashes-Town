@@ -860,18 +860,31 @@ function updateFlashes(state: PonyState, delta: number, gameTime: number) {
 	}
 }
 
-const wingOpenPattern = [0, 11, 12, 3, 4, 5];
+const wingOpenDefaultPattern = [0, 11, 12, 3, 4, 5];
+const wingsOpenTypeOverrides: { [key: number]: number[] } = {
+	2: [0, 11, 12, 3, 4, 13], // bat
+	4: [0, 6, 7, 8], // bug
+};
+
 function updateWingOverride(state: PonyState, pony: Pony, flying: boolean, paletteInfo: PalettePonyInfo | undefined	, delta: number) {
 	if (paletteInfo && (paletteInfo.wings?.type || paletteInfo?.wingRight)) {
+		const wingLeftPattern = wingsOpenTypeOverrides[paletteInfo.wings?.type || 0] || wingOpenDefaultPattern;
+		const wingRightPattern = wingsOpenTypeOverrides[paletteInfo.wingRight?.type || 0] || wingOpenDefaultPattern;
+
 		const shouldAnimate = (pony.state & EntityState.OpenedWings) !== 0 && !flying;
 		if (shouldAnimate || state.wingFrameOverride) {
 			pony.wingOverrideTime += delta;
 			if (pony.wingOverrideTime > 0.1) {
 				pony.wingOverrideTime = 0;
 				const frameInt = shouldAnimate ? 1 : -1;
-				const index = wingOpenPattern.indexOf(state.wingFrameOverride);
-				const actualFrame = clamp(index + frameInt, 0, wingOpenPattern.length - 1);
-				state.wingFrameOverride = wingOpenPattern[actualFrame];
+				const index = wingLeftPattern.indexOf(state.wingFrameOverride);
+				const actualFrame = clamp(index + frameInt, 0, wingLeftPattern.length - 1);
+				state.wingFrameOverride = wingLeftPattern[actualFrame];
+
+				const indexRight = wingRightPattern.indexOf(state.wingFrameRightOverride);
+				const actualFrameRight = clamp(indexRight + frameInt, 0, wingRightPattern.length - 1);
+				state.wingFrameRightOverride = wingRightPattern[actualFrameRight];
+
 			}
 		}
 	}
