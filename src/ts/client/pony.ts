@@ -863,8 +863,8 @@ function updateFlashes(state: PonyState, delta: number, gameTime: number) {
 
 const wingOpenDefaultPattern = [0, 11, 12, 3, 4, 5];
 const wingsOpenTypeOverrides: { [key: number]: number[] } = {
-	2: [0, 11, 12, 3, 4, 13], // bat
-	4: [0, 6, 7, 8], // bug
+	2: [0, 11, 12, 3, 13, 14], // bat
+	4: [0, 6, 7, 8, 9], // bug
 };
 
 function updateWingOverride(state: PonyState, pony: Pony, flying: boolean, paletteInfo: PalettePonyInfo | undefined	, delta: number) {
