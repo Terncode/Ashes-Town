@@ -8269,9 +8269,9 @@ export const stableFurnitureCabinetMetalRight = doodad(n('stableFurnitureCabinet
 export const stableFurnitureDrinkFountainLeft = doodad(n('stableFurnitureDrinkFountainLeft'), sprites.stableFurniture_drinkingfountainLeft, 6, 26, 0, stableDrinkFountainCollider, stableDrinkFountainInteract);
 export const stableFurnitureDrinkFountainRight = doodad(n('stableFurnitureDrinkFountainRight'), sprites.stableFurniture_drinkingfountainRight, 7, 26, 0, stableDrinkFountainCollider, stableDrinkFountainInteract);
 
-export const enum stableFurnitureDrinkFountainAnimation {
-		nowater = 0,
-		water = 1,
+export const enum StableFurnitureDrinkFountainAnimation {
+	nowater = 0,
+	water = 1,
 }
 const water = [0, 1, 2, 3, 2, 3, 2, 3, 2, 3, 2, 3, 4, 5, 6];
 const nowater = [6];

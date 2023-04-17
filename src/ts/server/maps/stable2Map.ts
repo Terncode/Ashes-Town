@@ -2,18 +2,17 @@ import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World } from '../world';
-import { addSpawnPointIndicators, createstableKitty, pickConfetti, createstableKittyXmas, createstableKittyHalloween, createStableDoor, createVendingMachine } from './utils/mapUtils';
+import { addSpawnPointIndicators, createstableKitty, pickConfetti, createstableKittyXmas, createstableKittyHalloween, createStableDoor, createVendingMachine, createDrinkingFountain } from './utils/mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { TileType, MapType, ServerFlags, Holiday, Season } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import { createCoolDownGive, createHoverVoid, createSignWithText } from '../controllerUtils';
-import { holdItem, decreasesDrunk } from '../playerUtils';
-import { setEntityName, setEntityAnimation } from '../entityUtils';
+import { holdItem } from '../playerUtils';
+import { setEntityName } from '../entityUtils';
 import * as entities from '../../common/entities';
 import * as ctrl from '../controllers';
 import { point, hasFlag } from '../../common/utils';
 //import { placeInRow, placeInColumn } from '../mapBuildings';
-import { stableFurnitureDrinkFountainAnimation } from '../../common/entities';
 import { vendingMachineTradeItems } from '../tradeItems';
 import { createNPCMuffinTime } from '../npc/NPCMuffinTime';
 import { createNPCOvermare } from '../npc/NPCOverMare';
@@ -624,54 +623,18 @@ export function createStable2Map(world: World): ServerMap {
 	add(kuler(80.53125, 95.5));
 	add(kuler(63.5, 68.70833333333333));
 
-	const drinkingFountain = (x: number, y: number, type: 'right' | 'left') => {
-		let fountainType = entities.dummy;
-		let water = entities.dummy(x, y);
-		let delay = 5;
 
-		switch (type) {
-			case 'right':
-				fountainType = entities.stableFurnitureDrinkFountainRight;
-				water = entities.stableFurnitureDrinkFountainWaterRight(x, y);
-				break;
-			case 'left':
-				fountainType = entities.stableFurnitureDrinkFountainLeft;
-				water = entities.stableFurnitureDrinkFountainWaterLeft(x, y);
-				break;
-		}
-		add(water);
-		const fountain = world.addEntity(fountainType(x, y), map);
-
-		fountain.serverUpdate = delta => {
-			delay -= delta;
-			fountain.interact = (_, client ) => {
-				if (delay < 0) {
-					setEntityAnimation(water, stableFurnitureDrinkFountainAnimation.water);
-					delay = 5;
-					decreasesDrunk(client, 1);
-					const options = client.pony.options;
-					if (options && (options.hold === entities.emptyglassHeld.type)) {
-						holdItem(client.pony, entities.water2held.type);
-					}
-				} else if (delay < 1) {
-					setEntityAnimation(water, stableFurnitureDrinkFountainAnimation.nowater);
-				}
-			};
-		};
-		//setEntityName(fountain, 'Drinking fountain');
-		return fountain;
-	};
-	drinkingFountain(34.53125, 92.33333333333334, 'left');
-	drinkingFountain(63.53125, 64.33333333333333, 'left');
-	drinkingFountain(24.5625, 36.33333333333333, 'right');
-	drinkingFountain(40.3125, 30.33333333333333, 'right');
-	drinkingFountain(57.53125, 30.33333333333333, 'left');
-	drinkingFountain(73.28125, 46.33333333333333, 'left');
-	drinkingFountain(28.3125, 55.33333333333333, 'right');
-	drinkingFountain(74.5625, 64.25, 'right');
-	drinkingFountain(63.34375, 91.91666666666666, 'right');
-	drinkingFountain(32.53125, 22.375, 'right');
-	drinkingFountain(65.3125, 22.375, 'left');
+	createDrinkingFountain(34.53125, 92.33333333333334, 'left', add);
+	createDrinkingFountain(63.53125, 64.33333333333333, 'left', add);
+	createDrinkingFountain(24.5625, 36.33333333333333, 'right', add);
+	createDrinkingFountain(40.3125, 30.33333333333333, 'right', add);
+	createDrinkingFountain(57.53125, 30.33333333333333, 'left', add);
+	createDrinkingFountain(73.28125, 46.33333333333333, 'left', add);
+	createDrinkingFountain(28.3125, 55.33333333333333, 'right', add);
+	createDrinkingFountain(74.5625, 64.25, 'right', add);
+	createDrinkingFountain(63.34375, 91.91666666666666, 'right', add);
+	createDrinkingFountain(32.53125, 22.375, 'right', add);
+	createDrinkingFountain(65.3125, 22.375, 'left', add);
 
 	//vending
 	createVendingMachine(73, 61, '', world, map, [

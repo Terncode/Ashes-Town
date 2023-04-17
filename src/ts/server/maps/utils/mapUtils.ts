@@ -11,7 +11,7 @@ import { PONY_TYPE, tileWidth, tileHeight, REGION_SIZE, MAX_HEALTH, MINUTE, SECO
 import { sayTo, saySystem } from '../../chat';
 import { setEntityName, updateEntityVelocity, setEntityAnimation, stopMoving } from '../../entityUtils';
 import { includes, hasFlag, distanceXY, pushUniq, removeItem, delay } from '../../../common/utils';
-import { holdItem, killPlayer, teleportTo } from '../../playerUtils';
+import { decreasesDrunk, holdItem, killPlayer, teleportTo } from '../../playerUtils';
 import { random, sample, clamp, noop } from 'lodash';
 import { findEntities, } from '../../serverMap';
 import { randomPosition } from '../../controllers/collectableController';
@@ -1208,6 +1208,33 @@ export function createLandmine(x: number, y: number, map: ServerMap, add: (entit
 		}
 	};
 	createLandMineTriggerZone();
+}
+
+export function createDrinkingFountain(x: number, y: number, type: 'right' | 'left', add: (entity: ServerEntity) => ServerEntity) {
+	let fountainType = type === 'left' ? entities.stableFurnitureDrinkFountainLeft(x, y) : entities.stableFurnitureDrinkFountainRight(x, y);
+	let water = type === 'left' ? entities.stableFurnitureDrinkFountainWaterLeft(x, y) : entities.stableFurnitureDrinkFountainWaterRight(x, y);
+
+	add(water);
+	const fountain = add(fountainType);
+
+	let canInteract = true;
+	fountain.interact = (_, client ) => {
+		if (!canInteract) return;
+		setEntityAnimation(water, entities.StableFurnitureDrinkFountainAnimation.water);
+		decreasesDrunk(client, 1);
+		const options = client.pony.options;
+		if (options && (options.hold === entities.emptyglassHeld.type)) {
+			holdItem(client.pony, entities.water2held.type);
+		}
+		canInteract = false;
+		setTimeout(() => {
+			canInteract = true;
+			setEntityAnimation(water, entities.StableFurnitureDrinkFountainAnimation.nowater);
+		}, SECOND * 5);
+	};
+
+	//setEntityName(fountain, 'Drinking fountain');
+	return fountain;
 }
 
 export async function effectEntity(entity: ServerEntity, map: ServerMap, world: World, lifetime: number) {

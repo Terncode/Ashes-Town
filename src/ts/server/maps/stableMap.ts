@@ -2,20 +2,19 @@ import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators, createVendingMachine } from './utils/mapUtils';
+import { addSpawnPointIndicators, createDrinkingFountain, createVendingMachine } from './utils/mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { TileType, MapType, Holiday, ServerFlags, Season } from '../../common/interfaces';
 import { hasFlag } from '../../common/utils';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
-import { setEntityAnimation, setEntityName } from '../entityUtils';
+import { setEntityName } from '../entityUtils';
 import { createCoolDownGive, createHoverVoid, createSignWithText } from '../controllerUtils';
 import * as ctrl from '../controllers';
 import { vendingMachineTradeItems } from '../tradeItems';
-import { holdItem, decreasesDrunk } from '../playerUtils';
+import { holdItem } from '../playerUtils';
 import { createWarp, createWarpFromPoint, createWarpToPoint, linkWarp, Warp, WarpFrom, WarpTo } from '../../common/warp';
 import { lOutOfOrder, lStableElevator, lStableFloorName } from '../localization/langMaps';
-import { stableFurnitureDrinkFountainAnimation } from '../../common/entities';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable1.json'), 'utf8'));
 
@@ -138,45 +137,8 @@ export function createStableMap(world: World): ServerMap {
 
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 
-	const drinkingFountain = (x: number, y: number, type: 'right' | 'left') => {
-		let fountainType = entities.dummy;
-		let water = entities.dummy(x, y);
-		let delay = 5;
-
-		switch (type) {
-			case 'right':
-				fountainType = entities.stableFurnitureDrinkFountainRight;
-				water = entities.stableFurnitureDrinkFountainWaterRight(x, y);
-				break;
-			case 'left':
-				fountainType = entities.stableFurnitureDrinkFountainLeft;
-				water = entities.stableFurnitureDrinkFountainWaterLeft(x, y);
-				break;
-		}
-		add(water);
-		const fountain = world.addEntity(fountainType(x, y), map);
-
-		fountain.serverUpdate = delta => {
-			delay -= delta;
-			fountain.interact = (_, client ) => {
-				if (delay < 0) {
-					setEntityAnimation(water, stableFurnitureDrinkFountainAnimation.water);
-					delay = 5;
-					decreasesDrunk(client, 1);
-					const options = client.pony.options;
-					if (options && (options.hold === entities.emptyglassHeld.type)) {
-						holdItem(client.pony, entities.water2held.type);
-					}
-				} else if (delay < 1) {
-					setEntityAnimation(water, stableFurnitureDrinkFountainAnimation.nowater);
-				}
-			};
-		};
-		//setEntityName(fountain, 'Drinking fountain');
-		return fountain;
-	};
-	drinkingFountain(11.3125, 30.5, 'right');
-	drinkingFountain(45.53125, 30.5, 'left');
+	createDrinkingFountain(11.3125, 30.5, 'right', add);
+	createDrinkingFountain(45.53125, 30.5, 'left', add);
 	//stable door open
 	add(entities.stableWallDoorNoCol(27, 35));
 	add(entities.stableWallDoorArc(28.5, 35));
