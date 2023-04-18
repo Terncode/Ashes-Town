@@ -133,12 +133,12 @@ export const lShowFpsHelp = DefinedLocalization.define({
 	ru: 'Показать счётчик FPS',
 });
 export const lHideHud = DefinedLocalization.define({
-	default: 'Auto show/hide hud',
-	//ru: '',
+	default: 'Dynamic HUD',
+	ru: 'Динамический интерфейс',
 });
 export const lHideHudHelp = DefinedLocalization.define({
-	default: 'Only show caps counter and health bar on update', // TODO: rephrase
-	//ru: '',
+	default: 'Automatically hides some UI elements when they are not in use',
+	ru: 'Автоматическое скрытие частей интерфейса когда они не используются',
 });
 
 export const lTouchHud = DefinedLocalization.define({
@@ -148,10 +148,10 @@ export const lTouchHud = DefinedLocalization.define({
 
 export const lTouchHudHelp = DefinedLocalization.define({
 	default: 'Enables/Disables advanced touch joystick HUD',
-	ru: 'Включает/выключает продвинутое управление джойстиком', //ru: need to see in action
+	ru: 'Включает/выключает продвинутое управление джойстиком',
 });
 
-export const lGpu = DefinedLocalization.define({ // is this even translateable? //if you unscramble it
+export const lGpu = DefinedLocalization.define({
 	default: 'GPU',
 	ru: 'Графический процессор',
 });
@@ -373,12 +373,12 @@ export const lSetupKeybinds = DefinedLocalization.define({
 	ru: 'Настройка клавиш',
 });
 
-export const lSmoothCamHelp = DefinedLocalization.define({
-	default: 'Enables/Disables camera movemnt animation',
-	// ru: '',
-});
-
 export const lSmoothCam = DefinedLocalization.define({
 	default: 'Smooth camera',
-	// ru: '',
+	ru: 'Плавная камера',
+});
+
+export const lSmoothCamHelp = DefinedLocalization.define({
+	default: 'Enables/Disables camera movement animation',
+	ru: 'Включает/выключает движение анимации камеры',
 });
