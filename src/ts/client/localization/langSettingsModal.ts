@@ -320,7 +320,7 @@ export const lDisableInvItemPickups = DefinedLocalization.define({
 	ru: 'Отключить поднятие предметов',
 });
 export const lDisableInvItemPickupsHelp = DefinedLocalization.define({
-	default: 'Enableds/Disables dropped inventory item pickups',
+	default: 'Enables/Disables dropped inventory item pickups',
 	ru: 'Включает/выключает возможность подбора предметов инвентаря с земли',
 });
 export const lDisableHouseToolsShortcuts = DefinedLocalization.define({
