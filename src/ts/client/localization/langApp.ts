@@ -828,6 +828,21 @@ export const lActivate = DefinedLocalization.define({
 	ru: 'Активировать',
 });
 
+export const lJoinOnDiscord = DefinedLocalization.define({
+	default: 'Join us on Discord!',
+	//ru: '',
+});
+
+export const lDiscordMain = DefinedLocalization.define({
+	default: 'Ashes Town main Discord',
+	//ru: '',
+});
+
+export const lDiscordMainRu = DefinedLocalization.define({
+	default: 'Ashes Town Russian Discord!',
+	//ru: '',
+});
+
 export const lMonthsName = [
 	DefinedLocalization.define({default: 'January', ru: 'Январь'}),
 	DefinedLocalization.define({default: 'February ', ru: 'Февраль '}),

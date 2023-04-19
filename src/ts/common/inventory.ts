@@ -1,9 +1,10 @@
-import { InvAction, InventoryItem, CreateEntityMethod, CreateInventoryItem, InventoryItemFlags, InvItemDes, DrawableInstructions, InventoryObject } from './interfaces';
+import { InvAction, InventoryItem, CreateEntityMethod, CreateInventoryItem,
+	InventoryItemFlags, InvItemDes, DrawableInstructions, InventoryObject } from './interfaces';
 import * as sprites from '../generated/sprites';
 import * as entities from '../common/entities';
 import { getEntityTypeName } from '../common/entities';
 import { INVENTORY_ROW_SIZE, INV_DEFAULT_STACK, SUPPORTED_INV_ROWS } from './constants';
-import { DefinedLocalization, LocalizedText } from './localization';
+import { LocalizedText, DefinedLocalization } from './localization';
 import { getSupData, repeat } from './utils';
 
 export const inventoryItems = new Map<string, CreateInventoryItem>();
@@ -346,7 +347,7 @@ export const invAppleGreen = describeInventoryItem('apple_green', { default: 'Ap
 	invAction: InvAction.Hold,
 	maxQuantity: 16,
 	icon: {
-		sprite: sprites.foodFruit_apple,
+		sprite: sprites.foodFruit_appleleaf,
 		palletIndex: 1,
 	}
 });
@@ -411,7 +412,7 @@ export const invCarrot = describeInventoryItem('carrot', { default: 'Carrot', ru
 export const invCookie = describeInventoryItem('cookie', { default: 'Cookie', ru: 'Печенье'}, {
 	holdableType: [entities.cookie.type],
 	invAction: InvAction.Hold,
-	maxQuantity: 1,
+	maxQuantity: 16,
 	icon: {
 		sprite: sprites.candy_cookie,
 	}

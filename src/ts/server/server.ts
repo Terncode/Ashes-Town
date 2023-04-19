@@ -71,10 +71,7 @@ function getServiceWorker() {
 let userIndexRef: {render?: (req: express.Request, res: express.Response) => void } = {};
 
 mongoose.connect(config.db, {
-	reconnectTries: Number.MAX_VALUE,
-	useNewUrlParser: true,
-	useCreateIndex: true,
-	useFindAndModify: false,
+	//reconnectTries: Number.MAX_VALUE,
 });
 
 const MongoStore = connectMongo(expressSession);
@@ -166,7 +163,7 @@ app.use(require('cookie-parser')());
 if (args.login || args.admin) {
 	passport.serializeUser<string>((account: any, done) => done(null, account._id.toString()));
 	passport.deserializeUser<string>((id, done) =>
-		Account.findById(id, (err, a) => done(err, a && !isBanned(a) ? a : false)));
+		Account.findById(id, (err: any, a: any) => done(err, a && !isBanned(a) ? a : false)));
 }
 
 const ignore = [

@@ -1,6 +1,6 @@
 .dropdown(dropdown *ngIf="discordInviteLink || discordInviteLinkRu")
 	.dropdown-toggle.btn.btn-lg.btn-outline-discord.btn-block.mb-2(dropdownToggle (mouseenter)="pony && pony.excite()" (mouseout)="pony && pony.reset()")
-		| Join us on Discord!
+		| {{getLang(lang.lJoinOnDiscord)}}
 		support-logos.discord-logo(logoName="discord")
 		.discord-pony
 			discord-pony(#pony [scale]="2")
@@ -10,12 +10,12 @@
 				[href]="discordInviteLink" target="_blank"
 				rel="noopener noreferrer")
 		
-			span Ashes Main Discord!
+			span {{ getLang(lang.lDiscordMain) }}
 			support-logos.discord-logo(logoName="discord")
 			fa-icon.country-pos-globe([icon]="globe")
 		a.btn.btn-lg.btn-outline-discord.btn-block.mt-2(*ngIf="discordInviteLinkRu"
 				[href]="discordInviteLinkRu" target="_blank"
 				rel="noopener noreferrer")
-			span Ashes Russian Discord!
+			span {{ getLang(lang.lDiscordMainRu) }} 
 			support-logos.discord-logo(logoName="discord")
 			.flag.mr-2.country-pos([ngClass]="'flag-ru'")

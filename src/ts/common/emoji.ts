@@ -27,6 +27,9 @@ export const emojis: Emoji[] = [
 	['😈', 'evil', 'smiling_imp'],
 	['👿', 'imp', 'angry_evil'],
 	['👃', 'nose', 'c'],
+	['😊', 'tiny', 'tinyface'],
+	['😄', 'happy', 'joy'],
+	['💀', 'skull', 'dead'],
 
 	// cat faces
 	['🐱', 'cat'],
@@ -133,6 +136,11 @@ export const emojis: Emoji[] = [
 	['👣', 'hooves', 'feet', 'foot'],
 	['✔️', 'approve'],
 	['⛔', 'deny'],
+
+	['⬆️', 'up'],
+	['⬇️', 'down'],
+	['⬅️', 'left'],
+	['➡️', 'right'],
 
 	//characters
 	['🦄', 'unicorn', 'singlehorn', 'pip', 'horn'],

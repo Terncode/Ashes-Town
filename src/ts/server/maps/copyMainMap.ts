@@ -1393,9 +1393,6 @@ export function createCopyMainMap(world: World): ServerMap {
 	add(entities.waterRock5(140.44, 122.71));
 	add(entities.waterRock4(140.13, 122.67));
 
-	add(entities.benchBackH(128.85, 153.96));
-	add(entities.benchBackH2(137.16, 153.96));
-
 	addEntities(createDogBright([
 		point(21, 55),
 		point(23, 55),

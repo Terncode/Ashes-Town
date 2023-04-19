@@ -1,12 +1,12 @@
 import { Component, OnInit, OnDestroy, Input, ViewChild } from '@angular/core';
 import { defaultExpression } from '../../../client/ponyUtils';
 import { DISCORD_PONY, SUPPORTER_PONY } from '../../../common/constants';
-import { Expression, Muzzle, HeadAnimation, Eye } from '../../../common/interfaces';
+import { Expression, Muzzle, HeadAnimation, Eye  } from '../../../common/interfaces';
+import { defaultPonyState } from '../../../common/ponyHelpers';
+import { excite, sit } from '../../../common/ponyAnimations';
 import { FrameService, FrameLoop } from '../../services/frameService';
 import { CharacterPreview } from '../character-preview/character-preview';
 import { decompressPonyString } from '../../../common/compressPony';
-import { defaultPonyState } from '../../../common/ponyHelpers';
-import { excite, sit } from '../../../common/ponyAnimations';
 
 const BLEP: Expression = {
 	...defaultExpression,

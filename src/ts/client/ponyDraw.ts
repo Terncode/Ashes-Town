@@ -232,8 +232,8 @@ export function initializeToys(paletteManager: PaletteManager) {
 		set(24, 0, [0x545454ff, 0xffc018ff, 0x181818ff, 0x282828ff, 0x212121ff, 0x1d1d1dff]), //raven
 		set(25, 0, [0x161817ff, 0x4d261bff, 0x492e1aff, 0x684f2fff, 0x887f6aff]), //radroach
 
-		set(26, 0, [0xa9a694ff, 0x7a3428ff, 0xe68e4aff, 0xbf6936ff, 0x9b4e2eff]), //pumpkin
-		set(27, 0, [0xa9a694ff, 0x7a3428ff, 0xe68e4aff, 0xbf6936ff, 0x9b4e2eff, 0x551e14ff]), //jacko
+		set(26, 0, [0xa9a694ff, 0x642f04ff, 0xe68e4aff, 0xbf6936ff, 0x9b4e2eff]), //pumpkin
+		set(27, 0, [0xa9a694ff, 0x642f04ff, 0xe68e4aff, 0xbf6936ff, 0x9b4e2eff, 0x551e14ff]), //jacko
 		set(28, 0, [0xc8001dff, 0x2e2e2eff, 0xffffffff]), //bloodwing
 
 		set(29, 0, [0xf6a6aaff, 0xbcaf3dff, 0x848f8fff]), //rat gray
@@ -308,7 +308,7 @@ const wakes = [
 ];
 
 // swimming effects of different size; add value per tail
-const wakeIndices = [0, 3, 2, 3, 3, 2, 3, 0, 3, 3, 3, 2, 4, 3, 2, 2, 0, 2, 2, 2, 3, 3, 2, 3, 3, 2, 2, 3, 4, 4, 2, 3, 0, 0, 4, 3, 3, 4, 4, 0, 2, 2];
+const wakeIndices = [0, 3, 2, 3, 3, 2, 3, 0, 3, 3, 3, 2, 4, 3, 2, 2, 0, 2, 2, 2, 3, 3, 2, 3, 3, 2, 2, 3, 4, 4, 2, 3, 0, 0, 4, 3, 3, 4, 4, 0, 2, 2, 0];
 
 function getWakeIndex(info: Info) {
 	const tail = info.tail && info.tail.type || 0;

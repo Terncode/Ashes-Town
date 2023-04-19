@@ -1,10 +1,10 @@
 import * as Promise from 'bluebird';
-import { Model } from 'mongoose';
+import { FilterQuery, Model } from 'mongoose';
 import { remove, noop } from 'lodash';
 import { ITEM_LIMIT, LiveResponse, BaseValues } from '../common/adminInterfaces';
 import { MINUTE } from '../common/constants';
 import { fromNow } from '../common/utils';
-import { Doc, MongoQuery } from './db';
+import { Doc } from './db';
 import { logger } from './logger';
 
 export interface LiveEndPoint {
@@ -26,7 +26,7 @@ export interface LiveEndPointConfig<T extends Doc> {
 	model: Model<T>;
 	fields: string[];
 	fix?: boolean;
-	query?: MongoQuery<T>,
+	query?: FilterQuery<T>,
 	encode: (items: T[], base: BaseValues) => any[][];
 	beforeDelete?: (item: T) => any;
 	afterDelete?: (item: T) => any;
@@ -35,7 +35,7 @@ export interface LiveEndPointConfig<T extends Doc> {
 }
 
 export function createLiveEndPoint<T extends Doc>(
-	{ model, fields, encode, beforeDelete, afterDelete, beforeAssign, afterAssign, fix = false, query = {} }: LiveEndPointConfig<T>
+	{ model, fields, encode, beforeDelete, afterDelete, beforeAssign, afterAssign, fix = false, query = {}}: LiveEndPointConfig<T>
 ): LiveEndPoint {
 	const removedItems: DeletedId[] = [];
 	let fixing = false;
@@ -61,7 +61,7 @@ export function createLiveEndPoint<T extends Doc>(
 		return Promise.resolve()
 			.then(() => model.findById(id, 'account').lean().exec())
 			.tap((item: any) => item && beforeAssign && beforeAssign(item, account))
-			.tap(() => model.findByIdAndUpdate(id, { account }).exec())
+			.tap(() => model.findByIdAndUpdate(id, { account } as any).exec())
 			.tap((item: any) => item && afterAssign && afterAssign(item.account, account))
 			.then(noop);
 	}
@@ -76,18 +76,18 @@ export function createLiveEndPoint<T extends Doc>(
 	}
 
 	function findItems(from: Date): Promise<T[]> {
-		return Promise.resolve(model.find({ ...query, updatedAt: { $gt: from } }, fields.join(' '))
+		return Promise.resolve(model.find({ ...query, updatedAt: { $gt: from } } as any, fields.join(' '))
 			// .sort([['updatedAt', 1], ['id', 1]])
 			.sort({ updatedAt: 1 })
 			.limit(ITEM_LIMIT + 1)
 			.lean()
-			.exec());
+			.exec() as any);
 	}
 
 	function findItemsExact(date: Date): Promise<T[]> {
-		return Promise.resolve(model.find({ ...query, updatedAt: date }, fields.join(' '))
+		return Promise.resolve(model.find({ ...query, updatedAt: date } as any, fields.join(' '))
 			.lean()
-			.exec());
+			.exec() as any);
 	}
 
 	function hasItem(items: T[], id: string) {
@@ -139,7 +139,7 @@ export function createLiveEndPoint<T extends Doc>(
 		fixing = true;
 		logger.info(`Fixing ${model.modelName}s`);
 
-		Promise.map(items, item => model.updateOne({ _id: item._id }, { unused: Date.now() % 1000 }).exec(), { concurrency: 1 })
+		Promise.map(items, item => model.updateOne({ _id: item._id }, { unused: Date.now() % 1000 } as any).exec(), { concurrency: 1 })
 			.then(() => logger.info(`Fixed ${model.modelName}s`))
 			.catch(e => logger.error(e))
 			.finally(() => fixing = false)

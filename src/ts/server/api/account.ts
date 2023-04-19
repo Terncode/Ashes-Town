@@ -11,12 +11,14 @@ import {
 } from '../db';
 import { UserError } from '../userError';
 import * as entities from '../../common/entities';
-import { includes, clamp, createValidBirthDate, parseISODate, formatISODate } from '../../common/utils';
+import { includes, clamp, createValidBirthDate, parseISODate, formatISODate, isNullUndefined } from '../../common/utils';
 import { getAccountAlertMessage } from '../accountUtils';
 import { getAge } from '../../common/adminUtils';
-import { cleanName } from '../../common/stringUtils';
+import { UpdateQuery } from 'mongoose';
 import { getOriginFromHTTP } from '../originUtils';
 import { Request } from 'express';
+import { config } from '../config';
+import { cleanName } from '../../common/stringUtils';
 
 export type GetAccountCharacters = ReturnType<typeof createGetAccountCharacters>;
 export type UpdateAccount = ReturnType<typeof createUpdateAccount>;
@@ -174,6 +176,10 @@ export const createGetAccountData =
 			data.alert = getAccountAlertMessage(account);
 			const origin = getOriginFromHTTP(req);
 			const country = origin.country.toUpperCase();
+			if (!isNullUndefined(config.supporterAccessOnly)) {
+				data.supporterAccessOnly = config.supporterAccessOnly;
+			}
+
 			const mod = getModState(account);
 			if (mod) {
 				if (mod > 1) {
@@ -249,7 +255,7 @@ export const createUpdateAccount =
 
 			if (update) {
 				const fixed = fixUpdateAccountData(update);
-				const up: Partial<IAccount> = {};
+				const up: UpdateQuery<IAccount> = {};
 
 				if (fixed.name && fixed.name !== a.name) {
 					up.name = fixed.name;
@@ -264,7 +270,7 @@ export const createUpdateAccount =
 						up.birthdate = date;
 
 						const from = a.birthdate ? `${formatISODate(a.birthdate)} (${getAge(a.birthdate)}yo)` : `undefined`;
-						const to = up.birthdate ? `${formatISODate(up.birthdate)} (${getAge(up.birthdate)}yo)` : `undefined`;
+						const to = up.birthdate ? `${formatISODate(up.birthdate as Date)} (${getAge(up.birthdate as Date)}yo)` : `undefined`;
 						log(a._id, `Changed birthdate ${from} => ${to}`);
 					}
 				}

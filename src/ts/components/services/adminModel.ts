@@ -8,7 +8,8 @@ import { AccountData, AccountCounters, InventoryObject } from '../../common/inte
 import {
 	Account, Auth, Character, Origin, OriginInfo, AdminState, UpdateOrigin, AccountFlags, IAdminServerActions,
 	FindPonyQuery, AuthUpdate, ItemCounts, GameServerSettings, Settings,
-	AccountState, MergeAccountData, FindAccountQuery, ClearOrignsOptions, OriginInfoBase, PonyIdDateName, Stats, BaseValues, ModsEventTypes as ModEventTypes, WorldPerfStats, SupporterFlags, NMMEvent, CharacterStateEx,
+	AccountState, MergeAccountData, FindAccountQuery, ClearOrignsOptions, OriginInfoBase, PonyIdDateName, Stats,
+	BaseValues, ModsEventTypes as ModEventTypes, WorldPerfStats, SupporterFlags, NMMEvent, CharacterStateEx,
 } from '../../common/adminInterfaces';
 import { ClientAdminActions } from '../../client/clientAdminActions';
 import { LiveCollection, Options as LiveCollectionOptions } from './liveCollection';
@@ -30,6 +31,7 @@ import { NavigationEnd, Router } from '@angular/router';
 import { AdminTabCommunicatorService } from './adminTabCommunicator';
 import { customConfirm } from '../../client/popups/confirm';
 import { BsModalService } from 'ngx-bootstrap/modal';
+
 
 let initializedSprites = false;
 
@@ -129,7 +131,7 @@ export class AdminModel {
 		console.error(error);
 		this.error = error.message;
 		return undefined;
-	}
+	};
 	private checkError = <T>(promise: Promise<T>) => promise.catch(this.handleError) as Promise<T | undefined>;
 	private running = true;
 	private initializedLive = false;
@@ -143,7 +145,7 @@ export class AdminModel {
 	private _isModTab = false;
 	private liveCollectionOptions: LiveCollectionOptions<NMMEvent>;
 	private fetchBoth = new Set<number>();
-	private fetchingEntities?: (() => void)
+	private fetchingEntities?: (() => void);
 	private pendingEntitiesFetches: ((entities: EntitiesMapping) => void)[] = [];
 
 	constructor(private sanitizer: DomSanitizer,

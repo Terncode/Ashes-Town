@@ -91,6 +91,10 @@ export class About {
 			this.fetchingChangelog = false;
 		}
 	}
+	get changelogExist() {
+		return !!CHANGELOG[0];
+	}
+
 	get canShowLoadMoreChangelogButton() {
 		const lang = definedLocalization.getLangKeys()[0];
 		if (this.model.changelog && this.model.changelog.lang && this.model.changelog.lang !== lang) {

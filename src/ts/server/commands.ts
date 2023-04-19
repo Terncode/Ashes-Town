@@ -32,7 +32,7 @@ import {
 	findEntities, loadMapFromFile, saveMapToFile, saveEntitiesToFile, getSizeOfMap,
 	saveMapToFileBinaryAlt, saveRegionCollider, saveMap, loadMap, isPrivateMap, getWallsCount, setMapLimits
 } from './serverMap';
-import { tileWidth, tileHeight, MAX_DRUNK, MAX_GHOSTING, SupporterTier, MAX_HEALTH, } from '../common/constants';
+import { tileWidth, tileHeight, MAX_DRUNK, MAX_GHOSTING, MAX_HEALTH, SupporterTier, } from '../common/constants';
 import { PartyService } from './services/party';
 import { swapCharacter } from './characterUtils';
 import { readFileAsync, writeFile, writeFileAsync } from 'fs';
@@ -46,7 +46,7 @@ import { inventoryStoreHoldableItem } from './inventoryServerUtils';
 import { inventoryItems, sortInventory } from '../common/inventory';
 import { InventoriesHandler } from './inventoriesHandler';
 import { clearMap, deserializeMap, SerializedMap, serializeMap, serializeMapIgnore } from './mapSaving';
-import { hasToyUnlocked, toys, toysCount } from '../common/toys';
+import { hasToyUnlocked, toys, toysCount} from '../common/toys';
 import { getCollectedToysCount } from './toysServer';
 import { getRegionGlobal } from '../common/region';
 
@@ -940,7 +940,7 @@ export function createCommands(world: World): Command[] {
 				saySystem(client, `nothing to unfreeze!`);
 			}
 		}),
-		(EXPERIMENTAL || DEVELOPMENT) && command(['experimental.savemap'], '/experimental.savemap - saves maps that you are currently on', 'superadmin', async  (_, client, message) => {
+		(EXPERIMENTAL || DEVELOPMENT) && command(['experimental.savemap', 'exa'], '/experimental.savemap - saves maps that you are currently on', 'superadmin', async  (_, client, message) => {
 			const data = serializeMap(client.map);
 			const file = `${message || Date.now()}.json`;
 			writeFile(pathTo('store', file), JSON.stringify(data), 'utf8', err => {
@@ -953,7 +953,7 @@ export function createCommands(world: World): Command[] {
 				}
 			});
 		}),
-		(EXPERIMENTAL || DEVELOPMENT) && command(['experimental.loadmap', 'exd'], '/experimental.loadmap <id.json> OR /exd - loads saved map', 'admin', async  ( { world }, client, message) => {
+		(EXPERIMENTAL || DEVELOPMENT) && command(['experimental.loadmap', 'exd'], '/exd or /experimental.loadmap <id.json> OR /exd - loads saved map', 'admin', async  ( { world }, client, message) => {
 			if (!message) {
 				return saySystem(client, 'Please provide file');
 			}

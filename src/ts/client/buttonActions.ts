@@ -133,9 +133,7 @@ const actionActions = [
 	actionButtonAction('drop', DefinedLocalization.define({default: 'Drop item', ru: 'Выбросить предмет' }), Action.Drop),
 	actionButtonAction('drop-toy', DefinedLocalization.define({default: 'Drop toy', ru: 'Снять игрушку' }), Action.DropToy),
 	actionButtonAction('magic', DefinedLocalization.define({default: 'Magic', ru: 'Магия' }), Action.Magic),
-
 	actionButtonAction('open-wings', DefinedLocalization.define({default: 'Open wings',/* ru: '' */}), Action.OpenWings),
-
 	actionButtonAction('interact', DefinedLocalization.define({default: 'Use item / Interact', ru: 'Взаимодействие' }), 0, UserInput.INTERACT),
 ];
 if (DEVELOPMENT) {

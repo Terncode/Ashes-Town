@@ -8,6 +8,7 @@ export interface AppConfig {
 		inviteLinkGlobal?: string;
 		inviteLinkRu?: string;
 	};
+	supporterAccessOnly?: number;
 	contactEmail?: string;
 	port: number;
 	adminPort?: number;

@@ -3,8 +3,8 @@ import { escapeRegExp, startsWith, range, uniq, compact } from 'lodash';
 import { fromNow, toInt, hasFlag, compareDates, removeItem, includes, isNullUndefined } from './utils';
 import { DAY } from './constants';
 import {
-	Account, OriginInfo, Document, OriginRef, BannedMuted, AccountBase,
-	DuplicateResult, DuplicateBase, Duplicate, Auth, MergeInfo, SupporterFlags, NMMEvent, ModsEventTypes
+	Account, OriginInfo, Document, OriginRef, SupporterFlags, BannedMuted, AccountBase,
+	DuplicateResult, DuplicateBase, Duplicate, Auth, MergeInfo, NMMEvent, ModsEventTypes
 } from './adminInterfaces';
 import { hasRole } from './accountUtils';
 import { filterBadWordsPartial } from './swears';

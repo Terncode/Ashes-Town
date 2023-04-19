@@ -14,7 +14,7 @@ import { CM_SIZE, SECOND } from '../../../common/constants';
 import { createAnEntity, dummy, item, npc, pony } from '../../../common/entities';
 import { Subscription, ToyButtonAction } from '../../../common/interfaces';
 import { DefinedLocalization } from '../../../common/localization';
-import { defaultDrawPonyOptions, defaultPonyState } from '../../../common/ponyHelpers';
+import { defaultPonyState, defaultDrawPonyOptions } from '../../../common/ponyHelpers';
 import { mockPaletteManager } from '../../../common/ponyInfo';
 import { symPonyInfo } from '../../../common/symbols';
 import { Toy, toys } from '../../../common/toys';
@@ -344,6 +344,6 @@ export class AdminCharacterEditor implements OnInit, OnDestroy {
 	updateFilter = debounce(() => {
 		const low = this._value.toLowerCase();
 		this.filteredEntities = this.entities.filter(e => e.name.includes(low));
-	}, 500)
+	}, 500);
 
 }

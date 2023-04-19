@@ -6,7 +6,7 @@ import {
 } from '../../common/adminInterfaces';
 import { execAsync } from '../serverUtils';
 import {
-	IAccount, Account, Origin, Event, iterate, ISession, Session, SupporterInvite as DBSupporterInvite,
+	Account, Origin, Event, iterate, ISession, Session, SupporterInvite as DBSupporterInvite,
 	findAccount, ISupporterInvite, ID, IEvent
 } from '../db';
 import { servers, serverStatus, loginServers } from '../internal';
@@ -180,7 +180,7 @@ export async function getChat(search: string, date: string, caseInsensitive: boo
 }
 
 export async function getChatForAccounts(accountIds: string[], search: string, date: string) {
-	const accounts: Partial<IAccount>[] = await Account.find({ _id: { $in: accountIds } }, '_id merges').lean().exec();
+	const accounts = await Account.find({ _id: { $in: accountIds } }, '_id merges').lean().exec();
 	const map = new Map<string, string>();
 	const ids = flatten(accounts.map(a => [a._id.toString(), ...(a.merges || []).map(a => a.id)]));
 

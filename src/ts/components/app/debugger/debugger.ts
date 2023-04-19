@@ -47,7 +47,7 @@ export class Debugger implements OnInit {
 		private game: PonyTownGame,
 		private storage: StorageService,
 	) {
-		if (DEVELOPMENT) {
+		if (BETA) {
 			this.booleanDebugFlag = [
 				{name: 'Show helpers', flag: 'showHelpers', userInput: UserInput.DEBUGGER_SHOW_HELPERS},
 				{name: 'Show collider map', flag: 'showColliderMap', userInput: UserInput.DEBUGGER_SHOW_COLLIDERS_MAP},
@@ -85,21 +85,23 @@ export class Debugger implements OnInit {
 				(window as any).runtimeDebugger = this.runtimeDebugger;
 			}
 
-			let godMode = this.storage.getBoolean('godmode');
-			game.onJoined.subscribe(() => {
-				if (godMode) {
-					game.send(s => s.say(0, '/godmode', ChatType.Say));
+			if (DEVELOPMENT) {
+				let godMode = this.storage.getBoolean('godmode');
+				game.onJoined.subscribe(() => {
+					if (godMode) {
+						game.send(s => s.say(0, '/godmode', ChatType.Say));
+					}
+				});
+				if (game.model.account?.roles?.includes('admin') || game.model.account?.roles?.includes('superadmin')) {
+					const godModeDebug: DebugDef = { name: 'Godmode', fn: () => {
+						godMode = !godMode;
+						this.storage.setBoolean('godmode', godMode);
+						game.send(s => s.say(0, `/godmode ${godMode ? '' : 'disable'}`, ChatType.Say));
+						godModeDebug.active = this.storage.getBoolean('godmode');
+					}};
+					godModeDebug.active = godMode;
+					this.actionDebugFlags.push(godModeDebug);
 				}
-			});
-			if (game.model.account?.roles?.includes('admin') || game.model.account?.roles?.includes('superadmin')) {
-				const godModeDebug: DebugDef = { name: 'Godmode', fn: () => {
-					godMode = !godMode;
-					this.storage.setBoolean('godmode', godMode);
-					game.send(s => s.say(0, `/godmode ${godMode ? '' : 'disable'}`, ChatType.Say));
-					godModeDebug.active = this.storage.getBoolean('godmode');
-				}};
-				godModeDebug.active = godMode;
-				this.actionDebugFlags.push(godModeDebug);
 			}
 
 			const minimapDebug: DebugDef = { name: 'Show Minimap', fn: () => {
@@ -259,7 +261,7 @@ export class Debugger implements OnInit {
 		}
 	}
 	ngOnInit(): void {
-		if (DEVELOPMENT) {
+		if (BETA) {
 			this._enabled = this.storage.getBoolean('debugger-ui-enabled');
 			this.x = this.storage.getInt('debugger-ui-x');
 			this.y = this.storage.getInt('debugger-ui-y');
@@ -275,10 +277,10 @@ export class Debugger implements OnInit {
 	}
 
 	get enabled(): boolean {
-		return DEVELOPMENT && this._enabled;
+		return BETA && this._enabled;
 	}
 	set enabled(value: boolean) {
-		if (DEVELOPMENT) {
+		if (BETA) {
 			this._enabled = value;
 			this.storage.setBoolean('debugger-ui-enabled', value);
 		}
@@ -287,7 +289,7 @@ export class Debugger implements OnInit {
 		this._enabled = false;
 	}
 	down(event: MouseEvent) {
-		if (DEVELOPMENT) {
+		if (BETA) {
 			if (!this.enabled) return;
 			event.preventDefault();
 			event.stopPropagation();
@@ -297,7 +299,7 @@ export class Debugger implements OnInit {
 		}
 	}
 	touchDown(event: TouchEvent) {
-		if (DEVELOPMENT) {
+		if (BETA) {
 			if (!this.enabled) return;
 			event.preventDefault();
 			event.stopPropagation();
@@ -328,7 +330,7 @@ export class Debugger implements OnInit {
 		this.point = undefined;
 	}
 	correctWindow = () => {
-		if (DEVELOPMENT) {
+		if (BETA) {
 			if (!this.wnd) {
 				return;
 			}
@@ -358,7 +360,7 @@ export class Debugger implements OnInit {
 		return booleanFlag ? 'active' : '';
 	}
 	toggleBooleanOption(booleanFlag: keyof DebugFlags) {
-		if (DEVELOPMENT) {
+		if (BETA) {
 			const requiresShowHelpers: (keyof DebugFlags)[] = ['id', 'interact', 'trigger', 'look', 'collider', 'bounds', 'cover'];
 
 			(this.game.debug[booleanFlag] as any) = !this.game.debug[booleanFlag];
@@ -375,7 +377,7 @@ export class Debugger implements OnInit {
 		}
 	}
 	applySettings() {
-		if (DEVELOPMENT) {
+		if (BETA) {
 			document.documentElement.style.filter = this.game.debug.grayscale ? 'grayscale(100%)' : '';
 		}
 	}

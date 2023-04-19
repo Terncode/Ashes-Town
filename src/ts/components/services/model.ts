@@ -6,10 +6,10 @@ import { Subject } from 'rxjs';
 import { HASH } from '../../generated/hash';
 import {
 	AccountData, UpdateAccountData, AccountSettings, GameStatus, SocialSiteInfo, PonyObject, JoinResponse,
-	OAuthProvider, EntitiesEditorInfo, FriendData, PalettePonyInfo, HiddenPlayer, RoleState
+	OAuthProvider, EntitiesEditorInfo, FriendData, PalettePonyInfo, HiddenPlayer, RoleState, AccountDataFlags
 } from '../../common/interfaces';
 import { createDefaultPony, syncLockedPonyInfo, mockPaletteManager } from '../../common/ponyInfo';
-import { removeById, observableToPromise, delay, computeFriendsCRC, parseISODate, createValidBirthDate, attachDebugMethod, findById, isErrorAlike, isNullUndefined } from '../../common/utils';
+import { removeById, observableToPromise, delay, computeFriendsCRC, parseISODate, createValidBirthDate, attachDebugMethod, findById, isErrorAlike, isNullUndefined, hasFlag } from '../../common/utils';
 import { getModState, getSupporterInviteLimit, getCharacterLimit } from '../../common/accountUtils';
 import {
 	NAME_ERROR, ACCESS_ERROR, CHARACTER_SAVING_ERROR, NOT_AUTHENTICATED_ERROR, OFFLINE_ERROR, PROTECTION_ERROR
@@ -543,6 +543,11 @@ export class Model {
 		return this.post<JoinResponse>('/api/game/join', { version, ponyId, serverId, alert, url: location.href })
 			.finally(() => this.pending = false);
 	}
+	get supportWall() {
+		return this.account && !hasFlag(this.account.flags, AccountDataFlags.PastSupporter) &&
+		!isNullUndefined(this.account.supporterAccessOnly) ? (this.account.supporter ?? -0xf) < this.account.supporterAccessOnly : false;
+	}
+
 	private post<T = void>(url: string, data: any, authenticate = true): Promise<T> {
 		if (authenticate) {
 			if (!this.account) {

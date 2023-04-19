@@ -29,11 +29,11 @@ import {
 import { FrameService, FrameLoop } from '../../services/frameService';
 import { StorageService } from '../../services/storageService';
 import { decompressPonyString } from '../../../common/compressPony';
+import { BsModalService } from 'ngx-bootstrap/modal';
+import { customConfirm } from '../../../client/popups/confirm';
 import { saveCanvas } from '../../../client/saveAs';
 import { loadAndInitSpriteSheets } from '../../../client/loadSprites';
 import { createEyeSprite } from '../../../common/spriteUtils';
-import { customConfirm } from '../../../client/popups/confirm';
-import { BsModalService } from 'ngx-bootstrap/modal';
 
 const ponyWidth = 80;
 const ponyHeight = 80;

@@ -19,6 +19,7 @@ import { createCaveMap } from './maps/caveMap';
 import { createStableElevators, createStableMap } from './maps/stableMap';
 import { createStable2Map } from './maps/stable2Map';
 import { createStable3Map } from './maps/stable3Map';
+import { createStable4Map } from './maps/stable4Map';
 import { createSaloonMap } from './maps/saloonMap';
 import { createBoatRentalsMap } from './maps/boatrentals';
 import { createHouseInterior1 } from './maps/miscHouseInterior1';
@@ -57,6 +58,7 @@ export function start(world: World, server: ServerConfig) {
 	for (const stable of stables) {
 		pushPublicMap(stable, world);
 	}
+	pushPublicMap(createStable4Map(world), world);
 	pushPublicMap(createSaloonMap(world), world);
 	pushPublicMap(createBoatRentalsMap(world), world);
 	pushPublicMap(createSewersMap(world), world);

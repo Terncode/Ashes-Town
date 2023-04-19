@@ -1,6 +1,6 @@
 import { Component, ElementRef, NgZone, OnInit, ViewChild } from '@angular/core';
 import { debounce, uniq } from 'lodash';
-import { faEdit, faCog, faDrawPolygon, faTrash, emptyIcon, faCheck, faMapMarkerAlt, faStar, faTimes, faSmog, faLightbulb } from '../../../client/icons';
+import { faEdit, faCog, faDrawPolygon, faTrash, emptyIcon, faCheck, faBezierCurve, faStar, faTimes, faSmog, faLightbulb, faSync } from '../../../client/icons';
 import { PonyTownGame, engines } from '../../../client/game';
 import { StorageService } from '../../services/storageService';
 import { Model } from '../../services/model';
@@ -30,7 +30,8 @@ export class EditorBox implements OnInit {
 	readonly emptyIcon = emptyIcon;
 	readonly clientEntitiesIcon = faSmog;
 	readonly lightIcon = faLightbulb;
-	readonly wayPointsIcon = faMapMarkerAlt;
+	readonly wayPointsIcon = faBezierCurve;
+	readonly wayPointLiveRefresh = faSync;
 	readonly tiles = ['---', ...tileTypeNames];
 	readonly engines = engines;
 	editorEntities: EntityTypeName[] = [];
@@ -39,6 +40,7 @@ export class EditorBox implements OnInit {
 	readonly editorDisplayWidth = 128;
 	private showEditor = false;
 	private filteredEntities: EntityTypeName[] = [];
+	liveWayPointsTimeout?: NodeJS.Timeout;
 	showFav = false;
 	showEntitiesBar = false;
 	constructor(
@@ -277,6 +279,7 @@ export class EditorBox implements OnInit {
 			this.game.mapEditing.setupMap();
 			this.selectingEntities = false;
 			this.editingWayPoints = false;
+			this.clearLiveWayPointsTimeout();
 			this.storage.setBoolean('show-editor', this.showEditor);
 		});
 	}
@@ -304,31 +307,59 @@ export class EditorBox implements OnInit {
 			this.selectingEntities = true;
 		}
 	}
-	private wayPointMonitor?: NodeJS.Timeout;
+	private generateSimilarWaypoints(original: Point[][], diff: Point[][]) {
+		const newPath: Point[][] = [];
+		const cache = new Map<Point[], string>();
+		for (const path of original) {
+			const stringified = cache.get(path) || JSON.stringify(path);
+			cache.set(path, stringified);
+			const found = diff.find(p => {
+				const diffStr = cache.get(p) || JSON.stringify(p);
+				cache.set(path, diffStr);
+				return diffStr === stringified;
+			});
+			if (found) {
+				const index = diff.indexOf(found);
+				const p = diff[index];
+				removeItem(diff, p);
+				newPath.push(path);
+			}
+		}
+		for (const leftOvers of diff) {
+			newPath.push(leftOvers);
+		}
+		return newPath;
+	}
+
 	toggleWapPoints() {
 		this.editingWayPoints = !this.editingWayPoints;
 		this.selectingEntities = false;
-		if (this.wayPointMonitor) {
-			clearInterval(this.wayPointMonitor);
-		}
+		this.clearLiveWayPointsTimeout();
 
-		if (this.editingWayPoints) {
-			this.wayPointMonitor = setInterval(() => {
-				this.game.send(async s => {
-					const path = await s.changeWayPoints();
-					if (path.length > 2) {
-						this.game.editor.wayPoints = path.filter(e => e.length > 2 );
-					}
-				});
-			}, 100);
-		}
 		if (this.editingWayPoints && !this.game.editor.wayPoints[0].length) {
 			this.game.send(async s => {
-				this.game.editor.wayPoints = await s.changeWayPoints();
+				this.game.editor.wayPoints = (await s.changeWayPoints());
 			});
 		}
 		if (!this.selectingEntities) {
 			this.editor.selectedEntities.length = 0;
+		}
+	}
+	liveWapPoints() {
+		if (this.liveWayPointsTimeout) {
+			this.clearLiveWayPointsTimeout();
+		} else {
+			if (!this.editingWayPoints) {
+				this.toggleWapPoints();
+			}
+			this.liveWayPointsTimeout = setInterval(() => {
+				this.game.send(async s => {
+					const path = await s.changeWayPoints();
+					if (path.length > 2) {
+						this.game.editor.wayPoints = this.generateSimilarWaypoints(this.game.editor.wayPoints, path.filter(e => e.length > 2 ));
+					}
+				});
+			}, 100);
 		}
 	}
 	listEntities() {
@@ -341,6 +372,12 @@ export class EditorBox implements OnInit {
 	}
 	clearEntities() {
 		this.editor.selectedEntities = [];
+	}
+	clearLiveWayPointsTimeout() {
+		if (this.liveWayPointsTimeout) {
+			clearInterval(this.liveWayPointsTimeout);
+			this.liveWayPointsTimeout = undefined;
+		}
 	}
 	showEntitiesInfo() {
 		console.log(this.editor.selectedEntities);

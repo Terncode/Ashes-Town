@@ -155,6 +155,14 @@ export function getPaletteInfo(pony: Pony) {
 	return ensurePonyInfoDecoded(pony);
 }
 
+export function releasePony(pony: Pony) {
+	if (pony.ponyState && pony.ponyState.holding) {
+		releaseEntity(pony.ponyState.holding);
+	}
+
+	releasePalettePonyInfo(pony);
+}
+
 export function canPonyFly<T>(pony: Pony, map: IMap<T>) {
 	return !!pony[symPalettePonyInfo] && canPonyFly2(pony[symPalettePonyInfo]!) && canFly2(pony, map) && !isPonyDrunk(pony);
 }

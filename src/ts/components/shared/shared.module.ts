@@ -91,12 +91,11 @@ import { HealthBar } from './health-bar/health-bar';
 import { WeaponActivator } from './weapon-activator/weapon-activator';
 import { Ng2OdometerModule } from 'ng2-odometer';
 import { PickableModal } from './pickable-modal/pickable-modal';
+import { WarpModal } from './warp-modal/warp-modal';
 import { InventoryItem } from './inventory-item/inventory-item';
 import { InventoryItemSlot } from './inventory-item-slot/inventory-item-slot';
 import { InventoryItemTooltip } from './inventory-item-tooltip/inventory-item-tooltip';
 import { DeathScreen } from './death-screen/death-screen';
-
-import { WarpModal } from './warp-modal/warp-modal';
 import { Debugger } from '../app/debugger/debugger';
 import { PlayerTradeModal } from './player-trade-modal/player-trade-modal';
 import { MoneyButtons } from './money-buttons/money-buttons';
@@ -105,11 +104,11 @@ import { KbdKeyMapped } from './kbd-key-mapped/kbd-key-mapped';
 import { KbdKeyMappedMultiple } from './kbd-key-mapped-multiple/kbd-key-mapped-multiple';
 import { KbdKeyAuto } from './kbd-key-auto/kbd-key-auto';
 import { Spoiler } from './spoiler/spoiler';
-import { SupportLogos } from './support-logos/support-logos';
 import { AlertModalComponent } from '../../client/popups/alert';
 import { ConfirmModalComponent } from '../../client/popups/confirm';
 import { PromptModalComponent } from '../../client/popups/prompt';
 import { SmartNumberInput } from './smart-number-input/smart-number-input';
+import { SupportLogos } from './support-logos/support-logos';
 
 const declarations = [
 	ActionBar,
@@ -207,10 +206,10 @@ const declarations = [
 	HealthBar,
 	Debugger,
 	Spoiler,
+	SmartNumberInput,
 	AlertModalComponent,
 	PromptModalComponent,
 	ConfirmModalComponent,
-	SmartNumberInput,
 ];
 
 @NgModule({

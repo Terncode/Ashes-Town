@@ -57,7 +57,7 @@ export class AdminChatLog implements OnDestroy, OnInit {
 	ngOnInit(): void {
 		if (this.account) {
 			pushUniq(this.accounts, this.account);
-			this.show();
+			//this.show();
 		}
 	}
 	get autoRefresh() {

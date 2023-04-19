@@ -2,7 +2,7 @@ import { assignWith, uniq, uniqBy, clone, mapValues, difference } from 'lodash';
 import { toInt, maxDate, minDate, compareDates } from '../../common/utils';
 import { updateCharacterCount, checkIfNotAdmin } from '../accountUtils';
 import {
-	Account, Auth, Character, Event, IAccount, SupporterInvite, findAccountSafe, MongoUpdate, ID, FriendRequest,
+	Account, Auth, Character, Event, IAccount, SupporterInvite, findAccountSafe, ID, FriendRequest,
 	findFriendIds, findHidesForMerge, HideRequest
 } from '../db';
 import { accountChanged, accountMerged, RemovedDocument } from '../internal';
@@ -14,6 +14,8 @@ import {
 import { kickFromAllServers } from './admin';
 import { InventoryItem, InventoryObject } from '../../common/interfaces';
 import { addOneItemToInventory, cloneInventory, emptyInventory } from '../../common/inventory';
+import { UpdateQuery } from 'mongoose';
+
 import { convertToysToNewFormat } from '../../common/toys';
 
 function mergeBan(a: number | undefined, b: number | undefined): number {
@@ -240,7 +242,7 @@ export async function split(
 		settings: split.settings,
 	});
 
-	const accountUpdate: MongoUpdate<IAccount> = {
+	const accountUpdate: UpdateQuery<IAccount> = {
 		note: `${account.note}\nsplit: [${unmerge._id}]`.trim(),
 		state: keep.state,
 	};

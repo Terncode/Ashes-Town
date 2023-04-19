@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { Model } from '../../services/model';
 import { discordInviteLinkGlobal } from '../../../client/data';
 import { isNullUndefined } from '../../../common/utils';
@@ -12,6 +12,7 @@ import { faHeart } from '../../../generated/fa-icons';
 	styleUrls: ['support-button.scss'],
 })
 export class SupportButton {
+	@Input() readonly forceDropdown = false;
 	readonly iconHeart = faHeart;
 	readonly lang = lang;
 	readonly discordInviteLinkGlobal = discordInviteLinkGlobal;

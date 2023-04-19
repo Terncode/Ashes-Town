@@ -1,5 +1,5 @@
 import { uniq } from 'lodash';
-import { Types } from 'mongoose';
+import { Types, UpdateQuery } from 'mongoose';
 import { Profile } from '../common/interfaces';
 import { arraysEqual } from '../common/utils';
 import { IAccount, IAuth, Auth, findAuthByOpenId, updateAuth, UpdateAuth, Account } from './db';
@@ -48,7 +48,7 @@ export async function updateAuthInfo(
 	if (!auth)
 		return;
 
-	const changes: Partial<IAuth> = {};
+	const changes: UpdateQuery<IAuth> = {};
 
 	if (profile.url && auth.url !== profile.url) {
 		changes.url = profile.url;
@@ -65,12 +65,12 @@ export async function updateAuthInfo(
 	}
 
 	if (!auth.account && accountId) {
-		changes.account = Types.ObjectId(accountId);
+		changes.account = new Types.ObjectId(accountId);
 	}
 
 	if (Object.keys(changes).length > 0) {
 		Object.assign(auth, changes);
-		await updateAuth(auth._id, changes as IAuth);
+		await updateAuth(auth._id, changes);
 	}
 }
 
@@ -91,7 +91,7 @@ async function createAuth(profile: Profile, account: string | undefined) {
 }
 
 async function verifyOrRestoreAuth(auth: IAuth, mergeAccount: string | undefined) {
-	const changes: Partial<IAuth> = { lastUsed: new Date() };
+	const changes: UpdateQuery<IAuth> = { lastUsed: new Date() };
 
 	if (auth.disabled || auth.banned) {
 		if (!auth.banned && auth.account && !!mergeAccount) {
@@ -102,5 +102,5 @@ async function verifyOrRestoreAuth(auth: IAuth, mergeAccount: string | undefined
 	}
 
 	Object.assign(auth, changes);
-	await updateAuth(auth._id, changes as IAuth);
+	await updateAuth(auth._id, changes);
 }

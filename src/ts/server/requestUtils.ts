@@ -103,7 +103,7 @@ export const admin = (server: ServerConfig, ref?: {render?: (req: Request, res: 
 		next(null);
 	} else {
 		if (!crawlers.test(req.get('User-Agent')!)) {
-			createFromRequest(server, req).warn(`Unauthorized access (admin)`, req.originalUrl);
+			createFromRequest(server, req).warn(`Unauthorized access (admin)`, `${req.originalUrl}\n${req.header('user-agent')}`);
 			if (ref && ref.render) {
 				return ref.render(req, res);
 			}

@@ -1099,6 +1099,7 @@ export interface AccountData extends AccountDataExtra {
 	settings: AccountSettings;
 	characterCount: number;
 	supporter?: number;
+	supporterAccessOnly?: number;
 	roles?: string[] | undefined;
 	check?: any;
 	flags: AccountDataFlags;

@@ -6,7 +6,6 @@ import { distance, randomPoint, removeItem } from './utils';
 import { saySystem } from '../server/chat';
 import { encodeIntractableInterface } from './encoders/interactableEncoder';
 
-
 export interface Warp {
     from: WarpFrom[];
     to: WarpTo[];
@@ -57,6 +56,7 @@ export function createWarp(warp: WarpDefinition) {
 				warps.push(warpPoint);
 			}
 
+
 			client.interactableInterface(encodeIntractableInterface({
 				type: 'warp',
 				data: {
@@ -85,7 +85,6 @@ export function linkWarp(warpFrom: WarpFrom, warpTo: WarpTo) {
 	warpTo.ref = warpFrom;
 	return {from:warpFrom, to: warpTo };
 }
-
 
 export function warpInteraction(client: IClient, intractableId: number, id: number) {
 	const warp = definedWarps[intractableId];

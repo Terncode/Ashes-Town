@@ -68,10 +68,10 @@ import { AIcontroller } from './controllers/aiController';
 import { PlayerTradeService } from './services/playerTradeService';
 import { ClientsMapper } from './serverUtils';
 import { WeatherController } from './controllers';
+import { saySystem } from './chat';
 import { lUpdateNotif1 } from '../common/localization/langCommon';
 import { stringifyInventory } from '../common/inventory';
 
-import { saySystem } from './chat';
 
 interface MapSwitch {
 	map: ServerMap;
@@ -1159,7 +1159,6 @@ export function goToMapByCords(world: World, map: ServerMap, client: IClient, ar
 	world.switchToMap(client, map, x, y);
 }
 
-
 function findOrCreateMapInstance(world: World, id: MapId, instance: string) {
 	let map = world.maps.find(m => m.id === id && m.instance === instance);
 
@@ -1189,6 +1188,9 @@ function findOrCreateMapInstance(world: World, id: MapId, instance: string) {
 				map = createStableMap(world);
 				break;
 			case 'stable3':
+				map = createStableMap(world);
+				break;
+			case 'stable4':
 				map = createStableMap(world);
 				break;
 			case 'secondmap':
