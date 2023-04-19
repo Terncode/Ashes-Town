@@ -795,8 +795,6 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.posterVictory2Tall(68, 30));
 	add(entities.toysBall(73.406, 32.958));
 	add(entities.toysBear(67.53125, 30.167));
-	add(entities.stableWallTopSide(-39, 33));
-	add(entities.stableWallTopSide(-13, 33));
 	//add(entities.stableWallDoor(26, 36));
 
 	add(entities.stableWall(24, 36));
@@ -2245,7 +2243,6 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.pistol10mm(85.375, 91.91666666666666));
 
 	add(entities.pistol10mm(85.375, 92.375));
-	add(entities.stableWall(800583, 88.45833333333334));
 	add(entities.stableWallHalfMed(13, 98));
 	add(entities.hospitalbedRight(13.5625, 96.125));
 	add(entities.stableWallTopSide(12, 96));

@@ -48,17 +48,15 @@ export function start(world: World, server: ServerConfig) {
 
 	pushPublicMap(createMainMap(world), world);
 	pushPublicMap(createCaveMap(world), world);
-	const stables = [createStableMap(world), createStable2Map(world)];
-	if (DEVELOPMENT || BETA) {
-		stables.push(createStable3Map(world));
-		createStableElevators(world, stables[0], stables[1], stables[2]);
-	} else {
-		createStableElevators(world, stables[0], stables[1]/*, stables[2]*/);
-	}
+	const stables = [createStableMap(world), createStable2Map(world), createStable3Map(world)];
+	createStableElevators(world, stables[0], stables[1], stables[2]);
 	for (const stable of stables) {
 		pushPublicMap(stable, world);
 	}
-	pushPublicMap(createStable4Map(world), world);
+
+	if (DEVELOPMENT) {
+		pushPublicMap(createStable4Map(world), world);
+	}
 	pushPublicMap(createSaloonMap(world), world);
 	pushPublicMap(createBoatRentalsMap(world), world);
 	pushPublicMap(createSewersMap(world), world);

@@ -148,9 +148,6 @@ function comparePonyInfoFields(a: any, b: any): boolean {
 }
 
 // forbidden messages
-
-
-// forbidden messages
 const forbiddenMessageFilter = [
 	/f[ae]nt[ae]sy *.? *t..n/i,
 	/ф[аэе]нт[ае][зс]и *.? *т..н/i,
@@ -158,7 +155,8 @@ const forbiddenMessageFilter = [
 	/д[её]рганс?[ т]/i,
 	/д ?[её] ?р ?г ?[у] ?н/i,
 	/d[еeu*]rg[eua]n/i,
-	/d ?e ?r ?g ?u ?n/i
+	/d ?e ?r ?g ?u ?n/i,
+	/forgott?enho.+?me/i, // dergun new domain
 ];
 
 const forbiddenNamesFilter = [
