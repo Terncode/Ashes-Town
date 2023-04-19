@@ -272,7 +272,7 @@ export const ARTISTS: Contributors[] = [
 			},
 			{
 				name: 'Media Smile',
-				title: 'Improved bench sprites',
+				title: 'Improved bench sprites (deprecated/removed)',
 				links: ['https://vk.com/medich666']
 			},
 			{
