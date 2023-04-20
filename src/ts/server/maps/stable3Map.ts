@@ -4,7 +4,7 @@ import { ServerMap, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
 import { addSpawnPointIndicators, createDrinkingFountain, createKuler, createStableDoor, createVendingMachine, upscaleTiles } from './utils/mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
-import { TileType, MapType, MessageType, Action } from '../../common/interfaces';
+import { TileType, MapType, MessageType } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 //import { placeInColumn, placeInRow } from '../mapBuildings';
@@ -17,6 +17,7 @@ import { vendingMachineTradeItems } from '../tradeItems';
 import { sayToAll } from '../chat';
 import { createCoolDownGive, createHoverVoid } from '../controllerUtils';
 import { SECOND } from '../../common/constants';
+import { empty } from '../../common/utils';
 //import { setEntityAnimation, stopMoving } from '../entityUtils';
 //import { stableDoorAlarmAnimation } from '../../common/entities';
 
@@ -108,55 +109,37 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.ladderInteractible(25.15625, 44.5)).trigger = (_, client) => teleportTo(client, 25.25, 43.5);
 
 	//stable door NO ACCESS
-	const addNOACCESS = (x: number, y: number) => {
+	const addNoAccess = (x: number, y: number) => {
 		const door = add(entities.stableDoor(x, y));
 		setEntityAnimation(door, stableDoorAnimation.Closed);
-		const terminalOn = add(entities.terminalDoorDenied(x - 1.1875, y));
+		const terminalOn = entities.terminalDoorDenied(x - 1.1875, y);
 		const terminalOff = add(entities.terminalDoorOff(x - 1.1875, y));
+		const light = entities.stableDoorLightRed(x - 1.1875, y - 1.25);
+
 		add(entities.stableDoorAlarm(x, y));
 		add(entities.stableWallDoorArc(x, y));
-		const light = add(entities.stableDoorLightRed(x - 1.1875, y - 1.25));
-		remove(terminalOn);
-		remove(light);
 
-		let boopDelay = 5;
-		let activated = false;
+		let active = false;
+		const activate = () => {
+			if (active) return;
+			active = true;
+			setTimeout(() => sayToAll(terminalOn, 'ACCESS DENIED', 'ACCESS DENIED', MessageType.NPCRed, empty), 15);
+			add(terminalOn);
+			remove(terminalOff);
+			add(light);
 
-		terminalOff.boopY = 0 | 0.1 | 0.2 | 0.3 | 0.4 | 0.5;
-		terminalOff.boopX = 0;
-		terminalOff.boop = () => {
-			if (boopDelay < 0) {
-				setTimeout(() => sayToAll(terminalOn, 'ACCESS DENIED', 'ACCESS DENIED', MessageType.NPCRed, {}), 15);
-				add(terminalOn);
-				remove(terminalOff);
-				add(light);
-				boopDelay = 5;
-				activated = true;
-			}
-		};
-		terminalOff.interact = () => {
-			if (boopDelay < 0) {
-				setTimeout(() => sayToAll(terminalOn, 'ACCESS DENIED', 'ACCESS DENIED', MessageType.NPCRed, {}), 15);
-				add(terminalOn);
-				remove(terminalOff);
-				add(light);
-				boopDelay = 5;
-				activated = true;
-			}
-		};
-
-		door.serverUpdate = delta => {
-			boopDelay -= delta;
-
-			if (boopDelay < 0 && activated) {
+			setTimeout(() => {
+				active = false;
 				remove(terminalOn);
 				add(terminalOff);
 				remove(light);
-				activated = false;
-			}
+				active = false;
+			}, SECOND * 5);
 		};
+		terminalOff.interact = activate;
+		terminalOff.boop = activate;
 	};
-	addNOACCESS(51.5, 21);
+	addNoAccess(51.5, 21);
 	//pool colliders
 	add(entities.collider4x09(19, 52));
 	add(entities.collider105x3(13.25, 48.25));
