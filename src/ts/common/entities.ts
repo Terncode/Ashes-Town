@@ -7782,8 +7782,8 @@ export const stablePoolDivingBoard = doodad(n('stablePoolDivingBoard'), sprites.
 
 
 export const stablePowerArtTable = doodad(n('stablePowerArtTable'), sprites.stablePower_arttable, 0, 24, 0, mixColliderRect(-10, 0, 84, 34));
-export const stablePowerArtTable2 = doodad(n('stablePowerArtTable2'), sprites.stablePower_arttable2, 14, 26, 0, mixColliderRect(-19, 0, 43, 36));
-export const stablePowerArtTable2b = doodad(n('stablePowerArtTable2b'), sprites.stablePower_arttable2b, 14, 26, 0, mixColliderRect(-19, 0, 43, 36));
+export const stablePowerArtTable2 = doodad(n('stablePowerArtTable2'), sprites.stablePower_arttable2, 14, 27, 0, mixColliderRect(-19, 0, 43, 36));
+export const stablePowerArtTable2b = doodad(n('stablePowerArtTable2b'), sprites.stablePower_arttable2b, 14, 27, 0, mixColliderRect(-19, 0, 43, 36));
 export const stablePowerGenerator2 = doodad(n('stablePowerGenerator2'), sprites.stablePower2_generator2, 0, 76, 0, mixColliderRect(-12, -34, 108, 48));
 export const stablePowerGenerator2b = doodad(n('stablePowerGenerator2b'), sprites.stablePower2_generator2b, 0, 76, 0, mixColliderRect(-12, -34, 108, 48));
 export const stablePowerGeneratorGlass = doodad(n('stablePowerGeneratorGlass'), sprites.stablePower2_generatorGlass, -4, 11, 0, mixOrder(2));
@@ -7831,7 +7831,8 @@ export const stablePowerMainframe2 = doodad(n('stablePowerMainframe2'), sprites.
 export const stablePowerMainframeRed = registerMix(n('stablePowerMainframeRed'), mixAnimation(sprites.stablePower_mainframeRed, 6, 0, 41), mixOrder(1));
 export const stablePowerMainframeTerminal = registerMix(n('stablePowerMainframeTerminal'), mixAnimation(sprites.stablePower_mainframeTerminal, 6, 24, 20), mixOrder(1));
 export const stablePowerMainframe2Red = registerMix(n('stablePowerMainframe2Red'), mixAnimation(sprites.stablePower_mainframe2Red, 2, 8, 53), mixOrder(1));
-
+export const stablePowerMainframe2Red2 = registerMix(n('stablePowerMainframe2Red2'), mixAnimation(sprites.stablePower_mainframe2Red, 1, 8, 53), mixOrder(1));
+export const stablePowerMainframe2RedOffline = doodad(n('stablePowerMainframe2RedOffline'), sprites.stablePower_mainframe2RedOffline, 8, 53, 0, mixOrder(1));
 //wall shortcut functions
 const wallsideWidth = 23;
 //
