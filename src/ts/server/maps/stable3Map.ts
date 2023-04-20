@@ -4,7 +4,7 @@ import { ServerMap, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
 import { addSpawnPointIndicators, createDrinkingFountain, createKuler, createStableDoor, createVendingMachine, upscaleTiles } from './utils/mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
-import { TileType, MapType, MessageType } from '../../common/interfaces';
+import { TileType, MapType, MessageType, Action } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 //import { placeInColumn, placeInRow } from '../mapBuildings';
@@ -16,6 +16,7 @@ import { teleportTo } from '../playerUtils';
 import { vendingMachineTradeItems } from '../tradeItems';
 import { sayToAll } from '../chat';
 import { createCoolDownGive, createHoverVoid } from '../controllerUtils';
+import { SECOND } from '../../common/constants';
 //import { setEntityAnimation, stopMoving } from '../entityUtils';
 //import { stableDoorAlarmAnimation } from '../../common/entities';
 
@@ -63,33 +64,32 @@ export function createStable3Map(world: World): ServerMap {
 	const decontaminationArc = (x: number, y: number) => {
 		const alarm = entities.stableDoorAlarmDecontamination(x, y);
 		const spray = entities.stableDoorDecontaminationSpray(x, y);
-		let delay = 5;
-		add(entities.stableWallArcDecontamination(x, y));
 		const trigger: ServerEntity = entities.triggerDoor(x, y - 0.25);
-		let activated = false;
+		let triggered = false;
+
+		add(entities.stableWallArcDecontamination(x, y));
 		add(trigger);
 		add(alarm);
 
-		trigger.serverUpdate = delta => {
-			delay -= delta;
-			trigger.trigger = () => {
-				//stopMoving(client.pony, Date.now());
-				if (!activated) {
-					//if (delay < 0) {
-					setEntityAnimation(alarm, stableDoorAlarmAnimation.sDoorAon);
-					add(spray);
-					remove(trigger);
-					activated = true;
-					delay = 5;
-				}
-			};
-			if (activated && delay < 0) {
+		trigger.trigger = (_, _client) => {
+			// _client.actionParam(-1, Action.Freeze, true);
+			// setTimeout(() => {
+			// 	_client.actionParam(-1, Action.Freeze, false);
+			// }, SECOND);
+			if (triggered) return;
+			triggered = true;
+			setEntityAnimation(alarm, stableDoorAlarmAnimation.sDoorAon);
+			add(spray);
+			remove(trigger);
+
+			setTimeout(() => {
 				remove(spray);
 				add(trigger);
 				setEntityAnimation(alarm, stableDoorAlarmAnimation.sDoorAblank);
-				activated = false;
-			}
+				triggered = false;
+			}, SECOND * 5);
 		};
+
 		return trigger;
 	};
 
