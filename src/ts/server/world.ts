@@ -1032,11 +1032,10 @@ export class World {
 	}
 	accountUpdated(account: IAccount) {
 		const accountId = account._id.toString();
-		const client = findClientByAccountId(this, accountId);
+		const client = findClientByAccountId(this, accountId) || this.offlineClients.getClientByAccountId(accountId);
 
 		if (client) {
 			this.updateClientAccount(client, account);
-
 			for (const c of this.activeClients.clients) {
 				if (c.mod && c.selected === client.pony) {
 					pushUpdateEntityToClient(c, { entity: client.pony, flags: UpdateFlags.Options, options: { modInfo: getModInfo(client, c, this.freezeService) } });
@@ -1308,7 +1307,7 @@ export function findAllOnlineFriends(world: World, client: IClient) {
 }
 
 export function findClientByAccountId(world: World, accountId: string) {
-	return world.activeClients.getClientByAccountId(accountId) || world.offlineClients.getClientByAccountId(accountId);
+	return world.activeClients.getClientByAccountId(accountId);
 }
 
 export function findClientByCharacterId(world: World, characterId: string) {
