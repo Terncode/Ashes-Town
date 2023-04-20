@@ -249,7 +249,6 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.collider2x2(50.000, 31.125));
 	add(entities.collider2x2(50.000, 26.375));
 	add(entities.collider1x2(51.875, 26.375));
-	add(entities.collider1x2(43.188, 32.125));
 	add(entities.collider2x1(53.406, 30.042));
 	add(entities.collider2x1(47.625, 30.042));
 	add(entities.collider1x2(52.000, 31.125));
