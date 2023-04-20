@@ -1237,6 +1237,18 @@ export function createDrinkingFountain(x: number, y: number, type: 'right' | 'le
 	return fountain;
 }
 
+export function createKuler(x: number, y: number, add: (entity: ServerEntity) => ServerEntity) {
+	const kuler = add(entities.kuler(x, y));
+	kuler.interact = (_, client ) => {
+		const options = client.pony.options;
+		if (options && (!options.hold || options.hold === entities.emptyglassHeld.type)) {
+			holdItem(client.pony, entities.water2held.type);
+		}
+	};
+	setEntityName(kuler, 'Water dispenser');
+	return kuler;
+}
+
 export async function effectEntity(entity: ServerEntity, map: ServerMap, world: World, lifetime: number) {
 	world.addEntity(entity, map);
 	await delay(lifetime);

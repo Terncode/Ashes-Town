@@ -2,17 +2,15 @@ import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators, createDrinkingFountain, createVendingMachine } from './utils/mapUtils';
+import { addSpawnPointIndicators, createDrinkingFountain, createKuler, createVendingMachine } from './utils/mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { TileType, MapType, Holiday, ServerFlags, Season } from '../../common/interfaces';
 import { hasFlag } from '../../common/utils';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
-import { setEntityName } from '../entityUtils';
 import { createCoolDownGive, createHoverVoid, createSignWithText } from '../controllerUtils';
 import * as ctrl from '../controllers';
 import { vendingMachineTradeItems } from '../tradeItems';
-import { holdItem } from '../playerUtils';
 import { createWarp, createWarpFromPoint, createWarpToPoint, linkWarp, Warp, WarpFrom, WarpTo } from '../../common/warp';
 import { lStableElevator, lStableFloorName } from '../localization/langMaps';
 
@@ -210,19 +208,7 @@ export function createStableMap(world: World): ServerMap {
 		entities.vendingEmpty3,
 	], vendingMachineTradeItems);
 
-
-	function kuler(x: number, y: number) {
-		const kuler = entities.kuler(x, y) as ServerEntity;
-		kuler.interact = (_, client ) => {
-			const options = client.pony.options;
-			if (options && (!options.hold || options.hold === entities.emptyglassHeld.type)) {
-				holdItem(client.pony, entities.water2held.type);
-			}
-		};
-		setEntityName(kuler, 'Water dispenser');
-		return kuler;
-	}
-	add(kuler(30.78125, 21.71));
+	createKuler(30.78125, 21.71, add);
 
 	const ctrls = map.controllers;
 

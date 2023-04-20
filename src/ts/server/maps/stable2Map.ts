@@ -2,13 +2,11 @@ import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World } from '../world';
-import { addSpawnPointIndicators, createstableKitty, pickConfetti, createstableKittyXmas, createstableKittyHalloween, createStableDoor, createVendingMachine, createDrinkingFountain } from './utils/mapUtils';
+import { addSpawnPointIndicators, createstableKitty, pickConfetti, createstableKittyXmas, createstableKittyHalloween, createStableDoor, createVendingMachine, createDrinkingFountain, createKuler } from './utils/mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { TileType, MapType, ServerFlags, Holiday, Season } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import { createCoolDownGive, createHoverVoid, createSignWithText } from '../controllerUtils';
-import { holdItem } from '../playerUtils';
-import { setEntityName } from '../entityUtils';
 import * as entities from '../../common/entities';
 import * as ctrl from '../controllers';
 import { point, hasFlag } from '../../common/utils';
@@ -609,19 +607,8 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.sewersVoid(22.75, 79.75));
 
 
-	function kuler(x: number, y: number) {
-		const kuler = entities.kuler(x, y) as ServerEntity;
-		kuler.interact = (_, client ) => {
-			const options = client.pony.options;
-			if (options && (!options.hold || options.hold === entities.emptyglassHeld.type)) {
-				holdItem(client.pony, entities.water2held.type);
-			}
-		};
-		setEntityName(kuler, 'Water dispenser');
-		return kuler;
-	}
-	add(kuler(80.53125, 95.5));
-	add(kuler(63.5, 68.70833333333333));
+	createKuler(80.53125, 95.5, add);
+	createKuler(63.5, 68.70833333333333, add);
 
 
 	createDrinkingFountain(34.53125, 92.33333333333334, 'left', add);

@@ -2,7 +2,7 @@ import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { ServerMap, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators, createDrinkingFountain, createStableDoor, createVendingMachine, upscaleTiles } from './utils/mapUtils';
+import { addSpawnPointIndicators, createDrinkingFountain, createKuler, createStableDoor, createVendingMachine, upscaleTiles } from './utils/mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { TileType, MapType, MessageType } from '../../common/interfaces';
 import { rect } from '../../common/rect';
@@ -10,9 +10,9 @@ import * as entities from '../../common/entities';
 //import { placeInColumn, placeInRow } from '../mapBuildings';
 import * as ctrl from '../controllers';
 import { deserializeTiles } from '../../common/compress';
-import { setEntityAnimation, setEntityName } from '../entityUtils';
+import { setEntityAnimation, } from '../entityUtils';
 import { stableDoorAlarmAnimation, stableDoorAnimation } from '../../common/entities';
-import { holdItem, teleportTo } from '../playerUtils';
+import { teleportTo } from '../playerUtils';
 import { vendingMachineTradeItems } from '../tradeItems';
 import { sayToAll } from '../chat';
 import { createCoolDownGive, createHoverVoid } from '../controllerUtils';
@@ -233,19 +233,8 @@ export function createStable3Map(world: World): ServerMap {
 	createDrinkingFountain(36.28125, 57.5, 'right', add);
 	createDrinkingFountain(18.28125, 57, 'right', add);
 
-	function kuler(x: number, y: number) {
-		const kuler = entities.kuler(x, y) as ServerEntity;
-		kuler.interact = (_, client ) => {
-			const options = client.pony.options;
-			if (options && (!options.hold || options.hold === entities.emptyglassHeld.type)) {
-				holdItem(client.pony, entities.water2held.type);
-			}
-		};
-		setEntityName(kuler, 'Water dispenser');
-		return kuler;
-	}
-	add(kuler(34.4375, 29.75));
-	add(kuler(51.5, 40));
+	createKuler(34.4375, 29.75, add);
+	createKuler(51.5, 40, add);
 
 	add(entities.collider1x1NE(47.969, 31.000));
 	add(entities.collider1x1NE(48.969, 32.000));
