@@ -189,7 +189,7 @@ export function createStable3Map(world: World): ServerMap {
 
 	add(entities.mug1(28.25, 19.083333333333332)).interact = createCoolDownGive(entities.mug1.type);
 	add(entities.mug1Tall1(91.3125, 47.875)).interact = createCoolDownGive(entities.mug1.type);
-	add(entities.mug1Tall1(52.15625, 91.54166666666667)).interact = createCoolDownGive(entities.mug1.type);
+	add(entities.mug1Tall2(52.15625, 90.58333333333333)).interact = createCoolDownGive(entities.mug1.type);
 	add(entities.stableLibraryBookOpen3(26.6875, 29.625)).interact = createCoolDownGive(entities.bookHeldBlue.type);
 	add(entities.stableLibraryBook1Tall(87.59375, 45.791666666666664)).interact = createCoolDownGive(entities.bookHeldPurple.type);
 	add(entities.stableLibraryBookPile2(52.53125, 89.625)).interact = createCoolDownGive(entities.bookHeldBlue.type);

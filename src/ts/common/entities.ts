@@ -7806,7 +7806,7 @@ export const stablePowerGeneratorMonitorB = doodad(n('stablePowerGeneratorMonito
 	collider(-18, 6, 54, 10),
 ));
 export const stablePowerGeneratorMonitorScan = registerMix(n('stablePowerGeneratorMonitorScan'),
-	mixAnimation(sprites.stablePower2_monitorScan, 6, 3, 39), mixOrder(2));
+	mixAnimation(sprites.stablePower2_monitorScan, 6, 4, 40), mixOrder(2));
 
 export const stablePowerGenerator1 = doodad(n('stablePowerGenerator1'), sprites.stablePower_generator1, 48, 80, 0,
 	mixColliders(
