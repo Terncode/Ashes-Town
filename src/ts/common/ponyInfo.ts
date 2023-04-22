@@ -72,7 +72,7 @@ export function createDefaultPony(): PonyInfo {
 export function createBasePony(): PonyInfo {
 	return syncLockedPonyInfo({
 		head: spriteSet(0, true, 'ff0000', ['800000', '32cd32', 'da70d6', 'dc143c', '7fffd4']),
-		extraFaceMarkings: spriteSet(0, true, 'ffffff00', ['800000', '32cd32', 'da70d6', 'dc143c', '7fffd4', 'ffff00', '0000ff']),
+		extraFaceMarkings: spriteSet(0, true, 'ffffffff', ['800000', '32cd32', 'da70d6', 'dc143c', '7fffd4', 'ffff00', '0000ff']),
 		nose: spriteSet(0, true, 'ff0000', ['800000', '32cd32', 'da70d6', 'dc143c', '7fffd4']),
 		ears: spriteSet(0, true, 'ff0000'),
 		horn: spriteSet(0, true, 'ff0000'),
@@ -262,7 +262,7 @@ function getOutlineOf2<T>(set: SpriteSet<T> | undefined, defaultColor: T): T | u
 }
 
 function syncLockedBasePonyInfo<T>(
-	info: PonyInfoGeneric<T>, fillToOutline: FillToOutline<T>, defaultColor: T, transparentColor: T
+	info: PonyInfoGeneric<T>, fillToOutline: FillToOutline<T>, defaultColor: T
 ): PonyInfoGeneric<T> {
 	const customOutlines = !!info.customOutlines;
 
@@ -289,7 +289,7 @@ function syncLockedBasePonyInfo<T>(
 	}
 
 	syncLockedSpriteSet<T>(info.head, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
-	syncLockedSpriteSet<T>(info.extraFaceMarkings, customOutlines, fillToOutline, transparentColor, transparentColor);
+	syncLockedSpriteSet<T>(info.extraFaceMarkings, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
 	syncLockedSpriteSet<T>(info.nose, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
 	syncLockedSpriteSet<T>(info.ears, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
 	syncLockedSpriteSet<T>(info.horn, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
@@ -395,7 +395,7 @@ function syncLockedBasePonyInfo<T>(
 export function syncLockedPonyInfo(info: PonyInfo): PonyInfo {
 	const darkenLocked = !!info.freeOutlines && !!info.darkenLockedOutlines;
 	const fillToOutlineAlphaFunc = darkenLocked ? fillToOutlineWithDarkenAlpha : fillToOutlineAlpha;
-	return syncLockedBasePonyInfo<string>(info, fillToOutlineAlphaFunc, '000000', 'ffffff00');
+	return syncLockedBasePonyInfo<string>(info, fillToOutlineAlphaFunc, '000000');
 }
 
 function fillToOutlineSafe(color: number | undefined) {
@@ -409,7 +409,7 @@ function fillToOutlineSafeWithDarken(color: number | undefined) {
 export function syncLockedPonyInfoNumber(info: PonyInfoNumber): PonyInfoNumber {
 	const darkenLocked = !!info.freeOutlines && !!info.darkenLockedOutlines;
 	const fillToOutlineFunc = darkenLocked ? fillToOutlineSafeWithDarken : fillToOutlineSafe;
-	return syncLockedBasePonyInfo<number>(info, fillToOutlineFunc, BLACK, TRANSPARENT);
+	return syncLockedBasePonyInfo<number>(info, fillToOutlineFunc, BLACK);
 }
 
 // PalettePonyInfo
