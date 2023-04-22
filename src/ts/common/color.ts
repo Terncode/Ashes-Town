@@ -226,8 +226,8 @@ function toHex(value: number, length: number): string {
 	return value.toString(16).padStart(length, '0');
 }
 
-export function colorToHexRGB(color: number) {
-	return toHex(color >>> 8, 6);
+export function colorToHexRGB(color: number, parseAlpha = false) {
+	return parseAlpha ? toHex(color >>> 32, 8) : toHex(color >>> 8, 6);
 }
 
 export function colorToFloatArray(color: number): Float32Array {
@@ -275,7 +275,7 @@ export function colorFromHSVAObject({ h, s, v, a }: HSVA) {
 }
 
 // parse
-
+// Fast does not parse alpha channel
 export function parseColorFast(str: string): number {
 	if (!isString(str))
 		return TRANSPARENT;

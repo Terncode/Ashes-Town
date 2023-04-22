@@ -1007,7 +1007,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		shouldDrawMouthAfterGun = false;
 	}
 
-	drawHead(batch, info, 0, 0, headSprite, headFrame, headAnimationProperties, state, options,
+	drawHead(batch, info, 0, 0, headSprite, headSprite, headFrame, headAnimationProperties, state, options,
 		headFlip, maneOffsetY, extraX, extraY, inFront, !hasGun || !shouldDrawMouthAfterGun);
 	//drawSet(batch, sprites.headAccessories, info.headAccessory, hatOffset.x, hatOffset.y + hatOffsetY, WHITE);
 
@@ -1092,7 +1092,7 @@ function legsRearArmor(options: DrawPonyOptions, batch: PaletteSpriteBatch, fram
 
 
 export function drawHead(
-	batch: Batch, info: Info, x: number, y: number, headSprites: ColorExtraSets, headFrame: HeadAnimationFrame,
+	batch: Batch, info: Info, x: number, y: number, headSprites: ColorExtraSets, markings: ColorExtraSets | undefined, headFrame: HeadAnimationFrame,
 	animationProperties: HeadAnimationProperties, { blinkFrame, expression, holding, blushColor, drawFaceExtra }: State,
 	options: Options, flip: boolean, maneOffsetY: number, extraX: number, extraY: number, inFront: boolean, shouldDrawMouth = true
 ) {
@@ -1100,6 +1100,10 @@ export function drawHead(
 	if (draw(options, NoDraw.Body)) {
 		if (draw(options, NoDraw.Head)) {
 			drawSet(batch, headSprites, info.head, x, y, WHITE);
+		}
+		const hasExtraFaceMarkings = info.hasExtraFaceMarkings;
+		if ((draw(options, NoDraw.Head)) && hasExtraFaceMarkings) {
+			drawSet(batch, markings, info.extraFaceMarkings, x, y, WHITE);
 		}
 
 		let eyeLeftBase = -1;

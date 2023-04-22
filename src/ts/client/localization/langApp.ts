@@ -513,7 +513,13 @@ export const lCharSameSleeves = DefinedLocalization.define({
 	default: 'Use the same sleeves',
 	ru: 'Исп. одинаковые рукава',
 });
-export const lCharNoFly = DefinedLocalization.define({
+
+export const charExtraPattern = DefinedLocalization.define({
+	default: 'Extra pattern',
+	ru: 'Дополнительный окрас',
+});
+
+export const charNoFly = DefinedLocalization.define({
 	default: 'This wing combination doesn\'t allow you to fly',
 	ru: 'Эта комбинация крыльев не позволит вам летать',
 });

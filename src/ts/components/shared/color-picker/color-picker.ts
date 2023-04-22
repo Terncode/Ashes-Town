@@ -1,7 +1,9 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { clamp } from '../../../common/utils';
-import { parseColorFast, colorToCSS, colorFromHSVA, colorToHSVA, colorToHexRGB } from '../../../common/color';
 import { AgDragEvent } from '../directives/agDrag';
+import { colorFromHSVA, colorNames, colorToCSS, colorToHexRGB, colorToHSVA, getAlpha, parseColor, parseColorFast } from '../../../common/color';
+
+
 import { faChevronDown } from '../../../client/icons';
 
 const SIZE = 175;
@@ -20,11 +22,14 @@ export class ColorPicker {
 	@Input() indicatorColor = '';
 	@Input() label?: string = undefined;
 	@Input() labelledBy?: string = undefined;
+	@Input() allowTransparent?: boolean = false;
 	@Output() colorChange = new EventEmitter<string>();
 	s = 0;
 	v = 0;
 	h = 0;
+	t = 0;
 	private lastColor = '';
+	private hexNoTransparent = 'ffffff';
 	private closeHandler = () => this.close();
 	get inputColor() {
 		return this.isDisabled && this.disabledColor ? this.disabledColor : this.color;
@@ -35,23 +40,30 @@ export class ColorPicker {
 		}
 	}
 	get bg() {
-		return colorToCSS(parseColorFast(this.inputColor));
+		return colorToCSS(this.allowTransparent ? parseColor(this.inputColor) : parseColorFast(this.inputColor));
 	}
 	get svLeft() {
-		this.updateHsv();
+		this.updateRenderer();
 		return this.s * 100;
 	}
 	get svTop() {
-		this.updateHsv();
+		this.updateRenderer();
 		return (1 - this.v) * 100;
 	}
 	get hueTop() {
-		this.updateHsv();
+		this.updateRenderer();
 		return this.h * 100 / 360;
 	}
 	get hue() {
-		this.updateHsv();
+		this.updateRenderer();
 		return colorToCSS(colorFromHSVA(this.h, 1, 1, 1));
+	}
+	get transparent() {
+		this.updateRenderer();
+		return 100 - (this.t * 100);
+	}
+	get transparentGradient() {
+		return `linear-gradient(#${this.hexNoTransparent}, transparent)`;
 	}
 	focus(e: Event) {
 		this.isOpen = true;
@@ -60,7 +72,7 @@ export class ColorPicker {
 	dragSV({ event, x, y }: AgDragEvent) {
 		event.preventDefault();
 
-		this.updateHsv();
+		this.updateRenderer();
 		this.s = clamp(x / SIZE, 0, 1);
 		this.v = 1 - clamp(y / SIZE, 0, 1);
 		this.updateColor();
@@ -68,31 +80,50 @@ export class ColorPicker {
 	dragHue({ event, y }: AgDragEvent) {
 		event.preventDefault();
 
-		this.updateHsv();
+		this.updateRenderer();
 		this.h = clamp(360 * y / SIZE, 0, 360);
 		this.updateColor();
 	}
-	updateHsv() {
+	dragTran({ event, y }: AgDragEvent) {
+		event.preventDefault();
+
+		this.updateRenderer();
+		this.t = 1 - clamp(y / SIZE, 0, 1);
+		this.updateColor(true);
+	}
+	updateRenderer() {
 		if (this.lastColor !== this.color) {
-			const { h, s, v } = colorToHSVA(parseColorFast(this.color), this.h);
+			const parsedColor = this.allowTransparent ? parseColor(this.color) : parseColorFast(this.color);
+			const { h, s, v } = colorToHSVA(parsedColor, this.h);
 			this.h = h;
 			this.s = s;
 			this.v = v;
+			if (this.allowTransparent) {
+				this.t = getAlpha(parsedColor) / 255;
+				this.hexNoTransparent = colorToHexRGB(parseColor(this.color));
+			}
 			this.lastColor = this.color;
 		}
 	}
-	updateColor() {
-		const color = colorToHexRGB(colorFromHSVA(this.h, this.s, this.v, 1));
-		const changed = this.color !== color;
+	updateColor(changed = false) {
+		const colorHSVA = colorFromHSVA(this.h, this.s, this.v, this.allowTransparent ? this.t : 1);
+		const color = colorToHexRGB(colorHSVA, this.allowTransparent);
+		changed = changed || this.color !== color;
 		this.lastColor = this.color = color;
-
+		if(this.allowTransparent) {
+			this.hexNoTransparent = colorToHexRGB(colorHSVA, false);
+		}
 		if (changed) {
-			this.colorChange.emit(color);
+			this.colorChange.emit(this.color);
 		}
 	}
 	inputChanged(value: string) {
 		this.color = value;
-		this.colorChange.emit(this.color);
+		let color = this.color;
+		if (this.color.length >= 6 && this.color.length <= 8  && !this.allowTransparent && !colorNames[color]) {
+			color = colorToHexRGB(parseColorFast(this.color));
+		}
+		this.colorChange.emit(color);
 	}
 	stopEvent(e: Event) {
 		e.stopPropagation();

@@ -36,7 +36,8 @@ div(*ngIf="showColorPickers")
 	div(*ngFor="let c of exampleFills; let i = index")
 		fill-outline(
 			*ngIf="patternColors > i"
-			label="{{getLang(lang.lCharColor)}} {{i + 1}}"
+			label="{{getLang(lang.charColor)}} {{i + 1}}"
+			[allowTransparent]="allowTransparent"
 			[base]="i === 0 ? base : set.fills[0]"
 			[nonLockable]="i === 0 && nonLockable"
 			[outlineHidden]="isOutlineHidden"

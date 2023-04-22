@@ -7,7 +7,7 @@
 	.col-8
 		color-picker(
 			[(color)]="fill" (colorChange)="onFillChange($event)" [isDisabled]="locked" [label]="label || 'Color'"
-			[indicatorColor]="indicatorColor")
+			[indicatorColor]="indicatorColor" [allowTransparent]="allowTransparent")
 
 .row.form-group(*ngIf="!outlineHidden")
 	.col-4.col-sm-3.col-lock-box
@@ -18,7 +18,7 @@
 	.col-8.col-sm-4
 		color-picker(
 			[(color)]="fill" (colorChange)="onFillChange($event)" [isDisabled]="locked" [label]="label + ' fill'"
-			[indicatorColor]="indicatorColor")
+			[indicatorColor]="indicatorColor" [allowTransparent]="allowTransparent")
 	.col-4.col-sm-1.col-outline
 		check-box.lock-box(
 			[(checked)]="outlineLocked" (checkedChange)="onOutlineLockedChange($event)" [icon]="lockIcon"
@@ -26,4 +26,4 @@
 	.col-8.col-sm-4.col-outline
 		color-picker(
 			[(color)]="outline" (colorChange)="onOutlineChange($event)" [isDisabled]="outlineLocked"
-			[label]="label + ' outline'" [indicatorColor]="indicatorColor")
+			[label]="label + ' outline'" [indicatorColor]="indicatorColor" [allowTransparent]="allowTransparent")

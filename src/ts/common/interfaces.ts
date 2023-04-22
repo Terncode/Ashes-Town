@@ -1876,6 +1876,7 @@ export interface SpriteSet<T> extends SpriteSetBase {
 export interface PonyInfoBase<T, SET> {
 	//body: SET | undefined;
 	head: SET | undefined;
+	extraFaceMarkings: SET | undefined;
 	nose: SET | undefined;
 	ears: SET | undefined;
 	horn: SET | undefined;
@@ -1955,6 +1956,7 @@ export interface PonyInfoBase<T, SET> {
 	eyelashColor: T | undefined;
 	eyelashColorLeft: T | undefined;
 	faceAccAboveMask: boolean | undefined;
+	hasExtraFaceMarkings: boolean | undefined;
 
 	fangs: number | undefined;
 	muzzle: number | undefined;

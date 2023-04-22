@@ -992,8 +992,8 @@ export const head1 = [
 	undefined,
 	[[${head1Indices.join(', ')}].map(i => head[1]![0]![i])],
 ];
-	`;
 
+	`;
 	fs.writeFileSync(dest, ts.replace(/\r\n/g, '\n').replace(/\n/g, '\r\n'), 'utf8');
 }
 
