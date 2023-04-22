@@ -7,7 +7,7 @@ import {
 import { toInt, array, includes, att } from './utils';
 import { CM_SIZE } from './constants';
 import { parseColorFast, colorToHexRGB, darkenForOutline, parseColor } from './color';
-import { BLACK, fillToOutline, fillToOutlineColor, WHITE, TRANSPARENT, fillToOutlineWithDarken } from './colors';
+import { BLACK, fillToOutline, fillToOutlineColor, WHITE, TRANSPARENT, fillToOutlineWithDarkenAlpha, fillToOutlineAlpha } from './colors';
 import {
 	mergedManes, mergedBackManes, mergedFacialHair, mergedMasks, mergedEarAccessories, mergedChestAccessories,
 	SLEEVED_ACCESSORIES, mergedBackAccessories, mergedExtraAccessories, mergedHeadAccessories, mergedBodyExtras, SLEEVED_BACK_ACCESSORIES, BATTLE_SADDLE
@@ -394,8 +394,8 @@ function syncLockedBasePonyInfo<T>(
 
 export function syncLockedPonyInfo(info: PonyInfo): PonyInfo {
 	const darkenLocked = !!info.freeOutlines && !!info.darkenLockedOutlines;
-	const fillToOutlineFunc = darkenLocked ? fillToOutlineWithDarken : fillToOutline;
-	return syncLockedBasePonyInfo<string>(info, fillToOutlineFunc, '000000', 'ffffff00');
+	const fillToOutlineAlphaFunc = darkenLocked ? fillToOutlineWithDarkenAlpha : fillToOutlineAlpha;
+	return syncLockedBasePonyInfo<string>(info, fillToOutlineAlphaFunc, '000000', 'ffffff00');
 }
 
 function fillToOutlineSafe(color: number | undefined) {

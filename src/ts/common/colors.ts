@@ -1,5 +1,5 @@
 import { MessageType, Season, TileType } from './interfaces';
-import { colorFromHSVA, colorToHexRGB, parseColorFast, colorToHSVA, withAlphaFloat, darkenForOutline } from './color';
+import { colorFromHSVA, colorToHexRGB, parseColorFast, colorToHSVA, withAlphaFloat, darkenForOutline, parseColor } from './color';
 import { invalidEnum, invalidEnumReturn } from './utils';
 
 // basic
@@ -137,6 +137,14 @@ export function fillToOutline(color: string | undefined): string | undefined {
 
 export function fillToOutlineWithDarken(color: string | undefined): string | undefined {
 	return color ? colorToHexRGB(darkenForOutline(fillToOutlineColor(parseColorFast(color)))) : undefined;
+}
+
+export function fillToOutlineAlpha(color: string | undefined): string | undefined {
+	return color ? colorToHexRGB(fillToOutlineColor(parseColor(color)), true) : undefined;
+}
+
+export function fillToOutlineWithDarkenAlpha(color: string | undefined): string | undefined {
+	return color ? colorToHexRGB(darkenForOutline(fillToOutlineColor(parseColor(color))), true) : undefined;
 }
 
 export function fillToOutlineColor(color: number): number {
