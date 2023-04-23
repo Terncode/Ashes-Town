@@ -76,11 +76,14 @@ export class AdminChatLog implements OnDestroy, OnInit {
 	ngOnDestroy() {
 		this.close();
 	}
-	show(date?: ChatDate) {
+	show(account?: Account, date?: ChatDate) {
 		this.search = undefined;
+		//this.account = account;
 		this.date = date || this.today;
 		this.open = true;
-		//this.accounts = [];
+		if (account) {
+			this.accounts = [account];
+		}
 		this.refresh();
 	}
 	add(account: Account) {
@@ -168,7 +171,7 @@ export class AdminChatLog implements OnDestroy, OnInit {
 		this.exportTotal = totalDays;
 		this.exported = 0;
 		fetchingLog = true;
-		let accounts: string[] =  [];
+		let accounts: string[] = [];
 		if (this.accounts.length) {
 			accounts = this.accounts.map(a => a._id);
 		}
@@ -179,7 +182,7 @@ export class AdminChatLog implements OnDestroy, OnInit {
 				raw: string;
 				html: HTMLElement[];
 			} = {raw: '', html: []};
-			if (this.account) {
+			if (accounts.length) {
 				result = await this.model.accountsFormattedChat(accounts, this.search, isoDate);
 			} else if (this.search) {
 				result = await this.model.searchFormattedChat(this.search, isoDate);
