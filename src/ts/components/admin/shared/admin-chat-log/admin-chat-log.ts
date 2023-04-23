@@ -20,7 +20,7 @@ let fetchingLog = false;
 	styleUrls: ['admin-chat-log.scss'],
 })
 export class AdminChatLog implements OnDestroy, OnInit {
-	@Input() account!: Account;
+	private _account!: Account;
 	readonly searchIcon = faSearch;
 	readonly spinnerIcon = faSpinner;
 	readonly syncIcon = faSync;
@@ -59,6 +59,17 @@ export class AdminChatLog implements OnDestroy, OnInit {
 			pushUniq(this.accounts, this.account);
 			//this.show();
 		}
+	}
+	@Input() set account(value) {
+		const theSame = this._account === value || (value && this._account && value._id === this._account._id);
+		this._account = value;
+
+		if (!theSame) {
+			this.show(value);
+		}
+	}
+	get account() {
+		return this._account;
 	}
 	get autoRefresh() {
 		return !!this.refreshInterval;
