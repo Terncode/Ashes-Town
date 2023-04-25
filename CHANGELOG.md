@@ -25,7 +25,7 @@
 - Removed some April Fools related changes
 - Optimized client load time
 
-#### v1.23.6 04-02-2023
+#### v1.23.7 04-01-2023
 - NPCs are trying new things in life
 - Slightly expanded main map
 - Slightly expanded Saloon
