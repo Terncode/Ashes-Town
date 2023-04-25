@@ -1,3 +1,47 @@
+#### v1.24.0 04-25-2023
+- Summer
+- Stable elevator to floor 3 has been repaired
+- Added option to add a second layer of face markings
+- Added 4 new manes
+- Added 4 new back manes
+- Added 1 new tail
+- Added skull emoji
+- Added dynamic HUD option
+- Added open-wings function to changeling wings
+- Improved leather jacket body accessory, added 1 new pattern
+- Improved dreadlocks manes, added 2 new patterns
+- Improved some open-wings animations
+- Improved some other character and world sprites
+- Improved Stable drinking fountains interaction 
+- Improved russian localization
+- Updated About/Contributors pages
+- Increased max stack of cookies from 1 to 16
+- Slightly increased festive knife spear damage
+- Fixed some character sprite errors
+- Fixed UI issues with inventory hotbar
+- Fixed smooth camera misbehaving in some cases
+- Fix incorrect chatlog timestamps in some cases
+- Fixed map errors
+- Removed some April Fools related changes
+- Optimized client load time
+
+#### v1.23.6 04-02-2023
+- NPCs are trying new things in life
+- Slightly expanded main map
+- Slightly expanded Saloon
+- Added Boosty rewards integration
+- Added Discord rewards integration
+- Add ability to open wings on ground
+- Added smooth camera setting
+- Added more russian localization
+- Improved head accessory offsets
+- Improved some emojis
+- Improved some sprites
+- Fixed problems with double-tap-to-look
+- Fixed problems with character imports
+- Fixed snow and blizzard missing from party weather command tips
+- Fixed map errors
+
 #### v1.23.6 01-02-2023
 - Sent event NPCs to gym, they are now STRONGer
 - Improved inventory items rendering
@@ -178,6 +222,16 @@
 - Fixed bowls that were supposed to be grey being blue
 - Fixed being able to clip through some houses
 - Fixed map errors
+
+#### v1.4.22 04-01-2022
+- Added tank ponies
+- Added RTX support
+- Added elastic camera
+- Added 6 more languages
+- Added free caps button to Main page
+- Added spawn sound
+- Added tank vibrations
+- Removed Shadow pony 
 
 #### v1.22.0 03-05-2022
 - Spring time!
