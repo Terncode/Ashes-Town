@@ -988,8 +988,8 @@ export const lanternOnTable = registerMix(n('lantern-on-table'),
 	mixLight(0x916a32ff, 0, 0, 384, 288));
 
 export const lanternOnStatue = registerMix(n('lantern-on-statue'),
-	mixAnimation(sprites.lantern, 12, 4, 56, { lightSprite: lanternLightSprite }),
-	mixLight(0x916a32ff, 0, 33, 384, 288), mixOrder(2));
+	mixAnimation(sprites.lantern, 12, 4, 35, { lightSprite: lanternLightSprite }),
+	mixLight(0x916a32ff, 0, 0, 384, 288), mixOrder(2));
 
 //House decor
 export const blood = decalOffset(n('blood'), sprites.housedecor_blood, 27, 0);
@@ -1030,32 +1030,20 @@ export const shutters2 = doodad(n('shutters2'), sprites.misc5_shutters2, 13, 57,
 const neonLight = WHITE;
 const mixNeonLight = mixLight(neonLight, 0, 0, 500, 300);
 
+//used in shelter
 export const neon1 = registerMix(n('neon-1'),
 	mixDraw(sprites.neon_1, 14, 72),
 	mixLightSprite(sprites.light_neon_1, WHITE, 13, 71),
 	mixNeonLight);
-
-export const neon1Stable = registerMix(n('neon1Stable'),
-	mixDraw(sprites.neon_1, 14, 69),
-	mixLightSprite(sprites.light_neon_1, WHITE, 13, 68),
-	mixNeonLight, mixOrder(2));
-
 export const neon2 = registerMix(n('neon-2'),
 	mixDraw(sprites.neon_2, 30, 108),
 	mixLightSprite(sprites.light_neon_2_3, WHITE, 29, 107),
 	mixNeonLight);
-
 export const neon3 = registerMix(n('neon-3'),
 	mixDraw(sprites.neon_3, -30, 108),
 	mixLightSprite(sprites.light_neon_2_3, WHITE, -31, 107),
 	mixNeonLight);
 
-export const neonOff = registerMix(n('neonOff'),
-	mixDraw(sprites.neon_off, 14, 72));
-export const neonOff3 = registerMix(n('neonOff3'),
-	mixDraw(sprites.neon_off2, -30, 78));
-export const neonOff2 = registerMix(n('neonOff2'),
-	mixDraw(sprites.neon_off3, 30, 78));
 
 export const neonRusty1 = registerMix(n('neonRusty1'),
 	mixDraw(sprites.neon_rusty1, 0, 63),
@@ -1079,22 +1067,30 @@ export const neonRusty3off = registerMix(n('neonRusty3off'),
 
 export const neonStable1 = registerMix(n('neonStable1'),
 	mixDraw(sprites.neon_stable1, -2, 68),
-	mixLightSprite(sprites.rusty1_light, WHITE, -2, 68),
+	mixLightSprite(sprites.stable1_light, WHITE, -2, 68),
 	mixLight(WHITE, -16, -25, 500, 500), mixOrder(2));
 export const neonStable1Tall = registerMix(n('neonStable1Tall'),
 	mixDraw(sprites.neon_stable1, -2, 68+31),
-	mixLightSprite(sprites.rusty1_light, WHITE, -2, 68+31),
+	mixLightSprite(sprites.stable1_light, WHITE, -2, 68+31),
 	mixLight(WHITE, -16, -25, 500, 500), mixOrder(2));
 //	mixLight(WHITE, -16, -25, 500, 500), mixOrder(4)); // master
 
 export const neonStable2 = registerMix(n('neonStable2'),
 	mixDraw(sprites.neon_stable2, 3, 81),
-	mixLightSprite(sprites.rusty2_light, WHITE, 3, 80),
+	mixLightSprite(sprites.stable2_light, WHITE, 3, 81),
 	mixLight(WHITE, -40, 0, 300, 500), mixOrder(1));
 export const neonStable3 = registerMix(n('neonStable3'),
 	mixDraw(sprites.neon_stable3, 2, 81),
-	mixLightSprite(sprites.rusty3_light, WHITE, 2, 80),
+	mixLightSprite(sprites.stable3_light, WHITE, 2, 81),
 	mixLight(WHITE, 40, 0, 300, 500), mixOrder(1));
+
+export const neonStable1Off = registerMix(n('neonStable1Off'),
+	mixDraw(sprites.neon_stable1, -2, 68), mixOrder(2));
+export const neonStable2Off = registerMix(n('neonStable2Off'),
+	mixDraw(sprites.neon_stable2, 3, 81), mixOrder(1));
+export const neonStable3Off = registerMix(n('neonStable3Off'),
+	mixDraw(sprites.neon_stable3, 2, 81), mixOrder(1));
+
 export const neonStableNone = registerMix(n('neonStableNone'),
 	mixLight(WHITE, 0, -25, 500, 500));
 export const neonStableNoneLibrary = registerMix(n('neonStableNoneLibrary'),
@@ -1102,11 +1098,11 @@ export const neonStableNoneLibrary = registerMix(n('neonStableNoneLibrary'),
 
 export const neonStable2Tempo = registerMix(n('neonStable2Tempo'),
 	mixDraw(sprites.neon_stable2, 3, 93),
-	mixLightSprite(sprites.rusty2_light, WHITE, 3, 92),
+	mixLightSprite(sprites.stable2_light, WHITE, 3, 92),
 	mixLight(WHITE, -40, 0, 300, 500), mixOrder(1));
 export const neonStable3Tempo = registerMix(n('neonStable3Tempo'),
 	mixDraw(sprites.neon_stable3, 2, 93),
-	mixLightSprite(sprites.rusty3_light, WHITE, 2, 92),
+	mixLightSprite(sprites.stable3_light, WHITE, 2, 92),
 	mixLight(WHITE, 40, 0, 300, 500), mixOrder(1));
 
 export const basket = doodad(n('egg-basket-1'), sprites.egg_basket_1, 6, 13, 0, mixColliderRect(-5, -5, 11, 6));
@@ -1645,9 +1641,11 @@ export const medicalCabinet = doodad(n('medical-cabinet'), sprites.cabinet_medic
 export const cabinetoffice1tall = doodad(n('cabinetoffice1tall'), sprites.locker_cabinet1, 10, 44, 0, mixColliderRect(-9, 2, 19, 10));
 
 export const table1metal = doodad(n('table-1-metal'), sprites.table_1metal, 14, 9, 0, mixColliderRect(-18, 4, 37, 23));
+export const table1metalDouble = doodad(n('table1metalDouble'), sprites.table_1metalDouble, 25, 9, 0, mixColliderRect(-29, 4, 58, 23));
 export const table2metal = doodad(n('table-2-metal'), sprites.table_2metal, 24, 10, 0, mixColliderRect(-27, 0, 56, 49));
 
 export const table1metalstableonly = doodad(n('table-1-metalstableonly'), sprites.table_1metal, 0, 25, 0, mixColliderRect(-4, -9, 37, 23));
+export const table1metalstableonlyDouble = doodad(n('table1metalstableonlyDouble'), sprites.table_1metalDouble, 25, 25, 0, mixColliderRect(-29, -9, 58, 23));
 
 export const locker1metal = doodad(n('locker1metal'), sprites.locker_1, 10, 60, 0, mixColliderRect(-9, -9, 19, 10));
 export const locker2metal = doodad(n('locker2metal'), sprites.locker_2, 10, 60, 0, mixColliderRect(-9, -9, 19, 10));
@@ -3890,6 +3888,9 @@ export const stableWallShadowSmall = doodad(n('stableWallShadowSmall'), sprites.
 export const ventFanOn = registerMix(n('vent-fan-on'),
 	mixAnimation(sprites.stable_vent_fan_on, 5, 12, 65),
 	mixFlags(EntityFlags.StaticY), mixOrder(1));
+export const ventFanOnGarden = registerMix(n('ventFanOnGarden'),
+	mixAnimation(sprites.stable_vent_fan_on, 5, 12, 96),
+	mixFlags(EntityFlags.StaticY), mixOrder(1));
 
 export const ventFanOff = doodad(n('vent-fan-off'), sprites.stableExtras_ventFanOff, 12, 65, 0,
 	mixFlags(EntityFlags.StaticY), mixOrder(1));
@@ -4033,9 +4034,10 @@ export const posterWoodenboardTall = doodad(n('poster-woodenboard-Tall'), sprite
 	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough),
 	mixCover(-18, -44, 0, 0), mixOrder(1));
 
-export const posterWoodenboardTallSecurity = doodad(n('poster-woodenboard-Tall-Security'), sprites.poster_woodenboard, 18, 47, 0,
+export const posterWoodenboardTallSecurity = doodad(n('poster-woodenboard-Tall-Security'), sprites.poster_woodenboard, 18, 52, 0,
 	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough),
-	mixCover(-22, -57, 0, 0));
+	mixCover(-22, -57, 0, 0), mixOrder(1));
+export const posterWoodenboardTallSecurityNoCover = doodad(n('posterWoodenboardTallSecurityNoCoverNoCover'), sprites.poster_woodenboard, 18, 52, 0, mixOrder(1));
 
 export const posterholder = doodad(n('posterholder'), sprites.misc3_posterholder, 22, 68, 0,
 	mixLightSprite(sprites.posterholder, WHITE, 5, 63), mixOrder(2), mixLight(0xffffff20, 0, 40, 109, 107));
@@ -5558,37 +5560,37 @@ export const pooltable = doodad(n('pooltable'), sprites.pooltable_pool, 60, 13, 
 //statues
 export const statueluna = registerMix(n('statueluna'),
 	mixDrawSeasonal({
-		summer: { sprite: sprites.statueluna_statueluna, dx: 36, dy: 110, palette: 0 },
-		winter: { sprite: sprites.statueluna_statueluna, dx: 36, dy: 110, palette: 1 },
+		summer: { sprite: sprites.statueluna_statueluna, dx: 65, dy: 118, palette: 0 },
+		winter: { sprite: sprites.statueluna_statueluna, dx: 65, dy: 118, palette: 1 },
 	}),
-	mixColliderRect(-27, -19, 58, 32, true), mixFlags(EntityFlags.StaticY));
+	mixColliderRounded(-27, -19, 58, 32, 1, true), mixFlags(EntityFlags.StaticY));
 
 
 export const statuelunapieces1 = registerMix(n('statuelunapieces1'),
 	mixDrawSeasonal({
-		summer: { sprite: sprites.statueluna_pieces1, dx: 0, dy: -1, palette: 0 },
-		winter: { sprite: sprites.statueluna_pieces1, dx: 0, dy: -1, palette: 0 },
+		summer: { sprite: sprites.statueluna_pieces1, dx: 5, dy: 2, palette: 0 },
+		winter: { sprite: sprites.statueluna_pieces1, dx: 5, dy: 2, palette: 0 },
 	}));
 
 
 export const statuelunapieces2 = registerMix(n('statuelunapieces2'),
 	mixDrawSeasonal({
-		summer: { sprite: sprites.statueluna_pieces2, dx: 0, dy: -1, palette: 0 },
-		winter: { sprite: sprites.statueluna_pieces2, dx: 0, dy: -1, palette: 0 },
+		summer: { sprite: sprites.statueluna_pieces2, dx: 2, dy: 3, palette: 0 },
+		winter: { sprite: sprites.statueluna_pieces2, dx: 2, dy: 3, palette: 0 },
 	}));
 
 
 export const statuelunapieces3 = registerMix(n('statuelunapieces3'),
 	mixDrawSeasonal({
-		summer: { sprite: sprites.statueluna_pieces3, dx: 0, dy: -1, palette: 0 },
-		winter: { sprite: sprites.statueluna_pieces3, dx: 0, dy: -1, palette: 0 },
+		summer: { sprite: sprites.statueluna_pieces3, dx: 7, dy: 3, palette: 0 },
+		winter: { sprite: sprites.statueluna_pieces3, dx: 7, dy: 3, palette: 0 },
 	}));
 
 
 export const statuelunaFountain = registerMix(n('statuelunaFountain'),
 	mixDrawSeasonal({
-		summer: { sprite: sprites.statueluna_circle, dx: 61, dy: 18, palette: 0 },
-		winter: { sprite: sprites.statueluna_circlewinter, dx: 61, dy: 18, palette: 0 },
+		summer: { sprite: sprites.statueluna_circle, dx: 64, dy: 18, palette: 0 },
+		winter: { sprite: sprites.statueluna_circlewinter, dx: 64, dy: 18, palette: 0 },
 	}));
 
 export const lamppostPole = doodad(n('lamppostPole'), sprites.lamppost_post, 0, 124, 0,
@@ -7985,13 +7987,13 @@ export const stableWallNoCover = doodad(n('stableWallNoCover'), sprites.stableWa
 export const stableWallMedicalNoCover = doodad(n('stableWallMedicalNoCover'), sprites.stableWalls$palettes_wallSingle, 0, 72, 2, stableWallCollider, stableWallTopChild);
 export const stableWallSecurityNoCover = doodad(n('stableWallSecurityNoCover'), sprites.stableWalls$palettes_wallSingle, 0, 72, 1, stableWallCollider, stableWallTopChild);
 
-export const stableWallGardenGraffitiLeft1 = doodad(n('stableWallGardenGraffitiLeft1'), sprites.stableGarden_graffitiLeft1, -8, 109, 0, mixColliderRounded(0, 0, 47*4, 0, 0, true), mixOrder(-1));
-export const stableWallGardenGraffitiLeft2 = doodad(n('stableWallGardenGraffitiLeft2'), sprites.stableGarden_graffitiLeft2, 0, 109, 0, mixColliderRounded(-8, 0, 47*2, 0, 0, true), mixOrder(-1));
-export const stableWallGardenGraffitiRight1 = doodad(n('stableWallGardenGraffitiRight1'), sprites.stableGarden_graffitiRight1, 0, 109, 0, mixColliderRounded(-8, 0, 47*3, 0, 0, true), mixOrder(-1));
-export const stableWallGardenGraffitiRight2 = doodad(n('stableWallGardenGraffitiRight2'), sprites.stableGarden_graffitiRight2, 1, 109, 0, mixColliderRounded(-7, 0, 47*4, 0, 0, true), mixOrder(-1));
-export const stableWallGardenGraffitiMiddle1 = doodad(n('stableWallGardenGraffitiMiddle1'), sprites.stableGarden_graffitiMiddle1, 0, 109, 0, mixColliderRounded(-8, 0, 47*4, 0, 0, true), mixOrder(-1));
-export const stableWallGardenGraffitiMiddle2 = doodad(n('stableWallGardenGraffitiMiddle2'), sprites.stableGarden_graffitiMiddle2, 0, 109, 0, mixColliderRounded(-8, 0, 47*4, 0, 0, true), mixOrder(-1));
-export const stableWallGardenGraffitiMiddle3 = doodad(n('stableWallGardenGraffitiMiddle3'), sprites.stableGarden_graffitiMiddle3, 0, 109, 0, mixColliderRounded(-8, 0, 47*5, 0, 0, true), mixOrder(-1));
+export const stableWallGardenGraffitiLeft1 = doodad(n('stableWallGardenGraffitiLeft1'), sprites.stableGarden_graffitiLeft1, -8, 109, 0, mixColliderRounded(0, 0, 47*3, 0, 0, true), mixOrder(-1));
+export const stableWallGardenGraffitiLeft2 = doodad(n('stableWallGardenGraffitiLeft2'), sprites.stableGarden_graffitiLeft2, 0, 109, 0, mixColliderRounded(-8, 0, 47, 0, 0, true), mixOrder(-1));
+export const stableWallGardenGraffitiRight1 = doodad(n('stableWallGardenGraffitiRight1'), sprites.stableGarden_graffitiRight1, 0, 109, 0, mixColliderRounded(-8, 0, 47*2, 0, 0, true), mixOrder(-1));
+export const stableWallGardenGraffitiRight2 = doodad(n('stableWallGardenGraffitiRight2'), sprites.stableGarden_graffitiRight2, 1, 109, 0, mixColliderRounded(-7, 0, 47*3, 0, 0, true), mixOrder(-1));
+export const stableWallGardenGraffitiMiddle1 = doodad(n('stableWallGardenGraffitiMiddle1'), sprites.stableGarden_graffitiMiddle1, 0, 109, 0, mixColliderRounded(-8, 0, 47*3, 0, 0, true), mixOrder(-1));
+export const stableWallGardenGraffitiMiddle2 = doodad(n('stableWallGardenGraffitiMiddle2'), sprites.stableGarden_graffitiMiddle2, 0, 109, 0, mixColliderRounded(-8, 0, 47*3, 0, 0, true), mixOrder(-1));
+export const stableWallGardenGraffitiMiddle3 = doodad(n('stableWallGardenGraffitiMiddle3'), sprites.stableGarden_graffitiMiddle3, 0, 109, 0, mixColliderRounded(-8, 0, 47*4, 0, 0, true), mixOrder(-1));
 
 export const stableWallArc = doodad(n('stable-wall-arc'), sprites.stableWalls$arcs_wallArc, 0, 72, 0,
 	mixCover(0, -72, 0, 0),
@@ -8235,6 +8237,11 @@ export const stableGardenUVlight = doodad(n('gardenUVlight'), sprites.stablePowe
 export const stableGardenUVlightVertical1 = doodad(n('stableGardenUVlightVertical1'), sprites.stablePower_uvlightVertical1, 22, 138, 0, mixColliderRect(-24, -2, 49, 10));
 export const stableGardenUVlightVertical2 = doodad(n('stableGardenUVlightVertical2'), sprites.stablePower_uvlightVertical2, 10, 39-7, 0, mixColliderRect(-24, -2+7, 49, 10));
 
+export const stableGardenUVlightLight = registerMix(n('stableGardenUVlightLight'),
+	mixLight(0x9000ffff, 0, 0, 450, 175));
+export const stableGardenUVlightLightVertical = registerMix(n('stableGardenUVlightLightVertical'),
+	mixLight(0x9000ffff, 0, 0, 175, 450));
+
 export const gardenLeika1 = doodad(n('gardenLeika1'), sprites.stableGarden_leika1, 19, 20, 0, mixColliderRounded(-16, -14, 36, 18, 5));
 export const gardenLeika2 = doodad(n('gardenLeika2'), sprites.stableGarden_leika2, 14, 20, 0, mixColliderRounded(-21, -14, 36, 18, 5));
 export const gardenLeika3 = doodad(n('gardenLeika3'), sprites.stableGarden_leika3, 10, 27, 0);
@@ -8246,7 +8253,7 @@ export const gardenPochva4 = doodad(n('gardenPochva4'), sprites.stableGarden_poc
 export const gardenPochva5 = doodad(n('gardenPochva5'), sprites.stableGarden_pochva5, 16, 20, 0, mixColliderRect(-20, -16, 40, 20));
 export const gardenPochva6 = doodad(n('gardenPochva6'), sprites.stableGarden_pochva6, 14, 25, 0, mixOrder(1));
 export const gardenTomat = doodad(n('gardenTomat'), sprites.stableGarden_tomat, 4, 7, 0);
-export const gardenTomatPlant = doodad(n('gardenTomatPlant'), sprites.stableGarden_tomatPlant, 17, 62, 0);
+export const gardenTomatPlant = doodad(n('gardenTomatPlant'), sprites.stableGarden_tomatPlant, 17, 42, 0, mixColliderRect(-25, -1, 49, 26));
 //planted in pot trees = tree1 Y 73+18, tree2 Y 71+18, tree3 Y 72+18
 const stableTreeCollider = mixColliderRounded(-13, -2, 26, 5, 4);
 export const gardenTree1A = doodad(n('gardenTree1A'), sprites.stableGarden_trees_tree1, 25, 75, 0, mixOrder(1), mixFlags(EntityFlags.SeeThrough), stableTreeCollider);
