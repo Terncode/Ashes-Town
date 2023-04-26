@@ -1031,13 +1031,14 @@ export class World {
 	}
 	accountUpdated(account: IAccount) {
 		const accountId = account._id.toString();
-		const client = findClientByAccountId(this, accountId) || this.offlineClients.getClientByAccountId(accountId);
-
-		if (client) {
-			this.updateClientAccount(client, account);
-			for (const c of this.activeClients.clients) {
-				if (c.mod && c.selected === client.pony) {
-					pushUpdateEntityToClient(c, { entity: client.pony, flags: UpdateFlags.Options, options: { modInfo: getModInfo(client, c, this.freezeService) } });
+		const clients = [findClientByAccountId(this, accountId), this.offlineClients.getClientByAccountId(accountId)];
+		for (const client of clients) {
+			if (client) {
+				this.updateClientAccount(client, account);
+				for (const c of this.activeClients.clients) {
+					if (c.mod && c.selected === client.pony) {
+						pushUpdateEntityToClient(c, { entity: client.pony, flags: UpdateFlags.Options, options: { modInfo: getModInfo(client, c, this.freezeService) } });
+					}
 				}
 			}
 		}
