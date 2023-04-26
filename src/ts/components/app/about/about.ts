@@ -92,7 +92,7 @@ export class About {
 		}
 	}
 	get changelogExist() {
-		return !!CHANGELOG[0];
+		return !!CHANGELOG[Object.keys(CHANGELOG)[0]];
 	}
 
 	get canShowLoadMoreChangelogButton() {
