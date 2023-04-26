@@ -139,12 +139,12 @@ export function fillToOutlineWithDarken(color: string | undefined): string | und
 	return color ? colorToHexRGB(darkenForOutline(fillToOutlineColor(parseColorFast(color)))) : undefined;
 }
 
-export function fillToOutlineAlpha(color: string | undefined): string | undefined {
-	return color ? colorToHexRGB(fillToOutlineColor(parseColor(color)), true) : undefined;
+export function fillToOutlineAlpha(color: string | undefined, alpha = false): string | undefined {
+	return color ? colorToHexRGB(fillToOutlineColor(parseColor(color)), alpha) : undefined;
 }
 
-export function fillToOutlineWithDarkenAlpha(color: string | undefined): string | undefined {
-	return color ? colorToHexRGB(darkenForOutline(fillToOutlineColor(parseColor(color))), true) : undefined;
+export function fillToOutlineWithDarkenAlpha(color: string | undefined, alpha = false): string | undefined {
+	return color ? colorToHexRGB(darkenForOutline(fillToOutlineColor(parseColor(color))), alpha) : undefined;
 }
 
 export function fillToOutlineColor(color: number): number {
