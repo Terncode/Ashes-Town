@@ -329,11 +329,11 @@ page-loader(*ngIf="!playing")
 						[onlyPatterns]="true" (change)="changed()")
 					.form-group.d-flex.justify-content-center.pt-2
 						custom-checkbox([(checked)]="info.hasExtraFaceMarkings" (change)="changed()")
-							| {{getLang(lang.charExtraPattern)}}
+							| {{getLang(lang.lCharExtraPattern)}}
 
 						br
 					set-selection(*ngIf="info.hasExtraFaceMarkings"
-						[label]="getLang(lang.charFacePattern)" [base]="coatFill" [set]="info.extraFaceMarkings" [sets]="heads" [darken]="darken"
+						[label]="getLang(lang.lCharFacePattern)" [base]="coatFill" [set]="info.extraFaceMarkings" [sets]="heads" [darken]="darken"
 						[onlyPatterns]="true" (change)="changed()" allowTransparent="true")
 					hr
 					.row.form-group
