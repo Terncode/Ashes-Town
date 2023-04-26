@@ -227,7 +227,8 @@ function toHex(value: number, length: number): string {
 }
 
 export function colorToHexRGB(color: number, parseAlpha = false) {
-	return parseAlpha ? toHex(color >>> 32, 8) : toHex(color >>> 8, 6);
+	const parsedColor = parseAlpha ? toHex(color >>> 32, 8) : toHex(color >>> 8, 6);
+	return parseAlpha && parsedColor.endsWith('ff') ? parsedColor.substring(0, 6) : parsedColor;
 }
 
 export function colorToFloatArray(color: number): Float32Array {
