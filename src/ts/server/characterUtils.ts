@@ -18,7 +18,7 @@ import { replaceEmojis } from '../common/emoji';
 import { setEntityName, pushUpdateEntity, updateEntityState } from './entityUtils';
 import { saySystem } from './chat';
 import { isPonyFlying, isDrunk, isDrunkSittingState, isDrunkStandingState, setPonyState, canPonyMagic, canPonyFly, canExtendWingsOnGround } from '../common/entityUtils';
-import { createCharacterState, updateClientCharacter, setDrunkAndState, addMintAltEffect, removeTheFence, getHoldItemName } from './playerUtils';
+import { createCharacterState, updateClientCharacter, setDrunkAndState, addMintAltEffect, getHoldItemName } from './playerUtils';
 import { encodeExpression } from '../common/encoders/expressionEncoder';
 import { FilterQuery } from 'mongoose';
 
@@ -281,7 +281,7 @@ export async function swapCharacter(client: IClient, world: World, query: Filter
 	if (client.drunkDeathIncoming) {
 		delete client.drunkDeathIncoming;
 	}
-	removeTheFence(client);
+
 	updateOffline(); //updating before swap
 	const state = createCharacterState(client.pony, client.map, client.health.current);
 
@@ -307,7 +307,6 @@ export async function swapCharacter(client: IClient, world: World, query: Filter
 		options.mintAls = undefined;
 	}
 
-	removeTheFence(client, true);
 	updateOffline(); //updating after swap
 	options.expr = encodeExpression(undefined);
 

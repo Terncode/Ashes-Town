@@ -1933,17 +1933,6 @@ export function createHealthHandler(client: IClient, currentHealth: number): Hea
 	};
 	return ref;
 }
-export function removeTheFence(client: IClient, refund = false) {
-	const fenceRefundPrice = 10;
-	const hold = client.pony.options && client.pony.options.hold;
-	if (client.pony.options && client.pony.options.hold && hold === entities.fence1.type) {
-		delete client.pony.options.hold;
-		if (refund) {
-			const caps = client.money.get();
-			client.money.set(caps + fenceRefundPrice);
-		}
-	}
-}
 
 
 export function getHoldItemName(serverEntity: ServerEntity) {
