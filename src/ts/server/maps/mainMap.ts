@@ -1299,7 +1299,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.cartBody(144.84375, 143.875));
 		add(entities.cartBodyBack(144.84375, 143.25));
 		add(entities.skeletonCart(144.84375, 143.875));
-		add(entities.bloodStatuelunaFountain(96.46875, 118.584));
+		add(entities.bloodStatuelunaFountain(96.46875, 118.375));
 
 		add(entities.jackoOn(155.219, 91.958));
 		add(entities.jacko54(72.625, 30.8));
@@ -1345,10 +1345,10 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.deadPony(53.31, 99.88));
 		add(entities.deadPony(127.8125, 4.8));
 		add(entities.deadPony(66, 61));
-		add(entities.lanternOnStatue(96.9375, 119.875));
+		add(entities.lanternOnStatue(96.625, 119.83333333333333));
 		add(entities.lanternTrader(copperCapsPos.x - 0.5, copperCapsPos.y + 0.875));
 		add(entities.rock2(50, 87));
-		add(entities.statuelunaFountain(96.46875, 118.584));
+		add(entities.statuelunaFountain(96.46875, 118.375));
 		spawnDeathGrip({
 			points: [
 				point(100, 47),
@@ -4277,25 +4277,20 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.largeLeafedBush4(87.21875, 112.292));
 
 
-
-
-	add(entities.statueluna(96.46875, 119.875));
-
-	add(entities.statuelunapieces1(94, 119));
-	add(entities.statuelunapieces2(98.21875, 118.375));
-	add(entities.statuelunapieces3(94.46875, 118.375));
-	add(entities.statuelunapieces3(94.9375, 120.375));
-	add(entities.statuelunapieces3(97.875, 122));
+	add(entities.statueluna(96.4375, 119.83333333333333));
+	add(entities.statuelunapieces1(94.09375, 119));
+	add(entities.statuelunapieces2(95.65625, 122));
+	add(entities.statuelunapieces3(97.78125, 121.75));
 	addCampfire(87, 119);
 
-	add(entities.collider1x1SEnofly(94.40625, 118.0417));
-	add(entities.collider1x1SWnofly(97.71875, 118.0417));
-	add(entities.collider1x1NEnofly(94.34375, 121.125));
-	add(entities.collider1x1NWnofly(97.78125, 121.125));
-	add(entities.collider2x2nofly(95.5, 117.875));
-	add(entities.collider2x2nofly(94.03125, 119.0417));
-	add(entities.collider2x2nofly(97.125, 119.084));
-	add(entities.collider2x2nofly(95.5, 120.25));
+	add(entities.collider1x1SE(94.40625, 118.0417));
+	add(entities.collider1x1SW(97.71875, 118.0417));
+	add(entities.collider1x1NE(94.34375, 121.125));
+	add(entities.collider1x1NW(97.78125, 121.125));
+	add(entities.collider2x2(95.5, 117.875));
+	add(entities.collider2x2(94.03125, 119.0417));
+	add(entities.collider2x2(97.125, 119.084));
+	add(entities.collider2x2(95.5, 120.25));
 
 
 	//	add(entities.stoneWallPole1gray(94, 119));
@@ -5278,7 +5273,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.trashBychki1(2.938, 157.125));
 	add(entities.trashBychki1(13.844, 157.125));
 	add(entities.trashBychki1(102.375, 125.208));
-	add(entities.trashCan1(96, 120.458));
+	add(entities.trashCan1(97.28125, 121.25));
 	add(entities.trashCan10(98.156, 111.208));
 	add(entities.trashBychki4(84.094, 134.417));
 	add(entities.trashBychki3(82.969, 131.875));
