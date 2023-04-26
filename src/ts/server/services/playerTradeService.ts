@@ -253,9 +253,9 @@ export class PlayerTradeService {
 			items = this.pointersToInvItems(inv, tracker.invPointers, false);
 		} catch (error) {
 			if (isErrorAlike(error)) {
-				tracker.client.reporter.mod.other(error.message);
+				tracker.client.reporter.systemLog(error.message);
 			} else {
-				tracker.client.reporter.mod.other('Player trade error: Cannot convert pointer to inv');
+				tracker.client.reporter.systemLog('Player trade error: Cannot convert pointer to inv');
 			}
 			tracker.invPointers = [];
 			items = times(TRADE_SLOTS, () => null);
