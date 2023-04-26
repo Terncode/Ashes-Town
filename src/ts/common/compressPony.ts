@@ -6,7 +6,7 @@ import { bitWriter, bitReader, ReadBits, WriteBits, countBits, numberToBitCount 
 import { BLACK, WHITE, TRANSPARENT } from './colors';
 import { at, toInt, pushUniq, array, clamp, includes, att } from './utils';
 import * as sprites from '../generated/sprites';
-import { colorToHexRGB, parseColor } from './color';
+import { colorToHexRGB, parseColor, removeAlpha } from './color';
 import {
 	SLEEVED_ACCESSORIES, SLEEVED_BACK_ACCESSORIES, frontHooves, mergedFacialHair, mergedMasks, mergedBackAccessories, mergedManes,
 	mergedBackManes, mergedExtraAccessories, mergedHeadAccessories, BATTLE_SADDLE, mergedWaistBattleAccessories, mergedBodyExtras
@@ -28,7 +28,11 @@ const SET_TYPE_BITS = 7; // max 127
 const SET_PATTERN_BITS = 5; // max 15
 const SET_COLORS_BITS = 3; // max 7
 
-interface FieldDefinition<T> {
+interface AllowAlpha {
+	allowAlpha?: boolean;
+}
+
+interface FieldDefinition<T> extends AllowAlpha {
 	name: keyof PonyInfo;
 	default?: T;
 	omit?: (info: PonyInfoBase<any, SpriteSet<any>>) => boolean;
@@ -39,7 +43,6 @@ interface SetDefinition extends FieldDefinition<PrecompressedSet> {
 	preserveOnZero?: boolean;
 	sets: ColorExtraSet[];
 	minColors?: number;
-	allowAlpha?: boolean;
 	// defaultLockFills?: boolean[];
 	// defaultLockOutlines?: boolean[];
 }
@@ -294,7 +297,7 @@ function trimRight<T>(items: T[]) {
 	return (index !== (items.length - 1)) ? items.slice(0, index + 1) : items;
 }
 
-export function precompressCM<T>(cm: (T | undefined)[] | undefined, addColor: (color: T | undefined) => number): number[] {
+export function precompressCM<T>(cm: (T | undefined)[] | undefined, addColor: (color: T | undefined, allowAlpha: boolean) => number): number[] {
 	const result: number[] = [];
 
 	if (cm) {
@@ -305,7 +308,7 @@ export function precompressCM<T>(cm: (T | undefined)[] | undefined, addColor: (c
 		}
 
 		for (let i = 0; i < length; i++) {
-			result.push(addColor(cm[i]));
+			result.push(addColor(cm[i], true));
 		}
 	}
 
@@ -438,11 +441,11 @@ function postdecompressFields<TDef extends FieldDefinition<TValue>, TValue, TRes
 
 type Info<T> = PonyInfoBase<T, SpriteSet<T>>;
 
-export function precompressPony<T>(info: Info<T>, defaultColor: T, parseColor: (color: T) => number): Precompressed {
+export function precompressPony<T>(info: Info<T>, defaultColor: T, parseColor: (color: T, alpha: boolean) => number): Precompressed {
 	const colors: number[] = [];
 	const customOutlines = !!info.customOutlines;
-	const addColor = (color: T | undefined) => {
-		const c = color === undefined ? 0 : parseColor(color);
+	const addColor = (color: T | undefined, allowAlpha: boolean) => {
+		const c = color === undefined ? 0 : parseColor(color, allowAlpha);
 		return c === 0 ? 0 : pushUniq(colors, c);
 	};
 
@@ -452,9 +455,9 @@ export function precompressPony<T>(info: Info<T>, defaultColor: T, parseColor: (
 		booleanFields: precompressFields(info, booleanFields, false as boolean, x => !!x),
 		numberFields: precompressFields(info, numberFields, 0, toInt),
 		colorFields: precompressFields(info, colorFields, 0,
-			(x: T | undefined, def) => (x === undefined || parseColor(x) === (def.default || BLACK)) ? 0 : addColor(x)),
+			(x: T | undefined, def) => (x === undefined || parseColor(x, false) === (def.default || BLACK)) ? 0 : addColor(x, !!def.allowAlpha)),
 		setFields: precompressFields(info, setFields, undefined,
-			(x: SpriteSet<T> | undefined, def: SetDefinition) => precompressSet(x, def, customOutlines, defaultColor, addColor)),
+			(x: SpriteSet<T> | undefined, def: SetDefinition) => precompressSet(x, def, customOutlines, defaultColor, (x) => addColor(x, !!def.allowAlpha))),
 		cm: precompressCM(info.cm, addColor),
 	};
 }
@@ -482,7 +485,8 @@ function fixVersion<T>(result: Info<T>, data: Precompressed, parseColor: (color:
 
 export function createPostDecompressPony() {
 	return new Function('postdecompressSet', 'setFields', 'ommitableFields', 'fixVersion', [
-		'function identity(x) { return x; }',
+		'function identityAlpha(x) { return x; }',
+		'function identity(x) { return ((x & 0xffffff00) | 0xff) >>> 0; }',
 		'function getColor(colors, i) { return (i >= 0 && i < colors.length) ? colors[i] : 0; }',
 		'function getCM(cm, colors) {',
 		'  var result = [];',
@@ -503,7 +507,7 @@ export function createPostDecompressPony() {
 			`getColor(dataColors, colors[${i}] - 1) || ${def.default || BLACK} : ${def.default || BLACK};`),
 		'  var customOutlines = !!result.customOutlines;',
 		...setFields.map((def, i) => `  result.${def.name} = sets.length > ${i} && sets[${i}] !== undefined ? ` +
-			`postdecompressSet(sets[${i}], setFields[${i}], customOutlines, data.colors, identity, identity) : undefined;`),
+			`postdecompressSet(sets[${i}], setFields[${i}], customOutlines, data.colors, identity, identityAlpha) : undefined;`),
 		`  result.cm = data.cm.length ? getCM(data.cm, dataColors) : undefined;`,
 		...omittableFields.map(def => `  if (omit_${def.name}(result)) result.${def.name} = undefined;`),
 		'  fixVersion(result, data, identity);',
@@ -669,8 +673,9 @@ export function getColorCount(sprite: ColorExtra | undefined): number {
 
 // compress
 
+const identitySafe = (color: number, alpha: boolean) => alpha ? identity(color) : removeAlpha(color);
 export function compressPony(info: PonyInfoNumber): string {
-	return writePonyToString(precompressPony(info, BLACK, identity));
+	return writePonyToString(precompressPony(info, BLACK, identitySafe));
 }
 
 export function decompressPony(info: string | Uint8Array): PonyInfoNumber {
@@ -681,8 +686,8 @@ export function decompressPony(info: string | Uint8Array): PonyInfoNumber {
 
 // compress (string)
 
-function parseColorSafe(color: string): number {
-	return color ? parseColor(color) : TRANSPARENT;
+function parseColorSafe(color: string, alpha = false): number {
+	return color ? parseColor(color, alpha) : TRANSPARENT;
 }
 
 function colorToString(color: number): string {
