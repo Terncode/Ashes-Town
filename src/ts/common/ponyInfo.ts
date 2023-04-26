@@ -282,7 +282,11 @@ function transparentinize<T>(set: SpriteSet<T> | undefined, makeTransparent: (co
 	if (outlines && lockOutlines) {
 		for (let i = 0; i < lockOutlines.length; i++) {
 			if (lockOutlines[i]) {
-				outlines[i] = makeTransparent(outlines[i] || fallbackColor, 0x70);
+				if (lockFills && lockFills[i]) {
+					outlines[i] = makeTransparent(outlines[i] || fallbackColor, 0x70);
+				} else {
+					outlines[i] = fills[i];
+				}
 			}
 		}
 	}
