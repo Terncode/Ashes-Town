@@ -300,7 +300,7 @@ export function createCommands(world: World): Command[] {
 		command(['sit'], '/sit - sit down or stand up', '', shouldNotBeCalled),
 		command(['lie', 'lay'], '/lie - lie down or sit up', '', shouldNotBeCalled),
 		command(['fly'], '/fly - fly up or fly down', '', shouldNotBeCalled),
-		command(['open-wings', 'openwings', 'extend-wings', 'extend-wings' ], '/open-wings Opens wings', '', shouldNotBeCalled),
+		command(['open-wings', 'openwings', 'extend-wings', 'extendwings' ], '/open-wings Opens wings', '', shouldNotBeCalled),
 		command(['stand'], '/stand - stand up', '', shouldNotBeCalled),
 
 		// emotes
