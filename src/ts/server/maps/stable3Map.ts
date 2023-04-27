@@ -2215,12 +2215,9 @@ export function createStable3Map(world: World): ServerMap {
 
 	//add(entities.stableGardenUVlightLight(70.626, 21.750)); not visible due to bright white light
 	add(entities.stableGardenUVlightLight(70.625, 25.875));
-	add(entities.stableGardenUVlightLight(70.625, 25.875));
-	add(entities.stableGardenUVlightLight(70.656, 30.25));
 	add(entities.stableGardenUVlightLight(70.656, 30.25));
 	//add(entities.stableGardenUVlightLightVertical(65.875, 21.750)); not visible due to bright white light
-	add(entities.stableGardenUVlightLightVertical(76, 27.250));
-	add(entities.stableGardenUVlightLightVertical(76, 27.250));
+	add(entities.stableGardenUVlightLightVertical(76, 29.5));
 
 	add(entities.ventFanOn(40.500, 26.000));
 	add(entities.ventFanOn(62.500, 26.000));

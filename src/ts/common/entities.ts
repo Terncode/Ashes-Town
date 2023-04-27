@@ -8233,8 +8233,8 @@ export const stableSecurityMonitorShadow = doodad(n('stableSecurityMonitorShadow
 export const stableSecurityMonitorScan = registerMix(n('stableSecurityMonitorScan'),
 	mixAnimation(sprites.stableSecurity_monitorScanlines, 6, -3, 48), mixOrder(2), mixFlags(EntityFlags.SeeThrough));
 
-export const stableGardenUVlight = doodad(n('gardenUVlight'), sprites.stablePower_uvlight, 74, 62, 0, mixColliderRect(-79, -24, 159, 29));
-export const stableGardenUVlightVertical1 = doodad(n('stableGardenUVlightVertical1'), sprites.stablePower_uvlightVertical1, 22, 138, 0, mixColliderRect(-24, -2, 49, 10));
+export const stableGardenUVlight = doodad(n('gardenUVlight'), sprites.stablePower_uvlight, 74, 62, 0, mixLightSprite(sprites.light_uvlight, 0x9000ffff, 68, 56), mixColliderRect(-79, -24, 159, 29));
+export const stableGardenUVlightVertical1 = doodad(n('stableGardenUVlightVertical1'), sprites.stablePower_uvlightVertical1, 22, 138, 0, mixLightSprite(sprites.light_uvlightVertical, 0x9000ffff, 22, 125), mixColliderRect(-24, -2, 49, 10));
 export const stableGardenUVlightVertical2 = doodad(n('stableGardenUVlightVertical2'), sprites.stablePower_uvlightVertical2, 10, 39-7, 0, mixColliderRect(-24, -2+7, 49, 10));
 
 export const stableGardenUVlightLight = registerMix(n('stableGardenUVlightLight'),
