@@ -286,7 +286,7 @@ function transparentinize<T>(set: SpriteSet<T> | undefined, makeTransparent: (co
 				} else {
 					const color = fillToOutline(fills[i]) || fallbackColor;
 					const alphaPercentage = getAlpha(fills[i] || fallbackColor) / 0xff;
-					const clamped = clamp(alphaPercentage - 0.15, 0, 1);
+					const clamped = clamp(alphaPercentage, 0, 1);
 					outlines[i] = makeTransparent(color, clamped);
 				}
 			}
