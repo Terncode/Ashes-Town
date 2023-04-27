@@ -1,3 +1,12 @@
+#### v1.24.1 04-27-2023
+- Updated Help page
+- Improved Stable floor 3
+- Improved some sprites
+- Fixed issues with transparency
+- Fixed missing changelog in About page
+- Fixed some issues with new manes
+- Fixed map errors
+
 #### v1.24.0 04-25-2023
 - Summer
 - Stable elevator to floor 3 has been repaired
