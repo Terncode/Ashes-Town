@@ -4,9 +4,8 @@ import {
 	PonyInfo, SpriteSet, PalettePonyInfo, PaletteSpriteSet, PaletteManager, Palette, ColorExtraSets, PonyInfoBase,
 	PonyInfoNumber, ColorExtra
 } from './interfaces';
-import { toInt, array, includes, att } from './utils';
-import { CM_SIZE } from './constants';
-import { parseColorFast, colorToHexRGB, darkenForOutline, parseColor, makeTransparent } from './color';
+import { toInt, array, includes, att, cloneDeep, clamp } from './utils';
+import { parseColorFast, colorToHexRGB, darkenForOutline, parseColor, makeTransparent, getAlpha } from './color';
 import { BLACK, fillToOutline, fillToOutlineColor, WHITE, TRANSPARENT, fillToOutlineWithDarkenAlpha, fillToOutlineAlpha } from './colors';
 import {
 	mergedManes, mergedBackManes, mergedFacialHair, mergedMasks, mergedEarAccessories, mergedChestAccessories,
@@ -257,7 +256,7 @@ function syncLockedSpritesSet2<T>(
 	}
 }
 
-function transparentinize<T>(set: SpriteSet<T> | undefined, makeTransparent: (color: T, alpha: number) => T, fallbackColor: T) {
+function transparentinize<T>(set: SpriteSet<T> | undefined, makeTransparent: (color: T, alpha: number) => T, fillToOutline: FillToOutline<T>, getAlpha: (color: T) => number,  fallbackColor: T) {
 	if (set === undefined)
 		return;
 
@@ -271,7 +270,7 @@ function transparentinize<T>(set: SpriteSet<T> | undefined, makeTransparent: (co
 	if (lockFills) {
 		for (let i = 0; i < lockFills.length; i++) {
 			if (lockFills[i]) {
-				fills[i] = makeTransparent(fills[i] || fallbackColor, 0x70);
+				fills[i] = makeTransparent(fills[i] || fallbackColor, 0.7);
 			}
 		}
 	}
@@ -283,9 +282,12 @@ function transparentinize<T>(set: SpriteSet<T> | undefined, makeTransparent: (co
 		for (let i = 0; i < lockOutlines.length; i++) {
 			if (lockOutlines[i]) {
 				if (lockFills && lockFills[i]) {
-					outlines[i] = makeTransparent(outlines[i] || fallbackColor, 0x70);
+					outlines[i] = makeTransparent(outlines[i] || fallbackColor, 0.7);
 				} else {
-					outlines[i] = fills[i];
+					const color = fillToOutline(fills[i]) || fallbackColor;
+					const alphaPercentage = getAlpha(fills[i] || fallbackColor) / 0xff;
+					const clamped = clamp(alphaPercentage - 0.15, 0, 1);
+					outlines[i] = makeTransparent(color, clamped);
 				}
 			}
 		}
@@ -301,7 +303,7 @@ function getOutlineOf2<T>(set: SpriteSet<T> | undefined, defaultColor: T): T | u
 }
 
 function syncLockedBasePonyInfo<T>(
-	info: PonyInfoGeneric<T>, fillToOutline: FillToOutline<T>, defaultColor: T, makeTransparent: (color: T, alpha: number) => T
+	info: PonyInfoGeneric<T>, fillToOutline: FillToOutline<T>, defaultColor: T, makeTransparent: (color: T, alpha: number) => T, getAlpha: (color: T) => number
 ): PonyInfoGeneric<T> {
 	const customOutlines = !!info.customOutlines;
 
@@ -336,7 +338,7 @@ function syncLockedBasePonyInfo<T>(
 
 	syncLockedSpriteSet<T>(info.head, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
 	syncLockedSpriteSet<T>(info.extraFaceMarkings, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
-	transparentinize(info.extraFaceMarkings, makeTransparent, defaultColor);
+	transparentinize(info.extraFaceMarkings, makeTransparent, fillToOutline, getAlpha, defaultColor);
 	syncLockedSpriteSet<T>(info.nose, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
 	syncLockedSpriteSet<T>(info.ears, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
 	syncLockedSpriteSet<T>(info.horn, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
@@ -446,7 +448,8 @@ function syncLockedBasePonyInfo<T>(
 export function syncLockedPonyInfo(info: PonyInfo): PonyInfo {
 	const darkenLocked = !!info.freeOutlines && !!info.darkenLockedOutlines;
 	const fillToOutlineAlphaFunc = darkenLocked ? fillToOutlineWithDarkenAlpha : fillToOutlineAlpha;
-	return syncLockedBasePonyInfo<string>(info, fillToOutlineAlphaFunc, '000000', (color, alpha) => colorToHexRGB(makeTransparent(parseColor(color, true), alpha), true));
+	return syncLockedBasePonyInfo<string>(info, fillToOutlineAlphaFunc, '000000', (color, alpha) => colorToHexRGB(makeTransparent(parseColor(color, true), alpha), true),
+		(color: string) => getAlpha(parseColor(color, true)));
 }
 
 function fillToOutlineSafe(color: number | undefined) {
@@ -460,7 +463,7 @@ function fillToOutlineSafeWithDarken(color: number | undefined) {
 export function syncLockedPonyInfoNumber(info: PonyInfoNumber): PonyInfoNumber {
 	const darkenLocked = !!info.freeOutlines && !!info.darkenLockedOutlines;
 	const fillToOutlineFunc = darkenLocked ? fillToOutlineSafeWithDarken : fillToOutlineSafe;
-	return syncLockedBasePonyInfo<number>(info, fillToOutlineFunc, BLACK, makeTransparent);
+	return syncLockedBasePonyInfo<number>(info, fillToOutlineFunc, BLACK, makeTransparent, getAlpha);
 }
 
 // PalettePonyInfo
