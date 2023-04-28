@@ -3805,7 +3805,6 @@ export const caveCover = registerMix(n('cave-cover'),
 	mixFlags(EntityFlags.StaticY));
 
 //pipe
-
 export const pipe = doodad(n('pipe'), sprites.pipe, 7, 65, 0,
 	mixColliderRounded(-5, 4, 10, 5, 4),
 	mixFlags(EntityFlags.StaticY), mixOrder(4));
@@ -7569,13 +7568,18 @@ export const jailWindow = doodad(n('jailWindow'), sprites.jail_window, -2, 55, 0
 export const jailBarsWallUnder = doodad(n('jailBarsWallUnder'), sprites.jail_barswallunder, 0, -6, 0);
 export const jailBarsWallLongUnder = doodad(n('jailBarsWallLongUnder'), sprites.jail_barswalllongunder, 0, -6, 0);
 
-export const farmhouseShadow = registerMix(n('farmhouseShadow'), mixDrawShadow(sprites.farmhouse_shadow, 84, 156), mixFlags(EntityFlags.Decal | EntityFlags.StaticY), mixOrder(1));
-export const farmhouseFront = doodad(n('farmhouseFront'), sprites.farmhouse_front, 79, 146, 0, mixFlags(EntityFlags.SeeThrough));
-export const farmhouseRoof1 = doodad(n('farmhouseRoof1'), sprites.farmhouse_roof1, 40, 133, 0, mixFlags(EntityFlags.SeeThrough));
-export const farmhouseRoof2 = doodad(n('farmhouseRoof2'), sprites.farmhouse_roof2, 91, 164, 0, mixFlags(EntityFlags.SeeThrough));
-export const farmhouseRoof3 = doodad(n('farmhouseRoof3'), sprites.farmhouse_roof3, 91, 137, 0, mixFlags(EntityFlags.SeeThrough));
-export const farmhouseRoof4 = doodad(n('farmhouseRoof4'), sprites.farmhouse_roof4, 91, 144, 0, mixFlags(EntityFlags.SeeThrough));
-export const farmhouseRoof5 = doodad(n('farmhouseRoof5'), sprites.farmhouse_roof5, -7, 144, 0, mixFlags(EntityFlags.SeeThrough));
+export const farmbarnFront = doodad(n('farmbarnFront'), sprites.building_farmbarn_front, 84, 146, 0, mixFlags(EntityFlags.SeeThrough));
+export const farmbarnRoof1 = doodad(n('farmbarnRoof1'), sprites.building_farmbarn_roof1, 40, 133, 0, mixFlags(EntityFlags.SeeThrough));
+export const farmbarnRoof2 = doodad(n('farmbarnRoof2'), sprites.building_farmbarn_roof2, 91, 164, 0, mixFlags(EntityFlags.SeeThrough));
+export const farmbarnRoof3 = doodad(n('farmbarnRoof3'), sprites.building_farmbarn_roof3, 91, 137, 0, mixFlags(EntityFlags.SeeThrough));
+export const farmbarnRoof4 = doodad(n('farmbarnRoof4'), sprites.building_farmbarn_roof4, 91, 144, 0, mixFlags(EntityFlags.SeeThrough));
+export const farmbarnRoof5 = doodad(n('farmbarnRoof5'), sprites.building_farmbarn_roof5, -7, 144, 0, mixFlags(EntityFlags.SeeThrough));
+
+export const farmhouseHouse = doodad(n('farmhouseHouse'), sprites.building_farmhouse_house, 109, 226, 0, mixFlags(EntityFlags.SeeThrough));
+export const farmhouseHouseRoof = doodad(n('farmhouseHouseRoof'), sprites.building_farmhouse_houseRoof, 109, 234, 0, mixFlags(EntityFlags.SeeThrough));
+export const farmhouseKryltso = doodad(n('farmhouseKryltso'), sprites.building_farmhouse_kryltso, 51, -6, 0);
+export const farmhouseKryltsoRoof = doodad(n('farmhouseKryltsoRoof'), sprites.building_farmhouse_kryltsoRoof, 42, 141, 0);
+export const farmhouseKryltsoPerila = doodad(n('farmhouseKryltsoPerila'), sprites.building_farmhouse_kryltsoPerila, 42, 45, 0);
 
 export const snowpatch1 = doodad(n('snowpatch1'), sprites.snowpatch_1, 0, -6, 0, mixOrder(-1), mixFlags(EntityFlags.StaticY));
 export const snowpatch2 = doodad(n('snowpatch2'), sprites.snowpatch_2, 0, -6, 0, mixOrder(-1), mixFlags(EntityFlags.StaticY));
@@ -8743,6 +8747,72 @@ if (!SERVER) {
 	longHoldItems.add(xmasknifeSpear.type);
 }
 
+export const docksUnderwall1 = doodad(n('docksUnderwall1'), sprites. docks_underwallLeft, 32, 0, 0,
+	mixColliderRect(-44, 0, 34, 56, false), mixFlags(EntityFlags.StaticY));
+export const docksUnderwall2 = doodad(n('docksUnderwall2'), sprites. docks_underwallMiddle, 32, 0, 0,
+	mixColliderRect(-23, 0, 13, 56, false), mixFlags(EntityFlags.StaticY));
+export const docksUnderwall3 = doodad(n('docksUnderwall3'), sprites. docks_underwallRight, 32, 0, 0,
+	mixColliderRect(-23, 0, 34, 56, false), mixFlags(EntityFlags.StaticY));
+
+export const buildingDock1 = doodad(n('buildingDock1'), sprites.building_dock2_main, 76, 279, 0, mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
+export const buildingDock2 = doodad(n('buildingDock2'), sprites.building_dock2_side, 57, 161, 0, mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough), mixColliderRect(-68, -80, 122, 88, true));
+export const tileWaterStatic = doodad(n('tileWaterStatic'), sprites.building_dock2_water, 0, -12, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-24, 8, 48, 36+25, false, true));
+export const tileWaterStatic2 = doodad(n('tileWaterStatic2'), sprites.building_dock2_water, 32, -12, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-24, 8, 48, 36+25, false, true));
+
+export const buildingDockSignPost = doodad(n('buildingDockSignPost'), sprites.building_dock2_extras_signPost, 27, 53, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-30, 0, 71, 9));
+export const buildingDockSign2 = doodad(n('buildingDockSign2'), sprites.building_dock2_extras_sign2, 11, 14, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-15, 3, 30, 2));
+export const buildingDockCrate = doodad(n('buildingDockCrate'), sprites.building_dock2_extras_crate, 15, 26, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-19, -13, 41, 19));
+export const buildingDockRailing1 = doodad(n('buildingDockRailing1'), sprites.building_dock2_extras_railing1, 55, 20, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-62, -1, 122, 8));
+
+export const buildingDockBoat1 = doodad(n('buildingDockBoat1'), sprites.building_dock_boats_head, 45, 92, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-50, -64, 105, 71));
+export const buildingDockBoat1Under = doodad(n('buildingDockBoat1Under'), sprites.building_dock_boats_under, 0, -6, 0, mixFlags(EntityFlags.StaticY));
+export const buildingDockBoat1Rust = doodad(n('buildingDockBoat1Rust'), sprites.building_dock_boats_rust, 44, 69, 0, mixFlags(EntityFlags.StaticY), mixOrder(1));
+
+export const tileDock1 = doodad(n('tileDock1'), sprites.building_dock2_tile1, 0, -12, 0, mixFlags(EntityFlags.StaticY));
+export const tileDock2 = doodad(n('tileDock2'), sprites.building_dock2_tile2, 0, -12, 0, mixFlags(EntityFlags.StaticY));
+export const tileDock3 = doodad(n('tileDock3'), sprites.building_dock2_tile3, 0, -12, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-24, 10, 48, 36, false, true));
+export const tileDock4 = doodad(n('tileDock4'), sprites.building_dock2_tile4, 0, -12, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(8, 10, 48, 36, false, true));
+
+export const buldingColtscouts = doodad(n('buldingColtscouts'), sprites.building_coltscouts_house, 76, 169, 0);
+export const saloonDrinksShelf = doodad(n('buldisaloonDrinksShelfngColtscouts'), sprites.saloonshelf, 83, 83, 0, mixColliderRect(-96, -14, 190, 17, true));
+
+export const sewersPipeSmall1 = doodad(n('sewersPipeSmall1'), sprites.sewerspipe_verticalSmall1, 3, 65, 0, mixOrder(2));
+export const sewersPipeSmall2 = doodad(n('sewersPipeSmall2'), sprites.sewerspipe_verticalSmall2, 7, 65, 0,
+	mixColliderRounded(-4, 4, 9, 5, 4),
+	mixFlags(EntityFlags.StaticY), mixOrder(2));
+export const sewersPipeWall1 = doodad(n('sewersPipeWall1'), sprites.sewerspipe_wall, 0, 59, 0, mixOrder(2));
+export const sewersPipeWallGoo1 = doodad(n('sewersPipeWallGoo1'), sprites.sewersother_pipeWallGoo, -11, 48, 0, mixOrder(3));
+
+export const buildingMill1 = doodad(n('buildingMill1'), sprites.mill1, 76, 112, 0, mixColliderRect(-84, -46, 118, 48, true), mixFlags(EntityFlags.SeeThrough));
+export const buildingMill2 = doodad(n('buildingMill2'), sprites.mill2, 44, 224, 0, mixFlags(EntityFlags.SeeThrough));
+
+export const buildingTrainStationMain = doodad(n('buildingTrainStationMain'), sprites.building_trainstation_main, 204, 278, 0, mixFlags(EntityFlags.SeeThrough));
+export const buildingTrainStationFront = doodad(n('buildingTrainStationFront'), sprites.building_trainstation_front, 45, 113, 0, mixFlags(EntityFlags.SeeThrough));
+export const buildingTrainStationAd = doodad(n('buildingTrainStationAd'), sprites.building_trainstation_metalad, 18, 39, 0, mixFlags(EntityFlags.SeeThrough));
+
+export const buildingTrainMain = doodad(n('buildingTrainMain'), sprites.building_train_trainMain, 122, 111, 0,
+mixColliders(
+	collider(-132, -76, 156, 50+24, true),
+	collider(-4, -86, 28, 8, true),
+	collider(76, -86, 28, 70+14, true),
+	));
+export const buildingTrainWall1 = doodad(n('buildingTrainWall1'), sprites.building_train_trainWallFront, 23, 49, 0, mixFlags(EntityFlags.SeeThrough),
+mixColliderRect(-36, -1, 110, 37, true, true));
+export const buildingTrainWall2 = doodad(n('buildingTrainWall2'), sprites.building_train_trainWallBack, 23, 49, 0, mixFlags(EntityFlags.SeeThrough),
+mixColliders(
+	collider(0, -2, 110-36-36, 7, true, true),
+	collider(10, 2, 5, 0, true, false)));
+	//mixColliders(
+	//collider(-4, -86, 28, 8, true, true),
+	//collider(76+32, -86, 28, 8, true, true),
+	//));
+export const buildingTrainFloor = doodad(n('buildingTrainFloor'), sprites.building_train_trainFloor, 23, -6, 0, mixColliderRect(-23, 6, 82, 52, true, true), modifyCollidersToNoneFlyable);
+export const buildingTrainRoof = doodad(n('buildingTrainRoof'), sprites.building_train_trainRoof, 44, 142, 0, mixOrder(1), mixFlags(EntityFlags.SeeThrough));
+export const buildingTrainRail = doodad(n('buildingTrainRail'), sprites.building_train_rail, 32, 3, 0);
+export const buildingTrainRailCut = doodad(n('buildingTrainRailCut'), sprites.building_train_rail, 32, 3, 0);
+export const buildingTrainPlank1 = doodad(n('buildingTrainPlank1'), sprites.building_train_plank1, 0, 3, 0);
+export const buildingTrainPlank2 = doodad(n('buildingTrainPlank2'), sprites.building_train_plank2, 0, 3, 0);
+export const buildingTrainPlank3 = doodad(n('buildingTrainPlank3'), sprites.building_train_plank3, 0, 3, 0);
 
 // =================================================================================
 // Leave this code always at the bottom of this file
