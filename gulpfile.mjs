@@ -410,10 +410,6 @@ const serverDev = cb => {
 let webpackScript = 'webpack-prod';
 const webpackArgs = ['--'];
 
-if (argv.parallel) {
-	webpackScript = 'webpack-prod-parallel';
-}
-
 if (argv.debug) {
 	webpackScript = 'webpack-debug';
 }

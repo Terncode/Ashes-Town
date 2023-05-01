@@ -9,8 +9,6 @@ import { PopoverModule } from 'ngx-bootstrap/popover';
 import { PaginationModule } from 'ngx-bootstrap/pagination';
 import { ButtonsModule } from 'ngx-bootstrap/buttons';
 import { ModalModule } from 'ngx-bootstrap/modal';
-//import { Ng2OdometerModule } from 'ng2-odometer';
-
 import { SharedModule } from '../shared/shared.module';
 
 import { KeysPipe } from './pipes/keysPipe';
@@ -70,6 +68,7 @@ import { AdminAccountsList } from './admin-account-list/admin-account-list';
 import { AdminCharacterEditor } from './admin-character-editor/admin-character-editor';
 import { PonyListRemoteItem } from './shared/pony-list-remote-item/pony-list-remote-item';
 import { AdminStats } from './admin-reports/admin-reports-perf/admin-stats';
+
 
 const routesCommon: Routes = [
 	{ path: 'accounts', component: AdminAccounts },

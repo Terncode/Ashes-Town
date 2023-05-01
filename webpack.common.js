@@ -22,16 +22,31 @@ module.exports = {
 			},
 			{
 				test: /\.css$/,
-				use: ['raw-loader'],
+				use: [{
+					loader: 'raw-loader',
+					options: {
+					esModule: false,
+					},
+				},],
 			},
 			{
 				test: /\.html$/,
-				use: ['raw-loader'],
+				use: [{
+					loader: 'raw-loader',
+					options: {
+					esModule: false,
+					},
+				},],
 			},
 			{
 				test: /\.pug$/,
 				use: [
-					'raw-loader',
+					{
+						loader: 'raw-loader',
+						options: {
+						esModule: false,
+						},
+					},
 					{
 						loader: 'pug-html-loader',
 						options: { doctype: 'html', plugins: require('pug-plugin-ng') },
@@ -41,7 +56,12 @@ module.exports = {
 			{
 				test: /\.scss$/,
 				use: [
-					'raw-loader',
+					{
+						loader: 'raw-loader',
+						options: {
+						esModule: false,
+						},
+					},
 					{
 						loader: 'postcss-loader',
 						options: {
