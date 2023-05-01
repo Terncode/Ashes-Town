@@ -1,5 +1,5 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
-import { Account, Event, SERVER_LABELS, ChatEvent } from '../../../../common/adminInterfaces';
+import { Account, NMMEvent, SERVER_LABELS, ChatEvent } from '../../../../common/adminInterfaces';
 import { AdminModel } from '../../../services/adminModel';
 import { faLanguage, faTrash, faComment, faClipboard } from '../../../../client/icons';
 import { getTranslationUrl } from '../../../../common/adminUtils';
@@ -16,28 +16,28 @@ export class EventsTable {
 	readonly langIcon = faLanguage;
 	readonly trashIcon = faTrash;
 	readonly commentIcon = faComment;
-	@Input() events!: Event[];
+	@Input() events!: NMMEvent[];
 	@Input() noBadge!: boolean;
 	@Input() sourceAccountTableName = 'Source account';
 	@Output() showChat = new EventEmitter<ChatEvent>();
 	@Output() addChat = new EventEmitter<ChatEvent>();
-	@Output() removedEvent = new EventEmitter<Event>();
+	@Output() removedEvent = new EventEmitter<NMMEvent>();
 	@Output() clickDate = new EventEmitter<{created: boolean, date: Date | undefined }>();
 	constructor(private model: AdminModel, private router: Router, private storage: StorageService) {
 	}
-	serverLabel(e: Event) {
+	serverLabel(e: NMMEvent) {
 		return SERVER_LABELS[e.server] || 'badge-none';
 	}
-	remove(e: Event) {
+	remove(e: NMMEvent) {
 		this.model.removeEvent(e._id);
 		this.removedEvent.emit(e);
 	}
-	removeAll(e: Event) {
+	removeAll(e: NMMEvent) {
 		this.model.events
 			.filter(x => x.message === e.message)
 			.forEach(x => this.model.removeEvent(x._id));
 	}
-	copyToNotes(e: Event, account: Account | undefined) {
+	copyToNotes(e: NMMEvent, account: Account | undefined) {
 		if (account) {
 			const desc = e.desc ? `: ${e.desc}` : '';
 			const count = e.count > 1 ? `[${e.count}] ` : '';
@@ -45,23 +45,23 @@ export class EventsTable {
 			this.model.setNote(account._id, note.trim());
 		}
 	}
-	translateUrl(e: Event) {
+	translateUrl(e: NMMEvent) {
 		return getTranslationUrl(e.desc);
 	}
-	onShowChat(e: MouseEvent, event: Event, account: Account | undefined) {
+	onShowChat(e: MouseEvent, event: NMMEvent, account: Account | undefined) {
 		if (e.shiftKey) {
 			this.addChat.emit({ event, account });
 		} else {
 			this.showChat.emit({ event, account });
 		}
 	}
-	shouldShowChatActions(event: Event) {
+	shouldShowChatActions(event: NMMEvent) {
 		return event.type === 'Mod-Suspicious';
 	}
 	get shouldShowActions()	{
 		return (this.events.length || this.events.find(e => e.type === 'Mod-Suspicious'));
 	}
-	onAddChat(event: Event, account: Account | undefined) {
+	onAddChat(event: NMMEvent, account: Account | undefined) {
 		this.addChat.emit({ event, account });
 	}
 	goToAccount(event: MouseEvent, id: string) {
@@ -76,7 +76,7 @@ export class EventsTable {
 	get animatedCounters() {
 		return !this.storage.getBoolean('animated-counters');
 	}
-	dateClick(created: boolean, event: Event) {
+	dateClick(created: boolean, event: NMMEvent) {
 		const date = created ? event.createdAt : event.updatedAt;
 		this.clickDate.next({created, date});
 	}

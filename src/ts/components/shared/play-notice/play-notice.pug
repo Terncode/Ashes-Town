@@ -1,10 +1,21 @@
 .mx-auto.text-left.text-large(style="max-width: 400px;")
-	h5 {{generalRules}}
-	ul.text-muted.list-rules
-		li(*ngFor="let r of rules") {{r}}
-	p.text-muted For more details about the rules, see our #[a(routerLink="/help" fragment="rules") Help page].
-	hr
+	
+	ng-template([ngIf]="!renderSupNotice")
+		h5 {{generalRules}}
+		ul.text-muted.list-rules
+			li(*ngFor="let r of rules") {{r}}
+		p.text-muted For more details about the rules, see our #[a(routerLink="/help" fragment="rules") Help page].
+		hr
 
+	ng-template([ngIf]="renderSupNotice")
+		hr
+		h5 This is supporter only server
+		p.text-muted
+		| You have to buy supporter tier {{ supporterLevel }} to get full access to this page
+
+		.form-group.m-2
+			support-button([forceDropdown]="true")
+		hr
 	h5 This is a Pony Town custom server
 	p.text-muted
 		| This game is very #[strong early in development]. There might be bugs and occasional downtimes.

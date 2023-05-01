@@ -6,16 +6,16 @@ import {
 	findFriendIds, findHidesForMerge, HideRequest
 } from '../db';
 import { accountChanged, accountMerged, RemovedDocument } from '../internal';
-import { system } from '../logger';
+import { logSystem } from '../logger';
 import { makeQueued } from '../utils/taskQueue';
 import {
 	AccountBase, MergeData, MergeAccountData, AccountState, AccountFlags, MergeHideData
 } from '../../common/adminInterfaces';
 import { kickFromAllServers } from './admin';
 import { InventoryItem, InventoryObject } from '../../common/interfaces';
-import { convertToysToNewFormat } from '../toys';
 import { addOneItemToInventory, cloneInventory, emptyInventory } from '../../common/inventory';
 import { UpdateQuery } from 'mongoose';
+import { convertToysToNewFormat } from '../../common/toys';
 
 function mergeBan(a: number | undefined, b: number | undefined): number {
 	return (a === -1 || b === -1) ? -1 : Math.max(a || 0, b || 0);
@@ -142,11 +142,11 @@ async function merge(
 	const ban = mergeBan(account.ban, merge.ban);
 	const shadow = mergeBan(account.shadow, merge.shadow);
 	const mute = mergeBan(account.mute, merge.mute);
-	const supporterTier = Math.max(toInt(account.supporterTier), toInt(merge.supporterTier));
+	const supporterLevel = Math.max(toInt(account.supporterLevel), toInt(merge.supporterLevel));
 	const counters = assignWith(account.counters || {}, merge.counters || {}, (a, b) => (a | 0) + (b | 0));
 	const creatingDuplicatesFlag = creatingDuplicates ? AccountFlags.CreatingDuplicates : 0;
 	const flags = account.flags | merge.flags | creatingDuplicatesFlag;
-	const supporter = toInt(account.supporter) | toInt(merge.supporter);
+	const supporterFlags = toInt(account.supporterFlags) | toInt(merge.supporterFlags);
 	const birthdate = maxDate(account.birthdate, merge.birthdate);
 	const supporterLog = mergeLists(account.supporterLog, merge.supporterLog, 10);
 	const supporterTotal = toInt(account.supporterTotal) + toInt(merge.supporterTotal);
@@ -164,8 +164,8 @@ async function merge(
 	merges.push({ id: withId, name: merge.name, date: new Date(), reason, data });
 
 	const update: Partial<AccountBase<string>> = {
-		origins, ignores, emails, note, lastVisit, ban, shadow, mute, flags, counters, supporterTier, supporter, merges,
-		createdAt, supporterLog, supporterTotal, banLog, state, alert, birthdate, inventory,
+		origins, ignores, emails, note, lastVisit, ban, shadow, mute, flags, counters, supporterLevel, supporterFlags,
+		merges, createdAt, supporterLog, supporterTotal, banLog, state, alert, birthdate, inventory,
 	};
 	if (birthyear)
 		update.birthyear = birthyear;
@@ -199,7 +199,7 @@ async function merge(
 	await accountMerged(id, withId);
 	await accountChanged(id);
 
-	system(account._id, `Merged ${account.name} with ${merge.name} [${merge._id}] (${reason}) (${Date.now() - start}ms)`);
+	logSystem(account._id, `Merged ${account.name} with ${merge.name} [${merge._id}] (${reason}) (${Date.now() - start}ms)`);
 }
 
 async function removeDuplicateFriendRequests(id: string) {
@@ -311,7 +311,7 @@ export async function split(
 		accountChanged(accountId),
 	]);
 
-	system(account._id, `Split off ${unmerge.name} [${unmerge._id}] (${reason}) (${Date.now() - start}ms)`);
+	logSystem(account._id, `Split off ${unmerge.name} [${unmerge._id}] (${reason}) (${Date.now() - start}ms)`);
 }
 
 export const mergeAccounts = makeQueued(merge);

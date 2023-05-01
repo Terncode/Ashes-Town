@@ -9,7 +9,7 @@ import { StorageService } from '../../../components/services/storageService';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import * as moment from 'moment';
 import { isHidden } from '../../../common/entityUtils';
-import { writeClipboard } from '../../../common/utils';
+import { getSignature, writeClipboard } from '../../../common/utils';
 
 @Component({
 	selector: 'mod-box',
@@ -295,6 +295,13 @@ export class ModBox implements OnDestroy {
 	}
 	tpThem() {
 		this.modAction(ModAction.tpThem);
-
+	}
+	sign() {
+		if (this.model.account && this.note) {
+			const sign = `\n${getSignature(this.model.account)}`;
+			if (!this.note.endsWith(sign)) {
+				this.note += sign;
+			}
+		}
 	}
 }

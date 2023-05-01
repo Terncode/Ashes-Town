@@ -1,6 +1,7 @@
 import { sort } from 'timsort';
 import {
-	Entity, EntityState, BodyAnimation, Point, EntityFlags, IMap, Pony, Says, EntityPlayerState, WorldMap, TileType, PonyInfoBase, SpriteSetBase, BodyAnimationFrame, HeadAnimationFrame
+	Entity, EntityState, BodyAnimation, Point, EntityFlags, IMap, Pony, Says, EntityPlayerState,
+	WorldMap, TileType, PonyInfoBase, SpriteSetBase, BodyAnimationFrame, HeadAnimationFrame
 } from './interfaces';
 import { hasFlag, distance, pushUniq, setFlag, includes, clamp, removeItemFast } from './utils';
 import { stand, sit, lie, fly, flyBug, swim, drunk, drunkSit, defaultBodyFrame, defaultHeadAnimation, defaultHeadFrame } from './ponyAnimations';
@@ -352,6 +353,10 @@ export function isPony(entity: Entity): entity is Pony {
 export function canPonyFly(info: PonyInfoBase<any, SpriteSetBase>) {
 	const type = info.wings && info.wings.type || 0;
 	return type > 0;
+}
+
+export function canExtendWingsOnGround(info?: PonyInfoBase<any, any>) {
+	return (info && (info.wings || info.wingRight));
 }
 
 export function canPonyMagic(info: PonyInfoBase<any, SpriteSetBase>) {

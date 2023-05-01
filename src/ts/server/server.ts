@@ -41,7 +41,7 @@ import {
 	pollServers, pollDiskSpace, pollCertificateExpirationDate, startBansCleanup, pollMemoryUsage,
 	/*startMergesCleanup,*/ startStrayAuthsCleanup, startClearOldIgnores, startCollectingUsersVisitedCount,
 	startSupporterInvitesCleanup, startPotentialDuplicatesCleanup, startAccountAlertsCleanup,
-	startClearTo10Origns, startClearVeryOldOrigns
+	startClearTo10Origns, startClearVeryOldOrigns, pollCpuUsage
 } from './polling';
 import { pathTo } from './paths';
 import { liveSettings } from './liveSettings';
@@ -452,6 +452,7 @@ reloadSettings().then(() => {
 	if (args.admin) {
 		pollDiskSpace();
 		pollMemoryUsage();
+		pollCpuUsage();
 		pollCertificateExpirationDate();
 	}
 

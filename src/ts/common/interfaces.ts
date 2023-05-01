@@ -13,6 +13,12 @@ export interface Dict<T> {
 	[key: string]: T;
 }
 
+export interface SupporterDict<T> {
+	default: T;
+	[Level: number]: T;
+}
+
+
 export const enum Season {
 	Summer = 1,
 	Autumn = 2,
@@ -205,24 +211,24 @@ export const enum EntityState {
 	HeadTurned = 4,
 	Magic = 8,
 	// CanFly ?, // Or in flags ?
-
+	OpenedWings = 16,
 	// pony state
-	PonyStanding = 0 << 4,
-	PonyWalking = 1 << 4,
-	PonyTrotting = 2 << 4,
-	PonySitting = 3 << 4,
-	PonyLying = 4 << 4,
-	PonyFlying = 5 << 4,
-	PonySprinting = 6 << 4,
-	PonyDrunkStanding = 7 << 4,
-	PonyDrunkSitting = 8 << 4,
-	PonyJumping = 9 << 4,
-	PonyStateMask = 0xf << 4,
+	PonyStanding = 0 << 5,
+	PonyWalking = 1 << 5,
+	PonyTrotting = 2 << 5,
+	PonySitting = 3 << 5,
+	PonyLying = 4 << 5,
+	PonyFlying = 5 << 5,
+	PonySprinting = 6 << 5,
+	PonyDrunkStanding = 7 << 5,
+	PonyDrunkSitting = 8 << 5,
+	PonyJumping = 9 << 5,
+	PonyStateMask = 0xf << 5,
 
 	// animated entities
 	AnimationMask = 0xf << 4,
 
-	// max 0xff
+	// max 0xfff
 }
 
 export const enum Variant {
@@ -769,6 +775,7 @@ export interface Pony extends Entity {
 	discardBatch: boolean;
 	headTime: number;
 	blinkTime: number;
+	wingOverrideTime: number;
 	nextBlink: number;
 	ponyState: PonyState;
 	drawingOptions: DrawPonyOptions;
@@ -959,9 +966,9 @@ export interface AccountDataExtra {
 	sites?: SocialSite[];
 	ponies?: PonyObject[];
 	supporterInvited?: boolean;
-	editor?: EntitiesEditorInfo;
-	alert?: string;
 }
+
+//	editor?: EntitiesEditorInfo;
 
 export const enum AccountDataFlags {
 	None = 0,
@@ -1091,18 +1098,13 @@ export interface AccountData extends AccountDataExtra {
 	birthyear?: number;
 	settings: AccountSettings;
 	characterCount: number;
-	supporter?: SupporterData;
+	supporter?: number;
+	supporterAccessOnly?: number;
 	roles?: string[] | undefined;
 	check?: any;
 	flags: AccountDataFlags;
 	warningAlert?: string;
 }
-
-export interface SupporterData {
-	level: SupporterTierFlags;
-	actualLevel: number;
-}
-
 
 export interface InventoryObject {
 	items: (InventoryItem | null)[];
@@ -1524,6 +1526,7 @@ export interface ChatMessage {
 	message: string;
 	type: MessageType;
 	isFromFriend: boolean;
+	timestamp: Date;
 	isBroadcast?: boolean;
 }
 
@@ -1712,11 +1715,13 @@ export const enum Action {
 	ToggleTallWalls,
 	Shoot,
 	MeleeAttack,
+	OpenWings,
 
 	HoldTool,
 	MoveEntity,
 	MoneyUpdate,
 	Freeze,
+	SupportUpdate,
 	KickReason
 }
 export enum HistoryActionResult {
@@ -1871,6 +1876,7 @@ export interface SpriteSet<T> extends SpriteSetBase {
 export interface PonyInfoBase<T, SET> {
 	//body: SET | undefined;
 	head: SET | undefined;
+	extraFaceMarkings: SET | undefined;
 	nose: SET | undefined;
 	ears: SET | undefined;
 	horn: SET | undefined;
@@ -1950,6 +1956,7 @@ export interface PonyInfoBase<T, SET> {
 	eyelashColor: T | undefined;
 	eyelashColorLeft: T | undefined;
 	faceAccAboveMask: boolean | undefined;
+	hasExtraFaceMarkings: boolean | undefined;
 
 	fangs: number | undefined;
 	muzzle: number | undefined;
@@ -2097,6 +2104,8 @@ export interface PonyState {
 	headTurned: boolean;
 	headTilt: number;
 	headTurn: number;
+	wingFrameOverride: number;
+	wingFrameRightOverride: number;
 	blinkFrame: number;
 	expression: Expression | undefined;
 	holding: Entity | undefined;
@@ -2420,7 +2429,7 @@ export const enum ExpressionExtra {
 	Cry = 4, // overrides tears
 	Tears = 8,
 	Hearts = 16,
-	Drunk = 32
+	Drunk = 32,
 	//max: 63
 }
 
@@ -2644,13 +2653,6 @@ export interface WeatherHandler {
 	transition?: number;
 }
 
-export interface MapLimits {
-	base: number;
-	supporter1: number;
-	supporter2: number;
-	supporter3: number;
-}
-
 export enum RoleState {
 	None = 0,
 	Op,
@@ -2670,7 +2672,7 @@ export interface LeftToggleSubscription {
 	toggled: boolean;
 }
 
-export const enum SupporterTierFlags {
+export const enum SupporterLevel {
 	None = 0,
 	Supporter0 = 1,
 	Supporter1 = 2,

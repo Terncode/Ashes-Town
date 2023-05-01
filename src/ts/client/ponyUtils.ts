@@ -45,7 +45,7 @@ export const backHoovesInFront = [false, false, true, false, false];
 
 const bodyFrames = sprites.body.length;
 
-export const wings = createCompleteSets(sprites.wings, 3 + 10);
+export const wings = createCompleteSets(sprites.wings, 3 + 12);
 export const tails = createCompleteSets(sprites.tails, 3);
 export const chest = createCompleteSets(sprites.chestAccessories, bodyFrames);
 export const chestBehind = createCompleteSets(sprites.chestAccessoriesBehind, bodyFrames);
@@ -198,7 +198,7 @@ export function getPonyHoldType(pony?: Pony) {
 }
 
 
-const mockWorldState: EntityWorldState = { season: Season.Spring, holiday: Holiday.None };
+export const mockWorldState: EntityWorldState = { season: Season.Spring, holiday: Holiday.None };
 
 export function updateStateHeld(state: PonyState, browser: BrowserSettings, pony?: PonyObject, serverId?: string) {
 	const charRenderHeld = browser.charRenderHeld === undefined ? true : browser.charRenderHeld;

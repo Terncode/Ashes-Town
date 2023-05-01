@@ -1,5 +1,8 @@
 import { Component } from '@angular/core';
-import { discordLink } from '../../../client/data';
+import { discordInviteLinkGlobal, discordInviteLinkRu } from '../../../client/data';
+import { definedLocalization } from '../../../client/gameUtils';
+import * as lang from '../../../client/localization/langApp';
+import { faGlobe } from '../../../generated/fa-icons';
 
 @Component({
 	selector: 'discord-button',
@@ -7,7 +10,13 @@ import { discordLink } from '../../../client/data';
 	styleUrls: ['discord-button.scss'],
 })
 export class DiscordButton {
-	readonly discordLink = discordLink;
-	constructor() {
+	readonly lang = lang;
+	readonly discordInviteLink = discordInviteLinkGlobal;
+	readonly discordInviteLinkRu = discordInviteLinkRu;
+	readonly globe = faGlobe;
+	constructor() {}
+
+	getLang(index: number) {
+		return definedLocalization.get(index);
 	}
 }

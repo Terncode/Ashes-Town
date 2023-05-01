@@ -332,6 +332,9 @@ function createPonyEntity(
 		}
 	}
 
+	if (hasFlag(state, EntityState.OpenedWings)) {
+		pony.ponyState.wingFrameOverride = 5;
+	}
 	return pony;
 }
 
@@ -1040,7 +1043,7 @@ export function handleSay(game: PonyTownGame, entity: Entity | FakeEntity, messa
 		if (shouldShowChatMessageInChatlog(game, entity, type)) {
             const { id, name = '', crc } = entity;
         	const isFromSelf = entity === game.player;
-            game.messageQueue.push({ id, crc, name, message, type,
+            game.messageQueue.push({ id, timestamp: new Date,  crc, name, message, type,
             	isFromFriend: (!!friend && friend.online) || (isFromSelf && type !== MessageType.System) });
         }
 	}

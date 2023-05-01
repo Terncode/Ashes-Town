@@ -133,12 +133,12 @@ export const lShowFpsHelp = DefinedLocalization.define({
 	ru: 'Показать счётчик FPS',
 });
 export const lHideHud = DefinedLocalization.define({
-	default: 'Hide caps counter',
-	ru: 'Скрыть количество крышек',
+	default: 'Dynamic HUD',
+	ru: 'Динамический интерфейс',
 });
 export const lHideHudHelp = DefinedLocalization.define({
-	default: 'Hide number of collected caps in top right corner',
-	ru: 'Скрыть количество собранных крышек в верхнем правом углу',
+	default: 'Automatically hides some UI elements when they are not in use',
+	ru: 'Автоматическое скрытие частей интерфейса когда они не используются',
 });
 
 export const lTouchHud = DefinedLocalization.define({
@@ -148,10 +148,10 @@ export const lTouchHud = DefinedLocalization.define({
 
 export const lTouchHudHelp = DefinedLocalization.define({
 	default: 'Enables/Disables advanced touch joystick HUD',
-	ru: 'Включает/выключает продвинутое управление джойстиком', //ru: need to see in action
+	ru: 'Включает/выключает продвинутое управление джойстиком',
 });
 
-export const lGpu = DefinedLocalization.define({ // is this even translateable? //if you unscramble it
+export const lGpu = DefinedLocalization.define({
 	default: 'GPU',
 	ru: 'Графический процессор',
 });
@@ -320,7 +320,7 @@ export const lDisableInvItemPickups = DefinedLocalization.define({
 	ru: 'Отключить поднятие предметов',
 });
 export const lDisableInvItemPickupsHelp = DefinedLocalization.define({
-	default: 'Enableds/Disables dropped inventory item pickups',
+	default: 'Enables/Disables dropped inventory item pickups',
 	ru: 'Включает/выключает возможность подбора предметов инвентаря с земли',
 });
 export const lDisableHouseToolsShortcuts = DefinedLocalization.define({
@@ -373,12 +373,12 @@ export const lSetupKeybinds = DefinedLocalization.define({
 	ru: 'Настройка клавиш',
 });
 
-export const lSmoothCamHelp = DefinedLocalization.define({
-	default: 'Enables/Disables camera movemnt animation',
-	// ru: '',
-});
-
 export const lSmoothCam = DefinedLocalization.define({
 	default: 'Smooth camera',
-	// ru: '',
+	ru: 'Плавная камера',
+});
+
+export const lSmoothCamHelp = DefinedLocalization.define({
+	default: 'Enables/Disables camera movement animation',
+	ru: 'Включает/выключает движение анимации камеры',
 });

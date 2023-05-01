@@ -1,4 +1,5 @@
 import { LogEntry } from '../common/adminInterfaces';
+import { escape } from 'lodash';
 import { highlightWords, SupporterChange } from '../common/adminUtils';
 import { element, textNode } from './htmlUtils';
 import { faPlusCircle, faClock, faMinusCircle, faCaretSquareUp, faCaretSquareDown } from './icons';

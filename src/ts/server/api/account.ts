@@ -1,7 +1,7 @@
 import * as moment from 'moment';
 import { ACCOUNT_NAME_MAX_LENGTH, ACCOUNT_NAME_MIN_LENGTH, MIN_CHATLOG_RANGE, MAX_CHATLOG_RANGE, HIDES_PER_PAGE } from '../../common/constants';
 import {
-	UpdateAccountData, AccountSettings, AccountData, ModAction, EntitiesEditorInfo, EntityNameTypes
+	UpdateAccountData, AccountSettings, AccountData, ModAction, EntityNameTypes, EntitiesEditorInfo
 } from '../../common/interfaces';
 import { getModState } from '../../common/accountUtils';
 import { toAccountData, toPonyObject, toSocialSite, toPonyObjectFields, toSocialSiteFields } from '../serverUtils';
@@ -11,13 +11,14 @@ import {
 } from '../db';
 import { UserError } from '../userError';
 import * as entities from '../../common/entities';
-import { includes, clamp, createValidBirthDate, parseISODate, formatISODate } from '../../common/utils';
+import { includes, clamp, createValidBirthDate, parseISODate, formatISODate, isNullUndefined } from '../../common/utils';
 import { getAccountAlertMessage } from '../accountUtils';
 import { getAge } from '../../common/adminUtils';
-
-import { cleanName } from '../../common/stringUtils';
 import { UpdateQuery } from 'mongoose';
-
+import { getOriginFromHTTP } from '../originUtils';
+import { Request } from 'express';
+import { config } from '../config';
+import { cleanName } from '../../common/stringUtils';
 
 export type GetAccountCharacters = ReturnType<typeof createGetAccountCharacters>;
 export type UpdateAccount = ReturnType<typeof createUpdateAccount>;
@@ -37,24 +38,6 @@ export const allEntities = Object.keys(entities)
 	.filter(key => !includes(exclude, key))
 	.filter(key => !key || (entities as any)[key].type !== entities.item.type);
 
-function getEntityNamesToTypes() {
-	const result: EntityNameTypes[] = [];
-
-	for (const name of allEntities) {
-		const created = (entities as any)[name](0, 0);
-		const array = Array.isArray(created) ? created : [created];
-		const types = array.map(e => e.type);
-		result.push({ name, types });
-	}
-
-	return result;
-}
-
-const entitiesInfo: EntitiesEditorInfo = {
-	typeToName: entities.getEntityTypesAndNames(),
-	nameToTypes: getEntityNamesToTypes(),
-	names: allEntities,
-};
 
 interface ModActions {
 	name: string;
@@ -181,7 +164,7 @@ function fixAccountSettings(settings: AccountSettings | undefined) {
 
 export const createGetAccountData =
 	(findCharacters: FindCharacters, findAuths: FindAuths) =>
-		async (account: IAccount): Promise<AccountData> => {
+		async (req: Request, account: IAccount): Promise<AccountData> => {
 			const [ponies, auths] = await Promise.all([
 				findCharacters(account._id, toPonyObjectFields),
 				findAuths(account._id, toSocialSiteFields),
@@ -191,6 +174,11 @@ export const createGetAccountData =
 			data.ponies = ponies.map(toPonyObject) as any;
 			data.sites = auths.map(toSocialSite);
 			data.alert = getAccountAlertMessage(account);
+			const origin = getOriginFromHTTP(req);
+			const country = origin.country.toUpperCase();
+			if (!isNullUndefined(config.supporterAccessOnly)) {
+				data.supporterAccessOnly = config.supporterAccessOnly;
+			}
 
 			const mod = getModState(account);
 			if (mod) {
@@ -209,13 +197,29 @@ export const createGetAccountData =
 				}
 				data.check = modCheck;
 			}
-
-			if ((BETA || EXPERIMENTAL) && mod) {
-				data.editor = entitiesInfo;
-			}
-
 			return data;
 		};
+
+
+export function createEntityMapper(): EntitiesEditorInfo {
+	const  getEntityNamesToTypes = () => {
+		const result: EntityNameTypes[] = [];
+		for (const name of allEntities) {
+			const created = (entities as any)[name](0, 0);
+			const array = Array.isArray(created) ? created : [created];
+			const types = array.map(e => e.type);
+			result.push({ name, types });
+		}
+
+		return result;
+	};
+
+	return {
+		typeToName: entities.getEntityTypesAndNames(),
+		nameToTypes: getEntityNamesToTypes(),
+		names: allEntities,
+	};
+}
 
 export async function getFriends(account: IAccount) {
 	return findFriends(account._id, true);
@@ -306,7 +310,3 @@ export const createRemoveSite =
 
 			return {};
 		};
-
-export async function removeHide(account: IAccount, hideId: string) {
-	await HideRequest.deleteOne({ source: account._id, _id: hideId }).exec();
-}

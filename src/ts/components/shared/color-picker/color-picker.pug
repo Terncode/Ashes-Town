@@ -1,7 +1,9 @@
 .color-picker.dropdown(
 	[class.disabled]="isDisabled" [class.open]="isOpen" [class.show]="isOpen")
 	//-[class.indicator]="indicatorColor"
-	.color-picker-box([style.background-color]="bg")
+	.color-picker-box.color-picker-box-transparent()
+		.color-picker-box-color([style.background-color]="bg")
+
 	input.form-control.color-picker-input(
 		#input
 		type="text"
@@ -24,3 +26,6 @@
 			.color-wheel-circle-sv([style.left.%]="svLeft" [style.top.%]="svTop")
 		.color-picker-hue((agDrag)="dragHue($event)" agDragRelative="self" [agDragPrevent]="true")
 			.color-wheel-circle-hue([style.top.%]="hueTop")
+		.color-picker-transparent.ml-2(*ngIf="allowTransparent" (agDrag)="dragTran($event)" agDragRelative="self" [agDragPrevent]="true")
+			.color-wheel-circle-hue([style.top.%]="transparent")
+			.color-picker-tran-grad([style.background-image]="transparentGradient")

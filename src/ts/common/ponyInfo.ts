@@ -4,10 +4,9 @@ import {
 	PonyInfo, SpriteSet, PalettePonyInfo, PaletteSpriteSet, PaletteManager, Palette, ColorExtraSets, PonyInfoBase,
 	PonyInfoNumber, ColorExtra
 } from './interfaces';
-import { toInt, array, includes, att } from './utils';
-import { CM_SIZE } from './constants';
-import { parseColorFast, colorToHexRGB, darkenForOutline } from './color';
-import { BLACK, fillToOutline, fillToOutlineColor, WHITE, TRANSPARENT, fillToOutlineWithDarken } from './colors';
+import { toInt, array, includes, att, cloneDeep, clamp } from './utils';
+import { parseColorFast, colorToHexRGB, darkenForOutline, parseColor, makeTransparent, getAlpha } from './color';
+import { BLACK, fillToOutline, fillToOutlineColor, WHITE, TRANSPARENT, fillToOutlineWithDarkenAlpha, fillToOutlineAlpha } from './colors';
 import {
 	mergedManes, mergedBackManes, mergedFacialHair, mergedMasks, mergedEarAccessories, mergedChestAccessories,
 	SLEEVED_ACCESSORIES, mergedBackAccessories, mergedExtraAccessories, mergedHeadAccessories, mergedBodyExtras, SLEEVED_BACK_ACCESSORIES, BATTLE_SADDLE
@@ -48,7 +47,6 @@ export function spriteSet(type: number, lockFirstFill = true, fill = 'ffd700', o
 
 	const fills = [fill, ...otherFills];
 	const outlines = fills.map(fillToOutline);
-
 	return {
 		type,
 		pattern: 0,
@@ -73,6 +71,7 @@ export function createDefaultPony(): PonyInfo {
 export function createBasePony(): PonyInfo {
 	return syncLockedPonyInfo({
 		head: spriteSet(0, true, 'ff0000', ['800000', '32cd32', 'da70d6', 'dc143c', '7fffd4']),
+		extraFaceMarkings: spriteSet(0, true, 'ffffffff', ['800000', '32cd32', 'da70d6', 'dc143c', '7fffd4', 'ffff00', '0000ff']),
 		nose: spriteSet(0, true, 'ff0000', ['800000', '32cd32', 'da70d6', 'dc143c', '7fffd4']),
 		ears: spriteSet(0, true, 'ff0000'),
 		horn: spriteSet(0, true, 'ff0000'),
@@ -174,6 +173,7 @@ export function createBasePony(): PonyInfo {
 		darkenLockedOutlines: false,
 
 		faceAccAboveMask: false,
+		hasExtraFaceMarkings: false,
 	});
 }
 
@@ -256,6 +256,44 @@ function syncLockedSpritesSet2<T>(
 	}
 }
 
+function transparentinize<T>(set: SpriteSet<T> | undefined, makeTransparent: (color: T, alpha: number) => T, fillToOutline: FillToOutline<T>, getAlpha: (color: T) => number,  fallbackColor: T) {
+	if (set === undefined)
+		return;
+
+	const fills = set.fills;
+
+	if (!fills)
+		return;
+
+	const lockFills = set.lockFills;
+
+	if (lockFills) {
+		for (let i = 0; i < lockFills.length; i++) {
+			if (lockFills[i]) {
+				fills[i] = makeTransparent(fills[i] || fallbackColor, 0.7);
+			}
+		}
+	}
+
+	const outlines = set.outlines;
+	const lockOutlines = set.lockOutlines;
+
+	if (outlines && lockOutlines) {
+		for (let i = 0; i < lockOutlines.length; i++) {
+			if (lockOutlines[i]) {
+				if (lockFills && lockFills[i]) {
+					outlines[i] = makeTransparent(outlines[i] || fallbackColor, 0.7);
+				} else {
+					const color = fillToOutline(fills[i]) || fallbackColor;
+					const alphaPercentage = getAlpha(fills[i] || fallbackColor) / 0xff;
+					const clamped = clamp(alphaPercentage, 0, 1);
+					outlines[i] = makeTransparent(color, clamped);
+				}
+			}
+		}
+	}
+}
+
 function getFillOf2<T>(set: SpriteSet<T> | undefined, defaultColor: T): T | undefined {
 	return set && set.type && set.fills && set.fills[0] || defaultColor;
 }
@@ -265,7 +303,7 @@ function getOutlineOf2<T>(set: SpriteSet<T> | undefined, defaultColor: T): T | u
 }
 
 function syncLockedBasePonyInfo<T>(
-	info: PonyInfoGeneric<T>, fillToOutline: FillToOutline<T>, defaultColor: T
+	info: PonyInfoGeneric<T>, fillToOutline: FillToOutline<T>, defaultColor: T, makeTransparent: (color: T, alpha: number) => T, getAlpha: (color: T) => number
 ): PonyInfoGeneric<T> {
 	const customOutlines = !!info.customOutlines;
 
@@ -299,6 +337,8 @@ function syncLockedBasePonyInfo<T>(
 	}
 
 	syncLockedSpriteSet<T>(info.head, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
+	syncLockedSpriteSet<T>(info.extraFaceMarkings, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
+	transparentinize(info.extraFaceMarkings, makeTransparent, fillToOutline, getAlpha, defaultColor);
 	syncLockedSpriteSet<T>(info.nose, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
 	syncLockedSpriteSet<T>(info.ears, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
 	syncLockedSpriteSet<T>(info.horn, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
@@ -404,10 +444,12 @@ function syncLockedBasePonyInfo<T>(
 	return info;
 }
 
+
 export function syncLockedPonyInfo(info: PonyInfo): PonyInfo {
 	const darkenLocked = !!info.freeOutlines && !!info.darkenLockedOutlines;
-	const fillToOutlineFunc = darkenLocked ? fillToOutlineWithDarken : fillToOutline;
-	return syncLockedBasePonyInfo<string>(info, fillToOutlineFunc, '000000');
+	const fillToOutlineAlphaFunc = darkenLocked ? fillToOutlineWithDarkenAlpha : fillToOutlineAlpha;
+	return syncLockedBasePonyInfo<string>(info, fillToOutlineAlphaFunc, '000000', (color, alpha) => colorToHexRGB(makeTransparent(parseColor(color, true), alpha), true),
+		(color: string) => getAlpha(parseColor(color, true)));
 }
 
 function fillToOutlineSafe(color: number | undefined) {
@@ -421,13 +463,13 @@ function fillToOutlineSafeWithDarken(color: number | undefined) {
 export function syncLockedPonyInfoNumber(info: PonyInfoNumber): PonyInfoNumber {
 	const darkenLocked = !!info.freeOutlines && !!info.darkenLockedOutlines;
 	const fillToOutlineFunc = darkenLocked ? fillToOutlineSafeWithDarken : fillToOutlineSafe;
-	return syncLockedBasePonyInfo<number>(info, fillToOutlineFunc, BLACK);
+	return syncLockedBasePonyInfo<number>(info, fillToOutlineFunc, BLACK, makeTransparent, getAlpha);
 }
 
 // PalettePonyInfo
 
-function parseFast(color: string | undefined): number {
-	return color ? parseColorFast(color) : BLACK;
+function parseFastIfPossible(color: string | undefined): number {
+	return color ? color.length === 8 ? parseColor(color) : parseColorFast(color) : BLACK;
 }
 
 function parseCMColor(color: string): number {
@@ -438,14 +480,14 @@ export function toColorList(colors: (string | undefined)[]): Uint32Array {
 	const result = new Uint32Array(colors.length + 1);
 
 	for (let i = 0; i < colors.length; i++) {
-		result[i + 1] = parseFast(colors[i]);
+		result[i + 1] = parseFastIfPossible(colors[i]);
 	}
 
 	return result;
 }
 
 function getColorsGeneric(
-	fillColors: Arr<string>, outlineColors: Arr<string>, defaultColor: string, length: number, darken: boolean
+	fillColors: Arr<string>, outlineColors: Arr<string>, defaultColor: string, length: number, darken: boolean, alpha: boolean
 ): string[] {
 	const fills = fillColors || [];
 	const outlines = outlineColors || [];
@@ -453,9 +495,8 @@ function getColorsGeneric(
 
 	for (let i = 0; i < length; i++) {
 		colors[i * 2] = fills[i] || defaultColor;
-
 		if (darken) {
-			colors[i * 2 + 1] = outlines[i] ? colorToHexRGB(darkenForOutline(parseColorFast(outlines[i]!))) : defaultColor;
+			colors[i * 2 + 1] = outlines[i] ? colorToHexRGB(darkenForOutline(alpha ? parseColor(outlines[i]!) : parseColorFast(outlines[i]!)), alpha) : defaultColor;
 		} else {
 			colors[i * 2 + 1] = outlines[i] || defaultColor;
 		}
@@ -464,9 +505,9 @@ function getColorsGeneric(
 	return colors;
 }
 
-export function getColorsFromSet({ fills, outlines }: SpriteSet<string>, defaultColor: string, darken: boolean): string[] {
+export function getColorsFromSet({ fills, outlines }: SpriteSet<string>, defaultColor: string, darken: boolean, alpha: boolean): string[] {
 	const length = Math.max(fills ? fills.length : 0, outlines ? outlines.length : 0);
-	return getColorsGeneric(fills, outlines, defaultColor, length, darken);
+	return getColorsGeneric(fills, outlines, defaultColor, length, darken, alpha);
 }
 
 export function toColorListNumber(colors: (number | undefined)[]): Uint32Array {
@@ -479,10 +520,10 @@ export function toColorListNumber(colors: (number | undefined)[]): Uint32Array {
 	return result;
 }
 
-export type GetColorsForSet<T> = (set: SpriteSet<T>, count: number, darken: boolean) => Uint32Array;
+export type GetColorsForSet<T> = (set: SpriteSet<T>, count: number, darken: boolean, alpha: boolean) => Uint32Array;
 
-export const getColorsForSet: GetColorsForSet<string> = (set, count, darken) => {
-	const t = getColorsGeneric(set.fills, set.outlines, '000000', count, darken);
+export const getColorsForSet: GetColorsForSet<string> = (set, count, darken, alpha) => {
+	const t = getColorsGeneric(set.fills, set.outlines, '000000', count, darken, alpha);
 	return toColorList(t);
 };
 
@@ -513,11 +554,11 @@ function getExtraPalette(pattern: ColorExtra | undefined, manager: PaletteManage
 
 export function toPaletteSet<T>(
 	set: SpriteSet<T>, sets: ColorExtraSets, manager: PaletteManager, getColorsForSet: GetColorsForSet<T>,
-	hasExtra: boolean, darken: boolean
+	hasExtra: boolean, darken: boolean, alpha: boolean
 ): PaletteSpriteSet | undefined {
 	const pattern = att(att(sets, set.type), set.pattern);
 	const colorCount = pattern !== undefined && pattern.colors !== undefined ? ((pattern.colors - 1) >> 1) : 0;
-	const colors = getColorsForSet(set, colorCount, darken);
+	const colors = getColorsForSet(set, colorCount, darken, alpha);
 
 	return {
 		type: toInt(set.type),
@@ -549,16 +590,17 @@ export type ToSet<T> = (set: SpriteSet<T> | undefined, sets: ColorExtraSets, ext
 const defaultPalette = new Uint32Array(sprites.defaultPalette);
 
 export const createToPaletteSet =
-	<T>(manager: PaletteManager, getColorsForSet: GetColorsForSet<T>, extra: boolean, darken: boolean): ToSet<T> =>
-		(set, sets) => set === undefined ? undefined : toPaletteSet(set, sets, manager, getColorsForSet, extra, darken);
+	<T>(manager: PaletteManager, getColorsForSet: GetColorsForSet<T>, extra: boolean, darken: boolean, alpha: boolean): ToSet<T> =>
+		(set, sets) => set === undefined ? undefined : toPaletteSet(set, sets, manager, getColorsForSet, extra, darken, alpha);
 
 export function toPaletteGeneric<T>(
 	info: PonyInfoGeneric<T>, manager: PaletteManager, toColorList: (color: (T | undefined)[]) => Uint32Array,
 	getColorsForSet: GetColorsForSet<T>, blackColor: T, whiteColor: T, parseCMColor: (color: T) => number
 ): PalettePonyInfo {
 	const darken = !info.freeOutlines;
-	const toSet = createToPaletteSet(manager, getColorsForSet, false, darken);
-	const toSetExtra = createToPaletteSet(manager, getColorsForSet, true, darken);
+	const toSet = createToPaletteSet(manager, getColorsForSet, false, darken, false);
+	const toSetAlpha = createToPaletteSet(manager, getColorsForSet, false, darken, true);
+	const toSetExtra = createToPaletteSet(manager, getColorsForSet, true, darken, false);
 
 	const defaultSet = { type: 0, pattern: 0, fills: [info.coatFill], outlines: [info.coatOutline] };
 	// const defaultSet = { type: 0, pattern: 1, fills: [info.coatFill, whiteColor], outlines: [info.coatOutline, blackColor] };
@@ -572,6 +614,7 @@ export function toPaletteGeneric<T>(
 	return {
 		body: toSet(defaultSet, sprites.body[1]),
 		head: toSet(info.head || defaultSet, sprites.head0[1]),
+		/*    */ extraFaceMarkings: toSetAlpha(info.extraFaceMarkings || defaultSet, sprites.head0[1]),
 		nose: toSet(info.nose, sprites.noses[0]),
 		ears: toSet(info.ears || defaultSet, sprites.ears),
 		horn: toSet(info.horn, sprites.horns),
@@ -697,6 +740,7 @@ export function toPaletteGeneric<T>(
 		waterPalette: manager.addArray(sprites.pony_wake_1.palette),
 
 		faceAccAboveMask: info.faceAccAboveMask,
+		hasExtraFaceMarkings: info.hasExtraFaceMarkings,
 	};
 }
 

@@ -6,9 +6,10 @@ import * as Logger from './logger';
 import { OriginInfo, ServerConfig } from '../common/adminInterfaces';
 import { getOrigin } from './originUtils';
 import { writeAuditLog } from './logger';
+import { server } from './config';
 
 const maxDescLength = 300;
-const maxExtendedDescriptionLen = 2048;
+const maxExtendedDescriptionLen = 4096;
 
 /* istanbul ignore next */
 const createLogEvent = (config: ServerConfig) =>
@@ -63,35 +64,44 @@ export function createReporter(server: ServerConfig, account?: ID, pony?: ID, or
 		log('warning', message, desc, undefined, undefined, truncate);
 
 		if (ignoreWarnings.indexOf(message) === -1) {
-			Logger.system(accountId, message);
+			Logger.logSystem(accountId, message);
 		}
 	};
 	const warnLog = (message: string) => {
 		Logger.logger.warn(message);
 	};
+	const system = (message: string, desc?: string, logEvent = true) => {
+		if (logEvent) {
+			log('info', message, desc);
+		}
+
+		Logger.logSystem(accountId, message);
+	};
+	const systemLog = (message: string) => {
+		Logger.logSystem(accountId, message);
+		DEVELOPMENT && Logger.logger.log(message);
+	};
+	const setPony = (newPony: any) => {
+		pony = newPony;
+	};
 	const danger = (message: string, desc?: string) => {
 		log('danger', message, desc);
 		Logger.logger.error(message, desc || '');
+		if (accountId) {
+			Logger.logSystem(accountId, `[danger]: ${desc}`);
+		}
 	};
 	const error = (error: Error, desc?: string) => {
-		log('danger', error.message, desc);
+		if (!error.stack)
+			Error.captureStackTrace(error);
+
+		const actualDesc = `${error.stack}\n${desc}`;
+		log('danger', error.message, actualDesc, undefined, undefined, false);
 		Logger.logger.error(error, desc || '');
+		if (accountId) {
+			Logger.logSystem(accountId, `[error] ${error.message}: ${desc}`);
+		}
 	};
-	const system = (message: string, desc?: string, logEvent = true) => {
-			if (logEvent) {
-				log('info', message, desc);
-			}
-
-			Logger.system(accountId, message);
-		},
-		systemLog = (message: string) => {
-			Logger.system(accountId, message);
-			DEVELOPMENT && Logger.logger.log(message);
-		},
-		setPony = (newPony: any) => {
-			pony = newPony;
-		};
-
 	const suspicious = (message: string) => {
 		log('Mod-Suspicious', 'Suspicious messages', message);
 	};
@@ -124,3 +134,6 @@ export function createFromRequest(server: ServerConfig, req: Request, pony?: any
 	const origin = req ? getOrigin(req) : undefined;
 	return createReporter(server, account, pony, origin);
 }
+
+
+export const globalReporter = createReporter(server);

@@ -6,7 +6,7 @@
 	tabset.fixed-height(
 		type="pills" saveActiveTab="testing-save-tab" [destroyOnHide]="false"
 		(activeIndexChange)="tabIndex = $event")
-		tab(title="Actions" [icon]="actionsIcon")
+		tab([title]="getLang(lang.lActions)" [icon]="actionsIcon")
 			.action-columns(*tabContent
 				cdkDropList id="DDactionList" [cdkDropListConnectedTo]="['DDactionBarList']" [cdkDropListData]="actions"
 				cdkDropListSortingDisabled [cdkDropListEnterPredicate]="returnPredicate" (cdkDropListDropped)="dropListDropped($event)"
@@ -16,7 +16,7 @@
 					b.description {{ getLang(a.title) }}
 					div(*ngIf="a.key")
 						kbd-key-mapped([inputEvent]="a.key" single="0").ml-2.mb-1
-		tab(title="Building" [icon]="houseIcon")
+		tab([title]="getLang(lang.lBuilding)" [icon]="houseIcon")
 			.action-columns(*tabContent
 				cdkDropList id="DDactionList" [cdkDropListConnectedTo]="['DDactionBarList']" [cdkDropListData]="actions"
 				cdkDropListSortingDisabled [cdkDropListEnterPredicate]="returnPredicate" (cdkDropListDropped)="dropListDropped($event)"
@@ -27,7 +27,7 @@
 					div(*ngIf="a.key")
 						kbd-key-mapped([inputEvent]="a.key" single="0").ml-2.mb-1
 
-		tab(title="Expressions" [icon]="expressionsIcon")
+		tab([title]="getLang(lang.lExpressions)" [icon]="expressionsIcon")
 			div(*tabContent
 				cdkDropList id="DDexpressionList" [cdkDropListConnectedTo]="['DDactionBarList']" [cdkDropListData]="actions"
 				cdkDropListSortingDisabled [cdkDropListEnterPredicate]="returnPredicate" (cdkDropListDropped)="dropListDropped($event)"
@@ -83,7 +83,7 @@
 							custom-checkbox.ml-4([(checked)]="hearts" (checkedChange)="changed(lockEyes)") {{getLang(lang.lHearts)}}
 							custom-checkbox.ml-4([(checked)]="drunk" (checkedChange)="changed(lockEyes)") {{getLang(lang.lDrunk)}}
 
-		tab(title="Chat" [icon]="chatIcon")
+		tab([title]="getLang(lang.lChat)" [icon]="chatIcon")
 			.action-columns(*tabContent
 				cdkDropList id="DDchatList" [cdkDropListConnectedTo]="['DDactionBarList']" [cdkDropListData]="commands"
 				cdkDropListSortingDisabled [cdkDropListEnterPredicate]="returnPredicate" (cdkDropListDropped)="dropListDropped($event)"
@@ -92,7 +92,7 @@
 					action-button.mb-0.mr-2(cdkDrag [cdkDragData]="a" [action]="a" [shadow]="false")
 					b.description {{ getLang(a.title) }}
 
-		tab(title="Options" [icon]="optionsIcon")
+		tab([title]="getLang(lang.lOptions)" [icon]="optionsIcon")
 			div(*tabContent)
 				.form-group
 					custom-checkbox([(checked)]="canSetExpressionOnEffect" help="{{getLang(lang.lLockExpressionOnEffectTip)}}") {{getLang(lang.lLockExpressionOnEffect)}}

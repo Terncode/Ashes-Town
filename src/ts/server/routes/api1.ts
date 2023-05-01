@@ -1,17 +1,18 @@
-import { Router } from 'express';
+import { Router, Request } from 'express';
 import { isArray } from 'lodash';
-import { findAllCharacters, findAllVisibleAuths, IAccount, Account } from '../db';
+import { Account, findAllCharacters, findAllVisibleAuths, IAccount } from '../db';
 import { offline, hash, handleJSON, limit, notFound } from '../requestUtils';
-import { createGetAccountData } from '../api/account';
+import { createEntityMapper, createGetAccountData } from '../api/account';
 import { Settings, ServerConfig } from '../../common/adminInterfaces';
 import { includes } from '../../common/utils';
 import { AccountData } from '../../common/interfaces';
 import { parseLanguage } from '../playerUtils';
 import { DefinedLocalization } from '../../common/localization';
-import { createReporter } from '../reporter';
+import { createReporter, createFromRequest } from '../reporter';
 import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { lUnauthorizedApp } from '../localization/langMisc';
+import { isMod } from '../../common/accountUtils';
 
 
 // TODO: Move to config
@@ -39,7 +40,7 @@ export default function (server: ServerConfig, settings: Settings) {
 
 	const getAccountData = createGetAccountData(findAllCharacters, findAllVisibleAuths);
 
-	async function handleAccountRequest(account: IAccount, userAgent?: string, browserId?: string) {
+	async function handleAccountRequest(req: Request, account: IAccount, userAgent?: string, browserId?: string) {
 		if (requests < MAX_CONCURRENT_REQUESTS) {
 			requests++;
 
@@ -54,7 +55,7 @@ export default function (server: ServerConfig, settings: Settings) {
 					Account.updateOne({ _id: account._id }, { lastUserAgent, lastBrowserId });
 				}
 
-				return await getAccountData(account);
+				return await getAccountData(req, account);
 			} finally {
 				requests--;
 			}
@@ -105,7 +106,7 @@ export default function (server: ServerConfig, settings: Settings) {
 		if (!account || (settings.blockWebView && isWebView && includes(blockApps, requestedWith))) {
 			handleJSON(server, req, res, null);
 		} else if (includes(showAlertOnApps, requestedWith) || !userAgent || /^[0-9]+connection$/.test(userAgent) || userAgent === 'random' ) {
-			handleAccountRequest(account, userAgent, browserId).then(accountData => {
+			handleAccountRequest(req, account, userAgent, browserId).then(accountData => {
 				if ((accountData as { limit: boolean }).limit !== undefined) {
 					handleJSON(server, req, res, accountData);
 				} else {
@@ -117,9 +118,24 @@ export default function (server: ServerConfig, settings: Settings) {
 				handleJSON(server, req, res, accountData);
 			});
 		} else {
-			handleJSON(server, req, res, handleAccountRequest(account, userAgent, browserId));
+			handleJSON(server, req, res, handleAccountRequest(req, account, userAgent, browserId));
 		}
 	});
+	if ((BETA || EXPERIMENTAL)) {
+		const entitiesMapper = createEntityMapper();
+		app.post('/editor', offline(settings), (req, res) => {
+			const account = req.user as IAccount | undefined;
+			if (account && isMod(account)) {
+				handleJSON(server, req, res, entitiesMapper);
+			} else {
+				createFromRequest(server, req).warn('Unauthorized editor fetch', req.originalUrl);
+				res.status(400);
+				handleJSON(server, req, res, { error: 'Missing permissions' });
+			}
+		});
+	}
+
+
 	const changelog = createChangelogs();
 	app.post('/changelog', offline(settings), limit(60, 5 * 60), async (req, res, next) => {
 		const lang = req.query.lang === 'string' ? req.query.lang : 'default';

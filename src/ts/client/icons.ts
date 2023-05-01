@@ -50,6 +50,7 @@ export {
 	faComments,
 	faCommentSlash,
 	faHdd,
+	faMemory,
 	faMicrochip,
 	faUser,
 	faUsers,
@@ -135,6 +136,10 @@ export {
 	faLightbulb,
 	faDoorOpen,
 	faKeyboard,
+	faUnlock,
+	faSortAmountUp,
+	faBezierCurve,
+	faBolt,
 } from '../generated/fa-icons';
 
 import {

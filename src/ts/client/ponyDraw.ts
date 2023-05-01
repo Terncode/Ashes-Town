@@ -232,8 +232,8 @@ export function initializeToys(paletteManager: PaletteManager) {
 		set(24, 0, [0x545454ff, 0xffc018ff, 0x181818ff, 0x282828ff, 0x212121ff, 0x1d1d1dff]), //raven
 		set(25, 0, [0x161817ff, 0x4d261bff, 0x492e1aff, 0x684f2fff, 0x887f6aff]), //radroach
 
-		set(26, 0, [0xa9a694ff, 0x7a3428ff, 0xe68e4aff, 0xbf6936ff, 0x9b4e2eff]), //pumpkin
-		set(27, 0, [0xa9a694ff, 0x7a3428ff, 0xe68e4aff, 0xbf6936ff, 0x9b4e2eff, 0x551e14ff]), //jacko
+		set(26, 0, [0xa9a694ff, 0x642f04ff, 0xe68e4aff, 0xbf6936ff, 0x9b4e2eff]), //pumpkin
+		set(27, 0, [0xa9a694ff, 0x642f04ff, 0xe68e4aff, 0xbf6936ff, 0x9b4e2eff, 0x551e14ff]), //jacko
 		set(28, 0, [0xc8001dff, 0x2e2e2eff, 0xffffffff]), //bloodwing
 
 		set(29, 0, [0xf6a6aaff, 0xbcaf3dff, 0x848f8fff]), //rat gray
@@ -308,7 +308,7 @@ const wakes = [
 ];
 
 // swimming effects of different size; add value per tail
-const wakeIndices = [0, 3, 2, 3, 3, 2, 3, 0, 3, 3, 3, 2, 4, 3, 2, 2, 0, 2, 2, 2, 3, 3, 2, 3, 3, 2, 2, 3, 4, 4, 2, 3, 0, 0, 4, 3, 3, 4, 4, 0, 2, 2];
+const wakeIndices = [0, 3, 2, 3, 3, 2, 3, 0, 3, 3, 3, 2, 4, 3, 2, 2, 0, 2, 2, 2, 3, 3, 2, 3, 3, 2, 2, 3, 4, 4, 2, 3, 0, 0, 4, 3, 3, 4, 4, 0, 2, 2, 0];
 
 function getWakeIndex(info: Info) {
 	const tail = info.tail && info.tail.type || 0;
@@ -376,7 +376,9 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 
 	const shadow = atDef(state.animation.shadow, state.animationFrame, defaultShadow);
 	const backOffset = at(offsets.backAccessoryOffsets, body)!;
-	const wing = at(wings, frame.wing);
+	const wing = at(wings, state.wingFrameOverride ? state.wingFrameOverride | 0 : frame.wing);
+	const wingRight = at(wings, state.wingFrameRightOverride ? state.wingFrameRightOverride | 0 : frame.wing);
+
 	const flipped = options.flipped;
 
 	const headOffset = clamp(state.headTurn, 0, headOffsetsX.length - 1);
@@ -447,7 +449,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 
 	if (draw(options, NoDraw.Behind)) {
 		// far wing
-		drawSet(batch, wing, info.wings, x + FAR_WING_OX + wingOffset.x, y + FAR_WING_OY + wingOffset.y,
+		drawSet(batch, flipped ? wing : wingRight, info.wings, x + FAR_WING_OX + wingOffset.x, y + FAR_WING_OY + wingOffset.y,
 			FAR_COLOR);
 
 
@@ -791,7 +793,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 
 		drawSet(batch, waistBattleAccessories[waistFrame], info.waistBattleAccessory, x + waistOffset.x, y + waistOffset.y, WHITE);
 
-		drawSet(batch, wing, info.wings, x + wingOffset.x, y + wingOffset.y, WHITE);
+		drawSet(batch, flipped ? wingRight : wing, info.wings, x + wingOffset.x, y + wingOffset.y, WHITE);
 
 		if (swimming) {
 			batch.clearCrop();
@@ -1005,7 +1007,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		shouldDrawMouthAfterGun = false;
 	}
 
-	drawHead(batch, info, 0, 0, headSprite, headFrame, headAnimationProperties, state, options,
+	drawHead(batch, info, 0, 0, headSprite, headSprite, headFrame, headAnimationProperties, state, options,
 		headFlip, maneOffsetY, extraX, extraY, inFront, !hasGun || !shouldDrawMouthAfterGun);
 	//drawSet(batch, sprites.headAccessories, info.headAccessory, hatOffset.x, hatOffset.y + hatOffsetY, WHITE);
 
@@ -1051,7 +1053,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 
 		drawSet(batch, waistBattleAccessories[waistFrame], info.waistBattleAccessory, x + waistOffset.x, y + waistOffset.y, WHITE);
 
-		drawSet(batch, wing, info.wings, x + wingOffset.x, y + wingOffset.y, WHITE);
+		drawSet(batch, flipped ? wingRight : wing, info.wings, x + wingOffset.x, y + wingOffset.y, WHITE);
 
 		if (swimming) {
 			batch.clearCrop();
@@ -1090,7 +1092,7 @@ function legsRearArmor(options: DrawPonyOptions, batch: PaletteSpriteBatch, fram
 
 
 export function drawHead(
-	batch: Batch, info: Info, x: number, y: number, headSprites: ColorExtraSets, headFrame: HeadAnimationFrame,
+	batch: Batch, info: Info, x: number, y: number, headSprites: ColorExtraSets, markings: ColorExtraSets | undefined, headFrame: HeadAnimationFrame,
 	animationProperties: HeadAnimationProperties, { blinkFrame, expression, holding, blushColor, drawFaceExtra }: State,
 	options: Options, flip: boolean, maneOffsetY: number, extraX: number, extraY: number, inFront: boolean, shouldDrawMouth = true
 ) {
@@ -1098,6 +1100,10 @@ export function drawHead(
 	if (draw(options, NoDraw.Body)) {
 		if (draw(options, NoDraw.Head)) {
 			drawSet(batch, headSprites, info.head, x, y, WHITE);
+		}
+		const hasExtraFaceMarkings = info.hasExtraFaceMarkings;
+		if ((draw(options, NoDraw.Head)) && hasExtraFaceMarkings) {
+			drawSet(batch, markings, info.extraFaceMarkings, x, y, WHITE);
 		}
 
 		let eyeLeftBase = -1;

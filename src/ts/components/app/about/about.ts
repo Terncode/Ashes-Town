@@ -3,7 +3,7 @@ import { emojis } from '../../../common/emoji';
 import { getUrl } from '../../../client/rev';
 import { CREDITS, GAMESTAFF, OGCONTRIBUTORS, Credit, GameStaff, GAMEOPERATOR, GAMEMODERATOR, PASTSTAFFGROUP } from '../../../client/credits';
 import { CHANGELOG } from '../../../generated/changelog/changelog';
-import { discordLink, contactEmail } from '../../../client/data';
+import { discordInviteLinkGlobal, contactEmail } from '../../../client/data';
 import { ActivatedRoute } from '@angular/router';
 import { definedLocalization } from '../../../client/gameUtils';
 import { Model } from '../../services/model';
@@ -43,7 +43,7 @@ export class About {
 	readonly paststaffgroup = PASTSTAFFGROUP;
 	readonly OGcontributors = OGCONTRIBUTORS;
 	readonly rewards = lang.lSupporterRewardsList;
-	readonly discordLink = discordLink;
+	readonly discordLink = discordInviteLinkGlobal;
 	readonly contactEmail = contactEmail;
 	readonly changelogIcon = faList;
 	readonly spinnerIcon = faSpinner;
@@ -91,6 +91,10 @@ export class About {
 			this.fetchingChangelog = false;
 		}
 	}
+	get changelogExist() {
+		return !!CHANGELOG[Object.keys(CHANGELOG)[0]];
+	}
+
 	get canShowLoadMoreChangelogButton() {
 		const lang = definedLocalization.getLangKeys()[0];
 		if (this.model.changelog && this.model.changelog.lang && this.model.changelog.lang !== lang) {

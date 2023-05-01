@@ -45,6 +45,26 @@ export const createCachedTest = (wholeWords = false, wordsInSentience = false) =
 	};
 };
 
+function createCachedTestRegEx() {
+	let cachedList: string | undefined = undefined;
+	let cachedRegex: RegExp | undefined = undefined;
+
+	return (list: string | undefined, value: string) => {
+		if (cachedList !== list) {
+			cachedList = list;
+			const lines = list && compact(list.split(/\r?\n/).map(x => x.trim()));
+			if (lines && lines.length) {
+				const combined = lines.join('|');
+				cachedRegex = new RegExp(combined, 'ui');
+			} else {
+				cachedRegex = undefined;
+			}
+		}
+
+		return cachedRegex ? cachedRegex.test(value) : false;
+	};
+}
+
 export const createIsSuspiciousMessage = (general: GeneralSettings) => {
 	const test = createCachedTest();
 	const testWholeSentenceInstant = createCachedTest(false, true);
@@ -52,12 +72,16 @@ export const createIsSuspiciousMessage = (general: GeneralSettings) => {
 	const testWhole = createCachedTest(true);
 	const testSafeInstant = createCachedTest();
 	const testWholeInstant = createCachedTest(true);
+	const regEx = createCachedTestRegEx();
 
 	return (text: string, { filterSwears }: GameServerSettings): Suspicious => {
 		if (test(general.suspiciousMessages, text))
 			return Suspicious.Very;
 
 		if (testWholeSentenceInstant(general.suspiciousMessagesWordsInSentence, text))
+			return Suspicious.Very;
+
+		if (regEx(general.suspiciousMessagesRegex, text))
 			return Suspicious.Very;
 
 		if (filterSwears) {
@@ -124,9 +148,6 @@ function comparePonyInfoFields(a: any, b: any): boolean {
 }
 
 // forbidden messages
-
-
-// forbidden messages
 const forbiddenMessageFilter = [
 	/f[ae]nt[ae]sy *.? *t..n/i,
 	/ф[аэе]нт[ае][зс]и *.? *т..н/i,
@@ -134,7 +155,8 @@ const forbiddenMessageFilter = [
 	/д[её]рганс?[ т]/i,
 	/д ?[её] ?р ?г ?[у] ?н/i,
 	/d[еeu*]rg[eua]n/i,
-	/d ?e ?r ?g ?u ?n/i
+	/d ?e ?r ?g ?u ?n/i,
+	/forgott?enho.+?me/i, // dergun new domain
 ];
 
 const forbiddenNamesFilter = [

@@ -10,6 +10,8 @@ import { Character } from '../../../../common/adminInterfaces';
 export class PonyInfoRemote implements OnDestroy {
 	@Input() highlight = false;
 	@Input() showName = false;
+	@Input() popoverPlacement?: string;
+	@Input() adaptivePosition?: boolean;
 	pony?: Character;
 	private _ponyId?: string;
 	private subscription?: Subscription;

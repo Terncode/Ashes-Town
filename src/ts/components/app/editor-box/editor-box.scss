@@ -1,0 +1,58 @@
+.editor-row {
+    display: block;
+    width: 500px;
+    position: absolute;
+    top: 36px;
+    left: 0;
+}
+
+.editor-wp {
+    display: block;
+    width: 250px;
+    height: 350px;
+    position: absolute;
+    top: 36px;
+    left: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.editor-wps {
+    border: 1px solid rga(255, 255, 255, 0.1);
+}
+
+.input {
+    height: 25px;
+    padding: 5px;
+}
+
+.editor-ent-bar {
+    position:fixed;
+    width: 100%;
+    left: 0px;
+    top: 45px;
+    border-radius: 2px;
+}
+
+.editor-ent-container {
+    margin: 5px;
+    height: 210px;
+    background: rgba(55, 59, 55, 0.5);
+    display: flex;
+    overflow: auto;
+    text-align:
+    center;
+    user-select: none;
+}
+
+.editor-ent-title {
+    display: inline-block;
+    width: 90%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.editor-tile-drop {
+    height: 250px;
+    overflow: auto;
+}

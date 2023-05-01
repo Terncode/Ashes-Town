@@ -513,6 +513,12 @@ export const lCharSameSleeves = DefinedLocalization.define({
 	default: 'Use the same sleeves',
 	ru: 'Исп. одинаковые рукава',
 });
+
+export const lCharExtraPattern = DefinedLocalization.define({
+	default: 'Extra pattern',
+	ru: 'Дополнительный окрас',
+});
+
 export const lCharNoFly = DefinedLocalization.define({
 	default: 'This wing combination doesn\'t allow you to fly',
 	ru: 'Эта комбинация крыльев не позволит вам летать',
@@ -821,6 +827,26 @@ export const lCharEdit = DefinedLocalization.define({
 export const lCharName = DefinedLocalization.define({
 	default: 'Name of your character',
 	ru: 'Введите имя персонажа'
+});
+
+export const lActivate = DefinedLocalization.define({
+	default: 'Activate',
+	ru: 'Активировать',
+});
+
+export const lJoinOnDiscord = DefinedLocalization.define({
+	default: 'Join us on Discord!',
+	ru: 'Подключайтесь к нам в Discord!',
+});
+
+export const lDiscordMain = DefinedLocalization.define({
+	default: 'Ashes Town main Discord',
+	ru: 'Ashes Town основной Discord',
+});
+
+export const lDiscordMainRu = DefinedLocalization.define({
+	default: 'Ashes Town Russian Discord',
+	ru: 'Ashes Town русскоязычный Discord',
 });
 
 export const lMonthsName = [

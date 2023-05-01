@@ -9,7 +9,7 @@ import {
 	HeadAnimationFrame as IHeadAnimationFrame,
 	ColorExtraSet, PonyInfo, PonyObject, BodyShadow, PonyEye, HeadAnimationProperties
 } from '../../../common/interfaces';
-import { removeItem, repeat, isKeyEventInvalid, cloneDeep, array, hasFlag } from '../../../common/utils';
+import { removeItem, repeat, isKeyEventInvalid, cloneDeep, array, hasFlag} from '../../../common/utils';
 import { toPalette, createDefaultPony, syncLockedPonyInfo } from '../../../common/ponyInfo';
 import { KeyString } from '../../../client/input/input';
 import { defaultPonyState, defaultDrawPonyOptions } from '../../../common/ponyHelpers';
@@ -29,6 +29,8 @@ import {
 import { FrameService, FrameLoop } from '../../services/frameService';
 import { StorageService } from '../../services/storageService';
 import { decompressPonyString } from '../../../common/compressPony';
+import { BsModalService } from 'ngx-bootstrap/modal';
+import { customConfirm } from '../../../client/popups/confirm';
 import { saveCanvas } from '../../../client/saveAs';
 import { loadAndInitSpriteSheets } from '../../../client/loadSprites';
 import { createEyeSprite } from '../../../common/spriteUtils';
@@ -129,7 +131,7 @@ export class ToolsAnimation implements OnInit, OnDestroy {
 	headAnimations: HeadAnimation[] = headAnimations.map(fromHeadAnimation);
 	headAnimation: HeadAnimation;
 	body = sprites.body.map(x => x && x[0] && x[0]![0].color).map(color => ({ color: color!, colors: 2 }));
-	wing = sprites.wings.map(types => types![3]![0]!);
+	wing = sprites.wings.map(types => types![3] ? types![3]![0]! : undefined);
 	tail = sprites.tails.map(types => types![17]![0]!);
 	frontLegs: ColorExtraSet = sprites.frontLegs.map(x => x && x[0] && x[0]![0].color).map(color => ({ color: color!, colors: 2 }));
 	backLegs: ColorExtraSet = sprites.backLegs.map(x => x && x[0] && x[0]![0].color).map(color => ({ color: color!, colors: 2 }));
@@ -150,6 +152,7 @@ export class ToolsAnimation implements OnInit, OnDestroy {
 		private http: HttpClient,
 		private route: ActivatedRoute,
 		private storage: StorageService,
+		private bsModalService: BsModalService,
 		frameService: FrameService
 	) {
 		this.mode = storage.getItem('tools-animation-mode') as AnimationMode || 'body';
@@ -330,10 +333,10 @@ export class ToolsAnimation implements OnInit, OnDestroy {
 		animations.push(animation);
 		this.selectAnimation(animation);
 	}
-	removeAnimation() {
+	async removeAnimation() {
 		const animations = this.animations;
 
-		if (animations.length && confirm('are you sure ?')) {
+		if (animations.length && await customConfirm(this.bsModalService, 'Are you sure that you want to remove animation?')) {
 			removeItem(animations, this.animation);
 			this.selectAnimation(animations[0]);
 		}
@@ -375,10 +378,10 @@ export class ToolsAnimation implements OnInit, OnDestroy {
 		this.update();
 		this.frame++;
 	}
-	removeFrame() {
+	async removeFrame() {
 		const frames = this.frames;
 
-		if (frames.length && confirm('are you sure ?')) {
+		if (frames.length && (await customConfirm(this.bsModalService, 'Are you sure that you want to remove frame?'))) {
 			frames.splice(this.frame, 1);
 			this.update();
 			this.frame = Math.min(this.frame, frames.length - 1);

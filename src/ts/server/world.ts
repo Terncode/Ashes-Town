@@ -3,7 +3,7 @@ import { compact } from 'lodash';
 import {
 	TileType, WorldState, Season, Holiday, WorldStateFlags, LeaveReason, NotificationFlags, UpdateFlags, Action, counterNow, Weather, WallType, Rect
 } from '../common/interfaces';
-import { distance, clamp, randomPoint, includes, fromNow, attachDebugMethod, } from '../common/utils';
+import { distance, clamp, randomPoint, includes, fromNow, attachDebugMethod, isNullUndefined } from '../common/utils';
 import { HOUR_LENGTH, DAY_LENGTH } from '../common/timeUtils';
 import {
 	AFK_TIMEOUT, MAP_DISCARD_TIMEOUT, JOINS_PER_UPDATE, REMOVE_INTERVAL, REMOVE_TIMEOUT,
@@ -17,12 +17,12 @@ import { getModInfo } from './accountUtils';
 import { IAccount } from './db';
 import { PartyService } from './services/party';
 import { NotificationService } from './services/notification';
-import { AroundEntry, ServerLiveSettings, ServerConfig } from '../common/adminInterfaces';
+import { AroundEntry, ServerLiveSettings, ServerConfig, AccountParty } from '../common/adminInterfaces';
 import { fixPosition, updateEntity, pushRemoveEntityToClient, pushUpdateEntityToClient, pushUpdateEntity } from './entityUtils';
-import { isBanned, isShadowed } from '../common/adminUtils';
+import { isBanned, isShadowed, supporterData } from '../common/adminUtils';
 import {
 	createAndUpdateCharacterState, setEntityExpression, reloadFriends, updateEntityPlayerState, resetClientUpdates,
-	isMutedOrShadowed, decreasesDrunk, applyDrunkExpression, bindMapUndoRedo, setDrunkAndState, removeMintAltEffect, addMintAltEffect, removeTheFence, killPlayer
+	isMutedOrShadowed, decreasesDrunk, applyDrunkExpression, bindMapUndoRedo, setDrunkAndState, removeMintAltEffect, addMintAltEffect, killPlayer
 } from './playerUtils';
 import {
 	sparseRegionUpdate, addToRegion, removeFromRegion, unsubscribeFromOutOfRangeRegions,
@@ -68,7 +68,9 @@ import { AIcontroller } from './controllers/aiController';
 import { PlayerTradeService } from './services/playerTradeService';
 import { ClientsMapper } from './serverUtils';
 import { WeatherController } from './controllers';
+import { saySystem } from './chat';
 import { lUpdateNotif1 } from '../common/localization/langCommon';
+import { stringifyInventory } from '../common/inventory';
 
 
 interface MapSwitch {
@@ -713,15 +715,8 @@ export class World {
 		return { totalUpdates, reusedUpdates };
 	}
 	private getClientAfkTimeout(client: IClient) {
-		if (client.supporterData) {
-			switch (client.supporterData.actualLevel) {
-				case 1:
-					return AFK_TIMEOUT.Sup1;
-				case 2:
-					return AFK_TIMEOUT.Sup2;
-				case 3:
-					return AFK_TIMEOUT.Sup3;
-			}
+		if (client.supporter !== undefined) {
+			return AFK_TIMEOUT[client.supporter] || AFK_TIMEOUT.default;
 		}
 		return AFK_TIMEOUT.default;
 	}
@@ -836,7 +831,9 @@ export class World {
 
 		client.inventory.sync();
 		client.actionParam(-1, Action.MoneyUpdate, client.money.get());
-		//client.reporter.systemLog(`Join inventory: ${JSON.stringify(client.inventory.get())}`);
+		if (this.getSettings().verboseLogging) {
+			client.reporter.systemLog(`Join inventory: ${stringifyInventory(client.inventory.get())}`);
+		}
 
 		if (BETA) {
 			timingStart('minimap');
@@ -845,7 +842,6 @@ export class World {
 		}
 
 		updateCamera(client.camera, client.pony, map);
-		removeTheFence(client, true);
 		const options = client.pony.options || {};
 		const drunkLevel = options.drunk || 0;
 		const mintAls = options.mintAls || 0;
@@ -932,6 +928,10 @@ export class World {
 	}
 	leaveClient(client: IClient) {
 		const friends = findAllOnlineFriends(this, client);
+
+		if (this.getSettings().verboseLogging) {
+			client.reporter.systemLog(`Leave inventory: ${stringifyInventory(client.inventory.get())}`);
+		}
 
 		if (!client.accountSettings.hidden) {
 			for (const friend of friends) {
@@ -1031,14 +1031,14 @@ export class World {
 	}
 	accountUpdated(account: IAccount) {
 		const accountId = account._id.toString();
-		const client = findClientByAccountId(this, accountId);
-
-		if (client) {
-			this.updateClientAccount(client, account);
-
-			for (const c of this.activeClients.clients) {
-				if (c.mod && c.selected === client.pony) {
-					pushUpdateEntityToClient(c, { entity: client.pony, flags: UpdateFlags.Options, options: { modInfo: getModInfo(client, c, this.freezeService) } });
+		const clients = [findClientByAccountId(this, accountId), this.offlineClients.getClientByAccountId(accountId)];
+		for (const client of clients) {
+			if (client) {
+				this.updateClientAccount(client, account);
+				for (const c of this.activeClients.clients) {
+					if (c.mod && c.selected === client.pony) {
+						pushUpdateEntityToClient(c, { entity: client.pony, flags: UpdateFlags.Options, options: { modInfo: getModInfo(client, c, this.freezeService) } });
+					}
 				}
 			}
 		}
@@ -1069,6 +1069,22 @@ export class World {
 
 		const money = client.account && client.account.state && client.account.state.caps ? client.account.state.caps : 0;
 		client.actionParam(-1, Action.MoneyUpdate, money);
+		const sup = supporterData(newAccount);
+		if (client.account && sup !== client.supporter) {
+			const prev = client.supporter;
+			client.supporter = sup;
+			if (isNullUndefined(prev)) {
+				saySystem(client, `Supporter has been given to your account. Level ${sup}`);
+			} else if (isNullUndefined(sup)) {
+				saySystem(client, `Supporter has been removed from your account`);
+			} else if (prev > sup) {
+				saySystem(client, `Your supporter has been lowered from tier ${prev} to tier ${sup}`);
+			} else if (prev < sup) {
+				saySystem(client, `Your supporter has been increased from tier ${sup} to tier ${prev}`);
+			}
+			client.actionParam(-1, Action.SupportUpdate, sup);
+		}
+
 		if (shouldSendAcl) {
 			sendAcl(client);
 		}
@@ -1142,7 +1158,6 @@ export function goToMapByCords(world: World, map: ServerMap, client: IClient, ar
 	world.switchToMap(client, map, x, y);
 }
 
-
 function findOrCreateMapInstance(world: World, id: MapId, instance: string) {
 	let map = world.maps.find(m => m.id === id && m.instance === instance);
 
@@ -1172,6 +1187,9 @@ function findOrCreateMapInstance(world: World, id: MapId, instance: string) {
 				map = createStableMap(world);
 				break;
 			case 'stable3':
+				map = createStableMap(world);
+				break;
+			case 'stable4':
 				map = createStableMap(world);
 				break;
 			case 'secondmap':
@@ -1309,4 +1327,17 @@ export function findClientsAroundAccountId(world: World, accountId: string): Aro
 		.filter(x => x.distance < 5 || x.party)
 		.sort((a, b) => a.distance - b.distance)
 		.slice(0, 12) : [];
+}
+
+export function getClientPartyMembers(world: World, accountId: string): AccountParty | null {
+	const client = findClientByAccountId(world, accountId);
+	if (client && client.party) {
+		return {
+			leader: client.party.leader.accountId,
+			members: client.party.clients.map(c => c.accountId),
+			partyId: client.party.id,
+		};
+	}
+
+	return null;
 }

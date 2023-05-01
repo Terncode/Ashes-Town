@@ -2,20 +2,17 @@ import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators, createVendingMachine } from './utils/mapUtils';
+import { addSpawnPointIndicators, createDrinkingFountain, createKuler, createVendingMachine } from './utils/mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { TileType, MapType, Holiday, ServerFlags, Season } from '../../common/interfaces';
 import { hasFlag } from '../../common/utils';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
-import { setEntityAnimation, setEntityName } from '../entityUtils';
 import { createCoolDownGive, createHoverVoid, createSignWithText } from '../controllerUtils';
 import * as ctrl from '../controllers';
 import { vendingMachineTradeItems } from '../tradeItems';
-import { holdItem, decreasesDrunk } from '../playerUtils';
 import { createWarp, createWarpFromPoint, createWarpToPoint, linkWarp, Warp, WarpFrom, WarpTo } from '../../common/warp';
-import { lOutOfOrder, lStableElevator, lStableFloorName } from '../localization/langMaps';
-import { stableFurnitureDrinkFountainAnimation } from '../../common/entities';
+import { lStableElevator, lStableFloorName } from '../localization/langMaps';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable1.json'), 'utf8'));
 
@@ -138,45 +135,8 @@ export function createStableMap(world: World): ServerMap {
 
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 
-	const drinkingFountain = (x: number, y: number, type: 'right' | 'left') => {
-		let fountainType = entities.dummy;
-		let water = entities.dummy(x, y);
-		let delay = 5;
-
-		switch (type) {
-			case 'right':
-				fountainType = entities.stableFurnitureDrinkFountainRight;
-				water = entities.stableFurnitureDrinkFountainWaterRight(x, y);
-				break;
-			case 'left':
-				fountainType = entities.stableFurnitureDrinkFountainLeft;
-				water = entities.stableFurnitureDrinkFountainWaterLeft(x, y);
-				break;
-		}
-		add(water);
-		const fountain = world.addEntity(fountainType(x, y), map);
-
-		fountain.serverUpdate = delta => {
-			delay -= delta;
-			fountain.interact = (_, client ) => {
-				if (delay < 0) {
-					setEntityAnimation(water, stableFurnitureDrinkFountainAnimation.water);
-					delay = 5;
-					decreasesDrunk(client, 1);
-					const options = client.pony.options;
-					if (options && (options.hold === entities.emptyglassHeld.type)) {
-						holdItem(client.pony, entities.water2held.type);
-					}
-				} else if (delay < 1) {
-					setEntityAnimation(water, stableFurnitureDrinkFountainAnimation.nowater);
-				}
-			};
-		};
-		//setEntityName(fountain, 'Drinking fountain');
-		return fountain;
-	};
-	drinkingFountain(11.3125, 30.5, 'right');
-	drinkingFountain(45.53125, 30.5, 'left');
+	createDrinkingFountain(11.3125, 30.5, 'right', add);
+	createDrinkingFountain(45.53125, 30.5, 'left', add);
 	//stable door open
 	add(entities.stableWallDoorNoCol(27, 35));
 	add(entities.stableWallDoorArc(28.5, 35));
@@ -248,19 +208,7 @@ export function createStableMap(world: World): ServerMap {
 		entities.vendingEmpty3,
 	], vendingMachineTradeItems);
 
-
-	function kuler(x: number, y: number) {
-		const kuler = entities.kuler(x, y) as ServerEntity;
-		kuler.interact = (_, client ) => {
-			const options = client.pony.options;
-			if (options && (!options.hold || options.hold === entities.emptyglassHeld.type)) {
-				holdItem(client.pony, entities.water2held.type);
-			}
-		};
-		setEntityName(kuler, 'Water dispenser');
-		return kuler;
-	}
-	add(kuler(30.78125, 21.71));
+	createKuler(30.78125, 21.71, add);
 
 	const ctrls = map.controllers;
 
@@ -293,8 +241,12 @@ export function createStableMap(world: World): ServerMap {
 	// Added: 20 / 337
 	add(entities.table1metalstableonly(24.375, 15.5));
 	add(entities.stableWallLongNoCover(30, 15));
-	add(entities.stableWallLongNoCover(27, 15));
-	add(entities.stableWallLongNoCover(33, 15));
+	add(entities.stableWallNoCover(27, 15));
+	add(entities.stableWallNoCover(28, 15));
+	add(entities.stableWallNoBordersNoCover(29, 15));
+	add(entities.stableWallNoCover(33, 15));
+	add(entities.stableWallNoCover(34, 15));
+	add(entities.stableWallNoBordersNoCover(35, 15));
 	add(entities.stableWallTopMiddleTop(26.75, 15));
 	add(entities.stableWallTopMiddleTop(30, 15));
 	add(entities.stableWallMiddleNoCollider(26.75, 18));
@@ -354,7 +306,7 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.stableInWallConcreteNoCover(13, 26));
 	// Added: 80 / 337
 	add(entities.stableWallTopCorner2(19, 26));
-	add(entities.stableWallNoCover(18, 26));
+	add(entities.stableWallNoBordersNoCover(18, 26));
 	add(entities.stableWallHalfLeft1(20, 21));
 	add(entities.stableWallHalf(21, 21));
 	add(entities.stableWallHalfSingle(25, 21));
@@ -470,11 +422,11 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.benchMetal(45.5, 28));
 	// Added: 190 / 337
 	add(entities.stableInWallConcreteNoCover(43, 26));
-	add(entities.stableWallNoCover(44, 26));
+	add(entities.stableWallNoBordersNoCover(44, 26));
 	add(entities.stableWallTopCorner3(10.75, 35));
 	add(entities.stableWallHalf(13, 36));
 	add(entities.stableWallHalfLeft2(12, 36));
-	add(entities.stableWall(11, 35));
+	add(entities.stableWallNoBorders(11, 35));
 	add(entities.stableWallHalfSingle(17, 36));
 	add(entities.stableWallHalfSingle(16, 36));
 	add(entities.stableWallTopCorner2(12, 35));
@@ -642,7 +594,7 @@ export function createStableMap(world: World): ServerMap {
 	return map;
 }
 
-export function createStableElevators(world: World, stable1: ServerMap, stable2: ServerMap, stable3?: ServerMap) {
+export function createStableElevators(world: World, stable1: ServerMap, stable2: ServerMap, stable3: ServerMap) {
 	createWarp({
 		name: lStableElevator, world,
 		warps: createLeftElevator(stable1, stable2, stable3)
@@ -658,7 +610,7 @@ export function createStableElevators(world: World, stable1: ServerMap, stable2:
 
 
 const trigger = entities.triggerHouseDoor;
-function createLeftElevator(stable1: ServerMap, stable2: ServerMap, stable3?: ServerMap): Warp {
+function createLeftElevator(stable1: ServerMap, stable2: ServerMap, stable3: ServerMap): Warp {
 	const from: WarpFrom[] = [];
 	const to: WarpTo[] = [];
 
@@ -670,32 +622,20 @@ function createLeftElevator(stable1: ServerMap, stable2: ServerMap, stable3?: Se
 
 	const stable2El = linkWarp(
 		createWarpFromPoint(stable2, 36.5, 63, trigger),
-
 		createWarpToPoint('stable2', lStableFloorName[1], 'stableFloor2Left'));
 	from.push(stable2El.from);
 	to.push(stable2El.to);
 
-	if (stable3) {
-		const stable3El = linkWarp(
-			createWarpFromPoint(stable3, 10.5, 6, trigger),
-			createWarpToPoint('stable3', lStableFloorName[2], 'stableFloor3Left'));
-		from.push(stable3El.from);
-		to.push(stable3El.to);
-	} else {
-		const stable3El = linkWarp(
-			// warping back to stable2 since stable3 is not ready
-			createWarpFromPoint(stable2, 10.5, 6, trigger),
-			//createWarpToPoint('stable3', lStableFloorName[2], 'stableFloor3Left'));
-			createWarpToPoint('stable2', lStableFloorName[2], 'stableFloor2Left'));
-		stable3El.to.disabled = lOutOfOrder;
-		from.push(stable3El.from);
-		to.push(stable3El.to);
-	}
+	const stable3El = linkWarp(
+		createWarpFromPoint(stable3, 39.5, 56, trigger),
+		createWarpToPoint('stable3', lStableFloorName[2], 'stableFloor3Left'));
+	from.push(stable3El.from);
+	to.push(stable3El.to);
 
 	return { from, to };
 }
 
-function createRightElevator(stable1: ServerMap, stable2: ServerMap, stable3?: ServerMap): Warp {
+function createRightElevator(stable1: ServerMap, stable2: ServerMap, stable3: ServerMap): Warp {
 	const from: WarpFrom[] = [];
 	const to: WarpTo[] = [];
 
@@ -712,22 +652,13 @@ function createRightElevator(stable1: ServerMap, stable2: ServerMap, stable3?: S
 	from.push(stable2El.from);
 	to.push(stable2El.to);
 
-	if (stable3) {
-		const stable3El = linkWarp(
-			createWarpFromPoint(stable3, 36, 5, trigger),
-			createWarpToPoint('stable3', lStableFloorName[2], 'stableFloor3Right'));
-		from.push(stable3El.from);
-		to.push(stable3El.to);
-	} else {
-		const stable3El = linkWarp(
-			// warping back to stable2 since stable3 is not ready
-			createWarpFromPoint(stable2, 36, 5, trigger),
-			//createWarpToPoint('stable3', lStableFloorName[2], 'stableFloor3Right'));
-			createWarpToPoint('stable2', lStableFloorName[2], 'stableFloor2Right'));
-		stable3El.to.disabled = lOutOfOrder;
-		from.push(stable3El.from);
-		to.push(stable3El.to);
-	}
+
+	const stable3El = linkWarp(
+		createWarpFromPoint(stable3, 63.5, 56, trigger),
+		createWarpToPoint('stable3', lStableFloorName[2], 'stableFloor3Right'));
+	from.push(stable3El.from);
+	to.push(stable3El.to);
+
 
 	return { from, to };
 }

@@ -1,0 +1,14 @@
+@import 'partials/variables';
+
+table, tr {
+    border: 1px solid $primary;
+    margin: 2px;
+}
+
+th, td {
+    border-left: 1px solid $primary;
+    padding: 10px;
+}
+td:first-child, td:first-child {
+    font-weight: bold;
+}

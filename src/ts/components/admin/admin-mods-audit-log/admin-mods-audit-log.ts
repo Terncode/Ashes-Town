@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { faFilter } from '../../../client/icons';
 import { AdminModel } from '../../services/adminModel';
 import { BaseEventTable } from '../base-event-tab';
-import { Event } from '../../../common/adminInterfaces';
+import { NMMEvent } from '../../../common/adminInterfaces';
 import { AuditLogAction } from '../../../server/serverInterfaces';
 import * as moment from 'moment';
 import { debounce } from 'lodash';
@@ -63,7 +63,12 @@ const auditLogActions: AuditOptions[] = [
 	'Set note' ,
 	'Set alert',
 	'Timeout account',
+	'Toy unlocks',
+	'Unhide',
+	'Character state update',
+	'Reset admin stats',
 ];
+
 @Component({
 	selector: 'admin-mods-audit-log',
 	templateUrl: 'admin-mods-audit-log.pug',
@@ -87,7 +92,7 @@ export class AdminModsAuditLog extends BaseEventTable {
 		super(model);
 		this.eventType = 'audit-log';
 
-		this.filterItems = (items: Event[], search: string) => {
+		this.filterItems = (items: NMMEvent[], search: string) => {
 			if (this.executerAccount) {
 				items = items.filter(e => e.sourceAccount === this.executerAccount);
 			}

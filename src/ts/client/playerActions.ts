@@ -3,14 +3,14 @@ import { canPonyLie, canPonyFlyUp, canPonyStand, canPonySit, doBoopPonyAction } 
 import { PonyTownGame } from './game';
 import {
 	setPonyState, canBoop, isPonyLying, isPonyFlying, isPonyStanding, isPonySitting, getInteractBounds,
-	isFacingRight, closestEntity, entityInRange, isPonyDrunkStanding, isPonyDrunkSitting, isPonyDrunk, isPony
+	isFacingRight, closestEntity, entityInRange, isPonyDrunkStanding, isPonyDrunkSitting, isPonyDrunk, isPony, canExtendWingsOnGround
 } from '../common/entityUtils';
-import { EntityState, Action, Pony, ChatType, EntityFlags, Point, Rect, MapFlags } from '../common/interfaces';
+import { EntityState, Action, Pony, ChatType, EntityFlags, Point, Rect, MapFlags, Entity } from '../common/interfaces';
 import { FLY_DELAY, } from '../common/constants';
 import { randomString } from '../common/stringUtils';
 import { centerPoint } from '../common/rect';
 import { pointToWorld, roundPositionX, roundPositionY } from '../common/positionUtils';
-import { symGameMap } from '../common/symbols';
+import { symGameMap, symPalettePonyInfo } from '../common/symbols';
 import { massiveLights } from '../common/entityConstants';
 import { pickAnyEntities, pickEntitiesByRect } from '../common/bounds';
 
@@ -49,6 +49,16 @@ export function handleActionCommand(message: string, game: PonyTownGame): boolea
 						standAction(player, game);
 					} else {
 						sitAction(player, game);
+					}
+				}
+				return true;
+			case 'extendwings':
+			case 'extend-wings':
+			case 'open-wings':
+			case 'openwings':
+				if (player) {
+					if (canExtendWingsOnGround(player[symPalettePonyInfo])) {
+						game.send(server => server.action(Action.OpenWings));
 					}
 				}
 				return true;
@@ -197,13 +207,15 @@ export function interact(game: PonyTownGame, shift: boolean) {
 	}
 }
 
-function applyAdditionalFilterToEntities(game: PonyTownGame) {
+function applyAdditionalFilterToEntities(game: PonyTownGame, original: Entity[]) {
+	let mut = [...original];
 	if (game.editor.ignoreClientSide) {
-		game.editor.selectedEntities = game.editor.selectedEntities.filter(e => e.id !== 0);
+		mut = mut.filter(e => e.id !== 0);
 	}
 	if (game.editor.ignoreGiantLights) {
-		game.editor.selectedEntities = game.editor.selectedEntities.filter(e => !massiveLights.has(e.type));
+		mut = mut.filter(e => !massiveLights.has(e.type));
 	}
+	return mut;
 }
 
 export function editorSelectEntities(game: PonyTownGame, rect: Rect, shift: boolean, ctrl: boolean) {
@@ -212,10 +224,12 @@ export function editorSelectEntities(game: PonyTownGame, rect: Rect, shift: bool
 	const xw = rect.x + rect.w;
 	const yh = rect.y + rect.h;
 	game.apply(() => {
-		let entities = game[symGameMap].entities.filter(e => e.x > x && e.y > y && e.x < xw && e.y < yh);
+		const selected = game[symGameMap].entities.filter(e => e.x > x && e.y > y && e.x < xw && e.y < yh);
+		let entities = applyAdditionalFilterToEntities(game, selected);
+
 		if (!shift) {
 			if (!entities.length) {
-				const pickedEntities = pickAnyEntities(game[symGameMap], rect);
+				const pickedEntities = applyAdditionalFilterToEntities(game, pickAnyEntities(game[symGameMap], rect));
 				let entity = pickedEntities[0];
 				if (game.editor.selectedEntities.length === 1) {
 					entity = pickedEntities[Math.max((pickedEntities.indexOf(game.editor.selectedEntities[0]!) + 1) % pickedEntities.length, 0)];
@@ -225,17 +239,16 @@ export function editorSelectEntities(game: PonyTownGame, rect: Rect, shift: bool
 				}
 			}
 			if (ctrl) {
-				entities.forEach(e => {
-					if (game.editor.selectedEntities.includes(e)) {
-						removeItem(game.editor.selectedEntities, e);
+				for (const entity of entities) {
+					if (game.editor.selectedEntities.includes(entity)) {
+						removeItem(game.editor.selectedEntities, entity);
 					} else {
-						pushUniq(game.editor.selectedEntities, e);
+						pushUniq(game.editor.selectedEntities, entity);
 					}
-				});
+				}
 			} else {
 				game.editor.selectedEntities = entities;
 			}
-			applyAdditionalFilterToEntities(game);
 			return;
 		}
 
@@ -247,7 +260,6 @@ export function editorSelectEntities(game: PonyTownGame, rect: Rect, shift: bool
 			const entity = entities[(index + 1) % entities.length];
 			game.editor.selectedEntities = entity ? [entity] : [];
 		}
-		applyAdditionalFilterToEntities(game);
 	});
 }
 

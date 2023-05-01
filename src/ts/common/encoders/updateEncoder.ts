@@ -48,7 +48,7 @@ export function writeOneUpdate(
 	}
 
 	if ((flags & UpdateFlags.State) !== 0) {
-		writeUint8(writer, entity.state);
+		writeUint16(writer, entity.state);
 	}
 
 	if ((flags & UpdateFlags.Expression) !== 0) {

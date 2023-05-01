@@ -1,5 +1,7 @@
 import { Component, Input, OnDestroy } from '@angular/core';
+import { Router } from '@angular/router';
 import { Account } from '../../../../common/adminInterfaces';
+import { isModTab } from '../../../../common/adminUtils';
 import { Subscription } from '../../../../common/interfaces';
 import { AdminModel } from '../../../services/adminModel';
 
@@ -10,13 +12,14 @@ import { AdminModel } from '../../../services/adminModel';
 export class AccountInfoRemote implements OnDestroy {
 	@Input() extendedAuths = false;
 	@Input() popoverPlacement?: string;
+	@Input() adaptivePosition?: boolean;
 	@Input() showDuplicates = false;
 	@Input() basic = false;
 	@Input() basicClickable = false;
 	account?: Account;
 	private _accountId?: string;
 	private subscription?: Subscription;
-	constructor(private model: AdminModel) {
+	constructor(private model: AdminModel, private router: Router) {
 	}
 	ngOnDestroy() {
 		this.subscription && this.subscription.unsubscribe();
@@ -41,5 +44,8 @@ export class AccountInfoRemote implements OnDestroy {
 			this.subscription = this.model.accounts
 				.subscribe(this.accountId, account => this.account = account);
 		}
+	}
+	get routerLink() {
+		return [isModTab(this.router) ? '/mods' : '/admin', 'accounts', this.accountId];
 	}
 }

@@ -47,6 +47,7 @@ interface ChatLogLineDOM {
 
 export interface ChatLogMessage {
 	message: string;
+	timestamp: Date;
 	name?: string;
 	crc?: number;
 	prefix?: string;
@@ -140,22 +141,16 @@ export function updateChatLogLine(line: ChatLogLineDOM, entry: ChatLogMessage, h
 	line.root.className = `chat-line ${hasSpace ? '' : 'chat-line-break '}${classes}`.trim();
 	line.label.style.display = label ? 'inline' : 'none';
 	line.labelText.nodeValue = label ? `[${label}]` : '';
-
 	updateChatLogName(line, entry);
-	updateTime(line, hourMode);
-
 	line.prefixText.nodeValue = prefix || '';
 	line.suffixText.nodeValue = suffix ? ` ${suffix}: ` : ': ';
 	replaceNodes(line.message, message);
-}
 
-function updateTime(line: ChatLogLineDOM, hourMode?: '12' | '24') {
-	line.time.style.display = 'inline';
-	if (!hourMode) return;
-	if (hourMode === '24')
-		replaceNodes(line.timeContent, `[${moment().format('HH:mm:ss')}] `);
-	if (hourMode === '12')
-		replaceNodes(line.timeContent, `[${moment().format('LTS')}] `);
+	if (hourMode) {
+		replaceNodes(line.timeContent, hourMode === '24' ? `[${moment(entry.timestamp).format('HH:mm:ss')}]` : `[${moment(entry.timestamp).format('LTS')}]`);
+	} else {
+		replaceNodes(line.timeContent, '');
+	}
 }
 
 function setNameColors(line: ChatLogLineDOM | undefined, colors?: string[]) {
@@ -286,7 +281,7 @@ export class ChatLog implements AfterViewInit, OnInit, OnDestroy, DoCheck {
 					this.clearList();
 				}
 				game.onMessage.next({
-					id: 1, crc: 1, name: 'system', type: MessageType.System,
+					id: 1, timestamp: new Date(),  crc: 1, name: 'system', type: MessageType.System,
 					message: `Reconnected, you might have missed some messages.`, isPersonal: true, isFromFriend: false, isBroadcast: true
 				});
 			}),
@@ -374,7 +369,7 @@ export class ChatLog implements AfterViewInit, OnInit, OnDestroy, DoCheck {
 
 		if (DEVELOPMENT) {
 			sampleMessages.forEach(({ name, id, message, type, isBroadcast, isPersonal = false }) =>
-				this.addMessage({ id: id || 999999, crc: undefined, name, message, type: type || MessageType.Chat, isPersonal, isBroadcast, isFromFriend: false }));
+				this.addMessage({ id: id || 999999, timestamp: new Date(), crc: undefined, name, message, type: type || MessageType.Chat, isPersonal, isBroadcast, isFromFriend: false }));
 		}
 	}
 	ngOnDestroy() {
@@ -438,11 +433,12 @@ export class ChatLog implements AfterViewInit, OnInit, OnDestroy, DoCheck {
 	get inactiveBg() {
 		return `rgba(0, 0, 0, ${(this.opacity / 200) * 0.5})`;
 	}
-	private createEntry({ id, crc, name, message, type }: ChatMessage): ChatLogMessage {
+	private createEntry({ id, crc, name, message, type, timestamp }: ChatMessage): ChatLogMessage {
 		const system = type === MessageType.System;
 		const entry: ChatLogMessage = {
 			entityId: system ? 0 : id,
 			name: system ? '' : name,
+			timestamp,
 			index: 0,
 			crc,
 			message,

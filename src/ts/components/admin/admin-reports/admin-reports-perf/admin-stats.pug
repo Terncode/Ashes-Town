@@ -1,0 +1,25 @@
+h1 Admin stats
+.btn-group.my-2
+    button.btn.btn-primary((click)="download()") Download
+    button.btn.btn-primary((click)="reset()") Reset
+ng-template([ngIf]="!!adminStatsEntries.length")
+    table
+        thead 
+            tr 
+                th Key 
+                th Value
+        tbody
+            tr(*ngFor="let entry of adminStatsEntries")
+                td {{ entry[0] }}
+                td {{ entry[1] }}
+h1 Admin status
+ng-template([ngIf]="!!adminStatusEntries.length")
+     table
+        thead 
+            tr 
+                th Key 
+                th Value
+        tbody
+            tr(*ngFor="let entry of adminStatusEntries")
+                td {{ entry[0] }}
+                td {{ entry[1] }}

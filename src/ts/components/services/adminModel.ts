@@ -2,20 +2,21 @@ import { NgZone, Injectable } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { merge, remove, repeat, noop, flatten } from 'lodash';
 import { SocketService, createClientSocket } from 'ag-sockets/dist/browser';
-import { fromNow, includes, pushUniq, removeItem } from '../../common/utils';
+import { clamp, fromNow, includes, pushUniq, removeItem } from '../../common/utils';
 import { DAY, MINUTE, SECOND } from '../../common/constants';
 import { AccountData, AccountCounters, InventoryObject } from '../../common/interfaces';
 import {
-	Account, Auth, Character, Origin, OriginInfo, Event, AdminState, UpdateOrigin, AccountFlags, IAdminServerActions,
-	FindPonyQuery, AuthUpdate, ItemCounts, SupporterFlags, GameServerSettings, Settings,
-	AccountState, MergeAccountData, FindAccountQuery, ClearOrignsOptions, OriginInfoBase, PonyIdDateName, Stats, BaseValues, ModsEventTypes as ModEventTypes, WorldPerfStats,
+	Account, Auth, Character, Origin, OriginInfo, AdminState, UpdateOrigin, AccountFlags, IAdminServerActions,
+	FindPonyQuery, AuthUpdate, ItemCounts, GameServerSettings, Settings,
+	AccountState, MergeAccountData, FindAccountQuery, ClearOrignsOptions, OriginInfoBase, PonyIdDateName, Stats,
+	BaseValues, ModsEventTypes as ModEventTypes, WorldPerfStats, SupporterFlags, NMMEvent, CharacterStateEx,
 } from '../../common/adminInterfaces';
 import { ClientAdminActions } from '../../client/clientAdminActions';
-import { LiveCollection } from './liveCollection';
+import { LiveCollection, Options as LiveCollectionOptions } from './liveCollection';
 import { socketOptions, token } from '../../client/data';
 import { getUrl } from '../../client/rev';
 import {
-	getId, banMessage, parsePonies
+	getId, banMessage, parsePonies, isModTab, isModEvent, reReferenceAndUpdateNMMEvent, modEventTypes
 } from '../../common/adminUtils';
 import { StorageService } from './storageService';
 import { decompressPonyString } from '../../common/compressPony';
@@ -23,9 +24,14 @@ import { ModelSubscriber } from './modelSubscriber';
 import { hasRole } from '../../common/accountUtils';
 import * as moment from 'moment';
 import { symPonyInfo } from '../../common/symbols';
-import { Subject } from 'rxjs';
 import { formatChat, formatEventDesc } from '../../client/adminHtmlUtils';
 import { loadAndInitSpriteSheets } from '../../client/loadSprites';
+import { filter, Subject } from 'rxjs';
+import { NavigationEnd, Router } from '@angular/router';
+import { AdminTabCommunicatorService } from './adminTabCommunicator';
+import { customConfirm } from '../../client/popups/confirm';
+import { BsModalService } from 'ngx-bootstrap/modal';
+
 
 let initializedSprites = false;
 
@@ -34,9 +40,9 @@ interface FindPoniesResult {
 	totalCount: number;
 }
 interface ModEvents {
-	'Mod-Suspicious': Event[];
-	'Mod-Report': Event[];
-	'Mod-Other': Event[];
+	'Mod-Suspicious': NMMEvent[];
+	'Mod-Report': NMMEvent[];
+	'Mod-Other': NMMEvent[];
 }
 
 const notification = window.Notification;
@@ -46,17 +52,21 @@ const notification = window.Notification;
 // 		.test(e.message);
 //}
 export type EventTypes = 'events' | 'audit-log' | ModEventTypes;
-const modEvents: ModEventTypes[] = ['Mod-Suspicious', 'Mod-Report', 'Mod-Other'];
 
+export interface EntitiesMapping {
+	entities: { type: number, name: string }[];
+	entitiesMap: Map<string, number>;
+}
 
 interface AuditLog {
 	lastLoaded?: Date;
 	loadedDate?: Date;
-	events: Event[];
+	events: NMMEvent[];
 }
 
 @Injectable({ providedIn: 'root' })
 export class AdminModel {
+	private entities?: EntitiesMapping;
 	serverTime?: moment.Moment;
 	account?: AccountData;
 	counts: ItemCounts = {
@@ -64,12 +74,19 @@ export class AdminModel {
 		characters: 0,
 		auths: 0,
 		origins: 0,
+		events: {
+			'Mod-Other': 0,
+			'Mod-Report': 0,
+			'Mod-Suspicious': 0,
+			events: 0
+		}
 	};
 	initialized = false;
 	state: AdminState = {
 		status: {
 			diskSpace: '',
 			memoryUsage: '',
+			cpuUsage: '',
 			certificateExpiration: '',
 		},
 		loginServers: [
@@ -96,7 +113,7 @@ export class AdminModel {
 	accountAuths: ModelSubscriber<string[]>;
 	accountPonies: ModelSubscriber<PonyIdDateName[]>;
 	accountOrigins: ModelSubscriber<OriginInfoBase[]>;
-	events: Event[] = [];
+	events: NMMEvent[] = [];
 	eventPrefUpdate = new Subject<WorldPerfStats>();
 	auditLog: AuditLog = {
 		events: []
@@ -106,13 +123,15 @@ export class AdminModel {
 		'Mod-Report': [],
 		'Mod-Other': [],
 	};
+	private theBeginningRef = (new Date(0)).toISOString();
 	private liveCollectionTimeStamp = (new Date(0)).toISOString();
-	private liveEvents: LiveCollection<Event>;
+	private liveEvents: LiveCollection<NMMEvent>;
+	private liveModEvents: LiveCollection<NMMEvent>;
 	private handleError = (error: Error) => {
 		console.error(error);
 		this.error = error.message;
 		return undefined;
-	}
+	};
 	private checkError = <T>(promise: Promise<T>) => promise.catch(this.handleError) as Promise<T | undefined>;
 	private running = true;
 	private initializedLive = false;
@@ -123,10 +142,49 @@ export class AdminModel {
 			this.resolveAccount = resolve;
 		});
 	}
-	constructor(private sanitizer: DomSanitizer, private storage: StorageService, zone: NgZone) {
-		const search = new URLSearchParams(location.search);
+	private _isModTab = false;
+	private liveCollectionOptions: LiveCollectionOptions<NMMEvent>;
+	private fetchBoth = new Set<number>();
+	private fetchingEntities?: (() => void);
+	private pendingEntitiesFetches: ((entities: EntitiesMapping) => void)[] = [];
 
+	constructor(private sanitizer: DomSanitizer,
+		private storage: StorageService,
+		private router: Router,
+		private tabCom: AdminTabCommunicatorService,
+		private modalService: BsModalService, zone: NgZone) {
+
+		this.tabCom.onStateSwitch((type) => {
+			if (type === 'dummy') {
+				this.liveEvents.stop();
+				this.liveModEvents.stop();
+			} else if (type === 'unknown') {
+				this.clearEvents();
+				this.setStateOfLiveCollections(true);
+			} else {
+				this.setStateOfLiveCollections();
+			}
+		});
+
+		this.tabCom.returnEvents((mod, tab) => {
+			if (isModTab(this.router) !== mod) {
+				this.fetchBoth.add(tab);
+				this.setStateOfLiveCollections(true);
+			}
+			return this.allEvents;
+		});
+
+		this.tabCom.returnDelete(event => {
+			this.findAndDeleteEvent(this.events, event);
+			this.findAndDeleteEvent(this.modEvents['Mod-Other'], event);
+			this.findAndDeleteEvent(this.modEvents['Mod-Report'], event);
+			this.findAndDeleteEvent(this.modEvents['Mod-Suspicious'], event);
+		});
+
+		const search = new URLSearchParams(location.search);
+		this._isModTab = isModTab(this.router);
 		if (search.has('now')) {
+			this.tabCom.destroy();
 			this.liveCollectionTimeStamp = (new Date()).toISOString();
 		}
 		this.initAccountPromise();
@@ -172,36 +230,36 @@ export class AdminModel {
 		this.accountAuths = new ModelSubscriber<string[]>('accountAuths', this.socket, {}, []);
 		this.accountPonies = new ModelSubscriber<PonyIdDateName[]>('accountPonies', this.socket, {}, []);
 		this.accountOrigins = new ModelSubscriber<OriginInfoBase[]>('accountOrigins', this.socket, {}, []);
-
-		this.liveEvents = new LiveCollection<Event>('events', 1000, getId, {
+		this.liveCollectionOptions = {
 			decode: decodeEvent,
 			onUpdated: (added, all) => {
 				if (all.length) {
 					this.log(`events ${all.length}`);
 				}
-
 				all.forEach(e => {
 					e.descHTML = this.sanitizer.bypassSecurityTrustHtml(formatEventDesc(e.desc));
 				});
 				const notify: {message: string, desc: string}[] = [];
-
 				for (const event of added) {
 					switch (event.type) {
 						case 'Mod-Suspicious':
 						case 'Mod-Report':
 						case 'Mod-Other':
 							this.modEvents[event.type].unshift(event);
-							if (this.getNotifications(event.type)) {
+							if (this.getNotifications(event.type) && !this.tabCom.isDummy) {
 								notify.push({message: event.message, desc: event.desc});
 							}
 							break;
 						default:
 							this.events.unshift(event);
-							if (this.getNotifications('events')) {
+							if (this.getNotifications('events') && !this.tabCom.isDummy) {
 								notify.push({message: event.message, desc: event.desc});
 							}
 							break;
 					}
+				}
+				if (this.tabCom.isMaster) {
+					this.tabCom.onUpdated(added, all);
 				}
 				this.callUpdated('events', !!added);
 				this.updateTitle();
@@ -209,7 +267,7 @@ export class AdminModel {
 					this.notify(e.message, e.desc);
 				});
 				all.filter(e => e.count === 10).forEach(e => {
-					if (includes(modEvents, e.type)) {
+					if (isModEvent(e)) {
 						if (this.getNotifications(e.type as ModEventTypes)) {
 							this.notify(e.message, e.desc);
 						}
@@ -219,14 +277,45 @@ export class AdminModel {
 						}
 					}
 				});
-
-
 			},
-			onDelete: () => this.updateTitle(),
-		}, this.socket, this.liveCollectionTimeStamp);
+			onDelete: () => this.updateTitle()
+		};
 
+		this.liveEvents = new LiveCollection<NMMEvent>('events', 1000, getId, this.liveCollectionOptions, this.socket, this.liveCollectionTimeStamp);
+		this.liveModEvents = new LiveCollection<NMMEvent>('mods', 1000, getId, this.liveCollectionOptions, this.socket, this.liveCollectionTimeStamp);
 		if (!this.socket) {
 			this.initialize(true);
+		}
+	}
+
+	setStateOfLiveCollections(init = false) {
+		const currentTab = isModTab(this.router);
+		const update = init || currentTab !== this._isModTab;
+		this._isModTab = currentTab;
+		if (update) {
+			if (this.fetchBoth.size && !this.tabCom.isDummy) {
+				this.liveEvents.start();
+				this.liveModEvents.start();
+
+			} else {
+				if (isModTab(this.router)) {
+					if (this.tabCom.isDummy) {
+						this.fetchEventsFromMaster(true);
+					} else {
+						this.liveEvents.stop();
+						this.liveModEvents.start();
+					}
+				} else {
+					if (this.tabCom.isDummy) {
+						this.fetchEventsFromMaster(true);
+					} else {
+						this.liveEvents.start();
+						this.liveModEvents.stop();
+					}
+				}
+			}
+
+			this.updateTitle();
 		}
 	}
 	get timeOffset() {
@@ -237,7 +326,7 @@ export class AdminModel {
 		this.liveEvents.timestamp = this.liveCollectionTimeStamp;
 	}
 	get modEventsCount() {
-		return this.modEvents['Mod-Suspicious'].length + this.modEvents['Mod-Report'].length + this.modEvents['Mod-Other'].length;
+		return this.getCountsByType('Mod-Suspicious') + this.getCountsByType('Mod-Report') + this.getCountsByType('Mod-Other');
 	}
 	get server() {
 		return this.socket.server;
@@ -262,6 +351,19 @@ export class AdminModel {
 		return this.socket.isConnected;
 	}
 	get loaded() {
+		if (this.tabCom.isDummy) {
+			return true;
+		}
+		if (this._isModTab) {
+			return this.liveModEvents.finished;
+		} else {
+			return this.liveEvents.finished;
+		}
+	}
+	get modEventsLoaded() {
+		return this.liveModEvents.finished;
+	}
+	get eventsLoaded() {
 		return this.liveEvents.finished;
 	}
 	initialize(live: boolean) {
@@ -276,28 +378,63 @@ export class AdminModel {
 				this.account = account;
 				this.updateState();
 				this.resolveAccount(account);
+				if (this.fetchingEntities) {
+					this.fetchingEntities();
+				}
 
-				if (live) {
-					setTimeout(() => this.liveEvents.live(), 100);
-					setInterval(() => this.checkDuplicateEntries(), 60 * MINUTE);
-					setInterval(() => {
+				this.tabCom.onReady(() => {
+					this.tabCom.returnUpdated(({added, all}) => {
+						this.manuallyAddToCollection(added, all);
+					});
+					if (live) {
+						setTimeout(() => {
+							this.router.events.pipe(filter((event => event instanceof NavigationEnd))).subscribe(() => {
+								this.setStateOfLiveCollections();
+							});
+							this.setStateOfLiveCollections(true);
+						}, 100);
+						setInterval(() => this.checkDuplicateEntries(), 60 * MINUTE);
+						setInterval(() => {
+							if (this.connected) {
+								this.getCounts().then(counts => this.counts = counts || this.counts);
+							}
+						}, 5 * 1000);
 						if (this.connected) {
 							this.getCounts().then(counts => this.counts = counts || this.counts);
 						}
-					}, 5 * 1000);
-				}
-			});
-		setTimeout(() => {
-			this.canSendNotifications = true;
-		}, SECOND * 5);
+					}
+					setTimeout(() => {
+						this.canSendNotifications = true;
+					}, SECOND * 5);
 
-		const checkDate = async  () => {
-			await this.setServerDate();
-			setTimeout(checkDate, MINUTE);
-		};
-		checkDate();
+					const checkDate = async  () => {
+						await this.setServerDate();
+						setTimeout(checkDate, MINUTE);
+					};
+					checkDate();
+				});
+			});
 
 	}
+	private fetchEventsFromMaster(check = false) {
+		if (this.tabCom.isDummy) {
+			if (check) {
+				if (this.events.length && (this.modEvents['Mod-Other'].length || this.modEvents['Mod-Suspicious'].length || this.modEvents['Mod-Report'].length)) {
+					return;
+				}
+			}
+			this.tabCom.fetchEventsFromMaster().then(events => {
+				if (events) {
+					this.clearEvents();
+					events.sort((a,b) => a.updatedAt > b.updatedAt ? 1 : -1);
+					this.manuallyAddToCollection(events, events);
+				} else {
+					this.tabCom.destroy();
+				}
+			}).catch(this.tabCom.destroy);
+		}
+	}
+
 	connectedToSocket() {
 		this.accounts.connected();
 		this.origins.connected();
@@ -321,6 +458,47 @@ export class AdminModel {
 		const notification = this.getNotifications(type);
 		this.setNotification(type, !notification);
 	}
+	getCountsByType(type: 'Mod-Suspicious' | 'Mod-Other' | 'Mod-Report' | 'events') {
+		const returnReal = this.tabCom.isDummy || this.liveCollectionTimeStamp !== this.theBeginningRef;
+		if (type === 'events') {
+			if (!this.liveEvents.finished || returnReal) {
+				return this.events.length;
+			} else {
+				return Math.max(this.events.length, this.counts.events.events);
+			}
+		} else {
+			if (this.liveModEvents.finished || returnReal) {
+				return this.modEvents[type].length;
+			} else {
+				return Math.max(this.modEvents[type].length, this.counts.events[type]);
+			}
+		}
+	}
+	getModEventsProgress() {
+		const total = this.getCountsByType('Mod-Suspicious') + this.getCountsByType('Mod-Other') + this.getCountsByType('Mod-Report');
+		const current = this.modEvents['Mod-Suspicious'].length + this.modEvents['Mod-Other'].length + this.modEvents['Mod-Report'].length;
+		if (current === total && total === 0 ) {
+			return '';
+		}
+		if (current >= total) {
+			return `${Math.max(current, total)}`;
+		}
+		const percent = Math.floor(current / total * 100);
+		return `${current}/${total} ${percent}%`;
+	}
+	getEventsProgress() {
+		const total = this.getCountsByType('events');
+		const current = this.events.length;
+		if (current === total && total === 0 ) {
+			return '';
+		}
+		if (current >= total) {
+			return `${Math.max(current, total)}`;
+		}
+		const percent = Math.floor(current / total * 100);
+		return `${current}/${total} ${percent}%`;
+	}
+
 	// other
 	getCounts() {
 		return this.checkError(this.server.getCounts());
@@ -429,6 +607,9 @@ export class AdminModel {
 	getAccountAround(accountId: string) {
 		return this.checkError(this.server.getAccountAround(accountId));
 	}
+	getAccountParty(accountId: string) {
+		return this.checkError(this.server.getAccountParty(accountId));
+	}
 	getAccountInventory(accountId: string) {
 		return this.checkError(this.server.getAccountInventory(accountId));
 	}
@@ -481,8 +662,8 @@ export class AdminModel {
 	setAccountFlags(accountId: string, flags: AccountFlags) {
 		return this.checkError(this.server.updateAccount(accountId, { flags }));
 	}
-	setSupporterFlags(accountId: string, supporter: SupporterFlags) {
-		return this.checkError(this.server.updateAccount(accountId, { supporter }));
+	setSupporterFlags(accountId: string, supporterFlags: SupporterFlags) {
+		return this.checkError(this.server.updateAccount(accountId, { supporterFlags }));
 	}
 	setAccountBanField(accountId: string, field: string, value: number) {
 		return this.checkError(this.server.updateAccount(accountId, { [field]: value }, banMessage(field, value)));
@@ -493,7 +674,7 @@ export class AdminModel {
 	setAccountCounter(accountId: string, name: keyof AccountCounters, value: number) {
 		return this.checkError(this.server.updateAccountCounter(accountId, name, value));
 	}
-	setCounter(accountId: string, name: string, value: number) {
+	setCounter(accountId: string, name: string, value: number | number[]) {
 		return this.checkError(this.server.updateCounter(accountId, name, value));
 	}
 	updateAccount(accountId: string, update: Partial<Account>) {
@@ -517,6 +698,9 @@ export class AdminModel {
 	addIgnores(accountId: string, ignores: string[]) {
 		return this.checkError(this.server.addIgnores(accountId, ignores));
 	}
+	removeHide(accountId: string, friendId: string) {
+		return this.checkError(this.server.removeHide(accountId, friendId));
+	}
 	removeFriend(accountId: string, friendId: string) {
 		return this.checkError(this.server.removeFriend(accountId, friendId));
 	}
@@ -538,6 +722,56 @@ export class AdminModel {
 	getServerTime() {
 		return this.checkError(this.server.getServerTime());
 	}
+	updateCharacterState(characterId: string, accountId: string, state: Partial<CharacterStateEx>) {
+		return this.checkError(this.server.updateCharacterState(characterId, accountId, state));
+	}
+
+	private async getEntityData(): Promise<EntitiesMapping> {
+		const data = await this.checkError(this.server.getEntitiesMapping());
+		if (data) {
+			const entitiesMapping: EntitiesMapping = {
+				entities: data,
+				entitiesMap: new Map<string, number>(),
+			};
+			for (const { type, name } of data) {
+				entitiesMapping.entitiesMap.set(name, type);
+			}
+			return entitiesMapping;
+		}
+		throw new Error('Data not received');
+	}
+
+	private updatePendingEntitiesFetches(data: EntitiesMapping) {
+		for (const fn of this.pendingEntitiesFetches) {
+			fn(data);
+		}
+		this.pendingEntitiesFetches.length = 0;
+	}
+
+	async getEntityMapping() {
+		if (!this.entities) {
+
+			if (this.fetchingEntities) {
+				return new Promise<EntitiesMapping>(r => {
+					this.pendingEntitiesFetches.push(r);
+				});
+			} else {
+				if (this.account) {
+					this.entities = await this.getEntityData();
+					this.updatePendingEntitiesFetches(this.entities);
+				} else {
+					return new Promise<EntitiesMapping>(r => {
+						this.fetchingEntities = async () => {
+							this.entities = await this.getEntityData();
+							r(this.entities);
+							this.updatePendingEntitiesFetches(this.entities);
+						};
+					});
+				}
+			}
+		}
+		return this.entities;
+	}
 	private async setServerDate() {
 		if (this.socket.isConnected) {
 			const date = await this.getServerTime();
@@ -549,23 +783,26 @@ export class AdminModel {
 	// events
 	removeEvent(eventId: string) {
 		// return this.checkError(this.server.removeEvent(eventId))
-		const event = this.liveEvents.items.find(e => e._id === eventId);
+		const event = this.allEvents.find(e => e._id === eventId);
 		const eventType = event && event.type;
 
-		return this.liveEvents.remove(eventId)
-			.then(() => {
-				if (includes(modEvents, eventType)) {
-					const event = this.modEvents[eventType as ModEventTypes].find(e => e._id === eventId);
-					if (event) {
-						removeItem(this.modEvents[eventType as ModEventTypes], event);
-					}
-				} else {
-					const event = this.events.find(e => e._id === eventId);
-					if (event) {
-						removeItem(this.events, event);
-					}
+		const promise = event && isModEvent(event) ? this.liveModEvents.remove(eventId) : this.liveEvents.remove(eventId);
+		return promise.then(() => {
+			if (event) {
+				this.tabCom.onDelete(event);
+			}
+			if (includes(modEventTypes, eventType)) {
+				const event = this.modEvents[eventType as ModEventTypes].find(e => e._id === eventId);
+				if (event) {
+					removeItem(this.modEvents[eventType as ModEventTypes], event);
 				}
-			})
+			} else {
+				const event = this.events.find(e => e._id === eventId);
+				if (event) {
+					removeItem(this.events, event);
+				}
+			}
+		})
 			.then(() => this.callUpdated('events', false))
 			.then(() => this.updateTitle())
 			.catch(this.handleError);
@@ -581,21 +818,21 @@ export class AdminModel {
 			this.updateTitle();
 		}
 	}
-	removeEvents(type: EventTypes, olderThan: number) {
+	async removeEvents(type: EventTypes, olderThan: number) {
 		const date = fromNow(-olderThan);
 		const { events, name } = this.getEvent(type);
 		const oldEvents = events.filter(e => e.updatedAt.getTime() < date.getTime());
 		if (!oldEvents.length)
 			return;
 
-		const result = confirm(`Are you sure you want to delete ${oldEvents.length} ${name} events.`);
+		const result = await customConfirm(this.modalService,`Are you sure you want to delete ${oldEvents.length} ${name} events.`);
 		if (!result)
 			return;
 
 		return Promise.all(oldEvents.map(e => this.removeEvent(e._id)));
 	}
 	getEvent(type: EventTypes) {
-		let events: Event[] = [];
+		let events: NMMEvent[] = [];
 		let name = '';
 		switch (type) {
 			case 'Mod-Suspicious':
@@ -626,8 +863,8 @@ export class AdminModel {
 		const dateString = date || moment().toISOString();
 		const dataRaw = await this.server.getAuditLog(dateString);
 		const entries = Object.entries(dataRaw);
-		const events: Partial<Event>[] = [];
-		let event: Partial<Event> = {};
+		const events: Partial<NMMEvent>[] = [];
+		let event: Partial<NMMEvent> = {};
 
 		for (const [id, entry] of entries) {
 			const dataSplit = entry.split('\n');
@@ -669,7 +906,7 @@ export class AdminModel {
 			const dateFirst = (a.createdAt && a.createdAt.getTime()) || 0;
 			const dateSecond = (b.createdAt && b.createdAt.getTime()) || 0;
 			return dateFirst < dateSecond ? 1 : -1;
-		}) as Event[];
+		}) as NMMEvent[];
 		return events;
 	}
 	// state
@@ -698,15 +935,15 @@ export class AdminModel {
 		date = date || (new Date()).toISOString();
 		return search ? this.server.getChat(search, date, caseInsensitive) : Promise.resolve('');
 	}
-	getChatForAccounts(accountIds: string[], date?: string) {
+	getChatForAccounts(accountIds: string[], search?: string, date?: string) {
 		date = date || moment(date).toISOString();
-		return accountIds.length ? this.server.getChatForAccounts(accountIds, date) : Promise.resolve('');
+		return accountIds.length ? this.server.getChatForAccounts(accountIds, search || '', date) : Promise.resolve('');
 	}
 	searchFormattedChat(search: string, date?: string) {
 		return this.formatChat(this.getChat(search, date, true));
 	}
-	accountsFormattedChat(accountIds: string[], date?: string) {
-		return this.formatChat(this.getChatForAccounts(accountIds, date));
+	accountsFormattedChat(accountIds: string[], search?: string, date?: string) {
+		return this.formatChat(this.getChatForAccounts(accountIds, search, date));
 	}
 	private formatChat(promise: Promise<string>) {
 		return this.checkError(promise)
@@ -751,6 +988,14 @@ export class AdminModel {
 		return this.server.getWorldPerfStats(server)
 			.catch(this.handleError);
 	}
+	getAdminStats() {
+		return this.server.getAdminStats()
+			.catch(this.handleError);
+	}
+	resetAdminStats() {
+		return this.server.resetAdminStats()
+			.catch(this.handleError);
+	}
 	teleportTo(accountId: string) {
 		return this.server.teleportTo(accountId, false)
 			.catch(this.handleError);
@@ -785,6 +1030,9 @@ export class AdminModel {
 	get isLowMemory() {
 		return parseInt(this.state.status.memoryUsage || '0', 10) > 90;
 	}
+	get isCpuUsageHeigh() {
+		return parseInt(this.state.status.cpuUsage || '0', 10) > 90;
+	}
 	get isOldCertificate() {
 		const date = this.state.status.certificateExpiration;
 		return date && (new Date(date)).getTime() < fromNow(7 * DAY).getTime();
@@ -817,15 +1065,23 @@ export class AdminModel {
 	}
 	updateTitle() {
 		const ponies = this.state.gameServers.reduce((sum, s) => sum + s.online, 0);
-		const countOther = this.events.reduce((sum, e) => sum + (e.deleted ? 0 : 1), 0);
-		const inredOther = this.events.reduce((sum, e) => sum + ((!e.deleted && e.count > 9) ? 1 : 0), 0);
 		const modEvents = flatten([this.modEvents['Mod-Suspicious'], this.modEvents['Mod-Report'], this.modEvents['Mod-Other']]);
-		const countMod = modEvents.reduce((sum, e) => sum + (e.deleted ? 0 : 1), 0);
-		const inredMod = modEvents.reduce((sum, e) => sum + ((!e.deleted && e.count > 9) ? 1 : 0), 0);
-		const count = countOther + countMod;
-		const inred = inredOther + inredMod;
-		const flag = this.isLowDiskSpace || this.isLowMemory || this.isOldCertificate;
-		document.title = `${ponies} | ${count}${repeat('!', inred)}${flag ? ' 🚩' : ''}${!this.connected ? ' ⚠' : ''} | Ashes Town`;
+		const prefix = this._isModTab ? '[M]' : '[A]';
+		let count = 0;
+		let inred = 0;
+		if (this._isModTab) {
+			count = modEvents.reduce((sum, e) => sum + (e.deleted ? 0 : 1), 0);
+			inred = modEvents.reduce((sum, e) => sum + ((!e.deleted && e.count > 9) ? 1 : 0), 0);
+		} else {
+			count = this.events.reduce((sum, e) => sum + (e.deleted ? 0 : 1), 0);
+			inred = this.events.reduce((sum, e) => sum + ((!e.deleted && e.count > 9) ? 1 : 0), 0);
+		}
+
+		const flag = this._isModTab ? 0 : this.isLowDiskSpace || this.isCpuUsageHeigh || this.isLowMemory || this.isOldCertificate;
+		const title = `${prefix} ${ponies} | ${count}${repeat('!', clamp(inred, 0, 16))}${flag ? ' 🚩' : ''}${!this.connected ? ' ⚠' : ''} | Ashes Town`;
+		if (document.title !== title) {
+			document.title = title;
+		}
 	}
 	private notify(title: string, body: string) {
 		if (this.canSendNotifications && notification.permission === 'granted') {
@@ -844,6 +1100,35 @@ export class AdminModel {
 			};
 		}
 	}
+	private manuallyAddToCollection(added: NMMEvent[], all: NMMEvent[]) {
+		added = reReferenceAndUpdateNMMEvent(all, added);
+		all = reReferenceAndUpdateNMMEvent(this.allEvents, all);
+		added = reReferenceAndUpdateNMMEvent(this.allEvents, added);
+		// for (const event of all) {
+		// 	if (!(this.liveCollectionOptions.ignore && this.liveCollectionOptions.ignore(event))) {
+		// 		this.liveEvents.push(event);
+		// 	}
+		// }
+		this.liveCollectionOptions.onUpdated!(added, all);
+	}
+
+
+	private findAndDeleteEvent(events: NMMEvent[], event: NMMEvent) {
+		const foundEvent = events.find(e => e._id === event._id);
+		if (foundEvent) {
+			removeItem(events, foundEvent);
+			this.callUpdated('events', false);
+		}
+	}
+	clearEvents() {
+		this.events.length = 0;
+		this.modEvents['Mod-Other'].length = 0;
+		this.modEvents['Mod-Report'].length = 0;
+		this.modEvents['Mod-Suspicious'].length = 0;
+	}
+	get modTab() {
+		return this._isModTab;
+	}
 }
 
 function decodeDate(value: number | undefined, base: string | undefined): Date {
@@ -856,7 +1141,7 @@ function decodeDate(value: number | undefined, base: string | undefined): Date {
 	}
 }
 
-export function decodeEvent(values: any[], base: BaseValues): Event {
+export function decodeEvent(values: any[], base: BaseValues): NMMEvent {
 	return {
 		_id: values[0],
 		updatedAt: decodeDate(values[1], base.updatedAt!),

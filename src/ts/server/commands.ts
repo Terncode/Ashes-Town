@@ -32,7 +32,7 @@ import {
 	findEntities, loadMapFromFile, saveMapToFile, saveEntitiesToFile, getSizeOfMap,
 	saveMapToFileBinaryAlt, saveRegionCollider, saveMap, loadMap, isPrivateMap, getWallsCount, setMapLimits
 } from './serverMap';
-import { tileWidth, tileHeight, MAX_DRUNK, MAX_GHOSTING, MAX_HEALTH, } from '../common/constants';
+import { tileWidth, tileHeight, MAX_DRUNK, MAX_GHOSTING, MAX_HEALTH, SupporterTier, } from '../common/constants';
 import { PartyService } from './services/party';
 import { swapCharacter } from './characterUtils';
 import { readFileAsync, writeFile, writeFileAsync } from 'fs';
@@ -43,11 +43,11 @@ import { WeatherController } from './controllers/weatherController';
 import { isDrunk } from '../common/entityUtils';
 import { updateEntityOptions } from './entityUtils';
 import { inventoryStoreHoldableItem } from './inventoryServerUtils';
-import { inventoryItems } from '../common/inventory';
+import { inventoryItems, sortInventory } from '../common/inventory';
 import { InventoriesHandler } from './inventoriesHandler';
 import { clearMap, deserializeMap, SerializedMap, serializeMap, serializeMapIgnore } from './mapSaving';
-import { getCollectedToysCount, hasToyUnlocked, toysCount } from './toys';
-import { toys } from '../common/toys';
+import { hasToyUnlocked, toys, toysCount} from '../common/toys';
+import { getCollectedToysCount } from './toysServer';
 import { getRegionGlobal } from '../common/region';
 
 export interface CommandContext {
@@ -74,7 +74,7 @@ export interface Command {
 function hasRoleNull(client: IClient, role: string) {
 	if (!role || hasRole(client.account, role))
 		return true;
-	const supporterLevel = client.supporterData?.actualLevel || 0;
+	const supporterLevel = client.supporter ?? -0xF;
 
 	return (role === 'sup1' && (supporterLevel >= 1 || client.mod)) ||
 		(role === 'sup2' && (supporterLevel >= 2 || client.mod)) ||
@@ -300,6 +300,7 @@ export function createCommands(world: World): Command[] {
 		command(['sit'], '/sit - sit down or stand up', '', shouldNotBeCalled),
 		command(['lie', 'lay'], '/lie - lie down or sit up', '', shouldNotBeCalled),
 		command(['fly'], '/fly - fly up or fly down', '', shouldNotBeCalled),
+		command(['open-wings', 'openwings', 'extend-wings', 'extendwings' ], '/open-wings Opens wings', '', shouldNotBeCalled),
 		command(['stand'], '/stand - stand up', '', shouldNotBeCalled),
 
 		// emotes
@@ -821,9 +822,9 @@ export function createCommands(world: World): Command[] {
 			}
 		}),
 
-		command(['weather'], '/weather <none | rain | radstorm | autumnwind | fog | snow | blizzard> - set island weather', '', ({ }, client, message) => {
-			if (!client.mod && (client.supporterData?.actualLevel || 0) < 2) {
-				saySystem(client, 'Invalid command');
+		command(['weather'], '/weather <none | rain | radstorm | autumnwind | fog> - set island weather', '', ({ }, client, message) => {
+			if (!client.mod && (client.supporter ?? -0xF) <= SupporterTier.SupporterTier1) {
+				saySystem(client, 'This command is only available for supporters with tier 2 or heigher!');
 				return;
 			}
 			const weather = parseWeather(message);
@@ -939,7 +940,7 @@ export function createCommands(world: World): Command[] {
 				saySystem(client, `nothing to unfreeze!`);
 			}
 		}),
-		(EXPERIMENTAL || DEVELOPMENT) && command(['experimental.savemap'], '/experimental.savemap - saves maps that you are currently on', 'superadmin', async  (_, client, message) => {
+		(EXPERIMENTAL || DEVELOPMENT) && command(['experimental.savemap', 'exa'], '/experimental.savemap - saves maps that you are currently on', 'superadmin', async  (_, client, message) => {
 			const data = serializeMap(client.map);
 			const file = `${message || Date.now()}.json`;
 			writeFile(pathTo('store', file), JSON.stringify(data), 'utf8', err => {
@@ -952,7 +953,7 @@ export function createCommands(world: World): Command[] {
 				}
 			});
 		}),
-		(EXPERIMENTAL || DEVELOPMENT) && command(['experimental.loadmap', 'exd'], '/experimental.loadmap <id.json> OR /exd - loads saved map', 'admin', async  ( { world }, client, message) => {
+		(EXPERIMENTAL || DEVELOPMENT) && command(['experimental.loadmap', 'exd'], '/exd or /experimental.loadmap <id.json> OR /exd - loads saved map', 'admin', async  ( { world }, client, message) => {
 			if (!message) {
 				return saySystem(client, 'Please provide file');
 			}
@@ -1085,7 +1086,12 @@ export function createCommands(world: World): Command[] {
 		command(['store'], '/store - store item in inventory', '', ({ }, client) => {
 			inventoryStoreHoldableItem(client);
 		}),
-
+		BETA && command(['sortinventort', 'sortinv', 'invsort', 'inventorysort'], '/sortinventort - sorts invenotry', '', ({}, client) => {
+			const inv = client.inventory.get();
+			const sorted = sortInventory(inv);
+			client.inventory.save(sorted);
+			client.inventory.sync();
+		}),
 		command(['dangerus-remove'], '', 'admin', ({ world, notifications }, client, message) => {
 			const int = parseInt(message, 10);
 			const entity = world.getEntityById(int);

@@ -1,6 +1,6 @@
 import { Component, ElementRef, NgZone, AfterViewInit, ViewChild, OnDestroy, Input } from '@angular/core';
 import { Subscription } from 'rxjs';
-import { ChatType, isPartyChat, Entity, FakeEntity, SupporterData } from '../../../common/interfaces';
+import { ChatType, isPartyChat, Entity, FakeEntity } from '../../../common/interfaces';
 import { SAY_MAX_LENGTH, MAX_DRUNK, SECOND } from '../../../common/constants';
 import { KeyString } from '../../../client/input/input';
 import { PonyTownGame } from '../../../client/game';
@@ -10,7 +10,7 @@ import { handleActionCommand } from '../../../client/playerActions';
 import { hasHeadAnimation } from '../../../client/pony';
 import { AutocompleteState, autocompleteMesssage, replaceEmojis, emojis } from '../../../common/emoji';
 import { replaceNodes } from '../../../client/htmlUtils';
-import { invalidEnumReturn } from '../../../common/utils';
+import { invalidEnumReturn, isNullUndefined } from '../../../common/utils';
 import { findMatchingEntityNames, findEntityOrMockByAnyMeans, findBestEntityByName } from '../../../client/handlers';
 import { sample } from 'lodash';
 import { random } from '../../../lodash';
@@ -57,6 +57,7 @@ export class ChatBox implements AfterViewInit, OnDestroy {
 	@ViewChild('chatBox', { static: true }) chatBox!: ElementRef;
 	@ViewChild('chatBoxInput', { static: true }) chatBoxInput!: ElementRef;
 	isOpen = false;
+	emojiLoaded = false;
 	message: string | undefined = '';
 	chatType = ChatType.Say;
 	chatTypeTyping = ChatType.StartTyping;
@@ -81,7 +82,6 @@ export class ChatBox implements AfterViewInit, OnDestroy {
 				this.close();
 			}),
 		];
-
 		this.game.onCancel = () => this.isOpen ? (zone.run(() => this.close()), true) : false;
 	}
 	@Input() get disabled() {
@@ -104,8 +104,10 @@ export class ChatBox implements AfterViewInit, OnDestroy {
 	ngOnDestroy() {
 		this.subscriptions.forEach(s => s.unsubscribe());
 	}
-	addEmoji(emoji: string) {
-		this.toggleEmojiBox();
+	addEmoji(event: PointerEvent, emoji: string) {
+		if (!event.shiftKey) {
+			this.toggleEmojiBox();
+		}
 		if (!this.message) {
 			this.message = emoji;
 		} else if (this.input.maxLength > this.message.length) {
@@ -115,6 +117,7 @@ export class ChatBox implements AfterViewInit, OnDestroy {
 	toggleEmojiBox() {
 		if (this.emojiBoxState === 'none') {
 			this.emojiBoxState = 'inline-block';
+			this.emojiLoaded = true;
 		} else {
 			this.emojiBoxState = 'none';
 		}
@@ -204,7 +207,7 @@ export class ChatBox implements AfterViewInit, OnDestroy {
 			const isSup3 = /^\/(s3)$/i.test(this.message);
 			const isOoc = /^\/(c|ooc)$/i.test(this.message);
 
-			const supporter = this.game.model.supporter?.actualLevel || -1;
+			const supporter = this.game.model.supporter ?? -0xF;
 			const isSayOrInvalid = isSay
 				|| (isParty && !isInParty(this.game))
 				|| (isSup && supporter === 0)
@@ -489,9 +492,9 @@ export class ChatBox implements AfterViewInit, OnDestroy {
 	}
 }
 
-function chatTypeClass(chatType: ChatType, supporter?: SupporterData) {
+function chatTypeClass(chatType: ChatType, supporter?: number) {
 	if (supporter && chatType === ChatType.Supporter) {
-		switch (supporter.actualLevel) {
+		switch (supporter) {
 			case 1: return 'chat-sup chat-sup1';
 			case 2: return 'chat-sup chat-sup2';
 			case 3: return 'chat-sup chat-sup3';
@@ -503,7 +506,7 @@ function chatTypeClass(chatType: ChatType, supporter?: SupporterData) {
 
 function isValidChatType(type: ChatType, game: PonyTownGame) {
 	const supporter = game.model.supporter;
-	const supLevel = supporter?.actualLevel || -1;
+	const supLevel = supporter ?? -0xF;
 
 	switch (type) {
 		case ChatType.Say:
@@ -553,7 +556,7 @@ function chatTypeToTyping(type: ChatType, game: PonyTownGame): ChatType {
 		case ChatType.PartyThink:
 			return ChatType.StartTypingPartyThinking;
 		case ChatType.Supporter: {
-			switch (game.model.supporter?.actualLevel) {
+			switch (game.model.supporter) {
 				case 1:
 					return ChatType.StartTypingSupporter1;
 				case 2:
@@ -583,7 +586,7 @@ function getChatTypes(game: PonyTownGame) {
 		chatTypes.push(ChatType.Party);
 	}
 
-	if (supporter?.actualLevel) {
+	if (!isNullUndefined(supporter)) {
 		chatTypes.push(ChatType.Supporter);
 	}
 

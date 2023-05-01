@@ -1,10 +1,11 @@
-import { InvAction, InventoryItem, CreateEntityMethod, CreateInventoryItem, InventoryItemFlags, InvItemDes, DrawableInstructions, InventoryObject, SupporterData } from './interfaces';
+import { InvAction, InventoryItem, CreateEntityMethod, CreateInventoryItem,
+	InventoryItemFlags, InvItemDes, DrawableInstructions, InventoryObject } from './interfaces';
 import * as sprites from '../generated/sprites';
 import * as entities from '../common/entities';
 import { getEntityTypeName } from '../common/entities';
 import { INVENTORY_ROW_SIZE, INV_DEFAULT_STACK, SUPPORTED_INV_ROWS } from './constants';
-import { DefinedLocalization, LocalizedText } from './localization';
-import { repeat } from './utils';
+import { LocalizedText, DefinedLocalization } from './localization';
+import { getSupData, repeat } from './utils';
 
 export const inventoryItems = new Map<string, CreateInventoryItem>();
 export const inventoryItemsHash = new Map<number, CreateInventoryItem>();
@@ -118,6 +119,55 @@ function describeInventoryItem(id: string, locale: LocalizedText, invItem: InvIt
 	return method as CreateInventoryItem;
 }
 
+export function sortInventory(inventory: InventoryObject) {
+	const inv = cloneInventory(inventory);
+	for (let i = 0; i < inventory.items.length; i++) {
+		inventory.items[i] = null;
+	}
+	for (let i = 0; i < inv.items.length; i++) {
+		if (inv.items[i]) {
+			const def = getInventoryItemById(inv.items[i]!.id);
+			if (def && def.maxDurability) {
+				let added = false;
+				for (let j = 0; j < inventory.items.length; j++) {
+					if (!inventory.items[j]) {
+						inventory.items[j] = inv.items[i];
+						added = true;
+						break;
+					}
+				}
+				if (!added) {
+					inventory.items.push(inv.items[i]);
+				}
+				inv.items[i] = null;
+			} else {
+				const stack = def && def.maxQuantity || INV_DEFAULT_STACK;
+				for (let j = 0; j < inventory.items.length; j++) {
+					const slot = inventory.items[j];
+					if (!slot && def) {
+						inventory.items[j] = inv.items[i];
+						inv.items[i] = null;
+						break;
+					} else if (inv.items[i] && slot && slot.id === inv.items[i]!.id && slot.quantity < stack) {
+						const howMuchCanAdd = stack - slot.quantity;
+						const toAdd = Math.min(howMuchCanAdd, inv.items[i]!.quantity);
+						slot.quantity += toAdd;
+						inv.items[i]!.quantity -= toAdd;
+						if (inv.items[i] && inv.items[i]!.quantity <= 0) {
+							inv.items[i] = null;
+							break;
+						}
+					}
+				}
+				if (inv.items[i] && inv.items[i]!.quantity && def) {
+					inventory.items.push(inv.items[i]);
+				}
+			}
+		}
+	}
+	return inventory;
+}
+
 export function getInventoryItemById(id: string): CreateInventoryItem | undefined {
 	return inventoryItems.get(id);
 }
@@ -193,17 +243,8 @@ export function canAddItemToInventory(inventoryItem: InventoryItem, inventory: I
 	return false;
 }
 
-export function getInventorySlotsCount(supporterData?: SupporterData) {
-	if (supporterData) {
-		switch (supporterData.actualLevel) {
-			case 1: return INVENTORY_ROW_SIZE + (INVENTORY_ROW_SIZE * SUPPORTED_INV_ROWS.supporter1);
-			case 2: return INVENTORY_ROW_SIZE + (INVENTORY_ROW_SIZE * SUPPORTED_INV_ROWS.supporter2);
-			case 3: return INVENTORY_ROW_SIZE + (INVENTORY_ROW_SIZE * SUPPORTED_INV_ROWS.supporter3);
-			default:
-				break;
-		}
-	}
-	return INVENTORY_ROW_SIZE + (INVENTORY_ROW_SIZE * SUPPORTED_INV_ROWS.default);
+export function getInventorySlotsCount(level?: number) {
+	return INVENTORY_ROW_SIZE + (INVENTORY_ROW_SIZE * getSupData(SUPPORTED_INV_ROWS, level));
 }
 
 export function getItemFromHoldable(entityType: CreateEntityMethod['type']): CreateInventoryItem | undefined {
@@ -215,6 +256,23 @@ export function emptyInventory(size = getInventorySlotsCount()): InventoryObject
 		items: repeat(size, null)
 	};
 }
+
+export function stringifyItems(items: (InventoryItem | null)[]) {
+	const itemStrings: string[] = [];
+	for (let i = 0; i < items.length; i++) {
+		if (items[i]) {
+			itemStrings.push(`[${items[i]!.id}(${items[i]!.quantity}${items[i]!.damage ? `${items[i]!.damage}` : ''})]`);
+		} else {
+			itemStrings.push(`[]`);
+		}
+	}
+	return `[${itemStrings.join(',')}]`;
+}
+
+export function stringifyInventory(inventory: InventoryObject) {
+	return stringifyItems(inventory.items);
+}
+
 
 //Returns true if item has been added to inventory otherwise it returns false becurse inventory it's full
 export function addOneItemToInventory(inventoryItem: InventoryItem, inventory: InventoryObject, inventorySize: number): boolean {
@@ -263,8 +321,10 @@ export function cloneInventory(inventory: InventoryObject) {
 	for (let i = 0; i < inventory.items.length; i++) {
 		const item = inventory.items[i];
 		if (item) {
-			const actualItem = getInventoryItemById(item.id)!(item.quantity, item.damage);
-			inv.items[i] = actualItem;
+			const createItem = getInventoryItemById(item.id)!;
+			if (createItem) {
+				inv.items[i] = createItem!(item.quantity, item.damage);
+			}
 		} else {
 			inv.items [i] = null;
 		}
@@ -287,7 +347,7 @@ export const invAppleGreen = describeInventoryItem('apple_green', { default: 'Ap
 	invAction: InvAction.Hold,
 	maxQuantity: 16,
 	icon: {
-		sprite: sprites.foodFruit_apple,
+		sprite: sprites.foodFruit_appleleaf,
 		palletIndex: 1,
 	}
 });
@@ -352,7 +412,7 @@ export const invCarrot = describeInventoryItem('carrot', { default: 'Carrot', ru
 export const invCookie = describeInventoryItem('cookie', { default: 'Cookie', ru: 'Печенье'}, {
 	holdableType: [entities.cookie.type],
 	invAction: InvAction.Hold,
-	maxQuantity: 1,
+	maxQuantity: 16,
 	icon: {
 		sprite: sprites.candy_cookie,
 	}

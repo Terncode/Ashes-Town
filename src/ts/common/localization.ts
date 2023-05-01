@@ -64,7 +64,6 @@ export function useLocale(indexOrString: LocaleIndex | string, definedLocalizati
 export function isClientLang(obj: any): obj is ClientLang {
 	return 'country' in obj;
 }
-
 const defined: LocalizedText[] = [];
 export class DefinedLocalization {
 	private lang?: Lang;

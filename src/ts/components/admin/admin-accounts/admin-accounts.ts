@@ -4,6 +4,8 @@ import { debounce } from 'lodash';
 import { Account } from '../../../common/adminInterfaces';
 import { AdminModel } from '../../services/adminModel';
 import { faSync, faComment, faFilter, faEraser, faSpinner } from '../../../client/icons';
+import { customPrompt } from '../../../client/popups/prompt';
+import { BsModalService } from 'ngx-bootstrap/modal';
 
 let autoRefresh = false;
 let showOnly = 'all';
@@ -34,7 +36,7 @@ export class AdminAccounts implements OnInit {
 	itemsPerPage = 20;
 	loading = false;
 	private expanded = new Set<string>();
-	constructor(public model: AdminModel, private router: Router) {
+	constructor(public model: AdminModel, private router: Router, private modalService: BsModalService) {
 	}
 	get showOnly() {
 		return showOnly;
@@ -112,12 +114,12 @@ export class AdminAccounts implements OnInit {
 			}
 		});
 	}
-	createAccount() {
-		const name = prompt('enter new account name');
+	async createAccount() {
+		const name = await customPrompt(this.modalService,'Enter new account name');
 
 		if (name) {
 			this.model.createAccount(name)
-				.then(id => this.router.navigate(['accounts', id]));
+				.then(id => this.router.navigate(['admin', 'accounts', id]));
 		}
 	}
 }

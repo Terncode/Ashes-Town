@@ -90,12 +90,11 @@ import { MoneyText } from './money-text/money-text';
 import { HealthBar } from './health-bar/health-bar';
 import { WeaponActivator } from './weapon-activator/weapon-activator';
 import { PickableModal } from './pickable-modal/pickable-modal';
+import { WarpModal } from './warp-modal/warp-modal';
 import { InventoryItem } from './inventory-item/inventory-item';
 import { InventoryItemSlot } from './inventory-item-slot/inventory-item-slot';
 import { InventoryItemTooltip } from './inventory-item-tooltip/inventory-item-tooltip';
 import { DeathScreen } from './death-screen/death-screen';
-
-import { WarpModal } from './warp-modal/warp-modal';
 import { Debugger } from '../app/debugger/debugger';
 import { PlayerTradeModal } from './player-trade-modal/player-trade-modal';
 import { MoneyButtons } from './money-buttons/money-buttons';
@@ -218,7 +217,7 @@ const declarations = [
 		// ScrollingModule,
 	],
 	declarations: declarations,
-	exports: [declarations, DragDropModule]
+	exports: [declarations, DragDropModule],
 })
 export class SharedModule {
 }

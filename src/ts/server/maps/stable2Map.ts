@@ -2,18 +2,15 @@ import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World } from '../world';
-import { addSpawnPointIndicators, createstableKitty, pickConfetti, createstableKittyXmas, createstableKittyHalloween, createStableDoor, createVendingMachine } from './utils/mapUtils';
+import { addSpawnPointIndicators, createstableKitty, pickConfetti, createstableKittyXmas, createstableKittyHalloween, createStableDoor, createVendingMachine, createDrinkingFountain, createKuler } from './utils/mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { TileType, MapType, ServerFlags, Holiday, Season } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import { createCoolDownGive, createHoverVoid, createSignWithText } from '../controllerUtils';
-import { holdItem, decreasesDrunk } from '../playerUtils';
-import { setEntityName, setEntityAnimation } from '../entityUtils';
 import * as entities from '../../common/entities';
 import * as ctrl from '../controllers';
 import { point, hasFlag } from '../../common/utils';
 //import { placeInRow, placeInColumn } from '../mapBuildings';
-import { stableFurnitureDrinkFountainAnimation } from '../../common/entities';
 import { vendingMachineTradeItems } from '../tradeItems';
 import { createNPCMuffinTime } from '../npc/NPCMuffinTime';
 import { createNPCOvermare } from '../npc/NPCOverMare';
@@ -610,68 +607,21 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.sewersVoid(22.75, 79.75));
 
 
-	function kuler(x: number, y: number) {
-		const kuler = entities.kuler(x, y) as ServerEntity;
-		kuler.interact = (_, client ) => {
-			const options = client.pony.options;
-			if (options && (!options.hold || options.hold === entities.emptyglassHeld.type)) {
-				holdItem(client.pony, entities.water2held.type);
-			}
-		};
-		setEntityName(kuler, 'Water dispenser');
-		return kuler;
-	}
-	add(kuler(80.53125, 95.5));
-	add(kuler(63.5, 68.70833333333333));
+	createKuler(80.53125, 95.5, add);
+	createKuler(63.5, 68.70833333333333, add);
 
-	const drinkingFountain = (x: number, y: number, type: 'right' | 'left') => {
-		let fountainType = entities.dummy;
-		let water = entities.dummy(x, y);
-		let delay = 5;
 
-		switch (type) {
-			case 'right':
-				fountainType = entities.stableFurnitureDrinkFountainRight;
-				water = entities.stableFurnitureDrinkFountainWaterRight(x, y);
-				break;
-			case 'left':
-				fountainType = entities.stableFurnitureDrinkFountainLeft;
-				water = entities.stableFurnitureDrinkFountainWaterLeft(x, y);
-				break;
-		}
-		add(water);
-		const fountain = world.addEntity(fountainType(x, y), map);
-
-		fountain.serverUpdate = delta => {
-			delay -= delta;
-			fountain.interact = (_, client ) => {
-				if (delay < 0) {
-					setEntityAnimation(water, stableFurnitureDrinkFountainAnimation.water);
-					delay = 5;
-					decreasesDrunk(client, 1);
-					const options = client.pony.options;
-					if (options && (options.hold === entities.emptyglassHeld.type)) {
-						holdItem(client.pony, entities.water2held.type);
-					}
-				} else if (delay < 1) {
-					setEntityAnimation(water, stableFurnitureDrinkFountainAnimation.nowater);
-				}
-			};
-		};
-		//setEntityName(fountain, 'Drinking fountain');
-		return fountain;
-	};
-	drinkingFountain(34.53125, 92.33333333333334, 'left');
-	drinkingFountain(63.53125, 64.33333333333333, 'left');
-	drinkingFountain(24.5625, 36.33333333333333, 'right');
-	drinkingFountain(40.3125, 30.33333333333333, 'right');
-	drinkingFountain(57.53125, 30.33333333333333, 'left');
-	drinkingFountain(73.28125, 46.33333333333333, 'left');
-	drinkingFountain(28.3125, 55.33333333333333, 'right');
-	drinkingFountain(74.5625, 64.25, 'right');
-	drinkingFountain(63.34375, 91.91666666666666, 'right');
-	drinkingFountain(32.53125, 22.375, 'right');
-	drinkingFountain(65.3125, 22.375, 'left');
+	createDrinkingFountain(34.53125, 92.33333333333334, 'left', add);
+	createDrinkingFountain(63.53125, 64.33333333333333, 'left', add);
+	createDrinkingFountain(24.5625, 36.33333333333333, 'right', add);
+	createDrinkingFountain(40.3125, 30.33333333333333, 'right', add);
+	createDrinkingFountain(57.53125, 30.33333333333333, 'left', add);
+	createDrinkingFountain(73.28125, 46.33333333333333, 'left', add);
+	createDrinkingFountain(28.3125, 55.33333333333333, 'right', add);
+	createDrinkingFountain(74.5625, 64.25, 'right', add);
+	createDrinkingFountain(63.34375, 91.91666666666666, 'right', add);
+	createDrinkingFountain(32.53125, 22.375, 'right', add);
+	createDrinkingFountain(65.3125, 22.375, 'left', add);
 
 	//vending
 	createVendingMachine(73, 61, '', world, map, [
@@ -832,8 +782,6 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.posterVictory2Tall(68, 30));
 	add(entities.toysBall(73.406, 32.958));
 	add(entities.toysBear(67.53125, 30.167));
-	add(entities.stableWallTopSide(-39, 33));
-	add(entities.stableWallTopSide(-13, 33));
 	//add(entities.stableWallDoor(26, 36));
 
 	add(entities.stableWall(24, 36));
@@ -1220,7 +1168,9 @@ export function createStable2Map(world: World): ServerMap {
 
 	add(entities.intercom(60.5, 54));
 	add(entities.stableWallLongNoCover(64, 54));
-	add(entities.stableWallLongNoCover(67, 54));
+	add(entities.stableWallNoCover(67, 54));
+	add(entities.stableWallNoCover(68, 54));
+	add(entities.stableWallNoBordersNoCover(69, 54));
 	add(entities.ventFanOn(66.5, 54));
 	add(entities.pipe(68.46875, 54));
 	add(entities.cctv1(67.21875, 54));
@@ -1318,10 +1268,12 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallTopCorner2(65.75, 58));
 	add(entities.stableWallHalfRight2(65, 58));
 	add(entities.neonStable2(66.09375, 61));
-	add(entities.stableWallNoCover(73, 60));
+	add(entities.stableWallNoBordersNoCover(73, 60));
 
 	add(entities.stableWallLongNoCover(74, 60));
-	add(entities.stableWallLongNoCover(77, 60));
+	add(entities.stableWallNoCover(77, 60));
+	add(entities.stableWallNoCover(78, 60));
+	add(entities.stableWallNoBordersNoCover(79, 60));
 	add(entities.locker1metal(75.15625, 60.54166666666667));
 	add(entities.locker1metal(75.78125, 60.54166666666667));
 	add(entities.locker2metal(76.40625, 60.54166666666667));
@@ -1468,7 +1420,9 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.cctv1(58.25, 64));
 	add(entities.stableWallNoCover(59, 64));
 	add(entities.stableWallLeftNoCover(58, 64));
-	add(entities.stableWallLong(61, 68));
+	add(entities.stableWall(61, 68));
+	add(entities.stableWall(62, 68));
+	add(entities.stableWallNoBorders(63, 68));
 	add(entities.stableWallTopCorner1(61, 68));
 	add(entities.stableWallMiddleNoCollider(61, 70));
 
@@ -1493,7 +1447,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.boxPassword(69.15625, 64.625));
 	add(entities.boxPassword(68.15625, 64.54166666666667));
 
-	add(entities.stableWallNoCover(63, 64));
+	add(entities.stableWallNoBordersNoCover(63, 64));
 	add(entities.stableWallHalfSingle(67, 64));
 	add(entities.stableWallHalfSingle(68, 64));
 	add(entities.stableWallTopMiddleBottom(65.75, 64));
@@ -2276,7 +2230,6 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.pistol10mm(85.375, 91.91666666666666));
 
 	add(entities.pistol10mm(85.375, 92.375));
-	add(entities.stableWall(800583, 88.45833333333334));
 	add(entities.stableWallHalfMed(13, 98));
 	add(entities.hospitalbedRight(13.5625, 96.125));
 	add(entities.stableWallTopSide(12, 96));
@@ -2404,7 +2357,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallTopCorner1(32, 13));
 	add(entities.stableWallLongNoCover(35, 13));
 	add(entities.stableWallNoCover(38, 13));
-	add(entities.stableWallNoCover(39, 13));
+	add(entities.stableWallNoBordersNoCover(39, 13));
 	add(entities.toysCabinet1(38.4375, 13.5));
 	add(entities.stableSchoolCarpet(36.25, 15));
 	add(entities.toysCubes(37.15625, 15.833333333333334));

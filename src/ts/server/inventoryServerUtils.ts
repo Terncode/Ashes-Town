@@ -23,7 +23,6 @@ export function removeNegativeItem(inventoryObject: InventoryObject, inventoryIt
 	}
 }
 
-
 export function addItemToInventoryClient(client: IClient, inventoryItem: InventoryItem) {
 	const inv = client.inventory.get();
 	const added = addOneItemToInventory(inventoryItem, inv, client.inventory.size());
@@ -81,7 +80,7 @@ export function correctedClientInventory(client: IClient) {
 			}
 		}
 		client.inventory.save(inventory);
-		const len = getInventorySlotsCount(client.supporterData);
+		const len = getInventorySlotsCount(client.supporter);
 		if (len > inventory.items.length) {
 			const pushCount = len - inventory.items.length;
 			for (let i = 0; i < pushCount; i++) {
@@ -455,20 +454,4 @@ export function moveItemInInventoryClient(client: IClient, firstInvIndex: number
 function revertInventoryAndLog(client: IClient, errorMessage: string) {
 	client.reporter.systemLog(errorMessage);
 	client.inventory.sync();
-}
-
-export function stringifyItems(items: (InventoryItem | null)[]) {
-	const itemStrings: string[] = [];
-	for (let i = 0; i < items.length; i++) {
-		if (items[i]) {
-			itemStrings.push(`[${items[i]!.id}(${items[i]!.quantity}${items[i]!.damage ? `${items[i]!.damage}` : ''})]`);
-		} else {
-			itemStrings.push(`[]`);
-		}
-	}
-	return `[${itemStrings.join(',')}]`;
-}
-
-export function stringifyInventory(inventory: InventoryObject) {
-	return stringifyItems(inventory.items);
 }

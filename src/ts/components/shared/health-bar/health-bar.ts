@@ -1,7 +1,8 @@
 import { Component } from '@angular/core';
 import { PonyTownGame } from '../../../client/game';
-import { MAX_HEALTH } from '../../../common/constants';
-import { symGameSelected } from '../../../common/symbols';
+import { MAX_HEALTH, SECOND } from '../../../common/constants';
+import { symGameSelected, symGameSocket } from '../../../common/symbols';
+import { SettingsService } from '../../services/settingsService';
 @Component({
 	selector: 'health-bar',
 	templateUrl: 'health-bar.pug',
@@ -10,10 +11,13 @@ import { symGameSelected } from '../../../common/symbols';
 export class HealthBar {
 	private timeout?: NodeJS.Timeout;
 	private shakeActive = false;
+	lastUpdated = Date.now();
+	private SHOW_TIME = SECOND * 15;
 
-	constructor(public game: PonyTownGame) {
+	constructor(public game: PonyTownGame, private browser: SettingsService) {
 		game.onHealthUpdate.subscribe((health) => {
-			const [oldHealth, newHealth]= health;
+			const [oldHealth, newHealth] = health;
+			this.lastUpdated = Date.now();
 			if (oldHealth > newHealth) {
 				this.shakeActive = true;
 				this.clearTimeout();
@@ -46,9 +50,9 @@ export class HealthBar {
 			}
 		}
 		if (marginTop) {
-			return { 'margin-top': `${marginTop}px`};
+			return { 'margin-top': `${marginTop}px`, ...this.style};
 		}
-		return {};
+		return this.style;
 	}
 	get percentageHealth() {
 		return this.currentHealth / this.maxHealth;
@@ -79,6 +83,19 @@ export class HealthBar {
 			return 'XcX';
 		}
 		return `${this.currentHealth} / ${this.maxHealth}`;
+	}
+	get style() {
+		if (!(this.game[symGameSocket] && this.game[symGameSocket]!.isConnected)) {
+			return { opacity: 0 };
+		}
+		if (this.lastUpdated + this.SHOW_TIME > Date.now()) {
+			return { opacity: 1 };
+		}
+		if (this.browser.browser.hideHud) {
+			return { opacity: 0 };
+		}
+
+		return { opacity: 1 };
 	}
 
 }

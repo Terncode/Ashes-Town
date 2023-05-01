@@ -1,7 +1,7 @@
 import { model, Schema, Types, Document, Query, FilterQuery, UpdateQuery } from 'mongoose';
 import {
-	TimestampsBase, EventBase, CharacterBase, AccountBase, AuthBase, OriginBase, OriginInfoBase, CharacterState,
-	SupporterInviteBase, FriendRequestBase, HideRequestBase, MergeHideData
+	TimestampsBase, CharacterBase, AccountBase, AuthBase, OriginBase, OriginInfoBase, CharacterState,
+	SupporterInviteBase, FriendRequestBase, HideRequestBase, MergeHideData, NMMEventBase
 } from '../common/adminInterfaces';
 import { logger } from './logger';
 import { isAdmin } from '../common/accountUtils';
@@ -10,6 +10,10 @@ import { replaceEmojis } from '../common/emoji';
 import { filterForbidden } from './characterUtils';
 import { filterName } from '../common/swears';
 import { noop } from '../lodash';
+import { globalReporter } from './reporter';
+import { MongoError } from 'mongodb';
+import { isErrorAlike } from '../common/utils';
+
 
 //set('debug', true); // debug mongoose
 
@@ -21,7 +25,7 @@ export interface IOriginInfo extends OriginInfoBase { }
 export interface ITimestamps extends TimestampsBase { }
 export interface IAuth extends AuthBase<Types.ObjectId>, Doc { }
 export interface IOrigin extends OriginBase, Doc { }
-export interface IEvent extends EventBase<Types.ObjectId>, Doc { }
+export interface IEvent extends NMMEventBase<Types.ObjectId>, Doc { }
 export interface ISupporterInvite extends SupporterInviteBase<Types.ObjectId>, Doc { }
 export interface IFriendRequest extends FriendRequestBase<Types.ObjectId>, Doc { }
 export interface IHideRequest extends HideRequestBase<Types.ObjectId>, Doc { }
@@ -114,7 +118,11 @@ const accountSchema = new Schema({
 	settings: { type: Schema.Types.Mixed, default: () => ({}) },
 	counters: { type: Schema.Types.Mixed, default: () => ({}) },
 	inventory: {type: Schema.Types.Mixed },
-	supporter: Number,
+
+	supporterSince: Date,
+	supporterLevel: Number,
+	supporterFlags: Number,
+
 	supporterLog: [logEntry],
 	supporterTotal: Number,
 	supporterDeclinedSince: Date,
@@ -207,7 +215,7 @@ export const Origin = model<IOrigin>('Origin', originSchema);
 export const Session = model<ISession>('session', sessionSchema);
 export const Character = model<ICharacter>('Character', characterSchema);
 
-accountSchema.post('remove', function (doc: Document) {
+accountSchema.post('deleteOne', function (doc: Document) {
 	Promise.all([
 		Character.deleteMany({ account: doc._id }).exec(),
 		Event.deleteMany({ account: doc._id }).exec(),
@@ -229,6 +237,7 @@ export type ID = Types.ObjectId | string;
 export interface MongoQueryExpr<T> {
 	$exists?: boolean;
 	$ne?: T;
+	$nin?: T[];
 	$in?: T | T[];
 	$gt?: T;
 	$lt?: T;
@@ -249,6 +258,8 @@ export interface MongoUpdateExprField<T> {
 
 export interface MongoUpdateExpr<T> extends MongoUpdateExprField<T> {
 	$addToSet?: any;
+	//[P in keyof T]?: any;
+	[key: string]: any;
 }
 
 export function iterate<T>(query: Query<T, T>, onData: (doc: T) => void) {
@@ -476,4 +487,30 @@ export async function addHide(source: ID, target: ID, name: string) {
 	if (!existing) {
 		await HideRequest.create({ source, target, name, date: new Date() });
 	}
+}
+
+export async function removeHide(account: IAccount, hideId: string) {
+	await HideRequest.deleteOne({ source: account._id, _id: hideId }).exec();
+}
+
+export async function removeHides(accountId: string, hideId: string) {
+	await HideRequest.deleteOne({ source: accountId, target: hideId }).exec();
+	await HideRequest.deleteOne({ source: hideId, target: accountId }).exec();
+}
+
+export function dbCatch() {
+	return (error: any) => {
+		if (isErrorAlike(error)) {
+			const errorObj = error as any;
+			if (errorObj instanceof MongoError) {
+				globalReporter.danger(errorObj.name, `${errorObj.code} ${errorObj.message}`);
+			} else if (errorObj instanceof Error || errorObj instanceof SyntaxError || errorObj instanceof RangeError) {
+				globalReporter.danger(errorObj.name, `${errorObj.message}\n${errorObj.stack}`);
+			} else {
+				globalReporter.danger(errorObj.name, `${errorObj.message}.\n${errorObj.stack}`);
+			}
+		} else {
+			globalReporter.danger('Unknown error', `Variable dump: ${JSON.stringify(error)}`);
+		}
+	};
 }

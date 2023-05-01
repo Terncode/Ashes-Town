@@ -1,25 +1,51 @@
 .container-fluid
+	.d-flex
+		.btn-group.mt-2
+			a.btn.switch-btn([class.active]="!renderModUI" [routerLink]="'admin'") Admin
+			a.btn.switch-btn([class.active]="renderModUI" [routerLink]="'mods'") Mods
 
-	.d-flex.justify-content-between
-		.admin-initializing
-			div(*ngIf="loading")
-				fa-icon.mr-1([icon]="spinnerIcon" [spin]="true")
-				| {{loading}}...
-			div(*ngIf="!loading && serverTime")
+		.menu-bar.d-flex.flex-wrap.flex-row.m-2.w-100.navbar-nav.justify-content-end
+				ng-template([ngIf]="!renderModUI")
+					menu-item.mt-1(route="/admin/state" [name]="getName('State', clients)" [count]="getCounter(clients)" [icon]="stateIcon")
+					menu-item.mt-1(route="/admin/events" [name]="getName('Events', eventsCount)" [count]="getCounter(eventsCount)" [icon]="eventsIcon")
+					menu-item.mt-1(route="/admin/accounts" [name]="getName('Accounts', accounts)" [count]="getCounter(accounts)" [icon]="accountsIcon")
+					menu-item.mt-1(route="/admin/ponies" [name]="getName('Ponies', ponies)" [count]="getCounter(ponies)" [icon]="poniesIcon")
+					menu-item.mt-1(route="/admin/origins" [name]="getName('Origins', origins)" [count]="getCounter(origins)" [icon]="originsIcon")
+					menu-item.mt-1(route="/admin/reports" name="Reports" *ngIf="isAdminDev" [icon]="reportsIcon")
+					menu-item.mt-1(route="/admin/other" name="Other" *ngIf="isSuperadmin" [icon]="otherIcon")
+				ng-template([ngIf]="renderModUI")
+					menu-item.mt-1(route="/mods/chat-log" name="Chatlog" [icon]="modsChatlog")
+					menu-item.mt-1(route="/mods/sus" [name]="getName('Suspicious', modsSuspiciousCount)" [count]="getCounter(modsSuspiciousCount)" [icon]="modsSuspiciousIcon")
+					menu-item.mt-1(route="/mods/reports" [name]="getName('Reports', modsReportsCount)" [count]="getCounter(modsReportsCount)" [icon]="modsReportsIcon")
+					menu-item.mt-1(route="/mods/others" [name]="getName('Other', modsOthersCount)" [count]="getCounter(modsOthersCount)" [icon]="otherIcon")
+					menu-item.mt-1(route="/mods/accounts" [name]="getName('Accounts', accounts)" [count]="getCounter(accounts)" [icon]="accountsIcon")
+					menu-item.mt-1(route="/mods/ponies" [name]="getName('Ponies', ponies)" [count]="getCounter(ponies)" [icon]="poniesIcon")
+					menu-item.mt-1(route="/mods/origins" [name]="getName('Origins', origins)" [count]="getCounter(origins)" [icon]="originsIcon")
+					menu-item.mt-1(route="/mods/audit-log" name="Audit-log" [icon]="auditLogIcon")
+		.d-flex
+			.navbar-nav.ml-auto
+				ng-content
+				.dropdown(*ngIf="model.account" #dropdown="ag-dropdown" dropdown autoClose="outsideClick")
+					button.btn.cursor-pointer.dropdown-toggle(dropdownToggle [attr.aria-label]="'Signed-in as ' + model.account.name")
+						.d-none.d-sm-inline(aria-hidden="true") {{model.account.name}}
+
+					.dropdown-menu.dropdown-menu-right.position-absolute(*dropdownMenu)
+						button.dropdown-item((click)="goToSettings(); dropdown.close()")
+							| Settings
+						button.dropdown-item((click)="signOut(); dropdown.close()")
+							| Sign out
+	.admin-first-row.d-flex.w-100
+		div(*ngIf="loading")
+			fa-icon.mr-1([icon]="spinnerIcon" [spin]="true")
+			| {{loading}}...
+		.empty-flex
+		.admin-view.float-right.m-2
+			.mb-2(*ngIf="serverTime")
 				| {{serverTime}}
-
-		menu-bar([loading]="model.loading" [account]="model.account" (signOut)="signOut()")
-			menu-item(route="/" [name]="getName('State', clients)" [count]="animatedCounter === true ? undefined : clients" [icon]="stateIcon")
-			menu-item(route="/events" [name]="getName('Events', eventsCount)" [count]="animatedCounter === true ? undefined : eventsCount" [icon]="eventsIcon")
-			menu-item(route="/mods" [name]="getName('Mods', modEventsCount)" [count]="animatedCounter === true ? undefined : modEventsCount" [icon]="modsIcon")
-			menu-item(route="/accounts" [name]="getName('Accounts', accounts)" [count]="animatedCounter === true ? undefined : accounts" [icon]="accountsIcon")
-			menu-item(route="/ponies" [name]="getName('Ponies', ponies)" [count]="animatedCounter === true ? undefined : ponies" [icon]="poniesIcon")
-			menu-item(route="/origins" [name]="getName('Origins', origins)" [count]="animatedCounter === true ? undefined : origins" [icon]="originsIcon")
-			menu-item(route="/reports" name="Reports" *ngIf="isAdminDev" [icon]="reportsIcon")
-			menu-item(route="/other" name="Other" *ngIf="isSuperadmin" [icon]="otherIcon")
-
-	.admin-view.mt-5
-		router-outlet
+	div.m-1.d-flex.justify-content-end(*ngIf="tabComActive") 
+		span.m-2 Tab awareness ({{ tabComType }})
+		button.btn.btn-sm.btn-primary((click)="destroyTabAware()") Detach
+	router-outlet
 	.event-time-offset-warning(*ngIf="timeOffset") 
 		span Event offset is active ({{ timeOffset }})
 		button.btn.btn-secondary.btn-sm.p-2.m-2((click)="resetOffset()") Reset offset

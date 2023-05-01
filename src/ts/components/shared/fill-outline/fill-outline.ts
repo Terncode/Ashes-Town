@@ -21,6 +21,7 @@ export class FillOutline {
 	@Input() outlineLocked = false;
 	@Output() outlineLockedChange = new EventEmitter<boolean>();
 	@Input() outlineHidden = false;
+	@Input() allowTransparent = false;
 	@Output() change = new EventEmitter<void>();
 	get hasLock() {
 		return this.locked !== undefined;

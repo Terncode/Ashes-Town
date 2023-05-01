@@ -306,7 +306,7 @@ export function createCaveMap(world: World): ServerMap {
 	}
 
 	//neon
-	add(entities.neon1(11.25, 4));
+	add(entities.neonStable1(11.25, 4));
 
 	// large crypt
 	//caveS1(6, 1);
@@ -1335,6 +1335,7 @@ export function createCaveMap(world: World): ServerMap {
 	const stableEntrance = add(entities.vaultdoorOutside(8.375, 5.34));
 	stableEntrance.interact = (_, client) => goToMap(world, client, 'stable', 'stableFloor1Cave');
 	add(entities.triggerHouseDoor(11.25, 6.8)).trigger = (_, client) => goToMap(world, client, 'stable', 'stableFloor1Cave');
+
 	add(entities.collider3x1nofly(8.5, 5.75));
 	add(entities.collider3x1nofly(11.28125, 5.875));
 	add(entities.collider3x3nofly(9.3125, 3));

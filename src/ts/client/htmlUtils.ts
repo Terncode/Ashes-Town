@@ -172,3 +172,20 @@ export function addStyle(style: string) {
 	document.head.appendChild(styleElement);
 	return styleElement;
 }
+
+
+export function createMeasureText(element: HTMLElement) {
+	const canvas = document.createElement('canvas');
+	const ctx = canvas.getContext('2d')!;
+	return (value: string) => {
+		if (value.length === 0) {
+			return 0;
+		}
+		const style = getComputedStyle(element);
+		const fontFamily = style.fontFamily.split(',').map(s => s.trim());
+		const fontSize = style.fontSize;
+		ctx.font = `${fontSize} ${fontFamily}`;
+		const size = ctx.measureText(value).width;
+		return size;
+	};
+}

@@ -17,12 +17,13 @@ export function createLoginServerStatus(settings: Settings, live: ServerLiveSett
 		suspiciousAuths: settings.suspiciousAuths || '',
 		suspiciousPonies: settings.suspiciousPonies || '',
 		suspiciousMessages: settings.suspiciousMessages || '',
+		suspiciousMessagesRegex: settings.suspiciousMessagesRegex || '',
 		suspiciousMessagesWordsInSentence: settings.suspiciousMessagesWordsInSentence || '',
 		suspiciousSafeMessages: settings.suspiciousSafeMessages || '',
 		suspiciousSafeWholeMessages: settings.suspiciousSafeWholeMessages || '',
 		suspiciousSafeInstantMessages: settings.suspiciousSafeInstantMessages || '',
 		suspiciousSafeInstantWholeMessages: settings.suspiciousSafeInstantWholeMessages || '',
-
+		verboseLogging: settings.verboseLogging || false,
 		updating: live.updating,
 		dead: false,
 	};

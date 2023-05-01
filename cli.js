@@ -15,10 +15,10 @@ const argv = require('yargs')
 	.option('removeheld', { type: 'array'}).argv;
 
 mongoose.connect(config.db, {
-	reconnectTries: Number.MAX_VALUE,
-	useNewUrlParser: true,
-	useCreateIndex: true,
-	useFindAndModify: false,
+	//reconnectTries: Number.MAX_VALUE,
+	//useNewUrlParser: true,
+	//useCreateIndex: true,
+	//useFindAndModify: false,
 });
 
 function iterate(query, onData, onEnd = () => process.exit()) {
@@ -1115,9 +1115,108 @@ function correctState() {
 
 }
 
-if (argv.renamedb) {
-	renameStateAndInv();
-} else if (argv.correctstate) {
+function updateSupporterDatabase() {
+	const logEntry = {
+		message: String,
+		date: Date,
+	};
+
+	const originInfo = {
+		ip: String,
+		country: String,
+		last: Date,
+	};
+
+
+	const mergeInfo = {
+		id: String,
+		name: String,
+		//code: Number,
+		date: Date,
+		reason: String,
+		data: Object,
+		split: Boolean,
+	};
+
+	const accountSchema = new mongoose.Schema({
+		name: String,
+		birthdate: Date,
+		birthyear: Number,
+		emails: { type: [String], index: true },
+		lastVisit: Date,
+		lastUserAgent: String,
+		lastBrowserId: String,
+		lastOnline: Date,
+		lastCharacter: mongoose.Schema.Types.ObjectId,
+		roles: [String],
+		origins: [originInfo],
+		note: String,
+		noteUpdated: Date,
+		ignores: [String],
+
+		flags: Number,
+
+		settings: { type: mongoose.Schema.Types.Mixed, default: () => ({}) },
+		counters: { type: mongoose.Schema.Types.Mixed, default: () => ({}) },
+		inventory: {type: mongoose.Schema.Types.Mixed },
+
+		supporter: Number,
+
+		supporterLevel : Number,
+		supporterFlags: Number,
+
+		supporterLog: [logEntry],
+		supporterTotal: Number,
+		supporterDeclinedSince: Date,
+		merges: [mergeInfo],
+		banLog: [logEntry],
+		mute: Number,
+		shadow: Number,
+		ban: Number,
+		// auths: [{ type: Schema.Types.ObjectId, ref: 'Auth' }],
+		state: Object,
+		alert: Object,
+		savedMap: String,
+	}, { timestamps: true });
+
+	delete mongoose.models['Account']; // Throwing out new model;
+
+	const account = mongoose.model('Account', accountSchema);
+	const promises = [];
+	let i = 0;
+	iterate(account.find({ state: { $exists: true } }, '_id supporter'), async doc => {
+		if (i % 1000 === 0 || i === 0) {
+			console.log(`I: ${i}`);
+		}
+		i++;
+
+		if (doc.supporter !== undefined) {
+			const update = {};
+			if (doc.supporter) {
+				update.supporterFlags = doc.supporter;
+			}
+
+			promises.push(account.updateOne({
+				_id: doc._id,
+			}, {
+				...update,
+				$unset: {
+					supporter: 1,
+				}
+			}).exec());
+		}
+	}, () => {
+		console.log(`Updating ${promises.length} Accounts`);
+		Promise.all(promises).then(() => {
+			console.log('done');
+			process.exit();
+		});
+
+	});
+
+}
+
+if (argv.correctstate) {
 	correctState();
 } else if (argv.settingsstats) {
 	settingsStats();
@@ -1125,7 +1224,7 @@ if (argv.renamedb) {
 	updateCharacterPositions();
 } else if (argv.correctitems) {
 	correctItems();
-}  else if (argv.inspectitems) {
+} else if (argv.inspectitems) {
 	inspectItems();
 } else if (argv.clearignores) {
 	clearOrphanedIgnores();
@@ -1147,7 +1246,9 @@ if (argv.renamedb) {
 	resetSupporters();
 } else if (argv.removeinvitem) {
 	removeInvItem(argv.removeinvitem);
-} else {
+} else if (argv.dbsupportupdate) {
+	updateSupporterDatabase();
+}  else {
 	console.log('invalid arg');
 	process.exit();
 }

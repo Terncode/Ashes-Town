@@ -85,7 +85,7 @@ page-loader(*ngIf="!playing")
 							//- button.btn.btn-sm.btn-default((click)="exportPony()") Export pony
 							//- button.btn.btn-sm.btn-default.ml-1((click)="exportPonies()") Export all ponies
 							button.btn.btn-sm.btn-default((click)="importFile.click()") {{getLang(lang.lCharImportPony)}}
-							input.d-none(#importFile type="file" (change)="importPonies(importFile)")
+							input.d-none(#importFile type="file" accept=".txt, .at" (change)="importPonies(importFile)")
 
 					.row.form-group
 						label#social-site-label.col-sm-4.col-form-label {{getLang(lang.lCharShowSocial)}}
@@ -327,6 +327,14 @@ page-loader(*ngIf="!playing")
 					set-selection(
 						[label]="getLang(lang.lCharFacePattern)" [base]="coatFill" [set]="info.head" [sets]="heads" [darken]="darken"
 						[onlyPatterns]="true" (change)="changed()")
+					.form-group.d-flex.justify-content-center.pt-2
+						custom-checkbox([(checked)]="info.hasExtraFaceMarkings" (change)="changed()")
+							| {{getLang(lang.lCharExtraPattern)}}
+
+						br
+					set-selection(*ngIf="info.hasExtraFaceMarkings"
+						[label]="getLang(lang.lCharFacePattern)" [base]="coatFill" [set]="info.extraFaceMarkings" [sets]="heads" [darken]="darken"
+						[onlyPatterns]="true" (change)="changed()" allowTransparent="true")
 					hr
 					.row.form-group
 						label#fangs.col-sm-4.col-form-label {{getLang(lang.lCharFangs)}}

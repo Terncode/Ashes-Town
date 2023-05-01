@@ -1,9 +1,9 @@
-import { Component, ElementRef, NgZone, ViewChild } from '@angular/core';
+import { Component, ElementRef, NgZone, OnInit, ViewChild } from '@angular/core';
 import { debounce, uniq } from 'lodash';
-import { faEdit, faCog, faDrawPolygon, faTrash, emptyIcon, faCheck, faMapMarkerAlt, faStar, faTimes, faSmog, faLightbulb } from '../../../client/icons';
+import { faEdit, faCog, faDrawPolygon, faTrash, emptyIcon, faCheck, faBezierCurve, faStar, faTimes, faSmog, faLightbulb, faSync } from '../../../client/icons';
 import { PonyTownGame, engines } from '../../../client/game';
 import { StorageService } from '../../services/storageService';
-import { Model, getEntityNameFromType, getEntityNames, getEntityTypesFromName } from '../../services/model';
+import { Model } from '../../services/model';
 import { getAlpha, withAlpha, colorToHexRGB, parseColor } from '../../../common/color';
 import { BLACK } from '../../../common/colors';
 import { Entity, Engine, EngineInfo, DebugFlags, tileTypeNames, EntityTypeName, Action } from '../../../common/interfaces';
@@ -13,9 +13,10 @@ import { includes, pushUniq, removeItem } from '../../../common/utils';
 
 @Component({
 	selector: 'editor-box',
+	styleUrls: ['editor-box.scss'],
 	templateUrl: 'editor-box.pug',
 })
-export class EditorBox {
+export class EditorBox implements OnInit {
 	@ViewChild('entitiesContainer', { static: false }) entitiesScrollerRef!: ElementRef<HTMLDivElement>;
 	readonly editorFav = 'editor-fav';
 	readonly dev = DEVELOPMENT;
@@ -29,15 +30,17 @@ export class EditorBox {
 	readonly emptyIcon = emptyIcon;
 	readonly clientEntitiesIcon = faSmog;
 	readonly lightIcon = faLightbulb;
-	readonly wayPointsIcon = faMapMarkerAlt;
+	readonly wayPointsIcon = faBezierCurve;
+	readonly wayPointLiveRefresh = faSync;
 	readonly tiles = ['---', ...tileTypeNames];
 	readonly engines = engines;
-	readonly editorEntities: EntityTypeName[];
+	editorEntities: EntityTypeName[] = [];
 	private entitySearcher = '';
 	readonly showFields: (keyof DebugFlags)[] = ['id', 'bounds', 'collider', 'cover', 'interact', 'trigger'];
 	readonly editorDisplayWidth = 128;
 	private showEditor = false;
-	private filteredEntities: EntityTypeName[];
+	private filteredEntities: EntityTypeName[] = [];
+	liveWayPointsTimeout?: NodeJS.Timeout;
 	showFav = false;
 	showEntitiesBar = false;
 	constructor(
@@ -49,18 +52,28 @@ export class EditorBox {
 		this.game.editor.type = this.storage.getItem('editor-entity-type') || '';
 		this.entitySearcher = this.storage.getItem('editor-entity-searcher') || '';
 		this.showEditor = this.storage.getBoolean('show-editor');
-		this.editorEntities = getEntityNames()
-			.slice()
-			.sort((a, b) => a < b ? -1 : 1)
-			.map(e => {
-				const type = getEntityTypesFromName(e);
-				const a = {type: type ? type[0] : undefined, name: e };
-				return a;
-			}).filter(e => e.type) as EntityTypeName[];
-		this.filteredEntities = this.editorEntities.slice();
 		this.game.editor.active = this.showEditor;
 		this.game.mapEditing.setupMap();
-		this.filterEntities();
+	}
+	ngOnInit () {
+		this.mapEntities();
+	}
+
+	mapEntities() {
+		if (this.showEditor && !this.editorEntities.length) {
+			this.game.editor.init().then(() => {
+				this.editorEntities = this.game.editor.getEntityNames()
+					.slice()
+					.sort((a, b) => a < b ? -1 : 1)
+					.map(e => {
+						const type = this.game.editor.getEntityTypesFromName(e);
+						const a = {type: type ? type[0] : undefined, name: e };
+						return a;
+					}).filter(e => e.type) as EntityTypeName[];
+				this.filteredEntities = this.editorEntities.slice();
+				this.filterEntities();
+			});
+		}
 	}
 	get editor() {
 		return this.game.editor;
@@ -175,7 +188,7 @@ export class EditorBox {
 		this.game.shadowColor = withAlpha(this.game.shadowColor, value);
 	}
 	private getEntityName(type: number) {
-		return getEntityNameFromType(type);
+		return this.game.editor.getEntityNameFromType(type);
 	}
 	private getEntityValue<T>(map: (entity: Entity) => T) {
 		const entity = this.editor.selectedEntities[0] as any;
@@ -261,10 +274,12 @@ export class EditorBox {
 	toggleEditor() {
 		this.zone.run(() => {
 			this.showEditor = !this.showEditor;
+			this.mapEntities();
 			this.game.editor.active = this.showEditor;
 			this.game.mapEditing.setupMap();
 			this.selectingEntities = false;
 			this.editingWayPoints = false;
+			this.clearLiveWayPointsTimeout();
 			this.storage.setBoolean('show-editor', this.showEditor);
 		});
 	}
@@ -292,31 +307,59 @@ export class EditorBox {
 			this.selectingEntities = true;
 		}
 	}
-	private wayPointMonitor?: NodeJS.Timeout;
+	private generateSimilarWaypoints(original: Point[][], diff: Point[][]) {
+		const newPath: Point[][] = [];
+		const cache = new Map<Point[], string>();
+		for (const path of original) {
+			const stringified = cache.get(path) || JSON.stringify(path);
+			cache.set(path, stringified);
+			const found = diff.find(p => {
+				const diffStr = cache.get(p) || JSON.stringify(p);
+				cache.set(path, diffStr);
+				return diffStr === stringified;
+			});
+			if (found) {
+				const index = diff.indexOf(found);
+				const p = diff[index];
+				removeItem(diff, p);
+				newPath.push(path);
+			}
+		}
+		for (const leftOvers of diff) {
+			newPath.push(leftOvers);
+		}
+		return newPath;
+	}
+
 	toggleWapPoints() {
 		this.editingWayPoints = !this.editingWayPoints;
 		this.selectingEntities = false;
-		if (this.wayPointMonitor) {
-			clearInterval(this.wayPointMonitor);
-		}
+		this.clearLiveWayPointsTimeout();
 
-		if (this.editingWayPoints) {
-			this.wayPointMonitor = setInterval(() => {
-				this.game.send(async s => {
-					const path = await s.changeWayPoints();
-					if (path.length > 2) {
-						this.game.editor.wayPoints = path.filter(e => e.length > 2 );
-					}
-				});
-			}, 100);
-		}
 		if (this.editingWayPoints && !this.game.editor.wayPoints[0].length) {
 			this.game.send(async s => {
-				this.game.editor.wayPoints = await s.changeWayPoints();
+				this.game.editor.wayPoints = (await s.changeWayPoints());
 			});
 		}
 		if (!this.selectingEntities) {
 			this.editor.selectedEntities.length = 0;
+		}
+	}
+	liveWapPoints() {
+		if (this.liveWayPointsTimeout) {
+			this.clearLiveWayPointsTimeout();
+		} else {
+			if (!this.editingWayPoints) {
+				this.toggleWapPoints();
+			}
+			this.liveWayPointsTimeout = setInterval(() => {
+				this.game.send(async s => {
+					const path = await s.changeWayPoints();
+					if (path.length > 2) {
+						this.game.editor.wayPoints = this.generateSimilarWaypoints(this.game.editor.wayPoints, path.filter(e => e.length > 2 ));
+					}
+				});
+			}, 100);
 		}
 	}
 	listEntities() {
@@ -330,6 +373,12 @@ export class EditorBox {
 	clearEntities() {
 		this.editor.selectedEntities = [];
 	}
+	clearLiveWayPointsTimeout() {
+		if (this.liveWayPointsTimeout) {
+			clearInterval(this.liveWayPointsTimeout);
+			this.liveWayPointsTimeout = undefined;
+		}
+	}
 	showEntitiesInfo() {
 		console.log(this.editor.selectedEntities);
 	}
@@ -338,13 +387,14 @@ export class EditorBox {
 		console.log(`[\n${stringified}\n];`);
 	}
 	toggleShow(field: keyof DebugFlags) {
+		this.game.debug.showHelpers = true;
 		(this.game.debug as any)[field] = !this.isShow(field);
 		this.game.saveDebug();
 	}
 	isShow(field: keyof DebugFlags) {
 		return !!this.game.debug[field];
 	}
-	get testEntities() {
+	get entities() {
 		return this.filteredEntities.slice(this.entitiesListIndex, this.entitiesListIndex + this.visibleEntities);
 	}
 	entitiesWheelScroll(event: WheelEvent, div: HTMLDivElement) {

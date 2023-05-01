@@ -15,7 +15,7 @@
 .discord-logo {
 	position: absolute;
 	left: 8px;
-	top: 5px;
+	top: 7px;
 	width: 30px;
 	height: 30px;
 
@@ -24,7 +24,19 @@
 	}
 }
 
+.country-pos-globe {
+	position: absolute;
+	right: 10px;
+}
+
+.country-pos {
+	position: absolute;
+	right: 0;
+	top: 10px;
+}
+
 .discord-pony {
+	pointer-events: none;
 	position: absolute;
 	right: 0;
 	bottom: 0;

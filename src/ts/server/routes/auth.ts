@@ -9,7 +9,7 @@ import { Account, IAccount, Origin, IOrigin } from '../db';
 import { limit, auth as authRequest, wrap } from '../requestUtils';
 import { CreateAccountOptions, findOrCreateAccount, SuspiciousCheckers, getAccountAlertMessage, isDiscordAccountNew, logYoungDiscordAccount } from '../accountUtils';
 import { createFromRequest, createReporter } from '../reporter';
-import { logger, logServer, system } from '../logger';
+import { logger, logServer, logSystem } from '../logger';
 import { providers, getProfile } from '../oauth';
 import { accountChanged, RemovedDocument } from '../internal';
 import { UserError, isUserError, reportUserError } from '../userError';
@@ -79,10 +79,17 @@ const ignoreErrors = [
 	'User authorization failed: user is blocked.', // vk
 	'User is deactivated: invalid access_token (8).', // vk
 	'This section is temporary unavailable: this section is temporary unavailable', //vk
+	// twitter
+	'Cette fonctionnalité est temporairement indisponible',
 	// facebook
+	'Nu te poţi conecta: Înainte ca un cont nou să se poată conecta la o aplicaţie, există o întârziere de 60 de minute. Te rugăm să încerci din nou peste o oră.',
+	'loginwarningTidak Dapat Login: Ada penundaan 60 menit sebelum akun baru bisa login ke aplikasi apa pun. Harap coba lagi dalam satu jam.',
 	'Unable to Log In: There is a 60-minute delay before new accounts can log in to any applications. Please try again in an hour.', 
 	'No se puede iniciar sesión: Hay un retraso de 60 minutos para que las cuentas nuevas puedan iniciar sesión en las apps. Vuelve a intentarlo en una hora.',
 	'Невозможно войти: Новые аккаунты можно использовать для входа в приложения через 60 минут после регистрации. Повторите попытку через час.',
+	'No se puede entrar: Hay un retraso de 60 minutos para que las cuentas nuevas puedan entrar en las aplicaciones. Vuelve a intentarlo dentro de una hora.',
+	'Impossibile accedere: C\'è un ritardo di 60 minuti prima che i nuovi account possano accedere alle applicazioni. Riprova tra un\'ora.',
+	'Tidak Dapat Login: Ada penundaan 60 menit sebelum akun baru bisa login ke aplikasi apa pun. Harap coba lagi dalam satu jam.',
 	'Giriş Yapılamadı: Yeni hesapların herhangi bir uygulamaya giriş yapabilmesi için 60 dakika bekleme süresi vardır. Lütfen bir saat sonra tekrar dene.',
 	'无法登录: 新帐户必须等待 60 分钟才能登录应用程序，请一个小时后重试。', 
 ];
@@ -274,14 +281,16 @@ export function authRoutes(
 			const auth = await findOrCreateAuth(profile, mergeAccount, createAccountOptions);
 			const account = await findOrCreateAccount(auth, profile, createAccountOptions);
 			const { ip, userAgent } = createAccountOptions;
-			system(account._id, `signed-in with "${auth.name}" [${auth._id}] [${ip}] [${userAgent}]`);
+			logSystem(account._id, `signed-in with "${auth.name}" [${auth._id}] [${ip}] [${userAgent}]`);
 			return account;
 		}
 
 		passport.use(id, new strategy(options, (req, _accessToken, _refreshToken, oauthProfile, callback) => {
 			const profile = getProfile(id, oauthProfile);
 			if (profile.provider === 'discord' && isDiscordAccountNew(profile)) {
-				logYoungDiscordAccount(server, profile, req.user as IAccount);
+				if (settings.verboseLogging) {
+					logYoungDiscordAccount(server, profile, req.user as IAccount);
+				}
 
 				// callback(new UserError('This discord account is too new', {log: 'account signin blocked because discord is too new'}), null);
 				// return;

@@ -3,7 +3,7 @@
 		fa-icon([icon]="editIcon")
 
 	.d-flex.align-items-start.pl-2.pt-1(*ngIf="hasEditor")
-		.dropdown-menu.p-0(*ngIf="hasSelectedEntities" style="display: block; width: 500px; position: absolute; top: 36px; left: 0;")
+		.dropdown-menu.p-0.editor-row(*ngIf="hasSelectedEntities")
 			.px-2
 				//- name
 				div
@@ -63,13 +63,13 @@
 							| y
 						.col-3
 							input.form-control([(ngModel)]="entityLightSpriteY" type="number")
-		.dropdown-menu.p-0(*ngIf="hasEntitiesWayPoints" style="display: block; width: 250px; height: 350px; position: absolute; top: 36px; left: 0; overflow-y: auto; overflow-x: hidden;")
+		.dropdown-menu.p-0.editor-wp(*ngIf="hasEntitiesWayPoints")
 			.px-2
 				div
 					.row.form-group.mb-2
 						label.col-12.col-form-label
 							| waypoints
-				div(*ngFor="let points of selectedWayPoints" style="border: 1px solid rga(255, 255, 255, 0.1)")
+				.editor-wps(*ngFor="let points of selectedWayPoints")
 					div Total points: {{points.length}} 
 					button.btn.btn-xs.btn-dark.ml-1((click)="generatePaths(points)" title="Generate path in console")
 						| Generate path
@@ -79,11 +79,11 @@
 								label.col-form-label.p-0.m-0
 									| x
 								.col-5
-									input.form-control([(ngModel)]="point.x" type="number" style="height: 25px; padding: 5px")
+									input.form-control.input([(ngModel)]="point.x" type="number")
 								label.col-form-label.p-0.m-0
 									| y
 								.col-5
-									input.form-control([(ngModel)]="point.y" type="number" style="height: 25px; padding: 5px")
+									input.form-control.input([(ngModel)]="point.y" type="number")
 						div(*ngIf="!isWayPointSelected(point)") 
 							div.ml-2.text-danger X: {{point.x}}  Y: {{point.y}} 
 
@@ -94,19 +94,19 @@
 				button.btn.btn-default.dropdown-toggle((click)="showEntitiesBar = !showEntitiesBar")
 				button.btn.btn-default(*ngIf="showEntitiesBar" (click)="showFav = !showFav; filterEntities();")
 					fa-icon([icon]="star" [ngStyle]="showFav ? {} : {color: 'gray'}" )
-				div.custom-big-scroll(*ngIf="showEntitiesBar" style="position:fixed; width: 100%; left: 0px; top: 45px; border-radius: 2px;" )
-					div(style="margin: 5px; height: 210px; background: rgba(55, 59, 55, 0.5); display: flex; overflow: auto; text-align: center; user-select: none" 
+				div.custom-big-scroll.editor-ent-bar(*ngIf="showEntitiesBar" )
+					.editor-ent-container(
 					#entitiesContainer 
 					(mousewheel)="entitiesWheelScroll($event, entitiesContainer)")
 						div
 							div([ngStyle]="getVirtualScrollStyle(true)")
-						div(*ngFor="let e of testEntities" style="width: 128px")
+						div(*ngFor="let e of entities" style="width: 128px")
 							div(style="position: relative")
 								div(style="position: absolute; left: 5px; top: 5px;")
 									button.btn([ngStyle]="isFav(e) ? {} : {color: 'gray'}" (click)="setFav(e)")
 										fa-icon([icon]="star")
-							entity-box([type]="e.type" [size]="120" background="#484646" (click)="entityClick(e)" style="cursor: pointer")
-							span(style="display: inline-block; width: 90%; overflow: hidden; text-overflow: ellipsis;" [tooltip]="e.name") {{ e.name }}
+							entity-box([type]="e.type" [size]="120" background="#484646" (click)="entityClick(e)" style="cursor: pointer; padding: 10px")
+							span.editor-ent-title([tooltip]="e.name") {{ e.name }}
 						div
 							div([ngStyle]="getVirtualScrollStyle(false)")
 
@@ -141,14 +141,18 @@
 					fa-icon.position-relative([icon]="lightIcon")
 
 
-		button.btn.btn-sm.btn-default.ml-1(
-			[btnHighlight]="editingWayPoints" (click)="toggleWapPoints()" title="Edit way points")
-			fa-icon([icon]="wayPointsIcon")
+		.btn-group.ml-1
+			button.btn.btn-sm.btn-default(
+				[btnHighlight]="editingWayPoints" (click)="toggleWapPoints()" title="Edit waypoints")
+				fa-icon([icon]="wayPointsIcon")
+			button.btn.btn-sm.btn-default(
+				[btnHighlight]="liveWayPointsTimeout" (click)="liveWapPoints()" title="Live update")
+				fa-icon([icon]="wayPointLiveRefresh")
 
 		.dropdown.ml-1(dropdown)
 			button.btn.btn-sm.btn-default.dropdown-toggle(dropdownToggle)
 				| tile: {{tiles[editorTile + 1]}}
-			.dropdown-menu(*dropdownMenu)
+			.dropdown-menu.editor-tile-drop(*dropdownMenu)
 				a.dropdown-item(*ngFor="let t of tiles; let i = index" (click)="editorTile = i - 1")
 					| {{t}}
 

@@ -118,7 +118,7 @@ export class SpriteBox implements AfterViewInit, OnChanges, DoCheck {
 
 			const fills = Array.isArray(this.fill) ? this.fill : [this.fill];
 			const outlines = Array.isArray(this.outline) ? this.outline : [this.outline];
-			const paletteColors = toColorList(getColorsFromSet({ fills, outlines }, '000000', this.darken));
+			const paletteColors = toColorList(getColorsFromSet({ fills, outlines }, '000000', this.darken, false));
 			const palette = mockPaletteManager.addArray(paletteColors);
 			const extraPalette = sprite.palettes && mockPaletteManager.addArray(sprite.palettes[0]);
 

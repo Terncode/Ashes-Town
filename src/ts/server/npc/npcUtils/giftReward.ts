@@ -1,11 +1,10 @@
 import { addOneItemToInventory, invGift, invGiftWeapons } from '../../../common/inventory';
 import { DefinedLocalization } from '../../../common/localization';
-import { toys } from '../../../common/toys';
+import { hasToyUnlocked2, toys } from '../../../common/toys';
 import { randomBoolean } from '../../../common/utils';
 import { saySystem } from '../../chat';
 import { dropInventoryItem } from '../../inventoryServerUtils';
 import { IClient, ServerMap } from '../../serverInterfaces';
-import { hasToyUnlocked2 } from '../../toys';
 import { World } from '../../world';
 import { GiantProperties } from './giantAI';
 

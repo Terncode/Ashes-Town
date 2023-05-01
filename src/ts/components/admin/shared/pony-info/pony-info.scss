@@ -1,12 +1,45 @@
+@import 'partials/variables';
+
+.entity-info-text {
+	width: 15px;
+	height: 15px;
+	direction: rtl;
+}
+
+.entity-info-text-escape {
+	position: absolute;
+	margin-right: -25px;
+	margin-top: -5px;
+	color: $primary;
+	background-color: rgba(0, 0, 0, 0.75);
+	border: 1px solid $border-color;
+	border-radius: 8px;
+	border-bottom-right-radius: 0px;
+	padding: 0px 5px;
+	width: max-content;
+}
+
+.entity-info-text-inner {
+	width: 100%;
+	display: flex;
+	flex-direction: row;
+}
+
 .badge-highlight {
 	box-shadow: -3px 0 0 white;
 }
 
 .state {
-	color: black;
 	text-align: start;
-	overflow: auto;
-	position: absolute;
-	background-color: white;
-	border-radius: 5px;
+	position: fixed;
+	display: flex;
+	left: -25px;
+	top: -25px;
+	flex-direction: column;
+	
+	z-index: 9999999;
+}
+
+.entity-box {
+	height: 60px;
 }

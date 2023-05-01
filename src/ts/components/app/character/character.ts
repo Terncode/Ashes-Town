@@ -33,11 +33,14 @@ import * as lang from '../../../client/localization/langApp';
 import { symModelSavePony, symPonyInfo } from '../../../common/symbols';
 import { Subscription } from 'rxjs';
 import { SettingsService } from '../../services/settingsService';
+import { customPrompt } from '../../../client/popups/prompt';
+import { BsModalService } from 'ngx-bootstrap/modal';
+import { customAlert } from '../../../client/popups/alert';
+import { Router } from '@angular/router';
 import { saveAs, saveCanvas } from '../../../client/saveAs';
 import { canPonyFly } from '../../../common/entityUtils';
 import { loadAndInitSpriteSheets } from '../../../client/loadSprites';
 import { addLabels, addTitles, createEyeSprite } from '../../../common/spriteUtils';
-
 const frontHoofTitles = ['', 'Fetlocks', 'Paws', 'Claws', ''];
 const backHoofTitles = ['', 'Fetlocks', 'Paws', '', ''];
 const bodyExtrasTitles = ['', 'Changeling'];
@@ -127,6 +130,7 @@ export class Character implements OnInit, OnDestroy {
 	readonly eyesRight: ColorExtraSet = sprites.eyeRight.map(e => e && e[0]).map(eyeSprite);
 	readonly noses = noses;
 	readonly heads = sprites.head1[1];
+	readonly extraFaceMarkings = sprites.head1[1];
 	readonly frontLegRight = sprites.frontLegs[1];
 	readonly backLegRight = sprites.backLegs[1];
 	readonly buttMarkState: ButtMarkEditorState = {
@@ -155,7 +159,8 @@ export class Character implements OnInit, OnDestroy {
 	private interval?: any;
 	private syncTimeout?: any;
 	private animationTime = 0;
-	constructor(private gameService: GameService, private model: Model, private settings: SettingsService) {
+	constructor(private gameService: GameService, private model: Model, private settings: SettingsService,
+		private modalService: BsModalService, private router: Router) {
 		this.createMuzzles();
 		this.updateMuzzles();
 		this.updateHeld();
@@ -381,6 +386,9 @@ export class Character implements OnInit, OnDestroy {
 		return BATTLE_SADDLE.indexOf(type) !== -1;
 	}
 	ngOnInit() {
+		if (this.model.supportWall) {
+			this.router.navigate(['/']);
+		}
 		if (this.model.account) {
 			this.tags.push(...getAvailableTags(this.model.account));
 		}
@@ -535,9 +543,9 @@ export class Character implements OnInit, OnDestroy {
 		const name = animations.length === 1 ? animations[0].name : 'all';
 		saveCanvas(canvas, `${this.pony.name}-${name}.png`);
 	}
-	import() {
+	async import() {
 		if (DEVELOPMENT) {
-			const data = prompt('enter data');
+			const data = await customPrompt(this.modalService, 'Enter data');
 
 			if (data) {
 				this.importPony(data);
@@ -605,17 +613,20 @@ export class Character implements OnInit, OnDestroy {
 			let imported = 0;
 			let failed = 0;
 			const duplicate = new Set<string>();
+			let errorMessage = '';
 			for (const line of lines) {
 				try {
 					const [name, info, desc = ''] = line.split(/\t/g);
 					if (duplicate.has(info)) {
 						failed++;
+						DEVELOPMENT && console.error('Duplicate character');
 						continue;
 					}
 					duplicate.add(info);
 					const exist = this.model.account?.ponies?.some(p => p.info === info);
 					if (exist) {
 						failed++;
+						errorMessage = 'Duplicate character has been found that already exists on your account';
 						continue;
 					}
 					if (name && info) {
@@ -632,33 +643,34 @@ export class Character implements OnInit, OnDestroy {
 					}
 				} catch (e) {
 					failed++;
+					errorMessage = 'Failed to read the file';
 					DEVELOPMENT && console.error(e);
 				}
 			}
 			if (failed) {
 				if (imported) {
-					alert(`✔️ Successfully ${imported} ponies. ✖️ Failed to import ${failed} ponies`);
+					customAlert(this.modalService, `✔️ Successfully ${imported} ponies. ✖️ Failed to import ${failed} ponies${errorMessage ? `.\n${errorMessage}` : ''}`);
 				} else {
-					alert(`✖️ Failed to import ponies`);
+					customAlert(this.modalService, `✖️ Failed to import ponies${errorMessage ? `.\n${errorMessage}` : ''}`);
 				}
 			} else {
-				alert(`✔️ Imported ${imported} ponies`);
+				customAlert(this.modalService, `✔️ Imported ${imported} ponies`);
 			}
 		} else {
-			alert(`✖️ Failed to import ponies`);
+			customAlert(this.modalService, `✖️ File does not contain any ponies`);
 		}
 		input.value = '';
 	}
 	get showHideSupporter() {
 		if (!this.account)
 			return false;
-		const sup = this.account.supporter?.actualLevel ?? -1;
+		const sup = this.account.supporter ?? -0xF;
 		return sup >= 1;
 	}
 	get showExport() {
 		if (!this.account)
 			return false;
-		const sup = this.account.supporter?.actualLevel ?? -1;
+		const sup = this.account.supporter ?? -0xF;
 		return sup >= 0;
 	}
 

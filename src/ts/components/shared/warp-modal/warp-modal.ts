@@ -7,7 +7,6 @@ import { definedLocalization } from '../../../client/gameUtils';
 import * as lang from '../../../client/localization/langTradeModal';
 import { symGameSocket } from '../../../common/symbols';
 import { UserInput } from '../../../client/input/input';
-
 @Component({
 	selector: 'warp-modal',
 	styleUrls: ['warp-modal.scss'],
@@ -19,7 +18,6 @@ export class WarpModal implements OnInit, OnDestroy {
 	warpData?: WarpData;
 	@Output() close = new EventEmitter();
 	@Output() notify = new EventEmitter();
-
 	private readonly confirmKeys = ['Space', 'Enter'];
 	private activate = false;
 	private subscriptions: Subscription[] = [];
@@ -28,6 +26,7 @@ export class WarpModal implements OnInit, OnDestroy {
 	ngOnInit() {
 		this.warpData = (this.modalService.config as ModalOptions<WarpData>).initialState as WarpData;
 		this.subscriptions.push(this.game.onLeft.subscribe(() => this.close.emit()));
+
 		this.subscriptions.push(this.game.onInterface.subscribe(data => {
 			if (data && data.type === 'warp') {
 				this.warpData = data.data;
@@ -45,6 +44,7 @@ export class WarpModal implements OnInit, OnDestroy {
 		for (const sub of this.subscriptions) {
 			sub.unsubscribe();
 		}
+
 		this.game.input.offPressed(UserInput.DOWN, this.next);
 		this.game.input.offPressed(UserInput.UP, this.previous);
 		this.notify.emit();

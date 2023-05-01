@@ -1,11 +1,12 @@
 import { DefinedLocalization } from '../../common/localization';
 import { ADDITIONAL_AFK_SUPPORTER1, ADDITIONAL_AFK_SUPPORTER2, ADDITIONAL_AFK_SUPPORTER3,
-	ADDITIONAL_CHARACTERS_PAST_SUPPORTER, ADDITIONAL_CHARACTERS_SUPPORTER0, ADDITIONAL_CHARACTERS_SUPPORTER1,
-	ADDITIONAL_CHARACTERS_SUPPORTER2, ADDITIONAL_CHARACTERS_SUPPORTER3, ADDITIONAL_FRIENDS_SUPPORTER2,
+	ADDITIONAL_CHARACTERS,
+	ADDITIONAL_CHARACTERS_PAST_SUPPORTER, ADDITIONAL_FRIENDS_SUPPORTER2,
 	ADDITIONAL_FRIENDS_SUPPORTER3, ADDITIONAL_INVENTORY_SUPPORTER1, ADDITIONAL_INVENTORY_SUPPORTER2,
 	ADDITIONAL_INVENTORY_SUPPORTER3, ADDITIONAL_PARTYMEMBERS_SUPPORTER1,
 	ADDITIONAL_PARTYMEMBERS_SUPPORTER2, ADDITIONAL_PARTYMEMBERS_SUPPORTER3, ADDITIONAL_PARTYPRESERVE_SUPPORTER2,
-	ADDITIONAL_PARTYPRESERVE_SUPPORTER3
+	ADDITIONAL_PARTYPRESERVE_SUPPORTER3,
+	SupporterTier
 } from '../../common/constants';
 
 const SUPPORTER_REWARDS_COMMON = [
@@ -42,8 +43,8 @@ const SUPPORTER_REWARDS_MORE = [
 export const lSupporterRewards = [
 	[
 		DefinedLocalization.define({
-			default: `${ADDITIONAL_CHARACTERS_SUPPORTER0} additional slots for saving ponies`,
-			ru: `${ADDITIONAL_CHARACTERS_SUPPORTER0} дополнительных слотов для сохранения персонажей`
+			default: `${ADDITIONAL_CHARACTERS[SupporterTier.SupporterTier0]} additional slots for saving ponies`,
+			ru: `${ADDITIONAL_CHARACTERS[SupporterTier.SupporterTier0]} дополнительных слотов для сохранения персонажей`
 		}),
 		DefinedLocalization.define({
 			default: `Access to pony exports`,
@@ -61,8 +62,8 @@ export const lSupporterRewards = [
 			ru: `${ADDITIONAL_AFK_SUPPORTER1} дополнительных минут таймаута AFK`
 		}),
 		DefinedLocalization.define({
-			default: `${ADDITIONAL_CHARACTERS_SUPPORTER1} additional slots for saving ponies`,
-			ru: `${ADDITIONAL_CHARACTERS_SUPPORTER1} дополнительных слотов для сохранения персонажей`
+			default: `${ADDITIONAL_CHARACTERS[SupporterTier.SupporterTier1]} additional slots for saving ponies`,
+			ru: `${ADDITIONAL_CHARACTERS[SupporterTier.SupporterTier1]} дополнительных слотов для сохранения персонажей`
 		}),
 		DefinedLocalization.define({
 			default: `${ADDITIONAL_INVENTORY_SUPPORTER1} additional slots for inventory`,
@@ -89,8 +90,8 @@ export const lSupporterRewards = [
 			ru: `${ADDITIONAL_AFK_SUPPORTER2} дополнительных минут таймаута AFK`,
 		}),
 		DefinedLocalization.define({
-			default: `${ADDITIONAL_CHARACTERS_SUPPORTER2} additional slots for saving ponies`,
-			ru: `${ADDITIONAL_CHARACTERS_SUPPORTER2} дополнительных слотов для сохранения персонажей`,
+			default: `${ADDITIONAL_CHARACTERS[SupporterTier.SupporterTier2]} additional slots for saving ponies`,
+			ru: `${ADDITIONAL_CHARACTERS[SupporterTier.SupporterTier2]} дополнительных слотов для сохранения персонажей`,
 		}),
 		DefinedLocalization.define({
 			default: `${ADDITIONAL_INVENTORY_SUPPORTER2} additional slots for inventory`,
@@ -117,8 +118,8 @@ export const lSupporterRewards = [
 			ru: `${ADDITIONAL_AFK_SUPPORTER3} дополнительных минут таймаута AFK`,
 		}),
 		DefinedLocalization.define({
-			default: `${ADDITIONAL_CHARACTERS_SUPPORTER3} additional slots for saving ponies`,
-			ru: `${ADDITIONAL_CHARACTERS_SUPPORTER3} дополнительных слотов для сохранения персонажей`,
+			default: `${ADDITIONAL_CHARACTERS[SupporterTier.SupporterTier3]} additional slots for saving ponies`,
+			ru: `${ADDITIONAL_CHARACTERS[SupporterTier.SupporterTier3]} дополнительных слотов для сохранения персонажей`,
 		}),
 		DefinedLocalization.define({
 			default: `${ADDITIONAL_INVENTORY_SUPPORTER3} additional slots for inventory`,
@@ -146,3 +147,19 @@ export const lPastSupporterRewards = [
 		ru: `${ADDITIONAL_CHARACTERS_PAST_SUPPORTER} дополнительных слотов для сохранения персонажей`,
 	}),
 ];
+
+export const lSupporterThanks = DefinedLocalization.define({
+	default: 'Thank you for supporting us!',
+	ru: 'Благодарим за Вашу поддержку!'
+});
+
+export const lSupporterSuggestingSupporting = DefinedLocalization.define({
+	default: 'Want to help the game?',
+	ru: 'Хотите поддержать игру?',
+});
+
+export const lSupporterSuggestingDiscord = DefinedLocalization.define({
+	default: 'Support us on Discord!',
+	ru: 'Поддержите нас на Discord!'
+});
+

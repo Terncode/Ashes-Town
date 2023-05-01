@@ -34,20 +34,30 @@
 	height: 36px;
 }
 
-input::-webkit-outer-spin-button,
-input::-webkit-inner-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
+.abs{
+	position: absolute;
+	z-index: 1020;
 }
 
-/* Firefox */
-input[type=number] {
-
-  -moz-appearance: textfield;
+.lock-icon {
+	left: -5px;
+    top: -5px;
+	position: absolute;
+	left: -8px;
+    top: -8px;
+	color: white;
+	z-index: 100;
+	font-size: 10px;
 }
 
-input{
-	margin: 0 5px;
-	min-width: 5px;
-	max-width: 50px;
+.toy-flex-box {
+	display: flex;
+	flex-wrap: wrap;
+	width: 100%;
+	flex-direction: row;
+	margin: 5px;
+}
+
+.inv-search {
+	width: 200px;
 }

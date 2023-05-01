@@ -10,12 +10,11 @@ import { lPlayerIsOffline, lReachedRejectionLimit, lTargetPlayerIsTooFarAway } f
 import { lCannotTrade, lTradePlayerCanceledTrade, lTradePlayerCanceledTradeBad, lYouOfferlTradePlayersBalanceTooLow,
 	lYouOfferlTradePlayersBalanceTooLowBad, lSentTradeRequest, lSentTradeRequestBadName, lTradeFailed, lTradeNotification,
 	lTradeSuccess, lTradeYouCanceledTrade, lTradeYouDoNotEnoughSpaceInInventory, lTradeYourBalanceIsLow, lSentTradeRejectBadName, lSentTradeReject, emptyTradeEasterEggs, lTradeEmpty } from '../localization/langTrade';
-import { addOneItemToInventory, cloneInventory, getInventoryItemById } from '../../common/inventory';
+import { addOneItemToInventory, cloneInventory, getInventoryItemById, stringifyItems } from '../../common/inventory';
 import { attachDebugMethod, hasFlag, isErrorAlike, times } from '../../common/utils';
 import { calculateTradesHash } from '../../common/hash';
 import { encodeIntractableInterface, INTERACTION_CLOSE } from '../../common/encoders/interactableEncoder';
 import { useLocale } from '../../common/localization';
-import { stringifyItems } from '../inventoryServerUtils';
 import { random, sample } from 'lodash';
 
 const DECLINE_WINDOW = HOUR;
@@ -254,9 +253,9 @@ export class PlayerTradeService {
 			items = this.pointersToInvItems(inv, tracker.invPointers, false);
 		} catch (error) {
 			if (isErrorAlike(error)) {
-				tracker.client.reporter.mod.other(error.message);
+				tracker.client.reporter.systemLog(error.message);
 			} else {
-				tracker.client.reporter.mod.other('Player trade error: Cannot convert pointer to inv');
+				tracker.client.reporter.systemLog('Player trade error: Cannot convert pointer to inv');
 			}
 			tracker.invPointers = [];
 			items = times(TRADE_SLOTS, () => null);
@@ -448,8 +447,8 @@ export class PlayerTradeService {
 			return;
 		}
 
-		player0C.reporter.systemLog(`Player trade: executing user trade with [${player1C.accountId}]`);
-		player1C.reporter.systemLog(`Player trade: executing user trade with [${player0C.accountId}]`);
+		player0C.reporter.systemLog(`Player trade: Executing user trade with [${player1C.accountId}]`);
+		player1C.reporter.systemLog(`Player trade: Executing user trade with [${player0C.accountId}]`);
 
 
 		let player0NewMoney = player0C.money.get() - tradeTracker.player0.price;
@@ -552,7 +551,7 @@ export class PlayerTradeService {
 			const data = idValidator.get(pointer.selfIndex);
 			if (data) {
 				if (data !== item.id) {
-					client.reporter.mod.other(`Player trade: Sent invalid item pointer! ID difference on selfIndex`);
+					client.reporter.systemLog(`Player trade: Sent invalid item pointer! ID difference on selfIndex`);
 					return false;
 				}
 			} else {

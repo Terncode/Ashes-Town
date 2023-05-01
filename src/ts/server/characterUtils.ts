@@ -3,7 +3,7 @@ import { toByteArray } from 'base64-js';
 import { isForbiddenName } from '../common/security';
 import { supporterData } from '../common/adminUtils';
 import { CharacterFlags, CharacterState, ServerConfig, CharacterStateFlags } from '../common/adminInterfaces';
-import { hasFlag, randomPoint, bitmask, computeCRC, cloneDeep, distance } from '../common/utils';
+import { hasFlag, randomPoint, bitmask, computeCRC, cloneDeep, distance, isNullUndefined } from '../common/utils';
 import { log, systemMessage, logger } from './logger';
 import { World } from './world';
 import { ServerEntity, ServerMap, IClient, TokenData } from './serverInterfaces';
@@ -14,8 +14,8 @@ import { canUseTag } from '../common/tags';
 import { replaceEmojis } from '../common/emoji';
 import { setEntityName, pushUpdateEntity, updateEntityState } from './entityUtils';
 import { saySystem } from './chat';
-import { isPonyFlying, isDrunk, isDrunkSittingState, isDrunkStandingState, setPonyState, canPonyMagic, canPonyFly } from '../common/entityUtils';
-import { createCharacterState, updateClientCharacter, setDrunkAndState, addMintAltEffect, removeTheFence, getHoldItemName } from './playerUtils';
+import { isPonyFlying, isDrunk, isDrunkSittingState, isDrunkStandingState, setPonyState, canPonyMagic, canPonyFly, canExtendWingsOnGround } from '../common/entityUtils';
+import { createCharacterState, updateClientCharacter, setDrunkAndState, addMintAltEffect, getHoldItemName } from './playerUtils';
 import { encodeExpression } from '../common/encoders/expressionEncoder';
 import { EntityState, PonyOptions, UpdateFlags, PonyInfoNumber } from '../common/interfaces';
 import { IAccount, ICharacter, Character, queryCharacter, findAuth } from './db';
@@ -139,17 +139,18 @@ export function updatePony(pony: ServerEntity, account: IAccount, character: ICh
 	const originalName = replaceEmojis(character.name);
 	const allowedName = filterForbidden(originalName);
 	const options: PonyOptions = {};
-	const level = supporterData(account)?.actualLevel;
+	const level = supporterData(account);
 
 	if (character.tag && canUseTag(account, character.tag)) {
 		options.tag = character.tag;
-	} else if (level && !hasFlag(character.flags, CharacterFlags.HideSupport)) {
+	} else if (!isNullUndefined(level) && !hasFlag(character.flags, CharacterFlags.HideSupport)) {
 		options.tag = `sup${level}`;
 	}
 
 	pony.options = options;
 	pony.extraOptions = createExtraOptions(character);
 	pony.canFly = canPonyFly(ponyInfo);
+	pony.canExtendWings = canExtendWingsOnGround(ponyInfo);
 	pony.canMagic = canPonyMagic(ponyInfo);
 
 	// name
@@ -204,7 +205,7 @@ export function logRemovedCharacter({ _id, account, name, info }: ICharacter) {
 
 const COPY_DISTANCE = 20;
 const COPY_DETECTION = SECOND * 30;
-const COPY_MATCH = 0.5; // 80%
+const COPY_MATCH = 0.85; // 85%
 export async function swapCharacter(client: IClient, world: World, query: FilterQuery<ICharacter>) {
 	const { server, offlineClients, activeClients } = world;
 	if (client.isSwitchingMap)
@@ -280,7 +281,7 @@ export async function swapCharacter(client: IClient, world: World, query: Filter
 	if (client.drunkDeathIncoming) {
 		delete client.drunkDeathIncoming;
 	}
-	removeTheFence(client);
+
 	updateOffline(); //updating before swap
 	const state = createCharacterState(client.pony, client.map, client.health.current);
 
@@ -292,7 +293,7 @@ export async function swapCharacter(client: IClient, world: World, query: Filter
 	updateClientCharacter(client, character);
 	activeClients.updateClientByCharacterId(client, oldCharacterId);
 	updatePony(client.pony, client.account, client.character);
-	updatePonyFromState(client.pony, getCharacterState(character, server.id, client.map));//
+	updatePonyFromState(client.pony, getCharacterState(character, server.id, client.map));
 	const options = client.pony.options as PonyOptions;
 	if (!options.tag) {
 		options.tag = undefined;
@@ -306,7 +307,6 @@ export async function swapCharacter(client: IClient, world: World, query: Filter
 		options.mintAls = undefined;
 	}
 
-	removeTheFence(client, true);
 	updateOffline(); //updating after swap
 	options.expr = encodeExpression(undefined);
 
@@ -314,6 +314,7 @@ export async function swapCharacter(client: IClient, world: World, query: Filter
 	td.character = client.character;
 
 	client.pony.state &= ~EntityState.Magic;
+	client.pony.state &= ~EntityState.OpenedWings;
 
 	if (!isDrunk(options.drunk || 0) && isDrunkSittingState(client.pony.state)) {
 		updateEntityState(client.pony, setPonyState(client.pony.state, EntityState.PonySitting));

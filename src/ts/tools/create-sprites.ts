@@ -992,8 +992,8 @@ export const head1 = [
 	undefined,
 	[[${head1Indices.join(', ')}].map(i => head[1]![0]![i])],
 ];
-	`;
 
+	`;
 	fs.writeFileSync(dest, ts.replace(/\r\n/g, '\n').replace(/\n/g, '\r\n'), 'utf8');
 }
 
@@ -1224,6 +1224,7 @@ function createTileSprites({ sprites, objects2 }: Result) {
 			alts: ['tiled-floor-2-yellow.png'] },
 		{ name: 'RoadSeamlessTiles', file: 'roadseamless.png', space: 1, alts: [] },
 		{ name: 'concreteStable', file: 'concrete-stable.png', space: 1, alts: [] },
+		{ name: 'stableDirtTiles', file: 'stable-dirt.png', space: 1, alts: [] },
 	];
 
 	types.forEach(({ name, file, alts, space }) => {

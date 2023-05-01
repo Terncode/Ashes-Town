@@ -226,8 +226,9 @@ function toHex(value: number, length: number): string {
 	return value.toString(16).padStart(length, '0');
 }
 
-export function colorToHexRGB(color: number) {
-	return toHex(color >>> 8, 6);
+export function colorToHexRGB(color: number, parseAlpha = false) {
+	const parsedColor = parseAlpha ? toHex(color >>> 32, 8) : toHex(color >>> 8, 6);
+	return parseAlpha && parsedColor.endsWith('ff') ? parsedColor.substring(0, 6) : parsedColor;
 }
 
 export function colorToFloatArray(color: number): Float32Array {
@@ -275,7 +276,7 @@ export function colorFromHSVAObject({ h, s, v, a }: HSVA) {
 }
 
 // parse
-
+// Fast does not parse alpha channel
 export function parseColorFast(str: string): number {
 	if (!isString(str))
 		return TRANSPARENT;
@@ -289,7 +290,11 @@ export function parseColorFast(str: string): number {
 	}
 }
 
-export function parseColor(str: string): number {
+export function removeAlpha(color: number): number {
+	return ((color & 0xffffff00) | 0xff) >>> 0;
+}
+
+export function parseColor(str: string, allowAlpha = true): number {
 	if (!isString(str))
 		return TRANSPARENT;
 
@@ -307,7 +312,7 @@ export function parseColor(str: string): number {
 			parseInt(m[1], 10),
 			parseInt(m[2], 10),
 			parseInt(m[3], 10),
-			m[4] ? parseFloat(m[4]) * 255 : 255);
+			allowAlpha && m[4] ? parseFloat(m[4]) * 255 : 255);
 	}
 
 	const n = /[0-9a-f]+/i.exec(str);
@@ -325,7 +330,7 @@ export function parseColor(str: string): number {
 				parseInt(s.substr(0, 2), 16),
 				parseInt(s.substr(2, 2), 16),
 				parseInt(s.substr(4, 2), 16),
-				s.length >= 8 ? parseInt(s.substr(6, 2), 16) : 255);
+				allowAlpha && s.length >= 8 ? parseInt(s.substr(6, 2), 16) : 255);
 		}
 	}
 

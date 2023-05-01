@@ -2,7 +2,7 @@ import { Component, TemplateRef, ViewChild } from '@angular/core';
 import { faFilter } from '../../../client/icons';
 import { AdminModel, EventTypes } from '../../services/adminModel';
 import { BaseEventTable } from '../base-event-tab';
-import { Event } from '../../../common/adminInterfaces';
+import { NMMEvent } from '../../../common/adminInterfaces';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 
 @Component({
@@ -18,7 +18,7 @@ export class AdminModsOthers extends BaseEventTable {
 		super(model);
 		this.eventType = 'Mod-Other';
 
-		this.filterItems = (items: Event[], search: string) => {
+		this.filterItems = (items: NMMEvent[], search: string) => {
 			if (!search)
 				return items;
 

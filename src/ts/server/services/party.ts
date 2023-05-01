@@ -2,8 +2,8 @@ import { Subject } from 'rxjs';
 import { remove } from 'lodash';
 import { PartyFlags, NotificationFlags } from '../../common/interfaces';
 import { AccountFlags } from '../../common/adminInterfaces';
-import { removeItem, hasFlag, includes } from '../../common/utils';
-import { PARTY_LIMIT, HOUR, SECOND, DAY } from '../../common/constants';
+import { removeItem, hasFlag, includes, isNullUndefined, getSupData } from '../../common/utils';
+import { PARTY_LIMIT, HOUR, SECOND, PARTY_LEADER_TIMEOUT } from '../../common/constants';
 import { ServerParty, IClient, MapUsage } from '../serverInterfaces';
 import { NotificationService } from './notification';
 import { ActionLimiter, LimiterResult } from './actionLimiter';
@@ -14,7 +14,6 @@ import { lReachedInviteRejectionLimit, lCannotInvite, lYouNeedToBePartyLeader, l
 import { lPlayerIsOffline } from '../localization/langMisc';
 import { isHiddenBy } from '../playerUtils';
 
-export const LEADER_TIMEOUT = 5 * SECOND;
 export const INVITE_LIMIT = 5;
 export const INVITE_REJECTED_LIMIT = 5;
 export const INVITE_REJECTED_TIMEOUT = 1 * HOUR;
@@ -83,19 +82,20 @@ export class PartyService {
 				if (newLeader) {
 					this.promoteLeader(client, newLeader);
 				} else {
-					const sortedClients = party.clients.sort((c1, c2) => (c1.supporterData?.actualLevel || 0) < (c2.supporterData?.actualLevel || 0) ? 1 : -1);
-					if (sortedClients.length && sortedClients[0] && sortedClients[0].supporterData?.actualLevel) {
+					const sortedClients = party.clients.sort((c1, c2) => (c1.supporter ?? -0xf) < (c2.supporter ?? -0xf) ? 1 : -1);
+					const highSupport = sortedClients[0];
+					if (highSupport && !isNullUndefined(highSupport.supporter)) {
 						if (party.leaderTimeout) {
 							clearTimeout(party.leaderTimeout);
 						}
 						party.leaderTimeout = setTimeout(() => {
 							this.destroyParty(party);
-						}, this.getLeaderTimeout(sortedClients[0]));
+						}, this.getLeaderTimeout(highSupport));
 					} else {
 						this.destroyParty(party);
 					}
 				}
-			}, LEADER_TIMEOUT);
+			}, this.getLeaderTimeout(party.leader));
 		} else {
 			const pendingParty = this.parties.find(p => p.pending.some(x => x.client === client));
 
@@ -233,7 +233,7 @@ export class PartyService {
 	cleanupParties() {
 		const now = Date.now();
 		const dateValidate = (c: IClient) => {
-			if (!c.supporterData) return true;
+			if (isNullUndefined(c.supporter)) return true;
 			if (c.offline && c.offlineAt) {
 				const targetDate = now + this.getLeaderTimeout(c);
 				return c.offlineAt.getTime() > targetDate;
@@ -255,28 +255,10 @@ export class PartyService {
 		}
 	}
 	private getLeaderTimeout(leader: IClient) {
-		if (leader.supporterData) {
-			switch (leader.supporterData.actualLevel) {
-				case 3:
-					return DAY * 3;
-				case 4:
-					return DAY * 7;
-			}
-		}
-		return LEADER_TIMEOUT;
+		return getSupData(PARTY_LEADER_TIMEOUT, leader.supporter);
 	}
 	static getPartyLimit(leader: IClient) {
-		if (leader.supporterData) {
-			switch (leader.supporterData.actualLevel) {
-				case 2:
-					return PARTY_LIMIT.sup1;
-				case 3:
-					return PARTY_LIMIT.sup2;
-				case 4:
-					return PARTY_LIMIT.sup3;
-			}
-		}
-		return PARTY_LIMIT.default;
+		return getSupData(PARTY_LIMIT, leader.supporter);
 	}
 
 	private createParty(leader: IClient) {

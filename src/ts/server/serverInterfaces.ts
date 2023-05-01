@@ -3,7 +3,7 @@ import { ClientExtensions, BinaryWriter } from 'ag-sockets';
 import {
 	Entity, ServerFlags, AccountSettings, NotificationFlags, Expression, Camera, SayData, Region, TileUpdate,
 	Rect, IMap, MapType, TileType, MapState, UpdateFlags, Action, EntityOrPonyOptions, EntityPlayerState, MapFlags,
-	HistoryActionResult, WallType, Point, Pony, Holiday, Season, CreateEntityMethod, RoleState, Trade, InventoryObject, SupporterData, PonyOptions, NPCOptions
+	HistoryActionResult, WallType, Point, Pony, Holiday, Season, CreateEntityMethod, RoleState, Trade, InventoryObject, PonyOptions, NPCOptions
 } from '../common/interfaces';
 import { IAccount, ICharacter, ID, UpdateAccount } from './db';
 import { AccountUpdate, CharacterState, GameServerSettings, OriginInfo, Suspicious } from '../common/adminInterfaces';
@@ -39,7 +39,8 @@ export type AuditLogAction = 'Ban' | 'UnBan' | 'Kick' | 'KickAll' | 'Inventory u
 	'Remove all origins for accounts' | 'Add origin' | 'Add email' | 'Remove email' |
 	'Remove ignore' | 'Add ignore' | 'Set state' | 'Add friend' | 'Remove friend' | 'Reset supporter' | 'Supporter update' |
 	'Flags' | 'Mute' | 'Unmute' | 'Merge accounts' | 'Unmerge accounts' | 'Counter update' | 'Set note' | 'Set alert' |
-	'Timeout account' | 'sign-out';
+	'Unhide' | 'Toy unlocks' | 'Character state update' |
+	'Timeout account' | 'sign-out' | 'Reset admin stats';
 
 export interface Reporter {
 	info(message: string, desc?: string): void;
@@ -136,7 +137,7 @@ export const enum MapEditedState {
 }
 
 export type MapIdPublic =	'main' | 'secondmap' | 'cave' | 'sewers' | 'shelter1' |
-							'stable' | 'saloon' | 'stable2' | 'stable3' | 'boatrentals' |
+							'stable' | 'saloon' | 'stable2' | 'stable3' | 'stable4' | 'boatrentals' |
 							'mischouseinterior1' | 'mischouseinterior2' | 'mischouseinterior3' | 'jail' | 'jailMap';
 export type MapIdTest = 'public-island' | 'public-house2' | 'public-house'
 export type MapIdParty = 'house' | 'house2' | 'island';
@@ -220,7 +221,7 @@ export interface IClient extends ClientActionsTemplate, ClientExtensions {
 	mod: RoleState;
 	shadowed: boolean;
 	frozen: boolean;
-	supporterData?: SupporterData;
+	supporter?: number;
 	pony: ServerEntity;
 	regions: ServerRegion[];
 	map: ServerMap;
@@ -335,6 +336,7 @@ export interface ServerEntity extends Entity {
 	// flags
 	serverFlags?: ServerFlags;
 	canFly?: boolean;
+	canExtendWings?: boolean;
 	canMagic?: boolean;
 
 	// state
@@ -461,3 +463,4 @@ export interface ActivePickable extends ActiveIntractableInterface {
 	message?: number | string;
 	onInteract?: (event: ITradeEvent) => void;
 }
+

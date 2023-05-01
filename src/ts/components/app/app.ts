@@ -6,7 +6,7 @@ import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { Subscription } from 'rxjs';
 import { GameService } from '../services/gameService';
 import { Model, Friend } from '../services/model';
-import { version, host, contactEmail, twitterLink, discordLink, copyrightName } from '../../client/data';
+import { version, host, contactEmail, twitterLink, discordInviteLinkGlobal, copyrightName } from '../../client/data';
 import { PonyTownGame } from '../../client/game';
 import { faTwitter, faDiscord, faEnvelope, faCog, faHome, faInfoCircle, faHorseHead, faQuestionCircle } from '../../client/icons';
 import { OAuthProvider, Entity, FakeEntity, Pony } from '../../common/interfaces';
@@ -46,7 +46,6 @@ export class App implements OnInit, OnDestroy {
 	@ViewChild('reloadModal', { static: true }) reloadModal!: TemplateRef<any>;
 	@ViewChild('signInModal', { static: true }) signInModal!: TemplateRef<any>;
 	@ViewChild('tosModal', { static: true }) tosModal!: TemplateRef<any>;
-	dev = DEVELOPMENT;
 	readonly lang = lang;
 	readonly version = version;
 	readonly date = new Date();
@@ -59,7 +58,7 @@ export class App implements OnInit, OnDestroy {
 	readonly aboutIcon = faInfoCircle;
 	readonly charactersIcon = faHorseHead;
 	readonly contactEmail = contactEmail;
-	readonly discordLink = discordLink;
+	readonly discordLink = discordInviteLinkGlobal;
 	readonly twitterLink = twitterLink;
 	readonly copyright = copyrightName;
 	private url = location.pathname;
@@ -107,6 +106,9 @@ export class App implements OnInit, OnDestroy {
 	}
 	get editingActions() {
 		return this.game.editingActions;
+	}
+	get showDebugger() {
+		return (DEVELOPMENT || BETA) && this.isMod;
 	}
 	ngOnInit() {
 		if (typeof ga !== 'undefined') {
@@ -182,6 +184,9 @@ export class App implements OnInit, OnDestroy {
 				}
 			}, 500);
 		}
+	}
+	get supportWall() {
+		return this.model.supportWall;
 	}
 	cancelReloadModal() {
 		if (this.reloadModalRef) {

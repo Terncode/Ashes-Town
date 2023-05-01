@@ -2,7 +2,7 @@ import { Model } from 'mongoose';
 import { removeItem, maxDate } from '../../common/utils';
 import { logger as defaultLogger } from '../logger';
 import { Document } from '../../common/adminInterfaces';
-import { iterate } from '../db';
+import { dbCatch, iterate } from '../db';
 
 const tickInterval = 1000;
 
@@ -184,7 +184,7 @@ export class LiveList<T extends Document> {
 
 				addedOrUpdated = true;
 			} catch (e) {
-				console.error(e);
+				dbCatch()(e);
 			}
 		});
 

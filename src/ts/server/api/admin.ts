@@ -2,16 +2,16 @@ import * as fs from 'fs';
 import * as moment from 'moment';
 import {
 	AdminState, eventFields, BaseValues, UpdateOrigin, UserCountStats, AccountDetails, SupporterInvite,
-	InternalGameServerState, InternalLoginServerState, OtherStats, Settings, GameServerSettings
+	InternalGameServerState, InternalLoginServerState, OtherStats, Settings, GameServerSettings, EndPointEvents
 } from '../../common/adminInterfaces';
 import { execAsync } from '../serverUtils';
 import {
-	IAccount, Account, Origin, Event, iterate, ISession, Session, SupporterInvite as DBSupporterInvite,
-	findAccount, ISupporterInvite, ID
+	Account, Origin, Event, iterate, ISession, Session, SupporterInvite as DBSupporterInvite,
+	findAccount, ISupporterInvite, ID, IEvent
 } from '../db';
 import { servers, serverStatus, loginServers } from '../internal';
 import { encodeEvent, BaseTimes, getBaseDate, getBaseTimes } from '../adminEncoders';
-import { createLiveEndPoint, LiveEndPoint } from '../liveEndPoint';
+import { createLiveEndPoint, LiveEndPoint, LiveEndPointConfig } from '../liveEndPoint';
 import * as paths from '../paths';
 import { logger } from '../logger';
 import { AdminService } from '../services/adminService';
@@ -23,7 +23,7 @@ function encodeItems<T>(items: T[], base: BaseValues, encode: (items: T, base: B
 	return items.map(i => encode(i, baseValues));
 }
 
-const events = createLiveEndPoint({
+const eventTemplate: LiveEndPointConfig<IEvent> = {
 	model: Event,
 	fields: eventFields,
 	encode(items, base) {
@@ -31,14 +31,33 @@ const events = createLiveEndPoint({
 		base.updatedAt = getBaseDate(items, i => i.updatedAt);
 		return encodeItems(items, base, encodeEvent);
 	},
+};
+
+const events = createLiveEndPoint({
+	...eventTemplate,
+	query: {
+		type: {
+			$nin: ['Mod-Other', 'Mod-Suspicious', 'Mod-Report'],
+		}
+	},
 });
 
-export interface EndPoints {
-	events: LiveEndPoint;
+const mods = createLiveEndPoint({
+	...eventTemplate,
+	query: {
+		type: {
+			$in: ['Mod-Other', 'Mod-Suspicious', 'Mod-Report'],
+		}
+	},
+});
+
+
+export type EndPoints = {
+	[key in EndPointEvents]: LiveEndPoint;
 }
 
 export function createEndPoints(): EndPoints {
-	return { events };
+	return { events, mods };
 }
 
 export function getAdminState(): AdminState {
@@ -104,14 +123,18 @@ export async function reloadSettingsOnAllServers() {
 	]);
 }
 
-export async function getChat(search: string, date: string, caseInsensitive: boolean) {
-	const query = search
+function sanitizeValue(value: string) {
+	return value
 		.replace(/\\/g, '\\\\')
 		.replace(/"/g, '\\"')
 		.replace(/\./g, '\\.')
 		.replace(/\*/g, '\\*')
 		.replace(/\$/g, '\\*')
 		.replace(/\^/g, '\\*');
+}
+
+export async function getChat(search: string, date: string, caseInsensitive: boolean, sanitizeQuery = true) {
+	const query = sanitizeQuery ? sanitizeValue(search) : search;
 	const flags = caseInsensitive ? '-i -E ' : '-E ';
 	const options = { maxBuffer: 1 * 1024 * 1024 }; // 1MB
 
@@ -156,21 +179,30 @@ export async function getChat(search: string, date: string, caseInsensitive: boo
 	}
 }
 
-export async function getChatForAccounts(accountIds: string[], date: string) {
-	const accounts = await Account.find({ _id: { $in: accountIds } }, '_id merges').lean().exec() as Partial<IAccount>[];
+export async function getChatForAccounts(accountIds: string[], search: string, date: string) {
+	const accounts = await Account.find({ _id: { $in: accountIds } }, '_id merges').lean().exec();
 	const map = new Map<string, string>();
 	const ids = flatten(accounts.map(a => [a._id.toString(), ...(a.merges || []).map(a => a.id)]));
 
+	const offset = accountIds.length > 1 ? 1 : 0;
 	for (const a of accounts) {
 		const index = accountIds.indexOf(a._id.toString());
-		map.set(a._id.toString(), index ? `[${index}]` : ``);
+		map.set(a._id.toString(), (offset ? index !== undefined : index) ? `[${index + offset}]` : ``);
 
 		(a.merges || []).forEach(({ id }) => {
 			map.set(id, index ? `[${index}:merged]` : `[merged]`);
 		});
 	}
-
-	const chat = await getChat(ids.join('|'), date, false);
+	let query = '';
+	let sanitize = true;
+	if (search) {
+		const idsQ = `(${ids.map(v => sanitizeValue(v)).join('|')})`;
+		query = `${idsQ}?.*${sanitizeValue(search)}.*${idsQ}?`;
+		sanitize = false;
+	} else {
+		query = ids.join('|');
+	}
+	const chat = await getChat(query, date, false, sanitize);
 	const fixed = chat.replace(/^([0-9:]+) \[([a-f0-9]{24})\]/gmu, (_, date, id) =>
 		`${date} ${map.has(id) ? map.get(id) : `[${id}]`}`);
 

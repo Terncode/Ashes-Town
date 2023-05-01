@@ -1,0 +1,12 @@
+span.mr-1
+	pony-info-remote(#info [ponyId]="ponyId" [highlight]="highlight(info.pony)" [popoverPlacement]="popoverPlacement" [adaptivePosition]="adaptivePosition")
+	a.ml-1.icon-button.cursor-pointer(*ngIf="ponyId" [class.deletable]="deletable" (click)="remove(ponyId)" title="Delete character")
+		fa-icon.text-muted([icon]="trashIcon" [fixedWidth]="true")
+	.btn-group.dropdown(dropdown *ngIf="duplicates && duplicates.length")
+		a.ml-1.icon-button.cursor-pointer([class.deletable]="deletable" dropdownToggle title="Assign to another account")
+			fa-icon.text-muted([icon]="assignIcon" [fixedWidth]="true")
+		.position-absolute
+			.dropdown-menu.dropdown-menu-right.position-sticky(*dropdownMenu)
+				button.dropdown-item(*ngFor="let d of duplicates" (click)="assignTo(p, d.account)")
+					span.text-muted assign to
+					account-info-remote.ml-1([accountId]="d.account" [basic]="true")

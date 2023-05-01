@@ -14,6 +14,7 @@ import { isUserError, reportUserError } from './userError';
 import { Settings, ServerConfig } from '../common/adminInterfaces';
 import { getIP } from './originUtils';
 import { IAccount } from './db';
+import { escapeRegExp } from '../lodash';
 
 const ROLLBAR_IP = '35.184.69.251';
 
@@ -83,12 +84,26 @@ export const auth: RequestHandler = (req, res, next) => {
 	}
 };
 
+
+const crawlers = new RegExp([
+	'googlebot',
+	'bingbot',
+	'yahoo! slurp',
+	'baidu spider',
+	'yandexbot',
+	'sogou spider',
+	'ia_archiver',
+	'facebot',
+	'discordbot',
+	'serpstatbot',
+].map(escapeRegExp).join('|'), 'ui');
+
 export const admin = (server: ServerConfig, ref?: {render?: (req: Request, res: Response) => void}): RequestHandler => (req, res, next) => {
 	if (req.isAuthenticated() && req.user && isAdmin(req.user)) {
 		next(null);
 	} else {
-		if (!/Googlebot/.test(req.get('User-Agent')!)) {
-			createFromRequest(server, req).warn(`Unauthorized access (admin)`, req.originalUrl);
+		if (!crawlers.test(req.get('User-Agent')!)) {
+			createFromRequest(server, req).warn(`Unauthorized access (admin)`, `${req.originalUrl}\n${req.header('user-agent')}`);
 			if (ref && ref.render) {
 				return ref.render(req, res);
 			}

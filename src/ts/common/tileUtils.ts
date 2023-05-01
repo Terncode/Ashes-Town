@@ -150,6 +150,7 @@ export function createTileSets(paletteManager: PaletteManager, season: Season, m
 
 	const grassTiles = getTileSprites(season, mapType);
 	const grassPalette = grassTiles.palettes[(isCave || isSewers || isStable) ? 0 : (isAutumn ? 1 : 0)];
+
 	const icePaletteIndex = isSpringOrWinter ? 2 : (isAutumn ? 1 : 0);
 	const waterPaletteIndex = isCave ? 6 : (isSpringOrWinter ? 2 : (isAutumn ? 1 : 0));
 	const waterPalette = sprites.waterTiles1.palettes[waterPaletteIndex];

@@ -2,8 +2,10 @@ ng-template(#copiedToClipboard)
 	span {{copiedText}}
 
 ng-template(#notePopover)
-	textarea.form-control.pony-mod-note-editor(
-		cols="20" rows="8" agAutoFocus [(ngModel)]="note" (keydown.escape)="blur()" (blur)="blur()" [readonly]="!hasModPermission")
+	div((keydown.escape)="blur()" (blur)="blur()")
+		textarea.form-control.pony-mod-note-editor(
+			cols="20" rows="8" agAutoFocus [(ngModel)]="note" [readonly]="!hasModPermission")
+		button.sign(*ngIf="hasModPermission" (click)="sign($event)") Sign
 
 ng-template(#tooltip)
 	.text-left.text-pre
@@ -135,7 +137,6 @@ ng-template(#alertTooltip)
 
 	button.btn.btn-xs( 
 		(click)="setAlert()"
-		placement="bottom"
 		[btnHighlight]="!!alertMessageRaw"
 		[tooltip]="alertMessageRaw ? alertTooltip : 'Alert'")
 		fa-icon([icon]="alertIcon")

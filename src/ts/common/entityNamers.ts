@@ -1,4 +1,3 @@
-import { getEntityNameFromType } from '../components/services/model';
 import * as entities from './entities';
 import { DefinedLocalization, LocalizedText } from './localization';
 
@@ -10,10 +9,11 @@ const entityType = (entity: TypeOrEntity) => typeof entity === 'number' ? entity
 export function localizeEntity(entity: TypeOrEntity, locale: LocalizedText) {
 	if (SERVER)
 		return;
+
 	const type = entityType(entity);
 	if (localizedNames.has(type)) {
 		if (DEVELOPMENT) {
-			console.error(new Error(`Entity type: ${type}:(${getEntityNameFromType(type)}) has already been localized`));
+			console.error(new Error(`Entity type: ${type} has already been localized`));
 		}
 		return;
 	}

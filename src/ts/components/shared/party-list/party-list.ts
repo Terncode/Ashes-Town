@@ -1,7 +1,7 @@
 import { Component, HostListener, OnInit, OnDestroy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { PartyMember } from '../../../common/interfaces';
-import { PARTY_LIMIT } from '../../../common/constants';
+import { PARTY_LIMIT, SupporterTier } from '../../../common/constants';
 import { PonyTownGame } from '../../../client/game';
 import { partyLeaderIcon, faCog, faEllipsisV } from '../../../client/icons';
 import { clamp } from '../../../common/utils';
@@ -12,6 +12,8 @@ import { definedLocalization } from '../../../client/gameUtils';
 function visibleMembers(members: PartyMember[], max: number, start: number) {
 	return members.length > max ? Math.max(max - (start > 0 ? 2 : 1), 1) : max;
 }
+
+const maxMembers = PARTY_LIMIT[SupporterTier.SupporterTier3] ?? 300;
 
 @Component({
 	selector: 'party-list',
@@ -25,7 +27,7 @@ export class PartyList implements OnInit, OnDestroy {
 	readonly cogIcon = faCog;
 	hidden = false;
 	start = 0;
-	maxMembers = PARTY_LIMIT.sup3 - 1;
+	maxMembers = maxMembers - 1;
 	members: PartyMember[] = [];
 	private subscription?: Subscription;
 	constructor(private game: PonyTownGame) {
@@ -74,7 +76,7 @@ export class PartyList implements OnInit, OnDestroy {
 	@HostListener('window:resize')
 	resized() {
 		const padding = 140 + 110;
-		const max = clamp(Math.floor((window.innerHeight - padding) / 43), 0, PARTY_LIMIT.sup3 - 1);
+		const max = clamp(Math.floor((window.innerHeight - padding) / 43), 0, maxMembers - 1);
 
 		if (this.maxMembers !== max) {
 			this.start = 0;

@@ -11,7 +11,7 @@ import { PONY_TYPE, tileWidth, tileHeight, REGION_SIZE, MAX_HEALTH, MINUTE, SECO
 import { sayTo, saySystem } from '../../chat';
 import { setEntityName, updateEntityVelocity, setEntityAnimation, stopMoving } from '../../entityUtils';
 import { includes, hasFlag, distanceXY, pushUniq, removeItem, delay } from '../../../common/utils';
-import { holdItem, killPlayer, teleportTo } from '../../playerUtils';
+import { decreasesDrunk, holdItem, killPlayer, teleportTo } from '../../playerUtils';
 import { random, sample, clamp, noop } from 'lodash';
 import { findEntities, } from '../../serverMap';
 import { randomPosition } from '../../controllers/collectableController';
@@ -762,16 +762,9 @@ export function createStableDoor(x: number, y: number, type: 'medical' | 'securi
 	let lightAlarm: ServerEntity | undefined;
 	let closed = true;
 	let doorTimer = 0;
-	let wallEntity = entities.stableWallDoor;
+	let wallEntity = type === 'medical' ? entities.stableWallDoorMedical :
+						type === 'security' ? entities.stableWallDoorSecurity : entities.stableWallDoor;
 
-	switch (type) {
-		case 'medical':
-			wallEntity = entities.stableWallDoorMedical;
-			break;
-		case 'security':
-			wallEntity = entities.stableWallDoorSecurity;
-			break;
-	}
 	const wall = world.addEntity(wallEntity(x - 1.5, y), map);
 	wall.boopX = 0.5;
 
@@ -786,6 +779,25 @@ export function createStableDoor(x: number, y: number, type: 'medical' | 'securi
 	setEntityAnimation(door, stableDoorAnimation.Closed);
 	world.addEntity(entities.stableWallDoorArc(x, y), map);
 
+	const openDoor = () => {
+		if (!closed || doorTimer)
+			return;
+		toggleAlarm(true);
+		toggleTerminal(true);
+		toggleCollider(false);
+		toggleDoorBottom(true);
+		setEntityAnimation(door, stableDoorAnimation.Opening);
+		setEntityAnimation(alarm, stableDoorAlarmAnimation.sDoorAon);
+		doorTimer = DOOR_OPEN_TIME;
+		closed = false;
+	};
+
+	const toggleDoor = () => {
+		if (closed && !doorTimer) {
+			openDoor();
+		}
+	};
+
 	const toggleAlarm = (on: boolean) => {
 		lightAlarm && world.removeEntity(lightAlarm, map);
 		lightAlarm = undefined;
@@ -797,6 +809,7 @@ export function createStableDoor(x: number, y: number, type: 'medical' | 'securi
 		terminal && world.removeEntity(terminal, map);
 		const entity = on ? entities.terminalDoorOn : entities.terminalDoorOff;
 		terminal = world.addEntity(entity(x - 1.1875, y), map);
+		terminal.interact = terminal.boop = toggleDoor;
 		lightGreen && world.removeEntity(lightGreen, map);
 		lightGreen = undefined;
 		if (on) {
@@ -862,19 +875,6 @@ export function createStableDoor(x: number, y: number, type: 'medical' | 'securi
 	toggleTerminal(false);
 	toggleCollider(true);
 
-	const openDoor = () => {
-		if (!closed || doorTimer)
-			return;
-		toggleAlarm(true);
-		toggleTerminal(true);
-		toggleCollider(false);
-		toggleDoorBottom(true);
-		setEntityAnimation(door, stableDoorAnimation.Opening);
-		setEntityAnimation(alarm, stableDoorAlarmAnimation.sDoorAon);
-		doorTimer = DOOR_OPEN_TIME;
-		closed = false;
-	};
-
 	const closeDoor = () => {
 		if (closed || doorTimer)
 			return;
@@ -891,11 +891,7 @@ export function createStableDoor(x: number, y: number, type: 'medical' | 'securi
 		toggleDoorBottom(false);
 	};
 
-	wall.interact = wall.boop = () => {
-		if (closed && !doorTimer) {
-			openDoor();
-		}
-	};
+	wall.interact = wall.boop = toggleDoor;
 
 	door.serverUpdate = delta => {
 		if (doorTimer) {
@@ -1208,6 +1204,45 @@ export function createLandmine(x: number, y: number, map: ServerMap, add: (entit
 		}
 	};
 	createLandMineTriggerZone();
+}
+
+export function createDrinkingFountain(x: number, y: number, type: 'right' | 'left', add: (entity: ServerEntity) => ServerEntity) {
+	let fountainType = type === 'left' ? entities.stableFurnitureDrinkFountainLeft(x, y) : entities.stableFurnitureDrinkFountainRight(x, y);
+	let water = type === 'left' ? entities.stableFurnitureDrinkFountainWaterLeft(x, y) : entities.stableFurnitureDrinkFountainWaterRight(x, y);
+
+	add(water);
+	const fountain = add(fountainType);
+
+	let canInteract = true;
+	fountain.interact = (_, client ) => {
+		if (!canInteract) return;
+		setEntityAnimation(water, entities.StableFurnitureDrinkFountainAnimation.water);
+		decreasesDrunk(client, 1);
+		const options = client.pony.options;
+		if (options && (options.hold === entities.emptyglassHeld.type)) {
+			holdItem(client.pony, entities.water2held.type);
+		}
+		canInteract = false;
+		setTimeout(() => {
+			canInteract = true;
+			setEntityAnimation(water, entities.StableFurnitureDrinkFountainAnimation.nowater);
+		}, SECOND * 5);
+	};
+
+	//setEntityName(fountain, 'Drinking fountain');
+	return fountain;
+}
+
+export function createKuler(x: number, y: number, add: (entity: ServerEntity) => ServerEntity) {
+	const kuler = add(entities.kuler(x, y));
+	kuler.interact = (_, client ) => {
+		const options = client.pony.options;
+		if (options && (!options.hold || options.hold === entities.emptyglassHeld.type)) {
+			holdItem(client.pony, entities.water2held.type);
+		}
+	};
+	setEntityName(kuler, 'Water dispenser');
+	return kuler;
 }
 
 export async function effectEntity(entity: ServerEntity, map: ServerMap, world: World, lifetime: number) {

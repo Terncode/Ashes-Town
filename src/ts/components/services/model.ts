@@ -6,10 +6,10 @@ import { Subject } from 'rxjs';
 import { HASH } from '../../generated/hash';
 import {
 	AccountData, UpdateAccountData, AccountSettings, GameStatus, SocialSiteInfo, PonyObject, JoinResponse,
-	OAuthProvider, EntitiesEditorInfo, FriendData, PalettePonyInfo, HiddenPlayer, RoleState
+	OAuthProvider, EntitiesEditorInfo, FriendData, PalettePonyInfo, HiddenPlayer, RoleState, AccountDataFlags
 } from '../../common/interfaces';
 import { createDefaultPony, syncLockedPonyInfo, mockPaletteManager } from '../../common/ponyInfo';
-import { removeById, observableToPromise, delay, computeFriendsCRC, parseISODate, createValidBirthDate, attachDebugMethod, findById, isErrorAlike } from '../../common/utils';
+import { removeById, observableToPromise, delay, computeFriendsCRC, parseISODate, createValidBirthDate, attachDebugMethod, findById, isErrorAlike, isNullUndefined, hasFlag } from '../../common/utils';
 import { getModState, getSupporterInviteLimit, getCharacterLimit } from '../../common/accountUtils';
 import {
 	NAME_ERROR, ACCESS_ERROR, CHARACTER_SAVING_ERROR, NOT_AUTHENTICATED_ERROR, OFFLINE_ERROR, PROTECTION_ERROR
@@ -25,12 +25,12 @@ import { decompressPonyString, compressPonyString, decodePonyInfo } from '../../
 import { SECOND, PLAYER_DESC_MAX_LENGTH, NEW_ACCOUNT_PONY_NAME } from '../../common/constants';
 import { canUseTag } from '../../common/tags';
 import * as moment from 'moment';
-import { Placable } from '../../common/entities';
 import { definedLocalization } from '../../client/gameUtils';
 import { Changelog } from '../../generated/changelog/changelog';
 import { symModelFriends, symPonyInfo, symModelSavePony } from '../../common/symbols';
 import { GameService } from './gameService';
 import { PonyTownGame } from '../../client/game';
+
 
 export interface Friend extends FriendData {
 	entityId: number;
@@ -51,11 +51,6 @@ const noneSite: SocialSiteInfo = { id: '', name: 'none', url: '', icon: '', colo
 const modStatus = {
 	mod: RoleState.None,
 	check: {} as any,
-	editor: {
-		names: [],
-		typeToName: [],
-		nameToTypes: [],
-	} as EntitiesEditorInfo,
 } as ModStatus;
 
 function compareStrings(a: string | undefined, b: string | undefined) {
@@ -90,40 +85,10 @@ export function createDefaultPonyObject(): PonyObject {
 export function getPonyTag(pony: PonyObject, account: AccountData | undefined) {
 	if (account) {
 		const tag = canUseTag(account, pony.tag || '') ? pony.tag : undefined;
-		return (!tag && account.supporter?.actualLevel && !pony.hideSupport) ? `sup${account.supporter.actualLevel}` : tag;
+		return (!tag && !isNullUndefined(account.supporter) && !pony.hideSupport) ? `sup${account.supporter!}` : tag;
 	} else {
 		return undefined;
 	}
-}
-
-const entityTypeToName = new Map<number, string>();
-const entityNameToTypes = new Map<string, number[]>();
-
-export function getEntityNames() {
-	return modStatus.editor.names;
-}
-
-export function getEntityTypes() {
-	return modStatus.editor.typeToName;
-}
-
-export function getEntityTypesFromName(name: string) {
-	return entityNameToTypes.get(name);
-}
-
-export function getEntityNameFromType(type: number) {
-	return entityTypeToName.get(type);
-}
-
-export function getEditorEntities(): Placable[] {
-	const placable: Placable[] = [];
-	getEntityNames().forEach(name => {
-		const types = getEntityTypesFromName(name);
-		if (types && types.length > 0) {
-			placable.push({name, types: types});
-		}
-	});
-	return placable;
 }
 
 export function compareFriends(a: Friend, b: Friend) {
@@ -215,14 +180,7 @@ export class Model {
 				try {
 					modStatus.mod = getModState(account);
 					modStatus.check = account.check;
-					modStatus.editor = account.editor || modStatus.editor;
 				} catch { }
-
-				if (modStatus.editor) {
-					modStatus.editor.typeToName.forEach(({ type, name }) => entityTypeToName.set(type, name));
-					modStatus.editor.nameToTypes.forEach(({ types, name }) => entityNameToTypes.set(name, types));
-				}
-
 				this.account = account;
 				if (this.account.settings.language) {
 					definedLocalization.setLang(this.account.settings.language);
@@ -318,9 +276,6 @@ export class Model {
 	}
 	get modCheck() {
 		return modStatus.check;
-	}
-	get editorInfo() {
-		return modStatus.editor;
 	}
 	get pony() {
 		return this._pony;
@@ -424,6 +379,9 @@ export class Model {
 		} else {
 			location.href = url;
 		}
+	}
+	getEntities() {
+		return this.post<EntitiesEditorInfo>('api1/editor', {}, true);
 	}
 	getAccount() {
 		return this.post<AccountData | { limit: true; } | undefined>('/api1/account', {}, false);
@@ -585,6 +543,11 @@ export class Model {
 		return this.post<JoinResponse>('/api/game/join', { version, ponyId, serverId, alert, url: location.href })
 			.finally(() => this.pending = false);
 	}
+	get supportWall() {
+		return this.account && !hasFlag(this.account.flags, AccountDataFlags.PastSupporter) &&
+		!isNullUndefined(this.account.supporterAccessOnly) ? (this.account.supporter ?? -0xf) < this.account.supporterAccessOnly : false;
+	}
+
 	private post<T = void>(url: string, data: any, authenticate = true): Promise<T> {
 		if (authenticate) {
 			if (!this.account) {
@@ -602,4 +565,5 @@ export class Model {
 
 		return observableToPromise(this.http.post<T>(url, data, { params, headers }));
 	}
+
 }
