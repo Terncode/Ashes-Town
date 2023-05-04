@@ -3954,6 +3954,11 @@ export const chicken1held = collectable(n('chicken1held'), sprites.food2_chicken
 export const chicken1held2 = collectable(n('chicken1held2'), sprites.food2_chicken1held2, 0, mixPickable(26, 45), mixFlags(EntityFlags.Usable));
 export const chicken1held3 = collectable(n('chicken1held3'), sprites.food2_chicken1held3, 0, mixPickable(26, 45), mixFlags(EntityFlags.Usable));
 export const chicken1eaten = collectable(n('chicken1eaten'), sprites.food2_chicken1eaten, 0, mixPickable(29, 44));
+
+export const potato = collectable(n('potato'), sprites.food3_potato, 0, mixPickable(31, 46), mixFlags(EntityFlags.Usable));
+export const radish = collectable(n('radish'), sprites.food3_radish, 0, mixPickable(32, 48), mixFlags(EntityFlags.Usable));
+export const pumpkinSlice = collectable(n('pumpkinSlice'), sprites.food3_pumpkin, 0, mixPickable(30, 48), mixFlags(EntityFlags.Usable));
+
 export const soup1 = doodad(n('soup1'), sprites.food_soup1, 9, 0, 0);
 export const soup1Tall = doodad(n('soup1Tall'), sprites.food_soup1, 9, 32, 0);
 export const soup1Tall2 = doodad(n('soup1Tall2'), sprites.food_soup1, 9, 47, 0);
@@ -4080,6 +4085,9 @@ export const edibles = [
 	{ type: sgushenka.type, text: 'Condensed milk', textMobile: 'Condensed milk' },
 	{ type: mre1.type, text: 'MRE', textMobile: 'MRE' },
 	{ type: chicken1held.type, text: 'Chicken', textMobile: 'Chicken' },
+	{ type: potato.type, text: 'Potato', textMobile: 'Potato' },
+	{ type: radish.type, text: 'Radish', textMobile: 'Radish' },
+	{ type: pumpkinSlice.type, text: 'Pumpkin', textMobile: 'Pumpkin' },
 ];
 
 //mainmap

@@ -1298,6 +1298,9 @@ const eatableType = [
 	entities.chicken1held.type,
 	entities.chicken1held2.type,
 	entities.chicken1held3.type,
+	entities.potato.type,
+	entities.radish.type,
+	entities.pumpkinSlice.type,
 	entities.cigar1.type,
 	entities.cigar2.type,
 	entities.cookiePony.type,
@@ -1342,6 +1345,9 @@ healthFood.set(entities.cookiePony.type, 1); //free, storeable
 healthFood.set(entities.chicken1held.type, 2);
 healthFood.set(entities.chicken1held2.type, 2);
 healthFood.set(entities.chicken1held3.type, 2);
+healthFood.set(entities.potato.type, 4);
+healthFood.set(entities.radish.type, 4);
+healthFood.set(entities.pumpkinSlice.type, 4);
 healthFood.set(entities.stick1meat2.type, 2); //free, requires free stick, requires "cooking"
 healthFood.set(entities.stick2meat2.type, 2); //free, requires free stick, requires "cooking"
 healthFood.set(entities.grapeGreen.type, 1);

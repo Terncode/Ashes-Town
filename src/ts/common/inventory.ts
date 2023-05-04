@@ -634,6 +634,30 @@ export const invChicken3 = describeInventoryItem('chicken3', { default: 'Chicken
 		sprite: sprites.food2_chicken1held3,
 	}
 });
+export const invPotato = describeInventoryItem('potato', { default: 'Potato', ru: 'Картофель'}, {
+	holdableType: [entities.potato.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 16,
+	icon: {
+		sprite: sprites.food3_potato,
+	}
+});
+export const invRadish = describeInventoryItem('radish', { default: 'Radish', ru: 'Редис'}, {
+	holdableType: [entities.radish.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 16,
+	icon: {
+		sprite: sprites.food3_radish,
+	}
+});
+export const invPumpkinSlice = describeInventoryItem('pumpkinslice', { default: 'Pumpkin', ru: 'Тыква'}, {
+	holdableType: [entities.pumpkinSlice.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 16,
+	icon: {
+		sprite: sprites.food3_pumpkin,
+	}
+});
 export const invTeapot = describeInventoryItem('teapot', { default: 'Teapot', ru: 'Чайник'}, {
 	holdableType: [entities.teapot1held.type],
 	invAction: InvAction.Hold,
