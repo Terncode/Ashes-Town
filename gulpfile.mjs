@@ -15,6 +15,7 @@ import autoprefixer from 'gulp-autoprefixer';
 import liveServer from 'gulp-live-server';
 import sizereport from 'gulp-sizereport';
 import { deleteAsync } from 'del';
+import { hideBin } from 'yargs/helpers';
 //import mocha from 'gulp-spawn-mocha';
 //import remapIstanbul from 'remap-istanbul/lib/gulpRemapIstanbul';
 import childProcess from 'child_process';
@@ -25,7 +26,7 @@ const readJson = path => JSON.parse(fs.readFileSync(path, 'utf-8'));
 const config = readJson('./config.json');
 
 const spawn = childProcess.spawn;
-const argv = yargs().argv;
+const argv = yargs(hideBin(process.argv)).argv;
 
 const stamp = Math.floor(Math.random() * 0xffffffff);
 const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-';
