@@ -1190,7 +1190,6 @@ export const boxGuns = doodad(n('box-guns'), sprites.box_ranged, 16, 24, 0, boxC
 export const boxExplosives = doodad(n('box-explosives'), sprites.box_explosive, 16, 24, 0, boxCollider2);
 export const boxMelee = doodad(n('box-melee'), sprites.box_melee, 16, 24, 0, boxCollider2);
 export const boxMisc = doodad(n('box-misc'), sprites.box_items, 16, 24, 0, boxCollider2);
-export const boxTests = doodad(n('box-tests'), sprites.box_items, 16, 24, 0, boxCollider2);
 export const boxPassword = doodad(n('box-password'), sprites.box_password, 16, 24, 0, mixColliderRect(-17, -12, 31, 13));
 
 export const boxXmasWeapons = doodad(n('box-xmasweapons'), sprites.gift$giftpile_2, 30, 27, 0, mixColliderRect(-28, -12, 57, 31));
@@ -1748,11 +1747,7 @@ export const housedoorVSaloon = doodad(n('housedoorVSaloon'), sprites.housedoor_
 export const housedoorVWoodboards1 = doodad(n('housedoorVWoodboards1'), sprites.housedoor_vertical, 3, 87, 3);
 export const housedoorVWoodboards2 = doodad(n('housedoorVWoodboards2'), sprites.housedoor_vertical, 3, 87, 4);
 
-export const testobject1 = doodad(n('testobject1'), sprites.dev_roundedtesting, 0, 0, 0,
-	mixFlags(EntityFlags.Interactive),
-	mixInteract(0, 0, 10, 10, 2),
-	mixColliderRounded(0, 0, 9, 9, 1));
-
+export const testobject1 = doodad(n('testobject1'), sprites.dev_roundedtesting, 0, 0, 0, mixColliderRounded(0, 0, 9, 9, 1));
 export const testobject2 = doodad(n('testobject2'), sprites.dev_roundedtesting, 0, 0, 0, mixColliderRounded(0, 0, 9, 9, 2));
 export const testobject3 = doodad(n('testobject3'), sprites.dev_roundedtesting, 0, 0, 0, mixColliderRounded(0, 0, 9, 9, 3));
 export const testobject4 = doodad(n('testobject4'), sprites.dev_roundedtesting, 0, 0, 0, mixColliderRounded(0, 0, 9, 9, 5));
@@ -4167,7 +4162,6 @@ export const croissant2 = doodad(n('croissant2'), sprites.food2_croissant2, 10, 
 export const croissant1held = collectable(n('croissant1held'), sprites.food2_croissant1held, 0, mixPickable(29, 46));
 export const croissant2held = collectable(n('croissant2held'), sprites.food2_croissant2held, 0, mixPickable(29, 46));
 
-//export const mug1 = doodad(n('mug1'), sprites.testing_mug1, 2, 6, 0);
 export const mug1tall = doodad(n('mug1tall'), sprites.drinks2_mug1, 3, 20, 0, mixInteract(-2, -19, 6, 7, 4));
 export const tablefan1 = doodad(n('tablefan1'), sprites.tablefan1, 5, 14, 0);
 export const tablefan1tall = doodad(n('tablefan1tall'), sprites.tablefan1, 5, 34, 0);
@@ -6918,8 +6912,8 @@ export const retrochairrightA = doodad(n('retrochairrightA'), sprites.retro_chai
 export const retrochairleftB = doodad(n('retrochairleftB'), sprites.retro_chairleft, 23, 32, 1, mixColliderRect(-30, 5, 22, 25));
 export const retrochairrightB = doodad(n('retrochairrightB'), sprites.retro_chairright, 23, 32, 1, mixColliderRect(4, 5, 22, 25));
 export const retrotvsquare = doodad(n('retrotvsquare'), sprites.retro_tv, 18, 38, 0, mixColliderRect(-26, -8, 52, 10));
-export const retrotvsquarenoise = registerMix(n('tvtestnoise'), mixAnimation(sprites.microtvnoise, 7, 12, 15), mixLight(0x5d534620, 4, 9, 60, 44), mixOrder(1));
-export const retrotvsquarenoiseTransparent = registerMix(n('tvtestnoiseTransparent'), mixAnimation(sprites.microtvnoiseTransparent, 7, 12, 15), mixOrder(2));
+export const retrotvsquarenoise = registerMix(n('retrotvsquarenoise'), mixAnimation(sprites.microtvnoise, 7, 12, 15), mixLight(0x5d534620, 4, 9, 60, 44), mixOrder(1));
+export const retrotvsquarenoiseTransparent = registerMix(n('retrotvsquarenoiseTransparent'), mixAnimation(sprites.microtvnoiseTransparent, 7, 12, 15), mixOrder(2));
 
 const tvShowFrames = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 54, 54, 55, 55, 55, 56, 56, 56, 56, 56, 56, 56, 56, 56, 57, 57, 57, 57, 57, 57, 57, 57, 57, 58, 58, 58, 58, 58, 58, 58,  58, 58, 59, 59, 59, 59, 59, 59, 59, 59, 59, 60, 60, 60, 60, 60, 60, 60, 60, 60, 61, 61, 61, 61, 61, 61, 61, 61, 61];
 export const tvShow = registerMix(n('tvShow'), mixAnimation(sprites.tvShow, 9, 12, 15, { animations: [tvShowFrames] }), mixOrder(1));
@@ -6960,21 +6954,6 @@ export const concretewallV = doodad(n('concretewallV'), sprites.stone_wall_concr
 export const well1 = doodad(n('well1'), sprites.testing5_well, 53, 82, 0,
 	mixColliderRounded(-40, -48, 84, 50, 5));
 
-export const lighttest1 = doodad(n('lighttest1'), sprites.foodFruit_apple, 0, 0, 0,
-	mixLight(0xffffff20, 0, 0, 10, 10));
-
-export const lighttest2 = doodad(n('lighttest2'), sprites.foodFruit_apple, 0, 0, 0,
-	mixLight(0xffffff20, -20, 0, 10, 10));
-
-export const lighttest3 = doodad(n('lighttest3'), sprites.foodFruit_apple, 0, 0, 0,
-	mixLight(0xffffff20, 20, 0, 10, 10));
-
-export const lighttest4 = doodad(n('lighttest4'), sprites.foodFruit_apple, 0, 0, 0,
-	mixLight(0xffffff20, 0, -20, 10, 10));
-
-export const lighttest5 = doodad(n('lighttest5'), sprites.foodFruit_apple, 0, 0, 0,
-	mixLight(0xffffff20, 0, 20, 10, 10));
-
 export const sniperWeapon = doodad(n('sniperWeapon'), sprites.sniperstanding, 48, 218 + 30, 0);
 export const sniperTaburet = doodad(n('sniperTaburet'), sprites.benchtable_taburet, 0, 177 + 40, 0);
 export const sniperAmmobox = doodad(n('sniperAmmobox'), sprites.misc2_ammobox1, 22, 175 + 40, 0);
@@ -6991,7 +6970,7 @@ export const enum sewerBubbleAnim {
 
 const sewerBubbleFr = [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 5, 5, 5, 5, 4, 4, 4, 4, 7, 8, 9, 10, 11, 12, 13, 13, 13, 13, 13, 13, 13, 13, 13];
 
-export const sewerBubble = registerMix(n('bubbletest'),
+export const sewerBubble = registerMix(n('sewerBubble'),
 	mixAnimation(sprites.sewerbubble, 10, 0, 0, {
 		repeat: true,
 		animations: [sewerBubbleFr],
@@ -7419,11 +7398,7 @@ export const xmasPingPongGifts = doodad(n('xmasPingPongGifts'), sprites.xmas_Pin
 export const xmasPingPongGiftsSign = doodad(n('xmasPingPongGiftsSign'), sprites.xmas_PingPongGiftsSign, 8, 42, 0,
 	mixLightSprite(sprites.light_xmas_PingPongGiftsSign, WHITE, 8, 42));
 
-
-// TODO: Missing sprites for testland. Not sure what to do here
-export const testmap = doodad(n('testmap'),   /*sprites.testmap master 160213 */ sprites.dev_testmap, 44, 124, 0, mixLightSprite(sprites.testmap_lights, WHITE, 44, 124), mixLight(0x916a32ff, 0, 0, 384, 288), mixOrder(5));
-export const testmap3 = doodad(n('testmap3'), /*sprites.testlands_3 master 160213 */ sprites.dev_testmap, 0, 0, 0);
-export const testmap4 = doodad(n('testmap4'), /*sprites.testlands_4 master 160213 */ sprites.dev_testmap, 0, 0, 0);
+export const testmap = doodad(n('testmap'),   sprites.dev_testmap, 44, 124, 0, mixLightSprite(sprites.testmap_lights, WHITE, 44, 124), mixLight(0x916a32ff, 0, 0, 384, 288), mixOrder(5));
 
 //export const sewersManholeLight = registerMix(n('sewersManholeLight'),
 //mixLightSprite(sprites.light_sewerhole, 0xffffd2ff, 0, -6));
@@ -7485,12 +7460,6 @@ export const buildingCafeNaves = doodad(n('buildingCafeNaves'), sprites.building
 export const buildingCafeMenu = doodad(n('buildingCafeMenu'), sprites.misc2_cafemenu, 16, 33, 0, mixColliderRounded(-25, -16, 54, 18, 2));
 
 export const peach = collectable(n('peach'), sprites.testing3_peach, 1, applePickable);
-
-const electroboxCollider = mixColliderRect(-17, -22, 35, 22);
-export const electrobox1 = doodad(n('electrobox1'), sprites.testing5_electrobox1, 11, 57, 0, electroboxCollider);
-export const electrobox2 = doodad(n('electrobox2'), sprites.testing5_electrobox2, 11, 57, 0, electroboxCollider);
-export const electrobox3 = doodad(n('electrobox3'), sprites.testing5_electrobox3, 11, 57, 0, electroboxCollider);
-export const electrobox4 = doodad(n('electrobox4'), sprites.testing5_electrobox4, 11, 57, 0, electroboxCollider);
 
 export const protonaxe = doodad(n('protonaxe'), sprites.testing_protonaxe, 0, 0, 0, mixPickable(-27, 36));
 
@@ -7679,9 +7648,9 @@ export const stableLabMicroscope = doodad(n('stableLabMicroscope'), sprites.stab
 const stableLabFramesMachine1 = [0, 0, 0, 0, 1, 1, 0, 1];
 const stableLabFramesMachine2A = [0, 1, 1, 2, 3, 3, 3, 2, 1, 2, 2, 1, 0, 0, 0];
 const stableLabFramesMachine2B = [3, 3, 3, 3, 3, 3, 3, 2, 1, 1, 1, 0, 1, 2, 2, 2];
-const stableLabFramesMachine3A = [1, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0];
-const stableLabFramesMachine3B = [1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0];
-const stableLabFramesMachine3C = [1, 1, 1, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0];
+const stableLabFramesMachine3A = [1, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 0, 1, 0];
+const stableLabFramesMachine3B = [1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0];
+const stableLabFramesMachine3C = [1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 1, 0, 1, 0];
 const stableLabFramesMachine3D = [1, 1, 1, 0, 1, 1, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0];
 
 export const stableLabMachine2Anim1 = registerMix(n('stableLabMachine2Anim1'),
