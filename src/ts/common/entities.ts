@@ -447,21 +447,6 @@ export const woodpikes = doodad(n('woodpikes'), sprites.testing_woodpikes, 0, 44
 	mixColliderRounded(0, -2, 105, 10, 0, true),
 	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
 
-//cafe
-
-//export const cafe = doodad(n('cafe'), sprites.cafe, 0, 0, 0,
-//);
-
-//export const cafemenu = doodad(n('cafemenu'), sprites.cafemenu, 17, 19, 0,
-//mixColliders(
-//	collider(-19, 3, 38, 11, true),
-//)
-//);
-
-// house
-export const house = doodad(n('house'), sprites.foodFruit_appleleaf, 0, 0, 0);
-
-
 export const houseBroken = registerMix(n('house_broken'),
 	mixDrawSeasonal({
 		summer: { sprite: sprites.house_broken, dx: 55, dy: 40, palette: 0 },
@@ -2343,46 +2328,6 @@ export const fog = registerMix(n('fog'),
 		repeat: false,
 	}), mixFlags(EntityFlags.StaticY));
 
-//skull
-
-const skullMinimap = mixMinimap(0xfafafaff, rect(0, 0, 1, 1));
-
-export const skullOld = doodad(n('skull'), sprites.skull_1, 15, 25, 0,
-	mixColliderRounded(-10, -8, 22, 8, 3, false),
-	skullMinimap);
-
-export const skullOld2 = doodad(n('skull-2'), sprites.skull_2, 7, 13, 0,
-	mixColliderRounded(-10, -8, 22, 8, 3, false),
-	skullMinimap);
-
-export const skullOld3 = doodad(n('skull-3'), sprites.skull_3, 7, 13, 0,
-	mixColliderRounded(-10, -8, 22, 8, 3, false),
-	skullMinimap);
-
-export const skullOld4 = doodad(n('skull-4'), sprites.skull_4, 7, 17, 0,
-	mixColliderRounded(-10, -8, 22, 8, 3, false),
-	skullMinimap);
-
-export const skullOld5 = doodad(n('skull-5'), sprites.skull_5, 7, 14, 0,
-	mixColliderRounded(-10, -8, 22, 8, 3, false),
-	skullMinimap);
-
-export const skullOld6 = doodad(n('skull-6'), sprites.skull_6, 7, 36, 0,
-	mixColliderRounded(-10, -8, 22, 8, 3, false),
-	skullMinimap);
-
-export const skullOld7 = doodad(n('skull-7'), sprites.skull_7, 10, 9, 0,
-	mixColliderRounded(-10, -8, 22, 8, 3, false),
-	skullMinimap);
-
-export const skullOld8 = registerMix(n('skull-8'),
-	mixDrawSeasonal({
-		summer: { sprite: sprites.skull_8, dx: 9, dy: 11, palette: 0 },
-		winter: { sprite: sprites.skull_8_winter, dx: 9, dy: 11, palette: 0 },
-	}),
-	mixColliderRounded(-10, -8, 22, 8, 3, false),
-	skullMinimap);
-
 // dead
 
 export const deadPony = registerMix(n('dead-pony'),
@@ -2418,28 +2363,27 @@ export const cruxi2 = registerMix(n('cruxi2'),
 
 //new skulls
 const skullCollider = mixColliderRounded(-11, -5, 22, 8, 3, false);
-const skullParts = [skullCollider, skullMinimap];
 
-export const skull1 = doodad(n('skull1'), sprites.skull_skull1, 7, 10, 0, ...skullParts);
-export const skull1left = doodad(n('skull1left'), sprites.skull_skull1left, 7, 10, 0, ...skullParts);
-export const skull2 = doodad(n('skull2'), sprites.skull_skull2, 7, 10, 0, ...skullParts);
-export const skull3 = doodad(n('skull3'), sprites.skull_skull3, 7, 10, 0, ...skullParts);
-export const skull4 = doodad(n('skull4'), sprites.skull_skull4, 7, 10, 0, ...skullParts);
-export const skull5 = doodad(n('skull5'), sprites.skull_skull5, 7, 14, 0, ...skullParts);
-export const skull6 = doodad(n('skull6'), sprites.skull_skull6, 7, 10, 0, ...skullParts);
+export const skull1 = doodad(n('skull1'), sprites.skull_skull1, 7, 10, 0, skullCollider);
+export const skull1left = doodad(n('skull1left'), sprites.skull_skull1left, 7, 10, 0, skullCollider);
+export const skull2 = doodad(n('skull2'), sprites.skull_skull2, 7, 10, 0, skullCollider);
+export const skull3 = doodad(n('skull3'), sprites.skull_skull3, 7, 10, 0, skullCollider);
+export const skull4 = doodad(n('skull4'), sprites.skull_skull4, 7, 10, 0, skullCollider);
+export const skull5 = doodad(n('skull5'), sprites.skull_skull5, 7, 14, 0, skullCollider);
+export const skull6 = doodad(n('skull6'), sprites.skull_skull6, 7, 10, 0, skullCollider);
 export const skullBuried1 = registerMix(n('skullburied1'),
 	mixDrawSeasonal({
 		summer: { sprite: sprites.skull_skullBuried1, dx: 9, dy: 6, palette: 0 },
 		winter: { sprite: sprites.skull_skullBuried1, dx: 9, dy: 6, palette: 1 },
 	}),
-	...skullParts);
+	skullCollider);
 export const skullBuried2 = registerMix(n('skullburied2'),
 	mixDrawSeasonal({
 		summer: { sprite: sprites.skull_skullBuried2, dx: 9, dy: 6, palette: 0 },
 		winter: { sprite: sprites.skull_skullBuried2, dx: 9, dy: 6, palette: 1 },
 	}),
-	...skullParts);
-export const skullStick1 = doodad(n('skullstick1'), sprites.skull_skullStick1, 8, 31, 0, ...skullParts);
+	skullCollider);
+export const skullStick1 = doodad(n('skullstick1'), sprites.skull_skullStick1, 8, 31, 0, skullCollider);
 
 
 export const skeleton1 = doodad(n('skeleton1'), sprites.skull_skeleton1, 6, 12, 0,
@@ -3084,31 +3028,6 @@ export const tradePost = doodad(n('tradePost'), sprites.wood_tradePost, 4, 101, 
 export const tradePostBanner = doodad(n('tradePostBanner'), sprites.wood_tradeBanner, 3, 95, 0, mixOrder(3), mixFlags(EntityFlags.SeeThrough));
 export const tradePostShadow = registerMix(n('tradePostShadow'), mixDrawShadow(sprites.wood_tradeshadow, 0, -5));
 
-
-//animated doorseye
-
-//export const enum doorseyeAnimation {
-//	Closed = 0,
-//	Opening = 1,
-//}
-
-//const doorseyeClosed = [0];
-//const doorseyeOpening = [0, 1, 2, 3, 4, 5, 6, 7, 7, 8, 8, 8, 9, 9, 9, 10, 10, 10, 10, 11, 11, 11, 11, 11, 11, 11, 11, 11, 8, 4, 0];
-
-//export const halo_doorseye = registerMix(n('halo-doorseye'),
-//	mixAnimation(sprites.halo_dooreyes, 13, 48, 72, {
-//		repeat: false,
-//		animations: [ doorseyeClosed, doorseyeOpening ]
-//	}
-//	));
-
-//animated caveeyes
-
-export const enum CaveEyesAnimation {
-	Open = 0,
-	Jump = 1,
-}
-
 //animated skeleton
 export const enum AnimatedSkeletonAnimation {
 	Lying = 0,
@@ -3156,30 +3075,7 @@ export const cat = registerMix(n('cat'), mixOrder(1),
 	}),
 	base => base.chatY = -5);
 
-// bunny
-
-export const enum BunnyAnimation {
-	Sit = 0,
-	Walk = 1,
-	Blink = 2,
-	Clean = 3,
-	Look = 4,
-}
-
-const bunnySit = [7];
-const bunnyWalk = [0, 1, 2, 3, 4, 5, 6];
-const bunnyBlink = [7, 8, ...repeat(35, 7)];
-const bunnyClean = [7, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, ...repeat(30, 7)];
-const bunnyLook = [7, 9, 25, 26, 27, 28, 29, 30, 31, 32, 33, 9, ...repeat(30, 7)];
-
-export const bunny = registerMix(n('bunny'),
-	mixAnimation(sprites.bunny, 14, 12, 23, {
-		animations: [bunnySit, bunnyWalk, bunnyBlink, bunnyClean, bunnyLook],
-	}),
-	mixFlags(EntityFlags.Movable));
-
 // radroach
-
 export const enum RadroachAnimation {
 	Still = 0,
 	Walk = 1,
@@ -3523,7 +3419,6 @@ export const largeLeafedBush4 = registerMix(n('large-leafed-bush-4'),
 // cliffs
 
 const cliffTall = false;
-//const cliffCollider = mixColliderRect(-16, 0, 32, 24, cliffTall);
 const cliffColliderTop = mixColliderRect(-16, 0, 32, 1, cliffTall);
 const cliffColliderLeft = mixColliderRect(-18, 0, 6, 24, cliffTall);
 const cliffColliderRight = mixColliderRect(12, 0, 6, 24, cliffTall);
@@ -3612,29 +3507,6 @@ export const cliffDiag2 = cliff(n('cliff-top-ne'), sprites.cliffs_grass_top_ne, 
 export const cliffVer1 = cliffOffset(n('cliff-top-w'), sprites.cliffs_grass_top_w, 16, 0, cliffColliderLeft, cliffExtra);
 export const cliffVer2 = cliff(n('cliff-top-e'), sprites.cliffs_grass_top_e, cliffColliderRight, cliffExtra);
 
-/*export const cliffTopS1 = cliff(n('cliff-top-s1'), sprites.cliffs_grass_top_s1, cliffCollider, cliffExtra);
-export const cliffTopS2 = cliff(n('cliff-top-s2'), sprites.cliffs_grass_top_s2, cliffCollider, cliffExtra);
-export const cliffTopS3 = cliff(n('cliff-top-s3'), sprites.cliffs_grass_top_s3, cliffCollider, cliffExtra);
-export const cliffTopSb = cliff(n('cliff-top-sb'), sprites.cliffs_grass_top_sb, cliffCollider, cliffExtra);
-
-export const cliffMidS1 = cliff(n('cliff-mid-s1'), sprites.cliffs_grass_mid_s1, cliffCollider, cliffExtra);
-export const cliffMidS2 = cliff(n('cliff-mid-s2'), sprites.cliffs_grass_mid_s2, cliffCollider, cliffExtra);
-export const cliffMidS3 = cliff(n('cliff-mid-s3'), sprites.cliffs_grass_mid_s3, cliffCollider, cliffExtra);
-export const cliffMidSb = cliff(n('cliff-mid-sb'), sprites.cliffs_grass_mid_sb, cliffCollider, cliffExtra);
-
-export const cliffMidSW1 = cliff(n('cliff-mid-sw1'), sprites.cliffs_grass_mid_sw1, cliffCollider, cliffExtra);
-export const cliffMidSE1 = cliff(n('cliff-mid-se1'), sprites.cliffs_grass_mid_se1, cliffCollider, cliffExtra);
-export const cliffMidSW2 = cliff(n('cliff-mid-sw2'), sprites.cliffs_grass_mid_sw2, cliffCollider, cliffExtra);
-export const cliffMidSE2 = cliff(n('cliff-mid-se2'), sprites.cliffs_grass_mid_se2, cliffCollider, cliffExtra);
-
-export const cliffBotS1 = cliff(n('cliff-bot-s1'), sprites.cliffs_grass_bot_s1, cliffCollider, cliffExtra);
-export const cliffBotS2 = cliff(n('cliff-bot-s2'), sprites.cliffs_grass_bot_s2, cliffCollider, cliffExtra);
-export const cliffBotS3 = cliff(n('cliff-bot-s3'), sprites.cliffs_grass_bot_s3, cliffCollider, cliffExtra);
-export const cliffBotSb = cliff(n('cliff-bot-sb'), sprites.cliffs_grass_bot_sb, cliffCollider, cliffExtra);
-
-export const cliffBotSW = cliff(n('cliff-bot-sw'), sprites.cliffs_grass_bot_sw, cliffCollider, cliffExtra);
-export const cliffBotSE = cliff(n('cliff-bot-se'), sprites.cliffs_grass_bot_se, cliffCollider, cliffExtra);
-*/
 export const cliffSideRight1 = cliffDecal(
 	n('cliff-top-trim-left'), sprites.cliffs_grass_top_trim_left, 16, 0, cliffColliderTrimRight, mixOrder(1));
 export const cliffSideRight2 = cliffDecal(
@@ -4121,19 +3993,6 @@ export const pizzaHeld0 = collectable(n('pizzaHeld0'), sprites.pizza_pizza, 0, m
 export const pizzaHeld1 = collectable(n('pizzaHeld1'), sprites.pizza_pizzaMeat, 0, mixPickable(31, 52), mixFlags(EntityFlags.Usable));
 export const pizzaHeld2 = collectable(n('pizzaHeld2'), sprites.pizza_pizzaPineapple, 0, mixPickable(31, 52), mixFlags(EntityFlags.Usable));
 export const pizzaHeld3 = collectable(n('pizzaHeld3'), sprites.pizza_pizzaSpoiled, 0, mixPickable(31, 52), mixFlags(EntityFlags.Usable));
-
-//to be removed in the future cause house items
-export const pizzabox1 = doodad(n('pizzabox1'), sprites.pizza_pizzaBoxMeat, 17, 15, 0,
-	mixColliderRect(-15, -11, 31, 23, false),
-	mixFlags(EntityFlags.Interactive),
-	mixInteract(-15, -11, 31, 16, 2));
-
-export const pizzabox2 = doodad(n('pizzabox2'), sprites.pizza_pizzaBoxSpoiled, 17, 15, 0,
-	mixColliderRect(-15, -11, 31, 23, false),
-	mixFlags(EntityFlags.Interactive),
-	mixInteract(-15, -11, 31, 16, 2),
-	mixInteractAction(InteractAction.GiveSpoiledPizza));
-//
 
 export const pizzaBoxMeat = doodad(n('pizzaBoxMeat'), sprites.pizza_pizzaBoxMeat, 17, 15, 0,
 	mixColliderRect(-15, -11, 31, 23, false),
@@ -6650,7 +6509,7 @@ export const colorableEntities: ColorVariants[] = [
 ];
 
 export const moveOnlyEntities: Entity['type'][] = [
-	house.type, boat.type
+	boat.type
 ];
 
 export const mm2base = doodad(n('mm2base'), sprites.mainmapHouses2_base, 0, 159, 0, mixFlags(EntityFlags.SeeThrough));
@@ -7102,7 +6961,7 @@ export const deadChar3 = doodad(n('deadChar3'), sprites.deadChar2_dead3, 12, 13,
 export const drownedChar1 = registerMix(n('drownedChar1'),
 	mixAnimation(sprites.drowned, 2, 0, -5), mixFlags(EntityFlags.StaticY), mixColliderRounded(-12, 1, 74, 36, 4, false));
 export const drownedChar1Winter = doodad(n('drownedChar1Winter'), sprites.deadChar3_drownedwinter, 0, -5, 0, mixColliderRounded(-12, 1, 74, 36, 4, false));
-export const gripPostHall2022 = doodad(n('gripPostHall2022'), sprites.deadChar3_grip2022, 16, 20, 0, mixLightSprite(sprites.light_grip2022, 0x3cfe43ff, 16, 20), ...skullParts, mixOrder(1));
+export const gripPostHall2022 = doodad(n('gripPostHall2022'), sprites.deadChar3_grip2022, 16, 20, 0, mixLightSprite(sprites.light_grip2022, 0x3cfe43ff, 16, 20), mixOrder(1));
 
 export const satana1 = doodad(n('satana1'), sprites.halloweenBlood_satana1, 0, -6, 0);
 export const satana2 = doodad(n('satana2'), sprites.halloweenBlood_satana2, 0, -6, 0);

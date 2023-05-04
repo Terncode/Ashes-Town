@@ -320,8 +320,8 @@ export function removeCampfire(world: World, map: ServerMap) {
 
 export function createBloatSprite(waypoints: Point[]) {
 	if (!waypoints.length) {
-		console.error('bunny empty waypoints');
-		return [entities.bunny(0, 0) as ServerEntity];
+		console.error('bloatsprite empty waypoints');
+		return [entities.bloatSprite(0, 0) as ServerEntity];
 	}
 
 	const createBloatSpriteAt = function(waypoint: number) {
