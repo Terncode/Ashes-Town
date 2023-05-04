@@ -1,7 +1,7 @@
 import { Component, Output, EventEmitter, OnInit, OnDestroy, HostListener } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { PonyTownGame } from '../../../client/game';
-import { BsModalService } from 'ngx-bootstrap/modal';
+import { BsModalService, ModalOptions } from 'ngx-bootstrap/modal';
 import { IntractableInterfaceType, WarpData, WarpPoint } from '../../../common/interfaces';
 import { definedLocalization } from '../../../client/gameUtils';
 import * as lang from '../../../client/localization/langTradeModal';
@@ -24,7 +24,7 @@ export class WarpModal implements OnInit, OnDestroy {
 
 	constructor(private game: PonyTownGame, public modalService: BsModalService) { }
 	ngOnInit() {
-		this.warpData = this.modalService.config.initialState as WarpData;
+		this.warpData = (this.modalService.config as ModalOptions<WarpData>).initialState as WarpData;
 		this.subscriptions.push(this.game.onLeft.subscribe(() => this.close.emit()));
 
 		this.subscriptions.push(this.game.onInterface.subscribe(data => {
@@ -51,10 +51,10 @@ export class WarpModal implements OnInit, OnDestroy {
 	}
 	next = () => {
 		this.highlightedWarp = this.selectNext(false);
-	}
+	};
 	previous = () => {
 		this.highlightedWarp = this.selectNext(true);
-	}
+	};
 	selectNext(up: boolean) {
 		const warpData = this.warpData!;
 		const index = this.highlightedWarp === undefined ? 0 : warpData.warps.indexOf(this.highlightedWarp);

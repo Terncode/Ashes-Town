@@ -15,7 +15,8 @@ export class AdminModsOthers extends BaseEventTable {
 	@ViewChild('eventClearModal', { static: true }) eventModal!: TemplateRef<any>;
 	private eventModalRef?: BsModalRef;
 	constructor(model: AdminModel, private modalService: BsModalService) {
-		super('Mod-Other', model);
+		super(model);
+		this.eventType = 'Mod-Other';
 
 		this.filterItems = (items: NMMEvent[], search: string) => {
 			if (!search)

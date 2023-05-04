@@ -1,5 +1,4 @@
-import { resizeWriter, writeUint8, BinaryWriter, writeUint32, writeUint16 } from 'ag-sockets';
-import { encodeString } from 'ag-sockets/dist/utf8';
+import { writeUint8, BinaryWriter, writeUint32, writeUint16 } from 'ag-sockets';
 import {
 	Entity, Rect, EntityState, UpdateFlags, Action, EntityOrPonyOptions, UpdateType, TileType, canWalk, setAnimationToEntityState, Point
 } from '../common/interfaces';
@@ -16,6 +15,7 @@ import { PONY_TYPE } from '../common/constants';
 import { grapesPurple, grapesGreen } from '../common/entities';
 import { getRegionGlobal, getRegion } from '../common/region';
 import { getTile } from '../common/tileUtils';
+import { encodeString, resizeWriterWithData } from '../common/binaryUtils';
 
 export function isEntityShadowed(entity: ServerEntity): entity is ServerEntityWithClient {
 	return entity.client !== undefined && entity.client.shadowed;
@@ -182,11 +182,9 @@ export function isOverflowError(e: Error) {
 
 function resizePreserveWriter(error: Error, writer: BinaryWriter, offset: number) {
 	if (isOverflowError(error)) {
-		const bytes = writer.bytes;
-		resizeWriter(writer);
-		writer.bytes.set(bytes);
+		resizeWriterWithData(writer);
 		writer.offset = offset;
-		// DEVELOPMENT && logger.debug(`resize writer to ${writer.bytes.byteLength} (${error.message})`);
+		// DEVELOPMENT && console.log(`resize writer to ${writer.view.byteLength} (${error.message})`);
 	} else {
 		throw error;
 	}
@@ -209,8 +207,8 @@ export function pushAddEntityToClient(client: IClient, entity: ServerEntity) {
 
 export function pushUpdateEntityToClient(client: IClient, update: EntityUpdateBase) {
 	const writer = client.updateQueue;
-	const offset = writer.offset;
 	const { entity, flags, x = 0, y = 0, vx = 0, vy = 0, options, action = 0, playerState = 0, health = 0 } = update;
+	const offset = writer.offset;
 
 	while (true) {
 		try {

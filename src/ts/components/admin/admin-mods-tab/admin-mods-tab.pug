@@ -12,19 +12,19 @@ nav.nav.nav-pills.mb-3
 				button.btn.btn-default(routerLink="/mods/suspicious" routerLinkActive="active")
 					span.no-break
 						| Suspicious (
-						ng2-odometer(*ngIf="animatedCounters" [number]="suspiciousCount")
+						tm-ng-odometer(*ngIf="animatedCounters" [number]="suspiciousCount")
 						span(*ngIf="!animatedCounters") {{ suspiciousCount }}
 						| )
 				button.btn.btn-default(routerLink="/mods/reports" routerLinkActive="active")
 					span.no-break
 						| Reports (
-						ng2-odometer(*ngIf="animatedCounters" [number]="reportsCount")
+						tm-ng-odometer(*ngIf="animatedCounters" [number]="reportsCount")
 						span(*ngIf="!animatedCounters") {{ reportsCount }}
 						| )
 				button.btn.btn-default(routerLink="/mods/others" routerLinkActive="active")
 					span.pre1.no-break
 						| Others (
-						ng2-odometer(*ngIf="animatedCounters" [number]="othersCount")
+						tm-ng-odometer(*ngIf="animatedCounters" [number]="othersCount")
 						span(*ngIf="!animatedCounters") {{ othersCount }}
 						| )
 				button.btn.btn-default.no-break(routerLink="/mods/audit-log" routerLinkActive="active")

@@ -55,16 +55,6 @@ declare module 'color-convert' {
 	};
 }
 
-declare module 'delta-e' {
-	export interface LAB {
-		L: number;
-		A: number;
-		B: number;
-	}
-
-	export function getDeltaE00(a: LAB, b: LAB): number;
-}
-
 declare module 'yargs' {
 	export const argv : {
 		[key: string]: any

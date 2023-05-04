@@ -15,9 +15,9 @@ module.exports = {
 		'**/sw.min.js',
 	],
 	dontCacheBustURLsMatching: /-[a-f0-9]{10}\./,
-	swDest: 'build/sw.js',
+	swDest: 'build/sw.min.js',
 	navigateFallback: '/',
-	navigateFallbackBlacklist: [ignore],
+	navigateFallbackDenylist: [ignore],
 	maximumFileSizeToCacheInBytes: 10 * 1024 * 1024, // 10 MB
 	// importWorkboxFrom: 'local',
 	skipWaiting: true,

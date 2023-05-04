@@ -35,6 +35,7 @@ import { ToolsMap } from './tools-map/tools-map';
 import { ToolsIndex } from './tools-index/tools-index';
 import { ToolsApp } from './tools';
 import { ToolsInventory } from './tools-inventory/tools-inventory';
+import { TmNgOdometerModule } from 'odometer-ngx';
 
 export const routes: Routes = [
 	{ path: '', component: ToolsIndex },
@@ -68,6 +69,7 @@ export const routes: Routes = [
 		ButtonsModule.forRoot(),
 		RouterModule.forRoot(routes),
 		FontAwesomeModule,
+		TmNgOdometerModule,
 		NoopAnimationsModule,
 	],
 	declarations: [

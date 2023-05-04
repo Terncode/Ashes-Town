@@ -1,5 +1,7 @@
 const webpack = require('webpack');
 const path = require('path');
+const autoprefixer = require('autoprefixer');
+const cssnano = require('cssnano');
 
 module.exports = {
 	context: path.join(__dirname, 'src'),
@@ -20,16 +22,31 @@ module.exports = {
 			},
 			{
 				test: /\.css$/,
-				use: ['raw-loader'],
+				use: [{
+					loader: 'raw-loader',
+					options: {
+					esModule: false,
+					},
+				},],
 			},
 			{
 				test: /\.html$/,
-				use: ['raw-loader'],
+				use: [{
+					loader: 'raw-loader',
+					options: {
+					esModule: false,
+					},
+				},],
 			},
 			{
 				test: /\.pug$/,
 				use: [
-					'raw-loader',
+					{
+						loader: 'raw-loader',
+						options: {
+						esModule: false,
+						},
+					},
 					{
 						loader: 'pug-html-loader',
 						options: { doctype: 'html', plugins: require('pug-plugin-ng') },
@@ -39,15 +56,23 @@ module.exports = {
 			{
 				test: /\.scss$/,
 				use: [
-					'raw-loader',
+					{
+						loader: 'raw-loader',
+						options: {
+						esModule: false,
+						},
+					},
 					{
 						loader: 'postcss-loader',
 						options: {
-							ident: 'postcss',
-							plugins: loader => [
-								require('autoprefixer')('last 2 versions'),
-								require('cssnano')({ discardComments: { removeAll: true } }),
-							],
+							postcssOptions: {
+								ident: 'postcss',
+								plugins: [
+									autoprefixer('last 2 versions'),
+									cssnano({ discardComments: { removeAll: true } }),
+								],
+
+							}
 						},
 					},
 					{

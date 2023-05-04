@@ -1,6 +1,7 @@
 import { escapeRegExp } from 'lodash';
 import { LogArgument } from 'rollbar';
 import { CHARACTER_LIMIT_ERROR } from './errors';
+import { isErrorAlike } from './utils';
 
 const IGNORE = new RegExp([
 	// adware / extensions
@@ -80,10 +81,12 @@ export interface Person {
 function getLabel(arg: LogArgument | undefined) {
 	if (typeof arg === 'string') {
 		return arg;
-	} else if (arg && 'message' in arg) {
+	} else if (arg && isErrorAlike(arg)) {
 		return arg.message + (arg.stack || '');
-	} else {
+	} else if (typeof arg === 'object' && arg && 'toString' in arg) {
 		return arg ? arg.toString() : '';
+	} else {
+		return '<Unknown>';
 	}
 }
 

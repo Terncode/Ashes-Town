@@ -127,7 +127,7 @@ export function saveAs(data: string | Blob, fileName?: string | undefined, optio
 				});
 			}
 		} else {
-			navigator.msSaveOrOpenBlob(bom(data, options), fileName);
+			(navigator as any).msSaveOrOpenBlob(bom(data, options), fileName);
 		}
 
 	} else {
