@@ -5,8 +5,8 @@ import { REGION_SIZE } from '../common/constants';
 import { escapeRegExp } from '../lodash';
 
 const mapPath = `./src/ts/server/maps`;
-const everything = argv.everything; 
-const regEx = everything ? /[a-zA-Z_$][a-zA-Z0-9_$]*\((\d+\.?[\d]*), *(\d+\.?[\d]*)\)/ : /add\( ?entities\.([a-zA-Z\d]+)\((\d+\.?[\d]*),?([\s]*[\d]*\.?[\d]*)\)\);/;
+const everything = argv._.includes('everything');
+const regEx = everything ? /[a-zA-Z_$][a-zA-Z0-9_$]\[?\d*?\]?\((\d+\.?[\d]*), *(\d+\.?[\d]*)/ : /add\( ?entities\.([a-zA-Z\d]+\[?\d*?\]?)\((\d+\.?[\d]*),?([\s]*[\d]*\.?[\d]*)/;
 
 function readMap(mapName: string) {
 	try {
