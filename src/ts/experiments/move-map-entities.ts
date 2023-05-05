@@ -5,7 +5,8 @@ import { REGION_SIZE } from '../common/constants';
 import { escapeRegExp } from '../lodash';
 
 const mapPath = `./src/ts/server/maps`;
-const regEx = /add\( ?entities\.([a-zA-Z\d]+)\((\d+\.?[\d]*),?([\s]*[\d]*\.?[\d]*)\)\);/;
+const everything = argv.everything; 
+const regEx = everything ? /[a-zA-Z_$][a-zA-Z0-9_$]*\((\d+\.?[\d]*), *(\d+\.?[\d]*)\)/ : /add\( ?entities\.([a-zA-Z\d]+)\((\d+\.?[\d]*),?([\s]*[\d]*\.?[\d]*)\)\);/;
 
 function readMap(mapName: string) {
 	try {
@@ -74,18 +75,41 @@ function main() {
 	for (let i = 0; i < lines.length; i++) {
 		const match = lines[i].match(regEx);
 		if (match) {
-			const entity = match[1];
-			let x = parseFloat(match[2]);
-			let y = parseFloat(match[3]);
-
-			if (isNaN(x) || isNaN(y)) {
-				continue;
+			let x = 0;
+			let y = 0;
+			if (everything) {
+				let x = parseFloat(match[1]);
+				let y = parseFloat(match[2]);
+	
+				if (isNaN(x) || isNaN(y)) {
+					continue;
+				}
+	
+				x += shiftX;
+				y += shiftY;
+				count++;
+				const a = lines[i];
+				lines[i] = lines[i].replace(match[1], x.toString());
+				lines[i] = lines[i].replace(match[2], y.toString());
+				if(a !== lines[i]) {
+					console.log(a);
+				}
+			} else {
+				const entity = match[1];
+				let x = parseFloat(match[2]);
+				let y = parseFloat(match[3]);
+	
+				if (isNaN(x) || isNaN(y)) {
+					continue;
+				}
+	
+				x += shiftX;
+				y += shiftY;
+				count++;
+				lines[i] = lines[i].replace(match[0],`add(entities.${entity}(${x}, ${y}));`);
+				
 			}
 
-			x += shiftX;
-			y += shiftY;
-			count++;
-			lines[i] = lines[i].replace(match[0],`add(entities.${entity}(${x}, ${y}));`);
 			if (outOfBounds < outOfBoundsWarnLimit + 1) {
 				if (x < 0 || y < 0) {
 					console.log(`Entity shifted out of bounds X:${x} Y:${y}`);
