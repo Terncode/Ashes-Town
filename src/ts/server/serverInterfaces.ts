@@ -137,7 +137,7 @@ export const enum MapEditedState {
 }
 
 export type MapIdPublic =	'main' | 'secondmap' | 'cave' | 'sewers' | 'shelter1' |
-							'stable' | 'saloon' | 'stable2' | 'stable3' | 'main2' | 'boatrentals' |
+							'stable' | 'saloon' | 'stable2' | 'stable3' | 'stable4' | 'boatrentals' |
 							'mischouseinterior1' | 'mischouseinterior2' | 'mischouseinterior3' | 'jail' | 'jailMap';
 export type MapIdTest = 'public-island' | 'public-house2' | 'public-house'
 export type MapIdParty = 'house' | 'house2' | 'island';

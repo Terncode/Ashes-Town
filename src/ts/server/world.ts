@@ -1189,7 +1189,7 @@ function findOrCreateMapInstance(world: World, id: MapId, instance: string) {
 			case 'stable3':
 				map = createStableMap(world);
 				break;
-			case 'main2':
+			case 'stable4':
 				map = createStableMap(world);
 				break;
 			case 'secondmap':
