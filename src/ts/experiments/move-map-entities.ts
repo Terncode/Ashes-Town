@@ -88,12 +88,8 @@ function main() {
 				x += shiftX;
 				y += shiftY;
 				count++;
-				const a = lines[i];
 				lines[i] = lines[i].replace(match[1], x.toString());
 				lines[i] = lines[i].replace(match[2], y.toString());
-				if(a !== lines[i]) {
-					console.log(a);
-				}
 			} else {
 				const entity = match[1];
 				let x = parseFloat(match[2]);
