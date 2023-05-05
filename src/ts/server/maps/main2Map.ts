@@ -1476,7 +1476,7 @@ function updateMainMapSeason(world: World, map: ServerMap, season: Season, holid
 
 export function createMain2Map(world: World): ServerMap {
 	const mapSize = 20;
-	const map = createServerMap('main', MapType.None, mapSize, mapSize, TileType.Grass);
+	const map = createServerMap('main2', MapType.None, mapSize, mapSize, TileType.Grass);
 
 	map.flags |= MapFlags.EdibleGrass | MapFlags.EditableEntitiesFire | MapFlags.EnableMelee;
 	map.tileChangeRange = 20;
