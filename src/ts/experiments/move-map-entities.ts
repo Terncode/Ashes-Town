@@ -80,30 +80,35 @@ function main() {
 			if (everything) {
 				let x = parseFloat(match[1]);
 				let y = parseFloat(match[2]);
-	
+
 				if (isNaN(x) || isNaN(y)) {
 					continue;
 				}
-	
+
 				x += shiftX;
 				y += shiftY;
 				count++;
-				lines[i] = lines[i].replace(match[1], x.toString());
-				lines[i] = lines[i].replace(match[2], y.toString());
+				const brackets = lines[i].match(/\(\d+\.?[\d]*, *\d+\.?[\d]*/);
+				if (brackets && brackets[0]) {
+					lines[i] = lines[i].replace(brackets[0], `(${x}, ${y}`);
+				} else {
+					lines[i] = lines[i].replace(match[1], x.toString());
+					lines[i] = lines[i].replace(match[2], y.toString());
+
+				}
 			} else {
 				const entity = match[1];
 				let x = parseFloat(match[2]);
 				let y = parseFloat(match[3]);
-	
+
 				if (isNaN(x) || isNaN(y)) {
 					continue;
 				}
-	
+
 				x += shiftX;
 				y += shiftY;
 				count++;
 				lines[i] = lines[i].replace(match[0],`add(entities.${entity}(${x}, ${y}));`);
-				
 			}
 
 			if (outOfBounds < outOfBoundsWarnLimit + 1) {
