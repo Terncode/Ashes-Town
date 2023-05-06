@@ -59,7 +59,7 @@ interface AIRefs {
 /*function createCookieTable(x: number, y: number) {
 	return entities.cookieTable(x, y + 0.5) as ServerEntity;
 }*/
-const newX = 64;
+const newX = 68;
 const newY = 114;
 
 const copperCapsPos = point(newX + 38.375, newY + 41.625);
