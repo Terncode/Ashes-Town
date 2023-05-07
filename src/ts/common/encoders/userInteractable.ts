@@ -1,10 +1,10 @@
 import { createBinaryReader, createBinaryWriter, getWriterBuffer, readUint16, readUint32, readUint8, writeUint16, writeUint32, writeUint8 } from 'ag-sockets/dist/browser';
 import { PlayerTradeDeal, PlayerTradeType, TradeDeal } from '../interfaces';
-import { OFFSET_UINT16, OFFSET_UINT32, OFFSET_UINT8 } from './encodeHelpers';
+import { BYTE_LEN_UINT16, BYTE_LEN_UINT32, BYTE_LEN_UINT8 } from './encodeHelpers';
 import { decodeItemPointers } from './interactableDecoder';
 import { encodeItemPointers } from './interactableEncoder';
 
-const TRADE_BUFFER_SIZE = OFFSET_UINT16 + OFFSET_UINT8;
+const TRADE_BUFFER_SIZE = BYTE_LEN_UINT16 + BYTE_LEN_UINT8;
 export function encodeTradeHash(price: number, sell: boolean) {
 	const writer = createBinaryWriter(TRADE_BUFFER_SIZE);
 	writeUint16(writer, price);
@@ -23,25 +23,25 @@ export function decodeTradeHash(buffer: Uint8Array): TradeDeal {
 export function encodePlayerDeal(data: PlayerTradeDeal) {
 	switch (data.type) {
 		case 'cancel': {
-			const writer = createBinaryWriter(OFFSET_UINT8);
+			const writer = createBinaryWriter(BYTE_LEN_UINT8);
 			writeUint8(writer, PlayerTradeType.Cancel);
 			return getWriterBuffer(writer);
 		}
 		case 'confirm': {
-			const writer = createBinaryWriter(OFFSET_UINT8 + OFFSET_UINT8 + OFFSET_UINT32);
+			const writer = createBinaryWriter(BYTE_LEN_UINT8 + BYTE_LEN_UINT8 + BYTE_LEN_UINT32);
 			writeUint8(writer, PlayerTradeType.Confirm);
 			writeUint8(writer, data.value ? 1 : 0);
 			writeUint32(writer, data.hash || 0);
 			return getWriterBuffer(writer);
 		}
 		case 'price': {
-			const writer = createBinaryWriter(OFFSET_UINT8 + OFFSET_UINT32);
+			const writer = createBinaryWriter(BYTE_LEN_UINT8 + BYTE_LEN_UINT32);
 			writeUint8(writer, PlayerTradeType.Price);
 			writeUint32(writer, data.value);
 			return getWriterBuffer(writer);
 		}
 		case 'inventory': {
-			const writer = createBinaryWriter(OFFSET_UINT8 + OFFSET_UINT8 + (data.value.length * (OFFSET_UINT8 * 3)));
+			const writer = createBinaryWriter(BYTE_LEN_UINT8 + BYTE_LEN_UINT8 + (data.value.length * (BYTE_LEN_UINT8 * 3)));
 			writeUint8(writer, PlayerTradeType.Inventory);
 			encodeItemPointers(writer, data.value);
 			return getWriterBuffer(writer);

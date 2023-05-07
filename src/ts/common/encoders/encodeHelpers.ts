@@ -1,3 +1,4 @@
+import { stringLengthInBytes } from 'ag-sockets/dist/utf8';
 /*
 binary cheat sheet
 
@@ -16,22 +17,40 @@ writeFloat64	8		00000000000(11).000000000000000000000000000000000000000000000000
 
 */
 
-export const OFFSET_INT8 = 1;
-export const OFFSET_UINT8 = 1;
+export const BYTE_LEN_INT8 = 1;
+export const BYTE_LEN_UINT8 = 1;
 
-export const OFFSET_INT16 = 2;
-export const OFFSET_UINT16 = 2;
+export const BYTE_LEN_INT16 = 2;
+export const BYTE_LEN_UINT16 = 2;
 
-export const OFFSET_INT32 = 4;
-export const OFFSET_UINT32 = 4;
+export const BYTE_LEN_INT32 = 4;
+export const BYTE_LEN_UINT32 = 4;
 
-export const OFFSET_FLOAT32 = 4;
-export const OFFSET_FLOAT64 = 8;
+export const BYTE_LEN_FLOAT32 = 4;
+export const BYTE_LEN_FLOAT64 = 8;
 
-export function getStringLenBytes(buffer: Uint8Array | null) {
-	if (!buffer) {
-		return OFFSET_INT8;
+
+export function getLength(value: number) {
+	if (value < -1 || value > 0x7ffffffe) throw new Error('Invalid length value');
+	value++;
+	if (value === 0 || (value & 0xffffff80) === 0) {
+		return BYTE_LEN_INT8;
+	} else if ((value & 0xffffc000) === 0) {
+		return BYTE_LEN_INT16;
+	} else if ((value & 0xffe00000) === 0) {
+		return BYTE_LEN_INT8 + BYTE_LEN_INT16;
+	} else if ((value & 0xf0000000) === 0) {
+		return BYTE_LEN_INT32;
+	} else {
+		return BYTE_LEN_INT8 + BYTE_LEN_INT32;
 	}
-	//          len
-	return (OFFSET_UINT8 + OFFSET_UINT32) + buffer.byteLength;
+}
+
+export function getStringLengthWithLength(value: string) {
+	const len = stringLengthInBytes(value);
+	return getLength(len) + len;
+}
+
+export function getBufferLengthWithLength(buffer?: ArrayBufferLike | null) {
+	return buffer ? getLength(buffer.byteLength) + buffer.byteLength : BYTE_LEN_UINT8;
 }
