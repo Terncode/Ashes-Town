@@ -1,8 +1,4 @@
 import { sample } from 'lodash';
-import {
-	createBinaryWriter, getWriterBuffer, resetWriter, resizeWriter, writeArrayHeader, writeUint8Array,
-	writeUint8
-} from 'ag-sockets';
 import { Controller, IClient } from '../serverInterfaces';
 import { World } from '../world';
 import { Character, Account } from '../db';
@@ -10,6 +6,7 @@ import { createClientAndPony } from '../playerUtils';
 import { ServerConfig } from '../../common/adminInterfaces';
 import { isErrorAlike, removeItem, times } from '../../common/utils';
 import { timingStart, timingEnd } from '../timing';
+import { createBinaryWriter, getWriterBuffer, resetWriter, resizeWriter, writeArrayHeader, writeUint8, writeUint8Array } from '../../common/binary/binaryWriter';
 
 interface Options {
 	count: number;

@@ -1,4 +1,4 @@
-import { createBinaryReader, readUint8, readUint16, BinaryReader } from 'ag-sockets';
+import { BinaryReader, createBinaryReader, readUint16, readUint8 } from '../binary/binaryReader';
 import { InventoryItem, InventoryObject } from '../interfaces';
 import { getInventoryItemByHash } from '../inventory';
 

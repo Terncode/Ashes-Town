@@ -8,7 +8,7 @@ import { times } from '../../common/utils';
 import { encryptInfo } from '../characterUtils';
 import { createCamera } from '../../common/camera';
 import { timingStart, timingEnd } from '../timing';
-import { createBinaryWriter } from 'ag-sockets';
+import { createBinaryWriter } from '../../common/binary/binaryWriter';
 
 export class TestController implements Controller {
 	private clients: IClient[] = [];

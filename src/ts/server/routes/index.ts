@@ -2,7 +2,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { compileFile } from 'pug';
 import { RequestHandler } from 'express';
-import { ClientOptions, Server, writeObject } from 'ag-sockets';
+import { ClientOptions, Server } from 'ag-sockets';
 import { OAuthProvider } from '../../common/interfaces';
 import { providers, OAuthProviderInfo } from '../oauth';
 import { config, version, description } from '../config';
@@ -10,6 +10,7 @@ import { TokenData } from '../serverInterfaces';
 import { logger } from '../logger';
 import { pathTo } from '../paths';
 import { writeBinary } from '../../common/binaryUtils';
+import { writeObject } from '../../common/binary/binaryWriter';
 
 interface RevFile {
 	name: string;

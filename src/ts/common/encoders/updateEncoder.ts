@@ -1,6 +1,3 @@
-import {
-	BinaryWriter, writeUint32, writeUint16, writeUint8, writeObject, writeUint8Array, writeLength
-} from 'ag-sockets/dist/browser';
 import { UpdateFlags, EntityPlayerState, Action, RoleState } from '../interfaces';
 import { writeBinary } from '../binaryUtils';
 import { ServerEntity, IClient, ServerRegion, KillableServerEntity } from '../../server/serverInterfaces';
@@ -9,6 +6,7 @@ import { getRegionTiles } from '../../server/serverRegion';
 import { writeCoordX, writeVelocity, writeCoordY } from './updateDecoder';
 import { getPlayerState, isHiddenBy } from '../../server/playerUtils';
 import { logger } from '../../server/logger';
+import { BinaryWriter, writeLength, writeObject, writeUint16, writeUint32, writeUint8, writeUint8Array } from '../binary/binaryWriter';
 
 function getOptionsOrUndefined(entity: ServerEntity) {
 	return (entity.options !== undefined && Object.keys(entity.options).length > 0) ? entity.options : undefined;

@@ -1,6 +1,7 @@
 import { toByteArray } from 'base64-js';
-import { ClientOptions, createBinaryReader, readObject } from 'ag-sockets/dist/browser';
+import { ClientOptions } from 'ag-sockets/dist/browser';
 import { OAuthProvider } from '../common/interfaces';
+import { createBinaryReader, readObject } from '../common/binary/binaryReader';
 
 /* istanbul ignore next */
 function attr(name: string): string | undefined {

@@ -1,4 +1,3 @@
-import { getWriterBuffer } from 'ag-sockets';
 import { compact } from 'lodash';
 import {
 	TileType, WorldState, Season, Holiday, WorldStateFlags, LeaveReason, NotificationFlags, UpdateFlags, Action, counterNow, Weather, WallType, Rect
@@ -71,6 +70,7 @@ import { WeatherController } from './controllers';
 import { saySystem } from './chat';
 import { lUpdateNotif1 } from '../common/localization/langCommon';
 import { stringifyInventory } from '../common/inventory';
+import { getWriterBuffer } from '../common/binary/binaryWriter';
 
 
 interface MapSwitch {

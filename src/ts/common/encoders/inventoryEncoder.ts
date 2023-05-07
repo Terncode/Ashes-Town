@@ -1,8 +1,7 @@
-import { BinaryWriter, createBinaryWriter, getWriterBuffer, writeUint16, writeUint8 } from 'ag-sockets/dist/browser';
-
+import { BYTE_LEN_UINT16, BYTE_LEN_UINT8 } from '../binary/binaryConstants';
+import { BinaryWriter, createBinaryWriter, getWriterBuffer, writeUint16, writeUint8 } from '../binary/binaryWriter';
 import { InventoryItem, InventoryObject } from '../interfaces';
 import { getInventoryItemById } from '../inventory';
-import { BYTE_LEN_UINT16, BYTE_LEN_UINT8 } from './encodeHelpers';
 
 export const BYTE_LEN_INV_ITEM = BYTE_LEN_UINT16 + BYTE_LEN_UINT8; /* hash damage */
 export function getItemsBufferSize(items: (InventoryItem | null)[]) {

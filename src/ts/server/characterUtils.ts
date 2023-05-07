@@ -1,5 +1,7 @@
 import { repeat } from 'lodash';
 import { toByteArray } from 'base64-js';
+import { PonyOptions, EntityState, UpdateFlags, PonyInfoNumber } from '../common/interfaces';
+import { ICharacter, IAccount, Character, queryCharacter, findAuth } from './db';
 import { isForbiddenName } from '../common/security';
 import { supporterData } from '../common/adminUtils';
 import { CharacterFlags, CharacterState, ServerConfig, CharacterStateFlags } from '../common/adminInterfaces';
@@ -20,7 +22,7 @@ import { encodeExpression } from '../common/encoders/expressionEncoder';
 import { EntityState, PonyOptions, UpdateFlags, PonyInfoNumber } from '../common/interfaces';
 import { IAccount, ICharacter, Character, queryCharacter, findAuth } from './db';
 import { FilterQuery } from 'mongoose';
-import { encodeString } from '../common/binaryUtils';
+import { encodeString } from '../common/binary/binaryUTF8';
 
 export const defaultCharacterState: CharacterState = { x: 0, y: 0 };
 

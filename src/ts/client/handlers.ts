@@ -1,5 +1,4 @@
 import { compact, escapeRegExp, repeat, random } from 'lodash';
-import { createBinaryReader, readUint8, readUint32, readUint16 } from 'ag-sockets/dist/browser';
 import {
 	Entity, Region, Pony, EntityState, PonyOptions, MessageType, isNonIgnorableMessage, EntityPlayerState,
 	EntityOrPonyOptions, isPublicMessage, FakeEntity, Action, WorldMap, DoAction, UpdateType, DecodedUpdate,
@@ -45,7 +44,8 @@ import { toScreenX, toScreenYWithZ } from '../common/positionUtils';
 import { rect } from '../common/rect';
 import { symGameMap, symGameSelected, symModelFriends, symPonyInfo, symPalettePonyInfo } from '../common/symbols';
 import { containsCyrillic } from '../common/stringUtils';
-import { decodeStringFromUint8Array } from '../common/binaryUtils';
+import { decodeStringFromUint8Array } from '../common/binary/binaryUTF8';
+import { createBinaryReader, readUint16, readUint32, readUint8 } from '../common/binary/binaryReader';
 
 function log(message: string) {
 	if (DEVELOPMENT && !TESTS) {
