@@ -1,5 +1,4 @@
 import { DEFINED_RANDOM_SEED3 } from '../generated/seededRandom';
-import { SeededMath } from '../server/seededMath';
 import { SAY_MAX_LENGTH, PLAYER_NAME_MAX_LENGTH } from './constants';
 import { foreignCharMap } from './forginCharaterMap';
 const lowercaseCharacters = 'abcdefghijklmnopqrstuvwxyz0123456789_';
@@ -314,9 +313,24 @@ function createCipher(seed: number, space: boolean) {
 	const chars = [
 		`ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/${space ? ' ' : ''}`.split(''),
 	];
-	const seededMath = new SeededMath(seed);
-	chars[1] = [...chars[0]].sort(() => seededMath.random() > 0.5 ? 1 : -1);
+	chars[1] = [...chars[0]];
 
+	let i = seed;
+	const nextSeed = () => {
+		i = (i + seed) % chars[0].length;
+		return i;
+	};
+	const moved = new Set<number>();
+	for (let i = 0; i < chars[1].length; i++) {
+		let move = (nextSeed() + i) % chars[1].length;
+		while (moved.has(move)) {
+			move = (move + 1) % chars[1].length;
+		}
+		const temp = chars[1][i];
+		chars[1][i] = chars[1][move];
+		chars[1][move] = temp;
+		moved.add(move);
+	}
 	const encodeDecodeChr = (encode: boolean) => {
 		const buffers = encode ? [chars[0], chars[1]] : [chars[1], chars[0]];
 		return (chr: string) => {
