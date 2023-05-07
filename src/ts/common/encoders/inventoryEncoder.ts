@@ -2,11 +2,11 @@ import { BinaryWriter, createBinaryWriter, getWriterBuffer, writeUint16, writeUi
 
 import { InventoryItem, InventoryObject } from '../interfaces';
 import { getInventoryItemById } from '../inventory';
-import { OFFSET_UINT8, OFFSET_UINT16 } from './encodeHelpers';
+import { BYTE_LEN_UINT16, BYTE_LEN_UINT8 } from './encodeHelpers';
 
-export const ITEM_OFFSET_SIZE = OFFSET_UINT16 + OFFSET_UINT8; /* hash damage */
+export const BYTE_LEN_INV_ITEM = BYTE_LEN_UINT16 + BYTE_LEN_UINT8; /* hash damage */
 export function getItemsBufferSize(items: (InventoryItem | null)[]) {
-	return (items.length * ITEM_OFFSET_SIZE) + OFFSET_UINT8 /* len */;
+	return (items.length * BYTE_LEN_INV_ITEM) + BYTE_LEN_UINT8 /* len */;
 }
 
 export function encodeInventory(inventory: InventoryObject) {
