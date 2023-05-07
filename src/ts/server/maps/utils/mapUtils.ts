@@ -712,7 +712,8 @@ export function cycleEntity(description: {
 		if (DEVELOPMENT) {
 			console.error('Cannot cycle between entity of the same type');
 		}
-		world.addEntity(description.entity.entity(description.entity.x, description.entity.y), map);
+		const entity = world.addEntity(description.entity.entity(description.entity.x, description.entity.y), map);
+		entity.doNotDeload = true;
 		return;
 	}
 	const getCurrentEntity = (delta: number) => {

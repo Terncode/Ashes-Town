@@ -4,7 +4,7 @@ import { Controller, ServerEntity, ServerMap } from '../serverInterfaces';
 import { World } from '../world';
 import { findClosestEntity, findEntities } from '../serverMap';
 import { timingEnd, timingStart } from '../timing';
-import { hasFlag, distanceXY } from '../../common/utils';
+import { hasFlag, distanceXY, removeItem } from '../../common/utils';
 import { moveRandomly, findClosest, moveTowards } from '../entityUtils';
 import { randomPosition } from './collectableController';
 
@@ -19,7 +19,9 @@ export class FlyingCritterController implements Controller {
 		if (this.spawnOnStart) {
 			for (let i = 0; i < this.limit; i++) {
 				const { x, y } = randomPosition(this.map);
-				this.entities.push(this.world.addEntity(this.critter(x, y), this.map));
+				const entity = this.world.addEntity(this.critter(x, y), this.map);
+				entity.deLoad = () => removeItem(this.entities, entity);
+				this.entities.push(entity);
 			}
 		}
 	}

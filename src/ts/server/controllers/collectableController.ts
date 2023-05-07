@@ -4,6 +4,7 @@ import { IClient, Controller, ServerEntity, ServerMap } from '../serverInterface
 import { World } from '../world';
 import { timingEnd, timingStart } from '../timing';
 import { canPlaceItem, canBePickedByPlayer, pushRemoveEntityToClient } from '../entityUtils';
+import { removeItem } from '../../common/utils';
 
 export function randomPosition(map: ServerMap) {
 	const x = Math.random() * map.width;
@@ -49,6 +50,7 @@ export class CollectableController implements Controller {
 		const { x, y } = this.position(map);
 		const ctor = sample(this.ctors)!;
 		const entity = ctor(x, y) as ServerEntity;
+		entity.deLoad = () => removeItem(this.items, entity);
 
 		if (!entity.interactRange) {
 			entity.interactRange = 1.5;

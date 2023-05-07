@@ -375,6 +375,8 @@ export interface ServerEntity extends Entity {
 
 	despawnTimeout?: NodeJS.Timeout;
 
+	deLoad?: () => void;
+	doNotDeload?: boolean;
 
 	// update
 	serverUpdate?: (delte: number, now: number) => void;

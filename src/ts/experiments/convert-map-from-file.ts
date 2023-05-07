@@ -4,7 +4,7 @@ import { escapeRegExp, flatten } from 'lodash';
 import { argv } from 'yargs';
 import { REGION_SIZE } from '../common/constants';
 import { camelCase } from '../lodash';
-import { SerializedMap } from '../server/mapSaving';
+import { deserializeMapEverything, SerializedMap } from '../server/serverMap';
 
 const lineBreak = 10;
 const mapPath = `./src/ts/server/maps`;
@@ -55,8 +55,8 @@ function getFileName() {
 
 function guessFileLocation(fileName: string) {
 	const fileNames: string[] = [fileName];
-	if (!fileName.endsWith('.json')) {
-		fileNames.push(`${fileName}.json`);
+	if (!fileName.endsWith('.atmap')) {
+		fileNames.push(`${fileName}.atmap`);
 	}
 	const guess = flatten(fileNames.map(fileName => [
 		`./${fileName}`,
@@ -89,9 +89,9 @@ function generateMapCode(data: SerializedMap) {
 
 	for (let i = 0; i < data.entities.length; i++) {
 		const entity = data.entities[i];
-		const { type, x, y } = entity;
+		const { typeName, x, y } = entity;
 
-		const reg = new RegExp(`exports\\.([a-zA-Z0-9_]+) = (${fnNames})\\(n?\\(?'${escapeRegExp(type)}'\\)`);
+		const reg = new RegExp(`exports\\.([a-zA-Z0-9_]+) = (${fnNames})\\(n?\\(?'${escapeRegExp(typeName)}'\\)`);
 		const match =  entitiesRaw.match(reg);
 
 		if (match) {
@@ -122,8 +122,8 @@ function generateMapCode(data: SerializedMap) {
 		addLine('');
 		for (let i = 0; i < unableToFind.length; i++) {
 			const entity = unableToFind[i];
-			const { type, x, y} = entity;
-			addLine(`tryAdd('${type}', ${x}, ${y});`);
+			const { typeName, x, y} = entity;
+			addLine(`tryAdd('${typeName}', ${x}, ${y});`);
 
 			if (i % lineBreak === 0) {
 				addLine(`// Added: ${added + i} / ${total}`);
@@ -138,22 +138,13 @@ function generateMapCode(data: SerializedMap) {
 }
 
 function generateTile(data: SerializedMap) {
-	const tilesData = [];
 	const buffer = [];
-	const { width, height } = data;
 
-	for (let y = 0; y < height; y++) {
-		for (let x = 0; x < width; x++) {
-			const tile = data.tiles.find(e => e.x === x && e.y === y);
-			tilesData.push(tile ? tile.type : 0);
-		}
-	}
-
-	for (let i = 0; i < tilesData.length; i++) {
-		const tile = tilesData[i];
+	for (let i = 0; i < data.tiles.length; i++) {
+		const tile = data.tiles[i];
 		let count = 1;
 
-		while (tilesData.length > (i + 1) && tilesData[i + 1] === tile && count < 255) {
+		while (data.tiles.length > (i + 1) && data.tiles[i + 1] === tile && count < 255) {
 			count++;
 			i++;
 		}
@@ -176,10 +167,9 @@ function main() {
 		process.exit(1);
 	}
 
-	const content = fs.readFileSync(fileLocation, 'utf-8');
-	const data = JSON.parse(content) as SerializedMap;
+	const data = deserializeMapEverything(new Uint8Array(fs.readFileSync(fileLocation))) ;
 	const suffix = '.ts';
-	let mapName = data.id ? data.id : 'mainMap';
+	let mapName = data.mapName ? data.mapName : 'mainMap';
 
 	const dir = fs.readdirSync(mapPath);
 	const fixName = (name: string) => name.toLowerCase().endsWith('map') ? name : `${name}Map`;

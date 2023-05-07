@@ -27,7 +27,7 @@ import { saySystem, sayToAll, sayToClientTest } from '../chat';
 import { MINUTE, SECOND } from '../../common/constants';
 import { setEntityName, updateEntityOptions, setEntityAnimation, updateEntityState, updateEntityVelocity, pushUpdateEntity, pushUpdateEntityToClient } from '../entityUtils';
 import { toWorldX } from '../../common/positionUtils';
-import { deserializeTiles } from '../../common/compress';
+import { deserializeTilesFromString } from '../../common/compress';
 import * as ctrl from '../controllers';
 import { getCapsCounterClient, spawnGhoul } from '../serverUtils';
 import { createSpeechDialogue } from '../dialogues';
@@ -57,7 +57,7 @@ import { ChaserBehavior } from '../npc/npcUtils/deadlyChaseNPCCore';
 import { createRewardWithGifts } from '../npc/npcUtils/giftReward';
 
 const copyMainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'copy3.json'), 'utf8'));
-const mainMapTiles = deserializeTiles(copyMainMapData.tiles);
+const mainMapTiles = deserializeTilesFromString(copyMainMapData.tiles);
 
 const giveMethod = DEVELOPMENT || BETA ? giveBypassTrade : give;
 function createCookieTable(x: number, y: number) {

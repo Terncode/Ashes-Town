@@ -139,13 +139,16 @@ export function decompressTiles(data: Uint8Array): Uint8Array {
 	return result;
 }
 
-export function deserializeTiles(tiles: string) {
-	const decodedTiles = toByteArray(tiles);
+export function deserializeTilesFromString(tiles: string) {
+	return deserializeTiles(toByteArray(tiles));
+}
+
+export function deserializeTiles(buffer: Uint8Array) {
 	const result: number[] = [];
 
-	for (let i = 0; i < decodedTiles.length; i += 2) {
-		let count = decodedTiles[i];
-		const tile = decodedTiles[i + 1];
+	for (let i = 0; i < buffer.length; i += 2) {
+		let count = buffer[i];
+		const tile = buffer[i + 1];
 
 		while (count > 0) {
 			result.push(tile);

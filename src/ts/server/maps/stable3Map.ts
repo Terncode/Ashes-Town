@@ -9,7 +9,7 @@ import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 //import { placeInColumn, placeInRow } from '../mapBuildings';
 import * as ctrl from '../controllers';
-import { deserializeTiles } from '../../common/compress';
+import { deserializeTilesFromString } from '../../common/compress';
 import { setEntityAnimation, } from '../entityUtils';
 import { stableDoorAlarmAnimation, stableDoorAnimation } from '../../common/entities';
 import { teleportTo } from '../playerUtils';
@@ -22,7 +22,7 @@ import { empty } from '../../common/utils';
 //import { stableDoorAlarmAnimation } from '../../common/entities';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable3.json'), 'utf8'));
-upscaleTiles(8, 12, deserializeTiles(mapData.tiles), TileType.Grate);
+upscaleTiles(8, 12, deserializeTilesFromString(mapData.tiles), TileType.Grate);
 
 export function createStable3Map(world: World): ServerMap {
 	const map = createServerMap('stable3', MapType.Stable, 14, 15, TileType.None);

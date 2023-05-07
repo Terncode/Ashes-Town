@@ -16,6 +16,7 @@ export class LightController implements Controller {
 		for (const region of this.map.regions) {
 			for (const entity of region.entities) {
 				if (hasFlag(entity.flags, EntityFlags.OnOff)) {
+					entity.deLoad = () => removeItem(this.lights, entity);
 					this.lights.push(entity);
 				}
 			}

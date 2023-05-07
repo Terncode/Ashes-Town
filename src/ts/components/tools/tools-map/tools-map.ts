@@ -10,7 +10,7 @@ import {
 import { drawCanvas } from '../../../graphics/contextSpriteBatch';
 import { paletteSpriteSheet } from '../../../generated/sprites';
 import { createRegion } from '../../../common/region';
-import { deserializeTiles } from '../../../common/compress';
+import { deserializeTilesFromString } from '../../../common/compress';
 import { createTileSets, getTile } from '../../../common/tileUtils';
 import { createCamera } from '../../../common/camera';
 import { mockPaletteManager } from '../../../common/ponyInfo';
@@ -87,7 +87,7 @@ export class ToolsMap implements OnInit {
 			const { type, defaultTile } = map;
 
 			this.map = createWorldMap({ type, flags: MapFlags.None, defaultTile, regionsX, regionsY, tileChangeRange: 0 });
-			const tiles = deserializeTiles(map.tiles!);
+			const tiles = deserializeTilesFromString(map.tiles!);
 
 			for (let y = 0, i = 0; y < regionsX; y++) {
 				for (let x = 0; x < regionsY; x++ , i++) {
