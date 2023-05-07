@@ -1,6 +1,5 @@
 import { repeat } from 'lodash';
 import { toByteArray } from 'base64-js';
-import { encodeString } from 'ag-sockets/dist/utf8';
 import { PonyOptions, EntityState, UpdateFlags, PonyInfoNumber } from '../common/interfaces';
 import { ICharacter, IAccount, Character, queryCharacter } from './db';
 import { isForbiddenName } from '../common/security';
@@ -21,6 +20,7 @@ import { isPonyFlying, isDrunk, isDrunkSittingState, isDrunkStandingState, setPo
 import { createCharacterState, updateClientCharacter, setDrunkAndState, addMintAltEffect, getHoldItemName } from './playerUtils';
 import { encodeExpression } from '../common/encoders/expressionEncoder';
 import { FilterQuery } from 'mongoose';
+import { encodeString } from '../common/binary/binaryUTF8';
 
 export const defaultCharacterState: CharacterState = { x: 0, y: 0 };
 

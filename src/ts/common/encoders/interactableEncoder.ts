@@ -1,10 +1,12 @@
-import { BinaryWriter, createBinaryWriter, getWriterBuffer, writeBoolean, writeUint16, writeUint32, writeUint8, writeUint8Array } from 'ag-sockets';
-import { encodeString } from 'ag-sockets/dist/utf8';
+import { BYTE_LEN_UINT8, BYTE_LEN_UINT32, BYTE_LEN_UINT16 } from '../binary/binaryConstants';
+import { getBufferLengthWithLength } from '../binary/binaryLength';
+import { encodeString } from '../binary/binaryUTF8';
+import { BinaryWriter, createBinaryWriter, getWriterBuffer, writeBoolean, writeUint16,
+	writeUint32, writeUint8, writeUint8Array } from '../binary/binaryWriter';
 import {
 	DetailedTrade, IntractableInterface, IntractableInterfaceType, PickableIntractableInterface,
 	TradeIntractableInterface, PlayerTradeIntractableInterface, WarpIntractableInterface, WarpPoint,
 	PlayerTrade, ItemPointerSlot } from '../interfaces';
-import { BYTE_LEN_UINT16, BYTE_LEN_UINT32, BYTE_LEN_UINT8, getBufferLengthWithLength } from './encodeHelpers';
 import { encodeItems, BYTE_LEN_INV_ITEM } from './inventoryEncoder';
 
 function closeInteraction() {

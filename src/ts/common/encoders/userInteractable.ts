@@ -1,6 +1,7 @@
-import { createBinaryReader, createBinaryWriter, getWriterBuffer, readUint16, readUint32, readUint8, writeUint16, writeUint32, writeUint8 } from 'ag-sockets/dist/browser';
+import { BYTE_LEN_UINT16, BYTE_LEN_UINT8, BYTE_LEN_UINT32 } from '../binary/binaryConstants';
+import { createBinaryReader, readUint16, readUint32, readUint8 } from '../binary/binaryReader';
+import { createBinaryWriter, getWriterBuffer, writeUint16, writeUint32, writeUint8 } from '../binary/binaryWriter';
 import { PlayerTradeDeal, PlayerTradeType, TradeDeal } from '../interfaces';
-import { BYTE_LEN_UINT16, BYTE_LEN_UINT32, BYTE_LEN_UINT8 } from './encodeHelpers';
 import { decodeItemPointers } from './interactableDecoder';
 import { encodeItemPointers } from './interactableEncoder';
 

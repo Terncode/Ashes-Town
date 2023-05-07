@@ -1,10 +1,9 @@
-import {
-	BinaryWriter, BinaryReader, writeInt16, readInt16, createBinaryReader, readUint16, readLength,
-	readUint32, readUint8, readObject, readUint8Array
-} from 'ag-sockets/dist/browser';
-import { decodeString } from 'ag-sockets/dist/utf8';
 import { DecodedUpdate, DecodedRegionUpdate, TileUpdate, UpdateFlags } from '../interfaces';
 import { tileWidth, tileHeight, MAX_VELOCITY } from '../constants';
+import { BinaryWriter, writeInt16 } from '../binary/binaryWriter';
+import { BinaryReader, createBinaryReader, readInt16, readLength, readObject,
+	readUint16, readUint32, readUint8, readUint8Array } from '../binary/binaryReader';
+import { decodeStringFromUint8Array } from '../binary/binaryUTF8';
 
 export function writeVelocity(writer: BinaryWriter, value: number) {
 	if (value >= MAX_VELOCITY || value <= -MAX_VELOCITY) {
@@ -141,7 +140,7 @@ export function readOneUpdate(reader: BinaryReader): DecodedUpdate | undefined {
 	}
 
 	if ((flags & UpdateFlags.Name) !== 0) {
-		update.name = decodeString(readUint8Array(reader)) || undefined;
+		update.name = decodeStringFromUint8Array(readUint8Array(reader)) || undefined;
 		update.filterName = (flags & UpdateFlags.NameBad) !== 0;
 	}
 

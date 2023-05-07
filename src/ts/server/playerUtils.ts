@@ -1,5 +1,4 @@
 import { sample } from 'lodash';
-import { createBinaryWriter, resetWriter } from 'ag-sockets';
 import { IClient, ServerEntity, Reporter, TokenData, ServerMap, HistoryAction, HealthHandler } from './serverInterfaces';
 import { IAccount, ICharacter, UpdateAccount, IOriginInfo, findFriendIds } from './db';
 import * as entities from '../common/entities';
@@ -52,6 +51,7 @@ import { removeFromRegion } from './regionUtils';
 import { holdToy, unholdToy } from './toysServer';
 import { hasToyUnlocked2, Toy, toys, unlockToy2 } from '../common/toys';
 import { SelfCleaningSet } from '../common/utilClasses';
+import { createBinaryWriter, resetWriter } from '../common/binary/binaryWriter';
 
 export function isMutedOrShadowed(client: IClient) {
 	return client.shadowed || isMuted(client.account);

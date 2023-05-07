@@ -1,4 +1,4 @@
-import { BinaryWriter, getWriterBuffer, createBinaryWriter, resizeWriter } from 'ag-sockets/dist/browser';
+import { BinaryWriter, createBinaryWriter, getWriterBuffer, resizeWriter } from './binary/binaryWriter';
 import { isErrorAlike } from './utils';
 
 export function writeBinary(write: (writer: BinaryWriter) => void): Uint8Array {

@@ -1,5 +1,5 @@
-import { BinaryReader, createBinaryReader, readUint16, readUint32, readUint8, readUint8Array } from 'ag-sockets';
-import { decodeString } from 'ag-sockets/dist/utf8';
+import { BinaryReader, createBinaryReader, readUint16, readUint32, readUint8, readUint8Array } from '../binary/binaryReader';
+import { decodeStringFromUint8Array } from '../binary/binaryUTF8';
 import {
 	DetailedTrade, IntractableInterface, IntractableInterfaceType, ItemPointerSlot, PickableIntractableInterface,
 	PlayerTrade, PlayerTradeIntractableInterface, TradeIntractableInterface, WarpIntractableInterface, WarpPoint
@@ -38,7 +38,7 @@ export function decodePickable(reader: BinaryReader): PickableIntractableInterfa
 	for (let i = 0; i < itemsLen; i++) {
 		items.push(readUint32(reader));
 	}
-	const message = decodeString(readUint8Array(reader)) || '';
+	const message = decodeStringFromUint8Array(readUint8Array(reader)) || '';
 	return {
 		type: 'pickable',
 		data: { id, items, message }
@@ -52,7 +52,7 @@ function decodeTrade(reader: BinaryReader): TradeIntractableInterface {
 	for (let i = 0; i < len; i++) {
 		trades.push(decodeDetailedTrade(reader));
 	}
-	const message = decodeString(readUint8Array(reader)) || '';
+	const message = decodeStringFromUint8Array(readUint8Array(reader)) || '';
 	return {
 		type:'trade',
 		data: { id, trades, message }
@@ -66,7 +66,7 @@ function decodeDetailedTrade(reader: BinaryReader): DetailedTrade {
 	const sellPrice = readUint16(reader);
 	const entity = readUint32(reader);
 	const have = readUint8(reader);
-	const name = decodeString(readUint8Array(reader)) || undefined;
+	const name = decodeStringFromUint8Array(readUint8Array(reader)) || undefined;
 	return {
 		id,type,
 		buyPrice: buyPrice || undefined,
@@ -84,7 +84,7 @@ function decodeWarp(reader: BinaryReader): WarpIntractableInterface {
 	for (let i = 0; i < len; i++) {
 		warps.push(decodeWarpPoint(reader));
 	}
-	const name = decodeString(readUint8Array(reader)) || '';
+	const name = decodeStringFromUint8Array(readUint8Array(reader)) || '';
 	return {
 		type:'warp',
 		data: { id, name, warps	}
@@ -94,8 +94,8 @@ function decodeWarp(reader: BinaryReader): WarpIntractableInterface {
 function decodeWarpPoint(reader: BinaryReader): WarpPoint {
 	const id = readUint8(reader);
 	const selected = !!readUint8(reader);
-	const name = decodeString(readUint8Array(reader)) || '';
-	const disabled = decodeString(readUint8Array(reader)) || undefined;
+	const name = decodeStringFromUint8Array(readUint8Array(reader)) || '';
+	const disabled = decodeStringFromUint8Array(readUint8Array(reader)) || undefined;
 	return { id, name, selected, disabled };
 }
 
@@ -105,8 +105,8 @@ function decodePlayerTrade(reader: BinaryReader): PlayerTradeIntractableInterfac
 	const invalid = !!readUint8(reader);
 	const pointers = decodeItemPointers(reader);
 
-	const name = decodeString(readUint8Array(reader)) || '';
-	const message = decodeString(readUint8Array(reader)) || undefined;
+	const name = decodeStringFromUint8Array(readUint8Array(reader)) || '';
+	const message = decodeStringFromUint8Array(readUint8Array(reader)) || undefined;
 
 	return {
 		type: 'playerTrade',

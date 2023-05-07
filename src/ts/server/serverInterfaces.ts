@@ -1,4 +1,4 @@
-import { ClientExtensions, BinaryWriter } from 'ag-sockets';
+import { ClientExtensions } from 'ag-sockets';
 
 import {
 	Entity, ServerFlags, AccountSettings, NotificationFlags, Expression, Camera, SayData, Region, TileUpdate,
@@ -11,6 +11,7 @@ import { MapUndo } from './playerUtils';
 import { World } from './world';
 import { DefinedLocalization, Language } from '../common/localization';
 import { ClientActionsTemplate } from '../common/clientActionsTemplate';
+import { BinaryWriter } from '../common/binary/binaryWriter';
 
 export interface EntityUpdate {
 	entity: Entity;
