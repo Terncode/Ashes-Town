@@ -1,3 +1,5 @@
+import { DEFINED_RANDOM_SEED3 } from '../generated/seededRandom';
+import { SeededMath } from '../server/seededMath';
 import { SAY_MAX_LENGTH, PLAYER_NAME_MAX_LENGTH } from './constants';
 import { foreignCharMap } from './forginCharaterMap';
 const lowercaseCharacters = 'abcdefghijklmnopqrstuvwxyz0123456789_';
@@ -307,3 +309,27 @@ function isMultipleMatch(message: string, last: string): boolean {
 		return false;
 	}
 }
+
+function createCipher(seed: number, space: boolean) {
+	const chars = [
+		`ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/${space ? ' ' : ''}`.split(''),
+	];
+	const seededMath = new SeededMath(seed);
+	chars[1] = [...chars[0]].sort(() => seededMath.random() > 0.5 ? 1 : -1);
+
+	const encodeDecodeChr = (encode: boolean) => {
+		const buffers = encode ? [chars[0], chars[1]] : [chars[1], chars[0]];
+		return (chr: string) => {
+			const i = buffers[0].indexOf(chr) ;
+			return i === -1 ? chr : buffers[1][i];
+		};
+	};
+	const encodeString = (chr: string) => chr.split('').map(encodeDecodeChr(true)).join('');
+	const decodeString = (chr: string) => chr.split('').map(encodeDecodeChr(false)).join('');
+	return [encodeString, decodeString];
+
+}
+const cipher = createCipher(DEFINED_RANDOM_SEED3, false);
+
+export const cipherString = cipher[0];
+export const decipherString = cipher[1];

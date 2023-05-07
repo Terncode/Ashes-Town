@@ -1,7 +1,7 @@
 import { sort } from 'timsort';
 import {
 	Entity, EntityState, BodyAnimation, Point, EntityFlags, IMap, Pony, Says, EntityPlayerState,
-	WorldMap, TileType, PonyInfoBase, SpriteSetBase, BodyAnimationFrame, HeadAnimationFrame
+	WorldMap, TileType, PonyInfoBase, SpriteSetBase, BodyAnimationFrame, HeadAnimationFrame, PonyObject
 } from './interfaces';
 import { hasFlag, distance, pushUniq, setFlag, includes, clamp, removeItemFast } from './utils';
 import { stand, sit, lie, fly, flyBug, swim, drunk, drunkSit, defaultBodyFrame, defaultHeadAnimation, defaultHeadFrame } from './ponyAnimations';
@@ -21,6 +21,7 @@ import { isEntityInBounds } from './bounds';
 import { getTile } from './tileUtils';
 import { trotting, walking, flying, hovering } from './ponyStates';
 import * as offsets from '../common/offsets';
+import { decipherString, cipherString } from './stringUtils';
 
 export function releasePalettePonyInfo(pony: Pony) {
 	if (pony[symPalettePonyInfo] !== undefined) {
@@ -399,3 +400,26 @@ export function getHeadY(frame: BodyAnimationFrame, headFrame: HeadAnimationFram
 export function getPonyAnimationFrame<T>({ frames }: { frames: T[] }, frame: number, defaultFrame: T): T {
 	return frames.length > 0 ? frames[Math.max(0, frame) % frames.length] : defaultFrame;
 }
+
+// Mutates object
+export function cipherPonyObject(ponyObject: PonyObject) {
+	ponyObject.info = cipherString(ponyObject.info);
+	return ponyObject;
+}
+
+// Mutates object
+export function cipherPonyObjects(ponyObject: PonyObject[]) {
+	return ponyObject.map(o => cipherPonyObject(o));
+}
+
+// Mutates object
+export function decipherPonyObject(ponyObject: PonyObject) {
+	ponyObject.info = decipherString(ponyObject.info);
+	return ponyObject;
+}
+
+// Mutates object
+export function decipherPonyObjects(ponyObject: PonyObject[]) {
+	return ponyObject.map(o => decipherPonyObject(o));
+}
+
