@@ -13,7 +13,7 @@ import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { lUnauthorizedApp } from '../localization/langMisc';
 import { isMod } from '../../common/accountUtils';
-
+import { cipherPonyObjects } from '../../common/entityUtils';
 
 // TODO: Move to config
 const blockApps: string[] = [
@@ -107,10 +107,12 @@ export default function (server: ServerConfig, settings: Settings) {
 			handleJSON(server, req, res, null);
 		} else if (includes(showAlertOnApps, requestedWith) || !userAgent || /^[0-9]+connection$/.test(userAgent) || userAgent === 'random' ) {
 			handleAccountRequest(req, account, userAgent, browserId).then(accountData => {
-				if ((accountData as { limit: boolean }).limit !== undefined) {
+				if ('limit' in accountData && accountData.limit) {
 					handleJSON(server, req, res, accountData);
 				} else {
 					const data = accountData as AccountData;
+
+					data.ponies = data.ponies ? cipherPonyObjects(data.ponies) : data.ponies;
 					const language = parseLanguage(req.header('accept-language'));
 					const definedLocalization = new DefinedLocalization(language);
 					data.warningAlert = definedLocalization.get(lUnauthorizedApp);
@@ -118,7 +120,12 @@ export default function (server: ServerConfig, settings: Settings) {
 				handleJSON(server, req, res, accountData);
 			});
 		} else {
-			handleJSON(server, req, res, handleAccountRequest(req, account, userAgent, browserId));
+			handleAccountRequest(req, account, userAgent, browserId).then(accountData => {
+				if (!('limit' in accountData)) {
+					accountData.ponies = accountData.ponies ? cipherPonyObjects(accountData.ponies) : accountData.ponies;
+				}
+				handleJSON(server, req, res, accountData);
+			});
 		}
 	});
 	if ((BETA || EXPERIMENTAL)) {

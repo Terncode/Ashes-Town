@@ -19,7 +19,7 @@ import {
 	toSocialSiteInfo, isStandalone
 } from '../../client/clientUtils';
 import { ErrorReporter } from './errorReporter';
-import { cleanName, randomString, validatePonyName } from '../../common/stringUtils';
+import { cleanName, decipherString, randomString, validatePonyName } from '../../common/stringUtils';
 import { StorageService } from './storageService';
 import { decompressPonyString, compressPonyString, decodePonyInfo } from '../../common/compressPony';
 import { SECOND, PLAYER_DESC_MAX_LENGTH, NEW_ACCOUNT_PONY_NAME } from '../../common/constants';
@@ -30,6 +30,7 @@ import { Changelog } from '../../generated/changelog/changelog';
 import { symModelFriends, symPonyInfo, symModelSavePony } from '../../common/symbols';
 import { GameService } from './gameService';
 import { PonyTownGame } from '../../client/game';
+import { decipherPonyObjects } from '../../common/entityUtils';
 
 
 export interface Friend extends FriendData {
@@ -186,6 +187,10 @@ export class Model {
 					definedLocalization.setLang(this.account.settings.language);
 				}
 				this.sites = [noneSite, ...(account.sites || []).map(toSocialSiteInfo)];
+				if (this.account.ponies) {
+					this.account.ponies = decipherPonyObjects(this.account.ponies);
+				}
+
 				this.ponies = account.ponies ? account.ponies.sort(comparePonies) : [];
 				this[symModelFriends] = undefined;
 
@@ -234,7 +239,7 @@ export class Model {
 					online: false,
 					entityId: 0,
 					crc: 0,
-					[symPonyInfo]: f.pony && decodePonyInfo(f.pony, mockPaletteManager) || undefined,
+					[symPonyInfo]: f.pony && decodePonyInfo(decipherString(f.pony), mockPaletteManager) || undefined,
 					actualName: '',
 				})).sort(compareFriends);
 				for (const friend of this[symModelFriends]!) {
@@ -496,6 +501,7 @@ export class Model {
 			.then(ponies => {
 				if (this.account) {
 					this.account.ponies = ponies || [];
+					decipherPonyObjects(this.account.ponies);
 					this.ponies = this.account.ponies.sort(comparePonies);
 				}
 			});

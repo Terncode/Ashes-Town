@@ -6,6 +6,7 @@ import {
 import { findAccountSafe, findAuth, findAllCharacters, countAllVisibleAuths, IAccount, removeHide } from '../db';
 import { logSystem } from '../logger';
 import { Settings, ServerConfig } from '../../common/adminInterfaces';
+import { cipherString } from '../../common/stringUtils';
 
 export default function (server: ServerConfig, settings: Settings) {
 	const validAccount = createValidAccount(server);
@@ -18,7 +19,13 @@ export default function (server: ServerConfig, settings: Settings) {
 	const removeSite = createRemoveSite(findAuth, countAllVisibleAuths, logSystem);
 
 	app.post('/account-characters', offline, hash, validAccount, limit(60, 60), wrap(server, req =>
-		getAccountCharacters(req.user as IAccount)));
+		getAccountCharacters(req.user as IAccount).then(arrayOfData => {
+			arrayOfData.forEach(data => {
+				if (data)
+					data.info = cipherString(data.info);
+				return data;
+			});
+		})));
 	app.post('/account-update', offline, hash, validAccount, limit(60, 60), wrap(server, req =>
 		updateAccount(req.user as IAccount, req.body.account)));
 	app.post('/account-settings', offline, hash, validAccount, limit(60, 60), wrap(server, req =>
@@ -30,7 +37,14 @@ export default function (server: ServerConfig, settings: Settings) {
 	app.post('/get-hides', offline, hash, validAccount, limit(60, 60), wrap(server, req =>
 		getHides(req.user as IAccount, req.body.page || 0)));
 	app.post('/get-friends', offline, hash, validAccount, limit(120, 60), wrap(server, req =>
-		getFriends(req.user as IAccount)));
+		getFriends(req.user as IAccount).then(friends => {
+			friends.forEach(f => {
+				if (f && f.pony)
+					f.pony = cipherString(f.pony);
+			});
+			return friends;
+		}
+		)));
 
 	return app;
 }
