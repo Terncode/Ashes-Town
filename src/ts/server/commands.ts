@@ -22,7 +22,7 @@ import {
 	togglePlayerDrunk, eatHeldItem, isDrink, isEatable, killPlayer, clearEffects, createHealthHandler
 } from './playerUtils';
 import { ServerLiveSettings, GameServerSettings } from '../common/adminInterfaces';
-import { isCommand, processCommand, clamp, flatten, includes, randomPoint, parseSeason, parseHoliday, removeItem, isErrorAlike, delay } from '../common/utils';
+import { isCommand, processCommand, clamp, flatten, includes, randomPoint, parseSeason, parseHoliday, removeItem, isErrorAlike, delay, createFSSafeName } from '../common/utils';
 import { createNotifyUpdate, createShutdownServer } from './api/internal';
 import { logger } from './logger';
 import { pathTo } from './paths';
@@ -30,12 +30,12 @@ import { sayTo, sayToEveryone, sayToOthers, sayToAll, saySystem } from './chat';
 import { resetTiles } from './serverRegion';
 import {
 	findEntities, loadMapFromFile, saveMapToFile, saveEntitiesToFile, getSizeOfMap,
-	saveMapToFileBinaryAlt, saveRegionCollider, saveMap, loadMap, isPrivateMap, getWallsCount, setMapLimits
+	saveMapToFileBinaryAlt, saveRegionCollider, saveMap, loadMap, isPrivateMap, getWallsCount, setMapLimits, saveMapInStore, loadMapFromStore, clearMap
 } from './serverMap';
 import { tileWidth, tileHeight, MAX_DRUNK, MAX_GHOSTING, MAX_HEALTH, SupporterTier, } from '../common/constants';
 import { PartyService } from './services/party';
 import { swapCharacter } from './characterUtils';
-import { readFileAsync, writeFile, writeFileAsync } from 'fs';
+import { writeFileAsync } from 'fs';
 import { Account } from './db';
 import { defaultHouseSave, emptyHouseSave, removeToolbox, restoreToolbox } from './maps/houseMap';
 // import { removeCampfire } from './mapUtils';
@@ -45,7 +45,6 @@ import { updateEntityOptions } from './entityUtils';
 import { inventoryStoreHoldableItem } from './inventoryServerUtils';
 import { inventoryItems, sortInventory } from '../common/inventory';
 import { InventoriesHandler } from './inventoriesHandler';
-import { clearMap, deserializeMap, SerializedMap, serializeMap, serializeMapIgnore } from './mapSaving';
 import { hasToyUnlocked, toys, toysCount} from '../common/toys';
 import { getCollectedToysCount } from './toysServer';
 import { getRegionGlobal } from '../common/region';
@@ -940,40 +939,63 @@ export function createCommands(world: World): Command[] {
 				saySystem(client, `nothing to unfreeze!`);
 			}
 		}),
-		(EXPERIMENTAL || DEVELOPMENT) && command(['experimental.savemap', 'exa'], '/experimental.savemap - saves maps that you are currently on', 'superadmin', async  (_, client, message) => {
-			const data = serializeMap(client.map);
-			const file = `${message || Date.now()}.json`;
-			writeFile(pathTo('store', file), JSON.stringify(data), 'utf8', err => {
-				if (err) {
-					saySystem(client, `An error has occured ${err.message}`);
-					console.error(err);
-				} else {
-					saySystem(client, `Saved to file "${file}"`);
-
-				}
-			});
+		(BETA || DEVELOPMENT) && command(['admin.savemap', 'exa'], '/admin.savemap - saves maps that you are currently on', 'admin', async  (_, client, message) => {
+			const everything = message.includes('--everything');
+			const mapName = message.replace(/--everything/, '').trim();
+			const mapLocation = await saveMapInStore(client.map, everything, createFSSafeName(mapName));
+			saySystem(client, `Saved as "${mapLocation}"`);
 		}),
-		(EXPERIMENTAL || DEVELOPMENT) && command(['experimental.loadmap', 'exd'], '/exd or /experimental.loadmap <id.json> OR /exd - loads saved map', 'admin', async  ( { world }, client, message) => {
-			if (!message) {
-				return saySystem(client, 'Please provide file');
+		(BETA || DEVELOPMENT) && command(['admin.loadmap', 'exd'], '/exd or /admin.loadmap <id.atmap> - loads saved map', 'admin', async  ({ world }, client, message) => {
+			const file = createFSSafeName(message);
+			if (!file) {
+				return 	saySystem(client, `Invalid map name`);
 			}
 			try {
-				const file = await readFileAsync(pathTo('store', message), 'utf8');
-				const data: any = JSON.parse(file) as SerializedMap;
-				const map = client.map;
-				if (data.id !== map.id)
-					throw new Error(`This map save is for map "${data.id}"`);
-
-				deserializeMap(world, client.map, data);
-			} catch (error) {
-				if (isErrorAlike(error)) {
-					saySystem(client, error.message);
+				const loaded = await loadMapFromStore(world, client.map, file, true);
+				if (loaded) {
+					if (loaded.failed) {
+						saySystem(client, `Loaded map "${loaded.mapName}" successful: ${loaded.loaded} failed: ${loaded.failed}`);
+					} else {
+						saySystem(client, `Loaded map "${loaded.mapName}"`);
+					}
+				} else {
+					saySystem(client, `Map not found`);
 				}
+			} catch (err) {
+				if (isErrorAlike(err)) {
+					saySystem(client, `Error occured while trying to read: ${err.message}`);
+				} else {
+					console.log(err);
+					saySystem(client, `An error occured during read`);
+				}
+				return;
 			}
 		}),
-		(EXPERIMENTAL || DEVELOPMENT) && command(['experimental.clearmap'], '/experimental.clearmap - clears map', 'superadmin', async  ( { world }, client) => {
-			clearMap(world, client.map, serializeMapIgnore);
+		(BETA || DEVELOPMENT) && command(['admin.clearmap'], '/admin.clearmap - clears map', 'superadmin', async  ( { world }, client, message) => {
+			const everything = message.includes('--everything');
+			clearMap(world, client.map, everything);
 		}),
+		// (EXPERIMENTAL || DEVELOPMENT) && command(['experimental.loadmap', 'exd'], '/exd or /experimental.loadmap <id.json> OR /exd - loads saved map', 'admin', async  ( { world }, client, message) => {
+		// 	if (!message) {
+		// 		return saySystem(client, 'Please provide file');
+		// 	}
+		// 	try {
+		// 		const file = await readFileAsync(pathTo('store', message), 'utf8');
+		// 		const data: any = JSON.parse(file) as SerializedMap;
+		// 		const map = client.map;
+		// 		if (data.id !== map.id)
+		// 			throw new Error(`This map save is for map "${data.id}"`);
+
+		// 		deserializeMap(world, client.map, data);
+		// 	} catch (error) {
+		// 		if (isErrorAlike(error)) {
+		// 			saySystem(client, error.message);
+		// 		}
+		// 	}
+		// }),
+		// (EXPERIMENTAL || DEVELOPMENT) && command(['experimental.clearmap'], '/experimental.clearmap - clears map', 'superadmin', async  ( { world }, client) => {
+		// 	clearMap(world, client.map, serializeMapIgnore);
+		// }),
 		BETA && command(['test'], '', 'superadmin', ({ }, client) => {
 			client.map.regions.forEach(region => {
 				console.log(region.x, region.y, region.colliders.length);

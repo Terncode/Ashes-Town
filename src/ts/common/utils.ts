@@ -738,3 +738,21 @@ export function getSignature(account: AccountData) {
 	const year = d.getFullYear();
 	return `- ${account.name} ${day}-${month}-${year}`;
 }
+
+
+export async function bruteUniqueName(prefix: string, suffix: string, doseExist: (proposedName: string) => boolean | Promise<boolean>) {
+	let i = -1;
+	while (true) {
+		const name = i === -1 ? prefix : `${prefix}-${i}`;
+		i++;
+		const actualName = `${name}${suffix}`;
+		if (!(await doseExist(actualName))) {
+			return actualName;
+		}
+	}
+}
+
+
+export function createFSSafeName(name: string): string {
+	return name.replace(/[^0-9a-zA-Z.-]/g, '').slice(0, 255);
+}

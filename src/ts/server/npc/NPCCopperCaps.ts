@@ -1,6 +1,6 @@
 import { Holiday, Season, UpdateFlags } from '../../common/interfaces';
 import { SeededMath } from '../seededMath';
-import { EntityUpdateBase, NPC, ServerMap } from '../serverInterfaces';
+import { EntityUpdateBase, NPC, ServerEntity, ServerMap } from '../serverInterfaces';
 import { createTrade, getDaySeed, openClientTrade, removeTrader } from '../trade';
 import { TradeDescription, addTrades } from '../tradeItems';
 import { World } from '../world';
@@ -140,7 +140,8 @@ export function createNPCCopperCaps(x: number, y: number, map: ServerMap, world:
 
 	let dialogues = getDialogs(world.season);
 
-	const eyes = npcTraderBlink(x, y);
+	const eyes = npcTraderBlink(x, y) as ServerEntity;
+	eyes.doNotDeload = true;
 	let blinkDelay = 5;
 	let blink = false;
 	mockNPC.serverUpdate = delta => {
@@ -159,7 +160,8 @@ export function createNPCCopperCaps(x: number, y: number, map: ServerMap, world:
 		}
 	};
 	mockNPC.interact = (_, client) => openClientTrade(client, traderMethod.trader);
-	const hoofLayering = npcTrader2(x - 0.78125, y + 0.875);
+	mockNPC.doNotDeload = true;
+	const hoofLayering = npcTrader2(x - 0.78125, y + 0.875) as ServerEntity;
 
 	const timer = onEveryHour(() => updateTrades(world.holiday));
 
@@ -187,6 +189,8 @@ export function createNPCCopperCaps(x: number, y: number, map: ServerMap, world:
 		}
 	};
 
+	hoofLayering.doNotDeload = true;
+	eyes.doNotDeload = true;
 	return {
 		npc: mockNPC,
 		entities: [hoofLayering, eyes]

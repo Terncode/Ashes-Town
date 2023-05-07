@@ -6,7 +6,6 @@ import { Rect, CreateEntityMethod, ServerFlags, TileType } from '../../common/in
 import { removeItem, randomPoint } from '../../common/utils';
 import { getTile } from '../../common/tileUtils';
 
-
 interface Plant extends ServerEntity {
 	plantStage: number;
 	plantStageNext: number;
@@ -79,6 +78,7 @@ export class PlantController implements Controller {
 		plant.plantStage = stage;
 		plant.plantStageNext = Date.now() + random(60000, 360000);
 		plant.serverFlags = ServerFlags.DoNotSave;
+		plant.deLoad = () => removeItem(this.plants, plant);
 
 		if (stage === (this.config.stages.length - 1)) {
 			plant.interact = this.interact;

@@ -44,7 +44,7 @@
     "test-ts-watch": "npm run test -- --watch --watch-extensions ts",
     "test-inspect": "mocha \"src/scripts/tests/**/*.spec.js\" -R progress --inspect --exit --watch",
     "validate-files": "node src/scripts/experiments/validate-imports.js",
-    "convert-map-from-json": "node src/scripts/experiments/convert-map-from-json.js",
+    "convert-map-from-file": "node src/scripts/experiments/convert-map-from-file.js",
     "locale-eject": "node src/scripts/experiments/eject-localization.js",
     "locale-inject": "node src/scripts/experiments/inject-localization.js",
     "shift-map": "node src/scripts/experiments/move-map-entities.js",

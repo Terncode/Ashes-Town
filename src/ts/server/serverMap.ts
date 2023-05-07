@@ -1,12 +1,12 @@
 import { writeFileAsync, readFileAsync, writeFileSync } from 'fs';
 import { fromByteArray } from 'base64-js';
 import {
-	TileType, MapInfo, MapState, defaultMapState, Rect, MapType, ServerFlags, EntityFlags, MapFlags, EntityState, WallType
+	TileType, MapInfo, MapState, defaultMapState, Rect, MapType, ServerFlags, EntityFlags, MapFlags, EntityState, WallType, EntityOrPonyOptions
 } from '../common/interfaces';
-import { distanceSquaredXY, containsPoint, hasFlag, removeItem } from '../common/utils';
+import { distanceSquaredXY, containsPoint, hasFlag, removeItem, bruteUniqueName, attachDebugMethod } from '../common/utils';
 import { POSITION_MAX } from '../common/movementUtils';
-import { getEntityTypeName, getEntityType, createAnEntity, placeableHouseEntitiesMap } from '../common/entities';
-import { deserializeTiles } from '../common/compress';
+import { getEntityTypeName, getEntityType, createAnEntity, placeableHouseEntitiesMap, item } from '../common/entities';
+import { deserializeTiles, deserializeTilesFromString } from '../common/compress';
 import { rect } from '../common/rect';
 import { snapshotRegionTiles, setRegionTile, createServerRegion, getSizeOfRegion, cloneServerRegion } from './serverRegion';
 import { ServerEntity, ServerRegion, ServerMap, MapUsage, WallsHistory, IClient, MapId } from './serverInterfaces';
@@ -26,7 +26,15 @@ import { mapEditableObjectLimit, mapEditableWallLimit } from './playerUtils';
 import { LightController } from './controllers/lightController';
 import { isPony } from '../common/entityUtils';
 import { getTile } from '../common/tileUtils';
+import { decodeStringFromUint8Array, encodeString } from '../common/binary/binaryUTF8';
+import { BYTE_LEN_UINT16, BYTE_LEN_UINT8 } from '../common/binary/binaryConstants';
+import { getBufferLengthWithLength, getAnyLength, getLength } from '../common/binary/binaryLength';
+import { readCoordX, readCoordY, writeCoordX, writeCoordY } from '../common/encoders/updateDecoder';
+import { createBinaryWriter, getWriterBuffer, writeAny, writeLength, writeUint16, writeUint8, writeUint8Array } from '../common/binary/binaryWriter';
+import { createBinaryReader, readAny, readLength, readUint16, readUint8, readUint8Array } from '../common/binary/binaryReader';
+import * as fs from 'fs';
 
+const MAP_SAVE_VERSION = 1;
 
 export interface EntityData {
 	type: string;
@@ -211,7 +219,7 @@ export function serializeMap(map: ServerMap): MapData {
 }
 
 export function deserializeMap(map: ServerMap, { tiles, width }: MapData, { offsetX = 0, offsetY = 0 }: MapLoadOptions = {}) {
-	const decodedTiles = deserializeTiles(tiles!);
+	const decodedTiles = deserializeTilesFromString(tiles!);
 
 	for (let i = 0; i < decodedTiles.length; i++) {
 		const x = i % width;
@@ -687,6 +695,7 @@ export function incrementEditableEntitiesCount(map: ServerMap, entity: ServerEnt
 	}
 	return false;
 }
+
 export function decrementEditableEntitiesCount(map: ServerMap, entity: ServerEntity) {
 	if (map.editableEntitiesCount <= 0) {
 		return false;
@@ -717,6 +726,7 @@ export function addLightToLightController(map: ServerMap, entity: ServerEntity) 
 		}
 	}
 }
+
 export function removeLightFromLightController(map: ServerMap, entity: ServerEntity) {
 	if (hasFlag(entity.flags, EntityFlags.OnOff)) {
 		const lightController = map.controllers.find(c => c instanceof LightController) as (LightController | undefined);
@@ -725,3 +735,242 @@ export function removeLightFromLightController(map: ServerMap, entity: ServerEnt
 		}
 	}
 }
+type EntityFilterFn = (entity: ServerEntity) => boolean;
+
+
+export function encodeOneEntity(entity: ServerEntity, strings: Map<string, number> = new Map()) {
+	const typeName = getEntityTypeName(entity.type);
+	const x = entity.x;
+	const y = entity.y;
+	const options = entity.options;
+	const entityName = encodeString(typeName);
+	const name = encodeString(entity.name || null);
+
+	const size = getBufferLengthWithLength(entityName) + getBufferLengthWithLength(name) + BYTE_LEN_UINT16  + BYTE_LEN_UINT16 + getAnyLength(entity.options, strings);
+	const writer = createBinaryWriter(size);
+	writeUint8Array(writer, entityName);
+	writeUint8Array(writer, name);
+	writeCoordX(writer, x);
+	writeCoordY(writer, y);
+	writeAny(writer, options, strings);
+	return getWriterBuffer(writer);
+}
+
+export function encodeEntities(entities: ServerEntity[], strings: Map<string, number> = new Map()) {
+	const entityBuffers: Uint8Array[] = entities.map(e => encodeOneEntity(e, strings));
+	const sizes = entityBuffers.map(e => getBufferLengthWithLength(e));
+	let size = getLength(sizes.length);
+	for (const s of sizes) {
+		size += s;
+	}
+	const writer = createBinaryWriter(size);
+	writeLength(writer, sizes.length);
+	for (const buffer of entityBuffers) {
+		writeUint8Array(writer, buffer);
+	}
+	return getWriterBuffer(writer);
+}
+
+export function clearMapEntities(world: World, map: ServerMap, filter: EntityFilterFn = () => true) {
+	const entitiesToRemove: ServerEntity[] = [];
+	for (let i = 0; i < map.regions.length; i++) {
+		for (let j = 0; j < map.regions[i].entities.length; j++) {
+			if (filter(map.regions[i].entities[j])) {
+				entitiesToRemove.push(map.regions[i].entities[j]);
+			}
+		}
+	}
+	let i = 0;
+	while (entitiesToRemove.length) {
+		const entity = entitiesToRemove.shift()!;
+		if (world.removeEntity(entity, map)) {
+			if (entity.deLoad) {
+				entity.deLoad();
+			}
+			i++;
+		}
+	}
+	return i;
+}
+
+export function clearMapTiles(map: ServerMap, tileType = TileType.Grass) {
+	let c = 0;
+	for (let y = 0, i = 8; y < map.height; y++) {
+		for (let x = 0; x < map.width; x++, i++) {
+			if (getTile(map, x, y) !== tileType) {
+				setTile(map, x, y, tileType);
+				c++;
+			}
+		}
+	}
+	return c;
+}
+
+export function clearMap(world: World, map: ServerMap, everything: boolean) {
+	const removedEntities = clearMapEntities(world, map, everything ? everythingFilter : safeEntityFilter);
+	const changeTiles = clearMapTiles(map, map.defaultTile);
+	return { removedEntities, changeTiles };
+}
+
+
+interface DecodedEntity {
+	typeName: string;
+	name: string | null;
+	x: number,
+	y: number,
+	options: EntityOrPonyOptions | null
+}
+
+export function decodeOneEntity(buffer: Uint8Array, strings: string[]): DecodedEntity {
+	const reader = createBinaryReader(buffer);
+	const typeName = decodeStringFromUint8Array(readUint8Array(reader))!;
+	const name = decodeStringFromUint8Array(readUint8Array(reader));
+	const x = readCoordX(reader);
+	const y = readCoordY(reader);
+	const options = readAny(reader, strings, false);
+
+	return { typeName, name, x, y, options };
+}
+
+export function decodeEntities(buffer: Uint8Array) {
+	const reader = createBinaryReader(buffer);
+	const length = readLength(reader);
+	const strings: string[] = [];
+	const entities: DecodedEntity[] = [];
+	for (let i = 0; i < length; i++) {
+		entities.push(decodeOneEntity(readUint8Array(reader)!, strings));
+	}
+	return entities;
+}
+
+export function serializeMapEverything(map: ServerMap, filter: EntityFilterFn = (entity) => !entity.client) {
+	const entities: ServerEntity[] = [];
+	for (const region of map.regions) {
+		for (const entity of region.entities) {
+			if (filter(entity)) {
+				entities.push(entity);
+			}
+		}
+	}
+	const date = encodeString(new Date().toISOString());
+	const mapName = encodeString(map.id);
+	const width = map.width;
+	const height = map.height;
+	const tileBuffer = serializeTiles(map);
+
+	const entityBuffer = encodeEntities(entities, new Map());
+	const size = BYTE_LEN_UINT8 +
+	getBufferLengthWithLength(date) +
+	getBufferLengthWithLength(mapName) +
+	BYTE_LEN_UINT16 + BYTE_LEN_UINT16 + getBufferLengthWithLength(tileBuffer) + getBufferLengthWithLength(entityBuffer);
+	const writer = createBinaryWriter(size);
+	writeUint8(writer, MAP_SAVE_VERSION);
+	writeUint8Array(writer, date);
+	writeUint8Array(writer, mapName);
+	writeUint16(writer, width);
+	writeUint16(writer, height);
+	writeUint8Array(writer, tileBuffer);
+	writeUint8Array(writer, entityBuffer);
+
+	return getWriterBuffer(writer);
+}
+
+export interface SerializedMap {
+	date: Date;
+	mapName: string;
+	width: number;
+	height: number;
+	tiles: number[];
+	entities: DecodedEntity[];
+}
+
+export function deserializeMapEverything(buffer: Uint8Array): SerializedMap {
+	const reader = createBinaryReader(buffer);
+	const version = readUint8(reader);
+	if (version === MAP_SAVE_VERSION) {
+		const dateString = decodeStringFromUint8Array(readUint8Array(reader))!;
+		const date = new Date(dateString);
+		const mapName = decodeStringFromUint8Array(readUint8Array(reader)) || 'main';
+		const width = readUint16(reader);
+		const height = readUint16(reader);
+		const tiles = deserializeTiles(readUint8Array(reader)!);
+		const entities = decodeEntities(readUint8Array(reader)!);
+		return {
+			date, mapName, width, height, tiles, entities,
+		};
+	} else {
+		throw new Error(`Map deserializer missing for version ${version}`);
+	}
+}
+
+const safeEntityFilter = (entity: ServerEntity) => (!isPony(entity) && entity.type !== item.type && !entity.trigger && !entity.doNotDeload && !entity.bobs && !entity.serverUpdate && !entity.update && !entity.wayPoints && !entity.interact);
+const everythingFilter = (entity: ServerEntity) => !entity.client && entity.type !== item.type && !entity.doNotDeload;
+
+attachDebugMethod('getEntityTypeName', getEntityTypeName);
+const mapStoreLocation = ['store', 'map-saves'];
+const ex = '.atmap';
+export async function saveMapInStore(map: ServerMap, everything: boolean, name?: string) {
+	const dirPath = pathTo(...mapStoreLocation);
+	if (!fs.existsSync(dirPath)) {
+		await fs.promises.mkdir(dirPath);
+	}
+
+	const buffer = serializeMapEverything(map, everything ? everythingFilter : safeEntityFilter);
+	const uniqueName = await bruteUniqueName(name || map.id, ex, name => fs.existsSync(pathTo(...[...mapStoreLocation,  name])));
+	const actualLocation = pathTo(...[...mapStoreLocation, uniqueName]);
+	await fs.promises.writeFile(actualLocation, buffer);
+	return uniqueName;
+}
+
+function applySerializedMap(world: World, targetMap: ServerMap, serializedMap: SerializedMap, recreate: boolean) {
+	if (targetMap.width !== serializedMap.width || targetMap.height !== serializedMap.height) {
+		throw new Error('Map size incompatible!');
+	}
+	if (recreate) {
+		clearMap(world, targetMap, false);
+	}
+	for (let y = 0, i = 0; y < targetMap.height; y++) {
+		for (let x = 0; x < targetMap.width; x++ , i++) {
+			world.setTile(targetMap, x, y, serializedMap.tiles[i]);
+		}
+	}
+	let failed = 0;
+	let loaded = 0;
+
+	for (const decodedEntity of serializedMap.entities) {
+		const typeNumber = getEntityType(decodedEntity.typeName);
+		if (typeNumber !== 0) {
+			const entity = createAnEntity(typeNumber, 0, decodedEntity.x, decodedEntity.y, decodedEntity.options || {}, mockPaletteManager, world);
+			world.addEntity(entity, targetMap);
+			loaded++;
+		} else {
+			failed++;
+		}
+	}
+
+
+	return { failed, loaded };
+}
+
+export async function loadMapFromStore(world: World, serverMap: ServerMap, mapName: string, recreate: boolean) {
+	const dirPath = pathTo(...mapStoreLocation);
+	if (!fs.existsSync(dirPath)) {
+		await fs.promises.mkdir(dirPath);
+	}
+	const mapLocations = [mapName, `${mapName}${ex}`];
+	for (const mapName of mapLocations) {
+		const path = pathTo(...[...mapStoreLocation, mapName]);
+		if (fs.existsSync(path)) {
+			const buffer = await fs.promises.readFile(path);
+
+			const serializedMap = deserializeMapEverything(new Uint8Array(buffer));
+			const data = applySerializedMap(world, serverMap, serializedMap, recreate);
+			return {
+				...data,
+				mapName
+			};
+		}
+	}
+	return null;
+}
+
