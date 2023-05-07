@@ -3,7 +3,7 @@ import { fromByteArray } from 'base64-js';
 import {
 	TileType, MapInfo, MapState, defaultMapState, Rect, MapType, ServerFlags, EntityFlags, MapFlags, EntityState, WallType, EntityOrPonyOptions
 } from '../common/interfaces';
-import { distanceSquaredXY, containsPoint, hasFlag, removeItem, bruteUniqueName, attachDebugMethod } from '../common/utils';
+import { distanceSquaredXY, containsPoint, hasFlag, removeItem, bruteUniqueName, includes } from '../common/utils';
 import { POSITION_MAX } from '../common/movementUtils';
 import { getEntityTypeName, getEntityType, createAnEntity, placeableHouseEntitiesMap, item } from '../common/entities';
 import { deserializeTiles, deserializeTilesFromString } from '../common/compress';
@@ -906,7 +906,7 @@ export function deserializeMapEverything(buffer: Uint8Array): SerializedMap {
 const safeEntityFilter = (entity: ServerEntity) => (!isPony(entity) && entity.type !== item.type && !entity.trigger && !entity.doNotDeload && !entity.bobs && !entity.serverUpdate && !entity.update && !entity.wayPoints && !entity.interact);
 const everythingFilter = (entity: ServerEntity) => !entity.client && entity.type !== item.type && !entity.doNotDeload;
 
-attachDebugMethod('getEntityTypeName', getEntityTypeName);
+
 const mapStoreLocation = ['store', 'map-saves'];
 const ex = '.atmap';
 export async function saveMapInStore(map: ServerMap, everything: boolean, name?: string) {
@@ -914,9 +914,9 @@ export async function saveMapInStore(map: ServerMap, everything: boolean, name?:
 	if (!fs.existsSync(dirPath)) {
 		await fs.promises.mkdir(dirPath);
 	}
-
+	name = name || map.id;
 	const buffer = serializeMapEverything(map, everything ? everythingFilter : safeEntityFilter);
-	const uniqueName = await bruteUniqueName(name || map.id, ex, name => fs.existsSync(pathTo(...[...mapStoreLocation,  name])));
+	const uniqueName = await bruteUniqueName(name, ex, name => fs.existsSync(pathTo(...[...mapStoreLocation, name])));
 	const actualLocation = pathTo(...[...mapStoreLocation, uniqueName]);
 	await fs.promises.writeFile(actualLocation, buffer);
 	return uniqueName;
@@ -974,3 +974,89 @@ export async function loadMapFromStore(world: World, serverMap: ServerMap, mapNa
 	return null;
 }
 
+const mapStoreCacheLocation = ['store', 'map-saves-cache'];
+const ex2 = '.atcachemap';
+export async function saveMapEditorCache(world: World, map: ServerMap, accountId: string, name?: string) {
+	const dirPath = pathTo(...mapStoreCacheLocation);
+	if (!fs.existsSync(dirPath)) {
+		await fs.promises.mkdir(dirPath);
+	}
+	name = name || map.id;
+	const uniqueName = await bruteUniqueName(name, ex2, name => fs.existsSync(pathTo(...[...mapStoreCacheLocation,  name])));
+	const mapEntities = world.editorAdded.values();
+	const allEntities: ServerEntity[] = [];
+	for (const entities of mapEntities) {
+		for (const added of entities) {
+			for (const entity of added.entities) {
+				const worldMap = world.maps.find(m => m.regions.some(r => includes(r.entities, entity)));
+				if (worldMap === map) {
+					allEntities.push(entity);
+				}
+			}
+		}
+	}
+	const entityBuffer = encodeEntities(allEntities, new Map());
+	const date = new Date().toISOString();
+	const dateString = encodeString(date);
+	const accountIdBuffer = encodeString(accountId);
+	const mapName = encodeString(map.id);
+	const size = BYTE_LEN_UINT8 + getBufferLengthWithLength(dateString) + getBufferLengthWithLength(accountIdBuffer) + getBufferLengthWithLength(mapName) + getBufferLengthWithLength(entityBuffer);
+	const writer = createBinaryWriter(size);
+	writeUint8(writer, MAP_SAVE_VERSION);
+	writeUint8Array(writer, dateString);
+	writeUint8Array(writer, accountIdBuffer);
+	writeUint8Array(writer, mapName);
+	writeUint8Array(writer, entityBuffer);
+	const actualLocation = pathTo(...[...mapStoreCacheLocation, uniqueName]);
+	await fs.promises.writeFile(actualLocation, getWriterBuffer(writer));
+	return uniqueName;
+}
+
+
+export async function loadMapCache(world: World, map: ServerMap, mapName: string, accountId: string) {
+	const dirPath = pathTo(...mapStoreCacheLocation);
+	console.log(mapName);
+	if (!fs.existsSync(dirPath)) {
+		await fs.promises.mkdir(dirPath);
+	}
+	const mapLocations = [mapName, `${mapName}${ex2}`];
+	for (const mapName of mapLocations) {
+		const path = pathTo(...[...mapStoreCacheLocation, mapName]);
+		if (fs.existsSync(path)) {
+			const buffer = await fs.promises.readFile(path);
+			const reader = createBinaryReader(new Uint8Array(buffer));
+			const version = readUint8(reader);
+			if (version !== MAP_SAVE_VERSION) throw new Error(`Cache deserializer missing for version ${version}`);
+			/* const date = */ decodeStringFromUint8Array(readUint8Array(reader))!;
+			/* const accountId = */ decodeStringFromUint8Array(readUint8Array(reader))!;
+			/* const actualMapName = */ decodeStringFromUint8Array(readUint8Array(reader))!;
+			const entities = decodeEntities(readUint8Array(reader)!);
+			let failed = 0;
+			let loaded = 0;
+
+			console.log(entities);
+			for (const decodedEntity of entities) {
+				const typeName = decodedEntity.typeName;
+				const typeNumber = getEntityType(typeName);
+				const arr = world.editorAdded.get(accountId) || [];
+				world.editorAdded.set(accountId, arr);
+				if (typeNumber !== 0) {
+					const entity = createAnEntity(typeNumber, 0, decodedEntity.x, decodedEntity.y, decodedEntity.options || {}, mockPaletteManager, world);
+					world.addEntity(entity, map);
+					const obj = arr.find(a => a.name === typeName);
+					if (obj) {
+						obj.entities.push(entity);
+					} else {
+						arr.push({name: decodedEntity.typeName, entities: [entity]});
+					}
+					loaded++;
+				} else {
+					failed++;
+				}
+			}
+			return { mapName, loaded, failed };
+
+		}
+	}
+	return null;
+}

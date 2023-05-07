@@ -1,6 +1,6 @@
 import { compact } from 'lodash';
 import {
-	TileType, WorldState, Season, Holiday, WorldStateFlags, LeaveReason, NotificationFlags, UpdateFlags, Action, counterNow, Weather, WallType, Rect
+	TileType, WorldState, Season, Holiday, WorldStateFlags, LeaveReason, NotificationFlags, UpdateFlags, Action, counterNow, Weather, WallType, Rect, Entity
 } from '../common/interfaces';
 import { distance, clamp, randomPoint, includes, fromNow, attachDebugMethod, isNullUndefined } from '../common/utils';
 import { HOUR_LENGTH, DAY_LENGTH } from '../common/timeUtils';
@@ -72,6 +72,10 @@ import { lUpdateNotif1 } from '../common/localization/langCommon';
 import { stringifyInventory } from '../common/inventory';
 import { getWriterBuffer } from '../common/binary/binaryWriter';
 
+interface AddedEntity {
+	name: string;
+	entities: Entity[];
+}
 
 interface MapSwitch {
 	map: ServerMap;
@@ -113,6 +117,7 @@ export class World {
 	offlineClients = new ClientsMapper(true);
 	baseTime = 0;
 	aiController = new AIcontroller();
+	editorAdded = new Map<string, AddedEntity[]>();
 	private entityById = new Map<number, ServerEntity>();
 	private reservedIds = new Map<number, string>();
 	private reservedIdsByKey = new Map<string, ReservedID>();

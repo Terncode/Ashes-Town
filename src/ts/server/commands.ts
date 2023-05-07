@@ -30,7 +30,7 @@ import { sayTo, sayToEveryone, sayToOthers, sayToAll, saySystem } from './chat';
 import { resetTiles } from './serverRegion';
 import {
 	findEntities, loadMapFromFile, saveMapToFile, saveEntitiesToFile, getSizeOfMap,
-	saveMapToFileBinaryAlt, saveRegionCollider, saveMap, loadMap, isPrivateMap, getWallsCount, setMapLimits, saveMapInStore, loadMapFromStore, clearMap
+	saveMapToFileBinaryAlt, saveRegionCollider, saveMap, loadMap, isPrivateMap, getWallsCount, setMapLimits, saveMapInStore, loadMapFromStore, clearMap, saveMapEditorCache, loadMapCache
 } from './serverMap';
 import { tileWidth, tileHeight, MAX_DRUNK, MAX_GHOSTING, MAX_HEALTH, SupporterTier, } from '../common/constants';
 import { PartyService } from './services/party';
@@ -971,9 +971,52 @@ export function createCommands(world: World): Command[] {
 				return;
 			}
 		}),
-		(BETA || DEVELOPMENT) && command(['admin.clearmap'], '/admin.clearmap - clears map', 'superadmin', async  ( { world }, client, message) => {
+		(BETA || DEVELOPMENT) && command(['admin.clearmap'], '/admin.clearmap - clears map', 'admin', async  ( { world }, client, message) => {
 			const everything = message.includes('--everything');
 			clearMap(world, client.map, everything);
+		}),
+
+		(BETA || DEVELOPMENT) && command(['admin.saveeditorcache'], '/admin.savecache - only saves placed entities', 'admin', async  ( { world }, client, message) => {
+			const mapLocation = await saveMapEditorCache(world, client.map, client.accountId, createFSSafeName(message));
+			saySystem(client, `Saved as "${mapLocation}"`);
+		}),
+		(BETA || DEVELOPMENT) && command(['admin.loadeditorcache'], '/admin.loadcache - loads caches items placed entities', 'admin', async  ( { world }, client, message) => {
+			const file = createFSSafeName(message);
+			if (!file) {
+				return 	saySystem(client, `Invalid map name`);
+			}
+			try {
+				const loaded = await loadMapCache(world, client.map, file, client.accountId);
+				if (loaded) {
+					if (loaded.failed) {
+						saySystem(client, `Loaded editor cache "${loaded.mapName}" successful: ${loaded.loaded} failed: ${loaded.failed}`);
+					} else {
+						saySystem(client, `Loaded editor cache "${loaded.mapName}"`);
+					}
+				} else {
+					saySystem(client, `Map not found`);
+				}
+			} catch (err) {
+				if (isErrorAlike(err)) {
+					saySystem(client, `Error occured while trying to read: ${err.message}`);
+				} else {
+					console.log(err);
+					saySystem(client, `An error occured during read`);
+				}
+			}
+		}),
+		(BETA || DEVELOPMENT) && command(['admin.cleareditorcache'], '/admin.cleareditorcache - clears all editors cache', 'admin', async  ( { world }, client) => {
+			let i = 0;
+			for (const addObject of world.editorAdded.values()) {
+				for (const add of addObject) {
+					for (const entity of add.entities) {
+						i++;
+						world.removeEntityFromSomeMap(entity);
+					}
+				}
+			}
+			world.editorAdded.clear();
+			saySystem(client, `Editor cache cleard ${i} entities`);
 		}),
 		// (EXPERIMENTAL || DEVELOPMENT) && command(['experimental.loadmap', 'exd'], '/exd or /experimental.loadmap <id.json> OR /exd - loads saved map', 'admin', async  ( { world }, client, message) => {
 		// 	if (!message) {

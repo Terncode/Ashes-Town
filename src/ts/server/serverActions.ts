@@ -46,11 +46,6 @@ import { decodePlayerTradeDeal, decodeTradeHash } from '../common/encoders/userI
 import { holdWeapons, isMeleeWeapon } from '../common/weapons';
 import { getTile } from '../common/tileUtils';
 
-interface AddedEntity {
-	name: string;
-	entities: Entity[];
-}
-
 const enum ObjectPermission {
 	Allowed,
 	Forbidden,
@@ -70,7 +65,6 @@ const playerActionNames = [
 	'RemoveFriend',
 ];
 
-const editorAdded = new Map<string, AddedEntity[]>();
 const debugRate = DEVELOPMENT ? '1000/s' : '';
 
 @Socket({
@@ -1063,8 +1057,8 @@ export class ServerActions implements IServerActions, SocketServer {
 	@Method({ binary: [Bin.Obj] })
 	editorAction(action: EditorAction) {
 		if (this.server.flags.editor && this.client.mod > 1) {
-			const added = editorAdded.get(this.client.accountId) || [];
-			editorAdded.set(this.client.accountId, added);
+			const added = this.world.editorAdded.get(this.client.accountId) || [];
+			this.world.editorAdded.set(this.client.accountId, added);
 
 			switch (action.type) {
 				case 'place':
@@ -1090,6 +1084,7 @@ export class ServerActions implements IServerActions, SocketServer {
 					Object.assign(entity, action.props);
 					entity.id = 0;
 					this.world.addEntity(entity, this.map);
+					added.push({ name: entity.name!, entities: [entity] });
 					break;
 				case 'move':
 					for (const { id, x, y } of action.entities) {
@@ -1124,6 +1119,11 @@ export class ServerActions implements IServerActions, SocketServer {
 
 						if (entity && entity.type !== PONY_TYPE) {
 							this.world.removeEntityFromSomeMap(entity);
+							added.find(e => e.entities.forEach(ent => {
+								if (ent === entity) {
+									removeItem(e.entities, ent);
+								}
+							}));
 						}
 					}
 					break;
