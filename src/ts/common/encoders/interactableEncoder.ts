@@ -132,7 +132,6 @@ function encodePlayerTrade(playerTrade: PlayerTradeIntractableInterface) {
 
 	encodeItemPointers(writer, data.pointers);
 	writeUint8Array(writer, name);
-	console.log(writer);
 	writeUint8Array(writer, message);
 	return getWriterBuffer(writer);
 }
