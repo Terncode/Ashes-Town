@@ -19,8 +19,6 @@ import { saySystem } from './chat';
 import { isPonyFlying, isDrunk, isDrunkSittingState, isDrunkStandingState, setPonyState, canPonyMagic, canPonyFly, canExtendWingsOnGround } from '../common/entityUtils';
 import { createCharacterState, updateClientCharacter, setDrunkAndState, addMintAltEffect, getHoldItemName } from './playerUtils';
 import { encodeExpression } from '../common/encoders/expressionEncoder';
-import { EntityState, PonyOptions, UpdateFlags, PonyInfoNumber } from '../common/interfaces';
-import { IAccount, ICharacter, Character, queryCharacter, findAuth } from './db';
 import { FilterQuery } from 'mongoose';
 import { encodeString } from '../common/binary/binaryUTF8';
 
