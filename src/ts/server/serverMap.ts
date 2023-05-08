@@ -843,7 +843,7 @@ export function decodeEntities(buffer: Uint8Array) {
 	return entities;
 }
 
-export function serializeMapEverything(map: ServerMap, filter: EntityFilterFn = (entity) => !entity.client) {
+export function serializeMapEverything(map: ServerMap, accountId: string, filter: EntityFilterFn = (entity) => !entity.client) {
 	const entities: ServerEntity[] = [];
 	for (const region of map.regions) {
 		for (const entity of region.entities) {
@@ -854,6 +854,7 @@ export function serializeMapEverything(map: ServerMap, filter: EntityFilterFn = 
 	}
 	const date = encodeString(new Date().toISOString());
 	const mapName = encodeString(map.id);
+	const accountNameBuffer = encodeString(accountId);
 	const width = map.width;
 	const height = map.height;
 	const tileBuffer = serializeTiles(map);
@@ -862,6 +863,7 @@ export function serializeMapEverything(map: ServerMap, filter: EntityFilterFn = 
 	const size = BYTE_LEN_UINT8 +
 	getBufferLengthWithLength(date) +
 	getBufferLengthWithLength(mapName) +
+	getBufferLengthWithLength(accountNameBuffer) +
 	BYTE_LEN_UINT16 + BYTE_LEN_UINT16 + getBufferLengthWithLength(tileBuffer) + getBufferLengthWithLength(entityBuffer);
 	const writer = createBinaryWriter(size);
 	writeUint8(writer, MAP_SAVE_VERSION);
@@ -909,13 +911,13 @@ const everythingFilter = (entity: ServerEntity) => !entity.client && entity.type
 
 const mapStoreLocation = ['store', 'map-saves'];
 const ex = '.atmap';
-export async function saveMapInStore(map: ServerMap, everything: boolean, name?: string) {
+export async function saveMapInStore(map: ServerMap, everything: boolean, accountId: string, name?: string) {
 	const dirPath = pathTo(...mapStoreLocation);
 	if (!fs.existsSync(dirPath)) {
 		await fs.promises.mkdir(dirPath);
 	}
 	name = name || map.id;
-	const buffer = serializeMapEverything(map, everything ? everythingFilter : safeEntityFilter);
+	const buffer = serializeMapEverything(map, accountId, everything ? everythingFilter : safeEntityFilter);
 	const uniqueName = await bruteUniqueName(name, ex, name => fs.existsSync(pathTo(...[...mapStoreLocation, name])));
 	const actualLocation = pathTo(...[...mapStoreLocation, uniqueName]);
 	await fs.promises.writeFile(actualLocation, buffer);
