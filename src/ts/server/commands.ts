@@ -1007,7 +1007,7 @@ export function createCommands(world: World): Command[] {
 		}),
 		(BETA || DEVELOPMENT) && command(['admin.cleareditorcache'], '/admin.cleareditorcache - clears all editors cache', 'admin', async  ( { world }, client) => {
 			let i = 0;
-			for (const addObject of world.editorAdded.values()) {
+			for (const [, addObject] of Array.from(world.editorAdded)) {
 				for (const add of addObject) {
 					for (const entity of add.entities) {
 						i++;

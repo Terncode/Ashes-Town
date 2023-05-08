@@ -31,16 +31,6 @@ export function resizeWriterWithData(writer: BinaryWriter) {
 	writer.view = resizedDataView;
 }
 
-export function decodeStringFromBuffer(reader: BinaryReader) {
-	return decodeStringFromUint8Array(readUint8Array(reader));
-}
-
-export function decodeStringFromUint8Array(value: Uint8Array | null) {
-	const view = value ? new DataView(value.buffer, value.byteOffset, value.byteLength) : null;
-	return decodeString(view, 0, view ? view.byteLength : 0);
-}
-
-
 // import { TextEncoder } from 'util';
 
 function forEachCharacter(value: string, callback: (code: number) => void) {
