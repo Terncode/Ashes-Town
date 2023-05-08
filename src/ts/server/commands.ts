@@ -942,7 +942,7 @@ export function createCommands(world: World): Command[] {
 		(BETA || DEVELOPMENT) && command(['admin.savemap', 'exa'], '/admin.savemap - saves maps that you are currently on', 'admin', async  (_, client, message) => {
 			const everything = message.includes('--everything');
 			const mapName = message.replace(/--everything/, '').trim();
-			const mapLocation = await saveMapInStore(client.map, everything, createFSSafeName(mapName));
+			const mapLocation = await saveMapInStore(client.map, everything, client.accountId, createFSSafeName(mapName));
 			saySystem(client, `Saved as "${mapLocation}"`);
 		}),
 		(BETA || DEVELOPMENT) && command(['admin.loadmap', 'exd'], '/exd or /admin.loadmap <id.atmap> - loads saved map', 'admin', async  ({ world }, client, message) => {
