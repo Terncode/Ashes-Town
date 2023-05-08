@@ -869,6 +869,7 @@ export function serializeMapEverything(map: ServerMap, accountId: string, filter
 	writeUint8(writer, MAP_SAVE_VERSION);
 	writeUint8Array(writer, date);
 	writeUint8Array(writer, mapName);
+	writeUint8Array(writer, accountNameBuffer);
 	writeUint16(writer, width);
 	writeUint16(writer, height);
 	writeUint8Array(writer, tileBuffer);
@@ -893,6 +894,7 @@ export function deserializeMapEverything(buffer: Uint8Array): SerializedMap {
 		const dateString = decodeStringFromUint8Array(readUint8Array(reader))!;
 		const date = new Date(dateString);
 		const mapName = decodeStringFromUint8Array(readUint8Array(reader)) || 'main';
+		/*const accountId = */ decodeStringFromUint8Array(readUint8Array(reader))!;
 		const width = readUint16(reader);
 		const height = readUint16(reader);
 		const tiles = deserializeTiles(readUint8Array(reader)!);
