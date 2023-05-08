@@ -223,7 +223,7 @@
 						a.dropdown-item((click)="saveEditorCache()")
 							| Save editor cache
 						a.dropdown-item((click)="clearEditorCache()")
-							| Clear editor map
+							| Clear editor cache
 						a.dropdown-item(*ngFor="let map of editorCache" (click)="loadEditorCache(map)")
 							| {{ map.fileName }} - {{ map.mapName }}
 							span.text-muted.ml-2 {{map.accountName}} {{getDate(map.date)}}
