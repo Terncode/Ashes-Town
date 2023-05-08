@@ -1,7 +1,7 @@
 import { writeFileAsync, readFileAsync, writeFileSync } from 'fs';
 import { fromByteArray } from 'base64-js';
 import {
-	TileType, MapInfo, MapState, defaultMapState, Rect, MapType, ServerFlags, EntityFlags, MapFlags, EntityState, WallType, EntityOrPonyOptions
+	TileType, MapInfo, MapState, defaultMapState, Rect, MapType, ServerFlags, EntityFlags, MapFlags, EntityState, WallType, EntityOrPonyOptions, WorldMapFileData
 } from '../common/interfaces';
 import { distanceSquaredXY, containsPoint, hasFlag, removeItem, bruteUniqueName, includes } from '../common/utils';
 import { POSITION_MAX } from '../common/movementUtils';
@@ -33,6 +33,7 @@ import { readCoordX, readCoordY, writeCoordX, writeCoordY } from '../common/enco
 import { createBinaryWriter, getWriterBuffer, writeAny, writeLength, writeUint16, writeUint8, writeUint8Array } from '../common/binary/binaryWriter';
 import { createBinaryReader, readAny, readLength, readUint16, readUint8, readUint8Array } from '../common/binary/binaryReader';
 import * as fs from 'fs';
+import { Account } from './db';
 
 const MAP_SAVE_VERSION = 1;
 
@@ -854,7 +855,7 @@ export function serializeMapEverything(map: ServerMap, accountId: string, filter
 	}
 	const date = encodeString(new Date().toISOString());
 	const mapName = encodeString(map.id);
-	const accountNameBuffer = encodeString(accountId);
+	const accountIdBuffer = encodeString(accountId);
 	const width = map.width;
 	const height = map.height;
 	const tileBuffer = serializeTiles(map);
@@ -863,13 +864,13 @@ export function serializeMapEverything(map: ServerMap, accountId: string, filter
 	const size = BYTE_LEN_UINT8 +
 	getBufferLengthWithLength(date) +
 	getBufferLengthWithLength(mapName) +
-	getBufferLengthWithLength(accountNameBuffer) +
+	getBufferLengthWithLength(accountIdBuffer) +
 	BYTE_LEN_UINT16 + BYTE_LEN_UINT16 + getBufferLengthWithLength(tileBuffer) + getBufferLengthWithLength(entityBuffer);
 	const writer = createBinaryWriter(size);
 	writeUint8(writer, MAP_SAVE_VERSION);
 	writeUint8Array(writer, date);
+	writeUint8Array(writer, accountIdBuffer);
 	writeUint8Array(writer, mapName);
-	writeUint8Array(writer, accountNameBuffer);
 	writeUint16(writer, width);
 	writeUint16(writer, height);
 	writeUint8Array(writer, tileBuffer);
@@ -893,8 +894,8 @@ export function deserializeMapEverything(buffer: Uint8Array): SerializedMap {
 	if (version === MAP_SAVE_VERSION) {
 		const dateString = decodeStringFromUint8Array(readUint8Array(reader))!;
 		const date = new Date(dateString);
-		const mapName = decodeStringFromUint8Array(readUint8Array(reader)) || 'main';
 		/*const accountId = */ decodeStringFromUint8Array(readUint8Array(reader))!;
+		const mapName = decodeStringFromUint8Array(readUint8Array(reader)) || 'main';
 		const width = readUint16(reader);
 		const height = readUint16(reader);
 		const tiles = deserializeTiles(readUint8Array(reader)!);
@@ -1016,6 +1017,47 @@ export async function saveMapEditorCache(world: World, map: ServerMap, accountId
 	return uniqueName;
 }
 
+export async function getMapInfos(): Promise<WorldMapFileData[]> {
+	const dirPath = pathTo(...mapStoreLocation);
+	if (!fs.existsSync(dirPath)) {
+		return [];
+	}
+	const files = await fs.promises.readdir(dirPath);
+	const filteredFiles = files.filter(f => f.endsWith(ex));
+	const mapInfos: WorldMapFileData[] = [];
+	const accountsCache = new Map<string, string>();
+	for (const fileName of filteredFiles) {
+		try {
+			const buffer = await fs.promises.readFile(pathTo(...[...mapStoreLocation, fileName]));
+			const reader = createBinaryReader(new Uint8Array(buffer));
+			const version = readUint8(reader);
+			if (version === MAP_SAVE_VERSION) {
+				const date = decodeStringFromUint8Array(readUint8Array(reader))!;
+				const accountId = decodeStringFromUint8Array(readUint8Array(reader))!;
+				const mapName = decodeStringFromUint8Array(readUint8Array(reader))!;
+				let accountName = accountsCache.get(accountId);
+				try {
+					if (!accountName) {
+						const account = await Account.findById(accountId);
+						if (account) {
+							accountsCache.set(accountId, account.name);
+							accountName = account.name;
+						}
+					}
+				} catch {}
+				accountName = accountName || accountId;
+				mapInfos.push({
+					accountName,
+					date,
+					mapName,
+					fileName
+				});
+			}
+		} catch { }
+	}
+	return mapInfos;
+}
+
 
 export async function loadMapCache(world: World, map: ServerMap, mapName: string, accountId: string) {
 	const dirPath = pathTo(...mapStoreCacheLocation);
@@ -1062,4 +1104,46 @@ export async function loadMapCache(world: World, map: ServerMap, mapName: string
 		}
 	}
 	return null;
+}
+
+
+export async function getMapCacheInfos(): Promise<WorldMapFileData[]> {
+	const dirPath = pathTo(...mapStoreCacheLocation);
+	if (!fs.existsSync(dirPath)) {
+		return [];
+	}
+	const files = await fs.promises.readdir(dirPath);
+	const filteredFiles = files.filter(f => f.endsWith(ex2));
+	const mapInfos: WorldMapFileData[] = [];
+	const accountsCache = new Map<string, string>();
+	for (const fileName of filteredFiles) {
+		try {
+			const buffer = await fs.promises.readFile(pathTo(...[...mapStoreCacheLocation, fileName]));
+			const reader = createBinaryReader(new Uint8Array(buffer));
+			const version = readUint8(reader);
+			if (version === MAP_SAVE_VERSION) {
+				const date = decodeStringFromUint8Array(readUint8Array(reader))!;
+				const accountId = decodeStringFromUint8Array(readUint8Array(reader))!;
+				const mapName = decodeStringFromUint8Array(readUint8Array(reader))!;
+				let accountName = accountsCache.get(accountId);
+				try {
+					if (!accountName) {
+						const account = await Account.findById(accountId);
+						if (account) {
+							accountsCache.set(accountId, account.name);
+							accountName = account.name;
+						}
+					}
+				} catch {}
+				accountName = accountName || accountId;
+				mapInfos.push({
+					accountName,
+					date,
+					mapName,
+					fileName
+				});
+			}
+		} catch { }
+	}
+	return mapInfos;
 }
