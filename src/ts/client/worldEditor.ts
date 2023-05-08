@@ -12,34 +12,35 @@ interface PointDrag extends Point {
 
 
 export class WorldEditor {
-    public active = false;
-    public type = 'stoneWall';
-    public brushSize = 1;
-    public tile = -1;
-    public elevation = '';
-    public special = '';
-    public draggingEntities= false;
-    public draggingStart = point(0, 0);
-    public selectingEntities = false;
-    public selectedEntities: Entity[] =[];
-    public ignoreClientSide = true;
-    public ignoreGiantLights = true;
-    public customLight = false;
-    public lightColor = 'ffffff';
-    public selectedPoints: PointDrag[] = [];
-    public wayPoints: PointDrag[][] = [[]];
-    public editingWayPoints = false;
-    public flags: ServerFlags= 0;
-    private initialized = false;
-    private entityTypeToName = new Map<number, string>();
-    private entityNameToTypes = new Map<string, number[]>();
-    private editorInfo: EntitiesEditorInfo = {
+	public active = false;
+	public type = 'stoneWall';
+	public brushSize = 1;
+	public tile = -1;
+	public elevation = '';
+	public special = '';
+	public draggingEntities= false;
+	public draggingStart = point(0, 0);
+	public selectingEntities = false;
+	public selectedEntities: Entity[] =[];
+	public ignoreClientSide = true;
+	public ignoreGiantLights = true;
+	public customLight = false;
+	public lightColor = 'ffffff';
+	public selectedPoints: PointDrag[] = [];
+	public wayPoints: PointDrag[][] = [[]];
+	public editingWayPoints = false;
+	public flags: ServerFlags= 0;
+	private initialized = false;
+	private _placeableEditorEntities: Placable[] = [];
+	private entityTypeToName = new Map<number, string>();
+	private entityNameToTypes = new Map<string, number[]>();
+	private editorInfo: EntitiesEditorInfo = {
     	nameToTypes: [],
     	names: [],
     	typeToName: [],
-    }
+	};
 
-    constructor(private game: PonyTownGame) {
+	constructor(private game: PonyTownGame) {
     	if (BETA || hasFeatureFlag('editor')) {
     		// editor
     		game.input.onPressed(UserInput.EDITOR_UNDO, () => {
@@ -84,8 +85,9 @@ export class WorldEditor {
     			});
     		}));
     	}
-    }
-    async init() {
+	}
+
+	async init() {
     	if (this.initialized || this.game.model.mod < RoleState.Mod)
     	 	return false;
     	this.initialized = true;
@@ -98,28 +100,38 @@ export class WorldEditor {
     		this.initialized = false;
     	}
     	return true;
-    }
-    private applied(func: () => void) {
+	}
+
+	private applied(func: () => void) {
     	return () => this.game.apply(func);
-    }
+	}
 
-    getEntityNames() {
+	getEntityNames() {
     	return this.editorInfo.names;
-    }
+	}
 
-    getEntityTypes() {
+	getEntityTypes() {
     	return this.editorInfo.typeToName;
-    }
+	}
 
-    getEntityTypesFromName(name: string) {
+	getEntityTypesFromName(name: string) {
     	return this.entityNameToTypes.get(name);
-    }
+	}
 
-    getEntityNameFromType(type: number) {
+	getEntityNameFromType(type: number) {
     	return this.entityTypeToName.get(type);
-    }
+	}
 
-    getEditorEntities(): Placable[] {
+	get placeableEditorEntities() {
+		if (this._placeableEditorEntities.length) {
+			return this._placeableEditorEntities;
+		} else {
+			this._placeableEditorEntities = this.getEditorEntities();
+		}
+		return this._placeableEditorEntities;
+	}
+
+	getEditorEntities(): Placable[] {
     	const placable: Placable[] = [];
     	this.getEntityNames().forEach(name => {
     		const types = this.getEntityTypesFromName(name);
@@ -128,6 +140,5 @@ export class WorldEditor {
     		}
     	});
     	return placable;
-    }
-
+	}
 }
