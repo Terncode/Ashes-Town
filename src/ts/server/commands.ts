@@ -974,6 +974,7 @@ export function createCommands(world: World): Command[] {
 		(BETA || DEVELOPMENT) && command(['admin.clearmap'], '/admin.clearmap - clears map', 'admin', async  ( { world }, client, message) => {
 			const everything = message.includes('--everything');
 			clearMap(world, client.map, everything);
+			clearEditorCache(world);
 		}),
 
 		(BETA || DEVELOPMENT) && command(['admin.saveeditorcache'], '/admin.savecache - only saves placed entities', 'admin', async  ( { world }, client, message) => {
@@ -981,9 +982,13 @@ export function createCommands(world: World): Command[] {
 			saySystem(client, `Saved as "${mapLocation}"`);
 		}),
 		(BETA || DEVELOPMENT) && command(['admin.loadeditorcache'], '/admin.loadcache - loads caches items placed entities', 'admin', async  ( { world }, client, message) => {
-			const file = createFSSafeName(message);
+			const clear = message.includes('--clear');
+			const file = createFSSafeName(message.replace(/--clear/, ''));
 			if (!file) {
 				return 	saySystem(client, `Invalid map name`);
+			}
+			if (clear) {
+				clearEditorCache(world);
 			}
 			try {
 				const loaded = await loadMapCache(world, client.map, file, client.accountId);
@@ -1006,16 +1011,7 @@ export function createCommands(world: World): Command[] {
 			}
 		}),
 		(BETA || DEVELOPMENT) && command(['admin.cleareditorcache'], '/admin.cleareditorcache - clears all editors cache', 'admin', async  ( { world }, client) => {
-			let i = 0;
-			for (const [, addObject] of Array.from(world.editorAdded)) {
-				for (const add of addObject) {
-					for (const entity of add.entities) {
-						i++;
-						world.removeEntityFromSomeMap(entity);
-					}
-				}
-			}
-			world.editorAdded.clear();
+			const i = clearEditorCache(world);
 			saySystem(client, `Editor cache cleard ${i} entities`);
 		}),
 		// (EXPERIMENTAL || DEVELOPMENT) && command(['experimental.loadmap', 'exd'], '/exd or /experimental.loadmap <id.json> OR /exd - loads saved map', 'admin', async  ( { world }, client, message) => {

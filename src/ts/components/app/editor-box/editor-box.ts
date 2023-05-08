@@ -470,13 +470,11 @@ export class EditorBox implements OnInit {
 		return moment(date).fromNow();
 	}
 	refreshMaps(force: boolean) {
-		if (BETA) {
-			if (!this.worldMaps.length || force) {
-				this.model.getWorldMaps().then(worldMaps => {
-					this.worldMaps = worldMaps;
-					this.worldMaps.sort((a, b) => new Date(a.date) < new Date(b.date) ? 1 : -1);
-				}).catch(noop);
-			}
+		if (!this.worldMaps.length || force) {
+			this.model.getWorldMaps().then(worldMaps => {
+				this.worldMaps = worldMaps;
+				this.worldMaps.sort((a, b) => new Date(a.date) < new Date(b.date) ? 1 : -1);
+			}).catch(noop);
 		}
 	}
 	async clearMap() {

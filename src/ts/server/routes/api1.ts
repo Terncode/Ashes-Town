@@ -12,8 +12,9 @@ import { createReporter, createFromRequest } from '../reporter';
 import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { lUnauthorizedApp } from '../localization/langMisc';
-import { isMod } from '../../common/accountUtils';
+import { isAdmin, isMod } from '../../common/accountUtils';
 import { cipherPonyObjects } from '../../common/entityUtils';
+import { getMapCacheInfos, getMapInfos } from '../serverMap';
 
 // TODO: Move to config
 const blockApps: string[] = [
@@ -132,10 +133,31 @@ export default function (server: ServerConfig, settings: Settings) {
 		const entitiesMapper = createEntityMapper();
 		app.post('/editor', offline(settings), (req, res) => {
 			const account = req.user as IAccount | undefined;
-			if (account && isMod(account)) {
+			if (account && isAdmin(account)) {
 				handleJSON(server, req, res, entitiesMapper);
 			} else {
 				createFromRequest(server, req).warn('Unauthorized editor fetch', req.originalUrl);
+				res.status(400);
+				handleJSON(server, req, res, { error: 'Missing permissions' });
+			}
+		});
+
+		app.post('/world-maps', offline(settings), (req, res) => {
+			const account = req.user as IAccount | undefined;
+			if (account && isAdmin(account)) {
+				handleJSON(server, req, res, getMapInfos());
+			} else {
+				createFromRequest(server, req).warn('Unauthorized world map fetch', req.originalUrl);
+				res.status(400);
+				handleJSON(server, req, res, { error: 'Missing permissions' });
+			}
+		});
+		app.post('/world-editor-cache', offline(settings), (req, res) => {
+			const account = req.user as IAccount | undefined;
+			if (account && isMod(account)) {
+				handleJSON(server, req, res, getMapCacheInfos());
+			} else {
+				createFromRequest(server, req).warn('Unauthorized editor cache fetch', req.originalUrl);
 				res.status(400);
 				handleJSON(server, req, res, { error: 'Missing permissions' });
 			}
