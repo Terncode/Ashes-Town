@@ -194,6 +194,41 @@
 			.dropdown-menu(*dropdownMenu)
 				a.dropdown-item(*ngFor="let e of engines" (click)="setEngine(e)" [class.active]="isActiveEngine(e)")
 					| {{e.name}}
+		ng-template([ngIf]="canLoadMaps")
+			.dropdown.ml-1(dropdown autoClose="outsideClick")
+					button.btn.btn-sm.btn-default.dropdown-toggle(dropdownToggle (click)="refreshMaps(false)")
+						| Map
+					.dropdown-menu(*dropdownMenu)
+						.dropdown-item((click)="refreshMaps(true)")
+							button.primary()
+								| Refresh
+								fa-icon.ml-2([icon]="syncIcon" [fixedWidth]="true")
+						a.dropdown-item((click)="saveMap()")
+							| Save map
+						a.dropdown-item((click)="clearMap()")
+							| Clear map
+						a.dropdown-item(*ngFor="let map of worldMaps" (click)="loadMap(map)")
+							| {{ map.fileName }} - {{ map.mapName }}
+							span.text-muted.ml-2 {{map.accountName}} {{getDate(map.date)}}
+			
+
+			.dropdown.ml-1(dropdown autoClose="outsideClick")
+					button.btn.btn-sm.btn-default.dropdown-toggle(dropdownToggle (click)="refreshEditorCache(false)")
+						| Editor cache
+					.dropdown-menu(*dropdownMenu)
+						.dropdown-item((click)="refreshEditorCache(true)")
+							button.primary()
+								| Refresh
+								fa-icon.ml-2([icon]="syncIcon" [fixedWidth]="true")
+						a.dropdown-item((click)="saveEditorCache()")
+							| Save editor cache
+						a.dropdown-item((click)="clearEditorCache()")
+							| Clear editor map
+						a.dropdown-item(*ngFor="let map of editorCache" (click)="loadEditorCache(map)")
+							| {{ map.fileName }} - {{ map.mapName }}
+							span.text-muted.ml-2 {{map.accountName}} {{getDate(map.date)}}
+
+
 
 		.btn.btn-sm.btn-default.disabled.ml-1(*ngIf="hasElevation")
 			| elevation: {{editorElevation}}
