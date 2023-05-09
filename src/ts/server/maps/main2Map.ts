@@ -24,7 +24,7 @@ import { sayToAll } from '../chat';
 import { /*tileHeight,*/ SECOND, MINUTE } from '../../common/constants';
 import { setEntityName, updateEntityOptions, setEntityAnimation } from '../entityUtils';
 //import { toWorldX } from '../../common/positionUtils';
-import { deserializeTiles } from '../../common/compress';
+import { deserializeTilesFromString } from '../../common/compress';
 import * as ctrl from '../controllers';
 import { FlyingCritterController } from '../controllers';
 import { isNight, isNightTime } from '../../common/timeUtils';
@@ -48,7 +48,7 @@ import { createRewardWithGifts } from '../npc/npcUtils/giftReward';
 
 //const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'main1.json'), 'utf8'));
 const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'main2.json'), 'utf8'));
-const mainMapTiles = deserializeTiles(mainMapData.tiles);
+const mainMapTiles = deserializeTilesFromString(mainMapData.tiles);
 // const mainMapTiles =  upscaleTiles(20, 50, deserializeTiles(mainMapData.tiles), TileType.Grass);
 
 
@@ -5366,7 +5366,7 @@ export function createMain2Map(world: World): ServerMap {
 		triggerSafe: point(newX + 15.84375, newY + 148.375),
 		speed: 'sprinter',
 		automaticArea: rect(newX + 0.015625, newY + 151, 16, 9),
-		boundary: rect(newX + 0, 148.375, newY + 19.75, 11.625),
+		boundary: rect(newX + 0, newY + 148.375, 19.75, 11.625),
 		defaultTrigger: entities.trigger2x2,
 	};
 	const behaviourGhoul: AutoChaserBehavior = {
