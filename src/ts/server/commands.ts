@@ -895,11 +895,11 @@ export function createCommands(world: World): Command[] {
 				`${(memory / 1024).toFixed(2)} kb ${entities} entities`;
 			saySystem(client, message);
 		}),
-		command(['loadmap'], '/loadmap <file name> - load map from file', 'admin', ({ world }, client, message) => {
+		command(['loadmap', 'alet'], '/loadmap <file name> - load map from file', 'admin', ({ world }, client, message) => {
 			execWithFileName(client, message, fileName =>
 				loadMapFromFile(world, client.map, pathTo('store', `${fileName}.json`), { loadOnlyTiles: true }));
 		}),
-		command(['savemap'], '/savemap <file name> - save map to file', 'admin', (_, client, message) => {
+		command(['savemap', 'aset'], '/savemap <file name> - save map to file', 'admin', (_, client, message) => {
 			execWithFileName(client, message, async fileName => {
 				await saveMapToFile(client.map, pathTo('store', `${fileName}.json`), { saveTiles: true });
 				// await saveMapToFileBinary(client.map, pathTo('store', `${fileName}.bin`));
@@ -939,13 +939,13 @@ export function createCommands(world: World): Command[] {
 				saySystem(client, `nothing to unfreeze!`);
 			}
 		}),
-		(BETA || DEVELOPMENT) && command(['admin.savemap', 'exa'], '/admin.savemap - saves maps that you are currently on', 'admin', async  (_, client, message) => {
+		(BETA || DEVELOPMENT) && command(['admin.savemap'], '/admin.savemap - saves maps that you are currently on', 'admin', async  (_, client, message) => {
 			const everything = message.includes('--everything');
 			const mapName = message.replace(/--everything/, '').trim();
 			const mapLocation = await saveMapInStore(client.map, everything, client.accountId, createFSSafeName(mapName));
 			saySystem(client, `Saved as "${mapLocation}"`);
 		}),
-		(BETA || DEVELOPMENT) && command(['admin.loadmap', 'exd'], '/exd or /admin.loadmap <id.atmap> - loads saved map', 'admin', async  ({ world }, client, message) => {
+		(BETA || DEVELOPMENT) && command(['admin.loadmap'], '/exd or /admin.loadmap <id.atmap> - loads saved map', 'admin', async  ({ world }, client, message) => {
 			const file = createFSSafeName(message);
 			if (!file) {
 				return 	saySystem(client, `Invalid map name`);
@@ -977,11 +977,11 @@ export function createCommands(world: World): Command[] {
 			clearEditorCache(world);
 		}),
 
-		(BETA || DEVELOPMENT) && command(['admin.saveeditorcache'], '/admin.savecache - only saves placed entities', 'admin', async  ( { world }, client, message) => {
+		(BETA || DEVELOPMENT) && command(['admin.saveeditorcache', 'asec'], '/admin.savecache - only saves placed entities', 'admin', async  ( { world }, client, message) => {
 			const mapLocation = await saveMapEditorCache(world, client.map, client.accountId, createFSSafeName(message));
 			saySystem(client, `Saved as "${mapLocation}"`);
 		}),
-		(BETA || DEVELOPMENT) && command(['admin.loadeditorcache'], '/admin.loadcache - loads caches items placed entities', 'admin', async  ( { world }, client, message) => {
+		(BETA || DEVELOPMENT) && command(['admin.loadeditorcache', 'alec'], '/admin.loadcache - loads caches items placed entities', 'admin', async  ( { world }, client, message) => {
 			const clear = message.includes('--clear');
 			const file = createFSSafeName(message.replace(/--clear/, ''));
 			if (!file) {
