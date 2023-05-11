@@ -54,9 +54,6 @@ export function start(world: World, server: ServerConfig) {
 		pushPublicMap(stable, world);
 	}
 
-	if (DEVELOPMENT) {
-		pushPublicMap(createMain2Map(world), world);
-	}
 	pushPublicMap(createSaloonMap(world), world);
 	pushPublicMap(createBoatRentalsMap(world), world);
 	pushPublicMap(createSewersMap(world), world);
@@ -90,9 +87,10 @@ export function start(world: World, server: ServerConfig) {
 		world.maps.push(house2);
 	}
 
-	if (BETA) {
+	if (BETA || DEVELOPMENT) {
 		world.maps.push(createPaletteMap(world));
 		world.maps.push(createCopyMainMap(world));
+		world.maps.push(createMain2Map(world));
 	}
 
 	if (DEVELOPMENT) {
