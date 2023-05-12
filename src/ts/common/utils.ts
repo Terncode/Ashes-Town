@@ -733,7 +733,7 @@ export function deduplicateInPlace<A = any>(array: A[]): A[] {
 
 export function getSignature(account: AccountData) {
 	const d = new Date();
-	const day = d.getDay();
+	const day = d.getDate();
 	const month = d.toLocaleString('default', { month: 'short' });
 	const year = d.getFullYear();
 	return `- ${account.name} ${day}-${month}-${year}`;
