@@ -983,9 +983,9 @@ export async function saveMapEditorCache(world: World, map: ServerMap, accountId
 	}
 	name = name || map.id;
 	const uniqueName = await bruteUniqueName(name, ex2, name => fs.existsSync(pathTo(...[...mapStoreCacheLocation,  name])));
-	const mapEntities = world.editorAdded.values();
+	const mapEntities = Array.from(world.editorAdded);
 	const allEntities: ServerEntity[] = [];
-	for (const entities of mapEntities) {
+	for (const [, entities] of mapEntities) {
 		for (const added of entities) {
 			for (const entity of added.entities) {
 				const worldMap = world.maps.find(m => m.regions.some(r => includes(r.entities, entity)));
@@ -1015,7 +1015,6 @@ export async function saveMapEditorCache(world: World, map: ServerMap, accountId
 
 export async function loadMapCache(world: World, map: ServerMap, mapName: string, accountId: string) {
 	const dirPath = pathTo(...mapStoreCacheLocation);
-	console.log(mapName);
 	if (!fs.existsSync(dirPath)) {
 		await fs.promises.mkdir(dirPath);
 	}
@@ -1034,7 +1033,6 @@ export async function loadMapCache(world: World, map: ServerMap, mapName: string
 			let failed = 0;
 			let loaded = 0;
 
-			console.log(entities);
 			for (const decodedEntity of entities) {
 				const typeName = decodedEntity.typeName;
 				const typeNumber = getEntityType(typeName);
