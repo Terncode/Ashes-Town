@@ -460,7 +460,7 @@ export class PonyTownGame implements Game {
 		this.setZoom(scale === 5 || scale === 7 ? ++scale : scale);
 	}
 	zoomOut() {
-		let scale = Math.max(1, this.zoom - 1);
+		let scale = Math.max(MIN_SCALE, this.zoom - 1);
 		this.setZoom(scale === 5 || scale === 7 ? --scale : scale);
 	}
 	select(pony: Pony | undefined) {
