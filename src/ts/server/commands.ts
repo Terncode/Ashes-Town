@@ -895,11 +895,11 @@ export function createCommands(world: World): Command[] {
 				`${(memory / 1024).toFixed(2)} kb ${entities} entities`;
 			saySystem(client, message);
 		}),
-		command(['loadmap', 'alet'], '/loadmap <file name> - load map from file', 'admin', ({ world }, client, message) => {
+		command(['loadtiles', 'alet'], '/loadtiles <file name> - load map tiles from file', 'admin', ({ world }, client, message) => {
 			execWithFileName(client, message, fileName =>
 				loadMapFromFile(world, client.map, pathTo('store', `${fileName}.json`), { loadOnlyTiles: true }));
 		}),
-		command(['savemap', 'aset'], '/savemap <file name> - save map to file', 'admin', (_, client, message) => {
+		command(['savetiles', 'aset'], '/savetiles <file name> - save map tiles to file', 'admin', (_, client, message) => {
 			execWithFileName(client, message, async fileName => {
 				await saveMapToFile(client.map, pathTo('store', `${fileName}.json`), { saveTiles: true });
 				// await saveMapToFileBinary(client.map, pathTo('store', `${fileName}.bin`));
