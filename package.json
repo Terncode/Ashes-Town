@@ -43,6 +43,7 @@
     "test-inspect": "mocha \"src/scripts/tests/**/*.spec.js\" -R progress --inspect --exit --watch",
     "validate-files": "node src/scripts/experiments/validate-imports.js",
     "convert-map-from-file": "node src/scripts/experiments/convert-map-from-file.js",
+    "inject-cache": "node src/scripts/experiments/inject-editor-cache-into-map.js",
     "locale-eject": "node src/scripts/experiments/eject-localization.js",
     "locale-inject": "node src/scripts/experiments/inject-localization.js",
     "i": "npm install --legacy-peer-deps",

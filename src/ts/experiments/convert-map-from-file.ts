@@ -1,12 +1,16 @@
+(global as any).BETA = true;
+(global as any).DEVELOPMENT = true;
+(global as any).SERVER = true;
+(global as any).TESTS = false;
 import { fromByteArray } from 'base64-js';
 import * as fs from 'fs';
-import { escapeRegExp, flatten } from 'lodash';
+import * as path from 'path';
 import { argv } from 'yargs';
 import { REGION_SIZE } from '../common/constants';
 import { camelCase } from '../lodash';
 import { deserializeMapEverything, SerializedMap } from '../server/serverMap';
+import { generateAddable, guessFileLocation } from './map-converter';
 
-const lineBreak = 10;
 const mapPath = `./src/ts/server/maps`;
 
 interface TemplateData {
@@ -35,7 +39,7 @@ const template = (data: TemplateData) => [
 	``,
 	`export function ${data.fnName}(world: World): ServerMap {`,
 	`	const map = createServerMap('${data.id.replace(/ |-/, '_')}' as any, // TOFIX: add map id to interface`,
-	`                               MapType.None, ${data.width}, ${data.height}, TileType.None, MapUsage.Public);`,
+	`		MapType.None, ${data.width}, ${data.height}, TileType.None, MapUsage.Public);`,
 	`	const add = (entity: ServerEntity) => world.addEntity(entity, map);`,
 	``,
 	`	deserializeMap(map, mapData);`,
@@ -53,89 +57,6 @@ function getFileName() {
 	return fileName;
 }
 
-function guessFileLocation(fileName: string) {
-	const fileNames: string[] = [fileName];
-	if (!fileName.endsWith('.atmap')) {
-		fileNames.push(`${fileName}.atmap`);
-	}
-	const guess = flatten(fileNames.map(fileName => [
-		`./${fileName}`,
-		`./store/${fileName}`,
-	]));
-
-	return guess.find(e => fs.existsSync(e));
-}
-
-function generateMapCode(data: SerializedMap) {
-	const entitiesRaw = fs.readFileSync('./src/scripts/common/entities.js', 'utf-8');
-
-	let codeBuilder = '';
-	const addLine = (line: string) => codeBuilder += `${line ? `	${line}` : ''}\n`;
-	const unableToFind = [];
-
-	let added = 0;
-	let total = data.entities.length;
-	let write = true;
-	const fnNames = [
-		'doodad',
-		'registerMix',
-		'collectable',
-		'woodenFenceBeamH',
-		'woodenFencePole',
-		'decal',
-		'cliff',
-		'decalOffset',
-	].join('|');
-
-	for (let i = 0; i < data.entities.length; i++) {
-		const entity = data.entities[i];
-		const { typeName, x, y } = entity;
-
-		const reg = new RegExp(`exports\\.([a-zA-Z0-9_]+) = (${fnNames})\\(n?\\(?'${escapeRegExp(typeName)}'\\)`);
-		const match =  entitiesRaw.match(reg);
-
-		if (match) {
-			addLine(`add(entities.${match[1]}(${x}, ${y}));`);
-			added++;
-			write = true;
-		} else {
-			unableToFind.push(entity);
-		}
-		if (added % lineBreak === 0 && write) {
-			addLine(`// Added: ${added} / ${total}`);
-			write = false;
-		}
-	}
-
-	if (unableToFind.length) {
-		addLine('');
-		addLine('// Unable to add entities. Using alterative methods');
-		addLine('const tryAdd = (name: string, x: number, y: number) => {');
-		addLine('	try {');
-		addLine('		const type = entities.getEntityType(name);');
-		addLine('		const entity = entities.createAnEntity(type, 0, x, y, {}, mockPaletteManager, world);');
-		addLine('		add(entity);');
-		addLine('	} catch (error) {');
-		addLine('		DEVELOPMENT && console.error(\'Failed to add entity\', error);');
-		addLine('	}');
-		addLine('};');
-		addLine('');
-		for (let i = 0; i < unableToFind.length; i++) {
-			const entity = unableToFind[i];
-			const { typeName, x, y} = entity;
-			addLine(`tryAdd('${typeName}', ${x}, ${y});`);
-
-			if (i % lineBreak === 0) {
-				addLine(`// Added: ${added + i} / ${total}`);
-			}
-		}
-	}
-
-	return {
-		code: codeBuilder,
-		missingEntity: !!unableToFind.length
-	};
-}
 
 function generateTile(data: SerializedMap) {
 	const buffer = [];
@@ -161,7 +82,7 @@ function main() {
 		console.log(`File name was not provided! suffix you command with file name."`);
 		process.exit(1);
 	}
-	const fileLocation = guessFileLocation(fileName);
+	const fileLocation = guessFileLocation(fileName, 'map-saves', 'atmap');
 	if (!fileLocation) {
 		console.log(`File ${fileName} was not found!`);
 		process.exit(1);
@@ -186,7 +107,7 @@ function main() {
 	const width =  Math.round(data.width / REGION_SIZE);
 	const height = Math.round(data.height / REGION_SIZE);
 
-	const mapData = generateMapCode(data);
+	const mapData = generateAddable(data.entities);
 
 	let mock = '';
 	if (mapData.missingEntity) {
@@ -208,9 +129,9 @@ function main() {
 		tilesData,
 	};
 
-	const path = `./src/ts/server/maps/${fileNameDump}`;
-	fs.writeFileSync(path, template(templateData).join('\n'));
-	console.log(`File generated under: ${path}`);
+	const pathStr = path.join('src', 'ts','server', 'maps', fileNameDump);
+	fs.writeFileSync(pathStr, template(templateData).join('\n'));
+	console.log(`File generated under: ${pathStr}`);
 }
 
 main();
