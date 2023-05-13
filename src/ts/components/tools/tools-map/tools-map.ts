@@ -1,11 +1,11 @@
-import { Component, OnInit, ElementRef, ViewChild } from '@angular/core';
+import { Component, OnInit, ElementRef, ViewChild, HostListener } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { disableImageSmoothing, createCanvas } from '../../../common/canvasUtils';
 import { tileHeight, tileWidth, REGION_SIZE } from '../../../common/constants';
 import { faHome } from '../../../client/icons';
 import { updateMap, createWorldMap, setRegion, setTile } from '../../../client/worldMap';
 import {
-	Season, DrawOptions, defaultDrawOptions, EntityFlags, Entity, WorldMap, MapType, MapFlags, Holiday
+	Season, DrawOptions, defaultDrawOptions, EntityFlags, Entity, WorldMap, MapType, MapFlags, Holiday, Point
 } from '../../../common/interfaces';
 import { drawCanvas } from '../../../graphics/contextSpriteBatch';
 import { paletteSpriteSheet } from '../../../generated/sprites';
@@ -19,7 +19,7 @@ import {
 	createAnEntity, cloud, pony, apple, apple2, orange, orange2, candy, gift1, gift2, appleGreen, appleGreen2, sewersVoidDev, stableDoor
 } from '../../../common/entities';
 import { drawMap } from '../../../client/draw';
-import { includes, observableToPromise, hasFlag } from '../../../common/utils';
+import { includes, observableToPromise, hasFlag, point } from '../../../common/utils';
 import { getShadowColor, HOUR_LENGTH, createLightData } from '../../../common/timeUtils';
 import { StorageService } from '../../services/storageService';
 import { getTileColor } from '../../../common/colors';
@@ -47,9 +47,11 @@ export interface ToolsMapInfo {
 })
 export class ToolsMap implements OnInit {
 	readonly homeIcon = faHome;
-	@ViewChild('canvas', { static: true }) canvas!: ElementRef;
+	lastMouseDown?: Point;
+	@ViewChild('canvas', { static: true }) canvas!: ElementRef<HTMLCanvasElement>;
+	@ViewChild('container', { static: true }) container!: ElementRef<HTMLDivElement>;
 	maps: string[] = [];
-	selectedMap = '';
+	selectedMap = 'main';
 	grid = false;
 	private map?: WorldMap;
 	private info?: ToolsMapOtherInfo;
@@ -114,6 +116,26 @@ export class ToolsMap implements OnInit {
 	png() {
 		saveCanvas(this.canvas.nativeElement, 'map.png');
 	}
+	@HostListener('window:mouseup') 
+	mouseUp() {
+		this.lastMouseDown = undefined;
+	}
+	mouseDown(mouseEvent: MouseEvent) {
+		this.lastMouseDown = point(mouseEvent.pageX, mouseEvent.pageY);
+	}
+	moveMouse(mouseEvent: MouseEvent) {
+		if (this.lastMouseDown) {
+			const { x, y } = this.lastMouseDown;
+			const xx = mouseEvent.pageX - x;
+			const yy = mouseEvent.pageY - y;
+			this.lastMouseDown.x = mouseEvent.pageX;
+			this.lastMouseDown.y = mouseEvent.pageY;
+			const div = this.container.nativeElement;
+			div.scrollLeft -= xx;
+			div.scrollTop -= yy;
+			//console.log(div.scroll, div.scrollLeft,xx,yy);
+		}
+	}
 	private draw() {
 		if (this.map && this.info) {
 			if (this.type === 'regular') {
@@ -173,7 +195,6 @@ function drawTheMap(canvas: HTMLCanvasElement, map: WorldMap, info: ToolsMapOthe
 		updateMap(map, 0);
 		drawMap(batch, map, camera, {} as any, drawOptions, tileSets, []);
 	});
-
 	canvas.width = Math.floor(mapCanvas.width / scale);
 	canvas.height = Math.floor(mapCanvas.height / scale);
 	const context = canvas.getContext('2d')!;
