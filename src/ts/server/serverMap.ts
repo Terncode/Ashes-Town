@@ -814,7 +814,7 @@ export function clearMap(world: World, map: ServerMap, everything: boolean) {
 }
 
 
-interface DecodedEntity {
+export interface DecodedEntity {
 	typeName: string;
 	name: string | null;
 	x: number,
@@ -885,6 +885,13 @@ export interface SerializedMap {
 	width: number;
 	height: number;
 	tiles: number[];
+	entities: DecodedEntity[];
+}
+
+export interface SerializeEditorCache {
+	date: Date;
+	accountId: string;
+	mapName: string;
 	entities: DecodedEntity[];
 }
 
@@ -1059,6 +1066,23 @@ export async function getMapInfos(): Promise<WorldMapFileData[]> {
 }
 
 
+export function deserializeEditorCache(buffer: Uint8Array): SerializeEditorCache {
+	const reader = createBinaryReader(buffer);
+	const version = readUint8(reader);
+	if (version !== MAP_SAVE_VERSION) throw new Error(`Cache deserializer missing for version ${version}`);
+	const date = decodeStringFromUint8Array(readUint8Array(reader))!;
+	const accountId = decodeStringFromUint8Array(readUint8Array(reader))!;
+	const actualMapName = decodeStringFromUint8Array(readUint8Array(reader))!;
+	const entities = decodeEntities(readUint8Array(reader)!);
+	return {
+		date: new Date(date),
+		accountId,
+		mapName: actualMapName,
+		entities
+	};
+}
+
+
 export async function loadMapCache(world: World, map: ServerMap, mapName: string, accountId: string) {
 	const dirPath = pathTo(...mapStoreCacheLocation);
 	if (!fs.existsSync(dirPath)) {
@@ -1069,13 +1093,7 @@ export async function loadMapCache(world: World, map: ServerMap, mapName: string
 		const path = pathTo(...[...mapStoreCacheLocation, mapName]);
 		if (fs.existsSync(path)) {
 			const buffer = await fs.promises.readFile(path);
-			const reader = createBinaryReader(new Uint8Array(buffer));
-			const version = readUint8(reader);
-			if (version !== MAP_SAVE_VERSION) throw new Error(`Cache deserializer missing for version ${version}`);
-			/* const date = */ decodeStringFromUint8Array(readUint8Array(reader))!;
-			/* const accountId = */ decodeStringFromUint8Array(readUint8Array(reader))!;
-			/* const actualMapName = */ decodeStringFromUint8Array(readUint8Array(reader))!;
-			const entities = decodeEntities(readUint8Array(reader)!);
+			const { entities } = deserializeEditorCache(new Uint8Array(buffer));
 			let failed = 0;
 			let loaded = 0;
 

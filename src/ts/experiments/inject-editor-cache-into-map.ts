@@ -105,7 +105,7 @@ function main() {
 	const data = deserializeEditorCache(buffer);
 	const addable = generateAddable(data.entities, strIndent);
 	codeBuilder.injectable.push('');
-	codeBuilder.injectable.push(`${strIndent}// Start of generated code from injectable`);
+	codeBuilder.injectable.push(`${strIndent} // Start of generated code from injectable`);
 	codeBuilder.injectable.push('');
 	const generatedLines = addable.code.split('\n');
 	for (let i = 0; i < generatedLines.length; i++) {
