@@ -318,10 +318,10 @@ if (args.tools) {
 	const toolsPage = index.user(
 		production, '/tools/', 'style-tools.css', 'bootstrap-tools.js', 'bootstrap-tools.js', undefined, true, !!args.local, false);
 
-	app.get('/tools', ...sessionMiddlewares(), auth, (_, res) => res.send(toolsPage.page));
-	app.get('/tools/*', ...sessionMiddlewares(), auth, (_, res) => res.send(toolsPage.page));
+	app.get('/tools', ...adminMiddlewares(), auth, (_, res) => res.send(toolsPage.page));
+	app.get('/tools/*', ...adminMiddlewares(), auth, (_, res) => res.send(toolsPage.page));
 
-	app.use('/api-tools', ...sessionMiddlewares(), apiTools(server, settings, theWorld));
+	app.use('/api-tools', ...adminMiddlewares(), apiTools(server, settings, theWorld));
 	app.get('/api-tools/*', (_, res) => res.sendStatus(404));
 }
 
