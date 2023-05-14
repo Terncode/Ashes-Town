@@ -140,8 +140,8 @@ export function createHouseInterior3(world: World): ServerMap {
 	add(entities.bedDoubleLeft(2.21875, 5.25));
 	add(entities.shelf1(11.28125, 5.167));
 	add(entities.oven(10.6875, 5.25));
-	add(entities.kitchensink1(11.65625, 5.25));
-	add(entities.kitchencabinet2(12.59375, 5.25));
+	add(entities.kitchensink1(11.625, 5.25));
+	add(entities.kitchencabinet2(12.5625, 5.25));
 	add(entities.pan2(11.063, 5.375)).interact = createCoolDownGive(entities.pan2.type);
 
 	const remove = (entity: ServerEntity) => world.removeEntity(entity, map);
