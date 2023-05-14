@@ -35,40 +35,40 @@ export function readUint8(reader: BinaryReader) {
 	return reader.view.getUint8(offset);
 }
 
-export function readInt16(reader: BinaryReader) {
+export function readInt16(reader: BinaryReader, littleEndian = true) {
 	const offset = reader.offset;
 	reader.offset += BYTE_LEN_INT16;
-	return reader.view.getInt16(offset, true);
+	return reader.view.getInt16(offset, littleEndian);
 }
 
-export function readUint16(reader: BinaryReader) {
+export function readUint16(reader: BinaryReader, littleEndian = true) {
 	const offset = reader.offset;
 	reader.offset += BYTE_LEN_UINT16;
-	return reader.view.getUint16(offset, true);
+	return reader.view.getUint16(offset, littleEndian);
 }
 
-export function readInt32(reader: BinaryReader) {
+export function readInt32(reader: BinaryReader, littleEndian = true) {
 	const offset = reader.offset;
 	reader.offset += BYTE_LEN_INT32;
-	return reader.view.getInt32(offset, true);
+	return reader.view.getInt32(offset, littleEndian);
 }
 
-export function readUint32(reader: BinaryReader) {
+export function readUint32(reader: BinaryReader, littleEndian = true) {
 	const offset = reader.offset;
 	reader.offset += BYTE_LEN_UINT32;
-	return reader.view.getUint32(offset, true);
+	return reader.view.getUint32(offset, littleEndian);
 }
 
-export function readFloat32(reader: BinaryReader) {
+export function readFloat32(reader: BinaryReader, littleEndian = true) {
 	const offset = reader.offset;
 	reader.offset += BYTE_LEN_FLOAT32;
-	return reader.view.getFloat32(offset, true);
+	return reader.view.getFloat32(offset, littleEndian);
 }
 
-export function readFloat64(reader: BinaryReader) {
+export function readFloat64(reader: BinaryReader, littleEndian = true) {
 	const offset = reader.offset;
 	reader.offset += BYTE_LEN_FLOAT64;
-	return reader.view.getFloat64(offset, true);
+	return reader.view.getFloat64(offset, littleEndian);
 }
 
 export function readBytes(reader: BinaryReader, length: number) {

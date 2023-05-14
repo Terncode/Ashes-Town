@@ -133,33 +133,33 @@ export function writeUint8(writer: BinaryWriter, value: number) {
 	writer.offset += BYTE_LEN_UINT8;
 }
 
-export function writeInt16(writer: BinaryWriter, value: number) {
-	writer.view.setInt16(writer.offset, value | 0, true);
+export function writeInt16(writer: BinaryWriter, value: number, littleEndian = true) {
+	writer.view.setInt16(writer.offset, value | 0, littleEndian);
 	writer.offset += BYTE_LEN_INT16;
 }
 
-export function writeUint16(writer: BinaryWriter, value: number) {
-	writer.view.setUint16(writer.offset, value | 0, true);
+export function writeUint16(writer: BinaryWriter, value: number, littleEndian = true) {
+	writer.view.setUint16(writer.offset, value | 0, littleEndian);
 	writer.offset += BYTE_LEN_UINT16;
 }
 
-export function writeInt32(writer: BinaryWriter, value: number) {
-	writer.view.setInt32(writer.offset, value | 0, true);
+export function writeInt32(writer: BinaryWriter, value: number, littleEndian = true) {
+	writer.view.setInt32(writer.offset, value | 0, littleEndian);
 	writer.offset += BYTE_LEN_INT32;
 }
 
-export function writeUint32(writer: BinaryWriter, value: number) {
-	writer.view.setUint32(writer.offset, value | 0, true);
+export function writeUint32(writer: BinaryWriter, value: number, littleEndian = true) {
+	writer.view.setUint32(writer.offset, value | 0, littleEndian);
 	writer.offset += BYTE_LEN_UINT32;
 }
 
-export function writeFloat32(writer: BinaryWriter, value: number) {
-	writer.view.setFloat32(writer.offset, +value, true);
+export function writeFloat32(writer: BinaryWriter, value: number, littleEndian = true) {
+	writer.view.setFloat32(writer.offset, +value, littleEndian);
 	writer.offset += BYTE_LEN_FLOAT32;
 }
 
-export function writeFloat64(writer: BinaryWriter, value: number) {
-	writer.view.setFloat64(writer.offset, +value, true);
+export function writeFloat64(writer: BinaryWriter, value: number, littleEndian = true) {
+	writer.view.setFloat64(writer.offset, +value, littleEndian);
 	writer.offset += BYTE_LEN_FLOAT64;
 }
 
