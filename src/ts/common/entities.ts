@@ -2582,6 +2582,8 @@ export const drinkpink1 = collectable(n('drinkpink1'), sprites.drinks_pink1, 0, 
 export const drapis1 = collectable(n('drapis1'), sprites.drinks_beer1, 0, mixPickable(30, 50), mixFlags(EntityFlags.Usable));
 export const lemonade2 = collectable(n('lemonade2'), sprites.drinks_lemonade, 0, mixPickable(30, 52), mixFlags(EntityFlags.Usable));
 export const mug1 = collectable(n('mug1'), sprites.drinks2_mug1, 0, mixPickable(28, 46), mixFlags(EntityFlags.Usable));
+export const mug1Saloon = collectable(n('mug1Saloon'), sprites.drinks2_mug1, 0, mixPickable(28, 46), mixFlags(EntityFlags.Usable));
+export const mug1SaloonFlipped = collectable(n('mug1SaloonFlipped'), sprites.drinks2_mug1Flipped, 3, mixPickable(28, 46), mixFlags(EntityFlags.Usable));
 export const lemonade1held = collectable(n('lemonade1held'), sprites.drinks2_glassLemonade, 0, mixPickable(31, 49), mixFlags(EntityFlags.Usable));
 export const lemonade1 = doodad(n('lemonade1'), sprites.drinks2_glassLemonade, 2, 7, 0);
 export const water2 = doodad(n('water2'), sprites.drinks2_glassWater, 2, 7, 0, mixFlags(EntityFlags.Interactive), mixInteract(-3, -9, 8, 12, 2));
@@ -2674,6 +2676,25 @@ export const bottle1Tall2 = doodad(n('bottle1Tall2'), sprites.drinks_green1, 2, 
 export const bottle2Tall2 = doodad(n('bottle2Tall2'), sprites.drinks_brown1, 2, 72, 0, mixFlags(EntityFlags.StaticY), mixInteract(-2, -72, 6, 15, 2), mixOrder(1));
 export const vodkaTall2 = doodad(n('vodkaTall2'), sprites.drinks_vodka1, 2, 72, 0, mixFlags(EntityFlags.StaticY), mixInteract(-2, -72, 6, 15, 2), mixOrder(1));
 
+const saloonTableTaller = 27;
+export const salooninteractibleTallB = registerMix(n('salooninteractibleTallB'),
+	mixFlags(EntityFlags.Interactive),
+	mixInteract(-9, -50 + saloonTableTaller, 18, 16, 3));
+export const bottle1TallB = doodad(n('bottle1TallB'), sprites.drinks_green1, 2, 50 - saloonTableTaller, 0, mixFlags(EntityFlags.StaticY), mixInteract(-2, -50 + saloonTableTaller, 6, 15, 2), mixOrder(1));
+export const bottle2TallB = doodad(n('bottle2TallB'), sprites.drinks_brown1, 2, 50 - saloonTableTaller, 0, mixFlags(EntityFlags.StaticY), mixInteract(-2, -50 + saloonTableTaller, 6, 15, 2), mixOrder(1));
+export const whiskey1TallB = doodad(n('whiskey1TallB'), sprites.drinks_whiskey1, 2, 50 - saloonTableTaller, 0, mixFlags(EntityFlags.StaticY), mixInteract(-2, -50 - saloonTableTaller, 6, 13, 2), mixOrder(1));
+export const vodkaTallB = doodad(n('vodkaTallB'), sprites.drinks_vodka1, 2, 50 - saloonTableTaller, 0, mixFlags(EntityFlags.StaticY), mixInteract(-3, -50 + saloonTableTaller, 7, 17, 2), mixOrder(1));
+export const sparkleCola1TallB = doodad(n('sparkleCola1TallB'), sprites.drinks_sparklecola1, 2, 50 - saloonTableTaller, 0, mixFlags(EntityFlags.StaticY), mixInteract(-2, -50 + saloonTableTaller, 6, 15, 2), mixOrder(1));
+export const lemonade2TallB = doodad(n('lemonade2TallB'), sprites.drinks_lemonade, 2, 50 - saloonTableTaller, 0, mixFlags(EntityFlags.StaticY), mixInteract(-2, -50 + saloonTableTaller, 6, 16, 2), mixOrder(1));
+export const drinkpink1TallB = doodad(n('drinkpink1TallB'), sprites.drinks_pink1, 2, 50 - saloonTableTaller, 0, mixFlags(EntityFlags.StaticY), mixInteract(-2, -50 + saloonTableTaller, 6, 15, 2), mixOrder(1));
+export const drapis1TallB = doodad(n('drapis1TallB'), sprites.drinks_beer1, 2, 50 - saloonTableTaller, 0, mixFlags(EntityFlags.StaticY), mixInteract(-2, -50 + saloonTableTaller, 6, 15, 2), mixOrder(1));
+export const mug1TallB = doodad(n('mug1TallB'), sprites.drinks2_mug1, 2, 45 - saloonTableTaller, 0, mixInteract(-2, -47 + saloonTableTaller, 8, 12, 2), mixOrder(1));
+export const lemonade1TallB = doodad(n('lemonade1TallB'), sprites.drinks2_glassLemonade, 2, 47 - saloonTableTaller, 0, mixFlags(EntityFlags.StaticY), mixInteract(-3, -49 + saloonTableTaller, 8, 13, 2), mixOrder(1));
+export const evergrain1TallB = doodad(n('evergrain1TallB'), sprites.drinks_everclear, 2, 51 - saloonTableTaller, 0, mixFlags(EntityFlags.StaticY), mixInteract(-3, -51 + saloonTableTaller, 8, 16, 2), mixOrder(1));
+export const water1TallB = doodad(n('water1TallB'), sprites.drinks_water, 2, 50 - saloonTableTaller, 0, mixFlags(EntityFlags.StaticY), mixInteract(-2, -50 + saloonTableTaller, 6, 15, 2), mixOrder(1));
+export const beermug1TallB = doodad(n('beermug1TallB'), sprites.drinks2_beermugEmpty, 0, 47 - saloonTableTaller, 0, mixInteract(0, -47 + saloonTableTaller, 13, 13));
+export const beermug2TallB = doodad(n('beermug2TallB'), sprites.drinks2_beermugHalf, 0, 47 - saloonTableTaller, 0, mixInteract(0, -47 + saloonTableTaller, 13, 13));
+export const beermug3TallB = doodad(n('beermug3TallB'), sprites.drinks2_beermugFull, 0, 47 - saloonTableTaller, 0, mixInteract(0, -47 + saloonTableTaller, 13, 13));
 
 // winter
 
@@ -6553,6 +6574,9 @@ export const beermug1Tall = doodad(n('beermug1Tall'), sprites.drinks2_beermugEmp
 export const beermug1 = collectable(n('beermug1'), sprites.drinks2_beermugEmpty, 0, mixPickable(27, 49));
 export const beermug2 = collectable(n('beermug2'), sprites.drinks2_beermugHalf, 0, mixPickable(27, 49), mixFlags(EntityFlags.Usable));
 export const beermug3 = collectable(n('beermug3'), sprites.drinks2_beermugFull, 0, mixPickable(27, 49), mixFlags(EntityFlags.Usable));
+export const beermug1Flipped = collectable(n('beermug1Flipped'), sprites.drinks2_beermugEmptyFlipped, 4);
+export const beermug2Flipped = collectable(n('beermug2Flipped'), sprites.drinks2_beermugHalfFlipped, 4);
+export const beermug3Flipped = collectable(n('beermug3Flipped'), sprites.drinks2_beermugFullFlipped, 4);
 
 export const beermug1Tall1 = doodad(n('beermug1Tall1'), sprites.drinks2_beermugEmpty, 0, 47, 0, mixInteract(0, -47, 13, 13));
 export const beermug2Tall1 = doodad(n('beermug2Tall1'), sprites.drinks2_beermugHalf, 0, 47, 0, mixInteract(0, -47, 13, 13));
