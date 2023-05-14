@@ -468,6 +468,7 @@ export const sheets: (Sheet | Spacer)[] = [
 		file: 'neck-accessory',
 		fieldName: 'neckAccessory',
 		layers: [
+			{ name: 'behind', set: 'neckAccessoriesBehind' },
 			{ ...bodyLayer, head: false },
 			{ name: 'front', set: 'neckAccessories' },
 			{ name: '<head>', head: true },

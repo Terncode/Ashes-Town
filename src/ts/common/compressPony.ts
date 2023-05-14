@@ -9,7 +9,7 @@ import * as sprites from '../generated/sprites';
 import { colorToHexRGB, parseColor, removeAlpha } from './color';
 import {
 	SLEEVED_ACCESSORIES, SLEEVED_BACK_ACCESSORIES, frontHooves, mergedFacialHair, mergedMasks, mergedBackAccessories, mergedManes,
-	mergedBackManes, mergedExtraAccessories, mergedHeadAccessories, BATTLE_SADDLE, mergedWaistBattleAccessories, mergedBodyExtras
+	mergedBackManes, mergedExtraAccessories, mergedHeadAccessories, BATTLE_SADDLE, mergedWaistBattleAccessories, mergedBodyExtras, mergedNeckAccessories
 } from '../client/ponyUtils';
 import { CM_SIZE } from './constants';
 
@@ -135,7 +135,7 @@ const setFields: SetDefinition[] = [
 	{ name: 'headAccessory', sets: mergedHeadAccessories },
 	{ name: 'earAccessory', sets: sprites.earAccessories! },
 	{ name: 'faceAccessory', sets: sprites.faceAccessories! },
-	{ name: 'neckAccessory', sets: sprites.neckAccessories[1]! },
+	{ name: 'neckAccessory', sets: mergedNeckAccessories! },
 	{ name: 'frontLegAccessory', sets: sprites.frontLegAccessories[1]! },
 	{ name: 'backLegAccessory', sets: sprites.backLegAccessories[1]!, omit: info => !!info.lockBackLegAccessory },
 	{ name: 'backAccessory', sets: mergedBackAccessories! },

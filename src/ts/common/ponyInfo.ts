@@ -9,7 +9,7 @@ import { parseColorFast, colorToHexRGB, darkenForOutline, parseColor, makeTransp
 import { BLACK, fillToOutline, fillToOutlineColor, WHITE, TRANSPARENT, fillToOutlineWithDarkenAlpha, fillToOutlineAlpha } from './colors';
 import {
 	mergedManes, mergedBackManes, mergedFacialHair, mergedMasks, mergedEarAccessories, mergedChestAccessories,
-	SLEEVED_ACCESSORIES, mergedBackAccessories, mergedExtraAccessories, mergedHeadAccessories, mergedBodyExtras, SLEEVED_BACK_ACCESSORIES, BATTLE_SADDLE
+	SLEEVED_ACCESSORIES, mergedBackAccessories, mergedExtraAccessories, mergedHeadAccessories, mergedBodyExtras, SLEEVED_BACK_ACCESSORIES, BATTLE_SADDLE, mergedNeckAccessories
 } from '../client/ponyUtils';
 
 const FILLS = ['1e90ff', '32cd32', 'da70d6', 'dc143c', '7fffd4', 'ffff00', '8a3d34'];
@@ -642,7 +642,7 @@ export function toPaletteGeneric<T>(
 		earAccessory: toSet(info.earAccessory, mergedEarAccessories),
 		faceAccessory: toSetExtra(info.faceAccessory, sprites.faceAccessories),
 		// faceAccessoryExtraPalette: getExtraPartPalette(info.faceAccessory, sprites.faceAccessoriesExtra, manager),
-		neckAccessory: toSet(info.neckAccessory, sprites.neckAccessories[1]),
+		neckAccessory: toSet(info.neckAccessory, mergedNeckAccessories),
 		frontLegAccessory: toSet(
 			info.frontLegAccessory, frontLegAccessories),
 		backLegAccessory: toSet(
