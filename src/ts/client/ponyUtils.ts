@@ -25,8 +25,8 @@ export const HAT_ACCESSORY = [20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32
 export const NO_EAR_HAT_ACCESSORY = [21, 22, 23, 24, 25, 27, 29, 30, 31, 32, 33, 35, 36, 37, 38, 40, 41, 53, 54, 55, 56, 57, 58, 59, 60, 62];
 export const NO_EAR_MASK_ACCESSORY = [7, 17];
 export const FRONT_NECK_ACCESSORIES = [21, 22, 23, 24];
-export const ABOVE_LEG_NECK_ACCESSORIES = [2, 10, 11];
-export const UNDER_BOOP_LEG_NECK_ACCESSORIES = [15, 19, 25, 26];
+export const ABOVE_LEG_NECK_ACCESSORIES = [2, 10]; //11
+export const UNDER_BOOP_LEG_NECK_ACCESSORIES = [15, 19]; //25, 26
 export const SHOW_BACKMANE_HAT_ACCESSORY = [21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62];
 
 export type Sprites = (Sprite | undefined)[];
