@@ -470,6 +470,7 @@ export const sheets: (Sheet | Spacer)[] = [
 		layers: [
 			{ name: 'behind', set: 'neckAccessoriesBehind' },
 			{ ...bodyLayer, head: false },
+			{ name: 'middle', set: 'neckAccessoriesMiddle' },
 			{ name: 'front', set: 'neckAccessories' },
 			{ name: '<head>', head: true },
 		],
