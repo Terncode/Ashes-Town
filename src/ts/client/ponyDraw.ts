@@ -8,7 +8,7 @@ import { WHITE, SHINES_COLOR, FAR_COLOR, TRANSPARENT, fillToOutlineColor, getTil
 import { toInt, hasFlag, /*repeat,*/ flatten, point, includes } from '../common/utils';
 import * as sprites from '../generated/sprites';
 import * as offsets from '../common/offsets';
-import { defaultHeadAnimation, defaultBodyFrame, defaultHeadFrame } from '../common/ponyAnimations';
+import { defaultHeadAnimation, defaultBodyFrame, defaultHeadFrame} from '../common/ponyAnimations';
 import { toWorldX, toWorldY } from '../common/positionUtils';
 import {
 	frontHooves, PONY_WIDTH, PONY_HEIGHT, wings, chestBehind, tails, chest, waistAccessories,
@@ -354,13 +354,14 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	const chestOffset = at(offsets.chestAccessoryOffsets, body)!;
 	let chestX = x + chestOffset.x;
 	const chestY = y + chestOffset.y;
+	const hasFrontNeckAccessory = frontNeckAccessory(info.neckAccessory);
 	//mlem
 	//const chestOffset2 = at(offsetsExtra.chestAccessoryHugeCoatOffsets, body)!;
 	//const chestX2 = x + chestOffset2.x;
 	//const chestY2 = y + chestOffset2.y;
 
 	// neck accessory
-	const hasFrontNeckAccessory = frontNeckAccessory(info.neckAccessory);
+
 
 	if (options.size && options.size !== 1) {
 		batch.save();
