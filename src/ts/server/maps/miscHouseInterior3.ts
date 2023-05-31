@@ -115,7 +115,7 @@ export function createHouseInterior3(world: World): ServerMap {
 	add(entities.fridge2(13.969, 5.75));
 	add(entities.mug1Tall1(12.375, 13.5));
 	add(entities.benchtableTableRuinedSmaller(13.15625, 12.75));
-	add(entities.benchtableTaburet (11.59375, 11));
+	add(entities.benchtableTaburet (11.59375, 10.625));
 	add(entities.benchtableTaburet (14.09375, 10.375));
 	add(entities.window8broken(2.40625, 5.125));
 	add(entities.toilet1ruined(8.53125, 5.25));

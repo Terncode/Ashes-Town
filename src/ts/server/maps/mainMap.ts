@@ -2130,7 +2130,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.benchtableTaburetB(36.6875, 10.5));
 	add(entities.benchtableTaburetB(38.125, 11.5));
 	add(entities.benchtableTaburetB(35.71875, 13.25));
-	add(entities.benchtableTableRuinedSmallerB(35.6875, 13.125));
+	add(entities.benchtableTableRuinedSmallerB(36, 13.125));
 	add(entities.drapis1Tall(35, 13.125));
 	add(entities.bottle1Tall3(36.34375, 13.21));
 	add(entities.mug1Tall1(37, 13.125));
@@ -2184,7 +2184,7 @@ export function createMainMap(world: World): ServerMap {
 	antennae(3.5, 41.875, false, false, add);
 	addCampfireHam(11, 38.5);
 	add(entities.benchtableTableRuined(7.25, 38.5));
-	add(entities.benchtableBenchRuined(7.25, 39));
+	add(entities.benchtableBenchRuined3(7.25, 38.75));
 	add(entities.benchtableBenchRuined2(7.25, 36.25));
 
 	//caps
@@ -2269,18 +2269,18 @@ export function createMainMap(world: World): ServerMap {
 
 
 	add(entities.benchtableTableRuined(88, 64));
-	add(entities.benchtableBenchRuined(88, 64.5));
-	add(entities.benchtableBenchRuined2(88, 61.75));
+	add(entities.benchtableBenchRuined3(88, 64.25));
+	add(entities.benchtableBenchRuined(88, 61.75));
 
 	add(entities.benchtableTableRuined(124, 93));
-	add(entities.benchtableBenchRuined(124, 93.5));
+	add(entities.benchtableBenchRuined(124, 93.25));
 	add(entities.benchtableBenchRuined2(124, 90.75));
-	add(entities.skull2(125.375, 93.875));
+	add(entities.skull2(125.375, 93.5));
 	add(entities.sparkleCola1Tall(125, 93));
 	add(entities.bowlGreyTall1(123.21875, 93));
 
 	add(entities.benchtableTableRuined(154, 154));
-	add(entities.benchtableBenchRuined2(154, 154.5));
+	add(entities.benchtableBenchRuined2(154, 154.25));
 	add(entities.benchtableBenchRuined(154, 151.75));
 
 	const addRadiationParticle = (x: number, y: number) => {
@@ -3479,7 +3479,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.fencemetalwireoffmap(19.75, 160));
 	add(entities.fencemetalwireoffmap2(19.75, 160));
 
-	add(entities.katushka(3.5, 151.25));
+	add(entities.katushka(3.59375, 151.75));
 
 	add(entities.barrel(2.125, 156.5));
 	addRadiationParticles(2.125 - 0.5, 156.5 - 0.46);
@@ -5090,7 +5090,7 @@ export function createMainMap(world: World): ServerMap {
 
 	add(entities.shells7(99.0625, 46.375));
 
-	add(entities.katushka(83.03125, 135.125));
+	add(entities.katushka(82.9375, 135.125));
 	add(entities.benchtableTaburetB(81.125, 133.125));
 	add(entities.benchtableTaburet(83.65625, 131.625));
 	add(entities.benchtableTaburetB(84.96875, 133.875));
@@ -5280,7 +5280,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.trashBychki1(81.813, 133.958));
 	add(entities.trashBychki1(84.031, 132.5));
 	add(entities.trashBychki2(81.531, 134.208));
-	add(entities.trashCan1(83.438, 135.208));
+	add(entities.trashCan1(83.71875, 135.167));
 
 
 	function shelter(x: number, y: number) {

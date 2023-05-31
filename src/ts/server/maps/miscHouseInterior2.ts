@@ -69,7 +69,7 @@ export function createHouseInterior2(world: World): ServerMap {
 	add(entities.mug1Tall1(9.4375, 4.167));
 	add(entities.mug1Tall1(9.625, 4.292));
 	add(entities.teapot1tall(9.1875, 3.375));
-	add(entities.benchtableTableRuinedSmallerB(3.15625, 13.292));
+	add(entities.benchtableTableRuinedSmallerB(3.4375, 13.292));
 	add(entities.benchtableTaburetB (4.8125, 7.375));
 	add(entities.benchtableTaburetB (2.4375, 5.625));
 	//add(entities.window8broken(4.15625, 3.125));
@@ -79,7 +79,7 @@ export function createHouseInterior2(world: World): ServerMap {
 	add(entities.sink1ruined(13.09375, 3.25));
 	add(entities.radio1Tall(3.53125, 3.959));
 	add(entities.tumba(2.84375, 3.875));
-	add(entities.benchtableTableRuinedB(2.5, 8.375));
+	add(entities.benchtableTableRuinedB(2.75, 8.375));
 	add(entities.bowlGreyTall2(2.375, 8.375));
 	add(entities.bowlGreyTall1(3.5, 8.5));
 

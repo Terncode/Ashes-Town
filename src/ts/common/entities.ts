@@ -5686,27 +5686,35 @@ export const poolcue = doodad(n('poolcue'), sprites.saloon_poolcue, 16, 51, 0,
 	mixFlags(EntityFlags.Interactive),
 	mixInteract(-15, -50, 15, 49, 2));
 
-const benchtableCollider1 = mixColliderRect(-49, -34, 112, 42);
-const benchtableCollider2 = mixColliderRect(-41, -34, 101, 36);
+const benchtableCollider1 = mixColliderRect(-56, -34, 112, 42);
+const benchtableCollider2 = mixColliderRect(-51, -34, 101, 36);
 
-export const benchtableTable = doodad(n('benchtableTable'), sprites.benchtable_table, 41, 47, 0, benchtableCollider1, mixFlags(EntityFlags.StaticY));
-export const benchtableBench = doodad(n('benchtableBench'), sprites.benchtable_bench, 47, 3, 0, mixFlags(EntityFlags.StaticY));
-export const benchtableTableRuined = doodad(n('benchtableTableRuined'), sprites.benchtable_tableruined, 41, 47, 0, benchtableCollider1, mixFlags(EntityFlags.StaticY));
-export const benchtableBenchRuined = doodad(n('benchtableBenchRuined'), sprites.benchtable_benchruined, 47, 3, 0, mixFlags(EntityFlags.StaticY));
-export const benchtableBenchRuined2 = doodad(n('benchtableBenchRuined2'), sprites.benchtable_benchruined2, 47, 3, 0, mixFlags(EntityFlags.StaticY));
-export const benchtableTableRuinedSmaller = doodad(n('benchtableTableRuinedSmaller'), sprites.benchtable_tableruinedsmaller, 33, 47, 0, benchtableCollider2, mixFlags(EntityFlags.StaticY));
-export const benchtableTableSmaller = doodad(n('benchtableTableSmaller'), sprites.benchtable_tablesmaller, 33, 47, 0, benchtableCollider2, mixFlags(EntityFlags.StaticY));
+export const benchtableTable = doodad(n('benchtableTable'), sprites.benchtable_table, 48, 47, 0, benchtableCollider1, mixFlags(EntityFlags.StaticY));
+export const benchtableBench = doodad(n('benchtableBench'), sprites.benchtable_bench, 54, 3, 0, mixFlags(EntityFlags.StaticY));
+export const benchtableBench2 = doodad(n('benchtableBench2'), sprites.benchtable_bench2, 54, 3, 0, mixFlags(EntityFlags.StaticY));
+export const benchtableBenchRuined = doodad(n('benchtableBenchRuined'), sprites.benchtable_benchruined, 54, 3, 0, mixFlags(EntityFlags.StaticY));
+export const benchtableBenchRuined2 = doodad(n('benchtableBenchRuined2'), sprites.benchtable_benchruined2, 54, 3, 0, mixFlags(EntityFlags.StaticY));
+export const benchtableBenchRuined3 = doodad(n('benchtableBenchRuined3'), sprites.benchtable_benchruined3, 54, 3, 0, mixFlags(EntityFlags.StaticY));
 
-export const benchtableTableB = doodad(n('benchtableTableB'), sprites.benchtable_table, 41, 47, 1, benchtableCollider1, mixFlags(EntityFlags.StaticY));
-export const benchtableBenchB = doodad(n('benchtableBenchB'), sprites.benchtable_bench, 47, 3, 1, mixFlags(EntityFlags.StaticY));
-export const benchtableTableRuinedB = doodad(n('benchtableTableRuinedB'), sprites.benchtable_tableruined, 41, 47, 1, benchtableCollider1, mixFlags(EntityFlags.StaticY));
-export const benchtableBenchRuinedB = doodad(n('benchtableBenchRuinedB'), sprites.benchtable_benchruined, 47, 3, 1, mixFlags(EntityFlags.StaticY));
-export const benchtableBenchRuined2B = doodad(n('benchtableBenchRuined2B'), sprites.benchtable_benchruined2, 47, 3, 1, mixFlags(EntityFlags.StaticY));
-export const benchtableTableRuinedSmallerB = doodad(n('benchtableTableRuinedSmallerB'), sprites.benchtable_tableruinedsmaller, 33, 47, 1, benchtableCollider2, mixFlags(EntityFlags.StaticY));
-export const benchtableTableSmallerB = doodad(n('benchtableTableSmallerB'), sprites.benchtable_tablesmaller, 33, 47, 1, benchtableCollider2, mixFlags(EntityFlags.StaticY));
+export const benchtableTableRuined = doodad(n('benchtableTableRuined'), sprites.benchtable_tableruined, 48, 47, 0, benchtableCollider1, mixFlags(EntityFlags.StaticY));
+export const benchtableTableRuinedSmaller = doodad(n('benchtableTableRuinedSmaller'), sprites.benchtable_tableruinedsmaller, 43, 47, 0, benchtableCollider2, mixFlags(EntityFlags.StaticY));
+export const benchtableTableSmaller = doodad(n('benchtableTableSmaller'), sprites.benchtable_tablesmaller, 43, 47, 0, benchtableCollider2, mixFlags(EntityFlags.StaticY));
 
-export const benchtableTaburet = doodad(n('benchtableTaburet'), sprites.benchtable_taburet, 15, 5, 0, mixFlags(EntityFlags.StaticY));
-export const benchtableTaburetB = doodad(n('benchtableTaburetB'), sprites.benchtable_taburet, 15, 5, 1, mixFlags(EntityFlags.StaticY));
+export const benchtableTableB = doodad(n('benchtableTableB'), sprites.benchtable_table, 48, 47, 1, benchtableCollider1, mixFlags(EntityFlags.StaticY));
+export const benchtableBenchB = doodad(n('benchtableBenchB'), sprites.benchtable_bench, 54, 3, 1, mixFlags(EntityFlags.StaticY));
+export const benchtableBenchB2 = doodad(n('benchtableBenchB2'), sprites.benchtable_bench2, 54, 3, 1, mixFlags(EntityFlags.StaticY));
+export const benchtableBenchRuinedB = doodad(n('benchtableBenchRuinedB'), sprites.benchtable_benchruined, 54, 3, 1, mixFlags(EntityFlags.StaticY));
+export const benchtableBenchRuined2B = doodad(n('benchtableBenchRuined2B'), sprites.benchtable_benchruined2, 54, 3, 1, mixFlags(EntityFlags.StaticY));
+export const benchtableBenchRuined3B = doodad(n('benchtableBenchRuined3B'), sprites.benchtable_benchruined3, 54, 3, 1, mixFlags(EntityFlags.StaticY));
+
+export const benchtableTableRuinedB = doodad(n('benchtableTableRuinedB'), sprites.benchtable_tableruined, 48, 47, 1, benchtableCollider1, mixFlags(EntityFlags.StaticY));
+export const benchtableTableRuinedSmallerB = doodad(n('benchtableTableRuinedSmallerB'), sprites.benchtable_tableruinedsmaller, 43, 47, 1, benchtableCollider2, mixFlags(EntityFlags.StaticY));
+export const benchtableTableSmallerB = doodad(n('benchtableTableSmallerB'), sprites.benchtable_tablesmaller, 43, 47, 1, benchtableCollider2, mixFlags(EntityFlags.StaticY));
+
+export const benchtableTaburet = doodad(n('benchtableTaburet'), sprites.benchtable_taburet, 14, 5, 0, mixFlags(EntityFlags.StaticY));
+export const benchtableTaburetSide = doodad(n('benchtableTaburetSide'), sprites.benchtable_taburetSide, 12, 5, 0, mixFlags(EntityFlags.StaticY));
+export const benchtableTaburetB = doodad(n('benchtableTaburetB'), sprites.benchtable_taburet, 14, 5, 1, mixFlags(EntityFlags.StaticY));
+export const benchtableTaburetBSide = doodad(n('benchtableTaburetBSide'), sprites.benchtable_taburetSide, 12, 5, 1, mixFlags(EntityFlags.StaticY));
 
 export const tower = doodad(n('tower'), sprites.watchtower_tower, 44, 82, 0);
 export const tower2roof = doodad(n('tower2roof'), sprites.watchtower_tower2roof, 44, 109, 0, mixCover(-48, -72, 90, 56), mixColliderRect(-40, -55, 83, 55), modifyCollidersToNoneFlyable(), mixOrder(1), mixFlags(EntityFlags.SeeThrough));
@@ -6634,19 +6642,10 @@ export const sewersBed7 = doodad(n('sewersBed7'), sprites.misc7_cardb7, 0, -1, 0
 export const sewersPlatformHole1 = doodad(n('sewersPlatformHole1'), sprites.sewers_platformhole1, 0, -5, 1, mixFlags(EntityFlags.StaticY), mixOrder(1));
 export const sewersPlatformHole2 = doodad(n('sewersPlatformHole2'), sprites.sewers_platformhole2, 0, -5, 1, mixFlags(EntityFlags.StaticY), mixOrder(1));
 
-export const hotdogStand1 = registerMix(n('hotdogStand1'),
-	mixDrawSeasonal({
-		summer: { sprite: sprites.building_hotdog_hotdog1, dx: 48, dy: 41, palette: 0 },
-		winter: { sprite: sprites.building_hotdog_hotdog1, dx: 48, dy: 41, palette: 1 },
-	}), mixColliderRect(-42, -20, 68, 22));
+export const hotdogStand1 = doodad(n('hotdogStand1'), sprites.building_hotdog_hotdog1, 48, 41, 0, mixColliderRect(-42, -20, 68, 22));
+export const hotdogStand2 = doodad(n('hotdogStand2'), sprites.building_hotdog_hotdog2, 48, 88, 0, mixCover(-54, -51, 72, 70));
 
-export const hotdogStand2 = registerMix(n('hotdogStand2'),
-	mixDrawSeasonal({
-		summer: { sprite: sprites.building_hotdog_hotdog2, dx: 48, dy: 86, palette: 0 },
-		winter: { sprite: sprites.building_hotdog_hotdog2, dx: 48, dy: 86, palette: 1 },
-	}), mixCover(-54, -51, 72, 70));
-
-export const katushka = doodad(n('katushka'), sprites.katushka, 30, 62, 0, mixColliderRounded(-40, -45, 80, 45, 1));
+export const katushka = doodad(n('katushka'), sprites.katushka, 28, 62, 0, mixColliderRounded(-37, -45, 74, 48, 4));
 
 export const shelf1 = doodad(n('shelf1'), sprites.shelf, 26, 48, 0);
 
