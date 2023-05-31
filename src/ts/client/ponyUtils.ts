@@ -16,7 +16,6 @@ export const PONY_HEIGHT = 70;
 export const BLINK_FRAMES = [2, 6, 6, 4, 2];
 export const SLEEVED_ACCESSORIES = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13];
 export const SLEEVED_BACK_ACCESSORIES = [5, 6];
-export const CHEST_ACCESSORIES_IN_FRONT = [1];
 export const LEG_ACCESSORY_IN_FRONT = [5];
 export const BATTLE_SADDLE = [1];
 export const NO_MANE_HEAD_ACCESSORIES = [0, 16];

@@ -65,7 +65,6 @@ const hasNoEars = checker(NO_EARS_HEAD_ACCESSORIES);
 const sleevedAccessory = partChecker(SLEEVED_ACCESSORIES);
 const sleevedBackAccessory = partChecker(SLEEVED_BACK_ACCESSORIES);
 const gunAccessory = partChecker(BATTLE_SADDLE);
-const chestAccessoryInFront = partChecker(CHEST_ACCESSORIES_IN_FRONT);
 const legAccessoryInFront = partChecker(LEG_ACCESSORY_IN_FRONT);
 const hatAccessory = partChecker(HAT_ACCESSORY);
 const noEarHatAccessory = partChecker(NO_EAR_HAT_ACCESSORY);
@@ -516,7 +515,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	const backAccBow = backAccessoryType === 1;
 	const chestAccessoryType = info.chestAccessory ? info.chestAccessory.type : -1;
 	const chestAccCoat = (chestAccessoryType === 9) || (chestAccessoryType === 12);
-	const isChestAccessoryCape = chestAccessoryInFront(info.chestAccessory);
+	const isChestAccessoryCape = chestAccessoryType === 1;
 	const hasChestAndBack = doesSetExist(info.chestAccessory) && doesSetExist(info.backAccessory);
 	const hasSleeves = sleevedAccessory(info.chestAccessory);
 	const hasBackSleeves = sleevedBackAccessory(info.backAccessory);
