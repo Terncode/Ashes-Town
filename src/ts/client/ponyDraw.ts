@@ -8,7 +8,7 @@ import { WHITE, SHINES_COLOR, FAR_COLOR, TRANSPARENT, fillToOutlineColor, getTil
 import { toInt, hasFlag, /*repeat,*/ flatten, point, includes } from '../common/utils';
 import * as sprites from '../generated/sprites';
 import * as offsets from '../common/offsets';
-import { defaultHeadAnimation, defaultBodyFrame, defaultHeadFrame} from '../common/ponyAnimations';
+import { defaultHeadAnimation, defaultBodyFrame, defaultHeadFrame, boopSit, boopLie} from '../common/ponyAnimations';
 import { toWorldX, toWorldY } from '../common/positionUtils';
 import {
 	frontHooves, PONY_WIDTH, PONY_HEIGHT, wings, chestBehind, tails, chest, waistAccessories,
@@ -516,11 +516,20 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	const backAccBow = backAccessoryType === 1;
 	const chestAccessoryType = info.chestAccessory ? info.chestAccessory.type : -1;
 	const chestAccCoat = (chestAccessoryType === 9) || (chestAccessoryType === 12);
+	const isChestAccessoryCape = chestAccessoryInFront(info.chestAccessory);
 	const hasChestAndBack = doesSetExist(info.chestAccessory) && doesSetExist(info.backAccessory);
 	const hasSleeves = sleevedAccessory(info.chestAccessory);
 	const hasBackSleeves = sleevedBackAccessory(info.backAccessory);
 	const hasLegAccessoryInFront = legAccessoryInFront(info.frontLegAccessory);
 	const hasLegAccessoryInFrontRight = legAccessoryInFront(info.frontLegAccessoryRight);
+
+	const neckAccessory = info.neckAccessory ? info.neckAccessory.type : -1;
+	const neckAccessoryPioneer = neckAccessory === 11;
+	const neckAccessoryPioneerFrameArray = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 24, 25, 41, 42, 43, 44, 45, 46, 47, 48];
+	const neckAccessoryAboveCape = neckAccessory === 2 || neckAccessory === 10 || neckAccessory === 15 || neckAccessory === 19 || neckAccessory === 20 || neckAccessory === 26;
+	const animBoopSit = state.animation === boopSit;
+	const animBoopLie = state.animation === boopLie;
+	const animBoopSitLie = animBoopSit || animBoopLie;
 
 	const frontBehindX = behindX + frontLegOffset.x + frame.frontFarLegX;
 	const frontBehindY = behindY + frontLegOffset.y + frame.frontFarLegY;
@@ -655,20 +664,20 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 
 	}
 
-	const isChestAccessoryInFront = chestAccessoryInFront(info.chestAccessory);
-
 	// chest accessory
-	if (!isChestAccessoryInFront && draw(options, NoDraw.Front)) {
+	if (!isChestAccessoryCape && draw(options, NoDraw.Front)) {
 		drawSet(batch, chest[body], info.chestAccessory, chestX, chestY, WHITE);
 	}
 
 	//behind front leg
-	drawSet(batch, sprites.neckAccessoriesMiddle[body], info.neckAccessory, x + neckOffset.x, y + neckOffset.y, WHITE);
+	if (!(neckAccessoryPioneer && (includes(neckAccessoryPioneerFrameArray, frame.frontLeg)) && !animBoopSitLie)) {
+		drawSet(batch, sprites.neckAccessoriesMiddle[body], info.neckAccessory, x + neckOffset.x, y + neckOffset.y, WHITE);
+	}
 	/* mlem
-	if (!isChestAccessoryInFront && draw(options, NoDraw.Front) && !wearsBigCoat) {
+	if (!isChestAccessoryCape && draw(options, NoDraw.Front) && !wearsBigCoat) {
 		drawSet(batch, chest[body], info.chestAccessory, chestX, chestY, WHITE);
 	}
-	if (!isChestAccessoryInFront && draw(options, NoDraw.Front) && wearsBigCoat) {
+	if (!isChestAccessoryCape && draw(options, NoDraw.Front) && wearsBigCoat) {
 		drawSet(batch, chest[body], info.chestAccessory, chestX2, chestY2, WHITE);
 	}*/
 
@@ -726,10 +735,16 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	}
 	// in front of front leg
 	drawSet(batch, sprites.neckAccessories[body], info.neckAccessory, x + neckOffset.x, y + neckOffset.y, WHITE);
-
-	// chest accessory
-	if (isChestAccessoryInFront && draw(options, NoDraw.Front)) {
+	if (neckAccessoryPioneer && (includes(neckAccessoryPioneerFrameArray, frame.frontLeg)) && !animBoopSitLie) {
+		drawSet(batch, sprites.neckAccessoriesMiddle[body], info.neckAccessory, x + neckOffset.x, y + neckOffset.y, WHITE);
+	}
+	// chest accessory #1 (cape)
+	if (isChestAccessoryCape && draw(options, NoDraw.Front)) {
 		drawSet(batch, chest[body], info.chestAccessory, chestX, chestY, WHITE);
+	}
+	if (isChestAccessoryCape && neckAccessoryAboveCape) {
+		drawSet(batch, sprites.neckAccessories[body], info.neckAccessory, x + neckOffset.x, y + neckOffset.y, WHITE);
+		drawSet(batch, sprites.neckAccessoriesMiddle[body], info.neckAccessory, x + neckOffset.x, y + neckOffset.y, WHITE);
 	}
 
 	// back legs masked
