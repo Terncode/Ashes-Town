@@ -907,12 +907,12 @@ export function createCommands(world: World): Command[] {
 		}),
 
 		//saves json map file to server maps instead of store
-		DEVELOPMENT && command(['qq'], '/qq <file name> - save map to file', 'superadmin', (_, client, message) => {
+		(BETA || DEVELOPMENT) && command(['qq'], '/qq <file name> - save map to file', 'superadmin', (_, client, message) => {
 			execWithFileName(client, message, async fileName => {
 				await saveMapToFile(client.map, pathTo('src/maps/', `${fileName}.json`), { saveTiles: true });
 			});
 		}),
-		BETA && command(['ww'], '/ww <file name> - load map from file', 'admin', ({ world }, client, message) => {
+		(BETA || DEVELOPMENT) && command(['ww'], '/ww <file name> - load map from file', 'admin', ({ world }, client, message) => {
 			execWithFileName(client, message, fileName =>
 				loadMapFromFile(world, client.map, pathTo('src/maps/', `${fileName}.json`), { loadOnlyTiles: true }));
 		}),
