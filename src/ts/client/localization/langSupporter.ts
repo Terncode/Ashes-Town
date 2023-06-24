@@ -97,6 +97,10 @@ export const lSupporterRewards = [
 			default: `${ADDITIONAL_INVENTORY_SUPPORTER2} additional slots for inventory`,
 			ru: `${ADDITIONAL_INVENTORY_SUPPORTER2} дополнительных слотов для инвентаря`,
 		}),
+		DefinedLocalization.define({
+			default: `Access to our test server available at https://test.ashes.town`,
+			ru: `Доступ к нашему тест-серверу доступному по https://test.ashes.town`,
+		}),
 	],
 	[
 		...SUPPORTER_REWARDS_COMMON,
@@ -124,6 +128,10 @@ export const lSupporterRewards = [
 		DefinedLocalization.define({
 			default: `${ADDITIONAL_INVENTORY_SUPPORTER3} additional slots for inventory`,
 			ru: `${ADDITIONAL_INVENTORY_SUPPORTER3} дополнительных слотов для инвентаря`,
+		}),
+		DefinedLocalization.define({
+			default: `Access to our test server available at https://test.ashes.town`,
+			ru: `Доступ к нашему тест-серверу доступному по https://test.ashes.town`,
 		}),
 	],
 ];
