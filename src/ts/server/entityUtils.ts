@@ -2,7 +2,7 @@ import {
 	Entity, Rect, EntityState, UpdateFlags, Action, EntityOrPonyOptions, UpdateType, TileType, canWalk, setAnimationToEntityState, Point
 } from '../common/interfaces';
 import { normalize, containsPoint, boundsIntersect, clamp, pointInXYWH, hasFlag, setFlag } from '../common/utils';
-import { ServerEntity, ServerEntityWithClient, ServerMap, EntityUpdateBase, IClient } from './serverInterfaces';
+import { ServerEntity, ServerEntityWithClient, ServerMap, EntityUpdateBase, IClient, KillableServerEntity } from './serverInterfaces';
 import {
 	isCritter, isDecal, entityInRange, SIT_ON_BOUNDS_WIDTH, SIT_ON_BOUNDS_HEIGHT, SIT_ON_BOUNDS_OFFSET
 } from '../common/entityUtils';
@@ -368,6 +368,10 @@ export function getWayPoints(map: ServerMap) {
 		}
 	}
 	return wayPoints;
+}
+
+export function isKillable(entity: ServerEntity | undefined): entity is KillableServerEntity {
+	return entity ? 'healthHandler' in entity : false;
 }
 
 export function setWayPoints(map: ServerMap, wayPoints: Point[][]) {

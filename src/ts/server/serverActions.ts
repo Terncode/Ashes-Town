@@ -264,18 +264,6 @@ export class ServerActions implements IServerActions, SocketServer {
 					return;
 				this.hiding.requestUnhideAll(this.client);
 				break;
-			case Action.Shoot: {
-				const pony = this.client.pony;
-				if (pony.options && pony.options.hold) {
-					const weapon = holdWeapons.get(pony.options.hold);
-					if (weapon) {
-						if (isMeleeWeapon(weapon)) {
-							meleeAttack(this.client, weapon);
-						}
-					}
-				}
-				break;
-			}
 			default:
 				if (this.client.isSwitchingMap)
 					return;
@@ -410,6 +398,19 @@ export class ServerActions implements IServerActions, SocketServer {
 					//this.client.reporter.danger('Tried to place entity on not allowed spot');
 				}
 				addMapEditCooldown(this.client, SECOND * 2, now);
+				break;
+			}
+			case Action.Shoot: {
+				validateNumber(param, 'param', true);
+				const pony = this.client.pony;
+				if (pony.options && pony.options.hold) {
+					const weapon = holdWeapons.get(pony.options.hold);
+					if (weapon) {
+						if (isMeleeWeapon(weapon)) {
+							meleeAttack(this.client, weapon, this.world, param);
+						}
+					}
+				}
 				break;
 			}
 			default:
@@ -1286,8 +1287,8 @@ export class ServerActions implements IServerActions, SocketServer {
 	}
 }
 
-function validateNumber(value: number, fieldName: string) {
-	if (typeof value !== 'number' || isNaN(value) || !isFinite(value)) {
+function validateNumber(value: number, fieldName: string, allowNull = false) {
+	if ((typeof value !== 'number' || isNaN(value) || !isFinite(value)) && !(allowNull && value === null)) {
 		throw new Error(`Not a number (${fieldName})`);
 	}
 }

@@ -144,6 +144,19 @@ export function getInteractBounds(pony: Pony) {
 		toScreenY(boundsHeight));
 }
 
+export function getHitboxBounds(pony: Pony) {
+	const boundsWidth = 1;
+	const boundsHeight = 1;
+	const boundsOffset = 0.5 + (isPonySitting(pony) ? -0.3 : (isPonyLying(pony) ? -0.2 : 0));
+
+	return rect(
+		toScreenX(isFacingRight(pony) ? (pony.x + boundsOffset) : (pony.x - boundsOffset - boundsWidth)),
+		toScreenY(pony.y - boundsHeight / 2),
+		toScreenX(boundsWidth),
+		toScreenY(boundsHeight));
+}
+
+
 export const SIT_ON_BOUNDS_WIDTH = 1.2;
 export const SIT_ON_BOUNDS_HEIGHT = 0.5;
 export const SIT_ON_BOUNDS_OFFSET = 0.4;

@@ -1,5 +1,5 @@
-import { isCommand, processCommand, hasFlag, includes, point, pushUniq, removeItem } from '../common/utils';
-import { canPonyLie, canPonyFlyUp, canPonyStand, canPonySit, doBoopPonyAction } from './pony';
+import { isCommand, processCommand, hasFlag, includes, point, pushUniq, removeItem, boundsIntersect } from '../common/utils';
+import { canPonyLie, canPonyFlyUp, canPonyStand, canPonySit, doBoopPonyAction, animateSwing } from './pony';
 import { PonyTownGame } from './game';
 import {
 	setPonyState, canBoop, isPonyLying, isPonyFlying, isPonyStanding, isPonySitting, getInteractBounds,
@@ -13,6 +13,7 @@ import { pointToWorld, roundPositionX, roundPositionY } from '../common/position
 import { symGameMap, symPalettePonyInfo } from '../common/symbols';
 import { massiveLights } from '../common/entityConstants';
 import { pickAnyEntities, pickEntitiesByRect } from '../common/bounds';
+import { holdWeapons } from '../common/weapons';
 
 export function handleActionCommand(message: string, game: PonyTownGame): boolean {
 	if (isCommand(message)) {
@@ -205,6 +206,30 @@ export function interact(game: PonyTownGame, shift: boolean) {
 			game.send(server => server.use());
 		}
 	}
+}
+
+export function attack(game: PonyTownGame) {
+	if (hasFlag(game[symGameMap].flags, MapFlags.EnableMelee) && game.player && !game.player.dead && game.player.hold) {
+		const weapon = holdWeapons.get(game.player.hold);
+		if (weapon) {
+			const now = Date.now();
+			if (now - game.lastShoot > weapon.specifications.rate) {
+
+				const bounds = getInteractBounds(game.player);
+				const entities = game[symGameMap].entities.filter(e =>
+					e !== game.player && boundsIntersect(e.x, e.y, e.bounds, 0, 0, bounds));
+
+				const center = centerPoint(bounds);
+				const entity = closestEntity(pointToWorld(center), entities);
+
+				animateSwing(game, game.player, true);
+				game.lastShoot = now;
+				game.send(s => s.actionParam(Action.Shoot, entity?.id ?? null));
+				return true;
+			}
+		}
+	}
+	return false;
 }
 
 function applyAdditionalFilterToEntities(game: PonyTownGame, original: Entity[]) {

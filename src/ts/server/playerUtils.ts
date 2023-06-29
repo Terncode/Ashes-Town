@@ -14,7 +14,7 @@ import {
 	SupporterDict, WeaponDescriptionMelee
 } from '../common/interfaces';
 import { encodeExpression, EMPTY_EXPRESSION, decodeExpression } from '../common/encoders/expressionEncoder';
-import { EXPRESSION_TIMEOUT, DAY, FLY_DELAY, SECOND, PONY_TYPE, MAX_DRUNK, MAP_LOAD_SAVE_TIMEOUT, PARTY_MAP_HOUSE_LIMITS, FREE_ITEMS_COOLDOWN, MAX_HEALTH, KILL_DISTANCE, SupporterTier } from '../common/constants';
+import { EXPRESSION_TIMEOUT, DAY, FLY_DELAY, SECOND, PONY_TYPE, MAX_DRUNK, MAP_LOAD_SAVE_TIMEOUT, PARTY_MAP_HOUSE_LIMITS, FREE_ITEMS_COOLDOWN, MAX_HEALTH, SupporterTier, KILL_DISTANCE } from '../common/constants';
 import { World } from './world';
 import { centerCameraOn, createCamera } from '../common/camera';
 import { findEntitiesInBounds, isMapEditCooled, addMapEditCooldown } from './serverMap';
@@ -24,13 +24,13 @@ import { getOriginFromHTTP } from './originUtils';
 import { createPony, getAndFixCharacterState, updateCharacterState } from './characterUtils';
 import {
 	updateEntityOptions, canBoopEntity, findPlayersThetCanBeSitOn, updateEntityState, updateEntityExpression,
-	sendAction, pushUpdateEntityToClient, fixPosition, isHoldingGrapes, stopMoving, updateEntityHealth
+	sendAction, pushUpdateEntityToClient, fixPosition, isHoldingGrapes, stopMoving, updateEntityHealth, isKillable
 } from './entityUtils';
 import { replaceEmojis } from '../common/emoji';
 import { expression, parseExpression } from '../common/expressionUtils';
 import {
 	canBoopOrKiss, isPonySitting, isPonyStanding, getBoopRect, canStand, isPonyFlying, setPonyState, canSit,
-	canLie, getKissRect, getSneezeRect, isPonyDrunkStanding, isPonyDrunkSitting, isDrunk, canLand, isFacingRight, hasHeadTurned
+	canLie, getKissRect, getSneezeRect, isPonyDrunkStanding, isPonyDrunkSitting, isDrunk, canLand, isFacingRight
 } from '../common/entityUtils';
 import { withBorder } from '../common/rect';
 import { isOnlineFriend } from './services/friends';
@@ -1680,32 +1680,35 @@ export function switchTool(client: IClient, reverse: boolean) {
 	}
 }
 
-export function meleeAttack(client: IClient, weapon: WeaponDescriptionMelee) {
+export function meleeAttack(client: IClient, weapon: WeaponDescriptionMelee, world: World, id?: number) {
 	if (Date.now() - client.lastShot > weapon.specifications.rate) {
-		if (client.map.killable.length) {
-			client.lastShot = Date.now();
-			const pony = client.pony;
-			const right = isFacingRight(pony);
-			const map = client.map;
-			const offset = 1;
-			const xOff = right ? -offset : offset;
-			const x = pony.x - xOff;
-			const y = pony.y;
-			const closest = [...map.killable].sort((a,b) => distanceXY(a.x, a.y, x, y) > distanceXY(b.x, b.y, x, y) ? 1 : -1)[0];
-			const dist = distance(closest, client.pony);
-			if (right && x < closest.x || !right && x > closest.x || dist < 1) {
-				if (dist < (closest.hitboxRadius ?? KILL_DISTANCE)) {
-					const health = closest.healthHandler.current;
-					const maxDamage = weapon.specifications.damage;
-					const damage =  random(maxDamage * 0.75, maxDamage || 1);
-					closest.healthHandler.set(Math.round(health - damage), client);
+		client.lastShot = Date.now();
+		if (id) {
+			const entity = world.getEntityById(id);
+			if (isKillable(entity)) {
+				const pony = client.pony;
+				const right = isFacingRight(pony);
+				const map = client.map;
+				const offset = 1;
+				const xOff = right ? -offset : offset;
+				const x = pony.x - xOff;
+				const dist = distance(entity, pony);
+				if (includes(map.killable, entity)) {
+					world.addEntity(entities.bottle1(entity.x, entity.y), map);
+					if (right && x < entity.x || !right && x > entity.x || dist < 1) {
+						if (dist < (entity.hitboxRadius ?? KILL_DISTANCE)) {
+							const health = entity.healthHandler.current;
+							const maxDamage = weapon.specifications.damage;
+							const damage =  random(maxDamage * 0.75, maxDamage || 1);
+							entity.healthHandler.set(Math.round(health - damage), client);
+						}
+					}
 				}
 			}
+			sendAction(client.pony, Action.MeleeAttack);
+		} else {
+			sendAction(client.pony, Action.MeleeAttack);
 		}
-		if (hasHeadTurned(client.pony)) {
-			client.pony.state ^ EntityState.HeadTurned;
-		}
-		sendAction(client.pony, Action.MeleeAttack);
 	}
 }
 

@@ -9,7 +9,7 @@ import { toScreenX, toScreenY, toWorldX, toWorldY } from '../common/positionUtil
 import { tileWidth, tileHeight, PONY_TYPE, REGION_SIZE, REGION_WIDTH, REGION_HEIGHT, PONY_IN_WATER_HEIGHT, WATER_FPS } from '../common/constants';
 import { forEachRegion, getMapHeightAt } from './worldMap';
 import { drawPonyEntity, drawPonyEntityLight, drawPonyEntityLightSprite } from './pony';
-import { getInteractBounds, sortEntities, isHidden, getSitOnBounds } from '../common/entityUtils';
+import { getInteractBounds, sortEntities, isHidden, getSitOnBounds, getHitboxBounds } from '../common/entityUtils';
 import { drawTiles, drawTilesNew, drawTilesDebugInfo, waterHeight, getTile, isFullyInWater, isInWaterAt, isOnIceAt } from '../common/tileUtils';
 import { withAlpha, withAlphaFloat } from '../common/color';
 import { timeStart, timeEnd } from '../common/timing';
@@ -201,6 +201,7 @@ export function drawMap(
 	if (BETA && options.debug.showHelpers) {
 		drawOutlineRect(batch, PURPLE, getInteractBounds(player));
 		drawOutlineRect(batch, 0xff000066, getSitOnBounds(player));
+		drawOutlineRect(batch, GREEN, getHitboxBounds(player));
 	}
 
 	if (BETA && options.debug.showColliderMap) {

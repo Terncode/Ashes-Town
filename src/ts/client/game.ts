@@ -23,7 +23,7 @@ import { updateCamera, centerCameraOn, screenToWorld, createSmoothCamera } from 
 import { WHITE, BLACK, SHADOW_COLOR, getTileColor, RED, CAVE_LIGHT, CAVE_SHADOW, STABLE_LIGHT, STABLE_SHADOW, SEWERS_LIGHT, SEWERS_SHADOW } from '../common/colors';
 import { formatHourMinutes, getLightColor, getShadowColor, createLightData } from '../common/timeUtils';
 import { changeTileTool, placeEntitiesTool, colorEntitiesTool, changeWallsTool, cloneEntitiesTool, moveEntitiesTool, removeEntitiesTool } from '../common/entities';
-import { hasExtendedInfo, createPony, animateSwing } from './pony';
+import { hasExtendedInfo, createPony } from './pony';
 import { PaletteManager } from '../graphics/paletteManager';
 import { isWebGL2 } from '../graphics/webgl/webglUtils';
 import { drawFullScreenMessage, drawNames, drawChat, drawHealthBars, drawNPCtags as drawAlwaysVisibleTags } from '../graphics/graphicsUtils';
@@ -50,7 +50,7 @@ import { restorePlayerPosition, savePlayerPosition } from './sec';
 import { drawEntityLights, drawEntityLightSprites, drawMap, drawDebugRegions, drawDebugGraph, drawDetailedInfo } from './draw';
 import { updateTileSets, initializeTileHeightmaps } from '../common/tileUtils';
 import {
-	downAction, upAction, turnHeadAction, boopAction, interact,
+	downAction, upAction, turnHeadAction, boopAction, interact, attack,
 } from './playerActions';
 import { fontSmallPal, fontSmall, fontMono } from '../common/fonts';
 import { drawText, drawOutlinedText, measureText } from '../graphics/spriteFont';
@@ -73,7 +73,6 @@ import * as lang from './localization/langIngameNotifications';
 import { ScreenEffects } from './screenEffects';
 import { DrunkInput } from './input/drunkInput';
 import { symGameMap, symGameSelected, symModelFriends, symPalettePonyInfo, symGameSocket } from '../common/symbols';
-import { holdWeapons } from '../common/weapons';
 import { DebugArray } from '../common/utilClasses';
 import { loadAndInitSpriteSheets } from './loadSprites';
 import { WorldEditor } from './worldEditor';
@@ -1985,21 +1984,7 @@ export class PonyTownGame implements Game {
 	}
 
 	attack(): boolean {
-		if (hasFlag(this[symGameMap].flags, MapFlags.EnableMelee)) {
-			if (this.player && !this.player.dead && this.player.hold) {
-				const weapon = holdWeapons.get(this.player.hold);
-				if (weapon) {
-					const now = Date.now();
-					if (now - this.lastShoot > weapon.specifications.rate) {
-						animateSwing(this, this.player, true);
-						this.lastShoot = now;
-						this.send(s => s.action(Action.Shoot));
-						return true;
-					}
-				}
-			}
-		}
-		return false;
+		return attack(this);
 	}
 	vibrate(duration: number) {
 		if (!this.settings.browser.vibrate)
