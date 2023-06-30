@@ -332,11 +332,13 @@ export function mixAnimation(
 	return base => {
 		const defaultPalette = anim.shadow && createPalette(sprites.defaultPalette);
 		const palette = createPalette(anim.palette);
+		base.fps = fps;
+		base.totalFrames = anim.frames.length;
 		base.animationTime = anim.frames.length / fps * SECOND;
 
 		let time = repeat ? Math.random() * 5 : 0;
 		let animation = 0;
-		let lastFrame = 0;
+		let lastFrame = base.lastFrame = 0;
 		let staticVariantPalette: Palette | undefined = undefined;
 		let staticIceVariantPalette: Palette | undefined = undefined;
 
@@ -415,6 +417,7 @@ export function mixAnimation(
 				batch.drawSprite(staticIceVariant.color, WHITE, staticIceVariantPalette, 0, 0);
 			} else {
 				const frame = getFrame(options);
+				base.lastFrame = frame;
 				const frameSprite = anim.frames[frame];
 				anim.shadow && batch.drawSprite(anim.shadow, options.shadowColor, defaultPalette, 0, 0);
 				frameSprite && batch.drawSprite(frameSprite, color, palette, 0, 0);

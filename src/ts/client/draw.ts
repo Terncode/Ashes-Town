@@ -1,21 +1,22 @@
 import {
 	Entity, DrawOptions, Camera, PaletteSpriteBatch, SpriteBatch, TileSets, Engine, Pony, WorldMap, EntityState, Season, EntityFlags,
-	Variant, SmoothCamera
+	Variant, SmoothCamera, defaultDrawOptions, defaultWorldState
 } from '../common/interfaces';
 import { isBoundsVisible } from '../common/camera';
 import { drawBounds, drawPixelText, drawBoundsOutline, drawOutlineRect, drawWorldBounds } from '../graphics/graphicsUtils';
-import { ORANGE, BLUE, PURPLE, BLACK, RED, WHITE, CYAN, HOTPINK, GRAY, GREEN } from '../common/colors';
+import { ORANGE, BLUE, PURPLE, BLACK, RED, WHITE, CYAN, HOTPINK, GRAY, GREEN, TRANSPARENT } from '../common/colors';
 import { toScreenX, toScreenY, toWorldX, toWorldY } from '../common/positionUtils';
-import { tileWidth, tileHeight, PONY_TYPE, REGION_SIZE, REGION_WIDTH, REGION_HEIGHT, PONY_IN_WATER_HEIGHT, WATER_FPS } from '../common/constants';
+import { tileWidth, tileHeight, PONY_TYPE, REGION_SIZE, REGION_WIDTH, REGION_HEIGHT, PONY_IN_WATER_HEIGHT,
+	WATER_FPS } from '../common/constants';
 import { forEachRegion, getMapHeightAt } from './worldMap';
 import { drawPonyEntity, drawPonyEntityLight, drawPonyEntityLightSprite } from './pony';
 import { getInteractBounds, sortEntities, isHidden, getSitOnBounds, getHitboxBounds } from '../common/entityUtils';
 import { drawTiles, drawTilesNew, drawTilesDebugInfo, waterHeight, getTile, isFullyInWater, isInWaterAt, isOnIceAt } from '../common/tileUtils';
 import { withAlpha, withAlphaFloat } from '../common/color';
 import { timeStart, timeEnd } from '../common/timing';
-import { hasFlag } from '../common/utils';
+import { empty, hasFlag } from '../common/utils';
 import { hasFeatureFlag } from './clientUtils';
-import { fog, item, rain } from '../common/entities';
+import { createAnEntity, fog, item, rain } from '../common/entities';
 import { PonyTownGame } from './game';
 import { font } from '../common/fonts';
 import { drawOutlinedText } from '../graphics/spriteFont';
@@ -23,7 +24,11 @@ import { symGameMap, symGameSelected, symGameSocket } from '../common/symbols';
 import { DebugArray } from '../common/utilClasses';
 import { getAnyBounds } from '../common/bounds';
 import { getRegion } from '../common/region';
-import { rect } from '../common/rect';
+import { centerPoint, rect } from '../common/rect';
+import { disableImageSmoothing } from '../common/canvasUtils';
+import { drawCanvas } from '../graphics/contextSpriteBatch';
+import { paletteSpriteSheet } from '../generated/sprites';
+import { mockPaletteManager } from '../common/ponyInfo';
 
 
 const SELECTED_ENTITY_BOUNDS = withAlphaFloat(ORANGE, 0.5);
@@ -628,5 +633,65 @@ export function drawDetailedInfo(game: PonyTownGame) {
 
 		spriteBatch.restore();
 		spriteBatch.end();
+	}
+}
+
+
+export function drawEntity(entity: Entity, width: number, height: number, background?: string, advanceTime?: number) {
+	const canvas = document.createElement('canvas');
+	canvas.width = width;
+	canvas.height = height;
+	const context = canvas.getContext('2d');
+	if (!context) return canvas;
+
+	context.save();
+	disableImageSmoothing(context);
+	const bounds = entity.bounds || rect(0, 0, 0, 0);
+	const center = centerPoint(bounds);
+	const buffer = drawCanvas(width, height, paletteSpriteSheet, undefined, batch => {
+		if (entity && entity.draw) {
+			entity.x = toWorldX(canvas!.width / 2 - 2 - center.x);
+			entity.y = toWorldY(canvas!.height / 2 - center.y);
+			entity.draw(batch, { ...defaultDrawOptions, shadowColor: TRANSPARENT });
+		}
+	});
+
+	if (advanceTime && entity.update) {
+		entity.update(advanceTime, 0);
+	}
+	if (background) {
+		context.fillStyle = background;
+		context.fillRect(0, 0, canvas.width, canvas.height);
+	}
+
+	context.drawImage(buffer, 0, 0);
+	context.restore();
+	return canvas;
+}
+
+export interface AnimationCache {
+	fps: number;
+	drawnFrames: HTMLCanvasElement[];
+}
+
+export function createAnimationCache(type: number, width: number, height: number, background?: string): AnimationCache {
+	const entity = createAnEntity(type, 0, 0, 0, empty, mockPaletteManager, defaultWorldState);
+	const fps = entity.fps;
+	const totalFrames = entity.totalFrames || 1;
+	const drawnFrames: HTMLCanvasElement[] = [];
+	if (fps && entity.update && entity.draw) {
+		let frame = -1;
+		const step = 1 / fps;
+		while (true) {
+			const canvas = drawEntity(entity, width, height, background, step);
+			drawnFrames.push(canvas);
+			if ((frame === entity.lastFrame) || (drawnFrames.length >= totalFrames)) {
+				break;
+			}
+			frame = entity.lastFrame || 0;
+		}
+		return {fps: fps || 0, drawnFrames };
+	} else {
+		return {fps: fps || 0, drawnFrames: [drawEntity(entity, width, height, background)] };
 	}
 }

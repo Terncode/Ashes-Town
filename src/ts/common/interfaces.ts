@@ -690,6 +690,9 @@ export interface EntityPart {
 
 	//animation duration
 	animationTime?: number;
+	totalFrames?: number;
+	fps?: number;
+	lastFrame?: number;
 
 	maxHealth?: number;
 	healthBar?: HealthBar;
