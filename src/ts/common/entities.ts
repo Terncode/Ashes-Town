@@ -5561,7 +5561,7 @@ export const pooltable = doodad(n('pooltable'), sprites.pooltable_pool, 60, 13, 
 export const statueluna = registerMix(n('statueluna'),
 	mixDrawSeasonal({
 		summer: { sprite: sprites.statueluna_statueluna, dx: 65, dy: 118, palette: 0 },
-		winter: { sprite: sprites.statueluna_statueluna, dx: 65, dy: 118, palette: 1 },
+		winter: { sprite: sprites.statueluna_statuelunaWinter, dx: 65, dy: 119, palette: 0 },
 	}),
 	mixColliderRounded(-27, -19, 58, 32, 1, true), mixFlags(EntityFlags.StaticY));
 
@@ -5569,28 +5569,28 @@ export const statueluna = registerMix(n('statueluna'),
 export const statuelunapieces1 = registerMix(n('statuelunapieces1'),
 	mixDrawSeasonal({
 		summer: { sprite: sprites.statueluna_pieces1, dx: 5, dy: 2, palette: 0 },
-		winter: { sprite: sprites.statueluna_pieces1, dx: 5, dy: 2, palette: 0 },
+		winter: { sprite: sprites.statueluna_pieces1Winter, dx: 5, dy: 3, palette: 0 },
 	}));
 
 
 export const statuelunapieces2 = registerMix(n('statuelunapieces2'),
 	mixDrawSeasonal({
 		summer: { sprite: sprites.statueluna_pieces2, dx: 2, dy: 3, palette: 0 },
-		winter: { sprite: sprites.statueluna_pieces2, dx: 2, dy: 3, palette: 0 },
+		winter: { sprite: sprites.statueluna_pieces2Winter, dx: 2, dy: 3, palette: 0 },
 	}));
 
 
 export const statuelunapieces3 = registerMix(n('statuelunapieces3'),
 	mixDrawSeasonal({
 		summer: { sprite: sprites.statueluna_pieces3, dx: 7, dy: 3, palette: 0 },
-		winter: { sprite: sprites.statueluna_pieces3, dx: 7, dy: 3, palette: 0 },
+		winter: { sprite: sprites.statueluna_pieces3Winter, dx: 7, dy: 4, palette: 0 },
 	}));
 
 
 export const statuelunaFountain = registerMix(n('statuelunaFountain'),
 	mixDrawSeasonal({
 		summer: { sprite: sprites.statueluna_circle, dx: 64, dy: 18, palette: 0 },
-		winter: { sprite: sprites.statueluna_circlewinter, dx: 64, dy: 18, palette: 0 },
+		winter: { sprite: sprites.statueluna_circleWinter, dx: 64, dy: 24, palette: 0 },
 	}));
 
 export const lamppostPole = doodad(n('lamppostPole'), sprites.lamppost_post, 0, 124, 0,
@@ -7135,13 +7135,12 @@ export const satana7 = doodad(n('satana7'), sprites.halloweenBlood_satana7, 0, -
 
 export const bloodFan = doodad(n('bloodFan'), sprites.halloweenBlood_fanblood, 0, 59, 0, mixFlags(EntityFlags.StaticY), mixOrder(2));
 export const bloodSink = doodad(n('bloodSink'), sprites.halloweenBlood_sinkblood, 1, 18, 0, mixFlags(EntityFlags.StaticY), mixOrder(2));
-export const bloodStatue = doodad(n('bloodStatue'), sprites.halloweenBlood_lunablood, 13, 90, 0, mixFlags(EntityFlags.StaticY), mixOrder(2));
-export const bloodStatue2 = doodad(n('bloodStatue2'), sprites.halloweenBlood_luna2blood, 10, 45, 0, mixFlags(EntityFlags.StaticY), mixOrder(2));
-export const bloodStatuelunaFountain = doodad(n('bloodStatuelunaFountain'), sprites.statueluna_circle, 61, 18, 1);
+export const bloodStatue = doodad(n('bloodStatue'), sprites.halloweenBlood_lunablood, 24, 93, 0, mixFlags(EntityFlags.StaticY), mixOrder(2));
+export const bloodStatuelunaFountain = doodad(n('bloodStatuelunaFountain'), sprites.statueluna_circle, 64, 18, 1);
 export const skeletonCart = doodad(n('skeletonCart'), sprites.halloween_skeletoncart, 19, 40, 0, mixFlags(EntityFlags.StaticY), mixOrder(2));
 const halloweenStatueDripFrames = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 2, 2, 3, 4, 5, 6, 0];
 export const bloodStatueDrip = registerMix(n('bloodStatueDrip'),
-	mixAnimation(sprites.halloween_statueDrip, 10, 7, 82, {
+	mixAnimation(sprites.halloween_statueDrip, 10, 22, 64, {
 		animations: [halloweenStatueDripFrames],
 	}), mixOrder(2));
 export const bloodPoster = doodad(n('bloodPoster'), sprites.halloweenBlood_posterblood, 0, 62, 0, mixFlags(EntityFlags.StaticY), mixOrder(2));
@@ -7304,7 +7303,6 @@ export const snowGraveyard2 = doodad(n('snowGraveyard2'), sprites.snow_8, 0, 66,
 export const snowGraveyard3 = doodad(n('snowGraveyard3'), sprites.snow_9, -2, 68, 0, mixOrder(2));
 export const snowTomb = doodad(n('snowTomb'), sprites.snow_9, 7, 21, 0, mixOrder(2));
 export const snowStump = doodad(n('snowStump'), sprites.snow_9, 0, 13, 0, mixOrder(2));
-export const snowStatue = doodad(n('snowStatue'), sprites.snow_statue, 25, 105, 0, mixOrder(2));
 
 export const saloonCabinetHigh = doodad(n('saloonCabinetHigh'), sprites.saloon_cabinet, 16, 63, 0, mixColliderRect(-22, -8, 45, 21));
 

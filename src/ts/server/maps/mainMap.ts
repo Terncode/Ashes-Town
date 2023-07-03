@@ -790,8 +790,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.snowRock(108, 156.2917));
 		add(entities.snowRock(46, 93));
 
-		add(entities.snowStatue(96.46875, 119.875));
-
 		add(entities.snowStump(129.0625, 99.875));
 		add(entities.snowStump(113.15625, 91.5));
 		add(entities.snowStump(102.21875, 91.75));
@@ -1292,9 +1290,8 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.satana7(45.9375, 88.292));
 		add(entities.cruxi1(50.46875, 87.542));
 
-		add(entities.bloodStatue(96.46875, 119.875));
-		add(entities.bloodStatue2(96.46875, 119.875));
-		add(entities.bloodStatueDrip(96.46875, 119.875));
+		add(entities.bloodStatue(96.4375, 119.834));
+		add(entities.bloodStatueDrip(96.4375, 119.834));
 
 		add(entities.cartBody(144.84375, 143.875));
 		add(entities.cartBodyBack(144.84375, 143.25));
@@ -1323,7 +1320,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.jacko90(9.75, 68.042));
 		add(entities.jacko65(54.03125, 134.917));
 		add(entities.jacko65(47.8125, 142.92));
-		add(entities.jacko75(96.9375, 120.625));
+		add(entities.jacko54(96.71875, 120.375));
 		add(entities.jacko47(152, 139));
 		add(entities.jackoOn(109.21875, 65.125));
 		add(entities.jacko32(18.25, 124.542));
