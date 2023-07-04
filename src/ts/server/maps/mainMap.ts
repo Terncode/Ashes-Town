@@ -3225,7 +3225,7 @@ export function createMainMap(world: World): ServerMap {
 	cycleEntity({
 		entity: {
 			entity: entities.buildingSaloon2ShadowNight3,
-			x: 35.96875,
+			x: 35.9375,
 			y: 70.25,
 		},
 		otherEntity: {
@@ -3237,7 +3237,7 @@ export function createMainMap(world: World): ServerMap {
 	cycleEntity({
 		entity: {
 			entity: entities.buildingSaloon2ShadowNight4,
-			x: 38.75,
+			x: 38.71875,
 			y: 70.25,
 		},
 		otherEntity: {
