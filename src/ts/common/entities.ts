@@ -2324,6 +2324,49 @@ export const fence3 = registerMix(n('fence-3'),
 	mixColliderRect(-102, -2, 204, 4, false),
 	mixMinimap(woodenFenceMinimapColor, rect(0, 0, 3, 1)));
 
+export const fenceSmall1 = registerMix(n('fenceSmall1'),
+	mixDrawSeasonal({
+		summer: { sprite: sprites.fence_small1, dx: 43, dy: 26, palette: 0 },
+		winter: { sprite: sprites.fence_small1winter, dx: 43, dy: 26, palette: 0 },
+	}),
+	mixColliderRect(-38, -2, 83, 4, false),
+	mixMinimap(woodenFenceMinimapColor, rect(0, 0, 1, 1)),
+	mixPickable(30, 62));
+export const fenceSmall2 = registerMix(n('fenceSmall2'),
+	mixDrawSeasonal({
+		summer: { sprite: sprites.fence_small2, dx: 43, dy: 25, palette: 0 },
+		winter: { sprite: sprites.fence_small2winter, dx: 43, dy: 26, palette: 0 },
+	}),
+	mixColliderRect(-38, -2, 83, 4, false),
+	mixMinimap(woodenFenceMinimapColor, rect(0, 0, 1, 1)),
+	mixPickable(30, 62));
+
+export const fenceMedium1 = registerMix(n('fenceMedium1'),
+	mixDrawSeasonal({
+		summer: { sprite: sprites.fence_medium1, dx: 73, dy: 26, palette: 0 },
+		winter: { sprite: sprites.fence_medium1winter, dx: 73, dy: 27, palette: 0 },
+	}),
+	mixColliderRect(-70, -2, 148, 4, false));
+export const fenceMedium2 = registerMix(n('fenceMedium2'),
+	mixDrawSeasonal({
+		summer: { sprite: sprites.fence_medium2, dx: 73, dy: 26, palette: 0 },
+		winter: { sprite: sprites.fence_medium2winter, dx: 73, dy: 27, palette: 0 },
+	}),
+	mixColliderRect(-70, -2, 148, 4, false));
+
+export const fenceBig1 = registerMix(n('fenceBig1'),
+	mixDrawSeasonal({
+		summer: { sprite: sprites.fence_big1, dx: 104, dy: 26, palette: 0 },
+		winter: { sprite: sprites.fence_big1winter, dx: 104, dy: 28, palette: 0 },
+	}),
+	mixColliderRect(-102, -2, 204, 4, false));
+export const fenceBig2 = registerMix(n('fenceBig2'),
+	mixDrawSeasonal({
+		summer: { sprite: sprites.fence_big2, dx: 103, dy: 26, palette: 0 },
+		winter: { sprite: sprites.fence_big2winter, dx: 103, dy: 27, palette: 0 },
+	}),
+	mixColliderRect(-102, -2, 204, 4, false));
+
 // rain
 
 const rainColor = 0xffffff77; // 48
