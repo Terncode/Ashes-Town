@@ -2771,7 +2771,10 @@ export interface WeaponDescriptionBase<WS extends WeaponSpeciationBase> {
 export interface WeaponDescriptionMelee extends WeaponDescriptionBase<WeaponSpeciationMelee> {
 	type: WeaponType.Melee;
 	specifications: WeaponSpeciationMelee;
-	anchor: Point;
+	hitBox: {
+		rect: Rect;
+		anchor: Point;
+	};
 	swingEffect?: {
 		entities: CreateMirrorEntity[];
 		offset: Point;

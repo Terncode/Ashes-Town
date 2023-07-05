@@ -1,0 +1,61 @@
+a.btn.btn-default(routerLink="/")
+	fa-icon([icon]="homeIcon")
+
+<canvas class="rounded" #canvas></canvas>
+
+.m-2(*ngIf="selected !== -1")
+	h5 {{ getName(currentWeapon.entityType) }}
+	.m-2
+		strong Rect
+		.m-2
+			strong x:
+			smart-number-input([(value)]="x" [step]="0.1" [min]="-5" [max]="5" integer="false")
+		.m-2
+			strong y:
+			smart-number-input([(value)]="y" [step]="0.1" [min]="-5" [max]="5" integer="false")
+		.m-2
+			strong w:
+			smart-number-input([(value)]="w" [step]="0.1" [min]="-5" [max]="5" integer="false")
+		.m-2
+			strong h:
+			smart-number-input([(value)]="h" [step]="0.1" [min]="-5" [max]="5" integer="false")
+
+	.m-2
+		strong Anchor
+		.m-2
+			strong x:
+			smart-number-input([(value)]="ax" [step]="0.1" [min]="-5" [max]="5" integer="false")
+		.m-2
+			strong y:
+			smart-number-input([(value)]="ay" [step]="0.1" [min]="-5" [max]="5" integer="false")
+
+	textarea([value]="getHitBox()" readonly="true" style="width: 350px") 
+
+.container-fluid(*ngIf="initialized")
+
+	h4 Held weapons({{heldWeapons.length}})
+	.d-flex.flex-wrap
+		div.m-2.p-2.border(*ngFor="let w of heldWeapons; index as i"
+			[class.border-primary]="selected === i"
+			[class.border-secondary]="selected === i"
+			(mouseover)="hovering = i" (click)="selected = i")
+			h5 {{ getName(w.entityType) }}
+			entity-box([type]="w.entityType" resize="1" [size]="100" background="#90ee90" [animate]="i === hovering")
+			div
+				strong Specification
+				div 
+					strong Damage: 
+					span {{ w.specifications.damage }}
+				div
+					strong Rate: 
+					span {{ w.specifications.rate / 1000 }}s
+			.d-flex.flex-wrap(style="flex-direction: column;")
+				strong Effects:
+				.ml-2
+					div 
+						strong Offset: 
+						| X: {{ w.swingEffect.offset.x }} Y: {{ w.swingEffect.offset.y }}
+					div(*ngFor="let effect of w.swingEffect.entities")
+						div
+							div {{ getName(effect.type) }}
+							entity-box([type]="effect.type" resize="1" [size]="50" background="#90ee90" [animate]="i === hovering")

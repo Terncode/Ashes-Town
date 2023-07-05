@@ -1,9 +1,9 @@
 import { sort } from 'timsort';
 import {
 	Entity, EntityState, BodyAnimation, Point, EntityFlags, IMap, Pony, Says, EntityPlayerState,
-	WorldMap, TileType, PonyInfoBase, SpriteSetBase, BodyAnimationFrame, HeadAnimationFrame, PonyObject
+	WorldMap, TileType, PonyInfoBase, SpriteSetBase, BodyAnimationFrame, HeadAnimationFrame, PonyObject, Rect
 } from './interfaces';
-import { hasFlag, distance, pushUniq, setFlag, includes, clamp, removeItemFast } from './utils';
+import { hasFlag, distance, pushUniq, setFlag, includes, clamp, removeItemFast, point } from './utils';
 import { stand, sit, lie, fly, flyBug, swim, drunk, drunkSit, defaultBodyFrame, defaultHeadAnimation, defaultHeadFrame } from './ponyAnimations';
 import { toScreenX, toScreenY } from './positionUtils';
 import { releasePalette } from '../graphics/paletteManager';
@@ -22,6 +22,7 @@ import { getTile } from './tileUtils';
 import { trotting, walking, flying, hovering } from './ponyStates';
 import * as offsets from '../common/offsets';
 import { decipherString, cipherString } from './stringUtils';
+import { holdWeapons, isMeleeWeapon } from './weapons';
 
 export function releasePalettePonyInfo(pony: Pony) {
 	if (pony[symPalettePonyInfo] !== undefined) {
@@ -144,16 +145,27 @@ export function getInteractBounds(pony: Pony) {
 		toScreenY(boundsHeight));
 }
 
-export function getHitboxBounds(pony: Pony) {
-	const boundsWidth = 1;
-	const boundsHeight = 1;
-	const boundsOffset = 0.5 + (isPonySitting(pony) ? -0.3 : (isPonyLying(pony) ? -0.2 : 0));
+export function getHitboxBounds(entity: Entity, hold: number | undefined): [Rect, Point] | undefined {
+	if (!hold) return undefined;
+	const weapon = holdWeapons.get(hold);
+	if (weapon && isMeleeWeapon(weapon)) {
+		const hitbox = weapon.hitBox;
+		const boundsWidth = hitbox.rect.w;
+		const boundsHeight = hitbox.rect.h;
+		const boundsOffset = 0.5 + (isPonySitting(entity) ? -0.3 : (isPonyLying(entity) ? -0.2 : 0));
 
-	return rect(
-		toScreenX(isFacingRight(pony) ? (pony.x + boundsOffset) : (pony.x - boundsOffset - boundsWidth)),
-		toScreenY(pony.y - boundsHeight / 2),
-		toScreenX(boundsWidth),
-		toScreenY(boundsHeight));
+		return [
+			rect(
+				toScreenX(isFacingRight(entity) ? (entity.x + boundsOffset + hitbox.rect.x) : (entity.x - boundsOffset - boundsWidth - hitbox.rect.x)),
+				toScreenY(entity.y - boundsHeight / 2 + hitbox.rect.y),
+				toScreenX(boundsWidth),
+				toScreenY(boundsHeight)),
+			point(
+				toScreenX(isFacingRight(entity) ? (entity.x + hitbox.anchor.x) : (entity.x - hitbox.anchor.x)),
+				toScreenY(entity.y + hitbox.anchor.y))
+		];
+	}
+	return undefined;
 }
 
 

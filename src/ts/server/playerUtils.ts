@@ -5,7 +5,7 @@ import * as entities from '../common/entities';
 import { isShadowed, isMuted, supporterData } from '../common/adminUtils';
 import { getCapsCounterClient, handlePromiseDefault, setCapsCounterClient } from './serverUtils';
 import {
-	removeItem, hasFlag, distance, toInt, includes, containsPointWitBorder, distanceXY, setFlag, invalidEnum, getSupData, delay
+	removeItem, hasFlag, distance, toInt, includes, containsPointWitBorder, distanceXY, setFlag, invalidEnum, getSupData, delay, pointInXYWH
 } from '../common/utils';
 import { CharacterState, ServerConfig, AccountState, CharacterStateFlags, GameServerSettings } from '../common/adminInterfaces';
 import {
@@ -14,7 +14,7 @@ import {
 	SupporterDict, WeaponDescriptionMelee
 } from '../common/interfaces';
 import { encodeExpression, EMPTY_EXPRESSION, decodeExpression } from '../common/encoders/expressionEncoder';
-import { EXPRESSION_TIMEOUT, DAY, FLY_DELAY, SECOND, PONY_TYPE, MAX_DRUNK, MAP_LOAD_SAVE_TIMEOUT, PARTY_MAP_HOUSE_LIMITS, FREE_ITEMS_COOLDOWN, MAX_HEALTH, SupporterTier, KILL_DISTANCE } from '../common/constants';
+import { EXPRESSION_TIMEOUT, DAY, FLY_DELAY, SECOND, PONY_TYPE, MAX_DRUNK, MAP_LOAD_SAVE_TIMEOUT, PARTY_MAP_HOUSE_LIMITS, FREE_ITEMS_COOLDOWN, MAX_HEALTH, SupporterTier } from '../common/constants';
 import { World } from './world';
 import { centerCameraOn, createCamera } from '../common/camera';
 import { findEntitiesInBounds, isMapEditCooled, addMapEditCooldown } from './serverMap';
@@ -30,7 +30,7 @@ import { replaceEmojis } from '../common/emoji';
 import { expression, parseExpression } from '../common/expressionUtils';
 import {
 	canBoopOrKiss, isPonySitting, isPonyStanding, getBoopRect, canStand, isPonyFlying, setPonyState, canSit,
-	canLie, getKissRect, getSneezeRect, isPonyDrunkStanding, isPonyDrunkSitting, isDrunk, canLand, isFacingRight
+	canLie, getKissRect, getSneezeRect, isPonyDrunkStanding, isPonyDrunkSitting, isDrunk, canLand, getHitboxBounds
 } from '../common/entityUtils';
 import { withBorder } from '../common/rect';
 import { isOnlineFriend } from './services/friends';
@@ -52,6 +52,7 @@ import { holdToy, unholdToy } from './toysServer';
 import { hasToyUnlocked2, Toy, toys, unlockToy2 } from '../common/toys';
 import { SelfCleaningSet } from '../common/utilClasses';
 import { createBinaryWriter, resetWriter } from '../common/binary/binaryWriter';
+import { toWorldX, toWorldY } from '../common/positionUtils';
 
 export function isMutedOrShadowed(client: IClient) {
 	return client.shadowed || isMuted(client.account);
@@ -1687,22 +1688,48 @@ export function meleeAttack(client: IClient, weapon: WeaponDescriptionMelee, wor
 			const entity = world.getEntityById(id);
 			if (isKillable(entity)) {
 				const pony = client.pony;
-				const right = isFacingRight(pony);
+				//const right = isFacingRight(pony);
 				const map = client.map;
-				const offset = 1;
-				const xOff = right ? -offset : offset;
-				const x = pony.x - xOff;
-				const dist = distance(entity, pony);
-				if (includes(map.killable, entity)) {
-					world.addEntity(entities.bottle1(entity.x, entity.y), map);
-					if (right && x < entity.x || !right && x > entity.x || dist < 1) {
-						if (dist < (entity.hitboxRadius ?? KILL_DISTANCE)) {
-							const health = entity.healthHandler.current;
-							const maxDamage = weapon.specifications.damage;
-							const damage =  random(maxDamage * 0.75, maxDamage || 1);
-							entity.healthHandler.set(Math.round(health - damage), client);
-						}
+				//const offset = 1;
+				//const xOff = right ? -offset : offset;
+				//const x = pony.x - xOff;
+
+
+				const bounds = getHitboxBounds(pony, weapon.entityType);
+				if (bounds) {
+					bounds[0].x = toWorldX(bounds[0].x);
+					bounds[0].y = toWorldY(bounds[0].y);
+					bounds[0].w = toWorldX(bounds[0].w);
+					bounds[0].h = toWorldY(bounds[0].h);
+					bounds[1].x = toWorldX(bounds[1].x);
+					bounds[1].y = toWorldY(bounds[1].y);
+					const hit = pointInXYWH(entity.x, entity.y, bounds[0].x, bounds[0].y, bounds[0].w, bounds[0].h);
+					if (hit && includes(map.killable, entity)) {
+						const dist = distance(entity, bounds[1]);
+						const maxDist = Math.max(bounds[0].w, bounds[0].h);
+						const totalDamage = 1 - dist / maxDist; //clamp(dist / maxDist, 0.25, 1);
+						const health = entity.healthHandler.current;
+						const maxDamage = weapon.specifications.damage * totalDamage;
+						const damage = random(maxDamage * 0.75, maxDamage || 1);
+						entity.healthHandler.set(Math.round(health - damage), client);
+
 					}
+
+					// // server hitbox visual
+					// if (DEVELOPMENT && true) {
+					// 	[
+					// 		world.addEntity(entities.devPoleBlue(entity.x, entity.y), map),
+					// 		world.addEntity(entities.devPoleRed(bounds[1].x, bounds[1].y), map),
+					// 		world.addEntity(entities.devPoleYellow(bounds[0].x, bounds[0].y), map),
+					// 		world.addEntity(entities.devPoleYellow(bounds[0].x + bounds[0].w, bounds[0].y), map),
+					// 		world.addEntity(entities.devPoleYellow(bounds[0].x, bounds[0].y + bounds[0].h), map),
+					// 		world.addEntity(entities.devPoleYellow(bounds[0].x + bounds[0].w, bounds[0].y + bounds[0].h), map)
+					// 	].forEach(e => {
+					// 		setTimeout(() => {
+					// 			world.removeEntityFromSomeMap(e);
+					// 		}, SECOND * 10);
+					// 	});
+					// }
 				}
 			}
 			sendAction(client.pony, Action.MeleeAttack);

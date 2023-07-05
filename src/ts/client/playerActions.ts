@@ -1,15 +1,15 @@
-import { isCommand, processCommand, hasFlag, includes, point, pushUniq, removeItem, boundsIntersect } from '../common/utils';
+import { isCommand, processCommand, hasFlag, includes, point, pushUniq, removeItem, pointInXYWH } from '../common/utils';
 import { canPonyLie, canPonyFlyUp, canPonyStand, canPonySit, doBoopPonyAction, animateSwing } from './pony';
 import { PonyTownGame } from './game';
 import {
 	setPonyState, canBoop, isPonyLying, isPonyFlying, isPonyStanding, isPonySitting, getInteractBounds,
-	isFacingRight, closestEntity, entityInRange, isPonyDrunkStanding, isPonyDrunkSitting, isPonyDrunk, isPony, canExtendWingsOnGround
+	isFacingRight, closestEntity, entityInRange, isPonyDrunkStanding, isPonyDrunkSitting, isPonyDrunk, isPony, canExtendWingsOnGround, getHitboxBounds
 } from '../common/entityUtils';
 import { EntityState, Action, Pony, ChatType, EntityFlags, Point, Rect, MapFlags, Entity } from '../common/interfaces';
 import { FLY_DELAY, } from '../common/constants';
 import { randomString } from '../common/stringUtils';
 import { centerPoint } from '../common/rect';
-import { pointToWorld, roundPositionX, roundPositionY } from '../common/positionUtils';
+import { pointToWorld, roundPositionX, roundPositionY, toWorldX, toWorldY } from '../common/positionUtils';
 import { symGameMap, symPalettePonyInfo } from '../common/symbols';
 import { massiveLights } from '../common/entityConstants';
 import { pickAnyEntities, pickEntitiesByRect } from '../common/bounds';
@@ -215,13 +215,18 @@ export function attack(game: PonyTownGame) {
 			const now = Date.now();
 			if (now - game.lastShoot > weapon.specifications.rate) {
 
-				const bounds = getInteractBounds(game.player);
-				const entities = game[symGameMap].entities.filter(e =>
-					e !== game.player && boundsIntersect(e.x, e.y, e.bounds, 0, 0, bounds));
-
-				const center = centerPoint(bounds);
-				const entity = closestEntity(pointToWorld(center), entities);
-
+				const bounds = getHitboxBounds(game.player, game.player.hold);
+				let entity: Entity | undefined;
+				if (bounds) {
+					const x = toWorldX(bounds[0].x);
+					const y = toWorldY(bounds[0].y);
+					const w = toWorldX(bounds[0].w);
+					const h = toWorldY(bounds[0].h);
+					const entities = game[symGameMap].entities.filter(e => {
+						return e !== game.player && e.healthBar && pointInXYWH(e.x, e.y, x, y, w, h);
+					});
+					entity = closestEntity(pointToWorld(bounds[1]), entities);
+				}
 				animateSwing(game, game.player, true);
 				game.lastShoot = now;
 				game.send(s => s.actionParam(Action.Shoot, entity?.id ?? null));
