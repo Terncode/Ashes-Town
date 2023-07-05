@@ -1,7 +1,7 @@
 import { Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { createMeasureText } from '../../../client/htmlUtils';
 import { fixStringForCalculation, calculateMathExpression, canEvaluateMathExpression } from '../../../common/mathExpressionProcessor';
-import { clamp } from '../../../common/utils';
+import { clamp, toFixed } from '../../../common/utils';
 import { faArrowDown, faArrowUp } from '../../../generated/fa-icons';
 
 enum InputStatus {
@@ -39,6 +39,8 @@ export class SmartNumberInput implements OnInit {
 	@Input() integer: string | boolean = true;
 	@Input() renderArrows: string | boolean = true;
 	@Input() value = 0;
+	@Input() step = 1;
+	@Input() toFixed = 2;
 	@Output() valueChange = new EventEmitter<number>();
 
 
@@ -61,7 +63,6 @@ export class SmartNumberInput implements OnInit {
 			value = Math.round(value);
 		}
 		const diff = this.value !== value;
-
 		this.value = value;
 		if (diff) {
 			this.valueChange.emit(value);
@@ -109,20 +110,23 @@ export class SmartNumberInput implements OnInit {
 	incrementDecrement(increment: boolean) {
 		if (this.status === InputStatus.OK) {
 			if (increment) {
-				this.actualValue++;
+				this.actualValue = this.actualValue + this.step;
 			} else {
-				this.actualValue--;
+				this.actualValue = this.actualValue - this.step;
 			}
-			this.input.nativeElement.value = this._value = this.actualValue.toString();
+			this.input.nativeElement.value = this._value = this.valueToString(this.actualValue);
 		}
+	}
+
+	valueToString(value: number) {
+		return this.floats ? toFixed(value, this.toFixed).toString() : Math.floor(value).toString();
 	}
 
 	trigger() {
 		try {
 			const number = calculateMathExpression(this._value);
-
 			this.actualValue = number;
-			this._value = this.actualValue.toString();
+			this._value = this.valueToString(this.actualValue);
 			this.status = InputStatus.OK;
 			this.input.nativeElement.value = this._value;
 		} catch (error) {
