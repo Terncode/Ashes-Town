@@ -17,8 +17,7 @@ import { paletteSpriteSheet } from '../../../generated/sprites';
 import { ContextSpriteBatch } from '../../../graphics/contextSpriteBatch';
 import * as sprites from '../../../generated/sprites';
 import { drawOutlineRect } from '../../../graphics/graphicsUtils';
-import { toWorldX, toWorldY } from '../../../common/positionUtils';
-import { toFixed } from '../../../common/utils';
+import { toScreenX, toScreenY, toWorldX, toWorldY } from '../../../common/positionUtils';
 
 const DEFAULT_STATE = defaultPonyState();
 const DEFAULT_OPTIONS = defaultDrawPonyOptions();
@@ -40,7 +39,6 @@ export class ToolsWeapons implements OnInit {
 	hovering = -1;
 	_selected = -1;
 	ngOnInit () {
-		console.log(this.heldWeapons);
 		loadAndInitSpriteSheets().then(() => {
 			this.initialized = true;
 			this.draw();
@@ -125,55 +123,62 @@ export class ToolsWeapons implements OnInit {
 	}
 
 	get x() {
-		return this.currentWeapon!.hitBox.rect.x;
+		return toScreenX(this.currentWeapon!.hitBox.rect.x);
 	}
 	set x(value: number) {
-		this.currentWeapon!.hitBox.rect.x = value;
+		this.currentWeapon!.hitBox.rect.x = toWorldX(value);
 		this.draw();
 	}
 
 	get y() {
-		return this.currentWeapon!.hitBox.rect.y;
+		return toScreenY(this.currentWeapon!.hitBox.rect.y);
 	}
 	set y(value: number) {
-		this.currentWeapon!.hitBox.rect.y = value;
+		this.currentWeapon!.hitBox.rect.y = toWorldY(value);
 		this.draw();
 	}
 
 	get w() {
-		return this.currentWeapon!.hitBox.rect.w;
+		return toScreenX(this.currentWeapon!.hitBox.rect.w);
 	}
 	set w(value: number) {
-		this.currentWeapon!.hitBox.rect.w = value;
+		this.currentWeapon!.hitBox.rect.w = toWorldX(value);
 		this.draw();
 	}
 
 	get h() {
-		return this.currentWeapon!.hitBox.rect.h;
+		return toScreenY(this.currentWeapon!.hitBox.rect.h);
 	}
 	set h(value: number) {
-		this.currentWeapon!.hitBox.rect.h = value;
+		this.currentWeapon!.hitBox.rect.h = toWorldY(value);
 		this.draw();
 	}
 
 	get ax() {
-		return this.currentWeapon!.hitBox.anchor.x;
+		return toScreenX(this.currentWeapon!.hitBox.anchor.x);
 	}
 	set ax(value: number) {
-		this.currentWeapon!.hitBox.anchor.x = value;
+		this.currentWeapon!.hitBox.anchor.x = toWorldX(value);
 		this.draw();
 	}
 
 	get ay() {
-		return this.currentWeapon!.hitBox.anchor.y;
+		return toScreenY(this.currentWeapon!.hitBox.anchor.y);
 	}
 	set ay(value: number) {
-		this.currentWeapon!.hitBox.anchor.y = value;
+		this.currentWeapon!.hitBox.anchor.y = toWorldY(value);
 		this.draw();
 	}
 
 	getHitBox() {
 		const hitBox = this.currentWeapon!.hitBox;
-		return `.setHitBox(${toFixed(hitBox.rect.x, 3)}, ${toFixed(hitBox.rect.y, 3)}, ${toFixed(hitBox.rect.w, 3)}, ${toFixed(hitBox.rect.h, 3)}, point(${toFixed(hitBox.anchor.x, 3)}, ${toFixed(hitBox.anchor.y, 3)}))`;
+		const x = toScreenX(hitBox.rect.x);
+		const y = toScreenY(hitBox.rect.y);
+		const w = toScreenX(hitBox.rect.w);
+		const h = toScreenY(hitBox.rect.h);
+		const ax = toScreenX(hitBox.anchor.x);
+		const ay = toScreenY(hitBox.anchor.y);
+
+		return `.setHitBox(${x}, ${y}, ${w}, ${h}, point(${ax}, ${ay}))`;
 	}
 }

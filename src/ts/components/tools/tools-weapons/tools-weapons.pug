@@ -9,25 +9,25 @@ a.btn.btn-default(routerLink="/")
 		strong Rect
 		.m-2
 			strong x:
-			smart-number-input([(value)]="x" [step]="0.1" [min]="-5" [max]="5" integer="false")
+			smart-number-input([(value)]="x" [min]="-50" [max]="50" integer="false")
 		.m-2
 			strong y:
-			smart-number-input([(value)]="y" [step]="0.1" [min]="-5" [max]="5" integer="false")
+			smart-number-input([(value)]="y" [min]="-50" [max]="50" integer="false")
 		.m-2
 			strong w:
-			smart-number-input([(value)]="w" [step]="0.1" [min]="-5" [max]="5" integer="false")
+			smart-number-input([(value)]="w" [min]="-50" [max]="50" integer="false")
 		.m-2
 			strong h:
-			smart-number-input([(value)]="h" [step]="0.1" [min]="-5" [max]="5" integer="false")
+			smart-number-input([(value)]="h" [min]="-50" [max]="50" integer="false")
 
 	.m-2
 		strong Anchor
 		.m-2
 			strong x:
-			smart-number-input([(value)]="ax" [step]="0.1" [min]="-5" [max]="5" integer="false")
+			smart-number-input([(value)]="ax" [min]="-5" [max]="5" integer="false")
 		.m-2
 			strong y:
-			smart-number-input([(value)]="ay" [step]="0.1" [min]="-5" [max]="5" integer="false")
+			smart-number-input([(value)]="ay" [min]="-5" [max]="5" integer="false")
 
 	textarea([value]="getHitBox()" readonly="true" style="width: 350px") 
 
