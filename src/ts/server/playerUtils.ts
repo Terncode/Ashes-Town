@@ -1716,20 +1716,20 @@ export function meleeAttack(client: IClient, weapon: WeaponDescriptionMelee, wor
 					}
 
 					// server hitbox visual
-					if (DEVELOPMENT && true) {
-						[
-							world.addEntity(entities.devPoleBlue(entity.x, entity.y), map),
-							world.addEntity(entities.devPoleRed(bounds[1].x, bounds[1].y), map),
-							world.addEntity(entities.devPoleYellow(bounds[0].x, bounds[0].y), map),
-							world.addEntity(entities.devPoleYellow(bounds[0].x + bounds[0].w, bounds[0].y), map),
-							world.addEntity(entities.devPoleYellow(bounds[0].x, bounds[0].y + bounds[0].h), map),
-							world.addEntity(entities.devPoleYellow(bounds[0].x + bounds[0].w, bounds[0].y + bounds[0].h), map)
-						].forEach(e => {
-							setTimeout(() => {
-								world.removeEntityFromSomeMap(e);
-							}, SECOND * 10);
-						});
-					}
+					// if (DEVELOPMENT && true) {
+					// 	[
+					// 		world.addEntity(entities.devPoleBlue(entity.x, entity.y), map),
+					// 		world.addEntity(entities.devPoleRed(bounds[1].x, bounds[1].y), map),
+					// 		world.addEntity(entities.devPoleYellow(bounds[0].x, bounds[0].y), map),
+					// 		world.addEntity(entities.devPoleYellow(bounds[0].x + bounds[0].w, bounds[0].y), map),
+					// 		world.addEntity(entities.devPoleYellow(bounds[0].x, bounds[0].y + bounds[0].h), map),
+					// 		world.addEntity(entities.devPoleYellow(bounds[0].x + bounds[0].w, bounds[0].y + bounds[0].h), map)
+					// 	].forEach(e => {
+					// 		setTimeout(() => {
+					// 			world.removeEntityFromSomeMap(e);
+					// 		}, SECOND * 10);
+					// 	});
+					// }
 				}
 			}
 			sendAction(client.pony, Action.MeleeAttack);
