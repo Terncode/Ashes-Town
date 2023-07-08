@@ -9,7 +9,7 @@ import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
 	addSpawnPointIndicators, createDirectionSign, /*checkNotCollecting,*/ pickGift, checkLantern,
-	pickCandy, pickCap, createDogBright, createLandmine
+	pickCandy, pickCap, createDogBright, createLandmine, convertToKillable
 } from './utils/mapUtils';
 import {
 	electrostation, antennae, farmhouse, cargo, cargoH, house3, house4, house5, house6, tent2blue, tent2brown, tent2green, tent1greenlong, tent1bluelong, tent1brownlong, tent1greenshort, tent1blueshort, tent1brownshort,
@@ -2015,6 +2015,15 @@ export function createCopyMainMap(world: World): ServerMap {
 		world.aiController!.add(new DeadlyChaseNPCAutoSpawnable(spawnable2, map, world, beahaviour2));
 		world.aiController!.add(new DeadlyChaseNPCAutoSpawnable(spawnable3, map, world, beahaviour2));
 
+		if (DEVELOPMENT) {
+			for (let j = 0; j < 20; j++) {
+				for (let i = 0; i < 20; i++) {
+					convertToKillable(add(entities.cap(45 + (i * 0.25), 83 + (j * 0.25))), map, world);
+				}
+			}
+
+			convertToKillable(add(entities.cap(60, 86)), map, world);
+		}
 
 		if (DEVELOPMENT) {
 			const xx = 57;

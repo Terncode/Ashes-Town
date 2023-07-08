@@ -22,7 +22,8 @@ export class SmartNumberInput implements OnInit {
 	readonly fontSize = 16
 	@ViewChild('input', { static: true }) input!: ElementRef<HTMLInputElement>;
 	status = InputStatus.OK;
-	_value = '';
+	_value = 0;
+	valueStr = '';
 	private minInputSize = 75;
 	width = this.minInputSize;
 	hasError = false;
@@ -38,15 +39,23 @@ export class SmartNumberInput implements OnInit {
 	@Input() max = Number.MAX_SAFE_INTEGER;
 	@Input() integer: string | boolean = true;
 	@Input() renderArrows: string | boolean = true;
-	@Input() value = 0;
 	@Input() step = 1;
 	@Input() toFixed = 2;
 	@Output() valueChange = new EventEmitter<number>();
 
 
+	@Input() set value(value: number) {
+		this.inputChanged(typeof value === 'number' ? value.toString() : value);
+		this._value = value;
+	}
+	get value() {
+		return this._value;
+	}
+
+
 	ngOnInit(): void {
 		this.measureText = createMeasureText(this.input.nativeElement);
-		this.input.nativeElement.value = this._value = this.value.toString();
+		this.input.nativeElement.value = this.valueStr = this.value.toString();
 		this.resizeInput();
 	}
 
@@ -114,7 +123,7 @@ export class SmartNumberInput implements OnInit {
 			} else {
 				this.actualValue = this.actualValue - this.step;
 			}
-			this.input.nativeElement.value = this._value = this.valueToString(this.actualValue);
+			this.input.nativeElement.value = this.valueStr = this.valueToString(this.actualValue);
 		}
 	}
 
@@ -124,11 +133,11 @@ export class SmartNumberInput implements OnInit {
 
 	trigger() {
 		try {
-			const number = calculateMathExpression(this._value);
+			const number = calculateMathExpression(this.valueStr);
 			this.actualValue = number;
-			this._value = this.valueToString(this.actualValue);
+			this.valueStr = this.valueToString(this.actualValue);
 			this.status = InputStatus.OK;
-			this.input.nativeElement.value = this._value;
+			this.input.nativeElement.value = this.valueStr;
 		} catch (error) {
 			this.hasError = true;
 			this.status = InputStatus.Errored;
@@ -137,18 +146,18 @@ export class SmartNumberInput implements OnInit {
 
 	inputChanged(value: string) {
 		value = value || '0';
-		this._value = fixStringForCalculation(value);
-		if (!canEvaluateMathExpression(this._value)) {
-			this.actualValue = parseFloat(this._value);
+		this.valueStr = fixStringForCalculation(value);
+		if (!canEvaluateMathExpression(this.valueStr)) {
+			this.actualValue = parseFloat(this.valueStr);
 		}
 		this.updateStatus();
 		this.resizeInput();
-		return this._value;
+		return this.valueStr;
 	}
 
 	resizeInput() {
 		const padding = this.fontSize;
-		const size = this.measureText(this._value) + padding;
+		const size = this.measureText(this.valueStr) + padding;
 		this.width = clamp(size, this.minInputSize, padding * 0xFF );
 	}
 
@@ -163,7 +172,7 @@ export class SmartNumberInput implements OnInit {
 
 	private updateStatus() {
 		if (!this.hasError) {
-			if (this._value.length !== 0 && canEvaluateMathExpression(this._value)) {
+			if (this.valueStr.length !== 0 && canEvaluateMathExpression(this.valueStr)) {
 				this.status = InputStatus.NeedsUpdating;
 			} else {
 				this.status = InputStatus.OK;
