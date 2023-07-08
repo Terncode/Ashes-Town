@@ -46,7 +46,7 @@ export class SmartNumberInput implements OnInit {
 
 	@Input() set value(value: number) {
 		this.inputChanged(typeof value === 'number' ? value.toString() : value);
-		this._value = value;
+		this.input.nativeElement.value = this.valueStr = this.valueToString(this.actualValue);
 	}
 	get value() {
 		return this._value;
@@ -64,15 +64,15 @@ export class SmartNumberInput implements OnInit {
 	}
 
 	get actualValue() {
-		return this.value;
+		return this._value;
 	}
 	set actualValue(value: number) {
 		value = clamp(value, this.min, this.max);
 		if (!this.floats) {
 			value = Math.round(value);
 		}
-		const diff = this.value !== value;
-		this.value = value;
+		const diff = this._value !== value;
+		this._value = value;
 		if (diff) {
 			this.valueChange.emit(value);
 		}
