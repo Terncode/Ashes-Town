@@ -1,16 +1,16 @@
 import { Component, ElementRef, HostListener, OnInit, ViewChild } from '@angular/core';
 import { createCanvas } from 'canvas';
 import { loadAndInitSpriteSheets } from '../../../client/loadSprites';
-import { createPony } from '../../../client/pony';
+import { createPony, ensurePonyInfoDecoded } from '../../../client/pony';
 import { drawPony } from '../../../client/ponyDraw';
 import { resizeCanvasWithRatio, getPixelRatio, resizeCanvas, disableImageSmoothing } from '../../../common/canvasUtils';
 import { GRASS_COLOR, GREEN, RED } from '../../../common/colors';
 import { OFFLINE_PONY } from '../../../common/constants';
 import { createAnEntity, getEntityTypeName } from '../../../common/entities';
 import { getHitboxBounds } from '../../../common/entityUtils';
-import { defaultWorldState, DrawPonyOptions, PonyState, WeaponDescriptionMelee } from '../../../common/interfaces';
+import { defaultWorldState, DrawPonyOptions, Point, PonyState, WeaponDescriptionMelee } from '../../../common/interfaces';
 import { defaultPonyState, defaultDrawPonyOptions } from '../../../common/ponyHelpers';
-import { createDefaultPony, mockPaletteManager, toPalette } from '../../../common/ponyInfo';
+import { mockPaletteManager } from '../../../common/ponyInfo';
 import { holdWeapons } from '../../../common/weapons';
 import { faHome } from '../../../generated/fa-icons';
 import { paletteSpriteSheet } from '../../../generated/sprites';
@@ -18,7 +18,8 @@ import { ContextSpriteBatch } from '../../../graphics/contextSpriteBatch';
 import * as sprites from '../../../generated/sprites';
 import { drawOutlineRect } from '../../../graphics/graphicsUtils';
 import { toScreenX, toScreenY, toWorldX, toWorldY } from '../../../common/positionUtils';
-import { clamp } from '../../../common/utils';
+import { clamp, point } from '../../../common/utils';
+import { symPalettePonyInfo } from '../../../common/symbols';
 
 const DEFAULT_STATE = defaultPonyState();
 const DEFAULT_OPTIONS = defaultDrawPonyOptions();
@@ -32,19 +33,54 @@ export class ToolsWeapons implements OnInit {
 	@ViewChild('canvas', { static: true }) canvas!: ElementRef;
 	readonly homeIcon = faHome;
 	heldWeapons = Array.from(holdWeapons).map(e => e[1])
-	scale = 3;
+	_scale = 3;
 	private batch?: ContextSpriteBatch;
-	ponyInfo = createDefaultPony();
-	ponyObj = createPony(0, 0, OFFLINE_PONY, mockPaletteManager.addArray(sprites.defaultPalette), mockPaletteManager);
+	ponyDefault = createPony(0, 0, "JAzO5f//AQC//93u//+zmW3/1ryR//Plq/+3w9H//6UA/yc4X///////Blur/3io3v97ApUAcAAIxAsoAEAZmZwABgADLhgEVWaMCVokMAiMiIEJXgABBJigJqqABBigLqruAGWgAAACAAEIAA5AAAADMwADAAAwADMw", mockPaletteManager.addArray(sprites.defaultPalette), mockPaletteManager);
+	ponyOffline = createPony(0, 0, OFFLINE_PONY, mockPaletteManager.addArray(sprites.defaultPalette), mockPaletteManager);
 	initialized = false;
 	hovering = -1;
 	_selected = -1;
+	moving?: Point;
+	private offset = point(-64, 0); 
 	ngOnInit () {
 		loadAndInitSpriteSheets().then(() => {
+			ensurePonyInfoDecoded(this.ponyOffline);
+			ensurePonyInfoDecoded(this.ponyDefault);
+
+			this.ponyOffline.ponyState = {...DEFAULT_STATE };
+			this.ponyDefault.drawingOptions = { ...DEFAULT_OPTIONS, flipped: true };
 			this.initialized = true;
 			this.draw();
 		});
 	}
+	set scale(value: number) {
+		this._scale = value;
+		this.draw();
+	}
+	get scale() {
+		return this._scale;
+	}
+
+	@HostListener('window:mousemove', ['$event'])
+	mouseMove(event: MouseEvent) {
+		if (this.moving) {
+			const xx = this.moving.x - event.x;
+			const yy = this.moving.y - event.y;
+			this.moving.x = event.x;
+			this.moving.y = event.y;
+			this.offset.x -= xx / this._scale;
+			this.offset.y -= yy / this._scale;
+			this.draw();
+		}
+	}
+	@HostListener('window:mouseup')
+	mouseUp() {
+		this.moving = undefined;
+	}
+	mouseDown(event: MouseEvent) {
+		this.moving = point(event.x, event.y)
+	}
+
 	@HostListener('window:resize')
 	resize() {
 		this.draw();
@@ -62,7 +98,7 @@ export class ToolsWeapons implements OnInit {
 		const { width, height } = canvas.getBoundingClientRect();
 		resizeCanvasWithRatio(canvas, width, height, false);
 
-		const scale = this.scale * getPixelRatio();
+		const scale = this._scale * getPixelRatio();
 		const bufferWidth = Math.round(canvas.width / scale);
 		const bufferHeight = Math.round(canvas.height / scale);
 
@@ -75,26 +111,32 @@ export class ToolsWeapons implements OnInit {
 		const x = Math.round(bufferWidth / 2);
 		const y = Math.round(bufferHeight / 2 + 28);
 
-		if (this.ponyInfo) {
-			this.batch.start(paletteSpriteSheet,  GRASS_COLOR);
+		this.batch.start(paletteSpriteSheet, GRASS_COLOR);
 
-			try {
-				const options: DrawPonyOptions = { ...DEFAULT_OPTIONS};
-				drawPony(this.batch, toPalette(this.ponyInfo), state, x, y, options);
-			} catch (e) {
-				console.error(e);
-			}
-
-			this.ponyObj.x = toWorldX(x);
-			this.ponyObj.y = toWorldY(y);
-			const hitBox = getHitboxBounds(this.ponyObj, this.heldWeapons[this.selected] && this.heldWeapons[this.selected].entityType);
-			if (hitBox) {
-				drawOutlineRect(this.batch, GREEN, hitBox[0]);
-				this.batch.drawRect(RED, hitBox[1].x - 2, hitBox[1].y - 2, 4, 4);
-			}
-
-			this.batch.end();
+		if (this.ponyDefault[symPalettePonyInfo]) {
+			const options: DrawPonyOptions = { ...DEFAULT_OPTIONS };
+			drawPony(this.batch, this.ponyDefault[symPalettePonyInfo]!, state, x, y, options);
 		}
+
+		this.ponyDefault.x = toWorldX(x);
+		this.ponyDefault.y = toWorldY(y);
+		const hitBox = getHitboxBounds(this.ponyDefault, this.heldWeapons[this.selected] && this.heldWeapons[this.selected].entityType);
+		if (hitBox) {
+			drawOutlineRect(this.batch, GREEN, hitBox[0]);
+			this.batch.drawRect(RED, hitBox[1].x - 2, hitBox[1].y - 2, 4, 4);
+		}
+
+		if (this.ponyOffline[symPalettePonyInfo]) {
+			this.batch.save();
+			const xx = (x + this.offset.x) * -1;
+			const yy = y + this.offset.y;
+			this.batch.scale(-1, 1);
+
+		 	drawPony(this.batch, this.ponyOffline[symPalettePonyInfo]!, this.ponyOffline.ponyState, xx, yy, this.ponyOffline.drawingOptions);
+			this.batch.restore();
+		}
+	
+		this.batch.end();
 
 		const viewContext = canvas.getContext('2d');
 

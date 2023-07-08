@@ -1,9 +1,12 @@
 a.btn.btn-default(routerLink="/")
 	fa-icon([icon]="homeIcon")
 
-<canvas class="rounded" #canvas></canvas>
+<canvas class="rounded" #canvas (mousedown)="mouseDown($event)"></canvas>
 button.btn.btn-primary.m-2((click)="cycleWeapon(-1)") Previous 
 button.btn.btn-primary.m-2((click)="cycleWeapon(1)") Next
+.m-2
+	small Scale
+	smart-number-input([(value)]="scale" [min]="0" [max]="10" integer="false")
 .m-2(*ngIf="selected !== -1")
 	h5 {{ getName(currentWeapon.entityType) }}
 	.m-2

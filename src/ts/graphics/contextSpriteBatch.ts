@@ -263,11 +263,9 @@ function drawImagePalette(
 	sx: number, sy: number, sw: number, sh: number, dx: number, dy: number, dw: number, dh: number
 ) {
 	if (sw !== dw || sh !== dh)
-		throw new Error('Different dimentions not supported');
+		throw new Error('Different dimensions not supported');
 
-	if (DEVELOPMENT && !isTranslation(transform)) {
-		console.error('Transform not supported');
-	}
+	const isTransformed = !isTranslation(transform);
 
 	if (palette === undefined) {
 		palette = commonPalettes.defaultPalette;
@@ -276,27 +274,33 @@ function drawImagePalette(
 	if (!src || !dst)
 		return;
 
+	if (isTransformed) {
+		dx = (transform[0] * dx) + (transform[2] * dy) - (transform[0] < 0 ? 1 : 0);
+		dy = (transform[3] * dy) + (transform[1] * dx) - (transform[3] < 0 ? 1 : 0);
+	}
 	dx = Math.round(dx + transform[4]);
 	dy = Math.round(dy + transform[5]);
 
 	let w = sw;
 	let h = sh;
 
-	const xx = min(0, sx, dx);
-	w += xx;
-	dx -= xx;
-	sx -= xx;
+	if (!isTransformed) {
+		const xx = min(0, sx, dx);
+		w += xx;
+		dx -= xx;
+		sx -= xx;
 
-	const yy = min(0, sy, dy);
-	h += yy;
-	dy -= yy;
-	sy -= yy;
+		const yy = min(0, sy, dy);
+		h += yy;
+		dy -= yy;
+		sy -= yy;
 
-	w += min(0, src.width - (sx + w), dst.width - (dx + w));
-	h += min(0, src.height - (sy + h), dst.height - (dy + h));
+		w += min(0, src.width - (sx + w), dst.width - (dx + w));
+		h += min(0, src.height - (sy + h), dst.height - (dy + h));
 
-	if (w <= 0 && h <= 0)
-		return;
+		if (w <= 0 && h <= 0)
+			return;
+	}
 
 	const { r, g, b, a } = colorToRGBA(tint);
 	const alpha = (globalAlpha * a) | 0;
@@ -305,6 +309,7 @@ function drawImagePalette(
 	const srcData = src.data;
 	const dstWidth = dst.width | 0;
 	const srcWidth = src.width | 0;
+	const dstHeight = dst.height | 0;
 	const ignoreColor = ignoreColorOption >>> 0;
 	const disableShading = disableShadingOption || type > 2;
 	const offset = typeOffsets[type];
@@ -321,7 +326,20 @@ function drawImagePalette(
 				const rr = blendColor(getR(color), r, shade);
 				const gg = blendColor(getG(color), g, shade);
 				const bb = blendColor(getB(color), b, shade);
-				const dst0 = ((dx + x) + (dy + y) * dstWidth) << 2;
+
+				let xx = 0;
+				let yy = 0;
+				if (isTransformed) {
+					xx = Math.round((x * transform[0]) + (y * transform[2]) + dx);
+					yy = Math.round((y * transform[3]) + (x * transform[1]) + dy);
+					if (xx < 0 || yy < 0 || xx >= dstWidth || yy >= dstHeight)
+						continue;
+				} else {
+					xx = Math.round(x + dx);
+					yy = Math.round(y + dy);
+				}
+				const dst0 = (xx + (yy * dstWidth)) << 2;
+
 				blendPrecise(dstData, dst0, rr, gg, bb, srcAlpha);
 			}
 		}
