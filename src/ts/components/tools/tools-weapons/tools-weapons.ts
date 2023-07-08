@@ -18,6 +18,7 @@ import { ContextSpriteBatch } from '../../../graphics/contextSpriteBatch';
 import * as sprites from '../../../generated/sprites';
 import { drawOutlineRect } from '../../../graphics/graphicsUtils';
 import { toScreenX, toScreenY, toWorldX, toWorldY } from '../../../common/positionUtils';
+import { clamp } from '../../../common/utils';
 
 const DEFAULT_STATE = defaultPonyState();
 const DEFAULT_OPTIONS = defaultDrawPonyOptions();
@@ -168,6 +169,13 @@ export class ToolsWeapons implements OnInit {
 	set ay(value: number) {
 		this.currentWeapon!.hitBox.anchor.y = toWorldY(value);
 		this.draw();
+	}
+	cycleWeapon(cycle: number) {
+		let selected = this.selected + cycle;
+		if (selected < 0) {
+			selected = this.heldWeapons.length - 1;
+		}
+		this.selected = clamp(selected, 0, this.heldWeapons.length - 1);
 	}
 
 	getHitBox() {
