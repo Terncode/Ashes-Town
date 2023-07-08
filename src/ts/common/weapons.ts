@@ -115,8 +115,8 @@ class WeaponBuilderMelee extends WeaponBuilderBase<WeaponSpeciationMelee, Weapon
 			anchor.y = toWorldY(anchor.y);
 		}
 		const added = 0.15;
-		const sm = SERVER ? 1 - added : 1;
-		const sm2 = SERVER ? 1 + (added / 2) : 1;
+		const sm = SERVER ? 1 + (added * 2): 1;
+		const sm2 = SERVER ? 1 + (added * 2) : 1;
 		const rectBox = rect(x * sm2, y * sm2, w * sm, h * sm);
 		anchor = anchor || point(rectBox.x + (rectBox.w / 2) + 0.5, rectBox.y);
 		this.base.hitBox = {
