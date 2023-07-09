@@ -2024,6 +2024,9 @@ export function createCopyMainMap(world: World): ServerMap {
 
 			convertToKillable(add(entities.cap(60, 86)), map, world);
 		}
+		if (DEVELOPMENT || BETA) {
+			convertToKillable(add(entities.target1(50, 15)), map, world);
+		}
 
 		if (DEVELOPMENT) {
 			const xx = 57;

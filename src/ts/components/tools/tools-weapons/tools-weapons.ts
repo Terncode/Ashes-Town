@@ -5,7 +5,7 @@ import { createPony, ensurePonyInfoDecoded } from '../../../client/pony';
 import { drawPony } from '../../../client/ponyDraw';
 import { resizeCanvasWithRatio, getPixelRatio, resizeCanvas, disableImageSmoothing } from '../../../common/canvasUtils';
 import { GRASS_COLOR, GREEN, RED } from '../../../common/colors';
-import { OFFLINE_PONY } from '../../../common/constants';
+//import { OFFLINE_PONY } from '../../../common/constants';
 import { createAnEntity, getEntityTypeName } from '../../../common/entities';
 import { getHitboxBounds } from '../../../common/entityUtils';
 import { defaultWorldState, DrawPonyOptions, Point, PonyState, WeaponDescriptionMelee } from '../../../common/interfaces';
@@ -33,22 +33,22 @@ export class ToolsWeapons implements OnInit {
 	@ViewChild('canvas', { static: true }) canvas!: ElementRef;
 	readonly homeIcon = faHome;
 	heldWeapons = Array.from(holdWeapons).map(e => e[1])
-	_scale = 3;
+	_scale = 5;
 	private batch?: ContextSpriteBatch;
-	ponyDefault = createPony(0, 0, "JAzO5f//AQC//93u//+zmW3/1ryR//Plq/+3w9H//6UA/yc4X///////Blur/3io3v97ApUAcAAIxAsoAEAZmZwABgADLhgEVWaMCVokMAiMiIEJXgABBJigJqqABBigLqruAGWgAAACAAEIAA5AAAADMwADAAAwADMw", mockPaletteManager.addArray(sprites.defaultPalette), mockPaletteManager);
-	ponyOffline = createPony(0, 0, OFFLINE_PONY, mockPaletteManager.addArray(sprites.defaultPalette), mockPaletteManager);
+	ponyWeapon = createPony(0, 0, "JAzO5f//AQC//93u//+zmW3/1ryR//Plq/+3w9H//6UA/yc4X///////Blur/3io3v97ApUAcAAIxAsoAEAZmZwABgADLhgEVWaMCVokMAiMiIEJXgABBJigJqqABBigLqruAGWgAAACAAEIAA5AAAADMwADAAAwADMw", mockPaletteManager.addArray(sprites.defaultPalette), mockPaletteManager);
+	ponyEnemy = createPony(0, 0, "JBTPz8///7UA/3d3g/9kZGT/l5eX/3l5ef85LSL/9Lgm/1hHOf/f39//Tk5O/62trf9PT0//UFBQ/zVzLv/Mr2//dHJW/31kUP94doP/aWt0/3+wlQhwAAmCAQADygAT/4AADwAAHqw1QhSm/mAypS/iQwpSk+QABlmIh0ZHABOBDQBqGEY/4UTBbGu+FAB6JCgl6fAigEnOmH4BDEYx+IEA4EKEYy5ABwGYZhnP+AACAANAAHgFAApQAKApQFKAoAFKABQ=", mockPaletteManager.addArray(sprites.defaultPalette), mockPaletteManager);
 	initialized = false;
 	hovering = -1;
 	_selected = -1;
 	moving?: Point;
-	private offset = point(-64, 0); 
+	private offset = point(-40, 0); 
 	ngOnInit () {
 		loadAndInitSpriteSheets().then(() => {
-			ensurePonyInfoDecoded(this.ponyOffline);
-			ensurePonyInfoDecoded(this.ponyDefault);
+			ensurePonyInfoDecoded(this.ponyEnemy);
+			ensurePonyInfoDecoded(this.ponyWeapon);
 
-			this.ponyOffline.ponyState = {...DEFAULT_STATE };
-			this.ponyDefault.drawingOptions = { ...DEFAULT_OPTIONS, flipped: true };
+			this.ponyEnemy.ponyState = {...DEFAULT_STATE };
+			this.ponyWeapon.drawingOptions = { ...DEFAULT_OPTIONS, flipped: true };
 			this.initialized = true;
 			this.draw();
 		});
@@ -113,26 +113,26 @@ export class ToolsWeapons implements OnInit {
 
 		this.batch.start(paletteSpriteSheet, GRASS_COLOR);
 
-		if (this.ponyDefault[symPalettePonyInfo]) {
+		if (this.ponyWeapon[symPalettePonyInfo]) {
 			const options: DrawPonyOptions = { ...DEFAULT_OPTIONS };
-			drawPony(this.batch, this.ponyDefault[symPalettePonyInfo]!, state, x, y, options);
+			drawPony(this.batch, this.ponyWeapon[symPalettePonyInfo]!, state, x, y, options);
 		}
 
-		this.ponyDefault.x = toWorldX(x);
-		this.ponyDefault.y = toWorldY(y);
-		const hitBox = getHitboxBounds(this.ponyDefault, this.heldWeapons[this.selected] && this.heldWeapons[this.selected].entityType);
+		this.ponyWeapon.x = toWorldX(x);
+		this.ponyWeapon.y = toWorldY(y);
+		const hitBox = getHitboxBounds(this.ponyWeapon, this.heldWeapons[this.selected] && this.heldWeapons[this.selected].entityType);
 		if (hitBox) {
 			drawOutlineRect(this.batch, GREEN, hitBox[0]);
 			this.batch.drawRect(RED, hitBox[1].x - 2, hitBox[1].y - 2, 4, 4);
 		}
 
-		if (this.ponyOffline[symPalettePonyInfo]) {
+		if (this.ponyWeapon[symPalettePonyInfo]) {
 			this.batch.save();
 			const xx = (x + this.offset.x) * -1;
 			const yy = y + this.offset.y;
 			this.batch.scale(-1, 1);
 
-		 	drawPony(this.batch, this.ponyOffline[symPalettePonyInfo]!, this.ponyOffline.ponyState, xx, yy, this.ponyOffline.drawingOptions);
+		 	drawPony(this.batch, this.ponyEnemy[symPalettePonyInfo]!, this.ponyEnemy.ponyState, xx, yy, this.ponyEnemy.drawingOptions);
 			this.batch.restore();
 		}
 	
