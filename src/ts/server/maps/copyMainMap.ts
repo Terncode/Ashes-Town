@@ -12,7 +12,7 @@ import {
 	pickCandy, pickCap, createDogBright, createLandmine
 } from './utils/mapUtils';
 import {
-	electrostation, antennae, farmbarn, cargo, cargoH, house3, house4, house5, house6, tent2blue, tent2brown, tent2green, tent1greenlong, tent1bluelong, tent1brownlong, tent1greenshort, tent1blueshort, tent1brownshort, placeInColumn,
+	electrostation, antennae, farmbarn, cargo, cargoH, house3, house4, house5, house6, tent2blue, tent2brown, tent2green, tent1greenlong, tent1bluelong, tent1brownlong, tent1greenshort, tent1blueshort, tent1brownshort, placeInColumn, placeInRow, train,
 } from '../mapBuildings';
 import {
 	createWhiteFence, createBarberedFence, createSign, createSignWithText, /*createAddLight,*/
@@ -1822,6 +1822,9 @@ export function createCopyMainMap(world: World): ServerMap {
 	add(entities.buildingTrainStationFront(185.000, 22.000));
 	add(entities.buildingTrainStationAd(178.844, 21.708));
 	add(entities.buildingTrainStationFront(167.000, 22.000));
+	placeInRow(160, 27.5, 20, 1, entities.buildingTrainRail1, add);
+	train(165, 30.5, add);
+
 	add(entities.fencemetalleft(182.531, 18.000));
 	add(entities.fencemetalcenter1(183.344, 18.000));
 	add(entities.fencemetalcenter1(185.844, 18.000));
@@ -1831,19 +1834,8 @@ export function createCopyMainMap(world: World): ServerMap {
 	add(entities.fencemetalright(188.281, 18.000));
 	add(entities.fencemetalcenter1(163.938, 18.000));
 
-	add(entities.buildingTrainMain(169.531, 28));
-	add(entities.buildingTrainRail(167, 26.000));
-	add(entities.buildingTrainRail(167, 28.000));
-	add(entities.buildingTrainRail(169, 26.000));
-	add(entities.buildingTrainRail(169, 28.000));
-	add(entities.buildingTrainRail(171, 26.000));
-	add(entities.buildingTrainRail(171, 28.000));
-	add(entities.buildingTrainRail(173, 26.000));
-	add(entities.buildingTrainRail(173, 28.000));
-	add(entities.buildingTrainRail(175, 26.000));
-	add(entities.buildingTrainRail(175, 28.000));
-	add(entities.buildingTrainRail(177, 26.000));
-	add(entities.buildingTrainRail(177, 28.000));
+
+
 
 	add(entities.triggerStableDoor(171.09375, 24.21));
 	add(entities.triggerStableDoor(171.09375, 24.34));
@@ -1852,13 +1844,6 @@ export function createCopyMainMap(world: World): ServerMap {
 
 
 
-	add(entities.buildingTrainPlank1(167.031, 26.125));
-	add(entities.buildingTrainRail(165.000, 26.000));
-	add(entities.buildingTrainRail(165.000, 28.000));
-	//add(entities.buildingTrainFloor(170.406, 24.250));
-	add(entities.buildingTrainWall1(170.375, 26.583));
-	add(entities.buildingTrainWall2(170.375, 24.417));
-	add(entities.buildingTrainRoof(170.906, 28.000));
 
 	//	placeInRow(42, 8, 10, 1, entities.tiletransp10, world, map);
 	//	placeInRow(42, 9, 10, 1, entities.tiletransp9, world, map);
@@ -2035,8 +2020,6 @@ export function createCopyMainMap(world: World): ServerMap {
 	add(entities.barrel1blue(96.625, 107.958));
 
 	add(entities.meter(86.1875, 20.125));
-
-	add(entities.fence1(84.813, 116.417));
 
 	if (DEVELOPMENT) {
 		const from = point(86, 113);

@@ -579,6 +579,28 @@ export function farmbarn(x: number, y: number, add: AddFunction) {
 	add(entities.collider3x1nofly(x + 0.5, y - 0.5));
 }
 
+export function mill(x: number, y: number, add: AddFunction) {
+	add(entities.buildingMill1(x, y));
+	add(entities.buildingMill2(x - 1, y - 1));
+}
+
+export function farmhouse(x: number, y: number, kryltso: boolean, add: AddFunction) {
+	add(entities.farmhouseHouse(x, y));
+	add(entities.farmhouseHouseRoof(x, y - 7));
+
+	add(entities.collider4x4nofly(x - 4, y - 9));
+	add(entities.collider4x4nofly(x, y - 9));
+	add(entities.collider4x4nofly(x - 4, y - 5));
+	add(entities.collider4x4nofly(x, y - 5));
+	add(entities.collider4x125nofly(x - 4, y - 1));
+	add(entities.collider4x125nofly(x, y - 1));
+	if (kryltso) {
+		add(entities.farmhouseKryltso(x + 4.625, y - 6));
+		add(entities.farmhouseKryltsoPerila(x+ 4.34375, y - 3.5));
+		add(entities.farmhouseKryltsoRoof(x + 4.34375, y - 3.5));
+	}
+}
+
 export function grave (x: number, y: number, crossdown: boolean, add: AddFunction) {
 	add(entities.grave(x, y));
 	if (crossdown) {
@@ -586,6 +608,13 @@ export function grave (x: number, y: number, crossdown: boolean, add: AddFunctio
 	} else {
 		add(entities.graveCross(x, y + 0.25));
 	}
+}
+export function train (x: number, y: number, add: AddFunction) {
+	add(entities.buildingTrainMain(x, y));
+	add(entities.buildingTrainFloor(x + 0.875, y - 3.75));
+	add(entities.buildingTrainWall1(x + 0.844, y - 1.417));
+	add(entities.buildingTrainWall2(x + 0.844, y - 3.583));
+	add(entities.buildingTrainRoof(x + 1.375, y));
 }
 
 export function tower(x: number, y: number, metal: boolean, add: AddFunction) {
