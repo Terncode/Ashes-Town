@@ -1778,10 +1778,10 @@ export function createCopyMainMap(world: World): ServerMap {
 	add(entities.utilitypoleBase1(149.563, 35.167));
 	add(entities.utilitypoleLampLit(149.563, 35.167));
 
-	placeInColumn(137, 16.5, 13, 1, entities.tileWaterStatic2, add);
-	placeInColumn(140, 30.6, 3, 1, entities.tileWaterStatic2, add);
+	placeInColumn(137, 16.5, 13, 1, entities.tileWaterStatic, add);
+	placeInColumn(140, 30.6, 3, 1, entities.tileWaterStatic, add);
 	placeInColumn(142, 30.6, 3, 1, entities.tileWaterStatic, add);
-	placeInColumn(146, 30.6, 6, 1, entities.tileWaterStatic2, add);
+	placeInColumn(146, 30.6, 6, 1, entities.tileWaterStatic, add);
 	placeInColumn(150, 30.6, 6, 1, entities.tileWaterStatic, add);
 	placeInColumn(152, 16.5, 13, 1, entities.tileWaterStatic, add);
 

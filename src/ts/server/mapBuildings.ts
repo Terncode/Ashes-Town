@@ -598,6 +598,8 @@ export function farmhouse(x: number, y: number, kryltso: boolean, add: AddFuncti
 		add(entities.farmhouseKryltso(x + 4.625, y - 6));
 		add(entities.farmhouseKryltsoPerila(x+ 4.34375, y - 3.5));
 		add(entities.farmhouseKryltsoRoof(x + 4.34375, y - 3.5));
+	} else {
+		add(entities.farmhouseHousePipe(x + 3.5, y - 4.625));
 	}
 }
 

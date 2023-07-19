@@ -420,22 +420,22 @@ export const cageBroken1 = doodad(n('cageBroken1'), sprites.cage_broken1, 16, 14
 export const cageBroken2 = doodad(n('cageBroken2'), sprites.cage_broken2, 7, -6, 0);
 export const cageBroken3 = doodad(n('cageBroken3'), sprites.cage_1, 19, -1, 0);
 //fence
-export const fencemetalleft = doodad(n('fencemetalleft'), sprites.metalfence_left, 5, 110, 0, mixColliderRect(-23, -10, 60, 20, true, true));
-export const fencemetalright = doodad(n('fencemetalright'), sprites.metalfence_right, 1, 110, 0, mixColliderRect(-5, -10, 60, 20, true, true));
-const fenmecol = mixColliderRect(-4, -10, 70, 20, true, true);
-export const fencemetalcenter1 = doodad(n('fencemetalcenter1'), sprites.metalfence_center1, 1, 110, 0, fenmecol);
-export const fencemetalcenter2 = doodad(n('fencemetalcenter2'), sprites.metalfence_center2, 1, 110, 0, fenmecol);
-export const fencemetalcenter3 = doodad(n('fencemetalcenter3'), sprites.metalfence_center3, 1, 110, 0, fenmecol);
-export const fencemetalcenterhole = doodad(n('fencemetalcenterhole'), sprites.metalfence_centerhole, 1, 110, 0,
+export const fencemetalleft = doodad(n('fencemetalleft'), sprites.metalfence_left, -9, 110-12, 0, mixColliderRect(-12, 2, 60, 20, true, true));
+export const fencemetalright = doodad(n('fencemetalright'), sprites.metalfence_right, 0, 110-12, 0, mixColliderRect(-12, 2, 60, 20, true, true));
+const fenmecol = mixColliderRect(-2, -10+12, 68, 20, true, true);
+export const fencemetalcenter1 = doodad(n('fencemetalcenter1'), sprites.metalfence_center1, 0, 110-12, 0, fenmecol);
+export const fencemetalcenter2 = doodad(n('fencemetalcenter2'), sprites.metalfence_center2, 0, 110-12, 0, fenmecol);
+export const fencemetalcenter3 = doodad(n('fencemetalcenter3'), sprites.metalfence_center3, 0, 110-12, 0, fenmecol);
+export const fencemetalcenterhole = doodad(n('fencemetalcenterhole'), sprites.metalfence_centerhole, 0, 110-12, 0,
 	mixColliders (
-		collider(-4, -6, 40, 13),
-		collider(88, -6, 40, 13)
+		collider(-4, 6, 14, 13),
+		collider(60, 6, 6, 13)
 	));
-export const fencemetalstick = doodad(n('fencemetalstick'), sprites.metalfence_stick, 5, 110, 0, mixColliderRect(-22, -8, 47, 14, true, true));
-export const fencemetalstickShort = doodad(n('fencemetalstickShort'), sprites.metalfence_stickShort, -2, 110 - 44, 0);
-export const fencemetalstickCave = doodad(n('fencemetalstickCave'), sprites.metalfence_stickCave, -2, 110 - 44, 0);
-export const fencemetalstickCaveDoor = doodad(n('fencemetalstickCaveDoor'), sprites.metalfence_cavedoor, -1	, 56, 0);
-export const fencemetalwire = doodad(n('fencemetalwire'), sprites.metalfence_wire, 6, 186, 0, mixColliderRect(-23, -84, 49, 108, true, true));
+export const fencemetalstick = doodad(n('fencemetalstick'), sprites.metalfence_stick, -9, 110-12, 0, mixColliderRect(-8, 4, 48, 14, true, true));
+export const fencemetalstickShort = doodad(n('fencemetalstickShort'), sprites.metalfence_stickShort, -2, 66, 0);
+export const fencemetalstickCave = doodad(n('fencemetalstickCave'), sprites.metalfence_stickCave, -2, 66, 0);
+export const fencemetalstickCaveDoor = doodad(n('fencemetalstickCaveDoor'), sprites.metalfence_cavedoor, -1, 56, 0);
+export const fencemetalwire = doodad(n('fencemetalwire'), sprites.metalfence_wire, -9, 185-15, 0, mixColliderRect(-12, -94+24, 60, 68-24, true, true));
 export const fencemetalwireCave = doodad(n('fencemetalwireCave'), sprites.metalfence_wire, -1, 186, 0);
 //dubious creatures
 export const fencemetalcenteroffmap = doodad(n('fencemetalcenteroffmap'), sprites.metalfence_center3, 79, 110, 0, mixColliderRect(-43, -10, 44, 20, true, true));
@@ -7407,6 +7407,7 @@ export const farmbarnRoof5 = doodad(n('farmbarnRoof5'), sprites.building_farmbar
 
 export const farmhouseHouse = doodad(n('farmhouseHouse'), sprites.building_farmhouse_house, 109, 226, 0);
 export const farmhouseHouseRoof = doodad(n('farmhouseHouseRoof'), sprites.building_farmhouse_houseRoof, 109, 228, 0);
+export const farmhouseHousePipe = doodad(n('farmhouseHousePipe'), sprites.building_farmhouse_housePipe, 7, 116, 0, mixColliderRect(-8, -24, 22, 30, true, false));
 export const farmhouseKryltso = doodad(n('farmhouseKryltso'), sprites.building_farmhouse_kryltso, 51, -6, 0);
 export const farmhouseKryltsoRoof = doodad(n('farmhouseKryltsoRoof'), sprites.building_farmhouse_kryltsoRoof, 42, 142, 0,
 	mixColliderRect(-46, -82, 68, 87), modifyCollidersToNoneFlyable());
@@ -8595,8 +8596,7 @@ export const docksUnderwall3 = doodad(n('docksUnderwall3'), sprites. docks_under
 
 export const buildingDock1 = doodad(n('buildingDock1'), sprites.building_dock2_main, 76, 279, 0, mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
 export const buildingDock2 = doodad(n('buildingDock2'), sprites.building_dock2_side, 57, 161, 0, mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough), mixColliderRect(-68, -80, 122, 88, true));
-export const tileWaterStatic = doodad(n('tileWaterStatic'), sprites.building_dock2_water, 0, -12, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-24, 8, 48, 36+25, false, true));
-export const tileWaterStatic2 = doodad(n('tileWaterStatic2'), sprites.building_dock2_water, 32, -12, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-24, 8, 48, 36+25, false, true));
+export const tileWaterStatic = doodad(n('tileWaterStatic'), sprites.building_dock2_water, 32, -12, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-24, 8, 48, 36, false, true));
 
 export const buildingDockSignPost = doodad(n('buildingDockSignPost'), sprites.building_dock2_extras_signPost, 27, 53, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-30, 0, 71, 9));
 export const buildingDockSign2 = doodad(n('buildingDockSign2'), sprites.building_dock2_extras_sign2, 11, 14, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-15, 3, 30, 2));
@@ -8607,10 +8607,12 @@ export const buildingDockBoat1 = doodad(n('buildingDockBoat1'), sprites.building
 export const buildingDockBoat1Under = doodad(n('buildingDockBoat1Under'), sprites.building_dock_boats_under, 0, -6, 0, mixFlags(EntityFlags.StaticY));
 export const buildingDockBoat1Rust = doodad(n('buildingDockBoat1Rust'), sprites.building_dock_boats_rust, 44, 69, 0, mixFlags(EntityFlags.StaticY), mixOrder(1));
 
-export const tileDock1 = doodad(n('tileDock1'), sprites.building_dock2_tile1, 0, -12, 0, mixFlags(EntityFlags.StaticY));
-export const tileDock2 = doodad(n('tileDock2'), sprites.building_dock2_tile2, 0, -12, 0, mixFlags(EntityFlags.StaticY));
-export const tileDock3 = doodad(n('tileDock3'), sprites.building_dock2_tile3, 0, -12, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-24, 10, 48, 36, false, true));
-export const tileDock4 = doodad(n('tileDock4'), sprites.building_dock2_tile4, 0, -12, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(8, 10, 48, 36, false, true));
+export const tileDock1 = doodad(n('tileDock1'), sprites.building_dock2_tile1, 0, -12, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-8, -4, 48, 24, false, true));
+export const tileDock2 = doodad(n('tileDock2'), sprites.building_dock2_tile2, 0, -12, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-8, -4, 48, 24, false, true));
+export const tileDock3 = doodad(n('tileDock3'), sprites.building_dock2_tile3, 0, -12, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-8, -4, 48, 24, false, true));
+export const tileDock4 = doodad(n('tileDock4'), sprites.building_dock2_tile4, 0, -12, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-8, -4, 48, 24, false, true));
+export const tileDock5 = doodad(n('tileDock5'), sprites.building_dock2_tile5, 0, -12, 0, mixFlags(EntityFlags.StaticY));
+export const tileDock6 = doodad(n('tileDock6'), sprites.building_dock2_tile6, 0, -12, 0, mixFlags(EntityFlags.StaticY));
 
 export const buldingColtscouts = doodad(n('buldingColtscouts'), sprites.building_coltscouts_house, 76, 169, 0);
 export const saloonDrinksShelf = doodad(n('buldisaloonDrinksShelfngColtscouts'), sprites.saloonshelf, 83, 83, 0, mixColliderRect(-96, -14, 190, 17, true));

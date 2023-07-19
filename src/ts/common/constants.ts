@@ -65,7 +65,7 @@ export const WATER_FPS = 6;
 export const WATER_HEIGHT = [0, -1, -2, -1];
 
 export const CM_SIZE = 5;
-export const MIN_SCALE = BETA ? 0.6 :  1;
+export const MIN_SCALE = BETA ? 1 :  1;
 export const MAX_SCALE = 8;
 
 export const SAY_MAX_LENGTH = 256;
