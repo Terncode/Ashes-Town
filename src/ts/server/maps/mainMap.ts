@@ -3729,17 +3729,17 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.columnH2(142 + gv1 * 3, 108.625));
 	add(entities.columnH1(142 + gv1 * 4, 108.625));
 
-	add(entities.columnHbase(141.5, 99.875));
-	add(entities.columnHbase(141.5, 100.75 + 0.875));
-	add(entities.columnHbase(141.5, 106.875));
-	add(entities.columnHbase(141.5, 107.75 + 0.875));
+	add(entities.columnV(141.5, 99.875));
+	add(entities.columnV(141.5, 100.75 + 0.875));
+	add(entities.columnV(141.5, 106.875));
+	add(entities.columnV(141.5, 107.75 + 0.875));
 
-	add(entities.columnHbase(151.96875, 99.875));
-	add(entities.columnHbase(151.96875, 100.75 + 0.875));
-	add(entities.columnHbase(151.96875, 102.5 + 0.875));
-	add(entities.columnHbase(151.96875, 104.25 + 0.875));
-	add(entities.columnHbase(151.96875, 106.875));
-	add(entities.columnHbase(151.96875, 107.75 + 0.875));
+	add(entities.columnV(151.96875, 99.875));
+	add(entities.columnV(151.96875, 100.75 + 0.875));
+	add(entities.columnV(151.96875, 102.5 + 0.875));
+	add(entities.columnV(151.96875, 104.25 + 0.875));
+	add(entities.columnV(151.96875, 106.875));
+	add(entities.columnV(151.96875, 107.75 + 0.875));
 
 	add(entities.columnColumn1(141.5, 99.875));
 	add(entities.columnColumn3(141.5, 99.875 + gv2));

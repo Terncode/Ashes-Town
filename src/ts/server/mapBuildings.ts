@@ -4,6 +4,7 @@ import { CreateEntityMethod } from '../common/interfaces';
 import { World, goToMap } from './world';
 import { lockTile } from './serverMap';
 import { AddFunction } from './maps/utils/mapUtils';
+import { sample } from 'lodash';
 
 
 export function cargo(x: number, y: number, red: boolean, door: number, tall: boolean, backdoor: number, add: AddFunction) {
@@ -293,9 +294,21 @@ export function placeInRow(x: number, y: number, amount: number, distance: numbe
 	}
 }
 
+export function placeInRowRandom(x: number, y: number, amount: number, distance: number, entities: CreateEntityMethod[], add: AddFunction) {
+	for (let i = 0; i < amount; i++) {
+		add(sample(entities)!(x + (i * distance), y));
+	}
+}
+
 export function placeInColumn(x: number, y: number, amount: number, distance: number, entity: CreateEntityMethod, add: AddFunction) {
 	for (let i = 0; i < amount; i++) {
 		add(entity(x, y + (i * distance)));
+	}
+}
+
+export function placeInColumnRandom(x: number, y: number, amount: number, distance: number, entities: CreateEntityMethod[], add: AddFunction) {
+	for (let i = 0; i < amount; i++) {
+		add(sample(entities)!(x, y + (i * distance)));
 	}
 }
 
@@ -534,6 +547,8 @@ export function partyhouse(x: number, y: number, map: ServerMap, add: AddFunctio
 	add(entities.mmWallMiddle2(x, y));
 	add(entities.mmWallMiddle1(x + 1, y));
 	add(entities.mmWallMiddle3(x + 2, y));
+	add(entities.mmWallMiddle2(x + 3, y));
+	add(entities.mmWallMiddle1(x + 4, y));
 	add(entities.mmWallDoorway(x + 3, y));
 	add(entities.mmWallMiddle1(x + 5, y));
 	add(entities.mmWallMiddle2(x + 6, y));

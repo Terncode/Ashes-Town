@@ -1566,10 +1566,12 @@ export const benchSeatV5 = doodad(n('benchSeatV5'), sprites.bench$seatV_seatV5, 
 export const benchSeatV6 = doodad(n('benchSeatV6'), sprites.bench$seatV_seatV6, 12, 0, 0, mixFlags(EntityFlags.WalkableWater));
 export const benchSeatV7 = doodad(n('benchSeatV7'), sprites.bench$seatV_seatV7, 12, 0, 0, mixFlags(EntityFlags.WalkableWater));
 
-export const benchSideLeft1 = doodad(n('benchSideLeft1'), sprites.bench$side_left1, 7, 84, 0, benchSideCol);
-export const benchSideLeft2 = doodad(n('benchSideLeft2'), sprites.bench$side_left2, 7, 84, 0, benchSideCol);
+export const benchSideLeft1 = doodad(n('benchSideLeft1'), sprites.bench$side_left1, 8, 84, 0, benchSideCol);
+export const benchSideLeft2 = doodad(n('benchSideLeft2'), sprites.bench$side_left2, 8, 84, 0, benchSideCol);
+export const benchSideLeft3 = doodad(n('benchSideLeft3'), sprites.bench$side_left3, 8, 84, 0, benchSideCol);
 export const benchSideRight1 = doodad(n('benchSideRight1'), sprites.bench$side_right1, 7, 84, 0, benchSideCol);
 export const benchSideRight2 = doodad(n('benchSideRight2'), sprites.bench$side_right2, 7, 84, 0, benchSideCol);
+export const benchSideRight3 = doodad(n('benchSideRight3'), sprites.bench$side_right3, 7, 84, 0, benchSideCol);
 
 export const benchBars = doodad(n('benchBars'), sprites.bench_metalbars, 0, 0, 0);
 
@@ -4086,7 +4088,7 @@ export const edibles = [
 //houses
 export const mmWallLeft = doodad(n('mmWallLeft'), sprites.mainmapHouses_wallleft, 11, 49, 0, mixColliderRounded(-21, -115, 24, 117, 0, true));
 export const mmWallRight = doodad(n('mmWallRight'), sprites.mainmapHouses_wallright, 0, 49, 0, mixColliderRounded(-4, -115, 24, 117, 0, true));
-export const mmWallDoorway = doodad(n('mmWallDoorway'), sprites.mainmapHouses_walldoor, 0, 49, 0, mixColliderRounded(2, -115, 48, 117, 0, true));
+export const mmWallDoorway = doodad(n('mmWallDoorway'), sprites.mainmapHouses_walldoor, 0, 49, 0, mixColliderRounded(2, -115, 48, 117, 0, true), mixOrder(1));
 export const mmWallMiddle1 = doodad(n('mmWallMiddle1'), sprites.mainmapHouses_wallmiddle1, 0, 49, 0, mixColliderRounded(2, -115, 27, 117, 0, true));
 export const mmWallMiddle2 = doodad(n('mmWallMiddle2'), sprites.mainmapHouses_wallmiddle2, 0, 49, 0, mixColliderRounded(2, -115, 27, 117, 0, true));
 export const mmWallMiddle3 = doodad(n('mmWallMiddle3'), sprites.mainmapHouses_wallmiddle3, 0, 49, 0, mixColliderRounded(2, -115, 27, 117, 0, true));
@@ -7147,14 +7149,15 @@ export const snowStatue = doodad(n('snowStatue'), sprites.snow_statue, 25, 105, 
 
 export const saloonCabinetHigh = doodad(n('saloonCabinetHigh'), sprites.saloon_cabinet, 16, 63, 0, mixColliderRect(-22, -8, 45, 21));
 
-const colcol = mixColliderRect(-5, -11, 27, 14);
-const colhor = mixColliderRect(-5, -11, 62, 14);
-export const columnColumn1 = doodad(n('columnColumn1'), sprites.stone_wall_column1, 0, 67, 0, colcol, mixOrder(1));
-export const columnColumn2 = doodad(n('columnColumn2'), sprites.stone_wall_column2, 0, 67, 0, colcol, mixOrder(1));
-export const columnColumn3 = doodad(n('columnColumn3'), sprites.stone_wall_column3, 0, 67, 0, colcol, mixOrder(1));
-export const columnH1 = doodad(n('columnH1'), sprites.stone_wall_columnH1, 0, 62, 0, colhor);
-export const columnH2 = doodad(n('columnH2'), sprites.stone_wall_columnH2, 0, 62, 0, colhor);
-export const columnHbase = doodad(n('columnHbase'), sprites.stone_wall_columnHbase, -1, 95, 0, mixColliderRect(-5, -44, 27, 44 ));
+const colcol = mixColliderRect(-5, -10, 27, 14);
+const colhor = mixColliderRect(-5+16, -10, 62, 14);
+export const columnColumn1 = doodad(n('columnColumn1'), sprites.stone_wall_column1, 0, 66, 0, colcol, mixOrder(1));
+export const columnColumn2 = doodad(n('columnColumn2'), sprites.stone_wall_column2, 0, 66, 0, colcol, mixOrder(1));
+export const columnColumn3 = doodad(n('columnColumn3'), sprites.stone_wall_column3, 0, 66, 0, colcol, mixOrder(1));
+export const columnH1 = doodad(n('columnH1'), sprites.stone_wall_columnH1, -16, 61, 0, colhor);
+export const columnH2 = doodad(n('columnH2'), sprites.stone_wall_columnH2, -16, 61, 0, colhor);
+export const columnH3 = doodad(n('columnH3'), sprites.stone_wall_columnH3, -16, 61, 0, colhor);
+export const columnV = doodad(n('columnV'), sprites.stone_wall_columnV, -1, 95, 0, mixColliderRect(-5, -44, 27, 44 ));
 
 export const shelterEntrance = registerMix(n('shelterEntrance'),
 	mixDrawSeasonal({
@@ -7337,6 +7340,7 @@ export const pipebomb = collectable(n('pipebomb'), sprites.testing3_pipebomb, 0,
 export const afksign = collectable(n('afksign'), sprites.testing3_afksign, 0, mixPickable(27, 71));
 
 export const black = doodad(n('black'), sprites.black, 0, 0, 0, mixColliderRect(0, 0, 1 * tileWidth, 1 * tileHeight, false, true));
+export const center = doodad(n('center'), sprites.center, 0, -32, 0);
 
 export const superlight = doodad(n('superlight'), sprites.dev_lamp, 4, 4, 0, mixLight(0xffffffff, 0, 0, 2222, 2222), mixPickable(26, 38));
 
