@@ -5322,7 +5322,8 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.trigger3x2(81.25, 20));
 	add(entities.trigger3x2(93, 20));
 	add(entities.trigger3x2(90.75, 24.5));
-	add(entities.trigger2x1(137.75, 28));
+	add(entities.trigger3x3(137.75, 27));
+	add(entities.trigger3x3(16.5, 147));
 	add(entities.trigger2x2(38.5, 47.5));
 
 	add(entities.trigger4x4(9, 4));
