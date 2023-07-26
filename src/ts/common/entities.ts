@@ -1543,6 +1543,7 @@ export const benchBack3 = doodad(n('benchBack3'), sprites.bench$back_back3, 37, 
 export const benchBack4 = doodad(n('benchBack4'), sprites.bench$back_back4, 37, 22, 0, benchHCol);
 export const benchBack5 = doodad(n('benchBack5'), sprites.bench$back_back5, 37, 22, 0, benchHCol);
 export const benchBack6 = doodad(n('benchBack6'), sprites.bench$back_back6, 37, 22, 0, benchHCol);
+export const benchBack7 = doodad(n('benchBack7'), sprites.bench$back_back7, 37, 22, 0, benchHCol);
 
 export const benchFront1 = doodad(n('benchFront1'), sprites.bench$front_front1, 37, 22, 0, benchHCol);
 export const benchFront2 = doodad(n('benchFront2'), sprites.bench$front_front2, 37, 22, 0, benchHCol);
@@ -1557,6 +1558,8 @@ export const benchSeatH2 = doodad(n('benchSeatH2'), sprites.bench$seatH_seatH2, 
 export const benchSeatH3 = doodad(n('benchSeatH3'), sprites.bench$seatH_seatH3, 36, 0, 0, mixFlags(EntityFlags.WalkableWater));
 export const benchSeatH4 = doodad(n('benchSeatH4'), sprites.bench$seatH_seatH4, 36, 0, 0, mixFlags(EntityFlags.WalkableWater));
 export const benchSeatH5 = doodad(n('benchSeatH5'), sprites.bench$seatH_seatH5, 36, 0, 0, mixFlags(EntityFlags.WalkableWater));
+export const benchSeatH6 = doodad(n('benchSeatH6'), sprites.bench$seatH_seatH6, 36, 0, 0, mixFlags(EntityFlags.WalkableWater));
+export const benchSeatH7 = doodad(n('benchSeatH7'), sprites.bench$seatH_seatH7, 36, 0, 0, mixFlags(EntityFlags.WalkableWater));
 
 export const benchSeatV1 = doodad(n('benchSeatV1'), sprites.bench$seatV_seatV1, 12, 0, 0, mixFlags(EntityFlags.WalkableWater));
 export const benchSeatV2 = doodad(n('benchSeatV2'), sprites.bench$seatV_seatV2, 12, 0, 0, mixFlags(EntityFlags.WalkableWater));
@@ -1566,14 +1569,14 @@ export const benchSeatV5 = doodad(n('benchSeatV5'), sprites.bench$seatV_seatV5, 
 export const benchSeatV6 = doodad(n('benchSeatV6'), sprites.bench$seatV_seatV6, 12, 0, 0, mixFlags(EntityFlags.WalkableWater));
 export const benchSeatV7 = doodad(n('benchSeatV7'), sprites.bench$seatV_seatV7, 12, 0, 0, mixFlags(EntityFlags.WalkableWater));
 
-export const benchSideLeft1 = doodad(n('benchSideLeft1'), sprites.bench$side_left1, 8, 84, 0, benchSideCol);
-export const benchSideLeft2 = doodad(n('benchSideLeft2'), sprites.bench$side_left2, 8, 84, 0, benchSideCol);
-export const benchSideLeft3 = doodad(n('benchSideLeft3'), sprites.bench$side_left3, 8, 84, 0, benchSideCol);
-export const benchSideRight1 = doodad(n('benchSideRight1'), sprites.bench$side_right1, 7, 84, 0, benchSideCol);
-export const benchSideRight2 = doodad(n('benchSideRight2'), sprites.bench$side_right2, 7, 84, 0, benchSideCol);
-export const benchSideRight3 = doodad(n('benchSideRight3'), sprites.bench$side_right3, 7, 84, 0, benchSideCol);
-
-export const benchBars = doodad(n('benchBars'), sprites.bench_metalbars, 0, 0, 0);
+export const benchSideLeft1 = doodad(n('benchSideLeft1'), sprites.bench$side_left1, 7, 84, 0, benchSideCol);
+export const benchSideLeft2 = doodad(n('benchSideLeft2'), sprites.bench$side_left2, 7, 84, 0, benchSideCol);
+export const benchSideLeft3 = doodad(n('benchSideLeft3'), sprites.bench$side_left3, 7, 84, 0, benchSideCol);
+export const benchSideLeft4 = doodad(n('benchSideLeft4'), sprites.bench$side_left4, 7, 84, 0, benchSideCol);
+export const benchSideRight1 = doodad(n('benchSideRight1'), sprites.bench$side_right1, 8, 84, 0, benchSideCol);
+export const benchSideRight2 = doodad(n('benchSideRight2'), sprites.bench$side_right2, 8, 84, 0, benchSideCol);
+export const benchSideRight3 = doodad(n('benchSideRight3'), sprites.bench$side_right3, 8, 84, 0, benchSideCol);
+export const benchSideRight4 = doodad(n('benchSideRight4'), sprites.bench$side_right3, 8, 84, 0, benchSideCol);
 
 
 export const table1 = doodad(n('table-1'), sprites.table_1, 14, 9, 0, mixColliderRect(-18, 4, 37, 24));
