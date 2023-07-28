@@ -92,7 +92,7 @@ export class ToolsMap implements OnInit {
 			const tiles = deserializeTilesFromString(map.tiles!);
 
 			for (let y = 0, i = 0; y < regionsX; y++) {
-				for (let x = 0; x < regionsY; x++ , i++) {
+				for (let x = 0; x < regionsX; x++ , i++) {
 					setRegion(this.map, x, y, createRegion(x, y));
 				}
 			}
