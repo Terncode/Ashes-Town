@@ -3513,18 +3513,18 @@ export const cliffDiag2 = cliff(n('cliff-top-ne'), sprites.cliffs_grass_top_ne, 
 export const cliffVer1 = cliffOffset(n('cliff-top-w'), sprites.cliffs_grass_top_w, 16, 0, cliffColliderLeft, cliffExtra);
 export const cliffVer2 = cliff(n('cliff-top-e'), sprites.cliffs_grass_top_e, cliffColliderRight, cliffExtra);
 
-export const cliffSideRight1 = cliffDecal(
+export const cliffSideLeft1 = cliffDecal(
 	n('cliff-top-trim-left'), sprites.cliffs_grass_top_trim_left, 16, 0, cliffColliderTrimRight, mixOrder(1));
-export const cliffSideRight2 = cliffDecal(
+export const cliffSideLeft2 = cliffDecal(
 	n('cliff-mid-trim-left'), sprites.cliffs_grass_mid_trim_left, 16, 0, cliffColliderTrimRight, mixOrder(1));
-export const cliffSideRight3 = cliffDecal(
+export const cliffSideLeft3 = cliffDecal(
 	n('cliff-bot-trim-left'), sprites.cliffs_grass_bot_trim_left, 16, 0, cliffColliderTrimRightBot, mixOrder(1));
 
-export const cliffSideLeft1 = cliffDecal(
+export const cliffSideRight1 = cliffDecal(
 	n('cliff-top-trim-right'), sprites.cliffs_grass_top_trim_right, 16, 0, cliffColliderTrimLeft);
-export const cliffSideLeft2 = cliffDecal(
+export const cliffSideRight2 = cliffDecal(
 	n('cliff-mid-trim-right'), sprites.cliffs_grass_mid_trim_right, 16, 0, cliffColliderTrimLeft);
-export const cliffSideLeft3 = cliffDecal(
+export const cliffSideRight3 = cliffDecal(
 	n('cliff-bot-trim-right'), sprites.cliffs_grass_bot_trim_right, 16, 0, cliffColliderTrimLeftBot);
 
 export const cliffDecal1 = cliffDecal(n('cliff-decal-1'), sprites.cliffs_grass_decal_1, 14, 1, mixOrder(2));
