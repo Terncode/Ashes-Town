@@ -189,7 +189,7 @@ const setFields: SetDefinition[] = [
 	},
 	{ name: 'bodyExtras', sets: mergedBodyExtras! },
 	{ name: 'frontLegRight', sets: sprites.frontLegs[1]!, preserveOnZero: true, omit: info => !info.matchFrontLegsPatterns  },
-	{ name: 'backLegRight', sets: sprites.backLegs[1]!, preserveOnZero: true, omit: omitBackLegs, skipLastPatternColor: true },
+	{ name: 'backLegRight', sets: sprites.backLegs[1]!, preserveOnZero: true, omit: info => !info.matchBackLegsPatterns, skipLastPatternColor: true },
 	// { name: 'backLegRight', sets: sprites.frontLegs[1]!, preserveOnZero: true, omit: info => !info.unlockBackLegs  },
 	{ name: 'sleeveAccessoryRight', sets: sprites.frontLegSleeves[1]!, preserveOnZero: true, omit: info => !info.unlockSleeves },
 
