@@ -462,8 +462,9 @@ export function createSaloonMap(world: World): ServerMap {
 	};
 
 	addBarrel(20.8125, 4.167);
-	add(entities.beermug1Tall (21, 7)).interact = give(entities.beermug1.type);
-	add(entities.beermug1Tall (21.3125, 6.75)).interact = give(entities.beermug1.type);
+	add(entities.beermug1BarrelInteractible (21.375, 4.5)).interact = give(entities.beermug1.type);
+	add(entities.beermug1TallBarrel2 (21, 6.75));
+	add(entities.beermug1TallBarrel1 (21, 6.75));
 
 
 	addInteractTallest(add, remove, 12.65625, 6.7917);
@@ -513,11 +514,6 @@ export function createSaloonMap(world: World): ServerMap {
 	], map, world);
 	add(whiskeyShot);
 
-	//add(entities.lanternOnWall(13, 4.25));
-
-	//add(entities.teapot1tall (13.34375, 4.167)).interact = createCoolDownGive(entities.teapot1heldFree.type);
-	//add(entities.mug1tall (12.9375, 4.292)).interact = createCoolDownGive(entities.mug1.type);
-	//add(entities.mug1tall (13.1875, 4.625)).interact = createCoolDownGive(entities.mug1.type);
 
 	add(entities.saloonstool2(12.53125, 6.75));
 	add(entities.saloonstool2(13.53125, 6.75));

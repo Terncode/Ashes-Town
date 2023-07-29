@@ -6583,7 +6583,9 @@ export const blowtorch = doodad(n('blowtorch'), sprites.mischeld1_blowtorch, 14,
 export const blowtorchTall = doodad(n('blowtorchTall'), sprites.mischeld1_blowtorch, 14, 16, 0, mixPickable(26, 44), mixInteract(-13, -16, 22, 7, 2));
 
 export const saloonBarrel = doodad(n('saloonBarrel'), sprites.saloon_barrel, 0, 40, 0, mixInteract(0, -31, 25, 26, 5));
-export const beermug1Tall = doodad(n('beermug1Tall'), sprites.drinks2_beermugEmpty, 0, 65, 0, mixInteract(0, -65, 13, 13));
+export const beermug1TallBarrel1 = doodad(n('beermug1TallBarrel1'), sprites.drinks2_beermugEmpty, -11, 65, 0, mixOrder(1));
+export const beermug1TallBarrel2 = doodad(n('beermug1TallBarrel2'), sprites.drinks2_beermugEmptyFlipped, 0, 59, 0, mixOrder(2));
+export const beermug1BarrelInteractible = registerMix(n('beermug1BarrelInteractible'), mixInteract(-15, -13, 30, 24, 2));
 export const beermug1 = collectable(n('beermug1'), sprites.drinks2_beermugEmpty, 0, mixPickable(27, 49));
 export const beermug2 = collectable(n('beermug2'), sprites.drinks2_beermugHalf, 0, mixPickable(27, 49), mixFlags(EntityFlags.Usable));
 export const beermug3 = collectable(n('beermug3'), sprites.drinks2_beermugFull, 0, mixPickable(27, 49), mixFlags(EntityFlags.Usable));
