@@ -36,8 +36,8 @@ export type AuditLogAction = 'Ban' | 'UnBan' | 'Kick' | 'KickAll' | 'Inventory u
 	'Unshadow' | 'Freeze' | 'Unfreeze' | 'Mute' | 'Assign account' | 'Clear origins' | 'Clear origins for account' |
 	'Create pony' | 'Assign character' | 'Remove pony' | 'Remove ponies above limit' | 'Remove all ponies' | 'Assign auth' |
 	'Remove auth' | 'Create account' | 'Set name' | 'Set age' | 'Set role' | 'Update account' | 'State counter update' |
-	'Remove Account' | 'Set alert' | 'Clear alert' | 'Remove all origins' | 'Remove all origins for account' |
-	'Remove all origins for accounts' | 'Add origin' | 'Add email' | 'Remove email' |
+	'Remove Account' | 'Set alert' | 'Clear alert' | 'Remove all origins' | 'Remove origins for account' | 'Remove all origins for accounts'
+	| 'Add origin' | 'Add email' | 'Remove email' |
 	'Remove ignore' | 'Add ignore' | 'Set state' | 'Add friend' | 'Remove friend' | 'Reset supporter' | 'Supporter update' |
 	'Flags' | 'Mute' | 'Unmute' | 'Merge accounts' | 'Unmerge accounts' | 'Counter update' | 'Set note' | 'Set alert' |
 	'Unhide' | 'Toy unlocks' | 'Character state update' |

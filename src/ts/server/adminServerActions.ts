@@ -361,7 +361,7 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 		const result = await removeCharacter(this.adminService, id);
 		if (result) {
 			this.auditLog('Remove pony',
-				`Name: ${result ? result.name || '' : ''}\nInfo: ${result ? result.name || '' : ''}`,
+				`Name: ${result ? result.name || '' : ''}\nInfo: ${result ? result.info || '' : ''}`,
 				result && result.account.toString());
 		}
 	}
@@ -677,7 +677,7 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	@Method({ promise: true })
 	async removeOriginsForAccount(accountId: string, ips: string[]) {
 		await removeOrigins(this.adminService, accountId, ips);
-		this.auditLog('Remove all origins for account', `ips:\n${ips.join('\n')}`, accountId);
+		this.auditLog('Remove origins for account', `ips:\n${ips.join('\n')}`, accountId);
 	}
 	@Method({ promise: true })
 	async removeOriginsForAccounts(origins: AccountOrigins[]) {

@@ -42,7 +42,7 @@ const auditLogActions: AuditOptions[] = [
 	'Set alert' ,
 	'Clear alert' ,
 	'Remove all origins' ,
-	'Remove all origins for account',
+	'Remove origins for account',
 	'Remove all origins for accounts' ,
 	'Add origin',
 	'Add email',
