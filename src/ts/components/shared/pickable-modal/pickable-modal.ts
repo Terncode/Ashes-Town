@@ -1,7 +1,7 @@
 import { Component, Output, EventEmitter, OnInit, OnDestroy, ViewChild, ElementRef } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { PonyTownGame } from '../../../client/game';
-import { BsModalService } from 'ngx-bootstrap/modal';
+import { BsModalService, ModalOptions } from 'ngx-bootstrap/modal';
 import { IntractableInterfaceType, ItemPickableData } from '../../../common/interfaces';
 import * as lang from '../../../client/localization/langTradeModal';
 import { definedLocalization } from '../../../client/gameUtils';
@@ -26,7 +26,7 @@ export class PickableModal implements OnInit, OnDestroy {
 	constructor(private game: PonyTownGame, public modalService: BsModalService) { }
 	ngOnInit() {
 		attachDebugMethod('PickableModal', this);
-		this.itemPickableData = this.modalService.config.initialState as ItemPickableData;
+		this.itemPickableData = (this.modalService.config as ModalOptions<ItemPickableData>).initialState as ItemPickableData;
 		this.subscriptions.push(this.game.onLeft.subscribe(() => this.close.emit()));
 
 

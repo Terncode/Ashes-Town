@@ -10,7 +10,7 @@ import { PaletteManager } from '../../../graphics/paletteManager';
 import { filterBadWords, createMatchEntries } from '../../../common/swears';
 import { bitWriter } from '../../../common/bitUtils';
 import { includes as utilsIncludes } from '../../../common/utils';
-import { encodeString, encodeStringNew } from './methods';
+import { encodeString, encodeStringNew } from '../../../common/binaryUtils';
 
 @Component({
 	selector: 'tools-perf',

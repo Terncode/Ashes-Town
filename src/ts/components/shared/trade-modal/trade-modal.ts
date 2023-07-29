@@ -1,7 +1,7 @@
 import { Component, Output, EventEmitter, OnInit, OnDestroy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { PonyTownGame } from '../../../client/game';
-import { BsModalService } from 'ngx-bootstrap/modal';
+import { BsModalService, ModalOptions } from 'ngx-bootstrap/modal';
 import { DetailedTrade, EntityButtonAction, IntractableInterfaceType, ItemButtonAction,  ToyButtonAction,  TradeData, TradeType } from '../../../common/interfaces';
 import { canAddItemToInventory, countItemsInInventoryByHash, getInventoryItemByHash, getInventorySlotsCount } from '../../../common/inventory';
 import * as lang from '../../../client/localization/langTradeModal';
@@ -31,7 +31,7 @@ export class TradeModal implements OnInit, OnDestroy {
 
 	constructor(private game: PonyTownGame, public modalService: BsModalService) { }
 	ngOnInit() {
-		this.tradeData = this.modalService.config.initialState as TradeData;
+		this.tradeData = (this.modalService.config as ModalOptions<TradeData>).initialState as TradeData;
 		this.subscriptions.push(this.game.onInterface.subscribe(data => {
 			if (data && data.type === 'trade') {
 				this.tradeData = data.data;

@@ -47,6 +47,7 @@ import { containsCyrillic } from '../common/stringUtils';
 import { decodeStringFromUint8Array } from '../common/binary/binaryUTF8';
 import { createBinaryReader, readUint16, readUint32, readUint8 } from '../common/binary/binaryReader';
 
+
 function log(message: string) {
 	if (DEVELOPMENT && !TESTS) {
 		console.error(message);

@@ -239,45 +239,33 @@ small.form-text {
 	.nav-link {
 		margin-bottom: -1px;
 		color: #409023;
-		&:focus {
-			box-shadow: 0px 0px 6px 2px rgba(59,112,41,1) !important;
-		}
 		&.active {
 			box-shadow: 0px 0px 6px 2px rgba(59,112,41,1) !important;
 		}
 		&:hover {
 			color:#54bb2d;
-			border: 1px solid #54bb2d;
-			box-shadow: 0px 0px 3px 1px rgba(59,112,41,1) !important;
+			outline: 1px solid #54bb2d;
+			box-shadow: 0px 0px 3px 1px rgba(59,112,41,1) ;
+			background: $nav-link-hover-bg;
 		}
 	}
 }
 
 .nav-link {
 	color: #409023;
-	&:hover {
-		background: $nav-link-hover-bg;
-		border-color: #54bb2d !important;
-		box-shadow: 0px 0px 3px 1px rgba(59,112,41,1) !important;
-	}
-	border: 1px solid #00000000 !important;
-
-	.nav-pills &:focus {
-		color:#54bb2d;
-		box-shadow: 0px 0px 6px 2px rgba(59,112,41,1);
-	}
 
 	.nav-pills &.active {
 		box-shadow: 0px 0px 6px 2px rgba(59,112,41,1) !important;
 		color:#54bb2d;
-		border-color: #54bb2d !important;
 	}
-
 	.nav-pills &:hover {
 		color:#54bb2d;
-		box-shadow: 0px 0px 5px 1px rgba(59,112,41,1) !important;
-		background: rgba(84, 187, 45, 0.55);
+		outline: 1px solid #54bb2d;
+		box-shadow: 0px 0px 3px 1px rgba(59,112,41,1);
+		background: $nav-link-hover-bg;
 	}
+
+
 }
 
 .modal-body {

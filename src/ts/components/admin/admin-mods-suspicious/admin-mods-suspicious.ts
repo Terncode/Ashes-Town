@@ -20,7 +20,8 @@ export class AdminModsSuspicious extends BaseEventTable  {
 	@ViewChild('eventClearModal', { static: true }) eventModal!: TemplateRef<any>;
 	private eventModalRef?: BsModalRef;
 	constructor(model: AdminModel, private modalService: BsModalService) {
-		super('Mod-Suspicious', model);
+		super(model);
+		this.eventType = 'Mod-Suspicious';
 
 		this.filterItems = (items: NMMEvent[], search: string) => {
 			if (search.toLowerCase().startsWith('account:')) {

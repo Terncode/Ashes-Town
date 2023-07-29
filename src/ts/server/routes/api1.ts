@@ -1,5 +1,5 @@
 import { Router, Request } from 'express';
-import { isArray, noop } from 'lodash';
+import { isArray } from 'lodash';
 import { Account, findAllCharacters, findAllVisibleAuths, IAccount } from '../db';
 import { offline, hash, handleJSON, limit, notFound } from '../requestUtils';
 import { createEntityMapper, createGetAccountData } from '../api/account';
@@ -52,7 +52,7 @@ export default function (server: ServerConfig, settings: Settings) {
 					(lastBrowserId && account.lastBrowserId !== lastBrowserId)) {
 					account.lastUserAgent = lastUserAgent;
 					account.lastBrowserId = lastBrowserId;
-					Account.updateOne({ _id: account._id }, { lastUserAgent, lastBrowserId }, noop);
+					Account.updateOne({ _id: account._id }, { lastUserAgent, lastBrowserId });
 				}
 
 				return await getAccountData(req, account);
@@ -145,7 +145,7 @@ export default function (server: ServerConfig, settings: Settings) {
 
 	const changelog = createChangelogs();
 	app.post('/changelog', offline(settings), limit(60, 5 * 60), async (req, res, next) => {
-		const lang = req.query.lang || 'default';
+		const lang = req.query.lang === 'string' ? req.query.lang : 'default';
 		const fallback = !!req.query.fallback;
 		try {
 			if (lang.length > 50) throw new Error('Lang to long to query');

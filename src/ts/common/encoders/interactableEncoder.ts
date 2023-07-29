@@ -1,16 +1,14 @@
-import { BYTE_LEN_UINT8, BYTE_LEN_UINT32, BYTE_LEN_UINT16 } from '../binary/binaryConstants';
-import { getBufferLengthWithLength } from '../binary/binaryLength';
-import { encodeString } from '../binary/binaryUTF8';
-import { BinaryWriter, createBinaryWriter, getWriterBuffer, writeBoolean, writeUint16,
-	writeUint32, writeUint8, writeUint8Array } from '../binary/binaryWriter';
+import { BinaryWriter, createBinaryWriter, getWriterBuffer, writeUint16, writeUint32, writeUint8, writeUint8Array } from 'ag-sockets';
+import { encodeString } from '../binaryUtils';
 import {
 	DetailedTrade, IntractableInterface, IntractableInterfaceType, PickableIntractableInterface,
 	TradeIntractableInterface, PlayerTradeIntractableInterface, WarpIntractableInterface, WarpPoint,
 	PlayerTrade, ItemPointerSlot } from '../interfaces';
-import { encodeItems, BYTE_LEN_INV_ITEM } from './inventoryEncoder';
+import { getStringLenBytes,  OFFSET_UINT16,  OFFSET_UINT32, OFFSET_UINT8 } from './encodeHelpers';
+import { encodeItems, ITEM_OFFSET_SIZE } from './inventoryEncoder';
 
 function closeInteraction() {
-	const writer = createBinaryWriter(BYTE_LEN_UINT8);
+	const writer = createBinaryWriter(OFFSET_UINT8);
 	writeUint8(writer, IntractableInterfaceType.None);
 	return getWriterBuffer(writer);
 }
@@ -44,7 +42,7 @@ export function encodePickable(pickable: PickableIntractableInterface) {
 	const data = pickable.data;
 	const message = pickable.data.message || '';
 	const stringBuffer = encodeString(message);
-	const bufferSize = BYTE_LEN_UINT8 /* type */ + BYTE_LEN_UINT32 /* id */ + BYTE_LEN_UINT8 /* len */ + (data.items.length * BYTE_LEN_UINT32) + (getBufferLengthWithLength(stringBuffer));
+	const bufferSize = OFFSET_UINT8 /* type */ + OFFSET_UINT32 /* id */ + OFFSET_UINT8 /* len */ + (data.items.length * OFFSET_UINT32) + (getStringLenBytes(stringBuffer));
 	const writer = createBinaryWriter(bufferSize);
 	writeUint8(writer, IntractableInterfaceType.Pickable);
 	writeUint8(writer, data.id);
@@ -57,17 +55,17 @@ export function encodePickable(pickable: PickableIntractableInterface) {
 	return getWriterBuffer(writer);
 }
 
-const detailedTradeOffset = BYTE_LEN_UINT8 + BYTE_LEN_UINT8 + BYTE_LEN_UINT16 + BYTE_LEN_UINT16 + BYTE_LEN_UINT32 + BYTE_LEN_UINT8;
+const detailedTradeOffset = OFFSET_UINT8 + OFFSET_UINT8 + OFFSET_UINT16 + OFFSET_UINT16 + OFFSET_UINT32 + OFFSET_UINT8;
 export function encodeTrade(trade: TradeIntractableInterface) {
 	const data = trade.data;
 	const message = encodeString(data.message || '');
 	const names = data.trades.map(t => encodeString(t.name || ''));
-	let stringBuffers = getBufferLengthWithLength(message);
+	let stringBuffers = getStringLenBytes(message);
 	for (let i = 0; i < names.length; i++) {
-		stringBuffers += getBufferLengthWithLength(names[i]);
+		stringBuffers += getStringLenBytes(names[i]);
 	}
 
-	const bufferSize = BYTE_LEN_UINT8 + BYTE_LEN_UINT8 + BYTE_LEN_UINT8 + (detailedTradeOffset * data.trades.length) + stringBuffers;
+	const bufferSize = OFFSET_UINT8 + OFFSET_UINT8 + OFFSET_UINT8 + (detailedTradeOffset * data.trades.length) + stringBuffers;
 	const writer = createBinaryWriter(bufferSize);
 	writeUint8(writer, IntractableInterfaceType.Trade);
 	writeUint8(writer, data.id);
@@ -89,16 +87,16 @@ function encodeDetailedTrade(writer: BinaryWriter, detailed: DetailedTrade, name
 	writeUint8Array(writer, name);
 }
 
-const warpsSize = BYTE_LEN_UINT8 + BYTE_LEN_UINT8;
+const warpsSize = OFFSET_UINT8 + OFFSET_UINT8;
 function encodeWarp(warp: WarpIntractableInterface) {
 	const data = warp.data;
 	const strings = data.warps.map(w => [encodeString(w.name), encodeString(w.disabled || '')]);
 	const msg = encodeString(data.name);
-	let stringBufferSize = getBufferLengthWithLength(msg);
+	let stringBufferSize = getStringLenBytes(msg);
 	for (let i = 0; i < strings.length; i++) {
-		stringBufferSize += getBufferLengthWithLength(strings[i][0]) + getBufferLengthWithLength(strings[i][1]);
+		stringBufferSize += getStringLenBytes(strings[i][0]) + getStringLenBytes(strings[i][1]);
 	}
-	const bufferSize = BYTE_LEN_UINT8 + BYTE_LEN_UINT8 + BYTE_LEN_UINT8 + (warpsSize * data.warps.length) + stringBufferSize;
+	const bufferSize = OFFSET_UINT8 + OFFSET_UINT8 + OFFSET_UINT8 + (warpsSize * data.warps.length) + stringBufferSize;
 	const writer = createBinaryWriter(bufferSize);
 	writeUint8(writer, IntractableInterfaceType.Warp);
 	writeUint8(writer, data.id);
@@ -117,20 +115,20 @@ function encodeWarpPoint(writer: BinaryWriter, warpPoint: WarpPoint, strings: (U
 	writeUint8Array(writer, strings[1]);
 }
 //                          confirmed               price               itemsLen
-const playerTradeEncode = (BYTE_LEN_UINT8 * 2) + (BYTE_LEN_UINT16 * 2) + (BYTE_LEN_UINT8 * 2);
-const itemPointersOffset = BYTE_LEN_UINT8 * 3;
+const playerTradeEncode = (OFFSET_UINT8 * 2) + (OFFSET_UINT16 * 2) + (OFFSET_UINT8 * 2);
+const itemPointersOffset = OFFSET_UINT8 * 3;
 function encodePlayerTrade(playerTrade: PlayerTradeIntractableInterface) {
 	const data = playerTrade.data;
-	const itemsLen = BYTE_LEN_UINT8 + (data.receiver.items.length * BYTE_LEN_INV_ITEM) + BYTE_LEN_UINT8 + (data.sender.items.length * BYTE_LEN_INV_ITEM) + playerTradeEncode;
+	const itemsLen = (data.receiver.items.length * ITEM_OFFSET_SIZE) + (data.sender.items.length * ITEM_OFFSET_SIZE) + playerTradeEncode;
 	const pointerLen = data.pointers.length * itemPointersOffset;
 	const name = encodeString(data.name);
 	const message = encodeString(data.message || '');
-	const bufferSize = BYTE_LEN_UINT8 + itemsLen + BYTE_LEN_UINT8 + pointerLen + getBufferLengthWithLength(name) + getBufferLengthWithLength(message);
+	const bufferSize = OFFSET_UINT8 + itemsLen + OFFSET_UINT8 + pointerLen + getStringLenBytes(name) + getStringLenBytes(message);
 	const writer = createBinaryWriter(bufferSize);
 	writeUint8(writer, IntractableInterfaceType.PlayerTrade);
 	encodeOnePlayerTrade(writer, data.receiver);
 	encodeOnePlayerTrade(writer, data.sender);
-	writeBoolean(writer, !!data.invalid);
+	writeUint8(writer, data.invalid ? 1 : 0);
 
 	encodeItemPointers(writer, data.pointers);
 	writeUint8Array(writer, name);
@@ -138,7 +136,7 @@ function encodePlayerTrade(playerTrade: PlayerTradeIntractableInterface) {
 	return getWriterBuffer(writer);
 }
 
-function encodeOnePlayerTrade(writer: BinaryWriter, playerTrade: PlayerTrade) { // uint8 + uint16 + uint8 * 16 * 18
+function encodeOnePlayerTrade(writer: BinaryWriter, playerTrade: PlayerTrade) {
 	writeUint8(writer, playerTrade.confirmed ? 1 : 0);
 	writeUint16(writer, playerTrade.price);
 	encodeItems(writer, playerTrade.items);

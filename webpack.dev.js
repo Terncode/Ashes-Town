@@ -25,8 +25,8 @@ module.exports = merge(common, {
 		compress: false,
 		client: {
 			progress: true,
-			overlay: { 
-				errors: true, 
+			overlay: {
+				errors: true,
 				warnings: false
 			}
 		},
@@ -35,9 +35,9 @@ module.exports = merge(common, {
 		},
 		allowedHosts: 'all',
 		headers: {
-			"Access-Control-Allow-Origin": "*",
-			"Access-Control-Allow-Methods": "GET",
-			"Access-Control-Allow-Headers": "X-Requested-With, content-type, Authorization"
+			'Access-Control-Allow-Origin': '*',
+			'Access-Control-Allow-Methods': 'GET',
+			'Access-Control-Allow-Headers': 'X-Requested-With, content-type, Authorization'
 		  }
 	},
 	stats: 'minimal',
@@ -78,7 +78,9 @@ module.exports = merge(common, {
 		},
 	},
 	plugins: [
-		new webpack.HotModuleReplacementPlugin(),
-		new webpack.DefinePlugin({ DEVELOPMENT: true, TOOLS: true, SERVER: false, BETA: true, TIMING: true, TESTS: false, EXPERIMENTAL: true }),
+		new webpack.DefinePlugin({
+			DEVELOPMENT: true, TOOLS: true, SERVER: false,
+			BETA: true, TIMING: true, TESTS: false, EXPERIMENTAL: true
+		}),
 	],
 });

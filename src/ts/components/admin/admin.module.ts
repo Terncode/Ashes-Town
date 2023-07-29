@@ -9,8 +9,6 @@ import { PopoverModule } from 'ngx-bootstrap/popover';
 import { PaginationModule } from 'ngx-bootstrap/pagination';
 import { ButtonsModule } from 'ngx-bootstrap/buttons';
 import { ModalModule } from 'ngx-bootstrap/modal';
-import { Ng2OdometerModule } from 'ng2-odometer';
-
 import { SharedModule } from '../shared/shared.module';
 
 import { KeysPipe } from './pipes/keysPipe';
@@ -71,6 +69,7 @@ import { AdminCharacterEditor } from './admin-character-editor/admin-character-e
 import { PonyListRemoteItem } from './shared/pony-list-remote-item/pony-list-remote-item';
 import { AdminStats } from './admin-reports/admin-reports-perf/admin-stats';
 
+
 const routesCommon: Routes = [
 	{ path: 'accounts', component: AdminAccounts },
 	{ path: 'accounts/:id', component: AdminAccountDetails },
@@ -127,7 +126,6 @@ export const routes: Routes = [
 		SharedModule,
 		RouterModule.forRoot(routes),
 		FontAwesomeModule,
-		Ng2OdometerModule.forRoot(),
 	],
 	declarations: [
 		KeysPipe,

@@ -1,4 +1,4 @@
-import * as request from 'request-promise';
+import fetch from 'node-fetch';
 import { noop, flatMap, uniq } from 'lodash';
 import {
 	InternalGameServerState, ServerStatus, InternalLoginApi, InternalLoginServerState, InternalApi, HidingStats, CharacterStateEx, AccountParty
@@ -85,11 +85,22 @@ export function createApi<T extends {}>(host: string, url: string, apiToken: str
 	return new Proxy<T>({} as any, {
 		get: (_, key) =>
 			(...args: any[]) =>
-				Promise.resolve<T>(request(`http://${host}/${url}/api`, {
-					json: true,
-					headers: { 'api-token': apiToken },
-					method: 'post',
-					body: { method: key, args },
+				Promise.resolve<T>(fetch(`http://${host}/${url}/api`, {
+					method: 'POST',
+					body: JSON.stringify({ method: key, args }),
+					headers: { 'api-token': apiToken, 'Content-Type': 'application/json' },
+				}).then(res => {
+					const contentType = res.headers.get('content-type') || res.headers.get('Content-Type') || '';
+					if (contentType.includes('application/json')) {
+						return res.text().then(res => {
+							try {
+								return JSON.parse(res);
+							} catch {
+								return res || null;
+							}
+						});
+					}
+					return res.text();
 				})),
 	});
 }

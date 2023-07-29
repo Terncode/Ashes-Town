@@ -1,5 +1,5 @@
 import { Router, Request, Response, RequestHandler } from 'express';
-import { use, authenticate, AuthenticateOptions } from 'passport';
+import { AuthenticateOptions, Authenticator } from 'passport';
 import { Strategy as LocalStrategy } from 'passport-local';
 import { remove } from 'lodash';
 import { MINUTE } from '../../common/constants';
@@ -240,10 +240,10 @@ async function handleAuth(
 
 function createHandler(
 	server: ServerConfig, live: ServerLiveSettings, id: string, options: AuthenticateOptions,
-	removedDocument: RemovedDocument
+	removedDocument: RemovedDocument, passport: Authenticator
 ): RequestHandler {
 	return (req, res, next) => {
-		const handler = authenticate(id, options, (error: Error | null, account: IAccount | null) =>
+		const handler = passport.authenticate(id, options, (error: Error | null, account: IAccount | null) =>
 			handleAuth(server, live, removedDocument, req, res, error, account));
 
 		return handler(req, res, next);
@@ -252,7 +252,7 @@ function createHandler(
 
 export function authRoutes(
 	host: string, server: ServerConfig, settings: Settings, live: ServerLiveSettings, mockLogin: boolean,
-	removedDocument: RemovedDocument
+	removedDocument: RemovedDocument, passport: Authenticator
 ) {
 	const failureRedirect = `/?error=${encodeURIComponent('Authentication failed')}`;
 	const app = Router();
@@ -285,7 +285,7 @@ export function authRoutes(
 			return account;
 		}
 
-		use(id, new strategy(options, (req, _accessToken, _refreshToken, oauthProfile, callback) => {
+		passport.use(id, new strategy(options, (req, _accessToken, _refreshToken, oauthProfile, callback) => {
 			const profile = getProfile(id, oauthProfile);
 			if (profile.provider === 'discord' && isDiscordAccountNew(profile)) {
 				if (settings.verboseLogging) {
@@ -306,8 +306,8 @@ export function authRoutes(
 				});
 		}));
 
-		app.get(`/${id}`, limit(120, 3600), createHandler(server, live, id, { scope, failureRedirect }, removedDocument));
-		app.get(`/${id}/callback`, limit(120, 3600), createHandler(server, live, id, { failureRedirect }, removedDocument));
+		app.get(`/${id}`, limit(120, 3600), createHandler(server, live, id, { scope, failureRedirect }, removedDocument, passport));
+		app.get(`/${id}/callback`, limit(120, 3600), createHandler(server, live, id, { failureRedirect }, removedDocument, passport));
 		app.get(`/${id}/merge`, limit(120, 3600), authRequest, (req, res) => {
 			const accountId = (req.user as IAccount)._id.toString();
 			mergeRequests.push({ accountId, time: Date.now() });
@@ -315,15 +315,28 @@ export function authRoutes(
 		});
 	});
 
-	app.post('/sign-out', wrap(server, req => {
+	app.post('/sign-out', wrap(server, async req => {
 		kickCurrentUser(req);
-		req.logout();
+		await new Promise<void>(resolve => req.logout(error => {
+			if (error) {
+				logger.error(error);
+			}
+			resolve();
+		}));
 		return { success: true };
 	}));
 
 	if (mockLogin) {
-		use(new LocalStrategy((login, _pass, done) => Account.findById(login, done)));
-		app.get('/local', authenticate('local', { successRedirect: '/', failureRedirect: '/failed-login' }));
+		passport.use(new LocalStrategy(async (login, _pass, done) => {
+			try {
+				const data = await Account.findById(login);
+				done(undefined, data as any);
+			} catch (error) {
+				done(error);
+			}
+
+		}));
+		app.get('/local', passport.authenticate('local', { successRedirect: '/', failureRedirect: '/failed-login' }));
 	}
 
 	return app;

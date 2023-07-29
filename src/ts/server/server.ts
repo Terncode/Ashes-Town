@@ -8,14 +8,13 @@ import * as bodyParser from 'body-parser';
 import * as expressSession from 'express-session';
 import * as serveFavicon from 'serve-favicon';
 import * as Rollbar from 'rollbar';
-import * as passport from 'passport';
-import * as connectMongo from 'connect-mongo';
+import { Passport } from 'passport';
+import * as MongoStore from 'connect-mongo';
 import * as express from 'express';
-import { WebSocketServer } from '@clusterws/cws';
-//import { WebSocketServer } from 'clusterws-uws';
+import { WebSocketServer } from '@encharm/cws';
 import { compact, once } from 'lodash';
 import { copySync, removeSync, ensureDirSync } from 'fs-extra';
-import { createServerHost, createClientOptions, ServerOptions, ClientExtensions, Packet } from 'ag-sockets';
+import { createServerHost, createClientOptions, ServerOptions, ClientExtensions } from 'ag-sockets';
 import { config, port, server, args, version } from './config';
 import { YEAR, WEEK } from '../common/constants';
 import { rollbarCheckIgnore } from '../common/rollbar';
@@ -62,19 +61,32 @@ import { World } from './world';
 
 function getServiceWorker() {
 	try {
-		return fs.readFileSync(pathTo('build', 'sw.min.js'));
+		const endpointAndContent: [string, Buffer][] = [];
+		const workboxFiles = fs.readdirSync(pathTo('build')).filter(s => s.startsWith('workbox'));
+		const read = (file: string): [string, Buffer] => [file, fs.readFileSync(pathTo('build', file))];
+		for (const workboxFile of workboxFiles) {
+			if (workboxFile.endsWith('.map')) {
+				if ((DEVELOPMENT || !!args.local)) {
+					endpointAndContent.push(read(workboxFile));
+				}
+			} else {
+				endpointAndContent.push(read(workboxFile));
+			}
+		}
+		endpointAndContent.push(['sw.js', fs.readFileSync(pathTo('build', 'sw.js'))]);
+		return endpointAndContent;
 	} catch {
-		return '';
+		return null;
 	}
 }
 
 let userIndexRef: {render?: (req: express.Request, res: express.Response) => void } = {};
 
-mongoose.connect(config.db, {
+const clientP = mongoose.connect(config.db, {
 	//reconnectTries: Number.MAX_VALUE,
-});
+}).then(m => m.connection.getClient());
 
-const MongoStore = connectMongo(expressSession);
+const passport = new Passport();
 const app = express();
 const production = app.get('env') === 'production';
 const maxAge = production ? YEAR : 0;
@@ -137,11 +149,13 @@ app.use(morgan('dev', { skip: (_, res) => res.statusCode < 500 || res.statusCode
 const serviceWorker = getServiceWorker();
 
 if (serviceWorker) {
-	app.get('/sw.js', (_, res) => {
-		res.setHeader('Content-Type', 'application/javascript');
-		res.setHeader('Cache-Control', 'public, max-age=0');
-		res.send(serviceWorker);
-	});
+	for (const [endpoint, buffer] of serviceWorker) {
+		app.get(`/${endpoint}`, (_, res) => {
+			res.setHeader('Content-Type', 'application/javascript');
+			res.setHeader('Cache-Control', 'public, max-age=0');
+			res.send(buffer);
+		});
+	}
 } else {
 	app.get('/sw.js', notFound);
 }
@@ -162,8 +176,14 @@ app.use(require('cookie-parser')());
 
 if (args.login || args.admin) {
 	passport.serializeUser<string>((account: any, done) => done(null, account._id.toString()));
-	passport.deserializeUser<string>((id, done) =>
-		Account.findById(id, (err: any, a: any) => done(err, a && !isBanned(a) ? a : false)));
+	passport.deserializeUser<string>(async (id, done) => {
+		try {
+			const account = await Account.findById(id).exec();
+			done(undefined, account && !isBanned(account) ? account : false);
+		} catch (error) {
+			done(error);
+		}
+	});
 }
 
 const ignore = [
@@ -197,7 +217,7 @@ const createSession = () => expressSession({
 	cookie: {
 		maxAge: WEEK * 2,
 	},
-	store: new MongoStore({ mongooseConnection: mongoose.connection }),
+	store: new MongoStore({ client: clientP }),
 });
 
 const statsPath = pathTo('logs', `stats-${server.id}.csv`);
@@ -206,7 +226,7 @@ const sessionMiddlewares = once(() => [createSession(), passport.initialize(), p
 const adminMiddlewares = once(() => [...sessionMiddlewares(), isAdmin(server, userIndexRef)]);
 const socketOptionsBase: ServerOptions = {
 	ws: { Server: WebSocketServer },
-	hash: STAMP,
+	hash: STAMP.toString(),
 };
 
 initLogRequest(stats.logRequest);
@@ -238,19 +258,19 @@ if (args.game) {
 			}
 		});
 
-	const options = {
+	const options: ServerOptions = {
 		...socketOptionsBase,
 		verifyClient: () => !getSettings().isServerOffline && !liveSettings.shutdown,
 		forceBinary: true,
-		onSend: (packet: Packet) => {
-			sent += packet.binary ? packet.binary.byteLength : (packet.json ? packet.json.length : 0);
+		onSend: (id: number, name: string, packetSize: number, binary: boolean) => {
+			sent += packetSize;
 			sentPackets++;
-			stats.logSendStats(packet);
+			stats.logSendStats(id, name, binary, packetSize);
 		},
-		onRecv: (packet: Packet) => {
-			received += packet.binary ? packet.binary.byteLength : (packet.json ? packet.json.length : 0);
+		onRecv: (id: number, name: string, packetSize: number, binary: boolean) => {
+			received += packetSize;
 			receivedPackets++;
-			stats.logRecvStats(packet);
+			stats.logRecvStats(id, name, binary, packetSize);
 		},
 	};
 
@@ -341,7 +361,7 @@ if (args.login) {
 
 	app.use('/assets-admin', ...adminMiddlewares(), express.static(adminAssetsPath, { maxAge, etag }));
 	app.use('/auth', ...sessionMiddlewares(), authRoutes(
-		config.host, server, settings, liveSettings, args.local || DEVELOPMENT, removedDocument));
+		config.host, server, settings, liveSettings, args.local || DEVELOPMENT, removedDocument, passport /* as Authenticator */ as any));
 	app.use('/api', ...sessionMiddlewares(), api(
 		server, settings, { version, host: config.host, debug: DEVELOPMENT, local: !!args.local }, removedDocument));
 	app.use('/api1', ...sessionMiddlewares(), api1(server, settings));

@@ -1,8 +1,9 @@
+import { writeUint8, BinaryWriter, writeUint32, writeUint16 } from 'ag-sockets';
 import {
 	Entity, Rect, EntityState, UpdateFlags, Action, EntityOrPonyOptions, UpdateType, TileType, canWalk, setAnimationToEntityState, Point
 } from '../common/interfaces';
 import { normalize, containsPoint, boundsIntersect, clamp, pointInXYWH, hasFlag, setFlag } from '../common/utils';
-import { ServerEntity, ServerEntityWithClient, ServerMap, EntityUpdateBase, IClient, KillableServerEntity } from './serverInterfaces';
+import { ServerEntity, ServerEntityWithClient, ServerMap, EntityUpdateBase, IClient } from './serverInterfaces';
 import {
 	isCritter, isDecal, entityInRange, SIT_ON_BOUNDS_WIDTH, SIT_ON_BOUNDS_HEIGHT, SIT_ON_BOUNDS_OFFSET
 } from '../common/entityUtils';
@@ -14,8 +15,7 @@ import { PONY_TYPE } from '../common/constants';
 import { grapesPurple, grapesGreen } from '../common/entities';
 import { getRegionGlobal, getRegion } from '../common/region';
 import { getTile } from '../common/tileUtils';
-import { encodeString } from '../common/binary/binaryUTF8';
-import { BinaryWriter, resizeWriterWithData, writeUint16, writeUint32, writeUint8 } from '../common/binary/binaryWriter';
+import { encodeString, resizeWriterWithData } from '../common/binaryUtils';
 
 export function isEntityShadowed(entity: ServerEntity): entity is ServerEntityWithClient {
 	return entity.client !== undefined && entity.client.shadowed;
@@ -207,8 +207,8 @@ export function pushAddEntityToClient(client: IClient, entity: ServerEntity) {
 
 export function pushUpdateEntityToClient(client: IClient, update: EntityUpdateBase) {
 	const writer = client.updateQueue;
-	const offset = writer.offset;
 	const { entity, flags, x = 0, y = 0, vx = 0, vy = 0, options, action = 0, playerState = 0, health = 0 } = update;
+	const offset = writer.offset;
 
 	while (true) {
 		try {
@@ -368,10 +368,6 @@ export function getWayPoints(map: ServerMap) {
 		}
 	}
 	return wayPoints;
-}
-
-export function isKillable(entity: ServerEntity | undefined): entity is KillableServerEntity {
-	return entity ? 'healthHandler' in entity : false;
 }
 
 export function setWayPoints(map: ServerMap, wayPoints: Point[][]) {

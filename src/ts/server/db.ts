@@ -215,7 +215,7 @@ export const Origin = model<IOrigin>('Origin', originSchema);
 export const Session = model<ISession>('session', sessionSchema);
 export const Character = model<ICharacter>('Character', characterSchema);
 
-accountSchema.post('remove', function (doc: Document) {
+accountSchema.post('deleteOne', function (doc: Document) {
 	Promise.all([
 		Character.deleteMany({ account: doc._id }).exec(),
 		Event.deleteMany({ account: doc._id }).exec(),

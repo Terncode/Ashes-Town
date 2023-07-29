@@ -50,7 +50,7 @@ export function createLiveEndPoint<T extends Doc>(
 			.tap(item => {
 				if (item) {
 					removedItem(item._id.toString());
-					return item.remove() as any;
+					return item.deleteOne() as any;
 				}
 			})
 			.tap(item => item && afterDelete && afterDelete(item))

@@ -222,24 +222,28 @@ function drawPsdLayer(
 function createPsdPatternLayers(sheet: Sheet, rows: number, cols: number, layer: SheetLayer): Layer[] {
 	const sets = getSets(sheet, layer.set!, layer.setOverride);
 	const patterns = layer.patterns || (sets ? maxPatterns(sets) : 0) || 6;
-
-	return compact([
-		layer.extra && {
+	const compactedLayers: Layer[] = [];
+	if (layer.extra) {
+		compactedLayers.push({
 			name: 'extra',
 			canvas: drawPsdLayer(sheet, rows, cols, layer, -1, true),
-		},
-		{
-			name: 'color',
-			canvas: drawPsdLayer(sheet, rows, cols, layer),
-		},
-		...times(patterns, i => ({
+		})
+	}
+
+	compactedLayers.push({
+		name: 'color',
+		canvas: drawPsdLayer(sheet, rows, cols, layer),
+	});
+
+	const compactedPatterns: Layer[] = times(patterns, i => ({
 			name: `pattern ${i}`,
 			canvas: drawPsdLayer(sheet, rows, cols, layer, i),
 			hidden: true,
 			clipping: true,
 			blendMode: 'multiply',
-		})),
-	]);
+	}));
+	compactedLayers.push(...compactedPatterns);
+	return compactedLayers;
 }
 
 function createPsdLayer(sheet: Sheet, rows: number, cols: number, layer: SheetLayer): Layer {

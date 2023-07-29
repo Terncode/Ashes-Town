@@ -89,7 +89,7 @@ import { ChangelogPopupButton } from './changelog-popup/changelog-popup-button';
 import { MoneyText } from './money-text/money-text';
 import { HealthBar } from './health-bar/health-bar';
 import { WeaponActivator } from './weapon-activator/weapon-activator';
-import { Ng2OdometerModule } from 'ng2-odometer';
+import { TmNgOdometerModule } from 'odometer-ngx';
 import { PickableModal } from './pickable-modal/pickable-modal';
 import { WarpModal } from './warp-modal/warp-modal';
 import { InventoryItem } from './inventory-item/inventory-item';
@@ -223,7 +223,7 @@ const declarations = [
 		ModalModule.forRoot(),
 		FontAwesomeModule,
 		DragDropModule,
-		Ng2OdometerModule.forRoot(),
+		TmNgOdometerModule,
 		// ScrollingModule,
 	],
 	declarations: declarations,

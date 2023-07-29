@@ -1,26 +1,33 @@
-require('source-map-support').install();
+import 'source-map-support';
 
-const fs = require('fs');
-const path = require('path');
-const gulp = require('gulp');
-const _ = require('lodash');
-const gulpif = require('gulp-if');
-const rev = require('gulp-rev');
-const gulpSass = require('gulp-sass');
-const dartSass = require('sass');
-const shell = require('gulp-shell');
-const cssnano = require('gulp-cssnano');
-const imagemin = require('gulp-imagemin');
-const autoprefixer = require('gulp-autoprefixer');
-const liveServer = require('gulp-live-server');
-const sizereport = require('gulp-sizereport');
-const markdownTree = require('markdown-tree');
-const del = require('del');
-const mocha = require('gulp-spawn-mocha');
-const remapIstanbul = require('remap-istanbul/lib/gulpRemapIstanbul');
-const spawn = require('child_process').spawn;
-const argv = require('yargs').argv;
-const config = require('./config.json');
+import fs from 'fs';
+import path from 'path';
+import gulp from 'gulp';
+import _ from 'lodash';
+import gulpif from 'gulp-if';
+import rev from 'gulp-rev';
+import gulpSass from 'gulp-sass';
+import dartSass from 'sass';
+import shell from 'gulp-shell';
+import cssnano from 'gulp-cssnano';
+import imagemin from 'gulp-imagemin';
+import autoprefixer from 'gulp-autoprefixer';
+import liveServer from 'gulp-live-server';
+import sizereport from 'gulp-sizereport';
+import { deleteAsync } from 'del';
+import { hideBin } from 'yargs/helpers';
+//import mocha from 'gulp-spawn-mocha';
+//import remapIstanbul from 'remap-istanbul/lib/gulpRemapIstanbul';
+import childProcess from 'child_process';
+import yargs from 'yargs';
+import { marked } from 'marked';
+
+const readJson = path => JSON.parse(fs.readFileSync(path, 'utf-8'));
+const config = readJson('./config.json');
+
+const spawn = childProcess.spawn;
+const argv = yargs(hideBin(process.argv)).argv;
+
 const stamp = Math.floor(Math.random() * 0xffffffff);
 const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-';
 const HASH = _.range(0, 10).map(() => chars[Math.floor(Math.random() * chars.length)]).join('');
@@ -28,10 +35,10 @@ const sass = gulpSass(dartSass);
 
 let development = true;
 
-function swallowError(e) {
-	console.log(e.message);
-	this.emit('end');
-}
+// function swallowError(e) {
+// 	console.log(e.message);
+// 	this.emit('end');
+// }
 
 const runAsync = (command, args) => new Promise((resolve, reject) => {
 	const proc = spawn(command, args, { shell: true	})
@@ -55,43 +62,43 @@ const npmScript = (name, args = []) => {
 	return func;
 };
 
-const clean = () => del([
+const clean = () => deleteAsync([
 	'build/*',
 	'temp/*',
 	'!temp/.gitignore',
 ]);
 
-const clearnAdmin = () => del([
+const clearnAdmin = () => deleteAsync([
 	'build/assets-admin',
 ]);
 
-const manifest = cb => {
-	const json = {
-		name: config.title,
-		short_name: config.title,
-		start_url: '/',
-		scope: '/',
-		theme_color: '#5be16b',
-		background_color: '#5be16b',
-		display: 'standalone',
-		icons: [
-			{
-				src: '/android-chrome-192x192.png',
-				sizes: '192x192',
-				type: 'image/png'
-			},
-			{
-				src: '/android-chrome-512x512.png',
-				sizes: '512x512',
-				type: 'image/png'
-			}
-		]
-	};
-	cb();
-	//fs.writeFile('src/ts/generated/changelog.ts', JSON.stringify(json, null, 2), 'utf8', cb);
-};
+// const manifest = cb => {
+// 	const json = {
+// 		name: config.title,
+// 		short_name: config.title,
+// 		start_url: '/',
+// 		scope: '/',
+// 		theme_color: '#5be16b',
+// 		background_color: '#5be16b',
+// 		display: 'standalone',
+// 		icons: [
+// 			{
+// 				src: '/android-chrome-192x192.png',
+// 				sizes: '192x192',
+// 				type: 'image/png'
+// 			},
+// 			{
+// 				src: '/android-chrome-512x512.png',
+// 				sizes: '512x512',
+// 				type: 'image/png'
+// 			}
+// 		]
+// 	};
+// 	cb();
+// 	//fs.writeFile('src/ts/generated/changelog.ts', JSON.stringify(json, null, 2), 'utf8', cb);
+// };
 
-const sprites = () => Promise.resolve() // del(['tools/output/images/*'])
+const buildSprites = () => Promise.resolve() // del(['tools/output/images/*'])
 	.then(() => runAsync('node', ['src/scripts/tools/create-sprites.js']))
 	.then(() => gulp.src('tools/output/images/*')
 		.pipe(gulpif(!argv.fast, imagemin()))
@@ -99,20 +106,38 @@ const sprites = () => Promise.resolve() // del(['tools/output/images/*'])
 
 
 const buildChangelog = (file, truncatedVersions) => {
+	if (config.nochangelog) {
+		return { changelog: [], truncatedChangelog: [] }
+	}
 	const changelogRead = readFile(file);
-	const tree = markdownTree(changelogRead);
-	const changelog = config.nochangelog ? [] : tree.children.map(c => {
+	const tree = marked.lexer(changelogRead);
+	const build = [];
+	let current;
+	for (const token of tree) {
+		if (token.type === 'heading') {
+			if (current) {
+				build.push((current));
+			}
+			current = {};
+			current.text = token.text;
+		} else if (token.type === 'list') {
+			current.tokens = token.items.map(i => i.text);
+		}
+	}
+	if (current) {
+		build.push((current));
+	}
+
+	const changelog = build.map(c => {
 		const split = c.text.split(' ').filter(e => e);
 		return {
 			version: split.find(v => (/[\w\.]*/.test(v)) || c.text).trim(),
 			date: split.find(d => (/\w{1,2}-\w{1,2}-\w{2,4}/g.test(d)))?.trim(),
 			changes: c.tokens
-				.map(t => t.text)
 				.filter(x => x)
 				.map(x => x.replace(/^\[test\]/, '<span class="badge badge-secondary">test</span>')),
 		};
 	});
-
 	const truncatedChangelog = [];
 
 	let leaveMajor = true;
@@ -129,11 +154,11 @@ const buildChangelog = (file, truncatedVersions) => {
 		}
 	}
 
-	return { changelog, truncatedChangelog};
+	return { changelog, truncatedChangelog };
 };
 
 
-const changelog = async cb => {
+const changelogTask = async cb => {
 	const changelogShowVersions = 3;
 	const changelogDir = path.join('src', 'ts', 'generated', 'changelog');
 	if (!fs.existsSync(changelogDir)) {
@@ -154,7 +179,6 @@ const changelog = async cb => {
 	};
 
 	fs.writeFileSync('src/ts/generated/changelog/default.json', JSON.stringify(originalChangelog), 'utf8');
-
 	const localisedChangelogs = fs.readdirSync(path.join('changelogs'));
 
 	for (const file of localisedChangelogs) {
@@ -215,7 +239,23 @@ const icons = cb => {
 	const root1 = path.join('node_modules', '@fortawesome', 'free-solid-svg-icons');
 	const root2 = path.join('node_modules', '@fortawesome', 'free-brands-svg-icons');
 
-	const getIconCode = src => JSON.stringify(require(`./${src}`).definition);
+	const parseIcon = path => {
+		const faCode = fs.readFileSync(path, 'utf8');
+		const exports = {};
+
+		// polly filling require since we don't have that in ES module
+		const fakeRequire = relative => {
+			const splitPath = path.split('/');
+			splitPath.pop();
+			const newPath = `${splitPath.join('/')}/${relative}.js`;
+			return parseIcon(newPath);
+		};
+		const fn = new Function('exports', 'require', faCode);
+		fn(exports, fakeRequire);
+		return exports;
+	};
+
+	const getIconCode = src => JSON.stringify(parseIcon(`./${src}`).definition);
 	const iconsTs = readFile('src/ts/client/icons.ts');
 	const matched = _.uniq(iconsTs.match(/\bfa[A-Z]\S*\b/g));
 	const icons = matched.map(m => ({
@@ -297,29 +337,29 @@ const sassTools = buildSass('tools', 'src/styles/style-tools.scss', 'build/asset
 const sassAdmin = buildSass('admin', 'src/styles/style-admin.scss', 'build/assets-admin');
 const sassTasks = gulp.series(sassMain, sassInline, sassTools, sassAdmin);
 
-const testScripts = ['src/scripts/tests/**/*.js'];
+//const testScripts = ['src/scripts/tests/**/*.js'];
 const ts = npmScript('ts');
 
-const tests = () => gulp.src(testScripts, { read: false })
-	.pipe(mocha({
-		exit: true,
-		reporter: 'progress',
-		timeout: 10000,
-	}))
-	.on('error', swallowError);
+// const tests = () => gulp.src(testScripts, { read: false })
+// 	.pipe(mocha({
+// 		exit: true,
+// 		reporter: 'progress',
+// 		timeout: 10000,
+// 	}))
+// 	.on('error', swallowError);
 
-const coverage = () => gulp.src(testScripts, { read: false })
-	.pipe(mocha({
-		exit: true,
-		reporter: 'progress',
-		timeout: 10000,
-		istanbul: {
-			print: 'none',
-		},
-	}));
+// const coverage = () => gulp.src(testScripts, { read: false })
+// 	.pipe(mocha({
+// 		exit: true,
+// 		reporter: 'progress',
+// 		timeout: 10000,
+// 		istanbul: {
+// 			print: 'none',
+// 		},
+// 	}));
 
-const remap = () => gulp.src('coverage/coverage.json')
-	.pipe(remapIstanbul({ reports: { html: 'coverage-remapped' } }));
+// const remap = () => gulp.src('coverage/coverage.json')
+// 	.pipe(remapIstanbul({ reports: { html: 'coverage-remapped' } }));
 
 const size = () => gulp.src([
 	'build/assets/*.js',
@@ -329,7 +369,7 @@ const size = () => gulp.src([
 	'build/assets-admin/styles/*.css',
 ]).pipe(sizereport({ gzip: true, total: true }));
 
-const music = () => gulp.src(path.join(config.assetsPath, 'assets/music/*.wav'), { read: false })
+const musicTask = () => gulp.src(path.join(config.assetsPath, 'assets/music/*.wav'), { read: false })
 	.pipe(shell([
 		'ffmpeg -y -i "<%= file.path %>" -acodec libmp3lame "<%= out(file.path, ".mp3") %>"',
 		'ffmpeg -y -i "<%= file.path %>" -acodec libvorbis "<%= out(file.path, ".webm") %>"',
@@ -371,10 +411,6 @@ const serverDev = cb => {
 let webpackScript = 'webpack-prod';
 const webpackArgs = ['--'];
 
-if (argv.parallel) {
-	webpackScript = 'webpack-prod-parallel';
-}
-
 if (argv.debug) {
 	webpackScript = 'webpack-debug';
 }
@@ -398,18 +434,18 @@ const webpackAdmin = npmScript('webpack-admin');
 const sw = npmScript('sw');
 
 const assets = gulp.series(assetsCopy, assetsRev);
-const common = gulp.series(manifest, hash, rollbar, changelog, icons, shaders, assets, sassTasks, seededRandomVars);
-const covRemap = gulp.series(coverage, remap);
+const common = gulp.series(/*manifest,*/ hash, rollbar, changelogTask, icons, shaders, assets, sassTasks, seededRandomVars);
+//const covRemap = gulp.series(coverage, remap);
 
 const watch = cb => {
-	gulp.watch(['CHANGELOG.md'], changelog);
-	gulp.watch(['changelogs/*'], changelog);
+	gulp.watch(['CHANGELOG.md'], changelogTask);
+	gulp.watch(['changelogs/*'], changelogTask);
 	gulp.watch(['src/ts/client/icons.ts'], icons);
 	gulp.watch(['src/styles/**/*.scss'], sassTasks);
 	gulp.watch(['src/ts/graphics/shaders/*.glsl'], shaders);
 
 	if (argv.coverage || argv.tests) {
-		gulp.watch(['src/scripts/**/*.js'], { debounceDelay: 1000 }, argv.coverage ? covRemap : tests);
+		//gulp.watch(['src/scripts/**/*.js'], { debounceDelay: 1000 }, argv.coverage ? covRemap : tests);
 	}
 
 	cb();
@@ -417,48 +453,40 @@ const watch = cb => {
 
 const watchTools = cb => {
 	if (argv.sprites) {
-		// gulp.watch(['src/scripts/tools/**/*.js'], { debounceDelay: 1000 }, sprites);
-		gulp.watch(['src/ts/tools/trigger.txt'], sprites);
+		// gulp.watch(['src/scripts/tools/**/*.js'], { debounceDelay: 1000 }, buildSprites);
+		gulp.watch(['src/ts/tools/trigger.txt'], buildSprites);
 		gulp.watch(['assets/**/*'], { debounceDelay: 1000, readDelay: 1000 }, assets);
-		// gulp.watch([path.join(config.assetsPath, 'assets/**/*')], { debounceDelay: 1000, readDelay: 1000 }, sprites);
+		// gulp.watch([path.join(config.assetsPath, 'assets/**/*')], { debounceDelay: 1000, readDelay: 1000 }, buildSprites);
 	}
 
 	cb();
 };
 
-const watchTests = cb => {
-	const task = argv.coverage ? covRemap : tests;
-	gulp.watch(['src/scripts/**/*.js', 'src/tests/**/*.txt', 'src/tests/**/*.png'], { debounceDelay: 1000 }, task);
-	cb();
-};
+// const watchTestsTask = cb => {
+// 	//const task = argv.coverage ? covRemap : tests;
+// 	gulp.watch(['src/scripts/**/*.js', 'src/tests/**/*.txt', 'src/tests/**/*.png'], { debounceDelay: 1000 }, task);
+// 	cb();
+// };
 
 const setProd = cb => {
 	development = false;
 	cb();
 };
 
-// const warnAboutTscBeingDumb = cb => {
-// 	console.log("You're probably about to see some warnings from tsc about not being able to find certain files.");
-// 	console.log("Don't worry about these. It's a known issue regarding circular build dependencies. The build should continue despite these errors.");
-// 	cb();
-// };
-
 const empty = cb => cb();
-const tsTools = gulp.series(/*warnAboutTscBeingDumb,*/ npmScript('ts-tools'));
-const spritesTask = argv.sprites ? sprites : empty;
-const buildSprites = gulp.series(tsTools, sprites);
+const tsTools = gulp.series(npmScript('ts-tools'));
+const spritesTask = argv.sprites ? buildSprites : empty;
+const buildSpritesTask = gulp.series(tsTools, buildSprites);
 
-const build = gulp.series(clean, setProd, common, ts, webpackProd, sw, size);
-const admin = gulp.series(clearnAdmin, setProd, sassAdmin, ts, webpackAdmin);
-const dev = gulp.series(clean, spritesTask, common, gulp.parallel(serverDev, watch, watchTools));
+const buildTask = gulp.series(clean, setProd, common, ts, webpackProd, sw, size);
+const adminTask = gulp.series(clearnAdmin, setProd, sassAdmin, ts, webpackAdmin);
+const devTask = gulp.series(clean, spritesTask, common, gulp.parallel(serverDev, watch, watchTools));
 
-module.exports = {
-	music,
-	admin,
-	build,
-	dev,
-	sprites: buildSprites,
-	default: dev,
-	test: watchTests,
-	changelog,
-};
+export const music = musicTask;
+export const admin = adminTask;
+export const build = buildTask;
+export const dev = devTask;
+export const sprites = buildSpritesTask;
+//export const test = watchTestsTask;
+export const changelog = changelogTask;
+export default devTask;
