@@ -44,13 +44,12 @@ export class EntityBox implements AfterViewInit, OnDestroy {
 	}
 	private createOrLoadFromCache() {
 		if (!this.type) return;
-		const actualSize = this.actualSize;
 		const key = `${this.type}:${this.size}`;
 		const cache = animatorCache.get(key);
 		if (cache) {
 			this.animationCache = cache;
 		} else {
-			this.animationCache = createAnimationCache(this.type, actualSize, actualSize, this.background);
+			this.animationCache = createAnimationCache(this.type, this.actualSize, this.actualSize, this.background);
 			animatorCache.set(key, this.animationCache);
 		}
 		this.drawAuto();
@@ -98,8 +97,8 @@ export class EntityBox implements AfterViewInit, OnDestroy {
 
 		const img = this.animationCache.drawnFrames[frameNumber];
 		if (img) {
-			context.clearRect(0, 0, img.width, img.height);
-			context.drawImage(img, 0, 0, img.width, img.height);
+			context.clearRect(0, 0, canvas.width, canvas.height);
+			context.drawImage(img, 0, 0, canvas.width, canvas.height);
 		}
 	}
 	drawUpscaled(delta: number) {
@@ -118,7 +117,7 @@ export class EntityBox implements AfterViewInit, OnDestroy {
 			context.fillStyle = this.background;
 			context.fillRect(0, 0, this.canvas.width, this.canvas.height);
 		}
-		context.drawImage(canvas, this.resize, this.resize, this.canvas.width, this.canvas.height);
+		context.drawImage(canvas, 0, 0, this.canvas.width, this.canvas.height);
 	}
 	get actualSize() {
 		return this.size / this.resize;

@@ -12,7 +12,7 @@ import { defaultWorldState, DrawPonyOptions, Point, PonyState, WeaponDescription
 import { defaultPonyState, defaultDrawPonyOptions } from '../../../common/ponyHelpers';
 import { mockPaletteManager } from '../../../common/ponyInfo';
 import { holdWeapons } from '../../../common/weapons';
-import { faHome } from '../../../generated/fa-icons';
+import { faHome } from '../../../client/icons';
 import { paletteSpriteSheet } from '../../../generated/sprites';
 import { ContextSpriteBatch } from '../../../graphics/contextSpriteBatch';
 import * as sprites from '../../../generated/sprites';
