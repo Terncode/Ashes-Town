@@ -351,7 +351,7 @@ export function writeWithResize(writer: BinaryWriter, write: () => void) {
 			write();
 			break;
 		} catch (e) {
-			if (isSizeError(e)) {
+			if (isSizeError(e as any)) {
 				resizeWriter(writer);
 			} else {
 				throw e;
