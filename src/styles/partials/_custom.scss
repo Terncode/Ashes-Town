@@ -244,7 +244,7 @@ small.form-text {
 		}
 		&:hover {
 			color:#54bb2d;
-			outline: 1px solid #54bb2d;
+			outline: 1px solid #54bb2d !important;
 			box-shadow: 0px 0px 3px 1px rgba(59,112,41,1) ;
 			background: $nav-link-hover-bg;
 		}
@@ -260,7 +260,7 @@ small.form-text {
 	}
 	.nav-pills &:hover {
 		color:#54bb2d;
-		outline: 1px solid #54bb2d;
+		outline: 1px solid #54bb2d !important;
 		box-shadow: 0px 0px 3px 1px rgba(59,112,41,1);
 		background: $nav-link-hover-bg;
 	}
