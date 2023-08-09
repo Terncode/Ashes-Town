@@ -143,12 +143,13 @@ export async function trade(client: IClient, tradeID: number, id: number, price:
 			}
 
 			if (trade.type === TradeType.Inventory) {
-				const removed = removeOneFromInventoryByBehind(client, getInventoryItemByHash(trade.id)!.id);
+				const createItem = getInventoryItemByHash(trade.id)!;
+				const removed = removeOneFromInventoryByBehind(client, createItem.id);
 				if (removed) {
 					client.inventory.sync();
 					const newCapsValue = client.money.get() + trade.sellPrice;
 					client.money.set(newCapsValue);
-					client.reporter.systemLog(`Sold item "${trade.id}" for ${trade.sellPrice}. Caps ${caps} -> ${newCapsValue}`);
+					client.reporter.systemLog(`Sold item "${createItem.id}" for ${trade.sellPrice}. Caps ${caps} -> ${newCapsValue}`);
 				}
 			} else if (!trader.onTrade) {
 				client.reporter.error(new Error, 'Custom trade was not handled!');
