@@ -3186,16 +3186,16 @@ const dog2idle = [0];
 const dog2head = [0, 1, 2, 3, 4, 5, 6, 6, 6, 6, 6, 6, 5, 7, 8, 9, 10, 0];
 const dog2pat = [11, 12, 14, 15];
 
-const dogDarkCollider = mixColliderRounded(-3, -2, 18, 4, 5);
+const dogDarkCollider = mixColliderRounded(-12, -2, 26, 4, 5);
 
 export const dogDark = registerMix(n('dogDark'), mixOrder(-1),
-	mixAnimation(sprites.dogDark, 14, 11, 35, {
+	mixAnimation(sprites.dogDark, 14, 16, 35, {
 		repeat: false,
 		animations: [dog2idle, dog2head, dog2pat],
 	}), dogDarkCollider);
 
 export const dogDarkXmas = registerMix(n('dogDarkXmas'), mixOrder(-1),
-	mixAnimation(sprites.dogDarkXmas, 14, 11, 35, {
+	mixAnimation(sprites.dogDarkXmas, 14, 16, 35, {
 		repeat: false,
 		animations: [dog2idle, dog2head, dog2pat],
 	}));
@@ -5554,28 +5554,48 @@ export const tent1back1 = doodad(n('tent1back1'), sprites.tentsquare_tentback, 5
 export const tent1back2 = doodad(n('tent1back2'), sprites.tentsquare_tentback, 58, 85, 2, mixFlags(EntityFlags.SeeThrough));
 export const tent1back3 = doodad(n('tent1back3'), sprites.tentsquare_tentback, 58, 85, 3, mixFlags(EntityFlags.SeeThrough));
 
-const tent2collider = mixColliders(
-	collider(-70, -84, 32, 91, true),
-	collider(40, -84, 32, 91, true),
-	collider(-36, -84, 74, 30, true),
-	collider(-36, -3, 23, 10, true),
-	collider(15, -3, 23, 10, true));
+
+
+const tent2sideColliders = mixColliders(
+	collider(-70, -90, 36, 94, true),
+	collider(36, -90, 36, 94, true));
+const tent2doorCollider = mixColliders(
+	collider(-36, -6, 23, 10, true),
+	collider(15, -6, 23, 10, true));
+const tent2wallCollider = mixColliders(collider(-36, -6, 74, 10, true));
 const tent2cover = mixCover(-56, -80, 114, 78);
-const tent2stuff = [tent2collider, tent2cover, mixFlags(EntityFlags.SeeThrough)];
+const tent2stuff = [tent2sideColliders, tent2cover, mixFlags(EntityFlags.SeeThrough)];
 
-export const tent2top1 = doodad(n('tent2top1'), sprites.tenttriangle_tenttop, 64, 152, 1,
+export const tent2topBrown = doodad(n('tent2topBrown'), sprites.tenttriangle_tent, 64, 152, 0,
+	...tent2stuff);
+export const tent2topGreen = doodad(n('tent2topGreen'), sprites.tenttriangle_tent, 64, 152, 1,
+	...tent2stuff);
+export const tent2topBlue = doodad(n('tent2topBlue'), sprites.tenttriangle_tent, 64, 152, 2,
 	...tent2stuff);
 
-export const tent2top2 = doodad(n('tent2top2'), sprites.tenttriangle_tenttop, 64, 152, 2,
-	...tent2stuff);
+export const tent2wallBrown = doodad(n('tent2wallBrown'), sprites.tenttriangle_wall_back, 62, 68, 0, mixFlags(EntityFlags.SeeThrough), tent2wallCollider);
+export const tent2wallGreen = doodad(n('tent2wallGreen'), sprites.tenttriangle_wall_back, 62, 68, 1, mixFlags(EntityFlags.SeeThrough), tent2wallCollider);
+export const tent2wallBlue = doodad(n('tent2wallBlue'), sprites.tenttriangle_wall_back, 62, 68, 2, mixFlags(EntityFlags.SeeThrough), tent2wallCollider);
 
-export const tent2top3 = doodad(n('tent2top3'), sprites.tenttriangle_tenttop, 64, 152, 3,
-	...tent2stuff);
+export const tent2doorBrown = doodad(n('tent2doorBrown'), sprites.tenttriangle_wall_door, 62, 68, 0, mixFlags(EntityFlags.SeeThrough), tent2doorCollider);
+export const tent2doorGreen = doodad(n('tent2doorGreen'), sprites.tenttriangle_wall_door, 62, 68, 1, mixFlags(EntityFlags.SeeThrough), tent2doorCollider);
+export const tent2doorBlue = doodad(n('tent2doorBlue'), sprites.tenttriangle_wall_door, 62, 68, 2, mixFlags(EntityFlags.SeeThrough), tent2doorCollider);
 
-export const tent2back1 = doodad(n('tent2back1'), sprites.tenttriangle_tentback, 62, 68, 1, mixFlags(EntityFlags.SeeThrough));
-export const tent2back2 = doodad(n('tent2back2'), sprites.tenttriangle_tentback, 62, 68, 2, mixFlags(EntityFlags.SeeThrough));
-export const tent2back3 = doodad(n('tent2back3'), sprites.tenttriangle_tentback, 62, 68, 3, mixFlags(EntityFlags.SeeThrough));
+export const tent2hangingBrownFront = doodad(n('tent2hangingBrownFront'), sprites.tenttriangle_hanging, 16, 48, 0, mixFlags(EntityFlags.SeeThrough), mixOrder(1));
+export const tent2hangingGreenFront = doodad(n('tent2hangingGreenFront'), sprites.tenttriangle_hanging, 16, 48, 1, mixFlags(EntityFlags.SeeThrough), mixOrder(1));
+export const tent2hangingBlueFront = doodad(n('tent2hangingBlueFront'), sprites.tenttriangle_hanging, 16, 48, 2, mixFlags(EntityFlags.SeeThrough), mixOrder(1));
+
+export const tent2hangingBrownBehind = doodad(n('tent2hangingBrownBehind'), sprites.tenttriangle_hanging, 16, 48, 0, mixFlags(EntityFlags.SeeThrough), mixOrder(-1));
+export const tent2hangingGreenBehind = doodad(n('tent2hangingGreenBehind'), sprites.tenttriangle_hanging, 16, 48, 1, mixFlags(EntityFlags.SeeThrough), mixOrder(-1));
+export const tent2hangingBlueBehind = doodad(n('tent2hangingBlueBehind'), sprites.tenttriangle_hanging, 16, 48, 2, mixFlags(EntityFlags.SeeThrough), mixOrder(-1));
+
+export const tent2wood = doodad(n('tent2wood'), sprites.tenttriangle_wood, 3, 15, 0);
+
+export const tent2doorShadow = registerMix(n('tent2doorShadow'), mixDraw(sprites.tenttriangle_wall_door_shadow, 0, 41), mixOrder(1));
+
 export const tent2bottom = doodad(n('tent2bottom'), sprites.tenttriangle_tentbottom, 58, -1, 0, mixColliderRect(-58, 0, 127, 88), modifyCollidersToNoneFlyable());
+
+
 
 export const tent3top = doodad(n('tent3top'), sprites.tentlong_tent, 98, 106, 0,
 	mixCover(-84, -86, 153, 83),
@@ -8364,13 +8384,13 @@ export const stableFurnitureDrinkFountainWaterLeft = registerMix(n('stableFurnit
 	}), mixOrder(1));
 
 
-export const electrostationBuilding = doodad(n('electrostationBuilding'), sprites.building_electro_building, 89, 138, 0);
+export const electrostationBuilding = doodad(n('electrostationBuilding'), sprites.building_electro_building, 89, 138, 0, mixCover(-96, -140, 202, 80), mixFlags(EntityFlags.SeeThrough));
 export const electrostationStairsPerila = doodad(n('electrostationStairsPerila'), sprites.building_electro_stairsthing, 49, 17, 0);
 export const electrostationStairs = doodad(n('electrostationStairs'), sprites.building_electro_stairs, 70, -4, 0);
 export const electrostationFans = registerMix(n('electrostationFans'),
 	mixAnimation(sprites.red_fan_on, 3, 3, 125),
-	mixFlags(EntityFlags.StaticY), mixOrder(1));
-export const electrostationMedkit = doodad(n('electrostationMedkit'), sprites.misc6_medkitGround1, 7, 145, 0, mixOrder(2));
+	mixCover(-96, -140, 202, 80), mixOrder(1), mixFlags(EntityFlags.SeeThrough));
+export const electrostationMedkit = doodad(n('electrostationMedkit'), sprites.misc6_medkitGround1, 7, 145, 0,  mixCover(-96, -140, 202, 80), mixFlags(EntityFlags.SeeThrough), mixOrder(2));
 
 export const clipboardHanging = doodad(n('clipboardHanging'), sprites.clipboardHanging, 5, -16, 0, mixOrder(1), mixInteract(-6, 16, 11, 13));
 export const clipboardLying = doodad(n('clipboardLying'), sprites.clipboardLying, 5, 30, 0, mixOrder(1), mixInteract(-6, -30, 11, 13));

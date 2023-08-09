@@ -181,20 +181,32 @@ export function tent1brownshort(x: number, y: number, add: AddFunction) {
 }
 
 export function tent2green(x: number, y: number, add: AddFunction) {
-	add(entities.tent2top1(x, y));
-	add(entities.tent2back1(x, y - 3.5));
+	add(entities.tent2topGreen(x, y));
+	add(entities.tent2wallGreen(x, y - 3.5));
 	add(entities.tent2bottom(x - 0.125, y - 3.625));
 }
 
 export function tent2blue(x: number, y: number, add: AddFunction) {
-	add(entities.tent2top2(x, y));
-	add(entities.tent2back2(x, y - 3.5));
+	add(entities.tent2topBlue(x, y));
+	add(entities.tent2wallBlue(x, y - 3.5));
 	add(entities.tent2bottom(x - 0.125, y - 3.625));
+	add(entities.tent2doorBlue(x, y));
+
+	add(entities.collider2x105(x - 1, y - 3.625));
+
+	add(entities.tent2doorShadow(x - 0.40625, y));
+
+	add(entities.tent2wood(x - 1.84375, y - 3.625));
+	add(entities.tent2wood(x + 1.90625, y - 3.625));
+	add(entities.tent2wood(x - 1.84375, y + 0.25));
+	add(entities.tent2wood(x + 1.90625, y + 0.25));
+
+	add(entities.tent2hangingBlueFront(x, y));
 }
 
 export function tent2brown (x: number, y: number, add: AddFunction) {
-	add(entities.tent2top3(x, y));
-	add(entities.tent2back3(x, y - 3.5));
+	add(entities.tent2topBrown(x, y));
+	add(entities.tent2wallBrown(x, y - 3.5));
 	add(entities.tent2bottom(x - 0.125, y - 3.625));
 }
 
@@ -683,4 +695,54 @@ export function xmasTree(x: number, y: number, add: AddFunction) {
 	add(entities.toysLightRed(x + 0.40625, y - 0.917));
 	add(entities.toysLightBlue(x - 1.03075, y - 0.167));
 	add(entities.toysLightBlue(x + 0.37525, y - 2.083));
+}
+
+
+export function tentTriangle(x: number, y: number, color: 'brown' | 'green' | 'blue', facing: 'up' | 'down',  add: AddFunction) {
+	add(entities.tent2bottom(x - 0.125, y - 3.625));
+	add(entities.tent2wood(x - 1.84375, y - 3.625));
+	add(entities.tent2wood(x + 1.90625, y - 3.625));
+	add(entities.tent2wood(x - 1.84375, y + 0.25));
+	add(entities.tent2wood(x + 1.90625, y + 0.25));
+	if (facing === 'down') {
+		add(entities.tent2doorShadow(x - 0.40625, y));
+		add(entities.collider2x105(x - 1, y - 3.625));
+		if (color === 'brown') {
+			add(entities.tent2topBrown(x, y));
+			add(entities.tent2wallBrown(x, y - 3.5));
+			add(entities.tent2hangingBrownFront(x, y));
+			add(entities.tent2doorBrown(x, y));
+		} else if (color === 'green') {
+			add(entities.tent2topGreen(x, y));
+			add(entities.tent2wallGreen(x, y - 3.5));
+			add(entities.tent2hangingGreenFront(x, y));
+			add(entities.tent2doorGreen(x, y));
+		} else if (color === 'blue') {
+			add(entities.tent2topBlue(x, y));
+			add(entities.tent2wallBlue(x, y - 3.5));
+			add(entities.tent2hangingBlueFront(x, y));
+			add(entities.tent2doorBlue(x, y));
+		}
+	} else if (facing === 'up') {
+		add(entities.collider1x1(x - 1, y - 3.75));
+		add(entities.collider1x1(x - 1, y - 3.125));
+		add(entities.collider1x1(x + 0.09375, y - 3.75));
+		add(entities.collider1x1(x + 0.09375, y - 3.125));
+		if (color === 'brown') {
+			add(entities.tent2topBrown(x, y));
+			add(entities.tent2wallBrown(x, y));
+			add(entities.tent2hangingBrownBehind(x, y - 3.5));
+			add(entities.tent2doorBrown(x, y - 3.5));
+		} else if (color === 'green') {
+			add(entities.tent2topGreen(x, y));
+			add(entities.tent2wallGreen(x, y));
+			add(entities.tent2hangingGreenBehind(x, y - 3.5));
+			add(entities.tent2doorGreen(x, y - 3.5));
+		} else if (color === 'blue') {
+			add(entities.tent2topBlue(x, y));
+			add(entities.tent2wallBlue(x, y));
+			add(entities.tent2hangingBlueBehind(x, y - 3.5));
+			add(entities.tent2doorBlue(x, y - 3.5));
+		}
+	}
 }
