@@ -420,22 +420,22 @@ export const cageBroken1 = doodad(n('cageBroken1'), sprites.cage_broken1, 16, 14
 export const cageBroken2 = doodad(n('cageBroken2'), sprites.cage_broken2, 7, -6, 0);
 export const cageBroken3 = doodad(n('cageBroken3'), sprites.cage_1, 19, -1, 0);
 //fence
-export const fencemetalleft = doodad(n('fencemetalleft'), sprites.metalfence_left, -9, 110-12, 0, mixColliderRect(-12, 2, 60, 20, true, true));
-export const fencemetalright = doodad(n('fencemetalright'), sprites.metalfence_right, 0, 110-12, 0, mixColliderRect(-12, 2, 60, 20, true, true));
-const fenmecol = mixColliderRect(-2, -10+12, 68, 20, true, true);
-export const fencemetalcenter1 = doodad(n('fencemetalcenter1'), sprites.metalfence_center1, 0, 110-12, 0, fenmecol);
-export const fencemetalcenter2 = doodad(n('fencemetalcenter2'), sprites.metalfence_center2, 0, 110-12, 0, fenmecol);
-export const fencemetalcenter3 = doodad(n('fencemetalcenter3'), sprites.metalfence_center3, 0, 110-12, 0, fenmecol);
-export const fencemetalcenterhole = doodad(n('fencemetalcenterhole'), sprites.metalfence_centerhole, 0, 110-12, 0,
+export const fencemetalleft = doodad(n('fencemetalleft'), sprites.metalfence_left, -9, 110, 0, mixColliderRect(-12, -10, 60, 20, true, true));
+export const fencemetalright = doodad(n('fencemetalright'), sprites.metalfence_right, 0, 110, 0, mixColliderRect(-12, -10, 60, 20, true, true));
+const fenmecol = mixColliderRect(-2, -10, 68, 20, true, true);
+export const fencemetalcenter1 = doodad(n('fencemetalcenter1'), sprites.metalfence_center1, 0, 110, 0, fenmecol);
+export const fencemetalcenter2 = doodad(n('fencemetalcenter2'), sprites.metalfence_center2, 0, 110, 0, fenmecol);
+export const fencemetalcenter3 = doodad(n('fencemetalcenter3'), sprites.metalfence_center3, 0, 110, 0, fenmecol);
+export const fencemetalcenterhole = doodad(n('fencemetalcenterhole'), sprites.metalfence_centerhole, 0, 110, 0,
 	mixColliders (
-		collider(-4, 6, 14, 13),
-		collider(60, 6, 6, 13)
+		collider(-4, -10, 14, 13),
+		collider(60, -10, 6, 13)
 	));
 export const fencemetalstick = doodad(n('fencemetalstick'), sprites.metalfence_stick, -9, 110-12, 0, mixColliderRect(-8, 4, 48, 14, true, true));
 export const fencemetalstickShort = doodad(n('fencemetalstickShort'), sprites.metalfence_stickShort, -2, 66, 0);
 export const fencemetalstickCave = doodad(n('fencemetalstickCave'), sprites.metalfence_stickCave, -2, 66, 0);
 export const fencemetalstickCaveDoor = doodad(n('fencemetalstickCaveDoor'), sprites.metalfence_cavedoor, -1, 56, 0);
-export const fencemetalwire = doodad(n('fencemetalwire'), sprites.metalfence_wire, -9, 185-15, 0, mixColliderRect(-12, -94+24, 60, 68-24, true, true));
+export const fencemetalwire = doodad(n('fencemetalwire'), sprites.metalfence_wire, -9, 185-3, 0, mixColliderRect(-12, -94+12, 60, 68-24, true, true));
 export const fencemetalwireCave = doodad(n('fencemetalwireCave'), sprites.metalfence_wire, -1, 186, 0);
 //dubious creatures
 export const fencemetalcenteroffmap = doodad(n('fencemetalcenteroffmap'), sprites.metalfence_center3, 79, 110, 0, mixColliderRect(-43, -10, 44, 20, true, true));
@@ -2455,6 +2455,9 @@ export const capMedkit = registerMix(n('capMedkit'), mixFlags(EntityFlags.Static
 		animations: [capMedkitFrames],
 		lightSprite: sprites.capmedkit_light
 	}));
+export const capMedkitDecoration = registerMix(n('capMedkitDecoration'), mixFlags(EntityFlags.StaticY),
+	mixAnimation(sprites.cap_medkit, 0, 11, 4, {
+	}));
 
 export const capPick = doodad(n('cap-pick'), sprites.cap_mouth, 5, 0, 0,
 	mixPickable(29, 39));
@@ -3093,6 +3096,7 @@ const radroachStill = [8];
 const radroachWalk = [8, 9, 10];
 const radroachHeadIdle = [0, 1, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 1, 0, 0, 0, 0, 0, 0];
 const radroachWingsIdle = [0, 1, 2, 3, 4, 5, 6, 7, 6, 5, 4, 3, 2, 1, ...repeat(30, 0)];
+const radroachDeadIdle = [7];
 
 export const radroach = registerMix(n('radroach'),
 	mixAnimation(sprites.radroach, 14, 13, 11, {
@@ -3103,6 +3107,8 @@ export const radroachDeath = createMirror(
 	registerMix(n('radroachDeath'), mixAnimation(sprites.radroach_death, 12, 12, 17, {repeat: false}), mixFlags(EntityFlags.StaticY)),
 	registerMix(n('radroachDeath-m'), mixAnimation(sprites.radroach_death, 12, 12, 17, {repeat: false, flipped: true}), mixFlags(EntityFlags.StaticY)),
 );
+export const radroachDead = registerMix(n('radroachDead'), mixAnimation(sprites.radroach_death, 12, 12, 17, {animations: [radroachDeadIdle], repeat: false}), mixFlags(EntityFlags.StaticY));
+
 export const radroachXmas = registerMix(n('radroachXmas'),
 	mixAnimation(sprites.radroachXmas, 14, 13, 13, {
 		animations: [radroachStill, radroachWalk, radroachHeadIdle, radroachWingsIdle],
@@ -5589,7 +5595,7 @@ export const tent2hangingBrownBehind = doodad(n('tent2hangingBrownBehind'), spri
 export const tent2hangingGreenBehind = doodad(n('tent2hangingGreenBehind'), sprites.tenttriangle_hanging, 16, 48, 1, mixFlags(EntityFlags.SeeThrough), mixOrder(-1));
 export const tent2hangingBlueBehind = doodad(n('tent2hangingBlueBehind'), sprites.tenttriangle_hanging, 16, 48, 2, mixFlags(EntityFlags.SeeThrough), mixOrder(-1));
 
-export const tent2wood = doodad(n('tent2wood'), sprites.tenttriangle_wood, 3, 15, 0);
+export const tent2wood = doodad(n('tent2wood'), sprites.tenttriangle_wood, 3, 15, 0, mixColliderRect(-11, -7, 22, 14, true, false));
 
 export const tent2doorShadow = registerMix(n('tent2doorShadow'), mixDraw(sprites.tenttriangle_wall_door_shadow, 0, 41), mixOrder(1));
 
@@ -6840,7 +6846,8 @@ export const concretewallV = doodad(n('concretewallV'), sprites.stone_wall_concr
 export const well1 = doodad(n('well1'), sprites.testing5_well, 53, 82, 0,
 	mixColliderRounded(-40, -48, 84, 50, 5));
 
-export const sniperWeapon = doodad(n('sniperWeapon'), sprites.sniperstanding, 48, 218 + 30, 0);
+export const sniperWeapon = doodad(n('sniperWeapon'), sprites.sniperstanding, 6, 32, 0);
+export const sniperWeaponTall = doodad(n('sniperWeaponTall'), sprites.sniperstanding, 48, 218 + 30, 0);
 export const sniperTaburet = doodad(n('sniperTaburet'), sprites.benchtable_taburet, 0, 177 + 40, 0);
 export const sniperAmmobox = doodad(n('sniperAmmobox'), sprites.misc2_ammobox1, 22, 175 + 40, 0);
 

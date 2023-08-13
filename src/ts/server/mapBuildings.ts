@@ -746,3 +746,31 @@ export function tentTriangle(x: number, y: number, color: 'brown' | 'green' | 'b
 		}
 	}
 }
+
+export function tentSquare(x: number, y: number, color: 'brown' | 'green' | 'blue', long: boolean, add: AddFunction) {
+	if (color === 'brown') {
+		add(entities.tent1top3(x, y));
+		add(entities.tent1back3(x, y - 2.25));
+		if (long === true) {
+			add(entities.tent1topcut3(x, y + 0.042));
+		} else {
+			add(entities.tent1topcut3a(x, y + 0.042));
+		}
+	} else if (color === 'green') {
+		add(entities.tent1top1(x, y));
+		add(entities.tent1back1(x, y - 2.25));
+		if (long === true) {
+			add(entities.tent1topcut1(x, y + 0.042));
+		} else {
+			add(entities.tent1topcut1a(x, y + 0.042));
+		}
+	} else if (color === 'blue') {
+		add(entities.tent1top2(x, y));
+		add(entities.tent1back2(x, y - 2.25));
+		if (long === true) {
+			add(entities.tent1topcut2(x, y + 0.042));
+		} else {
+			add(entities.tent1topcut2a(x, y + 0.042));
+		}
+	}
+}
