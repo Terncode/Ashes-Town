@@ -774,3 +774,46 @@ export function tentSquare(x: number, y: number, color: 'brown' | 'green' | 'blu
 		}
 	}
 }
+
+/*export function cargoV(x: number, y: number, color: 'brown' | 'green' | 'blue', open: boolean, doors: boolean, add: AddFunction) {
+	if (color === 'brown') {
+		add(entities.BROWN CARGO(x, y));
+		if(open) {
+			add(entities.BROWN CARGO INSIDE(x, y));
+			add(entities.BROWN CARGO INSIDE SHADOW(x, y));
+		}
+		if(doors) {
+			add(entities.BROWN CARGO DOOR LEFT(x, y));
+			add(entities.BROWN CARGO DOOR RIGHT(x, y));
+		}
+	} else if (color === 'green') {
+
+}
+
+export function cargoH(x: number, y: number, color: 'brown' | 'green' | 'blue', add: AddFunction) {
+	if (color === 'brown') {
+		add(entities.BROWN CARGO(x, y));
+	} else if (color === 'green') {
+
+}*/
+
+export function patrolStation(x: number, y: number, add: AddFunction) {
+	add(entities.newPatrol(x, y));
+
+	add(entities.collider3x3nofly(x - 5.5, y - 6));
+	add(entities.collider3x3nofly(x - 2.75, y - 6));
+	add(entities.collider4x4nofly(x - 5.5, y - 3.625));
+	add(entities.collider4x4nofly(x - 1.5, y - 3.625));
+	add(entities.collider4x4nofly(x + 1.5, y - 3.625));
+	add(entities.collider4x1nofly(x, y - 4.5));
+	add(entities.collider2x1nofly(x + 3.5, y - 4.5));
+}
+
+export function dock(x: number, y: number, add: AddFunction) {
+	add(entities.buildingDock1(x, y));
+
+	add(entities.collider4x4nofly(x - 3, y - 6.25));
+	add(entities.collider4x4nofly(x, y - 6.25));
+	add(entities.collider4x4nofly(x - 3, y - 2.5));
+	add(entities.collider4x4nofly(x, y - 2.5));
+}
