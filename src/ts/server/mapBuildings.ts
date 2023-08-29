@@ -7,140 +7,140 @@ import { AddFunction } from './maps/utils/mapUtils';
 import { sample } from 'lodash';
 
 
-export function cargo(x: number, y: number, red: boolean, door: number, tall: boolean, backdoor: number, add: AddFunction) {
+export function cargoOld(x: number, y: number, red: boolean, door: number, tall: boolean, backdoor: number, add: AddFunction) {
 	if (red === true && tall === false) {
-		add(entities.cargotopA(x, y));
-		add(entities.cargotopseethruA(x, y));
-		add(entities.cargobottomA(x, y - 3.75));
+		add(entities.cargoOldtopA(x, y));
+		add(entities.cargoOldtopseethruA(x, y));
+		add(entities.cargoOldbottomA(x, y - 3.75));
 	}
 	if (red === false && tall === false) {
-		add(entities.cargotopB(x, y));
-		add(entities.cargotopseethruB(x, y));
-		add(entities.cargobottomB(x, y - 3.75));
+		add(entities.cargoOldtopB(x, y));
+		add(entities.cargoOldtopseethruB(x, y));
+		add(entities.cargoOldbottomB(x, y - 3.75));
 	}
 	if (red === true && tall === true) {
-		add(entities.cargotopATall(x, y));
-		add(entities.cargobottomATall(x, y));
+		add(entities.cargoOldtopATall(x, y));
+		add(entities.cargoOldbottomATall(x, y));
 	}
 	if (red === false && tall === true) {
-		add(entities.cargotopBTall(x, y));
-		add(entities.cargobottomBTall(x, y));
+		add(entities.cargoOldtopBTall(x, y));
+		add(entities.cargoOldbottomBTall(x, y));
 	}
 	//door 1 = no door, door 2 = closed doors, door 3 = open doors
 	if (door === 1 && red && !tall) {
-		add(entities.cargonodoorleftA(x, y));
-		add(entities.cargonodoorrightA(x, y));
+		add(entities.cargoOldnodoorleftA(x, y));
+		add(entities.cargoOldnodoorrightA(x, y));
 	}
 	if (door === 1 && !red && !tall) {
-		add(entities.cargonodoorleftB(x, y));
-		add(entities.cargonodoorrightB(x, y));
+		add(entities.cargoOldnodoorleftB(x, y));
+		add(entities.cargoOldnodoorrightB(x, y));
 	}
 	if (door === 2 && red && !tall) {
-		add(entities.cargodoorleftA(x, y));
-		add(entities.cargodoorrightA(x, y));
+		add(entities.cargoOlddoorleftA(x, y));
+		add(entities.cargoOlddoorrightA(x, y));
 	}
 	if (door === 2 && !red && !tall) {
-		add(entities.cargodoorleftB(x, y));
-		add(entities.cargodoorrightB(x, y));
+		add(entities.cargoOlddoorleftB(x, y));
+		add(entities.cargoOlddoorrightB(x, y));
 	}
 	if (door === 3 && red && !tall) {
-		add(entities.cargodoor2leftA(x, y));
-		add(entities.cargodoor2rightA(x, y));
+		add(entities.cargoOlddoor2leftA(x, y));
+		add(entities.cargoOlddoor2rightA(x, y));
 	}
 	if (door === 3 && !red && !tall) {
-		add(entities.cargodoor2leftB(x, y));
-		add(entities.cargodoor2rightB(x, y));
+		add(entities.cargoOlddoor2leftB(x, y));
+		add(entities.cargoOlddoor2rightB(x, y));
 	}
 	if (door === 1 && red && tall) {
-		add(entities.cargonodoorleftATall(x, y));
-		add(entities.cargonodoorrightATall(x, y));
+		add(entities.cargoOldnodoorleftATall(x, y));
+		add(entities.cargoOldnodoorrightATall(x, y));
 	}
 	if (door === 1 && !red && tall) {
-		add(entities.cargonodoorleftBTall(x, y));
-		add(entities.cargonodoorrightBTall(x, y));
+		add(entities.cargoOldnodoorleftBTall(x, y));
+		add(entities.cargoOldnodoorrightBTall(x, y));
 	}
 	if (door === 2 && red && tall) {
-		add(entities.cargodoorleftATall(x, y));
-		add(entities.cargodoorrightATall(x, y));
+		add(entities.cargoOlddoorleftATall(x, y));
+		add(entities.cargoOlddoorrightATall(x, y));
 	}
 	if (door === 2 && !red && tall) {
-		add(entities.cargodoorleftBTall(x, y));
-		add(entities.cargodoorrightBTall(x, y));
+		add(entities.cargoOlddoorleftBTall(x, y));
+		add(entities.cargoOlddoorrightBTall(x, y));
 	}
 	if (door === 3 && red && tall) {
-		add(entities.cargodoor2leftATall(x, y));
-		add(entities.cargodoor2rightATall(x, y));
+		add(entities.cargoOlddoor2leftATall(x, y));
+		add(entities.cargoOlddoor2rightATall(x, y));
 	}
 	if (door === 3 && !red  && tall ) {
-		add(entities.cargodoor2leftBTall(x, y));
-		add(entities.cargodoor2rightBTall(x, y));
+		add(entities.cargoOlddoor2leftBTall(x, y));
+		add(entities.cargoOlddoor2rightBTall(x, y));
 	}
 	if (red && !tall && backdoor === 2) {
-		add(entities.cargodoorleftA(x, y - 3.125));
-		add(entities.cargodoorrightA(x, y - 3.125));
+		add(entities.cargoOlddoorleftA(x, y - 3.125));
+		add(entities.cargoOlddoorrightA(x, y - 3.125));
 	}
 	if ( !red && !tall && backdoor === 2) {
-		add(entities.cargodoorleftB(x, y - 3.125));
-		add(entities.cargodoorrightB(x, y - 3.125));
+		add(entities.cargoOlddoorleftB(x, y - 3.125));
+		add(entities.cargoOlddoorrightB(x, y - 3.125));
 	}
 	if (red && !tall && backdoor === 3) {
-		add(entities.cargodoor2leftA(x, y - 3.125));
-		add(entities.cargodoor2rightA(x, y - 3.125));
+		add(entities.cargoOlddoor2leftA(x, y - 3.125));
+		add(entities.cargoOlddoor2rightA(x, y - 3.125));
 	}
 	if (!red && !tall && backdoor === 3) {
-		add(entities.cargodoor2leftB(x, y - 3.125));
-		add(entities.cargodoor2rightB(x, y - 3.125));
+		add(entities.cargoOlddoor2leftB(x, y - 3.125));
+		add(entities.cargoOlddoor2rightB(x, y - 3.125));
 	}
 	if (red && tall && backdoor === 1) {
-		add(entities.cargonodoorleftA(x, y));
-		add(entities.cargonodoorrightA(x, y));
+		add(entities.cargoOldnodoorleftA(x, y));
+		add(entities.cargoOldnodoorrightA(x, y));
 	}
 	if (!red && tall && backdoor === 1) {
-		add(entities.cargonodoorleftB(x, y));
-		add(entities.cargonodoorrightB(x, y));
+		add(entities.cargoOldnodoorleftB(x, y));
+		add(entities.cargoOldnodoorrightB(x, y));
 	}
 	if (red && tall && backdoor === 2) {
-		add(entities.cargodoorleftATall(x, y - 3.125));
-		add(entities.cargodoorrightATall(x, y - 3.125));
+		add(entities.cargoOlddoorleftATall(x, y - 3.125));
+		add(entities.cargoOlddoorrightATall(x, y - 3.125));
 	}
 	if (!red && tall && backdoor === 2) {
-		add(entities.cargodoorleftBTall(x, y - 3.125));
-		add(entities.cargodoorrightBTall(x, y - 3.125));
+		add(entities.cargoOlddoorleftBTall(x, y - 3.125));
+		add(entities.cargoOlddoorrightBTall(x, y - 3.125));
 	}
 	if (red && tall && backdoor === 3) {
-		add(entities.cargodoor2leftATall(x, y - 3.125));
-		add(entities.cargodoor2rightATall(x, y - 3.125));
+		add(entities.cargoOlddoor2leftATall(x, y - 3.125));
+		add(entities.cargoOlddoor2rightATall(x, y - 3.125));
 	}
 	if (!red && tall && backdoor === 3) {
-		add(entities.cargodoor2leftBTall(x, y - 3.125));
-		add(entities.cargodoor2rightBTall(x, y - 3.125));
+		add(entities.cargoOlddoor2leftBTall(x, y - 3.125));
+		add(entities.cargoOlddoor2rightBTall(x, y - 3.125));
 	}
 }
 
-export function cargoH(x: number, y: number, red: boolean, tall: boolean, add: AddFunction) {
+export function cargoOldH(x: number, y: number, red: boolean, tall: boolean, add: AddFunction) {
 	if (red && !tall) {
-		add(entities.cargomidleftA (x, y));
-		add(entities.cargomidmidA  (x + 1.21875, y));
-		add(entities.cargomidmidA  (x + 2.46875, y));
-		add(entities.cargomidrightA  (x + 3.71875, y));
+		add(entities.cargoOldmidleftA (x, y));
+		add(entities.cargoOldmidmidA  (x + 1.21875, y));
+		add(entities.cargoOldmidmidA  (x + 2.46875, y));
+		add(entities.cargoOldmidrightA  (x + 3.71875, y));
 	}
 	if (!red && !tall) {
-		add(entities.cargomidleftB (x, y));
-		add(entities.cargomidmidB  (x + 1.21875, y));
-		add(entities.cargomidmidB  (x + 2.46875, y));
-		add(entities.cargomidrightB  (x + 3.71875, y));
+		add(entities.cargoOldmidleftB (x, y));
+		add(entities.cargoOldmidmidB  (x + 1.21875, y));
+		add(entities.cargoOldmidmidB  (x + 2.46875, y));
+		add(entities.cargoOldmidrightB  (x + 3.71875, y));
 	}
 	if (red && tall ) {
-		add(entities.cargomidleftATall (x, y));
-		add(entities.cargomidmidATall  (x + 1.21875, y));
-		add(entities.cargomidmidATall  (x + 2.46875, y));
-		add(entities.cargomidrightATall  (x + 3.71875, y));
+		add(entities.cargoOldmidleftATall (x, y));
+		add(entities.cargoOldmidmidATall  (x + 1.21875, y));
+		add(entities.cargoOldmidmidATall  (x + 2.46875, y));
+		add(entities.cargoOldmidrightATall  (x + 3.71875, y));
 	}
 	if (!red && tall) {
-		add(entities.cargomidleftBTall (x, y));
-		add(entities.cargomidmidBTall  (x + 1.21875, y));
-		add(entities.cargomidmidBTall  (x + 2.46875, y));
-		add(entities.cargomidrightBTall  (x + 3.71875, y));
+		add(entities.cargoOldmidleftBTall (x, y));
+		add(entities.cargoOldmidmidBTall  (x + 1.21875, y));
+		add(entities.cargoOldmidmidBTall  (x + 2.46875, y));
+		add(entities.cargoOldmidrightBTall  (x + 3.71875, y));
 	}
 }
 
@@ -775,16 +775,20 @@ export function tentSquare(x: number, y: number, color: 'brown' | 'green' | 'blu
 	}
 }
 
-/*export function cargoV(x: number, y: number, color: 'brown' | 'green' | 'blue', open: boolean, doors: boolean, add: AddFunction) {
+/*export function cargoV(x: number, y: number, color: 'brown' | 'green' | 'blue', tall: boolean, open: boolean, doors: boolean, add: AddFunction) {
 	if (color === 'brown') {
-		add(entities.BROWN CARGO(x, y));
-		if(open) {
-			add(entities.BROWN CARGO INSIDE(x, y));
-			add(entities.BROWN CARGO INSIDE SHADOW(x, y));
-		}
-		if(doors) {
-			add(entities.BROWN CARGO DOOR LEFT(x, y));
-			add(entities.BROWN CARGO DOOR RIGHT(x, y));
+		if (!tall) {
+			add(entities.BROWN CARGO(x, y));
+			if(open) {
+				add(entities.BROWN CARGO INSIDE(x, y));
+				add(entities.BROWN CARGO INSIDE SHADOW(x, y));
+			}
+			if(doors) {
+				add(entities.BROWN CARGO DOOR LEFT(x, y));
+				add(entities.BROWN CARGO DOOR RIGHT(x, y));
+			}
+		} else {
+			add(entities.BROWN CARGO TALL(x, y));
 		}
 	} else if (color === 'green') {
 
@@ -812,8 +816,8 @@ export function patrolStation(x: number, y: number, add: AddFunction) {
 export function dock(x: number, y: number, add: AddFunction) {
 	add(entities.buildingDock1(x, y));
 
-	add(entities.collider4x4nofly(x - 3, y - 6.25));
-	add(entities.collider4x4nofly(x, y - 6.25));
-	add(entities.collider4x4nofly(x - 3, y - 2.5));
-	add(entities.collider4x4nofly(x, y - 2.5));
+	add(entities.collider4x4nofly(x - 3, y - 7.25));
+	add(entities.collider4x4nofly(x, y - 7.25));
+	add(entities.collider4x4nofly(x - 3, y - 3.5));
+	add(entities.collider4x4nofly(x, y - 3.5));
 }

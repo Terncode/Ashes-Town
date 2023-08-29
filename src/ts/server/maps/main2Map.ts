@@ -29,7 +29,7 @@ import * as ctrl from '../controllers';
 import { FlyingCritterController } from '../controllers';
 import { isNight, isNightTime } from '../../common/timeUtils';
 import {
-	placeInRow, partyhouse, patrolStation, dock, tower, grave, woodenbridge, antennae, caveElevator, pierBridge, house2, house3, house4, house5, house6, house7, barracks, tent1brownlong, tent1blueshort, tent1greenlong, tent3, cargo, mill, farmbarn, farmhouse, placeInColumn, placeInRowRandom, placeInColumnRandom, electrostation, tentTriangle, tentSquare
+	placeInRow, partyhouse, patrolStation, dock, tower, grave, woodenbridge, antennae, caveElevator, pierBridge, house2, house3, house4, house5, house6, house7, barracks, tent1brownlong, tent1blueshort, tent1greenlong, tent3, mill, farmbarn, farmhouse, placeInColumn, placeInRowRandom, placeInColumnRandom, electrostation, tentTriangle, tentSquare
 } from '../mapBuildings';
 import { spawnGhoul, spawnDeathGrip } from '../serverUtils';
 import { dogDialogueFull, createRandomDialogue, } from '../dialogues';
@@ -582,18 +582,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 		add(entities.jackoOn(newX + 155.219, newY + 91.958));*/
 
-	} else {
-		spawnDeathGrip({
-			points: [
-				point(1, 1),
-			],
-			map,
-			world,
-			presenceTime: () => SECOND * 1.75,
-			reSpawnTime: () => random(MINUTE * 40, MINUTE * 70),
-		});
-		add(entities.bloodfloortriangle(newX + 98.5125, newY + 45.625));
-
 	}
 
 	if (isChristmas || isNewYears) {
@@ -778,6 +766,36 @@ export function createMain2Map(world: World): ServerMap {
 	map.spawns.set('train', rect(262, 237, 2, 2));
 
 	// npcs
+	spawnDeathGrip({
+		points: [
+			point(12.375, 69.25),
+			point(14.125, 285.5),
+			point(222, 170)
+		],
+		map,
+		world,
+		presenceTime: () => SECOND * 1.75,
+		reSpawnTime: () => random(MINUTE * 40, MINUTE * 70),
+	});
+
+	spawnGhoul({
+		points: [
+			point(7.000, 43.375),
+			point(74.750, 9.000),
+			point(264.000, 13.000),
+			point(303.000, 118.000),
+			point(192.000, 202.000),
+			point(199.000, 283.000),
+			point(264.000, 264.000),
+			point(54.000, 254.000),
+			point(5.000, 142.000)
+		],
+		map,
+		world,
+		presenceTime: () => SECOND * 1.75,
+		reSpawnTime: () => random(MINUTE * 40, MINUTE * 70),
+	});
+
 	const npcs = [
 		createNPCSihayhamo([
 			point(99.906, 26.167),
@@ -819,7 +837,7 @@ export function createMain2Map(world: World): ServerMap {
 	//const giveLantern = createCoolDownGive(entities.lanternOn.type, MINUTE * 2);
 
 	const isWinter = world.season === Season.Winter;
-	const isHalloween = world.holiday === Holiday.Halloween;
+	//const isHalloween = world.holiday === Holiday.Halloween;
 
 	const addWoodenFence = createWoodenFenceMaker(world, map);
 	const addStoneWall = createStoneWallFenceMaker(world, map);
@@ -1527,28 +1545,6 @@ export function createMain2Map(world: World): ServerMap {
 	shelter(newX + 155.15625, newY + 90.0417);
 	add(entities.triggerManhole(newX + 156.09375, newY + 90.625)).trigger = (_, client) => goToMap(world, client, 'shelter1', 'shelter');
 
-	spawnGhoul({
-		points: [
-			point(newX + 141.96875, newY + 102.75),
-			point(newX + 135.15625, newY + 141.75),
-			point(newX + 149, newY + 110),
-			point(newX + 89.1875, newY + 98),
-			point(newX + 90.53125, newY + 123),
-			point(newX + 61, newY + 104),
-			point(newX + 15, newY + 107),
-			point(newX + 20, newY + 139),
-			point(newX + 50.46875, newY + 87.55),
-			point(newX + 92, newY + 135),
-			point(newX + 147.4375, newY + 86),
-			point(newX + 137.03125, newY + 41),
-			point(newX + 132, newY + 7),
-			point(newX + 64.5, newY + 13),
-		],
-		map,
-		world,
-		presenceTime: () => SECOND * 1.75,
-		reSpawnTime: () => random(MINUTE * 40, MINUTE * 70),
-	});
 	//tpfixes
 	add(entities.trigger3x1(newX + 132, newY + 16.375));
 	add(entities.trigger15x1(newX + 87.375, newY + 144));
@@ -1581,9 +1577,26 @@ export function createMain2Map(world: World): ServerMap {
 	house6(52, 180, add);
 	house7(57, 180, add);
 	addRadiationParticle(1, 1);
+	addWoodenFence(318, 232, 5, true, false, false);
+	addWoodenFence(318, 241, 5, true, false, false);
+	addWoodenFence(316, 234, 5, false, false, false);
+	addWoodenFence(325, 234, 5, false, false, false);
+	add(entities.woodenFencePole1(317.000, 233.000));
+	add(entities.woodenFencePole1(324.000, 233.000));
+	add(entities.woodenFencePole1(317.000, 240.000));
+	add(entities.woodenFencePole1(324.000, 240.000));
+	add(entities.woodenfencediagonal1(323.000, 232.250));
+	add(entities.woodenfencediagonal1(324.000, 233.250));
+	add(entities.woodenfencediagonal1(316.000, 239.250));
+	add(entities.woodenfencediagonal1(317.000, 240.250));
+	add(entities.woodenfencediagonal2(317.000, 232.250));
+	add(entities.woodenfencediagonal2(316.000, 233.250));
+	add(entities.woodenfencediagonal2(324.000, 239.250));
+	add(entities.woodenfencediagonal2(323.000, 240.250));
 
-	woodenbridge(1, 1, add);
-	cargo(1, 1, false, 1, false, 2, add);
+	add(entities.coltest1(306.000, 238));
+	add(entities.coltest2(310.000, 238));
+
 	add(entities.mug1Tall2(1, 1)).interact = createCoolDownGive(entities.mug1.type);
 
 	// ! river town river camp
@@ -1692,7 +1705,8 @@ export function createMain2Map(world: World): ServerMap {
 	add(entities.guardpost2(39.344, 41));
 	add(entities.guardpost3(39.344, 43));
 
-	add(entities.crateEnclave(32.875, 21.125));
+	add(entities.trashcontainer1(35.46875, 21));
+	add(entities.crateEnclave(32.875, 20.625));
 	add(entities.crateEnclave(12.344, 7.5));
 	add(entities.crateEnclave(34.875, 9.750));
 	add(entities.crateEnclaveTall(35, 9.750));
@@ -1725,19 +1739,26 @@ export function createMain2Map(world: World): ServerMap {
 	dock(33, 9, add);
 
 	tower(29, 53, false, add);
+	add(entities.towerlamp(30.46875, 52.5));
+	add(entities.ladderInteractible(29.65625, 47.25)).trigger = (_, client) => teleportTo(client, 32, 51.875);
+	add(entities.ladderInteractible(30.25, 51.75)).trigger = (_, client) => teleportTo(client, 28.96875, 48.25);
+
 	tower(9, 39, false, add);
 	add(entities.towerlamp(8.656, 35.667));
+	add(entities.ladderInteractible(8.78125, 32.459)).trigger = (_, client) => teleportTo(client, 8.90625, 33.875);
+	add(entities.ladderInteractible(8.78125, 32.709)).trigger = (_, client) => teleportTo(client, 8.90625, 32);
+
 	antennae(31.21875, 22.5, true, true, add);
 	antennae(66, 12, false, false, add);
 
-	add(entities.newCargoGreenHTall(33.15625, 39.67));
-	add(entities.newCargoBrownH(30.469, 39.375));
-	add(entities.newCargoBlueV(35.8125, 39));
-	add(entities.newCargoBrownH(33.96875, 20));
-	add(entities.newCargoRedV(65.6875, 20.5));
-	add(entities.newCargoGreenHTall(33.656, 20));
-	add(entities.newCargoRedV(28, 23));
-	add(entities.newCargoYellowVTall(28.250, 23));
+	add(entities.cargoGreenHTall(33.15625, 39.67));
+	add(entities.cargoBrownH(30.469, 39.375));
+	add(entities.cargoBlueV(35.8125, 39));
+	add(entities.cargoBrownH(33.96875, 20));
+	add(entities.cargoRedV(65.6875, 20.5));
+	add(entities.cargoGreenHTall(33.656, 20));
+	add(entities.cargoRedV(28, 23));
+	add(entities.cargoYellowVTall(28.250, 23));
 
 	add(entities.hedgehog(44.875, 46.333));
 	add(entities.hedgehog(41.938, 54.292));
@@ -1811,21 +1832,21 @@ export function createMain2Map(world: World): ServerMap {
 	add(entities.buildingDockBoat1(22.438, 185));
 	add(entities.buildingDockBoat1Under(17.969, 182));
 
-	add(entities.newCargoBrownH(67.031, 166.417));
-	add(entities.newCargoRedV(72.78125, 171.250));
-	add(entities.newCargoYellowH(60.531, 189.875));
-	add(entities.newCargoGreenH(52.281, 189.208));
-	add(entities.newCargoBrownH(51.719, 193.875));
-	add(entities.newCargoYellowH(52.188, 198.333));
-	add(entities.newCargoBlueH(59.906, 194.625));
-	add(entities.newCargoBrownH(61.063, 199.083));
-	add(entities.newCargoBlueH(50.438, 202.792));
-	add(entities.newCargoGreenH(51.688, 206.750));
-	add(entities.newCargoBrownH(50.750, 210.542));
-	add(entities.newCargoGreenH(52.094, 214.167));
-	add(entities.newCargoRedV(57.250, 206.750));
-	add(entities.newCargoYellowV(60.813, 206.542));
-	add(entities.newCargoGreenH(67.5, 169.750));
+	add(entities.cargoBrownH(67.031, 166.417));
+	add(entities.cargoRedV(72.78125, 171.250));
+	add(entities.cargoYellowH(60.531, 189.875));
+	add(entities.cargoGreenH(52.281, 189.208));
+	add(entities.cargoBrownH(51.719, 193.875));
+	add(entities.cargoYellowH(52.188, 198.333));
+	add(entities.cargoBlueH(59.906, 194.625));
+	add(entities.cargoBrownH(61.063, 199.083));
+	add(entities.cargoBlueH(50.438, 202.792));
+	add(entities.cargoGreenH(51.688, 206.750));
+	add(entities.cargoBrownH(50.750, 210.542));
+	add(entities.cargoGreenH(52.094, 214.167));
+	add(entities.cargoRedV(57.250, 206.750));
+	add(entities.cargoYellowV(60.813, 206.542));
+	add(entities.cargoGreenH(67.5, 169.750));
 	add(entities.trashcontainer1(65.5, 171));
 	add(entities.trashcontainer1(69, 171));
 	add(entities.newContainerTent(47.625, 188.625));
@@ -1858,6 +1879,14 @@ export function createMain2Map(world: World): ServerMap {
 	add(entities.newCan(47.313, 194.375));
 	add(entities.newTank(14.5, 194.958));
 
+	add(entities.crate1A(35.063, 203.500));
+	add(entities.crate1BTall2(35.250, 203.583));
+	add(entities.crate2A(36.750, 201.208));
+	add(entities.crate3BSide(38.656, 202.292));
+	add(entities.crate3ASideTall(38.719, 202.292));
+	add(entities.crateCover1Tall(35.250, 203.667));
+	add(entities.crateCover4(35.063, 203.500));
+
 	placeInRow(19.5, 176.5, 4, 3, entities.pierAnchor, add);
 	placeInRow(19.5, 179.5, 4, 3, entities.pierAnchor, add);
 	placeInRow(13.5, 194.5, 6, 3, entities.pierAnchor, add);
@@ -1874,7 +1903,9 @@ export function createMain2Map(world: World): ServerMap {
 	add(entities.buildingDockSign2(30.531, 177));
 	add(entities.buildingDockCrate(20.719, 176.625));
 	add(entities.buildingDockCrate(26.688, 197.5));
-	placeInColumn(39, 160.5, 15, 1, entities.tileWaterStatic, add);
+	placeInColumn(39, 161.5, 14, 1, entities.tileWaterStatic, add);
+	add(entities.tileWaterStatic(39.5, 161.5));
+	add(entities.collider1x1(40, 162.25));
 	placeInColumn(19, 175, 6, 1, entities.tileWaterStatic, add);
 	placeInColumn(30, 181.59, 12, 1, entities.tileWaterStatic, add);
 	placeInColumn(13, 193, 6, 1, entities.tileWaterStatic, add);
@@ -1964,19 +1995,19 @@ export function createMain2Map(world: World): ServerMap {
 	add(entities.woodenFencePole1(333, 72));
 	add(entities.woodenFencePole1(332, 55));
 	add(entities.woodenFencePole1(333, 56));
-	add(entities.woodenfencediagonal1(331, 55));
-	add(entities.woodenfencediagonal1(332, 56));
-	add(entities.woodenfencediagonal1(333, 57));
-	add(entities.woodenfencediagonal2(333, 71));
-	add(entities.woodenfencediagonal2(332, 72));
-	add(entities.woodenfencediagonal2(331, 73));
+	add(entities.woodenfencediagonal1(331, 54.25));
+	add(entities.woodenfencediagonal1(332, 55.25));
+	add(entities.woodenfencediagonal1(333, 56.25));
+	add(entities.woodenfencediagonal2(333, 71.25));
+	add(entities.woodenfencediagonal2(332, 72.25));
+	add(entities.woodenfencediagonal2(331, 73.25));
 	add(entities.woodenFencePole1(332, 226));
 	add(entities.woodenFencePole1(333, 227));
 	add(entities.woodenFencePole1(334, 228));
-	add(entities.woodenfencediagonal1(331, 226));
-	add(entities.woodenfencediagonal1(332, 227));
-	add(entities.woodenfencediagonal1(333, 228));
-	add(entities.woodenfencediagonal1(334, 229));
+	add(entities.woodenfencediagonal1(331, 225.25));
+	add(entities.woodenfencediagonal1(332, 226.25));
+	add(entities.woodenfencediagonal1(333, 227.25));
+	add(entities.woodenfencediagonal1(334, 228.25));
 
 
 	//! bloc
@@ -3349,6 +3380,492 @@ export function createMain2Map(world: World): ServerMap {
 
 
 
+	add(convertToKillable(createRadroach([
+		point(91.5, 212.083),
+		point(90.031, 214.333),
+		point(76.844, 210.833),
+		point(78.625, 207.542),
+		point(78.781, 200.750),
+		point(80.844, 193.875),
+		point(90.188, 192.875),
+		point(92.219, 190.500),
+		point(96.250, 188.542),
+		point(101.375, 183.875),
+		point(108.313, 184.292),
+		point(109.219, 190.792),
+		point(116.313, 189.083),
+		point(117.188, 183.208),
+		point(122.375, 183.250),
+		point(127.063, 177.167),
+		point(131.281, 177.167),
+		point(131.781, 182.625),
+		point(130.250, 200.958),
+		point(120.313, 200.875),
+		point(116.938, 202.125),
+		point(116.375, 212.458),
+		point(115.188, 218.792),
+		point(116.156, 225.542),
+		point(123.188, 226.958),
+		point(130.125, 225.667),
+		point(135.594, 222.333),
+		point(138.438, 231.417),
+		point(126.781, 231.750),
+		point(123.031, 230.417),
+		point(105.906, 229.917),
+		point(102.594, 226.583),
+		point(93.219, 226.375),
+		point(92.281, 214.792)
+	]), map, world, 40, entities.radroachDeath));
+
+	add(convertToKillable(createRadroach([
+		point(71.469, 251.625),
+		point(77.313, 252.167),
+		point(79.594, 254.333),
+		point(80.156, 259.500),
+		point(82.188, 262.042),
+		point(86.063, 264.750),
+		point(92.344, 262.625),
+		point(103.156, 261.667),
+		point(104.063, 258.208),
+		point(116.281, 258.625),
+		point(117.625, 264.375),
+		point(114.781, 268.083),
+		point(111.219, 265.625),
+		point(108.906, 265.792),
+		point(107.625, 266.792),
+		point(102.438, 266.542),
+		point(101.688, 259.833),
+		point(97.219, 259.583),
+		point(95.063, 253.042),
+		point(85.188, 253.167),
+		point(84.500, 250.167),
+		point(80.781, 250.125),
+		point(79.656, 247.458),
+		point(72.625, 247.042)
+	]), map, world, 40, entities.radroachDeath));
+
+	add(convertToKillable(createRadroach([
+		point(201.250, 245.125),
+		point(201.156, 231.375),
+		point(199.000, 227.542),
+		point(195.844, 224.208),
+		point(187.344, 223.500),
+		point(186.188, 218.458),
+		point(186.156, 213.250),
+		point(190.125, 211.292),
+		point(201.000, 211.000),
+		point(200.906, 207.708),
+		point(200.781, 204.625),
+		point(194.969, 204.708),
+		point(194.969, 207.000),
+		point(188.469, 206.583),
+		point(184.438, 211.542),
+		point(183.719, 220.833),
+		point(180.438, 224.042),
+		point(168.656, 224.000),
+		point(163.656, 227.917),
+		point(144.813, 228.333),
+		point(145.969, 244.542),
+		point(153.750, 246.208),
+		point(156.125, 249.583),
+		point(165.125, 250.417),
+		point(167.000, 261.542),
+		point(175.844, 261.417),
+		point(179.344, 263.333),
+		point(189.500, 263.125),
+		point(192.063, 261.333),
+		point(200.500, 260.417),
+		point(201.938, 252.792),
+		point(204.719, 249.292)
+	]), map, world, 40, entities.radroachDeath));
+
+	add(convertToKillable(createRadroach([
+		point(312.813, 247.167),
+		point(314.281, 246.042),
+		point(313.688, 230.958),
+		point(314.875, 228.500),
+		point(314.969, 223.917),
+		point(310.375, 222.250),
+		point(308.031, 218.708),
+		point(299.469, 217.958),
+		point(284.438, 217.667),
+		point(277.656, 221.083),
+		point(267.000, 221.917),
+		point(264.219, 228.792),
+		point(264.375, 244.500),
+		point(265.125, 251.917),
+		point(272.750, 251.917),
+		point(275.594, 249.792),
+		point(287.844, 249.750),
+		point(288.406, 251.875),
+		point(286.156, 256.042),
+		point(304.375, 256.125),
+		point(306.906, 254.583),
+		point(309.719, 251.708),
+		point(312.844, 252.000)
+	]), map, world, 40, entities.radroachDeath));
+
+	add(convertToKillable(createRadroach([
+		point(345.375, 35.083),
+		point(342.969, 35.542),
+		point(339.344, 36.167),
+		point(338.094, 30.583),
+		point(344.969, 30.375),
+		point(345.875, 28.500),
+		point(334.813, 28.417),
+		point(332.344, 30.000),
+		point(325.688, 30.125),
+		point(324.969, 26.583),
+		point(313.844, 26.542),
+		point(312.719, 29.458),
+		point(316.719, 29.917),
+		point(316.875, 37.792),
+		point(321.063, 53.625),
+		point(316.250, 61.292),
+		point(316.531, 66.583),
+		point(307.906, 65.375),
+		point(306.906, 70.083),
+		point(310.375, 73.000),
+		point(314.063, 74.708),
+		point(317.344, 74.875),
+		point(327.219, 63.917),
+		point(324.063, 59.250),
+		point(324.750, 28.792),
+		point(328.219, 31.333),
+		point(336.688, 31.250),
+		point(338.813, 38.375),
+		point(333.531, 40.083),
+		point(333.344, 43.500),
+		point(335.125, 47.375),
+		point(345.188, 47.875),
+		point(349.063, 43.542),
+		point(343.844, 40.208),
+		point(339.063, 44.833),
+		point(340.344, 52.375),
+		point(350.250, 48.750),
+		point(345.031, 44.125)
+	]), map, world, 40, entities.radroachDeath));
+
+	add(convertToKillable(createRadroach([
+		point(258.531, 33.958),
+		point(248.000, 34.042),
+		point(241.500, 37.208),
+		point(237.688, 37.417),
+		point(222.656, 37.625),
+		point(217.531, 42.250),
+		point(207.063, 42.417),
+		point(207.063, 48.500),
+		point(208.781, 51.417),
+		point(206.000, 55.167),
+		point(205.219, 66.375),
+		point(205.375, 79.750),
+		point(211.281, 85.167),
+		point(218.156, 86.792),
+		point(220.719, 86.208),
+		point(222.688, 80.500),
+		point(224.781, 80.542),
+		point(225.656, 74.292),
+		point(229.563, 77.125),
+		point(235.625, 76.958),
+		point(237.094, 71.250),
+		point(241.531, 68.083),
+		point(247.031, 64.292),
+		point(244.344, 53.667),
+		point(244.281, 46.167),
+		point(239.719, 44.125),
+		point(251.219, 42.833),
+		point(258.781, 45.958),
+		point(259.469, 38.875)
+	]), map, world, 40, entities.radroachDeath));
+
+	add(convertToKillable(createRadroach([
+		point(13.594, 121.833),
+		point(18.469, 122.750),
+		point(19.031, 128.542),
+		point(20.438, 132.125),
+		point(19.938, 136.417),
+		point(15.594, 134.542),
+		point(13.281, 135.792),
+		point(12.000, 145.542),
+		point(8.688, 144.625),
+		point(8.219, 139.792),
+		point(9.063, 135.250),
+		point(6.563, 131.292),
+		point(4.719, 130.875),
+		point(4.594, 126.625),
+		point(8.719, 124.583)
+	]), map, world, 40, entities.radroachDeath));
+
+	add(convertToKillable(createRadroach([
+		point(11.063, 120.625),
+		point(6.781, 123.583),
+		point(7.688, 126.250),
+		point(11.500, 126.333),
+		point(11.531, 133.708),
+		point(13.094, 136.750),
+		point(12.719, 148.250),
+		point(17.594, 147.083),
+		point(18.656, 143.042),
+		point(20.313, 141.792),
+		point(20.563, 130.292),
+		point(15.500, 129.417),
+		point(17.625, 128.458),
+		point(14.156, 127.833),
+		point(13.500, 123.208)
+	]), map, world, 40, entities.radroachDeath));
+
+	add(convertToKillable(createRadroach([
+		point(44.406, 106.292),
+		point(42.313, 112.958),
+		point(49.219, 120.042),
+		point(68.844, 119.917),
+		point(71.563, 120.167),
+		point(79.375, 118.667),
+		point(85.406, 119.708),
+		point(84.375, 120.458),
+		point(86.750, 119.583),
+		point(81.906, 120.167),
+		point(80.813, 124.625),
+		point(77.094, 123.792),
+		point(75.094, 116.708),
+		point(72.219, 111.167),
+		point(66.625, 110.833),
+		point(67.531, 107.292),
+		point(60.094, 107.292),
+		point(49.969, 106.792),
+		point(51.188, 103.292),
+		point(46.344, 103.125)
+	]), map, world, 40, entities.radroachDeath));
+
+	add(convertToKillable(createRadroach([
+		point(162.781, 108.958),
+		point(163.969, 104.875),
+		point(170.063, 104.458),
+		point(173.125, 100.625),
+		point(176.469, 101.417),
+		point(178.344, 108.083),
+		point(176.125, 116.083),
+		point(177.594, 117.417),
+		point(187.625, 116.833),
+		point(186.688, 122.500),
+		point(181.875, 122.625),
+		point(181.719, 134.917),
+		point(184.313, 136.125),
+		point(183.750, 140.000),
+		point(172.969, 139.833),
+		point(165.813, 140.625),
+		point(164.438, 147.542),
+		point(153.938, 148.167),
+		point(147.938, 147.583),
+		point(136.625, 148.000),
+		point(138.219, 137.125),
+		point(139.625, 132.042),
+		point(143.250, 131.708),
+		point(142.500, 125.375),
+		point(131.063, 125.000),
+		point(126.594, 126.667),
+		point(127.344, 142.583),
+		point(127.813, 145.625),
+		point(134.375, 144.792)
+	]), map, world, 40, entities.radroachDeath));
+
+	add(convertToKillable(createRadroach([
+		point(215.281, 163.833),
+		point(208.563, 163.583),
+		point(205.781, 171.083),
+		point(209.531, 180.833),
+		point(217.625, 179.708),
+		point(218.281, 184.708),
+		point(214.500, 190.667),
+		point(223.469, 190.833),
+		point(223.125, 184.750),
+		point(227.844, 184.458),
+		point(230.625, 181.042),
+		point(230.875, 175.083),
+		point(233.125, 173.583),
+		point(232.844, 160.708),
+		point(226.031, 159.958),
+		point(224.719, 155.792),
+		point(228.813, 155.708),
+		point(228.000, 160.833),
+		point(220.344, 160.750),
+		point(218.844, 158.250),
+		point(220.031, 158.875),
+		point(215.469, 159.083)
+	]), map, world, 40, entities.radroachDeath));
+
+	add(convertToKillable(createRadroach([
+		point(144.094, 69.875),
+		point(137.750, 69.667),
+		point(139.313, 63.875),
+		point(169.094, 64.250),
+		point(168.719, 71.583),
+		point(166.781, 72.083),
+		point(167.688, 78.458),
+		point(169.250, 84.583),
+		point(173.344, 84.583),
+		point(173.281, 91.083),
+		point(170.188, 93.333),
+		point(163.313, 94.208),
+		point(163.844, 87.458),
+		point(158.750, 87.667),
+		point(160.875, 85.958),
+		point(153.156, 85.708),
+		point(152.031, 79.208),
+		point(148.719, 76.333),
+		point(151.031, 75.500),
+		point(151.063, 72.792),
+		point(147.094, 73.208),
+		point(144.500, 75.625),
+		point(144.125, 81.208),
+		point(140.188, 81.583),
+		point(143.000, 77.750),
+		point(145.563, 76.333)
+	]), map, world, 40, entities.radroachDeath));
+
+	add(convertToKillable(createRadroach([
+		point(50.969, 44.292),
+		point(54.094, 37.875),
+		point(54.469, 35.833),
+		point(54.906, 30.250),
+		point(57.250, 25.250),
+		point(65.875, 24.292),
+		point(66.875, 22.250),
+		point(75.406, 20.833),
+		point(76.750, 22.375),
+		point(75.563, 22.833),
+		point(65.250, 22.500),
+		point(62.469, 24.417),
+		point(60.406, 23.750),
+		point(59.469, 22.000),
+		point(60.219, 16.417),
+		point(62.250, 13.333),
+		point(58.969, 11.458),
+		point(53.094, 12.542),
+		point(50.531, 13.625),
+		point(53.781, 17.958),
+		point(59.906, 19.292),
+		point(59.844, 23.083),
+		point(56.844, 24.208),
+		point(56.656, 29.417),
+		point(54.375, 31.500),
+		point(53.281, 41.167),
+		point(50.063, 45.875),
+		point(48.844, 49.833),
+		point(47.156, 51.750),
+		point(45.313, 51.625),
+		point(46.125, 52.708),
+		point(49.469, 52.542),
+		point(45.469, 51.542),
+		point(36.719, 50.667),
+		point(35.688, 48.167),
+		point(36.406, 46.167),
+		point(34.125, 45.875),
+		point(35.125, 51.250),
+		point(47.750, 51.750)
+	]), map, world, 40, entities.radroachDeath));
+
+	add(convertToKillable(createRadroach([
+		point(97.500, 79.792),
+		point(94.250, 79.208),
+		point(92.313, 68.417),
+		point(87.188, 67.542),
+		point(88.875, 62.208),
+		point(90.688, 56.083),
+		point(94.313, 52.958),
+		point(97.531, 50.000),
+		point(97.688, 45.458),
+		point(98.375, 53.542),
+		point(99.781, 55.292),
+		point(103.625, 59.625),
+		point(106.281, 62.625),
+		point(105.469, 67.292),
+		point(111.281, 67.500),
+		point(110.406, 63.958),
+		point(110.938, 58.792),
+		point(115.250, 58.542),
+		point(119.469, 56.167),
+		point(123.688, 56.625),
+		point(124.250, 71.708),
+		point(125.500, 77.792),
+		point(113.500, 77.000),
+		point(103.469, 77.542),
+		point(98.531, 76.583)
+	]), map, world, 40, entities.radroachDeath));
+
+	add(convertToKillable(createRadroach([
+		point(138.094, 5.625),
+		point(132.844, 5.917),
+		point(132.406, 3.708),
+		point(130.094, 3.708),
+		point(129.000, 5.542),
+		point(128.656, 7.083),
+		point(127.000, 7.583),
+		point(126.594, 10.042),
+		point(123.781, 10.417),
+		point(123.188, 12.750),
+		point(121.469, 13.083),
+		point(119.719, 11.333),
+		point(113.125, 11.667),
+		point(115.063, 17.708),
+		point(119.313, 17.667),
+		point(121.219, 13.583),
+		point(128.500, 14.292),
+		point(130.031, 12.542),
+		point(131.250, 10.083),
+		point(132.500, 10.167),
+		point(135.031, 10.458),
+		point(135.531, 12.125),
+		point(136.844, 10.833),
+		point(137.531, 8.708),
+		point(138.344, 6.542),
+		point(139.719, 3.667),
+		point(138.188, 6.000),
+		point(137.125, 5.958)
+	]), map, world, 40, entities.radroachDeath));
+
+	add(convertToKillable(createRadroach([
+		point(230.594, 12.875),
+		point(228.313, 11.792),
+		point(227.031, 9.708),
+		point(224.219, 9.667),
+		point(223.281, 12.750),
+		point(220.031, 14.333),
+		point(219.719, 17.375),
+		point(217.188, 22.125),
+		point(216.500, 29.667),
+		point(220.688, 34.167),
+		point(222.531, 34.167),
+		point(223.813, 29.708),
+		point(227.281, 23.708),
+		point(230.438, 21.750),
+		point(237.875, 21.750),
+		point(246.000, 22.333),
+		point(251.156, 22.167),
+		point(252.938, 19.958),
+		point(257.375, 19.833),
+		point(259.000, 22.417),
+		point(262.094, 22.250),
+		point(263.844, 14.625),
+		point(265.813, 19.625),
+		point(268.250, 19.875),
+		point(269.531, 22.167),
+		point(273.750, 22.542),
+		point(273.688, 16.875),
+		point(273.844, 10.833),
+		point(267.938, 10.542),
+		point(267.000, 12.375),
+		point(256.250, 12.250),
+		point(255.000, 10.792),
+		point(253.719, 11.250),
+		point(252.469, 13.000),
+		point(240.063, 13.042),
+		point(237.750, 14.667),
+		point(236.531, 17.375),
+		point(237.063, 18.542),
+		point(231.406, 18.375)
+	]), map, world, 40, entities.radroachDeath));
+
 	// ! trees
 	addEntities(entities.tree7(21.844, 15.000, 0));
 	addEntities(entities.tree7(8.031, 1.958, 0));
@@ -3397,146 +3914,146 @@ export function createMain2Map(world: World): ServerMap {
 	add(entities.tree2(48.375, 259.583));
 	add(entities.tree2(11.688, 260.208));
 	add(entities.tree2(44.188, 216.375));
-	addTree(141.438, 276.125, 0, true);
+	addTree(141.438, 276.125, 3, true);
 	addTree(152.813, 283.583, 0);
-	addTree(129.656, 256.417, 0);
+	addTree(129.656, 256.417, 3);
 	addTree(105.750, 278.500, 0);
 	addTree(78.250, 264.875, 0);
-	addTree(58.813, 267.208, 0);
+	addTree(58.813, 267.208, 3);
 	addTree(69.969, 247.542, 0);
-	addTree(81.281, 204.542, 0);
+	addTree(81.281, 204.542, 3);
 	addTree(88.063, 158.667, 0);
-	addTree(100.406, 119.083, 0);
+	addTree(100.406, 119.083, 3);
 	addTree(125.688, 119.458, 0);
-	addTree(146.875, 101.333, 0);
+	addTree(146.875, 101.333, 3);
 	addTree(134.063, 102.625, 0);
-	addTree(129.375, 26.875, 0);
+	addTree(129.375, 26.875, 3);
 	addTree(138.875, 11.042, 0, true);
-	addTree(230.594, 25.292, 0);
+	addTree(230.594, 25.292, 3);
 	addTree(264.250, 21.583, 0);
-	addTree(285.125, 11.417, 0);
+	addTree(285.125, 11.417, 3);
 	addTree(299.125, 44.292, 0);
-	addTree(329.625, 16.000, 0);
+	addTree(329.625, 16.000, 3);
 	addTree(311.250, 58.917, 0);
-	addTree(328.313, 85.250, 0);
+	addTree(328.313, 85.250, 3);
 	addTree(313.844, 102.375, 0);
-	addTree(329.531, 134.042, 0);
+	addTree(329.531, 134.042, 3);
 	addTree(309.781, 145.792, 0);
-	addTree(302.594, 150.667, 0);
+	addTree(302.594, 150.667, 3);
 	addTree(312.250, 181.667, 0);
-	addTree(302.156, 199.958, 0);
+	addTree(302.156, 199.958, 3);
 	addTree(312.500, 228.708, 0);
-	addTree(302.250, 246.458, 0);
+	addTree(302.250, 246.458, 3);
 	addTree(313.344, 276.583, 0);
-	addTree(332.094, 284.458, 0);
+	addTree(332.094, 284.458, 3);
 	addTree(349.188, 247.167, 0);
-	addTree(330.344, 243.667, 0);
+	addTree(330.344, 243.667, 3);
 	addTree(338.156, 230.417, 0);
-	addTree(329.125, 159.958, 0);
+	addTree(329.125, 159.958, 3);
 	addTree(314.500, 185.625, 0);
-	addTree(329.656, 212.792, 0);
+	addTree(329.656, 212.792, 3);
 	addTree(334.813, 266.125, 0);
-	addTree(299.969, 259.375, 0);
+	addTree(299.969, 259.375, 3);
 	addTree(281.969, 245.667, 0);
-	addTree(267.000, 250.250, 0);
+	addTree(267.000, 250.250, 3);
 	addTree(277.531, 266.417, 0);
-	addTree(257.594, 277.000, 0, true);
+	addTree(257.594, 277.000, 3, true);
 	addTree(285.219, 286.833, 0);
-	addTree(254.125, 279.042, 0);
+	addTree(254.125, 279.042, 3);
 	addTree(233.563, 281.625, 0);
-	addTree(208.406, 276.292, 0);
+	addTree(208.406, 276.292, 3);
 	addTree(185.344, 286.500, 0);
-	addTree(162.656, 277.167, 0);
+	addTree(162.656, 277.167, 3);
 	addTree(165.594, 279.583, 0);
-	addTree(169.594, 265.125, 0);
+	addTree(169.594, 265.125, 3);
 	addTree(188.281, 248.792, 0);
-	addTree(225.625, 244.583, 0);
+	addTree(225.625, 244.583, 3);
 	addTree(222.625, 247.667, 0);
-	addTree(276.406, 231.042, 0);
+	addTree(276.406, 231.042, 3);
 	addTree(255.625, 225.583, 0);
-	addTree(234.719, 231.125, 0);
+	addTree(234.719, 231.125, 3);
 	addTree(212.625, 224.917, 0);
-	addTree(183.063, 228.875, 0);
+	addTree(183.063, 228.875, 3);
 	addTree(160.906, 230.792, 0);
-	addTree(126.188, 221.542, 0);
+	addTree(126.188, 221.542, 3);
 	addTree(129.500, 219.708, 0);
-	addTree(150.625, 183.708, 0);
+	addTree(150.625, 183.708, 3);
 	addTree(181.250, 158.458, 0);
-	addTree(221.031, 131.917, 0);
+	addTree(221.031, 131.917, 3);
 	addTree(241.719, 148.792, 0);
-	addTree(225.750, 151.208, 0, true);
+	addTree(225.750, 151.208, 3, true);
 	addTree(257.281, 146.750, 0);
-	addTree(268.313, 139.083, 0);
+	addTree(268.313, 139.083, 3);
 	addTree(272.531, 144.500, 0);
-	addTree(269.375, 121.792, 0);
+	addTree(269.375, 121.792, 3);
 	addTree(262.750, 102.167, 0);
-	addTree(268.531, 93.958, 0);
+	addTree(268.531, 93.958, 3);
 	addTree(250.219, 84.167, 0);
-	addTree(233.094, 90.458, 0);
+	addTree(233.094, 90.458, 3);
 	addTree(211.656, 108.292, 0);
-	addTree(217.000, 102.333, 0);
+	addTree(217.000, 102.333, 3);
 	addTree(221.719, 68.375, 0);
-	addTree(238.969, 73.958, 0);
+	addTree(238.969, 73.958, 3);
 	addTree(194.344, 71.458, 0);
-	addTree(178.094, 68.667, 0);
+	addTree(178.094, 68.667, 3);
 	addTree(187.406, 80.750, 0);
-	addTree(200.063, 95.250, 0);
+	addTree(200.063, 95.250, 3);
 	addTree(159.781, 111.333, 0);
-	addTree(120.906, 74.583, 0, true);
+	addTree(120.906, 74.583, 3, true);
 	addTree(81.188, 81.125, 0);
-	addTree(88.188, 74.083, 0);
+	addTree(88.188, 74.083, 3);
 	addTree(76.063, 55.583, 0);
-	addTree(59.500, 29.750, 0);
+	addTree(59.500, 29.750, 3);
 	addTree(81.406, 11.417, 0);
-	addTree(94.750, 2.667, 0);
+	addTree(94.750, 2.667, 3);
 	addTree(49.188, 22.667, 0);
-	addTree(48.594, 55.625, 0);
+	addTree(48.594, 55.625, 3);
 	addTree(20.688, 50.792, 0);
-	addTree(10.281, 60.875, 0);
+	addTree(10.281, 60.875, 3);
 	addTree(0.313, 70.958, 0);
-	addTree(25.156, 78.292, 0);
+	addTree(25.156, 78.292, 3);
 	addTree(4.000, 2.208, 0);
-	addTree(0.875, 19.000, 0);
+	addTree(0.875, 19.000, 3);
 	addTree(2.656, 51.417, 0);
-	addTree(34.750, 42.375, 0, true);
+	addTree(34.750, 42.375, 3, true);
 	addTree(39.813, 80.708, 0);
-	addTree(63.469, 87.375, 0);
+	addTree(63.469, 87.375, 3);
 	addTree(51.844, 99.500, 0);
-	addTree(39.375, 117.792, 0);
+	addTree(39.375, 117.792, 3);
 	addTree(50.344, 135.542, 0);
-	addTree(48.344, 160.667, 0);
+	addTree(48.344, 160.667, 3);
 	addTree(70.344, 145.083, 0);
-	addTree(94.156, 133.875, 0);
+	addTree(94.156, 133.875, 3);
 	addTree(141.188, 142.000, 0);
-	addTree(125.813, 168.875, 0);
+	addTree(125.813, 168.875, 3);
 	addTree(90.500, 231.250, 0);
-	addTree(52.938, 221.417, 0);
+	addTree(52.938, 221.417, 3);
 	addTree(44.344, 240.667, 0);
-	addTree(19.031, 228.667, 0);
+	addTree(19.031, 228.667, 3);
 	addTree(1.125, 225.083, 0);
-	addTree(1.906, 236.167, 0);
+	addTree(1.906, 236.167, 3);
 	addTree(3.906, 254.167, 0);
-	addTree(25.125, 267.625, 0);
+	addTree(25.125, 267.625, 3);
 	addTree(27.031, 261.125, 0);
-	addTree(7.688, 277.333, 0);
+	addTree(7.688, 277.333, 3);
 	addTree(25.844, 282.708, 0);
-	addTree(1.750, 284.917, 0);
+	addTree(1.750, 284.917, 3);
 	addTree(119.844, 186.708, 0);
-	addTree(214.719, 137.417, 0);
+	addTree(214.719, 137.417, 3);
 	addTree(251.406, 170.208, 0);
-	addTree(275.094, 187.000, 0);
+	addTree(275.094, 187.000, 3);
 	addTree(285.719, 208.625, 0);
-	addTree(228.250, 206.625, 0);
+	addTree(228.250, 206.625, 3);
 	addTree(190.750, 177.000, 0);
-	addTree(178.781, 198.875, 0);
-	addTree(155.500, 35.167, 0, true);
+	addTree(178.781, 198.875, 3);
+	addTree(155.500, 35.167, 3, true);
 	addTree(163.375, 49.500, 0);
-	addTree(118.688, 43.292, 0);
+	addTree(118.688, 43.292, 3);
 	addTree(112.375, 54.125, 0);
-	addTree(213.750, 45.292, 0);
+	addTree(213.750, 45.292, 3);
 	addTree(196.094, 30.792, 0);
 	addTree(211.313, 3.708, 0);
-	addTree(247.938, 3.792, 0, true);
+	addTree(247.938, 3.792, 3, true);
 	addEntities(entities.tree5(244.313, 30.625, 0));
 	addEntities(entities.tree5(267.844, 35.500, 0));
 	addEntities(entities.tree5(284.313, 29.333, 0));
@@ -3919,7 +4436,7 @@ addEntities(entities.tree4(29.969, 112.042, 0));
 addEntities(entities.tree4(43.906, 122.750, 0));
 addEntities(entities.tree4(22.031, 122.958, 0));
 addEntities(entities.tree4(15.125, 115.708, 0));
-addEntities(entities.tree4(4.281, 113.083, 0));
+addEntities(entities.tree4(4.75, 113.083, 0));
 addEntities(entities.tree4(0.406, 110.667, 0));
 addEntities(entities.tree4(2.031, 119.375, 0));
 addEntities(entities.tree4(17.063, 124.250, 0));
@@ -4699,7 +5216,8 @@ addEntities(entities.pine(85.469, 145.208, 0));
 addEntities(entities.pine(77.875, 151.042, 0));
 addEntities(entities.pine(66.969, 160.625, 0));
 addEntities(entities.pine(51.094, 159.417, 0));
-addEntities(entities.pine(41.656, 161.542, 0));
+addEntities(entities.pine(41.09375, 162.125, 0));
+addEntities(entities.pine3(41.71875, 162.875, 0));
 addEntities(entities.pine(38.156, 144.208, 0));
 addEntities(entities.pine(41.438, 133.125, 0));
 addEntities(entities.pine(79.844, 72.583, 0));

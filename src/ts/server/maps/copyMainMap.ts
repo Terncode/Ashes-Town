@@ -12,7 +12,7 @@ import {
 	pickCandy, pickCap, createDogBright, createLandmine
 } from './utils/mapUtils';
 import {
-	electrostation, antennae, farmbarn, cargo, cargoH, house3, house4, house5, house6, tent2blue, tent2brown, tent2green, tent1greenlong, tent1bluelong, tent1brownlong, tent1greenshort, tent1blueshort, tent1brownshort, placeInColumn, placeInRow, train,
+	electrostation, antennae, farmbarn, cargoOld, cargoOldH, house3, house4, house5, house6, tent2blue, tent2brown, tent2green, tent1greenlong, tent1bluelong, tent1brownlong, tent1greenshort, tent1blueshort, tent1brownshort, placeInColumn, placeInRow, train,
 } from '../mapBuildings';
 import {
 	createWhiteFence, createBarberedFence, createSign, createSignWithText, /*createAddLight,*/
@@ -1154,15 +1154,15 @@ export function createCopyMainMap(world: World): ServerMap {
 
 	map.spawns.set('testarea1', rect(25, 60, 1, 1));
 
-	cargo(61, 72, true, 1, false, 0, add);
-	cargo(61, 72, false, 1, true, 1, add);
-	cargo(67, 72, false, 2, false, 0, add);
-	cargo(67, 72, true, 2, true, 2, add);
-	cargo(73, 72, true, 3, false, 0, add);
-	cargo(73, 72, true, 3, true, 0, add);
+	cargoOld(61, 72, true, 1, false, 0, add);
+	cargoOld(61, 72, false, 1, true, 1, add);
+	cargoOld(67, 72, false, 2, false, 0, add);
+	cargoOld(67, 72, true, 2, true, 2, add);
+	cargoOld(73, 72, true, 3, false, 0, add);
+	cargoOld(73, 72, true, 3, true, 0, add);
 
-	cargoH(13, 65, false, false, add);
-	cargoH(13, 65, true, true, add);
+	cargoOldH(13, 65, false, false, add);
+	cargoOldH(13, 65, true, true, add);
 
 
 	add(entities.graffitiA1(13.5, 65));
@@ -1405,9 +1405,9 @@ export function createCopyMainMap(world: World): ServerMap {
 	//town wwwwww
 	map.spawns.set('testarea2', rect(29, 126, 1, 1));
 
-	cargo(15, 106, false, 1, false,	2, add);
-	cargoH(14.9375, 102.875, true, false, add);
-	cargo(15, 106, true, 2, true, 2, add);
+	cargoOld(15, 106, false, 1, false,	2, add);
+	cargoOldH(14.9375, 102.875, true, false, add);
+	cargoOld(15, 106, true, 2, true, 2, add);
 	add(entities.sniperWeapon(17.1875 - 0.5625, 107.875 - 0.625));
 	add(entities.sniperTaburet(15.625 - 0.5625, 106.67 - 0.625));
 	add(entities.sniperAmmobox(15.4375 - 0.5625, 107.542 - 0.625));
@@ -1421,7 +1421,7 @@ export function createCopyMainMap(world: World): ServerMap {
 	house3(46, 117, 1, false, true, true, add);
 	house4(48, 124, add);
 	house5(35, 130, add);
-	cargo(41, 120, true, 1, false, 0, add);
+	cargoOld(41, 120, true, 1, false, 0, add);
 	house6(41, 121.25, add);
 
 	add(entities.mainmapHouse7base(13, 135));
@@ -1470,7 +1470,7 @@ export function createCopyMainMap(world: World): ServerMap {
 	add(entities.mmPillar1(39.96875, 127.25));
 	add(entities.mmPillar1(39.96875, 130.75));
 
-	cargo(29.65625, 140, true, 3, false, 0, add);
+	cargoOld(29.65625, 140, true, 3, false, 0, add);
 	add(entities.tower2roofShadowless(29.34375, 140.5));
 
 

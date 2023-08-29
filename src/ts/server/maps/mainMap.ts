@@ -29,7 +29,7 @@ import * as ctrl from '../controllers';
 import { FlyingCritterController } from '../controllers';
 import { isNight, isNightTime } from '../../common/timeUtils';
 import {
-	placeInRow, partyhouse, tower, grave, woodenbridge, antennae, caveElevator, pierBridge, house2, house3, house4, house5, house6, house7, barracks, tent1brownlong, tent1blueshort, tent1greenlong, tent2blue, tent2green, tent2brown, tent3, cargo,
+	placeInRow, partyhouse, tower, grave, woodenbridge, antennae, caveElevator, pierBridge, house2, house3, house4, house5, house6, house7, barracks, tent1brownlong, tent1blueshort, tent1greenlong, tent2blue, tent2green, tent2brown, tent3, cargoOld,
 } from '../mapBuildings';
 import { spawnGhoul, spawnDeathGrip } from '../serverUtils';
 import { dogDialogueFull, createRandomDialogue, } from '../dialogues';
@@ -2095,7 +2095,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.benchSeatH3(33.375, 20.25));
 	tent2brown(50.90625, 14, add);
 	tent2green(39.0625, 21, add);
-	cargo(29.40625, 13, true, 1, false, 2, add);
+	cargoOld(29.40625, 13, true, 1, false, 2, add);
 	add(entities.crate1A(31.34375, 9.875));
 	add(entities.crate1B(31.5, 11.125));
 	add(entities.crate1ATall(31.125, 11.17));
@@ -4834,7 +4834,7 @@ export function createMainMap(world: World): ServerMap {
 	house3(86.90625, 142.917, 3, false, false, true, add);
 	add(entities.triggerLadder(87.53125, 143)).trigger = (_, client) => goToMap(world, client, 'mischouseinterior3');
 
-	cargo(96.21875, 142.25, true, 1, false, 2, add);
+	cargoOld(96.21875, 142.25, true, 1, false, 2, add);
 	add(entities.bed2Up(95.65625, 139.25));
 	add(entities.crate2A(96.71875, 139.75));
 	add(entities.mug1Tall2(96.90625, 139.75)).interact = createCoolDownGive(entities.mug1.type);
