@@ -6,144 +6,6 @@ import { lockTile } from './serverMap';
 import { AddFunction } from './maps/utils/mapUtils';
 import { sample } from 'lodash';
 
-
-export function cargoOld(x: number, y: number, red: boolean, door: number, tall: boolean, backdoor: number, add: AddFunction) {
-	if (red === true && tall === false) {
-		add(entities.cargoOldtopA(x, y));
-		add(entities.cargoOldtopseethruA(x, y));
-		add(entities.cargoOldbottomA(x, y - 3.75));
-	}
-	if (red === false && tall === false) {
-		add(entities.cargoOldtopB(x, y));
-		add(entities.cargoOldtopseethruB(x, y));
-		add(entities.cargoOldbottomB(x, y - 3.75));
-	}
-	if (red === true && tall === true) {
-		add(entities.cargoOldtopATall(x, y));
-		add(entities.cargoOldbottomATall(x, y));
-	}
-	if (red === false && tall === true) {
-		add(entities.cargoOldtopBTall(x, y));
-		add(entities.cargoOldbottomBTall(x, y));
-	}
-	//door 1 = no door, door 2 = closed doors, door 3 = open doors
-	if (door === 1 && red && !tall) {
-		add(entities.cargoOldnodoorleftA(x, y));
-		add(entities.cargoOldnodoorrightA(x, y));
-	}
-	if (door === 1 && !red && !tall) {
-		add(entities.cargoOldnodoorleftB(x, y));
-		add(entities.cargoOldnodoorrightB(x, y));
-	}
-	if (door === 2 && red && !tall) {
-		add(entities.cargoOlddoorleftA(x, y));
-		add(entities.cargoOlddoorrightA(x, y));
-	}
-	if (door === 2 && !red && !tall) {
-		add(entities.cargoOlddoorleftB(x, y));
-		add(entities.cargoOlddoorrightB(x, y));
-	}
-	if (door === 3 && red && !tall) {
-		add(entities.cargoOlddoor2leftA(x, y));
-		add(entities.cargoOlddoor2rightA(x, y));
-	}
-	if (door === 3 && !red && !tall) {
-		add(entities.cargoOlddoor2leftB(x, y));
-		add(entities.cargoOlddoor2rightB(x, y));
-	}
-	if (door === 1 && red && tall) {
-		add(entities.cargoOldnodoorleftATall(x, y));
-		add(entities.cargoOldnodoorrightATall(x, y));
-	}
-	if (door === 1 && !red && tall) {
-		add(entities.cargoOldnodoorleftBTall(x, y));
-		add(entities.cargoOldnodoorrightBTall(x, y));
-	}
-	if (door === 2 && red && tall) {
-		add(entities.cargoOlddoorleftATall(x, y));
-		add(entities.cargoOlddoorrightATall(x, y));
-	}
-	if (door === 2 && !red && tall) {
-		add(entities.cargoOlddoorleftBTall(x, y));
-		add(entities.cargoOlddoorrightBTall(x, y));
-	}
-	if (door === 3 && red && tall) {
-		add(entities.cargoOlddoor2leftATall(x, y));
-		add(entities.cargoOlddoor2rightATall(x, y));
-	}
-	if (door === 3 && !red  && tall ) {
-		add(entities.cargoOlddoor2leftBTall(x, y));
-		add(entities.cargoOlddoor2rightBTall(x, y));
-	}
-	if (red && !tall && backdoor === 2) {
-		add(entities.cargoOlddoorleftA(x, y - 3.125));
-		add(entities.cargoOlddoorrightA(x, y - 3.125));
-	}
-	if ( !red && !tall && backdoor === 2) {
-		add(entities.cargoOlddoorleftB(x, y - 3.125));
-		add(entities.cargoOlddoorrightB(x, y - 3.125));
-	}
-	if (red && !tall && backdoor === 3) {
-		add(entities.cargoOlddoor2leftA(x, y - 3.125));
-		add(entities.cargoOlddoor2rightA(x, y - 3.125));
-	}
-	if (!red && !tall && backdoor === 3) {
-		add(entities.cargoOlddoor2leftB(x, y - 3.125));
-		add(entities.cargoOlddoor2rightB(x, y - 3.125));
-	}
-	if (red && tall && backdoor === 1) {
-		add(entities.cargoOldnodoorleftA(x, y));
-		add(entities.cargoOldnodoorrightA(x, y));
-	}
-	if (!red && tall && backdoor === 1) {
-		add(entities.cargoOldnodoorleftB(x, y));
-		add(entities.cargoOldnodoorrightB(x, y));
-	}
-	if (red && tall && backdoor === 2) {
-		add(entities.cargoOlddoorleftATall(x, y - 3.125));
-		add(entities.cargoOlddoorrightATall(x, y - 3.125));
-	}
-	if (!red && tall && backdoor === 2) {
-		add(entities.cargoOlddoorleftBTall(x, y - 3.125));
-		add(entities.cargoOlddoorrightBTall(x, y - 3.125));
-	}
-	if (red && tall && backdoor === 3) {
-		add(entities.cargoOlddoor2leftATall(x, y - 3.125));
-		add(entities.cargoOlddoor2rightATall(x, y - 3.125));
-	}
-	if (!red && tall && backdoor === 3) {
-		add(entities.cargoOlddoor2leftBTall(x, y - 3.125));
-		add(entities.cargoOlddoor2rightBTall(x, y - 3.125));
-	}
-}
-
-export function cargoOldH(x: number, y: number, red: boolean, tall: boolean, add: AddFunction) {
-	if (red && !tall) {
-		add(entities.cargoOldmidleftA (x, y));
-		add(entities.cargoOldmidmidA  (x + 1.21875, y));
-		add(entities.cargoOldmidmidA  (x + 2.46875, y));
-		add(entities.cargoOldmidrightA  (x + 3.71875, y));
-	}
-	if (!red && !tall) {
-		add(entities.cargoOldmidleftB (x, y));
-		add(entities.cargoOldmidmidB  (x + 1.21875, y));
-		add(entities.cargoOldmidmidB  (x + 2.46875, y));
-		add(entities.cargoOldmidrightB  (x + 3.71875, y));
-	}
-	if (red && tall ) {
-		add(entities.cargoOldmidleftATall (x, y));
-		add(entities.cargoOldmidmidATall  (x + 1.21875, y));
-		add(entities.cargoOldmidmidATall  (x + 2.46875, y));
-		add(entities.cargoOldmidrightATall  (x + 3.71875, y));
-	}
-	if (!red && tall) {
-		add(entities.cargoOldmidleftBTall (x, y));
-		add(entities.cargoOldmidmidBTall  (x + 1.21875, y));
-		add(entities.cargoOldmidmidBTall  (x + 2.46875, y));
-		add(entities.cargoOldmidrightBTall  (x + 3.71875, y));
-	}
-}
-
 export function tent1greenlong(x: number, y: number, add: AddFunction) {
 	add(entities.tent1top1(x, y));
 	add(entities.tent1back1(x, y - 2.25));
@@ -775,26 +637,95 @@ export function tentSquare(x: number, y: number, color: 'brown' | 'green' | 'blu
 	}
 }
 
-/*export function cargoV(x: number, y: number, color: 'brown' | 'green' | 'blue', tall: boolean, open: boolean, doors: boolean, add: AddFunction) {
-	if (color === 'brown') {
-		if (!tall) {
-			add(entities.BROWN CARGO(x, y));
-			if(open) {
-				add(entities.BROWN CARGO INSIDE(x, y));
-				add(entities.BROWN CARGO INSIDE SHADOW(x, y));
-			}
-			if(doors) {
-				add(entities.BROWN CARGO DOOR LEFT(x, y));
-				add(entities.BROWN CARGO DOOR RIGHT(x, y));
-			}
-		} else {
-			add(entities.BROWN CARGO TALL(x, y));
+export function cargoV(x: number, y: number, color: 'red' | 'blue' | 'green' | 'yellow', front: 'closed' | 'half' | 'open', back: 'closed' | 'half' | 'open', add: AddFunction) {
+	if (color === 'red') {
+		add(entities.cargoVRedTopwalls(x, y));
+		add(entities.cargoVRedSidewalls(x, y));
+		add(entities.cargoVRedFloor(x, y - 8.25));
+		add(entities.cargoVRedRoof(x, y));
+		if (front === 'open') {
+			add(entities.cargoVRedDoorsFrontOpen(x, y));
+			add(entities.cargoVInnerShadow(x, y - 0.25));
+		} else if (front === 'half') {
+			add(entities.cargoVRedDoorsFrontHalf(x, y));
+			add(entities.cargoVInnerShadow(x, y - 0.25));
+		} else if (front === 'closed') {
+			add(entities.cargoVRedDoorsFrontClosed(x, y));
+		}
+		if (back === 'open') {
+			add(entities.cargoVRedDoorsBackOpen(x, y - 7.75));
+		} else if (back === 'half') {
+			add(entities.cargoVRedDoorsBackHalf(x, y - 7.75));
+		} else if (back === 'closed') {
+			add(entities.cargoVDoorsBackClosed(x, y - 7.75));
+		}
+	} else if (color === 'blue') {
+		add(entities.cargoVBlueTopwalls(x, y));
+		add(entities.cargoVBlueSidewalls(x, y));
+		add(entities.cargoVBlueFloor(x, y - 8.25));
+		add(entities.cargoVBlueRoof(x, y));
+		if (front === 'open') {
+			add(entities.cargoVBlueDoorsFrontOpen(x, y));
+			add(entities.cargoVInnerShadow(x, y - 0.25));
+		} else if (front === 'half') {
+			add(entities.cargoVBlueDoorsFrontHalf(x, y));
+			add(entities.cargoVInnerShadow(x, y - 0.25));
+		} else if (front === 'closed') {
+			add(entities.cargoVBlueDoorsFrontClosed(x, y));
+		}
+		if (back === 'open') {
+			add(entities.cargoVBlueDoorsBackOpen(x, y - 7.75));
+		} else if (back === 'half') {
+			add(entities.cargoVBlueDoorsBackHalf(x, y - 7.75));
+		} else if (back === 'closed') {
+			add(entities.cargoVDoorsBackClosed(x, y - 7.75));
+		}
+	} else if (color === 'yellow') {
+		add(entities.cargoVYellowTopwalls(x, y));
+		add(entities.cargoVYellowSidewalls(x, y));
+		add(entities.cargoVYellowFloor(x, y - 8.25));
+		add(entities.cargoVYellowRoof(x, y));
+		if (front === 'open') {
+			add(entities.cargoVYellowDoorsFrontOpen(x, y));
+			add(entities.cargoVInnerShadow(x, y - 0.25));
+		} else if (front === 'half') {
+			add(entities.cargoVYellowDoorsFrontHalf(x, y));
+			add(entities.cargoVInnerShadow(x, y - 0.25));
+		} else if (front === 'closed') {
+			add(entities.cargoVYellowDoorsFrontClosed(x, y));
+		}
+		if (back === 'open') {
+			add(entities.cargoVYellowDoorsBackOpen(x, y - 7.75));
+		} else if (back === 'half') {
+			add(entities.cargoVYellowDoorsBackHalf(x, y - 7.75));
+		} else if (back === 'closed') {
+			add(entities.cargoVDoorsBackClosed(x, y - 7.75));
 		}
 	} else if (color === 'green') {
-
+		add(entities.cargoVGreenTopwalls(x, y));
+		add(entities.cargoVGreenSidewalls(x, y));
+		add(entities.cargoVGreenFloor(x, y - 8.25));
+		add(entities.cargoVGreenRoof(x, y));
+		if (front === 'open') {
+			add(entities.cargoVGreenDoorsFrontOpen(x, y));
+			add(entities.cargoVInnerShadow(x, y - 0.25));
+		} else if (front === 'half') {
+			add(entities.cargoVGreenDoorsFrontHalf(x, y));
+			add(entities.cargoVInnerShadow(x, y - 0.25));
+		} else if (front === 'closed') {
+			add(entities.cargoVGreenDoorsFrontClosed(x, y));
+		}
+		if (back === 'open') {
+			add(entities.cargoVGreenDoorsBackOpen(x, y - 7.75));
+		} else if (back === 'half') {
+			add(entities.cargoVGreenDoorsBackHalf(x, y - 7.75));
+		} else if (back === 'closed') {
+			add(entities.cargoVDoorsBackClosed(x, y - 7.75));
+		}
+	}
 }
 
-export function cargoH(x: number, y: number, color: 'brown' | 'green' | 'blue', add: AddFunction) {
+/*export function cargoH(x: number, y: number, color: 'brown' | 'green' | 'blue', add: AddFunction) {
 	if (color === 'brown') {
 		add(entities.BROWN CARGO(x, y));
 	} else if (color === 'green') {
