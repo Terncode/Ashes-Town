@@ -29,7 +29,7 @@ import * as ctrl from '../controllers';
 import { FlyingCritterController } from '../controllers';
 import { isNight, isNightTime } from '../../common/timeUtils';
 import {
-	placeInRow, partyhouse, patrolStation, dock, tower, grave, woodenbridge, antennae, caveElevator, pierBridge, house2, house3, house4, house5, house6, house7, barracks, tent1brownlong, tent1blueshort, tent1greenlong, tent3, mill, farmbarn, farmhouse, placeInColumn, placeInRowRandom, placeInColumnRandom, electrostation, tentTriangle, tentSquare
+	placeInRow, partyhouse, patrolStation, dock, tower, grave, woodenbridge, antennae, caveElevator, pierBridge, house2, house3, house4, house5, house7, barracks, tent1brownlong, tent1blueshort, tent1greenlong, tent3, mill, farmbarn, farmhouse, placeInColumn, placeInRowRandom, placeInColumnRandom, electrostation, tentTriangle, tentSquare, cargoV
 } from '../mapBuildings';
 import { spawnGhoul, spawnDeathGrip } from '../serverUtils';
 import { dogDialogueFull, createRandomDialogue, } from '../dialogues';
@@ -693,74 +693,29 @@ export function createMainMap(world: World): ServerMap {
 	map.flags |= MapFlags.EdibleGrass | MapFlags.EditableEntitiesFire | MapFlags.EnableMelee;
 	map.tileChangeRange = 20;
 	// spawns
-
 	map.spawnArea = rect(newX + 73, newY + 33, 4, 2);
 
-	/*map.spawns.set('harbor', rect(newX + 13.25, newY + 80, 1.5, 1));
-	map.spawns.set('cave', rect(newX + 74, newY + 32.5, 2, 2));
-	map.spawns.set('house', rect(newX + 131, newY + 16.5, 2, 0.75));
-	map.spawns.set('mischouseinterior2exit', rect(newX + 146.75, newY + 140, 1, 1));
-	map.spawns.set('mischouseinterior3exit', rect(newX + 87, newY + 144, 1, 1));
-	map.spawns.set('shelter', rect(newX + 155.25, newY + 89, 2, 1));
-
-	map.spawns.set('lake', rect(newX + 134, newY + 72, 2, 1));
-	map.spawns.set('bridge', rect(newX + 107, newY + 37, 2, 2));
-	map.spawns.set('forest', rect(newX + 105, newY + 91, 3, 3));
-	map.spawns.set('graveyard', rect(newX + 146, newY + 101, 3, 3));
-	map.spawns.set('pumpkins', rect(newX + 71, newY + 125, 3, 3));
-
-	map.spawns.set('center', rect(newX + 74, newY + 74, 2, 2));
-	map.spawns.set('topleft', rect(newX + 16, newY + 19, 2, 2));
-	map.spawns.set('topright', rect(newX + 140, newY + 21, 2, 2));
-	map.spawns.set('bottomleft', rect(newX + 7, newY + 150, 4, 2));
-	map.spawns.set('bottomright', rect(newX + 154, newY + 140, 3, 3));
-
-	map.spawns.set('barrels', rect(newX + 96, newY + 26, 2, 3));
-
-	map.spawns.set('trader', rect(newX + 37, newY + 44, 2, 2));
-	map.spawns.set('village', rect(newX + 140, newY + 21, 2, 2));
-	map.spawns.set('raidcamp', rect(newX + 60, newY + 135, 3, 3));
-	map.spawns.set('park', rect(newX + 90, newY + 119, 2, 4));
-	map.spawns.set('saloon', rect(newX + 37.5, newY + 71.25, 2.75, 1));
-	map.spawns.set('base', rect(newX + 91, newY + 5, 2, 1));
-	map.spawns.set('tents', rect(newX + 119, newY + 95, 2, 1));
-	map.spawns.set('river', rect(newX + 90, newY + 146, 1, 1));
-	map.spawns.set('grip', rect(newX + 94, newY + 42, 1, 1));
-	map.spawns.set('guns', rect(104, 26, 2, 1));
-	map.spawns.set('town', rect(newX + 41, newY + 10, 5, 3));
-	map.spawns.set('junk', rect(newX + 8, newY + 152, 2, 2));
-
-	map.spawns.set('manhole1', rect(newX + 39.75, newY + 30.5, 2, 1.25));
-	map.spawns.set('manhole-top', rect(newX + 67.84375, newY + 14.5, 2, 1.25));
-	map.spawns.set('manhole-boat', rect(newX + 18.6875, newY + 91.75, 1, 0.75));
-	map.spawns.set('manhole-bottomleft', rect(newX + 30, newY + 136.5, 2, 1.25));
-	map.spawns.set('manhole-bottomright', rect(newX + 119.5, newY + 125.25, 2, 1.25));
-	map.spawns.set('manhole-topright', rect(newX + 126.875, newY + 45.5, 2, 1.25));*/
-
 	//technical
-	map.spawns.set('saloon', rect(105.5, 85.5, 3, 3));
+	map.spawns.set('saloon', rect(106, 86, 2, 1.5));
+	map.spawns.set('house', rect(237, 31, 2, 1));
+	map.spawns.set('center', rect(173, 140, 4, 4));
+	map.spawns.set('harbor', rect(81.5, 94.5, 1, 1));
+	map.spawns.set('boats', rect(74, 84, 1, 1));
+	map.spawns.set('mischouseinterior2exit', rect(343.1875, 178, 1.2, 1));
+	map.spawns.set('mischouseinterior3exit', rect(89.5, 113, 2, 1));
+
+	map.spawns.set('manhole1', rect(137.5, 80, 1, 0.5));
+	map.spawns.set('manhole-top', rect(184, 36, 1, 0.5));
+	map.spawns.set('manhole-boat', rect(71, 152, 1, 0.5));
+	map.spawns.set('manhole-bottomleft', rect(136, 222, 1, 0.5));
+	map.spawns.set('manhole-bottomright', rect(278, 219, 1, 0.5));
+	map.spawns.set('manhole-topright', rect(301, 118, 1, 0.5));
 
 	map.spawns.set('cave', rect(105.5, 85.5, 3, 3));
-	map.spawns.set('boats', rect(105.5, 85.5, 3, 3));
-	map.spawns.set('center', rect(105.5, 85.5, 3, 3));
-	map.spawns.set('house', rect(105.5, 85.5, 3, 3));
-	map.spawns.set('harbor', rect(105.5, 85.5, 3, 3));
-	map.spawns.set('mischouseinterior1exit', rect(105.5, 85.5, 3, 3));
-	map.spawns.set('mischouseinterior2exit', rect(105.5, 85.5, 3, 3));
-	map.spawns.set('mischouseinterior3exit', rect(105.5, 85.5, 3, 3));
-	map.spawns.set('saloon', rect(105.5, 85.5, 3, 3));
+	//map.spawns.set('mischouseinterior1exit', rect(105.5, 85.5, 3, 3));
+	map.spawns.set('shelter', rect(268, 0.625, 1, 0.5));
 	map.spawns.set('test', rect(105.5, 85.5, 3, 3));
-	/*cave,
-	boats,
-	test,
-	center,
-	house,
-	harbor,
-	mischouseinterior1exit,
-	mischouseinterior2exit
-	mischouseinterior3exit
-	saloon,
-	shelter*/
+
 
 	map.spawns.set('trade', rect(170, 16, 2, 2));
 	map.spawns.set('shop', rect(170, 16, 2, 2));
@@ -804,12 +759,12 @@ export function createMainMap(world: World): ServerMap {
 			point(7.000, 43.375),
 			point(74.750, 9.000),
 			point(264.000, 13.000),
-			point(303.000, 118.000),
+			point(303.000, 106.000),
 			point(192.000, 202.000),
 			point(199.000, 283.000),
 			point(264.000, 264.000),
 			point(54.000, 254.000),
-			point(5.000, 142.000)
+			point(11.000, 145.000)
 		],
 		map,
 		world,
@@ -817,6 +772,21 @@ export function createMainMap(world: World): ServerMap {
 		reSpawnTime: () => random(MINUTE * 40, MINUTE * 70),
 	});
 
+	//sihayhamo campfire blocks
+	add(entities.trigger4x4(104.500, 17.000));
+	add(entities.trigger4x4(97.000, 21.000));
+	add(entities.trigger4x4(101.000, 21.000));
+	add(entities.trigger4x4(105.000, 21.000));
+	add(entities.trigger4x4(97.000, 25.000));
+	add(entities.trigger4x4(101.000, 25.000));
+	add(entities.trigger4x4(105.000, 25.000));
+	add(entities.trigger4x4(109.000, 25.000));
+	add(entities.trigger4x4(102.000, 29.000));
+	add(entities.trigger4x4(106.000, 29.000));
+	add(entities.trigger4x4(110.000, 29.000));
+	add(entities.trigger4x4(102.000, 33.000));
+	add(entities.trigger4x4(106.000, 33.000));
+	add(entities.trigger4x4(110.000, 33.000));
 	const npcs = [
 		createNPCSihayhamo([
 			point(99.906, 26.167),
@@ -1144,21 +1114,21 @@ export function createMainMap(world: World): ServerMap {
 
 	//add(createSign(70, 61.5, 'Letter Sign', give(entities.letter.type, `Here's your letter!`), entities.sign));
 	//manholes for sewers
+
 	const tmX = 0.094;
 	const tmY = 0.292;
-
-	add(entities.triggerManhole(newX + 68.78125 + tmX, newY + 16 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-top');
-	add(entities.manhole(newX + 40.75, newY + 32));
-	add(entities.triggerManhole(newX + 40.75 + tmX, newY + 32 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance1');
-	add(entities.manhole(newX + 68.78125, newY + 16));//top
-	add(entities.manhole(newX + 19.15625, newY + 93));
-	add(entities.triggerManhole(newX + 19.15625 + tmX, newY + 93 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-left');
-	add(entities.manhole(newX + 31, newY + 138));
-	add(entities.triggerManhole(newX + 31 + tmX, newY + 138 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-bottomleft');
-	add(entities.manhole(newX + 120.5, newY + 127));
-	add(entities.triggerManhole(newX + 120.5 + tmX, newY + 127 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-bottomright');
-	add(entities.manhole(newX + 127.8125, newY + 46.75));
-	add(entities.triggerManhole(newX + 127.8125 + tmX, newY + 46.75 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-topright');
+	add(entities.manhole(138.5, 81.5));
+	add(entities.manhole(184.75, 37.75));
+	add(entities.manhole(301.84375, 120));
+	add(entities.manhole(278.5, 221));
+	add(entities.manhole(137.25, 223.75));
+	add(entities.manhole(72, 153.5));
+	add(entities.triggerManhole(138.5 + tmX, 81.5 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-1');
+	add(entities.triggerManhole(184.75 + tmX, 37.75 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-top');
+	add(entities.triggerManhole(301.84375 + tmX, 120 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-topright');
+	add(entities.triggerManhole(278.5 + tmX, 221 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-bottomright');
+	add(entities.triggerManhole(136.75 + tmX, 223.5 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-bottomleft');
+	add(entities.triggerManhole(72 + tmX, 153.5 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-boat');
 
 	//utility poles and wires
 	const utilityPoleWireDown = (x: number, y: number, addFix = false) => {
@@ -1510,38 +1480,6 @@ export function createMainMap(world: World): ServerMap {
 	addCat(newX + 66.5, newY + 71);
 
 
-	function fence1a(x: number, y: number) {
-		const af1 = 0.25; //between fences
-		const af2 = 0.21875; //fence then gap
-		add(entities.woodenfence1(x, y));
-		add(entities.woodenfencegap(x + af2, y));
-		add(entities.woodenfence2(x + af1, y));
-		add(entities.woodenfencegap(x + af1 + af2, y));
-		add(entities.woodenfence3(x + af1 * 2, y));
-		add(entities.woodenfencegap(x + af1 * 2 + af2, y));
-		add(entities.woodenfencebroken1(x + af1 * 3, y));
-		add(entities.woodenfencegap(x + af1 * 3 + af2, y));
-		add(entities.woodenfence4(x + af1 * 4, y));
-	}
-	fence1a(newX + 152.125, newY + 137.875);
-
-	house2(newX + 145.5625, newY + 138.125, add);
-	add(entities.mm2homefront(newX + 146.5625, newY + 139.125));
-	add(entities.mm2window(newX + 150.15625, newY + 138.125));
-	add(entities.mm2broke3(newX + 151.4375, newY + 138.125));
-	add(entities.mm2broke1(newX + 149.46875, newY + 138.125));
-	add(entities.triggerLadder(newX + 147.3125, newY + 139.3)).trigger = (_, client) => goToMap(world, client, 'mischouseinterior2');
-	add(entities.trashcontainer1(newX + 151.4375, newY + 139));
-
-	//goes around village
-	add(convertToKillable(createRadroach([
-		point(newX + 133.75, newY + 6.38),
-		point(newX + 131.81, newY + 5.29),
-	]), map, world, 40, entities.radroachDeath));
-
-	//houses
-
-
 	caveElevator(newX + 73.53125, newY + 27.125, false, world, add);
 	lockTiles(map, newX + 72, newY + 28, 6, 5);
 	add(entities.caveEDoor(newX + 76.40625, newY + 30.375));
@@ -1563,44 +1501,62 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.shelterEntrance(x, y));
 		lockTiles(map, x - 1, y - 1, 5, 4);
 	}
-	shelter(newX + 155.15625, newY + 90.0417);
-	add(entities.triggerManhole(newX + 156.09375, newY + 90.625)).trigger = (_, client) => goToMap(world, client, 'shelter1', 'shelter');
+	shelter(267.625, 1.5);
+	add(entities.triggerManhole(268.59375, 2.125)).trigger = (_, client) => goToMap(world, client, 'shelter1', 'shelter');
 
-	//tpfixes
-	add(entities.trigger3x1(newX + 132, newY + 16.375));
-	add(entities.trigger15x1(newX + 87.375, newY + 144));
-	add(entities.trigger15x1(newX + 147.125, newY + 140));
-	add(entities.trigger4x4(newX + 72.5, newY + 31.5));
-	add(entities.trigger1x4(newX + 76.5, newY + 31.5));
-	add(entities.trigger3x2(newX + 38.875, newY + 70.5));
-	add(entities.trigger3x3(newX + 31, newY + 135));
-	add(entities.trigger3x3(newX + 40.75, newY + 29.25));
-	add(entities.trigger3x3(newX + 68.75, newY + 13));
-	add(entities.trigger2x2(newX + 19.25, newY + 91.75));
-	add(entities.trigger3x3(newX + 120.5, newY + 124));
-	add(entities.trigger3x3(newX + 127.875, newY + 44));
-	add(entities.trigger3x2(newX + 81.25, newY + 20));
-	add(entities.trigger3x2(newX + 93, newY + 20));
-	add(entities.trigger3x2(newX + 90.75, newY + 24.5));
-	add(entities.trigger2x1(newX + 137.75, newY + 28));
-	add(entities.trigger2x2(newX + 38.5, newY + 47.5));
+	//tpfixes / campfirefixes
+	add(entities.trigger3x3(172.625, 20.000));
+	add(entities.trigger3x3(153.500, 12.000));
+	add(entities.trigger3x3(153.500, 15.000));
+	add(entities.trigger3x2(153.500, 18.000));
+	add(entities.trigger3x3(42.250, 42.000));
+	add(entities.trigger3x3(44.500, 54.000));
+	add(entities.trigger3x3(43.500, 60.875));
+	add(entities.trigger3x3(42.500, 66.125));
+	add(entities.trigger3x3(15.000, 68.000));
+	add(entities.trigger3x3(18.000, 68.000));
+	add(entities.trigger3x3(83.750, 77.000));
+	add(entities.trigger3x3(83.750, 80.000));
+	add(entities.trigger3x3(68.000, 213.000));
+	add(entities.trigger3x3(71.000, 213.000));
+	add(entities.trigger3x3(185.000, 213.000));
+	add(entities.trigger3x3(185.000, 216.000));
+	add(entities.trigger3x3(343.000, 227.375));
+	add(entities.trigger3x3(337.500, 170.000));
+	add(entities.trigger3x3(349.000, 163.000));
+	add(entities.trigger3x3(348.500, 108.000));
+	add(entities.trigger3x3(348.750, 117.000));
+	add(entities.trigger3x3(338.000, 25.000));
+	add(entities.trigger3x3(338.000, 31.000));
+	add(entities.trigger3x3(215.000, 88.250));
+	add(entities.trigger3x3(218.000, 89.000));
+	add(entities.trigger3x3(245.500, 82.000));
+	add(entities.trigger3x3(243.000, 123.000));
+	add(entities.trigger3x3(252.500, 153.000));
+	add(entities.trigger3x3(254.000, 169.000));
+	add(entities.trigger3x3(254.000, 172.000));
+	add(entities.trigger3x3(219.500, 143.000));
+	add(entities.trigger3x3(219.500, 146.000));
+	add(entities.trigger3x3(43.500, 45.000));
+	add(entities.trigger3x3(43.500, 48.000));
+	add(entities.trigger3x3(138.5, 80.5)); //sewers
+	add(entities.trigger3x3(184.75, 36.75)); //sewers
+	add(entities.trigger3x3(301.84375, 119)); //sewers
+	add(entities.trigger3x3(278.5, 220)); //sewers
+	add(entities.trigger3x3(137.25, 222.75)); //sewers
+	add(entities.trigger3x3(72, 152.5)); //sewers
+	add(entities.trigger3x3(343.78125, 176.75)); //mischouseinterior2
+	add(entities.trigger3x3(90.4375, 112)); //mischouseinterior3
+	add(entities.trigger3x3(107, 85)); //saloon
+	//add(entities.trigger3x3(wwwwwww)); //cave
+	add(entities.trigger3x3(268.625, 0)); //shelter
+	//add(entities.trigger3x3(wwwwwww)); //harbor
+	add(entities.trigger3x3(238, 30)); //house
 
-	add(entities.trigger4x4(newX + 9, newY + 4));
-	add(entities.trigger4x3(newX + 9, newY + 8));
 
 
 	//aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 	//! test
-	add(entities.trees1[0](32, 190));
-	add(entities.trees1[1](34, 190));
-	add(entities.trees1[2](36, 190));
-
-	house2(32, 180, add);
-	house3(37, 180, 1, true, true, true, add);
-	house4(42, 180, add);
-	house5(47, 180, add);
-	house6(52, 180, add);
-	house7(57, 180, add);
 	addRadiationParticle(1, 1);
 	addWoodenFence(318, 232, 5, true, false, false);
 	addWoodenFence(318, 241, 5, true, false, false);
@@ -1627,8 +1583,10 @@ export function createMainMap(world: World): ServerMap {
 	// ! river town river camp
 	woodenbridge(114, 109, add);
 	house3(90, 111.5, 2, false, true, true, add);
+	add(entities.triggerHouseDoor(90.65625, 111.625)).trigger = (_, client) => goToMap(world, client, 'mischouseinterior3');
 	house5(110, 123, add);
 	house4(121, 105, add);
+	add(entities.boards(121.4375, 105));
 	add(entities.sofa2(124.34375, 105.5));
 	tentTriangle(143, 100, 'brown', 'up', add);
 	tentTriangle(121, 123, 'blue', 'down', add);
@@ -1676,6 +1634,16 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.barrel1khakiTall(112.000, 118.542));
 
 	//! military base
+	add(entities.cargoHRed(29.3125, 39.625));
+	add(entities.cargoHGreenTall(32.6875, 39.625));
+	add(entities.cargoHBlue(35.3125, 39.5));
+	add(entities.cargoVYellow(27.84375, 23));
+	add(entities.cargoVRedTall(27.84375, 23));
+	add(entities.cargoHGreen(33.5625, 19.75));
+	add(entities.cargoHBlueTall(33.5625, 19.75));
+	cargoV(65.46875, 20.75, 'red', 'closed', 'half', add);
+
+
 	add(entities.fencemetalleft(6, 40.5));
 	add(entities.fencemetalleft(37, 48.5));
 	add(entities.fencemetalleft(46, 21.5));
@@ -1786,6 +1754,25 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.roadblock1(45.125, 67.583));
 
 	//! dock
+	add(entities.cargoHGreen(51.781, 214.000));
+	add(entities.cargoHRed(52.406, 206.625));
+	add(entities.cargoHRed(62.406, 188.458));
+	add(entities.cargoVBlue(56.094, 192.292));
+	cargoV(72.625, 171.625, 'blue', 'half', 'closed', add);
+	cargoV(60.094, 207.000, 'red', 'closed', 'half', add);
+	add(entities.cargoVGreen(48.813, 192.542));
+	cargoV(63.813, 207.375, 'yellow', 'open', 'closed', add);
+	add(entities.cargoVGreenTall(63.813, 207.375));
+	add(entities.cargoVRedTall(56.094, 192.292));
+	add(entities.cargoVGreenTall(52.813, 198.375));
+	cargoV(52.469, 194.125, 'yellow', 'closed', 'half', add);
+	add(entities.cargoHBlue(51.844, 198.375));
+	add(entities.cargoHYellow(50.938, 210.000));
+	add(entities.cargoHRed(66.84375, 167.250));
+	add(entities.cargoHGreenTall(67, 167.250));
+	add(entities.cargoHYellow(61.906, 191.625));
+	add(entities.cargoHBlue(62.375, 195.500));
+
 	add(entities.fencemetalleft(30, 176.5));
 	add(entities.fencemetalleft(30, 200.5));
 	add(entities.fencemetalleft(45, 214.5));
@@ -1850,37 +1837,99 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.buildingDockBoat1Under(17.969, 182));
 
 
-	add(entities.trashcontainer1(65.5, 171));
-	add(entities.trashcontainer1(69, 171));
-	add(entities.newContainerTent(47.625, 188.625));
+
+	add(entities.newContainerTent(46.375, 191));
 	add(entities.buildingDockCrate(42.063, 168.542));
 	add(entities.buildingDockCrate(57.094, 171.083));
 	add(entities.crate1A(49.219, 169.583));
 	add(entities.crate1A(49.813, 171.958));
 	add(entities.crate1B(48.750, 171.125));
-	add(entities.crate1B(63.125, 168.042));
-	add(entities.crate2A(62.813, 168.833));
-	add(entities.crate1B(73.656, 172.542));
-	add(entities.crate1ATall2(73.813, 172.583));
-	add(entities.crate3ASide(72.750, 172.292));
 	add(entities.crate3ATall(48.469, 172.375));
 	add(entities.crate2B(49.563, 172.792));
-	add(entities.crate1A(55.250, 199.833));
-	add(entities.crate1BTall(55.125, 200.208));
-	add(entities.crate3B(54.875, 200.375));
-	add(entities.crate3B(56.531, 195.375));
-	add(entities.crate3B(56.688, 196.042));
-	add(entities.crate3ASideTall(56.781, 196.042));
-	add(entities.crate2A(56.469, 196.792));
 	add(entities.newCan(41.250, 168.417));
-	add(entities.newTires(70.78125, 170.75));
-	add(entities.newTank(73.5, 173.084));
-	add(entities.newCan(73.9375, 173.375));
 	add(entities.newTires(40.28125, 169.208));
-	add(entities.newTires(47.750, 195.250));
-	add(entities.newTire(47.938, 196.208));
-	add(entities.newCan(47.313, 194.375));
 	add(entities.newTank(14.5, 194.958));
+
+	add(entities.pizzaSpoiledLying(73.5, 167.417));
+	add(entities.trashcontainer1(68.313, 168.750));
+	add(entities.trashcontainer1(65.031, 168.583));
+	add(entities.trashbottle2(66.813, 167.917));
+	add(entities.trashPizzaBox(72.156, 166.542));
+	add(entities.trashbottlebroken2(69.469, 169.875));
+	add(entities.sewersTrash3(66.125, 168.542));
+	add(entities.trashBychki2(66.594, 168.458));
+	add(entities.sewersTrash1(73.094, 164.667));
+	add(entities.sewersTrash3(73.063, 169.125));
+	add(entities.sewersTrash2(72.188, 163.792));
+	add(entities.trashCan10(71.813, 164.167));
+	add(entities.trashCan5(72.531, 171.000));
+	add(entities.trashBychki4(72.156, 166.583));
+	add(entities.bloodwall5(72.688, 163.875));
+	add(entities.skeleton1(72.500, 163.917));
+	add(entities.diyrevolver(72.625, 164.542));
+	add(entities.shells7(72.313, 164.958));
+	add(entities.newTires(70.219, 169.000));
+	add(entities.crate1B(73.563, 172.792));
+	add(entities.crate1ATall3(73.6875, 172.792));
+	add(entities.crate1B(62.719, 168.583));
+	add(entities.crate2A(63.031, 169.417));
+	add(entities.benchtableTaburetB(73.406, 166.417));
+	add(entities.whiskey1(73.063, 164.208));
+	add(entities.newTires(57.469, 193.375));
+	add(entities.newTire(57.813, 194.417));
+	add(entities.crate1A(51.938, 199.542));
+	add(entities.crate1B(56.094, 202.958));
+	add(entities.crate1ATall2(56.188, 203.375));
+	add(entities.crate1B(53.094, 199.792));
+	add(entities.crate1B(54.188, 199.625));
+	add(entities.crate3BSide(50.938, 199.500));
+	add(entities.crate3BSideTall(50.938, 199.542));
+	add(entities.crate2A(49.938, 199.250));
+	add(entities.crate1B(64.344, 200.833));
+	add(entities.crate1B(63.344, 203.167));
+	add(entities.crate1A(63.250, 201.083));
+	add(entities.crate1A(64.531, 203.417));
+	add(entities.crate1BTall(64.375, 201.333));
+	add(entities.crate1BTall(63.188, 201.458));
+	add(entities.crate1ATall2(63.125, 203.208));
+	add(entities.crate3BSide(64.719, 204.667));
+	add(entities.crate2A(63.781, 204.083));
+	add(entities.sewersBed2(59.000, 203.042));
+	add(entities.sewersBed4(59.031, 205.333));
+	add(entities.sewersBed5(59.750, 204.250));
+	add(entities.sewersBed7(60.406, 199.583));
+	add(entities.sewersBed6(59.250, 199.750));
+	add(entities.bloodchipper(58.813, 199.792));
+	add(entities.bloodfloor3(59.031, 203.250));
+	add(entities.bloodfloor2(59.406, 205.542));
+	add(entities.medkitGround1(60.938, 202.333));
+	add(entities.medkitGround2(60.375, 202.000));
+	add(entities.potionred(60.156, 203.000));
+	add(entities.potiongreen(60.625, 206.250));
+	add(entities.potionpurple(60.375, 206.375));
+	add(entities.syringegreen(60.688, 203.125));
+	add(entities.syringeorange(60.156, 206.000));
+	add(entities.saw(60.813, 205.583));
+	add(entities.ducttape(59.438, 205.500));
+	add(entities.ivstand2(59.188, 205.000));
+	add(entities.tvSmall(53.125, 186.958));
+	add(entities.powergenerator1(53.750, 185.500));
+	add(entities.benchMetal2(52.594, 190.042));
+	add(entities.ammobox2(53.344, 188.000));
+	add(entities.shelterCan1C(53.156, 188.250));
+	add(entities.trashCan1(51.750, 190.125));
+	add(entities.trashCan4(51.500, 187.333));
+	add(entities.sparklecola1(51.969, 190.333));
+	add(entities.bedrollopen(52.281, 190.792));
+	add(entities.table3metal(52.938, 186.792));
+	add(entities.tablefan1tall(52.875, 187.000));
+	add(entities.crateCover2(51.938, 199.542));
+	add(entities.crateCover3(54.188, 199.625));
+	add(entities.crateCover4Tall(53.625, 199.875));
+	add(entities.crate1ATall2(53.625, 199.875));
+	add(entities.radio1Tall2(51.750, 199.584));
+	add(entities.sewersTrash1(63.313, 203.542));
+	add(entities.sewersTrash3(64.188, 204.750));
 
 	add(entities.crate1A(35.063, 203.500));
 	add(entities.crate1BTall2(35.250, 203.583));
@@ -1964,13 +2013,50 @@ export function createMainMap(world: World): ServerMap {
 	farmbarn(350, 37.5, add);
 	farmbarn(336, 208.5, add);
 	mill(342, 206, add);
-	mill(352, 175.25, add);
+	mill(352, 174.5, add);
 	mill(349, 9, add);
 	mill(346.5, 74, add);
 	mill(351, 74, add);
-	house4(344, 175.5, add);
 	house7(334, 122.75, add);
 	house3(341, 121.75, 1, false, true, true, add);
+	house2(342, 176, add);
+	add(entities.mm2homefront(343, 177));
+	add(entities.mm2window(346.59375, 176));
+	add(entities.mm2broke3(347.875, 176));
+	add(entities.mm2broke1(345.90625, 176));
+	add(entities.triggerLadder(343.78125, 177.2)).trigger = (_, client) => goToMap(world, client, 'mischouseinterior2');
+	add(entities.trashcontainer1(347.4375, 177));
+	add(entities.mm2homefront(343.000, 177.000));
+	add(entities.mm2broke3(347.875, 176.000));
+	add(entities.mm2broke1(345.906, 176.000));
+	add(entities.mm2window(346.594, 176.000));
+	add(entities.trashcontainer1(347.438, 177.000));
+	add(entities.woodenfence1(348.813, 175.750));
+	add(entities.woodenfence1(349.563, 175.750));
+	add(entities.woodenfence1(350.313, 175.750));
+	add(entities.woodenfence1(351.313, 175.750));
+	add(entities.woodenfence2(350.063, 175.750));
+	add(entities.woodenfence2(351.563, 175.750));
+	add(entities.woodenfence2(349.313, 175.750));
+	add(entities.woodenfence3(351.813, 175.750));
+	add(entities.woodenfence4(350.563, 175.750));
+	add(entities.woodenfence4(349.813, 175.750));
+	add(entities.woodenfencebroken1(349.063, 175.750));
+	add(entities.woodenfencebroken1(351.063, 175.750));
+	add(entities.woodenfencebroken2(350.813, 175.750));
+	add(entities.woodenfencegap(348.78125, 175.750));
+	add(entities.woodenfencegap(349.03125, 175.750));
+	add(entities.woodenfencegap(349.28125, 175.750));
+	add(entities.woodenfencegap(349.53125, 175.750));
+	add(entities.woodenfencegap(349.78125, 175.750));
+	add(entities.woodenfencegap(350.03125, 175.750));
+	add(entities.woodenfencegap(350.28125, 175.750));
+	add(entities.woodenfencegap(350.53125, 175.750));
+	add(entities.woodenfencegap(350.78125, 175.750));
+	add(entities.woodenfencegap(351.03125, 175.750));
+	add(entities.woodenfencegap(351.28125, 175.750));
+	add(entities.woodenfencegap(351.53125, 175.750));
+	add(entities.woodenfencegap(351.78125, 175.750));
 
 	addWoodenFence(331, 0, 27, false, false, true);
 	addWoodenFence(331, 27, 5, true, false, false);
@@ -1983,7 +2069,7 @@ export function createMainMap(world: World): ServerMap {
 	addWoodenFence(331, 74, 36, false, false, true);
 	addWoodenFence(331, 110, 15, true, false, false);
 	addWoodenFence(351, 110, 1, true, false, false);
-	addWoodenFence(331, 119, 15, true, false, false);
+	addWoodenFence(331, 119, 16, true, false, false);
 	addWoodenFence(351, 119, 1, true, false, false);
 	addWoodenFence(331, 119, 46, false, true, true);
 	addWoodenFence(331, 165, 16, true, false, false);
@@ -3401,7 +3487,24 @@ manhole1
 manhole-boat
 	*/
 
-	
+	//cloverpatches, rock, bushes, stumps
+	//diagonal wood fence коллайдер
+	//мост поезда спрайт -------------------------
+	//мост поезда код-карта
+	//переделать спрайт канистры -----------------
+	//переделать спрайт баллона ------------------
+	//переделать спрайт шин ----------------------
+	//переименовать cargo/cans/tanks
+	//что-то сделать с гулями
+	//раскидать мусор
+	//здание патрульной станции ------------------
+	//rad particles
+	//спрайт электростанции ----------------------
+	//cave elevator
+	//boat wakes ---------------------------------
+	//анти-костры
+	//морковь на ферме
+	//map.spawnArea = rect
 
 
 	add(convertToKillable(createRadroach([
@@ -7397,7 +7500,7 @@ manhole-boat
 	addEntities(entities.tree8(76.313, 68.500, 0));
 	addEntities(entities.tree8(31.656, 68.583, 0));
 	addEntities(entities.tree8(28.969, 45.500, 0));
-	addEntities(entities.tree8(25.438, 19.083, 0));
+	addEntities(entities.tree8(25.28125, 19.083, 0));
 	addEntities(entities.tree8(53.844, 14.958, 0));
 	addEntities(entities.tree8(54.219, 28.250, 0));
 	addEntities(entities.tree8(72.719, 19.500, 0));
@@ -7685,6 +7788,32 @@ manhole-boat
 	add(entities.waterRock10(239.719, 127.833));
 	add(entities.waterRock8(238.906, 126.083));
 
+	// ! random
+	add(entities.fence1(50.500, 62.500));
+	add(entities.fence1(78.250, 56.500));
+	add(entities.fence3(121.28125, 18.625));
+	add(entities.fence1(111.188, 92.500));
+	add(entities.fence3(124.938, 94.500));
+	add(entities.fence2(130.219, 88.125));
+	add(entities.fence1(120.656, 108.500));
+	add(entities.fence2(94.125, 124.500));
+	add(entities.fence2(80.844, 135.000));
+	add(entities.fence3(76.250, 130.000));
+	add(entities.fence1(43.531, 99.375));
+	add(entities.fence1(44.469, 86.500));
+	add(entities.fence3(150.469, 68.000));
+	add(entities.fence2(129.625, 60.167));
+	add(entities.fence1(124.594, 60.417));
+	add(entities.fence2(189.906, 60.042));
+	add(entities.fence3(233.813, 60.167));
+	add(entities.fence1(254.250, 68.083));
+	add(entities.fence2(276.813, 60.250));
+	createLandmine(327.500, 115.000, map, add, remove);
+	createLandmine(329.000, 118.000, map, add, remove);
+	add(entities.landmineAsh(328.313, 111.250));
+	add(entities.deadChar3(331.000, 112.250));
+	add(entities.bloodfloor3(328.969, 112.000));
+
 	const entityWeapons = [
 		weapons.wpnMeleeNPCGhoulbite
 	];
@@ -7697,11 +7826,11 @@ manhole-boat
 			{ name: 'Ghoul', info: 'ICiOb12eRUVgJydrOzt0Ly89KCh2SEiDWlp5PT13FhZxQUGOQECDUFBxPz+AYU+PeE9VjTx8TUJaTwBwjmGKPTSGUTmVUUCeWkebTTiRXTuEVUlqSjOOjV2Cjl2EYWF1T09XOjqDyU6FglxWOTGOgV2Ofl2Ocl2OYF3QCMgGoAIQA1AgBBiAABijXQAT8IBAR5AUCCSgAAIBIAEsw04CATgAJ6CKSaisAOALLsMMtNwBMXHXiMFB+CEAIAmAMUckAOAyuvTT0AA=' }, //one-eyed
 			{ name: 'Ghoul', info: 'ICqmrJJZTjqmiHI9KCiPlnpyeGBvelabr3RuWVljbE+XmnmBeWxaRUWbenpka056g16gamqWnnyPooCXllm5ekqZmHgvZSd6qkBhXVGZo3iTnm+DjlyOmGuVnXuPmXt8iGVwWVldRkZHbkJwWUmSh2E28xxQbk14gkVjdC6BkRDRAIoGoCgIAMggBABgAACXQAT8IBBRpoSDkQAASwgGEEhRaKADIgBCkAhpwECuAnoIooIgQC0FJNRVaAJiuwzADgLTbjrwJICg/AUghJDEAQBwMcks0AcDPRTUAA==' } //collar+armor piece
 		],
-		spawnSafe: point(newX + 16.359375, newY + 147.8125),
-		triggerSafe: point(newX + 15.65625, newY + 135.625),
+		spawnSafe: point(1, 1),
+		triggerSafe: point(1, 1),
 		speed: 'walker',
-		automaticArea: rect(newX + 0.015625, newY + 134, 32, 26),
-		boundary: rect(newX + 0.015625, newY + 134, 34, 26), // Area where entity is alowed to moved. If target corses this area it will atempt to find next sutable target in the bounds
+		automaticArea: rect(1, 1, 1, 1),
+		boundary: rect(1, 1, 1, 1), // Area where entity is alowed to moved. If target corses this area it will atempt to find next sutable target in the bounds
 		//predefinedDespawnTriggers: [point(55, 81)], // when target walks on depsawn trigger it will despawn entity
 		//predefinedTriggers: [point(52, 84), point(55, 89), point(50, 91), point(46, 89), point(47, 84)], // manually set triggers ingores automaticArea
 		//predefinedSpawns: [point(51, 88)], // will find closest point to target and spawn entity there ignores automaticArea
@@ -7712,11 +7841,11 @@ manhole-boat
 		spawnables: [
 			{ name: 'Feral ghoul', info: 'IByIejyVZlawhmxQSDGggTrEdjpXTDFLQSlPRCkpIhJ8XDZ8bzZWNRtsSBCubjnPYw+JTU1BOCIpIxOPcB9/ZSB/QyBOQiZfUzdhJg1THwpmKRBuKw/XhKAGoAIAAUhAIAwAAS6ACf/AAOaJAJTcAAigA9ECggKYoMIA4DYBbGsd8lAI+DGIFGU+IAcADStbWr/gBwC1rWrQP8CCEl8YEAOAWrSlK2/wA4Ba1s63z+A=' }
 		],
-		spawnSafe: point(newX + 9, newY + 153),
-		triggerSafe: point(newX + 15.84375, newY + 148.375),
+		spawnSafe: point(1, 1),
+		triggerSafe: point(1, 1),
 		speed: 'sprinter',
-		automaticArea: rect(newX + 0.015625, newY + 151, 16, 9),
-		boundary: rect(newX + 0, newY + 148.375, 19.75, 11.625),
+		automaticArea: rect(1, 1, 1, 1),
+		boundary: rect(1, 1, 1, 1),
 		defaultTrigger: entities.trigger2x2,
 	};
 	const behaviourGhoul: AutoChaserBehavior = {
