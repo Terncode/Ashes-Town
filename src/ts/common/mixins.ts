@@ -142,6 +142,66 @@ function roundedColliderList(x: number, y: number, w: number, h: number, stepsCo
 	return list;
 }
 
+function transformRotate(x: number, y: number, /* anchor */ ax: number, ay: number, degrees: number) {
+	const rad = degrees * (Math.PI / 180);
+	const yy = ((y - ay) * Math.cos(rad) - (x - ax) * Math.sin(rad));
+	const xx = ((y - ay) * Math.sin(rad) + (x - ax) * Math.cos(rad));
+	return { x: xx + ax, y: yy + ay };
+}
+
+export function transformColliders(colliders: Collider[], degrees: number, ax?: number, ay?: number) {
+	const minX = Math.min(...colliders.map(c => c.x));
+	const minY = Math.min(...colliders.map(c => c.y));
+	const maxW = Math.max(...colliders.map(c => c.w));
+	const maxH = Math.max(...colliders.map(c => c.h));
+	if (ax === undefined || ay === undefined) {
+		if (ax === undefined) {
+			ax = minX + maxW / 2;
+		}
+		if (ay === undefined) {
+			ay = minY + maxH / 2;
+		}
+	}
+	const newColliders: Collider[] = [];
+
+	for (const collider of colliders) {
+		for (let x = 0; x < collider.w; x++) {
+			for (let y = 0; y < collider.h; y++) {
+				const newCords = transformRotate(collider.x + x, collider.y + y, ax!, ay!, degrees);
+
+				const xd = Math.floor((newCords.x * 10) % 10);
+				const yd = Math.floor((newCords.y * 10) % 10);
+				newColliders.push({
+					...collider,
+					x: Math.round(newCords.x),
+					y: Math.round(newCords.y),
+					w: yd > 7 && yd < 3 ? 1 : 2,
+					h: xd > 7 && xd < 3 ? 1 : 2,
+				});
+			}
+		}
+	}
+	newColliders.sort((a,b) => a.w > b.w ? 1 : -1);
+	const merge: Collider[] = [];
+	if (newColliders.length) {
+		let y = newColliders[0].y;
+		let x = newColliders[0].x;
+		let template = {...newColliders[0]};
+		for (let i = 0; i < newColliders.length; i++) {
+			if (newColliders[i].y !== y || newColliders[i].x + 1 !== x || newColliders[i].tall !== template.tall || newColliders[i].exact !== template.exact || newColliders[i].blockFlying !== template.blockFlying) {
+				merge.push(template);
+				template = {...newColliders[i]};
+				x = newColliders[i].x;
+				y = newColliders[i].y;
+			} else {
+				template.h++;
+				x = newColliders[i].x;
+			}
+		}
+	}
+	return merge;
+}
+
 export function mixColliderRect(x: number, y: number, w: number, h: number, tall = true, exact = false): MixinEntity {
 	return mixColliders(collider(x, y, w, h, tall, exact));
 }

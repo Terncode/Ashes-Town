@@ -1836,8 +1836,6 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.buildingDockBoat1(22.438, 185));
 	add(entities.buildingDockBoat1Under(17.969, 182));
 
-
-
 	add(entities.newContainerTent(46.375, 191));
 	add(entities.buildingDockCrate(42.063, 168.542));
 	add(entities.buildingDockCrate(57.094, 171.083));
@@ -7813,6 +7811,10 @@ manhole-boat
 	add(entities.landmineAsh(328.313, 111.250));
 	add(entities.deadChar3(331.000, 112.250));
 	add(entities.bloodfloor3(328.969, 112.000));
+
+	if (DEVELOPMENT) {
+		add(entities.collider45deg(321, 256));
+	}
 
 	const entityWeapons = [
 		weapons.wpnMeleeNPCGhoulbite

@@ -12,7 +12,7 @@ import {
 	taperColliderNW, skewColliderNE, ponyColliders, ponyCollidersBounds, mixTrigger, mixDraw, mixDrawShadowless, mixInteract,
 	mixPickable, mixMinimap, mixColliderRect, mixColliderRounded, mixWalkableRounded, mixWalkableRect, mixLight, mixLightSprite, mixColliders,
 	mixDrawShadow, mixAnimation, mixBobbing, mixDrawWall, mixDrawRain, mixDrawSeasonal, mixDrawWindow,
-	mixDrawDirectionSign, skewColliderNW, triangleColliderNE, triangleColliderNW, mixInteractAt, modifyCollidersToNoneFlyable, mixHardcodeChatBounds } from './mixins';
+	mixDrawDirectionSign, skewColliderNW, triangleColliderNE, triangleColliderNW, mixInteractAt, modifyCollidersToNoneFlyable, mixHardcodeChatBounds, transformColliders as rotateColliders } from './mixins';
 import { times, repeat, flatten, hasFlag, array } from './utils';
 import { withAlphaFloat } from './color';
 import { rect } from './rect';
@@ -5862,6 +5862,11 @@ export const bucketwater = doodad(n('bucketwater'), sprites.misc3_bucketwater, 6
 export const target1 = doodad(n('target1'), sprites.misc4_target1, 9, 47, 0, mixColliderRect(-19, -7, 40, 10));
 export const target2 = doodad(n('target2'), sprites.misc4_target2, 9, 47, 0, mixColliderRect(-19, -7, 40, 10));
 export const target3 = doodad(n('target3'), sprites.misc4_target3, 9, 47, 0, mixColliderRect(-19, -7, 40, 10));
+
+export const collider45deg = registerMix(n(`collider-45deg`),
+	mixColliders(...rotateColliders([collider(-15, -7, 50, 25, false, true)], 45/* degrees */     /*, x, y anchor*/))
+);
+
 
 export interface ColorVariants {
 	variants: RandomVariants[];
