@@ -555,8 +555,8 @@ export const lCharAdvanced = DefinedLocalization.define({
 	ru: 'Расширенные настройки',
 });
 export const lCharRespawn = DefinedLocalization.define({
-	default: 'always respawn inside Stable',
-	ru: 'всегда появляться в Стойле',
+	default: 'reset last position',
+	ru: 'сбрасывать последнюю позицию',
 });
 export const lCharOutlines = DefinedLocalization.define({
 	default: 'allow custom outlines',
