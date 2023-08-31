@@ -4762,7 +4762,7 @@ export const tree1 = trees1[0];
 export const tree2 = trees2[0];
 export const tree3 = trees3[0];
 
-export const [tree4] = createTree(n('tree4'), 31, 86, 0, {
+export const [tree4, [tree4Stump]] = createTree(n('tree4'), 31, 86, 0, {
 	stumpCollider: mixColliderRounded(-5, 3, 12, 8, 1, stumpsTall),
 	trunkCollider: mixColliderRounded(-5, 3, 12, 8, 1),
 	cover: rect(-20, -77, 0, 0),
@@ -4796,7 +4796,7 @@ export const [tree5, [tree5Stump]] = createTree(n('tree5'), 43, 120, 0, {
 });
 
 
-export const [tree7] = createTree(n('tree7'), 31, 86, 0, {
+export const [tree7, [tree7Stump]] = createTree(n('tree7'), 31, 86, 0, {
 	stumpCollider: mixColliderRounded(-5, 3, 12, 8, 1, stumpsTall),
 	trunkCollider: mixColliderRounded(-5, 3, 12, 8, 1),
 	cover: rect(-20, -77, 0, 0),
@@ -4812,7 +4812,7 @@ export const [tree7] = createTree(n('tree7'), 31, 86, 0, {
 		})),
 });
 
-export const [tree8] = createTree(n('tree8'), 43, 120, 0, {
+export const [tree8, [tree8Stump]] = createTree(n('tree8'), 43, 120, 0, {
 	stumpCollider: mixColliderRounded(-12, -2, 16, 8, 2, stumpsTall),
 	trunkCollider: mixColliderRounded(-21, -3, 38, 10, 6),
 	cover: rect(-30, -106, 0, 0),
@@ -4892,7 +4892,7 @@ export const pine2 = registerMix(n('pine2'),
 	}),
 	mixColliderRounded(-3, -2, 6, 4, 1));
 
-export const [pine3] = createTree(n('pine3'), 25, 68, 0, {
+export const [pine3, [pine3Stump]] = createTree(n('pine3'), 25, 68, 0, {
 	stumpCollider: mixColliderRounded(-5, -1, 12, 6, 1, stumpsTall),
 	trunkCollider: mixColliderRounded(-5, -1, 12, 6, 1),
 	crownCollider: mixColliderRounded(-14, -6, 29, 12, 4),
@@ -4908,7 +4908,7 @@ export const [pine3] = createTree(n('pine3'), 25, 68, 0, {
 	]
 });
 
-export const [pine4] = createTree(n('pine4'), 41, 104, 0, {
+export const [pine4, [pine4Stump]] = createTree(n('pine4'), 41, 104, 0, {
 	stumpCollider: mixColliderRounded(0, 0, 0, 0, 0, stumpsTall),
 	trunkCollider: mixColliderRounded(0, 10, 0, 0, 0),
 	crownCollider: mixColliderRounded(-9, -4, 18, 18, 6),
@@ -4924,7 +4924,7 @@ export const [pine4] = createTree(n('pine4'), 41, 104, 0, {
 	]
 });
 
-export const [pine5] = createTree(n('pine5'), 53, 136, 0, {
+export const [pine5, [pine5Stump]] = createTree(n('pine5'), 53, 136, 0, {
 	stumpCollider: mixColliderRounded(-6, -5, 18, 10, 4, stumpsTall),
 	trunkCollider: mixColliderRounded(-6, -5, 20, 10, 4),
 	cover: rect(-38, -95, 0, 0),
@@ -4945,7 +4945,7 @@ const xmasCrown: ColorShadow = {
 	palettes: sprites.christmastree.palettes,
 };
 
-export const [pine] = createTree(n('pine'), 75, 218, 0, {
+export const [pine, [pineStump]] = createTree(n('pine'), 75, 218, 0, {
 	stumpCollider: mixColliderRounded(0, 0, 0, 0, 0, stumpsTall),
 	trunkCollider: mixColliderRounded(0, 0, 0, 0, 0),
 	crownCollider: mixColliderRounded(-19, -8, 38, 18, 7),
@@ -8729,6 +8729,18 @@ export const cargoVRustFrontLeftTall = doodad(n('cargoVRustFrontLeftTall'), spri
 export const cargoVRustFrontRightTall = doodad(n('cargoVRustFrontRightTall'), sprites.cargo$rust_rustFrontRight, 0, 20+83, 0, mixOrder(10), mixFlags(EntityFlags.SeeThrough));
 
 export const cargoTent = doodad(n('cargoTent'), sprites.july2023_containerTent, 30, 118, 0);
+
+/*
+export const trainBridgeDiagonal1 = doodad(n('trainBridgeDiagonal1'), sprites.trainbridge_diagonal1, XXXXXX, YYYYYY, 0);
+export const trainBridgeDiagonal2 = doodad(n('trainBridgeDiagonal2'), sprites.trainbridge_diagonal2, XXXXXX, YYYYYY, 0);
+export const trainBridgeDiagonal3 = doodad(n('trainBridgeDiagonal3'), sprites.trainbridge_diagonal3, XXXXXX, YYYYYY, 0);
+export const trainBridgeDiagonal4 = doodad(n('trainBridgeDiagonal4'), sprites.trainbridge_diagonal4, XXXXXX, YYYYYY, 0);
+export const trainBridgeColumn = doodad(n('trainBridgeColumn'), sprites.trainbridge_column, XXXXXX, YYYYYY, 0);
+
+export const trainBridgeFloor = doodad(n('trainBridgeFloor'), sprites.trainbridge_floor, XXXXXX, YYYYYY, 0);
+
+export const trainBridgeX = doodad(n('trainBridgeX'), sprites.trainbridge_, XXXXXX, YYYYYY, 0);
+*/
 
 export const satellite = doodad(n('satellite'), sprites.july2023_sattelite, 11, 28, 0);
 export const tire = doodad(n('tire'), sprites.july2023_tire, 14, 27, 0);
