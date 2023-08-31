@@ -12,7 +12,7 @@ import {
 	pickCandy, pickCap, createDogBright, createLandmine
 } from './utils/mapUtils';
 import {
-	electrostation, antennae, farmbarn, house3, house4, house5, house6, tent2blue, tent2brown, tent2green, tent1greenlong, tent1bluelong, tent1brownlong, tent1greenshort, tent1blueshort, tent1brownshort, placeInColumn, placeInRow, train, cargoV,
+	electrostation, antennae, farmbarn, house3, house4, house5, house6, tent2blue, tent2brown, tent2green, tent1greenlong, tent1bluelong, tent1brownlong, tent1greenshort, tent1blueshort, tent1brownshort, placeInColumn, placeInRow, train, cargoV, cargoH,
 } from '../mapBuildings';
 import {
 	createWhiteFence, createBarberedFence, createSign, createSignWithText, /*createAddLight,*/
@@ -651,10 +651,23 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	add(entities.farmhouseKryltsoPerila(95.90625, 34));
 	add(entities.farmhouseKryltso(96.1875, 31.55));
 
-	cargoV(100, 50, 'red', 'closed', 'closed', add);
-	cargoV(106, 50, 'blue', 'half', 'half', add);
-	cargoV(112, 50, 'green', 'open', 'open', add);
-	cargoV(118, 50, 'yellow', 'half', 'closed', add);
+	cargoV(100, 50, 'yellow', false, add);
+	cargoV(106, 50, 'yellow', false, add);
+	cargoV(112, 50, 'yellow', false, add);
+	cargoV(118, 50, 'yellow', false, add);
+	cargoV(100, 50, 'red', true, add);
+	cargoV(106, 50, 'red', true, add);
+	cargoV(112, 50, 'red', true, add);
+	cargoV(118, 50, 'red', true, add);
+
+	cargoH(118, 80, 'yellow', false, add);
+	cargoH(118, 98, 'yellow', false, add);
+	cargoH(126, 80, 'yellow', false, add);
+	cargoH(126, 98, 'yellow', false, add);
+	cargoH(118, 80, 'red', true, add);
+	cargoH(118, 98, 'red', true, add);
+	cargoH(126, 90, 'red', true, add);
+	cargoH(126, 98, 'red', true, add);
 
 	farmbarn(53, 66, add);
 	electrostation(76, 15, add);

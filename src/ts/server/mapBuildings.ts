@@ -5,6 +5,7 @@ import { World, goToMap } from './world';
 import { lockTile } from './serverMap';
 import { AddFunction } from './maps/utils/mapUtils';
 import { sample } from 'lodash';
+import { random } from '../lodash';
 
 export function tent1greenlong(x: number, y: number, add: AddFunction) {
 	add(entities.tent1top1(x, y));
@@ -307,6 +308,8 @@ export function caveElevator(x: number, y: number, ins: boolean, world: World, a
 		add(entities.caveTopVert (x - 0.09375, y + 4.65));
 		add(entities.caveTopVert (x + 2.4375, y + 4.65));
 		add(entities.ladderInteractible (x + 1.25, y + 3)).trigger = (_, client) => goToMap(world, client, 'cave');
+		add(entities.caveEOutside (x + 1.3125, y + 1.25));
+		add(entities.caveEOutside2 (x + 1.3125, y + 4));
 	}
 }
 
@@ -637,7 +640,15 @@ export function tentSquare(x: number, y: number, color: 'brown' | 'green' | 'blu
 	}
 }
 
-export function cargoV(x: number, y: number, color: 'red' | 'blue' | 'green' | 'yellow', front: 'closed' | 'half' | 'open', back: 'closed' | 'half' | 'open', add: AddFunction) {
+export function cargoVOpen(x: number, y: number, color: 'red' | 'blue' | 'green' | 'yellow', front: 'closed' | 'half' | 'open', back: 'closed' | 'half' | 'open', add: AddFunction) {
+	const ran2 = random(0, 1, false);
+	const ran3 = random(0, 2, false);
+	const rust = [entities.cargoVRust1, entities.cargoVRust2, entities.cargoVRust3];
+	const rustHalf = [entities.cargoVRustFrontLeft, entities.dummy];
+	const rustClosed = [entities.cargoVRustFrontRight, entities.dummy];
+
+	add(rust[ran3](x, y));
+
 	if (color === 'red') {
 		add(entities.cargoVRedTopwalls(x, y));
 		add(entities.cargoVRedSidewalls(x, y));
@@ -647,16 +658,20 @@ export function cargoV(x: number, y: number, color: 'red' | 'blue' | 'green' | '
 			add(entities.cargoVRedDoorsFrontOpen(x, y));
 			add(entities.cargoVInnerShadow(x, y - 0.25));
 		} else if (front === 'half') {
+			add(rustHalf[ran2](x, y));
 			add(entities.cargoVRedDoorsFrontHalf(x, y));
 			add(entities.cargoVInnerShadow(x, y - 0.25));
 		} else if (front === 'closed') {
+			add(rustClosed[ran2](x, y));
 			add(entities.cargoVRedDoorsFrontClosed(x, y));
 		}
 		if (back === 'open') {
 			add(entities.cargoVRedDoorsBackOpen(x, y - 7.75));
 		} else if (back === 'half') {
+			add(rustHalf[ran2](x, y));
 			add(entities.cargoVRedDoorsBackHalf(x, y - 7.75));
 		} else if (back === 'closed') {
+			add(rustClosed[ran2](x, y));
 			add(entities.cargoVDoorsBackClosed(x, y - 7.75));
 		}
 	} else if (color === 'blue') {
@@ -668,16 +683,20 @@ export function cargoV(x: number, y: number, color: 'red' | 'blue' | 'green' | '
 			add(entities.cargoVBlueDoorsFrontOpen(x, y));
 			add(entities.cargoVInnerShadow(x, y - 0.25));
 		} else if (front === 'half') {
+			add(rustHalf[ran2](x, y));
 			add(entities.cargoVBlueDoorsFrontHalf(x, y));
 			add(entities.cargoVInnerShadow(x, y - 0.25));
 		} else if (front === 'closed') {
+			add(rustClosed[ran2](x, y));
 			add(entities.cargoVBlueDoorsFrontClosed(x, y));
 		}
 		if (back === 'open') {
 			add(entities.cargoVBlueDoorsBackOpen(x, y - 7.75));
 		} else if (back === 'half') {
+			add(rustHalf[ran2](x, y));
 			add(entities.cargoVBlueDoorsBackHalf(x, y - 7.75));
 		} else if (back === 'closed') {
+			add(rustClosed[ran2](x, y));
 			add(entities.cargoVDoorsBackClosed(x, y - 7.75));
 		}
 	} else if (color === 'yellow') {
@@ -725,15 +744,70 @@ export function cargoV(x: number, y: number, color: 'red' | 'blue' | 'green' | '
 	}
 }
 
-/*export function cargoH(x: number, y: number, color: 'brown' | 'green' | 'blue', add: AddFunction) {
-	if (color === 'brown') {
-		add(entities.BROWN CARGO(x, y));
-	} else if (color === 'green') {
+export function cargoH(x: number, y: number, color: 'red' | 'blue' | 'green' | 'yellow', tall: boolean, add: AddFunction) {
+	const ran3 = random(0, 2, false);
+	const rust = [entities.cargoHRust1, entities.cargoHRust2, entities.cargoHRust3];
+	const rustTall = [entities.cargoHRust1Tall, entities.cargoHRust2Tall, entities.cargoHRust3Tall];
+	if (tall) {
+		add(rustTall[ran3](x, y));
+		if (color === 'red') {
+			add(entities.cargoHRedTall(x, y));
+		} else if (color === 'blue') {
+			add(entities.cargoHBlueTall(x, y));
+		} else if (color === 'green') {
+			add(entities.cargoHGreenTall(x, y));
+		} else if (color === 'yellow') {
+			add(entities.cargoHYellowTall(x, y));
+		}
+	} else {
+		add(rust[ran3](x, y));
+		if (color === 'red') {
+			add(entities.cargoHRed(x, y));
+		} else if (color === 'blue') {
+			add(entities.cargoHBlue(x, y));
+		} else if (color === 'green') {
+			add(entities.cargoHGreen(x, y));
+		} else if (color === 'yellow') {
+			add(entities.cargoHYellow(x, y));
+		}
+	}
+}
 
-}*/
+export function cargoV(x: number, y: number, color: 'red' | 'blue' | 'green' | 'yellow', tall: boolean, add: AddFunction) {
+	const ran3 = random(0, 2, false);
+	const rust = [entities.cargoVRust1, entities.cargoVRust2, entities.cargoVRust3];
+	const rustTall = [entities.cargoVRust1Tall, entities.cargoVRust2Tall, entities.cargoVRust3Tall];
+	if (tall) {
+		add(entities.cargoVRustFrontLeftTall(x, y));
+		add(entities.cargoVRustFrontRightTall(x, y));
+		add(rustTall[ran3](x, y));
+		if (color === 'red') {
+			add(entities.cargoVRedTall(x, y));
+		} else if (color === 'blue') {
+			add(entities.cargoVBlueTall(x, y));
+		} else if (color === 'green') {
+			add(entities.cargoVGreenTall(x, y));
+		} else if (color === 'yellow') {
+			add(entities.cargoVYellow(x, y));
+		}
+	} else {
+		add(entities.cargoVRustFrontLeft2(x, y));
+		add(entities.cargoVRustFrontRight2(x, y));
+		add(rust[ran3](x, y));
+		if (color === 'red') {
+			add(entities.cargoVRed(x, y));
+		} else if (color === 'blue') {
+			add(entities.cargoVBlue(x, y));
+		} else if (color === 'green') {
+			add(entities.cargoVGreen(x, y));
+		} else if (color === 'yellow') {
+			add(entities.cargoVYellow(x, y));
+		}
+	}
+}
 
 export function patrolStation(x: number, y: number, add: AddFunction) {
-	add(entities.newPatrol(x, y));
+	add(entities.buildingPatrolStation(x, y));
 
 	add(entities.collider3x3nofly(x - 5.5, y - 6));
 	add(entities.collider3x3nofly(x - 2.75, y - 6));

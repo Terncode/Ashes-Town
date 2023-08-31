@@ -5863,11 +5863,6 @@ export const target1 = doodad(n('target1'), sprites.misc4_target1, 9, 47, 0, mix
 export const target2 = doodad(n('target2'), sprites.misc4_target2, 9, 47, 0, mixColliderRect(-19, -7, 40, 10));
 export const target3 = doodad(n('target3'), sprites.misc4_target3, 9, 47, 0, mixColliderRect(-19, -7, 40, 10));
 
-export const collider45deg = registerMix(n(`collider-45deg`),
-	mixColliders(...rotateColliders([collider(-15, -7, 50, 25, false, true)], 45/* degrees */     /*, x, y anchor*/))
-);
-
-
 export interface ColorVariants {
 	variants: RandomVariants[];
 }
@@ -6889,12 +6884,12 @@ export const caveEShadX = registerMix(n('caveEShadX1'), mixDrawShadow(sprites.el
 
 export const caveEOutside = registerMix(n('caveEOutside'),
 	mixDrawSeasonal({
-		summer: { sprite: sprites.elevatorcaveOutside_outside, dx: 0, dy: -6, palette: 0 },
-		autumn: { sprite: sprites.elevatorcaveOutside_outside, dx: 0, dy: -6, palette: 1 },
-		winter: { sprite: sprites.elevatorcaveOutside_outsidewinter, dx: 0, dy: -6, palette: 0 },
+		summer: { sprite: sprites.elevatorcaveOutside_outside, dx: 64, dy: -6, palette: 0 },
+		autumn: { sprite: sprites.elevatorcaveOutside_outside, dx: 64, dy: -6, palette: 1 },
+		winter: { sprite: sprites.elevatorcaveOutside_outsidewinter, dx: 64, dy: -6, palette: 0 },
 	}));
 
-export const caveEOutside2 = doodad(n('caveEOutside2'), sprites.elevatorcaveOutside_outside2, 0, 2, 0, mixOrder(2));
+export const caveEOutside2 = doodad(n('caveEOutside2'), sprites.elevatorcaveOutside_outside2, 45, 4, 0, mixOrder(2));
 
 export const tombstone3 = doodad(n('tombstone3'), sprites.tombstone_3, 10, 26, 0,
 	mixColliderRect(-17, -5, 36, 10));
@@ -7310,10 +7305,12 @@ export const test4table = doodad(n('test4table'), sprites.testing4_table, 33, 45
 export const test4table2 = doodad(n('test4table2'), sprites.testing4_table2, 17, 34, 0, mixColliderRect(-26, -19, 55, 22));
 export const test4laundry = doodad(n('test4laundry'), sprites.testing4_laundry, 13, 41, 0, mixColliderRect(-26, -19, 55, 22));
 
-export const woodenfencediagonal1 = doodad(n('woodenfencediagonal1'), sprites.wooden_fence_diagonal1, 2, 43, 0, mixOrder(1),
-	mixColliders(...skewColliderNE(-12, -20, 21, 24, cliffTall)));
-export const woodenfencediagonal2 = doodad(n('woodenfencediagonal2'), sprites.wooden_fence_diagonal2, -3, 25, 0, mixOrder(1),
-	mixColliders(...skewColliderNW(20, -11, 46, 32, cliffTall)));
+export const woodenfencediagonal1 = doodad(n('woodenfencediagonal1'), sprites.wooden_fence_diagonal1, 2, 37, 0, mixOrder(1));
+export const woodenfencediagonal2 = doodad(n('woodenfencediagonal2'), sprites.wooden_fence_diagonal2, -3, 37, 0, mixOrder(1),
+	mixColliders(
+		...taperColliderSE(-16+12, -12-24, 32, 24, cliffTall),
+		...taperColliderNW(-16+12, 12-24, 32, 24, cliffTall),
+	));
 
 export const pipebomb = collectable(n('pipebomb'), sprites.testing3_pipebomb, 0, mixPickable(28, 44));
 export const afksign = collectable(n('afksign'), sprites.testing3_afksign, 0, mixPickable(27, 71));
@@ -8589,6 +8586,7 @@ export const buildingDockRailing1 = doodad(n('buildingDockRailing1'), sprites.bu
 export const buildingDockBoat1 = doodad(n('buildingDockBoat1'), sprites.building_dock_boats_head, 45, 92, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-50, -64, 105, 71));
 export const buildingDockBoat1Under = doodad(n('buildingDockBoat1Under'), sprites.building_dock_boats_under, 0, -6, 0, mixFlags(EntityFlags.StaticY));
 export const buildingDockBoat1Rust = doodad(n('buildingDockBoat1Rust'), sprites.building_dock_boats_rust, 44, 69, 0, mixFlags(EntityFlags.StaticY), mixOrder(1));
+export const buildingDockBoatWave1 = registerMix(n('buildingDockBoatWave1'), mixAnimation(sprites.building_dock_boats_wave, WATER_FPS, 51, 0, { useGameTime: true }), mixFlags(EntityFlags.StaticY));
 
 export const tileDock1 = doodad(n('tileDock1'), sprites.building_dock2_tile1, 0, -12, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-8, -4, 48, 24, false, true));
 export const tileDock2 = doodad(n('tileDock2'), sprites.building_dock2_tile2, 0, -12, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-8, -4, 48, 24, false, true));
@@ -8640,11 +8638,6 @@ export const buildingTrainRail4 = doodad(n('buildingTrainRail4'), sprites.buildi
 export const buildingTrainRail5 = doodad(n('buildingTrainRail5'), sprites.building_train_rail_rail5, 0, 1, 0);
 export const buildingTrainRail6 = doodad(n('buildingTrainRail6'), sprites.building_train_rail_rail6, 0, 1, 0);
 
-export const newSattelite = doodad(n('newSattelite'), sprites.july2023_sattelite, 11, 28, 0);
-export const newTire = doodad(n('newTire'), sprites.july2023_tire, 14, 27, 0);
-export const newTires = doodad(n('newTires'), sprites.july2023_tires, 16, 41, 0);
-
-
 const cargoDoorClosed = mixColliderRect(-58, -16, 114, 20);
 const cargoDoorHalf = 	mixColliderRect(-2, -16, 54, 20, true, false);
 const cargoTopwalls = mixColliders(
@@ -8655,6 +8648,7 @@ const cargoSeeThroughDoors = mixCover(-48, -72, 96, 60);
 const cargoSeeThroughRoof = mixCover(-48, -258, 96, 228);
 const cargoV = mixColliderRect(-59, -202, 116, 206);
 const cargoH = mixColliderRect(-136, -87, 272, 100);
+
 export const cargoVRedFloor = doodad(n('cargoVRedFloor'), sprites.cargo_floor, 42, -6, 0);
 export const cargoVRedTopwalls = doodad(n('cargoVRedTopwalls'), sprites.cargo_topwalls, 51, 272, 0, cargoTopwalls, mixOrder(1));
 export const cargoVRedSidewalls = doodad(n('cargoVRedSidewalls'), sprites.cargo_sidewalls, 51, 75, 0, mixOrder(1));
@@ -8664,10 +8658,10 @@ export const cargoVRedDoorsFrontHalf = doodad(n('cargoVRedDoorsFrontHalf'), spri
 export const cargoVRedDoorsFrontOpen = doodad(n('cargoVRedDoorsFrontOpen'), sprites.cargo_frontOpen, 81, 81, 0, mixOrder(4));
 export const cargoVRedDoorsBackHalf = doodad(n('cargoVRedDoorsBackHalf'), sprites.cargo_backHalf, 78, 91, 0, cargoDoorHalf, mixFlags(EntityFlags.SeeThrough), cargoSeeThroughDoors);
 export const cargoVRedDoorsBackOpen = doodad(n('cargoVRedDoorsBackOpen'), sprites.cargo_backOpen, 78, 91, 0);
-export const cargoHRed = doodad(n('cargoHRed'), sprites.cargo_horizontal, 127, 154, 0, cargoH);
-export const cargoVRed = doodad(n('cargoVRed'), sprites.cargo_vertical, 51, 269, 0, cargoV);
-export const cargoHRedTall = doodad(n('cargoHRedTall'), sprites.cargo_horizontal, 127, 237, 0, mixOrder(10));
-export const cargoVRedTall = doodad(n('cargoVRedTall'), sprites.cargo_vertical, 51, 352, 0, mixOrder(10));
+export const cargoHRed = doodad(n('cargoHRed'), sprites.cargo_horizontal, 127, 154, 0, cargoH, mixFlags(EntityFlags.SeeThrough));
+export const cargoVRed = doodad(n('cargoVRed'), sprites.cargo_vertical, 51, 269, 0, cargoV, mixFlags(EntityFlags.SeeThrough));
+export const cargoHRedTall = doodad(n('cargoHRedTall'), sprites.cargo_horizontal, 127, 237, 0, mixOrder(9), mixFlags(EntityFlags.SeeThrough));
+export const cargoVRedTall = doodad(n('cargoVRedTall'), sprites.cargo_vertical, 51, 352, 0, mixOrder(9), mixFlags(EntityFlags.SeeThrough));
 
 export const cargoVBlueFloor = doodad(n('cargoVBlueFloor'), sprites.cargo_floor, 42, -6, 1);
 export const cargoVBlueTopwalls = doodad(n('cargoVBlueTopwalls'), sprites.cargo_topwalls, 51, 272, 1, cargoTopwalls, mixOrder(1));
@@ -8678,10 +8672,10 @@ export const cargoVBlueDoorsFrontHalf = doodad(n('cargoVBlueDoorsFrontHalf'), sp
 export const cargoVBlueDoorsFrontOpen = doodad(n('cargoVBlueDoorsFrontOpen'), sprites.cargo_frontOpen, 81, 81, 1, mixOrder(4));
 export const cargoVBlueDoorsBackHalf = doodad(n('cargoVBlueDoorsBackHalf'), sprites.cargo_backHalf, 78, 91, 1, cargoDoorHalf, mixFlags(EntityFlags.SeeThrough), cargoSeeThroughDoors);
 export const cargoVBlueDoorsBackOpen = doodad(n('cargoVBlueDoorsBackOpen'), sprites.cargo_backOpen, 78, 91, 1);
-export const cargoHBlue = doodad(n('cargoHBlue'), sprites.cargo_horizontal, 127, 154, 1, cargoH);
-export const cargoVBlue = doodad(n('cargoVBlue'), sprites.cargo_vertical, 51, 269, 1, cargoV);
-export const cargoHBlueTall = doodad(n('cargoHBlueTall'), sprites.cargo_horizontal, 127, 237, 1, mixOrder(10));
-export const cargoVBlueTall = doodad(n('cargoVBlueTall'), sprites.cargo_vertical, 51, 352, 1, mixOrder(10));
+export const cargoHBlue = doodad(n('cargoHBlue'), sprites.cargo_horizontal, 127, 154, 1, cargoH, mixFlags(EntityFlags.SeeThrough));
+export const cargoVBlue = doodad(n('cargoVBlue'), sprites.cargo_vertical, 51, 269, 1, cargoV, mixFlags(EntityFlags.SeeThrough));
+export const cargoHBlueTall = doodad(n('cargoHBlueTall'), sprites.cargo_horizontal, 127, 237, 1, mixOrder(9), mixFlags(EntityFlags.SeeThrough));
+export const cargoVBlueTall = doodad(n('cargoVBlueTall'), sprites.cargo_vertical, 51, 352, 1, mixOrder(9), mixFlags(EntityFlags.SeeThrough));
 
 export const cargoVYellowFloor = doodad(n('cargoVYellowFloor'), sprites.cargo_floor, 42, -6, 2);
 export const cargoVYellowTopwalls = doodad(n('cargoVYellowTopwalls'), sprites.cargo_topwalls, 51, 272, 2, cargoTopwalls, mixOrder(1));
@@ -8692,10 +8686,10 @@ export const cargoVYellowDoorsFrontHalf = doodad(n('cargoVYellowDoorsFrontHalf')
 export const cargoVYellowDoorsFrontOpen = doodad(n('cargoVYellowDoorsFrontOpen'), sprites.cargo_frontOpen, 81, 81, 2, mixOrder(4));
 export const cargoVYellowDoorsBackHalf = doodad(n('cargoVYellowDoorsBackHalf'), sprites.cargo_backHalf, 78, 91, 2, cargoDoorHalf, mixFlags(EntityFlags.SeeThrough), cargoSeeThroughDoors);
 export const cargoVYellowDoorsBackOpen = doodad(n('cargoVYellowDoorsBackOpen'), sprites.cargo_backOpen, 78, 91, 2);
-export const cargoHYellow = doodad(n('cargoHYellow'), sprites.cargo_horizontal, 127, 154, 2, cargoH);
-export const cargoVYellow = doodad(n('cargoVYellow'), sprites.cargo_vertical, 51, 269, 2, cargoV);
-export const cargoHYellowTall = doodad(n('cargoHYellowTall'), sprites.cargo_horizontal, 127, 237, 2, mixOrder(10));
-export const cargoVYellowTall = doodad(n('cargoVYellowTall'), sprites.cargo_vertical, 51, 352, 2, mixOrder(10));
+export const cargoHYellow = doodad(n('cargoHYellow'), sprites.cargo_horizontal, 127, 154, 2, cargoH, mixFlags(EntityFlags.SeeThrough));
+export const cargoVYellow = doodad(n('cargoVYellow'), sprites.cargo_vertical, 51, 269, 2, cargoV, mixFlags(EntityFlags.SeeThrough));
+export const cargoHYellowTall = doodad(n('cargoHYellowTall'), sprites.cargo_horizontal, 127, 237, 2, mixOrder(9), mixFlags(EntityFlags.SeeThrough));
+export const cargoVYellowTall = doodad(n('cargoVYellowTall'), sprites.cargo_vertical, 51, 352, 2, mixOrder(9), mixFlags(EntityFlags.SeeThrough));
 
 export const cargoVGreenFloor = doodad(n('cargoVGreenFloor'), sprites.cargo_floor, 42, -6, 3);
 export const cargoVGreenTopwalls = doodad(n('cargoVGreenTopwalls'), sprites.cargo_topwalls, 51, 272, 3, cargoTopwalls, mixOrder(1));
@@ -8706,33 +8700,57 @@ export const cargoVGreenDoorsFrontHalf = doodad(n('cargoVGreenDoorsFrontHalf'), 
 export const cargoVGreenDoorsFrontOpen = doodad(n('cargoVGreenDoorsFrontOpen'), sprites.cargo_frontOpen, 81, 81, 3, mixOrder(4));
 export const cargoVGreenDoorsBackHalf = doodad(n('cargoVGreenDoorsBackHalf'), sprites.cargo_backHalf, 78, 91, 3, cargoDoorHalf, mixFlags(EntityFlags.SeeThrough), cargoSeeThroughDoors);
 export const cargoVGreenDoorsBackOpen = doodad(n('cargoVGreenDoorsBackOpen'), sprites.cargo_backOpen, 78, 91, 3);
-export const cargoHGreen = doodad(n('cargoHGreen'), sprites.cargo_horizontal, 127, 154, 3, cargoH);
-export const cargoVGreen = doodad(n('cargoVGreen'), sprites.cargo_vertical, 51, 269, 3, cargoV);
-export const cargoHGreenTall = doodad(n('cargoHGreenTall'), sprites.cargo_horizontal, 127, 237, 3, mixOrder(10));
-export const cargoVGreenTall = doodad(n('cargoVGreenTall'), sprites.cargo_vertical, 51, 352, 3, mixOrder(10));
+export const cargoHGreen = doodad(n('cargoHGreen'), sprites.cargo_horizontal, 127, 154, 3, cargoH, mixFlags(EntityFlags.SeeThrough));
+export const cargoVGreen = doodad(n('cargoVGreen'), sprites.cargo_vertical, 51, 269, 3, cargoV, mixFlags(EntityFlags.SeeThrough));
+export const cargoHGreenTall = doodad(n('cargoHGreenTall'), sprites.cargo_horizontal, 127, 237, 3, mixOrder(9), mixFlags(EntityFlags.SeeThrough));
+export const cargoVGreenTall = doodad(n('cargoVGreenTall'), sprites.cargo_vertical, 51, 352, 3, mixOrder(9), mixFlags(EntityFlags.SeeThrough));
 
 export const cargoVDoorsBackClosed = doodad(n('cargoVDoorsBackClosed'), sprites.cargo_backClosed, 42, 74, 0, cargoDoorClosed, mixFlags(EntityFlags.SeeThrough), cargoSeeThroughDoors);
 export const cargoVInnerShadow = registerMix(n('cargoVInnerShadow'), mixDrawShadow(sprites.cargo_innershadow, 42, 72), mixOrder(2));
 
-export const newContainerTent = doodad(n('newContainerTent'), sprites.july2023_containerTent, 30, 118, 0);
-export const newCan = doodad(n('newCan'), sprites.july2023_can, 8, 24, 0);
-export const newTank = doodad(n('newTank'), sprites.july2023_tank, 6, 36, 0);
+export const cargoHRust1 = doodad(n('cargoHRust1'), sprites.cargo$rust_rustHorizontal1, 125, 152, 0, mixOrder(5), mixFlags(EntityFlags.SeeThrough));
+export const cargoHRust2 = doodad(n('cargoHRust2'), sprites.cargo$rust_rustHorizontal2, 122, 152, 0, mixOrder(5), mixFlags(EntityFlags.SeeThrough));
+export const cargoHRust3 = doodad(n('cargoHRust3'), sprites.cargo$rust_rustHorizontal3, 105, 152, 0, mixOrder(5), mixFlags(EntityFlags.SeeThrough));
+export const cargoVRust1 = doodad(n('cargoVRust1'), sprites.cargo$rust_rustVertical1, -3, 194, 0, mixOrder(5), mixFlags(EntityFlags.SeeThrough));
+export const cargoVRust2 = doodad(n('cargoVRust2'), sprites.cargo$rust_rustVertical2, 49, 140, 0, mixOrder(5), mixFlags(EntityFlags.SeeThrough));
+export const cargoVRust3 = doodad(n('cargoVRust3'), sprites.cargo$rust_rustVertical3, -9, 103, 0, mixOrder(5), mixFlags(EntityFlags.SeeThrough));
+export const cargoVRustFrontLeft = doodad(n('cargoVRustFrontLeft'), sprites.cargo$rust_rustFrontLeft, 45, 82, 0, mixOrder(5), mixFlags(EntityFlags.SeeThrough));
+export const cargoVRustFrontRight = doodad(n('cargoVRustFrontRight'), sprites.cargo$rust_rustFrontRight, 0, 23, 0, mixOrder(5), mixFlags(EntityFlags.SeeThrough));
+export const cargoVRustFrontLeft2 = doodad(n('cargoVRustFrontLeft2'), sprites.cargo$rust_rustFrontLeft, 45, 79, 0, mixOrder(5), mixFlags(EntityFlags.SeeThrough));
+export const cargoVRustFrontRight2 = doodad(n('cargoVRustFrontRight2'), sprites.cargo$rust_rustFrontRight, 0, 20, 0, mixOrder(5), mixFlags(EntityFlags.SeeThrough));
 
-export const newPatrol = doodad(n('newPatrol'), sprites.building_patrol_patrol, 152, 207, 0);
+export const cargoHRust1Tall = doodad(n('cargoHRust1Tall'), sprites.cargo$rust_rustHorizontal1, 125, 152+83, 0, mixOrder(10), mixFlags(EntityFlags.SeeThrough));
+export const cargoHRust2Tall = doodad(n('cargoHRust2Tall'), sprites.cargo$rust_rustHorizontal2, 122, 152+83, 0, mixOrder(10), mixFlags(EntityFlags.SeeThrough));
+export const cargoHRust3Tall = doodad(n('cargoHRust3Tall'), sprites.cargo$rust_rustHorizontal3, 105, 152+83, 0, mixOrder(10), mixFlags(EntityFlags.SeeThrough));
+export const cargoVRust1Tall = doodad(n('cargoVRust1Tall'), sprites.cargo$rust_rustVertical1, -3, 194+83, 0, mixOrder(10), mixFlags(EntityFlags.SeeThrough));
+export const cargoVRust2Tall = doodad(n('cargoVRust2Tall'), sprites.cargo$rust_rustVertical2, 49, 140+83, 0, mixOrder(10), mixFlags(EntityFlags.SeeThrough));
+export const cargoVRust3Tall = doodad(n('cargoVRust3Tall'), sprites.cargo$rust_rustVertical3, -9, 103+83, 0, mixOrder(10), mixFlags(EntityFlags.SeeThrough));
+export const cargoVRustFrontLeftTall = doodad(n('cargoVRustFrontLeftTall'), sprites.cargo$rust_rustFrontLeft, 45, 79+83, 0, mixOrder(10), mixFlags(EntityFlags.SeeThrough));
+export const cargoVRustFrontRightTall = doodad(n('cargoVRustFrontRightTall'), sprites.cargo$rust_rustFrontRight, 0, 20+83, 0, mixOrder(10), mixFlags(EntityFlags.SeeThrough));
+
+export const cargoTent = doodad(n('cargoTent'), sprites.july2023_containerTent, 30, 118, 0);
+
+export const satellite = doodad(n('satellite'), sprites.july2023_sattelite, 11, 28, 0);
+export const tire = doodad(n('tire'), sprites.july2023_tire, 14, 27, 0);
+export const tirePile = doodad(n('tirePile'), sprites.july2023_tires, 16, 41, 0);
+export const gascan = doodad(n('gascan'), sprites.july2023_can, 8, 24, 0);
+export const gastank = doodad(n('gastank'), sprites.july2023_tank, 6, 36, 0);
+
+export const buildingPatrolStation = doodad(n('buildingPatrolStation'), sprites.building_patrol_patrol, 152, 207, 0);
 
 
 
 
-export const coltest1 = registerMix(n('coltest1'),
-	mixColliders( ...taperColliderNE(0, 0, 32, 24)));
 
-export const coltest2 = registerMix(n('coltest2'),
-	mixColliders( ...triangleColliderNE(0, 0, 32, 24)));
-
-//export const coltest3 = registerMix(n('coltest3'), mixColliders( ...angledCollider(0, 0, 32, 24, 45)));
-
-
-
+export const collider45deg = registerMix(n(`collider-45deg`),
+	mixColliders(...rotateColliders([collider(-15, -7, 50, 25, false, true)], 45/* degrees */     /*, x, y anchor*/))
+);
+export const coltest1 = registerMix(n('coltest2'),
+	mixColliders(
+		...taperColliderSE(-16, -12, 32, 24, cliffTall),
+		//collider(-19, 22, 35, 24 * 2 + 7, cliffTall),
+		...taperColliderNW(-16, 12, 32, 24, cliffTall),
+	));
 
 // =================================================================================
 // Leave this code always at the bottom of this file
