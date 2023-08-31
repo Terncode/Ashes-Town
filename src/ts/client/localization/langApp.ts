@@ -807,8 +807,8 @@ export const lPreviewOptions = DefinedLocalization.define({
 });
 
 export const lRenderHold = DefinedLocalization.define({
-	default: 'Render held item',
-	ru: 'Показывать удерживаемый предмет',
+	default: 'show held item',
+	ru: 'показывать удерживаемый предмет',
 });
 
 export const lSecondShort = DefinedLocalization.define({
