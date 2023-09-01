@@ -2024,6 +2024,25 @@ export function createCopyMainMap(world: World): ServerMap {
 
 	add(entities.meter(86.1875, 20.125));
 
+
+
+	add(entities.gastankSmall(101, 97));
+	add(entities.gastank2Tall(103, 97));
+	add(entities.gastank3Big(105, 97));
+
+	add(entities.gascan2Left(101, 100));
+	add(entities.gascanLeftAngle(102, 100));
+	add(entities.gascan2LeftLong(103, 100));
+	add(entities.gascanLeftLongAngle(104, 100));
+	add(entities.gascan2Right(105, 100));
+	add(entities.gascanRightLong(106, 100));
+	add(entities.gascan2RightAngle(107, 100));
+	add(entities.gascan2RightLongAngle(108, 100));
+	add(entities.gascanUp(109, 100));
+	add(entities.gascanUpLong(110, 100));
+	add(entities.gascan2Down(111, 100));
+	add(entities.gascanDownLong(112, 100));
+
 	if (DEVELOPMENT) {
 		const from = point(86, 113);
 		const to = point(77, 99);

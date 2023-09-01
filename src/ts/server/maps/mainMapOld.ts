@@ -2315,7 +2315,7 @@ export function createMainMapOld(world: World): ServerMap {
 	if (BETA) {
 		add(entities.collider3x1nofly(45.28125, 64.75));
 		add(entities.collider2x1nofly(47.46875, 64.75));
-		caveElevator(46, 64, false, world, add);
+		caveElevator(46, 64, false, world, map, add);
 		add(entities.testmap(47.34375, 68.75));
 		add(entities.ladderInteractible(47.25, 67.125)).trigger = (_, client) => goToMap(world, client, 'secondmap');
 		map.spawns.set('test', rect(47, 70, 2.75, 1));
@@ -5010,7 +5010,7 @@ export function createMainMapOld(world: World): ServerMap {
 	add(entities.whiskey1(98.719, 140.875));
 	add(entities.trashbottlebroken2(92.906, 114.625));
 
-	caveElevator(73.53125, 27.125, false, world, add);
+	caveElevator(73.53125, 27.125, false, world, map, add);
 	lockTiles(map, 72, 28, 6, 5);
 	add(entities.caveEDoor(76.40625, 30.375));
 

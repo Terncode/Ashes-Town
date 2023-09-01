@@ -2,7 +2,7 @@ import * as entities from '../common/entities';
 import { ServerEntity, ServerMap } from './serverInterfaces';
 import { CreateEntityMethod } from '../common/interfaces';
 import { World, goToMap } from './world';
-import { lockTile } from './serverMap';
+import { lockTile, lockTiles } from './serverMap';
 import { AddFunction } from './maps/utils/mapUtils';
 import { sample } from 'lodash';
 import { random } from '../lodash';
@@ -264,7 +264,7 @@ export function pierBridge(x: number, y: number, pier: boolean, boat: boolean, a
 	}
 }
 
-export function caveElevator(x: number, y: number, ins: boolean, world: World, add: AddFunction) {
+export function caveElevator(x: number, y: number, ins: boolean, world: World, map:ServerMap, add:AddFunction) {
 	add(entities.caveEPlanks1 (x, y + 1));
 	add(entities.caveEPlanks2 (x, y + 3.725));
 	add(entities.caveEDoorRight (x + 2.34375, y + 3.84));
@@ -310,6 +310,8 @@ export function caveElevator(x: number, y: number, ins: boolean, world: World, a
 		add(entities.ladderInteractible (x + 1.25, y + 3)).trigger = (_, client) => goToMap(world, client, 'cave');
 		add(entities.caveEOutside (x + 1.3125, y + 1.25));
 		add(entities.caveEOutside2 (x + 1.3125, y + 4));
+
+		lockTiles(map, x - 1, y + 1, 5, 5);
 	}
 }
 

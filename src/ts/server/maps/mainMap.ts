@@ -708,10 +708,9 @@ export function createMainMap(world: World): ServerMap {
 	map.spawns.set('manhole-bottomleft', rect(136, 222, 1, 0.5));
 	map.spawns.set('manhole-bottomright', rect(278, 219, 1, 0.5));
 	map.spawns.set('manhole-topright', rect(301.5, 118, 1, 0.5));
-
+	map.spawns.set('test', rect(100, 90, 3, 1));
 
 	//map.spawns.set('mischouseinterior1exit', rect(105.5, 85.5, 3, 3));
-	map.spawns.set('test', rect(100, 90, 3, 1));
 
 
 	map.spawns.set('trade', rect(170, 16, 2, 2));
@@ -982,14 +981,15 @@ export function createMainMap(world: World): ServerMap {
 		addRadiationParticle(x + 0.938 + rand, y + rand);
 	};
 
-	let TESTMAPELEVATOR = false;
-	if (BETA && TESTMAPELEVATOR) {
-		add(entities.collider3x1nofly(113.28125, 79.75));
-		add(entities.collider2x1nofly(115.46875, 79.75));
-		caveElevator(114, 79, false, world, add);
-		add(entities.testmap(115.34375, 83.75));
-		add(entities.ladderInteractible(115.25, 82.125)).trigger = (_, client) => goToMap(world, client, 'secondmap');
-		map.spawns.set('test', rect(115, 85, 2.75, 1));
+	//let TESTMAPELEVATOR = false;
+	//if (BETA && TESTMAPELEVATOR) {
+	if (BETA) {
+		add(entities.collider3x1nofly(113.28125, 79.75 + 16));
+		add(entities.collider2x1nofly(115.46875, 79.75 + 16));
+		caveElevator(114, 79 + 16, false, world, map, add);
+		add(entities.testmap(115.34375, 83.75 + 16));
+		add(entities.ladderInteractible(115.25, 82.125 + 16)).trigger = (_, client) => goToMap(world, client, 'secondmap');
+		map.spawns.set('test', rect(115, 85 + 16, 2.75, 1));
 	}
 
 	const qs1 = 39.4375;
@@ -1440,7 +1440,7 @@ export function createMainMap(world: World): ServerMap {
 	}, world, map, (_delta, time) => isNight(time));
 
 	// ! cave
-	caveElevator(14, 56.75, false, world, add);
+	caveElevator(14, 56.75, false, world, map, add);
 	lockTiles(map, newX + 72, newY + 28, 6, 5);
 	add(entities.caveEDoor(16.3125, 61.125));
 	add(entities.fencemetalstick(12.000, 60.375));
@@ -7895,14 +7895,14 @@ export function createMainMap(world: World): ServerMap {
 	//мост поезда спрайт -------------------------
 	//мост поезда код
 	//мост поезда карта
-	//переделать спрайт канистры -----------------
-	//переделать спрайт баллона ------------------
-	//переделать спрайт шин ----------------------
+	//поставить танки канистры тело
 	//раскидать мусор
 	//отверстия пуль на контейнеры ---------------
 	//здание патрульной станции ------------------
 	//спрайт электростанции ----------------------
 	//radstorm errors
+	//outside map objects
+	//cave elevator lock tiles
 
 /*OR Error: Missing region at 136 71.35500000000013
     at addEntity (worldMap.ts:118:1)

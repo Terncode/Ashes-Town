@@ -1348,7 +1348,7 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.collider1x1NEnofly(28.1875, 24.375));
 	add(entities.collider4x1nofly(29.1875, 24.5));
 
-	caveElevator(33.75, 22 - 0.875, true, world, add);
+	caveElevator(33.75, 22 - 0.875, true, world, map, add);
 
 	add(entities.signExitBroken(36.84375, 25.5));
 
