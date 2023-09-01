@@ -1,15 +1,21 @@
 import { Component, ElementRef, NgZone, OnInit, ViewChild } from '@angular/core';
-import { debounce, uniq } from 'lodash';
+import { debounce, noop, uniq } from 'lodash';
 import { faEdit, faCog, faDrawPolygon, faTrash, emptyIcon, faCheck, faBezierCurve, faStar, faTimes, faSmog, faLightbulb, faSync } from '../../../client/icons';
 import { PonyTownGame, engines } from '../../../client/game';
 import { StorageService } from '../../services/storageService';
 import { Model } from '../../services/model';
 import { getAlpha, withAlpha, colorToHexRGB, parseColor } from '../../../common/color';
 import { BLACK } from '../../../common/colors';
-import { Entity, Engine, EngineInfo, DebugFlags, tileTypeNames, EntityTypeName, Action } from '../../../common/interfaces';
+import { Entity, Engine, EngineInfo, DebugFlags, tileTypeNames, EntityTypeName, Action, WorldMapFileData, ChatType } from '../../../common/interfaces';
 import { Point } from '../../../tools/types';
 import { placeEntitiesTool } from '../../../common/entities';
 import { includes, pushUniq, removeItem } from '../../../common/utils';
+import * as moment from 'moment';
+import { BsModalService } from 'ngx-bootstrap/modal';
+import { customPrompt } from '../../../client/popups/prompt';
+import { customConfirm } from '../../../client/popups/confirm';
+import { isAdmin } from '../../../common/accountUtils';
+import { SECOND } from '../../../common/constants';
 
 @Component({
 	selector: 'editor-box',
@@ -27,6 +33,7 @@ export class EditorBox implements OnInit {
 	readonly deleteIcon = faTrash;
 	readonly clearIcon = faTimes;
 	readonly checkIcon = faCheck;
+	readonly syncIcon = faSync;
 	readonly emptyIcon = emptyIcon;
 	readonly clientEntitiesIcon = faSmog;
 	readonly lightIcon = faLightbulb;
@@ -34,12 +41,14 @@ export class EditorBox implements OnInit {
 	readonly wayPointLiveRefresh = faSync;
 	readonly tiles = ['---', ...tileTypeNames];
 	readonly engines = engines;
-	editorEntities: EntityTypeName[] = [];
 	private entitySearcher = '';
 	readonly showFields: (keyof DebugFlags)[] = ['id', 'bounds', 'collider', 'cover', 'interact', 'trigger'];
 	readonly editorDisplayWidth = 128;
 	private showEditor = false;
 	private filteredEntities: EntityTypeName[] = [];
+	worldMaps: WorldMapFileData[] = [];
+	editorCache: WorldMapFileData[] = [];
+	editorEntities: EntityTypeName[] = [];
 	liveWayPointsTimeout?: NodeJS.Timeout;
 	showFav = false;
 	showEntitiesBar = false;
@@ -48,6 +57,7 @@ export class EditorBox implements OnInit {
 		private game: PonyTownGame,
 		private storage: StorageService,
 		private zone: NgZone,
+		private modalService: BsModalService
 	) {
 		this.game.editor.type = this.storage.getItem('editor-entity-type') || '';
 		this.entitySearcher = this.storage.getItem('editor-entity-searcher') || '';
@@ -455,5 +465,78 @@ export class EditorBox implements OnInit {
 			return { start, end };
 		}
 		return { start: 0, end: 0 };
+	}
+	getDate(date: Date) {
+		return moment(date).fromNow();
+	}
+	refreshMaps(force: boolean) {
+		if (BETA) {
+			if (!this.worldMaps.length || force) {
+				this.model.getWorldMaps().then(worldMaps => {
+					this.worldMaps = worldMaps;
+					this.worldMaps.sort((a, b) => new Date(a.date) < new Date(b.date) ? 1 : -1);
+				}).catch(noop);
+			}
+		}
+	}
+	async clearMap() {
+		if (BETA) {
+			if (await customConfirm(this.modalService, `Are you sure you clear the map?\nUnsaved changes won't be saved!`)) {
+				this.game.send(s => s.say(0, `/admin.clearmap`, ChatType.Say));
+			}
+		}
+	}
+	async saveMap() {
+		if (BETA) {
+			const fileName = await customPrompt(this.modalService, 'File name');
+			if (fileName) {
+				this.game.send(s => s.say(0, `/admin.savemap ${fileName}`, ChatType.Say));
+				setTimeout(() => this.refreshMaps(true), SECOND);
+			}
+		}
+	}
+	async loadMap(map: WorldMapFileData) {
+		if (BETA) {
+			if (await customConfirm(this.modalService, `Are you sure you want to load "${map.fileName}"`)) {
+				this.game.send(s => s.say(0, `/admin.loadmap ${map.fileName}`, ChatType.Say));
+			}
+		}
+	}
+	refreshEditorCache(force: boolean) {
+		if (BETA) {
+			if (!this.editorCache.length || force) {
+				this.model.getCacheMaps().then(editorCache => {
+					this.editorCache = editorCache;
+					this.editorCache.sort((a, b) => new Date(a.date) < new Date(b.date) ? 1 : -1);
+				}).catch(noop);
+			}
+		}
+	}
+	async clearEditorCache() {
+		if (BETA) {
+			if (await customConfirm(this.modalService, `Are you sure you clear editor cache?\nUnsaved changes won't be saved!`)) {
+				this.game.send(s => s.say(0, `/admin.cleareditorcache`, ChatType.Say));
+			}
+		}
+	}
+	get canLoadMaps() {
+		return this.model.account && isAdmin(this.model.account);
+	}
+	async saveEditorCache() {
+		if (BETA) {
+			const fileName = await customPrompt(this.modalService, 'File name');
+			if (fileName) {
+				this.game.send(s => s.say(0, `/admin.saveeditorcache ${fileName}`, ChatType.Say));
+				setTimeout(() => this.refreshEditorCache(true), SECOND);
+			}
+		}
+	}
+
+	async loadEditorCache(map: WorldMapFileData) {
+		if (BETA) {
+			if (await customConfirm(this.modalService, `Are you sure you want to load "${map.fileName}"`)) {
+				this.game.send(s => s.say(0, `/admin.loadeditorcache ${map.fileName} --clear`, ChatType.Say));
+			}
+		}
 	}
 }

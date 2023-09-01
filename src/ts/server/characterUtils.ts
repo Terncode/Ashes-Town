@@ -1,5 +1,7 @@
 import { repeat } from 'lodash';
 import { toByteArray } from 'base64-js';
+import { PonyOptions, EntityState, UpdateFlags, PonyInfoNumber } from '../common/interfaces';
+import { ICharacter, IAccount, Character, queryCharacter, findAuth } from './db';
 import { isForbiddenName } from '../common/security';
 import { supporterData } from '../common/adminUtils';
 import { CharacterFlags, CharacterState, ServerConfig, CharacterStateFlags } from '../common/adminInterfaces';
@@ -17,10 +19,8 @@ import { saySystem } from './chat';
 import { isPonyFlying, isDrunk, isDrunkSittingState, isDrunkStandingState, setPonyState, canPonyMagic, canPonyFly, canExtendWingsOnGround } from '../common/entityUtils';
 import { createCharacterState, updateClientCharacter, setDrunkAndState, addMintAltEffect, getHoldItemName } from './playerUtils';
 import { encodeExpression } from '../common/encoders/expressionEncoder';
-import { EntityState, PonyOptions, UpdateFlags, PonyInfoNumber } from '../common/interfaces';
-import { IAccount, ICharacter, Character, queryCharacter, findAuth } from './db';
 import { FilterQuery } from 'mongoose';
-import { encodeString } from '../common/binaryUtils';
+import { encodeString } from '../common/binary/binaryUTF8';
 
 export const defaultCharacterState: CharacterState = { x: 0, y: 0 };
 
@@ -74,7 +74,7 @@ export function getLastState(characterId: string, accountId: string, world: Worl
 export function getAndFixCharacterState(
 	server: ServerConfig, character: ICharacter, account: IAccount, world: World
 ): CharacterState {
-	const map = world.getPublicMap('stable2');
+	const map = world.getPublicMap('main');
 	const savedState = getLastState(character._id.toString(), account._id.toString(), world) || getCharacterState(character, server.id, map);
 	const state = { ...defaultCharacterState, ...savedState };
 

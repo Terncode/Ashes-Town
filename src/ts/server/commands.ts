@@ -895,11 +895,11 @@ export function createCommands(world: World): Command[] {
 				`${(memory / 1024).toFixed(2)} kb ${entities} entities`;
 			saySystem(client, message);
 		}),
-		command(['loadmap'], '/loadmap <file name> - load map from file', 'admin', ({ world }, client, message) => {
+		command(['loadtiles', 'alet'], '/loadtiles <file name> - load map tiles from file', 'admin', ({ world }, client, message) => {
 			execWithFileName(client, message, fileName =>
 				loadMapFromFile(world, client.map, pathTo('store', `${fileName}.json`), { loadOnlyTiles: true }));
 		}),
-		command(['savemap'], '/savemap <file name> - save map to file', 'admin', (_, client, message) => {
+		command(['savetiles', 'aset'], '/savetiles <file name> - save map tiles to file', 'admin', (_, client, message) => {
 			execWithFileName(client, message, async fileName => {
 				await saveMapToFile(client.map, pathTo('store', `${fileName}.json`), { saveTiles: true });
 				// await saveMapToFileBinary(client.map, pathTo('store', `${fileName}.bin`));
@@ -907,12 +907,12 @@ export function createCommands(world: World): Command[] {
 		}),
 
 		//saves json map file to server maps instead of store
-		DEVELOPMENT && command(['qq'], '/qq <file name> - save map to file', 'superadmin', (_, client, message) => {
+		(BETA || DEVELOPMENT) && command(['qq'], '/qq <file name> - save map to file', 'superadmin', (_, client, message) => {
 			execWithFileName(client, message, async fileName => {
 				await saveMapToFile(client.map, pathTo('src/maps/', `${fileName}.json`), { saveTiles: true });
 			});
 		}),
-		BETA && command(['ww'], '/ww <file name> - load map from file', 'admin', ({ world }, client, message) => {
+		(BETA || DEVELOPMENT) && command(['ww'], '/ww <file name> - load map from file', 'admin', ({ world }, client, message) => {
 			execWithFileName(client, message, fileName =>
 				loadMapFromFile(world, client.map, pathTo('src/maps/', `${fileName}.json`), { loadOnlyTiles: true }));
 		}),
@@ -1309,6 +1309,20 @@ export function createCommands(world: World): Command[] {
 	]);
 
 	return commands;
+}
+
+function clearEditorCache(world: World) {
+	let i = 0;
+	for (const [, addObject] of Array.from(world.editorAdded)) {
+		for (const add of addObject) {
+			for (const entity of add.entities) {
+				i++;
+				world.removeEntityFromSomeMap(entity);
+			}
+		}
+	}
+	world.editorAdded.clear();
+	return i;
 }
 
 export function getSpamCommandNames(commands: Command[]): string[] {

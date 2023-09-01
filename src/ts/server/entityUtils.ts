@@ -1,4 +1,3 @@
-import { writeUint8, BinaryWriter, writeUint32, writeUint16 } from 'ag-sockets';
 import {
 	Entity, Rect, EntityState, UpdateFlags, Action, EntityOrPonyOptions, UpdateType, TileType, canWalk, setAnimationToEntityState, Point
 } from '../common/interfaces';
@@ -15,7 +14,8 @@ import { PONY_TYPE } from '../common/constants';
 import { grapesPurple, grapesGreen } from '../common/entities';
 import { getRegionGlobal, getRegion } from '../common/region';
 import { getTile } from '../common/tileUtils';
-import { encodeString, resizeWriterWithData } from '../common/binaryUtils';
+import { encodeString } from '../common/binary/binaryUTF8';
+import { BinaryWriter, resizeWriterWithData, writeUint16, writeUint32, writeUint8 } from '../common/binary/binaryWriter';
 
 export function isEntityShadowed(entity: ServerEntity): entity is ServerEntityWithClient {
 	return entity.client !== undefined && entity.client.shadowed;

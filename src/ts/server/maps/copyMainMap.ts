@@ -9,10 +9,10 @@ import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
 	addSpawnPointIndicators, createDirectionSign, /*checkNotCollecting,*/ pickGift, checkLantern,
-	pickCandy, pickCap, createDogBright, createLandmine, convertToKillable
+	pickCandy, pickCap, createDogBright, createLandmine
 } from './utils/mapUtils';
 import {
-	electrostation, antennae, farmhouse, cargo, cargoH, house3, house4, house5, house6, tent2blue, tent2brown, tent2green, tent1greenlong, tent1bluelong, tent1brownlong, tent1greenshort, tent1blueshort, tent1brownshort,
+	electrostation, antennae, farmbarn, house3, house4, house5, house6, tent2blue, tent2brown, tent2green, tent1greenlong, tent1bluelong, tent1brownlong, tent1greenshort, tent1blueshort, tent1brownshort, placeInColumn, placeInRow, train, cargoV, cargoH,
 } from '../mapBuildings';
 import {
 	createWhiteFence, createBarberedFence, createSign, createSignWithText, /*createAddLight,*/
@@ -636,13 +636,40 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	add(createSignWithText(62.5, 24.5, 'Main map', `Main map`, entities.sewerSign));
 	add(entities.trigger3x3(62.5, 22)).trigger = (_, client) => goToMap(world, client, 'main', 'test');
 
+	add(createSignWithText(68.5, 24.5, 'Main map 2', `Main map 2`, entities.sewerSign));
+	add(entities.trigger3x3(68.5, 22)).trigger = (_, client) => goToMap(world, client, 'mainOld', 'cave');
+
 
 	add(entities.chemlightBlue(53.75, 21));
 	add(entities.chemlightBlue(58.75, 26));
 	add(entities.chemlightGreen(53.75, 26));
 	add(entities.chemlightGreen(58.75, 21));
 
-	farmhouse(53, 66, add);
+	add(entities.farmhouseHouseRoof(91.5625, 30.8));
+	add(entities.farmhouseHouse(91.5625, 37.55));
+	add(entities.farmhouseKryltsoRoof(95.90625, 34));
+	add(entities.farmhouseKryltsoPerila(95.90625, 34));
+	add(entities.farmhouseKryltso(96.1875, 31.55));
+
+	cargoV(100, 50, 'yellow', false, add);
+	cargoV(106, 50, 'yellow', false, add);
+	cargoV(112, 50, 'yellow', false, add);
+	cargoV(118, 50, 'yellow', false, add);
+	cargoV(100, 50, 'red', true, add);
+	cargoV(106, 50, 'red', true, add);
+	cargoV(112, 50, 'red', true, add);
+	cargoV(118, 50, 'red', true, add);
+
+	cargoH(118, 80, 'yellow', false, add);
+	cargoH(118, 98, 'yellow', false, add);
+	cargoH(126, 80, 'yellow', false, add);
+	cargoH(126, 98, 'yellow', false, add);
+	cargoH(118, 80, 'red', true, add);
+	cargoH(118, 98, 'red', true, add);
+	cargoH(126, 90, 'red', true, add);
+	cargoH(126, 98, 'red', true, add);
+
+	farmbarn(53, 66, add);
 	electrostation(76, 15, add);
 	add(entities.electrostationLine(76.25, 9));
 	add(entities.electrostationLine(83, 9));
@@ -856,6 +883,31 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 		createEyes(137.22, 112.27);
 		addJackoLanternSpot(165.00, 95.00);
+
+		add(entities.deadSpritebot1(57, 9));
+		add(entities.deadSpritebot2(57, 8.792));
+
+		add(entities.satana1(46.59375, 9.5));
+		add(entities.satana2(50.34375, 9.125));
+		add(entities.satana3(49, 13));
+		add(entities.satana4(51.6875, 12.625));
+		add(entities.satana5(46.1875, 11));
+		add(entities.satana6(48.5, 14.625));
+		add(entities.satana7(44.75, 13.75));
+		add(entities.cruxi1(49.28125, 13));
+
+		add(entities.halloweenGhoul(58, 14.125));
+		add(entities.halloweenGhoulFlipped(58, 14.125));
+
+		add(entities.halloweenWindow(60, 7));
+		add(entities.window8broken(60, 7));
+
+		add(entities.halloweenSan(55, 7));
+		add(entities.halloweenTrick(53, 7));
+		add(entities.skull1left(53, 7));
+
+		add(entities.deadChar1(47, 7));
+		add(entities.deadChar2(50, 7));
 	}
 
 	if (isChristmas) {
@@ -910,8 +962,7 @@ function updateCopyMainMapSeason(world: World, map: ServerMap, season: Season, h
 }
 
 export function createCopyMainMap(world: World): ServerMap {
-	const mapSize = 25;
-	const map = createServerMap('secondmap', MapType.None, mapSize, 20, TileType.Grass);
+	const map = createServerMap('secondmap', MapType.None, 25, 20, TileType.Grass);
 
 	map.flags |= MapFlags.EdibleGrass | MapFlags.EnableMelee;
 
@@ -921,20 +972,7 @@ export function createCopyMainMap(world: World): ServerMap {
 
 	map.spawns.set('harbor', rect(5.2, 72.2, 3.4, 2.6));
 
-	map.spawns.set('lake', rect(134, 68, 2, 1));
-	map.spawns.set('bridge', rect(107, 37, 2, 2));
-	map.spawns.set('forest', rect(105, 91, 3, 3));
-	map.spawns.set('graveyard', rect(146, 101, 3, 3));
-	map.spawns.set('pumpkins', rect(71, 125, 3, 3));
-
-	map.spawns.set('center', rect(74, 74, 2, 2));
-	map.spawns.set('topleft', rect(17, 10, 3, 3));
-	map.spawns.set('topright', rect(131, 17, 3, 3));
-	map.spawns.set('bottomleft', rect(17, 149, 3, 3));
-	map.spawns.set('bottomright', rect(154, 140, 3, 3));
-
 	// tiles
-
 	deserializeMap(map, copyMainMapData);
 
 	if (!DEVELOPMENT) {
@@ -1134,16 +1172,6 @@ export function createCopyMainMap(world: World): ServerMap {
 
 	map.spawns.set('testarea1', rect(25, 60, 1, 1));
 
-	cargo(61, 72, true, 1, false, 0, add);
-	cargo(61, 72, false, 1, true, 1, add);
-	cargo(67, 72, false, 2, false, 0, add);
-	cargo(67, 72, true, 2, true, 2, add);
-	cargo(73, 72, true, 3, false, 0, add);
-	cargo(73, 72, true, 3, true, 0, add);
-
-	cargoH(13, 65, false, false, add);
-	cargoH(13, 65, true, true, add);
-
 
 	add(entities.graffitiA1(13.5, 65));
 	add(entities.graffitiA2(15.75, 65));
@@ -1301,8 +1329,60 @@ export function createCopyMainMap(world: World): ServerMap {
 		world, map, [entities.cap], 2, pickCap, undefined, undefined, undefined));
 
 	ctrls.push(new ctrl.PlantController(world, map, {
-		area: rect(116.2, 14.2, 7.8, 9.6),
-		count: 100,
+		area: rect(116.25, 33.25, 7.5, 0.5),
+		count: 10,
+		stages: [
+			[entities.carrot4],
+			[entities.carrot3],
+			[entities.carrot2, entities.carrot2b],
+			[entities.carrot1, entities.carrot1b],
+		],
+		growOnlyOn: TileType.Dirt,
+		onPick: (_, client) => holdItem(client.pony, entities.carrotHeld.type),
+		isActive: () => world.season !== Season.Winter,
+	}));
+	ctrls.push(new ctrl.PlantController(world, map, {
+		area: rect(116.25, 35.25, 7.5, 0.5),
+		count: 10,
+		stages: [
+			[entities.carrot4],
+			[entities.carrot3],
+			[entities.carrot2, entities.carrot2b],
+			[entities.carrot1, entities.carrot1b],
+		],
+		growOnlyOn: TileType.Dirt,
+		onPick: (_, client) => holdItem(client.pony, entities.carrotHeld.type),
+		isActive: () => world.season !== Season.Winter,
+	}));
+	ctrls.push(new ctrl.PlantController(world, map, {
+		area: rect(116.25, 37.25, 7.5, 0.5),
+		count: 10,
+		stages: [
+			[entities.carrot4],
+			[entities.carrot3],
+			[entities.carrot2, entities.carrot2b],
+			[entities.carrot1, entities.carrot1b],
+		],
+		growOnlyOn: TileType.Dirt,
+		onPick: (_, client) => holdItem(client.pony, entities.carrotHeld.type),
+		isActive: () => world.season !== Season.Winter,
+	}));
+	ctrls.push(new ctrl.PlantController(world, map, {
+		area: rect(116.25, 39.25, 7.5, 0.5),
+		count: 10,
+		stages: [
+			[entities.carrot4],
+			[entities.carrot3],
+			[entities.carrot2, entities.carrot2b],
+			[entities.carrot1, entities.carrot1b],
+		],
+		growOnlyOn: TileType.Dirt,
+		onPick: (_, client) => holdItem(client.pony, entities.carrotHeld.type),
+		isActive: () => world.season !== Season.Winter,
+	}));
+	ctrls.push(new ctrl.PlantController(world, map, {
+		area: rect(116.25, 41.25, 7.5, 0.5),
+		count: 10,
 		stages: [
 			[entities.carrot4],
 			[entities.carrot3],
@@ -1333,9 +1413,6 @@ export function createCopyMainMap(world: World): ServerMap {
 	//town wwwwww
 	map.spawns.set('testarea2', rect(29, 126, 1, 1));
 
-	cargo(15, 106, false, 1, false,	2, add);
-	cargoH(14.9375, 102.875, true, false, add);
-	cargo(15, 106, true, 2, true, 2, add);
 	add(entities.sniperWeapon(17.1875 - 0.5625, 107.875 - 0.625));
 	add(entities.sniperTaburet(15.625 - 0.5625, 106.67 - 0.625));
 	add(entities.sniperAmmobox(15.4375 - 0.5625, 107.542 - 0.625));
@@ -1349,7 +1426,6 @@ export function createCopyMainMap(world: World): ServerMap {
 	house3(46, 117, 1, false, true, true, add);
 	house4(48, 124, add);
 	house5(35, 130, add);
-	cargo(41, 120, true, 1, false, 0, add);
 	house6(41, 121.25, add);
 
 	add(entities.mainmapHouse7base(13, 135));
@@ -1398,7 +1474,6 @@ export function createCopyMainMap(world: World): ServerMap {
 	add(entities.mmPillar1(39.96875, 127.25));
 	add(entities.mmPillar1(39.96875, 130.75));
 
-	cargo(29.65625, 140, true, 3, false, 0, add);
 	add(entities.tower2roofShadowless(29.34375, 140.5));
 
 
@@ -1671,6 +1746,107 @@ export function createCopyMainMap(world: World): ServerMap {
 	add(entities.table2long(28, 63));
 	add(entities.table2wide(25, 63));
 
+	add(entities.docksUnderwall1(138, 29));
+	add(entities.docksUnderwall2(139, 29));
+	add(entities.docksUnderwall3(140, 29));
+	
+	add(entities.docksUnderwall1(141, 33));
+	add(entities.docksUnderwall3(142, 33));
+
+	add(entities.docksUnderwall1(143, 29));
+	add(entities.docksUnderwall2(144, 29));
+	add(entities.docksUnderwall2(145, 29));
+	add(entities.docksUnderwall3(146, 29));
+
+	add(entities.docksUnderwall1(147, 36));
+	add(entities.docksUnderwall2(148, 36));
+	add(entities.docksUnderwall2(149, 36));
+	add(entities.docksUnderwall3(150, 36));
+
+	add(entities.docksUnderwall1(151, 29));
+	add(entities.docksUnderwall3(152, 29));
+
+	add(entities.pierAnchor(146.25, 30.5));
+	add(entities.pierAnchor(149.25, 30.5));
+
+	add(entities.buildingDockBoat1(138.500, 37.375));
+	add(entities.buildingDockBoat1Rust(138.500, 37.375));
+	add(entities.buildingDockBoat1Under(134.500, 34.500));
+	add(entities.buildingDockCrate(144.969, 28.542));
+	add(entities.buildingDockRailing1(148.031, 35.667));
+	add(entities.buildingDockSign2(151.406, 28.625));
+	add(entities.buildingDockSignPost(143.000, 28.5));
+	add(entities.utilitypoleBase1(137.438, 28.333));
+	add(entities.utilitypoleLampLit(137.438, 28.333));
+	add(entities.utilitypoleBase1(149.563, 35.167));
+	add(entities.utilitypoleLampLit(149.563, 35.167));
+
+	placeInColumn(137, 16.5, 13, 1, entities.tileWaterStatic, add);
+	placeInColumn(140, 30.6, 3, 1, entities.tileWaterStatic, add);
+	placeInColumn(142, 30.6, 3, 1, entities.tileWaterStatic, add);
+	placeInColumn(146, 30.6, 6, 1, entities.tileWaterStatic, add);
+	placeInColumn(150, 30.6, 6, 1, entities.tileWaterStatic, add);
+	placeInColumn(152, 16.5, 13, 1, entities.tileWaterStatic, add);
+
+	add(entities.tileDock1(138, 16.5));
+	add(entities.tileDock1(138, 17.5));
+	add(entities.tileDock1(150, 17.5));
+	add(entities.tileDock1(150, 16.5));
+	add(entities.tileDock2(138, 15.5));
+	add(entities.tileDock2(150, 15.5));
+	add(entities.tileDock3(137, 15.5));
+	add(entities.tileDock4(151, 15.5));
+
+	add(entities.buildingDock1(148.4375, 25.5));
+	add(entities.buildingDock2(144.625, 22.75));
+
+	add(entities.collider4x3nofly(145.5, 19.25));
+	add(entities.collider4x4nofly(145.5, 21.75));
+	add(entities.collider3x3nofly(149.5, 19.25));
+	add(entities.collider3x3nofly(149.5, 22));
+	add(entities.collider3x1nofly(149.5, 24.75));
+
+	add(entities.barrel1red(145.063, 23.917));
+	add(entities.barrel1red(137.719, 27.708));
+	add(entities.barrel1yellowTall(145.25, 23.917));
+	add(entities.barrel1blue(145.656, 24.625));
+	add(entities.barrel1khaki(138.281, 28.542));
+	add(entities.barrel1khaki(150.781, 26.167));
+
+
+	add(entities.buldingColtscouts(140, 5));
+
+
+	farmbarn(120, 29, add);
+	add(entities.buildingMill1(110, 26));
+	add(entities.buildingMill2(109, 25));
+
+	add(entities.buildingTrainStationMain(176.000, 21.000));
+	add(entities.buildingTrainStationFront(185.000, 22.000));
+	add(entities.buildingTrainStationAd(178.844, 21.708));
+	add(entities.buildingTrainStationFront(167.000, 22.000));
+	placeInRow(160, 27.5, 20, 1, entities.buildingTrainRail1, add);
+	train(165, 30.5, add);
+
+	add(entities.fencemetalleft(182.531, 18.000));
+	add(entities.fencemetalcenter1(183.344, 18.000));
+	add(entities.fencemetalcenter1(185.844, 18.000));
+	add(entities.fencemetalcenter1(166.438, 18.000));
+	add(entities.fencemetalleft(163.125, 18.000));
+	add(entities.fencemetalright(168.875, 18.000));
+	add(entities.fencemetalright(188.281, 18.000));
+	add(entities.fencemetalcenter1(163.938, 18.000));
+
+
+
+
+	add(entities.triggerStableDoor(171.09375, 24.21));
+	add(entities.triggerStableDoor(171.09375, 24.34));
+	add(entities.triggerStableDoor(171.09375, 26.47));
+	add(entities.triggerStableDoor(171.09375, 27.8));
+
+
+
 
 	//	placeInRow(42, 8, 10, 1, entities.tiletransp10, world, map);
 	//	placeInRow(42, 9, 10, 1, entities.tiletransp9, world, map);
@@ -1847,8 +2023,6 @@ export function createCopyMainMap(world: World): ServerMap {
 	add(entities.barrel1blue(96.625, 107.958));
 
 	add(entities.meter(86.1875, 20.125));
-
-	add(entities.fence1(84.813, 116.417));
 
 	if (DEVELOPMENT) {
 		const from = point(86, 113);

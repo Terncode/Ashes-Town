@@ -6,7 +6,7 @@ import { Subject } from 'rxjs';
 import { HASH } from '../../generated/hash';
 import {
 	AccountData, UpdateAccountData, AccountSettings, GameStatus, SocialSiteInfo, PonyObject, JoinResponse,
-	OAuthProvider, EntitiesEditorInfo, FriendData, PalettePonyInfo, HiddenPlayer, RoleState, AccountDataFlags
+	OAuthProvider, EntitiesEditorInfo, FriendData, PalettePonyInfo, HiddenPlayer, RoleState, AccountDataFlags, WorldMapFileData
 } from '../../common/interfaces';
 import { createDefaultPony, syncLockedPonyInfo, mockPaletteManager } from '../../common/ponyInfo';
 import { removeById, observableToPromise, delay, computeFriendsCRC, parseISODate, createValidBirthDate, attachDebugMethod, findById, isErrorAlike, isNullUndefined, hasFlag } from '../../common/utils';
@@ -116,7 +116,7 @@ export class Model {
 	updatingTakesLongTime = false;
 	suffix = '';
 	[symModelFriends]: Friend[] | undefined = undefined;
-	private gameService?: GameService
+	private gameService?: GameService;
 	private lastChangelog: {lang: string, changelog?: Changelog} = {
 		lang: '',
 	};
@@ -387,6 +387,12 @@ export class Model {
 	}
 	getEntities() {
 		return this.post<EntitiesEditorInfo>('api1/editor', {}, true);
+	}
+	getWorldMaps() {
+		return this.post<WorldMapFileData[]>('api1/world-maps', {}, true);
+	}
+	getCacheMaps() {
+		return this.post<WorldMapFileData[]>('api1/world-editor-cache', {}, true);
 	}
 	getAccount() {
 		return this.post<AccountData | { limit: true; } | undefined>('/api1/account', {}, false);

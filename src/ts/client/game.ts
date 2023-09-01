@@ -459,7 +459,7 @@ export class PonyTownGame implements Game {
 		this.setZoom(scale === 5 || scale === 7 ? ++scale : scale);
 	}
 	zoomOut() {
-		let scale = Math.max(1, this.zoom - 1);
+		let scale = Math.max(MIN_SCALE, this.zoom - 1);
 		this.setZoom(scale === 5 || scale === 7 ? --scale : scale);
 	}
 	select(pony: Pony | undefined) {
@@ -530,6 +530,7 @@ export class PonyTownGame implements Game {
 			const stats = document.getElementById('stats') as HTMLElement;
 			this.statsText = document.createTextNode('');
 			stats.appendChild(this.statsText);
+
 
 			this.input.onReleased(UserInput.ZOOM_OUT, () => this.zoomOut());
 			this.input.onReleased(UserInput.ZOOM_IN, () => this.zoomIn());
@@ -927,6 +928,18 @@ export class PonyTownGame implements Game {
 		delta *= this.deltaMultiplier;
 
 		this.nextHartBeat += delta;
+
+		if (BETA && this.input.shift && this.input.alt && this.input.wheelY) {
+			this.zoom += this.input.wheelY * 0.1;
+			this.zoom = clamp(this.zoom, 0.01, 256);
+			if (this.player) {
+				centerCameraOn(this.camera.animator, this.player);
+				centerCameraOn(this.camera.calc, this.player);
+				centerCameraOn(this.camera.current, this.player);
+			}
+			this.animateCamera();
+		}
+
 		// emulate heart beat when player health is under 10
 		if (this.player && !this.player.dead && this.player.healthBar && this.player.healthBar.health < 10) {
 			if (this.nextHartBeat > HEARTBEATS[this.heartBeatIndex].time) {

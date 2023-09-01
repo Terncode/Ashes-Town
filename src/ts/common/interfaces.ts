@@ -2816,3 +2816,11 @@ export interface DeathScreen {
 }
 
 export type LocaleIndex = number;
+
+
+export interface WorldMapFileData {
+	date: string;
+	fileName: string;
+	accountName: string;
+	mapName: string;
+}

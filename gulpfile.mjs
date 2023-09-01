@@ -239,15 +239,15 @@ const icons = cb => {
 	const root1 = path.join('node_modules', '@fortawesome', 'free-solid-svg-icons');
 	const root2 = path.join('node_modules', '@fortawesome', 'free-brands-svg-icons');
 
-	const parseIcon = path => {
-		const faCode = fs.readFileSync(path, 'utf8');
+	const parseIcon = pathString => {
+		const faCode = fs.readFileSync(pathString, 'utf8');
 		const exports = {};
 
 		// polly filling require since we don't have that in ES module
 		const fakeRequire = relative => {
-			const splitPath = path.split('/');
+			const splitPath = pathString.split(path.sep);
 			splitPath.pop();
-			const newPath = `${splitPath.join('/')}/${relative}.js`;
+			const newPath = `${splitPath.join(path.sep)}${path.sep}${relative}.js`;
 			return parseIcon(newPath);
 		};
 		const fn = new Function('exports', 'require', faCode);

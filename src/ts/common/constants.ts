@@ -25,7 +25,7 @@ export const MAX_VELOCITY = 16; // do not change
 export const NEW_ACCOUNT_PONY_NAME = 'Pony';
 
 export const PONY_TYPE = 1;
-export const PONY_SPEED_SPRINT = 6; // tiles per sec
+export const PONY_SPEED_SPRINT = BETA ? 10 :  6; // tiles per sec
 export const PONY_SPEED_TROT = 4; // tiles per sec
 export const PONY_SPEED_WALK = 1.75; // tiles per sec
 export const PONY_IN_WATER_HEIGHT = -0.25;
@@ -65,7 +65,7 @@ export const WATER_FPS = 6;
 export const WATER_HEIGHT = [0, -1, -2, -1];
 
 export const CM_SIZE = 5;
-export const MIN_SCALE = 1;
+export const MIN_SCALE = BETA ? 1 :  1;
 export const MAX_SCALE = 8;
 
 export const SAY_MAX_LENGTH = 256;

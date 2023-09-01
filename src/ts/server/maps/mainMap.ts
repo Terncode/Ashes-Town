@@ -1,5 +1,5 @@
 import * as fs from 'fs';
-import { sample, random } from 'lodash';
+import { random } from 'lodash';
 import { pathTo } from '../paths';
 import { World, goToMap } from '../world';
 import { createServerMap, deserializeMap, snapshotTiles, setTile, lockTile, lockTiles } from '../serverMap';
@@ -9,10 +9,9 @@ import * as entities from '../../common/entities';
 import {
 	addSpawnPointIndicators, pickEntity,
 	pickCap, pickCapPurse, pickCapMedkit, createRadroach, removeSeasonalObjects,
-	cycleEntity, pickUpEntity, createAnimatedSkeleton, createLandmine, convertToKillable } from './utils/mapUtils';
+	cycleEntity, pickUpEntity, /*createAnimatedSkeleton,*/ createLandmine, convertToKillable } from './utils/mapUtils';
 import {
-	give, createWoodenFenceMaker, createBarberedFence, createParkFenceMaker, createStoneWallFenceMaker, createSign, createSignWithText,
-	createCoolDownGive
+	createWoodenFenceMaker, createBarberedFence, createParkFenceMaker, createStoneWallFenceMaker, createSignWithText
 } from '../controllerUtils';
 import { ServerEntity, IClient, ServerMap, KillableServerEntity } from '../serverInterfaces';
 import { logger } from '../logger';
@@ -22,14 +21,14 @@ import { holdItem,  teleportTo } from '../playerUtils';
 import {  point } from '../../common/utils';
 import { sayToAll } from '../chat';
 import { /*tileHeight,*/ SECOND, MINUTE } from '../../common/constants';
-import { setEntityName, updateEntityOptions, setEntityAnimation } from '../entityUtils';
+import { setEntityName, setEntityAnimation } from '../entityUtils';
 //import { toWorldX } from '../../common/positionUtils';
 import { deserializeTilesFromString } from '../../common/compress';
 import * as ctrl from '../controllers';
 import { FlyingCritterController } from '../controllers';
 import { isNight, isNightTime } from '../../common/timeUtils';
 import {
-	placeInRow, partyhouse, tower, grave, woodenbridge, antennae, caveElevator, pierBridge, house2, house3, house4, house5, house6, house7, barracks, tent1brownlong, tent1blueshort, tent1greenlong, tent2blue, tent2green, tent2brown, tent3, cargo,
+	placeInRow, partyhouse, patrolStation, dock, tower, grave, woodenbridge, antennae, caveElevator, pierBridge, house2, house3, house4, house5, house7, barracks, tent1brownlong, tent1blueshort, tent1greenlong, tent3, mill, farmbarn, farmhouse, placeInColumn, placeInRowRandom, placeInColumnRandom, electrostation, tentTriangle, tentSquare, cargoVOpen, cargoV, cargoH
 } from '../mapBuildings';
 import { spawnGhoul, spawnDeathGrip } from '../serverUtils';
 import { dogDialogueFull, createRandomDialogue, } from '../dialogues';
@@ -39,17 +38,14 @@ import * as weapons from '../../common/weapons';
 import { createNPCSihayhamo } from '../npc/NPCSihayhamo';
 import { createNPCNitroExpress } from '../npc/NPCNitroExpress';
 import { createNPCCopperCaps } from '../npc/NPCCopperCaps';
-import { getNextToyOrExtra } from '../toysServer';
 import { AutoChaserBehavior, AutoSpawnable, DeadlyChaseNPCAutoSpawnable } from '../npc/npcUtils/deadlyChaseNPCAutoSpawnable';
 import { GiantAI, GiantProperties } from '../npc/npcUtils/giantAI';
 import { ChaserBehavior } from '../npc/npcUtils/deadlyChaseNPCCore';
 import * as inv from '../../common/inventory';
 import { createRewardWithGifts } from '../npc/npcUtils/giftReward';
 
-//const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'main1.json'), 'utf8'));
-const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'main1.json'), 'utf8'));
+const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'main.json'), 'utf8'));
 const mainMapTiles = deserializeTilesFromString(mainMapData.tiles);
-// const mainMapTiles =  upscaleTiles(20, 50, deserializeTiles(mainMapData.tiles), TileType.Grass);
 
 
 interface AIRefs {
@@ -59,8 +55,11 @@ interface AIRefs {
 /*function createCookieTable(x: number, y: number) {
 	return entities.cookieTable(x, y + 0.5) as ServerEntity;
 }*/
+const newX = 68;
+const newY = 15;
+const treesOn = false;
 
-const copperCapsPos = point(38.375, 41.625);
+const copperCapsPos = point(174.8125, 14.75);
 function addSeasonalObjects(world: World, map: ServerMap, season: Season, holiday: Holiday, aiRefs: AIRefs) {
 	const isWinter = season === Season.Winter;
 	const isAutumn = season === Season.Autumn;
@@ -138,11 +137,11 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	};
 
 
-	addRaven(146.90625, 15.84, 'Dodo', true);
+	addRaven(252.90625, 29.875, 'Dodo', true);
 	if (isChristmas || isNewYears) {
-		addRavenSaloonXmas(42.0625, 71, 'Chirp');
+		addRavenSaloonXmas(110.0625, 86, 'Chirp');
 	} else {
-		addRaven(42.0625, 71, 'Chirp');
+		addRaven(110.0625, 86, 'Chirp');
 	}
 
 	function addSnowpony(x: number, y: number, type: number) {
@@ -201,7 +200,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		let headDelay = 4;
 
 		entity.boopY = -0.125;
-		entity.boopX = -0.125;
+		entity.boopX = 0.25;
 		const dialogue = createRandomDialogue({
 			...dogDialogueFull,
 			entity,
@@ -240,7 +239,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		let headDelay = 4;
 
 		entity.boopY = -0.125;
-		entity.boopX = -0.125;
+		entity.boopX = 0.25;
 
 		const dialogue = createRandomDialogue({
 			...dogDialogueFull,
@@ -268,9 +267,9 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	};
 
 	//################################################## Giant code start
-	const restrictedAreaCave = rect(71, 29, 8, 10);
-	const restrictedAreaCopper = rect(33, 38, 10, 10);
-	const restrictedAreaNitro = rect(16, 9, 11.5, 12);
+	const restrictedAreaCave = rect(newX + 71, newY + 29, 8, 10);
+	const restrictedAreaCopper = rect(newX + 33, newY + 38, 10, 10);
+	const restrictedAreaNitro = rect(newX + 16, newY + 9, 11.5, 12);
 	if (DEVELOPMENT) {
 		// [
 		// 	restrictedAreaCave,
@@ -485,692 +484,45 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	//################################################## Giant code end
 
 	if (isAutumn) {
-		add(entities.leaves2(68, 45));
-		add(entities.leaves3(61.20, 71));
-		add(entities.leaves3(33.4375, 44.25));
-		add(entities.leaves3(86, 47.25));
-		add(entities.leaves4(83.125, 64.209));
-		add(entities.leaves4(88, 58));
-		add(entities.leaves4(71, 47));
-		add(entities.leaves4(45, 76.20));
-		add(entities.leaves5(69, 52.46));
-		add(entities.leaves5(40.65625, 41.875));
-		add(entities.leaves3(70.4375, 69.92));
-		add(entities.leaves4(57, 89));
-		add(entities.leaves4(117.28, 46));
-		add(entities.leaves2(61, 86));
-		add(entities.leaves3(66, 87));
-		add(entities.leaves1(81.9375, 91));
-		add(entities.leaves2(103.28125, 100.5));
-		add(entities.leaves3(92, 93));
-		add(entities.leaves4(100.75, 91.917));
-		add(entities.leaves5(90, 85));
-		add(entities.leaves1(93, 77));
-		add(entities.leaves2(83.90625, 81));
-		add(entities.leaves3(77, 82));
-		add(entities.leaves4(75, 84));
-		add(entities.leaves5(77, 91));
-		add(entities.leaves1(84, 92));
-		add(entities.leaves2(83, 97));
-		add(entities.leaves3(81.71875, 92.625));
-		add(entities.leaves4(93.5, 90.5));
-		add(entities.leaves5(97, 87.209));
-		add(entities.leaves1(75, 81));
-		add(entities.leaves1(79, 77));
-		add(entities.leaves2(85.96875, 80.875));
-		add(entities.leaves3(87, 71));
-		add(entities.leaves5(106.4375, 112.5));
-		add(entities.leaves5(102.40625, 101.709));
-		add(entities.leaves5(129.96875, 122.5));
-		add(entities.leaves5(146.90625, 111.834));
-		add(entities.leaves5(141.63, 135.04));
-		add(entities.leaves4(112.40625, 127.709));
-		add(entities.leaves4(143.69, 133.38));
-		add(entities.leaves4(147.3125, 113.75));
-		add(entities.leaves4(150.44, 93.88));
-		add(entities.leaves4(85.15625, 82.5));
-		add(entities.leaves4(117.6875, 111.2917));
-		add(entities.leaves3(153.25, 94.96));
-		add(entities.leaves3(156.44, 108.96));
-		add(entities.leaves3(142.63, 134.71));
-		add(entities.leaves3(151.44, 130));
-		add(entities.leaves1(101, 114.71));
-		add(entities.leaves3(102, 111.46));
-		add(entities.leaves3(111.4375, 128.875));
-		add(entities.leaves3(96.875, 82.875));
-		add(entities.leaves3(119.125, 112.875));
-		add(entities.leaves3(132.94, 105.29));
-		add(entities.leaves2(148.88, 82.13));
-		add(entities.leaves2(98.84375, 81.542));
-		add(entities.leaves2(106.5, 115));
-		add(entities.leaves2(130.06, 94.63));
-		add(entities.leaves2(120.56, 106));
-		add(entities.leaves2(157.90625, 120.5));
-		add(entities.leaves2(134.15625, 137.959));
-		add(entities.leaves1(157.69, 88.71));
-		add(entities.leaves1(149.69, 80.13));
-		add(entities.leaves1(95.75, 82.25));
-		add(entities.leaves1(108.63, 113.38));
-		add(entities.leaves1(116.81, 116.79));
-		add(entities.leaves1(108.125, 115.375));
-		add(entities.leaves2(34.34375, 43.125));
-		add(entities.leaves3(56.81, 17.17));
-		add(entities.leaves1(50.16, 31.04));
-		add(entities.leaves5(30.59, 66));
-		add(entities.leaves5(32.41, 54));
-		add(entities.leaves5(10.40625, 58.2917));
-		add(entities.leaves4(25.91, 77.17));
-		add(entities.leaves4(22.81, 66.79));
-		add(entities.leaves3(29.69, 54.54));
-		add(entities.leaves3(28.97, 64.92));
-		add(entities.leaves3(24.41, 79.54));
-		add(entities.leaves3(4.09375, 67.125));
-		add(entities.leaves2(24.94, 67.25));
-		add(entities.leaves2(34.81, 68.46));
-		add(entities.leaves2(32.13, 56.08));
-		add(entities.leaves2(2.15625, 68.125));
-		add(entities.leaves2(29.03, 77.38));
-		add(entities.leaves1(28.75, 66.67));
-		add(entities.leaves1(31.38, 78.63));
-		add(entities.leaves5(25.40625, 41.834));
-		add(entities.leaves5(6.75, 41.75));
-		add(entities.leaves4(29.25, 34.25));
-		add(entities.leaves4(9.1875, 21.125));
-		add(entities.leaves4(33.0625, 31.96));
-		add(entities.leaves3(24.03125, 48.625));
-		add(entities.leaves3(8.81, 47.42));
-		add(entities.leaves3(11.28125, 25.375));
-		add(entities.leaves2(32.19, 35.04));
-		add(entities.leaves2(31.84375, 26.5));
-		add(entities.leaves2(15.71875, 47.542));
-		add(entities.leaves5(22.65625, 4.625));
-		add(entities.leaves5(46.9375, 5.5));
-		add(entities.leaves4(1.3125, 14.67));
-		add(entities.leaves4(38.94, 5.75));
-		add(entities.leaves4(30.1875, 18.21));
-		add(entities.leaves3(28.625, 19.209));
-		add(entities.leaves3(2.1875, 4));
-		add(entities.leaves2(7.75, 6.084));
-		add(entities.leaves1(20.44, 5.21));
-		add(entities.leaves5(77.75, 5.25));
-		add(entities.leaves4(75.16, 3.92));
-		add(entities.leaves3(87, 20.79));
-		add(entities.leaves2(71, 7.08));
-		add(entities.leaves1(87.625, 3.5));
-		add(entities.leaves1(91.88, 2.29));
-		add(entities.leaves1(73.13, 8.08));
-		add(entities.leaves1(72.03, 23));
-		add(entities.leaves1(82.34, 20.67));
-		add(entities.leaves5(123, 9.67));
-		add(entities.leaves5(146.3125, 34.7917));
-		add(entities.leaves4(117.25, 8.417));
-		add(entities.leaves4(99.06, 37.79));
-		add(entities.leaves3(109.03, 24.79));
-		add(entities.leaves3(97.16, 36.79));
-		add(entities.leaves3(125.94, 12.38));
-		add(entities.leaves3(123.09, 12.08));
-		add(entities.leaves3(117.41, 34.42));
-		add(entities.leaves3(127.53, 38.17));
-		add(entities.leaves2(115.56, 34.75));
-		add(entities.leaves2(109.53125, 33.17));
-		add(entities.leaves2(108.41, 25.54));
-		add(entities.leaves2(113.69, 21.25));
-		add(entities.leaves2(108.09375, 5.34));
-		add(entities.leaves2(103.63, 35.42));
-		add(entities.leaves2(123.16, 36.71));
-		add(entities.leaves1(121.91, 6.42));
-		add(entities.leaves1(121.84, 9));
-		add(entities.leaves1(124.28, 13.38));
-		add(entities.leaves1(146.75, 36.75));
-		add(entities.leaves1(103.75, 23.79));
-		add(entities.leaves4(136.75, 8.54));
-		add(entities.leaves2(148.34375, 6));
-		add(entities.leaves3(146.5, 6));
-		add(entities.leaves4(147.59375, 7.375));
-		add(entities.leaves1(115.78, 44));
-		add(entities.leaves2(117.47, 43.38));
-		add(entities.leaves3(103.44, 44.88));
-		add(entities.leaves2(102.97, 46.21));
-		add(entities.leaves1(104.03, 46));
-		add(entities.leaves4(97.44, 64.04));
-		add(entities.leaves2(96.56, 62.67));
-		add(entities.leaves3(118.56, 69.04));
-		add(entities.leaves2(116.56, 69.13));
-		add(entities.leaves1(117.59, 68.46));
-		add(entities.leaves1(119.34, 70.96));
-		add(entities.leaves2(87.4375, 44.96));
-		add(entities.leaves4(148.13, 80.63));
-		add(entities.leaves2(147.16, 79.13));
-		add(entities.leaves2(139.81, 83.63));
-		add(entities.leaves3(141.75, 85.67));
-		add(entities.leaves1(141.19, 84.75));
-		add(entities.leaves1(133.78, 67.58));
-		add(entities.leaves1(142.66, 86));
-		add(entities.leaves2(131.22, 95.79));
-		add(entities.leaves1(125.72, 99.46));
-		add(entities.leaves1(120.21875, 111.5));
-		add(entities.leaves1(156.53125, 119));
-		add(entities.leaves2(132.94, 107));
-		add(entities.leaves4(137.22, 137.63));
-		add(entities.leaves4(110.41, 130.33));
-		add(entities.leaves4(118.78, 138.54));
-		add(entities.leaves2(116.84, 137.79));
-		add(entities.leaves2(112.13, 130.17));
-		add(entities.leaves3(25.44, 84.75));
-		add(entities.leaves1(26.38, 83.79));
-		add(entities.leaves4(82.03125, 112));
-		add(entities.leaves5(84.71875, 127.25));
-		add(entities.leaves1(82.5, 111.25));
-		add(entities.leaves5(41.75, 82.58));
-		add(entities.leaves1(52.281, 45.25));
-		add(entities.leaves1(55.031, 19.875));
-		add(entities.leaves1(14.594, 34.958));
-		add(entities.leaves1(4.594, 20));
-		add(entities.leaves5(103.938, 17.042));
-		add(entities.leaves5(100.813, 24.583));
-		add(entities.leaves3(108.594, 10.333));
-		add(entities.leaves1(111.406, 2.625));
-		add(entities.leaves3(109.406, 4));
-		add(entities.leaves2(111.406, 17.5));
-		add(entities.leaves3(99.344, 17.333));
-		add(entities.leaves5(68.844, 22.208));
-		add(entities.leaves5(63.781, 22.167));
-		add(entities.leaves5(61.375, 28.208));
-		add(entities.leaves5(56.313, 12.208));
-		add(entities.leaves5(56.969, 4.917));
-		add(entities.leaves5(69.313, 5.208));
-		add(entities.leaves5(71.750, 2));
-		add(entities.leaves5(79.750, 3));
-		add(entities.leaves5(74.625, 14.25));
-		add(entities.leaves4(67.906, 3.542));
-		add(entities.leaves4(66.906, 18.667));
-		add(entities.leaves4(63.688, 28.042));
-		add(entities.leaves4(79.750, 13.5));
-		add(entities.leaves2(82.406, 21.583));
-		add(entities.leaves1(84.969, 22.333));
-		add(entities.leaves3(69.719, 20.25));
-		add(entities.leaves3(63.125, 19.125));
-		add(entities.leaves1(57.719, 33.292));
-		add(entities.leaves1(54.094, 22.542));
-		add(entities.leaves1(58.781, 8.333));
-		add(entities.leaves1(54.750, 6.583));
-		add(entities.leaves1(67.5, 7.208));
-		add(entities.leaves1(73.156, 10.083));
-		add(entities.leaves1(78.844, 11.5));
-		add(entities.leaves1(107.625, 20.458));
-		add(entities.leaves2(98.938, 21.542));
-		add(entities.leaves3(88.156, 33.208));
-		add(entities.leaves2(89.563, 36.667));
-		add(entities.leaves1(91.094, 37.417));
-		add(entities.leaves2(79.875, 34.958));
-		add(entities.leaves4(79.5, 30.125));
-		add(entities.leaves1(78.813, 29.125));
-		add(entities.leaves3(69.438, 29.792));
-		add(entities.leaves1(39.406, 34.5));
-		add(entities.leaves1(14.375, 41.083));
-		add(entities.leaves1(37.5, 13.5));
-		add(entities.leaves3(48.906, 14.125));
-		add(entities.leaves3(30.469, 62.125));
-		add(entities.leaves1(109.031, 148.292));
-		add(entities.leaves2(110.5, 152.542));
-		add(entities.leaves2(94.656, 142.667));
-		add(entities.leaves1(90.469, 152.333));
-		add(entities.leaves4(67.375, 148));
-		add(entities.leaves2(75.938, 149.042));
-		add(entities.leaves4(58.438, 156.833));
-		add(entities.leaves1(49.094, 136.667));
-		add(entities.leaves3(39.719, 147.292));
-		add(entities.leaves3(45.813, 113.083));
-		add(entities.leaves1(41.938, 118));
-		add(entities.leaves1(36.906, 103.167));
-		add(entities.leaves2(2.688, 130.208));
-		add(entities.leaves2(16.656, 14));
-		add(entities.leaves1(24.281, 13.833));
-		add(entities.leaves1(7.156, 13.958));
-		add(entities.leaves1(66.406, 22.750));
-		add(entities.leaves1(60.469, 6.667));
-		add(entities.leaves3(63.219, 2.458));
-		add(entities.leaves3(101.688, 8.042));
-		add(entities.leaves1(97.25, 8.708));
-		add(entities.leaves4(83.906, 3.5));
-		add(entities.leaves1(82.625, 5.417));
-		add(entities.leaves2(138.188, 3.750));
+		//add(entities.leaves1(newX + 138.188, newY + 3.750));
 	}
 
 	if (isWinter) {
-		add(entities.snowGraveyard1(149.875, 98.125));
-		add(entities.snowGraveyard2(143.25, 98.125));
-		add(entities.snowGraveyard3(143.5, 98.125));
-		add(entities.snowGraveyard3(151.969, 103.375));
-		add(entities.snowGraveyard2(143.188, 108.625));
-		add(entities.snowGraveyard2(151.563, 108.625));
-		add(entities.snowGraveyard1(143.625, 108.625));
-		add(entities.snowGraveyard1(151.969, 101.625));
-		add(entities.snowGraveyard3(141.5, 101.625));
-		add(entities.snowTomb(144.5, 105.25));
-		add(entities.snowElevator1(74.5, 31.125));
-		add(entities.snowElevator2(73.90625, 31.25));
-		add(entities.snowBenchtable1(15.25, 7));
-		add(entities.snowBenchtable1(88, 64));
-		add(entities.snowBenchtable1(154.375, 154));
-		add(entities.snowBenchtable2(153.125, 154));
-		add(entities.snowTower1(134.71875, 65.2917));
-		add(entities.snowTower1(84.28125, 10.1));
-		add(entities.snowTower4(83.4375, 10.125));
-		add(entities.snowTower2(84.59375, 10.1));
-		add(entities.snowGuardpost1(95.96875, 18.75));
-		add(entities.snowGuardpost2(95.5, 18.75));
-		add(entities.snowRoadblock(92.5, 25.875));
-		add(entities.snowBench(13.875, 4.75));
-		add(entities.snowBench(86.78125, 64.5));
-		add(entities.snowTower3(5.375, 10.42));
-		add(entities.snowTower4(4.4375, 10.42));
-
-		add(entities.snowTower3(135.375, 65.2917));
-
-		add(entities.snowSaloon1(39.28125, 70));
-		add(entities.snowSaloon2(32.25, 70.125));
-		add(entities.snowSaloon3(36.9375, 70));
-		add(entities.snowTower4(5.875, 68.0417));
-		add(entities.snowGuardpost1(7.59375, 68));
-
-		add(entities.snowBarrel(2.9375, 70.417));
-		add(entities.snowBarrel(14.4375, 65.917));
-		add(entities.snowBarrel(9.3125, 74.17));
-		add(entities.snowBarrel(117.28125, 139.125));
-		add(entities.snowBarrel(150.875, 139));
-		add(entities.snowBarrel(18.28125, 155));
-		add(entities.snowBarrel(19.15625, 150));
-		add(entities.snowBarrel(5.71875, 158.75));
-		add(entities.snowBarrel(3.09375, 151.25));
-
-		add(entities.snowRock(46, 50));
-		add(entities.snowRock(91, 55));
-		add(entities.snowRock(151.15625, 63.2084));
-		add(entities.snowRock(108, 156.2917));
-		add(entities.snowRock(46, 93));
-
-		add(entities.snowStump(129.0625, 99.875));
-		add(entities.snowStump(113.15625, 91.5));
-		add(entities.snowStump(102.21875, 91.75));
-		add(entities.snowPileTiny(53.34375, 115));
-
-		add(entities.drownedChar1Winter(102.46875, 155.75));
-		addSnowpony(17.84375, 152.5, 6);
-		addSnowpony(44, 57, 1);
-		addSnowpony(65, 64, 1);
-		addSnowpony(68.5, 65, 2);
-		addSnowpony(84, 56, 2);
-		addSnowpony(67, 82, 1);
-		addSnowpony(59, 87, 2);
-		addSnowpony(88.40625, 150, 3);
-		addSnowpony(87.4375, 132.875, 6);
-		addSnowpony(77.9375, 124.125, 3);
-		addSnowpony(115.09, 109.13, 5);
-		addSnowpony(104.375, 115.625, 3);
-		addSnowpony(88.44, 104.71, 7);
-		addSnowpony(106, 86.13, 9);
-		addSnowpony(107.31, 86.67, 8);
-		addSnowpony(87.88, 92.33, 5);
-		addSnowpony(108, 58.83, 1);
-		addSnowpony(85.09, 56.92, 1);
-		addSnowpony(83.38, 57.25, 6);
-		addSnowpony(66.03, 83.13, 7);
-		addSnowpony(51.69, 102.38, 1);
-		addSnowpony(69.41, 112, 1);
-		addSnowpony(67.84, 111.17, 4);
-		addSnowpony(49.1875, 144.25, 9);
-		addSnowpony(65.03125, 122.17, 7);
-		addSnowpony(65.03, 156.46, 2);
-		addSnowpony(59.78125, 135.875, 3);
-		addSnowpony(123.46875, 149.96, 3);
-		addSnowpony(136.06, 156, 7);
-		addSnowpony(141.22, 130.92, 5);
-		addSnowpony(99.875, 142, 2);
-		addSnowpony(127.03125, 110, 4);
-		addSnowpony(139.625, 100.75, 3);
-		addSnowpony(126.75, 83.125, 2);
-		addSnowpony(137.13, 67, 7);
-		addSnowpony(99.875, 67.75, 2);
-		addSnowpony(122.96875, 40.75, 2);
-		addSnowpony(153.34, 51, 5);
-		addSnowpony(156.78125, 77.75, 3);
-		addSnowpony(110.9375, 47, 8);
-		addSnowpony(141.40625, 55.375, 3);
-		addSnowpony(156.31, 124.88, 3);
-		addSnowpony(149, 150, 6);
-		addSnowpony(54.41, 132.83, 8);
-		addSnowpony(101.4375, 8.5, 1);
-		addSnowpony(89, 39, 4);
-		addSnowpony(141, 22.5, 5);
-		addSnowpony(141.875, 6.625, 6);
-		addSnowpony(126.84375, 35.125, 7);
-		addSnowpony(158.6875, 21.375, 8);
-		addSnowpony(41, 75, 1);
-		addSnowpony(25.25, 90.63, 2);
-		addSnowpony(27.56, 102.08, 3);
-		addSnowpony(3.4375, 158.25, 4);
-		addSnowpony(50.84375, 120, 5);
-		addSnowpony(12.65625, 135.5, 7);
-		addSnowpony(3, 150.63, 8);
-		addSnowpony(35.09, 151.63, 1);
-		addSnowpony(25.5, 125.5, 2);
-		addSnowpony(15.719, 49.5, 7);
-		addSnowpony(26.469, 19.625, 3);
-		addSnowpony(52.125, 17.833, 1);
-		addSnowpony(60.938, 8.875, 7);
-		addSnowpony(79.406, 34.917, 6);
-
-		addSnowPile(entities.pinexmas(43.5625, 12.125));
-
-		addSnowPile(entities.snowPileBig(67.06, 78.46));
-		addSnowPile(entities.snowPileMedium(65.25, 77.21));
-		addSnowPile(entities.snowPileSmall(61.13, 70.34));
-		addSnowPile(entities.snowPileSmall(68.44, 71.25));
-		addSnowPile(entities.snowPileBig(74.84, 93.792));
-		addSnowPile(entities.snowPileSmall(75.6875, 94.875));
-		addSnowPile(entities.snowPileBig(52.97, 59.5));
-		addSnowPile(entities.snowPileBig(82.28125, 45.67));
-		addSnowPile(entities.snowPileSmall(82.94, 65.04));
-		addSnowPile(entities.snowPileBig(116.5625, 78.459));
-		addSnowPile(entities.snowPileSmall(122.19, 83.38));
-		addSnowPile(entities.snowPileSmall(137.90625, 67.17));
-		addSnowPile(entities.snowPileBig(144.3125, 107));
-		addSnowPile(entities.snowPileMedium(143.21875, 106.67));
-		addSnowPile(entities.snowPileSmall(148.5, 98.88));
-		addSnowPile(entities.snowPileMedium(115.75, 97.75));
-		addSnowPile(entities.snowPileMedium(139.81, 84.792));
-		addSnowPile(entities.snowPileMedium(137.53, 98.79));
-		addSnowPile(entities.snowPileMedium(115, 46.75));
-		addSnowPile(entities.snowPileBig(157.78125, 133.5));
-		addSnowPile(entities.snowPileSmall(140.25, 144.0417));
-		addSnowPile(entities.snowPileSmall(98.3125, 141.25));
-		addSnowPile(entities.snowPileBig(95.65625, 130.084));
-		addSnowPile(entities.snowPileBig(74.34, 157.38));
-		addSnowPile(entities.snowPileSmall(73.19, 155.96));
-		addSnowPile(entities.snowPileSmall(89.34375, 143));
-		addSnowPile(entities.snowPileBig(69.59, 134.125));
-		addSnowPile(entities.snowPileMedium(84.66, 130.25));
-		addSnowPile(entities.snowPileMedium(77.65625, 117.625));
-		addSnowPile(entities.snowPileSmall(78.125, 118.584));
-		addSnowPile(entities.snowPileSmall(78.21875, 133.83));
-		addSnowPile(entities.snowPileBig(72.84, 106.33));
-		addSnowPile(entities.snowPileMedium(63.41, 121.63));
-		addSnowPile(entities.snowPileSmall(64.91, 122.29));
-		addSnowPile(entities.snowPileTiny(71.06, 70.04));
-		addSnowPile(entities.snowPileTiny(64.25, 77.88));
-		addSnowPile(entities.snowPileTiny(44.41, 76.17));
-		addSnowPile(entities.snowPileTiny(51.28, 69));
-		addSnowPile(entities.snowPileTiny(74.56, 83.79));
-		addSnowPile(entities.snowPileTinier(64.72, 78.29));
-		addSnowPile(entities.snowPileTinier(67.31, 71.04));
-		addSnowPile(entities.snowPileTinier(60.56, 69.21));
-		addSnowPile(entities.snowPileTinier(51.44, 58.875));
-		addSnowPile(entities.snowPileTinier(74.19, 84.25));
-		addSnowPile(entities.snowPileTiny(49.75, 87));
-		addSnowPile(entities.snowPileTiny(77.31, 100.83));
-		addSnowPile(entities.snowPileTiny(76.8125, 128.5));
-		addSnowPile(entities.snowPileTiny(74.25, 106.83));
-		addSnowPile(entities.snowPileTinier(76.22, 118.58));
-		addSnowPile(entities.snowPileTinier(73.75, 107));
-		addSnowPile(entities.snowPileTinier(75.63, 95.92));
-		addSnowPile(entities.snowPileTiny(62.28, 121.96));
-		addSnowPile(entities.snowPileTinier(62.91, 122.42));
-		addSnowPile(entities.snowPileTinier(86.19, 147.25));
-		addSnowPile(entities.snowPileTinier(78, 121.54));
-		addSnowPile(entities.snowPileTiny(85.8125, 130.375));
-		addSnowPile(entities.snowPileTiny(72.44, 156.25));
-		addSnowPile(entities.snowPileTiny(104.875, 150.292));
-		addSnowPile(entities.snowPileTiny(112.34, 152.42));
-		addSnowPile(entities.snowPileTiny(93.28, 110.67));
-		addSnowPile(entities.snowPileTiny(101.78125, 126.459));
-		addSnowPile(entities.snowPileTinier(103.75, 122.96));
-		addSnowPile(entities.snowPileTinier(93.72, 111));
-		addSnowPile(entities.snowPileTiny(116.81, 97.13));
-		addSnowPile(entities.snowPileTiny(110.28, 91.79));
-		addSnowPile(entities.snowPileTiny(115.125, 79.25));
-		addSnowPile(entities.snowPileTinier(116.16, 81.33));
-		addSnowPile(entities.snowPileTinier(123, 83.42));
-		addSnowPile(entities.snowPileTinier(116.66, 45.96));
-		addSnowPile(entities.snowPileTinier(140.84, 85.33));
-		addSnowPile(entities.snowPileTiny(138.75, 98.96));
-		addSnowPile(entities.snowPileTinier(139.09, 98.79));
-		addSnowPile(entities.snowPileTiny(147.3125, 100.542));
-		addSnowPile(entities.snowPileTinier(147.34, 98.58));
-		addSnowPile(entities.snowPileTinier(144.66, 106.79));
-		addSnowPile(entities.snowPileTiny(157.09375, 150));
-		addSnowPile(entities.snowPileTiny(141.09, 144.63));
-		addSnowPile(entities.snowPileTinier(149.63, 138.88));
-		addSnowPile(entities.snowPileTinier(140.63, 145));
-		addSnowPile(entities.snowPileTiny(89.34375, 158.25));
-		addSnowPile(entities.snowPileTiny(94.34, 139.96));
-		addSnowPile(entities.snowPileTinier(82.88, 56.88));
-		addSnowPile(entities.snowPileTiny(85.84, 56.54));
-		addSnowPile(entities.snowPileTinier(85.31, 57.13));
-		addSnowPile(entities.snowPileTiny(66.91, 82.79));
-		addSnowPile(entities.snowPileTinier(66.47, 83.21));
-		addSnowPile(entities.snowPileTinier(65.38, 82.92));
-		addSnowPile(entities.snowPileTinier(68.75, 112.17));
-		addSnowPile(entities.snowPileTinier(54.13, 133.38));
-		addSnowPile(entities.snowPileTinier(84.44, 152.42));
-		addSnowPile(entities.snowPileTiny(90.28125, 143.125));
-		addSnowPile(entities.snowPileTiny(55.71875, 142.959));
-		addSnowPile(entities.snowPileTinier(86.97, 152.38));
-		addSnowPile(entities.snowPileTinier(105.84, 85.96));
-		addSnowPile(entities.snowPileTiny(106.53, 86.29));
-		addSnowPile(entities.snowPileTinier(107.91, 86.42));
-		addSnowPile(entities.snowPileTinier(155.66, 61.17));
-		addSnowPile(entities.snowPileTiny(157.47, 60.42));
-		addSnowPile(entities.snowPileTinier(157.72, 60.21));
-		addSnowPile(entities.snowPileTinier(116.22, 46.42));
-		addSnowPile(entities.snowPileBig(94.25, 68.75));
-		addSnowPile(entities.snowPileMedium(73.56, 43.42));
-		addSnowPile(entities.snowPileMedium(52.75, 38.46));
-		addSnowPile(entities.snowPileTiny(48.69, 30.38));
-		addSnowPile(entities.snowPileTiny(53.22, 39.46));
-		addSnowPile(entities.snowPileTiny(60.19, 34.79));
-		addSnowPile(entities.snowPileSmall(79.28, 36.792));
-		addSnowPile(entities.snowPileTiny(97.88, 22.29));
-		addSnowPile(entities.snowPileSmall(106.94, 43));
-		addSnowPile(entities.snowPileMedium(117.6875, 24.375));
-		addSnowPile(entities.snowPileSmall(118.625, 25));
-		addSnowPile(entities.snowPileMedium(142.375, 25.75));
-		addSnowPile(entities.snowPileBig(144.03125, 24.75));
-		addSnowPile(entities.snowPileBig(134.91, 4.46));
-		addSnowPile(entities.snowPileSmall(120.56, 7.88));
-		addSnowPile(entities.snowPileSmall(155.88, 55.21));
-		addSnowPile(entities.snowPileSmall(154.4375, 120.84));
-		addSnowPile(entities.snowPileSmall(148.59375, 155.875));
-		addSnowPile(entities.snowPileMedium(141.0625, 148.375));
-		addSnowPile(entities.snowPileMedium(59.40625, 147.5));
-		addSnowPile(entities.snowPileBig(36.41, 149.33));
-		addSnowPile(entities.snowPileMedium(37.31, 150.63));
-		addSnowPile(entities.snowPileMedium(15.65625, 141.625));
-		addSnowPile(entities.snowPileSmall(7.59375, 142));
-		addSnowPile(entities.snowPileSmall(1.53125, 154.5));
-		addSnowPile(entities.snowPileMedium(4.19, 113.96));
-		addSnowPile(entities.snowPileSmall(4.97, 115.08));
-		addSnowPile(entities.snowPileSmall(29.34, 103.25));
-		addSnowPile(entities.snowPileMedium(25.66, 89));
-		addSnowPile(entities.snowPileSmall(26.91, 89.88));
-		addSnowPile(entities.snowPileSmall(10.96875, 59.375));
-		addSnowPile(entities.snowPileMedium(15.81, 53.46));
+		add(entities.snowGraveyard1(newX + 149.875, 113.125));
+		add(entities.snowStatue(164.46875, newY + 119.875));
+		add(entities.snowStump(newX + 129.0625, 114.875));
+		add(entities.snowPileTiny(121.34375, newY + 115));
+		addSnowpony(85.84375, newY + 152.5, newY + 6);
+		addSnowPile(entities.pinexmas(111.5625, 27.125));
+		addSnowPile(entities.snowPileMedium(83.81, 68.46));
+		// ! misc season WINTER
+		add(entities.drownedChar1Winter(38.40625, 158.375));
 	} else if (isSpring) {
 		//snowpatches
-		add(entities.snowpatch1(51, 27));
-		add(entities.snowpatch1(3, 22));
-		add(entities.snowpatch2(11, 13));
-		add(entities.snowpatch2(29, 33));
-		add(entities.snowpatch2(58, 42));
-		add(entities.snowpatch3(63, 47));
-		add(entities.snowpatch5(56, 12));
-		add(entities.snowpatch5(78, 14));
-		add(entities.snowpatch5(69, 31));
-		add(entities.snowpatch3(91, 63));
-		add(entities.snowpatch4a(106, 60));
-		add(entities.snowpatch4b(106, 62));
-		add(entities.snowpatch6a(89, 84));
-		add(entities.snowpatch6b(88, 86));
-		add(entities.snowpatch7a(82, 103));
-		add(entities.snowpatch7b(82, 105));
-		add(entities.snowpatch7c(83, 107));
-		add(entities.snowpatch5(21, 84));
-		add(entities.snowpatch5(8, 100));
-		add(entities.snowpatch5(17, 141));
-		add(entities.snowpatch5(67, 58));
-		add(entities.snowpatch1(47, 64));
-		add(entities.snowpatch1(63, 115));
-		add(entities.snowpatch1(70, 143));
-		add(entities.snowpatch1(135, 107));
-		add(entities.snowpatch1(152, 147));
-		add(entities.snowpatch2(110, 146));
-		add(entities.snowpatch2(134, 114));
-		add(entities.snowpatch2(150, 72));
-		add(entities.snowpatch2(136, 33));
-		add(entities.snowpatch2(120, 42));
-		add(entities.snowpatch2(99, 33));
-		add(entities.snowpatch3(22, 59));
-		add(entities.snowpatch3(20, 109));
-		add(entities.snowpatch3(45, 153));
-		add(entities.snowpatch3(92, 133));
-		add(entities.snowpatch3(125, 95));
-		add(entities.snowpatch4a(151, 81));
-		add(entities.snowpatch4b(151, 83));
-		add(entities.snowpatch4b(39, 98));
-		add(entities.snowpatch4a(39, 96));
-		add(entities.snowpatch4a(45, 45));
-		add(entities.snowpatch4b(45, 47));
-		add(entities.snowpatch5(42, 66));
-		add(entities.snowpatch5(30, 79));
-		add(entities.snowpatch5(5, 117));
-		add(entities.snowpatch5(88, 132));
-		add(entities.snowpatch5(152, 133));
-		add(entities.snowpatch5(153, 101));
-		add(entities.snowpatch5(150, 64));
-		add(entities.snowpatch5(116, 40));
-		add(entities.snowpatch5(130, 2));
-		add(entities.snowpatch5(88, 45));
-		add(entities.snowpatch6a(73, 49));
-		add(entities.snowpatch6b(72, 51));
-		add(entities.snowpatch6a(121, 153));
-		add(entities.snowpatch6b(120, 155));
-		add(entities.snowpatch7a(62, 98));
-		add(entities.snowpatch7b(62, 100));
-		add(entities.snowpatch7c(63, 102));
-		add(entities.snowpatch7c(25, 125));
-		add(entities.snowpatch7b(24, 123));
-		add(entities.snowpatch7a(24, 121));
-		add(entities.snowpatch8a(82, 82));
-		add(entities.snowpatch8b(82, 84));
-		add(entities.snowpatch8b(144, 153));
-		add(entities.snowpatch8a(144, 151));
-		add(entities.snowpatch8a(24, 142));
-		add(entities.snowpatch8b(24, 144));
-		add(entities.snowpatch8b(41, 79));
-		add(entities.snowpatch8a(41, 77));
-		add(entities.snowpatch9a(53, 104));
-		add(entities.snowpatch9b(53, 106));
-		add(entities.snowpatch9b(99, 78));
-		add(entities.snowpatch9a(99, 76));
-		add(entities.snowpatch9a(130, 46));
-		add(entities.snowpatch9b(130, 48));
-		add(entities.snowpatch9b(115, 121));
-		add(entities.snowpatch9a(115, 119));
-		add(entities.snowpatch10a(48, 85));
-		add(entities.snowpatch10b(48, 88));
-		add(entities.snowpatch10c(48, 90));
-		add(entities.snowpatch10c(42, 118));
-		add(entities.snowpatch10b(42, 116));
-		add(entities.snowpatch10a(42, 113));
-		add(entities.snowpatch10a(115, 89));
-		add(entities.snowpatch10b(115, 92));
-		add(entities.snowpatch10c(115, 94));
-		add(entities.snowpatch10c(140, 93));
-		add(entities.snowpatch10b(140, 91));
-		add(entities.snowpatch10a(140, 88));
+		add(entities.snowpatch10a(newX + 140, newY + 88));
 
-		add(entities.drownedChar1(102.46875, 155.75));
+		// ! misc season SPRING
+		add(entities.drownedChar1(38.40625, 158.375));
 
 		// small trees
-		add(entities.trees1[0](51, 69));
-		add(entities.trees1[1](77, 72));
-		add(entities.trees1[2](93, 67));
-		add(entities.trees1[0](87.60, 47));
-		add(entities.trees2[0](71.78125, 76));
-		add(entities.trees2[1](94.80, 94.60));
-		add(entities.trees2[2](87, 52.70));
-		add(entities.trees3[2](87, 45));
-		add(entities.trees3[0](88.30, 82));
-		add(entities.trees3[2](95, 94));
-		add(entities.trees3[0](84, 97));
-		add(entities.trees3[1](74, 83.80));
-		add(entities.trees3[2](46, 77));
+		if (treesOn) {
+			add(entities.trees1[0](119, 84));
+			add(entities.trees1[1](145, 87));
+			add(entities.trees1[2](161, 82));
+		}
 	} else {
-		add(entities.drownedChar1(102.46875, 155.75));
+		// ! misc season AUTUMN
+		add(entities.drownedChar1(38.40625, 158.375));
 
 		// small trees
-		add(entities.trees1[0](51, 69));
-		add(entities.trees1[1](77, 72));
-		add(entities.trees1[2](93, 67));
-		add(entities.trees1[0](87.60, 47));
-		add(entities.trees2[0](71.78125, 76));
-		add(entities.trees2[1](94.80, 94.60));
-		add(entities.trees2[2](87, 52.70));
-		add(entities.trees3[2](87, 45));
-		add(entities.trees3[0](88.30, 82));
-		add(entities.trees3[2](95, 94));
-		add(entities.trees3[0](84, 97));
-		add(entities.trees3[1](74, 83.80));
-		add(entities.trees3[2](46, 77));
-		add(entities.cloverPatch3(153.9375, 122));
-		add(entities.cloverPatch3(82.25, 126.625));
-		add(entities.cloverPatch4(85.5, 105.5));
-		add(entities.cloverPatch5(82, 113.54));
-		add(entities.cloverPatch3(103.38, 108.17));
-		add(entities.cloverPatch3(106.09375, 124.875));
-		add(entities.cloverPatch5(107.6875, 118.875));
-		add(entities.cloverPatch5(105.91, 107));
-		add(entities.cloverPatch5(104.47, 109.75));
-		add(entities.cloverPatch4(117.47, 97.17));
-		add(entities.cloverPatch6(89.69, 83.46));
-		add(entities.cloverPatch6(108, 73.88));
-		add(entities.cloverPatch3(99, 64.80));
-		add(entities.cloverPatch5(97.78, 66.63));
-		add(entities.cloverPatch5(90.38, 69.29));
-		add(entities.cloverPatch6(80.59, 53.42));
-		add(entities.cloverPatch6(115.03, 45.58));
-		add(entities.cloverPatch7(84.66, 55.29));
-		add(entities.cloverPatch7(116.16, 45.79));
-		add(entities.cloverPatch5(81.72, 54.29));
-		add(entities.cloverPatch5(43.15625, 76.375));
-		add(entities.cloverPatch7(46.38, 76.63));
-		add(entities.cloverPatch3(69.98, 48.58));
-		add(entities.cloverPatch3(73.11, 43));
-		add(entities.cloverPatch5(67.27, 48.31));
-		add(entities.cloverPatch5(74.25, 45.19));
-		add(entities.cloverPatch6(69.94, 47.40));
-
-		add(entities.clover1(71.25, 70));
-		add(entities.cloverPatch4(55.38, 148.38));
-		add(entities.cloverPatch4(42.91, 141.83));
-		add(entities.cloverPatch5(64.66, 145.75));
-		add(entities.cloverPatch5(48.78, 131));
-		add(entities.cloverPatch6(46.34, 131.96));
-		add(entities.cloverPatch6(91.16, 146.83));
-		add(entities.cloverPatch6(134.22, 149.08));
-		add(entities.cloverPatch6(133.78, 135.79));
-		add(entities.cloverPatch4(156.84, 109.63));
-		add(entities.cloverPatch4(123.19, 108.54));
-		add(entities.cloverPatch3(152.09, 91.63));
-		add(entities.cloverPatch3(126.94, 97.04));
-		add(entities.cloverPatch7(149.22, 81.13));
-		add(entities.cloverPatch6(157.34, 74));
-		add(entities.cloverPatch3(50.125, 118.458, 0));
-		add(entities.cloverPatch4(39.813, 113.708, 0));
-		add(entities.cloverPatch5(44.563, 120.792, 0));
+		if (treesOn) {
+			add(entities.trees1[0](119, 84));
+			add(entities.trees1[1](145, 87));
+			add(entities.trees1[2](161, 82));
+		}
 	}
 
-	const createEyes = (x: number, y: number) => {
+	/*const createEyes = (x: number, y: number) => {
 		const entity = add(entities.eyes(x, y));
 		let delay = 5;
 		let open = true;
@@ -1190,244 +542,106 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 				}
 			}
 		};
-	};
+	};*/
 
 	if (isHalloween) {
-		// caveeyes
+		/*createAnimatedSkeleton(newX + 122.09, newY + 28.42, add);
+		createEyes(150.563, newY + 113.5);
+		add(entities.halloweenBannerBatsTall(107.96875, 84.875));
+		add(entities.halloweenBannerBloodwings(107.34375, 56.625));
+		add(entities.halloweenBannerJackos(102.65625, newY + 5.75));
+		add(entities.halloweenBannerBloodwingsLow(88.375, 29.75));
 
-		createAnimatedSkeleton(63.4375, 5.25, add);
-		createAnimatedSkeleton(59.25, 146.5, add);
-		createAnimatedSkeleton(148.34375, 104.875, add);
-		createAnimatedSkeleton(122.09, 28.42, add);
+		add(entities.skeleton1Right(155.90625, newY + 104.84));
+		add(entities.halloweenTrick(156.8125, newY + 104.875));
+		add(entities.halloweenSan(158.59375, newY + 105.5));
+		add(entities.bloodfloor2(158.28125, newY + 105.34));
+		add(entities.satana1(115.78125, newY + 84));
+		add(entities.satana2(119.53125, newY + 83.625));
+		add(entities.satana3(118.1875, newY + 87.542));
+		add(entities.satana4(120.875, newY + 87.167));
+		add(entities.satana5(115.375, newY + 85.542));
+		add(entities.satana6(117.6875, 104.167));
+		add(entities.satana7(113.9375, newY + 88.292));
+		add(entities.cruxi1(118.46875, newY + 87.542));
 
-		createEyes(82.563, 113.5);
-		createEyes(82.563, 113.5);
-		createEyes(81.063, 115.375);
-		createEyes(83.031, 116.417);
-		createEyes(84.719, 130.417);
-		createEyes(86.688, 131.542);
-		createEyes(85.063, 132.708);
-		createEyes(106.969, 117.958);
-		createEyes(102.063, 106);
-		createEyes(103.531, 105.542);
-		createEyes(102.563, 104.167);
-		createEyes(108.563, 116.958);
-		createEyes(113.094, 132.208);
-		createEyes(111.063, 130.458);
-		createEyes(112.469, 129.667);
-		createEyes(110.781, 133);
-		createEyes(117.906, 116.167);
-		createEyes(119.094, 113.917);
-		createEyes(120.719, 115.875);
-		createEyes(130.594, 126.25);
-		createEyes(131.344, 124.375);
-		createEyes(132.688, 125.5);
-		createEyes(146.781, 117.458);
-		createEyes(147.594, 115.208);
-		createEyes(147.781, 116.667);
-		createEyes(148.813, 117.542);
-		createEyes(134.469, 141.375);
-		createEyes(135.344, 139.542);
-		createEyes(136.438, 141.292);
-		createEyes(132.313, 152.167);
-		createEyes(134, 151.750);
-		createEyes(58.094, 136);
-		createEyes(59.219, 134.042);
-		createEyes(60.063, 136.917);
-		createEyes(58.844, 115.792);
-		createEyes(59.5, 113.375);
-		createEyes(60.906, 114.5);
-		createEyes(60.563, 116.542);
-		createEyes(4.750, 70.875);
-		createEyes(2.969, 70.458);
-		createEyes(4.969, 72.458);
-		createEyes(2.531, 73.083);
-		createEyes(16.438, 52);
-		createEyes(14.781, 51.333);
-		createEyes(21.188, 41.458);
-		createEyes(22.469, 38.875);
-		createEyes(23.625, 40.917);
-		createEyes(3.813, 28.375);
-		createEyes(31.594, 22.333);
-		createEyes(32.688, 21);
-		createEyes(33.469, 24);
-		createEyes(81.188, 34.125);
-		createEyes(79.875, 31.917);
-		createEyes(78.719, 34.167);
-		createEyes(77.094, 22.708);
-		createEyes(79.063, 24.125);
-		createEyes(116.188, 18.833);
-		createEyes(146.813, 11.208);
-		createEyes(148.531, 9.458);
-		createEyes(145.719, 39.417);
-		createEyes(147.813, 40.042);
-		createEyes(146.906, 37.750);
-		createEyes(150.219, 83.25);
-		createEyes(150.656, 80.375);
-		createEyes(151.094, 82.375);
-		createEyes(149.344, 80.208);
-		createEyes(148.594, 82.417);
-		createEyes(149.813, 81.875);
-		createEyes(149.969, 79.542);
-		createEyes(148.375, 81.333);
-		createEyes(157.469, 122.958);
+		add(entities.bloodStatue(164.46875, newY + 119.875));
+		add(entities.bloodStatue2(164.46875, newY + 119.875));
+		add(entities.bloodStatueDrip(164.46875, newY + 119.875));
 
-		add(entities.halloweenBannerBatsTall(39.96875, 69.875));
-		add(entities.halloweenBannerBloodwings(39.34375, 41.625));
-		add(entities.halloweenBannerJackos(34.65625, 5.75));
-		add(entities.halloweenBannerBloodwingsLow(20.375, 14.75));
+		add(entities.cartBody(newX + 144.84375, newY + 143.875));
+		add(entities.cartBodyBack(newX + 144.84375, newY + 143.25));
+		add(entities.skeletonCart(newX + 144.84375, newY + 143.875));
+		add(entities.bloodStatuelunaFountain(164.46875, newY + 118.375));
 
-		add(entities.skeleton1Right(87.90625, 104.84));
-		add(entities.halloweenTrick(88.8125, 104.875));
-		add(entities.halloweenSan(90.59375, 105.5));
-		add(entities.bloodfloor2(90.28125, 105.34));
-		add(entities.satana1(47.78125, 84));
-		add(entities.satana2(51.53125, 83.625));
-		add(entities.satana3(50.1875, 87.542));
-		add(entities.satana4(52.875, 87.167));
-		add(entities.satana5(47.375, 85.542));
-		add(entities.satana6(49.6875, 89.167));
-		add(entities.satana7(45.9375, 88.292));
-		add(entities.cruxi1(50.46875, 87.542));
-
-		add(entities.bloodStatue(96.4375, 119.834));
-		add(entities.bloodStatueDrip(96.4375, 119.834));
-
-		add(entities.cartBody(144.84375, 143.875));
-		add(entities.cartBodyBack(144.84375, 143.25));
-		add(entities.skeletonCart(144.84375, 143.875));
-		add(entities.bloodStatuelunaFountain(96.46875, 118.375));
-
-		add(entities.jackoOn(155.219, 91.958));
-		add(entities.jacko54(72.625, 30.8));
-		add(entities.jacko62(6.625, 38.958));
-		add(entities.jacko75(40.594, 117.167));
-		add(entities.jacko54(97.90625, 141.09));
-		add(entities.jackoOn(129.938, 15.55));
-		add(entities.jacko65(104.125, 8.17));
-		add(entities.jacko90(95.5, 18.750));
-		add(entities.jackoOn(60.656, 3.167));
-
-		add(entities.jacko32(38.84375, 42.5));
-		add(entities.jacko32(25.65625, 15.625));
-		add(entities.jacko47(124.4375, 93));
-		add(entities.jacko90(146.8125, 15.542));
-		add(entities.jacko90(135.0625, 65.292));
-		add(entities.jacko90(48.84375, 5.25));
-
-		add(entities.jackoOn(15.1875, 83.792));
-		add(entities.jacko32(9.6875, 74.792));
-		add(entities.jacko90(9.75, 68.042));
-		add(entities.jacko65(54.03125, 134.917));
-		add(entities.jacko65(47.8125, 142.92));
-		add(entities.jacko54(96.71875, 120.375));
-		add(entities.jacko47(152, 139));
-		add(entities.jackoOn(109.21875, 65.125));
-		add(entities.jacko32(18.25, 124.542));
-		add(entities.jacko47(88.46875, 64));
-		createAnimatedSkeleton(66, 61, add);
-		createAnimatedSkeleton(127.97, 4.67, add);
-		createAnimatedSkeleton(53.31, 99.88, add);
-		createAnimatedSkeleton(146.72, 153.25, add);
-		createAnimatedSkeleton(25.1875, 131.25, add);
-		createAnimatedSkeleton(2.66, 117.96, add);
-		createAnimatedSkeleton(27.78125, 25, add);
-		createAnimatedSkeleton(159.1, 120.2, add);
-
-	} else {
-		add(entities.deadPony(159.1, 120.2));
-		add(entities.deadPony(146.72, 153.25));
-		add(entities.deadPony(25.1875, 131.25));
-		add(entities.deadPony(2.66, 117.96));
-		add(entities.deadPony(53.31, 99.88));
-		add(entities.deadPony(127.8125, 4.8));
-		add(entities.deadPony(66, 61));
-		add(entities.lanternOnStatue(96.625, 119.83333333333333));
-		add(entities.lanternTrader(copperCapsPos.x - 0.5, copperCapsPos.y + 0.875));
-		add(entities.rock2(50, 87));
-		add(entities.statuelunaFountain(96.46875, 118.375));
-		spawnDeathGrip({
-			points: [
-				point(100, 47),
-				point(96, 47.5),
-				point(99, 42),
-				point(102, 44),
-			],
-			map,
-			world,
-			presenceTime: () => SECOND * 1.75,
-			reSpawnTime: () => random(MINUTE * 40, MINUTE * 70),
-		});
-		add(entities.bloodfloortriangle(98.5125, 45.625));
+		add(entities.jackoOn(newX + 155.219, newY + 91.958));*/
 
 	}
 
 	if (isChristmas || isNewYears) {
-		addDogDarkXmas(40.8125, 44.625);
+		addDogDarkXmas(168.625, 15.5);
 	} else {
-		addDogDark(40.8125, 44.625);
+		addDogDark(168.625, 15.5);
 	}
-	//add(entities.deadPony(126.75, 85.92));
-	//add(entities.deadPony(100.94, 44.96));
 
 	if (isChristmas || isNewYears) {
-		add(entities.giftBig1NoCol(12.625, 82.125));
-		add(entities.xmasTreeTiny3(15.34375, 82.875));
-		add(entities.gift4(12.46875, 82.8));
-		add(entities.gift3(15.84375, 82.209));
+		add(entities.giftBig1NoCol(80.625, 97.125));
+		add(entities.xmasTreeTiny3(83.34375, 97.875));
+		add(entities.gift4(80.46875, 97.8));
+		add(entities.gift3(83.84375, 97.209));
 
-		add(entities.lightsourceCopperCaps(37.25, 41.625));
-		add(entities.lightsourceCopperCapsTree(36.28125, 41.625));
-		add(entities.powergenerator1(39.84375, 41.042));
-		add(entities.lightsourceNitro1(20.719, 13.750));
-		add(entities.lightsourceNitro2(17.90625, 14.750));
-		add(entities.lightsourceNitro3(17.78125, 13.55));
+		add(entities.lightsourceCopperCaps(105.25, 56.625));
+		add(entities.lightsourceCopperCapsTree(104.28125, 56.625));
+		add(entities.powergenerator1(107.84375, 56.042));
+		add(entities.lightsourceNitro1(88.719, 28.750));
+		add(entities.lightsourceNitro2(85.90625, 29.750));
+		add(entities.lightsourceNitro3(85.78125, 28.55));
 
-		add(entities.xmasMeshuraUtility1(42.0625, 71));
-		add(entities.xmasMeshuraUtility2(42.0625, 71));
-		add(entities.xmasMeshuraUtility3(42.0625, 71));
-		add(entities.xmasMeshuraUtility4(42.0625, 71));
-		add(entities.xmasMeshuraUtility5(42.0625, 71));
+		add(entities.xmasMeshuraUtility1(110.0625, 86));
+		add(entities.xmasMeshuraUtility2(110.0625, 86));
+		add(entities.xmasMeshuraUtility3(110.0625, 86));
+		add(entities.xmasMeshuraUtility4(110.0625, 86));
+		add(entities.xmasMeshuraUtility5(110.0625, 86));
 
-		add(entities.xmasMeshuraTrader1(37, 48));
-		add(entities.xmasMeshuraTrader2(40, 48));
+		add(entities.xmasMeshuraTrader1(newX + 37, newY + 48));
+		add(entities.xmasMeshuraTrader2(newX + 40, newY + 48));
 
-		addSnowPile(entities.xmasDeadRanger(134.91, 4.46));
+		addSnowPile(entities.xmasDeadRanger(newX + 134.91, 19.46));
 
-		addSnowPile(entities.xmasMeshuraSaloonEntrance(38.875, 70));
+		addSnowPile(entities.xmasMeshuraSaloonEntrance(106.875, 85));
 
-		addSnowPile(entities.xmasMeshuraWall1(31.21875, 70));
-		addSnowPile(entities.xmasMeshuraWall2(32.71875, 70));
-		addSnowPile(entities.xmasMeshuraWall1(34.25, 70));
-		addSnowPile(entities.xmasMeshuraWall2(36.21875, 70));
+		addSnowPile(entities.xmasMeshuraWall1(99.21875, 85));
+		addSnowPile(entities.xmasMeshuraWall2(100.71875, 85));
+		addSnowPile(entities.xmasMeshuraWall1(102.25, 85));
+		addSnowPile(entities.xmasMeshuraWall2(104.21875, 85));
 
-		add(entities.xmasMeshuraDetailed(49, 19.625));
-		add(entities.xmasMeshuraDetailedLong(20.875, 6.625));
-		add(entities.xmasMeshuraDetailedLong(100, 27.625));
-		add(entities.xmasMeshuraDetailed(48, 75));
-		add(entities.xmasMeshuraDetailed(104.46875, 100.584));
-		add(entities.xmasMeshuraDetailedLong(46, 53));
-		add(entities.xmasMeshuraDetailedLong(65, 71));
-		add(entities.xmasMeshuraDetailedLong(86.43, 100.58));
-		add(entities.xmasMeshuraDetailedLong(64, 76));
-		add(entities.xmasMeshuraDetailedLong(55, 76));
+		add(entities.xmasMeshuraDetailed(117, 34.625));
+		add(entities.xmasMeshuraDetailedLong(88.875, 21.625));
+		add(entities.xmasMeshuraDetailedLong(newX + 100, 42.625));
+		add(entities.xmasMeshuraDetailed(newX + 48, newY + 75));
+		add(entities.xmasMeshuraDetailed(172.46875, 115.584));
+		add(entities.xmasMeshuraDetailedLong(newX + 46, newY + 53));
+		add(entities.xmasMeshuraDetailedLong(newX + 65, 86));
+		add(entities.xmasMeshuraDetailedLong(154.43, 115.58));
+		add(entities.xmasMeshuraDetailedLong(newX + 64, newY + 76));
+		add(entities.xmasMeshuraDetailedLong(newX + 55, newY + 76));
 	}
 
 	if (isNewYears) {
-		add(entities.chemlightRed(62.094, 71.708));
-		add(entities.chemlightYellow(75.375, 81.750));
-		add(entities.chemlightGreen(88.594, 89.500));
-		add(entities.chemlightBlue(101.531, 94.750));
+		add(entities.chemlightRed(130.094, 86.708));
+		add(entities.chemlightYellow(143.375, 96.750));
+		add(entities.chemlightGreen(156.594, 104.5));
+		add(entities.chemlightBlue(169.531, 109.750));
 		const giantX = 107;
 		const giantY = 95;
 		if (aiRefs.giantAi) {
 			aiRefs.giantAi.destroy();
 			aiRefs.giantAi = undefined;
 		}
-		const giantAi = new GiantAI(giantX, giantY, world, map, giantProps);
+		const giantAi = new GiantAI(newX + giantX, newY + giantY, world, map, giantProps);
 		aiRefs.giantAi = giantAi;
-		add(entities.npcGrinchBag(giantX - 0.625, giantY - 0.25));
-		add(entities.gift1(giantX - 0.5625, giantY + 0.25));
+		add(entities.npcGrinchBag(newX + giantX - 0.625, newY + giantY - 0.25));
+		add(entities.gift1(newX + giantX - 0.5625, newY + giantY + 0.25));
 	} else {
 		if (aiRefs.giantAi) {
 			aiRefs.giantAi.destroy();
@@ -1472,70 +686,118 @@ function updateMainMapSeason(world: World, map: ServerMap, season: Season, holid
 }
 
 export function createMainMap(world: World): ServerMap {
-	const mapSize = 20;
-	const map = createServerMap('main', MapType.None, mapSize, mapSize, TileType.Grass);
+	const map = createServerMap('main', MapType.None, 44, 36, TileType.Grass);
 
 	map.flags |= MapFlags.EdibleGrass | MapFlags.EditableEntitiesFire | MapFlags.EnableMelee;
 	map.tileChangeRange = 20;
 	// spawns
+	map.spawnArea = rect(157.25, 50, 5, 3);
 
-	map.spawnArea = rect(73, 33, 4, 2);
+	//technical
+	map.spawns.set('saloon', rect(106, 86, 2, 1.5));
+	map.spawns.set('house', rect(237, 31, 2, 1));
+	map.spawns.set('center', rect(173, 140, 4, 4));
+	map.spawns.set('harbor', rect(81.5, 94.5, 1, 1));
+	map.spawns.set('boats', rect(74, 84, 1, 1));
+	map.spawns.set('mischouseinterior2exit', rect(343.1875, 178, 1.2, 1));
+	map.spawns.set('mischouseinterior3exit', rect(89.5, 113, 2, 1));
+	map.spawns.set('cave', rect(14, 61.5, 3, 1));
+	map.spawns.set('shelter', rect(268, 0.625, 1, 0.5));
+	map.spawns.set('manhole1', rect(138, 80, 1, 0.5));
+	map.spawns.set('manhole-top', rect(184.25, 36, 1, 0.5));
+	map.spawns.set('manhole-boat', rect(71.75, 152, 1, 0.5));
+	map.spawns.set('manhole-bottomleft', rect(136, 222, 1, 0.5));
+	map.spawns.set('manhole-bottomright', rect(278, 219, 1, 0.5));
+	map.spawns.set('manhole-topright', rect(301.5, 118, 1, 0.5));
 
-	map.spawns.set('harbor', rect(13.25, 80, 1.5, 1));
-	map.spawns.set('cave', rect(74, 32.5, 2, 2));
-	map.spawns.set('house', rect(131, 16.5, 2, 0.75));
-	map.spawns.set('mischouseinterior2exit', rect(146.75, 140, 1, 1));
-	map.spawns.set('mischouseinterior3exit', rect(87, 144, 1, 1));
-	map.spawns.set('shelter', rect(155.25, 89, 2, 1));
 
-	map.spawns.set('lake', rect(134, 72, 2, 1));
-	map.spawns.set('bridge', rect(107, 37, 2, 2));
-	map.spawns.set('forest', rect(105, 91, 3, 3));
-	map.spawns.set('graveyard', rect(146, 101, 3, 3));
-	map.spawns.set('pumpkins', rect(71, 125, 3, 3));
+	//map.spawns.set('mischouseinterior1exit', rect(105.5, 85.5, 3, 3));
+	map.spawns.set('test', rect(100, 90, 3, 1));
 
-	map.spawns.set('center', rect(74, 74, 2, 2));
-	map.spawns.set('topleft', rect(16, 19, 2, 2));
-	map.spawns.set('topright', rect(140, 21, 2, 2));
-	map.spawns.set('bottomleft', rect(7, 150, 4, 2));
-	map.spawns.set('bottomright', rect(154, 140, 3, 3));
 
-	map.spawns.set('barrels', rect(96, 26, 2, 3));
+	map.spawns.set('trade', rect(170, 16, 2, 2));
+	map.spawns.set('shop', rect(170, 16, 2, 2));
+	map.spawns.set('base', rect(40, 18, 2, 2));
+	map.spawns.set('exe', rect(64, 58, 2, 2));
+	map.spawns.set('boat', rect(81, 89, 1, 1));
+	map.spawns.set('river', rect(114, 123, 1, 1));
+	map.spawns.set('dock', rect(50, 180, 2, 2));
+	map.spawns.set('island1', rect(9, 120, 1, 1));
+	map.spawns.set('island2', rect(11, 240, 1, 1));
+	map.spawns.set('camp1', rect(135, 282, 1, 1));
+	map.spawns.set('camp2', rect(323, 263, 1, 1));
+	map.spawns.set('camp3', rect(308, 201, 2, 2));
+	map.spawns.set('electro', rect(183, 209, 2, 2));
+	map.spawns.set('farm1', rect(322, 52, 2, 2));
+	map.spawns.set('farm2', rect(322, 116, 2, 2));
+	map.spawns.set('farm3', rect(322, 199, 2, 2));
+	map.spawns.set('jail', rect(306, 45, 2, 2));
+	map.spawns.set('bloc', rect(244, 38, 2, 2));
+	map.spawns.set('park', rect(229, 133, 1, 1));
+	map.spawns.set('guns', rect(103, 26, 2, 2));
 
-	map.spawns.set('trader', rect(37, 44, 2, 2));
-	map.spawns.set('village', rect(140, 21, 2, 2));
-	map.spawns.set('raidcamp', rect(60, 135, 3, 3));
-	map.spawns.set('park', rect(90, 119, 2, 4));
-	map.spawns.set('saloon', rect(37.5, 71.25, 2.75, 1));
-	map.spawns.set('base', rect(91, 5, 2, 1));
-	map.spawns.set('tents', rect(119, 95, 2, 1));
-	map.spawns.set('river', rect(90, 146, 1, 1));
-	map.spawns.set('grip', rect(94, 42, 1, 1));
-	map.spawns.set('guns', rect(21, 18, 2, 1));
-	map.spawns.set('town', rect(41, 10, 5, 3));
-	map.spawns.set('junk', rect(8, 152, 2, 2));
-
-	map.spawns.set('manhole1', rect(39.75, 30.5, 2, 1.25));
-	map.spawns.set('manhole-top', rect(67.84375, 14.5, 2, 1.25));
-	map.spawns.set('manhole-boat', rect(18.6875, 91.75, 1, 0.75));
-	map.spawns.set('manhole-bottomleft', rect(30, 136.5, 2, 1.25));
-	map.spawns.set('manhole-bottomright', rect(119.5, 125.25, 2, 1.25));
-	map.spawns.set('manhole-topright', rect(126.875, 45.5, 2, 1.25));
+	//wip
+	map.spawns.set('train', rect(262, 237, 2, 2));
 
 	// npcs
+	spawnDeathGrip({
+		points: [
+			point(133.25, 141.5),
+			point(14.125, 285.5),
+			point(222, 170)
+		],
+		map,
+		world,
+		presenceTime: () => SECOND * 1.75,
+		reSpawnTime: () => random(MINUTE * 40, MINUTE * 70),
+	});
+
+	spawnGhoul({
+		points: [
+			point(7.000, 43.375),
+			point(74.750, 9.000),
+			point(264.000, 13.000),
+			point(303.000, 106.000),
+			point(192.000, 202.000),
+			point(199.000, 283.000),
+			point(264.000, 264.000),
+			point(54.000, 254.000),
+		],
+		map,
+		world,
+		presenceTime: () => SECOND * 1.75,
+		reSpawnTime: () => random(MINUTE * 40, MINUTE * 70),
+	});
+
+	//sihayhamo campfire blocks
+	add(entities.trigger4x4(104.500, 17.000));
+	add(entities.trigger4x4(97.000, 21.000));
+	add(entities.trigger4x4(101.000, 21.000));
+	add(entities.trigger4x4(105.000, 21.000));
+	add(entities.trigger4x4(97.000, 25.000));
+	add(entities.trigger4x4(101.000, 25.000));
+	add(entities.trigger4x4(105.000, 25.000));
+	add(entities.trigger4x4(109.000, 25.000));
+	add(entities.trigger4x4(102.000, 29.000));
+	add(entities.trigger4x4(106.000, 29.000));
+	add(entities.trigger4x4(110.000, 29.000));
+	add(entities.trigger4x4(102.000, 33.000));
+	add(entities.trigger4x4(106.000, 33.000));
+	add(entities.trigger4x4(110.000, 33.000));
 	const npcs = [
 		createNPCSihayhamo([
-			point(24.5, 16.6),
-			point(25, 19),
-			point(20.52, 18.6),
-			point(24.67, 23.1),
-			point(18.94, 22.79),
-			point(21.17, 22.77),
-			point(23.38, 20.04),
-			point(19.89, 19.38),
-			point(17.88, 16.75),
+			point(99.906, 26.167),
+			point(106.656, 25.083),
+			point(110.875, 29.083),
+			point(108.750, 29.208),
+			point(109.313, 32.792),
+			point(112.000, 32.958),
+			point(105.250, 34.708),
+			point(107.500, 32.542),
+			point(107.125, 29.167),
+			point(101.156, 28.708),
 		], world),
-		createNPCNitroExpress(22.5, 14.875, map, world),
+		createNPCNitroExpress(102.625, 23, map, world),
 	];
 	npcs.forEach(npc => add(npc));
 
@@ -1563,7 +825,7 @@ export function createMainMap(world: World): ServerMap {
 	//const giveLantern = createCoolDownGive(entities.lanternOn.type, MINUTE * 2);
 
 	const isWinter = world.season === Season.Winter;
-	const isHalloween = world.holiday === Holiday.Halloween;
+	//const isHalloween = world.holiday === Holiday.Halloween;
 
 	const addWoodenFence = createWoodenFenceMaker(world, map);
 	const addStoneWall = createStoneWallFenceMaker(world, map);
@@ -1677,36 +939,6 @@ export function createMainMap(world: World): ServerMap {
 		}
 		cliffWall3(x + h - 1, y);
 	}
-	function cliffVerLeft(x: number, y: number, h: number) {
-		for (let i = 0; i < h; i++) {
-			add(entities.cliffVer1(x, y + i));
-			lockTiles(map, x - 1, y - 1, 1, 3 + i);
-		}
-	}
-	function cliffVerRight(x: number, y: number, h: number) {
-		for (let i = 0; i < h; i++) {
-			add(entities.cliffVer2(x, y + i));
-			lockTiles(map, x, y - 1, 1, 3 + i);
-		}
-	}
-	function cliffSideLeft(x: number, y: number, h: number, flat?: boolean) {
-		add(entities.cliffSideLeft1(x, y));
-		for (let i = 0; i < (h - 2); i++) {
-			add(entities.cliffSideLeft2(x, y + 1 + i));
-		}
-		if (flat) {
-			add(entities.cliffSideLeft2(x, y + h - 1));
-		} else {
-			add(entities.cliffSideLeft3(x, y + h - 1));
-		}
-	}
-	function cliffSideRight(x: number, y: number, h: number) {
-		add(entities.cliffSideRight1(x, y));
-		for (let i = 0; i < (h - 2); i++) {
-			add(entities.cliffSideRight2(x, y + 1 + i));
-		}
-		add(entities.cliffSideRight3(x, y + h - 1));
-	}
 	function cliffWallDiagL(x: number, y: number) {
 		add(entities.cliffWallDiag1(x, y));
 		cliffDecalsL(x, y);
@@ -1717,568 +949,6 @@ export function createMainMap(world: World): ServerMap {
 		cliffDecalsR(x, y);
 		lockTiles(map, x - 1, y - 1, 2, 6);
 	}
-
-	//aa
-	cliffWallDiagR(111, 26);
-	cliffWallDiagR(114, 4);
-	cliffWallDiagR(111, 5);
-	cliffWallDiagR(114, 25);
-	cliffWallDiagR(104, 27);
-	cliffWallDiagR(89, 22);
-	cliffWallDiagL(95, 24);
-	cliffWallDiagL(96, 27);
-	cliffWallDiagR(55, 8);
-	cliffWallDiagR(9, 7);
-	cliffWallDiagL(13, 7);
-	cliffWallDiagL(25, 7);
-	cliffWallDiagL(27, 8);
-	cliffWallDiagR(17, 7);
-	cliffWallDiagR(6, 15);
-	cliffWallDiagR(8, 14);
-	cliffWallDiagR(3, 16);
-	cliffWallDiagL(23, 49);
-	cliffWallDiagL(13, 49);
-	cliffWallDiagL(9, 48);
-	cliffWallDiagR(0, 50);
-	cliffWallDiagR(3, 49);
-	cliffWallDiagR(17, 49);
-	cliffWallDiagR(5, 48);
-	cliffWallDiagR(30, 49);
-	cliffWallDiagR(32, 48);
-	cliffWallDiagR(42, 22);
-	cliffWallDiagL(31, 21);
-	cliffWallDiagL(36, 22);
-	cliffWallDiagL(28, 20);
-	cliffWallDiagR(51, 19);
-	cliffWallDiagL(47, 19);
-	cliffWallDiagR(45, 35);
-	cliffWallDiagR(44, 36);
-	cliffWallDiagL(52, 34);
-	cliffWallDiagR(58, 34);
-	cliffWallDiagR(66, 30);
-	cliffWallDiagR(67, 29);
-	cliffWallDiagR(73, 25);
-	cliffWallDiagR(77, 24);
-	cliffWallDiagR(83, 23);
-	cliffWallDiagR(115, 1);
-	cliffWallDiagR(68, 26);
-	cliffWallDiagR(53, 18);
-	cliffWallDiagR(33, 40);
-	cliffWallDiagR(35, 36);
-	cliffWallDiagR(59, 31);
-	cliffWallDiagR(54, 9);
-	cliffWallDiagR(34, 37);
-	cliffWallDiagL(40, 36);
-	cliffWall(53, 35, 5);
-	cliffWall(97, 28, 7);
-	cliffWall(105, 27, 6);
-	cliffWall(18, 7, 7);
-	add(entities.cliffFix(7, 15));
-	cliffWall(4, 16, 2);
-	cliffWall(0, 17, 3);
-	cliffWall(14, 50, 3);
-	cliffWall(6, 48, 3);
-	cliffWall(1, 50, 2);
-	cliffWall3(4, 49);
-	cliffWall(10, 49, 3);
-	cliffWall(24, 50, 6);
-	cliffWall(37, 23, 5);
-	cliffWall(48, 20, 3);
-	cliffWall3(52, 19);
-	cliffWall(32, 22, 4);
-	cliffWall(29, 21, 2);
-	cliffWall(60, 31, 6);
-	cliffWall3(31, 49);
-	cliffWall(69, 26, 4);
-	cliffWall(112, 5, 2);
-	cliffWall(112, 26, 2);
-	cliffWall(74, 25, 3);
-	cliffWall(78, 24, 5);
-	cliffWall(84, 23, 5);
-	cliffWall(14, 8, 3);
-	cliffWall1(26, 8);
-	cliffWall(41, 37, 3);
-	cliffWall(36, 36, 4);
-
-	add(entities.cliffDiag2(55, 2));
-	lockTile(map, 54, 3);
-	add(entities.cliffDiag2(113, 16));
-	lockTile(map, 112, 17);
-	add(entities.cliffDiag2(114, 19));
-	lockTile(map, 113, 20);
-	add(entities.cliffDiag2(111, 15));
-	lockTiles(map, 110, 15, 3, 2);
-	add(entities.cliffHor(112, 16));
-
-	cliffSideLeft(46, 33, 5);
-	cliffSideLeft(59, 32, 5);
-	cliffSideLeft(115, 20, 8);
-	cliffSideLeft(114, 17, 2, true);
-	cliffSideLeft(111, 6, 9, true);
-	cliffSideLeft(115, 2, 5);
-	cliffSideLeft(116, 0, 4);
-	cliffSideLeft(90, 21, 4);
-	cliffSideLeft(33, 41, 10);
-	cliffSideLeft(18, 47, 5);
-	cliffSideLeft(10, 5, 5);
-	cliffSideLeft(9, 8, 9);
-	cliffSideLeft(43, 19, 6);
-	cliffSideLeft(54, 10, 11);
-	cliffSideLeft(56, 3, 8);
-	cliffSideLeft(55, 0, 2, true);
-	cliffSideLeft(68, 27, 5);
-	cliffSideLeft(34, 38, 5);
-
-	cliffSideRight(51, 33, 4);
-	cliffSideRight(46, 18, 4);
-	cliffSideRight(27, 9, 14);
-	cliffSideRight(12, 5, 5);
-	cliffSideRight(94, 21, 6);
-	cliffSideRight(95, 25, 5);
-	cliffSideRight(22, 47, 5);
-
-	cliffVerLeft(47, 18, 1);
-	cliffVerLeft(28, 9, 11);
-	cliffVerLeft(13, 5, 2);
-	cliffVerLeft(95, 21, 3);
-	cliffVerLeft(96, 25, 2);
-	cliffVerLeft(23, 47, 2);
-	cliffVerLeft(52, 33, 1);
-
-	cliffVerRight(54, 0, 2);
-	cliffVerRight(55, 3, 5);
-	cliffVerRight(53, 10, 8);
-	cliffVerRight(89, 21, 1);
-	cliffVerRight(115, 0, 1);
-	cliffVerRight(114, 2, 2);
-	cliffVerRight(110, 6, 9);
-	cliffVerRight(113, 17, 2);
-	cliffVerRight(114, 20, 5);
-	cliffVerRight(67, 27, 2);
-	cliffVerRight(33, 38, 2);
-	cliffVerRight(32, 41, 7);
-	cliffVerRight(17, 47, 2);
-	cliffVerRight(9, 5, 2);
-	cliffVerRight(8, 8, 6);
-	cliffVerRight(42, 19, 3);
-	cliffVerRight(45, 33, 2);
-	cliffVerRight(58, 32, 2);
-	//trees
-	addEntities(entities.tree5(79.875, 4.125, 0));
-	addEntities(entities.tree5(77.65625, 7.875, 0));
-	addEntities(entities.tree5(106.1875, 16.958, 0));
-	addEntities(entities.tree5(112.625, 3.708, 0));
-	addEntities(entities.tree5(112.25, 17.958, 0));
-	addEntities(entities.tree5(74.96875, 3.667, 0));
-	addEntities(entities.tree(77.6875, 1.667, 0));
-	addEntities(entities.tree(77.5625, 19.917, 0));
-	addEntities(entities.tree(66.75, 2.667, 0));
-	addEntities(entities.tree(32.15625, 19.25, 0));
-	addEntities(entities.tree(2.3125, 3.583, 0));
-	addEntities(entities.tree5(8.34375, 6.625, 0));
-	addEntities(entities.tree5(0.6875, 15.958, 0));
-	addEntities(entities.tree5(27.625, 7.792, 0));
-	addEntities(entities.tree5(40.71875, 21.75, 0));
-	addEntities(entities.tree5(54.21875, 6.42, 0));
-	addEntities(entities.tree5(29.03125, 17.833, 0));
-	addEntities(entities.tree5(68.0625, 5.25, 0));
-	addEntities(entities.tree5(83.21875, 21.708, 0));
-	addEntities(entities.tree5(64.8125, 30.083, 0));
-	addEntities(entities.tree5(65.84375, 28.417, 0));
-	addEntities(entities.tree5(70.90625, 24.542, 0));
-	addEntities(entities.tree5(54.84375, 13, 0));
-	addEntities(entities.tree5(52.125, 22.708, 0));
-	addEntities(entities.tree4(79.4375, 5.917, 0));
-	addEntities(entities.tree4(80.21875, 9.292, 0));
-	addEntities(entities.tree4(104.78125, 17.208, 0));
-	addEntities(entities.tree4(113.53125, 20.125, 0));
-	addEntities(entities.tree4(111.15625, 2.083, 0));
-	addEntities(entities.tree4(102.09375, 26.292, 0));
-	addEntities(entities.tree4(84.4375, 22.042, 0));
-	addEntities(entities.tree4(71.9375, 24.833, 0));
-	addEntities(entities.tree4(63.625, 28.458, 0));
-	addEntities(entities.tree4(69.875, 3.5, 0));
-	addEntities(entities.tree4(28.21875, 18.5, 0));
-	addEntities(entities.tree4(34.71875, 25.292, 0));
-	addEntities(entities.tree4(57.21875, 32.917, 0));
-	add(entities.tree3(54.25, 14.625));
-	add(entities.tree3(75.65625, 5.542));
-	add(entities.tree3(80.6875, 12.125));
-	add(entities.tree3(78.03125, 3.625));
-	add(entities.tree3(66.46875, 4.5));
-	add(entities.tree3(51.1875, 23.5));
-	add(entities.tree3(47.65625, 2.25));
-	add(entities.tree3(1.5625, 15.375));
-	add(entities.tree3(1.28125, 5.125));
-	add(entities.tree2(2.53125, 5.542));
-	add(entities.tree2(28.6875, 20.125));
-	add(entities.tree2(54.09375, 7.958));
-	add(entities.tree2(78.78125, 7.375));
-	add(entities.tree2(82.25, 23.292));
-	add(entities.tree2(113.875, 21.292));
-	add(entities.tree2(103.59375, 16.583));
-	add(entities.tree2(114.4375, 1.208));
-	addEntities(entities.tree7(73.75, 4.875, 0));
-	addEntities(entities.tree7(55.25, 15.208, 0));
-	addEntities(entities.pine(56.8125, 5.417, 0));
-	addEntities(entities.pine(67.40625, 24.75, 0));
-	addEntities(entities.pine(75.5625, 13.625, 0));
-	addEntities(entities.pine(72.71875, 9.542, 0));
-	addEntities(entities.pine(64.53125, 18.25, 0));
-	addEntities(entities.pine(110.75, 24.833, 0));
-	addEntities(entities.pine(108.6875, 5.667, 0));
-	addEntities(entities.pine(96.875, 25.583, 0));
-	addEntities(entities.pine(52.8125, 8.25, 0));
-	addEntities(entities.pine(30.03125, 25.417, 0));
-	addEntities(entities.pine(42.6875, 36, 0));
-	addEntities(entities.pine3(79.59375, 13.708, 0));
-	addEntities(entities.pine3(85.4375, 21.583, 0));
-	addEntities(entities.pine3(74.3125, 7.333, 0));
-	addEntities(entities.pine3(71.8125, 2.750, 0));
-	addEntities(entities.pine3(66.90625, 6.875, 0));
-	addEntities(entities.pine3(58.09375, 3.875, 0));
-	addEntities(entities.pine3(65.78125, 9.542, 0));
-	addEntities(entities.pine3(69.53125, 25.042, 0));
-	addEntities(entities.pine3(56.0625, 18, 0));
-	addEntities(entities.pine3(53.65625, 22.292, 0));
-	addEntities(entities.pine3(56.34375, 33.542, 0));
-	addEntities(entities.pine3(41.03125, 35.375, 0));
-	addEntities(entities.pine3(33.5625, 26.083, 0));
-	addEntities(entities.pine3(28.5625, 25.708, 0));
-	addEntities(entities.pine3(15.03125, 11.5, 0));
-	addEntities(entities.pine3(30.09375, 2.667, 0));
-	addEntities(entities.pine3(6.90625, 19.583, 0));
-	addEntities(entities.pine4(4.125, 19.792, 0));
-	addEntities(entities.pine4(58.53125, 8.042, 0));
-	addEntities(entities.pine4(56.65625, 9.167, 0));
-	addEntities(entities.pine4(54.5625, 19.708, 0));
-	addEntities(entities.pine4(78.4375, 11.25, 0));
-	addEntities(entities.pine4(86.71875, 22.333, 0));
-	addEntities(entities.pine4(109.5, 9, 0));
-	addEntities(entities.pine4(103.3125, 26, 0));
-	addEntities(entities.pine4(74.1875, 11.875, 0));
-	addEntities(entities.pine4(32.375, 26.875, 0));
-	addEntities(entities.pine4(44.125, 34.375, 0));
-	add(entities.tree2(30.6875, 27.375));
-	addEntities(entities.pine5(61.1875, 29.083, 0));
-	addEntities(entities.pine5(68.78125, 23, 0));
-	addEntities(entities.pine5(57.65625, 11.292, 0));
-	addEntities(entities.pine5(56.21875, 12.917, 0));
-	addEntities(entities.pine5(70.71875, 7, 0));
-	addEntities(entities.pine5(77.875, 14.833, 0));
-	addEntities(entities.pine5(73.59375, 24.042, 0));
-	addEntities(entities.pine5(71.65625, 22, 0));
-	addEntities(entities.pine5(97.78125, 26.583, 0));
-	addEntities(entities.pine5(112.25, 25.292, 0));
-	addEntities(entities.pine5(109.5625, 3.792, 0));
-	add(entities.tree2(110.6875, 4.667, 0));
-	addEntities(entities.pine5(100.5, 16.625, 0));
-	addEntities(entities.pine5(65.1875, 19.75, 0));
-	addEntities(entities.pine5(63.625, 23, 0));
-	addEntities(entities.pine4(63.1875, 19.375, 0));
-	addEntities(entities.pine3(66.40625, 18.208, 0));
-	addEntities(entities.pine3(62.59375, 24.083, 0));
-	addEntities(entities.pine3(69.28125, 6.208, 0));
-	addEntities(entities.pine3(62.53125, 30.333, 0));
-	add(entities.tree3(68.53125, 7.708));
-	add(entities.tree3(99.5, 17.375));
-	add(entities.tree3(100.9375, 25.708));
-	add(entities.tree3(113.25, 23.583));
-	add(entities.tree3(108.65625, 10.5));
-	addEntities(entities.tree4(66.09375, 22.25, 0));
-	addEntities(entities.tree4(71.53125, 9.458, 0));
-	addEntities(entities.tree7(74.71875, 14.958, 0));
-	addEntities(entities.tree5(64.65625, 24.750, 0));
-	addEntities(entities.tree5(59.625, 29.625, 0));
-	addEntities(entities.tree5(17.8125, 22, 0));
-	addEntities(entities.tree5(38.84375, 34.167, 0));
-	addEntities(entities.tree5(24.25, 48.542, 0));
-	addEntities(entities.tree(15, 48.708, 0));
-	addEntities(entities.tree(2.3125, 24.792, 0));
-	add(entities.tree2(22.5, 1.083));
-	add(entities.tree2(13.125, 6.25));
-	add(entities.tree3(18.875, 5.875));
-	add(entities.tree3(17, 36));
-	addEntities(entities.tree4(25.5, 42.417, 0));
-	addEntities(entities.tree5(5.84375, 42.042, 0));
-	addEntities(entities.tree5(6.21875, 30, 0));
-	addEntities(entities.tree4(18, 34.792, 0));
-	addEntities(entities.tree4(7.28125, 33.75, 0));
-	addEntities(entities.tree7(13.875, 40.667, 0));
-	addEntities(entities.pine4(14.1875, 34.75, 0));
-	addEntities(entities.pine4(1.90625, 39.667, 0));
-	addEntities(entities.pine5(6.90625, 43.833, 0));
-	addEntities(entities.pine5(30.625, 47.042, 0));
-	addEntities(entities.pine5(25.90625, 31.5, 0));
-	addEntities(entities.tree(22.28125, 37.25, 0));
-	addEntities(entities.tree5(33.03125, 32.167, 0));
-	addEntities(entities.tree5(29.25, 34.417, 0));
-	addEntities(entities.tree7(9.125, 21.125, 0));
-	addEntities(entities.tree7(32.28125, 39.25, 0));
-	addEntities(entities.pine4(11.34375, 25.5, 0));
-	addEntities(entities.pine3(15.53125, 29.125, 0));
-	addEntities(entities.pine3(12.78125, 42.333, 0));
-	addEntities(entities.pine3(28.78125, 39.292, 0));
-	addEntities(entities.pine3(27.15625, 46.708, 0));
-
-	addEntities(entities.pine(2.96875, 57.125, 0));
-	addEntities(entities.tree5(4.8125, 61.5, 0));
-	addEntities(entities.pine3(8.5625, 61, 0));
-	addEntities(entities.tree(3.25, 68.5, 0));
-
-	//qwer
-	add(entities.movecart(32.5625, 10.042));
-	add(entities.shelterSofaFront(37.53125, 3.75));
-	add(entities.shelterStellar(33.78125, 3.875));
-	add(entities.cartWheel(32.5, 4));
-	add(entities.cartBody(52.5625, 6.5));
-	add(entities.cartBodyBack(52.5625, 5.875));
-	add(entities.shelterCans2A(33.78125, 3.875));
-	add(entities.shelterCans4A(33.78125, 3.875));
-	add(entities.shelterCans3B(33.78125, 3.875));
-	add(entities.retrochairleftA(32.34375, 4.083));
-	add(entities.trashbottle1(37, 4.583));
-	add(entities.trashbottlebroken1(54.53125, 14.208));
-	add(entities.trashbottlebroken2(40.8125, 26.125));
-	add(entities.buildingToilet(26.5, 2));
-	add(entities.tumba2(38, 5.75));
-	add(entities.sewersBed2(28.375, 11.792));
-	add(entities.sewersBed3(28.375, 10.792));
-	add(entities.clothesrack1(21.53125, 6.125));
-	add(entities.target1(25.15625, 12.208));
-	add(entities.target3(20.75, 22));
-	add(entities.ammobox2(36.65625, 3.958));
-	add(entities.ammobox3(51.96875, 11.875));
-	add(entities.ammobox3(52.125, 11.417));
-	add(entities.ammobox2(52.28125, 12.292));
-	add(entities.ammobox2(49.84375, 12.708));
-	add(entities.ammobox3(49.6875, 13.208));
-	add(entities.locker1metal(30.03125, 10.625));
-	add(entities.locker2metal(29.09375, 10.792));
-	add(entities.fridge1(48.4375, 5.75));
-	add(entities.bedrollopen(50.40625, 10.75));
-	add(entities.bedroll(40.1875, 17.875));
-	add(entities.bedroll(39.34375, 17.833));
-	add(entities.safe2(38.25, 18.75));
-	add(entities.bottle1(38.625, 18.958));
-	add(entities.posterPinkieTall(29.625, 9.917));
-	add(entities.cardboardbox(32.03125, 3.875));
-	add(entities.sofa1(49.03125, 17.042));
-	add(entities.radio1Tall(38.71875, 5.792));
-	add(entities.bucketwater(26.96875, 3.125));
-	add(entities.sparklecola1(49.75, 17.375));
-	add(entities.lanternOn(52.5625, 14.792));
-	add(entities.lanternOn(40.71875, 6.292));
-	add(entities.lanternOn(47.78125, 23.542));
-	add(entities.lanternOn(31.8125, 12.292));
-	add(entities.lanternOn(20.9375, 14.875));
-	add(entities.lanternOn(20.125, 21.625));
-
-	add(entities.collider2x1nofly(32.25, 4));
-	add(entities.collider1x1nofly(35, 5));
-
-	add(entities.benchtableBenchRuined2 (15, 4.75));
-	add(entities.benchtableTableRuined (15, 7));
-
-	add(entities.fence1(49, 19.625));
-	add(entities.fence2(39, 22.625));
-	add(entities.fence2(55, 34.625));
-	add(entities.fence3(20.875, 6.625));
-	add(entities.fence1(0.84375, 16.625));
-	add(entities.fence3(100, 27.625));
-	add(entities.fence2(107.375, 26.625));
-
-	add(entities.benchFront3(33.375, 20.25));
-	add(entities.benchSeatH3(33.375, 20.25));
-	tent2brown(50.90625, 14, add);
-	tent2green(39.0625, 21, add);
-	cargo(29.40625, 13, true, 1, false, 2, add);
-	add(entities.crate1A(31.34375, 9.875));
-	add(entities.crate1B(31.5, 11.125));
-	add(entities.crate1ATall(31.125, 11.17));
-	add(entities.barrel1red(31.0625, 11.75));
-	add(entities.barrel1blueTall(31.0625, 11.75));
-	add(entities.barrel1khaki(31.125, 12.5));
-	add(entities.barrel1yellow(32, 12));
-	house6(29.40625, 14.1, add);
-	house4(49.625, 5.125, add);
-	add(entities.mainmapHouse4door(50.09375, 5.25));
-
-	tent1blueshort(37.78125, 5.75, add);
-	const ety1 = 37;
-	tent1greenlong(70 - ety1, 5.5, add);
-	add(entities.metalsheetA(69.5625 - ety1, 5.75));
-	add(entities.metalsheet1(69.59375 - ety1, 5.75));
-	add(entities.metalsheet1(69.875 - ety1, 5.75));
-	add(entities.metalsheet1(70.15625 - ety1, 5.75));
-	add(entities.metalsheet1(70.4375 - ety1, 5.75));
-	add(entities.metalsheet1(70.71875 - ety1, 5.75));
-	add(entities.metalsheet1(71 - ety1, 5.75));
-	add(entities.metalsheet1(71.28125 - ety1, 5.75));
-	add(entities.metalsheet1(71.5625 - ety1, 5.75));
-	add(entities.metalsheetB(71.84375 - ety1, 5.75));
-	add(entities.collider3x1nofly(69.25 - ety1, 5));
-
-	house7(41.59375, 6, add);
-	add(entities.mainmapHouse7roof(42.25, 6.75));
-
-	add(entities.benchtableTaburetB(33.8125, 11.25));
-	add(entities.benchtableTaburetB(35.5, 10.25));
-	add(entities.benchtableTaburetB(36.6875, 10.5));
-	add(entities.benchtableTaburetB(38.125, 11.5));
-	add(entities.benchtableTaburetB(35.71875, 13.25));
-	add(entities.benchtableTableRuinedSmallerB(36, 13.125));
-	add(entities.drapis1Tall(35, 13.125));
-	add(entities.bottle1Tall3(36.34375, 13.21));
-	add(entities.mug1Tall1(37, 13.125));
-	add(entities.soup1Tall(35.84375, 13.17));
-	add(entities.soup1Tall2(35.46875, 13.25));
-	add(entities.soup1Tall2(36.59375, 13.21));
-
-	addWoodenFence(16, 11, 10, false);
-	addWoodenFence(16, 21, 5, true, true);
-	addWoodenFence(24, 21, 3, true);
-	house2(17.375, 13.75, add);
-	add(entities.mm2door(18.65625, 14.75));
-	add(entities.mm2broke3(23.25, 13.75));
-	add(entities.mm2broke1(20.84375, 13.75));
-	add(entities.mm2broke2(17.78125, 13.75));
-	add(entities.mm2broke2(22.8125, 13.75));
-	add(entities.mm2homefront(17.875, 14.75));
-	add(entities.gunsmithGunrack(20.90625, 13.75));
-	add(entities.gunsmithGunsign(18.6875, 21.5));
-	add(entities.powergenerator1(17.28125, 14.5));
-	add(entities.barrel1khaki(16.78125, 11.875));
-	add(entities.barrel1redTall(16.78125, 11.875));
-	add(entities.barrel1blue(17.0625, 12.625));
-	antennae(25.75, 13.75, true, false, add);
-	add(entities.benchFront2(25.5, 21.125));
-	add(entities.benchSeatH5(25.5, 21.125));
-	add(entities.radiosetRadioTall(21.5625, 14.5));
-	add(entities.table1wide(22.6875, 14.917));
-	add(entities.gunsmithRifle(22.6875, 14.917));
-	add(entities.gunsmithMess(21.53125, 14.5));
-
-
-	add(entities.trigger4x4(16.5, 15.75));
-	add(entities.trigger4x4(20.5, 15.75));
-	add(entities.trigger4x4(16.5, 19.75));
-	add(entities.trigger4x4(20.5, 19.75));
-	add(entities.trigger3x3(26, 20.75));
-	add(entities.trigger3x3(26, 17.75));
-	add(entities.trigger3x3(26, 14.75));
-
-	add(entities.ammobox1green(26.25, 14.875));
-	add(entities.ammobox1greenTall(26.25, 14.875));
-	add(entities.ammobox1556whiteTall(26.25, 14.875));
-	add(entities.ammobox1brownTall2(26.25, 14.875));
-	add(entities.ammobox1556yellowTall2(26.25, 14.875));
-	add(entities.ammobox1brown(25.9375, 15.625));
-	add(entities.ammobox1green(21.34375, 14.5));
-	add(entities.ammobox1556white(21.34375, 14.5));
-
-	tent3(9.65625, 33.375, add);
-	antennae(3.5, 41.875, false, false, add);
-	addCampfireHam(11, 38.5);
-	add(entities.benchtableTableRuined(7.25, 38.5));
-	add(entities.benchtableBenchRuined3(7.25, 38.75));
-	add(entities.benchtableBenchRuined2(7.25, 36.25));
-
-	//caps
-	add(entities.collider1x1nofly(38, 41));
-	add(entities.dogHouse(34, 42.25));
-	add(entities.tumba3 (37.59375, 42.5));
-	add(entities.graffitiShop(37.59375, 42.5));
-	tent1brownlong(37.5, 41.59, add);
-	add(entities.mrebox(38.3125, 41.375));
-	add(entities.cardboardbox(36.4375, 41.5));
-	add(entities.cardboardbox(36.71875, 40.5));
-	add(entities.mreboxTall(36.53125, 40.5));
-	add(entities.mrebox(38.15625, 40.5));
-	add(entities.mreboxTall(38.15625, 40.5));
-	add(entities.mreboxTall2(38.15625, 40.5));
-	add(entities.tradePost(37, 48));
-	add(entities.tradePost(40, 48));
-	add(entities.tradePostBanner(37, 48));
-	add(entities.tradePostShadow(37.125, 47.75));
-	addWoodenFence(33, 48, 4);
-	addWoodenFence(40, 48, 3);
-	addWoodenFence(43, 40, 8, false, false, true);
-	add(entities.cartBody(41.9, 47.375));
-	if (isHalloween) {
-		add(entities.scytheProp(36.90625, 41.67));
-		add(entities.scytheProp2(41.8125, 47.375));
-	} else {
-		add(entities.cartCover2(41.9, 47.375));
-	}
-	add(entities.cartBodyBack(41.9, 46.75));
-	add(entities.crate1B(41.125, 41.25));
-	add(entities.crateCover3(41.125, 41.25));
-	add(entities.crate1B(42.1875, 41.5));
-	add(entities.crate1ATall3(42.28125, 41.5));
-	add(entities.crate3A(42, 42.25));
-
-	addEntities(entities.tree5(33.78125, 44.25, 0));
-	addEntities(entities.tree5(42.09375, 43.25, 0));
-	addEntities(entities.tree4(40.25, 41.25, 0));
-	add(entities.tree2(35.25, 39.875, 0));
-
-	add(entities.barrel1blue(39.96875, 40.625));
-	add(entities.barrel1red(42.3125, 46.125));
-	add(entities.barrel1khaki(33.90625, 46.25));
-	add(entities.barrel1blue(34.25, 47.375));
-	add(entities.barrel1yellow(33.1875, 47));
-	add(entities.barrel1redTall(33.1875, 47));
-
-	// graveyard
-	grave(60.5, 2.5, false, add);
-	grave(61.8125, 2.25, false, add);
-	add(entities.graveCrossBullet(61.8125, 2.5));
-	add(entities.bottle1(62.0625, 2.875));
-	grave(63.1875, 2.42, false, add);
-	grave(64.5, 2.7, false, add);
-	grave(60.53125, 5.5, true, add);
-	grave(64.4375, 5.375, true, add);
-	add(entities.rose(64.3125, 6.5));
-	addStoneWall(59.5, 2, 3);
-	addStoneWall(59.5, 2, 3, false, true, true);
-	addStoneWall(65.5, 2, 3, false, true, true);
-	addStoneWall(59.5, 8, 1);
-	addStoneWall(63.5, 8, 1);
-	add(entities.pizzaSpoiledLying(64.65625, 2.96));
-
-	/*const plank = () => sample(entities.planks)!;
-	const shortPlank = () => sample(entities.planksShort)!;*/
-
-	//houses
-	add(entities.houseBroken(64.6, 54));
-	add(entities.houseBrokenFront(64.59375, 57));
-	add(entities.houseBrokenFront(78.28125, 57.2083));
-	add(entities.houseBroken(65.15625, 66.0416));
-	add(entities.houseBroken(55, 80));
-	add(entities.houseBrokenFront(60.59375, 83));
-	add(entities.houseBroken(60.6, 80));
-
-	add(entities.safeburied1 (91.875, 52.75));
-
-	add(entities.hotdogStand1(102.84375, 53));
-	add(entities.hotdogStand2(102.84375, 53));
-
-
-	add(entities.benchtableTableRuined(88, 64));
-	add(entities.benchtableBenchRuined3(88, 64.25));
-	add(entities.benchtableBenchRuined(88, 61.75));
-
-	add(entities.benchtableTableRuined(124, 93));
-	add(entities.benchtableBenchRuined(124, 93.25));
-	add(entities.benchtableBenchRuined2(124, 90.75));
-	add(entities.skull2(125.375, 93.5));
-	add(entities.sparkleCola1Tall(125, 93));
-	add(entities.bowlGreyTall1(123.21875, 93));
-
-	add(entities.benchtableTableRuined(154, 154));
-	add(entities.benchtableBenchRuined2(154, 154.25));
-	add(entities.benchtableBenchRuined(154, 151.75));
 
 	const addRadiationParticle = (x: number, y: number) => {
 		const entity = add(entities.particlesRadiation(x, y));
@@ -2313,46 +983,32 @@ export function createMainMap(world: World): ServerMap {
 		addRadiationParticle(x + 0.938 + rand, y + rand);
 	};
 
-	if (BETA) {
-		add(entities.collider3x1nofly(45.28125, 64.75));
-		add(entities.collider2x1nofly(47.46875, 64.75));
-		caveElevator(46, 64, false, world, add);
-		add(entities.testmap(47.34375, 68.75));
-		add(entities.ladderInteractible(47.25, 67.125)).trigger = (_, client) => goToMap(world, client, 'secondmap');
-		map.spawns.set('test', rect(47, 70, 2.75, 1));
+	let TESTMAPELEVATOR = false;
+	if (BETA && TESTMAPELEVATOR) {
+		add(entities.collider3x1nofly(113.28125, 79.75));
+		add(entities.collider2x1nofly(115.46875, 79.75));
+		caveElevator(114, 79, false, world, add);
+		add(entities.testmap(115.34375, 83.75));
+		add(entities.ladderInteractible(115.25, 82.125)).trigger = (_, client) => goToMap(world, client, 'secondmap');
+		map.spawns.set('test', rect(115, 85, 2.75, 1));
 	}
 
 	const qs1 = 39.4375;
 	const qs2 = 8.125;
-	tower(45 - qs1, 22 - qs2, false, add);
-	add(entities.towerladder(45.15625 - qs1, 22.125 - qs2));
-	add(entities.metalsheetA(43.375 - qs1, 22.125 - qs2));
-	add(entities.metalsheet1(43.40625 - qs1, 22.125 - qs2));
-	add(entities.metalsheet1(43.6875 - qs1, 22.125 - qs2));
-	add(entities.metalsheet1(43.96875 - qs1, 22.125 - qs2));
-	add(entities.metalsheet1(44.25 - qs1, 22.125 - qs2));
-	add(entities.metalsheet1(44.53125 - qs1, 22.125 - qs2));
-	add(entities.metalsheet1(44.8125 - qs1, 22.125 - qs2));
-	add(entities.metalsheetB(45.09375 - qs1, 22.125 - qs2));
-	add(entities.towerbarber(43.625 - qs1, 20.542 - qs2));
+	tower(113 - qs1, 37 - qs2, false, add);
+	add(entities.towerladder(113.15625 - qs1, 37.125 - qs2));
+	add(entities.metalsheetA(111.375 - qs1, 37.125 - qs2));
+	add(entities.metalsheet1(111.40625 - qs1, 37.125 - qs2));
+	add(entities.metalsheet1(111.6875 - qs1, 37.125 - qs2));
+	add(entities.metalsheet1(111.96875 - qs1, 37.125 - qs2));
+	add(entities.metalsheet1(112.25 - qs1, 37.125 - qs2));
+	add(entities.metalsheet1(112.53125 - qs1, 37.125 - qs2));
+	add(entities.metalsheet1(112.8125 - qs1, 37.125 - qs2));
+	add(entities.metalsheetB(113.09375 - qs1, 37.125 - qs2));
+	add(entities.towerbarber(111 - qs1, 35.542 - qs2));
 
-
-	tower(135.625, 68.75, true, add);
-	add(entities.towerladder(134.6875, 68.875));
-	add(entities.metalsheetA(135.625, 68.875));
-	add(entities.metalsheet1(135.65625, 68.875));
-	add(entities.metalsheet1(135.9375, 68.875));
-	add(entities.metalsheet1(136.21875, 68.875));
-	add(entities.metalsheet1(136.5, 68.875));
-	add(entities.metalsheet1(136.78125, 68.875));
-	add(entities.metalsheetB(137.0625, 68.875));
-
-
-	add(entities.ladderInteractible(5.71875, 10.1)).trigger = (_, client) => teleportTo(client, 6.078125, 14.5625);
-	add(entities.ladderInteractible(5.71875, 13.4)).trigger = (_, client) => teleportTo(client, 6.078125, 9.5);
-
-	add(entities.ladderInteractible(134.6875, 68.209)).trigger = (_, client) => teleportTo(client, 135.25, 64.5);
-	add(entities.ladderInteractible(134.6875, 64.959)).trigger = (_, client) => teleportTo(client, 135.25, 69.375);
+	add(entities.ladderInteractible(73.71875, 25.1)).trigger = (_, client) => teleportTo(client, 74.078125, 29.5625);
+	add(entities.ladderInteractible(73.71875, 28.4)).trigger = (_, client) => teleportTo(client, 74.078125, 24.5);
 
 	// orchard / mine entrance
 
@@ -2361,471 +1017,15 @@ export function createMainMap(world: World): ServerMap {
 	//const mineEntrance = add(entities.mineEntrance(76.5, 23.08));
 	//mineEntrance.interact = (_, client) => goToMap(world, client, 'cave');
 
-	addWoodenFence(58, 38, 1);
-	addWoodenFence(62, 38, 9);
-	addWoodenFence(71, 38, 1, false, true, true);
-	addWoodenFence(71, 39, 3);
-	addWoodenFence(78, 39, 3);
-	addWoodenFence(81, 27, 12, false, true, true);
-	add(entities.lanternOn(77.97, 36.42));
-	add(entities.lanternOn(73.81, 39.21));
+	add(entities.pierMetal(74.0625, 92.209 - 0.5));
 
-	// bridge
-	/*add(plank()(110.7, 36.60));
-	add(shortPlank()(112.56, 36.60));
-	add(shortPlank()(110.18, 37.08));
-	add(plank()(112.06, 37.08));
-	add(plank()(110.71, 37.58));
-	add(shortPlank()(112.59, 37.58));
-	add(shortPlank()(110.21, 38.08));
-	add(plank()(112.09, 38.08));
-	add(plank()(110.63, 38.58));
-	add(shortPlank()(112.5625, 38.58));
-	add(entities.plankShadow(111.46, 38));
-	add(entities.pierLeg(111.46, 38));
-
-	add(entities.collider3x05(110.15625, 36.5));
-	add(entities.collider3x05(110.03125, 39.042));*/
-
-	add(entities.pierMetal(6.0625, 77.209 - 0.5));
-
-	pierBridge(4.375 - 0.5, 75.084 - 0.5, true, false, add);
-	pierBridge(12.40625 - 0.5, 75.209, false, true, add);
-	add(entities.triggerBoat(13.9375, 82.875)).trigger = (_, client) => goToMap(world, client, 'island');
-	add(createSignWithText(16.3125, 75.5, 'Party Island',
+	pierBridge(72.375 - 0.5, 90.084 - 0.5, true, false, add);
+	pierBridge(80.40625 - 0.5, 90.209, false, true, add);
+	add(entities.triggerBoat(81.9375, 97.875)).trigger = (_, client) => goToMap(world, client, 'island');
+	add(createSignWithText(84.3125, 90.5, 'Party Island',
 		`Hop on the boat to travel to an island, that is unique to your party`));
 
-	add(entities.crate1A(10.188, 73.292));
-	add(entities.crate1B(9.4375, 74.125));
-	add(entities.crate1BTall(10.313, 73.875));
-	add(entities.crateCover4(10.188, 73.292));
-	add(entities.crateCover2Tall(10.313, 73.875));
-	add(entities.crateCover3(9.4375, 74.125));
-	add(entities.crate2A(5.719, 80.625));
-	add(entities.crate2B(10.844, 73.875));
-	add(entities.crate3A(9.90625, 74.792));
-	add(entities.crate1B(5.219, 80));
-
-	add(entities.barrel1red(4.063, 70.292));
-	add(entities.barrelburied1yellow(3.531, 71.833));
-	add(entities.barrel1blueTall(4.125, 70.292));
-	add(entities.barrel1khaki(2.938, 70.458));
-	add(entities.barrel1khaki(13.844, 66.375));
-	add(entities.barrel1red(14.531, 65.917));
-
-	// plants
-	add(entities.largeLeafedBush1(13.59, 64.79));
-	add(entities.largeLeafedBush2(22.09, 68.75));
-	add(entities.largeLeafedBush2(30.25, 53.67));
-	add(entities.largeLeafedBush1(31.46, 52.66));
-	add(entities.largeLeafedBush4(33, 49.25));
-	add(entities.largeLeafedBush2(33.3125, 48.5));
-	add(entities.largeLeafedBush1(43.44, 52));
-	add(entities.largeLeafedBush2(70.69, 45.71));
-	add(entities.largeLeafedBush1(76.91, 43.58));
-	add(entities.largeLeafedBush2(77.75, 44.17));
-	add(entities.largeLeafedBush1(63.59, 46.58));
-	add(entities.largeLeafedBush2(76.71, 60.76));
-	add(entities.largeLeafedBush1(77.59, 60));
-	add(entities.largeLeafedBush2(80.88, 53.21));
-	add(entities.largeLeafedBush1(89.38, 57.71));
-	add(entities.largeLeafedBush2(104.41, 45.79));
-	add(entities.largeLeafedBush1(104.88, 46.58));
-	add(entities.largeLeafedBush2(105.81, 44.88));
-	add(entities.largeLeafedBush1(104.47, 32.75));
-	add(entities.largeLeafedBush2(103.72, 33.33));
-	add(entities.largeLeafedBush1(6.75, 54.875));
-	add(entities.largeLeafedBush2(125.03, 37));
-	add(entities.largeLeafedBush1(119.56, 47.92));
-	add(entities.largeLeafedBush2(124.69, 26.54));
-	add(entities.largeLeafedBush1(125.56, 26));
-	add(entities.largeLeafedBush1(121.69, 7.92));
-	add(entities.largeLeafedBush2(157.03, 66.88));
-	add(entities.largeLeafedBush1(152.81, 89.54));
-	add(entities.largeLeafedBush2(151.81, 81.04));
-	add(entities.largeLeafedBush1(152.06, 82));
-	add(entities.largeLeafedBush2(146.66, 94.96));
-	add(entities.largeLeafedBush1(156.56, 106.71));
-	add(entities.largeLeafedBush2(156.63, 107.92));
-
-
-	add(entities.largeLeafedBush2(131.53, 121.92));
-	add(entities.largeLeafedBush1(132.44, 133.67));
-	add(entities.largeLeafedBush2(132.84, 134.83));
-	add(entities.largeLeafedBush1(139, 131.58));
-	add(entities.largeLeafedBush2(125, 137.83));
-	add(entities.largeLeafedBush1(123.41, 138.33));
-	add(entities.largeLeafedBush2(119.81, 136.96));
-	add(entities.largeLeafedBush1(122.38, 120.63));
-	add(entities.largeLeafedBush1(113.66, 130.13));
-	add(entities.largeLeafedBush2(112, 118.17));
-	add(entities.largeLeafedBush1(107.94, 113.83));
-	add(entities.largeLeafedBush2(108.06, 114.79));
-	add(entities.largeLeafedBush1(105.28, 105.88));
-	add(entities.largeLeafedBush2(121.81, 107.25));
-	add(entities.largeLeafedBush1(122.84, 107.63));
-	add(entities.largeLeafedBush2(81, 112.33));
-	add(entities.largeLeafedBush1(81.69, 113.21));
-
-	add(entities.largeLeafedBush2(108, 147.17));
-	add(entities.largeLeafedBush1(117.75, 153.38));
-	add(entities.largeLeafedBush2(118.44, 152.58));
-	add(entities.largeLeafedBush1(132.625, 149.5));
-	add(entities.largeLeafedBush2(125.53, 145.4));
-	add(entities.largeLeafedBush1(124.72, 145.5));
-	add(entities.largeLeafedBush2(145.03, 144.92));
-	add(entities.largeLeafedBush1(118.06, 124.92));
-	add(entities.largeLeafedBush2(116.03, 94.42));
-	add(entities.largeLeafedBush2(105.25, 78.75));
-	add(entities.largeLeafedBush1(87.47, 89.54));
-	add(entities.largeLeafedBush2(87.97, 90));
-	add(entities.largeLeafedBush1(79.59, 84));
-	add(entities.largeLeafedBush2(77.88, 85.25));
-	add(entities.largeLeafedBush1(80.34, 91.42));
-	add(entities.largeLeafedBush2(90.81, 78.63));
-	add(entities.largeLeafedBush1(98, 63.71));
-	add(entities.largeLeafedBush2(42.41, 84.79));
-	add(entities.largeLeafedBush1(39.19, 82.92));
-	add(entities.largeLeafedBush2(30.78, 77.13));
-	add(entities.largeLeafedBush1(31.16, 78.08));
-
-	add(entities.largeLeafedBush1(14.09, 90.08));
-	add(entities.largeLeafedBush2(14.97, 89.17));
-	add(entities.largeLeafedBush1(31.59, 109.83));
-	add(entities.largeLeafedBush2(51.13, 95.04));
-	add(entities.largeLeafedBush1(50.34, 95.54));
-	add(entities.largeLeafedBush2(52.25, 96.21));
-	add(entities.largeLeafedBush1(67.65, 81.45));
-	add(entities.largeLeafedBush4(44.16, 53.21));
-	add(entities.largeLeafedBush3(31.16, 53.67));
-	add(entities.largeLeafedBush3(20.72, 69.42));
-	add(entities.largeLeafedBush4(12.88, 65.04));
-	add(entities.largeLeafedBush3(5.8125, 54.75));
-	add(entities.largeLeafedBush3(105.63, 45.58));
-	add(entities.largeLeafedBush4(117.41, 49.58));
-	add(entities.largeLeafedBush3(73.91, 66.96));
-	add(entities.largeLeafedBush4(76.68, 59.87));
-	add(entities.largeLeafedBush3(84.06, 64.33));
-	add(entities.largeLeafedBush4(81, 53.67));
-	add(entities.largeLeafedBush3(76.72, 44.54));
-	add(entities.largeLeafedBush4(62.81, 46.92));
-	add(entities.largeLeafedBush3(70.41, 46.63));
-	add(entities.largeLeafedBush3(30.34, 78.54));
-	add(entities.largeLeafedBush4(39.84, 83.38));
-	add(entities.largeLeafedBush3(42.06, 85.42));
-	add(entities.largeLeafedBush4(50.94, 96.17));
-	add(entities.largeLeafedBush3(30.97, 110.46));
-	add(entities.largeLeafedBush4(13.75, 95.92));
-	add(entities.largeLeafedBush3(14.41, 95.67));
-	add(entities.largeLeafedBush4(14.88, 90.13));
-	add(entities.largeLeafedBush3(26.59375, 120));
-	add(entities.largeLeafedBush4(95.78, 146.63));
-	add(entities.largeLeafedBush3(108.44, 148));
-	add(entities.largeLeafedBush4(93.25, 131.96));
-	add(entities.largeLeafedBush3(125.56, 146.2));
-	add(entities.largeLeafedBush4(123.97, 139.04));
-	add(entities.largeLeafedBush3(120.59, 137.38));
-	add(entities.largeLeafedBush4(118.65625, 153.459));
-	add(entities.largeLeafedBush3(111.16, 152.63));
-	add(entities.largeLeafedBush3(131.75, 149.25));
-	add(entities.largeLeafedBush3(144.16, 144.96));
-	add(entities.largeLeafedBush3(132.09, 135.33));
-	add(entities.largeLeafedBush4(138.16, 131.88));
-	add(entities.largeLeafedBush3(152.63, 131.21));
-	add(entities.largeLeafedBush3(131.56, 122.79));
-	add(entities.largeLeafedBush4(122.16, 121));
-	add(entities.largeLeafedBush3(122.22, 107.92));
-	add(entities.largeLeafedBush4(117.28, 125.38));
-	add(entities.largeLeafedBush3(111, 129));
-	add(entities.largeLeafedBush4(112.44, 119.13));
-	add(entities.largeLeafedBush3(107.25, 115.04));
-	add(entities.largeLeafedBush3(105.34, 106.79));
-
-	add(entities.largeLeafedBush3(87.47, 91.08));
-	add(entities.largeLeafedBush4(79.84, 85.33));
-	add(entities.largeLeafedBush3(104.3125, 78.75));
-	add(entities.largeLeafedBush4(98.38, 85.96));
-	add(entities.largeLeafedBush3(114.09, 92.21));
-	add(entities.largeLeafedBush4(115.81, 95.21));
-	add(entities.largeLeafedBush3(117.38, 69.625));
-	add(entities.largeLeafedBush4(147.13, 95.75));
-	add(entities.largeLeafedBush3(142.53, 98.54));
-	add(entities.largeLeafedBush4(157.44, 107.33));
-	add(entities.largeLeafedBush3(152.19, 90.08));
-	add(entities.largeLeafedBush3(151.38, 82.42));
-	add(entities.largeLeafedBush4(157.28, 67.79));
-	add(entities.largeLeafedBush3(157.97, 57.375));
-	add(entities.largeLeafedBush4(125.06, 27.17));
-	add(entities.largeLeafedBush3(125.66, 38.25));
-	add(entities.largeLeafedBush4(119.09, 48.54));
-	add(entities.largeLeafedBush3(116.81, 35.83));
-	add(entities.largeLeafedBush4(152.53, 5.75));
-	add(entities.largeLeafedBush3(121.41, 8.63));
-	add(entities.largeLeafedBush4(109.75, 26.25));
-	add(entities.largeLeafedBush3(109.38, 35.46));
-
-	// bridge
-	addWoodenFence(104, 36, 5);
-	addWoodenFence(105, 41, 3);
-
-	/*add(entities.plankhole4(110.875, 37.09));
-	add(entities.plankhole3(111.34375, 38.084));
-	add(entities.plankShadowBridge(109.40625, 36.792));*/
-
-	// north-east fields
-	addWoodenFence(134.75, 28.5, 2);
-	addWoodenFence(138.75, 28.5, 3);
-	addWoodenFence(134.75, 28.5, 4, false, true, true);
-	addWoodenFence(141.75, 28.5, 4, false, true, true);
-	addWoodenFence(134.75, 32.5, 7);
-
-
-	// harbor
-	addStoneWall(13.2, 67, 1);
-	addStoneWall(15.2, 61, 3, false, false, true);
-	addStoneWall(20, 64, 3, false, false, true);
-	addStoneWall(20, 70, 4);
-
-	tent2blue(135.25, 55, add);
-	add(entities.bedrollopen(134.625, 52.125));
-	add(entities.benchtableTaburet(136.5625, 55.75));
-	add(entities.whiskey1(136.75, 56.84));
-	tent2green(131, 92.125, add);
-	add(entities.bedrollopen(130.34375, 89.5));
-	add(entities.bedroll(132.28125, 90.125));
-	add(entities.bottle1(129.65625, 89.5));
-	add(entities.bottle2(130, 89.25));
-	add(entities.bottle2(129.875, 91.25));
-	add(entities.radio2(131.90625, 89.5));
-	tent2brown(124.1875, 88, add);
-	add(entities.bedrollopen(123.5625, 84.875));
-	add(entities.bedrollopen(123.5625, 86.375));
-	add(entities.ammobox2(125.65625, 85.625));
-	add(entities.ammobox3(125.375, 85.25));
-	tent2brown(17.625 + 60.875, 6 + 90.375, add);
-	add(entities.benchSeatH2(77.9375, 94));
-	add(entities.benchSeatH5(77.9375, 94.75));
-	add(entities.ammobox1brown(18.71875 + 60.875, 3.5 + 90.375));
-	add(entities.ammobox1556white(18.71875 + 60.875, 3.5 + 90.375));
-	add(entities.ammobox2(17.3125 + 60.875, 3.375 + 90.375));
-	add(entities.ammobox2(19.15625 + 60.875, 3.75 + 90.375));
-	add(entities.ammobox3(17.625 + 60.875, 3.125 + 90.375));
-
-	tent3(108.84375, 67.25, add);
-	add(entities.bedrollopen(107.21875, 64.625));
-	add(entities.bedroll(109.96875, 65.042));
-	add(entities.bedroll(110.6875, 65.292));
-	add(entities.bowlGrey(106.5, 66.584));
-	add(entities.ammobox2(110.34375, 67.625));
-	add(entities.ammobox2(106.8125, 68));
-	add(entities.ammobox3(107.03125, 67.75));
-	tent3(121.34375, 149.5, add);
-	add(entities.bed2Right(122.22, 148.17));
-	add(entities.table1(119.13, 147.042));
-	add(entities.table1(120, 147.042));
-	add(entities.syringered(120, 147.13));
-	add(entities.potiongreen(118.97, 147.29));
-	add(entities.potionmagenta(119.34, 147.084));
-	add(entities.ivstand2(122.91, 148.04));
-
-
-	// north-east fields
-	addEntities(entities.tree5(153.28, 5.58, 1));
-	addEntities(entities.tree(147.40625, 7.125, 0));
-	addEntities(entities.tree5(155.03, 8.08, 2));
-	addEntities(entities.tree5(124.56, 11.67, 1));
-	addEntities(entities.tree(116.375, 16.5, 1));
-	add(entities.tree3(122, 15));
-	add(entities.tree2(119.8125, 11.5));
-	add(entities.tree3(128.125, 27.125));
-	addEntities(entities.tree5(121, 7.25, 2));
-	addEntities(entities.pine5(127.46875, 4.5, 0));
-	addEntities(entities.tree4(138.53, 4.04, 2));
-	addEntities(entities.tree5(125.72, 36.83, 0));
-	addEntities(entities.tree7(116.44, 35, 1));
-	addEntities(entities.tree5(117.53, 32.25, 2));
-	addEntities(entities.pine(141.28, 37.29, 0));
-	addEntities(entities.pine(135.19, 34.88, 0));
-	addEntities(entities.pine(144.84375, 9.5, 0));
-
-	addEntities(entities.tree(146.53125, 35.875, 0));
-	addEntities(entities.tree5(153.9375, 34, 0));
-
-	// harbor road
-	addEntities(entities.tree5(12.91, 64.13, 0));
-	addEntities(entities.tree5(30.03, 77.58, 1));
-	addEntities(entities.tree7(21.22, 69.17, 2));
-	addEntities(entities.tree5(30.69, 53, 0));
-	addEntities(entities.tree5(30.94, 62, 2));
-	addEntities(entities.tree5(39.72, 82.25, 0));
-	addEntities(entities.pine(37.78, 58.79, 0));
-
-	// south-west forest
-	addEntities(entities.pine(28.22, 132.04, 0));
-	addEntities(entities.pine(30.91, 130.67, 0));
-	addEntities(entities.pine(32.03, 145.79, 0));
-	addEntities(entities.pine(27.75, 152.04, 0));
-	addEntities(entities.pine(28.59, 113.42, 0));
-	addEntities(entities.pine(18.75, 114.63, 0));
-	addEntities(entities.pine(16.69, 117.79, 0));
-	addEntities(entities.pine(20.91, 122.38, 0));
-	addEntities(entities.pine(23.31, 121.71, 0));
-	addEntities(entities.pine(23.69, 126.58, 0));
-	addEntities(entities.pine(6.25, 141.58, 0));
-	addEntities(entities.pine(4.66, 146.21, 0));
-	addEntities(entities.pine(3.47, 123.46, 0));
-	addEntities(entities.pine(35, 105.04, 0));
-	addEntities(entities.pine(32, 101.96, 0));
-	addEntities(entities.pine(16.69, 96.46, 0));
-	addEntities(entities.pine(17.75, 100, 0));
-	addEntities(entities.pine(21.03, 95.13, 0));
-	addEntities(entities.pine(36.94, 134.46, 0));
-	addEntities(entities.pine(37.75, 136.83, 0));
-	add(entities.rock4(20.84, 98.25));
-	add(entities.rock2(36.81, 141.83));
-	add(entities.rock1(5.53, 121.88));
-
-	add(entities.lanternOn(33.19, 135.83));
-	add(entities.lanternOn(28.16, 135.38));
-	add(entities.lanternOn(26.41, 137.92));
-	add(entities.lanternOn(26.91, 143.96));
-	add(entities.lanternOn(34.25, 140));
-	add(entities.lanternOn(30.88, 143.71));
-	add(entities.lanternOn(29.84, 105.04));
-	add(entities.lanternOn(24.34, 108.92));
-	add(entities.lanternOn(29.59, 109.92));
-	//add(entities.boxLanterns(31.72, 134)).interact = giveLantern;
-	add(entities.treeStump1(23.09, 145.67));
-	add(entities.treeStump2(30.78, 132.92));
-	add(entities.treeStump1(35.31, 143.04));
-	add(entities.treeStump2(18.31, 124.13));
-	add(entities.treeStump2(5.22, 128.71));
-	add(entities.treeStump1(22.22, 147.25));
-	add(entities.treeStump2(24.91, 149.33));
-	add(entities.treeStump2(17.09, 125.88));
-	addEntities(entities.pine(12.81, 133.33, 0));
-	addEntities(entities.pine(9.38, 115.92, 0));
-	addEntities(entities.pine(11.63, 112.17, 0));
-	addEntities(entities.pine(20.56, 134.58, 0));
-	addEntities(entities.pine(21.81, 156.33, 0));
-	addEntities(entities.pine5(10.94, 136.04, 0));
-	addEntities(entities.pine5(24.44, 158.46, 0));
-	addEntities(entities.pine5(22.47, 133.29, 0));
-	addEntities(entities.pine5(10.47, 110.38, 0));
-	addEntities(entities.pine4(9.72, 133, 0));
-	addEntities(entities.pine4(23.88, 136.75, 0));
-	add(entities.treeStump1(13.66, 104.42));
-	add(entities.treeStump1(29.03, 100.88));
-	add(entities.treeStump1(3.19, 110.88));
-	add(entities.treeStump1(35.84375, 97.125));
-	add(entities.treeStump1(13.13, 88.33));
-	add(entities.treeStump1(35.6875, 86.292));
-	addWoodenFence(9, 95.5, 5);
-	addWoodenFence(13.5, 90, 1, false, false, true);
-	addWoodenFence(13.5, 91, 3);
-	add(entities.lanternOn(12.69, 90.08));
-	add(entities.lanternOn(8.88, 94.42));
-	add(entities.lanternOn(8.97, 90.75));
-	addEntities(entities.pine(72.63, 153.08, 0));
-	addEntities(entities.pine(70.41, 157.92, 0));
-	addEntities(entities.pine5(80.75, 158, 0));
-	addEntities(entities.pine3(78.5, 153, 0));
-	addEntities(entities.pine4(77.0625, 156.5, 0));
-	addEntities(entities.tree5(76.75, 149.5, 0));
-	addTree(58.34375, 156.5, 8, false, isHalloween);
-
-	addEntities(entities.pine5(4.84, 125.75, 0));
-	addEntities(entities.pine5(30.91, 154.46, 0));
-	addEntities(entities.pine5(42.56, 155.46, 0));
-	addEntities(entities.pine5(31.88, 106.21, 0));
-	addEntities(entities.pine5(1.28, 128.04, 0));
-	addEntities(entities.pine5(37.41, 94.33, 0));
-	addEntities(entities.pine5(29.63, 84.88, 0));
-	addEntities(entities.pine5(13.41, 101.63, 0));
-	addEntities(entities.pine5(4.25, 108.21, 0));
-	addEntities(entities.pine5(27.28, 115.88, 0));
-	addEntities(entities.pine5(36, 139.08, 0));
-	addEntities(entities.pine5(36.41, 61.08, 0));
-	addEntities(entities.pine5(26.69, 57.04, 0));
-	addEntities(entities.pine5(6.28, 54.46, 0));
-	addEntities(entities.pine5(132.75, 38.08, 0));
-	addEntities(entities.pine5(158.625, 25.5, 0));
-
-	addEntities(entities.tree5(41.69, 85, 0));
-	addEntities(entities.tree5(24.91, 79.29, 1));
-	addEntities(entities.tree5(24.06, 68.17, 2));
-	addEntities(entities.tree5(10.5625, 59, 0));
-	addEntities(entities.tree5(33.06, 56.04, 2));
-	addEntities(entities.tree5(110, 33.71, 1));
-	addEntities(entities.tree5(103.63, 46.04, 2));
-	addEntities(entities.tree5(62.81, 46.25, 0));
-
-	addEntities(entities.tree7(136.78, 8.79, 0));
-	addEntities(entities.tree4(127.63, 38.21, 2));
-	addEntities(entities.tree4(117.03, 8.42, 0));
-	addEntities(entities.tree4(109.47, 25.83, 1));
-	addEntities(entities.tree7(1.4375, 46, 0));
-	addEntities(entities.tree4(28.96875, 66, 1));
-	addEntities(entities.tree4(25.59, 84.79, 2));
-	addEntities(entities.pine4(10.625, 74, 0));
-	add(entities.tree2(7.59375, 74.5));
-	add(entities.tree3(14.75, 68));
-	addEntities(entities.pine4(10.81, 99.63, 0));
-	addEntities(entities.pine4(19.47, 127.13, 0));
-	addEntities(entities.pine4(3.19, 130.63, 0));
-	addEntities(entities.pine4(28.06, 155.58, 0));
-	addEntities(entities.pine4(39.81, 147.38, 0));
-	addEntities(entities.pine4(40.75, 132.83, 0));
-	addEntities(entities.pine4(25.63, 113.83, 0));
-	addEntities(entities.pine4(36.47, 102.96, 0));
-	addEntities(entities.pine4(5.75, 109.96, 0));
-	addEntities(entities.pine(37.38, 158.75, 0));
-	addEntities(entities.pine(0.75, 139.38, 0));
-	addEntities(entities.pine5(2, 137.63, 0));
-	addEntities(entities.pine4(35.28, 157.71, 0));
-	addEntities(entities.pine5(34.09, 148.13, 0));
-	addEntities(entities.pine3(22.28, 143, 0));
-	addEntities(entities.pine3(2.09, 141.83, 0));
-	addEntities(entities.pine3(16.47, 120.25, 0));
-	addEntities(entities.pine3(38, 105.08, 0));
-	addEntities(entities.pine3(15.38, 103.58, 0));
-	addEntities(entities.pine3(41.34, 94.21, 0));
-	addEntities(entities.pine3(27.84, 87.21, 0));
-	addEntities(entities.pine3(25.63, 58.58, 0));
-	add(entities.rock1(108.53, 24.21));
-	add(entities.rock4(98.63, 38.04));
-	add(entities.rock3(117.22, 26));
-
-	add(createSignWithText(70.5, 70.5, 'Ashes Town', '      Ashes Town\n[under construction]', entities.sign));
-
-	const toysLight = (x: number, y: number) => {
-		add(entities.toysLightRed(x, y));
-		add(entities.toysLightRed(x - 0.375, y - 0.5));
-		add(entities.toysLightGreen(x - 0.875, y - 0.125));
-		add(entities.toysLightGreen(x - 0.4375, y - 1));
-		add(entities.toysLightGreen(x, y - 1.125));
-		add(entities.toysLightYellow(x + 0.21875, y - 0.71));
-		add(entities.toysLightYellow(x - 0.3125, y - 1.25));
-		add(entities.toysLightYellow(x - 0.84375, y - 0.793));
-		add(entities.toysLightBlue(x, y - 0.5));
-		add(entities.toysLightBlue(x - 0.03125, y - 0.75));
-	};
-	toysLight(46.90625 + 26, 54.25 - 24);
-	//46.90625, 54.25
-
-	const ket1 = 26;
-	const ket2 = 24;
-	const toys = add(entities.crate1A(46.65625 + ket1, 54.75 - ket2));
-	toys.interact = (_, client) => updateEntityOptions(client.pony, getNextToyOrExtra(client));
-	setEntityName(toys, 'Toy stash');
-	add(entities.graffitiToys(46.65625 + ket1, 54.75 - ket2));
-	add(entities.lightsourceCrate1(46.65625 + ket1, 54.75 - ket2));
-	add(entities.lightsourceCrate2(45.875 + ket1, 53.75 - ket2));
-	add(entities.powergenerator1(45.375 + ket1, 54.334 - ket2));
-	add(entities.skeleton1(44.375, 54.75));
-
-	addEntities(entities.pine3(72.78, 64.13, 0));
-
+	add(createSignWithText(138.5, 85.5, 'Ashes Town', '      Ashes Town\n[under construction]', entities.sign));
 
 	const addCat = (x: number, y: number) => {
 		const entity = add(entities.cat(x, y));
@@ -2874,141 +1074,25 @@ export function createMainMap(world: World): ServerMap {
 			}
 		};
 	};
-
+	addCat(124.90625, 94.5);
 
 	//add(createSign(70, 61.5, 'Letter Sign', give(entities.letter.type, `Here's your letter!`), entities.sign));
 	//manholes for sewers
+
 	const tmX = 0.094;
 	const tmY = 0.292;
-
-	add(entities.triggerManhole(68.78125 + tmX, 16 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-top');
-	if (isHalloween) {
-		const manholeClosed1 = add(entities.manholeClosed(40.75, 32));
-		const manholeClosed2 = add(entities.manholeClosed(19.15625, 93));
-		const manholeClosed3 = add(entities.manholeClosed(31, 138));
-		const manholeClosed4 = add(entities.manholeClosed(120.5, 127));
-		const manholeClosed5 = add(entities.manholeClosed(127.8125, 46.75));
-		setEntityName(manholeClosed1, "Maybe there's another way in");
-		setEntityName(manholeClosed2, "Maybe there's another way in");
-		setEntityName(manholeClosed3, "Maybe there's another way in");
-		setEntityName(manholeClosed4, "Maybe there's another way in");
-		setEntityName(manholeClosed5, "Maybe there's another way in");
-		add(entities.manholeGlow(68.78125, 16));
-		add(entities.manhole(68.78125, 16));
-		addRadiationParticles(68.96875, 16.625);
-		addRadiationParticle(69.375, 16);
-		addRadiationParticle(68.25, 16.5);
-		addRadiationParticle(68.625, 17.5);
-		addRadiationParticle(69.6875, 17);
-		addRadiationParticle(69.21875, 17.375);
-		addRadiationParticle(82.5625, 21.25);
-		addRadiationParticle(90.34375, 28.75);
-		addRadiationParticle(96.75, 45.34);
-		add(entities.bloodfloorGrip4(69.844, 15.917));
-		add(entities.bloodfloorGrip3(79.531, 20.708));
-		add(entities.bloodfloorGrip2(91.875, 19.417));
-		add(entities.bloodfloorGrip1(94.3125, 38));
-
-	} else {
-		add(entities.manhole(40.75, 32));
-		add(entities.triggerManhole(40.75 + tmX, 32 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance1');
-
-		add(entities.manhole(68.78125, 16));//top
-
-		add(entities.manhole(19.15625, 93));
-		add(entities.triggerManhole(19.15625 + tmX, 93 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-left');
-
-		add(entities.manhole(31, 138));
-		add(entities.triggerManhole(31 + tmX, 138 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-bottomleft');
-
-		add(entities.manhole(120.5, 127));
-		add(entities.triggerManhole(120.5 + tmX, 127 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-bottomright');
-
-		add(entities.manhole(127.8125, 46.75));
-		add(entities.triggerManhole(127.8125 + tmX, 46.75 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-topright');
-	}
-	add(entities.retrotvsquare(96.71875, 139.792));
-	add(entities.retrotvsquarenoiseTransparent(96.71875, 139.792));
-	//add(entities.deathgripTv(96.71875, 139.792));
-	add(entities.deadSpritebotHeadTall2(96.5625, 139.792));
-	add(entities.deathgripTv2(96.71875, 139.792));
-
-	add(entities.deadHangedEmpty(97.09375, 45));
-
-	house3(118.59375, 35.75, 2, true, true, true, add);
-	add(entities.boards1B(119.21875, 35.75));
-
-	//cages
-	add(entities.cage3(91.79, 92.95));
-
-	add(entities.cage3(131.09375, 149.666666666667));
-
-	add(entities.cage1(48.4, 135.9));
-	add(entities.cage1top(48.4, 136.5));
-
-	add(entities.cage1(47.4, 136.8));
-	add(entities.cage1top(47.4, 137.417));
-
-	add(entities.cage1(56, 135.7));
-	add(entities.cage1top(56, 136.292));
-
-	add(entities.cage2new(54, 134));
-	add(entities.cage2newtop(54, 134.916666666667));
-
-	add(entities.cage2new(55.5, 142));
-	add(entities.cage2newtop(55.5, 142.916666666667));
-
-	add(entities.cage2new(47.8, 142));
-	add(entities.cage2newtop(47.8, 142.916666666667));
-
-	//bomb
-
-	//add(entities.bomb1(54.875, 25.125));
-	//add(entities.bomb1(93, 135.8));
-	add(entities.bomb1(152.75, 38.9));
-
-	//skulls
-	add(entities.skullBuried1(64.47, 137.5));
-	add(entities.skull6(51.18, 135.5));
-	add(entities.skullStick1(54.34, 145));
-	add(entities.skull4(43.5, 152.125));
-
-	//graves
-	add(entities.deadPony(96.5625, 82.45));
-	add(entities.bloodwall3(96.625, 82.375));
-	//aaaaaaaaaaaa add(entities.lilMac(96.375, 83));
-	add(entities.shells7(96.7, 83));
-	//add(entities.grave(156.2, 47));
-
-	grave(30, 155, false, add);
-	grave(31.5, 155, false, add);
-	grave(33, 155, false, add);
-	grave(95.6, 82, false, add);
-	grave(156.2, 47, false, add);
-
-	//campfires
-
-	addCampfire(118.75, 92.75);
-
-	addCampfireHam(27.5, 108);
-
-	add(entities.campfireOff(24.5, 132));
-
-	addCampfireHam(52.5, 139.5);
-	add(entities.benchSeatH5(52.5, 136.875));
-	add(entities.benchSeatH4(52.5, 140.375));
-
-	addCampfire(84.5625, 84);
-	addCampfire(76.625, 52);
-
-	addCampfireHam(155, 143);
-	add(entities.pistol10mm(158.6, 120.5));
-	add(entities.shells7(158.25, 120.5));
-
-	//addCampfireHam(143.375, 14.675);
-
-	add(entities.campfireOff(159, 121));
-
+	add(entities.manhole(138.5, 81.5));
+	add(entities.manhole(184.75, 37.75));
+	add(entities.manhole(301.84375, 120));
+	add(entities.manhole(278.5, 221));
+	add(entities.manhole(137.25, 223.75));
+	add(entities.manhole(72, 153.5));
+	add(entities.triggerManhole(138.5 + tmX, 81.5 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-1');
+	add(entities.triggerManhole(184.75 + tmX, 37.75 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-top');
+	add(entities.triggerManhole(301.84375 + tmX, 120 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-topright');
+	add(entities.triggerManhole(278.5 + tmX, 221 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-bottomright');
+	add(entities.triggerManhole(136.75 + tmX, 223.5 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-bottomleft');
+	add(entities.triggerManhole(72 + tmX, 153.5 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-boat');
 
 	//utility poles and wires
 	const utilityPoleWireDown = (x: number, y: number, addFix = false) => {
@@ -3033,83 +1117,116 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.utilityWire2(x + wX, y + wY));
 		add(entities.utilityWireShadow2(x + wX, y + wY - 0.625));
 	};
+	const utilityPole = (x: number, y: number) => {
+		const ran2 = random(0, 1, false);
+		const poleRandom = [entities.utilitypoleBaseLong1, entities.utilitypoleBaseLong2];
 
-	add(entities.utilityWire4(50.844, 44.959));
-	add(entities.utilitypoleBaseLong1(52, 45));
-	add(entities.utilitypoleElectro(52, 45));
-	add(entities.trigger2x2(52, 45));
-	utilityPoleWire1(52, 45);
-	add(entities.powergenerator1(50.71875, 45.17));
-	add(entities.utilitypoleBaseLong2(67, 45));
-	add(entities.utilitypoleElectro(67, 45));
-	add(entities.trigger2x2(67, 45));
-	utilityPoleWire1(67, 45);
-	add(entities.utilitypoleBaseLong2(82, 45));
-	add(entities.utilitypoleElectro(82, 45));
-	add(entities.trigger2x2(82, 45));
-	utilityPoleWire2(82, 45);
-	add(entities.utilityWire3(84.90625, 44.917));
-	add(entities.utilityWire4(95.875, 44.959));
-	add(entities.utilitypoleBaseLong1(97, 45));
-	add(entities.utilitypoleElectro(97, 45));
-	add(entities.trigger2x2(97, 45));
-	utilityPoleWire1(97, 45);
-	add(entities.utilitypoleBaseLong2(112, 45));
-	add(entities.utilitypoleElectro(112, 45));
-	add(entities.trigger2x2(112, 45));
-	utilityPoleWire1(112, 45);
-	add(entities.utilitypoleBaseLong1(127, 45));
-	add(entities.utilitypoleElectro(127, 45));
-	add(entities.trigger2x2(127, 45));
-	add(entities.utilityWire3(129.9375, 44.917));
-	add(entities.polebroken(142, 45));
-	add(entities.utilityWire4(155.875, 44.959));
-	add(entities.utilitypoleBaseLong1(157, 45));
-	add(entities.utilitypoleElectro(157, 45));
-	add(entities.trigger2x2(157, 45));
+		add(poleRandom[ran2](x, y));
+		add(entities.utilitypoleElectro(x, y));
+		add(entities.utilitypoleElectroShadow(x - 1, y - 0.75));
+		add(entities.trigger2x2(x, y));
+	};
 
-	add(entities.utilitypoleBaseLong1(127, 15));
-	add(entities.utilitypoleElectro(127, 15));
-	add(entities.trigger2x2(127, 15));
-	add(entities.utilityWireHouse(127.75, 15.584));
-	add(entities.utilityWireHouse2(127.78125, 14.459));
-	add(entities.utilitypoleBaseLong2(127, 30));
-	add(entities.utilitypoleElectro(127, 30));
-	add(entities.trigger2x2(127, 30));
-	utilityPoleWireDown(126.219, 41.375, false);
-	add(entities.utilityWireShadow3(126.1875, 44.792));
-	utilityPoleWireDown(126.219, 33.875, false);
-	utilityPoleWireDown(126.219, 26.375, true);
-	utilityPoleWireDown(126.219, 18.875, true);
-	utilityPoleWireDown(127.78125, 41.375, false);
-	add(entities.utilityWireShadow3(127.75, 44.792));
-	utilityPoleWireDown(127.78125, 33.875, false);
-	utilityPoleWireDown(127.78125, 26.375, true);
-	utilityPoleWireDown(127.78125, 18.875, true);
+	// ! horizontal road
+	utilityPole(120, 60);
+	utilityPole(135, 60);
+	utilityPole(150, 60);
+	utilityPole(165, 60);
+	utilityPole(180, 60);
+	utilityPole(195, 60);
+	utilityPole(210, 60);
+	utilityPole(225, 60);
+	utilityPole(240, 60);
+	utilityPole(255, 60);
+	utilityPole(270, 60);
+	utilityPoleWire1(120, 60);
+	utilityPoleWire2(135, 60);
+	utilityPoleWire1(150, 60);
+	utilityPoleWire1(165, 60);
+	utilityPoleWire2(180, 60);
+	utilityPoleWire1(195, 60);
+	utilityPoleWire1(210, 60);
+	utilityPoleWire1(225, 60);
+	utilityPoleWire2(240, 60);
+	utilityPoleWire1(255, 60);
 
-	add(entities.utilitypoleElectroShadow(51, 44.25));
-	add(entities.utilitypoleElectroShadow(81, 44.25));
-	add(entities.utilitypoleElectroShadow(96, 44.25));
-	add(entities.utilitypoleElectroShadow(111, 44.25));
-	add(entities.utilitypoleElectroShadow(126, 44.25));
-	add(entities.utilitypoleElectroShadow(126, 29.25));
-	add(entities.utilitypoleElectroShadow(126, 14.25));
-	add(entities.utilitypoleElectroShadow(156, 44.25));
+	utilityPole(225, 47);
+	utilityPole(225, 34);
+	utilityPoleWireDown(224.25, 37.917);
+	utilityPoleWireDown(225.84375, 37.917);
+	utilityPoleWireDown(224.25, 44.375);
+	utilityPoleWireDown(225.84375, 44.375);
+
+	utilityPoleWireDown(224.25, 50.917);
+	utilityPoleWireDown(225.84375, 50.917);
+	utilityPoleWireDown(224.25, 57.375);
+	utilityPoleWireDown(225.84375, 57.375);
+	add(entities.utilityWireShadow3(224.21875, 51.209));
+	add(entities.utilityWireShadow3(225.8125, 51.209));
+	add(entities.utilityWire3(227.96875, 33.25));
+
+	house4(159.75, 59, add);
+	house2(166.75, 58, add);
+	house7(182.5, 59.625, add);
+	house5(152, 59, add);
+	add(entities.mm2homefrontSide(173.531, 57.417));
+	add(entities.mm2broke3(171.094, 58.000));
+	add(entities.mm2broke2(169.125, 58.000));
+	add(entities.mm2broke1(170.875, 58.000));
+	add(entities.mm2broke1(172.844, 58.000));
+	add(entities.mm2broke1(167.375, 58.000));
+	add(entities.mm2broke2(172.625, 58.000));
+
+	add(entities.ammobox1brown(170.156, 58.792));
+	add(entities.ammobox1greenTall(170.156, 58.792));
+	antennae(154.5, 51.75, true, true, add);
+	add(entities.barrel1khaki(157.906, 55.000));
+	add(entities.barrelburied1blue(159.688, 59.917));
+	add(entities.bathOldSide(167.750, 59.125));
+	add(entities.benchMetal2(162.438, 59.208));
+	add(entities.boxPassword(154.250, 52.958));
+	add(entities.barrel1redTall(158.000, 55.083));
+	add(entities.barrel1yellow(158.406, 55.958));
+	add(entities.crate1A(187.813, 58.250));
+	add(entities.crate1BTall(187.938, 58.292));
+	add(entities.crate1A(188.156, 57.125));
+	add(entities.crate2A(181.875, 60.292));
+	add(entities.sofa1(172.250, 58.125));
+	add(entities.ammobox3(170.625, 59.375));
+	addCampfireHam(159.65625, 52);
+	add(entities.stableSchoolSit(159.344, 52.417));
+	add(entities.table1long(156.125, 49.333));
+	add(entities.table1(162.000, 48.125));
+	add(entities.table3metal(157.156, 50.208));
+	add(entities.tablefan2(156.406, 49.875));
+	add(entities.terminal1right(156.094, 50.167));
+	add(entities.stableLibraryBookPile1Tall(155.656, 50.250));
+	add(entities.mug1(156.313, 50.833));
+	add(entities.radio1(156.250, 49.375));
+	add(entities.radiosetMic(162.000, 48.208));
+	add(entities.fridge1(160.656, 48.000));
+	add(entities.fridge2(189.938, 55.500));
+	add(entities.alarmclock(181.906, 60.375));
+	add(entities.boards(174.844, 57.417));
+	add(entities.boards2B(160.156, 59.208));
+	add(entities.pie1(172.906, 58.167));
+	add(entities.sniperWeapon(170.844, 59.458));
+	add(entities.stablePoolTowel3(157.21875, 50.34));
 
 	//saloon
 	const saloon2 = (x: number, y: number) => {
 		const top = 30;
 		const kek = 60;
-		add(entities.saloonLogoLightBlue(top + 5.250, kek + 4.583));
-		add(entities.saloonLogoLightBlue(top + 5.469, kek + 5.833));
-		add(entities.saloonLogoLightBlue(top + 1.844, kek + 4.458));
-		add(entities.saloonLogoLightGreen(top + 6.531, kek + 6.042));
-		add(entities.saloonLogoLightGreen(top + 3.531, kek + 4.667));
-		add(entities.saloonLogoLightGreen(top + 1.094, kek + 4.333));
-		add(entities.saloonLogoLightRed(top + 6.7, kek + 3.55));
-		add(entities.saloonLogoLightRed(top + 2.594, kek + 4.583));
-		add(entities.saloonLogoLightYellow(top + 4.406, kek + 4.708));
-		add(entities.saloonLogoLightYellow(top + 6, kek + 4.333));
+		add(entities.saloonLogoLightBlue(newX + top + 5.250, newY + kek + 4.583));
+		add(entities.saloonLogoLightBlue(newX + top + 5.469, newY + kek + 5.833));
+		add(entities.saloonLogoLightBlue(newX + top + 1.844, newY + kek + 4.458));
+		add(entities.saloonLogoLightGreen(newX + top + 6.531, newY + kek + 6.042));
+		add(entities.saloonLogoLightGreen(newX + top + 3.531, newY + kek + 4.667));
+		add(entities.saloonLogoLightGreen(newX + top + 1.094, newY + kek + 4.333));
+		add(entities.saloonLogoLightRed(newX + top + 6.7, newY + kek + 3.55));
+		add(entities.saloonLogoLightRed(newX + top + 2.594, newY + kek + 4.583));
+		add(entities.saloonLogoLightYellow(newX + top + 4.406, newY + kek + 4.708));
+		add(entities.saloonLogoLightYellow(newX + top + 6, newY + kek + 4.333));
 
 		add(entities.buildingSaloon2Piece1(x, y));
 		add(entities.buildingSaloon2Piece2(x + 1.75, y));
@@ -3123,1125 +1240,1003 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.buildingSaloon2Roof3(x + 5.5, y));
 		add(entities.buildingSaloon2Roof4(x + 8.3125, y));
 
-		add(entities.collider4x4nofly(top - 0.25, kek + 6.250));
-		add(entities.collider4x4nofly(top + 3.750, kek + 6.250));
-		add(entities.collider4x4nofly(top + 7.750, kek + 6.250));
-		add(entities.collider1x4nofly(top + 11.250, kek + 6.250));
-		add(entities.collider4x2nofly(top - 0.25, kek + 4.250));
-		add(entities.collider4x2nofly(top + 3.750, kek + 4.250));
-		add(entities.collider4x2nofly(top + 7.750, kek + 4.250));
-		add(entities.collider1x2nofly(top + 11.250, kek + 4.250));
-		lockTiles(map, top, kek + 4, 12, 7);
+		add(entities.collider4x4nofly(newX + top - 0.25, newY + kek + 6.250));
+		add(entities.collider4x4nofly(newX + top + 3.750, newY + kek + 6.250));
+		add(entities.collider4x4nofly(newX + top + 7.750, newY + kek + 6.250));
+		add(entities.collider1x4nofly(newX + top + 11.250, newY + kek + 6.250));
+		add(entities.collider4x2nofly(newX + top - 0.25, newY + kek + 4.250));
+		add(entities.collider4x2nofly(newX + top + 3.750, newY + kek + 4.250));
+		add(entities.collider4x2nofly(newX + top + 7.750, newY + kek + 4.250));
+		add(entities.collider1x2nofly(newX + top + 11.250, newY + kek + 4.250));
+		lockTiles(map, newX + top, newY + kek + 4, 12, 7);
 	};
-	saloon2(30.5, 70);
-	add(entities.triggerLadder(39, 70.05)).trigger = (_, client) => goToMap(world, client, 'saloon', 'saloonMain');
+	saloon2(98.5, 85);
+	add(entities.triggerLadder(107, 85.05)).trigger = (_, client) => goToMap(world, client, 'saloon', 'saloonMain');
 
-	add(entities.powergenerator1(26.8125, 67.625));
-	add(entities.utilitypoleBaseLong1(28, 68));
-	add(entities.utilitypoleElectro(28, 68));
-	add(entities.trigger2x2(28, 68));
-	add(entities.utilityWire4(26.84375, 67.2917));
-	add(entities.utilityWire3(30.9375, 67.917));
-	add(entities.utilitypoleElectroShadow(66, 44.250));
-	add(entities.utilitypoleElectroShadow(27, 67.25));
+	add(entities.powergenerator1(94.8125, 82.625));
+	add(entities.utilitypoleBaseLong1(96, newY + 68));
+	add(entities.utilitypoleElectro(96, newY + 68));
+	add(entities.trigger2x2(96, newY + 68));
+	add(entities.utilityWire4(94.84375, 82.2917));
+	add(entities.utilityWire3(98.9375, 82.917));
+	add(entities.utilitypoleElectroShadow(95, 82.25));
 
-	add(entities.utilitypoleBase2(42, 71));
-	add(entities.utilitypoleMega(42, 71));
+	add(entities.utilitypoleBase2(110, 86));
+	add(entities.utilitypoleMega(110, 86));
 
 	cycleEntity({
 		entity: {
 			entity: entities.utilitypoleLampLit,
-			x: 42,
-			y: 71,
+			x: 110,
+			y: 86,
 		},
 		otherEntity: {
 			entity: entities.utilitypoleLamp,
-			x: 42,
-			y: 71,
+			x: 110,
+			y: 86,
 		}
 	}, world, map, (_delta, time) => isNight(time));
 
 	cycleEntity({
 		entity: {
 			entity: entities.dummy,
-			x: 41.8125,
-			y: 70.792,
+			x: 109.8125,
+			y: 85.792,
 		},
 		otherEntity: {
 			entity: entities.utilitypoleLampShadow,
-			x: 41.8125,
-			y: 70.792,
+			x: 109.8125,
+			y: 85.792,
 		}
 	}, world, map, (_delta, time) => isNight(time));
 	cycleEntity({
 		entity: {
 			entity: entities.dummy,
-			x: 41.46875,
-			y: 70.5,
+			x: 109.46875,
+			y: 85.5,
 		},
 		otherEntity: {
 			entity: entities.utilitypoleMegaShadow,
-			x: 41.46875,
-			y: 70.5,
+			x: 109.46875,
+			y: 85.5,
 		}
 	}, world, map, (_delta, time) => isNight(time));
 
 	cycleEntity({
 		entity: {
 			entity: entities.buildingSaloon2EntranceNight,
-			x: 38.53125,
-			y: 70,
+			x: 106.53125,
+			y: 85,
 		},
 		otherEntity: {
 			entity: entities.buildingSaloon2EntranceDay,
-			x: 38.53125,
-			y: 70,
+			x: 106.53125,
+			y: 85,
 		}
 	}, world, map, (_delta, time) => isNight(time));
 	cycleEntity({
 		entity: {
 			entity: entities.buildingSaloon2ShadowNight1,
-			x: 30.40625,
-			y: 70.25,
+			x: 98.40625,
+			y: 85.25,
 		},
 		otherEntity: {
 			entity: entities.buildingSaloon2ShadowDay1,
-			x: 30.40625,
-			y: 70.375,
+			x: 98.40625,
+			y: 85.375,
 		}
 	}, world, map, (_delta, time) => isNight(time));
 	cycleEntity({
 		entity: {
 			entity: entities.buildingSaloon2ShadowNight2,
-			x: 33.1875,
-			y: 70.25,
+			x: 101.1875,
+			y: 85.25,
 		},
 		otherEntity: {
 			entity: entities.buildingSaloon2ShadowDay2,
-			x: 33.1875,
-			y: 70.375,
+			x: 101.1875,
+			y: 85.375,
 		}
 	}, world, map, (_delta, time) => isNight(time));
 	cycleEntity({
 		entity: {
 			entity: entities.buildingSaloon2ShadowNight3,
-			x: 35.9375,
-			y: 70.25,
+			x: 103.96875,
+			y: 85.25,
 		},
 		otherEntity: {
 			entity: entities.buildingSaloon2ShadowDay3,
-			x: 35.96875,
-			y: 70.375,
+			x: 103.96875,
+			y: 85.375,
 		}
 	}, world, map, (_delta, time) => isNight(time));
 	cycleEntity({
 		entity: {
 			entity: entities.buildingSaloon2ShadowNight4,
-			x: 38.71875,
-			y: 70.25,
+			x: 106.75,
+			y: 85.25,
 		},
 		otherEntity: {
 			entity: entities.buildingSaloon2ShadowDay4,
-			x: 38.75,
-			y: 70.375,
+			x: 106.75,
+			y: 85.375,
 		}
 	}, world, map, (_delta, time) => isNight(time));
 	//windows
 	cycleEntity({
 		entity: {
 			entity: entities.saloonLights,
-			x: 31.71875,
-			y: 68.67,
+			x: 99.71875,
+			y: 83.67,
 		},
 		otherEntity: {
 			entity: entities.dummy,
-			x: 31.71875,
-			y: 68.67,
+			x: 99.71875,
+			y: 83.67,
 		}
 	}, world, map, (_delta, time) => isNight(time));
 
 	cycleEntity({
 		entity: {
 			entity: entities.saloonLights,
-			x: 33.21875,
-			y: 68.67,
+			x: 101.21875,
+			y: 83.67,
 		},
 		otherEntity: {
 			entity: entities.dummy,
-			x: 33.21875,
-			y: 68.67,
+			x: 101.21875,
+			y: 83.67,
 		}
 	}, world, map, (_delta, time) => isNight(time));
 
 	cycleEntity({
 		entity: {
 			entity: entities.saloonLights,
-			x: 34.75,
-			y: 68.67,
+			x: 102.75,
+			y: 83.67,
 		},
 		otherEntity: {
 			entity: entities.dummy,
-			x: 34.75,
-			y: 68.67,
+			x: 102.75,
+			y: 83.67,
 		}
 	}, world, map, (_delta, time) => isNight(time));
 
 	cycleEntity({
 		entity: {
 			entity: entities.saloonLights,
-			x: 36.71875,
-			y: 68.67,
+			x: 104.71875,
+			y: 83.67,
 		},
 		otherEntity: {
 			entity: entities.dummy,
-			x: 36.71875,
-			y: 68.67,
+			x: 104.71875,
+			y: 83.67,
 		}
 	}, world, map, (_delta, time) => isNight(time));
 	//door
 	cycleEntity({
 		entity: {
 			entity: entities.saloonLightsDoor,
-			x: 39,
-			y: 69,
+			x: 107,
+			y: 84,
 		},
 		otherEntity: {
 			entity: entities.dummy,
-			x: 39,
-			y: 69,
+			x: 107,
+			y: 84,
 		}
 	}, world, map, (_delta, time) => isNight(time));
 	cycleEntity({
 		entity: {
 			entity: entities.dummy,
-			x: 38.53125,
-			y: 70,
+			x: 106.53125,
+			y: 85,
 		},
 		otherEntity: {
 			entity: entities.buildingSaloon2ShadowDoor,
-			x: 38.53125,
-			y: 70,
+			x: 106.53125,
+			y: 85,
 		}
 	}, world, map, (_delta, time) => isNight(time));
 
-	//guardpost base
-	add(entities.deadChar1(112.84375, 3));
-	add(entities.stopSignStanding(94.6875, 29.75));
-
-	barracks(98, 7.875, add);
-	barracks(103.9375, 7.875, add);
-
-	add(entities.collider3x2nofly(80.8125, 0));
-	add(entities.collider3x2nofly(83.8125, 0));
-	add(entities.collider3x2nofly(86.8125, 0));
-	add(entities.collider2x2nofly(95, 0));
-	add(entities.collider3x2nofly(96.3125, 0));
-	add(entities.collider3x2nofly(99.3125, 0));
-	add(entities.collider3x2nofly(102.3125, 0));
-	add(entities.collider3x2nofly(105.3125, 0));
-
-	add(entities.crateEnclave(105.125, 8.875));
-	add(entities.crateEnclaveTall(105.125, 8.875));
-	add(entities.crateEnclave(102.25, 13.75));
-	add(entities.crateEnclave(103.40625, 13.875));
-	add(entities.ammobox1green(102.71875, 14.584));
-	add(entities.ammobox1brownTall(103.125, 13.875));
-	add(entities.ammobox1556whiteTall(103.125, 13.875));
-	add(entities.crateEnclave(94.8125, 3.25));
-	add(entities.crateEnclaveTall(94.8125, 3.25));
-	add(entities.ammobox1green(88.34375, 3.25));
-	add(entities.ammobox1556yellow(88.34375, 3.25));
-	add(entities.crateEnclaveTall2(88.34375, 3.25));
-
-	add(entities.crate1A(83.75, 3.875));
-	add(entities.crate1B(82.6875, 4.25));
-	add(entities.crate1BTall3(83.1875, 4.25));
-	add(entities.collider3x1nofly(81.625, 3.5));
-	add(entities.crate1A(106.4375, 9.5));
-	add(entities.crate1BTall2(106.5, 9.5));
-	add(entities.crate1B(100.875, 3.875));
-	add(entities.crate3BSide(106.8125, 10.625));
-	add(entities.crate3ASideTall(106.8125, 10.625));
-	add(entities.crate3BSide(100.625, 4.875));
-	add(entities.crate3ASideTall(100.625, 4.875));
-	add(entities.crate3BSide(95.28125, 4.375));
-	add(entities.crate3BSide(82.1875, 5.375));
-	add(entities.crate3ASideTall(82.1875, 5.375));
-	add(entities.crate1A(87.09375, 3.5));
-	add(entities.crate3ATall2(87.125, 3.5));
-
-	add(entities.crate2B(96.71875, 8.75));
-	add(entities.crate3ATall(96.71875, 8.75));
-
-	add(entities.skeleton1(105.3125, 14.875));
-	add(entities.guardpost1(96.21875, 18.75));
-	add(entities.guardpostWall1(96.21875, 18.75));
-	add(entities.guardpostWall2(96.21875, 18.75));
-	add(entities.guardpost2(96.21875, 16.75));
-	add(entities.guardpost3(96.21875, 18.75));
-	add(entities.guardpostBlock(90.25, 	2.375));
-	add(entities.fencemetalleft(81.5, 2.25));
-	add(entities.fencemetalcenter1(82.3125, 2.25));
-	add(entities.fencemetalcenter2(84.8125, 2.25));
-	add(entities.fencemetalcenter3(87.3125, 2.25));
-	add(entities.fencemetalright(89.75, 2.25));
-
-	add(entities.fencemetalleft(94.1875, 2.25));
-	add(entities.fencemetalcenter2(95, 2.25));
-	add(entities.fencemetalcenter2(97.5, 2.25));
-	add(entities.fencemetalcenter3(100, 2.25));
-	add(entities.fencemetalcenter1(102.5, 2.25));
-	add(entities.fencemetalcenter2(105, 2.25));
-	add(entities.fencemetalright(107.4375, 2.25));
-
-	const fmet2 = 15.59;
-	add(entities.fencemetalleft(81.5, fmet2));
-	add(entities.fencemetalcenter1(82.3125, fmet2));
-	add(entities.fencemetalcenter2(84.8125, fmet2));
-	add(entities.fencemetalcenter3(87.3125, fmet2));
-	add(entities.fencemetalright(89.75, fmet2));
-
-	add(entities.fencemetalleft(94.1875, fmet2));
-	add(entities.fencemetalcenter2(95, fmet2));
-	add(entities.fencemetalcenter2(97.5, fmet2));
-	add(entities.fencemetalcenter3(100, fmet2));
-	add(entities.fencemetalcenter1(102.5, fmet2));
-	add(entities.fencemetalcenter2(105, fmet2));
-	add(entities.fencemetalright(107.4375, fmet2));
-
-	add(entities.collider3x1nofly(92, 0));
-	add(entities.collider3x1nofly(92, 1));
-	add(entities.collider3x1nofly(89, 0));
-	add(entities.collider3x1nofly(89, 1));
-
-	add(entities.roadblock1(90.625, 21));
-	add(entities.roadblock1(93, 25.875));
-	add(entities.hedgehog(93.65625, 17.25));
-	add(entities.hedgehog(90.84375, 0.75));
-	add(entities.hedgehog(93.28125, 1.625));
-	add(entities.hedgehog(90, 28.5));
-	add(entities.hedgehog(87.75, 21.5));
-
-	tower(84.28125, 13.5, false, add);
-	add(entities.towerladder2(85.75, 12.375));
-	add(entities.towerlamp(84.03125, 10.1));
-	add(entities.ladderInteractible(85.53125, 11.625)).trigger = (_, client) => teleportTo(client, 84.375, 8.625);
-	add(entities.ladderInteractible(84.9375, 8)).trigger = (_, client) => teleportTo(client, 87, 12.75);
-
-	add(entities.ammobox1556yellow(83.3125, 14.25));
-	add(entities.ammobox1556whiteTall(83.3125, 14.25));
-	add(entities.ammobox1brownTall(83.3125, 14.25));
-	add(entities.ammobox1green(83.3125, 14.25));
-	add(entities.ammobox1brown(84.625, 14.125));
-
-	const metwir1 = 81.3125;
-	const metwir2 = 107.28125;
-	const metwir3 = 3.2;
-	add(entities.fencemetalstick(metwir1, 6.67));
-	add(entities.fencemetalstick(metwir1, 11.125));
-	add(entities.fencemetalwire(metwir1, 6.84 + metwir3));
-	add(entities.fencemetalwire(metwir1, 2.375 + metwir3));
-	add(entities.fencemetalwire(metwir1, 11.25 + metwir3));
-
-	add(entities.fencemetalstick(metwir2, 6.67));
-	add(entities.fencemetalstick(metwir2, 11.125));
-	add(entities.fencemetalwire(metwir2, 6.84 + metwir3));
-	add(entities.fencemetalwire(metwir2, 2.375 + metwir3));
-	add(entities.fencemetalwire(metwir2, 11.25 + metwir3));
-
-	addWire(76.75, 0, 7, false);
-	addWire(76.75, 21, 1, true, true);
-	addWire(82.75, 21, 2, true);
-
-
-	//rad junkyard
-
-	add(entities.fencemetalleft(11.65625, 148.625));
-	add(entities.fencemetalcenter2(12.46875, 148.625));
-	add(entities.fencemetalcenterhole(14.96875, 148.625));
-	add(entities.fencemetalcenter1(17.46875, 148.625));
-	add(entities.fencemetalright(19.90625, 148.625));
-	add(entities.guardpostBlock(7.15625, 148.8));
-
-	add(entities.fencemetalcenteroffmap(1.34375, 148.625));
-	add(entities.fencemetalcenter3(1.5, 148.625));
-	add(entities.fencemetalcenter2(4, 148.625));
-	add(entities.fencemetalright(6.4375, 148.625));
-
-	add(entities.fencemetalwire(19.75, 151.875));
-	add(entities.fencemetalstick(19.75, 153));
-	add(entities.fencemetalwire(19.75, 156.125));
-	add(entities.fencemetalstick(19.75, 157.25));
-	add(entities.fencemetalstickoffmap(19.75, 160));
-	add(entities.fencemetalwireoffmap(19.75, 160));
-	add(entities.fencemetalwireoffmap2(19.75, 160));
-
-	add(entities.katushka(3.59375, 151.75));
-
-	add(entities.barrel(2.125, 156.5));
-	addRadiationParticles(2.125 - 0.5, 156.5 - 0.46);
-	add(entities.barrel(2.9375, 156.625));
-	addRadiationParticles(2.9375 - 0.5, 156.625 - 0.46);
-	add(entities.barrel2redleak1(2.375, 157.25));
-	addRadiationParticles(2.375 - 0.5, 157.25 - 0.46);
-	add(entities.barrel(6.40625, 153.15));
-	addRadiationParticles(6.40625 - 0.5, 153.15 - 0.46);
-	add(entities.barrel(11.9375, 155.75));
-	addRadiationParticles(11.9375 - 0.5, 155.75 - 0.46);
-	add(entities.barrel1red(12.84375, 154.875));
-	add(entities.barrel2redleak1(16.25, 156.5));
-	addRadiationParticles(16.25 - 0.5, 156.5 - 0.46);
-	add(entities.barrel(18.3125, 155));
-	addRadiationParticles(18.3125 - 0.5, 155 - 0.46);
-	add(entities.barrel(18.6875, 159));
-	addRadiationParticles(18.6875 - 0.5, 159 - 0.46);
-	add(entities.barrel1yellow(19.1875, 150));
-	add(entities.barrelburied1(4.75, 155.5));
-	addRadiationParticles(4.75 - 0.5, 155.5 - 0.46);
-	add(entities.barrelburied1(7.46875, 157.5));
-	addRadiationParticles(7.46875 - 0.5, 157.5 - 0.46);
-	add(entities.barrelburied1(12.15625, 153.625));
-	addRadiationParticles(12.15625 - 0.5, 153.625 - 0.46);
-	add(entities.barrelburied1(0.53125, 153.792));
-	addRadiationParticles(0.53125 - 0.5, 153.792 - 0.46);
-	add(entities.barrel1red(5.75, 158.75));
-	add(entities.barrel1blue(5.125, 149.25));
-	add(entities.barrel1khaki(1, 150.25));
-	add(entities.barrel1yellow(0.6875, 158.25));
-
-	add(entities.barrelTall(2.40625, 156.625));
-	addRadiationParticles(2.40625 - 0.5, 156.625 - 0.46);
-	add(entities.barrel(9.5, 159.25));
-	addRadiationParticles(9.5 - 0.5, 159.25 - 0.46);
-	add(entities.barrel1redTall(9.71875, 159.25));
-	add(entities.barrel1khaki(10.3125, 159));
-	add(entities.barrelTall(16.4375, 156.541666666667));
-	addRadiationParticles(16.4375 - 0.5, 156.541666666667 - 0.46);
-	add(entities.barrelburied2(15.84375, 152.25));
-	addRadiationParticles(15.84375 - 0.5, 152.25 - 0.46);
-	add(entities.barrelburied2red(18, 157.375));
-	add(entities.barrelburied2red(6.65625, 156.041666666667));
-	add(entities.barrelburied2blue(13.75, 156));
-
-	add(entities.barrel1yellow(12.875, 149.5));
-	add(entities.barrel(13.625, 149.875));
-	//addRadiationParticles(13.625 - 0.5, 49.875 - 0.46);
-	add(entities.barrel(13.8125, 149));
-	addRadiationParticles(13.8125 - 0.5, 149 - 0.46);
-	add(entities.barrel(14.65625, 149.25));
-	addRadiationParticles(14.65625 - 0.5, 149.25 - 0.46);
-	add(entities.barrelTall(13.25, 149.875));
-	add(entities.barrel1redTall(14.03125, 149.25));
-
-	add(entities.barrelburied2(18.5625, 150));
-	addRadiationParticles(18.5625 - 0.5, 150 - 0.46);
-
-	add(entities.barrelLightLeak1(15.9375, 156.417));
-	addRadiationParticles(15.9375 - 0.5, 156.417 - 0.46);
-	add(entities.barrelLightLeak1(2.15625, 157.17));
-	addRadiationParticles(2.15625 - 0.5, 157.17 - 0.46);
-
-	add(entities.skull4(15.8125, 152.791666666667));
-	add(entities.deadPony2(8.9375, 157.75));
-
-	//cruxi
-	//add(entities.cruxi2(93.625, 95.5));
-	//add(entities.deadPony2(57, 26));
-	add(entities.deadPony2(123.09375, 125));
-	add(entities.deadPony2(159.03125, 141.75));
-	add(entities.deadPony2(159.4375, 142.041666666667));
-	add(entities.deadPony2(158.53125, 143.041666666667));
-	add(entities.deadPony2(26.65625, 141.45));
-	add(entities.deadPony2(112, 13.8));
-
-
-	//add(entities.mistletoe(43, 48));
-	//add(entities.mistletoe(78, 85.70));
-	add(entities.fence3(46, 53));
-	add(entities.fence3(65, 71));
-	add(entities.fence3(64, 76));
-	add(entities.fence3(55, 76));
-	add(entities.fence2(92, 96));
-	add(entities.fence2(85, 97));
-	add(entities.fence1(48, 75));
-
-	// pine trees
-	//add(entities.pine1(48, 65));
-	//add(entities.pine2(51, 65));
-
-	addEntities(entities.pine3(52, 63, 0));
-	addEntities(entities.pine4(53, 67, 0));
-	addEntities(entities.pine5(43, 62, 0));
-	addEntities(entities.pine(48, 63, 0));
-
-	addEntities(entities.pine3(113, 104, 0));
-
-	addEntities(entities.pine(93, 53, 0));
-	addEntities(entities.pine(97, 57, 0));
-	addEntities(entities.pine(94, 62, 0));
-	addEntities(entities.pine(64, 91, 0));
-	addEntities(entities.pine(59, 95, 0));
-	addEntities(entities.pine(63, 98, 0));
-
-	addEntities(entities.tree7(61.70, 70, 0));
-	addEntities(entities.tree4(47, 74, 1));
-	addEntities(entities.tree4(69, 53, 2));
-	addEntities(entities.tree4(88, 57.70, 0));
-	addEntities(entities.tree4(83, 64, 1));
-	addEntities(entities.tree4(76, 82, 2));
-	addEntities(entities.tree7(90, 82.70, 1));
-	addEntities(entities.tree4(95, 80, 2));
-	addEntities(entities.tree4(97, 88, 0));
-	addEntities(entities.tree4(83, 96, 0));
-	addEntities(entities.tree4(84, 91, 1));
-	addEntities(entities.tree5(86, 46.25, 0));
-	addEntities(entities.tree5(84, 55, 1));
-	addEntities(entities.tree5(63, 71.60, 1));
-	addEntities(entities.tree5(45, 76, 0));
-	addEntities(entities.tree5(82, 80, 0));
-	addEntities(entities.tree5(89, 81, 2));
-	addEntities(entities.tree5(98, 85, 2));
-	addEntities(entities.tree5(90, 95, 0));
-	addEntities(entities.tree5(78, 90, 0));
-
-	addEntities(entities.tree7(88.1875, 33, 0));
-	addEntities(entities.tree5(90.5, 37.125, 0));
-
-	addEntities(entities.tree4(71, 47, 0));
-	addEntities(entities.tree5(70, 46, 1));
-	add(entities.trees2[2](68, 48));
-
-	// trees - bottom right
-	addTree(85, 82, 0 + 8, isHalloween);
-	addTree(81, 92, 3, isHalloween, isHalloween);
-	addTree(93, 92, 0 + 8, isHalloween);
-	addTree(97, 82, 1 + 4, false, isHalloween);
-
-	// tree stumps - right
-	add(entities.treeStump2(91.5, 68.5));
-
-
-	// trees - 80x80
-	addTree(107.28, 114.20, 2, isHalloween);
-	addTree(81.81, 112.12, 0 + 8, isHalloween);
-	// top right
-	addTree(149.38, 78.33, 1 + 4, isHalloween);
-
-	addEntities(entities.pine4(141.25, 48.25, 0));
-	addEntities(entities.pine(138.31, 52.33, 0));
-	addEntities(entities.pine(148.25, 49, 0));
-	addEntities(entities.pine(155.06, 46.17, 0));
-	addEntities(entities.pine(157.38, 49.17, 0));
-	addEntities(entities.pine(150.56, 60.42, 0));
-	addEntities(entities.tree5(147.88, 80.42, 2));
-	addEntities(entities.tree5(154.31, 93.33, 0));
-	addEntities(entities.pine5(155.72, 52.13, 0));
-	addEntities(entities.pine5(139.66, 54, 0));
-	addEntities(entities.pine4(149.72, 51.04, 0));
-	addEntities(entities.pine4(142.09, 57.75, 0));
-	addEntities(entities.pine4(153.34, 48.21, 0));
-	addEntities(entities.pine3(147.63, 53.96, 0));
-	addEntities(entities.pine3(143.47, 44.25, 0));
-	addEntities(entities.pine3(139, 57, 0));
-	add(entities.treeStump1(125.5, 48.25));
-	add(entities.treeStump2(132, 52));
-	add(entities.treeStump1(133.5, 46));
-	//add(entities.lanternOn(136.09, 67.29));
-	add(entities.rock4(151.16, 63.21));
-	add(entities.rock3(148.66, 79.38));
-	add(entities.treeStump1(154.72, 54.83));
-	add(entities.treeStump2(152.22, 63.29));
-	add(entities.treeStump1(149.84, 67.58));
-	add(entities.treeStump2(152.81, 70.54));
-	add(entities.treeStump1(154.06, 64.63));
-	add(entities.treeStump2(156, 67.38));
-	add(entities.treeStump1(156.56, 61.29));
-	add(entities.treeStump2(155.44, 60.38));
-	add(entities.treeStump1(157.41, 56.67));
-
-	// forest
-	addTree(130.94, 122.33, 2 + 4, isHalloween);
-	addTree(134.94, 137.42, 2, isHalloween, isHalloween);
-	addTree(111.46875, 128.292, 0 + 4, isHalloween);
-	addTree(147.19, 113.58, 2, isHalloween);
-	addTree(132.31, 148.75, 0, isHalloween);
-	addEntities(entities.tree5(125.81, 109, 0));
-	addEntities(entities.tree5(119.31, 122.75, 1));
-	addEntities(entities.tree5(141.88, 114.58, 2));
-	addEntities(entities.tree5(118.69, 138, 2));
-	addEntities(entities.tree5(133.56, 121.67, 0));
-	addEntities(entities.tree7(130, 97.17, 0));
-	addEntities(entities.tree4(116, 116.08, 1));
-	addEntities(entities.tree4(133.44, 108, 2));
-	addEntities(entities.tree4(107.78125, 130.5, 0));
-	addEntities(entities.tree7(149.40, 129.33, 2));
-	addEntities(entities.tree4(141.81, 85.67, 0));
-	addEntities(entities.tree4(158.19, 108.67, 1));
-	add(entities.tree3(123, 122));
-	add(entities.tree3(139.63, 116.25));
-	add(entities.tree3(112.75, 130.83));
-	add(entities.tree3(156.59375, 92.709));
-	add(entities.rock2(133.81, 137.54));
-	add(entities.rock4(122.97, 139.54));
-	add(entities.rock3(130.22, 121.79));
-	add(entities.rock1(125.1875, 109.54));
-	add(entities.rock5(151, 129.83));
-	add(entities.treeStump2(139.31, 132.38));
-	add(entities.treeStump1(117.78, 125.63));
-	add(entities.treeStump2(125.66, 111));
-	add(entities.treeStump1(123.06, 113.79));
-	add(entities.treeStump2(124.13, 117.71));
-	add(entities.treeStump1(129.25, 99.88));
-	add(entities.lanternOn(52.97, 134.75));
-	add(entities.lanternOn(49.19, 138.25));
-	add(entities.lanternOn(49.25, 142.08));
-	add(entities.lanternOn(54.97, 142.96));
-	add(entities.lanternOn(45.53, 146.04));
-	//add(entities.flare1(128.8125, 140.84));
-
-	// graveyard
-	const gv1 = 2.09375;
-	const gv2 = 1.75;
-	add(entities.columnColumn1(141.5, 98.125));
-	add(entities.columnColumn3(141.5 + gv1, 98.125));
-	add(entities.columnColumn2(141.5 + gv1 * 2, 98.125));
-	add(entities.columnColumn1(141.5 + gv1 * 3, 98.125));
-	add(entities.columnColumn3(141.5 + gv1 * 4, 98.125));
-	add(entities.columnColumn2(141.5 + gv1 * 5, 98.125));
-	add(entities.columnH1(142, 98.125));
-	add(entities.columnH1(142 + gv1, 98.125));
-	add(entities.columnH1(142 + gv1 * 2, 98.125));
-	add(entities.columnH2(142 + gv1 * 3, 98.125));
-	add(entities.columnH1(142 + gv1 * 4, 98.125));
-
-	add(entities.columnColumn1(141.5, 108.625));
-	add(entities.columnColumn3(141.5 + gv1, 108.625));
-	add(entities.columnColumn2(141.5 + gv1 * 2, 108.625));
-	add(entities.columnColumn3(141.5 + gv1 * 3, 108.625));
-	add(entities.columnColumn2(141.5 + gv1 * 4, 108.625));
-	add(entities.columnColumn3(141.5 + gv1 * 5, 108.625));
-	add(entities.columnH2(142, 108.625));
-	add(entities.columnH1(142 + gv1, 108.625));
-	add(entities.columnH2(142 + gv1 * 2, 108.625));
-	add(entities.columnH2(142 + gv1 * 3, 108.625));
-	add(entities.columnH1(142 + gv1 * 4, 108.625));
-
-	add(entities.columnHbase(141.5, 99.875));
-	add(entities.columnHbase(141.5, 100.75 + 0.875));
-	add(entities.columnHbase(141.5, 106.875));
-	add(entities.columnHbase(141.5, 107.75 + 0.875));
-
-	add(entities.columnHbase(151.96875, 99.875));
-	add(entities.columnHbase(151.96875, 100.75 + 0.875));
-	add(entities.columnHbase(151.96875, 102.5 + 0.875));
-	add(entities.columnHbase(151.96875, 104.25 + 0.875));
-	add(entities.columnHbase(151.96875, 106.875));
-	add(entities.columnHbase(151.96875, 107.75 + 0.875));
-
-	add(entities.columnColumn1(141.5, 99.875));
-	add(entities.columnColumn3(141.5, 99.875 + gv2));
-	add(entities.columnColumn3(141.5, 99.875 + gv2 * 3));
-	add(entities.columnColumn1(141.5, 105.125));
-	add(entities.columnColumn3(141.5, 106.875));
-
-	add(entities.columnColumn3(141.5 + gv1 * 5, 99.875));
-	add(entities.columnColumn1(141.5 + gv1 * 5, 99.875 + gv2));
-	add(entities.columnColumn3(141.5 + gv1 * 5, 99.875 + gv2 * 2));
-	add(entities.columnColumn1(141.5 + gv1 * 5, 99.875 + gv2 * 3));
-	add(entities.columnColumn3(141.5 + gv1 * 5, 99.875 + gv2 * 4));
-
-	add(entities.cage2new(151.34375, 105.25));
-	add(entities.cage2newtop(151.34375, 106.167));
-	add(entities.cage2newtop(149.81250, 107.84));
-	add(entities.cage2newtop(142.75, 99.75));
-	add(entities.cage2new(149.8125, 106.917));
-	add(entities.cage2new(142.75, 98.84));
-	add(entities.cage1(151.03125, 106.75));
-	add(entities.cage1(143.9375, 98.292));
-	add(entities.cage1top(151.03125, 107.417));
-	add(entities.cage1top(143.9375, 98.917));
-	add(entities.skull1(151.34375, 105.792));
-	add(entities.skull1left(144.78125, 100.75));
-	add(entities.skull2(143.71875, 98.708));
-	add(entities.deadPony2(145.375, 105.875));
-	add(entities.deadPony2(145.75, 99.25));
-	add(entities.cruxi1(147, 98.75));
-
-
-	// forest path
-	//add(entities.boxLanterns(124.53, 112.67)).interact = giveLantern;
-
-
-	addWoodenFence(132, 108, 6, false);
-	addWoodenFence(125, 121, 3, false);
-
-	addWoodenFence(118, 100, 6);
-	addWoodenFence(117, 105, 3);
-
-	add(entities.lanternOn(123.59, 112.67));
-	add(entities.lanternOn(124.03, 116.42));
-	//add(entities.lanternOn(94.41, 132.92));
-	//add(entities.lanternOn(95.53, 136.17));
-	//add(entities.lanternOn(91.31, 133.71));
-	//add(entities.lanternOn(90.56, 136.58));
-	//add(entities.lanternOn(93.34, 138.17));
-
-	// bottom left
-	addEntities(entities.pine(52.69, 130.42, 0));
-	addEntities(entities.pine(49.81, 133.709, 0));
-	addEntities(entities.pine(46.75, 141.167, 0));
-	addEntities(entities.pine(57.56, 143.92, 0));
-	addEntities(entities.pine(52.38, 150.42, 0));
-	addEntities(entities.pine(41, 144.83, 0));
-	addEntities(entities.pine(44.06, 151.17, 0));
-	addEntities(entities.pine(103.19, 131, 0));
-	addEntities(entities.pine(97.88, 133.33, 0));
-	addEntities(entities.pine5(45.31, 143.75, 0));
-	addEntities(entities.pine5(53.94, 153, 0));
-	addEntities(entities.pine5(41.56, 130.83, 0));
-	addTree(58.63, 132.58, 1);
-	addEntities(entities.pine5(60.06, 147.17, 0));
-	addEntities(entities.pine5(43.69, 133.25, 0));
-	addEntities(entities.pine4(55.63, 133.92, 0));
-	addEntities(entities.pine4(50.31, 152.83, 0));
-	addEntities(entities.pine4(62.31, 143.92, 0));
-	addEntities(entities.pine4(98.03125, 138, 0));
-	addEntities(entities.pine4(64.19, 149, 0));
-	addEntities(entities.pine3(57, 127.75, 0));
-	addEntities(entities.pine3(62.31, 151.17, 0));
-	addEntities(entities.pine3(51, 155.58, 0));
-	addEntities(entities.pine3(90.06, 130.33, 0));
-
-	addEntities(entities.tree7(67.25, 148, 0));
-	addEntities(entities.tree5(66.1875, 155.5, 0));
-
-
-	// bottom right
-	addWoodenFence(118, 140, 4);
-	addWoodenFence(121, 145, 4);
-	addWoodenFence(134, 144, 6);
-	addWoodenFence(143, 144.5, 2);
-
-	// pumpkin field
-	addEntities(entities.pine5(93.31, 128.58, 0));
-	addEntities(entities.pine5(100.90625, 135.292, 0));
-
-	//addWoodenFence(76, 125, 13); // top
-	//addWoodenFence(76, 125, 2, false, true); // left 1
-	//addWoodenFence(76, 129, 7, false, false); // left 2
-	//addWoodenFence(88, 120, 10, false, true); // right 1
-	//addWoodenFence(88, 130, 1, true, true, true); // right 2
-	//addWoodenFence(89, 130, 7, false, false, true); // right 3
-	//addWoodenFence(76, 136, 6); // bottom 1
-	//addWoodenFence(82, 136, 1, false, true, true); // bottom 2
-	//addWoodenFence(82, 137, 7); // bottom 3
-
-	//addWoodenFence(82, 147, 6); // top
-	//addWoodenFence(75, 147, 4); // top
-	//addWoodenFence(88, 147, 10, false, true); // right
-	//addWoodenFence(75, 157, 13, true, false, true); // bottom
-	//addWoodenFence(75, 147, 10, false, true, true); // left
-
-	//if (true) {
-	//	add(entities.pumpkin(80.56, 134));
-	//	add(entities.pumpkin(84.56, 132));
-	//	add(entities.pumpkin(84.19, 133.83));
-	//		add(entities.pumpkin(84.75, 135.83));
-	//		add(entities.pumpkin(87.13, 132));
-	//		add(entities.pumpkin(86.56, 134));
-	//		add(entities.pumpkin(87.70, 134));
-	//		add(entities.pumpkin(88.31, 135.67));
-	//
-	//	}
-
-	add(entities.treeStump1(92.56, 131.42));
-
-	// rock circle 2
-	add(entities.rock1(111.63, 152.33));
-	add(entities.rock2(107.63, 147.92));
-	add(entities.rock3(105.31, 152.33));
-	add(entities.rock4(108, 156.33));
-	add(entities.rock5(115.44, 155.67));
-	add(entities.rock4(115.38, 149.67));
-	add(entities.rock2(113.69, 147.33));
-	//add(entities.rock2(105.63, 150));
-	add(entities.rock4(112.88, 157.25));
-	add(entities.rock1(117.38, 152.83));
-	addEntities(entities.pine3(106.38, 148.58, 0));
-	addEntities(entities.pine4(115.94, 148.25, 0));
-	addEntities(entities.pine4(114.13, 157.92, 0));
-	addEntities(entities.pine5(104.25, 151, 0));
-
-	addEntities(entities.tree5(112.96, 107.33, 1));
-	addEntities(entities.tree5(100.84, 92.20, 2));
-	addEntities(entities.tree5(105.0625, 78, 0));
-	addEntities(entities.tree5(97.43, 64.04, 1));
-	addEntities(entities.tree5(116.28, 44.75, 2));
-	addEntities(entities.tree5(119.09375, 70, 0));
-	addEntities(entities.tree4(89.81, 103.54, 0));
-	addEntities(entities.tree4(110.78, 92.29, 1));
-	addEntities(entities.tree4(117.09, 69, 2));
-
-	addEntities(entities.pine(92.28, 104.58, 0));
-	addEntities(entities.pine(116.15, 105.75, 0));
-	addEntities(entities.pine(112.12, 103.45, 0));
-	addEntities(entities.pine(118.93, 88.95, 0));
-	addEntities(entities.pine(111.34, 77.33, 0));
-	addEntities(entities.pine(114.62, 75.66, 0));
-	addEntities(entities.pine4(100.46875, 105.25, 0));
-	addEntities(entities.pine3(58.78, 110.04, 0));
-
-	add(entities.fence3(86.43, 100.58));
-
-	add(entities.treeStump1(105.31, 89.12));
-	add(entities.treeStump2(108.25, 88.16));
-	add(entities.treeStump1(113.37, 91.54));
-	add(entities.treeStump2(114.12, 95.45));
-	add(entities.treeStump1(108.84375, 105.292));
-	add(entities.treeStump2(107.46, 100.62));
-	add(entities.treeStump1(99.34, 101.04));
-	add(entities.treeStump2(101.12, 95.12));
-	add(entities.treeStump1(102.43, 91.79));
-	add(entities.treeStump2(117.03, 48.66));
-
-	add(entities.rock4(104.81, 88.83));
-	add(entities.rock5(114.53, 95.25));
-	add(entities.rock3(103.96, 106.25));
-	add(entities.rock3(77.75, 125));
-	add(entities.rock2(78.5, 126.5));
-	add(entities.rock3(118.06, 49.20));
-	add(entities.rock2(104.56, 47.65));
-
-	add(entities.box(105.90, 88.81));
-	add(entities.lanternOn(125, 88.375));
-	add(entities.lanternOn(105.98, 89.17));
-	add(entities.lanternOn(106.81, 100.67));
-	add(entities.lanternOn(102.94, 92.25));
-
-	add(entities.fence1(104.46875, 100.584));
-	add(entities.fence2(74.81, 100.79));
-
-	// rocks
-	add(entities.rock4(46, 50));
-	add(entities.rock5(48, 81));
-	add(entities.rock2(45, 84));
-	add(entities.rock1(44, 88));
-	add(entities.rock4(46, 93));
-	add(entities.rock5(50, 94));
-	add(entities.rock6(55, 93));
-	add(entities.rock3(56, 91));
-	add(entities.rock2(56, 86));
-	add(entities.rock4(55, 83));
-	add(entities.rock2(52, 81));
-	add(entities.rock2(70, 62.30));
-	add(entities.rock3(75.34375, 66.875));
-	add(entities.rock3(86, 52));
-	add(entities.rock4(91, 55));
-	add(entities.rock5(88.1875, 58.5));
-	add(entities.rock6(52, 68));
-	add(entities.rock3(52.65625, 68.75));
-	add(entities.rock2(61, 71));
-	add(entities.rock3(83, 91));
-	add(entities.rock6(90, 83.5));
-	add(entities.rock7(117.59375, 139.125));
-	add(entities.rock5(116.78125, 139.375));
-	add(entities.rock6(117.5625, 139.75));
-
-	addCat(66.5, 71);
-
-	//bottomright
-	add(entities.bloodfloor2(159, 142.375));
-	add(entities.bloodfloor3(152.8125, 140.417));
-	add(entities.skeleton1(153.53125, 140.5));
-
-	// lights
-	add(entities.lanternOn(66.75, 62));
-	add(entities.lanternOn(67.7, 62.8));
-	add(entities.lanternOn(69.5, 62.2));
-
-	add(entities.treeStump1(70, 62.5));
-
-	add(entities.ammobox1greenTall(50.5, 133.5));
-	add(entities.ammobox1green(50.5, 133.5));
-	add(entities.ammobox1brown(50.9375, 134.125));
-	add(entities.ammobox1556yellow(50.5, 133.5));
-	add(entities.ammobox1556yellowTall(50.5, 133.5));
-
-	if (BETA) {
-		const objects = [
-			entities.fence1, entities.box, entities.boxLanterns, entities.gift3, entities.pumpkin, entities.sign,
-			entities.rope,
-		].map(e => e.type);
-
-		add(createSign(62.7, 58.2, 'Jack-o-Lanterns', give(entities.jackoLanternOn.type, 'Have a lantern'), entities.signDebug));
-		add(createSign(62.7, 60.2, 'Pickable objects', (_, client) => holdItem(client.pony, sample(objects)!), entities.signDebug));
-		//add(createSign(77.0, 69.0, 'Palette', (_, client) => goToMap(world, client, 'palette'), entities.signDebug));
+	// ! cave
+	caveElevator(14, 56.75, false, world, add);
+	lockTiles(map, newX + 72, newY + 28, 6, 5);
+	add(entities.caveEDoor(16.3125, 61.125));
+	add(entities.fencemetalstick(12.000, 60.375));
+	add(entities.fencemetalstick(23.000, 61.375));
+	add(entities.fencemetalright(23.000, 69.000));
+	add(entities.fencemetalleft(12.000, 69.000));
+	add(entities.fencemetalcenter1(13.000, 69.000));
+	add(entities.fencemetalcenter3(19.000, 69.000));
+	add(entities.fencemetalleft(18.000, 69.000));
+	add(entities.fencemetalright(15.000, 69.000));
+	add(entities.fencemetalcenter2(21.000, 69.000));
+	placeInColumn(12, 64, 8, 1, entities.fencemetalwire, add);
+	placeInColumn(23, 65, 7, 1, entities.fencemetalwire, add);
+	addEntities(entities.tree8(21.750, 66.375, 0));
+	add(entities.lanternOnTable(20.75, 60.209));
+	add(entities.tree3(19.6875, 67.75));
+	add(entities.tree5Stump(22.094, 61.125));
+	add(entities.treeStump1(20.781, 59.958));
+	add(entities.signArea(14.34375, 69.500));
+
+	/*const toysLight = (x: number, y: number) => {
+		add(entities.toysLightRed(x, y));
+		add(entities.toysLightRed(x - 0.375, y - 0.5));
+		add(entities.toysLightGreen(x - 0.875, y - 0.125));
+		add(entities.toysLightGreen(x - 0.4375, y - 1));
+		add(entities.toysLightGreen(x, y - 1.125));
+		add(entities.toysLightYellow(x + 0.21875, y - 0.71));
+		add(entities.toysLightYellow(x - 0.3125, y - 1.25));
+		add(entities.toysLightYellow(x - 0.84375, y - 0.793));
+		add(entities.toysLightBlue(x, y - 0.5));
+		add(entities.toysLightBlue(x - 0.03125, y - 0.75));
+	};
+	toysLight(114.90625 + 26, newY + 54.25 - 24);
+
+	const ket1 = 26;
+	const ket2 = 24;
+	const toys = add(entities.crate1A(114.65625 + ket1, newY + 54.75 - ket2));
+	toys.interact = (_, client) => updateEntityOptions(client.pony, getNextToyOrExtra(client));
+	setEntityName(toys, 'Toy stash');
+	add(entities.graffitiToys(114.65625 + ket1, newY + 54.75 - ket2));
+	add(entities.lightsourceCrate1(114.65625 + ket1, newY + 54.75 - ket2));
+	add(entities.lightsourceCrate2(113.875 + ket1, 68.75 - ket2));
+	add(entities.powergenerator1(113.375 + ket1, newY + 54.334 - ket2));*/
+
+	const remove = (entity: ServerEntity) => world.removeEntity(entity, map);
+
+	function shelter(x: number, y: number) {
+		add(entities.shelterEntrance(x, y));
+		lockTiles(map, x - 1, y - 1, 5, 4);
+	}
+	shelter(267.625, 1.5);
+	add(entities.triggerManhole(268.59375, 2.125)).trigger = (_, client) => goToMap(world, client, 'shelter1', 'shelter');
+
+	//tpfixes / campfirefixes
+	add(entities.trigger3x3(172.625, 20.000));
+	add(entities.trigger3x3(153.500, 12.000));
+	add(entities.trigger3x3(153.500, 15.000));
+	add(entities.trigger3x2(153.500, 18.000));
+	add(entities.trigger3x3(42.250, 42.000));
+	add(entities.trigger3x3(44.500, 54.000));
+	add(entities.trigger3x3(43.500, 60.875));
+	add(entities.trigger3x3(42.500, 66.125));
+	add(entities.trigger3x3(15.000, 68.000));
+	add(entities.trigger3x3(18.000, 68.000));
+	add(entities.trigger3x3(83.750, 77.000));
+	add(entities.trigger3x3(83.750, 80.000));
+	add(entities.trigger3x3(68.000, 213.000));
+	add(entities.trigger3x3(71.000, 213.000));
+	add(entities.trigger3x3(185.000, 213.000));
+	add(entities.trigger3x3(185.000, 216.000));
+	add(entities.trigger3x3(343.000, 227.375));
+	add(entities.trigger3x3(337.500, 170.000));
+	add(entities.trigger3x3(349.000, 163.000));
+	add(entities.trigger3x3(348.500, 108.000));
+	add(entities.trigger3x3(348.750, 117.000));
+	add(entities.trigger3x3(338.000, 25.000));
+	add(entities.trigger3x3(338.000, 31.000));
+	add(entities.trigger3x3(215.000, 88.250));
+	add(entities.trigger3x3(218.000, 89.000));
+	add(entities.trigger3x3(245.500, 82.000));
+	add(entities.trigger3x3(243.000, 123.000));
+	add(entities.trigger3x3(252.500, 153.000));
+	add(entities.trigger3x3(254.000, 169.000));
+	add(entities.trigger3x3(254.000, 172.000));
+	add(entities.trigger3x3(219.500, 143.000));
+	add(entities.trigger3x3(219.500, 146.000));
+	add(entities.trigger3x3(43.500, 45.000));
+	add(entities.trigger3x3(43.500, 48.000));
+	add(entities.trigger3x3(138.5, 79)); //sewers
+	add(entities.trigger3x3(184.75, 35)); //sewers
+	add(entities.trigger3x3(302.25, 117.5)); //sewers
+	add(entities.trigger3x3(278.5, 220)); //sewers
+	add(entities.trigger3x3(136.5, 220.5)); //sewers
+	add(entities.trigger3x3(72, 151)); //sewers
+	add(entities.trigger3x3(343.78125, 176.75)); //mischouseinterior2
+	add(entities.trigger3x3(90.4375, 112)); //mischouseinterior3
+	add(entities.trigger3x3(107, 85)); //saloon
+	//add(entities.trigger3x3(wwwwwww)); //cave
+	add(entities.trigger3x3(268.625, 0)); //shelter
+	//add(entities.trigger3x3(wwwwwww)); //harbor
+	add(entities.trigger3x3(238, 30)); //house
+
+	// ! river town river camp
+	woodenbridge(114, 109, add);
+	house3(90, 111.5, 2, false, true, true, add);
+	add(entities.triggerHouseDoor(90.65625, 111.625)).trigger = (_, client) => goToMap(world, client, 'mischouseinterior3');
+	house5(110, 123, add);
+	house4(121, 105, add);
+	add(entities.boards(121.4375, 105));
+	add(entities.sofa2(124.34375, 105.5));
+	tentTriangle(143, 100, 'brown', 'up', add);
+	tentTriangle(121, 123, 'blue', 'down', add);
+	add(entities.katushka(93.188, 120.875));
+	add(entities.benchtableTaburet(94.563, 117.833));
+	add(entities.benchtableTaburet(91.469, 118.792));
+	add(entities.benchtableTaburetB(94.469, 120.667));
+	add(entities.vodkaTall2(93.406, 120.958));
+	add(entities.whiskey1Tall(92.469, 120.958));
+	add(entities.bottle1Tall3(93.688, 120.875));
+	add(entities.trashBychki3(94.469, 118.792));
+	add(entities.trashBychki4(93.563, 120.875));
+	add(entities.trashBychki2(91.844, 119.833));
+	add(entities.trashBychki1(91.500, 119.583));
+	add(entities.trashCan1(92.656, 120.917));
+	add(entities.trashCan11(92.438, 121.042));
+	add(entities.trashbottlebroken2(95.063, 118.958));
+	add(entities.trashbottle2(91.688, 119.875));
+	add(entities.cartBody(143.594, 101.375));
+	add(entities.cartBodyBack(143.594, 100.584));
+	add(entities.cartCover2(143.594, 101.375));
+	add(entities.radio1(125.375, 107.167));
+	add(entities.benchtableTaburetB(142.063, 96.667));
+	add(entities.radiosetMic(142.031, 96.833));
+	add(entities.crate3ASide(144.406, 99.583));
+	add(entities.ammobox3(144.094, 96.958));
+	add(entities.ammobox2(144.313, 97.292));
+	add(entities.sniperWeapon(142.313, 96.542));
+	add(entities.bedrollopen(142.375, 97.667));
+	add(entities.fridge2(92.094, 112.000));
+	add(entities.workbench(110.281, 124.000));
+	add(entities.crate1B(108.625, 124.250));
+	add(entities.crate1ATall2(108.750, 124.250));
+	add(entities.terminal1diag2(119.906, 122.583));
+	add(entities.table1metal(120.000, 121.625));
+	add(entities.teapot1tall(120.281, 122.667));
+	add(entities.mug1(119.844, 119.875));
+	add(entities.stableGymCarpet1(119.375, 119.417));
+	add(entities.stablePoolTowel2(120.906, 120.208));
+	add(entities.bowlBlue(119.344, 120.417));
+	add(entities.muffin1(119.563, 120.833));
+	add(entities.orange(119.688, 120.625));
+	add(entities.barrel1blue(111.875, 118.542));
+	add(entities.barrel2red(112.406, 119.375));
+	add(entities.barrel1khakiTall(112.000, 118.542));
+
+	//! military base
+	add(entities.stopSignStanding(47.59375, 65.875));
+	cargoH(29.3125, 39.625, 'red', false, add);
+	cargoH(32.6875, 39.625, 'green', true, add);
+	cargoV(35.3125, 39.5, 'blue', false, add);
+	cargoV(27.84375, 23, 'yellow', false, add);
+	cargoV(27.84375, 23, 'red', true, add);
+	cargoH(33.5625, 19.75, 'green', false, add);
+	cargoH(33.5625, 19.75, 'blue', true, add);
+	cargoVOpen(65.46875, 20.75, 'red', 'closed', 'half', add);
+	add(entities.fencemetalleft(6, 40.5));
+	add(entities.fencemetalleft(37, 48.5));
+	add(entities.fencemetalleft(46, 21.5));
+	add(entities.fencemetalright(67, 21.5));
+	add(entities.fencemetalright(37, 40.5));
+	add(entities.fencemetalright(40, 48.5));
+	add(entities.fencemetalcenter1(49, 21.5));
+	add(entities.fencemetalcenter1(51, 21.5));
+	add(entities.fencemetalcenter1(53, 21.5));
+	add(entities.fencemetalcenter1(55, 21.5));
+	add(entities.fencemetalcenter1(57, 21.5));
+	add(entities.fencemetalcenterhole(59, 21.5));
+	add(entities.fencemetalcenter1(61, 21.5));
+	add(entities.fencemetalcenter1(63, 21.5));
+	add(entities.fencemetalcenter1(65, 21.5));
+	add(entities.fencemetalcenter1(7, 40.5));
+	add(entities.fencemetalcenter1(9, 40.5));
+	add(entities.fencemetalcenter1(11, 40.5));
+	add(entities.fencemetalcenter1(13, 40.5));
+	add(entities.fencemetalcenter1(15, 40.5));
+	add(entities.fencemetalcenter1(17, 40.5));
+	add(entities.fencemetalcenter1(19, 40.5));
+	add(entities.fencemetalcenter1(21, 40.5));
+	add(entities.fencemetalcenter1(23, 40.5));
+	add(entities.fencemetalcenter1(25, 40.5));
+	add(entities.fencemetalcenter1(27, 40.5));
+	add(entities.fencemetalcenter1(29, 40.5));
+	add(entities.fencemetalcenter1(31, 40.5));
+	add(entities.fencemetalcenter1(38, 48.5));
+	add(entities.fencemetalcenter1(33, 40.5));
+	add(entities.fencemetalcenter1(35, 40.5));
+	add(entities.fencemetalstick(37, 27));
+	add(entities.fencemetalstick(37, 11.5));
+	add(entities.fencemetalright(46, 48.5));
+	add(entities.fencemetalleft(45, 48.5));
+	add(entities.fencemetalcenter1(47, 21.5));
+	placeInColumn(37, 30.5, 21, 1, entities.fencemetalwire, add);
+	placeInColumn(46, 24.5, 27, 1, entities.fencemetalwire, add);
+	placeInColumn(6, 2.5, 41, 1, entities.fencemetalwire, add);
+	placeInColumn(67, 6.5, 18, 1, entities.fencemetalwire, add);
+	placeInColumn(37, 6, 9, 1, entities.fencemetalwire, add);
+
+	barracks(11, 6.5, add);
+	barracks(18, 6.5, add);
+	barracks(11, 16.5, add);
+	barracks(18, 16.5, add);
+	barracks(11, 26.5, add);
+	barracks(18, 26.5, add);
+
+	add(entities.guardpost1(39.344, 43));
+	add(entities.guardpostBlock(40.313, 45));
+	add(entities.guardpost2(39.344, 41));
+	add(entities.guardpost3(39.344, 43));
+
+	add(entities.trashcontainer1(35.46875, 21));
+	add(entities.crateEnclave(32.875, 20.625));
+	add(entities.crateEnclave(12.344, 7.5));
+	add(entities.crateEnclave(34.875, 9.750));
+	add(entities.crateEnclaveTall(35, 9.750));
+	add(entities.crate1A(36.9375, 10.417));
+	add(entities.crate1A(30, 21.5));
+	add(entities.crate1A(16.625, 18.208));
+	add(entities.crate1A(13.969, 5.333));
+	add(entities.crate1BTall(14.094, 6.125));
+	add(entities.crate2A(14.156, 6.042));
+	add(entities.crate2B(19.250, 17.458));
+	add(entities.crate3BSide(15.156, 13.708));
+	add(entities.crate3ASide(13.781, 14.667));
+	add(entities.crate3ASideTall(15.250, 13.667));
+	add(entities.crateCover4(16.625, 18.208));
+	add(entities.crate1A(7.219, 21.875));
+	add(entities.crate1BTall(7.406, 22.208));
+	add(entities.crate1B(7.125, 23.375));
+	add(entities.crate3ASide(6.875, 20.250));
+	add(entities.crate1A(8.1875, 23.042));
+	add(entities.crate2B(7.938, 23.917));
+	add(entities.crateCover1(8.1875, 23.042));
+	add(entities.crateCover3(7.125, 23.375));
+	add(entities.crate1B(36.78125, 8.75));
+	add(entities.crate1ATall2(36.875, 10.5));
+	add(entities.crate3BSide(36.96875, 11.417));
+	add(entities.crateCover4Tall2(36.875, 10.5));
+	add(entities.crateCover2(36.78125, 8.75));
+
+	dock(26, 9, add);
+	dock(33, 9, add);
+
+	tower(29, 53, false, add);
+	add(entities.towerlamp(30.46875, 52.5));
+	add(entities.ladderInteractible(29.65625, 47.25)).trigger = (_, client) => teleportTo(client, 32, 51.875);
+	add(entities.ladderInteractible(30.25, 51.75)).trigger = (_, client) => teleportTo(client, 28.96875, 48.25);
+
+	tower(9, 39, false, add);
+	add(entities.towerlamp(8.656, 35.667));
+	add(entities.ladderInteractible(8.78125, 32.459)).trigger = (_, client) => teleportTo(client, 8.90625, 33.875);
+	add(entities.ladderInteractible(8.78125, 32.709)).trigger = (_, client) => teleportTo(client, 8.90625, 32);
+
+	antennae(31.21875, 22.5, true, true, add);
+	antennae(66, 12, false, false, add);
+
+
+	add(entities.hedgehog(44.875, 46.333));
+	add(entities.hedgehog(41.938, 54.292));
+	add(entities.hedgehog(46.156, 62));
+	add(entities.hedgehog(41.156, 65));
+	add(entities.roadblock1(45.125, 45.083));
+	add(entities.roadblock1(42.313, 55.417));
+	add(entities.roadblock1(45.125, 67.583));
+
+	//! dock
+	cargoH(51.781, 214.000, 'green', false, add);
+	cargoH(52.406, 206.625, 'red', false, add);
+	cargoH(62.406, 188.458, 'red', false, add);
+	cargoV(56.094, 192.292, 'blue', false, add);
+	cargoVOpen(72.625, 171.625, 'blue', 'half', 'closed', add);
+	cargoVOpen(60.094, 207.000, 'red', 'closed', 'half', add);
+	cargoV(48.813, 192.542, 'green', false, add);
+	cargoVOpen(63.813, 207.375, 'yellow', 'open', 'closed', add);
+	cargoV(63.813, 207.375, 'green', true, add);
+	cargoV(56.094, 192.292, 'red', true, add);
+	cargoV(52.813, 198.375, 'green', true, add);
+	cargoVOpen(52.469, 194.125, 'yellow', 'closed', 'half', add);
+	cargoH(51.844, 198.375, 'blue', false, add);
+	cargoH(50.938, 210.000, 'yellow', false, add);
+	cargoH(66.84375, 167.250, 'red', false, add);
+	cargoH(67, 167.250, 'green', true, add);
+	cargoH(61.906, 191.625, 'yellow', false, add);
+	cargoH(62.375, 195.500, 'blue', false, add);
+
+	add(entities.fencemetalleft(30, 176.5));
+	add(entities.fencemetalleft(30, 200.5));
+	add(entities.fencemetalleft(45, 214.5));
+	add(entities.fencemetalleft(73, 214.5));
+	add(entities.fencemetalright(66, 214.5));
+	add(entities.fencemetalright(45, 200.5));
+	add(entities.fencemetalright(74, 163.5));
+	add(entities.fencemetalleft(39, 163.5));
+	add(entities.fencemetalright(39, 176.5));
+	add(entities.fencemetalcenter1(33, 176.5));
+	add(entities.fencemetalcenter1(35, 176.5));
+	add(entities.fencemetalcenter1(37, 176.5));
+	add(entities.fencemetalcenter1(31, 176.5));
+	add(entities.fencemetalcenter1(33, 200.5));
+	add(entities.fencemetalcenter1(35, 200.5));
+	add(entities.fencemetalcenter1(37, 200.5));
+	add(entities.fencemetalcenter1(39, 200.5));
+	add(entities.fencemetalcenter1(41, 200.5));
+	add(entities.fencemetalcenter1(43, 200.5));
+	add(entities.fencemetalcenter1(31, 200.5));
+	add(entities.fencemetalcenter1(40, 163.5));
+	add(entities.fencemetalcenter1(42, 163.5));
+	add(entities.fencemetalcenter1(44, 163.5));
+	add(entities.fencemetalcenter1(46, 163.5));
+	add(entities.fencemetalcenter1(48, 163.5));
+	add(entities.fencemetalcenter1(50, 163.5));
+	add(entities.fencemetalcenter1(52, 163.5));
+	add(entities.fencemetalcenter1(54, 163.5));
+	add(entities.fencemetalcenter1(56, 163.5));
+	add(entities.fencemetalcenter1(58, 163.5));
+	add(entities.fencemetalcenter1(60, 163.5));
+	add(entities.fencemetalcenter1(62, 163.5));
+	add(entities.fencemetalcenter1(64, 163.5));
+	add(entities.fencemetalcenter1(66, 163.5));
+	add(entities.fencemetalcenter1(68, 163.5));
+	add(entities.fencemetalcenter1(70, 163.5));
+	add(entities.fencemetalcenter1(72, 163.5));
+	add(entities.fencemetalcenter1(46, 214.5));
+	add(entities.fencemetalcenter1(48, 214.5));
+	add(entities.fencemetalcenter1(50, 214.5));
+	add(entities.fencemetalcenter1(52, 214.5));
+	add(entities.fencemetalcenter1(54, 214.5));
+	add(entities.fencemetalcenter1(56, 214.5));
+	add(entities.fencemetalcenter1(58, 214.5));
+	add(entities.fencemetalcenter1(60, 214.5));
+	add(entities.fencemetalcenter1(62, 214.5));
+	add(entities.fencemetalcenter1(64, 214.5));
+	add(entities.fencemetalright(74, 214.5));
+	placeInColumn(74, 166.5, 51, 1, entities.fencemetalwire, add);
+	placeInColumn(45, 203.5, 14, 1, entities.fencemetalwire, add);
+	placeInColumn(39, 166.5, 13, 1, entities.fencemetalwire, add);
+
+	add(entities.guardpost1(64.375, 218));
+	add(entities.guardpost2(64.375, 216));
+	add(entities.guardpost3(64.375, 218));
+	add(entities.guardpostBlock(65.406, 219));
+	dock(44.938, 170.5, add);
+	dock(51.938, 170.5, add);
+	dock(58.906, 170.5, add);
+	add(entities.buildingDock2(41.188, 167.750));
+	add(entities.buildingDockBoat1(22.4375, 185));
+	add(entities.buildingDockBoat1Rust(22.53125, 185));
+	add(entities.buildingDockBoat1Under(17.969, 182));
+	add(entities.buildingDockBoatWave1(22.53125, 182.709));
+
+	add(entities.cargoTent(46.375, 191));
+	add(entities.buildingDockCrate(42.063, 168.542));
+	add(entities.buildingDockCrate(57.094, 171.083));
+	add(entities.crate1A(49.219, 169.583));
+	add(entities.crate1A(49.813, 171.958));
+	add(entities.crate1B(48.750, 171.125));
+	add(entities.crate3ATall(48.469, 172.375));
+	add(entities.crate2B(49.563, 172.792));
+	add(entities.gascan(41.250, 168.417));
+	add(entities.tirePile(40.28125, 169.208));
+	add(entities.gastank(14.5, 194.958));
+
+	add(entities.pizzaSpoiledLying(73.5, 167.417));
+	add(entities.trashcontainer1(68.313, 168.750));
+	add(entities.trashcontainer1(65.031, 168.583));
+	add(entities.trashbottle2(66.813, 167.917));
+	add(entities.trashPizzaBox(72.156, 166.542));
+	add(entities.trashbottlebroken2(69.469, 169.875));
+	add(entities.sewersTrash3(66.125, 168.542));
+	add(entities.trashBychki2(66.594, 168.458));
+	add(entities.sewersTrash1(73.094, 164.667));
+	add(entities.sewersTrash3(73.063, 169.125));
+	add(entities.sewersTrash2(72.188, 163.792));
+	add(entities.trashCan10(71.813, 164.167));
+	add(entities.trashCan5(72.531, 171.000));
+	add(entities.trashBychki4(72.156, 166.583));
+	add(entities.bloodwall5(72.688, 163.875));
+	add(entities.skeleton1(72.500, 163.917));
+	add(entities.diyrevolver(72.625, 164.542));
+	add(entities.shells7(72.313, 164.958));
+	add(entities.tirePile(70.219, 169.000));
+	add(entities.crate1B(73.563, 172.792));
+	add(entities.crate1ATall3(73.6875, 172.792));
+	add(entities.crate1B(62.719, 168.583));
+	add(entities.crate2A(63.031, 169.417));
+	add(entities.benchtableTaburetB(73.406, 166.417));
+	add(entities.whiskey1(73.063, 164.208));
+	add(entities.tirePile(57.469, 193.375));
+	add(entities.tire(57.813, 194.417));
+	add(entities.crate1A(51.938, 199.542));
+	add(entities.crate1B(56.094, 202.958));
+	add(entities.crate1ATall2(56.188, 203.375));
+	add(entities.crate1B(53.094, 199.792));
+	add(entities.crate1B(54.188, 199.625));
+	add(entities.crate3BSide(50.938, 199.500));
+	add(entities.crate3BSideTall(50.938, 199.542));
+	add(entities.crate2A(49.938, 199.250));
+	add(entities.crate1B(64.344, 200.833));
+	add(entities.crate1B(63.344, 203.167));
+	add(entities.crate1A(63.250, 201.083));
+	add(entities.crate1A(64.531, 203.417));
+	add(entities.crate1BTall(64.375, 201.333));
+	add(entities.crate1BTall(63.188, 201.458));
+	add(entities.crate1ATall2(63.125, 203.208));
+	add(entities.crate3BSide(64.719, 204.667));
+	add(entities.crate2A(63.781, 204.083));
+	add(entities.sewersBed2(59.000, 203.042));
+	add(entities.sewersBed4(59.031, 205.333));
+	add(entities.sewersBed5(59.750, 204.250));
+	add(entities.sewersBed7(60.406, 199.583));
+	add(entities.sewersBed6(59.250, 199.750));
+	add(entities.bloodchipper(58.813, 199.792));
+	add(entities.bloodfloor3(59.031, 203.250));
+	add(entities.bloodfloor2(59.406, 205.542));
+	add(entities.medkitGround1(60.938, 202.333));
+	add(entities.medkitGround2(60.375, 202.000));
+	add(entities.potionred(60.156, 203.000));
+	add(entities.potiongreen(60.625, 206.250));
+	add(entities.potionpurple(60.375, 206.375));
+	add(entities.syringegreen(60.688, 203.125));
+	add(entities.syringeorange(60.156, 206.000));
+	add(entities.saw(60.813, 205.583));
+	add(entities.ducttape(59.438, 205.500));
+	add(entities.ivstand2(59.188, 205.000));
+	add(entities.tvSmall(53.125, 186.958));
+	add(entities.powergenerator1(53.750, 185.500));
+	add(entities.benchMetal2(52.594, 190.042));
+	add(entities.ammobox2(53.344, 188.000));
+	add(entities.shelterCan1C(53.156, 188.250));
+	add(entities.trashCan1(51.750, 190.125));
+	add(entities.trashCan4(51.500, 187.333));
+	add(entities.sparklecola1(51.969, 190.333));
+	add(entities.bedrollopen(52.281, 190.792));
+	add(entities.table3metal(52.938, 186.792));
+	add(entities.tablefan1tall(52.875, 187.000));
+	add(entities.crateCover2(51.938, 199.542));
+	add(entities.crateCover3(54.188, 199.625));
+	add(entities.crateCover4Tall(53.625, 199.875));
+	add(entities.crate1ATall2(53.625, 199.875));
+	add(entities.radio1Tall2(51.750, 199.584));
+	add(entities.sewersTrash1(63.313, 203.542));
+	add(entities.sewersTrash3(64.188, 204.750));
+
+	add(entities.crate1A(35.063, 203.500));
+	add(entities.crate1BTall2(35.250, 203.583));
+	add(entities.crate2A(36.750, 201.208));
+	add(entities.crate3BSide(38.656, 202.292));
+	add(entities.crate3ASideTall(38.719, 202.292));
+	add(entities.crateCover1Tall(35.250, 203.667));
+	add(entities.crateCover4(35.063, 203.500));
+
+	placeInRow(19.5, 176.5, 4, 3, entities.pierAnchor, add);
+	placeInRow(19.5, 179.5, 4, 3, entities.pierAnchor, add);
+	placeInRow(13.5, 194.5, 6, 3, entities.pierAnchor, add);
+	placeInRow(13.5, 197.5, 6, 3, entities.pierAnchor, add);
+	add(entities.docksUnderwall3(30, 180));
+	add(entities.docksUnderwall3(30, 198));
+	add(entities.docksUnderwall1(20, 180));
+	add(entities.docksUnderwall1(14, 198));
+	add(entities.docksUnderwall3(35, 201));
+	add(entities.docksUnderwall1(31, 201));
+	placeInRow(21, 180, 9, 1, entities.docksUnderwall2, add);
+	placeInRow(15, 198, 15, 1, entities.docksUnderwall2, add);
+	placeInRow(32, 201, 3, 1, entities.docksUnderwall2, add);
+	add(entities.buildingDockSign2(30.531, 177));
+	add(entities.buildingDockCrate(20.719, 176.625));
+	add(entities.buildingDockCrate(26.688, 197.5));
+	placeInColumn(39, 161.5, 14, 1, entities.tileWaterStatic, add);
+	add(entities.tileWaterStatic(39.5, 161.5));
+	add(entities.collider1x1(40, 162.25));
+	placeInColumn(19, 175, 6, 1, entities.tileWaterStatic, add);
+	placeInColumn(30, 181.59, 12, 1, entities.tileWaterStatic, add);
+	placeInColumn(13, 193, 6, 1, entities.tileWaterStatic, add);
+	placeInColumn(30, 199.5, 3, 1, entities.tileWaterStatic, add);
+
+	add(entities.tileDock1(19, 175.5));
+	placeInRow(20, 175.5, 10, 1, entities.tileDock2, add);
+	add(entities.tileDock3(30, 175.5));
+	placeInRow(31, 175.5, 8, 1, entities.tileDock4, add);
+	add(entities.tileDock5(39, 175.5));
+
+	add(entities.tileDock1(13, 193.5));
+	placeInRow(14, 193.5, 16, 1, entities.tileDock2, add);
+	add(entities.tileDock6(30, 193.5));
+
+	//! train station
+	const trainstation = false;
+	placeInRow(0, 270.5, 352, 1, entities.buildingTrainRail1, add);
+	if (trainstation) {
+		add(entities.buildingCafe(255, 221));
+		add(entities.buildingCafe(265.5, 221));
+		add(entities.buildingCafe(276, 221));
+		add(entities.buildingTrainMain(249.844, 273.5));
+		add(entities.buildingTrainFloor(250.719, 269.750));
+		add(entities.buildingTrainRoof(251.250, 273.542));
+		add(entities.buildingTrainWall1(250.688, 272.042));
+		add(entities.buildingTrainWall2(250.688, 269.917));
+		add(entities.buildingTrainStationFront(265, 264));
+		add(entities.buildingTrainStationMain(265, 257));
+		add(entities.buildingTrainStationAd(251, 260));
 	}
 
+	//! patrol station / jail
+	patrolStation(307, 39, add);
 
-	function fence1a(x: number, y: number) {
-		const af1 = 0.25; //between fences
-		const af2 = 0.21875; //fence then gap
-		add(entities.woodenfence1(x, y));
-		add(entities.woodenfencegap(x + af2, y));
-		add(entities.woodenfence2(x + af1, y));
-		add(entities.woodenfencegap(x + af1 + af2, y));
-		add(entities.woodenfence3(x + af1 * 2, y));
-		add(entities.woodenfencegap(x + af1 * 2 + af2, y));
-		add(entities.woodenfencebroken1(x + af1 * 3, y));
-		add(entities.woodenfencegap(x + af1 * 3 + af2, y));
-		add(entities.woodenfence4(x + af1 * 4, y));
+	//! farms
+	function addCartBuried(x: number, y: number) {
+		lockTiles(map, x, y - 1, 2, 2);
+		add(entities.cartBodyBuried(x, y));
 	}
-	fence1a(152.125, 137.875);
+	function addGoo(x: number, y: number) {
+		lockTiles(map, x, y + 1, 1, 1);
+		add(entities.deadGoo(x, y));
+	}
 
-	house2(145.5625, 138.125, add);
-	add(entities.mm2homefront(146.5625, 139.125));
-	add(entities.mm2window(150.15625, 138.125));
-	add(entities.mm2broke3(151.4375, 138.125));
-	add(entities.mm2broke1(149.46875, 138.125));
-	add(entities.triggerLadder(147.3125, 139.3)).trigger = (_, client) => goToMap(world, client, 'mischouseinterior2');
-	add(entities.trashcontainer1(151.4375, 139));
+	addCartBuried(331.875, 28.875);
+	addGoo(332.563, 28.792);
+	addGoo(336.719, 26.958);
+	farmhouse(336, 12, true, add);
+	farmhouse(337, 83, true, add);
+	tower(333, 109, true, add);
+	farmhouse(351.25, 210, false, add);
+	farmbarn(350, 37.5, add);
+	farmbarn(336, 208.5, add);
+	mill(342, 206, add);
+	mill(352, 174.5, add);
+	mill(349, 9, add);
+	mill(346.5, 74, add);
+	mill(351, 74, add);
+	house7(334, 122.75, add);
+	house3(341, 121.75, 1, false, true, true, add);
+	house2(342, 176, add);
+	add(entities.mm2homefront(343, 177));
+	add(entities.mm2window(346.59375, 176));
+	add(entities.mm2broke3(347.875, 176));
+	add(entities.mm2broke1(345.90625, 176));
+	add(entities.triggerLadder(343.78125, 177.2)).trigger = (_, client) => goToMap(world, client, 'mischouseinterior2');
+	add(entities.trashcontainer1(347.4375, 177));
+	add(entities.mm2homefront(343.000, 177.000));
+	add(entities.mm2broke3(347.875, 176.000));
+	add(entities.mm2broke1(345.906, 176.000));
+	add(entities.mm2window(346.594, 176.000));
+	add(entities.trashcontainer1(347.438, 177.000));
+	add(entities.woodenfence1(348.813, 175.750));
+	add(entities.woodenfence1(349.563, 175.750));
+	add(entities.woodenfence1(350.313, 175.750));
+	add(entities.woodenfence1(351.313, 175.750));
+	add(entities.woodenfence2(350.063, 175.750));
+	add(entities.woodenfence2(351.563, 175.750));
+	add(entities.woodenfence2(349.313, 175.750));
+	add(entities.woodenfence3(351.813, 175.750));
+	add(entities.woodenfence4(350.563, 175.750));
+	add(entities.woodenfence4(349.813, 175.750));
+	add(entities.woodenfencebroken1(349.063, 175.750));
+	add(entities.woodenfencebroken1(351.063, 175.750));
+	add(entities.woodenfencebroken2(350.813, 175.750));
+	add(entities.woodenfencegap(348.78125, 175.750));
+	add(entities.woodenfencegap(349.03125, 175.750));
+	add(entities.woodenfencegap(349.28125, 175.750));
+	add(entities.woodenfencegap(349.53125, 175.750));
+	add(entities.woodenfencegap(349.78125, 175.750));
+	add(entities.woodenfencegap(350.03125, 175.750));
+	add(entities.woodenfencegap(350.28125, 175.750));
+	add(entities.woodenfencegap(350.53125, 175.750));
+	add(entities.woodenfencegap(350.78125, 175.750));
+	add(entities.woodenfencegap(351.03125, 175.750));
+	add(entities.woodenfencegap(351.28125, 175.750));
+	add(entities.woodenfencegap(351.53125, 175.750));
+	add(entities.woodenfencegap(351.78125, 175.750));
 
-	//posters
-	add(entities.posterPeace(63, 31.5));
-	add(entities.posterPinkie(15, 50.25));
-
-	// center lakes
-	add(entities.waterRock1(77.66, 61.67));
-	add(entities.waterRock7(76.56, 65.58));
-	add(entities.waterRock8(76.97, 65.79));
-	add(entities.waterRock10(83.47, 67.63));
-
-	//smol lake by tents
-	add(entities.waterRock1(108.875, 79.25));
-	add(entities.waterRock2(110.125, 80.25));
-	add(entities.waterRock8(109.71875, 80.5));
-	add(entities.waterRock3(108, 83.25));
-
-	// sea
-	add(entities.waterRock1(3.34375, 76));
-	add(entities.waterRock1(8.78125, 77.125));
-	add(entities.waterRock1(5.34, 95.42));
-	add(entities.waterRock3(4.91, 95.71));
-	add(entities.waterRock4(9.5625, 88.5));
-	add(entities.waterRock10(9.96875, 88.25));
-	add(entities.waterRock4(11.6875, 76.75));
-	add(entities.waterRock5(7.22, 90.79));
-	add(entities.waterRock6(11.40625, 77.209));
-	add(entities.waterRock3(15.44, 85.79));
-	add(entities.waterRock2(15.97, 86));
-	add(entities.waterRock7(15.25, 86.38));
-	add(entities.waterRock8(8.5, 76.75));
-	add(entities.waterRock8(1.31, 101.71));
-	add(entities.waterRock9(21, 77.25));
-	add(entities.waterRock10(18.6875, 84.5));
-	add(entities.waterRock11(19.1875, 84.25));
-	add(entities.waterRock11(7, 91.25));
-
-	// river+lake
-	add(entities.waterRock1(107.75, 45.83));
-	add(entities.waterRock1(105.63, 50.92));
-	add(entities.waterRock1(118.56, 58.83));
-	add(entities.waterRock1(127.59, 59.13));
-	add(entities.waterRock1(131, 67.58));
-	add(entities.waterRock1(124.25, 68.54));
-	add(entities.waterRock2(117.44, 53.67));
-	add(entities.waterRock2(128.41, 59.17));
-	add(entities.waterRock2(105.06, 50.30));
-	add(entities.waterRock3(112.69, 56.08));
-	add(entities.waterRock3(105.53, 50.29));
-	add(entities.waterRock3(127.88, 59.46));
-	add(entities.waterRock3(134.09, 57.88));
-	add(entities.waterRock4(112.97, 55.83));
-	add(entities.waterRock4(124.66, 68.88));
-	add(entities.waterRock5(110.47, 52.58));
-	add(entities.waterRock5(118.16, 58.54));
-	add(entities.waterRock5(132.63, 70.75));
-	add(entities.waterRock6(108.03, 46.17));
-	add(entities.waterRock6(116.94, 54.04));
-	add(entities.waterRock6(129.66, 55.92));
-	add(entities.waterRock7(109.91, 52.46));
-	add(entities.waterRock7(120.31, 53.54));
-	add(entities.waterRock7(133.09, 71.08));
-	add(entities.waterRock8(132.59, 71.13));
-	add(entities.waterRock8(110.22, 52.04));
-	add(entities.waterRock9(109.81, 48.83));
-	add(entities.waterRock10(120.41, 54.08));
-	add(entities.waterRock10(131.13, 67.96));
-	add(entities.waterRock11(121.75, 64.25));
-	add(entities.waterRock10(121.31, 63.60));
-	add(entities.waterRock1(121.13, 75.83));
-	add(entities.waterRock1(125.47, 78.67));
-	add(entities.waterRock1(140.31, 78.96));
-	add(entities.waterRock1(146.44, 71.42));
-	add(entities.waterRock1(143.47, 50.71));
-	add(entities.waterRock1(142, 63.75));
-	add(entities.waterRock2(139.69, 67.21));
-	add(entities.waterRock2(147.75, 61.83));
-	add(entities.waterRock2(125.94, 78.92));
-	add(entities.waterRock2(140.81, 78.46));
-	add(entities.waterRock3(140.06, 67.67));
-	add(entities.waterRock3(145.31, 74.92));
-	add(entities.waterRock3(137.53, 58.75));
-	add(entities.waterRock3(143.84, 50.88));
-	add(entities.waterRock3(121.63, 75.42));
-	add(entities.waterRock3(133.47, 82));
-	add(entities.waterRock4(125.94, 78.46));
-	add(entities.waterRock4(148.03, 62.17));
-	add(entities.waterRock4(143.91, 50.42));
-	add(entities.waterRock5(137.81, 59.13));
-	add(entities.waterRock5(142.47, 64.04));
-	add(entities.waterRock5(146.13, 71.96));
-	add(entities.waterRock5(129.16, 80.54));
-	add(entities.waterRock5(146.44, 52.88));
-	add(entities.waterRock6(140.38, 78.25));
-	add(entities.waterRock6(133.06, 82.21));
-	add(entities.waterRock6(139.31, 62.96));
-	add(entities.waterRock6(138.19, 69.79));
-	add(entities.waterRock6(147.38, 65.83));
-	add(entities.waterRock7(129.63, 80.79));
-	add(entities.waterRock7(145.56, 74.54));
-	add(entities.waterRock7(146.88, 52.67));
-	add(entities.waterRock8(140.09, 67.21));
-	add(entities.waterRock10(133.41, 82.04));
-	add(entities.waterRock11(147.66, 62.33));
-	add(entities.waterRock8(145.97, 71.42));
-	add(entities.waterRock8(121.56, 75.92));
-	add(entities.waterRock10(122.38, 73.54));
-	add(entities.waterRock8(129.53, 81.46));
-	add(entities.waterRock11(136.40, 80.92));
-	add(entities.waterRock8(136.88, 80.54));
-	add(entities.waterRock11(144.94, 58.71));
-	add(entities.waterRock8(133.75, 57.75));
-	add(entities.waterRock6(126.63, 80.29));
-	add(entities.waterRock1(128.59, 74.63));
-	add(entities.waterRock3(129.47, 74.33));
-	add(entities.waterRock6(129.16, 74.83));
-	add(entities.waterRock8(128.75, 75));
-	add(entities.waterRock7(140.59, 73.54));
-	add(entities.waterRock10(140.94, 73.67));
-	add(entities.waterRock8(140.59, 74.08));
-
-	// pine forest lakes
-	//add(entities.waterRock1(34.81, 118.79));
-
-	// bottom lake
-	add(entities.waterRock1(95.34, 148.83));
-	add(entities.waterRock2(101.125, 150));
-	add(entities.waterRock3(91.25, 154.125));
-	add(entities.waterRock4(95.75, 151.58));
-	add(entities.waterRock5(92.44, 150.67));
-	add(entities.waterRock6(92.72, 150.92));
-	add(entities.waterRock8(92.75, 150));
-	add(entities.waterRock9(106.15625, 136.75));
-	add(entities.waterRock10(105.90625, 136.25));
-	add(entities.waterRock4(95.03, 148.99));
-
-	// forest puddle
-	add(entities.waterRock5(149.0625, 122));
-	add(entities.waterRock4(148.625, 122.375));
+	addWoodenFence(331, 0, 27, false, false, true);
+	addWoodenFence(331, 27, 5, true, false, false);
+	addWoodenFence(340, 27, 12, true, false, false);
+	addWoodenFence(331, 33, 5, true, false, false);
+	addWoodenFence(340, 33, 12, true, false, false);
+	addWoodenFence(331, 33, 21, false, true, false);
+	addWoodenFence(334, 57, 18, true, false, false);
+	addWoodenFence(334, 71, 18, true, false, false);
+	addWoodenFence(331, 74, 36, false, false, true);
+	addWoodenFence(331, 110, 15, true, false, false);
+	addWoodenFence(351, 110, 1, true, false, false);
+	addWoodenFence(331, 119, 16, true, false, false);
+	addWoodenFence(351, 119, 1, true, false, false);
+	addWoodenFence(331, 119, 46, false, true, true);
+	addWoodenFence(331, 165, 16, true, false, false);
+	addWoodenFence(351, 165, 1, true, false, false);
+	addWoodenFence(331, 172, 4, true, false, false);
+	addWoodenFence(340, 172, 12, true, false, false);
+	addWoodenFence(331, 172, 53, false, true, false);
+	addWoodenFence(331, 200, 24, true, true, false);
+	addWoodenFence(335, 229, 6, true, false, false);
+	addWoodenFence(345, 229, 7, true, false, false);
+	addWoodenFence(331, 74, 1, true, false, false);
+	addWoodenFence(332, 73, 1, true, false, false);
+	addWoodenFence(333, 72, 1, true, false, false);
+	addWoodenFence(331, 225, 1, true, false, false);
+	addWoodenFence(332, 226, 1, true, false, false);
+	addWoodenFence(333, 227, 1, true, false, false);
+	addWoodenFence(334, 228, 1, true, false, false);
+	addWoodenFence(334, 71, 1, false, true, true);
+	addWoodenFence(333, 72, 1, false, true, true);
+	addWoodenFence(332, 73, 1, false, true, true);
+	addWoodenFence(332, 225, 1, false, true, true);
+	addWoodenFence(333, 226, 1, false, true, true);
+	addWoodenFence(334, 227, 1, false, true, true);
+	addWoodenFence(335, 228, 1, false, true, true);
 
 
-	add(entities.benchFront6(11.094, 89.833));
-	add(entities.benchSeatH3(11.094, 89.833));
-	add(entities.benchFront4(18.969, 88.750));
-	add(entities.benchSeatH2(18.969, 88.750));
-	add(entities.benchFront7(27.938, 104.167));
-	add(entities.benchSeatH2(27.938, 104.167));
-	add(entities.benchFront1(25.281, 70.250));
-	add(entities.benchFront2(22.531, 70.250));
-	add(entities.benchSeatH1(22.531, 70.250));
-	add(entities.benchSeatH2(25.281, 70.250));
-	add(entities.benchFront7(154.969, 140.583));
-	add(entities.benchSeatH5(154.969, 140.583));
-	add(entities.benchFront5(136.969, 149.583));
-	add(entities.benchSeatH3(136.969, 149.583));
-	add(entities.benchSeatH4(136.938, 154.667));
-	add(entities.benchBack3(136.938, 155.667));
-	add(entities.benchFront3(117.219, 62.208));
-	add(entities.benchSeatH2(117.219, 62.208));
-	add(entities.benchBack4(117.219, 66.000));
-	add(entities.benchSeatH3(117.219, 65.000));
-	add(entities.benchFront6(123.781, 53.000));
-	add(entities.benchFront7(127.063, 53.000));
-	add(entities.benchSeatH4(123.781, 53.000));
-	add(entities.benchSeatH5(127.063, 53.000));
-	add(entities.benchSideLeft2(26.906, 120.000));
-	add(entities.benchSeatV6(27.53125, 117.208));
-	add(entities.benchSeatV4(140.656, 151.250));
-	add(entities.benchSeatV6(133.344, 151.250));
-	add(entities.benchSideRight2(141.28125, 154.042));
-	add(entities.benchSideLeft1(132.688, 154.042));
-	add(entities.benchSeatH3(58.000, 116.208));
-	add(entities.benchFront5(141.344, 139.042));
-	add(entities.benchSeatH3(141.344, 139.042));
-	add(entities.benchFront7(87.000, 114.500));
-	add(entities.benchFront3(92.000, 114.500));
-	add(entities.benchFront2(101.000, 114.500));
-	add(entities.benchSeatH5(87.000, 114.500));
-	add(entities.benchSeatH2(92.000, 114.500));
-	add(entities.benchSeatH3(101.000, 114.500));
-	add(entities.benchBack6(101.000, 126.542));
-	add(entities.benchBack3(87.000, 126.542));
-	add(entities.benchBack2(92.000, 126.542));
-	add(entities.benchSeatH3(87.000, 125.542));
-	add(entities.benchSeatH4(92.000, 125.542));
-	add(entities.benchSeatH4(101.000, 125.542));
-	add(entities.benchSeatV3(105.844, 119.042));
-	add(entities.benchSideRight2(106.500, 121.833));
-	add(entities.benchSideLeft2(81.344, 121.833));
-	add(entities.benchSeatV4(82.000, 119.000));
-	add(entities.benchSideLeft1(89.59375, 151.792));
-	add(entities.benchSeatV2(90.281, 149.000));
+	//! bloc
+	const mmWallLeft = (x: number, y: number) => {
+		add(entities.mmWallLeft(x, y));
+		add(entities.mmShadowLeft(x, y + 0.5));
+	};
+
+	const mmWallRight = (x: number, y: number) => {
+		add(entities.mmWallRight(x, y));
+		add(entities.mmShadowRight(x, y + 0.5));
+	};
+	function verticalhouse(x: number, y: number) {
+		add(entities.mmRoofVerticalUp(x, y));
+		add(entities.mmRoofVerticalUp2(x + 2, y));
+		placeInColumn(x, y + 0.5, 6, 1, entities.mmRoofVerticalMiddle, add);
+		add(entities.mmRoofVerticalDown2(x + 2, y + 6.5));
+		add(entities.mmRoofVerticalDown(x, y + 6.5));
+		add(entities.mmWallRight(x + 3.5, y + 6));
+		add(entities.mmWallLeft(x + 0.5, y + 6));
+		add(entities.mmWallMiddle1(x + 0.5, y + 6));
+		add(entities.mmWallMiddle1(x + 1.5, y + 6));
+		add(entities.mmWallMiddle1(x + 2.5, y + 6));
+
+		add(entities.mmShadowLeft(x + 0.5, y + 6.5));
+		add(entities.mmShadow(x + 0.5, y + 6.5));
+		add(entities.mmShadow(x + 1.5, y + 6.5));
+		add(entities.mmShadow(x + 2.5, y + 6.5));
+		add(entities.mmShadowRight(x + 3.5, y + 6.5));
+	}
+	verticalhouse(263, 30.5);
+	verticalhouse(263, 41.5);
+
+	verticalhouse(227, 41.5);
+
+	const mmWallMids = [entities.mmWallMiddle1, entities.mmWallMiddle2, entities.mmWallMiddle3];
+	add(entities.mmWallLeft(227.500, 36));
+	add(entities.mmWallRight(262, 53));
+	add(entities.mmShadowRight(262, 53.500));
+	add(entities.mmShadowLeft(227.500, 36.500));
+
+	add(entities.mmRoofLeft(234, 53.500));
+	add(entities.mmRoofRight(241, 53.500));
+	placeInRow(234, 53.5, 7, 1, entities.mmRoofMiddle, add);
+	mmWallLeft(234, 53);
+	mmWallRight(241, 53);
+	placeInRowRandom(234, 53, 7, 1, mmWallMids, add);
+	placeInRow(234, 53.5, 7, 1, entities.mmShadow, add);
 
 
-	add(entities.lanternOn(117.09, 64.08));
-	add(entities.lanternOn(20.34, 89.04));
+	add(entities.mmTruba(230, 49));
+	add(entities.mmTruba(250, 55.250));
+	add(entities.mmTruba(266, 33));
+	add(entities.mmTruba(261, 55));
+	add(entities.mmWindow3(237.500, 53));
+	add(entities.mmWindow2(235, 53));
+	add(entities.mmWindow1(228, 47.500));
+	add(entities.mmWindow1(229.750, 47.500));
+	add(entities.mmWindow2(265, 47.500));
+	add(entities.mmWindow1(263.656, 47.500));
+	add(entities.mmWindow3(263.875, 36.500));
+	add(entities.mmWindowBroken1(264.063, 36.500));
+	add(entities.mmWindowBroken2(264.563, 36.500));
+	add(entities.mmWindowBroken3(265.063, 36.500));
+	add(entities.mmWindowBroken3(263.8125, 47.500));
+	add(entities.mmWindowBroken1(238.188, 53));
+	add(entities.mmWindowBroken3(238.688, 53));
+	add(entities.mmWindowBroken2(229.938, 47.500));
+	add(entities.boards2B(235.469, 53));
+	add(entities.mmBoards3(227.469, 47.500));
+	add(entities.mmBoards3(263.844, 36.500));
+	add(entities.mmVines1(240.031, 53));
+	add(entities.mmVines1(227.750, 36));
+	add(entities.mmVines2Tall(265.844, 36.500));
+	add(entities.mmVines1(264.750, 36.542));
 
-	//dock
-	const jjd = 2.59375;
-	const jdj = 12;
-	add(entities.buildingDockPlank1(8 - jjd, 68));
-	add(entities.buildingDockPlank1(8.28125 - jjd, 68));
-	add(entities.buildingDockPlank2(8.5625 - jjd, 68));
-	add(entities.buildingDockPlank4(8.84375 - jjd, 68));
-	add(entities.buildingDockPlank1(9.125 - jjd, 68));
-	add(entities.buildingDockPlank3(9.40625 - jjd, 68));
-	add(entities.buildingDockPlank2(9.6875 - jjd, 68));
-	add(entities.buildingDockPlank4(9.96875 - jjd, 68));
-	add(entities.buildingDockPlank3(10.25 - jjd, 68));
-	add(entities.buildingDockPlank1(10.53125 - jjd, 68));
-	add(entities.buildingDockPlank1(10.8125 - jjd, 68));
-	add(entities.buildingDockPlank3(11.09375 - jjd, 68));
-	add(entities.buildingDockPlank2(11.375 - jjd, 68));
-	add(entities.buildingDockPlank4(11.65625 - jjd, 68));
-	add(entities.buildingDockPlank3(11.9375 - jjd, 68));
-	add(entities.buildingDockPlank2(12.21875 - jjd, 68));
-	add(entities.buildingDockPlank1(12.5 - jjd, 68));
-	add(entities.buildingDockPlank2(12.78125 - jjd, 68));
-	add(entities.buildingDockPlank4(13.0625 - jjd, 68));
-	add(entities.buildingDock(10.4375 - jjd, 68));
-	add(entities.buildingDockNaves(10.4375 - jjd, 69));
-	const buildingDockSign1 = add(entities.buildingDockSign(13.1875 - jjd, 68));
-	setEntityName(buildingDockSign1, 'Boat rentals ');
-	add(entities.boards1B(9.78125 - jjd, 68));
+	add(entities.mmInbox1(261.719, 35.625));
+	add(entities.mmInbox1(261.438, 45.542));
+	add(entities.mmInbox2(241.469, 48.542));
+	add(entities.mmInbox1(231.438, 40.042));
 
-	add(entities.collider3x1nofly(7.5 - jjd, 53 + jdj));
-	add(entities.collider3x1nofly(10.5 - jjd, 53 + jdj));
-	add(entities.collider3x3nofly(7.5 - jjd, 53.25 + jdj));
-	add(entities.collider3x3nofly(10 - jjd, 53.25 + jdj));
-	add(entities.collider3x1nofly(10.5 - jjd, 55.25 + jdj));
-	add(entities.collider1x3nofly(7.5 - jjd, 53 + jdj));
-	add(entities.collider1x3nofly(13 - jjd, 53 + jdj));
-	add(entities.collider1x1nofly(13 - jjd, 55.25 + jdj));
+	add(entities.mmRoofLeft(244, 29.5));
+	add(entities.mmRoofLeft(253, 29.5));
+	add(entities.mmRoofLeft(250, 54));
+	add(entities.mmRoofRight(250, 29.5));
+	add(entities.mmRoofRight(262, 29.5));
+	add(entities.mmRoofRight(262, 54));
 
-	add(entities.hotdogStand1(11.53125, 54.375));
-	add(entities.hotdogStand2(11.53125, 54.375));
+	placeInRow(244, 29.5, 6, 1, entities.mmRoofMiddle, add);
+	placeInRow(253, 29.5, 9, 1, entities.mmRoofMiddle, add);
+	placeInRow(250, 54, 12, 1, entities.mmRoofMiddle, add);
 
-	//park
 
-	add(entities.hotdogStand1(99.4375, 95.25));
-	add(entities.hotdogStand2(99.4375, 95.25));
+	mmWallLeft(244, 29);
+	mmWallLeft(253, 29);
+
+	mmWallRight(262, 29);
+	mmWallRight(250, 29);
+
+	placeInRowRandom(244, 29, 6, 1, mmWallMids, add);
+	placeInRow(244, 29.5, 6, 1, entities.mmShadow, add);
+
+	add(entities.mmWallDoorway(247, 29));
+
+
+	add(entities.mmWallDoorway(254, 29));
+
+	placeInRowRandom(253, 29, 9, 1, mmWallMids, add);
+	placeInRow(253, 29.5, 9, 1, entities.mmShadow, add);
+
+	mmWallLeft(250, 53);
+
+	placeInRowRandom(250, 53, 12, 1, mmWallMids, add);
+	placeInRow(250, 53.5, 12, 1, entities.mmShadow, add);
+
+	add(entities.boards2B(260.375, 53));
+	add(entities.mmVines1(261.5, 53));
+	add(entities.mmVines2Tall(255, 53));
+	add(entities.mmWindow3(251, 53));
+	add(entities.mmWindow3(256, 53));
+	add(entities.mmWindow2(260, 53));
+	add(entities.mmWindowBroken1(256.1875, 53));
+	add(entities.mmWindowBroken2(256.6875, 53));
+	add(entities.mmWindowBroken2(252.1875, 53));
+	add(entities.mmBoards4(251, 53));
+
+	add(entities.mmRoofVerticalDown(227, 36.5));
+	add(entities.mmRoofVerticalDown2(229, 36.5));
+
+	placeInRowRandom(227.5, 36, 3, 1, mmWallMids, add);
+	placeInRow(227.5, 36.5, 3, 1, entities.mmShadow, add);
+
+	mmWallRight(230.5, 36);
+	add(entities.mmRoofVerticalMiddle(227, 32.5));
+	add(entities.mmRoofVerticalMiddle(227, 33.5));
+	add(entities.mmRoofVerticalMiddle(227, 34.5));
+	add(entities.mmRoofVerticalMiddle(227, 35.5));
+	add(entities.mmRoofVerticalMiddle(227, 36.5));
+	add(entities.mmRoofVerticalUp(227, 32));
+	add(entities.mmRoofVerticalUp2(229, 32));
+
+
+	add(entities.boards1B(248, 29));
+	add(entities.boards2B(254.875, 29.125));
+	add(entities.boards2B(229.6875, 36));
+	add(entities.mmPillar2(256.06, 29.125));
+	add(entities.mmPillar3(253.44, 29.125));
+	add(entities.mmDoor(255, 29.042));
+	add(entities.mmDoor(248, 29));
+	add(entities.mmBoards4(259.75, 29));
+	add(entities.mmWindow3(259.75, 29));
+	add(entities.mmWindow2(257.25, 29));
+	add(entities.mmBoards4(244.75, 29));
+	add(entities.mmWindow2(229.25, 36));
+	add(entities.mmWindow1(249.1875, 29));
+	add(entities.mmWindow3(244.75, 29));
+	add(entities.mmWindowBroken1(229.4375, 36));
+	add(entities.mmWindowBroken3(249.375, 29));
+	add(entities.mmWindowBroken1(245.4375, 29));
+	add(entities.mmWindowBroken2(245.9375, 29));
+	add(entities.mmWindowBroken1(259.9375, 29));
+	add(entities.mmWindowBroken3(260.4375, 29));
+	add(entities.mmWindowBroken2(257.4375, 29));
+
+	add(entities.mmInbox2(249.75, 29.625));
+	add(entities.mmInbox1(252.90625, 29.84)); //raven
+	add(entities.mmInbox1(231.8125, 35.5));
+
+	partyhouse(234, 29, map, add);
+	add(entities.triggerHouseDoor(238, 29.125)).trigger = (_, client) => goToMap(world, client, 'house2');
+
+	add(entities.mmInbox2(239.3125, 30.0417));
+
+	add(createSignWithText(236.46875, 29.167, 'Party House',
+		`A party house that is unique to your party`));
+
+
+	//! park
+	add(entities.hotdogStand1(238.1875, 138.125));
+	add(entities.hotdogStand2(238.1875, 138.125));
 
 	const lamppostLeft = (x: number, y: number) => {
 		add(entities.lamppostPole(x, y));
@@ -4253,1089 +2248,5679 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.lamppostRight(x - 0.25, y));
 		add(entities.lamppostRightShadow(x + 0.375, y));
 	};
-	lamppostLeft(105.75, 117.75);
-	lamppostLeft(105.75, 123);
-	lamppostRight(81.75, 117.75);
-	lamppostRight(81.75, 123);
+
+	lamppostLeft(248.5, 86.5);
+	lamppostRight(256.75, 102.5);
+	lamppostLeft(268.5, 111.75);
+	lamppostLeft(268.5, 130.5);
+	lamppostLeft(263.5, 142.5);
+	lamppostRight(229.5, 139.5);
+	lamppostRight(214.5, 120.5);
+	lamppostRight(214.5, 113.5);
+	lamppostRight(222.5, 95.5);
+	lamppostRight(242.5, 91.5);
+
+	tower(242.125, 122.25, true, add);
+	add(entities.towerladder(241.1875, 122.375));
+	add(entities.metalsheetA(242.125, 122.375));
+	add(entities.metalsheet1(242.15625, 122.375));
+	add(entities.metalsheet1(242.4375, 122.375));
+	add(entities.metalsheet1(242.71875, 122.375));
+	add(entities.metalsheet1(243, 122.375));
+	add(entities.metalsheet1(243.28125, 122.375));
+	add(entities.metalsheetB(243.5625, 122.375));
+	add(entities.ladderInteractible(241.1875, 121.709)).trigger = (_, client) => teleportTo(client, 241.75, 118);
+	add(entities.ladderInteractible(241.1875, 118.459)).trigger = (_, client) => teleportTo(client, 241.75, 122.875);
+
+	//horizontal
+	add(entities.parkFenceEntrance1(244, 83));
+	addParkFence(239, 83, 5, true, false, true);
+	addParkFence(217, 89, 22, true, false, false);
+	addParkFence(210, 94, 7, true, false, false);
+	addParkFence(210, 136, 6, true, false, false);
+	addParkFence(216, 147, 2, true, false, false);
+	add(entities.parkfenceBeamHBroken1(218.125, 147));
+	add(entities.parkfenceBeamHBroken2(220.40625, 147));
+	add(entities.colliderFence(218.25, 147));
+	add(entities.colliderFence(220.75, 147));
+	addParkFence(221, 147, 3, true, false, false);
+	addParkFence(224, 153, 27, true, false, true);
+	add(entities.parkFenceEntrance1(251, 153));
+	addParkFence(254, 153, 8, true, true, false);
+	addParkFence(262, 148, 12, true, false, false);
+	addParkFence(258, 93, 16, true, false, false);
+	addParkFence(247, 83, 11, true, true, false);
+	//vertical
+	addParkFence(239, 83, 6, false, true, true);
+	addParkFence(217, 89, 1, false, true, false);
+	addParkFence(217, 92, 2, false, false, true);
+	addParkFence(210, 94, 42, false, true, true);
+	addParkFence(216, 136, 11, false, true, true);
+	addParkFence(224, 147, 6, false, true, true);
+	addParkFence(262, 148, 5, false, true, true);
+	addParkFence(274, 93, 55, false, true, true);
+	addParkFence(258, 83, 10, false, true, true);
+
+	add(entities.benchSeatH6(251.9375, 123.75)); //bridge in park
+
+	add(entities.statueluna(261.4375, 125.83333333333333));
+	add(entities.statuelunapieces1(259.09375, 125));
+	add(entities.statuelunapieces2(260.65625, 128));
+	add(entities.statuelunapieces3(262.78125, 127.75));
+	add(entities.collider1x1SE(259.40625, 124.0417));
+	add(entities.collider1x1SW(262.71875, 124.0417));
+	add(entities.collider1x1NE(259.34375, 127.125));
+	add(entities.collider1x1NW(262.78125, 127.125));
+	add(entities.collider2x2(260.5, 123.875));
+	add(entities.collider2x2(259.03125, 125.0417));
+	add(entities.collider2x2(262.125, 125.084));
+	add(entities.collider2x2(260.5, 126.25));
+	add(entities.lanternOnStatue(261.625, 125.83333333333333));
+	add(entities.statuelunaFountain(261.46875, 124.375));
+
+	//! graveyard raiders
+	placeInRowRandom(244, 172, 5, 2, [entities.columnColumn1, entities.columnColumn2, entities.columnColumn3], add); //-x
+	placeInRowRandom(244, 172, 4, 2, [entities.columnH1, entities.columnH2, entities.columnH3], add); //-x
+
+	placeInRowRandom(256, 172, 10, 2, [entities.columnColumn1, entities.columnColumn2, entities.columnColumn3], add); //x-
+	placeInRowRandom(256, 172, 9, 2, [entities.columnH1, entities.columnH2, entities.columnH3], add); //x-
+
+	placeInColumnRandom(244, 174, 4, 2, [entities.columnColumn1, entities.columnColumn2, entities.columnColumn3], add); //|o
+	placeInColumn(244, 174, 5, 2, entities.columnV, add); //|o
+
+	placeInColumnRandom(274, 174, 4, 2, [entities.columnColumn1, entities.columnColumn2, entities.columnColumn3], add); //o|
+	placeInColumn(274, 174, 5, 2, entities.columnV, add); //o|
+
+	placeInRowRandom(244, 182, 16, 2, [entities.columnColumn1, entities.columnColumn2, entities.columnColumn3], add); //-
+	placeInRowRandom(244, 182, 15, 2, [entities.columnH1, entities.columnH2, entities.columnH3], add); //-
+	add(entities.tombstone1(250.563, 173.167));
+	add(entities.tombstone1(256.500, 178.708));
+	add(entities.tombstone1(262.500, 173.750));
+	add(entities.tombstone5(247.500, 173.458));
+	add(entities.tombstone5(265.094, 179.083));
+	add(entities.tombstone5(268.469, 174.375));
+	add(entities.tombstone4(265.531, 174.125));
+	add(entities.tombstone4(250.500, 178.750));
+	add(entities.tombstone2(247.469, 178.750));
+	add(entities.tombstone3(260.250, 179.042));
+	add(entities.tombstone3(271.375, 174.250));
+	add(entities.tombstone2(270.438, 178.625));
+	add(entities.tombstone2(259.156, 174));
+
+	add(entities.cage1top(245.469, 174.667));
+	add(entities.cage1top(270.438, 173.042));
+	add(entities.cage2newtop(272.781, 180.125));
+	add(entities.cage2newtop(260.625, 174.625));
+	add(entities.cage2newtop(246.344, 173.584));
+	add(entities.cage2newtop(248.781, 180.584));
+	add(entities.cage2new(272.781, 179.208));
+	add(entities.cage2new(260.625, 173.708));
+	add(entities.cage2new(246.344, 172.667));
+	add(entities.cage2new(248.781, 179.667));
+	add(entities.cage1(245.469, 174.042));
+	add(entities.cage1(270.438, 172.417));
+	add(entities.cageBroken1(257.719, 172.417));
+	add(entities.cageBroken1(267.719, 179.708));
+	add(entities.cageBroken2(261.156, 174.542));
+	add(entities.cageBroken2(247.906, 178.708));
+
+	add(entities.deadPony2(263.250, 174.375));
+	add(entities.deadPony2(245.719, 177.875));
+	add(entities.deadPony2(272.031, 178.875));
+	addCartBuried(246.219, 175.833);
+	add(entities.cartWheel(251.656, 172.500));
+	add(entities.movecart(267.688, 175.542));
+	add(entities.movecartBlood(267.688, 175.542));
+	add(entities.deadPony(256.688, 172.875));
+	add(entities.skeleton1Right(247.188, 178.167));
+	add(entities.skeleton2(270.281, 172.667));
+	add(entities.skull1(270.094, 179.042));
+	add(entities.skull1left(265.750, 174.708));
+	add(entities.skullBuried2(270.781, 175.083));
+	add(entities.skullStick1(255.875, 170.375));
+	add(entities.skullBuried1(248.906, 174.625));
+	add(entities.skull4(272.656, 174.042));
+	add(entities.skull1left(246.344, 173.167));
+	add(entities.table1metalDouble(263.688, 178.875));
+	add(entities.benchtableTaburetB(262.031, 178.375));
+	add(entities.bloodfloortriangle(260.094, 174.750));
+	add(entities.bloodwall3(260.063, 179.167));
+	add(entities.bloodwall4(268.063, 174.542));
+	add(entities.bloodfloor3(267.844, 177.667));
+	add(entities.bloodfloor2(263, 178.917));
+	add(entities.bloodfloor1(246.500, 174.584));
+	add(entities.skull4(264.125, 179));
+	add(entities.skull1left(263.219, 179.250));
+	add(entities.bloodwall3(247.250, 173.584));
+
+	map.spawns.set('1', rect(30, 30, 2, 2));
+	map.spawns.set('2', rect(310, 50, 2, 2));
+	map.spawns.set('3', rect(50, 180, 2, 2));
+	map.spawns.set('4', rect(265, 235, 2, 2));
+	map.spawns.set('5', rect(250, 35, 2, 2));
+	map.spawns.set('6', rect(230, 98, 2, 2));
 
 
-	add(entities.largeLeafedBush1(84.84375, 115.459));
-	add(entities.largeLeafedBush2(104.875, 117));
-	add(entities.largeLeafedBush3(81.5625, 122));
-	add(entities.largeLeafedBush4(93.90625, 112.709));
-	add(entities.largeLeafedBush2(93.09375, 112.959));
-	add(entities.largeLeafedBush1(85.5, 129));
-	add(entities.largeLeafedBush4(87.21875, 112.292));
-
-
-	add(entities.statueluna(96.4375, 119.83333333333333));
-	add(entities.statuelunapieces1(94.09375, 119));
-	add(entities.statuelunapieces2(95.65625, 122));
-	add(entities.statuelunapieces3(97.78125, 121.75));
-	addCampfire(87, 119);
-
-	add(entities.collider1x1SE(94.40625, 118.0417));
-	add(entities.collider1x1SW(97.71875, 118.0417));
-	add(entities.collider1x1NE(94.34375, 121.125));
-	add(entities.collider1x1NW(97.78125, 121.125));
-	add(entities.collider2x2(95.5, 117.875));
-	add(entities.collider2x2(94.03125, 119.0417));
-	add(entities.collider2x2(97.125, 119.084));
-	add(entities.collider2x2(95.5, 120.25));
-
-
-	//	add(entities.stoneWallPole1gray(94, 119));
-	//	add(entities.stoneWallBeamH1gray(95, 119));
-	//	add(entities.stoneWallBeamH1gray2(96.5625, 119));
-	//	add(entities.stoneWallBeamH1gray(98, 119));
-	//	add(entities.stoneWallPole1gray(99, 119));
-	//	add(entities.stoneWallPole1gray(94, 122));
-	//	add(entities.stoneWallBeamH1gray(95, 122));
-	//	add(entities.stoneWallBeamH1gray2(96.5625, 122));
-	//	add(entities.stoneWallBeamH1gray(98, 122));
-	//	add(entities.stoneWallPole1gray(99, 122));
-	//	add(entities.stoneWallBeamV1gray(94, 119));
-	//	add(entities.stoneWallBeamV1gray(99, 119));
-	//	add(entities.stoneWallBeamV1gray(94, 120.5));
-	//	add(entities.stoneWallBeamV1gray(99, 120.5));
-
-	addEntities(entities.pine(89.90625, 126.084, 0));
-	addEntities(entities.tree5(97.125, 126.542, 0));
-	addEntities(entities.pine4(107.625, 122.125, 0));
-	addEntities(entities.pine3(105.75, 124.75, 0));
-	addEntities(entities.pine(108.84375, 119.125, 0));
-
-	addEntities(entities.tree5(84.53125, 115.125, 1));
-	add(entities.treeStump1(101.15625, 127.75));
-	addTree(85, 128.375, 0);
-	//addEntities(entities.pine5(106.03125, 117.67, 0));
-	addEntities(entities.tree5(103.09375, 115.125, 0));
-	addEntities(entities.pine(93.28125, 112.25, 0));
-	addEntities(entities.pine5(90, 114.5, 0));
-	add(entities.tree3(88.4375, 127.625));
-	add(entities.tree3(82.3125, 116.75));
-	add(entities.tree3(105.1875, 113.75));
-	addEntities(entities.pine4(108.5, 126.5, 0));
-	addEntities(entities.tree5(79.90625, 118.25, 0));
-	addEntities(entities.tree5(99.21875, 112, 0));
-	addEntities(entities.pine4(87.5, 111.5, 0));
-	addEntities(entities.pine(80, 130.5, 0));
-	addEntities(entities.tree7(76.875, 115.5, 0));
-
-	//addWoodenFence(79, 109, 9, false);
-	//addWoodenFence(79, 111, 31, true, true, false);
-	//addWoodenFence(110, 111, 19, false, true, false);
-	//addWoodenFence(79, 124, 12, false);
-
-	addParkFence(79, 111, 14, false);
-	addParkFence(79, 111, 16, true, true, true);
-	addParkFence(110, 111, 19, false, false, true);
-	addParkFence(98, 111, 12, true, true, true);
-	addParkFence(79, 127, 3, false);
-	addParkFence(79, 130, 26, true, true, false);
-	addParkFence(107, 130, 3, true, false, false);
-	add(entities.parkFenceEntrance1(95, 111));
-	add(entities.parkfenceBeamHBroken1(105.125, 130));
-	add(entities.parkfenceBeamHBroken2(106.40625, 130));
-	add(entities.colliderFence(98.1875, 111));
-	add(entities.colliderFence(107, 130));
-
-	addTree(119, 112, 4);
-	addTree(102.3125, 102, 3);
-
-	//above middle map lake
-	add(convertToKillable(createRadroach([
-		point(70.453125, 49.9375),
-		point(69, 49.3125),
-		point(75, 48),
-		point(74.5, 45.5),
-		point(83.5, 47),
-		point(88.5, 48.3125),
-		point(91.75, 49.25),
-		point(90.5, 53.3125),
-		point(86, 57.1875),
-		point(82, 55.5),
-		point(77.5, 55.3125),
-		point(72.5, 56.75),
-		point(69, 55.25),
-		point(75.25, 54),
-	]), map, world, 40, entities.radroachDeath));
-
-	//goes around huge lake on the right
-	add(convertToKillable(createRadroach([
-		point(111.84, 63.92),
-		point(114.81, 64.79),
-		point(115.94, 69.58),
-		point(112.09, 75.42),
-		point(101, 76),
-		point(102.5, 90),
-		point(106.5, 92),
-		point(111.5, 89),
-		point(114, 89.25),
-		point(116.5, 92.25),
-		point(120, 97),
-		point(127.5, 99),
-		point(124.5, 103.5),
-		point(137, 104.5),
-		point(132.38, 96.21),
-		point(137.06, 96),
-		point(142.28, 95.75),
-		point(140.19, 89.46),
-		point(145.56, 87.33),
-		point(150.13, 89.83),
-		point(151.75, 84.92),
-		point(148.28, 82.29),
-		point(150.13, 80.04),
-		point(153.78, 79.17),
-		point(150.44, 70.71),
-		point(153.19, 67.96),
-		point(152.38, 65.08),
-		point(154.38, 62.63),
-		point(152.44, 58.17),
-		point(148.56, 57),
-		point(149.56, 53.58),
-		point(152.41, 51.21),
-		point(151.03, 47.79),
-		point(148.66, 45.25),
-		point(143.31, 46.46),
-		point(141.96875, 49.58),
-		point(132.75, 49.75),
-		point(128.63, 48.67),
-		point(123.65625, 50),
-		point(124.56, 44.46),
-		point(122.47, 45.83),
-		point(121, 42.83),
-		point(117.72, 45.63),
-		point(115.34, 46.13),
-		point(114.97, 43.25),
-		point(115.94, 40.38),
-		point(114.19, 37.83),
-		point(108.16, 37.75),
-		point(110, 40.25),
-		point(108.53, 41.88),
-		point(105, 42.67),
-		point(103, 45.25),
-		point(94.5, 49.5),
-		point(95.75, 54),
-		point(104.75, 55.75),
-		point(108.25, 55.67),
-		point(106.88, 57.92),
-		point(106.97, 62.38),
-		point(111.09, 60.42),
-		point(112.84, 62.63),
-	]), map, world, 40, entities.radroachDeath));
-
-	//goes near the park and around the tents
-	add(convertToKillable(createRadroach([
-		//point(85, 88.54),
-		point(85.25, 90),
-		point(85.81, 95.04),
-		point(88.88, 93.58),
-		point(92.66, 94.04),
-		point(95.06, 92.21),
-		point(98, 92.96),
-		point(96, 94.92),
-		point(98.13, 100.46),
-		point(96.94, 102.71),
-		point(96.09, 104.46),
-		point(98, 106.46),
-		point(100.41, 103.96),
-		point(102.25, 107),
-		point(103.97, 109.42),
-		point(105.66, 108.04),
-		point(107.19, 106.13),
-		point(107.69, 102.42),
-		point(108.78, 101.96),
-		point(109.88, 104.42),
-		point(111.125, 106),
-		point(111.22, 109),
-		point(114.34, 109.58),
-		point(114.75, 112.63),
-		point(114.28, 116),
-		point(117.38, 118),
-		point(117.88, 123.04),
-		point(119.38, 124.38),
-		point(127, 125.5),
-		point(128, 121.5),
-		point(128, 135),
-		point(126.5, 141.5),
-		point(111.5, 143.5),
-		point(117, 145.83),
-		point(117, 149.5),
-		point(120.56, 151.42),
-		point(119.28, 154.29),
-		point(121.28, 154.71),
-		point(123.44, 152.13),
-		point(126.38, 150.25),
-		point(131.81, 157.13),
-		point(139.19, 156.83),
-		point(144.88, 153.63),
-		point(147, 150.38),
-		point(145.63, 149.13),
-		point(150.34, 148),
-		point(150.78, 151.04),
-		point(149.28, 154.17),
-		point(145, 151.04),
-		point(142, 147),
-		point(130.5, 145.5),
-		point(127.234375, 132.8125),
-		point(128, 120),
-		point(125.6875, 113),
-		point(133, 117),
-		point(140, 113),
-		point(145.09, 113.92),
-		point(142.81, 110.83),
-		point(140.09, 109.42),
-		point(135.94, 105.75),
-		point(138.91, 98.96),
-		point(141.97, 94.92),
-		point(143.66, 92),
-		point(141, 91.29),
-		point(144.03, 89.58),
-		point(141.38, 87.79),
-		point(138.75, 90.54),
-		point(129.5, 86.5),
-		point(128.25, 83.5),
-		point(122.5, 82.5),
-		point(120.25, 82.5),
-		point(119.22, 87.17),
-		point(103, 85.25),
-		point(102, 79),
-		point(98.09, 78.04),
-		point(99.97, 75.92),
-		point(95.53, 76.25),
-		point(94.31, 78),
-		point(91, 75.92),
-		point(86.34, 77.46),
-		point(87.31, 80.75),
-		point(86.19, 83.83),
-		point(89.47, 84.04),
-		point(86.28, 86.33),
-	]), map, world, 40, entities.radroachDeath));
-
-	//goes around island above raidcamp
-	add(convertToKillable(createRadroach([
-		point(44.47, 115.46),
-		point(50.94, 116.83),
-		point(61.63, 116.79),
-		point(61.63, 109.46),
-		point(56.78, 107.33),
-		point(54.72, 109.75),
-		point(53.94, 104.42),
-		point(51.97, 105.04),
-		point(53.09, 101),
-		point(51.34, 96.96),
-		point(49.16, 96.54),
-		point(43.22, 97.79),
-		point(43.47, 99.42),
-		point(40, 99.17),
-		point(41, 96.54),
-		point(38.16, 98.25),
-		point(33.91, 98.88),
-		point(30.03, 101.04),
-		point(29.25, 102.17),
-		point(26.34, 102.71),
-		point(24.63, 102.96),
-		point(23.81, 106.83),
-		point(21, 108.38),
-		point(22.63, 110.17),
-		point(20.72, 111.79),
-		point(23.06, 113.33),
-		point(24.44, 117.58),
-		point(25.19, 120.79),
-		point(28.19, 121.92),
-		point(26.88, 123.79),
-		point(32.19, 126.29),
-		point(31.97, 128.25),
-		point(34.28, 130.54),
-		point(35.91, 130),
-		point(38.59, 129.88),
-		point(39.72, 135.96),
-		point(46.91, 134.17),
-		point(42.25, 128),
-		point(45.91, 129.33),
-		point(46.59, 132.08),
-		point(48.53, 129.29),
-		point(52.03, 126),
-		point(59.94, 122.71),
-		point(60.5, 116.71),
-		point(53, 116.83),
-		point(48.72, 120.54),
-	]), map, world, 40, entities.radroachDeath));
-
-	//goes around raidcamp
-	add(convertToKillable(createRadroach([
-		point(65.28, 127.13),
-		point(62.63, 129.54),
-		point(67.25, 130.13),
-		point(64.53, 130.38),
-		point(62.81, 133.17),
-		point(67.31, 133.25),
-		point(64.97, 136.25),
-		point(67.03, 139.29),
-		point(64.94, 141.13),
-		point(64.66, 143.71),
-		point(66.75, 144.08),
-		point(67.56, 141.71),
-		point(69, 142.04),
-		point(70, 150),
-		point(63, 154),
-		point(58.94, 153),
-		point(57.66, 151.92),
-		point(55.47, 149.42),
-		point(55.91, 147.79),
-		point(53.06, 147.25),
-		point(50.38, 144.21),
-		point(47, 145.54),
-		point(44.06, 145.33),
-		point(42.84, 143.79),
-		point(43.78, 142),
-		point(42.38, 140.29),
-		point(44.84, 138.46),
-		point(45.84, 133.29),
-		point(48.72, 132.13),
-		point(50.16, 128.92),
-		point(52.63, 129.42),
-		point(54.78, 127.42),
-		point(56.31, 129),
-		point(56.22, 130.42),
-		point(59.56, 130.38),
-	]), map, world, 40, entities.radroachDeath));
-
-
-	//goes to the right of the raidcamp
-	add(convertToKillable(createRadroach([
-		point(62.75, 128.29),
-		point(66.16, 128.46),
-		point(67.94, 129.42),
-		point(67.47, 133.38),
-		point(63.84, 132.25),
-		point(65, 130.67),
-		point(67.78, 136),
-		point(66.28, 139.96),
-		point(64.69, 141.96),
-		point(65.88, 146.08),
-		point(68.63, 143.75),
-		point(84, 139),
-		point(94, 136),
-		point(93, 145.5),
-		point(80.5, 147),
-		point(67.41, 134.38),
-	]), map, world, 40, entities.radroachDeath));
-
-	//goes to the right around raidcamp too
-	add(convertToKillable(createRadroach([
-		point(66.56, 130.17),
-		point(67.41, 128.33),
-		point(66.25, 127.21),
-		point(64.41, 128),
-		point(62.97, 128.46),
-		point(61, 130.92),
-		point(62.16, 133),
-		point(64.66, 133.42),
-		point(67.34, 134.13),
-		point(68.25, 134.83),
-		point(64.47, 137),
-		point(65.09, 139.58),
-		point(64.59, 142.83),
-		point(66.56, 144.63),
-		point(67.75, 141.71),
-		point(69.63, 142.79),
-		point(68.34, 144.83),
-		point(63.63, 146),
-		point(62.03, 148.67),
-		point(58.63, 149.83),
-		point(58.78, 152.63),
-		point(60.06, 150.38),
-		point(62.19, 146.71),
-		point(65.66, 146.75),
-		point(69.34, 144.58),
-		point(71.59, 143.54),
-		point(72.19, 141.54),
-		point(68.09, 141.21),
-		point(66.75, 138.88),
-		point(67.09, 135.96),
-		point(63.63, 133.46),
-	]), map, world, 40, entities.radroachDeath));
-
-	//goes on the left side of the map, above the rad wastes
-	add(convertToKillable(createRadroach([
-		point(9.09, 102.54),
-		point(6.84, 104),
-		point(8.75, 105),
-		point(6.94, 106.58),
-		point(8.59, 110.33),
-		point(7.56, 112.79),
-		point(6, 114.46),
-		point(4.63, 113.46),
-		point(2.34, 113.75),
-		point(1.19, 116.25),
-		point(2, 117.54),
-		point(5, 115.92),
-		point(6.16, 119.08),
-		point(7.44, 123.25),
-		point(6.53, 124.42),
-		point(7.13, 128.13),
-		point(6, 131.71),
-		point(7.56, 136.38),
-		point(10.88, 139),
-		point(10.91, 140.54),
-		point(12.69, 141.08),
-		point(14.06, 141.92),
-		point(16.09, 141.42),
-		point(14.59, 140.08),
-		point(14.78, 137.63),
-		point(12.34, 137.79),
-		point(10.38, 138.25),
-		point(7.97, 136.75),
-		point(6.69, 131.33),
-		point(8.56, 127.42),
-		point(7.25, 123.58),
-		point(7, 119.13),
-		point(4.34, 117.67),
-		point(4.19, 116.25),
-		point(6.34, 115.63),
-		point(7.19, 113.21),
-		point(7.81, 108.46),
-		point(9.22, 106.58),
-		point(11.47, 104.83),
-		point(11.63, 102.63),
-		point(10.34, 103.17),
-	]), map, world, 40, entities.radroachDeath));
-
-	//goes around saloon
-	add(convertToKillable(createRadroach([
-		point(21.72, 63.5),
-		point(23.09, 65.46),
-		point(24.53, 63.54),
-		point(25.59, 65.13),
-		point(25.09, 66.75),
-		point(30.63, 64),
-		point(33.84, 61.63),
-		point(38.31, 61.83),
-		point(39.25, 59.29),
-		point(40.59, 56.21),
-		point(43.47, 55.17),
-		point(47.81, 58.67),
-		point(41.88, 59.79),
-		point(39.34, 62.88),
-		point(37.28, 62.2),
-		point(34.44, 62.67),
-		point(32.44, 61.17),
-		point(32.53, 59.63),
-		point(29.41, 58.88),
-		point(29.22, 61.79),
-		point(26.5, 61.83),
-		point(24.53, 61.58),
-		point(22.88, 61.5),
-		point(23, 63.38),
-		point(25.78, 62.88),
-	]), map, world, 40, entities.radroachDeath));
-
-	//goes all around top hills
-	add(convertToKillable(createRadroach([
-		point(19.13, 45.71),
-		point(12.31, 44.83),
-		point(15.47, 41.88),
-		point(26.38, 40.58),
-		point(26.81, 37.71),
-		point(30.84, 37.29),
-		point(36.13, 28.79),
-		point(46.47, 27.63),
-		point(54.03, 28.67),
-		point(58.31, 23.42),
-		point(64.69, 12.54),
-		point(72.31, 16.33),
-		point(74.56, 22),
-		point(80.66, 22.54),
-		point(81.34, 17.92),
-		point(90.66, 17.83),
-		point(93.38, 20.17),
-		point(90.63, 25.58),
-		point(92.53, 28.46),
-		point(90.28, 33.96),
-		point(87.81, 35.92),
-		point(86.28, 43.96),
-		point(76.38, 40.08),
-		point(75.75, 36.38),
-		point(61.09, 35.63),
-		point(59.97, 42.17),
-		point(52.41, 41.13),
-		point(46.44, 46.38),
-		point(53.25, 50.92),
-		point(41.75, 50.92),
-		point(36.5, 53.92),
-		point(34.63, 58.29),
-		point(31.91, 58.75),
-		point(28.03, 54.71),
-		point(20.75, 54.83),
-	]), map, world, 40, entities.radroachDeath));
-
-	//goes around village
-	add(convertToKillable(createRadroach([
-		point(133.75, 6.38),
-		point(131.81, 5.29),
-		point(128.88, 5.42),
-		point(128.69, 7),
-		point(133.38, 8.13),
-		point(129.44, 8.04),
-		point(125.84, 9.96),
-		point(124.91, 8.96),
-		point(122.41, 10.83),
-		point(119.44, 10.46),
-		point(117, 10.25),
-		point(115.16, 10.67),
-		point(114.88, 11.58),
-		point(113.97, 13.88),
-		point(114.66, 15.33),
-		point(114.34, 16.33),
-		point(115.09, 17.75),
-		point(115.41, 19.83),
-		point(115.47, 24.79),
-		point(116.44, 26.79),
-		point(117.34, 28.17),
-		point(120.56, 29.5),
-		point(124.81, 29.42),
-		point(129.16, 28.17),
-		point(133.72, 29.83),
-		point(133.97, 26.46),
-		point(135.84, 25.38),
-		point(136.22, 23.29),
-		point(136.91, 21.29),
-		point(139.66, 21.21),
-		point(147.72, 24.5),
-		point(150.97, 21.46),
-		point(145.16, 17.63),
-		point(139.94, 19.17),
-		point(136.41, 17),
-		point(136.78, 14.25),
-	]), map, world, 40, entities.radroachDeath));
-
-	//bottom right
-	woodenbridge(126.25, 126.375, add);
-	house4(138.96875, 139, add);
-	add(entities.boards1B(139.375, 139));
-	add(entities.largeLeafedBush2(143.875, 135.79));
-	add(entities.largeLeafedBush1(143.5625, 136.75));
-	add(entities.largeLeafedBush4(144.09375, 137.46));
-	addEntities(entities.tree7(144.40625, 136.292, 0));
-	addTree(157.46875, 119.5, 4);
-	add(entities.largeLeafedBush1(156.71875, 120.417));
-	tent2blue(34.59375, 96.75, add);
-	add(entities.bedrollopen (34.09375, 93.75));
-	add(entities.bedroll(35.9375, 94.875));
-	addWoodenFence(131, 140, 6, true);
-
-	//rivertown
-
-	house3(86.90625, 142.917, 3, false, false, true, add);
-	add(entities.triggerLadder(87.53125, 143)).trigger = (_, client) => goToMap(world, client, 'mischouseinterior3');
-
-	cargo(96.21875, 142.25, true, 1, false, 2, add);
-	add(entities.bed2Up(95.65625, 139.25));
-	add(entities.crate2A(96.71875, 139.75));
-	add(entities.mug1Tall2(96.90625, 139.75)).interact = createCoolDownGive(entities.mug1.type);
-	house6(96.21875, 143.34, add);
-	house5(82.5, 154.375, add);
-	add(entities.lanternOn(91.125, 143.5));
-
-	grave(72.4375, 153.625, false, add);
-
-	add(entities.crate1A(98.656, 140.042));
-	add(entities.crate1ATall(98.469, 140.5));
-	add(entities.crate2B(99.188, 140.708));
-	add(entities.crateCover3Tall(98.469, 140.5));
-	add(entities.crate1B(98.063, 141.042));
-
-	//houses
-	add(entities.mmRoofLeft(138, 15.5));
-	add(entities.mmRoofLeft(147, 15.5));
-	add(entities.mmRoofLeft(144, 33));
-	add(entities.mmRoofRight(144, 15.5));
-	add(entities.mmRoofRight(156, 15.5));
-	add(entities.mmRoofRight(156, 33));
-
-	const mmWall = (x: number, y: number, type: number) => {
-		add(entities.mmShadow(x, y + 0.5));
-		if (type === 1) {
-			add(entities.mmWallMiddle1(x, y));
-		} else if (type === 2) {
-			add(entities.mmWallMiddle2(x, y));
-		} else {
-			add(entities.mmWallMiddle3(x, y));
+	function cliffSideLeft(x: number, y: number, h: number) {
+		add(entities.cliffSideLeft1(x, y - h - 2));
+		for (let i = 0; i < h; i++) {
+			add(entities.cliffVer1(x + 1, y - i - 3));
+			lockTiles(map, x, y - i - 3, 3, 1);
 		}
-	};
-
-	const mmWallLeft = (x: number, y: number) => {
-		add(entities.mmWallLeft(x, y));
-		add(entities.mmShadowLeft(x, y + 0.5));
-	};
-
-	const mmWallRight = (x: number, y: number) => {
-		add(entities.mmWallRight(x, y));
-		add(entities.mmShadowRight(x, y + 0.5));
-	};
-
-	const mmDoorway = (x: number, y: number) => {
-		add(entities.mmWallDoorway(x, y));
-		add(entities.mmShadow(x, y + 0.5));
-		add(entities.mmShadow(x + 1, y + 0.5));
-	};
-
-	placeInRow(138, 15.5, 6, 1, entities.mmRoofMiddle, add);
-	placeInRow(147, 15.5, 9, 1, entities.mmRoofMiddle, add);
-	placeInRow(144, 33, 12, 1, entities.mmRoofMiddle, add);
-
-	mmWallLeft(144, 32);
-	mmWallLeft(138, 15);
-	mmWallLeft(147, 15);
-	mmWallRight(156, 32);
-	mmWallRight(156, 15);
-	mmWallRight(144, 15);
-	mmWall(138, 15, 2);
-	mmWall(139, 15, 3);
-	mmWall(140, 15, 1);
-	mmDoorway(141, 15);
-	mmWall(143, 15, 1);
-	mmWall(147, 15, 2);
-	mmDoorway(148, 15);
-	mmWall(150, 15, 3);
-	mmWall(151, 15, 2);
-	mmWall(152, 15, 1);
-	mmWall(153, 15, 1);
-	mmWall(154, 15, 3);
-	mmWall(155, 15, 2);
-	mmWall(144, 32, 3);
-	mmWall(145, 32, 1);
-	mmWall(146, 32, 2);
-	mmWall(147, 32, 3);
-	mmWall(148, 32, 2);
-	mmWall(149, 32, 1);
-	mmWall(150, 32, 2);
-	mmWall(151, 32, 3);
-	mmWall(152, 32, 1);
-	mmWall(153, 32, 2);
-	mmWall(154, 32, 3);
-	mmWall(155, 32, 1);
-	add(entities.mmRoofVerticalDown(121, 22.5));
-	add(entities.mmRoofVerticalDown2(123, 22.5));
-	mmWall(121.5, 22, 1);
-	mmWall(122.5, 22, 2);
-	mmWall(123.5, 22, 3);
-	mmWallRight(124.5, 22);
-	add(entities.mmRoofVerticalMiddle(121, 18.5));
-	add(entities.mmRoofVerticalMiddle(121, 19.5));
-	add(entities.mmRoofVerticalMiddle(121, 20.5));
-	add(entities.mmRoofVerticalMiddle(121, 21.5));
-	add(entities.mmRoofVerticalMiddle(121, 22.5));
-	add(entities.mmRoofVerticalUp(121, 18));
-	add(entities.mmRoofVerticalUp2(123, 18));
-	add(entities.mmRoofVerticalUp(155, 19));
-	add(entities.mmRoofVerticalUp2(157, 19));
-	add(entities.mmRoofVerticalMiddle(155, 19.5));
-	add(entities.mmRoofVerticalMiddle(155, 20.5));
-	add(entities.mmRoofVerticalMiddle(155, 21.5));
-	add(entities.mmRoofVerticalMiddle(155, 22.5));
-	add(entities.mmRoofVerticalMiddle(155, 23.5));
-	add(entities.mmRoofVerticalMiddle(155, 24.5));
-	add(entities.mmRoofVerticalDown(155, 24.5));
-	add(entities.mmRoofVerticalDown2(157, 24.5));
-	mmWallLeft(155.5, 24);
-	mmWallRight(158.5, 24);
-	mmWallLeft(121.5, 22);
-	mmWall(155.5, 24, 2);
-	mmWall(156.5, 24, 1);
-	mmWall(157.5, 24, 3);
-
-	add(entities.boards1B(142, 15));
-	add(entities.boards2B(148.875, 15.125));
-	add(entities.boards2B(154.375, 32));
-	add(entities.boards2B(123.6875, 22));
-	add(entities.mmBoards4(138.75, 15));
-	add(entities.mmVines1(155.5, 32));
-	add(entities.mmVines2Tall(149, 32));
-	add(entities.mmPillar2(150.06, 15.125));
-	add(entities.mmPillar3(147.44, 15.125));
-	add(entities.mmDoor(149, 15.042));
-	add(entities.mmDoor(142, 15));
-	add(entities.mmBoards4(153.75, 15));
-	add(entities.mmWindow3(153.75, 15));
-	add(entities.mmWindow2(151.25, 15));
-	add(entities.mmWindow2(156, 24));
-	add(entities.mmWindow3(145, 32));
-	add(entities.mmWindow3(150, 32));
-	add(entities.mmWindow2(154, 32));
-	add(entities.mmWindow2(123.25, 22));
-	add(entities.mmBoards4(145, 32));
-	add(entities.mmWindow1(143.1875, 15));
-	add(entities.mmWindow3(138.75, 15));
-	add(entities.mmWindowBroken1(123.4375, 22));
-	add(entities.mmWindowBroken1(150.1875, 32));
-	add(entities.mmWindowBroken2(150.6875, 32));
-	add(entities.mmWindowBroken2(146.1875, 32));
-	add(entities.mmWindowBroken3(156.1875, 24));
-	add(entities.mmWindowBroken3(143.375, 15));
-	add(entities.mmWindowBroken1(139.4375, 15));
-	add(entities.mmWindowBroken2(139.9375, 15));
-	add(entities.mmWindowBroken1(153.9375, 15));
-	add(entities.mmWindowBroken3(154.4375, 15));
-	add(entities.mmWindowBroken2(151.4375, 15));
-
-	add(entities.mmInbox2(151.59375, 26.5));
-	add(entities.mmInbox2(153.3125, 21));
-	add(entities.mmInbox2(143.75, 15.625));
-	add(entities.mmInbox1(146.90625, 15.84));
-	add(entities.mmInbox1(125.8125, 19.125));
-
-	partyhouse(128, 15, map, add);
-	add(entities.triggerHouseDoor(132, 15.125)).trigger = (_, client) => goToMap(world, client, 'house2');
-
-	add(entities.mmInbox2(133.3125, 16.0417));
-
-	add(createSignWithText(130.46875, 15.167, 'Party House',
-		`A party house that is unique to your party`));
-
-	add(entities.trashbottlebroken1(95.563, 59.125));
-	add(entities.trashbottlebroken2(70.59375, 38.25));
-	add(entities.trashbottlebroken1(66.8125, 57.042));
-	add(entities.trashbottlebroken2(66.53125, 57.25));
-	add(entities.trashbottlebroken5(1.906, 151.75));
-	add(entities.trashbottlebroken3(17.938, 157.625));
-	add(entities.trashbottlebroken1(141, 15.1));
-	add(entities.trashbottlebroken2(149.938, 100.625));
-	add(entities.trashbottlebroken2(70.719, 70.583));
-	add(entities.trashbottlebroken4(59.5, 80.125));
-	add(entities.bottle1(59.344, 80.375));
-	add(entities.trashbottle1(43.188, 62.25));
-	add(entities.trashbottle2(60.031, 80.125));
-	add(entities.trashbottlebroken1(98.969, 140.75));
-	add(entities.whiskey1(98.719, 140.875));
-	add(entities.trashbottlebroken2(92.906, 114.625));
-
-	caveElevator(73.53125, 27.125, false, world, add);
-	lockTiles(map, 72, 28, 6, 5);
-	add(entities.caveEDoor(76.40625, 30.375));
-
-	add(entities.spritebotDead1(133.625, 65.5));
-	add(entities.spritebotDead2(133.625, 65.125));
-
-	add(entities.spritebotDead1(67.625, 156.5));
-	add(entities.spritebotDead2(67.625, 156.125));
-
-	addEntities(entities.tree(79.28125, 29.875, 0));
-	addEntities(entities.tree5(69.75, 29.75, 0));
-	addEntities(entities.tree4(80.375, 35, 0));
-	add(entities.tree3(64.875, 34.5));
-	add(entities.tree3(78.53125, 38.25));
-
-
-	add(entities.collider3x1nofly(72.8125, 28));
-	add(entities.collider105x1nofly(75.5, 28));
-	//add(entities.collider3x1nofly(75, 25.375));
-	//add(entities.collider2x1nofly(77.15625, 25.375));
-	add(entities.caveEOutside(72.84375, 28.375));
-	add(entities.caveEOutside2(73.4375, 31.05));
-
-	function addCartBuried(x: number, y: number) {
-		lockTiles(map, x, y - 1, 2, 2);
-		add(entities.cartBodyBuried(x, y));
+		for (let i = 0; i < (h - 1); i++) {
+			add(entities.cliffSideLeft2(x, y - i - 3));
+		}
+		lockTiles(map, x - 1, y - 2, 3, 3);
+		add(entities.cliffSideLeft2(x, y - 2 ));
+		add(entities.cliffSideLeft2(x, y - 1));
+		add(entities.cliffSideLeft3(x, y));
 	}
-	function addGoo(x: number, y: number) {
-		lockTiles(map, x, y + 1, 1, 1);
-		add(entities.deadGoo(x, y));
+
+	function cliffSideRight(x: number, y: number, h: number) {
+		add(entities.cliffSideRight1(x, y - h - 2));
+		for (let i = 0; i < h; i++) {
+			add(entities.cliffVer2(x - 1, y - i - 3));
+			lockTiles(map, x, y - i - 3, 3, 1);
+		}
+		for (let i = 0; i < (h - 1); i++) {
+			add(entities.cliffSideRight2(x, y - i - 3));
+		}
+		lockTiles(map, x - 1, y - 2, 3, 3);
+		add(entities.cliffSideRight2(x, y - 2 ));
+		add(entities.cliffSideRight2(x, y - 1));
+		add(entities.cliffSideRight3(x, y));
 	}
-	addCartBuried(74.9375, 104.75);
-	addGoo(76.6875, 103.625);
-	addCartBuried(121, 72.75);
-	add(entities.cartWheel(121.75, 72.917));
 
-	add(entities.cartBody(122.71875, 36.625));
-	add(entities.cartBodyBack(122.71875, 36));
-	add(entities.cartCover1(122.71875, 36.625));
-	add(entities.crate1A(123.21875, 35.625));
+	//cliffs new
+	cliffWallDiagL(68, 27);
+	cliffWallDiagL(69, 28);
+	cliffWallDiagL(70, 29);
+	cliffWallDiagL(106, 12);
+	cliffWallDiagL(107, 14);
+	cliffWallDiagL(108, 15);
+	cliffWallDiagL(109, 18);
+	cliffWallDiagL(110, 19);
+	cliffWallDiagL(111, 20);
+	cliffWallDiagL(126, 19);
+	cliffWallDiagL(127, 21);
+	cliffWallDiagL(148, 13);
+	cliffWallDiagL(149, 15);
+	cliffWallDiagL(156, 15);
+	cliffWallDiagL(178, 9);
+	cliffWallDiagL(179, 10);
+	cliffWallDiagL(75, 56);
+	cliffWallDiagL(74, 53);
+	cliffWallDiagL(73, 52);
+	cliffWallDiagL(69, 50);
+	cliffWallDiagL(68, 49);
+	cliffWallDiagL(67, 46);
+	cliffWallDiagL(66, 40);
+	cliffWallDiagL(36, 56);
+	cliffWallDiagL(35, 54);
+	cliffWallDiagL(30, 59);
+	cliffWallDiagL(25, 58);
+	cliffWallDiagL(23, 57);
+	cliffWallDiagL(22, 56);
+	cliffWallDiagL(19, 55);
+	cliffWallDiagL(22, 47);
+	cliffWallDiagL(24, 48);
+	cliffWallDiagL(25, 50);
+	cliffWallDiagL(26, 53);
+	cliffWallDiagL(19, 46);
+	cliffWallDiagL(18, 45);
+	cliffWallDiagR(14, 45);
+	cliffWallDiagR(13, 47);
+	cliffWallDiagR(12, 48);
+	cliffWallDiagR(9, 49);
+	cliffWallDiagR(8, 50);
+	cliffWallDiagR(7, 53);
+	cliffWallDiagR(6, 58);
+	cliffWallDiagR(13, 55);
+	cliffWallDiagR(12, 56);
+	cliffWallDiagR(9, 57);
+	cliffWallDiagR(8, 60);
+	cliffWallDiagR(5, 59);
+	cliffWallDiagR(4, 60);
+	cliffWallDiagR(7, 63);
+	cliffWallDiagR(6, 64);
+	cliffWallDiagR(5, 66);
+	cliffWallDiagR(51, 55);
+	cliffWallDiagR(52, 53);
+	cliffWallDiagR(54, 51);
+	cliffWallDiagR(55, 48);
+	cliffWallDiagR(57, 45);
+	cliffWallDiagR(58, 44);
+	cliffWallDiagR(61, 30);
+	cliffWallDiagR(60, 31);
+	cliffWallDiagR(59, 34);
+	cliffWallDiagR(64, 27);
+	cliffWallDiagR(62, 28);
+	cliffWallDiagR(75, 29);
+	cliffWallDiagR(77, 28);
+	cliffWallDiagR(80, 27);
+	cliffWallDiagR(84, 8);
+	cliffWallDiagR(86, 7);
+	cliffWallDiagR(87, 6);
+	cliffWallDiagR(88, 4);
+	cliffWallDiagR(96, 3);
+	cliffWallDiagR(97, 1);
+	cliffWallDiagR(83, 12);
+	cliffWallDiagR(82, 13);
+	cliffWallDiagR(81, 26);
+	cliffWallDiagR(102, 12);
+	cliffWallDiagR(100, 13);
+	cliffWallDiagR(99, 14);
+	cliffWallDiagR(97, 15);
+	cliffWallDiagR(96, 30);
+	cliffWallDiagR(95, 34);
+	cliffWallDiagR(94, 38);
+	cliffWallDiagR(92, 39);
+	cliffWallDiagR(89, 47);
+	cliffWallDiagR(88, 53);
+	cliffWallDiagR(87, 54);
+	cliffWallDiagR(86, 55);
+	cliffWallDiagR(82, 56);
+	cliffWallDiagR(91, 46);
+	cliffWallDiagR(117, 19);
+	cliffWallDiagR(116, 20);
+	cliffWallDiagR(150, 1);
+	cliffWallDiagR(149, 2);
+	cliffWallDiagR(148, 3);
+	cliffWallDiagR(144, 4);
+	cliffWallDiagR(143, 5);
+	cliffWallDiagR(142, 9);
+	cliffWallDiagR(141, 12);
+	cliffWallDiagR(140, 17);
+	cliffWallDiagR(139, 20);
+	cliffWallDiagR(137, 21);
+	cliffWallDiagR(164, 13);
+	cliffWallDiagR(166, 12);
+	cliffWallDiagR(167, 9);
+	cliffWallDiagR(185, 10);
+	cliffWallDiagR(188, 9);
+	cliffWallDiagR(189, 8);
+	cliffWallDiagR(191, 7);
+	cliffWallDiagR(194, 6);
+	cliffWallDiagR(195, 5);
+	cliffWallDiagR(159, 15);
+	cliffWallDiagR(160, 14);
+	cliffWallDiagR(196, 4);
+	cliffWallDiagR(198, 3);
+	cliffWallDiagR(201, 2);
+	cliffWallDiagR(202, 1);
+	cliffWallDiagR(204, 0);
+	cliffWallDiagR(53, 52);
+	cliffWallDiagR(50, 56);
+	cliffWallDiagR(56, 46);
+	cliffWallDiagL(72, 51);
+	cliffWallDiagL(47, 56);
+	cliffWallDiagR(40, 56);
+	cliffWallDiagR(39, 62);
+	cliffWallDiagL(48, 62);
+	cliffWallDiagR(62, 40);
+	cliffWallDiagR(61, 49);
+	cliffWallDiagR(59, 50);
+	cliffWallDiagR(58, 56);
+	cliffWallDiagR(56, 62);
+	cliffWallDiagR(57, 57);
+	cliffWallDiagL(31, 62);
 
-	add(entities.cartBody(83.59375, 155.25));
-	add(entities.cartBodyBack(83.59375, 154.625));
-	add(entities.cartCover2(83.59375, 155.25));
+	cliffWallDiagR(141, 15);
+	cliffWallDiagR(142, 14);
+	cliffWallDiagR(143, 13);
 
-	antennae(113.25, 78.125, false, false, add);
-	antennae(115.25, 78.125, false, true, add);
-	add(entities.radiosetNoSpeaker(114.625, 78.3));
-	add(entities.drapis1(115.03125, 78.25));
-	add(entities.table1metal(114.71875, 78.21));
+	cliffWallDiagR(151, 15);
 
-	antennae(3.125, 103.625, true, false, add);
-	add(entities.crateEnclave(2.5, 104.375));
-	add(entities.crateEnclaveTall(2.5, 104.375));
-	add(entities.crateEnclave(2.71875, 105.25));
-	add(entities.table1metal(5.125, 101.625));
-	add(entities.ammobox2(5.59375, 103.09));
-	add(entities.terminal1down(5.09375, 101.67));
+	add(entities.cliffFix(60, 50));
+	add(entities.cliffFix(63, 28));
+	add(entities.cliffFix(190, 8));
+	add(entities.cliffFix(197, 4));
+	add(entities.cliffFix(203, 1));
+	add(entities.cliffFix(165, 13));
+	add(entities.cliffFix(138, 21));
+	add(entities.cliffFix(101, 13));
+	add(entities.cliffFix(98, 15));
+	add(entities.cliffFix(93, 39));
+	add(entities.cliffFix(90, 47));
+	add(entities.cliffFix(85, 8));
+	add(entities.cliffFix(76, 29));
+	add(entities.cliffFix(24, 58));
+	add(entities.cliffFix(23, 48));
+	add(entities.cliffFix(150, 16));
 
-	add(entities.cageBroken3(100.125, 43.5));
-	//add(entities.skull1left(100.09375, 43.875));
-	add(entities.skull4(103.875, 46.5));
-	//add(entities.cruxi2(102.34375, 45.375));
-	add(entities.cageBroken1(101.28125, 44.75));
-	add(entities.cageBroken2(99.46875, 46));
+	cliffWall(144, 13, 4);
+	cliffWall(89, 4, 7);
+	cliffWall(78, 28, 2);
+	cliffWall(71, 30, 4);
+	cliffWall(65, 27, 3);
+	cliffWall(48, 57, 2);
+	cliffWall(37, 57, 3);
+	cliffWall(27, 54, 8);
+	cliffWall(20, 47, 2);
+	cliffWall(15, 45, 3);
+	cliffWall(10, 49, 2);
+	cliffWall(0, 61, 4);
+	cliffWall(0, 67, 5);
+	cliffWall(10, 57, 2);
+	cliffWall(14, 55, 5);
+	cliffWall(20, 56, 2);
+	cliffWall(26, 59, 4);
+	cliffWall(32, 63, 7);
+	cliffWall(49, 63, 7);
+	cliffWall(63, 40, 3);
+	cliffWall(70, 51, 2);
+	cliffWall(76, 57, 6);
+	cliffWall(83, 56, 3);
+	cliffWall(103, 12, 3);
+	cliffWall(112, 21, 4);
+	cliffWall(118, 19, 8);
+	cliffWall(128, 22, 9);
+	cliffWall(145, 4, 3);
+	cliffWall(157, 16, 2);
+	cliffWall(161, 14, 3);
+	cliffWall(168, 9, 10);
+	cliffWall(180, 11, 5);
+	cliffWall(186, 10, 2);
+	cliffWall(192, 7, 2);
+	cliffWall(199, 3, 2);
 
-	add(entities.shells7(99.0625, 46.375));
+	cliffSideRight(7, 60, 4);
+	cliffSideRight(8, 55, 2);
+	cliffSideRight(14, 49, 1);
+	cliffSideRight(41, 58, 1);
+	cliffSideRight(52, 57, 1);
+	cliffSideRight(55, 53, 2);
+	cliffSideRight(56, 50, 1);
+	cliffSideRight(59, 46, 9);
+	cliffSideRight(60, 36, 2);
+	cliffSideRight(62, 32, 1);
+	cliffSideRight(82, 28, 12);
+	cliffSideRight(84, 14, 3);
+	cliffSideRight(88, 8, 1);
+	cliffSideRight(97, 5, 1);
+	cliffSideRight(98, 3, 3);
+	cliffSideLeft(24, 52, 1);
+	cliffSideLeft(25, 55, 2);
+	cliffSideLeft(35, 58, 1);
+	cliffSideLeft(46, 58, 1);
 
-	add(entities.katushka(82.9375, 135.125));
-	add(entities.benchtableTaburetB(81.125, 133.125));
-	add(entities.benchtableTaburet(83.65625, 131.625));
-	add(entities.benchtableTaburetB(84.96875, 133.875));
-	add(entities.bottle2Tall(82.34375, 135.125));
-	add(entities.vodkaTall2(83.3125, 135.125));
-	add(entities.bottle1Tall(83.53125, 135.125));
+	cliffSideRight(6, 68, 1);
+	cliffSideRight(8, 65, 2);
+	cliffSideRight(9, 62, 2);
+	cliffSideRight(40, 64, 1);
+	cliffSideRight(57, 64, 4);
+	cliffSideRight(59, 58, 5);
+	cliffSideRight(62, 51, 8);
+	cliffSideRight(89, 55, 5);
+	cliffSideRight(92, 48, 6);
+	cliffSideRight(95, 40, 3);
+	cliffSideRight(96, 36, 3);
+	cliffSideRight(97, 32, 14);
+	cliffSideRight(140, 22, 2);
+	cliffSideRight(141, 19, 4);
+	cliffSideRight(142, 14, 2);
+	cliffSideRight(143, 11, 3);
+	cliffSideRight(151, 3, 2);
+	cliffSideLeft(30, 64, 2);
+	cliffSideLeft(47, 64, 1);
+	cliffSideLeft(66, 48, 5);
+	cliffSideLeft(67, 51, 2);
+	cliffSideLeft(74, 58, 2);
+	cliffSideLeft(106, 16, 1);
+	cliffSideLeft(108, 20, 2);
+	cliffSideLeft(126, 23, 1);
 
-	add(entities.flare1(156.15625, 89.75));
+	cliffSideRight(167, 14, 2);
+	cliffSideRight(205, 2, 2);
+	cliffSideLeft(148, 17, 1);
 
-	add(entities.chipper(3.34375, 137.75));
-	add(entities.bloodchipper(4.125, 138.5));
-
-	const remove = (entity: ServerEntity) => world.removeEntity(entity, map);
-
-	//createLandmine(49.125, 18.625, map, add, remove);
-	createLandmine(151.688, 122.75,  map, add, remove);
-	createLandmine(156.906, 125.458, map, add, remove);
-	createLandmine(148.469, 128.875, map, add, remove);
-	createLandmine(139.813, 129.75,  map, add, remove);
-	createLandmine(120.719, 116.625, map, add, remove);
-	createLandmine(145.25,  36.375,  map, add, remove);
-	createLandmine(139.25,  4.875,   map, add, remove);
-	createLandmine(7.75,    144.583, map, add, remove);
-	createLandmine(16.844,  131.958, map, add, remove);
-	createLandmine(121.5,   26.625,  map, add, remove);
-	createLandmine(5.71875, 149.625, map, add, remove);
-
-
-	add(entities.landmineAsh (151.59375, 57.75));
-	add(entities.deadChar3(154.21875, 58.5));
-	add(entities.bloodfloor2(152.8125, 58.417));
-	add(entities.bloodfloor3(152.375, 58.417));
-
-	add(entities.tombstone3(144.5, 100.5));
-	add(entities.tombstone2(147, 100.5));
-	add(entities.tombstone5(149.5, 100.5));
-	add(entities.tombstone1(144.5, 105.25));
-	add(entities.tombstone4(147, 105.25));
-	add(entities.tombstone3(149.5, 105.25));
-
-	addEntities(entities.tree4(155.18, 100.04, 1));
-	addEntities(entities.tree4(144.97, 96.25, 0));
-	addEntities(entities.pine(157, 96.79, 0));
-	add(entities.treeStump1(157.125, 110.625));
-	add(entities.treeStump1(158.75, 112));
-	add(entities.treeStump2(154.125, 111.25));
-
-	add(entities.clothesrack1(120.6875, 23.25));
-
-	//island above raidcamp
-
-	tent1brownlong(42.125, 112, add);
-	addCampfire(40.719, 118.917);
-	add(entities.shelterSofaFront(40.188, 117.125));
-	add(entities.mreboxTall(38.969, 117.583));
-	add(entities.mrebox(38.438, 118.542));
-	add(entities.cardboardbox(38.938, 117.583));
-	add(entities.clothesrack2(41.188, 121.208));
-	add(entities.hedgehog(54.750, 116.083));
-	add(entities.radiosetRadioTall(42.625, 117.625));
-	add(entities.roadblock1(42.844, 117.5));
-	add(entities.shelterStellar(40.406, 116.750));
-	add(entities.hedgehog(43.813, 123.125));
-	add(entities.sewersBed5(40.750, 110.792));
-	add(entities.sewersBed2(40.906, 109.792));
-	add(entities.trashbottlebroken1(43.344, 117.792));
-	add(entities.trashbottle1(43.781, 123.375));
-	addEntities(entities.pine(38.969, 112.417, 0));
-	addEntities(entities.pine(46.563, 121.458, 0));
-	addEntities(entities.pine3(53.719, 118.958, 0));
-	addEntities(entities.pine3(36.688, 114.875, 0));
-	addEntities(entities.pine3(40.25, 113.333, 0));
-	add(entities.largeLeafedBush1(38.281, 112.917));
-	add(entities.largeLeafedBush3(46.063, 121.958));
-	add(entities.largeLeafedBush1(46.969, 122.208));
-	addEntities(entities.pine(52.969, 114.750, 0));
-	add(entities.tree2(40.875, 122.458));
-	addEntities(entities.tree5(50, 114.083, 0));
-	addEntities(entities.tree7(45.875, 112.875, 0));
-	add(entities.tree3(37.844, 119.083));
-	add(entities.treeStump1(48.25, 114.292));
-	add(entities.tree5Stump(44.375, 112.458));
-	addEntities(entities.tree(59.188, 111.583, 0));
-	add(entities.tree3(49.844, 104.083));
-	addEntities(entities.tree7(42, 102.875, 0));
-	addEntities(entities.tree5(52.375, 106.792, 0));
-	add(entities.tree2(50.375, 104.583, 0));
-	addEntities(entities.tree4(62.438, 114.333, 0));
-	add(entities.tree5Stump(72.031, 110.083));
-	add(entities.tree2(47.438, 127.333));
-	addEntities(entities.tree4(46.844, 126.5, 0));
-
-	add(entities.rock6(52.25, 115.458));
-	add(entities.rock7(47.969, 101.792));
-	add(entities.rock5(48.781, 102.167));
-	add(entities.rock6(29, 114.42));
-	add(entities.rock4(35.375, 105.958));
-	add(entities.rock3(35.969, 106.208));
-	add(entities.rock2(58.438, 112.167));
-	add(entities.rock2(53.219, 119.542));
-	add(entities.rock2(43.813, 112.833));
-	add(entities.rock2(47.125, 102.292));
-
-	add(entities.waterRock1(41, 106.25));
-	add(entities.waterRock4(41.438, 105.875));
-	add(entities.waterRock5(34.875, 109.25));
-	add(entities.waterRock6(35.281, 109.042));
-	add(entities.waterRock8(35.438, 109.458));
-	add(entities.waterRock3(30.313, 116.25));
-	add(entities.waterRock2(29.969, 115.958));
-	add(entities.waterRock10(32.656, 122.917));
-	add(entities.waterRock1(32.844, 123.458));
-	add(entities.waterRock5(35.969, 125.417));
-	add(entities.waterRock2(44.875, 126.417));
-	add(entities.waterRock8(44.406, 126.167));
-	add(entities.waterRock11(53.781, 122.292));
-	add(entities.waterRock4(53.281, 122));
-	add(entities.waterRock8(53.406, 122.458));
-	add(entities.waterRock3(58.375, 118.042));
-	add(entities.waterRock1(56.906, 119.125));
-	add(entities.waterRock7(55, 111.958));
-	add(entities.waterRock6(55.313, 112.292));
-	add(entities.waterRock4(54.531, 112.25));
-	add(entities.waterRock3(49.188, 108.958));
-	add(entities.waterRock10(48.813, 108.833));
-	add(entities.waterRock8(48.656, 109.167));
-	add(entities.waterRock2(46.906, 111.292));
-	add(entities.waterRock11(45.125, 106));
-	add(entities.waterRock7(33.938, 110.333));
-	add(entities.waterRock7(35.969, 119.125));
-	add(entities.waterRock3(36.281, 119.417));
-
-	add(entities.trashCan1(129.313, 132.25));
-	add(entities.trashBychki4(139.781, 153.5));
-	add(entities.trashCan1(140.938, 154.458));
-	add(entities.bottle1(140.438, 153.541));
-	add(entities.trashBychki3(156.406, 141.042));
-	add(entities.trashCan1(152.938, 138.292));
-	add(entities.trashCan10(153.156, 137.958));
-	add(entities.trashCan1(149.5, 101));
-	add(entities.trashBychki4(143.750, 98.833));
-	add(entities.trashBychki3(148.844, 104.917));
-	add(entities.trashBychki2(146.469, 101.542));
-	add(entities.trashBychki1(150.094, 100.708));
-	add(entities.trashCan5(151.25, 99.25));
-	add(entities.trashCan11(142.25, 108));
-	add(entities.trashCan2(142.125, 107.833));
-	add(entities.trashCan5(151.594, 107.750));
-	add(entities.trashBychki1(150.344, 106.333));
-	add(entities.trashCan6(76.656, 57.375));
-	add(entities.trashBychki1(66.094, 57.125));
-	add(entities.trashCan1(66.156, 57.208));
-	add(entities.trashCan10(15.281, 67.292));
-	add(entities.trashCan1(3.313, 42.25));
-	add(entities.trashCan10(3.5, 42.375));
-	add(entities.trashCan1(48.125, 6.167));
-	add(entities.bottle2(48.281, 6.333));
-	add(entities.drapis1(48.438, 6.125));
-	add(entities.trashBychki4(29.438, 104.792));
-	add(entities.trashCan3(26.688, 107.833));
-	add(entities.trashCan6(26.781, 108.042));
-	add(entities.trashCan7(12.469, 149.792));
-	add(entities.trashCan7(13.406, 157.125));
-	add(entities.trashCan7(18, 155.25));
-	add(entities.trashCan9(6.594, 153.458));
-	add(entities.trashCan9(7.781, 157.792));
-	add(entities.trashPizzaBox(16.281, 158.417));
-	add(entities.trashCan8(12.375, 153.917));
-	add(entities.trashCan4(15.719, 156.625));
-	add(entities.trashCan2(18.156, 155.5));
-	add(entities.trashCan4(3.188, 157.125));
-	add(entities.trashCan3(3, 156.958));
-	add(entities.trashCan1(4.688, 149.458));
-	add(entities.trashCan1(7.563, 158));
-	add(entities.trashCan1(15.406, 159));
-	add(entities.trashCan1(19.469, 150.333));
-	add(entities.trashBychki1(19.25, 150.333));
-	add(entities.trashBychki2(14.25, 149.667));
-	add(entities.trashBychki4(2.563, 148.583));
-	add(entities.trashBychki1(2.938, 157.125));
-	add(entities.trashBychki1(13.844, 157.125));
-	add(entities.trashBychki1(102.375, 125.208));
-	add(entities.trashCan1(97.28125, 121.25));
-	add(entities.trashCan10(98.156, 111.208));
-	add(entities.trashBychki4(84.094, 134.417));
-	add(entities.trashBychki3(82.969, 131.875));
-	add(entities.trashBychki1(81.813, 133.958));
-	add(entities.trashBychki1(84.031, 132.5));
-	add(entities.trashBychki2(81.531, 134.208));
-	add(entities.trashCan1(83.71875, 135.167));
+	cliffSideRight(152, 17, 1);
+	cliffSideLeft(155, 17, 1);
 
 
-	function shelter(x: number, y: number) {
-		add(entities.shelterEntrance(x, y));
-		lockTiles(map, x - 1, y - 1, 5, 4);
+	function benchBack(x: number, y: number, type: 'clean' | 'broken' | 'bloody' | 'any') {
+		const ran2 = random(0, 1, false);
+		const ran3 = random(0, 2, false);
+		const ran7 = random(0, 6, false);
+		const buttClean = [entities.benchSeatH1, entities.benchSeatH2];
+		const buttBroken = [entities.benchSeatH2, entities.benchSeatH3, entities.benchSeatH4];
+		const buttBloody = [entities.benchSeatH5, entities.benchSeatH6, entities.benchSeatH7];
+		const buttAny = [entities.benchSeatH1, entities.benchSeatH2, entities.benchSeatH3, entities.benchSeatH4, entities.benchSeatH5, entities.benchSeatH6, entities.benchSeatH7];
+
+		const backClean = [entities.benchBack1, entities.benchBack2];
+		const backBroken = [entities.benchBack3, entities.benchBack4];
+		const backBloody = [entities.benchBack5, entities.benchBack6, entities.benchBack7];
+		const backAny = [entities.benchBack1, entities.benchBack2, entities.benchBack3, entities.benchBack4, entities.benchBack5, entities.benchBack6, entities.benchBack7];
+
+		if (type === 'clean') {
+			add(buttClean[ran2](x, y - 1));
+			add(backClean[ran2](x, y));
+		} else if (type === 'broken') {
+			add(buttBroken[ran3](x, y - 1));
+			add(backBroken[ran2](x, y));
+		} else if (type === 'bloody') {
+			add(buttBloody[ran3](x, y - 1));
+			add(backBloody[ran3](x, y));
+		} else if (type === 'any') {
+			add(buttAny[ran7](x, y - 1));
+			add(backAny[ran7](x, y));
+		}
 	}
-	shelter(155.15625, 90.0417);
-	add(entities.triggerManhole(156.09375, 90.625)).trigger = (_, client) => goToMap(world, client, 'shelter1', 'shelter');
 
-	spawnGhoul({
-		points: [
-			point(141.96875, 102.75),
-			point(135.15625, 141.75),
-			point(149, 110),
-			point(89.1875, 98),
-			point(90.53125, 123),
-			point(61, 104),
-			point(15, 107),
-			point(20, 139),
-			point(50.46875, 87.55),
-			point(92, 135),
-			point(147.4375, 86),
-			point(137.03125, 41),
-			point(132, 7),
-			point(64.5, 13),
-		],
-		map,
-		world,
-		presenceTime: () => SECOND * 1.75,
-		reSpawnTime: () => random(MINUTE * 40, MINUTE * 70),
-	});
-	//tpfixes
-	add(entities.trigger3x1(132, 16.375));
-	add(entities.trigger15x1(87.375, 144));
-	add(entities.trigger15x1(147.125, 140));
-	add(entities.trigger4x4(72.5, 31.5));
-	add(entities.trigger1x4(76.5, 31.5));
-	add(entities.trigger3x2(38.875, 70.5));
-	add(entities.trigger3x3(31, 135));
-	add(entities.trigger3x3(40.75, 29.25));
-	add(entities.trigger3x3(68.75, 13));
-	add(entities.trigger2x2(19.25, 91.75));
-	add(entities.trigger3x3(120.5, 124));
-	add(entities.trigger3x3(127.875, 44));
-	add(entities.trigger3x2(81.25, 20));
-	add(entities.trigger3x2(93, 20));
-	add(entities.trigger3x2(90.75, 24.5));
-	add(entities.trigger3x3(137.75, 27));
-	add(entities.trigger3x3(16.5, 147));
-	add(entities.trigger2x2(38.5, 47.5));
+	function benchFront(x: number, y: number, type: 'clean' | 'broken' | 'bloody' | 'any') {
+		const ran2 = random(0, 1, false);
+		const ran3 = random(0, 2, false);
+		const ran7 = random(0, 6, false);
+		const buttClean = [entities.benchSeatH1, entities.benchSeatH2];
+		const buttBroken = [entities.benchSeatH2, entities.benchSeatH3, entities.benchSeatH4];
+		const buttBloody = [entities.benchSeatH5, entities.benchSeatH6, entities.benchSeatH7];
+		const buttAny = [entities.benchSeatH1, entities.benchSeatH2, entities.benchSeatH3, entities.benchSeatH4, entities.benchSeatH5, entities.benchSeatH6, entities.benchSeatH7];
 
-	add(entities.trigger4x4(9, 4));
-	add(entities.trigger4x3(9, 8));
+		const frontClean = [entities.benchFront1, entities.benchFront2];
+		const frontBroken = [entities.benchFront3, entities.benchFront4];
+		const frontBloody = [entities.benchFront5, entities.benchFront6, entities.benchFront7];
+		const frontAny = [entities.benchFront1, entities.benchFront2, entities.benchFront3, entities.benchFront4, entities.benchFront5, entities.benchFront6, entities.benchFront7];
 
-	add(entities.deadPony(62.44, 131.25));
-	add(entities.skeleton2(59, 112.92));
-	add(entities.skeleton2(59.71875, 159));
-	add(entities.skeleton2(150.25, 98.75));
-	add(entities.skeleton2(135.47, 27.33));
-	add(entities.cruxi1(113.375, 40));
-	add(entities.cruxi1(54.78125, 133.25));
-	add(entities.cruxi2(93.625, 95.5));
-	add(entities.deadPony(103.3, 150));
-	add(entities.bloodfloor4(104.5, 149.8));
+		if (type === 'clean') {
+			add(buttClean[ran2](x, y - 1));
+			add(frontClean[ran2](x, y - 1));
+		} else if (type === 'broken') {
+			add(buttBroken[ran3](x, y - 1));
+			add(frontBroken[ran2](x, y - 1));
+		} else if (type === 'bloody') {
+			add(buttBloody[ran3](x, y - 1));
+			add(frontBloody[ran3](x, y - 1));
+		} else if (type === 'any') {
+			add(buttAny[ran7](x, y - 1));
+			add(frontAny[ran7](x, y - 1));
+		}
+	}
+
+	function benchSide(x: number, y: number, type: 'clean' | 'broken' | 'bloody' | 'any', side: 'left' | 'right') {
+		const ran2 = random(0, 1, false);
+		const ran3 = random(0, 2, false);
+		const ran4 = random(0, 3, false);
+		const ran7 = random(0, 6, false);
+		const buttClean = [entities.benchSeatV1, entities.benchSeatV2];
+		const buttBroken = [entities.benchSeatV3, entities.benchSeatV4];
+		const buttBloody = [entities.benchSeatV5, entities.benchSeatV6, entities.benchSeatV7];
+		const buttAny = [entities.benchSeatV1, entities.benchSeatV2, entities.benchSeatV3, entities.benchSeatV4, entities.benchSeatV5, entities.benchSeatV6, entities.benchSeatV7];
+
+		const sideLeftAny = [entities.benchSideLeft1, entities.benchSideLeft2, entities.benchSideLeft3, entities.benchSideLeft4];
+		const sideRightAny = [entities.benchSideRight1, entities.benchSideRight2, entities.benchSideRight3, entities.benchSideRight4];
+
+		if (side === 'left') {
+			if (type === 'clean') {
+				add(buttClean[ran2](x, y));
+				add(entities.benchSideLeft1(x - 0.65625, y + 2.75));
+			} else if (type === 'broken') {
+				add(buttBroken[ran2](x, y));
+				add(entities.benchSideLeft2(x - 0.65625, y + 2.75));
+			} else if (type === 'bloody') {
+				add(buttBloody[ran3](x, y));
+				add(entities.benchSideLeft3(x - 0.65625, y + 2.75));
+			} else if (type === 'any') {
+				add(buttAny[ran7](x, y));
+				add(sideLeftAny[ran4](x - 0.65625, y + 2.75));
+			}
+		} else if (side === 'right') {
+			if (type === 'clean') {
+				add(buttClean[ran2](x, y));
+				add(entities.benchSideRight1(x + 0.65625, y + 2.75));
+			} else if (type === 'broken') {
+				add(buttBroken[ran2](x, y));
+				add(entities.benchSideRight2(x + 0.65625, y + 2.75));
+			} else if (type === 'bloody') {
+				add(buttBloody[ran3](x, y));
+				add(entities.benchSideRight3(x + 0.65625, y + 2.75));
+			} else if (type === 'any') {
+				add(buttAny[ran7](x, y));
+				add(sideRightAny[ran4](x + 0.65625, y + 2.75));
+			}
+		}
+	}
+
+	benchFront(259.5, 103, 'any');
+	benchSide(268.5, 113.5, 'broken', 'right');
+	benchSide(268.5, 126.5, 'bloody', 'right');
+	benchBack(261.75, 143, 'any');
+	benchBack(244.5, 149, 'any');
+	benchSide(230.5, 141, 'clean', 'left');
+	benchSide(215.5, 116, 'any', 'left');
+	benchFront(227.5, 94.75, 'broken');
+	benchSide(243.75, 88.5, 'any', 'left');
+
+	//! bottom left island camp
+	tentTriangle(9.5, 248, 'brown', 'up', add);
+	tentTriangle(17, 251, 'green', 'up', add);
+	tent3(18.5, 234.5, add);
+	tent1blueshort(10.75, 232, add);
+	tent1greenlong(4.5, 235, add);
+	add(entities.ammobox1brown(16.000, 235.542));
+	add(entities.ammobox1greenTall(16.000, 235.542));
+	add(entities.ammobox2(11.875, 230.083));
+	add(entities.barrel1blue(24.906, 234.458));
+	add(entities.barrel1redTall(24.906, 234.458));
+	add(entities.barrel1red(25.250, 239.292));
+	add(entities.bedrollopen(16.531, 247.667));
+	add(entities.bedrollopen(16.563, 249.167));
+	add(entities.bedrollopen(9.531, 244.750));
+	add(entities.bedroll(10.813, 245.875));
+	add(entities.benchtableTable(17.469, 240.708));
+	add(entities.benchtableTaburet(19.813, 239.875));
+	add(entities.benchtableTaburet(18.438, 238.250));
+	add(entities.benchtableTaburetB(15.500, 239.833));
+	add(entities.benchtableTaburetB(17.250, 241.042));
+	add(entities.bottle2(19.156, 234.833));
+	add(entities.brick(25.719, 235.917));
+	add(entities.barrel2yellow(25.500, 235.542));
+	add(entities.barrel2khaki(24.625, 240.000));
+	add(entities.bowlBlueTall1(17.063, 240.792));
+	add(entities.bowlBlueTall2(17.813, 240.750));
+	add(entities.bowlGreyTall2(18.500, 241.000));
+	addCampfireHam(11, 236);
+	add(entities.cardboardbox(8.656, 247.667));
+	add(entities.clothesrack1(9.344, 249.000));
+	add(entities.crate1B(3.688, 233.625));
+	add(entities.crate1ATall2(3.906, 233.667));
+	add(entities.crate3ASide(4.531, 233.875));
+	add(entities.crate1A(23.656, 241.792));
+	add(entities.crate1B(23.188, 243.208));
+	add(entities.crate1ATall2(23.406, 243.250));
+	add(entities.crateCover4Tall2(23.406, 243.250));
+	add(entities.crateCover2(23.656, 241.792));
+	add(entities.crateCover1(23.188, 243.208));
+	add(entities.drinkpink1Tall(17.625, 240.750));
+	add(entities.drapis1Tall(16.938, 241.042));
+	add(entities.ducttapeTall1(16.500, 233.083));
+	add(entities.flowerpot1tall2(25.781, 236.042));
+	add(entities.fridge1(5.469, 233.375));
+	add(entities.hedgehog(24.063, 244.583));
+	add(entities.hedgehog(24.125, 231.750));
+	add(entities.hedgehog(24.969, 252.042));
+	add(entities.lanternOnTable(4.656, 233.917));
+	add(entities.lemonade2Tall(18.906, 240.708));
+	add(entities.medkitGround2(3.531, 233.667));
+	add(entities.medkitGround2(3.406, 234.167));
+	add(entities.movecart(11.438, 230.958));
+	add(entities.mrebox(9.813, 230.583));
+	add(entities.mreboxTall(9.969, 230.625));
+	add(entities.pooltable(5.531, 238.375));
+	add(entities.poolball4Byellow(6.250, 239.083));
+	add(entities.poolball3Bblue(4.063, 238.708));
+	add(entities.poolball2Bblack(4.906, 239.583));
+	add(entities.poolball2Aamber(6.531, 238.667));
+	add(entities.poolball1Abrightred(5.281, 238.417));
+	add(entities.poolcueheld(6.281, 240.208));
+	add(entities.poolcue(7.438, 238.958));
+	add(entities.potionred(3.625, 233.917));
+	add(entities.potionpurple(3.469, 233.792));
+	add(entities.radio1Tall(4.406, 238.792));
+	add(entities.roadblock1(26.094, 238.458));
+	add(entities.safe2(16.438, 233.000));
+	add(entities.sewersBed1(15.813, 233.042));
+	add(entities.shelterFlag(18.625, 232.125));
+	add(entities.stableLibraryBookPile1(18.188, 248.875));
+	add(entities.stableLibraryBookOpen3Tall(15.594, 247.875));
+	add(entities.stablePoolTowel1(24.063, 243.000));
+	add(entities.stablePoolTowel2(24.188, 241.958));
+	add(entities.toolboxFull(23.469, 235.542));
+	add(entities.trashbottle1(3.656, 225.500));
+	add(entities.trashbottle2(4.094, 225.000));
+	add(entities.trashbottlebroken2(3.063, 225.208));
+	add(entities.wrench(16.875, 233.625));
+	add(entities.screwdriver(17.313, 234.083));
+	add(entities.table1metalstableonlyDouble(19.375, 232.833));
+	add(entities.gunsmithRifleFlippedTall(19.313, 232.917));
+	add(entities.ammobox1556white(16.000, 235.542));
+	add(entities.ammobox2(18.188, 232.958));
+	add(entities.ammobox3(18.094, 232.583));
+	add(entities.shells7(16.063, 233.625));
+	add(entities.shells7(16.031, 233.833));
+	add(entities.shells7(15.875, 233.667));
+	add(entities.crate2A(20.094, 235.083));
+	add(entities.sewersTrash2(3.313, 224.458));
+	add(entities.trashBychki2(4.281, 225.042));
+	add(entities.trashCan1(4.375, 225.542));
+	add(entities.trashCan10(2.875, 226.333));
+	add(entities.sewersTrash3(4.719, 224.958));
+	add(entities.trashPizzaBox(2.688, 225.917));
+	add(entities.trashbottlebroken5(4.000, 226.792));
+	add(entities.trashCan6(3.813, 226.000));
+	add(entities.trashCan2(4.063, 226.333));
+	add(entities.trashCan7(5.188, 226.833));
+	add(entities.trashbottlebroken4(3.531, 226.333));
+	add(entities.trashbottlebroken1(3.125, 227.125));
+	add(entities.trashBychki1(3.656, 226.583));
+	add(entities.pizzaSpoiledLying(4.656, 226.625));
+	add(entities.bowlBlueStack(24.313, 242.875));
+	add(entities.bowlGrey(23.750, 242.125));
+
+	//! bottom slaver camp
+	const bscX = 60;
+	add(entities.barrel1red(bscX + 69.531, 277.375));
+	add(entities.barrel1red(bscX + 80.531, 277.625));
+	add(entities.barrel2blue(bscX + 79.688, 276.958));
+	add(entities.barrel1yellowTall(bscX + 69.625, 277.500));
+	add(entities.barrel1khakiTall(bscX + 80.469, 277.708));
+	add(entities.barrelburied2yellow(bscX + 78.219, 275.500));
+	add(entities.benchSeatH4(bscX + 68.531, 282.792));
+	add(entities.benchSeatH6(bscX + 68.594, 283.542));
+	add(entities.bottle1(bscX + 67.688, 282.667));
+	add(entities.bottle2(bscX + 80.094, 278.167));
+	add(entities.bottle1(bscX + 78.313, 277.583));
+	add(entities.bottle1(bscX + 80.625, 278.083));
+	add(entities.brick(bscX + 70.188, 276.667));
+	add(entities.cage1top(bscX + 79.781, 285.208));
+	add(entities.cage1top(bscX + 81.594, 282.875));
+	add(entities.cage2new(bscX + 78.000, 285.083));
+	add(entities.cage2top(bscX + 78.000, 285.958));
+	add(entities.cageBroken3(bscX + 82.188, 283.375));
+	add(entities.cage1(bscX + 79.781, 284.583));
+	add(entities.cage1(bscX + 81.594, 282.250));
+	add(entities.cageBroken1(bscX + 82.625, 284.417));
+	add(entities.combatKnife(bscX + 68.813, 284.458));
+	add(entities.cruxi1(bscX + 76.875, 269.167));
+	addGoo(bscX + 80.969, 282.458);
+	add(entities.deadPony2(bscX + 71.406, 269.958));
+	add(entities.diyrevolver(bscX + 68.281, 284.667));
+	add(entities.electroProd(bscX + 79.406, 279.042));
+	add(entities.evergrain1(bscX + 80.750, 278.417));
+	add(entities.evergrain1(bscX + 80.063, 277.875));
+	add(entities.flowerpot1(bscX + 78.281, 275.958));
+	add(entities.fridge1(bscX + 68.688, 278.333));
+	add(entities.hedgehog(bscX + 70.844, 276.333));
+	add(entities.lanternOn(bscX + 81.594, 284.458));
+	add(entities.movecart(bscX + 92.125, 285.584));
+	add(entities.movecartBlood(bscX + 92.125, 285.584));
+	add(entities.radiosetFull(bscX + 79.344, 277.333));
+	add(entities.safe1(bscX + 67.625, 278.875));
+	add(entities.satana1(bscX + 79.500, 283.750));
+	add(entities.shells7(bscX + 77.719, 282.542));
+	add(entities.skeleton1(bscX + 79.406, 284.792));
+	add(entities.skull1(bscX + 81.844, 282.500));
+	add(entities.skull4(bscX + 80.344, 278.458));
+	add(entities.stableLibraryBookOpen3(bscX + 78.125, 277.375));
+	add(entities.stableLabPencil(bscX + 78.844, 277.625));
+	add(entities.table1wide(bscX + 79.094, 277.333));
+	add(entities.benchtableTaburet(bscX + 79.344, 278.625));
+	add(entities.lanternOnTable(bscX + 78.469, 277.667));
+	add(entities.whiskey1(bscX + 80.375, 277.958));
+	add(entities.whiskey1Tall2(bscX + 69.469, 277.667));
+	add(entities.grave(bscX + 87.750, 282.583));
+	add(entities.grave(bscX + 88.938, 282.375));
+	add(entities.grave(bscX + 90.125, 282.708));
+	add(entities.grave(bscX + 91.313, 282.708));
+	add(entities.skullStick1(bscX + 75.031, 259.083));
+	add(entities.skeleton1Right(bscX + 70.813, 275.500));
+	add(entities.trashbottlebroken2(bscX + 76.000, 259.208));
+	add(entities.trashbottlebroken1(bscX + 73.063, 259.375));
+	add(entities.trashbottlebroken3(bscX + 74.063, 259.083));
+	add(entities.trashbottlebroken4(bscX + 71.906, 259.292));
+	add(entities.skull1left(bscX + 70.844, 259.208));
+	createLandmine(bscX + 72.844, 276.208, map, add, remove);
+	createLandmine(bscX + 75.563, 275.833, map, add, remove);
+	createLandmine(bscX + 79.531, 268.500, map, add, remove);
+	createLandmine(bscX + 88.188, 276.583, map, add, remove);
+	createLandmine(bscX + 92.188, 279.125, map, add, remove);
+	createLandmine(bscX + 95.375, 286.000, map, add, remove);
+	createLandmine(bscX + 62.250, 277.125, map, add, remove);
+	createLandmine(bscX + 55.563, 283.167, map, add, remove);
+	createLandmine(bscX + 60.500, 286.417, map, add, remove);
+	createLandmine(bscX + 97.844, 282.667, map, add, remove);
+	createLandmine(bscX + 83.219, 275.708, map, add, remove);
+	createLandmine(bscX + 57.938, 278.708, map, add, remove);
+
+	// !guns
+	addWoodenFence(97, 31, 9, true, false, false);
+	addWoodenFence(110, 31, 4, true, false, true);
+	addWoodenFence(114, 24, 7, false, false, false);
+	addWire(97, 31.3, 3, true, false, false);
+	addWire(110.28125, 31.3, 1, true, false, true);
+	add(entities.barberPole(113.34375, 31.375));
+	addWire(114.3, 24.5, 2, false, false, false);
+	add(entities.gunsmithGunsign(110.5, 31.625));
+	benchFront(99.5, 32.4, 'clean');
+	benchFront(103.5, 32.4, 'broken');
+	house2(97.625, 22, add);
+	mill(112.84375, 26.125, add);
+	add(entities.mm2homefront(98.031, 23.000));
+	add(entities.mm2broke3(103.469, 22.000));
+	add(entities.mm2broke2(103.063, 22.000));
+	add(entities.mm2door(98.78125, 23.000));
+	add(entities.gunsmithGunrack(101.156, 22.000));
+	add(entities.table1wide(102.906, 23.125));
+	add(entities.gunsmithRifle(102.875, 23.125));
+	add(entities.powergenerator1(97.375, 23.067));
+	add(entities.ammobox1green(101.531, 22.792));
+	add(entities.ammobox1green(107.563, 19.458));
+	add(entities.ammobox1greenTall(107.563, 19.458));
+	add(entities.ammobox1brownTall2(107.563, 19.458));
+	add(entities.ammobox1brown(107.281, 20.375));
+	add(entities.table1wide(104.781, 15.250));
+	add(entities.gunsmithMess(104.969, 16.000));
+	add(entities.radiosetFull(104.938, 15.292));
+	add(entities.ammobox1556yellowTall2(107.563, 19.417));
+	add(entities.ammobox1556whiteTall(107.563, 19.417));
+	add(entities.ammobox1556white(101.500, 22.792));
+	add(entities.stableLibraryBook1(104.063, 15.250));
+	add(entities.benchtableTaburetB(105.344, 16.333));
+	add(entities.barrel1blue(97.094, 19.958));
+	add(entities.barrel1khaki(97.313, 21.125));
+	add(entities.barrel1redTall(97.125, 19.958));
+	add(entities.ammobox2(104.438, 23.000));
+	add(entities.ammobox3(104.250, 22.583));
+	add(entities.shelterTable(100.969, 16.125));
+	add(entities.sewersBed5(100.156, 17.250));
+	add(entities.bowl2(100.875, 16.625));
+	add(entities.teapot1tall(101.188, 16.500));
+	add(entities.mug1(101.344, 16.625));
+	add(entities.crate3BSide(99.719, 18.000));
+	add(entities.crate3ASideTall(99.656, 18.042));
+	add(entities.drapis1Tall2(99.750, 20.583));
+	add(entities.radio1Tall(101.719, 22.834));
+	add(entities.target2(118.813, 23.583));
+	add(entities.target3(121.344, 23.417));
+	add(entities.target1(124.063, 23.667));
+	add(entities.shells6(122.938, 31.750));
+	add(entities.shells7(120.188, 31.792));
+	add(entities.shells3(121.063, 33.208));
+	add(entities.shells4(119.000, 32.708));
+	antennae(103.25, 16.75, true, true, add);
+	add(entities.cartBody(112.938, 27.792));
+	add(entities.cartBodyBack(112.938, 27.000));
+	add(entities.cartCover1(112.938, 27.792));
+	add(entities.crate1A(97.750, 30.458));
+	add(entities.crate1BTall(97.531, 30.500));
+	add(entities.crate1A(97.375, 29.375));
+	add(entities.crateCover1(97.375, 29.375));
+	add(entities.crateCover2Tall(97.531, 30.500));
+	add(entities.crateCover4(97.750, 30.458));
+	add(entities.crateEnclave(103.406, 17.542));
+	add(entities.crate3B(98.781, 30.583));
+
+	// !execution
+	add(entities.bloodwall3(64.344, 43.042));
+	add(entities.bloodwall2(62.750, 42.708));
+	add(entities.bloodwall4(63.031, 43.042));
+	add(entities.bloodwall5(64.188, 42.417));
+	add(entities.grave(59.531, 55.292));
+	add(entities.grave(59.625, 53.292));
+	add(entities.shells1(64.750, 55.833));
+	add(entities.shells6(62.313, 54.542));
+	add(entities.shells7(63.813, 55.625));
+	add(entities.shells7(62.688, 54.000));
+
+	// ! copper caps
+	add(entities.crate1B(177.125, 13.417));
+	add(entities.crate1B(177.719, 14.417));
+	add(entities.crate1ATall2(177.469, 14.417));
+	tent1brownlong(174, 14.75, add);
+	add(entities.barrel1blue(176.719, 14.375));
+	add(entities.crate3ASide(178.531, 14.833));
+	add(entities.crate2A(177.531, 15.250));
+	add(entities.crate3BSideTall(178.531, 14.833));
+	add(entities.table1wide(171.313, 12.167));
+	add(entities.powergenerator1(174.969, 13.083));
+	add(entities.capMedkitDecoration(170.875, 12.209));
+	add(entities.bowlBlue(171.375, 12.209));
+	add(entities.apple(171.594, 12.458));
+	add(entities.pear(171.719, 12.625));
+	add(entities.bottle1(171.969, 12.209));
+	add(entities.tablefan2(171.375, 12.209));
+	add(entities.mrebox(173.125, 13.667));
+	add(entities.mreboxTall(173.125, 13.667));
+	add(entities.dogHouse(167.188, 14.083));
+	add(entities.bowlGrey(166.906, 14.458));
+	add(entities.cartBody(177.844, 20.625));
+	add(entities.cartBodyBack(177.844, 19.833));
+	add(entities.cartCover2(177.844, 20.625));
+	add(entities.barrel1red(178.031, 19.083));
+	add(entities.barrel1redTall(166.813, 19.958));
+	add(entities.barrel1khaki(167.531, 19.375));
+	add(entities.barrel1blue(167.906, 20.292));
+	add(entities.barrel1yellow(166.813, 19.958));
+	add(entities.crateCover2(177.125, 13.417));
+	add(entities.crateCover4Tall2(177.469, 14.417));
+	add(entities.crateCover3(177.719, 14.417));
+	add(entities.crate1A(169.188, 13.250));
+	add(entities.ammobox3(170.094, 12.583));
+	add(entities.ammobox2(169.938, 13.000));
+	add(entities.toolboxFull(173.469, 14.292));
+	add(entities.tradePost(171.000, 21.000));
+	add(entities.tradePost(174.000, 21.000));
+	add(entities.tradePostBanner(171.000, 21.000));
+	addWoodenFence(166, 16, 5, false, false, false);
+	addWoodenFence(166, 21, 5, true, true, false);
+	addWoodenFence(174, 21, 5, true, false, false);
+	addWoodenFence(179, 14, 7, false, false, true);
+	add(entities.tumba3(174.0625, 15.625));
+	add(entities.graffitiShop(174.0625, 15.625));
+	add(entities.lanternTrader(174.313, 15.625));
+	add(entities.radroachDead(166.625, 14.708));
+
+	// ! center left island (ghouls)
+	add(entities.table1metal(5.406, 121.000));
+	add(entities.terminal1diag2(5.438, 121.917));
+	add(entities.crateEnclave(4.188, 122.417));
+	add(entities.crateEnclaveTall(4.188, 122.417));
+	add(entities.crateEnclave(11.500, 118.708));
+	add(entities.crateEnclaveTall(11.500, 118.708));
+	add(entities.crateEnclave(7.938, 117.583));
+	add(entities.bedrollopen(8.500, 115.542));
+	add(entities.table1metal(11.344, 115.583));
+	add(entities.radiosetMic(11.344, 115.625));
+	add(entities.whiskey1(11.063, 116.000));
+	add(entities.ammobox3(8.031, 118.542));
+	add(entities.ammobox2(7.813, 118.833));
+	antennae(5, 119.5, true, true, add);
+	antennae(4, 121.5, false, false, add);
+	tent3(10, 118, add);
+	add(entities.barrel(12.156, 114.708));
+	add(entities.barrel2redleak1(3.438, 119.708));
+	add(entities.barrelburied1(12.188, 124.958));
+	add(entities.barrelburied1(3.531, 142.375));
+	add(entities.barrelburied2(4.750, 142.667));
+	add(entities.barrelburied2(9.031, 125.708));
+	add(entities.barrelTall(3.469, 119.708));
+	add(entities.barrelburied2(7.531, 112.875));
+
+	addRadiationParticles(12.156 - 0.5, 114.708 - 0.46);
+	addRadiationParticles(3.438 - 0.5, 119.708 - 0.46);
+	addRadiationParticles(12.188 - 0.5, 124.958 - 0.46);
+	addRadiationParticles(3.531 - 0.5, 142.375 - 0.46);
+	addRadiationParticles(4.750 - 0.5, 142.667 - 0.46);
+	addRadiationParticles(9.031 - 0.5, 125.708 - 0.46);
+	addRadiationParticles(7.531 - 0.5, 112.875 - 0.46);
+
+	// ! raidcamp bottom right
+	add(entities.benchSeatH3(341.000, 253.000));
+	add(entities.benchSeatH4(341.000, 257.000));
+	add(entities.cage1(345.438, 257.417));
+	add(entities.cage1(337.469, 250.958));
+	add(entities.cage1(336.438, 251.792));
+	add(entities.cage2new(346.000, 255.917));
+	add(entities.cage2new(337.500, 260.083));
+	add(entities.cage2new(342.656, 250.167));
+	add(entities.cage2newtop(337.500, 261.000));
+	add(entities.cage2newtop(346.000, 256.833));
+	add(entities.cage2newtop(342.656, 251.083));
+	add(entities.cage1top(337.469, 251.583));
+	add(entities.cage1top(336.438, 252.417));
+	add(entities.cage1top(345.438, 258.042));
+	add(entities.ammobox1green(343.438, 263.000));
+	add(entities.ammobox1greenTall(343.438, 263.000));
+	add(entities.ammobox1brown(342.969, 262.375));
+	add(entities.skeleton1(329.000, 252.750));
+	add(entities.skull1left(337.156, 258.042));
+	add(entities.skullStick1(343.719, 259.125));
+	add(entities.cruxi1(343.875, 252.125));
+	addCampfireHam(341, 256);
+
+	// ! tiny camp bottom right
+	add(entities.clothesrack2(306.781, 285.000));
+	add(entities.shelterSofaFront(306.375, 280.000));
+	add(entities.mrebox(304.969, 280.458));
+	add(entities.mreboxTall(305.125, 280.458));
+	add(entities.mrebox(304.563, 281.500));
+	add(entities.shelterStellar(306.313, 279.458));
+	add(entities.campfire(306.969, 281.375));
+	add(entities.radiosetRadioTall(308.844, 280.083));
+	add(entities.roadblock1(309.094, 279.958));
+
+	// ! camp on highway
+	add(entities.benchtableBenchRuined(305.125, 201.250));
+	add(entities.benchtableBenchRuined2(305.125, 204.500));
+	add(entities.benchtableTableRuined(305.125, 204.000));
+	antennae(301.5, 208.5, false, false, add);
+	addCampfireHam(309, 204.125);
+	tent3(307.75, 198.5, add);
+
+	// ! electrostation
+	add(entities.fencemetalleft(179.000, 200.5));
+	add(entities.fencemetalleft(179.000, 216.5));
+	add(entities.fencemetalleft(187.000, 216.5));
+	add(entities.fencemetalright(182.000, 216.5));
+	add(entities.fencemetalright(202.000, 200.5));
+	add(entities.fencemetalright(202.000, 216.5));
+	add(entities.fencemetalcenter1(188.000, 200.5));
+	add(entities.fencemetalcenter1(190.000, 200.5));
+	add(entities.fencemetalcenter1(192.000, 200.5));
+	add(entities.fencemetalcenter1(194.000, 200.5));
+	add(entities.fencemetalcenter1(196.000, 200.5));
+	add(entities.fencemetalcenter1(198.000, 200.5));
+	add(entities.fencemetalcenter1(200.000, 200.5));
+	add(entities.fencemetalcenter1(186.000, 200.5));
+	add(entities.fencemetalcenter1(184.000, 200.5));
+	add(entities.fencemetalcenter1(182.000, 200.5));
+	add(entities.fencemetalcenter1(180.000, 200.5));
+	add(entities.fencemetalcenter1(200.000, 216.5));
+	add(entities.fencemetalcenter1(180.000, 216.5));
+	add(entities.fencemetalcenter1(188, 216.5));
+	add(entities.fencemetalcenter1(190, 216.5));
+	add(entities.fencemetalcenter1(192, 216.5));
+	add(entities.fencemetalcenter1(194, 216.5));
+	add(entities.fencemetalcenter1(196, 216.5));
+	add(entities.fencemetalcenter1(198, 216.5));
+	placeInColumn(179, 203.5, 16, 1, entities.fencemetalwire, add);
+	placeInColumn(202, 203.5, 16, 1, entities.fencemetalwire, add);
+	electrostation(184.25, 204, add);
+	add(entities.electrostationLine(192.125, 203.000));
+	add(entities.electrostationLine(198.125, 203.000));
+	add(entities.electrostationLine(192.125, 206.000));
+	add(entities.electrostationLine(192.125, 210.000));
+	add(entities.electrostationLine(198.125, 206.000));
+	add(entities.electrostationLine(198.125, 210.000));
+	add(entities.electrostationLine(198.125, 214.000));
+	add(entities.electrostationWire(192.125, 203.000));
+	add(entities.electrostationWire(198.125, 203.000));
+	add(entities.electrostationWire(192.125, 210.000));
+	add(entities.electrostationWire(198.125, 206.000));
+	add(entities.electrostationBox(193.1875, 214.042));
+	add(entities.electrostationStick(190.375, 206.000));
+	add(entities.electrostationStick(192.125, 206.000));
+	add(entities.electrostationStick(193.000, 206.000));
+	add(entities.electrostationStick(196.375, 210.000));
+	add(entities.electrostationStick(199.000, 210.000));
+	add(entities.electrostationStick(197.250, 214.000));
+	add(entities.electrostationStick(199.875, 214.000));
+	add(entities.electrostationStick(199.000, 214.000));
+
+	// ! mountain town
+	tentSquare(145.5, 10.5, 'green', true, add);
+	tentSquare(160, 5, 'blue', false, add);
+	house7(153, 6, add);
+	house4(178, 4, add);
+	add(entities.buildingToilet(164, 2.125));
+	tentTriangle(185, 3.625, 'green', 'down', add);
+	tentTriangle(181.5, 10, 'blue', 'up', add);
+	tentTriangle(191, 5.25, 'brown', 'down', add);
+	add(entities.benchtableTable(161.000, 11.000));
+	add(entities.benchtableBench(161.000, 8.500));
+	add(entities.benchtableBenchRuined2(161.000, 11.500));
+	add(entities.bowl2Tall(162.063, 11.000));
+	add(entities.bowlGreyTall2(159.688, 11.292));
+	add(entities.mug1Tall2(162.375, 11.042));
+	add(entities.bottle1Tall3(160.281, 11.333));
+	add(entities.soup1Tall2(161.781, 11.042));
+	add(entities.drinkpink1Tall(161.406, 11.208));
+	add(entities.benchtableTaburet(158.906, 10.292));
+	add(entities.shelterStellar(146.219, 9.000));
+	add(entities.shelterCans2B(146.219, 9.000));
+	add(entities.shelterCans4A(146.219, 9.000));
+	add(entities.cartWheel(146.406, 9.167));
+	add(entities.shelterCans3A(146.219, 9.000));
+	add(entities.shelterSofaFront(159.719, 3.083));
+	add(entities.tvSmallBackTall(160.719, 6.167));
+	add(entities.powergenerator1(144.844, 9.042));
+	add(entities.lanternOnTable(145.063, 9.125));
+	add(entities.sewersBed3(144.063, 9.375));
+	add(entities.trashBychki2(144.406, 9.792));
+	add(entities.trashBychki4(158.438, 11.125));
+	add(entities.trashCan11(144.188, 8.542));
+	add(entities.trashCan2(144.094, 8.375));
+	add(entities.ammobox2(146.688, 9.500));
+	add(entities.movecart(157.406, 6.792));
+	add(entities.tumba2(160.094, 5.708));
+	add(entities.lemonade2(159.344, 3.375));
+	add(entities.bucketwater(164.563, 3.292));
+	add(entities.fridge1(173.875, 1.583));
+	add(entities.fridge2(172.688, 1.833));
+	add(entities.powergenerator1(189.250, 1.250));
+	add(entities.cartBody(181.156, 4.875));
+	add(entities.cartBodyBack(181.156, 4.083));
+	add(entities.sewersBed4(180.031, 8.458));
+	add(entities.sewersBed5(180.281, 7.333));
+	add(entities.sewersBed7(182.313, 6.792));
+	add(entities.bedrollopen(190.469, 1.792));
+	add(entities.bedrollopen(190.344, 3.292));
+	add(entities.bedroll(192.219, 3.125));
+	add(entities.bowl2(189.844, 2.417));
+	add(entities.ammobox1brown(191.875, 2.625));
+	add(entities.ammobox1greenTall(191.531, 2.625));
+	add(entities.ammobox1556yellowTall(191.531, 2.625));
+	add(entities.shells1(191.219, 2.667));
+	add(entities.ammobox3(182.781, 9.708));
+	add(entities.ammobox2(182.969, 9.333));
+	add(entities.stableLibraryBookOpen2(180.188, 8.792));
+	add(entities.stableLibraryBookPile1(179.750, 8.625));
+	add(entities.medkitGround2(180.094, 6.542));
+	add(entities.syringered(180.094, 6.583));
+	add(entities.syringegreen(180.156, 6.750));
+	add(entities.potionmagenta(179.875, 7.250));
+	add(entities.crate1A(175.063, 1.667));
+	add(entities.crate1BTall(175.656, 2.542));
+	add(entities.crate1B(176.156, 2.417));
+	add(entities.crate2A(176.156, 3.167));
+	add(entities.crate3BSide(175.219, 2.833));
+	add(entities.crate3ASideTall(175.281, 2.875));
+	add(entities.crate3ASide(174.531, 2.958));
+	add(entities.crateCover1(176.156, 2.417));
+	add(entities.crateCover4Tall(175.656, 2.542));
+	add(entities.crateCover2(175.063, 1.667));
+	add(entities.crate1B(162.875, 2.125));
+	add(entities.ammobox1brown(162.594, 3.125));
+	add(entities.crateEnclaveTall2(162.250, 3.125));
+	add(entities.trashcontainer1(150.250, 6.625));
+	add(entities.trashbin2a(148.781, 7.167));
+	add(entities.trashPizzaBox(150.969, 4.167));
+	add(entities.sewersTrash3(149.750, 6.500));
+	add(entities.trashBychki3(150.250, 6.750));
+	add(entities.trashBychki1(151.750, 5.958));
+	add(entities.trashCan1(151.375, 7.000));
+	add(entities.trashCan10(149.688, 7.000));
+	add(entities.trashbottlebroken2(150.969, 7.208));
+	add(entities.trashbottlebroken5(148.406, 7.542));
+	add(entities.trashbottlebroken3(150.656, 6.833));
+	add(entities.sewersTrash1(156.938, 5.708));
+	add(entities.trashbottle1(151.094, 4.750));
+	add(entities.trashbottlebroken4(150.719, 4.292));
+	add(entities.barrel1blue(151.031, 3.542));
+	add(entities.barrel1yellow(151.000, 2.000));
+	add(entities.barrel1khaki(151.125, 2.792));
+	add(entities.barrel1red(151.063, 1.042));
+	add(entities.alarmclock(175.656, 3.292));
+	add(entities.bathOldSide(185.594, 9.208));
+	add(entities.blowtorchTall2(144.875, 9.042));
+	add(entities.board1Tall(150.875, 6.625));
+	add(entities.cardboardbox(193.750, 4.667));
+	add(entities.clipboardLying(184.250, 2.250));
+	add(entities.clock2(177.313, 4.208));
+	add(entities.clothesrack1(153.375, 7.000));
+	add(entities.clothesrack2(195.281, 2.750));
+	add(entities.gardenTomatPlant(184.031, 1.125));
+	add(entities.gardenPochva5(184.031, 3.250));
+	add(entities.gardenPochva6(184.094, 3.250));
+	add(entities.mmInbox2(189.688, 5.708));
+	add(entities.gascan(156.656, 14.792));
+	add(entities.ovenBack(157.688, 14.250));
+	add(entities.fence1(191.938, 6.750));
+	add(entities.sofa1(199.469, 1.083));
+	add(entities.sniperWeapon(198.750, 2.542));
+	add(entities.lemonade2(200.156, 1.375));
+	add(entities.sewersBed6(185.438, 0.417));
+	add(entities.gardenLeika2(186.156, 3.250));
+	add(entities.fence1(161.813, 13.667));
+	add(entities.fence1(157.281, 15.375));
+	add(entities.fence2(145.594, 12.750));
+	add(entities.fence3(170.688, 8.625));
+	add(entities.fence1(175.969, 8.625));
+	add(entities.gastank(156.906, 15.042));
+	add(entities.tirePile(183.938, 10.042));
+	add(entities.bathRuinedSide(185.000, 7.958));
+	add(entities.bucketwater(185.781, 7.500));
+	add(entities.flowerpot1tall3(194.000, 4.667));
+	add(entities.lanternOnWall(163.094, 3.250));
+	add(entities.lanternOn(184.250, 10.292));
+
+	// ! saloon boats
+	add(entities.benchtableBench(87, 77.5));
+	add(entities.benchtableTableB(87, 80.375));
+	add(entities.benchtableBench(87, 81));
+	add(entities.soup1Tall2(86.28125, 80.59));
+	add(entities.lemonade1Tall1(86.71875, 80.459));
+	add(entities.lemonade2Tall(86.84375, 80.67));
+	add(entities.cookies1Tall2(87.375, 80.71));
+	add(entities.beermug3Tall1(87.59375, 80.71));
+	add(entities.bowl2Tall(88.21875, 80.375));
+	benchFront(91.75, 86.125, 'broken');
+	benchFront(95.25, 86.125, 'clean');
+
+	addCampfireHam(84, 76.5);
+	addStoneWall(80.25, 82.75, 1, true);
+	addStoneWall(82.25, 78.75, 2, false, false, true);
+	addStoneWall(89.75, 80.75, 2, false, false, true);
+	addStoneWall(89.75, 84.75, 4, true);
+	add(entities.barrel1khaki(79.250, 83.417));
+	add(entities.barrelburied1yellow(69.531, 88.750));
+	add(entities.barrel1red(76.813, 87.458));
+	add(entities.barrel1blueTall(79.344, 83.417));
+	add(entities.crate1A(78.438, 88.500));
+	add(entities.crate1B(77.938, 89.667));
+	add(entities.crate3A(78.188, 90.292));
+	add(entities.crateCover3(78.438, 88.500));
+	add(entities.crateCover4(77.938, 89.708));
+	add(entities.crateCover2Tall(78.563, 89.083));
+	add(entities.crate1BTall(78.563, 89.083));
+	const jjd = 2.59375;
+	add(entities.buildingDockPlank1(newX + 8 - jjd, newY + 68));
+	add(entities.buildingDockPlank1(76.28125 - jjd, newY + 68));
+	add(entities.buildingDockPlank2(76.5625 - jjd, newY + 68));
+	add(entities.buildingDockPlank4(76.84375 - jjd, newY + 68));
+	add(entities.buildingDockPlank1(77.125 - jjd, newY + 68));
+	add(entities.buildingDockPlank3(77.40625 - jjd, newY + 68));
+	add(entities.buildingDockPlank2(77.6875 - jjd, newY + 68));
+	add(entities.buildingDockPlank4(77.96875 - jjd, newY + 68));
+	add(entities.buildingDockPlank3(78.25 - jjd, newY + 68));
+	add(entities.buildingDockPlank1(78.53125 - jjd, newY + 68));
+	add(entities.buildingDockPlank1(78.8125 - jjd, newY + 68));
+	add(entities.buildingDockPlank3(79.09375 - jjd, newY + 68));
+	add(entities.buildingDockPlank2(79.375 - jjd, newY + 68));
+	add(entities.buildingDockPlank4(79.65625 - jjd, newY + 68));
+	add(entities.buildingDockPlank3(79.9375 - jjd, newY + 68));
+	add(entities.buildingDockPlank2(80.21875 - jjd, newY + 68));
+	add(entities.buildingDockPlank1(80.5 - jjd, newY + 68));
+	add(entities.buildingDockPlank2(80.78125 - jjd, newY + 68));
+	add(entities.buildingDockPlank4(81.0625 - jjd, newY + 68));
+	add(entities.buildingDock(78.4375 - jjd, newY + 68));
+	add(entities.buildingDockNaves(78.4375 - jjd, 84));
+	const buildingDockSign1 = add(entities.buildingDockSign(81.1875 - jjd, newY + 68));
+	setEntityName(buildingDockSign1, 'Boat rentals ');
+	add(entities.boards1B(77.78125 - jjd, newY + 68));
+
+	// ! graveyard settlers
+	addStoneWall(136, 132, 5, true, true, true);
+	addStoneWall(130, 136, 1, true, true, false);
+	addStoneWall(134, 136, 2, true, true, false);
+	addStoneWall(140, 136, 3, true, false, true);
+	addStoneWall(130, 140, 4, true, true, false);
+	addStoneWall(140, 140, 3, true, false, true);
+	addStoneWall(130, 144, 8, true, true, true);
+	addStoneWall(136, 132, 2, false, false, true);
+	addStoneWall(146, 132, 6, false, false, false);
+	addStoneWall(130, 136, 4, false, false, false);
+	grave(137.000, 132.250, false, add);
+	grave(141.000, 132.250, false, add);
+	grave(143.000, 132.250, false, add);
+	grave(145.000, 132.250, false, add);
+	add(entities.grave(143, 136.25));
+	grave(131.000, 136.250, false, add);
+	grave(141.000, 136.250, false, add);
+	grave(145.000, 136.250, false, add);
+	grave(131.000, 141.375, true, add);
+	add(entities.grave(133, 141.375));
+	add(entities.grave(135, 141.375));
+	grave(137.000, 141.375, true, add);
+	grave(139.000, 141.375, true, add);
+	grave(141.000, 141.375, true, add);
+	add(entities.grave(143.000, 141.375));
+	grave(145.000, 141.375, true, add);
+	benchSide(135.0625, 132.25, 'any', 'right');
+	add(entities.graveCrossBullet(141, 132.54166666666666));
+	add(entities.rose(145.21875, 136.75));
+	add(entities.whiskey1(144.78125, 137.375));
+	add(entities.pizzaSpoiledLying(141.1875, 141.75));
+	add(entities.shovel(133.03125, 142.625));
+	add(entities.lanternOn(140.8125, 137));
+
+
+	add(convertToKillable(createRadroach([
+		point(91.5, 212.083),
+		point(90.031, 214.333),
+		point(76.844, 210.833),
+		point(78.625, 207.542),
+		point(78.781, 200.750),
+		point(80.844, 193.875),
+		point(90.188, 192.875),
+		point(92.219, 190.500),
+		point(96.250, 188.542),
+		point(101.375, 183.875),
+		point(108.313, 184.292),
+		point(109.219, 190.792),
+		point(116.313, 189.083),
+		point(117.188, 183.208),
+		point(122.375, 183.250),
+		point(127.063, 177.167),
+		point(131.281, 177.167),
+		point(131.781, 182.625),
+		point(130.250, 200.958),
+		point(120.313, 200.875),
+		point(116.938, 202.125),
+		point(116.375, 212.458),
+		point(115.188, 218.792),
+		point(116.156, 225.542),
+		point(123.188, 226.958),
+		point(130.125, 225.667),
+		point(135.594, 222.333),
+		point(138.438, 231.417),
+		point(126.781, 231.750),
+		point(123.031, 230.417),
+		point(105.906, 229.917),
+		point(102.594, 226.583),
+		point(93.219, 226.375),
+		point(92.281, 214.792)
+	]), map, world, 40, entities.radroachDeath));
+
+	add(convertToKillable(createRadroach([
+		point(71.469, 251.625),
+		point(77.313, 252.167),
+		point(79.594, 254.333),
+		point(80.156, 259.500),
+		point(82.188, 262.042),
+		point(86.063, 264.750),
+		point(92.344, 262.625),
+		point(103.156, 261.667),
+		point(104.063, 258.208),
+		point(116.281, 258.625),
+		point(117.625, 264.375),
+		point(114.781, 268.083),
+		point(111.219, 265.625),
+		point(108.906, 265.792),
+		point(107.625, 266.792),
+		point(102.438, 266.542),
+		point(101.688, 259.833),
+		point(97.219, 259.583),
+		point(95.063, 253.042),
+		point(85.188, 253.167),
+		point(84.500, 250.167),
+		point(80.781, 250.125),
+		point(79.656, 247.458),
+		point(72.625, 247.042)
+	]), map, world, 40, entities.radroachDeath));
+
+	add(convertToKillable(createRadroach([
+		point(201.250, 245.125),
+		point(201.156, 231.375),
+		point(199.000, 227.542),
+		point(195.844, 224.208),
+		point(187.344, 223.500),
+		point(186.188, 218.458),
+		point(186.156, 213.250),
+		point(190.125, 211.292),
+		point(201.000, 211.000),
+		point(200.906, 207.708),
+		point(200.781, 204.625),
+		point(194.969, 204.708),
+		point(194.969, 207.000),
+		point(188.469, 206.583),
+		point(184.438, 211.542),
+		point(183.719, 220.833),
+		point(180.438, 224.042),
+		point(168.656, 224.000),
+		point(163.656, 227.917),
+		point(144.813, 228.333),
+		point(145.969, 244.542),
+		point(153.750, 246.208),
+		point(156.125, 249.583),
+		point(165.125, 250.417),
+		point(167.000, 261.542),
+		point(175.844, 261.417),
+		point(179.344, 263.333),
+		point(189.500, 263.125),
+		point(192.063, 261.333),
+		point(200.500, 260.417),
+		point(201.938, 252.792),
+		point(204.719, 249.292)
+	]), map, world, 40, entities.radroachDeath));
+
+	add(convertToKillable(createRadroach([
+		point(312.813, 247.167),
+		point(314.281, 246.042),
+		point(313.688, 230.958),
+		point(314.875, 228.500),
+		point(314.969, 223.917),
+		point(310.375, 222.250),
+		point(308.031, 218.708),
+		point(299.469, 217.958),
+		point(284.438, 217.667),
+		point(277.656, 221.083),
+		point(267.000, 221.917),
+		point(264.219, 228.792),
+		point(264.375, 244.500),
+		point(265.125, 251.917),
+		point(272.750, 251.917),
+		point(275.594, 249.792),
+		point(287.844, 249.750),
+		point(288.406, 251.875),
+		point(286.156, 256.042),
+		point(304.375, 256.125),
+		point(306.906, 254.583),
+		point(309.719, 251.708),
+		point(312.844, 252.000)
+	]), map, world, 40, entities.radroachDeath));
+
+	add(convertToKillable(createRadroach([
+		point(345.375, 35.083),
+		point(342.969, 35.542),
+		point(339.344, 36.167),
+		point(338.094, 30.583),
+		point(344.969, 30.375),
+		point(345.875, 28.500),
+		point(334.813, 28.417),
+		point(332.344, 30.000),
+		point(325.688, 30.125),
+		point(324.969, 26.583),
+		point(313.844, 26.542),
+		point(312.719, 29.458),
+		point(316.719, 29.917),
+		point(316.875, 37.792),
+		point(321.063, 53.625),
+		point(316.250, 61.292),
+		point(316.531, 66.583),
+		point(307.906, 65.375),
+		point(306.906, 70.083),
+		point(310.375, 73.000),
+		point(314.063, 74.708),
+		point(317.344, 74.875),
+		point(327.219, 63.917),
+		point(324.063, 59.250),
+		point(324.750, 28.792),
+		point(328.219, 31.333),
+		point(336.688, 31.250),
+		point(338.813, 38.375),
+		point(333.531, 40.083),
+		point(333.344, 43.500),
+		point(335.125, 47.375),
+		point(345.188, 47.875),
+		point(349.063, 43.542),
+		point(343.844, 40.208),
+		point(339.063, 44.833),
+		point(340.344, 52.375),
+		point(350.250, 48.750),
+		point(345.031, 44.125)
+	]), map, world, 40, entities.radroachDeath));
+
+	add(convertToKillable(createRadroach([
+		point(258.531, 33.958),
+		point(248.000, 34.042),
+		point(241.500, 37.208),
+		point(237.688, 37.417),
+		point(222.656, 37.625),
+		point(217.531, 42.250),
+		point(207.063, 42.417),
+		point(207.063, 48.500),
+		point(208.781, 51.417),
+		point(206.000, 55.167),
+		point(205.219, 66.375),
+		point(205.375, 79.750),
+		point(211.281, 85.167),
+		point(218.156, 86.792),
+		point(220.719, 86.208),
+		point(222.688, 80.500),
+		point(224.781, 80.542),
+		point(225.656, 74.292),
+		point(229.563, 77.125),
+		point(235.625, 76.958),
+		point(237.094, 71.250),
+		point(241.531, 68.083),
+		point(247.031, 64.292),
+		point(244.344, 53.667),
+		point(244.281, 46.167),
+		point(239.719, 44.125),
+		point(251.219, 42.833),
+		point(258.781, 45.958),
+		point(259.469, 38.875)
+	]), map, world, 40, entities.radroachDeath));
+
+	add(convertToKillable(createRadroach([
+		point(13.594, 121.833),
+		point(18.469, 122.750),
+		point(19.031, 128.542),
+		point(20.438, 132.125),
+		point(19.938, 136.417),
+		point(15.594, 134.542),
+		point(13.281, 135.792),
+		point(12.000, 145.542),
+		point(8.688, 144.625),
+		point(8.219, 139.792),
+		point(9.063, 135.250),
+		point(6.563, 131.292),
+		point(4.719, 130.875),
+		point(4.594, 126.625),
+		point(8.719, 124.583)
+	]), map, world, 40, entities.radroachDeath));
+
+	add(convertToKillable(createRadroach([
+		point(11.063, 120.625),
+		point(6.781, 123.583),
+		point(7.688, 126.250),
+		point(11.500, 126.333),
+		point(11.531, 133.708),
+		point(13.094, 136.750),
+		point(12.719, 148.250),
+		point(17.594, 147.083),
+		point(18.656, 143.042),
+		point(20.313, 141.792),
+		point(20.563, 130.292),
+		point(15.500, 129.417),
+		point(17.625, 128.458),
+		point(14.156, 127.833),
+		point(13.500, 123.208)
+	]), map, world, 40, entities.radroachDeath));
+
+	add(convertToKillable(createRadroach([
+		point(44.406, 106.292),
+		point(42.313, 112.958),
+		point(49.219, 120.042),
+		point(68.844, 119.917),
+		point(71.563, 120.167),
+		point(79.375, 118.667),
+		point(85.406, 119.708),
+		point(84.375, 120.458),
+		point(86.750, 119.583),
+		point(81.906, 120.167),
+		point(80.813, 124.625),
+		point(77.094, 123.792),
+		point(75.094, 116.708),
+		point(72.219, 111.167),
+		point(66.625, 110.833),
+		point(67.531, 107.292),
+		point(60.094, 107.292),
+		point(49.969, 106.792),
+		point(51.188, 103.292),
+		point(46.344, 103.125)
+	]), map, world, 40, entities.radroachDeath));
+
+	add(convertToKillable(createRadroach([
+		point(162.781, 108.958),
+		point(163.969, 104.875),
+		point(170.063, 104.458),
+		point(173.125, 100.625),
+		point(176.469, 101.417),
+		point(178.344, 108.083),
+		point(176.125, 116.083),
+		point(177.594, 117.417),
+		point(187.625, 116.833),
+		point(186.688, 122.500),
+		point(181.875, 122.625),
+		point(181.719, 134.917),
+		point(184.313, 136.125),
+		point(183.750, 140.000),
+		point(172.969, 139.833),
+		point(165.813, 140.625),
+		point(164.438, 147.542),
+		point(153.938, 148.167),
+		point(147.938, 147.583),
+		point(136.625, 148.000),
+		point(138.219, 137.125),
+		point(139.625, 132.042),
+		point(143.250, 131.708),
+		point(142.500, 125.375),
+		point(131.063, 125.000),
+		point(126.594, 126.667),
+		point(127.344, 142.583),
+		point(127.813, 145.625),
+		point(134.375, 144.792)
+	]), map, world, 40, entities.radroachDeath));
+
+	add(convertToKillable(createRadroach([
+		point(215.281, 163.833),
+		point(208.563, 163.583),
+		point(205.781, 171.083),
+		point(209.531, 180.833),
+		point(217.625, 179.708),
+		point(218.281, 184.708),
+		point(214.500, 190.667),
+		point(223.469, 190.833),
+		point(223.125, 184.750),
+		point(227.844, 184.458),
+		point(230.625, 181.042),
+		point(230.875, 175.083),
+		point(233.125, 173.583),
+		point(232.844, 160.708),
+		point(226.031, 159.958),
+		point(224.719, 155.792),
+		point(228.813, 155.708),
+		point(228.000, 160.833),
+		point(220.344, 160.750),
+		point(218.844, 158.250),
+		point(220.031, 158.875),
+		point(215.469, 159.083)
+	]), map, world, 40, entities.radroachDeath));
+
+	add(convertToKillable(createRadroach([
+		point(144.094, 69.875),
+		point(137.750, 69.667),
+		point(139.313, 63.875),
+		point(169.094, 64.250),
+		point(168.719, 71.583),
+		point(166.781, 72.083),
+		point(167.688, 78.458),
+		point(169.250, 84.583),
+		point(173.344, 84.583),
+		point(173.281, 91.083),
+		point(170.188, 93.333),
+		point(163.313, 94.208),
+		point(163.844, 87.458),
+		point(158.750, 87.667),
+		point(160.875, 85.958),
+		point(153.156, 85.708),
+		point(152.031, 79.208),
+		point(148.719, 76.333),
+		point(151.031, 75.500),
+		point(151.063, 72.792),
+		point(147.094, 73.208),
+		point(144.500, 75.625),
+		point(144.125, 81.208),
+		point(140.188, 81.583),
+		point(143.000, 77.750),
+		point(145.563, 76.333)
+	]), map, world, 40, entities.radroachDeath));
+
+	add(convertToKillable(createRadroach([
+		point(50.969, 44.292),
+		point(54.094, 37.875),
+		point(54.469, 35.833),
+		point(54.906, 30.250),
+		point(57.250, 25.250),
+		point(65.875, 24.292),
+		point(66.875, 22.250),
+		point(75.406, 20.833),
+		point(76.750, 22.375),
+		point(75.563, 22.833),
+		point(65.250, 22.500),
+		point(62.469, 24.417),
+		point(60.406, 23.750),
+		point(59.469, 22.000),
+		point(60.219, 16.417),
+		point(62.250, 13.333),
+		point(58.969, 11.458),
+		point(53.094, 12.542),
+		point(50.531, 13.625),
+		point(53.781, 17.958),
+		point(59.906, 19.292),
+		point(59.844, 23.083),
+		point(56.844, 24.208),
+		point(56.656, 29.417),
+		point(54.375, 31.500),
+		point(53.281, 41.167),
+		point(50.063, 45.875),
+		point(48.844, 49.833),
+		point(47.156, 51.750),
+		point(45.313, 51.625),
+		point(46.125, 52.708),
+		point(49.469, 52.542),
+		point(45.469, 51.542),
+		point(36.719, 50.667),
+		point(35.688, 48.167),
+		point(36.406, 46.167),
+		point(34.125, 45.875),
+		point(35.125, 51.250),
+		point(47.750, 51.750)
+	]), map, world, 40, entities.radroachDeath));
+
+	add(convertToKillable(createRadroach([
+		point(97.500, 79.792),
+		point(94.250, 79.208),
+		point(92.313, 68.417),
+		point(87.188, 67.542),
+		point(88.875, 62.208),
+		point(90.688, 56.083),
+		point(94.313, 52.958),
+		point(97.531, 50.000),
+		point(97.688, 45.458),
+		point(98.375, 53.542),
+		point(99.781, 55.292),
+		point(103.625, 59.625),
+		point(106.281, 62.625),
+		point(105.469, 67.292),
+		point(111.281, 67.500),
+		point(110.406, 63.958),
+		point(110.938, 58.792),
+		point(115.250, 58.542),
+		point(119.469, 56.167),
+		point(123.688, 56.625),
+		point(124.250, 71.708),
+		point(125.500, 77.792),
+		point(113.500, 77.000),
+		point(103.469, 77.542),
+		point(98.531, 76.583)
+	]), map, world, 40, entities.radroachDeath));
+
+	add(convertToKillable(createRadroach([
+		point(138.094, 5.625),
+		point(132.844, 5.917),
+		point(132.406, 3.708),
+		point(130.094, 3.708),
+		point(129.000, 5.542),
+		point(128.656, 7.083),
+		point(127.000, 7.583),
+		point(126.594, 10.042),
+		point(123.781, 10.417),
+		point(123.188, 12.750),
+		point(121.469, 13.083),
+		point(119.719, 11.333),
+		point(113.125, 11.667),
+		point(115.063, 17.708),
+		point(119.313, 17.667),
+		point(121.219, 13.583),
+		point(128.500, 14.292),
+		point(130.031, 12.542),
+		point(131.250, 10.083),
+		point(132.500, 10.167),
+		point(135.031, 10.458),
+		point(135.531, 12.125),
+		point(136.844, 10.833),
+		point(137.531, 8.708),
+		point(138.344, 6.542),
+		point(139.719, 3.667),
+		point(138.188, 6.000),
+		point(137.125, 5.958)
+	]), map, world, 40, entities.radroachDeath));
+
+	add(convertToKillable(createRadroach([
+		point(230.594, 12.875),
+		point(228.313, 11.792),
+		point(227.031, 9.708),
+		point(224.219, 9.667),
+		point(223.281, 12.750),
+		point(220.031, 14.333),
+		point(219.719, 17.375),
+		point(217.188, 22.125),
+		point(216.500, 29.667),
+		point(220.688, 34.167),
+		point(222.531, 34.167),
+		point(223.813, 29.708),
+		point(227.281, 23.708),
+		point(230.438, 21.750),
+		point(237.875, 21.750),
+		point(246.000, 22.333),
+		point(251.156, 22.167),
+		point(252.938, 19.958),
+		point(257.375, 19.833),
+		point(259.000, 22.417),
+		point(262.094, 22.250),
+		point(263.844, 14.625),
+		point(265.813, 19.625),
+		point(268.250, 19.875),
+		point(269.531, 22.167),
+		point(273.750, 22.542),
+		point(273.688, 16.875),
+		point(273.844, 10.833),
+		point(267.938, 10.542),
+		point(267.000, 12.375),
+		point(256.250, 12.250),
+		point(255.000, 10.792),
+		point(253.719, 11.250),
+		point(252.469, 13.000),
+		point(240.063, 13.042),
+		point(237.750, 14.667),
+		point(236.531, 17.375),
+		point(237.063, 18.542),
+		point(231.406, 18.375)
+	]), map, world, 40, entities.radroachDeath));
+
+	// ! trees
+	addEntities(entities.tree7(21.844, 15.000, 0));
+	addEntities(entities.tree7(8.031, 1.958, 0));
+	addEntities(entities.tree7(21.219, 2.958, 0));
+	addEntities(entities.tree7(15.031, 11.042, 0));
+	addEntities(entities.tree7(8.281, 27.625, 0));
+	addEntities(entities.tree7(25.813, 33.500, 0));
+	addEntities(entities.tree7(44.906, 26.000, 0));
+	addEntities(entities.tree5(13.500, 21.125, 0));
+	addEntities(entities.tree5(15.094, 2.500, 0));
+	addEntities(entities.tree7(53.844, 4.625, 0));
+	addEntities(entities.tree7(52.719, 19.333, 0));
+	addEntities(entities.tree7(38.688, 31.208, 0));
+	add(entities.tree3(45.563, 27.375));
+	add(entities.tree3(28.406, 23.917));
+	add(entities.tree3(13.625, 1.375));
+	add(entities.tree3(7.313, 4.167));
+	add(entities.tree2(38.344, 5.333));
+	add(entities.tree2(8.000, 5.042));
+	add(entities.tree2(14.469, 12.250));
+	add(entities.tree2(18.906, 27.458));
+	add(entities.tree2(27.656, 24.042));
+	add(entities.tree2(45.031, 49.250));
+	add(entities.tree2(63.469, 22.833));
+	add(entities.tree2(74.500, 7.083));
+	add(entities.tree2(133.750, 3.875));
+	add(entities.tree2(158.688, 14.333));
+	add(entities.tree2(184.344, 26.583));
+	add(entities.tree2(233.344, 17.000));
+	add(entities.tree2(254.906, 12.792));
+	add(entities.tree2(281.063, 32.625));
+	add(entities.tree2(345.188, 5.125));
+	add(entities.tree2(335.375, 99.542));
+	add(entities.tree2(340.031, 122.667));
+	add(entities.tree2(340.844, 161.292));
+	add(entities.tree2(333.906, 179.625));
+	add(entities.tree2(343.813, 200.958));
+	add(entities.tree2(339.125, 249.000));
+	add(entities.tree2(302.938, 280.333));
+	add(entities.tree2(255.719, 257.542));
+	add(entities.tree2(225.563, 265.667));
+	add(entities.tree2(178.156, 261.583));
+	add(entities.tree2(154.719, 266.625));
+	add(entities.tree2(120.281, 253.333));
+	add(entities.tree2(87.688, 262.000));
+	add(entities.tree2(48.375, 259.583));
+	add(entities.tree2(11.688, 260.208));
+	add(entities.tree2(44.188, 216.375));
+	addTree(144, 132.625, 1, true);
+	addTree(141.438, 276.125, 3, true);
+	addTree(152.813, 283.583, 0);
+	addTree(129.656, 256.417, 3);
+	addTree(105.750, 278.500, 0);
+	addTree(78.250, 264.875, 0);
+	addTree(58.813, 267.208, 3);
+	addTree(69.969, 247.542, 0);
+	addTree(81.281, 204.542, 3);
+	addTree(88.063, 158.667, 0);
+	addTree(100.406, 119.083, 3);
+	addTree(125.688, 119.458, 0);
+	addTree(146.875, 101.333, 3);
+	addTree(134.063, 102.625, 0);
+	addTree(129.375, 26.875, 3);
+	addTree(138.875, 11.042, 0, true);
+	addTree(230.594, 25.292, 3);
+	addTree(264.250, 21.583, 0);
+	addTree(285.125, 11.417, 3);
+	addTree(299.125, 44.292, 0);
+	addTree(329.625, 16.000, 3);
+	addTree(311.250, 58.917, 0);
+	addTree(328.313, 85.250, 3);
+	addTree(313.844, 102.375, 0);
+	addTree(329.531, 134.042, 3);
+	addTree(309.781, 145.792, 0);
+	addTree(302.594, 150.667, 3);
+	addTree(312.250, 181.667, 0);
+	addTree(302.156, 199.958, 3);
+	addTree(312.500, 228.708, 0);
+	addTree(302.250, 246.458, 3);
+	addTree(313.344, 276.583, 0);
+	addTree(332.094, 284.458, 3);
+	addTree(349.188, 247.167, 0);
+	addTree(330.344, 243.667, 3);
+	addTree(338.156, 230.417, 0);
+	addTree(329.125, 159.958, 3);
+	addTree(314.500, 185.625, 0);
+	addTree(329.656, 212.792, 3);
+	addTree(334.813, 266.125, 0);
+	addTree(299.969, 259.375, 3);
+	addTree(281.969, 245.667, 0);
+	addTree(267.000, 250.250, 3);
+	addTree(277.531, 266.417, 0);
+	addTree(257.594, 277.000, 3, true);
+	addTree(285.219, 286, 0);
+	addTree(254.125, 279.042, 3);
+	addTree(233.563, 281.625, 0);
+	addTree(208.406, 276.292, 3);
+	addTree(185.344, 286.500, 0);
+	addTree(162.656, 277.167, 3);
+	addTree(165.594, 279.583, 0);
+	addTree(169.594, 265.125, 3);
+	addTree(188.281, 248.792, 0);
+	addTree(225.625, 244.583, 3);
+	addTree(222.625, 247.667, 0);
+	addTree(276.406, 231.042, 3);
+	addTree(255.625, 225.583, 0);
+	addTree(234.719, 231.125, 3);
+	addTree(212.625, 224.917, 0);
+	addTree(183.063, 228.875, 3);
+	addTree(160.906, 230.792, 0);
+	addTree(126.188, 221.542, 3);
+	addTree(129.500, 219.708, 0);
+	addTree(150.625, 183.708, 3);
+	addTree(181.250, 158.458, 0);
+	addTree(221.031, 131.917, 3);
+	addTree(241.719, 148.792, 0);
+	addTree(225.750, 151.208, 3, true);
+	addTree(257.281, 146.750, 0);
+	addTree(268.313, 139.083, 3);
+	addTree(272.531, 144.500, 0);
+	addTree(269.375, 121.792, 3);
+	addTree(262.750, 102.167, 0);
+	addTree(268.531, 93.958, 3);
+	addTree(250.219, 84.167, 0);
+	addTree(233.094, 90.458, 3);
+	addTree(211.656, 108.292, 0);
+	addTree(217.000, 102.333, 3);
+	addTree(221.719, 68.375, 0);
+	addTree(238.969, 73.958, 3);
+	addTree(194.344, 71.458, 0);
+	addTree(178.094, 68.667, 3);
+	addTree(187.406, 80.750, 0);
+	addTree(200.063, 95.250, 3);
+	addTree(159.781, 111.333, 0);
+	addTree(120.906, 74.583, 3, true);
+	addTree(81.188, 81.125, 0);
+	addTree(88.188, 74.083, 3);
+	addTree(76.063, 55.583, 0);
+	addTree(59.500, 29.750, 3);
+	addTree(81.406, 11.417, 0);
+	addTree(94.750, 2.667, 3);
+	addTree(49.188, 22.667, 0);
+	addTree(48.594, 55.625, 3);
+	addTree(20.688, 50.792, 0);
+	addTree(10.281, 60.875, 3);
+	addTree(0.313, 70.958, 0);
+	addTree(25.156, 78.292, 3);
+	addTree(4.000, 2.208, 0);
+	addTree(0.875, 19.000, 3);
+	addTree(2.656, 51.417, 0);
+	addTree(34.750, 42.375, 3, true);
+	addTree(39.813, 80.708, 0);
+	addTree(63.469, 87.375, 3);
+	addTree(51.844, 99.500, 0);
+	addTree(39.375, 117.792, 3);
+	addTree(50.344, 135.542, 0);
+	addTree(48.344, 160.667, 3);
+	addTree(70.344, 145.083, 0);
+	addTree(94.156, 133.875, 3);
+	addTree(125.813, 168.875, 3);
+	addTree(90.500, 231.250, 0);
+	addTree(52.938, 221.417, 3);
+	addTree(44.344, 240.667, 0);
+	addTree(19.031, 228.667, 3);
+	addTree(1.125, 225.083, 0);
+	addTree(1.906, 236.167, 3);
+	addTree(3.906, 254.167, 0);
+	addTree(25.125, 267.625, 3);
+	addTree(27.031, 261.125, 0);
+	addTree(7.688, 277.333, 3);
+	addTree(25.844, 282.708, 0);
+	addTree(1.750, 284.917, 3);
+	addTree(119.844, 186.708, 0);
+	addTree(214.719, 137.417, 3);
+	addTree(251.406, 170.208, 0);
+	addTree(275.094, 187.000, 3);
+	addTree(285.719, 208.625, 0);
+	addTree(228.250, 206.625, 3);
+	addTree(190.750, 177.000, 0);
+	addTree(178.781, 198.875, 3);
+	addTree(155.500, 35.167, 3, true);
+	addTree(163.375, 49.500, 0);
+	addTree(118.688, 43.292, 3);
+	addTree(112.375, 54.125, 0);
+	addTree(213.750, 45.292, 3);
+	addTree(196.094, 30.792, 0);
+	addTree(211.313, 3.708, 0);
+	addTree(247.938, 3.792, 3, true);
+	addEntities(entities.tree5(244.313, 30.625, 0));
+	addEntities(entities.tree5(267.844, 35.500, 0));
+	addEntities(entities.tree5(284.313, 29.333, 0));
+	addEntities(entities.tree5(286.250, 2.875, 0));
+	addEntities(entities.tree5(299.094, 1.167, 0));
+	addEntities(entities.tree5(328.188, 4.542, 0));
+	addEntities(entities.tree5(332.250, 13.125, 0));
+	addEntities(entities.tree5(330.250, 37.708, 0));
+	addEntities(entities.tree5(328.469, 49.542, 0));
+	addEntities(entities.tree5(350.750, 58.208, 0));
+	addEntities(entities.tree5(336.625, 59.417, 0));
+	addEntities(entities.tree5(349.188, 68.042, 0));
+	addEntities(entities.tree5(330.281, 82.167, 0));
+	addEntities(entities.tree5(328.594, 70.000, 0));
+	addEntities(entities.tree5(330.031, 103.042, 0));
+	addEntities(entities.tree5(328.156, 123.708, 0));
+	addEntities(entities.tree5(327.906, 156.875, 0));
+	addEntities(entities.tree5(330.406, 174.250, 0));
+	addEntities(entities.tree5(328.094, 196.667, 0));
+	addEntities(entities.tree5(336.625, 231.833, 0));
+	addEntities(entities.tree5(345.156, 251.625, 0));
+	addEntities(entities.tree5(351.375, 243.250, 0));
+	addEntities(entities.tree5(333.156, 242.958, 0));
+	addEntities(entities.tree5(346.531, 245.792, 0));
+	addEntities(entities.tree5(328.781, 267.917, 0));
+	addEntities(entities.tree5(330.156, 253.792, 0));
+	addEntities(entities.tree5(328.313, 247.542, 0));
+	addEntities(entities.tree5(313.031, 244.958, 0));
+	addEntities(entities.tree5(299.625, 248.208, 0));
+	addEntities(entities.tree5(300.875, 267.375, 0));
+	addEntities(entities.tree5(308.031, 278.833, 0));
+	addEntities(entities.tree5(299.250, 280.542, 0));
+	addEntities(entities.tree5(300.781, 286.958, 0));
+	addEntities(entities.tree5(282.813, 276.417, 0));
+	addEntities(entities.tree5(242.813, 277.333, 0));
+	addEntities(entities.tree5(204.656, 278.125, 0));
+	addEntities(entities.tree5(189.688, 266.667, 0));
+	addEntities(entities.tree5(167.656, 267.167, 0));
+	addEntities(entities.tree5(150.563, 282.000, 0));
+	addEntities(entities.tree5(143.156, 278.000, 0));
+	addEntities(entities.tree5(145.563, 283.542, 0));
+	addEntities(entities.tree5(159.500, 276.625, 0));
+	addEntities(entities.tree5(138.219, 267.833, 0));
+	addEntities(entities.tree5(128.281, 276.042, 0));
+	addEntities(entities.tree5(120.813, 277.500, 0));
+	addEntities(entities.tree5(109.406, 276.333, 0));
+	addEntities(entities.tree5(112.531, 285.542, 0));
+	addEntities(entities.tree5(96.156, 277.375, 0));
+	addEntities(entities.tree5(85.844, 279.542, 0));
+	addEntities(entities.tree5(76.188, 285.458, 0));
+	addEntities(entities.tree5(63.656, 276.250, 0));
+	addEntities(entities.tree5(61.688, 278.292, 0));
+	addEntities(entities.tree5(44.125, 286.875, 0));
+	addEntities(entities.tree5(45.406, 265.292, 0));
+	addEntities(entities.tree5(53.344, 260.958, 0));
+	addEntities(entities.tree5(57.781, 244.958, 0));
+	addEntities(entities.tree5(54.438, 224.125, 0));
+	addEntities(entities.tree5(41.844, 214.333, 0));
+	addEntities(entities.tree5(43.438, 201.875, 0));
+	addEntities(entities.tree5(22.031, 230.292, 0));
+	addEntities(entities.tree5(25.906, 255.292, 0));
+	addEntities(entities.tree5(21.375, 266.125, 0));
+	addEntities(entities.tree5(1.250, 264.292, 0));
+	addEntities(entities.tree5(5.094, 262.042, 0));
+	addEntities(entities.tree5(17.875, 257.292, 0));
+	addEntities(entities.tree5(24.813, 276.875, 0));
+	addEntities(entities.tree5(1.125, 276.792, 0));
+	addEntities(entities.tree5(18.813, 278.375, 0));
+	addEntities(entities.tree5(4.313, 283.750, 0));
+	addEntities(entities.tree5(26.969, 286.583, 0));
+	addEntities(entities.tree5(9.688, 287.292, 0));
+	addEntities(entities.tree5(23.313, 246.917, 0));
+	addEntities(entities.tree5(6.625, 245.542, 0));
+	addEntities(entities.tree5(0.469, 228.292, 0));
+	addEntities(entities.tree5(15.594, 231.208, 0));
+	addEntities(entities.tree5(0.938, 250.625, 0));
+	addEntities(entities.tree5(21.063, 120.000, 0));
+	addEntities(entities.tree5(13.250, 114.000, 0));
+	addEntities(entities.tree5(0.500, 121.625, 0));
+	addEntities(entities.tree5(6.844, 111.917, 0));
+	addEntities(entities.tree5(15.656, 126.333, 0));
+	addEntities(entities.tree5(23.094, 133.083, 0));
+	addEntities(entities.tree5(20.969, 145.542, 0));
+	addEntities(entities.tree5(12.125, 153.000, 0));
+	addEntities(entities.tree5(7.094, 145.542, 0));
+	addEntities(entities.tree5(16.281, 137.667, 0));
+	addEntities(entities.tree5(2.875, 133.458, 0));
+	addEntities(entities.tree5(0.281, 142.375, 0));
+	addEntities(entities.tree5(37.313, 119.292, 0));
+	addEntities(entities.tree5(33.906, 104.000, 0));
+	addEntities(entities.tree5(61.625, 100.667, 0));
+	addEntities(entities.tree5(76.969, 105.083, 0));
+	addEntities(entities.tree5(95.406, 110.083, 0));
+	addEntities(entities.tree5(102.063, 122.042, 0));
+	addEntities(entities.tree5(124.219, 120.750, 0));
+	addEntities(entities.tree5(148.688, 131.833, 0));
+	addEntities(entities.tree5(161.250, 117.500, 0));
+	addEntities(entities.tree5(192.594, 126.208, 0));
+	addEntities(entities.tree5(179.469, 135.292, 0));
+	addEntities(entities.tree5(166.438, 150.375, 0));
+	addEntities(entities.tree5(179.656, 160.583, 0));
+	addEntities(entities.tree5(184.406, 178.500, 0));
+	addEntities(entities.tree5(154.281, 187.708, 0));
+	addEntities(entities.tree5(175.000, 201.667, 0));
+	addEntities(entities.tree5(181.531, 217.750, 0));
+	addEntities(entities.tree5(211.406, 226.625, 0));
+	addEntities(entities.tree5(197.438, 231.583, 0));
+	addEntities(entities.tree5(188.688, 225.917, 0));
+	addEntities(entities.tree5(159.594, 232.125, 0));
+	addEntities(entities.tree5(133.688, 227.333, 0));
+	addEntities(entities.tree5(112.750, 209.125, 0));
+	addEntities(entities.tree5(87.438, 187.417, 0));
+	addEntities(entities.tree5(104.250, 173.583, 0));
+	addEntities(entities.tree5(87.313, 147.458, 0));
+	addEntities(entities.tree5(72.813, 134.625, 0));
+	addEntities(entities.tree5(57.625, 118.458, 0));
+	addEntities(entities.tree5(69.688, 113.000, 0));
+	addEntities(entities.tree5(89.031, 122.917, 0));
+	addEntities(entities.tree5(120.656, 131.667, 0));
+	addEntities(entities.tree5(137.188, 114.000, 0));
+	addEntities(entities.tree5(150.125, 104.875, 0));
+	addEntities(entities.tree5(132.594, 93.375, 0));
+	addEntities(entities.tree5(122.625, 86.792, 0));
+	addEntities(entities.tree5(91.688, 81.500, 0));
+	addEntities(entities.tree5(85.438, 72.208, 0));
+	addEntities(entities.tree5(72.125, 83.792, 0));
+	addEntities(entities.tree5(71.156, 89.833, 0));
+	addEntities(entities.tree5(45.875, 73.875, 0));
+	addEntities(entities.tree5(55.000, 61.625, 0));
+	addEntities(entities.tree5(38.281, 49.500, 0));
+	addEntities(entities.tree5(32.469, 41.958, 0));
+	addEntities(entities.tree5(6.500, 52.542, 0));
+	addEntities(entities.tree5(6.688, 67.875, 0));
+	addEntities(entities.tree5(1.219, 73.083, 0));
+	addEntities(entities.tree5(3.625, 76.083, 0));
+	addEntities(entities.tree5(20.438, 77.958, 0));
+	addEntities(entities.tree5(29.031, 63.167, 0));
+	addEntities(entities.tree5(18.4, 58.958, 0));
+	addEntities(entities.tree5(36.469, 66.958, 0));
+	addEntities(entities.tree5(25.781, 49.792, 0));
+	addEntities(entities.tree5(13.594, 44.667, 0));
+	addEntities(entities.tree5(4.281, 23.125, 0));
+	addEntities(entities.tree5(5.156, 6.417, 0));
+	addEntities(entities.tree5(1.688, 34.500, 0));
+	addEntities(entities.tree5(57.563, 43.625, 0));
+	addEntities(entities.tree5(68.188, 23.750, 0));
+	addEntities(entities.tree5(85.250, 7.250, 0));
+	addEntities(entities.tree5(92.688, 8.125, 0));
+	addEntities(entities.tree5(82.438, 17.750, 0));
+	addEntities(entities.tree5(78.969, 26.958, 0));
+	addEntities(entities.tree5(67.500, 45.792, 0));
+	addEntities(entities.tree5(84.875, 54.792, 0));
+	addEntities(entities.tree5(92.563, 60.375, 0));
+	addEntities(entities.tree5(93.281, 38.000, 0));
+	addEntities(entities.tree5(103.656, 44.375, 0));
+	addEntities(entities.tree5(98.156, 14.250, 0));
+	addEntities(entities.tree5(110.188, 6.583, 0));
+	addEntities(entities.tree5(115.469, 19.708, 0));
+	addEntities(entities.tree5(138.313, 20.000, 0));
+	addEntities(entities.tree5(141.438, 8.667, 0));
+	addEntities(entities.tree5(165.156, 11.917, 0));
+	addEntities(entities.tree5(170.844, 3.333, 0));
+	addEntities(entities.tree5(166.594, 2.500, 0));
+	addEntities(entities.tree5(180.688, 15.292, 0));
+	addEntities(entities.tree5(203.063, 5.000, 0));
+	addEntities(entities.tree5(188.969, 19.625, 0));
+	addEntities(entities.tree5(183.688, 32.083, 0));
+	addEntities(entities.tree5(179.469, 39.833, 0));
+	addEntities(entities.tree5(167.188, 30.958, 0));
+	addEntities(entities.tree5(188.500, 54.417, 0));
+	addEntities(entities.tree5(208.625, 58.042, 0));
+	addEntities(entities.tree5(224.313, 67.917, 0));
+	addEntities(entities.tree5(241.656, 94.500, 0));
+	addEntities(entities.tree5(240.125, 83.875, 0));
+	addEntities(entities.tree5(250.656, 88.458, 0));
+	addEntities(entities.tree5(270.219, 95.708, 0));
+	addEntities(entities.tree5(263.938, 123.417, 0));
+	addEntities(entities.tree5(245.969, 126.750, 0));
+	addEntities(entities.tree5(236.469, 135.542, 0));
+	addEntities(entities.tree5(249.969, 151.500, 0));
+	addEntities(entities.tree5(259.719, 145.375, 0));
+	addEntities(entities.tree5(269.719, 146.167, 0));
+	addEntities(entities.tree5(273.375, 133.000, 0));
+	addEntities(entities.tree5(271.563, 113.417, 0));
+	addEntities(entities.tree5(273.031, 103.833, 0));
+	addEntities(entities.tree5(254.594, 97.625, 0));
+	addEntities(entities.tree5(246.969, 101.083, 0));
+	addEntities(entities.tree5(225.094, 105.167, 0));
+	addEntities(entities.tree5(230.313, 93.792, 0));
+	addEntities(entities.tree5(219.875, 98.708, 0));
+	addEntities(entities.tree5(211.313, 95.250, 0));
+	addEntities(entities.tree5(215.844, 107.708, 0));
+	addEntities(entities.tree5(211.125, 119.917, 0));
+	addEntities(entities.tree5(216.750, 128.500, 0));
+	addEntities(entities.tree5(217.000, 145.375, 0));
+	addEntities(entities.tree5(225.219, 134.083, 0));
+	addEntities(entities.tree5(228.813, 150.583, 0));
+	addEntities(entities.tree5(238.031, 148.333, 0));
+	addEntities(entities.tree5(253.000, 135.292, 0));
+	addEntities(entities.tree5(261.094, 148.125, 0));
+	addEntities(entities.tree5(244.094, 117.750, 0));
+	addEntities(entities.tree5(237.125, 100.167, 0));
+	addEntities(entities.tree5(242.719, 71.208, 0));
+	addEntities(entities.tree5(226.563, 79.458, 0));
+	addEntities(entities.tree5(190.344, 83.542, 0));
+	addEntities(entities.tree5(189.781, 100.750, 0));
+	addEntities(entities.tree5(175.594, 106.542, 0));
+	addEntities(entities.tree5(156.844, 81.833, 0));
+	addEntities(entities.tree5(150.313, 69.833, 0));
+	addEntities(entities.tree5(138.188, 56.833, 0));
+	addEntities(entities.tree5(124.344, 50.958, 0));
+	addEntities(entities.tree5(131.844, 30.625, 0));
+	addEntities(entities.tree5(149.438, 41.042, 0));
+	addEntities(entities.tree5(168.750, 45.500, 0));
+	addEntities(entities.tree5(202.594, 45.458, 0));
+	addEntities(entities.tree5(215.219, 19.167, 0));
+	addEntities(entities.tree5(230.031, 4.292, 0));
+	addEntities(entities.tree5(252.781, 9.875, 0));
+	addEntities(entities.tree5(249.313, 14.625, 0));
+	addEntities(entities.tree5(269.188, 3.958, 0));
+	addEntities(entities.tree5(278.656, 13.875, 0));
+	addEntities(entities.tree5(284.469, 57.208, 0));
+	addEntities(entities.tree5(268.250, 57.958, 0));
+	addEntities(entities.tree5(253.531, 54.000, 0));
+	addEntities(entities.tree5(234.406, 55.625, 0));
+	addEntities(entities.tree5(209.281, 68.708, 0));
+	addEntities(entities.tree5(312.625, 7.083, 0));
+	addEntities(entities.tree5(300.969, 10.417, 0));
+	addEntities(entities.tree5(308.156, 14.375, 0));
+	addEntities(entities.tree5(310.281, 16.917, 0));
+	addEntities(entities.tree5(314.125, 25.458, 0));
+	addEntities(entities.tree5(300.719, 29.708, 0));
+	addEntities(entities.tree5(314.219, 42.625, 0));
+	addEntities(entities.tree5(314.000, 57.625, 0));
+	addEntities(entities.tree5(303.156, 53.083, 0));
+	addEntities(entities.tree5(299.344, 55.708, 0));
+	addEntities(entities.tree5(309.938, 68.500, 0));
+	addEntities(entities.tree5(314.875, 73.583, 0));
+	addEntities(entities.tree5(299.156, 79.083, 0));
+	addEntities(entities.tree5(302.875, 72.875, 0));
+	addEntities(entities.tree5(311.094, 83.208, 0));
+	addEntities(entities.tree5(303.344, 93.167, 0));
+	addEntities(entities.tree5(314.906, 106.417, 0));
+	addEntities(entities.tree5(303.188, 112.625, 0));
+	addEntities(entities.tree5(314.656, 128.125, 0));
+	addEntities(entities.tree5(299.188, 134.458, 0));
+	addEntities(entities.tree5(308.281, 147.583, 0));
+	addEntities(entities.tree5(299.250, 162.167, 0));
+	addEntities(entities.tree5(315.000, 164.333, 0));
+	addEntities(entities.tree5(305.469, 175.250, 0));
+	addEntities(entities.tree5(299.313, 182.708, 0));
+	addEntities(entities.tree5(314.031, 202.375, 0));
+	addEntities(entities.tree5(299.406, 206.125, 0));
+	addEntities(entities.tree5(310.781, 231.708, 0));
+	addEntities(entities.tree5(299.250, 227.750, 0));
+	addEntities(entities.tree5(314.969, 218.500, 0));
+	addEntities(entities.tree5(328.344, 228.083, 0));
+	addEntities(entities.tree5(351.063, 230.208, 0));
+	addEntities(entities.tree5(310.000, 255.792, 0));
+	addEntities(entities.tree5(314.938, 264.458, 0));
+	addEntities(entities.tree5(314.906, 283.042, 0));
+	addEntities(entities.tree5(329.813, 280.292, 0));
+	addEntities(entities.tree5(346.406, 278.125, 0));
+	addEntities(entities.tree5(350.688, 267.917, 0));
+	addEntities(entities.tree5(348.688, 259.958, 0));
+	addEntities(entities.tree5(280.250, 258.417, 0));
+	addEntities(entities.tree5(286.219, 252.625, 0));
+	addEntities(entities.tree5(271.719, 244.458, 0));
+	addEntities(entities.tree5(272.094, 228.750, 0));
+	addEntities(entities.tree5(261.531, 252.125, 0));
+	addEntities(entities.tree5(254.344, 263.750, 0));
+	addEntities(entities.tree5(240.594, 255.333, 0));
+	addEntities(entities.tree5(230.813, 264.375, 0));
+	addEntities(entities.tree5(220.719, 251.292, 0));
+	addEntities(entities.tree5(206.750, 244.625, 0));
+	addEntities(entities.tree5(211.875, 257.458, 0));
+	addEntities(entities.tree5(178.031, 245.583, 0));
+	addEntities(entities.tree5(159.031, 252.417, 0));
+	addEntities(entities.tree5(141.969, 246.583, 0));
+	addEntities(entities.tree5(133.188, 254.125, 0));
+	addEntities(entities.tree5(125.688, 266.167, 0));
+	addEntities(entities.tree5(109.875, 262.708, 0));
+	addEntities(entities.tree5(93.188, 244.417, 0));
+	addEntities(entities.tree5(73.625, 244.375, 0));
+	addEntities(entities.tree5(80.375, 267.167, 0));
+	addEntities(entities.tree5(74.375, 227.708, 0));
+	addEntities(entities.tree5(87.344, 217.583, 0));
+	addEntities(entities.tree5(100.969, 229.333, 0));
+	addEntities(entities.tree5(138.375, 201.708, 0));
+	addEntities(entities.tree5(128.781, 178.583, 0));
+	addEntities(entities.tree5(144.469, 164.375, 0));
+	addEntities(entities.tree5(203.500, 197.458, 0));
+	addEntities(entities.tree5(195.156, 190.292, 0));
+	addEntities(entities.tree5(188.844, 199.042, 0));
+	addEntities(entities.tree5(201.906, 218.292, 0));
+	addEntities(entities.tree5(229.531, 208.208, 0));
+	addEntities(entities.tree5(247.250, 213.042, 0));
+	addEntities(entities.tree5(256.875, 227.417, 0));
+	addEntities(entities.tree5(282.719, 205.250, 0));
+	addEntities(entities.tree5(272.969, 193.500, 0));
+	addEntities(entities.tree5(255.750, 155.208, 0));
+	addEntities(entities.tree5(246.656, 169.458, 0));
+	addEntities(entities.tree5(249.750, 184.417, 0));
+	addEntities(entities.tree5(269.813, 183.042, 0));
+	addEntities(entities.tree5(256.750, 189.958, 0));
+	addEntities(entities.tree5(285.656, 163.667, 0));
+	addEntities(entities.tree5(280.938, 143.458, 0));
+	addEntities(entities.tree5(286.000, 126.542, 0));
+	addEntities(entities.tree5(285.844, 91.458, 0));
+	addEntities(entities.tree5(259.188, 91.083, 0));
+	addEntities(entities.tree5(281.156, 68.208, 0));
+	addEntities(entities.tree5(265.469, 69.917, 0));
+	addEntities(entities.tree5(176.875, 54.125, 0));
+	addEntities(entities.tree5(166.906, 59.750, 0));
+	addEntities(entities.tree5(157.844, 48.958, 0));
+	addEntities(entities.tree5(131.875, 68.250, 0));
+	addEntities(entities.tree5(122.656, 69.208, 0));
+	addEntities(entities.tree5(115.000, 78.375, 0));
+	addEntities(entities.tree5(114.031, 92.167, 0));
+	addEntities(entities.tree5(112.063, 101.000, 0));
+	addEntities(entities.tree5(106.906, 104.333, 0));
+	addEntities(entities.tree5(128.094, 104.875, 0));
+	addEntities(entities.tree5(94.969, 92.333, 0));
+	addEntities(entities.tree5(74.406, 64.792, 0));
+	addEntities(entities.tree5(64.250, 71.250, 0));
+	addEntities(entities.tree5(70.313, 61.917, 0));
+	addEntities(entities.tree5(76.094, 41.000, 0));
+	addEntities(entities.tree5(90.250, 21.000, 0));
+	addEntities(entities.tree5(78.500, 2.667, 0));
+	addEntities(entities.tree5(71.969, 10.542, 0));
+	addEntities(entities.tree5(51.844, 36.125, 0));
+	addEntities(entities.tree5(35.969, 53.667, 0));
+	addEntities(entities.tree5(4.500, 43.625, 0));
+	addEntities(entities.tree5(3.344, 59.583, 0));
+	addEntities(entities.tree5(34.344, 85.417, 0));
+	addEntities(entities.tree5(47.281, 75.292, 0));
+	addEntities(entities.tree5(48.188, 111.542, 0));
+	addEntities(entities.tree5(114.656, 129.167, 0));
+	addEntities(entities.tree5(106.969, 149.792, 0));
+	addEntities(entities.tree5(169.250, 90.500, 0));
+	addEntities(entities.tree5(193.500, 60.000, 0));
+	addEntities(entities.tree5(207.563, 27.042, 0));
+	addEntities(entities.tree5(143.906, 17.083, 0));
+	addEntities(entities.tree5(128.875, 11.542, 0));
+	addEntities(entities.tree5(134.500, 2.833, 0));
+	addEntities(entities.tree5(119.219, 2.542, 0));
+	addEntities(entities.tree5(58.469, 76.208, 0));
+	addEntities(entities.tree5(85.250, 89.375, 0));
+	addEntities(entities.tree5(80.531, 129.667, 0));
+	addEntities(entities.tree5(80.813, 154.625, 0));
+	addEntities(entities.tree5(80.406, 177.792, 0));
+	addEntities(entities.tree5(88.844, 186.125, 0));
+	addEntities(entities.tree5(99.625, 197.750, 0));
+	addEntities(entities.tree5(114.406, 210.958, 0));
+	addEntities(entities.tree5(79.719, 209.708, 0));
+	addEntities(entities.tree5(62.531, 219.542, 0));
+	addEntities(entities.tree5(44.438, 252.500, 0));
+	addEntities(entities.tree5(60.281, 268.708, 0));
+	addEntities(entities.tree5(50.813, 278.708, 0));
+	addEntities(entities.tree4(173.938, 58.292, 0));
+	addEntities(entities.tree4(159.000, 66.708, 0));
+	addEntities(entities.tree4(130.688, 67.333, 0));
+	addEntities(entities.tree4(114.000, 85.875, 0));
+	addEntities(entities.tree4(108.844, 93.833, 0));
+	addEntities(entities.tree4(110.906, 99.750, 0));
+	addEntities(entities.tree4(117.938, 103.833, 0));
+	addEntities(entities.tree4(117.906, 119.625, 0));
+	addEntities(entities.tree4(103.219, 123.625, 0));
+	addEntities(entities.tree4(94.781, 112.500, 0));
+	addEntities(entities.tree4(73.719, 103.958, 0));
+	addEntities(entities.tree4(77.969, 107.125, 0));
+	addEntities(entities.tree4(84.094, 105.792, 0));
+	addEntities(entities.tree4(50.906, 101.333, 0));
+	addEntities(entities.tree4(35.313, 105.333, 0));
+	addEntities(entities.tree4(29.969, 112.042, 0));
+	addEntities(entities.tree4(43.906, 122.750, 0));
+	addEntities(entities.tree4(22.031, 122.958, 0));
+	addEntities(entities.tree4(15.125, 115.708, 0));
+	addEntities(entities.tree4(4.75, 113.083, 0));
+	addEntities(entities.tree4(0.406, 110.667, 0));
+	addEntities(entities.tree4(2.031, 119.375, 0));
+	addEntities(entities.tree4(17.063, 124.250, 0));
+	addEntities(entities.tree4(13.250, 118.708, 0));
+	addEntities(entities.tree4(3.406, 125.333, 0));
+	addEntities(entities.tree4(1.188, 134.833, 0));
+	addEntities(entities.tree4(24.906, 143.750, 0));
+	addEntities(entities.tree4(16.281, 153.917, 0));
+	addEntities(entities.tree4(2.500, 148.500, 0));
+	addEntities(entities.tree4(9.938, 137.458, 0));
+	addEntities(entities.tree4(13.125, 130.292, 0));
+	addEntities(entities.tree4(39.000, 152.417, 0));
+	addEntities(entities.tree4(57.781, 155.833, 0));
+	addEntities(entities.tree4(63.875, 139.917, 0));
+	addEntities(entities.tree4(54.938, 127.917, 0));
+	addEntities(entities.tree4(48.125, 137.542, 0));
+	addEntities(entities.tree4(32.906, 129.583, 0));
+	addEntities(entities.tree4(67.688, 124.167, 0));
+	addEntities(entities.tree4(81.469, 130.833, 0));
+	addEntities(entities.tree4(80.781, 142.750, 0));
+	addEntities(entities.tree4(92.969, 139.958, 0));
+	addEntities(entities.tree4(110.969, 135.583, 0));
+	addEntities(entities.tree4(129.406, 141.750, 0));
+	addEntities(entities.tree4(144.063, 152.958, 0));
+	addEntities(entities.tree4(155.781, 146.250, 0));
+	addEntities(entities.tree4(169.531, 155.042, 0));
+	addEntities(entities.tree4(175.875, 170.625, 0));
+	addEntities(entities.tree4(180.969, 182.792, 0));
+	addEntities(entities.tree4(191.938, 194.917, 0));
+	addEntities(entities.tree4(202.875, 177.583, 0));
+	addEntities(entities.tree4(206.625, 181.458, 0));
+	addEntities(entities.tree4(227.813, 177.500, 0));
+	addEntities(entities.tree4(244.875, 182.750, 0));
+	addEntities(entities.tree4(265.000, 185.792, 0));
+	addEntities(entities.tree4(258.688, 182.667, 0));
+	addEntities(entities.tree4(286.156, 183.208, 0));
+	addEntities(entities.tree4(284.344, 166.417, 0));
+	addEntities(entities.tree4(273.594, 148.625, 0));
+	addEntities(entities.tree4(267.219, 142.167, 0));
+	addEntities(entities.tree4(256.000, 148.958, 0));
+	addEntities(entities.tree4(249.094, 148.958, 0));
+	addEntities(entities.tree4(243.250, 141.792, 0));
+	addEntities(entities.tree4(250.781, 139.833, 0));
+	addEntities(entities.tree4(234.563, 146.667, 0));
+	addEntities(entities.tree4(239.438, 151.750, 0));
+	addEntities(entities.tree4(227.188, 135.833, 0));
+	addEntities(entities.tree4(217.844, 130.000, 0));
+	addEntities(entities.tree4(212.563, 124.333, 0));
+	addEntities(entities.tree4(210.844, 129.542, 0));
+	addEntities(entities.tree4(212.500, 134.542, 0));
+	addEntities(entities.tree4(212.938, 110.208, 0));
+	addEntities(entities.tree4(216.031, 94.333, 0));
+	addEntities(entities.tree4(210.844, 99.167, 0));
+	addEntities(entities.tree4(220.375, 89.792, 0));
+	addEntities(entities.tree4(238.313, 89.625, 0));
+	addEntities(entities.tree4(232.938, 93.708, 0));
+	addEntities(entities.tree4(228.531, 89.458, 0));
+	addEntities(entities.tree4(230.938, 101.500, 0));
+	addEntities(entities.tree4(224.031, 108.625, 0));
+	addEntities(entities.tree4(245.094, 101.708, 0));
+	addEntities(entities.tree4(243.156, 85.042, 0));
+	addEntities(entities.tree4(252.344, 93.458, 0));
+	addEntities(entities.tree4(256.813, 83.708, 0));
+	addEntities(entities.tree4(265.438, 95.000, 0));
+	addEntities(entities.tree4(273.094, 93.667, 0));
+	addEntities(entities.tree4(265.938, 104.458, 0));
+	addEntities(entities.tree4(272.813, 114.750, 0));
+	addEntities(entities.tree4(269.000, 123.625, 0));
+	addEntities(entities.tree4(269.719, 131.917, 0));
+	addEntities(entities.tree4(254.156, 128.792, 0));
+	addEntities(entities.tree4(245.469, 120.167, 0));
+	addEntities(entities.tree4(239.813, 123.833, 0));
+	addEntities(entities.tree4(242.813, 128.125, 0));
+	addEntities(entities.tree4(264.375, 147.000, 0));
+	addEntities(entities.tree4(260.438, 152.042, 0));
+	addEntities(entities.tree4(250.125, 108.792, 0));
+	addEntities(entities.tree4(250.156, 67.708, 0));
+	addEntities(entities.tree4(249.281, 59.792, 0));
+	addEntities(entities.tree4(263.063, 37.667, 0));
+	addEntities(entities.tree4(259.625, 30.167, 0));
+	addEntities(entities.tree4(231.938, 26.958, 0));
+	addEntities(entities.tree4(228.000, 5.292, 0));
+	addEntities(entities.tree4(239.281, 1.458, 0));
+	addEntities(entities.tree4(236.750, 12.125, 0));
+	addEntities(entities.tree4(208.906, 1.750, 0));
+	addEntities(entities.tree4(201.000, 1.292, 0));
+	addEntities(entities.tree4(189.719, 11.708, 0));
+	addEntities(entities.tree4(196.750, 0.417, 0));
+	addEntities(entities.tree4(178.563, 8.667, 0));
+	addEntities(entities.tree4(182.531, 10.250, 0));
+	addEntities(entities.tree4(166.563, 8.792, 0));
+	addEntities(entities.tree4(169.563, 4.250, 0));
+	addEntities(entities.tree4(149.000, 13.000, 0));
+	addEntities(entities.tree4(142.250, 12.958, 0));
+	addEntities(entities.tree4(148.281, 1.833, 0));
+	addEntities(entities.tree4(143.250, 1.333, 0));
+	addEntities(entities.tree4(127.563, 20.792, 0));
+	addEntities(entities.tree4(107.594, 13.708, 0));
+	addEntities(entities.tree4(106.500, 2.500, 0));
+	addEntities(entities.tree4(100.125, 4.292, 0));
+	addEntities(entities.tree4(92.063, 1.792, 0));
+	addEntities(entities.tree4(86.156, 5.875, 0));
+	addEntities(entities.tree4(69.500, 1.750, 0));
+	addEntities(entities.tree4(80.219, 1.500, 0));
+	addEntities(entities.tree4(73.469, 11.708, 0));
+	addEntities(entities.tree4(80.688, 13.167, 0));
+	addEntities(entities.tree4(80.219, 25.417, 0));
+	addEntities(entities.tree4(62.781, 21.833, 0));
+	addEntities(entities.tree4(58.500, 33.292, 0));
+	addEntities(entities.tree4(48.125, 27.458, 0));
+	addEntities(entities.tree4(55.688, 44.750, 0));
+	addEntities(entities.tree4(49.813, 40.958, 0));
+	addEntities(entities.tree4(51.813, 51.917, 0));
+	addEntities(entities.tree4(39.125, 55.500, 0));
+	addEntities(entities.tree4(26.375, 52.458, 0));
+	addEntities(entities.tree4(18.813, 44.875, 0));
+	addEntities(entities.tree4(11.125, 48.000, 0));
+	addEntities(entities.tree4(9.719, 52.625, 0));
+	addEntities(entities.tree4(7.375, 59.708, 0));
+	addEntities(entities.tree4(4.313, 65.542, 0));
+	addEntities(entities.tree4(20.063, 55.208, 0));
+	addEntities(entities.tree4(7.094, 68.917, 0));
+	addEntities(entities.tree4(6.938, 75.292, 0));
+	addEntities(entities.tree4(8.313, 77.708, 0));
+	addEntities(entities.tree4(15.875, 75.458, 0));
+	addEntities(entities.tree4(31.031, 80.708, 0));
+	addEntities(entities.tree4(40.906, 87.417, 0));
+	addEntities(entities.tree4(45.938, 98.792, 0));
+	addEntities(entities.tree4(110.313, 160.958, 0));
+	addEntities(entities.tree4(102.969, 175.167, 0));
+	addEntities(entities.tree4(90.781, 188.583, 0));
+	addEntities(entities.tree4(97.438, 199.000, 0));
+	addEntities(entities.tree4(80.813, 213.417, 0));
+	addEntities(entities.tree4(78.031, 231.500, 0));
+	addEntities(entities.tree4(74.656, 217.417, 0));
+	addEntities(entities.tree4(58.188, 227.333, 0));
+	addEntities(entities.tree4(42.344, 231.458, 0));
+	addEntities(entities.tree4(53.500, 236.625, 0));
+	addEntities(entities.tree4(45.781, 249.375, 0));
+	addEntities(entities.tree4(60.813, 243.625, 0));
+	addEntities(entities.tree4(44.344, 267.583, 0));
+	addEntities(entities.tree4(46.938, 276.500, 0));
+	addEntities(entities.tree4(27.406, 263.208, 0));
+	addEntities(entities.tree4(20.000, 267.167, 0));
+	addEntities(entities.tree4(6.219, 263.500, 0));
+	addEntities(entities.tree4(6.250, 279.208, 0));
+	addEntities(entities.tree4(20.250, 276.458, 0));
+	addEntities(entities.tree4(21.875, 286.292, 0));
+	addEntities(entities.tree4(13.406, 275.875, 0));
+	addEntities(entities.tree4(5.031, 285.042, 0));
+	addEntities(entities.tree4(2.344, 275.708, 0));
+	addEntities(entities.tree4(5.531, 255.333, 0));
+	addEntities(entities.tree4(19.000, 245.875, 0));
+	addEntities(entities.tree4(5.750, 224.833, 0));
+	addEntities(entities.tree4(8.063, 228.417, 0));
+	addEntities(entities.tree4(11.969, 225.750, 0));
+	addEntities(entities.tree4(2.281, 231.208, 0));
+	addEntities(entities.tree4(1.969, 248.583, 0));
+	addEntities(entities.tree4(0.813, 237.792, 0));
+	addEntities(entities.tree4(15.125, 251.708, 0));
+	addEntities(entities.tree4(1.656, 268.708, 0));
+	addEntities(entities.tree4(11.406, 265.833, 0));
+	addEntities(entities.tree4(18.813, 258.208, 0));
+	addEntities(entities.tree4(22.813, 231.667, 0));
+	addEntities(entities.tree4(22.125, 241.292, 0));
+	addEntities(entities.tree4(40.969, 215.208, 0));
+	addEntities(entities.tree4(36.250, 201.833, 0));
+	addEntities(entities.tree4(41.188, 204.792, 0));
+	addEntities(entities.tree4(46.688, 216.125, 0));
+	addEntities(entities.tree4(56.625, 257.458, 0));
+	addEntities(entities.tree4(57.844, 281.500, 0));
+	addEntities(entities.tree4(52.781, 285.042, 0));
+	addEntities(entities.tree4(67.656, 276.167, 0));
+	addEntities(entities.tree4(78.313, 278.417, 0));
+	addEntities(entities.tree4(90.438, 286.125, 0));
+	addEntities(entities.tree4(97.125, 278.167, 0));
+	addEntities(entities.tree4(108.000, 280.250, 0));
+	addEntities(entities.tree4(121.750, 280.125, 0));
+	addEntities(entities.tree4(130.000, 286.458, 0));
+	addEntities(entities.tree4(119.375, 286.542, 0));
+	addEntities(entities.tree4(146.563, 282.125, 0));
+	addEntities(entities.tree4(157.688, 275.833, 0));
+	addEntities(entities.tree4(167.750, 283.167, 0));
+	addEntities(entities.tree4(158.063, 286.417, 0));
+	addEntities(entities.tree4(145.750, 276.042, 0));
+	addEntities(entities.tree4(140.531, 286.333, 0));
+	addEntities(entities.tree4(164.500, 268.500, 0));
+	addEntities(entities.tree4(178.406, 275.875, 0));
+	addEntities(entities.tree4(201.156, 275.833, 0));
+	addEntities(entities.tree4(215.906, 280.167, 0));
+	addEntities(entities.tree4(211.906, 286.500, 0));
+	addEntities(entities.tree4(226.844, 276.000, 0));
+	addEntities(entities.tree4(235.219, 283.208, 0));
+	addEntities(entities.tree4(244.281, 276.125, 0));
+	addEntities(entities.tree4(251.281, 283.917, 0));
+	addEntities(entities.tree4(265.500, 277.667, 0));
+	addEntities(entities.tree4(272.906, 283.167, 0));
+	addEntities(entities.tree4(285.969, 276.750, 0));
+	addEntities(entities.tree4(283.469, 267.583, 0));
+	addEntities(entities.tree4(285.031, 254.625, 0));
+	addEntities(entities.tree4(298.844, 281.708, 0));
+	addEntities(entities.tree4(309.750, 278.875, 0));
+	addEntities(entities.tree4(313.969, 285.250, 0));
+	addEntities(entities.tree4(304.719, 285.875, 0));
+	addEntities(entities.tree4(301.344, 276.208, 0));
+	addEntities(entities.tree4(303.969, 268.250, 0));
+	addEntities(entities.tree4(313.125, 267.125, 0));
+	addEntities(entities.tree4(301.906, 261.625, 0));
+	addEntities(entities.tree4(299.063, 267.917, 0));
+	addEntities(entities.tree4(328.156, 275.958, 0));
+	addEntities(entities.tree4(350.531, 276.292, 0));
+	addEntities(entities.tree4(341.156, 277.833, 0));
+	addEntities(entities.tree4(329.563, 285.958, 0));
+	addEntities(entities.tree4(344.156, 284.625, 0));
+	addEntities(entities.tree4(337.625, 285.875, 0));
+	addEntities(entities.tree4(335.281, 278.542, 0));
+	addEntities(entities.tree4(341.875, 264.417, 0));
+	addEntities(entities.tree4(329.656, 268.833, 0));
+	addEntities(entities.tree4(329.094, 249.292, 0));
+	addEntities(entities.tree4(347.500, 248.625, 0));
+	addEntities(entities.tree4(351.625, 253.875, 0));
+	addEntities(entities.tree4(339.313, 244.958, 0));
+	addEntities(entities.tree4(334.438, 253.417, 0));
+	addEntities(entities.tree4(334.063, 244.500, 0));
+	addEntities(entities.tree4(343.250, 242.667, 0));
+	addEntities(entities.tree4(349.906, 230.833, 0));
+	addEntities(entities.tree4(339.219, 232.000, 0));
+	addEntities(entities.tree4(329.500, 229.458, 0));
+	addEntities(entities.tree4(330.125, 219.542, 0));
+	addEntities(entities.tree4(328.094, 214.250, 0));
+	addEntities(entities.tree4(329.125, 198.208, 0));
+	addEntities(entities.tree4(330.094, 183.000, 0));
+	addEntities(entities.tree4(329.250, 175.417, 0));
+	addEntities(entities.tree4(330.031, 161.417, 0));
+	addEntities(entities.tree4(330.219, 144.917, 0));
+	addEntities(entities.tree4(329.000, 141.625, 0));
+	addEntities(entities.tree4(327.875, 128.208, 0));
+	addEntities(entities.tree4(329.531, 122.542, 0));
+	addEntities(entities.tree4(335.844, 110.708, 0));
+	addEntities(entities.tree4(328.563, 104.167, 0));
+	addEntities(entities.tree4(329.656, 86.792, 0));
+	addEntities(entities.tree4(327.875, 72.125, 0));
+	addEntities(entities.tree4(331.969, 67.875, 0));
+	addEntities(entities.tree4(347.000, 69.750, 0));
+	addEntities(entities.tree4(349.781, 59.417, 0));
+	addEntities(entities.tree4(337.813, 58.000, 0));
+	addEntities(entities.tree4(329.031, 57.583, 0));
+	addEntities(entities.tree4(329.406, 51.167, 0));
+	addEntities(entities.tree4(328.281, 39.292, 0));
+	addEntities(entities.tree4(330.219, 25.500, 0));
+	addEntities(entities.tree4(328.063, 21.208, 0));
+	addEntities(entities.tree4(329.188, 6.500, 0));
+	addEntities(entities.tree4(315.094, 2.292, 0));
+	addEntities(entities.tree4(300.313, 3.250, 0));
+	addEntities(entities.tree4(299.219, 11.958, 0));
+	addEntities(entities.tree4(308.781, 18.583, 0));
+	addEntities(entities.tree4(315.313, 13.250, 0));
+	addEntities(entities.tree4(298.969, 27.708, 0));
+	addEntities(entities.tree4(303.219, 22.125, 0));
+	addEntities(entities.tree4(300.906, 58.542, 0));
+	addEntities(entities.tree4(300.250, 49.833, 0));
+	addEntities(entities.tree4(310.688, 53.042, 0));
+	addEntities(entities.tree4(315.188, 47.042, 0));
+	addEntities(entities.tree4(300.688, 68.625, 0));
+	addEntities(entities.tree4(301.125, 82.458, 0));
+	addEntities(entities.tree4(308.625, 69.583, 0));
+	addEntities(entities.tree4(313.063, 68.708, 0));
+	addEntities(entities.tree4(311.844, 84.042, 0));
+	addEntities(entities.tree4(299.031, 98.000, 0));
+	addEntities(entities.tree4(313.406, 107.833, 0));
+	addEntities(entities.tree4(301.875, 113.458, 0));
+	addEntities(entities.tree4(313.313, 129.417, 0));
+	addEntities(entities.tree4(299.875, 136.292, 0));
+	addEntities(entities.tree4(304.469, 124.500, 0));
+	addEntities(entities.tree4(314.969, 145.417, 0));
+	addEntities(entities.tree4(309.531, 151.667, 0));
+	addEntities(entities.tree4(313.188, 165.417, 0));
+	addEntities(entities.tree4(300.688, 164.208, 0));
+	addEntities(entities.tree4(306.438, 176.833, 0));
+	addEntities(entities.tree4(298.844, 174.083, 0));
+	addEntities(entities.tree4(311.375, 184.250, 0));
+	addEntities(entities.tree4(315.219, 189.625, 0));
+	addEntities(entities.tree4(312.000, 200.250, 0));
+	addEntities(entities.tree4(304.969, 199.417, 0));
+	addEntities(entities.tree4(300.688, 204.458, 0));
+	addEntities(entities.tree4(308.031, 207.917, 0));
+	addEntities(entities.tree4(315.031, 208.125, 0));
+	addEntities(entities.tree4(298.875, 193.542, 0));
+	addEntities(entities.tree4(300.438, 184.792, 0));
+	addEntities(entities.tree4(300.125, 214.875, 0));
+	addEntities(entities.tree4(299.875, 229.208, 0));
+	addEntities(entities.tree4(304.688, 231.875, 0));
+	addEntities(entities.tree4(307.750, 226.375, 0));
+	addEntities(entities.tree4(298.875, 250.792, 0));
+	addEntities(entities.tree4(310.969, 243.833, 0));
+	addEntities(entities.tree4(304.781, 243.958, 0));
+	addEntities(entities.tree4(261.906, 252.542, 0));
+	addEntities(entities.tree4(273.250, 245.833, 0));
+	addEntities(entities.tree4(255.469, 264.833, 0));
+	addEntities(entities.tree4(238.188, 244.292, 0));
+	addEntities(entities.tree4(226.906, 246.458, 0));
+	addEntities(entities.tree4(212.781, 258.333, 0));
+	addEntities(entities.tree4(205.500, 245.708, 0));
+	addEntities(entities.tree4(215.375, 243.833, 0));
+	addEntities(entities.tree4(196.563, 244.167, 0));
+	addEntities(entities.tree4(201.563, 250.208, 0));
+	addEntities(entities.tree4(187.969, 268.208, 0));
+	addEntities(entities.tree4(179.531, 243.792, 0));
+	addEntities(entities.tree4(157.844, 253.333, 0));
+	addEntities(entities.tree4(150.156, 243.958, 0));
+	addEntities(entities.tree4(135.719, 256.292, 0));
+	addEntities(entities.tree4(128.344, 268.583, 0));
+	addEntities(entities.tree4(127.594, 258.250, 0));
+	addEntities(entities.tree4(108.563, 263.875, 0));
+	addEntities(entities.tree4(98.406, 266.375, 0));
+	addEntities(entities.tree4(91.500, 268.875, 0));
+	addEntities(entities.tree4(68.969, 249.417, 0));
+	addEntities(entities.tree4(111.438, 212.833, 0));
+	addEntities(entities.tree4(122.219, 188.708, 0));
+	addEntities(entities.tree4(138.438, 174.292, 0));
+	addEntities(entities.tree4(160.031, 192.542, 0));
+	addEntities(entities.tree4(147.656, 202.625, 0));
+	addEntities(entities.tree4(189.813, 219.417, 0));
+	addEntities(entities.tree4(200.938, 219.792, 0));
+	addEntities(entities.tree4(206.656, 209.250, 0));
+	addEntities(entities.tree4(152.219, 172.250, 0));
+	addEntities(entities.tree4(131.344, 156.292, 0));
+	addEntities(entities.tree4(70.844, 114.167, 0));
+	addEntities(entities.tree4(60.469, 102.333, 0));
+	addEntities(entities.tree4(31.500, 61.625, 0));
+	addEntities(entities.tree4(57.500, 55.458, 0));
+	addEntities(entities.tree4(68.781, 63.208, 0));
+	addEntities(entities.tree4(92.625, 82.958, 0));
+	addEntities(entities.tree4(95.906, 94.042, 0));
+	addEntities(entities.tree4(79.781, 156.167, 0));
+	addEntities(entities.tree4(93.438, 164.500, 0));
+	addEntities(entities.tree4(76.625, 185.833, 0));
+	addEntities(entities.tree4(87.469, 225.000, 0));
+	addEntities(entities.tree4(101.719, 231.083, 0));
+	addEntities(entities.tree4(131.844, 229.250, 0));
+	addEntities(entities.tree4(145.906, 231.542, 0));
+	addEntities(entities.tree4(159.719, 216.667, 0));
+	addEntities(entities.tree4(181.875, 231.792, 0));
+	addEntities(entities.tree4(173.656, 226.917, 0));
+	addEntities(entities.tree4(194.594, 124.583, 0));
+	addEntities(entities.tree4(183.000, 115.458, 0));
+	addEntities(entities.tree4(173.375, 104.333, 0));
+	addEntities(entities.tree4(149.188, 118.042, 0));
+	addEntities(entities.tree4(133.000, 126.417, 0));
+	addEntities(entities.tree4(131.813, 115.958, 0));
+	addEntities(entities.tree4(146.094, 109.167, 0));
+	addEntities(entities.tree4(138.750, 101.667, 0));
+	addEntities(entities.tree4(124.469, 87.708, 0));
+	addEntities(entities.tree4(119.844, 92.667, 0));
+	addEntities(entities.tree4(111.219, 57.250, 0));
+	addEntities(entities.tree4(94.063, 61.917, 0));
+	addEntities(entities.tree4(104.094, 65.542, 0));
+	addEntities(entities.tree4(82.719, 59.958, 0));
+	addEntities(entities.tree4(83.156, 50.750, 0));
+	addEntities(entities.tree4(72.813, 46.042, 0));
+	addEntities(entities.tree4(66.844, 30.708, 0));
+	addEntities(entities.tree4(95.469, 29.375, 0));
+	addEntities(entities.tree4(101.156, 11.292, 0));
+	addEntities(entities.tree4(131.406, 1.042, 0));
+	addEntities(entities.tree4(137.844, 3.500, 0));
+	addEntities(entities.tree4(139.375, 16.167, 0));
+	addEntities(entities.tree4(145.750, 27.250, 0));
+	addEntities(entities.tree4(165.656, 32.083, 0));
+	addEntities(entities.tree4(175.500, 22.292, 0));
+	addEntities(entities.tree4(192.563, 25.875, 0));
+	addEntities(entities.tree4(208.875, 28.667, 0));
+	addEntities(entities.tree4(208.875, 14.375, 0));
+	addEntities(entities.tree4(220.938, 1.917, 0));
+	addEntities(entities.tree4(215.344, 47.458, 0));
+	addEntities(entities.tree4(223.406, 59.750, 0));
+	addEntities(entities.tree4(207.531, 59.125, 0));
+	addEntities(entities.tree4(197.250, 58.292, 0));
+	addEntities(entities.tree4(190.375, 53.083, 0));
+	addEntities(entities.tree4(148.469, 59.458, 0));
+	addEntities(entities.tree4(159.375, 47.083, 0));
+	addEntities(entities.tree4(133.500, 59.333, 0));
+	addEntities(entities.tree4(118.156, 59.417, 0));
+	addEntities(entities.tree4(140.625, 71.958, 0));
+	addEntities(entities.tree4(155.625, 83.250, 0));
+	addEntities(entities.tree4(175.406, 79.000, 0));
+	addEntities(entities.tree4(184.594, 83.542, 0));
+	addEntities(entities.tree4(199.719, 67.958, 0));
+	addEntities(entities.tree4(207.969, 69.833, 0));
+	addEntities(entities.tree4(218.969, 67.917, 0));
+	addEntities(entities.tree4(228.156, 80.625, 0));
+	addEntities(entities.tree4(235.719, 68.542, 0));
+	addEntities(entities.tree4(273.813, 76.625, 0));
+	addEntities(entities.tree4(286.250, 72.708, 0));
+	addEntities(entities.tree4(284.094, 93.917, 0));
+	addEntities(entities.tree4(282.594, 109.542, 0));
+	addEntities(entities.tree4(275.656, 124.667, 0));
+	addEntities(entities.tree4(284.781, 128.583, 0));
+	addEntities(entities.tree4(282.031, 144.792, 0));
+	addEntities(entities.tree4(255.750, 162.333, 0));
+	addEntities(entities.tree4(250.688, 158.083, 0));
+	addEntities(entities.tree4(237.938, 164.375, 0));
+	addEntities(entities.tree4(222.125, 161.917, 0));
+	addEntities(entities.tree4(219.438, 136.958, 0));
+	addEntities(entities.tree4(213.469, 102.167, 0));
+	addEntities(entities.tree4(255.094, 89.250, 0));
+	addEntities(entities.tree4(269.219, 100.417, 0));
+	addEntities(entities.tree4(232.875, 154.625, 0));
+	addEntities(entities.tree4(219.656, 194.000, 0));
+	addEntities(entities.tree4(223.594, 212.167, 0));
+	addEntities(entities.tree4(230.031, 226.625, 0));
+	addEntities(entities.tree4(213.344, 227.917, 0));
+	addEntities(entities.tree4(248.188, 214.167, 0));
+	addEntities(entities.tree4(250.688, 231.250, 0));
+	addEntities(entities.tree4(237.938, 229.875, 0));
+	addEntities(entities.tree4(270.000, 231.250, 0));
+	addEntities(entities.tree4(283.688, 220.083, 0));
+	addEntities(entities.tree4(281.938, 231.542, 0));
+	addEntities(entities.tree4(268.875, 198.917, 0));
+	addEntities(entities.tree4(262.719, 211.667, 0));
+	addEntities(entities.tree4(237.719, 212.875, 0));
+	addEntities(entities.tree4(241.125, 197.042, 0));
+	addEntities(entities.tree4(211.844, 170.083, 0));
+	addEntities(entities.tree4(195.563, 229.958, 0));
+	addEntities(entities.tree4(169.188, 249.375, 0));
+	addEntities(entities.tree4(149.438, 260.458, 0));
+	addEntities(entities.tree4(190.000, 282.542, 0));
+	addEntities(entities.tree4(198.625, 286.083, 0));
+	addEntities(entities.tree4(222.656, 286.292, 0));
+	addEntities(entities.tree4(238.438, 276.625, 0));
+	addEntities(entities.tree4(258.281, 286.500, 0));
+	addEntities(entities.tree4(311.031, 257.667, 0));
+	addEntities(entities.tree4(336.156, 250.708, 0));
+	addEntities(entities.tree7(171.469, 68.500, 0));
+	addEntities(entities.tree7(156.219, 68.542, 0));
+	addEntities(entities.tree7(147.875, 79.292, 0));
+	addEntities(entities.tree7(126.906, 80.833, 0));
+	addEntities(entities.tree7(113.594, 71.333, 0));
+	addEntities(entities.tree7(99.906, 52.875, 0));
+	addEntities(entities.tree7(92.250, 45.125, 0));
+	addEntities(entities.tree7(89.563, 51.292, 0));
+	addEntities(entities.tree7(80.719, 56.042, 0));
+	addEntities(entities.tree7(70.594, 68.500, 0));
+	addEntities(entities.tree7(81.188, 67.833, 0));
+	addEntities(entities.tree7(64.750, 81.167, 0));
+	addEntities(entities.tree7(55.125, 83.917, 0));
+	addEntities(entities.tree7(42.406, 86.333, 0));
+	addEntities(entities.tree7(29.156, 78.167, 0));
+	addEntities(entities.tree7(5.500, 76.708, 0));
+	addEntities(entities.tree7(14.875, 49.375, 0));
+	addEntities(entities.tree7(5.250, 24.875, 0));
+	addEntities(entities.tree7(1.625, 4.667, 0));
+	addEntities(entities.tree7(5.250, 11.458, 0));
+	addEntities(entities.tree7(1.938, 21.208, 0));
+	addEntities(entities.tree7(2.406, 36.042, 0));
+	addEntities(entities.tree7(7.406, 41.458, 0));
+	addEntities(entities.tree7(21.688, 41.000, 0));
+	addEntities(entities.tree7(31.281, 50.667, 0));
+	addEntities(entities.tree7(36.719, 55.667, 0));
+	addEntities(entities.tree7(54.313, 47.500, 0));
+	addEntities(entities.tree7(69.594, 24.500, 0));
+	addEntities(entities.tree7(75.250, 6.292, 0));
+	addEntities(entities.tree7(86.906, 0.708, 0));
+	addEntities(entities.tree7(89.469, 2.667, 0));
+	addEntities(entities.tree7(73.375, 1.125, 0));
+	addEntities(entities.tree7(76.688, 17.125, 0));
+	addEntities(entities.tree7(88.719, 9.417, 0));
+	addEntities(entities.tree7(101.813, 2.042, 0));
+	addEntities(entities.tree7(115.250, 1.375, 0));
+	addEntities(entities.tree7(112.781, 9.125, 0));
+	addEntities(entities.tree7(127.375, 12.667, 0));
+	addEntities(entities.tree7(120.781, 8.625, 0));
+	addEntities(entities.tree7(124.656, 17.750, 0));
+	addEntities(entities.tree7(109.938, 17.583, 0));
+	addEntities(entities.tree7(135.219, 20.667, 0));
+	addEntities(entities.tree7(142.344, 4.083, 0));
+	addEntities(entities.tree7(146.125, 3.042, 0));
+	addEntities(entities.tree7(159.313, 13.583, 0));
+	addEntities(entities.tree7(168.094, 3.417, 0));
+	addEntities(entities.tree7(169.188, 0.750, 0));
+	addEntities(entities.tree7(181.969, 16.792, 0));
+	addEntities(entities.tree7(187.781, 8.042, 0));
+	addEntities(entities.tree7(193.719, 1.667, 0));
+	addEntities(entities.tree7(204.438, 6.250, 0));
+	addEntities(entities.tree7(216.531, 0.667, 0));
+	addEntities(entities.tree7(218.969, 8.292, 0));
+	addEntities(entities.tree7(234.906, 2.083, 0));
+	addEntities(entities.tree7(240.281, 2.708, 0));
+	addEntities(entities.tree7(245.094, 8.292, 0));
+	addEntities(entities.tree7(257.469, 2.167, 0));
+	addEntities(entities.tree7(267.656, 4.917, 0));
+	addEntities(entities.tree7(250.344, 15.583, 0));
+	addEntities(entities.tree7(252.531, 22.708, 0));
+	addEntities(entities.tree7(262.063, 31.792, 0));
+	addEntities(entities.tree7(245.563, 31.000, 0));
+	addEntities(entities.tree7(230.906, 36.833, 0));
+	addEntities(entities.tree7(227.125, 48.583, 0));
+	addEntities(entities.tree7(233.219, 56.417, 0));
+	addEntities(entities.tree7(238.625, 59.792, 0));
+	addEntities(entities.tree7(221.813, 58.708, 0));
+	addEntities(entities.tree7(218.031, 68.917, 0));
+	addEntities(entities.tree7(220.563, 77.458, 0));
+	addEntities(entities.tree7(215.031, 95.625, 0));
+	addEntities(entities.tree7(212.063, 111.958, 0));
+	addEntities(entities.tree7(215.219, 122.042, 0));
+	addEntities(entities.tree7(218.156, 138.333, 0));
+	addEntities(entities.tree7(222.875, 145.167, 0));
+	addEntities(entities.tree7(231.969, 145.958, 0));
+	addEntities(entities.tree7(236.750, 149.292, 0));
+	addEntities(entities.tree7(242.969, 150.875, 0));
+	addEntities(entities.tree7(249.750, 141.583, 0));
+	addEntities(entities.tree7(271.656, 93.375, 0));
+	addEntities(entities.tree7(268.031, 102.083, 0));
+	addEntities(entities.tree7(260.625, 93.875, 0));
+	addEntities(entities.tree7(251.344, 85.500, 0));
+	addEntities(entities.tree7(240.031, 98.542, 0));
+	addEntities(entities.tree7(229.000, 102.750, 0));
+	addEntities(entities.tree7(248.031, 122.667, 0));
+	addEntities(entities.tree7(229.000, 128.833, 0));
+	addEntities(entities.tree7(235.188, 132.042, 0));
+	addEntities(entities.tree7(221.938, 120.208, 0));
+	addEntities(entities.tree7(198.188, 110.875, 0));
+	addEntities(entities.tree7(173.281, 120.417, 0));
+	addEntities(entities.tree7(150.250, 133.500, 0));
+	addEntities(entities.tree7(170.438, 143.000, 0));
+	addEntities(entities.tree7(146.531, 156.333, 0));
+	addEntities(entities.tree7(164.406, 174.792, 0));
+	addEntities(entities.tree7(171.938, 185.375, 0));
+	addEntities(entities.tree7(155.063, 201.958, 0));
+	addEntities(entities.tree7(170.188, 211.917, 0));
+	addEntities(entities.tree7(146.656, 212.458, 0));
+	addEntities(entities.tree7(123.531, 223.042, 0));
+	addEntities(entities.tree7(112.938, 217.667, 0));
+	addEntities(entities.tree7(90.219, 221.792, 0));
+	addEntities(entities.tree7(88.344, 195.542, 0));
+	addEntities(entities.tree7(80.875, 183.417, 0));
+	addEntities(entities.tree7(89.281, 167.500, 0));
+	addEntities(entities.tree7(88.500, 148.792, 0));
+	addEntities(entities.tree7(70.281, 127.708, 0));
+	addEntities(entities.tree7(52.000, 125.917, 0));
+	addEntities(entities.tree7(40.031, 127.208, 0));
+	addEntities(entities.tree7(37.281, 141.333, 0));
+	addEntities(entities.tree7(53.813, 146.875, 0));
+	addEntities(entities.tree7(39.969, 154.083, 0));
+	addEntities(entities.tree7(23.813, 145.833, 0));
+	addEntities(entities.tree7(17.969, 151.792, 0));
+	addEntities(entities.tree7(4.219, 149.917, 0));
+	addEntities(entities.tree7(18.094, 117.917, 0));
+	addEntities(entities.tree7(10.000, 112.750, 0));
+	addEntities(entities.tree7(1.781, 112.792, 0));
+	addEntities(entities.tree7(1.719, 123.375, 0));
+	addEntities(entities.tree7(21.094, 126.875, 0));
+	addEntities(entities.tree7(17.344, 131.375, 0));
+	addEntities(entities.tree7(17.750, 140.792, 0));
+	addEntities(entities.tree7(9.313, 150.375, 0));
+	addEntities(entities.tree7(5.313, 139.125, 0));
+	addEntities(entities.tree7(8.250, 130.083, 0));
+	addEntities(entities.tree7(13.563, 229.375, 0));
+	addEntities(entities.tree7(22.125, 248.500, 0));
+	addEntities(entities.tree7(12.563, 246.375, 0));
+	addEntities(entities.tree7(5.469, 246.708, 0));
+	addEntities(entities.tree7(1.938, 243.958, 0));
+	addEntities(entities.tree7(3.344, 260.458, 0));
+	addEntities(entities.tree7(12.750, 267.417, 0));
+	addEntities(entities.tree7(14.531, 277.708, 0));
+	addEntities(entities.tree7(4.156, 277.708, 0));
+	addEntities(entities.tree7(20.563, 284.667, 0));
+	addEntities(entities.tree7(5.938, 230.083, 0));
+	addEntities(entities.tree7(64.781, 246.250, 0));
+	addEntities(entities.tree7(69.344, 278.792, 0));
+	addEntities(entities.tree7(45.438, 278.583, 0));
+	addEntities(entities.tree7(56.094, 275.958, 0));
+	addEntities(entities.tree7(83.750, 282.292, 0));
+	addEntities(entities.tree7(114.781, 281.917, 0));
+	addEntities(entities.tree7(135.250, 283.458, 0));
+	addEntities(entities.tree7(161.500, 278.625, 0));
+	addEntities(entities.tree7(194.938, 276.208, 0));
+	addEntities(entities.tree7(205.688, 280.125, 0));
+	addEntities(entities.tree7(231.375, 265.208, 0));
+	addEntities(entities.tree7(269.281, 253.792, 0));
+	addEntities(entities.tree7(257.125, 244.083, 0));
+	addEntities(entities.tree7(250.281, 247.875, 0));
+	addEntities(entities.tree7(243.094, 247.708, 0));
+	addEntities(entities.tree7(235.031, 252.708, 0));
+	addEntities(entities.tree7(217.125, 263.333, 0));
+	addEntities(entities.tree7(198.063, 253.750, 0));
+	addEntities(entities.tree7(202.906, 266.042, 0));
+	addEntities(entities.tree7(186.031, 250.708, 0));
+	addEntities(entities.tree7(155.625, 260.208, 0));
+	addEntities(entities.tree7(134.531, 243.750, 0));
+	addEntities(entities.tree7(138.063, 259.083, 0));
+	addEntities(entities.tree7(114.375, 245.000, 0));
+	addEntities(entities.tree7(115.531, 251.792, 0));
+	addEntities(entities.tree7(102.281, 246.417, 0));
+	addEntities(entities.tree7(101.125, 256.458, 0));
+	addEntities(entities.tree7(86.281, 244.083, 0));
+	addEntities(entities.tree7(83.250, 259.083, 0));
+	addEntities(entities.tree7(63.031, 250.750, 0));
+	addEntities(entities.tree7(65.656, 264.750, 0));
+	addEntities(entities.tree7(51.813, 262.042, 0));
+	addEntities(entities.tree7(46.500, 242.708, 0));
+	addEntities(entities.tree7(60.219, 216.417, 0));
+	addEntities(entities.tree7(43.906, 208.750, 0));
+	addEntities(entities.tree7(56.219, 160.750, 0));
+	addEntities(entities.tree7(63.781, 159.542, 0));
+	addEntities(entities.tree7(73.531, 161.708, 0));
+	addEntities(entities.tree7(66.406, 150.667, 0));
+	addEntities(entities.tree7(58.656, 133.292, 0));
+	addEntities(entities.tree7(50.250, 112.667, 0));
+	addEntities(entities.tree7(39.688, 106.125, 0));
+	addEntities(entities.tree7(52.469, 66.833, 0));
+	addEntities(entities.tree7(68.969, 48.792, 0));
+	addEntities(entities.tree7(87.813, 22.958, 0));
+	addEntities(entities.tree7(140.438, 21.542, 0));
+	addEntities(entities.tree7(164.688, 17.292, 0));
+	addEntities(entities.tree7(192.125, 10.583, 0));
+	addEntities(entities.tree7(224.906, 2.333, 0));
+	addEntities(entities.tree7(227.000, 15.083, 0));
+	addEntities(entities.tree7(237.906, 11.083, 0));
+	addEntities(entities.tree7(259.875, 8.542, 0));
+	addEntities(entities.tree7(272.375, 17.125, 0));
+	addEntities(entities.tree7(286.156, 13.708, 0));
+	addEntities(entities.tree7(280.406, 5.167, 0));
+	addEntities(entities.tree7(282.969, 30.792, 0));
+	addEntities(entities.tree7(268.688, 36.458, 0));
+	addEntities(entities.tree7(285.781, 54.292, 0));
+	addEntities(entities.tree7(266.563, 59.208, 0));
+	addEntities(entities.tree7(275.125, 78.542, 0));
+	addEntities(entities.tree7(278.406, 69.583, 0));
+	addEntities(entities.tree7(241.781, 79.083, 0));
+	addEntities(entities.tree7(201.219, 75.250, 0));
+	addEntities(entities.pine(206.938, 6.000, 0));
+	addEntities(entities.pine(220.906, 11.292, 0));
+	addEntities(entities.pine(228.313, 17.500, 0));
+	addEntities(entities.pine(245.156, 18.458, 0));
+	addEntities(entities.pine(241.594, 24.583, 0));
+	addEntities(entities.pine(255.063, 5.917, 0));
+	addEntities(entities.pine(263.875, 2.750, 0));
+	addEntities(entities.pine(269.625, 12.375, 0));
+	addEntities(entities.pine(260.813, 16.875, 0));
+	addEntities(entities.pine(256.031, 22.667, 0));
+	addEntities(entities.pine(283.188, 6.208, 0));
+	addEntities(entities.pine(280.031, 17.125, 0));
+	addEntities(entities.pine(286.031, 33.917, 0));
+	addEntities(entities.pine(271.313, 28.833, 0));
+	addEntities(entities.pine(283.063, 43.250, 0));
+	addEntities(entities.pine(271.813, 54.250, 0));
+	addEntities(entities.pine(262.719, 54.375, 0));
+	addEntities(entities.pine(263.250, 71.125, 0));
+	addEntities(entities.pine(283.813, 69.292, 0));
+	addEntities(entities.pine(285.719, 82.208, 0));
+	addEntities(entities.pine(272.219, 97.792, 0));
+	addEntities(entities.pine(262.406, 95.958, 0));
+	addEntities(entities.pine(241.094, 90.125, 0));
+	addEntities(entities.pine(235.063, 92.583, 0));
+	addEntities(entities.pine(212.875, 97.250, 0));
+	addEntities(entities.pine(213.594, 118.833, 0));
+	addEntities(entities.pine(211.313, 132.917, 0));
+	addEntities(entities.pine(228.094, 139.208, 0));
+	addEntities(entities.pine(232.094, 130.792, 0));
+	addEntities(entities.pine(219.875, 143.083, 0));
+	addEntities(entities.pine(246.906, 149.125, 0));
+	addEntities(entities.pine(265.531, 143.833, 0));
+	addEntities(entities.pine(270.594, 126.208, 0));
+	addEntities(entities.pine(251.125, 113.875, 0));
+	addEntities(entities.pine(235.656, 102.042, 0));
+	addEntities(entities.pine(221.938, 110.250, 0));
+	addEntities(entities.pine(224.969, 125.375, 0));
+	addEntities(entities.pine(205.188, 123.625, 0));
+	addEntities(entities.pine(202.563, 107.750, 0));
+	addEntities(entities.pine(207.250, 91.792, 0));
+	addEntities(entities.pine(210.594, 74.417, 0));
+	addEntities(entities.pine(227.375, 70.667, 0));
+	addEntities(entities.pine(249.344, 74.208, 0));
+	addEntities(entities.pine(268.781, 82.042, 0));
+	addEntities(entities.pine(303.344, 2.250, 0));
+	addEntities(entities.pine(313.188, 12.625, 0));
+	addEntities(entities.pine(301.438, 24.667, 0));
+	addEntities(entities.pine(312.313, 28.375, 0));
+	addEntities(entities.pine(301.000, 37.292, 0));
+	addEntities(entities.pine(313.906, 50.875, 0));
+	addEntities(entities.pine(329.375, 44.167, 0));
+	addEntities(entities.pine(330.188, 54.583, 0));
+	addEntities(entities.pine(330.094, 2.375, 0));
+	addEntities(entities.pine(328.375, 13.208, 0));
+	addEntities(entities.pine(342.063, 25.292, 0));
+	addEntities(entities.pine(347.656, 58.375, 0));
+	addEntities(entities.pine(343.125, 69.708, 0));
+	addEntities(entities.pine(329.250, 78.292, 0));
+	addEntities(entities.pine(328.844, 94.875, 0));
+	addEntities(entities.pine(330.156, 136.375, 0));
+	addEntities(entities.pine(329.250, 153.208, 0));
+	addEntities(entities.pine(328.094, 178.042, 0));
+	addEntities(entities.pine(329.063, 186.625, 0));
+	addEntities(entities.pine(330.188, 206.083, 0));
+	addEntities(entities.pine(331.906, 227.667, 0));
+	addEntities(entities.pine(346.438, 230.208, 0));
+	addEntities(entities.pine(341.281, 243.375, 0));
+	addEntities(entities.pine(332.281, 246.250, 0));
+	addEntities(entities.pine(331.156, 259.000, 0));
+	addEntities(entities.pine(339.688, 261.958, 0));
+	addEntities(entities.pine(346.281, 253.500, 0));
+	addEntities(entities.pine(346.969, 267.167, 0));
+	addEntities(entities.pine(343.750, 279.958, 0));
+	addEntities(entities.pine(349.938, 285.125, 0));
+	addEntities(entities.pine(334.344, 277.083, 0));
+	addEntities(entities.pine(328.625, 282.708, 0));
+	addEntities(entities.pine(336.500, 286.750, 0));
+	addEntities(entities.pine(310.781, 277.792, 0));
+	addEntities(entities.pine(303.313, 264.792, 0));
+	addEntities(entities.pine(300.063, 277.583, 0));
+	addEntities(entities.pine(286.000, 266.250, 0));
+	addEntities(entities.pine(279.531, 268.208, 0));
+	addEntities(entities.pine(284.313, 281.083, 0));
+	addEntities(entities.pine(268.094, 279.708, 0));
+	addEntities(entities.pine(247.875, 280.167, 0));
+	addEntities(entities.pine(237.344, 281.458, 0));
+	addEntities(entities.pine(225.375, 279.750, 0));
+	addEntities(entities.pine(218.906, 268.125, 0));
+	addEntities(entities.pine(213.813, 277.708, 0));
+	addEntities(entities.pine(217.469, 286.500, 0));
+	addEntities(entities.pine(203.000, 276.792, 0));
+	addEntities(entities.pine(196.688, 282.625, 0));
+	addEntities(entities.pine(191.156, 277.250, 0));
+	addEntities(entities.pine(183.531, 284.500, 0));
+	addEntities(entities.pine(177.063, 277.958, 0));
+	addEntities(entities.pine(164.188, 285.708, 0));
+	addEntities(entities.pine(154.250, 277.792, 0));
+	addEntities(entities.pine(126.156, 285.583, 0));
+	addEntities(entities.pine(116.656, 276.500, 0));
+	addEntities(entities.pine(103.750, 281.083, 0));
+	addEntities(entities.pine(111.125, 286.875, 0));
+	addEntities(entities.pine(84.594, 276.708, 0));
+	addEntities(entities.pine(76.000, 268.750, 0));
+	addEntities(entities.pine(71.875, 276.708, 0));
+	addEntities(entities.pine(74.938, 286.958, 0));
+	addEntities(entities.pine(60.406, 280.500, 0));
+	addEntities(entities.pine(52.594, 276.958, 0));
+	addEntities(entities.pine(46.438, 282.792, 0));
+	addEntities(entities.pine(21.563, 280.292, 0));
+	addEntities(entities.pine(22.406, 268.750, 0));
+	addEntities(entities.pine(4.063, 268.750, 0));
+	addEntities(entities.pine(16.438, 264.167, 0));
+	addEntities(entities.pine(11.813, 281.125, 0));
+	addEntities(entities.pine(7.000, 286.625, 0));
+	addEntities(entities.pine(3.125, 279.500, 0));
+	addEntities(entities.pine(24.156, 260.667, 0));
+	addEntities(entities.pine(1.656, 256.500, 0));
+	addEntities(entities.pine(6.969, 226.083, 0));
+	addEntities(entities.pine(14.813, 227.417, 0));
+	addEntities(entities.pine(1.313, 240.792, 0));
+	addEntities(entities.pine(7.281, 250.542, 0));
+	addEntities(entities.pine(22.281, 148.083, 0));
+	addEntities(entities.pine(19.531, 119.625, 0));
+	addEntities(entities.pine(8.031, 113.958, 0));
+	addEntities(entities.pine(2.969, 116.208, 0));
+	addEntities(entities.pine(1.031, 128.250, 0));
+	addEntities(entities.pine(4.313, 135.125, 0));
+	addEntities(entities.pine(9.375, 131.875, 0));
+	addEntities(entities.pine(4.000, 145.792, 0));
+	addEntities(entities.pine(14.531, 150.875, 0));
+	addEntities(entities.pine(14.844, 140.625, 0));
+	addEntities(entities.pine(29.000, 116.500, 0));
+	addEntities(entities.pine(32.313, 108.083, 0));
+	addEntities(entities.pine(47.344, 100.708, 0));
+	addEntities(entities.pine(52.500, 112.667, 0));
+	addEntities(entities.pine(67.625, 116.083, 0));
+	addEntities(entities.pine(65.000, 101.542, 0));
+	addEntities(entities.pine(74.563, 108.667, 0));
+	addEntities(entities.pine(86.563, 116.667, 0));
+	addEntities(entities.pine(82.813, 128.708, 0));
+	addEntities(entities.pine(72.469, 125.083, 0));
+	addEntities(entities.pine(75.594, 136.625, 0));
+	addEntities(entities.pine(85.469, 145.208, 0));
+	addEntities(entities.pine(77.875, 151.042, 0));
+	addEntities(entities.pine(66.969, 160.625, 0));
+	addEntities(entities.pine(51.094, 159.417, 0));
+	addEntities(entities.pine(41.09375, 162.125, 0));
+	addEntities(entities.pine3(41.71875, 162.875, 0));
+	addEntities(entities.pine(38.156, 144.208, 0));
+	addEntities(entities.pine(41.438, 133.125, 0));
+	addEntities(entities.pine(79.844, 72.583, 0));
+	addEntities(entities.pine(78.656, 54.625, 0));
+	addEntities(entities.pine(72.656, 57.167, 0));
+	addEntities(entities.pine(47.000, 81.708, 0));
+	addEntities(entities.pine(38.375, 68.750, 0));
+	addEntities(entities.pine(16.688, 48.667, 0));
+	addEntities(entities.pine(3.094, 12.042, 0));
+	addEntities(entities.pine(2.969, 28.250, 0));
+	addEntities(entities.pine(0.313, 41.583, 0));
+	addEntities(entities.pine(4.906, 56.000, 0));
+	addEntities(entities.pine(12.531, 52.917, 0));
+	addEntities(entities.pine(23.875, 56.500, 0));
+	addEntities(entities.pine(52.063, 27.125, 0));
+	addEntities(entities.pine(56.500, 39.500, 0));
+	addEntities(entities.pine(47.000, 49.375, 0));
+	addEntities(entities.pine(76.531, 4.167, 0));
+	addEntities(entities.pine(79.563, 21.875, 0));
+	addEntities(entities.pine(69.313, 15.917, 0));
+	addEntities(entities.pine(84.531, 12.625, 0));
+	addEntities(entities.pine(94.188, 32.833, 0));
+	addEntities(entities.pine(90.063, 45.458, 0));
+	addEntities(entities.pine(76.313, 33.625, 0));
+	addEntities(entities.pine(62.906, 32.667, 0));
+	addEntities(entities.pine(60.438, 48.833, 0));
+	addEntities(entities.pine(83.875, 61.917, 0));
+	addEntities(entities.pine(102.594, 67.625, 0));
+	addEntities(entities.pine(112.563, 84.000, 0));
+	addEntities(entities.pine(90.281, 71.833, 0));
+	addEntities(entities.pine(125.750, 82.208, 0));
+	addEntities(entities.pine(130.750, 94.417, 0));
+	addEntities(entities.pine(138.375, 116.125, 0));
+	addEntities(entities.pine(131.406, 131.042, 0));
+	addEntities(entities.pine(119.938, 140.167, 0));
+	addEntities(entities.pine(97.438, 159.958, 0));
+	addEntities(entities.pine(89.344, 174.292, 0));
+	addEntities(entities.pine(96.625, 185.042, 0));
+	addEntities(entities.pine(106.719, 190.333, 0));
+	addEntities(entities.pine(119.031, 197.333, 0));
+	addEntities(entities.pine(88.375, 210.458, 0));
+	addEntities(entities.pine(79.781, 226.542, 0));
+	addEntities(entities.pine(103.500, 220.417, 0));
+	addEntities(entities.pine(120.969, 228.833, 0));
+	addEntities(entities.pine(140.719, 221.750, 0));
+	addEntities(entities.pine(158.250, 219.958, 0));
+	addEntities(entities.pine(156.063, 203.833, 0));
+	addEntities(entities.pine(177.031, 213.458, 0));
+	addEntities(entities.pine(172.094, 228.750, 0));
+	addEntities(entities.pine(180.469, 248.417, 0));
+	addEntities(entities.pine(191.094, 222.250, 0));
+	addEntities(entities.pine(198.281, 218.375, 0));
+	addEntities(entities.pine(194.094, 231.542, 0));
+	addEntities(entities.pine(209.250, 229.333, 0));
+	addEntities(entities.pine(227.563, 229.917, 0));
+	addEntities(entities.pine(270.563, 224.917, 0));
+	addEntities(entities.pine(260.156, 231.250, 0));
+	addEntities(entities.pine(285.781, 226.917, 0));
+	addEntities(entities.pine(278.438, 207.042, 0));
+	addEntities(entities.pine(284.750, 192.542, 0));
+	addEntities(entities.pine(271.906, 185.833, 0));
+	addEntities(entities.pine(254.438, 183.250, 0));
+	addEntities(entities.pine(239.031, 175.333, 0));
+	addEntities(entities.pine(244.469, 198.333, 0));
+	addEntities(entities.pine(233.125, 191.125, 0));
+	addEntities(entities.pine(226.344, 176.500, 0));
+	addEntities(entities.pine(205.188, 194.917, 0));
+	addEntities(entities.pine(192.906, 174.917, 0));
+	addEntities(entities.pine(200.750, 161.167, 0));
+	addEntities(entities.pine(192.875, 143.042, 0));
+	addEntities(entities.pine(171.750, 144.792, 0));
+	addEntities(entities.pine(151.750, 129.667, 0));
+	addEntities(entities.pine(148.563, 111.375, 0));
+	addEntities(entities.pine(167.281, 88.375, 0));
+	addEntities(entities.pine(163.469, 76.083, 0));
+	addEntities(entities.pine(176.063, 68.000, 0));
+	addEntities(entities.pine(146.938, 57.958, 0));
+	addEntities(entities.pine(125.531, 52.458, 0));
+	addEntities(entities.pine(133.313, 27.042, 0));
+	addEntities(entities.pine(121.969, 10.417, 0));
+	addEntities(entities.pine(128.594, 2.417, 0));
+	addEntities(entities.pine(112.438, 3.333, 0));
+	addEntities(entities.pine(104.219, 6.500, 0));
+	addEntities(entities.pine(90.750, 14.333, 0));
+	addEntities(entities.pine(105.063, 42.500, 0));
+	addEntities(entities.pine(149.938, 15.167, 0));
+	addEntities(entities.pine(144.844, 2.417, 0));
+	addEntities(entities.pine(194.313, 23.917, 0));
+	addEntities(entities.pine(236.438, 9.333, 0));
+	addEntities(entities.pine(279.406, 40.625, 0));
+	addEntities(entities.pine(283.063, 124.375, 0));
+	addEntities(entities.pine(275.250, 153.333, 0));
+	addEntities(entities.pine(282.500, 172.292, 0));
+	addEntities(entities.pine(300.250, 198.417, 0));
+	addEntities(entities.pine(303.219, 212.958, 0));
+	addEntities(entities.pine(300.469, 225.333, 0));
+	addEntities(entities.pine(309.750, 229.375, 0));
+	addEntities(entities.pine(309.438, 247.792, 0));
+	addEntities(entities.pine(314.281, 268.375, 0));
+	addEntities(entities.pine(298.875, 262.042, 0));
+	addEntities(entities.pine(315.063, 252.792, 0));
+	addEntities(entities.pine(312.250, 191.458, 0));
+	addEntities(entities.pine(314.250, 172.333, 0));
+	addEntities(entities.pine(301.094, 159.958, 0));
+	addEntities(entities.pine(313.469, 153.542, 0));
+	addEntities(entities.pine(301.094, 129.917, 0));
+	addEntities(entities.pine(314.313, 116.708, 0));
+	addEntities(entities.pine(310.844, 93.000, 0));
+	addEntities(entities.pine(301.844, 78.958, 0));
+	addEntities(entities.pine(303.281, 67.833, 0));
+	addEntities(entities.pine(162.188, 134.750, 0));
+	addEntities(entities.pine(141.156, 157.875, 0));
+	addEntities(entities.pine(123.563, 166.042, 0));
+	addEntities(entities.pine(107.969, 148.458, 0));
+	addEntities(entities.pine5(138.938, 74.125, 0));
+	addEntities(entities.pine5(139.219, 58.750, 0));
+	addEntities(entities.pine5(148.031, 43.917, 0));
+	addEntities(entities.pine5(167.531, 1.417, 0));
+	addEntities(entities.pine5(143.188, 11.333, 0));
+	addEntities(entities.pine5(130.156, 19.875, 0));
+	addEntities(entities.pine5(134.125, 14.167, 0));
+	addEntities(entities.pine5(139.656, 2.458, 0));
+	addEntities(entities.pine5(135.563, 7.708, 0));
+	addEntities(entities.pine5(125.750, 4.625, 0));
+	addEntities(entities.pine5(119.188, 14.000, 0));
+	addEntities(entities.pine5(123.219, 16.583, 0));
+	addEntities(entities.pine5(110.781, 10.958, 0));
+	addEntities(entities.pine5(98.781, 2.917, 0));
+	addEntities(entities.pine5(87.344, 11.958, 0));
+	addEntities(entities.pine5(91.531, 26.542, 0));
+	addEntities(entities.pine5(95.375, 17.875, 0));
+	addEntities(entities.pine5(84.031, 24.000, 0));
+	addEntities(entities.pine5(81.250, 31.625, 0));
+	addEntities(entities.pine5(87.875, 46.750, 0));
+	addEntities(entities.pine5(77.063, 44.125, 0));
+	addEntities(entities.pine5(81.688, 53.208, 0));
+	addEntities(entities.pine5(70.781, 50.042, 0));
+	addEntities(entities.pine5(66.375, 39.667, 0));
+	addEntities(entities.pine5(64.625, 31.875, 0));
+	addEntities(entities.pine5(53.188, 49.500, 0));
+	addEntities(entities.pine5(48.469, 62.167, 0));
+	addEntities(entities.pine5(26.031, 58.292, 0));
+	addEntities(entities.pine5(8.719, 55.167, 0));
+	addEntities(entities.pine5(9.625, 63.542, 0));
+	addEntities(entities.pine5(16.781, 78.000, 0));
+	addEntities(entities.pine5(9.594, 76.250, 0));
+	addEntities(entities.pine5(2.719, 65.000, 0));
+	addEntities(entities.pine5(5.375, 57.292, 0));
+	addEntities(entities.pine5(9.375, 43.667, 0));
+	addEntities(entities.pine5(23.219, 43.083, 0));
+	addEntities(entities.pine5(31.563, 46.125, 0));
+	addEntities(entities.pine5(32.188, 52.750, 0));
+	addEntities(entities.pine5(4.094, 16.667, 0));
+	addEntities(entities.pine5(0.750, 26.333, 0));
+	addEntities(entities.pine5(4.344, 32.250, 0));
+	addEntities(entities.pine5(1.281, 58.667, 0));
+	addEntities(entities.pine5(6.156, 63.000, 0));
+	addEntities(entities.pine5(31.188, 114.792, 0));
+	addEntities(entities.pine5(20.250, 124.042, 0));
+	addEntities(entities.pine5(16.281, 118.583, 0));
+	addEntities(entities.pine5(0.750, 116.208, 0));
+	addEntities(entities.pine5(2.031, 130.667, 0));
+	addEntities(entities.pine5(1.969, 139.875, 0));
+	addEntities(entities.pine5(24.063, 138.667, 0));
+	addEntities(entities.pine5(19.594, 150.500, 0));
+	addEntities(entities.pine5(7.750, 149.792, 0));
+	addEntities(entities.pine5(1.094, 148.167, 0));
+	addEntities(entities.pine5(5.594, 147.833, 0));
+	addEntities(entities.pine5(10.563, 141.625, 0));
+	addEntities(entities.pine5(18.375, 133.208, 0));
+	addEntities(entities.pine5(6.156, 129.875, 0));
+	addEntities(entities.pine5(7.281, 136.042, 0));
+	addEntities(entities.pine5(15.719, 144.708, 0));
+	addEntities(entities.pine5(42.438, 209.375, 0));
+	addEntities(entities.pine5(39.531, 203.000, 0));
+	addEntities(entities.pine5(39.000, 208.708, 0));
+	addEntities(entities.pine5(47.781, 217.708, 0));
+	addEntities(entities.pine5(51.656, 227.167, 0));
+	addEntities(entities.pine5(60.688, 221.083, 0));
+	addEntities(entities.pine5(54.563, 238.875, 0));
+	addEntities(entities.pine5(42.969, 235.042, 0));
+	addEntities(entities.pine5(44.344, 246.167, 0));
+	addEntities(entities.pine5(9.719, 268.833, 0));
+	addEntities(entities.pine5(6.656, 258.833, 0));
+	addEntities(entities.pine5(20.063, 261.167, 0));
+	addEntities(entities.pine5(14.781, 266.375, 0));
+	addEntities(entities.pine5(22.969, 253.917, 0));
+	addEntities(entities.pine5(19.844, 254.208, 0));
+	addEntities(entities.pine5(9.281, 226.292, 0));
+	addEntities(entities.pine5(16.531, 227.875, 0));
+	addEntities(entities.pine5(7.125, 233.875, 0));
+	addEntities(entities.pine5(23.188, 233.708, 0));
+	addEntities(entities.pine5(13.313, 253.958, 0));
+	addEntities(entities.pine5(8.906, 254.458, 0));
+	addEntities(entities.pine5(15.906, 276.958, 0));
+	addEntities(entities.pine5(19.531, 281.583, 0));
+	addEntities(entities.pine5(16.750, 283.167, 0));
+	addEntities(entities.pine5(22.844, 278.458, 0));
+	addEntities(entities.pine5(24.625, 286.875, 0));
+	addEntities(entities.pine5(10.219, 282.500, 0));
+	addEntities(entities.pine5(3.094, 287.500, 0));
+	addEntities(entities.pine5(10.813, 276.208, 0));
+	addEntities(entities.pine5(48.844, 276.750, 0));
+	addEntities(entities.pine5(47.625, 285.458, 0));
+	addEntities(entities.pine5(46.188, 269.125, 0));
+	addEntities(entities.pine5(54.219, 265.208, 0));
+	addEntities(entities.pine5(55.813, 268.000, 0));
+	addEntities(entities.pine5(64.469, 280.958, 0));
+	addEntities(entities.pine5(73.438, 279.833, 0));
+	addEntities(entities.pine5(82.344, 284.250, 0));
+	addEntities(entities.pine5(89.625, 267.958, 0));
+	addEntities(entities.pine5(82.250, 268.625, 0));
+	addEntities(entities.pine5(93.813, 279.375, 0));
+	addEntities(entities.pine5(102.281, 282.625, 0));
+	addEntities(entities.pine5(118.906, 276.292, 0));
+	addEntities(entities.pine5(113.188, 279.583, 0));
+	addEntities(entities.pine5(123.250, 283.083, 0));
+	addEntities(entities.pine5(126.844, 280.500, 0));
+	addEntities(entities.pine5(123.656, 267.750, 0));
+	addEntities(entities.pine5(126.281, 260.125, 0));
+	addEntities(entities.pine5(131.250, 255.042, 0));
+	addEntities(entities.pine5(136.969, 257.833, 0));
+	addEntities(entities.pine5(139.344, 262.208, 0));
+	addEntities(entities.pine5(133.813, 285.792, 0));
+	addEntities(entities.pine5(149.719, 278.000, 0));
+	addEntities(entities.pine5(156.188, 280.792, 0));
+	addEntities(entities.pine5(160.594, 282.958, 0));
+	addEntities(entities.pine5(166.156, 286.958, 0));
+	addEntities(entities.pine5(168.969, 278.375, 0));
+	addEntities(entities.pine5(175.156, 279.875, 0));
+	addEntities(entities.pine5(188.031, 280.792, 0));
+	addEntities(entities.pine5(184.531, 267.833, 0));
+	addEntities(entities.pine5(198.250, 277.833, 0));
+	addEntities(entities.pine5(193.125, 284.750, 0));
+	addEntities(entities.pine5(207.188, 283.250, 0));
+	addEntities(entities.pine5(214.281, 284.708, 0));
+	addEntities(entities.pine5(223.438, 277.667, 0));
+	addEntities(entities.pine5(236.375, 286.333, 0));
+	addEntities(entities.pine5(229.406, 268.458, 0));
+	addEntities(entities.pine5(243.625, 282.583, 0));
+	addEntities(entities.pine5(249.531, 285.583, 0));
+	addEntities(entities.pine5(259.906, 279.875, 0));
+	addEntities(entities.pine5(264.281, 283.917, 0));
+	addEntities(entities.pine5(282.281, 283.458, 0));
+	addEntities(entities.pine5(284.781, 268.625, 0));
+	addEntities(entities.pine5(303.938, 278.750, 0));
+	addEntities(entities.pine5(300.656, 282.875, 0));
+	addEntities(entities.pine5(315.125, 287.042, 0));
+	addEntities(entities.pine5(311.875, 280.125, 0));
+	addEntities(entities.pine5(310.219, 265.458, 0));
+	addEntities(entities.pine5(336.250, 277.042, 0));
+	addEntities(entities.pine5(342.031, 283.167, 0));
+	addEntities(entities.pine5(348.281, 279.875, 0));
+	addEntities(entities.pine5(334.750, 284.458, 0));
+	addEntities(entities.pine5(331.719, 278.000, 0));
+	addEntities(entities.pine5(339.594, 282.542, 0));
+	addEntities(entities.pine5(348.531, 268.375, 0));
+	addEntities(entities.pine5(344.813, 266.375, 0));
+	addEntities(entities.pine5(331.656, 267.875, 0));
+	addEntities(entities.pine5(328.844, 260.875, 0));
+	addEntities(entities.pine5(331.125, 250.000, 0));
+	addEntities(entities.pine5(350.375, 251.000, 0));
+	addEntities(entities.pine5(335.750, 243.625, 0));
+	addEntities(entities.pine5(341.375, 249.458, 0));
+	addEntities(entities.pine5(335.313, 258.917, 0));
+	addEntities(entities.pine5(338.563, 264.333, 0));
+	addEntities(entities.pine5(300.375, 253.125, 0));
+	addEntities(entities.pine5(307.781, 245.125, 0));
+	addEntities(entities.pine5(313.688, 254.667, 0));
+	addEntities(entities.pine5(305.188, 267.208, 0));
+	addEntities(entities.pine5(306.219, 252.833, 0));
+	addEntities(entities.pine5(305.000, 254.333, 0));
+	addEntities(entities.pine5(284.750, 247.458, 0));
+	addEntities(entities.pine5(275.000, 244.750, 0));
+	addEntities(entities.pine5(278.000, 260.083, 0));
+	addEntities(entities.pine5(267.594, 258.000, 0));
+	addEntities(entities.pine5(274.313, 268.292, 0));
+	addEntities(entities.pine5(259.750, 268.625, 0));
+	addEntities(entities.pine5(255.750, 245.750, 0));
+	addEntities(entities.pine5(241.969, 256.667, 0));
+	addEntities(entities.pine5(247.219, 264.917, 0));
+	addEntities(entities.pine5(228.000, 257.542, 0));
+	addEntities(entities.pine5(215.500, 260.167, 0));
+	addEntities(entities.pine5(204.500, 268.292, 0));
+	addEntities(entities.pine5(203.094, 256.000, 0));
+	addEntities(entities.pine5(189.750, 251.417, 0));
+	addEntities(entities.pine5(178.656, 252.958, 0));
+	addEntities(entities.pine5(160.875, 248.625, 0));
+	addEntities(entities.pine5(155.313, 244.333, 0));
+	addEntities(entities.pine5(150.688, 249.042, 0));
+	addEntities(entities.pine5(148.156, 263.250, 0));
+	addEntities(entities.pine5(160.031, 258.208, 0));
+	addEntities(entities.pine5(136.375, 245.542, 0));
+	addEntities(entities.pine5(125.000, 246.083, 0));
+	addEntities(entities.pine5(112.781, 246.375, 0));
+	addEntities(entities.pine5(103.375, 245.292, 0));
+	addEntities(entities.pine5(91.313, 248.542, 0));
+	addEntities(entities.pine5(99.594, 254.917, 0));
+	addEntities(entities.pine5(94.219, 258.500, 0));
+	addEntities(entities.pine5(85.031, 248.667, 0));
+	addEntities(entities.pine5(74.719, 248.542, 0));
+	addEntities(entities.pine5(83.406, 245.917, 0));
+	addEntities(entities.pine5(81.688, 257.292, 0));
+	addEntities(entities.pine5(66.938, 263.583, 0));
+	addEntities(entities.pine5(76.000, 216.542, 0));
+	addEntities(entities.pine5(88.844, 219.083, 0));
+	addEntities(entities.pine5(98.375, 203.958, 0));
+	addEntities(entities.pine5(110.594, 220.625, 0));
+	addEntities(entities.pine5(117.688, 200.292, 0));
+	addEntities(entities.pine5(136.594, 205.417, 0));
+	addEntities(entities.pine5(149.125, 198.917, 0));
+	addEntities(entities.pine5(154.500, 208.917, 0));
+	addEntities(entities.pine5(168.625, 215.417, 0));
+	addEntities(entities.pine5(179.688, 221.500, 0));
+	addEntities(entities.pine5(196.813, 220.292, 0));
+	addEntities(entities.pine5(187.875, 230.500, 0));
+	addEntities(entities.pine5(199.281, 225.292, 0));
+	addEntities(entities.pine5(205.188, 215.083, 0));
+	addEntities(entities.pine5(224.906, 216.917, 0));
+	addEntities(entities.pine5(216.625, 231.125, 0));
+	addEntities(entities.pine5(239.938, 228.083, 0));
+	addEntities(entities.pine5(268.344, 227.833, 0));
+	addEntities(entities.pine5(261.844, 229.500, 0));
+	addEntities(entities.pine5(283.594, 230.083, 0));
+	addEntities(entities.pine5(248.875, 228.833, 0));
+	addEntities(entities.pine5(283.563, 213.958, 0));
+	addEntities(entities.pine5(285.969, 197.500, 0));
+	addEntities(entities.pine5(267.281, 185.583, 0));
+	addEntities(entities.pine5(260.938, 184.333, 0));
+	addEntities(entities.pine5(251.938, 187.792, 0));
+	addEntities(entities.pine5(242.719, 180.083, 0));
+	addEntities(entities.pine5(248.063, 168.500, 0));
+	addEntities(entities.pine5(248.531, 155.833, 0));
+	addEntities(entities.pine5(247.938, 150.375, 0));
+	addEntities(entities.pine5(235.219, 150.417, 0));
+	addEntities(entities.pine5(225.781, 139.083, 0));
+	addEntities(entities.pine5(221.156, 148.792, 0));
+	addEntities(entities.pine5(216.938, 134.833, 0));
+	addEntities(entities.pine5(213.969, 126.542, 0));
+	addEntities(entities.pine5(211.531, 116.333, 0));
+	addEntities(entities.pine5(211.750, 101.958, 0));
+	addEntities(entities.pine5(224.250, 91.375, 0));
+	addEntities(entities.pine5(236.500, 91.500, 0));
+	addEntities(entities.pine5(243.813, 93.792, 0));
+	addEntities(entities.pine5(253.875, 85.292, 0));
+	addEntities(entities.pine5(257.906, 94.917, 0));
+	addEntities(entities.pine5(255.500, 99.958, 0));
+	addEntities(entities.pine5(253.250, 89.625, 0));
+	addEntities(entities.pine5(267.000, 98.500, 0));
+	addEntities(entities.pine5(271.906, 107.250, 0));
+	addEntities(entities.pine5(267.875, 107.875, 0));
+	addEntities(entities.pine5(258.656, 100.708, 0));
+	addEntities(entities.pine5(264.750, 125.333, 0));
+	addEntities(entities.pine5(240.875, 126.000, 0));
+	addEntities(entities.pine5(266.406, 146.333, 0));
+	addEntities(entities.pine5(258.438, 150.250, 0));
+	addEntities(entities.pine5(272.000, 137.875, 0));
+	addEntities(entities.pine5(272.563, 128.875, 0));
+	addEntities(entities.pine5(271.719, 120.500, 0));
+	addEntities(entities.pine5(283.625, 112.958, 0));
+	addEntities(entities.pine5(285.938, 133.000, 0));
+	addEntities(entities.pine5(277.313, 129.667, 0));
+	addEntities(entities.pine5(283.375, 162.000, 0));
+	addEntities(entities.pine5(273.594, 156.417, 0));
+	addEntities(entities.pine5(263.406, 156.125, 0));
+	addEntities(entities.pine5(256.313, 167.625, 0));
+	addEntities(entities.pine5(272.313, 170.500, 0));
+	addEntities(entities.pine5(266.938, 161.792, 0));
+	addEntities(entities.pine5(277.969, 178.542, 0));
+	addEntities(entities.pine5(284.656, 179.500, 0));
+	addEntities(entities.pine5(281.469, 116.542, 0));
+	addEntities(entities.pine5(283.031, 88.125, 0));
+	addEntities(entities.pine5(275.469, 74.583, 0));
+	addEntities(entities.pine5(260.844, 68.958, 0));
+	addEntities(entities.pine5(251.594, 70.042, 0));
+	addEntities(entities.pine5(233.656, 72.417, 0));
+	addEntities(entities.pine5(215.938, 71.458, 0));
+	addEntities(entities.pine5(201.531, 69.625, 0));
+	addEntities(entities.pine5(212.188, 77.958, 0));
+	addEntities(entities.pine5(191.625, 69.333, 0));
+	addEntities(entities.pine5(186.188, 85.208, 0));
+	addEntities(entities.pine5(180.063, 73.125, 0));
+	addEntities(entities.pine5(174.125, 81.875, 0));
+	addEntities(entities.pine5(158.719, 80.208, 0));
+	addEntities(entities.pine5(146.313, 80.875, 0));
+	addEntities(entities.pine5(127.188, 87.792, 0));
+	addEntities(entities.pine5(139.656, 95.792, 0));
+	addEntities(entities.pine5(133.844, 115.417, 0));
+	addEntities(entities.pine5(156.781, 144.750, 0));
+	addEntities(entities.pine5(167.500, 159.208, 0));
+	addEntities(entities.pine5(174.563, 168.375, 0));
+	addEntities(entities.pine5(190.875, 193.708, 0));
+	addEntities(entities.pine5(172.906, 184.292, 0));
+	addEntities(entities.pine5(162.938, 178.000, 0));
+	addEntities(entities.pine5(148.813, 186.208, 0));
+	addEntities(entities.pine5(137.250, 176.958, 0));
+	addEntities(entities.pine5(129.750, 181.792, 0));
+	addEntities(entities.pine5(123.688, 190.792, 0));
+	addEntities(entities.pine5(134.875, 193.208, 0));
+	addEntities(entities.pine5(114.906, 206.167, 0));
+	addEntities(entities.pine5(105.375, 193.042, 0));
+	addEntities(entities.pine5(104.469, 179.792, 0));
+	addEntities(entities.pine5(95.063, 161.750, 0));
+	addEntities(entities.pine5(100.281, 150.833, 0));
+	addEntities(entities.pine5(97.969, 115.000, 0));
+	addEntities(entities.pine5(82.531, 109.625, 0));
+	addEntities(entities.pine5(66.781, 102.625, 0));
+	addEntities(entities.pine5(62.500, 106.208, 0));
+	addEntities(entities.pine5(49.000, 99.958, 0));
+	addEntities(entities.pine5(36.750, 103.250, 0));
+	addEntities(entities.pine5(38.281, 121.750, 0));
+	addEntities(entities.pine5(52.938, 129.833, 0));
+	addEntities(entities.pine5(62.219, 138.875, 0));
+	addEntities(entities.pine5(52.469, 150.000, 0));
+	addEntities(entities.pine5(60.250, 159.833, 0));
+	addEntities(entities.pine5(70.344, 160.667, 0));
+	addEntities(entities.pine5(76.406, 154.750, 0));
+	addEntities(entities.pine5(82.219, 140.000, 0));
+	addEntities(entities.pine5(87.750, 120.250, 0));
+	addEntities(entities.pine5(85.625, 107.292, 0));
+	addEntities(entities.pine5(74.344, 123.833, 0));
+	addEntities(entities.pine5(99.094, 148.792, 0));
+	addEntities(entities.pine5(96.438, 165.917, 0));
+	addEntities(entities.pine5(91.031, 183.833, 0));
+	addEntities(entities.pine5(79.594, 187.000, 0));
+	addEntities(entities.pine5(80.625, 165.208, 0));
+	addEntities(entities.pine5(81.813, 170.125, 0));
+	addEntities(entities.pine5(64.844, 156.083, 0));
+	addEntities(entities.pine5(81.031, 231.167, 0));
+	addEntities(entities.pine5(110.781, 267.667, 0));
+	addEntities(entities.pine5(165.188, 265.125, 0));
+	addEntities(entities.pine5(330.688, 230.917, 0));
+	addEntities(entities.pine5(348.125, 231.958, 0));
+	addEntities(entities.pine5(333.250, 229.292, 0));
+	addEntities(entities.pine5(328.719, 224.042, 0));
+	addEntities(entities.pine5(328.031, 203.417, 0));
+	addEntities(entities.pine5(329.844, 193.750, 0));
+	addEntities(entities.pine5(329.875, 179.000, 0));
+	addEntities(entities.pine5(327.938, 151.000, 0));
+	addEntities(entities.pine5(328.188, 138.500, 0));
+	addEntities(entities.pine5(329.906, 128.083, 0));
+	addEntities(entities.pine5(329.250, 109.417, 0));
+	addEntities(entities.pine5(327.969, 99.875, 0));
+	addEntities(entities.pine5(330.156, 92.625, 0));
+	addEntities(entities.pine5(330.063, 69.833, 0));
+	addEntities(entities.pine5(341.000, 68.458, 0));
+	addEntities(entities.pine5(345.656, 59.833, 0));
+	addEntities(entities.pine5(339.313, 60.375, 0));
+	addEntities(entities.pine5(331.344, 58.792, 0));
+	addEntities(entities.pine5(327.969, 54.375, 0));
+	addEntities(entities.pine5(328.781, 25.208, 0));
+	addEntities(entities.pine5(314.406, 9.875, 0));
+	addEntities(entities.pine5(300.031, 16.875, 0));
+	addEntities(entities.pine5(300.000, 24, 0));
+	addEntities(entities.pine5(315.031, 21.083, 0));
+	addEntities(entities.pine5(315.031, 31.958, 0));
+	addEntities(entities.pine5(299.219, 34.458, 0));
+	addEntities(entities.pine5(315.156, 53.417, 0));
+	addEntities(entities.pine5(303.031, 59.833, 0));
+	addEntities(entities.pine5(304.063, 55.208, 0));
+	addEntities(entities.pine5(313.625, 76.875, 0));
+	addEntities(entities.pine5(298.906, 73.375, 0));
+	addEntities(entities.pine5(299.719, 84.875, 0));
+	addEntities(entities.pine5(314.688, 87.833, 0));
+	addEntities(entities.pine5(299.813, 101.792, 0));
+	addEntities(entities.pine5(315.281, 111.875, 0));
+	addEntities(entities.pine5(305.594, 123.250, 0));
+	addEntities(entities.pine5(315.063, 133.792, 0));
+	addEntities(entities.pine5(298.844, 140.417, 0));
+	addEntities(entities.pine5(314.125, 156.167, 0));
+	addEntities(entities.pine5(299.500, 167.375, 0));
+	addEntities(entities.pine5(315.156, 177.500, 0));
+	addEntities(entities.pine5(298.875, 188.417, 0));
+	addEntities(entities.pine5(314.219, 194.625, 0));
+	addEntities(entities.pine5(303.781, 192.542, 0));
+	addEntities(entities.pine5(305.406, 184.083, 0));
+	addEntities(entities.pine5(308.500, 168.833, 0));
+	addEntities(entities.pine5(304.313, 154.000, 0));
+	addEntities(entities.pine5(306.125, 133.167, 0));
+	addEntities(entities.pine5(309.188, 117.042, 0));
+	addEntities(entities.pine5(307.500, 104.542, 0));
+	addEntities(entities.pine5(306.875, 85.292, 0));
+	addEntities(entities.pine5(306.125, 72.958, 0));
+	addEntities(entities.pine5(308.281, 30.792, 0));
+	addEntities(entities.pine5(305.031, 17.750, 0));
+	addEntities(entities.pine5(309.000, 11.167, 0));
+	addEntities(entities.pine5(311.719, 1.500, 0));
+	addEntities(entities.pine5(307.375, 4.042, 0));
+	addEntities(entities.pine5(301.844, 6.375, 0));
+	addEntities(entities.pine5(281.219, 1.500, 0));
+	addEntities(entities.pine5(277.438, 3.875, 0));
+	addEntities(entities.pine5(275.375, 2.000, 0));
+	addEntities(entities.pine5(266.250, 10.292, 0));
+	addEntities(entities.pine5(270.281, 19.708, 0));
+	addEntities(entities.pine5(259.313, 19.917, 0));
+	addEntities(entities.pine5(250.406, 10.375, 0));
+	addEntities(entities.pine5(232.844, 6.000, 0));
+	addEntities(entities.pine5(243.875, 1.333, 0));
+	addEntities(entities.pine5(218.094, 4.500, 0));
+	addEntities(entities.pine5(207.063, 17.708, 0));
+	addEntities(entities.pine5(190.844, 15.750, 0));
+	addEntities(entities.pine5(180.375, 21.500, 0));
+	addEntities(entities.pine5(176.438, 25.917, 0));
+	addEntities(entities.pine5(191.219, 27.917, 0));
+	addEntities(entities.pine5(197.438, 33.292, 0));
+	addEntities(entities.pine5(207.031, 33.792, 0));
+	addEntities(entities.pine5(200.750, 48.083, 0));
+	addEntities(entities.pine5(167.219, 37.417, 0));
+	addEntities(entities.pine5(164.063, 30.125, 0));
+	addEntities(entities.pine5(146.969, 25.500, 0));
+	addEntities(entities.pine5(160.219, 19.250, 0));
+	addEntities(entities.pine5(138.969, 46.042, 0));
+	addEntities(entities.pine5(141.844, 56.333, 0));
+	addEntities(entities.pine5(131.469, 58.292, 0));
+	addEntities(entities.pine5(121.844, 61.042, 0));
+	addEntities(entities.pine5(125.781, 67.542, 0));
+	addEntities(entities.pine5(157.500, 71.667, 0));
+	addEntities(entities.pine5(161.063, 46.500, 0));
+	addEntities(entities.pine5(162.938, 53.417, 0));
+	addEntities(entities.pine5(144.156, 24.250, 0));
+	addEntities(entities.pine5(116.563, 24.917, 0));
+	addEntities(entities.pine5(101.344, 31.958, 0));
+	addEntities(entities.pine5(95.219, 39.417, 0));
+	addEntities(entities.pine5(93.313, 49.875, 0));
+	addEntities(entities.pine5(90.969, 62.708, 0));
+	addEntities(entities.pine5(72.188, 71.208, 0));
+	addEntities(entities.pine5(53.781, 67.833, 0));
+	addEntities(entities.pine5(49.969, 78.167, 0));
+	addEntities(entities.pine5(57.156, 78.208, 0));
+	addEntities(entities.pine5(66.250, 80.458, 0));
+	addEntities(entities.pine5(68.656, 86.958, 0));
+	addEntities(entities.pine5(58.719, 100.708, 0));
+	addEntities(entities.pine5(38.094, 86.917, 0));
+	addEntities(entities.pine5(17.75, 53.000, 0));
+	addEntities(entities.pine5(33.531, 58.917, 0));
+	addEntities(entities.pine5(50.219, 30.917, 0));
+	addEntities(entities.pine5(48.250, 45.500, 0));
+	addEntities(entities.pine5(48.594, 34.958, 0));
+	addEntities(entities.pine5(71.313, 4.833, 0));
+	addEntities(entities.pine5(76.438, 11.292, 0));
+	addEntities(entities.pine5(70.938, 17.917, 0));
+	addEntities(entities.pine5(83.000, 3.292, 0));
+	addEntities(entities.pine5(79.406, 7.125, 0));
+	addEntities(entities.pine5(173.969, 110.750, 0));
+	addEntities(entities.pine5(184.281, 119.125, 0));
+	addEntities(entities.pine5(193.688, 130.208, 0));
+	addEntities(entities.pine5(203.625, 128.208, 0));
+	addEntities(entities.pine5(190.656, 140.958, 0));
+	addEntities(entities.pine5(199.281, 162.875, 0));
+	addEntities(entities.pine5(210.219, 168.417, 0));
+	addEntities(entities.pine5(201.656, 178.625, 0));
+	addEntities(entities.pine5(182.750, 185.583, 0));
+	addEntities(entities.pine5(192.656, 188.500, 0));
+	addEntities(entities.pine5(158.688, 191.250, 0));
+	addEntities(entities.pine5(150.656, 170.000, 0));
+	addEntities(entities.pine5(142.813, 159.958, 0));
+	addEntities(entities.pine5(128.531, 136.958, 0));
+	addEntities(entities.pine5(123.375, 126.833, 0));
+	addEntities(entities.pine5(96.406, 131.625, 0));
+	addEntities(entities.pine5(69.219, 125.042, 0));
+	addEntities(entities.pine5(91.563, 143.583, 0));
+	addEntities(entities.pine5(84.156, 137.708, 0));
+	addEntities(entities.pine5(45.438, 129.333, 0));
+	addEntities(entities.pine5(38.219, 111.958, 0));
+	addEntities(entities.pine5(30.063, 121.042, 0));
+	addEntities(entities.pine4(172.813, 72.167, 0));
+	addEntities(entities.pine4(176.125, 59.708, 0));
+	addEntities(entities.pine4(177.719, 56.750, 0));
+	addEntities(entities.pine4(160.156, 45.125, 0));
+	addEntities(entities.pine4(178.719, 24.167, 0));
+	addEntities(entities.pine4(161.469, 18.083, 0));
+	addEntities(entities.pine4(147.094, 17.583, 0));
+	addEntities(entities.pine4(134.688, 26.417, 0));
+	addEntities(entities.pine4(137.281, 15.250, 0));
+	addEntities(entities.pine4(125.688, 25.375, 0));
+	addEntities(entities.pine4(121.906, 17.458, 0));
+	addEntities(entities.pine4(136.313, 1.208, 0));
+	addEntities(entities.pine4(133.344, 8.167, 0));
+	addEntities(entities.pine4(129.906, 8.292, 0));
+	addEntities(entities.pine4(123.625, 2.458, 0));
+	addEntities(entities.pine4(118.063, 10.375, 0));
+	addEntities(entities.pine4(113.969, 5.875, 0));
+	addEntities(entities.pine4(108.531, 9.458, 0));
+	addEntities(entities.pine4(102.000, 6.958, 0));
+	addEntities(entities.pine4(93.719, 19.708, 0));
+	addEntities(entities.pine4(93.969, 10.333, 0));
+	addEntities(entities.pine4(97.719, 6.875, 0));
+	addEntities(entities.pine4(88.781, 15.958, 0));
+	addEntities(entities.pine4(85.719, 20.208, 0));
+	addEntities(entities.pine4(91.406, 33.333, 0));
+	addEntities(entities.pine4(78.719, 39.250, 0));
+	addEntities(entities.pine4(84.906, 48.750, 0));
+	addEntities(entities.pine4(79.844, 33.417, 0));
+	addEntities(entities.pine4(61.500, 35.667, 0));
+	addEntities(entities.pine4(56.500, 50.375, 0));
+	addEntities(entities.pine4(56.219, 56.958, 0));
+	addEntities(entities.pine4(53.438, 60.917, 0));
+	addEntities(entities.pine4(34.750, 60.417, 0));
+	addEntities(entities.pine4(27.344, 64.042, 0));
+	addEntities(entities.pine4(11.594, 77.167, 0));
+	addEntities(entities.pine4(13.375, 75.917, 0));
+	addEntities(entities.pine4(27.594, 77.750, 0));
+	addEntities(entities.pine4(30.469, 75.958, 0));
+	addEntities(entities.pine4(32.625, 81.875, 0));
+	addEntities(entities.pine4(39.250, 85.583, 0));
+	addEntities(entities.pine4(35.594, 84.542, 0));
+	addEntities(entities.pine4(35.000, 69.167, 0));
+	addEntities(entities.pine4(5.344, 18.375, 0));
+	addEntities(entities.pine4(0.750, 10.125, 0));
+	addEntities(entities.pine4(5.281, 37.000, 0));
+	addEntities(entities.pine4(3.031, 40.917, 0));
+	addEntities(entities.pine4(1.719, 45.500, 0));
+	addEntities(entities.pine4(6.125, 45.625, 0));
+	addEntities(entities.pine4(11.531, 44.625, 0));
+	addEntities(entities.pine4(8.094, 49.167, 0));
+	addEntities(entities.pine4(22.625, 45.833, 0));
+	addEntities(entities.pine4(15.188, 42.125, 0));
+	addEntities(entities.pine4(20.344, 43.000, 0));
+	addEntities(entities.pine4(25.594, 43.667, 0));
+	addEntities(entities.pine4(33.563, 45.125, 0));
+	addEntities(entities.pine4(37.625, 52.833, 0));
+	addEntities(entities.pine4(25.969, 68.333, 0));
+	addEntities(entities.pine4(48.219, 70.875, 0));
+	addEntities(entities.pine4(53.844, 86.000, 0));
+	addEntities(entities.pine4(47.875, 84.917, 0));
+	addEntities(entities.pine4(70.406, 82.167, 0));
+	addEntities(entities.pine4(82.125, 69.958, 0));
+	addEntities(entities.pine4(70.969, 56.708, 0));
+	addEntities(entities.pine4(66.500, 51.333, 0));
+	addEntities(entities.pine4(69.688, 44.375, 0));
+	addEntities(entities.pine4(65.906, 34.625, 0));
+	addEntities(entities.pine4(78.469, 13.833, 0));
+	addEntities(entities.pine4(81.656, 5.125, 0));
+	addEntities(entities.pine4(70.031, 8.000, 0));
+	addEntities(entities.pine4(74.875, 15.417, 0));
+	addEntities(entities.pine4(70.219, 28.458, 0));
+	addEntities(entities.pine4(53.969, 23.167, 0));
+	addEntities(entities.pine4(52.750, 31.292, 0));
+	addEntities(entities.pine4(57.156, 33.042, 0));
+	addEntities(entities.pine4(129.125, 70.250, 0));
+	addEntities(entities.pine4(140.594, 77.792, 0));
+	addEntities(entities.pine4(147.688, 84.500, 0));
+	addEntities(entities.pine4(133.031, 88.875, 0));
+	addEntities(entities.pine4(128.969, 94.250, 0));
+	addEntities(entities.pine4(116.219, 102.500, 0));
+	addEntities(entities.pine4(115.750, 91.500, 0));
+	addEntities(entities.pine4(101.719, 102.083, 0));
+	addEntities(entities.pine4(105.250, 105.083, 0));
+	addEntities(entities.pine4(96.719, 113.375, 0));
+	addEntities(entities.pine4(80.531, 106.917, 0));
+	addEntities(entities.pine4(72.125, 105.250, 0));
+	addEntities(entities.pine4(68.188, 105.750, 0));
+	addEntities(entities.pine4(57.469, 101.875, 0));
+	addEntities(entities.pine4(54.188, 115.167, 0));
+	addEntities(entities.pine4(66.031, 122.625, 0));
+	addEntities(entities.pine4(57.406, 131.333, 0));
+	addEntities(entities.pine4(50.313, 127.583, 0));
+	addEntities(entities.pine4(41.969, 121.125, 0));
+	addEntities(entities.pine4(34.125, 132.708, 0));
+	addEntities(entities.pine4(40.219, 135.750, 0));
+	addEntities(entities.pine4(49.281, 141.167, 0));
+	addEntities(entities.pine4(53.938, 153.375, 0));
+	addEntities(entities.pine4(54.844, 159.750, 0));
+	addEntities(entities.pine4(46.469, 154.625, 0));
+	addEntities(entities.pine4(44.125, 159.375, 0));
+	addEntities(entities.pine4(41.688, 150.083, 0));
+	addEntities(entities.pine4(46.188, 141.292, 0));
+	addEntities(entities.pine4(35.750, 122.625, 0));
+	addEntities(entities.pine4(36.688, 109.583, 0));
+	addEntities(entities.pine4(50.719, 108.625, 0));
+	addEntities(entities.pine4(76.938, 135.000, 0));
+	addEntities(entities.pine4(89.563, 145.000, 0));
+	addEntities(entities.pine4(93.563, 145.875, 0));
+	addEntities(entities.pine4(90.469, 154.542, 0));
+	addEntities(entities.pine4(94.906, 169.500, 0));
+	addEntities(entities.pine4(89.563, 180.500, 0));
+	addEntities(entities.pine4(80.281, 172.625, 0));
+	addEntities(entities.pine4(78.250, 182.000, 0));
+	addEntities(entities.pine4(77.813, 158.625, 0));
+	addEntities(entities.pine4(69.094, 153.292, 0));
+	addEntities(entities.pine4(73.875, 148.917, 0));
+	addEntities(entities.pine4(65.719, 143.500, 0));
+	addEntities(entities.pine4(58.781, 152.542, 0));
+	addEntities(entities.pine4(80.750, 191.792, 0));
+	addEntities(entities.pine4(79.250, 215.708, 0));
+	addEntities(entities.pine4(75.969, 229.792, 0));
+	addEntities(entities.pine4(58.594, 221.500, 0));
+	addEntities(entities.pine4(49.031, 221.333, 0));
+	addEntities(entities.pine4(42.656, 219.958, 0));
+	addEntities(entities.pine4(40.469, 209.667, 0));
+	addEntities(entities.pine4(44.125, 204.750, 0));
+	addEntities(entities.pine4(37.906, 204.667, 0));
+	addEntities(entities.pine4(3.656, 246.667, 0));
+	addEntities(entities.pine4(20.656, 244.750, 0));
+	addEntities(entities.pine4(21.656, 257.333, 0));
+	addEntities(entities.pine4(14.875, 258.583, 0));
+	addEntities(entities.pine4(10.313, 256.417, 0));
+	addEntities(entities.pine4(13.156, 262.875, 0));
+	addEntities(entities.pine4(8.250, 267.083, 0));
+	addEntities(entities.pine4(5.344, 268.083, 0));
+	addEntities(entities.pine4(8.719, 280.750, 0));
+	addEntities(entities.pine4(13.563, 282.458, 0));
+	addEntities(entities.pine4(18.219, 285.542, 0));
+	addEntities(entities.pine4(23.156, 284.042, 0));
+	addEntities(entities.pine4(11.938, 286.625, 0));
+	addEntities(entities.pine4(17.688, 266.208, 0));
+	addEntities(entities.pine4(47.719, 265.583, 0));
+	addEntities(entities.pine4(54.313, 279.958, 0));
+	addEntities(entities.pine4(49.344, 282.667, 0));
+	addEntities(entities.pine4(51.250, 286.417, 0));
+	addEntities(entities.pine4(65.688, 277.125, 0));
+	addEntities(entities.pine4(70.688, 281.417, 0));
+	addEntities(entities.pine4(76.938, 277.125, 0));
+	addEntities(entities.pine4(74.375, 267.250, 0));
+	addEntities(entities.pine4(84.063, 266.917, 0));
+	addEntities(entities.pine4(93.094, 266.875, 0));
+	addEntities(entities.pine4(97.188, 268.292, 0));
+	addEntities(entities.pine4(92.594, 276.875, 0));
+	addEntities(entities.pine4(110.563, 277.500, 0));
+	addEntities(entities.pine4(123.281, 276.625, 0));
+	addEntities(entities.pine4(109.625, 285.583, 0));
+	addEntities(entities.pine4(101.094, 280.375, 0));
+	addEntities(entities.pine4(98.750, 276.750, 0));
+	addEntities(entities.pine4(146.719, 286.583, 0));
+	addEntities(entities.pine4(146.750, 277.083, 0));
+	addEntities(entities.pine4(158.500, 280.167, 0));
+	addEntities(entities.pine4(154.063, 287.042, 0));
+	addEntities(entities.pine4(162.438, 285.167, 0));
+	addEntities(entities.pine4(170.875, 277.000, 0));
+	addEntities(entities.pine4(179.688, 279.083, 0));
+	addEntities(entities.pine4(168.688, 287.333, 0));
+	addEntities(entities.pine4(189.594, 277.583, 0));
+	addEntities(entities.pine4(182.906, 268.708, 0));
+	addEntities(entities.pine4(199.750, 280.500, 0));
+	addEntities(entities.pine4(210.688, 283.125, 0));
+	addEntities(entities.pine4(217.031, 278.042, 0));
+	addEntities(entities.pine4(191.813, 286.750, 0));
+	addEntities(entities.pine4(221.938, 279.833, 0));
+	addEntities(entities.pine4(220.813, 268.833, 0));
+	addEntities(entities.pine4(231.000, 283.375, 0));
+	addEntities(entities.pine4(239.688, 279.000, 0));
+	addEntities(entities.pine4(244.813, 284.417, 0));
+	addEntities(entities.pine4(252.063, 277.500, 0));
+	addEntities(entities.pine4(258.813, 281.750, 0));
+	addEntities(entities.pine4(266.969, 281.000, 0));
+	addEntities(entities.pine4(271.000, 276.875, 0));
+	addEntities(entities.pine4(280.656, 278.208, 0));
+	addEntities(entities.pine4(281.406, 268.750, 0));
+	addEntities(entities.pine4(275.813, 268.792, 0));
+	addEntities(entities.pine4(261.500, 267.458, 0));
+	addEntities(entities.pine4(283.563, 251.083, 0));
+	addEntities(entities.pine4(283.719, 262.583, 0));
+	addEntities(entities.pine4(276.281, 247.667, 0));
+	addEntities(entities.pine4(258.469, 247.500, 0));
+	addEntities(entities.pine4(249.125, 245.333, 0));
+	addEntities(entities.pine4(239.938, 247.375, 0));
+	addEntities(entities.pine4(225.531, 250.458, 0));
+	addEntities(entities.pine4(207.656, 248.958, 0));
+	addEntities(entities.pine4(185.469, 246.208, 0));
+	addEntities(entities.pine4(176.281, 249.792, 0));
+	addEntities(entities.pine4(170.563, 245.667, 0));
+	addEntities(entities.pine4(159.094, 244.667, 0));
+	addEntities(entities.pine4(152.469, 251.458, 0));
+	addEntities(entities.pine4(137.188, 263.458, 0));
+	addEntities(entities.pine4(132.469, 246.375, 0));
+	addEntities(entities.pine4(126.750, 244.333, 0));
+	addEntities(entities.pine4(110.750, 244.375, 0));
+	addEntities(entities.pine4(113.875, 254.792, 0));
+	addEntities(entities.pine4(123.938, 257.542, 0));
+	addEntities(entities.pine4(112.625, 263.542, 0));
+	addEntities(entities.pine4(101.094, 251.792, 0));
+	addEntities(entities.pine4(94.875, 247.625, 0));
+	addEntities(entities.pine4(92.938, 256.583, 0));
+	addEntities(entities.pine4(83.281, 251.625, 0));
+	addEntities(entities.pine4(76.750, 245.792, 0));
+	addEntities(entities.pine4(65.094, 252.542, 0));
+	addEntities(entities.pine4(64.313, 260.875, 0));
+	addEntities(entities.pine4(59.344, 247.583, 0));
+	addEntities(entities.pine4(55.906, 234.333, 0));
+	addEntities(entities.pine4(50.656, 228.583, 0));
+	addEntities(entities.pine4(98.281, 223.542, 0));
+	addEntities(entities.pine4(94.281, 211.333, 0));
+	addEntities(entities.pine4(102.750, 205.375, 0));
+	addEntities(entities.pine4(112.531, 196.208, 0));
+	addEntities(entities.pine4(102.906, 184.958, 0));
+	addEntities(entities.pine4(116.250, 177.417, 0));
+	addEntities(entities.pine4(112.156, 168.917, 0));
+	addEntities(entities.pine4(119.688, 159.250, 0));
+	addEntities(entities.pine4(117.750, 155.083, 0));
+	addEntities(entities.pine4(131.406, 149.875, 0));
+	addEntities(entities.pine4(124.750, 138.792, 0));
+	addEntities(entities.pine4(140.031, 129.458, 0));
+	addEntities(entities.pine4(136.188, 119.917, 0));
+	addEntities(entities.pine4(152.656, 126.625, 0));
+	addEntities(entities.pine4(172.281, 122.292, 0));
+	addEntities(entities.pine4(181.281, 137.792, 0));
+	addEntities(entities.pine4(178.063, 144.292, 0));
+	addEntities(entities.pine4(191.500, 147.250, 0));
+	addEntities(entities.pine4(196.781, 155.750, 0));
+	addEntities(entities.pine4(207.219, 151.250, 0));
+	addEntities(entities.pine4(214.844, 155.417, 0));
+	addEntities(entities.pine4(223.625, 163.625, 0));
+	addEntities(entities.pine4(222.188, 178.917, 0));
+	addEntities(entities.pine4(221.875, 189.375, 0));
+	addEntities(entities.pine4(239.125, 199.750, 0));
+	addEntities(entities.pine4(257.219, 184.625, 0));
+	addEntities(entities.pine4(268.719, 188.292, 0));
+	addEntities(entities.pine4(266.938, 195.625, 0));
+	addEntities(entities.pine4(274.531, 218.417, 0));
+	addEntities(entities.pine4(260.531, 209.667, 0));
+	addEntities(entities.pine4(249.063, 206.667, 0));
+	addEntities(entities.pine4(246.000, 187.958, 0));
+	addEntities(entities.pine4(229.438, 173.625, 0));
+	addEntities(entities.pine4(213.625, 165.917, 0));
+	addEntities(entities.pine4(199.969, 174.583, 0));
+	addEntities(entities.pine4(202.438, 192.417, 0));
+	addEntities(entities.pine4(189.531, 188.750, 0));
+	addEntities(entities.pine4(185.063, 183.375, 0));
+	addEntities(entities.pine4(173.969, 189.292, 0));
+	addEntities(entities.pine4(172.875, 172.458, 0));
+	addEntities(entities.pine4(161.250, 171.458, 0));
+	addEntities(entities.pine4(161.781, 154.708, 0));
+	addEntities(entities.pine4(147.156, 150.542, 0));
+	addEntities(entities.pine4(153.156, 140.333, 0));
+	addEntities(entities.pine4(156.594, 120.583, 0));
+	addEntities(entities.pine4(151.406, 101.667, 0));
+	addEntities(entities.pine4(164.875, 100.667, 0));
+	addEntities(entities.pine4(153.656, 89.417, 0));
+	addEntities(entities.pine4(153.438, 74.458, 0));
+	addEntities(entities.pine4(152.469, 45.875, 0));
+	addEntities(entities.pine4(177.656, 29.458, 0));
+	addEntities(entities.pine4(203.844, 30.333, 0));
+	addEntities(entities.pine4(211.531, 22.833, 0));
+	addEntities(entities.pine4(215.063, 7.375, 0));
+	addEntities(entities.pine4(231.688, 10.000, 0));
+	addEntities(entities.pine4(223.469, 8.125, 0));
+	addEntities(entities.pine4(242.375, 8.083, 0));
+	addEntities(entities.pine4(253.250, 4.417, 0));
+	addEntities(entities.pine4(256.594, 9.125, 0));
+	addEntities(entities.pine4(261.719, 4.792, 0));
+	addEntities(entities.pine4(272.844, 6.125, 0));
+	addEntities(entities.pine4(282.625, 13.542, 0));
+	addEntities(entities.pine4(284.469, 36.125, 0));
+	addEntities(entities.pine4(268.000, 42.708, 0));
+	addEntities(entities.pine4(274.188, 58.292, 0));
+	addEntities(entities.pine4(282.125, 58.708, 0));
+	addEntities(entities.pine4(276.750, 68.583, 0));
+	addEntities(entities.pine4(267.281, 72.125, 0));
+	addEntities(entities.pine4(254.344, 72.083, 0));
+	addEntities(entities.pine4(258.094, 59.708, 0));
+	addEntities(entities.pine4(232.250, 68.667, 0));
+	addEntities(entities.pine4(232.000, 59.125, 0));
+	addEntities(entities.pine4(218.844, 59.083, 0));
+	addEntities(entities.pine4(203.969, 57.625, 0));
+	addEntities(entities.pine4(189.125, 68.583, 0));
+	addEntities(entities.pine4(197.781, 71.458, 0));
+	addEntities(entities.pine4(182.813, 70.125, 0));
+	addEntities(entities.pine4(182.219, 80.083, 0));
+	addEntities(entities.pine4(171.750, 87.833, 0));
+	addEntities(entities.pine4(158.438, 84.708, 0));
+	addEntities(entities.pine4(166.063, 79.875, 0));
+	addEntities(entities.pine4(167.156, 68.083, 0));
+	addEntities(entities.pine4(172.500, 49.167, 0));
+	addEntities(entities.pine4(172.156, 34.042, 0));
+	addEntities(entities.pine4(196.031, 13.042, 0));
+	addEntities(entities.pine4(201.531, 9.792, 0));
+	addEntities(entities.pine4(192.125, 20.708, 0));
+	addEntities(entities.pine4(204.688, 20.625, 0));
+	addEntities(entities.pine4(185.125, 26.083, 0));
+	addEntities(entities.pine4(276.156, 8.875, 0));
+	addEntities(entities.pine4(285.594, 23.500, 0));
+	addEntities(entities.pine4(305.531, 6.208, 0));
+	addEntities(entities.pine4(311.688, 18.875, 0));
+	addEntities(entities.pine4(304.844, 25.708, 0));
+	addEntities(entities.pine4(310.125, 28.167, 0));
+	addEntities(entities.pine4(302.406, 15.333, 0));
+	addEntities(entities.pine4(298.875, 18.875, 0));
+	addEntities(entities.pine4(313.813, 34.000, 0));
+	addEntities(entities.pine4(301.938, 54.458, 0));
+	addEntities(entities.pine4(330.125, 21.000, 0));
+	addEntities(entities.pine4(330.188, 9.500, 0));
+	addEntities(entities.pine4(346.406, 23.417, 0));
+	addEntities(entities.pine4(335.063, 34.833, 0));
+	addEntities(entities.pine4(344.188, 58.417, 0));
+	addEntities(entities.pine4(333.375, 58.208, 0));
+	addEntities(entities.pine4(333.781, 69.250, 0));
+	addEntities(entities.pine4(328.125, 76.250, 0));
+	addEntities(entities.pine4(330.125, 97.917, 0));
+	addEntities(entities.pine4(338.313, 108.292, 0));
+	addEntities(entities.pine4(344.688, 117.333, 0));
+	addEntities(entities.pine4(328.406, 144.792, 0));
+	addEntities(entities.pine4(329.219, 163.792, 0));
+	addEntities(entities.pine4(338.719, 166.083, 0));
+	addEntities(entities.pine4(332.375, 173.292, 0));
+	addEntities(entities.pine4(328.031, 191.083, 0));
+	addEntities(entities.pine4(328.750, 206.500, 0));
+	addEntities(entities.pine4(328.594, 218.708, 0));
+	addEntities(entities.pine4(334.500, 231.375, 0));
+	addEntities(entities.pine4(337.188, 245.792, 0));
+	addEntities(entities.pine4(344.375, 246.167, 0));
+	addEntities(entities.pine4(348.188, 252.333, 0));
+	addEntities(entities.pine4(350.438, 261.292, 0));
+	addEntities(entities.pine4(337.469, 267.958, 0));
+	addEntities(entities.pine4(343.500, 269.042, 0));
+	addEntities(entities.pine4(332.906, 259.833, 0));
+	addEntities(entities.pine4(333.375, 249.958, 0));
+	addEntities(entities.pine4(330.281, 264.750, 0));
+	addEntities(entities.pine4(338.031, 279.875, 0));
+	addEntities(entities.pine4(345.219, 281.625, 0));
+	addEntities(entities.pine4(347.656, 276.917, 0));
+	addEntities(entities.pine4(340.875, 286.625, 0));
+	addEntities(entities.pine4(330.969, 286.625, 0));
+	addEntities(entities.pine4(330.219, 276.083, 0));
+	addEntities(entities.pine4(315.375, 278.417, 0));
+	addEntities(entities.pine4(312.344, 286.917, 0));
+	addEntities(entities.pine4(302.625, 285.625, 0));
+	addEntities(entities.pine4(302.000, 268.375, 0));
+	addEntities(entities.pine4(312.156, 263.750, 0));
+	addEntities(entities.pine4(315.250, 258.625, 0));
+	addEntities(entities.pine4(305.531, 247.750, 0));
+	addEntities(entities.pine4(301.688, 251.542, 0));
+	addEntities(entities.pine4(311.875, 249.667, 0));
+	addEntities(entities.pine4(307.750, 256.833, 0));
+	addEntities(entities.pine4(308.094, 251.042, 0));
+	addEntities(entities.pine4(265.125, 255.500, 0));
+	addEntities(entities.pine4(245.719, 263.292, 0));
+	addEntities(entities.pine4(233.906, 256.542, 0));
+	addEntities(entities.pine4(210.750, 262.583, 0));
+	addEntities(entities.pine4(199.688, 267.792, 0));
+	addEntities(entities.pine4(188.656, 255.333, 0));
+	addEntities(entities.pine4(162.750, 253.958, 0));
+	addEntities(entities.pine4(140.063, 249.458, 0));
+	addEntities(entities.pine4(105.000, 283.375, 0));
+	addEntities(entities.pine4(88.719, 283.875, 0));
+	addEntities(entities.pine4(63.125, 283.083, 0));
+	addEntities(entities.pine4(43.594, 260.792, 0));
+	addEntities(entities.pine4(46.875, 255.417, 0));
+	addEntities(entities.pine4(47.281, 237.417, 0));
+	addEntities(entities.pine3(165.219, 69.875, 0));
+	addEntities(entities.pine3(178.781, 58.375, 0));
+	addEntities(entities.pine3(152.625, 70.542, 0));
+	addEntities(entities.pine3(155.750, 74.292, 0));
+	addEntities(entities.pine3(148.750, 74.667, 0));
+	addEntities(entities.pine3(145.031, 68.333, 0));
+	addEntities(entities.pine3(136.375, 70.792, 0));
+	addEntities(entities.pine3(137.188, 77.417, 0));
+	addEntities(entities.pine3(131.438, 83.792, 0));
+	addEntities(entities.pine3(123.500, 80.833, 0));
+	addEntities(entities.pine3(121.188, 79.000, 0));
+	addEntities(entities.pine3(111.406, 73.792, 0));
+	addEntities(entities.pine3(112.625, 67.333, 0));
+	addEntities(entities.pine3(111.813, 60.292, 0));
+	addEntities(entities.pine3(113.313, 46.875, 0));
+	addEntities(entities.pine3(111.281, 42.750, 0));
+	addEntities(entities.pine3(113.531, 32.958, 0));
+	addEntities(entities.pine3(115.500, 26.083, 0));
+	addEntities(entities.pine3(126.906, 28.667, 0));
+	addEntities(entities.pine3(134.938, 29.792, 0));
+	addEntities(entities.pine3(139.563, 26.500, 0));
+	addEntities(entities.pine3(158.375, 21.500, 0));
+	addEntities(entities.pine3(188.281, 14.167, 0));
+	addEntities(entities.pine3(183.094, 20.208, 0));
+	addEntities(entities.pine3(198.625, 7.042, 0));
+	addEntities(entities.pine3(194.844, 14.667, 0));
+	addEntities(entities.pine3(193.125, 12.750, 0));
+	addEntities(entities.pine3(190.188, 21.250, 0));
+	addEntities(entities.pine3(193.031, 31.708, 0));
+	addEntities(entities.pine3(205.000, 34.542, 0));
+	addEntities(entities.pine3(229.250, 27.792, 0));
+	addEntities(entities.pine3(230.250, 8.083, 0));
+	addEntities(entities.pine3(231.781, 1.917, 0));
+	addEntities(entities.pine3(238.219, 5.125, 0));
+	addEntities(entities.pine3(240.531, 10.083, 0));
+	addEntities(entities.pine3(251.344, 5.333, 0));
+	addEntities(entities.pine3(258.094, 5.958, 0));
+	addEntities(entities.pine3(259.750, 2.417, 0));
+	addEntities(entities.pine3(271.531, 1.667, 0));
+	addEntities(entities.pine3(278.938, 8.042, 0));
+	addEntities(entities.pine3(283.938, 16.458, 0));
+	addEntities(entities.pine3(285.719, 39.250, 0));
+	addEntities(entities.pine3(283.438, 51.083, 0));
+	addEntities(entities.pine3(280.406, 59.542, 0));
+	addEntities(entities.pine3(272.375, 59.167, 0));
+	addEntities(entities.pine3(261.031, 56.083, 0));
+	addEntities(entities.pine3(267.094, 39.250, 0));
+	addEntities(entities.pine3(266.531, 48.667, 0));
+	addEntities(entities.pine3(248.781, 49.542, 0));
+	addEntities(entities.pine3(240.781, 58.375, 0));
+	addEntities(entities.pine3(229.938, 57.292, 0));
+	addEntities(entities.pine3(225.688, 49.833, 0));
+	addEntities(entities.pine3(216.250, 56.833, 0));
+	addEntities(entities.pine3(201.938, 59.500, 0));
+	addEntities(entities.pine3(203.813, 49.958, 0));
+	addEntities(entities.pine3(191.656, 46.583, 0));
+	addEntities(entities.pine3(177.875, 42.500, 0));
+	addEntities(entities.pine3(168.750, 33.000, 0));
+	addEntities(entities.pine3(158.000, 42.292, 0));
+	addEntities(entities.pine3(150.375, 46.458, 0));
+	addEntities(entities.pine3(152.594, 51.125, 0));
+	addEntities(entities.pine3(156.094, 47.167, 0));
+	addEntities(entities.pine3(140.750, 59.417, 0));
+	addEntities(entities.pine3(141.969, 74.167, 0));
+	addEntities(entities.pine3(127.344, 70.500, 0));
+	addEntities(entities.pine3(132.000, 18.542, 0));
+	addEntities(entities.pine3(135.500, 16.375, 0));
+	addEntities(entities.pine3(131.219, 5.375, 0));
+	addEntities(entities.pine3(124.281, 8.625, 0));
+	addEntities(entities.pine3(126.625, 16.500, 0));
+	addEntities(entities.pine3(120.938, 3.708, 0));
+	addEntities(entities.pine3(116.719, 13.375, 0));
+	addEntities(entities.pine3(126.688, 1.542, 0));
+	addEntities(entities.pine3(132.656, 0.417, 0));
+	addEntities(entities.pine3(116.750, 4.333, 0));
+	addEntities(entities.pine3(111.813, 15.083, 0));
+	addEntities(entities.pine3(105.094, 10.375, 0));
+	addEntities(entities.pine3(99.250, 8.583, 0));
+	addEntities(entities.pine3(107.625, 3.667, 0));
+	addEntities(entities.pine3(92.875, 11.375, 0));
+	addEntities(entities.pine3(92.438, 27.875, 0));
+	addEntities(entities.pine3(86.375, 40.625, 0));
+	addEntities(entities.pine3(85.719, 49.625, 0));
+	addEntities(entities.pine3(74.781, 41.708, 0));
+	addEntities(entities.pine3(77.469, 32.500, 0));
+	addEntities(entities.pine3(68.000, 32.375, 0));
+	addEntities(entities.pine3(65.094, 38.417, 0));
+	addEntities(entities.pine3(52.781, 37.292, 0));
+	addEntities(entities.pine3(84.844, 0.708, 0));
+	addEntities(entities.pine3(85.844, 2.417, 0));
+	addEntities(entities.pine3(78.094, 8.250, 0));
+	addEntities(entities.pine3(75.156, 3.000, 0));
+	addEntities(entities.pine3(72.906, 7.750, 0));
+	addEntities(entities.pine3(73.875, 16.917, 0));
+	addEntities(entities.pine3(77.719, 19.208, 0));
+	addEntities(entities.pine3(76.719, 26.000, 0));
+	addEntities(entities.pine3(69.719, 19.542, 0));
+	addEntities(entities.pine3(53.250, 25.583, 0));
+	addEntities(entities.pine3(49.375, 26.250, 0));
+	addEntities(entities.pine3(51.469, 32.125, 0));
+	addEntities(entities.pine3(47.906, 36.208, 0));
+	addEntities(entities.pine3(50.813, 39.667, 0));
+	addEntities(entities.pine3(52.500, 61.833, 0));
+	addEntities(entities.pine3(33.219, 60.667, 0));
+	addEntities(entities.pine3(27.469, 57.500, 0));
+	addEntities(entities.pine3(16.000, 50.917, 0));
+	addEntities(entities.pine3(14.156, 76.917, 0));
+	addEntities(entities.pine3(3.375, 54.208, 0));
+	addEntities(entities.pine3(3.375, 44.750, 0));
+	addEntities(entities.pine3(1.688, 9.208, 0));
+	addEntities(entities.pine3(5.063, 21.792, 0));
+	addEntities(entities.pine3(4.438, 37.708, 0));
+	addEntities(entities.pine3(8.438, 44.792, 0));
+	addEntities(entities.pine3(16.031, 41.417, 0));
+	addEntities(entities.pine3(26.281, 44.333, 0));
+	addEntities(entities.pine3(26.813, 67.333, 0));
+	addEntities(entities.pine3(33.531, 80.750, 0));
+	addEntities(entities.pine3(46.938, 85.917, 0));
+	addEntities(entities.pine3(67.250, 81.542, 0));
+	addEntities(entities.pine3(79.344, 89.750, 0));
+	addEntities(entities.pine3(86.063, 90.292, 0));
+	addEntities(entities.pine3(93.875, 94.042, 0));
+	addEntities(entities.pine3(102.906, 102.958, 0));
+	addEntities(entities.pine3(109.688, 95.375, 0));
+	addEntities(entities.pine3(120.813, 93.875, 0));
+	addEntities(entities.pine3(126.969, 97.750, 0));
+	addEntities(entities.pine3(152.750, 90.333, 0));
+	addEntities(entities.pine3(172.281, 105.417, 0));
+	addEntities(entities.pine3(170.906, 117.333, 0));
+	addEntities(entities.pine3(150.219, 120.333, 0));
+	addEntities(entities.pine3(147.688, 137.708, 0));
+	addEntities(entities.pine3(138.938, 130.500, 0));
+	addEntities(entities.pine3(118.906, 141.500, 0));
+	addEntities(entities.pine3(105.938, 145.208, 0));
+	addEntities(entities.pine3(90.469, 146.792, 0));
+	addEntities(entities.pine3(74.688, 149.833, 0));
+	addEntities(entities.pine3(63.969, 154.750, 0));
+	addEntities(entities.pine3(54.688, 152.458, 0));
+	addEntities(entities.pine3(45.375, 142.125, 0));
+	addEntities(entities.pine3(38.969, 133.250, 0));
+	addEntities(entities.pine3(36.031, 113.167, 0));
+	addEntities(entities.pine3(37.813, 106.375, 0));
+	addEntities(entities.pine3(13.875, 115.417, 0));
+	addEntities(entities.pine3(22.250, 125.333, 0));
+	addEntities(entities.pine3(17.219, 120.042, 0));
+	addEntities(entities.pine3(21.813, 134.333, 0));
+	addEntities(entities.pine3(20.906, 149.125, 0));
+	addEntities(entities.pine3(15.125, 152.792, 0));
+	addEntities(entities.pine3(9.844, 142.625, 0));
+	addEntities(entities.pine3(5.219, 133.958, 0));
+	addEntities(entities.pine3(5.906, 112.833, 0));
+	addEntities(entities.pine3(1.438, 118.708, 0));
+	addEntities(entities.pine3(16.375, 127.042, 0));
+	addEntities(entities.pine3(12.500, 129.667, 0));
+	addEntities(entities.pine3(1.250, 140.958, 0));
+	addEntities(entities.pine3(45.219, 155.625, 0));
+	addEntities(entities.pine3(88.813, 159.875, 0));
+	addEntities(entities.pine3(97.406, 183.833, 0));
+	addEntities(entities.pine3(110.906, 169.750, 0));
+	addEntities(entities.pine3(116.625, 155.750, 0));
+	addEntities(entities.pine3(125.688, 148.958, 0));
+	addEntities(entities.pine3(143.500, 146.292, 0));
+	addEntities(entities.pine3(157.781, 143.958, 0));
+	addEntities(entities.pine3(170.688, 129.042, 0));
+	addEntities(entities.pine3(183.063, 120.333, 0));
+	addEntities(entities.pine3(192.656, 131.375, 0));
+	addEntities(entities.pine3(201.375, 109.000, 0));
+	addEntities(entities.pine3(208.281, 91.125, 0));
+	addEntities(entities.pine3(189.469, 82.292, 0));
+	addEntities(entities.pine3(188.250, 69.917, 0));
+	addEntities(entities.pine3(209.281, 75.750, 0));
+	addEntities(entities.pine3(222.594, 69.792, 0));
+	addEntities(entities.pine3(236.656, 67.875, 0));
+	addEntities(entities.pine3(229.031, 79.792, 0));
+	addEntities(entities.pine3(242.250, 80.792, 0));
+	addEntities(entities.pine3(251.406, 89.667, 0));
+	addEntities(entities.pine3(255.594, 84.833, 0));
+	addEntities(entities.pine3(256.938, 87.708, 0));
+	addEntities(entities.pine3(260.000, 94.875, 0));
+	addEntities(entities.pine3(269.188, 96.833, 0));
+	addEntities(entities.pine3(271.000, 105.667, 0));
+	addEntities(entities.pine3(273.281, 95.042, 0));
+	addEntities(entities.pine3(272.594, 121.875, 0));
+	addEntities(entities.pine3(270.469, 130.792, 0));
+	addEntities(entities.pine3(270.438, 144.917, 0));
+	addEntities(entities.pine3(273.094, 136.875, 0));
+	addEntities(entities.pine3(257.313, 151.167, 0));
+	addEntities(entities.pine3(248.406, 142.750, 0));
+	addEntities(entities.pine3(243.906, 127.458, 0));
+	addEntities(entities.pine3(234.063, 131.208, 0));
+	addEntities(entities.pine3(227.844, 127.792, 0));
+	addEntities(entities.pine3(224.000, 124.042, 0));
+	addEntities(entities.pine3(222.500, 111.542, 0));
+	addEntities(entities.pine3(229.938, 102.792, 0));
+	addEntities(entities.pine3(231.656, 93.083, 0));
+	addEntities(entities.pine3(238.875, 90.917, 0));
+	addEntities(entities.pine3(241.906, 86.708, 0));
+	addEntities(entities.pine3(225.250, 92.083, 0));
+	addEntities(entities.pine3(214.031, 101.083, 0));
+	addEntities(entities.pine3(214.594, 108.917, 0));
+	addEntities(entities.pine3(216.063, 103.750, 0));
+	addEntities(entities.pine3(212.656, 120.125, 0));
+	addEntities(entities.pine3(214.750, 127.375, 0));
+	addEntities(entities.pine3(226.594, 139.958, 0));
+	addEntities(entities.pine3(230.906, 147.208, 0));
+	addEntities(entities.pine3(222.344, 148.125, 0));
+	addEntities(entities.pine3(219.844, 133.583, 0));
+	addEntities(entities.pine3(210.688, 133.875, 0));
+	addEntities(entities.pine3(233.813, 148.792, 0));
+	addEntities(entities.pine3(227.875, 151.375, 0));
+	addEntities(entities.pine3(228.906, 140.500, 0));
+	addEntities(entities.pine3(255.563, 168.708, 0));
+	addEntities(entities.pine3(262.594, 157.000, 0));
+	addEntities(entities.pine3(272.688, 150.250, 0));
+	addEntities(entities.pine3(274.688, 157.333, 0));
+	addEntities(entities.pine3(278.875, 160.875, 0));
+	addEntities(entities.pine3(281.313, 173.542, 0));
+	addEntities(entities.pine3(285.656, 191.250, 0));
+	addEntities(entities.pine3(274.344, 188.542, 0));
+	addEntities(entities.pine3(267.656, 194.792, 0));
+	addEntities(entities.pine3(262.313, 190.125, 0));
+	addEntities(entities.pine3(255.719, 191.000, 0));
+	addEntities(entities.pine3(244.625, 186.750, 0));
+	addEntities(entities.pine3(241.813, 178.542, 0));
+	addEntities(entities.pine3(245.438, 168.042, 0));
+	addEntities(entities.pine3(243.031, 161.458, 0));
+	addEntities(entities.pine3(236.875, 163.125, 0));
+	addEntities(entities.pine3(222.625, 164.875, 0));
+	addEntities(entities.pine3(222.813, 179.833, 0));
+	addEntities(entities.pine3(230.156, 172.625, 0));
+	addEntities(entities.pine3(210.719, 171.375, 0));
+	addEntities(entities.pine3(200.156, 164.750, 0));
+	addEntities(entities.pine3(206.188, 150.000, 0));
+	addEntities(entities.pine3(213.000, 139.083, 0));
+	addEntities(entities.pine3(202.750, 124.208, 0));
+	addEntities(entities.pine3(180.188, 138.625, 0));
+	addEntities(entities.pine3(170.375, 156.792, 0));
+	addEntities(entities.pine3(180.406, 162.000, 0));
+	addEntities(entities.pine3(176.750, 172.042, 0));
+	addEntities(entities.pine3(180.125, 184.125, 0));
+	addEntities(entities.pine3(193.781, 199.000, 0));
+	addEntities(entities.pine3(204.531, 198.792, 0));
+	addEntities(entities.pine3(207.313, 210.250, 0));
+	addEntities(entities.pine3(208.438, 230.208, 0));
+	addEntities(entities.pine3(192.938, 230.417, 0));
+	addEntities(entities.pine3(171.063, 227.125, 0));
+	addEntities(entities.pine3(173.844, 202.917, 0));
+	addEntities(entities.pine3(174.781, 190.292, 0));
+	addEntities(entities.pine3(160.469, 172.208, 0));
+	addEntities(entities.pine3(160.688, 155.917, 0));
+	addEntities(entities.pine3(146.000, 149.500, 0));
+	addEntities(entities.pine3(125.500, 137.833, 0));
+	addEntities(entities.pine3(115.375, 130.500, 0));
+	addEntities(entities.pine3(95.219, 135.417, 0));
+	addEntities(entities.pine3(87.719, 124.625, 0));
+	addEntities(entities.pine3(81.719, 110.750, 0));
+	addEntities(entities.pine3(71.219, 104.167, 0));
+	addEntities(entities.pine3(56.406, 100.625, 0));
+	addEntities(entities.pine3(54.844, 116.125, 0));
+	addEntities(entities.pine3(64.875, 123.000, 0));
+	addEntities(entities.pine3(61.375, 137.208, 0));
+	addEntities(entities.pine3(59.563, 151.250, 0));
+	addEntities(entities.pine3(23.469, 141.250, 0));
+	addEntities(entities.pine3(42.188, 202.458, 0));
+	addEntities(entities.pine3(38.469, 203.417, 0));
+	addEntities(entities.pine3(39.813, 210.625, 0));
+	addEntities(entities.pine3(41.906, 220.583, 0));
+	addEntities(entities.pine3(10.219, 225.708, 0));
+	addEntities(entities.pine3(13.219, 247.375, 0));
+	addEntities(entities.pine3(24.125, 247.875, 0));
+	addEntities(entities.pine3(19.438, 262.333, 0));
+	addEntities(entities.pine3(13.594, 268.875, 0));
+	addEntities(entities.pine3(7.219, 262.333, 0));
+	addEntities(entities.pine3(22.344, 258.208, 0));
+	addEntities(entities.pine3(14.469, 233.458, 0));
+	addEntities(entities.pine3(20.000, 247.375, 0));
+	addEntities(entities.pine3(9.406, 257.500, 0));
+	addEntities(entities.pine3(16.219, 286.917, 0));
+	addEntities(entities.pine3(9.531, 276.208, 0));
+	addEntities(entities.pine3(14.313, 283.417, 0));
+	addEntities(entities.pine3(2.000, 279.333, 0));
+	addEntities(entities.pine3(48.250, 264.542, 0));
+	addEntities(entities.pine3(50.469, 284.458, 0));
+	addEntities(entities.pine3(44.813, 281.292, 0));
+	addEntities(entities.pine3(63.906, 284.625, 0));
+	addEntities(entities.pine3(73.031, 275.917, 0));
+	addEntities(entities.pine3(81.125, 282.875, 0));
+	addEntities(entities.pine3(91.469, 277.958, 0));
+	addEntities(entities.pine3(98.875, 268.667, 0));
+	addEntities(entities.pine3(107.625, 265.083, 0));
+	addEntities(entities.pine3(115.344, 277.708, 0));
+	addEntities(entities.pine3(116.125, 284.250, 0));
+	addEntities(entities.pine3(122.594, 284.000, 0));
+	addEntities(entities.pine3(106.875, 282.167, 0));
+	addEntities(entities.pine3(91.438, 284.958, 0));
+	addEntities(entities.pine3(80.188, 285.250, 0));
+	addEntities(entities.pine3(79.281, 276.250, 0));
+	addEntities(entities.pine3(69.750, 282.292, 0));
+	addEntities(entities.pine3(56.781, 283.167, 0));
+	addEntities(entities.pine3(61.344, 267.583, 0));
+	addEntities(entities.pine3(66.000, 253.667, 0));
+	addEntities(entities.pine3(57.219, 228.792, 0));
+	addEntities(entities.pine3(57.438, 222.667, 0));
+	addEntities(entities.pine3(46.969, 218.583, 0));
+	addEntities(entities.pine3(49.563, 227.208, 0));
+	addEntities(entities.pine3(48.031, 236.500, 0));
+	addEntities(entities.pine3(75.000, 230.333, 0));
+	addEntities(entities.pine3(91.156, 222.583, 0));
+	addEntities(entities.pine3(97.656, 224.375, 0));
+	addEntities(entities.pine3(109.375, 219.625, 0));
+	addEntities(entities.pine3(111.563, 195.125, 0));
+	addEntities(entities.pine3(134.000, 192.292, 0));
+	addEntities(entities.pine3(149.594, 170.667, 0));
+	addEntities(entities.pine3(145.188, 163.458, 0));
+	addEntities(entities.pine3(185.031, 177.333, 0));
+	addEntities(entities.pine3(188.531, 189.417, 0));
+	addEntities(entities.pine3(176.125, 214.292, 0));
+	addEntities(entities.pine3(180.719, 220.458, 0));
+	addEntities(entities.pine3(137.250, 247.292, 0));
+	addEntities(entities.pine3(123.219, 258.625, 0));
+	addEntities(entities.pine3(129.125, 267.583, 0));
+	addEntities(entities.pine3(120.469, 285.292, 0));
+	addEntities(entities.pine3(130.813, 285.667, 0));
+	addEntities(entities.pine3(131.219, 277.500, 0));
+	addEntities(entities.pine3(142.031, 279.250, 0));
+	addEntities(entities.pine3(147.031, 264.292, 0));
+	addEntities(entities.pine3(160.688, 259.208, 0));
+	addEntities(entities.pine3(159.313, 281.500, 0));
+	addEntities(entities.pine3(161.625, 286.042, 0));
+	addEntities(entities.pine3(156.969, 285.250, 0));
+	addEntities(entities.pine3(171.906, 277.958, 0));
+	addEntities(entities.pine3(181.438, 267.208, 0));
+	addEntities(entities.pine3(178.781, 280.250, 0));
+	addEntities(entities.pine3(188.563, 276.625, 0));
+	addEntities(entities.pine3(189.125, 284.208, 0));
+	addEntities(entities.pine3(200.563, 281.292, 0));
+	addEntities(entities.pine3(206.313, 283.958, 0));
+	addEntities(entities.pine3(212.563, 276.542, 0));
+	addEntities(entities.pine3(220.781, 281.167, 0));
+	addEntities(entities.pine3(230.031, 282.000, 0));
+	addEntities(entities.pine3(240.375, 279.583, 0));
+	addEntities(entities.pine3(248.531, 284.083, 0));
+	addEntities(entities.pine3(264.594, 276.583, 0));
+	addEntities(entities.pine3(272.031, 277.958, 0));
+	addEntities(entities.pine3(281.500, 284.125, 0));
+	addEntities(entities.pine3(279.906, 281.708, 0));
+	addEntities(entities.pine3(302.000, 277.833, 0));
+	addEntities(entities.pine3(299.688, 285.750, 0));
+	addEntities(entities.pine3(312.906, 279.167, 0));
+	addEntities(entities.pine3(311.219, 285.500, 0));
+	addEntities(entities.pine3(338.625, 278.792, 0));
+	addEntities(entities.pine3(346.125, 268.667, 0));
+	addEntities(entities.pine3(338.063, 269.000, 0));
+	addEntities(entities.pine3(332.094, 260.583, 0));
+	addEntities(entities.pine3(332.438, 267.000, 0));
+	addEntities(entities.pine3(345.844, 282.708, 0));
+	addEntities(entities.pine3(349.031, 286.583, 0));
+	addEntities(entities.pine3(341.813, 287.333, 0));
+	addEntities(entities.pine3(334.094, 285.833, 0));
+	addEntities(entities.pine3(327.875, 284.083, 0));
+	addEntities(entities.pine3(347.625, 261.375, 0));
+	addEntities(entities.pine3(349.781, 269.042, 0));
+	addEntities(entities.pine3(351.063, 260.083, 0));
+	addEntities(entities.pine3(348.969, 253.167, 0));
+	addEntities(entities.pine3(340.531, 250.375, 0));
+	addEntities(entities.pine3(337.969, 246.708, 0));
+	addEntities(entities.pine3(335.000, 245.375, 0));
+	addEntities(entities.pine3(332.688, 250.875, 0));
+	addEntities(entities.pine3(350.594, 231.667, 0));
+	addEntities(entities.pine3(332.500, 230.167, 0));
+	addEntities(entities.pine3(330.156, 214.500, 0));
+	addEntities(entities.pine3(333.719, 209.958, 0));
+	addEntities(entities.pine3(335.094, 227, 0));
+	addEntities(entities.pine3(329.156, 192.208, 0));
+	addEntities(entities.pine3(333.594, 194.792, 0));
+	addEntities(entities.pine3(336.719, 185.083, 0));
+	addEntities(entities.pine3(332.938, 174.667, 0));
+	addEntities(entities.pine3(330.031, 152.375, 0));
+	addEntities(entities.pine3(333.750, 141.750, 0));
+	addEntities(entities.pine3(336.594, 132.500, 0));
+	addEntities(entities.pine3(343.781, 116.500, 0));
+	addEntities(entities.pine3(339.219, 107.542, 0));
+	addEntities(entities.pine3(328.563, 108.000, 0));
+	addEntities(entities.pine3(332.688, 70.250, 0));
+	addEntities(entities.pine3(340.344, 59.333, 0));
+	addEntities(entities.pine3(335.344, 60.000, 0));
+	addEntities(entities.pine3(330.563, 57.375, 0));
+	addEntities(entities.pine3(334.094, 50.000, 0));
+	addEntities(entities.pine3(334.219, 35.958, 0));
+	addEntities(entities.pine3(343.125, 24.375, 0));
+	addEntities(entities.pine3(328.594, 17.583, 0));
+	addEntities(entities.pine3(343.125, 4.667, 0));
+	addEntities(entities.pine3(350.594, 15.958, 0));
+	addEntities(entities.pine3(311.750, 8.375, 0));
+	addEntities(entities.pine3(304.406, 7.958, 0));
+	addEntities(entities.pine3(306.563, 12.625, 0));
+	addEntities(entities.pine3(303.500, 17.708, 0));
+	addEntities(entities.pine3(303.875, 26.542, 0));
+	addEntities(entities.pine3(311.375, 29.375, 0));
+	addEntities(entities.pine3(310.844, 19.917, 0));
+	addEntities(entities.pine3(314.094, 13.750, 0));
+	addEntities(entities.pine3(312.781, 35.208, 0));
+	addEntities(entities.pine3(299.406, 48.500, 0));
+	addEntities(entities.pine3(310.531, 71.125, 0));
+	addEntities(entities.pine3(305.406, 73.542, 0));
+	addEntities(entities.pine3(312.469, 77.542, 0));
+	addEntities(entities.pine3(306.000, 86.083, 0));
+	addEntities(entities.pine3(300.594, 86.292, 0));
+	addEntities(entities.pine3(303.969, 94.167, 0));
+	addEntities(entities.pine3(313.250, 92.833, 0));
+	addEntities(entities.pine3(306.688, 105.167, 0));
+	addEntities(entities.pine3(303.813, 114.458, 0));
+	addEntities(entities.pine3(308.125, 118.250, 0));
+	addEntities(entities.pine3(314.313, 134.417, 0));
+	addEntities(entities.pine3(305.188, 131.958, 0));
+	addEntities(entities.pine3(305.344, 153.042, 0));
+	addEntities(entities.pine3(307.531, 166.750, 0));
+	addEntities(entities.pine3(302.063, 161.042, 0));
+	addEntities(entities.pine3(299.563, 175.667, 0));
+	addEntities(entities.pine3(306.188, 182.917, 0));
+	addEntities(entities.pine3(311.188, 192.667, 0));
+	addEntities(entities.pine3(308.594, 209.250, 0));
+	addEntities(entities.pine3(306.688, 224.625, 0));
+	addEntities(entities.pine3(301.438, 226.250, 0));
+	addEntities(entities.pine3(306.875, 246.042, 0));
+	addEntities(entities.pine3(306.719, 257.583, 0));
+	addEntities(entities.pine3(302.438, 252.542, 0));
+	addEntities(entities.pine3(309.344, 266.208, 0));
+	addEntities(entities.pine3(299.688, 263.292, 0));
+	addEntities(entities.pine3(282.938, 261.333, 0));
+	addEntities(entities.pine3(268.656, 259.500, 0));
+	addEntities(entities.pine3(254.531, 246.917, 0));
+	addEntities(entities.pine3(245.000, 265.458, 0));
+	addEntities(entities.pine3(238.813, 248.500, 0));
+	addEntities(entities.pine3(226.594, 251.750, 0));
+	addEntities(entities.pine3(214.625, 245.167, 0));
+	addEntities(entities.pine3(209.656, 263.458, 0));
+	addEntities(entities.pine3(198.969, 254.917, 0));
+	addEntities(entities.pine3(187.781, 256.417, 0));
+	addEntities(entities.pine3(181.844, 250.000, 0));
+	addEntities(entities.pine3(169.781, 244.375, 0));
+	addEntities(entities.pine3(158.344, 245.250, 0));
+	addEntities(entities.pine3(146.906, 231.042, 0));
+	addEntities(entities.pine3(141.625, 220.500, 0));
+	addEntities(entities.pine3(124.625, 224.250, 0));
+	addEntities(entities.pine3(138.344, 178.250, 0));
+	addEntities(entities.pine3(198.750, 175.500, 0));
+	addEntities(entities.pine3(219.063, 141.667, 0));
+	addEntities(entities.pine3(206.125, 122.542, 0));
+	addEntities(entities.pine3(199.125, 96.792, 0));
+	addEntities(entities.pine3(266.250, 26.958, 0));
+	addEntities(entities.pine3(265.688, 11.083, 0));
+	addEntities(entities.pine3(273.406, 0.417, 0));
+	addEntities(entities.pine3(275.063, 9.958, 0));
+	addEntities(entities.pine3(272.063, 29.917, 0));
+	addEntities(entities.pine3(273.781, 39.583, 0));
+	addEntities(entities.pine3(272.719, 53.000, 0));
+	addEntities(entities.pine3(310.594, 158.167, 0));
+	addEntities(entities.pine3(310.094, 174.083, 0));
+	addEntities(entities.pine3(313.344, 213.375, 0));
+	addEntities(entities.pine3(311.750, 258.917, 0));
+	addEntities(entities.pine3(191.250, 54.292, 0));
+	addEntities(entities.pine3(197.969, 59.417, 0));
+	add(entities.tree3(165.313, 18.542));
+	add(entities.tree3(163.844, 12.500));
+	add(entities.tree3(157.594, 22.792));
+	add(entities.tree3(145.031, 18.375));
+	add(entities.tree3(147.281, 2.083));
+	add(entities.tree3(135.031, 8.958));
+	add(entities.tree3(125.125, 7.500));
+	add(entities.tree3(115.906, 5.333));
+	add(entities.tree3(96.875, 7.833));
+	add(entities.tree3(93.000, 20.708));
+	add(entities.tree3(90.375, 34.083));
+	add(entities.tree3(84.688, 24.792));
+	add(entities.tree3(91.219, 2.708));
+	add(entities.tree3(72.750, 13.333));
+	add(entities.tree3(75.656, 18.417));
+	add(entities.tree3(69.031, 27.208));
+	add(entities.tree3(54.875, 23.875));
+	add(entities.tree3(55.406, 40.417));
+	add(entities.tree3(52.406, 48.583));
+	add(entities.tree3(60.969, 47.708));
+	add(entities.tree3(65.813, 52.167));
+	add(entities.tree3(28.625, 58.208));
+	add(entities.tree3(13.906, 52.458));
+	add(entities.tree3(12.781, 77.667));
+	add(entities.tree3(9.344, 47.125));
+	add(entities.tree3(5.656, 29.000));
+	add(entities.tree3(1.938, 12.792));
+	add(entities.tree3(1.781, 41.125));
+	add(entities.tree3(32.094, 77.542));
+	add(entities.tree3(19.281, 76.375));
+	add(entities.tree3(28.219, 65.833));
+	add(entities.tree3(25.906, 62.875));
+	add(entities.tree3(33.813, 67.083));
+	add(entities.tree3(49.031, 71.833));
+	add(entities.tree3(62.969, 72.167));
+	add(entities.tree3(76.906, 90.083));
+	add(entities.tree3(90.844, 82.625));
+	add(entities.tree3(98.969, 98.875));
+	add(entities.tree3(118.594, 94.083));
+	add(entities.tree3(125.625, 96.292));
+	add(entities.tree3(144.969, 110.542));
+	add(entities.tree3(146.813, 86.125));
+	add(entities.tree3(145.469, 60.000));
+	add(entities.tree3(153.969, 37.250));
+	add(entities.tree3(187.750, 21.042));
+	add(entities.tree3(184.813, 33.208));
+	add(entities.tree3(191.000, 47.667));
+	add(entities.tree3(211.531, 48.042));
+	add(entities.tree3(216.281, 17.917));
+	add(entities.tree3(222.781, 9.333));
+	add(entities.tree3(226.875, 1.208));
+	add(entities.tree3(214.188, 8.583));
+	add(entities.tree3(202.375, 11.083));
+	add(entities.tree3(268.719, 14.458));
+	add(entities.tree3(245.969, 19.583));
+	add(entities.tree3(261.594, 41.000));
+	add(entities.tree3(285.031, 18.583));
+	add(entities.tree3(281.375, 9.542));
+	add(entities.tree3(298.969, 5.875));
+	add(entities.tree3(309.531, 1.500));
+	add(entities.tree3(306.219, 20.875));
+	add(entities.tree3(314.531, 36.833));
+	add(entities.tree3(314.906, 79.292));
+	add(entities.tree3(302.438, 94.792));
+	add(entities.tree3(299.031, 103.417));
+	add(entities.tree3(315.063, 118.292));
+	add(entities.tree3(306.469, 125.042));
+	add(entities.tree3(299.719, 142.375));
+	add(entities.tree3(309.594, 159.042));
+	add(entities.tree3(304.406, 176.167));
+	add(entities.tree3(314.063, 209.333));
+	add(entities.tree3(303.781, 231.125));
+	add(entities.tree3(310.938, 250.333));
+	add(entities.tree3(310.125, 268.000));
+	add(entities.tree3(310.000, 286.542));
+	add(entities.tree3(304.875, 277.333));
+	add(entities.tree3(344.969, 285.750));
+	add(entities.tree3(347.438, 254.208));
+	add(entities.tree3(342.281, 245.375));
+	add(entities.tree3(334.313, 248.458));
+	add(entities.tree3(334.094, 222.417));
+	add(entities.tree3(331.875, 201.042));
+	add(entities.tree3(345.063, 203.167));
+	add(entities.tree3(337.656, 194.792));
+	add(entities.tree3(341.063, 172.792));
+	add(entities.tree3(337.313, 163.833));
+	add(entities.tree3(332.531, 147.458));
+	add(entities.tree3(351.094, 119.875));
+	add(entities.tree3(343.438, 109.458));
+	add(entities.tree3(331.375, 84.792));
+	add(entities.tree3(348.188, 72.208));
+	add(entities.tree3(333.281, 51.917));
+	add(entities.tree3(343.438, 60.000));
+	add(entities.tree3(333.031, 34.042));
+	add(entities.tree3(349.813, 17.125));
+	add(entities.tree3(331.750, 8.792));
+	add(entities.tree3(346.344, 9.667));
+	add(entities.tree3(275.219, 59.375));
+	add(entities.tree3(274.188, 80.000));
+	add(entities.tree3(271.219, 99.208));
+	add(entities.tree3(282.219, 125.833));
+	add(entities.tree3(281.031, 146.250));
+	add(entities.tree3(283.688, 180.292));
+	add(entities.tree3(299.344, 199.375));
+	add(entities.tree3(278.969, 280.250));
+	add(entities.tree3(275.188, 248.917));
+	add(entities.tree3(273.594, 219.250));
+	add(entities.tree3(273.688, 194.542));
+	add(entities.tree3(248.750, 185.208));
+	add(entities.tree3(236.813, 214.083));
+	add(entities.tree3(234.531, 257.208));
+	add(entities.tree3(227.938, 277.542));
+	add(entities.tree3(202.000, 278.417));
+	add(entities.tree3(180.500, 280.708));
+	add(entities.tree3(173.656, 268.875));
+	add(entities.tree3(152.750, 275.917));
+	add(entities.tree3(129.250, 261.292));
+	add(entities.tree3(118.688, 280.708));
+	add(entities.tree3(109.688, 268.625));
+	add(entities.tree3(90.500, 276.125));
+	add(entities.tree3(73.000, 268.458));
+	add(entities.tree3(48.688, 268.000));
+	add(entities.tree3(48.063, 279.042));
+	add(entities.tree3(22.063, 233.375));
+	add(entities.tree3(4.156, 224.292));
+	add(entities.tree3(15.188, 280.458));
+	add(entities.tree3(6.969, 265.750));
+	add(entities.tree3(52.563, 230.458));
+	add(entities.tree3(79.875, 217.500));
+	add(entities.tree3(89.594, 190.792));
+	add(entities.tree3(95.563, 171.208));
+	add(entities.tree3(66.313, 145.042));
+	add(entities.tree3(42.438, 133.958));
+	add(entities.tree3(21.594, 128.375));
+	add(entities.tree3(14.281, 119.708));
+	add(entities.tree3(6.281, 140.333));
+	add(entities.tree3(38.906, 4.750));
+	add(entities.tree3(18.813, 18.000));
+	add(entities.tree3(152.125, 141.750));
+	add(entities.tree3(157.406, 121.708));
+	add(entities.tree3(188.375, 102.250));
+	add(entities.tree3(200.250, 76.667));
+	add(entities.tree3(227.719, 104.042));
+	add(entities.tree3(244.188, 142.875));
+	add(entities.tree3(243.781, 151.792));
+	add(entities.tree3(228.000, 142.125));
+	add(entities.tree3(221.750, 134.000));
+	add(entities.tree3(270.594, 133.792));
+	add(entities.tree3(253.625, 130.625));
+	add(entities.tree3(248.375, 125.833));
+	add(entities.tree3(255.938, 90.833));
+	add(entities.tree3(237.563, 92.750));
+	add(entities.tree3(227.719, 91.000));
+	add(entities.tree3(151.063, 174.000));
+	add(entities.tree3(135.500, 203.708));
+	add(entities.tree3(113.813, 215.167));
+	add(entities.tree3(103.938, 247.542));
+	add(entities.tree3(99.563, 257.875));
+	add(entities.tree3(76.000, 250.375));
+	add(entities.tree3(58.250, 249.750));
+	add(entities.tree3(114.594, 255.958));
+	add(entities.tree3(156.219, 261.667));
+	add(entities.tree3(195.375, 245.083));
+	addEntities(entities.tree5(69.406, 74.875, 0));
+	addEntities(entities.tree5(51.875, 75.458, 0));
+	addEntities(entities.tree5(37.563, 72.333, 0));
+	addEntities(entities.tree5(27.500, 42.250, 0));
+	addEntities(entities.tree5(39.563, 35.958, 0));
+	addEntities(entities.tree5(51.188, 11.208, 0));
+	addEntities(entities.tree5(22.969, 14.250, 0));
+	addEntities(entities.tree5(86.563, 15.250, 0));
+	addEntities(entities.tree5(79.938, 43.542, 0));
+	addEntities(entities.tree5(89.156, 29.458, 0));
+	addEntities(entities.tree5(70.438, 35.625, 0));
+	addEntities(entities.tree5(94.938, 46.875, 0));
+	addEntities(entities.tree5(133.156, 15.458, 0));
+	addEntities(entities.tree5(116.938, 9.292, 0));
+	addEntities(entities.tree5(157.000, 37.792, 0));
+	addEntities(entities.tree5(143.375, 31.292, 0));
+	addEntities(entities.tree5(129.000, 40.125, 0));
+	addEntities(entities.tree5(133.781, 48.500, 0));
+	addEntities(entities.tree5(133.281, 80.958, 0));
+	addEntities(entities.tree5(150.156, 81.917, 0));
+	addEntities(entities.tree5(172.281, 95.708, 0));
+	addEntities(entities.tree5(170.969, 110.875, 0));
+	addEntities(entities.tree5(137.71875, 145, 0));
+	addEntities(entities.tree5(117.250, 137.875, 0));
+	addEntities(entities.tree5(79.469, 112.750, 0));
+	addEntities(entities.tree5(54.281, 105.250, 0));
+	addEntities(entities.tree5(34.281, 110.917, 0));
+	addEntities(entities.tree5(36.781, 135.333, 0));
+	addEntities(entities.tree5(55.094, 135.042, 0));
+	addEntities(entities.tree5(49.125, 152.000, 0));
+	addEntities(entities.tree5(43.813, 153.833, 0));
+	addEntities(entities.tree5(32.531, 124.417, 0));
+	addEntities(entities.tree5(44.563, 222.625, 0));
+	addEntities(entities.tree5(54.719, 230.417, 0));
+	addEntities(entities.tree5(48.656, 246.917, 0));
+	addEntities(entities.tree5(59.063, 284.292, 0));
+	addEntities(entities.tree5(72.438, 284.833, 0));
+	addEntities(entities.tree5(95.563, 284.167, 0));
+	addEntities(entities.tree5(105.906, 260.833, 0));
+	addEntities(entities.tree5(148.063, 280.417, 0));
+	addEntities(entities.tree5(170.125, 283.083, 0));
+	addEntities(entities.tree5(173.906, 277.042, 0));
+	addEntities(entities.tree5(181.469, 285.333, 0));
+	addEntities(entities.tree5(186.188, 277.250, 0));
+	addEntities(entities.tree5(179.719, 268.500, 0));
+	addEntities(entities.tree5(198.094, 268.583, 0));
+	addEntities(entities.tree5(201.969, 285.333, 0));
+	addEntities(entities.tree5(212.031, 280.083, 0));
+	addEntities(entities.tree5(219.156, 279.125, 0));
+	addEntities(entities.tree5(226.563, 282.125, 0));
+	addEntities(entities.tree5(241.875, 285.583, 0));
+	addEntities(entities.tree5(261.125, 284.000, 0));
+	addEntities(entities.tree5(271.063, 286.292, 0));
+	addEntities(entities.tree5(277.719, 276.875, 0));
+	addEntities(entities.tree5(307.469, 264.708, 0));
+	addEntities(entities.tree5(340.344, 267.417, 0));
+	addEntities(entities.tree5(303.844, 250.458, 0));
+	addEntities(entities.tree5(282.438, 255.167, 0));
+	addEntities(entities.tree5(280.031, 248.250, 0));
+	addEntities(entities.tree5(270.406, 248.042, 0));
+	addEntities(entities.tree5(260.781, 245.167, 0));
+	addEntities(entities.tree5(263.438, 257.958, 0));
+	addEntities(entities.tree5(272.188, 265.917, 0));
+	addEntities(entities.tree5(242.688, 266.875, 0));
+	addEntities(entities.tree5(244.094, 253.708, 0));
+	addEntities(entities.tree5(235.906, 247.167, 0));
+	addEntities(entities.tree5(229.063, 248.250, 0));
+	addEntities(entities.tree5(216.719, 247.000, 0));
+	addEntities(entities.tree5(203.375, 244.750, 0));
+	addEntities(entities.tree5(195.719, 255.667, 0));
+	addEntities(entities.tree5(184.719, 252.375, 0));
+	addEntities(entities.tree5(176.844, 256.292, 0));
+	addEntities(entities.tree5(184.125, 261.458, 0));
+	addEntities(entities.tree5(164.625, 256.250, 0));
+	addEntities(entities.tree5(154.219, 253.292, 0));
+	addEntities(entities.tree5(148.781, 248.375, 0));
+	addEntities(entities.tree5(123.125, 244.625, 0));
+	addEntities(entities.tree5(118.188, 258.000, 0));
+	addEntities(entities.tree5(97.469, 250.208, 0));
+	addEntities(entities.tree5(85.438, 255.417, 0));
+	addEntities(entities.tree5(78.844, 250.250, 0));
+	addEntities(entities.tree5(60.969, 253.417, 0));
+	addEntities(entities.tree5(48.531, 232.208, 0));
+	addEntities(entities.tree5(101.156, 218.583, 0));
+	addEntities(entities.tree5(126.313, 214.000, 0));
+	addEntities(entities.tree5(147.906, 216.917, 0));
+	addEntities(entities.tree5(156.906, 221.792, 0));
+	addEntities(entities.tree5(167.344, 210.167, 0));
+	addEntities(entities.tree5(193.594, 218.667, 0));
+	addEntities(entities.tree5(201.563, 229.083, 0));
+	addEntities(entities.tree5(222.313, 217.958, 0));
+	addEntities(entities.tree5(241.656, 225.625, 0));
+	addEntities(entities.tree5(239.531, 216.250, 0));
+	addEntities(entities.tree5(259.906, 215.250, 0));
+	addEntities(entities.tree5(266.500, 230.125, 0));
+	addEntities(entities.tree5(302.750, 221.875, 0));
+	addEntities(entities.tree5(304.969, 214.750, 0));
+	addEntities(entities.tree5(332.375, 216.583, 0));
+	addEntities(entities.tree5(347.938, 198.208, 0));
+	addEntities(entities.tree5(333.438, 156.292, 0));
+	addEntities(entities.tree5(344.625, 107.417, 0));
+	addEntities(entities.tree5(333.125, 94.500, 0));
+	addEntities(entities.tree5(331.969, 75.000, 0));
+	addEntities(entities.tree5(337.500, 52.583, 0));
+	addEntities(entities.tree5(344.656, 2.625, 0));
+	addEntities(entities.tree5(349.875, 0.833, 0));
+	addEntities(entities.tree5(307.563, 23.625, 0));
+	addEntities(entities.tree5(282.594, 21.750, 0));
+	addEntities(entities.tree5(275.031, 35.667, 0));
+	addEntities(entities.tree5(274.438, 49.208, 0));
+	addEntities(entities.tree5(251.063, 57.000, 0));
+	addEntities(entities.tree5(218.250, 52.542, 0));
+	addEntities(entities.tree5(179.156, 85.667, 0));
+	addEntities(entities.tree5(169.625, 75.458, 0));
+	addEntities(entities.tree5(201.063, 16.458, 0));
+	addEntities(entities.tree5(234.219, 16.125, 0));
+	addEntities(entities.tree5(276.531, 24.917, 0));
+	addEntities(entities.tree5(225.156, 19.958, 0));
+	addEntities(entities.tree5(124.938, 32.542, 0));
+	addEntities(entities.tree5(97.719, 55.750, 0));
+	addEntities(entities.tree5(77.531, 74.500, 0));
+	addEntities(entities.tree4(39.563, 17.750, 0));
+	addEntities(entities.tree4(24.125, 19.792, 0));
+	addEntities(entities.tree4(22.500, 1.625, 0));
+	addEntities(entities.tree4(58.281, 5.750, 0));
+	addEntities(entities.tree4(123.625, 75.708, 0));
+	addEntities(entities.tree4(190.188, 37.833, 0));
+	addEntities(entities.tree4(208.875, 38.083, 0));
+	addEntities(entities.tree4(199.063, 43.167, 0));
+	addEntities(entities.tree4(214.063, 32.542, 0));
+	addEntities(entities.tree4(219.688, 26.833, 0));
+	addEntities(entities.tree4(239.281, 17.917, 0));
+	addEntities(entities.tree4(254.156, 17.125, 0));
+	addEntities(entities.tree4(274.938, 19.167, 0));
+	addEntities(entities.tree4(278.219, 28.083, 0));
+	addEntities(entities.tree4(276.719, 44.083, 0));
+	addEntities(entities.tree4(277.625, 56.292, 0));
+	addEntities(entities.tree4(265.438, 75.500, 0));
+	addEntities(entities.tree4(255.469, 73.958, 0));
+	addEntities(entities.tree4(251.969, 79.542, 0));
+	addEntities(entities.tree4(269.625, 84.125, 0));
+	addEntities(entities.tree4(284.469, 83.333, 0));
+	addEntities(entities.tree4(276.750, 97.250, 0));
+	addEntities(entities.tree4(285.719, 104.458, 0));
+	addEntities(entities.tree4(299.406, 128.042, 0));
+	addEntities(entities.tree4(302.375, 141.167, 0));
+	addEntities(entities.tree4(311.500, 137.500, 0));
+	addEntities(entities.tree4(304.750, 160.042, 0));
+	addEntities(entities.tree4(302.219, 170.542, 0));
+	addEntities(entities.tree4(307.500, 189.833, 0));
+	addEntities(entities.tree4(285.094, 198.625, 0));
+	addEntities(entities.tree4(276.531, 208.542, 0));
+	addEntities(entities.tree4(245.531, 199.583, 0));
+	addEntities(entities.tree4(253.719, 198.417, 0));
+	addEntities(entities.tree4(236.125, 182.667, 0));
+	addEntities(entities.tree4(215.563, 183.250, 0));
+	addEntities(entities.tree4(230.781, 162.125, 0));
+	addEntities(entities.tree4(212.219, 202.083, 0));
+	addEntities(entities.tree4(223.719, 222.167, 0));
+	addEntities(entities.tree4(225.594, 231.625, 0));
+	addEntities(entities.tree4(211.219, 216.500, 0));
+	addEntities(entities.tree4(203.813, 223.583, 0));
+	addEntities(entities.tree4(200.406, 186.750, 0));
+	addEntities(entities.tree4(196.781, 193.792, 0));
+	addEntities(entities.tree4(196.813, 178.417, 0));
+	addEntities(entities.tree4(197.594, 167.083, 0));
+	addEntities(entities.tree4(195.156, 153.458, 0));
+	addEntities(entities.tree4(188.844, 137.167, 0));
+	addEntities(entities.tree4(185.063, 124.875, 0));
+	addEntities(entities.tree4(169.000, 130.750, 0));
+	addEntities(entities.tree4(163.250, 119.500, 0));
+	addEntities(entities.tree4(139.844, 119.417, 0));
+	addEntities(entities.tree4(122.813, 144.417, 0));
+	addEntities(entities.tree4(115.188, 151.083, 0));
+	addEntities(entities.tree4(100.094, 136.708, 0));
+	addEntities(entities.tree4(76.156, 113.750, 0));
+	addEntities(entities.tree7(34.469, 115.708, 0));
+	addEntities(entities.tree7(34.594, 125.208, 0));
+	addEntities(entities.tree7(69.625, 102.958, 0));
+	addEntities(entities.tree7(78.156, 117.167, 0));
+	addEntities(entities.tree7(85.844, 122.000, 0));
+	addEntities(entities.tree7(95.500, 143.292, 0));
+	addEntities(entities.tree7(112.906, 153.500, 0));
+	addEntities(entities.tree7(108.188, 157.750, 0));
+	addEntities(entities.tree7(114.406, 179.542, 0));
+	addEntities(entities.tree7(114.031, 191.958, 0));
+	addEntities(entities.tree7(118.406, 207.375, 0));
+	addEntities(entities.tree7(113.750, 223.333, 0));
+	addEntities(entities.tree7(120.750, 247.958, 0));
+	addEntities(entities.tree7(105.656, 253.167, 0));
+	addEntities(entities.tree7(89.844, 250.208, 0));
+	addEntities(entities.tree7(73.094, 254.417, 0));
+	addEntities(entities.tree7(53.375, 250.375, 0));
+	addEntities(entities.tree7(263.875, 224.833, 0));
+	addEntities(entities.tree7(277.875, 251.333, 0));
+	addEntities(entities.tree7(269.938, 268.125, 0));
+	addEntities(entities.tree7(266.188, 262.167, 0));
+	addEntities(entities.tree7(244.063, 260.000, 0));
+	addEntities(entities.tree7(234.250, 267.708, 0));
+	addEntities(entities.tree7(226.000, 259.458, 0));
+	addEntities(entities.tree7(212.125, 264.708, 0));
+	addEntities(entities.tree7(196.625, 259.375, 0));
+	addEntities(entities.tree7(174.281, 259.000, 0));
+	addEntities(entities.tree7(181.531, 277.667, 0));
+	addEntities(entities.tree7(173.313, 282.292, 0));
+	addEntities(entities.tree7(177.344, 285.250, 0));
+	addEntities(entities.tree7(146.813, 254.708, 0));
+	addEntities(entities.tree7(145.063, 249.583, 0));
+	addEntities(entities.tree7(128.656, 248.000, 0));
+	addEntities(entities.tree7(115.906, 262.375, 0));
+	addEntities(entities.tree7(120.344, 267.333, 0));
+	addEntities(entities.tree7(108.719, 250.500, 0));
+	addEntities(entities.tree7(77.625, 256.167, 0));
+	addEntities(entities.tree7(70.000, 257.792, 0));
+	addEntities(entities.tree7(59.719, 258.375, 0));
+	addEntities(entities.tree7(51.875, 243.667, 0));
+	addEntities(entities.tree7(49.188, 258.458, 0));
+	addEntities(entities.pine(51.000, 253.417, 0));
+	addEntities(entities.pine(62.250, 261.958, 0));
+	addEntities(entities.pine(87.344, 286.208, 0));
+	addEntities(entities.pine(98.031, 286.083, 0));
+	addEntities(entities.pine(114.594, 266.083, 0));
+	addEntities(entities.pine(151.250, 264.583, 0));
+	addEntities(entities.pine(171.031, 259.333, 0));
+	addEntities(entities.pine(174.219, 285.833, 0));
+	addEntities(entities.pine(214.531, 266.625, 0));
+	addEntities(entities.pine(207.031, 262.250, 0));
+	addEntities(entities.pine(193.875, 263.792, 0));
+	addEntities(entities.pine(235.625, 264.458, 0));
+	addEntities(entities.pine(249.031, 261.250, 0));
+	addEntities(entities.pine(257.656, 266.375, 0));
+	addEntities(entities.pine(270.156, 263.917, 0));
+	addEntities(entities.pine(275.188, 279.917, 0));
+	addEntities(entities.pine(277.875, 286.292, 0));
+	addEntities(entities.pine(273.969, 257.333, 0));
+	addEntities(entities.pine(259.531, 254.917, 0));
+	addEntities(entities.pine(232.094, 253.750, 0));
+	addEntities(entities.pine(199.531, 247.833, 0));
+	addEntities(entities.pine(209.781, 244.292, 0));
+	addEntities(entities.pine(173.656, 246.833, 0));
+	addEntities(entities.pine(163.625, 246.208, 0));
+	addEntities(entities.pine(118.906, 245.083, 0));
+	addEntities(entities.pine(110.688, 256.375, 0));
+	addEntities(entities.pine(88.375, 256.875, 0));
+	addEntities(entities.pine(80.750, 244.750, 0));
+	addEntities(entities.pine(71.656, 261.917, 0));
+	addEntities(entities.pine(46.000, 230.083, 0));
+	addEntities(entities.pine(57.188, 216.500, 0));
+	addEntities(entities.pine(107.406, 210.708, 0));
+	addEntities(entities.pine(122.094, 207.250, 0));
+	addEntities(entities.pine(142.875, 195.208, 0));
+	addEntities(entities.pine(144.125, 209.042, 0));
+	addEntities(entities.pine(163.406, 196.625, 0));
+	addEntities(entities.pine(170.281, 205.208, 0));
+	addEntities(entities.pine(186.563, 191.875, 0));
+	addEntities(entities.pine(209.219, 206.417, 0));
+	addEntities(entities.pine(222.031, 201.583, 0));
+	addEntities(entities.pine(230.781, 214.042, 0));
+	addEntities(entities.pine(241.938, 218.417, 0));
+	addEntities(entities.pine(257.156, 212.667, 0));
+	addEntities(entities.pine(279.344, 181.583, 0));
+	addEntities(entities.pine(213.125, 189.083, 0));
+	addEntities(entities.pine(216.688, 174.000, 0));
+	addEntities(entities.pine(217.688, 162.167, 0));
+	addEntities(entities.pine(209.594, 159.500, 0));
+	addEntities(entities.pine(187.063, 152.250, 0));
+	addEntities(entities.pine(171.781, 161.667, 0));
+	addEntities(entities.pine(158.500, 154.000, 0));
+	addEntities(entities.pine(133.563, 151.208, 0));
+	addEntities(entities.pine(59.781, 139.542, 0));
+	addEntities(entities.pine(64.438, 147.583, 0));
+	addEntities(entities.pine(43.219, 148.083, 0));
+	addEntities(entities.pine(50.750, 142.917, 0));
+	addEntities(entities.pine(61.031, 108.458, 0));
+	addEntities(entities.pine(55.031, 102.208, 0));
+	addEntities(entities.pine(98.656, 129.750, 0));
+	addEntities(entities.pine(90.531, 124.458, 0));
+	addEntities(entities.pine(172.938, 114.625, 0));
+	addEntities(entities.pine(167.031, 107.000, 0));
+	addEntities(entities.pine(185.469, 108.667, 0));
+	addEntities(entities.pine(196.094, 116.667, 0));
+	addEntities(entities.pine(193.313, 90.083, 0));
+	addEntities(entities.pine(155.344, 94.500, 0));
+	addEntities(entities.pine(142.813, 88.417, 0));
+	addEntities(entities.pine(130.531, 78.167, 0));
+	addEntities(entities.pine(109.844, 70.583, 0));
+	addEntities(entities.pine(105.063, 59.167, 0));
+	addEntities(entities.pine(95.688, 58.208, 0));
+	addEntities(entities.pine(68.000, 67.250, 0));
+	addEntities(entities.pine(54.500, 78.458, 0));
+	addEntities(entities.pine(86.250, 30.167, 0));
+	addEntities(entities.pine(109.250, 1.125, 0));
+	addEntities(entities.pine(114.844, 13.708, 0));
+	addEntities(entities.pine(131.125, 13.417, 0));
+	addEntities(entities.pine(145.031, 34.542, 0));
+	addEntities(entities.pine(140.719, 48.500, 0));
+	addEntities(entities.pine(130.125, 42.000, 0));
+	addEntities(entities.pine(164.375, 40.833, 0));
+	addEntities(entities.pine(188.000, 32.833, 0));
+	addEntities(entities.pine(209.750, 22.042, 0));
+	addEntities(entities.pine(212.750, 11.792, 0));
+	addEntities(entities.pine(221.156, 31.083, 0));
+	addEntities(entities.pine5(275.844, 50.708, 0));
+	addEntities(entities.pine5(281.844, 44.958, 0));
+	addEntities(entities.pine5(272.313, 38.417, 0));
+	addEntities(entities.pine5(281.094, 23.375, 0));
+	addEntities(entities.pine5(276.313, 15.583, 0));
+	addEntities(entities.pine5(257.563, 13.708, 0));
+	addEntities(entities.pine5(247.563, 21.292, 0));
+	addEntities(entities.pine5(246.594, 11.333, 0));
+	addEntities(entities.pine5(242.844, 14.667, 0));
+	addEntities(entities.pine5(235.313, 20.458, 0));
+	addEntities(entities.pine5(225.531, 12.042, 0));
+	addEntities(entities.pine5(216.938, 13.667, 0));
+	addEntities(entities.pine5(209.656, 10.458, 0));
+	addEntities(entities.pine5(202.438, 19.708, 0));
+	addEntities(entities.pine5(199.063, 13.583, 0));
+	addEntities(entities.pine5(196.813, 20.958, 0));
+	addEntities(entities.pine5(201.281, 34.333, 0));
+	addEntities(entities.pine5(195.281, 39.458, 0));
+	addEntities(entities.pine5(205.781, 53.083, 0));
+	addEntities(entities.pine5(212.156, 56.583, 0));
+	addEntities(entities.pine5(221.250, 50.917, 0));
+	addEntities(entities.pine5(227.438, 57.167, 0));
+	addEntities(entities.pine5(231.281, 50.542, 0));
+	addEntities(entities.pine5(236.719, 55.875, 0));
+	addEntities(entities.pine5(259.000, 55.875, 0));
+	addEntities(entities.pine5(279.781, 54.958, 0));
+	addEntities(entities.pine5(286.094, 50.000, 0));
+	addEntities(entities.pine5(276.844, 38.417, 0));
+	addEntities(entities.pine5(302.344, 29.750, 0));
+	addEntities(entities.pine5(303.063, 11.708, 0));
+	addEntities(entities.pine5(333.313, 20.542, 0));
+	addEntities(entities.pine5(331.938, 6.333, 0));
+	addEntities(entities.pine5(350.469, 5.458, 0));
+	addEntities(entities.pine5(342.781, 34.542, 0));
+	addEntities(entities.pine5(342.688, 55.333, 0));
+	addEntities(entities.pine5(341.188, 108.792, 0));
+	addEntities(entities.pine5(331.813, 118.208, 0));
+	addEntities(entities.pine5(332.469, 136.458, 0));
+	addEntities(entities.pine5(335.406, 162.500, 0));
+	addEntities(entities.pine5(335.125, 198.042, 0));
+	addEntities(entities.pine5(346.281, 202.000, 0));
+	addEntities(entities.pine5(349.250, 227.083, 0));
+	addEntities(entities.pine5(306.500, 219.958, 0));
+	addEntities(entities.pine5(310.750, 214.875, 0));
+	addEntities(entities.pine5(312.031, 221.125, 0));
+	addEntities(entities.pine5(308.875, 182.042, 0));
+	addEntities(entities.pine5(277.000, 168.542, 0));
+	addEntities(entities.pine5(280.250, 155.667, 0));
+	addEntities(entities.pine5(284.281, 149.833, 0));
+	addEntities(entities.pine5(281.969, 136.042, 0));
+	addEntities(entities.pine5(278.750, 94.458, 0));
+	addEntities(entities.pine5(277.313, 108.417, 0));
+	addEntities(entities.pine5(280.813, 100.917, 0));
+	addEntities(entities.pine5(273.438, 86.750, 0));
+	addEntities(entities.pine5(258.469, 71.542, 0));
+	addEntities(entities.pine5(272.375, 70.042, 0));
+	addEntities(entities.pine5(257.813, 80.625, 0));
+	addEntities(entities.pine5(252.781, 76.083, 0));
+	addEntities(entities.pine5(247.875, 80.792, 0));
+	addEntities(entities.pine5(237.281, 77.500, 0));
+	addEntities(entities.pine5(230.125, 75.083, 0));
+	addEntities(entities.pine5(231.594, 83.333, 0));
+	addEntities(entities.pine5(234.844, 80.250, 0));
+	addEntities(entities.pine5(223.031, 74.500, 0));
+	addEntities(entities.pine5(214.938, 81.250, 0));
+	addEntities(entities.pine5(222.625, 85.875, 0));
+	addEntities(entities.pine5(197.781, 82.417, 0));
+	addEntities(entities.pine5(195.781, 77.667, 0));
+	addEntities(entities.pine5(184.813, 76.625, 0));
+	addEntities(entities.pine5(176.063, 91.667, 0));
+	addEntities(entities.pine5(169.750, 101.208, 0));
+	addEntities(entities.pine5(176.313, 123.667, 0));
+	addEntities(entities.pine5(183.031, 133.375, 0));
+	addEntities(entities.pine5(183.656, 148.875, 0));
+	addEntities(entities.pine5(189.781, 163.083, 0));
+	addEntities(entities.pine5(181.969, 170.625, 0));
+	addEntities(entities.pine5(176.719, 179.458, 0));
+	addEntities(entities.pine5(135.500, 164.917, 0));
+	addEntities(entities.pine5(121.469, 152.333, 0));
+	addEntities(entities.pine5(112.719, 142.875, 0));
+	addEntities(entities.pine5(104.156, 138.250, 0));
+	addEntities(entities.pine5(77.875, 139.208, 0));
+	addEntities(entities.pine5(79.813, 121.417, 0));
+	addEntities(entities.tree5(56.094, 142.208, 0));
+	addEntities(entities.tree5(61.813, 148.708, 0));
+	addEntities(entities.tree5(45.000, 135.292, 0));
+	addEntities(entities.tree(65.344, 109.292, 0));
+	addEntities(entities.tree(57.219, 111.667, 0));
+	addEntities(entities.tree(62.375, 118.667, 0));
+	addEntities(entities.tree4(59.781, 112.208, 0));
+	addEntities(entities.tree4(58.875, 104.375, 0));
+	addEntities(entities.tree5(48.656, 104.667, 0));
+	addEntities(entities.tree5(63.313, 111.667, 0));
+	addEntities(entities.tree5(66.125, 117.917, 0));
+	addEntities(entities.tree5(76.281, 126.083, 0));
+	addEntities(entities.tree5(88.344, 135.958, 0));
+	addEntities(entities.tree5(106.906, 135.042, 0));
+	addEntities(entities.tree5(115.906, 145.208, 0));
+	addEntities(entities.tree5(103.156, 143.917, 0));
+	addEntities(entities.tree5(87.844, 140.500, 0));
+	addEntities(entities.tree7(58.125, 146.417, 0));
+	addEntities(entities.tree7(60.906, 141.333, 0));
+	addEntities(entities.tree7(47.656, 125.875, 0));
+	addEntities(entities.tree4(36.969, 128.458, 0));
+	addEntities(entities.tree4(53.250, 138.042, 0));
+	addEntities(entities.tree4(83.844, 115.125, 0));
+	addEntities(entities.tree(97.688, 140.833, 0));
+	addEntities(entities.tree(136.625, 157.708, 0));
+	addEntities(entities.tree(108.938, 178.750, 0));
+	addEntities(entities.tree(105.500, 200.917, 0));
+	addEntities(entities.tree(94.875, 220.125, 0));
+	addEntities(entities.tree(145.000, 225.500, 0));
+	addEntities(entities.tree(162.594, 209.375, 0));
+	addEntities(entities.tree(166.938, 188.875, 0));
+	addEntities(entities.tree(166.531, 167.833, 0));
+	addEntities(entities.tree(162.750, 144.917, 0));
+	addEntities(entities.tree(178.156, 100.292, 0));
+	addEntities(entities.tree(218.406, 84.167, 0));
+	addEntities(entities.tree(261.500, 80.083, 0));
+	addEntities(entities.tree(280.906, 75.292, 0));
+	addEntities(entities.tree(277.406, 84.458, 0));
+	addEntities(entities.tree(307.250, 114.417, 0));
+	addEntities(entities.tree(311.250, 127.542, 0));
+	addEntities(entities.tree(308.750, 77.500, 0));
+	addEntities(entities.tree(336.125, 67.583, 0));
+	addEntities(entities.tree7(338.813, 68.833, 0));
+	addEntities(entities.tree7(334.656, 90.875, 0));
+	addEntities(entities.tree7(313.438, 119.458, 0));
+	addEntities(entities.tree7(304.938, 134.708, 0));
+	addEntities(entities.tree5(307.625, 155.583, 0));
+	addEntities(entities.tree5(306.438, 139.042, 0));
+	addEntities(entities.tree5(300.063, 117.708, 0));
+	addEntities(entities.tree5(310.094, 99.042, 0));
+	addEntities(entities.tree5(304.781, 80.958, 0));
+	addEntities(entities.tree5(281.844, 81.542, 0));
+	addEntities(entities.tree5(280.125, 104.708, 0));
+	addEntities(entities.tree5(278.781, 122.417, 0));
+	addEntities(entities.tree5(277.313, 138.833, 0));
+	addEntities(entities.tree5(273.781, 162.292, 0));
+	addEntities(entities.tree5(265.906, 151.625, 0));
+	addEntities(entities.tree5(260.531, 169.083, 0));
+	addEntities(entities.tree5(239.875, 159.000, 0));
+	addEntities(entities.tree5(227.125, 157.833, 0));
+	addEntities(entities.tree5(213.625, 157.125, 0));
+	addEntities(entities.tree5(206.125, 133.500, 0));
+	addEntities(entities.tree5(196.563, 137.208, 0));
+	addEntities(entities.tree5(200.875, 117.417, 0));
+	addEntities(entities.tree5(195.813, 98.250, 0));
+	addEntities(entities.tree5(202.594, 85.542, 0));
+	addEntities(entities.tree5(163.313, 83.333, 0));
+	addEntities(entities.tree5(157.781, 97.208, 0));
+	addEntities(entities.tree8(77.906, 190.167, 0));
+	addEntities(entities.tree8(75.969, 221.667, 0));
+	addEntities(entities.tree8(50.188, 216.333, 0));
+	addEntities(entities.tree8(44.125, 228.208, 0));
+	addEntities(entities.tree8(49.875, 239.417, 0));
+	addEntities(entities.tree8(48.438, 250.958, 0));
+	addEntities(entities.tree8(56.656, 253.000, 0));
+	addEntities(entities.tree8(69.375, 266.792, 0));
+	addEntities(entities.tree8(63.719, 268.250, 0));
+	addEntities(entities.tree8(66.344, 282.792, 0));
+	addEntities(entities.tree8(68.438, 285.500, 0));
+	addEntities(entities.tree8(55.563, 286.125, 0));
+	addEntities(entities.tree8(51.969, 281.625, 0));
+	addEntities(entities.tree8(58.531, 277.958, 0));
+	add(entities.tree3(56.094, 279.083));
+	addEntities(entities.tree8(60.656, 287.500, 0));
+	addEntities(entities.tree8(79.750, 281.500, 0));
+	addEntities(entities.tree8(89.594, 278.583, 0));
+	addEntities(entities.tree8(100.000, 283.208, 0));
+	addEntities(entities.tree8(107.719, 286.833, 0));
+	addEntities(entities.tree8(103.500, 285.500, 0));
+	addEntities(entities.tree8(125.500, 276.500, 0));
+	addEntities(entities.tree8(124.344, 287.417, 0));
+	addEntities(entities.tree8(171.781, 284.750, 0));
+	addEntities(entities.tree8(184.844, 279.708, 0));
+	addEntities(entities.tree8(194.625, 279.792, 0));
+	addEntities(entities.tree8(208.656, 287.083, 0));
+	addEntities(entities.tree8(204.063, 283.083, 0));
+	addEntities(entities.tree8(224.938, 284.333, 0));
+	addEntities(entities.tree8(232.844, 287.208, 0));
+	addEntities(entities.tree5(229.000, 285.833, 0));
+	addEntities(entities.tree5(232.188, 276.958, 0));
+	addEntities(entities.tree8(246.594, 286.500, 0));
+	addEntities(entities.tree8(249.875, 276.625, 0));
+	addEntities(entities.tree8(256.219, 283.583, 0));
+	addEntities(entities.tree8(262.656, 279.417, 0));
+	addEntities(entities.tree8(269.875, 281.458, 0));
+	addEntities(entities.tree8(268.313, 265.583, 0));
+	addEntities(entities.tree8(260.688, 261.583, 0));
+	addEntities(entities.tree8(256.656, 250.875, 0));
+	addEntities(entities.tree8(246.750, 249.125, 0));
+	addEntities(entities.tree8(238.469, 260.208, 0));
+	addEntities(entities.tree8(232.625, 245.042, 0));
+	addEntities(entities.tree8(239.250, 267.083, 0));
+	addEntities(entities.tree8(222.469, 263.500, 0));
+	addEntities(entities.tree8(219.250, 244.875, 0));
+	addEntities(entities.tree8(204.719, 261.375, 0));
+	addEntities(entities.tree8(196.531, 250.500, 0));
+	addEntities(entities.tree8(195.594, 266.667, 0));
+	addEntities(entities.tree8(192.469, 248.792, 0));
+	addEntities(entities.tree8(186.938, 261.708, 0));
+	addEntities(entities.tree8(191.281, 253.750, 0));
+	addEntities(entities.tree8(182.938, 246.417, 0));
+	addEntities(entities.tree8(166.531, 247.875, 0));
+	addEntities(entities.tree8(163.750, 262.458, 0));
+	addEntities(entities.tree8(174.563, 264.875, 0));
+	addEntities(entities.tree8(158.219, 263.708, 0));
+	addEntities(entities.tree8(149.688, 255.375, 0));
+	addEntities(entities.tree8(138.969, 253.875, 0));
+	addEntities(entities.tree8(123.094, 250.750, 0));
+	addEntities(entities.tree8(121.750, 263.583, 0));
+	addEntities(entities.tree8(108.125, 256.458, 0));
+	addEntities(entities.tree8(100.375, 264.583, 0));
+	addEntities(entities.tree8(105.063, 267.792, 0));
+	addEntities(entities.tree8(99.313, 247.833, 0));
+	addEntities(entities.tree8(88.688, 246.208, 0));
+	addEntities(entities.tree8(90.188, 259.500, 0));
+	addEntities(entities.tree8(74.500, 259.750, 0));
+	addEntities(entities.tree8(77.313, 205.708, 0));
+	addEntities(entities.tree8(92.219, 193.833, 0));
+	addEntities(entities.tree8(98.906, 211.708, 0));
+	addEntities(entities.tree8(117.719, 215.917, 0));
+	addEntities(entities.tree8(111.125, 229.000, 0));
+	addEntities(entities.tree8(128.250, 230.583, 0));
+	addEntities(entities.tree8(132.594, 211.667, 0));
+	addEntities(entities.tree8(152.938, 214.500, 0));
+	addEntities(entities.tree8(128.188, 198.625, 0));
+	addEntities(entities.tree8(165.000, 222.667, 0));
+	addEntities(entities.tree8(207.938, 220.667, 0));
+	addEntities(entities.tree8(233.875, 220.708, 0));
+	addEntities(entities.tree8(253.250, 211.417, 0));
+	addEntities(entities.tree8(246.438, 221.625, 0));
+	addEntities(entities.tree8(262.563, 219.625, 0));
+	addEntities(entities.tree8(268.500, 215.333, 0));
+	addEntities(entities.tree8(280.594, 212.750, 0));
+	addEntities(entities.tree8(278.906, 189.417, 0));
+	addEntities(entities.tree8(259.500, 194.417, 0));
+	addEntities(entities.tree8(240.438, 183.375, 0));
+	addEntities(entities.tree8(235.594, 193.292, 0));
+	addEntities(entities.tree8(224.781, 186.917, 0));
+	addEntities(entities.tree8(210.719, 193.042, 0));
+	addEntities(entities.tree8(178.750, 191.375, 0));
+	addEntities(entities.tree8(152.156, 191.000, 0));
+	addEntities(entities.tree8(134.531, 183.625, 0));
+	addEntities(entities.tree8(145.438, 177.792, 0));
+	addEntities(entities.tree8(111.094, 185.917, 0));
+	addEntities(entities.tree8(97.344, 191.500, 0));
+	addEntities(entities.tree8(93.625, 156.500, 0));
+	addEntities(entities.tree8(115.656, 163.625, 0));
+	addEntities(entities.tree8(127.500, 154.333, 0));
+	addEntities(entities.tree8(150.625, 159.583, 0));
+	addEntities(entities.tree8(158.344, 167.375, 0));
+	addEntities(entities.tree8(184.938, 158.833, 0));
+	addEntities(entities.tree8(202.500, 169.125, 0));
+	addEntities(entities.tree8(227.500, 166.375, 0));
+	addEntities(entities.tree8(246.938, 162.208, 0));
+	addEntities(entities.tree8(259.281, 159.750, 0));
+	addEntities(entities.tree8(265.406, 167.708, 0));
+	addEntities(entities.tree8(285.344, 156.708, 0));
+	addEntities(entities.tree8(279.656, 133.375, 0));
+	addEntities(entities.tree8(279.438, 113.917, 0));
+	addEntities(entities.tree8(266.531, 88.708, 0));
+	addEntities(entities.tree8(270.563, 75.875, 0));
+	addEntities(entities.tree8(255.344, 81.958, 0));
+	addEntities(entities.tree8(236.313, 85.750, 0));
+	addEntities(entities.tree8(210.500, 80.250, 0));
+	addEntities(entities.tree8(197.031, 87.625, 0));
+	addEntities(entities.tree8(190.750, 75.917, 0));
+	addEntities(entities.tree8(182.125, 93.250, 0));
+	addEntities(entities.tree8(191.750, 91.917, 0));
+	addEntities(entities.tree8(171.750, 79.833, 0));
+	addEntities(entities.tree8(161.125, 90.417, 0));
+	addEntities(entities.tree8(132.406, 73.875, 0));
+	addEntities(entities.tree8(141.344, 89.625, 0));
+	addEntities(entities.tree8(107.094, 75.625, 0));
+	addEntities(entities.tree8(93.313, 66.542, 0));
+	addEntities(entities.tree8(76.313, 68.500, 0));
+	addEntities(entities.tree8(31.656, 68.583, 0));
+	addEntities(entities.tree8(28.969, 45.500, 0));
+	addEntities(entities.tree8(25.28125, 19.083, 0));
+	addEntities(entities.tree8(53.844, 14.958, 0));
+	addEntities(entities.tree8(54.219, 28.250, 0));
+	addEntities(entities.tree8(72.719, 19.500, 0));
+	addEntities(entities.tree8(95.781, 9.250, 0));
+	addEntities(entities.tree8(106.688, 7.667, 0));
+	addEntities(entities.tree8(118.156, 16.500, 0));
+	addEntities(entities.tree8(125.438, 12.583, 0));
+	addEntities(entities.tree8(127.563, 6.083, 0));
+	addEntities(entities.tree8(263.688, 9.000, 0));
+	addEntities(entities.tree8(278.031, 20.792, 0));
+	addEntities(entities.tree8(268.156, 24.875, 0));
+	addEntities(entities.tree8(266.719, 16.750, 0));
+	addEntities(entities.tree8(222.313, 17.708, 0));
+	addEntities(entities.tree8(200.906, 26.125, 0));
+	addEntities(entities.tree8(169.344, 22.708, 0));
+	addEntities(entities.tree8(158.625, 29.417, 0));
+	addEntities(entities.tree8(161.125, 39.375, 0));
+	addEntities(entities.tree8(140.125, 34.417, 0));
+	addEntities(entities.tree8(127.188, 44.833, 0));
+	addEntities(entities.tree8(109.094, 46.042, 0));
+	addEntities(entities.tree8(99.688, 61.042, 0));
+	addEntities(entities.tree8(171.406, 41.417, 0));
+	addEntities(entities.tree8(183.500, 46.167, 0));
+	addEntities(entities.tree8(203.750, 39.583, 0));
+	addEntities(entities.tree8(209.000, 49.250, 0));
+	addEntities(entities.tree8(218.250, 37.667, 0));
+	addEntities(entities.tree8(222.625, 45.250, 0));
+	addEntities(entities.tree8(264.969, 50.833, 0));
+	addEntities(entities.tree8(279.125, 48.167, 0));
+	addEntities(entities.tree8(306.719, 27.917, 0));
+	addEntities(entities.tree8(313.156, 16.583, 0));
+	addEntities(entities.tree8(310.000, 6.458, 0));
+	addEntities(entities.tree8(332.500, 23.958, 0));
+	addEntities(entities.tree8(335.500, 54.833, 0));
+	addEntities(entities.tree8(308.094, 91.375, 0));
+	addEntities(entities.tree8(303.938, 100.542, 0));
+	addEntities(entities.tree8(310.344, 108.542, 0));
+	addEntities(entities.tree8(309.094, 133.875, 0));
+	addEntities(entities.tree8(304.813, 165.958, 0));
+	addEntities(entities.tree8(309.844, 188.125, 0));
+	addEntities(entities.tree8(338.406, 202.042, 0));
+	addEntities(entities.tree8(308.750, 216.792, 0));
+	addEntities(entities.tree8(304.594, 226.875, 0));
+	addEntities(entities.tree8(305.281, 260.417, 0));
+	addEntities(entities.tree8(276.406, 255.375, 0));
+	addEntities(entities.tree8(254.844, 253.208, 0));
+	addEntities(entities.tree8(250.594, 267.458, 0));
+	addEntities(entities.tree8(218.250, 254.417, 0));
+	addEntities(entities.tree8(211.250, 247.750, 0));
+	addEntities(entities.tree8(144.875, 259.583, 0));
+	//water rocks
+	add(entities.waterRock10(27.063, 239.875));
+	add(entities.waterRock2(26.781, 240.417));
+	add(entities.waterRock4(25.938, 242.250));
+	add(entities.waterRock5(26.188, 250.125));
+	add(entities.waterRock7(25.844, 248.250));
+	add(entities.waterRock8(25.781, 250.375));
+	add(entities.waterRock9(28.031, 258.875));
+	add(entities.waterRock4(27.781, 258.250));
+	add(entities.waterRock7(28.125, 281.333));
+	add(entities.waterRock3(28.156, 280.417));
+	add(entities.waterRock4(28.875, 280.917));
+	add(entities.waterRock2(43.125, 284.792));
+	add(entities.waterRock5(42.594, 285.208));
+	add(entities.waterRock9(42.188, 287.125));
+	add(entities.waterRock8(41.781, 286.667));
+	add(entities.waterRock11(42.750, 284.250));
+	add(entities.waterRock7(41.750, 263.125));
+	add(entities.waterRock8(42.094, 263.458));
+	add(entities.waterRock9(41.750, 253.958));
+	add(entities.waterRock3(41.094, 256.208));
+	add(entities.waterRock10(42.156, 253.375));
+	add(entities.waterRock1(40.875, 234.167));
+	add(entities.waterRock8(41.250, 234.292));
+	add(entities.waterRock7(38.813, 214.417));
+	add(entities.waterRock1(38.813, 157.500));
+	add(entities.waterRock1(33.875, 139.208));
+	add(entities.waterRock1(27.938, 120.042));
+	add(entities.waterRock1(34.000, 102.167));
+	add(entities.waterRock1(43.969, 98.333));
+	add(entities.waterRock1(72.031, 102.333));
+	add(entities.waterRock1(79.250, 93.208));
+	add(entities.waterRock1(102.906, 120.542));
+	add(entities.waterRock1(111.656, 110.417));
+	add(entities.waterRock1(129.031, 107.292));
+	add(entities.waterRock1(141.969, 108.208));
+	add(entities.waterRock1(57.031, 88.083));
+	add(entities.waterRock1(27.750, 81.250));
+	add(entities.waterRock1(2.875, 78.375));
+	add(entities.waterRock1(11.969, 112.333));
+	add(entities.waterRock1(19.813, 154.292));
+	add(entities.waterRock1(2.094, 151.333));
+	add(entities.waterRock1(7.938, 224.292));
+	add(entities.waterRock2(42.156, 243.958));
+	add(entities.waterRock2(39.219, 214.042));
+	add(entities.waterRock2(38.000, 155.042));
+	add(entities.waterRock2(31.250, 129.083));
+	add(entities.waterRock2(30.219, 108.083));
+	add(entities.waterRock2(64.313, 99.042));
+	add(entities.waterRock2(86.094, 104.958));
+	add(entities.waterRock2(104.906, 123.042));
+	add(entities.waterRock2(129.156, 115.833));
+	add(entities.waterRock2(150.063, 107.958));
+	add(entities.waterRock2(143.938, 102.958));
+	add(entities.waterRock2(132.219, 105.000));
+	add(entities.waterRock2(112.156, 109.958));
+	add(entities.waterRock2(98.219, 104.958));
+	add(entities.waterRock2(90.188, 93.833));
+	add(entities.waterRock2(69.000, 90.750));
+	add(entities.waterRock2(38.156, 88.875));
+	add(entities.waterRock2(3.313, 78.000));
+	add(entities.waterRock2(9.219, 110.875));
+	add(entities.waterRock2(22.125, 118.000));
+	add(entities.waterRock2(26.219, 145.833));
+	add(entities.waterRock2(20.250, 153.833));
+	add(entities.waterRock2(9.094, 152.792));
+	add(entities.waterRock3(1.781, 150.792));
+	add(entities.waterRock3(14.063, 154.833));
+	add(entities.waterRock3(23.813, 149.750));
+	add(entities.waterRock3(24.813, 136.042));
+	add(entities.waterRock3(21.750, 118.250));
+	add(entities.waterRock3(8.813, 111.208));
+	add(entities.waterRock3(2.625, 77.667));
+	add(entities.waterRock3(23.125, 79.792));
+	add(entities.waterRock3(32.281, 85.875));
+	add(entities.waterRock3(56.656, 88.208));
+	add(entities.waterRock3(78.844, 92.667));
+	add(entities.waterRock3(119.906, 109.667));
+	add(entities.waterRock3(128.750, 106.875));
+	add(entities.waterRock3(149.688, 108.333));
+	add(entities.waterRock3(141.531, 108.333));
+	add(entities.waterRock3(105.844, 124.333));
+	add(entities.waterRock3(86.438, 105.375));
+	add(entities.waterRock3(63.969, 99.250));
+	add(entities.waterRock3(31.156, 106.125));
+	add(entities.waterRock3(30.188, 126.833));
+	add(entities.waterRock3(25.719, 146.167));
+	add(entities.waterRock3(37.250, 146.958));
+	add(entities.waterRock3(39.250, 156.958));
+	add(entities.waterRock3(27.938, 266.917));
+	add(entities.waterRock3(20.875, 227.167));
+	add(entities.waterRock3(8.688, 224.292));
+	add(entities.waterRock6(14.125, 225.458));
+	add(entities.waterRock6(26.375, 241.958));
+	add(entities.waterRock6(26.156, 248.708));
+	add(entities.waterRock6(42.219, 254.292));
+	add(entities.waterRock6(38.250, 155.500));
+	add(entities.waterRock6(34.250, 139.583));
+	add(entities.waterRock6(28.250, 120.417));
+	add(entities.waterRock6(43.625, 98.500));
+	add(entities.waterRock6(103.438, 120.125));
+	add(entities.waterRock6(120.000, 118.250));
+	add(entities.waterRock6(144.219, 103.417));
+	add(entities.waterRock6(130.906, 102.125));
+	add(entities.waterRock6(97.344, 103.292));
+	add(entities.waterRock6(39.188, 89.917));
+	add(entities.waterRock6(28.094, 80.917));
+	add(entities.waterRock6(7.469, 79.875));
+	add(entities.waterRock7(6.156, 78.958));
+	add(entities.waterRock7(61.125, 89.083));
+	add(entities.waterRock7(96.969, 102.875));
+	add(entities.waterRock7(131.781, 105.458));
+	add(entities.waterRock7(128.500, 116.333));
+	add(entities.waterRock7(107.094, 121.292));
+	add(entities.waterRock7(30.750, 106.375));
+	add(entities.waterRock7(23.813, 131.250));
+	add(entities.waterRock9(8.438, 223.792));
+	add(entities.waterRock9(25.750, 249.292));
+	add(entities.waterRock9(27.625, 267.542));
+	add(entities.waterRock9(41.625, 287.583));
+	add(entities.waterRock9(41.688, 244.375));
+	add(entities.waterRock9(36.781, 147.292));
+	add(entities.waterRock9(29.750, 127.208));
+	add(entities.waterRock9(60.688, 88.792));
+	add(entities.waterRock9(89.688, 94.167));
+	add(entities.waterRock9(103.688, 120.750));
+	add(entities.waterRock9(139.813, 110.542));
+	add(entities.waterRock9(143.344, 103.333));
+	add(entities.waterRock11(129.688, 106.625));
+	add(entities.waterRock11(140.219, 110.125));
+	add(entities.waterRock11(119.625, 117.292));
+	add(entities.waterRock7(118.750, 117.000));
+	add(entities.waterRock8(120.219, 117.417));
+	add(entities.waterRock11(105.281, 123.458));
+	add(entities.waterRock11(68.906, 101.250));
+	add(entities.waterRock11(22.438, 118.417));
+	add(entities.waterRock11(9.531, 111.333));
+	add(entities.waterRock11(25.188, 136.333));
+	add(entities.waterRock11(9.344, 153.083));
+	add(entities.waterRock10(42.219, 262.917));
+	add(entities.waterRock10(41.406, 243.625));
+	add(entities.waterRock8(39.219, 214.750));
+	add(entities.waterRock8(39.313, 157.792));
+	add(entities.waterRock8(30.219, 127.583));
+	add(entities.waterRock8(107.406, 120.792));
+	add(entities.waterRock8(129.281, 116.167));
+	add(entities.waterRock8(150.188, 108.417));
+	add(entities.waterRock10(130.625, 102.458));
+	add(entities.waterRock8(128.500, 107.625));
+	add(entities.waterRock8(120.219, 110.042));
+	add(entities.waterRock10(119.656, 110.250));
+	add(entities.waterRock8(111.344, 109.875));
+	add(entities.waterRock8(96.750, 103.292));
+	add(entities.waterRock10(98.375, 105.458));
+	add(entities.waterRock8(90.281, 94.333));
+	add(entities.waterRock8(69.219, 91.167));
+	add(entities.waterRock10(57.250, 88.708));
+	add(entities.waterRock8(31.969, 86.292));
+	add(entities.waterRock8(22.750, 80.083));
+	add(entities.waterRock8(6.344, 79.375));
+	add(entities.waterRock10(5.688, 79.125));
+	add(entities.waterRock10(9.188, 111.542));
+	add(entities.waterRock8(12.406, 112.417));
+	add(entities.waterRock8(1.438, 109.542));
+	add(entities.waterRock10(1.000, 109.417));
+	add(entities.waterRock10(24.188, 131.625));
+	add(entities.waterRock8(25.125, 135.792));
+	add(entities.waterRock8(24.125, 150.125));
+	add(entities.waterRock8(14.344, 155.000));
+	add(entities.waterRock8(1.438, 151.208));
+	add(entities.waterRock8(7.688, 223.417));
+	add(entities.waterRock10(13.750, 225.042));
+	add(entities.waterRock8(26.344, 247.958));
+	add(entities.waterRock10(28.938, 281.833));
+	add(entities.waterRock2(245.063, 103.958));
+	add(entities.waterRock2(250.250, 118.042));
+	add(entities.waterRock2(249.844, 126.917));
+	add(entities.waterRock2(248.156, 141.083));
+	add(entities.waterRock2(227.219, 125.458));
+	add(entities.waterRock2(226.094, 108.875));
+	add(entities.waterRock11(229.125, 105.833));
+	add(entities.waterRock11(247.313, 118.958));
+	add(entities.waterRock11(246.094, 128.917));
+	add(entities.waterRock11(250.031, 122.167));
+	add(entities.waterRock11(246.313, 104.875));
+	add(entities.waterRock3(245.813, 105.042));
+	add(entities.waterRock3(228.781, 106.042));
+	add(entities.waterRock3(224.031, 113.958));
+	add(entities.waterRock3(226.844, 124.958));
+	add(entities.waterRock3(240.250, 127.958));
+	add(entities.waterRock3(241.094, 135.333));
+	add(entities.waterRock3(247.719, 141.375));
+	add(entities.waterRock4(250.094, 127.167));
+	add(entities.waterRock4(239.906, 128.333));
+	add(entities.waterRock4(240.719, 134.958));
+	add(entities.waterRock4(223.750, 114.292));
+	add(entities.waterRock4(233.844, 104.083));
+	add(entities.waterRock4(249.938, 118.375));
+	add(entities.waterRock4(239.313, 120.167));
+	add(entities.waterRock5(238.969, 120.458));
+	add(entities.waterRock5(241.219, 128.833));
+	add(entities.waterRock5(243.094, 139.292));
+	add(entities.waterRock5(251.281, 135.917));
+	add(entities.waterRock5(247.188, 108.958));
+	add(entities.waterRock5(225.750, 109.208));
+	add(entities.waterRock7(234.219, 103.875));
+	add(entities.waterRock7(244.688, 104.375));
+	add(entities.waterRock7(246.906, 119.333));
+	add(entities.waterRock7(250.875, 136.417));
+	add(entities.waterRock7(237.906, 133.333));
+	add(entities.waterRock8(229.344, 106.333));
+	add(entities.waterRock8(246.344, 105.417));
+	add(entities.waterRock8(247.406, 109.333));
+	add(entities.waterRock8(250.375, 118.625));
+	add(entities.waterRock8(250.313, 122.500));
+	add(entities.waterRock8(250.438, 135.750));
+	add(entities.waterRock8(249.625, 127.375));
+	add(entities.waterRock8(245.688, 129.208));
+	add(entities.waterRock8(241.313, 129.208));
+	add(entities.waterRock8(238.406, 133.500));
+	add(entities.waterRock8(227.188, 124.708));
+	add(entities.waterRock9(239.219, 125.958));
+	add(entities.waterRock9(247.500, 140.625));
+	add(entities.waterRock9(242.719, 138.917));
+	add(entities.waterRock9(237.625, 132.708));
+	add(entities.waterRock1(230.000, 127.292));
+	add(entities.waterRock1(237.875, 103.083));
+	add(entities.waterRock1(247.875, 127.917));
+	add(entities.waterRock10(247.594, 128.167));
+	add(entities.waterRock10(248.844, 140.417));
+	add(entities.waterRock10(238.813, 134.167));
+	add(entities.waterRock10(230.469, 127.458));
+	add(entities.waterRock10(238.313, 102.792));
+	add(entities.waterRock8(237.656, 103.333));
+	add(entities.waterRock10(239.719, 127.833));
+	add(entities.waterRock8(238.906, 126.083));
+	add(entities.rock1(56.500, 219.500));
+	add(entities.rock4(55.625, 243.750));
+	add(entities.rock3(46.688, 260.708));
+	add(entities.rock6(46.156, 260.250));
+	add(entities.rock1(19.469, 269.125));
+	add(entities.rock5(8.563, 258.625));
+	add(entities.rock3(8.125, 258.833));
+	add(entities.rock1(10.375, 262.958));
+	add(entities.rock3(14.813, 229.917));
+	add(entities.rock2(10.563, 282.958));
+	add(entities.rock6(111.031, 257.250));
+	add(entities.rock3(111.375, 257.792));
+	add(entities.rock7(182.188, 254.875));
+	add(entities.rock4(181.688, 255.375));
+	add(entities.rock3(182.844, 255.625));
+	add(entities.rock4(211.188, 279.333));
+	add(entities.rock5(256.406, 257.875));
+	add(entities.rock3(255.938, 258.208));
+	add(entities.rock3(295.469, 277.333));
+	add(entities.rock7(288.563, 281.083));
+	add(entities.rock4(289.438, 281.500));
+	add(entities.rock6(325.656, 268.958));
+	add(entities.rock3(343.969, 246.833));
+	add(entities.rock6(309.906, 198.958));
+	add(entities.rock3(309.594, 199.208));
+	add(entities.rock5(345.719, 189.583));
+	add(entities.rock3(345.094, 188.875));
+	add(entities.rock2(337.281, 185.708));
+	add(entities.rock2(320.375, 152.917));
+	add(entities.rock3(316.719, 142.500));
+	add(entities.rock4(320.969, 138.375));
+	add(entities.rock7(327.969, 61.333));
+	add(entities.rock3(329.188, 61.500));
+	add(entities.rock2(328.719, 59.750));
+	add(entities.rock3(342.250, 9.792));
+	add(entities.rock4(341.938, 9.500));
+	add(entities.rock2(330.000, 15.375));
+	add(entities.rock4(258.000, 14.292));
+	add(entities.rock5(215.406, 6.708));
+	add(entities.rock2(215.906, 5.875));
+	add(entities.rock7(120.313, 5.042));
+	add(entities.rock1(119.844, 5.333));
+	add(entities.rock3(120.219, 5.625));
+	add(entities.rock4(95.281, 47.417));
+	add(entities.rock3(95.531, 47.667));
+	add(entities.rock5(56.813, 44.208));
+	add(entities.rock7(11.094, 53.375));
+	add(entities.rock5(10.281, 53.750));
+	add(entities.rock4(12.906, 53.583));
+	add(entities.rock3(12.531, 53.875));
+	add(entities.rock2(11.000, 54.083));
+	add(entities.rock3(36.969, 110.042));
+	add(entities.rock2(45.781, 86.875));
+	add(entities.rock4(15.375, 116.542));
+	add(entities.rock3(73.531, 149.375));
+	add(entities.rock2(77.531, 158.917));
+	add(entities.rock4(62.094, 149.125));
+	add(entities.rock1(98.813, 149.208));
+	add(entities.rock7(154.781, 151.458));
+	add(entities.rock1(155.656, 151.792));
+	add(entities.rock3(153.813, 152.083));
+	add(entities.rock3(155.156, 149.792));
+	add(entities.rock3(167.063, 168.500));
+	add(entities.rock4(158.688, 220.708));
+	add(entities.rock3(157.938, 221.333));
+	add(entities.rock1(114.688, 211.417));
+	add(entities.rock1(85.500, 249.125));
+	add(entities.rock1(62.656, 283.542));
+	add(entities.rock2(99.188, 277.250));
+	add(entities.rock3(140.156, 286.833));
+	add(entities.rock3(210.188, 257.792));
+	add(entities.rock2(221.281, 216.417));
+	add(entities.rock3(249.531, 186.042));
+	add(entities.rock5(215.813, 161.000));
+	add(entities.rock4(183.406, 134.042));
+	add(entities.rock7(184.719, 88.708));
+	add(entities.rock2(185.500, 88.958));
+	add(entities.rock3(206.719, 69.167));
+	add(entities.rock6(203.250, 84.792));
+	add(entities.rock2(243.094, 71.833));
+	add(entities.rock4(214.469, 33.542));
+	add(entities.rock3(213.313, 32.667));
+	add(entities.rock2(182.281, 16.583));
+	add(entities.rock3(144.000, 23.625));
+	add(entities.rock4(144.500, 24.917));
+	add(entities.rock2(125.188, 31.792));
+	add(entities.rock1(111.594, 43.458));
+	add(entities.pineStump(13.688, 65.833));
+	add(entities.pine4Stump(14.375, 67.333));
+	add(entities.pine3Stump(6.125, 70.250));
+	add(entities.pine5Stump(56.594, 22.250));
+	add(entities.pineStump(93.969, 22.583));
+	add(entities.tree5Stump(128.688, 15.000));
+	add(entities.pineStump(133.094, 36.750));
+	add(entities.pine5Stump(133.938, 34.917));
+	add(entities.tree7Stump(100.625, 38.833));
+	add(entities.tree8Stump(107.031, 49.417));
+	add(entities.treeStump1(87.500, 63.750));
+	add(entities.tree4Stump(74.719, 75.375));
+	add(entities.tree5Stump(69.156, 77.458));
+	add(entities.treeStump2(62.000, 75.958));
+	add(entities.pine3Stump(49.938, 84.875));
+	add(entities.tree5Stump(99.781, 72.000));
+	add(entities.treeStump1(169.813, 49.750));
+	add(entities.pine4Stump(174.563, 38.667));
+	add(entities.tree5Stump(179.781, 47.583));
+	add(entities.pine4Stump(207.500, 42.833));
+	add(entities.tree5Stump(215.594, 25.500));
+	add(entities.tree8Stump(219.469, 19.625));
+	add(entities.treeStump1(270.906, 43.833));
+	add(entities.pine3Stump(273.219, 42.250));
+	add(entities.tree5Stump(263.250, 58.208));
+	add(entities.tree5Stump(184.906, 95.917));
+	add(entities.treeStump1(155.125, 113.917));
+	add(entities.tree4Stump(156.281, 103.292));
+	add(entities.tree5Stump(166.125, 112.458));
+	add(entities.tree5Stump(109.313, 138.708));
+	add(entities.tree7Stump(91.000, 134.958));
+	add(entities.tree8Stump(74.563, 116.333));
+	add(entities.tree4Stump(72.031, 108.333));
+	add(entities.pineStump(47.813, 145.292));
+	add(entities.pineStump(151.094, 146.458));
+	add(entities.pine5Stump(174.750, 134.458));
+	add(entities.pine4Stump(166.000, 124.583));
+	add(entities.pine4Stump(217.938, 74.167));
+	add(entities.tree5Stump(348.750, 93.958));
+	add(entities.pineStump(349.406, 85.375));
+	add(entities.pine3Stump(349.656, 95.583));
+	add(entities.tree4Stump(333.469, 86.125));
+	add(entities.tree8Stump(336.625, 102.500));
+
+	// ! random
+	add(entities.fence1(50.500, 62.500));
+	add(entities.fence1(78.250, 56.500));
+	add(entities.fence3(121.28125, 18.625));
+	add(entities.fence1(111.188, 92.500));
+	add(entities.fence3(124.938, 94.500));
+	add(entities.fence2(130.219, 88.125));
+	add(entities.fence1(120.656, 108.500));
+	add(entities.fence2(94.125, 124.500));
+	add(entities.fence2(80.844, 135.000));
+	add(entities.fence3(76.250, 130.000));
+	add(entities.fence1(43.531, 99.375));
+	add(entities.fence1(44.469, 86.500));
+	add(entities.fence3(150.469, 68.000));
+	add(entities.fence2(129.625, 60.167));
+	add(entities.fence1(124.594, 60.417));
+	add(entities.fence2(189.906, 60.042));
+	add(entities.fence3(233.813, 60.167));
+	add(entities.fence1(254.250, 68.083));
+	add(entities.fence2(276.813, 60.250));
+	createLandmine(327.500, 115.000, map, add, remove);
+	createLandmine(329.000, 118.000, map, add, remove);
+	add(entities.landmineAsh(328.313, 111.250));
+	add(entities.deadChar3(331.000, 112.250));
+	add(entities.bloodfloor3(328.969, 112.000));
+	add(entities.spritebotDead1(45.9375, 3.375));
+	add(entities.spritebotDead2(45.9375, 3));
+	add(entities.spritebotDead1(216.5625, 66.125));
+	add(entities.spritebotDead2(216.5625, 65.75));
+	add(entities.spritebotDead1(343.5625, 28.5));
+	add(entities.spritebotDead2(343.5625, 28.125));
+	add(entities.spritebotDead1(238.59375, 204.875));
+	add(entities.spritebotDead2(238.59375, 204.5));
+	add(entities.spritebotDead1(14, 121.375));
+	add(entities.spritebotDead2(14, 121));
+	add(entities.deadPony(30.375, 33.250));
+	add(entities.deadPony2(9.844, 18.542));
+	add(entities.deadPony2(83.063, 148.125));
+	add(entities.deadPony(63.563, 255.417));
+	add(entities.deadPony2(195.531, 203.458));
+	add(entities.deadPony2(317.344, 164.542));
+	add(entities.deadPony2(272.625, 8.583));
+	add(entities.deadPony2(211.938, 16.000));
+	add(entities.deadPony(229.938, 23.583));
+	add(entities.skeleton1(347.688, 5.500));
+	add(entities.skeleton1Right(319.750, 144.750));
+	add(entities.skeleton2(284.000, 286.708));
+	add(entities.skeleton1Right(183.156, 229.625));
+	add(entities.medkitGround2(184.219, 228.833));
+	add(entities.syringered(184.188, 229.042));
+	add(entities.potionpurple(183.563, 229.958));
+	add(entities.skeleton1Right(8.000, 116.167));
+
+	//cloverpatches, bushes, stumps
+	//мост поезда спрайт -------------------------
+	//мост поезда код
+	//мост поезда карта
+	//переделать спрайт канистры -----------------
+	//переделать спрайт баллона ------------------
+	//переделать спрайт шин ----------------------
+	//раскидать мусор
+	//отверстия пуль на контейнеры ---------------
+	//здание патрульной станции ------------------
+	//спрайт электростанции ----------------------
+	//radstorm errors
+
+/*OR Error: Missing region at 136 71.35500000000013
+    at addEntity (worldMap.ts:118:1)
+    at FogHandler.addFogEffectToRegion (radStormHandler.ts:101:1)
+    at eval (radStormHandler.ts:72:1)
+    at forEachRegion (worldMap.ts:172:1)
+    at FogHandler.addFogEffects (radStormHandler.ts:71:1)
+    at FogHandler.update (radStormHandler.ts:41:1)
+    at WeatherHandler.tick (weatherHandler.ts:28:1)
+    at PonyTownGame.draw (game.ts:1314:1)
+    at step (gameLoop.ts:26:1)
+    at onFrame (gameLoop.ts:45:1)
+*/
+
+	if (DEVELOPMENT) {
+		add(entities.collider45deg(321, 256));
+	}
 
 	const entityWeapons = [
 		weapons.wpnMeleeNPCGhoulbite
@@ -5349,11 +7934,11 @@ export function createMainMap(world: World): ServerMap {
 			{ name: 'Ghoul', info: 'ICiOb12eRUVgJydrOzt0Ly89KCh2SEiDWlp5PT13FhZxQUGOQECDUFBxPz+AYU+PeE9VjTx8TUJaTwBwjmGKPTSGUTmVUUCeWkebTTiRXTuEVUlqSjOOjV2Cjl2EYWF1T09XOjqDyU6FglxWOTGOgV2Ofl2Ocl2OYF3QCMgGoAIQA1AgBBiAABijXQAT8IBAR5AUCCSgAAIBIAEsw04CATgAJ6CKSaisAOALLsMMtNwBMXHXiMFB+CEAIAmAMUckAOAyuvTT0AA=' }, //one-eyed
 			{ name: 'Ghoul', info: 'ICqmrJJZTjqmiHI9KCiPlnpyeGBvelabr3RuWVljbE+XmnmBeWxaRUWbenpka056g16gamqWnnyPooCXllm5ekqZmHgvZSd6qkBhXVGZo3iTnm+DjlyOmGuVnXuPmXt8iGVwWVldRkZHbkJwWUmSh2E28xxQbk14gkVjdC6BkRDRAIoGoCgIAMggBABgAACXQAT8IBBRpoSDkQAASwgGEEhRaKADIgBCkAhpwECuAnoIooIgQC0FJNRVaAJiuwzADgLTbjrwJICg/AUghJDEAQBwMcks0AcDPRTUAA==' } //collar+armor piece
 		],
-		spawnSafe: point(16.359375, 147.8125),
-		triggerSafe: point(15.65625, 135.625),
+		spawnSafe: point(7, 125),
+		triggerSafe: point(112, 124),
 		speed: 'walker',
-		automaticArea: rect(0.015625, 134, 32, 26),
-		boundary: rect(0.015625, 134, 34, 26), // Area where entity is alowed to moved. If target corses this area it will atempt to find next sutable target in the bounds
+		automaticArea: rect(3, 116, 17, 29),
+		boundary: rect(0, 108, 27, 39), // Area where entity is alowed to moved. If target corses this area it will atempt to find next sutable target in the bounds
 		//predefinedDespawnTriggers: [point(55, 81)], // when target walks on depsawn trigger it will despawn entity
 		//predefinedTriggers: [point(52, 84), point(55, 89), point(50, 91), point(46, 89), point(47, 84)], // manually set triggers ingores automaticArea
 		//predefinedSpawns: [point(51, 88)], // will find closest point to target and spawn entity there ignores automaticArea
@@ -5364,12 +7949,12 @@ export function createMainMap(world: World): ServerMap {
 		spawnables: [
 			{ name: 'Feral ghoul', info: 'IByIejyVZlawhmxQSDGggTrEdjpXTDFLQSlPRCkpIhJ8XDZ8bzZWNRtsSBCubjnPYw+JTU1BOCIpIxOPcB9/ZSB/QyBOQiZfUzdhJg1THwpmKRBuKw/XhKAGoAIAAUhAIAwAAS6ACf/AAOaJAJTcAAigA9ECggKYoMIA4DYBbGsd8lAI+DGIFGU+IAcADStbWr/gBwC1rWrQP8CCEl8YEAOAWrSlK2/wA4Ba1s63z+A=' }
 		],
-		spawnSafe: point(9, 153),
-		triggerSafe: point(15.84375, 148.375),
+		spawnSafe: point(10.5, 117),
+		triggerSafe: point(9, 117.5),
 		speed: 'sprinter',
-		automaticArea: rect(0.015625, 151, 16, 9),
-		boundary: rect(0, 148.375, 19.75, 11.625),
-		defaultTrigger: entities.trigger2x2,
+		automaticArea: rect(3, 116, 14, 29),
+		boundary: rect(0, 108, 27, 39),
+		defaultTrigger: entities.trigger1x1,
 	};
 	const behaviourGhoul: AutoChaserBehavior = {
 		onDespawnEntity: entities.npcDespawn,
@@ -5453,8 +8038,21 @@ export function createMainMap(world: World): ServerMap {
 		world, map, [entities.capMedkit], 0.05, pickCapMedkit, undefined, 1, undefined, undefined, 0.009));
 
 	ctrls.push(new ctrl.PlantController(world, map, {
-		area: rect(136, 29.25, 4.5, 0.75),
-		count: 7,
+		area: rect(344.25, 75.25, 6.5, 0.5),
+		count: 4,
+		stages: [
+			[entities.carrot4],
+			[entities.carrot3],
+			[entities.carrot2, entities.carrot2b],
+			[entities.carrot1, entities.carrot1b],
+		],
+		growOnlyOn: TileType.Dirt,
+		onPick: (_, client) => pickUpEntity(client, entities.carrotHeld.type),
+		isActive: () => world.season !== Season.Winter,
+	}));
+	ctrls.push(new ctrl.PlantController(world, map, {
+		area: rect(344.25, 77.25, 6.5, 0.5),
+		count: 4,
 		stages: [
 			[entities.carrot4],
 			[entities.carrot3],
@@ -5467,8 +8065,8 @@ export function createMainMap(world: World): ServerMap {
 	}));
 
 	ctrls.push(new ctrl.PlantController(world, map, {
-		area: rect(136, 31.25, 4.5, 0.5),
-		count: 7,
+		area: rect(344.25, 79.25, 6.5, 0.5),
+		count: 4,
 		stages: [
 			[entities.carrot4],
 			[entities.carrot3],
@@ -5486,18 +8084,18 @@ export function createMainMap(world: World): ServerMap {
 		npcs.forEach(npc => npc.onWorldStateChange && npc.onWorldStateChange(world, map, season, holiday));
 	};
 
-	map.controllers.push(new FlyingCritterController(world, map, entities.spritebot, 2, 6, () => true, true));
+	map.controllers.push(new FlyingCritterController(world, map, entities.spritebot, 2, 12, () => true, true));
 	ctrls.push(new ctrl.FlyingCritterController(
-		world, map, entities.bat, 2, 15, () => isNightTime(world.time)));
+		world, map, entities.bat, 2, 5, () => isNightTime(world.time)));
 	ctrls.push(new ctrl.FlyingCritterController(
 		world, map, entities.firefly, 1, 30, () => world.season !== Season.Winter && isNightTime(world.time)));
-	ctrls.push(new ctrl.FlyingCritterController(
-		world, map, entities.spritebot, 1.5, 3, () => world.season !== Season.Winter ));
 
 
 	if (BETA) {
 		ctrls.push(new ctrl.WallController(world, map));
 	}
 
+
 	return map;
 }
+

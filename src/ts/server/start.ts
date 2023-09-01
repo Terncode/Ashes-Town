@@ -10,7 +10,7 @@ import { timingReset, timingStart, timingEnd } from './timing';
 import { initializeTileHeightmaps } from '../common/tileUtils';
 import { normalSpriteSheet } from '../generated/sprites';
 import { pathTo } from './paths';
-import { createMainMap } from './maps/mainMap';
+import { createMainMapOld } from './maps/mainMapOld';
 import { createCopyMainMap } from './maps/copyMainMap';
 import { createIslandMap } from './maps/islandMap';
 import { createHouseMap } from './maps/houseMap';
@@ -19,7 +19,7 @@ import { createCaveMap } from './maps/caveMap';
 import { createStableElevators, createStableMap } from './maps/stableMap';
 import { createStable2Map } from './maps/stable2Map';
 import { createStable3Map } from './maps/stable3Map';
-import { createMain2Map } from './maps/main2Map';
+import { createMainMap } from './maps/mainMap';
 import { createSaloonMap } from './maps/saloonMap';
 import { createBoatRentalsMap } from './maps/boatrentals';
 import { createHouseInterior1 } from './maps/miscHouseInterior1';
@@ -54,9 +54,6 @@ export function start(world: World, server: ServerConfig) {
 		pushPublicMap(stable, world);
 	}
 
-	if (DEVELOPMENT) {
-		pushPublicMap(createMain2Map(world), world);
-	}
 	pushPublicMap(createSaloonMap(world), world);
 	pushPublicMap(createBoatRentalsMap(world), world);
 	pushPublicMap(createSewersMap(world), world);
@@ -90,9 +87,10 @@ export function start(world: World, server: ServerConfig) {
 		world.maps.push(house2);
 	}
 
-	if (BETA) {
+	if (BETA || DEVELOPMENT) {
 		world.maps.push(createPaletteMap(world));
 		world.maps.push(createCopyMainMap(world));
+		world.maps.push(createMainMapOld(world));
 	}
 
 	if (DEVELOPMENT) {
