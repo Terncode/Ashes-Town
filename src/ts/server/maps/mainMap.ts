@@ -489,7 +489,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 	if (isWinter) {
 		add(entities.snowGraveyard1(newX + 149.875, 113.125));
-		add(entities.snowStatue(164.46875, newY + 119.875));
 		add(entities.snowStump(newX + 129.0625, 114.875));
 		add(entities.snowPileTiny(121.34375, newY + 115));
 		addSnowpony(85.84375, newY + 152.5, newY + 6);

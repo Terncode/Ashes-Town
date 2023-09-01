@@ -9,7 +9,7 @@ import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
 	addSpawnPointIndicators, createDirectionSign, /*checkNotCollecting,*/ pickGift, checkLantern,
-	pickCandy, pickCap, createDogBright, createLandmine
+	pickCandy, pickCap, createDogBright, createLandmine, convertToKillable
 } from './utils/mapUtils';
 import {
 	electrostation, antennae, farmbarn, house3, house4, house5, house6, tent2blue, tent2brown, tent2green, tent1greenlong, tent1bluelong, tent1brownlong, tent1greenshort, tent1blueshort, tent1brownshort, placeInColumn, placeInRow, train, cargoV, cargoH,

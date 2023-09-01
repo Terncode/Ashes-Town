@@ -790,8 +790,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.snowRock(108, 156.2917));
 		add(entities.snowRock(46, 93));
 
-		add(entities.snowStatue(96.46875, 119.875));
-
 		add(entities.snowStump(129.0625, 99.875));
 		add(entities.snowStump(113.15625, 91.5));
 		add(entities.snowStump(102.21875, 91.75));
@@ -1293,7 +1291,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.cruxi1(50.46875, 87.542));
 
 		add(entities.bloodStatue(96.46875, 119.875));
-		add(entities.bloodStatue2(96.46875, 119.875));
 		add(entities.bloodStatueDrip(96.46875, 119.875));
 
 		add(entities.cartBody(144.84375, 143.875));
