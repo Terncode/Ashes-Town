@@ -405,15 +405,6 @@ export const cage3 = registerMix(n('cage3'),
 	mixDraw(sprites.cage_3, 15, 71, 0),
 	mixColliderRounded(-23, -14, 46, 14, 5));
 
-export const cagebig1 = registerMix(n('cagebig1'),
-	mixDraw(sprites.cage_cagebig, 19, 0, 0));
-
-export const cagebig1top = registerMix(n('cagebig1top'),
-	mixDraw(sprites.cage_cagebigtop, 0, 90, 0),
-	mixColliders(
-		collider(0, 1, 64, 3),
-	));
-
 export const stablecagenew1 = registerMix(n('stablecagenew1'), mixDraw(sprites.misc2_cagenew, 48, 66, 0), mixColliderRect(-44, -4, 56, 4));
 
 export const cageBroken1 = doodad(n('cageBroken1'), sprites.cage_broken1, 16, 14, 0, mixColliderRect(-23, -8, 50, 8));
@@ -978,35 +969,16 @@ export const lanternOnStatue = registerMix(n('lantern-on-statue'),
 	mixLight(0x916a32ff, 0, 0, 384, 288), mixOrder(2));
 
 //House decor
-export const blood = decalOffset(n('blood'), sprites.housedecor_blood, 27, 0);
-export const blood1a = decalOffset(n('blood-1a'), sprites.housedecor_blood, 23, 20);
-export const blood2 = decalOffset(n('blood2'), sprites.housedecor_blood2, 21, 0);
-export const blood2a = decalOffset(n('blood2a'), sprites.housedecor_blood2, 23, 17);
-export const kill = decalOffset(n('kill'), sprites.housedecor_kill, 14, 0);
-export const sos = decalOffset(n('sos'), sprites.housedecor_sos, 27, 0);
-export const tinyface = decalOffset(n('tinyface'), sprites.housedecor_tinyface, 12, 0);
+export const blood2 = decalOffset(n('blood2'), sprites.blood_helpme, 21, 0);
+export const blood2a = decalOffset(n('blood2a'), sprites.blood_helpme, 23, 17);
+export const kill = decalOffset(n('kill'), sprites.blood_kill, 14, 0);
+export const sos = decalOffset(n('sos'), sprites.graffiti_sos, 27, 0);
+export const tinyface = decalOffset(n('tinyface'), sprites.blood_tinyface, 12, 0);
 
 export const boards = doodad(n('boards'), sprites.wood_boards, 21, 47, 0, mixOrder(2));
 export const boards1B = doodad(n('boards1B'), sprites.wood_boards, 21, 47, 1, mixOrder(2));
 export const boards2A = doodad(n('boards2A'), sprites.wood_boards2, 21, 52, 0, mixOrder(2));
 export const boards2B = doodad(n('boards2B'), sprites.wood_boards2, 21, 52, 1, mixOrder(2));
-
-
-export const door1 = doodad(n('door1'), sprites.housedecor_door1, 16, 49, 0,
-	mixColliderRounded(0, 0, 0, 0, 0, true),
-	mixFlags(EntityFlags.StaticY));
-
-export const door2 = doodad(n('door2'), sprites.housedecor_door2, 16, 49, 0,
-	mixColliderRounded(0, 0, 0, 0, 0, true),
-	mixFlags(EntityFlags.StaticY));
-
-export const window2 = registerMix(n('window2'),
-	mixDrawWindow(sprites.housedecor_window1, 11, 53, 0, 3, 0, 3, 1),
-	mixOrder(1));
-
-export const window3 = registerMix(n('window3'),
-	mixDrawWindow(sprites.housedecor_window2, 11, 53, 0, 3, 0, 3, 1),
-	mixOrder(1));
 
 export const shutters1 = doodad(n('shutters1'), sprites.misc5_shutters1, 13, 57, 0, mixOrder(2));
 export const shutters2 = doodad(n('shutters2'), sprites.misc5_shutters2, 13, 57, 0, mixOrder(2));
@@ -2622,10 +2594,6 @@ export const vendingGlass = doodad(n('vendingGlass'), sprites.glass_vending, 19,
 export const vendingToyTrader = doodad(n('vendingToyTrader'), sprites.vending_vendortrader, 0, 84, 0,
 	mixColliderRect(-9, -3, 69, 7));
 
-//bottle
-
-//export const bottle = collectable(n('bottle'), sprites.bottle_1, 0, mixPickable(30, 50));
-export const bottleEmpty = collectable(n('bottle-empty'), sprites.bottle_empty, 0, mixPickable(24, 44));
 
 //drinks
 export const sparklecola1 = collectable(n('sparklecola1'), sprites.drinks_sparklecola1, 0, mixPickable(30, 51), mixFlags(EntityFlags.Usable));
