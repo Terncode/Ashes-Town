@@ -829,7 +829,7 @@ export function dock(x: number, y: number, add: AddFunction) {
 	add(entities.collider4x4nofly(x, y - 3.5));
 }
 
-export function trainbridge(x: number, y: number, add: AddFunction) {
+export function trainbridge(x: number, y: number, top: boolean, add: AddFunction) {
 	// x = 142, y = 24
 	add(entities.trainBridgeDiagonalLeft(x, y));
 	add(entities.trainBridgeColumn(x + 1.9375, y));
@@ -865,8 +865,37 @@ export function trainbridge(x: number, y: number, add: AddFunction) {
 	add(entities.trainBridgeHorizontal(x + 12.71875, y));
 	add(entities.trainBridgeHorizontal(x + 19.90625, y));
 
-	placeInRow(x - 6.53125, y - 0.75, 5, 1, entities.trainBridgeHorizontalGround, add);
-	placeInRow(x - 1.53125, y - 0.75, 30, 1, entities.trainBridgeHorizontalGroundUnder, add);
-	placeInRow(x + 27, y - 0.75, 5, 1, entities.trainBridgeHorizontalGround, add);
+	if (!top) {
+		add(entities.trainBridgeTop(x + 1.9375, y - 4));
+		add(entities.trainBridgeTop(x + 5.53125, y - 4));
+		add(entities.trainBridgeTop(x + 12.71875, y - 4));
+		add(entities.trainBridgeTop(x + 19.90625, y - 4));
+		add(entities.trainBridgeTop(x + 23.5, y - 4));
+
+		add(entities.trainBridgeSingleX(x + 3.75, y - 4));
+		add(entities.trainBridgeSingleX(x + 21.71875, y - 4));
+		add(entities.trainBridgeDoubleX(x + 9.125, y - 4));
+		add(entities.trainBridgeDoubleX(x + 16.3125, y - 4));
+	}
+	if (top) {
+		add(entities.trainBridgeRailLeftCropped(x + 1.40625, y - 0.5));
+		placeInRow(x + 2.84375, y - 0.5, 8, 1.40625, entities.trainBridgeRailMiddleLeftCropped, add);
+		placeInRow(x + 11.375, y - 0.5, 8, 1.40625, entities.trainBridgeRailMiddleRightCropped, add);
+		add(entities.trainBridgeRailRightCropped(x + 22.625, y - 0.5));
+
+		placeInRow(x - 6.53125, y - 0.75, 5, 1, entities.trainBridgeHorizontalGround, add);
+		placeInRow(x - 1.53125, y - 0.75, 30, 1, entities.trainBridgeHorizontalGroundUnder, add);
+		placeInRow(x + 27, y - 0.75, 5, 1, entities.trainBridgeHorizontalGround, add);
+	} else {
+
+		add(entities.trainBridgeRailLeft(x + 1.40625, y));
+		placeInRow(x + 2.84375, y, 8, 1.40625, entities.trainBridgeRailMiddleLeft, add);
+		placeInRow(x + 11.375, y, 8, 1.40625, entities.trainBridgeRailMiddleRight, add);
+		add(entities.trainBridgeRailRight(x + 22.625, y));
+
+		placeInRow(x - 6.53125, y - 0.75, 5, 1, entities.trainBridgeHorizontalGround, add);
+		placeInRow(x - 1.53125, y - 0.75, 30, 1, entities.trainBridgeHorizontalGroundUnder, add);
+		placeInRow(x + 27, y - 0.75, 5, 1, entities.trainBridgeHorizontalGround, add);
+	}
 }
 

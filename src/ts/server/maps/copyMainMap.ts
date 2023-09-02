@@ -662,7 +662,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	cargoH(126, 98, 'yellow', false, add);
 	cargoH(118, 80, 'red', true, add);
 	cargoH(118, 98, 'red', true, add);
-	cargoH(126, 90, 'red', true, add);
+	cargoH(126, 80, 'red', true, add);
 	cargoH(126, 98, 'red', true, add);
 
 	farmbarn(53, 66, add);
@@ -1763,8 +1763,33 @@ export function createCopyMainMap(world: World): ServerMap {
 	placeInRow(140.46875, 23.25, 30, 1, entities.trainBridgeHorizontalGroundUnder, add);
 	placeInRow(169, 23.25, 5, 1, entities.trainBridgeHorizontalGround, add);
 
-	trainbridge(142, 50, add);
-	trainbridge(142, 56, add);
+
+	add(entities.trainBridgeRailLeft(143.40625, 24));
+	placeInRow(144.84375, 24, 8, 1.40625, entities.trainBridgeRailMiddleLeft, add);
+	placeInRow(153.375, 24, 8, 1.40625, entities.trainBridgeRailMiddleRight, add);
+	add(entities.trainBridgeRailRight(164.625, 24));
+
+	add(entities.trainBridgeTop(143.9375, 20));
+	add(entities.trainBridgeTop(147.53125, 20));
+	add(entities.trainBridgeTop(154.71875, 20));
+	add(entities.trainBridgeTop(161.90625, 20));
+	add(entities.trainBridgeTop(165.5, 20));
+
+	add(entities.trainBridgeSingleX(145.75, 20));
+	add(entities.trainBridgeSingleX(163.71875, 20));
+	add(entities.trainBridgeDoubleX(151.125, 20));
+	add(entities.trainBridgeDoubleX(158.3125, 20));
+	
+
+
+	
+
+
+
+
+	trainbridge(142, 50.917, true, add);
+	placeInRow(135.5, 50.75, 39, 1, entities.trainBridgeFloor, add);
+	trainbridge(142, 56, false, add);
 
 
 
@@ -1826,9 +1851,9 @@ export function createCopyMainMap(world: World): ServerMap {
 					}
 				}
 			],
-			automaticArea: rect(140, 60, 10, 10),
-			spawnSafe: point(150, 70), // Provide area where entity can saifly spawn in case if it fails to find spawn point
-			triggerSafe: point(150, 70), // Provide area where an fallback trigger can saifly apear in case if it fails to find spot for trigger point
+			automaticArea: rect(110, 120, 10, 10),
+			spawnSafe: point(110, 120), // Provide area where entity can saifly spawn in case if it fails to find spawn point
+			triggerSafe: point(110, 120), // Provide area where an fallback trigger can saifly apear in case if it fails to find spot for trigger point
 			speed: 'walker' // declare speed "sprinter" or "walker"
 		};
 
@@ -1864,13 +1889,13 @@ export function createCopyMainMap(world: World): ServerMap {
 		const spawnable2: AutoSpawnable = {
 			...spawnable,
 			speed: 'walker',
-			automaticArea: rect(130, 23, 5, 5),
+			automaticArea: rect(80, 120, 5, 5),
 		};
 
 		const spawnable3: AutoSpawnable = {
 			...spawnable,
 			speed: 'walker',
-			automaticArea: rect(164, 41, 15, 15),
+			automaticArea: rect(90, 120, 10, 10),
 		};
 
 		const beahaviour2: AutoChaserBehavior = {
