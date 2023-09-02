@@ -733,6 +733,16 @@ export function createMainMap(world: World): ServerMap {
 	map.spawns.set('bloc', rect(244, 38, 2, 2));
 	map.spawns.set('park', rect(229, 133, 1, 1));
 	map.spawns.set('guns', rect(103, 26, 2, 2));
+	map.spawns.set('bridge', rect(32, 272, 2, 2));
+
+	map.spawns.set('bottomleft', rect(32, 272, 1, 1));
+	map.spawns.set('bottom', rect(160, 272, 1, 1));
+	map.spawns.set('bottomright', rect(324, 272, 1, 1));
+	map.spawns.set('left', rect(34, 130, 1, 1));
+	map.spawns.set('right', rect(324, 130, 1, 1));
+	map.spawns.set('topleft', rect(28, 28, 1, 1));
+	map.spawns.set('top', rect(160, 28, 1, 1));
+	map.spawns.set('topright', rect(324, 28, 1, 1));
 
 	//wip
 	map.spawns.set('train', rect(262, 237, 2, 2));
@@ -2435,15 +2445,6 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.bloodwall3(247.25, 173.584));
 	add(entities.chipper(247.84375, 187));
 	add(entities.bloodchipper(248.25, 187.25));
-
-
-	map.spawns.set('1', rect(30, 30, 2, 2));
-	map.spawns.set('2', rect(310, 50, 2, 2));
-	map.spawns.set('3', rect(50, 180, 2, 2));
-	map.spawns.set('4', rect(265, 235, 2, 2));
-	map.spawns.set('5', rect(250, 35, 2, 2));
-	map.spawns.set('6', rect(230, 98, 2, 2));
-
 
 	function cliffSideLeft(x: number, y: number, h: number) {
 		add(entities.cliffSideLeft1(x, y - h - 2));
@@ -8075,27 +8076,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.skeleton1Right(8, 116.167));
 	add(entities.deadChar1(119.9375, 187.5));
 
-	//мост поезда спрайт -------------------------
-	//мост поезда код
-	//мост поезда карта
-	//раскидать мусор
-	//отверстия пуль на контейнеры ---------------
-	//здание патрульной станции ------------------
-	//спрайт электростанции ----------------------
-	//radstorm errors
 
-/*OR Error: Missing region at 136 71.35500000000013
-    at addEntity (worldMap.ts:118:1)
-    at FogHandler.addFogEffectToRegion (radStormHandler.ts:101:1)
-    at eval (radStormHandler.ts:72:1)
-    at forEachRegion (worldMap.ts:172:1)
-    at FogHandler.addFogEffects (radStormHandler.ts:71:1)
-    at FogHandler.update (radStormHandler.ts:41:1)
-    at WeatherHandler.tick (weatherHandler.ts:28:1)
-    at PonyTownGame.draw (game.ts:1314:1)
-    at step (gameLoop.ts:26:1)
-    at onFrame (gameLoop.ts:45:1)
-*/
 
 	if (DEVELOPMENT) {
 		add(entities.collider45deg(321, 256));
