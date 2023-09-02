@@ -765,7 +765,6 @@ export function createCaveMap(world: World): ServerMap {
 	//add(entities.trigger3x1(27.5, 55)).trigger = (_, client) => goToMap(world, client, 'main', 'cave');
 	//add(entities.triggerOops(16, 2)).trigger = (_, client) => goToMap(world, client, 'cave', 'stable');
 
-	add(entities.lanternOn(15.5, 7.375));
 	add(entities.lanternOn(8.75, 6.125));
 	add(entities.lanternOn(8.53125, 12.375));
 
@@ -1325,11 +1324,12 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.cavemushrooms2(38.84375, 39.375));
 	add(entities.lanternOn(49.5, 37.625));
 
-	add(entities.skull1 (44.6875, 41.125));
-	add(entities.skeleton2 (49.5, 41.75));
-	add(entities.skeleton1 (46.75, 8.625));
-	add(entities.sewersBed3 (46.15625, 8.34));
-	add(entities.erPanel (15, 7));
+	add(entities.skull1(44.6875, 41.125));
+	add(entities.skeleton2(49.5, 41.75));
+	add(entities.skeleton1(46.75, 8.625));
+	add(entities.sewersBed3(46.15625, 8.34));
+	add(entities.erPanel(14.90625, 7.375));
+	add(entities.mmWindowLight(14.90625, 8.25));
 
 
 	const stableEntrance = add(entities.vaultdoorOutside(8.375, 5.34));

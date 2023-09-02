@@ -1444,13 +1444,13 @@ export const barrelburied1blue = registerMix(n('barrelburiedblue'),
 	}), barrelCollider);
 export const barrelburied1khaki = registerMix(n('barrelburiedkhaki'),
 	mixDrawSeasonal({
-		summer: { sprite: sprites.barrel_buried1yellow, dx: 16, dy: 29, palette: 0 },
-		winter: { sprite: sprites.barrel_buried1yellowwinter, dx: 16, dy: 29, palette: 0 },
+		summer: { sprite: sprites.barrel_buried1khaki, dx: 16, dy: 29, palette: 0 },
+		winter: { sprite: sprites.barrel_buried1khakiwinter, dx: 16, dy: 29, palette: 0 },
 	}), barrelCollider);
 export const barrelburied1yellow = registerMix(n('barrelburiedyellow'),
 	mixDrawSeasonal({
-		summer: { sprite: sprites.barrel_buried1khaki, dx: 16, dy: 29, palette: 0 },
-		winter: { sprite: sprites.barrel_buried1khakiwinter, dx: 16, dy: 29, palette: 0 },
+		summer: { sprite: sprites.barrel_buried1yellow, dx: 16, dy: 29, palette: 0 },
+		winter: { sprite: sprites.barrel_buried1yellowwinter, dx: 16, dy: 29, palette: 0 },
 	}), barrelCollider);
 
 
@@ -1743,8 +1743,8 @@ export const polebroken = doodad(n('polebroken'), sprites.utility_broken,31, 111
 
 export const utilityWire1 = doodad(n('utilityWire1'), sprites.wires_utility1, 215, 212, 0);
 export const utilityWire2 = doodad(n('utilityWire2'), sprites.wires_utility2, 215, 212, 0);
-export const utilityWire3 = doodad(n('utilityWire3'), sprites.wires_utility3, 69, 188, 0);
-export const utilityWire4 = doodad(n('utilityWire4'), sprites.wires_utility4, 11, 189, 0);
+export const utilityWire3 = doodad(n('utilityWire3'), sprites.wires_utility3, 69, 188, 0, mixOrder(1));
+export const utilityWire4 = doodad(n('utilityWire4'), sprites.wires_utility4, 11, 189, 0, mixOrder(1));
 export const utilityWiredown = doodad(n('utilityWiredown'), sprites.wires_utility_down, 1, 299, 0);
 export const utilityWiredownfix = doodad(n('utilityWiredownfix'), sprites.wires_utility_down, 1, 0, 0);
 
@@ -3781,8 +3781,8 @@ export const stablemedicalsofa2 = doodad(n('stable-medicalsofa2'), sprites.stabl
 		collider(0, -100, 22, 100, true, true)
 	));
 
-export const erPanel = doodad(n('erPanel'), sprites.entranceroom_table, 12, 28, 0,
-	mixColliderRounded(-18, 2, 38, 8, 5, true));
+export const erPanel = doodad(n('erPanel'), sprites.entranceroom_table, 18, 44, 0,
+	mixColliderRounded(-24, 9, 50, 18, 5, true));
 
 //stable door entrance vaultdoor
 export const vaultdoorInside = doodad(n('vaultdoorinside'), sprites.vaultdoor_inside, 46, 102, 0,
@@ -8770,15 +8770,24 @@ export const cargoVRust3Tall = doodad(n('cargoVRust3Tall'), sprites.cargo$rust_r
 export const cargoVRustFrontLeftTall = doodad(n('cargoVRustFrontLeftTall'), sprites.cargo$rust_rustFrontLeft, 45, 79+83, 0, mixOrder(10), mixFlags(EntityFlags.SeeThrough));
 export const cargoVRustFrontRightTall = doodad(n('cargoVRustFrontRightTall'), sprites.cargo$rust_rustFrontRight, 0, 20+83, 0, mixOrder(10), mixFlags(EntityFlags.SeeThrough));
 
-export const cargoTent = doodad(n('cargoTent'), sprites.july2023_containerTent, 30, 118, 0);
+export const cargoTent = doodad(n('cargoTent'), sprites.july2023_containerTent, 30, 118, 0, mixFlags(EntityFlags.SeeThrough));
+export const cargoTentPole = doodad(n('cargoTentPole'), sprites.july2023_containerTentPole, 2, 36, 0, mixFlags(EntityFlags.SeeThrough), mixColliderRounded(-10, -6, 21, 15, 4));
 
+
+export const trainBridgeDiagonalLeft = doodad(n('trainBridgeDiagonalLeft'), sprites.trainbridge_balkaLeft, 49, 187, 0, mixColliderRect(-63, -12, 52, 22), mixFlags(EntityFlags.StaticY));
+export const trainBridgeDiagonalLeftUnder = doodad(n('trainBridgeDiagonalLeftUnder'), sprites.trainbridge_balkaLeftUnder, 46, 173 + 16 - 4, 0, mixFlags(EntityFlags.StaticY));
+export const trainBridgeDiagonalRight = doodad(n('trainBridgeDiagonalRight'), sprites.trainbridge_balkaRight, 50, 187, 0, mixColliderRect(12, -12, 52, 22), mixFlags(EntityFlags.StaticY));
+export const trainBridgeDiagonalRightUnder = doodad(n('trainBridgeDiagonalRightUnder'), sprites.trainbridge_balkaRightUnder, 45-1+2, 173 + 16 - 4, 0, mixFlags(EntityFlags.StaticY));
+export const trainBridgeColumn = doodad(n('trainBridgeColumn'), sprites.trainbridge_balkaColumn, 6, 170, 0, mixColliderRect(-20, -12, 40, 22), mixFlags(EntityFlags.StaticY));
+export const trainBridgeColumnShort = doodad(n('trainBridgeColumnShort'), sprites.trainbridge_balkaColumnShort, 6, 170+15, 0, mixFlags(EntityFlags.StaticY));
+
+export const trainBridgeHorizontal = doodad(n('trainBridgeHorizontal'), sprites.trainbridge_balkaHorizontal, 93, 180+24+2, 0, mixFlags(EntityFlags.StaticY), mixOrder(1));
+export const trainBridgeHorizontalGround = doodad(n('trainBridgeHorizontalGround'), sprites.trainbridge_balkaGround, 0, -7, 0, mixFlags(EntityFlags.StaticY), mixOrder(1));
+export const trainBridgeHorizontalGroundUnder = doodad(n('trainBridgeHorizontalGroundUnder'), sprites.trainbridge_balkaGroundUnder, 0, -7, 0, mixFlags(EntityFlags.StaticY));
+
+export const trainBridgeConnectorTop = doodad(n('trainBridgeConnectorTop'), sprites.trainbridge_connectorTop, 22, 160+48-4+3, 0, mixFlags(EntityFlags.StaticY));
+export const trainBridgeConnectorBottom = doodad(n('trainBridgeConnectorBottom'), sprites.trainbridge_connectorBottom, 22, 20, 0, mixColliderRect(-33, -3, 66, 22), mixFlags(EntityFlags.StaticY));
 /*
-export const trainBridgeDiagonal1 = doodad(n('trainBridgeDiagonal1'), sprites.trainbridge_diagonal1, XXXXXX, YYYYYY, 0);
-export const trainBridgeDiagonal2 = doodad(n('trainBridgeDiagonal2'), sprites.trainbridge_diagonal2, XXXXXX, YYYYYY, 0);
-export const trainBridgeDiagonal3 = doodad(n('trainBridgeDiagonal3'), sprites.trainbridge_diagonal3, XXXXXX, YYYYYY, 0);
-export const trainBridgeDiagonal4 = doodad(n('trainBridgeDiagonal4'), sprites.trainbridge_diagonal4, XXXXXX, YYYYYY, 0);
-export const trainBridgeColumn = doodad(n('trainBridgeColumn'), sprites.trainbridge_column, XXXXXX, YYYYYY, 0);
-
 export const trainBridgeFloor = doodad(n('trainBridgeFloor'), sprites.trainbridge_floor, XXXXXX, YYYYYY, 0);
 
 export const trainBridgeX = doodad(n('trainBridgeX'), sprites.trainbridge_, XXXXXX, YYYYYY, 0);

@@ -1,6 +1,6 @@
 import { encodeIntractableInterface, INTERACTION_CLOSE } from '../common/encoders/interactableEncoder';
 import { bowlwhiskey1, bowlbottle1, bowlbottle2, bowlvodka1, bowlevergrain1, bowlwater1,
-	bowlpink1, bowldrapis1, bowlsparklecola1, bowllemonade1, bowllemonade2, bowlmug1 } from '../common/entities';
+	bowlpink1, bowldrapis1, bowlsparklecola1, bowllemonade1, bowllemonade2, bowlmug1, 	combatKnife, combatKnifeBlood, razor, cleaver, knife, sickle, katana, hatchet1, hatchet2, machetev1, machetev2, spear, scythe, pickaxe, xmasknifeSpear, knifeSpear, fireaxe, wrench, pan, pan2, golfclub, xmasgolfclub, board1, board2, poolcueheld, baseballbat, baseballbat1, baseballbat2, baton, hockeystick, xmashockeystick, baseballbatxmas, xmascandystick1, xmascandystick2, sledgehammer, stopsign, nukaSign, sparkleSign, xmasstopsign, electroProd, ripper, stick1empty, stick2empty, wpnMeleeUniqueKrivbekhavi } from '../common/entities';
 import { ItemPickableData } from '../common/interfaces';
 import { holdableMap } from '../common/inventory';
 import { distance, removeItem } from '../common/utils';
@@ -88,4 +88,51 @@ export const alcoholShelfItems: number[] = [
 	bowllemonade2.type,
 	bowllemonade1.type,
 	bowlmug1.type,
+];
+
+export const devMeleeWeapons: number[] = [
+	combatKnife.type,
+	combatKnifeBlood.type,
+	razor.type,
+	cleaver.type,
+	knife.type,
+	sickle.type,
+	katana.type,
+	hatchet1.type,
+	hatchet2.type,
+	machetev1.type,
+	machetev2.type,
+	spear.type,
+	scythe.type,
+	pickaxe.type,
+	xmasknifeSpear.type,
+	knifeSpear.type,
+	fireaxe.type,
+	wrench.type,
+	pan.type,
+	pan2.type,
+	golfclub.type,
+	xmasgolfclub.type,
+	board1.type,
+	board2.type,
+	poolcueheld.type,
+	baseballbat.type,
+	baseballbat1.type,
+	baseballbat2.type,
+	baton.type,
+	hockeystick.type,
+	xmashockeystick.type,
+	baseballbatxmas.type,
+	xmascandystick1.type,
+	xmascandystick2.type,
+	sledgehammer.type,
+	stopsign.type,
+	nukaSign.type,
+	sparkleSign.type,
+	xmasstopsign.type,
+	electroProd.type,
+	ripper.type,
+	stick1empty.type,
+	stick2empty.type,
+	wpnMeleeUniqueKrivbekhavi.type,
 ];

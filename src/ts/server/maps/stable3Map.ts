@@ -306,7 +306,7 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.neonStable1(36, 19));
 	// Added: 40 / 1799
 	add(entities.neonStable1(33, 18));
-	add(entities.barrel1blue(34.28125, 23.5));
+	add(entities.barrel1khaki(34.28125, 23.5));
 	add(entities.cartWheel(32.8125, 23.666666666666668));
 	add(entities.table1metal(33.15625, 22.125));
 	add(entities.benchMetalLong(32.03125, 20.875));
@@ -2212,6 +2212,12 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.neonStable3(68.625, 105));
 	add(entities.stableWallHalfSideShort(38.75, 112));
 	add(entities.stableWallHalfSideShort(64, 112));
+
+	add(entities.gastank3Big(32.813, 18.833));
+	add(entities.gastankSmall(33.375, 19.125));
+	add(entities.gastank2Tall(35.125, 29.375));
+	add(entities.gascanLeftAngle(35.406, 29.750));
+	add(entities.gascan2RightLongAngle(29.469, 24.417));
 
 	//add(entities.stableGardenUVlightLight(70.626, 21.750)); not visible due to bright white light
 	add(entities.stableGardenUVlightLight(70.625, 25.875));

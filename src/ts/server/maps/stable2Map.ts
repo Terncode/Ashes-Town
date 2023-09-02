@@ -1464,7 +1464,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.crate3ATall(68.59375, 64.625));
 	add(entities.stableWallTopMiddleSideRight(64, 68));
 	add(entities.stableWallTopSideShortEndBottom(64, 69));
-	add(entities.bedroll(69.3125, 65.08333333333333));
+	add(entities.bedroll(64.625, 65.33333333333333));
 	add(entities.brick(68.09375, 69.45833333333333));
 
 	add(entities.cartWheel(67.3125, 64.16666666666667));
@@ -2620,6 +2620,10 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stablePowerMainframeRed(44.78125, 91.75));
 	add(entities.stablePowerMainframeRed(47.9375, 91.75));
 	add(entities.stablePowerMainframeTerminal(46.5, 91.75));
+
+	add(entities.gastank3Small(65.5625, 65.917));
+	add(entities.gascanRightLongAngle(66.0625, 65.459));
+	add(entities.gastank2Tall(69.313, 67.333));
 
 	if (!DEVELOPMENT) {
 		add(entities.neonStableNone(45, 75));
