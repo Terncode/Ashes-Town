@@ -1416,63 +1416,62 @@ export const barrelTall = registerMix(n('barrelTall'),
 
 export const barrelburied1 = registerMix(n('barrelburied1'),
 	mixDrawSeasonal({
-		summer: { sprite: sprites.barrel_rad1buried1, dx: 16, dy: 29, palette: 0 },
-		winter: { sprite: sprites.barrel_rad1buried1winter, dx: 16, dy: 29, palette: 0 },
+		summer: { sprite: sprites.barrel$buried1_rad1buried1, dx: 16, dy: 29, palette: 0 },
+		winter: { sprite: sprites.barrel$buried1_rad1buried1, dx: 16, dy: 29, palette: 1 },
 	}),
 	mixLightSprite(sprites.light_barrelburied, 0xffff00ff, 16, 29),
 	mixLight(barrelLight, -1, 15, 70, 75),
 	barrelCollider);
 
+export const barrelburied1red = registerMix(n('barrelburiedred'),
+	mixDrawSeasonal({
+		summer: { sprite: sprites.barrel$buried1_buried1, dx: 16, dy: 29, palette: 0 },
+		winter: { sprite: sprites.barrel$buried1_buried1, dx: 16, dy: 29, palette: 4 },
+	}), barrelCollider);
+export const barrelburied1blue = registerMix(n('barrelburiedblue'),
+	mixDrawSeasonal({
+		summer: { sprite: sprites.barrel$buried1_buried1, dx: 16, dy: 29, palette: 1 },
+		winter: { sprite: sprites.barrel$buried1_buried1, dx: 16, dy: 29, palette: 5 },
+	}), barrelCollider);
+export const barrelburied1khaki = registerMix(n('barrelburiedkhaki'),
+	mixDrawSeasonal({
+		summer: { sprite: sprites.barrel$buried1_buried1, dx: 16, dy: 29, palette: 2 },
+		winter: { sprite: sprites.barrel$buried1_buried1, dx: 16, dy: 29, palette: 6 },
+	}), barrelCollider);
+export const barrelburied1yellow = registerMix(n('barrelburiedyellow'),
+	mixDrawSeasonal({
+		summer: { sprite: sprites.barrel$buried1_buried1, dx: 16, dy: 29, palette: 3 },
+		winter: { sprite: sprites.barrel$buried1_buried1, dx: 16, dy: 29, palette: 7 },
+	}), barrelCollider);
+
 export const barrelburied2 = registerMix(n('barrelburied2'),
 	mixDrawSeasonal({
-		summer: { sprite: sprites.barrel_buried2red, dx: 16, dy: -2, palette: 0 },
-		winter: { sprite: sprites.barrel_buried2redwinter, dx: 16, dy: -2, palette: 0 },
+		summer: { sprite: sprites.barrel$buried2_buried2, dx: 16, dy: -2, palette: 0 },
+		winter: { sprite: sprites.barrel$buried2_buried2winter, dx: 16, dy: -2, palette: 1 },
 	}),
 	mixLightSprite(sprites.light_barrelburied2, 0xffff00ff, 16, -2),
 	mixLight(barrelLight, 0, -12, 70, 32),
 	barrelColliderBuried2);
 
-export const barrelburied1red = registerMix(n('barrelburiedred'),
-	mixDrawSeasonal({
-		summer: { sprite: sprites.barrel_buried1red, dx: 16, dy: 29, palette: 0 },
-		winter: { sprite: sprites.barrel_buried1redwinter, dx: 16, dy: 29, palette: 0 },
-	}), barrelCollider);
-export const barrelburied1blue = registerMix(n('barrelburiedblue'),
-	mixDrawSeasonal({
-		summer: { sprite: sprites.barrel_buried1blue, dx: 16, dy: 29, palette: 0 },
-		winter: { sprite: sprites.barrel_buried1bluewinter, dx: 16, dy: 29, palette: 0 },
-	}), barrelCollider);
-export const barrelburied1khaki = registerMix(n('barrelburiedkhaki'),
-	mixDrawSeasonal({
-		summer: { sprite: sprites.barrel_buried1khaki, dx: 16, dy: 29, palette: 0 },
-		winter: { sprite: sprites.barrel_buried1khakiwinter, dx: 16, dy: 29, palette: 0 },
-	}), barrelCollider);
-export const barrelburied1yellow = registerMix(n('barrelburiedyellow'),
-	mixDrawSeasonal({
-		summer: { sprite: sprites.barrel_buried1yellow, dx: 16, dy: 29, palette: 0 },
-		winter: { sprite: sprites.barrel_buried1yellowwinter, dx: 16, dy: 29, palette: 0 },
-	}), barrelCollider);
-
-
 export const barrelburied2red = registerMix(n('barrelburied2red'),
 	mixDrawSeasonal({
-		summer: { sprite: sprites.barrel_buried2red, dx: 16, dy: -2, palette: 0 },
-		winter: { sprite: sprites.barrel_buried2redwinter, dx: 16, dy: -2, palette: 0 },
+		summer: { sprite: sprites.barrel$buried2_buried2, dx: 16, dy: -2, palette: 0 },
+		winter: { sprite: sprites.barrel$buried2_buried2winter, dx: 16, dy: -2, palette: 0 },
 	}), barrelColliderBuried2);
 export const barrelburied2blue = registerMix(n('barrelburied2blue'),
 	mixDrawSeasonal({
-		summer: { sprite: sprites.barrel_buried2blue, dx: 16, dy: -2, palette: 0 },
-		winter: { sprite: sprites.barrel_buried2bluewinter, dx: 16, dy: -2, palette: 0 },
+		summer: { sprite: sprites.barrel$buried2_buried2, dx: 16, dy: -2, palette: 1 },
+		winter: { sprite: sprites.barrel$buried2_buried2winter, dx: 16, dy: -2, palette: 0 },
 	}), barrelColliderBuried2);
 export const barrelburied2khaki = registerMix(n('barrelburied2khaki'),
 	mixDrawSeasonal({
-		summer: { sprite: sprites.barrel_buried2khaki, dx: 16, dy: -2, palette: 0 },
-		winter: { sprite: sprites.barrel_buried2khakiwinter, dx: 16, dy: -2, palette: 0 },
+		summer: { sprite: sprites.barrel$buried2_buried2, dx: 16, dy: -2, palette: 2 },
+		winter: { sprite: sprites.barrel$buried2_buried2winter, dx: 16, dy: -2, palette: 0 },
 	}), barrelColliderBuried2);
 export const barrelburied2yellow = registerMix(n('barrelburied2yellow'),
 	mixDrawSeasonal({
-		summer: { sprite: sprites.barrel_buried2yellow, dx: 16, dy: -2, palette: 0 },
-		winter: { sprite: sprites.barrel_buried2yellowwinter, dx: 16, dy: -2, palette: 0 },
+		summer: { sprite: sprites.barrel$buried2_buried2, dx: 16, dy: -2, palette: 3 },
+		winter: { sprite: sprites.barrel$buried2_buried2winter, dx: 16, dy: -2, palette: 0 },
 	}), barrelColliderBuried2);
 
 export const barrel2redleak1 = registerMix(n('barrel2redleak'),

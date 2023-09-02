@@ -1763,7 +1763,31 @@ export function createCopyMainMap(world: World): ServerMap {
 	placeInRow(140.46875, 23.25, 30, 1, entities.trainBridgeHorizontalGroundUnder, add);
 	placeInRow(169, 23.25, 5, 1, entities.trainBridgeHorizontalGround, add);
 
-	trainbridge(142, 40, add);
+	trainbridge(142, 50, add);
+	trainbridge(142, 56, add);
+
+
+
+	add(entities.barrel1red(160.000, 69.000));
+	add(entities.barrel1yellow(160.000, 75.000));
+	add(entities.barrel2red(162.000, 69.000));
+	add(entities.barrel1blue(160.000, 72.000));
+	add(entities.barrel1khaki(160.000, 78.000));
+	add(entities.barrel2blue(162.000, 72.000));
+	add(entities.barrel2khaki(162.000, 78.000));
+	add(entities.barrel2yellow(162.000, 75.000));
+	add(entities.barrelburied1blue(164.000, 72.000));
+	add(entities.barrelburied1khaki(164.000, 78.000));
+	add(entities.barrelburied1red(164.000, 69.000));
+	add(entities.barrelburied1yellow(164.000, 75.000));
+	add(entities.barrelburied2blue(166.000, 71.000));
+	add(entities.barrelburied2khaki(166.000, 77.000));
+	add(entities.barrelburied2red(166.000, 68.000));
+	add(entities.barrelburied2yellow(166.000, 74.000));
+	add(entities.barrel1blueTall(158.000, 72.000));
+	add(entities.barrel1redTall(158.000, 69.000));
+	add(entities.barrel1yellowTall(158.000, 75.000));
+	add(entities.barrel1khakiTall(158.000, 78.000));
 
 
 	if (DEVELOPMENT) {
