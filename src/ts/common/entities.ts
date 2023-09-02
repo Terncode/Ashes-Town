@@ -428,8 +428,8 @@ export const fencemetalcenter2 = doodad(n('fencemetalcenter2'), sprites.metalfen
 export const fencemetalcenter3 = doodad(n('fencemetalcenter3'), sprites.metalfence_center3, 0, 110, 0, fenmecol);
 export const fencemetalcenterhole = doodad(n('fencemetalcenterhole'), sprites.metalfence_centerhole, 0, 110, 0,
 	mixColliders (
-		collider(-4, -10, 14, 13),
-		collider(60, -10, 6, 13)
+		collider(-4, -6, 14, 13),
+		collider(60, -6, 6, 13)
 	));
 export const fencemetalstick = doodad(n('fencemetalstick'), sprites.metalfence_stick, -9, 110-12, 0, mixColliderRect(-8, 4, 48, 14, true, true));
 export const fencemetalstickShort = doodad(n('fencemetalstickShort'), sprites.metalfence_stickShort, -2, 66, 0);
@@ -8817,10 +8817,9 @@ export const trainBridgeX = doodad(n('trainBridgeX'), sprites.trainbridge_, XXXX
 */
 
 export const satellite = doodad(n('satellite'), sprites.july2023_sattelite, 11, 28, 0);
+
 export const tire = doodad(n('tire'), sprites.misc8_tire, 15, 28, 0, mixColliderRounded(-20, -23, 40, 26, 4));
 export const tirePile = doodad(n('tirePile'), sprites.misc8_tirePile, 15, 41, 0, mixColliderRounded(-20, -23, 42, 26, 4));
-export const gascan = doodad(n('gascan'), sprites.july2023_can, 8, 24, 0);
-export const gastank = doodad(n('gastank'), sprites.july2023_tank, 6, 36, 0);
 
 const gascanCollider = mixColliderRounded(-8, -8, 16, 16, 1);
 export const gascanLeft = doodad(n('gascanLeft'), sprites.misc8$canister_canisterLeft, 9, 23, 0, gascanCollider);
@@ -8865,7 +8864,7 @@ export const gastank3Big = doodad(n('gastank3Big'), sprites.misc8$tank_tankBig, 
 
 
 
-export const buildingPatrolStation = doodad(n('buildingPatrolStation'), sprites.building_patrol_patrol, 152, 207, 0);
+export const buildingPatrolStation = doodad(n('buildingPatrolStation'), sprites.building_patrol_patrol, 152, 208, 0);
 
 
 
