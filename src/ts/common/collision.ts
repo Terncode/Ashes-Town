@@ -64,10 +64,13 @@ export function isEntityColliding<T extends Region | undefined>(x: number, y: nu
 	if (region === undefined) {
 		return true;
 	}
-
 	const rx = clamp(Math.floor((x - region.x * REGION_SIZE) * tileWidth), 0, REGION_WIDTH);
 	const ry = clamp(Math.floor((y - region.y * REGION_SIZE) * tileHeight), 0, REGION_HEIGHT);
-	const pixel = region.collider[rx + ry * REGION_WIDTH];
+	return isCollisionInRegion(rx, ry, region, flying);
+}
+
+export function isCollisionInRegion(x: number, y: number, region: Region, flying: boolean) {
+	const pixel = region.collider[x + y * REGION_WIDTH];
 	if (pixel === 4 && flying) return true;
 	const mask = flying ? 2 : 1;
 	return (pixel & mask) !== 0;

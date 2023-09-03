@@ -844,6 +844,15 @@ export interface Region {
 	walkableMap: Uint8Array;
 	walkableMaps: Entity[];
 	walkableMapDirty: boolean;
+	pathFinderNodes: Uint8Array;
+}
+
+export enum PathColliderNode {
+	Empty,
+	Collision,
+	CollisionFlying,
+	CollisionNoFlying,
+	NonCollision,
 }
 
 export interface CharacterTag {
@@ -2612,6 +2621,7 @@ export interface DebugFlags {
 	showColliderMap?: boolean;
 	showHeightmap?: boolean;
 	showWalkableMap?: boolean;
+	pathFinderGrid?: boolean;
 	tileIndices?: boolean;
 	gridLines?: boolean;
 	tileGrid?: boolean;

@@ -1,10 +1,11 @@
-import { TileType, Region, IMap, EntityFlags } from './interfaces';
+import { TileType, Region, IMap, EntityFlags, PathColliderNode } from './interfaces';
 import { clamp, hasFlag } from './utils';
-import { tileWidth, tileHeight, REGION_SIZE, REGION_WIDTH, REGION_HEIGHT } from './constants';
+import { tileWidth, tileHeight, REGION_SIZE, REGION_WIDTH, REGION_HEIGHT, PATH_FINDER_NODES, } from './constants';
 import { toScreenX, toScreenY } from './positionUtils';
 import { ponyColliders, ponyCollidersBounds } from './mixins';
 import { decompressTiles } from './compress';
 import { getAnyBounds } from './bounds';
+import { isCollisionInRegion } from './collision';
 
 const { min, max, floor } = Math;
 
@@ -16,6 +17,7 @@ export function createRegion(x: number, y: number, tileData?: Uint8Array): Regio
 	// const elevation = new Uint8Array(size * size);
 	const collider = new Uint8Array(size * size * tileWidth * tileHeight);
 	const waterMap = new Uint8Array(size * size * tileWidth * tileHeight);
+	const pathFinderNodes = new Uint8Array(REGION_SIZE * REGION_SIZE * PATH_FINDER_NODES * PATH_FINDER_NODES);
 
 	if (!tileData) {
 		tiles.fill(TileType.Dirt);
@@ -36,6 +38,7 @@ export function createRegion(x: number, y: number, tileData?: Uint8Array): Regio
 		collider,
 		colliderDirty: true,
 		tilesDirty: true,
+		pathFinderNodes,
 		walkableMap: waterMap,
 		walkableMaps: [],
 		walkableMapDirty: true,
@@ -85,6 +88,35 @@ export function getRegionBounds(x: number, y: number, map: IMap<Region | undefin
 	return  {regionX, regionY, region, insideX, insideY };
 }
 
+export function getRegionPathFinderNode(x: number, y: number, map: IMap<Region | undefined>, generate = true) {
+	const regionX = (x / REGION_SIZE) | 0;
+	const regionY = (y / REGION_SIZE) | 0;
+
+	const region = map.regions[regionX + regionY * map.regionsX];
+	if (region) {
+		const index = getPathFinderNodeIndex(x, y);
+		const value = region!.pathFinderNodes[index];
+		if (value === PathColliderNode.Empty && generate) {
+			generateRegionPathNode(index, region);
+		}
+		return region!.pathFinderNodes[index];
+	}
+	return 0;
+}
+
+export function isCollidingPathFinder(x: number, y: number,map: IMap<Region | undefined>, flying = false) {
+	const value = getRegionPathFinderNode(x,y, map, true);
+	if (flying && value === PathColliderNode.CollisionNoFlying) {
+		return false;
+	}
+	return value !== PathColliderNode.NonCollision;
+}
+
+export function getPathFinderNodeIndex(ix: number, iy: number) {
+	const xx = ((ix % REGION_SIZE) * PATH_FINDER_NODES) | 0;
+	const yy = ((iy % REGION_SIZE) * PATH_FINDER_NODES) | 0;
+	return xx + yy * (REGION_SIZE * PATH_FINDER_NODES);
+}
 export function getRegionGlobal<T>(map: IMap<T>, x: number, y: number): T {
 	const rx = worldToRegionX(x, map);
 	const ry = worldToRegionY(y, map);
@@ -179,11 +211,36 @@ export function setColliderDirty(map: IMap<Region | undefined>, region: Region, 
 	}
 }
 
+export function generateRegionPathNode(index: number, region: Region) {
+	let value = PathColliderNode.NonCollision;
+	const size = REGION_SIZE * PATH_FINDER_NODES;
+	const ph = (tileHeight / PATH_FINDER_NODES);
+	const pw = (tileWidth / PATH_FINDER_NODES);
+	const yMin = ((index / size) | 0) * ph;
+	const xMin = ((index % size) | 0) * pw;
+	const xx = xMin + pw;
+	const yy = yMin + ph;
+	leg: for (let y = yMin; y < yy; y++) {
+		for (let x = xMin; x < xx; x++) {
+			if (isCollisionInRegion(x, y, region, true)) {
+				value = PathColliderNode.Collision;
+				break leg;
+			} else {
+				if (isCollisionInRegion(x, y, region, false)) {
+					value = PathColliderNode.CollisionNoFlying;
+				}
+			}
+		}
+	}
+	region.pathFinderNodes[index] = value;
+}
+
 export function generateRegionCollider<T extends Region | undefined>(region: Region, map: IMap<T>) {
 	const regionCollider = region.collider;
 	const tileTypes = region.tiles;
 
 	region.colliderDirty = false;
+	region.pathFinderNodes.fill(0);
 	regionCollider.fill(0);
 
 	for (let ty = 0, i = 0; ty < REGION_SIZE; ty++) {

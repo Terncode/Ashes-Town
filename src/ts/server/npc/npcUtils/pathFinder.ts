@@ -1,11 +1,11 @@
-import { isEntityColliding } from '../../../common/collision';
-import { REGION_SIZE } from '../../../common/constants';
+import { PATH_FINDER_NODES } from '../../../common/constants';
 import { Point, Rect } from '../../../common/interfaces';
+import { isCollidingPathFinder } from '../../../common/region';
 import { distance, distanceXY, includes, point, pointInRect, pushUniq, removeItem, shuffle } from '../../../common/utils';
 import { ServerMap } from '../../serverInterfaces';
 
 
-// NOTE: This is not optimized and should not be used for future NPCs
+// NOTE: This is not optimized(we are getting there slowly) and should not be used for future NPCs
 // better structure is needed as this one is creating a lot of memory garbage!
 export class PathFinder {
 	// Whatever you do. DO NOT REMOVE LIMIT
@@ -13,7 +13,7 @@ export class PathFinder {
 	private readonly CACHE_LIMIT = 10000;
 	private readonly DISCOVERY_LIMIT = 3500;
 	private readonly tolerance = 1;
-	private readonly step = 1 / (REGION_SIZE * 0.5);
+	private readonly step = 1 / PATH_FINDER_NODES;
 	private from: PathNode;
 	private to: PathNode;
 	private cache = new Map<string, PathNode>();
@@ -27,13 +27,12 @@ export class PathFinder {
 		let toX = Math.round(to.x);
 		let toY = Math.round(to.y);
 
-		if (isEntityColliding(toX, toY, map, false)) {
+		if (isCollidingPathFinder(toX, toY, map, airline)) {
 			const points: Point[] = [];
 			const sc = 1;
-			const step = 0.5;
-			for (let xx = toX - sc; xx <= toX + sc; xx += step) {
-				for (let yy = toY - sc; yy <= toY + sc; yy += step) {
-					if (!isEntityColliding(xx, yy, map, false)) {
+			for (let xx = toX - sc; xx <= toX + sc; xx += this.step) {
+				for (let yy = toY - sc; yy <= toY + sc; yy += this.step) {
+					if (!isCollidingPathFinder(xx, yy, map, false)) {
 						points.push(point(xx, yy));
 					}
 				}
@@ -115,7 +114,7 @@ export class PathFinder {
 		const nodes: PathNode[] = [];
 		for (let xx = x - this.step; xx <= x + this.step; xx += this.step) {
 			for (let yy = y - this.step; yy <= y + this.step; yy += this.step) {
-				if (xx === x && yy ===y) {
+				if (xx === x && yy === y) {
 					continue;
 				}
 				const key = PathNode.getKey(xx, yy);
@@ -124,7 +123,7 @@ export class PathFinder {
 				if (node) {
 					nodes.push(node);
 				} else {
-					let collider = isEntityColliding(xx, yy, this.map, this.airline);
+					let collider = isCollidingPathFinder(xx, yy, this.map, this.airline);
 					if (this.restrictedArea) {
 						for (const rect of this.restrictedArea) {
 							if (pointInRect(xx, yy, rect)) {
