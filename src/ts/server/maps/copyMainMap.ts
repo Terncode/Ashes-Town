@@ -1521,7 +1521,8 @@ export function createCopyMainMap(world: World): ServerMap {
 	placeInRow(180, 27.5, 20, 1, entities.buildingTrainRail1, add);
 	train(185, 30.5, add);
 
-
+	add(entities.trigger2x2(188, 33)).trigger = (_, client) => teleportTo(client, 186.5, 28.385);
+	add(entities.ladderInteractible(186.90625, 28.84)).trigger = (_, client) => teleportTo(client, 186, 32.5);
 
 
 
@@ -1728,7 +1729,7 @@ export function createCopyMainMap(world: World): ServerMap {
 	add(entities.trainBridgeDiagonalLeft(142, 24));
 	add(entities.trainBridgeColumn(143.9375, 24));
 	add(entities.trainBridgeDiagonalRightUnder(145.8125, 24));
-	add(entities.trainBridgeConnectorTop(143.9375, 24));
+	add(entities.trainBridgeConnectorTopLeft(143.9375, 24));
 	add(entities.trainBridgeConnectorBottom(147.53125, 23.625));
 
 	add(entities.trainBridgeColumnShort(147.53125, 24));
@@ -1736,7 +1737,7 @@ export function createCopyMainMap(world: World): ServerMap {
 	add(entities.trainBridgeDiagonalLeftUnder(149.250, 24));
 	add(entities.trainBridgeColumn(151.125, 24));
 	add(entities.trainBridgeDiagonalRightUnder(153, 24));
-	add(entities.trainBridgeConnectorTop(151.125, 24));
+	add(entities.trainBridgeConnectorTopMiddle(151.125, 24));
 	add(entities.trainBridgeConnectorBottom(154.71875, 23.625));
 
 	add(entities.trainBridgeColumnShort(154.71875, 24));
@@ -1744,7 +1745,7 @@ export function createCopyMainMap(world: World): ServerMap {
 	add(entities.trainBridgeDiagonalLeftUnder(156.4375, 24));
 	add(entities.trainBridgeColumn(158.3125, 24));
 	add(entities.trainBridgeDiagonalRightUnder(160.1875, 24));
-	add(entities.trainBridgeConnectorTop(158.3125, 24));
+	add(entities.trainBridgeConnectorTopMiddle(158.3125, 24));
 	add(entities.trainBridgeConnectorBottom(161.90625, 23.625));
 
 	add(entities.trainBridgeColumnShort(161.90625, 24));
@@ -1752,8 +1753,7 @@ export function createCopyMainMap(world: World): ServerMap {
 	add(entities.trainBridgeDiagonalLeftUnder(163.625, 24));
 	add(entities.trainBridgeColumn(165.5, 24));
 	add(entities.trainBridgeDiagonalRight(167.5, 24));
-	add(entities.trainBridgeConnectorTop(165.5, 24));
-	add(entities.trainBridgeColumn(165.5, 4));
+	add(entities.trainBridgeConnectorTopRight(165.5, 24));
 
 	add(entities.trainBridgeHorizontal(147.53125, 24));
 	add(entities.trainBridgeHorizontal(154.71875, 24));
@@ -1781,15 +1781,19 @@ export function createCopyMainMap(world: World): ServerMap {
 	add(entities.trainBridgeDoubleX(158.3125, 20));
 	
 
+	placeInRow(139, 24, 25, 1.25, entities.trainBridgePathMiddle, add);
+	
+	add(entities.trainBridgePathRailLeft(139.375, 24.875));
+	placeInRow(140.8125, 24.875, 23, 1.25, entities.trainBridgePathRailMiddle, add);
+	add(entities.trainBridgePathRailRight(169.5625, 24.875));
 
 	
-
-
-
 
 	trainbridge(142, 50.917, true, add);
 	placeInRow(135.5, 50.75, 39, 1, entities.trainBridgeFloor, add);
 	trainbridge(142, 56, false, add);
+
+	placeInRow(136, 51.375, 39, 1, entities.buildingTrainRail1, add);
 
 
 
