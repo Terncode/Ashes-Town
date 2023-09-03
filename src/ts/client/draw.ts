@@ -1,13 +1,13 @@
 import {
 	Entity, DrawOptions, Camera, PaletteSpriteBatch, SpriteBatch, TileSets, Engine, Pony, WorldMap, EntityState, Season, EntityFlags,
-	Variant, SmoothCamera, defaultDrawOptions, defaultWorldState
+	Variant, SmoothCamera, defaultDrawOptions, defaultWorldState, PathColliderNode
 } from '../common/interfaces';
 import { isBoundsVisible } from '../common/camera';
 import { drawBounds, drawPixelText, drawBoundsOutline, drawOutlineRect, drawWorldBounds } from '../graphics/graphicsUtils';
 import { ORANGE, BLUE, PURPLE, BLACK, RED, WHITE, CYAN, HOTPINK, GRAY, GREEN, TRANSPARENT } from '../common/colors';
 import { toScreenX, toScreenY, toWorldX, toWorldY } from '../common/positionUtils';
 import { tileWidth, tileHeight, PONY_TYPE, REGION_SIZE, REGION_WIDTH, REGION_HEIGHT, PONY_IN_WATER_HEIGHT,
-	WATER_FPS } from '../common/constants';
+	WATER_FPS, PATH_FINDER_NODES } from '../common/constants';
 import { forEachRegion, getMapHeightAt } from './worldMap';
 import { drawPonyEntity, drawPonyEntityLight, drawPonyEntityLightSprite } from './pony';
 import { getInteractBounds, sortEntities, isHidden, getSitOnBounds, getHitboxBounds } from '../common/entityUtils';
@@ -23,12 +23,13 @@ import { drawOutlinedText } from '../graphics/spriteFont';
 import { symGameMap, symGameSelected, symGameSocket } from '../common/symbols';
 import { DebugArray } from '../common/utilClasses';
 import { getAnyBounds } from '../common/bounds';
-import { getRegion } from '../common/region';
+import { getRegion, getRegionPathFinderNode } from '../common/region';
 import { centerPoint, rect } from '../common/rect';
 import { disableImageSmoothing } from '../common/canvasUtils';
 import { drawCanvas } from '../graphics/contextSpriteBatch';
 import { paletteSpriteSheet } from '../generated/sprites';
 import { mockPaletteManager } from '../common/ponyInfo';
+import { sample } from 'lodash';
 
 
 const SELECTED_ENTITY_BOUNDS = withAlphaFloat(ORANGE, 0.5);
@@ -189,6 +190,18 @@ export function drawMap(
 	TIMING && timeEnd();
 
 	if (BETA || TOOLS || hasFeatureFlag('editor')) {
+		if (options.debug.pathFinderGrid) {
+			const region = sample(map.regions.filter(r => r && r.pathFinderNodes[0] === PathColliderNode.Empty))!;
+			if (region) {
+				const step = 1 / PATH_FINDER_NODES;
+				for (let y = region.y * REGION_SIZE; y < region.y * REGION_SIZE + REGION_SIZE; y += step) {
+					for (let x = region.x * REGION_SIZE; x < region.x * REGION_SIZE + REGION_SIZE; x += step) {
+						//console.log(x, y);
+						getRegionPathFinderNode(x, y, map);
+					}
+				}
+			}
+		}
 		forEachRegion(map, region => drawTilesDebugInfo(batch, region, camera, options));
 	}
 

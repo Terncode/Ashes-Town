@@ -4,7 +4,7 @@ import { TileType, EntityFlags, UpdateFlags, canWalk } from '../common/interface
 import { compressTiles } from '../common/compress';
 import { rect, withBorder, withPadding } from '../common/rect';
 import {
-	REGION_BORDER, tileHeight, tileWidth, REGION_SIZE, TILES_RESTORE_MIN_SEC, TILES_RESTORE_MAX_SEC
+	REGION_BORDER, tileHeight, tileWidth, REGION_SIZE, TILES_RESTORE_MIN_SEC, TILES_RESTORE_MAX_SEC, PATH_FINDER_NODES
 } from '../common/constants';
 import { rectToScreen } from '../common/positionUtils';
 import { removeItem, hasFlag } from '../common/utils';
@@ -22,6 +22,7 @@ export function createServerRegion(x: number, y: number, defaultTile = TileType.
 	const tileIndices = new Int16Array(REGION_SIZE * REGION_SIZE);
 	const collider = new Uint8Array(REGION_SIZE * REGION_SIZE * tileWidth * tileHeight);
 	const waterMap = new Uint8Array(REGION_SIZE * REGION_SIZE * tileWidth * tileHeight);
+	const pathFinderNodes = new Uint8Array(REGION_SIZE * REGION_SIZE * PATH_FINDER_NODES * PATH_FINDER_NODES);
 
 	tileIndices.fill(-1);
 
@@ -51,6 +52,7 @@ export function createServerRegion(x: number, y: number, defaultTile = TileType.
 		encodedTiles: undefined,
 		reusedUpdates: 0,
 		bounds,
+		pathFinderNodes,
 		boundsWithBorder: withBorder(bounds, REGION_BORDER),
 		subscribeBounds: rectToScreen(withPadding(
 			bounds, REGION_SIZE, REGION_SIZE, REGION_SIZE + subscribeBoundsBottomPad, REGION_SIZE)),
@@ -80,6 +82,7 @@ export function cloneServerRegion(region: ServerRegion): ServerRegion {
 		entities: [],
 		movables: [],
 		colliders: [],
+		pathFinderNodes: region.pathFinderNodes,
 		collider: region.collider,
 		colliderDirty: false,
 		randoms,

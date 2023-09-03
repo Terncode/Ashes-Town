@@ -1,10 +1,10 @@
 import {
 	PaletteManager, Season, TileSets, Region, TileType, Camera, PaletteSpriteBatch, DrawOptions, WorldMap, IMap,
-	Sprite, MapType, TileSprites, Entity
+	Sprite, MapType, TileSprites, Entity, PathColliderNode
 } from './interfaces';
 import * as sprites from '../generated/sprites';
-import { getRegionTile, getRegionElevation, getRegionTileIndex, getRegionGlobal } from './region';
-import { tileWidth, tileHeight, tileElevation, WATER_FPS, REGION_SIZE, WATER_HEIGHT, PONY_IN_WATER_HEIGHT } from './constants';
+import { getRegionTile, getRegionElevation, getRegionTileIndex, getRegionGlobal, getPathFinderNodeIndex } from './region';
+import { tileWidth, tileHeight, tileElevation, WATER_FPS, REGION_SIZE, WATER_HEIGHT, PONY_IN_WATER_HEIGHT, PATH_FINDER_NODES } from './constants';
 import { clamp, toInt, at, invalidEnumReturn } from './utils';
 import { isAreaVisible } from './camera';
 import { WHITE } from './colors';
@@ -396,7 +396,7 @@ export function drawTilesDebugInfo(batch: PaletteSpriteBatch, region: Region, ca
 		const minY = clamp(Math.floor(camera.actualY / tileHeight - regionY), 0, REGION_SIZE);
 		const maxX = clamp(Math.ceil((camera.x + camera.w) / tileWidth - regionX), 0, REGION_SIZE);
 		const maxY = clamp(Math.ceil((camera.actualY + camera.h) / tileHeight - regionY), 0, REGION_SIZE);
-
+		let i = false;
 		for (let y = minY; y < maxY; y++) {
 			for (let x = minX; x < maxX; x++) {
 				const tileIndex = tileIndices[x | (y << 3)];
@@ -418,6 +418,25 @@ export function drawTilesDebugInfo(batch: PaletteSpriteBatch, region: Region, ca
 				if (options.debug.tileGrid) {
 					batch.drawRect(y !== 0 ? 0x00000011 : 0x00000022, rx, ry, tileWidth, 1);
 					batch.drawRect(x !== 0 ? 0x00000011 : 0x00000022, rx, ry + 1, 1, tileHeight - 1);
+				}
+				if (options.debug.pathFinderGrid) {
+					const width = tileWidth / PATH_FINDER_NODES;
+					const height = tileHeight / PATH_FINDER_NODES;
+					const c = 1 / PATH_FINDER_NODES;
+					for (let yi = 0; yi < PATH_FINDER_NODES; yi++) {
+						i = !i;
+						for (let xi = 0; xi < PATH_FINDER_NODES; xi++) {
+							const index = getPathFinderNodeIndex(x + (c * xi), y + (c * yi));
+							const value = region.pathFinderNodes[index];
+							i = !i;
+							if (value) {
+								const color = value === PathColliderNode.Collision ? 0xFF00FF55 : value === PathColliderNode.CollisionFlying ? 0x00FFFF55 : value === PathColliderNode.CollisionNoFlying ? 0x0000FF55 : i ? 0x00000055 : 0x11001155;
+								batch.drawRect(color, rx + (width * xi), ry + (height * yi), width, height);
+							} else {
+								batch.drawRect(i ? 0xFFFFFF55 : 0x00FF0055, rx + (width *  xi), ry + (height * yi), width, height);
+							}
+						}
+					}
 				}
 			}
 		}

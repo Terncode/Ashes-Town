@@ -69,6 +69,7 @@ export class Debugger implements OnInit {
 				{name: 'Show walkable map', flag: 'showWalkableMap', userInput: UserInput.DEBUGGER_SHOW_SHOW_WALKABLE_MAP},
 				{name: 'Show tile grid', flag: 'tileGrid', userInput: UserInput.DEBUGGER_SHOW_TILE_GRID},
 				{name: 'Show tile indices', flag: 'tileIndices', userInput: UserInput.DEBUGGER_SHOW_TILE_INDICES},
+				{name: 'Show path finder grid', flag: 'pathFinderGrid', userInput: UserInput.DEBUGGER_SHOW_TILE_GRID},
 				// {name: 'Show grid lines', flag: 'gridLines'}, // Layered tiles
 			];
 			for (const flag of this.booleanDebugFlag) {

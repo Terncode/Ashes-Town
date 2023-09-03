@@ -13,7 +13,7 @@ import {
 import {
 	OFFLINE_PONY, MAX_SCALE, SUPPORTER_PONY, DISCORD_PONY, HOUR, MIN_SCALE, CAMERA_WIDTH_MIN, CAMERA_WIDTH_MAX,
 	CAMERA_HEIGHT_MIN, CAMERA_HEIGHT_MAX, SECOND,  MINUTE, PONY_TYPE,
-	tileWidth, tileHeight, DOUBLE_TAP_SPEED, DOUBLE_TAP_DISTANCE, KEEP_ALIVE_DELAY, MAX_GHOSTING, MOVING, MAX_HEALTH, PING
+	tileWidth, tileHeight, DOUBLE_TAP_SPEED, DOUBLE_TAP_DISTANCE, KEEP_ALIVE_DELAY, MAX_GHOSTING, MOVING, MAX_HEALTH, PING,
 } from '../common/constants';
 import {
 	ensureAllVisiblePoniesAreDecoded, invalidatePalettes, updateMap, updateEntities,
@@ -34,7 +34,7 @@ import { Audio } from '../components/services/audio';
 import { getPixelRatio } from '../common/canvasUtils';
 import { colorToFloatArray, parseColor, colorToExistingFloatArray, makeTransparent, colorToHSVA, colorFromHSVA } from '../common/color';
 import { InputManager } from './input/inputManager';
-import { roundPositionX, roundPositionY, toScreenX, toScreenY, toScreenYWithZ } from '../common/positionUtils';
+import { roundPositionX, roundPositionY, toScreenX, toScreenY, toScreenYWithZ, toWorldX, toWorldY } from '../common/positionUtils';
 import { StorageService } from '../components/services/storageService';
 import { SettingsService } from '../components/services/settingsService';
 import {
@@ -1564,10 +1564,14 @@ export class PonyTownGame implements Game {
 		if (BETA && this.debug.showInfo) {
 			try {
 				const scale = this.getPixelScale();
-				const x = this.input.pointerX / scale + 5;
+				const x = this.input.pointerX / scale + 7;
 				const y = this.input.pointerY / scale;
 				const height = getMapHeightAt(this[symGameMap], this.hover.x, this.hover.y, this.time);
-				drawText(paletteBatch, `${height.toFixed(2)}`, fontSmallPal, BLACK, x, y);
+				const xx = toWorldX(x + this.camera.current.x);
+				const yy = toWorldY(y + this.camera.current.y);
+				drawText(paletteBatch, `X: ${(xx).toFixed(2)}`, fontSmallPal, BLACK, x, y);
+				drawText(paletteBatch, `Y: ${(yy).toFixed(2)}`, fontSmallPal, BLACK, x, y + 8);
+				drawText(paletteBatch, `Z: ${height.toFixed(2)}`, fontSmallPal, BLACK, x, y + 16);
 			} catch (error) {
 				if (isErrorAlike(error)) {
 					console.warn(error.message);
