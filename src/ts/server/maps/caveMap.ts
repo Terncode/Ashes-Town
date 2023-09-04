@@ -1476,6 +1476,9 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.trashCan9(45.5, 9.167));
 	add(entities.trashCan1(47.719, 8.333));
 
+	add(entities.collider1x1nofly(8.5, 5));
+	add(entities.collider1x1nofly(12, 3));
+
 	spawnGhoul({
 		points: [
 			point(39.65625, 13),

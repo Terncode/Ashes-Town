@@ -1044,7 +1044,7 @@ export function createCopyMainMap(world: World): ServerMap {
 
 	if (BETA) {
 		const objects = [
-			entities.fence1, entities.box, entities.boxLanterns, entities.gift3, entities.pumpkin, entities.sign,
+			entities.box, entities.boxLanterns, entities.gift3, entities.pumpkin, entities.sign,
 			entities.rope,
 		].map(e => e.type);
 
@@ -1325,7 +1325,7 @@ export function createCopyMainMap(world: World): ServerMap {
 	add(entities.mm2broke1(32.625, 119.792));
 	//fence1a(33.78125, 119.5);
 
-	house3(46, 117, 1, false, true, true, add);
+	house3(46, 117, 'blue', false, true, true, add);
 	house4(48, 124, add);
 	house5(35, 130, add);
 	house6(41, 121.25, add);
@@ -1817,6 +1817,8 @@ export function createCopyMainMap(world: World): ServerMap {
 	add(entities.barrel1redTall(158.000, 69.000));
 	add(entities.barrel1yellowTall(158.000, 75.000));
 	add(entities.barrel1khakiTall(158.000, 78.000));
+
+	add(entities.collider45deg(190, 150));
 
 
 	if (DEVELOPMENT) {

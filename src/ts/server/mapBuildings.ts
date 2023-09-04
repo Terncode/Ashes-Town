@@ -7,71 +7,6 @@ import { AddFunction } from './maps/utils/mapUtils';
 import { sample } from 'lodash';
 import { random } from '../lodash';
 
-export function tent1greenlong(x: number, y: number, add: AddFunction) {
-	add(entities.tent1top1(x, y));
-	add(entities.tent1back1(x, y - 2.25));
-	add(entities.tent1topcut1(x, y + 0.042));
-}
-
-export function tent1bluelong(x: number, y: number, add: AddFunction) {
-	add(entities.tent1top2(x, y));
-	add(entities.tent1back2(x, y - 2.25));
-	add(entities.tent1topcut2(x, y + 0.042));
-}
-
-export function tent1brownlong(x: number, y: number, add: AddFunction) {
-	add(entities.tent1top3(x, y));
-	add(entities.tent1back3(x, y - 2.25));
-	add(entities.tent1topcut3(x, y + 0.042));
-}
-
-export function tent1greenshort(x: number, y: number, add: AddFunction) {
-	add(entities.tent1top1(x, y));
-	add(entities.tent1back1(x, y - 2.25));
-	add(entities.tent1topcut1a(x, y + 0.042));
-}
-
-export function tent1blueshort (x: number, y: number, add: AddFunction) {
-	add(entities.tent1top2(x, y));
-	add(entities.tent1back2(x, y - 2.25));
-	add(entities.tent1topcut2a(x, y + 0.042));
-}
-
-export function tent1brownshort(x: number, y: number, add: AddFunction) {
-	add(entities.tent1top3(x, y));
-	add(entities.tent1back3(x, y - 2.25));
-	add(entities.tent1topcut3a(x, y + 0.042));
-}
-
-export function tent2green(x: number, y: number, add: AddFunction) {
-	add(entities.tent2topGreen(x, y));
-	add(entities.tent2wallGreen(x, y - 3.5));
-	add(entities.tent2bottom(x - 0.125, y - 3.625));
-}
-
-export function tent2blue(x: number, y: number, add: AddFunction) {
-	add(entities.tent2topBlue(x, y));
-	add(entities.tent2wallBlue(x, y - 3.5));
-	add(entities.tent2bottom(x - 0.125, y - 3.625));
-	add(entities.tent2doorBlue(x, y));
-
-	add(entities.collider2x105(x - 1, y - 3.625));
-
-	add(entities.tent2doorShadow(x - 0.40625, y));
-
-	add(entities.tent2wood(x - 1.84375, y - 3.625));
-	add(entities.tent2wood(x + 1.90625, y - 3.625));
-	add(entities.tent2wood(x - 1.84375, y + 0.25));
-	add(entities.tent2wood(x + 1.90625, y + 0.25));
-
-	add(entities.tent2hangingBlueFront(x, y));
-}
-
-export function tent2brown (x: number, y: number, add: AddFunction) {
-	add(entities.tent2topBrown(x, y));
-	add(entities.tent2wallBrown(x, y - 3.5));
-	add(entities.tent2bottom(x - 0.125, y - 3.625));
-}
 
 export function tent3 (x: number, y: number, add: AddFunction) {
 	add(entities.tent3top(x, y));
@@ -94,7 +29,7 @@ export function house2 (x: number, y: number, add: AddFunction) {
 	add(entities.collider3x1nofly(x + 4.4375, y - 0.875));
 }
 
-export function house3 (x: number, y: number, roof: number, dark: boolean, sheet1: boolean, sheet2: boolean, add: AddFunction) {
+export function house3 (x: number, y: number, color: 'blue' | 'paleblue' | 'brown', dark: boolean, sheet1: boolean, sheet2: boolean, add: AddFunction) {
 	add(entities.collider3x3nofly(x - 1.59375, y - 2.75));
 	add(entities.collider3x3nofly(x + 1.15625, y - 2.75));
 	add(entities.collider1x3nofly(x + 3.625, y - 2.75));
@@ -106,15 +41,11 @@ export function house3 (x: number, y: number, roof: number, dark: boolean, sheet
 	}
 
 	//1 = blue, 2 = pale blue, 3 = brown
-	if (roof === 1) {
+	if (color === 'blue') {
 		add(entities.mainmapHouse3roof(x, y));
-	}
-
-	if (roof === 2) {
+	} else if (color === 'paleblue') {
 		add(entities.mainmapHouse3roof2(x, y));
-	}
-
-	if (roof === 3) {
+	} else if (color === 'brown') {
 		add(entities.mainmapHouse3roof3(x, y));
 	}
 
@@ -903,14 +834,13 @@ export function trainbridge(x: number, y: number, top: boolean, add: AddFunction
 	placeInRow(x - 3, y - y3, 25, 1.25, entities.trainBridgePathMiddle, add);
 
 	if (top) {
-		const kek123 = 1.125;
-		add(entities.trainBridgePathRailLeftCropped(x - 2.625, y - kek123));
-		placeInRow(x - 1.1875, y - kek123, 23, 1.25, entities.trainBridgePathRailMiddleCropped, add);
-		add(entities.trainBridgePathRailRightCropped(x + 17.5625, y - kek123));
+		add(entities.trainBridgePathRailLeftCropped(x - 2.625, y - 1.125));
+		placeInRow(x - 1.1875, y - 1.125, 23, 1.25, entities.trainBridgePathRailMiddleCropped, add);
+		add(entities.trainBridgePathRailRightCropped(x + 27.5625, y - 1.125));
 	} else {
 		add(entities.trainBridgePathRailLeft(x - 2.625, y + 0.875));
 		placeInRow(x - 1.1875, y + 0.875, 23, 1.25, entities.trainBridgePathRailMiddle, add);
-		add(entities.trainBridgePathRailRight(x + 17.5625, y + 0.875));
+		add(entities.trainBridgePathRailRight(x + 27.5625, y + 0.875));
 	}
 }
 

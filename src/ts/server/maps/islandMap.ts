@@ -17,7 +17,7 @@ import { LightController, UpdateController } from '../controllers';
 import { resetRegionUpdates } from '../serverRegion';
 import { point } from '../../common/utils';
 import { ParticleRadiationAnimation } from '../../common/entities';
-import { partyhouse, pierBridge, tent2blue, woodenbridge, tent3 } from '../mapBuildings';
+import { partyhouse, pierBridge, tentTriangle, woodenbridge, tent3 } from '../mapBuildings';
 import { getNextToyOrExtra } from '../toysServer';
 
 const islandMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'island.json'), 'utf8'));
@@ -299,7 +299,7 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	add(entities.lanternOn(40.09375, 38.75));
 	//island
 	addEntities(entities.tree(34.09375, 45.875, 0));
-	tent2blue(30.9375, 46, add);
+	tentTriangle(30.9375, 46, 'blue', 'down', add);
 
 	woodenbridge(19, 35.584, add);
 

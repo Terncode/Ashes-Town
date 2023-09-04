@@ -29,7 +29,7 @@ import * as ctrl from '../controllers';
 import { FlyingCritterController } from '../controllers';
 import { isNight, isNightTime } from '../../common/timeUtils';
 import {
-	placeInRow, partyhouse, tower, grave, woodenbridge, antennae, caveElevator, pierBridge, house2, house3, house4, house5, house6, house7, barracks, tent1brownlong, tent1blueshort, tent1greenlong, tent2blue, tent2green, tent2brown, tent3,
+	placeInRow, partyhouse, tower, grave, woodenbridge, antennae, caveElevator, pierBridge, house2, house4, house5, house6, house7, barracks, tent3,
 } from '../mapBuildings';
 import { spawnGhoul, spawnDeathGrip } from '../serverUtils';
 import { dogDialogueFull, createRandomDialogue, } from '../dialogues';
@@ -2080,18 +2080,10 @@ export function createMainMapOld(world: World): ServerMap {
 	add(entities.benchtableBenchRuined2 (15, 4.75));
 	add(entities.benchtableTableRuined (15, 7));
 
-	add(entities.fence1(49, 19.625));
-	add(entities.fence2(39, 22.625));
-	add(entities.fence2(55, 34.625));
-	add(entities.fence3(20.875, 6.625));
-	add(entities.fence1(0.84375, 16.625));
-	add(entities.fence3(100, 27.625));
-	add(entities.fence2(107.375, 26.625));
 
 	add(entities.benchFront3(33.375, 20.25));
 	add(entities.benchSeatH3(33.375, 20.25));
-	tent2brown(50.90625, 14, add);
-	tent2green(39.0625, 21, add);
+
 	add(entities.crate1A(31.34375, 9.875));
 	add(entities.crate1B(31.5, 11.125));
 	add(entities.crate1ATall(31.125, 11.17));
@@ -2103,9 +2095,7 @@ export function createMainMapOld(world: World): ServerMap {
 	house4(49.625, 5.125, add);
 	add(entities.mainmapHouse4door(50.09375, 5.25));
 
-	tent1blueshort(37.78125, 5.75, add);
 	const ety1 = 37;
-	tent1greenlong(70 - ety1, 5.5, add);
 	add(entities.metalsheetA(69.5625 - ety1, 5.75));
 	add(entities.metalsheet1(69.59375 - ety1, 5.75));
 	add(entities.metalsheet1(69.875 - ety1, 5.75));
@@ -2188,7 +2178,6 @@ export function createMainMapOld(world: World): ServerMap {
 	add(entities.dogHouse(34, 42.25));
 	add(entities.tumba3 (37.59375, 42.5));
 	add(entities.graffitiShop(37.59375, 42.5));
-	tent1brownlong(37.5, 41.59, add);
 	add(entities.mrebox(38.3125, 41.375));
 	add(entities.cardboardbox(36.4375, 41.5));
 	add(entities.cardboardbox(36.71875, 40.5));
@@ -2585,23 +2574,22 @@ export function createMainMapOld(world: World): ServerMap {
 	addStoneWall(20, 64, 3, false, false, true);
 	addStoneWall(20, 70, 4);
 
-	tent2blue(135.25, 55, add);
 	add(entities.bedrollopen(134.625, 52.125));
 	add(entities.benchtableTaburet(136.5625, 55.75));
 	add(entities.whiskey1(136.75, 56.84));
-	tent2green(131, 92.125, add);
+
 	add(entities.bedrollopen(130.34375, 89.5));
 	add(entities.bedroll(132.28125, 90.125));
 	add(entities.bottle1(129.65625, 89.5));
 	add(entities.bottle2(130, 89.25));
 	add(entities.bottle2(129.875, 91.25));
 	add(entities.radio2(131.90625, 89.5));
-	tent2brown(124.1875, 88, add);
+
 	add(entities.bedrollopen(123.5625, 84.875));
 	add(entities.bedrollopen(123.5625, 86.375));
 	add(entities.ammobox2(125.65625, 85.625));
 	add(entities.ammobox3(125.375, 85.25));
-	tent2brown(17.625 + 60.875, 6 + 90.375, add);
+
 	add(entities.benchSeatH2(77.9375, 94));
 	add(entities.benchSeatH5(77.9375, 94.75));
 	add(entities.ammobox1brown(18.71875 + 60.875, 3.5 + 90.375));
@@ -2928,13 +2916,10 @@ export function createMainMapOld(world: World): ServerMap {
 	}
 	add(entities.retrotvsquare(96.71875, 139.792));
 	add(entities.retrotvsquarenoiseTransparent(96.71875, 139.792));
-	//add(entities.deathgripTv(96.71875, 139.792));
 	add(entities.deadSpritebotHeadTall2(96.5625, 139.792));
-	add(entities.deathgripTv2(96.71875, 139.792));
 
 	add(entities.deadHangedEmpty(97.09375, 45));
 
-	house3(118.59375, 35.75, 2, true, true, true, add);
 	add(entities.boards1B(119.21875, 35.75));
 
 	//cages
@@ -3556,13 +3541,7 @@ export function createMainMapOld(world: World): ServerMap {
 
 	//add(entities.mistletoe(43, 48));
 	//add(entities.mistletoe(78, 85.70));
-	add(entities.fence3(46, 53));
-	add(entities.fence3(65, 71));
-	add(entities.fence3(64, 76));
-	add(entities.fence3(55, 76));
-	add(entities.fence2(92, 96));
-	add(entities.fence2(85, 97));
-	add(entities.fence1(48, 75));
+
 
 	// pine trees
 	//add(entities.pine1(48, 65));
@@ -3890,8 +3869,6 @@ export function createMainMapOld(world: World): ServerMap {
 	addEntities(entities.pine4(100.46875, 105.25, 0));
 	addEntities(entities.pine3(58.78, 110.04, 0));
 
-	add(entities.fence3(86.43, 100.58));
-
 	add(entities.treeStump1(105.31, 89.12));
 	add(entities.treeStump2(108.25, 88.16));
 	add(entities.treeStump1(113.37, 91.54));
@@ -3917,8 +3894,7 @@ export function createMainMapOld(world: World): ServerMap {
 	add(entities.lanternOn(106.81, 100.67));
 	add(entities.lanternOn(102.94, 92.25));
 
-	add(entities.fence1(104.46875, 100.584));
-	add(entities.fence2(74.81, 100.79));
+
 
 	// rocks
 	add(entities.rock4(46, 50));
@@ -3968,7 +3944,7 @@ export function createMainMapOld(world: World): ServerMap {
 
 	if (BETA) {
 		const objects = [
-			entities.fence1, entities.box, entities.boxLanterns, entities.gift3, entities.pumpkin, entities.sign,
+			entities.box, entities.boxLanterns, entities.gift3, entities.pumpkin, entities.sign,
 			entities.rope,
 		].map(e => e.type);
 
@@ -4820,14 +4796,13 @@ export function createMainMapOld(world: World): ServerMap {
 	addEntities(entities.tree7(144.40625, 136.292, 0));
 	addTree(157.46875, 119.5, 4);
 	add(entities.largeLeafedBush1(156.71875, 120.417));
-	tent2blue(34.59375, 96.75, add);
+
 	add(entities.bedrollopen (34.09375, 93.75));
 	add(entities.bedroll(35.9375, 94.875));
 	addWoodenFence(131, 140, 6, true);
 
 	//rivertown
 
-	house3(86.90625, 142.917, 3, false, false, true, add);
 	add(entities.triggerLadder(87.53125, 143)).trigger = (_, client) => goToMap(world, client, 'mischouseinterior3');
 
 	add(entities.bed2Up(95.65625, 139.25));
@@ -5131,7 +5106,6 @@ export function createMainMapOld(world: World): ServerMap {
 
 	//island above raidcamp
 
-	tent1brownlong(42.125, 112, add);
 	addCampfire(40.719, 118.917);
 	add(entities.shelterSofaFront(40.188, 117.125));
 	add(entities.mreboxTall(38.969, 117.583));

@@ -28,7 +28,7 @@ import * as ctrl from '../controllers';
 import { FlyingCritterController } from '../controllers';
 import { isNight, isNightTime } from '../../common/timeUtils';
 import {
-	placeInRow, partyhouse, patrolStation, dock, tower, grave, woodenbridge, antennae, caveElevator, pierBridge, house2, house3, house4, house5, house7, barracks, tent1brownlong, tent1blueshort, tent1greenlong, tent3, mill, farmbarn, farmhouse, placeInColumn, placeInRowRandom, placeInColumnRandom, electrostation, tentTriangle, tentSquare, cargoVOpen, cargoV, cargoH
+	placeInRow, partyhouse, patrolStation, dock, tower, grave, woodenbridge, antennae, caveElevator, pierBridge, house2, house3, house4, house5, house7, barracks, tent3, mill, farmbarn, farmhouse, placeInColumn, placeInRowRandom, placeInColumnRandom, electrostation, tentTriangle, tentSquare, cargoVOpen, cargoV, cargoH
 } from '../mapBuildings';
 import { spawnGhoul, spawnDeathGrip } from '../serverUtils';
 import { dogDialogueFull, createRandomDialogue, } from '../dialogues';
@@ -1034,7 +1034,7 @@ export function createMainMap(world: World): ServerMap {
 	add(createSignWithText(84.3125, 90.5, 'Party Island',
 		`Hop on the boat to travel to an island, that is unique to your party`));
 
-	add(createSignWithText(138.5, 85.5, 'Ashes Town', '      Ashes Town\n[under construction]', entities.sign));
+	add(createSignWithText(157.875, 60.5, 'Ashes Town', '      Ashes Town\n[under construction]', entities.sign));
 
 	const addCat = (x: number, y: number) => {
 		const entity = add(entities.cat(x, y));
@@ -1268,6 +1268,8 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.mm2window(167.9375, 58));
 	house7(182.5, 59.625, add);
 	house5(152, 59, add);
+	add(entities.posterPeaceTall(151.40625, 59.042));
+	add(entities.posterVictoryTall(152.125, 59.084));
 	add(entities.mm2homefrontSide(173.531, 57.417));
 	add(entities.mm2broke3(171.094, 58));
 	add(entities.mm2broke2(169.125, 58));
@@ -1648,7 +1650,7 @@ export function createMainMap(world: World): ServerMap {
 
 	// !river town river camp
 	woodenbridge(114, 109, add);
-	house3(90, 111.5, 2, false, true, true, add);
+	house3(90, 111.5, 'paleblue', false, true, true, add);
 	add(entities.triggerHouseDoor(90.65625, 111.625)).trigger = (_, client) => goToMap(world, client, 'mischouseinterior3');
 	house5(110, 123, add);
 	house4(121, 105, add);
@@ -1832,7 +1834,7 @@ export function createMainMap(world: World): ServerMap {
 	cargoV(56.094, 192.292, 'blue', false, add);
 	cargoVOpen(72.625, 171.625, 'blue', 'half', 'closed', add);
 	cargoVOpen(60.094, 207, 'red', 'closed', 'half', add);
-	cargoV(48.813, 194.34, 'red', false, add);
+	cargoV(48.813, 194.25, 'red', false, add);
 	cargoVOpen(63.813, 207.375, 'yellow', 'open', 'closed', add);
 	cargoV(63.813, 207.375, 'green', true, add);
 	cargoV(56.094, 192.292, 'red', true, add);
@@ -1841,9 +1843,11 @@ export function createMainMap(world: World): ServerMap {
 	cargoH(51.844, 198.375, 'blue', false, add);
 	cargoH(50.938, 210, 'yellow', false, add);
 	cargoH(66.84375, 167.25, 'red', false, add);
+	add(entities.graffitiA4(68.5, 167.25));
 	cargoH(67, 167.25, 'green', true, add);
 	cargoH(61.906, 191.625, 'yellow', false, add);
 	cargoH(62.375, 195.5, 'blue', false, add);
+	add(entities.graffitiA2(61.5, 195.5));
 
 	cycleEntity({
 		entity: {
@@ -2171,7 +2175,7 @@ export function createMainMap(world: World): ServerMap {
 	mill(346.5, 74, add);
 	mill(351, 74, add);
 	house7(334, 122.75, add);
-	house3(341, 121.75, 1, false, true, true, add);
+	house3(341, 121.75, 'blue', false, true, true, add);
 	add(entities.boards1B(341.59375, 121.75));
 	house2(342, 176, add);
 	add(entities.mm2homefront(343, 177));
@@ -2993,8 +2997,8 @@ export function createMainMap(world: World): ServerMap {
 	tentTriangle(9.5, 248, 'brown', 'up', add);
 	tentTriangle(17, 251, 'green', 'up', add);
 	tent3(18.5, 234.5, add);
-	tent1blueshort(10.75, 232, add);
-	tent1greenlong(4.5, 235, add);
+	tentSquare(10.75, 232, 'blue', false, add);
+	tentSquare(4.5, 235, 'green', true, add);
 	add(entities.ammobox1brown(16, 235.542));
 	add(entities.ammobox1greenTall(16, 235.542));
 	add(entities.ammobox2(11.875, 230.083));
@@ -3256,7 +3260,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.crate1B(177.125, 13.417));
 	add(entities.crate1B(177.719, 14.417));
 	add(entities.crate1ATall2(177.469, 14.417));
-	tent1brownlong(174, 14.75, add);
+	tentSquare(174, 14.75, 'brown', true, add);
 	add(entities.barrel1blue(176.719, 14.375));
 	add(entities.crate3ASide(178.531, 14.833));
 	add(entities.crate2A(177.531, 15.25));
@@ -7938,7 +7942,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.rock2(337.281, 185.708));
 	add(entities.rock2(320.375, 152.917));
 	add(entities.rock3(316.719, 142.5));
-	add(entities.rock4(320.969, 138.375));
+	add(entities.rock4(325.84375, 139.375));
 	add(entities.rock7(327.969, 61.333));
 	add(entities.rock3(329.188, 61.5));
 	add(entities.rock2(328.719, 59.75));
@@ -8277,30 +8281,48 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.skeleton1Right(8, 116.167));
 	add(entities.deadChar1(119.9375, 187.5));
 
+	//!road
+	placeInColumnRandom(290.375, 0.5, 2, 8, [entities.roadLaneV1, entities.roadLaneV2, entities.roadLaneV3, entities.roadLaneV4], add); //o|
+	placeInColumnRandom(290.375, 16.5, 1, 8, [entities.roadLaneV1, entities.roadLaneV2, entities.roadLaneV3, entities.roadLaneV4], add); //o|
+	placeInColumnRandom(290.375, 32.5, 3, 8, [entities.roadLaneV1, entities.roadLaneV2, entities.roadLaneV3, entities.roadLaneV4], add); //o|
+	placeInColumnRandom(290.375, 72.5, 5, 8, [entities.roadLaneV1, entities.roadLaneV2, entities.roadLaneV3, entities.roadLaneV4], add); //o|
+	placeInColumnRandom(290.375, 120.5, 6, 8, [entities.roadLaneV1, entities.roadLaneV2, entities.roadLaneV3, entities.roadLaneV4], add); //o|
+	placeInColumnRandom(290.375, 176.5, 7, 8, [entities.roadLaneV1, entities.roadLaneV2, entities.roadLaneV3, entities.roadLaneV4], add); //o|
+	placeInColumnRandom(290.375, 248.5, 3, 8, [entities.roadLaneV1, entities.roadLaneV2, entities.roadLaneV3, entities.roadLaneV4], add); //o|
+	placeInColumnRandom(290.375, 284.5, 1, 8, [entities.roadLaneV1, entities.roadLaneV2, entities.roadLaneV3, entities.roadLaneV4], add); //o|
+
+
+	placeInColumnRandom(293.625, 0.5, 2, 8, [entities.roadLaneV1, entities.roadLaneV2, entities.roadLaneV3, entities.roadLaneV4], add); //o|
+	placeInColumnRandom(293.625, 24.5, 4, 8, [entities.roadLaneV1, entities.roadLaneV2, entities.roadLaneV3, entities.roadLaneV4], add); //o|
+	placeInColumnRandom(293.625, 72.5, 2, 8, [entities.roadLaneV1, entities.roadLaneV2, entities.roadLaneV3, entities.roadLaneV4], add); //o|
+	placeInColumnRandom(293.625, 104.5, 8, 8, [entities.roadLaneV1, entities.roadLaneV2, entities.roadLaneV3, entities.roadLaneV4], add); //o|
+	placeInColumnRandom(293.625, 176.5, 7, 8, [entities.roadLaneV1, entities.roadLaneV2, entities.roadLaneV3, entities.roadLaneV4], add); //o|
+	placeInColumnRandom(293.625, 248.5, 3, 8, [entities.roadLaneV1, entities.roadLaneV2, entities.roadLaneV3, entities.roadLaneV4], add); //o|
+	placeInColumnRandom(293.625, 284.5, 1, 8, [entities.roadLaneV1, entities.roadLaneV2, entities.roadLaneV3, entities.roadLaneV4], add); //o|
+	
+
+
+	placeInColumnRandom(319.375, 0.5, 7, 8, [entities.roadLaneV1, entities.roadLaneV2, entities.roadLaneV3, entities.roadLaneV4], add); //o|
+	placeInColumnRandom(319.375, 72.5, 9, 8, [entities.roadLaneV1, entities.roadLaneV2, entities.roadLaneV3, entities.roadLaneV4], add); //o|
+	placeInColumnRandom(319.375, 160.5, 1, 8, [entities.roadLaneV1, entities.roadLaneV2, entities.roadLaneV3, entities.roadLaneV4], add); //o|
+	placeInColumnRandom(319.375, 176.5, 7, 8, [entities.roadLaneV1, entities.roadLaneV2, entities.roadLaneV3, entities.roadLaneV4], add); //o|
+	placeInColumnRandom(319.375, 256.5, 2, 8, [entities.roadLaneV1, entities.roadLaneV2, entities.roadLaneV3, entities.roadLaneV4], add); //o|
+	placeInColumnRandom(319.375, 276.5, 2, 8, [entities.roadLaneV1, entities.roadLaneV2, entities.roadLaneV3, entities.roadLaneV4], add); //o|
+
+
+	placeInColumnRandom(322.625, 0.5, 7, 8, [entities.roadLaneV1, entities.roadLaneV2, entities.roadLaneV3, entities.roadLaneV4], add); //o|
+	placeInColumnRandom(322.625, 72.5, 8, 8, [entities.roadLaneV1, entities.roadLaneV2, entities.roadLaneV3, entities.roadLaneV4], add); //o|
+	placeInColumnRandom(322.625, 152.5, 5, 8, [entities.roadLaneV1, entities.roadLaneV2, entities.roadLaneV3, entities.roadLaneV4], add); //o|
+	placeInColumnRandom(322.625, 200.5, 4, 8, [entities.roadLaneV1, entities.roadLaneV2, entities.roadLaneV3, entities.roadLaneV4], add); //o|
+	placeInColumnRandom(322.625, 248.5, 3, 8, [entities.roadLaneV1, entities.roadLaneV2, entities.roadLaneV3, entities.roadLaneV4], add); //o|
+	placeInColumnRandom(322.625, 276.5, 2, 8, [entities.roadLaneV1, entities.roadLaneV2, entities.roadLaneV3, entities.roadLaneV4], add); //o|
+
+
 	//!todo
 	//мост поезда спрайт -------------------------
-	//мост поезда код
 	//мост поезда карта
-	//отверстия пуль на контейнеры ---------------
-	//спрайт электростанции ----------------------
-	//radstorm errors
 
-/*OR Error: Missing region at 136 71.35500000000013
-    at addEntity (worldMap.ts:118:1)
-    at FogHandler.addFogEffectToRegion (radStormHandler.ts:101:1)
-    at eval (radStormHandler.ts:72:1)
-    at forEachRegion (worldMap.ts:172:1)
-    at FogHandler.addFogEffects (radStormHandler.ts:71:1)
-    at FogHandler.update (radStormHandler.ts:41:1)
-    at WeatherHandler.tick (weatherHandler.ts:28:1)
-    at PonyTownGame.draw (game.ts:1314:1)
-    at step (gameLoop.ts:26:1)
-    at onFrame (gameLoop.ts:45:1)
-*/
 
-	if (DEVELOPMENT) {
-		add(entities.collider45deg(321, 256));
-	}
 
 	const entityWeapons = [
 		weapons.wpnMeleeNPCGhoulbite
