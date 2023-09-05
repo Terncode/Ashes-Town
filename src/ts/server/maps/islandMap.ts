@@ -300,6 +300,13 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	//island
 	addEntities(entities.tree(34.09375, 45.875, 0));
 	tentTriangle(30.9375, 46, 'blue', 'down', add);
+	add(entities.table1wide(31.563, 42.750));
+	add(entities.tablefan2(31.031, 43.208));
+	add(entities.terminal1down(31.625, 42.792));
+	add(entities.stableLibraryBookPile2(30.750, 43.167));
+	add(entities.sparkleCola1Tall(31.000, 43.917));
+	add(entities.muffin1(32.188, 43.000));
+	add(entities.bedroll(29.719, 43));
 
 	woodenbridge(19, 35.584, add);
 

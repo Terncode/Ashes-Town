@@ -390,7 +390,7 @@ export function partyhouse(x: number, y: number, map: ServerMap, add: AddFunctio
 	lockTile(map, x + 6, y - 1);
 }
 
-export function farmbarn(x: number, y: number, add: AddFunction) {
+export function farmbarn(x: number, y: number, add: AddFunction, outsidemap?:boolean) {
 	add(entities.farmbarnFront(x, y));
 	add(entities.farmbarnRoof1(x, y - 6));
 	add(entities.farmbarnRoof2(x, y - 3));
@@ -399,7 +399,9 @@ export function farmbarn(x: number, y: number, add: AddFunction) {
 	add(entities.farmbarnRoof5(x, y));
 	add(entities.collider4x4nofly(x - 3.5, y - 4.5));
 	add(entities.collider2x4nofly(x + 0.5, y - 4.5));
-	add(entities.collider1x4nofly(x + 2.5, y - 4.5));
+	if (!outsidemap) {
+		add(entities.collider1x4nofly(x + 2.5, y - 4.5));
+	}
 	add(entities.collider4x1nofly(x - 3.5, y - 0.5));
 	add(entities.collider3x1nofly(x + 0.5, y - 0.5));
 }
@@ -409,7 +411,7 @@ export function mill(x: number, y: number, add: AddFunction) {
 	add(entities.buildingMill2(x - 1, y - 1));
 }
 
-export function farmhouse(x: number, y: number, kryltso: boolean, add: AddFunction) {
+export function farmhouse(x: number, y: number, kryltso: boolean, add: AddFunction, outsidemap?: boolean) {
 	add(entities.farmhouseHouse(x, y));
 	add(entities.farmhouseHouseRoof(x, y - 7));
 
@@ -424,7 +426,9 @@ export function farmhouse(x: number, y: number, kryltso: boolean, add: AddFuncti
 		add(entities.farmhouseKryltsoPerila(x+ 4.34375, y - 3.5));
 		add(entities.farmhouseKryltsoRoof(x + 4.34375, y - 3.5));
 	} else {
-		add(entities.farmhouseHousePipe(x + 3.5, y - 4.625));
+		if (!outsidemap) {
+			add(entities.farmhouseHousePipe(x + 3.5, y - 4.625));
+		}
 	}
 }
 
@@ -464,12 +468,13 @@ export function tower(x: number, y: number, metal: boolean, add: AddFunction) {
 
 export const electrostation = (x: number, y: number, add: AddFunction) => {
 	add(entities.electrostationBuilding(x, y));
-	add(entities.electrostationStairsPerila(x + 1.3125, y + 1.375));
-	add(entities.electrostationStairs(x + 1, y));
-	add(entities.electrostationFans(x - 2.25, y));
-	add(entities.electrostationMedkit(x - 1.375, y));
-	add(entities.collider1x1NWnofly(x - 1.46875, y));
-	add(entities.collider1x1SEnofly2(x - 1.46875, y + 1.55));
+	add(entities.electrostationStairsPerila(x + 1.25, y + 1.5));
+	add(entities.electrostationStairs(x + 0.96875, y - 0.75));
+	add(entities.electrostationFans(x, y));
+	add(entities.electrostationMedkit(x, y));
+
+	add(entities.collider1x1NWnofly(x - 1.34375, y));
+	add(entities.collider1x1SEnofly2(x - 1.3125, y + 1.55));
 	add(entities.collider2x4nofly(x - 3.625, y - 2.875));
 	add(entities.collider2x4nofly(x + 2, y - 2.875));
 	add(entities.collider4x1nofly(x - 0.6875, y + 1.375));

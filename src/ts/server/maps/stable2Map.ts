@@ -1464,7 +1464,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.crate3ATall(68.59375, 64.625));
 	add(entities.stableWallTopMiddleSideRight(64, 68));
 	add(entities.stableWallTopSideShortEndBottom(64, 69));
-	add(entities.bedroll(64.625, 65.33333333333333));
+	add(entities.bedroll(64.625, 65.625));
 	add(entities.brick(68.09375, 69.45833333333333));
 
 	add(entities.cartWheel(67.3125, 64.16666666666667));

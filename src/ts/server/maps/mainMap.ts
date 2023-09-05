@@ -2166,8 +2166,8 @@ export function createMainMap(world: World): ServerMap {
 	farmhouse(336, 12, true, add);
 	farmhouse(337, 83, true, add);
 	tower(333, 109, true, add);
-	farmhouse(351.25, 210, false, add);
-	farmbarn(350, 37.5, add);
+	farmhouse(351.25, 210, false, add, true);
+	farmbarn(350, 37.5, add, true);
 	farmbarn(336, 208.5, add);
 	mill(342, 206, add);
 	mill(352, 174.5, add);
@@ -2841,7 +2841,12 @@ export function createMainMap(world: World): ServerMap {
 	cliffSideRight(84, 14, 3);
 	cliffSideRight(88, 8, 1);
 	cliffSideRight(97, 5, 1);
-	cliffSideRight(98, 3, 3);
+	//outsidemap
+	add(entities.cliffSideRight2(98, 0));
+	add(entities.cliffSideRight2(98, 1));
+	add(entities.cliffSideRight2(98, 2));
+	add(entities.cliffSideRight3(98, 3));
+	add(entities.cliffVer2(97, 0));
 	cliffSideLeft(24, 52, 1);
 	cliffSideLeft(25, 55, 2);
 	cliffSideLeft(35, 58, 1);
@@ -2863,7 +2868,12 @@ export function createMainMap(world: World): ServerMap {
 	cliffSideRight(141, 19, 4);
 	cliffSideRight(142, 14, 2);
 	cliffSideRight(143, 11, 3);
-	cliffSideRight(151, 3, 2);
+	//outside map
+	add(entities.cliffSideRight2(151, 0));
+	add(entities.cliffSideRight2(151, 1));
+	add(entities.cliffSideRight2(151, 2));
+	add(entities.cliffSideRight3(151, 3));
+	add(entities.cliffVer2(150, 0));
 	cliffSideLeft(30, 64, 2);
 	cliffSideLeft(47, 64, 1);
 	cliffSideLeft(66, 48, 5);
@@ -2874,7 +2884,10 @@ export function createMainMap(world: World): ServerMap {
 	cliffSideLeft(126, 23, 1);
 
 	cliffSideRight(167, 14, 2);
-	cliffSideRight(205, 2, 2);
+	//outside map
+	add(entities.cliffSideRight2(205, 0));
+	add(entities.cliffSideRight2(205, 1));
+	add(entities.cliffSideRight3(205, 2));
 	cliffSideLeft(148, 17, 1);
 
 	cliffSideRight(152, 17, 1);
@@ -3008,7 +3021,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.bedrollopen(16.531, 247.667));
 	add(entities.bedrollopen(16.563, 249.167));
 	add(entities.bedrollopen(9.531, 244.75));
-	add(entities.bedroll(10.813, 245.875));
+	add(entities.bedroll(10.813, 246.625));
 	add(entities.benchtableTable(17.469, 240.708));
 	add(entities.benchtableTaburet(19.813, 239.875));
 	add(entities.benchtableTaburet(18.438, 238.25));
@@ -3480,7 +3493,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.sewersBed7(182.313, 6.792));
 	add(entities.bedrollopen(190.469, 1.792));
 	add(entities.bedrollopen(190.344, 3.292));
-	add(entities.bedroll(192.219, 3.125));
+	add(entities.bedroll(192.219, 3));
 	add(entities.bowl2(189.844, 2.417));
 	add(entities.ammobox1brown(191.875, 2.625));
 	add(entities.ammobox1greenTall(191.531, 2.625));
@@ -8312,8 +8325,8 @@ export function createMainMap(world: World): ServerMap {
 	placeInColumnRandom(322.625, 276.5, 2, 8, [entities.roadLaneV1, entities.roadLaneV2, entities.roadLaneV3, entities.roadLaneV4], add); //o|
 
 	// ! train bridge
-	trainbridge(22, 269.625, true, add);
-	trainbridge(22, 274.709, false, add);
+	trainbridge(22, 269.792, true, add);
+	trainbridge(22, 274.875, false, add);
 
 	const entityWeapons = [
 		weapons.wpnMeleeNPCGhoulbite

@@ -1557,7 +1557,7 @@ export const table2wide = doodad(n('table2wide'), sprites.table_2wide, 46, 9, 0,
 export const table1long = doodad(n('table1long'), sprites.table_1long, 14, 9, 0, mixColliderRect(-18, 4, 37, 48));
 export const table2long = doodad(n('table2long'), sprites.table_2long, 24, 9, 0, mixColliderRect(-28, 4, 58, 94));
 
-export const bedroll = doodad(n('bedroll'), sprites.bedroll_1, 11, 7, 0, mixColliderRect(-11, 1, 25, 35));
+export const bedroll = doodad(n('bedroll'), sprites.bedroll_1, 11, 21, 0, mixColliderRect(-11, -7, 23, 35));
 export const bedrollopen = doodad(n('bedrollopen'), sprites.bedroll_2, 34, -2, 0);
 
 export const stool1 = doodad(n('stool1'), sprites.misc1_stool, 14, -3, 0);
@@ -4767,15 +4767,15 @@ export const trees3 = times(3, i => registerMix(n(`tree3-${i}`),
 		autumn: { ...tree3Options, palette: treeAutumnPals[i] },
 		winter: { sprite: sprites.tree_winter_3, dx: 21, dy: 59 },
 	}),
-	mixColliderRounded(-3, -2, 6, 4, 1)));
+	mixColliderRounded(-3, -2, 6, 4, 7)));
 
 export const tree1 = trees1[0];
 export const tree2 = trees2[0];
 export const tree3 = trees3[0];
 
 export const [tree4, [tree4Stump]] = createTree(n('tree4'), 31, 86, 0, {
-	stumpCollider: mixColliderRounded(-5, 3, 12, 8, 1, stumpsTall),
-	trunkCollider: mixColliderRounded(-5, 3, 12, 8, 1),
+	stumpCollider: mixColliderRounded(-8, 3, 14, 12, 7, stumpsTall),
+	trunkCollider: mixColliderRounded(-8, 3, 14, 12, 7),
 	cover: rect(-20, -77, 0, 0),
 	variants: times(3, i =>
 		({
@@ -4790,8 +4790,8 @@ export const [tree4, [tree4Stump]] = createTree(n('tree4'), 31, 86, 0, {
 });
 
 export const [tree5, [tree5Stump]] = createTree(n('tree5'), 43, 120, 0, {
-	stumpCollider: mixColliderRounded(-12, -2, 16, 8, 2, stumpsTall),
-	trunkCollider: mixColliderRounded(-21, -3, 38, 10, 6),
+	stumpCollider: mixColliderRounded(-16, -4, 24, 12, 7, stumpsTall),
+	trunkCollider: mixColliderRounded(-16, -4, 24, 12, 7),
 	cover: rect(-30, -106, 0, 0),
 	variants: flatten(times(3, i => [
 		{
@@ -4808,8 +4808,8 @@ export const [tree5, [tree5Stump]] = createTree(n('tree5'), 43, 120, 0, {
 
 
 export const [tree7, [tree7Stump]] = createTree(n('tree7'), 31, 86, 0, {
-	stumpCollider: mixColliderRounded(-5, 3, 12, 8, 1, stumpsTall),
-	trunkCollider: mixColliderRounded(-5, 3, 12, 8, 1),
+	stumpCollider: mixColliderRounded(-8, 3, 14, 12, 7, stumpsTall),
+	trunkCollider: mixColliderRounded(-8, 3, 14, 12, 7),
 	cover: rect(-20, -77, 0, 0),
 	variants: times(3, i =>
 		({
@@ -4824,8 +4824,8 @@ export const [tree7, [tree7Stump]] = createTree(n('tree7'), 31, 86, 0, {
 });
 
 export const [tree8, [tree8Stump]] = createTree(n('tree8'), 43, 120, 0, {
-	stumpCollider: mixColliderRounded(-12, -2, 16, 8, 2, stumpsTall),
-	trunkCollider: mixColliderRounded(-21, -3, 38, 10, 6),
+	stumpCollider: mixColliderRounded(-16, -4, 24, 12, 7, stumpsTall),
+	trunkCollider: mixColliderRounded(-16, -4, 24, 12, 7),
 	cover: rect(-30, -106, 0, 0),
 	variants: times(3, i =>
 		({
@@ -4840,8 +4840,8 @@ export const [tree8, [tree8Stump]] = createTree(n('tree8'), 43, 120, 0, {
 });
 
 export const [tree, [treeStump1, treeStump2]] = createTree(n('tree'), 80, 162, 30, {
-	stumpCollider: mixColliderRounded(-16, -1, 32, 12, 4, stumpsTall),
-	trunkCollider: mixColliderRounded(-16, -1, 32, 12, 4),
+	stumpCollider: mixColliderRounded(-16, -1, 32, 18, 7, stumpsTall),
+	trunkCollider: mixColliderRounded(-16, -1, 32, 18, 7),
 	cover: rect(-50, -135, 0, 0),
 	variants: flatten(times(3, i => [
 		{
@@ -4901,12 +4901,11 @@ export const pine2 = registerMix(n('pine2'),
 		summer: { ...pine2Options, palette: 0 },
 		winter: { ...pine2Options, palette: 0 },
 	}),
-	mixColliderRounded(-3, -2, 6, 4, 1));
+	mixColliderRounded(-3, -2, 6, 4, 7));
 
 export const [pine3, [pine3Stump]] = createTree(n('pine3'), 25, 68, 0, {
-	stumpCollider: mixColliderRounded(-5, -1, 12, 6, 1, stumpsTall),
-	trunkCollider: mixColliderRounded(-5, -1, 12, 6, 1),
-	crownCollider: mixColliderRounded(-14, -6, 29, 12, 4),
+	stumpCollider: mixColliderRounded(-8, -4, 16, 16, 7, stumpsTall),
+	trunkCollider: mixColliderRounded(-14, -4, 29, 16, 7),
 	cover: rect(-17, -41, 0, 0),
 	variants: [
 		{
@@ -4920,9 +4919,8 @@ export const [pine3, [pine3Stump]] = createTree(n('pine3'), 25, 68, 0, {
 });
 
 export const [pine4, [pine4Stump]] = createTree(n('pine4'), 41, 104, 0, {
-	stumpCollider: mixColliderRounded(0, 0, 0, 0, 0, stumpsTall),
-	trunkCollider: mixColliderRounded(0, 10, 0, 0, 0),
-	crownCollider: mixColliderRounded(-9, -4, 18, 18, 6),
+	stumpCollider: mixColliderRounded(-8, -4, 16, 14, 7, stumpsTall),
+	trunkCollider: mixColliderRounded(-8, -4, 16, 14, 7),
 	cover: rect(-23, -68, 0, 0),
 	variants: [
 		{
@@ -4936,8 +4934,8 @@ export const [pine4, [pine4Stump]] = createTree(n('pine4'), 41, 104, 0, {
 });
 
 export const [pine5, [pine5Stump]] = createTree(n('pine5'), 53, 136, 0, {
-	stumpCollider: mixColliderRounded(-6, -5, 18, 10, 4, stumpsTall),
-	trunkCollider: mixColliderRounded(-6, -5, 20, 10, 4),
+	stumpCollider: mixColliderRounded(-4, -8, 16, 16, 7, stumpsTall),
+	trunkCollider: mixColliderRounded(-4, -8, 16, 16, 7),
 	cover: rect(-38, -95, 0, 0),
 	variants: [
 		{
@@ -4957,9 +4955,8 @@ const xmasCrown: ColorShadow = {
 };
 
 export const [pine, [pineStump]] = createTree(n('pine'), 75, 218, 0, {
-	stumpCollider: mixColliderRounded(0, 0, 0, 0, 0, stumpsTall),
-	trunkCollider: mixColliderRounded(0, 0, 0, 0, 0),
-	crownCollider: mixColliderRounded(-19, -8, 38, 18, 7),
+	stumpCollider: mixColliderRounded(-12, -6, 24, 20, 7, stumpsTall),
+	crownCollider: mixColliderRounded(-10, -4, 20, 16, 7),
 	cover: rect(-20, -120, 0, 0),
 	variants: [
 		{
@@ -7903,19 +7900,13 @@ export const stableWallTopCorner2 = doodad(n('stableWallTopCorner2'), sprites.st
 export const stableWallTopCorner3 = doodad(n('stableWallTopCorner3'), sprites.stableWalls$tops_topCorner3, 0, 96, 0, mixOrder(2), stableWallTopSideCollider2); //stable-wall-top-left
 export const stableWallTopCorner4 = doodad(n('stableWallTopCorner4'), sprites.stableWalls$tops_topCorner4, 0, 96, 0, mixOrder(2), stableWallTopSideCollider2); //stable-wall-top-rightt
 export const stableWallTopCenter = doodad(n('stable-wall-top-center'), sprites.stableWalls$tops_topCenter, 12, 87, 0, mixOrder(2));
-//export const stableWallTopShortLeft = doodad(n('stable-wall-top-short-left'), sprites.stableWalls$tops_topShortLeft, 1, 78, 0, mixOrder(4));
-//export const stableWallTopShortRight = doodad(n('stable-wall-top-short-right'), sprites.stableWalls$tops_topShortRight, 0, 78, 0, mixOrder(4));
+
 export const stableWallTopHalfWallSingleLeft = doodad(n('stableWallTopHalfWallSingleLeft'), sprites.stableWalls$tops_topWallHalfSingleLeft, 1, 78, 0, mixOrder(1));
 export const stableWallTopHalfWallSingleRight = doodad(n('stableWallTopHalfWallSingleRight'), sprites.stableWalls$tops_topWallHalfSingleRight, 1, 78, 0, mixOrder(1));
-//const terminalDoorLight = 0x00ff00ff;
-//const terminalDoorLightDenied = 0xff1200ff;
-//const mixTerminalDoorLight = mixLight(terminalDoorLight, 0, 36, 50, 30);
-//const mixTerminalDoorLightDenied = mixLight(terminalDoorLightDenied, 0, 36, 50, 30);
 
 export const terminalDoorOn = registerMix(n('terminal-door-on'),
 	mixDraw(sprites.terminal_door_on, 9, 38, 0), mixOrder(2),
 	mixLightSprite(sprites.light_terminal_door, 0x00ff00ff, 9, 38));
-//	mixTerminalDoorLight);
 
 export const terminalDoorDenied = registerMix(n('terminal-door-denied'),
 	mixDraw(sprites.terminal_door_denied, 9, 38, 0),
@@ -8348,13 +8339,11 @@ export const stableFurnitureDrinkFountainWaterLeft = registerMix(n('stableFurnit
 	}), mixOrder(1));
 
 
-export const electrostationBuilding = doodad(n('electrostationBuilding'), sprites.building_electro_building, 89, 138, 0, mixCover(-96, -140, 202, 80), mixFlags(EntityFlags.SeeThrough));
-export const electrostationStairsPerila = doodad(n('electrostationStairsPerila'), sprites.building_electro_stairsthing, 49, 17, 0);
-export const electrostationStairs = doodad(n('electrostationStairs'), sprites.building_electro_stairs, 70, -4, 0);
-export const electrostationFans = registerMix(n('electrostationFans'),
-	mixAnimation(sprites.red_fan_on, 3, 3, 125),
-	mixCover(-96, -140, 202, 80), mixOrder(1), mixFlags(EntityFlags.SeeThrough));
-export const electrostationMedkit = doodad(n('electrostationMedkit'), sprites.misc6_medkitGround1, 7, 145, 0,  mixCover(-96, -140, 202, 80), mixFlags(EntityFlags.SeeThrough), mixOrder(2));
+export const electrostationBuilding = doodad(n('electrostationBuilding'), sprites.building_electro_building, 89, 146, 0, mixFlags(EntityFlags.SeeThrough));
+export const electrostationStairsPerila = doodad(n('electrostationStairsPerila'), sprites.building_electro_stairsthing, 49, 18, 0);
+export const electrostationStairs = doodad(n('electrostationStairs'), sprites.building_electro_stairs, 70, -11, 0);
+export const electrostationFans = registerMix(n('electrostationFans'), mixAnimation(sprites.electrostationFan, 7, 75, 133), mixOrder(1), mixFlags(EntityFlags.SeeThrough));
+export const electrostationMedkit = doodad(n('electrostationMedkit'), sprites.misc6_medkitGround1, 50, 153, 0, mixFlags(EntityFlags.SeeThrough), mixOrder(2));
 
 export const clipboardHanging = doodad(n('clipboardHanging'), sprites.clipboardHanging, 5, -16, 0, mixOrder(1), mixInteract(-6, 16, 11, 13));
 export const clipboardLying = doodad(n('clipboardLying'), sprites.clipboardLying, 5, 30, 0, mixOrder(1), mixInteract(-6, -30, 11, 13));
@@ -8762,7 +8751,7 @@ export const trainBridgeConnectorTopRight = doodad(n('trainBridgeConnectorTopRig
 export const trainBridgeConnectorBottom = doodad(n('trainBridgeConnectorBottom'), sprites.trainbridge_connectorBottom, 22, 20, 0, mixColliderRect(-33, 1, 66, 14), mixFlags(EntityFlags.StaticY));
 
 export const trainBridgeSingleX = doodad(n('trainBridgeSingleX'), sprites.trainbridge_singleX, 51, 217, 0, mixFlags(EntityFlags.StaticY));
-export const trainBridgeDoubleX = doodad(n('trainBridgeDoubleX'), sprites.trainbridge_doubleX, 108, 217, 0, mixFlags(EntityFlags.StaticY));
+export const trainBridgeDoubleX = doodad(n('trainBridgeDoubleX'), sprites.trainbridge_doubleX, 108, 218, 0, mixFlags(EntityFlags.StaticY));
 export const trainBridgeTop = doodad(n('trainBridgeTop'), sprites.trainbridge_balkaTop, 6, 221, 0, mixFlags(EntityFlags.StaticY));
 
 export const trainBridgeRailLeft = doodad(n('trainBridgeRailLeft'), sprites.trainbridge_railLeft, 0, 204, 0, mixFlags(EntityFlags.StaticY), mixOrder(1));
