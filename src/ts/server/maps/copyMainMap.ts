@@ -12,7 +12,7 @@ import {
 	pickCandy, createDogBright, createLandmine, convertToKillable
 } from './utils/mapUtils';
 import {
-	electrostation, farmbarn, house3, house4, house5, house6, placeInRow, train, cargoV, cargoH, trainbridge,
+	electrostation, farmbarn, house3, house4, house5, house6, placeInRow, train, trainbridge,
 } from '../mapBuildings';
 import {
 	createWhiteFence, createBarberedFence, createSign, createSignWithText, /*createAddLight,*/
@@ -647,23 +647,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	add(entities.chemlightGreen(53.75, 26));
 	add(entities.chemlightGreen(58.75, 21));
 
-	cargoV(100, 50, 'yellow', false, add);
-	cargoV(106, 50, 'yellow', false, add);
-	cargoV(112, 50, 'yellow', false, add);
-	cargoV(118, 50, 'yellow', false, add);
-	cargoV(100, 50, 'red', true, add);
-	cargoV(106, 50, 'red', true, add);
-	cargoV(112, 50, 'red', true, add);
-	cargoV(118, 50, 'red', true, add);
-
-	cargoH(118, 80, 'yellow', false, add);
-	cargoH(118, 98, 'yellow', false, add);
-	cargoH(126, 80, 'yellow', false, add);
-	cargoH(126, 98, 'yellow', false, add);
-	cargoH(118, 80, 'red', true, add);
-	cargoH(118, 98, 'red', true, add);
-	cargoH(126, 80, 'red', true, add);
-	cargoH(126, 98, 'red', true, add);
 
 	farmbarn(53, 66, add);
 	electrostation(76, 15, add);
@@ -1726,97 +1709,16 @@ export function createCopyMainMap(world: World): ServerMap {
 	add(entities.gascan2Down(111, 100));
 	add(entities.gascanDownLong(112, 100));
 
-	add(entities.trainBridgeDiagonalLeft(142, 24));
-	add(entities.trainBridgeColumn(143.9375, 24));
-	add(entities.trainBridgeDiagonalRightUnder(145.8125, 24));
-	add(entities.trainBridgeConnectorTopLeft(143.9375, 24));
-	add(entities.trainBridgeConnectorBottom(147.53125, 23.625));
-
-	add(entities.trainBridgeColumnShort(147.53125, 24));
-
-	add(entities.trainBridgeDiagonalLeftUnder(149.250, 24));
-	add(entities.trainBridgeColumn(151.125, 24));
-	add(entities.trainBridgeDiagonalRightUnder(153, 24));
-	add(entities.trainBridgeConnectorTopMiddle(151.125, 24));
-	add(entities.trainBridgeConnectorBottom(154.71875, 23.625));
-
-	add(entities.trainBridgeColumnShort(154.71875, 24));
-
-	add(entities.trainBridgeDiagonalLeftUnder(156.4375, 24));
-	add(entities.trainBridgeColumn(158.3125, 24));
-	add(entities.trainBridgeDiagonalRightUnder(160.1875, 24));
-	add(entities.trainBridgeConnectorTopMiddle(158.3125, 24));
-	add(entities.trainBridgeConnectorBottom(161.90625, 23.625));
-
-	add(entities.trainBridgeColumnShort(161.90625, 24));
-
-	add(entities.trainBridgeDiagonalLeftUnder(163.625, 24));
-	add(entities.trainBridgeColumn(165.5, 24));
-	add(entities.trainBridgeDiagonalRight(167.5, 24));
-	add(entities.trainBridgeConnectorTopRight(165.5, 24));
-
-	add(entities.trainBridgeHorizontal(147.53125, 24));
-	add(entities.trainBridgeHorizontal(154.71875, 24));
-	add(entities.trainBridgeHorizontal(161.90625, 24));
-
-	placeInRow(135.46875, 23.25, 5, 1, entities.trainBridgeHorizontalGround, add);
-	placeInRow(140.46875, 23.25, 30, 1, entities.trainBridgeHorizontalGroundUnder, add);
-	placeInRow(169, 23.25, 5, 1, entities.trainBridgeHorizontalGround, add);
-
-
-	add(entities.trainBridgeRailLeft(143.40625, 24));
-	placeInRow(144.84375, 24, 8, 1.40625, entities.trainBridgeRailMiddleLeft, add);
-	placeInRow(153.375, 24, 8, 1.40625, entities.trainBridgeRailMiddleRight, add);
-	add(entities.trainBridgeRailRight(164.625, 24));
-
-	add(entities.trainBridgeTop(143.9375, 20));
-	add(entities.trainBridgeTop(147.53125, 20));
-	add(entities.trainBridgeTop(154.71875, 20));
-	add(entities.trainBridgeTop(161.90625, 20));
-	add(entities.trainBridgeTop(165.5, 20));
-
-	add(entities.trainBridgeSingleX(145.75, 20));
-	add(entities.trainBridgeSingleX(163.71875, 20));
-	add(entities.trainBridgeDoubleX(151.125, 20));
-	add(entities.trainBridgeDoubleX(158.3125, 20));
-	
-
-	placeInRow(139, 24, 25, 1.25, entities.trainBridgePathMiddle, add);
-	
-	add(entities.trainBridgePathRailLeft(139.375, 24.875));
-	placeInRow(140.8125, 24.875, 23, 1.25, entities.trainBridgePathRailMiddle, add);
-	add(entities.trainBridgePathRailRight(169.5625, 24.875));
-
-	
 
 	trainbridge(142, 50.917, true, add);
-	placeInRow(135.5, 50.75, 39, 1, entities.trainBridgeFloor, add);
+
+
+
 	trainbridge(142, 56, false, add);
 
-	placeInRow(136, 51.375, 39, 1, entities.buildingTrainRail1, add);
 
 
 
-	add(entities.barrel1red(160.000, 69.000));
-	add(entities.barrel1yellow(160.000, 75.000));
-	add(entities.barrel2red(162.000, 69.000));
-	add(entities.barrel1blue(160.000, 72.000));
-	add(entities.barrel1khaki(160.000, 78.000));
-	add(entities.barrel2blue(162.000, 72.000));
-	add(entities.barrel2khaki(162.000, 78.000));
-	add(entities.barrel2yellow(162.000, 75.000));
-	add(entities.barrelburied1blue(164.000, 72.000));
-	add(entities.barrelburied1khaki(164.000, 78.000));
-	add(entities.barrelburied1red(164.000, 69.000));
-	add(entities.barrelburied1yellow(164.000, 75.000));
-	add(entities.barrelburied2blue(166.000, 71.000));
-	add(entities.barrelburied2khaki(166.000, 77.000));
-	add(entities.barrelburied2red(166.000, 68.000));
-	add(entities.barrelburied2yellow(166.000, 74.000));
-	add(entities.barrel1blueTall(158.000, 72.000));
-	add(entities.barrel1redTall(158.000, 69.000));
-	add(entities.barrel1yellowTall(158.000, 75.000));
-	add(entities.barrel1khakiTall(158.000, 78.000));
 
 	add(entities.collider45deg(190, 150));
 

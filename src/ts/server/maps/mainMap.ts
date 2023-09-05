@@ -28,7 +28,7 @@ import * as ctrl from '../controllers';
 import { FlyingCritterController } from '../controllers';
 import { isNight, isNightTime } from '../../common/timeUtils';
 import {
-	placeInRow, partyhouse, patrolStation, dock, tower, grave, woodenbridge, antennae, caveElevator, pierBridge, house2, house3, house4, house5, house7, barracks, tent3, mill, farmbarn, farmhouse, placeInColumn, placeInRowRandom, placeInColumnRandom, electrostation, tentTriangle, tentSquare, cargoVOpen, cargoV, cargoH
+	placeInRow, partyhouse, patrolStation, dock, tower, grave, woodenbridge, antennae, caveElevator, pierBridge, house2, house3, house4, house5, house7, barracks, tent3, mill, farmbarn, farmhouse, placeInColumn, placeInRowRandom, placeInColumnRandom, electrostation, tentTriangle, tentSquare, cargoVOpen, cargoV, cargoH, trainbridge
 } from '../mapBuildings';
 import { spawnGhoul, spawnDeathGrip } from '../serverUtils';
 import { dogDialogueFull, createRandomDialogue, } from '../dialogues';
@@ -2131,7 +2131,7 @@ export function createMainMap(world: World): ServerMap {
 
 	// !train station
 	const trainstation = false;
-	placeInRow(0, 270.5, 352, 1, entities.buildingTrainRail1, add);
+	placeInRowRandom(0, 270.5, 352, 1, [entities.buildingTrainRail1, entities.buildingTrainRail2, entities.buildingTrainRail3, entities.buildingTrainRail4, entities.buildingTrainRail5, entities.buildingTrainRail6], add);
 	if (trainstation) {
 		add(entities.buildingCafe(255, 221));
 		add(entities.buildingCafe(265.5, 221));
@@ -5442,7 +5442,6 @@ export function createMainMap(world: World): ServerMap {
 	addEntities(entities.pine(52.594, 276.958, 0));
 	addEntities(entities.pine(46.438, 282.792, 0));
 	addEntities(entities.pine(21.563, 280.292, 0));
-	addEntities(entities.pine(22.406, 268.75, 0));
 	addEntities(entities.pine(4.063, 268.75, 0));
 	addEntities(entities.pine(16.438, 264.167, 0));
 	addEntities(entities.pine(11.813, 281.125, 0));
@@ -5681,9 +5680,8 @@ export function createMainMap(world: World): ServerMap {
 	addEntities(entities.pine5(10.219, 282.5, 0));
 	addEntities(entities.pine5(3.094, 287.5, 0));
 	addEntities(entities.pine5(10.813, 276.208, 0));
-	addEntities(entities.pine5(48.844, 276.75, 0));
+	addEntities(entities.pine5(48.844, 276.625, 0));
 	addEntities(entities.pine5(47.625, 285.458, 0));
-	addEntities(entities.pine5(46.188, 269.125, 0));
 	addEntities(entities.pine5(54.219, 265.208, 0));
 	addEntities(entities.pine5(55.813, 268, 0));
 	addEntities(entities.pine5(64.469, 280.958, 0));
@@ -7001,7 +6999,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.tree3(109.688, 268.625));
 	add(entities.tree3(90.5, 276.125));
 	add(entities.tree3(73, 268.458));
-	add(entities.tree3(48.688, 268));
+	add(entities.tree3(49.25, 268.34));
 	add(entities.tree3(48.063, 279.042));
 	add(entities.tree3(22.063, 233.375));
 	add(entities.tree3(4.156, 224.292));
@@ -7916,7 +7914,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.rock4(55.625, 243.75));
 	add(entities.rock3(46.688, 260.708));
 	add(entities.rock6(46.156, 260.25));
-	add(entities.rock1(19.469, 269.125));
+	add(entities.rock1(19.65625, 267.875));
 	add(entities.rock5(8.563, 258.625));
 	add(entities.rock3(8.125, 258.833));
 	add(entities.rock1(10.375, 262.958));
@@ -8281,7 +8279,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.skeleton1Right(8, 116.167));
 	add(entities.deadChar1(119.9375, 187.5));
 
-	//!road
+	// !road
 	placeInColumnRandom(290.375, 0.5, 2, 8, [entities.roadLaneV1, entities.roadLaneV2, entities.roadLaneV3, entities.roadLaneV4], add); //o|
 	placeInColumnRandom(290.375, 16.5, 1, 8, [entities.roadLaneV1, entities.roadLaneV2, entities.roadLaneV3, entities.roadLaneV4], add); //o|
 	placeInColumnRandom(290.375, 32.5, 3, 8, [entities.roadLaneV1, entities.roadLaneV2, entities.roadLaneV3, entities.roadLaneV4], add); //o|
@@ -8291,7 +8289,6 @@ export function createMainMap(world: World): ServerMap {
 	placeInColumnRandom(290.375, 248.5, 3, 8, [entities.roadLaneV1, entities.roadLaneV2, entities.roadLaneV3, entities.roadLaneV4], add); //o|
 	placeInColumnRandom(290.375, 284.5, 1, 8, [entities.roadLaneV1, entities.roadLaneV2, entities.roadLaneV3, entities.roadLaneV4], add); //o|
 
-
 	placeInColumnRandom(293.625, 0.5, 2, 8, [entities.roadLaneV1, entities.roadLaneV2, entities.roadLaneV3, entities.roadLaneV4], add); //o|
 	placeInColumnRandom(293.625, 24.5, 4, 8, [entities.roadLaneV1, entities.roadLaneV2, entities.roadLaneV3, entities.roadLaneV4], add); //o|
 	placeInColumnRandom(293.625, 72.5, 2, 8, [entities.roadLaneV1, entities.roadLaneV2, entities.roadLaneV3, entities.roadLaneV4], add); //o|
@@ -8299,8 +8296,6 @@ export function createMainMap(world: World): ServerMap {
 	placeInColumnRandom(293.625, 176.5, 7, 8, [entities.roadLaneV1, entities.roadLaneV2, entities.roadLaneV3, entities.roadLaneV4], add); //o|
 	placeInColumnRandom(293.625, 248.5, 3, 8, [entities.roadLaneV1, entities.roadLaneV2, entities.roadLaneV3, entities.roadLaneV4], add); //o|
 	placeInColumnRandom(293.625, 284.5, 1, 8, [entities.roadLaneV1, entities.roadLaneV2, entities.roadLaneV3, entities.roadLaneV4], add); //o|
-	
-
 
 	placeInColumnRandom(319.375, 0.5, 7, 8, [entities.roadLaneV1, entities.roadLaneV2, entities.roadLaneV3, entities.roadLaneV4], add); //o|
 	placeInColumnRandom(319.375, 72.5, 9, 8, [entities.roadLaneV1, entities.roadLaneV2, entities.roadLaneV3, entities.roadLaneV4], add); //o|
@@ -8309,7 +8304,6 @@ export function createMainMap(world: World): ServerMap {
 	placeInColumnRandom(319.375, 256.5, 2, 8, [entities.roadLaneV1, entities.roadLaneV2, entities.roadLaneV3, entities.roadLaneV4], add); //o|
 	placeInColumnRandom(319.375, 276.5, 2, 8, [entities.roadLaneV1, entities.roadLaneV2, entities.roadLaneV3, entities.roadLaneV4], add); //o|
 
-
 	placeInColumnRandom(322.625, 0.5, 7, 8, [entities.roadLaneV1, entities.roadLaneV2, entities.roadLaneV3, entities.roadLaneV4], add); //o|
 	placeInColumnRandom(322.625, 72.5, 8, 8, [entities.roadLaneV1, entities.roadLaneV2, entities.roadLaneV3, entities.roadLaneV4], add); //o|
 	placeInColumnRandom(322.625, 152.5, 5, 8, [entities.roadLaneV1, entities.roadLaneV2, entities.roadLaneV3, entities.roadLaneV4], add); //o|
@@ -8317,12 +8311,9 @@ export function createMainMap(world: World): ServerMap {
 	placeInColumnRandom(322.625, 248.5, 3, 8, [entities.roadLaneV1, entities.roadLaneV2, entities.roadLaneV3, entities.roadLaneV4], add); //o|
 	placeInColumnRandom(322.625, 276.5, 2, 8, [entities.roadLaneV1, entities.roadLaneV2, entities.roadLaneV3, entities.roadLaneV4], add); //o|
 
-
-	//!todo
-	//мост поезда спрайт -------------------------
-	//мост поезда карта
-
-
+	// ! train bridge
+	trainbridge(22, 269.625, true, add);
+	trainbridge(22, 274.709, false, add);
 
 	const entityWeapons = [
 		weapons.wpnMeleeNPCGhoulbite
