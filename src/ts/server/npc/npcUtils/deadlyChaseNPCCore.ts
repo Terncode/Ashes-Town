@@ -46,7 +46,7 @@ export interface Spawnable {
 	speed: 'trotter' | 'sprinter' | 'walker';
 	doNotDespawn?: boolean ;
 	spawnables: SpawnableEntity[];
-	boundary?: Rect;
+	boundary?: Rect | Rect[];
 	restrictedAreas?: Rect[];
 }
 
@@ -87,6 +87,7 @@ export class DeadlyChaseNPCCore implements AI {
 	protected generatedDropItems: (() => InventoryItem)[] = [];
 	protected entity?: KillableServerEntity;
 	protected target?: IClient;
+	protected boundaries?: Rect[];
 	private pathFindFailed = 0;
 	private _active = false;
 	private _running = false;
@@ -105,6 +106,9 @@ export class DeadlyChaseNPCCore implements AI {
 	private suspended = false;
 
 	constructor(protected spawnable: Spawnable, protected serverMap: ServerMap, protected world: World, protected behavior: ChaserBehavior) {
+		if (spawnable.boundary) {
+			this.boundaries = Array.isArray(spawnable.boundary) ? spawnable.boundary : [spawnable.boundary];
+		}
 		this.selectedWeapon = sample(behavior.weapons)!;
 		switch (this.spawnable.speed) {
 			case 'sprinter': {
@@ -256,7 +260,7 @@ export class DeadlyChaseNPCCore implements AI {
 		const region = getRegionGlobal(this.serverMap, x, y);
 		const targets = [...region.clients]
 			.sort((a,b) => distanceXY(x, y, a.pony.x, a.pony.y) > distanceXY(x, y, b.pony.x, b.pony.y) ? 1 : -1)
-			.filter(e => !e.isSwitchingMap && !e.dead && (distanceXY(e.pony.x, e.pony.y, x, y) < this.MAX_DISTANCE) && (this.spawnable.boundary ? pointInRect(e.pony.x, e.pony.y, this.spawnable.boundary) : true));
+			.filter(e => !e.isSwitchingMap && !e.dead && (distanceXY(e.pony.x, e.pony.y, x, y) < this.MAX_DISTANCE) && (this.boundaries ? this.boundaries.some(b => pointInRect(e.pony.x, e.pony.y, b)) : true));
 		if (force || (targets && targets[0])) {
 			this.spawn(targets[0], x, y);
 			return true;
@@ -367,12 +371,12 @@ export class DeadlyChaseNPCCore implements AI {
 			.sort((a,b) => distance(this.entity!, a.pony) > distance(this.entity!, b.pony) ? 1 : -1)
 			.filter(e => !e.isSwitchingMap &&
 				!e.dead && (distance(e.pony, this.entity!) < this.MAX_DISTANCE) &&
-				(this.spawnable.boundary ? pointInRect(e.pony.x, e.pony.y, this.spawnable.boundary) : true) &&
+				(this.boundaries ? this.boundaries.some(b => pointInRect(e.pony.x, e.pony.y, b)) : true) &&
 				(this.spawnable.restrictedAreas ? !this.spawnable.restrictedAreas.some(r => pointInRect(e.pony.x, e.pony.y, r)) : true));
 	}
 
 	private findNextIfNeeded(now: number, random = false) {
-		if (!this.target && this.entity && this.entity.region || this.spawnable.boundary && this.target && this.entity && this.entity.region && !pointInRect(this.target.pony.x, this.target.pony.y, this.spawnable.boundary)) {
+		if (!this.target && this.entity && this.entity.region || this.boundaries && this.target && this.entity && this.entity.region && !this.boundaries.some(b => pointInRect(this.target!.pony.x, this.target!.pony.y, b))) {
 
 			const inRange = this.findNextSuitableTargets(this.entity.region);
 			const closest = random ? sample(inRange) : inRange[0];
@@ -438,7 +442,7 @@ export class DeadlyChaseNPCCore implements AI {
 		return false;
 	}
 	private checkBoundary(now: number): boolean {
-		if (this.spawnable.boundary && this.entity && !pointInRect(this.entity.x, this.entity.y, this.spawnable.boundary)) {
+		if (this.boundaries && this.entity && !this.boundaries.some(b => pointInRect(this.entity!.x, this.entity!.y, b))) {
 			stopMoving(this.entity, now);
 			this.stuckCounter++;
 			this.waypoints = [];
