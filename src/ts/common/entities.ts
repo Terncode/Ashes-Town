@@ -2991,7 +2991,7 @@ export const bloatSprite = registerMix(n('bloat-sprite'),
 
 //terminal
 
-export const terminal = registerMix(n('terminal'), mixAnimation(sprites.terminal, 3, 15, 68));
+export const terminal = registerMix(n('terminal'), mixAnimation(sprites.terminal, 3, 17, 64), mixColliderRect(-18, 4, 35, 4));
 export const terminalScan = registerMix(n('terminalScan'),
 	mixAnimation(sprites.terminalscanlines, 6, 15, 55), mixOrder(1));
 
@@ -4363,7 +4363,8 @@ export const sewersRail2 = doodad(n('sewersRail2'), sprites.sewersother_rail2, 3
 export const sewersRail3 = doodad(n('sewersRail3'), sprites.sewersother_rail3, 31, 34, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-31, -3, 53, 6));
 export const sewersRailNo = doodad(n('sewersRailNo'), sprites.sewersother_railNo, 1, 26, 0, mixOrder(1), mixFlags(EntityFlags.StaticY));
 
-export const sewersTrash1 = doodad(n('sewersTrash1'), sprites.trash_planks1, 19, -6, 0);
+export const sewersTrash1A = doodad(n('sewersTrash1A'), sprites.trash_planks1A, 19, -6, 0);
+export const sewersTrash1B = doodad(n('sewersTrash1B'), sprites.trash_planks1B, 19, -6, 0);
 export const sewersTrash2 = doodad(n('sewersTrash2'), sprites.trash_planks2, 19, -6, 0);
 export const sewersTrash3 = doodad(n('sewersTrash3'), sprites.trash_planks3, 20, -6, 0);
 
@@ -5873,7 +5874,9 @@ export const safeburied1 = registerMix(n('safeburied1'),
 
 export const stellar1metal = doodad(n('stellar1metal'), sprites.locker_stellar, 22, 64, 0, mixColliderRect(-30, -11, 62, 14));
 export const metalshelf1 = doodad(n('metalshelf1'), sprites.locker_shelf, 0, 100, 0);
+
 export const broomstanding = doodad(n('broomstanding'), sprites.misc3_broomstanding, 6, 39, 0, mixColliderRounded(-10, -9, 22, 12, 4));
+export const bucket = doodad(n('bucket'), sprites.misc3_bucket, 6, 19, 0, mixColliderRounded(-10, -9, 25, 12, 4));
 export const bucketwater = doodad(n('bucketwater'), sprites.misc3_bucketwater, 6, 19, 0, mixColliderRounded(-10, -9, 25, 12, 4));
 
 export const target1 = doodad(n('target1'), sprites.misc4_target1, 9, 47, 0, mixColliderRect(-19, -7, 40, 10));
@@ -7828,22 +7831,6 @@ export const stableWallGardenGraffitiMiddle1 = doodad(n('stableWallGardenGraffit
 export const stableWallGardenGraffitiMiddle2 = doodad(n('stableWallGardenGraffitiMiddle2'), sprites.stableGarden_graffitiMiddle2, 0, 109, 0, mixColliderRounded(-8, 0, 47*3, 0, 0, true), mixOrder(-1));
 export const stableWallGardenGraffitiMiddle3 = doodad(n('stableWallGardenGraffitiMiddle3'), sprites.stableGarden_graffitiMiddle3, 0, 109, 0, mixColliderRounded(-8, 0, 47*4, 0, 0, true), mixOrder(-1));
 
-export const stableWallArc = doodad(n('stable-wall-arc'), sprites.stableWalls$arcs_wallArc, 0, 72, 0,
-	mixCover(0, -72, 0, 0),
-	mixColliders(
-		collider(0, 0, 8, 0, true),
-		collider(86, 0, 8, 0, true)),
-	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough), stableWallTopChildLong);
-
-export const stableWallArcKitchen = doodad(n('stable-wall-arc-kitchen'), sprites.stableWalls$arcs_wallArcKitchen, 0, 72, 0,
-	mixCover(0, -72, 0, 0),
-	mixColliders(
-		collider(0, 0, 8, 0, true),
-		collider(52, 0, 8, 0, true)),
-	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
-
-export const stableWallArcKitchenDoors = doodad(n('stable-wall-arc-kitchen-doors'), sprites.stableExtras_wallArcKitchenDoors, -9, 20, 0);
-
 export const stableWallKitty = doodad(n('stable-wall-cat'), sprites.stableWalls_wallKitty, 0, 72, 0,
 	mixCover(0, -72, 0, 0),
 	stableWallCollider,
@@ -8597,7 +8584,7 @@ export const tileDock5 = doodad(n('tileDock5'), sprites.building_dock2_tile5, 0,
 export const tileDock6 = doodad(n('tileDock6'), sprites.building_dock2_tile6, 0, -12, 0, mixFlags(EntityFlags.StaticY));
 
 export const buldingColtscouts = doodad(n('buldingColtscouts'), sprites.building_coltscouts_house, 76, 169, 0);
-export const saloonDrinksShelf = doodad(n('buldisaloonDrinksShelfngColtscouts'), sprites.saloonshelf, 83, 83, 0, mixColliderRect(-96, -14, 190, 17, true));
+//export const saloonDrinksShelf = doodad(n('saloonDrinksShelf'), sprites.saloonshelf, 83, 83, 0, mixColliderRect(-96, -14, 190, 17, true));
 
 export const sewersPipeSmall1 = doodad(n('sewersPipeSmall1'), sprites.sewerspipe_verticalSmall1, 3, 65, 0, mixOrder(2));
 export const sewersPipeSmall2 = doodad(n('sewersPipeSmall2'), sprites.sewerspipe_verticalSmall2, 7, 65, 0,

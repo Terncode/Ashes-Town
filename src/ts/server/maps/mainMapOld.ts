@@ -29,7 +29,7 @@ import * as ctrl from '../controllers';
 import { FlyingCritterController } from '../controllers';
 import { isNight, isNightTime } from '../../common/timeUtils';
 import {
-	placeInRow, partyhouse, tower, grave, woodenbridge, antennae, caveElevator, pierBridge, house2, house4, house5, house6, house7, barracks, tent3,
+	placeInRow, partyhouse, tower, grave, woodenbridge, antennae, caveElevator, pierBridge, house2, house4, house5, house6, house7, barracks, tentLong,
 } from '../mapBuildings';
 import { spawnGhoul, spawnDeathGrip } from '../serverUtils';
 import { dogDialogueFull, createRandomDialogue, } from '../dialogues';
@@ -2164,7 +2164,7 @@ export function createMainMapOld(world: World): ServerMap {
 	add(entities.ammobox1green(21.34375, 14.5));
 	add(entities.ammobox1556white(21.34375, 14.5));
 
-	tent3(9.65625, 33.375, add);
+	tentLong(9.65625, 33.375, add);
 	antennae(3.5, 41.875, false, false, add);
 	addCampfireHam(11, 38.5);
 	add(entities.benchtableTableRuined(7.25, 38.5));
@@ -2596,7 +2596,7 @@ export function createMainMapOld(world: World): ServerMap {
 	add(entities.ammobox2(19.15625 + 60.875, 3.75 + 90.375));
 	add(entities.ammobox3(17.625 + 60.875, 3.125 + 90.375));
 
-	tent3(108.84375, 67.25, add);
+	tentLong(108.84375, 67.25, add);
 	add(entities.bedrollopen(107.21875, 64.625));
 	add(entities.bedroll(109.96875, 65.042));
 	add(entities.bedroll(110.6875, 65.292));
@@ -2604,7 +2604,7 @@ export function createMainMapOld(world: World): ServerMap {
 	add(entities.ammobox2(110.34375, 67.625));
 	add(entities.ammobox2(106.8125, 68));
 	add(entities.ammobox3(107.03125, 67.75));
-	tent3(121.34375, 149.5, add);
+	tentLong(121.34375, 149.5, add);
 	add(entities.bed2Right(122.22, 148.17));
 	add(entities.table1(119.13, 147.042));
 	add(entities.table1(120, 147.042));

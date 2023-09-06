@@ -1042,18 +1042,18 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewerUnderwallLeftA(47, 77));
 
 	//trash
-	add(entities.sewersTrash1(55, 28.5));
+	add(entities.sewersTrash1A(55, 28.5));
 	add(entities.sewersTrash2(44, 29.96));
-	add(entities.sewersTrash1(44.78, 42));
-	add(entities.sewersTrash1(83.97, 42.21));
-	add(entities.sewersTrash1(64, 61.46));
+	add(entities.sewersTrash1B(44.78, 42));
+	add(entities.sewersTrash1B(83.97, 42.21));
+	add(entities.sewersTrash1A(64, 61.46));
 	add(entities.sewersTrash3(23.22, 56));
 	add(entities.sewersTrash3(96.47, 53.79));
-	add(entities.sewersTrash1(36.53, 74.71));
+	add(entities.sewersTrash1A(36.53, 74.71));
 	add(entities.sewersTrash3(80.13, 82.25));
 	add(entities.sewersTrash2(57.25, 100.29));
 	add(entities.sewersTrash3(46.69, 100.17));
-	add(entities.sewersTrash1(65.06, 92));
+	add(entities.sewersTrash1B(65.06, 92));
 	add(entities.sewersTrash2(71.63, 57.58));
 	add(entities.sewersTrash2(51.22, 61.13));
 	add(entities.sewersTrash2(96., 78.38));

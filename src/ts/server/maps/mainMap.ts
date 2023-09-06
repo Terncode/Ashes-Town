@@ -28,7 +28,7 @@ import * as ctrl from '../controllers';
 import { FlyingCritterController } from '../controllers';
 import { isNight, isNightTime } from '../../common/timeUtils';
 import {
-	placeInRow, partyhouse, patrolStation, dock, tower, grave, woodenbridge, antennae, caveElevator, pierBridge, house2, house3, house4, house5, house7, barracks, tent3, mill, farmbarn, farmhouse, placeInColumn, placeInRowRandom, placeInColumnRandom, electrostation, tentTriangle, tentSquare, cargoVOpen, cargoV, cargoH, trainbridge
+	placeInRow, partyhouse, patrolStation, dock, tower, grave, woodenbridge, antennae, caveElevator, pierBridge, house2, house3, house4, house5, house7, barracks, tentLong, mill, farmbarn, farmhouse, placeInColumn, placeInRowRandom, placeInColumnRandom, electrostation, tentTriangle, tentSquare, cargoVOpen, cargoV, cargoH, trainbridge
 } from '../mapBuildings';
 import { spawnGhoul, spawnDeathGrip } from '../serverUtils';
 import { dogDialogueFull, createRandomDialogue, } from '../dialogues';
@@ -1976,7 +1976,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.trashbottlebroken2(69.469, 169.875));
 	add(entities.sewersTrash3(66.125, 168.542));
 	add(entities.trashBychki2(66.594, 168.458));
-	add(entities.sewersTrash1(73.094, 164.667));
+	add(entities.sewersTrash1A(73.094, 164.667));
 	add(entities.sewersTrash3(73.063, 169.125));
 	add(entities.sewersTrash2(72.188, 163.792));
 	add(entities.trashCan10(71.813, 164.167));
@@ -2046,7 +2046,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.crateCover4Tall(53.625, 199.875));
 	add(entities.crate1ATall2(53.625, 199.875));
 	add(entities.radio1Tall2(51.75, 199.584));
-	add(entities.sewersTrash1(63.313, 203.542));
+	add(entities.sewersTrash1B(63.313, 203.542));
 	add(entities.sewersTrash3(64.188, 204.75));
 
 	add(entities.gastankSmall(66.906, 168.75));
@@ -3007,7 +3007,7 @@ export function createMainMap(world: World): ServerMap {
 	// !bottom left island camp
 	tentTriangle(9.5, 248, 'brown', 'up', add);
 	tentTriangle(17, 251, 'green', 'up', add);
-	tent3(18.5, 234.5, add);
+	tentLong(18.5, 234.5, add);
 	tentSquare(10.75, 232, 'blue', false, add);
 	tentSquare(4.5, 235, 'green', true, add);
 	add(entities.ammobox1brown(16, 235.542));
@@ -3331,7 +3331,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.ammobox2(7.813, 118.833));
 	antennae(5, 119.5, true, true, add);
 	antennae(4, 121.5, false, false, add);
-	tent3(10, 118, add);
+	tentLong(10, 118, add);
 	add(entities.barrel(12.156, 114.708));
 	add(entities.barrel2redleak1(3.438, 119.708));
 	add(entities.barrelburied1(12.188, 124.958));
@@ -3390,7 +3390,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.benchtableTableRuined(305.125, 204));
 	antennae(301.5, 208.5, false, false, add);
 	addCampfireHam(309, 204.125);
-	tent3(307.75, 198.5, add);
+	tentLong(307.75, 198.5, add);
 
 	// !electrostation
 	add(entities.fencemetalleft(179, 200.5));
@@ -3529,7 +3529,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.trashbottlebroken2(150.969, 7.208));
 	add(entities.trashbottlebroken5(148.406, 7.542));
 	add(entities.trashbottlebroken3(150.656, 6.833));
-	add(entities.sewersTrash1(156.938, 5.708));
+	add(entities.sewersTrash1A(156.938, 5.708));
 	add(entities.trashbottle1(151.094, 4.75));
 	add(entities.trashbottlebroken4(150.719, 4.292));
 	add(entities.barrel1blue(151.031, 3.542));

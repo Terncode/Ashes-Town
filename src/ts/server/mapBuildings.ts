@@ -8,7 +8,7 @@ import { sample } from 'lodash';
 import { random } from '../lodash';
 
 
-export function tent3 (x: number, y: number, add: AddFunction) {
+export function tentLong (x: number, y: number, add: AddFunction) {
 	add(entities.tent3top(x, y));
 	add(entities.tent3back(x, y - 2.5));
 	add(entities.tent3pikes1(x - 3.40625, y - 2));
