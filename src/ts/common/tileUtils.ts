@@ -777,10 +777,10 @@ export function initializeTileHeightmaps() {
 
 export const waterHeight = WATER_HEIGHT.map(toWorldZ);
 
-function isInTile(tileIndex: number, x: number, y: number, depth: number, tyleTypeNumber: number) {
+function isInTile(tileIndex: number, x: number, y: number, depth: number, tileTypeNumber: number) {
 	const tileType = (tileIndex & 0xff00) >> 8;
 
-	if (tileType === tyleTypeNumber) {
+	if (tileType === tileTypeNumber) {
 		const heightMaps = tileHeightMaps.get(tileIndex);
 
 		if (heightMaps !== undefined) {
@@ -793,11 +793,6 @@ function isInTile(tileIndex: number, x: number, y: number, depth: number, tyleTy
 	return false;
 }
 
-export function isInWater(tileIndex: number, x: number, y: number, depth: number) {
-	return isInTile(tileIndex, x, y, depth, TileTypeNumber.Water) ||
-			isInTile(tileIndex, x, y, depth, TileTypeNumber.SwampWater) ||
-			isInTile(tileIndex, x, y, depth, TileTypeNumber.StableWater);
-}
 
 export function isInIce(tileIndex: number, x: number, y: number, depth: number) {
 	return isInTile(tileIndex, x, y, depth, TileTypeNumber.Ice);
@@ -856,7 +851,7 @@ export function isInWaterAt(map: IMap<Region | undefined>, x: number, y: number,
 	if (tile === TileType.SewerWater)
 		return true;
 
-	return (tile === TileType.Water || tile === TileType.SwampWater || tile === TileType.StableWater) && isInWater(getTileIndexFromMap(map, x, y), x, y, depth);
+	return (tile === TileType.Water || tile === TileType.SwampWater || tile === TileType.StableWater) && isInTile(getTileIndexFromMap(map, x, y), x, y, depth, tileTypeNumber(tile));
 }
 
 export function isOnIceAt(map: IMap<Region | undefined>, x: number, y: number, depth: number) {

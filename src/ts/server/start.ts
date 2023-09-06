@@ -38,9 +38,11 @@ import { isErrorAlike } from '../common/utils';
 export function start(world: World, server: ServerConfig) {
 	const data = readFileSync(pathTo('src', 'ts', 'generated', 'pony.bin'));
 
+
+	// TOFIX: It looks like that width and height are hardcoded meaning whenever the sprite image changes the server hight maps will use garbage data!
 	normalSpriteSheet.data = {
-		width: 512,
-		height: 512,
+		width: 1024,
+		height: 1024,
 		data: new Uint8ClampedArray(data.buffer, data.byteOffset, data.byteLength),
 	} as any;
 
