@@ -5,12 +5,12 @@ import { clamp, hasFlag } from './utils';
 import { getRegionGlobal } from './region';
 
 export enum WalkableState {
-	Unset,
+	Unset = 0,
 	Walkable,
 	Bobbing,
 }
 
-export function isWalkable<T extends Region | undefined>(x: number, y: number, map: IMap<T>): WalkableState {
+export function getWalkableState<T extends Region | undefined>(x: number, y: number, map: IMap<T>): WalkableState {
 	if (isOutsideMap(x, y, map)) {
 		return WalkableState.Unset;
 	}
@@ -25,12 +25,12 @@ export function isWalkable<T extends Region | undefined>(x: number, y: number, m
 	const ry = clamp(Math.floor((y - region.y * REGION_SIZE) * tileHeight), 0, REGION_HEIGHT);
 	const pixel = region.walkableMap[rx + ry * REGION_WIDTH];
 	switch (pixel) {
-		case 1:
-			return WalkableState.Walkable;
 		case 2:
 			return WalkableState.Bobbing;
+		default: {
+			return pixel ? WalkableState.Walkable : WalkableState.Unset;
+		}
 	}
-	return WalkableState.Unset;
 }
 
 

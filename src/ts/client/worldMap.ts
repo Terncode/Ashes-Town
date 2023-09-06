@@ -23,7 +23,7 @@ import { timeEnd, timeStart } from '../common/timing';
 import { playEffect } from './handlers';
 import { isFlyingDown } from '../common/ponyStates';
 import { WeatherHandler } from './weather/weatherHandler';
-import { isWalkable, WalkableState, hasWalkableFlag } from '../common/walkable';
+import { getWalkableState, WalkableState, hasWalkableFlag } from '../common/walkable';
 import { canPickup } from './clientUtils';
 import { canAddItemToInventory, getInventorySlotsCount } from '../common/inventory';
 import { updateBullets } from './gunsLogic';
@@ -512,9 +512,15 @@ export function updateMap(map: WorldMap, delta: number) {
 	updateBullets(map, delta);
 }
 
-export function getMapHeightAt(map: WorldMap, x: number, y: number) {
-	return isWalkable(x,y, map) === WalkableState.Walkable ? 0 :
-	getTileHeight(getTile(map, x, y), getTileIndexFromMap(map, x, y), x, y, map.type);
+export function getMapHeightAt(map: WorldMap, x: number, y: number, gameTime: number) {
+	const walkableState = getWalkableState(x,y, map);
+	if (walkableState === WalkableState.Bobbing) {
+		const frame = ((gameTime / 1000) * WATER_FPS) | 0;
+		return waterHeight[frame % waterHeight.length];
+	} else if (walkableState === WalkableState.Walkable) {
+		return 0;
+	}
+	return getTileHeight(getTile(map, x, y), getTileIndexFromMap(map, x, y), x, y, map.type);
 }
 
 
@@ -554,7 +560,7 @@ export function updateEntities(game: PonyTownGame, gameTime: number, delta: numb
 			const frame = (((gameTime / 1000) * entity.bobsFps!) | 0) % bobs.length;
 			entity.z = toWorldZ(bobs[frame]);
 		} else if ((flags & EntityFlags.StaticY) === 0) {
-			entity.z = getMapHeightAt(map, entity.x, entity.y);
+			entity.z = getMapHeightAt(map, entity.x, entity.y, game.time);
 		}
 
 		if (entity.type === PONY_TYPE) {
@@ -563,7 +569,7 @@ export function updateEntities(game: PonyTownGame, gameTime: number, delta: numb
 
 			const wasSwimming = pony.swimming;
 			if (!isPonyFlying(pony)) {
-				const walkableState = isWalkable(pony.x, pony.y, map);
+				const walkableState = getWalkableState(pony.x, pony.y, map);
 				if (walkableState) {
 					pony.swimming = false;
 					if (walkableState === WalkableState.Bobbing && isInWaterAt(map, pony.x, pony.y, PONY_IN_WATER_HEIGHT)) {

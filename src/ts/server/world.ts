@@ -62,7 +62,7 @@ import { correctedClientInventory } from './inventoryServerUtils';
 import { lDeathDrowned, lDeathRadioActive, lShrunkInventory } from './localization/langMisc';
 import { isFlying } from '../common/entityUtils';
 import { random } from '../lodash';
-import { isWalkable } from '../common/walkable';
+import { getWalkableState } from '../common/walkable';
 import { AIcontroller } from './controllers/aiController';
 import { PlayerTradeService } from './services/playerTradeService';
 import { ClientsMapper } from './serverUtils';
@@ -525,7 +525,7 @@ export class World {
 					const tile = getTile(client.map, client.pony.x, client.pony.y);
 					const inWater = tile === TileType.SewerWater || tile === TileType.SwampWater;
 					const inRadioActive = tile === TileType.SwampWater;
-					const inWalkable = isWalkable(client.pony.x, client.pony.y, client.map);
+					const inWalkable = getWalkableState(client.pony.x, client.pony.y, client.map);
 					if (inWater && !inWalkable && !isFlying(client.pony)) {
 						client.lastWaterDamage = now + NEXT_WATER_DAMAGE;
 						const newHealth = h - 1;

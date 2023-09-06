@@ -45,7 +45,6 @@ export function start(world: World, server: ServerConfig) {
 	} as any;
 
 	initializeTileHeightmaps();
-
 	pushPublicMap(createMainMap(world), world);
 	pushPublicMap(createCaveMap(world), world);
 	const stables = [createStableMap(world), createStable2Map(world), createStable3Map(world)];

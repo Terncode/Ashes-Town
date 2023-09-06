@@ -3,7 +3,7 @@ import { clamp } from './utils';
 import { toWorldX, toWorldY } from './positionUtils';
 import { tileWidth, tileHeight, PONY_TYPE, REGION_SIZE, REGION_WIDTH, REGION_HEIGHT, PONY_IN_WATER_HEIGHT } from './constants';
 import { isInTheAir, isFlying, isPony } from './entityUtils';
-import { isWalkable } from './walkable';
+import { getWalkableState } from './walkable';
 import { getTile, isInWaterAt, isSewerTile } from './tileUtils';
 import { getRegionGlobal } from './region';
 
@@ -104,7 +104,7 @@ function getRegionBounds(x: number, y: number, map: IMap<Region | undefined>) {
 }
 
 export function getSpeed(entity: Entity, ex:number, ey: number, map: IMap<Region | undefined>) {
-	const inWater = isWalkable(ex, ey, map) ? false : isInWaterAt(map, ex, ey, PONY_IN_WATER_HEIGHT);
+	const inWater = getWalkableState(ex, ey, map) ? false : isInWaterAt(map, ex, ey, PONY_IN_WATER_HEIGHT);
 	let waterSpeed = 0.5;
 	if (inWater && isSewerTile(getTile(map, entity.x, entity.y))) {
 		waterSpeed = 0.25;

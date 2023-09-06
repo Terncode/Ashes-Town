@@ -550,7 +550,7 @@ export function drawDetailedInfo(game: PonyTownGame) {
 		const tile = game.player ? getTile(game[symGameMap], game.player.x, game.player.y).toFixed() : 'Unknown';
 		const x: number | string = game.player && game.player.x || 0;
 		const y: number | string = game.player && game.player.y || 0;
-		const z: number | string = game.player && getMapHeightAt(game[symGameMap], x, y) || 0;
+		const z: number | string = game.player && getMapHeightAt(game[symGameMap], x, y, game.time) || 0;
 		const socket = game[symGameSocket];
 		const write = [
 			`${game.drawFps.toFixed()} fps ping ${game.lastPing}ms GQ: ${game.settings.browser.graphicsQuality} T: ${tile}`,
