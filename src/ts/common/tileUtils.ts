@@ -11,6 +11,8 @@ import { WHITE } from './colors';
 import { releasePalette } from '../graphics/paletteManager';
 import { drawPixelText } from '../graphics/graphicsUtils';
 import { toScreenX, toScreenY, toWorldZ } from './positionUtils';
+import { getWalkableState } from './walkable';
+import { isFlying } from './entityUtils';
 
 const TILE_COUNTS = [[0, 4], [2, 3], [4, 3], [6, 3], [8, 3], [13, 3], [14, 3], [47, 4]];
 export const TILE_COUNT_MAP: number[] = [];
@@ -844,7 +846,6 @@ export function isFullyInWater<T>(map: IMap<T>, entity: Entity) {
 	return tile === TileType.Water;
 }
 
-
 export function isInWaterAt(map: IMap<Region | undefined>, x: number, y: number, depth: number) {
 	const tile = getTile(map, x, y);
 
@@ -852,6 +853,15 @@ export function isInWaterAt(map: IMap<Region | undefined>, x: number, y: number,
 		return true;
 
 	return (tile === TileType.Water || tile === TileType.SwampWater || tile === TileType.StableWater) && isInTile(getTileIndexFromMap(map, x, y), x, y, depth, tileTypeNumber(tile));
+}
+
+export function getTileSpeed(entity: Entity, ex: number, ey: number, map: IMap<Region | undefined>) {
+	const inWater = getWalkableState(ex, ey, map, PONY_IN_WATER_HEIGHT) ? false : isInWaterAt(map, ex, ey, PONY_IN_WATER_HEIGHT);
+	let waterSpeed = 0.5;
+	if (inWater && isSewerTile(getTile(map, entity.x, entity.y))) {
+		waterSpeed = 0.25;
+	}
+	return (!isFlying(entity) && inWater) ? waterSpeed : 1;
 }
 
 export function isOnIceAt(map: IMap<Region | undefined>, x: number, y: number, depth: number) {
