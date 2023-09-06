@@ -240,9 +240,6 @@ export function getTileColor(tile: TileType, season: Season) {
 		case TileType.Stable:
 			return 0xbcbdbcff;
 		case TileType.None:
-		case TileType._Boat:
-		case TileType._WalkableIce:
-		case TileType._WalkableWater:
 		case TileType.WallH:
 		case TileType.WallV:
 			return BLACK;

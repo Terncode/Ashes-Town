@@ -1331,9 +1331,9 @@ export const enum TileType {
 	SnowOnIce = 6,
 
 	// Replace with something else
-	_WalkableWater = 7,
-	_Boat = 8,
-	_WalkableIce = 9,
+	//WalkableWater = 7,
+	//Boat = 8,
+	//WalkableIce = 9,
 
 	Stone = 10,
 	Stone2 = 11,

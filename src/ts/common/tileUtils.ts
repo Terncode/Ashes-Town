@@ -84,7 +84,7 @@ export const enum TileTypeNumber {
 	SewerWater = 15,
 	SaloonWood = 16,
 	Grass2 = 17,
-	_Boat = 18,
+	//_Boat = 18,
 	TiledFloor = 19,
 	TiledFloorRed = 20,
 	TiledFloorBlue = 21,
@@ -603,9 +603,7 @@ export function tileTypeNumber(type: TileType) {
 		case TileType.Stable:
 			return TileTypeNumber.Stable;
 		case TileType.None:
-		case TileType._WalkableWater:
-		case TileType._Boat:
-		case TileType._WalkableIce:
+			return TileTypeNumber.Water;
 		case TileType.WallH:
 		case TileType.WallV:
 			return TileTypeNumber.None;
