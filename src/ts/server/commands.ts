@@ -22,7 +22,7 @@ import {
 	togglePlayerDrunk, eatHeldItem, isDrink, isEatable, killPlayer, clearEffects, createHealthHandler
 } from './playerUtils';
 import { ServerLiveSettings, GameServerSettings } from '../common/adminInterfaces';
-import { isCommand, processCommand, clamp, flatten, includes, randomPoint, parseSeason, parseHoliday, removeItem, isErrorAlike, delay, createFSSafeName } from '../common/utils';
+import { isCommand, processCommand, clamp, flatten, includes, randomPoint, parseSeason, parseHoliday, removeItem, isErrorAlike, delay, createFSSafeName, findClosestWord } from '../common/utils';
 import { createNotifyUpdate, createShutdownServer } from './api/internal';
 import { logger } from './logger';
 import { pathTo } from './paths';
@@ -133,10 +133,15 @@ function getSpawnTarget(map: ServerMap, message: string) {
 	if (spawn) {
 		return randomPoint(spawn);
 	}
-
-	const match = /^(\d+) (\d+)$/.exec(message.trim());
+	const trimmed = message.trim();
+	const match = /^(\d+.?\d*) (\d+.?\d*)$/.exec(trimmed);
 
 	if (!match) {
+		const word = findClosestWord(trimmed, ['spawn', ...(Array.from(map.spawns).map(e => e[0]))]);
+		if (word) {
+			throw new UserError(`Location "${trimmed}" not found. Did you mean "${word}"`);
+		}
+
 		throw new UserError('invalid parameters');
 	}
 
@@ -545,6 +550,13 @@ export function createCommands(world: World): Command[] {
 			if (map) {
 				const { x, y } = randomPoint(map.spawnArea);
 				world.switchToMap(client, map, x, y);
+			} else {
+				const name = findClosestWord(id, world.maps.map(e => e.id));
+				if (name) {
+					saySystem(client, `Map "${id}" not exist. Did you mean "${name}"`);
+				} else {
+					saySystem(client, `Map "${id}" not exist`);
+				}
 			}
 		}),
 		command(['tp'], '/tp <location> | <x> <y> - teleport to location', 'mod', (_context, client, message) => {
@@ -1407,3 +1419,4 @@ export function getChatPrefix(type: ChatType) {
 			return '';
 	}
 }
+

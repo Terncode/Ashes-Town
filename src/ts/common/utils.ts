@@ -756,3 +756,28 @@ export async function bruteUniqueName(prefix: string, suffix: string, doseExist:
 export function createFSSafeName(name: string): string {
 	return name.replace(/[^0-9a-zA-Z.-]/g, '').slice(0, 255);
 }
+
+export function findClosestWord(input: string, dictionary: string[]): string | null {
+	let closestWord = null;
+	let maxSimilarity = 0;
+
+	for (const word of dictionary) {
+		const similarity = calcSimilarity(input, word);
+		if (similarity > maxSimilarity) {
+			maxSimilarity = similarity;
+			closestWord = word;
+		}
+	}
+
+	return closestWord;
+}
+
+function calcSimilarity(a: string, b: string): number {
+	const setA = new Set<string>(a.split(''));
+	const setB = new Set<string>(b.split(''));
+
+	const size = Array.from(setA).filter(char => setB.has(char)).length;
+	const unionSize = setA.size + setB.size - size;
+
+	return size / unionSize;
+}
