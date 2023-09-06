@@ -40,7 +40,7 @@ export class WeatherHandler {
 		this.indoor = this.isIndoor(game[symGameMap].type);
 	}
 	tick (delta: number) {
-		if (!this.indoor && !DEVELOPMENT) {
+		if (!this.indoor || !DEVELOPMENT) {
 			this.rainHandler.update(delta, this.canDoTransition(Weather.Rain));
 			this.radStorm.update(delta, this.canDoTransition(Weather.RadStorm));
 			this.fog.update(delta, this.canDoTransition(Weather.Fog));
