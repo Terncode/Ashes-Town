@@ -603,7 +603,6 @@ export function tileTypeNumber(type: TileType) {
 		case TileType.Stable:
 			return TileTypeNumber.Stable;
 		case TileType.None:
-			return TileTypeNumber.Water;
 		case TileType.WallH:
 		case TileType.WallV:
 			return TileTypeNumber.None;
