@@ -5,7 +5,7 @@ import {
 	CreateEntityMethod, CreateEntity, EntityFlags, MixinEntity, EntityWorldState, defaultWorldState, ColorExtra, InteractAction, WallType, Season, CreateMirrorEntity, AnimatedRenderable,
 } from './interfaces';
 import { tileWidth, tileHeight, ENTITY_TYPE_LIMIT, WATER_FPS, PONY_TYPE, WATER_HEIGHT } from './constants';
-import { CLOUD_SHADOW_COLOR, WHITE, YELLOW, GREEN, RED, PURPLE, BLUE } from './colors';
+import { CLOUD_SHADOW_COLOR, WHITE, YELLOW, GREEN, RED, PURPLE, BLUE, CYAN } from './colors';
 import {
 	mixDrawSpider, setPaletteManager,
 	AnimatedRenderable1, collider, taperColliderSW, taperColliderNE, taperColliderSE,
@@ -2220,6 +2220,7 @@ export const devPoleRed = doodad(n('devPoleRed'), sprites.dev_pole, 3, 14, 1, mi
 export const devPolePurple = doodad(n('devPolePurple'), sprites.dev_pole, 3, 14, 2, mixLightSprite(sprites.light_dev_pole, PURPLE, 3, 14), mixFlags(EntityFlags.Debug));
 export const devPoleBlue = doodad(n('devPoleBlue'), sprites.dev_pole, 3, 14, 3, mixLightSprite(sprites.light_dev_pole, BLUE, 3, 14), mixFlags(EntityFlags.Debug));
 export const devPoleGreen = doodad(n('devPoleGreen'), sprites.dev_pole, 3, 14, 4, mixLightSprite(sprites.light_dev_pole, GREEN, 3, 14), mixFlags(EntityFlags.Debug));
+export const devTeleporter = doodad(n('devTeleporter'), sprites.dev_teleporter, 32, 2, 0, mixLightSprite(sprites.light_dev_teleporter, CYAN, 29, -1), mixFlags(EntityFlags.Debug));
 
 export const woodenFencePole1 = woodenFencePole(n('wooden-fence-pole-1'),
 	sprites.wooden_fence_pole1, sprites.wooden_fence$winter_pole1);
@@ -7248,7 +7249,7 @@ export const xmasPingPongGifts = doodad(n('xmasPingPongGifts'), sprites.xmas_Pin
 export const xmasPingPongGiftsSign = doodad(n('xmasPingPongGiftsSign'), sprites.xmas_PingPongGiftsSign, 8, 42, 0,
 	mixLightSprite(sprites.light_xmas_PingPongGiftsSign, WHITE, 8, 42));
 
-export const testmap = doodad(n('testmap'),   sprites.dev_testmap, 44, 124, 0, mixLightSprite(sprites.testmap_lights, WHITE, 44, 124), mixLight(0x916a32ff, 0, 0, 384, 288), mixOrder(5));
+export const testmap = doodad(n('testmap'),   sprites.dev_testmap, 44, 124, 0, mixLightSprite(sprites.light_dev_testmap, WHITE, 44, 124), mixLight(0x916a32ff, 0, 0, 384, 288), mixOrder(5));
 
 //export const sewersManholeLight = registerMix(n('sewersManholeLight'),
 //mixLightSprite(sprites.light_sewerhole, 0xffffd2ff, 0, -6));
