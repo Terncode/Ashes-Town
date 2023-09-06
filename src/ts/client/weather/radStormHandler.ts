@@ -82,13 +82,13 @@ export class FogHandler implements WeatherHandler  {
 	}
 	private addFogEffectToRegion(map: WorldMap, region: Region) {
 		if (this.fogSprites.has(region)) return;
-		const {xMin, yMin} = getRegionBoundsCords(region);
-		// Fixes weird graphical glitch and aligns sprits
+		const { xMin, yMin } = getRegionBoundsCords(region);
 
 		if (getRegionGlobal(map, xMin, yMin)) {
 			const entity = fog(xMin, yMin);
 			addEntity(map, entity);
-			entity.y += 12;
+			entity.y += 14.5;
+			entity.x += 1.5;
 		}
 		this.fogSprites.add(region);
 	}
