@@ -321,7 +321,7 @@ export class GiantAI extends DeadlyChaseNPCCore implements SignMethods {
 		if (this.killableNPC && this.killableNPC.region && this.killableNPC.region.clients.length) {
 			// Do not jump while in water
 			const tile = getTile(this.map, this.killableNPC.x, this.killableNPC.y);
-			if (tile === TileType.Water || tile === TileType.WalkableWater ||
+			if (tile === TileType.Water ||
 				tile === TileType.SewerWater || tile === TileType.StableWater ||
 				tile === TileType.SwampWater) {
 				this.nextJump = -random(2, 7);

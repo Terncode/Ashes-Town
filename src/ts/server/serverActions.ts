@@ -1201,7 +1201,7 @@ export class ServerActions implements IServerActions, SocketServer {
 		}
 
 		const tile = getTile(this.map, x, y);
-		const ignoreTile = [TileType.Water, TileType.Boat, TileType.WalkableWater, TileType.None];
+		const ignoreTile = [TileType.Water, TileType.None];
 		if (ignoreTile.includes(tile)) {
 			return this.client.reporter.danger('Tired to place entity on non-allowed tile');
 		}

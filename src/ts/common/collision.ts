@@ -103,17 +103,21 @@ function getRegionBounds(x: number, y: number, map: IMap<Region | undefined>) {
 	return  {regionX, regionY, region, insideX, insideY };
 }
 
-export function updatePosition(entity: Entity, delta: number, map: IMap<Region | undefined>) {
-	const ex = entity.x;
-	const ey = entity.y;
-
-	const inWater = isWalkable(ex, ey, map) ? false : isInWaterAt(map, ex, ey, PONY_IN_WATER_HEIGHT, false);
+export function getSpeed(entity: Entity, ex:number, ey: number, map: IMap<Region | undefined>) {
+	const inWater = isWalkable(ex, ey, map) ? false : isInWaterAt(map, ex, ey, PONY_IN_WATER_HEIGHT);
 	let waterSpeed = 0.5;
 	if (inWater && isSewerTile(getTile(map, entity.x, entity.y))) {
 		waterSpeed = 0.25;
 	}
+	return (!isFlying(entity) && inWater) ? waterSpeed : 1;
+}
 
-	const speed = (!isFlying(entity) && inWater) ? waterSpeed : 1.0;
+export function updatePosition(entity: Entity, delta: number, map: IMap<Region | undefined>) {
+	const ex = entity.x;
+	const ey = entity.y;
+
+	const speed = getSpeed(entity, ex, ey, map);
+
 	const destX = ex + entity.vx * speed * delta;
 	const destY = ey + entity.vy * speed * delta;
 

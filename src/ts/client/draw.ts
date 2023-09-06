@@ -73,7 +73,7 @@ function drawEntities(batch: PaletteSpriteBatch, player: Pony, map: WorldMap, ca
 
 				if (options.season === Season.Winter &&
 					hasFlag(entity.flags, EntityFlags.HasVariants) &&
-					(isOnIceAt(map, entity.x, entity.y, safeZone)) || !isInWaterAt(map, entity.x, entity.y, safeZone, true)) {
+					(isOnIceAt(map, entity.x, entity.y, safeZone)) || !isInWaterAt(map, entity.x, entity.y, safeZone)) {
 					if (isOnIceAt(map, entity.x, entity.y, safeZone)) {
 						options.variant = Variant.StaticIce;
 					} else {
@@ -320,7 +320,7 @@ function drawDebugInWater(batch: PaletteSpriteBatch, map: WorldMap, camera: Came
 
 					const tx = x;
 
-					while (isInWaterAt(map, toWorldX(sx + x + 0.5), toWorldY(sy + y + 0.5), PONY_IN_WATER_HEIGHT, false) && x < w) {
+					while (isInWaterAt(map, toWorldX(sx + x + 0.5), toWorldY(sy + y + 0.5), PONY_IN_WATER_HEIGHT) && x < w) {
 						x++;
 					}
 
@@ -550,7 +550,7 @@ export function drawDetailedInfo(game: PonyTownGame) {
 		const tile = game.player ? getTile(game[symGameMap], game.player.x, game.player.y).toFixed() : 'Unknown';
 		const x: number | string = game.player && game.player.x || 0;
 		const y: number | string = game.player && game.player.y || 0;
-		const z: number | string = game.player && getMapHeightAt(game[symGameMap], x, y, game.drawOptions.gameTime) || 0;
+		const z: number | string = game.player && getMapHeightAt(game[symGameMap], x, y) || 0;
 		const socket = game[symGameSocket];
 		const write = [
 			`${game.drawFps.toFixed()} fps ping ${game.lastPing}ms GQ: ${game.settings.browser.graphicsQuality} T: ${tile}`,

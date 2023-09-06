@@ -338,7 +338,7 @@ function canBeSitOn(entity: ServerEntity, by: ServerEntity) {
 
 export function canPlaceItem(map: ServerMap, entity: ServerEntity) {
 	const tile = getTile(map, entity.x, entity.y);
-	return canWalk(tile) && tile !== TileType.Water && tile !== TileType.SwampWater && tile !== TileType.Boat && tile !== TileType.SewerWater && tile !== TileType.StableWater &&
+	return canWalk(tile) && tile !== TileType.Water && tile !== TileType.SwampWater && tile !== TileType.SewerWater && tile !== TileType.StableWater &&
 		!findIntersectingEntityByBounds(map, entity);
 }
 

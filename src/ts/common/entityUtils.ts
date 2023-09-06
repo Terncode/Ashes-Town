@@ -335,7 +335,7 @@ export function isEditable({ type }: Entity) {
 	return placeableHouseEntitiesMap.get(type) || placeableFireEntitiesMap.get(type) || placeableEntitiesIslandMap.get(type);
 }
 
-const ignoreFilePlacementTiles = [TileType.Water, TileType.Boat, TileType.WalkableWater, TileType.SewerWater, TileType.SwampWater, TileType.StableWater, TileType.None];
+const ignoreFilePlacementTiles = [TileType.Water, TileType.SewerWater, TileType.SwampWater, TileType.StableWater, TileType.None];
 const campfires = [campfire.type, campfireOff.type, campfireOn.type];
 export function canPlaceFireEntity<T>(campfirePoint: Point, playerPos: Point, accountId: string, map: IMap<T>, entities: (Entity | ServerEntity)[], weatherEntities?: Set<Entity['type']>) {
 	const placementRange = 10;

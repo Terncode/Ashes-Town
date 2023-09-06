@@ -1447,16 +1447,14 @@ function updateMainMapSeason(world: World, map: ServerMap, season: Season, holid
 			const tile = mainMapTiles[i];
 
 			if (isWinter) {
-				if (x > 22 && (tile === TileType.Water || tile === TileType.WalkableWater || tile === TileType.Boat)) {
-					setTile(map, x, y, tile === TileType.Water ? TileType.Ice : TileType.WalkableIce);
+				if (x > 22 && (tile === TileType.Water)) {
+					setTile(map, x, y, TileType.Ice);
 				} else {
 					setTile(map, x, y, tile);
 				}
 			} else {
 				if (tile === TileType.Ice || tile === TileType.SnowOnIce) {
 					setTile(map, x, y, TileType.Water);
-				} else if (tile === TileType.WalkableIce) {
-					setTile(map, x, y, TileType.WalkableWater);
 				} else {
 					setTile(map, x, y, tile);
 				}

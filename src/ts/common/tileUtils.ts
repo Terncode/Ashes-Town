@@ -4,7 +4,7 @@ import {
 } from './interfaces';
 import * as sprites from '../generated/sprites';
 import { getRegionTile, getRegionElevation, getRegionTileIndex, getRegionGlobal, getPathFinderNodeIndex } from './region';
-import { tileWidth, tileHeight, tileElevation, WATER_FPS, REGION_SIZE, WATER_HEIGHT, PONY_IN_WATER_HEIGHT, PATH_FINDER_NODES } from './constants';
+import { tileWidth, tileHeight, tileElevation, REGION_SIZE, WATER_HEIGHT, PONY_IN_WATER_HEIGHT, PATH_FINDER_NODES } from './constants';
 import { clamp, toInt, at, invalidEnumReturn } from './utils';
 import { isAreaVisible } from './camera';
 import { WHITE } from './colors';
@@ -84,7 +84,7 @@ export const enum TileTypeNumber {
 	SewerWater = 15,
 	SaloonWood = 16,
 	Grass2 = 17,
-	Boat = 18,
+	_Boat = 18,
 	TiledFloor = 19,
 	TiledFloorRed = 20,
 	TiledFloorBlue = 21,
@@ -359,7 +359,7 @@ export function drawTiles(
 
 				const tileTypeNumber = tileIndex >>> 8;
 				const isSwamp = tileTypeNumber === TileTypeNumber.SwampWater;
-				const isWater = tileTypeNumber === TileTypeNumber.Water || tileTypeNumber === TileTypeNumber.Boat || isSwamp;
+				const isWater = tileTypeNumber === TileTypeNumber.Water || isSwamp;
 
 				const tileSpriteIndex = tileIndex & 0xff;
 				const waterFramesVar = isSwamp ? swampWaterFrames : waterFrames;
@@ -545,12 +545,10 @@ export function updateTileIndices(region: Region, map: IMap<Region | undefined>)
 export function tileTypeNumber(type: TileType) {
 	switch (type) {
 		case TileType.Water:
-		case TileType.WalkableWater:
 			return TileTypeNumber.Water;
 		case TileType.Wood:
 			return TileTypeNumber.Wood;
 		case TileType.Ice:
-		case TileType.WalkableIce:
 			return TileTypeNumber.Ice;
 		case TileType.SnowOnIce:
 			return TileTypeNumber.SnowOnIce;
@@ -580,8 +578,6 @@ export function tileTypeNumber(type: TileType) {
 			return TileTypeNumber.SaloonWood;
 		case TileType.ElevatedSaloonWood:
 			return TileTypeNumber.SaloonWood;
-		case TileType.Boat:
-			return TileTypeNumber.Boat;
 		case TileType.Asphalt:
 			return TileTypeNumber.Asphalt;
 		case TileType.Asphalt2:
@@ -607,6 +603,9 @@ export function tileTypeNumber(type: TileType) {
 		case TileType.Stable:
 			return TileTypeNumber.Stable;
 		case TileType.None:
+		case TileType._WalkableWater:
+		case TileType._Boat:
+		case TileType._WalkableIce:
 		case TileType.WallH:
 		case TileType.WallV:
 			return TileTypeNumber.None;
@@ -619,10 +618,6 @@ function normalizeTile(type: TileType, base: TileType) {
 	switch (type) {
 		case TileType.SnowOnIce:
 			return base === TileType.SnowOnIce ? type : TileType.Ice;
-		case TileType.WalkableIce:
-			return TileType.Ice;
-		case TileType.WalkableWater:
-		case TileType.Boat:
 			return TileType.Water;
 		case TileType.ElevatedDirt:
 			return TileType.Dirt;
@@ -635,11 +630,6 @@ function normalizeTile(type: TileType, base: TileType) {
 
 function normalizeTileBase(type: TileType) {
 	switch (type) {
-		case TileType.WalkableIce:
-			return TileType.Ice;
-		case TileType.WalkableWater:
-		case TileType.Boat:
-			return TileType.Water;
 		case TileType.ElevatedDirt:
 			return TileType.Dirt;
 		case TileType.ElevatedSaloonWood:
@@ -817,7 +807,7 @@ export function isInIce(tileIndex: number, x: number, y: number, depth: number) 
 }
 
 export function getTileHeight(
-	tileType: TileType, tileIndex: number, x: number, y: number, gameTime: number, mapType: MapType
+	tileType: TileType, tileIndex: number, x: number, y: number, mapType: MapType
 ) {
 	const typeNumber = (tileIndex & 0xff00) >> 8;
 
@@ -826,14 +816,12 @@ export function getTileHeight(
 		typeNumber === TileTypeNumber.Water ||
 		(mapType === MapType.Cave && tileType === TileType.Grass)
 	) {
-		if (tileType !== TileType.WalkableWater && tileType !== TileType.WalkableIce) {
-			const heightMaps = tileHeightMaps.get(tileIndex);
+		const heightMaps = tileHeightMaps.get(tileIndex);
 
-			if (heightMaps !== undefined) {
-				const tx = clamp(toScreenX(x - Math.floor(x)), 0, tileWidth - 1) | 0;
-				const ty = clamp(toScreenY(y - Math.floor(y)), 0, tileHeight - 1) | 0;
-				return heightMaps[tx + ty * tileWidth];
-			}
+		if (heightMaps !== undefined) {
+			const tx = clamp(toScreenX(x - Math.floor(x)), 0, tileWidth - 1) | 0;
+			const ty = clamp(toScreenY(y - Math.floor(y)), 0, tileHeight - 1) | 0;
+			return heightMaps[tx + ty * tileWidth];
 		}
 	} else if (typeNumber === TileTypeNumber.SnowOnIce) {
 		return -0.2;
@@ -841,9 +829,6 @@ export function getTileHeight(
 		return 0.5;
 	} else if (tileType === TileType.ElevatedSaloonWood) {
 		return 0.75;
-	} else if (typeNumber === TileTypeNumber.Boat) {
-		const frame = ((gameTime / 1000) * WATER_FPS) | 0;
-		return waterHeight[frame % waterHeight.length];
 	}
 
 	return 0;
@@ -868,21 +853,19 @@ export function isFullyInWater<T>(map: IMap<T>, entity: Entity) {
 }
 
 
-export function isInWaterAt(map: IMap<Region | undefined>, x: number, y: number, depth: number,
-	considerWalkableAsWater: boolean) {
+export function isInWaterAt(map: IMap<Region | undefined>, x: number, y: number, depth: number) {
 	const tile = getTile(map, x, y);
+
 	if (tile === TileType.SewerWater)
 		return true;
 
-	return (tile === TileType.Water || tile === TileType.SwampWater || tile === TileType.StableWater ||
-		considerWalkableAsWater && tile === TileType.WalkableWater)
-			&& isInWater(getTileIndexFromMap(map, x, y), x, y, depth);
+	return (tile === TileType.Water || tile === TileType.SwampWater || tile === TileType.StableWater) && isInWater(getTileIndexFromMap(map, x, y), x, y, depth);
 }
 
 export function isOnIceAt(map: IMap<Region | undefined>, x: number, y: number, depth: number) {
 	// This could be improved to not return false for something that is sitting on the ice part of a snow-on-ice tile
 	const tile = getTile(map, x, y);
-	return ((tile === TileType.Ice || tile === TileType.WalkableIce) && isInIce(getTileIndexFromMap(map, x, y), x, y, depth));
+	return ((tile === TileType.Ice) && isInIce(getTileIndexFromMap(map, x, y), x, y, depth));
 }
 
 export function isOnPlaceableGround<T>(x: number, y: number, map: IMap<T>): boolean {

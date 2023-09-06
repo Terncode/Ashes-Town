@@ -181,9 +181,7 @@ export function getTileColor(tile: TileType, season: Season) {
 				return 0xf5d99bff;
 			}
 		case TileType.Water:
-		case TileType.WalkableWater:
 		case TileType.StableWater:
-		case TileType.Boat:
 			return 0x96c3bdff;
 		case TileType.SwampWater:
 			return 0x899979ff;
@@ -197,7 +195,6 @@ export function getTileColor(tile: TileType, season: Season) {
 				return 0xc5ad87ff;
 			}
 		case TileType.Ice:
-		case TileType.WalkableIce:
 			return 0xc1dcecff;
 		case TileType.SnowOnIce:
 			return 0xe4eefbff;
@@ -243,6 +240,9 @@ export function getTileColor(tile: TileType, season: Season) {
 		case TileType.Stable:
 			return 0xbcbdbcff;
 		case TileType.None:
+		case TileType._Boat:
+		case TileType._WalkableIce:
+		case TileType._WalkableWater:
 		case TileType.WallH:
 		case TileType.WallV:
 			return BLACK;

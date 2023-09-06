@@ -1329,9 +1329,12 @@ export const enum TileType {
 	Wood = 4,
 	Ice = 5,
 	SnowOnIce = 6,
-	WalkableWater = 7,
-	Boat = 8,
-	WalkableIce = 9,
+
+	// Replace with something else
+	_WalkableWater = 7,
+	_Boat = 8,
+	_WalkableIce = 9,
+
 	Stone = 10,
 	Stone2 = 11,
 	ElevatedDirt = 12,
@@ -1399,9 +1402,9 @@ export const editorTiles: PlaceableTiles[] = [
 	{ type: TileType.Wood, name: 'Wood tiles' },
 	{ type: TileType.Ice, name: 'Ice tiles' },
 	{ type: TileType.SnowOnIce, name: 'SnowOnIce tiles' },
-	{ type: TileType.WalkableWater, name: 'WalkableWater tiles' },
-	{ type: TileType.Boat, name: 'Boat tiles' },
-	{ type: TileType.WalkableIce, name: 'WalkableIce tiles' },
+	//{ type: TileType.WalkableWater, name: 'WalkableWater tiles' },
+	//{ type: TileType.Boat, name: 'Boat tiles' },
+	//{ type: TileType.WalkableIce, name: 'WalkableIce tiles' },
 	{ type: TileType.Stone, name: 'Stone tiles' },
 	{ type: TileType.Stone2, name: 'Stone2 tiles' },
 	{ type: TileType.ElevatedDirt, name: 'ElevatedDirt tiles' },
