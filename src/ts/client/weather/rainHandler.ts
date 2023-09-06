@@ -76,6 +76,7 @@ export class RainHandler implements WeatherHandler {
 			if (this.raindropSprites.size ) {
 				this.removeRaindropSprites();
 				this.removeRaindrops();
+				this.removeRain();
 			}
 			return;
 		} else {
@@ -104,8 +105,9 @@ export class RainHandler implements WeatherHandler {
 	}
 	remove() {
 		this.rainTransition = 0;
-		this.clearRainSprites();
 		this.removeRaindrops();
+		this.removeRain();
+		this.clearRainSprites();
 	}
 	create() {
 		this.rainTransition = 100;

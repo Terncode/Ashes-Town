@@ -69,7 +69,7 @@ export class Debugger implements OnInit {
 				{name: 'Show walkable map', flag: 'showWalkableMap', userInput: UserInput.DEBUGGER_SHOW_SHOW_WALKABLE_MAP},
 				{name: 'Show tile grid', flag: 'tileGrid', userInput: UserInput.DEBUGGER_SHOW_TILE_GRID},
 				{name: 'Show tile indices', flag: 'tileIndices', userInput: UserInput.DEBUGGER_SHOW_TILE_INDICES},
-				{name: 'Show path finder grid', flag: 'pathFinderGrid', userInput: UserInput.DEBUGGER_SHOW_TILE_GRID},
+				{name: 'Show path finder grid', flag: 'pathFinderGrid',},
 				// {name: 'Show grid lines', flag: 'gridLines'}, // Layered tiles
 			];
 			for (const flag of this.booleanDebugFlag) {
@@ -104,9 +104,16 @@ export class Debugger implements OnInit {
 					this.actionDebugFlags.push(godModeDebug);
 				}
 			}
+			const weatherDebug: DebugDef = { name: 'Enable weather in dev', fn: () => {
+				this.game.debug.enableWeatherInDev = !this.game.debug.enableWeatherInDev;
+				weatherDebug.active = this.game.debug.enableWeatherInDev;
+				this.game.weatherHandler.updateWeather(true);
+			}, active: this.game.debug.enableWeatherInDev};
+			this.actionDebugFlags.push(weatherDebug);
 
 			const minimapDebug: DebugDef = { name: 'Show Minimap', fn: () => {
 				this.game.showMinimap = !this.game.showMinimap;
+
 				minimapDebug.active = this.game.showMinimap;
 			}};
 			this.actionDebugFlags.push(minimapDebug);
@@ -353,7 +360,7 @@ export class Debugger implements OnInit {
 			this.storage.setInt('debugger-ui-x', this.x);
 			this.storage.setInt('debugger-ui-y', this.y);
 		}
-	}
+	};
 	getBooleanOption(booleanFlag: keyof DebugFlags) {
 		return this.game.debug[booleanFlag] ? 'active' : '';
 	}

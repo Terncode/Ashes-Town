@@ -40,7 +40,7 @@ export class WeatherHandler {
 		this.indoor = this.isIndoor(game[symGameMap].type);
 	}
 	tick (delta: number) {
-		if (!this.indoor || !DEVELOPMENT) {
+		if (!this.indoor) {
 			this.rainHandler.update(delta, this.canDoTransition(Weather.Rain));
 			this.radStorm.update(delta, this.canDoTransition(Weather.RadStorm));
 			this.fog.update(delta, this.canDoTransition(Weather.Fog));
@@ -156,7 +156,7 @@ export class WeatherHandler {
 		return false;
 	}
 	private get mapWeather() {
-		return this.game[symGameMap].state.weather;
+		return DEVELOPMENT && !this.game.debug.enableWeatherInDev ? Weather.None : this.game[symGameMap].state.weather;
 	}
 	private get mapType() {
 		return this.game[symGameMap].type;

@@ -1,6 +1,6 @@
 import {
 	Entity, DrawOptions, Camera, PaletteSpriteBatch, SpriteBatch, TileSets, Engine, Pony, WorldMap, EntityState, Season, EntityFlags,
-	Variant, SmoothCamera, defaultDrawOptions, defaultWorldState, PathColliderNode
+	Variant, SmoothCamera, defaultDrawOptions, defaultWorldState, PathColliderNode, Weather
 } from '../common/interfaces';
 import { isBoundsVisible } from '../common/camera';
 import { drawBounds, drawPixelText, drawBoundsOutline, drawOutlineRect, drawWorldBounds } from '../graphics/graphicsUtils';
@@ -536,6 +536,19 @@ function writeOptions(name: string, object: any, lines: string[]) {
 	}
 }
 
+function weatherToString(weather: Weather) {
+	switch (weather) {
+		case Weather.None: return 'Clear';
+		case Weather.Rain: return 'Rain';
+		case Weather.RadStorm: return 'RadStorm';
+		case Weather.Fog: return 'Fog';
+		case Weather.AutumnWind: return 'AutumnWind';
+		case Weather.Snow: return 'Snow';
+		case Weather.Blizzard: return 'Blizzard';
+	}
+	return 'Unknown';
+}
+
 export function drawDetailedInfo(game: PonyTownGame) {
 	if (BETA) {
 		const xOffset = 1;
@@ -559,6 +572,7 @@ export function drawDetailedInfo(game: PonyTownGame) {
 			`C: ${game[symGameMap].regions.filter(e => e).length}/${game[symGameMap].regions.length} Zoom: ${game.zoom}`,
 			`D: ${game.settings.account.chatlogRange || 'Infinity'}`,
 			`LC: #${game.drawOptions.lightColor.toString(16)} TIME: ${Math.round(game.drawOptions.gameTime)}`,
+			`W: ${weatherToString(game[symGameMap].state.weather)}`,
 			``,
 			`XYZ: ${x} / ${y} / ${z}`,
 			``,

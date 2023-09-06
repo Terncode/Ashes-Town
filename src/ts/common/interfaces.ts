@@ -2607,6 +2607,7 @@ export interface EngineInfo {
 
 export interface DebugFlags {
 	showHelpers?: boolean;
+	enableWeatherInDev?: boolean;
 	showPalette?: boolean;
 	showRegions?: boolean;
 	showInfo?: boolean;
