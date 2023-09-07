@@ -1,5 +1,5 @@
 import { isEntityColliding } from '../../../common/collision';
-import { devPolePurple, trigger1x1 } from '../../../common/entities';
+import { devPoleBlue, devPolePurple, trigger1x1 } from '../../../common/entities';
 import { CreateEntityMethod, Expression, Point, Rect, } from '../../../common/interfaces';
 import { rect } from '../../../common/rect';
 import { distance, pointInRect, randomPoint } from '../../../common/utils';
@@ -94,17 +94,12 @@ export class DeadlyChaseNPCAutoSpawnable extends DeadlyChaseNPCCore {
 					const w = x + boundary.w;
 					const h = y + boundary.h;
 					const ets: ServerEntity[] = [];
-					for (let i = x; i < w; i += 1) {
-						ets.push(world.addEntity(devPolePurple(i, y), serverMap));
-					}
-					for (let i = y; i < h; i += 1) {
-						ets.push(world.addEntity(devPolePurple(x, i), serverMap));
-					}
-					for (let i = x; i < w; i += 1) {
-						ets.push(world.addEntity(devPolePurple(i, h), serverMap));
-					}
-					for (let i = y; i < h; i += 1) {
-						ets.push(world.addEntity(devPolePurple(w, i), serverMap));
+					const wStep = w / (Math.floor(w) / 2);
+					const hStep = h / (Math.floor(h) / 2);
+					for (let i = x; i < w; i += wStep) {
+						for (let j = y; j < h; j += hStep) {
+							ets.push(world.addEntity(devPolePurple(i, j), serverMap));
+						}
 					}
 					ets.forEach(e => setEntityName(e, `Entity boundary`));
 
@@ -113,10 +108,10 @@ export class DeadlyChaseNPCAutoSpawnable extends DeadlyChaseNPCCore {
 			if (this.areas) {
 				for (const area of this.areas) {
 					[
-						world.addEntity(devPolePurple(area.x, area.y), serverMap),
-						world.addEntity(devPolePurple(area.x + area.w, area.y), serverMap),
-						world.addEntity(devPolePurple(area.x, area.y + area.h), serverMap),
-						world.addEntity(devPolePurple(area.x + area.w, area.y + area.h), serverMap),
+						world.addEntity(devPoleBlue(area.x, area.y), serverMap),
+						world.addEntity(devPoleBlue(area.x + area.w, area.y), serverMap),
+						world.addEntity(devPoleBlue(area.x, area.y + area.h), serverMap),
+						world.addEntity(devPoleBlue(area.x + area.w, area.y + area.h), serverMap),
 					].forEach(e => setEntityName(e, `Entity spawn anchor`));
 				}
 			}
