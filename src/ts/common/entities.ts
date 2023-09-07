@@ -1694,14 +1694,6 @@ export const housedoorVSaloon = doodad(n('housedoorVSaloon'), sprites.housedoor_
 export const housedoorVWoodboards1 = doodad(n('housedoorVWoodboards1'), sprites.housedoor_vertical, 3, 87, 3);
 export const housedoorVWoodboards2 = doodad(n('housedoorVWoodboards2'), sprites.housedoor_vertical, 3, 87, 4);
 
-export const testobject1 = doodad(n('testobject1'), sprites.dev_roundedtesting, 0, 0, 0, mixColliderRounded(0, 0, 9, 9, 1));
-export const testobject2 = doodad(n('testobject2'), sprites.dev_roundedtesting, 0, 0, 0, mixColliderRounded(0, 0, 9, 9, 2));
-export const testobject3 = doodad(n('testobject3'), sprites.dev_roundedtesting, 0, 0, 0, mixColliderRounded(0, 0, 9, 9, 3));
-export const testobject4 = doodad(n('testobject4'), sprites.dev_roundedtesting, 0, 0, 0, mixColliderRounded(0, 0, 9, 9, 5));
-export const testobject5 = doodad(n('testobject5'), sprites.dev_roundedtesting, 0, 0, 0, mixColliderRounded(0, 0, 9, 9, 6));
-export const testobject6 = doodad(n('testobject6'), sprites.dev_roundedtesting, 0, 0, 0, mixColliderRounded(0, 0, 9, 9, 7));
-
-
 //utility poles
 export const utilitypoleBase1 = doodad(n('utilitypoleBase1'), sprites.utility_base1, 4, 145, 0, mixColliderRounded(-7, 0, 15, 10, 4));
 export const utilitypoleBase2 = doodad(n('utilitypoleBase2'), sprites.utility_base2, 4, 145, 0, mixColliderRounded(-7, 0, 15, 10, 4));

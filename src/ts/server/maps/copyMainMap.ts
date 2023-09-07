@@ -199,7 +199,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	// const addCHEATER2 = (x: number, y: number) => {
 	// 	add(createSign(x, y, '+100 gifts 🎁', CHEATER2, entities.signDonate));
 	// };
-	addCHEATER(61.5, 22.5);
 	//addCHEATER2(61.5, 24.5);
 
 
@@ -631,11 +630,13 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 	add(entities.flare1 (41, 22.25));
 
-	add(createSignWithText(48.5, 24.5, 'Jail', `Jail`, entities.sewerSign));
-	add(entities.trigger3x3(48.5, 22)).trigger = (_, client) => goToMap(world, client, 'jail');
+	add(createSignWithText(63, 19, 'Jail', `Jail`, entities.sewerSign));
+	add(entities.trigger2x2(63, 19.84)).trigger = (_, client) => goToMap(world, client, 'jail');
+	add(entities.devTeleporter(63, 19));
 
-	add(createSignWithText(62.5, 24.5, 'Main map', `Main map`, entities.sewerSign));
-	add(entities.trigger3x3(62.5, 22)).trigger = (_, client) => goToMap(world, client, 'main', 'test');
+	add(createSignWithText(63, 25, 'Main map', `Main map`, entities.sewerSign));
+	add(entities.trigger2x2(63, 25.84)).trigger = (_, client) => goToMap(world, client, 'main', 'test');
+	add(entities.devTeleporter(63, 25));
 
 	//add(createSignWithText(68.5, 24.5, 'Main map 2', `Main map 2`, entities.sewerSign));
 	//add(entities.trigger3x3(68.5, 22)).trigger = (_, client) => goToMap(world, client, 'mainOld', 'cave');
@@ -657,19 +658,14 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 	add(createSignWithText(51, 20, 'Torch (unlit)', '', entities.sign)).interact = giveMethod(entities.torchHeldUnlit.type);
 	add(createSignWithText(52, 20, 'Torch (lit)', '', entities.sign)).interact = giveMethod(entities.torchHeldLit.type);
+	addCHEATER(53, 20);
+
 
 	add(entities.woodenfencediagonal1 (4, 16));
 	add(entities.woodenfencediagonal2 (7, 16));
 
 	add(entities.tenttop(31, 10));
 	add(entities.tentbottom(28.8125, 7.917));
-
-	add(entities.testobject1(24, 16));
-	add(entities.testobject2(26, 16));
-	add(entities.testobject3(28, 16));
-	add(entities.testobject4(30, 16));
-	add(entities.testobject5(32, 16));
-	add(entities.testobject6(34, 16));
 
 
 	function addSnowpony(x: number, y: number, type: number) {
@@ -1115,10 +1111,9 @@ export function createCopyMainMap(world: World): ServerMap {
 	map.spawns.set('testarea1', rect(25, 60, 1, 1));
 
 
-	add(entities.graffitiA1(13.5, 65));
-	add(entities.graffitiA2(15.75, 65));
-	add(entities.graffitiA3(17, 65));
-	add(entities.graffitiA4(16.75, 65));
+	add(entities.graffitiA1(13.5, 97));
+	add(entities.graffitiA2(15, 97));
+	add(entities.graffitiA3(9, 97));
 
 	add(entities.retrotv(4, 44));
 	add(entities.retrolampaonA(6, 44));
@@ -1448,8 +1443,8 @@ export function createCopyMainMap(world: World): ServerMap {
 	placeInRow(160, 27.5, 20, 1, entities.buildingTrainRail1, add);
 	train(165, 30.5, add);
 
-	add(entities.trigger2x2(168, 33)).trigger = (_, client) => teleportTo(client, 186.5, 28.385);
-	add(entities.ladderInteractible(166.90625, 28.84)).trigger = (_, client) => teleportTo(client, 186, 32.5);
+	add(entities.trigger2x2(168, 33)).trigger = (_, client) => teleportTo(client, 166, 28.385);
+	add(entities.ladderInteractible(166.90625, 28.84)).trigger = (_, client) => teleportTo(client, 165, 32.5);
 
 
 	//	placeInRow(42, 8, 10, 1, entities.tiletransp10, world, map);
