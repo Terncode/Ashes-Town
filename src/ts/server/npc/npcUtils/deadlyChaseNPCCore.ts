@@ -112,12 +112,12 @@ export class DeadlyChaseNPCCore implements AI {
 		switch (this.spawnable.speed) {
 			case 'sprinter': {
 				this.pathFinderRate = 0.25;
-				this.speed = PONY_SPEED_SPRINT + 1;
+				this.speed = PONY_SPEED_SPRINT;
 				break;
 			}
 			case 'trotter': {
 				this.pathFinderRate = 0.5;
-				this.speed = PONY_SPEED_TROT + 1;
+				this.speed = PONY_SPEED_TROT;
 				break;
 			}
 			case 'walker': {
@@ -471,7 +471,7 @@ export class DeadlyChaseNPCCore implements AI {
 			if (this.waypoints.length) {
 				const waypoint = last(this.waypoints)!;
 				const speed = dist > this.SPEEDUP_AT ? this.speed * 1.5 : this.speed;
-				moveTowards(this.entity, waypoint.x, waypoint.y, speed, now);
+				moveTowards(this.entity, waypoint.x, waypoint.y, clamp(speed, 0, PONY_SPEED_SPRINT), now);
 				if (distanceXY(this.lastX, this.lastY, this.entity.x, this.entity.y) < this.STUCK_DETECTION) {
 					this.stuckCounter++;
 				} else {
