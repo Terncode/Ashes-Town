@@ -2207,6 +2207,8 @@ export const devPolePurple = doodad(n('devPolePurple'), sprites.dev_pole, 3, 14,
 export const devPoleBlue = doodad(n('devPoleBlue'), sprites.dev_pole, 3, 14, 3, mixLightSprite(sprites.light_dev_pole, BLUE, 3, 14), mixFlags(EntityFlags.Debug));
 export const devPoleGreen = doodad(n('devPoleGreen'), sprites.dev_pole, 3, 14, 4, mixLightSprite(sprites.light_dev_pole, GREEN, 3, 14), mixFlags(EntityFlags.Debug));
 export const devTeleporter = doodad(n('devTeleporter'), sprites.dev_teleporter, 32, 2, 0, mixLightSprite(sprites.light_dev_teleporter, CYAN, 29, -1), mixFlags(EntityFlags.Debug));
+export const devNPCSpawn = doodad(n('devNPCSpawn'), sprites.dev_npcSpawn, 0, 0, 0, mixLightSprite(sprites.light_dev_npcSpawn, 0x0000ffff, 0, 0), mixFlags(EntityFlags.Debug | EntityFlags.StaticY));
+export const devNPCBound = doodad(n('devNPCBound'), sprites.dev_npcBound, 0, 0, 0, mixLightSprite(sprites.light_dev_npcBound, 0xff0000ff, 0, 0), mixFlags(EntityFlags.Debug | EntityFlags.StaticY));
 
 export const woodenFencePole1 = woodenFencePole(n('wooden-fence-pole-1'),
 	sprites.wooden_fence_pole1, sprites.wooden_fence$winter_pole1);

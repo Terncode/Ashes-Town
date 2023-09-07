@@ -1,5 +1,5 @@
 import { isEntityColliding } from '../../../common/collision';
-import { devPoleBlue, devPolePurple, trigger1x1 } from '../../../common/entities';
+import { devNPCSpawn, devNPCBound, trigger1x1 } from '../../../common/entities';
 import { CreateEntityMethod, Expression, Point, Rect, } from '../../../common/interfaces';
 import { rect } from '../../../common/rect';
 import { distance, pointInRect, randomPoint } from '../../../common/utils';
@@ -94,11 +94,9 @@ export class DeadlyChaseNPCAutoSpawnable extends DeadlyChaseNPCCore {
 					const w = x + boundary.w;
 					const h = y + boundary.h;
 					const ets: ServerEntity[] = [];
-					const wStep = w / (Math.floor(w) / 2);
-					const hStep = h / (Math.floor(h) / 2);
-					for (let i = x; i < w; i += wStep) {
-						for (let j = y; j < h; j += hStep) {
-							ets.push(world.addEntity(devPolePurple(i, j), serverMap));
+					for (let i = x; i < w; i++) {
+						for (let j = y; j < h; j++) {
+							ets.push(world.addEntity(devNPCBound(i, j), serverMap)); 
 						}
 					}
 					ets.forEach(e => setEntityName(e, `Entity boundary`));
@@ -108,10 +106,10 @@ export class DeadlyChaseNPCAutoSpawnable extends DeadlyChaseNPCCore {
 			if (this.areas) {
 				for (const area of this.areas) {
 					[
-						world.addEntity(devPoleBlue(area.x, area.y), serverMap),
-						world.addEntity(devPoleBlue(area.x + area.w, area.y), serverMap),
-						world.addEntity(devPoleBlue(area.x, area.y + area.h), serverMap),
-						world.addEntity(devPoleBlue(area.x + area.w, area.y + area.h), serverMap),
+						world.addEntity(devNPCSpawn(area.x, area.y), serverMap),
+						world.addEntity(devNPCSpawn(area.x + area.w, area.y), serverMap),
+						world.addEntity(devNPCSpawn(area.x, area.y + area.h), serverMap),
+						world.addEntity(devNPCSpawn(area.x + area.w, area.y + area.h), serverMap),
 					].forEach(e => setEntityName(e, `Entity spawn anchor`));
 				}
 			}
