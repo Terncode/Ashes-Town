@@ -4561,7 +4561,7 @@ export function createMainMap(world: World): ServerMap {
 		addTree(211.313, 3.708, 0);
 		addTree(247.938, 3.792, 3, true);
 		addEntities(entities.tree5(244.313, 30.625, 0));
-		addEntities(entities.tree5(267.844, 35.5, 0));
+		addEntities(entities.tree5(268.40625, 35.5, 0));
 		addEntities(entities.tree5(284.313, 29.333, 0));
 		addEntities(entities.tree5(286.25, 2.875, 0));
 		addEntities(entities.tree5(299.094, 1.167, 0));

@@ -793,7 +793,6 @@ export function trainbridge(x: number, y: number, top: boolean, add: AddFunction
 	add(entities.trainBridgeColumn(x + 23.78125, y));
 	add(entities.trainBridgeDiagonalRight(x + 25.78125, y));
 	add(entities.trainBridgeConnectorTopRight(x + 23.78125, y));
-	add(entities.trainBridgeColumn(x + 23.78125, 4));
 
 	add(entities.trainBridgeHorizontal(x + 5.8125, y));
 	add(entities.trainBridgeHorizontal(x + 13, y));

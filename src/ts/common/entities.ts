@@ -2333,7 +2333,7 @@ export const deadPony2 = registerMix(n('dead-pony-2'),
 		summer: { sprite: sprites.skull_ribcage, dx: 11, dy: 8, palette: 0 },
 		winter: { sprite: sprites.skull_ribcage, dx: 11, dy: 8, palette: 1 },
 	}),
-	mixColliderRounded(-10, -2, 22, 8, 5));
+	mixColliderRounded(-10, -2, 22, 8, 5, false));
 
 export const cruxi2 = registerMix(n('cruxi2'),
 	mixDrawSeasonal({
@@ -4115,7 +4115,7 @@ export const mmRoofVerticalUp2 = doodad(n('mmRoofVerticalUp2'), sprites.mainmapH
 export const mmRoofVerticalDown = doodad(n('mmRoofVerticalDown'), sprites.mainmapHouses_roofVerticalDown, 0, 89, 0, mixColliderRect(-17, -24, 96, 26, true, true), modifyCollidersToNoneFlyable(), mixOrder(1));
 export const mmRoofVerticalDown2 = doodad(n('mmRoofVerticalDown2'), sprites.mainmapHouses_roofVerticalDown2, -3, 89, 0, mixColliderRect(15, -24, 66, 26, true, true), modifyCollidersToNoneFlyable(), mixOrder(1));
 
-export const mmTruba = doodad(n('mmTruba'), sprites.mainmapHouses_truba, 0, 139, 0, mixOrder(1));
+export const mmTruba = doodad(n('mmTruba'), sprites.mainmapHouses_truba, 0, 141, 0, mixOrder(1));
 export const mmWindow1 = doodad(n('mmWindow1'), sprites.mainmapHouses_window1, 0, 49, 0, mixOrder(1));
 export const mmWindow2 = doodad(n('mmWindow2'), sprites.mainmapHouses_window2, 0, 49, 0, mixOrder(1));
 export const mmWindow3 = doodad(n('mmWindow3'), sprites.mainmapHouses_window3, 0, 49, 0, mixOrder(1));
