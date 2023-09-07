@@ -1183,6 +1183,8 @@ export interface PonyOptions {
 	vignette?: number;
 	dead?: boolean;
 
+	flipped?: boolean;
+
 	size?: number
 	// mod/extra info
 	site?: SocialSite;
@@ -2552,8 +2554,12 @@ export interface EntityOpts {
 	nameVisible?: boolean;
 }
 
-export type EntityOptions = PonyEntityOptions | SpiderEntityOptions | SignEntityOptions | ItemsOptions | {};
-export type EntityOrPonyOptions = Partial<PonyOptions> & Partial<NPCOptions> & EntityOptions & OwnableEntity & EntityOpts;
+export interface GenericEntityOptions {
+	flipped?: boolean;
+}
+
+export type EntityOptions = PonyEntityOptions | SpiderEntityOptions | SignEntityOptions | ItemsOptions | GenericEntityOptions | {};
+export type EntityOrPonyOptions = Partial<PonyOptions> & Partial<NPCOptions> & EntityOptions & EntityOptions & OwnableEntity & EntityOpts;
 
 export interface EntityWorldState {
 	season: Season;
@@ -2568,9 +2574,6 @@ export const defaultWorldState = {
 export type CreateEntity = (base: Entity, options: EntityOptions, worldState: EntityWorldState) => Entity;
 export type MixinEntity = (base: Entity, options: EntityOptions, worldState: EntityWorldState) => void;
 
-export interface CreateMirrorEntity extends CreateEntityMethod {
-	mirrored: CreateEntityMethod;
-}
 
 export interface CreateEntityMethod {
 	type: number;
@@ -2790,7 +2793,7 @@ export interface WeaponDescriptionMelee extends WeaponDescriptionBase<WeaponSpec
 		anchor: Point;
 	};
 	swingEffect?: {
-		entities: CreateMirrorEntity[];
+		entities: CreateEntityMethod[];
 		offset: Point;
 	}
 }
@@ -2800,7 +2803,7 @@ export interface WeaponDescriptionFirearm extends WeaponDescriptionBase<WeaponSp
 	specifications: WeaponSpeciationFirearm;
 	barrel: Point;
 	muzzleFlash?: {
-		entities: CreateMirrorEntity[];
+		entities: CreateEntityMethod[];
 		offset: Point;
 	}
 }

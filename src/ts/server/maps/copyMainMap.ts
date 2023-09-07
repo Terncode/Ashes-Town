@@ -396,9 +396,9 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 
 		const behavior: ChaserBehavior = {
-			onDespawnEntity: entities.dummyMirror,
-			onKillEntity: 	entities.dummyMirror,
-			onSpawnEntity: 	entities.dummyMirror,
+			onDespawnEntity: entities.dummy,
+			onKillEntity: 	entities.dummy,
+			onSpawnEntity: 	entities.dummy,
 			overrideHealth: 5000,
 			healthScaleFactor: 5,
 			damageScaleFactor: 0.5,
@@ -416,9 +416,9 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		};
 
 		const behaviorAdditionalEnemies: ChaserBehavior = {
-			onDespawnEntity: entities.dummyMirror,
-			onKillEntity: 	entities.dummyMirror,
-			onSpawnEntity: 	entities.dummyMirror,
+			onDespawnEntity: entities.dummy,
+			onKillEntity: 	entities.dummy,
+			onSpawnEntity: 	entities.dummy,
 			overrideHealth: 100,
 			healthScaleFactor: 5,
 			damageScaleFactor: 0.5,

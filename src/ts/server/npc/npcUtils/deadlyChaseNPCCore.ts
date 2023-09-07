@@ -3,7 +3,7 @@ import { HOUR, MAX_HEALTH, MINUTE, PONY_SPEED_SPRINT, PONY_SPEED_TROT, PONY_SPEE
 import { encodeExpression } from '../../../common/encoders/expressionEncoder';
 import * as entities from '../../../common/entities';
 import { isFacingRight } from '../../../common/entityUtils';
-import { Action, CreateEntityMethod, CreateInventoryItem, CreateMirrorEntity, EntityFlags, Expression, InventoryItem, Point, PonyOptions, Rect, WeaponDescription } from '../../../common/interfaces';
+import { Action, CreateEntityMethod, CreateInventoryItem, EntityFlags, Expression, InventoryItem, Point, PonyOptions, Rect, WeaponDescription } from '../../../common/interfaces';
 import { getRegionGlobal } from '../../../common/region';
 import { /*attachDebugMethod,*/ clamp, distance, distanceXY, last, point, pointInRect, pushUniq, random, removeItem, sample, shuffle, times } from '../../../common/utils';
 import { encryptInfo } from '../../characterUtils';
@@ -58,8 +58,8 @@ export interface ChaserBehavior {
 	additionalDamage?: number;
 	overrideHealth?: number;
 	onSpawnEntity: CreateEntityMethod;
-	onDespawnEntity: CreateMirrorEntity;
-	onKillEntity: CreateMirrorEntity;
+	onDespawnEntity: CreateEntityMethod;
+	onKillEntity: CreateEntityMethod;
 	killableConfig?: {
 		hitboxRadius?: number;
 		landmineImmunity?: boolean
@@ -222,8 +222,7 @@ export class DeadlyChaseNPCCore implements AI {
 	protected onDeath(client?: IClient) {
 		if (this.entity) {
 			const right = isFacingRight(this.entity);
-			const kEntity = right ? this.behavior.onKillEntity.mirrored : this.behavior.onKillEntity;
-			const deSpawnEntity = this.add(kEntity(this.entity.x, this.entity.y));
+			const deSpawnEntity = this.add(this.behavior.onKillEntity(this.entity.x, this.entity.y, { flipped: right }));
 			setTimeout(() => {
 				this.remove(deSpawnEntity);
 			}, SECOND);
@@ -415,8 +414,7 @@ export class DeadlyChaseNPCCore implements AI {
 	despawn() {
 		if (this.entity) {
 			const right = isFacingRight(this.entity);
-			const despawnEnt = right ? this.behavior.onDespawnEntity.mirrored : this.behavior.onDespawnEntity;
-			const deSpawnEntity = this.add(despawnEnt(this.entity.x, this.entity.y));
+			const deSpawnEntity = this.add(this.behavior.onDespawnEntity(this.entity.x, this.entity.y, { flipped: right }));
 			setTimeout(() => {
 				this.remove(deSpawnEntity);
 			}, SECOND);

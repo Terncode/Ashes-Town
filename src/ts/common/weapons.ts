@@ -1,5 +1,5 @@
 import {
-	CreateMirrorEntity, Point, WeaponDescriptionBase,
+	Point, WeaponDescriptionBase,
 	WeaponDescriptionMelee, WeaponSpeciationBase, WeaponSpeciationMelee, WeaponType
 } from './interfaces';
 import { point } from './utils';
@@ -129,7 +129,7 @@ class WeaponBuilderMelee extends WeaponBuilderBase<WeaponSpeciationMelee, Weapon
 		return this;
 	}
 
-	setSwingEffect(entities: CreateMirrorEntity[], offset: Point) {
+	setSwingEffect(entities: CreateEntityMethod[], offset: Point) {
 		this.base.swingEffect = {
 			entities,
 			offset,

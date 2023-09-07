@@ -455,13 +455,15 @@ export function mixAnimation(
 		};
 
 		base.draw = function (batch: PaletteSpriteBatch, options: DrawOptions) {
+			let fl = hasFlag(base.state, EntityState.FacingRight) ? !flipped : flipped;
+
 			const x = toScreenX(this.x);
 			const y = toScreenYWithZ(this.y, this.z);
 
 			batch.save();
 			batch.translate(x, y);
 
-			if (hasFlag(this.state, EntityState.FacingRight) || flipped) {
+			if (hasFlag(this.state, EntityState.FacingRight) || fl) {
 				batch.scale(-1, 1);
 			}
 
@@ -544,7 +546,7 @@ export function mixDrawWindow(
 	};
 }
 
-export function mixDraw(sprite: PaletteRenderable, dx: number, dy: number, paletteIndex = 0, flipped?: boolean): MixinEntity {
+export function mixDraw(sprite: PaletteRenderable, dx: number, dy: number, paletteIndex = 0): MixinEntity {
 	const bounds = getRenderableBounds(sprite, dx, dy);
 
 	return base => {
@@ -558,12 +560,13 @@ export function mixDraw(sprite: PaletteRenderable, dx: number, dy: number, palet
 			palette && base.palettes.push(palette);
 
 			base.draw = function (batch: PaletteSpriteBatch, options: DrawOptions) {
+				const flipped = hasFlag(base.state, EntityState.FacingRight);
 				const x = toScreenX(this.x + (this.ox || 0)) - dx;
-				const y = toScreenYWithZ(this.y + (this.oy || 0), this.z + (this.oz || 0)) - dy;
+				let y = toScreenYWithZ((this.y + (this.oy || 0)), (this.z + (this.oz || 0))) - dy;
 				const opacity = 1 - 0.6 * (this.coverLifting || 0);
-
 				if (sprite.shadow !== undefined) {
-					batch.drawSprite(sprite.shadow, options.shadowColor, defaultPalette, x, y, flipped);
+					const xx = flipped ? x - dx : x;
+					batch.drawSprite(sprite.shadow, options.shadowColor, defaultPalette, xx, y, flipped);
 				}
 
 				batch.globalAlpha = opacity;

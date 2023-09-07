@@ -1,6 +1,6 @@
 import { ServerEntity, ServerMap, IClient, CreateEntityDescription, Controller } from '../../serverInterfaces';
 import { World } from '../../world';
-import { Rect, SignEntityOptions, MessageType, CreateEntityMethod, PonyOptions, Point, ServerFlags, Entity, MapFlags, CreateMirrorEntity } from '../../../common/interfaces';
+import { Rect, SignEntityOptions, MessageType, CreateEntityMethod, PonyOptions, Point, ServerFlags, Entity, MapFlags } from '../../../common/interfaces';
 import { roundPosition } from '../../../common/positionUtils';
 import { /*getEntityType, */ AnimatedSkeletonAnimation, landmineAnimation, stableDoorAlarmAnimation, stableDoorAnimation } from '../../../common/entities';
 import { addEntityToRegion, getRegionTiles, removeEntityFromRegion } from '../../serverRegion';
@@ -432,7 +432,7 @@ export function createRadroach(waypoints: Point[]) {
 }
 
 
-export function convertToKillable(entity: ServerEntity, serverMap: ServerMap, world: World, maxHealth = MAX_HEALTH, deadEntity?: CreateMirrorEntity, respawnTime = MINUTE * 7) {
+export function convertToKillable(entity: ServerEntity, serverMap: ServerMap, world: World, maxHealth = MAX_HEALTH, deadEntity?: CreateEntityMethod, respawnTime = MINUTE * 7) {
 	const ref = entity.serverUpdate;
 	let timeout: NodeJS.Timeout | undefined;
 
@@ -453,7 +453,7 @@ export function convertToKillable(entity: ServerEntity, serverMap: ServerMap, wo
 		world.removeEntity(entity, serverMap);
 		if (deadEntity) {
 			const right = isFacingRight(client?.pony || entity);
-			const ohNo = right ? deadEntity(entity.x, entity.y) : deadEntity.mirrored(entity.x, entity.y);
+			const ohNo = deadEntity(entity.x, entity.y, { flipped: right });
 			world.addEntity(ohNo, serverMap);
 			setTimeout(() => {
 				world.removeEntity(ohNo, serverMap);
