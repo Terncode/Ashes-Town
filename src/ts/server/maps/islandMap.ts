@@ -174,7 +174,7 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	map.usage = instanced ? MapUsage.Party : MapUsage.Public;
 	map.spawnArea = rect(38.6875, 35.875, 1.5, 0.5);
 	map.flags |= MapFlags.EdibleGrass | MapFlags.EditableEntitiesFire;
-	map.spawns.set('house', rect(38, 27, 2, 1));
+	map.spawns.set('house', rect(38.46875, 27, 2, 1));
 
 	if (islandMapTemplate) {
 		copyMapTiles(map, islandMapTemplate);

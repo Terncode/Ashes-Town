@@ -5248,7 +5248,8 @@ export const guardpost1 = doodad(n('guardpost1'), sprites.guardpost_guardpost1, 
 //export const guardpost2= doodad(n('guardpost2'), sprites.guardpost_guardpost2, 24, -10, 0);
 export const guardpost2 = doodad(n('guardpost2'), sprites.guardpost_guardpost2, 29, 66, 0);
 export const guardpost3 = doodad(n('guardpost3'), sprites.guardpost_guardpost3, 26, 57, 0);
-export const guardpostBlock = doodad(n('guardpostBlock'), sprites.guardpost_guardpostblock, 8, 33, 0, mixColliderRect(-12, -13, 140, 20, true, true));
+export const guardpostBlockFront = doodad(n('guardpostBlockFront'), sprites.guardpost_guardpostblockFront, 8, 36, 0, mixColliderRect(-12, -5, 140, 9, true, true));
+export const guardpostBlockBack = doodad(n('guardpostBlockBack'), sprites.guardpost_guardpostblockBack, 8, 36, 0, mixColliderRect(-19, -5, 140, 9, true, true));
 export const guardpostWall1 = doodad(n('guardpostWall1'), sprites.guardpost_wall1, 34, 114, 0);
 export const guardpostWall2 = doodad(n('guardpostWall2'), sprites.guardpost_wall2, -34, 114, 0);
 

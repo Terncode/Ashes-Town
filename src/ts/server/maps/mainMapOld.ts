@@ -3360,7 +3360,6 @@ export function createMainMapOld(world: World): ServerMap {
 	add(entities.guardpostWall2(96.21875, 18.75));
 	add(entities.guardpost2(96.21875, 16.75));
 	add(entities.guardpost3(96.21875, 18.75));
-	add(entities.guardpostBlock(90.25, 	2.375));
 	add(entities.fencemetalleft(81.5, 2.25));
 	add(entities.fencemetalcenter1(82.3125, 2.25));
 	add(entities.fencemetalcenter2(84.8125, 2.25));
@@ -3442,7 +3441,6 @@ export function createMainMapOld(world: World): ServerMap {
 	add(entities.fencemetalcenterhole(14.96875, 148.625));
 	add(entities.fencemetalcenter1(17.46875, 148.625));
 	add(entities.fencemetalright(19.90625, 148.625));
-	add(entities.guardpostBlock(7.15625, 148.8));
 
 	add(entities.fencemetalcenteroffmap(1.34375, 148.625));
 	add(entities.fencemetalcenter3(1.5, 148.625));
