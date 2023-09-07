@@ -1,5 +1,4 @@
 import * as fs from 'fs';
-import { random } from 'lodash';
 import { pathTo } from '../paths';
 import { World, goToMap } from '../world';
 import { createServerMap, deserializeMap, snapshotTiles, setTile, lockTile, lockTiles } from '../serverMap';
@@ -18,7 +17,7 @@ import { logger } from '../logger';
 import { getEntityTypeName, /* GhostAnimation,*/ DogDarkAnimation, CatAnimation,
 	ParticleRadiationAnimation, ravenAnimation } from '../../common/entities';
 import { holdItem,  teleportTo } from '../playerUtils';
-import {  point } from '../../common/utils';
+import {  point, random } from '../../common/utils';
 import { sayToAll } from '../chat';
 import { /*tileHeight,*/ SECOND, MINUTE } from '../../common/constants';
 import { setEntityName, setEntityAnimation } from '../entityUtils';

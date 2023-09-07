@@ -1,7 +1,6 @@
 import * as fs from 'fs';
 import * as entities from '../../common/entities';
 import * as ctrl from '../controllers';
-import { random } from 'lodash';
 import { rect } from '../../common/rect';
 import { TileType, MapType, Holiday, ServerFlags, Season, MapFlags } from '../../common/interfaces';
 import { createServerMap, deserializeMap, snapshotTiles } from '../serverMap';
@@ -15,7 +14,7 @@ import { teleportTo } from '../playerUtils';
 import { setEntityAnimation, setEntityName } from '../entityUtils';
 import { ParticleRadiationAnimation, sewerBubbleAnim } from '../../common/entities';
 import { SECOND, MINUTE } from '../../common/constants';
-import { hasFlag, point } from '../../common/utils';
+import { hasFlag, point, random } from '../../common/utils';
 import { spawnGhoul } from '../serverUtils';
 import { placeInColumn } from '../mapBuildings';
 import { invWpnMeleeUniqueKrivbekhavi, invRose, invMRE, invBanana, invApple, invPear, invMango, invMuffin, invLime, invCarrot, invLemon, invMedicineCarex } from '../../common/inventory';

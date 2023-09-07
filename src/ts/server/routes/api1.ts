@@ -1,5 +1,4 @@
 import { Router, Request } from 'express';
-import { isArray } from 'lodash';
 import { Account, findAllCharacters, findAllVisibleAuths, IAccount } from '../db';
 import { offline, hash, handleJSON, limit, notFound } from '../requestUtils';
 import { createEntityMapper, createGetAccountData } from '../api/account';
@@ -90,7 +89,7 @@ export default function (server: ServerConfig, settings: Settings) {
 				// Every browser app should contain mozilla in their user agent if it doesn't it probably isn't browser
 				const headers = Object.entries(req.headers);
 				const headersString = headers
-					.map(([headerName, headerValue]) => `${headerName}: ${headerValue && isArray(headerValue) ? headerValue.join('\n') : headerValue}`)
+					.map(([headerName, headerValue]) => `${headerName}: ${headerValue && Array.isArray(headerValue) ? headerValue.join('\n') : headerValue}`)
 					.join('\n');
 				if (userAgent) {
 					alreadyReportedStrings.add(userAgent);

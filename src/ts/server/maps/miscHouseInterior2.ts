@@ -8,8 +8,7 @@ import { WallController, LightController, UpdateController } from '../controller
 import { TileType, MapType, WallType, Holiday, ServerFlags, Season } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
-import { random } from 'lodash';
-import { hasFlag } from '../../common/utils';
+import { hasFlag, random } from '../../common/utils';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'mischouse1.json'), 'utf8'));
 

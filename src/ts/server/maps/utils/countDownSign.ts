@@ -5,12 +5,11 @@ import { UpdateController } from '../../controllers';
 import { getMapController, getOrCreateMapController } from './mapUtils';
 import { pushUpdateEntityToClient, setEntityName } from '../../entityUtils';
 import { CreateEntityMethod, TradeType, UpdateFlags } from '../../../common/interfaces';
-import { clamp } from '../../../common/utils';
+import { clamp, last } from '../../../common/utils';
 import { hasRole } from '../../../common/accountUtils';
 import { createTrade, openClientTrade, removeTrader, TraderMethods } from '../../trade';
 import { saySystem } from '../../chat';
 import { INTERACTION_CLOSE } from '../../../common/encoders/interactableEncoder';
-import { last } from 'lodash';
 import { teleportTo } from '../../playerUtils';
 
 export interface SignMethods {
@@ -19,19 +18,19 @@ export interface SignMethods {
 }
 
 export class CountDownSign implements SignMethods {
-    private readonly SECOND = 1;
-    private readonly MINUTE = this.SECOND * 60;
-    private readonly HOUR = this.MINUTE * 60;
-    private readonly DAY = this.HOUR * 24;
+	private readonly SECOND = 1;
+	private readonly MINUTE = this.SECOND * 60;
+	private readonly HOUR = this.MINUTE * 60;
+	private readonly DAY = this.HOUR * 24;
 
-    private textVisible = true;
-    private signUpdateObj: EntityUpdateBase;
-    private signText = '';
-    private currentTime = 0;
-    private paused = false;
-    entity: ServerEntity;
+	private textVisible = true;
+	private signUpdateObj: EntityUpdateBase;
+	private signText = '';
+	private currentTime = 0;
+	private paused = false;
+	entity: ServerEntity;
 	private ui: TraderMethods;
-	private tradeIds = new Map<number, (client: IClient) => void>()
+	private tradeIds = new Map<number, (client: IClient) => void>();
 
 	constructor(private x: number, private y: number, private seconds: number, private map: ServerMap, private world: World, signEntity = entities.sign) {
 		this.ui = createTrade(x, y, map);
@@ -213,6 +212,6 @@ export class CountDownSign implements SignMethods {
     	return seconds;
 	}
 
-    onTrigger = (_self: CountDownSign, _delta: number, _now: number) => {};
-    onUpdate = (_self: CountDownSign, _delta: number, _now: number) => {};
+	onTrigger = (_self: CountDownSign, _delta: number, _now: number) => {};
+	onUpdate = (_self: CountDownSign, _delta: number, _now: number) => {};
 }

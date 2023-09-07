@@ -10,9 +10,9 @@ import { generateRegionCollider, generateRegionWalkableMap, getRegionGlobal } fr
 import { PONY_TYPE, tileWidth, tileHeight, REGION_SIZE, MAX_HEALTH, MINUTE, SECOND } from '../../../common/constants';
 import { sayTo, saySystem } from '../../chat';
 import { setEntityName, updateEntityVelocity, setEntityAnimation, stopMoving } from '../../entityUtils';
-import { includes, hasFlag, distanceXY, pushUniq, removeItem, delay } from '../../../common/utils';
+import { includes, hasFlag, distanceXY, pushUniq, removeItem, delay, sample, random, clamp } from '../../../common/utils';
 import { decreasesDrunk, holdItem, killPlayer, teleportTo } from '../../playerUtils';
-import { random, sample, clamp, noop } from 'lodash';
+import { noop } from 'lodash';
 import { findEntities, } from '../../serverMap';
 import { randomPosition } from '../../controllers/collectableController';
 import { bloatSpriteAnimation, RadroachAnimation, DogBrightAnimation, StableKittyAnimation, StableKittyXmasAnimation } from '../../../common/entities';

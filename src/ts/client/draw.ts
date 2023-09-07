@@ -14,7 +14,7 @@ import { getInteractBounds, sortEntities, isHidden, getSitOnBounds, getHitboxBou
 import { drawTiles, drawTilesNew, drawTilesDebugInfo, waterHeight, getTile, isFullyInWater, isInWaterAt, isOnIceAt } from '../common/tileUtils';
 import { withAlpha, withAlphaFloat } from '../common/color';
 import { timeStart, timeEnd } from '../common/timing';
-import { empty, hasFlag } from '../common/utils';
+import { empty, hasFlag, point, sample } from '../common/utils';
 import { hasFeatureFlag } from './clientUtils';
 import { createAnEntity, fog, item, rain } from '../common/entities';
 import { PonyTownGame } from './game';
@@ -29,8 +29,6 @@ import { disableImageSmoothing } from '../common/canvasUtils';
 import { drawCanvas } from '../graphics/contextSpriteBatch';
 import { paletteSpriteSheet } from '../generated/sprites';
 import { mockPaletteManager } from '../common/ponyInfo';
-import { sample } from 'lodash';
-
 
 const SELECTED_ENTITY_BOUNDS = withAlphaFloat(ORANGE, 0.5);
 

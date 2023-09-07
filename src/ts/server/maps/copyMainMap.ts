@@ -1,5 +1,4 @@
 import * as fs from 'fs';
-import { sample, random } from 'lodash';
 import { pathTo } from '../paths';
 import { World, goToMap } from '../world';
 import { createServerMap, deserializeMap, snapshotTiles, setTile, lockTile } from '../serverMap';
@@ -22,7 +21,7 @@ import { ServerEntity, IClient, ServerMap, NPC, EntityUpdateBase } from '../serv
 import { logger } from '../logger';
 import { getEntityTypeName, GhostAnimation, DogDarkAnimation, SignIcon, knife } from '../../common/entities';
 import { holdItem, teleportTo, unholdItem } from '../playerUtils';
-import { hasFlag, point } from '../../common/utils';
+import { hasFlag, point, random, sample } from '../../common/utils';
 import { saySystem, sayToAll, sayToClientTest } from '../chat';
 import { MINUTE, SECOND } from '../../common/constants';
 import { setEntityName, updateEntityOptions, setEntityAnimation, updateEntityState, updateEntityVelocity, pushUpdateEntity, pushUpdateEntityToClient } from '../entityUtils';
@@ -1453,8 +1452,6 @@ export function createCopyMainMap(world: World): ServerMap {
 	add(entities.ladderInteractible(166.90625, 28.84)).trigger = (_, client) => teleportTo(client, 186, 32.5);
 
 
-
-
 	//	placeInRow(42, 8, 10, 1, entities.tiletransp10, world, map);
 	//	placeInRow(42, 9, 10, 1, entities.tiletransp9, world, map);
 	//	placeInRow(42, 10, 10, 1, entities.tiletransp8, world, map);
@@ -1489,8 +1486,6 @@ export function createCopyMainMap(world: World): ServerMap {
 	//add(entities.wpn_mouth_meleeSwing1_blue2(88, 25));
 
 	add(createSignWithText(46, 7, 'Ancient relic', `Some of the post-war historians theorize that coal and gemstone monopoly tensions, Second Sister becoming the sole ruler of the pony land and the Littlehorn Valley Massacre were not the main reasons of balefires being launched, and that discovery of this specific artifact was, in fact, the actual cause for annihilation of the world.`, entities.ihatecornsyrup));
-
-
 
 	const devMeleeInteract = (x: number, y: number) => createPickableInteraction(x, y, devMeleeWeapons, lMechanicTraderMessage);
 	add(entities.crateXmasWeapons(41, 8)).interact = devMeleeInteract(41, 8).interact;
@@ -1636,11 +1631,7 @@ export function createCopyMainMap(world: World): ServerMap {
 
 	add(entities.meter(86.1875, 20.125));
 
-
-
 	trainbridge(142, 50.917, true, add);
-
-
 
 	trainbridge(142, 56, false, add);
 
@@ -1669,8 +1660,6 @@ export function createCopyMainMap(world: World): ServerMap {
 	addEntities(entities.pine3(102, 100, 0));
 	addEntities(entities.pine4(104, 100, 0));
 	addEntities(entities.pine5(106, 100, 0));
-
-
 
 
 	add(entities.collider45deg(190, 150));

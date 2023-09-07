@@ -1,9 +1,8 @@
 import { delay } from 'bluebird';
-import { clamp, random, sample, sampleSize } from 'lodash';
 import { MAX_HEALTH, SECOND } from '../../../common/constants';
 import { setPonyState } from '../../../common/entityUtils';
 import { TileType, EntityState, Weather, CreateEntityMethod, Flying } from '../../../common/interfaces';
-import { distanceXY, includes, point } from '../../../common/utils';
+import { clamp, distanceXY, includes, point, random, sample, sampleSize } from '../../../common/utils';
 import { updateEntityOptions, updateEntityState } from '../../entityUtils';
 import { effectEntity, effectEntities } from '../../maps/utils/mapUtils';
 import { animateShake, killPlayer } from '../../playerUtils';

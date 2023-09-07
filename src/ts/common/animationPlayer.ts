@@ -1,7 +1,6 @@
-import { sample } from 'lodash';
 import { Palette, PaletteSpriteBatch, AnimationPlayer, SpriteAnimation, AnimationPhase } from './interfaces';
 import { drawSpriteCropped } from '../graphics/graphicsUtils';
-import { includes } from './utils';
+import { includes, sample } from './utils';
 import { WHITE } from './colors';
 
 export function createAnimationPlayer(palette: Palette): AnimationPlayer {

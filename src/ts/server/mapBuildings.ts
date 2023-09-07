@@ -4,9 +4,7 @@ import { CreateEntityMethod } from '../common/interfaces';
 import { World, goToMap } from './world';
 import { lockTile, lockTiles } from './serverMap';
 import { AddFunction } from './maps/utils/mapUtils';
-import { sample } from 'lodash';
-import { random } from '../lodash';
-
+import { random, sample } from '../common/utils';
 
 export function tentLong (x: number, y: number, add: AddFunction) {
 	add(entities.tent3top(x, y));

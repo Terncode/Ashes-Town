@@ -1,4 +1,3 @@
-import { last, random, sample } from 'lodash';
 import { isEntityColliding } from '../../../common/collision';
 import { HOUR, MAX_HEALTH, MINUTE, PONY_SPEED_SPRINT, PONY_SPEED_TROT, PONY_SPEED_WALK, REGION_SIZE, SECOND } from '../../../common/constants';
 import { encodeExpression } from '../../../common/encoders/expressionEncoder';
@@ -6,7 +5,7 @@ import * as entities from '../../../common/entities';
 import { isFacingRight } from '../../../common/entityUtils';
 import { Action, CreateEntityMethod, CreateInventoryItem, CreateMirrorEntity, EntityFlags, Expression, InventoryItem, Point, PonyOptions, Rect, WeaponDescription } from '../../../common/interfaces';
 import { getRegionGlobal } from '../../../common/region';
-import { /*attachDebugMethod,*/ clamp, distance, distanceXY, point, pointInRect, pushUniq, removeItem, shuffle, times } from '../../../common/utils';
+import { /*attachDebugMethod,*/ clamp, distance, distanceXY, last, point, pointInRect, pushUniq, random, removeItem, sample, shuffle, times } from '../../../common/utils';
 import { encryptInfo } from '../../characterUtils';
 import { AI } from '../../controllers/aiController';
 import { createRandomDialogue, createSpeechDialogue, DialogHandler, RandomDialogueOptions, SpeechDialogOptions } from '../../dialogues';

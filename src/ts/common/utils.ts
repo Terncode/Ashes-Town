@@ -112,6 +112,38 @@ export function clamp(value: number, min: number, max: number): number {
 	return value > min ? (value < max ? value : max) : min;
 }
 
+export function sample<T>(array: T[]): T {
+	return array[Math.floor(Math.random() * array.length)];
+}
+
+export function sampleSize<T>(array: T[], n: number): T[] {
+	const length = array.length;
+	n = n > length ? length : n;
+	let index = -1;
+	const lastIndex = length - 1;
+	const result = array.slice();
+	while (++index < n) {
+	  const rand = index + Math.floor(Math.random() * (lastIndex - index + 1));
+	  const value = result[rand];
+	  result[rand] = result[index];
+	  result[index] = value;
+	}
+	return result.slice(0, n);
+}
+
+export function random(lower: number, upper = 1, floating = false) {
+	if (lower > upper) {
+	  const temp = lower;
+	  lower = upper;
+	  upper = temp;
+	}
+	if (floating) {
+		return lower + Math.random() * (upper - lower);
+	}
+	return lower + Math.floor(Math.random() * (upper - lower + 1));
+}
+
+
 export function lerp(a: number, b: number, t: number) {
 	return a + t * (b - a);
 }
@@ -171,9 +203,29 @@ export function dispose<T extends { dispose(): void; }>(obj: T | undefined): und
 	return undefined;
 }
 
+
 export function cloneDeep<T>(obj: T): T {
-	return JSON.parse(JSON.stringify(obj));
+	if (obj === null || typeof obj !== 'object') {
+	  return obj;
+	}
+
+	if (Array.isArray(obj)) {
+	  const cloneArr: T[] = [];
+	  for (const item of obj) {
+			cloneArr.push(cloneDeep(item));
+	  }
+	  return cloneArr as T;
+	}
+
+	const cloneObj: any = {};
+	for (const key in obj) {
+	  if (Object.prototype.hasOwnProperty.call(obj, key)) {
+			cloneObj[key] = cloneDeep(obj[key]);
+	  }
+	}
+	return cloneObj as T;
 }
+
 
 // enums
 

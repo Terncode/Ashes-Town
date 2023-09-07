@@ -1,5 +1,4 @@
 import * as fs from 'fs';
-import { /*sample, */ random } from 'lodash';
 import * as entities from '../../common/entities';
 import { pathTo } from '../paths';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
@@ -15,7 +14,7 @@ import { setEntityName, updateEntityOptions, setEntityAnimation } from '../entit
 //import { tileWidth, tileHeight } from '../../common/constants';
 import { LightController, UpdateController } from '../controllers';
 import { resetRegionUpdates } from '../serverRegion';
-import { point } from '../../common/utils';
+import { point, random } from '../../common/utils';
 import { ParticleRadiationAnimation } from '../../common/entities';
 import { partyhouse, pierBridge, tentTriangle, woodenbridge, tentLong } from '../mapBuildings';
 import { getNextToyOrExtra } from '../toysServer';

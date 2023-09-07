@@ -1,11 +1,10 @@
-import { clamp } from 'lodash';
 import * as sprites from '../generated/sprites';
 import {
 	EntityPart, Sprite, Rect, SpriteBatch, PaletteManager, Palette, PaletteRenderable, PaletteSpriteBatch,
 	DrawOptions, getAnimationFromEntityState, EntityState, SignEntityOptions, EntityFlags, Collider, Walkable, MixinEntity,
 	Season, Variant, Holiday, EntityWorldState, EntityOptions, Entity, AnimatedRenderable
 } from './interfaces';
-import { at, att, hasFlag, invalidEnum } from './utils';
+import { at, att, clamp, hasFlag, invalidEnum } from './utils';
 import { WHITE, BLACK, RED } from './colors';
 import { toScreenX, toWorldX, toWorldY, toScreenYWithZ } from './positionUtils';
 import { rect, addRects, addRect } from './rect';

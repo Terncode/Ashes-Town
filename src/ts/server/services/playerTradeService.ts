@@ -11,11 +11,11 @@ import { lCannotTrade, lTradePlayerCanceledTrade, lTradePlayerCanceledTradeBad, 
 	lYouOfferlTradePlayersBalanceTooLowBad, lSentTradeRequest, lSentTradeRequestBadName, lTradeFailed, lTradeNotification,
 	lTradeSuccess, lTradeYouCanceledTrade, lTradeYouDoNotEnoughSpaceInInventory, lTradeYourBalanceIsLow, lSentTradeRejectBadName, lSentTradeReject, emptyTradeEasterEggs, lTradeEmpty } from '../localization/langTrade';
 import { addOneItemToInventory, cloneInventory, getInventoryItemById, stringifyItems } from '../../common/inventory';
-import { attachDebugMethod, hasFlag, isErrorAlike, times } from '../../common/utils';
+import { attachDebugMethod, hasFlag, isErrorAlike, sample, times, random } from '../../common/utils';
 import { calculateTradesHash } from '../../common/hash';
 import { encodeIntractableInterface, INTERACTION_CLOSE } from '../../common/encoders/interactableEncoder';
 import { useLocale } from '../../common/localization';
-import { random, sample } from 'lodash';
+
 
 const DECLINE_WINDOW = HOUR;
 const DECLINE_LIMIT = 8;

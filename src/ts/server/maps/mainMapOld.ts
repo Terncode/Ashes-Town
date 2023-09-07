@@ -1,5 +1,4 @@
 import * as fs from 'fs';
-import { sample, random } from 'lodash';
 import { pathTo } from '../paths';
 import { World, goToMap } from '../world';
 import { createServerMap, deserializeMap, snapshotTiles, setTile, lockTile, lockTiles } from '../serverMap';
@@ -19,7 +18,7 @@ import { logger } from '../logger';
 import { getEntityTypeName, /* GhostAnimation,*/ DogDarkAnimation, CatAnimation,
 	ParticleRadiationAnimation, ravenAnimation } from '../../common/entities';
 import { holdItem,  teleportTo } from '../playerUtils';
-import {  point } from '../../common/utils';
+import {  point, random, sample } from '../../common/utils';
 import { sayToAll } from '../chat';
 import { /*tileHeight,*/ SECOND, MINUTE } from '../../common/constants';
 import { setEntityName, updateEntityOptions, setEntityAnimation } from '../entityUtils';
@@ -3891,7 +3890,6 @@ export function createMainMapOld(world: World): ServerMap {
 	add(entities.lanternOn(105.98, 89.17));
 	add(entities.lanternOn(106.81, 100.67));
 	add(entities.lanternOn(102.94, 92.25));
-
 
 
 	// rocks

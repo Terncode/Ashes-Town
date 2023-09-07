@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { PonyTownGame } from '../../../client/game';
-import { clamp } from 'lodash';
 import { MAX_MONEY_TRANSFER } from '../../../common/constants';
+import { clamp } from '../../../common/utils';
 
 @Component({
 	selector: 'money-buttons',

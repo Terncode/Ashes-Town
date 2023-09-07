@@ -13,8 +13,7 @@ import { createCoolDownGive } from '../controllerUtils';
 import { LightController, UpdateController } from '../controllers';
 //import { give, createSign } from '../controllerUtils';
 //import { holdItem, unholdItem } from '../playerUtils';
-import { random } from 'lodash';
-import { hasFlag } from '../../common/utils';
+import { hasFlag, random } from '../../common/utils';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'mischouseinterior3.json'), 'utf8'));
 

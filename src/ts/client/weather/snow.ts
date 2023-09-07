@@ -1,7 +1,7 @@
 import { Entity, Region, WeatherDetails, Weather, CreateEntityMethod } from '../../common/interfaces';
-import { pushUniq, removeItem } from '../../common/utils';
+import { clamp, pushUniq, removeItem, sample } from '../../common/utils';
 import { addEntity, addEntityToRegion, getRegionBoundsCords, removeEntity, removeEntityFromRegion } from '../worldMap';
-import { clamp, random, sample } from '../../lodash';
+import { random } from '../../lodash';
 import { PonyTownGame } from '../game';
 import { toWorldY } from '../../common/positionUtils';
 import { symGameMap } from '../../common/symbols';

@@ -10,10 +10,8 @@ import { handleActionCommand } from '../../../client/playerActions';
 import { hasHeadAnimation } from '../../../client/pony';
 import { AutocompleteState, autocompleteMesssage, replaceEmojis, emojis } from '../../../common/emoji';
 import { replaceNodes } from '../../../client/htmlUtils';
-import { invalidEnumReturn, isNullUndefined } from '../../../common/utils';
+import { invalidEnumReturn, isNullUndefined, random, sample } from '../../../common/utils';
 import { findMatchingEntityNames, findEntityOrMockByAnyMeans, findBestEntityByName } from '../../../client/handlers';
-import { sample } from 'lodash';
-import { random } from '../../../lodash';
 import { cleanMessage, isSpamMessage } from '../../../common/stringUtils';
 
 const chatTypeNames: string[] = [];

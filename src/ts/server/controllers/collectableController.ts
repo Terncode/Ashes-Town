@@ -1,10 +1,10 @@
-import { remove, sample } from 'lodash';
+import { remove } from 'lodash';
 import { Entity, CreateEntityMethod } from '../../common/interfaces';
 import { IClient, Controller, ServerEntity, ServerMap } from '../serverInterfaces';
 import { World } from '../world';
 import { timingEnd, timingStart } from '../timing';
 import { canPlaceItem, canBePickedByPlayer, pushRemoveEntityToClient } from '../entityUtils';
-import { removeItem } from '../../common/utils';
+import { removeItem, sample } from '../../common/utils';
 
 export function randomPosition(map: ServerMap) {
 	const x = Math.random() * map.width;

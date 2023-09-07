@@ -1,4 +1,3 @@
-import { sample } from 'lodash';
 import { ServerEntity, IClient, ServerMap, Interact } from './serverInterfaces';
 import { unholdItem, holdItem } from './playerUtils';
 import { saySystem, sayTo } from './chat';
@@ -6,7 +5,7 @@ import { MessageType, CreateEntityMethod, EntityState, setAnimationToEntityState
 import { World } from './world';
 import * as entities from '../common/entities';
 import { setEntityName, updateEntityState } from './entityUtils';
-import { hasFlag, repeat } from '../common/utils';
+import { hasFlag, repeat, sample } from '../common/utils';
 import { getTradeEntity } from './tradeItems';
 import { holdableMap } from '../common/inventory';
 import { lPickupCoolDownMessage, lYouHaveToDropItemBefPick } from './langServer';

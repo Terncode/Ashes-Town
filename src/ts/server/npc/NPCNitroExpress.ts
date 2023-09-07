@@ -1,4 +1,3 @@
-import { random } from 'lodash';
 import { cigar2 } from '../../common/entities';
 import { Action, EntityState, Holiday, MessageType, Season, UpdateFlags } from '../../common/interfaces';
 import { createSpeechDialogue, Dialogue, SpeechDialogueDesc } from '../dialogues';
@@ -14,6 +13,7 @@ import { createNpc } from './npcUtils/npcUtils';
 import { setPonyState } from '../../common/entityUtils';
 import { DefinedLocalization } from '../../common/localization';
 import { onEveryHour } from '../utils/timeSync';
+import { random } from '../../common/utils';
 
 const NPC_NAME = 'Nitro Express';
 const DEFAULT_INFO = 'IBJ3aE+Iq1JlU0GjgmJIPDFRQDA9PT2eg2QnPRs3VkElQy8qOiY1Rje4n3gnPihMZ04cOR49XkB7AJUEIAAcwgE1ABPwADAAPIMAMhTEyBgTkGOSGdRBAIAjBQSpcUAMRRUBrnwjKGAHBBAIAA==';

@@ -1,11 +1,10 @@
 import { Component, OnInit, NgZone, TemplateRef, OnDestroy } from '@angular/core';
 import { BsModalService, BsModalRef } from 'ngx-bootstrap/modal';
-import { random } from 'lodash';
 import { OFFLINE_PONY, CM_SIZE, SUPPORTER_PONY, DEFAULT_CHATLOG_OPACITY, WEEK, MAX_HEALTH } from '../../../common/constants';
 import { toPalette, mockPaletteManager, getBaseFill, syncLockedPonyInfo } from '../../../common/ponyInfo';
 import * as sprites from '../../../generated/sprites';
 import { PonyTownGame, redrawActionButtons } from '../../../client/game';
-import { fromNow, setFlag, times } from '../../../common/utils';
+import { fromNow, random, setFlag, times } from '../../../common/utils';
 import { ChatLog } from '../../shared/chat-log/chat-log';
 import { randomString } from '../../../common/stringUtils';
 import { MessageType, Entity, EntityPlayerState, RoleState, ModAction } from '../../../common/interfaces';

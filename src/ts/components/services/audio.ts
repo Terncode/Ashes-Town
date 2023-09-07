@@ -1,8 +1,9 @@
 import { Injectable } from '@angular/core';
 import { Howl, Howler } from 'howler';
-import { last, sample } from 'lodash';
+import { last } from 'lodash';
 import { Season, Holiday, MapType, Weather } from '../../common/interfaces';
 import { getUrl } from '../../client/rev';
+import { sample } from '../../common/utils';
 
 const cache = new Map<string, string>();
 interface TrackDefinition {

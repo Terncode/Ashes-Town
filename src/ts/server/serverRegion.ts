@@ -1,4 +1,3 @@
-import { random } from 'lodash';
 import { ServerEntity, ServerRegion, EntityUpdateBase, ServerMap } from './serverInterfaces';
 import { TileType, EntityFlags, UpdateFlags, canWalk } from '../common/interfaces';
 import { compressTiles } from '../common/compress';
@@ -7,7 +6,7 @@ import {
 	REGION_BORDER, tileHeight, tileWidth, REGION_SIZE, TILES_RESTORE_MIN_SEC, TILES_RESTORE_MAX_SEC, PATH_FINDER_NODES
 } from '../common/constants';
 import { rectToScreen } from '../common/positionUtils';
-import { removeItem, hasFlag } from '../common/utils';
+import { removeItem, hasFlag, random } from '../common/utils';
 import { canCollideWith } from '../common/collision';
 import { invalidateRegionsCollider, getRegionTile, invalidateRegionsWalkable, setColliderDirty, setTilesDirty } from '../common/region';
 import { hasWalkableFlag } from '../common/walkable';
