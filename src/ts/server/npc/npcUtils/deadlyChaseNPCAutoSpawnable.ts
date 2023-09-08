@@ -252,10 +252,12 @@ export class DeadlyChaseNPCAutoSpawnable extends DeadlyChaseNPCCore {
 				this.triggers.push(serverEntity);
 			}
 		} else {
-			const area = sample(this.areas!)!;
+			const h = Math.max(...this.areas!.map(a => a.h));
+			const w = Math.max(...this.areas!.map(a => a.w));
 			const m = 3;
-			const triggerCount = Math.ceil((area!.h / m + area.h / m) || 1);
+			const triggerCount = Math.ceil((h / m + w / m) || 1);
 			for (let i = 0; i < this.ATTEMPTS && triggerCount > this.triggers.length ; i++) {
+				const area = sample(this.areas!)!;
 				const { x, y } = randomPoint(area);
 				if (!isEntityColliding(x + 0.5, y + 0.5, this.serverMap, false)) {
 					const trigger = this.add(this.defaultTrigger(x,y));
