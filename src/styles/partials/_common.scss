@@ -388,6 +388,10 @@ $argentina-blue: #74acdf;
 	transform: 0.25ms;
 }
 
+.underline {
+	text-decoration: underline;
+}
+
 .shake-lvl-1 {
 	animation: 'shake-lvl-1' 0.25s;
     animation-iteration-count: infinite;

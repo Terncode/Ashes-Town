@@ -153,7 +153,7 @@ export class Account implements OnInit, OnDestroy {
 		if (matches) {
 			let newString = string;
 			for (const match of matches) {
-				newString = newString.replace(match, `<a target="_blank" href="${match}">${match}</a>`);
+				newString = newString.replace(match, `<a class="underline" target="_blank" href="${match}">${match}</a>`);
 			}
 			this.lastReg = [string, newString];
 			return newString;
