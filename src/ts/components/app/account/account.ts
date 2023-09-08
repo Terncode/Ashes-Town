@@ -15,6 +15,7 @@ import * as lang from '../../../client/localization/langSupporter';
 import { customConfirm } from '../../../client/popups/confirm';
 import { BsModalService } from 'ngx-bootstrap/modal';
 import { attachDebugMethod } from '../../../common/utils';
+import { urlRegexTexts } from '../../../common/filterUtils';
 
 @Component({
 	selector: 'account',
@@ -32,6 +33,8 @@ export class Account implements OnInit, OnDestroy {
 	readonly nameMinLength = ACCOUNT_NAME_MIN_LENGTH;
 	readonly nameMaxLength = ACCOUNT_NAME_MAX_LENGTH;
 	readonly hidesPerPage = HIDES_PER_PAGE;
+	private lastReg: string[] = [];
+	private regExp = new RegExp(urlRegexTexts.join('|'), 'ui');
 	data: UpdateAccountData = {
 		name: '',
 		birthdate: '',
@@ -142,4 +145,19 @@ export class Account implements OnInit, OnDestroy {
 		return definedLocalization.get(index);
 	}
 
+	url(string: string) {
+		if (this.lastReg[0] === string) {
+			return this.lastReg[1];
+		}
+		const matches = string.match(this.regExp);
+		if (matches) {
+			let newString = string;
+			for (const match of matches) {
+				newString = newString.replace(match, `<a target="_blank" href="${match}">${match}</a>`);
+			}
+			this.lastReg = [string, newString];
+			return newString;
+		}
+		return string;
+	}
 }
