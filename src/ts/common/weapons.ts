@@ -401,7 +401,7 @@ export const wpnMeleeSledgehammer = new WeaponBuilderMelee(entities.sledgehammer
 	.setSwingEffect([entities.wpnMouthMeleeSwing1Gray], point(24, 70))
 	.setHitBox(-10, 0, 35, 18, point(33, 0))
 	.specification.setDamage(40)
-	.specification.setRate(3200)
+	.specification.setRate(5200)
 	.registerAsHeldWeapon();
 
 export const wpnMeleeStopsign = new WeaponBuilderMelee(entities.stopsign)
