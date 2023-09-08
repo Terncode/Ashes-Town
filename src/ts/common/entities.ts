@@ -8522,12 +8522,12 @@ export const buildingTrainWall2 = doodad(n('buildingTrainWall2'), sprites.buildi
 export const buildingTrainFloor = doodad(n('buildingTrainFloor'), sprites.building_train_trainFloor, 23, 12, 0, mixColliderRect(-23, 6, 82, 52, true, true), modifyCollidersToNoneFlyable(), mixOrder(1));
 export const buildingTrainRoof = doodad(n('buildingTrainRoof'), sprites.building_train_trainRoof, 44, 142, 0, mixOrder(1), mixFlags(EntityFlags.SeeThrough));
 
-export const buildingTrainRail1 = doodad(n('buildingTrainRail1'), sprites.building_train_rail_rail1, 0, 1, 0);
-export const buildingTrainRail2 = doodad(n('buildingTrainRail2'), sprites.building_train_rail_rail2, 0, 1, 0);
-export const buildingTrainRail3 = doodad(n('buildingTrainRail3'), sprites.building_train_rail_rail3, 0, 1, 0);
-export const buildingTrainRail4 = doodad(n('buildingTrainRail4'), sprites.building_train_rail_rail4, 0, 1, 0);
-export const buildingTrainRail5 = doodad(n('buildingTrainRail5'), sprites.building_train_rail_rail5, 0, 1, 0);
-export const buildingTrainRail6 = doodad(n('buildingTrainRail6'), sprites.building_train_rail_rail6, 0, 1, 0);
+export const buildingTrainRail1 = doodad(n('buildingTrainRail1'), sprites.building_train_rail_rail1, 0, 1, 0, mixFlags(EntityFlags.StaticY));
+export const buildingTrainRail2 = doodad(n('buildingTrainRail2'), sprites.building_train_rail_rail2, 0, 1, 0, mixFlags(EntityFlags.StaticY));
+export const buildingTrainRail3 = doodad(n('buildingTrainRail3'), sprites.building_train_rail_rail3, 0, 1, 0, mixFlags(EntityFlags.StaticY));
+export const buildingTrainRail4 = doodad(n('buildingTrainRail4'), sprites.building_train_rail_rail4, 0, 1, 0, mixFlags(EntityFlags.StaticY));
+export const buildingTrainRail5 = doodad(n('buildingTrainRail5'), sprites.building_train_rail_rail5, 0, 1, 0, mixFlags(EntityFlags.StaticY));
+export const buildingTrainRail6 = doodad(n('buildingTrainRail6'), sprites.building_train_rail_rail6, 0, 1, 0, mixFlags(EntityFlags.StaticY));
 
 const cargoDoorClosed = mixColliderRect(-58, -16, 114, 20);
 const cargoDoorHalf = 	mixColliderRect(-2, -16, 54, 20, true, false);
