@@ -1,3 +1,30 @@
+#### v1.25.0 09-09-2023
+- Autumn!
+- Expanded and rehauled main map: <br>— Expanded main map 4 times <br>— Rehauled main map design <br>— Expanded military base <br>— Expanded park <br>— Added police patrol station <br>— Added dock <br>— Added train bridge <br>— Added highway <br>— Added farms <br>— Added various other locations
+- Added different lengths to melee weapons
+- Added descriptions to some inventory items
+- Added link to test server for 2-3 tier supporters to Account page
+- Moved spawn location to main map
+- Changed sledgehammer swing speed from 3.2 to 4.5 seconds
+- Updated rendering order of neck accessories
+- Updated Help and About pages
+- Improved NPC spawning area
+- Improved Saloon tables interaction
+- Improved colliders of some objects
+- Improved a lot of sprites
+- Improved UI
+- Fixed some problems with UI
+- Fixed Saloon mug long interact range
+- Fixed ear accessory #5 missing customizeable outlines
+- Fixed some facial hair patterns having excessive colors
+- Fixed far back leg not saving patterns in some cases
+- Fixed masks being linked to mane color in some cases
+- Fixed some problems with chest accessory sleeves
+- Fixed map errors
+- Optimized weather
+- Optimized game performance
+- Optimized server performance
+
 #### v1.24.1 04-27-2023
 - Updated Help page
 - Improved Stable floor 3
