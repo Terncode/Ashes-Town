@@ -1133,7 +1133,6 @@ export const boxGuns = doodad(n('box-guns'), sprites.box_ranged, 16, 24, 0, boxC
 export const boxExplosives = doodad(n('box-explosives'), sprites.box_explosive, 16, 24, 0, boxCollider2);
 export const boxMelee = doodad(n('box-melee'), sprites.box_melee, 16, 24, 0, boxCollider2);
 export const boxMisc = doodad(n('box-misc'), sprites.box_items, 16, 24, 0, boxCollider2);
-export const boxPassword = doodad(n('box-password'), sprites.box_password, 16, 24, 0, mixColliderRect(-17, -12, 31, 13));
 
 export const boxXmasWeapons = doodad(n('box-xmasweapons'), sprites.gift$giftpile_2, 30, 27, 0, mixColliderRect(-28, -12, 57, 31));
 
@@ -1746,26 +1745,31 @@ export const powergenerator1 = doodad(n('powergenerator1'), sprites.misc5_powerg
 
 export const wallMap = doodad(n('wall-map'), sprites.wall_map, 20, 51, 0, mixLightSprite(sprites.light_map, WHITE, 15, 44), mixFlags(EntityFlags.StaticY));
 
-export const crate1A = doodad(n('crate-1a'), sprites.crate_1, 16, 45, 0, mixColliderRect(-15, -20, 30, 24), mixFlags(EntityFlags.Interactive), base => base.interactRange = 5);
-export const crate1B = doodad(n('crate-1b'), sprites.crate_1, 16, 45, 1, mixColliderRect(-15, -20, 30, 24));
-export const crate1ATall = doodad(n('crate-1a-tall'), sprites.crate_1, 16, 45 + 35, 0, mixColliderRect(-15, -20 - 25, 30, 24));
+//45
+const crate1Collider = mixColliderRect(-17, -20, 33, 24);
+const crate2Collider = mixColliderRect(-21, -14, 42, 18);
+const crate2SideCollider = mixColliderRect(-16, -22, 34, 22);
+export const crate1A = doodad(n('crate-1a'), sprites.crate_1, 16, 45, 0, crate1Collider, mixFlags(EntityFlags.Interactive), base => base.interactRange = 5);
+export const crate1B = doodad(n('crate-1b'), sprites.crate_1, 16, 45, 1, crate1Collider);
+export const crate1ATall = doodad(n('crate-1a-tall'), sprites.crate_1, 16, 80, 0, crate1Collider);
 export const crate1ATall2 = doodad(n('crate-1a-tall2'), sprites.crate_1, 16, 75, 0, mixOrder(1));
 export const crate1ATall3 = doodad(n('crate-1a-tall3'), sprites.crate_1, 16, 68, 0, mixOrder(1));
-export const crate1BTall = doodad(n('crate-1b-tall'), sprites.crate_1, 16, 45 + 35, 1, mixColliderRect(-15, -20 - 25, 30, 24));
+export const crate1BTall = doodad(n('crate-1b-tall'), sprites.crate_1, 16, 80, 1, crate1Collider);
 export const crate1BTall2 = doodad(n('crate-1b-tall2'), sprites.crate_1, 16, 75, 1, mixOrder(1));
 export const crate1BTall3 = doodad(n('crate-1b-tall3'), sprites.crate_1, 16, 68, 1, mixOrder(1));
-export const crate2A = doodad(n('crate-2a'), sprites.crate_2, 15, 23, 0, mixColliderRect(-14, -14, 29, 14));
-export const crate2B = doodad(n('crate-2b'), sprites.crate_2, 15, 23, 1, mixColliderRect(-14, -14, 29, 14));
-export const crate3A = doodad(n('crate-3a'), sprites.crate_3, 15, 23, 0, mixColliderRect(-14, -14, 29, 14));
-export const crate3B = doodad(n('crate-3b'), sprites.crate_3, 15, 23, 1, mixColliderRect(-14, -14, 29, 14));
-export const crate3ATall = registerMix(n('crate-3aTall'), mixDrawShadowless(sprites.crate_3, 15, 34, 0), mixOrder(1));
-export const crate3BTall = registerMix(n('crate-3bTall'), mixDrawShadowless(sprites.crate_3, 15, 34, 1), mixOrder(1));
-export const crate3ATall2 = doodad(n('crate-3aTall2'), sprites.crate_3, 15, 54, 0, mixOrder(1));
-export const crate3BTall2 = doodad(n('crate-3bTall2'), sprites.crate_3, 15, 54, 1, mixOrder(1));
-export const crate3ASide = doodad(n('crate3ASide'), sprites.crate_3side, 9, 32, 0, mixColliderRect(-16, -22, 34, 22));
-export const crate3BSide = doodad(n('crate3BSide'), sprites.crate_3side, 9, 32, 1, mixColliderRect(-16, -22, 34, 22));
-export const crate3ASideTall = registerMix(n('crate3ASideTall'), mixDrawShadowless(sprites.crate_3side, 9, 41, 0), mixOrder(1));
-export const crate3BSideTall = registerMix(n('crate3BSideTall'), mixDrawShadowless(sprites.crate_3side, 9, 41, 1), mixOrder(1));
+export const crate2A = doodad(n('crate-2a'), sprites.crate_2, 15, 23, 0, crate2Collider);
+export const crate2B = doodad(n('crate-2b'), sprites.crate_2, 15, 23, 1, crate2Collider);
+export const crate3A = doodad(n('crate-3a'), sprites.crate_3, 15, 23, 0, crate2Collider);
+export const crate3B = doodad(n('crate-3b'), sprites.crate_3, 15, 23, 1, crate2Collider);
+export const crate3ATall = registerMix(n('crate-3aTall'), mixDrawShadowless(sprites.crate_3, 15, 34, 0), crate2Collider, mixOrder(1));
+export const crate3BTall = registerMix(n('crate-3bTall'), mixDrawShadowless(sprites.crate_3, 15, 34, 1), crate2Collider, mixOrder(1));
+export const crate3ATall2 = doodad(n('crate-3aTall2'), sprites.crate_3, 15, 54, 0, crate2Collider, mixOrder(1));
+export const crate3BTall2 = doodad(n('crate-3bTall2'), sprites.crate_3, 15, 54, 1, crate2Collider, mixOrder(1));
+export const crate3ASide = doodad(n('crate3ASide'), sprites.crate_3side, 9, 32, 0, crate2SideCollider);
+export const crate3BSide = doodad(n('crate3BSide'), sprites.crate_3side, 9, 32, 1, crate2SideCollider);
+export const crate3ASideTall = registerMix(n('crate3ASideTall'), mixDrawShadowless(sprites.crate_3side, 9, 41, 0), crate2SideCollider, mixOrder(1));
+export const crate3BSideTall = registerMix(n('crate3BSideTall'), mixDrawShadowless(sprites.crate_3side, 9, 41, 1), crate2SideCollider, mixOrder(1));
+export const boxPassword = doodad(n('box-password'), sprites.box_password, 15, 23, 0, crate2Collider);
 
 export const crateXmasWeapons = doodad(n('crateXmasWeapons'), sprites.crate_bigopenxmas, 18, 61, 0, mixLightSprite(sprites.bigopenxmas_lights, WHITE, 18, 61), mixColliderRect(-15, -20, 30, 20), mixFlags(EntityFlags.Interactive), base => base.interactRange = 5);
 
@@ -1782,9 +1786,9 @@ export const crateCover3Tall = doodad(n('crateCover3Tall'), sprites.crate_coverB
 export const crateCover4Tall = doodad(n('crateCover4Tall'), sprites.crate_coverBig, 16, 81, 3, mixOrder(1));
 export const crateCover4Tall2 = doodad(n('crateCover4Tall2'), sprites.crate_coverBig, 16, 76, 3, mixOrder(2));
 
-export const crateEnclave = doodad(n('crateEnclave'), sprites.crate_enclave, 13, 23, 0, mixColliderRect(-14, -14, 34, 14));
-export const crateEnclaveTall = doodad(n('crateEnclaveTall'), sprites.crate_enclave, 13, 31, 0, mixOrder(1));
-export const crateEnclaveTall2 = doodad(n('crateEnclaveTall2'), sprites.crate_enclave, 13, 36, 0, mixOrder(1));
+export const crateEnclave = doodad(n('crateEnclave'), sprites.crate_enclave, 18, 23, 0, crate2Collider);
+export const crateEnclaveTall = doodad(n('crateEnclaveTall'), sprites.crate_enclave, 18, 31, 0, crate2Collider, mixOrder(1));
+export const crateEnclaveTall2 = doodad(n('crateEnclaveTall2'), sprites.crate_enclave, 18, 36, 0, crate2Collider, mixOrder(1));
 
 // walls
 
@@ -4748,7 +4752,7 @@ export const trees3 = times(3, i => registerMix(n(`tree3-${i}`),
 		autumn: { ...tree3Options, palette: treeAutumnPals[i] },
 		winter: { sprite: sprites.tree_winter_3, dx: 21, dy: 59 },
 	}),
-	mixColliderRounded(-3, -2, 6, 4, 7)));
+	mixColliderRounded(-3, -3, 6, 6, 6)));
 
 export const tree1 = trees1[0];
 export const tree2 = trees2[0];
@@ -7401,7 +7405,7 @@ export const snowpatch10c = doodad(n('snowpatch10c'), sprites.snowpatch_10c, 0, 
 export const gunsmithGunrack = doodad(n('gunsmithGunrack'), sprites.gunsmith_gunrack, 0, 63, 0, mixOrder(2));
 export const gunsmithGunsign = doodad(n('gunsmithGunsign'), sprites.gunsmith_gunssign, 7, 50, 0, mixColliderRect(-18, -6, 92, 12));
 export const gunsmithRifle = doodad(n('gunsmithRifle'), sprites.gunsmith_rifle, 20, 5, 0, mixOrder(1));
-export const gunsmithMess = doodad(n('gunsmithMess'), sprites.gunsmith_mess, 15, 28, 0, mixColliderRect(0, 7, 15, 5), mixOrder(2));
+export const gunsmithMess = doodad(n('gunsmithMess'), sprites.gunsmith_mess, 15, 28, 0, mixOrder(2));
 
 export const spritebotDead1 = registerMix(n('spritebotDead1'),
 	mixDrawSeasonal({

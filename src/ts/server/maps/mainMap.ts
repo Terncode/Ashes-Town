@@ -1986,10 +1986,10 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.guardpost3(39.344, 43));
 
 	add(entities.trashcontainer1(35.46875, 21));
-	add(entities.crateEnclave(32.875, 20.625));
+	add(entities.crateEnclave(33.625, 20.625));
 	add(entities.crateEnclave(12.344, 7.5));
-	add(entities.crateEnclave(34.875, 9.75));
-	add(entities.crateEnclaveTall(35, 9.75));
+	add(entities.crateEnclave(35.5, 9.625));
+	add(entities.crateEnclaveTall(35.5, 9.625));
 	add(entities.crate1A(36.9375, 10.417));
 	add(entities.crate1A(30, 21.5));
 	add(entities.crate1A(16.625, 18.208));
@@ -2188,7 +2188,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.crate1A(49.219, 169.583));
 	add(entities.crate1A(49.813, 171.958));
 	add(entities.crate1B(48.75, 171.125));
-	add(entities.crate3ATall(48.469, 172.375));
+	add(entities.crate3A(48.469, 171.875));
 	add(entities.crate2B(49.563, 172.792));
 	add(entities.tirePile(40.28125, 169.208));
 
@@ -3473,7 +3473,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.crateCover1(97.375, 29.375));
 	add(entities.crateCover2Tall(97.531, 30.5));
 	add(entities.crateCover4(97.75, 30.458));
-	add(entities.crateEnclave(103.406, 17.542));
+	add(entities.crateEnclave(103.5, 17.625));
 	add(entities.crate3B(98.781, 30.583));
 	add(entities.gastank3Big(97.281, 21.208));
 	add(entities.gastankSmall(97, 21.792));
@@ -3741,7 +3741,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.crateCover2(175.063, 1.667));
 	add(entities.crate1B(162.875, 2.125));
 	add(entities.ammobox1brown(162.594, 3.125));
-	add(entities.crateEnclaveTall2(162.25, 3.125));
+	add(entities.crateEnclaveTall2(162.375, 3.125));
 	add(entities.trashcontainer1(150.25, 6.625));
 	add(entities.trashbin2a(148.781, 7.167));
 	add(entities.trashPizzaBox(150.969, 4.167));
@@ -4940,7 +4940,7 @@ export function createMainMap(world: World): ServerMap {
 		addEntities(entities.tree4(15.125, 115.708, 0));
 		addEntities(entities.tree4(4.75, 113.083, 0));
 		addEntities(entities.tree4(0.406, 110.667, 0));
-		addEntities(entities.tree4(2.031, 119.375, 0));
+		addEntities(entities.tree4(2.3125, 119.375, 0));
 		addEntities(entities.tree4(17.063, 124.25, 0));
 		addEntities(entities.tree4(13.25, 118.708, 0));
 		addEntities(entities.tree4(3.406, 125.333, 0));

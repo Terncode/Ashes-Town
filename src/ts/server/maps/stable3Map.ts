@@ -2132,7 +2132,7 @@ export function createStable3Map(world: World): ServerMap {
 	// Added: 1720 / 1799
 	add(entities.stableRailingSideLeft(43, 108));
 	add(entities.stablePowerTerminalPipes(43.65625, 106.375));
-	add(entities.crateEnclave(40.8125, 110.41666666666667));
+	add(entities.crateEnclave(40.59375, 110.17));
 	add(entities.ducttapeTall1(42.1875, 110.79166666666667));
 	add(entities.radio1Tall3(41.5625, 111.5));
 	add(entities.stableWallHalf(46, 111));

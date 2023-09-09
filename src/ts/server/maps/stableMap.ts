@@ -288,9 +288,9 @@ export function createStableMap(world: World): ServerMap {
 	// Added: 60 / 337
 	add(entities.crateCover1(36.09375, 20.6664));
 	add(entities.crate3ASide(35.28125, 20.75));
-	add(entities.crateEnclave(35.09375, 16.375));
+	add(entities.crateEnclave(35.34375, 16.375));
 	add(entities.ammobox1green(34.25, 20.709));
-	add(entities.gunsmithMess(35.125, 16.25));
+	add(entities.gunsmithMess(35.1875, 16.25));
 	add(entities.bucketwater(36.4375, 16.459));
 	add(entities.ventFanOn(35.5, 15));
 	add(entities.stableWallNoCover(11, 27));
