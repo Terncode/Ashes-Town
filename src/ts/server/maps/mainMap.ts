@@ -909,7 +909,7 @@ export function createMainMap(world: World): ServerMap {
 	map.flags |= MapFlags.EdibleGrass | MapFlags.EditableEntitiesFire | MapFlags.EnableMelee;
 	map.tileChangeRange = 20;
 	// spawns
-	map.spawnArea = rect(157.25, 50, 5, 3);
+	map.spawnArea = rect(158.5, 49.875, 3, 0.75);
 
 	//technical
 	map.spawns.set('saloon', rect(106, 86, 2, 1.5));
