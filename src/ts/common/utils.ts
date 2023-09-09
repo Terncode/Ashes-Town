@@ -405,6 +405,10 @@ export function pointInRect(x: number, y: number, rect: Rect) {
 	return x > rect.x && x < rect.x + rect.w && y > rect.y && y < rect.y + rect.h;
 }
 
+export function pointInOrEdgeRect(x: number, y: number, rect: Rect) {
+	return x >= rect.x && x <= rect.x + rect.w && y >= rect.y && y <= rect.y + rect.h;
+}
+
 export function pointInXYWH(px: number, py: number, rx: number, ry: number, rw: number, rh: number) {
 	return px > rx && px < rx + rw && py > ry && py < ry + rh;
 }
