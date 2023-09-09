@@ -3244,7 +3244,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.bedrollopen(16.563, 249.167));
 	add(entities.bedrollopen(9.531, 244.75));
 	add(entities.bedroll(10.813, 246.625));
-	add(entities.benchtableTable(17.469, 240.708));
+	add(entities.benchtableTable(17.75, 240.708));
 	add(entities.benchtableTaburet(19.813, 239.875));
 	add(entities.benchtableTaburet(18.438, 238.25));
 	add(entities.benchtableTaburetB(15.5, 239.833));
@@ -3676,7 +3676,7 @@ export function createMainMap(world: World): ServerMap {
 	tentTriangle(185, 3.625, 'green', 'down', add);
 	tentTriangle(181.5, 10, 'blue', 'up', add);
 	tentTriangle(191, 5.25, 'brown', 'down', add);
-	add(entities.benchtableTable(161, 11));
+	add(entities.benchtableTable(161.0625, 11));
 	add(entities.benchtableBench(161, 8.5));
 	add(entities.benchtableBenchRuined2(161, 11.5));
 	add(entities.bowl2Tall(162.063, 11));
@@ -3685,7 +3685,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.bottle1Tall3(160.281, 11.333));
 	add(entities.soup1Tall2(161.781, 11.042));
 	add(entities.drinkpink1Tall(161.406, 11.208));
-	add(entities.benchtableTaburet(158.906, 10.292));
+	add(entities.benchtableTaburet(158.96875, 10.292));
 	add(entities.shelterStellar(146.219, 9));
 	add(entities.shelterCans2B(146.219, 9));
 	add(entities.shelterCans4A(146.219, 9));
