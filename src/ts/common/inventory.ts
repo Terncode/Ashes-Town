@@ -682,6 +682,7 @@ export const invChicken3 = describeInventoryItem('chicken3', { default: 'Chicken
 });
 export const invPotato = describeInventoryItem('potato', { default: 'Potato', ru: 'Картофель'}, {
 	holdableType: [entities.potato.type],
+	description: { default: localeConsumeable, ru: localeConsumeableRU },
 	invAction: InvAction.Hold,
 	maxQuantity: 16,
 	icon: {
@@ -690,6 +691,7 @@ export const invPotato = describeInventoryItem('potato', { default: 'Potato', ru
 });
 export const invRadish = describeInventoryItem('radish', { default: 'Radish', ru: 'Редис'}, {
 	holdableType: [entities.radish.type],
+	description: { default: localeConsumeable, ru: localeConsumeableRU },
 	invAction: InvAction.Hold,
 	maxQuantity: 16,
 	icon: {
@@ -698,6 +700,7 @@ export const invRadish = describeInventoryItem('radish', { default: 'Radish', ru
 });
 export const invPumpkinSlice = describeInventoryItem('pumpkinslice', { default: 'Pumpkin', ru: 'Тыква'}, {
 	holdableType: [entities.pumpkinSlice.type],
+	description: { default: localeConsumeable, ru: localeConsumeableRU },
 	invAction: InvAction.Hold,
 	maxQuantity: 16,
 	icon: {
