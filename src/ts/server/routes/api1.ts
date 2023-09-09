@@ -11,7 +11,7 @@ import { createReporter, createFromRequest } from '../reporter';
 import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { lUnauthorizedApp } from '../localization/langMisc';
-import { isAdmin, isMod } from '../../common/accountUtils';
+import { isMod } from '../../common/accountUtils';
 import { cipherPonyObjects } from '../../common/entityUtils';
 import { getMapCacheInfos, getMapInfos } from '../serverMap';
 
@@ -132,7 +132,7 @@ export default function (server: ServerConfig, settings: Settings) {
 		const entitiesMapper = createEntityMapper();
 		app.post('/editor', offline(settings), (req, res) => {
 			const account = req.user as IAccount | undefined;
-			if (account && isAdmin(account)) {
+			if (account && isMod(account)) {
 				handleJSON(server, req, res, entitiesMapper);
 			} else {
 				createFromRequest(server, req).warn('Unauthorized editor fetch', req.originalUrl);
@@ -143,7 +143,7 @@ export default function (server: ServerConfig, settings: Settings) {
 
 		app.post('/world-maps', offline(settings), (req, res) => {
 			const account = req.user as IAccount | undefined;
-			if (account && isAdmin(account)) {
+			if (account && isMod(account)) {
 				handleJSON(server, req, res, getMapInfos());
 			} else {
 				createFromRequest(server, req).warn('Unauthorized world map fetch', req.originalUrl);
