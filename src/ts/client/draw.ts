@@ -29,7 +29,6 @@ import { disableImageSmoothing } from '../common/canvasUtils';
 import { drawCanvas } from '../graphics/contextSpriteBatch';
 import { paletteSpriteSheet } from '../generated/sprites';
 import { mockPaletteManager } from '../common/ponyInfo';
-import { sample } from 'lodash';
 
 const SELECTED_ENTITY_BOUNDS = withAlphaFloat(ORANGE, 0.5);
 
