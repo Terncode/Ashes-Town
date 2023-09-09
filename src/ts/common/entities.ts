@@ -1143,9 +1143,9 @@ const toolboxParts = [
 	mixPickable(31, 60),
 ];
 
-export const toolboxEmpty = doodad(n('toolbox-empty'), sprites.toolbox_empty, 16, 22, 0,
+export const toolboxEmpty = doodad(n('toolbox-empty'), sprites.toolbox_empty, 11, 22, 0,
 	...toolboxParts);
-export const toolboxFull = doodad(n('toolbox-full'), sprites.toolbox_full, 16, 22, 0,
+export const toolboxFull = doodad(n('toolbox-full'), sprites.toolbox_full, 11, 22, 0,
 	...toolboxParts,
 	base => base.interactRange = 20,
 	mixInteractAction(InteractAction.Toolbox),
@@ -1746,12 +1746,12 @@ export const powergenerator1 = doodad(n('powergenerator1'), sprites.misc5_powerg
 
 export const wallMap = doodad(n('wall-map'), sprites.wall_map, 20, 51, 0, mixLightSprite(sprites.light_map, WHITE, 15, 44), mixFlags(EntityFlags.StaticY));
 
-export const crate1A = doodad(n('crate-1a'), sprites.crate_1, 16, 45, 0, mixColliderRect(-15, -20, 30, 20), mixFlags(EntityFlags.Interactive), base => base.interactRange = 5);
-export const crate1B = doodad(n('crate-1b'), sprites.crate_1, 16, 45, 1, mixColliderRect(-15, -20, 30, 20));
-export const crate1ATall = doodad(n('crate-1a-tall'), sprites.crate_1, 16, 45 + 35, 0, mixColliderRect(-15, -20 - 25, 30, 20));
+export const crate1A = doodad(n('crate-1a'), sprites.crate_1, 16, 45, 0, mixColliderRect(-15, -20, 30, 24), mixFlags(EntityFlags.Interactive), base => base.interactRange = 5);
+export const crate1B = doodad(n('crate-1b'), sprites.crate_1, 16, 45, 1, mixColliderRect(-15, -20, 30, 24));
+export const crate1ATall = doodad(n('crate-1a-tall'), sprites.crate_1, 16, 45 + 35, 0, mixColliderRect(-15, -20 - 25, 30, 24));
 export const crate1ATall2 = doodad(n('crate-1a-tall2'), sprites.crate_1, 16, 75, 0, mixOrder(1));
 export const crate1ATall3 = doodad(n('crate-1a-tall3'), sprites.crate_1, 16, 68, 0, mixOrder(1));
-export const crate1BTall = doodad(n('crate-1b-tall'), sprites.crate_1, 16, 45 + 35, 1, mixColliderRect(-15, -20 - 25, 30, 20));
+export const crate1BTall = doodad(n('crate-1b-tall'), sprites.crate_1, 16, 45 + 35, 1, mixColliderRect(-15, -20 - 25, 30, 24));
 export const crate1BTall2 = doodad(n('crate-1b-tall2'), sprites.crate_1, 16, 75, 1, mixOrder(1));
 export const crate1BTall3 = doodad(n('crate-1b-tall3'), sprites.crate_1, 16, 68, 1, mixOrder(1));
 export const crate2A = doodad(n('crate-2a'), sprites.crate_2, 15, 23, 0, mixColliderRect(-14, -14, 29, 14));
@@ -2604,7 +2604,7 @@ export const bowllemonade1 = collectable(n('bowllemonade1'), sprites.drinksBowls
 
 export const bowlBlue = doodad(n('bowlBlue'), sprites.food_empty, 0, 0, 0);
 export const bowlGrey = doodad(n('bowlGrey'), sprites.food_empty, 0, 0, 1);
-export const bowlBlueStack = doodad(n('bowlBlueStack'), sprites.food_emptyStack, 0, 11, 0, mixOrder(1));
+export const bowlBlueStack = doodad(n('bowlBlueStack'), sprites.food_emptyStack, 0, 11, 0, mixColliderRounded(-4, -4, 28, 18, 7, false), mixOrder(1));
 export const bowlBlueStackCropped = doodad(n('bowlBlueStackCropped'), sprites.food_emptyStackCropped, 0, 22, 0, mixOrder(1));
 export const bowlBlueStackCropped2 = doodad(n('bowlBlueStackCropped2'), sprites.food_emptyStackCropped, 0, 41, 0, mixOrder(1));
 export const bowlGreyTall = doodad(n('bowlGreyTall'), sprites.food_empty, 0, 5, 1);
