@@ -8730,6 +8730,10 @@ export const roadLaneV1 = doodad(n('roadLaneV1'), sprites.road_laneV1, 0, -6, 0)
 export const roadLaneV2 = doodad(n('roadLaneV2'), sprites.road_laneV2, 0, -6, 0);
 export const roadLaneV3 = doodad(n('roadLaneV3'), sprites.road_laneV3, 0, -6, 0);
 export const roadLaneV4 = doodad(n('roadLaneV4'), sprites.road_laneV4, 0, -6, 0);
+export const roadLaneH1 = doodad(n('roadLaneH1'), sprites.road_laneH1, 0, -6, 0);
+export const roadLaneH2 = doodad(n('roadLaneH2'), sprites.road_laneH2, 0, -6, 0);
+export const roadLaneH3 = doodad(n('roadLaneH3'), sprites.road_laneH3, 0, -6, 0);
+export const roadLaneH4 = doodad(n('roadLaneH4'), sprites.road_laneH4, 0, -6, 0);
 
 
 
