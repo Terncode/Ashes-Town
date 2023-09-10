@@ -473,6 +473,19 @@ const setProd = cb => {
 	cb();
 };
 
+const patchWebWorkerTask = cb => {
+	const t = './build/sw.min.js';
+	if (fs.existsSync(t)) {
+		fs.renameSync(t, t.replace('.min', ''));
+	}
+
+	const a = './build/sw.min.js.map';
+	if (fs.existsSync(a)) {
+		fs.unlinkSync(a);
+	}
+	cb();
+};
+
 const empty = cb => cb();
 const tsTools = gulp.series(npmScript('ts-tools'));
 const spritesTask = argv.sprites ? buildSprites : empty;
@@ -489,4 +502,5 @@ export const dev = devTask;
 export const sprites = buildSpritesTask;
 //export const test = watchTestsTask;
 export const changelog = changelogTask;
+export const patchWebWorker = patchWebWorkerTask; 
 export default devTask;

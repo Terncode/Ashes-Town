@@ -11,7 +11,7 @@
     "dev": "gulp dev",
     "dev-m": "gulp dev --max_old_space_size=8192",
     "dev-sprites": "gulp dev --sprites",
-    "sw-generate": "workbox generateSW workbox-config.js",
+    "sw-generate": "workbox generateSW workbox-config.js && gulp patchWebWorker",
     "sw": "npm run sw-generate",
     "ts": "tsc --rootDir src/ts --outDir src/scripts --pretty",
     "ts-tools": "tsc --rootDir src/ts --outDir src/scripts --pretty -p tsconfig.tools.json",
