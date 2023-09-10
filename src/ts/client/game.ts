@@ -1579,7 +1579,7 @@ export class PonyTownGame implements Game {
 				const scale = this.getPixelScale();
 				const x = this.input.pointerX / scale + 7;
 				const y = this.input.pointerY / scale;
-				const height = getMapHeightAt(this[symGameMap], this.hover.x, this.hover.y, this.time, true);
+				const height = getMapHeightAt(this[symGameMap], this.hover.x, this.hover.y, this.time);
 				const xx = toWorldX(x + this.camera.current.x);
 				const yy = toWorldY(y + this.camera.current.y);
 				drawText(paletteBatch, `X: ${(xx).toFixed(2)}`, fontSmallPal, BLACK, x, y);

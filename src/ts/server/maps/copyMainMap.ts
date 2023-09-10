@@ -843,7 +843,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.cruxi1(49.28125, 13));
 
 		add(entities.halloweenGhoul(58, 14.125));
-		add(entities.halloweenGhoulFlipped(58, 14.125));
+		add(entities.halloweenGhoul(58, 14.125, { flipped: true }));
 
 		add(entities.halloweenWindow(60, 7));
 		add(entities.window8broken(60, 7));
