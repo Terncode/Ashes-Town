@@ -1129,20 +1129,20 @@ export function createMainMap(world: World): ServerMap {
 		const index1 = code & 0b11;
 		const index2 = (code >> 2) & 0b11;
 		const index3 = (code >> 4) & 0b11;
-		index1 && index1 !== 3 && add(cliffDecalsList[index1 - 1](x, y + 1)); // no decal 2 here
-		index2 && add(cliffDecalsList[index2 - 1](x, y + 2));
-		index3 && add(cliffDecalsList[index3 - 1](x, y + 3));
+		index1 && index1 !== 3 && add(cliffDecalsList[index1 - 1](x, y)); // no decal 2 here
+		index2 && add(cliffDecalsList[index2 - 1](x, y + 1));
+		index3 && add(cliffDecalsList[index3 - 1](x, y + 2));
 	}
 
 	function cliffDecalsL(x: number, y: number) {
 		const code = (Math.random() * 1000) % 2;
-		(code & 0b01) && add(entities.cliffDecalL(x, y + 1));
-		(code & 0b10) && add(entities.cliffDecalL(x, y + 2));
+		(code & 0b01) && add(entities.cliffDecalL(x, y));
+		(code & 0b10) && add(entities.cliffDecalL(x, y + 1));
 	}
 	function cliffDecalsR(x: number, y: number) {
 		const code = (Math.random() * 1000) % 2;
-		(code & 0b01) && add(entities.cliffDecalR(x, y + 1));
-		(code & 0b10) && add(entities.cliffDecalR(x, y + 2));
+		(code & 0b01) && add(entities.cliffDecalR(x, y));
+		(code & 0b10) && add(entities.cliffDecalR(x, y + 1));
 	}
 
 	function cliffWall1(x: number, y: number) {
@@ -5401,7 +5401,7 @@ export function createMainMap(world: World): ServerMap {
 		addEntities(entities.tree7(69.594, 24.5, 0));
 		addEntities(entities.tree7(75.25, 6.292, 0));
 		addEntities(entities.tree7(86.906, 0.708, 0));
-		addEntities(entities.tree7(89.469, 2.667, 0));
+		addEntities(entities.tree7(88, 3.125, 0));
 		addEntities(entities.tree7(73.375, 1.125, 0));
 		addEntities(entities.tree7(76.688, 17.125, 0));
 		addEntities(entities.tree7(88.719, 9.417, 0));
@@ -5412,7 +5412,7 @@ export function createMainMap(world: World): ServerMap {
 		addEntities(entities.tree7(120.781, 8.625, 0));
 		addEntities(entities.tree7(124.656, 17.75, 0));
 		addEntities(entities.tree7(109.938, 17.583, 0));
-		addEntities(entities.tree7(135.219, 20.667, 0));
+		addEntities(entities.tree7(134.65625, 19.875, 0));
 		addEntities(entities.tree7(142.344, 4.083, 0));
 		addEntities(entities.tree7(146.125, 3.042, 0));
 		addEntities(entities.tree7(159.313, 13.583, 0));
@@ -6285,7 +6285,7 @@ export function createMainMap(world: World): ServerMap {
 		addEntities(entities.pine4(178.719, 24.167, 0));
 		addEntities(entities.pine4(161.469, 18.083, 0));
 		addEntities(entities.pine4(147.094, 17.583, 0));
-		addEntities(entities.pine4(134.688, 26.417, 0));
+		addEntities(entities.pine4(138.75, 25.5, 0));
 		addEntities(entities.pine4(137.281, 15.25, 0));
 		addEntities(entities.pine4(125.688, 25.375, 0));
 		addEntities(entities.pine4(121.906, 17.458, 0));
@@ -8418,6 +8418,14 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.largeLeafedBush3(265.25, 125.833));
 	add(entities.largeLeafedBush3(267.625, 143.042));
 
+	//!ladders
+	add(entities.ladderInteractible(135.25, 24.55)).trigger = (_, client) => teleportTo(client, 135.625, 21.3125); //down
+	add(entities.woodenladderCliff(135.25, 22));
+	add(entities.ladderInteractible(135.25, 21.67)).trigger = (_, client) => teleportTo(client, 135.625, 26); //up
+
+	add(entities.ladderInteractible(89.5, 6.55)).trigger = (_, client) => teleportTo(client, 89.84375, 3.375); //down
+	add(entities.woodenladderCliff(89.5, 4));
+	add(entities.ladderInteractible(89.5, 3.67)).trigger = (_, client) => teleportTo(client, 89.84375, 7.875); //up
 
 
 	// !random

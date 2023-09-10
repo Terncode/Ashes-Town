@@ -3519,11 +3519,11 @@ export const cliffSideRight2 = cliffDecal(
 export const cliffSideRight3 = cliffDecal(
 	n('cliff-bot-trim-right'), sprites.cliffs_grass_bot_trim_right, 16, 0, cliffColliderTrimLeftBot);
 
-export const cliffDecal1 = cliffDecal(n('cliff-decal-1'), sprites.cliffs_grass_decal_1, 14, 1, mixOrder(2));
-export const cliffDecal2 = cliffDecal(n('cliff-decal-2'), sprites.cliffs_grass_decal_2, 14, 1, mixOrder(2));
-export const cliffDecal3 = cliffDecal(n('cliff-decal-3'), sprites.cliffs_grass_decal_3, 16, -2, mixOrder(2));
-export const cliffDecalL = cliffDecal(n('cliff-decal-l'), sprites.cliffs_grass_decal_l, 15, 1, mixOrder(2));
-export const cliffDecalR = cliffDecal(n('cliff-decal-r'), sprites.cliffs_grass_decal_r, 16, 1, mixOrder(2));
+export const cliffDecal1 = cliffDecal(n('cliff-decal-1'), sprites.cliffs_grass_decal_1, 14, 1 - 24, mixOrder(2));
+export const cliffDecal2 = cliffDecal(n('cliff-decal-2'), sprites.cliffs_grass_decal_2, 14, 1 - 24, mixOrder(2));
+export const cliffDecal3 = cliffDecal(n('cliff-decal-3'), sprites.cliffs_grass_decal_3, 16, -2 - 24, mixOrder(2));
+export const cliffDecalL = cliffDecal(n('cliff-decal-l'), sprites.cliffs_grass_decal_l, 15, 1 - 24, mixOrder(2));
+export const cliffDecalR = cliffDecal(n('cliff-decal-r'), sprites.cliffs_grass_decal_r, 16, 1 - 24, mixOrder(2));
 
 // cave
 
@@ -5735,6 +5735,7 @@ export const tower2roofShadowless = registerMix(n('tower2roofShadowless'), mixDr
 export const tower3floor = doodad(n('tower3floor'), sprites.watchtower_tower3floor, 39, 42, 0);
 export const tower4overlay = doodad(n('tower4overlay'), sprites.watchtower_tower4overlay, 45, 59, 0);
 export const towerladder = doodad(n('towerladder'), sprites.watchtower_ladder, 0, 119, 0);
+export const woodenladderCliff = doodad(n('woodenladderCliff'), sprites.watchtower_ladderShort, 0, 0, 0, mixOrder(3));
 export const towerladder2 = doodad(n('towerladder2'), sprites.watchtower_ladder2, 5, 107, 0);
 
 export const towerbarber = doodad(n('towerbarber'), sprites.watchtower_barber, 0, 119, 0);
