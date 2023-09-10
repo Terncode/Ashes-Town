@@ -3685,14 +3685,14 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.bottle1Tall3(160.281, 11.333));
 	add(entities.soup1Tall2(161.781, 11.042));
 	add(entities.drinkpink1Tall(161.406, 11.208));
-	add(entities.benchtableTaburet(158.96875, 10.292));
+	add(entities.benchtableTaburet(158.59375, 10.292));
 	add(entities.shelterStellar(146.219, 9));
 	add(entities.shelterCans2B(146.219, 9));
 	add(entities.shelterCans4A(146.219, 9));
 	add(entities.cartWheel(146.406, 9.167));
 	add(entities.shelterCans3A(146.219, 9));
 	add(entities.shelterSofaFront(159.719, 3.083));
-	add(entities.tvSmallBackTall(160.719, 6.167));
+	add(entities.tvSmallBackTall2(160.719, 5.708));
 	add(entities.powergenerator1(144.844, 9.042));
 	add(entities.lanternOnTable(145.063, 9.125));
 	add(entities.sewersBed3(144.063, 9.375));

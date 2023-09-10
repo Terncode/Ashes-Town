@@ -262,6 +262,9 @@ export const triggerLadder = registerMix(n('trigger-ladder'),
 export const triggerHouseDoor = registerMix(n('trigger-house-door'),
 	mixTrigger(-32, -6, 64, 12, false));
 
+export const triggerHouseDoorTall = registerMix(n('triggerHouseDoorTall'),
+	mixTrigger(-32, -6, 64, 12, true));
+
 export const triggerBoat = registerMix(n('trigger-boat'),
 	mixTrigger(-50, -12, 100, 24, false));
 
@@ -4415,12 +4418,13 @@ export const workbench = doodad(n('workbench'), sprites.workbench_workbench, 29,
 export const workbenchStable = doodad(n('workbenchStable'), sprites.workbench_workbench, 29, 66, 1, mixColliderRect(-37, -30, 75, 30));
 
 //electronics
-
+const tvSmallBackCollider =  mixColliderRounded(-15, -15, 30, 18, 0, false);
 export const tvBig = doodad(n('big-tv'), sprites.tv_1, 26, 38, 0, mixColliderRounded(-26, 0, 52, 0, 0, false));
-export const tvSmall = doodad(n('small-tv'), sprites.tv_2, 15, 32, 0, mixColliderRounded(-15, -15, 30, 18, 0, false));
-export const tvSmallBack = doodad(n('small-tvBack'), sprites.tv_3, 15, 32, 0, mixColliderRounded(-15, -15, 30, 18, 0, false));
+export const tvSmall = doodad(n('small-tv'), sprites.tv_2, 15, 32, 0, tvSmallBackCollider);
+export const tvSmallBack = doodad(n('small-tvBack'), sprites.tv_3, 15, 32, 0, tvSmallBackCollider);
 export const tvSmallBackNoCollider = doodad(n('small-tvBack-NoCollider'), sprites.tv_3, 15, 32, 0);
-export const tvSmallBackTall = doodad(n('small-tvBackTall'), sprites.tv_3, 15, 55, 0);
+export const tvSmallBackTall = doodad(n('small-tvBackTall'), sprites.tv_3, 15, 55, 0, tvSmallBackCollider);
+export const tvSmallBackTall2 = doodad(n('small-tvBackTall2'), sprites.tv_3, 15, 44, 0, tvSmallBackCollider);
 const monitorCollider = mixColliderRect(-10, -13, 20, 16);
 export const monitorForward = doodad(n('monitor-forward'), sprites.monitor_1, 10, 25, 0, monitorCollider);
 export const monitorLeft = doodad(n('monitor-left'), sprites.monitor_2, 10, 26, 0, monitorCollider);
@@ -8484,12 +8488,12 @@ export const buildingDockBoat1Under = doodad(n('buildingDockBoat1Under'), sprite
 export const buildingDockBoat1Rust = doodad(n('buildingDockBoat1Rust'), sprites.building_dock_boats_rust, 44, 69, 0, mixFlags(EntityFlags.StaticY), mixOrder(1));
 export const buildingDockBoatWave1 = registerMix(n('buildingDockBoatWave1'), mixAnimation(sprites.building_dock_boats_wave, WATER_FPS, 51, 0, { useGameTime: true }), mixFlags(EntityFlags.StaticY));
 
-export const tileDock1 = doodad(n('tileDock1'), sprites.building_dock2_tile1, 0, -12, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-8, -4, 48, 24, false, true));
-export const tileDock2 = doodad(n('tileDock2'), sprites.building_dock2_tile2, 0, -12, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-8, -4, 48, 24, false, true));
-export const tileDock3 = doodad(n('tileDock3'), sprites.building_dock2_tile3, 0, -12, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-8, -4, 48, 24, false, true));
-export const tileDock4 = doodad(n('tileDock4'), sprites.building_dock2_tile4, 0, -12, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-8, -4, 48, 24, false, true));
-export const tileDock5 = doodad(n('tileDock5'), sprites.building_dock2_tile5, 0, -12, 0, mixFlags(EntityFlags.StaticY));
-export const tileDock6 = doodad(n('tileDock6'), sprites.building_dock2_tile6, 0, -12, 0, mixFlags(EntityFlags.StaticY));
+export const tileDock1 = doodad(n('tileDock1'), sprites.building_dock2_tile1, 0, -12, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater), mixColliderRect(-8, -4, 48, 24, false, true));
+export const tileDock2 = doodad(n('tileDock2'), sprites.building_dock2_tile2, 0, -12, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater), mixColliderRect(-8, -4, 48, 24, false, true));
+export const tileDock3 = doodad(n('tileDock3'), sprites.building_dock2_tile3, 0, -12, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater), mixColliderRect(-8, -4, 48, 24, false, true));
+export const tileDock4 = doodad(n('tileDock4'), sprites.building_dock2_tile4, 0, -12, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater), mixColliderRect(-8, -4, 48, 24, false, true));
+export const tileDock5 = doodad(n('tileDock5'), sprites.building_dock2_tile5, 0, -12, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater));
+export const tileDock6 = doodad(n('tileDock6'), sprites.building_dock2_tile6, 0, -12, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater));
 
 export const buldingColtscouts = doodad(n('buldingColtscouts'), sprites.building_coltscouts_house, 76, 169, 0);
 //export const saloonDrinksShelf = doodad(n('saloonDrinksShelf'), sprites.saloonshelf, 83, 83, 0, mixColliderRect(-96, -14, 190, 17, true));
