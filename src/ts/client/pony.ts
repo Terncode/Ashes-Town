@@ -875,13 +875,12 @@ const wingsOpenTypeOverrides: { [key: number]: number[] } = {
 	4: [0, 6, 7, 8, 9], // bug
 };
 
-function updateWingOverride(state: PonyState, pony: Pony, flying: boolean, paletteInfo: PalettePonyInfo | undefined	, delta: number) {
+function updateWingOverride(state: PonyState, pony: Pony, flying: boolean, paletteInfo: PalettePonyInfo | undefined, delta: number) {
 	if (paletteInfo && (paletteInfo.wings?.type || paletteInfo?.wingRight)) {
 		const wingLeftPattern = wingsOpenTypeOverrides[paletteInfo.wings?.type || 0] || wingOpenDefaultPattern;
 		const wingRightPattern = wingsOpenTypeOverrides[paletteInfo.wingRight?.type || 0] || wingOpenDefaultPattern;
-
 		const shouldAnimate = (pony.state & EntityState.OpenedWings) !== 0 && !flying;
-		if (shouldAnimate || state.wingFrameOverride) {
+		if (shouldAnimate || state.wingFrameOverride || state.wingFrameRightOverride) {
 			pony.wingOverrideTime += delta;
 			if (pony.wingOverrideTime > 0.1) {
 				pony.wingOverrideTime = 0;
@@ -893,7 +892,6 @@ function updateWingOverride(state: PonyState, pony: Pony, flying: boolean, palet
 				const indexRight = wingRightPattern.indexOf(state.wingFrameRightOverride);
 				const actualFrameRight = clamp(indexRight + frameInt, 0, wingRightPattern.length - 1);
 				state.wingFrameRightOverride = wingRightPattern[actualFrameRight];
-
 			}
 		}
 	}
