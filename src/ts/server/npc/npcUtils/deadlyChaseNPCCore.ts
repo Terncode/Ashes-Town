@@ -478,7 +478,7 @@ export class DeadlyChaseNPCCore implements AI {
 					this.stuckCounter = 0;
 				}
 				if (this.stuckCounter > this.UNSTUCK_AT) {
-					fixPosition(this.entity, this.serverMap, waypoint.x, waypoint.y, false); // 🤫 waypoint skip
+					fixPosition(this.entity, this.serverMap, waypoint.x, waypoint.y, false, false); // 🤫 waypoint skip
 					this.stuckCounter = 0;
 				}
 			}
@@ -502,7 +502,7 @@ export class DeadlyChaseNPCCore implements AI {
 					shuffle(points);
 					for (const { x, y } of points) {
 						if (!isEntityColliding(x, y, this.serverMap, false)){
-							fixPosition(this.entity, this.serverMap, x, y, false);
+							fixPosition(this.entity, this.serverMap, x, y, false, false);
 							this.stuckCounter = 0;
 							return;
 						}

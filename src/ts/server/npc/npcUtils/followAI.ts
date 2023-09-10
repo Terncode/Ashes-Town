@@ -96,7 +96,7 @@ export function createFollowNpc(x: number, y: number, name: string, info: string
 					stuckCounter = 0;
 				}
 				if (stuckCounter > UNSTUCK) {
-					fixPosition(entity, serverMap, waypoint.x, waypoint.y, false); // 🤫
+					fixPosition(entity, serverMap, waypoint.x, waypoint.y, false, false); // 🤫
 					stuckCounter = 0;
 				}
 			}
@@ -119,12 +119,12 @@ export function createFollowNpc(x: number, y: number, name: string, info: string
 				shuffle(points);
 				for (const {x , y} of points) {
 					if (!isEntityColliding(x,y,serverMap, false)){
-						fixPosition(entity, serverMap, x, y, false);
+						fixPosition(entity, serverMap, x, y, false, false);
 						stuckCounter = 0;
 						return;
 					}
 				}
-				fixPosition(entity, serverMap, x, y, false);
+				fixPosition(entity, serverMap, x, y, false, false);
 			}
 
 		}

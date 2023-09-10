@@ -1045,7 +1045,7 @@ export class ServerActions implements IServerActions, SocketServer {
 		}
 
 		if (this.client.frozen) {
-			return fixPosition(this.client.pony, this.map, this.client.pony.x, this.client.pony.y, false);
+			return fixPosition(this.client.pony, this.map, this.client.pony.x, this.client.pony.y, false, true);
 		}
 
 		this.moveFunc(this.client, Date.now(), a, b, c, d, e, this.getSettings());

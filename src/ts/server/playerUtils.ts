@@ -1762,9 +1762,11 @@ export function meleeAttack(client: IClient, weapon: WeaponDescriptionMelee, wor
 
 
 export function teleportTo(client: IClient, x: number, y: number) {
-	fixPosition(client.pony, client.map, x, y, true);
+	fixPosition(client.pony, client.map, x, y, true, true);
 	client.safeX = client.pony.x;
 	client.safeY = client.pony.y;
+	client.pony.vx = 0;
+	client.pony.vx = 0;
 	client.lastTime = 0;
 }
 

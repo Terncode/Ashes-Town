@@ -6,7 +6,7 @@ import { distance, clamp, randomPoint, includes, fromNow, attachDebugMethod, isN
 import { HOUR_LENGTH, DAY_LENGTH } from '../common/timeUtils';
 import {
 	AFK_TIMEOUT, MAP_DISCARD_TIMEOUT, JOINS_PER_UPDATE, REMOVE_INTERVAL, REMOVE_TIMEOUT,
-	MAP_SWITCHES_PER_UPDATE, MINUTE, SERVER_FPS, HOUR, HEALTH_DAMAGE_COOLDOWN, HEALTH_HEAL_TIMER, MAX_HEALTH, HEALTH_HEAL_RANDOM, AFK_DEAD_TIMEOUT, NEXT_WATER_DAMAGE, PONY_IN_WATER_HEIGHT
+	MAP_SWITCHES_PER_UPDATE, MINUTE, SERVER_FPS, HOUR, HEALTH_DAMAGE_COOLDOWN, HEALTH_HEAL_TIMER, MAX_HEALTH, HEALTH_HEAL_RANDOM, AFK_DEAD_TIMEOUT, NEXT_WATER_DAMAGE
 } from '../common/constants';
 import {
 	IClient, ServerEntity, Controller, GetSettings, ServerNotification, SocketStats, ServerMap, MapUsage, MapIdPublic, MapId
@@ -380,7 +380,7 @@ export class World {
 		bindMapUndoRedo(client, map, !!this.server.flags.editor);
 
 		addToRegion(client.pony, getRegionGlobal(map, x, y), map);
-		fixPosition(client.pony, map, x, y, true);
+		fixPosition(client.pony, map, x, y, true, true);
 		this.freezeService.clientConnectOrMapChange(client);
 		client.reporter.systemLog(`Switched map to [${client.map.id}]`);
 	}
@@ -525,7 +525,7 @@ export class World {
 					const tile = getTile(client.map, client.pony.x, client.pony.y);
 					const inWater = tile === TileType.SewerWater || tile === TileType.SwampWater;
 					const inRadioActive = tile === TileType.SwampWater;
-					const inWalkable = getWalkableState(client.pony.x, client.pony.y, client.map, PONY_IN_WATER_HEIGHT);
+					const inWalkable = getWalkableState(client.pony.x, client.pony.y, client.map);
 					if (inWater && !inWalkable && !isFlying(client.pony)) {
 						client.lastWaterDamage = now + NEXT_WATER_DAMAGE;
 						const newHealth = h - 1;

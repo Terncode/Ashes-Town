@@ -30,8 +30,8 @@ export class ClientActionsTemplate implements SocketClient {
 	myEntity(_id: number, _name: string, _info: string, _characterId: string, _crc: number) {	}
 	@Method({ binary: [[Bin.U8], [Bin.U8Array], Bin.U8Array, [Bin.U8Array], BinSayDatas] })
 	update(_unsubscribes: number[], _subscribes: Uint8Array[], _updates: Uint8Array | null, _regions: Uint8Array[], _says: SayData[]) {	}
-	@Method({ binary: [Bin.F32, Bin.F32, Bin.Bool] })
-	fixPosition(_x: number, _y: number, _safe: boolean) {	}
+	@Method({ binary: [Bin.F32, Bin.F32, Bin.Bool, Bin.Bool] })
+	fixPosition(_x: number, _y: number, _safe: boolean, _resetVelocity: boolean) {	}
 	@Method({ binary: [BinEntityId, Bin.U8, Bin.Obj, Bin.Str, Bin.Str] })
 	actionParam(_id: number, _action: Action, _param: any, _string?: string, _banTimer?: string) {}
 	@Method({ binary: [Bin.U8] })

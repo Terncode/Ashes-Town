@@ -346,13 +346,13 @@ export function canBePickedByPlayer(map: ServerMap, entity: ServerEntity) {
 	return !!findPlayerThatCanPickEntity(map, entity);
 }
 
-export function fixPosition(entity: ServerEntity, map: ServerMap, x: number, y: number, safe: boolean) {
+export function fixPosition(entity: ServerEntity, map: ServerMap, x: number, y: number, safe: boolean, resetVelocity: boolean) {
 	entity.x = clamp(x, 0, map.width);
 	entity.y = clamp(y, 0, map.height);
 	updateEntity(entity, false);
 
 	if (entity.client) {
-		entity.client.fixPosition(entity.x, entity.y, safe);
+		entity.client.fixPosition(entity.x, entity.y, safe, resetVelocity);
 		entity.client.fixingPosition = true;
 	}
 }

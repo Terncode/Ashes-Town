@@ -182,7 +182,7 @@ export class ClientActions extends ClientActionsTemplate {
 		}
 	}
 	// @Method({ binary: [Bin.F32, Bin.F32, Bin.Bool] })
-	fixPosition(x: number, y: number, safe: boolean) {
+	fixPosition(x: number, y: number, safe: boolean, resetVelocity: boolean) {
 		if (DEVELOPMENT && !TESTS && !safe) {
 			console.error(`fix position (${x.toFixed(3)}, ${y.toFixed(3)})`);
 		}
@@ -192,6 +192,10 @@ export class ClientActions extends ClientActionsTemplate {
 			const correctCam = Math.max(player.x, x) - Math.min(player.x, x) > toWorldX(this.game.camera.current.w)|| Math.max(player.y, y) - Math.min(player.y, y) > toWorldY(this.game.camera.current.h);
 			player.x = x;
 			player.y = y;
+			if (resetVelocity) {
+				player.vx = 0;
+				player.vy = 0;
+			}
 			savePlayerPosition();
 			if (correctCam) {
 				centerCameraOn(this.game.camera.current, player);

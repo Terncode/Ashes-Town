@@ -63,7 +63,7 @@ export const createMove =
 					}
 
 					DEVELOPMENT && !TESTS && logger.warn(`Fixing position due to collision`);
-					fixPosition(pony, client.map, client.safeX, client.safeY, false);
+					fixPosition(pony, client.map, client.safeX, client.safeY, false, false);
 				} else {
 					pony.x = x;
 					pony.y = y;
@@ -205,7 +205,7 @@ function checkTeleporting(
 			pony.vx = 0;
 			pony.vy = 0;
 			client.reporter.systemLog(`Fixed teleporting (${x} ${y}) -> (${pony.x} ${pony.y})`);
-			fixPosition(client.pony, client.map, pony.x, pony.y, false);
+			fixPosition(client.pony, client.map, pony.x, pony.y, false, false);
 			return true;
 		}
 	}
@@ -218,7 +218,7 @@ function checkTeleporting(
 			pony.vx = 0;
 			pony.vy = 0;
 			client.reporter.systemLog(`Fixed teleporting (too far) (${x} ${y}) -> (${pony.x} ${pony.y})`);
-			fixPosition(client.pony, client.map, pony.x, pony.y, false);
+			fixPosition(client.pony, client.map, pony.x, pony.y, false, false);
 			return true;
 		}
 	}
