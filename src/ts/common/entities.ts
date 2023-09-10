@@ -894,13 +894,6 @@ export const cctv1 = registerMix(n('cctv1'),
 export const cctv2 = registerMix(n('cctv2'),
 	mixAnimation(sprites.cctv2, 1, 0, 60, { lightSprite: sprites.cctv2_light }), mixOrder(3));
 
-export const cctvscreen = registerMix(n('cctvscreen'),
-	mixAnimation(sprites.cctvscreen, 1, 22, 63),
-	mixFlags(EntityFlags.StaticY));
-export const cctvscreenscan = registerMix(n('cctvscreenscan'),
-	mixAnimation(sprites.cctvscreenscanlines, 4, 22, 58),
-	mixFlags(EntityFlags.StaticY));
-
 const cctvMovingFrames = [
 	1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0,
 	0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0,
@@ -1745,8 +1738,6 @@ export const utilityWireShadow3 = registerMix(n('utilityWireShadow3'),
 	mixFlags(EntityFlags.StaticY | EntityFlags.Decal));
 
 export const powergenerator1 = doodad(n('powergenerator1'), sprites.misc5_powergenerator, 17, 28, 0, mixColliderRect(-20, -10, 40, 19));
-
-export const wallMap = doodad(n('wall-map'), sprites.wall_map, 20, 51, 0, mixLightSprite(sprites.light_map, WHITE, 15, 44), mixFlags(EntityFlags.StaticY));
 
 //45
 const crate1Collider = mixColliderRect(-17, -20, 33, 24);
@@ -4426,14 +4417,14 @@ export const tvSmallBackNoCollider = doodad(n('small-tvBack-NoCollider'), sprite
 export const tvSmallBackTall = doodad(n('small-tvBackTall'), sprites.tv_3, 15, 55, 0, tvSmallBackCollider);
 export const tvSmallBackTall2 = doodad(n('small-tvBackTall2'), sprites.tv_3, 15, 44, 0, tvSmallBackCollider);
 const monitorCollider = mixColliderRect(-10, -13, 20, 16);
-export const monitorForward = doodad(n('monitor-forward'), sprites.monitor_1, 10, 25, 0, monitorCollider);
-export const monitorLeft = doodad(n('monitor-left'), sprites.monitor_2, 10, 26, 0, monitorCollider);
-export const monitorBack = doodad(n('monitor-back'), sprites.monitor_3, 10, 25, 0, monitorCollider);
-export const monitorRight = doodad(n('monitor-right'), sprites.monitor_4, 10, 26, 0, monitorCollider);
-export const keyboardMouse = doodad(n('keyboard-mouse'), sprites.keyboard_mouse, 13, 0, 0);
-export const keyboard1 = doodad(n('keyboard1'), sprites.keyboard1, 3, 11, 0);
-export const keyboard2 = doodad(n('keyboard2'), sprites.keyboard2, 3, 11, 0);
-export const router = doodad(n('router'), sprites.router, 6, 14, 0, mixColliderRounded(-6, 0, 13, 0, 0, false));
+export const monitorForward = doodad(n('monitor-forward'), sprites.computer_1, 10, 25, 0, monitorCollider);
+export const monitorLeft = doodad(n('monitor-left'), sprites.computer_2, 10, 26, 0, monitorCollider);
+export const monitorBack = doodad(n('monitor-back'), sprites.computer_3, 10, 25, 0, monitorCollider);
+export const monitorRight = doodad(n('monitor-right'), sprites.computer_4, 10, 26, 0, monitorCollider);
+export const keyboardMouse = doodad(n('keyboard-mouse'), sprites.computer_keyboard_mouse, 13, 0, 0);
+export const keyboard1 = doodad(n('keyboard1'), sprites.computer_keyboard1, 3, 11, 0);
+export const keyboard2 = doodad(n('keyboard2'), sprites.computer_keyboard2, 3, 11, 0);
+export const router = doodad(n('router'), sprites.computer_router, 6, 14, 0, mixColliderRounded(-6, 0, 13, 0, 0, false));
 
 export const terminal1left = doodad(n('terminal1left'), sprites.terminal_left, 11, 17, 0, mixColliderRect(-16, -5, 33, 19));
 export const terminal1leftStable = doodad(n('terminal1leftStable'), sprites.terminal_left, 11, 17, 0);
@@ -6800,7 +6791,7 @@ export const sniperWeaponTall = doodad(n('sniperWeaponTall'), sprites.sniperstan
 export const sniperTaburet = doodad(n('sniperTaburet'), sprites.benchtable_taburet, 0, 177 + 40, 0);
 export const sniperAmmobox = doodad(n('sniperAmmobox'), sprites.misc2_ammobox1, 22, 175 + 40, 0);
 
-export const brick = doodad(n('brick'), sprites.testing6_brick, 8, 11, 0,
+export const brick = doodad(n('brick'), sprites.brick, 8, 11, 0,
 	mixColliderRect(-11, -3, 21, 6));
 
 export const painting2 = doodad(n('painting2'), sprites.painting_fence, 0, 61, 0, mixOrder(1));
