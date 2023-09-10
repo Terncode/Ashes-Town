@@ -671,7 +671,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.toolboxFull(24.875, 32.125));
 	add(entities.ducttapeTall1(24.375, 31.5));
 	add(entities.wrench(25.313, 31.5));
-	add(entities.screwdriverPropFlippedTall(24.563, 32.125));
+	add(entities.screwdriverPropTall(24.75, 32.125, { flipped: true }));
 	add(entities.tablefan2tall(24.969, 31.459));
 	add(entities.powergenerator1(25.844, 31.167));
 
@@ -1672,7 +1672,7 @@ export function createStable2Map(world: World): ServerMap {
 
 	add(entities.bandagesShelfClean2(64.9375, 79.45833333333333));
 	add(entities.ducttapeTall1(65.46875, 74));
-	add(entities.screwdriverPropFlippedTall(65.8125, 79.625));
+	add(entities.screwdriverPropTall(65.8125, 79.625, { flipped: true }));
 	add(entities.terminalBackCropped2(67.75, 79.45833333333333));
 	add(entities.cardboardbox(63.3125, 79.625));
 	add(entities.stableFurnitureCabinetMetal1(68.8125, 73.66666666666667));
@@ -1686,7 +1686,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.clipboardLying3(65.3125, 75.875));
 	add(entities.blowtorchTall2(66.21875, 76.33333333333333));
 	add(entities.gunsmithRifleFlippedTall(67.71875, 76));
-	add(entities.screwdriverPropFlippedTall(66.84375, 76));
+	add(entities.screwdriverPropTall(66.84375, 76, { flipped: true }));
 	add(entities.tablefan2tall(66.4375, 76.04166666666667));
 	add(entities.toolboxFull(69.3125, 74.33333333333333));
 	add(entities.neonStable3(69.625, 76));

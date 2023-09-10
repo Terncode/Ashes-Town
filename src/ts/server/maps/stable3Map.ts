@@ -352,25 +352,25 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.stableWallTopSide(64.75, 22));
 	add(entities.gardenZemlya2(66, 19.458333333333332));
 	add(entities.stableGardenUVlightVertical2(65.96875, 19.375));
-	add(entities.stableGardenPlantPotatoGrownFlip(69.4375, 22.125));
-	add(entities.stableGardenPlantPotatoGrownFlip(71.59375, 21.291666666666668));
+	add(entities.stableGardenPlantPotatoGrown(69.4375, 22.125, {flipped: true}));
+	add(entities.stableGardenPlantPotatoGrown(71.59375, 21.291666666666668, {flipped: true}));
 	add(entities.stableGardenPlantPotatoGrown(70.8125, 22.041666666666668));
-	add(entities.stableGardenPlantPotato1Flip(70.125, 22.166666666666668));
+	add(entities.stableGardenPlantPotato1(70.125, 22.166666666666668, {flipped: true}));
 	// Added: 90 / 1799
 	add(entities.stableGardenPlantPotato1(70.84375, 21.125));
 	add(entities.stableGardenPlantPotato1(71.4375, 22.291666666666668));
 	add(entities.stableGardenPlantPotatoGrown(70.125, 21.125));
 	add(entities.stableGardenPlantPotato1(69.71875, 21.166666666666668));
 	add(entities.stableGardenPlantRadish1(66.21875, 19.666666666666668));
-	add(entities.stableGardenPlantRadish1Flip(65.75, 20.041666666666668));
-	add(entities.stableGardenPlantRadish2Flip(66.125, 20.375));
+	add(entities.stableGardenPlantRadish1(65.75, 20.041666666666668, {flipped: true}));
+	add(entities.stableGardenPlantRadish2(66.125, 20.375, {flipped: true}));
 	add(entities.stableGardenPlantRadish3(65.8125, 20.666666666666668));
-	add(entities.stableGardenPlantRadish1Flip(66.0625, 21.291666666666668));
+	add(entities.stableGardenPlantRadish1(66.0625, 21.291666666666668, {flipped: true}));
 	add(entities.stableGardenPlantRadish1(65.75, 21.875));
 	// Added: 100 / 1799
 	add(entities.stableGardenPlantRadish2(66.125, 22.041666666666668));
-	add(entities.stableGardenPlantRadish1Flip(65.8125, 23.166666666666668));
-	add(entities.stableGardenPlantRadish1Flip(65.84375, 22.541666666666668));
+	add(entities.stableGardenPlantRadish1(65.8125, 23.166666666666668, {flipped: true}));
+	add(entities.stableGardenPlantRadish1(65.84375, 22.541666666666668, {flipped: true}));
 	add(entities.stableGardenPlantRadish3(66.1875, 23));
 	add(entities.stableGardenPlantRadish2(66.125, 23.791666666666668));
 	add(entities.stableGardenPlantRadish3(66.25, 20.791666666666668));
@@ -573,12 +573,12 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.gardenPochva6(69.6875, 31.541666666666668));
 	add(entities.gardenLeika3(69.625, 31.666666666666668));
 	add(entities.stableGardenPlantPotato1(70.4375, 30.041666666666668));
-	add(entities.stableGardenPlantPotato1Flip(71.8125, 29.25));
+	add(entities.stableGardenPlantPotato1(71.8125, 29.25, {flipped: true}));
 	add(entities.stableGardenPlantPotatoGrown(69.75, 29.25));
 	// Added: 290 / 1799
-	add(entities.stableGardenPlantPotatoGrownFlip(71.4375, 30.333333333333332));
+	add(entities.stableGardenPlantPotatoGrown(71.4375, 30.333333333333332, {flipped: true}));
 	add(entities.stableGardenPlantPotatoGrown(70.875, 29.333333333333332));
-	add(entities.stableGardenPlantPotato1Flip(69.71875, 30.25));
+	add(entities.stableGardenPlantPotato1(69.71875, 30.25, {flipped: true}));
 	add(entities.neonStable3(76.875, 25.25));
 	add(entities.neonStable3Off(76.875, 29.75));
 	add(entities.stableWallTopSide(77, 28));
@@ -600,7 +600,7 @@ export function createStable3Map(world: World): ServerMap {
 	// Added: 310 / 1799
 	add(entities.carrot2b(76.1875, 27.5));
 	add(entities.carrot1b(76.1875, 28.166666666666668));
-	add(entities.stableGardenPlantPotatoGrownFlip(72.4375, 30.125));
+	add(entities.stableGardenPlantPotatoGrown(72.4375, 30.125, {flipped: true}));
 	add(entities.neonStable2(26.09375, 34));
 	add(entities.stableWallHalfSingle(27, 36));
 	add(entities.stableWallTopCorner3(25.75, 36));
@@ -636,7 +636,7 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.stableGardenPlantPumpkinsFlower1(39.0625, 36.833333333333336));
 	add(entities.stableGardenPlantPumpkinsFlower3(39.71875, 39.041666666666664));
 	add(entities.stableGardenPlantPumpkinsFlower4(38.53125, 33.958333333333336));
-	add(entities.stableGardenPlantRadish1Flip(38.625, 33.333333333333336));
+	add(entities.stableGardenPlantRadish1(38.625, 33.333333333333336, {flipped: true}));
 	add(entities.stableGardenPlantPotato1(39.21875, 34.166666666666664));
 	// Added: 350 / 1799
 	add(entities.neonStable2(38.34375, 38));
@@ -685,7 +685,7 @@ export function createStable3Map(world: World): ServerMap {
 	// Added: 390 / 1799
 	add(entities.gardenFlower1B(46.34375, 34.125));
 	add(entities.gardenFlower1C(47.03125, 35.333333333333336));
-	add(entities.stableGardenPlantPotato1Flip(46.53125, 32.833333333333336));
+	add(entities.stableGardenPlantPotato1(46.53125, 32.833333333333336, {flipped: true}));
 	add(entities.stableGardenPlantPumpkinsGrown(46.8125, 38.5));
 	add(entities.stableGardenPlantRadish2(47.84375, 35.708333333333336));
 	add(entities.stableGardenPlantRadish2(45.3125, 35.666666666666664));
@@ -732,7 +732,7 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.stableGardenPlantPotato1(54.75, 36.833333333333336));
 	add(entities.stableGardenPlantPumpkins4(54.53125, 38.583333333333336));
 	add(entities.stableGardenPlantPumpkinsFlower2(55.1875, 35.75));
-	add(entities.stableGardenPlantRadish2Flip(55.78125, 36.291666666666664));
+	add(entities.stableGardenPlantRadish2(55.78125, 36.291666666666664, {flipped: true}));
 	add(entities.stablePillarBase(51.5, 37.5));
 	add(entities.stablePillar(51.5, 39));
 	add(entities.neonStable1(51, 39));
@@ -746,11 +746,11 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.gardenTree2A(55.3125, 38));
 	add(entities.gardenFlower2B(55.46875, 35.958333333333336));
 	add(entities.gardenLemons2A(55.3125, 38));
-	add(entities.stableGardenPlantPumpkins3Flip(48.5, 36.541666666666664));
-	add(entities.stableGardenPlantRadish2Flip(48.5, 37.875));
+	add(entities.stableGardenPlantPumpkins3(48.5, 36.541666666666664, {flipped: true}));
+	add(entities.stableGardenPlantRadish2(48.5, 37.875, {flipped: true}));
 	// Added: 450 / 1799
-	add(entities.stableGardenPlantRadish1Flip(55.78125, 36.291666666666664));
-	add(entities.stableGardenPlantPumpkins3Flip(55.71875, 39.166666666666664));
+	add(entities.stableGardenPlantRadish1(55.78125, 36.291666666666664, {flipped: true}));
+	add(entities.stableGardenPlantPumpkins3(55.71875, 39.166666666666664, {flipped: true}));
 	add(entities.stableBorderVertical(57.84375, 32.5));
 	add(entities.stableBorderVertical(57.84375, 33.5));
 	add(entities.stableBorderVertical(57.84375, 34.5));
@@ -777,7 +777,7 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.stableBorderVertical(62, 33.666666666666664));
 	add(entities.stableBorderVertical(62, 32.666666666666664));
 	add(entities.stableGardenPlantPotatoGrown(62.5625, 32.791666666666664));
-	add(entities.stableGardenPlantRadish2Flip(62.5625, 34.625));
+	add(entities.stableGardenPlantRadish2(62.5625, 34.625, {flipped: true}));
 	add(entities.carrot1(63.5625, 32.75));
 	add(entities.gardenBush1(63.71875, 37.75));
 	add(entities.gardenBush3(63.03125, 34.041666666666664));
@@ -833,7 +833,7 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.water1Tall(68.09375, 35.916666666666664));
 	add(entities.stableSchoolSit(68.3125, 33));
 	add(entities.gardenFlower2C(64.4375, 33));
-	add(entities.stableGardenPlantPumpkins3Flip(64.28125, 39.833333333333336));
+	add(entities.stableGardenPlantPumpkins3(64.28125, 39.833333333333336, {flipped: true}));
 	add(entities.neonStable3Off(76.875, 34));
 	add(entities.stableWallHalf(72, 36));
 	// Added: 530 / 1799
@@ -964,7 +964,7 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.stableGardenPlantPumpkinsGrown(39.53125, 43.791666666666664));
 	add(entities.stableGardenPlantPumpkinsFlower1(38.4375, 46.333333333333336));
 	add(entities.stableGardenPlantRadish3(39.03125, 45.458333333333336));
-	add(entities.stableGardenPlantPotatoGrownFlip(39.375, 41.75));
+	add(entities.stableGardenPlantPotatoGrown(39.375, 41.75, {flipped: true}));
 	add(entities.neonStable2(38.34375, 44));
 	add(entities.gardenBush1(39.96875, 47.291666666666664));
 	add(entities.gardenTree3C(39.0625, 44.916666666666664));
@@ -973,7 +973,7 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.gardenApples3C(39.0625, 44.916666666666664));
 	add(entities.gardenLemons1B(39.09375, 40.333333333333336));
 	add(entities.stableGardenPlantPumpkins1(39.84375, 40.291666666666664));
-	add(entities.stableGardenPlantRadish2Flip(39.53125, 47.875));
+	add(entities.stableGardenPlantRadish2(39.53125, 47.87, {flipped: true}));
 	add(entities.carrot1b(38.53125, 47.916666666666664));
 	add(entities.stableBorderCorner3(40.84375, 47.666666666666664));
 	add(entities.stableBorderVertical(40.84375, 46.666666666666664));
@@ -1022,7 +1022,7 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.stableBorderVertical(48.84375, 41.5));
 	add(entities.stableBorderVertical(48.84375, 42.5));
 	add(entities.gardenFlower1A(48.25, 40.416666666666664));
-	add(entities.stableGardenPlantPotato1Flip(48.40625, 43.125));
+	add(entities.stableGardenPlantPotato1(48.40625, 43.125, {flipped: true}));
 	// Added: 700 / 1799
 	add(entities.stableGardenPlantPumpkins2(48.3125, 41.791666666666664));
 	add(entities.table1metalDouble(38.156, 107.625));
@@ -1053,7 +1053,7 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.gardenFlower1C(56.90625, 41.875));
 	add(entities.gardenFlower1C(56.375, 40.125));
 	add(entities.stableGardenPlantPotatoGrown(57.21875, 43.166666666666664));
-	add(entities.stableGardenPlantRadish1Flip(56.125, 44.041666666666664));
+	add(entities.stableGardenPlantRadish1(56.125, 44.041666666666664, {flipped: true}));
 	add(entities.stableGardenPlantRadish3(57.1875, 41.083333333333336));
 	add(entities.stableGardenPlantSapling(57.28125, 44.375));
 	add(entities.stableBorderCorner4(61.15625, 47.666666666666664));
@@ -1285,7 +1285,7 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.stableBorderHorizontal(43.84375, 48.541666666666664));
 	add(entities.gardenFlower1A(41.75, 49.458333333333336));
 	add(entities.stableGardenPlantRadish3(41, 49.875));
-	add(entities.stableGardenPlantRadish2Flip(43.96875, 49.75));
+	add(entities.stableGardenPlantRadish2(43.96875, 49.75, {flipped: true}));
 	add(entities.gardenBush2(46.6875, 50.666666666666664));
 	add(entities.gardenFlower1A(47.375, 52.416666666666664));
 	add(entities.gardenFlower1A(45.6875, 49.25));
@@ -1337,7 +1337,7 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.stablePipes3(49.0625, 54));
 	// Added: 1000 / 1799
 	add(entities.stableGardenPlantRadish3(48.15625, 51.625));
-	add(entities.stableGardenPlantPotato1Flip(48.125, 49.666666666666664));
+	add(entities.stableGardenPlantPotato1(48.125, 49.666666666666664, {flipped: true}));
 	add(entities.carrot3(48.15625, 54.291666666666664));
 	add(entities.stableWallTopCorner2(55, 55));
 	add(entities.gardenFlower1B(54.59375, 50.958333333333336));
@@ -1354,10 +1354,10 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.stableBorderVertical(54, 50.5));
 	add(entities.stableBorderVertical(54, 51.5));
 	add(entities.stableBorderVertical(54, 52.5));
-	add(entities.stableGardenPlantRadish2Flip(54.8125, 49.583333333333336));
+	add(entities.stableGardenPlantRadish2(54.8125, 49.583333333333336, {flipped: true}));
 	// Added: 1020 / 1799
 	add(entities.stableGardenPlantRadish1(55.40625, 53.375));
-	add(entities.stableGardenPlantPotatoGrownFlip(55.09375, 50.291666666666664));
+	add(entities.stableGardenPlantPotatoGrown(55.09375, 50.291666666666664, {flipped: true}));
 	add(entities.carrot4(54.71875, 53.708333333333336));
 	add(entities.carrot4(54.875, 51.416666666666664));
 	add(entities.trashCan7(55.9375, 54.875));

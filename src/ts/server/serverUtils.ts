@@ -11,7 +11,7 @@ import { hasFlag, cloneDeep, formatISODate, removeItem } from '../common/utils';
 import * as paths from './paths';
 import * as os from 'os';
 import { World } from './world';
-import { deathgripGhost, getEntityType, halloweenGhoul, halloweenGhoulFlipped, devPoleYellow, trigger2x2 } from '../common/entities';
+import { deathgripGhost, getEntityType, halloweenGhoul, devPoleYellow, trigger2x2 } from '../common/entities';
 import { updateAccountState } from './accountUtils';
 
 export function tokenService(socket: Server): TokenService {
@@ -266,7 +266,7 @@ export function spawnGhoul(args: {
 			if (!hasFlag(client.pony.state, EntityState.FacingRight)) {
 				ghoul = add(halloweenGhoul(x + 3, client.pony.y)); // replace this with flipped
 			} else {
-				ghoul = add(halloweenGhoulFlipped(x - 3, client.pony.y));
+				ghoul = add(halloweenGhoul(x - 3, client.pony.y, {flipped: true}));
 			}
 			// it should use ghoul.serverUpdate but function is never called this works.
 			setTimeout(() => {
