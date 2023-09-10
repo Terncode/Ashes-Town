@@ -856,7 +856,7 @@ export function isInWaterAt(map: IMap<Region | undefined>, x: number, y: number,
 }
 
 export function getTileSpeed(entity: Entity, ex: number, ey: number, map: IMap<Region | undefined>) {
-	const inWater = getWalkableState(ex, ey, map, PONY_IN_WATER_HEIGHT) ? false : isInWaterAt(map, ex, ey, PONY_IN_WATER_HEIGHT);
+	const inWater = getWalkableState(ex, ey, map) ? false : isInWaterAt(map, ex, ey, PONY_IN_WATER_HEIGHT);
 	let waterSpeed = 0.5;
 	if (inWater && isSewerTile(getTile(map, entity.x, entity.y))) {
 		waterSpeed = 0.25;
