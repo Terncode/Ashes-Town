@@ -252,33 +252,33 @@ export function createCaveMap(world: World): ServerMap {
 
 	function caveTrimLeft(x: number, y: number, h: number, botTrim = true) {
 		if (botTrim) {
-			add(entities.caveBotTrimLeft(x - 0.5, y));
+			add(entities.caveSideLeft3(x - 0.5, y));
 		} else {
-			add(entities.caveMidTrimLeft(x - 0.5, y));
+			add(entities.caveSideLeft2(x - 0.5, y));
 		}
 
 		for (let i = 0; i < (h - 2); i++) {
-			add(entities.caveMidTrimLeft(x - 0.5, y - 1 - i));
+			add(entities.caveSideLeft2(x - 0.5, y - 1 - i));
 		}
 
 		if (h > 1) {
-			add(entities.caveTopTrimLeft(x - 0.5, y - h + 1));
+			add(entities.caveSideLeft1(x - 0.5, y - h + 1));
 		}
 	}
 
 	function caveTrimRight(x: number, y: number, h: number, botTrim = true) {
 		if (botTrim) {
-			add(entities.caveBotTrimRight(x + 0.5, y));
+			add(entities.caveSideRight3(x + 0.5, y));
 		} else {
-			add(entities.caveMidTrimRight(x + 0.5, y));
+			add(entities.caveSideRight2(x + 0.5, y));
 		}
 
 		for (let i = 0; i < (h - 2); i++) {
-			add(entities.caveMidTrimRight(x + 0.5, y - 1 - i));
+			add(entities.caveSideRight2(x + 0.5, y - 1 - i));
 		}
 
 		if (h > 1) {
-			add(entities.caveTopTrimRight(x + 0.5, y - h + 1));
+			add(entities.caveSideRight1(x + 0.5, y - h + 1));
 		}
 	}
 

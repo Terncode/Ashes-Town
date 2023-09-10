@@ -3442,7 +3442,7 @@ function cliffDecal(name: string, sprite: PaletteRenderable, dx: number, dy: num
 		...other);
 }
 
-export const cliffWallDiag1 = cliff(n('cliff-sw'), sprites.cliffs_grass_sw,
+export const cliffWallDiag1 = cliff(n('cliffWallDiag1'), sprites.cliffs_grass_sw,
 	mixColliders(
 		...taperColliderSW(-16, -3, 32, 25, cliffTall),
 		collider(-16, 22, 35, 24 * 2 + 7, cliffTall),
@@ -3450,7 +3450,7 @@ export const cliffWallDiag1 = cliff(n('cliff-sw'), sprites.cliffs_grass_sw,
 	),
 	mixMinimap(cliffColor, rect(-1, 0, 1, 4)));
 
-export const cliffWallDiag2 = cliff(n('cliff-se'), sprites.cliffs_grass_se,
+export const cliffWallDiag2 = cliff(n('cliffWallDiag2'), sprites.cliffs_grass_se,
 	mixColliders(
 		...taperColliderSE(-16, -3, 32, 25, cliffTall),
 		collider(-19, 22, 35, 24 * 2 + 7, cliffTall),
@@ -3460,23 +3460,23 @@ export const cliffWallDiag2 = cliff(n('cliff-se'), sprites.cliffs_grass_se,
 
 const cliffSCollider = mixColliderRect(-16, -3, 32, 24 * 3 + 8, cliffTall);
 
-export const cliffWall1 = cliff(n('cliff-s1'), sprites.cliffs_grass_s1,
+export const cliffWall1 = cliff(n('cliffWall1'), sprites.cliffs_grass_s1,
 	cliffSCollider,
 	mixMinimap(cliffColor, rect(-1, 0, 1, 3)));
 
-export const cliffWall2 = cliff(n('cliff-s2'), sprites.cliffs_grass_s2,
+export const cliffWall2 = cliff(n('cliffWall2'), sprites.cliffs_grass_s2,
 	cliffSCollider,
 	mixMinimap(cliffColor, rect(-1, 0, 1, 3)));
 
-export const cliffWall3 = cliff(n('cliff-s3'), sprites.cliffs_grass_s3,
+export const cliffWall3 = cliff(n('cliffWall3'), sprites.cliffs_grass_s3,
 	cliffSCollider,
 	mixMinimap(cliffColor, rect(-1, 0, 1, 3)));
 
-export const cliffSb = cliff(n('cliff-sb'), sprites.cliffs_grass_sb,
+export const cliffSb = cliff(n('cliffSb'), sprites.cliffs_grass_sb,
 	cliffSCollider,
 	mixMinimap(cliffColor, rect(-1, 0, 1, 3)));
 
-export const cliffSbEntrance = cliff(n('cliff-sb-entrance'), sprites.cliffs_grass_sb,
+export const cliffSbEntrance = cliff(n('cliffSbEntrance'), sprites.cliffs_grass_sb,
 	mixColliderRect(-16, -3, 32, 24 * 3, cliffTall),
 	mixMinimap(cliffColor, rect(-1, 0, 1, 3)));
 
@@ -3493,31 +3493,31 @@ const cliffColliderTrimRightBot = mixColliders(
 	...taperColliderNE(0, 17, 16, 11, cliffTall),
 );
 
-export const cliffDiag1 = cliff(n('cliff-top-nw'), sprites.cliffs_grass_top_nw, cliffNWColliders, cliffExtra);
-export const cliffHor = cliff(n('cliff-top-n'), sprites.cliffs_grass_top_n, cliffColliderTop, cliffExtra);
-export const cliffDiag2 = cliff(n('cliff-top-ne'), sprites.cliffs_grass_top_ne, cliffNEColliders, cliffExtra);
-export const cliffVer1 = cliffOffset(n('cliff-top-w'), sprites.cliffs_grass_top_w, 16, 0, cliffColliderLeft, cliffExtra);
-export const cliffVer2 = cliff(n('cliff-top-e'), sprites.cliffs_grass_top_e, cliffColliderRight, cliffExtra);
+export const cliffDiag1 = cliff(n('cliffDiag1'), sprites.cliffs_grass_top_nw, cliffNWColliders, cliffExtra);
+export const cliffHor = cliff(n('cliffHor'), sprites.cliffs_grass_top_n, cliffColliderTop, cliffExtra);
+export const cliffDiag2 = cliff(n('cliffDiag2'), sprites.cliffs_grass_top_ne, cliffNEColliders, cliffExtra);
+export const cliffVer1 = cliffOffset(n('cliffVer1'), sprites.cliffs_grass_top_w, 16, 0, cliffColliderLeft, cliffExtra);
+export const cliffVer2 = cliff(n('cliffVer2'), sprites.cliffs_grass_top_e, cliffColliderRight, cliffExtra);
 
 export const cliffSideLeft1 = cliffDecal(
-	n('cliff-top-trim-left'), sprites.cliffs_grass_top_trim_left, 16, 0, cliffColliderTrimRight, mixOrder(1));
+	n('cliffSideLeft1'), sprites.cliffs_grass_top_trim_left, 16, 0, cliffColliderTrimRight, mixOrder(1));
 export const cliffSideLeft2 = cliffDecal(
-	n('cliff-mid-trim-left'), sprites.cliffs_grass_mid_trim_left, 16, 0, cliffColliderTrimRight, mixOrder(1));
+	n('cliffSideLeft2'), sprites.cliffs_grass_mid_trim_left, 16, 0, cliffColliderTrimRight, mixOrder(1));
 export const cliffSideLeft3 = cliffDecal(
-	n('cliff-bot-trim-left'), sprites.cliffs_grass_bot_trim_left, 16, 0, cliffColliderTrimRightBot, mixOrder(1));
+	n('cliffSideLeft3'), sprites.cliffs_grass_bot_trim_left, 16, 0, cliffColliderTrimRightBot, mixOrder(1));
 
 export const cliffSideRight1 = cliffDecal(
-	n('cliff-top-trim-right'), sprites.cliffs_grass_top_trim_right, 16, 0, cliffColliderTrimLeft);
+	n('cliffSideRight1'), sprites.cliffs_grass_top_trim_right, 16, 0, cliffColliderTrimLeft);
 export const cliffSideRight2 = cliffDecal(
-	n('cliff-mid-trim-right'), sprites.cliffs_grass_mid_trim_right, 16, 0, cliffColliderTrimLeft);
+	n('cliffSideRight2'), sprites.cliffs_grass_mid_trim_right, 16, 0, cliffColliderTrimLeft);
 export const cliffSideRight3 = cliffDecal(
-	n('cliff-bot-trim-right'), sprites.cliffs_grass_bot_trim_right, 16, 0, cliffColliderTrimLeftBot);
+	n('cliffSideRight3'), sprites.cliffs_grass_bot_trim_right, 16, 0, cliffColliderTrimLeftBot);
 
-export const cliffDecal1 = cliffDecal(n('cliff-decal-1'), sprites.cliffs_grass_decal_1, 14, 1 - 24, mixOrder(2));
-export const cliffDecal2 = cliffDecal(n('cliff-decal-2'), sprites.cliffs_grass_decal_2, 14, 1 - 24, mixOrder(2));
-export const cliffDecal3 = cliffDecal(n('cliff-decal-3'), sprites.cliffs_grass_decal_3, 16, -2 - 24, mixOrder(2));
-export const cliffDecalL = cliffDecal(n('cliff-decal-l'), sprites.cliffs_grass_decal_l, 15, 1 - 24, mixOrder(2));
-export const cliffDecalR = cliffDecal(n('cliff-decal-r'), sprites.cliffs_grass_decal_r, 16, 1 - 24, mixOrder(2));
+export const cliffDecal1 = cliffDecal(n('cliffDecal1'), sprites.cliffs_grass_decal_1, 14, 1 - 24, mixOrder(2));
+export const cliffDecal2 = cliffDecal(n('cliffDecal2'), sprites.cliffs_grass_decal_2, 14, 1 - 24, mixOrder(2));
+export const cliffDecal3 = cliffDecal(n('cliffDecal3'), sprites.cliffs_grass_decal_3, 16, -2 - 24, mixOrder(2));
+export const cliffDecalL = cliffDecal(n('cliffDecalL'), sprites.cliffs_grass_decal_l, 15, 1 - 24, mixOrder(2));
+export const cliffDecalR = cliffDecal(n('cliffDecalR'), sprites.cliffs_grass_decal_r, 16, 1 - 24, mixOrder(2));
 
 // cave
 
@@ -3526,8 +3526,6 @@ const caveCollider = mixColliderRect(-16, 0, 32, 24, caveTall);
 const caveColliderTop = mixColliderRect(-16, 0, 32, 24, caveTall);
 const caveColliderLeft = mixColliderRect(-18, 0, 24, 24, caveTall);
 const caveColliderRight = mixColliderRect(-16, 0, 34, 24, caveTall);
-const caveColliderTrimLeft = mixColliderRect(-16, 0, 16, 24, caveTall);
-const caveColliderTrimRight = mixColliderRect(0, 0, 16, 24, caveTall);
 
 const caveColor = 0x6a6f73ff;
 const caveExtra = mixMinimap(caveColor, rect(-1, 0, 1, 1));
@@ -3553,14 +3551,14 @@ function caveDecal(name: string, sprite: PaletteRenderable, dx: number, dy: numb
 		...other);
 }
 
-export const caveSW = cave(n('cave-sw'), sprites.cave_walls_sw,
+export const caveSW = cave(n('caveSW'), sprites.cave_walls_sw,
 	mixColliders(
 		collider(-16, -3, 35, 24 * 2 + 7 + 25, caveTall),
 		...taperColliderNE(-16, 22 + 24 * 2 + 7, 32, 24, caveTall),
 	),
 	mixMinimap(caveColor, rect(-1, 0, 1, 4)));
 
-export const caveSE = cave(n('cave-se'), sprites.cave_walls_se,
+export const caveSE = cave(n('caveSE'), sprites.cave_walls_se,
 	mixColliders(
 		collider(-19, -3, 35, 24 * 2 + 7 + 25, caveTall),
 		...taperColliderNW(-16, 22 + 24 * 2 + 7, 32, 24, caveTall),
@@ -3569,97 +3567,98 @@ export const caveSE = cave(n('cave-se'), sprites.cave_walls_se,
 
 const caveSCollider = mixColliderRect(-16, -3, 32, 24 * 3 + 8, caveTall);
 
-export const caveS1 = cave(n('cave-s1'), sprites.cave_walls_s1,
+export const caveS1 = cave(n('caveS1'), sprites.cave_walls_s1,
 	caveSCollider,
 	mixMinimap(caveColor, rect(-1, 0, 1, 3)));
 
-export const caveS2 = cave(n('cave-s2'), sprites.cave_walls_s2,
+export const caveS2 = cave(n('caveS2'), sprites.cave_walls_s2,
 	caveSCollider,
 	mixMinimap(caveColor, rect(-1, 0, 1, 3)));
 
-export const caveS3 = cave(n('cave-s3'), sprites.cave_walls_s3,
+export const caveS3 = cave(n('caveS3'), sprites.cave_walls_s3,
 	caveSCollider,
 	mixMinimap(caveColor, rect(-1, 0, 1, 3)));
 
-export const caveSb = cave(n('cave-sb'), sprites.cave_walls_sb,
+export const caveSb = cave(n('caveSb'), sprites.cave_walls_sb,
 	caveSCollider,
 	mixMinimap(caveColor, rect(-1, 0, 1, 3)));
 
 const caveNWColliders = mixColliders(...triangleColliderNW(0, 0, 21, 24, caveTall));
 const caveNEColliders = mixColliders(...triangleColliderNE(-22, 0, 21, 24, caveTall));
 
-const caveColliderTrimLeftBot = mixColliders(
-	collider(-16, 0, 16, 17, caveTall),
-	...taperColliderNW(-16, 17, 16, 11, caveTall),
-);
+export const caveTopNW = cave(n('caveTopNW'), sprites.cave_walls_top_nw, caveNWColliders, caveExtra);
+export const caveTopN = cave(n('caveTopN'), sprites.cave_walls_top_n, caveColliderTop, caveExtra);
+export const caveTopNE = cave(n('caveTopNE'), sprites.cave_walls_top_ne, caveNEColliders, caveExtra);
+export const caveTopW = caveOffset(n('caveTopW'), sprites.cave_walls_top_w, 16, 0, caveColliderLeft, caveExtra);
+export const caveTopE = cave(n('caveTopE'), sprites.cave_walls_top_e, caveColliderRight, caveExtra);
+export const caveTopSW = cave(n('caveTopSW'), sprites.cave_walls_top_sw, caveCollider, caveExtra);
+export const caveTopSE = cave(n('caveTopSE'), sprites.cave_walls_top_se, caveCollider, caveExtra);
 
-const caveColliderTrimRightBot = mixColliders(
-	collider(0, 0, 16, 17, caveTall),
-	...taperColliderNE(0, 17, 16, 11, caveTall),
-);
+export const caveTopS1 = cave(n('caveTopS1'), sprites.cave_walls_top_s1, caveCollider, caveExtra);
+export const caveTopS2 = cave(n('caveTopS2'), sprites.cave_walls_top_s2, caveCollider, caveExtra);
+export const caveTopS3 = cave(n('caveTopS3'), sprites.cave_walls_top_s3, caveCollider, caveExtra);
+export const caveTopSb = cave(n('caveTopSb'), sprites.cave_walls_top_sb, caveCollider, caveExtra);
 
-export const caveTopNW = cave(n('cave-top-nw'), sprites.cave_walls_top_nw, caveNWColliders, caveExtra);
-export const caveTopN = cave(n('cave-top-n'), sprites.cave_walls_top_n, caveColliderTop, caveExtra);
-export const caveTopNE = cave(n('cave-top-ne'), sprites.cave_walls_top_ne, caveNEColliders, caveExtra);
-export const caveTopW = caveOffset(n('cave-top-w'), sprites.cave_walls_top_w, 16, 0, caveColliderLeft, caveExtra);
-export const caveTopE = cave(n('cave-top-e'), sprites.cave_walls_top_e, caveColliderRight, caveExtra);
-export const caveTopSW = cave(n('cave-top-sw'), sprites.cave_walls_top_sw, caveCollider, caveExtra);
-export const caveTopSE = cave(n('cave-top-se'), sprites.cave_walls_top_se, caveCollider, caveExtra);
+export const caveMidS1 = cave(n('caveMidS1'), sprites.cave_walls_mid_s1, caveCollider, caveExtra);
+export const caveMidS2 = cave(n('caveMidS2'), sprites.cave_walls_mid_s2, caveCollider, caveExtra);
+export const caveMidS3 = cave(n('caveMidS3'), sprites.cave_walls_mid_s3, caveCollider, caveExtra);
+export const caveMidSb = cave(n('caveMidSb'), sprites.cave_walls_mid_sb, caveCollider, caveExtra);
 
-export const caveTopS1 = cave(n('cave-top-s1'), sprites.cave_walls_top_s1, caveCollider, caveExtra);
-export const caveTopS2 = cave(n('cave-top-s2'), sprites.cave_walls_top_s2, caveCollider, caveExtra);
-export const caveTopS3 = cave(n('cave-top-s3'), sprites.cave_walls_top_s3, caveCollider, caveExtra);
-export const caveTopSb = cave(n('cave-top-sb'), sprites.cave_walls_top_sb, caveCollider, caveExtra);
+export const caveMidSW1 = cave(n('caveMidSW1'), sprites.cave_walls_mid_sw1, caveCollider, caveExtra);
+export const caveMidSE1 = cave(n('caveMidSE1'), sprites.cave_walls_mid_se1, caveCollider, caveExtra);
+export const caveMidSW2 = cave(n('caveMidSW2'), sprites.cave_walls_mid_sw2, caveCollider, caveExtra);
+export const caveMidSE2 = cave(n('caveMidSE2'), sprites.cave_walls_mid_se2, caveCollider, caveExtra);
 
-export const caveMidS1 = cave(n('cave-mid-s1'), sprites.cave_walls_mid_s1, caveCollider, caveExtra);
-export const caveMidS2 = cave(n('cave-mid-s2'), sprites.cave_walls_mid_s2, caveCollider, caveExtra);
-export const caveMidS3 = cave(n('cave-mid-s3'), sprites.cave_walls_mid_s3, caveCollider, caveExtra);
-export const caveMidSb = cave(n('cave-mid-sb'), sprites.cave_walls_mid_sb, caveCollider, caveExtra);
+export const caveBotS1 = cave(n('caveBotS1'), sprites.cave_walls_bot_s1, caveCollider, caveExtra);
+export const caveBotS2 = cave(n('caveBotS2'), sprites.cave_walls_bot_s2, caveCollider, caveExtra);
+export const caveBotS3 = cave(n('caveBotS3'), sprites.cave_walls_bot_s3, caveCollider, caveExtra);
+export const caveBotSb = cave(n('caveBotSb'), sprites.cave_walls_bot_sb, caveCollider, caveExtra);
 
-export const caveMidSW1 = cave(n('cave-mid-sw1'), sprites.cave_walls_mid_sw1, caveCollider, caveExtra);
-export const caveMidSE1 = cave(n('cave-mid-se1'), sprites.cave_walls_mid_se1, caveCollider, caveExtra);
-export const caveMidSW2 = cave(n('cave-mid-sw2'), sprites.cave_walls_mid_sw2, caveCollider, caveExtra);
-export const caveMidSE2 = cave(n('cave-mid-se2'), sprites.cave_walls_mid_se2, caveCollider, caveExtra);
-
-export const caveBotS1 = cave(n('cave-bot-s1'), sprites.cave_walls_bot_s1, caveCollider, caveExtra);
-export const caveBotS2 = cave(n('cave-bot-s2'), sprites.cave_walls_bot_s2, caveCollider, caveExtra);
-export const caveBotS3 = cave(n('cave-bot-s3'), sprites.cave_walls_bot_s3, caveCollider, caveExtra);
-export const caveBotSb = cave(n('cave-bot-sb'), sprites.cave_walls_bot_sb, caveCollider, caveExtra);
-
-export const caveBotSW = cave(n('cave-bot-sw'), sprites.cave_walls_bot_sw, caveCollider, caveExtra);
-export const caveBotSE = cave(n('cave-bot-se'), sprites.cave_walls_bot_se, caveCollider, caveExtra);
+export const caveBotSW = cave(n('caveBotSW'), sprites.cave_walls_bot_sw, caveCollider, caveExtra);
+export const caveBotSE = cave(n('caveBotSE'), sprites.cave_walls_bot_se, caveCollider, caveExtra);
 
 export const caveTopTrim2 = doodad(n('caveTopTrim2'), sprites.cavetrim_cavetrim1, 0, 22, 0, mixOrder(1), mixFlags(EntityFlags.StaticY));
 export const caveTopCorner1 = doodad(n('caveTopCorner1'), sprites.cavetrim_corner1, 0, 24, 0, mixOrder(1), mixFlags(EntityFlags.StaticY));
 export const caveTopCorner1B = doodad(n('caveTopCorner1B'), sprites.cavetrim_corner1, 0, 24, 1, mixOrder(1), mixFlags(EntityFlags.StaticY));
 export const caveTopCorner2 = doodad(n('caveTopCorner2'), sprites.cavetrim_corner2, 0, 24, 0, mixOrder(1), mixFlags(EntityFlags.StaticY)	);
 
-export const caveTopTrimLeft = caveDecal(
-	n('cave-top-trim-left'), sprites.cave_walls_top_trim_left, 16, 0, caveColliderTrimRight, mixOrder(1));
-export const caveMidTrimLeft = caveDecal(
-	n('cave-mid-trim-left'), sprites.cave_walls_mid_trim_left, 16, 0, caveColliderTrimRight, mixOrder(1));
-export const caveBotTrimLeft = caveDecal(
-	n('cave-bot-trim-left'), sprites.cave_walls_bot_trim_left, 16, 0, caveColliderTrimRightBot, mixOrder(1));
 
-export const caveTopTrimRight = caveDecal(
-	n('cave-top-trim-right'), sprites.cave_walls_top_trim_right, 16, 0, caveColliderTrimLeft);
-export const caveMidTrimRight = caveDecal(
-	n('cave-mid-trim-right'), sprites.cave_walls_mid_trim_right, 16, 0, caveColliderTrimLeft);
-export const caveBotTrimRight = caveDecal(
-	n('cave-bot-trim-right'), sprites.cave_walls_bot_trim_right, 16, 0, caveColliderTrimLeftBot);
+const caveColliderTrimLeft = mixColliderRect(-16, 0, 16, 24, caveTall);
+const caveColliderTrimRight = mixColliderRect(0, 0, 16, 24, caveTall);
+const caveColliderTrimLeftBot = mixColliders(
+	collider(-16, 0, 16, 17, caveTall),
+	...taperColliderNW(-16, 17, 16, 11, caveTall),
+);
+const caveColliderTrimRightBot = mixColliders(
+	collider(0, 0, 16, 17, caveTall),
+	...taperColliderNE(0, 17, 16, 11, caveTall),
+);
+export const caveSideLeft1 = caveDecal(
+	n('caveTopTrimLeft'), sprites.cave_walls_top_trim_left, 16, 0, caveColliderTrimRight, mixOrder(1));
+export const caveSideLeft2 = caveDecal(
+	n('caveMidTrimLeft'), sprites.cave_walls_mid_trim_left, 16, 0, caveColliderTrimRight, mixOrder(1));
+export const caveSideLeft3 = caveDecal(
+	n('caveBotTrimLeft'), sprites.cave_walls_bot_trim_left, 16, 0, caveColliderTrimRightBot, mixOrder(1));
 
-export const caveDecal1 = caveDecal(n('cave-decal-1'), sprites.cave_walls_decal_1, 14, 1, mixOrder(2));
-export const caveDecal2 = caveDecal(n('cave-decal-2'), sprites.cave_walls_decal_2, 14, 1, mixOrder(2));
-export const caveDecal3 = caveDecal(n('cave-decal-3'), sprites.cave_walls_decal_3, 16, -2, mixOrder(2));
-export const caveDecalL = caveDecal(n('cave-decal-l'), sprites.cave_walls_decal_l, 15, 1, mixOrder(2));
-export const caveDecalR = caveDecal(n('cave-decal-r'), sprites.cave_walls_decal_r, 16, 1, mixOrder(2));
+export const caveSideRight1 = caveDecal(
+	n('caveTopTrimRight'), sprites.cave_walls_top_trim_right, 16, 0, caveColliderTrimLeft);
+export const caveSideRight2 = caveDecal(
+	n('caveMidTrimRight'), sprites.cave_walls_mid_trim_right, 16, 0, caveColliderTrimLeft);
+export const caveSideRight3 = caveDecal(
+	n('caveBotTrimRight'), sprites.cave_walls_bot_trim_right, 16, 0, caveColliderTrimLeftBot);
 
-export const caveFill = registerMix(n('cave-fill'),
+export const caveDecal1 = caveDecal(n('caveDecal1'), sprites.cave_walls_decal_1, 14, 1, mixOrder(2));
+export const caveDecal2 = caveDecal(n('caveDecal2'), sprites.cave_walls_decal_2, 14, 1, mixOrder(2));
+export const caveDecal3 = caveDecal(n('caveDecal3'), sprites.cave_walls_decal_3, 16, -2, mixOrder(2));
+export const caveDecalL = caveDecal(n('caveDecalL'), sprites.cave_walls_decal_l, 15, 1, mixOrder(2));
+export const caveDecalR = caveDecal(n('caveDecalR'), sprites.cave_walls_decal_r, 16, 1, mixOrder(2));
+
+export const caveFill = registerMix(n('caveFill'),
 	mixDraw(sprites.tile_none, 0, 0),
 	mixColliderRect(0, 0, 32, 24, true, true),
 	mixFlags(EntityFlags.StaticY));
 
-export const caveCover = registerMix(n('cave-cover'),
+export const caveCover = registerMix(n('caveCover'),
 	mixDraw(sprites.tile_none, 0, 24),
 	mixFlags(EntityFlags.StaticY));
 
