@@ -77,7 +77,7 @@ export class EntityBox implements AfterViewInit, OnDestroy {
 		if (this._animate) {
 			this.frame = requestAnimationFrame(this.drawAuto);
 		}
-	}
+	};
 	private cancelFrame() {
 		if (this.frame) {
 			cancelAnimationFrame(this.frame);

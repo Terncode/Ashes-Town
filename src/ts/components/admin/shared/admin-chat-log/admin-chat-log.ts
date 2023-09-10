@@ -48,7 +48,7 @@ export class AdminChatLog implements OnDestroy, OnInit {
 	exportedData = '';
 	exportError?: string;
 	addAccountError = '';
-	datePickerFrom = moment().subtract(10, 'days').format('YYYY-MM-DD')
+	datePickerFrom = moment().subtract(10, 'days').format('YYYY-MM-DD');
 	chatRaw?: string;
 	loading = false;
 

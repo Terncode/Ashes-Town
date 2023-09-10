@@ -5,7 +5,7 @@ import { REGION_SIZE } from '../common/constants';
 import { escapeRegExp } from '../lodash';
 
 const mapPath = `./src/ts/server/maps`;
-const everything = argv.everything; 
+const everything = argv.everything;
 const regEx = everything ? /[a-zA-Z_$][a-zA-Z0-9_$]*\((\d+\.?[\d]*), *(\d+\.?[\d]*)\)/ : /add\( ?entities\.([a-zA-Z\d]+)\((\d+\.?[\d]*),?([\s]*[\d]*\.?[\d]*)\)\);/;
 
 function readMap(mapName: string) {
@@ -80,11 +80,11 @@ function main() {
 			if (everything) {
 				let x = parseFloat(match[1]);
 				let y = parseFloat(match[2]);
-	
+
 				if (isNaN(x) || isNaN(y)) {
 					continue;
 				}
-	
+
 				x += shiftX;
 				y += shiftY;
 				count++;
@@ -94,16 +94,15 @@ function main() {
 				const entity = match[1];
 				let x = parseFloat(match[2]);
 				let y = parseFloat(match[3]);
-	
+
 				if (isNaN(x) || isNaN(y)) {
 					continue;
 				}
-	
+
 				x += shiftX;
 				y += shiftY;
 				count++;
 				lines[i] = lines[i].replace(match[0],`add(entities.${entity}(${x}, ${y}));`);
-				
 			}
 
 			if (outOfBounds < outOfBoundsWarnLimit + 1) {

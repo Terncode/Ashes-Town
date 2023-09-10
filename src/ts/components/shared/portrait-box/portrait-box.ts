@@ -38,7 +38,7 @@ export class PortraitBox implements AfterViewInit, OnChanges {
 	@Input() pony: PalettePonyInfo | undefined = undefined;
 	@ViewChild('canvas', { static: true }) canvas!: ElementRef;
 	private frame = 0;
-	private initial = true
+	private initial = true;
 	private batch?: ContextSpriteBatch;
 	constructor(private zone: NgZone) {
 	}

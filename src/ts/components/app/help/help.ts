@@ -21,7 +21,7 @@ export class Help {
 		UserInput.LEFT,
 		UserInput.DOWN,
 		UserInput.RIGHT
-	]
+	];
 	readonly eventEyeDirection = [
 		UserInput.LOOK_DOWN_LEFT,
 		UserInput.LOOK_DOWN,
@@ -32,7 +32,7 @@ export class Help {
 		UserInput.LOOK_UP_LEFT,
 		UserInput.LOOK_UP,
 		UserInput.LOOK_UP_RIGHT,
-	]
+	];
 	readonly eventElevator = [UserInput.UP, UserInput.DOWN];
 	readonly eventTears = UserInput.TEARS;
 	readonly eventCry = UserInput.CRY;
@@ -56,8 +56,8 @@ export class Help {
 	readonly eventRedo = UserInput.REDO;
 
 
-	readonly eventToolTile = UserInput.TOOL_TILE
-	readonly eventPlaceEntities = UserInput.TOOL_PLACE_ENTITIES
+	readonly eventToolTile = UserInput.TOOL_TILE;
+	readonly eventPlaceEntities = UserInput.TOOL_PLACE_ENTITIES;
 	readonly eventToolRemove = UserInput.TOOL_REMOVE_ENTITIES;
 	readonly eventToolMove = UserInput.TOOL_MOVE_ENTITIES;
 	readonly eventToolWall = UserInput.TOOL_CHANGE_WALLS;

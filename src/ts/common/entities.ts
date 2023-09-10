@@ -5565,7 +5565,6 @@ export const tent1back2 = doodad(n('tent1back2'), sprites.tentsquare_tentback, 5
 export const tent1back3 = doodad(n('tent1back3'), sprites.tentsquare_tentback, 58, 85, 2, mixFlags(EntityFlags.SeeThrough));
 
 
-
 const tent2sideColliders = mixColliders(
 	collider(-70, -90, 36, 94, true),
 	collider(36, -90, 36, 94, true));
@@ -5604,7 +5603,6 @@ export const tent2wood = doodad(n('tent2wood'), sprites.tenttriangle_wood, 3, 15
 export const tent2doorShadow = registerMix(n('tent2doorShadow'), mixDraw(sprites.tenttriangle_wall_door_shadow, 0, 41), mixOrder(1));
 
 export const tent2bottom = doodad(n('tent2bottom'), sprites.tenttriangle_tentbottom, 58, -1, 0, mixColliderRect(-58, 0, 127, 88), modifyCollidersToNoneFlyable());
-
 
 
 export const tent3top = doodad(n('tent3top'), sprites.tentlong_tent, 98, 106, 0,
@@ -8722,7 +8720,6 @@ export const gastank3Tall = doodad(n('gastank3Tall'), sprites.misc8$tank_tankTal
 export const gastank3Big = doodad(n('gastank3Big'), sprites.misc8$tank_tankBig, 12, 54, 2, gastankColliderBig);
 
 
-
 export const buildingPatrolStation = doodad(n('buildingPatrolStation'), sprites.building_patrol_patrol, 152, 208, 0);
 
 
@@ -8734,8 +8731,6 @@ export const roadLaneH1 = doodad(n('roadLaneH1'), sprites.road_laneH1, 0, -6, 0)
 export const roadLaneH2 = doodad(n('roadLaneH2'), sprites.road_laneH2, 0, -6, 0);
 export const roadLaneH3 = doodad(n('roadLaneH3'), sprites.road_laneH3, 0, -6, 0);
 export const roadLaneH4 = doodad(n('roadLaneH4'), sprites.road_laneH4, 0, -6, 0);
-
-
 
 
 export const collider45deg = registerMix(n(`collider-45deg`),

@@ -23,9 +23,9 @@ export class InputManager {
 	disabledGamepad = false;
 	disabledKeyboard = false;
 	usingTouch = false;
-    private state = new Map<UserInput, number>();
-    private prevState  = new Map<UserInput, number>();
-    private actions =  new Map<UserInput, Handler[]>();
+	private state = new Map<UserInput, number>();
+	private prevState  = new Map<UserInput, number>();
+	private actions =  new Map<UserInput, Handler[]>();
 	private controllers: InputController[] = [];
 	private disabledWalkings: WalkDisable[] = [];
 

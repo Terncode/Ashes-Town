@@ -13,14 +13,14 @@ import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
   </div>`
 })
 export class AlertModalComponent {
-    public title = `${origin} says`;
-    public message = '';
-    public onClick = () => {}
-    constructor(public bsModalRef: BsModalRef) {}
-    close() {
+	public title = `${origin} says`;
+	public message = '';
+	public onClick = () => {};
+	constructor(public bsModalRef: BsModalRef) {}
+	close() {
     	this.bsModalRef.hide();
     	this.onClick();
-    }
+	}
 }
 
 

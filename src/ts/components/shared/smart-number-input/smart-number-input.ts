@@ -19,7 +19,7 @@ export class SmartNumberInput implements OnInit {
 	upIcon = faArrowUp;
 	downIcon = faArrowDown;
 
-	readonly fontSize = 16
+	readonly fontSize = 16;
 	@ViewChild('input', { static: true }) input!: ElementRef<HTMLInputElement>;
 	status = InputStatus.OK;
 	_value = 0;
@@ -31,7 +31,7 @@ export class SmartNumberInput implements OnInit {
 		[InputStatus.OK]: '',
 		[InputStatus.NeedsUpdating]: '#cee5ff',
 		[InputStatus.Errored]: '#ff0000',
-	}
+	};
 
 	measureText: (value: string) => number = (value) =>  value.length * this.fontSize;
 

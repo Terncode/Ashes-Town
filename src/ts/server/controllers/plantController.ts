@@ -25,7 +25,7 @@ export class PlantController implements Controller {
 		this.world.removeEntity(entity, this.map);
 		removeItem(this.plants, entity);
 		this.config.onPick && this.config.onPick(entity, client);
-	}
+	};
 	private nextSpawn = 0;
 	constructor(private world: World, private map: ServerMap, private config: PlantConfig) {
 	}

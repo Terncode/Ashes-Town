@@ -56,7 +56,7 @@ export class AdminReportsPerfGraph implements OnInit, OnDestroy {
 		}
 
 		this.frame = requestAnimationFrame(this.draw);
-	}
+	};
 
 
 	get canvas() {

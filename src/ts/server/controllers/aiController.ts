@@ -16,7 +16,7 @@ export interface AI {
 export class AIcontroller implements Controller {
 	private initialized = false;
 	private AIs: AI[] = [];
-	private cache = new Map<ServerMap, number>()
+	private cache = new Map<ServerMap, number>();
 
 	initialize() {
 		if (this.initialized) {
@@ -52,7 +52,7 @@ export class AIcontroller implements Controller {
 			}, updatePlayerCountRate);
 		}
 		return count;
-	}
+	};
 	update(delta: number, now: number) {
 		timingStart('AIcontroller.update()');
 		for (let i = 0; i < this.AIs.length; i++) {

@@ -854,6 +854,5 @@ export function trainbridge(x: number, y: number, top: boolean, add: AddFunction
 
 	add(entities.trainBridgeRoadColumn(x - 3.03125, y + 0.5));
 	add(entities.trainBridgeRoadColumn(x + 29.0625, y + 0.5));
-	
 }
 

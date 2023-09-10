@@ -76,5 +76,5 @@ export class CollectableController implements Controller {
 				}
 			}
 		}
-	}
+	};
 }

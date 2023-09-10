@@ -344,6 +344,7 @@ export class InventoryItemSlot implements OnInit, OnDestroy  {
 			this.hidden = true;
 		}
 		thatItem.quantity = quantity[0];
+		// eslint-disable-next-line @typescript-eslint/no-this-alias
 		activeHover = this;
 	}
 	onTouchStart = (touchEvent: TouchEvent) => {
@@ -368,7 +369,7 @@ export class InventoryItemSlot implements OnInit, OnDestroy  {
 			}
 			this.touchMenu = this.getTouchMenuSettings(x, y);
 		});
-	}
+	};
 	onMouseDown = (mouseEvent: MouseEvent) => {
 		mouseEvent.preventDefault();
 		if (activeHover) {
@@ -396,7 +397,7 @@ export class InventoryItemSlot implements OnInit, OnDestroy  {
 				}
 			}
 		}
-	}
+	};
 	private definedLongClick(x: number, y: number, fn: () => void) {
 		this.clearHoldTimeout();
 		this.hold = {
@@ -415,6 +416,7 @@ export class InventoryItemSlot implements OnInit, OnDestroy  {
 
 	private highlight(value: boolean) {
 		if (value) {
+			// eslint-disable-next-line @typescript-eslint/no-this-alias
 			lastHighlight = this;
 			this.ref.nativeElement.classList.add('item-slot-selected');
 		} else {

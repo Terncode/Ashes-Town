@@ -30,17 +30,17 @@ export type TileBreakageInRadiusSpecification = {
 
 
 export class CircularTileBreakageInRadius {
-    private precision = 5;
-    private affectedTiles: TileLocation[][];
-    private restoreMemory: TileLocation[] = [];
+	private precision = 5;
+	private affectedTiles: TileLocation[][];
+	private restoreMemory: TileLocation[] = [];
 
-    constructor(private x: number, private y: number,
+	constructor(private x: number, private y: number,
         private degrees: number, private def: TileBreakageInRadiusSpecification,
         private map: ServerMap, private world: World, private tileBreakageAnimator: TileBreakageAnimator = { at: 5, delay: 50 }) {
     	this.affectedTiles = this.createAffectedTiles();
-    }
+	}
 
-    private createAffectedTiles() {
+	private createAffectedTiles() {
     	const memory = new Set<number>();
     	const circles: TileLocation[][] = [[]];
     	for (let i = 0; i < this.degrees; i += 0.5) {
@@ -62,12 +62,12 @@ export class CircularTileBreakageInRadius {
     		}
     	}
     	return circles;
-    }
-    getAffectedTiles() {
+	}
+	getAffectedTiles() {
     	return this.affectedTiles;
-    }
+	}
 
-    async breakTiles() {
+	async breakTiles() {
     	for (const circle of this.affectedTiles) {
     		for (const {x, y} of circle) {
     			if (isTileLocked(this.map, x, y)) {
@@ -86,9 +86,9 @@ export class CircularTileBreakageInRadius {
     		}
     		await delay(this.tileBreakageAnimator.delay);
     	}
-    }
+	}
 
-    restore(size?: number): boolean {
+	restore(size?: number): boolean {
     	shuffle(this.restoreMemory);
     	if (!size) {
     		size = this.restoreMemory.length;
@@ -101,5 +101,5 @@ export class CircularTileBreakageInRadius {
     		setTile(this.map, r.x, r.y, r.tile);
     	}
     	return !this.restoreMemory.length;
-    }
+	}
 }

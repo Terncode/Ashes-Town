@@ -23,7 +23,7 @@ type KeySelector = {
 	styleUrls: ['keybinding-modal.scss'],
 })
 export class KeybindingModal implements OnInit {
-	lang = lang
+	lang = lang;
 	@ViewChild('ref', { static: true }) ref!: ElementRef<HTMLDivElement>;
 	@Output() close = new EventEmitter();
 	availableKeyBinds: [UserInput, string | number][] = localizeInputs;

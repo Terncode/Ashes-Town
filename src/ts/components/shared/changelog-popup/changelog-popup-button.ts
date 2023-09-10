@@ -33,7 +33,7 @@ export class ChangelogPopupButton implements OnDestroy, OnInit {
 		}
 	}
 	get changelogExist() {
-		return !!CHANGELOG.default[0]
+		return !!CHANGELOG.default[0];
 	}
 
 	ngOnDestroy() {

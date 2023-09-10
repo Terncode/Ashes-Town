@@ -110,7 +110,7 @@ export class ColorPicker {
 		const color = colorToHexRGB(colorHSVA, this.allowTransparent);
 		changed = changed || this.color !== color;
 		this.lastColor = this.color = color;
-		if(this.allowTransparent) {
+		if (this.allowTransparent) {
 			this.hexNoTransparent = colorToHexRGB(colorHSVA, false);
 		}
 		if (changed) {

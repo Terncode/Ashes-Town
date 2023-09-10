@@ -59,32 +59,32 @@ export interface Tab {
 }
 
 export class TabCommunicator {
-    readonly PROMISE_TIMEOUT = SECOND * 2;
+	readonly PROMISE_TIMEOUT = SECOND * 2;
 	private created = Date.now();
 	readonly TAB_POLL = SECOND * 5;
-    static readonly EVENTS = {
+	static readonly EVENTS = {
     	TAB_INIT: '_tab_init',
     	TAB_DESTROY: '_tab_destroy',
     	PROMISE_EVENT: '_promise_event',
     	PROMISE_ID: '_promise_id',
     	TAB_DISCOVER: '_discover_tabs',
-    }
+	};
 	private EVENTS = TabCommunicator.EVENTS;
-    private readonly EVENTS_STRING = Object.values(this.EVENTS);
+	private readonly EVENTS_STRING = Object.values(this.EVENTS);
 	private _destroyed = false;
-    private _id = this.generateId();
-    private _tabs: {[key: number]: Tab} = {};
+	private _id = this.generateId();
+	private _tabs: {[key: number]: Tab} = {};
 	private _ready = false;
 	private timeout?: NodeJS.Timeout;
-    private channel?: BroadcastChannel;
-    private listeners = new Map<string, CallbackFunction<any>[]>();
-    private promiseListeners = new Map<string, CallbackFunctionPromise<any, any>>();
+	private channel?: BroadcastChannel;
+	private listeners = new Map<string, CallbackFunction<any>[]>();
+	private promiseListeners = new Map<string, CallbackFunctionPromise<any, any>>();
 	private onReadyListeners: (() => void)[] = [];
 	private _self: Tab = {
 		id: this.id,
 		created: this.created,
 		registeredPromises: []
-	}
+	};
 
 	constructor (name: string) {
     	if (TabCommunicator.available) {
@@ -188,7 +188,7 @@ export class TabCommunicator {
     	}
 	}
 
-    private pollTabs = async () => {
+	private pollTabs = async () => {
     	this.clearTimeout();
     	await this.emitPromiseInternal<string[], undefined>(this.EVENTS.TAB_DISCOVER, undefined).then(data => {
     		for (const result of data.results) {
@@ -202,9 +202,9 @@ export class TabCommunicator {
     	if (!this._destroyed) {
     		this.timeout = setTimeout(this.pollTabs, this.TAB_POLL);
     	}
-    }
+	};
 
-    destroy() {
+	destroy() {
     	this._destroyed = true;
     	this.clearTimeout();
     	this.emitInternal(this.EVENTS.TAB_DESTROY, undefined);
@@ -213,15 +213,15 @@ export class TabCommunicator {
     	if (this.channel) {
     		this.channel?.close();
     	}
-    }
+	}
 
-    on<T>(event: string, listener: CallbackFunction<T>) {
+	on<T>(event: string, listener: CallbackFunction<T>) {
     	const listeners = this.listeners.get(event) || [];
     	pushUniq(listeners, listener);
     	this.listeners.set(event, listeners);
-    }
+	}
 
-    off<T>(event: string, listener: CallbackFunction<T>) {
+	off<T>(event: string, listener: CallbackFunction<T>) {
     	const listeners = this.listeners.get(event) || [];
     	removeItem(listeners, listener);
     	if (listeners.length) {
@@ -229,25 +229,25 @@ export class TabCommunicator {
     	} else {
     		this.listeners.delete(event);
     	}
-    }
+	}
 
-    onPromise<T, R>(event: string, listener: CallbackFunctionPromise<T, R>) {
+	onPromise<T, R>(event: string, listener: CallbackFunctionPromise<T, R>) {
     	this.promiseListeners.set(event, listener);
     	this._self.registeredPromises = this.getTabGlobalPromiseListeners();
-    }
+	}
 
-    offPromise(event: string) {
+	offPromise(event: string) {
     	this.promiseListeners.delete(event);
-    }
+	}
 
-    emitPromise<R, D>(event: string, data: D, timeout = this.PROMISE_TIMEOUT): Promise<MultiplePromiseResponse<R>> {
+	emitPromise<R, D>(event: string, data: D, timeout = this.PROMISE_TIMEOUT): Promise<MultiplePromiseResponse<R>> {
     	if (this.EVENTS_STRING.includes(event) || event.startsWith(this.EVENTS.PROMISE_ID)) {
     		throw new Error(`Cannot send messages with build-in event ${event}`);
     	}
     	return this.emitPromiseInternal(event, data, timeout);
-    }
+	}
 
-    async emitPromiseToTab<R, D>(event: string, tabId: number, data: D, timeout = this.PROMISE_TIMEOUT): Promise<R> {
+	async emitPromiseToTab<R, D>(event: string, tabId: number, data: D, timeout = this.PROMISE_TIMEOUT): Promise<R> {
     	if (this.EVENTS_STRING.includes(event) || event.startsWith(this.EVENTS.PROMISE_ID)) {
     		throw new Error(`Cannot send messages with build-in event ${event}`);
     	}
@@ -263,9 +263,9 @@ export class TabCommunicator {
     	} else {
     		throw new Error(`Tab did not respond`);
     	}
-    }
+	}
 
-    private async emitPromiseInternal<R, D>(event: string, data: D, timeout = this.PROMISE_TIMEOUT, tabId?: number): Promise<MultiplePromiseResponse<R>> {
+	private async emitPromiseInternal<R, D>(event: string, data: D, timeout = this.PROMISE_TIMEOUT, tabId?: number): Promise<MultiplePromiseResponse<R>> {
     	const payload: TabPayloadPromise<D> = {
     		data,
     		for: tabId,
@@ -300,24 +300,24 @@ export class TabCommunicator {
     	await delay(timeout);
     	this.off(eventKey, callback);
     	return returnable;
-    }
+	}
 
-    emit<T>(event: string, data: T): boolean {
+	emit<T>(event: string, data: T): boolean {
     	if (this.EVENTS_STRING.includes(event) || event.startsWith(this.EVENTS.PROMISE_ID)) {
     		throw new Error(`Cannot send messages with build-in event ${event}`);
     	}
     	return this.emitInternal(event, data);
-    }
+	}
 
-    private emitInternal<T>(event: string, data: T): boolean {
+	private emitInternal<T>(event: string, data: T): boolean {
     	if (this.channel) {
     		this.channel.postMessage({ type: event, data, tabId: this._id, url: location.href, created: this.created } as TabPayload<T>);
     		return true;
     	}
     	return false;
-    }
+	}
 
-    private getEventData<T>(data: any): TabPayload<T> | TabPayloadPromise<T> | undefined {
+	private getEventData<T>(data: any): TabPayload<T> | TabPayloadPromise<T> | undefined {
     	if (data && typeof data === 'object') {
     		const d = data as TabPayload<T> | TabPayloadPromise<T>;
     		if (typeof d.type === 'string') {
@@ -325,38 +325,38 @@ export class TabCommunicator {
     		}
     	}
     	return undefined;
-    }
+	}
 
-    static get available() {
+	static get available() {
     	return 'BroadcastChannel' in window;
-    }
+	}
 
-    private generatePromiseKey(id: number) {
+	private generatePromiseKey(id: number) {
     	return `${this.EVENTS.PROMISE_ID}${id}`;
-    }
+	}
 
-    get id() {
+	get id() {
     	return this._id;
-    }
+	}
 
-    private isPromiseEvent<T>(event: TabPayload<T> | TabPayloadPromise<T>): event is TabPayloadPromise<T> {
+	private isPromiseEvent<T>(event: TabPayload<T> | TabPayloadPromise<T>): event is TabPayloadPromise<T> {
     	return 'promiseId' in event;
-    }
+	}
 
-    private generateId() {
+	private generateId() {
     	//return Date.now();
     	return random(Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER);
-    }
+	}
 
-    private getTabGlobalPromiseListeners() {
+	private getTabGlobalPromiseListeners() {
     	return Array.from(this.promiseListeners).map(e => e[0]).filter(e => !this.EVENTS_STRING.includes(e) && !e.startsWith(this.EVENTS.PROMISE_ID));
-    }
+	}
 
-    get tabs() {
+	get tabs() {
     	return Object.values(this._tabs);
-    }
+	}
 
-    get self() {
+	get self() {
     	return this._self;
-    }
+	}
 }

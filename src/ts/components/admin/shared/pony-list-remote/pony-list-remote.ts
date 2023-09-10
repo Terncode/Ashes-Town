@@ -60,7 +60,7 @@ export class PonyListRemote implements OnDestroy {
 	}
 	updateDebounce = debounce(() => {
 		this.updatePonies();
-	}, 250)
+	}, 250);
 	ngOnDestroy() {
 		this.subscription && this.subscription.unsubscribe();
 	}

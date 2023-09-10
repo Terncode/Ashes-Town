@@ -25,7 +25,7 @@ export class AdminTabCommunicatorService {
 		GET_EVENTS: 'get-events',
 		EVENT_UPDATE: 'events-update',
 		EVENT_DELETE: 'events-delete',
-	}
+	};
 	private tabCom?: TabCommunicator;
 	private _type: Type = 'unknown';
 	private masterTabId?: number;
@@ -80,7 +80,7 @@ export class AdminTabCommunicatorService {
 		this.tabCom = undefined;
 		DEVELOPMENT && console.warn('tab communicator destroyed');
 		this.type = 'unknown';
-	}
+	};
 
 	onReady(callback?: () => void) {
 		if (this.ready) {

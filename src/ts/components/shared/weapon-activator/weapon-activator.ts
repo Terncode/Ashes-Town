@@ -30,14 +30,14 @@ export class WeaponActivator implements OnInit, OnDestroy {
 			event.preventDefault();
 			event.stopPropagation();
 		}
-	}
+	};
 	onTouchEvent = (event: TouchEvent) => {
 		const t = event.touches.item(event.touches.length - 1);
 		if (t && this.handleClick(t.clientX, t.clientY)) {
 			event.preventDefault();
 			event.stopPropagation();
 		}
-	}
+	};
 	get weapon() {
 		return this.game.player && this.game.player.hold && hasFlag(this.game[symGameMap].flags, MapFlags.EnableMelee) && holdWeapons.get(this.game.player.hold);
 	}
