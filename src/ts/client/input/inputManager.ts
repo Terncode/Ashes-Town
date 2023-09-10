@@ -97,12 +97,16 @@ export class InputManager {
 		this.controllers.forEach(c => c.initialize(element));
 		this.clear();
 		this.inputState = state;
+		window.addEventListener('blur', this.onFocusChange);
+		window.addEventListener('focus', this.onFocusChange);
 	}
 	release() {
 		this.controllers.forEach(c => c.release());
 		this.controllers = [];
 		this.clear();
 		this.inputState = InputState.Off;
+		window.removeEventListener('blur', this.onFocusChange);
+		window.removeEventListener('focus', this.onFocusChange);
 	}
 	update() {
 		for (const controller of this.controllers) {
@@ -122,6 +126,11 @@ export class InputManager {
 		this.setValue(UserInput.MOUSE_WHEEL_Y, 0);
 		this.setValue(UserInput.TOUCH_END, 0);
 	}
+	onFocusChange = () => {
+		if (document.hasFocus && document.hasFocus()) {
+			this.setControlKeys(false, false, false);
+		}
+	};
 	clear() {
 		this.state.clear();
 		this.prevState.clear();
