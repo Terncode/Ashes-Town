@@ -278,13 +278,13 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.board1Tall2(29.59375, 18.75));
 	add(entities.board1Tall3(29.96875, 18.625));
 	add(entities.ducttapeTall1(30.1875, 18.666666666666668));
-	add(entities.bowlBlueTall(28.3125, 19.208333333333332));
+	add(entities.plateBlueTall(28.3125, 19.208333333333332));
 	add(entities.benchMetal2(31.375, 22.333333333333332));
-	add(entities.woodenpalette2(31.375, 20.875));
-	add(entities.woodenpalette2(30.15625, 20.875));
-	add(entities.woodenpalette2(31.375, 22.125));
+	add(entities.woodenpallet2(31.375, 20.875));
+	add(entities.woodenpallet2(30.15625, 20.875));
+	add(entities.woodenpallet2(31.375, 22.125));
 	// Added: 20 / 1799
-	add(entities.woodenpalette2(30.15625, 22.125));
+	add(entities.woodenpallet2(30.15625, 22.125));
 	add(entities.clock1(28.5, 19));
 	add(entities.neonStable1(27, 19));
 	add(entities.neonStable1(30, 18));
@@ -311,8 +311,8 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.cartWheel(32.8125, 23.666666666666668));
 	add(entities.table1metal(33.15625, 22.125));
 	add(entities.benchMetalLong(32.03125, 20.875));
-	add(entities.woodenpalette2(32.59375, 22.125));
-	add(entities.woodenpalette2(32.59375, 20.875));
+	add(entities.woodenpallet2(32.59375, 22.125));
+	add(entities.woodenpallet2(32.59375, 20.875));
 	add(entities.gardenBush1(47.0625, 23.458333333333332));
 	add(entities.gardenFlower1A(47.1875, 21.25));
 	// Added: 50 / 1799
@@ -411,8 +411,8 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.stableWallTopSide(25.75, 31));
 	add(entities.stableWallTopSide(25.75, 29));
 	add(entities.stableWallTopSide(25.75, 26));
-	add(entities.woodenpalette3(26.1875, 27.875));
-	add(entities.woodenpalette3(26.1875, 29.125));
+	add(entities.woodenpallet3(26.1875, 27.875));
+	add(entities.woodenpallet3(26.1875, 29.125));
 	add(entities.benchtableTaburet(26.6875, 26.75));
 	// Added: 140 / 1799
 	add(entities.collider4x1(60, 66));
@@ -422,20 +422,20 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.stablePowerPasteIn(27.25, 28.083333333333332));
 	add(entities.stablePowerPasteInSide(26.6875, 28.208333333333332));
 	add(entities.stableProjStand(26.90625, 29.25));
-	add(entities.woodenpalette2(29.375, 30.291666666666668));
+	add(entities.woodenpallet2(29.375, 30.291666666666668));
 	add(entities.stableFurnitureDresserBack(26.84375, 26.666666666666668));
-	add(entities.woodenpalette3(26.1875, 26.625));
+	add(entities.woodenpallet3(26.1875, 26.625));
 	add(entities.movecart(26.96875, 31.458333333333332));
 	add(entities.basket(26.4375, 29.875));
 	add(entities.floorlamp(29.6875, 30.583333333333332));
 	// Added: 150 / 1799
 	add(entities.retrolampaoffA(30.3125, 30.541666666666668));
 	add(entities.alarmclock(30.0625, 31.833333333333332));
-	add(entities.woodenpalette3(31.8125, 27.958333333333332));
-	add(entities.woodenpalette3(31.8125, 29.208333333333332));
+	add(entities.woodenpallet3(31.8125, 27.958333333333332));
+	add(entities.woodenpallet3(31.8125, 29.208333333333332));
 	add(entities.stablePowerMainframe2(28.96875, 25));
 	add(entities.stablePowerMainframe2RedOffline(28.96875, 25));
-	add(entities.woodenpalette3(28.3125, 24.166666666666668));
+	add(entities.woodenpallet3(28.3125, 24.166666666666668));
 	add(entities.neonStable3(37.875, 25.5));
 	add(entities.stableWallTopFixMedbay(38, 28.958333333333332));
 	add(entities.gardenBush1(39, 26.75));
@@ -455,10 +455,10 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.stableWallTopSideShort(38, 27));
 	add(entities.cabinetglass2ruined1(33, 30));
 	add(entities.broomstanding(34.25, 29.958333333333332));
-	add(entities.woodenpalette3(33.125, 29.208333333333332));
-	add(entities.woodenpalette3(34.4375, 29.208333333333332));
-	add(entities.woodenpalette3(34.4375, 27.958333333333332));
-	add(entities.woodenpalette3(33.15625, 27.958333333333332));
+	add(entities.woodenpallet3(33.125, 29.208333333333332));
+	add(entities.woodenpallet3(34.4375, 29.208333333333332));
+	add(entities.woodenpallet3(34.4375, 27.958333333333332));
+	add(entities.woodenpallet3(33.15625, 27.958333333333332));
 	add(entities.salooncabinet2(33, 30));
 	// Added: 180 / 1799
 	add(entities.stableFurnitureCabinetWood2(34.15625, 28.958333333333332));
@@ -467,7 +467,7 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.brick(33, 24));
 	add(entities.ammobox2(36.1875, 24.958333333333332));
 	add(entities.ammobox3(35.75, 24.625));
-	add(entities.woodenpalette2(35.3125, 24.25));
+	add(entities.woodenpallet2(35.3125, 24.25));
 	add(entities.stableWallTopSideShortDouble(44.75, 24));
 	// Added: 190 / 1799
 	add(entities.gardenBush2(41.34375, 27.458333333333332));
@@ -494,7 +494,7 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.stableBorderCorner1(45, 31.541666666666668));
 	add(entities.gardenPochva5(45.5625, 24.75));
 	add(entities.gardenPochva6(45.75, 24.75));
-	add(entities.gardenLeika1(45.625, 24.083333333333332));
+	add(entities.wateringcanBigLeft(45.625, 24.083333333333332));
 	add(entities.stableBorderCorner2B(45.875, 31.541666666666668));
 	add(entities.gardenTree1C(45, 27));
 	add(entities.gardenLemons1C(45, 27));
@@ -572,7 +572,7 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.cctv1(63.53125, 26));
 	add(entities.gardenPochva5(69.5625, 31.5));
 	add(entities.gardenPochva6(69.6875, 31.541666666666668));
-	add(entities.gardenLeika3(69.625, 31.666666666666668));
+	add(entities.wateringcanSmallLeft(69.625, 31.666666666666668));
 	add(entities.stableGardenPlantPotato1(70.4375, 30.041666666666668));
 	add(setFacingRight(entities.stableGardenPlantPotato1(71.8125, 29.25)));
 	add(entities.stableGardenPlantPotatoGrown(69.75, 29.25));
@@ -825,11 +825,11 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.crate1B(71.09375, 34.541666666666664));
 	add(entities.crate1B(71.09375, 35.541666666666664));
 	add(entities.crate3BSide(71.90625, 34.625));
-	add(entities.woodenpalette2(70.4375, 33.625));
+	add(entities.woodenpallet2(70.4375, 33.625));
 	// Added: 520 / 1799
-	add(entities.woodenpalette1(70.4375, 35.625));
-	add(entities.woodenpalette1(71.6875, 35.625));
-	add(entities.woodenpalette2(71.6875, 33.625));
+	add(entities.woodenpallet1(70.4375, 35.625));
+	add(entities.woodenpallet1(71.6875, 35.625));
+	add(entities.woodenpallet2(71.6875, 33.625));
 	add(entities.benchtableTable(68.625, 35.458333333333336));
 	add(entities.water1Tall(68.09375, 35.916666666666664));
 	add(entities.stableSchoolSit(68.3125, 33));
@@ -842,7 +842,7 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.crate3A(75.03125, 35.708333333333336));
 	add(entities.gardenPochva3(75.25, 35));
 	add(entities.crate1B(72.03125, 35.541666666666664));
-	add(entities.gardenLeika3(72.5625, 34.708333333333336));
+	add(entities.wateringcanSmallLeft(72.5625, 34.708333333333336));
 	add(entities.stableWallHalfRight1(76, 36));
 	add(entities.stableWallTopCorner4(77, 36));
 	add(entities.stableWallTopSide(77, 34));
@@ -1172,7 +1172,7 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.terminal1diag2(84.28125, 44.916666666666664));
 	add(entities.stableLabGoggles(87.25, 46.875));
 	add(entities.flowerpot1(87.5625, 45.833333333333336));
-	add(entities.bowlBlueTall(84.625, 44.416666666666664));
+	add(entities.plateBlueTall(84.625, 44.416666666666664));
 	add(entities.stableWallLeftNoCover(87, 42));
 	add(entities.stableWallNoBordersNoCover(86, 41));
 	// Added: 850 / 1799
@@ -1200,7 +1200,7 @@ export function createStable3Map(world: World): ServerMap {
 
 	add(entities.stableLabPencil2(90.0625, 46.5));
 	add(entities.clipboardLying(90.3125, 46.791666666666664));
-	add(entities.bowlBlueTall(90.6875, 45.833333333333336));
+	add(entities.plateBlueTall(90.6875, 45.833333333333336));
 	add(entities.stableWallLeftNoCover(89, 43));
 	add(entities.stableWallLeftNoCover(91, 44));
 	add(entities.stableWallNoBordersNoCover(88, 42));

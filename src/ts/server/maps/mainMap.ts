@@ -1914,7 +1914,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.mug1(119.844, 119.875));
 	add(entities.stableGymCarpet1(119.375, 119.417));
 	add(entities.stablePoolTowel2(120.906, 120.208));
-	add(entities.bowlBlue(119.344, 120.417));
+	add(entities.plateBlue(119.65625, 120.417));
 	add(entities.muffin1(119.563, 120.833));
 	add(entities.orange(119.688, 120.625));
 	add(entities.barrel1blue(111.875, 118.542));
@@ -3252,9 +3252,9 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.brick(25.719, 235.917));
 	add(entities.barrel2yellow(25.5, 235.542));
 	add(entities.barrel2khaki(24.625, 240));
-	add(entities.bowlBlueTall1(17.063, 240.792));
-	add(entities.bowlBlueTall2(17.813, 240.75));
-	add(entities.bowlGreyTall2(18.5, 241));
+	add(entities.plateBlueTall1(17.063, 240.792));
+	add(entities.plateBlueTall2(17.813, 240.75));
+	add(entities.plateGrayTall2(18.5, 241));
 	addCampfireHam(11, 236);
 	add(entities.cardboardbox(8.656, 247.667));
 	add(entities.clothesrack1(9.344, 249));
@@ -3330,8 +3330,8 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.trashbottlebroken1(3.125, 227.125));
 	add(entities.trashBychki1(3.656, 226.583));
 	add(entities.pizzaSpoiledLying(4.656, 226.625));
-	add(entities.bowlBlueStack(24.313, 242.875));
-	add(entities.bowlGrey(23.75, 242.125));
+	add(entities.plateBlueStack(24.65625, 242.875));
+	add(entities.plateGray(24.28125, 242.125));
 
 	// !bottom slaver camp
 	const bscX = 60;
@@ -3502,7 +3502,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.table1wide(171.313, 12.167));
 	add(entities.powergenerator1(174.969, 13.083));
 	add(entities.capMedkitDecoration(170.875, 12.209));
-	add(entities.bowlBlue(171.375, 12.209));
+	add(entities.plateBlue(171.6875, 12.209));
 	add(entities.apple(171.594, 12.458));
 	add(entities.pear(171.719, 12.625));
 	add(entities.bottle1(171.969, 12.209));
@@ -3510,7 +3510,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.mrebox(173.125, 13.667));
 	add(entities.mreboxTall(173.125, 13.667));
 	add(entities.dogHouse(167.188, 14.083));
-	add(entities.bowlGrey(166.906, 14.458));
+	add(entities.plateGray(167.15625, 14.458));
 	add(entities.cartBody(177.844, 20.625));
 	add(entities.cartBodyBack(177.844, 19.833));
 	add(entities.cartCover2(177.844, 20.625));
@@ -3679,7 +3679,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.benchtableBench(161, 8.5));
 	add(entities.benchtableBenchRuined2(161, 11.5));
 	add(entities.bowl2Tall(162.063, 11));
-	add(entities.bowlGreyTall2(159.688, 11.292));
+	add(entities.plateGrayTall2(159.688, 11.292));
 	add(entities.mug1Tall2(162.375, 11.042));
 	add(entities.bottle1Tall3(160.281, 11.333));
 	add(entities.soup1Tall2(161.781, 11.042));
@@ -3778,7 +3778,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.sniperWeapon(198.75, 2.542));
 	add(entities.lemonade2(200.156, 1.375));
 	add(entities.sewersBed6(185.438, 0.417));
-	add(entities.gardenLeika2(186.156, 3.25));
+	add(entities.wateringcanBigRight(186.156, 3.25));
 	add(entities.fenceSmall2(161.813, 13.667));
 	add(entities.fenceSmall1(157.281, 15.375));
 	add(entities.fenceMedium2(145.594, 12.75));

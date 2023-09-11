@@ -273,7 +273,7 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.board1Tall3(33.78125, 15.75));
 	add(entities.board1Tall3(33.375, 15.9594));
 	add(entities.stabletec(28.5, 15));
-	add(entities.bowlBlueStackCropped(33.25, 15.75));
+	add(entities.plateBlueStackCropped(33.25, 15.75));
 	// Added: 50 / 337
 	add(entities.stableWallTopCorner2(37, 16));
 	add(entities.stableWallTopSide(37, 19));
@@ -410,7 +410,7 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.stableSchoolSit(34.65625, 25.209));
 	add(entities.stableSchoolSit(36.21875, 24.167));
 	// Added: 180 / 337
-	add(entities.bowlBlueTall(35.9375, 25));
+	add(entities.plateBlueTall(35.9375, 25));
 	add(entities.lemonade1Tall1(36.625, 26.459));
 	add(entities.sparkleCola1Tall3(36.78125, 21.95));
 	add(entities.sparkleCola1Tall(36.34375, 21.917));

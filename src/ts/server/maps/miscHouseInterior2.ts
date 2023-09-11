@@ -79,8 +79,8 @@ export function createHouseInterior2(world: World): ServerMap {
 	add(entities.radio1Tall(3.53125, 3.959));
 	add(entities.tumba(2.84375, 3.875));
 	add(entities.benchtableTableRuinedB(2.75, 8.375));
-	add(entities.bowlGreyTall2(2.375, 8.375));
-	add(entities.bowlGreyTall1(3.5, 8.5));
+	add(entities.plateGrayTall2(2.375, 8.375));
+	add(entities.plateGrayTall1(3.5, 8.5));
 
 	add(entities.floorhanger(9.4375, 13.125));
 	add(entities.sofa3(3.5, 9.375));
