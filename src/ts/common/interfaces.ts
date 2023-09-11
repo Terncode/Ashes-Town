@@ -1183,8 +1183,6 @@ export interface PonyOptions {
 	vignette?: number;
 	dead?: boolean;
 
-	flipped?: boolean;
-
 	size?: number
 	// mod/extra info
 	site?: SocialSite;

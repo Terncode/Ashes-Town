@@ -69,9 +69,6 @@ function registerMix(typeName: string, ...mixins: (MixinEntity | undefined)[]) {
 		for (const mixin of mixinsCompacted) {
 			mixin(base, options, worldState);
 		}
-		if (typeof options === 'object' && (options as any)?.flipped) {
-			base.state |= EntityState.FacingRight;
-		}
 		return base;
 	});
 }

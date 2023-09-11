@@ -561,21 +561,28 @@ export function mixDraw(sprite: PaletteRenderable, dx: number, dy: number, palet
 
 			base.draw = function (batch: PaletteSpriteBatch, options: DrawOptions) {
 				const flipped = hasFlag(base.state, EntityState.FacingRight);
-				const x = toScreenX(this.x + (this.ox || 0)) - dx;
+				const cx = toScreenX(this.x + (this.ox || 0));
+				let x = (flipped ? (cx * -1) : cx) - dx;
 				let y = toScreenYWithZ((this.y + (this.oy || 0)), (this.z + (this.oz || 0))) - dy;
 				const opacity = 1 - 0.6 * (this.coverLifting || 0);
+				if (flipped) {
+					batch.save();
+					batch.scale(-1, 1);
+				}
 				if (sprite.shadow !== undefined) {
-					const xx = flipped ? x - dx : x;
-					batch.drawSprite(sprite.shadow, options.shadowColor, defaultPalette, xx, y, flipped);
+					batch.drawSprite(sprite.shadow, options.shadowColor, defaultPalette, x, y);
 				}
 
 				batch.globalAlpha = opacity;
 
 				if (sprite.color !== undefined) {
-					batch.drawSprite(sprite.color, WHITE, palette, x, y, flipped);
+					batch.drawSprite(sprite.color, WHITE, palette, x, y);
 				}
 
 				batch.globalAlpha = 1;
+				if (flipped) {
+					batch.restore();
+				}
 			};
 		}
 	};
