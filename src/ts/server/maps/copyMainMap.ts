@@ -1482,8 +1482,6 @@ export function createCopyMainMap(world: World): ServerMap {
 	//add(entities.wpn_mouth_meleeSwing1_blue2(88, 25));
 
 	add(createSignWithText(46, 7, 'Ancient relic', `Some of the post-war historians theorize that coal and gemstone monopoly tensions, Second Sister becoming the sole ruler of the pony land and the Littlehorn Valley Massacre were not the main reasons of balefires being launched, and that discovery of this specific artifact was, in fact, the actual cause for annihilation of the world.`, entities.ihatecornsyrup));
-	add(createSignWithText(46, 7, 'Ancient relic', `Some of the post-war historians theorize that coal and gemstone monopoly tensions, Second Sister becoming the sole ruler of the pony land and the Littlehorn Valley Massacre were not the main reasons of balefires being launched, and that discovery of this specific artifact was, in fact, the actual cause for annihilation of the world.`,  entities.ihatecornsyrup));
-	add(setFacingRight(entities.ihatecornsyrup(46, 8)));
 
 	const devMeleeInteract = (x: number, y: number) => createPickableInteraction(x, y, devMeleeWeapons, lMechanicTraderMessage);
 	add(entities.crateXmasWeapons(41, 8)).interact = devMeleeInteract(41, 8).interact;
