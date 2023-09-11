@@ -3,6 +3,7 @@ import { tileWidth, tileHeight, REGION_WIDTH, REGION_SIZE, REGION_HEIGHT } from 
 import { isOutsideMap } from './collision';
 import { clamp, hasFlag } from './utils';
 import { getRegionGlobal } from './region';
+import { isInWaterAt } from './tileUtils';
 
 export enum WalkableState {
 	Unset = 0,
@@ -10,7 +11,7 @@ export enum WalkableState {
 	Bobbing,
 }
 
-export function getWalkableState<T extends Region | undefined>(x: number, y: number, map: IMap<T>): WalkableState {
+export function getWalkableState<T extends Region | undefined>(x: number, y: number, map: IMap<T>, depth: number): WalkableState {
 	if (isOutsideMap(x, y, map)) {
 		return WalkableState.Unset;
 	}
@@ -29,7 +30,7 @@ export function getWalkableState<T extends Region | undefined>(x: number, y: num
 	const pixel = region.walkableMap[rx + ry * REGION_WIDTH];
 	switch (pixel) {
 		case 2:
-			return WalkableState.Bobbing;
+			return isInWaterAt(map, x, y, depth) ? WalkableState.Bobbing : WalkableState.Unset;
 		default: {
 			return pixel ? WalkableState.Walkable : WalkableState.Unset;
 		}
