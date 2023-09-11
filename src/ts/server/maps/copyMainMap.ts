@@ -56,6 +56,7 @@ import { ChaserBehavior } from '../npc/npcUtils/deadlyChaseNPCCore';
 import { createRewardWithGifts } from '../npc/npcUtils/giftReward';
 import { createPickableInteraction, devMeleeWeapons } from '../pickableIntractable';
 import { lMechanicTraderMessage } from '../localization/langMaps';
+import { setFacingRight } from '../../common/entityUtils';
 
 const copyMainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'copy3.json'), 'utf8'));
 const mainMapTiles = deserializeTilesFromString(copyMainMapData.tiles);
@@ -843,7 +844,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.cruxi1(49.28125, 13));
 
 		add(entities.halloweenGhoul(58, 14.125));
-		add(entities.halloweenGhoul(58, 14.125, { flipped: true }));
+		add(setFacingRight(entities.halloweenGhoul(58, 14.125)));
 
 		add(entities.halloweenWindow(60, 7));
 		add(entities.window8broken(60, 7));
@@ -1481,6 +1482,8 @@ export function createCopyMainMap(world: World): ServerMap {
 	//add(entities.wpn_mouth_meleeSwing1_blue2(88, 25));
 
 	add(createSignWithText(46, 7, 'Ancient relic', `Some of the post-war historians theorize that coal and gemstone monopoly tensions, Second Sister becoming the sole ruler of the pony land and the Littlehorn Valley Massacre were not the main reasons of balefires being launched, and that discovery of this specific artifact was, in fact, the actual cause for annihilation of the world.`, entities.ihatecornsyrup));
+	add(createSignWithText(46, 7, 'Ancient relic', `Some of the post-war historians theorize that coal and gemstone monopoly tensions, Second Sister becoming the sole ruler of the pony land and the Littlehorn Valley Massacre were not the main reasons of balefires being launched, and that discovery of this specific artifact was, in fact, the actual cause for annihilation of the world.`,  entities.ihatecornsyrup));
+	add(setFacingRight(entities.ihatecornsyrup(46, 8)));
 
 	const devMeleeInteract = (x: number, y: number) => createPickableInteraction(x, y, devMeleeWeapons, lMechanicTraderMessage);
 	add(entities.crateXmasWeapons(41, 8)).interact = devMeleeInteract(41, 8).interact;

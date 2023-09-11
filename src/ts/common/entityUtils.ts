@@ -241,6 +241,11 @@ export function hasHeadTurned(entity: Entity) {
 	return (entity.state & EntityState.HeadTurned) !== 0;
 }
 
+export function setFacingRight(entity: Entity) {
+	entity.state = setFlag(entity.state, EntityState.FacingRight, true);
+	return entity;
+}
+
 export function isHeadFacingRight(entity: Entity) {
 	const headTurned = hasHeadTurned(entity);
 	const facingRight = isFacingRight(entity);

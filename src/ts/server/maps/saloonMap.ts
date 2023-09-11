@@ -18,6 +18,7 @@ import { lYouHaveToDropItemBefPick } from '../langServer';
 import { alcoholShelfItems, createPickableInteraction } from '../pickableIntractable';
 import { lDrinksCabinet } from '../localization/langMaps';
 import { createNPCWhiskeyShot } from '../npc/NPCWhiskeyShot';
+import { setFacingRight } from '../../common/entityUtils';
 
 //import { setEntityName } from '../entityUtils';
 
@@ -181,15 +182,15 @@ function addInteractFlipped (add: (entity: ServerEntity) => ServerEntity, remove
 	mapBowl(entities.lemonade2(x, y),    		  entities.lemonade2(x, y).type, 	   entities.bowllemonade2.type);
 	mapBowl(entities.drinkpink1(x, y),   		  entities.drinkpink1(x, y).type, 	   entities.bowlpink1.type);
 	mapBowl(entities.drapis1(x, y),      		  entities.drapis1(x, y).type,		   entities.bowldrapis1.type);
-	mapBowl(entities.mug1Saloon(x, y, { flipped: true }),     entities.mug1Saloon(x, y).type, 	   entities.bowlmug1.type);
+	mapBowl(setFacingRight(entities.mug1Saloon(x, y)),     entities.mug1Saloon(x, y).type, 	   entities.bowlmug1.type);
 	mapBowl(entities.lemonade1held(x, y), 		  entities.lemonade1held(x, y).type,   entities.bowllemonade1.type);
 	mapBowl(entities.evergrain1(x, y),    		  entities.evergrain1(x, y).type, 	   entities.bowlevergrain1.type);
 
 	mapBowl(entities.water1(x, y),        		  entities.water1(x, y).type, 		   entities.bowlwater1.type);
 
-	mapBowl(entities.beermug1(x, y, { flipped: true }),       entities.beermug1(x, y).type, 	   entities.beermug1.type, true);
-	mapBowl(entities.beermug2(x, y, { flipped: true }),       entities.beermug2(x, y).type, 	   entities.beermug2.type, true);
-	mapBowl(entities.beermug3(x, y, { flipped: true }),       entities.beermug3(x, y).type, 	   entities.beermug3.type, true);
+	mapBowl(setFacingRight(entities.beermug1(x, y)),       entities.beermug1(x, y).type, 	   entities.beermug1.type, true);
+	mapBowl(setFacingRight(entities.beermug2(x, y)),       entities.beermug2(x, y).type, 	   entities.beermug2.type, true);
+	mapBowl(setFacingRight(entities.beermug3(x, y)),       entities.beermug3(x, y).type, 	   entities.beermug3.type, true);
 
 	intractableRect.interact = (_, client) => {
 		const hold = client.pony.options && client.pony.options.hold || 0;
@@ -463,7 +464,7 @@ export function createSaloonMap(world: World): ServerMap {
 
 	addBarrel(20.8125, 4.167);
 	add(entities.beermug1BarrelInteractible (21.375, 4.5)).interact = give(entities.beermug1.type);
-	add(entities.beermug1TallBarrel2 (21, 6.75, {flipped: true}));
+	add(setFacingRight(entities.beermug1TallBarrel2 (21, 6.75)));
 	add(entities.beermug1TallBarrel1 (21, 6.75));
 
 

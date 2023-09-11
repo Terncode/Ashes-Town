@@ -2169,7 +2169,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.guardpost3(64.375, 218));
 	add(entities.guardpostBlockFront(65.375, 219));
 	add(entities.guardpostBlockBack(70.1875, 219));
-	//add(entities.guardpostBlock(70, 219, { flipped: true }));
+	//add(setFacingRight(entities.guardpostBlock(70, 219)));
 	dock(44.938, 170.5, add);
 	dock(51.938, 170.5, add);
 	dock(58.906, 170.5, add);
