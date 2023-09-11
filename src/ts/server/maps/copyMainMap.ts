@@ -14,7 +14,7 @@ import {
 	placeInRow, train, trainbridge,
 } from '../mapBuildings';
 import {
-	createWhiteFence, createBarberedFence, createSign, createSignWithText, /*createAddLight,*/
+	createSign, createSignWithText, /*createAddLight,*/
 	boopLight, /* createBoxOfLanterns,*/ giveBypassTrade, give
 } from '../controllerUtils';
 import { ServerEntity, IClient, ServerMap, NPC, EntityUpdateBase } from '../serverInterfaces';
@@ -159,16 +159,8 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	addHollyDecoration(55.00, 76.50, true, false);
 	*/
 
-	add(entities.tileTest(155, 43));
-	add(entities.tileTest2(157, 43));
-	//stable door
-
 	const remove = (entity: ServerEntity) => world.removeEntity(entity, map);
 
-	//aaaaaaaaaaaaaaaaaaaaaaaaaaaa
-
-	//createLandmine(49.125, 18.625);
-	//add(entities.landmineExplosion(155, 150));
 	createLandmine(155, 150, map, add, remove);
 	createLandmine(160, 150, map, add, remove);
 	createLandmine(165, 150, map, add, remove);
@@ -340,8 +332,8 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		entities.forEach(e => add(e));
 	};
 
-	createInventoryTrader(31, 20);
-	createCustomTrader(34, 20);
+	createInventoryTrader(40, 12);
+	createCustomTrader(42, 12);
 
 	// function donateCaps(_: any, client: IClient) {
 	// 	if (client.account.state && client.account.state.caps) {
@@ -576,8 +568,8 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		for (let x = 13; x < 17; x++) {
 			wallController.toggleWall(x, 6, true, WallType.Rusty);
 		}
-		for (let x = 44; x < 46; x++) {
-			wallController.toggleWall(x, 36, true, WallType.Stable);
+		for (let x = 17; x < 21; x++) {
+			wallController.toggleWall(x, 6, true, WallType.Stable);
 		}
 	}
 
@@ -617,19 +609,15 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 			}
 		};
 	};
-	addNPCRobot(52, 30);
+	addNPCRobot(65.5, 23);
 
 
-	add(createSign(41, 22, 'Test area #1', (_, client) => teleportTo(client, 25, 65)));
-	add(createSign(42, 22, 'Test area #2', (_, client) => teleportTo(client, 30, 124)));
-	add(createSign(51, 38, 'Seeded random test', (_, client) => {
+	add(createSign(68, 8, 'Seeded random test', (_, client) => {
 		const randomOne = a.randomInteger(10, 200) ;
 		const randomTwo = b.randomInteger(10, 200) ;
 		const workingMessage = randomOne === randomTwo ? ': seeded randomizer is working!' : ': seeded randomizer is NOT working!';
 		saySystem(client, `Seeded random ${DEFINED_RANDOM_SEED} ? ${randomOne} === ${randomTwo} ${workingMessage}`);
 	}));
-
-	add(entities.flare1 (41, 22.25));
 
 	add(createSignWithText(63, 19, 'Jail', `Jail`, entities.sewerSign));
 	add(entities.trigger2x2(63, 19.84)).trigger = (_, client) => goToMap(world, client, 'jail');
@@ -649,17 +637,9 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	add(entities.chemlightGreen(58.75, 21));
 
 
-	add(entities.collider3x3nofly(49.5, 60.5));
-	add(entities.collider3x3nofly(52.5, 60.5));
-	add(entities.collider3x3nofly(49.5, 63.375));
-	add(entities.collider3x3nofly(52.5, 63.375));
-	add(entities.collider1x3nofly(55.5, 60.5));
-	add(entities.collider1x3nofly(55.5, 63.375));
-
-
-	add(createSignWithText(51, 20, 'Torch (unlit)', '', entities.sign)).interact = giveMethod(entities.torchHeldUnlit.type);
-	add(createSignWithText(52, 20, 'Torch (lit)', '', entities.sign)).interact = giveMethod(entities.torchHeldLit.type);
-	addCHEATER(53, 20);
+	add(createSignWithText(40, 16, 'Torch (unlit)', '', entities.sign)).interact = giveMethod(entities.torchHeldUnlit.type);
+	add(createSignWithText(41, 16, 'Torch (lit)', '', entities.sign)).interact = giveMethod(entities.torchHeldLit.type);
+	addCHEATER(42, 16);
 
 
 	add(entities.woodenfencediagonal1 (4, 16));
@@ -928,13 +908,6 @@ export function createCopyMainMap(world: World): ServerMap {
 		addSpawnPointIndicators(world, map);
 	}
 
-	const addWire = createBarberedFence(world, map);
-	const addWhiteFence = createWhiteFence(world, map);
-
-	addWire(25.5, 77, 5);
-	addWire(25.5, 77, 2, false, true);
-	addWhiteFence(27, 78, 4);
-	addWhiteFence(27, 78, 4, false, true);
 
 	function add(entity: ServerEntity) {
 		if (entity.x < 0 || entity.x > map.width || entity.y < 0 || entity.y > map.height) {
@@ -955,42 +928,32 @@ export function createCopyMainMap(world: World): ServerMap {
 
 	const plank = () => sample(entities.planks)!;
 	const shortPlank = () => sample(entities.planksShort)!;
+	const plank1 = 106;
+	const plank2 = 18;
 
-	const ch1 = 20;
-	const ch2 = 83;
-	const ch3 = 7;
-	add(entities.chemlightBlue(ch1, ch2 + ch3, ));
-	add(entities.chemlightBlue(ch1, ch2 + ch3 * 2));
-	add(entities.chemlightBlue(ch1, ch2 + ch3 * 3));
-	add(entities.chemlightBlue(ch1, ch2 + ch3 * 4));
 
 	// bridge
-	add(plank()(110.7, 36.60));
-	add(shortPlank()(112.56, 36.60));
-	add(shortPlank()(110.18, 37.08));
-	add(plank()(112.06, 37.08));
-	add(plank()(110.71, 37.58));
-	add(shortPlank()(112.59, 37.58));
-	add(shortPlank()(110.21, 38.08));
-	add(plank()(112.09, 38.08));
-	add(plank()(110.63, 38.58));
-	add(shortPlank()(112.50, 38.58));
-	add(entities.plankShadow(111.46, 38.50));
+	add(plank()(110.7 - plank1, 36.60 - plank2));
+	add(shortPlank()(112.56 - plank1, 36.60 - plank2));
+	add(shortPlank()(110.18 - plank1, 37.08 - plank2));
+	add(plank()(112.06 - plank1, 37.08 - plank2));
+	add(plank()(110.71 - plank1, 37.58 - plank2));
+	add(shortPlank()(112.59 - plank1, 37.58 - plank2));
+	add(shortPlank()(110.21 - plank1, 38.08 - plank2));
+	add(plank()(112.09 - plank1, 38.08 - plank2));
+	add(plank()(110.63 - plank1, 38.58 - plank2));
+	add(shortPlank()(112.50 - plank1, 38.58 - plank2));
+	add(entities.plankShadow(111.46 - plank1, 38.50 - plank2));
 
-	// pier
-	add(createSignWithText(25.90625, 83.5, 'Party Island',
-		`Hop on the boat to travel to an island, that is unique to your party`));
+	add(createSignWithText(42, 3, 'Ashes Town', '      Ashes Town\n[under construction]', entities.sign));
 
-
-	add(createSignWithText(70.5, 70.5, 'Ashes Town', '      Ashes Town\n[under construction]', entities.sign));
-
-	addEntities(createToyStash(30, 36));
+	addEntities(createToyStash(12, 16));
 
 	//const addJacko = createAddLight(world, map, entities.jacko);
 	//const addTorch = createAddLight(world, map, entities.torch);
 	//addJacko(45, 48);
 
-	add(createSign(26, 36, 'Rose sign', giveMethod(entities.rose.type, `Here's your rose!`), entities.sign));
+	add(createSign(43, 3, 'Rose sign', giveMethod(entities.rose.type, `Here's your rose!`), entities.sign));
 
 	//	if (world.featureFlags.test) {
 	//		add(createSign(14.5, 70, 'Public Island', (_, client) => goToMap(world, client, 'public-island'), entities.signDebug));
@@ -1008,8 +971,8 @@ export function createCopyMainMap(world: World): ServerMap {
 			entities.rope,
 		].map(e => e.type);
 
-		add(createSign(62.7, 58.2, 'Jack-o-Lanterns', giveMethod(entities.jackoLanternOn.type, 'Have a lantern'), entities.signDebug));
-		add(createSign(62.7, 60.2, 'Pickable objects', (_, client) => holdItem(client.pony, sample(objects)!), entities.signDebug));
+		add(createSign(40, 3, 'Jack-o-Lanterns', giveMethod(entities.jackoLanternOn.type, 'Have a lantern'), entities.signDebug));
+		add(createSign(41, 3, 'Pickable objects', (_, client) => holdItem(client.pony, sample(objects)!), entities.signDebug));
 	}
 
 	addEntities(createDogBright([
@@ -1122,10 +1085,12 @@ export function createCopyMainMap(world: World): ServerMap {
 	add(entities.retrolampaonB(10, 44));
 	add(entities.retrolampaoffB(12, 44));
 
-	add(entities.buildingCafe(43, 66));
-	add(entities.buildingCafeNaves(43, 66.25));
-	add(entities.buildingCafeMenu(47, 68));
-	add(entities.graffitiCafe(43, 66));
+	const cafe1 = 120;
+	const cafe2 = 52;
+	add(entities.buildingCafe(43 + cafe1, 66 - cafe2));
+	add(entities.buildingCafeNaves(43 + cafe1, 66.25 - cafe2));
+	add(entities.buildingCafeMenu(47 + cafe1, 68 - cafe2));
+	add(entities.graffitiCafe(43 + cafe1, 66 - cafe2));
 
 
 	add(entities.stablelamp(4, 38));
@@ -1240,7 +1205,6 @@ export function createCopyMainMap(world: World): ServerMap {
 
 	ctrls.push(new ctrl.UpdateController(map));
 	ctrls.push(new ctrl.LightController(world, map));
-	ctrls.push(new ctrl.CloudController(world, map, 5));
 
 	ctrls.push(new ctrl.CollectableController(
 		world, map, [entities.gift1, entities.gift2], 50, pickGift, undefined, undefined, undefined,
@@ -1270,10 +1234,6 @@ export function createCopyMainMap(world: World): ServerMap {
 	if (BETA) {
 		ctrls.push(new ctrl.WallController(world, map));
 	}
-
-
-	add(entities.floorlamp(50, 142));
-	add(entities.brick(51, 142));
 
 
 	/*const cafe = (x: number, y: number) => {
@@ -1316,12 +1276,7 @@ export function createCopyMainMap(world: World): ServerMap {
 	add(entities.concretewallV(cw1, cwv1 - cwv2 * 3));
 
 
-	add(entities.chems(39, 70));
-
-
-	add(entities.target1(125, 48));
-	add(entities.target2(126, 48));
-	add(entities.target3(127, 48));
+	add(entities.chems(6, 38));
 
 	add(entities.bedBunk1Left(18, 16));
 	add(entities.bedBunk2Left(21, 17));
@@ -1434,7 +1389,7 @@ export function createCopyMainMap(world: World): ServerMap {
 	add(entities.table2wide(25, 63));
 
 
-	add(entities.buldingColtscouts(140, 5));
+	add(entities.buldingColtscouts(176, 5));
 
 
 	add(entities.buildingTrainStationMain(176, 21));
@@ -1488,7 +1443,6 @@ export function createCopyMainMap(world: World): ServerMap {
 	add(entities.trashbin2a(42, 7)).interact = (_, { pony }) => unholdItem(pony);
 	createDummyAI(50, 8, 'Tester', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', map, add, 5000);
 	createDummyAI(50, 12, 'Tester2', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', map, add);
-
 
 	// follower NPC obstacles testing
 	const followerbarrels = 60;
@@ -1625,7 +1579,7 @@ export function createCopyMainMap(world: World): ServerMap {
 	add(entities.barrel1blue(96.656 - followerbarrels, 107.625));
 	add(entities.barrel1blue(96.625 - followerbarrels, 107.958));
 
-	add(entities.meter(86.1875, 20.125));
+	add(entities.meter(86.1875, 2.125));
 
 	trainbridge(142, 50.917, true, add);
 
@@ -1635,27 +1589,29 @@ export function createCopyMainMap(world: World): ServerMap {
 		addEntities(entities.tree(x, y, variant, web, spider));
 	}
 
-	add(entities.treeStump1(100, 75, 0));
-	add(entities.tree4Stump(102, 75, 0));
-	add(entities.tree5Stump(104, 75, 0));
-	add(entities.tree7Stump(106, 75, 0));
-	add(entities.tree8Stump(108, 75, 0));
+	const tree1 = 80;
+	const tree2 = 24;
+	add(entities.treeStump1(100 + tree1, 75 - tree2, 0));
+	add(entities.tree4Stump(102 + tree1, 75 - tree2, 0));
+	add(entities.tree5Stump(104 + tree1, 75 - tree2, 0));
+	add(entities.tree7Stump(106 + tree1, 75 - tree2, 0));
+	add(entities.tree8Stump(108 + tree1, 75 - tree2, 0));
 
-	addTree(100, 70, 0);
-	addEntities(entities.tree4(102, 70, 0));
-	addEntities(entities.tree5(104, 70, 0));
-	addEntities(entities.tree7(106, 70, 0));
-	addEntities(entities.tree8(108, 70, 0));
+	addTree(100 + tree1, 70 - tree2, 0);
+	addEntities(entities.tree4(102 + tree1, 70 - tree2, 0));
+	addEntities(entities.tree5(104 + tree1, 70 - tree2, 0));
+	addEntities(entities.tree7(106 + tree1, 70 - tree2, 0));
+	addEntities(entities.tree8(108 + tree1, 70 - tree2, 0));
 
-	add(entities.pineStump(100, 105, 0));
-	add(entities.pine3Stump(102, 105, 0));
-	add(entities.pine4Stump(104, 105, 0));
-	add(entities.pine5Stump(106, 105, 0));
+	add(entities.pineStump(100 + tree1, 95 - tree2, 0));
+	add(entities.pine3Stump(102 + tree1, 95 - tree2, 0));
+	add(entities.pine4Stump(104 + tree1, 95 - tree2, 0));
+	add(entities.pine5Stump(106 + tree1, 95 - tree2, 0));
 
-	addEntities(entities.pine(100, 100, 0));
-	addEntities(entities.pine3(102, 100, 0));
-	addEntities(entities.pine4(104, 100, 0));
-	addEntities(entities.pine5(106, 100, 0));
+	addEntities(entities.pine(100 + tree1, 90 - tree2, 0));
+	addEntities(entities.pine3(102 + tree1, 90 - tree2, 0));
+	addEntities(entities.pine4(104 + tree1, 90 - tree2, 0));
+	addEntities(entities.pine5(106 + tree1, 90 - tree2, 0));
 
 
 	add(entities.collider45deg(190, 150));
@@ -1762,7 +1718,7 @@ export function createCopyMainMap(world: World): ServerMap {
 		// SELF TRADE TESTCODE:  This is test code do not attempt copy and reuse!
 		if (DEVELOPMENT) {
 			// Self trading will fail becuse of the fake data being feed to a client which is resulting in hash miscalulcation!
-			const selfTrade = createNpc(67, 32 , 'Self trade', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', {
+			const selfTrade = createNpc(44, 12 , 'Self trade', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', {
 				interact: {
 					fn: (client) => {
 						selfTrade.infoSafe = client.pony.infoSafe;
