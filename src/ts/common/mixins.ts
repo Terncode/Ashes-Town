@@ -878,13 +878,21 @@ export function mixLight(color: number, dx: number, dy: number, w: number, h: nu
 				if (!this.lightOn)
 					return;
 
-				const x = toScreenX(this.x);
+				const flipped = hasFlag(base.state, EntityState.FacingRight);
+				const xx = toScreenX(this.x);
+				const x = flipped ? xx * -1 : xx;
 				const y = toScreenYWithZ(this.y, this.z);
 				const width = w * adjustedScale;
 				const height = h * adjustedScale;
 				const color = this.lightColor!;
-
+				if (flipped) {
+					batch.save();
+					batch.scale(-1, 1);
+				}
 				batch.drawImage(color, -1, -1, 2, 2, x - (dx + width / 2), y - (dy + height / 2), width, height);
+				if (flipped) {
+					batch.restore();
+				}
 			};
 		}
 	};
@@ -910,10 +918,19 @@ export function mixLightSprite(sprite: Sprite, color: number, dx: number, dy: nu
 				if (!this.lightSpriteOn)
 					return;
 
-				const x = toScreenX(this.x) - this.lightSpriteX!;
-				const y = toScreenYWithZ(this.y, this.z) - this.lightSpriteY!;
+				const flipped = hasFlag(base.state, EntityState.FacingRight);
 
+				const cx = toScreenX(this.x) - this.lightSpriteX!;
+				const x = flipped ? cx * -1 : cx;
+				const y = toScreenYWithZ(this.y, this.z) - this.lightSpriteY!;
+				if (flipped) {
+					batch.save();
+					batch.scale(-1, 1);
+				}
 				batch.drawSprite(sprite, this.lightSpriteColor || BLACK, x, y);
+				if (flipped) {
+					batch.restore();
+				}
 			};
 		}
 	};
