@@ -1234,7 +1234,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.metalsheet1(112.53125 - qs1, 37.125 - qs2));
 	add(entities.metalsheet1(112.8125 - qs1, 37.125 - qs2));
 	add(entities.metalsheetB(113.09375 - qs1, 37.125 - qs2));
-	add(entities.towerbarber(111 - qs1, 35.542 - qs2));
+	add(entities.towerbarber(72.15625, 27.417));
 
 	add(entities.ladderInteractible(73.71875, 25.1)).trigger = (_, client) => teleportTo(client, 74.078125, 29.5625);
 	add(entities.ladderInteractible(73.71875, 28.4)).trigger = (_, client) => teleportTo(client, 74.078125, 24.5);
@@ -1784,7 +1784,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.tree3(19.6875, 67.75));
 	add(entities.tree5Stump(22.094, 61.125));
 	add(entities.treeStump1(20.781, 59.958));
-	add(entities.signArea(14.34375, 69.5));
+	add(entities.signArea(14.75, 69.5));
 
 	/*const toysLight = (x: number, y: number) => {
 		add(entities.toysLightRed(x, y));
@@ -1922,7 +1922,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.barrel1khakiTall(112, 118.542));
 
 	// !military base
-	add(entities.stopSignStanding(47.59375, 65.875));
+	add(entities.signStopStanding(47.59375, 65.875));
 	cargoH(29.3125, 39.625, 'red', false, add);
 	cargoH(32.6875, 39.625, 'green', true, add);
 	cargoV(35.3125, 39.5, 'blue', false, add);
@@ -2792,7 +2792,6 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.gascanRightLongAngle(263.938, 173.75));
 	add(entities.ovenRotated1(273.094, 175.875));
 	add(entities.kitchenCornerLeft(273.094, 175));
-	add(entities.pan1(269.75, 175.25));
 	add(entities.pan1(272.781, 175.708));
 	add(entities.gastank2Small(273.281, 177.417));
 	add(entities.deadPony2(263.25, 174.375));
@@ -4143,35 +4142,49 @@ export function createMainMap(world: World): ServerMap {
 	]), map, world, 40, entities.radroachDeath));
 
 	add(convertToKillable(createRadroach([
-		point(162.781, 108.958),
-		point(163.969, 104.875),
-		point(170.063, 104.458),
-		point(173.125, 100.625),
-		point(176.469, 101.417),
-		point(178.344, 108.083),
-		point(176.125, 116.083),
-		point(177.594, 117.417),
-		point(187.625, 116.833),
-		point(186.688, 122.5),
-		point(181.875, 122.625),
-		point(181.719, 134.917),
-		point(184.313, 136.125),
-		point(183.75, 140),
-		point(172.969, 139.833),
-		point(165.813, 140.625),
-		point(164.438, 147.542),
-		point(153.938, 148.167),
-		point(147.938, 147.583),
-		point(136.625, 148),
-		point(138.219, 137.125),
-		point(139.625, 132.042),
-		point(143.25, 131.708),
-		point(142.5, 125.375),
-		point(131.063, 125),
-		point(126.594, 126.667),
-		point(127.344, 142.583),
-		point(127.813, 145.625),
-		point(134.375, 144.792)
+		point(131, 125.29),
+		point(142.41, 125.42),
+		point(141.22, 128.5),
+		point(133.75, 128.5),
+		point(133, 136.63),
+		point(136.81, 137.92),
+		point(139.88, 137.42),
+		point(138.94, 136.83),
+		point(139.13, 133.96),
+		point(141.09, 134.38),
+		point(139.09, 134.58),
+		point(138.66, 138.21),
+		point(133.09, 137.46),
+		point(133.41, 132.75),
+		point(126.97, 133.29),
+		point(127.63, 145.17),
+		point(135.03, 146.29),
+		point(139.06, 147.63),
+		point(149.41, 147.58),
+		point(151.59, 149.29),
+		point(164.34, 148.21),
+		point(166.16, 141.04),
+		point(173.19, 140.29),
+		point(184, 140.46),
+		point(184.28, 136),
+		point(181.78, 135.04),
+		point(181.78, 122.92),
+		point(186.72, 122.63),
+		point(187.56, 117.21),
+		point(177.59, 117.54),
+		point(176.41, 116.25),
+		point(178.38, 107.92),
+		point(176.59, 101.58),
+		point(173.38, 100.79),
+		point(170.19, 104.08),
+		point(163.91, 104.96),
+		point(162.91, 109),
+		point(153.34, 109.96),
+		point(152.09, 115.54),
+		point(145.78, 115.42),
+		point(143.09, 123.58),
+		point(136.66, 123.04),
+		point(126.75, 126.42),
 	]), map, world, 40, entities.radroachDeath));
 
 	add(convertToKillable(createRadroach([

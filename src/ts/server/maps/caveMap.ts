@@ -1057,7 +1057,7 @@ export function createCaveMap(world: World): ServerMap {
 
 	//guardpost
 	add(entities.signStop(30.6875, 25.125));
-	add(entities.signArea(19.03125, 21.75));
+	add(entities.signArea(19.5, 21.75));
 	add(entities.fencemetalwireCave(17.25, 25.417));
 	add(entities.fencemetalwireCave(17.25, 27.375));
 	add(entities.fencemetalstickShort(17.25, 20.5));

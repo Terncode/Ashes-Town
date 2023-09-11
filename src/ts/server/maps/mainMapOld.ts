@@ -3307,7 +3307,7 @@ export function createMainMapOld(world: World): ServerMap {
 
 	//guardpost base
 	add(entities.deadChar1(112.84375, 3));
-	add(entities.stopSignStanding(94.6875, 29.75));
+	add(entities.signStopStanding(94.6875, 29.75));
 
 	barracks(98, 7.875, add);
 	barracks(103.9375, 7.875, add);

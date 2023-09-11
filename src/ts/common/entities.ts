@@ -5836,7 +5836,8 @@ export const graffitiGrippa = doodad(n('graffitiGrippa'), sprites.graffiti_death
 
 //signs
 export const signStop = doodad(n('signStop'), sprites.signs_stopsign, 0, 55, 0, mixOrder(1));
-export const signArea = doodad(n('signArea'), sprites.signs_area, 0, 69, 0, mixOrder(1));
+export const signStopStanding = doodad(n('signStopStanding'), sprites.wepmel$decorations_signStopStanding, 9, 57, 0, mixColliderRounded(-12, -4, 28, 10, 4));
+export const signArea = doodad(n('signArea'), sprites.signs_area, 14, 67, 0, mixColliderRect(-23, 1, 54, 3), mixOrder(1));
 
 export const ammobox2 = doodad(n('ammobox2'), sprites.misc2_ammobox1, 7, 16, 0,
 	mixColliderRect(-13, -6, 27, 7, true));
@@ -7379,7 +7380,6 @@ export const spritebotDead2 = doodad(n('spritebotDead2'), sprites.deadChar3_spri
 
 export const barracks1 = doodad(n('barracks1'), sprites.guardposthouse_house1, 74, 150, 0);
 export const barracks2 = doodad(n('barracks2'), sprites.guardposthouse_house2, 74, 100, 0);
-export const stopSignStanding = doodad(n('stopSignStanding'), sprites.wepmel$decorations_stopsignStanding, 9, 57, 0, mixColliderRounded(-12, -4, 28, 10, 4));
 
 export const erTech1 = doodad(n('erTech1'), sprites.stable2_stableTech1, 0, 68, 0, mixColliderRect(-6, -42, 40, 48));
 export const erTech2 = doodad(n('erTech2'), sprites.stable2_stableTech2, 0, 68, 0, mixColliderRect(-6, -42, 36, 48));
