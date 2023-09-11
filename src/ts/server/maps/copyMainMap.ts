@@ -1444,6 +1444,11 @@ export function createCopyMainMap(world: World): ServerMap {
 	createDummyAI(50, 8, 'Tester', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', map, add, 5000);
 	createDummyAI(50, 12, 'Tester2', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', map, add);
 
+	add(entities.wagon(50, 50));
+	add(setFacingRight(entities.wagon(50, 53)));
+	add(entities.wagonCoverGreen(54, 50));
+	add(setFacingRight(entities.wagonCoverGreen(54, 53)));
+
 	// follower NPC obstacles testing
 	const followerbarrels = 60;
 	add(entities.barrel1blue(85.250 - followerbarrels, 93.417));
