@@ -31,7 +31,8 @@
 							| y
 						.col-3
 							input.form-control([(ngModel)]="entityY" type="number")
-
+						.col-3 
+							button.btn.btn-xm([class.btn-secondary]="flipped" [class.btn-primary]="!flipped" (click)="flipped = !flipped") Flip
 				//- light
 				div(*ngIf="isLightEntity")
 					.row.form-group.mb-2

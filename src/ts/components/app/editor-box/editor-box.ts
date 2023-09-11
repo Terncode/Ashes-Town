@@ -6,10 +6,10 @@ import { StorageService } from '../../services/storageService';
 import { Model } from '../../services/model';
 import { getAlpha, withAlpha, colorToHexRGB, parseColor } from '../../../common/color';
 import { BLACK } from '../../../common/colors';
-import { Entity, Engine, EngineInfo, DebugFlags, tileTypeNames, EntityTypeName, Action, WorldMapFileData, ChatType } from '../../../common/interfaces';
+import { Entity, Engine, EngineInfo, DebugFlags, tileTypeNames, EntityTypeName, Action, WorldMapFileData, ChatType, EntityState } from '../../../common/interfaces';
 import { Point } from '../../../tools/types';
 import { placeEntitiesTool } from '../../../common/entities';
-import { includes, pushUniq, removeItem } from '../../../common/utils';
+import { hasFlag, includes, pushUniq, removeItem, setFlag } from '../../../common/utils';
 import * as moment from 'moment';
 import { BsModalService } from 'ngx-bootstrap/modal';
 import { customPrompt } from '../../../client/popups/prompt';
@@ -264,6 +264,17 @@ export class EditorBox implements OnInit {
 		this.game.send(server => server.editorAction({
 			type: 'move',
 			entities: [{ id, x, y }],
+		}));
+	}
+	get flipped() {
+		return hasFlag(this.oneEntity.state, EntityState.FacingRight);
+	}
+	set flipped(value) {
+		this.oneEntity.state = setFlag(this.oneEntity.state, EntityState.FacingRight, value);
+		this.game.send(server => server.editorAction({
+			type: 'state',
+			id: this.oneEntity.id,
+			state: this.oneEntity.state,
 		}));
 	}
 	isWayPointSelected(point: Point) {

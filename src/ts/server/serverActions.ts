@@ -1150,6 +1150,23 @@ export class ServerActions implements IServerActions, SocketServer {
 
 					break;
 				}
+				case 'state': {
+					const entity = this.world.getEntityById(action.id);
+					if (entity) {
+						entity.state = action.state;
+						updateEntity(entity, false);
+					}
+					break;
+				}
+				case 'flags': {
+					const entity = this.world.getEntityById(action.id);
+					if (entity) {
+						entity.flags = action.flags;
+						updateEntity(entity, false);
+						// flags update are not emitted to client!
+					}
+					break;
+				}
 				default:
 					throw new Error(`Invalid editor action (${action})`);
 			}

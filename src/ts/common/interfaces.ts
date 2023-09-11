@@ -1795,6 +1795,19 @@ export interface EditorCloneAction {
 	props: any;
 }
 
+export interface EditorEntityFlagAction {
+	type: 'flags';
+	id: number;
+	flags: EntityFlags;
+}
+
+export interface EditorEntityStateAction {
+	type: 'state';
+	id: number;
+	state: EntityState;
+}
+
+
 export interface EditorPartyAction {
 	type: 'party';
 }
@@ -1806,7 +1819,9 @@ export type EditorAction =
 	EditorOtherAction |
 	EditorTileAction |
 	EditorCloneAction |
-	EditorPartyAction;
+	EditorPartyAction |
+	EditorEntityStateAction |
+	EditorEntityFlagAction;
 
 export const enum SelectFlags {
 	None = 0,
