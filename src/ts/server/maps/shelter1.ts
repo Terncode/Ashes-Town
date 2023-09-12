@@ -10,6 +10,7 @@ import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import { createHoverVoid, createSignWithText } from '../controllerUtils';
 import { WallController } from '../controllers';
+import { setFacingRight } from '../../common/entityUtils';
 //import { give } from '../controllerUtils';
 //import { give, createSign } from '../controllerUtils';
 //import { holdItem, unholdItem } from '../playerUtils';
@@ -125,15 +126,15 @@ export function createShelter1(world: World): ServerMap {
 	add(entities.shelterBunkBed2(19.8125, 5));
 	add(entities.shelterBunkBed2(19.8125, 8.375));
 
-	add(entities.shelterNeon(5.53125, 4.125));
-	add(entities.shelterNeon(12.5, 4.125));
-	add(entities.shelterNeon(19.75, 4.125));
+	add(entities.neonH(5.53125, 4.125));
+	add(entities.neonH(12.5, 4.125));
+	add(entities.neonH(19.75, 4.125));
 
-	add(entities.neon2(7.0625, 11.5));
-	add(entities.neon3(9.78125, 11.5));
-	add(entities.neon2(19.0625, 11.5));
-	add(entities.neon3(16.78125, 11.5));
-	add(entities.neon3(4.78125, 11.5));
+	add(entities.neonV(6, 11.5));
+	add(entities.neonV(18, 11.5));
+	add(setFacingRight(entities.neonV(11, 11.5)));
+	add(setFacingRight(entities.neonV(18, 11.5)));
+	add(setFacingRight(entities.neonV(6, 11.5)));
 
 	add(entities.collider1x1nofly(3.84375, 8.25));
 

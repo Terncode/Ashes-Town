@@ -305,7 +305,7 @@ export function createCaveMap(world: World): ServerMap {
 	}
 
 	//neon
-	add(entities.neonStable1(11.25, 4));
+	add(entities.neonStableH(11.25, 4));
 
 	// large crypt
 	//caveS1(6, 1);

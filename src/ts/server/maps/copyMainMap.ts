@@ -1449,6 +1449,16 @@ export function createCopyMainMap(world: World): ServerMap {
 	add(entities.wagonCoverGreen(54, 50));
 	add(setFacingRight(entities.wagonCoverGreen(54, 53)));
 
+
+	add(entities.neonStableV111(144, 21));
+	add(setFacingRight(entities.neonStableV111(144, 23)));
+
+	add(entities.neonRustyV111(146, 21));
+	add(setFacingRight(entities.neonRustyV111(146, 23)));
+
+	add(entities.neonV111(148, 22));
+	add(setFacingRight(entities.neonV111(148, 24)));
+
 	// follower NPC obstacles testing
 	const followerbarrels = 60;
 	add(entities.barrel1blue(85.250 - followerbarrels, 93.417));

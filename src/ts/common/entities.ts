@@ -961,85 +961,68 @@ export const boards2B = doodad(n('boards2B'), sprites.wood_boards2, 21, 52, 1, m
 export const shutters1 = doodad(n('shutters1'), sprites.misc5_shutters1, 13, 57, 0, mixOrder(2));
 export const shutters2 = doodad(n('shutters2'), sprites.misc5_shutters2, 13, 57, 0, mixOrder(2));
 
-//neon lights
+//neons
+const mixNeonLight = mixLight(WHITE, 0, 0, 500, 300);
 
-const neonLight = WHITE;
-const mixNeonLight = mixLight(neonLight, 0, 0, 500, 300);
+//TODO - check lightsprites
+//TODO - compare map tests
+export const neonStableH = registerMix(n('neonStableH'),
+	mixDraw(sprites.neon_stableH, -2, 68),
+	mixLightSprite(sprites.light_stableH, WHITE, -2, 68),
+	mixLight(WHITE, -16, -25, 500, 500), mixOrder(2));
+export const neonStableHTall = registerMix(n('neonStableHTall'),
+	mixDraw(sprites.neon_stableH, -2,  68+31),
+	mixLightSprite(sprites.light_stableH, WHITE, -2, 68+31),
+	mixLight(WHITE, -16, -25, 500, 500), mixOrder(2));
+export const neonStableHOff = registerMix(n('neonStableHOff'),
+	mixDraw(sprites.neon_stableH, -2, 68),
+	mixLightSprite(sprites.light_stableH, WHITE, -2, 68),
+	mixLight(WHITE, -16, -25, 500, 500), mixOrder(2));
+export const neonStableV = registerMix(n('neonStableV'),
+	mixDraw(sprites.neon_stableV, 0, 81),
+	mixLightSprite(sprites.light_stableV, WHITE, 0, 81),
+	mixLight(WHITE, -16, -25, 500, 500), mixOrder(2));
+export const neonStableVOff = registerMix(n('neonStableVOff'),
+	mixDraw(sprites.neon_stableV, 0, 81), mixOrder(1));
 
-//used in shelter
-export const neon1 = registerMix(n('neon-1'),
-	mixDraw(sprites.neon_1, 14, 72),
-	mixLightSprite(sprites.light_neon_1, WHITE, 13, 71),
-	mixNeonLight);
-export const neon2 = registerMix(n('neon-2'),
-	mixDraw(sprites.neon_2, 30, 108),
-	mixLightSprite(sprites.light_neon_2_3, WHITE, 29, 107),
-	mixNeonLight);
-export const neon3 = registerMix(n('neon-3'),
-	mixDraw(sprites.neon_3, -30, 108),
-	mixLightSprite(sprites.light_neon_2_3, WHITE, -31, 107),
-	mixNeonLight);
 
-
-export const neonRusty1 = registerMix(n('neonRusty1'),
-	mixDraw(sprites.neon_rusty1, 0, 63),
-	mixLightSprite(sprites.rusty1_light, 0xc3a85aff, 0, 63),
+export const neonRustyH = registerMix(n('neonRustyH'),
+	mixDraw(sprites.neon_rustyH, 0, 63),
+	mixLightSprite(sprites.light_rustyH, 0xc3a85aff, 0, 63),
 	mixLight(0xc3a85aff, 0, -25, 500, 500), mixOrder(2));
-export const neonRusty2 = registerMix(n('neonRusty2'),
-	mixDraw(sprites.neon_rusty2, 3, 81),
-	mixLightSprite(sprites.rusty2_light, 0xc3a85aff, 3, 81),
+export const neonRustyHOff = registerMix(n('neonRustyHOff'),
+	mixDraw(sprites.neon_rustyHOff, 0, 63), mixOrder(2));
+export const neonRustyV = registerMix(n('neonRustyV'),
+	mixDraw(sprites.neon_rustyV, 0, 81),
+	mixLightSprite(sprites.light_rustyV, 0xc3a85aff, 0, 81),
 	mixLight(0xc3a85aff, -42, 0, 300, 500), mixOrder(2));
-export const neonRusty3 = registerMix(n('neonRusty3'),
-	mixDraw(sprites.neon_rusty3, 2, 81),
-	mixLightSprite(sprites.rusty3_light, 0xc3a85aff, 2, 81),
-	mixLight(0xc3a85aff, 37, 0, 300, 500), mixOrder(2));
+export const neonRustyVOff = registerMix(n('neonRustyVOff'),
+	mixDraw(sprites.neon_rustyVOff, 0, 81), mixOrder(2));
 
-export const neonRusty1off = registerMix(n('neonRusty1off'),
-	mixDraw(sprites.neon_rusty1, 0, 63), mixOrder(2));
-export const neonRusty2off = registerMix(n('neonRusty2off'),
-	mixDraw(sprites.neon_rusty2, -2, 81), mixOrder(2));
-export const neonRusty3off = registerMix(n('neonRusty3off'),
-	mixDraw(sprites.neon_rusty3, 12, 81), mixOrder(2));
 
-export const neonStable1 = registerMix(n('neonStable1'),
-	mixDraw(sprites.neon_stable1, -2, 68),
-	mixLightSprite(sprites.stable1_light, WHITE, -2, 68),
-	mixLight(WHITE, -16, -25, 500, 500), mixOrder(2));
-export const neonStable1Tall = registerMix(n('neonStable1Tall'),
-	mixDraw(sprites.neon_stable1, -2, 68+31),
-	mixLightSprite(sprites.stable1_light, WHITE, -2, 68+31),
-	mixLight(WHITE, -16, -25, 500, 500), mixOrder(2));
-//	mixLight(WHITE, -16, -25, 500, 500), mixOrder(4)); // master
+export const neonH = registerMix(n('neonH'),
+	mixDraw(sprites.neon_neonH, 14, 72),
+	mixNeonLight, mixOrder(1));
+export const neonV = registerMix(n('neonV'),
+	mixDraw(sprites.neon_neonV, -4, 108),
+	mixNeonLight, mixOrder(1));
 
-export const neonStable2 = registerMix(n('neonStable2'),
-	mixDraw(sprites.neon_stable2, 3, 81),
-	mixLightSprite(sprites.stable2_light, WHITE, 3, 81),
-	mixLight(WHITE, -40, 0, 300, 500), mixOrder(1));
-export const neonStable3 = registerMix(n('neonStable3'),
-	mixDraw(sprites.neon_stable3, 2, 81),
-	mixLightSprite(sprites.stable3_light, WHITE, 2, 81),
-	mixLight(WHITE, 40, 0, 300, 500), mixOrder(1));
+//TODO remove
+export const neonV111 = registerMix(n('neonV111'),
+	mixDraw(sprites.neon_neonV, -4, 108),
+	mixLightSprite(sprites.light_neonV, WHITE, 4, 107));
+export const neonRustyV111 = registerMix(n('neonRustyV111'),
+	mixDraw(sprites.neon_rustyV, 0, 81),
+	mixLightSprite(sprites.light_rustyV, 0xc3a85aff, 0, 81));
+export const neonStableV111 = registerMix(n('neonStableV111'),
+	mixDraw(sprites.neon_stableV, 0, 81),
+	mixLightSprite(sprites.light_stableV, WHITE, 0, 81));
 
-export const neonStable1Off = registerMix(n('neonStable1Off'),
-	mixDraw(sprites.neon_stable1, -2, 68), mixOrder(2));
-export const neonStable2Off = registerMix(n('neonStable2Off'),
-	mixDraw(sprites.neon_stable2, 3, 81), mixOrder(1));
-export const neonStable3Off = registerMix(n('neonStable3Off'),
-	mixDraw(sprites.neon_stable3, 2, 81), mixOrder(1));
 
 export const neonStableNone = registerMix(n('neonStableNone'),
 	mixLight(WHITE, 0, -25, 500, 500));
 export const neonStableNoneLibrary = registerMix(n('neonStableNoneLibrary'),
 	mixLight(0xffffff80, 0, 0, 175, 175));
-
-export const neonStable2Tempo = registerMix(n('neonStable2Tempo'),
-	mixDraw(sprites.neon_stable2, 3, 93),
-	mixLightSprite(sprites.stable2_light, WHITE, 3, 92),
-	mixLight(WHITE, -40, 0, 300, 500), mixOrder(1));
-export const neonStable3Tempo = registerMix(n('neonStable3Tempo'),
-	mixDraw(sprites.neon_stable3, 2, 93),
-	mixLightSprite(sprites.stable3_light, WHITE, 2, 92),
-	mixLight(WHITE, 40, 0, 300, 500), mixOrder(1));
 
 export const basket = doodad(n('egg-basket-1'), sprites.egg_basket_1, 6, 13, 0, mixColliderRect(-5, -5, 11, 6));
 
@@ -7030,11 +7013,6 @@ export const shelterBooks3 = doodad(n('shelterBooks3'), sprites.shelter$books_bo
 
 export const shelterBunkBed1 = doodad(n('shelterBunkBed1'), sprites.bed_bunk2left, 38, 62, 1, mixColliderRect(-51, -28, 100, 33));
 export const shelterBunkBed2 = doodad(n('shelterBunkBed2'), sprites.bed_bunk2right, 38, 62, 1, mixColliderRect(-51, -28, 100, 33));
-
-export const shelterNeon = registerMix(n('shelterNeon'),
-	mixDraw(sprites.neon_1, 14, 67),
-	mixLightSprite(sprites.light_neon_1, WHITE, 13, 66),
-	mixLight(neonLight, 0, -30, 500, 300), mixOrder(2));
 
 export const shelterSofaLeft = doodad(n('shelterSofaLeft'), sprites.sofa$sofaseat_sofaseatLeft, 0, 3, 1);
 export const shelterSofaRight = doodad(n('shelterSofaRight'), sprites.sofa$sofaseat_sofaseatRight, 0, 3, 1);

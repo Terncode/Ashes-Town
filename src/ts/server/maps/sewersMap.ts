@@ -21,6 +21,7 @@ import { invWpnMeleeUniqueKrivbekhavi, invRose, invMRE, invBanana, invApple, inv
 import * as weapons from '../../common/weapons';
 import { AutoChaserBehavior, AutoSpawnable, DeadlyChaseNPCAutoSpawnable, createTriggerPoint } from '../npc/npcUtils/deadlyChaseNPCAutoSpawnable';
 import { SpawnableEntity, Spawnable } from '../npc/npcUtils/deadlyChaseNPCCore';
+import { setFacingRight } from '../../common/entityUtils';
 
 //const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'sewersExpanded.json'), 'utf8'));
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'sewers.json'), 'utf8'));
@@ -1064,22 +1065,22 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewersTrash3(61, 10.17));
 
 	//lights
-	add(entities.neonRusty1(34.5, 27));
-	add(entities.neonRusty1off(40, 41));
-	add(entities.neonRusty1(71, 41));
-	add(entities.neonRusty1(82, 41));
-	add(entities.neonRusty1(93, 41));
-	add(entities.neonRusty1(65, 91));
-	add(entities.neonRusty1(44, 99));
-	add(entities.neonRusty1(31, 60));
-	add(entities.neonRusty2off(22.125, 47));
-	add(entities.neonRusty2(35.28125, 74));
-	add(entities.neonRusty2(70.28125, 70));
-	add(entities.neonRusty2(60.28125, 11));
-	add(entities.neonRusty3(62.6875, 21));
-	add(entities.neonRusty3(52.6875, 58));
-	add(entities.neonRusty2(70.28125, 58));
-	add(entities.neonRusty3(97.6875, 63));
+	add(entities.neonRustyH(34.5, 27));
+	add(entities.neonRustyHOff(40, 41));
+	add(entities.neonRustyH(71, 41));
+	add(entities.neonRustyH(82, 41));
+	add(entities.neonRustyH(93, 41));
+	add(entities.neonRustyH(65, 91));
+	add(entities.neonRustyH(44, 99));
+	add(entities.neonRustyH(31, 60));
+	add(entities.neonRustyVOff(22.1875, 47));
+	add(entities.neonRustyV(35.1875, 74));
+	add(entities.neonRustyV(70.1875, 70));
+	add(entities.neonRustyV(60.1875, 11));
+	add(setFacingRight(entities.neonRustyV(62.8125, 21)));
+	add(setFacingRight(entities.neonRustyV(52.8125, 58)));
+	add(entities.neonRustyV(70.1875, 58));
+	add(setFacingRight(entities.neonRustyV(97.8125, 63)));
 
 	add(createSignWithText(30, 60, 'Harbor', `Harbor`, entities.sewerSign));
 	add(createSignWithText(43, 99, 'Waste dump', `Waste dump`, entities.sewerSign));
@@ -1257,13 +1258,13 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewersBridgeHorizontal(45, 57));
 	add(entities.graffitiA1(65, 41));
 
-	add(entities.neonRusty1off(45, 27));
-	add(entities.neonRusty1(51, 41));
-	add(entities.neonRusty1off(28, 45));
-	add(entities.neonRusty2(22.28125, 63.25));
-	add(entities.neonRusty3off(38, 87));
-	add(entities.neonRusty2off(35.125, 102));
-	add(entities.neonRusty1off(53.375, 99));
+	add(entities.neonRustyHOff(45, 27));
+	add(entities.neonRustyH(51, 41));
+	add(entities.neonRustyHOff(28, 45));
+	add(entities.neonRustyV(22.1875, 63.25));
+	add(setFacingRight(entities.neonRustyVOff(38, 87)));
+	add(entities.neonRustyVOff(35.125, 102));
+	add(entities.neonRustyHOff(53.375, 99));
 	add(entities.barrel1yellow(59.625, 92.375));
 	add(entities.barrel1red(59.90625, 91.75));
 	add(entities.barrel1khakiTall(59.90625, 91.75));
@@ -1403,12 +1404,12 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewersBed5(50.9375, 85.375));
 	add(entities.sewersBed4(50.21875, 86.625));
 
-	add(entities.neonRusty1(50.5, 71));
-	add(entities.neonRusty1(58, 73));
-	add(entities.neonRusty1off(66, 73));
-	add(entities.neonRusty2(42.28125, 85));
-	add(entities.neonRusty3(52.6875, 85));
-	add(entities.neonRusty1(43.5, 69));
+	add(entities.neonRustyH(50.5, 71));
+	add(entities.neonRustyH(58, 73));
+	add(entities.neonRustyHOff(66, 73));
+	add(entities.neonRustyV(42.1875, 85));
+	add(setFacingRight(entities.neonRustyV(52.8125, 85)));
+	add(entities.neonRustyH(43.5, 69));
 
 	add(entities.sewersBridgeVerticalShort(52, 50.7084));
 
@@ -1844,8 +1845,8 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewersArc(83, 81));
 	add(entities.sewersArc(84, 81));
 
-	add(entities.neonRusty1(52, 27));
-	add(entities.neonRusty1(83, 81));
+	add(entities.neonRustyH(52, 27));
+	add(entities.neonRustyH(83, 81));
 
 	add(entities.collider3x1nofly(82, 78));
 	add(entities.collider3x1nofly(51, 24));
@@ -2000,10 +2001,10 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.ladderInteractible(76.0625, 16.875)).trigger = (_, client) => teleportTo(client, 76.4375, 15.375);
 
 
-	add(entities.neonRusty1(77, 11));
-	add(entities.neonRusty1(84, 11));
-	add(entities.neonRusty1(91, 11));
-	add(entities.neonRusty1(95.75, 6));
+	add(entities.neonRustyH(77, 11));
+	add(entities.neonRustyH(84, 11));
+	add(entities.neonRustyH(91, 11));
+	add(entities.neonRustyH(95.75, 6));
 
 	add(entities.sewersBed1(93.625, 14.125));
 	add(entities.sewersBed3(95.34375, 6.125));
