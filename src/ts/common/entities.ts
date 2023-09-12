@@ -8684,6 +8684,13 @@ export const roadLaneH2 = doodad(n('roadLaneH2'), sprites.road_laneH2, 0, -6, 0)
 export const roadLaneH3 = doodad(n('roadLaneH3'), sprites.road_laneH3, 0, -6, 0);
 export const roadLaneH4 = doodad(n('roadLaneH4'), sprites.road_laneH4, 0, -6, 0);
 
+export const barricadeH1 = doodad(n('barricadeH1'), sprites.barricadeH1, 59, 82, 0,
+	mixColliders(
+		collider(-68, -16, 136, 15),
+		collider(-68, -24, 26, 31),
+		collider(42, -24, 26, 31),
+	), mixFlags(EntityFlags.SeeThrough));
+
 
 export const collider45deg = registerMix(n(`collider-45deg`),
 	mixColliders(...rotateColliders([collider(-15, -7, 50, 25, false, true)], 45/* degrees */     /*, x, y anchor*/))
