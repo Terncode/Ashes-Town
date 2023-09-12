@@ -4337,17 +4337,17 @@ export const sewersTrash3 = doodad(n('sewersTrash3'), sprites.trash_planks3, 20,
 
 export const manhole = registerMix(n('manhole'),
 	mixDrawSeasonal({
-		summer: { sprite: sprites.misc6_manhole, dx: 20, dy: 3, palette: 0 },
-		winter: { sprite: sprites.misc6_manhole, dx: 20, dy: 3, palette: 1 },
+		summer: { sprite: sprites.misc6_manhole, dx: 22, dy: 3, palette: 0 },
+		winter: { sprite: sprites.misc6_manhole, dx: 22, dy: 3, palette: 1 },
 	}), mixFlags(EntityFlags.StaticY));
 
 export const manholeClosed = doodad(n('manholeClosed'),
-	sprites.misc6_manholeClosed, 20, 3, 0, mixOrder(-1), mixFlags(EntityFlags.StaticY));
+	sprites.misc6_manholeClosed, 26, 3, 0, mixOrder(-1), mixFlags(EntityFlags.StaticY));
+
 export const manholeGlow = registerMix(n('manholeGlow'),
 	mixDraw(sprites.manholeGlow, -1, 18, 0),
 	mixLightSprite(sprites.light_manholeGlow, 0xffff00ff, -1, 18),
 	mixLight(barrelLight, 0, -12, 70, 32));
-
 export const manholeLight = registerMix(n('manholeLight'),
 	mixLight(0xffffd2ff, 0, -30, 250, 250),
 	mixFlags(EntityFlags.OnOff));
@@ -6871,9 +6871,16 @@ export const deadHangedBlood = doodad(n('deadHangedBlood'), sprites.deadChar_han
 export const deadHangedShadow = doodad(n('deadHangedShadow'), sprites.deadChar_hangedshadow, -3, -8, 0, mixFlags(EntityFlags.StaticY));
 export const deadHangedInteract = registerMix(n('deadHangedInteract'), mixInteract(-14, 0, 28, 64, 4));
 
-export const deadChar1 = doodad(n('deadChar1'), sprites.deadChar2_dead1, 27, 25, 0, mixColliderRounded(-29, -10, 62, 14, 5));
-export const deadChar2 = doodad(n('deadChar2'), sprites.deadChar2_dead2, 26, 23, 0, mixColliderRounded(-16, -11, 42, 14, 5));
-export const deadChar3 = doodad(n('deadChar3'), sprites.deadChar2_dead3, 12, 13, 0, mixColliderRounded(-18, -10, 42, 14, 5));
+export const deadChar1 = doodad(n('deadChar1'), sprites.dead_1, 27, 25, 0, mixColliderRounded(-29, -10, 62, 14, 5));
+export const deadChar2 = doodad(n('deadChar2'), sprites.dead_2, 26, 23, 0, mixColliderRounded(-16, -11, 42, 14, 5));
+export const deadChar3 = doodad(n('deadChar3'), sprites.dead_3, 12, 13, 0, mixColliderRounded(-18, -10, 42, 14, 5));
+export const deadChar4 = doodad(n('deadChar4'), sprites.dead_4, 30, 21, 0, mixColliderRounded(-16, -7, 42, 14, 5));
+export const deadChar5 = doodad(n('deadChar5'), sprites.dead_5, 33, 22, 0, mixColliderRounded(-16, -5, 42, 14, 5));
+export const deadChar6 = doodad(n('deadChar6'), sprites.dead_6, 27, 24, 0, mixColliderRounded(-16, -7, 42, 14, 5));
+export const deadChar7a = doodad(n('deadChar7a'), sprites.dead_7a, 18, 7, 0, mixColliderRounded(-16, -2, 42, 6, 5));
+export const deadChar7b = doodad(n('deadChar7b'), sprites.dead_7b, 12, 3, 0);
+export const deadChar8 = doodad(n('deadChar8'), sprites.dead_8, 5, -6, 0);
+
 export const drownedChar1 = registerMix(n('drownedChar1'),
 	mixAnimation(sprites.drowned, 2, 0, -5), mixFlags(EntityFlags.StaticY), mixColliderRounded(-12, 1, 74, 36, 4, false));
 export const drownedChar1Winter = doodad(n('drownedChar1Winter'), sprites.deadChar3_drownedwinter, 0, -5, 0, mixColliderRounded(-12, 1, 74, 36, 4, false));
