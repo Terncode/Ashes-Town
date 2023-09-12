@@ -162,27 +162,28 @@ function mixChildrenDraw(mixDraws: { drawMix: MixinEntity, xOffset?: number, yOf
 	if (!SERVER) {
 		return (base, options, worldState) => {
 			/*
-				TODO: test performance, Satisfy typescript....
+				TODO: test performance
 			*/
 			base.bindChildren = (parentEntity) => {
 				parentEntity.children = [];
-				const parentLinker = (entity: any, value: string, getter: () => any) => {
+				const parentLinker = (entity: Entity, value: keyof Entity, getter: () => any) => {
 					Object.defineProperty(entity, value, {
 						get: () => getter(),
-						set: (newValue: any) => (parentEntity as any)/* shut up typescript */[value] = newValue,
+						set: (newValue: any) => (parentEntity as any) [value] = newValue,
 					});
 				};
 				for (let i = 0; i < mixDraws.length; i++) {
 					const x = mixDraws[i].xOffset || 0;
 					const y = mixDraws[i].yOffset || 0;
 					const z = mixDraws[i].zOffset || 0;
-					const child = parentEntity.children[i] ? parentEntity.children[i] : { x, y, z, id: '', order: 0 };
+					const child = parentEntity.children[i] ? parentEntity.children[i] : { x, y, z, id: 0, order: 0, state: 0 } as Entity;
 					mixDraws[i].drawMix(child as any, options, worldState);
 					parentLinker(child, 'x', () => parentEntity.x + x);
 					parentLinker(child, 'y', () => parentEntity.y + y);
 					parentLinker(child, 'z', () => parentEntity.z + z);
 					parentLinker(child, 'order', () => parentEntity.order);
 					parentLinker(child, 'id', () => parentEntity.id);
+					parentLinker(child, 'state', () => parentEntity.state);
 					if (!parentEntity.children[i]) {
 						parentEntity.children.push(child as any);
 					}
