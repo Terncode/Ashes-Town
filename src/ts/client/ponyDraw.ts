@@ -1075,14 +1075,6 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	}
 	batch.restore();
 
-	if (!(hasFrontNeckAccessory || hasMaskAboveSnout || hasHatAboveSnout)) {
-		batch.save();
-		batch.multiplyTransform(headTransform);
-		const { holding, expression } = state;
-		drawMouth(batch, info, options, holding, expression, headFrame, headAnimationProperties, 0, 0);
-		batch.restore();
-	}
-
 	if (useOtherDrawMethod) {
 		if (gun !== undefined && hasGun) {
 			drawSet(batch, sprites.waistGunAccessories[waistFrame], gun, x, y, WHITE);
@@ -1093,6 +1085,14 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		drawSet(batch, waistBattleAccessories[waistFrame], info.waistBattleAccessory, x + waistOffset.x, y + waistOffset.y, WHITE);
 
 		drawSet(batch, flipped ? wingRight : wing, info.wings, x + wingOffset.x, y + wingOffset.y, WHITE);
+
+		if (!(hasFrontNeckAccessory || hasMaskAboveSnout || hasHatAboveSnout)) {
+			batch.save();
+			batch.multiplyTransform(headTransform);
+			const { holding, expression } = state;
+			drawMouth(batch, info, options, holding, expression, headFrame, headAnimationProperties, 0, 0);
+			batch.restore();
+		}
 
 		if (swimming) {
 			batch.clearCrop();
