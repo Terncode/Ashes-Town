@@ -475,6 +475,13 @@ export const wpnMeleeNPCGhoulbite = new WeaponBuilderMelee(entities.wpnNPCGhoulb
 	.specification.setRate(2500)
 	.registerAsHeldWeapon();
 
+export const wpnMeleeNPCBite = new WeaponBuilderMelee(entities.wpnNPCBite)
+	.setSwingEffect([entities.wpnMouthMeleeBite], point(14, 70))
+	.setHitBox(-10, 0, 39, 18, point(32, 0))
+	.specification.setDamage(15)
+	.specification.setRate(2500)
+	.registerAsHeldWeapon();
+
 export const wpnMeleeNPCXmasTree = new WeaponBuilderMelee(entities.wpnNPCXmasTree)
 	.setSwingEffect([entities.wpnMouthMeleeSwing1GreenLight], point(4, 70))
 	.setHitBox(-10, 0, 55, 18, point(53, 0))

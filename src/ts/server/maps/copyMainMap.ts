@@ -11,6 +11,7 @@ import {
 	pickCandy, createDogBright, createLandmine, convertToKillable
 } from './utils/mapUtils';
 import {
+	house5,
 	placeInRow, train, trainbridge,
 } from '../mapBuildings';
 import {
@@ -1275,6 +1276,23 @@ export function createCopyMainMap(world: World): ServerMap {
 	add(entities.concretewallV(cw1, cwv1 - cwv2 * 2));
 	add(entities.concretewallV(cw1, cwv1 - cwv2 * 3));
 
+	house5(80, 15, add);
+	add(entities.graffitiRaidKlan(80, 15));
+
+	add(entities.deadChar1(90, 15));
+	add(entities.deadChar2(90, 18));
+	add(entities.deadChar3(90, 20));
+	add(entities.deadChar4(90, 22));
+	add(entities.deadChar5(90, 24));
+	add(entities.deadChar6(90, 26));
+	add(entities.deadChar7a(90, 28));
+	add(entities.deadChar7b(90.75, 28));
+	add(entities.deadChar8(90, 30));
+	add(entities.deadChar9(90, 32));
+	add(entities.deadChar10(90, 34));
+	add(entities.deadChar11(90, 36));
+	add(entities.deadChar12(90, 38));
+	add(entities.fenceBig1(92, 38));
 
 	add(entities.chems(6, 38));
 

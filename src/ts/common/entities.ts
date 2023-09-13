@@ -1226,6 +1226,7 @@ export const wpnMeleeUniqueKrivbekhavi = doodad(n('wpn_melee_unique_krivbekhavi'
 
 export const wpnNPCGrippa = doodad(n('wpn_melee_npc_grippa'), sprites.grippa, 17, 3, 0, mixPickable(35, 38), mixLightSprite(sprites.light_grippa, 0x3cfe43ff, 17, 4));
 export const wpnNPCGhoulbite = registerMix(n('wpn_melee_npc_ghoulbite'));
+export const wpnNPCBite = registerMix(n('wpn_melee_npc_bite'));
 export const wpnNPCXmasTree = doodad(n('wpn_melee_npc_xmas_tree'), sprites.xmasTreeTiny_weapon, 0, 0, 0, mixPickable(-12, 32), mixLightSprite(sprites.light_xmasTreeTiny_weapon, 0x3cfe43ff, 0, 0), mixLight(0xe6d33afa, -19, -13, 130, 90));
 export const wpnNPCXmasTreeBig = doodad(n('wpn_melee_npc_xmas_tree_big'), sprites.xmasTreeTiny_weapon, 0, 0, 0, mixPickable(-12, 32), mixLight(0xe6d33afa, 24, 15, 320, 190));
 export const wpn999 = doodad(n('wpn999'), sprites.admin_banhammer, 0, 0, 0,	mixPickable(8, 31), mixLight(0xef0000fa, -17, -13, 100, 130));
@@ -6884,15 +6885,21 @@ export const deadHangedBlood = doodad(n('deadHangedBlood'), sprites.deadChar_han
 export const deadHangedShadow = doodad(n('deadHangedShadow'), sprites.deadChar_hangedshadow, -3, -8, 0, mixFlags(EntityFlags.StaticY));
 export const deadHangedInteract = registerMix(n('deadHangedInteract'), mixInteract(-14, 0, 28, 64, 4));
 
-export const deadChar1 = doodad(n('deadChar1'), sprites.dead_1, 27, 25, 0, mixColliderRounded(-29, -10, 62, 14, 5));
+export const deadChar1 = doodad(n('deadChar1'), sprites.dead_1, 27, 25, 0, mixColliderRounded(-29, -5, 62, 14, 5));
 export const deadChar2 = doodad(n('deadChar2'), sprites.dead_2, 26, 23, 0, mixColliderRounded(-16, -11, 42, 14, 5));
-export const deadChar3 = doodad(n('deadChar3'), sprites.dead_3, 12, 13, 0, mixColliderRounded(-18, -10, 42, 14, 5));
-export const deadChar4 = doodad(n('deadChar4'), sprites.dead_4, 30, 21, 0, mixColliderRounded(-16, -7, 42, 14, 5));
-export const deadChar5 = doodad(n('deadChar5'), sprites.dead_5, 33, 22, 0, mixColliderRounded(-16, -5, 42, 14, 5));
-export const deadChar6 = doodad(n('deadChar6'), sprites.dead_6, 27, 24, 0, mixColliderRounded(-16, -7, 42, 14, 5));
+export const deadChar3 = doodad(n('deadChar3'), sprites.dead_3, 12, 13, 0, mixColliderRounded(-18, -5, 42, 14, 5));
+export const deadChar4 = doodad(n('deadChar4'), sprites.dead_4, 27, 21, 0, mixColliderRounded(-16, -7, 42, 14, 5));
+export const deadChar5 = doodad(n('deadChar5'), sprites.dead_5, 30, 22, 0, mixColliderRounded(-16, -5, 42, 14, 5));
+export const deadChar6 = doodad(n('deadChar6'), sprites.dead_6, 23, 24, 0, mixColliderRounded(-16, -7, 42, 14, 5));
 export const deadChar7a = doodad(n('deadChar7a'), sprites.dead_7a, 18, 7, 0, mixColliderRounded(-16, -2, 42, 6, 5));
 export const deadChar7b = doodad(n('deadChar7b'), sprites.dead_7b, 12, 3, 0);
 export const deadChar8 = doodad(n('deadChar8'), sprites.dead_8, 5, -6, 0);
+
+export const deadChar9 = doodad(n('deadChar9'), sprites.dead_9, 23, 24, 0, mixColliderRounded(-16, -7, 42, 14, 5));
+export const deadChar10 = doodad(n('deadChar10'), sprites.dead_10, 23, 24, 0, mixColliderRounded(-16, -7, 42, 14, 5));
+export const deadChar11 = doodad(n('deadChar11'), sprites.dead_11, 30, 22, 0, mixColliderRounded(-16, -5, 42, 14, 5));
+export const deadChar12 = doodad(n('deadChar12'), sprites.dead_12, 28, 43, 0, mixColliderRounded(-30, -2, 54, 11, 5));
+
 
 export const drownedChar1 = registerMix(n('drownedChar1'),
 	mixAnimation(sprites.drowned, 2, 0, -5), mixFlags(EntityFlags.StaticY), mixColliderRounded(-12, 1, 74, 36, 4, false));
@@ -8350,7 +8357,8 @@ export const wpnMouthMeleeSwing1BlueLight = registerMix(n('wpn_mouth_meleeSwing1
 export const wpnMouthMeleeSwing1GreenLight = registerMix(n('wpn_mouth_meleeSwing1_greenLight'), mixAnimation(sprites.weapons_melee_swing1, 24, 11, 40, {color: 0x86c586ff, repeat: false, lightSprite: sprites.light_melee_swing1}), mixOrder(1));
 export const wpnMouthMeleeSwing1RedLight= registerMix(n('wpn_mouth_meleeSwing1_redLight'), mixAnimation(sprites.weapons_melee_swing1, 24, 11, 40, {color: 0xa31f2cff, repeat: false, lightSprite: sprites.light_melee_swing1}), mixOrder(1));
 export const wpnMouthMeleeSwing1PurpleLight = registerMix(n('wpn_mouth_meleeSwing1_purpleLight'), mixAnimation(sprites.weapons_melee_swing1, 24, 11, 40, {color: 0x80417cff, repeat: false, lightSprite: sprites.light_melee_swing1}), mixOrder(1));
-export const wpnMouthMeleeGhoulBite = registerMix(n('wpn_mouth_meleeGhoulBite'), mixAnimation(sprites.weapons_melee_bite, 24, 11, 40, {repeat: false}), mixOrder(1));
+export const wpnMouthMeleeGhoulBite = registerMix(n('wpn_mouth_meleeGhoulBite'), mixAnimation(sprites.weapons_melee_ghoulbite, 24, 11, 40, {repeat: false}), mixOrder(1));
+export const wpnMouthMeleeBite = registerMix(n('wpn_mouth_meleeBite'), mixAnimation(sprites.weapons_melee_bite, 24, 11, 40, {repeat: false}), mixOrder(1));
 
 export const meter = doodad(n('meter'), sprites.dev_meter, 0, 0, 0);
 
@@ -8703,7 +8711,7 @@ export const barricadeH1 = doodad(n('barricadeH1'), sprites.barricadeH1, 59, 82,
 		collider(-68, -24, 26, 31),
 		collider(42, -24, 26, 31),
 	), mixFlags(EntityFlags.SeeThrough));
-
+export const graffitiRaidKlan = doodad(n('graffitiRaidKlan'), sprites.graffiti_raidklan, 37, 60, 0, mixOrder(1));
 
 export const collider45deg = registerMix(n(`collider-45deg`),
 	mixColliders(...rotateColliders([collider(-15, -7, 50, 25, false, true)], 45/* degrees */     /*, x, y anchor*/))
