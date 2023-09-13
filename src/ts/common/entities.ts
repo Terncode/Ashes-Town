@@ -157,8 +157,18 @@ function mixOrder(order: number): MixinEntity {
 	return base => base.order = order;
 }
 
+interface MixingChildOptions {
+	mixins: MixinEntity[];
+	offset?: {
+		x?: number;
+		y?: number;
+		z?: number;
+	}
+}
+
+
 // experimental function
-function mixChildrenDraw(mixDraws: { drawMix: MixinEntity, xOffset?: number, yOffset?: number, zOffset?: number}[]): MixinEntity {
+function mixChildrenDraw(children: MixingChildOptions[]): MixinEntity {
 	if (!SERVER) {
 		return (base, options, worldState) => {
 			/*
@@ -169,15 +179,17 @@ function mixChildrenDraw(mixDraws: { drawMix: MixinEntity, xOffset?: number, yOf
 				const parentLinker = (entity: Entity, value: keyof Entity, getter: () => any) => {
 					Object.defineProperty(entity, value, {
 						get: () => getter(),
-						set: (newValue: any) => (parentEntity as any) [value] = newValue,
+						set: (newValue: Entity) => parentEntity[value] = newValue,
 					});
 				};
-				for (let i = 0; i < mixDraws.length; i++) {
-					const x = mixDraws[i].xOffset || 0;
-					const y = mixDraws[i].yOffset || 0;
-					const z = mixDraws[i].zOffset || 0;
+				for (let i = 0; i < children.length; i++) {
+					const x = children[i].offset?.x || 0;
+					const y = children[i].offset?.y || 0;
+					const z = children[i].offset?.z || 0;
 					const child = parentEntity.children[i] ? parentEntity.children[i] : { x, y, z, id: 0, order: 0, state: 0 } as Entity;
-					mixDraws[i].drawMix(child as any, options, worldState);
+					for (let j = 0; j < children[i].mixins.length; j++) {
+						children[i].mixins[j](child as any, options, worldState);
+					}
 					parentLinker(child, 'x', () => parentEntity.x + x);
 					parentLinker(child, 'y', () => parentEntity.y + y);
 					parentLinker(child, 'z', () => parentEntity.z + z);
@@ -1608,13 +1620,13 @@ export const bathRuined = doodad(n('bathRuined'), sprites.misc3_bath_ruined, 14,
 export const bathOld = doodad(n('bathOld'), sprites.misc3_bath_old, 14, 30, 0, bathCol);
 
 export const bathSide = doodad(n('bathSide'), sprites.misc3_bath_side_front, 14, 30, 0, mixChildrenDraw([
-	{ drawMix: mixDraw(sprites.misc3_bath_side_behind, 14, 18), /* xOffset: 0, */ yOffset: -0.5, /* zOffset: 0*/ }, // Experimental
+	{ mixins: [mixDraw(sprites.misc3_bath_side_behind, 14, 18)], offset: { y: -0.5 }},
 ]), bathColLayered);
 export const bathRuinedSide = doodad(n('bathRuinedSide'), sprites.misc3_bath_side_ruined_front, 14, 30, 0, mixChildrenDraw([
-	{ drawMix: mixDraw(sprites.misc3_bath_side_ruined_behind, 14, 18), yOffset: -0.5},
+	{ mixins: [mixDraw(sprites.misc3_bath_side_ruined_behind, 14, 18)], offset: { y :-0.5}},
 ]), bathColLayered);
 export const bathOldSide = doodad(n('bathOldSide'), sprites.misc3_bath_side_old_front, 14, 30, 0, mixChildrenDraw([
-	{ drawMix: mixDraw(sprites.misc3_bath_side_old_behind, 14, 18), yOffset: -0.5},
+	{ mixins: [mixDraw(sprites.misc3_bath_side_old_behind, 14, 18)], offset: { y: -0.5}},
 ]), bathColLayered);
 
 export const fridge1 = doodad(n('fridge1'), sprites.fridge_mediumold, 15, 52, 0, mixColliderRect(-18, -8, 36, 14));
@@ -4364,7 +4376,7 @@ export const bed2Up = doodad(n('bed2Up'), sprites.bed_2up, 17, 18, 0, mixCollide
 export const bed2Down = doodad(n('bed2Down'), sprites.bed_2down, 17, 8, 0, mixColliderRect(-22, 40, 45, 19), mixFlags(EntityFlags.BobbingWater));
 
 export const bedDoubleUp = doodad(n('bedDoubleUp'), sprites.bed_doubleUp, 30, 8, 0, mixColliderRect(-37, 54, 74, 5), mixChildrenDraw([
-	{ drawMix: mixDraw(sprites.bed_doubleUpOverlay, 30, 15), yOffset: 2.25},
+	{ mixins: [mixDraw(sprites.bed_doubleUpOverlay, 30, 15)], offset: {y: 2.25 }},
 ]));
 export const bedDoubleDown = doodad(n('bedDoubleDown'), sprites.bed_doubleDown, 30, 18, 0, mixColliderRect(-37, -2, 74, 5));
 export const bedDoubleLeft = doodad(n('bedDoubleLeft'), sprites.bed_doubleLeft, 32, 10, 0);
@@ -6962,12 +6974,12 @@ export const deadGoo = doodad(n('deadGoo'), sprites.goo, 20, -6, 0);
 
 export const wagon = doodad(n('wagon'), sprites.cart_body, 57, 38, 0, mixColliderRect(-29, -19, 58, 21),
 	mixChildrenDraw([
-		{ drawMix: mixDraw(sprites.cart_bodyback, 57, 17, 0), yOffset: -0.75},
+		{ mixins: [mixDraw(sprites.cart_bodyback, 57, 17, 0)], offset: { y: -0.75 }},
 	]));
 export const wagonCoverGreen = doodad(n('wagonCoverGreen'), sprites.cart_body, 57, 38, 0, mixColliderRect(-29, -19, 58, 21),
 	mixChildrenDraw([
-		{ drawMix: mixDraw(sprites.cart_bodyback, 57, 17, 0), yOffset: -0.75},
-		{ drawMix: mixDraw(sprites.cart_cover, 15, 56, 0), yOffset: -0.5},
+		{ mixins: [mixDraw(sprites.cart_bodyback, 57, 17, 0)], offset: { y: -0.75 }},
+		{ mixins: [mixDraw(sprites.cart_cover, 15, 56, 0)], offset: { y: -0.5 }},
 	]));
 
 export const jacko75 = doodad(n('jacko75'), sprites.pumpkin_on, 11, 75, 0, mixLightSprite(sprites.pumpkin_light, WHITE, 11, 75), mixOrder(2), mixLight(jackoLightColor, 0, 60, 256, 192));
@@ -7606,25 +7618,25 @@ const stableWallSeeThrough = mixFlags(EntityFlags.SeeThrough);
 const stableWallLongCover = mixCover(-16, -72, 96, 72);
 const stableWallLongCollider = mixColliderRounded(-8, 0, 96 + 15, 0, 0, true);
 const stableWallTopChild = mixChildrenDraw([
-	{ drawMix: mixDraw(sprites.stableWalls$tops_topShort, 0, 78)},
+	{ mixins: [mixDraw(sprites.stableWalls$tops_topShort, 0, 78)]},
 ]);
 const stableWallTopChildLeft = mixChildrenDraw([
-	{ drawMix: mixDraw(sprites.stableWalls$tops_topWallLeft, 0, 78)},
+	{ mixins: [mixDraw(sprites.stableWalls$tops_topWallLeft, 0, 78)]},
 ]);
 const stableWallTopChildLong = mixChildrenDraw([
-	{ drawMix: mixDraw(sprites.stableWalls$tops_top, 0, 78)},
+	{ mixins: [mixDraw(sprites.stableWalls$tops_top, 0, 78)]},
 ]);
 const stableWallTopHalfLeft1 = mixChildrenDraw([
-	{ drawMix: mixDraw(sprites.stableWalls$tops_topWallHalfLeft1, 0, 78)},
+	{ mixins: [mixDraw(sprites.stableWalls$tops_topWallHalfLeft1, 0, 78)]},
 ]);
 const stableWallTopHalfRight1 = mixChildrenDraw([
-	{ drawMix: mixDraw(sprites.stableWalls$tops_topWallHalfRight1, -17, 78)},
+	{ mixins: [mixDraw(sprites.stableWalls$tops_topWallHalfRight1, -17, 78)]},
 ]);
 const stableWallTopHalfLeft2 = mixChildrenDraw([
-	{ drawMix: mixDraw(sprites.stableWalls$tops_topWallHalfLeft2, 0, 78)},
+	{ mixins: [mixDraw(sprites.stableWalls$tops_topWallHalfLeft2, 0, 78)]},
 ]);
 const stableWallTopHalfRight2 = mixChildrenDraw([
-	{ drawMix: mixDraw(sprites.stableWalls$tops_topWallHalfRight2, -11, 78)},
+	{ mixins: [mixDraw(sprites.stableWalls$tops_topWallHalfRight2, -11, 78)]}
 ]);
 const stableWallTopSideCollider = mixColliderRect(-8, 0, wallsideWidth, 24, true);
 const stableWallTopSideCollider2 = mixColliderRect(-8, -24, wallsideWidth, 24, true);

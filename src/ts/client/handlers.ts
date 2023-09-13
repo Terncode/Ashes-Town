@@ -29,7 +29,7 @@ import { mockPaletteManager } from '../common/ponyInfo';
 import { yawn, laugh, sneeze, kiss, kissFly, kissFlyBug, excite, nod } from '../common/ponyAnimations';
 import {
 	findEntityById, setTile, removeEntity, addEntity, removeEntityDirectly, setRegion,
-	addEntityToMapRegion, switchEntityRegion, forEachRegion,
+	addEntityToMapRegion, switchEntityRegion, forEachRegion, removeDrawable, addDrawable,
 } from './worldMap';
 import { definedLocalization, isSelected } from './gameUtils';
 import { compareFriends } from '../components/services/model';
@@ -245,7 +245,7 @@ export function handleUpdateEntity(game: PonyTownGame, update: DecodedUpdate) {
 			if (entity.children) {
 				if (entity.children) {
 					for (let i = 0; i < entity.children.length; i++) {
-						removeItem(game[symGameMap].entitiesDrawable, entity.children[i]);
+						removeDrawable(game[symGameMap], entity.children[i]);
 					}
 				}
 			}
@@ -261,9 +261,8 @@ export function handleUpdateEntity(game: PonyTownGame, update: DecodedUpdate) {
 				if (entity.bindChildren) {
 					entity.bindChildren(entity);
 				}
-
 				for (let i = 0; i < entity.children.length; i++) {
-					game[symGameMap].entitiesDrawable.push(entity.children[i]);
+					addDrawable(game[symGameMap], entity.children[i]);
 				}
 			}
 

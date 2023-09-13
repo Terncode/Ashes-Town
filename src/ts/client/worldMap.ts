@@ -289,6 +289,22 @@ export function replaceEntityUpdateColliders(region: Region, oldEntity: Entity, 
 	}
 }
 
+
+export function addDrawable(map: WorldMap, entity: Entity) {
+	if (isDrawable(entity)) {
+		pushUniq(map.entitiesDrawable, entity);
+	}
+
+	if (hasDrawLight(entity)) {
+		pushUniq(map.entitiesLight, entity);
+	}
+
+	if (hasLightSprite(entity)) {
+		pushUniq(map.entitiesLightSprite, entity);
+	}
+}
+
+
 export function addEntityToMapRegion(map: WorldMap, region: Region, entity: Entity) {
 	if (entity.id !== 0) {
 		const existing = map.entitiesById.get(entity.id);
@@ -309,35 +325,39 @@ export function addEntityToMapRegion(map: WorldMap, region: Region, entity: Enti
 	}
 
 	addEntityToRegion(region, entity, map);
+	pushUniq(map.entities, entity);
 
-	map.entities.push(entity);
-
-	if (isDrawable(entity)) {
-		map.entitiesDrawable.push(entity);
-		if (entity.children) {
-			for (let i = 0; i < entity.children.length; i++) {
-				map.entitiesDrawable.push(entity.children[i]);
-			}
+	addDrawable(map, entity);
+	if (entity.children) {
+		for (let i = 0; i < entity.children.length; i++) {
+			addDrawable(map, entity.children[i]);
 		}
 	}
 
 	if (isMoving(entity)) {
-		map.entitiesMoving.push(entity);
-	}
-
-	if (hasDrawLight(entity)) {
-		pushUniq(map.entitiesLight, entity);
-	}
-
-	if (hasLightSprite(entity)) {
-		pushUniq(map.entitiesLightSprite, entity);
+		pushUniq(map.entitiesMoving, entity);
 	}
 
 	if (entity.triggerBounds !== undefined) {
 		pushUniq(map.entitiesTriggers, entity);
 	}
+
 	if (entity.npc) {
 		pushUniq(map.entitiesWithAlwaysVisibleTags, entity);
+	}
+}
+
+export function removeDrawable(map: WorldMap, entity: Entity) {
+	if (isDrawable(entity)) {
+		removeItem(map.entitiesDrawable, entity);
+	}
+
+	if (hasDrawLight(entity)) {
+		removeItemFast(map.entitiesLight, entity);
+	}
+
+	if (hasLightSprite(entity)) {
+		removeItemFast(map.entitiesLightSprite, entity);
 	}
 }
 
@@ -348,14 +368,8 @@ function removeEntityFromEntities(map: WorldMap, entity: Entity) {
 	removeItem(map.entitiesWithNames, entity);
 	removeItem(map.entitiesWithHealth, entity);
 
-	if (isDrawable(entity)) {
-		removeItem(map.entitiesDrawable, entity);
-		if (entity.children) {
-			for (let i = 0; i < entity.children.length; i++) {
-				removeItem(map.entitiesDrawable, entity.children[i]);
-			}
-		}
-	}
+
+	removeDrawable(map, entity);
 
 	if (isMoving(entity)) {
 		removeItemFast(map.entitiesMoving, entity);
@@ -365,20 +379,18 @@ function removeEntityFromEntities(map: WorldMap, entity: Entity) {
 		removeItemFast(map.poniesToDecode, entity);
 	}
 
-	if (hasDrawLight(entity)) {
-		removeItemFast(map.entitiesLight, entity);
-	}
-
-	if (hasLightSprite(entity)) {
-		removeItemFast(map.entitiesLightSprite, entity);
-	}
-
 	if (entity.triggerBounds !== undefined) {
 		removeItemFast(map.entitiesTriggers, entity);
 	}
 
 	if (entity.npc) {
 		removeItemFast(map.entitiesWithAlwaysVisibleTags, entity);
+	}
+
+	if (entity.children) {
+		for (let i = 0; i < entity.children.length; i++) {
+			removeDrawable(map, entity.children[i]);
+		}
 	}
 }
 
