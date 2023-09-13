@@ -35,7 +35,7 @@ import { createBinaryReader, readAny, readLength, readUint16, readUint8, readUin
 import * as fs from 'fs';
 import { Account } from './db';
 
-const MAP_SAVE_VERSION = 1;
+const MAP_SAVE_VERSION = 2;
 
 export interface EntityData {
 	type: string;
@@ -747,12 +747,13 @@ export function encodeOneEntity(entity: ServerEntity, strings: Map<string, numbe
 	const entityName = encodeString(typeName);
 	const name = encodeString(entity.name || null);
 
-	const size = getBufferLengthWithLength(entityName) + getBufferLengthWithLength(name) + BYTE_LEN_UINT16  + BYTE_LEN_UINT16 + getAnyLength(entity.options, strings);
+	const size = getBufferLengthWithLength(entityName) + getBufferLengthWithLength(name) + BYTE_LEN_UINT16 + BYTE_LEN_UINT16  + BYTE_LEN_UINT16 + getAnyLength(entity.options, strings);
 	const writer = createBinaryWriter(size);
 	writeUint8Array(writer, entityName);
 	writeUint8Array(writer, name);
 	writeCoordX(writer, x);
 	writeCoordY(writer, y);
+	writeUint16(writer, entity.state)
 	writeAny(writer, options, strings);
 	return getWriterBuffer(writer);
 }
@@ -819,27 +820,33 @@ export interface DecodedEntity {
 	name: string | null;
 	x: number,
 	y: number,
+	state: number;
 	options: EntityOrPonyOptions | null
 }
 
-export function decodeOneEntity(buffer: Uint8Array, strings: string[]): DecodedEntity {
+export function decodeOneEntity(buffer: Uint8Array, strings: string[], version: number): DecodedEntity {
 	const reader = createBinaryReader(buffer);
 	const typeName = decodeStringFromUint8Array(readUint8Array(reader))!;
 	const name = decodeStringFromUint8Array(readUint8Array(reader));
 	const x = readCoordX(reader);
 	const y = readCoordY(reader);
+	let state = 0;
+	if (version > 1) {
+		state = readUint16(reader);
+	}
+
 	const options = readAny(reader, strings, false);
 
-	return { typeName, name, x, y, options };
+	return { typeName, name, x, y, options, state };
 }
 
-export function decodeEntities(buffer: Uint8Array) {
+export function decodeEntities(buffer: Uint8Array, version: number) {
 	const reader = createBinaryReader(buffer);
 	const length = readLength(reader);
 	const strings: string[] = [];
 	const entities: DecodedEntity[] = [];
 	for (let i = 0; i < length; i++) {
-		entities.push(decodeOneEntity(readUint8Array(reader)!, strings));
+		entities.push(decodeOneEntity(readUint8Array(reader)!, strings, version));
 	}
 	return entities;
 }
@@ -898,7 +905,7 @@ export interface SerializeEditorCache {
 export function deserializeMapEverything(buffer: Uint8Array): SerializedMap {
 	const reader = createBinaryReader(buffer);
 	const version = readUint8(reader);
-	if (version === MAP_SAVE_VERSION) {
+	if (version === 1 || version === MAP_SAVE_VERSION) {
 		const dateString = decodeStringFromUint8Array(readUint8Array(reader))!;
 		const date = new Date(dateString);
 		/*const accountId = */ decodeStringFromUint8Array(readUint8Array(reader))!;
@@ -906,7 +913,7 @@ export function deserializeMapEverything(buffer: Uint8Array): SerializedMap {
 		const width = readUint16(reader);
 		const height = readUint16(reader);
 		const tiles = deserializeTiles(readUint8Array(reader)!);
-		const entities = decodeEntities(readUint8Array(reader)!);
+		const entities = decodeEntities(readUint8Array(reader)!, version);
 		return {
 			date, mapName, width, height, tiles, entities,
 		};
@@ -953,6 +960,9 @@ function applySerializedMap(world: World, targetMap: ServerMap, serializedMap: S
 		const typeNumber = getEntityType(decodedEntity.typeName);
 		if (typeNumber !== 0) {
 			const entity = createAnEntity(typeNumber, 0, decodedEntity.x, decodedEntity.y, decodedEntity.options || {}, mockPaletteManager, world);
+			if (decodedEntity.state) {
+				entity.state = decodedEntity.state;
+			}
 			world.addEntity(entity, targetMap);
 			loaded++;
 		} else {
@@ -1038,7 +1048,7 @@ export async function getMapInfos(): Promise<WorldMapFileData[]> {
 			const buffer = await fs.promises.readFile(pathTo(...[...mapStoreLocation, fileName]));
 			const reader = createBinaryReader(new Uint8Array(buffer));
 			const version = readUint8(reader);
-			if (version === MAP_SAVE_VERSION) {
+			if (version === MAP_SAVE_VERSION || version === 1) {
 				const date = decodeStringFromUint8Array(readUint8Array(reader))!;
 				const accountId = decodeStringFromUint8Array(readUint8Array(reader))!;
 				const mapName = decodeStringFromUint8Array(readUint8Array(reader))!;
@@ -1069,17 +1079,19 @@ export async function getMapInfos(): Promise<WorldMapFileData[]> {
 export function deserializeEditorCache(buffer: Uint8Array): SerializeEditorCache {
 	const reader = createBinaryReader(buffer);
 	const version = readUint8(reader);
-	if (version !== MAP_SAVE_VERSION) throw new Error(`Cache deserializer missing for version ${version}`);
-	const date = decodeStringFromUint8Array(readUint8Array(reader))!;
-	const accountId = decodeStringFromUint8Array(readUint8Array(reader))!;
-	const actualMapName = decodeStringFromUint8Array(readUint8Array(reader))!;
-	const entities = decodeEntities(readUint8Array(reader)!);
-	return {
-		date: new Date(date),
-		accountId,
-		mapName: actualMapName,
-		entities
-	};
+	if (version === 1 || version === MAP_SAVE_VERSION) {
+		const date = decodeStringFromUint8Array(readUint8Array(reader))!;
+		const accountId = decodeStringFromUint8Array(readUint8Array(reader))!;
+		const actualMapName = decodeStringFromUint8Array(readUint8Array(reader))!;
+		const entities = decodeEntities(readUint8Array(reader)!, version);
+		return {
+			date: new Date(date),
+			accountId,
+			mapName: actualMapName,
+			entities
+		};
+	}
+	throw new Error(`Cache deserializer missing for version ${version}`);
 }
 
 
@@ -1104,6 +1116,10 @@ export async function loadMapCache(world: World, map: ServerMap, mapName: string
 				world.editorAdded.set(accountId, arr);
 				if (typeNumber !== 0) {
 					const entity = createAnEntity(typeNumber, 0, decodedEntity.x, decodedEntity.y, decodedEntity.options || {}, mockPaletteManager, world);
+					if (decodedEntity.state) {
+						entity.state = decodedEntity.state;
+					}
+
 					world.addEntity(entity, map);
 					const obj = arr.find(a => a.name === typeName);
 					if (obj) {
@@ -1138,7 +1154,7 @@ export async function getMapCacheInfos(): Promise<WorldMapFileData[]> {
 			const buffer = await fs.promises.readFile(pathTo(...[...mapStoreCacheLocation, fileName]));
 			const reader = createBinaryReader(new Uint8Array(buffer));
 			const version = readUint8(reader);
-			if (version === MAP_SAVE_VERSION) {
+			if (version === MAP_SAVE_VERSION || version === 1) {
 				const date = decodeStringFromUint8Array(readUint8Array(reader))!;
 				const accountId = decodeStringFromUint8Array(readUint8Array(reader))!;
 				const mapName = decodeStringFromUint8Array(readUint8Array(reader))!;
