@@ -470,14 +470,14 @@ export const wpnMeleeNPCGrippa = new WeaponBuilderMelee(entities.wpnNPCGrippa)
 
 export const wpnMeleeNPCGhoulbite = new WeaponBuilderMelee(entities.wpnNPCGhoulbite)
 	.setSwingEffect([entities.wpnMouthMeleeGhoulBite], point(14, 70))
-	.setHitBox(-10, 0, 39, 18, point(32, 0))
+	.setHitBox(-10, 0, 31, 18, point(26, 0))
 	.specification.setDamage(15)
 	.specification.setRate(2500)
 	.registerAsHeldWeapon();
 
 export const wpnMeleeNPCBite = new WeaponBuilderMelee(entities.wpnNPCBite)
 	.setSwingEffect([entities.wpnMouthMeleeBite], point(14, 70))
-	.setHitBox(-10, 0, 39, 18, point(32, 0))
+	.setHitBox(-10, 0, 31, 18, point(26, 0))
 	.specification.setDamage(15)
 	.specification.setRate(2500)
 	.registerAsHeldWeapon();
