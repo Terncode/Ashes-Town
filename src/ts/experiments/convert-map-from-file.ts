@@ -17,7 +17,7 @@ interface TemplateData {
     id: string;
     fnName: string;
     fileName: string;
-    mock: string;
+    imports: string;
     width: string;
     height: string;
     tilesData: string;
@@ -31,7 +31,7 @@ const template = (data: TemplateData) => [
 	`import { World } from '../world';`,
 	`import { ServerEntity, ServerMap, MapUsage } from '../serverInterfaces';`,
 	`import { createServerMap, deserializeMap } from '../serverMap';`,
-	`import { MapType, TileType } from '../../common/interfaces';${data.mock}`,
+	`import { MapType, TileType } from '../../common/interfaces';${data.imports}`,
 	``,
 	`const mapData = { width: ${data.width}, height: ${data.height}, tiles: '${data.tilesData}' };`,
 	`//const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', '${data.id}.json'), 'utf8'));`,
@@ -109,9 +109,12 @@ function main() {
 
 	const mapData = generateAddable(data.entities);
 
-	let mock = '';
+	let imports = '';
 	if (mapData.missingEntity) {
-		mock = `\nimport { mockPaletteManager } from '../../common/ponyInfo';`;
+		imports += `\nimport { mockPaletteManager } from '../../common/ponyInfo';`;
+	}
+	if (mapData.hasFlipped) {
+		imports += `\nimport { setFacingRight } from '../../common/entityUtils';`;
 	}
 
 	const tilesData = generateTile(data);
@@ -125,7 +128,7 @@ function main() {
 		fileName,
 		id,
 		mapDataCode: mapData.code,
-		mock,
+		imports,
 		tilesData,
 	};
 
