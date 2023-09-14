@@ -333,7 +333,7 @@ export class ClientActions extends ClientActionsTemplate {
 	entityList(value: { name: string; x: number; y: number; }[]) {
 		if (DEVELOPMENT || BETA) {
 			const entitiesText = true; // set this to false if you want old output
-			const list = value.map(({ name, x, y }) => `${entitiesText ? 'add(entities.' : ''}${name}(${x.toFixed(3)}, ${y.toFixed(3)})${entitiesText ? ');' : ''}`).join('\n');
+			const list = value.map(({ name, x, y }) => `${entitiesText ? 'add(entities.' : ''}${name}(${x.toFixed(5)}, ${y.toFixed(3)})${entitiesText ? ');' : ''}`).join('\n');
 			console.log(`ENTITIES:\n${list}`);
 		}
 	}
