@@ -344,6 +344,17 @@ export const triggerStableDoorDoor2 = registerMix(n('triggerStableDoorDoor2'),
 export const triggerManhole = registerMix(n('trigger-manhole'),
 	mixTrigger(-18, -8, 36, 26, false));
 
+//bounds - prevents objects from spawning
+export const dummy1x1 = registerMix(n('dummy1x1'), mixBounds(0, 0, 32 * 1, 24 * 1));
+export const dummy2x1 = registerMix(n('dummy2x1'), mixBounds(0, 0, 32 * 2, 24 * 1));
+export const dummy2x2 = registerMix(n('dummy2x2'), mixBounds(0, 0, 32 * 2, 24 * 2));
+export const dummy2x3 = registerMix(n('dummy2x3'), mixBounds(0, 0, 32 * 2, 24 * 3));
+export const dummy2x4 = registerMix(n('dummy2x4'), mixBounds(0, 0, 32 * 2, 24 * 4));
+export const dummy4x1 = registerMix(n('dummy4x1'), mixBounds(0, 0, 32 * 4, 24 * 1));
+export const dummy4x2 = registerMix(n('dummy4x2'), mixBounds(0, 0, 32 * 4, 24 * 2));
+export const dummy4x3 = registerMix(n('dummy4x3'), mixBounds(0, 0, 32 * 4, 24 * 3));
+export const dummy4x4 = registerMix(n('dummy4x4'), mixBounds(0, 0, 32 * 4, 24 * 4));
+
 //grave
 export const grave = registerMix(n('grave'),
 	mixDrawSeasonal({
