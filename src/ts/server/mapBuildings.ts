@@ -209,7 +209,7 @@ export function caveElevator(x: number, y: number, ins: boolean, world: World, m
 	add(entities.collider1x1NWnofly(x + 0.53125, y + 3.25));
 	add(entities.collider1x3nofly (x - 0.71875, y + 1.375));
 	add(entities.collider1x3nofly (x + 2.46875, y + 1.375));
-	add(entities.collider4x1nofly (x - 0.71875, y + 1.375));
+	add(entities.collider4x2nofly (x - 0.71875, y + 1));
 	add(entities.collider3x2nofly (x - 0.21875, y + 1.625));
 	add(entities.collider1x1NEnofly (x + 1.75, y + 3.25));
 	if (ins) {

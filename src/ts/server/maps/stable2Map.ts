@@ -1198,17 +1198,17 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableStandLibrary2(19.84375, 63.58333333333333));
 	add(entities.stableStandLibrary1(18, 63.58333333333333));
 	add(entities.stableLibraryBookshelfLong3(20.46875, 60.5));
-	add(entities.stableLibraryBookshelfSide2(18.03125, 61.41666666666667));
+	add(entities.stableLibraryBookshelfSide(18.3125, 61.41666666666667));
 	add(entities.stableLibraryBookshelf3(18.71875, 60.5));
 	add(entities.stableLibraryBookshelfLong1(10.96875, 64.5));
-	add(entities.stableLibraryBookshelfSideLong2(10.28125, 65));
+	add(entities.stableLibraryBookshelfSideLong(10.5625, 65));
 	add(entities.stableLibraryBookshelfLong1(10.96875, 68.04166666666667));
-	add(entities.stableLibraryBookshelfSideLong2(10.28125, 68.66666666666667));
+	add(entities.stableLibraryBookshelfSideLong(10.5625, 68.66666666666667));
 	add(entities.stableLibraryBookshelfLong1(10.96875, 71.70833333333333));
 	add(entities.stableLibraryBookshelfLong1(14.25, 64.5));
 	add(entities.stableLibraryBookshelfLong3(14.25, 68.04166666666667));
 	add(entities.stableLibraryBookshelfLong2(14.25, 71.70833333333333));
-	add(entities.stableLibraryBookshelfSide(23.125, 71.54166666666667));
+	add(setFacingRight(entities.stableLibraryBookshelfSide(23.4375, 71.54166666666667)));
 	add(entities.stableLibraryBookshelfLong2(58.53125, 13.583333333333334));
 	add(entities.stableLibraryBookshelfLong1(62.28125, 13.583333333333334));
 

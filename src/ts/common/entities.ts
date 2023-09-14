@@ -3735,7 +3735,7 @@ export const stablemedicalsofa2 = doodad(n('stable-medicalsofa2'), sprites.stabl
 	));
 
 export const erPanel = doodad(n('erPanel'), sprites.stableEntrancePanel, 18, 44, 0,
-	mixColliderRounded(-24, 9, 50, 18, 5, true));
+	mixColliderRounded(-24, -13, 50, 19, 5, true));
 
 //stable door entrance vaultdoor
 export const vaultdoorInside = doodad(n('vaultdoorinside'), sprites.vaultdoor_inside, 46, 102, 0,
@@ -6818,7 +6818,7 @@ export const caveEDoors = doodad(n('caveEDoors'), sprites.elevatorcave_doors, 0,
 export const caveEDoors2 = doodad(n('caveEDoors2'), sprites.elevatorcave_doors2, 0, 54, 0);
 export const caveEDoorRight = doodad(n('caveEDoorRight'), sprites.elevatorcave_doorsright, 0, 61, 0);
 export const caveEPlanks1 = doodad(n('caveEPlanks1'), sprites.elevatorcave_planks, 0, -2, 0, mixOrder(5));
-export const caveEPlanks2 = doodad(n('caveEPlanks2'), sprites.elevatorcave_planks, 0, 133, 0, mixOrder(1));
+export const caveEPlanks2 = doodad(n('caveEPlanks2'), sprites.elevatorcave_planks, 0, 133, 0, mixOrder(1), mixFlags(EntityFlags.SeeThrough));
 export const caveEBar1 = doodad(n('caveEBar1'), sprites.elevatorcave_bar, 0, 80, 0, mixOrder(1));
 export const caveEBar2 = doodad(n('caveEBar2'), sprites.elevatorcave_bar, 0, 168, 0);
 export const caveEbarBot = doodad(n('caveEbarBot'), sprites.elevatorcave_barbottom, 0, 0, 0);
@@ -7536,18 +7536,11 @@ export const stablePipes2 = doodad(n('stablePipes2'), sprites.stablePipes_pipes2
 export const stablePipes3 = doodad(n('stablePipes3'), sprites.stablePipes_pipes3, -5, 71, 0, stablePipesCollider, mixOrder(5));
 export const stablePipes4 = doodad(n('stablePipes4'), sprites.stablePipes_pipes4, -10, 71, 0, stablePipesCollider, mixOrder(5));
 export const stablePipes5 = doodad(n('stablePipes5'), sprites.stablePipes_pipes5, -3, 62, 0, mixColliderRect(5, 0, 21, 4), mixOrder(5));
-export const stablePipesHorizontal1 = doodad(n('stablePipesHorizontal1'), sprites.stablePipes_pipesHorizontal1, -2, 66, 0, mixOrder(5));
-export const stablePipesHorizontal2 = doodad(n('stablePipesHorizontal2'), sprites.stablePipes_pipesHorizontal2, 0, 66, 0, mixOrder(5));
-export const stablePipesHorizontal3 = doodad(n('stablePipesHorizontal3'), sprites.stablePipes_pipesHorizontal3, 91, 66, 0, mixOrder(5));
-
-export const stablePipesVentilation1 = doodad(n('stablePipesVentilation1'), sprites.stablePipes_pipeVentilation1, 0, 60, 0, mixOrder(5));
-export const stablePipesVentilation2 = doodad(n('stablePipesVentilation2'), sprites.stablePipes_pipeVentilation2, 0, 60, 0, mixOrder(5));
-export const stablePipesVentilationZig1 = doodad(n('stablePipesVentilationZig1'), sprites.stablePipes_pipeVentilationZig1, 0, 66, 0, mixOrder(5));
-export const stablePipesVentilationZig2 = doodad(n('stablePipesVentilationZig2'), sprites.stablePipes_pipeVentilationZig2, 0, 66, 0, mixOrder(5));
-export const stablePipesVentilationCorner1 = doodad(n('stablePipesVentilationCorner1'), sprites.stablePipes_pipeVentilationCorner1, 0, 68, 0, mixOrder(5));
-export const stablePipesVentilationCorner2 = doodad(n('stablePipesVentilationCorner2'), sprites.stablePipes_pipeVentilationCorner2, 0, 68, 0, mixOrder(5));
-export const stablePipesVentilationCorner3 = doodad(n('stablePipesVentilationCorner3'), sprites.stablePipes_pipeVentilationCorner3, 0, 62, 0, mixOrder(5));
-export const stablePipesVentilationCorner4 = doodad(n('stablePipesVentilationCorner4'), sprites.stablePipes_pipeVentilationCorner4, 0, 62, 0, mixOrder(5));
+export const stablePipesHorizontal = doodad(n('stablePipesHorizontal'), sprites.stablePipes_pipesHorizontal, 15, 60, 0, mixOrder(5));
+export const stablePipesVentilation = doodad(n('stablePipesVentilation'), sprites.stablePipes_pipeVentilation, 18, 60, 0, mixOrder(5));
+export const stablePipesVentilationZig = doodad(n('stablePipesVentilationZig'), sprites.stablePipes_pipeVentilationZig, 18, 66, 0, mixOrder(5));
+export const stablePipesVentilationCorner1 = doodad(n('stablePipesVentilationCorner1'), sprites.stablePipes_pipeVentilationCorner1, 12, 68, 0, mixOrder(5));
+export const stablePipesVentilationCorner2 = doodad(n('stablePipesVentilationCorner2'), sprites.stablePipes_pipeVentilationCorner2, 12, 62, 0, mixOrder(5));
 
 export const stableDrain1 = doodad(n('stableDrain1'), sprites.stablePipes_drain1, 12, -7, 0);
 export const stableDrain2 = doodad(n('stableDrain2'), sprites.stablePipes_drain2, 6, -6, 0);
@@ -8133,10 +8126,8 @@ export const stableLibraryBookshelf3 = registerMix(n('stableLibraryBookshelf3'),
 export const stableLibraryBookshelfLong1 = registerMix(n('stableLibraryBookshelfLong1'), mixDraw(sprites.stableLibrary_bookshelfLong1, 0, 74), mixColliderRect(-8, -12, 118, 19), mixLightSprite(sprites.bookshelfLong_light, 0xffffffff, 0, 74), bookshelfLongLight, mixFlags(EntityFlags.SeeThrough | EntityFlags.Interactive), bookshelfInteractLong, giveBook);
 export const stableLibraryBookshelfLong2 = registerMix(n('stableLibraryBookshelfLong2'), mixDraw(sprites.stableLibrary_bookshelfLong2, 0, 74), mixColliderRect(-8, -12, 118, 19), mixLightSprite(sprites.bookshelfLong_light, 0xffffffff, 0, 74), bookshelfLongLight, mixFlags(EntityFlags.SeeThrough | EntityFlags.Interactive), bookshelfInteractLong, giveBook);
 export const stableLibraryBookshelfLong3 = registerMix(n('stableLibraryBookshelfLong3'), mixDraw(sprites.stableLibrary_bookshelfLong3, 0, 74), mixColliderRect(-8, -12, 118, 19), mixLightSprite(sprites.bookshelfLong_light, 0xffffffff, 0, 74), bookshelfLongLight, mixFlags(EntityFlags.SeeThrough | EntityFlags.Interactive), bookshelfInteractLong, giveBook);
-export const stableLibraryBookshelfSide = doodad(n('stableLibraryBookshelfSide'), sprites.stableLibrary_bookshelfSide, 0, 75, 0, mixColliderRect(-12, -4, 44, 36), mixFlags(EntityFlags.SeeThrough | EntityFlags.Interactive), bookshelfInteractSide, giveBook);
-export const stableLibraryBookshelfSide2 = doodad(n('stableLibraryBookshelfSide2'), sprites.stableLibrary_bookshelfSide2, 0, 75, 0, mixColliderRect(-12, -4, 44, 36), mixFlags(EntityFlags.SeeThrough | EntityFlags.Interactive), bookshelfInteractSide, giveBook);
-export const stableLibraryBookshelfSideLong = doodad(n('stableLibraryBookshelfSideLong'), sprites.stableLibrary_bookshelfSideLong, 0, 75, 0, mixColliderRect(-12, -4, 44, 76), mixFlags(EntityFlags.SeeThrough | EntityFlags.Interactive), bookshelfInteractSideLong, giveBook);
-export const stableLibraryBookshelfSideLong2 = doodad(n('stableLibraryBookshelfSideLong2'), sprites.stableLibrary_bookshelfSideLong2, 0, 75, 0, mixColliderRect(-12, -4, 44, 76), mixFlags(EntityFlags.SeeThrough | EntityFlags.Interactive), bookshelfInteractSideLong, giveBook);
+export const stableLibraryBookshelfSide = doodad(n('stableLibraryBookshelfSide'), sprites.stableLibrary_bookshelfSide, 9, 75, 0, mixColliderRect(-21, -4, 44, 36), mixFlags(EntityFlags.SeeThrough | EntityFlags.Interactive), bookshelfInteractSide, giveBook);
+export const stableLibraryBookshelfSideLong = doodad(n('stableLibraryBookshelfSideLong'), sprites.stableLibrary_bookshelfSideLong, 9, 75, 0, mixColliderRect(-21, -4, 44, 76), mixFlags(EntityFlags.SeeThrough | EntityFlags.Interactive), bookshelfInteractSideLong, giveBook);
 
 export const stableLibraryBook1 = doodad(n('stableLibraryBook1'), sprites.stableLibrary_book1, 0, 0, 0, mixOrder(1), mixInteract(1, 1, 13, 15, 2));
 export const stableLibraryBook1Tall = doodad(n('stableLibraryBook1Tall'), sprites.stableLibrary_book1, 0, 6, 0, mixOrder(1), mixInteract(1, -5, 13, 15, 2));
