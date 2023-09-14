@@ -14,8 +14,6 @@ import {
 import { isTileLocked, getMapInfo, setTile, hasAnyClients, createMinimap, loadMap, setMapLimits, addLightToLightController, removeLightFromLightController } from './serverMap';
 import { getModInfo } from './accountUtils';
 import { IAccount } from './db';
-import { PartyService } from './services/party';
-import { NotificationService } from './services/notification';
 import { AroundEntry, ServerLiveSettings, ServerConfig, AccountParty } from '../common/adminInterfaces';
 import { fixPosition, updateEntity, pushRemoveEntityToClient, pushUpdateEntityToClient, pushUpdateEntity } from './entityUtils';
 import { isBanned, isShadowed, supporterData } from '../common/adminUtils';
@@ -33,10 +31,9 @@ import { logger } from './logger';
 import { updateCamera, centerCameraOn } from '../common/camera';
 import { timingStart, timingEnd, timingUpdate } from './timing';
 import { getEntityTypeName } from '../common/entities';
-import { toFriendOnline, toFriendOffline, FriendsService } from './services/friends';
+import { toFriendOnline, toFriendOffline } from './services/friends';
 // import { Pool, createPool } from './pool';
 import { isStaticCollision, fixCollision, updatePosition } from '../common/collision';
-import { HidingService } from './services/hiding';
 import { generateRegionCollider, generateRegionWalkableMap, getRegionGlobal } from '../common/region';
 import { getTile, updateTileIndices } from '../common/tileUtils';
 import { removeEntityFromRegion, replaceEntityInRegion } from './serverRegion';
@@ -56,7 +53,6 @@ import { createBoatRentalsMap } from './maps/boatrentals';
 import { createHouse2Map } from './maps/house2Map';
 import { CloudController } from './controllers/cloudController';
 import { WallController } from './controllers/wallController';
-import { FreezeService } from './services/freezeService';
 import { InventoriesHandler } from './inventoriesHandler';
 import { correctedClientInventory } from './inventoryServerUtils';
 import { lDeathDrowned, lDeathRadioActive, lShrunkInventory } from './localization/langMisc';
@@ -64,7 +60,6 @@ import { isFlying } from '../common/entityUtils';
 import { random } from '../lodash';
 import { getWalkableState } from '../common/walkable';
 import { AIcontroller } from './controllers/aiController';
-import { PlayerTradeService } from './services/playerTradeService';
 import { ClientsMapper } from './serverUtils';
 import { WeatherController } from './controllers';
 import { saySystem } from './chat';
@@ -72,6 +67,7 @@ import { lUpdateNotif1 } from '../common/localization/langCommon';
 import { stringifyInventory } from '../common/inventory';
 import { getWriterBuffer } from '../common/binary/binaryWriter';
 import { createMainMapOld } from './maps/mainMapOld';
+import { ServerServices } from './services/clientServicers';
 
 interface AddedEntity {
 	name: string;
@@ -124,12 +120,7 @@ export class World {
 	private reservedIdsByKey = new Map<string, ReservedID>();
 	constructor(
 		public readonly server: ServerConfig,
-		private readonly partyService: PartyService,
-		private readonly friendsService: FriendsService,
-		public readonly hidingService: HidingService,
-		public readonly freezeService: FreezeService,
-		public readonly playerTradeService: PlayerTradeService,
-		private readonly notifications: NotificationService,
+		public readonly serverServices: ServerServices,
 		private readonly getSettings: GetSettings,
 		private readonly liveSettings: ServerLiveSettings,
 		private readonly socketStats: SocketStats,
@@ -140,7 +131,7 @@ export class World {
 
 		attachDebugMethod('world', this);
 
-		partyService.partyChanged.subscribe(client => {
+		this.serverServices.services.party.partyChanged.subscribe(client => {
 			if (client.isConnected() && client.map.usage === MapUsage.Party) {
 				if (
 					client.party && client.party.leader === client && client.map.instance === client.accountId &&
@@ -381,7 +372,7 @@ export class World {
 
 		addToRegion(client.pony, getRegionGlobal(map, x, y), map);
 		fixPosition(client.pony, map, x, y, true, true);
-		this.freezeService.clientConnectOrMapChange(client);
+		this.serverServices.services.freeze.clientConnectOrMapChange(client);
 		client.reporter.systemLog(`Switched map to [${client.map.id}]`);
 	}
 	// main
@@ -699,7 +690,7 @@ export class World {
 		timingEnd();
 
 		timingStart('cleanup parties');
-		this.partyService.cleanupParties();
+		this.serverServices.services.party.cleanupParties();
 		timingEnd();
 
 		timingEnd();
@@ -787,8 +778,7 @@ export class World {
 		client.myEntity(client.pony.id, client.characterName, client.character.info!, client.characterId, client.pony.crc || 0);
 
 		this.activeClients.pushClient(client);
-		this.partyService.clientConnected(client);
-		this.hidingService.connected(client);
+		this.serverServices.clientConnected(client);
 
 		let map = findOrCreateMapForClient(this, (client.characterState.map as MapId) || 'main', client);
 		if (!map) {
@@ -821,7 +811,7 @@ export class World {
 		this.inventories.clientJoin(client);
 		correctedClientInventory(client);
 		if (client.inventory.get().items.length > client.inventory.size()) {
-			const id = this.notifications.addNotification(client, {
+			const id = this.serverServices.services.notifications.addNotification(client, {
 				id: 0,
 				sender: client,
 				name: '',
@@ -830,7 +820,7 @@ export class World {
 				message: client.localization.get(lShrunkInventory),
 				flags: NotificationFlags.Accept,
 				accept : () => {
-					this.notifications.removeNotification(client, id);
+					this.serverServices.services.notifications.removeNotification(client, id);
 				},
 			});
 		}
@@ -889,7 +879,7 @@ export class World {
 		}
 
 		if (this.liveSettings.updating) {
-			this.notifications.addNotification(client, updateNotification(client));
+			this.serverServices.services.notifications.addNotification(client, updateNotification(client));
 		}
 
 		// TEMP: duplicate pony bug
@@ -906,9 +896,7 @@ export class World {
 				}
 			}
 		}
-		this.freezeService.clientConnectOrMapChange(client, true);
-		this.playerTradeService.clientConnected(client);
-
+		this.serverServices.clientOnMapChange(client);
 		timingEnd();
 	}
 	getClientByEntityId(entityId: number) {
@@ -1000,7 +988,7 @@ export class World {
 				client.actionParam(-1, Action.KickReason, undefined, reasonString);
 			}
 			this.joinQueue.removeClient(client);
-			this.notifications.rejectAll(client);
+			this.serverServices.services.notifications.rejectAll(client);
 			this.leaveClient(client);
 			client.leaveReason = leaveReason;
 			client.left(reason);
@@ -1043,7 +1031,7 @@ export class World {
 				this.updateClientAccount(client, account);
 				for (const c of this.activeClients.clients) {
 					if (c.mod && c.selected === client.pony) {
-						pushUpdateEntityToClient(c, { entity: client.pony, flags: UpdateFlags.Options, options: { modInfo: getModInfo(client, c, this.freezeService) } });
+						pushUpdateEntityToClient(c, { entity: client.pony, flags: UpdateFlags.Options, options: { modInfo: getModInfo(client, c, this.serverServices.services.freeze) } });
 					}
 				}
 			}
@@ -1097,9 +1085,8 @@ export class World {
 	}
 	private shadow(client: IClient) {
 		client.shadowed = true;
-		this.partyService.clientDisconnected(client);
-		this.friendsService.clientDisconnected(client);
-		this.notifications.dismissAll(client);
+		this.serverServices.clientDisconnected(client);
+		this.serverServices.services.notifications.dismissAll(client);
 
 		if (client.pony.region) {
 			for (const c of client.pony.region.clients) {
@@ -1112,7 +1099,7 @@ export class World {
 	// update notification
 	notifyUpdate() {
 		for (const client of this.activeClients.clients) {
-			this.notifications.addNotification(client, updateNotification(client));
+			this.serverServices.services.notifications.addNotification(client, updateNotification(client));
 		}
 	}
 	saveClientStates() {

@@ -1879,7 +1879,7 @@ export function createCopyMainMap(world: World): ServerMap {
 							}
 						});
 						setTimeout(() => {
-							world['playerTradeService'/* accesing private propery */].requestTrade(selfClient, fakeClient);
+							world.serverServices.services.playerTrade.requestTrade(selfClient, fakeClient);
 						});
 					}
 				}

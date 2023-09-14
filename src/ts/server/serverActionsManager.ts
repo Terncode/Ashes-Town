@@ -1,40 +1,33 @@
 import { SocketClient, ClientExtensions } from 'ag-sockets';
 import * as fs from 'fs';
 import { noop, random } from 'lodash';
-import { HOUR,  SEASON, HOLIDAY, UNHIDE_TIMEOUT, MINUTE } from '../common/constants';
+import { HOUR,  SEASON, HOLIDAY, MINUTE } from '../common/constants';
 import { ServerConfig, Settings } from '../common/adminInterfaces';
 
 import {
-	updateAccountSafe, timeoutAccount, reportInviteLimitAccount, reportSwearingAccount, reportSpammingAccount,
-	reportFriendLimitAccount
+	updateAccountSafe, timeoutAccount, reportSwearingAccount, reportSpammingAccount,
 } from './api/admin-accounts';
 import { ServerActions } from './serverActions';
 import { IClient, AccountService, GetSettings, SocketStats, TokenData } from './serverInterfaces';
-import { createReportSwears, createReportForbidden, reportInviteLimit, createReportSuspicious } from './reporting';
+import { createReportSwears, createReportForbidden, createReportSuspicious } from './reporting';
 import { createSpamChecker } from './spamChecker';
-import { NotificationService } from './services/notification';
 import { CounterService } from './services/counter';
-import { HidingService, pollHidingDataSave, hidingDataPath } from './services/hiding';
-import { PartyService } from './services/party';
-import { World, findClientByAccountId } from './world';
-import { log, chat } from './logger';
+import { pollHidingDataSave, hidingDataPath } from './services/hiding';
+import { World } from './world';
+import { chat } from './logger';
 import { createSay, LogChat } from './chat';
 import { createRunCommand, createCommands, getSpamCommandNames } from './commands';
 import { createIgnorePlayer, findClientByEntityId, createClientAndPony } from './playerUtils';
 import { createUpdateSettings } from './api/account';
-import { findAccountSafe, updateAccount, SupporterInvite, Account, IAccount, findFriendIds, findHideIds } from './db';
-import { SupporterInvitesService } from './services/supporterInvites';
+import { findAccountSafe, updateAccount, Account, IAccount, findFriendIds, findHideIds } from './db';
 import { createMove } from './move';
 import { liveSettings } from './liveSettings';
 import { createIsSuspiciousMessage } from '../common/security';
 import { updateCharacterState } from './characterUtils';
-import { FriendsService } from './services/friends';
 import { config } from './config';
 import { parseSeason, parseHoliday } from '../common/utils';
-import { MoneyTransferService } from './services/moneyTransferService';
-import { FreezeService } from './services/freezeService';
-import { PlayerTradeService } from './services/playerTradeService';
 import { ClientActionsTemplate } from '../common/clientActionsTemplate';
+import { createServices } from './services/clientServicers';
 
 async function refreshSettings(account: IAccount) {
 	const a = await Account.findOne({ _id: account._id }, 'settings').exec();
@@ -47,21 +40,11 @@ async function refreshSettings(account: IAccount) {
 export function createServerActionsFactory(
 	server: ServerConfig, settings: Settings, getSettings: GetSettings, socketStats: SocketStats
 ) {
-	const reportInviteLimitFunc = reportInviteLimit(reportInviteLimitAccount, `Party invite limit`);
-	const reportFriendLimitFunc = reportInviteLimit(reportFriendLimitAccount, `Friend request limit`);
-	const moneyTransferLimitFunc = reportInviteLimit(reportFriendLimitAccount, `Caps request limit`);
-	const tradeLimitFunc = reportInviteLimit(reportFriendLimitAccount, `Trade request limit`);
-	const notifications = new NotificationService();
-	const party = new PartyService(notifications, reportInviteLimitFunc);
-	const moneyTransfer = new MoneyTransferService(notifications, moneyTransferLimitFunc);
-	const playerTradeService = new PlayerTradeService(notifications, tradeLimitFunc);
-	const supporterInvites = new SupporterInvitesService(SupporterInvite, notifications, log);
-	const friends = new FriendsService(notifications, reportFriendLimitFunc);
 	let world: World;
-	const hiding = new HidingService(UNHIDE_TIMEOUT, notifications, accountId => findClientByAccountId(world, accountId), log);
 	const ignorePlayer = createIgnorePlayer(updateAccount);
-	const freezeService = new FreezeService(notifications, hiding, ignorePlayer, () => world);
-	world = new World(server, party, friends, hiding, freezeService, playerTradeService, notifications, getSettings, liveSettings, socketStats);
+	const serviceObj = createServices(() => world, ignorePlayer);
+	world = new World(server, serviceObj, getSettings, liveSettings, socketStats);
+
 	const spamCounter = new CounterService<string>(2 * HOUR);
 	const rapidCounter = new CounterService<number>(1 * MINUTE);
 	const swearsCounter = new CounterService<string>(2 * HOUR);
@@ -76,16 +59,16 @@ export function createServerActionsFactory(
 	try {
 		const hidingData = fs.readFileSync(hidingDataPath(server.id), 'utf8');
 		if (hidingData) {
-			hiding.deserialize(hidingData);
+			serviceObj.services.hiding.deserialize(hidingData);
 		}
 	} catch { }
 
-	pollHidingDataSave(hiding, server.id);
+	pollHidingDataSave(serviceObj.services.hiding, server.id);
 
-	hiding.changes.subscribe(({ by, who }) => world.notifyHidden(by, who));
-	hiding.unhidesAll.subscribe(by => world.kickByAccount(by));
+	serviceObj.services.hiding.changes.subscribe(({ by, who }) => world.notifyHidden(by, who));
+	serviceObj.services.hiding.unhidesAll.subscribe(by => world.kickByAccount(by));
 
-	hiding.start();
+	serviceObj.services.hiding.start();
 	spamCounter.start();
 	swearsCounter.start();
 	forbiddenCounter.start();
@@ -94,7 +77,7 @@ export function createServerActionsFactory(
 
 	const commands = createCommands(world);
 	const spamCommands = getSpamCommandNames(commands);
-	const runCommand = createRunCommand({ world, notifications, random, liveSettings, party }, commands);
+	const runCommand = createRunCommand({ world, notifications: serviceObj.services.notifications, random, liveSettings, party: serviceObj.services.party }, commands);
 	const updateSettings = createUpdateSettings(findAccountSafe);
 	const accountService: AccountService = {
 		update: updateAccountSafe,
@@ -119,10 +102,10 @@ export function createServerActionsFactory(
 		createClientAndPony(client, friendIds, hideIds, server, world);
 
 		return new ServerActions(
-			client, world, notifications, party, supporterInvites, itemsService, playerTradeService, moneyTransfer, freezeService, getSettings, server, say, move, hiding,
-			accountService, ignorePlayer, findClientByEntityId, friends
+			client, world, serviceObj, getSettings, server, say, move,
+			accountService, ignorePlayer, findClientByEntityId
 		);
 	}
 
-	return { world, hiding, createServerActions };
+	return { world, hiding: serviceObj.services.hiding, createServerActions };
 }

@@ -936,7 +936,7 @@ export function createCommands(world: World): Command[] {
 			execWithFileName(client, message, fileName => saveEntitiesToFile(client.map, pathTo('store', `${fileName}.txt`)));
 		}),
 		command(['savehides'], '/savehides - save hides to file', 'superadmin', async ({ world }, client) => {
-			const json = world.hidingService.serialize();
+			const json = world.serverServices.services.hiding.serialize();
 			await writeFileAsync(pathTo('store', 'hides.json'), json, 'utf8');
 			saySystem(client, 'saved');
 		}),
@@ -944,7 +944,7 @@ export function createCommands(world: World): Command[] {
 			throw new Error(message || 'test');
 		}),
 		command(['unfreezeall'], '/unfreezeall - unfreezes all frozen clients', 'op', (context, client) => {
-			const result = context.world.freezeService.unfreezeAll(client);
+			const result = context.world.serverServices.services.freeze.unfreezeAll(client);
 			if (result) {
 				saySystem(client, `Unfroze ${result}!`);
 			} else {

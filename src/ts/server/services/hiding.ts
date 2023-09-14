@@ -2,7 +2,7 @@ import * as fs from 'fs';
 import { Subject } from 'rxjs';
 import { HIDE_LIMIT, MINUTE } from '../../common/constants';
 import { NotificationFlags, RoleState } from '../../common/interfaces';
-import { IClient, ServerNotification } from '../serverInterfaces';
+import { IClient, IClientService, ServerNotification } from '../serverInterfaces';
 import { systemMessage, logger } from '../logger';
 import { NotificationService } from './notification';
 import { includes } from '../../common/utils';
@@ -47,7 +47,7 @@ export function pollHidingDataSave(hiding: HidingService, serverId: string) {
 	setInterval(() => saveHidingData(hiding, serverId), 10 * MINUTE);
 }
 
-export class HidingService {
+export class HidingService implements IClientService {
 	changes = new Subject<Hide>();
 	unhidesAll = new Subject<string>();
 	private hides = new Map<string, Map<string, number>>();
@@ -110,7 +110,7 @@ export class HidingService {
 
 		return { account, hidden, hiddenBy, permaHidden: [], permaHiddenBy: [] };
 	}
-	connected(client: IClient) {
+	clientConnected(client: IClient) {
 		const hides = this.hides.get(client.accountId);
 
 		if (hides) {

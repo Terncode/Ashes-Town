@@ -4,7 +4,7 @@ import { PartyFlags, NotificationFlags } from '../../common/interfaces';
 import { AccountFlags } from '../../common/adminInterfaces';
 import { removeItem, hasFlag, includes, isNullUndefined, getSupData } from '../../common/utils';
 import { PARTY_LIMIT, HOUR, SECOND, PARTY_LEADER_TIMEOUT } from '../../common/constants';
-import { ServerParty, IClient, MapUsage } from '../serverInterfaces';
+import { ServerParty, IClient, MapUsage, IClientService } from '../serverInterfaces';
 import { NotificationService } from './notification';
 import { ActionLimiter, LimiterResult } from './actionLimiter';
 import { saySystem } from '../chat';
@@ -38,7 +38,7 @@ function findClientInParties(parties: ServerParty[], accountId: string) {
 	return { party: undefined, index: 0 };
 }
 
-export class PartyService {
+export class PartyService implements IClientService {
 	parties: ServerParty[] = [];
 	partyChanged = new Subject<IClient>();
 	private id = 0;

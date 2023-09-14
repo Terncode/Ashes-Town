@@ -1,6 +1,6 @@
 import { ActionLimiter, LimiterResult } from './actionLimiter';
 import { HOUR, TRADE_RANGE, MINUTE, TRADE_SLOTS, MAX_MONEY_TRANSFER, INV_DEFAULT_STACK } from '../../common/constants';
-import { IClient } from '../serverInterfaces';
+import { IClient, IClientService } from '../serverInterfaces';
 import { saySystem } from '../chat';
 import { isHiddenBy } from '../playerUtils';
 import { NotificationService } from './notification';
@@ -45,7 +45,7 @@ interface TradeTracker {
 	player1: PlayerTracker;
 }
 
-export class PlayerTradeService {
+export class PlayerTradeService implements IClientService {
 	private readonly declines = new ActionLimiter(DECLINE_WINDOW, DECLINE_LIMIT);
 	private readonly expirations = new Map<number, NodeJS.Timeout>();
 	private tradeTracker = new Map<number, TradeTracker>();
@@ -382,6 +382,12 @@ export class PlayerTradeService {
 			tradeObj[2].client = client;
 			tradeObj[2].inventoryClone = client.inventory.get();
 			this.updateInterface(tradeObj[1]);
+		}
+	}
+	clientOnMapChange(client: IClient) {
+		const tradeObj = this.getClientTrade(client);
+		if (tradeObj) {
+			this.destroyTrade(tradeObj[1]);
 		}
 	}
 

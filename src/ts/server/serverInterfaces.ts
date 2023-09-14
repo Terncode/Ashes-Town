@@ -467,3 +467,8 @@ export interface ActivePickable extends ActiveIntractableInterface {
 	onInteract?: (event: ITradeEvent) => void;
 }
 
+export interface IClientService {
+    clientDisconnected?(client: IClient): void;
+    clientConnected?(client: IClient): void;
+	clientOnMapChange?(client: IClient): void;
+}

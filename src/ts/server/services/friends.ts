@@ -2,7 +2,7 @@ import { NotificationFlags, FriendStatusFlags, FriendStatusData } from '../../co
 import { HOUR, FRIENDS_LIMIT } from '../../common/constants';
 import { AccountFlags } from '../../common/adminInterfaces';
 import { getSupData, hasFlag } from '../../common/utils';
-import { IClient } from '../serverInterfaces';
+import { IClient, IClientService } from '../serverInterfaces';
 import { addFriend, removeFriend } from '../accountUtils';
 import { saySystem } from '../chat';
 import { logger } from '../logger';
@@ -62,7 +62,7 @@ export function toFriend(client: IClient): FriendStatusData {
 	}
 }
 
-export class FriendsService {
+export class FriendsService implements IClientService {
 	private limiter = new ActionLimiter(REJECTED_TIMEOUT, REJECTED_LIMIT);
 	private pending = new Map<string, Set<string>>();
 	constructor(

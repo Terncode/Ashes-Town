@@ -1,4 +1,4 @@
-import { IClient, IgnorePlayer, ServerEntity, ServerMap } from '../serverInterfaces';
+import { IClient, IClientService, IgnorePlayer, ServerEntity, ServerMap } from '../serverInterfaces';
 
 import { saySystem } from '../chat';
 import { NotificationService } from './notification';
@@ -65,7 +65,7 @@ const UNHIDE_FIRST = 'You have to unhide victim before you can execute this acti
 const MAX_DISTANCE = 15;
 
 
-export class FreezeService {
+export class FreezeService implements IClientService {
 	private frozenClients = new Map<string, FrozeState>();
 	private possessors = new Map<string, string[]>();
 	private timeouts = new Map<string, NodeJS.Timeout>();
@@ -181,6 +181,12 @@ export class FreezeService {
 				this.possessors.delete(client.accountId);
 			}, MOD_OFFLINE_UNFREEZE_TIMEOUT);
 		}
+	}
+	clientConnected(client: IClient) {
+	 	this.clientConnectOrMapChange(client, true);
+	}
+	clientOnMapChange(client: IClient) {
+		this.clientConnectOrMapChange(client, false);
 	}
 	async freeze(modClient: IClient, target: IClient, useModCords = false): Promise<boolean> {
 		if (!modClient.mod)

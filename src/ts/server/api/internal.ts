@@ -383,7 +383,7 @@ export const createShutdownServer =
 
 			if (live.shutdown) {
 				world.kickAll();
-				saveHidingData(world.hidingService, world.server.id);
+				saveHidingData(world.serverServices.services.hiding, world.server.id);
 			}
 		};
 
