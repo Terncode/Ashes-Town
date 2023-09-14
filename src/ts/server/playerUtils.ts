@@ -22,7 +22,7 @@ import { getModState } from '../common/accountUtils';
 import { getOriginFromHTTP } from './originUtils';
 import { createPony, getAndFixCharacterState, updateCharacterState } from './characterUtils';
 import {
-	updateEntityOptions, canBoopEntity, findPlayersThetCanBeSitOn, updateEntityState, updateEntityExpression,
+	updateEntityOptions, canBoopEntity, findPlayersThatCanBeSitOn, updateEntityState, updateEntityExpression,
 	sendAction, pushUpdateEntityToClient, fixPosition, isHoldingGrapes, stopMoving, updateEntityHealth, isKillable
 } from './entityUtils';
 import { replaceEmojis } from '../common/emoji';
@@ -851,7 +851,7 @@ function checkSuspiciousSitting(client: IClient) {
 	const { x, y } = client.pony;
 	const dist = distanceXY(x, y, client.lastSitX, client.lastSitY);
 
-	if ((now - client.lastSitTime) < SIT_MAX_TIME && dist < SIT_MAX_DIST && findPlayersThetCanBeSitOn(client.map, client.pony)) {
+	if ((now - client.lastSitTime) < SIT_MAX_TIME && dist < SIT_MAX_DIST && findPlayersThatCanBeSitOn(client.map, client.pony)) {
 		client.sitCount++;
 
 		if (client.sitCount > SIT_MAX_COUNT) {

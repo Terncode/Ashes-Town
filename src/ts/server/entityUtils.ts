@@ -323,7 +323,7 @@ export function findPlayerThatCanPickEntity(map: ServerMap, entity: ServerEntity
 	return undefined;
 }
 
-export function findPlayersThetCanBeSitOn(map: ServerMap, entity: ServerEntity) {
+export function findPlayersThatCanBeSitOn(map: ServerMap, entity: ServerEntity) {
 	const { x, y } = getRegionGlobal(map, entity.x, entity.y);
 	const minX = Math.max(x - 1, 0);
 	const minY = Math.max(y - 1, 0);
