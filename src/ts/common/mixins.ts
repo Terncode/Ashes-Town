@@ -1023,10 +1023,19 @@ export function mixDrawShadow(sprite: PaletteRenderable, dx: number, dy: number,
 			const defaultPalette = createPalette(sprites.defaultPalette);
 			base.palettes = [defaultPalette];
 			base.draw = function (batch: PaletteSpriteBatch, options: DrawOptions) {
-				const x = toScreenX(this.x + (this.ox || 0)) - dx;
+				const flipped = hasFlag(base.state, EntityState.FacingRight);
+				const cx = toScreenX(this.x + (this.ox || 0));
+				const x = flipped ? (cx * -1) - dx : cx - dx;
 				const y = toScreenYWithZ(this.y + (this.oy || 0), this.z) - dy;
 				const color = shadowColor === undefined ? options.shadowColor : shadowColor;
+				if (flipped) {
+					batch.save();
+					batch.scale(-1, 1);
+				}
 				sprite.shadow && batch.drawSprite(sprite.shadow, color, defaultPalette, x, y, undefined, options.ghosting);
+				if (flipped) {
+					batch.restore();
+				}
 			};
 		}
 	};
