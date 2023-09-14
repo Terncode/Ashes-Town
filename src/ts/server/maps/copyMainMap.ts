@@ -1468,15 +1468,50 @@ export function createCopyMainMap(world: World): ServerMap {
 	add(entities.wagonCoverGreen(54, 50));
 	add(setFacingRight(entities.wagonCoverGreen(54, 53)));
 
+	const lamppost = (x: number, y: number, right: boolean) => {
+		add(entities.lamppostPole(x, y));
+		if (right) {
+			add(entities.lamppostLamp(x, y));
+			add(entities.lamppostShadow(x + 0.09375, y));
+		} else {
+			add(setFacingRight(entities.lamppostLamp(x + 0.03125, y)));
+			add(setFacingRight(entities.lamppostShadow(x - 0.0625, y)));
+		}
+	};
+	lamppost(70, 20, true);
+	lamppost(80, 20, false);
 
-	add(entities.neonStableV111(144, 21));
-	add(setFacingRight(entities.neonStableV111(144, 23)));
+	function treadmill (x: number, y: number, right: boolean, slow: boolean) {
+		if (right) {
+			add(entities.stableGymTreadmillBehind(x, y + 0.5));
+			add(entities.stableGymTreadmillTop(x, y + 1.5));
+			add(entities.stableGymTreadmillFloor(x, y));
 
-	add(entities.neonRustyV111(146, 21));
-	add(setFacingRight(entities.neonRustyV111(146, 23)));
+			if (slow) {
+				add(entities.stableGymTreadmillAnimated1(x + 0.78125, y + 0.375));
+			} else {
+				add(entities.stableGymTreadmillAnimated2(x + 0.78125, y + 0.375));
+			}
+		} else {
+			add(setFacingRight(entities.stableGymTreadmillBehind(x, y + 0.5)));
+			add(setFacingRight(entities.stableGymTreadmillTop(x, y + 1.5)));
+			add(setFacingRight(entities.stableGymTreadmillFloor(x, y)));
 
-	add(entities.neonV111(148, 22));
-	add(setFacingRight(entities.neonV111(148, 24)));
+			if (slow) {
+				add(setFacingRight(entities.stableGymTreadmillAnimated1(x - 0.78125, y + 0.375)));
+			} else {
+				add(setFacingRight(entities.stableGymTreadmillAnimated2(x - 0.78125, y + 0.375)));
+			}
+		}
+
+	}
+	treadmill(100, 30, false, false);
+	treadmill(100, 35, false, true);
+	treadmill(100, 40, true, false);
+	treadmill(100, 45, true, true);
+
+	add(entities.sewerPipeCorner(110, 30));
+	add(setFacingRight(entities.sewerPipeCorner(110, 35)));
 
 	// follower NPC obstacles testing
 	const followerbarrels = 60;
@@ -1650,7 +1685,11 @@ export function createCopyMainMap(world: World): ServerMap {
 
 	add(entities.collider45deg(190, 150));
 
-
+	add(createSignWithText(85, 120, 'Attacker', `-`, entities.signQuestion));
+	add(createSignWithText(100, 120, 'Attacker', `-`, entities.signQuestion));
+	add(createSignWithText(115, 120, 'Attacker', `-`, entities.signQuestion));
+	add(createSignWithText(130, 120, 'Ghoul', `-`, entities.signQuestion));
+	add(createSignWithText(145, 120, 'Ghoul Feral', `-`, entities.signQuestion));
 	if (DEVELOPMENT) {
 		const entityWeapons = [
 			weapons.wpnMeleeNPCGhoulbite
@@ -1664,11 +1703,11 @@ export function createCopyMainMap(world: World): ServerMap {
 				{ name: 'Ghoul', info: 'ICiOb12eRUVgJydrOzt0Ly89KCh2SEiDWlp5PT13FhZxQUGOQECDUFBxPz+AYU+PeE9VjTx8TUJaTwBwjmGKPTSGUTmVUUCeWkebTTiRXTuEVUlqSjOOjV2Cjl2EYWF1T09XOjqDyU6FglxWOTGOgV2Ofl2Ocl2OYF3QCMgGoAIQA1AgBBiAABijXQAT8IBAR5AUCCSgAAIBIAEsw04CATgAJ6CKSaisAOALLsMMtNwBMXHXiMFB+CEAIAmAMUckAOAyuvTT0AA=' }, //one-eyed
 				{ name: 'Ghoul', info: 'ICqmrJJZTjqmiHI9KCiPlnpyeGBvelabr3RuWVljbE+XmnmBeWxaRUWbenpka056g16gamqWnnyPooCXllm5ekqZmHgvZSd6qkBhXVGZo3iTnm+DjlyOmGuVnXuPmXt8iGVwWVldRkZHbkJwWUmSh2E28xxQbk14gkVjdC6BkRDRAIoGoCgIAMggBABgAACXQAT8IBBRpoSDkQAASwgGEEhRaKADIgBCkAhpwECuAnoIooIgQC0FJNRVaAJiuwzADgLTbjrwJICg/AUghJDEAQBwMcks0AcDPRTUAA==' } //collar+armor piece
 			],
-			spawnSafe: point(122, 39),
-			triggerSafe:  point(122, 39),
+			spawnSafe: point(120, 120),
+			triggerSafe:  point(120, 120),
 			speed: 'walker',
-			automaticArea: rect(117, 34, 10, 10),
-			boundary: rect(117, 34, 10, 10),
+			automaticArea: rect(120, 120, 10, 10),
+			boundary: rect(120, 120, 10, 10),
 			//predefinedDespawnTriggers: [point(55, 81)], // when target walks on depsawn trigger it will despawn entity
 			//predefinedTriggers: [point(52, 84), point(55, 89), point(50, 91), point(46, 89), point(47, 84)], // manually set triggers ingores automaticArea
 			//predefinedSpawns: [point(51, 88)], // will find closest point to target and spawn entity there ignores automaticArea
@@ -1679,11 +1718,11 @@ export function createCopyMainMap(world: World): ServerMap {
 			spawnables: [
 				{ name: 'Feral ghoul', info: 'IByIejyVZlawhmxQSDGggTrEdjpXTDFLQSlPRCkpIhJ8XDZ8bzZWNRtsSBCubjnPYw+JTU1BOCIpIxOPcB9/ZSB/QyBOQiZfUzdhJg1THwpmKRBuKw/XhKAGoAIAAUhAIAwAAS6ACf/AAOaJAJTcAAigA9ECggKYoMIA4DYBbGsd8lAI+DGIFGU+IAcADStbWr/gBwC1rWrQP8CCEl8YEAOAWrSlK2/wA4Ba1s63z+A=' }
 			],
-			spawnSafe: point(122, 51),
-			triggerSafe: point(122, 51),
+			spawnSafe: point(135, 120),
+			triggerSafe: point(135, 120),
 			speed: 'sprinter',
-			automaticArea:  rect(117, 46, 10, 10),
-			boundary: rect(117, 46, 10, 10),
+			automaticArea:  rect(135, 120, 10, 10),
+			boundary: rect(135, 120, 10, 10),
 			defaultTrigger: entities.trigger1x1,
 		};
 		const behaviourGhoul: AutoChaserBehavior = {
@@ -1760,9 +1799,10 @@ export function createCopyMainMap(world: World): ServerMap {
 					}
 				}
 			],
-			automaticArea: rect(110, 120, 10, 10),
-			spawnSafe: point(110, 120), // Provide area where entity can saifly spawn in case if it fails to find spawn point
-			triggerSafe: point(110, 120), // Provide area where an fallback trigger can saifly apear in case if it fails to find spot for trigger point
+			doNotDespawn: true,
+			automaticArea: rect(105, 120, 10, 10),
+			spawnSafe: point(105, 120), // Provide area where entity can saifly spawn in case if it fails to find spawn point
+			triggerSafe: point(105, 120), // Provide area where an fallback trigger can saifly apear in case if it fails to find spot for trigger point
 			speed: 'walker' // declare speed "sprinter" or "walker"
 		};
 
@@ -1798,7 +1838,7 @@ export function createCopyMainMap(world: World): ServerMap {
 		const spawnable2: AutoSpawnable = {
 			...spawnable,
 			speed: 'walker',
-			automaticArea: rect(80, 120, 5, 5),
+			automaticArea: rect(75, 120, 10, 10),
 		};
 
 		const spawnable3: AutoSpawnable = {

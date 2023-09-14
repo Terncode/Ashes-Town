@@ -3436,24 +3436,7 @@ export function createMainMapOld(world: World): ServerMap {
 
 	//rad junkyard
 
-	add(entities.fencemetalleft(11.65625, 148.625));
-	add(entities.fencemetalcenter2(12.46875, 148.625));
-	add(entities.fencemetalcenterhole(14.96875, 148.625));
-	add(entities.fencemetalcenter1(17.46875, 148.625));
-	add(entities.fencemetalright(19.90625, 148.625));
 
-	add(entities.fencemetalcenteroffmap(1.34375, 148.625));
-	add(entities.fencemetalcenter3(1.5, 148.625));
-	add(entities.fencemetalcenter2(4, 148.625));
-	add(entities.fencemetalright(6.4375, 148.625));
-
-	add(entities.fencemetalwire(19.75, 151.875));
-	add(entities.fencemetalstick(19.75, 153));
-	add(entities.fencemetalwire(19.75, 156.125));
-	add(entities.fencemetalstick(19.75, 157.25));
-	add(entities.fencemetalstickoffmap(19.75, 160));
-	add(entities.fencemetalwireoffmap(19.75, 160));
-	add(entities.fencemetalwireoffmap2(19.75, 160));
 
 	add(entities.katushka(3.5, 151.25));
 
@@ -4212,20 +4195,7 @@ export function createMainMapOld(world: World): ServerMap {
 	add(entities.hotdogStand1(99.4375, 95.25));
 	add(entities.hotdogStand2(99.4375, 95.25));
 
-	const lamppostLeft = (x: number, y: number) => {
-		add(entities.lamppostPole(x, y));
-		add(entities.lamppostLeft(x - 1.34375, y));
-		add(entities.lamppostLeftShadow(x - 1.34375, y));
-	};
-	const lamppostRight = (x: number, y: number) => {
-		add(entities.lamppostPole(x, y));
-		add(entities.lamppostRight(x - 0.25, y));
-		add(entities.lamppostRightShadow(x + 0.375, y));
-	};
-	lamppostLeft(105.75, 117.75);
-	lamppostLeft(105.75, 123);
-	lamppostRight(81.75, 117.75);
-	lamppostRight(81.75, 123);
+
 
 
 	add(entities.largeLeafedBush1(84.84375, 115.459));

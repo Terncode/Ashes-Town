@@ -14,7 +14,7 @@ import { /*createBoxOfLanterns, */ createCoolDownGive } from '../controllerUtils
 import { hasFlag, point, random } from '../../common/utils';
 import { setEntityAnimation, setEntityName } from '../entityUtils';
 import { ParticleRadiationAnimation, RadroachAnimation } from '../../common/entities';
-import { caveElevator } from '../mapBuildings';
+import { caveElevator, placeInColumn } from '../mapBuildings';
 import { SECOND, MINUTE } from '../../common/constants';
 import { spawnGhoul } from '../serverUtils';
 import { lDeathOutOfBounds } from '../localization/langMisc';
@@ -1058,8 +1058,8 @@ export function createCaveMap(world: World): ServerMap {
 	//guardpost
 	add(entities.signStop(30.6875, 25.125));
 	add(entities.signArea(19.5, 21.75));
-	add(entities.fencemetalwireCave(17.25, 25.417));
-	add(entities.fencemetalwireCave(17.25, 27.375));
+	placeInColumn(17.03125, 25.25, 5, 1, entities.fencemetalwireCave, add);
+	add(entities.fencemetalwireCave(17.03125, 30));
 	add(entities.fencemetalstickShort(17.25, 20.5));
 	add(entities.fencemetalstickShort(17.25, 21.459));
 	add(entities.fencemetalstickShort(17.25, 23.542));

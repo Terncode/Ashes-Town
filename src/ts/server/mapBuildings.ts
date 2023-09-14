@@ -92,6 +92,10 @@ export function barracks(x: number, y: number, add: AddFunction) {
 	add(entities.collider2x2nofly(x + 0.875, y - 1.375));
 }
 
+export function placeRandom(x: number, y: number, entities: CreateEntityMethod[], add: AddFunction) {
+	add(sample(entities)!(x, y));
+}
+
 export function placeInRow(x: number, y: number, amount: number, distance: number, entity: CreateEntityMethod, add: AddFunction) {
 	for (let i = 0; i < amount; i++) {
 		add(entity(x + (i * distance), y));
@@ -472,14 +476,10 @@ export const electrostation = (x: number, y: number, add: AddFunction) => {
 	add(entities.electrostationMedkit(x, y));
 
 	add(entities.collider1x1NWnofly(x - 1.34375, y));
-	add(entities.collider1x1SEnofly2(x - 1.3125, y + 1.55));
 	add(entities.collider2x4nofly(x - 3.625, y - 2.875));
-	add(entities.collider2x4nofly(x + 2, y - 2.875));
-	add(entities.collider4x1nofly(x - 0.6875, y + 1.375));
-	add(entities.collider1x1nofly(x + 2, y + 1));
-	add(entities.collider1x1nofly(x + 2.3125, y + 1));
-	add(entities.collider4x3nofly(x - 1.75, y - 2.875));
 	add(entities.collider4x1nofly(x - 1.75, y - 0.5));
+	add(entities.collider2x4nofly(x + 2, y - 2.875));
+	add(entities.collider4x3nofly(x - 1.75, y - 2.875));
 };
 
 export function xmasTree(x: number, y: number, add: AddFunction) {

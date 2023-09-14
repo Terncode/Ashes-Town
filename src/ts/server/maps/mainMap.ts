@@ -42,6 +42,7 @@ import { GiantAI, GiantProperties } from '../npc/npcUtils/giantAI';
 import { ChaserBehavior } from '../npc/npcUtils/deadlyChaseNPCCore';
 import * as inv from '../../common/inventory';
 import { createRewardWithGifts } from '../npc/npcUtils/giftReward';
+import { setFacingRight } from '../../common/entityUtils';
 
 const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'main.json'), 'utf8'));
 const mainMapTiles = deserializeTilesFromString(mainMapData.tiles);
@@ -2661,27 +2662,27 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.hotdogStand1(238.1875, 138.125));
 	add(entities.hotdogStand2(238.1875, 138.125));
 
-	const lamppostLeft = (x: number, y: number) => {
+	const lamppost = (x: number, y: number, right: boolean) => {
 		add(entities.lamppostPole(x, y));
-		add(entities.lamppostLeft(x - 1.34375, y));
-		add(entities.lamppostLeftShadow(x - 1.34375, y));
-	};
-	const lamppostRight = (x: number, y: number) => {
-		add(entities.lamppostPole(x, y));
-		add(entities.lamppostRight(x - 0.25, y));
-		add(entities.lamppostRightShadow(x + 0.375, y));
+		if (right) {
+			add(entities.lamppostLamp(x, y));
+			add(entities.lamppostShadow(x + 0.09375, y));
+		} else {
+			add(setFacingRight(entities.lamppostLamp(x + 0.03125, y)));
+			add(setFacingRight(entities.lamppostShadow(x - 0.0625, y)));
+		}
 	};
 
-	lamppostLeft(248.5, 86.5);
-	lamppostRight(256.75, 102.5);
-	lamppostLeft(268.5, 111.75);
-	lamppostLeft(268.5, 130.5);
-	lamppostLeft(263.5, 142.5);
-	lamppostRight(229.5, 139.5);
-	lamppostRight(214.5, 120.5);
-	lamppostRight(214.5, 113.5);
-	lamppostRight(222.5, 95.5);
-	lamppostRight(242.5, 91.5);
+	lamppost(249, 86.75, false);
+	lamppost(257, 102.75, true);
+	lamppost(269, 111.75, false);
+	lamppost(269, 130.75, false);
+	lamppost(264, 142.75, false);
+	lamppost(230, 139.75, true);
+	lamppost(215, 120.75, true);
+	lamppost(215, 113.75, true);
+	lamppost(223, 95.75, true);
+	lamppost(243, 91.75, true);
 
 	tower(242.125, 122.25, true, add);
 	add(entities.towerladder(241.1875, 122.375));
