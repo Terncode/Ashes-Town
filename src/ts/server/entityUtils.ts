@@ -10,7 +10,7 @@ import { pushUpdateEntityToRegion } from './serverRegion';
 import { filterName } from '../common/swears';
 import { shouldBeFacingRight } from '../common/movementUtils';
 import { writeOneEntity, writeOneUpdate } from '../common/encoders/updateEncoder';
-import { PONY_TYPE } from '../common/constants';
+import { PONY_TYPE, REGION_SIZE } from '../common/constants';
 import { grapesPurple, grapesGreen } from '../common/entities';
 import { getRegionGlobal, getRegion } from '../common/region';
 import { getTile } from '../common/tileUtils';
@@ -254,6 +254,30 @@ export function pushUpdateTileToClient(client: IClient, x: number, y: number, ty
 }
 
 // other helpers
+
+export function *findEntitiesAt(map: ServerMap, x: number, y: number, rect: Rect) {
+	const xx = x - rect.x;
+	const yy = y - rect.y;
+
+	const xw = (x - rect.x + rect.w);
+	const yh = (y - rect.y + rect.h);
+
+	const rx = (xx / REGION_SIZE | 0) * REGION_SIZE;
+	const ry = (yy / REGION_SIZE | 0) * REGION_SIZE;
+	for (let xxx = rx; xxx < xw; xxx += REGION_SIZE) {
+		for (let yyy = ry; yyy < yh; yyy += REGION_SIZE) {
+			const region = map.regions[map.regionsX * ((yyy / REGION_SIZE) | 0) + ((xxx / REGION_SIZE) | 0)];
+			if (region) {
+				for (let i = 0; i < region.entities.length; i++) {
+					const entity = region.entities[i];
+					if (pointInXYWH(entity.x, entity.y, xx, yy, xw, ry)) {
+						yield entity;
+					}
+				}
+			}
+		}
+	}
+}
 
 export function findIntersectingEntityByBounds(map: ServerMap, entity: ServerEntity) {
 	const { x, y } = getRegionGlobal(map, entity.x, entity.y);
