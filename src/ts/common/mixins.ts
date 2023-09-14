@@ -920,8 +920,8 @@ export function mixLightSprite(sprite: Sprite, color: number, dx: number, dy: nu
 
 				const flipped = hasFlag(base.state, EntityState.FacingRight);
 
-				const cx = toScreenX(this.x) - this.lightSpriteX!;
-				const x = flipped ? cx * -1 : cx;
+				const cx = toScreenX(this.x);
+				const x = flipped ? (cx * -1) - this.lightSpriteX! : cx - this.lightSpriteX!;
 				const y = toScreenYWithZ(this.y, this.z) - this.lightSpriteY!;
 				if (flipped) {
 					batch.save();
