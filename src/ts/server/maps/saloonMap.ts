@@ -377,7 +377,7 @@ function updateSaloonMapSeason(world: World, map: ServerMap, season: Season, hol
 }
 
 export function createSaloonMap(world: World): ServerMap {
-	const map = createServerMap('saloon', MapType.Saloon, 5, 3, TileType.None, MapUsage.Public);
+	const map = createServerMap('saloon', MapType.Saloon, 5, 3, TileType.None, MapUsage.Public, world);
 
 	map.spawnArea = rect(28, 22, 3, 1);
 	map.tilesLocked = true;

@@ -70,7 +70,7 @@ export interface MapSaveOptions {
 }
 
 export function createServerMap(
-	id: MapId, type: MapType, regionsX: number, regionsY: number, defaultTile = TileType.None, usage = MapUsage.Public,
+	id: MapId, type: MapType, regionsX: number, regionsY: number, defaultTile = TileType.None, usage = MapUsage.Public, world: World,
 	initRegions = true
 ): ServerMap {
 	const width = regionsX * REGION_SIZE;
@@ -86,6 +86,7 @@ export function createServerMap(
 
 
 	const serverMap: ServerMap = {
+		world,
 		id, usage, type, flags: MapFlags.None, width, height, state, regions, regionsX, regionsY, defaultTile, spawnArea,
 		lockedTiles, spawns: new Map(), instance: undefined, lastUsed: Date.now(), controllers: [],
 		dontUpdateTilesAndColliders: false, tilesLocked: false,
@@ -106,11 +107,11 @@ export function createServerMap(
 
 export function serverMapInstanceFromTemplate(map: ServerMap): ServerMap {
 	const {
-		id, usage, type, flags, width, height, state, regionsX, regionsY, defaultTile, spawnArea, lockedTiles,
+		id, usage, type, flags, width, height, state, regionsX, regionsY, defaultTile, spawnArea, lockedTiles, world
 	} = map;
 
 	return {
-		id, usage, type, flags, width, height, state: { ...state },
+		id, usage, type, flags, width, height, state: { ...state }, world,
 		regions: map.regions.map(cloneServerRegion),
 		regionsX, regionsY, defaultTile, spawnArea,
 		lockedTiles, spawns: new Map(), instance: undefined, lastUsed: Date.now(), controllers: [],

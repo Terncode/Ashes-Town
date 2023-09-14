@@ -13,7 +13,7 @@ import {
 	give, createWoodenFenceMaker, createBarberedFence, createParkFenceMaker, createStoneWallFenceMaker, createSign, createSignWithText,
 	createCoolDownGive
 } from '../controllerUtils';
-import { ServerEntity, IClient, ServerMap, KillableServerEntity } from '../serverInterfaces';
+import { ServerEntity, IClient, ServerMap, KillableServerEntity, MapUsage } from '../serverInterfaces';
 import { logger } from '../logger';
 import { getEntityTypeName, /* GhostAnimation,*/ DogDarkAnimation, CatAnimation,
 	ParticleRadiationAnimation, ravenAnimation } from '../../common/entities';
@@ -1470,7 +1470,7 @@ function updateMainMapSeason(world: World, map: ServerMap, season: Season, holid
 
 export function createMainMapOld(world: World): ServerMap {
 	const mapSize = 20;
-	const map = createServerMap('mainOld', MapType.None, mapSize, mapSize, TileType.Grass);
+	const map = createServerMap('mainOld', MapType.None, mapSize, mapSize, TileType.Grass, MapUsage.Public, world);
 
 	map.flags |= MapFlags.EdibleGrass | MapFlags.EditableEntitiesFire | MapFlags.EnableMelee;
 	map.tileChangeRange = 20;

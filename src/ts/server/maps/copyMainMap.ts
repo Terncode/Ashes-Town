@@ -18,7 +18,7 @@ import {
 	createSign, createSignWithText, /*createAddLight,*/
 	boopLight, /* createBoxOfLanterns,*/ giveBypassTrade, give
 } from '../controllerUtils';
-import { ServerEntity, IClient, ServerMap, NPC, EntityUpdateBase } from '../serverInterfaces';
+import { ServerEntity, IClient, ServerMap, NPC, EntityUpdateBase, MapUsage } from '../serverInterfaces';
 import { logger } from '../logger';
 import { getEntityTypeName, GhostAnimation, DogDarkAnimation, SignIcon, knife } from '../../common/entities';
 import { holdItem, teleportTo, unholdItem } from '../playerUtils';
@@ -889,7 +889,7 @@ function updateCopyMainMapSeason(world: World, map: ServerMap, season: Season, h
 }
 
 export function createCopyMainMap(world: World): ServerMap {
-	const map = createServerMap('secondmap', MapType.None, 25, 20, TileType.Grass);
+	const map = createServerMap('secondmap', MapType.None, 25, 20, TileType.Grass, MapUsage.Public, world);
 
 	map.flags |= MapFlags.EdibleGrass | MapFlags.EnableMelee;
 

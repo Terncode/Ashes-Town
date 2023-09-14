@@ -126,7 +126,7 @@ export function updateCaveMapSeason(world: World, map: ServerMap, _season: Seaso
 }
 
 export function createCaveMap(world: World): ServerMap {
-	const map = createServerMap('cave', MapType.Cave, 7, 7, TileType.None, MapUsage.Public);
+	const map = createServerMap('cave', MapType.Cave, 7, 7, TileType.None, MapUsage.Public, world);
 
 	map.spawnArea = rect(34.0625, 25.75, 2, 0.5);
 	map.tilesLocked = true;

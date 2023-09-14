@@ -5,7 +5,7 @@ import { TileType, MapType } from '../../common/interfaces';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { World, goToMap } from '../world';
 import { createSign } from '../controllerUtils';
-import { ServerEntity } from '../serverInterfaces';
+import { MapUsage, ServerEntity } from '../serverInterfaces';
 import { pathTo } from '../paths';
 
 // load tile data
@@ -17,7 +17,7 @@ const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'custom.json'),
 export function createCustomMap(world: World) {
 	// size: 4 by 4 regions -> 32 by 32 tiles
 	// default tiles: grass
-	const map = createServerMap('custom', MapType.None, 4, 4, TileType.Grass);
+	const map = createServerMap('custom', MapType.None, 4, 4, TileType.Grass, MapUsage.Public, world);
 
 	// initialize tiles
 	deserializeMap(map, mapData);

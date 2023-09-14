@@ -149,6 +149,7 @@ export interface ServerMap extends IMap<ServerRegion> {
 	id: MapId;
 	usage: MapUsage;
 	flags: MapFlags;
+	readonly world: World;
 	readonly type: MapType;
 	readonly width: number;
 	readonly height: number;

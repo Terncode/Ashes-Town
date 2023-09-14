@@ -17,7 +17,7 @@ import * as entities from '../../common/entities';
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'jail.json'), 'utf8'));
 
 export function createJailMap(world: World): ServerMap {
-	const map = createServerMap('jail', MapType.Sewers, 4, 3, TileType.None, MapUsage.Public);
+	const map = createServerMap('jail', MapType.Sewers, 4, 3, TileType.None, MapUsage.Public, world);
 
 	map.spawnArea = rect(6, 22, 3, 0.5);
 	map.tilesLocked = true;

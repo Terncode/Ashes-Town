@@ -5,11 +5,11 @@ import { createServerMap } from '../serverMap';
 import { World, goToMap } from '../world';
 import { allEntities } from '../api/account';
 import { createSign } from '../controllerUtils';
-import { ServerEntity } from '../serverInterfaces';
+import { MapUsage, ServerEntity } from '../serverInterfaces';
 import { setEntityName } from '../entityUtils';
 
 export function createPaletteMap(world: World) {
-	const map = createServerMap('palette', MapType.None, 10, 10, TileType.Grass);
+	const map = createServerMap('palette', MapType.None, 10, 10, TileType.Grass, MapUsage.Public, world);
 
 	map.spawnArea = rect(map.width / 2, map.height / 2, 0, 0);
 
