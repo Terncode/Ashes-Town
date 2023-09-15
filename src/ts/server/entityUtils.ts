@@ -277,7 +277,6 @@ export function *findEntitiesAt(map: ServerMap, x: number, y: number, rect: Rect
 				for (let i = 0; i < region.entities.length; i++) {
 					const entity = region.entities[i];
 					if (pointInXYWH(entity.x, entity.y, xx, yy, xw, ry)) {
-						console.log(entity);
 						yield entity;
 					}
 				}
