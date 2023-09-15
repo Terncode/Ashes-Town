@@ -131,6 +131,16 @@ export function sampleSize<T>(array: T[], n: number): T[] {
 	return result.slice(0, n);
 }
 
+type ObjectIterator<TObject, TResult> = (value: TObject[keyof TObject], key: string, collection: TObject) => TResult;
+export function mapValues<T extends object, TResult>(obj: any, callback: ObjectIterator<T, TResult>) {
+	const result: any = {};
+
+	Object.keys(obj).forEach((key) => {
+		result[key] = callback(obj[key], key, obj);
+	});
+	return result as TResult;
+}
+
 export function random(lower: number, upper = 1, floating = false) {
 	if (lower > upper) {
 	  const temp = lower;

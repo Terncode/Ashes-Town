@@ -204,8 +204,8 @@ export async function accountHidden(accountId: string): Promise<HidingStats> {
 
 	return {
 		account: accountId,
-		hidden: uniq(flatMap(users, u => u.hidden)),
-		hiddenBy: uniq(flatMap(users, u => u.hiddenBy)),
+		hidden: uniq(flatMap(users, u => u.hidden)) as unknown as any, // TODO: check what is going with type here!
+		hiddenBy: uniq(flatMap(users, u => u.hiddenBy)) as unknown as any,
 		permaHidden,
 		permaHiddenBy,
 	};
