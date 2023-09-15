@@ -255,15 +255,21 @@ export function pushUpdateTileToClient(client: IClient, x: number, y: number, ty
 
 // other helpers
 
-export function *findEntitiesAt(map: ServerMap, x: number, y: number, rect: Rect) {
-	const xx = x - rect.x;
-	const yy = y - rect.y;
+export function *findEntitiesAt(map: ServerMap, x: number, y: number, rect: Rect): Generator<ServerEntity, undefined, undefined> {
+	const xx = x + rect.x;
+	const yy = y + rect.y;
 
-	const xw = (x - rect.x + rect.w);
-	const yh = (y - rect.y + rect.h);
+	const xw = x + rect.x + rect.w;
+	const yh = y + rect.y + rect.h;
 
 	const rx = (xx / REGION_SIZE | 0) * REGION_SIZE;
 	const ry = (yy / REGION_SIZE | 0) * REGION_SIZE;
+
+	// map.world.addEntity(devPoleBlue(xx, yy), map);
+	// map.world.addEntity(devPoleBlue(xx, yh), map);
+	// map.world.addEntity(devPoleBlue(xw, yy), map);
+	// map.world.addEntity(devPoleBlue(xw, yh), map);
+
 	for (let xxx = rx; xxx < xw; xxx += REGION_SIZE) {
 		for (let yyy = ry; yyy < yh; yyy += REGION_SIZE) {
 			const region = map.regions[map.regionsX * ((yyy / REGION_SIZE) | 0) + ((xxx / REGION_SIZE) | 0)];
@@ -271,12 +277,14 @@ export function *findEntitiesAt(map: ServerMap, x: number, y: number, rect: Rect
 				for (let i = 0; i < region.entities.length; i++) {
 					const entity = region.entities[i];
 					if (pointInXYWH(entity.x, entity.y, xx, yy, xw, ry)) {
+						console.log(entity);
 						yield entity;
 					}
 				}
 			}
 		}
 	}
+	return undefined;
 }
 
 export function findIntersectingEntityByBounds(map: ServerMap, entity: ServerEntity) {

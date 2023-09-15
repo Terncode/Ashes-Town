@@ -14,6 +14,7 @@ import { NotificationService } from './notification';
 import { PartyService } from './party';
 import { PlayerTradeService } from './playerTradeService';
 import { SupporterInvitesService } from './supporterInvites';
+import { TemporaryEntities } from './temporaryEntities';
 
 interface Services {
     notifications: NotificationService,
@@ -25,6 +26,7 @@ interface Services {
     friends: FriendsService,
     hiding: HidingService,
     freeze: FreezeService;
+	temporaryEntities: TemporaryEntities;
  }
 
 export interface ServerServices extends Required<IClientService> {
@@ -46,6 +48,7 @@ export function createServices(world: () => World, ignorePlayer: (client: IClien
 	const friends = new FriendsService(notifications, reportFriendLimitFunc);
 	const hiding = new HidingService(UNHIDE_TIMEOUT, notifications, accountId => findClientByAccountId(world(), accountId), log);
 	const freeze = new FreezeService(notifications, hiding, ignorePlayer, world);
+	const temporaryEntities = new TemporaryEntities();
 
 	const services: Services = {
 		notifications,
@@ -57,7 +60,9 @@ export function createServices(world: () => World, ignorePlayer: (client: IClien
 		friends,
 		hiding,
 		freeze,
+		temporaryEntities,
 	};
+
 	const clientConnected: IClientService[] = [];
 	const clientDisconnected: IClientService[] = [];
 	const clientOnMapChange:  IClientService[] = [];

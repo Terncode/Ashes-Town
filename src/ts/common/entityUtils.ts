@@ -1,28 +1,27 @@
 import { sort } from 'timsort';
 import {
 	Entity, EntityState, BodyAnimation, Point, EntityFlags, IMap, Pony, Says, EntityPlayerState,
-	WorldMap, TileType, PonyInfoBase, SpriteSetBase, BodyAnimationFrame, HeadAnimationFrame, PonyObject, Rect
+	WorldMap, TileType, PonyInfoBase, SpriteSetBase, BodyAnimationFrame, HeadAnimationFrame, PonyObject, Rect, Region
 } from './interfaces';
 import { hasFlag, distance, pushUniq, setFlag, includes, clamp, removeItemFast, point } from './utils';
 import { stand, sit, lie, fly, flyBug, swim, drunk, drunkSit, defaultBodyFrame, defaultHeadAnimation, defaultHeadFrame } from './ponyAnimations';
-import { toScreenX, toScreenY } from './positionUtils';
+import { multiplyRect, rectToWorld, toScreenX, toScreenY } from './positionUtils';
 import { releasePalette } from '../graphics/paletteManager';
 import { rect } from './rect';
-import { PONY_TYPE, DRUNK_ANIMATION, SAYS_TIME_MIN, SAY_MAX_LENGTH } from './constants';
+import { PONY_TYPE, DRUNK_ANIMATION, SAYS_TIME_MIN, SAY_MAX_LENGTH, PATH_FINDER_NODES_STEP, PONY_IN_WATER_HEIGHT } from './constants';
 import { isStaticCollision, isStaticCollisionForFlying } from './collision';
 import { placeableHouseEntitiesMap, placeableFireEntitiesMap, placeableEntitiesIslandMap,
-	campfire, campfireOff, campfireOn
 } from './entities';
-import { ServerEntity } from '../server/serverInterfaces';
-import { fireEntitiesIgnore } from './entityConstants';
 import { symPalettePonyInfo } from './symbols';
 import { releasePalettes } from './ponyInfo';
-import { isEntityInBounds } from './bounds';
-import { getTile } from './tileUtils';
+import { getTile, isInWaterAt } from './tileUtils';
 import { trotting, walking, flying, hovering } from './ponyStates';
 import * as offsets from '../common/offsets';
 import { decipherString, cipherString } from './stringUtils';
 import { holdWeapons, isMeleeWeapon } from './weapons';
+import {  isCollidingPathFinder } from './region';
+import { getAnyBounds, isEntityInBounds } from './bounds';
+import { fireEntitiesIgnore } from './entityConstants';
 
 export function releasePalettePonyInfo(pony: Pony) {
 	if (pony[symPalettePonyInfo] !== undefined) {
@@ -341,32 +340,80 @@ export function isEditable({ type }: Entity) {
 }
 
 const ignoreFilePlacementTiles = [TileType.Water, TileType.SewerWater, TileType.SwampWater, TileType.StableWater, TileType.None];
-const campfires = [campfire.type, campfireOff.type, campfireOn.type];
-export function canPlaceFireEntity<T>(campfirePoint: Point, playerPos: Point, accountId: string, map: IMap<T>, entities: (Entity | ServerEntity)[], weatherEntities?: Set<Entity['type']>) {
-	const placementRange = 10;
+export function canPlaceFireEntity(campfirePoint: Point, playerPos: Point, boundary: Rect, map: IMap<Region | undefined>, getEntity: () => Entity | undefined) {
+	const distanceBetweenEntities = 0.5;
+	const distanceBetweenFires = 3;
+	if (!isInRageOfCampfirePlacement(campfirePoint, playerPos)) {
+		return false;
+	}
 
-	if (distance(campfirePoint, playerPos) > placementRange) return false;
+	if (!isValidTileForCampFirePlacement(campfirePoint, boundary, map)) {
+		return false;
+	}
+
+	while (true) {
+		const entity = getEntity();
+		if (!entity) {
+			return true;
+		}
+
+		if (entity.id === 0) {
+			continue;
+		}
+
+		if (!fireEntitiesIgnore.has(entity.type) && isEntityInBounds(entity, campfirePoint, distanceBetweenEntities)) {
+			return false;
+		}
+		if (entity.options?.ownershipCRC) {
+			if (distance(campfirePoint, entity) < distanceBetweenFires) {
+				return false;
+			}
+		}
+	}
+}
+
+export function getCampfireBoundary(entity: Entity) {
+	const bounds = getAnyBounds(entity);
+	const actualBounds = bounds ? rectToWorld(bounds) : rect(-1,-1, 2, 2);
+	return multiplyRect(actualBounds, 3);
+}
+
+export function isInRageOfCampfirePlacement(campfirePoint: Point, playerPos: Point) {
+	const placementRange = 10;
+	return distance(campfirePoint, playerPos) <= placementRange;
+}
+
+export function isValidTileForCampFirePlacement(campfirePoint: Point, bounds: Rect, map: IMap<Region | undefined>) {
 	const tile = getTile(map, campfirePoint.x, campfirePoint.y);
 	if (includes(ignoreFilePlacementTiles, tile)) {
 		return false;
 	}
-	const distanceBetweenEntities = 0.5;
-	const filtered = entities.filter(e => {
-		if (e && e.options && (e.options.ownership === accountId)) return false;
-		if (weatherEntities && weatherEntities.has(e.type)) return false;
-		if (isEntityInBounds(e, campfirePoint, distanceBetweenEntities)) {
-			return !fireEntitiesIgnore.has(e.type);
+
+	const xx = campfirePoint.x + bounds.x;
+	const yy = campfirePoint.y + bounds.y;
+
+	const xw = campfirePoint.x + bounds.x + bounds.w;
+	const yh = campfirePoint.y + bounds.y + bounds.h;
+
+	for (let x = xx; x < xw; x += PATH_FINDER_NODES_STEP) {
+		for (let y = yy; y < yh; y+= PATH_FINDER_NODES_STEP) {
+			if (isCollidingPathFinder(x, y, map)) {
+				return false;
+			}
 		}
-		return false;
-	});
-
-	let foundOwnerEntities = entities.filter(e => e && ((e.options && e.options.ownership && e.options.ownership !== accountId) || includes(campfires, e.type)));
-
-	const distanceBetweenFires = 3;
-	for (const fireEntity of foundOwnerEntities) {
-		if (distance(campfirePoint, fireEntity) < distanceBetweenFires) return false;
 	}
-	return !filtered.length;
+	if (
+		isInWaterAt(map, xx, yy, PONY_IN_WATER_HEIGHT) ||
+		isInWaterAt(map, xx, yh, PONY_IN_WATER_HEIGHT) ||
+		isInWaterAt(map, xw, yy, PONY_IN_WATER_HEIGHT) ||
+		isInWaterAt(map, xw, yh, PONY_IN_WATER_HEIGHT) ||
+		isInWaterAt(map, campfirePoint.x, campfirePoint.y, PONY_IN_WATER_HEIGHT)
+	) {
+		console.log('in water');
+		return false;
+	}
+
+	return true;
 }
 
 export function getSaysTime(message: string): number {

@@ -167,6 +167,42 @@ export function computeCRC(colors: Uint32Array): number {
 	return crc >>> 0;
 }
 
+function pCRC(crc: number, p: number) {
+	for (let j = 0; j < 32; j++) {
+		if (crc & 1) {
+			crc = (crc >>> 1) ^ p;
+		} else {
+			crc >>>= 1;
+		}
+	}
+	return crc;
+}
+
+export function entityCRC(id: number, type: number, accountId: string) {
+	const p = 0xEDB88320;
+	let crc = 0;
+
+	crc ^= id;
+	crc = pCRC(crc, p);
+	crc ^= type;
+	crc = pCRC(crc, p);
+
+	for (let i = 0; i < accountId.length; i++) {
+		let charCode = accountId.charCodeAt(i);
+
+		for (let j = 0; j < 8; j++) {
+			if ((crc & 1) ^ (charCode & 1)) {
+				crc = (crc >>> 1) ^ p;
+			} else {
+				crc >>>= 1;
+			}
+			charCode >>>= 1;
+		}
+	}
+
+	return Math.abs(crc % 0xFFFF) || 1;
+}
+
 export function computeFriendsCRC(friends: string[]) {
 	if (!friends.length) {
 		return 0;

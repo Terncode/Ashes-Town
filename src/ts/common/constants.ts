@@ -139,6 +139,7 @@ export const tileElevation = 20; // 24;
 
 export const REGION_SIZE = 8; // in tiles
 export const PATH_FINDER_NODES = 4;
+export const PATH_FINDER_NODES_STEP = 1 / PATH_FINDER_NODES;
 export const REGION_WIDTH = REGION_SIZE * tileWidth;
 export const REGION_HEIGHT = REGION_SIZE * tileHeight;
 export const HEALTH_DAMAGE_COOLDOWN = SECOND * 12;

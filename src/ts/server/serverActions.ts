@@ -1,12 +1,12 @@
 import { Socket, Method, SocketServer, Bin, getMethods } from 'ag-sockets';
 import {
-	PlayerAction, ModAction, ChatType, PonyData, IServerActions, TileType, Action, EditorAction, Entity,
+	PlayerAction, ModAction, ChatType, PonyData, IServerActions, TileType, Action, EditorAction,
 	EntityOrPonyOptions, LeaveReason, SupporterInvite, InfoFlags, AccountSettings, FriendStatusFlags,
-	SelectFlags, UpdateFlags, isValidModTile, isValidTile, MapFlags, EntityState, WallType, ServerFlags, RoleState, IntractableInterfaceType,
+	SelectFlags, UpdateFlags, isValidModTile, isValidTile, MapFlags, WallType, ServerFlags, RoleState, IntractableInterfaceType,
 } from '../common/interfaces';
 import { ServerConfig } from '../common/adminInterfaces';
 import { OFFLINE_PONY, MIN_HIDE_TIME, MAX_HIDE_TIME, PONY_TYPE, KEEP_ALIVE_SECURITY_DELAY, SECOND, DAY, YEAR, RESPAWN_TIME, MAX_HEALTH } from '../common/constants';
-import { toInt, formatDuration, includes, clamp, hasFlag, distanceXY, computeFriendsCRC, removeItem, flatten, point, fromNow } from '../common/utils';
+import { toInt, formatDuration, includes, clamp, hasFlag, distanceXY, computeFriendsCRC, removeItem, fromNow } from '../common/utils';
 import * as entities from '../common/entities';
 import { IClient, IgnorePlayer, FindClientByEntityId, AccountService, GetSettings, AuditLogAction } from './serverInterfaces';
 import { getModInfo } from './accountUtils';
@@ -22,29 +22,24 @@ import { logger } from './logger';
 import { findFriends } from './db';
 import { Say, saySystem } from './chat';
 import { updateRegion, getExpectedRegion } from './regionUtils';
-import { findEntities, isMapEditCooled, addMapEditCooldown, clearCoolDown, moveEntity } from './serverMap';
+import { findEntities, addMapEditCooldown, clearCoolDown } from './serverMap';
 import { toFriendOnline } from './services/friends';
 import { setupCamera } from '../common/camera';
 import { swapCharacter } from './characterUtils';
 import { createAnEntity, emptyOptions } from '../common/entities';
 import { mockPaletteManager } from '../common/ponyInfo';
 import { trade } from './trade';
-import { isDrunk, canPlaceFireEntity, isMoving } from '../common/entityUtils';
+import { isDrunk } from '../common/entityUtils';
 import { banMessage } from '../common/adminUtils';
 import * as moment from 'moment';
 import { pickableInteraction } from './pickableIntractable';
 import { inventoryItemUse, inventoryItemRemove as invItemRemove, dropItemFromInventory as invItemDrop, inventoryStoreHoldableItem, moveItemInInventoryClient } from './inventoryServerUtils';
 import { warpInteraction } from '../common/warp';
-import { lBanMessageText, lCannotPlaceWhileMoving, lYouNeedToWait, lCannotPlaceFireEntity } from './localization/langServerActions';
+import { lBanMessageText } from './localization/langServerActions';
 import { decodePlayerTradeDeal, decodeTradeHash } from '../common/encoders/userInteractable';
 import { holdWeapons, isMeleeWeapon } from '../common/weapons';
 import { getTile } from '../common/tileUtils';
 import { ServerServices } from './services/clientServicers';
-
-const enum ObjectPermission {
-	Allowed,
-	Forbidden,
-}
 
 const modActionNames = ['None', 'Report', 'Mute', 'Shadow', 'Kick', 'Ban'];
 const playerActionNames = [
@@ -99,7 +94,6 @@ export class ServerActions implements IServerActions, SocketServer {
 		this.client.connectedTime = Date.now();
 		this.client.lastPacket = Date.now();
 		this.client.loading = true;
-		this.client.placedEntities = [];
 
 		const state = getHoldItemName(this.client.pony);
 		this.client.reporter.systemLog(`joined [${this.server.id}] as "${this.client.characterName}" (h:${state}) [${this.client.ip}]`);
@@ -129,13 +123,7 @@ export class ServerActions implements IServerActions, SocketServer {
 		if (this.client.logDisconnect) {
 			logger.warn(`disconnected (${leaveReason}) account: ${this.client.account.name} [${this.client.accountId}]`);
 		}
-		if (this.client.placedEntities) {
-			for (const placedEntity of this.client.placedEntities) {
-				this.world.removeEntityFromSomeMap(placedEntity);
-			}
-		}
 		clearCoolDown(this.client);
-		this.client.placedEntities = [];
 		this.client.offline = true;
 		this.client.offlineAt = new Date();
 		this.client.characterState = state;
@@ -327,20 +315,8 @@ export class ServerActions implements IServerActions, SocketServer {
 
 				if (!this.client.isSwitchingMap && this.map.flags & MapFlags.EditableEntitiesFire) {
 					const entity = this.world.getEntityById(param | 0);
-					if (entity && entity.options && entity.options.ownership) {
-						if (this.client.placedEntities.includes(entity)) {
-							removeItem(this.client.placedEntities, entity);
-							this.world.removeEntityFromSomeMap(entity);
-						} else if (this.client.mod) {
-							const ownership = entity.options.ownership;
-							const target = this.world.activeClients.getClientByAccountId(ownership);
-							if (target) {
-								removeItem(target.placedEntities, entity);
-								this.world.removeEntityFromSomeMap(entity);
-							}
-						} else {
-							this.client.reporter.danger('Tried to remove fire entity that client does not own!');
-						}
+					if (entity && entity.options && entity.options.ownershipCRC) {
+						this.serverServices.services.temporaryEntities.removeFireEntity(this.client, entity);
 					}
 					return;
 				}
@@ -361,26 +337,9 @@ export class ServerActions implements IServerActions, SocketServer {
 				}
 				this.updateLastAction();
 				const { x, y, type } = param as { x: number; y: number; type: number; };
-
+				this.serverServices.services.temporaryEntities.placeFireEntity(this.client, type, x, y);
 				const now = Date.now();
 
-				if (isMapEditCooled(this.client, now)) {
-					saySystem(this.client, this.client.localization.get(lYouNeedToWait));
-					return;
-				}
-
-				if (isMoving(this.client.pony)) {
-					saySystem(this.client, this.client.localization.get(lCannotPlaceWhileMoving));
-					return;
-				}
-
-				const entities = flatten(this.map.regions.map(r => r.entities));
-				if (canPlaceFireEntity(point(x, y), this.pony, this.client.accountId, this.map, entities)) {
-					this.placeFireEntity(x, y, type);
-				} else {
-					saySystem(this.client, this.client.localization.get(lCannotPlaceFireEntity));
-					//this.client.reporter.danger('Tried to place entity on not allowed spot');
-				}
 				addMapEditCooldown(this.client, SECOND * 2, now);
 				break;
 			}
@@ -448,40 +407,9 @@ export class ServerActions implements IServerActions, SocketServer {
 				validateNumber(param.y, 'y');
 
 				if (!this.client.isSwitchingMap && this.map.flags & MapFlags.EditableEntitiesFire) {
-					const now = Date.now();
 					const entity = this.world.getEntityById(param.entityId | 0);
-					if (entity && entity.options && entity.options.ownership) {
-						if (isMapEditCooled(this.client, now)) {
-							saySystem(this.client, `You need to wait after previous action`);
-							return;
-						}
-						if (this.client.placedEntities.includes(entity)) {
-							const entities = flatten(this.map.regions.map(r => r.entities));
-							if (canPlaceFireEntity(point(param.x, param.y), this.pony, this.client.accountId, this.map, entities)) {
-								moveEntity(entity, param.x, param.y, this.map);
-							} else {
-								saySystem(this.client, 'Unable to move fire');
-								//this.client.reporter.danger('Tried to move entity on not allowed spot');
-							}
-							addMapEditCooldown(this.client, SECOND * 2, now);
-						} else if (this.client.mod) {
-							const ownership = entity.options.ownership;
-							const target = this.world.activeClients.getClientByAccountId(ownership);
-							const entities = flatten(this.map.regions.map(r => r.entities));
-							if (target) {
-								if (canPlaceFireEntity(point(param.x, param.y), this.pony, this.client.accountId, this.map, entities)) {
-									moveEntity(entity, param.x, param.y, this.map);
-								} else {
-									saySystem(this.client, 'Unable to move fire');
-									//this.client.reporter.danger('Tried to move entity on not allowed spot');
-								}
-								addMapEditCooldown(this.client, SECOND * 2, now);
-							}
-
-
-						} else {
-							this.client.reporter.danger('Tried to move fire entity that client does not own!');
-						}
+					if (entity && entity.options && entity.options.ownershipCRC) {
+						this.serverServices.services.temporaryEntities.moveFireEntity(this.client, entity, param.x, param.y);
 					}
 					return;
 				}
@@ -1187,61 +1115,6 @@ export class ServerActions implements IServerActions, SocketServer {
 	@Method({ rateLimit: debugRate || '3/s', serverRateLimit: debugRate || '6/s',	binary: [Bin.U16, Bin.U16, Bin.U16, Bin.U16, Bin.U8] })
 	setWalls(_startX: number, _startY: number, _endX: number, _endY: number, _type: WallType) {
 		this.mapEditingStub();
-	}
-
-	private placeFireEntity(x: number, y: number, type: Entity['type']) {
-		if (!hasFlag(this.map.flags, MapFlags.EditableEntitiesFire)) {
-			return this.client.reporter.danger('Called placeFireEntity on map that does not have EditableEntitiesFire flag');
-		}
-
-		const permission = this.isAllowedType(type);
-		if (permission === ObjectPermission.Forbidden) {
-			const description = `ID: ${this.map.id}\nInstance: ${this.map.instance || 'none'}\nstack: ${new Error().stack}`;
-			return this.client.reporter.danger('Entity cannot be placed ' +
-				entities.getEntityTypeName(type), description);
-		}
-
-		const tile = getTile(this.map, x, y);
-		const ignoreTile = [TileType.Water, TileType.None];
-		if (ignoreTile.includes(tile)) {
-			return this.client.reporter.danger('Tired to place entity on non-allowed tile');
-		}
-
-
-		const placementRange = 11;
-		if (this.pony.x + placementRange < x || this.pony.x - placementRange > x ||
-			this.pony.y + placementRange < y || this.pony.y - placementRange > y)
-			return this.client.reporter.danger('Client tried to placed fire entity outside placement area');
-		if (this.pony.options!.hold === entities.placeEntitiesTool.type) {
-
-			const permission = this.isAllowedType(type);
-			if (permission === ObjectPermission.Forbidden) {
-				const description = `ID: ${this.map.id}\nInstance: ${this.map.instance || 'none'}\nstack: ${new Error().stack}`;
-				return this.client.reporter.danger('Entity cannot be placed ' +
-					entities.getEntityTypeName(type), description);
-			}
-
-			if (permission === ObjectPermission.Allowed) {
-				const maxFireEntities = 1;
-				if (this.client.placedEntities.length > maxFireEntities - 1) {
-					const entity = this.client.placedEntities.shift();
-					if (entity) {
-						this.world.removeEntityFromSomeMap(entity);
-					}
-				}
-				const entityRaw = createAnEntity(type, 0, x, y, emptyOptions, mockPaletteManager, this.world);
-				entityRaw.state |= EntityState.Editable;
-				if (!entityRaw.options) {
-					entityRaw.options = {};
-				}
-				entityRaw.options.ownership = this.client.accountId;
-				const entity = this.world.addEntity(entityRaw, this.client.map);
-				this.client.placedEntities.push(entity);
-			}
-		}
-	}
-	private isAllowedType(type: number): ObjectPermission {
-		return entities.placeableFireEntitiesMap.get(type) ? ObjectPermission.Allowed : ObjectPermission.Forbidden;
 	}
 	private logModAction(client: IClient, action: AuditLogAction, reason?: string) {
 		const details = reason ? `Reason: ${reason.slice(0, 129)}` : '';

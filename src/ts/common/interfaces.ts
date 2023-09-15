@@ -2528,7 +2528,7 @@ export interface PonyEntityOptions {
 }
 
 export interface OwnableEntity {
-	ownership?: string;
+	ownershipCRC?: number;
 }
 
 export interface SpiderEntityOptions {

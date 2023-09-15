@@ -4,7 +4,7 @@ import {
 } from './interfaces';
 import * as sprites from '../generated/sprites';
 import { getRegionTile, getRegionElevation, getRegionTileIndex, getRegionGlobal, getPathFinderNodeIndex } from './region';
-import { tileWidth, tileHeight, tileElevation, REGION_SIZE, WATER_HEIGHT, PONY_IN_WATER_HEIGHT, PATH_FINDER_NODES } from './constants';
+import { tileWidth, tileHeight, tileElevation, REGION_SIZE, WATER_HEIGHT, PONY_IN_WATER_HEIGHT, PATH_FINDER_NODES, PATH_FINDER_NODES_STEP } from './constants';
 import { clamp, toInt, at, invalidEnumReturn } from './utils';
 import { isAreaVisible } from './camera';
 import { WHITE } from './colors';
@@ -424,7 +424,7 @@ export function drawTilesDebugInfo(batch: PaletteSpriteBatch, region: Region, ca
 				if (options.debug.pathFinderGrid) {
 					const width = tileWidth / PATH_FINDER_NODES;
 					const height = tileHeight / PATH_FINDER_NODES;
-					const c = 1 / PATH_FINDER_NODES;
+					const c = PATH_FINDER_NODES_STEP;
 					for (let yi = 0; yi < PATH_FINDER_NODES; yi++) {
 						i = !i;
 						for (let xi = 0; xi < PATH_FINDER_NODES; xi++) {

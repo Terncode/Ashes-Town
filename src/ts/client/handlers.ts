@@ -1116,9 +1116,9 @@ function createEntityOrPony(
 		if (name) {
 			entity.name = name;
 		}
-		if (options.ownership) {
+		if (options.ownershipCRC) {
 			if (!entity.options) entity.options = {};
-			entity.options.ownership = options.ownership;
+			entity.options.ownershipCRC = options.ownershipCRC;
 		}
 		return entity;
 	}

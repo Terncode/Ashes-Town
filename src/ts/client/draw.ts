@@ -7,7 +7,7 @@ import { drawBounds, drawPixelText, drawBoundsOutline, drawOutlineRect, drawWorl
 import { ORANGE, BLUE, PURPLE, BLACK, RED, WHITE, CYAN, HOTPINK, GRAY, GREEN, TRANSPARENT } from '../common/colors';
 import { toScreenX, toScreenY, toWorldX, toWorldY } from '../common/positionUtils';
 import { tileWidth, tileHeight, PONY_TYPE, REGION_SIZE, REGION_WIDTH, REGION_HEIGHT, PONY_IN_WATER_HEIGHT,
-	WATER_FPS, PATH_FINDER_NODES } from '../common/constants';
+	WATER_FPS, PATH_FINDER_NODES_STEP } from '../common/constants';
 import { forEachRegion, getMapHeightAt } from './worldMap';
 import { drawPonyEntity, drawPonyEntityLight, drawPonyEntityLightSprite } from './pony';
 import { getInteractBounds, sortEntities, isHidden, getSitOnBounds, getHitboxBounds } from '../common/entityUtils';
@@ -191,10 +191,8 @@ export function drawMap(
 		if (options.debug.pathFinderGrid) {
 			const region = sample(map.regions.filter(r => r && r.pathFinderNodes[0] === PathColliderNode.Empty))!;
 			if (region) {
-				const step = 1 / PATH_FINDER_NODES;
-				for (let y = region.y * REGION_SIZE; y < region.y * REGION_SIZE + REGION_SIZE; y += step) {
-					for (let x = region.x * REGION_SIZE; x < region.x * REGION_SIZE + REGION_SIZE; x += step) {
-						//console.log(x, y);
+				for (let y = region.y * REGION_SIZE; y < region.y * REGION_SIZE + REGION_SIZE; y += PATH_FINDER_NODES_STEP) {
+					for (let x = region.x * REGION_SIZE; x < region.x * REGION_SIZE + REGION_SIZE; x += PATH_FINDER_NODES_STEP) {
 						getRegionPathFinderNode(x, y, map);
 					}
 				}

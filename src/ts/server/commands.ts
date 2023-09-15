@@ -5,7 +5,6 @@ import {
 import { hasRole } from '../common/accountUtils';
 import { intercom, utilitypoleMega, firefly, bat, spritebot, radio1Tall,
 	radio1, cloud, getEntityType, getEntityTypeName, radio1Tall3 } from '../common/entities';
-import * as entities from '../common/entities';
 import { emojis } from '../common/emoji';
 import { IClient, ServerMap, MapUsage } from './serverInterfaces';
 import { World, goToMap } from './world';
@@ -22,7 +21,7 @@ import {
 	togglePlayerDrunk, eatHeldItem, isDrink, isEatable, killPlayer, clearEffects, createHealthHandler
 } from './playerUtils';
 import { ServerLiveSettings, GameServerSettings } from '../common/adminInterfaces';
-import { isCommand, processCommand, clamp, flatten, includes, randomPoint, parseSeason, parseHoliday, removeItem, isErrorAlike, delay, createFSSafeName, findClosestWord } from '../common/utils';
+import { isCommand, processCommand, clamp, flatten, includes, randomPoint, parseSeason, parseHoliday, isErrorAlike, delay, createFSSafeName, findClosestWord } from '../common/utils';
 import { createNotifyUpdate, createShutdownServer } from './api/internal';
 import { logger } from './logger';
 import { pathTo } from './paths';
@@ -489,18 +488,14 @@ export function createCommands(world: World): Command[] {
 			}
 		}),
 		command(['rc', 'removecampfire'], '/removecampfire - removes campfire from the map', '', ({ world }, client) => {
-			const campfires = client.placedEntities.filter(e => e.type === entities.campfireOff.type || e.type === entities.campfireOn.type);
-			if (!campfires.length) {
+			const entities = world.serverServices.services.temporaryEntities.removeAllFireEntity(client);
+			if (entities) {
+				saySystem(client, 'Campfire removed');
+				client.reporter.systemLog(`Removed ${entities} campfires`);
+			} else {
 				saySystem(client, 'No campfire to remove');
 				client.reporter.systemLog(`No campfire to remove`);
-				return;
 			}
-			for (const campfire of campfires) {
-				world.removeEntityFromSomeMap(campfire);
-				removeItem(client.placedEntities, campfire);
-			}
-			saySystem(client, 'Campfire removed');
-			client.reporter.systemLog(`Campfire removed`);
 		}),
 
 		// supporters

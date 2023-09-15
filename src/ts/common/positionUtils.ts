@@ -48,6 +48,24 @@ export function rectToScreen({ x, y, w, h }: Rect): Rect {
 	};
 }
 
+export function rectToWorld({ x, y, w, h }: Rect): Rect {
+	return {
+		x: toWorldX(x),
+		y: toWorldY(y),
+		w: toWorldX(w),
+		h: toWorldY(h),
+	};
+}
+
+// mutates the object
+export function multiplyRect(rect: Rect, multiplier: number): Rect {
+	rect.x *= multiplier;
+	rect.y *= multiplier;
+	rect.w *= multiplier;
+	rect.h *= multiplier;
+	return rect;
+}
+
 export function roundPositionX(x: number) {
 	return Math.floor(x * tileWidth) / tileWidth;
 }

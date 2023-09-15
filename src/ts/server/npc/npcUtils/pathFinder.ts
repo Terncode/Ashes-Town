@@ -1,4 +1,4 @@
-import { PATH_FINDER_NODES } from '../../../common/constants';
+import { PATH_FINDER_NODES_STEP } from '../../../common/constants';
 import { Point, Rect } from '../../../common/interfaces';
 import { isCollidingPathFinder } from '../../../common/region';
 import { distance, distanceXY, includes, point, pointInRect, pushUniq, removeItem, shuffle } from '../../../common/utils';
@@ -13,7 +13,7 @@ export class PathFinder {
 	private readonly CACHE_LIMIT = 10000;
 	private readonly DISCOVERY_LIMIT = 3500;
 	private readonly tolerance = 1;
-	private readonly step = 1 / PATH_FINDER_NODES;
+	private readonly step = PATH_FINDER_NODES_STEP;
 	private from: PathNode;
 	private to: PathNode;
 	private cache = new Map<string, PathNode>();

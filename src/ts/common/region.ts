@@ -105,7 +105,7 @@ export function getRegionPathFinderNode(x: number, y: number, map: IMap<Region |
 }
 
 export function isCollidingPathFinder(x: number, y: number,map: IMap<Region | undefined>, flying = false) {
-	const value = getRegionPathFinderNode(x,y, map, true);
+	const value = getRegionPathFinderNode(x, y, map, true);
 	if (flying && value === PathColliderNode.CollisionNoFlying) {
 		return false;
 	}
