@@ -372,7 +372,7 @@ export class World {
 
 		addToRegion(client.pony, getRegionGlobal(map, x, y), map);
 		fixPosition(client.pony, map, x, y, true, true);
-		this.serverServices.services.freeze.clientConnectOrMapChange(client);
+		this.serverServices.clientOnMapChange(client);
 		client.reporter.systemLog(`Switched map to [${client.map.id}]`);
 	}
 	// main
@@ -896,7 +896,7 @@ export class World {
 				}
 			}
 		}
-		this.serverServices.clientOnMapChange(client);
+		this.serverServices.clientConnected(client);
 		timingEnd();
 	}
 	getClientByEntityId(entityId: number) {
