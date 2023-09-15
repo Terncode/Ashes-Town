@@ -998,21 +998,6 @@ export function createMainMap(world: World): ServerMap {
 		reSpawnTime: () => random(MINUTE * 40, MINUTE * 70),
 	});
 
-	//sihayhamo campfire blocks
-	add(entities.trigger4x4(104.5, 17));
-	add(entities.trigger4x4(97, 21));
-	add(entities.trigger4x4(101, 21));
-	add(entities.trigger4x4(105, 21));
-	add(entities.trigger4x4(97, 25));
-	add(entities.trigger4x4(101, 25));
-	add(entities.trigger4x4(105, 25));
-	add(entities.trigger4x4(109, 25));
-	add(entities.trigger4x4(102, 29));
-	add(entities.trigger4x4(106, 29));
-	add(entities.trigger4x4(110, 29));
-	add(entities.trigger4x4(102, 33));
-	add(entities.trigger4x4(106, 33));
-	add(entities.trigger4x4(110, 33));
 	const npcs = [
 		createNPCSihayhamo([
 			point(99.906, 26.167),
@@ -1354,7 +1339,7 @@ export function createMainMap(world: World): ServerMap {
 		add(poleRandom[ran2](x, y));
 		add(entities.utilitypoleElectro(x, y));
 		add(entities.utilitypoleElectroShadow(x - 1, y - 0.75));
-		add(entities.trigger2x2(x, y));
+		add(entities.dummy2x2(x - 1, y - 1));
 	};
 
 	// !truck road
@@ -1576,9 +1561,9 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.triggerLadder(107, 85.05)).trigger = (_, client) => goToMap(world, client, 'saloon', 'saloonMain');
 
 	add(entities.powergenerator1(94.8125, 82.625));
-	add(entities.utilitypoleBaseLong1(96, newY + 68));
-	add(entities.utilitypoleElectro(96, newY + 68));
-	add(entities.trigger2x2(96, newY + 68));
+	add(entities.utilitypoleBaseLong1(96, 83));
+	add(entities.utilitypoleElectro(96, 83));
+	add(entities.dummy2x2(95, 82));
 	add(entities.utilityWire4(94.84375, 82.2917));
 	add(entities.utilityWire3(98.9375, 82.917));
 	add(entities.utilitypoleElectroShadow(95, 82.25));
@@ -1821,53 +1806,68 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.triggerManhole(268.59375, 2.125)).trigger = (_, client) => goToMap(world, client, 'shelter1', 'shelter');
 
 	//tpfixes / campfirefixes
-	add(entities.trigger3x3(172.625, 20));
-	add(entities.trigger3x3(153.5, 12));
-	add(entities.trigger3x3(153.5, 15));
-	add(entities.trigger3x2(153.5, 18));
-	add(entities.trigger3x3(42.25, 42));
-	add(entities.trigger3x3(44.5, 54));
-	add(entities.trigger3x3(43.5, 60.875));
-	add(entities.trigger3x3(42.5, 66.125));
-	add(entities.trigger3x3(15, 68));
-	add(entities.trigger3x3(18, 68));
-	add(entities.trigger3x3(83.75, 77));
-	add(entities.trigger3x3(83.75, 80));
-	add(entities.trigger3x3(68, 213));
-	add(entities.trigger3x3(71, 213));
-	add(entities.trigger3x3(185, 213));
-	add(entities.trigger3x3(185, 216));
-	add(entities.trigger3x3(343, 227.375));
-	add(entities.trigger3x3(337.5, 170));
-	add(entities.trigger3x3(349, 163));
-	add(entities.trigger3x3(348.5, 108));
-	add(entities.trigger3x3(348.75, 117));
-	add(entities.trigger3x3(338, 25));
-	add(entities.trigger3x3(338, 31));
-	add(entities.trigger3x3(215, 88.25));
-	add(entities.trigger3x3(218, 89));
-	add(entities.trigger3x3(245.5, 82));
-	add(entities.trigger3x3(243, 123));
-	add(entities.trigger3x3(252.5, 153));
-	add(entities.trigger3x3(254, 169));
-	add(entities.trigger3x3(254, 172));
-	add(entities.trigger3x3(219.5, 143));
-	add(entities.trigger3x3(219.5, 146));
-	add(entities.trigger3x3(43.5, 45));
-	add(entities.trigger3x3(43.5, 48));
-	add(entities.trigger3x3(138.5, 79)); //sewers
-	add(entities.trigger3x3(184.75, 35)); //sewers
-	add(entities.trigger3x3(302.25, 117.5)); //sewers
-	add(entities.trigger3x3(278.5, 220)); //sewers
-	add(entities.trigger3x3(136.5, 220.5)); //sewers
-	add(entities.trigger3x3(72, 151)); //sewers
-	add(entities.trigger3x3(343.78125, 176.75)); //mischouseinterior2
-	add(entities.trigger3x3(90.4375, 112)); //mischouseinterior3
-	add(entities.trigger3x3(107, 85)); //saloon
-	//add(entities.trigger3x3(wwwwwww)); //cave
-	add(entities.trigger3x3(268.625, 0)); //shelter
-	//add(entities.trigger3x3(wwwwwww)); //harbor
-	add(entities.trigger3x3(238, 30)); //house
+	add(entities.dummy3x3(171, 19));
+	add(entities.dummy3x3(152, 12.5));
+	add(entities.dummy3x3(152, 15.5));
+	add(entities.dummy3x2(152, 18.5));
+	add(entities.dummy3x3(41.5, 42));
+	add(entities.dummy3x3(41.5, 45));
+	add(entities.dummy3x3(41.5, 48));
+	add(entities.dummy3x3(42, 54));
+	add(entities.dummy3x3(42, 60.875));
+	add(entities.dummy3x3(43, 66.125));
+	add(entities.dummy4x4(13, 62));
+	add(entities.dummy4x4(17, 62));
+	add(entities.dummy3x4(15.5, 66));
+	add(entities.dummy3x3(83.5, 77));
+	add(entities.dummy3x3(83.5, 80));
+	add(entities.dummy3x3(67, 213));
+	add(entities.dummy3x3(70, 213));
+	add(entities.dummy3x3(183.5, 213));
+	add(entities.dummy3x3(183.5, 216));
+	add(entities.dummy3x3(341.5, 227.375));
+	add(entities.dummy3x3(336, 170));
+	add(entities.dummy3x3(347.5, 163));
+	add(entities.dummy3x3(347, 108));
+	add(entities.dummy3x3(347.5, 117));
+	add(entities.dummy3x3(336.5, 25));
+	add(entities.dummy3x3(336.5, 31));
+	add(entities.dummy3x3(215, 89));
+	add(entities.dummy3x3(218, 90));
+	add(entities.dummy3x2(244, 83));
+	add(entities.dummy3x2(251, 153));
+	add(entities.dummy3x3(253, 169));
+	add(entities.dummy3x3(253, 172));
+	add(entities.dummy3x3(218, 143));
+	add(entities.dummy3x3(218, 146));
+
+	add(entities.dummy3x3(137, 78.5)); //sewers111
+	add(entities.dummy3x3(183.25, 34.5)); //sewers111
+	add(entities.dummy3x3(300.5, 116.5)); //sewers111
+	add(entities.dummy3x3(277, 217.5)); //sewers111
+	add(entities.dummy3x3(135, 220.5)); //sewers111
+	add(entities.dummy3x3(70.75, 150.5)); //sewers
+	add(entities.dummy3x3(342.25, 177)); //mischouseinterior2
+	add(entities.dummy3x3(88.9375, 111)); //mischouseinterior3
+	add(entities.dummy3x3(105.5, 85)); //saloon111
+	add(entities.dummy3x3(267.125, 0)); //shelter
+	add(entities.dummy3x3(236.40625, 29.5)); //house
+
+	//sihayhamo campfire blocks
+	add(entities.dummy4x4(104.5, 17));
+	add(entities.dummy4x4(97, 21));
+	add(entities.dummy4x4(101, 21));
+	add(entities.dummy4x4(105, 21));
+	add(entities.dummy4x4(97, 25));
+	add(entities.dummy4x4(101, 25));
+	add(entities.dummy4x4(105, 25));
+	add(entities.dummy4x4(109, 25));
+	add(entities.dummy4x4(102, 29));
+	add(entities.dummy4x4(106, 29));
+	add(entities.dummy4x4(110, 29));
+	add(entities.dummy4x4(102, 33));
+	add(entities.dummy4x4(106, 33));
+	add(entities.dummy4x4(110, 33));
 
 	// !river town river camp
 	woodenbridge(114, 109, add);
