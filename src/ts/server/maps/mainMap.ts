@@ -1879,6 +1879,41 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.dummy4x4(106, 33));
 	add(entities.dummy4x4(110, 33));
 
+	//anti-fruit-cap-spawns - mil base
+	add(entities.dummy1x2(36, 0));
+	add(entities.dummy2x2(29, 0));
+	add(entities.dummy3x4(20.75, 0));
+	add(entities.dummy1x2(20, 0));
+	add(entities.dummy4x4(0, 0));
+	add(entities.dummy4x4(0, 4));
+	add(entities.dummy4x4(0, 8));
+	add(entities.dummy2x4(4, 7));
+	add(entities.dummy1x4(3, 12));
+	add(entities.dummy2x1(0, 12));
+	add(entities.dummy1x3(4.75, 12));
+	add(entities.dummy3x3(3, 16));
+	add(entities.dummy1x4(1, 21));
+	add(entities.dummy2x1(0, 20));
+
+	//anti-fruit-cap-spawns - cliffs town
+	add(entities.dummy4x4(157, 0));
+	add(entities.dummy4x4(161, 0));
+	add(entities.dummy4x4(165, 0));
+	add(entities.dummy4x4(169, 0));
+	add(entities.dummy4x4(197, 0));
+	add(entities.dummy4x4(193, 0));
+	add(entities.dummy4x4(188, 5));
+	add(entities.dummy3x1(180, 10));
+	add(entities.dummy2x1(183, 10));
+	add(entities.dummy4x4(184, 6));
+	add(entities.dummy1x4(187.75, 0));
+	add(entities.dummy3x3(193, 4));
+	add(entities.dummy1x2(182, 0));
+	add(entities.dummy1x1(178, 9));
+	add(entities.dummy1x1(176, 0));
+	add(entities.dummy1x1(143, 11.5));
+	add(entities.dummy1x1(147, 7));
+
 	// !river town river camp
 	woodenbridge(114, 109, add);
 	house3(90, 111.5, 'paleblue', false, true, true, add);
@@ -2059,8 +2094,10 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.roadblock1(45.125, 67.583));
 
 	// !dock
+	add(entities.collider1x1(39.96875, 161.84));
+
 	cargoH(51.781, 214, 'green', false, add);
-	cargoH(52.406, 206.625, 'red', false, add);
+	cargoH(52.406, 206, 'red', false, add);
 	cargoH(62.406, 188.458, 'red', false, add);
 	cargoV(56.094, 192.292, 'blue', false, add);
 	cargoVOpen(72.625, 171.625, 'blue', 'half', 'closed', add);
@@ -2072,7 +2109,7 @@ export function createMainMap(world: World): ServerMap {
 	cargoV(52.813, 198.375, 'green', true, add);
 	cargoVOpen(52.469, 194.125, 'yellow', 'closed', 'half', add);
 	cargoH(51.844, 198.375, 'blue', false, add);
-	cargoH(50.938, 210, 'yellow', false, add);
+	cargoH(50.5, 209.3, 'yellow', false, add);
 	cargoH(66.84375, 167.25, 'red', false, add);
 	add(entities.graffitiA4(68.5, 167.25));
 	cargoH(67, 167.25, 'green', true, add);
@@ -2231,8 +2268,8 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.tirePile(57.469, 193.375));
 	add(entities.tire(57.813, 194.417));
 	add(entities.crate1A(51.938, 199.542));
-	add(entities.crate1B(56.094, 202.958));
-	add(entities.crate1ATall2(56.188, 203.375));
+	add(entities.crate1B(56.094, 202.125));
+	add(entities.crate1ATall2(55.9375, 202.3));
 	add(entities.crate1B(53.094, 199.792));
 	add(entities.crate1B(54.188, 199.625));
 	add(entities.crate3BSide(50.938, 199.5));
@@ -2296,8 +2333,8 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.gascan2Down(62.688, 204.75));
 	add(entities.gascanRightLongAngle(63.188, 204.292));
 	add(entities.gastank3Big(50.375, 201.833));
-	add(entities.gastank2Small(55.063, 202.583));
-	add(entities.gascanLeftAngle(50.875, 202.167));
+	add(entities.gastank2Small(55.063, 202));
+	add(entities.gascanLeftAngle(50.875, 202));
 	add(entities.gastank2Small(46.938, 192.5));
 	add(entities.gascanLeftLong(46.844, 191.958));
 	add(entities.gastank3Small(55.969, 169.542));
