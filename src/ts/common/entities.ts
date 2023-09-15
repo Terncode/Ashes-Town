@@ -5648,8 +5648,8 @@ export const tent3pikes4 = doodad(n('tent3pikes4'), sprites.tentlong_tentpikes4,
 export const tent3pikes5 = doodad(n('tent3pikes5'), sprites.tentlong_tentpikes5, 0, 79, 0, mixColliderRect(-3, -6, 10, 12));
 export const tent3pikes6 = doodad(n('tent3pikes6'), sprites.tentlong_tentpikes6, 0, 77, 0, mixColliderRect(6, -4, 10, 10));
 
-const mreboxCollider = mixColliderRect(-18, -18, 43, 17);
-export const mrebox = doodad(n('mrebox'), sprites.misc1_mrebox, 12, 36, 0, mixFlags(EntityFlags.StaticY));
+const mreboxCollider = mixColliderRect(-18, -18, 43, 18);
+export const mrebox = doodad(n('mrebox'), sprites.misc1_mrebox, 12, 36, 0, mixFlags(EntityFlags.StaticY), mreboxCollider);
 export const mreboxTall = registerMix(n('mreboxTall'), mixDrawShadowless(sprites.misc1_mrebox, 12, 53, 0), mixFlags(EntityFlags.StaticY), mreboxCollider, mixOrder(1));
 export const mreboxTall2 = registerMix(n('mreboxTall2'), mixDrawShadowless(sprites.misc1_mrebox, 12, 70, 0), mixFlags(EntityFlags.StaticY), mreboxCollider);
 export const cardboardbox = doodad(n('cardboardbox'), sprites.misc1_box, 15, 38, 0, mixColliderRect(-15, -18, 31, 21));
@@ -5754,7 +5754,7 @@ export const tower2roofShadowless = registerMix(n('tower2roofShadowless'), mixDr
 export const tower3floor = doodad(n('tower3floor'), sprites.watchtower_tower3floor, 39, 42, 0);
 export const tower4overlay = doodad(n('tower4overlay'), sprites.watchtower_tower4overlay, 45, 59, 0);
 export const towerladder = doodad(n('towerladder'), sprites.watchtower_ladder, 0, 119, 0);
-export const woodenladderCliff = doodad(n('woodenladderCliff'), sprites.watchtower_ladderShort, 0, 0, 0, mixOrder(3));
+export const woodenladderCliff = doodad(n('woodenladderCliff'), sprites.watchtower_ladderShort, 0, 4, 0, mixOrder(3));
 export const towerladder2 = doodad(n('towerladder2'), sprites.watchtower_ladder2, 5, 107, 0);
 
 export const towerbarber = doodad(n('towerbarber'), sprites.watchtower_barber, 0, 119, 0);
@@ -6899,8 +6899,8 @@ export const deadHangedEmpty = doodad(n('deadHangedEmpty'), sprites.deadChar_han
 	mixFlags(EntityFlags.StaticY), mixOrder(1));
 export const deathGripXmas = doodad(n('deathGripXmas'), sprites.xmashat, 3, 20, 0, mixFlags(EntityFlags.StaticY), mixOrder(2));
 
-export const deadHanged2 = doodad(n('deadHanged2'), sprites.deadChar_hanged, -2, 184, 1, mixFlags(EntityFlags.StaticY), mixOrder(1));
-export const deadHangedBlood = doodad(n('deadHangedBlood'), sprites.deadChar_hangedblood, -10, 125, 0, mixOrder(2), mixFlags(EntityFlags.StaticY));
+export const deadHanged2 = doodad(n('deadHanged2'), sprites.deadChar_hanged, -2, 190, 1, mixFlags(EntityFlags.StaticY), mixOrder(1));
+export const deadHangedBlood = doodad(n('deadHangedBlood'), sprites.deadChar_hangedblood, -10, 131, 0, mixOrder(2), mixFlags(EntityFlags.StaticY));
 export const deadHangedShadow = doodad(n('deadHangedShadow'), sprites.deadChar_hangedshadow, -3, -8, 0, mixFlags(EntityFlags.StaticY));
 export const deadHangedInteract = registerMix(n('deadHangedInteract'), mixInteract(-14, 0, 28, 64, 4));
 
@@ -6917,7 +6917,7 @@ export const deadChar8 = doodad(n('deadChar8'), sprites.dead_8, 5, -6, 0);
 export const deadChar9 = doodad(n('deadChar9'), sprites.dead_9, 23, 24, 0, mixColliderRounded(-16, -7, 42, 14, 5));
 export const deadChar10 = doodad(n('deadChar10'), sprites.dead_10, 23, 24, 0, mixColliderRounded(-16, -7, 42, 14, 5));
 export const deadChar11 = doodad(n('deadChar11'), sprites.dead_11, 30, 22, 0, mixColliderRounded(-16, -5, 42, 14, 5));
-export const deadChar12 = doodad(n('deadChar12'), sprites.dead_12, 28, 43, 0, mixColliderRounded(-30, -2, 54, 11, 5));
+export const deadChar12 = doodad(n('deadChar12'), sprites.dead_12, 28, 43, 0, mixColliderRounded(-30, -2, 54, 11, 5), mixOrder(1));
 
 
 export const drownedChar1 = registerMix(n('drownedChar1'),

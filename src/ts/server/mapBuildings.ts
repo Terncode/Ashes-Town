@@ -5,6 +5,7 @@ import { World, goToMap } from './world';
 import { lockTile, lockTiles } from './serverMap';
 import { AddFunction } from './maps/utils/mapUtils';
 import { random, sample } from '../common/utils';
+import { setFacingRight } from '../common/entityUtils';
 
 export function tentLong (x: number, y: number, add: AddFunction) {
 	add(entities.tent3top(x, y));
@@ -408,9 +409,13 @@ export function farmbarn(x: number, y: number, add: AddFunction, outsidemap?:boo
 	add(entities.collider3x1nofly(x + 0.5, y - 0.5));
 }
 
-export function mill(x: number, y: number, add: AddFunction) {
+export function mill(x: number, y: number, right:boolean, add: AddFunction) {
 	add(entities.buildingMill1(x, y));
-	add(entities.buildingMill2(x - 1, y - 1));
+	if (right) {
+		add(entities.buildingMill2(x - 1, y - 1));
+	} else {
+		add(setFacingRight(entities.buildingMill2(x - 0.5625, y - 1)));
+	}
 }
 
 export function farmhouse(x: number, y: number, kryltso: boolean, add: AddFunction, outsidemap?: boolean) {
