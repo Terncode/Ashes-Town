@@ -1,11 +1,12 @@
-import { TileType, Region, IMap, EntityFlags, PathColliderNode } from './interfaces';
+import { TileType, Region, IMap, EntityFlags, PathColliderNode, Entity } from './interfaces';
 import { clamp, hasFlag } from './utils';
-import { tileWidth, tileHeight, REGION_SIZE, REGION_WIDTH, REGION_HEIGHT, PATH_FINDER_NODES, } from './constants';
-import { toScreenX, toScreenY } from './positionUtils';
+import { tileWidth, tileHeight, REGION_SIZE, REGION_WIDTH, REGION_HEIGHT, PATH_FINDER_NODES, PATH_FINDER_NODES_STEP, } from './constants';
+import { rectToWorld, toScreenX, toScreenY } from './positionUtils';
 import { ponyColliders, ponyCollidersBounds } from './mixins';
 import { decompressTiles } from './compress';
 import { getAnyBounds } from './bounds';
 import { isCollisionInRegion } from './collision';
+import { rect } from './rect';
 
 const { min, max, floor } = Math;
 
@@ -104,12 +105,30 @@ export function getRegionPathFinderNode(x: number, y: number, map: IMap<Region |
 	return 0;
 }
 
-export function isCollidingPathFinder(x: number, y: number,map: IMap<Region | undefined>, flying = false) {
+export function isCollidingPathFinder(x: number, y: number, map: IMap<Region | undefined>, flying = false) {
 	const value = getRegionPathFinderNode(x, y, map, true);
 	if (flying && value === PathColliderNode.CollisionNoFlying) {
 		return false;
 	}
 	return value !== PathColliderNode.NonCollision;
+}
+
+export function isEntityCollidingPathFinderNode(entity: Entity, map: IMap<Region | undefined>, flying = false) {
+	const bounds = rectToWorld(getAnyBounds(entity) || rect(-1,-1, 2, 2));
+	const xx = entity.x + bounds.x;
+	const yy = entity.y + bounds.y;
+
+	const xw = entity.x + bounds.x + bounds.w;
+	const yh = entity.y + bounds.y + bounds.h;
+
+	for (let x = xx; x < xw; x += PATH_FINDER_NODES_STEP) {
+		for (let y = yy; y < yh; y += PATH_FINDER_NODES_STEP) {
+			if (isCollidingPathFinder(x, y, map, flying)) {
+				return true;
+			}
+		}
+	}
+	return false;
 }
 
 export function getPathFinderNodeIndex(ix: number, iy: number) {

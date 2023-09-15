@@ -12,7 +12,7 @@ import { shouldBeFacingRight } from '../common/movementUtils';
 import { writeOneEntity, writeOneUpdate } from '../common/encoders/updateEncoder';
 import { PONY_TYPE, REGION_SIZE } from '../common/constants';
 import { grapesPurple, grapesGreen } from '../common/entities';
-import { getRegionGlobal, getRegion } from '../common/region';
+import { getRegionGlobal, getRegion, isEntityCollidingPathFinderNode } from '../common/region';
 import { getTile } from '../common/tileUtils';
 import { encodeString } from '../common/binary/binaryUTF8';
 import { BinaryWriter, resizeWriterWithData, writeUint16, writeUint32, writeUint8 } from '../common/binary/binaryWriter';
@@ -368,6 +368,9 @@ function canBeSitOn(entity: ServerEntity, by: ServerEntity) {
 }
 
 export function canPlaceItem(map: ServerMap, entity: ServerEntity) {
+	if (isEntityCollidingPathFinderNode(entity, map)) {
+		return false;
+	}
 	const tile = getTile(map, entity.x, entity.y);
 	return canWalk(tile) && tile !== TileType.Water && tile !== TileType.SwampWater && tile !== TileType.SewerWater && tile !== TileType.StableWater &&
 		!findIntersectingEntityByBounds(map, entity);
