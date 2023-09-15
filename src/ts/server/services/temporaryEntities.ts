@@ -164,7 +164,7 @@ export class TemporaryEntities implements IClientService {
 	moveFireEntity(client: IClient, entity: Entity, x: number, y: number) {
 		if (client.pony.options?.hold === moveEntitiesTool.type && entity.options?.ownershipCRC) {
 			const moved = this.handleMovement(client.accountId, client, entity, x, y);
-			if (moved && client.mod > RoleState.Op) {
+			if (!moved && client.mod > RoleState.Op) {
 				const obj = this.findObjectByEntity(entity);
 				if (obj) {
 					if (this.handleMovement(obj.accountId, client, entity, x, y)) {
