@@ -19,9 +19,6 @@ import { setFacingRight } from '../../common/entityUtils';
 import { placeRandom } from '../mapBuildings';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable2.json'), 'utf8'));
-//!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-//const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable2floor3.json'), 'utf8'));
-//!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
 
 function removeSeasonalObjects(world: World, map: ServerMap) {
