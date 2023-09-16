@@ -3915,7 +3915,7 @@ export const posterWoodenboardTall = doodad(n('poster-woodenboard-Tall'), sprite
 export const posterWoodenboardTallSecurity = doodad(n('poster-woodenboard-Tall-Security'), sprites.poster_woodenboard, 18, 52, 0,
 	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough),
 	mixCover(-22, -57, 0, 0), mixOrder(1));
-export const posterWoodenboardTallSecurityNoCover = doodad(n('posterWoodenboardTallSecurityNoCoverNoCover'), sprites.poster_woodenboard, 18, 52, 0, mixOrder(1));
+export const posterWoodenboardTallSecurityNoCover = doodad(n('posterWoodenboardTallSecurityNoCoverNoCover'), sprites.poster_woodenboard, 18, 52, 0, mixOrder(1), mixFlags(EntityFlags.SeeThrough));
 
 export const posterholder = doodad(n('posterholder'), sprites.misc3_posterholder, 22, 68, 0,
 	mixLightSprite(sprites.posterholder, WHITE, 5, 63), mixOrder(2), mixLight(0xffffff20, 0, 40, 109, 107));
@@ -7316,7 +7316,7 @@ export const jailSink = doodad(n('jailSink'), sprites.jail_sink, 0, 26, 0);
 export const jailBed = doodad(n('jailBed'), sprites.jail_bed, 30, 10, 0, mixOrder(1));
 export const jailBedSide1	 = doodad(n('jailBedSide1'), sprites.jail_bedside1, 34, 65 - 31, 0, mixOrder(1), mixColliderRect(-36, -22, 10, 38));
 export const jailBedSide2 = doodad(n('jailBedSide2'), sprites.jail_bedside2, -30, 65 - 31, 0, mixOrder(1), mixColliderRect(27, -22, 10, 38));
-export const jailDoor = doodad(n('jailDoor'), sprites.jail_door, -6, 52, 0, mixOrder(1));
+export const jailDoor = doodad(n('jailDoor'), sprites.jail_door, -6, 52, 0, mixColliderRect(0, -9, 46, 13, true, true), mixOrder(1));
 export const jailDoorway = doodad(n('jailDoorway'), sprites.jail_doorway, 0, 66, 0, mixOrder(1));
 export const jailBarsWall = doodad(n('jailBarsWall'), sprites.jail_barswall, 53, 73, 0, mixOrder(1),
 	mixColliders(
@@ -7352,6 +7352,27 @@ export const jailWindow = doodad(n('jailWindow'), sprites.jail_window, -2, 55, 0
 
 export const jailBarsWallUnder = doodad(n('jailBarsWallUnder'), sprites.jail_barswallunder, 0, -6, 0);
 export const jailBarsWallLongUnder = doodad(n('jailBarsWallLongUnder'), sprites.jail_barswalllongunder, 0, -6, 0);
+
+export const tableL1 = registerMix(n('tableL1'),
+	mixChildrenDraw([
+		{ mixins: [mixDraw(sprites.jail_tableL1A, 36, 38, 0)], offset: { x: 0.9375 }},
+		{ mixins: [mixDraw(sprites.jail_tableL1B, 36, 38, 0)]},
+	]),
+	mixColliders(
+		collider(-50, -18, 100, 24),
+		collider(-50, -2, 60, 46),
+	));
+export const tableL2 = registerMix(n('tableL2'),
+	mixChildrenDraw([
+		{ mixins: [mixDraw(sprites.jail_tableL2A, 36, 38, 0)], offset: { x: 0.9375, y: 1.59 }},
+		{ mixins: [mixDraw(sprites.jail_tableL2B, 36, 38, 0)]},
+	]),
+	mixColliders(
+		collider(-50, 20, 100, 24),
+		collider(-50, -20, 60, 38),
+	));
+
+export const guncabinet = doodad(n('guncabinet'), sprites.jail_locker, 20, 60, 0, mixColliderRect(-24, -9, 49, 10));
 
 export const farmbarnFront = doodad(n('farmbarnFront'), sprites.building_farmbarn_front, 84, 146, 0, mixFlags(EntityFlags.SeeThrough));
 export const farmbarnRoof1 = doodad(n('farmbarnRoof1'), sprites.building_farmbarn_roof1, 40, 133, 0, mixFlags(EntityFlags.SeeThrough));

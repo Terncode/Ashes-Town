@@ -952,7 +952,7 @@ export function createMainMap(world: World): ServerMap {
 	map.spawns.set('farm1', rect(322, 52, 2, 2));
 	map.spawns.set('farm2', rect(322, 116, 2, 2));
 	map.spawns.set('farm3', rect(322, 199, 2, 2));
-	map.spawns.set('jail', rect(306, 45, 2, 2));
+	map.spawns.set('jail', rect(303.5, 39.75, 1.5, 1));
 	map.spawns.set('bloc', rect(244, 38, 2, 2));
 	map.spawns.set('park', rect(229, 133, 1, 1));
 	map.spawns.set('guns', rect(103, 26, 2, 2));
@@ -2418,7 +2418,7 @@ export function createMainMap(world: World): ServerMap {
 
 	// !patrol station / jail
 	patrolStation(307, 39, add);
-	add(entities.boards2B(304.125, 39));
+	add(entities.triggerLadder(304.1875, 39.25)).trigger = (_, client) => goToMap(world, client, 'jail');
 
 	// !farms
 	function addCartBuried(x: number, y: number) {

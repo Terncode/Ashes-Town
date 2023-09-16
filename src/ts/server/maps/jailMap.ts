@@ -9,6 +9,9 @@ import { WallController } from '../controllers';
 import { TileType, MapType, WallType, /*LeaveReason*/ } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
+import { setFacingRight } from '../../common/entityUtils';
+import { lDeathOutOfBounds } from '../localization/langMisc';
+import { killPlayer } from '../playerUtils';
 //import { give } from '../controllerUtils';
 //import { give, createSign } from '../controllerUtils';
 //import { holdItem, unholdItem } from '../playerUtils';
@@ -19,13 +22,15 @@ const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'jail.json'), '
 export function createJailMap(world: World): ServerMap {
 	const map = createServerMap('jail', MapType.Sewers, 4, 3, TileType.None, MapUsage.Public, world);
 
-	map.spawnArea = rect(6, 22, 3, 0.5);
+	map.spawnArea = rect(6, 21.5, 3, 0.5);
 	map.tilesLocked = true;
 
 	deserializeMap(map, mapData);
-	map.spawns.set('jail', rect(6, 22, 3, 0.5));
+	map.spawns.set('jail', rect(6, 21.5, 3, 0.5));
 
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
+
+	const livedin = false;
 
 	const topWall = 5;
 
@@ -60,14 +65,11 @@ export function createJailMap(world: World): ServerMap {
 		}
 
 		for (let x = 4; x < 28; x++) {
-			if (x !== 9 && x !== 10 && x !== 14 && x !== 15 && x !== 22 && x !== 23 &&  x !== 25 && x !== 26) {
+			if (x !== 9 && x !== 10 && x !== 14 && x !== 15 &&  x !== 25 && x !== 26) {
 				wallController.toggleWall(x, 20, true, WallType.Interior);
 			}
 		}
 
-		for (let y = 13; y < 20; y++) {
-			wallController.toggleWall(21, y, false, WallType.Interior);
-		}
 
 		for (let y = 13; y < 20; y++) {
 			wallController.toggleWall(25, y, false, WallType.Interior);
@@ -82,8 +84,16 @@ export function createJailMap(world: World): ServerMap {
 			wallController.toggleWall(x, topWall, true, WallType.Interior);
 		}
 
+		for (let x = 4; x < 12 ; x++) {
+			if (x !== 5 && x !== 6) {
+				wallController.toggleWall(x, 17, true, WallType.Interior);
+			}
+		}
+
 		for (let x = 4; x < 28 ; x++) {
-			if (x !== 6 && x !== 7 && x !== 8 && x !== 14 && x !== 15) {
+			if ((x !== 4 && x !== 5 && x !== 6 && x !== 14 && x !== 15) && livedin) {
+				wallController.toggleWall(x, 13, true, WallType.Interior);
+			} else if ((x !== 5 && x !== 6 && x !== 14 && x !== 15) && !livedin) {
 				wallController.toggleWall(x, 13, true, WallType.Interior);
 			}
 		}
@@ -92,23 +102,70 @@ export function createJailMap(world: World): ServerMap {
 	wallController.lockOuterWalls = true;
 	wallController.lockAllWalls = true;
 
-	add(entities.superlight(7, 7));
-	add(entities.superlight(23, 10));
-	add(entities.superlight(18, 21));
 
-	add(entities.toilet1ruined(22.09375, 5.25));
-	add(entities.toilet1ruined(27.09375, 5.25));
+	if (livedin) {
+		add(entities.jailBarsDoor(14.78125, 8.75));
+		add(entities.jailBarsDoor(19.75, 8.75));
+		add(entities.jailBarsDoor(25.0625, 8.75));
+
+		add(entities.jailHoleBig(4.09375, 13.125));
+
+	} else {
+		add(entities.jailDoorwayWall(4.9375, 13.125));
+		add(entities.jailDoor(5.28125, 13.084));
+
+		add(entities.jailDoor(25.34375, 19.084));
+
+
+		add(entities.jailBarsDoor(16.15625, 8.75));
+		add(entities.jailBarsDoor(21.21875, 8.75));
+		add(entities.jailBarsDoor(26.21875, 8.75));
+		add(entities.bloodwall3(26.06250, 5.125));
+		add(entities.bloodfloor2(25.50000, 5.250));
+		add(entities.bloodfloor3(25.21875, 5.083));
+		add(entities.bloodwall1(25.46875, 5.208));
+		add(entities.deadPony2(14.09375, 6.750));
+		add(entities.skull2(13.46875, 6.958));
+		add(entities.bloodfloor2(13.15625, 6.792));
+		add(entities.bloodfloor3(12.75000, 6.708));
+		add(entities.skeleton2(16.12500, 7.875));
+		add(entities.skeleton1(26.06250, 5.375));
+		add(entities.skull4(26.12500, 5.417));
+		add(entities.graffitiA2(24.00000, 5.125));
+		add(entities.plateGray(24.00000, 7.292));
+		add(setFacingRight(entities.radroachDead(24.53125, 7.583)));
+		add(setFacingRight(entities.skeleton1(27.31250, 14.208)));
+		add(entities.shells7(26.25000, 14.958));
+		add(setFacingRight(entities.pistol9mm(27.09375, 14.583)));
+		add(entities.bloodfloor2(26.62500, 13.958));
+		add(entities.bloodfloor3(25.93750, 14.292));
+		add(entities.bloodfloor2(26.43750, 14.083));
+		add(entities.bloodwall2(25.28125, 14.000));
+
+		add(entities.trigger4x4(4, 5)).trigger = (_, client) => {
+			killPlayer(client, lDeathOutOfBounds);
+		};
+		add(entities.trigger4x4(8, 5)).trigger = (_, client) => {
+			killPlayer(client, lDeathOutOfBounds);
+		};
+		add(entities.trigger4x4(4, 9)).trigger = (_, client) => {
+			killPlayer(client, lDeathOutOfBounds);
+		};
+		add(entities.trigger4x4(8, 9)).trigger = (_, client) => {
+			killPlayer(client, lDeathOutOfBounds);
+		};
+	}
+
 
 	add(entities.jailBarsWallLong(13.78125, 8.75));
 	add(entities.jailBarsWall(19.78125, 8.75));
 	add(entities.jailBarsWall(24.78125, 8.75));
 
-	//add(entities.jaildoor(14.59375, 8.75));
-	//add(entities.jaildoor(18.59375, 8.75));
-	//add(entities.jaildoor(22.59375, 8.75));
+	add(entities.benchMetal2(17.46875, 20.250));
+	add(entities.benchMetal2(20.46875, 20.250));
+	add(entities.benchMetal2(23.46875, 20.250));
 
 	add(entities.jailSink(27.21875, 20.5));
-	add(entities.jailSink(11.21875, 13.5));
 
 	add(entities.jailDoorway(5.28125, 5.125));
 	add(entities.jailDoor(5.28125, 5.125));
@@ -117,6 +174,10 @@ export function createJailMap(world: World): ServerMap {
 	add(entities.jailBed(13.3125, 5.125));
 	add(entities.jailBedSide1(13.3125, 5.125));
 	add(entities.jailBedSide2(13.3125, 5.125));
+
+	add(entities.jailBed(16.1875, 5.125));
+	add(entities.jailBedSide1(16.1875, 5.125));
+	add(entities.jailBedSide2(16.1875, 5.125));
 
 	add(entities.jailBed(19.3125, 5.125));
 	add(entities.jailBedSide1(19.3125, 5.125));
@@ -135,48 +196,116 @@ export function createJailMap(world: World): ServerMap {
 	add(entities.jailWindowWall(8.9375, 20.125));
 
 	add(entities.jailDoorwayWall(13.9375, 20.125));
-	add(entities.jailDoorwayWall(21.9375, 20.125));
 	add(entities.jailDoorwayWall2(25, 20.125));
 	add(entities.jailDoorwayWall(13.9375, 13.125));
+
+	add(entities.jailDoorwayWall(4.9375, 17.125));
 
 	add(entities.benchMetal(4.563, 20.167));
 	add(entities.benchMetal2(6.4375, 20.25));
 
-	add(entities.jailHoleBig(5.9375, 13.125));
-
-	add(entities.stellar1metal(27.094, 13.75));
-	add(entities.bucketwater(26.031, 13.667));
-	add(entities.broomstanding(25.781, 13.333));
+	add(entities.bucket(27.40625, 13.667));
+	add(entities.broomstanding(27.09375, 13.333));
 
 	//office
-	add(entities.cabinetoffice1tall(20.406, 13.25));
-	add(entities.cabinetoffice1tall(19.156, 13.25));
-	add(entities.cabinetoffice1tall(19.781, 13.25));
-	add(entities.posterWoodenboardTall(16.75, 13.125));
 
-	add(entities.benchMetal2(16.625, 5.125));
-	add(entities.benchMetal(12.656, 6.25));
 
-	add(entities.jailBarsDoor(14.78125, 8.75));
-	add(entities.jailBarsDoor(19.75, 8.75));
-	add(entities.jailBarsDoor(25.0625, 8.75));
+	add(entities.guncabinet(8.00000, 6.000));
+	add(entities.guncabinet(9.5, 6.000));
+	add(entities.guncabinet(11.00000, 6.000));
+	add(entities.guncabinet(8.00000, 9.000));
+	add(entities.guncabinet(9.50000, 9.000));
+	add(entities.guncabinet(11.00000, 9.000));
+	add(entities.guncabinet(11.00000, 8.625));
+	add(entities.guncabinet(9.50000, 8.625));
+	add(entities.guncabinet(8.00000, 8.625));
+
+
+	add(entities.table1metalstableonlyDouble(9.96875, 19.375));
+	add(entities.stableSchoolSit(10.18750, 17.875));
+	add(entities.cabinetoffice1tall(7.68750, 17.333));
+	add(entities.cabinetoffice1tall(10.59375, 17.375));
+	add(entities.cabinetoffice1tall(9.87500, 17.333));
+	add(entities.cabinetoffice1tall(9.18750, 17.375));
+	add(entities.cabinetoffice1tall(8.43750, 17.417));
+	add(entities.locker2metal(11.34375, 17.667));
+	add(entities.locker1metalside(4.56250, 19.250));
+	add(entities.locker1metalside(4.46875, 18.417));
+	add(entities.locker1metalside(4.53125, 17.583));
+
+	add(entities.terminal1right(17.40625, 13.792));
+	add(entities.terminal1rightTall(21.00000, 15.292));
+	add(entities.terminal1rightTall(20.81250, 18.833));
+	add(entities.terminal1rightTall(17.12500, 19.000));
+	add(entities.flowerpot1tall(20.18750, 13.917));
+	add(entities.mug1Tall2(17.62500, 13.750));
+	add(setFacingRight(entities.mug1Tall1(23.62500, 13.375)));
+	add(entities.mug1Tall1(21.40625, 18.292));
+	add(entities.whiskey1(19.87500, 13.792));
+	add(entities.clipboardLying(22.00000, 13.750));
+	add(entities.stableLibraryBookPile2Tall(17.00000, 13.750));
+	add(entities.floorhanger(4.5625, 13.792));
+	add(entities.gascan2RightAngle(25.59375, 15.208));
+	add(entities.gastank3Small(26.03125, 14.625));
+	add(entities.gastankTall(25.50000, 14.500));
+	add(entities.medkitWall2(19.00000, 20.125));
+	add(entities.medkitWall2(22.00000, 20.125));
+	add(entities.radio1Tall2(23.00000, 14.083));
+	add(entities.safe2(16.31250, 13.875));
+	add(entities.sniperWeapon(7.53125, 9.042));
+	add(entities.tablefan1tall(18.21875, 13.792));
+	add(entities.toolboxFull(27.34375, 19.750));
+	add(entities.trashbin2a(12.62500, 20.750));
+	add(entities.trashbin1(21.78125, 16.958));
+	add(setFacingRight(entities.fridge1(11.25000, 13.500)));
+	add(entities.table1metalstableonlyDouble(9.81250, 13.625));
+	add(entities.table1metalstableonlyDouble(10.87500, 12.250));
+	add(entities.table3metal(11.15625, 9.042));
+	add(entities.benchMetal(4.56250, 6.500));
+	add(entities.benchMetal(4.56250, 9.500));
+	add(entities.plateGrayTall1(9.84375, 14.000));
+	add(entities.plateGrayTall1(9.71875, 14.125));
+	add(setFacingRight(entities.mug1Tall2(9.46875, 13.708)));
+
+	add(entities.tableL2(21.87500, 17.875));
+	add(entities.tableL2(18.00000, 17.958));
+	add(entities.tableL1(18.00000, 13.750));
+	add(entities.tableL1(21.87500, 13.750));
+	add(entities.retrochairrightB(19.25000, 13.833));
+	add(entities.retrochairrightB(23.46875, 13.917));
+	add(entities.retrochairrightB(22.68750, 17.250));
+	add(entities.retrochairrightB(19.31250, 17.625));
+	add(entities.posterWoodenboardTallSecurityNoCover(12.96875, 13.125));
+	add(entities.posterVictory2Tall(7.75000, 20.125));
+	add(entities.cabinetoffice1tall(23.71875, 13.375));
+	add(entities.cabinetoffice1tall(20.06250, 13.333));
+	add(entities.locker1metalside(24.46875, 13.875));
+	add(entities.locker1metalside(24.46875, 14.750));
+	add(entities.locker1metalside(24.53125, 15.625));
+	add(entities.locker1metalside(24.46875, 16.500));
+	add(entities.locker1metalside(24.53125, 17.458));
+	add(entities.locker1metalside(24.46875, 18.500));
+	add(entities.stableFurnitureCabinetMetalRight(12.62500, 19.500));
+	add(setFacingRight(entities.jailSink(12.75, 13.458)));
+	add(entities.toiletOldSide2(27.37500, 17.000));
+	add(entities.sinkRuinedSide2(27.59375, 15.000));
+	add(entities.stableFurnitureCabinetMetal2(26.03125, 14.000));
+	add(entities.posterPinkieTall(20.50000, 20.125));
+	add(entities.posterTwilightTall(17.50000, 20.125));
+	add(entities.posterVictoryTall(26.71875, 13.125));
+	add(entities.posterHangTall(21.12500, 13.125));
+	add(entities.posterPeaceTall(23.50000, 20.125));
+	add(entities.posterWoodenboardTallSecurity(5.50000, 20.125));
+	add(entities.toysPosters(16.00000, 13.125));
 
 	//locker room
-	add(entities.fridge1(23.09375, 13.67));
-	add(entities.fridge1(24.25, 13.84));
-	add(entities.benchMetal(24.40625, 15.125));
-	add(entities.benchMetal(24.3125, 17.46));
-	add(entities.locker1metalside(21.4375, 15.875));
-	add(entities.locker1metalside(21.4375, 16.75));
-	add(entities.locker1metalside(21.4375, 17.625));
-	add(entities.locker1metalside(21.4375, 18.5));
-	add(entities.table1metal(22.09375, 13.17));
+
 
 	//add(entities.trigger5x4(18, 5)).trigger = (_, client) => {
 	//	killPlayer(client, LeaveReason.Outbounds, true);
 	//}
 
-	add(entities.trigger3x1(7.5, 22.75)).trigger = (_, client) => goToMap(world, client, 'main', 'boats');
+	add(entities.trigger3x1(7.5, 22.75)).trigger = (_, client) => goToMap(world, client, 'main', 'jail');
 
 	if (DEVELOPMENT) {
 		addSpawnPointIndicators(world, map);
