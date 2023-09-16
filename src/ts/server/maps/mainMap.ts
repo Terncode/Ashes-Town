@@ -9435,7 +9435,7 @@ export function createMainMap(world: World): ServerMap {
 			{ inv: invWhiskey, chance: 5 },
 			{ inv: invVodka, chance: 5 },
 		],
-		respawnTime: MINUTE * 1.5,
+		respawnTime: MINUTE * 2,
 		despawnRespawnTime: SECOND,
 	};
 	const behaviourFeralGhoul: AutoChaserBehavior = {
@@ -9448,14 +9448,11 @@ export function createMainMap(world: World): ServerMap {
 			{ inv: invPizzaSpoiled, chance: 50 },
 		],
 		overrideHealth: 250,
-		overrideDamage: 45,
-		respawnTime: MINUTE * 7,
-		despawnRespawnTime: SECOND * 10,
+		overrideDamage: 40,
+		respawnTime: MINUTE * 10,
+		despawnRespawnTime: SECOND * 30,
 	};
 	[
-		new DeadlyChaseNPCAutoSpawnable(spawnableGhoul, map, world, behaviourGhoul),
-		new DeadlyChaseNPCAutoSpawnable(spawnableGhoul, map, world, behaviourGhoul),
-		new DeadlyChaseNPCAutoSpawnable(spawnableGhoul, map, world, behaviourGhoul),
 		new DeadlyChaseNPCAutoSpawnable(spawnableGhoul, map, world, behaviourGhoul),
 		new DeadlyChaseNPCAutoSpawnable(spawnableGhoul, map, world, behaviourGhoul),
 		new DeadlyChaseNPCAutoSpawnable(spawnableGhoul, map, world, behaviourGhoul),
