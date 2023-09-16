@@ -629,6 +629,28 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	add(entities.trigger2x2(63, 25.84)).trigger = (_, client) => goToMap(world, client, 'main', 'test');
 	add(entities.devTeleporter(63, 25));
 
+
+
+	add(createSignWithText(54, 12, 'Map', `Map`, entities.sewerSign));
+	add(entities.trigger2x2(54, 12.84)).trigger = (_, client) => teleportTo(client, 158, 35);
+	add(entities.devTeleporter2(54, 12));
+	add(entities.trigger2x2(162, 36.84)).trigger = (_, client) => teleportTo(client, 56.5, 23.5);
+	add(entities.devTeleporter2(162, 36));
+
+	add(createSignWithText(57, 12, 'NPC', `NPC`, entities.sewerSign));
+	add(entities.trigger2x2(57, 12.84)).trigger = (_, client) => teleportTo(client, 135, 81);
+	add(entities.devTeleporter2(57, 12));
+	add(entities.trigger2x2(139, 77.84)).trigger = (_, client) => teleportTo(client, 56.5, 23.5);
+	add(entities.devTeleporter2(139, 77));
+
+	//add(createSignWithText(63, 19, 'Jail', `Jail`, entities.sewerSign));
+	//add(entities.trigger2x2(63, 19.84)).trigger = (_, client) => goToMap(world, client, 'jail');
+	add(entities.devTeleporter3(60, 12));
+
+	//add(createSignWithText(63, 19, 'Jail', `Jail`, entities.sewerSign));
+	//add(entities.trigger2x2(63, 19.84)).trigger = (_, client) => goToMap(world, client, 'jail');
+	add(entities.devTeleporter3(63, 12));
+
 	//add(createSignWithText(68.5, 24.5, 'Main map 2', `Main map 2`, entities.sewerSign));
 	//add(entities.trigger3x3(68.5, 22)).trigger = (_, client) => goToMap(world, client, 'mainOld', 'cave');
 
@@ -1481,6 +1503,12 @@ export function createCopyMainMap(world: World): ServerMap {
 	lamppost(70, 20, true);
 	lamppost(80, 20, false);
 
+
+	add(entities.guncabinet(70.00000, 30.000));
+	add(entities.tableL1(75.00000, 30.000));
+	add(entities.tableL2(75.00000, 35.000));
+
+
 	function treadmill (x: number, y: number, right: boolean, slow: boolean) {
 		if (right) {
 			add(entities.stableGymTreadmillBehind(x, y + 0.5));
@@ -1505,13 +1533,15 @@ export function createCopyMainMap(world: World): ServerMap {
 		}
 
 	}
-	treadmill(100, 30, false, false);
-	treadmill(100, 35, false, true);
-	treadmill(100, 40, true, false);
-	treadmill(100, 45, true, true);
+	if (DEVELOPMENT) {
+		treadmill(100, 30, false, false);
+		treadmill(100, 35, false, true);
+		treadmill(100, 40, true, false);
+		treadmill(100, 45, true, true);
 
-	add(entities.sewerPipeCorner(110, 30));
-	add(setFacingRight(entities.sewerPipeCorner(110, 35)));
+		add(entities.sewerPipeCorner(110, 30));
+		add(setFacingRight(entities.sewerPipeCorner(110, 35)));
+	}
 
 	// follower NPC obstacles testing
 	const followerbarrels = 60;
@@ -1688,78 +1718,110 @@ export function createCopyMainMap(world: World): ServerMap {
 	add(createSignWithText(85, 120, 'Attacker', `-`, entities.signQuestion));
 	add(createSignWithText(100, 120, 'Attacker', `-`, entities.signQuestion));
 	add(createSignWithText(115, 120, 'Attacker', `-`, entities.signQuestion));
-	add(createSignWithText(130, 120, 'Ghoul', `-`, entities.signQuestion));
-	add(createSignWithText(145, 120, 'Ghoul Feral', `-`, entities.signQuestion));
-	if (DEVELOPMENT) {
-		const entityWeapons = [
-			weapons.wpnMeleeNPCGhoulbite
-		];
 
-		const spawnableGhoul: AutoSpawnable = {
-			spawnables: [
-				{ name: 'Ghoul', info: 'IBZnNjaslZVwQ0NTAgJxOjlxWTlbICBHGBhcMjFkKyFsMTBTIyJbLy5GHh5VKChdSyhbJCRZaVNVIyNWYTIkliBAFxfTAoxWoKYAAMhAIAwAAS6ACfhAIU0YKAToAAAgNgEqWxoEAnAXPhGMJQBwMJTpAHAyhWhNEgE6AAgDgazhKAOBpO0AAA==' }, ///red
-				{ name: 'Ghoul', info: 'IC2QmWB/e3ejl2eKnGO4vGJtVSw7FhaBkVWApExRiyZxhW42R1Zwajs2QEhFQBk4SFVoT02BcEqbkFFem14VLRWBcjI2azAiORFxXyA/txGOgFF8fis41A+sxyBmagaWf1tmWkdmR0eHg01rWDKLfWOFdVeCcE5rXUN1ZESBcFB+aUNmWD14aEvWjOwOoCgAAVAgBBiAACjD3wAT/4ABxgoEEleAAC7CAYACKKgGAmmmmAHAnnnnQgkMNED4FmKKSfhCCwUVWX5hALU2Wm/4A4AFx15/8AcDA5DF8miQBjk4AQBMYnIfgDgYoIXPwglNED5yzTgAT0U1AV1UUgAWWzg=' }, //stablesuit
-				{ name: 'Ghoul', info: 'IBuskpJeNjb/hYU9KCiefHyJXl6EYWF1T09XOjpwU2WrOjqRdnZxQUF8Xl6NX1+JZmamiIiKV1ehd0W5qTG1dl+XaVx8UkaeenqQekh+i0qgfUPTAIAGoAQAAMhAIAwAAS6ACfhAIU00SB0JABQARSwIDYBjXPgBANARlOk4AcAra97VxAExlnQACAJjOkoA4HUs7AA=' }, //boom collar
-				{ name: 'Ghoul', info: 'ICiOb12eRUVgJydrOzt0Ly89KCh2SEiDWlp5PT13FhZxQUGOQECDUFBxPz+AYU+PeE9VjTx8TUJaTwBwjmGKPTSGUTmVUUCeWkebTTiRXTuEVUlqSjOOjV2Cjl2EYWF1T09XOjqDyU6FglxWOTGOgV2Ofl2Ocl2OYF3QCMgGoAIQA1AgBBiAABijXQAT8IBAR5AUCCSgAAIBIAEsw04CATgAJ6CKSaisAOALLsMMtNwBMXHXiMFB+CEAIAmAMUckAOAyuvTT0AA=' }, //one-eyed
-				{ name: 'Ghoul', info: 'ICqmrJJZTjqmiHI9KCiPlnpyeGBvelabr3RuWVljbE+XmnmBeWxaRUWbenpka056g16gamqWnnyPooCXllm5ekqZmHgvZSd6qkBhXVGZo3iTnm+DjlyOmGuVnXuPmXt8iGVwWVldRkZHbkJwWUmSh2E28xxQbk14gkVjdC6BkRDRAIoGoCgIAMggBABgAACXQAT8IBBRpoSDkQAASwgGEEhRaKADIgBCkAhpwECuAnoIooIgQC0FJNRVaAJiuwzADgLTbjrwJICg/AUghJDEAQBwMcks0AcDPRTUAA==' } //collar+armor piece
-			],
-			spawnSafe: point(120, 120),
-			triggerSafe:  point(120, 120),
-			speed: 'walker',
-			automaticArea: rect(120, 120, 10, 10),
-			boundary: rect(120, 120, 10, 10),
-			//predefinedDespawnTriggers: [point(55, 81)], // when target walks on depsawn trigger it will despawn entity
-			//predefinedTriggers: [point(52, 84), point(55, 89), point(50, 91), point(46, 89), point(47, 84)], // manually set triggers ingores automaticArea
-			//predefinedSpawns: [point(51, 88)], // will find closest point to target and spawn entity there ignores automaticArea
-			 defaultTrigger: entities.trigger1x1,
-		};
 
-		const spawnableFeralGhoul: AutoSpawnable = {
-			spawnables: [
-				{ name: 'Feral ghoul', info: 'IByIejyVZlawhmxQSDGggTrEdjpXTDFLQSlPRCkpIhJ8XDZ8bzZWNRtsSBCubjnPYw+JTU1BOCIpIxOPcB9/ZSB/QyBOQiZfUzdhJg1THwpmKRBuKw/XhKAGoAIAAUhAIAwAAS6ACf/AAOaJAJTcAAigA9ECggKYoMIA4DYBbGsd8lAI+DGIFGU+IAcADStbWr/gBwC1rWrQP8CCEl8YEAOAWrSlK2/wA4Ba1s63z+A=' }
-			],
-			spawnSafe: point(135, 120),
-			triggerSafe: point(135, 120),
-			speed: 'sprinter',
-			automaticArea:  rect(135, 120, 10, 10),
-			boundary: rect(135, 120, 10, 10),
-			defaultTrigger: entities.trigger1x1,
-		};
-		const behaviourGhoul: AutoChaserBehavior = {
-			onDespawnEntity: entities.npcDespawn,
-			onKillEntity: 	entities.npcDeathBlood,
-			onSpawnEntity: 	entities.npcSpawnBlack,
-			weapons: entityWeapons,
-			dropItems: [
-				{ inv: invBanana, chance: 22 },
-				{ inv: invApple, chance: 22 },
-				{ inv: invPear, chance: 22 },
-				{ inv: invMango, chance: 22 },
-				{ inv: invMuffin, chance: 22 },
-				{ inv: invLime, chance: 22 },
-				{ inv: invCarrot, chance: 22 },
-				{ inv: invLemon, chance: 22 },
-				{ inv: invMRE, chance: 7 },
-				{ inv: invWhiskey, chance: 5 },
-				{ inv: invVodka, chance: 5 },
-			],
-			respawnTime: SECOND * 2,
-			despawnRespawnTime: SECOND * 2,
-		};
-		const behaviourFeralGhoul: AutoChaserBehavior = {
-			onDespawnEntity: entities.npcDespawn, // in case if it gets stuck it will despawn
-			onKillEntity: 	entities.npcDeathBlood,
-			onSpawnEntity: 	entities.npcSpawnBlack,
-			weapons: entityWeapons,
-			dropItems: [
-				{ inv: invMedicineCarex, chance: 33 },
-				{ inv: invPizzaSpoiled, chance: 50 },
-			],
-			overrideHealth: 250,
-			overrideDamage: 45,
-			respawnTime: SECOND * 2,
-			despawnRespawnTime: SECOND * 2,
-		};
+	addEntities(entities.tree4(140.34375, 94.625, 0));
+	addEntities(entities.tree4(126.43750, 102.042, 0));
+	addEntities(entities.tree4(132.12500, 106.125, 0));
+	addEntities(entities.tree4(139.75000, 107.792, 0));
+	addEntities(entities.tree4(141.87500, 102.083, 0));
+	addEntities(entities.tree4(135.50000, 98.292, 0));
+	addEntities(entities.tree4(126.59375, 91.417, 0));
+	addEntities(entities.tree4(121.12500, 93.792, 0));
+	addEntities(entities.tree4(122.62500, 109.333, 0));
+	addEntities(entities.tree4(126.90625, 111.875, 0));
+	addEntities(entities.tree5(134.84375, 91.917, 0));
+	addEntities(entities.tree5(131.06250, 98.333, 0));
+	addEntities(entities.tree5(124.53125, 95.917, 0));
+	addEntities(entities.tree5(122.09375, 101.708, 0));
+	addEntities(entities.tree5(134.37500, 111.250, 0));
+	addEntities(entities.tree5(137.75000, 102.958, 0));
+	addEntities(entities.tree5(127.75000, 106.417, 0));
+	addEntities(entities.pine(131.71875, 91.625, 0));
+	addEntities(entities.pine(142.43750, 95.458, 0));
+	addEntities(entities.pine(130.25000, 110.083, 0));
+	addEntities(entities.pine(138.09375, 112.583, 0));
+	addEntities(entities.pine(133.09375, 99.292, 0));
+	addEntities(entities.pine(124.12500, 106.333, 0));
+	addEntities(entities.pine4(134.46875, 103.000, 0));
+	addEntities(entities.pine4(129.68750, 100.917, 0));
+	addEntities(entities.pine4(128.31250, 95.000, 0));
+	addEntities(entities.pine4(137.68750, 94.375, 0));
+	add(entities.crateXmasWeapons(138.5625, 82.5)).interact = devMeleeInteract(138.5625, 82.5).interact;
+	add(createSignWithText(134.5, 83.5, 'Melee status', `-`, entities.signQuestion));
+
+	add(createSignWithText(134.5, 83.5, 'Ghoul', `-`, entities.signQuestion));
+	add(createSignWithText(142.5, 83.5, 'Ghoul Feral', `-`, entities.signQuestion));
+
+	const entityWeapons = [
+		weapons.wpnMeleeNPCGhoulbite
+	];
+
+	const spawnableGhoul: AutoSpawnable = {
+		spawnables: [
+			{ name: 'Ghoul', info: 'IBZnNjaslZVwQ0NTAgJxOjlxWTlbICBHGBhcMjFkKyFsMTBTIyJbLy5GHh5VKChdSyhbJCRZaVNVIyNWYTIkliBAFxfTAoxWoKYAAMhAIAwAAS6ACfhAIU0YKAToAAAgNgEqWxoEAnAXPhGMJQBwMJTpAHAyhWhNEgE6AAgDgazhKAOBpO0AAA==' }, ///red
+			{ name: 'Ghoul', info: 'IC2QmWB/e3ejl2eKnGO4vGJtVSw7FhaBkVWApExRiyZxhW42R1Zwajs2QEhFQBk4SFVoT02BcEqbkFFem14VLRWBcjI2azAiORFxXyA/txGOgFF8fis41A+sxyBmagaWf1tmWkdmR0eHg01rWDKLfWOFdVeCcE5rXUN1ZESBcFB+aUNmWD14aEvWjOwOoCgAAVAgBBiAACjD3wAT/4ABxgoEEleAAC7CAYACKKgGAmmmmAHAnnnnQgkMNED4FmKKSfhCCwUVWX5hALU2Wm/4A4AFx15/8AcDA5DF8miQBjk4AQBMYnIfgDgYoIXPwglNED5yzTgAT0U1AV1UUgAWWzg=' }, //stablesuit
+			{ name: 'Ghoul', info: 'IBuskpJeNjb/hYU9KCiefHyJXl6EYWF1T09XOjpwU2WrOjqRdnZxQUF8Xl6NX1+JZmamiIiKV1ehd0W5qTG1dl+XaVx8UkaeenqQekh+i0qgfUPTAIAGoAQAAMhAIAwAAS6ACfhAIU00SB0JABQARSwIDYBjXPgBANARlOk4AcAra97VxAExlnQACAJjOkoA4HUs7AA=' }, //boom collar
+			{ name: 'Ghoul', info: 'ICiOb12eRUVgJydrOzt0Ly89KCh2SEiDWlp5PT13FhZxQUGOQECDUFBxPz+AYU+PeE9VjTx8TUJaTwBwjmGKPTSGUTmVUUCeWkebTTiRXTuEVUlqSjOOjV2Cjl2EYWF1T09XOjqDyU6FglxWOTGOgV2Ofl2Ocl2OYF3QCMgGoAIQA1AgBBiAABijXQAT8IBAR5AUCCSgAAIBIAEsw04CATgAJ6CKSaisAOALLsMMtNwBMXHXiMFB+CEAIAmAMUckAOAyuvTT0AA=' }, //one-eyed
+			{ name: 'Ghoul', info: 'ICqmrJJZTjqmiHI9KCiPlnpyeGBvelabr3RuWVljbE+XmnmBeWxaRUWbenpka056g16gamqWnnyPooCXllm5ekqZmHgvZSd6qkBhXVGZo3iTnm+DjlyOmGuVnXuPmXt8iGVwWVldRkZHbkJwWUmSh2E28xxQbk14gkVjdC6BkRDRAIoGoCgIAMggBABgAACXQAT8IBBRpoSDkQAASwgGEEhRaKADIgBCkAhpwECuAnoIooIgQC0FJNRVaAJiuwzADgLTbjrwJICg/AUghJDEAQBwMcks0AcDPRTUAA==' } //collar+armor piece
+		],
+		spawnSafe: point(137, 96),
+		triggerSafe:  point(120, 120),
+		speed: 'walker',
+		automaticArea: rect(132, 84, 4, 2),
+		boundary: rect(120, 84, 25, 30),
+		//predefinedDespawnTriggers: [point(55, 81)], // when target walks on depsawn trigger it will despawn entity
+		//predefinedTriggers: [point(52, 84), point(55, 89), point(50, 91), point(46, 89), point(47, 84)], // manually set triggers ingores automaticArea
+		//predefinedSpawns: [point(51, 88)], // will find closest point to target and spawn entity there ignores automaticArea
+		 defaultTrigger: entities.trigger1x1,
+	};
+	const spawnableFeralGhoul: AutoSpawnable = {
+		spawnables: [
+			{ name: 'Feral ghoul', info: 'IByIejyVZlawhmxQSDGggTrEdjpXTDFLQSlPRCkpIhJ8XDZ8bzZWNRtsSBCubjnPYw+JTU1BOCIpIxOPcB9/ZSB/QyBOQiZfUzdhJg1THwpmKRBuKw/XhKAGoAIAAUhAIAwAAS6ACf/AAOaJAJTcAAigA9ECggKYoMIA4DYBbGsd8lAI+DGIFGU+IAcADStbWr/gBwC1rWrQP8CCEl8YEAOAWrSlK2/wA4Ba1s63z+A=' }
+		],
+		doNotDespawn: true,
+		spawnSafe: point(137, 96),
+		triggerSafe: point(135, 120),
+		speed: 'sprinter',
+		automaticArea:  rect(140, 84, 4, 2),
+		boundary: rect(120, 84, 25, 30),
+		defaultTrigger: entities.trigger1x1,
+	};
+	const behaviourGhoul: AutoChaserBehavior = {
+		onDespawnEntity: entities.npcDespawn,
+		onKillEntity: 	entities.npcDeathBlood,
+		onSpawnEntity: 	entities.npcSpawnBlack,
+		weapons: entityWeapons,
+		dropItems: [
+			{ inv: invBanana, chance: 22 },
+			{ inv: invApple, chance: 22 },
+			{ inv: invPear, chance: 22 },
+			{ inv: invMango, chance: 22 },
+			{ inv: invMuffin, chance: 22 },
+			{ inv: invLime, chance: 22 },
+			{ inv: invCarrot, chance: 22 },
+			{ inv: invLemon, chance: 22 },
+			{ inv: invMRE, chance: 7 },
+			{ inv: invWhiskey, chance: 5 },
+			{ inv: invVodka, chance: 5 },
+		],
+		respawnTime: SECOND * 2,
+		despawnRespawnTime: SECOND * 2,
+	};
+	const behaviourFeralGhoul: AutoChaserBehavior = {
+		onDespawnEntity: entities.npcDespawn, // in case if it gets stuck it will despawn
+		onKillEntity: 	entities.npcDeathBlood,
+		onSpawnEntity: 	entities.npcSpawnBlack,
+		weapons: entityWeapons,
+		dropItems: [
+			{ inv: invMedicineCarex, chance: 33 },
+			{ inv: invPizzaSpoiled, chance: 50 },
+		],
+		overrideHealth: 250,
+		overrideDamage: 45,
+		respawnTime: SECOND * 2,
+		despawnRespawnTime: SECOND * 2,
+	};
 
 		world.aiController!.add(new DeadlyChaseNPCAutoSpawnable(spawnableGhoul, map, world, behaviourGhoul));
 		world.aiController!.add(new DeadlyChaseNPCAutoSpawnable(spawnableFeralGhoul, map, world, behaviourFeralGhoul));
@@ -1957,7 +2019,6 @@ export function createCopyMainMap(world: World): ServerMap {
 				client.health.set(1);
 			};
 		}
-	}
 
 	return map;
 }
