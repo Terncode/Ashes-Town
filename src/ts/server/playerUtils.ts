@@ -1709,7 +1709,7 @@ export function meleeAttack(client: IClient, weapon: WeaponDescriptionMelee, wor
 						const totalDamage = 1 - dist / maxDist; //clamp(dist / maxDist, 0.25, 1);
 						const health = entity.healthHandler.current;
 						const maxDamage = weapon.specifications.damage * totalDamage;
-						const damage = random(maxDamage * 0.75, maxDamage || 1);
+						const damage = random(maxDamage * 0.9, maxDamage || 1);
 						entity.healthHandler.set(Math.round(health - damage), client);
 
 					}
