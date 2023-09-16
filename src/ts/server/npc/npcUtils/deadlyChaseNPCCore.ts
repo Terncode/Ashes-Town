@@ -13,6 +13,7 @@ import { fixPosition, moveTowards, sendAction, setEntityName, stopMoving } from 
 import { dropInventoryItem } from '../../inventoryServerUtils';
 import { holdItem } from '../../playerUtils';
 import { IClient, KillableServerEntity, NPC, ServerEntity, ServerMap, ServerRegion } from '../../serverInterfaces';
+import { moveEntity } from '../../serverMap';
 import { timingEnd, timingStart } from '../../timing';
 import { World } from '../../world';
 import { createNpcHealthHandler } from './npcUtils';
@@ -367,15 +368,16 @@ export class DeadlyChaseNPCCore implements AI {
 	protected findNextSuitableTargets(region: ServerRegion) {
 		return [...region.clients]
 			.sort((a,b) => distance(this.entity!, a.pony) > distance(this.entity!, b.pony) ? 1 : -1)
-			.filter(e => !e.isSwitchingMap &&
-				!e.dead && (distance(e.pony, this.entity!) < this.MAX_DISTANCE) &&
-				(this.boundaries ? this.boundaries.some(b => pointInOrEdgeRect(e.pony.x, e.pony.y, b)) : true) &&
-				(this.spawnable.restrictedAreas ? !this.spawnable.restrictedAreas.some(r => pointInOrEdgeRect(e.pony.x, e.pony.y, r)) : true));
+			.filter(e => !e.isSwitchingMap && !e.dead && (distance(e.pony, this.entity!) < this.MAX_DISTANCE) && this.isInValidArea(e.pony.x, e.pony.y));
+	}
+
+	protected isInValidArea(x: number, y: number) {
+		return (this.boundaries ? this.boundaries.some(b => pointInOrEdgeRect(x, y, b)) : true) &&
+		(this.spawnable.restrictedAreas ? !this.spawnable.restrictedAreas.some(r => pointInOrEdgeRect(x, y, r)) : true);
 	}
 
 	private findNextIfNeeded(now: number, random = false) {
 		if (!this.target && this.entity && this.entity.region || this.boundaries && this.target && this.entity && this.entity.region && !this.boundaries.some(b => pointInOrEdgeRect(this.target!.pony.x, this.target!.pony.y, b))) {
-
 			const inRange = this.findNextSuitableTargets(this.entity.region);
 			const closest = random ? sample(inRange) : inRange[0];
 			if (closest) {
@@ -441,6 +443,7 @@ export class DeadlyChaseNPCCore implements AI {
 	private checkBoundary(now: number): boolean {
 		if (this.boundaries && this.entity && !this.boundaries.some(b => pointInOrEdgeRect(this.entity!.x, this.entity!.y, b))) {
 			stopMoving(this.entity, now);
+			moveEntity(this.entity, this.lastX, this.lastY, this.serverMap);
 			this.stuckCounter++;
 			this.waypoints = [];
 			this.target = undefined;
@@ -551,8 +554,10 @@ export class DeadlyChaseNPCCore implements AI {
 			return;
 		}
 		timingStart('DeadlyChaseNPC.tick()');
-		if (!this.entity || this.despawnIfNeeded())
+		if (!this.entity || this.despawnIfNeeded()) {
+			timingEnd();
 			return;
+		}
 
 		if (this.dialogHandler) {
 			this.dialogHandler.update(delta);
@@ -566,9 +571,12 @@ export class DeadlyChaseNPCCore implements AI {
 		this.findNextIfNeeded(now);
 		this.hurtPlayerIfInRange(now);
 		this.walk(delta, now);
-
-		this.lastX = this.entity.x;
-		this.lastY = this.entity.y;
+		if (this.isInValidArea(this.entity.x, this.entity.y)) {
+			this.lastX = this.entity.x;
+			this.lastY = this.entity.y;
+		} else {
+			moveEntity(this.entity, this.lastX, this.lastY, this.serverMap);
+		}
 		timingEnd();
 	}
 	activate(getPlayerCount: (serverMap: ServerMap) => number) {

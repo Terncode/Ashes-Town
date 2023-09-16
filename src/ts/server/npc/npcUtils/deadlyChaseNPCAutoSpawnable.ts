@@ -2,9 +2,9 @@ import { isEntityColliding } from '../../../common/collision';
 import { devNPCBound, devNPCSpawn, trigger1x1 } from '../../../common/entities';
 import { CreateEntityMethod, Expression, Point, Rect, } from '../../../common/interfaces';
 import { rect } from '../../../common/rect';
-import { distance, pointInRect, randomPoint } from '../../../common/utils';
+import { distance, randomPoint } from '../../../common/utils';
 import { sample } from '../../../lodash';
-import { IClient, NPC, ServerEntity, ServerMap, ServerRegion } from '../../serverInterfaces';
+import { IClient, NPC, ServerEntity, ServerMap } from '../../serverInterfaces';
 import { World } from '../../world';
 import { Spawnable, ChaserBehavior, DeadlyChaseNPCCore } from './deadlyChaseNPCCore';
 
@@ -55,7 +55,6 @@ export class DeadlyChaseNPCAutoSpawnable extends DeadlyChaseNPCCore {
 	private areas?: Rect[];
 	private despawnTriggers: ServerEntity[] = [];
 	private triggers: ServerEntity[] = [];
-	private spawnableBoundaries: Rect[] = [];
 
 	constructor(private spawnableNew: AutoSpawnable, serverMap: ServerMap, world: World, private behaviorNew: AutoChaserBehavior) {
 		super(spawnableNew, serverMap, world, behaviorNew);
@@ -84,11 +83,11 @@ export class DeadlyChaseNPCAutoSpawnable extends DeadlyChaseNPCCore {
 			}
 		}
 		if (spawnableNew.boundary) {
-			this.spawnableBoundaries = Array.isArray(spawnableNew.boundary) ? spawnableNew.boundary : [spawnableNew.boundary];
+			this.boundaries = Array.isArray(spawnableNew.boundary) ? spawnableNew.boundary : [spawnableNew.boundary];
 		}
 		if (DEVELOPMENT) {
-			if (this.spawnableBoundaries) {
-				for (const boundary of this.spawnableBoundaries) {
+			if (this.boundaries) {
+				for (const boundary of this.boundaries) {
 					if (!DeadlyChaseNPCAutoSpawnable.boundCache!.some(b => b.x === boundary.x && b.y === boundary.y && b.w === boundary.w && b.h === boundary.h)) {
 						const x = boundary.x;
 						const y = boundary.y;
@@ -190,15 +189,6 @@ export class DeadlyChaseNPCAutoSpawnable extends DeadlyChaseNPCCore {
 			}
 		}
 		this.spawn(client, x, y);
-	}
-
-	protected findNextSuitableTargets(region: ServerRegion) {
-		return [...region.clients]
-			.sort((a,b) => distance(this.entity!, a.pony) > distance(this.entity!, b.pony) ? 1 : -1)
-			.filter(e => !e.isSwitchingMap &&
-				!e.dead && (distance(e.pony, this.entity!) < this.MAX_DISTANCE) &&
-				 (this.spawnableBoundaries ? this.spawnableBoundaries.some(b => pointInRect(e.pony.x, e.pony.y, b)) : true) &&
-				 (this.spawnable.restrictedAreas ? !this.spawnable.restrictedAreas.some(r => pointInRect(e.pony.x, e.pony.y, r)) : true));
 	}
 
 	private removeTriggers() {
