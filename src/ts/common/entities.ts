@@ -18,6 +18,7 @@ import { withAlphaFloat } from './color';
 import { rect } from './rect';
 import { mockPaletteManager } from './ponyInfo';
 import { DefinedLocalization } from './localization';
+import { toScreenX, toScreenY } from './positionUtils';
 
 export const emptyOptions = {};
 const entities: EntityDescriptor[] = [];
@@ -183,8 +184,8 @@ function mixChildrenDraw(children: MixingChildOptions[]): MixinEntity {
 					});
 				};
 				for (let i = 0; i < children.length; i++) {
-					const x = children[i].offset?.x || 0;
-					const y = children[i].offset?.y || 0;
+					const x = toScreenX(children[i].offset?.x || 0);
+					const y = toScreenY(children[i].offset?.y || 0);
 					const z = children[i].offset?.z || 0;
 					const child = parentEntity.children[i] ? parentEntity.children[i] : { x, y, z, id: 0, order: 0, state: 0 } as Entity;
 					for (let j = 0; j < children[i].mixins.length; j++) {
