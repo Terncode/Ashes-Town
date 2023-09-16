@@ -1748,7 +1748,7 @@ export function createCopyMainMap(world: World): ServerMap {
 	addEntities(entities.pine4(128.31250, 95.000, 0));
 	addEntities(entities.pine4(137.68750, 94.375, 0));
 	add(entities.crateXmasWeapons(138.5625, 82.5)).interact = devMeleeInteract(138.5625, 82.5).interact;
-	add(createSignWithText(131, 79, 'Melee status', `Decreased random DMG difference \n Increased vertical melee range`, entities.signQuest));
+	add(createSignWithText(131, 79, 'Melee status', `Decreased random DMG difference\nIncreased vertical range\nIncreased horizontal range`, entities.signQuest));
 
 	add(createSignWithText(134.5, 83.5, 'Ghoul', `-`, entities.signQuestion));
 	add(createSignWithText(142.5, 83.5, 'Ghoul Feral', `-`, entities.signQuestion));
@@ -1768,7 +1768,7 @@ export function createCopyMainMap(world: World): ServerMap {
 		spawnSafe: point(137, 96),
 		triggerSafe:  point(120, 120),
 		speed: 'walker',
-		automaticArea: rect(132, 84, 4, 2),
+		automaticArea: rect(120, 84, 16, 2),
 		boundary: rect(120, 84, 25, 30),
 		//predefinedDespawnTriggers: [point(55, 81)], // when target walks on depsawn trigger it will despawn entity
 		//predefinedTriggers: [point(52, 84), point(55, 89), point(50, 91), point(46, 89), point(47, 84)], // manually set triggers ingores automaticArea
@@ -1823,6 +1823,8 @@ export function createCopyMainMap(world: World): ServerMap {
 		despawnRespawnTime: SECOND * 2,
 	};
 
+		world.aiController!.add(new DeadlyChaseNPCAutoSpawnable(spawnableGhoul, map, world, behaviourGhoul));
+		world.aiController!.add(new DeadlyChaseNPCAutoSpawnable(spawnableGhoul, map, world, behaviourGhoul));
 		world.aiController!.add(new DeadlyChaseNPCAutoSpawnable(spawnableGhoul, map, world, behaviourGhoul));
 		world.aiController!.add(new DeadlyChaseNPCAutoSpawnable(spawnableFeralGhoul, map, world, behaviourFeralGhoul));
 
