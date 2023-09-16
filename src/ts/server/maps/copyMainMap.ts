@@ -1534,6 +1534,11 @@ export function createCopyMainMap(world: World): ServerMap {
 
 	}
 	if (DEVELOPMENT) {
+		add(entities.bathRuinedSide(83.00000, 30.000));
+		add(entities.bathOldSide(83.00000, 33.000));
+		add(entities.bathSide(83.00000, 27.000));
+
+
 		treadmill(100, 30, false, false);
 		treadmill(100, 35, false, true);
 		treadmill(100, 40, true, false);
