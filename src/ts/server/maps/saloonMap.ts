@@ -464,7 +464,7 @@ export function createSaloonMap(world: World): ServerMap {
 
 	addBarrel(20.8125, 4.167);
 	add(entities.beermug1BarrelInteractible (21.375, 4.5)).interact = give(entities.beermug1.type);
-	add(setFacingRight(entities.beermug1TallBarrel2 (21, 6.75)));
+	add(setFacingRight(entities.beermug1TallBarrel2 (21.4375, 6.75)));
 	add(entities.beermug1TallBarrel1 (21, 6.75));
 
 
