@@ -59,6 +59,7 @@ import { createPickableInteraction, devMeleeWeapons } from '../pickableIntractab
 import { lMechanicTraderMessage } from '../localization/langMaps';
 import { setFacingRight } from '../../common/entityUtils';
 import { invWhiskey, invVodka, invMRE, invBanana, invApple, invPear, invMango, invMuffin, invLime, invCarrot, invLemon, invPizzaSpoiled, invMedicineCarex } from '../../common/inventory';
+import { createNPCNeutral } from '../npc/NPCNeutral';
 
 const copyMainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'copy3.json'), 'utf8'));
 const mainMapTiles = deserializeTilesFromString(copyMainMapData.tiles);
@@ -1716,6 +1717,25 @@ export function createCopyMainMap(world: World): ServerMap {
 	addEntities(entities.pine3(102 + tree1, 90 - tree2, 0));
 	addEntities(entities.pine4(104 + tree1, 90 - tree2, 0));
 	addEntities(entities.pine5(106 + tree1, 90 - tree2, 0));
+
+	const npcs = [
+		createNPCNeutral([
+			point(100, 15),
+			point(105, 15),
+			point(110, 15),
+		], 'sihayhamo', world),
+		createNPCNeutral([
+			point(100, 20),
+			point(105, 20),
+			point(110, 20),
+		], '2', world),
+		createNPCNeutral([
+			point(100, 25),
+			point(105, 25),
+			point(110, 25),
+		], '3', world),
+	];
+	npcs.forEach(npc => add(npc));
 
 
 	add(entities.collider45deg(190, 150));

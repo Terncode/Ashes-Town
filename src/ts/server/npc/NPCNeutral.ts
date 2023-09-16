@@ -6,8 +6,12 @@ import { setEntityAnimation, updateEntityState, updateEntityVelocity } from '../
 import { createNpc } from './npcUtils/npcUtils';
 import { World } from '../world';
 
-const NPC_NAME = 'Sihayhamo';
-const NPC_INFO = 'ICFHPjimTU3/AADnsln44eHkn5+NTEz24eHlvb+vZmmNTVDMqqpkKSnekpK0a2tANS5CNSNmV0MtJiZQRzxAOC0yMCYjHxnr0dHFk5MjICCRXQBEODRPT08iIiKKPTSVhW9nS0N+gJIAdAQAg5oAJ/8EACYgUBRh/kGwIJKL/GQhhvREwBFOP9DCQFDhgIIJwgADCwEiKWRQAnohIorywuklvgABfAbAMMsMM/EEKKbXIAABlsFAbcddef/ggJBDkEJFVNBCRVTA';
+const NPC_NAME_SIHAYHAMO = 'Sihayhamo';
+const NPC_NAME_AAA1 = 'NAME 111';
+const NPC_NAME_AAA2 = 'NAME 222';
+const NPC_INFO_SIHAYHAMO = 'ICFHPjimTU3/AADnsln44eHkn5+NTEz24eHlvb+vZmmNTVDMqqpkKSnekpK0a2tANS5CNSNmV0MtJiZQRzxAOC0yMCYjHxnr0dHFk5MjICCRXQBEODRPT08iIiKKPTSVhW9nS0N+gJIAdAQAg5oAJ/8EACYgUBRh/kGwIJKL/GQhhvREwBFOP9DCQFDhgIIJwgADCwEiKWRQAnohIorywuklvgABfAbAMMsMM/EEKKbXIAABlsFAbcddef/ggJBDkEJFVNBCRVTA';
+const NPC_INFO_BBB1 = 'JAzN0c7/0X0a/1ZbXv9DSk7/hZaM/y5Qcf+5t1P/Okti/0BZff+JgV3/Hycw/2toZv97IJUEIAAdhAgA8oAE/AAA4ATEzOXDKIqzgWqrEhgUVFIUAHCAFJilmcjgBBDACUOOgVcROQYSS8AhiZmIEAkAFucAJiZmAACFABwgBgACAA==';
+const NPC_INFO_BBB2 = 'IA9hSmyaRaT/rq5CeUdrWU87MCW+sqKxoKNANSovLy8lJSUbIxUwJBlNO1ZYTDyXhLKgqAADqIEByQAT/4ABwAD3gBOIA5IBg0igFZ4j5OAE0YKFVfigDKOEk7wADgGYdwj4hAGAIIAd4A==';
 // Memorial
 // here lies Death Grip 2020-2020 A9hSmyaRaT/rq5CeUdrWU87MCW+sqKxoKNANSovLy8lJSUbIxUwJBlNO1ZYTDyXhLKgqAADqIEByQAT/4ABwAD3gBOIA5IBg0igFZ4j5OAE0YKFVfigDKOEk7wADgGYdwj4hAGAIIAd4A=='
 // May she haunt players
@@ -44,9 +48,10 @@ export const sihayhamoDialogueFullSummer: DialogueDesc = {
 	dialogs: sihayhamoDialogueSummer,
 };
 
-export function createNPCSihayhamo(waypoints: Point[], world: World) {
+export function createNPCNeutral(waypoints: Point[], type: 'sihayhamo' | '2' | '3', world: World) {
 	const { x, y } = waypoints[0];
-	const npc = createNpc(x, y, NPC_NAME, NPC_INFO);
+	const npc = type === 'sihayhamo' ? createNpc(x, y, NPC_NAME_SIHAYHAMO, NPC_INFO_SIHAYHAMO) : type === '2' ? createNpc(x, y, NPC_NAME_AAA1, NPC_INFO_BBB1) :  createNpc(x, y, NPC_NAME_AAA2, NPC_INFO_BBB2);
+
 	npc.wayPoints = waypoints;
 	const npcSpeed = 1.75;
 	let waypoint = 0;
@@ -55,13 +60,31 @@ export function createNPCSihayhamo(waypoints: Point[], world: World) {
 	let headTurned = 666;
 
 	const getDialogues = (season: Season) => {
-		if (season === Season.Winter) {
-			return createRandomDialogue({...sihayhamoDialogueFullWinter, entity: npc});
+		if (type === 'sihayhamo') {
+			if (season === Season.Winter) {
+				return createRandomDialogue({...sihayhamoDialogueFullWinter, entity: npc});
+			}
+			if (season === Season.Spring) {
+				return createRandomDialogue({...sihayhamoDialogueFullWinter, entity: npc});
+			}
+			return createRandomDialogue({...sihayhamoDialogueFullSummer, entity: npc});
+		} else if (type === '2') {
+			if (season === Season.Winter) {
+				return createRandomDialogue({...sihayhamoDialogueFullWinter, entity: npc});
+			}
+			if (season === Season.Spring) {
+				return createRandomDialogue({...sihayhamoDialogueFullWinter, entity: npc});
+			}
+			return createRandomDialogue({...sihayhamoDialogueFullSummer, entity: npc});
+		} else { //3
+			if (season === Season.Winter) {
+				return createRandomDialogue({...sihayhamoDialogueFullWinter, entity: npc});
+			}
+			if (season === Season.Spring) {
+				return createRandomDialogue({...sihayhamoDialogueFullWinter, entity: npc});
+			}
+			return createRandomDialogue({...sihayhamoDialogueFullSummer, entity: npc});
 		}
-		if (season === Season.Spring) {
-			return createRandomDialogue({...sihayhamoDialogueFullWinter, entity: npc});
-		}
-		return createRandomDialogue({...sihayhamoDialogueFullSummer, entity: npc});
 	};
 	let dialogue = getDialogues(world.season);
 

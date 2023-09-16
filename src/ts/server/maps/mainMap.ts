@@ -34,7 +34,7 @@ import { dogDialogueFull, createRandomDialogue, } from '../dialogues';
 
 import { invWhiskey, invVodka, invMRE, invBanana, invApple, invPear, invMango, invMuffin, invLime, invCarrot, invLemon, invPizzaSpoiled, invMedicineCarex } from '../../common/inventory';
 import * as weapons from '../../common/weapons';
-import { createNPCSihayhamo } from '../npc/NPCSihayhamo';
+import { createNPCNeutral } from '../npc/NPCNeutral';
 import { createNPCNitroExpress } from '../npc/NPCNitroExpress';
 import { createNPCCopperCaps } from '../npc/NPCCopperCaps';
 import { AutoChaserBehavior, AutoSpawnable, DeadlyChaseNPCAutoSpawnable } from '../npc/npcUtils/deadlyChaseNPCAutoSpawnable';
@@ -1002,7 +1002,7 @@ export function createMainMap(world: World): ServerMap {
 	});
 
 	const npcs = [
-		createNPCSihayhamo([
+		createNPCNeutral([
 			point(99.906, 26.167),
 			point(106.656, 25.083),
 			point(110.875, 29.083),
@@ -1013,7 +1013,7 @@ export function createMainMap(world: World): ServerMap {
 			point(107.5, 32.542),
 			point(107.125, 29.167),
 			point(101.156, 28.708),
-		], world),
+		], 'sihayhamo', world),
 		createNPCNitroExpress(102.625, 23, map, world),
 	];
 	npcs.forEach(npc => add(npc));
