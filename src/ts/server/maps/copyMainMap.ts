@@ -1748,7 +1748,7 @@ export function createCopyMainMap(world: World): ServerMap {
 	addEntities(entities.pine4(128.31250, 95.000, 0));
 	addEntities(entities.pine4(137.68750, 94.375, 0));
 	add(entities.crateXmasWeapons(138.5625, 82.5)).interact = devMeleeInteract(138.5625, 82.5).interact;
-	add(createSignWithText(134.5, 83.5, 'Melee status', `-`, entities.signQuestion));
+	add(createSignWithText(131, 79, 'Melee status', `Decreased random DMG difference \n Increased vertical melee range`, entities.signQuest));
 
 	add(createSignWithText(134.5, 83.5, 'Ghoul', `-`, entities.signQuestion));
 	add(createSignWithText(142.5, 83.5, 'Ghoul Feral', `-`, entities.signQuestion));
