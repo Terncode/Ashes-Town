@@ -1,13 +1,13 @@
 import { removeEntity, forEachRegion, removeEntityDirectly, addEntity, getRegionBoundsCords } from '../worldMap';
 import { caveEPlanks1, caveEPlanks2, tent1top1, tent1top2, tent1top3, tent1topcut1a, tent1topcut2a, tent1topcut3a, tent1topcut1, tent1topcut2,
 	tent1topcut3, pierPier, tent3top, tent2bottom, campfireOn, tower4overlay, raindrop, cliffWall1, cliffWall2, cliffWall3, cliffWallDiag1,
-	cliffWallDiag2, RAIN_HEIGHT, rain, bridgeperila, manhole, farmhouseKryltso, cargoVRedFloor, cargoVBlueFloor, cargoVYellowFloor, cargoVGreenFloor } from '../../common/entities';
+	cliffWallDiag2, rain, bridgeperila, manhole, farmhouseKryltso, cargoVRedFloor, cargoVBlueFloor, cargoVYellowFloor, cargoVGreenFloor } from '../../common/entities';
 import { random, clamp, sampleSize } from '../../lodash';
 import { PonyTownGame } from '../game';
 import { Entity, Region, GraphicsQuality, WorldMap, WeatherHandler, WeatherDetails, Weather, PaletteSpriteBatch, Camera } from '../../common/interfaces';
 import { LightHandler } from './lightController';
 import { tileHeight, REGION_SIZE, tileWidth, REGION_HEIGHT, REGION_WIDTH } from '../../common/constants';
-import { toScreenX, toScreenY } from '../../common/positionUtils';
+import { toScreenX, toScreenY, toWorldX } from '../../common/positionUtils';
 import { includes } from '../../common/utils';
 import { BLACK } from '../../common/colors';
 import { withAlphaFloat } from '../../common/color';
@@ -57,6 +57,7 @@ export class RainHandler implements WeatherHandler {
 	private readonly TRANSITION_TIME = 0.04;
 	private readonly RAINDROP_FRAMERATE = 4;
 	private readonly REGION_SAFE_OFFSET = 0.05;
+	private readonly RAIN_WIDTH = toWorldX(33);
 
 	private raindropSpawnable = new Map<Region, Uint8Array>();
 	private raindropSprites = new Map<Region, Raindrop[]>();
@@ -203,26 +204,12 @@ export class RainHandler implements WeatherHandler {
 	private addRainEffectToRegion(map: WorldMap, region: Region) {
 		if (this.rainSprites.has(region)) return;
 		setPaletteManager(this.game.paletteManager);
-		const {xMin, xMax, yMin, yMax} = getRegionBoundsCords(region);
-		const RAIN_WIDTH = 25;
-		const rainHightCalculated = RAIN_HEIGHT / tileHeight;
-		const rainWidthCalculated = RAIN_WIDTH / tileWidth;
-		const maxRegions = map.height / REGION_SIZE;
-		const invertedY = (maxRegions - region.y) * REGION_SIZE - REGION_SIZE;
-		const rand = Math.random();
-		for (let rainY = 0; rainY < map.height; rainY += rainHightCalculated ) {
-			let y = map.height - rainY;
-			if (invertedY <= rainY && invertedY + REGION_SIZE >= rainY && yMin <= y && yMax >= y ) {
-				y = clamp(y + rand, yMin + this.REGION_SAFE_OFFSET, yMax - this.REGION_SAFE_OFFSET);
-				for (let rainX = map.width + rainWidthCalculated; rainX > 0; rainX -= rainWidthCalculated ) {
-					let x = map.height - rainX;
-					if (xMin <= x && xMax >= x) {
-						x = clamp(x + rand, xMin + this.REGION_SAFE_OFFSET, xMax - this.REGION_SAFE_OFFSET);
-						const entity = rain(x, y);
-						addEntity(map, entity);
-					}
-				}
-			}
+		const {xMin, xMax, yMin} = getRegionBoundsCords(region);
+
+		for (let x = xMin; x < xMax - this.RAIN_WIDTH / 4; x += this.RAIN_WIDTH) {
+			const entity = rain(x, yMin);
+			addEntity(map, entity);
+			entity.y += random(7, 13);
 		}
 		this.rainSprites.add(region);
 	}

@@ -2291,7 +2291,6 @@ export const fenceBig2 = registerMix(n('fenceBig2'),
 // rain
 
 const rainColor = 0xffffff77; // 48
-export const RAIN_HEIGHT = 350;
 export const rain = registerMix(n('rain'),
 	mixAnimation(sprites.rain, 12, 16, 350, { color: rainColor }));
 
