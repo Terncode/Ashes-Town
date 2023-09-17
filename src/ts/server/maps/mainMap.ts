@@ -6282,7 +6282,6 @@ export function createMainMap(world: World): ServerMap {
 		addEntities(entities.pine5(309.188, 117.042, 0));
 		addEntities(entities.pine5(307.5, 104.542, 0));
 		addEntities(entities.pine5(306.875, 85.292, 0));
-		addEntities(entities.pine5(306.125, 72.958, 0));
 		addEntities(entities.pine5(308.281, 30.792, 0));
 		addEntities(entities.pine5(305.031, 17.75, 0));
 		addEntities(entities.pine5(309, 11.167, 0));
@@ -7137,7 +7136,6 @@ export function createMainMap(world: World): ServerMap {
 		addEntities(entities.pine3(312.781, 35.208, 0));
 		addEntities(entities.pine3(299.406, 48.5, 0));
 		addEntities(entities.pine3(310.531, 71.125, 0));
-		addEntities(entities.pine3(305.406, 73.542, 0));
 		addEntities(entities.pine3(312.469, 77.542, 0));
 		addEntities(entities.pine3(306, 86.083, 0));
 		addEntities(entities.pine3(300.594, 86.292, 0));
@@ -9061,6 +9059,8 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.barberPole(142, 213));
 	add(entities.teapot1(305.344, 72.042));
 	add(entities.mug1(305.781, 72.375));
+	add(entities.trashcan3(305.21875, 73.625));
+	add(entities.trashCan11(305.40625, 73.75));
 	add(entities.powergenerator1(306.219, 40.458));
 	add(entities.powergenerator1(127.281, 208.625));
 	add(entities.gastankSmall(302.719, 47.625));
