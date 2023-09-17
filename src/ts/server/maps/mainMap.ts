@@ -9362,7 +9362,7 @@ export function createMainMap(world: World): ServerMap {
 		],
 		spawnSafe: point(10.5, 117),
 		triggerSafe: point(9, 117.5),
-		speed: 'sprinter',
+		speed: 'trotsprinter',
 		automaticArea: [
 			rect(0, 114, 1, 33),
 			rect(1, 114, 1, 33),

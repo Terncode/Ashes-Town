@@ -12,7 +12,7 @@ import {
 } from './utils/mapUtils';
 import {
 	house5,
-	placeInRow, train, trainbridge,
+	placeInRow, tentLong, train, trainbridge,
 } from '../mapBuildings';
 import {
 	createSign, createSignWithText, /*createAddLight,*/
@@ -1538,7 +1538,9 @@ export function createCopyMainMap(world: World): ServerMap {
 		add(entities.bathRuinedSide(83.00000, 30.000));
 		add(entities.bathOldSide(83.00000, 33.000));
 		add(entities.bathSide(83.00000, 27.000));
-
+		add(entities.bedDoubleUp(80.00000, 33.000));
+		add(entities.wagon(76.00000, 27.000));
+		add(entities.wagonCoverGreen(76.00000, 25.000));
 
 		treadmill(100, 30, false, false);
 		treadmill(100, 35, false, true);
@@ -1720,20 +1722,30 @@ export function createCopyMainMap(world: World): ServerMap {
 
 	const npcs = [
 		createNPCNeutral([
-			point(100, 15),
-			point(105, 15),
-			point(110, 15),
+			point(115, 15),
+			point(125, 15),
+			point(130, 15),
 		], 'sihayhamo', world),
 		createNPCNeutral([
-			point(100, 20),
-			point(105, 20),
-			point(110, 20),
+			point(115, 20),
+			point(125, 20),
+			point(130, 20),
+		], '1', world),
+		createNPCNeutral([
+			point(115, 25),
+			point(125, 25),
+			point(130, 25),
 		], '2', world),
 		createNPCNeutral([
-			point(100, 25),
-			point(105, 25),
-			point(110, 25),
-		], '3', world),
+			point(115, 30),
+			point(125, 30),
+			point(130, 30),
+		], '2', world),
+		createNPCNeutral([
+			point(115, 35),
+			point(125, 35),
+			point(130, 35),
+		], '2', world),
 	];
 	npcs.forEach(npc => add(npc));
 
@@ -1778,6 +1790,7 @@ export function createCopyMainMap(world: World): ServerMap {
 	add(createSignWithText(134.5, 83.5, 'Ghoul', `-`, entities.signQuestion));
 	add(createSignWithText(142.5, 83.5, 'Ghoul Feral', `-`, entities.signQuestion));
 
+	tentLong(140, 109, add);
 	const entityWeapons = [
 		weapons.wpnMeleeNPCGhoulbite
 	];
@@ -1790,6 +1803,7 @@ export function createCopyMainMap(world: World): ServerMap {
 			{ name: 'Ghoul', info: 'ICiOb12eRUVgJydrOzt0Ly89KCh2SEiDWlp5PT13FhZxQUGOQECDUFBxPz+AYU+PeE9VjTx8TUJaTwBwjmGKPTSGUTmVUUCeWkebTTiRXTuEVUlqSjOOjV2Cjl2EYWF1T09XOjqDyU6FglxWOTGOgV2Ofl2Ocl2OYF3QCMgGoAIQA1AgBBiAABijXQAT8IBAR5AUCCSgAAIBIAEsw04CATgAJ6CKSaisAOALLsMMtNwBMXHXiMFB+CEAIAmAMUckAOAyuvTT0AA=' }, //one-eyed
 			{ name: 'Ghoul', info: 'ICqmrJJZTjqmiHI9KCiPlnpyeGBvelabr3RuWVljbE+XmnmBeWxaRUWbenpka056g16gamqWnnyPooCXllm5ekqZmHgvZSd6qkBhXVGZo3iTnm+DjlyOmGuVnXuPmXt8iGVwWVldRkZHbkJwWUmSh2E28xxQbk14gkVjdC6BkRDRAIoGoCgIAMggBABgAACXQAT8IBBRpoSDkQAASwgGEEhRaKADIgBCkAhpwECuAnoIooIgQC0FJNRVaAJiuwzADgLTbjrwJICg/AUghJDEAQBwMcks0AcDPRTUAA==' } //collar+armor piece
 		],
+		doNotDespawn: true,
 		spawnSafe: point(137, 96),
 		triggerSafe:  point(120, 120),
 		speed: 'walker',
@@ -1807,7 +1821,7 @@ export function createCopyMainMap(world: World): ServerMap {
 		doNotDespawn: true,
 		spawnSafe: point(137, 96),
 		triggerSafe: point(135, 120),
-		speed: 'sprinter',
+		speed: 'trotsprinter',
 		automaticArea:  rect(140, 84, 4, 2),
 		boundary: rect(120, 84, 25, 30),
 		defaultTrigger: entities.trigger1x1,

@@ -43,7 +43,7 @@ export interface SpawnableEntity {
 }
 
 export interface Spawnable {
-	speed: 'trotter' | 'sprinter' | 'walker';
+	speed: 'trotter' | 'sprinter' | 'walker' | 'trotsprinter';
 	doNotDespawn?: boolean ;
 	spawnables: SpawnableEntity[];
 	boundary?: Rect | Rect[];
@@ -114,6 +114,11 @@ export class DeadlyChaseNPCCore implements AI {
 			case 'sprinter': {
 				this.pathFinderRate = 0.25;
 				this.speed = PONY_SPEED_SPRINT;
+				break;
+			}
+			case 'trotsprinter': {
+				this.pathFinderRate = 0.375;
+				this.speed = 5; //trot = 4, sprint = 6
 				break;
 			}
 			case 'trotter': {
