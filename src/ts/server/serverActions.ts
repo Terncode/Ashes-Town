@@ -2,7 +2,7 @@ import { Socket, Method, SocketServer, Bin, getMethods } from 'ag-sockets';
 import {
 	PlayerAction, ModAction, ChatType, PonyData, IServerActions, TileType, Action, EditorAction,
 	EntityOrPonyOptions, LeaveReason, SupporterInvite, InfoFlags, AccountSettings, FriendStatusFlags,
-	SelectFlags, UpdateFlags, isValidModTile, isValidTile, MapFlags, WallType, ServerFlags, RoleState, IntractableInterfaceType,
+	SelectFlags, UpdateFlags, isValidModTile, isValidTile, MapFlags, EntityState, WallType, ServerFlags, RoleState, IntractableInterfaceType,
 } from '../common/interfaces';
 import { ServerConfig } from '../common/adminInterfaces';
 import { OFFLINE_PONY, MIN_HIDE_TIME, MAX_HIDE_TIME, PONY_TYPE, KEEP_ALIVE_SECURITY_DELAY, SECOND, DAY, YEAR, RESPAWN_TIME, MAX_HEALTH } from '../common/constants';
@@ -1065,7 +1065,14 @@ export class ServerActions implements IServerActions, SocketServer {
 				case 'state': {
 					const entity = this.world.getEntityById(action.id);
 					if (entity) {
+						const right = hasFlag(entity.state, EntityState.FacingRight);
 						entity.state = action.state;
+
+						if (hasFlag(entity.state, EntityState.FacingRight) !== right) {
+							if (entity.region) {
+								entity.region.colliderDirty = true;
+							}
+						}
 						updateEntity(entity, false);
 					}
 					break;

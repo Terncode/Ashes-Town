@@ -1,4 +1,4 @@
-import { TileType, Region, IMap, EntityFlags, PathColliderNode, Entity } from './interfaces';
+import { TileType, Region, IMap, EntityFlags, PathColliderNode, Entity, EntityState } from './interfaces';
 import { clamp, hasFlag } from './utils';
 import { tileWidth, tileHeight, REGION_SIZE, REGION_WIDTH, REGION_HEIGHT, PATH_FINDER_NODES, PATH_FINDER_NODES_STEP, } from './constants';
 import { rectToWorld, toScreenX, toScreenY } from './positionUtils';
@@ -316,10 +316,10 @@ export function generateRegionCollider<T extends Region | undefined>(region: Reg
 				) {
 					continue;
 				}
-
+				const right = hasFlag(entity.state, EntityState.FacingRight);
 				for (const c of entity.colliders!) {
 					const value = (c.blockFlying ? 4 : c.tall ? 3 : 1) | 0;
-					const baseX0 = (entityX + c.x) | 0;
+					const baseX0 = (entityX + (right ? -c.x - c.w : c.x)) | 0;
 					const baseY0 = (entityY + c.y) | 0;
 					const baseX1 = (baseX0 + c.w) | 0;
 					const baseY1 = (baseY0 + c.h) | 0;
@@ -419,10 +419,10 @@ export function generateRegionWalkableMap<T extends Region | undefined>(region: 
 				}
 
 				if (!value) continue;
-
+				const right = hasFlag(entity.state, EntityState.FacingRight);
 				if (entity.walkable) {
 					for (const w of entity.walkable) {
-						const baseX0 = (entityX + w.x) | 0;
+						const baseX0 = (entityX + (right ? -w.x - w.w : w.x)) | 0;
 						const baseY0 = (entityY + w.y) | 0;
 						const baseX1 = (baseX0 + w.w) | 0;
 						const baseY1 = (baseY0 + w.h) | 0;
