@@ -9059,7 +9059,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.barberPole(142, 213));
 	add(entities.teapot1(305.344, 72.042));
 	add(entities.mug1(305.781, 72.375));
-	add(entities.trashcan3(305.21875, 73.625));
+	add(entities.trashCan3(305.21875, 73.625));
 	add(entities.trashCan11(305.40625, 73.75));
 	add(entities.powergenerator1(306.219, 40.458));
 	add(entities.powergenerator1(127.281, 208.625));
