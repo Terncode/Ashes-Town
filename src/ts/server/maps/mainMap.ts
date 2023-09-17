@@ -3512,7 +3512,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.radiosetFull(104.938, 15.292));
 	add(entities.ammobox1556whiteTall2(107.563, 19.417));
 	add(entities.ammobox1556yellowTall(107.563, 19.417));
-	add(entities.ammobox1556white(101.5, 22.792));
+	add(entities.ammobox1556yellow(101.5, 22.792));
 	add(entities.stableLibraryBook1(104.063, 15.25));
 	add(entities.benchtableTaburetB(105.344, 16.333));
 	add(entities.barrel1khaki(97.094, 19.958));
@@ -8860,7 +8860,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.ammobox2(291.969, 37.417));
 	add(entities.ammobox2(312.375, 50));
 	add(entities.ammobox2(119.781, 196.417));
-	add(entities.ammobox1556yellowTall(84.656, 124.917));
+	add(entities.ammobox1556whiteTall(84.656, 124.917));
 	// Added: 190 / 615
 	add(entities.ammobox1556yellowTall(122.438, 198));
 	add(entities.ammobox1556yellowTall(124.094, 194.833));
