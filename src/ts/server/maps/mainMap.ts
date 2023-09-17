@@ -935,7 +935,7 @@ export function createMainMap(world: World): ServerMap {
 
 	//map.spawns.set('mischouseinterior1exit', rect(105.5, 85.5, 3, 3));
 
-
+	map.spawns.set('raid', rect(130, 184, 1, 1));
 	map.spawns.set('trade', rect(170, 16, 2, 2));
 	map.spawns.set('shop', rect(170, 16, 2, 2));
 	map.spawns.set('base', rect(40, 18, 2, 2));
@@ -1338,7 +1338,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.triggerManhole(184.75 + tmX, 37.75 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-top');
 	add(entities.triggerManhole(301.84375 + tmX, 120 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-topright');
 	add(entities.triggerManhole(278.5 + tmX, 221 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-bottomright');
-	add(entities.triggerManhole(136.75 + tmX, 223.5 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-bottomleft');
+	add(entities.triggerManhole(137.25 + tmX, 226 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-bottomleft');
 	add(entities.triggerManhole(72 + tmX, 153.5 + tmY)).trigger = (_, client) => goToMap(world, client, 'sewers', 'entrance-left');
 
 	//utility poles and wires
@@ -9311,9 +9311,26 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.shells7(275.156, 44.375));
 	add(entities.superlight(336.625, 29.125));
 
-	const entityWeapons = [
+	const ghoulWeapons = [
 		weapons.wpnMeleeNPCGhoulbite
 	];
+	const weaponsLow = [
+		weapons.wpnMeleeBoard1,
+		weapons.wpnMeleeBoard2,
+		weapons.wpnMeleeWrench,
+		weapons.wpnMeleeKnife,
+		weapons.wpnMeleeBaton,
+		weapons.wpnMeleeCleaver];
+	const weaponsMed = [
+		weapons.wpnMeleeCombatKnife,
+		weapons.wpnMeleeCombatKnifeBlood,
+		weapons.wpnMeleeSickle,
+		weapons.wpnMeleeBaseballbat2,
+		weapons.wpnMeleeCombatKnife,
+		weapons.wpnMeleeSledgehammer,
+		weapons.wpnMeleeFireaxe
+	];
+
 	const ghoulBounds = [
 		rect(0, 110, 1, 40), rect(1, 111, 1, 39), rect(2, 111, 1, 39), rect(3, 111, 1, 40), rect(4, 111, 1, 40),
 		rect(5, 111, 1, 40), rect(6, 111, 1, 41), rect(7, 111, 1, 41), rect(8, 112, 1, 40), rect(9, 112, 1, 40),
@@ -9322,12 +9339,12 @@ export function createMainMap(world: World): ServerMap {
 		rect(18, 117, 1, 37), rect(19, 118, 1, 35), rect(20, 118, 1, 34), rect(21, 119, 1, 32),
 		rect(22, 122, 1, 28), rect(23, 132, 1, 17), rect(24, 137, 1, 10), rect(25, 141, 1, 4),
 	];
-	/*const raidBounds = [
-		rect(0, 110, 1, 40),
+	const raidBounds = [
+		rect(110, 185, 41, 38),
 	];
 	const raidSpawns = [
-		rect(0, 110, 1, 40),
-	];*/
+		rect(116, 191, 28, 26),
+	];
 	const spawnableGhoul: AutoSpawnable = {
 		spawnables: [
 			{ name: 'Ghoul', info: 'IBZnNjaslZVwQ0NTAgJxOjlxWTlbICBHGBhcMjFkKyFsMTBTIyJbLy5GHh5VKChdSyhbJCRZaVNVIyNWYTIkliBAFxfTAoxWoKYAAMhAIAwAAS6ACfhAIU0YKAToAAAgNgEqWxoEAnAXPhGMJQBwMJTpAHAyhWhNEgE6AAgDgazhKAOBpO0AAA==' }, ///red
@@ -9367,11 +9384,162 @@ export function createMainMap(world: World): ServerMap {
 		boundary: ghoulBounds,
 		defaultTrigger: entities.trigger1x1,
 	};
+
+	const spawnableRaider1: AutoSpawnable = {
+		spawnables: [
+			{ name: 'Green', info: 'JBdzgEz/AElV/7yDg///1NT/dkZG/36Rcf+FoYz/ssek//+lAP+eiRj/fHFW/4NkVv98ZUb/bWo8/3h5SP8uNSL/JTMN/ys6Ev9SXkv/NzgB/3NKSv9zgEwAcWU3susKmAhUAIABWAgEAYAEygAT8AAYATkJbsiBjojRInRKjROggAAkE0AFQYaAtjXPChgoQjJBACcEEtIB5aiAAICAAIAEGEtIAAJQCSWuAA==' }
+		],
+		doNotDespawn: true,
+		spawnSafe: point(10.5, 117),
+		triggerSafe: point(9, 117.5),
+		speed: 'trotter',
+		automaticArea: raidSpawns,
+		boundary: raidBounds,
+		defaultTrigger: entities.trigger1x1,
+	};
+	const spawnableRaider2: AutoSpawnable = {
+		spawnables: [
+			{ name: 'Fire', info: 'JBheMzP/xGIX/+C0tP//a7P/51WG/8g2UP/ALi7/RwAA//+lAP//qBb/lUBp/yseIf8oFRX/JwgI/0w6Ov9FFhb/awAA/zQUFP9MJSX/////AG8tLf9IKir/Tx4e/29vbwDvhLMIVBTAAUUIBAHlAAn/wABwABw4mBCmP9SQhi9AKAOgxSfIAAJglAEUvQoAZhQA3CAI5/FBJAKGENMxj+AojKfEAGywhD8AIEANoEANgIA0zGP4AAJoCFYpW15sYwA=' }
+		],
+		doNotDespawn: true,
+		spawnSafe: point(10.5, 117),
+		triggerSafe: point(9, 117.5),
+		speed: 'trotsprinter',
+		automaticArea: raidSpawns,
+		boundary: raidBounds,
+		defaultTrigger: entities.trigger1x1,
+	};
+	const spawnableRaider3: AutoSpawnable = {
+		spawnables: [
+			{ name: 'Batty', info: 'JBJ5aYP/+w8A//D/lP93TGv/hkVO/3FATf9sAgL/raiu/x6Q//9GOU7//6UA/3sEBP82LBb/U0Yq/zsxO/9mUnP/eWmDAFA6Xv/rApsAVCIABIUIBAHlAAn4IBCFhwsDHMHDACKoBU0oBQQCqgAAsRoAYlwka6FE4aFkMFB7WQgAfIhI5sQEj3QQBgGwIQhgACAAKDADiDADgCAAC0AwkZAA' }
+		],
+		doNotDespawn: true,
+		spawnSafe: point(10.5, 117),
+		triggerSafe: point(9, 117.5),
+		speed: 'walktrotter',
+		automaticArea: raidSpawns,
+		boundary: raidBounds,
+		defaultTrigger: entities.trigger1x1,
+	};
+	const spawnableRaider4: AutoSpawnable = {
+		spawnables: [
+			{ name: 'Tracy', info: 'JB+GrLb/JF5A//+Skv8uXmv/g25u/2EVFf+PgoL/tKnA/7XJyf//pQD/UTw8/yMpMP+GkJv/R09Y/31nfv9dSEj/llhY/2swO/8+TVz/Sy8v/143N/9wZWX/qGJi/2FCQv9QJCT/XEFB/1AyMv8Ayv8AhUJCvIVCQn6FQkIk6yOIDFQkwADmCAQBkygAT8AAYgKJTWAkDoTGBKiUFQEoQc5yAACgkQAuRARjYIJGBgw0Bz4RkGCADIcCDGshwkmyDAMBGBpW1wEAJ3iAExxnRHAEAIATfaFAMAAFICuAc773v/AA' }
+		],
+		doNotDespawn: true,
+		spawnSafe: point(10.5, 117),
+		triggerSafe: point(9, 117.5),
+		speed: 'trotsprinter',
+		automaticArea: raidSpawns,
+		boundary: raidBounds,
+		defaultTrigger: entities.trigger1x1,
+	};
+	const spawnableRaider5: AutoSpawnable = {
+		spawnables: [
+			{ name: 'Birb', info: 'JAyslpb/RRMT//f0lP9OSEj/VUpK/5R7e/97VFT/cWNj/zElJf9INjb/qIiI/4Jubv/LAIPFQBwAB1ECA8oAE/AgBI0JVqREFYchVjwoKzoMJGWDAVIIAQJEATMhILkMAKEA2FVVEAAQgA4CI22KEGAJggBMGAJQQAlBgCSAAJBgKkEAIgACAA==' }
+		],
+		doNotDespawn: true,
+		spawnSafe: point(10.5, 117),
+		triggerSafe: point(9, 117.5),
+		speed: 'trotter',
+		automaticArea: raidSpawns,
+		boundary: raidBounds,
+		defaultTrigger: entities.trigger1x1,
+	};
+	const spawnableRaider6: AutoSpawnable = {
+		spawnables: [
+			{ name: 'Goth', info: 'JBSBfIP/e0O3/62XxP/5q6v/wrnG/7Gtsv+Wlpb/SCgo/25XV//g1N//KSAu//+lAP8gGyT/ODBA/ysiNP/Ov9b/3dTg/52Zn/////9b////AOoKmwBUEcAAaAgEMAAEygAT8EAhTRwmB0JVHABcmAYwAkAAGAkQEa6FCRzYYKDWuggoNc5ChQc18GAYBsLCEIcKDWuACAChGQUEEjXiDADkIAHAgAAxAGYTnOgA' }
+		],
+		doNotDespawn: true,
+		spawnSafe: point(10.5, 117),
+		triggerSafe: point(9, 117.5),
+		speed: 'walktrotter',
+		automaticArea: raidSpawns,
+		boundary: raidBounds,
+		defaultTrigger: entities.trigger1x1,
+	};
+	const spawnableRaider7: AutoSpawnable = {
+		spawnables: [
+			{ name: 'Nommy', info: 'JBtDakj/nAAA//7/AP92Jyf/TTAw/3MiIv//pQD/PDhA/05AKP87IyP/XwwM/01OQP9hTCn/dlI1/1c3Hf9WHBz/NTxC/yYsMf85RE7/SVNc/yIiKv9LHx//KAEB/2AsLP9pQiT/J1ktoq06OnrrAJAASBIUIBAHlAAn4IBCBgADAAAsOQppQMCYpSkAADlSKAQlKliDDQGNc+AYMAMgwoRlNAiYUrOSAJDBtcCAO5xkAACAAB0ApDWtgA==' }
+		],
+		doNotDespawn: true,
+		spawnSafe: point(10.5, 117),
+		triggerSafe: point(9, 117.5),
+		speed: 'sprinter',
+		automaticArea: raidSpawns,
+		boundary: raidBounds,
+		defaultTrigger: entities.trigger1x1,
+	};
+	const behaviourRaiderLow: AutoChaserBehavior = {
+		onDespawnEntity: entities.npcDespawn,
+		onKillEntity: 	entities.npcDeathBlood,
+		onSpawnEntity: 	entities.npcSpawnBlack,
+		weapons: weaponsLow,
+		dropItems: [
+			{ inv: invBanana, chance: 22 },
+			{ inv: invApple, chance: 22 },
+			{ inv: invPear, chance: 22 },
+			{ inv: invMango, chance: 22 },
+			{ inv: invMuffin, chance: 22 },
+			{ inv: invLime, chance: 22 },
+			{ inv: invCarrot, chance: 22 },
+			{ inv: invLemon, chance: 22 },
+			{ inv: invMRE, chance: 7 },
+			{ inv: invWhiskey, chance: 5 },
+			{ inv: invVodka, chance: 5 },
+		],
+		respawnTime: MINUTE * 10,
+		despawnRespawnTime: SECOND * 30,
+	};
+	const behaviourRaiderMed: AutoChaserBehavior = {
+		onDespawnEntity: entities.npcDespawn,
+		onKillEntity: 	entities.npcDeathBlood,
+		onSpawnEntity: 	entities.npcSpawnBlack,
+		weapons: weaponsMed,
+		dropItems: [
+			{ inv: invBanana, chance: 22 },
+			{ inv: invApple, chance: 22 },
+			{ inv: invPear, chance: 22 },
+			{ inv: invMango, chance: 22 },
+			{ inv: invMuffin, chance: 22 },
+			{ inv: invLime, chance: 22 },
+			{ inv: invCarrot, chance: 22 },
+			{ inv: invLemon, chance: 22 },
+			{ inv: invMRE, chance: 7 },
+			{ inv: invWhiskey, chance: 5 },
+			{ inv: invVodka, chance: 5 },
+		],
+		respawnTime: MINUTE * 10,
+		despawnRespawnTime: SECOND * 30,
+		overrideHealth: 130,
+	};
+	const behaviourRaiderNommy: AutoChaserBehavior = {
+		onDespawnEntity: entities.npcDespawn,
+		onKillEntity: 	entities.npcDeathBlood,
+		onSpawnEntity: 	entities.npcSpawnBlack,
+		weapons: [weapons.wpnMeleeNPCBite],
+		dropItems: [
+			{ inv: invBanana, chance: 22 },
+			{ inv: invApple, chance: 22 },
+			{ inv: invPear, chance: 22 },
+			{ inv: invMango, chance: 22 },
+			{ inv: invMuffin, chance: 22 },
+			{ inv: invLime, chance: 22 },
+			{ inv: invCarrot, chance: 22 },
+			{ inv: invLemon, chance: 22 },
+			{ inv: invMRE, chance: 7 },
+			{ inv: invWhiskey, chance: 5 },
+			{ inv: invVodka, chance: 5 },
+		],
+		respawnTime: MINUTE * 10,
+		despawnRespawnTime: SECOND * 30,
+		overrideHealth: 115,
+	};
+
 	const behaviourGhoul: AutoChaserBehavior = {
 		onDespawnEntity: entities.npcDespawn,
 		onKillEntity: 	entities.npcDeathBlood,
 		onSpawnEntity: 	entities.npcSpawnBlack,
-		weapons: entityWeapons,
+		weapons: ghoulWeapons,
 		dropItems: [
 			{ inv: invBanana, chance: 22 },
 			{ inv: invApple, chance: 22 },
@@ -9392,7 +9560,7 @@ export function createMainMap(world: World): ServerMap {
 		onDespawnEntity: entities.npcDespawn, // in case if it gets stuck it will despawn
 		onKillEntity: 	entities.npcDeathBlood,
 		onSpawnEntity: 	entities.npcSpawnBlack,
-		weapons: entityWeapons,
+		weapons: ghoulWeapons,
 		dropItems: [
 			{ inv: invMedicineCarex, chance: 33 },
 			{ inv: invPizzaSpoiled, chance: 50 },
@@ -9409,6 +9577,14 @@ export function createMainMap(world: World): ServerMap {
 		new DeadlyChaseNPCAutoSpawnable(spawnableGhoul, map, world, behaviourGhoul),
 		new DeadlyChaseNPCAutoSpawnable(spawnableGhoul, map, world, behaviourGhoul),
 		new DeadlyChaseNPCAutoSpawnable(spawnableFeralGhoul, map, world, behaviourFeralGhoul),
+
+		new DeadlyChaseNPCAutoSpawnable(spawnableRaider1, map, world, behaviourRaiderLow),
+		new DeadlyChaseNPCAutoSpawnable(spawnableRaider2, map, world, behaviourRaiderMed),
+		new DeadlyChaseNPCAutoSpawnable(spawnableRaider3, map, world, behaviourRaiderMed),
+		new DeadlyChaseNPCAutoSpawnable(spawnableRaider4, map, world, behaviourRaiderMed),
+		new DeadlyChaseNPCAutoSpawnable(spawnableRaider5, map, world, behaviourRaiderLow),
+		new DeadlyChaseNPCAutoSpawnable(spawnableRaider6, map, world, behaviourRaiderLow),
+		new DeadlyChaseNPCAutoSpawnable(spawnableRaider7, map, world, behaviourRaiderNommy),
 	].forEach(e => world.aiController?.add(e));
 
 	const apples = [entities.apple, entities.apple2, entities.apple, entities.apple2, entities.appleGreen, entities.appleGreen2];
