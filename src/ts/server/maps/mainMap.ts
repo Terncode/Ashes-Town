@@ -9244,8 +9244,6 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.mug1Tall2(312.219, 48.708));
 	add(entities.machetev1(322.219, 27.375));
 	// Added: 550 / 615
-	add(entities.superlight(162.5, 230.875));
-	add(entities.superlight(139.156, 196.958));
 	add(entities.lanternOn(311, 39.292));
 	add(entities.lanternOn(121.031, 194.458));
 	// Added: 560 / 615
@@ -9309,7 +9307,6 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.shells7(271.688, 44.708));
 	add(entities.shells7(270.031, 40.958));
 	add(entities.shells7(275.156, 44.375));
-	add(entities.superlight(336.625, 29.125));
 
 	const ghoulWeapons = [
 		weapons.wpnMeleeNPCGhoulbite
