@@ -9314,7 +9314,20 @@ export function createMainMap(world: World): ServerMap {
 	const entityWeapons = [
 		weapons.wpnMeleeNPCGhoulbite
 	];
-
+	const ghoulBounds = [
+		rect(0, 110, 1, 40), rect(1, 111, 1, 39), rect(2, 111, 1, 39), rect(3, 111, 1, 40), rect(4, 111, 1, 40),
+		rect(5, 111, 1, 40), rect(6, 111, 1, 41), rect(7, 111, 1, 41), rect(8, 112, 1, 40), rect(9, 112, 1, 40),
+		rect(10, 112, 1, 41), rect(11, 113, 1, 41), rect(12, 113, 1, 41), rect(13, 113, 1, 41),
+		rect(14, 114, 1, 40), rect(15, 115, 1, 40), rect(16, 116, 1, 39), rect(17, 117, 1, 37),
+		rect(18, 117, 1, 37), rect(19, 118, 1, 35), rect(20, 118, 1, 34), rect(21, 119, 1, 32),
+		rect(22, 122, 1, 28), rect(23, 132, 1, 17), rect(24, 137, 1, 10), rect(25, 141, 1, 4),
+	];
+	/*const raidBounds = [
+		rect(0, 110, 1, 40),
+	];
+	const raidSpawns = [
+		rect(0, 110, 1, 40),
+	];*/
 	const spawnableGhoul: AutoSpawnable = {
 		spawnables: [
 			{ name: 'Ghoul', info: 'IBZnNjaslZVwQ0NTAgJxOjlxWTlbICBHGBhcMjFkKyFsMTBTIyJbLy5GHh5VKChdSyhbJCRZaVNVIyNWYTIkliBAFxfTAoxWoKYAAMhAIAwAAS6ACfhAIU0YKAToAAAgNgEqWxoEAnAXPhGMJQBwMJTpAHAyhWhNEgE6AAgDgazhKAOBpO0AAA==' }, ///red
@@ -9351,38 +9364,11 @@ export function createMainMap(world: World): ServerMap {
 			rect(20, 135, 1, 11),
 			rect(21, 140, 1, 5),
 		],
-		boundary: [
-			rect(0, 110, 1, 40),
-			rect(1, 111, 1, 39),
-			rect(2, 111, 1, 39),
-			rect(3, 111, 1, 40),
-			rect(4, 111, 1, 40),
-			rect(5, 111, 1, 40),
-			rect(6, 111, 1, 41),
-			rect(7, 111, 1, 41),
-			rect(8, 112, 1, 40),
-			rect(9, 112, 1, 40),
-			rect(10, 112, 1, 41),
-			rect(11, 113, 1, 41),
-			rect(12, 113, 1, 41),
-			rect(13, 113, 1, 41),
-			rect(14, 114, 1, 40),
-			rect(15, 115, 1, 40),
-			rect(16, 116, 1, 39),
-			rect(17, 117, 1, 37),
-			rect(18, 117, 1, 37),
-			rect(19, 118, 1, 35),
-			rect(20, 118, 1, 34),
-			rect(21, 119, 1, 32),
-			rect(22, 122, 1, 28),
-			rect(23, 132, 1, 17),
-			rect(24, 137, 1, 10),
-			rect(25, 141, 1, 4),
-		],
+		boundary: ghoulBounds,
 		//predefinedDespawnTriggers: [point(55, 81)], // when target walks on depsawn trigger it will despawn entity
 		//predefinedTriggers: [point(52, 84), point(55, 89), point(50, 91), point(46, 89), point(47, 84)], // manually set triggers ingores automaticArea
 		//predefinedSpawns: [point(51, 88)], // will find closest point to target and spawn entity there ignores automaticArea
-		 defaultTrigger: entities.trigger1x1,
+		defaultTrigger: entities.trigger1x1,
 	};
 
 	const spawnableFeralGhoul: AutoSpawnable = {
@@ -9395,34 +9381,7 @@ export function createMainMap(world: World): ServerMap {
 		speed: 'trotsprinter',
 		predefinedTriggers: [point(9.1875, 117.25)],
 		predefinedSpawns: [point(1.328125, 133.5)],
-		boundary: [
-			rect(0, 110, 1, 40),
-			rect(1, 111, 1, 39),
-			rect(2, 111, 1, 39),
-			rect(3, 111, 1, 40),
-			rect(4, 111, 1, 40),
-			rect(5, 111, 1, 40),
-			rect(6, 111, 1, 41),
-			rect(7, 111, 1, 41),
-			rect(8, 112, 1, 40),
-			rect(9, 112, 1, 40),
-			rect(10, 112, 1, 41),
-			rect(11, 113, 1, 41),
-			rect(12, 113, 1, 41),
-			rect(13, 113, 1, 41),
-			rect(14, 114, 1, 40),
-			rect(15, 115, 1, 40),
-			rect(16, 116, 1, 39),
-			rect(17, 117, 1, 37),
-			rect(18, 117, 1, 37),
-			rect(19, 118, 1, 35),
-			rect(20, 118, 1, 34),
-			rect(21, 119, 1, 32),
-			rect(22, 122, 1, 28),
-			rect(23, 132, 1, 17),
-			rect(24, 137, 1, 10),
-			rect(25, 141, 1, 4),
-		],
+		boundary: ghoulBounds,
 		defaultTrigger: entities.trigger1x1,
 	};
 	const behaviourGhoul: AutoChaserBehavior = {
