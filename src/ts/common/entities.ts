@@ -1638,13 +1638,13 @@ export const bathRuined = doodad(n('bathRuined'), sprites.misc3_bath_ruined, 14,
 export const bathOld = doodad(n('bathOld'), sprites.misc3_bath_old, 14, 30, 0, bathCol);
 
 export const bathSide = doodad(n('bathSide'), sprites.misc3_bath_side_front, 14, 30, 0, mixChildrenDraw([
-	{ mixins: [mixDraw(sprites.misc3_bath_side_behind, 14, 18)], offset: { y: -0.5 }},
+	{ mixins: [mixDraw(sprites.misc3_bath_side_behind, 14, 18)], offset: { y: -12 }},
 ]), bathColLayered);
 export const bathRuinedSide = doodad(n('bathRuinedSide'), sprites.misc3_bath_side_ruined_front, 14, 30, 0, mixChildrenDraw([
-	{ mixins: [mixDraw(sprites.misc3_bath_side_ruined_behind, 14, 18)], offset: { y :-0.5}},
+	{ mixins: [mixDraw(sprites.misc3_bath_side_ruined_behind, 14, 18)], offset: { y : -12}},
 ]), bathColLayered);
 export const bathOldSide = doodad(n('bathOldSide'), sprites.misc3_bath_side_old_front, 14, 30, 0, mixChildrenDraw([
-	{ mixins: [mixDraw(sprites.misc3_bath_side_old_behind, 14, 18)], offset: { y: -0.5}},
+	{ mixins: [mixDraw(sprites.misc3_bath_side_old_behind, 14, 18)], offset: { y: -12}},
 ]), bathColLayered);
 
 export const fridge1 = doodad(n('fridge1'), sprites.fridge_mediumold, 15, 52, 0, mixColliderRect(-18, -8, 36, 14));
@@ -4404,7 +4404,7 @@ export const bed2Up = doodad(n('bed2Up'), sprites.bed_2up, 17, 18, 0, mixCollide
 export const bed2Down = doodad(n('bed2Down'), sprites.bed_2down, 17, 8, 0, mixColliderRect(-22, 40, 45, 19), mixFlags(EntityFlags.BobbingWater));
 
 export const bedDoubleUp = doodad(n('bedDoubleUp'), sprites.bed_doubleUp, 30, 8, 0, mixColliderRect(-37, 54, 74, 5), mixChildrenDraw([
-	{ mixins: [mixDraw(sprites.bed_doubleUpOverlay, 30, 15)], offset: {y: 2.25 }},
+	{ mixins: [mixDraw(sprites.bed_doubleUpOverlay, 30, 15)], offset: {y: 54 }},
 ]));
 export const bedDoubleDown = doodad(n('bedDoubleDown'), sprites.bed_doubleDown, 30, 18, 0, mixColliderRect(-37, -2, 74, 5));
 export const bedDoubleLeft = doodad(n('bedDoubleLeft'), sprites.bed_doubleLeft, 32, 10, 0);
@@ -7005,11 +7005,11 @@ export const deadGoo = doodad(n('deadGoo'), sprites.goo, 20, -6, 0);
 
 export const wagon = doodad(n('wagon'), sprites.cart_body, 57, 38, 0, mixColliderRect(-29, -19, 58, 21),
 	mixChildrenDraw([
-		{ mixins: [mixDraw(sprites.cart_bodyback, 57, 17, 0)], offset: { y: -0.75 }},
+		{ mixins: [mixDraw(sprites.cart_bodyback, 57, 17, 0)], offset: { y: -19 }},
 	]));
 export const wagonCoverGreen = doodad(n('wagonCoverGreen'), sprites.cart_body, 57, 38, 0, mixColliderRect(-29, -19, 58, 21),
 	mixChildrenDraw([
-		{ mixins: [mixDraw(sprites.cart_bodyback, 57, 17, 0)], offset: { y: -0.675 }},
+		{ mixins: [mixDraw(sprites.cart_bodyback, 57, 17, 0)], offset: { y: -19 }},
 		{ mixins: [mixDraw(sprites.cart_cover, 15, 55, 0)], offset: { y: 0 }},
 	]));
 
@@ -7358,7 +7358,7 @@ export const jailBarsWallLongUnder = doodad(n('jailBarsWallLongUnder'), sprites.
 
 export const tableL1 = registerMix(n('tableL1'),
 	mixChildrenDraw([
-		{ mixins: [mixDraw(sprites.jail_tableL1A, 36, 38, 0)], offset: { x: 0.9375 }},
+		{ mixins: [mixDraw(sprites.jail_tableL1A, 36, 38, 0)], offset: { x: 30 }},
 		{ mixins: [mixDraw(sprites.jail_tableL1B, 36, 38, 0)]},
 	]),
 	mixColliders(
@@ -7367,7 +7367,7 @@ export const tableL1 = registerMix(n('tableL1'),
 	));
 export const tableL2 = registerMix(n('tableL2'),
 	mixChildrenDraw([
-		{ mixins: [mixDraw(sprites.jail_tableL2A, 36, 38, 0)], offset: { x: 0.9375, y: 1.59 }},
+		{ mixins: [mixDraw(sprites.jail_tableL2A, 36, 38, 0)], offset: { x: 30, y: 38 }},
 		{ mixins: [mixDraw(sprites.jail_tableL2B, 36, 38, 0)]},
 	]),
 	mixColliders(
