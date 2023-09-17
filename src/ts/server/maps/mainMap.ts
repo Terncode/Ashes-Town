@@ -3612,10 +3612,14 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.radroachDead(166.625, 14.708));
 
 	// !center left island (ghouls)
-	add(entities.table1metal(5.406, 121));
-	add(entities.terminal1diag2(5.438, 121.917));
-	add(entities.crateEnclave(4.188, 122.417));
-	add(entities.crateEnclaveTall(4.188, 122.417));
+	add(entities.benchSeatH6(23.96875, 123));
+	add(entities.benchSeatH2(27.12500, 122.875));
+	createLandmine(16.28125, 149.25, map, add, remove);
+	createLandmine(2.1875, 143.25, map, add, remove);
+	add(entities.table1metal(5, 120.71));
+	add(entities.terminal1diag2(5.03125, 121.5));
+	add(entities.crateEnclave(4.0625, 122.417));
+	add(entities.crateEnclaveTall(4.0625, 122.417));
 	add(entities.crateEnclave(11.5, 118.708));
 	add(entities.crateEnclaveTall(11.5, 118.708));
 	add(entities.crateEnclave(7.938, 117.583));
@@ -3625,10 +3629,10 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.whiskey1(11.063, 116));
 	add(entities.ammobox3(8.031, 118.542));
 	add(entities.ammobox2(7.813, 118.833));
-	antennae(5, 119.5, true, true, add);
-	antennae(4, 121.5, false, false, add);
+	antennae(4.5, 119.5, true, true, add);
+	antennae(3.5, 121.5, false, false, add);
 	tentLong(10, 118, add);
-	add(entities.barrel(12.156, 114.708));
+	add(entities.barrel(6.75, 112.625));
 	add(entities.barrel2redleak1(3.438, 119.708));
 	add(entities.barrelburied1(12.188, 124.958));
 	add(entities.barrelburied1(3.531, 142.375));
@@ -3637,7 +3641,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.barrelTall(3.469, 119.708));
 	add(entities.barrelburied2(7.531, 112.875));
 
-	addRadiationParticles(12.156 - 0.5, 114.708 - 0.46);
+	addRadiationParticles(6.75 - 0.5, 112.625 - 0.46);
 	addRadiationParticles(3.438 - 0.5, 119.708 - 0.46);
 	addRadiationParticles(12.188 - 0.5, 124.958 - 0.46);
 	addRadiationParticles(3.531 - 0.5, 142.375 - 0.46);
@@ -5026,14 +5030,12 @@ export function createMainMap(world: World): ServerMap {
 		addEntities(entities.tree4(35.313, 105.333, 0));
 		addEntities(entities.tree4(29.969, 112.042, 0));
 		addEntities(entities.tree4(43.906, 122.75, 0));
-		addEntities(entities.tree4(22.031, 122.958, 0));
 		addEntities(entities.tree4(15.125, 115.708, 0));
 		addEntities(entities.tree4(4.75, 113.083, 0));
 		addEntities(entities.tree4(0.406, 110.667, 0));
-		addEntities(entities.tree4(2.3125, 119.375, 0));
 		addEntities(entities.tree4(17.063, 124.25, 0));
 		addEntities(entities.tree4(13.25, 118.708, 0));
-		addEntities(entities.tree4(3.406, 125.333, 0));
+		addEntities(entities.tree4(2.96875, 125.333, 0));
 		addEntities(entities.tree4(1.188, 134.833, 0));
 		addEntities(entities.tree4(24.906, 143.75, 0));
 		addEntities(entities.tree4(16.281, 153.917, 0));
@@ -5577,7 +5579,6 @@ export function createMainMap(world: World): ServerMap {
 		addEntities(entities.tree7(18.094, 117.917, 0));
 		addEntities(entities.tree7(10, 112.75, 0));
 		addEntities(entities.tree7(1.781, 112.792, 0));
-		addEntities(entities.tree7(1.719, 123.375, 0));
 		addEntities(entities.tree7(21.094, 126.875, 0));
 		addEntities(entities.tree7(17.344, 131.375, 0));
 		addEntities(entities.tree7(17.75, 140.792, 0));
@@ -6879,7 +6880,6 @@ export function createMainMap(world: World): ServerMap {
 		addEntities(entities.pine3(38.969, 133.25, 0));
 		addEntities(entities.pine3(36.031, 113.167, 0));
 		addEntities(entities.pine3(37.813, 106.375, 0));
-		addEntities(entities.pine3(13.875, 115.417, 0));
 		addEntities(entities.pine3(22.25, 125.333, 0));
 		addEntities(entities.pine3(17.219, 120.042, 0));
 		addEntities(entities.pine3(21.813, 134.333, 0));
@@ -6888,7 +6888,6 @@ export function createMainMap(world: World): ServerMap {
 		addEntities(entities.pine3(9.844, 142.625, 0));
 		addEntities(entities.pine3(5.219, 133.958, 0));
 		addEntities(entities.pine3(5.906, 112.833, 0));
-		addEntities(entities.pine3(1.438, 118.708, 0));
 		addEntities(entities.pine3(16.375, 127.042, 0));
 		addEntities(entities.pine3(12.5, 129.667, 0));
 		addEntities(entities.pine3(1.25, 140.958, 0));
@@ -9324,6 +9323,7 @@ export function createMainMap(world: World): ServerMap {
 			{ name: 'Ghoul', info: 'ICiOb12eRUVgJydrOzt0Ly89KCh2SEiDWlp5PT13FhZxQUGOQECDUFBxPz+AYU+PeE9VjTx8TUJaTwBwjmGKPTSGUTmVUUCeWkebTTiRXTuEVUlqSjOOjV2Cjl2EYWF1T09XOjqDyU6FglxWOTGOgV2Ofl2Ocl2OYF3QCMgGoAIQA1AgBBiAABijXQAT8IBAR5AUCCSgAAIBIAEsw04CATgAJ6CKSaisAOALLsMMtNwBMXHXiMFB+CEAIAmAMUckAOAyuvTT0AA=' }, //one-eyed
 			{ name: 'Ghoul', info: 'ICqmrJJZTjqmiHI9KCiPlnpyeGBvelabr3RuWVljbE+XmnmBeWxaRUWbenpka056g16gamqWnnyPooCXllm5ekqZmHgvZSd6qkBhXVGZo3iTnm+DjlyOmGuVnXuPmXt8iGVwWVldRkZHbkJwWUmSh2E28xxQbk14gkVjdC6BkRDRAIoGoCgIAMggBABgAACXQAT8IBBRpoSDkQAASwgGEEhRaKADIgBCkAhpwECuAnoIooIgQC0FJNRVaAJiuwzADgLTbjrwJICg/AUghJDEAQBwMcks0AcDPRTUAA==' } //collar+armor piece
 		],
+		doNotDespawn: true,
 		spawnSafe: point(7, 125),
 		triggerSafe: point(112, 124),
 		speed: 'walker',
@@ -9389,33 +9389,12 @@ export function createMainMap(world: World): ServerMap {
 		spawnables: [
 			{ name: 'Feral ghoul', info: 'IByIejyVZlawhmxQSDGggTrEdjpXTDFLQSlPRCkpIhJ8XDZ8bzZWNRtsSBCubjnPYw+JTU1BOCIpIxOPcB9/ZSB/QyBOQiZfUzdhJg1THwpmKRBuKw/XhKAGoAIAAUhAIAwAAS6ACf/AAOaJAJTcAAigA9ECggKYoMIA4DYBbGsd8lAI+DGIFGU+IAcADStbWr/gBwC1rWrQP8CCEl8YEAOAWrSlK2/wA4Ba1s63z+A=' }
 		],
+		doNotDespawn: true,
 		spawnSafe: point(10.5, 117),
 		triggerSafe: point(9, 117.5),
 		speed: 'trotsprinter',
-		automaticArea: [
-			rect(0, 114, 1, 33),
-			rect(1, 114, 1, 33),
-			rect(2, 114, 1, 33),
-			rect(3, 114, 1, 33),
-			rect(4, 114, 1, 33),
-			rect(5, 115, 1, 32),
-			rect(6, 115, 1, 33),
-			rect(7, 115, 1, 33),
-			rect(8, 116, 1, 32),
-			rect(9, 116, 1, 33),
-			rect(10, 116, 1, 33),
-			rect(11, 117, 1, 32),
-			rect(12, 118, 1, 32),
-			rect(13, 119, 1, 32),
-			rect(14, 120, 1, 31),
-			rect(15, 120, 1, 31),
-			rect(16, 121, 1, 29),
-			rect(17, 122, 1, 27),
-			rect(18, 122, 1, 26),
-			rect(19, 125, 1, 22),
-			rect(20, 135, 1, 11),
-			rect(21, 140, 1, 5),
-		],
+		predefinedTriggers: [point(9.1875, 117.25)],
+		predefinedSpawns: [point(1.328125, 133.5)],
 		boundary: [
 			rect(0, 110, 1, 40),
 			rect(1, 111, 1, 39),
