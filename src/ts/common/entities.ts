@@ -8488,7 +8488,13 @@ export const docksUnderwall3 = doodad(n('docksUnderwall3'), sprites. docks_under
 
 export const buildingDock1 = doodad(n('buildingDock1'), sprites.building_dock2_main, 76, 279, 0, mixFlags(EntityFlags.StaticY));
 export const buildingDock2 = doodad(n('buildingDock2'), sprites.building_dock2_side, 57, 161, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-68, -90, 122, 98, true));
-export const tileWaterStatic = doodad(n('tileWaterStatic'), sprites.building_dock2_water, 32, -12, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-24, 8, 48, 36, false, true));
+export const tileWaterStatic = registerMix(n('tileWaterStatic'),
+	mixDrawSeasonal({
+		summer: { sprite: sprites.building_dock2_water, dx: 32, dy: -12, palette: 0 },
+		autumn: { sprite: sprites.building_dock2_water, dx: 32, dy: -12, palette: 1 },
+		winter: { sprite: sprites.building_dock2_water, dx: 32, dy: -12, palette: 2 },
+		spring: { sprite: sprites.building_dock2_water, dx: 32, dy: -12, palette: 2 },
+	}), mixFlags(EntityFlags.StaticY), mixColliderRect(-24, 8, 48, 36, false, true));
 
 export const buildingDockSignPost = doodad(n('buildingDockSignPost'), sprites.building_dock2_extras_signPost, 27, 53, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-30, 0, 71, 9));
 export const buildingDockSign2 = doodad(n('buildingDockSign2'), sprites.building_dock2_extras_sign2, 11, 14, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-15, 3, 30, 2));
