@@ -1212,7 +1212,6 @@ export function createStable2Map(world: World): ServerMap {
 
 	const shelfBooks = [entities.stableLibraryBookshelfBooks1, entities.stableLibraryBookshelfBooks2, entities.stableLibraryBookshelfBooks3, entities.stableLibraryBookshelfBooks4, entities.stableLibraryBookshelfBooks5, entities.stableLibraryBookshelfBooks6];
 	placeRandom(10.96875, 71.750, shelfBooks, add);
-	placeRandom(12.50000, 71.708, shelfBooks, add);
 	placeRandom(12.50000, 71.750, shelfBooks, add);
 	placeRandom(15.78125, 71.750, shelfBooks, add);
 	placeRandom(10.96875, 68.000, shelfBooks, add);
@@ -1227,6 +1226,10 @@ export function createStable2Map(world: World): ServerMap {
 	placeRandom(14.25000, 68.000, shelfBooks, add);
 	placeRandom(15.78125, 68.000, shelfBooks, add);
 	placeRandom(14.25000, 71.750, shelfBooks, add);
+	placeRandom(58.53125, 13.583333333333334, shelfBooks, add);
+	placeRandom(60.0625, 13.583333333333334, shelfBooks, add);
+	placeRandom(62.28125, 13.583333333333334, shelfBooks, add);
+	placeRandom(63.8125, 13.583333333333334, shelfBooks, add);
 
 
 	add(entities.stableWallNoCover(27, 60));
