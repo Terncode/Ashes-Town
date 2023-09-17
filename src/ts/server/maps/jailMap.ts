@@ -5,7 +5,7 @@ import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
 import { addSpawnPointIndicators } from './utils/mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
-import { WallController } from '../controllers';
+import { UpdateController, WallController } from '../controllers';
 import { TileType, MapType, WallType, /*LeaveReason*/ } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
@@ -141,7 +141,7 @@ export function createJailMap(world: World): ServerMap {
 		add(entities.jailHoleBig(4.09375, 13.125));
 
 	} else {
-		add(entities.lanternOn(5.25, 13.75));
+		add(entities.lanternOn(5.25, 13.5));
 
 		add(entities.jailDoorwayWall(4.9375, 13.125));
 		add(entities.jailDoor(5.28125, 13.084));
@@ -290,7 +290,7 @@ export function createJailMap(world: World): ServerMap {
 	add(entities.medkitWall2(19.00000, 20.125));
 	add(entities.medkitWall2(22.00000, 20.125));
 	add(entities.radio1Tall2(23.00000, 14.083));
-	add(entities.safe2(16.31250, 13.875));
+	add(entities.safe2(16.31250, 13.83));
 	add(entities.sniperWeapon(7.53125, 9.042));
 	add(entities.tablefan1tall(18.21875, 13.792));
 	add(entities.toolboxFull(27.34375, 19.750));
@@ -312,7 +312,7 @@ export function createJailMap(world: World): ServerMap {
 	add(entities.tableL1(21.87500, 13.750));
 	add(entities.retrochairrightB(19.25000, 13.833));
 	add(entities.retrochairrightB(23.46875, 13.917));
-	add(entities.retrochairrightB(22.68750, 17.250));
+	add(entities.retrochairrightB(21.9375, 17.250));
 	add(entities.retrochairrightB(19.31250, 17.625));
 	add(entities.posterWoodenboardTallSecurityNoCover(12.96875, 13.125));
 	add(entities.posterVictory2Tall(7.75000, 20.125));
@@ -323,7 +323,7 @@ export function createJailMap(world: World): ServerMap {
 	add(entities.locker1metalside(24.53125, 15.625));
 	add(entities.locker1metalside(24.46875, 16.500));
 	add(entities.locker1metalside(24.53125, 17.458));
-	add(entities.locker1metalside(24.46875, 18.500));
+	add(entities.locker1metalside(24.46875, 18.55));
 	add(entities.stableFurnitureCabinetMetalRight(12.62500, 19.500));
 	add(setFacingRight(entities.jailSink(12.75, 13.458)));
 	add(entities.toiletOldSide2(27.37500, 17.000));
@@ -334,7 +334,7 @@ export function createJailMap(world: World): ServerMap {
 	add(entities.posterVictoryTall(26.71875, 13.125));
 	add(entities.posterHangTall(21.12500, 13.125));
 	add(entities.posterPeaceTall(23.50000, 20.125));
-	add(entities.posterWoodenboardTallSecurity(5.50000, 20.125));
+	add(entities.posterWoodenboardTallSecurityNoCover(5.50000, 20.125));
 	add(entities.toysPosters(16.03125, 13.125));
 
 	//locker room
@@ -345,6 +345,8 @@ export function createJailMap(world: World): ServerMap {
 	//}
 
 	add(entities.trigger3x1(7.5, 22.75)).trigger = (_, client) => goToMap(world, client, 'main', 'jail');
+
+	map.controllers.push(new UpdateController(map));
 
 	if (DEVELOPMENT) {
 		addSpawnPointIndicators(world, map);
