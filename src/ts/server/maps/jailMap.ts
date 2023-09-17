@@ -12,6 +12,8 @@ import * as entities from '../../common/entities';
 import { setFacingRight } from '../../common/entityUtils';
 import { lDeathOutOfBounds } from '../localization/langMisc';
 import { killPlayer } from '../playerUtils';
+import { createNPCNeutral } from '../npc/NPCNeutral';
+import { point } from '../../common/utils';
 //import { give } from '../controllerUtils';
 //import { give, createSign } from '../controllerUtils';
 //import { holdItem, unholdItem } from '../playerUtils';
@@ -29,6 +31,34 @@ export function createJailMap(world: World): ServerMap {
 	map.spawns.set('jail', rect(6, 21.5, 3, 0.5));
 
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
+
+	const npcs = [
+		createNPCNeutral([
+			point(14.84, 14.44),
+			point(15.06, 21.64),
+			point(19.18, 21.29),
+			point(19.98, 21.46),
+			point(15.16, 21.29),
+			point(14.89, 16.01),
+			point(19.5, 15.85),
+			point(15.19, 15.9),
+			point(15.08, 10.64),
+			point(25.44, 9.79),
+			point(15.8, 9.46),
+			point(15.18, 10.25),
+			point(14.97, 14.97),
+			point(5.97, 15.25),
+			point(6.03, 17.83),
+			point(9.34, 18.03),
+			point(6.26, 18.21),
+			point(6.03, 15.85),
+			point(9.29, 14.56),
+		].reverse(),  'batty', world),
+		createNPCNeutral([
+			point(7.046875, 13.5),
+		], 'green', world),
+	];
+	npcs.forEach(npc => add(npc));
 
 	const livedin = false;
 
@@ -111,10 +141,12 @@ export function createJailMap(world: World): ServerMap {
 		add(entities.jailHoleBig(4.09375, 13.125));
 
 	} else {
+		add(entities.lanternOn(5.25, 13.75));
+
 		add(entities.jailDoorwayWall(4.9375, 13.125));
 		add(entities.jailDoor(5.28125, 13.084));
 
-		add(entities.jailDoor(25.34375, 19.084));
+		add(entities.jailDoor(25.34375, 20.084));
 
 
 		add(entities.jailBarsDoor(16.15625, 8.75));
@@ -152,6 +184,13 @@ export function createJailMap(world: World): ServerMap {
 			killPlayer(client, lDeathOutOfBounds);
 		};
 		add(entities.trigger4x4(8, 9)).trigger = (_, client) => {
+			killPlayer(client, lDeathOutOfBounds);
+		};
+
+		add(entities.trigger3x3(26.5, 13)).trigger = (_, client) => {
+			killPlayer(client, lDeathOutOfBounds);
+		};
+		add(entities.trigger4x4(25, 16)).trigger = (_, client) => {
 			killPlayer(client, lDeathOutOfBounds);
 		};
 	}
@@ -296,7 +335,7 @@ export function createJailMap(world: World): ServerMap {
 	add(entities.posterHangTall(21.12500, 13.125));
 	add(entities.posterPeaceTall(23.50000, 20.125));
 	add(entities.posterWoodenboardTallSecurity(5.50000, 20.125));
-	add(entities.toysPosters(16.00000, 13.125));
+	add(entities.toysPosters(16.03125, 13.125));
 
 	//locker room
 

@@ -1720,32 +1720,36 @@ export function createCopyMainMap(world: World): ServerMap {
 	addEntities(entities.pine4(104 + tree1, 90 - tree2, 0));
 	addEntities(entities.pine5(106 + tree1, 90 - tree2, 0));
 
+	const y123 = 3.5;
 	const npcs = [
 		createNPCNeutral([
-			point(115, 15),
-			point(125, 15),
-			point(130, 15),
+			point(115, 15 + y123*0),
+			point(125, 15 + y123*0),
+			point(130, 15 + y123*0),
 		], 'sihayhamo', world),
 		createNPCNeutral([
-			point(115, 20),
-			point(125, 20),
-			point(130, 20),
-		], '1', world),
+			point(115, 15 + y123*1),
+			point(125, 15 + y123*1),
+			point(130, 15 + y123*1),
+		], 'brown', world),
 		createNPCNeutral([
-			point(115, 25),
-			point(125, 25),
-			point(130, 25),
-		], '2', world),
+			point(115, 15 + y123*2),
+			point(125, 15 + y123*2),
+			point(130, 15 + y123*2),
+		], 'pink', world),
 		createNPCNeutral([
-			point(115, 30),
-			point(125, 30),
-			point(130, 30),
-		], '2', world),
+			point(115, 15 + y123*3),
+			point(125, 15 + y123*3),
+			point(130, 15 + y123*3),
+		], 'zeb', world),
 		createNPCNeutral([
-			point(115, 35),
-			point(125, 35),
-			point(130, 35),
-		], '2', world),
+			point(115, 15 + y123*4),
+			point(125, 15 + y123*4),
+			point(130, 15 + y123*4),
+		], 'green', world),
+		createNPCNeutral([
+			point(115, 15 + y123*5),
+		], 'batty', world),
 	];
 	npcs.forEach(npc => add(npc));
 
@@ -1760,7 +1764,6 @@ export function createCopyMainMap(world: World): ServerMap {
 	addEntities(entities.tree4(140.34375, 94.625, 0));
 	addEntities(entities.tree4(126.43750, 102.042, 0));
 	addEntities(entities.tree4(132.12500, 106.125, 0));
-	addEntities(entities.tree4(139.75000, 107.792, 0));
 	addEntities(entities.tree4(141.87500, 102.083, 0));
 	addEntities(entities.tree4(135.50000, 98.292, 0));
 	addEntities(entities.tree4(126.59375, 91.417, 0));
