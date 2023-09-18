@@ -17,6 +17,7 @@ node_modules/
 /assets/images/pony.png
 /assets/images/pony2.png
 /assets/images/pony2a.png
+/assets/maps/*
 
 /config.json
 *.bak

@@ -102,12 +102,14 @@ const buildSprites = () => Promise.resolve() // del(['tools/output/images/*'])
 	.then(() => runAsync('node', ['src/scripts/tools/create-sprites.js']))
 	.then(() => gulp.src('tools/output/images/*')
 		.pipe(gulpif(!argv.fast, imagemin()))
-		.pipe(gulp.dest('assets/images')));
+		.pipe(gulp.dest('assets/images')))
+	.then(() => gulp.src('tools/output/maps/**/*')
+		.pipe(gulp.dest('assets/maps')));
 
 
 const buildChangelog = (file, truncatedVersions) => {
 	if (config.nochangelog) {
-		return { changelog: [], truncatedChangelog: [] }
+		return { changelog: [], truncatedChangelog: [] };
 	}
 	const changelogRead = readFile(file);
 	const tree = marked.lexer(changelogRead);
@@ -311,12 +313,16 @@ const assetsRev = cb => {
 	fs.writeFile('src/ts/generated/rev.ts', lintCode(code), 'utf8', cb);
 };
 
-const assetsCopy = () => gulp.src('assets/**/*')
+const assetsCopy = () => gulp.src(['assets/**/*','!assets/maps/**/*'])
 	.pipe(gulpif(!argv.fast, imagemin()))
 	.pipe(rev())
 	.pipe(gulp.dest('build/assets'))
 	.pipe(rev.manifest())
 	.pipe(gulp.dest('build'));
+
+const copyMaps = () =>  gulp.src('assets/maps/**/*')
+	.pipe(gulp.dest('build/assets/maps'));
+
 
 function buildSass(name, src, dest) {
 	const result = () => gulp.src([src], { base: 'src' })
@@ -433,7 +439,7 @@ const webpackProd = npmScript(webpackScript, webpackArgs);
 const webpackAdmin = npmScript('webpack-admin');
 const sw = npmScript('sw');
 
-const assets = gulp.series(assetsCopy, assetsRev);
+const assets = gulp.series(assetsCopy, assetsRev, copyMaps);
 const common = gulp.series(/*manifest,*/ hash, rollbar, changelogTask, icons, shaders, assets, sassTasks, seededRandomVars);
 //const covRemap = gulp.series(coverage, remap);
 
@@ -502,5 +508,5 @@ export const dev = devTask;
 export const sprites = buildSpritesTask;
 //export const test = watchTestsTask;
 export const changelog = changelogTask;
-export const patchWebWorker = patchWebWorkerTask; 
+export const patchWebWorker = patchWebWorkerTask;
 export default devTask;
