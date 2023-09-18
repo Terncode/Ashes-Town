@@ -2,7 +2,7 @@ import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators } from './utils/mapUtils';
+import { addSpawnPointIndicators, mainMinimapMap } from './utils/mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { WallController, LightController, UpdateController } from '../controllers';
 import { TileType, MapType, WallType, Holiday, ServerFlags, Season } from '../../common/interfaces';
@@ -52,7 +52,7 @@ export function updateMisc2MapSeason(world: World, map: ServerMap, season: Seaso
 }
 
 export function createHouseInterior2(world: World): ServerMap {
-	const map = createServerMap('mischouseinterior2', MapType.House, 2, 2, TileType.None, MapUsage.Public, world);
+	const map = createServerMap('mischouseinterior2', MapType.House, 2, 2, mainMinimapMap(345, 174), TileType.None, MapUsage.Public, world);
 
 	map.spawnArea = rect(7.25, 12, 1.5, 1);
 	map.tilesLocked = true;

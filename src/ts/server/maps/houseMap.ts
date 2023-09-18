@@ -2,7 +2,7 @@ import * as entities from '../../common/entities';
 import { rect } from '../../common/rect';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators } from './utils/mapUtils';
+import { addSpawnPointIndicators, mainMinimapMap } from './utils/mapUtils';
 import { TileType, MapType, MapFlags, EntityState, WallType } from '../../common/interfaces';
 import { createServerMap, setTile, MapData, saveMap, lockTile } from '../serverMap';
 import { WallController, LightController, UpdateController } from '../controllers';
@@ -18,7 +18,7 @@ const toolboxY = 15.41;
 
 
 export function createHouseMap(world: World, instanced: boolean, _template = false): ServerMap {
-	const map = createServerMap('house', MapType.House, 2, 2, TileType.Wood, instanced ? MapUsage.Party : MapUsage.Public, world);
+	const map = createServerMap('house', MapType.House, 2, 2, mainMinimapMap(0, 95), TileType.Wood, instanced ? MapUsage.Party : MapUsage.Public, world);
 
 	if (getTile(map, 0, 0) !== TileType.None) {
 		for (let x = 0; x < map.width; x++) {

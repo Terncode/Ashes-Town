@@ -2,7 +2,7 @@ import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators, createDrinkingFountain, createKuler, createVendingMachine } from './utils/mapUtils';
+import { addSpawnPointIndicators, createDrinkingFountain, createKuler, createVendingMachine, mainMinimapMap } from './utils/mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { TileType, MapType, Holiday, ServerFlags, Season } from '../../common/interfaces';
 import { hasFlag } from '../../common/utils';
@@ -124,7 +124,7 @@ export function updateStableMapSeason(world: World, map: ServerMap, season: Seas
 }
 
 export function createStableMap(world: World): ServerMap {
-	const map = createServerMap('stable', MapType.Stable, 7, 6, TileType.None, MapUsage.Public, world);
+	const map = createServerMap('stable', MapType.Stable, 7, 6, mainMinimapMap(15, 59), TileType.None, MapUsage.Public, world);
 
 	map.spawnArea = rect(27, 29, 3, 2);
 	map.tilesLocked = true;

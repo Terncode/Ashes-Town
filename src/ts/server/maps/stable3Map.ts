@@ -2,7 +2,7 @@ import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { ServerMap, ServerEntity, MapUsage } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators, createDrinkingFountain, createKuler, createStableDoor, createVendingMachine, upscaleTiles } from './utils/mapUtils';
+import { addSpawnPointIndicators, createDrinkingFountain, createKuler, createStableDoor, createVendingMachine, mainMinimapMap, upscaleTiles } from './utils/mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { TileType, MapType, MessageType } from '../../common/interfaces';
 import { rect } from '../../common/rect';
@@ -26,7 +26,7 @@ const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable3.json')
 upscaleTiles(8, 12, deserializeTilesFromString(mapData.tiles), TileType.Grate);
 
 export function createStable3Map(world: World): ServerMap {
-	const map = createServerMap('stable3', MapType.Stable, 14, 15, TileType.None, MapUsage.Public, world);
+	const map = createServerMap('stable3', MapType.Stable, 14, 15, mainMinimapMap(15, 59), TileType.None, MapUsage.Public, world);
 
 	map.spawnArea = rect(50, 57, 3, 3);
 	map.tilesLocked = true;

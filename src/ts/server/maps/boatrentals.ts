@@ -3,7 +3,7 @@ import { pathTo } from '../paths';
 //import { sample } from 'lodash';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators } from './utils/mapUtils';
+import { addSpawnPointIndicators, mainMinimapMap } from './utils/mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { WallController } from '../controllers';
 import { TileType, MapType, WallType } from '../../common/interfaces';
@@ -16,7 +16,7 @@ import * as entities from '../../common/entities';
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'boatrentals.json'), 'utf8'));
 
 export function createBoatRentalsMap(world: World): ServerMap {
-	const map = createServerMap('boatrentals', MapType.Saloon, 2, 2, TileType.None, MapUsage.Public, world);
+	const map = createServerMap('boatrentals', MapType.Saloon, 2, 2, mainMinimapMap(76, 84), TileType.None, MapUsage.Public, world);
 
 	map.spawnArea = rect(5, 9.5, 2, 0.5);
 	map.tilesLocked = true;

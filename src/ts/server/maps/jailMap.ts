@@ -3,7 +3,7 @@ import { pathTo } from '../paths';
 //import { sample } from 'lodash';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators } from './utils/mapUtils';
+import { addSpawnPointIndicators, mainMinimapMap } from './utils/mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { UpdateController, WallController } from '../controllers';
 import { TileType, MapType, WallType, /*LeaveReason*/ } from '../../common/interfaces';
@@ -22,7 +22,7 @@ import { point } from '../../common/utils';
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'jail.json'), 'utf8'));
 
 export function createJailMap(world: World): ServerMap {
-	const map = createServerMap('jail', MapType.Sewers, 4, 3, TileType.None, MapUsage.Public, world);
+	const map = createServerMap('jail', MapType.Sewers, 4, 3, mainMinimapMap(307, 36), TileType.None, MapUsage.Public, world);
 
 	map.spawnArea = rect(6, 21.5, 3, 0.5);
 	map.tilesLocked = true;

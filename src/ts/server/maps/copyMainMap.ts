@@ -8,7 +8,7 @@ import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
 	addSpawnPointIndicators, createDirectionSign, /*checkNotCollecting,*/ pickGift, checkLantern,
-	pickCandy, createDogBright, createLandmine, convertToKillable
+	pickCandy, createDogBright, createLandmine, convertToKillable, mainMinimapMap
 } from './utils/mapUtils';
 import {
 	house5,
@@ -912,7 +912,7 @@ function updateCopyMainMapSeason(world: World, map: ServerMap, season: Season, h
 }
 
 export function createCopyMainMap(world: World): ServerMap {
-	const map = createServerMap('secondmap', MapType.None, 25, 20, TileType.Grass, MapUsage.Public, world);
+	const map = createServerMap('secondmap', MapType.None, 25, 20, mainMinimapMap(114, 98), TileType.Grass, MapUsage.Public, world);
 
 	map.flags |= MapFlags.EdibleGrass | MapFlags.EnableMelee;
 

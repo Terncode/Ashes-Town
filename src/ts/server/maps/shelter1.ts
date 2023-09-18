@@ -3,7 +3,7 @@ import { pathTo } from '../paths';
 //import { sample } from 'lodash';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators } from './utils/mapUtils';
+import { addSpawnPointIndicators, mainMinimapMap } from './utils/mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { TileType, MapType, WallType } from '../../common/interfaces';
 import { rect } from '../../common/rect';
@@ -18,7 +18,7 @@ import { setFacingRight } from '../../common/entityUtils';
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'shelter1.json'), 'utf8'));
 
 export function createShelter1(world: World): ServerMap {
-	const map = createServerMap('shelter1', MapType.Stable, 3, 2, TileType.None, MapUsage.Public, world);
+	const map = createServerMap('shelter1', MapType.Stable, 3, 2, mainMinimapMap(268, 2), TileType.None, MapUsage.Public, world);
 
 	map.spawnArea = rect(7.09375, 5, 1, 1);
 	map.tilesLocked = true;

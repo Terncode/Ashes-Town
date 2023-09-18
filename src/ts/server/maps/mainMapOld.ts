@@ -8,7 +8,7 @@ import * as entities from '../../common/entities';
 import {
 	addSpawnPointIndicators, pickEntity,
 	pickCap, pickCapPurse, pickCapMedkit, createRadroach, removeSeasonalObjects,
-	cycleEntity, pickUpEntity, createAnimatedSkeleton, createLandmine, convertToKillable } from './utils/mapUtils';
+	cycleEntity, pickUpEntity, createAnimatedSkeleton, createLandmine, convertToKillable, mainMinimapMap } from './utils/mapUtils';
 import {
 	give, createWoodenFenceMaker, createBarberedFence, createParkFenceMaker, createStoneWallFenceMaker, createSign, createSignWithText,
 	createCoolDownGive
@@ -1470,7 +1470,7 @@ function updateMainMapSeason(world: World, map: ServerMap, season: Season, holid
 
 export function createMainMapOld(world: World): ServerMap {
 	const mapSize = 20;
-	const map = createServerMap('mainOld', MapType.None, mapSize, mapSize, TileType.Grass, MapUsage.Public, world);
+	const map = createServerMap('mainOld', MapType.None, mapSize, mapSize, mainMinimapMap(88, 144), TileType.Grass, MapUsage.Public, world);
 
 	map.flags |= MapFlags.EdibleGrass | MapFlags.EditableEntitiesFire | MapFlags.EnableMelee;
 	map.tileChangeRange = 20;

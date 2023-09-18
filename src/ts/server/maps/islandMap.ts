@@ -4,7 +4,7 @@ import { pathTo } from '../paths';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
 import {
-	addSpawnPointIndicators, generateTileIndicesAndCollidersAndWaterMap, removePonies, worldForTemplates, createRadroach, removeSeasonalObjects
+	addSpawnPointIndicators, generateTileIndicesAndCollidersAndWaterMap, removePonies, worldForTemplates, createRadroach, removeSeasonalObjects, mainMinimapMap
 } from './utils/mapUtils';
 import { serverMapInstanceFromTemplate, createServerMap, copyMapTiles, deserializeMap } from '../serverMap';
 import { TileType, MapType, MapFlags, Season, Holiday, ServerFlags } from '../../common/interfaces';
@@ -169,7 +169,7 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 
 	const map = (instanced && islandMapTemplate) ?
 		serverMapInstanceFromTemplate(islandMapTemplate) :
-		createServerMap('island', MapType.Island, 7, 7, TileType.Water, instanced ? MapUsage.Party : MapUsage.Public, world);
+		createServerMap('island', MapType.Island, 7, 7, mainMinimapMap(0, 95), TileType.Water, instanced ? MapUsage.Party : MapUsage.Public, world);
 
 	map.usage = instanced ? MapUsage.Party : MapUsage.Public;
 	map.spawnArea = rect(38.6875, 35.875, 1.5, 0.5);
