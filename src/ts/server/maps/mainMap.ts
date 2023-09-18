@@ -1464,13 +1464,13 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.utilitypoleLamp(239, 232));
 	add(entities.utilitypoleLamp(269, 232));
 	// !horizontal road
-	placeInRowRandom(127, 63.25, 2, 6, roadLanesH, add);
-	add(entities.roadLaneH1(145, 63.25));
-	placeInRowRandom(157, 63.25, 2, 6, roadLanesH, add);
-	placeInRowRandom(175, 63.25, 3, 6, roadLanesH, add);
-	placeInRowRandom(199, 63.25, 2, 6, roadLanesH, add);
-	placeInRowRandom(223, 63.25, 5, 6, roadLanesH, add);
-	placeInRowRandom(265, 63.25, 2, 6, roadLanesH, add);
+	placeInRowRandom(127, 63.5, 2, 6, roadLanesH, add);
+	add(entities.roadLaneH1(145, 63.5));
+	placeInRowRandom(157, 63.5, 2, 6, roadLanesH, add);
+	placeInRowRandom(175, 63.5, 3, 6, roadLanesH, add);
+	placeInRowRandom(199, 63.5, 2, 6, roadLanesH, add);
+	placeInRowRandom(223, 63.5, 5, 6, roadLanesH, add);
+	placeInRowRandom(265, 63.5, 2, 6, roadLanesH, add);
 	utilityPole(120, 60);
 	utilityPole(135, 60);
 	utilityPole(150, 60);
