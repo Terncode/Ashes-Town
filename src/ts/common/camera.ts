@@ -134,6 +134,7 @@ export function worldToScreen(camera: Camera, point: Point): Point {
 	};
 }
 
+
 // export function mapDepth(camera: Camera, y: number): number {
 // 	return (toScreenY(y) - camera.actualY) - camera.maxDepth;
 // }

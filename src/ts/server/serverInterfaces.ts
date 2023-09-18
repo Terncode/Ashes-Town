@@ -3,7 +3,7 @@ import { ClientExtensions } from 'ag-sockets';
 import {
 	Entity, ServerFlags, AccountSettings, NotificationFlags, Expression, Camera, SayData, Region, TileUpdate,
 	Rect, IMap, MapType, TileType, MapState, UpdateFlags, Action, EntityOrPonyOptions, EntityPlayerState, MapFlags,
-	HistoryActionResult, WallType, Point, Pony, Holiday, Season, CreateEntityMethod, RoleState, Trade, InventoryObject, PonyOptions, NPCOptions
+	HistoryActionResult, WallType, Point, Pony, Holiday, Season, CreateEntityMethod, RoleState, Trade, InventoryObject, PonyOptions, NPCOptions, MinimapDetails
 } from '../common/interfaces';
 import { IAccount, ICharacter, ID, UpdateAccount } from './db';
 import { AccountUpdate, CharacterState, GameServerSettings, OriginInfo, Suspicious } from '../common/adminInterfaces';
@@ -147,6 +147,7 @@ export type MapId = MapIdPublic | MapIdParty | MapIdTest | MapIdDev;
 
 export interface ServerMap extends IMap<ServerRegion> {
 	id: MapId;
+	minimap: MinimapDetails;
 	usage: MapUsage;
 	flags: MapFlags;
 	readonly world: World;

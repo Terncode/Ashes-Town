@@ -234,3 +234,19 @@ export function inMemoryStaticFiles(assetsPath: string, assetsUrl: string, maxAg
 		}
 	};
 }
+
+
+export function createMapFile(path: string) {
+	const maps = fs.readdirSync(path);
+	const imageLocations = new Map<string, Map<string, string>>();
+	for (const map of maps) {
+		const location = `${path}/${map}`;
+		const files = fs.readdirSync(location);
+		const locationMap = new Map<string, string>();
+		for (const mapImage of files) {
+			locationMap.set(mapImage, `${location}/${mapImage}`);
+		}
+		imageLocations.set(map, locationMap);
+	}
+	return imageLocations;
+}

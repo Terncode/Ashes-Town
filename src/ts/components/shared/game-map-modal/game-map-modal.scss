@@ -1,0 +1,17 @@
+@import '../../../../styles/partials/variables';
+
+
+.map-box {
+    position: fixed;
+    width: 90%;
+    height: 90%;
+    left: 5%;
+    top: 5%;
+    border-radius: 5px;
+	border: 1px solid #54bb2d;
+	box-shadow: 0px 0px 7px 3px rgba(59,112,41,1);
+}
+
+canvas {
+    border-radius: 5px;
+}

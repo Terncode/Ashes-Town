@@ -37,10 +37,15 @@ const defaultMapInfo: MapInfo = {
 	regionsY: 0,
 	defaultTile: TileType.None,
 	tileChangeRange: 0,
+	minimap: {
+		name: 'main',
+		regionsX: 0,
+		regionsY: 0,
+	}
 };
 
 export function createWorldMap(info = defaultMapInfo, state: MapState = { ...defaultMapState }): WorldMap {
-	const { type, flags, regionsX, regionsY, defaultTile, editableArea, tileChangeRange } = info;
+	const { type, flags, regionsX, regionsY, defaultTile, editableArea, tileChangeRange, minimap } = info;
 	const map: WorldMap = {
 		type,
 		flags,
@@ -69,6 +74,7 @@ export function createWorldMap(info = defaultMapInfo, state: MapState = { ...def
 		maxRegionY: 0,
 		tileChangeRange,
 		state,
+		minimap,
 		editableArea,
 	};
 

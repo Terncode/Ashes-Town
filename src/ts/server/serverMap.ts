@@ -1,7 +1,7 @@
 import { writeFileAsync, readFileAsync, writeFileSync } from 'fs';
 import { fromByteArray } from 'base64-js';
 import {
-	TileType, MapInfo, MapState, defaultMapState, Rect, MapType, ServerFlags, EntityFlags, MapFlags, EntityState, WallType, EntityOrPonyOptions, WorldMapFileData
+	TileType, MapInfo, MapState, defaultMapState, Rect, MapType, ServerFlags, EntityFlags, MapFlags, EntityState, WallType, EntityOrPonyOptions, WorldMapFileData, MinimapDetails
 } from '../common/interfaces';
 import { distanceSquaredXY, containsPoint, hasFlag, removeItem, bruteUniqueName, includes } from '../common/utils';
 import { POSITION_MAX } from '../common/movementUtils';
@@ -70,7 +70,7 @@ export interface MapSaveOptions {
 }
 
 export function createServerMap(
-	id: MapId, type: MapType, regionsX: number, regionsY: number, defaultTile = TileType.None, usage = MapUsage.Public, world: World,
+	id: MapId, type: MapType, regionsX: number, regionsY: number, minimap: MinimapDetails, defaultTile = TileType.None, usage = MapUsage.Public, world: World,
 	initRegions = true
 ): ServerMap {
 	const width = regionsX * REGION_SIZE;
@@ -87,6 +87,7 @@ export function createServerMap(
 
 	const serverMap: ServerMap = {
 		world,
+		minimap,
 		id, usage, type, flags: MapFlags.None, width, height, state, regions, regionsX, regionsY, defaultTile, spawnArea,
 		lockedTiles, spawns: new Map(), instance: undefined, lastUsed: Date.now(), controllers: [],
 		dontUpdateTilesAndColliders: false, tilesLocked: false,
@@ -107,10 +108,11 @@ export function createServerMap(
 
 export function serverMapInstanceFromTemplate(map: ServerMap): ServerMap {
 	const {
-		id, usage, type, flags, width, height, state, regionsX, regionsY, defaultTile, spawnArea, lockedTiles, world
+		id, usage, type, flags, width, height, state, regionsX, regionsY, defaultTile, spawnArea, lockedTiles, world, minimap
 	} = map;
 
 	return {
+		minimap,
 		id, usage, type, flags, width, height, state: { ...state }, world,
 		regions: map.regions.map(cloneServerRegion),
 		regionsX, regionsY, defaultTile, spawnArea,
@@ -141,6 +143,7 @@ export function getMapInfo(map: ServerMap): MapInfo {
 		defaultTile: map.defaultTile,
 		editableArea: map.editableArea,
 		tileChangeRange: map.tileChangeRange,
+		minimap: map.minimap,
 	};
 }
 

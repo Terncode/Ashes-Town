@@ -142,6 +142,12 @@ export const PATH_FINDER_NODES = 4;
 export const PATH_FINDER_NODES_STEP = 1 / PATH_FINDER_NODES;
 export const REGION_WIDTH = REGION_SIZE * tileWidth;
 export const REGION_HEIGHT = REGION_SIZE * tileHeight;
+
+export const MINIMAP_SCALE = 4;
+
+export const MINIMAP_CHUNK_WIDTH = REGION_WIDTH * MINIMAP_SCALE;
+export const MINIMAP_CHUNK_HEIGHT = REGION_HEIGHT * MINIMAP_SCALE;
+
 export const HEALTH_DAMAGE_COOLDOWN = SECOND * 12;
 export const HEALTH_HEAL_TIMER = SECOND * 4;
 export const HEALTH_HEAL_RANDOM = [/* min */2,/* max */ 4];

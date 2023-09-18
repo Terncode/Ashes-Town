@@ -1466,6 +1466,13 @@ export interface MapInfo {
 	defaultTile: TileType;
 	tileChangeRange: number;
 	editableArea?: Rect;
+	minimap: MinimapDetails;
+}
+export interface MinimapDetails {
+	name: string;
+	enforcePoint?: Point | undefined;
+	regionsX: number;
+	regionsY: number;
 }
 
 export interface WorldMap extends IMap<Region | undefined> {
@@ -1496,6 +1503,7 @@ export interface WorldMap extends IMap<Region | undefined> {
 	maxRegionY: number;
 	state: MapState;
 	tileChangeRange: number;
+	minimap: MinimapDetails;
 	editableArea?: Rect;
 }
 

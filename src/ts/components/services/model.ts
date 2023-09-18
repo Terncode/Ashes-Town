@@ -96,6 +96,8 @@ export function compareFriends(a: Friend, b: Friend) {
 	return a.online !== b.online ? (a.online ? -1 : 1) : a.accountName.localeCompare(b.accountName);
 }
 
+const mapCache = new Map<string, HTMLImageElement>();
+
 @Injectable({ providedIn: 'root' })
 export class Model {
 	loading = true;
@@ -391,6 +393,29 @@ export class Model {
 	getWorldMaps() {
 		return this.post<WorldMapFileData[]>('api1/world-maps', {}, true);
 	}
+	async getMapTile(type: string, x: number, y: number) {
+		const key = `${type}-${x}-${y}`;
+		const img = mapCache.get(key);
+		if (img) {
+			return img;
+		}
+		const { headers, params } = this.getRequestOptions();
+		const res = await fetch(`/api/game/map-tile/${version}/${type}/${x}-${y}.png?${params.toString()}`, {
+			headers, cache: 'force-cache'
+		});
+
+		const blob = await res.blob();
+		const url = URL.createObjectURL(blob);
+		const image = new Image();
+		return new Promise<HTMLImageElement>((resolve, reject) => {
+			image.addEventListener('load', () => {
+				mapCache.set(key, image);
+				resolve(image);
+			});
+			image.addEventListener('error', reject);
+			image.src = url;
+		});
+	}
 	getCacheMaps() {
 		return this.post<WorldMapFileData[]>('api1/world-editor-cache', {}, true);
 	}
@@ -571,11 +596,13 @@ export class Model {
 			data = { accountId, accountName, ...data };
 		}
 
-		const params = new HttpParams()
-			.set('t', (Date.now() % 0x10000).toString(16));
-		const headers = new HttpHeaders({ 'api-version': HASH, 'api-bid': this.storage.getItem('bid') || '-' });
-
-		return observableToPromise(this.http.post<T>(url, data, { params, headers }));
+		const { headers, params } = this.getRequestOptions();
+		return observableToPromise(this.http.post<T>(url, data, { params, headers: new HttpHeaders(headers) }));
+	}
+	getRequestOptions() {
+		const params = new HttpParams().set('t', (Date.now() % 0x10000).toString(16));
+		const headers = { 'api-version': HASH, 'api-bid': this.storage.getItem('bid') || '-' };
+		return { params, headers };
 	}
 
 }

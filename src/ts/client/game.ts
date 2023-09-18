@@ -212,6 +212,7 @@ export class PonyTownGame implements Game {
 	onJoined = new Subject<void>();
 	onLeft = new Subject<void>();
 	onFrame = new Subject<void>();
+	onMap = new Subject<void>();
 	onMoneyUpdate = new Subject<number>();
 	onInterface = new Subject<IntractableInterface | undefined>();
 	onMessage = new Subject<ChatMessage>();
@@ -544,6 +545,8 @@ export class PonyTownGame implements Game {
 			});
 			this.input.onReleased(UserInput.ZOOM_CYCLE, () => this.changeZoom());
 
+
+			this.input.onPressed(UserInput.OPEN_MAP, () => this.onMap.next());
 			this.input.onPressed(UserInput.OPEN_CHAT, () => this.onChat.next());
 			this.input.onPressed(UserInput.ESCAPE, () => this.escape());
 			this.input.onPressed(UserInput.TOGGLE_CHAT, () => this.onToggleOverrideChatLog.next(undefined));

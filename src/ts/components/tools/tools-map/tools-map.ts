@@ -88,7 +88,7 @@ export class ToolsMap implements OnInit {
 			const regionsY = map.height / REGION_SIZE;
 			const { type, defaultTile } = map;
 
-			this.map = createWorldMap({ type, flags: MapFlags.None, defaultTile, regionsX, regionsY, tileChangeRange: 0 });
+			this.map = createWorldMap({ type, flags: MapFlags.None, defaultTile, regionsX, regionsY, tileChangeRange: 0, minimap: {name: 'main', regionsX: 0, regionsY: 0}});
 			const tiles = deserializeTilesFromString(map.tiles!);
 
 			for (let y = 0, i = 0; y < regionsX; y++) {
@@ -133,7 +133,6 @@ export class ToolsMap implements OnInit {
 			const div = this.container.nativeElement;
 			div.scrollLeft -= xx;
 			div.scrollTop -= yy;
-			//console.log(div.scroll, div.scrollLeft,xx,yy);
 		}
 	}
 	private draw() {

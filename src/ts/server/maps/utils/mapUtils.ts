@@ -1,6 +1,6 @@
 import { ServerEntity, ServerMap, IClient, CreateEntityDescription, Controller } from '../../serverInterfaces';
 import { World } from '../../world';
-import { Rect, SignEntityOptions, MessageType, CreateEntityMethod, PonyOptions, Point, ServerFlags, Entity, MapFlags } from '../../../common/interfaces';
+import { Rect, SignEntityOptions, MessageType, CreateEntityMethod, PonyOptions, Point, ServerFlags, Entity, MapFlags, MinimapDetails } from '../../../common/interfaces';
 import { roundPosition } from '../../../common/positionUtils';
 import { /*getEntityType, */ AnimatedSkeletonAnimation, landmineAnimation, stableDoorAlarmAnimation, stableDoorAnimation } from '../../../common/entities';
 import { addEntityToRegion, getRegionTiles, removeEntityFromRegion } from '../../serverRegion';
@@ -10,7 +10,7 @@ import { generateRegionCollider, generateRegionWalkableMap, getRegionGlobal } fr
 import { PONY_TYPE, tileWidth, tileHeight, REGION_SIZE, MAX_HEALTH, MINUTE, SECOND } from '../../../common/constants';
 import { sayTo, saySystem } from '../../chat';
 import { setEntityName, updateEntityVelocity, setEntityAnimation, stopMoving } from '../../entityUtils';
-import { includes, hasFlag, distanceXY, pushUniq, removeItem, delay, sample, random, clamp } from '../../../common/utils';
+import { includes, hasFlag, distanceXY, pushUniq, removeItem, delay, sample, random, clamp, point } from '../../../common/utils';
 import { decreasesDrunk, holdItem, killPlayer, teleportTo } from '../../playerUtils';
 import { noop } from 'lodash';
 import { findEntities, } from '../../serverMap';
@@ -1274,3 +1274,16 @@ export function getOrCreateMapController<T = Controller>(controllers: Controller
 	}
 	return ctrl;
 }
+
+export function minimapDef(name: string, regionX: number, regionY: number) {
+	return (x?: number, y?: number): MinimapDetails => {
+		return {
+			name,
+			regionsX: regionX,
+			regionsY: regionY,
+			enforcePoint: x !== undefined && y !== undefined ? point(x, y) : undefined,
+		};
+	};
+}
+
+export const mainMinimapMap = minimapDef('main', 44, 36);

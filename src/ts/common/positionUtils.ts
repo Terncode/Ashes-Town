@@ -1,4 +1,4 @@
-import { tileWidth, tileHeight, tileElevation } from './constants';
+import { tileWidth, tileHeight, tileElevation, MINIMAP_SCALE } from './constants';
 import { Point, Rect } from './interfaces';
 
 export function toScreenX(x: number) {
@@ -23,6 +23,22 @@ export function toWorldY(y: number) {
 
 export function toWorldZ(z: number) {
 	return z / tileElevation;
+}
+
+// export function worldToMiniMapX(x: number) {
+// 	return screenToMiniMapX(toScreenX(x));
+// }
+
+// export function worldToMiniMapY(y: number) {
+// 	return screenToMiniMapY(toScreenY(y));
+// }
+
+export function worldToMiniMapX(x: number) {
+	return toScreenX(x) / MINIMAP_SCALE;
+}
+
+export function worldToMiniMapY(y: number) {
+	return toScreenY(y) / MINIMAP_SCALE;
 }
 
 export function pointToScreen({ x, y }: Point): Point {
