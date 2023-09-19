@@ -7,9 +7,11 @@ import { definedLocalization } from '../../../client/gameUtils';
 import { MINIMAP_SCALE, REGION_HEIGHT, REGION_WIDTH, SECOND, tileHeight, tileWidth } from '../../../common/constants';
 import { worldToMiniMapX, worldToMiniMapY } from '../../../common/positionUtils';
 import { createCanvas } from 'canvas';
-import { attachDebugMethod, clamp, point } from '../../../common/utils';
+import { attachDebugMethod, clamp, distance, point } from '../../../common/utils';
 import { Point } from '../../../common/interfaces';
 import { symGameMap } from '../../../common/symbols';
+import { faMinus, faPlus } from '../../../generated/fa-icons';
+import { disableImageSmoothing } from '../../../common/canvasUtils';
 //import { FixLengthArray } from '../../../common/utilClasses';
 
 @Component({
@@ -20,14 +22,18 @@ import { symGameMap } from '../../../common/symbols';
 export class gameMapModal implements OnInit, OnDestroy {
 	@ViewChild('ref', { static: true }) ref!: ElementRef<HTMLDivElement>;
 	@ViewChild('canvas', { static: true }) canvasEl!: ElementRef<HTMLCanvasElement>;
+	readonly iconPlus = faPlus;
+	readonly iconMinus = faMinus;
+	private _scale = 8;
 	readonly lang = lang;
-	private readonly imageMap = new Map<string, HTMLImageElement | null>();
+	private readonly imageMap = new Map<string, HTMLImageElement | null | HTMLCanvasElement>();
 	@Output() close = new EventEmitter();
 	@Output() notify = new EventEmitter();
 	private subscriptions: Subscription[] = [];
 	private loadingCanvas: HTMLCanvasElement;
 	private point = point(0, 0);
 	lastMouseDown?: Point;
+	private lastDistance?: number;
 	private disableWalker = () => true;
 	//private ghosting = new FixLengthArray<HTMLCanvasElement>(5);
 
@@ -43,11 +49,14 @@ export class gameMapModal implements OnInit, OnDestroy {
 		ctx.fillStyle = ctx.strokeStyle = '#54bb2d';
 		ctx.strokeRect(0, 0, this.loadingCanvas.width, this.loadingCanvas.height);
 		ctx.fillText('Loading', 10, 10);
+		ctx.fillStyle = ctx.strokeStyle = '#FFFFFF';
+		ctx.strokeRect(this.loadingCanvas.width, 0, this.loadingCanvas.width, this.loadingCanvas.height);
+		ctx.strokeRect(0, this.loadingCanvas.height, this.loadingCanvas.width, this.loadingCanvas.height);
 
 		this.subscriptions.push(this.game.onLeft.subscribe(() => this.close.emit()));
 		this.subscriptions.push(this.game.onFrame.subscribe(() => this.draw()));
-		this.point.x = (this.location.x * (tileWidth / 4)) - (window.innerWidth * 0.9) / 2;
-		this.point.y = (this.location.y * (tileHeight / 4) - (window.innerHeight * 0.9) / 2);
+		this.point.x = (((this.location.x * this.scale) * ((tileWidth / this.scale) / 4)) - ((window.innerWidth / this.scale) * 0.9) / 2);
+		this.point.y = (((this.location.y * this.scale) * ((tileHeight / this.scale) / 4)) - ((window.innerHeight / this.scale) * 0.9) / 2);
 		this.draw();
 		// not using timeout here causes some event ordering issues on mobile devices, and the modal stucks being open
 		// in case it still happens on some devices (unlikely), would make sense to increse the delay
@@ -74,12 +83,20 @@ export class gameMapModal implements OnInit, OnDestroy {
 		const canvas = this.canvas;
 		const width = canvas.width = rect.width - 2;
 		const height = canvas.height = rect.height - 2;
-		const xOff = this.point.x = clamp(this.point.x, 0, ((this.game[symGameMap].minimap.regionsX * REGION_WIDTH) / MINIMAP_SCALE) - width);
-		const yOff = this.point.y = clamp(this.point.y, 0, ((this.game[symGameMap].minimap.regionsY * REGION_HEIGHT) / MINIMAP_SCALE) - height);
+
+		const regionHeight = REGION_HEIGHT * this.scale;
+		const regionWidth = REGION_WIDTH * this.scale;
+		const minimapScale = MINIMAP_SCALE * this.scale;
+
+		const wMax = (((this.game[symGameMap].minimap.regionsX * regionWidth) / minimapScale) - (width / this.scale));
+		const hMax = (((this.game[symGameMap].minimap.regionsY * regionHeight) / minimapScale) - (height / this.scale));
+		const xOff = this.point.x = clamp(this.point.x, 0, wMax);
+		const yOff = this.point.y = clamp(this.point.y, 0, hMax);
 
 		const player = this.game.player;
 
 		const ctx = canvas.getContext('2d')!;
+		disableImageSmoothing(ctx);
 		if (!player) {
 			ctx.clearRect(0, 0, canvas.width, canvas.height);
 			return;
@@ -92,27 +109,27 @@ export class gameMapModal implements OnInit, OnDestroy {
 
 		const xOffC = xOff % REGION_WIDTH;
 		const yOffC = yOff % REGION_HEIGHT;
+		const xOffs = xOff * this.scale;
+		const yOffs = yOff * this.scale;
+		for (let y = 0; y < height + yOffs; y += regionHeight) {
+			for (let x = 0; x < width + xOffs; x += regionWidth) {
+				const xo = x + xOffs;
+				const yo = y + yOffs;
+				const cmx = this.getChunkX(xo / this.scale);
+				const cmy = this.getChunkY(yo / this.scale);
+				const xoc = (x - (xOffC * this.scale));
+				const yoc = (y - (yOffC * this.scale));
 
-		for (let y = 0; y < height + yOff; y += REGION_HEIGHT) {
-			for (let x = 0; x < width + xOff; x += REGION_WIDTH) {
-				const cmx = this.getChunkX(x + xOff);
-				const cmy = this.getChunkY(y + yOff);
 
 				const data = this.getChunk(cmx, cmy);
 				if (data) {
-					ctx.drawImage(data, x - xOffC, y - yOffC);
+					ctx.drawImage(data, xoc, yoc, regionWidth, regionHeight);
 				} else {
-					ctx.drawImage(this.loadingCanvas, x - xOffC, y - yOffC);
+					ctx.drawImage(this.loadingCanvas, xoc, yoc, regionWidth, regionHeight);
 				}
 			}
 		}
-
-		ctx.fillStyle = '#54bb2d';
-		ctx.fillRect(sx - xOff - 5, sy - yOff - 5, 10, 10);
-		ctx.fillStyle = '#000000';
-		ctx.fillRect(sx - xOff - 2, sy - yOff - 2, 4, 4);
-		ctx.fillStyle = '#FFFFFF';
-		ctx.strokeRect(sx - xOff - 6, sy - yOff - 6, 12, 12);
+		this.drawPoint(ctx, (sx - xOff) * this.scale, (sy - yOff) * this.scale);
 
 		// for (let i = 0; i < this.ghosting.length; i++) {
 		// 	ctx.drawImage(this.ghosting.at(i), 0, 0);
@@ -126,6 +143,15 @@ export class gameMapModal implements OnInit, OnDestroy {
 		// ctxFade.putImageData(imageData, 0, 0);
 		// this.ghosting.push(canvasFade);
 	};
+	private drawPoint(ctx: CanvasRenderingContext2D, x: number, y: number) {
+		ctx.fillStyle = '#54bb2d';
+		ctx.fillRect(x - 5, y - 5, 10, 10);
+		ctx.fillStyle = '#000000';
+		ctx.fillRect(x - 2, y - 2, 4, 4);
+		ctx.fillStyle = '#FFFFFF';
+		ctx.strokeRect(x - 6, y - 6, 12, 12);
+	}
+
 	touchDown(event: TouchEvent) {
 		event.preventDefault();
 		event.stopPropagation();
@@ -134,18 +160,56 @@ export class gameMapModal implements OnInit, OnDestroy {
 	@HostListener('window:touchmove', ['$event'])
 	touchMove(event: TouchEvent) {
 
+		if (event.touches[0] && event.touches[1]) {
+			const { x, y } = this.canvas.getBoundingClientRect();
+			const X0 = x - event.touches[0].clientX;
+			const Y0 = y - event.touches[0].clientY;
+			const X1 = x - event.touches[1].clientX;
+			const Y1 = y - event.touches[1].clientY;
+
+			const dist = distance(point(X0, Y0), point(X1, Y1));
+
+			const minX = Math.min(X0, X1);
+			const maxX = Math.max(X0, X1);
+
+			const minY = Math.min(Y0, Y1);
+			const maxY = Math.max(Y0, Y1);
+
+			const xx = minX + ((maxX - minX) / 2);
+			const yy = minY + ((maxY - minY) / 2);
+			if (typeof this.lastDistance === 'number') {
+				const currentScale = this.scale;
+				const zooming = dist > this.lastDistance;
+				const scale = dist / this.lastDistance / 16;
+				this.scale += (zooming ? scale : -scale);
+
+				const changed = this.scale / currentScale;
+				const c = Math.abs(changed - 1);
+				if (scale < 0) {
+					this.point.x += (xx / this.scale) * c;
+					this.point.y += (yy / this.scale) * c;
+				} else {
+					this.point.x -= (xx / this.scale) * c;
+					this.point.y -= (yy / this.scale) * c;
+				}
+			}
+			this.lastDistance = dist;
+		} else {
+			this.lastDistance = undefined;
+		}
+
 		if (this.lastMouseDown) {
-			this.point.x -= event.touches[0].clientX - this.lastMouseDown.x;
-			this.point.y -= event.touches[0].clientY - this.lastMouseDown.y;
+			this.point.x -= (event.touches[0].clientX - this.lastMouseDown.x) / this.scale;
+			this.point.y -= (event.touches[0].clientY - this.lastMouseDown.y) / this.scale;
 			this.lastMouseDown.x = event.touches[0].clientX;
 			this.lastMouseDown.y = event.touches[0].clientY;
 		}
 	}
 	getChunkX(x: number) {
-		return Math.floor(x / REGION_WIDTH) * REGION_WIDTH;
+		return Math.floor(Math.round(x) / REGION_WIDTH) * REGION_WIDTH;
 	}
 	getChunkY(y: number) {
-		return Math.floor(y / REGION_HEIGHT) * REGION_HEIGHT;
+		return Math.floor(Math.round(y) / REGION_HEIGHT) * REGION_HEIGHT;
 	}
 	getChunk(x: number, y: number) {
 		const key = `${x}-${y}`;
@@ -158,7 +222,17 @@ export class gameMapModal implements OnInit, OnDestroy {
 		}
 		this.imageMap.set(key, null);
 		this.game.model.getMapTile(this.game[symGameMap].minimap.name, x, y).then(img => {
-			this.imageMap.set(key, img);
+			const image = createCanvas(REGION_WIDTH, REGION_HEIGHT);
+			const ctx = image.getContext('2d')!;
+			ctx.drawImage(img, 0, 0);
+			ctx.fillStyle = ctx.strokeStyle = '#54bb2d';
+			ctx.strokeRect(0, 0, this.loadingCanvas.width, this.loadingCanvas.height);
+			ctx.fillText(`${x} ${y}`, 10, 10);
+			ctx.fillStyle = ctx.strokeStyle = '#FFFFFF';
+			ctx.strokeRect(image.width, 0, image.width, image.height);
+			ctx.strokeRect(0, image.height, image.width, image.height);
+
+			this.imageMap.set(key, image);
 		}).catch(() => {
 			setTimeout(() => {
 				this.imageMap.delete(key);
@@ -188,9 +262,52 @@ export class gameMapModal implements OnInit, OnDestroy {
 			const yy = mouseEvent.pageY - y;
 			this.lastMouseDown.x = mouseEvent.pageX;
 			this.lastMouseDown.y = mouseEvent.pageY;
-			this.point.x -= xx;
-			this.point.y -= yy;
+			this.point.x -= (xx / this.scale);
+			this.point.y -= (yy / this.scale);
 		}
+	}
+	scroll(event: WheelEvent) {
+		const { x, y } = this.canvas.getBoundingClientRect();
+		const currentScale = this.scale;
+		const s = event.deltaY / 512;
+		const xx = (event.pageX - x);
+		const yy = (event.pageY - y);
+		this.scale -= s;
+		const changed = this.scale / currentScale;
+		const c = Math.abs(changed - 1);
+		if (s < 0) {
+			this.point.x += (xx / this.scale) * c;
+			this.point.y += (yy / this.scale) * c;
+		} else {
+			this.point.x -= (xx / this.scale) * c;
+			this.point.y -= (yy / this.scale) * c;
+		}
+	}
+	set scale(value: number) {
+		this._scale = clamp(value, 0.5, 16);
+	}
+	get scale() {
+		return this._scale;
+	}
+	zoomIn() {
+		const currentScale = this.scale;
+		this.scale += 0.1;
+		const { width, height } = this.canvas.getBoundingClientRect();
+
+		const changed = this.scale / currentScale;
+		const c = Math.abs(changed - 1);
+		this.point.x += (width / 2 / this.scale) * c;
+		this.point.y += (height / 2 / this.scale) * c;
+	}
+	zoomOut() {
+		const currentScale = this.scale;
+		this.scale -= 0.1;
+		const { width, height } = this.canvas.getBoundingClientRect();
+
+		const changed = this.scale / currentScale;
+		const c = Math.abs(changed - 1);
+		this.point.x -= (width / 2 / this.scale) * c;
+		this.point.y -= (height / 2 / this.scale) * c;
 	}
 }
 

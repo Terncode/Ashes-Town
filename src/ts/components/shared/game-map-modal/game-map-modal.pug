@@ -1,4 +1,11 @@
 .map-box.crt(#ref)
+	.overlay
+		div
+			button.btn.btn-primary((click)="zoomIn()")
+				fa-icon([icon]="iconPlus")
+			button.btn.btn-primary((click)="zoomOut()")
+				fa-icon([icon]="iconMinus")
 	canvas(#canvas [style.cursor]="lastMouseDown ? 'grab' : ''" 
 	(mousemove)="moveMouse($event)" (mousedown)="mouseDown($event)"
-	(touchstart)="touchDown($event)")
+	(touchstart)="touchDown($event)" (wheel)="scroll($event)"
+	)
