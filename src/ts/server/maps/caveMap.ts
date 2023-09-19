@@ -14,7 +14,7 @@ import { /*createBoxOfLanterns, */ createCoolDownGive } from '../controllerUtils
 import { hasFlag, point, random } from '../../common/utils';
 import { setEntityAnimation, setEntityName } from '../entityUtils';
 import { ParticleRadiationAnimation, RadroachAnimation } from '../../common/entities';
-import { caveElevator, placeInColumn } from '../mapBuildings';
+import { caveElevator, placeInColumn, placeInRow } from '../mapBuildings';
 import { SECOND, MINUTE } from '../../common/constants';
 import { spawnGhoul } from '../serverUtils';
 import { lDeathOutOfBounds } from '../localization/langMisc';
@@ -206,79 +206,27 @@ export function createCaveMap(world: World): ServerMap {
 		cracksS(x, y);
 	}
 
-	function caveN(x: number, y: number) {
+	function caveHorizontal(x: number, y: number) {
 		add(entities.caveTopN(x + 0.5, y));
 	}
 
-	function caveNE(x: number, y: number) {
-		add(entities.caveTopNE(x + 0.5, y));
-	}
-
-	function caveNW(x: number, y: number) {
+	function caveNW(x: number, y: number, cornerTop?: boolean, cornerBottom?: boolean) {
 		add(entities.caveTopNW(x + 0.5, y));
-	}
-
-	function caveRightWithTrimNoEdge(x: number, y: number, h: number) {
-		caveRight(x, y, h);
-		caveTrimRight(x + 1, y, h, false);
-	}
-
-	function caveLeftWithTrimNoEdge(x: number, y: number, h: number) {
-		caveLeft(x, y, h);
-		caveTrimLeft(x, y, h, false);
-	}
-
-	function caveRightWithTrim(x: number, y: number, h: number) {
-		caveRight(x, y - 3, h - 3);
-		caveTrimRight(x + 1, y, h);
-	}
-
-	function caveLeftWithTrim(x: number, y: number, h: number) {
-		caveLeft(x, y - 3, h - 3);
-		caveTrimLeft(x, y, h);
-	}
-
-	function caveLeft(x: number, y: number, h: number) {
-		for (let i = 0; i < h; i++) {
-			add(entities.caveTopW(x + 0.5, y - i));
+		if (cornerTop) {
+			add(entities.caveTopCorner4(x + 1, y));
+		}
+		if (cornerBottom) {
+			add(entities.caveTopCorner4(x, y + 1));
 		}
 	}
 
-	function caveRight(x: number, y: number, h: number) {
-		for (let i = 0; i < h; i++) {
-			add(entities.caveTopE(x + 0.5, y - i));
+	function caveNE(x: number, y: number, cornerTop?: boolean, cornerBottom?: boolean) {
+		add(entities.caveTopNE(x + 0.5, y));
+		if (cornerTop) {
+			add(entities.caveTopCorner3(x - 1, y));
 		}
-	}
-
-	function caveTrimLeft(x: number, y: number, h: number, botTrim = true) {
-		if (botTrim) {
-			add(entities.caveSideLeft3(x - 0.5, y));
-		} else {
-			add(entities.caveSideLeft2(x - 0.5, y));
-		}
-
-		for (let i = 0; i < (h - 2); i++) {
-			add(entities.caveSideLeft2(x - 0.5, y - 1 - i));
-		}
-
-		if (h > 1) {
-			add(entities.caveSideLeft1(x - 0.5, y - h + 1));
-		}
-	}
-
-	function caveTrimRight(x: number, y: number, h: number, botTrim = true) {
-		if (botTrim) {
-			add(entities.caveSideRight3(x + 0.5, y));
-		} else {
-			add(entities.caveSideRight2(x + 0.5, y));
-		}
-
-		for (let i = 0; i < (h - 2); i++) {
-			add(entities.caveSideRight2(x + 0.5, y - 1 - i));
-		}
-
-		if (h > 1) {
-			add(entities.caveSideRight1(x + 0.5, y - h + 1));
+		if (cornerBottom) {
+			add(entities.caveTopCorner3(x, y + 1));
 		}
 	}
 
@@ -304,6 +252,79 @@ export function createCaveMap(world: World): ServerMap {
 		}
 	}
 
+	function caveLeft(x: number, y: number, h:number, outside: boolean) {
+		if (outside) {
+			add(entities.caveSideLeft1(x - 0.5, y - h - 2));
+			if (h > 0) {
+				for (let i = 0; i < (h - 1); i++) {
+					add(entities.caveSideLeft2(x - 0.5, y - i - 3));
+				}
+				add(entities.caveSideLeft2(x - 0.5, y - 2 ));
+			}
+			add(entities.caveSideLeft2(x - 0.5, y - 1));
+			add(entities.caveSideLeft3(x - 0.5, y));
+
+			for (let i = 0; i < h; i++) {
+				add(entities.caveTopTrimMidLeft(x + 0.5, y - i - 3));
+			}
+		} else {
+			add(entities.caveSideLeft1(x + 0.5, y - h - 2));
+			if (h > 0) {
+				for (let i = 0; i < (h - 1); i++) {
+					add(entities.caveSideLeft2(x + 0.5, y - i - 3	));
+				}
+				add(entities.caveSideLeft2(x + 0.5, y - 2 ));
+			}
+			add(entities.caveSideLeft2(x + 0.5, y - 1));
+			add(entities.caveSideLeft2(x + 0.5, y));
+
+
+			for (let i = 0; i < h; i++) {
+				add(entities.caveTopTrimMidLeft(x + 1.5, y - 3 - i));
+			}
+			add(entities.caveTopTrimMidLeft(x + 1.5, y - 2));
+			add(entities.caveTopTrimMidLeft(x + 1.5, y - 1));
+			add(entities.caveTopTrimMidLeft(x + 1.5, y));
+		}
+	}
+	function caveRight(x: number, y: number, h:number, outside: boolean) {
+		if (outside) {
+			add(entities.caveSideRight1(x - 0.5, y - h - 2));
+			if (h > 0) {
+				for (let i = 0; i < (h - 1); i++) {
+					add(entities.caveSideRight2(x - 0.5, y - i - 3));
+				}
+				add(entities.caveSideRight2(x - 0.5, y - 2));
+			}
+			add(entities.caveSideRight2(x - 0.5, y - 1));
+			add(entities.caveSideRight3(x - 0.5, y));
+
+
+			for (let i = 0; i < h; i++) {
+				add(entities.caveTopTrimMidRight(x - 1.5, y - i - 3));
+			}
+		} else {
+			add(entities.caveSideRight1(x - 0.5, y - h - 2));
+			if (h > 0) {
+				for (let i = 0; i < (h - 1); i++) {
+					add(entities.caveSideRight2(x - 0.5, y - i - 3));
+				}
+				add(entities.caveSideRight2(x - 0.5, y - 2 ));
+			}
+			add(entities.caveSideRight2(x - 0.5, y - 1));
+			add(entities.caveSideRight2(x - 0.5, y));
+
+			if (h > 0) {
+				for (let i = 0; i < h; i++) {
+					add(entities.caveTopTrimMidRight(x - 1.5, y - 3 - i));
+				}
+			}
+			add(entities.caveTopTrimMidRight(x - 1.5, y - 2));
+			add(entities.caveTopTrimMidRight(x - 1.5, y - 1));
+			add(entities.caveTopTrimMidRight(x - 1.5, y));
+		}
+	}
+
 	//neon
 	add(entities.neonStableH(11.25, 4));
 
@@ -311,173 +332,139 @@ export function createCaveMap(world: World): ServerMap {
 	//caveS1(6, 1);
 	//caveRightWithTrim(5, 3, 4);
 	caveSESection(6, 7, 2);
-	caveRightWithTrimNoEdge(5, 10, 5);
-	caveRightWithTrimNoEdge(7, 2, 2);
 	caveSE(8, 4);
 
-	caveLeftWithTrimNoEdge(16, 10, 9);
-	caveRightWithTrim(7, 6, 4);
+
 	caveSW(15, 4);
 	//caveNE(4, 9);
 	//caveNE(5, 10);
-	caveNE(6, 11);
-	caveN(7, 12);
-	caveNE(8, 12);
-	caveNE(9, 13);
-	caveRightWithTrim(9, 19, 6);
+	caveNE(6, 11, true, true);
+	caveHorizontal(7, 12);
+	caveNE(8, 12, false, true);
+	caveNE(9, 13, false, false);
 	caveSE(9, 19);
 	caveSSection(7, 19, 2);
 	caveSE(6, 20);
-	caveRightWithTrim(5, 22, 4);
 	caveSESection(4, 23, 2);
-	caveRightWithTrimNoEdge(3, 27, 6);
-	caveNE(4, 28);
-	caveRightWithTrimNoEdge(4, 31, 3);
-	caveNE(5, 32);
-	caveN(6, 33);
-	caveNW(7, 32);
-	caveN(8, 32);
-	caveN(9, 32);
-	caveN(10, 32);
-	caveNW(11, 31);
-	caveNW(12, 30);
-	caveLeftWithTrimNoEdge(13, 29, 2);
-	caveNW(13, 27);
-	caveNW(14, 26);
-	caveLeftWithTrimNoEdge(15, 25, 1);
-	caveNW(15, 24);
-	caveN(16, 24);
-	caveN(17, 24);
-	caveNE(18, 24);
-	caveNE(19, 25);
-	caveN(20, 26);
-	caveNE(21, 26);
-	caveN(22, 27);
-	caveNE(23, 27);
-	caveNE(24, 28);
-	caveNE(25, 29);
-	caveNE(26, 30);
-	caveRightWithTrimNoEdge(26, 31, 1);
-	caveNE(27, 32);
-	caveNE(28, 33);
-	caveRightWithTrim(28, 38, 5);
+	caveNE(4, 28, true, false);
+	caveNE(5, 32, true, true);
+	caveHorizontal(6, 33);
+	caveNW(7, 32, false, true);
+	caveHorizontal(8, 32);
+	caveHorizontal(9, 32);
+	caveHorizontal(10, 32);
+	caveNW(11, 31, true, true);
+	caveNW(12, 30, true, false);
+	caveNW(13, 27, false, false);
+	caveNW(14, 26, true, true);
+	caveNW(15, 24, false, false);
+	caveHorizontal(16, 24);
+	caveHorizontal(17, 24);
+	caveNE(18, 24, false, true);
+	caveNE(19, 25, false, true);
+	caveHorizontal(20, 26);
+	caveNE(21, 26, false, true);
+	caveHorizontal(22, 27);
+	caveNE(23, 27, false, true);
+	caveNE(24, 28, false, true);
+	caveNE(25, 29, false, true);
+	caveNE(26, 30, false, false);
+	caveNE(27, 32, true, true);
+	caveNE(28, 33, false, false);
 	caveSE(28, 38);
 	caveS1(27, 38);
 	caveSW(26, 38);
-	caveLeftWithTrim(26, 38, 4);
 	caveSW(25, 36);
 	caveSSection(23, 35, 2);
 	caveSE(22, 36);
-	caveRightWithTrimNoEdge(21, 37, 3);
-	caveNE(22, 38);
-	caveRightWithTrim(22, 41, 3);
+	caveNE(22, 38, false, false);
+	add(entities.caveTopCorner3B(21, 38));
 	caveSE(22, 41);
 	caveSW(21, 41);
-	caveLeftWithTrim(21, 41, 4);
 	caveSWSection(18, 37, 3);
 	caveS1(17, 36);
 	caveSE(16, 37);
-	caveRightWithTrim(15, 39, 4);
 	caveS1(15, 38);
 	caveSWSection(13, 37, 2);
 	caveS1(12, 36);
 	caveSESection(10, 38, 2);
-	caveRightWithTrimNoEdge(9, 39, 3);
-	caveNE(10, 40);
-	caveRightWithTrim(10, 44, 4);
+	caveNE(10, 40, true, false);
 	caveSE(10, 44);
 	caveSSection(5, 44, 2);
 	caveSE(7, 44);
 	caveSW(8, 44);
 	caveS1(9, 44);
 	caveSE(4, 45);
-	caveRightWithTrimNoEdge(3, 46, 3);
-	caveNE(4, 47);
-	caveN(5, 48);
-	caveN(6, 48);
-	caveN(7, 48);
-	caveN(8, 48);
-	caveN(9, 48);
-	caveN(10, 48);
-	caveNE(11, 48);
-	caveN(12, 49);
-	caveNE(13, 49);
-	caveRightWithTrimNoEdge(13, 50, 1);
-	caveNE(14, 51);
-	caveN(15, 52);
-	caveNW(16, 51);
-	caveN(17, 51);
-	caveNW(18, 50);
-	caveNW(19, 49);
-	caveNW(20, 48);
-	caveLeftWithTrimNoEdge(21, 47, 2);
-	caveNW(21, 45);
-	caveN(22, 45);
-	caveNE(23, 45);
-	caveRightWithTrimNoEdge(23, 47, 2);
-	caveNE(24, 48);
-	caveRightWithTrimNoEdge(24, 49, 1);
-	caveNE(25, 50);
-	caveNE(26, 51);
-	caveN(27, 52);
-	caveN(28, 52);
+	caveNE(4, 47, true, true);
+	caveHorizontal(5, 48);
+	caveHorizontal(6, 48);
+	caveHorizontal(7, 48);
+	caveHorizontal(8, 48);
+	caveHorizontal(9, 48);
+	caveHorizontal(10, 48);
+	caveNE(11, 48, false, true);
+	caveHorizontal(12, 49);
+	caveNE(13, 49, false, false);
+	caveNE(14, 51, true, true);
+	caveHorizontal(15, 52);
+	caveNW(16, 51, false, true);
+	caveHorizontal(17, 51);
+	caveNW(18, 50, false, true);
+	caveNW(19, 49, false, true);
+	caveNW(20, 48, true, true);
+	caveNW(21, 45, false, false);
+	caveHorizontal(22, 45);
+	caveNE(23, 45, false, false);
+	caveNE(24, 48, true, false);
+	caveNE(25, 50, true, true);
+	caveNE(26, 51, false, true);
+	caveHorizontal(27, 52);
+	caveHorizontal(28, 52);
 	// entrance to caves
-	caveNW(29, 51);
-	caveNW(30, 50);
-	caveN(31, 50);
-	caveN(32, 50);
-	caveNW(33, 49);
-	caveLeftWithTrimNoEdge(34, 48, 1);
-	caveNW(34, 47);
-	caveLeftWithTrimNoEdge(35, 46, 3);
-	caveNW(35, 43);
-	caveN(36, 43);
-	caveN(37, 43);
-	caveNW(38, 42);
-	caveN(39, 42);
-	caveN(40, 42);
-	caveN(41, 42);
-	caveN(42, 42);
-	caveNE(43, 42);
-	caveN(44, 43);
-	caveNE(45, 43);
-	caveN(46, 44);
-	caveNW(47, 43);
-	caveN(48, 43);
-	caveNW(49, 42);
-	caveN(50, 42);
-	caveNW(51, 41);
-	caveNW(52, 40);
-	caveLeftWithTrimNoEdge(53, 39, 1);
-	caveNW(53, 38);
-	caveLeftWithTrimNoEdge(54, 37, 4);
+	caveNW(29, 51, true, true);
+	caveNW(30, 50, false, false);
+	caveHorizontal(31, 50);
+	caveHorizontal(32, 50);
+	caveNW(33, 49, true, true);
+	caveNW(34, 47, true, false);
+	caveNW(35, 43, false, false);
+	caveHorizontal(36, 43);
+	caveHorizontal(37, 43);
+	caveNW(38, 42, false, true);
+	caveHorizontal(39, 42);
+	caveHorizontal(40, 42);
+	caveHorizontal(41, 42);
+	caveHorizontal(42, 42);
+	caveNE(43, 42, false, true);
+	caveHorizontal(44, 43);
+	caveNE(45, 43, false, true);
+	caveHorizontal(46, 44);
+	caveNW(47, 43, false, true);
+	caveHorizontal(48, 43);
+	caveNW(49, 42, false, true);
+	caveHorizontal(50, 42);
+	caveNW(51, 41, false, true);
+	caveNW(52, 40, true, true);
+	caveNW(53, 38, true, false);
 	caveSW(53, 35);
-	caveLeftWithTrim(53, 35, 4);
 	caveSW(52, 33);
-	caveLeftWithTrim(52, 33, 5);
 	caveSWSection(50, 29, 2);
 	caveS1(49, 28);
 	caveSW(48, 28);
 	caveS1(47, 27);
 	caveSESection(45, 29, 2);
 	caveS1(44, 29);
-	caveRightWithTrim(43, 31, 4);
 	caveSESection(42, 32, 2);
-	caveRightWithTrim(41, 35, 5);
 	caveSE(41, 35);
-	caveRightWithTrim(40, 37, 4);
 	caveSE(40, 37);
 	caveSSection(37, 37, 3);
 	caveSE(36, 38);
 	caveSSection(33, 38, 3);
 	caveSW(32, 38);
-	caveLeftWithTrim(32, 38, 4);
 	// small crypt
 
 	// large crypt
-	caveLeftWithTrim(13, 18, 4);
 	caveSW(13, 18);
-	caveLeftWithTrim(14, 20, 4);
 	caveSW(14, 20);
 	caveSESection(15, 20, 2);
 	caveS1(17, 18);
@@ -486,15 +473,10 @@ export function createCaveMap(world: World): ServerMap {
 	caveSW(20, 20);
 	caveSSection(21, 20, 2);
 	caveSESection(23, 20, 3);
-	caveRightWithTrim(25, 18, 4);
 	caveSE(26, 16);
-	caveRightWithTrim(26, 16, 4);
-	caveNE(26, 12);
-	caveRightWithTrimNoEdge(25, 11, 2);
-	caveNE(25, 9);
-	caveRightWithTrimNoEdge(24, 8, 4);
+	caveNE(26, 12, true, false);
+	caveNE(25, 9, true, false);
 	caveSE(25, 6);
-	caveRightWithTrim(25, 6, 4);
 	caveSESection(26, 4, 2);
 	caveS1(28, 2);
 	caveSE(29, 2);
@@ -502,9 +484,7 @@ export function createCaveMap(world: World): ServerMap {
 	caveSW(34, 2);
 	caveS1(35, 2);
 	caveSW(36, 3);
-	caveLeftWithTrim(37, 5, 4);
 	caveSW(37, 5);
-	caveLeftWithTrim(38, 7, 4);
 	caveSWSection(38, 7, 3);
 	caveS1(41, 9);
 	caveSESection(42, 9, 2);
@@ -516,49 +496,82 @@ export function createCaveMap(world: World): ServerMap {
 	caveSW(50, 8);
 	caveS1(51, 8);
 	caveSW(52, 9);
-	caveLeftWithTrim(53, 11, 4);
 	caveSW(53, 11);
-	caveLeftWithTrimNoEdge(54, 15, 6);
-	caveNW(53, 16);
-	caveLeftWithTrimNoEdge(53, 18, 2);
-	caveNW(52, 19);
-	caveNW(51, 20);
-	caveNW(50, 21);
-	caveN(49, 22);
-	caveNW(48, 22);
-	caveN(47, 23);
-	caveNE(46, 22);
-	caveN(45, 22);
-	caveNE(44, 21);
-	caveNE(43, 20);
-	caveRightWithTrimNoEdge(42, 19, 1);
-	caveNE(42, 18);
-	caveN(41, 18);
-	caveN(40, 18);
-	caveNE(39, 17);
-	caveRightWithTrimNoEdge(38, 16, 1);
-	caveNE(38, 15);
-	caveN(37, 15);
-	caveNE(36, 14);
-	caveN(35, 14);
-	caveNW(34, 14);
-	caveNW(33, 15);
-	caveN(32, 16);
-	caveNW(31, 16);
-	caveN(30, 17);
-	caveNW(29, 17);
-	caveLeftWithTrimNoEdge(29, 18, 1);
-	caveNW(28, 19);
-	caveLeftWithTrim(28, 23, 4);
+	caveNW(53, 16, true, false);
+	caveNW(52, 19, true, true);
+	caveNW(51, 20, false, true);
+	caveNW(50, 21, false, true);
+	caveHorizontal(49, 22);
+	caveNW(48, 22, false, true);
+	caveHorizontal(47, 23);
+	caveNE(46, 22, false, true);
+	caveHorizontal(45, 22);
+	caveNE(44, 21, false, true);
+	caveNE(43, 20, true, true);
+	caveNE(42, 18, false, false);
+	caveHorizontal(41, 18);
+	caveHorizontal(40, 18);
+	caveNE(39, 17, true, true);
+	caveNE(38, 15, false, false);
+	caveHorizontal(37, 15);
+	caveNE(36, 14, false, true);
+	caveHorizontal(35, 14);
+	caveNW(34, 14, false, false);
+	caveNW(33, 15, false, true);
+	caveHorizontal(32, 16);
+	caveNW(31, 16, false, true);
+	caveHorizontal(30, 17);
+	caveNW(29, 17, false, false);
+	caveNW(28, 19, true, false);
 	///qqqqq
 	caveSW(28, 23);
-
-	caveLeftWithTrim(30, 31, 4);
-
 	caveSW(31, 32);
-	caveLeftWithTrimNoEdge(32, 34, 4);
-
 	caveS1(29, 23);
+
+
+	caveRight(9, 6, 1, true);
+	caveRight(11, 19, 3, true);
+	caveRight(7, 22, 1, true);
+	caveRight(30, 38, 2, true);
+	caveRight(24, 41, 0, true);
+	caveRight(17, 39, 1, true);
+	caveRight(12, 44, 1, true);
+	caveRight(45, 31, 1, true);
+	caveRight(43, 35, 2, true);
+	caveRight(42, 37, 1, true);
+	caveRight(27, 6, 1, true);
+	caveRight(28, 16, 1, true);
+	caveRight(27, 18, 1, true);
+
+	caveLeft(16, 10, 5, true);
+	caveLeft(26, 38, 1, true);
+	caveLeft(21, 41, 1, true);
+	caveLeft(53, 35, 1, true);
+	caveLeft(52, 33, 2, true);
+	caveLeft(32, 38, 5, true);
+	caveLeft(30, 31, 1, true);
+	caveLeft(28, 23, 1, true);
+	caveLeft(53, 11, 1, true);
+	caveLeft(37, 5, 1, true);
+	caveLeft(38, 7, 1, true);
+	caveLeft(14, 20, 1, true);
+	caveLeft(13, 18, 1, true);
+
+	caveRight(7, 10, 2, false);
+	caveRight(5, 27, 3, false);
+	caveRight(6, 31, 0, false);
+	caveRight(23, 37, 0, false);
+	caveRight(11, 39, 0, false);
+	caveRight(5, 46, 0, false);
+	caveRight(26, 8, 1, false);
+
+	caveLeft(34, 46, 0, false);
+	caveLeft(53, 37, 1, false);
+	caveLeft(53, 15, 3, false);
+
+	add(entities.caveTopTrimMidLeft(16.5, 8));
+	add(entities.caveTopTrimMidLeft(16.5, 9));
+	add(entities.caveTopTrimMidLeft(16.5, 10));
 
 	add(entities.mineRailsVEnd(30.09375, 33.959));
 	add(entities.mineRailsVEnd(30.875, 33.959));
@@ -694,72 +707,44 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.waterLightSmall(40.15625, 12.458333333333334));
 	add(entities.waterLight(48.75, 11.916666666666666));
 
-
-	// small crypt
-
-	add(entities.caveFill(3, 9));
-	add(entities.caveFill(4, 10));
-	add(entities.caveFill(5, 11));
-	add(entities.caveFill(6, 12));
-	add(entities.caveFill(8, 13));
-	add(entities.caveFill(3, 28));
-	add(entities.caveFill(4, 32));
-	add(entities.caveFill(5, 33));
-	add(entities.caveFill(7, 33));
-	add(entities.caveFill(11, 32));
-	add(entities.caveFill(12, 31));
-	add(entities.caveFill(13, 30));
-	add(entities.caveFill(14, 27));
-	add(entities.caveFill(15, 26));
-	add(entities.caveFill(18, 25));
-	add(entities.caveFill(19, 26));
-	add(entities.caveFill(23, 28));
-	add(entities.caveFill(24, 29));
-	add(entities.caveFill(25, 30));
-	add(entities.caveFill(26, 32));
-	add(entities.caveFill(27, 33));
-	add(entities.caveFill(9, 40));
-	add(entities.caveFill(11, 49));
-	add(entities.caveFill(13, 51));
-	add(entities.caveFill(14, 52));
-	add(entities.caveFill(16, 52));
-	add(entities.caveFill(18, 51));
-	add(entities.caveFill(19, 50));
-	add(entities.caveFill(20, 49));
-	add(entities.caveFill(21, 48));
-	add(entities.caveFill(23, 48));
-	add(entities.caveFill(24, 50));
-	add(entities.caveFill(30, 51));
-	add(entities.caveFill(33, 50));
-	add(entities.caveFill(34, 49));
-	add(entities.caveFill(35, 47));
-	add(entities.caveFill(38, 43));
-	add(entities.caveFill(43, 43));
-	add(entities.caveFill(45, 44));
-	add(entities.caveFill(47, 44));
-	add(entities.caveFill(49, 43));
-	add(entities.caveFill(51, 42));
-	add(entities.caveFill(52, 41));
-	add(entities.caveFill(53, 40));
-	add(entities.caveFill(54, 38));
-	add(entities.caveFill(33, 34));
-	add(entities.caveFill(31, 17));
-	add(entities.caveFill(33, 16));
-	add(entities.caveFill(36, 15));
-	add(entities.caveFill(38, 17));
-	add(entities.caveFill(39, 18));
-	add(entities.caveFill(43, 21));
-	add(entities.caveFill(44, 22));
-	add(entities.caveFill(46, 23));
-	add(entities.caveFill(48, 23));
-	add(entities.caveFill(50, 22));
-	add(entities.caveFill(51, 21));
-	add(entities.caveFill(52, 20));
-	add(entities.caveFill(53, 19));
-	add(entities.caveFill(54, 16));
-	add(entities.caveFill(24, 9));
-	add(entities.caveFill(25, 12));
-	add(entities.caveFill(21, 27));
+	add(entities.caveSideLeft2(12.5, 29));
+	add(entities.caveSideLeft1(12.5, 28));
+	add(entities.caveSideLeft1(14.5, 25));
+	add(entities.caveSideRight1(27.5, 31));
+	add(entities.caveSideRight1(14.5, 50));
+	add(entities.caveSideRight1(24.5, 46));
+	add(entities.caveSideRight1(25.5, 49));
+	add(entities.caveSideLeft1(20.5, 46));
+	add(entities.caveSideLeft2(20.5, 47));
+	add(entities.caveSideRight2(24.5, 47));
+	add(entities.caveSideLeft1(33.5, 48));
+	add(entities.caveSideLeft1(52.5, 39));
+	add(entities.caveSideLeft1(28.5, 18));
+	add(entities.caveSideLeft1(52.5, 17));
+	add(entities.caveSideRight1(43.5, 19));
+	add(entities.caveSideRight1(39.5, 16));
+	add(entities.caveSideLeft2(52.5, 18));
+	add(entities.caveSideRight1(26.5, 10));
+	add(entities.caveSideRight2(26.5, 11));
+	add(entities.caveTopTrimMidRight(25.5, 10));
+	add(entities.caveTopTrimMidRight(25.5, 11));
+	add(entities.caveTopTrimMidLeft(53.5, 18));
+	add(entities.caveTopTrimMidRight(38.5, 16));
+	add(entities.caveTopTrimMidRight(42.5, 19));
+	add(entities.caveTopTrimMidLeft(53.5, 17));
+	add(entities.caveTopTrimMidLeft(29.5, 18));
+	add(entities.caveTopTrimMidLeft(53.5, 39));
+	add(entities.caveTopTrimMidLeft(34.5, 48));
+	add(entities.caveTopTrimMidLeft(21.5, 47));
+	add(entities.caveTopTrimMidLeft(21.5, 46));
+	add(entities.caveTopTrimMidRight(23.5, 46));
+	add(entities.caveTopTrimMidRight(23.5, 47));
+	add(entities.caveTopTrimMidRight(24.5, 49));
+	add(entities.caveTopTrimMidRight(13.5, 50));
+	add(entities.caveTopTrimMidRight(26.5, 31));
+	add(entities.caveTopTrimMidLeft(15.5, 25));
+	add(entities.caveTopTrimMidLeft(13.5, 28));
+	add(entities.caveTopTrimMidLeft(13.5, 29));
 
 	//add(entities.trigger3x1(27.5, 55)).trigger = (_, client) => goToMap(world, client, 'main', 'cave');
 	//add(entities.triggerOops(16, 2)).trigger = (_, client) => goToMap(world, client, 'cave', 'stable');
@@ -992,35 +977,13 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.rock3Cave(12.75, 27.375));
 	add(entities.rock1Cave(5.46875, 25.25));
 
-	add(entities.caveCover(13.125, 11.625));
-	add(entities.caveCover(14.125, 11.625));
-	add(entities.caveCover(15.125, 11.625));
-	add(entities.caveCover(13.1875, 15.625));
-	add(entities.caveCover(14.125, 15.625));
-	add(entities.caveCover(15.125, 15.625));
+	placeInRow(30, 28.625, 3, 1, entities.caveCover, add);
+	placeInRow(33, 33.625, 8, 1, entities.caveCover, add);
+	placeInRow(13.125, 11.625, 3, 1, entities.caveCover, add);
+	placeInRow(13, 15.625, 3, 1, entities.caveCover, add);
+	placeInRow(16, 16.625, 8, 1, entities.caveCover, add);
 	add(entities.caveCover(15.875, 15.625));
-	add(entities.caveCover(16.875, 16.625));
-	add(entities.caveCover(17.875, 16.625));
-	add(entities.caveCover(18.875, 16.625));
-	add(entities.caveCover(19.875, 16.625));
-	add(entities.caveCover(20.875, 16.625));
-	add(entities.caveCover(21.875, 16.625));
-	add(entities.caveCover(22.875, 16.625));
-	add(entities.caveCover(33.125, 34.625));
-	add(entities.caveCover(34.03, 34.625));
-	add(entities.caveCover(35.03, 34.625));
-	add(entities.caveCover(36.03, 34.625));
-	add(entities.caveCover(37.03, 34.625));
-	add(entities.caveCover(32.88, 35.17));
-
-	//qqqqqqq
-	add(entities.caveCover(33.5, 33.625));
-	add(entities.caveCover(34.125, 33.625));
-	add(entities.caveCover(35.125, 33.625));
-	add(entities.caveCover(36.125, 33.625));
-	add(entities.caveCover(37.125, 33.625));
-	add(entities.caveCover(38.125, 33.625));
-	add(entities.caveCover(39.125, 33.625));
+	add(entities.caveCover(32.875, 28.625));
 
 	add(entities.crystals1(48.50, 10.42));
 	add(entities.crystals7(28.4375, 14.25));
@@ -1358,18 +1321,10 @@ export function createCaveMap(world: World): ServerMap {
 
 	add(entities.collider1x1NEnofly(32.28125, 24.375));
 
-	add(entities.caveCover(25, 52));
-	add(entities.caveCover(26, 53));
-	add(entities.caveCover(29, 53));
 
-	add(entities.caveCover(32.875, 28.625));
-	add(entities.caveCover(31.875, 28.625));
-	add(entities.caveCover(30.875, 28.625));
-	add(entities.caveCover(30.1875, 28.625));
 
-	add(entities.caveTopTrim2(29.96875, 28.5));
-
-	add(entities.caveTopTrim2(12.96875, 15.5));
+	add(entities.caveTopTrimTopLeft(30, 28.625));
+	add(entities.caveTopTrimTopLeft(13, 15.625));
 
 	add(entities.vending2(38.09375, 26));
 	add(entities.vendingEmpty1(39.09375, 26));
@@ -1381,75 +1336,6 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.vendingEmpty3(39.09375, 26));
 	add(entities.vendingEmpty3(39.34375, 26));
 	add(entities.vendingEmpty3(39.59375, 26));
-
-	add(entities.caveTopCorner1B(5.907, 11.959));
-	add(entities.caveTopCorner1(6.845, 13));
-	add(entities.caveTopCorner1(13.875, 51.959));
-	add(entities.caveTopCorner1B(8.845, 13.959));
-	add(entities.caveTopCorner1(5.845, 34));
-	add(entities.caveTopCorner1B(4.907, 32.959));
-	add(entities.caveTopCorner2(7, 34));
-	add(entities.caveTopCorner2(11, 33));
-	add(entities.caveTopCorner2(12, 32));
-	add(entities.caveTopCorner2(13, 31));
-	add(entities.caveTopCorner1B(3.907, 29));
-	add(entities.caveTopCorner2(14, 28));
-	add(entities.caveTopCorner2(15, 27));
-	add(entities.caveTopCorner1B(18.845, 25.959));
-	add(entities.caveTopCorner1(19.845, 27));
-	add(entities.caveTopCorner1(21.845, 28));
-	add(entities.caveTopCorner1B(25.845, 30.959));
-	add(entities.caveTopCorner1B(23.845, 28.959));
-	add(entities.caveTopCorner1B(24.845, 29.959));
-	add(entities.caveTopCorner1B(26.875, 32.959));
-	add(entities.caveTopCorner1B(27.845, 33.959));
-	add(entities.caveTopCorner1B(10.781, 41.917));
-	add(entities.caveTopCorner1B(3.907, 47.959));
-	add(entities.caveTopCorner1(4.845, 49));
-	add(entities.caveTopCorner1(11.845, 50));
-	add(entities.caveTopCorner1(14.845, 53));
-	add(entities.caveTopCorner1B(13.813, 50.917));
-	add(entities.caveTopCorner2(18, 52));
-	add(entities.caveTopCorner2(19, 51));
-	add(entities.caveTopCorner2(16, 53));
-	add(entities.caveTopCorner2(20, 50));
-	add(entities.caveTopCorner2(21, 49));
-	add(entities.caveTopCorner1B(24.907, 50.959));
-	add(entities.caveTopCorner1B(23.907, 49));
-	add(entities.caveTopCorner1B(25.845, 52));
-	add(entities.caveTopCorner1(26.845, 53));
-	add(entities.caveTopCorner2(30, 52));
-	add(entities.caveTopCorner2(29, 53));
-	add(entities.caveTopCorner2(33, 51));
-	add(entities.caveTopCorner2(34, 50));
-	add(entities.caveTopCorner2(35, 48));
-	add(entities.caveTopCorner2(38, 44));
-	add(entities.caveTopCorner2(47, 45));
-	add(entities.caveTopCorner2(49, 44));
-	add(entities.caveTopCorner1(43.845, 44));
-	add(entities.caveTopCorner1(45.845, 45));
-	add(entities.caveTopCorner2(54, 39));
-	add(entities.caveTopCorner2(53, 41));
-	add(entities.caveTopCorner2(52, 42));
-	add(entities.caveTopCorner2(51, 43));
-	add(entities.caveTopCorner2(31, 18));
-	add(entities.caveTopCorner2(33, 17));
-	add(entities.caveTopCorner2(34, 16));
-	add(entities.caveTopCorner1(44.845, 23));
-	add(entities.caveTopCorner1(39.845, 19));
-	add(entities.caveTopCorner1(36.845, 16));
-	add(entities.caveTopCorner1(46.845, 24));
-	add(entities.caveTopCorner1B(43.845, 21.959));
-	add(entities.caveTopCorner2(50, 23));
-	add(entities.caveTopCorner2(51, 22));
-	add(entities.caveTopCorner2(48, 24));
-	add(entities.caveTopCorner2(52, 21));
-	add(entities.caveTopCorner2(53, 20));
-	add(entities.caveTopCorner2(54, 17));
-	add(entities.caveTopCorner1B(25.781, 10.917));
-	add(entities.caveTopCorner1B(25.907, 12.959));
-	add(entities.caveTopCorner1B(24.907, 10));
-	add(entities.caveTopCorner2(29, 20));
 
 	add(entities.chemlightGreen(35.750, 23));
 	add(entities.chemlightGreen(29.563, 28.292));

@@ -1037,18 +1037,6 @@ export const neonV = registerMix(n('neonV'),
 	mixDraw(sprites.neon_neonV, -4, 108),
 	mixNeonLight, mixOrder(1));
 
-//TODO remove
-export const neonV111 = registerMix(n('neonV111'),
-	mixDraw(sprites.neon_neonV, -4, 108),
-	mixLightSprite(sprites.light_neonV, WHITE, -4, 107));
-export const neonRustyV111 = registerMix(n('neonRustyV111'),
-	mixDraw(sprites.neon_rustyV, 0, 81),
-	mixLightSprite(sprites.light_rustyV, 0xc3a85aff, 0, 81));
-export const neonStableV111 = registerMix(n('neonStableV111'),
-	mixDraw(sprites.neon_stableV, 0, 81),
-	mixLightSprite(sprites.light_stableV, WHITE, 0, 81));
-
-
 export const neonStableNone = registerMix(n('neonStableNone'),
 	mixLight(WHITE, 0, -25, 500, 500));
 export const neonStableNoneLibrary = registerMix(n('neonStableNoneLibrary'),
@@ -3612,8 +3600,6 @@ const caveNEColliders = mixColliders(...triangleColliderNE(-22, 0, 21, 24, caveT
 export const caveTopNW = cave(n('caveTopNW'), sprites.cave_walls_top_nw, caveNWColliders, caveExtra);
 export const caveTopN = cave(n('caveTopN'), sprites.cave_walls_top_n, caveColliderTop, caveExtra);
 export const caveTopNE = cave(n('caveTopNE'), sprites.cave_walls_top_ne, caveNEColliders, caveExtra);
-export const caveTopW = caveOffset(n('caveTopW'), sprites.cave_walls_top_w, 16, 0, caveColliderLeft, caveExtra);
-export const caveTopE = cave(n('caveTopE'), sprites.cave_walls_top_e, caveColliderRight, caveExtra);
 export const caveTopSW = cave(n('caveTopSW'), sprites.cave_walls_top_sw, caveCollider, caveExtra);
 export const caveTopSE = cave(n('caveTopSE'), sprites.cave_walls_top_se, caveCollider, caveExtra);
 
@@ -3640,10 +3626,12 @@ export const caveBotSb = cave(n('caveBotSb'), sprites.cave_walls_bot_sb, caveCol
 export const caveBotSW = cave(n('caveBotSW'), sprites.cave_walls_bot_sw, caveCollider, caveExtra);
 export const caveBotSE = cave(n('caveBotSE'), sprites.cave_walls_bot_se, caveCollider, caveExtra);
 
-export const caveTopTrim2 = doodad(n('caveTopTrim2'), sprites.cavetrim_cavetrim1, 0, 22, 0, mixOrder(1), mixFlags(EntityFlags.StaticY));
-export const caveTopCorner1 = doodad(n('caveTopCorner1'), sprites.cavetrim_corner1, 0, 24, 0, mixOrder(1), mixFlags(EntityFlags.StaticY));
-export const caveTopCorner1B = doodad(n('caveTopCorner1B'), sprites.cavetrim_corner1, 0, 24, 1, mixOrder(1), mixFlags(EntityFlags.StaticY));
-export const caveTopCorner2 = doodad(n('caveTopCorner2'), sprites.cavetrim_corner2, 0, 24, 0, mixOrder(1), mixFlags(EntityFlags.StaticY)	);
+export const caveTopTrimMidLeft = caveOffset(n('caveTopTrimMidLeft'), sprites.cave_walls_top_w, 16, 0, caveColliderLeft, caveExtra);
+export const caveTopTrimMidRight = cave(n('caveTopTrimMidRight'), sprites.cave_walls_top_e, caveColliderRight, caveExtra);
+export const caveTopTrimTopLeft = doodad(n('caveTopTrimTopLeft'), sprites.cavetrim_cavetrimTopLeft, 2, 25, 0, mixOrder(1), mixFlags(EntityFlags.StaticY));
+export const caveTopCorner3 = doodad(n('caveTopCorner3'), sprites.cavetrim_corner3, 0, 0, 0, mixOrder(1), mixFlags(EntityFlags.StaticY));
+export const caveTopCorner3B = doodad(n('caveTopCorner3B'), sprites.cavetrim_corner3B, 0, 0, 0, mixOrder(2), mixFlags(EntityFlags.StaticY), mixOrder(2));
+export const caveTopCorner4 = doodad(n('caveTopCorner4'), sprites.cavetrim_corner4, 0, 0, 0, mixOrder(1), mixFlags(EntityFlags.StaticY));
 
 
 const caveColliderTrimLeft = mixColliderRect(-16, 0, 16, 24, caveTall);
@@ -3657,29 +3645,24 @@ const caveColliderTrimRightBot = mixColliders(
 	...taperColliderNE(0, 17, 16, 11, caveTall),
 );
 export const caveSideLeft1 = caveDecal(
-	n('caveTopTrimLeft'), sprites.cave_walls_top_trim_left, 16, 0, caveColliderTrimRight, mixOrder(1));
+	n('caveSideLeft1'), sprites.cave_walls_top_trim_left, 16, 0, caveColliderTrimRight, mixOrder(1));
 export const caveSideLeft2 = caveDecal(
-	n('caveMidTrimLeft'), sprites.cave_walls_mid_trim_left, 16, 0, caveColliderTrimRight, mixOrder(1));
+	n('caveSideLeft2'), sprites.cave_walls_mid_trim_left, 16, 0, caveColliderTrimRight, mixOrder(1));
 export const caveSideLeft3 = caveDecal(
-	n('caveBotTrimLeft'), sprites.cave_walls_bot_trim_left, 16, 0, caveColliderTrimRightBot, mixOrder(1));
+	n('caveSideLeft3'), sprites.cave_walls_bot_trim_left, 16, 0, caveColliderTrimRightBot, mixOrder(1));
 
 export const caveSideRight1 = caveDecal(
-	n('caveTopTrimRight'), sprites.cave_walls_top_trim_right, 16, 0, caveColliderTrimLeft);
+	n('caveSideRight1'), sprites.cave_walls_top_trim_right, 16, 0, caveColliderTrimLeft, mixOrder(1));
 export const caveSideRight2 = caveDecal(
-	n('caveMidTrimRight'), sprites.cave_walls_mid_trim_right, 16, 0, caveColliderTrimLeft);
+	n('caveSideRight2'), sprites.cave_walls_mid_trim_right, 16, 0, caveColliderTrimLeft, mixOrder(1));
 export const caveSideRight3 = caveDecal(
-	n('caveBotTrimRight'), sprites.cave_walls_bot_trim_right, 16, 0, caveColliderTrimLeftBot);
+	n('caveSideRight3'), sprites.cave_walls_bot_trim_right, 16, 0, caveColliderTrimLeftBot, mixOrder(1));
 
 export const caveDecal1 = caveDecal(n('caveDecal1'), sprites.cave_walls_decal_1, 14, 1, mixOrder(2));
 export const caveDecal2 = caveDecal(n('caveDecal2'), sprites.cave_walls_decal_2, 14, 1, mixOrder(2));
 export const caveDecal3 = caveDecal(n('caveDecal3'), sprites.cave_walls_decal_3, 16, -2, mixOrder(2));
 export const caveDecalL = caveDecal(n('caveDecalL'), sprites.cave_walls_decal_l, 15, 1, mixOrder(2));
 export const caveDecalR = caveDecal(n('caveDecalR'), sprites.cave_walls_decal_r, 16, 1, mixOrder(2));
-
-export const caveFill = registerMix(n('caveFill'),
-	mixDraw(sprites.tile_none, 0, 0),
-	mixColliderRect(0, 0, 32, 24, true, true),
-	mixFlags(EntityFlags.StaticY));
 
 export const caveCover = registerMix(n('caveCover'),
 	mixDraw(sprites.tile_none, 0, 24),
@@ -3860,52 +3843,52 @@ export const posterPeace = doodad(n('poster-peace'), sprites.poster_peace, 18, 0
 	mixFlags(EntityFlags.StaticY), mixOrder(1));
 
 export const posterPeaceTall = doodad(n('poster-peace-tall'), sprites.poster_peace, 18, 63, 0,
-	mixFlags(EntityFlags.StaticY), mixOrder(1));
+	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough), mixOrder(1));
 
 export const posterHardwork = doodad(n('poster-hardwork'), sprites.poster_hardwork, 14, 0, 0,
 	mixFlags(EntityFlags.StaticY), mixOrder(1));
 
 export const posterHardworkTall = doodad(n('poster-hardwork-tall'), sprites.poster_hardwork, 14, 61, 0,
-	mixFlags(EntityFlags.StaticY), mixOrder(1));
+	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough), mixOrder(1));
 
 export const posterPinkie = doodad(n('poster-pinkie'), sprites.poster_pinkie, 18, 0, 0,
 	mixFlags(EntityFlags.StaticY), mixOrder(1));
 
 export const posterPinkieTall = doodad(n('poster-pinkie-Tall'), sprites.poster_pinkie, 18, 63, 0,
-	mixFlags(EntityFlags.StaticY), mixOrder(1));
+	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough), mixOrder(1));
 
 export const posterSafe = doodad(n('poster-safe'), sprites.poster_safe, 18, 0, 0,
 	mixFlags(EntityFlags.StaticY), mixOrder(1));
 
 export const posterSafeTall = doodad(n('poster-safe-Tall'), sprites.poster_safe, 18, 63, 0,
-	mixFlags(EntityFlags.StaticY), mixOrder(1));
+	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough), mixOrder(1));
 
 export const posterTwilight = doodad(n('poster-twilight'), sprites.poster_twilight, 18, 0, 0,
 	mixFlags(EntityFlags.StaticY), mixOrder(1));
 
 export const posterTwilightTall = doodad(n('poster-twilight-Tall'), sprites.poster_twilight, 18, 63, 0,
-	mixFlags(EntityFlags.StaticY), mixOrder(1));
+	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough), mixOrder(1));
 
 export const posterVictory = doodad(n('poster-victory'), sprites.poster_victory, 0, 0, 0,
 	mixFlags(EntityFlags.StaticY), mixOrder(1));
 
 export const posterVictoryTall = doodad(n('poster-victory-tall'), sprites.poster_victory, 18, 55, 0,
-	mixFlags(EntityFlags.StaticY), mixOrder(1));
+	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough), mixOrder(1));
 
 export const posterVictory2 = doodad(n('poster-victory2'), sprites.poster_victory2, 18, 0, 0,
 	mixFlags(EntityFlags.StaticY), mixOrder(1));
 
 export const posterVictory2Tall = doodad(n('poster-victory2-Tall'), sprites.poster_victory2, 18, 65, 0,
-	mixFlags(EntityFlags.StaticY), mixOrder(1));
+	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough), mixOrder(1));
 
-export const posterVictoryTall2 = doodad(n('posterVictoryTall2'), sprites.poster_victory, 18, 51, 0, mixOrder(1));
-export const posterVictory2Tall2 = doodad(n('posterVictory2Tall2'), sprites.poster_victory2, 18, 55, 0, mixOrder(1));
+export const posterVictoryTall2 = doodad(n('posterVictoryTall2'), sprites.poster_victory, 18, 51, 0, mixOrder(1), mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
+export const posterVictory2Tall2 = doodad(n('posterVictory2Tall2'), sprites.poster_victory2, 18, 55, 0, mixOrder(1), mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
 
 export const posterHangTall = doodad(n('posterHangTall'), sprites.poster_hang, 18, 63, 0,
-	mixFlags(EntityFlags.StaticY), mixOrder(1));
+	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough), mixOrder(1));
 
 export const posterPoolTall = doodad(n('posterPoolTall'), sprites.poster_pool, 18, 63, 0,
-	mixFlags(EntityFlags.StaticY), mixOrder(1));
+	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough), mixOrder(1));
 
 export const posterWoodenboard = doodad(n('poster-woodenboard'), sprites.poster_woodenboard, 18, 0, 0,
 	mixFlags(EntityFlags.StaticY), mixOrder(1));
@@ -3920,21 +3903,21 @@ export const posterWoodenboardTallSecurity = doodad(n('poster-woodenboard-Tall-S
 export const posterWoodenboardTallSecurityNoCover = doodad(n('posterWoodenboardTallSecurityNoCoverNoCover'), sprites.poster_woodenboard, 18, 52, 0, mixOrder(1), mixFlags(EntityFlags.SeeThrough));
 
 export const posterholder = doodad(n('posterholder'), sprites.misc3_posterholder, 22, 68, 0,
-	mixLightSprite(sprites.posterholder, WHITE, 5, 63), mixOrder(2), mixLight(0xffffff20, 0, 40, 109, 107));
+	mixLightSprite(sprites.posterholder, WHITE, 5, 63), mixOrder(2), mixLight(0xffffff20, 0, 40, 109, 107), mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
 
 export const posterholderSafe = doodad(n('posterholderSafe'), sprites.misc3_posterholder, 22, 68, 0,
-	mixLightSprite(sprites.posterholder, WHITE, 5, 65), mixOrder(2), mixLight(0xffffff20, 0, 40, 109, 107));
+	mixLightSprite(sprites.posterholder, WHITE, 5, 65), mixOrder(2), mixLight(0xffffff20, 0, 40, 109, 107), mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
 
 export const posterholderwork = doodad(n('posterholderwork'), sprites.misc3_posterholderwork, 18, 66, 0,
-	mixLightSprite(sprites.posterholderwork, WHITE, 4, 61), mixOrder(2), mixLight(0xffffff20, 0, 40, 101, 105));
+	mixLightSprite(sprites.posterholderwork, WHITE, 4, 61), mixOrder(2), mixLight(0xffffff20, 0, 40, 101, 105), mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
 
-export const posterSaloon = doodad(n('posterSaloon'), sprites.posterSaloon, 18, 60, 0, mixFlags(EntityFlags.StaticY), mixOrder(1));
+export const posterSaloon = doodad(n('posterSaloon'), sprites.posterSaloon, 18, 60, 0, mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough), mixOrder(1));
 
 export const posterSport = doodad(n('posterSport'), sprites.poster_sport, 18, 0, 0,
 	mixFlags(EntityFlags.StaticY), mixOrder(1));
 
 export const posterSportTall = doodad(n('posterSportTall'), sprites.poster_sport, 18, 63, 0,
-	mixFlags(EntityFlags.StaticY), mixOrder(1));
+	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough), mixOrder(1));
 //medical items
 export const syringered = collectable(n('syringe-red'), sprites.syringe_red, 0, mixPickable(29, 43));
 export const syringeblue = collectable(n('syringe-blue'), sprites.syringe_blue, 0, mixPickable(29, 43));
