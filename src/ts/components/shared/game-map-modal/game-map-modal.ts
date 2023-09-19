@@ -112,6 +112,21 @@ export class gameMapModal implements OnInit, OnDestroy {
 		ctx.fillStyle = '#FFFFFF';
 		ctx.strokeRect(sx - xOff - 6, sy - yOff - 6, 12, 12);
 	};
+	touchDown(event: TouchEvent) {
+		event.preventDefault();
+		event.stopPropagation();
+		this.lastMouseDown = point(event.touches[0].clientX, event.touches[0].clientY);
+	}
+	@HostListener('window:touchmove', ['$event'])
+	touchMove(event: TouchEvent) {
+
+		if (this.lastMouseDown) {
+			this.point.x -= event.touches[0].clientX - this.lastMouseDown.x;
+			this.point.y -= event.touches[0].clientY - this.lastMouseDown.y;
+			this.lastMouseDown.x = event.touches[0].clientX;
+			this.lastMouseDown.y = event.touches[0].clientY;
+		}
+	}
 	getChunkX(x: number) {
 		return Math.floor(x / REGION_WIDTH) * REGION_WIDTH;
 	}
@@ -144,7 +159,7 @@ export class gameMapModal implements OnInit, OnDestroy {
 	get r() {
 		return this.ref.nativeElement;
 	}
-
+	@HostListener('window:touchup')
 	@HostListener('window:mouseup')
 	mouseUp() {
 		this.lastMouseDown = undefined;

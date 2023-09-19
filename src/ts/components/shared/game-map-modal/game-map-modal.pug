@@ -1,2 +1,4 @@
 .map-box(#ref)
-	canvas(#canvas [style.cursor]="lastMouseDown ? 'grab' : ''" (mousemove)="moveMouse($event)" (mousedown)="mouseDown($event)")
+	canvas(#canvas [style.cursor]="lastMouseDown ? 'grab' : ''" 
+	(mousemove)="moveMouse($event)" (mousedown)="mouseDown($event)"
+	(touchstart)="touchDown($event)")
