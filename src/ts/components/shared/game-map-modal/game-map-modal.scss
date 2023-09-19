@@ -15,3 +15,58 @@
 canvas {
     border-radius: 5px;
 }
+
+@keyframes flicker {
+    0% { opacity: 0.3817; }
+    5% { opacity: 0.3085; }
+    10% { opacity: 0.5522; }
+    15% { opacity: 0.1951; }
+    20% { opacity: 0.4146; }
+    25% { opacity: 0.2208; }
+    30% { opacity: 0.6659; }
+    35% { opacity: 0.1876; }
+    40% { opacity: 0.3484; }
+    45% { opacity: 0.2802; }
+    50% { opacity: 0.4929; }
+    55% { opacity: 0.2559; }
+    60% { opacity: 0.5273; }
+    65% { opacity: 0.1390; }
+    70% { opacity: 0.3450; }
+    75% { opacity: 0.2973; }
+    80% { opacity: 0.5509; }
+    85% { opacity: 0.1660; }
+    90% { opacity: 0.4276; }
+    95% { opacity: 0.2356; }
+    100% { opacity: 0.3944; }
+}
+
+.crt::after {
+    content: " ";
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: rgba(18, 16, 16, 0.1);
+    opacity: 0;
+    z-index: 2;
+    pointer-events: none;
+    animation: flicker 0.15ms infinite;
+}
+.crt::before {
+    content: " ";
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    z-index: 2;
+    background-size: 100% 2px, 3px 100%;
+    pointer-events: none;
+}
+.crt {
+    animation: textShadow 1.6s infinite;
+}

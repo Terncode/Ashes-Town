@@ -10,6 +10,7 @@ import { createCanvas } from 'canvas';
 import { attachDebugMethod, clamp, point } from '../../../common/utils';
 import { Point } from '../../../common/interfaces';
 import { symGameMap } from '../../../common/symbols';
+//import { FixLengthArray } from '../../../common/utilClasses';
 
 @Component({
 	selector: 'game-map-modal',
@@ -28,6 +29,7 @@ export class gameMapModal implements OnInit, OnDestroy {
 	private point = point(0, 0);
 	lastMouseDown?: Point;
 	private disableWalker = () => true;
+	//private ghosting = new FixLengthArray<HTMLCanvasElement>(5);
 
 	constructor(private game: PonyTownGame, public modalService: BsModalService) {
 		this.loadingCanvas = createCanvas(REGION_WIDTH, REGION_HEIGHT);
@@ -111,6 +113,18 @@ export class gameMapModal implements OnInit, OnDestroy {
 		ctx.fillRect(sx - xOff - 2, sy - yOff - 2, 4, 4);
 		ctx.fillStyle = '#FFFFFF';
 		ctx.strokeRect(sx - xOff - 6, sy - yOff - 6, 12, 12);
+
+		// for (let i = 0; i < this.ghosting.length; i++) {
+		// 	ctx.drawImage(this.ghosting.at(i), 0, 0);
+		// }
+		// const canvasFade = createCanvas(this.canvas.width, this.canvas.height);
+		// const ctxFade = canvasFade.getContext('2d')!;
+		// const imageData = ctx.getImageData(0, 0, this.canvas.width, this.canvas.height);
+		// for (let i = 0; i < imageData.data.length; i+= 4) {
+		// 	imageData.data[i + 3] = 32;
+		// }
+		// ctxFade.putImageData(imageData, 0, 0);
+		// this.ghosting.push(canvasFade);
 	};
 	touchDown(event: TouchEvent) {
 		event.preventDefault();
