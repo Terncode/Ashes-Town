@@ -22,6 +22,7 @@ import { disableImageSmoothing } from '../../../common/canvasUtils';
 export class gameMapModal implements OnInit, OnDestroy {
 	@ViewChild('ref', { static: true }) ref!: ElementRef<HTMLDivElement>;
 	@ViewChild('canvas', { static: true }) canvasEl!: ElementRef<HTMLCanvasElement>;
+	private ZOOMS = [1, 2, 4, 8, 16];
 	readonly iconPlus = faPlus;
 	readonly iconMinus = faMinus;
 	private _scale = 8;
@@ -74,7 +75,18 @@ export class gameMapModal implements OnInit, OnDestroy {
 	getLang(index: number) {
 		return definedLocalization.get(index);
 	}
-
+	findClosesZoomIndex(number: number) {
+		const indexOf = this.ZOOMS.indexOf(number);
+		if (indexOf === -1) {
+			for (let i = this.ZOOMS.length; i >= 0; i--) {
+				const prev = this.ZOOMS[i];
+				if (number >= prev) {
+					return i;
+				}
+			}
+		}
+		return indexOf;
+	}
 	get location() {
 		return this.game[symGameMap].minimap.enforcePoint || this.game.player || point(0, 0);
 	}
@@ -284,30 +296,39 @@ export class gameMapModal implements OnInit, OnDestroy {
 		}
 	}
 	set scale(value: number) {
-		this._scale = clamp(value, 0.5, 16);
+		this._scale = clamp(value, this.ZOOMS[0], this.ZOOMS[this.ZOOMS.length - 1]);
 	}
 	get scale() {
 		return this._scale;
 	}
-	zoomIn() {
+	nextZoom(scale: number) {
 		const currentScale = this.scale;
-		this.scale += 0.1;
+		this.scale = scale;
 		const { width, height } = this.canvas.getBoundingClientRect();
 
 		const changed = this.scale / currentScale;
 		const c = Math.abs(changed - 1);
-		this.point.x += (width / 2 / this.scale) * c;
-		this.point.y += (height / 2 / this.scale) * c;
+		if (this.scale > currentScale) {
+			this.point.x += (width / 2 / this.scale) * c;
+			this.point.y += (height / 2 / this.scale) * c;
+		} else {
+			this.point.x -= (width / 2 / this.scale) * c;
+			this.point.y -= (height / 2 / this.scale) * c;
+		}
+	}
+	zoomIn() {
+		const index = this.findClosesZoomIndex(this.scale);
+		const value = this.ZOOMS[index + 1];
+		if (value) {
+			this.nextZoom(value);
+		}
 	}
 	zoomOut() {
-		const currentScale = this.scale;
-		this.scale -= 0.1;
-		const { width, height } = this.canvas.getBoundingClientRect();
-
-		const changed = this.scale / currentScale;
-		const c = Math.abs(changed - 1);
-		this.point.x -= (width / 2 / this.scale) * c;
-		this.point.y -= (height / 2 / this.scale) * c;
+		const index = this.findClosesZoomIndex(this.scale);
+		const value = this.ZOOMS[index - 1];
+		if (value) {
+			this.nextZoom(value);
+		}
 	}
 }
 
