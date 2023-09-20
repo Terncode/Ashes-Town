@@ -234,17 +234,25 @@ export class gameMapModal implements OnInit, OnDestroy {
 		}
 		this.imageMap.set(key, null);
 		this.game.model.getMapTile(this.game[symGameMap].minimap.name, x, y).then(img => {
-			const image = createCanvas(REGION_WIDTH, REGION_HEIGHT);
-			const ctx = image.getContext('2d')!;
-			ctx.drawImage(img, 0, 0);
-			ctx.fillStyle = ctx.strokeStyle = '#54bb2d';
-			ctx.strokeRect(0, 0, this.loadingCanvas.width, this.loadingCanvas.height);
-			ctx.fillText(`${x} ${y}`, 10, 10);
-			ctx.fillStyle = ctx.strokeStyle = '#FFFFFF';
-			ctx.strokeRect(image.width, 0, image.width, image.height);
-			ctx.strokeRect(0, image.height, image.width, image.height);
+			if (DEVELOPMENT) {
+				const image = createCanvas(REGION_WIDTH, REGION_HEIGHT);
+				const ctx = image.getContext('2d')!;
+				ctx.drawImage(img, 0, 0, image.width, image.height);
+				ctx.fillStyle = ctx.strokeStyle = '#54bb2d';
+				ctx.strokeRect(0, 0, image.width, image.height);
 
-			this.imageMap.set(key, image);
+				ctx.font = '30px Arial';
+				ctx.fillText(`${x} ${y}`, 10, 25);
+				ctx.strokeStyle = '#000000';
+				ctx.strokeText(`${x} ${y}`, 10, 25);
+				ctx.fillStyle = ctx.strokeStyle = '#FFFFFF';
+				ctx.strokeRect(image.width, 0, image.width, image.height);
+				ctx.strokeRect(0, image.height, image.width, image.height);
+				this.imageMap.set(key, image);
+			} else {
+				this.imageMap.set(key, img);
+			}
+
 		}).catch(() => {
 			setTimeout(() => {
 				this.imageMap.delete(key);
