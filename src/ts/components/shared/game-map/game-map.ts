@@ -2,6 +2,7 @@ import { Component, OnInit, OnDestroy, ViewChild, TemplateRef } from '@angular/c
 import { BsModalService, BsModalRef } from 'ngx-bootstrap/modal';
 import { Subscription } from 'rxjs';
 import { PonyTownGame } from '../../../client/game';
+import { faTablet } from '../../../generated/fa-icons';
 
 @Component({
 	selector: 'game-map',
@@ -10,6 +11,7 @@ import { PonyTownGame } from '../../../client/game';
 export class GameMap implements OnInit, OnDestroy {
 	@ViewChild('gameMapModal', { static: true }) gameMapModal!: TemplateRef<any>;
 	modalRef?: BsModalRef;
+	mapIcon = faTablet;
 	private subscription?: Subscription;
 
 	constructor(
@@ -27,6 +29,9 @@ export class GameMap implements OnInit, OnDestroy {
 				}
 			});
 		}
+	}
+	open() {
+		this.game.onMap.next();
 	}
 	ngOnDestroy() {
 		this.hide();

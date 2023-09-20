@@ -107,6 +107,9 @@ export class App implements OnInit, OnDestroy {
 	get editingActions() {
 		return this.game.editingActions;
 	}
+	get beta() {
+		return BETA;
+	}
 	get showDebugger() {
 		return (DEVELOPMENT || BETA) && this.isMod;
 	}

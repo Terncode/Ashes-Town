@@ -1,6 +1,9 @@
 .map-box.crt(#ref)
 	.overlay
 		div
+			button.btn.btn-danger((click)="close.emit()")
+				fa-icon([icon]="iconClose")
+			div
 			button.btn.btn-primary((click)="zoomIn()")
 				fa-icon([icon]="iconPlus")
 			button.btn.btn-primary((click)="zoomOut()")

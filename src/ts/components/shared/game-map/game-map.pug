@@ -1,2 +1,5 @@
+.d-flex(title="Game map")
+	button.game-button.px-2((click)="open()")
+		fa-icon([icon]="mapIcon")
 ng-template(#gameMapModal)
 	game-map-modal((close)="hide()" (keydown)="$event.stopPropagation()")
