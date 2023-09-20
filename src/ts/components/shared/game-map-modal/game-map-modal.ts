@@ -333,6 +333,9 @@ export class gameMapModal implements OnInit, OnDestroy {
 	get scale() {
 		return this._scale;
 	}
+	get flicker() {
+		return !this.game.settings.browser.disableFlashes;
+	}
 	setZoom(scale: number, x?: number, y?: number) {
 		const currentScale = this.scale;
 		this.scale = scale;

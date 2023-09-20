@@ -52,8 +52,12 @@ canvas {
     opacity: 0;
     z-index: 2;
     pointer-events: none;
+}
+
+.crt-flicker::after {
     animation: flicker 0.15ms infinite;
 }
+
 .crt::before {
     content: " ";
     display: block;
@@ -69,4 +73,9 @@ canvas {
 }
 .crt {
     animation: textShadow 1.6s infinite;
+}
+
+.overlay {
+    position: absolute;
+    text-shadow: 1px 1px 4px #000000, -1px -1px 4px #000000; //, -1px 1px 2px #fff, 1px -1px 2px #fff;
 }

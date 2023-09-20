@@ -937,6 +937,7 @@ export interface BrowserSettings {
 	scale?: number;
 	walkByDefault?: boolean;
 	brightNight?: boolean;
+	disableFlashes?: boolean;
 	disableUI?: boolean;
 	showTypingBubble?: boolean;
 	disableDoublePressSprint?: boolean;

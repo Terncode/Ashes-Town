@@ -24,6 +24,7 @@ export class FlashHandler {
 			}
 			return;
 		}
+		if (this.game.settings.browser.disableFlashes) return;
 
 		this.game.lightData = this.lightHandler.lightenLightData(0.5, this.game.lightData);
 	}
