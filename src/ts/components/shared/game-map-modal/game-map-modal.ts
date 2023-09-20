@@ -27,23 +27,20 @@ export class gameMapModal implements OnInit, OnDestroy {
 	private ZOOMS = [1, 2, 4, 8, 16];
 	readonly iconPlus = faPlus;
 	readonly iconMinus = faMinus;
-	private _scale = 4;
+	private _scale = 0.2;
 	readonly lang = lang;
 	private readonly imageMap = new Map<string, HTMLImageElement | null | HTMLCanvasElement>();
 	@Output() close = new EventEmitter();
 	@Output() notify = new EventEmitter();
 	private subscriptions: Subscription[] = [];
 	private loadingCanvas: HTMLCanvasElement;
-	private offset = point(0, 0); // 1023.8803196186656, y: 767.2124091494471}
+	private offset = point(0, 0);
 	lastMouseDown?: Point;
 	hover = point(0, 0);
 	private lastDistance?: number;
 	private disableWalker = () => true;
 	private lastTouchScale?: number;
 	private points: Point[] = [];
-
-	//gameMap.offset.x = 1023.8803196186656;
-	//gameMap.offset.y = 767.2124091494471;
 	//private ghosting = new FixLengthArray<HTMLCanvasElement>(5);
 
 	constructor(private game: PonyTownGame, public modalService: BsModalService) {
@@ -98,15 +95,9 @@ export class gameMapModal implements OnInit, OnDestroy {
 		const width = canvas.width = rect.width - 2;
 		const height = canvas.height = rect.height - 2;
 
-		const regionHeight = REGION_HEIGHT * this.scale;
-		const regionWidth = REGION_WIDTH * this.scale;
-		const minimapScale = MINIMAP_SCALE * this.scale;
-
-		const wMax = (((this.game[symGameMap].minimap.regionsX * regionWidth) / minimapScale) - (width / this.scale));
-		const hMax = (((this.game[symGameMap].minimap.regionsY * regionHeight) / minimapScale) - (height / this.scale));
+		const {wMax, hMax, regionHeight, regionWidth } = this.getAndCorrectValues(width, height);
 		const xOff = this.offset.x = clamp(this.offset.x, 0, wMax);
 		const yOff = this.offset.y = clamp(this.offset.y, 0, hMax);
-
 		const player = this.game.player;
 
 		const ctx = canvas.getContext('2d')!;
@@ -161,10 +152,35 @@ export class gameMapModal implements OnInit, OnDestroy {
 		// ctxFade.putImageData(imageData, 0, 0);
 		// this.ghosting.push(canvasFade);
 	};
+	getAndCorrectValues(width: number, height: number): {wMax: number, hMax: number, regionHeight: number, regionWidth: number} {
+		const regionHeight = REGION_HEIGHT * this.scale;
+		const regionWidth = REGION_WIDTH * this.scale;
+		const minimapScale = MINIMAP_SCALE * this.scale;
+
+		const regionsX = this.game[symGameMap].minimap.regionsX;
+		const regionsY = this.game[symGameMap].minimap.regionsY;
+
+		const wMax = (((regionsX * regionWidth) / minimapScale) - (width / this.scale));
+		const hMax = (((regionsY * regionHeight) / minimapScale) - (height / this.scale));
+		if (wMax < 0) {
+			const v = 1.01 + (Math.abs(wMax) / width);
+			this._scale *= v;
+			return this.getAndCorrectValues(width, height);
+		}
+		if (hMax < 0) {
+			const v = 1.01 + (Math.abs(hMax) / height);
+			this._scale *= v;
+			return this.getAndCorrectValues(width, height);
+		}
+
+		return { wMax, hMax, regionHeight, regionWidth };
+	}
+
 	private drawPoint(ctx: CanvasRenderingContext2D, x: number, y: number) {
 		ctx.fillStyle = '#54bb2d';
 		ctx.fillRect(x - 5, y - 5, 10, 10);
 		ctx.fillStyle = '#000000';
+
 		ctx.fillRect(x - 2, y - 2, 4, 4);
 		ctx.fillStyle = '#FFFFFF';
 		ctx.strokeRect(x - 6, y - 6, 12, 12);
