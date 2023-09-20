@@ -27,7 +27,7 @@ export class gameMapModal implements OnInit, OnDestroy {
 	private ZOOMS = [1, 2, 4, 8, 16];
 	readonly iconPlus = faPlus;
 	readonly iconMinus = faMinus;
-	private _scale = 0.2;
+	private _scale = 4;
 	readonly lang = lang;
 	private readonly imageMap = new Map<string, HTMLImageElement | null | HTMLCanvasElement>();
 	@Output() close = new EventEmitter();
