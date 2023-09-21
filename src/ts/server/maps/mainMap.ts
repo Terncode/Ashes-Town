@@ -1265,7 +1265,7 @@ export function createMainMap(world: World): ServerMap {
 	//mineEntrance.interact = (_, client) => goToMap(world, client, 'cave');
 
 	add(entities.pierMetal(74.0625, 92.209 - 0.5));
-
+	add(entities.lanternOn(80.34375, 97.75));
 	pierBridge(72.375 - 0.5, 90.084 - 0.5, true, false, add);
 	pierBridge(80.40625 - 0.5, 90.209, false, true, add);
 	add(entities.triggerBoat(81.9375, 97.875)).trigger = (_, client) => goToMap(world, client, 'island');
@@ -1528,6 +1528,7 @@ export function createMainMap(world: World): ServerMap {
 	antennae(154.5, 51.75, true, true, add);
 	add(entities.barrel1khaki(157.906, 55));
 	add(entities.barrelburied1blue(159.688, 59.917));
+	add(entities.lanternOnTall(170.34375, 58.8));
 	add(entities.bathOldSide(167.75, 59.125));
 	add(entities.benchMetal2(162.438, 59.208));
 	add(entities.boxPassword(154.25, 52.958));
@@ -1951,6 +1952,7 @@ export function createMainMap(world: World): ServerMap {
 	house4(121, 105, add);
 	add(setFacingRight(entities.boards(121.4375, 105)));
 	add(entities.sofa2(124.34375, 105.5));
+	add(entities.lanternOn(123, 105.55));
 	tentTriangle(143, 100, 'brown', 'up', add);
 	tentTriangle(121, 123, 'blue', 'down', add);
 	add(entities.katushka(93.188, 120.875));
@@ -1983,6 +1985,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.workbench(110.281, 124));
 	add(entities.crate1B(108.625, 124.25));
 	add(entities.crate1ATall2(108.75, 124.25));
+	add(entities.lanternOnTall(108.78125, 124.5));
 	add(entities.terminal1diag2(119.906, 122.583));
 	add(entities.table1metal(120, 121.625));
 	add(entities.teapot1tall(120.281, 122.667));
@@ -3482,6 +3485,9 @@ export function createMainMap(world: World): ServerMap {
 	createLandmine(bscX + 57.938, 278.708, map, add, remove);
 
 	// !guns
+	add(entities.lanternOnTall(97.96875, 30.59));
+	add(entities.lanternOn(103.96875, 22.75));
+	add(entities.lanternOn(105.75, 15.75));
 	addWoodenFence(97, 31, 9, true, false, false);
 	addWoodenFence(110, 31, 4, true, false, true);
 	addWoodenFence(114, 24, 7, false, false, false);
@@ -3837,7 +3843,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.barrel1khaki(151.125, 2.792));
 	add(entities.barrel1red(151.063, 1.042));
 	add(entities.alarmclock(175.656, 3.292));
-	add(entities.bathOldSide(185.594, 9.208));
+	add(entities.bathOldSide(185.594, 9.34));
 	add(entities.blowtorchTall2(144.875, 9.042));
 	add(entities.board1Tall(150.875, 6.625));
 	add(entities.cardboardbox(193.75, 4.667));
@@ -3866,7 +3872,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.bucketwater(185.781, 7.5));
 	add(entities.flowerpot1tall3(194, 4.667));
 	add(entities.lanternOnWall(163.094, 3.25));
-	add(entities.lanternOn(184.25, 10.292));
+	add(entities.lanternOnWall(184.3125, 10.125));
 	add(entities.gastankSmall(156.875, 14.792));
 	add(entities.gascan2Left(156.71875, 15.17));
 
@@ -3895,6 +3901,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.crate1A(78.438, 88.5));
 	add(entities.crate1B(77.938, 89.667));
 	add(entities.crate3A(78.188, 90.292));
+	add(entities.lanternOnTable(78.5, 90.34));
 	add(entities.crateCover3(78.438, 88.5));
 	add(entities.crateCover4(77.938, 89.708));
 	add(entities.crateCover2Tall(78.563, 89.083));
@@ -9308,6 +9315,10 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.shells7(270.031, 40.958));
 	add(entities.shells7(275.156, 44.375));
 
+	// !raid
+	add(entities.lanternOnWall(142, 207.375));
+	add(entities.lanternOn(123.4375, 212.25));
+
 	const ghoulWeapons = [
 		weapons.wpnMeleeNPCGhoulbite
 	];
@@ -9408,7 +9419,7 @@ export function createMainMap(world: World): ServerMap {
 	};
 	const spawnableRaider3: AutoSpawnable = {
 		spawnables: [
-			{ name: 'Batty', info: 'JBJ5aYP/+w8A//D/lP93TGv/hkVO/3FATf9sAgL/raiu/x6Q//9GOU7//6UA/3sEBP82LBb/U0Yq/zsxO/9mUnP/eWmDAFA6Xv/rApsAVCIABIUIBAHlAAn4IBCFhwsDHMHDACKoBU0oBQQCqgAAsRoAYlwka6FE4aFkMFB7WQgAfIhI5sQEj3QQBgGwIQhgACAAKDADiDADgCAAC0AwkZAA' }
+			{ name: 'Batty', info: 'JBN5aYP/+w8A//D/lP93TGv/hkVO/3FATf9sAgL/raiu/x6Q//9qXHL/RjlO//+lAP97BAT/NiwW/1NGKv87MTv/ZlJz/3lpgwBQOl7/6wKbAFQiAASFCAQB5QAJ+CAQhYcLAxzBwwAiqAVNKAUEAilwAAYI0ANS4SOfCicOC2GChBzYQAQkQke6ICSD4IAwDYEIQxABAAFBgB5BgB4BAABiAYSUwA==' }
 		],
 		doNotDespawn: true,
 		spawnSafe: point(10.5, 117),
