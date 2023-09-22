@@ -962,19 +962,23 @@ export const lanternOn = registerMix(n('lantern-on'),
 
 export const lanternOnWall = registerMix(n('lantern-on-wall'),
 	mixAnimation(sprites.lantern, 12, 4, 37, { lightSprite: lanternLightSprite }),
-	mixLight(0x916a32ff, 0, 0, 384, 288));
+	mixLight(0x916a32ff, 0, -25, 384, 288));
 
 export const lanternTrader = registerMix(n('lantern-trader'),
 	mixAnimation(sprites.lantern, 12, 4, 32, { lightSprite: lanternLightSprite }),
-	mixLight(0x916a32ff, 0, 0, 384, 288), mixOrder(1));
+	mixLight(0x916a32ff, 0, -19, 384, 288), mixOrder(1));
 
 export const lanternOnTable = registerMix(n('lantern-on-table'),
 	mixAnimation(sprites.lantern, 12, 4, 27, { lightSprite: lanternLightSprite }),
-	mixLight(0x916a32ff, 0, 0, 384, 288));
+	mixLight(0x916a32ff, 0, -14, 384, 288));
 
 export const lanternOnStatue = registerMix(n('lantern-on-statue'),
 	mixAnimation(sprites.lantern, 12, 4, 35, { lightSprite: lanternLightSprite }),
-	mixLight(0x916a32ff, 0, 0, 384, 288), mixOrder(2));
+	mixLight(0x916a32ff, 0, -22, 384, 288), mixOrder(2));
+
+export const lanternOnTall = registerMix(n('lanternOnTall'),
+	mixAnimation(sprites.lantern, 12, 4, 45, { lightSprite: lanternLightSprite }),
+	mixLight(0x916a32ff, 0, -32, 384, 288), mixOrder(2));
 
 //House decor
 export const blood2 = decalOffset(n('blood2'), sprites.blood_helpme, 21, 0);
