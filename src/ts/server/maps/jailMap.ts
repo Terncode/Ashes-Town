@@ -134,13 +134,29 @@ export function createJailMap(world: World): ServerMap {
 
 
 	if (livedin) {
+		add(entities.posterTwilightTall(17.50000, 20.125));
+
 		add(entities.jailBarsDoor(14.78125, 8.75));
-		add(entities.jailBarsDoor(19.75, 8.75));
 		add(entities.jailBarsDoor(25.0625, 8.75));
 
 		add(entities.jailHoleBig(4.09375, 13.125));
 
 	} else {
+		add(entities.posterTwilightTall(19.375, 5.125));
+
+		add(entities.retrochairrightB(22.15625, 7.125));
+		add(entities.trashCan4(20.84375, 5.458));
+		add(entities.trashCan1(18.68750, 5.208));
+		add(entities.trashCan6(18.56250, 5.375));
+		add(entities.stableLibraryBookOpen1(19.75, 5.167));
+		add(entities.crate3BSide(22.46875, 6.125));
+		add(entities.clock1(20.84375, 5.125));
+		add(entities.emptyglass(19.84375, 5.208));
+		add(entities.gascanRightLongAngle(22.21875, 6.5));
+		add(entities.kuler(21.75, 5.75));
+		add(entities.trashBychki3(20.71875, 6.542));
+
+
 		add(entities.lanternOn(5.25, 13.5));
 
 		add(entities.jailDoorwayWall(4.9375, 13.125));
@@ -150,7 +166,6 @@ export function createJailMap(world: World): ServerMap {
 
 
 		add(entities.jailBarsDoor(16.15625, 8.75));
-		add(entities.jailBarsDoor(21.21875, 8.75));
 		add(entities.jailBarsDoor(26.21875, 8.75));
 		add(entities.bloodwall3(26.06250, 5.125));
 		add(entities.bloodfloor2(25.50000, 5.250));
@@ -195,7 +210,7 @@ export function createJailMap(world: World): ServerMap {
 		};
 	}
 
-
+	add(entities.jailBarsDoor(19.75, 8.75));
 	add(entities.jailBarsWallLong(13.78125, 8.75));
 	add(entities.jailBarsWall(19.78125, 8.75));
 	add(entities.jailBarsWall(24.78125, 8.75));
@@ -280,7 +295,6 @@ export function createJailMap(world: World): ServerMap {
 	add(entities.mug1Tall2(17.62500, 13.750));
 	add(setFacingRight(entities.mug1Tall1(23.62500, 13.375)));
 	add(entities.mug1Tall1(21.40625, 18.292));
-	add(entities.whiskey1(19.87500, 13.792));
 	add(entities.clipboardLying(22.00000, 13.750));
 	add(entities.stableLibraryBookPile2Tall(17.00000, 13.750));
 	add(entities.floorhanger(4.5625, 13.792));
@@ -310,7 +324,6 @@ export function createJailMap(world: World): ServerMap {
 	add(entities.tableL2(18.00000, 17.958));
 	add(entities.tableL1(18.00000, 13.750));
 	add(entities.tableL1(21.87500, 13.750));
-	add(entities.retrochairrightB(19.25000, 13.833));
 	add(entities.retrochairrightB(23.46875, 13.917));
 	add(entities.retrochairrightB(21.9375, 17.250));
 	add(entities.retrochairrightB(19.31250, 17.625));
@@ -329,11 +342,12 @@ export function createJailMap(world: World): ServerMap {
 	add(entities.toiletOldSide2(27.37500, 17.000));
 	add(entities.sinkRuinedSide2(27.59375, 15.000));
 	add(entities.stableFurnitureCabinetMetal2(26.03125, 14.000));
+
 	add(entities.posterPinkieTall(20.50000, 20.125));
-	add(entities.posterTwilightTall(17.50000, 20.125));
 	add(entities.posterVictoryTall(26.71875, 13.125));
 	add(entities.posterHangTall(21.12500, 13.125));
 	add(entities.posterPeaceTall(23.50000, 20.125));
+
 	add(entities.posterWoodenboardTallSecurityNoCover(5.50000, 20.125));
 	add(entities.toysPosters(16.03125, 13.125));
 
