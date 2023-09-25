@@ -1,6 +1,6 @@
 ng-template(#settingsModal)
 	.box
-		settings-modal((close)="modalRef.hide()" [focusTrap]="true" (keydown)="$event.stopPropagation()")
+		settings-modal((close)="modalRef.hide()" [focusTrap]="false" (keydown)="$event.stopPropagation()")
 
 ng-template(#invitesModal)
 	.box
@@ -8,7 +8,7 @@ ng-template(#invitesModal)
 
 ng-template(#actionsModal)
 	.box
-		actions-modal((close)="modalRef.hide()" [focusTrap]="true" (keydown)="$event.stopPropagation()")
+		actions-modal((close)="modalRef.hide()" [focusTrap]="false" (keydown)="$event.stopPropagation()")
 
 .settings-box.unselectable
 	.dropdown(#dropdown="ag-dropdown" dropdown autoClose="outsideClick" [hookToCanvas]="true")
