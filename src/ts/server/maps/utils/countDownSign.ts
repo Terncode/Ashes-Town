@@ -118,8 +118,8 @@ export class CountDownSign implements SignMethods {
     		setEntityName(this.entity, text);
 
     		if (this.entity.region) {
-    			for (let i = 0; i < this.entity.region.clients.length; i++) {
-    				pushUpdateEntityToClient(this.entity.region.clients[i], this.signUpdateObj);
+    			for (let i = 0; i < this.entity.region.subClients.length; i++) {
+    				pushUpdateEntityToClient(this.entity.region.subClients[i], this.signUpdateObj);
     			}
     		}
     		this.signText = text;
@@ -148,8 +148,8 @@ export class CountDownSign implements SignMethods {
     			options: this.entity.options,
     			flags: UpdateFlags.Options
     		};
-    		for (let i = 0; i < this.entity.region.clients.length; i++) {
-    			pushUpdateEntityToClient(this.entity.region.clients[i], update);
+    		for (let i = 0; i < this.entity.region.subClients.length; i++) {
+    			pushUpdateEntityToClient(this.entity.region.subClients[i], update);
     		}
     	}
 	}

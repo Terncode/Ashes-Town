@@ -102,12 +102,12 @@ export function createNpcHealthHandler(entity: ServerEntity, onHurt?: (damage: n
 		};
 	}
 
-	const ref: HealthHandler = killabled.healthHandler = {
+	const ref: HealthHandler = killabled.health = {
 		current: health || MAX_HEALTH,
 		set: (value: number, client?: IClient) => {
 			const now = Date.now();
 			//healthDamageTaken = now;
-			killabled.healthHandler.lastUpdate = now;
+			killabled.health.lastUpdate = now;
 			const lastHealth = ref.current;
 			const newHealth = clamp(value, 0, maxHealth);
 			if (newHealth === ref.current) {

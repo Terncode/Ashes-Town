@@ -116,7 +116,8 @@ export interface ServerRegion extends Region {
 	entityUpdates: EntityUpdate[];
 	entityRemoves: number[];
 	tileUpdates: TileUpdate[];
-	clients: IClient[]; // subscribed clients
+	subClients: IClient[]; // subscribed clients
+	killables: (IClient | KillableServerEntity)[];
 	bounds: Readonly<Rect>;
 	boundsWithBorder: Readonly<Rect>;
 	subscribeBounds: Readonly<Rect>; // screen space
@@ -225,7 +226,7 @@ export interface IClient extends ClientActionsTemplate, ClientExtensions {
 	shadowed: boolean;
 	frozen: boolean;
 	supporter?: number;
-	pony: ServerEntity;
+	pony: KillableServerEntity;
 	regions: ServerRegion[];
 	map: ServerMap;
 	isSwitchingMap: boolean;
@@ -327,7 +328,7 @@ export interface HealthHandler  {
 export type Interact = (target: ServerEntity, client: IClient) => void;
 
 export interface KillableServerEntity extends ServerEntity {
-	healthHandler: HealthHandler;
+	health: HealthHandler;
 	hitboxRadius?: number;
 	landmineImmunity?: boolean;
 }

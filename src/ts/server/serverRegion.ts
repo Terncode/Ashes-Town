@@ -10,6 +10,7 @@ import { removeItem, hasFlag, random } from '../common/utils';
 import { canCollideWith } from '../common/collision';
 import { invalidateRegionsCollider, getRegionTile, invalidateRegionsWalkable, setColliderDirty, setTilesDirty } from '../common/region';
 import { hasWalkableFlag } from '../common/walkable';
+import { isKillable } from './entityUtils';
 
 const subscribeBoundsBottomPad = 3;
 
@@ -36,7 +37,8 @@ export function createServerRegion(x: number, y: number, defaultTile = TileType.
 		entityUpdates: [],
 		entityRemoves: [],
 		tileUpdates: [],
-		clients: [],
+		subClients: [],
+		killables: [],
 		entities: [],
 		movables: [],
 		colliders: [],
@@ -77,7 +79,8 @@ export function cloneServerRegion(region: ServerRegion): ServerRegion {
 		entityUpdates: [],
 		entityRemoves: [],
 		tileUpdates: [],
-		clients: [],
+		subClients: [],
+		killables: [],
 		entities: [],
 		movables: [],
 		colliders: [],
@@ -119,6 +122,9 @@ export function getSizeOfRegion(region: ServerRegion) {
 
 export function addEntityToRegion(region: ServerRegion, entity: ServerEntity, map: ServerMap) {
 	region.entities.push(entity);
+	if (isKillable(entity)) {
+		region.killables.push(entity);
+	}
 
 	if (canCollideWith(entity)) {
 		region.colliders.push(entity);
@@ -137,6 +143,9 @@ export function addEntityToRegion(region: ServerRegion, entity: ServerEntity, ma
 
 export function removeEntityFromRegion(region: ServerRegion, entity: ServerEntity, map: ServerMap) {
 	const removed = removeItem(region.entities, entity);
+	if (isKillable(entity)) {
+		removeItem(region.killables, entity);
+	}
 
 	if (canCollideWith(entity)) {
 		removeItem(region.colliders, entity);
@@ -155,6 +164,12 @@ export function replaceEntityInRegion(region: ServerRegion, oldEntity: ServerEnt
 	let invalidateColliders = false;
 	let invalidateWalkable = false;
 
+	if (isKillable(oldEntity)) {
+		removeItem(region.killables, oldEntity);
+	}
+	if (isKillable(newEntity)) {
+		removeItem(region.killables, newEntity);
+	}
 	if (canCollideWith(oldEntity)) {
 		removeItem(region.colliders, oldEntity);
 		invalidateColliders = true;

@@ -593,7 +593,7 @@ export function resetIslandMap(map: ServerMap) {
 	copyMapTiles(map, islandMapTemplate!);
 
 	for (const region of map.regions) {
-		region.clients = [];
+		region.subClients = [];
 		removePonies(region.entities);
 		removePonies(region.movables);
 		resetRegionUpdates(region);

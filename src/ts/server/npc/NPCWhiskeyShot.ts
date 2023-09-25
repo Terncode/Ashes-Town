@@ -110,8 +110,8 @@ export function createNPCWhiskeyShot(waypoints: Point[], map: ServerMap, world: 
 				entity: npc,
 				flags: UpdateFlags.Info
 			};
-			for (let i = 0; i < region.clients.length; i++) {
-				pushUpdateEntityToClient(region.clients[i], update);
+			for (let i = 0; i < region.subClients.length; i++) {
+				pushUpdateEntityToClient(region.subClients[i], update);
 			}
 		}
 	};

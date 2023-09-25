@@ -101,7 +101,7 @@ export function subscribeToRegionsInRange(client: IClient) {
 			if (isRectVisible(camera, region.subscribeBounds)) {
 				if (!isSubscribedToRegion(client, region)) {
 					timingStart('subscribeToRegion()');
-					region.clients.push(client);
+					region.subClients.push(client);
 					client.regions.push(region);
 					client.subscribes.push(encodeRegion(region, client));
 					timingEnd();
@@ -125,7 +125,7 @@ export function unsubscribeFromOutOfRangeRegions(client: IClient) {
 			if (includes(region.entities, client.pony)) {
 				DEVELOPMENT && logger.warn(`Trying to unsubscribe client from region they are in`);
 			} else {
-				removeItem(region.clients, client);
+				removeItem(region.subClients, client);
 				regions.splice(i, 1);
 				client.unsubscribes.push(region.x, region.y);
 			}
@@ -137,7 +137,7 @@ export function unsubscribeFromOutOfRangeRegions(client: IClient) {
 
 export function unsubscribeFromAllRegions(client: IClient, silent: boolean) {
 	for (const region of client.regions) {
-		removeItem(region.clients, client);
+		removeItem(region.subClients, client);
 
 		if (!silent) {
 			client.unsubscribes.push(region.x, region.y);
@@ -203,10 +203,10 @@ export function commitRegionUpdates(regions: ServerRegion[]) {
 
 	for (const region of regions) {
 		if (region.entityUpdates.length || region.entityRemoves.length || region.tileUpdates.length) {
-			if (region.clients.length) {
+			if (region.subClients.length) {
 				const data = encodeUpdate(region);
 
-				for (const client of region.clients) {
+				for (const client of region.subClients) {
 					client.regionUpdates.push(data);
 				}
 			}
@@ -230,7 +230,7 @@ export function transferToRegion(entity: ServerEntity, region: ServerRegion, map
 	addEntityToRegion(region, entity, map);
 
 	if (!isEntityShadowed(entity)) {
-		for (const client of region.clients) {
+		for (const client of region.subClients) {
 			if (!oldRegion || !isSubscribedToRegion(client, oldRegion)) {
 				pushAddEntityToClient(client, entity);
 			}
@@ -245,7 +245,7 @@ export function addToRegion(entity: ServerEntity, region: ServerRegion, map: Ser
 	if (isEntityShadowed(entity)) {
 		pushAddEntityToClient(entity.client, entity);
 	} else {
-		for (const client of region.clients) {
+		for (const client of region.subClients) {
 			if (!entity.client || client.mod >= RoleState.Op || !isHiddenBy(entity.client, client)) {
 				pushAddEntityToClient(client, entity);
 			}

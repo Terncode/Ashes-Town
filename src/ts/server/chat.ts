@@ -365,7 +365,7 @@ export function sayToAll(
 	entity: ServerEntity, message: string, censoredMessage: string, type: MessageType, settings: GameServerSettings
 ) {
 	if (entity.region) {
-		for (const client of entity.region.clients) {
+		for (const client of entity.region.subClients) {
 			sayToClient(client, entity, message, censoredMessage, type, settings);
 		}
 	}
@@ -402,7 +402,7 @@ export function sayToAllInLocale(
 	entity: ServerEntity, message: number, censoredMessage: number, type: MessageType, settings: GameServerSettings
 ) {
 	if (entity.region) {
-		for (const client of entity.region.clients) {
+		for (const client of entity.region.subClients) {
 			sayToClient(client, entity, client.localization.get(message), client.localization.get(censoredMessage), type, settings);
 		}
 	}

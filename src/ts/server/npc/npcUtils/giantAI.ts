@@ -146,7 +146,7 @@ export class GiantAI extends DeadlyChaseNPCCore implements SignMethods {
 	}
 
 	async onTrigger(sign: CountDownSign, _delta: number, _now: number) {
-		if (sign.entity.region!.clients.length === 0) {
+		if (sign.entity.region!.subClients.length === 0) {
 			sign.reset();
 			return;
 		}
@@ -284,7 +284,7 @@ export class GiantAI extends DeadlyChaseNPCCore implements SignMethods {
 
 	private damageInRange(x: number, y: number, region: ServerRegion, deathLocale: string | number, multiplayer =  1,  range?: number) {
 		const damagedClients: IClient[] = [];
-		for (const client of region.clients) {
+		for (const client of region.subClients) {
 			if (!client.dead && !client.isSwitchingMap) {
 				const dmg = clamp(this.calculateDamage(x, y, client.pony.x, client.pony.y, range) * multiplayer, 0, MAX_HEALTH);
 				if (dmg) {
@@ -307,7 +307,7 @@ export class GiantAI extends DeadlyChaseNPCCore implements SignMethods {
 			if (!includes(ignore, killable)) {
 				const dmg = this.calculateDamage(x, y, killable.x, killable.y, range);
 				if (dmg) {
-					killable.healthHandler.set(killable.healthHandler.current - dmg);
+					killable.health.set(killable.health.current - dmg);
 				}
 			}
 		}
@@ -317,7 +317,7 @@ export class GiantAI extends DeadlyChaseNPCCore implements SignMethods {
 	async jump(): Promise<boolean> {
 		this.nextJump = -100;
 
-		if (this.killableNPC && this.killableNPC.region && this.killableNPC.region.clients.length) {
+		if (this.killableNPC && this.killableNPC.region && this.killableNPC.region.subClients.length) {
 			// Do not jump while in water
 			const tile = getTile(this.map, this.killableNPC.x, this.killableNPC.y);
 			if (tile === TileType.Water ||

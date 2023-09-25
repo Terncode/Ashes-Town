@@ -367,7 +367,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	const dummyUpdater = add(entities.dummy(143, 140));
 	let d = 0;
 	dummyUpdater.serverUpdate = (delta) => {
-		if (dummyUpdater.region?.clients.length) {
+		if (dummyUpdater.region?.subClients.length) {
 			d += delta;
 			if (d > 5) {
 				d = 0;
@@ -1983,8 +1983,8 @@ export function createCopyMainMap(world: World): ServerMap {
 								entity: selfTrade,
 								flags: UpdateFlags.State | UpdateFlags.Info
 							};
-							for (let i = 0; i < region.clients.length; i++) {
-								pushUpdateEntityToClient(region.clients[i], update);
+							for (let i = 0; i < region.subClients.length; i++) {
+								pushUpdateEntityToClient(region.subClients[i], update);
 							}
 						}
 						const selfClient = new Proxy(client, {

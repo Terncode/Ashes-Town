@@ -419,5 +419,5 @@ export function setWayPoints(map: ServerMap, wayPoints: Point[][]) {
 }
 
 export function isKillable(entity: ServerEntity | undefined): entity is KillableServerEntity {
-	return entity ? 'healthHandler' in entity : false;
+	return entity ? 'health' in entity : false;
 }

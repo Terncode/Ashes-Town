@@ -177,7 +177,7 @@ export class World {
 			});
 			Object.assign(map.state, { weather });
 			map.regions.forEach(region => {
-				region.clients.forEach(client => {
+				region.subClients.forEach(client => {
 					client.mapUpdate(map.state);
 				});
 			});
@@ -1089,7 +1089,7 @@ export class World {
 		this.serverServices.services.notifications.dismissAll(client);
 
 		if (client.pony.region) {
-			for (const c of client.pony.region.clients) {
+			for (const c of client.pony.region.subClients) {
 				if (c !== client) {
 					pushRemoveEntityToClient(c, client.pony);
 				}

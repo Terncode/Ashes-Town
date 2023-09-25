@@ -270,7 +270,7 @@ export class DeadlyChaseNPCCore implements AI {
 			return false;
 		}
 		const region = getRegionGlobal(this.serverMap, x, y);
-		const targets = [...region.clients]
+		const targets = [...region.subClients]
 			.sort((a,b) => distanceXY(x, y, a.pony.x, a.pony.y) > distanceXY(x, y, b.pony.x, b.pony.y) ? 1 : -1)
 			.filter(e => !e.isSwitchingMap && !e.dead && (distanceXY(e.pony.x, e.pony.y, x, y) < this.MAX_DISTANCE) && (this.boundaries ? this.boundaries.some(b => pointInOrEdgeRect(e.pony.x, e.pony.y, b)) : true));
 		if (force || (targets && targets[0])) {
@@ -355,7 +355,7 @@ export class DeadlyChaseNPCCore implements AI {
 				damage = clamp(Math.round(newDamage), 0, this.MAX_DAMAGE);
 			}
 			const actualDamage = random(damage * 0.75, damage || 1);
-			for (const c of this.entity.region.clients) {
+			for (const c of this.entity.region.subClients) {
 				const dist = distance(c.pony, this.entity);
 				sendAction(this.entity, Action.MeleeAttack);
 				if (dist < this.ATTACK_RANGE) {
@@ -379,7 +379,7 @@ export class DeadlyChaseNPCCore implements AI {
 		}
 	}
 	protected findNextSuitableTargets(region: ServerRegion) {
-		return [...region.clients]
+		return [...region.subClients]
 			.sort((a,b) => distance(this.entity!, a.pony) > distance(this.entity!, b.pony) ? 1 : -1)
 			.filter(e => !e.isSwitchingMap && !e.dead && (distance(e.pony, this.entity!) < this.MAX_DISTANCE) && this.isInValidArea(e.pony.x, e.pony.y));
 	}

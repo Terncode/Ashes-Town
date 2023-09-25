@@ -110,8 +110,8 @@ export function writeOneEntity(writer: BinaryWriter, entity: ServerEntity, clien
 	if (entity.client) {
 		health = entity.client.health.current || 0;
 		flags |= UpdateFlags.Health;
-	} else if ((entity as KillableServerEntity).healthHandler) {
-		health = (entity as KillableServerEntity).healthHandler.current || 0;
+	} else if ((entity as KillableServerEntity).health) {
+		health = (entity as KillableServerEntity).health.current || 0;
 		flags |= UpdateFlags.Health;
 	}
 

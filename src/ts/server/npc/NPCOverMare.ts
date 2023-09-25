@@ -90,8 +90,8 @@ export function createNPCOvermare(x: number, y: number, world: World) {
 				entity: npc,
 				flags: UpdateFlags.State | UpdateFlags.Info
 			};
-			for (let i = 0; i < region.clients.length; i++) {
-				pushUpdateEntityToClient(region.clients[i], update);
+			for (let i = 0; i < region.subClients.length; i++) {
+				pushUpdateEntityToClient(region.subClients[i], update);
 			}
 		}
 	};

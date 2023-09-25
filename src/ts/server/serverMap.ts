@@ -512,7 +512,7 @@ export function updateMapState(map: ServerMap, update: Partial<MapState>) {
 	Object.assign(map.state, update);
 
 	for (const region of map.regions) {
-		for (const client of region.clients) {
+		for (const client of region.subClients) {
 			client.mapUpdate(map.state);
 		}
 	}
@@ -520,7 +520,7 @@ export function updateMapState(map: ServerMap, update: Partial<MapState>) {
 
 export function hasAnyClients(map: ServerMap) {
 	for (const region of map.regions) {
-		if (region.clients.length > 0) {
+		if (region.subClients.length > 0) {
 			return true;
 		}
 	}

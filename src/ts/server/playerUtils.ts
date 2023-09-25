@@ -1,4 +1,4 @@
-import { IClient, ServerEntity, Reporter, TokenData, ServerMap, HistoryAction, HealthHandler } from './serverInterfaces';
+import { IClient, ServerEntity, Reporter, TokenData, ServerMap, HistoryAction, HealthHandler, KillableServerEntity } from './serverInterfaces';
 import { IAccount, ICharacter, UpdateAccount, IOriginInfo, findFriendIds } from './db';
 import * as entities from '../common/entities';
 import { isShadowed, isMuted, supporterData } from '../common/adminUtils';
@@ -130,13 +130,14 @@ export function createClient(
 	client.reporter = reporter;
 	client.account = account;
 	client.character = character;
-	client.pony = pony;
+	client.pony = pony as KillableServerEntity;
+	client.pony.health = client.health = createHealthHandler(client, client.characterState.health || MAX_HEALTH);
+
 	client.map = defaultMap;
 	client.map.clientCount++;
 	client.isSwitchingMap = false;
 	client.inventory = createClientInventory(client, inventoriesHandler);
 	client.money = createMoneyHandler(client);
-	client.health = createHealthHandler(client, client.characterState.health || MAX_HEALTH);
 	client.lastWaterDamage = 0;
 	client.lastShot = 0;
 
@@ -1707,10 +1708,10 @@ export function meleeAttack(client: IClient, weapon: WeaponDescriptionMelee, wor
 						const dist = distance(entity, bounds[1]);
 						const maxDist = Math.max(bounds[0].w, bounds[0].h);
 						const totalDamage = 1 - dist / maxDist; //clamp(dist / maxDist, 0.25, 1);
-						const health = entity.healthHandler.current;
+						const health = entity.health.current;
 						const maxDamage = weapon.specifications.damage * totalDamage;
 						const damage = random(maxDamage * 0.9, maxDamage || 1);
-						entity.healthHandler.set(Math.round(health - damage), client);
+						entity.health.set(Math.round(health - damage), client);
 
 					}
 

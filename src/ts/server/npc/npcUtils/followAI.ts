@@ -42,7 +42,7 @@ export function createFollowNpc(x: number, y: number, name: string, info: string
 			findCloses = 0;
 			let clients: IClient[] = [];
 			for (const region of monitoringRegions) {
-				for (const client of region.clients) {
+				for (const client of region.subClients) {
 					pushUniq(clients, client);
 				}
 			}

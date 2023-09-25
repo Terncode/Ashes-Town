@@ -466,7 +466,7 @@ export function convertToKillable(entity: ServerEntity, serverMap: ServerMap, wo
 			if (entity.reset) {
 				entity.reset();
 			}
-			killable.healthHandler.set(maxHealth);
+			killable.health.set(maxHealth);
 			entity.serverUpdate = ref;
 			world.addEntity(entity, serverMap);
 			pushUniq(serverMap.killable, entity);
@@ -857,7 +857,7 @@ export function createStableDoor(x: number, y: number, type: 'medical' | 'securi
 			collider.trigger = triggerLogic;
 
 			if (cRef.region) { // fallback server side logic to get player off the trigger
-				for (const client of cRef.region.clients) {
+				for (const client of cRef.region.subClients) {
 					if (isEntityInBounds(cRef, client.pony, 0)) {
 						triggerLogic(client.pony, client);
 					}
@@ -1115,8 +1115,8 @@ export function createLandmine(x: number, y: number, map: ServerMap, add: (entit
 		// };
 		if (hasFlag(map.flags, MapFlags.EnableMelee)) {
 			const max = 5;
-			if (ash.region && ash.region.clients) {
-				const clients = ash.region.clients.filter(c => distanceXY(c.pony.x, c.pony.y, x,y) < max);
+			if (ash.region && ash.region.subClients) {
+				const clients = ash.region.subClients.filter(c => distanceXY(c.pony.x, c.pony.y, x,y) < max);
 				for (const client of clients) {
 					const dist = distanceXY(client.pony.x, client.pony.y, x,y);
 					const h = client.health.current;
@@ -1135,10 +1135,10 @@ export function createLandmine(x: number, y: number, map: ServerMap, add: (entit
 				for (const killable of killableInRange) {
 					if (killable.landmineImmunity) continue;
 					const dist = distanceXY(killable.x, killable.y, x,y);
-					const h = killable.healthHandler.current;
+					const h = killable.health.current;
 					const a = 1 - (dist / max);
 					const sub = (a * MAX_HEALTH) * 1.25;
-					killable.healthHandler.set(Math.round(h - sub));
+					killable.health.set(Math.round(h - sub));
 				}
 			}
 		} else {
