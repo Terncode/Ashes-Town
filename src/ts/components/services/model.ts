@@ -401,8 +401,11 @@ export class Model {
 		}
 		const { headers, params } = this.getRequestOptions();
 		const res = await fetch(`/api/game/map-tile/${version}/${type}/${x}-${y}.png?${params.toString()}`, {
-			headers, cache: 'force-cache'
+			headers, cache: DEVELOPMENT ? 'no-cache' : 'force-cache'
 		});
+		if (!res.ok  || res.status >= 300 || res.status < 200) {
+			throw new Error(`Unable to load chunk ${x}-${y} ${res.status}`);
+		}
 
 		const blob = await res.blob();
 		const url = URL.createObjectURL(blob);

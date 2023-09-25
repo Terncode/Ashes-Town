@@ -35,6 +35,7 @@ export class gameMapModal implements OnInit, OnDestroy {
 	@Output() notify = new EventEmitter();
 	private subscriptions: Subscription[] = [];
 	private loadingCanvas: HTMLCanvasElement;
+	private failedCanvas!: HTMLCanvasElement;
 	private offset = point(0, 0);
 	lastMouseDown?: Point;
 	hover = point(0, 0);
@@ -42,27 +43,38 @@ export class gameMapModal implements OnInit, OnDestroy {
 	private disableWalker = () => true;
 	private lastTouchScale?: number;
 	private points: Point[] = [];
+
 	//private ghosting = new FixLengthArray<HTMLCanvasElement>(5);
 
 	constructor(private game: PonyTownGame, public modalService: BsModalService) {
-		this.loadingCanvas = createCanvas(REGION_WIDTH, REGION_HEIGHT);
+		this.loadingCanvas = this.drawTemplate('Loading...');
+		this.failedCanvas = this.drawTemplate('Failed');
 		attachDebugMethod('gameMap', this);
 	}
 	ngOnInit() {
 		this.game.input.addWalkDisabler(this.disableWalker);
-		const ctx = this.loadingCanvas.getContext('2d')!;
-		ctx.fillStyle = '#000000';
-		ctx.fillRect(0, 0, this.loadingCanvas.width, this.loadingCanvas.height);
-		ctx.fillStyle = ctx.strokeStyle = '#54bb2d';
-		ctx.strokeRect(0, 0, this.loadingCanvas.width, this.loadingCanvas.height);
 		this.subscriptions.push(this.game.onFrame.subscribe(() => this.draw()));
 		this.offset.x = (((this.location.x * this.scale) * ((tileWidth / this.scale) / 4)) - ((window.innerWidth / this.scale) * 0.9) / 2);
 		this.offset.y = (((this.location.y * this.scale) * ((tileHeight / this.scale) / 4)) - ((window.innerHeight / this.scale) * 0.9) / 2);
 		this.draw();
 		// not using timeout here causes some event ordering issues on mobile devices, and the modal stucks being open
 		// in case it still happens on some devices (unlikely), would make sense to increse the delay
-		setTimeout(() => this.notify.emit(), 250);
+		setTimeout(() => {
+			this.notify.emit();
+		}, 250);
 	}
+	drawTemplate(text: string) {
+		const canvas = createCanvas(REGION_WIDTH, REGION_HEIGHT);
+		const ctx = canvas.getContext('2d')!;
+		ctx.fillStyle = '#0f240e';
+		ctx.fillRect(0, 0, canvas.width, canvas.height);
+		ctx.fillStyle = ctx.strokeStyle = '#29ad26';
+		ctx.strokeRect(0, 0, canvas.width, canvas.height);
+		ctx.fillText(text, 32, 32);
+		return canvas;
+	}
+
+
 	ngOnDestroy() {
 		this.game.input.removeWalkDisabler(this.disableWalker);
 		for (const sub of this.subscriptions) {
@@ -96,9 +108,13 @@ export class gameMapModal implements OnInit, OnDestroy {
 		const width = canvas.width = rect.width - 2;
 		const height = canvas.height = rect.height - 2;
 
-		const {wMax, hMax, regionHeight, regionWidth } = this.getAndCorrectValues(width, height);
+		const { wMax, hMax, regionHeight, regionWidth, regionsX, regionsY } = this.getAndCorrectValues(width, height);
 		const xOff = this.offset.x = clamp(this.offset.x, 0, wMax);
 		const yOff = this.offset.y = clamp(this.offset.y, 0, hMax);
+
+		const rx = regionsX * REGION_WIDTH / MINIMAP_SCALE;
+		const ry = regionsY * REGION_HEIGHT / MINIMAP_SCALE;
+
 		const player = this.game.player;
 
 		const ctx = canvas.getContext('2d')!;
@@ -123,9 +139,11 @@ export class gameMapModal implements OnInit, OnDestroy {
 				const yo = y + yOffs;
 				const cmx = this.getChunkX(xo / this.scale);
 				const cmy = this.getChunkY(yo / this.scale);
+				if (cmx < 0 || cmy < 0 || cmx >= rx || cmy >= ry)
+					continue;
+
 				const xoc = (x - (xOffC * this.scale));
 				const yoc = (y - (yOffC * this.scale));
-
 				const data = this.getChunk(cmx, cmy);
 				if (data) {
 					ctx.drawImage(data, xoc, yoc, regionWidth, regionHeight);
@@ -153,7 +171,7 @@ export class gameMapModal implements OnInit, OnDestroy {
 		// ctxFade.putImageData(imageData, 0, 0);
 		// this.ghosting.push(canvasFade);
 	};
-	getAndCorrectValues(width: number, height: number): {wMax: number, hMax: number, regionHeight: number, regionWidth: number} {
+	getAndCorrectValues(width: number, height: number): {wMax: number, hMax: number, regionHeight: number, regionWidth: number, regionsX: number, regionsY: number} {
 		const regionHeight = REGION_HEIGHT * this.scale;
 		const regionWidth = REGION_WIDTH * this.scale;
 		const minimapScale = MINIMAP_SCALE * this.scale;
@@ -174,11 +192,11 @@ export class gameMapModal implements OnInit, OnDestroy {
 			return this.getAndCorrectValues(width, height);
 		}
 
-		return { wMax, hMax, regionHeight, regionWidth };
+		return { wMax, hMax, regionHeight, regionWidth, regionsX, regionsY };
 	}
 
 	private drawPoint(ctx: CanvasRenderingContext2D, x: number, y: number) {
-		ctx.fillStyle = '#54bb2d';
+		ctx.fillStyle = '#29ad26';
 		ctx.fillRect(x - 5, y - 5, 10, 10);
 		ctx.fillStyle = '#000000';
 
@@ -278,6 +296,7 @@ export class gameMapModal implements OnInit, OnDestroy {
 			}
 
 		}).catch(() => {
+			this.imageMap.set(key, this.failedCanvas);
 			setTimeout(() => {
 				this.imageMap.delete(key);
 			}, SECOND * 10);
