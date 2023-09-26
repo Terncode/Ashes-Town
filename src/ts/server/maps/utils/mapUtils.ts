@@ -9,8 +9,8 @@ import { updateTileIndices } from '../../../common/tileUtils';
 import { generateRegionCollider, generateRegionWalkableMap, getRegionGlobal } from '../../../common/region';
 import { PONY_TYPE, tileWidth, tileHeight, REGION_SIZE, MAX_HEALTH, MINUTE, SECOND } from '../../../common/constants';
 import { sayTo, saySystem } from '../../chat';
-import { setEntityName, updateEntityVelocity, setEntityAnimation, stopMoving } from '../../entityUtils';
-import { includes, hasFlag, distanceXY, pushUniq, removeItem, delay, sample, random, clamp, point } from '../../../common/utils';
+import { setEntityName, updateEntityVelocity, setEntityAnimation, stopMoving, findEntitiesAt } from '../../entityUtils';
+import { includes, hasFlag, distanceXY, delay, sample, random, clamp, point } from '../../../common/utils';
 import { decreasesDrunk, holdItem, killPlayer, teleportTo } from '../../playerUtils';
 import { noop } from 'lodash';
 import { findEntities, } from '../../serverMap';
@@ -26,6 +26,7 @@ import { isFacingRight, isInTheAir } from '../../../common/entityUtils';
 import { isEntityColliding } from '../../../common/collision';
 import { createNpcHealthHandler } from '../../npc/npcUtils/npcUtils';
 import { isEntityInBounds } from '../../../common/bounds';
+import { rect } from '../../../common/rect';
 
 export type AddFunction = (entity: ServerEntity) => ServerEntity;
 export const worldForTemplates: any = {
@@ -461,7 +462,6 @@ export function convertToKillable(entity: ServerEntity, serverMap: ServerMap, wo
 		}
 		entity.serverUpdate = noop;
 		stopMoving(entity, Date.now());
-		removeItem(serverMap.killable, entity);
 		timeout = setTimeout(() => {
 			if (entity.reset) {
 				entity.reset();
@@ -469,10 +469,8 @@ export function convertToKillable(entity: ServerEntity, serverMap: ServerMap, wo
 			killable.health.set(maxHealth);
 			entity.serverUpdate = ref;
 			world.addEntity(entity, serverMap);
-			pushUniq(serverMap.killable, entity);
 		}, respawnTime);
 	}, maxHealth);
-	serverMap.killable.push(killable);
 	return killable;
 }
 
@@ -1115,31 +1113,17 @@ export function createLandmine(x: number, y: number, map: ServerMap, add: (entit
 		// };
 		if (hasFlag(map.flags, MapFlags.EnableMelee)) {
 			const max = 5;
-			if (ash.region && ash.region.subClients) {
-				const clients = ash.region.subClients.filter(c => distanceXY(c.pony.x, c.pony.y, x,y) < max);
-				for (const client of clients) {
-					const dist = distanceXY(client.pony.x, client.pony.y, x,y);
-					const h = client.health.current;
-					const a = 1 - (dist / max);
-					const sub = (a * MAX_HEALTH) * 1.25;
-					const newHealth = Math.round(h - sub);
-					if (newHealth <= 0) {
-						killPlayer(client, lDeathLandMine);
-					} else {
-						client.health.set(Math.round(h - sub));
-					}
-				}
-			}
-			if (map.killable) {
-				const killableInRange = map.killable.filter(e => distanceXY(e.x, e.y, x,y) < (e.hitboxRadius ?? max));
-				for (const killable of killableInRange) {
-					if (killable.landmineImmunity) continue;
-					const dist = distanceXY(killable.x, killable.y, x,y);
-					const h = killable.health.current;
-					const a = 1 - (dist / max);
-					const sub = (a * MAX_HEALTH) * 1.25;
-					killable.health.set(Math.round(h - sub));
-				}
+			const gen = findEntitiesAt(map, x,y, rect(-10, -10, 20, 20), true);
+			while (true) {
+				const entity = gen.next().value;
+				if (!entity || entity?.client?.dead || entity?.landmineImmunity)
+					break;
+
+				const dist = distanceXY(entity.x, entity.y, x,y);
+				const h = entity.health.current;
+				const a = 1 - (dist / max);
+				const sub = (a * MAX_HEALTH) * 1.25;
+				entity.health.set(Math.round(h - sub), lDeathLandMine);
 			}
 		} else {
 			addExplosionArea().trigger = (_, client) => {

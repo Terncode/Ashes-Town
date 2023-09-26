@@ -119,7 +119,7 @@ export class TemporaryEntities implements IClientService {
 		const entityRaw = createAnEntity(type, 0, x, y, emptyOptions, mockPaletteManager, client.map.world);
 		entityRaw.state |= EntityState.Editable;
 		const bounds = getCampfireBoundary(entityRaw);
-		const generator = findEntitiesAt(client.map, x, y, bounds);
+		const generator = findEntitiesAt(client.map, x, y, bounds, false);
 		const accountId = client.accountId;
 		if (canPlaceFireEntity(entityRaw, client.pony, bounds, client.map, () => generator.next().value)) {
 			const entities = this.clientTempEntities.get(accountId) || [];
@@ -208,7 +208,7 @@ export class TemporaryEntities implements IClientService {
 			const campFire = entities.find(e => e.entity === entity);
 			if (campFire && campFire.serverMap === client.map) {
 				const bounds = getCampfireBoundary(campFire.entity);
-				const generator = findEntitiesAt(campFire.serverMap, x, y, bounds);
+				const generator = findEntitiesAt(campFire.serverMap, x, y, bounds, false);
 				if (canPlaceFireEntity(point(x, y), client.pony, bounds, campFire.serverMap, () => {
 					while (true) {
 						const ent = generator.next().value;

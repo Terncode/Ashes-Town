@@ -117,7 +117,7 @@ export interface ServerRegion extends Region {
 	entityRemoves: number[];
 	tileUpdates: TileUpdate[];
 	subClients: IClient[]; // subscribed clients
-	killables: (IClient | KillableServerEntity)[];
+	killables: KillableServerEntity[];
 	bounds: Readonly<Rect>;
 	boundsWithBorder: Readonly<Rect>;
 	subscribeBounds: Readonly<Rect>; // screen space
@@ -178,7 +178,6 @@ export interface ServerMap extends IMap<ServerRegion> {
 	editableWallLimits?: number;
 	editableObjectLimits: number;
 	tileChangeRange: number;
-	killable: KillableServerEntity[]
 
 	updateMap?: (world: World, map: ServerMap, season: Season, holiday: Holiday) => void;
 }
@@ -319,7 +318,7 @@ export interface IClient extends ClientActionsTemplate, ClientExtensions {
 }
 
 export interface HealthHandler  {
-	set: (value: number, client?: IClient) => number;
+	set: (value: number, localizationIndex?: string | number | undefined, client?: IClient) => number;
 	current: number;
 	lastUpdate: number;
 	lastTakenDamage: number;

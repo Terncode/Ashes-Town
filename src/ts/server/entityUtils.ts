@@ -255,7 +255,9 @@ export function pushUpdateTileToClient(client: IClient, x: number, y: number, ty
 
 // other helpers
 
-export function *findEntitiesAt(map: ServerMap, x: number, y: number, rect: Rect): Generator<ServerEntity, undefined, undefined> {
+export function findEntitiesAt(map: ServerMap, x: number, y: number, rect: Rect, killable: false): Generator<ServerEntity, undefined, undefined>
+export function findEntitiesAt(map: ServerMap, x: number, y: number, rect: Rect, killable: true): Generator<KillableServerEntity, undefined, undefined>
+export function *findEntitiesAt(map: ServerMap, x: number, y: number, rect: Rect, killable: boolean): Generator<ServerEntity, undefined, undefined> {
 	const xx = x + rect.x;
 	const yy = y + rect.y;
 
@@ -274,8 +276,9 @@ export function *findEntitiesAt(map: ServerMap, x: number, y: number, rect: Rect
 		for (let yyy = ry; yyy < yh; yyy += REGION_SIZE) {
 			const region = map.regions[map.regionsX * ((yyy / REGION_SIZE) | 0) + ((xxx / REGION_SIZE) | 0)];
 			if (region) {
-				for (let i = 0; i < region.entities.length; i++) {
-					const entity = region.entities[i];
+				const arr = killable ? region.killables : region.entities;
+				for (let i = 0; i < arr.length; i++) {
+					const entity = arr[i];
 					if (pointInXYWH(entity.x, entity.y, xx, yy, xw, ry)) {
 						yield entity;
 					}

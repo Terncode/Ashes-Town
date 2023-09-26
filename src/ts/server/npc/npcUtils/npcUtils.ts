@@ -88,7 +88,6 @@ export function getNpcWithCollider(x: number, y: number, name: string, info: str
 	return [npc, getNpcCollider(npc)];
 }
 
-// NOTE: You still have to register killable by adding entity to map.killable to make it work
 export function createNpcHealthHandler(entity: ServerEntity, onHurt?: (damage: number, source?: IClient) => void,  onKill?: (source?: IClient) => void, fixedHealth?: number): KillableServerEntity {
 	const maxHealth = fixedHealth ? fixedHealth : MAX_HEALTH;
 	const killabled = entity as KillableServerEntity;
@@ -104,7 +103,7 @@ export function createNpcHealthHandler(entity: ServerEntity, onHurt?: (damage: n
 
 	const ref: HealthHandler = killabled.health = {
 		current: health || MAX_HEALTH,
-		set: (value: number, client?: IClient) => {
+		set: (value: number, _, client?: IClient) => {
 			const now = Date.now();
 			//healthDamageTaken = now;
 			killabled.health.lastUpdate = now;

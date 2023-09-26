@@ -5,7 +5,7 @@ import * as entities from '../../../common/entities';
 import { isFacingRight } from '../../../common/entityUtils';
 import { Action, CreateEntityMethod, CreateInventoryItem, EntityFlags, Expression, InventoryItem, Point, PonyOptions, Rect, WeaponDescription } from '../../../common/interfaces';
 import { getRegionGlobal } from '../../../common/region';
-import { /*attachDebugMethod,*/ clamp, distance, distanceXY, last, point,  pointInOrEdgeRect, pushUniq, random, randomPoint, removeItem, sample, shuffle, times } from '../../../common/utils';
+import { /*attachDebugMethod,*/ clamp, distance, distanceXY, last, point,  pointInOrEdgeRect, random, randomPoint, sample, shuffle, times } from '../../../common/utils';
 import { encryptInfo } from '../../characterUtils';
 import { AI } from '../../controllers/aiController';
 import { createRandomDialogue, createSpeechDialogue, DialogHandler, RandomDialogueOptions, SpeechDialogOptions } from '../../dialogues';
@@ -190,7 +190,6 @@ export class DeadlyChaseNPCCore implements AI {
 			this.entity.landmineImmunity = this.behavior.killableConfig.landmineImmunity;
 		}
 
-		pushUniq(this.serverMap.killable, killable);
 		this.add(killable);
 		if (this.spawnable.doNotDespawn) {
 			this.automaticallyDespawn = setTimeout(() => this.despawn(), HOUR);
@@ -205,7 +204,6 @@ export class DeadlyChaseNPCCore implements AI {
 		this.clearAutomaticallyDespawnTimeout();
 		if (this.entity) {
 			this.remove(this.entity);
-			removeItem(this.serverMap.killable, this.entity);
 			this.entity = undefined;
 			this.dialogHandler = undefined;
 		}

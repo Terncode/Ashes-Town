@@ -1689,7 +1689,6 @@ export function meleeAttack(client: IClient, weapon: WeaponDescriptionMelee, wor
 			if (isKillable(entity)) {
 				const pony = client.pony;
 				//const right = isFacingRight(pony);
-				const map = client.map;
 				//const offset = 1;
 				//const xOff = right ? -offset : offset;
 				//const x = pony.x - xOff;
@@ -1704,15 +1703,15 @@ export function meleeAttack(client: IClient, weapon: WeaponDescriptionMelee, wor
 					bounds[1].x = toWorldX(bounds[1].x);
 					bounds[1].y = toWorldY(bounds[1].y);
 					const hit = pointInXYWH(entity.x, entity.y, bounds[0].x, bounds[0].y, bounds[0].w, bounds[0].h);
-					if (hit && includes(map.killable, entity)) {
+
+					if (hit && entity.region && includes(entity.region.killables, entity) && entity.type !== PONY_TYPE) {
 						const dist = distance(entity, bounds[1]);
 						const maxDist = Math.max(bounds[0].w, bounds[0].h);
 						const totalDamage = 1 - dist / maxDist; //clamp(dist / maxDist, 0.25, 1);
 						const health = entity.health.current;
 						const maxDamage = weapon.specifications.damage * totalDamage;
 						const damage = random(maxDamage * 0.9, maxDamage || 1);
-						entity.health.set(Math.round(health - damage), client);
-
+						entity.health.set(Math.round(health - damage), undefined, client);
 					}
 
 					// server hitbox visual
@@ -1939,7 +1938,7 @@ export function createMoneyHandler(client: IClient): IClient['money'] {
 export function createHealthHandler(client: IClient, currentHealth: number): HealthHandler {
 	const ref: HealthHandler = {
 		current: currentHealth,
-		set: (value: number) => {
+		set: (value: number, localizationIndex) => {
 			if (client.dead && value !== 100)
 				return 0;
 
@@ -1959,7 +1958,7 @@ export function createHealthHandler(client: IClient, currentHealth: number): Hea
 
 			ref.current = newHealth;
 			if (ref.current <= 0) {
-				killPlayer(client, lDeathOutOfHealth);
+				killPlayer(client, localizationIndex || lDeathOutOfHealth);
 				return 0;
 			} else {
 				updateEntityHealth(client.pony, ref.current);
