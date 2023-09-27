@@ -9395,7 +9395,7 @@ export function createMainMap(world: World): ServerMap {
 
 	const spawnableRaider1: AutoSpawnable = {
 		spawnables: [
-			{ name: 'Green', info: 'JBdzgEz/AElV/7yDg///1NT/dkZG/36Rcf+FoYz/ssek//+lAP+eiRj/fHFW/4NkVv98ZUb/bWo8/3h5SP8uNSL/JTMN/ys6Ev9SXkv/NzgB/3NKSv9zgEwAcWU3susKmAhUAIABWAgEAYAEygAT8AAYATkJbsiBjojRInRKjROggAAkE0AFQYaAtjXPChgoQjJBACcEEtIB5aiAAICAAIAEGEtIAAJQCSWuAA==' }
+			{ name: 'UNNAMED Green', info: 'JBdzgEz/AElV/7yDg///1NT/dkZG/36Rcf+FoYz/ssek//+lAP+eiRj/fHFW/4NkVv98ZUb/bWo8/3h5SP8uNSL/JTMN/ys6Ev9SXkv/NzgB/3NKSv9zgEwAcWU3susKmAhUAIABWAgEAYAEygAT8AAYATkJbsiBjojRInRKjROggAAkE0AFQYaAtjXPChgoQjJBACcEEtIB5aiAAICAAIAEGEtIAAJQCSWuAA==' }
 		],
 		doNotDespawn: true,
 		spawnSafe: point(10.5, 117),
@@ -9407,7 +9407,7 @@ export function createMainMap(world: World): ServerMap {
 	};
 	const spawnableRaider2: AutoSpawnable = {
 		spawnables: [
-			{ name: 'Fire', info: 'JBheMzP/xGIX/+C0tP//a7P/51WG/8g2UP/ALi7/RwAA//+lAP//qBb/lUBp/yseIf8oFRX/JwgI/0w6Ov9FFhb/awAA/zQUFP9MJSX/////AG8tLf9IKir/Tx4e/29vbwDvhLMIVBTAAUUIBAHlAAn/wABwABw4mBCmP9SQhi9AKAOgxSfIAAJglAEUvQoAZhQA3CAI5/FBJAKGENMxj+AojKfEAGywhD8AIEANoEANgIA0zGP4AAJoCFYpW15sYwA=' }
+			{ name: 'UNNAMED Fire', info: 'JBheMzP/xGIX/+C0tP//a7P/51WG/8g2UP/ALi7/RwAA//+lAP//qBb/lUBp/yseIf8oFRX/JwgI/0w6Ov9FFhb/awAA/zQUFP9MJSX/////AG8tLf9IKir/Tx4e/29vbwDvhLMIVBTAAUUIBAHlAAn/wABwABw4mBCmP9SQhi9AKAOgxSfIAAJglAEUvQoAZhQA3CAI5/FBJAKGENMxj+AojKfEAGywhD8AIEANoEANgIA0zGP4AAJoCFYpW15sYwA=' }
 		],
 		doNotDespawn: true,
 		spawnSafe: point(10.5, 117),
@@ -9419,7 +9419,7 @@ export function createMainMap(world: World): ServerMap {
 	};
 	const spawnableRaider3: AutoSpawnable = {
 		spawnables: [
-			{ name: 'Batty', info: 'JBN5aYP/+w8A//D/lP93TGv/hkVO/3FATf9sAgL/raiu/x6Q//9qXHL/RjlO//+lAP97BAT/NiwW/1NGKv87MTv/ZlJz/3lpgwBQOl7/6wKbAFQiAASFCAQB5QAJ+CAQhYcLAxzBwwAiqAVNKAUEAilwAAYI0ANS4SOfCicOC2GChBzYQAQkQke6ICSD4IAwDYEIQxABAAFBgB5BgB4BAABiAYSUwA==' }
+			{ name: 'UNNAMED Batty', info: 'JBN5aYP/+w8A//D/lP93TGv/hkVO/3FATf9sAgL/raiu/x6Q//9qXHL/RjlO//+lAP97BAT/NiwW/1NGKv87MTv/ZlJz/3lpgwBQOl7/6wKbAFQiAASFCAQB5QAJ+CAQhYcLAxzBwwAiqAVNKAUEAilwAAYI0ANS4SOfCicOC2GChBzYQAQkQke6ICSD4IAwDYEIQxABAAFBgB5BgB4BAABiAYSUwA==' }
 		],
 		doNotDespawn: true,
 		spawnSafe: point(10.5, 117),
@@ -9431,7 +9431,7 @@ export function createMainMap(world: World): ServerMap {
 	};
 	const spawnableRaider4: AutoSpawnable = {
 		spawnables: [
-			{ name: 'Tracy', info: 'JB+GrLb/JF5A//+Skv8uXmv/g25u/2EVFf+PgoL/tKnA/7XJyf//pQD/UTw8/yMpMP+GkJv/R09Y/31nfv9dSEj/llhY/2swO/8+TVz/Sy8v/143N/9wZWX/qGJi/2FCQv9QJCT/XEFB/1AyMv8Ayv8AhUJCvIVCQn6FQkIk6yOIDFQkwADmCAQBkygAT8AAYgKJTWAkDoTGBKiUFQEoQc5yAACgkQAuRARjYIJGBgw0Bz4RkGCADIcCDGshwkmyDAMBGBpW1wEAJ3iAExxnRHAEAIATfaFAMAAFICuAc773v/AA' }
+			{ name: 'UNNAMED Tracy', info: 'JB+GrLb/JF5A//+Skv8uXmv/g25u/2EVFf+PgoL/tKnA/7XJyf//pQD/UTw8/yMpMP+GkJv/R09Y/31nfv9dSEj/llhY/2swO/8+TVz/Sy8v/143N/9wZWX/qGJi/2FCQv9QJCT/XEFB/1AyMv8Ayv8AhUJCvIVCQn6FQkIk6yOIDFQkwADmCAQBkygAT8AAYgKJTWAkDoTGBKiUFQEoQc5yAACgkQAuRARjYIJGBgw0Bz4RkGCADIcCDGshwkmyDAMBGBpW1wEAJ3iAExxnRHAEAIATfaFAMAAFICuAc773v/AA' }
 		],
 		doNotDespawn: true,
 		spawnSafe: point(10.5, 117),
@@ -9443,7 +9443,7 @@ export function createMainMap(world: World): ServerMap {
 	};
 	const spawnableRaider5: AutoSpawnable = {
 		spawnables: [
-			{ name: 'Birb', info: 'JAyslpb/RRMT//f0lP9OSEj/VUpK/5R7e/97VFT/cWNj/zElJf9INjb/qIiI/4Jubv/LAIPFQBwAB1ECA8oAE/AgBI0JVqREFYchVjwoKzoMJGWDAVIIAQJEATMhILkMAKEA2FVVEAAQgA4CI22KEGAJggBMGAJQQAlBgCSAAJBgKkEAIgACAA==' }
+			{ name: 'UNNAMED Birb', info: 'JAyslpb/RRMT//f0lP9OSEj/VUpK/5R7e/97VFT/cWNj/zElJf9INjb/qIiI/4Jubv/LAIPFQBwAB1ECA8oAE/AgBI0JVqREFYchVjwoKzoMJGWDAVIIAQJEATMhILkMAKEA2FVVEAAQgA4CI22KEGAJggBMGAJQQAlBgCSAAJBgKkEAIgACAA==' }
 		],
 		doNotDespawn: true,
 		spawnSafe: point(10.5, 117),
@@ -9455,7 +9455,7 @@ export function createMainMap(world: World): ServerMap {
 	};
 	const spawnableRaider6: AutoSpawnable = {
 		spawnables: [
-			{ name: 'Goth', info: 'JBSBfIP/e0O3/62XxP/5q6v/wrnG/7Gtsv+Wlpb/SCgo/25XV//g1N//KSAu//+lAP8gGyT/ODBA/ysiNP/Ov9b/3dTg/52Zn/////9b////AOoKmwBUEcAAaAgEMAAEygAT8EAhTRwmB0JVHABcmAYwAkAAGAkQEa6FCRzYYKDWuggoNc5ChQc18GAYBsLCEIcKDWuACAChGQUEEjXiDADkIAHAgAAxAGYTnOgA' }
+			{ name: 'UNNAMED Goth', info: 'JBSBfIP/e0O3/62XxP/5q6v/wrnG/7Gtsv+Wlpb/SCgo/25XV//g1N//KSAu//+lAP8gGyT/ODBA/ysiNP/Ov9b/3dTg/52Zn/////9b////AOoKmwBUEcAAaAgEMAAEygAT8EAhTRwmB0JVHABcmAYwAkAAGAkQEa6FCRzYYKDWuggoNc5ChQc18GAYBsLCEIcKDWuACAChGQUEEjXiDADkIAHAgAAxAGYTnOgA' }
 		],
 		doNotDespawn: true,
 		spawnSafe: point(10.5, 117),
@@ -9467,7 +9467,7 @@ export function createMainMap(world: World): ServerMap {
 	};
 	const spawnableRaider7: AutoSpawnable = {
 		spawnables: [
-			{ name: 'Nommy', info: 'JBtDakj/nAAA//7/AP92Jyf/TTAw/3MiIv//pQD/PDhA/05AKP87IyP/XwwM/01OQP9hTCn/dlI1/1c3Hf9WHBz/NTxC/yYsMf85RE7/SVNc/yIiKv9LHx//KAEB/2AsLP9pQiT/J1ktoq06OnrrAJAASBIUIBAHlAAn4IBCBgADAAAsOQppQMCYpSkAADlSKAQlKliDDQGNc+AYMAMgwoRlNAiYUrOSAJDBtcCAO5xkAACAAB0ApDWtgA==' }
+			{ name: 'UNNAMED Nommy', info: 'JBtDakj/nAAA//7/AP92Jyf/TTAw/3MiIv//pQD/PDhA/05AKP87IyP/XwwM/01OQP9hTCn/dlI1/1c3Hf9WHBz/NTxC/yYsMf85RE7/SVNc/yIiKv9LHx//KAEB/2AsLP9pQiT/J1ktoq06OnrrAJAASBIUIBAHlAAn4IBCBgADAAAsOQppQMCYpSkAADlSKAQlKliDDQGNc+AYMAMgwoRlNAiYUrOSAJDBtcCAO5xkAACAAB0ApDWtgA==' }
 		],
 		doNotDespawn: true,
 		spawnSafe: point(10.5, 117),
