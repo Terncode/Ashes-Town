@@ -1021,8 +1021,8 @@ export function createMainMap(world: World): ServerMap {
 			point(311.34, 44.96),
 			point(312.41, 40.58),
 			point(311.03, 42.23),
-			point(308.2, 41.81),
-			point(303.95, 41.5),
+			point(308.2, 41.125),
+			point(303.95, 41.125),
 			point(302.63, 39.96),
 		].reverse(), 'brown', world),
 		createNPCNeutral([
@@ -2449,6 +2449,10 @@ export function createMainMap(world: World): ServerMap {
 	}
 
 	// !patrol station / jail
+	add(entities.wagonCoverGreen(303.18750, 49.5));
+	add(entities.wagon(306.90625, 42.583));
+	add(setFacingRight(entities.wagonCoverBlue(295.56250, 36.083)));
+
 	patrolStation(307, 39, add);
 	add(entities.triggerLadder(304.1875, 39.25)).trigger = (_, client) => goToMap(world, client, 'jail');
 
@@ -8512,6 +8516,10 @@ export function createMainMap(world: World): ServerMap {
 
 
 	// !random
+	add(entities.tree1(87.40625, 106.667));
+	add(entities.tree1(38.65625, 101.625));
+	add(entities.tree1(27.59375, 284.917));
+
 	addCartBuried(281.21875, 239.125);
 	addGoo(284.4375, 236);
 	addGoo(287, 239.25);
@@ -9122,9 +9130,9 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.graffitiRaidKlan(122.5, 212));
 	add(entities.benchtableTableRuinedB(137.938, 200.5));
 	benchFront(127, 195.25, 'broken');
-	add(entities.benchtableTaburet(119.688, 194.917))
+	add(entities.benchtableTaburet(119.688, 194.917));
 	tentSquare(140, 197, 'blue', false, add);
-	tentTriangle(138, 212.25, 'brown', 'up', add)
+	tentTriangle(138, 212.25, 'brown', 'up', add);
 	add(entities.ducttape(122.844, 198.792));
 	add(entities.benchtableBenchB(137.938, 198.5));
 	add(entities.bloodfloortriangle(128.969, 201.958));
@@ -9258,10 +9266,10 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.deadChar7a(122.281, 194.625));
 	add(entities.deadChar7b(331.188, 62.583));
 	add(entities.deadChar7b(131.719, 202.708));
-	add(entities.movecartBlood(128.531, 205.208))
+	add(entities.movecartBlood(128.531, 205.208));
 	add(entities.deadHanged2(163.15625, 232.167));
 	add(entities.deadHangedBlood(163.15625, 232.167));
-	add(setFacingRight(entities.deadHangedShadow(164.125, 231.625)))
+	add(setFacingRight(entities.deadHangedShadow(164.125, 231.625)));
 	add(entities.deadChar4(154.406, 163.833));
 	add(entities.deadChar6(164.469, 155));
 	add(entities.plateGray(157.406, 155.292));

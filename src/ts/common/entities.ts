@@ -6998,6 +6998,11 @@ export const wagonCoverGreen = doodad(n('wagonCoverGreen'), sprites.cart_body, 5
 		{ mixins: [mixDraw(sprites.cart_bodyback, 57, 17, 0)], offset: { y: -19 }},
 		{ mixins: [mixDraw(sprites.cart_cover, 15, 55, 0)], offset: { y: 0 }},
 	]));
+export const wagonCoverBlue = doodad(n('wagonCoverBlue'), sprites.cart_body, 57, 38, 0, mixColliderRect(-29, -19, 58, 21),
+	mixChildrenDraw([
+		{ mixins: [mixDraw(sprites.cart_bodyback, 57, 17, 0)], offset: { y: -19 }},
+		{ mixins: [mixDraw(sprites.cart_cover, 15, 55, 1)], offset: { y: 0 }},
+	]));
 
 export const jacko75 = doodad(n('jacko75'), sprites.pumpkin_on, 11, 75, 0, mixLightSprite(sprites.pumpkin_light, WHITE, 11, 75), mixOrder(2), mixLight(jackoLightColor, 0, 60, 256, 192));
 export const jacko78 = doodad(n('jacko78'), sprites.pumpkin_on, 11, 78, 0, mixLightSprite(sprites.pumpkin_light, WHITE, 11, 78), mixOrder(2), mixLight(jackoLightColor, 0, 63, 256, 192));
