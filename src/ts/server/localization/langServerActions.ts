@@ -12,7 +12,7 @@ export const lYouNeedToWait = DefinedLocalization.define({
 
 export const lCannotMoveFireEntity = DefinedLocalization.define({
 	default: 'Unable to move fire',
-	// ru: '',
+	ru: 'Невозможно переместить костёр',
 });
 
 
