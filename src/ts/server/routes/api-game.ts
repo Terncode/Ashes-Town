@@ -35,7 +35,7 @@ export default function (server: ServerConfig, settings: Settings, config: Confi
 
 	if (BETA) {
 		const mapFiles = createMapFile(assetsPathMap);
-		app.get('/game/map-tile/:version/:type/:x-:y.png', DEVELOPMENT ? (_ ,__, next) => next() : limit(60, 5 * 60), hash, (req, res) => {
+		app.get('/game/map-tile/:version/:type/:x-:y.png', DEVELOPMENT ? (_ ,__, next) => next() : limit(1024, 5 * 60), hash, (req, res) => {
 			const clientVersion = req.params.version;
 			if (clientVersion !== version) {
 				res.status(404).end();
