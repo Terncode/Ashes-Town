@@ -7,15 +7,16 @@ module.exports = {
 		'**/*.{js,css,png,jpg,wasm}',
 	],
 	globIgnores: [
+		'**/assets/maps/**',
 		'**/assets-admin/**',
 		'**/bootstrap-es*',
 		'**/bootstrap-tools*',
 		'**/style-tools*',
 		'**/style-inline*',
-		'**/sw.min.js',
+		'**/sw.js',
 	],
 	dontCacheBustURLsMatching: /-[a-f0-9]{10}\./,
-	swDest: 'build/sw.min.js',
+	swDest: 'build/sw.js',
 	navigateFallback: '/',
 	navigateFallbackDenylist: [ignore],
 	maximumFileSizeToCacheInBytes: 10 * 1024 * 1024, // 10 MB
