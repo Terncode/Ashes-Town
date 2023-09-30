@@ -1848,7 +1848,7 @@ export function getMapWallLimit(_mapId: string): SupporterDict<number> | undefin
 
 
 export function killPlayer(client: IClient, localizationIndex: string | number) {
-	if (client.dead) {
+	if (client.dead || client.health.immortal) {
 		return;
 	}
 

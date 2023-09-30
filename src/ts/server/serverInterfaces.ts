@@ -321,6 +321,7 @@ export interface HealthHandler  {
 	set: (value: number, localizationIndex?: string | number | undefined, client?: IClient) => number;
 	damage: (value: number, localizationIndex?: string | number | undefined, client?: IClient) => number;
 	heal: (value: number) => number;
+	immortal?: boolean;
 	current: number;
 	lastUpdate: number;
 	lastTakenDamage: number;

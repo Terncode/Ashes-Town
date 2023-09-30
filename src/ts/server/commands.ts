@@ -1193,8 +1193,7 @@ export function createCommands(world: World): Command[] {
 		}),
 		DEVELOPMENT && command(['godmode'], '/godmode - Turn on godmode', 'admin', ({}, client, message) => {
 			if (message === 'disable') {
-				if ((client as any).godMode) {
-					delete (client as any).godMode;
+				if (client.health.immortal) {
 					client.health = createHealthHandler(client, MAX_HEALTH);
 					saySystem(client, 'Godmode is disabled!');
 				} else {
@@ -1203,7 +1202,7 @@ export function createCommands(world: World): Command[] {
 				return;
 			}
 
-			if ((client as any).godMode) {
+			if (client.health.immortal) {
 				saySystem(client, 'Godmode is already enabled');
 				return;
 			}
@@ -1217,11 +1216,11 @@ export function createCommands(world: World): Command[] {
 					client.health.lastUpdate = currentHealth.lastUpdate;
 					return v;
 				},
+				immortal: true,
 				current: MAX_HEALTH,
 				lastTakenDamage: currentHealth.lastTakenDamage,
 				lastUpdate: currentHealth.lastUpdate
 			};
-			(client as any).godMode = true;
 			(async () => {
 				while (!client.offlineAt || !(client as any).godMode) {
 					if (currentHealth.current < MAX_HEALTH) {
