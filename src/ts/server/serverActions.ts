@@ -344,7 +344,15 @@ export class ServerActions implements IServerActions, SocketServer {
 				break;
 			}
 			case Action.Shoot: {
-				validateNumber(param, 'param', true);
+				if (param) {
+					if (!Array.isArray(param)) {
+						throw new Error('Not an array');
+					}
+					if (param.some(e => typeof e !== 'number')) {
+						throw new Error('Array does not contain numbers');
+					}
+				}
+
 				const pony = this.client.pony;
 				if (pony.options && pony.options.hold) {
 					const weapon = holdWeapons.get(pony.options.hold);

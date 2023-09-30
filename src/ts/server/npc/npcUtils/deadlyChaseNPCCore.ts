@@ -1,5 +1,5 @@
 import { isEntityColliding } from '../../../common/collision';
-import { HOUR, MAX_HEALTH, MINUTE, PATH_FINDER_NODES_STEP, PONY_SPEED_SPRINT, PONY_SPEED_TROT, PONY_SPEED_WALK, PONY_TYPE, REGION_SIZE, SECOND } from '../../../common/constants';
+import { HOUR, MAX_HEALTH, MAX_HITS, MINUTE, PATH_FINDER_NODES_STEP, PONY_SPEED_SPRINT, PONY_SPEED_TROT, PONY_SPEED_WALK, PONY_TYPE, REGION_SIZE, SECOND } from '../../../common/constants';
 import { encodeExpression } from '../../../common/encoders/expressionEncoder';
 import * as entities from '../../../common/entities';
 import { getHitboxBoundsWorldCords, isFacingRight } from '../../../common/entityUtils';
@@ -373,6 +373,12 @@ export class DeadlyChaseNPCCore implements AI {
 							);
 
 							const generator = findEntitiesAt(this.serverMap, bounds.anchor.x, bounds.anchor.y, lookup, true);
+							let victims: [KillableServerEntity, number][] = [];
+							if (victims.length > MAX_HITS) {
+								shuffle(victims);
+								victims.length = MAX_HITS;
+							}
+
 							while (true) {
 								const victim = generator.next().value;
 								if (!victim)
@@ -385,12 +391,17 @@ export class DeadlyChaseNPCCore implements AI {
 									const maxDamage = weapon.specifications.damage * totalDamage ;
 									const damage = clamp(Math.floor(random(maxDamage * 0.9, maxDamage || 1) + extraDamage), 0, this.MAX_DAMAGE);
 									if (damage > 0) {
-										if (victim.client.shadowed) {
-											victim.health.damage(victim.health.current, lKilledByNpc, victim.client);
-										} else {
-											victim.health.damage(damage, lKilledByNpc, victim.client);
-										}
+										victims.push([victim, damage]);
 									}
+								}
+							}
+							for (const [killabed, damage] of victims) {
+								if (killabed.client?.shadowed) {
+									killabed.health.damage(killabed.health.current, lKilledByNpc);
+								} else {
+									const actualDamage = clamp(damage, 1, damage / victims.length);
+									killabed.health.damage(actualDamage, lKilledByNpc);
+
 								}
 							}
 							sendAction(this.entity, Action.MeleeAttack);

@@ -81,6 +81,10 @@ export function closestEntity(point: Point, entities: Entity[]): Entity | undefi
 	return entities.reduce((best, entity) => distance(point, entity) < distance(point, best) ? entity : best, entities[0]);
 }
 
+export function closestEntities(point: Point, entities: Entity[]): Entity[] {
+	return entities.sort((a,b) => distance(a, point) > distance(b, point) ? 1 : -1);
+}
+
 export function getBoopRect(entity: Entity) {
 	const right = hasFlag(entity.state, EntityState.FacingRight);
 	const sitting = isPonySitting(entity);

@@ -3,10 +3,10 @@ import { canPonyLie, canPonyFlyUp, canPonyStand, canPonySit, doBoopPonyAction, a
 import { PonyTownGame } from './game';
 import {
 	setPonyState, canBoop, isPonyLying, isPonyFlying, isPonyStanding, isPonySitting, getInteractBounds,
-	isFacingRight, closestEntity, entityInRange, isPonyDrunkStanding, isPonyDrunkSitting, isPonyDrunk, isPony, canExtendWingsOnGround, getHitboxBounds
+	isFacingRight, closestEntity, entityInRange, isPonyDrunkStanding, isPonyDrunkSitting, isPonyDrunk, isPony, canExtendWingsOnGround, getHitboxBounds, closestEntities
 } from '../common/entityUtils';
 import { EntityState, Action, Pony, ChatType, EntityFlags, Point, Rect, MapFlags, Entity } from '../common/interfaces';
-import { FLY_DELAY, } from '../common/constants';
+import { FLY_DELAY, MAX_HITS, } from '../common/constants';
 import { randomString } from '../common/stringUtils';
 import { centerPoint } from '../common/rect';
 import { pointToWorld, roundPositionX, roundPositionY, toWorldX, toWorldY } from '../common/positionUtils';
@@ -216,20 +216,22 @@ export function attack(game: PonyTownGame) {
 			if (now - game.lastShoot > weapon.specifications.rate) {
 
 				const bounds = getHitboxBounds(game.player.x, game.player.y, game.player.state, game.player.hold);
-				let entity: Entity | undefined;
+				let entities: Entity[] | undefined;
 				if (bounds) {
 					const x = toWorldX(bounds.hitbox.x);
 					const y = toWorldY(bounds.hitbox.y);
 					const w = toWorldX(bounds.hitbox.w);
 					const h = toWorldY(bounds.hitbox.h);
-					const entities = game[symGameMap].entities.filter(e => {
+					const validEntities = game[symGameMap].entities.filter(e => {
 						return e !== game.player && e.healthBar && pointInXYWH(e.x, e.y, x, y, w, h);
 					});
-					entity = closestEntity(pointToWorld(bounds.anchor), entities);
+					entities = closestEntities(pointToWorld(bounds.anchor), validEntities);
+					entities.length = MAX_HITS;
+					entities = entities.filter(e => e);
 				}
 				animateSwing(game, game.player, true);
 				game.lastShoot = now;
-				game.send(s => s.actionParam(Action.Shoot, entity?.id ?? null));
+				game.send(s => s.actionParam(Action.Shoot, entities && entities.length ? entities.map(e => e.id) : null));
 				return true;
 			}
 		}

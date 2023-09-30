@@ -2038,14 +2038,14 @@ export function createCopyMainMap(world: World): ServerMap {
 		if (DEVELOPMENT) {
 			for (let j = 0; j < 20; j++) {
 				for (let i = 0; i < 20; i++) {
-					convertToKillable(add(entities.cap(45 + (i * 0.25), 83 + (j * 0.25))), map, world);
+					add(convertToKillable(entities.cap(45 + (i * 0.25), 83 + (j * 0.25)), map, world));
 				}
 			}
 
-			convertToKillable(add(entities.cap(60, 86)), map, world);
+			add(convertToKillable(entities.cap(60, 86), map, world));
 		}
 		if (DEVELOPMENT || BETA) {
-			convertToKillable(add(entities.target1(50, 15)), map, world);
+			add(convertToKillable(entities.target1(50, 15), map, world));
 		}
 
 		if (DEVELOPMENT) {
