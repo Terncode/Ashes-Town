@@ -1,11 +1,11 @@
 import { sort } from 'timsort';
 import {
 	Entity, EntityState, BodyAnimation, Point, EntityFlags, IMap, Pony, Says, EntityPlayerState,
-	WorldMap, TileType, PonyInfoBase, SpriteSetBase, BodyAnimationFrame, HeadAnimationFrame, PonyObject, Rect, Region
+	WorldMap, TileType, PonyInfoBase, SpriteSetBase, BodyAnimationFrame, HeadAnimationFrame, PonyObject, Rect, Region, WeaponHitbox
 } from './interfaces';
 import { hasFlag, distance, pushUniq, setFlag, includes, clamp, removeItemFast, point } from './utils';
 import { stand, sit, lie, fly, flyBug, swim, drunk, drunkSit, defaultBodyFrame, defaultHeadAnimation, defaultHeadFrame } from './ponyAnimations';
-import { multiplyRect, rectToWorld, toScreenX, toScreenY } from './positionUtils';
+import { multiplyRect, pointToWorld, rectToWorld, toScreenX, toScreenY } from './positionUtils';
 import { releasePalette } from '../graphics/paletteManager';
 import { rect } from './rect';
 import { PONY_TYPE, DRUNK_ANIMATION, SAYS_TIME_MIN, SAY_MAX_LENGTH, PATH_FINDER_NODES_STEP, PONY_IN_WATER_HEIGHT } from './constants';
@@ -144,25 +144,32 @@ export function getInteractBounds(pony: Pony) {
 		toScreenY(boundsHeight));
 }
 
-export function getHitboxBounds(entity: Entity, hold: number | undefined): [Rect, Point] | undefined {
+export function getHitboxBounds(entity: Entity, hold: number | undefined): WeaponHitbox | undefined {
 	if (!hold) return undefined;
 	const weapon = holdWeapons.get(hold);
 	if (weapon && isMeleeWeapon(weapon)) {
-		const hitbox = weapon.hitBox;
-		const boundsWidth = hitbox.rect.w;
-		const boundsHeight = hitbox.rect.h;
+		const wpnHitbox = weapon.hitBox;
+		const boundsWidth = wpnHitbox.rect.w;
+		const boundsHeight = wpnHitbox.rect.h;
 		const boundsOffset = 0.5 + (isPonySitting(entity) ? -0.3 : (isPonyLying(entity) ? -0.2 : 0));
 
-		return [
-			rect(
-				toScreenX(isFacingRight(entity) ? (entity.x + boundsOffset + hitbox.rect.x) : (entity.x - boundsOffset - boundsWidth - hitbox.rect.x)),
-				toScreenY(entity.y - boundsHeight / 2 + hitbox.rect.y),
-				toScreenX(boundsWidth),
-				toScreenY(boundsHeight)),
-			point(
-				toScreenX(isFacingRight(entity) ? (entity.x + hitbox.anchor.x) : (entity.x - hitbox.anchor.x)),
-				toScreenY(entity.y + hitbox.anchor.y))
-		];
+		const hitbox = rect(
+			toScreenX(isFacingRight(entity) ? (entity.x + boundsOffset + wpnHitbox.rect.x) : (entity.x - boundsOffset - boundsWidth - wpnHitbox.rect.x)),
+			toScreenY(entity.y - boundsHeight / 2 + wpnHitbox.rect.y),
+			toScreenX(boundsWidth),
+			toScreenY(boundsHeight));
+		const anchor = point(toScreenX(isFacingRight(entity) ? (entity.x + wpnHitbox.anchor.x) : (entity.x - wpnHitbox.anchor.x)), toScreenY(entity.y + wpnHitbox.anchor.y));
+		return { hitbox, anchor };
+	}
+	return undefined;
+}
+
+export function getHitboxBoundsWorldCords(entity: Entity, hold: number | undefined): WeaponHitbox | undefined  {
+	const hitbox = getHitboxBounds(entity, hold);
+	if (hitbox) {
+		hitbox.hitbox = rectToWorld(hitbox.hitbox);
+		hitbox.anchor = pointToWorld(hitbox.anchor);
+		return hitbox;
 	}
 	return undefined;
 }

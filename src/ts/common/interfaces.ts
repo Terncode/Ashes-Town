@@ -473,6 +473,11 @@ export interface Rect {
 	h: number;
 }
 
+export interface WeaponHitbox {
+	hitbox: Rect,
+	anchor: Point,
+}
+
 export interface Camera extends Rect {
 	offset: number;
 	shift: number;

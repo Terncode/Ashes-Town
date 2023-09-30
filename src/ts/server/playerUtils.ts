@@ -29,7 +29,7 @@ import { replaceEmojis } from '../common/emoji';
 import { expression, parseExpression } from '../common/expressionUtils';
 import {
 	canBoopOrKiss, isPonySitting, isPonyStanding, getBoopRect, canStand, isPonyFlying, setPonyState, canSit,
-	canLie, getKissRect, getSneezeRect, isPonyDrunkStanding, isPonyDrunkSitting, isDrunk, canLand, getHitboxBounds
+	canLie, getKissRect, getSneezeRect, isPonyDrunkStanding, isPonyDrunkSitting, isDrunk, canLand, getHitboxBoundsWorldCords
 } from '../common/entityUtils';
 import { withBorder } from '../common/rect';
 import { isOnlineFriend } from './services/friends';
@@ -51,7 +51,6 @@ import { holdToy, unholdToy } from './toysServer';
 import { hasToyUnlocked2, Toy, toys, unlockToy2 } from '../common/toys';
 import { SelfCleaningSet } from '../common/utilClasses';
 import { createBinaryWriter, resetWriter } from '../common/binary/binaryWriter';
-import { toWorldX, toWorldY } from '../common/positionUtils';
 
 export function isMutedOrShadowed(client: IClient) {
 	return client.shadowed || isMuted(client.account);
@@ -1694,19 +1693,14 @@ export function meleeAttack(client: IClient, weapon: WeaponDescriptionMelee, wor
 				//const x = pony.x - xOff;
 
 
-				const bounds = getHitboxBounds(pony, weapon.entityType);
+				const bounds = getHitboxBoundsWorldCords(pony, weapon.entityType);
 				if (bounds) {
-					bounds[0].x = toWorldX(bounds[0].x);
-					bounds[0].y = toWorldY(bounds[0].y);
-					bounds[0].w = toWorldX(bounds[0].w);
-					bounds[0].h = toWorldY(bounds[0].h);
-					bounds[1].x = toWorldX(bounds[1].x);
-					bounds[1].y = toWorldY(bounds[1].y);
-					const hit = pointInXYWH(entity.x, entity.y, bounds[0].x, bounds[0].y, bounds[0].w, bounds[0].h);
 
-					if (hit && entity.region && includes(entity.region.killables, entity) && entity.type !== PONY_TYPE) {
-						const dist = distance(entity, bounds[1]);
-						const maxDist = Math.max(bounds[0].w, bounds[0].h);
+					const hit = pointInXYWH(entity.x, entity.y, bounds.hitbox.x, bounds.hitbox.y, bounds.hitbox.w, bounds.hitbox.h);
+
+					if (hit && entity.region && includes(entity.region.killables, entity) && (entity.type !== PONY_TYPE || entity.options?.npc)) {
+						const dist = distance(entity, bounds.anchor);
+						const maxDist = Math.max(bounds.hitbox.w, bounds.hitbox.h);
 						const totalDamage = 1 - dist / maxDist; //clamp(dist / maxDist, 0.25, 1);
 						const health = entity.health.current;
 						const maxDamage = weapon.specifications.damage * totalDamage;
@@ -1716,13 +1710,14 @@ export function meleeAttack(client: IClient, weapon: WeaponDescriptionMelee, wor
 
 					// server hitbox visual
 					// if (DEVELOPMENT && true) {
+					// 	console.log(bounds);
 					// 	[
-					// 		world.addEntity(entities.devPoleBlue(entity.x, entity.y), map),
-					// 		world.addEntity(entities.devPoleRed(bounds[1].x, bounds[1].y), map),
-					// 		world.addEntity(entities.devPoleYellow(bounds[0].x, bounds[0].y), map),
-					// 		world.addEntity(entities.devPoleYellow(bounds[0].x + bounds[0].w, bounds[0].y), map),
-					// 		world.addEntity(entities.devPoleYellow(bounds[0].x, bounds[0].y + bounds[0].h), map),
-					// 		world.addEntity(entities.devPoleYellow(bounds[0].x + bounds[0].w, bounds[0].y + bounds[0].h), map)
+					// 		world.addEntity(entities.devPoleBlue(entity.x, entity.y), client.map),
+					// 		world.addEntity(entities.devPoleRed(bounds.anchor.x, bounds.anchor.y), client.map),
+					// 		world.addEntity(entities.devPoleYellow(bounds.hitbox.x, bounds.hitbox.y), client.map),
+					// 		world.addEntity(entities.devPoleYellow(bounds.hitbox.x + bounds.hitbox.w, bounds.hitbox.y), client.map),
+					// 		world.addEntity(entities.devPoleYellow(bounds.hitbox.x, bounds.hitbox.y + bounds.hitbox.h), client.map),
+					// 		world.addEntity(entities.devPoleYellow(bounds.hitbox.x + bounds.hitbox.w, bounds.hitbox.y + bounds.hitbox.h), client.map)
 					// 	].forEach(e => {
 					// 		setTimeout(() => {
 					// 			world.removeEntityFromSomeMap(e);
@@ -1936,34 +1931,44 @@ export function createMoneyHandler(client: IClient): IClient['money'] {
 }
 
 export function createHealthHandler(client: IClient, currentHealth: number): HealthHandler {
+	const set = (value: number, localizationIndex?: string | number | undefined, _attacker?: IClient) => {
+		if (client.dead && value !== 100)
+			return 0;
+
+		if (ref.current === value)
+			return ref.current;
+
+		const now = Date.now();
+		if (ref.current > value) {
+			ref.lastTakenDamage = now;
+		}
+		ref.lastUpdate = now;
+
+		const newHealth = Math.floor(clamp(value, 0, MAX_HEALTH));
+		if (newHealth === ref.current) {
+			return ref.current;
+		}
+
+		ref.current = newHealth;
+		if (ref.current <= 0) {
+			killPlayer(client, localizationIndex || lDeathOutOfHealth);
+			return 0;
+		} else {
+			updateEntityHealth(client.pony, ref.current);
+		}
+		return ref.current;
+	};
+
 	const ref: HealthHandler = {
 		current: currentHealth,
-		set: (value: number, localizationIndex) => {
-			if (client.dead && value !== 100)
-				return 0;
-
-			if (ref.current === value)
-				return ref.current;
-
-			const now = Date.now();
-			if (ref.current > value) {
-				ref.lastTakenDamage = now;
-			}
-			ref.lastUpdate = now;
-
-			const newHealth = clamp(value, 0, MAX_HEALTH);
-			if (newHealth === ref.current) {
-				return ref.current;
-			}
-
-			ref.current = newHealth;
-			if (ref.current <= 0) {
-				killPlayer(client, localizationIndex || lDeathOutOfHealth);
-				return 0;
-			} else {
-				updateEntityHealth(client.pony, ref.current);
-			}
-			return ref.current;
+		set,
+		damage: (value, locale, attacker) => {
+			const damage = clamp(ref.current - value, 0, MAX_HEALTH);
+			return set(damage, locale, attacker);
+		},
+		heal: value => {
+			const actualValue = clamp(ref.current + value, 0, MAX_HEALTH);
+			return set(actualValue);
 		},
 		lastTakenDamage: 0,
 		lastUpdate: 0,

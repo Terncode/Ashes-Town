@@ -123,3 +123,8 @@ export const lAllToysUnlockedOnGiftOpen = DefinedLocalization.define({
 	default: 'You have all the toys, you should gift this to someone else!',
 	ru: 'У вас открыты все игрушки, подарите это кому-нибудь другому!'
 });
+
+export const lKilledByNpc = DefinedLocalization.define({
+	default: 'Slain by NPC',
+	//ru: ''
+});

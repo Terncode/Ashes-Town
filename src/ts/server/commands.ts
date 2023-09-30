@@ -1210,6 +1210,7 @@ export function createCommands(world: World): Command[] {
 			client.health.set(MAX_HEALTH);
 			const currentHealth = client.health;
 			client.health = {
+				...client.health,
 				set: (value, _) => {
 					const v = currentHealth.set(clamp(value, 1, MAX_HEALTH));
 					client.health.lastTakenDamage = currentHealth.lastTakenDamage;

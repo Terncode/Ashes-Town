@@ -319,6 +319,8 @@ export interface IClient extends ClientActionsTemplate, ClientExtensions {
 
 export interface HealthHandler  {
 	set: (value: number, localizationIndex?: string | number | undefined, client?: IClient) => number;
+	damage: (value: number, localizationIndex?: string | number | undefined, client?: IClient) => number;
+	heal: (value: number) => number;
 	current: number;
 	lastUpdate: number;
 	lastTakenDamage: number;

@@ -101,32 +101,42 @@ export function createNpcHealthHandler(entity: ServerEntity, onHurt?: (damage: n
 		};
 	}
 
+	const set = (value: number, _localizationIndex?: string | number | undefined, attacker?: IClient) => {
+		const now = Date.now();
+		//healthDamageTaken = now;
+		killabled.health.lastUpdate = now;
+		const lastHealth = ref.current;
+		const newHealth = Math.floor(clamp(value, 0, maxHealth));
+		if (newHealth === ref.current) {
+			 return newHealth;
+		}
+		ref.current = newHealth;
+
+		if (ref.current <= 0) {
+			if (onKill) {
+				onKill(attacker);
+			}
+		} else {
+			if (ref.current < lastHealth) {
+				if (onHurt) {
+					onHurt(lastHealth - newHealth, attacker);
+				}
+			}
+			updateEntityHealth(killabled, ref.current);
+		}
+		return ref.current;
+	};
+
 	const ref: HealthHandler = killabled.health = {
 		current: health || MAX_HEALTH,
-		set: (value: number, _, client?: IClient) => {
-			const now = Date.now();
-			//healthDamageTaken = now;
-			killabled.health.lastUpdate = now;
-			const lastHealth = ref.current;
-			const newHealth = clamp(value, 0, maxHealth);
-			if (newHealth === ref.current) {
-			 	return newHealth;
-			}
-			ref.current = newHealth;
-
-			if (ref.current <= 0) {
-				if (onKill) {
-					onKill(client);
-				}
-			} else {
-				if (ref.current < lastHealth) {
-					if (onHurt) {
-						onHurt(lastHealth - newHealth, client);
-					}
-				}
-				updateEntityHealth(killabled, ref.current);
-			}
-			return ref.current;
+		set,
+		damage: (value, locale, attacker) => {
+			const damage = clamp(ref.current - value, 0, maxHealth);
+			return set(damage, locale, attacker);
+		},
+		heal: value => {
+			const actualValue = clamp(ref.current + value, 0, maxHealth);
+			return set(actualValue);
 		},
 		lastTakenDamage: 0,
 		lastUpdate: 0,

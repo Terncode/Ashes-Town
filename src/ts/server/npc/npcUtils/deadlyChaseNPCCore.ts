@@ -1,15 +1,16 @@
 import { isEntityColliding } from '../../../common/collision';
-import { HOUR, MAX_HEALTH, MINUTE, PONY_SPEED_SPRINT, PONY_SPEED_TROT, PONY_SPEED_WALK, REGION_SIZE, SECOND } from '../../../common/constants';
+import { HOUR, MAX_HEALTH, MINUTE, PONY_SPEED_SPRINT, PONY_SPEED_TROT, PONY_SPEED_WALK, PONY_TYPE, REGION_SIZE, SECOND } from '../../../common/constants';
 import { encodeExpression } from '../../../common/encoders/expressionEncoder';
 import * as entities from '../../../common/entities';
-import { isFacingRight } from '../../../common/entityUtils';
+import { getHitboxBoundsWorldCords, isFacingRight } from '../../../common/entityUtils';
 import { Action, CreateEntityMethod, CreateInventoryItem, EntityFlags, Expression, InventoryItem, Point, PonyOptions, Rect, WeaponDescription } from '../../../common/interfaces';
 import { getRegionGlobal } from '../../../common/region';
 import { /*attachDebugMethod,*/ clamp, distance, distanceXY, last, point,  pointInOrEdgeRect, random, randomPoint, sample, shuffle, times } from '../../../common/utils';
+import { holdWeapons } from '../../../common/weapons';
 import { encryptInfo } from '../../characterUtils';
 import { AI } from '../../controllers/aiController';
 import { createRandomDialogue, createSpeechDialogue, DialogHandler, RandomDialogueOptions, SpeechDialogOptions } from '../../dialogues';
-import { fixPosition, moveTowards, sendAction, setEntityName, stopMoving } from '../../entityUtils';
+import { findEntitiesAt, fixPosition, moveTowards, sendAction, setEntityName, stopMoving } from '../../entityUtils';
 import { dropInventoryItem } from '../../inventoryServerUtils';
 import { holdItem } from '../../playerUtils';
 import { IClient, KillableServerEntity, NPC, ServerEntity, ServerMap, ServerRegion } from '../../serverInterfaces';
@@ -18,6 +19,9 @@ import { timingEnd, timingStart } from '../../timing';
 import { World } from '../../world';
 import { createNpcHealthHandler } from './npcUtils';
 import { PathFinder } from './pathFinder';
+import { isMeleeWeapon } from '../../../common/weapons';
+import { lKilledByNpc } from '../../localization/langMisc';
+import { rect } from '../../../common/rect';
 
 
 interface SpeechDialog {
@@ -336,32 +340,54 @@ export class DeadlyChaseNPCCore implements AI {
 		}
 	}
 
-	private hurtPlayer(client: IClient, damage: number) {
-		if (damage) {
-			const health = client.health.current;
-			client.health.set(Math.round(health - damage));
-		}
-	}
-
 	private attack(now: number) {
 		if (((now - this.lastAttack) * 1000) > this.selectedWeapon.specifications.rate && this.entity && this.entity.region) {
 			this.lastAttack = now;
-			let damage = this.behavior.overrideDamage || (this.selectedWeapon.specifications.damage + (this.behavior.additionalDamage || 0)) || this.selectedWeapon.specifications.damage;
-			if (this.behavior.damageScaleFactor) {
-				const clientsOnMap = this.getPlayerCount();
-				const newDamage = Math.floor(clientsOnMap * this.behavior.damageScaleFactor + damage);
-				damage = clamp(Math.round(newDamage), 0, this.MAX_DAMAGE);
-			}
-			const actualDamage = random(damage * 0.75, damage || 1);
-			for (const c of this.entity.region.subClients) {
-				const dist = distance(c.pony, this.entity);
-				sendAction(this.entity, Action.MeleeAttack);
-				if (dist < this.ATTACK_RANGE) {
-					if (c.shadowed) { // Let's instantly kill shadow players
-						this.hurtPlayer(c, c.health.current);
-					} else {
-						const damage = Math.ceil((1 - (dist / this.ATTACK_RANGE)) * actualDamage);
-						this.hurtPlayer(c, damage);
+
+			if (this.entity.options && this.entity.options.hold) {
+				const weapon = holdWeapons.get(this.entity.options.hold);
+				if (weapon) {
+					if (isMeleeWeapon(weapon)) {
+						const bounds = getHitboxBoundsWorldCords(this.entity, weapon.entityType);
+
+						if (bounds) {
+
+							//const hit = pointInXYWH(this.entity.x, this.entity.y, bounds[0].x, bounds[0].y, bounds[0].w, bounds[0].h);
+
+							let extraDamage = 0;
+							if (this.behavior.damageScaleFactor) {
+								extraDamage = this.getPlayerCount() * this.behavior.damageScaleFactor;
+							}
+							const lookup = rect(
+								bounds.hitbox.x - bounds.anchor.x,
+								bounds.hitbox.y - bounds.anchor.y,
+								bounds.hitbox.w,
+								bounds.hitbox.h
+							);
+
+							const generator = findEntitiesAt(this.serverMap, bounds.anchor.x, bounds.anchor.y, lookup, true);
+							while (true) {
+								const victim = generator.next().value;
+								if (!victim)
+									break;
+
+								if (victim.type === PONY_TYPE && victim.client && !victim.client.dead && pointInOrEdgeRect(victim.x, victim.y, bounds.hitbox)) {
+									const dist = distance(victim, bounds.anchor);
+									const maxDist = Math.max(bounds.hitbox.w, bounds.hitbox.h);
+									const totalDamage = 1 - dist / maxDist; //clamp(dist / maxDist, 0.25, 1);
+									const maxDamage = weapon.specifications.damage * totalDamage ;
+									const damage = clamp(Math.floor(random(maxDamage * 0.9, maxDamage || 1) + extraDamage), 0, this.MAX_DAMAGE);
+									if (damage > 0) {
+										if (victim.client.shadowed) {
+											victim.health.damage(victim.health.current, lKilledByNpc, victim.client);
+										} else {
+											victim.health.damage(damage, lKilledByNpc, victim.client);
+										}
+									}
+								}
+							}
+							sendAction(this.entity, Action.MeleeAttack);
+						}
 					}
 				}
 			}

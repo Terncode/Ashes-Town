@@ -267,10 +267,15 @@ export function *findEntitiesAt(map: ServerMap, x: number, y: number, rect: Rect
 	const rx = (xx / REGION_SIZE | 0) * REGION_SIZE;
 	const ry = (yy / REGION_SIZE | 0) * REGION_SIZE;
 
-	// map.world.addEntity(devPoleBlue(xx, yy), map);
-	// map.world.addEntity(devPoleBlue(xx, yh), map);
-	// map.world.addEntity(devPoleBlue(xw, yy), map);
-	// map.world.addEntity(devPoleBlue(xw, yh), map);
+	// [map.world.addEntity(devPoleBlue(xx, yy), map),
+	// 	map.world.addEntity(devPoleBlue(xx, yh), map),
+	// 	map.world.addEntity(devPoleBlue(xw, yy), map),
+	// 	map.world.addEntity(devPoleBlue(xw, yh), map)].forEach((e, i) => {
+	// 	console.log(`I: ${i} X: ${e.x} Y: ${e.y}`);
+	// 	setTimeout(() => {
+	// 		map.world.removeEntity(e, map);
+	// 	}, SECOND * 10);
+	// });
 
 	for (let xxx = rx; xxx < xw; xxx += REGION_SIZE) {
 		for (let yyy = ry; yyy < yh; yyy += REGION_SIZE) {

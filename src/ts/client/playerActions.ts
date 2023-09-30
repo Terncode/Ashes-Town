@@ -218,14 +218,14 @@ export function attack(game: PonyTownGame) {
 				const bounds = getHitboxBounds(game.player, game.player.hold);
 				let entity: Entity | undefined;
 				if (bounds) {
-					const x = toWorldX(bounds[0].x);
-					const y = toWorldY(bounds[0].y);
-					const w = toWorldX(bounds[0].w);
-					const h = toWorldY(bounds[0].h);
+					const x = toWorldX(bounds.hitbox.x);
+					const y = toWorldY(bounds.hitbox.y);
+					const w = toWorldX(bounds.hitbox.w);
+					const h = toWorldY(bounds.hitbox.h);
 					const entities = game[symGameMap].entities.filter(e => {
 						return e !== game.player && e.healthBar && pointInXYWH(e.x, e.y, x, y, w, h);
 					});
-					entity = closestEntity(pointToWorld(bounds[1]), entities);
+					entity = closestEntity(pointToWorld(bounds.anchor), entities);
 				}
 				animateSwing(game, game.player, true);
 				game.lastShoot = now;

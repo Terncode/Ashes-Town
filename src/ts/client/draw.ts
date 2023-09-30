@@ -217,8 +217,8 @@ export function drawMap(
 		drawOutlineRect(batch, 0xff000066, getSitOnBounds(player));
 		const hitBox = getHitboxBounds(player, player.hold);
 		if (hitBox) {
-			drawOutlineRect(batch, GREEN, hitBox[0]);
-			batch.drawRect(RED, hitBox[1].x - 2, hitBox[1].y - 2, 4, 4);
+			drawOutlineRect(batch, GREEN, hitBox.hitbox);
+			batch.drawRect(RED, hitBox.anchor.x - 2, hitBox.anchor.y - 2, 4, 4);
 		}
 	}
 
