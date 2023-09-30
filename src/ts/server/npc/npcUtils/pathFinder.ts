@@ -23,16 +23,16 @@ export class PathFinder {
 	private lastNode?: PathNode;
 	unsuccessful = false;
 
-	constructor(private map: ServerMap, from: Point, to: Point, private restrictedArea?: Rect[], private readonly airline = false) {
+	constructor(private map: ServerMap, from: Point, to: Point, private restrictedArea?: Rect[], private readonly airline = false, private readonly isColliding: (x: number, y: number) => boolean = () => false) {
 		let toX = Math.round(to.x);
 		let toY = Math.round(to.y);
 
-		if (isCollidingPathFinder(toX, toY, map, airline)) {
+		if (isCollidingPathFinder(toX, toY, map, airline) && isColliding(toX, toY)) {
 			const points: Point[] = [];
 			const sc = 1;
 			for (let xx = toX - sc; xx <= toX + sc; xx += this.step) {
 				for (let yy = toY - sc; yy <= toY + sc; yy += this.step) {
-					if (!isCollidingPathFinder(xx, yy, map, false)) {
+					if (!isCollidingPathFinder(xx, yy, map, false) || !isColliding(xx, yy)) {
 						points.push(point(xx, yy));
 					}
 				}
@@ -123,8 +123,8 @@ export class PathFinder {
 				if (node) {
 					nodes.push(node);
 				} else {
-					let collider = isCollidingPathFinder(xx, yy, this.map, this.airline);
-					if (this.restrictedArea) {
+					let collider = isCollidingPathFinder(xx, yy, this.map, this.airline) || this.isColliding(xx, yy);
+					if (!collider && this.restrictedArea) {
 						for (const rect of this.restrictedArea) {
 							if (pointInRect(xx, yy, rect)) {
 								collider = true;
