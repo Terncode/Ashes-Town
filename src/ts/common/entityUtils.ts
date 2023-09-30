@@ -144,28 +144,29 @@ export function getInteractBounds(pony: Pony) {
 		toScreenY(boundsHeight));
 }
 
-export function getHitboxBounds(entity: Entity, hold: number | undefined): WeaponHitbox | undefined {
+export function getHitboxBounds(x: number, y: number, state: EntityState, hold: number | undefined): WeaponHitbox | undefined {
 	if (!hold) return undefined;
 	const weapon = holdWeapons.get(hold);
 	if (weapon && isMeleeWeapon(weapon)) {
+		const right = (state & EntityState.FacingRight) !== 0;
 		const wpnHitbox = weapon.hitBox;
 		const boundsWidth = wpnHitbox.rect.w;
 		const boundsHeight = wpnHitbox.rect.h;
-		const boundsOffset = 0.5 + (isPonySitting(entity) ? -0.3 : (isPonyLying(entity) ? -0.2 : 0));
+		const boundsOffset = 0.5 + (getPonyState(state) === EntityState.PonySitting ? -0.3 : (getPonyState(state) === EntityState.PonyLying ? -0.2 : 0));
 
 		const hitbox = rect(
-			toScreenX(isFacingRight(entity) ? (entity.x + boundsOffset + wpnHitbox.rect.x) : (entity.x - boundsOffset - boundsWidth - wpnHitbox.rect.x)),
-			toScreenY(entity.y - boundsHeight / 2 + wpnHitbox.rect.y),
+			toScreenX(right? (x + boundsOffset + wpnHitbox.rect.x) : (x - boundsOffset - boundsWidth - wpnHitbox.rect.x)),
+			toScreenY(y - boundsHeight / 2 + wpnHitbox.rect.y),
 			toScreenX(boundsWidth),
 			toScreenY(boundsHeight));
-		const anchor = point(toScreenX(isFacingRight(entity) ? (entity.x + wpnHitbox.anchor.x) : (entity.x - wpnHitbox.anchor.x)), toScreenY(entity.y + wpnHitbox.anchor.y));
+		const anchor = point(toScreenX(right? (x + wpnHitbox.anchor.x) : (x - wpnHitbox.anchor.x)), toScreenY(y + wpnHitbox.anchor.y));
 		return { hitbox, anchor };
 	}
 	return undefined;
 }
 
-export function getHitboxBoundsWorldCords(entity: Entity, hold: number | undefined): WeaponHitbox | undefined  {
-	const hitbox = getHitboxBounds(entity, hold);
+export function getHitboxBoundsWorldCords(x: number, y: number, state: EntityState, hold: number | undefined): WeaponHitbox | undefined  {
+	const hitbox = getHitboxBounds(x, y, state, hold);
 	if (hitbox) {
 		hitbox.hitbox = rectToWorld(hitbox.hitbox);
 		hitbox.anchor = pointToWorld(hitbox.anchor);

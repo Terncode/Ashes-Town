@@ -3,14 +3,14 @@ import { HOUR, MAX_HEALTH, MINUTE, PONY_SPEED_SPRINT, PONY_SPEED_TROT, PONY_SPEE
 import { encodeExpression } from '../../../common/encoders/expressionEncoder';
 import * as entities from '../../../common/entities';
 import { getHitboxBoundsWorldCords, isFacingRight } from '../../../common/entityUtils';
-import { Action, CreateEntityMethod, CreateInventoryItem, EntityFlags, Expression, InventoryItem, Point, PonyOptions, Rect, WeaponDescription } from '../../../common/interfaces';
+import { Action, CreateEntityMethod, CreateInventoryItem, EntityFlags, EntityState, Expression, InventoryItem, Point, PonyOptions, Rect, WeaponDescription } from '../../../common/interfaces';
 import { getRegionGlobal } from '../../../common/region';
-import { /*attachDebugMethod,*/ clamp, distance, distanceXY, last, point,  pointInOrEdgeRect, random, randomPoint, sample, shuffle, times } from '../../../common/utils';
+import { /*attachDebugMethod,*/ clamp, distance, distanceXY, last, point,  pointInOrEdgeRect, random, randomPoint, sample, setFlag, shuffle, times } from '../../../common/utils';
 import { holdWeapons } from '../../../common/weapons';
 import { encryptInfo } from '../../characterUtils';
 import { AI } from '../../controllers/aiController';
 import { createRandomDialogue, createSpeechDialogue, DialogHandler, RandomDialogueOptions, SpeechDialogOptions } from '../../dialogues';
-import { findEntitiesAt, fixPosition, moveTowards, sendAction, setEntityName, stopMoving } from '../../entityUtils';
+import { findEntitiesAt, fixPosition, moveTowards, sendAction, setEntityName, stopMoving, updateEntityState } from '../../entityUtils';
 import { dropInventoryItem } from '../../inventoryServerUtils';
 import { holdItem } from '../../playerUtils';
 import { IClient, KillableServerEntity, NPC, ServerEntity, ServerMap, ServerRegion } from '../../serverInterfaces';
@@ -348,12 +348,11 @@ export class DeadlyChaseNPCCore implements AI {
 				const weapon = holdWeapons.get(this.entity.options.hold);
 				if (weapon) {
 					if (isMeleeWeapon(weapon)) {
-						const bounds = getHitboxBoundsWorldCords(this.entity, weapon.entityType);
+						const bounds = getHitboxBoundsWorldCords(this.entity.x, this.entity.y, this.entity.state, weapon.entityType);
 
 						if (bounds) {
 
 							//const hit = pointInXYWH(this.entity.x, this.entity.y, bounds[0].x, bounds[0].y, bounds[0].w, bounds[0].h);
-
 							let extraDamage = 0;
 							if (this.behavior.damageScaleFactor) {
 								extraDamage = this.getPlayerCount() * this.behavior.damageScaleFactor;
@@ -398,6 +397,12 @@ export class DeadlyChaseNPCCore implements AI {
 		if (this.target && this.entity) {
 			const dist = distance(this.target.pony, this.entity);
 			if (dist < this.ATTACK_RANGE) {
+				const right = isFacingRight(this.entity);
+				if (right && this.entity.x > this.target.pony.x) {
+					updateEntityState(this.entity, setFlag(this.entity.state, EntityState.FacingRight, false));
+				} else if (!right && this.entity.x < this.target.pony.x) {
+					updateEntityState(this.entity, setFlag(this.entity.state, EntityState.FacingRight, true));
+			   }
 				this.attack(now);
 			}
 		}
@@ -471,9 +476,10 @@ export class DeadlyChaseNPCCore implements AI {
 	}
 
 	private slowlyApproach(now: number) {
-		if (!this.entity || !this.movePoint)
+		const mvPoint = this.movePoint();
+		if (!this.entity || !mvPoint)
 			return;
-		const dist = distance(this.movePoint, this.entity);
+		const dist = distance(mvPoint, this.entity);
 		if (dist < this.MOVE_DISTANCE) {
 			this.stuckCounter = 0;
 			if (dist > this.MOVE_DISTANCE_SLOW) {
@@ -486,7 +492,7 @@ export class DeadlyChaseNPCCore implements AI {
 						this.wait++;
 					}
 				} else {
-					moveTowards(this.entity, this.movePoint.x, this.movePoint.y, PONY_SPEED_WALK, now);
+					moveTowards(this.entity, mvPoint.x, mvPoint.y, PONY_SPEED_WALK, now);
 				}
 
 				return true;
@@ -510,13 +516,14 @@ export class DeadlyChaseNPCCore implements AI {
 	}
 
 	private followWayPoints(now: number) {
-		if (!this.entity || !this.movePoint)
+		const mvPoint = this.movePoint();
+		if (!this.entity || !mvPoint)
 			return;
 
 		if (this.slowlyApproach(now))
 			return;
 
-		const dist = distance(this.movePoint, this.entity);
+		const dist = distance(mvPoint, this.entity);
 		if (this.waypoints.length) {
 			for (let i = 0; i < this.waypoints.length; i++) {
 				const waypoint = this.waypoints[i];
@@ -579,10 +586,11 @@ export class DeadlyChaseNPCCore implements AI {
 		this.nextPathTime += delta;
 		if (this.nextPathTime > this.pathFinderRate) {
 			this.nextPathTime -= this.pathFinderRate;
-			if (this.movePoint && this.entity) {
-				const dist = distance(this.movePoint, this.entity);
+			const mvPoint = this.movePoint();
+			if (mvPoint && this.entity) {
+				const dist = distance(mvPoint, this.entity);
 				if (dist > this.MOVE_DISTANCE) {
-					const pathFinder = new PathFinder(this.serverMap, this.entity, this.movePoint, this.spawnable.restrictedAreas);
+					const pathFinder = new PathFinder(this.serverMap, this.entity, mvPoint, this.spawnable.restrictedAreas);
 					pathFinder.find();
 					const waypoints = pathFinder.unsuccessful ? [] : pathFinder.trace();
 
@@ -596,7 +604,7 @@ export class DeadlyChaseNPCCore implements AI {
 					} else {
 						this.pathFindFailed++;
 						this.waypoints = [];
-						moveTowards(this.entity, this.movePoint.x, this.movePoint.y, dist < this.MOVE_DISTANCE ? PONY_SPEED_WALK : this.speed, now);
+						moveTowards(this.entity, mvPoint.x, mvPoint.y, dist < this.MOVE_DISTANCE ? PONY_SPEED_WALK : this.speed, now);
 						this.target = undefined;
 						this.findNextIfNeeded(now, true);
 						return;
@@ -657,7 +665,25 @@ export class DeadlyChaseNPCCore implements AI {
 		}
 		this._target = value;
 	}
-	get movePoint() {
+	movePoint() {
+		if (this.target?.pony && this.entity && this.entity.options?.hold) {
+			const weapon = holdWeapons.get(this.entity.options.hold);
+			if (weapon) {
+				if (isMeleeWeapon(weapon)) {
+					const bounds = getHitboxBoundsWorldCords(this.target.pony.x, this.target.pony.y, this.entity.state, weapon.entityType);
+					if (bounds) {
+						const offset = bounds.anchor.x - this.target.pony.x;
+						const sample0 = distanceXY(this.target.pony.x + offset, this.target.pony.y, this.entity.x, this.entity.y);
+						const sample1 = distanceXY(this.target.pony.x - offset, this.target.pony.y, this.entity.x, this.entity.y);
+						if (sample0 < sample1) {
+							return point(this.target.pony.x + offset, this.target.pony.y);
+						} else {
+							return point(this.target.pony.x - offset, this.target.pony.y);
+						}
+					}
+				}
+			}
+		}
 		return this.pointOfInterested || this.target!.pony;
 	}
 	get running() {

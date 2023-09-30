@@ -215,7 +215,7 @@ export function attack(game: PonyTownGame) {
 			const now = Date.now();
 			if (now - game.lastShoot > weapon.specifications.rate) {
 
-				const bounds = getHitboxBounds(game.player, game.player.hold);
+				const bounds = getHitboxBounds(game.player.x, game.player.y, game.player.state, game.player.hold);
 				let entity: Entity | undefined;
 				if (bounds) {
 					const x = toWorldX(bounds.hitbox.x);

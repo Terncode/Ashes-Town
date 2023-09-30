@@ -1693,7 +1693,7 @@ export function meleeAttack(client: IClient, weapon: WeaponDescriptionMelee, wor
 				//const x = pony.x - xOff;
 
 
-				const bounds = getHitboxBoundsWorldCords(pony, weapon.entityType);
+				const bounds = getHitboxBoundsWorldCords(pony.x, pony.y, pony.state, weapon.entityType);
 				if (bounds) {
 
 					const hit = pointInXYWH(entity.x, entity.y, bounds.hitbox.x, bounds.hitbox.y, bounds.hitbox.w, bounds.hitbox.h);

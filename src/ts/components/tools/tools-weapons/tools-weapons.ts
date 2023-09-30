@@ -120,7 +120,7 @@ export class ToolsWeapons implements OnInit {
 
 		this.ponyWeapon.x = toWorldX(x);
 		this.ponyWeapon.y = toWorldY(y);
-		const hitBox = getHitboxBounds(this.ponyWeapon, this.heldWeapons[this.selected] && this.heldWeapons[this.selected].entityType);
+		const hitBox = getHitboxBounds(this.ponyWeapon.x, this.ponyWeapon.y, this.ponyWeapon.state, this.heldWeapons[this.selected] && this.heldWeapons[this.selected].entityType);
 		if (hitBox) {
 			drawOutlineRect(this.batch, GREEN, hitBox.hitbox);
 			this.batch.drawRect(RED, hitBox.anchor.x - 2, hitBox.anchor.y - 2, 4, 4);
