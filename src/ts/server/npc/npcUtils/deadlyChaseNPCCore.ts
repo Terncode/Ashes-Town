@@ -77,7 +77,7 @@ export class DeadlyChaseNPCCore implements AI {
 	private readonly MAX_HEALTH = 0xFFFF;
 	private readonly MAX_LIFE_TIME = MINUTE * 10;
 	private readonly UNSTUCK_RANGE = 4;
-	private readonly ATTACK_RANGE = 2;
+	private attackRange = 1;
 	private readonly MOVE_DISTANCE = 0.8;
 	private readonly MOVE_DISTANCE_SLOW = 0.25;
 	private readonly ATTEMPTS_TO_FIX_NEXT = 10;
@@ -117,6 +117,7 @@ export class DeadlyChaseNPCCore implements AI {
 			this.boundaries = Array.isArray(spawnable.boundary) ? spawnable.boundary : [spawnable.boundary];
 		}
 		this.selectedWeapon = sample(behavior.weapons)!;
+
 		switch (this.spawnable.speed) {
 			case 'sprinter': {
 				this.pathFinderRate = 0.25;
@@ -287,10 +288,18 @@ export class DeadlyChaseNPCCore implements AI {
 		const { name, info, expression, dialog , options = {} } = sample(this.spawnable.spawnables)!;
 
 		this.selectedWeapon = sample(this.behavior.weapons)!;
+		const box = getHitboxBoundsWorldCords(x, y, 0, this.selectedWeapon.entityType);
+		if (box) {
+			this.attackRange = Math.min(box.hitbox.w, box.hitbox.h) * 0.85;
+		} else {
+			this.attackRange = 1;
+		}
+
 		const spawnEntity = this.add(this.behavior.onSpawnEntity(x, y));
 		const entity = entities.pony(x, y) as NPC;
 		entity.flags |= EntityFlags.NPC;
 		entity.encryptedInfoSafe = encryptInfo(info);
+
 		entity.options = { npc: true, hold: this.selectedWeapon.entityType, ...options};
 		if (expression) {
 			entity.options.expr = encodeExpression(expression);
@@ -396,13 +405,14 @@ export class DeadlyChaseNPCCore implements AI {
 	private hurtPlayerIfInRange(now: number) {
 		if (this.target && this.entity) {
 			const dist = distance(this.target.pony, this.entity);
-			if (dist < this.ATTACK_RANGE) {
+			if (dist < this.attackRange) {
 				const right = isFacingRight(this.entity);
 				if (right && this.entity.x > this.target.pony.x) {
 					updateEntityState(this.entity, setFlag(this.entity.state, EntityState.FacingRight, false));
 				} else if (!right && this.entity.x < this.target.pony.x) {
 					updateEntityState(this.entity, setFlag(this.entity.state, EntityState.FacingRight, true));
 			   }
+			   stopMoving(this.entity, now);
 				this.attack(now);
 			}
 		}
