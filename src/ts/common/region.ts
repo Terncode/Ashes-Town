@@ -131,6 +131,21 @@ export function isEntityCollidingPathFinderNode(entity: Entity, map: IMap<Region
 	return false;
 }
 
+export function getCollisionScore(x: number, y: number, map: IMap<Region | undefined>, isColliding: (x: number, y: number) => boolean = () => false, r = 1) {
+	let score = 0;
+	const offset = PATH_FINDER_NODES_STEP * r;
+	for (let xx = x - offset; xx <= x + offset; xx += PATH_FINDER_NODES_STEP) {
+		for (let yy = y - offset; yy <= y + offset; yy += PATH_FINDER_NODES_STEP) {
+			if (!isCollidingPathFinder(xx, yy, map, false) && !isColliding(xx, yy)) {
+				if (xx === yy)
+					score++;
+				score++;
+			}
+		}
+	}
+	return score;
+}
+
 export function getPathFinderNodeIndex(ix: number, iy: number) {
 	const xx = ((ix % REGION_SIZE) * PATH_FINDER_NODES) | 0;
 	const yy = ((iy % REGION_SIZE) * PATH_FINDER_NODES) | 0;

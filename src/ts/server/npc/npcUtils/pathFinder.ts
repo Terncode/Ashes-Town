@@ -27,12 +27,12 @@ export class PathFinder {
 		let toX = Math.round(to.x);
 		let toY = Math.round(to.y);
 
-		if (isCollidingPathFinder(toX, toY, map, airline) && isColliding(toX, toY)) {
+		if (isCollidingPathFinder(toX, toY, map, airline) || isColliding(toX, toY)) {
 			const points: Point[] = [];
-			const sc = 1;
+			const sc = this.step * 2;
 			for (let xx = toX - sc; xx <= toX + sc; xx += this.step) {
 				for (let yy = toY - sc; yy <= toY + sc; yy += this.step) {
-					if (!isCollidingPathFinder(xx, yy, map, false) || !isColliding(xx, yy)) {
+					if (!isCollidingPathFinder(xx, yy, map, false) && !isColliding(xx, yy)) {
 						points.push(point(xx, yy));
 					}
 				}
