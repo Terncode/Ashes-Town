@@ -926,7 +926,7 @@ export const invPan2 = describeInventoryItem('pan2', { default: 'Pan', ru: 'Ск
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
-		sprite: sprites.furnitureKitchen_pan2,
+		sprite: sprites.wepmel$blunt_pan2,
 		offset: {	x: 3 }
 	}
 });
