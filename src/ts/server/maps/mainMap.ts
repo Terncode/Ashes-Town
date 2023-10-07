@@ -32,7 +32,7 @@ import {
 import { spawnGhoul, spawnDeathGrip } from '../serverUtils';
 import { dogDialogueFull, createRandomDialogue, } from '../dialogues';
 
-import { invWhiskey, invVodka, invMRE, invBanana, invApple, invPear, invMango, invMuffin, invLime, invCarrot, invLemon, invPizzaSpoiled, invMedicineCarex } from '../../common/inventory';
+import { invWhiskey, invVodka, invMRE, invBanana, invApple, invPear, invMango, invMuffin, invLime, invCarrot, invLemon, invPizzaSpoiled, invMedicineCarex, invChicken2, invPumpkinSlice, invPan2, invEvergrain } from '../../common/inventory';
 import * as weapons from '../../common/weapons';
 import { createNPCNeutral } from '../npc/NPCNeutral';
 import { createNPCNitroExpress } from '../npc/NPCNitroExpress';
@@ -8896,7 +8896,6 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.bottle2(90.03125, 132.42));
 	// Added: 210 / 615
 	add(entities.bottle2(118.125, 201.708));
-	add(entities.bottle2(135.031, 206.417));
 	add(entities.trashbottle2(89.656, 132.833));
 	add(entities.trashbottle2(140.75, 195.792));
 	add(entities.trashbottle2(125.969, 195));
@@ -9173,10 +9172,8 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.bloodwall2(121.34375, 212));
 	// Added: 470 / 615
 	add(entities.candy1(140.125, 194.875));
-	add(entities.candy1(134.813, 207.25));
 	add(setFacingRight(entities.capMedkitDecoration(141, 194.833)));
 	add(entities.bottle1(140.406, 194.875));
-	add(entities.bottle1(135.125, 207.208));
 	add(entities.bottle2TallB(141, 195));
 	add(entities.bottle1TallB(139.875, 194.958));
 	add(entities.trashbottlebroken2(139.844, 195));
@@ -9298,7 +9295,6 @@ export function createMainMap(world: World): ServerMap {
 	// Added: 590 / 615
 	add(entities.trashCan11(130.094, 199.542));
 	add(entities.vodka1(126.75, 209.083));
-	add(entities.evergrain1(134.531, 207.208));
 	add(entities.plateGrayTall2(195.125, 86));
 	add(entities.benchtableTableRuinedSmaller(195, 86));
 	add(entities.benchtableBench2(195, 84));
@@ -9342,9 +9338,51 @@ export function createMainMap(world: World): ServerMap {
 		weapons.wpnMeleeCombatKnifeBlood,
 		weapons.wpnMeleeSickle,
 		weapons.wpnMeleeBaseballbat2,
-		weapons.wpnMeleeCombatKnife,
 		weapons.wpnMeleeSledgehammer,
 		weapons.wpnMeleeFireaxe
+	];
+	const weaponsSmallSharp = [
+		weapons.wpnMeleeCombatKnife,
+		weapons.wpnMeleeCombatKnifeBlood,
+		weapons.wpnMeleeSickle,
+		weapons.wpnMeleeKnife,
+		weapons.wpnMeleeMachetev1,
+		weapons.wpnMeleeMachetev2
+	];
+
+	const raiderDropsLow = [
+		{ inv: invBanana, chance: 22 },
+		{ inv: invApple, chance: 22 },
+		{ inv: invPear, chance: 22 },
+		{ inv: invMango, chance: 22 },
+		{ inv: invMuffin, chance: 22 },
+		{ inv: invLime, chance: 22 },
+		{ inv: invCarrot, chance: 22 },
+		{ inv: invLemon, chance: 22 },
+		{ inv: invMRE, chance: 7 },
+		{ inv: invWhiskey, chance: 5 },
+		{ inv: invVodka, chance: 5 },
+		{ inv: invMedicineCarex, chance: 3 },
+	];
+	const raiderDropsMed = [
+		{ inv: invBanana, chance: 10 },
+		{ inv: invApple, chance: 10 },
+		{ inv: invPear, chance: 10 },
+		{ inv: invMango, chance: 10 },
+		{ inv: invMuffin, chance: 10 },
+		{ inv: invLime, chance: 10 },
+		{ inv: invCarrot, chance: 10 },
+		{ inv: invLemon, chance: 10 },
+		{ inv: invEvergrain, chance: 10 },
+		{ inv: invWhiskey, chance: 25 },
+		{ inv: invVodka, chance: 25 },
+		{ inv: invMedicineCarex, chance: 5 },
+	];
+	const raiderDropsNommy = [
+		{ inv: invChicken2, chance: 40 },
+		{ inv: invPumpkinSlice, chance: 40 },
+		{ inv: invPan2, chance: 10 },
+		{ inv: invMedicineCarex, chance: 5 },
 	];
 
 	const ghoulBounds = [
@@ -9403,7 +9441,8 @@ export function createMainMap(world: World): ServerMap {
 
 	const spawnableRaider1: AutoSpawnable = {
 		spawnables: [
-			{ name: 'UNNAMED Green', info: 'JBdzgEz/AElV/7yDg///1NT/dkZG/36Rcf+FoYz/ssek//+lAP+eiRj/fHFW/4NkVv98ZUb/bWo8/3h5SP8uNSL/JTMN/ys6Ev9SXkv/NzgB/3NKSv9zgEwAcWU3susKmAhUAIABWAgEAYAEygAT8AAYATkJbsiBjojRInRKjROggAAkE0AFQYaAtjXPChgoQjJBACcEEtIB5aiAAICAAIAEGEtIAAJQCSWuAA==' }
+			//green
+			{ name: 'Steel Tip', info: 'JBp8gEz/WTMA/7yDg///1NT/dkZG/8qmc/+lglP/e1kt//+lAP8KYRf/nokY/2VcRf9nT0T/YU0y/1ZUOf9UVS3/JS8g/ztGNf8uNSL/Jyse/yovIf8/RjL/c0pK/yElGf9zgEwAcWU3susKmAhUAIABWAgEAYAEygAT8AAYATsuCJAx0TAkEHNFigTnQggAAkJEAKmgAuDDQGNc+AYYKEZRhgoTpVBBQtSkEEtIB5biADWbWwAgACABBhLSAACUAkmdAA==' }
 		],
 		doNotDespawn: true,
 		spawnSafe: point(10.5, 117),
@@ -9415,7 +9454,8 @@ export function createMainMap(world: World): ServerMap {
 	};
 	const spawnableRaider2: AutoSpawnable = {
 		spawnables: [
-			{ name: 'UNNAMED Fire', info: 'JBheMzP/xGIX/+C0tP//a7P/51WG/8g2UP/ALi7/RwAA//+lAP//qBb/lUBp/yseIf8oFRX/JwgI/0w6Ov9FFhb/awAA/zQUFP9MJSX/////AG8tLf9IKir/Tx4e/29vbwDvhLMIVBTAAUUIBAHlAAn/wABwABw4mBCmP9SQhi9AKAOgxSfIAAJglAEUvQoAZhQA3CAI5/FBJAKGENMxj+AojKfEAGywhD8AIEANoEANgIA0zGP4AAJoCFYpW15sYwA=' }
+			//fire
+			{ name: 'Fire Quartz', info: 'JBheMzP/xGIX/+C0tP//a7P/51WG/8g2UP/ALi7/RwAA//+lAP//qBb/lUBp/yseIf8oFRX/JwgI/0w6Ov9FFhb/awAA/zQUFP9MJSX/////AG8tLf9IKir/Tx4e/29vbwDvhLMIVBTAAUUIBAHlAAn/wABwABw4mBCmP9SQhi9AKAOgxSfIAAJglAEUvQoAZhQA3CAI5/FBJAKGENMxj+AojKfEAGywhD8AIEANoEANgIA0zGP4AAJoCFYpW15sYwA=' }
 		],
 		doNotDespawn: true,
 		spawnSafe: point(10.5, 117),
@@ -9427,7 +9467,8 @@ export function createMainMap(world: World): ServerMap {
 	};
 	const spawnableRaider3: AutoSpawnable = {
 		spawnables: [
-			{ name: 'UNNAMED Batty', info: 'JBN5aYP/+w8A//D/lP93TGv/hkVO/3FATf9sAgL/raiu/x6Q//9qXHL/RjlO//+lAP97BAT/NiwW/1NGKv87MTv/ZlJz/3lpgwBQOl7/6wKbAFQiAASFCAQB5QAJ+CAQhYcLAxzBwwAiqAVNKAUEAilwAAYI0ANS4SOfCicOC2GChBzYQAQkQke6ICSD4IAwDYEIQxABAAFBgB5BgB4BAABiAYSUwA==' }
+			//batty
+			{ name: 'Razorwing', info: 'JBN5aYP/+w8A//D/lP93TGv/hkVO/3FATf9sAgL/raiu/x6Q//9dUGX/Niw9//+lAP97BAT/NiwW/1NGKv87MTv/ZlJz/3lpgwBQOl7/6wKbAFQiAASFCAQB5QAJ+CAQhYcLAxzBwwAiqAVNKAUEAilwAAYI0ANS4SOfCicOC2GChBzYQAQkQke6ICSD4IAwDYEIQxABAAFBgB5BgB4BAABiAYSUwA==' }
 		],
 		doNotDespawn: true,
 		spawnSafe: point(10.5, 117),
@@ -9439,7 +9480,8 @@ export function createMainMap(world: World): ServerMap {
 	};
 	const spawnableRaider4: AutoSpawnable = {
 		spawnables: [
-			{ name: 'UNNAMED Tracy', info: 'JB+GrLb/JF5A//+Skv8uXmv/g25u/2EVFf+PgoL/tKnA/7XJyf//pQD/UTw8/yMpMP+GkJv/R09Y/31nfv9dSEj/llhY/2swO/8+TVz/Sy8v/143N/9wZWX/qGJi/2FCQv9QJCT/XEFB/1AyMv8Ayv8AhUJCvIVCQn6FQkIk6yOIDFQkwADmCAQBkygAT8AAYgKJTWAkDoTGBKiUFQEoQc5yAACgkQAuRARjYIJGBgw0Bz4RkGCADIcCDGshwkmyDAMBGBpW1wEAJ3iAExxnRHAEAIATfaFAMAAFICuAc773v/AA' }
+			//tracy
+			{ name: 'Slashy Tracy', info: 'JB+GrLb/JF5A//+Skv8uXmv/g25u/2EVFf+PgoL/tKnA/7XJyf//pQD/UTw8/yMpMP+GkJv/R09Y/31nfv9dSEj/llhY/2swO/8+TVz/Sy8v/143N/9wZWX/qGJi/2FCQv9QJCT/XEFB/1AyMv8Ayv8AhUJCvIVCQn6FQkIk6yOIDFQkwADmCAQBkygAT8AAYgKJTWAkDoTGBKiUFQEoQc5yAACgkQAuRARjYIJGBgw0Bz4RkGCADIcCDGshwkmyDAMBGBpW1wEAJ3iAExxnRHAEAIATfaFAMAAFICuAc773v/AA' }
 		],
 		doNotDespawn: true,
 		spawnSafe: point(10.5, 117),
@@ -9451,7 +9493,8 @@ export function createMainMap(world: World): ServerMap {
 	};
 	const spawnableRaider5: AutoSpawnable = {
 		spawnables: [
-			{ name: 'UNNAMED Birb', info: 'JAyslpb/RRMT//f0lP9OSEj/VUpK/5R7e/97VFT/cWNj/zElJf9INjb/qIiI/4Jubv/LAIPFQBwAB1ECA8oAE/AgBI0JVqREFYchVjwoKzoMJGWDAVIIAQJEATMhILkMAKEA2FVVEAAQgA4CI22KEGAJggBMGAJQQAlBgCSAAJBgKkEAIgACAA==' }
+			//birb
+			{ name: 'Hautkaiva', info: 'JAyslpb/RRMT//f0lP9OSEj/VUpK/5R7e/97VFT/cWNj/zElJf9INjb/qIiI/4Jubv/LAIPFQBwAB1ECA8oAE/AgBI0JVqREFYchVjwoKzoMJGWDAVIIAQJEATMhILkMAKEA2FVVEAAQgA4CI22KEGAJggBMGAJQQAlBgCSAAJBgKkEAIgACAA==' }
 		],
 		doNotDespawn: true,
 		spawnSafe: point(10.5, 117),
@@ -9463,7 +9506,8 @@ export function createMainMap(world: World): ServerMap {
 	};
 	const spawnableRaider6: AutoSpawnable = {
 		spawnables: [
-			{ name: 'UNNAMED Goth', info: 'JBSBfIP/e0O3/62XxP/5q6v/wrnG/7Gtsv+Wlpb/SCgo/25XV//g1N//KSAu//+lAP8gGyT/ODBA/ysiNP/Ov9b/3dTg/52Zn/////9b////AOoKmwBUEcAAaAgEMAAEygAT8EAhTRwmB0JVHABcmAYwAkAAGAkQEa6FCRzYYKDWuggoNc5ChQc18GAYBsLCEIcKDWuACAChGQUEEjXiDADkIAHAgAAxAGYTnOgA' }
+			//goth
+			{ name: 'Skullface', info: 'JBSBfIP/e0O3/62XxP/5q6v/wrnG/7Gtsv+Wlpb/SCgo/25XV//g1N//KSAu//+lAP8gGyT/ODBA/ysiNP/Ov9b/3dTg/52Zn/////9b////AOoKmwBUEcAAaAgEMAAEygAT8EAhTRwmB0JVHABcmAYwAkAAGAkQEa6FCRzYYKDWuggoNc5ChQc18GAYBsLCEIcKDWuACAChGQUEEjXiDADkIAHAgAAxAGYTnOgA' }
 		],
 		doNotDespawn: true,
 		spawnSafe: point(10.5, 117),
@@ -9475,7 +9519,8 @@ export function createMainMap(world: World): ServerMap {
 	};
 	const spawnableRaider7: AutoSpawnable = {
 		spawnables: [
-			{ name: 'UNNAMED Nommy', info: 'JBtDakj/nAAA//7/AP92Jyf/TTAw/3MiIv//pQD/PDhA/05AKP87IyP/XwwM/01OQP9hTCn/dlI1/1c3Hf9WHBz/NTxC/yYsMf85RE7/SVNc/yIiKv9LHx//KAEB/2AsLP9pQiT/J1ktoq06OnrrAJAASBIUIBAHlAAn4IBCBgADAAAsOQppQMCYpSkAADlSKAQlKliDDQGNc+AYMAMgwoRlNAiYUrOSAJDBtcCAO5xkAACAAB0ApDWtgA==' }
+			//nommy
+			{ name: 'Chompy Wompy', info: 'JBtDakj/nAAA//7/AP92Jyf/TTAw/3MiIv//pQD/PDhA/05AKP87IyP/XwwM/01OQP9hTCn/dlI1/1c3Hf9WHBz/NTxC/yYsMf85RE7/SVNc/yIiKv9LHx//KAEB/2AsLP9pQiT/J1ktoq06OnrrAJAASBIUIBAHlAAn4IBCBgADAAAsOQppQMCYpSkAADlSKAQlKliDDQGNc+AYMAMgwoRlNAiYUrOSAJDBtcCAO5xkAACAAB0ApDWtgA==' }
 		],
 		doNotDespawn: true,
 		spawnSafe: point(10.5, 117),
@@ -9490,20 +9535,8 @@ export function createMainMap(world: World): ServerMap {
 		onKillEntity: 	entities.npcDeathBlood,
 		onSpawnEntity: 	entities.npcSpawnBlack,
 		weapons: weaponsLow,
-		dropItems: [
-			{ inv: invBanana, chance: 22 },
-			{ inv: invApple, chance: 22 },
-			{ inv: invPear, chance: 22 },
-			{ inv: invMango, chance: 22 },
-			{ inv: invMuffin, chance: 22 },
-			{ inv: invLime, chance: 22 },
-			{ inv: invCarrot, chance: 22 },
-			{ inv: invLemon, chance: 22 },
-			{ inv: invMRE, chance: 7 },
-			{ inv: invWhiskey, chance: 5 },
-			{ inv: invVodka, chance: 5 },
-		],
-		respawnTime: MINUTE * 10,
+		dropItems: raiderDropsLow,
+		respawnTime: MINUTE * 5,
 		despawnRespawnTime: SECOND * 30,
 	};
 	const behaviourRaiderMed: AutoChaserBehavior = {
@@ -9511,20 +9544,8 @@ export function createMainMap(world: World): ServerMap {
 		onKillEntity: 	entities.npcDeathBlood,
 		onSpawnEntity: 	entities.npcSpawnBlack,
 		weapons: weaponsMed,
-		dropItems: [
-			{ inv: invBanana, chance: 22 },
-			{ inv: invApple, chance: 22 },
-			{ inv: invPear, chance: 22 },
-			{ inv: invMango, chance: 22 },
-			{ inv: invMuffin, chance: 22 },
-			{ inv: invLime, chance: 22 },
-			{ inv: invCarrot, chance: 22 },
-			{ inv: invLemon, chance: 22 },
-			{ inv: invMRE, chance: 7 },
-			{ inv: invWhiskey, chance: 5 },
-			{ inv: invVodka, chance: 5 },
-		],
-		respawnTime: MINUTE * 10,
+		dropItems: raiderDropsMed,
+		respawnTime: MINUTE * 7,
 		despawnRespawnTime: SECOND * 30,
 		overrideHealth: 130,
 	};
@@ -9533,22 +9554,30 @@ export function createMainMap(world: World): ServerMap {
 		onKillEntity: 	entities.npcDeathBlood,
 		onSpawnEntity: 	entities.npcSpawnBlack,
 		weapons: [weapons.wpnMeleeNPCBite],
-		dropItems: [
-			{ inv: invBanana, chance: 22 },
-			{ inv: invApple, chance: 22 },
-			{ inv: invPear, chance: 22 },
-			{ inv: invMango, chance: 22 },
-			{ inv: invMuffin, chance: 22 },
-			{ inv: invLime, chance: 22 },
-			{ inv: invCarrot, chance: 22 },
-			{ inv: invLemon, chance: 22 },
-			{ inv: invMRE, chance: 7 },
-			{ inv: invWhiskey, chance: 5 },
-			{ inv: invVodka, chance: 5 },
-		],
-		respawnTime: MINUTE * 10,
+		dropItems: raiderDropsNommy,
+		respawnTime: MINUTE * 7,
 		despawnRespawnTime: SECOND * 30,
 		overrideHealth: 115,
+	};
+	const behaviourRaiderTracy: AutoChaserBehavior = {
+		onDespawnEntity: entities.npcDespawn,
+		onKillEntity: 	entities.npcDeathBlood,
+		onSpawnEntity: 	entities.npcSpawnBlack,
+		weapons: weaponsSmallSharp,
+		dropItems: raiderDropsMed,
+		respawnTime: MINUTE * 7,
+		despawnRespawnTime: SECOND * 30,
+		overrideHealth: 130,
+	};
+	const behaviourRaiderFire: AutoChaserBehavior = {
+		onDespawnEntity: entities.npcDespawn,
+		onKillEntity: 	entities.npcDeathBlood,
+		onSpawnEntity: 	entities.npcSpawnBlack,
+		weapons: [weapons.wpnMeleeFireaxe],
+		dropItems: raiderDropsMed,
+		respawnTime: MINUTE * 7,
+		despawnRespawnTime: SECOND * 30,
+		overrideHealth: 130,
 	};
 
 	const behaviourGhoul: AutoChaserBehavior = {
@@ -9595,9 +9624,9 @@ export function createMainMap(world: World): ServerMap {
 		new DeadlyChaseNPCAutoSpawnable(spawnableFeralGhoul, map, world, behaviourFeralGhoul),
 
 		new DeadlyChaseNPCAutoSpawnable(spawnableRaider1, map, world, behaviourRaiderLow),
-		new DeadlyChaseNPCAutoSpawnable(spawnableRaider2, map, world, behaviourRaiderMed),
+		new DeadlyChaseNPCAutoSpawnable(spawnableRaider2, map, world, behaviourRaiderFire),
 		new DeadlyChaseNPCAutoSpawnable(spawnableRaider3, map, world, behaviourRaiderMed),
-		new DeadlyChaseNPCAutoSpawnable(spawnableRaider4, map, world, behaviourRaiderMed),
+		new DeadlyChaseNPCAutoSpawnable(spawnableRaider4, map, world, behaviourRaiderTracy),
 		new DeadlyChaseNPCAutoSpawnable(spawnableRaider5, map, world, behaviourRaiderLow),
 		new DeadlyChaseNPCAutoSpawnable(spawnableRaider6, map, world, behaviourRaiderLow),
 		new DeadlyChaseNPCAutoSpawnable(spawnableRaider7, map, world, behaviourRaiderNommy),

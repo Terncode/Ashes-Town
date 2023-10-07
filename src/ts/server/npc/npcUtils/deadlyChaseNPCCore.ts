@@ -127,7 +127,7 @@ export class DeadlyChaseNPCCore implements AI {
 			}
 			case 'trotsprinter': {
 				this.pathFinderRate = 0.375;
-				this.speed = 5; //trot = 4, sprint = 6
+				this.speed = 4.875; //trot = 4, sprint = 6
 				break;
 			}
 			case 'trotter': {
