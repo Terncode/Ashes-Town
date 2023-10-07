@@ -388,8 +388,8 @@ export function createSaloonMap(world: World): ServerMap {
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 
 	//	add(entities.terminalOn (29.5, 43.09));
-	add(entities.poolcue (25.4375, 19.875)).interact = createCoolDownGive(entities.poolcueheld.type);
-	add(entities.poolcueheld (16.96875, 21.125)).interact = createCoolDownGive(entities.poolcueheld.type);
+	add(entities.poolcue(25.4375, 19.875)).interact = createCoolDownGive(entities.poolcueheld.type);
+	add(entities.poolcueheld(16.96875, 21.125)).interact = createCoolDownGive(entities.poolcueheld.type);
 
 	const topWall = 4;
 	const wallController = new WallController(world, map);

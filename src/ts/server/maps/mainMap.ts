@@ -10,7 +10,7 @@ import {
 	pickCap, pickCapPurse, pickCapMedkit, createRadroach, removeSeasonalObjects,
 	cycleEntity, pickUpEntity, /*createAnimatedSkeleton,*/ createLandmine, convertToKillable, mainMinimapMap } from './utils/mapUtils';
 import {
-	createWoodenFenceMaker, createBarberedFence, createParkFenceMaker, createStoneWallFenceMaker, createSignWithText
+	createWoodenFenceMaker, createBarberedFence, createParkFenceMaker, createStoneWallFenceMaker, createSignWithText, createCoolDownGive
 } from '../controllerUtils';
 import { ServerEntity, IClient, ServerMap, KillableServerEntity, MapUsage } from '../serverInterfaces';
 import { logger } from '../logger';
@@ -2250,10 +2250,10 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.guardpostBlockFront(65.375, 219));
 	add(entities.guardpostBlockBack(70.1875, 219));
 	//add(setFacingRight(entities.guardpostBlock(70, 219)));
-	dock(44.938, 170.5, add);
-	dock(51.938, 170.5, add);
-	dock(58.906, 170.5, add);
-	add(entities.buildingDock2(41.188, 167.75));
+	dock(45, 170.5, add);
+	dock(52, 170.5, add);
+	dock(59, 170.5, add);
+	add(entities.buildingDock2(41.1875, 167.75));
 	add(entities.buildingDockBoat1(22.4375, 185));
 	add(entities.buildingDockBoat1Rust(22.53125, 185));
 	add(entities.buildingDockBoat1Under(17.969, 182));
@@ -2263,7 +2263,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.cargoTentPole(45.6875, 190.459));
 	add(entities.cargoTentPole(45.6875, 193.084));
 
-	add(entities.buildingDockCrate(42.063, 168.542));
+	add(entities.buildingDockCrate(42.09375, 168.542));
 	add(entities.buildingDockCrate(57.094, 171.083));
 	add(entities.crate1A(49.219, 169.583));
 	add(entities.crate1A(49.813, 171.958));
@@ -2293,7 +2293,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.tirePile(70.219, 169));
 	add(entities.crate1B(73.563, 172.792));
 	add(entities.crate1ATall3(73.6875, 172.792));
-	add(entities.crate1B(62.719, 168.583));
+	add(entities.crate1B(62.75, 168.583));
 	add(entities.crate2A(63.031, 169.417));
 	add(entities.benchtableTaburetB(73.406, 166.417));
 	add(entities.whiskey1(73.063, 164.208));
@@ -2354,12 +2354,12 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.sewersTrash3(64.188, 204.75));
 
 	add(entities.gastankSmall(66.906, 168.75));
-	add(entities.gastankBig(55.594, 168.833));
+	add(entities.gastankBig(55.65625, 168.833));
 	add(entities.gascanLeftLongAngle(73.375, 173.292));
 	add(entities.gascan2Right(73.906, 173.708));
-	add(entities.gascanLeftAngle(41.25, 168.542));
-	add(entities.gascanDownLong(42.563, 169.708));
-	add(entities.gascan2Down(42.219, 169.583));
+	add(entities.gascanRightAngle(41.0625, 168.375));
+	add(entities.gascanDownLong(42.6875, 169.708));
+	add(entities.gascan2Down(42.34375, 169.583));
 	add(entities.gastank3Big(14.531, 195.042));
 	add(entities.gastankSmall(15, 195.625));
 	add(entities.gascan2Down(62.688, 204.75));
@@ -3885,7 +3885,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.benchtableTableRuinedB(87, 80.375));
 	add(entities.benchtableBench2(87, 81));
 	add(entities.soup1Tall2(86.28125, 80.59));
-	add(entities.lemonade1Tall1(86.71875, 80.459));
+	add(entities.lemonade1Tall1(86.71875, 80.459)).interact = createCoolDownGive(entities.lemonade1held.type);
 	add(entities.lemonade2Tall(86.84375, 80.67));
 	add(entities.cookies1Tall2(87.375, 80.71));
 	add(entities.beermug3Tall1(87.59375, 80.71));

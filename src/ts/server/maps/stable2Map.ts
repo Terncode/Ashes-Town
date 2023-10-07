@@ -476,6 +476,7 @@ export function createStable2Map(world: World): ServerMap {
 	//addStableDoorOpen(16.5, 22);
 
 	//interactibles
+	add(entities.lemonade1Tall1(39.4375, 35.83333333333333)).interact = createCoolDownGive(entities.lemonade1held.type);
 	add(entities.water2(31.625, 76)).interact = createCoolDownGive(entities.water2held.type);
 	add(entities.water2(44.40625, 78.91666666666667)).interact = createCoolDownGive(entities.water2held.type);
 	add(entities.water2(33.0625, 20.708333333333332)).interact = createCoolDownGive(entities.water2held.type);
@@ -504,10 +505,11 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.mug1Tall2(26.09375, 93.34)).interact = createCoolDownGive(entities.mug1.type);
 	add(entities.mug1Tall1(41.96875, 93.91666666666666)).interact = createCoolDownGive(entities.mug1.type);
 	add(entities.mug1(83.5, 89.25)).interact = createCoolDownGive(entities.mug1.type);
-	add(entities.pan1(32.21875, 79.5)).interact = createCoolDownGive(entities.pan2.type);
-	add(entities.pan2(29.15625, 75.5)).interact = createCoolDownGive(entities.pan2.type);
 	add(entities.baton(83.15625, 89.58333333333334)).interact = createCoolDownGive(entities.baton.type);
 	add(entities.wallsweapons2(82.0625, 89)).interact = createCoolDownGive(entities.baton.type);
+
+	add(entities.pan1(32.21875, 79.5));
+	add(entities.pan2(29.15625, 75.5));
 
 	add(entities.stableLibraryBookOpen1(73.03125, 30.75)).interact = createCoolDownGive(entities.bookHeldRed.type);
 	add(entities.stableLibraryBookPile1Tall(25.15625, 40.41666666666667)).interact = createCoolDownGive(entities.bookHeldGreen.type);
@@ -841,7 +843,6 @@ export function createStable2Map(world: World): ServerMap {
 
 	add(entities.crate3ASide(39.4375, 35.29166666666667));
 	add(entities.crate3A(39.21875, 35.875));
-	add(entities.lemonade1Tall1(39.4375, 35.83333333333333));
 	add(entities.stableRailingBackMiddle(46, 33));
 	add(entities.stableRailingBackMiddle(47, 33));
 	add(entities.stableRailingBackMiddle(48, 33));

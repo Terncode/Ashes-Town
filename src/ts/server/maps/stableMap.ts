@@ -302,6 +302,7 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.stableWallTopCorner4(11.75, 27));
 	add(entities.stableWallNoCover(17, 26));
 	add(entities.extinguisher1wallmount(18.5, 26)).interact = createCoolDownGive(entities.extinguisher1held.type);
+	add(entities.lemonade1Tall1(36.625, 26.459)).interact = createCoolDownGive(entities.lemonade1held.type);
 	add(entities.extinguisher1wallmountGlass(18.5, 26));
 	add(entities.benchMetal(11.5, 28));
 	add(entities.stableInWallConcreteNoCover(13, 26));
@@ -380,7 +381,7 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.stableCards(32.1875, 25.084));
 	add(entities.stableSchoolSit(33.75, 25.334));
 	add(entities.table3metal(31.75, 21.042));
-	add(entities.stableLibraryBookPile2(31.46875, 21.625));
+	add(entities.stableLibraryBookPile2(31.46875, 21.625)).interact = createCoolDownGive(entities.bookHeldBlue.type);
 	// Added: 150 / 337
 	add(entities.stableWallTopCorner1(37.75, 26));
 	add(entities.stableWallTopCorner4(37.75, 27));
@@ -412,7 +413,6 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.stableSchoolSit(36.21875, 24.167));
 	// Added: 180 / 337
 	add(entities.plateBlueTall(35.9375, 25));
-	add(entities.lemonade1Tall1(36.625, 26.459));
 	add(entities.sparkleCola1Tall3(36.78125, 21.95));
 	add(entities.sparkleCola1Tall(36.34375, 21.917));
 	add(entities.bottle1Tall3(36.5625, 21.625));

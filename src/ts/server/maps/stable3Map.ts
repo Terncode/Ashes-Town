@@ -1907,7 +1907,7 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.stableWallTopSide(38.75, 92.875));
 	add(entities.neonStableV(39, 92));
 	add(setFacingRight(entities.neonStableV(43.84375, 92)));
-	add(entities.trashbin1(44.59375, 88.79166666666667));
+	add(entities.trashbin1(44.65625, 88.75));
 	add(entities.stableWindowLeft(46, 95));
 	add(entities.posterholderwork(45.5, 95));
 	add(entities.stableWallTopSide(44, 90));

@@ -9,7 +9,6 @@ import { WallController } from '../controllers';
 import { TileType, MapType, WallType, ServerFlags, Holiday, Season } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
-import { createCoolDownGive } from '../controllerUtils';
 import { LightController, UpdateController } from '../controllers';
 //import { give, createSign } from '../controllerUtils';
 //import { holdItem, unholdItem } from '../playerUtils';
@@ -141,7 +140,7 @@ export function createHouseInterior3(world: World): ServerMap {
 	add(entities.oven(10.6875, 5.25));
 	add(entities.kitchensink1(11.625, 5.25));
 	add(entities.kitchencabinet2(12.5625, 5.25));
-	add(entities.pan2(11.063, 5.375)).interact = createCoolDownGive(entities.pan2.type);
+	add(entities.pan2(11.063, 5.375));
 
 	const remove = (entity: ServerEntity) => world.removeEntity(entity, map);
 

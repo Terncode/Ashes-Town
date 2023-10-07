@@ -1144,7 +1144,6 @@ export function drinkBeverage(client: IClient) {
 		case entities.drinkpink1.type:
 		case entities.drapis1.type:
 		case entities.lemonade2Inv.type:
-		case entities.lemonade1heldInv.type:
 		case entities.sparklecola1Inv.type:
 		case entities.drinkpink1Inv.type:
 		case entities.drapis1Inv.type:
