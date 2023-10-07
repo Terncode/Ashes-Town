@@ -38,8 +38,10 @@ export function flagsToSpeed(flags: EntityState): number {
 		return PONY_SPEED_TROT;
 	} else if (state === EntityState.PonyWalking) {
 		return PONY_SPEED_WALK;
-	} else if (state === EntityState.PonySprinting) {
+	} else if (state === EntityState.PonySprinting && !BETA) {
 		return PONY_SPEED_SPRINT;
+	} else if (state === EntityState.PonySprinting && BETA) {
+		return 10;
 	} else {
 		return 0;
 	}
