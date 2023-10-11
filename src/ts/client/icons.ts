@@ -5,6 +5,7 @@ import {
 	faMobile,
 	faTablet,
 	faTv,
+	faMapLocation,
 } from '../generated/fa-icons';
 
 export {
@@ -140,6 +141,7 @@ export {
 	faSortAmountUp,
 	faBezierCurve,
 	faBolt,
+	faMapLocation,
 } from '../generated/fa-icons';
 
 import {
@@ -229,4 +231,5 @@ export const uaIcons: { [key: string]: any; } = {
 	'mobile': faMobile,
 	'tablet': faTablet,
 	'smarttv': faTv,
+	'map': faMapLocation,
 };
