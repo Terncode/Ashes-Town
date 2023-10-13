@@ -129,24 +129,24 @@
 
 
 		.btn-group.ml-1
-			button.btn.btn-sm.btn-default(
+			button.btn.btn-sm(
 				[btnHighlight]="selectingEntities" (click)="toggleSelecting()" title="Select entities")
 				fa-icon([icon]="selectIcon")
 		
-			button.btn.btn-sm.btn-default(
+			button.btn.btn-sm(
 				[btnHighlight]="ignoreClientSide" (click)="toggleIgnoreClientEntities()" title="Allow client side entities")
 					fa-icon.position-relative([icon]="clientEntitiesIcon")
 			
-			button.btn.btn-sm.btn-default(
+			button.btn.btn-sm(
 				[btnHighlight]="ignoreGiantLights" (click)="toggleGiantLightsEntities()" title="Allow big lights")
 					fa-icon.position-relative([icon]="lightIcon")
 
 
 		.btn-group.ml-1
-			button.btn.btn-sm.btn-default(
+			button.btn.btn-sm(
 				[btnHighlight]="editingWayPoints" (click)="toggleWapPoints()" title="Edit waypoints")
 				fa-icon([icon]="wayPointsIcon")
-			button.btn.btn-sm.btn-default(
+			button.btn.btn-sm(
 				[btnHighlight]="liveWayPointsTimeout" (click)="liveWapPoints()" title="Live update")
 				fa-icon([icon]="wayPointLiveRefresh")
 

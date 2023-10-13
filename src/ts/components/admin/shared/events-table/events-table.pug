@@ -22,7 +22,7 @@ table.table.table-fixed.table-striped.table-hover.table-sm.table-ellipsis
 				span.badge.badge-admin-p([ngClass]="serverLabel(e)") {{e.server}}
 				span.badge.badge-admin-p(*ngIf="!noBadge" [ngClass]="'badge-' + e.type") {{e.type}}
 				span.badge.badge-admin-p(*ngIf="e.count > 1" [ngClass]="e.count > 9 ? 'badge-danger' : 'badge-none'")
-					tm-ng-odometer(*ngIf="animatedCounters"  [number]="e.count")
+					tm-ng-odometer(*ngIf="animatedCounters" [number]="e.count")
 					span(*ngIf="!animatedCounters") {{ e.count }}
 				b {{e.message}} 
 				a.text-muted(*ngIf="e.account" (click)="copyToNotes(e, accountInfo.account)" title="copy to account notes")

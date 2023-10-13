@@ -68,7 +68,7 @@ import { AdminAccountsList } from './admin-account-list/admin-account-list';
 import { AdminCharacterEditor } from './admin-character-editor/admin-character-editor';
 import { PonyListRemoteItem } from './shared/pony-list-remote-item/pony-list-remote-item';
 import { AdminStats } from './admin-reports/admin-reports-perf/admin-stats';
-
+import { TmNgOdometerModule } from 'odometer-ngx';
 
 const routesCommon: Routes = [
 	{ path: 'accounts', component: AdminAccounts },
@@ -125,6 +125,7 @@ export const routes: Routes = [
 		TooltipModule,
 		SharedModule,
 		RouterModule.forRoot(routes),
+		TmNgOdometerModule,
 		FontAwesomeModule,
 	],
 	declarations: [
