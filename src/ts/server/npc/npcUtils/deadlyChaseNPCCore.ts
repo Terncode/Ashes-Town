@@ -3,7 +3,7 @@ import { HOUR, MAX_HEALTH, MAX_HITS, MINUTE, PATH_FINDER_NODES_STEP, PONY_SPEED_
 import { encodeExpression } from '../../../common/encoders/expressionEncoder';
 import * as entities from '../../../common/entities';
 import { getHitboxBoundsWorldCords, isFacingRight } from '../../../common/entityUtils';
-import { Action, CreateEntityMethod, CreateInventoryItem, EntityFlags, EntityState, Expression, InventoryItem, Point, PonyOptions, Rect, WeaponDescription } from '../../../common/interfaces';
+import { Action, CreateEntityMethod, CreateInventoryItem, EntityFlags, EntityState, Expression, InventoryItem, Point, PonyOptions, Rect, WeaponDescription, WeaponDescriptionBase, WeaponHitbox } from '../../../common/interfaces';
 import { getCollisionScore, getRegionGlobal, isCollidingPathFinder } from '../../../common/region';
 import { /*attachDebugMethod,*/ clamp, distance, distanceXY, last, point,  pointInOrEdgeRect, random, randomPoint, sample, setFlag, shuffle, times } from '../../../common/utils';
 import { holdWeapons } from '../../../common/weapons';
@@ -352,7 +352,19 @@ export class DeadlyChaseNPCCore implements AI {
 		}
 	}
 
-	private attack(now: number) {
+	private getWeaponCords(useWeaponBounds: boolean, weapon: WeaponDescriptionBase<any>): WeaponHitbox | undefined {
+		if (useWeaponBounds && this.entity) {
+			return getHitboxBoundsWorldCords(this.entity.x, this.entity.y, this.entity.state, weapon.entityType);
+		} else {
+			const anchorEntity = this.target?.pony || this.entity!;
+			return {
+				anchor: point(anchorEntity.x, anchorEntity.y),
+				hitbox: rect(anchorEntity.x - 1, anchorEntity.y - 1, 2, 2)
+			};
+		}
+	}
+
+	private attack(now: number, useWeaponBounds = true) {
 		if (((now - this.lastAttack) * 1000) > this.selectedWeapon.specifications.rate && this.entity && this.entity.region) {
 			this.lastAttack = now;
 
@@ -360,8 +372,7 @@ export class DeadlyChaseNPCCore implements AI {
 				const weapon = holdWeapons.get(this.entity.options.hold);
 				if (weapon) {
 					if (isMeleeWeapon(weapon)) {
-						const bounds = getHitboxBoundsWorldCords(this.entity.x, this.entity.y, this.entity.state, weapon.entityType);
-
+						const bounds = this.getWeaponCords(useWeaponBounds, weapon);
 						if (bounds) {
 							//const hit = pointInXYWH(this.entity.x, this.entity.y, bounds[0].x, bounds[0].y, bounds[0].w, bounds[0].h);
 							let extraDamage = 0;
@@ -376,6 +387,7 @@ export class DeadlyChaseNPCCore implements AI {
 							);
 
 							const generator = findEntitiesAt(this.serverMap, bounds.anchor.x, bounds.anchor.y, lookup, true);
+
 							let victims: [KillableServerEntity, number][] = [];
 							if (victims.length > MAX_HITS) {
 								shuffle(victims);
@@ -421,15 +433,30 @@ export class DeadlyChaseNPCCore implements AI {
 			if (mvPoint) {
 				const distX = Math.abs(mvPoint.x - this.entity.x);
 				const distY = Math.abs(mvPoint.y - this.entity.y);
-				if (distX < this.attackRangeX && distY < this.attackRangeY) {
-					const right = isFacingRight(this.entity);
-					if (right && this.entity.x > this.target.pony.x) {
-						updateEntityState(this.entity, setFlag(this.entity.state, EntityState.FacingRight, false));
-					} else if (!right && this.entity.x < this.target.pony.x) {
-						updateEntityState(this.entity, setFlag(this.entity.state, EntityState.FacingRight, true));
+
+				if ('region' in mvPoint){
+					const mn = Math.min(this.attackRangeY);
+					if (distX < mn || distY < mn) {
+						const right = isFacingRight(this.entity);
+						if (right && this.entity.x > this.target.pony.x) {
+							updateEntityState(this.entity, setFlag(this.entity.state, EntityState.FacingRight, false));
+						} else if (!right && this.entity.x < this.target.pony.x) {
+							updateEntityState(this.entity, setFlag(this.entity.state, EntityState.FacingRight, true));
+						}
+						stopMoving(this.entity, now);
+						this.attack(now, false);
 					}
-					stopMoving(this.entity, now);
-					this.attack(now);
+				} else {
+					if (distX < this.attackRangeX && distY < this.attackRangeY) {
+						const right = isFacingRight(this.entity);
+						if (right && this.entity.x > this.target.pony.x) {
+							updateEntityState(this.entity, setFlag(this.entity.state, EntityState.FacingRight, false));
+						} else if (!right && this.entity.x < this.target.pony.x) {
+							updateEntityState(this.entity, setFlag(this.entity.state, EntityState.FacingRight, true));
+						}
+						stopMoving(this.entity, now);
+						this.attack(now, true);
+					}
 				}
 			}
 		}
@@ -732,7 +759,7 @@ export class DeadlyChaseNPCCore implements AI {
 		}
 		this._target = value;
 	}
-	movePoint() {
+	movePoint(): ServerEntity | Point | undefined {
 		if (this.target?.pony && this.entity && this.entity.options?.hold) {
 			const weapon = holdWeapons.get(this.entity.options.hold);
 			if (weapon) {
@@ -751,15 +778,19 @@ export class DeadlyChaseNPCCore implements AI {
 						if (score[0][0] === score[1][0]) {
 							const sample0 = distanceXY(point0[0], point0[1], point0[2], point0[3]);
 							const sample1 = distanceXY(point1[0], point1[1], point1[2], point1[3]);
-
 							if (sample0 < sample1) {
 								return point(point0[0], this.target.pony.y);
 							} else {
 								return point(point1[0], this.target.pony.y);
 							}
 						} else {
-							const selector = score[0][1] as number[];
-							return point(selector[0], selector[1]);
+							const safer = score[0][0] > score[1][0] ? score[0] : score[1];
+							if (safer[0] <= 5) {
+								return this.target?.pony;
+							} else {
+								const selector = safer[1] as number[];
+								return point(selector[0], selector[1]);
+							}
 						}
 					}
 				}

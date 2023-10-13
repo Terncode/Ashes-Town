@@ -76,6 +76,7 @@ import { symGameMap, symGameSelected, symModelFriends, symPalettePonyInfo, symGa
 import { DebugArray } from '../common/utilClasses';
 import { loadAndInitSpriteSheets } from './loadSprites';
 import { WorldEditor } from './worldEditor';
+import { isCollidingPathFinder } from '../common/region';
 const { normalSpriteSheet, paletteSpriteSheet,  defaultPalette } = sprites;
 
 interface Minimap {
@@ -1814,6 +1815,10 @@ export class PonyTownGame implements Game {
 		this.clearCanvas = false;
 		TIMING && timeEnd();
 	}
+	isCollidingPathFinder(x: number, y: number) {
+		return isCollidingPathFinder(x, y, this[symGameMap]);
+	}
+
 	private updateCameraShift() {
 		if (isUsingTouch) {
 			const isKeyboardOpen = !!document.activeElement && /input/i.test(document.activeElement.tagName);

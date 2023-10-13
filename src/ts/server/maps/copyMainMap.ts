@@ -3,7 +3,7 @@ import { pathTo } from '../paths';
 import { World, goToMap } from '../world';
 import { createServerMap, deserializeMap, snapshotTiles, setTile, lockTile } from '../serverMap';
 import { TileType, Season, MapType, WallType, Holiday, MessageType, ServerFlags, MapFlags, LeaveReason, EntityFlags,
-	EntityState, Point, TradeType, UpdateFlags, ExpressionExtra, Eye, Iris, Muzzle, PlayerTradeIntractableInterface } from '../../common/interfaces';
+	EntityState, Point, TradeType, UpdateFlags, ExpressionExtra, Eye, Iris, Muzzle, PlayerTradeIntractableInterface, Rect } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
@@ -20,12 +20,12 @@ import {
 } from '../controllerUtils';
 import { ServerEntity, IClient, ServerMap, NPC, EntityUpdateBase, MapUsage } from '../serverInterfaces';
 import { logger } from '../logger';
-import { getEntityTypeName, GhostAnimation, DogDarkAnimation, SignIcon, knife } from '../../common/entities';
+import { getEntityTypeName, GhostAnimation, DogDarkAnimation, SignIcon, knife, pony } from '../../common/entities';
 import { holdItem, teleportTo, unholdItem } from '../playerUtils';
 import { hasFlag, point, random, sample } from '../../common/utils';
 import { saySystem, sayToAll, sayToClientTest } from '../chat';
 import { MINUTE, SECOND } from '../../common/constants';
-import { setEntityName, updateEntityOptions, setEntityAnimation, updateEntityState, updateEntityVelocity, pushUpdateEntity, pushUpdateEntityToClient } from '../entityUtils';
+import { setEntityName, updateEntityOptions, setEntityAnimation, updateEntityState, updateEntityVelocity, pushUpdateEntity, pushUpdateEntityToClient, updateEntity } from '../entityUtils';
 import { toWorldX } from '../../common/positionUtils';
 import { deserializeTilesFromString } from '../../common/compress';
 import * as ctrl from '../controllers';
@@ -43,7 +43,6 @@ import { DEFINED_RANDOM_SEED } from '../../generated/seededRandom';
 import * as inv from '../../common/inventory';
 import { createTestHealthNPC } from '../npc/npcUtils/healthTestAi';
 import { createDummyAI } from '../npc/npcUtils/dummyAI';
-import { PathFinder } from '../npc/npcUtils/pathFinder';
 import { createFollowNpc } from '../npc/npcUtils/followAI';
 import { getNextToyOrExtra } from '../toysServer';
 import { encodeIntractableInterface, INTERACTION_CLOSE } from '../../common/encoders/interactableEncoder';
@@ -57,9 +56,10 @@ import { ChaserBehavior } from '../npc/npcUtils/deadlyChaseNPCCore';
 import { createRewardWithGifts } from '../npc/npcUtils/giftReward';
 import { createPickableInteraction, devMeleeWeapons } from '../pickableIntractable';
 import { lMechanicTraderMessage } from '../localization/langMaps';
-import { setFacingRight } from '../../common/entityUtils';
+import { setFacingRight, setPonyState } from '../../common/entityUtils';
 import { invWhiskey, invVodka, invMRE, invBanana, invApple, invPear, invMango, invMuffin, invLime, invCarrot, invLemon, invPizzaSpoiled, invMedicineCarex } from '../../common/inventory';
 import { createNPCNeutral } from '../npc/NPCNeutral';
+import { PathFinder } from '../npc/npcUtils/pathFinder';
 
 const copyMainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'copy3.json'), 'utf8'));
 const mainMapTiles = deserializeTilesFromString(copyMainMapData.tiles);
@@ -629,7 +629,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	add(createSignWithText(63, 25, 'Main map', `Main map`, entities.sewerSign));
 	add(entities.trigger2x2(63, 25.84)).trigger = (_, client) => goToMap(world, client, 'main', 'test');
 	add(entities.devTeleporter(63, 25));
-
 
 
 	add(createSignWithText(54, 12, 'Map', `Map`, entities.sewerSign));
@@ -1787,11 +1786,219 @@ export function createCopyMainMap(world: World): ServerMap {
 	addEntities(entities.pine4(129.68750, 100.917, 0));
 	addEntities(entities.pine4(128.31250, 95.000, 0));
 	addEntities(entities.pine4(137.68750, 94.375, 0));
+
 	add(entities.crateXmasWeapons(138.5625, 82.5)).interact = devMeleeInteract(138.5625, 82.5).interact;
 	add(createSignWithText(131, 79, 'Melee status', `Decreased random DMG difference\nIncreased vertical range\nIncreased horizontal range\nDecreased Feral speed\nDisabled despawn`, entities.signQuest));
 
 	add(createSignWithText(134.5, 83.5, 'Ghoul', `-`, entities.signQuestion));
 	add(createSignWithText(142.5, 83.5, 'Ghoul Feral', `-`, entities.signQuestion));
+
+	const obstiacle = entities.DEVColiderfencePole;
+
+	const createDebugRect = (rect: Rect) => {
+		const xx = 0.7;
+		const yy = 0.50;
+		for (let x = rect.x; x < rect.x + rect.w + (xx / 2); x += xx) {
+			add(obstiacle(x, rect.y));
+			add(obstiacle(x, rect.y + rect.h));
+		}
+
+		for (let y = rect.y; y < rect.y + rect.h + (yy / 2); y += yy) {
+			add(obstiacle(rect.x, y));
+			add(obstiacle(rect.x + rect.w, y));
+		}
+	};
+	const obsticalbes = [
+		point(71.71875, 77.375),
+		point(72.37500, 77.542),
+		point(72.93750, 77.792),
+		point(73.50000, 77.875),
+		point(74.15625, 78.125),
+		point(74.81250, 78.250),
+		point(75.34375, 78.333),
+		point(76.18750, 78.542),
+		point(76.81250, 78.750),
+		point(77.34375, 79.042),
+		point(77.96875, 79.542),
+		point(80.53125, 80.917),
+		point(79.68750, 81.417),
+		point(78.93750, 81.458),
+		point(78.06250, 81.458),
+		point(76.96875, 81.333),
+		point(77.46875, 81.333),
+		point(76.12500, 81.042),
+		point(75.75000, 80.708),
+		point(74.90625, 80.458),
+		point(74.37500, 80.208),
+		point(73.78125, 79.958),
+		point(73.28125, 80.042),
+		point(72.96875, 80.583),
+		point(72.93750, 81.458),
+		point(73.18750, 80.917),
+		point(73.18750, 81.792),
+		point(73.84375, 82.458),
+		point(73.37500, 81.958),
+		point(71.43750, 83.375),
+		point(71.81250, 83.792),
+		point(72.40625, 84.083),
+		point(72.87500, 84.458),
+		point(73.56250, 84.500),
+		point(74.31250, 84.375),
+		point(74.90625, 84.167),
+		point(75.53125, 83.875),
+		point(75.75000, 82.750),
+		point(75.81250, 83.250),
+		point(75.93750, 83.500),
+		point(78.18750, 81.500),
+		point(78.06250, 82.000),
+		point(78.06250, 82.750),
+		point(78.15625, 82.333),
+		point(77.93750, 82.958),
+		point(77.81250, 83.375),
+		point(77.56250, 83.958),
+		point(78.09375, 83.583),
+		point(77.56250, 84.292),
+		point(77.25000, 84.583),
+		point(77.06250, 84.833),
+		point(76.68750, 85.167),
+		point(75.96875, 85.500),
+		point(75.34375, 85.750),
+		point(74.53125, 86.042),
+		point(74.06250, 86.375),
+		point(71.71875, 87.625),
+		point(72.03125, 87.833),
+		point(72.71875, 88.083),
+		point(73.59375, 88.333),
+		point(74.28125, 88.333),
+		point(75.15625, 88.083),
+		point(76.06250, 87.792),
+		point(77.25000, 87.208),
+		point(77.06250, 87.417),
+		point(78.25000, 86.667),
+		point(78.00000, 86.917),
+		point(79.12500, 86.333),
+		point(80.56250, 87.875),
+		point(80.12500, 88.292),
+		point(79.15625, 88.833),
+		point(79.43750, 88.458),
+		point(78.43750, 89.167),
+		point(77.78125, 89.583),
+		point(76.96875, 89.875),
+		point(76.09375, 90.125),
+		point(75.31250, 90.542),
+		point(74.37500, 90.583),
+		point(73.75000, 91.042),
+		point(73.00000, 91.375),
+		point(71.62500, 93.750),
+		point(73.46875, 93.750),
+		point(74.93750, 93.208),
+		point(75.75000, 92.917),
+		point(76.53125, 92.625),
+		point(78.21875, 92.125),
+		point(79.68750, 92.250),
+		point(80.31250, 92.208),
+	];
+
+
+	createDebugRect(rect(93, 70, 10, 30));
+	createDebugRect(rect(82, 70, 10, 30));
+	createDebugRect(rect(71, 70, 10, 30));
+
+	obsticalbes.forEach(e => add(obstiacle(e.x, e.y)));
+	obsticalbes.forEach(e => add(obstiacle(e.x + 10 + 1, e.y)));
+	obsticalbes.forEach(e => add(obstiacle(e.x + 20 + 2, e.y)));
+
+	const targer0 = add(entities.apple(71 + 1, 70 + 28));
+	const targer1 = add(entities.apple(82 + 1, 70 + 28));
+	const targer2 = add(entities.apple(93 + 1, 70 + 28));
+
+	[targer0, targer1, targer2].forEach(e => {
+		const startPoint = e.x;
+		const max = 8;
+		let inremeting = true;
+		e.serverUpdate = (delta) => {
+			if (e.region?.subClients.length) {
+				if (inremeting) {
+					e.x += delta;
+					if (e.x > startPoint + max) {
+						inremeting = false;
+					}
+				} else {
+					e.x -= delta;
+					if (e.x < startPoint) {
+						inremeting = true;
+					}
+				}
+				updateEntity(e, true);
+			}
+		};
+
+	});
+
+
+	const pathFollowTest = (x: number, y: number, serverMap: ServerMap, world: World, target: ServerEntity ) => {
+		const info = 'JAzO5f//AQC//93u//+zmW3/1ryR//Plq/+3w9H//6UA/yc4X///////Blur/3io3v97ApUAcAAIxAsoAEAZmZwABgADLhgEVWaMCVokMAiMiIEJXgABBJigJqqABBigLqruAGWgAAACAAEIAA5AAAADMwADAAAwADMw';
+		const entity = pony(x, y) as NPC;
+		entity.flags |= EntityFlags.NPC;
+		entity.encryptedInfoSafe = encryptInfo(info);
+		entity.options = { npc: true };
+		setEntityName(entity, 'Path finder test');
+
+		let flying = false;
+		const flyingToggle = 3;
+		let toggle = flyingToggle;
+
+		let nodes: ServerEntity[] = [];
+		entity.serverUpdate = (delta) => {
+			if (entity.region?.subClients.length) {
+				toggle -= delta;
+				if (toggle < 0) {
+					toggle = flyingToggle;
+					flying = !flying;
+					if (flying) {
+						updateEntityState(entity, setPonyState(entity.state, EntityState.PonyFlying));
+					} else {
+						updateEntityState(entity, setPonyState(entity.state, EntityState.PonyStanding));
+					}
+				}
+				const path = new PathFinder(serverMap, target, entity, undefined, flying);
+				nodes.forEach(e => world.removeEntity(e, serverMap));
+				nodes = [];
+				path.find();
+				if (path.unsuccessful) {
+					entity.wayPoints = undefined;
+				} else {
+					entity.wayPoints = path.trace();
+					for (const {x, y} of entity.wayPoints) {
+						nodes.push(add(entities.devPoleBlue(x, y)));
+					}
+				}
+			}
+		};
+
+		world.addEntity(entity, serverMap);
+	};
+
+	pathFollowTest(71 + 5, 70 + 5, map, world, targer0);
+	pathFollowTest(82 + 5, 70 + 5, map, world, targer1);
+	pathFollowTest(93 + 5, 70 + 5, map, world, targer2);
+
+	add(entities.tent2bottom(84.18750, 90.500));
+	add(entities.tent2bottom(87.43750, 90.625));
+	add(entities.tent2bottom(89.62500, 90.458));
+
+	add(entities.tent2bottom(84.18750, 90.500));
+	add(entities.tent2bottom(88.43750, 90.625));
+	add(entities.tent2bottom(89.62500, 90.458));
+	add(entities.cliffFix(94.03125, 91.667));
+	add(entities.cliffFix(94.93750, 91.708));
+	add(entities.cliffFix(95.93750, 91.750));
+	add(entities.cliffFix(96.90625, 91.792));
+	add(entities.cliffFix(97.90625, 91.917));
+	add(entities.cliffFix(99.03125, 92.000));
+	add(entities.cliffFix(100.03125, 92.083));
+	add(entities.cliffFix(101.03125, 92.042));
+	add(entities.cliffFix(102.03125, 92.208));
 
 	tentLong(140, 109, add);
 	const entityWeapons = [
@@ -1870,24 +2077,8 @@ export function createCopyMainMap(world: World): ServerMap {
 		world.aiController!.add(new DeadlyChaseNPCAutoSpawnable(spawnableGhoul, map, world, behaviourGhoul));
 		world.aiController!.add(new DeadlyChaseNPCAutoSpawnable(spawnableFeralGhoul, map, world, behaviourFeralGhoul));
 
-		const from = point(86, 113);
-		const to = point(77, 99);
-		const pathFinder = new PathFinder(map, from, to);
-		const fromEt = entities.appleGreen(from.x, from.y);
-		const toEt = entities.apple(to.x, to.y);
-
-		const sign = createSign(75, 98, 'find path', async () => {
-			pathFinder.find();
-			for (const {x, y} of pathFinder.trace()) {
-				add(entities.apple(x, y));
-			}
-		});
 
 		createFollowNpc(20, 116, 'Follower', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', map, world);
-
-		add(fromEt);
-		add(toEt);
-		add(sign);
 
 		const spawnable: AutoSpawnable = {
 			spawnables: [
@@ -2064,7 +2255,7 @@ export function createCopyMainMap(world: World): ServerMap {
 			};
 		}
 
-	return map;
+		return map;
 }
 
 export function createTradeNpc(x: number, y: number, name: string, info: string, interact: (client: IClient) => void) {

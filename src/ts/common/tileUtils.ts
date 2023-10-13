@@ -432,7 +432,24 @@ export function drawTilesDebugInfo(batch: PaletteSpriteBatch, region: Region, ca
 							const value = region.pathFinderNodes[index];
 							i = !i;
 							if (value) {
-								const color = value === PathColliderNode.Collision ? 0xFF00FF55 : value === PathColliderNode.CollisionFlying ? 0x00FFFF55 : value === PathColliderNode.CollisionNoFlying ? 0x0000FF55 : i ? 0x00000055 : 0x11001155;
+								let color = 0;
+								switch (value) {
+									case PathColliderNode.CollisionFull: {
+										color = 0xFF00FF55;
+										break;
+									}
+									case PathColliderNode.CollisionAllowFlying: {
+										color = 0xE89f0C55;
+										break;
+									}
+									case PathColliderNode.CollisionNoFlying: {
+										color = 0xE80C5955;
+										break;
+									}
+									default: {
+										color = i ? 0x00000055 : 0x11001155;
+									}
+								}
 								batch.drawRect(color, rx + (width * xi), ry + (height * yi), width, height);
 							} else {
 								batch.drawRect(i ? 0xFFFFFF55 : 0x00FF0055, rx + (width *  xi), ry + (height * yi), width, height);

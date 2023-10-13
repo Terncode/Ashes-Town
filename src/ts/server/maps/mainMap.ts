@@ -2,7 +2,7 @@ import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { World, goToMap } from '../world';
 import { createServerMap, deserializeMap, snapshotTiles, setTile, lockTile, lockTiles } from '../serverMap';
-import { TileType, Season, MapType, Holiday, MessageType, ServerFlags, MapFlags } from '../../common/interfaces';
+import { TileType, Season, MapType, Holiday, MessageType, ServerFlags, MapFlags, PathColliderNode } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
@@ -19,7 +19,7 @@ import { getEntityTypeName, /* GhostAnimation,*/ DogDarkAnimation, CatAnimation,
 import { holdItem,  teleportTo } from '../playerUtils';
 import {  point, random } from '../../common/utils';
 import { sayToAll } from '../chat';
-import { /*tileHeight,*/ SECOND, MINUTE } from '../../common/constants';
+import { /*tileHeight,*/ SECOND, MINUTE, PATH_FINDER_NODES_STEP } from '../../common/constants';
 import { setEntityName, setEntityAnimation } from '../entityUtils';
 //import { toWorldX } from '../../common/positionUtils';
 import { deserializeTilesFromString } from '../../common/compress';
@@ -43,6 +43,7 @@ import { ChaserBehavior } from '../npc/npcUtils/deadlyChaseNPCCore';
 import * as inv from '../../common/inventory';
 import { createRewardWithGifts } from '../npc/npcUtils/giftReward';
 import { setFacingRight } from '../../common/entityUtils';
+import { overrideFinderNode } from '../../common/region';
 
 const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'main.json'), 'utf8'));
 const mainMapTiles = deserializeTilesFromString(mainMapData.tiles);
@@ -9132,6 +9133,13 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.benchtableTaburet(119.688, 194.917));
 	tentSquare(140, 197, 'blue', false, add);
 	tentTriangle(138, 212.25, 'brown', 'up', add);
+	const addTentPathException = () => {
+		for (let x = 0; x < PATH_FINDER_NODES_STEP * 2; x += PATH_FINDER_NODES_STEP) {
+			for (let y = 0; y < PATH_FINDER_NODES_STEP * 10; y += PATH_FINDER_NODES_STEP) {
+				overrideFinderNode(138 + x, 208 + y, map, PathColliderNode.CollisionNoFlying);
+			}
+		}
+	};
 	add(entities.ducttape(122.844, 198.792));
 	add(entities.benchtableBenchB(137.938, 198.5));
 	add(entities.bloodfloortriangle(128.969, 201.958));
@@ -9711,7 +9719,9 @@ export function createMainMap(world: World): ServerMap {
 	map.updateMap = (world, map, season, holiday) => {
 		updateMainMapSeason(world, map, season, holiday, aiRef);
 		npcs.forEach(npc => npc.onWorldStateChange && npc.onWorldStateChange(world, map, season, holiday));
+		setTimeout(addTentPathException, SECOND);
 	};
+	setTimeout(addTentPathException, SECOND);
 
 	map.controllers.push(new FlyingCritterController(world, map, entities.spritebot, 2, 12, () => true, true));
 	ctrls.push(new ctrl.FlyingCritterController(

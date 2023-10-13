@@ -5,7 +5,6 @@ import { rectToWorld, toScreenX, toScreenY } from './positionUtils';
 import { ponyColliders, ponyCollidersBounds } from './mixins';
 import { decompressTiles } from './compress';
 import { getAnyBounds } from './bounds';
-import { isCollisionInRegion } from './collision';
 import { rect } from './rect';
 
 const { min, max, floor } = Math;
@@ -107,11 +106,29 @@ export function getRegionPathFinderNode(x: number, y: number, map: IMap<Region |
 
 export function isCollidingPathFinder(x: number, y: number, map: IMap<Region | undefined>, flying = false) {
 	const value = getRegionPathFinderNode(x, y, map, true);
-	if (flying && value === PathColliderNode.CollisionNoFlying) {
+	if (flying && value === PathColliderNode.CollisionAllowFlying) {
+		return false;
+	} else if (!flying && value === PathColliderNode.CollisionNoFlying) {
 		return false;
 	}
 	return value !== PathColliderNode.NonCollision;
 }
+
+export function overrideFinderNode(x: number, y: number, map: IMap<Region | undefined>, node: PathColliderNode) {
+	const regionX = (x / REGION_SIZE) | 0;
+	const regionY = (y / REGION_SIZE) | 0;
+
+	const region = map.regions[regionX + regionY * map.regionsX];
+	if (region) {
+		const index = getPathFinderNodeIndex(x, y);
+		const value = region!.pathFinderNodes[index];
+		if (value === PathColliderNode.Empty) {
+			generateRegionPathNode(index, region);
+		}
+		region!.pathFinderNodes[index] = node;
+	}
+}
+
 
 export function isEntityCollidingPathFinderNode(entity: Entity, map: IMap<Region | undefined>, flying = false) {
 	const bounds = rectToWorld(getAnyBounds(entity) || rect(-1,-1, 2, 2));
@@ -256,12 +273,28 @@ export function generateRegionPathNode(index: number, region: Region) {
 	const yy = yMin + ph;
 	leg: for (let y = yMin; y < yy; y++) {
 		for (let x = xMin; x < xx; x++) {
-			if (isCollisionInRegion(x, y, region, true)) {
-				value = PathColliderNode.Collision;
-				break leg;
-			} else {
-				if (isCollisionInRegion(x, y, region, false)) {
+			const pixel = region.collider[x + y * REGION_WIDTH];
+			/*
+			if (pixel === 4 && flying) return true;
+			const mask = flying ? 2 : 1;
+			return (pixel & mask) !== 0;
+			*/
+
+			switch (pixel) {
+				case 0: {
+					value = PathColliderNode.NonCollision;
+					break;
+				}
+				case 3: {
+					value = PathColliderNode.CollisionFull;
+					break leg;
+				}
+				case 4: {
 					value = PathColliderNode.CollisionNoFlying;
+					break;
+				}
+				default: {
+					value = PathColliderNode.CollisionAllowFlying;
 				}
 			}
 		}

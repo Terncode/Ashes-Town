@@ -854,8 +854,8 @@ export interface Region {
 
 export enum PathColliderNode {
 	Empty,
-	Collision,
-	CollisionFlying,
+	CollisionFull,
+	CollisionAllowFlying,
 	CollisionNoFlying,
 	NonCollision,
 }

@@ -5516,6 +5516,7 @@ export const parkfenceBeamHBroken2 = registerMix(n('parkfenceBeamHBroken2'),
 		winter: { sprite: sprites.parkfence_beambroken2_winter, dx: 0, dy: 24, palette: 0 },
 	}));
 
+
 //boats rental
 export const buildingDock = doodad(n('buildingDock'), sprites.building_dock_dock, 73, 64, 0, mixColliderRect(-85, -69, 188, 74));
 export const buildingDockPlank1 = doodad(n('buildingDockPlank1'), sprites.building_dock_plank1, 0, 130, 0);
@@ -5581,7 +5582,8 @@ const tent2sideColliders = mixColliders(
 	collider(36, -90, 36, 94, true));
 const tent2doorCollider = mixColliders(
 	collider(-36, -6, 23, 10, true),
-	collider(15, -6, 23, 10, true));
+	collider(15, -6, 23, 10, true)
+);
 const tent2wallCollider = mixColliders(collider(-36, -6, 74, 10, true));
 const tent2cover = mixCover(-56, -80, 114, 78);
 const tent2stuff = [tent2sideColliders, tent2cover, mixFlags(EntityFlags.SeeThrough)];
@@ -8768,6 +8770,8 @@ export const coltest1 = registerMix(n('coltest2'),
 		//collider(-19, 22, 35, 24 * 2 + 7, cliffTall),
 		...taperColliderNW(-16, 12, 32, 24, cliffTall),
 	));
+
+export const DEVColiderfencePole = doodad(n('dev_barberPole'), sprites.parkfence_pole1, 2, 23, 0, mixOrder(1), mixColliderRect(-6, -4, 13, 9, true));
 
 // =================================================================================
 // Leave this code always at the bottom of this file
