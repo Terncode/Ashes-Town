@@ -585,7 +585,7 @@ export function cargoVOpen(x: number, y: number, color: 'red' | 'blue' | 'green'
 	const ran2 = random(0, 1, false);
 	const ran3 = random(0, 2, false);
 	const rust = [entities.cargoVRust1, entities.cargoVRust2, entities.cargoVRust3];
-	const rustHalf = [entities.cargoVRustFrontLeft, entities.dummy];
+	const rustHalf = [entities.cargoVRustFrontRight, entities.dummy];
 	const rustClosed = [entities.cargoVRustFrontRight, entities.cargoVRustFrontLeft, entities.dummy];
 
 	add(rust[ran3](x, y));
@@ -598,21 +598,25 @@ export function cargoVOpen(x: number, y: number, color: 'red' | 'blue' | 'green'
 		if (front === 'open') {
 			add(entities.cargoVRedDoorsFrontOpen(x, y));
 			add(entities.cargoVInnerShadow(x, y - 0.25));
+			add(entities.colliderCargoDoorDiagLeft(x - 2.875, y - 0.5));
+			add(entities.colliderCargoDoorDiagRight(x + 1.25, y - 0.5));
 		} else if (front === 'half') {
 			add(rustHalf[ran2](x, y));
 			add(entities.cargoVRedDoorsFrontHalf(x, y));
 			add(entities.cargoVInnerShadow(x, y - 0.25));
+			add(entities.colliderCargoDoorDiagLeft(x - 2.875, y - 0.5));
 		} else if (front === 'closed') {
 			add(rustClosed[ran2](x, y));
 			add(entities.cargoVRedDoorsFrontClosed(x, y));
 		}
 		if (back === 'open') {
 			add(entities.cargoVRedDoorsBackOpen(x, y - 7.75));
+			add(entities.colliderCargoDoorDiagRight(x - 2.875, y - 9));
+			add(entities.colliderCargoDoorDiagLeft(x + 1.25, y - 9));
 		} else if (back === 'half') {
-			add(rustHalf[ran2](x, y));
 			add(entities.cargoVRedDoorsBackHalf(x, y - 7.75));
+			add(entities.colliderCargoDoorDiagRight(x - 2.875, y - 9));
 		} else if (back === 'closed') {
-			add(rustClosed[ran2](x, y));
 			add(entities.cargoVDoorsBackClosed(x, y - 7.75));
 		}
 	} else if (color === 'blue') {
@@ -623,21 +627,25 @@ export function cargoVOpen(x: number, y: number, color: 'red' | 'blue' | 'green'
 		if (front === 'open') {
 			add(entities.cargoVBlueDoorsFrontOpen(x, y));
 			add(entities.cargoVInnerShadow(x, y - 0.25));
+			add(entities.colliderCargoDoorDiagLeft(x - 2.875, y - 0.5));
+			add(entities.colliderCargoDoorDiagRight(x + 1.25, y - 0.5));
 		} else if (front === 'half') {
 			add(rustHalf[ran2](x, y));
 			add(entities.cargoVBlueDoorsFrontHalf(x, y));
 			add(entities.cargoVInnerShadow(x, y - 0.25));
+			add(entities.colliderCargoDoorDiagLeft(x - 2.875, y - 0.5));
 		} else if (front === 'closed') {
 			add(rustClosed[ran2](x, y));
 			add(entities.cargoVBlueDoorsFrontClosed(x, y));
 		}
 		if (back === 'open') {
 			add(entities.cargoVBlueDoorsBackOpen(x, y - 7.75));
+			add(entities.colliderCargoDoorDiagRight(x - 2.875, y - 9));
+			add(entities.colliderCargoDoorDiagLeft(x + 1.25, y - 9));
 		} else if (back === 'half') {
-			add(rustHalf[ran2](x, y));
 			add(entities.cargoVBlueDoorsBackHalf(x, y - 7.75));
+			add(entities.colliderCargoDoorDiagRight(x - 2.875, y - 9));
 		} else if (back === 'closed') {
-			add(rustClosed[ran2](x, y));
 			add(entities.cargoVDoorsBackClosed(x, y - 7.75));
 		}
 	} else if (color === 'yellow') {
@@ -648,16 +656,24 @@ export function cargoVOpen(x: number, y: number, color: 'red' | 'blue' | 'green'
 		if (front === 'open') {
 			add(entities.cargoVYellowDoorsFrontOpen(x, y));
 			add(entities.cargoVInnerShadow(x, y - 0.25));
+			add(entities.colliderCargoDoorDiagLeft(x - 2.875, y - 0.5));
+			add(entities.colliderCargoDoorDiagRight(x + 1.25, y - 0.5));
 		} else if (front === 'half') {
+			add(rustHalf[ran2](x, y));
 			add(entities.cargoVYellowDoorsFrontHalf(x, y));
 			add(entities.cargoVInnerShadow(x, y - 0.25));
+			add(entities.colliderCargoDoorDiagLeft(x - 2.875, y - 0.5));
 		} else if (front === 'closed') {
+			add(rustClosed[ran2](x, y));
 			add(entities.cargoVYellowDoorsFrontClosed(x, y));
 		}
 		if (back === 'open') {
 			add(entities.cargoVYellowDoorsBackOpen(x, y - 7.75));
+			add(entities.colliderCargoDoorDiagRight(x - 2.875, y - 9));
+			add(entities.colliderCargoDoorDiagLeft(x + 1.25, y - 9));
 		} else if (back === 'half') {
 			add(entities.cargoVYellowDoorsBackHalf(x, y - 7.75));
+			add(entities.colliderCargoDoorDiagRight(x - 2.875, y - 9));
 		} else if (back === 'closed') {
 			add(entities.cargoVDoorsBackClosed(x, y - 7.75));
 		}
@@ -669,16 +685,24 @@ export function cargoVOpen(x: number, y: number, color: 'red' | 'blue' | 'green'
 		if (front === 'open') {
 			add(entities.cargoVGreenDoorsFrontOpen(x, y));
 			add(entities.cargoVInnerShadow(x, y - 0.25));
+			add(entities.colliderCargoDoorDiagLeft(x - 2.875, y - 0.5));
+			add(entities.colliderCargoDoorDiagRight(x + 1.25, y - 0.5));
 		} else if (front === 'half') {
+			add(rustHalf[ran2](x, y));
 			add(entities.cargoVGreenDoorsFrontHalf(x, y));
 			add(entities.cargoVInnerShadow(x, y - 0.25));
+			add(entities.colliderCargoDoorDiagLeft(x - 2.875, y - 0.5));
 		} else if (front === 'closed') {
+			add(rustClosed[ran2](x, y));
 			add(entities.cargoVGreenDoorsFrontClosed(x, y));
 		}
 		if (back === 'open') {
 			add(entities.cargoVGreenDoorsBackOpen(x, y - 7.75));
+			add(entities.colliderCargoDoorDiagRight(x - 2.875, y - 9));
+			add(entities.colliderCargoDoorDiagLeft(x + 1.25, y - 9));
 		} else if (back === 'half') {
 			add(entities.cargoVGreenDoorsBackHalf(x, y - 7.75));
+			add(entities.colliderCargoDoorDiagRight(x - 2.875, y - 9));
 		} else if (back === 'closed') {
 			add(entities.cargoVDoorsBackClosed(x, y - 7.75));
 		}

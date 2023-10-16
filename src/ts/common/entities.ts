@@ -8559,6 +8559,13 @@ const cargoSeeThroughRoof = mixCover(-48, -258, 96, 228);
 const cargoV = mixColliderRect(-59, -202, 116, 206);
 const cargoH = mixColliderRect(-136, -87, 272, 100);
 
+export const colliderCargoDoorDiagLeft = registerMix(n(`colliderCargoDoorDiagLeft`),
+	mixColliders(...rotateColliders([collider(0, 0, 50, 32, true, true)], 30))
+);
+export const colliderCargoDoorDiagRight = registerMix(n(`colliderCargoDoorDiagRight`),
+	mixColliders(...rotateColliders([collider(0, 0, 50, 32, true, true)], 330))
+);
+
 export const cargoVRedFloor = doodad(n('cargoVRedFloor'), sprites.cargo_floor, 42, -6, 0);
 export const cargoVRedTopwalls = doodad(n('cargoVRedTopwalls'), sprites.cargo_topwalls, 51, 272, 0, cargoTopwalls, mixOrder(1));
 export const cargoVRedSidewalls = doodad(n('cargoVRedSidewalls'), sprites.cargo_sidewalls, 51, 75, 0, mixOrder(1));

@@ -3904,11 +3904,11 @@ export function createMainMap(world: World): ServerMap {
 	add(setFacingRight(entities.barrel1red(76.813, 87.458)));
 	add(entities.barrel1blueTall(79.344, 83.417));
 	add(entities.crate1A(78.438, 88.5));
-	add(entities.crate1B(77.938, 89.667));
-	add(entities.crate3A(78.188, 90.292));
-	add(entities.lanternOnTable(78.5, 90.34));
+	add(entities.crate1B(77.938, 89.5));
+	add(entities.crate3A(78.188, 90.209));
+	add(entities.lanternOnTable(78.5, 90.25));
 	add(entities.crateCover3(78.438, 88.5));
-	add(entities.crateCover4(77.938, 89.708));
+	add(entities.crateCover4(77.938, 89.5));
 	add(entities.crateCover2Tall(78.563, 89.083));
 	add(entities.crate1BTall(78.563, 89.083));
 	const jjd = 2.59375;
@@ -6868,7 +6868,7 @@ export function createMainMap(world: World): ServerMap {
 		addEntities(entities.pine3(33.531, 80.75, 0));
 		addEntities(entities.pine3(46.938, 85.917, 0));
 		addEntities(entities.pine3(67.25, 81.542, 0));
-		addEntities(entities.pine3(79.344, 89.75, 0));
+		addEntities(entities.pine3(79.09375, 89.292, 0));
 		addEntities(entities.pine3(86.063, 90.292, 0));
 		addEntities(entities.pine3(93.875, 94.042, 0));
 		addEntities(entities.pine3(102.906, 102.958, 0));
