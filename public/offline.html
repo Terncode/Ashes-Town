@@ -1,24 +1,12 @@
 <!DOCTYPE html>
 <html>
-	<div id="div"></div>
-<script type="text/javascript">
-    var imgCount = 4;
-        var dir = 'images/';
-        var randomCount = Math.round(Math.random() * (imgCount - 1)) + 1;
-        var images = new Array
-                images[1] = "offline1.png",
-				images[2] = "offline2.png",
-				images[3] = "offline3.png",
-				images[4] = "offline4.png",
-        document.getElementById("div").style.background = "url(" + dir + images[randomCount] + ") no-repeat center center"; 
-   </script>
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 	<title>Ashes Town (offline)</title>
 	<style>
 		body {
-			background: -webkit-gradient(radial, center center, 240, center center, 1800, from(rgba(0,0,0,0)), to(rgba(0,0,0,1))) fixed, url('/images/bg.png') repeat, #000;
+			background: -webkit-gradient(radial, center center, 240, center center, 1800, from(rgba(0,0,0,0)), to(rgba(0,0,0,1))) fixed, url('/images/bg.png') repeat, #001403;
 			background-size: auto, 256px;
 		}
 
@@ -36,12 +24,14 @@
 			font: normal 16px sans-serif;
 			margin-top: 350px;
 			text-align: center;
-			padding: 30px;
+			padding: 20px 5px 18px 14px;
 		}
 	</style>
 </head>
 <body>
 	::CLOUDFLARE_ERROR_500S_BOX::
+	<div id="div"></div>
+   <br>
 	<div>
 		<p>
 			Ashes Town server is undergoing maintenance, please check back later.
@@ -53,5 +43,11 @@
 		    If you see this page in error, <a href="https://ashes.town/reset.html" style="color: #54bb2d">click here</a>.
 		</p>
 	</div>
+	<script type="text/javascript">
+        var dir = 'images/';
+        var images = [1,2,3,4].map(e => 'offline' + e + '.png');
+        var randomCount = Math.round(Math.random() * (images.length - 1));
+        document.getElementById('div').style.background = 'url(' + dir + images[randomCount] + ') no-repeat center center'; 
+   </script>
 </body>
 </html>
