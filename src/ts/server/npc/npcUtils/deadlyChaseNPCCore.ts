@@ -1,5 +1,5 @@
 import { isEntityColliding } from '../../../common/collision';
-import { HOUR, MAX_HEALTH, MAX_HITS, MINUTE, PATH_FINDER_NODES_STEP, PONY_SPEED_SPRINT, PONY_SPEED_TROT, PONY_SPEED_WALK, PONY_TYPE, REGION_SIZE, SECOND } from '../../../common/constants';
+import { HOUR, MAX_HEALTH, MAX_HITS, MINUTE, PATH_FINDER_NODES_STEP, PONY_SPEED_SPRINT, PONY_SPEED_TROT, PONY_SPEED_WALK, PONY_TYPE, REGION_SIZE, SECOND, SERVER_FPS } from '../../../common/constants';
 import { encodeExpression } from '../../../common/encoders/expressionEncoder';
 import * as entities from '../../../common/entities';
 import { getHitboxBoundsWorldCords, isFacingRight } from '../../../common/entityUtils';
@@ -78,7 +78,7 @@ export class DeadlyChaseNPCCore implements AI {
 	private readonly UNSTUCK_RANGE = 4;
 	private readonly MOVE_DISTANCE = 0.8;
 	private readonly ATTEMPTS_TO_FIX_NEXT = 10;
-	private readonly STUCK_DETECTION = 0.1;
+	private readonly STUCK_DETECTION = PONY_SPEED_WALK / SERVER_FPS / 2;
 	private readonly UNSTUCK_AT = 10;
 	private readonly LOSE_TARGET = 10;
 	private readonly SPEEDUP_AT = 5;
@@ -151,7 +151,17 @@ export class DeadlyChaseNPCCore implements AI {
 			throw new Error('Missing weapon');
 		}
 
-
+		this.setTimeout(() => {
+			if (this.spawnable.boundary) {
+				const arr = Array.isArray(this.spawnable.boundary) ? this.spawnable.boundary : [this.spawnable.boundary];
+				for (let i = 0; i < 512; i++) {
+					const {x, y} = randomPoint(sample(arr)!);
+					if (isCollidingPathFinder(x, y, this.serverMap, false) || !this.checkIfInBoundary(x, y)) {
+						this.world.addEntity(entities.devPoleBlue(x,y), this.serverMap);
+					}
+				}
+			}
+		}, SECOND * 10);
 		if (behavior.dropItems) {
 			if (behavior.dropItems.length === 0) {
 				const s = behavior.dropItems[0];
@@ -497,11 +507,11 @@ export class DeadlyChaseNPCCore implements AI {
 						const b = sample(this.boundaries)!;
 						const w = b.w / 4;
 						const h = b.h / 4;
-						const bounds = randomPoint(rect(b.x + w, b.y + h, b.w / 2, b.h / 2));
+						const point = randomPoint(rect(b.x + w, b.y + h, b.w / 2, b.h / 2));
 						let ok = true;
 						leg:
-						for (let y = bounds.y - PATH_FINDER_NODES_STEP; y < 3; y += PATH_FINDER_NODES_STEP) {
-							for (let x = bounds.x - PATH_FINDER_NODES_STEP; x < 3; x += PATH_FINDER_NODES_STEP) {
+						for (let y = point.y - PATH_FINDER_NODES_STEP; y < 3; y += PATH_FINDER_NODES_STEP) {
+							for (let x = point.x - PATH_FINDER_NODES_STEP; x < 3; x += PATH_FINDER_NODES_STEP) {
 								if (isCollidingPathFinder(x, y, this.serverMap, false) || !this.checkIfInBoundary(x, y)) {
 									ok = false;
 									break leg;
@@ -509,12 +519,16 @@ export class DeadlyChaseNPCCore implements AI {
 							}
 						}
 						if (ok) {
-							this.pointOfInterested = bounds;
+							this.pointOfInterested = point;
+							this.wait = 0;
 							this.loseTarget = this.LOSE_TARGET;
 							break;
 						}
 					}
-					this.wait = 0;
+					if (!this.pointOfInterested) {
+						stopMoving(this.entity, now);
+					}
+
 				} else {
 					stopMoving(this.entity, now);
 				}
@@ -552,6 +566,14 @@ export class DeadlyChaseNPCCore implements AI {
 		}
 		this.reset();
 	}
+	private findNextWithWait(now: number) {
+		if (this.wait > this.WAIT_TIME) {
+			this.pointOfInterested = undefined;
+			this.findNextIfNeeded(now);
+		} else {
+			this.wait++;
+		}
+	}
 
 	private slowlyApproach(now: number) {
 		const mvPoint = this.movePoint();
@@ -565,12 +587,7 @@ export class DeadlyChaseNPCCore implements AI {
 			if (distX < this.attackRangeX && distY < this.attackRangeY) {
 				stopMoving(this.entity, now);
 				if (this.pointOfInterested) {
-					if (this.wait > this.WAIT_TIME) {
-						this.pointOfInterested = undefined;
-						this.findNextIfNeeded(now);
-					} else {
-						this.wait++;
-					}
+					this.findNextWithWait(now);
 				}
 
 				return true;
@@ -601,8 +618,26 @@ export class DeadlyChaseNPCCore implements AI {
 		if (!this.entity || !mvPoint)
 			return;
 
+		const distLastNow = distanceXY(this.lastX, this.lastY, this.entity.x, this.entity.y);
+		if ((this.entity.wayPoints?.length || 0) <= 1 && !this.target) {
+			stopMoving(this.entity, now);
+			this.findNextWithWait(now);
+			this.stuckCounter = 0;
+		} else if (distLastNow < this.STUCK_DETECTION) {
+			this.stuckCounter++;
+			if (this.stuckCounter > this.UNSTUCK_AT) {
+				this.pointOfInterested = undefined;
+				this.nextPointOfInterest(now);
+				this.stuckCounter = 0;
+			} else {
+				stopMoving(this.entity, now);
+			}
+			if (!this.entity || !mvPoint)
+				return;
+		}
 		if (this.slowlyApproach(now))
 			return;
+
 
 		const dist = distance(mvPoint, this.entity);
 		if (this.waypoints.length) {
@@ -619,9 +654,9 @@ export class DeadlyChaseNPCCore implements AI {
 			}
 			if (this.waypoints.length) {
 				const waypoint = last(this.waypoints)!;
-				const speed = dist > this.SPEEDUP_AT ? this.speed * 1.5 : this.speed;
+				const speed = this.pointOfInterested ? PONY_SPEED_WALK :  dist > this.SPEEDUP_AT ? this.speed * 1.5 : this.speed;
 				moveTowards(this.entity, waypoint.x, waypoint.y, clamp(speed, 0, PONY_SPEED_SPRINT), now);
-				if (distanceXY(this.lastX, this.lastY, this.entity.x, this.entity.y) < this.STUCK_DETECTION) {
+				if (distLastNow < this.STUCK_DETECTION) {
 					this.stuckCounter++;
 				} else {
 					this.stuckCounter = 0;
@@ -631,12 +666,12 @@ export class DeadlyChaseNPCCore implements AI {
 					this.stuckCounter = 0;
 				}
 			} else {
-				this.stuckCounter++;
-				if (distanceXY(this.lastX, this.lastY, this.entity.x, this.entity.y) < this.STUCK_DETECTION) {
+				if (distLastNow < this.STUCK_DETECTION) {
 					this.stuckCounter++;
 				}
 				if (this.stuckCounter > this.UNSTUCK_AT) {
 					this.target = undefined;
+					this.pointOfInterested = undefined;
 					this.nextPointOfInterest(now);
 
 					this.stuckCounter = 0;
@@ -644,14 +679,14 @@ export class DeadlyChaseNPCCore implements AI {
 			}
 		} else {
 			if (dist > this.UNSTUCK_RANGE) {
-				if (distanceXY(this.lastX, this.lastY, this.entity.x, this.entity.y) < this.STUCK_DETECTION) {
+				if (distLastNow < this.STUCK_DETECTION) {
 					this.stuckCounter++;
 				} else {
 					this.stuckCounter = 0;
 				}
 				if (this.stuckCounter > this.UNSTUCK_AT) {
 					const points: Point[] = [];
-					const a = 1;
+					const a = PATH_FINDER_NODES_STEP;
 					for (let x = this.entity.x - a; x < this.entity.x + a; x += a) {
 						for (let y = this.entity.y - a; y < this.entity.y + a; y += a) {
 							if (x !== this.entity.x && y !== this.entity.y) {
@@ -661,7 +696,7 @@ export class DeadlyChaseNPCCore implements AI {
 					}
 					shuffle(points);
 					for (const { x, y } of points) {
-						if (!isEntityColliding(x, y, this.serverMap, false)){
+						if (!(isCollidingPathFinder(x, y, this.serverMap, false) || !this.checkIfInBoundary(x, y))) {
 							fixPosition(this.entity, this.serverMap, x, y, false, false);
 							this.stuckCounter = 0;
 							return;
@@ -695,7 +730,7 @@ export class DeadlyChaseNPCCore implements AI {
 					} else {
 						this.pathFindFailed++;
 						this.waypoints = [];
-						moveTowards(this.entity, mvPoint.x, mvPoint.y, dist < this.MOVE_DISTANCE ? PONY_SPEED_WALK : this.speed, now);
+						moveTowards(this.entity, mvPoint.x, mvPoint.y, this.pointOfInterested || dist < this.MOVE_DISTANCE ? PONY_SPEED_WALK :  this.speed, now);
 						this.target = undefined;
 						this.findNextIfNeeded(now, true);
 						if (!this.target) {
