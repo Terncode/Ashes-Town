@@ -4432,15 +4432,6 @@ export const tvSmallBack = doodad(n('small-tvBack'), sprites.tv_3, 15, 32, 0, tv
 export const tvSmallBackNoCollider = doodad(n('small-tvBack-NoCollider'), sprites.tv_3, 15, 32, 0);
 export const tvSmallBackTall = doodad(n('small-tvBackTall'), sprites.tv_3, 15, 55, 0, tvSmallBackCollider);
 export const tvSmallBackTall2 = doodad(n('small-tvBackTall2'), sprites.tv_3, 15, 44, 0, tvSmallBackCollider);
-const monitorCollider = mixColliderRect(-10, -13, 20, 16);
-export const monitorForward = doodad(n('monitor-forward'), sprites.computer_1, 10, 25, 0, monitorCollider);
-export const monitorLeft = doodad(n('monitor-left'), sprites.computer_2, 10, 26, 0, monitorCollider);
-export const monitorBack = doodad(n('monitor-back'), sprites.computer_3, 10, 25, 0, monitorCollider);
-export const monitorRight = doodad(n('monitor-right'), sprites.computer_4, 10, 26, 0, monitorCollider);
-export const keyboardMouse = doodad(n('keyboard-mouse'), sprites.computer_keyboard_mouse, 13, 0, 0);
-export const keyboard1 = doodad(n('keyboard1'), sprites.computer_keyboard1, 3, 11, 0);
-export const keyboard2 = doodad(n('keyboard2'), sprites.computer_keyboard2, 3, 11, 0);
-export const router = doodad(n('router'), sprites.computer_router, 6, 14, 0, mixColliderRounded(-6, 0, 13, 0, 0, false));
 
 export const terminal1left = doodad(n('terminal1left'), sprites.terminal_left, 11, 17, 0, mixColliderRect(-16, -5, 33, 19));
 export const terminal1leftStable = doodad(n('terminal1leftStable'), sprites.terminal_left, 11, 17, 0);
@@ -5915,9 +5906,6 @@ export const placeableHouseEntities: Placable[] = [
 	{ name: 'Bar stool (🪛)', types: [stool1.type] },
 	{ name: 'Big TV', types: [tvBig.type] },
 	{ name: 'Small TV (🪛)', types: [tvSmall.type] },
-	{ name: 'Monitor (🪛)', types: [monitorForward.type] },
-	{ name: 'Keyboard and mouse (🪛)', types: [keyboardMouse.type] },
-	{ name: 'Router', types: [router.type] },
 	{ name: 'Terminal (🪛)', types: [terminal1left.type] },
 	{ name: 'Power generator', types: [powergenerator1.type] },
 	{ name: 'Weapons holder (🪛)', types: [wallsweapons1.type] },
@@ -6115,13 +6103,6 @@ export const colorableEntities: ColorVariants[] = [
 	},
 	{
 		variants: [
-			{ randoms: [keyboardMouse.type]},
-			{ randoms: [keyboard1.type]},
-			{ randoms: [keyboard2.type]},
-		]
-	},
-	{
-		variants: [
 			{ randoms: [safe1.type]},
 			{ randoms: [safe2.type]},
 			{ randoms: [safe3.type]},
@@ -6311,14 +6292,6 @@ export const colorableEntities: ColorVariants[] = [
 			{ randoms: [terminal1left.type]},
 			{ randoms: [terminal1up.type]},
 			{ randoms: [terminal1right.type]},
-		]
-	},
-	{
-		variants: [
-			{ randoms: [monitorForward.type]},
-			{ randoms: [monitorRight.type]},
-			{ randoms: [monitorBack.type]},
-			{ randoms: [monitorLeft.type]},
 		]
 	},
 	{
