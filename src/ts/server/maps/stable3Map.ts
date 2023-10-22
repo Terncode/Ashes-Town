@@ -4,7 +4,7 @@ import { ServerMap, ServerEntity, MapUsage } from '../serverInterfaces';
 import { World, goToMap } from '../world';
 import { addSpawnPointIndicators, createDrinkingFountain, createKuler, createStableDoor, createVendingMachine, mainMinimapMap, upscaleTiles } from './utils/mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
-import { TileType, MapType, MessageType } from '../../common/interfaces';
+import { TileType, MapType, MessageType, ServerFlags, Holiday, Season } from '../../common/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 //import { placeInColumn, placeInRow } from '../mapBuildings';
@@ -19,11 +19,31 @@ import { createCoolDownGive, createHoverVoid } from '../controllerUtils';
 import { SECOND } from '../../common/constants';
 import { empty } from '../../common/utils';
 import { setFacingRight } from '../../common/entityUtils';
+import { hasFlag } from '../../common/utils';
 //import { setEntityAnimation, stopMoving } from '../entityUtils';
 //import { stableDoorAlarmAnimation } from '../../common/entities';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable3.json'), 'utf8'));
 upscaleTiles(8, 12, deserializeTilesFromString(mapData.tiles), TileType.Grate);
+
+function removeSeasonalObjects(world: World, map: ServerMap) {
+	const remove: ServerEntity[] = [];
+
+	for (const region of map.regions) {
+		for (const entity of region.entities) {
+			if (hasFlag(entity.serverFlags, ServerFlags.Seasonal)) {
+				remove.push(entity);
+			}
+		}
+	}
+
+	for (const entity of remove) {
+		world.removeEntity(entity, map);
+		if (entity.serverUpdate) {
+			delete entity.serverUpdate;
+		}
+	}
+}
 
 export function createStable3Map(world: World): ServerMap {
 	const map = createServerMap('stable3', MapType.Stable, 14, 15, mainMinimapMap(15, 59), TileType.None, MapUsage.Public, world);
@@ -39,6 +59,38 @@ export function createStable3Map(world: World): ServerMap {
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 	const ctrls = map.controllers;
 	ctrls.push(new ctrl.UpdateController(map));
+
+	function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holiday: Holiday) {
+		const isHalloween = holiday === Holiday.Halloween;
+
+		function add(entity: ServerEntity) {
+			entity.serverFlags! |= ServerFlags.Seasonal;
+			return world.addEntity(entity, map);
+		}
+
+		if (isHalloween) {
+			add(entities.jacko65(51.5, 40));
+			add(entities.jackoOn(50.46875, 30));
+			add(entities.jacko47(27.28125, 20.25));
+			add(entities.jacko47(69.53125, 35.875));
+			add(entities.jackoOn(27.65625, 58.042));
+			add(entities.jacko78(46.71875, 69.542));
+			add(entities.jacko78(58.375, 83));
+
+			add(entities.halloweenBannerBats(40.46875, 57));
+			add(entities.halloweenBannerJackos(64.40625, 57));
+			add(entities.halloweenBannerBloodwings(52.65625, 63));
+		}
+	}
+
+	function updateStable3MapSeason(world: World, map: ServerMap, season: Season, holiday: Holiday) {
+		removeSeasonalObjects(world, map);
+		addSeasonalObjects(world, map, season, holiday);
+
+		for (const controller of map.controllers) {
+			controller.initialize(world.now / 1000);
+		}
+	}
 
 	const stableElevator = add(entities.stableElevatorOpen(38, 57));
 	stableElevator.interact = (_, client) => goToMap(world, client, 'stable2', 'stableFloor2Right');
@@ -2251,6 +2303,12 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.collider1x1(46.5, 55));
 	add(entities.collider3x1(54, 100));
 
+	updateStable3MapSeason(world, map, world.season, world.holiday);
+	map.updateMap = (world: World, map: ServerMap, season: Season, holiday: Holiday) => {
+		updateStable3MapSeason(world, map, season, holiday);
+	};
+
+	ctrls.push(new ctrl.UpdateController(map));
 
 	if (DEVELOPMENT) {
 		addSpawnPointIndicators(world, map);

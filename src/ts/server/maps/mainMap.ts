@@ -8,7 +8,7 @@ import * as entities from '../../common/entities';
 import {
 	addSpawnPointIndicators, pickEntity,
 	pickCap, pickCapPurse, pickCapMedkit, createRadroach, removeSeasonalObjects,
-	cycleEntity, pickUpEntity, /*createAnimatedSkeleton,*/ createLandmine, convertToKillable, mainMinimapMap } from './utils/mapUtils';
+	cycleEntity, pickUpEntity, createAnimatedSkeleton, createLandmine, convertToKillable, mainMinimapMap } from './utils/mapUtils';
 import {
 	createWoodenFenceMaker, createBarberedFence, createParkFenceMaker, createStoneWallFenceMaker, createSignWithText, createCoolDownGive
 } from '../controllerUtils';
@@ -504,7 +504,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.leaves1(0.375, 18.125));
 		add(entities.leaves4(4.125, 2.25));
 		add(entities.leaves1(3.531, 1.333));
-		add(entities.leaves5(2.719, 51.000));
+		add(entities.leaves5(2.719, 51));
 		add(entities.leaves4(2.719, 50.708));
 		add(entities.leaves4(59.625, 29.625));
 		add(entities.leaves2(59.938, 28.208));
@@ -515,7 +515,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.leaves3(97.906, 4.25));
 		add(entities.leaves1(98.438, 3.917));
 		add(entities.leaves5(129.25, 26.333));
-		add(entities.leaves4(139.031, 11.000));
+		add(entities.leaves4(139.031, 11));
 		add(entities.leaves1(138.438, 10.25));
 		add(entities.leaves1(155.844, 35.792));
 		add(entities.leaves3(155.25, 34.125));
@@ -580,7 +580,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.leaves3(64.906, 109.583));
 		add(entities.leaves1(63.188, 119.292));
 		add(entities.leaves5(57.313, 111.208));
-		add(entities.leaves3(51.719, 100.000));
+		add(entities.leaves3(51.719, 100));
 		add(entities.leaves1(52.281, 98.625));
 		add(entities.leaves5(39.563, 117.292));
 		add(entities.leaves5(70.406, 144.333));
@@ -594,7 +594,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.leaves2(124.906, 119.25));
 		add(entities.leaves3(127.25, 118.875));
 		add(entities.leaves1(143.406, 133.25));
-		add(entities.leaves1(157.938, 111.000));
+		add(entities.leaves1(157.938, 111));
 		add(entities.leaves3(163.844, 144.083));
 		add(entities.leaves3(214.094, 137.667));
 		add(entities.leaves2(215.406, 136.125));
@@ -617,7 +617,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.leaves5(88.094, 158.042));
 		add(entities.leaves1(49.125, 161.083));
 		add(entities.leaves4(108.969, 178.625));
-		add(entities.leaves3(118.781, 186.000));
+		add(entities.leaves3(118.781, 186));
 		add(entities.leaves1(151.344, 184.25));
 		add(entities.leaves3(166.531, 189.458));
 		add(entities.leaves2(167.375, 187.5));
@@ -637,7 +637,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.leaves4(162.625, 209.375));
 		add(entities.leaves1(162.094, 208.125));
 		add(entities.leaves5(129.656, 219.125));
-		add(entities.leaves3(125.438, 222.000));
+		add(entities.leaves3(125.438, 222));
 		add(entities.leaves2(127.125, 220.208));
 		add(entities.leaves1(144.219, 224.708));
 		add(entities.leaves1(106.375, 201.375));
@@ -672,7 +672,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.leaves1(304.781, 246.083));
 		add(entities.leaves4(330.344, 243.792));
 		add(entities.leaves1(338.281, 231.25));
-		add(entities.leaves3(349.938, 246.000));
+		add(entities.leaves3(349.938, 246));
 		add(entities.leaves3(348.688, 247.792));
 		add(entities.leaves1(335.5, 267.208));
 		add(entities.leaves4(313.438, 276.5));
@@ -719,7 +719,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.leaves3(249.406, 83.292));
 		add(entities.leaves1(251.781, 84.458));
 		add(entities.leaves2(234.156, 89.375));
-		add(entities.leaves1(233.844, 91.000));
+		add(entities.leaves1(233.844, 91));
 		add(entities.leaves3(218.281, 101.292));
 		add(entities.leaves2(210.844, 108.167));
 		add(entities.leaves1(210.938, 107.042));
@@ -747,7 +747,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 	}
 
-	/*const createEyes = (x: number, y: number) => {
+	const createEyes = (x: number, y: number) => {
 		const entity = add(entities.eyes(x, y));
 		let delay = 5;
 		let open = true;
@@ -767,40 +767,261 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 				}
 			}
 		};
-	};*/
+	};
 
 	if (isHalloween) {
-		/*createAnimatedSkeleton(newX + 122.09, newY + 28.42, add);
-		createEyes(150.563, newY + 113.5);
-		add(entities.halloweenBannerBatsTall(107.96875, 84.875));
-		add(entities.halloweenBannerBloodwings(107.34375, 56.625));
-		add(entities.halloweenBannerJackos(102.65625, newY + 5.75));
-		add(entities.halloweenBannerBloodwingsLow(88.375, 29.75));
+		add(entities.halloweenBannerBatsTall(107.96875, 85));
+		add(entities.halloweenBannerJackos(100.34375, 23.209));
+		add(entities.halloweenBannerBloodwings(112.40625, 31.959));
+		add(entities.halloweenBannerBloodwings(175.84375, 14.917));
+		add(entities.halloweenBannerJackos(152.875, 59.084));
 
-		add(entities.skeleton1Right(155.90625, newY + 104.84));
-		add(entities.halloweenTrick(156.8125, newY + 104.875));
-		add(entities.halloweenSan(158.59375, newY + 105.5));
-		add(entities.bloodfloor2(158.28125, newY + 105.34));
-		add(entities.satana1(115.78125, newY + 84));
-		add(entities.satana2(119.53125, newY + 83.625));
-		add(entities.satana3(118.1875, newY + 87.542));
-		add(entities.satana4(120.875, newY + 87.167));
-		add(entities.satana5(115.375, newY + 85.542));
-		add(entities.satana6(117.6875, 104.167));
-		add(entities.satana7(113.9375, newY + 88.292));
-		add(entities.cruxi1(118.46875, newY + 87.542));
+		add(entities.bloodStatue(261.4375, 125.84));
+		add(entities.bloodStatueDrip(261.4375, 125.84));
 
-		add(entities.bloodStatue(164.46875, newY + 119.875));
-		add(entities.bloodStatue2(164.46875, newY + 119.875));
-		add(entities.bloodStatueDrip(164.46875, newY + 119.875));
+		add(entities.jacko65(157.96875, 55.042));
+		add(entities.jacko75(14.1875, 6.125));
+		add(entities.jacko54(36.125, 21.083));
+		add(entities.jacko90(40.03125, 43));
+		add(entities.jacko27(20.75, 60.042));
+		add(entities.jacko90(78.6875, 89.208));
+		add(entities.jacko32(94.71875, 82.625));
+		add(entities.jacko75(112.0625, 118.792));
+		add(entities.jacko27(84.03125, 131.042));
+		add(entities.jacko54(65.28125, 168.792));
+		add(entities.jacko65(41.125, 174.458));
+		add(entities.jacko75(23.53125, 185.167));
+		add(entities.jacko47(57.46875, 193.5));
+		add(entities.jackoOn(4.8125, 238.875));
+		add(entities.jacko32(51.0625, 270.292));
+		add(entities.jacko65(140.4375, 277.667));
+		add(entities.jacko62(305.15625, 280.5));
+		add(entities.jacko65(342.625, 251.042));
+		add(entities.jacko54(348.03125, 177.125));
+		add(entities.jacko75(335.4375, 122.750));
+		add(entities.jacko75(342.59375, 79.5));
+		add(entities.jackoOn(339.5625, 9.458));
+		add(entities.jacko47(305.71875, 39.792));
+		add(entities.jacko27(297.75, 61));
+		add(entities.jacko47(231.8125, 35.542));
+		add(entities.jacko47(193.5, 4.667));
+		add(entities.jacko54(160.5625, 5.750));
+		add(entities.jackoOn(111.96875, 31.833));
+		add(entities.jacko65(107.75, 19.542));
+		add(entities.jackoOn(110, 92.833));
+		add(entities.jackoOn(143.15625, 132.917));
+		add(entities.jacko32(194.65625, 82.375));
+		add(entities.jacko27(260.5625, 127.542));
+		add(entities.jacko75(264.28125, 173.375));
+		add(entities.jackoOn(246.34375, 173.208));
+		add(entities.jacko47(138.65625, 205.042));
+		add(entities.jacko54(122.28125, 198.292));
+		add(entities.jacko90(182.40625, 204));
+		add(entities.jacko32(12.1875, 124.917));
+		add(entities.jacko90(152.6875, 59.042));
 
-		add(entities.cartBody(newX + 144.84375, newY + 143.875));
-		add(entities.cartBodyBack(newX + 144.84375, newY + 143.25));
-		add(entities.skeletonCart(newX + 144.84375, newY + 143.875));
-		add(entities.bloodStatuelunaFountain(164.46875, newY + 118.375));
+		createEyes(164.71875, 51.917);
+		createEyes(162.6875, 53.167);
+		createEyes(163.90625, 54.167);
+		createEyes(2.375, 22.833);
+		createEyes(50.59375, 27.375);
+		createEyes(49.75, 24.542);
+		createEyes(59.4375, 32.125);
+		createEyes(48.59375, 26.5);
+		createEyes(60.8125, 33.667);
+		createEyes(82.59375, 14.167);
+		createEyes(80.90625, 15.583);
+		createEyes(140.15625, 13.333);
+		createEyes(138.59375, 15.125);
+		createEyes(130.53125, 29.125);
+		createEyes(128.90625, 30.083);
+		createEyes(130.71875, 31.208);
+		createEyes(156.9375, 37.667);
+		createEyes(195.65625, 34.375);
+		createEyes(155.25, 38.917);
+		createEyes(197.21875, 32.833);
+		createEyes(212.5, 8.583);
+		createEyes(232, 29.542);
+		createEyes(230.375, 28.083);
+		createEyes(286.1875, 15.375);
+		createEyes(329.71875, 19.833);
+		createEyes(311.8125, 60.750);
+		createEyes(312.59375, 63.333);
+		createEyes(310.53125, 62.917);
+		createEyes(300.1875, 48.125);
+		createEyes(111.9375, 56.667);
+		createEyes(113.6875, 58.292);
+		createEyes(76.1875, 59.083);
+		createEyes(35.875, 46.458);
+		createEyes(11.53125, 64.875);
+		createEyes(11.375, 63.083);
+		createEyes(10, 63.917);
+		createEyes(24.78125, 81.958);
+		createEyes(26.4375, 80.417);
+		createEyes(40.71875, 83.667);
+		createEyes(89.625, 78.958);
+		createEyes(89, 75.958);
+		createEyes(87.59375, 77.875);
+		createEyes(122.1875, 77.208);
+		createEyes(120.59375, 78.708);
+		createEyes(194, 75.292);
+		createEyes(195.6875, 73.958);
+		createEyes(218.25, 87.542);
+		createEyes(251.53125, 86.458);
+		createEyes(249.875, 88.375);
+		createEyes(261.40625, 83.625);
+		createEyes(280.5625, 78.250);
+		createEyes(282.34375, 79.292);
+		createEyes(328.15625, 89.417);
+		createEyes(329.53125, 88.083);
+		createEyes(308.8125, 119.208);
+		createEyes(307.90625, 115.958);
+		createEyes(306.46875, 118.5);
+		createEyes(314.875, 106.583);
+		createEyes(264.15625, 104.750);
+		createEyes(262.21875, 106.625);
+		createEyes(218.40625, 106.333);
+		createEyes(159.5, 115.208);
+		createEyes(146.75, 104.708);
+		createEyes(148.1875, 103.667);
+		createEyes(134.28125, 107.167);
+		createEyes(133.34375, 104.958);
+		createEyes(135.5625, 105.5);
+		createEyes(39.25, 121.625);
+		createEyes(66.28125, 113);
+		createEyes(40.6875, 120.042);
+		createEyes(58.03125, 113.833);
+		createEyes(58.5, 116.250);
+		createEyes(56.59375, 115.750);
+		createEyes(50.625, 137.083);
+		createEyes(99.09375, 143.208);
+		createEyes(97.46875, 144);
+		createEyes(163.875, 148.167);
+		createEyes(144.875, 134.5);
+		createEyes(143.09375, 136.292);
+		createEyes(145.53125, 137.292);
+		createEyes(243.1875, 152.333);
+		createEyes(242.125, 150.208);
+		createEyes(240.8125, 152.583);
+		createEyes(269.6875, 141.667);
+		createEyes(267.9375, 142.917);
+		createEyes(272.21875, 148.667);
+		createEyes(329.0625, 138);
+		createEyes(303.8125, 153.333);
+		createEyes(302.34375, 154.542);
+		createEyes(226.875, 155.458);
+		createEyes(225.53125, 153.667);
+		createEyes(166.09375, 171.875);
+		createEyes(127.125, 171.458);
+		createEyes(125.40625, 172.708);
+		createEyes(87.75, 162.708);
+		createEyes(49.78125, 164.417);
+		createEyes(49.03125, 162.458);
+		createEyes(47.96875, 164.958);
+		createEyes(119.15625, 189.125);
+		createEyes(121.25, 191.125);
+		createEyes(167.46875, 192.5);
+		createEyes(190.25, 180.292);
+		createEyes(192.0625, 181.125);
+		createEyes(252.8125, 174.542);
+		createEyes(251.9375, 171.833);
+		createEyes(250.53125, 173.917);
+		createEyes(276.3125, 190.625);
+		createEyes(315.5625, 187.833);
+		createEyes(314.03125, 189.750);
+		createEyes(329.28125, 216.250);
+		createEyes(285.34375, 210.875);
+		createEyes(287.28125, 211.792);
+		createEyes(228, 209.958);
+		createEyes(162.15625, 213.458);
+		createEyes(106.875, 205.5);
+		createEyes(106.15625, 202.5);
+		createEyes(104.8125, 204.708);
+		createEyes(82.40625, 207.375);
+		createEyes(53.875, 224.333);
+		createEyes(1.84375, 227.750);
+		createEyes(2.0625, 238.5);
+		createEyes(2.875, 240.5);
+		createEyes(19.65625, 232.833);
+		createEyes(18.84375, 230.750);
+		createEyes(20.5, 231.583);
+		createEyes(3.625, 257.042);
+		createEyes(5.46875, 258.125);
+		createEyes(26.78125, 263.458);
+		createEyes(25.0625, 271.958);
+		createEyes(26.53125, 270.083);
+		createEyes(25.5, 285.208);
+		createEyes(9.09375, 281.750);
+		createEyes(7.34375, 280.833);
+		createEyes(2.71875, 287.375);
+		createEyes(8.84375, 279.708);
+		createEyes(77.5625, 269.375);
+		createEyes(105.28125, 281.083);
+		createEyes(107.21875, 282.875);
+		createEyes(152.625, 286.042);
+		createEyes(130.90625, 260.708);
+		createEyes(163.9375, 279.625);
+		createEyes(166.59375, 283.083);
+		createEyes(162.1875, 281.417);
+		createEyes(171.0625, 269.333);
+		createEyes(170.75, 267.417);
+		createEyes(169.03125, 269.167);
+		createEyes(208.625, 278.958);
+		createEyes(226.875, 247.125);
+		createEyes(225.40625, 248.708);
+		createEyes(267.625, 253.458);
+		createEyes(300.875, 263.917);
+		createEyes(301.28125, 261.750);
+		createEyes(299.75, 262.917);
+		createEyes(335.8125, 268.5);
+		createEyes(334.3125, 269.833);
+		createEyes(314.4375, 279.375);
 
-		add(entities.jackoOn(newX + 155.219, newY + 91.958));*/
+		add(entities.skeleton1Right(341.625, 197.042));
+		add(entities.halloweenTrick(342.53125, 197.125));
+		add(entities.halloweenSan(344.3125, 197.84));
+		add(entities.bloodfloor2(341.5625, 197));
 
+		add(entities.satana1(91.875, 258.459));
+		add(entities.satana2(95.625, 258.084));
+		add(entities.satana3(94.28125, 262));
+		add(entities.satana4(96.96875, 261.625));
+		add(entities.satana5(91.46875, 260));
+		add(entities.satana6(93.78125, 263.625));
+		add(entities.satana7(90.03125, 262.75));
+		add(entities.cruxi1(94.5, 262));
+	}
+
+	if (isHalloween) {
+		add(entities.jacko27(156.1875, 49.75));
+
+		add(entities.scytheProp(173.59375, 14.84));
+
+		add(entities.scytheProp2(177.4375, 17.5));
+		add(entities.cartBody(177.5, 17.5));
+		add(entities.cartBodyBack(177.5, 16.709));
+
+		createAnimatedSkeleton(256.688, 172.87, add);
+		createAnimatedSkeleton(30.375, 33.25, add);
+		createAnimatedSkeleton(63.563, 255.417, add);
+		createAnimatedSkeleton(229.938, 23.583, add);
+
+		add(entities.bloodStatuelunaFountain(261.46875, 124.375));
+	} else {
+		add(entities.lanternOnTable(20.75, 60.209));
+
+		add(entities.radio1(156.25, 49.375));
+
+		add(entities.cartCover2(177.844, 20.625));
+		add(entities.cartBody(177.844, 20.625));
+		add(entities.cartBodyBack(177.844, 19.833));
+
+		add(entities.deadPony(256.688, 172.875));
+		add(entities.deadPony(30.375, 33.25));
+		add(entities.deadPony(63.563, 255.417));
+		add(entities.deadPony(229.938, 23.583));
+
+		add(entities.statuelunaFountain(261.46875, 124.375));
 	}
 
 	if (isChristmas || isNewYears) {
@@ -1550,7 +1771,6 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.terminal1right(156.094, 50.167));
 	add(entities.stableLibraryBookPile1Tall(155.656, 50.25));
 	add(entities.mug1(156.313, 50.833));
-	add(entities.radio1(156.25, 49.375));
 	add(entities.radiosetMic(162, 48.208));
 	add(entities.fridge1(160.656, 48));
 	add(entities.fridge2(189.938, 55.5));
@@ -1807,7 +2027,6 @@ export function createMainMap(world: World): ServerMap {
 	placeInColumn(12, 64, 8, 1, entities.fencemetalwire, add);
 	placeInColumn(23, 65, 7, 1, entities.fencemetalwire, add);
 	addEntities(entities.tree8(21.75, 66.375, 0));
-	add(entities.lanternOnTable(20.75, 60.209));
 	add(entities.tree3(19.6875, 67.75));
 	add(entities.tree5Stump(22.094, 61.125));
 	add(entities.treeStump1(20.781, 59.958));
@@ -2450,9 +2669,9 @@ export function createMainMap(world: World): ServerMap {
 	}
 
 	// !patrol station / jail
-	add(entities.wagonCoverGreen(303.18750, 49.5));
+	add(entities.wagonCoverGreen(303.1875, 49.5));
 	add(entities.wagon(306.90625, 42.583));
-	add(setFacingRight(entities.wagonCoverBlue(295.56250, 36.083)));
+	add(setFacingRight(entities.wagonCoverBlue(295.5625, 36.083)));
 
 	patrolStation(307, 39, add);
 	add(entities.triggerLadder(304.1875, 39.25)).trigger = (_, client) => goToMap(world, client, 'jail');
@@ -2820,7 +3039,6 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.collider2x2(262.125, 125.084));
 	add(entities.collider2x2(260.5, 126.25));
 	add(entities.lanternOnStatue(261.625, 125.83333333333333));
-	add(entities.statuelunaFountain(261.46875, 124.375));
 
 	// !graveyard raiders
 	placeInRowRandom(244, 172, 5, 2, [entities.columnColumn1, entities.columnColumn2, entities.columnColumn3], add); //-x
@@ -2882,7 +3100,6 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.cartWheel(251.656, 172.5));
 	add(entities.movecart(267.688, 175.542));
 	add(entities.movecartBlood(267.688, 175.542));
-	add(entities.deadPony(256.688, 172.875));
 	add(entities.skeleton1Right(247.188, 178.167));
 	add(entities.skeleton2(270.281, 172.667));
 	add(entities.skull1(270.094, 179.042));
@@ -3595,9 +3812,6 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.mreboxTall(173.125, 13.667));
 	add(entities.dogHouse(167.188, 14.083));
 	add(entities.plateGray(167.15625, 14.458));
-	add(entities.cartBody(177.844, 20.625));
-	add(entities.cartBodyBack(177.844, 19.833));
-	add(entities.cartCover2(177.844, 20.625));
 	add(entities.barrel1red(178.031, 19.083));
 	add(entities.barrel1redTall(166.813, 19.958));
 	add(entities.barrel1khaki(167.531, 19.375));
@@ -3624,7 +3838,7 @@ export function createMainMap(world: World): ServerMap {
 
 	// !center left island (ghouls)
 	add(entities.benchSeatH6(23.96875, 123));
-	add(entities.benchSeatH2(27.12500, 122.875));
+	add(entities.benchSeatH2(27.125, 122.875));
 	createLandmine(16.28125, 149.25, map, add, remove);
 	createLandmine(2.1875, 143.25, map, add, remove);
 	add(entities.table1metal(5, 120.71));
@@ -8549,7 +8763,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.bloodfloor3(241.719, 271.917));
 	add(entities.bloodfloor3(240.906, 272.042));
 	add(entities.bloodfloor3(239.688, 271.917));
-	add(entities.bloodfloor2(239.125, 272.000));
+	add(entities.bloodfloor2(239.125, 272));
 	add(entities.bloodfloor3(237.938, 271.917));
 	add(entities.bloodfloor1(234.875, 271.875));
 	add(entities.trashBychki2(321.281, 268.875));
@@ -8561,7 +8775,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.trashbottlebroken2(294.938, 30.833));
 	add(entities.sewersTrash2(198.906, 127.042));
 	add(entities.trashCan1(180.063, 117.583));
-	add(entities.trashCan7(179.594, 118.000));
+	add(entities.trashCan7(179.594, 118));
 	add(entities.trashbottle1(187.906, 153.375));
 	add(entities.barrel1yellow(269.156, 204.542));
 	add(entities.barrel1redTall(269.188, 204.542));
@@ -8602,15 +8816,12 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.spritebotDead2(238.59375, 204.5));
 	add(entities.spritebotDead1(14, 121.375));
 	add(entities.spritebotDead2(14, 121));
-	add(entities.deadPony(30.375, 33.25));
 	add(entities.deadPony2(9.844, 18.542));
 	add(entities.deadPony2(83.063, 148.125));
-	add(entities.deadPony(63.563, 255.417));
 	add(entities.deadPony2(195.531, 203.458));
 	add(entities.deadPony2(317.344, 164.542));
 	add(entities.deadPony2(272.625, 8.583));
 	add(entities.deadPony2(211.938, 16));
-	add(entities.deadPony(229.938, 23.583));
 	add(entities.skeleton1(347.688, 5.5));
 	add(entities.skeleton1Right(319.75, 144.75));
 	add(entities.skeleton2(284, 286.708));
