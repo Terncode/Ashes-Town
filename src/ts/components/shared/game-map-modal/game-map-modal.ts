@@ -24,7 +24,7 @@ const DEV = DEVELOPMENT && false;
 export class gameMapModal implements OnInit, OnDestroy {
 	@ViewChild('ref', { static: true }) ref!: ElementRef<HTMLDivElement>;
 	@ViewChild('canvas', { static: true }) canvasEl!: ElementRef<HTMLCanvasElement>;
-	private ZOOMS = [1, 2, 4, 8, 16];
+	private ZOOMS = [1, 2, 4, 6];
 	readonly iconPlus = faPlus;
 	readonly iconMinus = faMinus;
 	readonly iconClose = faTimes;
