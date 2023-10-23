@@ -1,6 +1,6 @@
 .map-box.crt([class.crt-flicker]="flicker" #ref)
-	.overlay
-		div
+	.overlay.w-100
+		.d-flex.flex-row-reverse.w-100
 			button.btn.btn-danger((click)="close.emit()")
 				fa-icon([icon]="iconClose")
 			div

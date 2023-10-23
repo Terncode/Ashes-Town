@@ -10,7 +10,7 @@ import { createCanvas } from 'canvas';
 import { attachDebugMethod, clamp,  distance,  point } from '../../../common/utils';
 import { Point } from '../../../common/interfaces';
 import { symGameMap } from '../../../common/symbols';
-import { faMinus, faPlus, faTimes } from '../../../generated/fa-icons';
+import { faMagnifyingGlassMinus, faMagnifyingGlassPlus, faTimes } from '../../../generated/fa-icons';
 import { disableImageSmoothing } from '../../../common/canvasUtils';
 //import { FixLengthArray } from '../../../common/utilClasses';
 
@@ -25,8 +25,8 @@ export class gameMapModal implements OnInit, OnDestroy {
 	@ViewChild('ref', { static: true }) ref!: ElementRef<HTMLDivElement>;
 	@ViewChild('canvas', { static: true }) canvasEl!: ElementRef<HTMLCanvasElement>;
 	private ZOOMS = [1, 2, 4, 6];
-	readonly iconPlus = faPlus;
-	readonly iconMinus = faMinus;
+	readonly iconPlus = faMagnifyingGlassPlus;
+	readonly iconMinus = faMagnifyingGlassMinus;
 	readonly iconClose = faTimes;
 	private _scale = 4;
 	readonly lang = lang;

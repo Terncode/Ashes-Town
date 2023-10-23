@@ -142,6 +142,8 @@ export {
 	faBezierCurve,
 	faBolt,
 	faMapLocation,
+	faMagnifyingGlassPlus,
+	faMagnifyingGlassMinus,
 } from '../generated/fa-icons';
 
 import {
