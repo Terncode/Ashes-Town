@@ -33,26 +33,26 @@ export default function (server: ServerConfig, settings: Settings, config: Confi
 	}));
 
 
-	if (BETA) {
-		const mapFiles = createMapFile(assetsPathMap);
-		app.get('/game/map-tile/:version/:type/:x-:y.png', DEVELOPMENT ? (_ ,__, next) => next() : limit(1024, 5 * 60), hash, (req, res) => {
-			const clientVersion = req.params.version;
-			if (clientVersion !== version) {
-				res.status(404).end();
-			}
-			const maps = mapFiles.get(req.params.type);
-			if (maps) {
-				const path = maps.get(`${req.params.x}-${req.params.y}.png`);
-				if (path) {
-					res.sendFile(path);
-				} else {
-					res.status(404).end();
-				}
+
+	const mapFiles = createMapFile(assetsPathMap);
+	app.get('/game/map-tile/:version/:type/:x-:y.png', DEVELOPMENT ? (_ ,__, next) => next() : limit(1024, 5 * 60), hash, (req, res) => {
+		const clientVersion = req.params.version;
+		if (clientVersion !== version) {
+			res.status(404).end();
+		}
+		const maps = mapFiles.get(req.params.type);
+		if (maps) {
+			const path = maps.get(`${req.params.x}-${req.params.y}.png`);
+			if (path) {
+				res.sendFile(path);
 			} else {
 				res.status(404).end();
 			}
-		});
-	}
+		} else {
+			res.status(404).end();
+		}
+	});
+
 
 	return app;
 }
