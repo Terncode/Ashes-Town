@@ -1372,9 +1372,9 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stellar1metal(30.4375, 66.75));
 	add(entities.stellar1metal(30.4375, 69.29166666666667));
 	add(entities.stellar1metal(30.4375, 71.83333333333333));
-	add(entities.fridge2clean(34.71875, 68.54166666666667));
+	add(entities.fridgeHugeCleanFront(34.71875, 69));
 
-	add(entities.fridge2clean(36.0625, 68.54166666666667));
+	add(entities.fridgeHugeCleanFront(36.0625, 69));
 	add(entities.stableWallHalfSingle(30, 64));
 	add(entities.stableWallLongNoCover(32, 64));
 	add(entities.stableWallTopMiddleBottom(32, 64));
@@ -1711,11 +1711,12 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.collider4x1(64, 79));
 	add(entities.collider105x1(68, 79));
 
+	/*
 	add(entities.stableGymTreadmillBehindLeft(74.5625, 70.75));
 	add(entities.stableGymTreadmillTopLeft(74.5625, 71.75));
 	add(entities.stableGymTreadmillFloorLeft(74.5625, 70.25));
 	add(entities.stableGymTreadmillAnimated1Left(75.34375, 70.625));
-	add(entities.stableGymTreadmillTowel(74.21875, 71.75));
+	
 
 	add(entities.stableGymTreadmillAnimated2Right(86.03125, 70.625));
 	add(entities.stableGymTreadmillBehindRight(85.21875, 70.75));
@@ -1730,8 +1731,37 @@ export function createStable2Map(world: World): ServerMap {
 
 	add(entities.stableGymTreadmillBehindRight(85.21875, 73.79166666666667));
 	add(entities.stableGymTreadmillTopRight(85.25, 74.79166666666667));
-	add(entities.stableGymTreadmillFloorRight(85.25, 73.29166666666667));
+	add(entities.stableGymTreadmillFloorRight(85.25, 73.29166666666667));*/
+	function treadmill (x: number, y: number, right: boolean, fast: boolean) {
+		if (right) {
+			add(entities.stableGymTreadmillBehind(x, y + 0.5));
+			add(entities.stableGymTreadmillTop(x, y + 1.5));
+			add(entities.stableGymTreadmillFloor(x, y));
 
+			if (fast) {
+				add(entities.stableGymTreadmillAnimated1(x + 0.78125, y + 0.375));
+			} else {
+				add(entities.stableGymTreadmillAnimated2(x + 0.78125, y + 0.375));
+			}
+		} else {
+			add(setFacingRight(entities.stableGymTreadmillBehind(x, y + 0.5)));
+			add(setFacingRight(entities.stableGymTreadmillTop(x, y + 1.5)));
+			add(setFacingRight(entities.stableGymTreadmillFloor(x, y)));
+
+			if (fast) {
+				add(setFacingRight(entities.stableGymTreadmillAnimated1(x - 0.78125, y + 0.375)));
+			} else {
+				add(setFacingRight(entities.stableGymTreadmillAnimated2(x - 0.78125, y + 0.375)));
+			}
+		}
+
+	}
+
+	add(entities.stableGymTreadmillTowel(74.21875, 71.75));
+	treadmill(74.5625, 70.25, true, true);
+	treadmill(87.4375, 70.25, false, false);
+	treadmill(74.5625, 73.375, true, false);
+	treadmill(87.4375, 73.375, false, true);
 
 	add(entities.stableWallHalf(75, 76));
 	add(entities.stableWallTopMiddleSideLeft(74, 76));
@@ -1749,7 +1779,6 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallHalf(84, 76));
 	add(entities.stableWallHalf(81, 76));
 	add(entities.stableWallHalf(78, 76));
-	add(entities.stableGymTreadmillAnimated2Right(86.03125, 73.66666666666667));
 	add(entities.stableWallTopSide(87.75, 73));
 	add(entities.stableWallTopSideShort(87.75, 74));
 	add(entities.stableWallTopCorner4(87.75, 76));

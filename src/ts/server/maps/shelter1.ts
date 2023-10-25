@@ -148,8 +148,8 @@ export function createShelter1(world: World): ServerMap {
 	add(entities.posterVictory2Tall2(12.40625, 4.125));
 	add(entities.posterVictoryTall2(19.3125, 9.125));
 
-	add(entities.fridge1(14.25, 4.5));
-	add(entities.fridge1(15.3125, 4.5));
+	add(entities.fridgeMediumCleanFront(14.25, 5));
+	add(entities.fridgeMediumCleanFront(15.3125, 5));
 	add(entities.powergenerator1(15.25, 8.375));
 
 	add(entities.toilet1(3.84375, 9.375));

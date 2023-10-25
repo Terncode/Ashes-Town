@@ -579,9 +579,9 @@ export function createCaveMap(world: World): ServerMap {
 	caveSWSection(30, 31, 2);
 
 	//bloatnests
-	add(entities.bloatnest(6.0625, 45.625));
-	add(entities.bloatnest(46.625, 7.625));
-	add(entities.bloatnest(33.125, 2.625));
+	add(entities.bloatnest(5.78125, 45.625));
+	add(entities.bloatnest(46.6875, 7.625));
+	add(entities.bloatnest(32.9375, 2.625));
 
 	//nest 1
 	addEntities(createBloatSprite([

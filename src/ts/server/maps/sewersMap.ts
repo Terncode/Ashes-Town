@@ -513,7 +513,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		add(entities.barrel1blue(53.375, 26.75));
 		add(entities.barrel1red(52.938, 26));
 		add(entities.collider2x1nofly(51.5, 25));
-		add(entities.fridge2(84.156, 80.75));
+		add(entities.fridgeHugeOldFront(84.156, 81.25));
 		add(entities.mrebox(82.688, 80.458));
 		add(entities.mreboxTall(82.781, 80.458));
 		add(entities.bloodfloor2(83.406, 80.75));

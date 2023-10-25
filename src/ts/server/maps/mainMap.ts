@@ -1772,8 +1772,8 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.stableLibraryBookPile1Tall(155.656, 50.25));
 	add(entities.mug1(156.313, 50.833));
 	add(entities.radiosetMic(162, 48.208));
-	add(entities.fridge1(160.656, 48));
-	add(entities.fridge2(189.938, 55.5));
+	add(entities.fridgeMediumOldFront(160.656, 48));
+	add(entities.fridgeHugeOldFront(189.90625, 55.5));
 	add(entities.alarmclock(181.906, 60.375));
 	add(entities.boards(174.844, 57.417));
 	add(entities.boards2B(160.156, 59.208));
@@ -2201,7 +2201,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.ammobox2(144.313, 97.292));
 	add(entities.sniperWeapon(142.313, 96.542));
 	add(entities.bedrollopen(142.375, 97.667));
-	add(setFacingRight(entities.fridge2(92.09375, 112)));
+	add(setFacingRight(entities.fridgeHugeOldFront(92.09375, 112.5)));
 	add(entities.workbench(110.281, 124));
 	add(entities.crate1B(108.625, 124.25));
 	add(entities.crate1ATall2(108.75, 124.25));
@@ -3086,7 +3086,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.cageBroken2(261.156, 174.542));
 	add(entities.cageBroken2(247.906, 178.708));
 
-	add(entities.fridge2(264.469, 173.167));
+	add(entities.fridgeHugeOldFront(264.469, 173.375));
 	add(entities.powergenerator1(266, 173.542));
 	add(entities.gascanRightLongAngle(263.938, 173.75));
 	add(entities.ovenRotated1(273.094, 175.875));
@@ -3569,7 +3569,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.drapis1Tall(16.938, 241.042));
 	add(entities.ducttapeTall1(16.5, 233.083));
 	add(entities.flowerpot1tall2(25.781, 236.042));
-	add(setFacingRight(entities.fridge1(5.469, 233.375)));
+	add(setFacingRight(entities.fridgeMediumOldFront(5.469, 233.5)));
 	add(entities.hedgehog(24.063, 244.583));
 	add(setFacingRight(entities.hedgehog(24.125, 231.75)));
 	add(entities.hedgehog(24.969, 252.042));
@@ -3663,7 +3663,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.evergrain1(bscX + 80.75, 278.417));
 	add(entities.evergrain1(bscX + 80.063, 277.875));
 	add(entities.flowerpot1(bscX + 78.281, 275.958));
-	add(entities.fridge1(bscX + 68.688, 278.333));
+	add(entities.fridgeMediumOldFront(bscX + 68.688, 278.333));
 	add(entities.hedgehog(bscX + 70.844, 276.333));
 	add(entities.lanternOn(bscX + 81.594, 284.458));
 	add(entities.movecart(bscX + 92.125, 285.584));
@@ -4006,8 +4006,8 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.tumba2(160.094, 5.708));
 	add(entities.lemonade2(159.344, 3.375));
 	add(entities.bucketwater(164.563, 3.292));
-	add(entities.fridge1(173.875, 1.583));
-	add(entities.fridge2(172.688, 1.833));
+	add(entities.fridgeMediumOldFront(173.875, 1.75));
+	add(entities.fridgeHugeOldFront(172.688, 2));
 	add(entities.powergenerator1(189.25, 1.25));
 	add(entities.cartBody(181.156, 4.875));
 	add(entities.cartBodyBack(181.156, 4.083));
@@ -9437,7 +9437,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.barricadeH1(134.063, 194.667));
 	add(entities.barricadeH1(137.906, 194.667));
 	add(entities.barricadeH1(128.656, 214.5));
-	add(entities.fridge1(324.688, 39.292));
+	add(entities.fridgeMediumOldFront(324.688, 39.292));
 	add(entities.katushka(325.156, 56.708));
 	add(entities.sofa2(309.719, 39.125));
 	add(entities.tirePile(301.781, 47.167));

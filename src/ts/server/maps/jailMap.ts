@@ -310,7 +310,7 @@ export function createJailMap(world: World): ServerMap {
 	add(entities.toolboxFull(27.34375, 19.750));
 	add(entities.trashbin2a(12.62500, 20.750));
 	add(entities.trashbin1(21.78125, 16.958));
-	add(setFacingRight(entities.fridge1(11.25000, 13.500)));
+	add(setFacingRight(entities.fridgeMediumOldFront(11.25000, 14)));
 	add(entities.table1metalstableonlyDouble(9.81250, 13.625));
 	add(entities.table1metalstableonlyDouble(10.87500, 12.250));
 	add(entities.table3metal(11.15625, 9.042));

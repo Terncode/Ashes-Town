@@ -1639,10 +1639,23 @@ export const bathOldSide = doodad(n('bathOldSide'), sprites.misc3_bath_side_old_
 	{ mixins: [mixDraw(sprites.misc3_bath_side_old_behind, 14, 18)], offset: { y: -12}},
 ]), bathColLayered);
 
-export const fridge1 = doodad(n('fridge1'), sprites.fridge_mediumold, 15, 52, 0, mixColliderRect(-18, -8, 36, 14));
-export const fridge1clean = doodad(n('fridge1clean'), sprites.fridge_mediumclean, 15, 52, 0, mixColliderRect(-18, -8, 36, 14));
-export const fridge2 = doodad(n('fridge2'), sprites.fridge_hugeold, 18, 61, 0, mixColliderRect(-21, -8, 42, 14));
-export const fridge2clean = doodad(n('fridge2clean'), sprites.fridge_hugeclean, 18, 61, 0, mixColliderRect(-21, -8, 42, 14));
+const fridgeMediumCollider = mixColliderRect(-22, -12, 44, 16);
+const fridgeHugeCollider = mixColliderRect(-25, -18, 50, 22);
+export const fridgeMediumOldFront = doodad(n('fridgeMediumOldFront'), sprites.fridge_mediumOldFront, 15, 63, 0, fridgeMediumCollider);
+export const fridgeMediumCleanFront = doodad(n('fridgeMediumCleanFront'), sprites.fridge_mediumCleanFront, 15, 63, 0, fridgeMediumCollider);
+export const fridgeHugeOldFront = doodad(n('fridgeHugeOldFront'), sprites.fridge_hugeOldFront, 18, 72, 0, fridgeHugeCollider);
+export const fridgeHugeCleanFront = doodad(n('fridgeHugeCleanFront'), sprites.fridge_hugeCleanFront, 18, 72, 0, fridgeHugeCollider);
+
+export const fridgeMediumCleanBack = doodad(n('fridgeMediumCleanBack'), sprites.fridge_mediumCleanBack, 15, 63, 0, fridgeMediumCollider);
+export const fridgeMediumOldBack = doodad(n('fridgeMediumOldBack'), sprites.fridge_mediumOldBack, 15, 63, 0, fridgeMediumCollider);
+export const fridgeHugeCleanBack = doodad(n('fridgeHugeCleanBack'), sprites.fridge_hugeCleanBack, 18, 72, 0, fridgeHugeCollider);
+export const fridgeHugeOldBack = doodad(n('fridgeHugeOldBack'), sprites.fridge_hugeOldBack, 18, 72, 0, fridgeHugeCollider);
+
+export const fridgeMediumCleanSide = doodad(n('fridgeMediumCleanSide'), sprites.fridge_mediumCleanSide, 16, 65, 0, mixColliderRect(-22, -28, 42, 32));
+export const fridgeMediumOldSide = doodad(n('fridgeMediumOldSide'), sprites.fridge_mediumOldSide, 16, 65, 0, mixColliderRect(-22, -28, 42, 32));
+export const fridgeHugeCleanSide = doodad(n('fridgeHugeCleanSide'), sprites.fridge_hugeCleanSide, 18, 74, 0, mixColliderRect(-24, -30, 42, 34));
+export const fridgeHugeOldSide = doodad(n('fridgeHugeOldSide'), sprites.fridge_hugeOldSide, 18, 74, 0, mixColliderRect(-24, -30, 42, 34));
+
 
 export const kuler = doodad(n('kuler'), sprites.kuler, 11, 53, 0, mixColliderRect(-17, -12, 34, 16), mixInteract(-10, -53, 20, 54, 1));
 
@@ -2959,14 +2972,11 @@ export const spider = registerMix(n('spider'),
 	mixFlags(EntityFlags.Critter));
 
 // bloatsprite and nest
-
-const bloatNestLight = 0x133600ff;
-const mixBloatNestLight = mixLight(bloatNestLight, -5, 20, 100, 100);
-
 export const bloatnest = registerMix(n('bloatnest'),
-	mixBloatNestLight,
 	mixDraw(sprites.bloatnest, 19, 57),
-	mixLightSprite(sprites.light_bloatnest, 0x061100ff, 15, 41));
+	mixLightSprite(sprites.light_bloatnest, 0x061100ff, 15, 41),
+	mixLight(0x133600ff, -5, 20, 100, 100), mixColliderRounded(-29, -7, 64, 22, 5)
+);
 
 export const enum bloatSpriteAnimation {
 	Flying = 0,
@@ -5957,7 +5967,7 @@ export const placeableHouseEntities: Placable[] = [
 	{ name: 'Bath (🪛)', types: [bath.type] },
 	{ name: 'Sink (🪛)', types: [sink1.type] },
 	{ name: 'Poster (🪛)', types: [posterSafeTall.type] },
-	{ name: 'Fridge (🪛)', types: [fridge1.type] },
+	{ name: 'Fridge (🪛)', types: [fridgeMediumCleanFront.type] },
 	{ name: 'Water dispenser', types: [kuler.type] },
 	{ name: 'Door (🪛)', types: [housedoor1.type] },
 	{ name: 'Nightstand (🪛)', types: [nightstand1.type] },
@@ -6150,10 +6160,10 @@ export const colorableEntities: ColorVariants[] = [
 	},
 	{
 		variants: [
-			{ randoms: [fridge1.type]},
-			{ randoms: [fridge1clean.type]},
-			{ randoms: [fridge2.type]},
-			{ randoms: [fridge2clean.type]},
+			{ randoms: [fridgeMediumCleanFront.type]},
+			{ randoms: [fridgeMediumOldFront.type]},
+			{ randoms: [fridgeHugeCleanFront.type]},
+			{ randoms: [fridgeHugeCleanBack.type]},
 		]
 	},
 	{

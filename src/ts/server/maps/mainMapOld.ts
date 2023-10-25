@@ -2052,7 +2052,6 @@ export function createMainMapOld(world: World): ServerMap {
 	add(entities.ammobox3(49.6875, 13.208));
 	add(entities.locker1metal(30.03125, 10.625));
 	add(entities.locker2metal(29.09375, 10.792));
-	add(entities.fridge1(48.4375, 5.75));
 	add(entities.bedrollopen(50.40625, 10.75));
 	add(entities.bedroll(40.1875, 17.875));
 	add(entities.bedroll(39.34375, 17.833));

@@ -373,7 +373,7 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.stableWallTopFixMedbay(26.75, 22.959));
 	// Added: 140 / 337
 	add(entities.stableWallTopFixMedbay(30, 22.959));
-	add(entities.fridge1clean(32.65625, 21.625));
+	add(entities.fridgeMediumCleanFront(32.65625, 22.125));
 	add(entities.kitchencabinet3(33.71875, 21.042));
 	add(entities.table2metal(32.1875, 24.959));
 	add(entities.stableSchoolSit(32.28125, 24.042));

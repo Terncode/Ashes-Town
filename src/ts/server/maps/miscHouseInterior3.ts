@@ -110,7 +110,7 @@ export function createHouseInterior3(world: World): ServerMap {
 	wallController.lockOuterWalls = true;
 	wallController.lockAllWalls = true;
 
-	add(entities.fridge2(13.969, 5.75));
+	add(entities.fridgeHugeOldFront(13.969, 6.25));
 	add(entities.mug1Tall1(12.375, 13.5));
 	add(entities.benchtableTableRuinedSmaller(13.15625, 12.75));
 	add(entities.benchtableTaburet (11.59375, 10.625));

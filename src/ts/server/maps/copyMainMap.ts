@@ -11,6 +11,7 @@ import {
 	pickCandy, createDogBright, createLandmine, convertToKillable, mainMinimapMap
 } from './utils/mapUtils';
 import {
+	cargoVOpen,
 	house5,
 	placeInRow, tentLong, train, trainbridge,
 } from '../mapBuildings';
@@ -1006,6 +1007,12 @@ export function createCopyMainMap(world: World): ServerMap {
 		point(21, 55),
 	]));
 
+	cargoVOpen(64, 50, 'red', 'closed', 'open', add);
+	cargoVOpen(74, 50, 'blue', 'closed', 'open', add);
+	cargoVOpen(84, 50, 'green', 'closed', 'open', add);
+	cargoVOpen(94, 50, 'yellow', 'closed', 'open', add);
+	//add(entities.colliderCargoDoorDiagLeft(47.125, 29.75));
+
 	const addDogDark = (x: number, y: number) => {
 		const entity = add(entities.dogDark(x, y));
 		setEntityName(entity, 'bark');
@@ -1549,7 +1556,18 @@ export function createCopyMainMap(world: World): ServerMap {
 		add(entities.sewerPipeCorner(110, 30));
 		add(setFacingRight(entities.sewerPipeCorner(110, 35)));
 	}
-
+	add(entities.fridgeMediumOldFront(40, 30));
+	add(entities.fridgeMediumCleanFront(42, 30));
+	add(entities.fridgeHugeOldFront(44, 30));
+	add(entities.fridgeHugeCleanFront(46, 30));
+	add(entities.fridgeMediumCleanBack(48, 30));
+	add(entities.fridgeMediumOldBack(50, 30));
+	add(entities.fridgeHugeCleanBack(52, 30));
+	add(entities.fridgeHugeOldBack(54, 30));
+	add(entities.fridgeMediumCleanSide(56, 30));
+	add(entities.fridgeMediumOldSide(58, 30));
+	add(entities.fridgeHugeCleanSide(60, 30));
+	add(entities.fridgeHugeOldSide(62, 30));
 	// follower NPC obstacles testing
 	const followerbarrels = 60;
 	add(entities.barrel1blue(85.250 - followerbarrels, 93.417));

@@ -64,7 +64,7 @@ export function createHouseInterior2(world: World): ServerMap {
 	map.controllers.push(new UpdateController(map));
 
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
-	add(entities.fridge2(7, 3.75));
+	add(entities.fridgeHugeOldFront(7, 4.25));
 	add(entities.mug1Tall1(9.4375, 4.167));
 	add(entities.mug1Tall1(9.625, 4.292));
 	add(entities.teapot1tall(9.1875, 3.375));
