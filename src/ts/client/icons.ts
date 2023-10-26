@@ -5,7 +5,6 @@ import {
 	faMobile,
 	faTablet,
 	faTv,
-	faMapLocation,
 } from '../generated/fa-icons';
 
 export {
@@ -233,5 +232,4 @@ export const uaIcons: { [key: string]: any; } = {
 	'mobile': faMobile,
 	'tablet': faTablet,
 	'smarttv': faTv,
-	'map': faMapLocation,
 };

@@ -1,17 +1,18 @@
 import { Component, OnInit, OnDestroy, ViewChild, TemplateRef } from '@angular/core';
 import { BsModalService, BsModalRef } from 'ngx-bootstrap/modal';
 import { Subscription } from 'rxjs';
+import { faPipbuck } from '../../../client/custom-icons';
 import { PonyTownGame } from '../../../client/game';
-import { faMapLocation } from '../../../generated/fa-icons';
 
 @Component({
 	selector: 'game-map',
+	styleUrls: ['game-map.scss'],
 	templateUrl: 'game-map.pug',
 })
 export class GameMap implements OnInit, OnDestroy {
 	@ViewChild('gameMapModal', { static: true }) gameMapModal!: TemplateRef<any>;
 	modalRef?: BsModalRef;
-	mapIcon = faMapLocation;
+	mapIcon = faPipbuck;
 	private subscription?: Subscription;
 
 	constructor(
