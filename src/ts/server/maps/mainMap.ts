@@ -1274,6 +1274,8 @@ export function createMainMap(world: World): ServerMap {
 	};
 
 	const copperCaps = createNPCCopperCaps(copperCapsPos.x, copperCapsPos.y, map, world);
+	add(entities.collider105x3nofly(173.8, 12.2));
+	add(entities.collider105x3nofly(172.8, 12));
 	npcs.push(copperCaps.npc);
 	add(copperCaps.npc);
 	copperCaps.entities.forEach(e => add(e));
