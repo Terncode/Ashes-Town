@@ -118,7 +118,7 @@ export const GAMESTAFF: GameStaff[] = [
 	},
 
 	{
-		name: 'Phoneyogurt',
+		name: 'PinkChalk',
 		title: 'Admin',
 		avatarIndex: 12,
 		links: []
@@ -129,11 +129,9 @@ export const GAMESTAFF: GameStaff[] = [
 export const GAMEMODERATOR: GameModerator[] = [
 	{ name: 'Axel', links: [`https://www.twitter.com/AtoliMoonTree`] },
 	{ name: 'Pony#1128' },
-	{ name: 'Multi', links: [`https://www.twitter.com/multihalocombat`] },
 	{ name: 'Shyclone' },
 	{ name: 'Starfire' },
 	{ name: 'Luna',  links: [`https://twitter.com/OrbitingDaMoon`] },
-	{ name: 'PinkChalk ' },
 ];
 
 export const GAMEOPERATOR: GameOperator[] = [
