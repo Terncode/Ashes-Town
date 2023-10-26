@@ -5455,7 +5455,7 @@ export function createMainMap(world: World): ServerMap {
 		addEntities(entities.tree4(265.5, 277.667, 0));
 		addEntities(entities.tree4(272.906, 283.167, 0));
 		addEntities(entities.tree4(285.969, 276.75, 0));
-		addEntities(entities.tree4(283.469, 267.583, 0));
+		addEntities(entities.tree4(283.21875, 267.583, 0));
 		addEntities(entities.tree4(285.031, 254.625, 0));
 		addEntities(entities.tree4(298.844, 281.708, 0));
 		addEntities(entities.tree4(309.75, 278.875, 0));
@@ -5965,7 +5965,7 @@ export function createMainMap(world: World): ServerMap {
 		addEntities(entities.pine(310.781, 277.792, 0));
 		addEntities(entities.pine(303.313, 264.792, 0));
 		addEntities(entities.pine(300.063, 277.583, 0));
-		addEntities(entities.pine(286, 266.25, 0));
+		addEntities(entities.pine(285.3125, 266.25, 0));
 		addEntities(entities.pine(279.531, 268.208, 0));
 		addEntities(entities.pine(284.313, 281.083, 0));
 		addEntities(entities.pine(268.094, 279.708, 0));
@@ -6273,7 +6273,7 @@ export function createMainMap(world: World): ServerMap {
 		addEntities(entities.pine5(259.906, 279.875, 0));
 		addEntities(entities.pine5(264.281, 283.917, 0));
 		addEntities(entities.pine5(282.281, 283.458, 0));
-		addEntities(entities.pine5(284.781, 268.625, 0));
+		addEntities(entities.pine5(284.53125, 268.625, 0));
 		addEntities(entities.pine5(303.938, 278.75, 0));
 		addEntities(entities.pine5(300.656, 282.875, 0));
 		addEntities(entities.pine5(315.125, 287.042, 0));
@@ -6772,7 +6772,7 @@ export function createMainMap(world: World): ServerMap {
 		addEntities(entities.pine4(266.969, 281, 0));
 		addEntities(entities.pine4(271, 276.875, 0));
 		addEntities(entities.pine4(280.656, 278.208, 0));
-		addEntities(entities.pine4(281.406, 268.75, 0));
+		addEntities(entities.pine4(281, 268.75, 0));
 		addEntities(entities.pine4(275.813, 268.792, 0));
 		addEntities(entities.pine4(261.5, 267.458, 0));
 		addEntities(entities.pine4(283.563, 251.083, 0));
@@ -8731,6 +8731,10 @@ export function createMainMap(world: World): ServerMap {
 
 
 	// !random
+	add(setFacingRight(entities.railroadSignBack(286, 259.5)));
+	add(entities.railroadSign(328, 285.5));
+
+
 	add(entities.tree1(87.40625, 106.667));
 	add(entities.tree1(38.65625, 101.625));
 	add(entities.tree1(27.59375, 284.917));

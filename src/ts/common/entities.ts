@@ -5848,8 +5848,10 @@ export const graffitiGrippa = doodad(n('graffitiGrippa'), sprites.graffiti_death
 
 //signs
 export const signStop = doodad(n('signStop'), sprites.signs_stopsign, 0, 55, 0, mixOrder(1));
-export const signStopStanding = doodad(n('signStopStanding'), sprites.wepmel$decorations_signStopStanding, 9, 57, 0, mixColliderRounded(-12, -4, 28, 10, 4));
+export const signStopStanding = doodad(n('signStopStanding'), sprites.wepmel$decorations_signStopStanding, 9, 57, 0, mixColliderRounded(-12, -2, 28, 10, 4));
 export const signArea = doodad(n('signArea'), sprites.signs_area, 14, 67, 0, mixColliderRect(-23, 1, 54, 3), mixOrder(1));
+export const railroadSign = doodad(n('railroadSign'), sprites.railroadSign, 9, 57, 0, mixColliderRounded(-12, -2, 28, 10, 4));
+export const railroadSignBack = doodad(n('railroadSignBack'), sprites.railroadSignBack, 9, 57, 0, mixColliderRounded(-12, -2, 28, 10, 4));
 
 export const ammobox2 = doodad(n('ammobox2'), sprites.misc2_ammobox1, 7, 16, 0,
 	mixColliderRect(-13, -6, 27, 7, true));
