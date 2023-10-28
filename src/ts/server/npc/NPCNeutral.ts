@@ -59,7 +59,7 @@ export const pinkDialogue: Dialogue[] = [
 	{ message: DefinedLocalization.define({ default : 'At least we got lucky with the barricades.', ru: 'Ну, хотя бы нам повезло с баррикадами.'}), type: MessageType.NPCThinking},
 ];
 export const brownDialogue: Dialogue[] = [
-	{ message: DefinedLocalization.define({ default : 'Keep your eyes open, there might be more of them.', ru: 'Смотрите в оба, могут нагрянуть ещё.'}), type: MessageType.NPC},
+	{ message: DefinedLocalization.define({ default : 'Keep your eyes open, there might be more of them.', ru: 'Смотрите в оба, могут ещё нагрянуть.'}), type: MessageType.NPC},
 	{ message: DefinedLocalization.define({ default : 'Keep an eye out.', ru: 'Держите ухо востро.'}), type: MessageType.NPC},
 	{ message: DefinedLocalization.define({ default : 'Stay alert.', ru: 'Будьте бдительны.'}), type: MessageType.NPC},
 	{ message: DefinedLocalization.define({ default : 'They tracked us all the way, bastards.', ru: 'Твари, они следили за нами с самого начала.'}), type: MessageType.NPC},
