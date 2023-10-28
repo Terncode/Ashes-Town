@@ -41,7 +41,7 @@ function removeSeasonalObjects(world: World, map: ServerMap) {
 let deadlyChaseNpcRef: DeadlyChaseNPCAutoSpawnable[] = [];
 function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holiday: Holiday) {
 	deadlyChaseNpcRef.forEach(e => world.aiController.remove(e));
-	//const isHalloween = holiday === Holiday.Halloween;
+	const isHalloween = holiday === Holiday.Halloween;
 	const isNewYears = holiday === Holiday.NewYears;
 	const isChristmas = holiday === Holiday.Christmas;
 
@@ -52,6 +52,13 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 
 	if (isChristmas || isNewYears) {
 		add(entities.deathGripXmas(45.40625, 99.375));
+	}
+
+	if (isHalloween) {
+		add(entities.jackoOn(54.62500, 36));
+		add(entities.jackoOn(35.62500, 56.292));
+		add(entities.jackoOn(42.96875, 86.25));
+		add(entities.jacko47(93.46875, 47.043));
 	}
 }
 
