@@ -6165,7 +6165,11 @@ export const colorableEntities: ColorVariants[] = [
 			{ randoms: [fridgeMediumCleanFront.type]},
 			{ randoms: [fridgeMediumOldFront.type]},
 			{ randoms: [fridgeHugeCleanFront.type]},
+			{ randoms: [fridgeHugeOldFront.type]},
+			{ randoms: [fridgeMediumCleanBack.type]},
+			{ randoms: [fridgeMediumOldBack.type]},
 			{ randoms: [fridgeHugeCleanBack.type]},
+			{ randoms: [fridgeHugeOldBack.type]},
 		]
 	},
 	{
