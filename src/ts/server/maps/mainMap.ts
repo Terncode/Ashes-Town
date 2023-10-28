@@ -783,7 +783,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.jacko75(14.1875, 6.125));
 		add(entities.jacko54(36.125, 21.083));
 		add(entities.jacko90(40.03125, 43));
-		add(entities.jacko27(20.75, 60.042));
 		add(entities.jacko90(78.6875, 89.208));
 		add(entities.jacko32(94.71875, 82.625));
 		add(entities.jacko75(112.0625, 118.792));
@@ -813,7 +812,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.jacko32(194.65625, 82.375));
 		add(entities.jacko27(260.5625, 127.542));
 		add(entities.jacko75(264.28125, 173.375));
-		add(entities.jackoOn(246.34375, 173.208));
 		add(entities.jacko47(138.65625, 205.042));
 		add(entities.jacko54(122.28125, 198.292));
 		add(entities.jacko90(182.40625, 204));
@@ -993,13 +991,17 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	}
 
 	if (isHalloween) {
-		add(entities.jacko27(156.1875, 49.75));
+		add(entities.jackoOn(246.34375, 173.2)); //raider graveyard
 
-		add(entities.scytheProp(173.59375, 14.84));
+		add(entities.jacko27(156.1875, 49.75)); //spawn table lantern
 
-		add(entities.scytheProp2(177.4375, 17.5));
-		add(entities.cartBody(177.5, 17.5));
-		add(entities.cartBodyBack(177.5, 16.709));
+		add(entities.scytheProp(173.59375, 14.84)); //copper caps
+
+		add(entities.scytheProp2(177.4375, 17.5)); //copper caps
+		add(entities.cartBody(177.5, 17.5)); //copper caps
+		add(entities.cartBodyBack(177.5, 16.709)); //copper caps
+
+		add(entities.jacko27(20.75, 60.042)); //cave entrance lantern
 
 		createAnimatedSkeleton(256.688, 172.87, add);
 		createAnimatedSkeleton(30.375, 33.25, add);
@@ -1008,6 +1010,8 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 		add(entities.bloodStatuelunaFountain(261.46875, 124.375));
 	} else {
+		add(entities.skull1left(246.344, 173.167));
+
 		add(entities.lanternOnTable(20.75, 60.209));
 
 		add(entities.radio1(156.25, 49.375));
@@ -3118,7 +3122,6 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.skullStick1(255.875, 170.375));
 	add(entities.skullBuried1(248.906, 174.625));
 	add(entities.skull4(272.53125, 177.8));
-	add(entities.skull1left(246.344, 173.167));
 	add(entities.table1metalDouble(263.688, 178.875));
 	add(entities.benchtableTaburetB(262.031, 178.375));
 	add(entities.bloodfloortriangle(260.094, 174.75));
