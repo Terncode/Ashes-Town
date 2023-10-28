@@ -677,7 +677,7 @@ export function drawEntity(entity: Entity, width: number, height: number, backgr
 	const center = centerPoint(bounds);
 	const buffer = drawCanvas(width, height, paletteSpriteSheet, undefined, batch => {
 		if (entity && entity.draw) {
-			entity.x = toWorldX(canvas!.width / 2 - 2 - center.x);
+			entity.x = toWorldX(canvas!.width / 2 - center.x);
 			entity.y = toWorldY(canvas!.height / 2 - center.y);
 			entity.draw(batch, { ...defaultDrawOptions, shadowColor: TRANSPARENT });
 		}
