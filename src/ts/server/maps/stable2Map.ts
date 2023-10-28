@@ -1711,18 +1711,16 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.collider4x1(64, 79));
 	add(entities.collider105x1(68, 79));
 
-	/*
+
 	add(entities.stableGymTreadmillBehindLeft(74.5625, 70.75));
 	add(entities.stableGymTreadmillTopLeft(74.5625, 71.75));
 	add(entities.stableGymTreadmillFloorLeft(74.5625, 70.25));
 	add(entities.stableGymTreadmillAnimated1Left(75.34375, 70.625));
-	
 
 	add(entities.stableGymTreadmillAnimated2Right(86.03125, 70.625));
 	add(entities.stableGymTreadmillBehindRight(85.21875, 70.75));
 	add(entities.stableGymTreadmillTopRight(85.25, 71.75));
 	add(entities.stableGymTreadmillFloorRight(85.25, 70.25));
-
 
 	add(entities.stableGymTreadmillBehindLeft(74.5625, 73.79166666666667));
 	add(entities.stableGymTreadmillTopLeft(74.5625, 74.79166666666667));
@@ -1731,7 +1729,9 @@ export function createStable2Map(world: World): ServerMap {
 
 	add(entities.stableGymTreadmillBehindRight(85.21875, 73.79166666666667));
 	add(entities.stableGymTreadmillTopRight(85.25, 74.79166666666667));
-	add(entities.stableGymTreadmillFloorRight(85.25, 73.29166666666667));*/
+	add(entities.stableGymTreadmillFloorRight(85.25, 73.29166666666667));
+	add(entities.stableGymTreadmillAnimated2Right(86.03125, 73.66666666666667));
+	/*
 	function treadmill (x: number, y: number, right: boolean, fast: boolean) {
 		if (right) {
 			add(entities.stableGymTreadmillBehind(x, y + 0.5));
@@ -1762,6 +1762,7 @@ export function createStable2Map(world: World): ServerMap {
 	treadmill(87.4375, 70.25, false, false);
 	treadmill(74.5625, 73.375, true, false);
 	treadmill(87.4375, 73.375, false, true);
+	*/
 
 	add(entities.stableWallHalf(75, 76));
 	add(entities.stableWallTopMiddleSideLeft(74, 76));
