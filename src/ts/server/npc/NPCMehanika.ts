@@ -13,6 +13,7 @@ import { DefinedLocalization } from '../../common/localization';
 
 const NPC_NAME = 'Mehanika';
 const NPC_INFO_DEFAULT = 'IBrN0c7RfRpWW15DSk6FlpQuUHG0pFqajE05SV8yNUg0PEgqLkA2S2lraGZVUk+JgV0fJzA4RVdAVHKZkUxVSkNXW15GOjJXSzfIfihWTC+bIpNQQgAB2CAQADxgAn4AAHAExGMdcMoQpbgWpSyQxZSkUADiAFTFAGOZBicAEowUFLZGCg1z0cdAhGUpuhhJOkBDEYxxROK2uQQo0bCCwxnGEALccATEYxgiADCIANACKABxACA=';
+const NPC_INFO_HALLOWEEN = 'JBjN0c7/0X0a/1ZbXv9DSk7/hZaU/0pJSv/fYiP/MjVI/zQ8SP8qLkD/Nktp/2toZv9VUk//iYFd/x8nMP84RVf/QFRy/5mRTP9VSkP/V1te/0Y6Mv9XSzf/yH4o/1ZML/+bIpNQQgAB2CAQADygAT8AABwAmIxjlwyhClnAtSliQxZSkKABwgBSYoAxzHMRQyGOhgoISqGCgtjUOOgOfCEWQYSRlAIYjGOFE4nSpAhRkuCCwte1kAFuOAExGMYIQAWQgAwAIUADhADAAEA=';
 const NPC_INFO_XMAS_NEWYEAR = 'IBrN0c7RfRpWW15DSk6FlpSTCQny8vLZ2dn///8yNUg0PEgqLkA2S2lraGZVUk+JgV0fJzA4RVdAVHKZkUxVSkNXW15GOjJXSzfIfihWTC+bIpNQQgAB2CAQADxgAn4AAHAExGMdcMoQpbgWpSyQxZSkUADiAFTFAGOZBiUMhkowUFLZGCg1z0cdAhGUpuhhJOkBDEYxxROK2uQQo0bCCwxnGEALccATEYxgiADCIANACKABxACA'; //currently same as normal outfit
 
 export const mehanikaDialogues: SpeechDialogueDesc = {
@@ -51,7 +52,7 @@ export const mechanixItemTrade: TradeDescription[] = [
 addTrades(...mechanixItemTrade);
 
 export function createNPCMehanika(x: number, y: number, map: ServerMap, world: World) {
-	const getInfo = (holiday: Holiday) => (holiday === Holiday.Christmas || holiday === Holiday.NewYears) ? NPC_INFO_XMAS_NEWYEAR : NPC_INFO_DEFAULT;
+	const getInfo = (holiday: Holiday) => (holiday === Holiday.Christmas || holiday === Holiday.NewYears) ? NPC_INFO_XMAS_NEWYEAR : holiday === Holiday.Halloween ? NPC_INFO_HALLOWEEN : NPC_INFO_DEFAULT;
 	const trader = createTrade(x, y, map);
 	trader.updateTrades(mechanixItemTrade, lMechanicTraderMessage);
 
