@@ -130,13 +130,13 @@ export const GAMEMODERATOR: GameModerator[] = [
 	{ name: 'Axel', links: [`https://www.twitter.com/AtoliMoonTree`] },
 	{ name: 'Pony#1128' },
 	{ name: 'Shyclone' },
-	{ name: 'Starfire' },
+	{ name: 'sockz' },
 	{ name: 'Luna',  links: [`https://twitter.com/OrbitingDaMoon`] },
 ];
 
 export const GAMEOPERATOR: GameOperator[] = [
-	{ name: 'ube' },
 	{ name: 'pistolparty' },
+	{ name: 'FuzzySticks',  links: [`https://twitter.com/FuzzierSticks`] },
 ];
 
 export const PASTSTAFFGROUP: PastStaffGroup[] = [
