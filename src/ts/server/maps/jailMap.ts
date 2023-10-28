@@ -219,7 +219,7 @@ export function createJailMap(world: World): ServerMap {
 	add(entities.benchMetal2(20.46875, 20.250));
 	add(entities.benchMetal2(23.46875, 20.250));
 
-	add(entities.jailSink(27.21875, 20.5));
+	add(entities.jailSink(27.4375, 20.5));
 
 	add(entities.jailDoorway(5.28125, 5.125));
 	add(entities.jailDoor(5.28125, 5.125));
@@ -338,7 +338,7 @@ export function createJailMap(world: World): ServerMap {
 	add(entities.locker1metalside(24.53125, 17.458));
 	add(entities.locker1metalside(24.46875, 18.55));
 	add(entities.stableFurnitureCabinetMetalRight(12.62500, 19.500));
-	add(setFacingRight(entities.jailSink(12.75, 13.458)));
+	add(setFacingRight(entities.jailSink(12.5625, 13.458)));
 	add(entities.toiletOldSide2(27.37500, 17.000));
 	add(entities.sinkRuinedSide2(27.59375, 15.000));
 	add(entities.stableFurnitureCabinetMetal2(26.03125, 14.000));

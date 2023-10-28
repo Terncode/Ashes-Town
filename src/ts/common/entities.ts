@@ -7296,7 +7296,7 @@ export const npcRobotRed = registerMix(n('npcRobotRed'), mixAnimation(sprites.np
 
 export const sandbags1 = doodad(n('sandbags1'), sprites.sandbags_1, 42, 25, 0, mixColliderRect(-41, -6, 88, 7));
 
-export const jailSink = doodad(n('jailSink'), sprites.jail_sink, 0, 26, 0);
+export const jailSink = doodad(n('jailSink'), sprites.jail_sink, 6, 26, 0, mixColliderRounded(-12, -2, 28, 11, 1, true));
 export const jailBed = doodad(n('jailBed'), sprites.jail_bed, 30, 10, 0, mixOrder(1));
 export const jailBedSide1	 = doodad(n('jailBedSide1'), sprites.jail_bedside1, 34, 65 - 31, 0, mixOrder(1), mixColliderRect(-36, -22, 10, 38));
 export const jailBedSide2 = doodad(n('jailBedSide2'), sprites.jail_bedside2, -30, 65 - 31, 0, mixOrder(1), mixColliderRect(27, -22, 10, 38));
