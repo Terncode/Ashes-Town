@@ -778,7 +778,6 @@ export class World {
 		client.myEntity(client.pony.id, client.characterName, client.character.info!, client.characterId, client.pony.crc || 0);
 
 		this.activeClients.pushClient(client);
-		this.serverServices.clientConnected(client);
 
 		let map = findOrCreateMapForClient(this, (client.characterState.map as MapId) || 'main', client);
 		if (!map) {
