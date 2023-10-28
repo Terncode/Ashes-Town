@@ -165,6 +165,7 @@ export function updateIslandMapSeason(world: World, map: ServerMap, season: Seas
 export function createIslandMap(world: World, instanced: boolean, template = false): ServerMap {
 	if (!template && !islandMapTemplate) {
 		islandMapTemplate = createIslandMap(worldForTemplates, false, true);
+		(islandMapTemplate as any).world = world;
 	}
 
 	const map = (instanced && islandMapTemplate) ?
