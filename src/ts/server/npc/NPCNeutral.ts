@@ -44,19 +44,19 @@ const sihayhamoDialogueSummer: Dialogue[] = [
 ];
 
 export const greenDialogue: Dialogue[] = [
-	{ message: DefinedLocalization.define({ default : 'Come on...', ru: 'Ну давай...'}), type: MessageType.Thinking },
-	{ message: DefinedLocalization.define({ default : 'Open up...', ru: 'Открывайся...'}), type: MessageType.Thinking },
-	{ message: DefinedLocalization.define({ default : 'I hope there\'s something left...', ru: 'Надеюсь, там что-то осталось...'}), type: MessageType.Thinking },
-	{ message: DefinedLocalization.define({ default : 'If only I knew how to lockpick...', ru: 'Вот бы научиться взламывать замки...'}), type: MessageType.Thinking },
-	{ message: DefinedLocalization.define({ default : 'Can\'t make it, can\'t make it, the thing\'s stuck!'}), type: MessageType.Thinking },
-	{ message: DefinedLocalization.define({ default : '[429]'}), type: MessageType.Thinking, rare: 50 },
+	{ message: DefinedLocalization.define({ default : 'Come on...', ru: 'Ну давай...'}), type: MessageType.NPCThinking },
+	{ message: DefinedLocalization.define({ default : 'Open up...', ru: 'Открывайся...'}), type: MessageType.NPCThinking },
+	{ message: DefinedLocalization.define({ default : 'I hope there\'s something left...', ru: 'Надеюсь, там что-то осталось...'}), type: MessageType.NPCThinking },
+	{ message: DefinedLocalization.define({ default : 'If only I knew how to lockpick...', ru: 'Вот бы научиться взламывать замки...'}), type: MessageType.NPCThinking },
+	{ message: DefinedLocalization.define({ default : 'Can\'t make it, can\'t make it, the thing\'s stuck!'}), type: MessageType.NPCThinking },
+	{ message: DefinedLocalization.define({ default : '[429]'}), type: MessageType.NPCThinking, rare: 50 },
 ];
 
 export const pinkDialogue: Dialogue[] = [
 	{ message: DefinedLocalization.define({ default : 'Things never turn out the way you expect them to.', ru: 'Никогда ничего не выходит так, как ты ожидаешь.'}), type: MessageType.NPC},
 	{ message: DefinedLocalization.define({ default : 'Phew.', ru: 'Фух.'}), type: MessageType.NPC},
 	{ message: DefinedLocalization.define({ default : 'Can\'t believe no one got hurt!', ru: 'Неверится, что никто не пострадал!'}), type: MessageType.NPC},
-	{ message: DefinedLocalization.define({ default : 'At least we got lucky with the barricades.', ru: 'Ну, хотя бы нам повезло с баррикадами.'}), type: MessageType.Thinking},
+	{ message: DefinedLocalization.define({ default : 'At least we got lucky with the barricades.', ru: 'Ну, хотя бы нам повезло с баррикадами.'}), type: MessageType.NPCThinking},
 ];
 export const brownDialogue: Dialogue[] = [
 	{ message: DefinedLocalization.define({ default : 'Keep your eyes open, there might be more of them.', ru: 'Смотрите в оба, могут нагрянуть ещё.'}), type: MessageType.NPC},
@@ -78,7 +78,7 @@ export const battyDialogue: Dialogue[] = [
 	{ message: DefinedLocalization.define({ default : 'Looks like a good place to set up a new base.', ru: 'Выглядит как хорошее место для новой базы.'}), type: MessageType.NPC},
 	{ message: DefinedLocalization.define({ default : 'Eerie place.', ru: 'Жуткое место.'}), type: MessageType.NPC},
 	{ message: DefinedLocalization.define({ default : 'Smells awful.', ru: 'Ну и вонь.'}), type: MessageType.NPC},
-	{ message: DefinedLocalization.define({ default : 'Hope they deserved to be left there.', ru: 'Надеюсь они заслужили то, что их там оставили.'}), type: MessageType.Thinking},
+	{ message: DefinedLocalization.define({ default : 'Hope they deserved to be left there.', ru: 'Надеюсь они заслужили то, что их там оставили.'}), type: MessageType.NPCThinking},
 ];
 
 export const brownDialogueFull: DialogueDesc = {
