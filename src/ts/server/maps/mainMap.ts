@@ -2166,6 +2166,14 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.dummy1x1(143, 11.5));
 	add(entities.dummy1x1(147, 7));
 
+	//carrots
+	add(entities.dummy4x4(343, 73.5));
+	add(entities.dummy4x4(347, 73.5));
+	add(entities.dummy4x4(343, 77.5));
+	add(entities.dummy4x4(347, 77.5));
+	add(entities.dummy1x4(351, 73.5));
+	add(entities.dummy1x4(351, 77.5));
+
 	// !river town river camp
 	woodenbridge(114, 109, add);
 	house3(90, 111.5, 'paleblue', false, true, true, add);
