@@ -2685,7 +2685,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stablePowerMainframeRed(47.9375, 91.75));
 	add(entities.stablePowerMainframeTerminal(46.5, 91.75));
 
-	add(entities.gastank3Small(65.5625, 65.917));
+	add(entities.gastank3Small(65.5625, 65.708));
 	add(entities.gascanRightLongAngle(66.0625, 65.459));
 	add(entities.gastank2Tall(69.313, 67.333));
 
