@@ -75,9 +75,9 @@ export function createSewersMap(world: World): ServerMap {
 	const mapSize = 13;
 	const map = createServerMap('sewers', MapType.Sewers, mapSize, mapSize, mainMinimapMap(88, 144), TileType.None, MapUsage.Public, world);
 	map.flags |= MapFlags.EnableMelee;
-	if (world.holiday === Holiday.Halloween) {
+	/*if (world.holiday === Holiday.Halloween) {
 		map.flags |= MapFlags.NoFly; // NOTE: Player can still fly in sewers with glitches
-	}
+	}*/
 	// initialize tiles
 	map.tilesLocked = true;
 	deserializeMap(map, mapData);
