@@ -1,3 +1,16 @@
+#### v1.25.2 10-28-2023
+- Added back view of fridges to house items
+- Fixed various issues with party
+- Fixed Mehanika missing Nightmare Night outfit
+- Fixed blurry held weapon icons
+- Fixed blurry Saloon cabinet drinks icons
+- Fixed some tree stumps missing shadows
+- Fixed NPC thoughts being logged in chat
+- Fixed moustache rendering
+- Fixed unable to place campfire on party island
+- Fixed map errors
+- Removed previous Nightmare Night changes from sewers
+
 #### v1.25.1 10-28-2023
 - Nightmare Night!
 - Added friendly NPCs to police patrol station
