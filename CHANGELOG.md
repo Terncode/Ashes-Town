@@ -1,3 +1,37 @@
+#### v1.25.1 10-28-2023
+- Nightmare Night!
+- Added friendly NPCs to police patrol station
+- Added raider enemy NPCs
+- Added police patrol station interior
+- Added more minor locations to main map
+- Added map
+- Added map hotkey
+- Added medium length sleeves
+- Added disable flashes setting
+- Melee combat mechanic changes: <br>— Added ability to hit multiple enemies at once <br>— Increased melee weapon ranges <br>— Decreased melee damage randomization
+- Enemy ghoul NPCs behaviour changes: <br>— Added 2 landmines <br>— Made island more passable <br>— Changed feral ghoul spawn trigger <br>— Slightly decreased feral ghoul speed <br>— Slightly decreased feral ghoul damage <br>— Slightly increased all ghoul respawn timers
+- Enemy NPCs behaviour changes: <br>— Disabled automatic despawn <br>— NPCs now wander around when not engaged in combat <br>— Changed attack range making NPCs use weapon ranges of weapons they're holding
+- Updated Team section
+- Updated Offline page
+- Updated campfire mechanic
+- Improved main map
+- Improved UI
+- Improved cave walls
+- Improved colliders of some objects
+- Improved sprites
+- Fixed map errors
+- Fixed some map objects not being pickable
+- Fixed face accessories 21-24 mismatched patterns
+- Fixed issues with rain
+- Fixed unpickable whiskey in Saloon
+- Fixed collectables being able to spawn inside colliders
+- Fixed moustache rendering
+- Fixed mismatched wings not closing correctly
+- Fixed pressing Shift+Tab making players unclickable in some cases
+- Fixed not being able to enter Stable while flying
+- Fixed some food items missing "consumeable" descriptions
+- Optimized game performance
+
 #### v1.25.0 09-09-2023
 - Autumn!
 - Expanded and rehauled main map: <br>— Expanded main map 4 times <br>— Rehauled main map design <br>— Expanded military base <br>— Expanded park <br>— Added police patrol station <br>— Added dock <br>— Added train bridge <br>— Added highway <br>— Added farms <br>— Added various other locations
