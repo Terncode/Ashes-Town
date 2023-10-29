@@ -435,8 +435,32 @@ if (argv.timing) {
 	//webpackArgs.push('timing');
 }
 
+let rspackScript = 'rspack-prod';
+const rspackArgs = ['--'];
+
+if (argv.debug) {
+	rspackScript = 'webpack-debug';
+}
+
+if (argv.main) {
+	rspackScript = 'webpack-main';
+}
+
+if (argv.beta) {
+	rspackArgs.push('--env beta');
+	//webpackArgs.push('beta');
+}
+
+if (argv.timing) {
+	webpackArgs.push('--env timing');
+	//webpackArgs.push('timing');
+}
+
 const webpackProd = npmScript(webpackScript, webpackArgs);
 const webpackAdmin = npmScript('webpack-admin');
+
+const rspackProd = npmScript(rspackScript, rspackArgs);
+const rspackAdmin = npmScript('rspack-admin');
 const sw = npmScript('sw');
 
 const assets = gulp.series(assetsCopy, assetsRev, copyMaps);
@@ -498,12 +522,14 @@ const spritesTask = argv.sprites ? buildSprites : empty;
 const buildSpritesTask = gulp.series(tsTools, buildSprites);
 
 const buildTask = gulp.series(clean, setProd, common, ts, webpackProd, sw, size);
+const buildTaskNew = gulp.series(clean, setProd, common, ts, rspackProd, sw, size);
 const adminTask = gulp.series(clearnAdmin, setProd, sassAdmin, ts, webpackAdmin);
 const devTask = gulp.series(clean, spritesTask, common, gulp.parallel(serverDev, watch, watchTools));
 
 export const music = musicTask;
 export const admin = adminTask;
 export const build = buildTask;
+export const buildNew = buildTaskNew;
 export const dev = devTask;
 export const sprites = buildSpritesTask;
 //export const test = watchTestsTask;
