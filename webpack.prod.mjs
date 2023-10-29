@@ -101,7 +101,11 @@ export default (args = {}) =>
 						terserOptions: {
 							sourceMap: true,
 							ecma: 5,
-							mangle: true,
+							mangle: {
+								properties: {
+									regex: /^__(?!default$)/,
+								},
+							},
 							output: { comments: false },
 						},
 					}),

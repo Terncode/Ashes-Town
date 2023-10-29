@@ -113,7 +113,7 @@ function createToyStash(x: number, y: number) {
 function removeSeasonalObjects(world: World, map: ServerMap) {
 	const remove: ServerEntity[] = [];
 
-	for (const region of map.regions) {
+	for (const region of map.__regions) {
 		for (const entity of region.entities) {
 			if (hasFlag(entity.serverFlags, ServerFlags.Seasonal)) {
 				remove.push(entity);
@@ -322,7 +322,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 						entity: client.pony, options: client.pony.options,
 						flags: UpdateFlags.Info | UpdateFlags.Name | UpdateFlags.Options | UpdateFlags.State,
 					});
-					client.myEntity(client.pony.id, client.characterName, client.character.info!, client.characterId, client.pony.crc || 0);
+					client.myEntity(client.pony.id, client.characterName, client.character.info!, client.characterId, client.pony.__crc || 0);
 					client.interactableInterface(INTERACTION_CLOSE);
 					client.character.save();
 					const msg = 'Here is my hat. Refresh the game if you want to keep it.';

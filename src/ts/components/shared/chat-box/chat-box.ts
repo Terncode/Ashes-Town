@@ -125,8 +125,8 @@ export class ChatBox implements AfterViewInit, OnDestroy {
 		let message = replaceEmojis(cleanMessage(this.message || '')).substr(0, SAY_MAX_LENGTH);
 		const handled = handleActionCommand(message, this.game);
 		const spam = this.pasted && chatType !== ChatType.Party && isSpamMessage(message, this.lastMessages);
-		const empty = !this.game.player || !message;
-		const ignoreAction = isActionCommand(message) && this.game.player && hasHeadAnimation(this.game.player);
+		const empty = !this.game.__player || !message;
+		const ignoreAction = isActionCommand(message) && this.game.__player && hasHeadAnimation(this.game.__player);
 		const whisperTo = this.game.whisperTo;
 		let entityId = whisperTo && whisperTo.id || 0;
 
@@ -205,7 +205,7 @@ export class ChatBox implements AfterViewInit, OnDestroy {
 			const isSup3 = /^\/(s3)$/i.test(this.message);
 			const isOoc = /^\/(c|ooc)$/i.test(this.message);
 
-			const supporter = this.game.model.supporter ?? -0xF;
+			const supporter = this.game.__model.supporter ?? -0xF;
 			const isSayOrInvalid = isSay
 				|| (isParty && !isInParty(this.game))
 				|| (isSup && supporter === 0)
@@ -286,9 +286,9 @@ export class ChatBox implements AfterViewInit, OnDestroy {
 				break;
 		}
 
-		if (shouldSlur && this.game.player && this.game.player.drunk && !message.startsWith('/') &&
+		if (shouldSlur && this.game.__player && this.game.__player.drunk && !message.startsWith('/') &&
 			this.game.settings.browser.talkManipulation) {
-			const drunkLevel = this.game.player.drunk;
+			const drunkLevel = this.game.__player.drunk;
 			const array = message.split('');
 			for (let i = 0; i < array.length; i++) {
 				if (random(0, MAX_DRUNK * 2 - drunkLevel) < drunkLevel) {
@@ -372,7 +372,7 @@ export class ChatBox implements AfterViewInit, OnDestroy {
 		}
 	}
 	private open() {
-		if (!this.isOpen && !this.game.player?.dead) {
+		if (!this.isOpen && !this.game.__player?.dead) {
 			this.isOpen = true;
 			this.chatBox.nativeElement.hidden = false;
 		}
@@ -447,7 +447,7 @@ export class ChatBox implements AfterViewInit, OnDestroy {
 		let typePrefix: string;
 		let changed = false;
 
-		const typeClass = chatTypeClass(this.chatType, this.game.model.supporter);
+		const typeClass = chatTypeClass(this.chatType, this.game.__model.supporter);
 
 		if (this.currentTypeClass !== typeClass) {
 			this.currentTypeClass = typeClass;
@@ -503,7 +503,7 @@ function chatTypeClass(chatType: ChatType, supporter?: number) {
 }
 
 function isValidChatType(type: ChatType, game: PonyTownGame) {
-	const supporter = game.model.supporter;
+	const supporter = game.__model.supporter;
 	const supLevel = supporter ?? -0xF;
 
 	switch (type) {
@@ -554,7 +554,7 @@ function chatTypeToTyping(type: ChatType, game: PonyTownGame): ChatType {
 		case ChatType.PartyThink:
 			return ChatType.StartTypingPartyThinking;
 		case ChatType.Supporter: {
-			switch (game.model.supporter) {
+			switch (game.__model.supporter) {
 				case 1:
 					return ChatType.StartTypingSupporter1;
 				case 2:
@@ -578,7 +578,7 @@ function chatTypeToTyping(type: ChatType, game: PonyTownGame): ChatType {
 
 function getChatTypes(game: PonyTownGame) {
 	const chatTypes = [ChatType.Say, ChatType.OutOfCharacter];
-	const supporter = game.model.supporter;
+	const supporter = game.__model.supporter;
 
 	if (isInParty(game)) {
 		chatTypes.push(ChatType.Party);

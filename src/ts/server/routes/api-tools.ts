@@ -80,7 +80,7 @@ export default function (server: ServerConfig, settings: Settings, world: World 
 					type: map.type,
 					info: {
 						season: world.season,
-						entities: flatten(map.regions.map(r => r.entities))
+						entities: flatten(map.__regions.map(r => r.entities))
 							.map(({ type, x, y, order, id }) => ({ type, x, y, order, id })),
 					},
 				};

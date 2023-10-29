@@ -22,7 +22,6 @@ import { decompressPonyString } from '../../common/compressPony';
 import { ModelSubscriber } from './modelSubscriber';
 import { hasRole } from '../../common/accountUtils';
 import * as moment from 'moment';
-import { symPonyInfo } from '../../common/symbols';
 import { formatChat, formatEventDesc } from '../../client/adminHtmlUtils';
 import { loadAndInitSpriteSheets } from '../../client/loadSprites';
 import { filter, Subject } from 'rxjs';
@@ -538,7 +537,7 @@ export class AdminModel {
 			.then(data => {
 				if (data) {
 					pony.info = data.info;
-					pony[symPonyInfo] = decompressPonyString(data.info, false);
+					pony.ponyInfo = decompressPonyString(data.info, false);
 					pony.lastUsed = data.lastUsed ? new Date(data.lastUsed) : undefined;
 					pony.creator = data.creator;
 				}

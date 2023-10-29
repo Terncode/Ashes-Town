@@ -44,7 +44,7 @@ export class WorldEditor {
     	if (BETA || hasFeatureFlag('editor')) {
     		// editor
     		game.input.onPressed(UserInput.EDITOR_UNDO, () => {
-    			if (game.mod) {
+    			if (game.__mod) {
     				game.send(server => server.editorAction({ type: 'undo' }));
     			}
     		});
@@ -88,11 +88,11 @@ export class WorldEditor {
 	}
 
 	async init() {
-    	if (this.initialized || this.game.model.mod < RoleState.Mod)
+    	if (this.initialized || this.game.__model.mod < RoleState.Mod)
     	 	return false;
     	this.initialized = true;
     	try {
-    		const data = await this.game.model.getEntities();
+    		const data = await this.game.__model.getEntities();
     		data.typeToName.forEach(({ type, name }) => this.entityTypeToName.set(type, name));
     		data.nameToTypes.forEach(({ types, name }) => this.entityNameToTypes.set(name, types));
     		this.editorInfo = data;

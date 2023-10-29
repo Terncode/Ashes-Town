@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
 import { PonyTownGame } from '../../../client/game';
 import { MAX_HEALTH, SECOND } from '../../../common/constants';
-import { symGameSelected, symGameSocket } from '../../../common/symbols';
 import { SettingsService } from '../../services/settingsService';
+
 @Component({
 	selector: 'health-bar',
 	templateUrl: 'health-bar.pug',
@@ -39,13 +39,13 @@ export class HealthBar {
 	}
 
 	get render() {
-		return !this.game.editor.active && this.game.drawHealthBars && this.game.player;
+		return !this.game.editor.active && this.game.drawHealthBars && this.game.__player;
 	}
 
 	get mainStyle() {
 		let marginTop = 0;
 		if (this.game.settings.browser.showStats) {
-			if (!(this.game[symGameSelected] && window.innerWidth < 800)) {
+			if (!(this.game.__selected && window.innerWidth < 800)) {
 				marginTop = 25;
 			}
 		}
@@ -73,10 +73,10 @@ export class HealthBar {
 		return style;
 	}
 	get currentHealth() {
-		return (this.game.player && this.game.player.healthBar && this.game.player.healthBar.health) ?? MAX_HEALTH;
+		return (this.game.__player && this.game.__player.healthBar && this.game.__player.healthBar.health) ?? MAX_HEALTH;
 	}
 	get maxHealth() {
-		return (this.game.player && this.game.player.maxHealth) ?? MAX_HEALTH;
+		return (this.game.__player && this.game.__player.maxHealth) ?? MAX_HEALTH;
 	}
 	get healthText() {
 		if (this.currentHealth === 0) {
@@ -85,7 +85,7 @@ export class HealthBar {
 		return `${this.currentHealth} / ${this.maxHealth}`;
 	}
 	get style() {
-		if (!(this.game[symGameSocket] && this.game[symGameSocket]!.isConnected)) {
+		if (!(this.game.__socket && this.game.__socket!.isConnected)) {
 			return { opacity: 0 };
 		}
 		if (this.lastUpdated + this.SHOW_TIME > Date.now()) {

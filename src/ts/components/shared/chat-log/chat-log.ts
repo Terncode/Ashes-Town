@@ -17,7 +17,6 @@ import * as moment from 'moment';
 import { isUsingTouch } from '../../../client/data';
 import { definedLocalization } from '../../../client/gameUtils';
 import * as lang from '../../../client/localization/langChatLog';
-import { symGameMap, symPalettePonyInfo } from '../../../common/symbols';
 
 interface IndexEntryUser {
 	id: number;
@@ -176,7 +175,7 @@ function isMatch(e: ChatLogMessage, id: number, name: string, crc: number | unde
 
 function addOrUpdatePony(pony: Pony, list: ChatLogMessage[]) {
 	for (const e of list) {
-		if (isMatch(e, pony.id, pony.name!, pony.crc)) {
+		if (isMatch(e, pony.id, pony.name!, pony.__crc)) {
 			e.entityId = pony.id;
 		}
 	}
@@ -562,10 +561,10 @@ export class ChatLog implements AfterViewInit, OnInit, OnDestroy, DoCheck {
 	}
 	private getCharacterColors(id: number | undefined) {
 		if (!id) return;
-		const entity = findEntityById(this.game[symGameMap], id) as Pony;
-		if (!entity || !entity[symPalettePonyInfo]) return;
+		const entity = findEntityById(this.game.__map, id) as Pony;
+		if (!entity || !entity.__palettePonyInfo) return;
 		let colors = [];
-		let { body, mane } = entity[symPalettePonyInfo]!;
+		let { body, mane } = entity.__palettePonyInfo!;
 		if (body && body.palette && body.palette.colors[1]) {
 			const rgb = colorToRGBA(body.palette.colors[1]);
 			const hsl = rgb2hsl(rgb);
@@ -607,7 +606,7 @@ export class ChatLog implements AfterViewInit, OnInit, OnDestroy, DoCheck {
 			const entry = this.createEntry(message);
 			const party = isPartyMessage(message.type);
 			const whisper = isWhisper(message.type) || isWhisperTo(message.type);
-			const isMe = this.game.playerName === message.name;
+			const isMe = this.game.__playerName === message.name;
 			const isBroadcast = !!message.isBroadcast;
 			const scrolledToEnd = open ? this.scrolledToEnd : false;
 			const tab = this.activeTab;
@@ -815,9 +814,9 @@ export class ChatLog implements AfterViewInit, OnInit, OnDestroy, DoCheck {
 			findEntityFromMessages(id, this.local);
 	};
 	private findEntityFromMessagesByName = (name: string): FakeEntity | undefined => {
-		return findEntityFromMessagesByName(name, this.game.playerId, this.whisper) ||
-			findEntityFromMessagesByName(name, this.game.playerId, this.party) ||
-			findEntityFromMessagesByName(name, this.game.playerId, this.local);
+		return findEntityFromMessagesByName(name, this.game.__playerId, this.whisper) ||
+			findEntityFromMessagesByName(name, this.game.__playerId, this.party) ||
+			findEntityFromMessagesByName(name, this.game.__playerId, this.local);
 	};
 	get isOpen() {
 		return this.game.uiState.chatlogClosed;
@@ -830,7 +829,7 @@ export class ChatLog implements AfterViewInit, OnInit, OnDestroy, DoCheck {
 function findEntityFromMessages(id: number, messages: ChatLogMessage[]): FakeEntity | undefined {
 	for (let i = messages.length - 1; i >= 0; i--) {
 		if (messages[i].entityId === id) {
-			return { fake: true, id, type: PONY_TYPE, name: messages[i].name, crc: messages[i].crc };
+			return { fake: true, id, type: PONY_TYPE, name: messages[i].name, __crc: messages[i].crc };
 		}
 	}
 
@@ -846,7 +845,7 @@ function findEntityFromMessagesByName(
 		const message = messages[i];
 
 		if (message.name && message.entityId && message.entityId !== playerId && regex.test(message.name)) {
-			return { fake: true, id: message.entityId, type: PONY_TYPE, name: message.name, crc: message.crc };
+			return { fake: true, id: message.entityId, type: PONY_TYPE, name: message.name, __crc: message.crc };
 		}
 	}
 

@@ -18,7 +18,6 @@ import * as sprites from '../../../generated/sprites';
 import { drawOutlineRect } from '../../../graphics/graphicsUtils';
 import { toScreenX, toScreenY, toWorldX, toWorldY } from '../../../common/positionUtils';
 import { clamp, point } from '../../../common/utils';
-import { symPalettePonyInfo } from '../../../common/symbols';
 import { mockPaletteManager } from '../../../common/paletteManager';
 
 const DEFAULT_STATE = defaultPonyState();
@@ -113,9 +112,9 @@ export class ToolsWeapons implements OnInit {
 
 		this.batch.start(paletteSpriteSheet, GRASS_COLOR);
 
-		if (this.ponyWeapon[symPalettePonyInfo]) {
+		if (this.ponyWeapon.__palettePonyInfo) {
 			const options: DrawPonyOptions = { ...DEFAULT_OPTIONS };
-			drawPony(this.batch, this.ponyWeapon[symPalettePonyInfo]!, state, x, y, options);
+			drawPony(this.batch, this.ponyWeapon.__palettePonyInfo!, state, x, y, options);
 		}
 
 		this.ponyWeapon.x = toWorldX(x);
@@ -126,13 +125,13 @@ export class ToolsWeapons implements OnInit {
 			this.batch.drawRect(RED, hitBox.anchor.x - 2, hitBox.anchor.y - 2, 4, 4);
 		}
 
-		if (this.ponyWeapon[symPalettePonyInfo]) {
+		if (this.ponyWeapon.__palettePonyInfo) {
 			this.batch.save();
 			const xx = (x + this.offset.x) * -1;
 			const yy = y + this.offset.y;
 			this.batch.scale(-1, 1);
 
-		 	drawPony(this.batch, this.ponyEnemy[symPalettePonyInfo]!, this.ponyEnemy.ponyState, xx, yy, this.ponyEnemy.drawingOptions);
+		 	drawPony(this.batch, this.ponyEnemy.__palettePonyInfo!, this.ponyEnemy.ponyState, xx, yy, this.ponyEnemy.drawingOptions);
 			this.batch.restore();
 		}
 	

@@ -1,6 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { PonyTownGame } from '../../../client/game';
-import { symGameMap } from '../../../common/symbols';
 import { holdWeapons } from '../../../common/weapons';
 import { hasFlag } from '../../../common/utils';
 import { MapFlags } from '../../../common/interfaces/interfaces';
@@ -39,11 +38,11 @@ export class WeaponActivator implements OnInit, OnDestroy {
 		}
 	};
 	get weapon() {
-		return this.game.player && this.game.player.hold && hasFlag(this.game[symGameMap].flags, MapFlags.EnableMelee) && holdWeapons.get(this.game.player.hold);
+		return this.game.__player && this.game.__player.hold && hasFlag(this.game.__map.flags, MapFlags.EnableMelee) && holdWeapons.get(this.game.__player.hold);
 	}
 	get type() {
-		if (this.game.player && !this.game.player.dead && this.weapon) {
-			return this.game.player.hold;
+		if (this.game.__player && !this.game.__player.dead && this.weapon) {
+			return this.game.__player.hold;
 		}
 		return undefined;
 	}

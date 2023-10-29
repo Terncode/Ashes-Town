@@ -90,7 +90,7 @@ export function createServerMap(
 	const serverMap: ServerMap = {
 		world,
 		minimap,
-		id, usage, type, flags: MapFlags.None, width, height, state, regions, regionsX, regionsY, defaultTile, spawnArea,
+		id, usage, type, flags: MapFlags.None, width, height, state, __regions: regions, regionsX, regionsY, defaultTile, spawnArea,
 		lockedTiles, spawns: new Map(), instance: undefined, lastUsed: Date.now(), controllers: [],
 		dontUpdateTilesAndColliders: false, tilesLocked: false,
 		editingLocked: false, clientCount: 0, editableWallLimits: 0,
@@ -116,7 +116,7 @@ export function serverMapInstanceFromTemplate(map: ServerMap): ServerMap {
 	return {
 		minimap,
 		id, usage, type, flags, width, height, state: { ...state }, world,
-		regions: map.regions.map(cloneServerRegion),
+		__regions: map.__regions.map(cloneServerRegion),
 		regionsX, regionsY, defaultTile, spawnArea,
 		lockedTiles, spawns: new Map(), instance: undefined, lastUsed: Date.now(), controllers: [],
 		dontUpdateTilesAndColliders: true, tilesLocked: map.tilesLocked,
@@ -126,9 +126,9 @@ export function serverMapInstanceFromTemplate(map: ServerMap): ServerMap {
 }
 
 export function copyMapTiles(target: ServerMap, source: ServerMap) {
-	for (let i = 0; i < target.regions.length; i++) {
-		const srcRegion = source.regions[i];
-		const tgtRegion = target.regions[i];
+	for (let i = 0; i < target.__regions.length; i++) {
+		const srcRegion = source.__regions[i];
+		const tgtRegion = target.__regions[i];
 		tgtRegion.tiles.set(srcRegion.tiles);
 		tgtRegion.tileIndices.set(srcRegion.tileIndices);
 		tgtRegion.encodedTiles = srcRegion.encodedTiles;
@@ -150,8 +150,8 @@ export function getMapInfo(map: ServerMap): MapInfo {
 }
 
 export function getSizeOfMap(map: ServerMap) {
-	const memory = map.regions.reduce((sum, r) => sum + getSizeOfRegion(r), 0);
-	const entities = map.regions.reduce((sum, r) => sum + r.entities.length, 0);
+	const memory = map.__regions.reduce((sum, r) => sum + getSizeOfRegion(r), 0);
+	const entities = map.__regions.reduce((sum, r) => sum + r.entities.length, 0);
 	return { memory, entities };
 }
 
@@ -166,7 +166,7 @@ export function setTile(map: ServerMap, x: number, y: number, type: TileType) {
 }
 
 export function snapshotTiles(map: ServerMap) {
-	for (const region of map.regions) {
+	for (const region of map.__regions) {
 		snapshotRegionTiles(region);
 	}
 }
@@ -245,7 +245,7 @@ export function saveMap(map: ServerMap, saveOptions: MapSaveOptions): MapData {
 	if (saveOptions.saveEntities) {
 		data.entities = [];
 
-		for (const region of map.regions) {
+		for (const region of map.__regions) {
 			for (const entity of region.entities) {
 				if (!hasFlag(entity.serverFlags, ServerFlags.DoNotSave) && !hasFlag(entity.flags, EntityFlags.Debug)) {
 					if (saveOptions.saveOnlyEditableEntities && !hasFlag(entity.state, EntityState.Editable))
@@ -303,7 +303,7 @@ export async function saveMapToFileBinaryAlt(map: ServerMap, fileName: string) {
 export async function saveEntitiesToFile(map: ServerMap, fileName: string) {
 	const lines: string[] = [];
 
-	for (const region of map.regions) {
+	for (const region of map.__regions) {
 		for (const entity of region.entities) {
 			lines.push(`${getEntityTypeName(entity.type)} ${entity.x} ${entity.y}`);
 		}
@@ -323,7 +323,7 @@ export function loadMap(world: World, map: ServerMap, data: MapData, loadOptions
 	if (loadOptions.loadEntitiesAsEditable) {
 		const entitiesToRemove: ServerEntity[] = [];
 
-		for (const region of map.regions) {
+		for (const region of map.__regions) {
 			for (const entity of region.entities) {
 				if (!isPony(entity) && hasFlag(entity.state, EntityState.Editable)) {
 					entitiesToRemove.push(entity);
@@ -470,7 +470,7 @@ export function findClosestEntity(
 export function findEntities(map: ServerMap, predicate: (entity: ServerEntity) => boolean): ServerEntity[] {
 	const entities: ServerEntity[] = [];
 
-	for (const region of map.regions) {
+	for (const region of map.__regions) {
 		for (const entity of region.entities) {
 			if (predicate(entity)) {
 				entities.push(entity);
@@ -513,7 +513,7 @@ export function findEntitiesInBounds(map: ServerMap, bounds: Rect) {
 export function updateMapState(map: ServerMap, update: Partial<MapState>) {
 	Object.assign(map.state, update);
 
-	for (const region of map.regions) {
+	for (const region of map.__regions) {
 		for (const client of region.subClients) {
 			client.mapUpdate(map.state);
 		}
@@ -521,7 +521,7 @@ export function updateMapState(map: ServerMap, update: Partial<MapState>) {
 }
 
 export function hasAnyClients(map: ServerMap) {
-	for (const region of map.regions) {
+	for (const region of map.__regions) {
 		if (region.subClients.length > 0) {
 			return true;
 		}
@@ -781,10 +781,10 @@ export function encodeEntities(entities: ServerEntity[], strings: Map<string, nu
 
 export function clearMapEntities(world: World, map: ServerMap, filter: EntityFilterFn = () => true) {
 	const entitiesToRemove: ServerEntity[] = [];
-	for (let i = 0; i < map.regions.length; i++) {
-		for (let j = 0; j < map.regions[i].entities.length; j++) {
-			if (filter(map.regions[i].entities[j])) {
-				entitiesToRemove.push(map.regions[i].entities[j]);
+	for (let i = 0; i < map.__regions.length; i++) {
+		for (let j = 0; j < map.__regions[i].entities.length; j++) {
+			if (filter(map.__regions[i].entities[j])) {
+				entitiesToRemove.push(map.__regions[i].entities[j]);
 			}
 		}
 	}
@@ -859,7 +859,7 @@ export function decodeEntities(buffer: Uint8Array, version: number) {
 
 export function serializeMapEverything(map: ServerMap, accountId: string, filter: EntityFilterFn = (entity) => !entity.client) {
 	const entities: ServerEntity[] = [];
-	for (const region of map.regions) {
+	for (const region of map.__regions) {
 		for (const entity of region.entities) {
 			if (filter(entity)) {
 				entities.push(entity);
@@ -1016,7 +1016,7 @@ export async function saveMapEditorCache(world: World, map: ServerMap, accountId
 	for (const [, entities] of mapEntities) {
 		for (const added of entities) {
 			for (const entity of added.entities) {
-				const worldMap = world.maps.find(m => m.regions.some(r => includes(r.entities, entity)));
+				const worldMap = world.maps.find(m => m.__regions.some(r => includes(r.entities, entity)));
 				if (worldMap === map) {
 					allEntities.push(entity);
 				}

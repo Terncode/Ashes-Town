@@ -108,14 +108,14 @@ export class PlayerTradeModal implements OnInit, OnDestroy {
 		}));
 		this.subscriptions.push(this.game.onInventoryUpdate.subscribe(() => {
 			const pointerLen = this.pointers.length;
-			for (let i = 0; i < this.game.inventory.items.length; i++) {
-				if (!this.game.inventory.items[i]) {
+			for (let i = 0; i < this.game.__inventory.items.length; i++) {
+				if (!this.game.__inventory.items[i]) {
 					this.invalidatePointersAtIndex(i);
 				} else {
 					if (!this.inventoryCopy.items[i]) {
 						this.invalidatePointersAtIndex(i);
 					} else {
-						const inRef = this.game.inventory.items[i]!;
+						const inRef = this.game.__inventory.items[i]!;
 						const inCop = this.inventoryCopy.items[i]!;
 						if (!(inRef.id === inCop.id && inRef.quantity === inCop.quantity && inRef.damage === inCop.damage)) {
 							this.invalidatePointersAtIndex(i);
@@ -124,8 +124,8 @@ export class PlayerTradeModal implements OnInit, OnDestroy {
 				}
 			}
 
-			this.phantomInventory = cloneInventory(this.game.inventory);
-			this.inventoryCopy = cloneInventory(this.game.inventory);
+			this.phantomInventory = cloneInventory(this.game.__inventory);
+			this.inventoryCopy = cloneInventory(this.game.__inventory);
 
 			const items: (InventoryItem | null)[] = this.tradeData.sender.items = times(TRADE_SLOTS, () => null);
 			const inv = this.sendQueue.ref.find(e => e.type === 'inventory');
@@ -152,8 +152,8 @@ export class PlayerTradeModal implements OnInit, OnDestroy {
 
 		this.game.onToggleBars.next({relative: false, number: 1});
 		document.body.classList.add('user-trade-modal-opened');
-		this.phantomInventory = cloneInventory(this.game.inventory);
-		this.inventoryCopy = cloneInventory(this.game.inventory);
+		this.phantomInventory = cloneInventory(this.game.__inventory);
+		this.inventoryCopy = cloneInventory(this.game.__inventory);
 		// not using timeout here causes some event ordering issues on mobile devices, and the modal stucks being open
 		// in case it still happens on some devices (unlikely), would make sense to increse the delay
 		setTimeout(() => this.notify.emit(), 250);
@@ -169,8 +169,8 @@ export class PlayerTradeModal implements OnInit, OnDestroy {
 		this.changes.forEach(value => clearTimeout(value));
 	}
 	private parsePointers(pointers: ItemPointerSlot[]) {
-		this.phantomInventory = cloneInventory(this.game.inventory);
-		this.inventoryCopy = cloneInventory(this.game.inventory);
+		this.phantomInventory = cloneInventory(this.game.__inventory);
+		this.inventoryCopy = cloneInventory(this.game.__inventory);
 		this.pointers = [];
 
 		const inv = this.phantomInventory;
@@ -234,7 +234,7 @@ export class PlayerTradeModal implements OnInit, OnDestroy {
 	}
 
 	get money() {
-		return this.game.money;
+		return this.game.__money;
 	}
 	getLang(index: number) {
 		return definedLocalization.get(index);

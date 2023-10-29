@@ -186,7 +186,7 @@ export class World {
 				}
 			});
 			Object.assign(map.state, { weather });
-			map.regions.forEach(region => {
+			map.__regions.forEach(region => {
 				region.subClients.forEach(client => {
 					client.mapUpdate(map.state);
 				});
@@ -315,7 +315,7 @@ export class World {
 		});
 	}
 	removeEntityFromSomeMap(entity: ServerEntity) {
-		const map = this.maps.find(m => m.regions.some(r => includes(r.entities, entity)));
+		const map = this.maps.find(m => m.__regions.some(r => includes(r.entities, entity)));
 
 		if (map) {
 			this.removeEntity(entity, map);
@@ -424,7 +424,7 @@ export class World {
 		timingStart('update tiles and colliders');
 		for (const map of this.maps) {
 			if (!map.dontUpdateTilesAndColliders) {
-				for (const region of map.regions) {
+				for (const region of map.__regions) {
 					if (region.tilesDirty) {
 						updateTileIndices(region, map);
 					}
@@ -442,7 +442,7 @@ export class World {
 		timingStart('update positions');
 		for (const map of this.maps) {
 			++mapsCount;
-			for (const region of map.regions) {
+			for (const region of map.__regions) {
 				++regionsCount;
 
 				// TODO: update only moving entities, separate list of movingEntities
@@ -549,7 +549,7 @@ export class World {
 
 		timingStart(`commitRegionUpdates`); // [${totalUpdates} / ${reusedUpdates}]`);
 		for (const map of this.maps) {
-			commitRegionUpdates(map.regions);
+			commitRegionUpdates(map.__regions);
 		}
 		timingEnd();
 
@@ -622,7 +622,7 @@ export class World {
 
 		timingStart('sparseRegionUpdate');
 		for (const map of this.maps) {
-			for (const region of map.regions) {
+			for (const region of map.__regions) {
 				sparseRegionUpdate(map, region, this.options);
 			}
 		}
@@ -676,7 +676,7 @@ export class World {
 				// 		resetRegionUpdates(region);
 				// 	}
 				// } else {
-				for (const region of map.regions) {
+				for (const region of map.__regions) {
 					for (const entity of region.entities) {
 						this.entityById.delete(entity.id);
 					}
@@ -711,7 +711,7 @@ export class World {
 		let totalUpdates = 0, reusedUpdates = 0;
 
 		for (const map of this.maps) {
-			for (const region of map.regions) {
+			for (const region of map.__regions) {
 				totalUpdates += region.entityUpdates.length;
 				reusedUpdates += region.reusedUpdates;
 			}
@@ -785,7 +785,7 @@ export class World {
 			client.pony.id = this.getNewEntityId();
 		}
 
-		client.myEntity(client.pony.id, client.characterName, client.character.info!, client.characterId, client.pony.crc || 0);
+		client.myEntity(client.pony.id, client.characterName, client.character.info!, client.characterId, client.pony.__crc || 0);
 
 		this.activeClients.pushClient(client);
 
@@ -894,7 +894,7 @@ export class World {
 		// TEMP: duplicate pony bug
 		// Should be fixed?
 		if (client.map.instance) {
-			for (const region of client.map.regions) {
+			for (const region of client.map.__regions) {
 				for (const entity of region.entities) {
 					if (entity.client !== undefined && entity !== client.pony && entity.client.accountId === client.accountId) {
 						const sameClients = this.activeClients.clients.filter(c => c.accountId === client.accountId).length;
@@ -917,7 +917,7 @@ export class World {
 	}
 	private removeEntityFromAnyMap(entity: ServerEntity) {
 		for (const map of this.maps) {
-			for (const region of map.regions) {
+			for (const region of map.__regions) {
 				const index = region.entities.indexOf(entity);
 
 				if (index !== - 1) {

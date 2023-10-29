@@ -13,7 +13,6 @@ import { ErrorReporter } from './errorReporter';
 import { meetsRequirement } from '../../common/accountUtils';
 import { isLanguage, isFocused, sortServersForRussian, sortServersForSpanish } from '../../client/clientUtils';
 import { StorageService } from './storageService';
-import { symGameSelected, symGameServiceSelected, symModelFriends } from '../../common/symbols';
 import { Subject } from 'rxjs';
 
 export interface ClientSocketService extends SocketService<ClientActions, IServerActions> { }
@@ -78,11 +77,11 @@ export class GameService {
 			}
 		});
 	}
-	get [symGameServiceSelected]() {
-		return this.game[symGameSelected];
+	get __selected() {
+		return this.game.__selected;
 	}
 	get account() {
-		return this.model.account;
+		return this.model.__account;
 	}
 	get canPlay(): boolean {
 		return !!this.model.pony &&
@@ -240,8 +239,8 @@ export class GameService {
 			}, 7000);
 		}
 
-		if (this.model[symModelFriends]) {
-			for (const friend of this.model[symModelFriends]!) {
+		if (this.model.__friends) {
+			for (const friend of this.model.__friends!) {
 				friend.online = false;
 				friend.entityId = 0;
 			}

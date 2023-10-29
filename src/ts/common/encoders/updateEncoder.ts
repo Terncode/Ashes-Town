@@ -62,7 +62,7 @@ export function writeOneUpdate(
 	}
 
 	if ((flags & UpdateFlags.Info) !== 0) {
-		writeUint16(writer, entity.crc!);
+		writeUint16(writer, entity.__crc!);
 		writeUint8Array(writer, entity.encryptedInfoSafe!);
 	}
 

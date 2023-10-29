@@ -11,7 +11,6 @@ import { toScreenX, toScreenY, toWorldX } from '../../common/positionUtils';
 import { includes } from '../../common/utils';
 import { BLACK } from '../../common/colors';
 import { withAlphaFloat } from '../../common/color';
-import { symGameMap } from '../../common/symbols';
 import { getRegionsAroundRegion } from '../../common/region';
 import { getAnyBounds } from '../../common/bounds';
 import { Weather } from '../../common/interfaces/commonInterfaces';
@@ -115,7 +114,7 @@ export class RainHandler implements WeatherHandler {
 		this.rainTransition = 100;
 	}
 	addNewRegion(region: Region) {
-		const regions = getRegionsAroundRegion(region, this.game[symGameMap]);
+		const regions = getRegionsAroundRegion(region, this.game.__map);
 		for (let i = 0; i < regions.length; i++) {
 			if (regions[i]) {
 				this.raindropSpawnable.delete(regions[i]!);
@@ -144,7 +143,7 @@ export class RainHandler implements WeatherHandler {
 			size = this.dropsPerRegions;
 		}
 		setPaletteManager(this.game.paletteManager);
-		const regions = sampleSize(this.game[symGameMap].regions.filter(r => r) as Region[], size);
+		const regions = sampleSize(this.game.__map.__regions.filter(r => r) as Region[], size);
 		for (let i = 0; i < regions.length; i++) {
 			const region = regions[i];
 			if (!region)
@@ -159,7 +158,7 @@ export class RainHandler implements WeatherHandler {
 					const entity = raindrop(x, y) ;
 					droplets.push({entity, lifetime: 0});
 					this.raindropSprites.set(region, droplets);
-					addEntity(this.game[symGameMap], entity);
+					addEntity(this.game.__map, entity);
 				}
 			}
 
@@ -172,33 +171,33 @@ export class RainHandler implements WeatherHandler {
 				if (drop.lifetime > this.RAINDROP_FRAMERATE) {
 					const indexOf = drops.indexOf(drop);
 					const entityToRemove = drops.splice(indexOf, 1);
-					removeEntity(this.game[symGameMap], entityToRemove[0].entity);
+					removeEntity(this.game.__map, entityToRemove[0].entity);
 				}
 			});
 		});
 	}
 	private removeRaindropSprites() {
 		this.raindropSpawnable.clear();
-		forEachRegion(this.game[symGameMap], region => {
+		forEachRegion(this.game.__map, region => {
 			const droplets = this.raindropSprites.get(region) || [];
 			if (droplets.length) {
 				const drop = droplets.shift()!;
-				removeEntity(this.game[symGameMap], drop.entity);
+				removeEntity(this.game.__map, drop.entity);
 				if (!droplets.length) this.raindropSprites.delete(region);
 			}
 		});
 	}
 	private removeRain() {
-		const effects = this.game[symGameMap].entities.filter(e => e.id === 0 && e.type === rain.type);
+		const effects = this.game.__map.entities.filter(e => e.id === 0 && e.type === rain.type);
 		for (const entity of effects) {
-			removeEntityDirectly(this.game[symGameMap], entity);
+			removeEntityDirectly(this.game.__map, entity);
 		}
 		this.rainSprites.clear();
 	}
 	private removeRaindrops() {
-		const effects = this.game[symGameMap].entities.filter(e => e.id === 0 && e.type === raindrop.type );
+		const effects = this.game.__map.entities.filter(e => e.id === 0 && e.type === raindrop.type );
 		for (const entity of effects) {
-			removeEntityDirectly(this.game[symGameMap], entity);
+			removeEntityDirectly(this.game.__map, entity);
 		}
 		this.raindropSprites.clear();
 	}
@@ -220,12 +219,12 @@ export class RainHandler implements WeatherHandler {
 		this.raindropSpawnable.clear();
 	}
 	private addRainEffects() {
-		forEachRegion(this.game[symGameMap], region => {
-			this.addRainEffectToRegion(this.game[symGameMap], region);
+		forEachRegion(this.game.__map, region => {
+			this.addRainEffectToRegion(this.game.__map, region);
 		});
 	}
 	private get mapWeather() {
-		return this.game[symGameMap].state.weather;
+		return this.game.__map.state.weather;
 	}
 	private get dropsPerRegions() {
 		switch (this.weatherDetails) {
@@ -254,7 +253,7 @@ export class RainHandler implements WeatherHandler {
 		let array = this.raindropSpawnable.get(region);
 		if (regenerate || !array) {
 			array = new Uint8Array(REGION_SIZE * REGION_SIZE * tileWidth * tileHeight);
-			const entities = this.game[symGameMap].entities.filter(e => includes(doNotSpawnRainDropletsOn, e.type));
+			const entities = this.game.__map.entities.filter(e => includes(doNotSpawnRainDropletsOn, e.type));
 			array.fill(1);
 			if (entities.length) {
 				const baseX = region.x * REGION_SIZE;

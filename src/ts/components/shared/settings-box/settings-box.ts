@@ -70,7 +70,7 @@ export class SettingsBox implements OnInit, OnDestroy {
 		return this.gameService.server && this.gameService.server.name || '';
 	}
 	get settings() {
-		return this.model.account && this.model.account.settings || {};
+		return this.model.__account && this.model.__account.settings || {};
 	}
 	get musicTrack() {
 		return this.game.audio.musicPlayer.trackName;

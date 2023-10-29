@@ -140,18 +140,18 @@ export function createRegionAround(serverMap: ServerMap, region?: ServerRegion) 
 	if (!region) {
 		return [];
 	}
-	const index = serverMap.regions.indexOf(region);
-	const topLeft =      serverMap.regions[index - serverMap.regionsX - 1];
-	const top =          serverMap.regions[index - serverMap.regionsX];
-	const topRight =     serverMap.regions[index - serverMap.regionsX + 1];
+	const index = serverMap.__regions.indexOf(region);
+	const topLeft =      serverMap.__regions[index - serverMap.regionsX - 1];
+	const top =          serverMap.__regions[index - serverMap.regionsX];
+	const topRight =     serverMap.__regions[index - serverMap.regionsX + 1];
 
-	const left =         serverMap.regions[index - 1];
-	const middle =       serverMap.regions[index];
-	const right =        serverMap.regions[index + 1];
+	const left =         serverMap.__regions[index - 1];
+	const middle =       serverMap.__regions[index];
+	const right =        serverMap.__regions[index + 1];
 
-	const bottomLeft =   serverMap.regions[index + serverMap.regionsX - 1];
-	const bottomMiddle = serverMap.regions[index + serverMap.regionsX  ];
-	const bottomRight =  serverMap.regions[index + serverMap.regionsX + 1];
+	const bottomLeft =   serverMap.__regions[index + serverMap.regionsX - 1];
+	const bottomMiddle = serverMap.__regions[index + serverMap.regionsX  ];
+	const bottomRight =  serverMap.__regions[index + serverMap.regionsX + 1];
 
 	return [topLeft, top, topRight, left, middle, right, bottomLeft, bottomMiddle, bottomRight].filter(e => e);
 }

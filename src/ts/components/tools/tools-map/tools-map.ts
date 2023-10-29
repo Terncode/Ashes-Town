@@ -161,7 +161,7 @@ function drawTheMap(canvas: HTMLCanvasElement, map: WorldMap, info: ToolsMapOthe
 			shadowColor: getShadowColor(lightData, HOUR_LENGTH * 12),
 			season: info.season
 		};
-		drawOptions.debug.tileGrid = grid;
+		drawOptions.__debug.tileGrid = grid;
 
 		const ignoreTypes = [
 			cloud, pony, apple, apple2, appleGreen, appleGreen2, orange, orange2, candy, gift1, gift2, sewersVoidDev
@@ -172,19 +172,19 @@ function drawTheMap(canvas: HTMLCanvasElement, map: WorldMap, info: ToolsMapOthe
 			return !hasFlag(e.flags, EntityFlags.Debug) && !isCritter(e) && !includes(ignoreTypes, e.type);
 		};
 
-		map.entitiesDrawable = info.entities
+		map.__entitiesDrawable = info.entities
 			.map(({ type, id, x, y }) => createAnEntity(type, id, x, y, {}, mockPaletteManager, { season: info.season, holiday: 0 }))
 			.filter(shouldDraw);
 
-		const children = map.entitiesDrawable.filter(e => e.children);
-		children.forEach(parent => parent.children!.forEach(child => map.entitiesDrawable.push(child)))
+		const children = map.__entitiesDrawable.filter(e => e.children);
+		children.forEach(parent => parent.children!.forEach(child => map.__entitiesDrawable.push(child)))
 		
 		// Time offset for entities
 		// shiftTime.set(DESIRED_ENTITY.type, TIME_SHIFT);
 		const shiftTime = new Map<number, number>();
 		shiftTime.set(stableDoor.type, 1); // We want closed doors
 
-		for (const entity of map.entitiesDrawable) {
+		for (const entity of map.__entitiesDrawable) {
 			if (entity.update) {
 				const time = shiftTime.get(entity.type);
 				if (time) {

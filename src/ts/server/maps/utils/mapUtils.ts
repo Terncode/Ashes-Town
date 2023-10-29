@@ -68,7 +68,7 @@ export function addSpawnPointIndicators(world: World, map: ServerMap) {
 }
 
 export function generateTileIndicesAndCollidersAndWaterMap(map: ServerMap) {
-	for (const region of map.regions) {
+	for (const region of map.__regions) {
 		getRegionTiles(region); // initialize encodedTiles
 
 		if (region.tilesDirty) {
@@ -76,7 +76,7 @@ export function generateTileIndicesAndCollidersAndWaterMap(map: ServerMap) {
 		}
 	}
 
-	for (const region of map.regions) {
+	for (const region of map.__regions) {
 		if (region.colliderDirty) {
 			generateRegionCollider(region, map);
 		}
@@ -163,7 +163,7 @@ export function createDirectionSign(x: number, y: number, config: SignConfig) {
 }
 
 function findEntityByType(map: ServerMap, type: number) {
-	for (const region of map.regions) {
+	for (const region of map.__regions) {
 		for (const entity of region.entities) {
 			if (entity.type === type) {
 				return entity;
@@ -687,7 +687,7 @@ export function createDogBright(waypoints: Point[]) {
 export function removeSeasonalObjects(world: World, map: ServerMap) {
 	const remove: ServerEntity[] = [];
 
-	for (const region of map.regions) {
+	for (const region of map.__regions) {
 		for (const entity of region.entities) {
 			if (hasFlag(entity.serverFlags, ServerFlags.Seasonal)) {
 				remove.push(entity);

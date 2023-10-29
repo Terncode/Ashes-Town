@@ -76,7 +76,7 @@ export class Account implements OnInit, OnDestroy {
 		return this.model.mergedAccount;
 	}
 	get account() {
-		return this.model.account;
+		return this.model.__account;
 	}
 	get supporter() {
 		return this.model.supporter;

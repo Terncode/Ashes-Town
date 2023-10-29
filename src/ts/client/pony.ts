@@ -47,7 +47,6 @@ import * as sprites from '../generated/sprites';
 import { withAlpha } from '../common/color';
 import { getTile, isSewerTile, isSwampTile } from '../common/tileUtils';
 import { updateGunHold } from './gunsLogic';
-import { symGameMap, symPalettePonyInfo } from '../common/symbols';
 import { random } from '../lodash';
 import { holdWeapons, isMeleeWeapon } from '../common/weapons';
 import { MapType } from '../common/interfaces/commonInterfaces';
@@ -97,10 +96,10 @@ export function createPony(
 		name: undefined,
 		tag: undefined,
 		site: undefined,
-		modInfo: undefined,
+		_modInfo: undefined,
 		hold: 0,
 		attackAnimation: 0,
-		[symPalettePonyInfo]: undefined,
+		__palettePonyInfo: undefined,
 		headAnimation: undefined,
 		batch: undefined,
 		discardBatch: false,
@@ -165,7 +164,7 @@ export function releasePony(pony: Pony) {
 }
 
 export function canPonyFly<T>(pony: Pony, map: IMap<T>) {
-	return !!pony[symPalettePonyInfo] && canPonyFly2(pony[symPalettePonyInfo]!) && canFly2(pony, map) && !isPonyDrunk(pony);
+	return !!pony.__palettePonyInfo && canPonyFly2(pony.__palettePonyInfo!) && canFly2(pony, map) && !isPonyDrunk(pony);
 }
 
 export function canPonyLie<T>(pony: Pony, map: IMap<T>) {
@@ -189,7 +188,7 @@ export function updatePonyInfo<I>(pony: Pony, info: string | Uint8Array, map: IM
 	pony.ponyState.wingFrameOverride = 0;
 	pony.ponyState.wingFrameRightOverride = 0;
 
-	if (pony[symPalettePonyInfo] !== undefined) {
+	if (pony.__palettePonyInfo !== undefined) {
 		releasePalettePonyInfo(pony);
 		ensurePonyInfoDecoded(pony);
 		pony.discardBatch = true;
@@ -205,16 +204,16 @@ export function updatePonyInfo<I>(pony: Pony, info: string | Uint8Array, map: IM
 }
 
 export function isPonyBug(pony: Pony) {
-	if (pony.info === undefined || pony[symPalettePonyInfo] === undefined) {
+	if (pony.info === undefined || pony.__palettePonyInfo === undefined) {
 		return false;
 	}
-	const wingType = pony[symPalettePonyInfo]!.wings && pony[symPalettePonyInfo]!.wings!.type || 0;
+	const wingType = pony.__palettePonyInfo!.wings && pony.__palettePonyInfo!.wings!.type || 0;
 	return wingType === 4;
 }
 
 export function ensurePonyInfoDecoded(pony: Pony) {
-	if (pony.info && (pony[symPalettePonyInfo] === undefined)) {
-		const palettePonyInfo = pony[symPalettePonyInfo] = decodePonyInfo(pony.info, pony.paletteManager);
+	if (pony.info && (pony.__palettePonyInfo === undefined)) {
+		const palettePonyInfo = pony.__palettePonyInfo = decodePonyInfo(pony.info, pony.paletteManager);
 		pony.info = null; // we don't need this after we decode info
 		const wingType = palettePonyInfo.wings && palettePonyInfo.wings.type || 0;
 		pony.animator.variant = wingType === 4 ? 'bug' : '';
@@ -223,7 +222,7 @@ export function ensurePonyInfoDecoded(pony: Pony) {
 		pony.magicColor = withAlpha(palettePonyInfo.magicColorValue, MAGIC_ALPHA);
 	}
 
-	return pony[symPalettePonyInfo]!;
+	return pony.__palettePonyInfo!;
 }
 
 export function invalidatePalettesForPony(pony: Pony) {
@@ -249,10 +248,10 @@ export function doBoopPonyAction(game: PonyTownGame, pony: Pony) {
 	if (pony.swimming && pony.lastBoopSplash < performance.now()) {
 
 		if (isFacingRight(pony)) {
-			const splashRight = getSplash(game[symGameMap], pony, true);
+			const splashRight = getSplash(game.__map, pony, true);
 			playEffect(game, pony, splashRight.type);
 		} else {
-			const splashLeft = getSplash(game[symGameMap], pony, false);
+			const splashLeft = getSplash(game.__map, pony, false);
 			playEffect(game, pony, splashLeft.type);
 		}
 
@@ -331,13 +330,13 @@ function createSwingEffect(weapon: WeaponDescriptionMelee, pony: Pony, paletteMa
 
 
 export function animateSwing(game: PonyTownGame, pony: Pony, inner = false) {
-	if (!inner && pony === game.player)
+	if (!inner && pony === game.__player)
 		return;
 
 	const weapon = holdWeapons.get(pony.hold);
 	if (weapon) {
 		if (isMeleeWeapon(weapon)) {
-			if (pony === game.player) {
+			if (pony === game.__player) {
 				game.vibrate(100);
 			}
 			setSwingAnimation(pony);
@@ -357,7 +356,7 @@ export function drawPonyEntity(batch: PaletteSpriteBatch, pony: Pony, drawOption
 	if (pony.batch !== undefined) {
 		batch.patchBatchDepth(pony.batch);
 		batch.drawBatch(pony.batch);
-	} else if (pony[symPalettePonyInfo] !== undefined || pony[symPalettePonyInfo] !== undefined) {
+	} else if (pony.__palettePonyInfo !== undefined || pony.__palettePonyInfo !== undefined) {
 		let swimming = false;
 
 		if (isSwimmingState(pony.animator.state)) {
@@ -392,7 +391,7 @@ export function drawPonyEntity(batch: PaletteSpriteBatch, pony: Pony, drawOption
 		options.shadowColor = drawOptions.shadowColor;
 
 		const ponyState = pony.ponyState;
-		drawPony(batch, pony[symPalettePonyInfo]! || pony[symPalettePonyInfo], ponyState, 0, 0, options);
+		drawPony(batch, pony.__palettePonyInfo! || pony.__palettePonyInfo, ponyState, 0, 0, options);
 
 		if (
 			isAnimationPlaying(pony.zzzEffect) || isAnimationPlaying(pony.sneezeEffect) ||
@@ -679,7 +678,7 @@ export function updatePonyEntity(pony: Pony, delta: number, gameTime: number, sa
 	const flyingUpOrDown = isFlyingUpOrDown(pony.animator.state);
 	const flyingOrFlyingUpOrDown = flying || flyingUpOrDown;
 
-	updateWingOverride(state, pony, flyingOrFlyingUpOrDown, pony[symPalettePonyInfo], delta);
+	updateWingOverride(state, pony, flyingOrFlyingUpOrDown, pony.__palettePonyInfo, delta);
 
 	pony.bounds = flyingOrFlyingUpOrDown ? boundsFly : bounds;
 	if (!pony.npc) {
@@ -710,8 +709,8 @@ export function updatePonyHold(pony: Pony, game: PonyTownGame) {
 	const hasLightSprite1 = hasLightSprite(pony);
 
 	updateGunHold(pony, ponyState.holding); // update hold ref if pony is shooting
-	addOrRemoveFromEntityList(game[symGameMap].entitiesLight, pony, hadLight, hasLight);
-	addOrRemoveFromEntityList(game[symGameMap].entitiesLightSprite, pony, hadLightSprite, hasLightSprite1);
+	addOrRemoveFromEntityList(game.__map.__entitiesLight, pony, hadLight, hasLight);
+	addOrRemoveFromEntityList(game.__map.__entitiesLightSprite, pony, hadLightSprite, hasLightSprite1);
 }
 
 function filterExpression(expression: Expression) {
@@ -851,8 +850,8 @@ export function updateHealthBar(entity: Entity, game: PonyTownGame, health: numb
 	healthBar.time = 0;
 	healthBar.health = health;
 	entity.healthBar = healthBar as HealthBar;
-	pushUniq(game[symGameMap].entitiesWithHealth, entity);
-	if (entity === game.player) {
+	pushUniq(game.__map.__entitiesWithHealth, entity);
+	if (entity === game.__player) {
 		game.onHealthUpdate.next([oldHealth, newHealth]);
 	}
 }

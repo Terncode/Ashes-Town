@@ -394,7 +394,7 @@ export class ServerActions implements IServerActions, SocketServer {
 				const entity = this.world.getEntityById(param | 0);
 
 				if (entity && entity.client) {
-					this.client.entityInfo(entity.id, entity.name || '', entity.crc || 0, !!entity.nameBad);
+					this.client.entityInfo(entity.id, entity.name || '', entity.__crc || 0, !!entity.nameBad);
 				}
 
 				break;

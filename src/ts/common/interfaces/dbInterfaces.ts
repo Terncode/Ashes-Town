@@ -2,7 +2,6 @@ import { Types, Document as MongoDoc } from 'mongoose';
 import { AccountAlert, AccountFlags, AccountState, BannedMuted, CharacterFlags,
 	CharacterState, IObservableList, LogEntry, MergeInfo, PonyIdDateName, SupporterFlags } from './adminInterfaces';
 import { AccountSettings, InventoryObject, AccountCounters, SupporterLevel, PonyInfo, PonyObjectState } from './interfaces';
-import { symPonyInfo } from '../symbols';
 import { RequestStats } from './apisInterfaces';
 
 export type Document = MongoDoc;
@@ -65,7 +64,7 @@ export interface Auth extends AuthBase<string>, CustomDocument {
 }
 
 export interface Character extends CharacterBase<string>, CustomDocument {
-	[symPonyInfo]?: PonyInfo;
+	ponyInfo?: PonyInfo;
 	states: {
 		[state: string]: PonyObjectState;
 	}

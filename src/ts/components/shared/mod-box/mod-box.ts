@@ -66,7 +66,7 @@ export class ModBox implements OnDestroy {
 		return (this.modInfo && this.modInfo.ageLock);
 	}
 	get modInfo() {
-		return this.pony.modInfo;
+		return this.pony._modInfo;
 	}
 	get account() {
 		return this.modInfo && this.modInfo.account;
@@ -182,7 +182,7 @@ export class ModBox implements OnDestroy {
 		return this.game.send(server => server.otherAction(this.pony.id, type, param, param2, reason));
 	}
 	get hasModPermission() {
-		return this.game.mod >= RoleState.Mod;
+		return this.game.__mod >= RoleState.Mod;
 	}
 	getModActionReason(action: string) {
 		return this.actionReason.get(action);
@@ -199,7 +199,7 @@ export class ModBox implements OnDestroy {
 	setModActionInput(action: string) {
 		if (this.shift) {
 			const foundAction = (this.check.actions as any).find((a: any) => a.name === action);
-			if (foundAction && !foundAction.includeTimeouts && this.game.mod > RoleState.Op) {
+			if (foundAction && !foundAction.includeTimeouts && this.game.__mod > RoleState.Op) {
 				this.modAction(foundAction.action);
 				return;
 			}
@@ -258,7 +258,7 @@ export class ModBox implements OnDestroy {
 		if (isHidden(this.pony)) {
 			return 'This action will unhide the player!';
 		}
-		if (this.modInfo && this.model && this.model.account && this.modInfo.frozen && this.modInfo.frozen.id !== this.model.account.id) {
+		if (this.modInfo && this.model && this.model.__account && this.modInfo.frozen && this.modInfo.frozen.id !== this.model.__account.id) {
 			return 'The player is not frozen by you!';
 		}
 		return '';
@@ -282,10 +282,10 @@ export class ModBox implements OnDestroy {
 		return this.timeoutsOp;
 	}
 	get mod() {
-		return this.game.mod > RoleState.Op;
+		return this.game.__mod > RoleState.Op;
 	}
 	quickActionStyle(action: any) {
-		if (this.shift && action && !action.includeTimeouts && this.game.mod > RoleState.Op) {
+		if (this.shift && action && !action.includeTimeouts && this.game.__mod > RoleState.Op) {
 			return { 'background-color' : 'rgba(255, 0, 0, 0.25)', color: 'white'};
 		}
 		return {};
@@ -297,8 +297,8 @@ export class ModBox implements OnDestroy {
 		this.modAction(ModAction.tpThem);
 	}
 	sign() {
-		if (this.model.account && this.note) {
-			const sign = `\n${getSignature(this.model.account)}`;
+		if (this.model.__account && this.note) {
+			const sign = `\n${getSignature(this.model.__account)}`;
 			if (!this.note.endsWith(sign)) {
 				this.note += sign;
 			}

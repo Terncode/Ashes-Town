@@ -62,7 +62,7 @@ export class NotificationItem implements OnDestroy {
 
 		const pony = this.notification.pony;
 
-		if (pony !== this.game.player) {
+		if (pony !== this.game.__player) {
 			this.game.send(server => server.playerAction(pony.id, PlayerAction.Ignore, undefined));
 			pony.playerState = setFlag(pony.playerState, EntityPlayerState.Ignored, true);
 		}

@@ -28,7 +28,6 @@ import { isPonyLying, isPonySitting, isPonyStanding, isPonyFlying, isPonyDrunkSt
 import { canPonyFly } from './pony';
 import { apple2, placeEntitiesTool, changeTileTool, changeWallsTool, } from '../common/entities';
 import { getInventoryIcon, getInventoryItemById, holdableMap } from '../common/inventory';
-import { symGameMap } from '../common/symbols';
 import { UserInput } from './input/input';
 import { DefinedLocalization } from '../common/localization';
 import { spriteSheetsLoaded } from './loadSprites';
@@ -351,7 +350,7 @@ const lastCommandCalls: { [key: string]: number; } = {};
 
 export function useAction(game: PonyTownGame, action: ButtonAction | undefined) {
 	const isHoldingInv = () => {
-		const holding = !!holdableMap.has(game.player!.hold);
+		const holding = !!holdableMap.has(game.__player!.hold);
 		if (holding) {
 			game.showSystemMessage('You have to remove item from your mouth to use this action');
 		}
@@ -395,7 +394,7 @@ export function useAction(game: PonyTownGame, action: ButtonAction | undefined) 
 						}
 						case 'next-object': {
 							if (!isHoldingInv()) {
-								if (game.player && game.player.hold !== placeEntitiesTool.type) {
+								if (game.__player && game.__player.hold !== placeEntitiesTool.type) {
 									game.send(s => s.action(Action.SwitchToPlaceTool));
 								}
 								game.mapEditing.changePlaceEntity(false);
@@ -404,7 +403,7 @@ export function useAction(game: PonyTownGame, action: ButtonAction | undefined) 
 						}
 						case 'previous-object': {
 							if (!isHoldingInv()) {
-								if (game.player && game.player.hold !== placeEntitiesTool.type) {
+								if (game.__player && game.__player.hold !== placeEntitiesTool.type) {
 									game.send(s => s.action(Action.SwitchToPlaceTool));
 								}
 								game.mapEditing.changePlaceEntity(true);
@@ -433,7 +432,7 @@ export function useAction(game: PonyTownGame, action: ButtonAction | undefined) 
 						}
 						case 'next-tile': {
 							if (!isHoldingInv()) {
-								if (game.player && game.player.hold !== changeTileTool.type) {
+								if (game.__player && game.__player.hold !== changeTileTool.type) {
 									game.send(s => s.action(Action.SwitchToTileTool));
 								}
 								game.mapEditing.changePlaceTile(false);
@@ -441,21 +440,21 @@ export function useAction(game: PonyTownGame, action: ButtonAction | undefined) 
 							break;
 						}
 						case 'previous-tile': {
-							if (game.player && game.player.hold !== changeTileTool.type && !isHoldingInv()) {
+							if (game.__player && game.__player.hold !== changeTileTool.type && !isHoldingInv()) {
 								game.send(s => s.action(Action.SwitchToTileTool));
 							}
 							game.mapEditing.changePlaceTile(true);
 							break;
 						}
 						case 'next-wall': {
-							if (game.player && game.player.hold !== changeWallsTool.type && !isHoldingInv()) {
+							if (game.__player && game.__player.hold !== changeWallsTool.type && !isHoldingInv()) {
 								game.send(s => s.action(Action.SwitchToChangeWallsTool));
 							}
 							game.mapEditing.changePlaceWall(true);
 							break;
 						}
 						case 'previous-wall': {
-							if (game.player && game.player.hold !== changeWallsTool.type && !isHoldingInv()) {
+							if (game.__player && game.__player.hold !== changeWallsTool.type && !isHoldingInv()) {
 								game.send(s => s.action(Action.SwitchToChangeWallsTool));
 							}
 							game.mapEditing.changePlaceWall(false);
@@ -1117,14 +1116,14 @@ function getDrawFuncByName(name: string) {
 }
 
 function getUpDrawFunc(game: PonyTownGame) {
-	const player = game.player;
+	const player = game.__player;
 
 	if (player) {
 		if (isPonyLying(player)) {
 			return 'sit';
 		} else if (isPonySitting(player) || isPonyDrunkSitting(player)) {
 			return 'stand';
-		} else if (isPonyStanding(player) && canPonyFly(player, game[symGameMap]) && !isPonyDrunk(player)) {
+		} else if (isPonyStanding(player) && canPonyFly(player, game.__map) && !isPonyDrunk(player)) {
 			return 'fly';
 		}
 	}
@@ -1133,7 +1132,7 @@ function getUpDrawFunc(game: PonyTownGame) {
 }
 
 function getDownDrawFunc(game: PonyTownGame) {
-	const player = game.player;
+	const player = game.__player;
 
 	if (player) {
 		if (isPonySitting(player) || isPonyDrunkSitting(player)) {

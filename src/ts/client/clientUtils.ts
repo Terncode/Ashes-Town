@@ -303,7 +303,7 @@ export function unregisterServiceWorker() {
 }
 
 /* istanbul ignore next */
-export function updateRangeIndicator(range: number | undefined, { player, zoom, camera }: PonyTownGame) {
+export function updateRangeIndicator(range: number | undefined, { __player: player, zoom, camera }: PonyTownGame) {
 	const e = document.getElementById('range-indicator')!;
 
 	if (player && !isChatlogRangeUnlimited(range)) {

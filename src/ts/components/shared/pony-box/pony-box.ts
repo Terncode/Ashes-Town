@@ -12,7 +12,6 @@ import { isPonyInParty, isPartyLeader } from '../../../client/partyUtils';
 import { getTag } from '../../../common/tags';
 import { isIgnored, isHidden, isFriend, isNpc, getInteractBounds, entityInRange } from '../../../common/entityUtils';
 import { setFlag, clamp } from '../../../common/utils';
-import { symGameMap, symGameSelected } from '../../../common/symbols';
 import { definedLocalization } from '../../../client/gameUtils';
 import * as lang from '../../../client/localization/langPonyBox';
 import { pickEntitiesByRect } from '../../../common/bounds';
@@ -60,13 +59,13 @@ export class PonyBox {
 		return this.model.mod;
 	}
 	get canInviteToParty() {
-		return this.pony && (!this.game.party || (isPartyLeader(this.game) && !isPonyInParty(this.game.party, this.pony, true)));
+		return this.pony && (!this.game.__party || (isPartyLeader(this.game) && !isPonyInParty(this.game.__party, this.pony, true)));
 	}
 	get canRemoveFromParty() {
-		return this.pony && isPartyLeader(this.game) && isPonyInParty(this.game.party, this.pony, true);
+		return this.pony && isPartyLeader(this.game) && isPonyInParty(this.game.__party, this.pony, true);
 	}
 	get canPromoteToLeader() {
-		return this.pony && isPartyLeader(this.game) && isPonyInParty(this.game.party, this.pony, false);
+		return this.pony && isPartyLeader(this.game) && isPonyInParty(this.game.__party, this.pony, false);
 	}
 	get special() {
 		const tag = getTag(this.pony && this.pony.tag);
@@ -134,13 +133,13 @@ export class PonyBox {
 		this.playerAction(PlayerAction.InviteToSupporterServers);
 	}
 	get canShowShopIcon() {
-		const player = this.game.player;
+		const player = this.game.__player;
 		if (!player) return false;
 		const now = Date.now();
 
 		if (this.dateNow + 500 < now) {
 			const bounds = getInteractBounds(player);
-			const npc = pickEntitiesByRect(this.game[symGameMap], bounds, false, false).find(e => e === this.pony);
+			const npc = pickEntitiesByRect(this.game.__map, bounds, false, false).find(e => e === this.pony);
 
 			this.dateNow = now;
 			this.lastCheck = !!npc && entityInRange(npc, player);
@@ -148,15 +147,15 @@ export class PonyBox {
 		return this.lastCheck;
 	}
 	interact() {
-		if (this.canShowShopIcon && this.game[symGameSelected]) {
-			const selected = this.game[symGameSelected]!;
+		if (this.canShowShopIcon && this.game.__selected) {
+			const selected = this.game.__selected!;
 			this.game.send(server => server.interact(selected.id, false));
 		} else {
 			this.game.showSystemMessage('NPC is out of range');
 		}
 	}
 	incrementDecrementMoney(value: number) {
-		const maxTransaction = this.game.money < MAX_MONEY_TRANSFER ? this.game.money : MAX_MONEY_TRANSFER;
+		const maxTransaction = this.game.__money < MAX_MONEY_TRANSFER ? this.game.__money : MAX_MONEY_TRANSFER;
 		this.moneyCount = clamp(this.moneyCount + value, 1, maxTransaction);
 	}
 	pay() {

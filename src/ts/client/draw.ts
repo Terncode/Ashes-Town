@@ -20,7 +20,6 @@ import { createAnEntity, fog, item, rain } from '../common/entities';
 import { PonyTownGame } from './game';
 import { font } from '../common/fonts';
 import { drawOutlinedText } from '../graphics/spriteFont';
-import { symGameMap, symGameSelected, symGameSocket } from '../common/symbols';
 import { DebugArray } from '../common/utilClasses';
 import { getAnyBounds } from '../common/bounds';
 import { getRegion, getRegionPathFinderNode } from '../common/region';
@@ -34,8 +33,8 @@ import { mockPaletteManager } from '../common/paletteManager';
 const SELECTED_ENTITY_BOUNDS = withAlphaFloat(ORANGE, 0.5);
 
 function drawEntities(batch: PaletteSpriteBatch, player: Pony, map: WorldMap, camera: Camera, options: DrawOptions) {
-	const entities = map.entitiesDrawable;
-	const drawHidden = options.drawHidden;
+	const entities = map.__entitiesDrawable;
+	const drawHidden = options.__drawHidden;
 	let entitiesDrawn = 0;
 	let playerDrawn = false;
 	let depthStep = 1.0 / entities.length;
@@ -101,7 +100,7 @@ function drawEntities(batch: PaletteSpriteBatch, player: Pony, map: WorldMap, ca
 }
 
 export function drawEntityLights(batch: SpriteBatch, entities: Entity[], camera: Camera, options: DrawOptions) {
-	const drawHidden = options.drawHidden;
+	const drawHidden = options.__drawHidden;
 	let drawn = 0;
 
 	for (const entity of entities) {
@@ -123,7 +122,7 @@ export function drawEntityLights(batch: SpriteBatch, entities: Entity[], camera:
 }
 
 export function drawEntityLightSprites(batch: SpriteBatch, entities: Entity[], camera: Camera, options: DrawOptions) {
-	const drawHidden = options.drawHidden;
+	const drawHidden = options.__drawHidden;
 	let drawn = 0;
 
 	for (const entity of entities) {
@@ -180,7 +179,7 @@ export function drawMap(
 	TIMING && timeEnd();
 
 	TIMING && timeStart('sortEntities');
-	sortEntities(map.entitiesDrawable);
+	sortEntities(map.__entitiesDrawable);
 	TIMING && timeEnd();
 
 	TIMING && timeStart('drawEntities');
@@ -189,8 +188,8 @@ export function drawMap(
 	TIMING && timeEnd();
 
 	if (BETA || TOOLS || hasFeatureFlag('editor')) {
-		if (options.debug.pathFinderGrid) {
-			const region = sample(map.regions.filter(r => r && r.pathFinderNodes[0] === PathColliderNode.Empty))!;
+		if (options.__debug.pathFinderGrid) {
+			const region = sample(map.__regions.filter(r => r && r.pathFinderNodes[0] === PathColliderNode.Empty))!;
 			if (region) {
 				for (let y = region.y * REGION_SIZE; y < region.y * REGION_SIZE + REGION_SIZE; y += PATH_FINDER_NODES_STEP) {
 					for (let x = region.x * REGION_SIZE; x < region.x * REGION_SIZE + REGION_SIZE; x += PATH_FINDER_NODES_STEP) {
@@ -202,7 +201,7 @@ export function drawMap(
 		forEachRegion(map, region => drawTilesDebugInfo(batch, region, camera, options));
 	}
 
-	if (BETA && options.debug.showHelpers) {
+	if (BETA && options.__debug.showHelpers) {
 		drawDebugHelpers(batch, map.entities, options);
 	}
 
@@ -213,7 +212,7 @@ export function drawMap(
 		}
 	}
 
-	if (BETA && options.debug.showHelpers) {
+	if (BETA && options.__debug.showHelpers) {
 		drawOutlineRect(batch, PURPLE, getInteractBounds(player));
 		drawOutlineRect(batch, 0xff000066, getSitOnBounds(player));
 		const hitBox = getHitboxBounds(player.x, player.y, player.state, player.hold);
@@ -223,17 +222,17 @@ export function drawMap(
 		}
 	}
 
-	if (BETA && options.debug.showColliderMap) {
+	if (BETA && options.__debug.showColliderMap) {
 		drawDebugCollider(batch, map, camera);
 		batch.drawRect(PURPLE, toScreenX(player.x) - 1, toScreenY(player.y), 3, 1);
 		batch.drawRect(PURPLE, toScreenX(player.x), toScreenY(player.y) - 1, 1, 3);
 	}
 
-	if (BETA && options.debug.showHeightmap) {
+	if (BETA && options.__debug.showHeightmap) {
 		drawDebugInWater(batch, map, camera);
 	}
 
-	if (BETA && options.debug.showWalkableMap) {
+	if (BETA && options.__debug.showWalkableMap) {
 		drawDebugWalkable(batch, map, camera);
 	}
 
@@ -247,7 +246,7 @@ function drawDebugHelpers(batch: PaletteSpriteBatch, entities: Entity[], options
 	}
 	if (BETA) {
 		const textColor = 0x000000b2;
-		const show = options.debug;
+		const show = options.__debug;
 
 		for (const region of regions) {
 			if (!region) {
@@ -557,35 +556,35 @@ export function drawDetailedInfo(game: PonyTownGame) {
 		spriteBatch.begin();
 		spriteBatch.save();
 		spriteBatch.scale(scale, scale);
-		const tile = game.player ? getTile(game[symGameMap], game.player.x, game.player.y).toFixed() : 'Unknown';
-		const x: number | string = game.player && game.player.x || 0;
-		const y: number | string = game.player && game.player.y || 0;
-		const z: number | string = game.player && getMapHeightAt(game[symGameMap], x, y, game.time) || 0;
-		const socket = game[symGameSocket];
+		const tile = game.__player ? getTile(game.__map, game.__player.x, game.__player.y).toFixed() : 'Unknown';
+		const x: number | string = game.__player && game.__player.x || 0;
+		const y: number | string = game.__player && game.__player.y || 0;
+		const z: number | string = game.__player && getMapHeightAt(game.__map, x, y, game.time) || 0;
+		const socket = game.__socket;
 		const write = [
 			`${game.drawFps.toFixed()} fps ping ${game.lastPing}ms GQ: ${game.settings.browser.graphicsQuality} T: ${tile}`,
 			`ED: ${game.entitiesDrawn} E: ${game.engine.toFixed()}`,
 			`Socket sent: ${socket ? `${socket.sentSize.toFixed()}kb/s` : 0} received: ${socket ? `${socket.receivedSize.toFixed()}kb/s` : 0}`,
-			`C: ${game[symGameMap].regions.filter(e => e).length}/${game[symGameMap].regions.length} Zoom: ${game.zoom}`,
+			`C: ${game.__map.__regions.filter(e => e).length}/${game.__map.__regions.length} Zoom: ${game.zoom}`,
 			`D: ${game.settings.account.chatlogRange || 'Infinity'}`,
-			`LC: #${game.drawOptions.lightColor.toString(16)} TIME: ${Math.round(game.drawOptions.gameTime)}`,
-			`W: ${weatherToString(game[symGameMap].state.weather)}`,
+			`LC: #${game.__drawOptions.lightColor.toString(16)} TIME: ${Math.round(game.__drawOptions.gameTime)}`,
+			`W: ${weatherToString(game.__map.state.weather)}`,
 			``,
 			`XYZ: ${x} / ${y} / ${z}`,
 			``,
 		];
 
 		const small = [
-			`entities: ${game[symGameMap].entities.length}`,
-			`entitiesWithAlwaysVisibleTags: ${game[symGameMap].entitiesWithAlwaysVisibleTags.length}`,
-			`entitiesLightSprite: ${game[symGameMap].entitiesLightSprite.length}`,
-			`entitiesWithHealth: ${game[symGameMap].entitiesWithHealth.length}`,
-			`entitiesWithNames: ${game[symGameMap].entitiesWithNames.length}`,
-			`entitiesTriggers: ${game[symGameMap].entitiesTriggers.length}`,
-			`entitiesWithChat: ${game[symGameMap].entitiesWithChat.length}`,
-			`entitiesDrawable: ${game[symGameMap].entitiesDrawable.length}`,
-			`entitiesMoving: ${game[symGameMap].entitiesMoving.length}`,
-			`entitiesLight: ${game[symGameMap].entitiesLight.length}`,
+			`entities: ${game.__map.entities.length}`,
+			`entitiesWithAlwaysVisibleTags: ${game.__map.__entitiesWithAlwaysVisibleTags.length}`,
+			`entitiesLightSprite: ${game.__map.__entitiesLightSprite.length}`,
+			`entitiesWithHealth: ${game.__map.__entitiesWithHealth.length}`,
+			`entitiesWithNames: ${game.__map.__entitiesWithNames.length}`,
+			`entitiesTriggers: ${game.__map.__entitiesTriggers.length}`,
+			`entitiesWithChat: ${game.__map.__entitiesWithChat.length}`,
+			`entitiesDrawable: ${game.__map.__entitiesDrawable.length}`,
+			`entitiesMoving: ${game.__map.__entitiesMoving.length}`,
+			`entitiesLight: ${game.__map.__entitiesLight.length}`,
 			`CAM: X:${game.camera.animator.x} Y:${game.camera.animator.actualY} W:${game.camera.animator.w} H:${game.camera.animator.h}`,
 			`      X:${game.camera.current.x}  Y:${game.camera.current.actualY} W:${game.camera.current.w} H:${game.camera.current.h}`,
 			`      X:${game.camera.calc.x.toFixed(2)}  Y:${game.camera.calc.actualY.toFixed(2)} W:${game.camera.calc.w.toFixed(2)} H:${game.camera.calc.h.toFixed(2)}`,
@@ -629,14 +628,14 @@ export function drawDetailedInfo(game: PonyTownGame) {
 
 		small.push('');
 
-		const selected = game[symGameSelected];
+		const selected = game.__selected;
 		if (selected) {
 			writeOptions(selected.name || 'PLAYER', selected, small);
 		} else if (game.editor.selectedEntities && game.editor.selectedEntities.length) {
 			const first = game.editor.selectedEntities[0];
 			writeOptions(first.name || first.id.toString(), first, small);
-		} else if (game.player) {
-			writeOptions(game.player.name || 'PLAYER', game.player, small);
+		} else if (game.__player) {
+			writeOptions(game.__player.name || 'PLAYER', game.__player, small);
 		}
 
 

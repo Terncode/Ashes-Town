@@ -279,7 +279,7 @@ export function *findEntitiesAt(map: ServerMap, x: number, y: number, rect: Rect
 
 	for (let xxx = rx; xxx < xw; xxx += REGION_SIZE) {
 		for (let yyy = ry; yyy < yh; yyy += REGION_SIZE) {
-			const region = map.regions[map.regionsX * ((yyy / REGION_SIZE) | 0) + ((xxx / REGION_SIZE) | 0)];
+			const region = map.__regions[map.regionsX * ((yyy / REGION_SIZE) | 0) + ((xxx / REGION_SIZE) | 0)];
 			if (region) {
 				const arr = killable ? region.killables : region.entities;
 				for (let i = 0; i < arr.length; i++) {
@@ -402,7 +402,7 @@ export function fixPosition(entity: ServerEntity, map: ServerMap, x: number, y: 
 export function getWayPoints(map: ServerMap) {
 	const wayPoints: Point[][] = [];
 
-	for (const region of map.regions) {
+	for (const region of map.__regions) {
 		for (const entity of region.entities) {
 			if (entity.wayPoints) {
 				wayPoints.push(entity.wayPoints);
@@ -413,7 +413,7 @@ export function getWayPoints(map: ServerMap) {
 }
 
 export function setWayPoints(map: ServerMap, wayPoints: Point[][]) {
-	for (const region of map.regions) {
+	for (const region of map.__regions) {
 		for (const entity of region.entities) {
 			if (entity.wayPoints) {
 				const newWayPoints = wayPoints.shift();

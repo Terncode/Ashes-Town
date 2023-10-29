@@ -153,7 +153,7 @@ export function getExpectedRegion({ x, y, flags, region }: ServerEntity, map: Se
 	} else {
 		const rx = clamp(Math.floor(x / REGION_SIZE), 0, map.regionsX - 1) | 0;
 		const ry = clamp(Math.floor(y / REGION_SIZE), 0, map.regionsY - 1) | 0;
-		return map.regions[(rx + ((ry * map.regionsX) | 0)) | 0];
+		return map.__regions[(rx + ((ry * map.regionsX) | 0)) | 0];
 	}
 }
 
@@ -175,7 +175,7 @@ export function updateRegions(maps: ServerMap[]) {
 	// TODO: only update changed entities
 	timingStart('getExpectedRegion');
 	for (const map of maps) {
-		for (const region of map.regions) {
+		for (const region of map.__regions) {
 			for (const entity of region.movables) {
 				const expectedRegion = getExpectedRegion(entity, map);
 

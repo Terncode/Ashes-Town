@@ -84,7 +84,7 @@ export function getRegionBounds(x: number, y: number, map: IMap<Region | undefin
 	const insideX = (x % REGION_WIDTH) | 0;
 	const insideY = (y % REGION_HEIGHT) | 0;
 
-	const region = map.regions[regionX + regionY * map.regionsX];
+	const region = map.__regions[regionX + regionY * map.regionsX];
 	return  {regionX, regionY, region, insideX, insideY };
 }
 
@@ -92,7 +92,7 @@ export function getRegionPathFinderNode(x: number, y: number, map: IMap<Region |
 	const regionX = (x / REGION_SIZE) | 0;
 	const regionY = (y / REGION_SIZE) | 0;
 
-	const region = map.regions[regionX + regionY * map.regionsX];
+	const region = map.__regions[regionX + regionY * map.regionsX];
 	if (region) {
 		const index = getPathFinderNodeIndex(x, y);
 		const value = region!.pathFinderNodes[index];
@@ -118,7 +118,7 @@ export function overrideFinderNode(x: number, y: number, map: IMap<Region | unde
 	const regionX = (x / REGION_SIZE) | 0;
 	const regionY = (y / REGION_SIZE) | 0;
 
-	const region = map.regions[regionX + regionY * map.regionsX];
+	const region = map.__regions[regionX + regionY * map.regionsX];
 	if (region) {
 		const index = getPathFinderNodeIndex(x, y);
 		const value = region!.pathFinderNodes[index];
@@ -178,7 +178,7 @@ export function getRegion<T>(map: IMap<T>, x: number, y: number): T {
 	if (x < 0 || y < 0 || x >= map.regionsX || y >= map.regionsY) {
 		throw new Error(`Invalid region coords (${x}, ${y})`);
 	} else {
-		return map.regions[((x | 0) + (y | 0) * map.regionsX) | 0];
+		return map.__regions[((x | 0) + (y | 0) * map.regionsX) | 0];
 	}
 }
 
@@ -203,7 +203,7 @@ export function getRegionUnsafe<T>(map: IMap<T>, x: number, y: number): T | unde
 	if (x < 0 || y < 0 || x >= map.regionsX || y >= map.regionsY) {
 		return undefined;
 	} else {
-		return map.regions[((x | 0) + (y | 0) * map.regionsX) | 0];
+		return map.__regions[((x | 0) + (y | 0) * map.regionsX) | 0];
 	}
 }
 
@@ -233,7 +233,7 @@ export function getRegionsAroundRegion<R>(region: Region, map: IMap<R> ) {
 		for (let y = -1; y < 2; y++) {
 			const xr = region.x + x;
 			const yr = region.y + y;
-			const foundRegion = map.regions[((xr | 0) + (yr | 0) * map.regionsX) | 0];
+			const foundRegion = map.__regions[((xr | 0) + (yr | 0) * map.regionsX) | 0];
 			if (foundRegion) {
 				regions.push(foundRegion);
 			}

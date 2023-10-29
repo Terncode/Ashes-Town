@@ -171,7 +171,7 @@ export function updatePony(pony: ServerEntity, account: IAccount, character: ICh
 	}
 
 	// crc
-	pony.crc = createCharacterCRC(account._id.toString(), originalName);
+	pony.__crc = createCharacterCRC(account._id.toString(), originalName);
 }
 
 function createCharacterCRC(accountId: string, characterName: string) {
@@ -335,7 +335,7 @@ export async function swapCharacter(client: IClient, world: World, query: Filter
 	});
 
 	cleanupPonyOptions(client.pony);
-	client.myEntity(client.pony.id, client.characterName, client.character.info!, client.characterId, client.pony.crc || 0);
+	client.myEntity(client.pony.id, client.characterName, client.character.info!, client.characterId, client.pony.__crc || 0);
 	const holdItem = getHoldItemName(client.pony);
 	client.reporter.systemLog(`Swapped to "${client.characterName}" (h:${holdItem}) cid: ${client.characterId}`);
 	client.lastSwap = Date.now();

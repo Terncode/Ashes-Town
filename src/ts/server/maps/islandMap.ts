@@ -594,7 +594,7 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 export function resetIslandMap(map: ServerMap) {
 	copyMapTiles(map, islandMapTemplate!);
 
-	for (const region of map.regions) {
+	for (const region of map.__regions) {
 		region.subClients = [];
 		removePonies(region.entities);
 		removePonies(region.movables);

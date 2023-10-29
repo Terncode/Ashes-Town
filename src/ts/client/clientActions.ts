@@ -22,7 +22,6 @@ import { nameToHTML } from '../common/emoji';
 import { createLightData } from '../common/timeUtils';
 import { defaultPalette } from '../generated/sprites';
 import { shoot } from './gunsLogic';
-import { symGameMap } from '../common/symbols';
 import { decodeIntractableInterface } from '../common/encoders/interactableDecoder';
 import { decodeInventory } from '../common/encoders/inventoryDecoder';
 import { ClientActionsTemplate } from '../common/clientActionsTemplate';
@@ -43,9 +42,9 @@ export class ClientActions extends ClientActionsTemplate {
 	private apply: Apply = func => this.zone.run(func);
 	connected() {
 		resetGameFields(this.game);
-		this.game[symGameMap] = createWorldMap();
-		this.game.inventory = { items: [] };
-		this.game.player = undefined;
+		this.game.__map = createWorldMap();
+		this.game.__inventory = { items: [] };
+		this.game.__player = undefined;
 		this.game.joined();
 		this.apply(() => this.gameService.joined());
 
@@ -76,8 +75,8 @@ export class ClientActions extends ClientActionsTemplate {
 	}
 	// @Method({ binary: [Bin.Obj, Bin.Obj] })
 	mapState(info: MapInfo, state: MapState) {
-		this.game[symGameMap] = createWorldMap(info, state);
-		this.game.player = undefined;
+		this.game.__map = createWorldMap(info, state);
+		this.game.__player = undefined;
 		this.game.setupMap();
 		//this.game.drawHealthBars = hasFlag(info.flags, MapFlags.EnableMelee);
 		this.game.lightData = createLightData(this.game.season, this.game.holiday);
@@ -86,13 +85,13 @@ export class ClientActions extends ClientActionsTemplate {
 	}
 	// @Method({ binary: [Bin.Obj] })
 	mapUpdate(state: MapState) {
-		const weatherChange = this.game[symGameMap].state.weather !== state.weather;
-		this.game[symGameMap].state = state;
+		const weatherChange = this.game.__map.state.weather !== state.weather;
+		this.game.__map.state = state;
 		this.game.lightData = createLightData(this.game.season, this.game.holiday);
 		this.game.weatherHandler.updateWeather();
 		this.game.forceClear();
 		if (weatherChange) {
-			this.game.audio.initTracks(this.game.season, this.game.holiday, this.game[symGameMap].type, this.game[symGameMap].state.weather);
+			this.game.audio.initTracks(this.game.season, this.game.holiday, this.game.__map.type, this.game.__map.state.weather);
 		}
 	}
 	// @Method({ binary: [] })
@@ -100,9 +99,9 @@ export class ClientActions extends ClientActionsTemplate {
 		this.game.loaded = false;
 		this.game.placeInQueue = 0;
 
-		if (this.game.player) {
-			this.game.player.vx = 0;
-			this.game.player.vy = 0;
+		if (this.game.__player) {
+			this.game.__player.vx = 0;
+			this.game.__player.vy = 0;
 		}
 	}
 	// @Method({ binary: [Bin.I32, Bin.I32, Bin.U8Array] })
@@ -114,25 +113,25 @@ export class ClientActions extends ClientActionsTemplate {
 	}
 	// @Method({ binary: [BinEntityId, Bin.Str, Bin.Str, Bin.Str, Bin.U16] })
 	myEntity(id: number, name: string, info: string, characterId: string, crc: number) {
-		this.game.playerId = id;
-		this.game.playerName = name;
-		this.game.playerInfo = info;
+		this.game.__playerId = id;
+		this.game.__playerName = name;
+		this.game.__playerInfo = info;
 
-		this.game.model.updatePonyObjectState(this.game);
-		this.game.playerCharId = characterId;
+		this.game.__model.updatePonyObjectState(this.game);
+		this.game.__playerCharId = characterId;
 
-		const pony = findById(this.model.ponies, characterId);
+		const pony = findById(this.model.__ponies, characterId);
 
 		if (pony) {
 			this.model.selectPony(pony);
 		}
 
-		if (this.game.party) {
-			this.game.party.members.forEach(m => m.self = m.id === id);
+		if (this.game.__party) {
+			this.game.__party.members.forEach(m => m.self = m.id === id);
 			this.game.onPartyUpdate.next();
 		}
 
-		const entity = findEntityById(this.game[symGameMap], id) as Pony | undefined;
+		const entity = findEntityById(this.game.__map, id) as Pony | undefined;
 
 		if (entity) {
 			entity.name = name;
@@ -143,7 +142,7 @@ export class ClientActions extends ClientActionsTemplate {
 	}
 	// @Method({ binary: [[Bin.U8], [Bin.U8Array], Bin.U8Array, [Bin.U8Array], BinSayDatas] })
 	update(unsubscribes: number[], subscribes: Uint8Array[], updates: Uint8Array | null, regions: Uint8Array[], says: SayData[]) {
-		removeRegions(this.game[symGameMap], unsubscribes, this.game.weatherHandler);
+		removeRegions(this.game.__map, unsubscribes, this.game.weatherHandler);
 
 		for (const subscribe of subscribes) {
 			subscribeRegion(this.game, subscribe);
@@ -169,7 +168,7 @@ export class ClientActions extends ClientActionsTemplate {
 			}
 
 			for (const tile of tiles) {
-				setTileAtRegion(this.game[symGameMap], x, y, tile.x, tile.y, tile.type);
+				setTileAtRegion(this.game.__map, x, y, tile.x, tile.y, tile.type);
 			}
 
 			if (tiles.length) {
@@ -186,7 +185,7 @@ export class ClientActions extends ClientActionsTemplate {
 		if (DEVELOPMENT && !TESTS && !safe) {
 			console.error(`fix position (${x.toFixed(3)}, ${y.toFixed(3)})`);
 		}
-		const player = this.game.player;
+		const player = this.game.__player;
 
 		if (player) {
 			const correctCam = Math.max(player.x, x) - Math.min(player.x, x) > toWorldX(this.game.camera.current.w)|| Math.max(player.y, y) - Math.min(player.y, y) > toWorldY(this.game.camera.current.h);
@@ -199,7 +198,7 @@ export class ClientActions extends ClientActionsTemplate {
 			savePlayerPosition();
 			if (correctCam) {
 				centerCameraOn(this.game.camera.current, player);
-				updateCamera(this.game.camera.current, player, this.game[symGameMap]);
+				updateCamera(this.game.camera.current, player, this.game.__map);
 				this.game.animateCamera();
 			}
 		}
@@ -210,7 +209,7 @@ export class ClientActions extends ClientActionsTemplate {
 	actionParam(id: number, action: Action, param: any, string?: string, banTimer?: string) {
 		switch (action) {
 			case Action.ACL:
-				if (id === this.game.playerId && param) {
+				if (id === this.game.__playerId && param) {
 					setAclCookie(param);
 				}
 				if (banTimer) {
@@ -229,13 +228,13 @@ export class ClientActions extends ClientActionsTemplate {
 				this.game.nextFriendsCRC = 0;
 				break;
 			case Action.SupportUpdate:
-				if (this.model.account) {
-					this.model.account.supporter = param;
+				if (this.model.__account) {
+					this.model.__account.supporter = param;
 				}
 				break;
 			case Action.MoneyUpdate:
-				this.game.money = param;
-				this.game.onMoneyUpdate.next(this.game.money);
+				this.game.__money = param;
+				this.game.__onMoneyUpdate.next(this.game.__money);
 				break;
 			case Action.Freeze:
 				this.game.frozen = param;
@@ -244,7 +243,7 @@ export class ClientActions extends ClientActionsTemplate {
 				this.gameService.leftMessage = string;
 				break;
 			case Action.Shoot:
-				const pony = this.game[symGameMap].entitiesById.get(id);
+				const pony = this.game.__map.__entitiesById.get(id);
 				if (pony && isPony(pony)) {
 					shoot(this.game, pony, param as number);
 				}
@@ -256,8 +255,8 @@ export class ClientActions extends ClientActionsTemplate {
 	// @Method({ binary: [Bin.U8] })
 	left(reason: LeaveReason) {
 		this.model.updatePonyObjectState(this.game);
-		this.game.player = undefined;
-		this.game[symGameMap] = createWorldMap();
+		this.game.__player = undefined;
+		this.game.__map = createWorldMap();
 		this.apply(() => this.gameService.left('clientActions.left', reason));
 		this.game.mapEditing.setupMap();
 	}
@@ -267,7 +266,7 @@ export class ClientActions extends ClientActionsTemplate {
 		const createOrUseDefaultCharacter = () => {
 			return fallbackPonyInfo ? createPony(0, 0, fallbackPonyInfo, mockPaletteManager.addArray(defaultPalette), mockPaletteManager) : defaultCharacter;
 		};
-		const pony = (entityId && findPonyById(this.game[symGameMap], entityId)) || createOrUseDefaultCharacter();
+		const pony = (entityId && findPonyById(this.game.__map, entityId)) || createOrUseDefaultCharacter();
 		const filteredName = filterEntityName(this.game, name, hasFlag(flags, NotificationFlags.NameBad));
 		message = message.replace(/#NAME#/g, nameToHTML(filteredName || ''));
 
@@ -280,15 +279,15 @@ export class ClientActions extends ClientActionsTemplate {
 	// @Method({ binary: [BinEntityId, BinEntityId] })
 	updateSelection(currentId: number, newId: number) {
 		if (isSelected(this.game, currentId)) {
-			this.game.select(newId ? findPonyById(this.game[symGameMap], newId) : undefined);
+			this.game.select(newId ? findPonyById(this.game.__map, newId) : undefined);
 		}
 	}
 	// @Method({ binary: [[BinEntityId, Bin.U8]] })
 	updateParty(party: [number, PartyFlags][] | undefined) {
 		const members = party && party.map<PartyMember>(([id, flags]) => ({
 			id,
-			pony: findPonyById(this.game[symGameMap], id) || this.game.fallbackPonies.get(id),
-			self: id === this.game.playerId,
+			pony: findPonyById(this.game.__map, id) || this.game.fallbackPonies.get(id),
+			self: id === this.game.__playerId,
 			leader: hasFlag(flags, PartyFlags.Leader),
 			pending: hasFlag(flags, PartyFlags.Pending),
 			offline: hasFlag(flags, PartyFlags.Offline),
@@ -303,7 +302,7 @@ export class ClientActions extends ClientActionsTemplate {
 		}
 
 		this.apply(() => {
-			this.game.party = updateParty(this.game.party, members);
+			this.game.__party = updateParty(this.game.__party, members);
 			this.game.onPartyUpdate.next();
 		});
 	}
@@ -340,23 +339,23 @@ export class ClientActions extends ClientActionsTemplate {
 	// @Method({ binary: [Bin.U8Array] })
 	syncInventory(inventoryBuffer: Uint8Array) {
 		const inventory = decodeInventory(inventoryBuffer);
-		this.game.inventory = inventory;
+		this.game.__inventory = inventory;
 		this.game.onInventoryUpdate.next(inventory);
 		DEVELOPMENT && console.log('Inventory updated');
 	}
 	// @Method({binary: [BinEntityId, Bin.Str]})
 	announceDeath(id: number, message?: string) {
-		const self = this.game.player && this.game.player.id === id;
+		const self = this.game.__player && this.game.__player.id === id;
 		if (self) {
 			this.game.triggerDeadScreen(message);
 		}
-		const entity = this.game[symGameMap].entitiesById.get(id);
+		const entity = this.game.__map.__entitiesById.get(id);
 		if (entity) {
 			if (entity.healthBar) {
 				entity.healthBar.health = 0;
 			}
 			//playEffect(this.game, entity, poof.type);
-			//removeEntity(this.game[symGameMap], entity);
+			//removeEntity(this.game.map, entity);
 		}
 	}
 	// @Method({ binary: [Bin.Obj] })

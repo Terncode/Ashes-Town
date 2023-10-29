@@ -8,7 +8,6 @@ import { Model } from '../../services/model';
 // import { SWAP_TIMEOUT, SECOND } from '../../../common/constants';
 import * as lang from '../../../client/localization/langCommon';
 import { definedLocalization } from '../../../client/gameUtils';
-import { symPonyInfo } from '../../../common/symbols';
 import { mockPaletteManager } from '../../../common/paletteManager';
 
 @Component({
@@ -42,7 +41,7 @@ export class SwapBox {
 		// }
 	}
 	preview(pony: PonyObject | undefined) {
-		const info = pony && pony[symPonyInfo];
+		const info = pony && pony.__ponyInfo;
 		this.previewInfo = info && toPalette(info, mockPaletteManager);
 	}
 	getLang(index: number) {

@@ -34,7 +34,7 @@ export class PartyList implements OnInit, OnDestroy {
 
 	}
 	get hasParty() {
-		return this.game.party !== undefined;
+		return this.game.__party !== undefined;
 	}
 	get isLeader() {
 		return isPartyLeader(this.game);
@@ -56,14 +56,14 @@ export class PartyList implements OnInit, OnDestroy {
 		this.subscription && this.subscription.unsubscribe();
 	}
 	isMe(member: PartyMember) {
-		return this.game.player && this.game.player.id === member.id;
+		return this.game.__player && this.game.__player.id === member.id;
 	}
 	leave() {
 		this.game.send(server => server.leaveParty());
 	}
 	update() {
 		if (this.hasParty) {
-			this.members = this.game.party ? this.game.party.members.filter(m => !m.self) : [];
+			this.members = this.game.__party ? this.game.__party.members.filter(m => !m.self) : [];
 
 			while (this.start > 0 && this.members.length <= this.start) {
 				this.start = 0;

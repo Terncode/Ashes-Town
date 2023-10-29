@@ -29,7 +29,7 @@ export class PlayNotice {
 		return this.model.supportWall;
 	}
 	get supporterLevel() {
-		return this.model.account?.supporterAccessOnly;
+		return this.model.__account?.supporterAccessOnly;
 	}
 	get rules() {
 		return definedLocalization.get(rules).split('\n');

@@ -12,7 +12,6 @@ import { PONY_TYPE, DRUNK_ANIMATION, SAYS_TIME_MIN, SAY_MAX_LENGTH, PATH_FINDER_
 import { isStaticCollision, isStaticCollisionForFlying } from './collision';
 import { placeableHouseEntitiesMap, placeableFireEntitiesMap, placeableEntitiesIslandMap,
 } from './entities';
-import { symPalettePonyInfo } from './symbols';
 import { releasePalettes } from './ponyInfo';
 import { getTile, isInWaterAt } from './tileUtils';
 import { trotting, walking, flying, hovering } from './ponyStates';
@@ -24,9 +23,9 @@ import { getAnyBounds, isEntityInBounds } from './bounds';
 import { fireEntitiesIgnore } from './entityConstants';
 
 export function releasePalettePonyInfo(pony: Pony) {
-	if (pony[symPalettePonyInfo] !== undefined) {
-		releasePalettes(pony[symPalettePonyInfo]!);
-		pony[symPalettePonyInfo] = undefined;
+	if (pony.__palettePonyInfo !== undefined) {
+		releasePalettes(pony.__palettePonyInfo!);
+		pony.__palettePonyInfo = undefined;
 	}
 }
 
@@ -53,7 +52,7 @@ export function releaseEntity(entity: Entity) {
 
 export function addChatBubble(map: WorldMap, entity: Entity, says: Says) {
 	entity.says = says;
-	pushUniq(map.entitiesWithChat, entity);
+	pushUniq(map.__entitiesWithChat, entity);
 }
 
 export function updateEntityVelocity(map: WorldMap, entity: Entity, vx: number, vy: number) {
@@ -61,7 +60,7 @@ export function updateEntityVelocity(map: WorldMap, entity: Entity, vx: number, 
 	entity.vx = vx;
 	entity.vy = vy;
 	const isMovingNow = isMoving(entity);
-	addOrRemoveFromEntityList(map.entitiesMoving, entity, wasMoving, isMovingNow);
+	addOrRemoveFromEntityList(map.__entitiesMoving, entity, wasMoving, isMovingNow);
 }
 
 export function compareEntities(a: Entity, b: Entity) {

@@ -98,7 +98,7 @@ function getRegionBounds(x: number, y: number, map: IMap<Region | undefined>) {
 	const insideX = (x % REGION_WIDTH) | 0;
 	const insideY = (y % REGION_HEIGHT) | 0;
 
-	const region = map.regions[regionX + regionY * map.regionsX];
+	const region = map.__regions[regionX + regionY * map.regionsX];
 	return  {regionX, regionY, region, insideX, insideY };
 }
 

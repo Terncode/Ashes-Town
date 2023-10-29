@@ -71,10 +71,10 @@ export class CharacterList implements OnInit {
 		return this.model.pony;
 	}
 	get searchable() {
-		return this.model.ponies.length > LATEST_CHARACTER_LIMIT;
+		return this.model.__ponies.length > LATEST_CHARACTER_LIMIT;
 	}
 	get placeholder() {
-		return `${definedLocalization.get(lang.lSearch)} (${this.model.ponies.length} / ${this.model.characterLimit} ${definedLocalization.get(lang.lCharacters)})`;
+		return `${definedLocalization.get(lang.lSearch)} (${this.model.__ponies.length} / ${this.model.characterLimit} ${definedLocalization.get(lang.lCharacters)})`;
 	}
 	ngOnInit() {
 		this.updatePonies();
@@ -138,12 +138,12 @@ export class CharacterList implements OnInit {
 			if (query) {
 				const words = query.split(/ /g).map(x => x.trim());
 
-				this.ponies = this.model.ponies.filter(pony => {
+				this.ponies = this.model.__ponies.filter(pony => {
 					const text = `${pony.name} ${pony.desc || ''}`.toLowerCase();
 					return matchesWords(text, words);
 				}).sort(comparePonies);
 			} else {
-				this.ponies = this.model.ponies.slice().sort(comparePonies);
+				this.ponies = this.model.__ponies.slice().sort(comparePonies);
 			}
 
 			this.setSelectedIndex(this.selectedIndex);

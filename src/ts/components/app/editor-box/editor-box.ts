@@ -408,12 +408,12 @@ export class EditorBox implements OnInit {
 		console.log(`[\n${stringified}\n];`);
 	}
 	toggleShow(field: keyof DebugFlags) {
-		this.game.debug.showHelpers = true;
-		(this.game.debug as any)[field] = !this.isShow(field);
+		this.game.__debug.showHelpers = true;
+		(this.game.__debug as any)[field] = !this.isShow(field);
 		this.game.saveDebug();
 	}
 	isShow(field: keyof DebugFlags) {
-		return !!this.game.debug[field];
+		return !!this.game.__debug[field];
 	}
 	get entities() {
 		return this.filteredEntities.slice(this.entitiesListIndex, this.entitiesListIndex + this.visibleEntities);
@@ -427,7 +427,7 @@ export class EditorBox implements OnInit {
 	}
 	entityClick(entity: EntityTypeName) {
 		this.game.editor.type = entity.name;
-		if (this.game.player!.hold !== placeEntitiesTool.type) {
+		if (this.game.__player!.hold !== placeEntitiesTool.type) {
 			this.game.send(server => {
 				server.action(Action.SwitchToPlaceTool);
 			});
@@ -529,7 +529,7 @@ export class EditorBox implements OnInit {
 		}
 	}
 	get canLoadMaps() {
-		return this.model.account && isAdmin(this.model.account);
+		return this.model.__account && isAdmin(this.model.__account);
 	}
 	async saveEditorCache() {
 		if (BETA) {

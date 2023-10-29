@@ -5,7 +5,6 @@ import { GameService } from '../../services/gameService';
 import { OAuthProvider, PonyObject } from '../../../common/interfaces/interfaces';
 import { urlRegexTexts } from '../../../common/filterUtils';
 import { getTimer } from '../../../common/utils';
-import { symPonyInfo } from '../../../common/symbols';
 import { Subscription } from 'rxjs';
 import { SettingsService } from '../../services/settingsService';
 import { updateStateHeld } from '../../../client/ponyUtils';
@@ -67,13 +66,13 @@ export class Home implements  OnDestroy, OnInit {
 		return this.model.loading || this.model.updating;
 	}
 	get account() {
-		return this.model.account;
+		return this.model.__account;
 	}
 	get pony() {
 		return this.model.pony;
 	}
 	get previewInfo() {
-		return this.previewPony ? this.previewPony[symPonyInfo] : this.pony[symPonyInfo];
+		return this.previewPony ? this.previewPony.__ponyInfo : this.pony.__ponyInfo;
 	}
 	get previewName() {
 		return this.previewPony ? this.previewPony.name : this.pony.name;

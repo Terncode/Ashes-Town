@@ -15,7 +15,6 @@ import { createAnEntity, dummy, item, npc, pony } from '../../../common/entities
 import { Subscription, ToyButtonAction } from '../../../common/interfaces/interfaces';
 import { DefinedLocalization } from '../../../common/localization';
 import { defaultPonyState, defaultDrawPonyOptions } from '../../../common/ponyHelpers';
-import { symPonyInfo } from '../../../common/symbols';
 import { Toy, toys } from '../../../common/toys';
 import { attachDebugMethod, empty, hasFlag, writeClipboard } from '../../../common/utils';
 import { debounce } from '../../../lodash';
@@ -121,7 +120,7 @@ export class AdminCharacterEditor implements OnInit, OnDestroy {
 		this.updateStateAndOptions();
 	}
 	get previewInfo() {
-		return this.character ? this.character[symPonyInfo] : undefined;
+		return this.character ? this.character.ponyInfo : undefined;
 	}
 	get cm() {
 		return this.previewInfo?.cm;
@@ -340,7 +339,7 @@ export class AdminCharacterEditor implements OnInit, OnDestroy {
 		return !!this.character && hasFlag(this.character.flags, CharacterFlags.RespawnAtSpawn);
 	}
 	get flipCm() {
-		return !!(this.character && this.character[symPonyInfo] && this.character[symPonyInfo]?.cmFlip);
+		return !!(this.character && this.character.ponyInfo && this.character.ponyInfo?.cmFlip);
 	}
 	updateFilter = debounce(() => {
 		const low = this._value.toLowerCase();

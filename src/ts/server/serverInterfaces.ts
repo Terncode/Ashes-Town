@@ -153,7 +153,7 @@ export interface ServerMap extends IMap<ServerRegion> {
 	instance: string | undefined;
 	defaultTile: TileType;
 	state: MapState;
-	regions: ServerRegion[];
+	__regions: ServerRegion[];
 	spawnArea: Rect;
 	spawns: Map<string, Rect>;
 	lockedTiles: Set<number>;

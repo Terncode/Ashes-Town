@@ -31,7 +31,7 @@ export function toFriendOnline(client: IClient): FriendStatusData {
 		accountName: client.accountName,
 		status: FriendStatusFlags.Online,
 		entityId: client.pony.id,
-		crc: client.pony.crc,
+		__crc: client.pony.__crc,
 		name: client.pony.name,
 		nameBad: client.pony.nameBad,
 		info: client.pony.infoSafe,

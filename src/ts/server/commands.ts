@@ -794,7 +794,7 @@ export function createCommands(world: World): Command[] {
 			saySystem(client, `restoration is ${options.restoreTerrain ? 'on' : 'off'}`);
 		}),
 		command(['resettiles'], '/resettiles - reset tiles to original state', 'admin', ({ }, client) => {
-			for (const region of client.map.regions) {
+			for (const region of client.map.__regions) {
 				resetTiles(client.map, region);
 			}
 		}),
@@ -1044,7 +1044,7 @@ export function createCommands(world: World): Command[] {
 		// 	clearMap(world, client.map, serializeMapIgnore);
 		// }),
 		BETA && command(['test'], '', 'superadmin', ({ }, client) => {
-			client.map.regions.forEach(region => {
+			client.map.__regions.forEach(region => {
 				console.log(region.x, region.y, region.colliders.length);
 			});
 		}),

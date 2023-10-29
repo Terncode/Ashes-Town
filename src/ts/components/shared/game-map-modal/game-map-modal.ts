@@ -9,7 +9,6 @@ import { toWorldX, toWorldY, worldToMiniMapX, worldToMiniMapY } from '../../../c
 import { createCanvas } from 'canvas';
 import { attachDebugMethod, clamp,  distance,  point } from '../../../common/utils';
 import { Point } from '../../../common/interfaces/interfaces';
-import { symGameMap } from '../../../common/symbols';
 import { faMagnifyingGlassMinus, faMagnifyingGlassPlus, faTimes } from '../../../generated/fa-icons';
 import { disableImageSmoothing } from '../../../common/canvasUtils';
 //import { FixLengthArray } from '../../../common/utilClasses';
@@ -100,7 +99,7 @@ export class gameMapModal implements OnInit, OnDestroy {
 		return indexOf;
 	}
 	get location() {
-		return this.game[symGameMap].minimap.enforcePoint || this.game.player || point(0, 0);
+		return this.game.__map.minimap.enforcePoint || this.game.__player || point(0, 0);
 	}
 	draw = () => {
 		const rect = this.r.getBoundingClientRect();
@@ -115,7 +114,7 @@ export class gameMapModal implements OnInit, OnDestroy {
 		const rx = regionsX * REGION_WIDTH / MINIMAP_SCALE;
 		const ry = regionsY * REGION_HEIGHT / MINIMAP_SCALE;
 
-		const player = this.game.player;
+		const player = this.game.__player;
 
 		const ctx = canvas.getContext('2d')!;
 		disableImageSmoothing(ctx);
@@ -176,8 +175,8 @@ export class gameMapModal implements OnInit, OnDestroy {
 		const regionWidth = REGION_WIDTH * this.scale;
 		const minimapScale = MINIMAP_SCALE * this.scale;
 
-		const regionsX = this.game[symGameMap].minimap.regionsX;
-		const regionsY = this.game[symGameMap].minimap.regionsY;
+		const regionsX = this.game.__map.minimap.regionsX;
+		const regionsY = this.game.__map.minimap.regionsY;
 
 		const wMax = (((regionsX * regionWidth) / minimapScale) - (width / this.scale));
 		const hMax = (((regionsY * regionHeight) / minimapScale) - (height / this.scale));
@@ -275,7 +274,7 @@ export class gameMapModal implements OnInit, OnDestroy {
 			return undefined;
 		}
 		this.imageMap.set(key, null);
-		this.game.model.getMapTile(this.game[symGameMap].minimap.name, x, y).then(img => {
+		this.game.__model.getMapTile(this.game.__map.minimap.name, x, y).then(img => {
 			if (DEV) {
 				const image = createCanvas(REGION_WIDTH, REGION_HEIGHT);
 				const ctx = image.getContext('2d')!;

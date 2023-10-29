@@ -36,9 +36,9 @@ export function isPonyInParty(party: PartyInfo | undefined, pony: Pony, pending:
 }
 
 export function isPartyLeader(game: PonyTownGame): boolean {
-	return game.party !== undefined && game.player !== undefined && game.player.id === game.party.leaderId;
+	return game.__party !== undefined && game.__player !== undefined && game.__player.id === game.__party.leaderId;
 }
 
 export function isInParty(game: PonyTownGame): boolean {
-	return game.party !== undefined && game.party.members.length > 0;
+	return game.__party !== undefined && game.__party.members.length > 0;
 }

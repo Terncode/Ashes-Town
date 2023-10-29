@@ -50,7 +50,7 @@ export class CharacterSelect {
 		return this.model.pony;
 	}
 	get canNew() {
-		return !this.joining && this.model.account && this.model.account.characterCount < this.model.characterLimit;
+		return !this.joining && this.model.__account && this.model.__account.characterCount < this.model.characterLimit;
 	}
 	get canEdit() {
 		return !this.joining;
@@ -60,7 +60,7 @@ export class CharacterSelect {
 			&& !!this.pony.id && this.error !== VERSION_ERROR;
 	}
 	get hasPonies() {
-		return !!this.model.ponies.length;
+		return !!this.model.__ponies.length;
 	}
 	select(pony: PonyObject) {
 		if (pony) {

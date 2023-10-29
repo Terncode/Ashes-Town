@@ -29,7 +29,6 @@ import { ButtMarkEditorState } from '../../shared/butt-mark-editor/butt-mark-edi
 import { parseColorWithAlpha } from '../../../common/color';
 import { definedLocalization } from '../../../client/gameUtils';
 import * as lang from '../../../client/localization/langApp';
-import { symModelSavePony, symPonyInfo } from '../../../common/symbols';
 import { Subscription } from 'rxjs';
 import { SettingsService } from '../../services/settingsService';
 import { customPrompt } from '../../../client/popups/prompt';
@@ -203,7 +202,7 @@ export class Character implements OnInit, OnDestroy {
 		}
 	}
 	get account() {
-		return this.model.account;
+		return this.model.__account;
 	}
 	get loading() {
 		return this.model.loading || this.model.updating;
@@ -215,7 +214,7 @@ export class Character implements OnInit, OnDestroy {
 		return this.gameService.playing;
 	}
 	get previewInfo() {
-		return this.previewPony ? this.previewPony[symPonyInfo] : this.pony[symPonyInfo];
+		return this.previewPony ? this.previewPony.__ponyInfo : this.pony.__ponyInfo;
 	}
 	get previewName() {
 		return this.previewPony ? this.previewPony.name : this.pony.name;
@@ -250,7 +249,7 @@ export class Character implements OnInit, OnDestroy {
 		return this.info.customOutlines;
 	}
 	get ponies() {
-		return this.model.ponies;
+		return this.model.__ponies;
 	}
 	get pony() {
 		return this.model.pony;
@@ -259,7 +258,7 @@ export class Character implements OnInit, OnDestroy {
 		this.model.selectPony(value);
 	}
 	get info() {
-		return this.pony[symPonyInfo]!;
+		return this.pony.__ponyInfo!;
 	}
 	get maneFill() {
 		return getBaseFill(this.info.mane);
@@ -388,8 +387,8 @@ export class Character implements OnInit, OnDestroy {
 		if (this.model.supportWall) {
 			this.router.navigate(['/']);
 		}
-		if (this.model.account) {
-			this.tags.push(...getAvailableTags(this.model.account));
+		if (this.model.__account) {
+			this.tags.push(...getAvailableTags(this.model.__account));
 		}
 
 		this.sites = this.model.sites.filter(s => !!s.name);
@@ -488,7 +487,7 @@ export class Character implements OnInit, OnDestroy {
 			this.deleting = false;
 			this.savingLocked = true;
 
-			this.model[symModelSavePony](this.pony)
+			this.model.__savePony(this.pony)
 				.catch((e: Error) => this.error = e.message)
 				.then(() => delay(2000))
 				.then(() => this.savingLocked = false);
@@ -553,7 +552,7 @@ export class Character implements OnInit, OnDestroy {
 	}
 	private importPony(data: string) {
 		if (DEVELOPMENT) {
-			this.pony[symPonyInfo] = decompressPonyString(data, true);
+			this.pony.__ponyInfo = decompressPonyString(data, true);
 			const t = decompressPonyString(data, false);
 			console.log(JSON.stringify(t, undefined, 2));
 		}
@@ -622,7 +621,7 @@ export class Character implements OnInit, OnDestroy {
 						continue;
 					}
 					duplicate.add(info);
-					const exist = this.model.account?.ponies?.some(p => p.info === info);
+					const exist = this.model.__account?.ponies?.some(p => p.info === info);
 					if (exist) {
 						failed++;
 						errorMessage = 'Duplicate character has been found that already exists on your account';
@@ -632,12 +631,12 @@ export class Character implements OnInit, OnDestroy {
 						const pony: PonyObject = {
 							name,
 							id: '',
-							info,
+							info: info,
 							desc,
-							[symPonyInfo]: decompressPonyString(info, true),
+							__ponyInfo: decompressPonyString(info, true),
 						};
 
-						await this.model[symModelSavePony](pony, true);
+						await this.model.__savePony(pony, true);
 						imported++;
 					}
 				} catch (e) {

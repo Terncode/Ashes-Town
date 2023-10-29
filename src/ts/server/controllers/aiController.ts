@@ -35,7 +35,7 @@ export class AIcontroller implements Controller {
 	}
 	private getActualPlayerCount(map: ServerMap) {
 		const clients = new Set<IClient>();
-		for (const region of map.regions) {
+		for (const region of map.__regions) {
 			for (const client of region.subClients) {
 				clients.add(client);
 			}

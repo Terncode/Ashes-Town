@@ -2,7 +2,6 @@ import { Texture2D } from '../../graphics/webgl/texture2d';
 import { WHITE, SHADOW_COLOR } from '../colors';
 import { Animator } from '../animator';
 import { Language } from '../localization';
-import { symPalettePonyInfo, symPonyInfo } from '../symbols';
 import { Season, Holiday, Weather, MapType } from './commonInterfaces';
 
 export type Log = (...args: any[]) => void;
@@ -559,7 +558,7 @@ export const enum InteractAction {
 export interface EntityPart {
 	// info
 	name?: string;
-	crc?: number;
+	__crc?: number;
 	tag?: string;
 	fake?: boolean;
 
@@ -711,7 +710,7 @@ export interface FakeEntity {
 	id: number;
 	type: number;
 	name?: string;
-	crc?: number;
+	__crc?: number;
 }
 
 export const enum DoAction {
@@ -735,8 +734,7 @@ export interface Pony extends Entity {
 	inTheAirDelay: number;
 	hold: number;
 	attackAnimation: number;
-	//palettePonyInfo: PalettePonyInfo | undefined;
-	[symPalettePonyInfo]: PalettePonyInfo | undefined
+	__palettePonyInfo: PalettePonyInfo | undefined;
 	headAnimation: HeadAnimation | undefined;
 	batch: Batch | undefined;
 	discardBatch: boolean;
@@ -756,7 +754,7 @@ export interface Pony extends Entity {
 	name: string | undefined;
 	tag: string | undefined;
 	site: SocialSite | undefined;
-	modInfo: ModInfo | undefined;
+	_modInfo: ModInfo | undefined;
 	ex: boolean; // extended data indicator, sent in extended options
 
 	// effect animations
@@ -974,7 +972,7 @@ export interface FriendStatusData {
 	entityId?: number;
 	name?: string;
 	info?: string;
-	crc?: number;
+	__crc?: number;
 	nameBad?: boolean;
 }
 
@@ -1445,23 +1443,23 @@ export interface WorldMap extends IMap<Region | undefined> {
 	flags: MapFlags;
 	tileTime: number;
 	entities: Entity[];
-	entitiesDrawable: Entity[];
-	entitiesWithNames: Entity[];
-	entitiesWithAlwaysVisibleTags: Entity[];
-	entitiesWithChat: Entity[];
-	entitiesMoving: Entity[];
-	entitiesTriggers: Entity[];
-	entitiesLight: Entity[];
-	entitiesLightSprite: Entity[];
-	entitiesWithHealth: Entity[];
-	entitiesById: Map<number, Entity>;
-	poniesToDecode: Pony[];
+	__entitiesDrawable: Entity[];
+	__entitiesWithNames: Entity[];
+	__entitiesWithAlwaysVisibleTags: Entity[];
+	__entitiesWithChat: Entity[];
+	__entitiesMoving: Entity[];
+	__entitiesTriggers: Entity[];
+	__entitiesLight: Entity[];
+	__entitiesLightSprite: Entity[];
+	__entitiesWithHealth: Entity[];
+	__entitiesById: Map<number, Entity>;
+	__poniesToDecode: Pony[];
 	width: number;
 	height: number;
 	regionsX: number;
 	regionsY: number;
 	defaultTile: TileType;
-	regions: (Region | undefined)[];
+	__regions: (Region | undefined)[];
 	minRegionX: number;
 	minRegionY: number;
 	maxRegionX: number;
@@ -1855,7 +1853,7 @@ export interface PonyObject {
 	}
 	lastUsed?: string;
 	creator?: string;
-	[symPonyInfo]?: PonyInfo;
+	__ponyInfo?: PonyInfo;
 	hideSupport?: boolean;
 	respawnAtSpawn?: boolean;
 }
@@ -2468,8 +2466,8 @@ export interface DrawOptions {
 	gameTime: number;
 	lightColor: number;
 	shadowColor: number;
-	drawHidden: boolean;
-	debug: DebugFlags;
+	__drawHidden: boolean;
+	__debug: DebugFlags;
 	engine: Engine;
 	season: Season;
 	holiday: Holiday;
@@ -2484,8 +2482,8 @@ export const defaultDrawOptions: DrawOptions = {
 	gameTime: 0,
 	lightColor: WHITE,
 	shadowColor: SHADOW_COLOR,
-	drawHidden: false,
-	debug: {},
+	__drawHidden: false,
+	__debug: {},
 	engine: Engine.Default,
 	season: Season.Summer,
 	holiday: Holiday.None,
@@ -2572,7 +2570,7 @@ export interface IMap<TRegion> {
 	height: number;
 	regionsX: number;
 	regionsY: number;
-	regions: TRegion[];
+	__regions: TRegion[];
 }
 
 export interface FontPalettes {

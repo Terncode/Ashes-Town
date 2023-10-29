@@ -15,14 +15,14 @@ export class MoneyButtons {
 	constructor(private game: PonyTownGame) { }
 
 	incrementDecrementMoney(value: number) {
-		const maxTransaction = this.game.money < MAX_MONEY_TRANSFER ? this.game.money : MAX_MONEY_TRANSFER;
+		const maxTransaction = this.game.__money < MAX_MONEY_TRANSFER ? this.game.__money : MAX_MONEY_TRANSFER;
 		const newValue = clamp(this.value + value, 0, maxTransaction);
 		this.valueChange.emit(newValue);
 		this.value = newValue;
 	}
 
 	get render100() {
-		return this.game.money > 150;
+		return this.game.__money > 150;
 	}
 }
 

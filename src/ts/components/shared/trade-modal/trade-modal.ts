@@ -7,7 +7,6 @@ import { canAddItemToInventory, countItemsInInventoryByHash, getInventoryItemByH
 import * as lang from '../../../client/localization/langTradeModal';
 import { definedLocalization } from '../../../client/gameUtils';
 import { entityButtonAction, getItemButton, toyButtonAction } from '../../../client/buttonActions';
-import { symGameSocket } from '../../../common/symbols';
 import { encodeTradeHash } from '../../../common/encoders/userInteractable';
 import { toys } from '../../../common/toys';
 
@@ -75,7 +74,7 @@ export class TradeModal implements OnInit, OnDestroy {
 		if (trade.type === TradeType.Inventory) {
 			const c = this.haveCache.get(trade.id);
 			if (c === undefined) {
-				const count = countItemsInInventoryByHash(trade.id, this.game.inventory);
+				const count = countItemsInInventoryByHash(trade.id, this.game.__inventory);
 				this.haveCache.set(trade.id, count);
 				return count;
 			} else {
@@ -91,19 +90,19 @@ export class TradeModal implements OnInit, OnDestroy {
 		if (!trade.buyPrice)
 			return false;
 
-		if (this.game.money < trade.buyPrice) {
+		if (this.game.__money < trade.buyPrice) {
 			return false;
 		}
 		if (this.isInventoryTrade(trade)) {
 			const exist = this.canAdd.get(trade.id);
 			if (exist === undefined) {
-				const emptySpace = this.game.inventory.items.filter(i => !i).length;
+				const emptySpace = this.game.__inventory.items.filter(i => !i).length;
 				if (emptySpace) {
 					this.canAdd.set(trade.id, true);
 					return true;
 				}
 				const item = getInventoryItemByHash(trade.id)!;
-				const value = canAddItemToInventory(item(1)!, this.game.inventory, getInventorySlotsCount(this.game.model.supporter));
+				const value = canAddItemToInventory(item(1)!, this.game.__inventory, getInventorySlotsCount(this.game.__model.supporter));
 				this.canAdd.set(trade.id, value);
 			}
 			return exist;
@@ -122,13 +121,13 @@ export class TradeModal implements OnInit, OnDestroy {
 		if (this.fullInv === undefined) {
 			for (const trade of this.tradeData.trades) {
 				if (this.isInventoryTrade(trade)) {
-					const emptySpace = this.game.inventory.items.filter(i => !i).length;
+					const emptySpace = this.game.__inventory.items.filter(i => !i).length;
 					if (emptySpace) {
 						this.fullInv = false;
 						return false;
 					}
 					const item = getInventoryItemByHash(trade.id)!;
-					const value = canAddItemToInventory(item(1)!, this.game.inventory, getInventorySlotsCount(this.game.model.supporter));
+					const value = canAddItemToInventory(item(1)!, this.game.__inventory, getInventorySlotsCount(this.game.__model.supporter));
 
 					const result = value || this.canSellTrade(trade);
 					if (result) {
@@ -190,12 +189,12 @@ export class TradeModal implements OnInit, OnDestroy {
 		}
 	}
 	async trade(trade: DetailedTrade, sell: boolean) {
-		if ((!this.game[symGameSocket] || !this.game[symGameSocket]!.isConnected)) {
+		if ((!this.game.__socket || !this.game.__socket!.isConnected)) {
 			return this.close.emit();
 		}
 		try {
 			const price = (sell ? trade.sellPrice : trade.buyPrice) || 0;
-			await this.game[symGameSocket]!.server.interactInterface(IntractableInterfaceType.Trade, this.tradeData.id, trade.id, encodeTradeHash(price, sell));
+			await this.game.__socket!.server.interactInterface(IntractableInterfaceType.Trade, this.tradeData.id, trade.id, encodeTradeHash(price, sell));
 			this.haveCache.clear();
 			this.canAdd.clear();
 			if (this.selected && !this.canTrade(this.selected)) {
@@ -252,7 +251,7 @@ export class TradeModal implements OnInit, OnDestroy {
 		return this.selected ? this.selected.sellPrice : 0;
 	}
 	get money() {
-		return this.game.money;
+		return this.game.__money;
 	}
 	getLang(index: number) {
 		return definedLocalization.get(index);

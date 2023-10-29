@@ -5,7 +5,6 @@ import { WeatherHandler, WorldMap, Region, WeatherDetails } from '../../common/i
 import { FlashHandler } from './flashHandler';
 import {  addEntity, forEachRegion, removeEntityDirectly, getRegionBoundsCords } from '../worldMap';
 import { fog, /*FOG_HEIGHT, FOG_WIDTH*/ } from '../../common/entities';
-import { symGameMap } from '../../common/symbols';
 import { getRegionGlobal } from '../../common/region';
 import { setPaletteManager } from '../../common/paletteManager';
 
@@ -69,14 +68,14 @@ export class FogHandler implements WeatherHandler  {
 	}
 	private addFogEffects() {
 		setPaletteManager(this.game.paletteManager);
-		forEachRegion(this.game[symGameMap], region => {
-			this.addFogEffectToRegion(this.game[symGameMap], region);
+		forEachRegion(this.game.__map, region => {
+			this.addFogEffectToRegion(this.game.__map, region);
 		});
 	}
 	private removeFog() {
-		const effects = this.game[symGameMap].entities.filter(e => e.id === 0 && e.type === fog.type);
+		const effects = this.game.__map.entities.filter(e => e.id === 0 && e.type === fog.type);
 		for (const entity of effects) {
-			removeEntityDirectly(this.game[symGameMap], entity);
+			removeEntityDirectly(this.game.__map, entity);
 		}
 		this.fogSprites.clear();
 	}

@@ -17,14 +17,14 @@ export class ChangelogPopupButton implements OnDestroy, OnInit {
 	constructor(private modalService: BsModalService, private game: PonyTownGame) {}
 
 	ngOnInit() {
-		this.subscription = this.game.model.accountChanged.subscribe(() => {
+		this.subscription = this.game.__model.accountChanged.subscribe(() => {
 			this.openIfShouldOpen();
 		});
 		this.openIfShouldOpen();
 	}
 
 	openIfShouldOpen() {
-		if (!this.game.model.account)
+		if (!this.game.__model.__account)
 			return;
 
 		const changelogVersion = this.game.settings.account?.changelogVersion;

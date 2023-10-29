@@ -29,7 +29,7 @@ export class TOSModal implements OnInit, OnDestroy {
 		private sanitizer: DomSanitizer,
 	) {}
 	ngOnInit() {
-		if (this.game.model.account) {
+		if (this.game.__model.__account) {
 			this.language = this.languages.find(l => l.short === this.game.settings.account.language) || this.languages[0];
 		}
 		this.updateIFrameUrl();

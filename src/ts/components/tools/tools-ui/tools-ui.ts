@@ -98,9 +98,9 @@ export class ToolsUI implements OnInit, OnDestroy {
 		const m = () => {
 			return this.mod;
 		};
-		Object.defineProperty(this.game.model, 'mod' , {get() { return m(); }});
+		Object.defineProperty(this.game.__model, 'mod' , {get() { return m(); }});
 		Object.defineProperty(this.game, 'mod' , {get() { return m(); }});
-		this.selected.modInfo = {};
+		this.selected._modInfo = {};
 
 		this.selected.name = 'Offline Pony';
 		this.selected.site = {
@@ -109,11 +109,11 @@ export class ToolsUI implements OnInit, OnDestroy {
 			provider: 'twitter',
 			url: 'https://twitter.com/offlinepony',
 		};
-		game.player = {
+		game.__player = {
 			id: 123,
 			name: 'Player pony',
 		} as any;
-		game.party = {
+		game.__party = {
 			leaderId: 0,
 			members: [
 				{ id: 1, leader: true, offline: false, pending: false, pony: offlinePony, self: false },
@@ -204,9 +204,9 @@ export class ToolsUI implements OnInit, OnDestroy {
 	}
 	set isPartyLeader(value: boolean) {
 		if (value) {
-			this.game.party!.leaderId = this.game.player!.id;
+			this.game.__party!.leaderId = this.game.__player!.id;
 		} else {
-			this.game.party!.leaderId = 1;
+			this.game.__party!.leaderId = 1;
 		}
 	}
 	get chatlogOpacity() {
@@ -260,7 +260,7 @@ export class ToolsUI implements OnInit, OnDestroy {
 		];
 	}
 	get selectedRole() {
-		switch (this.game.mod) {
+		switch (this.game.__mod) {
 			case RoleState.None:
 				return 'None';
 			case RoleState.Op:
@@ -284,11 +284,11 @@ export class ToolsUI implements OnInit, OnDestroy {
 		}
 	}
 	toggleAlert() {
-		if (this.selected.modInfo) {
-			if (this.selected.modInfo.alert) {
-				this.selected.modInfo.alert = undefined;
+		if (this.selected._modInfo) {
+			if (this.selected._modInfo.alert) {
+				this.selected._modInfo.alert = undefined;
 			} else {
-				this.selected.modInfo.alert = {
+				this.selected._modInfo.alert = {
 					message: 'test',
 					expires: new Date(Date.now() + WEEK).toISOString(),
 				};
@@ -299,13 +299,13 @@ export class ToolsUI implements OnInit, OnDestroy {
 	setRole(value: RoleDesc) {
 		this.mod = value.id;
 		if (this.mod === 0) {
-			this.selected.modInfo = {};
+			this.selected._modInfo = {};
 		} else {
 			const ban = this.model.modCheck.actions.find((a: any) => a.action === ModAction.Ban);
 			ban.includeTimeouts = {
 				perma: true,
 			};
-			this.selected.modInfo = {
+			this.selected._modInfo = {
 				account: 'offline-pony [abc]',
 				country: 'PL',
 				language: 'pl',
@@ -313,14 +313,14 @@ export class ToolsUI implements OnInit, OnDestroy {
 				age: 12,
 			};
 			if (this.mod <= 1) {
-				this.selected.modInfo.country = undefined;
-				this.selected.modInfo.language = undefined;
+				this.selected._modInfo.country = undefined;
+				this.selected._modInfo.language = undefined;
 				ban.includeTimeouts = {
 					perma: false,
 				};
 			}
 			if (this.mod > 2) {
-				this.selected.modInfo.extra = {
+				this.selected._modInfo.extra = {
 					button: 'Open in new tab',
 					url: '',
 				};

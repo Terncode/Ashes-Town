@@ -5,7 +5,6 @@ import { BsModalService, ModalOptions } from 'ngx-bootstrap/modal';
 import { IntractableInterfaceType, WarpData, WarpPoint } from '../../../common/interfaces/interfaces';
 import { definedLocalization } from '../../../client/gameUtils';
 import * as lang from '../../../client/localization/langTradeModal';
-import { symGameSocket } from '../../../common/symbols';
 import { UserInput } from '../../../client/input/input';
 @Component({
 	selector: 'warp-modal',
@@ -108,11 +107,11 @@ export class WarpModal implements OnInit, OnDestroy {
 	// 	return definedLocalization.get(index);
 	// }
 	async action(warp: WarpPoint) {
-		if ((!this.game[symGameSocket] || !this.game[symGameSocket]!.isConnected)) {
+		if ((!this.game.__socket || !this.game.__socket!.isConnected)) {
 			return this.close.emit();
 		}
 		try {
-			await this.game[symGameSocket]!.server.interactInterface(IntractableInterfaceType.Warp, this.warpData!.id, warp.id);
+			await this.game.__socket!.server.interactInterface(IntractableInterfaceType.Warp, this.warpData!.id, warp.id);
 		} catch (error) {
 			DEVELOPMENT && console.error(error);
 

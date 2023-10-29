@@ -153,7 +153,7 @@ export function createHouseMap(world: World, instanced: boolean, _template = fal
 		addSpawnPointIndicators(world, map);
 	}
 
-	for (const region of map.regions) {
+	for (const region of map.__regions) {
 		resetRegionUpdates(region);
 	}
 
@@ -167,7 +167,7 @@ export function createHouseMap(world: World, instanced: boolean, _template = fal
 }
 
 export function resetHouseMap(map: ServerMap) {
-	for (const { tiles } of map.regions) {
+	for (const { tiles } of map.__regions) {
 		for (let i = 0; i < tiles.length; i++) {
 			tiles[i] = TileType.Wood;
 		}
@@ -175,7 +175,7 @@ export function resetHouseMap(map: ServerMap) {
 }
 
 function findEntityByType(map: ServerMap, type: number) {
-	for (const region of map.regions) {
+	for (const region of map.__regions) {
 		for (const entity of region.entities) {
 			if (entity.type === type) {
 				return entity;
