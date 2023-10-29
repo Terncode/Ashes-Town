@@ -11,7 +11,7 @@ import { boopAction, upAction, downAction, turnHeadAction, interact } from './pl
 import { ACTIONS_LIMIT, COMMAND_ACTION_TIME_DELAY } from '../common/constants';
 import { cloneDeep, hasFlag, pushUniq } from '../common/utils';
 import { boop, defaultHeadFrame, stand, sneeze, yawn, lie, sit, fly, laugh, kiss, excite, nod } from '../common/ponyAnimations';
-import { createDefaultPony, syncLockedPonyInfo, toPalette, mockPaletteManager } from '../common/ponyInfo';
+import { createDefaultPony, syncLockedPonyInfo, toPalette } from '../common/ponyInfo';
 import {
 	ACTION_EXPRESSION_EYE_COLOR, ACTION_EXPRESSION_BG, ACTION_ACTION_COAT_COLOR, WHITE, HEARTS_COLOR,
 	ACTION_COMMAND_BG, BLACK, ACTION_ACTION_BG, blushColor, RED
@@ -27,12 +27,12 @@ import { fontPal } from '../common/fonts';
 import { isPonyLying, isPonySitting, isPonyStanding, isPonyFlying, isPonyDrunkStanding, isPonyDrunkSitting, isPonyDrunk } from '../common/entityUtils';
 import { canPonyFly } from './pony';
 import { apple2, placeEntitiesTool, changeTileTool, changeWallsTool, } from '../common/entities';
-import { createPalette, fakePaletteManager } from '../common/mixins';
 import { getInventoryIcon, getInventoryItemById, holdableMap } from '../common/inventory';
 import { symGameMap } from '../common/symbols';
 import { UserInput } from './input/input';
 import { DefinedLocalization } from '../common/localization';
 import { spriteSheetsLoaded } from './loadSprites';
+import { createPaletteForPaletteManager, fakePaletteManager, mockPaletteManager } from '../common/paletteManager';
 
 const CANVAS_SIZE = 29;
 const ICON_SIZE = 16;
@@ -1042,7 +1042,7 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 
 						if (action.icon.spriteAnimated) {
 							const animated = action.icon.spriteAnimated;
-							const palette = createPalette(animated.palette);
+							const palette = createPaletteForPaletteManager(animated.palette);
 							const sprite = animated.frames[0];
 							const x = getX(sprite, action.icon.offset && action.icon.offset.x);
 							const y = getY(sprite, action.icon.offset && action.icon.offset.y);

@@ -20,7 +20,6 @@ import {
 } from './handlers';
 import { nameToHTML } from '../common/emoji';
 import { createLightData } from '../common/timeUtils';
-import { mockPaletteManager } from '../common/ponyInfo';
 import { defaultPalette } from '../generated/sprites';
 import { shoot } from './gunsLogic';
 import { symGameMap } from '../common/symbols';
@@ -30,6 +29,7 @@ import { ClientActionsTemplate } from '../common/clientActionsTemplate';
 import { isPony } from '../common/entityUtils';
 import { toWorldX, toWorldY } from '../common/positionUtils';
 import { centerCameraOn, updateCamera } from '../common/camera';
+import { mockPaletteManager } from '../common/paletteManager';
 
 function findPonyById(map: WorldMap, id: number) {
 	const entity = findEntityById(map, id);

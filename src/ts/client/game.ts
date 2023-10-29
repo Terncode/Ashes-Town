@@ -57,7 +57,6 @@ import { fontSmallPal, fontSmall, fontMono } from '../common/fonts';
 import { drawText, drawOutlinedText, measureText } from '../graphics/spriteFont';
 import { initializeToys, initializeGuns } from './ponyDraw';
 import { ErrorReporter } from '../components/services/errorReporter';
-import { mockPaletteManager } from '../common/ponyInfo';
 import { timeStart, timeEnd, timingCollate, timeReset } from '../common/timing';
 import { createFrameBuffer, bindFrameBuffer, unbindFrameBuffer, disposeFrameBuffer } from '../graphics/webgl/frameBuffer';
 import { WebGL, initWebGL, disposeWebGL, initWebGLResources } from './webgl';
@@ -79,6 +78,7 @@ import { loadAndInitSpriteSheets } from './loadSprites';
 import { WorldEditor } from './worldEditor';
 import { isCollidingPathFinder } from '../common/region';
 import { Season, Holiday, MapType } from '../common/interfaces/commonInterfaces';
+import { mockPaletteManager } from '../common/paletteManager';
 const { normalSpriteSheet, paletteSpriteSheet,  defaultPalette } = sprites;
 
 interface Minimap {

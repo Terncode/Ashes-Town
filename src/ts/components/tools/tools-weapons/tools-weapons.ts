@@ -10,7 +10,6 @@ import { createAnEntity, getEntityTypeName } from '../../../common/entities';
 import { getHitboxBounds } from '../../../common/entityUtils';
 import { defaultWorldState, DrawPonyOptions, Point, PonyState, WeaponDescriptionMelee } from '../../../common/interfaces/interfaces';
 import { defaultPonyState, defaultDrawPonyOptions } from '../../../common/ponyHelpers';
-import { mockPaletteManager } from '../../../common/ponyInfo';
 import { holdWeapons } from '../../../common/weapons';
 import { faHome } from '../../../client/icons';
 import { paletteSpriteSheet } from '../../../generated/sprites';
@@ -20,6 +19,7 @@ import { drawOutlineRect } from '../../../graphics/graphicsUtils';
 import { toScreenX, toScreenY, toWorldX, toWorldY } from '../../../common/positionUtils';
 import { clamp, point } from '../../../common/utils';
 import { symPalettePonyInfo } from '../../../common/symbols';
+import { mockPaletteManager } from '../../../common/paletteManager';
 
 const DEFAULT_STATE = defaultPonyState();
 const DEFAULT_OPTIONS = defaultDrawPonyOptions();

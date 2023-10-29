@@ -27,13 +27,13 @@ import { customConfirm } from '../../../client/popups/confirm';
 import { convertToysToNewFormat, hasToyUnlocked2, Toy, toys, unlockToy2 } from '../../../common/toys';
 import { DefinedLocalization } from '../../../common/localization';
 import { initializeToys } from '../../../client/ponyDraw';
-import { mockPaletteManager } from '../../../common/ponyInfo';
 import { redrawActionButtons } from '../../../client/game';
 import { customAlert } from '../../../client/popups/alert';
 import { createSupporterChanges } from '../../../client/adminHtmlUtils';
 import { compareByName, getAge, getTranslationUrl, SupporterChange, supporterData } from '../../../common/admin/adminUtils';
 import { loadAndInitSpriteSheets } from '../../../client/loadSprites';
 import { Account, Auth, Character, NMMEvent, OriginInfoBase, SupporterInvite } from '../../../common/interfaces/dbInterfaces';
+import { mockPaletteManager } from '../../../common/paletteManager';
 
 const defaultLimit = 15;
 const defaultDuplicatesLimit = 10;

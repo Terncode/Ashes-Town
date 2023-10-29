@@ -8,9 +8,9 @@ import {
 import * as sprites from '../generated/sprites';
 import { HEAD_ACCESSORY_OFFSETS, EXTRA_ACCESSORY_OFFSETS, EAR_ACCESSORY_OFFSETS } from '../common/offsets';
 import { createAnEntity } from '../common/entities';
-import { mockPaletteManager } from '../common/ponyInfo';
 import { empty } from '../common/utils';
 import { Season, Holiday } from '../common/interfaces/commonInterfaces';
+import { mockPaletteManager } from '../common/paletteManager';
 
 export const PONY_WIDTH = 80;
 export const PONY_HEIGHT = 70;

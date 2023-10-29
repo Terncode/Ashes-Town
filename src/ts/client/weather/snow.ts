@@ -5,9 +5,9 @@ import { random } from '../../lodash';
 import { PonyTownGame } from '../game';
 import { toWorldY } from '../../common/positionUtils';
 import { symGameMap } from '../../common/symbols';
-import { setPaletteManager } from '../../common/mixins';
 import { getRegionGlobal } from '../../common/region';
 import { Weather } from '../../common/interfaces/commonInterfaces';
+import { setPaletteManager } from '../../common/paletteManager';
 interface EntityLife {
 	entity: Entity;
 	speed: number;

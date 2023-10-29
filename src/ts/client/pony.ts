@@ -40,7 +40,7 @@ import {
 } from './spriteAnimations';
 import { rect } from '../common/rect';
 import { hasDrawLight, hasLightSprite } from './draw';
-import { ponyColliders, ponyCollidersBounds, setPaletteManager } from '../common/mixins';
+import { ponyColliders, ponyCollidersBounds } from '../common/mixins';
 import { PonyTownGame } from './game';
 import { playEffect } from './handlers';
 import * as sprites from '../generated/sprites';
@@ -51,6 +51,7 @@ import { symGameMap, symPalettePonyInfo } from '../common/symbols';
 import { random } from '../lodash';
 import { holdWeapons, isMeleeWeapon } from '../common/weapons';
 import { MapType } from '../common/interfaces/commonInterfaces';
+import { setPaletteManager } from '../common/paletteManager';
 
 const flyY = 15;
 const lightExtentX = 100;

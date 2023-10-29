@@ -2,7 +2,7 @@ import { Component, OnInit, HostListener, ElementRef, ViewChild } from '@angular
 import { findLastIndex, compact } from 'lodash';
 import { removeItem, containsPoint, isKeyEventInvalid, cloneDeep, att } from '../../../common/utils';
 import * as sprites from '../../../generated/sprites';
-import { setPaletteManager, pickable, getRenderableBounds, createPalette } from '../../../common/mixins';
+import { pickable, getRenderableBounds } from '../../../common/mixins';
 import { parseColor, withAlphaFloat } from '../../../common/color';
 import { PaletteManager, releasePalette } from '../../../graphics/paletteManager';
 import { PaletteSpriteBatch, Rect, PaletteRenderable, Dict, Entity, EntityPart, DrawOptions } from '../../../common/interfaces/interfaces';
@@ -13,7 +13,7 @@ import { drawCanvas, ContextSpriteBatch } from '../../../graphics/contextSpriteB
 import { AgDragEvent } from '../../shared/directives/agDrag';
 import { faHome, faSave, faEraser, faTrash, faPlus, faCrosshairs } from '../../../client/icons';
 import { StorageService } from '../../services/storageService';
-import { mockPaletteManager, toPalette } from '../../../common/ponyInfo';
+import { toPalette } from '../../../common/ponyInfo';
 import { OFFLINE_PONY } from '../../../common/constants';
 import { drawPony } from '../../../client/ponyDraw';
 import { defaultPonyState, defaultDrawPonyOptions } from '../../../common/ponyHelpers';
@@ -22,6 +22,7 @@ import { decompressPonyString } from '../../../common/compressPony';
 import { disableImageSmoothing } from '../../../common/canvasUtils';
 import { toScreenX, toScreenYWithZ } from '../../../common/positionUtils';
 import { loadAndInitSpriteSheets } from '../../../client/loadSprites';
+import { setPaletteManager, createPaletteForPaletteManager, mockPaletteManager } from '../../../common/paletteManager';
 
 const COVER = parseColor('DeepSkyBlue');
 const COLLIDER = ORANGE;
@@ -396,8 +397,8 @@ function drawMixin(sprite: PaletteRenderable, dx: number, dy: number, paletteInd
 	if (SERVER && !TESTS)
 		return { bounds };
 
-	const defaultPalette = sprite.shadow && createPalette(sprites.defaultPalette);
-	const palette = createPalette(att(sprite.palettes, paletteIndex));
+	const defaultPalette = sprite.shadow && createPaletteForPaletteManager(sprites.defaultPalette);
+	const palette = createPaletteForPaletteManager(att(sprite.palettes, paletteIndex));
 
 	return {
 		bounds,

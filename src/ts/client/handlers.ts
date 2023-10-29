@@ -25,7 +25,6 @@ import { dismissSays } from '../graphics/graphicsUtils';
 import { decodeUpdate, readOneUpdate } from '../common/encoders/updateDecoder';
 import { updateEntityVelocity, getSaysTime } from '../common/entityUtils';
 import { decodePonyInfo } from '../common/compressPony';
-import { mockPaletteManager } from '../common/ponyInfo';
 import { yawn, laugh, sneeze, kiss, kissFly, kissFlyBug, excite, nod } from '../common/ponyAnimations';
 import {
 	findEntityById, setTile, removeEntity, addEntity, removeEntityDirectly, setRegion,
@@ -37,7 +36,7 @@ import { canCollideWith } from '../common/collision';
 import { hasDrawLight, hasLightSprite } from './draw';
 import { hasWalkableFlag } from '../common/walkable';
 import { getInventoryItemById } from '../common/inventory';
-import { createPalette, getBounds } from '../common/mixins';
+import { getBounds } from '../common/mixins';
 import * as sprites from '../generated/sprites';
 import { BLACK, WHITE } from '../common/colors';
 import { toScreenX, toScreenYWithZ } from '../common/positionUtils';
@@ -46,6 +45,7 @@ import { symGameMap, symGameSelected, symModelFriends, symPonyInfo, symPalettePo
 import { containsCyrillic } from '../common/stringUtils';
 import { decodeStringFromUint8Array } from '../common/binary/binaryUTF8';
 import { createBinaryReader, readUint16, readUint32, readUint8 } from '../common/binary/binaryReader';
+import { createPaletteForPaletteManager, mockPaletteManager } from '../common/paletteManager';
 
 
 function log(message: string) {
@@ -368,7 +368,7 @@ function mergeRects(rects: Rect[]) {
 	return rect(x, y, h, w);
 }
 
-const defaultPalette = createPalette(sprites.defaultPalette);
+const defaultPalette = createPaletteForPaletteManager(sprites.defaultPalette);
 function createItemEntity(options: any, id: number, x: number, y: number, paletteManager: PaletteManager): Entity {
 	const maxTime = 1500;
 	const halfTime = maxTime * 0.5;

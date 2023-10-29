@@ -1,6 +1,5 @@
 import { Component, OnInit, ElementRef, ViewChild } from '@angular/core';
 import * as sprites from '../../../generated/sprites';
-import { setPaletteManager } from '../../../common/mixins';
 import { parseColor, colorToCSS } from '../../../common/color';
 import { PaletteManager, releasePalette } from '../../../graphics/paletteManager';
 import { drawCanvas } from '../../../graphics/contextSpriteBatch';
@@ -9,6 +8,7 @@ import { SHADOW_COLOR, WHITE } from '../../../common/colors';
 import { PaletteRenderable } from '../../../common/interfaces/interfaces';
 import { faHome } from '../../../client/icons';
 import { loadAndInitSpriteSheets } from '../../../client/loadSprites';
+import { setPaletteManager } from '../../../common/paletteManager';
 
 const BG = parseColor('lightgreen');
 const DEFAULT_PALETTE = [0, 0xffffffff];

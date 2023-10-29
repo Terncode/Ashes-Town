@@ -11,12 +11,12 @@ import { MessageType, FontPalettes, Palette } from '../../../common/interfaces/i
 import { faHome, faStar } from '../../../client/icons';
 import * as sprites from '../../../generated/sprites';
 import { disableImageSmoothing } from '../../../common/canvasUtils';
-import { mockPaletteManager } from '../../../common/ponyInfo';
 import { fontPal, fontSmallPal } from '../../../common/fonts';
 import { measureText, drawText, drawOutlinedText, lineBreak, drawTextAligned, HAlign } from '../../../graphics/spriteFont';
 import { rect } from '../../../common/rect';
 import { colorToCSS } from '../../../common/color';
 import { loadAndInitSpriteSheets } from '../../../client/loadSprites';
+import { mockPaletteManager } from '../../../common/paletteManager';
 
 interface Message {
 	label: string;

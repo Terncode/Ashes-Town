@@ -15,13 +15,13 @@ import { createAnEntity, dummy, item, npc, pony } from '../../../common/entities
 import { Subscription, ToyButtonAction } from '../../../common/interfaces/interfaces';
 import { DefinedLocalization } from '../../../common/localization';
 import { defaultPonyState, defaultDrawPonyOptions } from '../../../common/ponyHelpers';
-import { mockPaletteManager } from '../../../common/ponyInfo';
 import { symPonyInfo } from '../../../common/symbols';
 import { Toy, toys } from '../../../common/toys';
 import { attachDebugMethod, empty, hasFlag, writeClipboard } from '../../../common/utils';
 import { debounce } from '../../../lodash';
 import { AdminModel } from '../../services/adminModel';
 import { Account, Character } from '../../../common/interfaces/dbInterfaces';
+import { mockPaletteManager } from '../../../common/paletteManager';
 
 interface ToyDef {
 	name: string;

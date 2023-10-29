@@ -13,7 +13,6 @@ import { createRegion } from '../../../common/region';
 import { deserializeTilesFromString } from '../../../common/compress';
 import { createTileSets, getTile } from '../../../common/tileUtils';
 import { createCamera } from '../../../common/camera';
-import { mockPaletteManager } from '../../../common/ponyInfo';
 import { isCritter } from '../../../common/entityUtils';
 import {
 	createAnEntity, cloud, pony, apple, apple2, orange, orange2, candy, gift1, gift2, appleGreen, appleGreen2, sewersVoidDev, stableDoor
@@ -27,6 +26,7 @@ import { colorToCSS } from '../../../common/color';
 import { saveCanvas } from '../../../client/saveAs';
 import { loadAndInitSpriteSheets } from '../../../client/loadSprites';
 import { Season, MapType, Holiday } from '../../../common/interfaces/commonInterfaces';
+import { mockPaletteManager } from '../../../common/paletteManager';
 
 export interface ToolsMapOtherInfo {
 	season: Season;

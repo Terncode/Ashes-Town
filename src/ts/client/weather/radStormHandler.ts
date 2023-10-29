@@ -6,8 +6,8 @@ import { FlashHandler } from './flashHandler';
 import {  addEntity, forEachRegion, removeEntityDirectly, getRegionBoundsCords } from '../worldMap';
 import { fog, /*FOG_HEIGHT, FOG_WIDTH*/ } from '../../common/entities';
 import { symGameMap } from '../../common/symbols';
-import { setPaletteManager } from '../../common/mixins';
 import { getRegionGlobal } from '../../common/region';
+import { setPaletteManager } from '../../common/paletteManager';
 
 export class FogHandler implements WeatherHandler  {
 	private readonly TRANSITION_TIME = 0.05;

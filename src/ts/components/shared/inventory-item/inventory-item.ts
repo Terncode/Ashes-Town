@@ -4,11 +4,11 @@ import { CreateInventoryItem, InventoryItem as InvItem, Point } from '../../../c
 import * as sprites from '../../../generated/sprites';
 import { ContextSpriteBatch } from '../../../graphics/contextSpriteBatch';
 import { TRANSPARENT, WHITE } from '../../../common/colors';
-import { mockPaletteManager } from '../../../common/ponyInfo';
 import { createPalette } from '../../../graphics/paletteManager';
 import { createCanvas } from '../../../common/canvasUtils';
 import { getInventoryItemById } from '../../../common/inventory';
 import { point } from '../../../common/utils';
+import { mockPaletteManager } from '../../../common/paletteManager';
 
 const missingTexture = sprites.missing_texture;
 

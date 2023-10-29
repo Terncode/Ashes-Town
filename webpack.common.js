@@ -25,7 +25,7 @@ module.exports = {
 				use: [{
 					loader: 'raw-loader',
 					options: {
-					esModule: false,
+						esModule: false,
 					},
 				},],
 			},
@@ -34,7 +34,7 @@ module.exports = {
 				use: [{
 					loader: 'raw-loader',
 					options: {
-					esModule: false,
+						esModule: false,
 					},
 				},],
 			},
@@ -44,7 +44,7 @@ module.exports = {
 					{
 						loader: 'raw-loader',
 						options: {
-						esModule: false,
+							esModule: false,
 						},
 					},
 					{
@@ -59,7 +59,7 @@ module.exports = {
 					{
 						loader: 'raw-loader',
 						options: {
-						esModule: false,
+							esModule: false,
 						},
 					},
 					{

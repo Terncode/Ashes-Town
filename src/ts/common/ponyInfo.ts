@@ -1,5 +1,5 @@
 import * as sprites from '../generated/sprites';
-import { releasePalette, createPalette } from '../graphics/paletteManager';
+import { releasePalette } from '../graphics/paletteManager';
 import {
 	PonyInfo, SpriteSet, PalettePonyInfo, PaletteSpriteSet, PaletteManager, Palette, ColorExtraSets, PonyInfoBase,
 	PonyInfoNumber, ColorExtra
@@ -11,6 +11,7 @@ import {
 	mergedManes, mergedBackManes, mergedFacialHair, mergedMasks, mergedEarAccessories, mergedChestAccessories,
 	SLEEVED_ACCESSORIES, mergedBackAccessories, mergedExtraAccessories, mergedHeadAccessories, mergedBodyExtras, SLEEVED_BACK_ACCESSORIES, BATTLE_SADDLE, mergedNeckAccessories
 } from '../client/ponyUtils';
+import { mockPaletteManager } from './paletteManager';
 
 const FILLS = ['1e90ff', '32cd32', 'da70d6', 'dc143c', '7fffd4', 'ffff00', '8a3d34'];
 
@@ -29,17 +30,6 @@ const waistGunAccessories = sprites.waistGunAccessories[1] as ColorExtraSets;
 
 type Arr<T> = (T | undefined)[] | undefined;
 type PonyInfoGeneric<T> = PonyInfoBase<T, SpriteSet<T>>;
-
-export const mockPaletteManager: PaletteManager = {
-	add(colors: number[]): Palette {
-		return this.addArray(new Uint32Array(colors));
-	},
-	addArray(colors: Uint32Array): Palette {
-		return createPalette(colors);
-	},
-	init() {
-	}
-};
 
 export function spriteSet(type: number, lockFirstFill = true, fill = 'ffd700', otherFills = FILLS): SpriteSet<string> {
 	if (otherFills.length !== (MAX_COLORS - 1))

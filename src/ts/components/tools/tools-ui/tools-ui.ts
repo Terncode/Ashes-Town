@@ -1,7 +1,7 @@
 import { Component, OnInit, NgZone, TemplateRef, OnDestroy } from '@angular/core';
 import { BsModalService, BsModalRef } from 'ngx-bootstrap/modal';
 import { OFFLINE_PONY, CM_SIZE, SUPPORTER_PONY, DEFAULT_CHATLOG_OPACITY, WEEK, MAX_HEALTH } from '../../../common/constants';
-import { toPalette, mockPaletteManager, getBaseFill, syncLockedPonyInfo } from '../../../common/ponyInfo';
+import { toPalette, getBaseFill, syncLockedPonyInfo } from '../../../common/ponyInfo';
 import * as sprites from '../../../generated/sprites';
 import { PonyTownGame, redrawActionButtons } from '../../../client/game';
 import { fromNow, random, setFlag, times } from '../../../common/utils';
@@ -22,6 +22,7 @@ import { parseColor, colorToCSS, colorNames } from '../../../common/color';
 import { isHidden, isIgnored, isFriend } from '../../../common/entityUtils';
 import { initFeatureFlags } from '../../../client/clientUtils';
 import { loadAndInitSpriteSheets } from '../../../client/loadSprites';
+import { mockPaletteManager } from '../../../common/paletteManager';
 
 const offlinePonyInfo = decompressPonyString(OFFLINE_PONY, true);
 const offlinePonyPal = toPalette(offlinePonyInfo);

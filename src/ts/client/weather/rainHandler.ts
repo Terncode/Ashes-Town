@@ -12,10 +12,10 @@ import { includes } from '../../common/utils';
 import { BLACK } from '../../common/colors';
 import { withAlphaFloat } from '../../common/color';
 import { symGameMap } from '../../common/symbols';
-import { setPaletteManager } from '../../common/mixins';
 import { getRegionsAroundRegion } from '../../common/region';
 import { getAnyBounds } from '../../common/bounds';
 import { Weather } from '../../common/interfaces/commonInterfaces';
+import { setPaletteManager } from '../../common/paletteManager';
 
 type Raindrop = {
 	entity: Entity;

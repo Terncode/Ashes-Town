@@ -1,6 +1,6 @@
 import * as sprites from '../generated/sprites';
 import {
-	EntityPart, Sprite, Rect, SpriteBatch, PaletteManager, Palette, PaletteRenderable, PaletteSpriteBatch,
+	EntityPart, Sprite, Rect, SpriteBatch, Palette, PaletteRenderable, PaletteSpriteBatch,
 	DrawOptions, getAnimationFromEntityState, EntityState, SignEntityOptions, EntityFlags, Collider, Walkable, MixinEntity,
 	Variant, EntityWorldState, EntityOptions, Entity, AnimatedRenderable
 } from './interfaces/interfaces';
@@ -9,9 +9,9 @@ import { WHITE, BLACK, RED } from './colors';
 import { toScreenX, toWorldX, toWorldY, toScreenYWithZ } from './positionUtils';
 import { rect, addRects, addRect } from './rect';
 import { SECOND, LIGHT_VOLUME_SCALE } from './constants';
-import { mockPaletteManager } from './ponyInfo';
 import { releasePalette } from '../graphics/paletteManager';
-import { Season, Holiday } from './interfaces/commonInterfaces';
+import { Holiday, Season } from './interfaces/commonInterfaces';
+import { createPaletteForPaletteManager } from './paletteManager';
 
 interface Renderable {
 	color?: Sprite;
@@ -34,25 +34,6 @@ const predefinedSteps = [
 	[14, 9, 5, 3, 2, 1, 1],
 ];
 
-let paletteManager: PaletteManager | undefined;
-
-// This function produces side effects on client side as the game occasionally likes to change global palette manager
-// resulting in breaking entities textures. Use game.paletteManager.addArray
-export function createPalette(palette: Uint32Array | undefined): Palette | undefined {
-	return palette && paletteManager && paletteManager.addArray(palette);
-}
-
-export function setPaletteManager(manager: PaletteManager | undefined) {
-	paletteManager = manager;
-}
-
-export function fakePaletteManager<T>(action: () => T): T {
-	const tempPaletteManager = paletteManager;
-	paletteManager = mockPaletteManager;
-	const result = action();
-	paletteManager = tempPaletteManager;
-	return result;
-}
 
 export function getBounds(sprite: Sprite | undefined, ox: number, oy: number): Rect {
 	return sprite ? rect(sprite.ox + ox, sprite.oy + oy, sprite.w, sprite.h) : rect(0, 0, 0, 0);
@@ -390,8 +371,8 @@ export function mixAnimation(
 	}
 
 	return base => {
-		const defaultPalette = anim.shadow && createPalette(sprites.defaultPalette);
-		const palette = createPalette(anim.palette);
+		const defaultPalette = anim.shadow && createPaletteForPaletteManager(sprites.defaultPalette);
+		const palette = createPaletteForPaletteManager(anim.palette);
 		base.fps = fps;
 		base.totalFrames = anim.frames.length;
 		base.animationTime = anim.frames.length / fps * SECOND;
@@ -426,12 +407,12 @@ export function mixAnimation(
 		palette && base.palettes.push(palette);
 
 		if (staticVariant) {
-			staticVariantPalette = createPalette(att(staticVariant.palettes, 0));
+			staticVariantPalette = createPaletteForPaletteManager(att(staticVariant.palettes, 0));
 			staticVariantPalette && base.palettes.push(staticVariantPalette);
 		}
 
 		if (staticIceVariant) {
-			staticIceVariantPalette = createPalette(att(staticIceVariant.palettes, 0));
+			staticIceVariantPalette = createPaletteForPaletteManager(att(staticIceVariant.palettes, 0));
 			staticIceVariantPalette && base.palettes.push(staticIceVariantPalette);
 		}
 
@@ -521,8 +502,8 @@ export function mixDrawWindow(
 		base.bounds = bounds;
 
 		if (!SERVER || TESTS) {
-			const defaultPalette = sprite.shadow && createPalette(sprites.defaultPalette);
-			const palette = createPalette(att(sprite.palettes, paletteIndex));
+			const defaultPalette = sprite.shadow && createPaletteForPaletteManager(sprites.defaultPalette);
+			const palette = createPaletteForPaletteManager(att(sprite.palettes, paletteIndex));
 			base.palettes = [];
 			defaultPalette && base.palettes.push(defaultPalette);
 			palette && base.palettes.push(palette);
@@ -554,8 +535,8 @@ export function mixDraw(sprite: PaletteRenderable, dx: number, dy: number, palet
 		base.bounds = bounds;
 
 		if (!SERVER || TESTS) {
-			const defaultPalette = sprite.shadow && createPalette(sprites.defaultPalette);
-			const palette = createPalette(att(sprite.palettes, paletteIndex));
+			const defaultPalette = sprite.shadow && createPaletteForPaletteManager(sprites.defaultPalette);
+			const palette = createPaletteForPaletteManager(att(sprite.palettes, paletteIndex));
 			base.palettes = [];
 			defaultPalette && base.palettes.push(defaultPalette);
 			palette && base.palettes.push(palette);
@@ -711,8 +692,8 @@ export function mixDrawSeasonal(setup: MixDrawSeasonal): MixinEntity {
 					}
 				}
 
-				defaultPalette = sprite.shadow && createPalette(sprites.defaultPalette);
-				palette = createPalette(att(sprite.palettes, paletteIndex));
+				defaultPalette = sprite.shadow && createPaletteForPaletteManager(sprites.defaultPalette);
+				palette = createPaletteForPaletteManager(att(sprite.palettes, paletteIndex));
 				base.palettes = [];
 				defaultPalette && base.palettes.push(defaultPalette);
 				palette && base.palettes.push(palette);
@@ -818,8 +799,8 @@ export function mixDrawDirectionSign(): MixinEntity {
 		const downShadow = !!s.length;
 		const pole = poles[max - 3];
 
-		const defaultPalette = pole.sprite.shadow && createPalette(sprites.defaultPalette);
-		const palette = createPalette(att(pole.sprite.palettes, 0));
+		const defaultPalette = pole.sprite.shadow && createPaletteForPaletteManager(sprites.defaultPalette);
+		const palette = createPaletteForPaletteManager(att(pole.sprite.palettes, 0));
 		base.palettes = [];
 		defaultPalette && base.palettes.push(defaultPalette);
 		palette && base.palettes.push(palette);
@@ -995,7 +976,7 @@ export function mixDrawRain(): MixinEntity {
 			return;
 
 		let time = 0;
-		const palette = createPalette(sprites.defaultPalette);
+		const palette = createPaletteForPaletteManager(sprites.defaultPalette);
 		base.palettes = [palette];
 
 		// update(delta: number) {
@@ -1021,7 +1002,7 @@ export function mixDrawShadow(sprite: PaletteRenderable, dx: number, dy: number,
 		base.bounds = bounds;
 
 		if (!SERVER || TESTS) {
-			const defaultPalette = createPalette(sprites.defaultPalette);
+			const defaultPalette = createPaletteForPaletteManager(sprites.defaultPalette);
 			base.palettes = [defaultPalette];
 			base.draw = function (batch: PaletteSpriteBatch, options: DrawOptions) {
 				const flipped = hasFlag(base.state, EntityState.FacingRight);
@@ -1049,8 +1030,8 @@ export function mixDrawShadowless(sprite: PaletteRenderable, dx: number, dy: num
 		base.bounds = bounds;
 
 		if (!SERVER || TESTS) {
-			const defaultPalette = createPalette(sprites.defaultPalette);
-			const palette = createPalette(att(sprite.palettes, paletteIndex));
+			const defaultPalette = createPaletteForPaletteManager(sprites.defaultPalette);
+			const palette = createPaletteForPaletteManager(att(sprite.palettes, paletteIndex));
 			base.palettes = [];
 			defaultPalette && base.palettes.push(defaultPalette);
 			palette && base.palettes.push(palette);
@@ -1099,8 +1080,8 @@ export function mixDrawWall(
 		if (SERVER && !TESTS)
 			return;
 
-		const fullPalette = createPalette(att(full.palettes, 0));
-		const halfPalette = createPalette(att(half.palettes, 0));
+		const fullPalette = createPaletteForPaletteManager(att(full.palettes, 0));
+		const halfPalette = createPaletteForPaletteManager(att(half.palettes, 0));
 
 		base.palettes = [];
 		fullPalette && base.palettes.push(fullPalette);
@@ -1136,7 +1117,7 @@ export function mixDrawSpider(
 		if (SERVER && !TESTS)
 			return;
 
-		const palette = createPalette(sprite.palettes && sprite.palettes[0]);
+		const palette = createPaletteForPaletteManager(sprite.palettes && sprite.palettes[0]);
 		base.palettes = [palette];
 
 		base.draw = function (batch: PaletteSpriteBatch, options: DrawOptions) {

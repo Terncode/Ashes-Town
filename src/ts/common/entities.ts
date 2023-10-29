@@ -7,7 +7,7 @@ import {
 import { tileWidth, tileHeight, ENTITY_TYPE_LIMIT, WATER_FPS, PONY_TYPE, WATER_HEIGHT } from './constants';
 import { CLOUD_SHADOW_COLOR, WHITE, YELLOW, GREEN, RED, PURPLE, BLUE, CYAN } from './colors';
 import {
-	mixDrawSpider, setPaletteManager,
+	mixDrawSpider,
 	AnimatedRenderable1, collider, taperColliderSW, taperColliderNE, taperColliderSE,
 	taperColliderNW, skewColliderNE, ponyColliders, ponyCollidersBounds, mixTrigger, mixDraw, mixDrawShadowless, mixInteract,
 	mixPickable, mixMinimap, mixColliderRect, mixColliderRounded, mixWalkableRounded, mixWalkableRect, mixLight, mixLightSprite, mixColliders,
@@ -17,10 +17,10 @@ import {
 import { times, repeat, flatten, hasFlag, array } from './utils';
 import { withAlphaFloat } from './color';
 import { rect } from './rect';
-import { mockPaletteManager } from './ponyInfo';
 import { DefinedLocalization } from './localization';
 import { toWorldX, toWorldY } from './positionUtils';
 import { Season } from './interfaces/commonInterfaces';
+import { mockPaletteManager, setPaletteManager } from './paletteManager';
 
 export const emptyOptions = {};
 const entities: EntityDescriptor[] = [];

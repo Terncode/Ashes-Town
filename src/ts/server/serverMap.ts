@@ -16,7 +16,6 @@ import { World } from './world';
 import { REGION_SIZE, REGION_HEIGHT, REGION_WIDTH, tileWidth, tileHeight } from '../common/constants';
 import { pathTo } from './paths';
 import { createCanvas } from './canvasUtilsNode';
-import { mockPaletteManager } from '../common/ponyInfo';
 import { setEntityName, updateEntity } from './entityUtils';
 import { WallController } from './controllers/wallController';
 import { updateRegion, getExpectedRegion, transferToRegion } from './regionUtils';
@@ -36,6 +35,7 @@ import { createBinaryReader, readAny, readLength, readUint16, readUint8, readUin
 import * as fs from 'fs';
 import { Account } from './db';
 import { MapType } from '../common/interfaces/commonInterfaces';
+import { mockPaletteManager } from '../common/paletteManager';
 
 const MAP_SAVE_VERSION = 2;
 

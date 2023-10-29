@@ -2,7 +2,7 @@ import { HOUR, MINUTE, SECOND } from '../../common/constants';
 import { createAnEntity, emptyOptions, moveEntitiesTool, placeableFireEntitiesMap, placeEntitiesTool, removeEntitiesTool } from '../../common/entities';
 import { canPlaceFireEntity, getCampfireBoundary, isMoving } from '../../common/entityUtils';
 import { Entity, EntityState, MapFlags, RoleState } from '../../common/interfaces/interfaces';
-import { mockPaletteManager } from '../../common/ponyInfo';
+import { mockPaletteManager } from '../../common/paletteManager';
 import { entityCRC, hasFlag, point, removeItemFast } from '../../common/utils';
 import { saySystem } from '../chat';
 import { findEntitiesAt } from '../entityUtils';

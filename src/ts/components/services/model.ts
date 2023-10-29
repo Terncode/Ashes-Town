@@ -8,7 +8,7 @@ import {
 	AccountData, UpdateAccountData, AccountSettings, GameStatus, SocialSiteInfo, PonyObject, JoinResponse,
 	OAuthProvider, EntitiesEditorInfo, FriendData, PalettePonyInfo, HiddenPlayer, RoleState, AccountDataFlags, WorldMapFileData
 } from '../../common/interfaces/interfaces';
-import { createDefaultPony, syncLockedPonyInfo, mockPaletteManager } from '../../common/ponyInfo';
+import { createDefaultPony, syncLockedPonyInfo } from '../../common/ponyInfo';
 import { removeById, observableToPromise, delay, computeFriendsCRC, parseISODate, createValidBirthDate, attachDebugMethod, findById, isErrorAlike, isNullUndefined, hasFlag } from '../../common/utils';
 import { getModState, getSupporterInviteLimit, getCharacterLimit } from '../../common/accountUtils';
 import {
@@ -31,6 +31,7 @@ import { symModelFriends, symPonyInfo, symModelSavePony } from '../../common/sym
 import { GameService } from './gameService';
 import { PonyTownGame } from '../../client/game';
 import { decipherPonyObjects } from '../../common/entityUtils';
+import { mockPaletteManager } from '../../common/paletteManager';
 
 
 export interface Friend extends FriendData {

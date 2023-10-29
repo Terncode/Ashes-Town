@@ -32,7 +32,6 @@ import { toFriendOnline } from './services/friends';
 import { setupCamera } from '../common/camera';
 import { swapCharacter } from './characterUtils';
 import { createAnEntity, emptyOptions } from '../common/entities';
-import { mockPaletteManager } from '../common/ponyInfo';
 import { trade } from './trade';
 import { isDrunk } from '../common/entityUtils';
 import { banMessage } from '../common/admin/adminUtils';
@@ -48,6 +47,7 @@ import { getTile } from '../common/tileUtils';
 import { ServerServices } from './services/clientServicers';
 import { ServerConfig } from '../common/interfaces/settingsInterfaces';
 import { AuditLogAction } from '../common/interfaces/adminInterfaces';
+import { mockPaletteManager } from '../common/paletteManager';
 
 const modActionNames = ['None', 'Report', 'Mute', 'Shadow', 'Kick', 'Ban'];
 const playerActionNames = [
