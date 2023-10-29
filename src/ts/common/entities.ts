@@ -2,8 +2,8 @@ import { compact } from 'lodash';
 import * as sprites from '../generated/sprites';
 import {
 	Entity, Rect, ServerFlags, PaletteManager, PaletteRenderable, ColorShadow, EntityDescriptor, EntityOptions,
-	CreateEntityMethod, CreateEntity, EntityFlags, MixinEntity, EntityWorldState, defaultWorldState, ColorExtra, InteractAction, WallType, Season, AnimatedRenderable,
-} from './interfaces';
+	CreateEntityMethod, CreateEntity, EntityFlags, MixinEntity, EntityWorldState, defaultWorldState, ColorExtra, InteractAction, WallType, AnimatedRenderable,
+} from './interfaces/interfaces';
 import { tileWidth, tileHeight, ENTITY_TYPE_LIMIT, WATER_FPS, PONY_TYPE, WATER_HEIGHT } from './constants';
 import { CLOUD_SHADOW_COLOR, WHITE, YELLOW, GREEN, RED, PURPLE, BLUE, CYAN } from './colors';
 import {
@@ -12,13 +12,15 @@ import {
 	taperColliderNW, skewColliderNE, ponyColliders, ponyCollidersBounds, mixTrigger, mixDraw, mixDrawShadowless, mixInteract,
 	mixPickable, mixMinimap, mixColliderRect, mixColliderRounded, mixWalkableRounded, mixWalkableRect, mixLight, mixLightSprite, mixColliders,
 	mixDrawShadow, mixAnimation, mixBobbing, mixDrawWall, mixDrawRain, mixDrawSeasonal, mixDrawWindow,
-	mixDrawDirectionSign, skewColliderNW, triangleColliderNE, triangleColliderNW, mixInteractAt, modifyCollidersToNoneFlyable, mixHardcodeChatBounds, transformColliders as rotateColliders } from './mixins';
+	mixDrawDirectionSign, skewColliderNW, triangleColliderNE,
+	triangleColliderNW, mixInteractAt, modifyCollidersToNoneFlyable, mixHardcodeChatBounds, transformColliders as rotateColliders } from './mixins';
 import { times, repeat, flatten, hasFlag, array } from './utils';
 import { withAlphaFloat } from './color';
 import { rect } from './rect';
 import { mockPaletteManager } from './ponyInfo';
 import { DefinedLocalization } from './localization';
 import { toWorldX, toWorldY } from './positionUtils';
+import { Season } from './interfaces/commonInterfaces';
 
 export const emptyOptions = {};
 const entities: EntityDescriptor[] = [];

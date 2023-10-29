@@ -3,7 +3,7 @@ import { HOUR, MAX_HEALTH, MAX_HITS, MINUTE, PATH_FINDER_NODES_STEP, PONY_SPEED_
 import { encodeExpression } from '../../../common/encoders/expressionEncoder';
 import * as entities from '../../../common/entities';
 import { getHitboxBoundsWorldCords, isFacingRight } from '../../../common/entityUtils';
-import { Action, CreateEntityMethod, CreateInventoryItem, EntityFlags, EntityState, Expression, InventoryItem, Point, PonyOptions, Rect, WeaponDescription, WeaponDescriptionBase, WeaponHitbox } from '../../../common/interfaces';
+import { Action, CreateEntityMethod, CreateInventoryItem, EntityFlags, EntityState, Expression, InventoryItem, Point, PonyOptions, Rect, WeaponDescription, WeaponDescriptionBase, WeaponHitbox } from '../../../common/interfaces/interfaces';
 import { getCollisionScore, getRegionGlobal, isCollidingPathFinder } from '../../../common/region';
 import { /*attachDebugMethod,*/ clamp, distance, distanceXY, last, point,  pointInOrEdgeRect, random, randomPoint, sample, setFlag, shuffle, times } from '../../../common/utils';
 import { holdWeapons } from '../../../common/weapons';

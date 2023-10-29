@@ -2,7 +2,7 @@ import { NgZone } from '@angular/core';
 import {
 	MapInfo, WorldState, PartyMember, PartyFlags, Action, NotificationFlags, Pony, LeaveReason,
 	SayData, MapState, Apply, InfoFlags, PonyData, FriendStatusData, WorldMap
-} from '../common/interfaces';
+} from '../common/interfaces/interfaces';
 import { hasFlag, findById, getTimer } from '../common/utils';
 import { createPony } from './pony';
 import { setTileAtRegion, findEntityById, createWorldMap, removeRegions, } from './worldMap';

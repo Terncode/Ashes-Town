@@ -1,5 +1,5 @@
 import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
-import { ServerInfo, AccountDataFlags } from '../../../common/interfaces';
+import { ServerInfo, AccountDataFlags } from '../../../common/interfaces/interfaces';
 import { RequestError, delay, includes, hasFlag } from '../../../common/utils';
 import {
 	WEBGL_CREATION_ERROR, ACCESS_ERROR, ACCOUNT_ERROR, BROWSER_NOT_SUPPORTED_ERROR, NAME_ERROR, VERSION_ERROR,

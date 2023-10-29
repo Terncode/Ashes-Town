@@ -1,6 +1,6 @@
 import { Component, Input, ViewChild, ElementRef, TemplateRef } from '@angular/core';
 import { BsModalService, BsModalRef } from 'ngx-bootstrap/modal';
-import { ButtonAction } from '../../../common/interfaces';
+import { ButtonAction } from '../../../common/interfaces/interfaces';
 import { PonyTownGame } from '../../../client/game';
 import { isUsingTouch } from '../../../client/data';
 import { useAction, serializeActions } from '../../../client/buttonActions';

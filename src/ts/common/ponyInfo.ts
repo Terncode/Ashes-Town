@@ -3,7 +3,7 @@ import { releasePalette, createPalette } from '../graphics/paletteManager';
 import {
 	PonyInfo, SpriteSet, PalettePonyInfo, PaletteSpriteSet, PaletteManager, Palette, ColorExtraSets, PonyInfoBase,
 	PonyInfoNumber, ColorExtra
-} from './interfaces';
+} from './interfaces/interfaces';
 import { toInt, array, includes, att, cloneDeep, clamp } from './utils';
 import { parseColorFast, colorToHexRGB, darkenForOutline, parseColor, makeTransparent, getAlpha } from './color';
 import { BLACK, fillToOutline, fillToOutlineColor, WHITE, TRANSPARENT, fillToOutlineWithDarkenAlpha, fillToOutlineAlpha } from './colors';

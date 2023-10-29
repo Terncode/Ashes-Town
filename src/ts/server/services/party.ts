@@ -1,7 +1,7 @@
 import { Subject } from 'rxjs';
 import { remove } from 'lodash';
-import { PartyFlags, NotificationFlags } from '../../common/interfaces';
-import { AccountFlags } from '../../common/adminInterfaces';
+import { PartyFlags, NotificationFlags } from '../../common/interfaces/interfaces';
+import { AccountFlags } from '../../common/interfaces/adminInterfaces';
 import { removeItem, hasFlag, includes, isNullUndefined, getSupData } from '../../common/utils';
 import { PARTY_LIMIT, HOUR, SECOND, PARTY_LEADER_TIMEOUT } from '../../common/constants';
 import { ServerParty, IClient, MapUsage, IClientService } from '../serverInterfaces';
@@ -10,7 +10,7 @@ import { ActionLimiter, LimiterResult } from './actionLimiter';
 import { saySystem } from '../chat';
 import { isFriend } from './friends';
 import { setMapLimits } from '../serverMap';
-import { lReachedInviteRejectionLimit, lCannotInvite, lYouNeedToBePartyLeader, lPartyIsFull, lAlreadyInAParty, lAlreadyInvited, lTooManyPendingInvites, lPartyNotification, lNotInTheParty } from '../localization/langParty';
+import { lReachedInviteRejectionLimit, lCannotInvite, lYouNeedToBePartyLeader, lPartyIsFull, lAlreadyInAParty, lAlreadyInvited, lTooManyPendingInvites, lPartyNotification, lNotInTheParty } from '../../common/localization/langParty';
 import { lPlayerIsOffline } from '../localization/langMisc';
 import { isHiddenBy } from '../playerUtils';
 

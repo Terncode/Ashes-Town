@@ -6,13 +6,14 @@ import { randomString } from '../../common/stringUtils';
 import { execAsync } from '../serverUtils';
 import { offline as createOffline, handleJSON, auth } from '../requestUtils';
 import * as paths from '../paths';
-import { findAllCharacters, IAccount } from '../db';
+import { findAllCharacters } from '../db';
 import { createGetAccountCharacters } from '../api/account';
-import { Settings, ServerConfig } from '../../common/adminInterfaces';
 import { World } from '../world';
 import { ToolsMapInfo } from '../../components/tools/tools-map/tools-map';
 import { flatten } from '../../common/utils';
 import { serializeMap } from '../serverMap';
+import { IAccount } from '../../common/interfaces/dbInterfaces';
+import { ServerConfig, Settings } from '../../common/interfaces/settingsInterfaces';
 
 export default function (server: ServerConfig, settings: Settings, world: World | undefined) {
 	const offline = createOffline(settings);

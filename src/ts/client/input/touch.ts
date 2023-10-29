@@ -1,5 +1,5 @@
 import { InputController, KeyString, UserInput } from './input';
-import { Point } from '../../common/interfaces';
+import { Point } from '../../common/interfaces/interfaces';
 import { lengthOfXY, setTransform } from '../../common/utils';
 import { InputManager } from './inputManager';
 import { MOVING, SECOND } from '../../common/constants';

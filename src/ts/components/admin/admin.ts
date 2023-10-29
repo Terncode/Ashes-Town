@@ -8,7 +8,7 @@ import {
 	faSpinner, faSlidersH, faExclamationCircle, faUsers, faHorseHead, faMapMarkerAlt, faChartPie, faCog, faComment, faStickyNote, faComments, faFlag
 } from '../../client/icons';
 import { StorageService } from '../../components/services/storageService';
-import * as moment from 'moment';import { isModTab } from '../../common/adminUtils';
+import * as moment from 'moment';import { isModTab } from '../../common/admin/adminUtils';
 import { AdminTabCommunicatorService } from '../services/adminTabCommunicator';
 import { AdminUserSettingsEnum } from './admin-user-settings/admin-user-settings';
 

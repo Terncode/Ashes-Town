@@ -1,6 +1,6 @@
 import { isEntityColliding } from '../../../common/collision';
 import { devNPCBound, devNPCSpawn, trigger1x1 } from '../../../common/entities';
-import { CreateEntityMethod, Expression, Point, Rect, } from '../../../common/interfaces';
+import { CreateEntityMethod, Expression, Point, Rect, } from '../../../common/interfaces/interfaces';
 import { rect } from '../../../common/rect';
 import { distance, randomPoint } from '../../../common/utils';
 import { sample } from '../../../lodash';

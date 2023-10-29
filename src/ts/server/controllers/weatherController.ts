@@ -1,8 +1,8 @@
 import { Controller, ServerMap } from '../serverInterfaces';
 import { World } from '../world';
 import { timingEnd, timingStart } from '../timing';
-import { Season, Weather, Holiday } from '../../common/interfaces';
 import { random } from '../../common/utils';
+import { Weather, Season, Holiday } from '../../common/interfaces/commonInterfaces';
 
 type SeasonsStrings = 'summer' | 'autumn' | 'winter' | 'spring';
 type HolidaysStrings = 'christmas' | 'easter' | 'halloween' | 'newyears' | 'stpatricks' | 'none';

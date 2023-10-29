@@ -2,17 +2,18 @@ import * as fs from 'fs';
 import { exec, ExecOptions } from 'child_process';
 import { noop, sample } from 'lodash';
 import { Server } from 'ag-sockets';
-import { AccountData, SocialSite, PonyObject, AccountDataFlags, Point, EntityState } from '../common/interfaces';
-import { IAccount, ICharacter, IAuth } from './db';
+import { AccountData, SocialSite, PonyObject, AccountDataFlags, Point, EntityState } from '../common/interfaces/interfaces';
 import { TokenService, TokenData, ServerEntity, ServerMap, IClient } from './serverInterfaces';
-import { AccountFlags, AccountState, CharacterFlags, InternalGameServerState } from '../common/adminInterfaces';
-import { supporterData, isPastSupporter } from '../common/adminUtils';
+import { AccountFlags, AccountState, CharacterFlags } from '../common/interfaces/adminInterfaces';
+import { supporterData, isPastSupporter } from '../common/admin/adminUtils';
 import { hasFlag, cloneDeep, formatISODate, removeItem } from '../common/utils';
 import * as paths from './paths';
 import * as os from 'os';
 import { World } from './world';
 import { deathgripGhost, getEntityType, halloweenGhoul, devPoleYellow, trigger2x2 } from '../common/entities';
 import { updateAccountState } from './accountUtils';
+import { InternalGameServerState } from '../common/interfaces/apisInterfaces';
+import { IAccount, ICharacter, IAuth } from '../common/interfaces/dbInterfaces';
 
 export function tokenService(socket: Server): TokenService {
 	return {

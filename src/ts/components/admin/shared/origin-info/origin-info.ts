@@ -1,9 +1,10 @@
 import { Component, Input } from '@angular/core';
-import { Origin, BannedMuted } from '../../../../common/adminInterfaces';
+import { BannedMuted } from '../../../../common/interfaces/adminInterfaces';
 import { AdminModel } from '../../../services/adminModel';
 import { countryCodeToName } from '../../../../common/countries';
-import { isModTab } from '../../../../common/adminUtils';
+import { isModTab } from '../../../../common/admin/adminUtils';
 import { Router } from '@angular/router';
+import { Origin } from '../../../../common/interfaces/dbInterfaces';
 
 @Component({
 	selector: 'origin-info',

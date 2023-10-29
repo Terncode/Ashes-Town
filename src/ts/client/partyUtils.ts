@@ -1,5 +1,5 @@
 import { remove } from 'lodash';
-import { PartyMember, PartyInfo, Pony } from '../common/interfaces';
+import { PartyMember, PartyInfo, Pony } from '../common/interfaces/interfaces';
 import { PonyTownGame } from './game';
 
 export function updateParty(current: PartyInfo | undefined, info: PartyMember[] | undefined): PartyInfo | undefined {

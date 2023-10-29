@@ -2,7 +2,7 @@ import {
 	Says, Rect, SpriteBatch, Sprite, SpriteBorder, MessageType, Entity, Point, Pony, SpriteBatchCommons,
 	PaletteSpriteBatch, Palette, PartyInfo, Camera, CommonPalettes, FontPalettes, PaletteManager,
 	isWhisperTo, isWhisper, isThinking, isTypingMessage
-} from '../common/interfaces';
+} from '../common/interfaces/interfaces';
 import { clamp, contains, intersect, toInt, hasFlag, includes } from '../common/utils';
 import { BLACK, WHITE, OUTLINE_COLOR, getMessageColor, PARTY_COLOR, MESSAGE_COLOR, FRIENDS_COLOR } from '../common/colors';
 import { tileWidth, tileHeight, tileElevation, PONY_TYPE, MAX_HEALTH } from '../common/constants';

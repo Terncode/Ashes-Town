@@ -1,4 +1,4 @@
-import { Season, Holiday, SupporterDict } from './interfaces';
+import { Season, Holiday, SupporterDict } from './interfaces/commonInterfaces';
 
 export const SEASON: Season = Season.Spring;
 export const HOLIDAY: Holiday = Holiday.None;

@@ -1,6 +1,6 @@
 import { findLastIndex, isString, isBoolean, isNumber, merge } from 'lodash';
 import { fromByteArray, toByteArray } from 'base64-js';
-import { PonyInfoNumber, SpriteSet, PonyInfo, PonyInfoBase, PaletteManager, PalettePonyInfo, ColorExtraSet, ColorExtra } from './interfaces';
+import { PonyInfoNumber, SpriteSet, PonyInfo, PonyInfoBase, PaletteManager, PalettePonyInfo, ColorExtraSet, ColorExtra } from './interfaces/interfaces';
 import { syncLockedPonyInfoNumber, syncLockedPonyInfo, createBasePony, toPaletteNumber } from './ponyInfo';
 import { bitWriter, bitReader, ReadBits, WriteBits, countBits, numberToBitCount } from './bitUtils';
 import { BLACK, WHITE, TRANSPARENT } from './colors';

@@ -2,7 +2,7 @@ import { fromByteArray, toByteArray } from 'base64-js';
 import { Controller, ServerMap } from '../serverInterfaces';
 import { World } from '../world';
 import { tileHeight } from '../../common/constants';
-import { WallType, Entity, CreateEntityMethod } from '../../common/interfaces';
+import { WallType, Entity, CreateEntityMethod } from '../../common/interfaces/interfaces';
 import { walls, Walls } from '../../common/entities';
 
 interface WallEntities {

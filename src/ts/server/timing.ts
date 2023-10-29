@@ -1,6 +1,6 @@
-import { TimingEntry, TimingEntryType } from '../common/adminInterfaces';
+import { TimingEntry, TimingEntryType } from '../common/interfaces/adminInterfaces';
 import { MINUTE } from '../common/constants';
-import { counterNow } from '../common/interfaces';
+import { counterNow } from '../common/interfaces/interfaces';
 
 const ENTRIES_LIMIT = 20000;
 

@@ -6,7 +6,7 @@ import { StorageService } from '../../services/storageService';
 import { Model } from '../../services/model';
 import { getAlpha, withAlpha, colorToHexRGB, parseColor } from '../../../common/color';
 import { BLACK } from '../../../common/colors';
-import { Entity, Engine, EngineInfo, DebugFlags, tileTypeNames, EntityTypeName, Action, WorldMapFileData, ChatType, EntityState } from '../../../common/interfaces';
+import { Entity, Engine, EngineInfo, DebugFlags, tileTypeNames, EntityTypeName, Action, WorldMapFileData, ChatType, EntityState } from '../../../common/interfaces/interfaces';
 import { Point } from '../../../tools/types';
 import { placeEntitiesTool } from '../../../common/entities';
 import { hasFlag, includes, pushUniq, removeItem, setFlag } from '../../../common/utils';

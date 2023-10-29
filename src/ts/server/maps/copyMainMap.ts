@@ -2,8 +2,8 @@ import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { World, goToMap } from '../world';
 import { createServerMap, deserializeMap, snapshotTiles, setTile, lockTile } from '../serverMap';
-import { TileType, Season, MapType, WallType, Holiday, MessageType, ServerFlags, MapFlags, LeaveReason, EntityFlags,
-	EntityState, Point, TradeType, UpdateFlags, ExpressionExtra, Eye, Iris, Muzzle, PlayerTradeIntractableInterface, Rect } from '../../common/interfaces';
+import { TileType, WallType, MessageType, ServerFlags, MapFlags, LeaveReason, EntityFlags,
+	EntityState, Point, TradeType, UpdateFlags, ExpressionExtra, Eye, Iris, Muzzle, PlayerTradeIntractableInterface, Rect } from '../../common/interfaces/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
@@ -61,6 +61,7 @@ import { setFacingRight, setPonyState } from '../../common/entityUtils';
 import { invWhiskey, invVodka, invMRE, invBanana, invApple, invPear, invMango, invMuffin, invLime, invCarrot, invLemon, invPizzaSpoiled, invMedicineCarex } from '../../common/inventory';
 import { createNPCNeutral } from '../npc/NPCNeutral';
 import { PathFinder } from '../npc/npcUtils/pathFinder';
+import { Season, Holiday, MapType } from '../../common/interfaces/commonInterfaces';
 
 const copyMainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'copy3.json'), 'utf8'));
 const mainMapTiles = deserializeTilesFromString(copyMainMapData.tiles);

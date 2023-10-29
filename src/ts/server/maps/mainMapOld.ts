@@ -2,7 +2,7 @@ import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { World, goToMap } from '../world';
 import { createServerMap, deserializeMap, snapshotTiles, setTile, lockTile, lockTiles } from '../serverMap';
-import { TileType, Season, MapType, Holiday, MessageType, ServerFlags, MapFlags } from '../../common/interfaces';
+import { TileType, MessageType, ServerFlags, MapFlags } from '../../common/interfaces/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
@@ -44,6 +44,7 @@ import { GiantAI, GiantProperties } from '../npc/npcUtils/giantAI';
 import { ChaserBehavior } from '../npc/npcUtils/deadlyChaseNPCCore';
 import * as inv from '../../common/inventory';
 import { createRewardWithGifts } from '../npc/npcUtils/giftReward';
+import { Season, Holiday, MapType } from '../../common/interfaces/commonInterfaces';
 
 //const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'main1.json'), 'utf8'));
 const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'mainOld.json'), 'utf8'));
@@ -3435,8 +3436,6 @@ export function createMainMapOld(world: World): ServerMap {
 
 	//rad junkyard
 
-
-
 	add(entities.katushka(3.5, 151.25));
 
 	add(entities.barrel(2.125, 156.5));
@@ -4193,8 +4192,6 @@ export function createMainMapOld(world: World): ServerMap {
 
 	add(entities.hotdogStand1(99.4375, 95.25));
 	add(entities.hotdogStand2(99.4375, 95.25));
-
-
 
 
 	add(entities.largeLeafedBush1(84.84375, 115.459));

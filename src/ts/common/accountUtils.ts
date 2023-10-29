@@ -1,7 +1,7 @@
 import {
 	BASE_CHARACTER_LIMIT, ADDITIONAL_CHARACTERS_PAST_SUPPORTER, ADDITIONAL_CHARACTERS, SupporterTier
 } from './constants';
-import { AccountDataFlags, RoleState } from './interfaces';
+import { AccountDataFlags, RoleState } from './interfaces/interfaces';
 import { getSupData, hasFlag } from './utils';
 
 export interface AccountRoles {

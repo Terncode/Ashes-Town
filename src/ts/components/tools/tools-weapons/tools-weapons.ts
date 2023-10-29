@@ -8,7 +8,7 @@ import { GRASS_COLOR, GREEN, RED } from '../../../common/colors';
 //import { OFFLINE_PONY } from '../../../common/constants';
 import { createAnEntity, getEntityTypeName } from '../../../common/entities';
 import { getHitboxBounds } from '../../../common/entityUtils';
-import { defaultWorldState, DrawPonyOptions, Point, PonyState, WeaponDescriptionMelee } from '../../../common/interfaces';
+import { defaultWorldState, DrawPonyOptions, Point, PonyState, WeaponDescriptionMelee } from '../../../common/interfaces/interfaces';
 import { defaultPonyState, defaultDrawPonyOptions } from '../../../common/ponyHelpers';
 import { mockPaletteManager } from '../../../common/ponyInfo';
 import { holdWeapons } from '../../../common/weapons';

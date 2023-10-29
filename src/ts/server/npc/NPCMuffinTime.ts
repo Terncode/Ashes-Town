@@ -1,4 +1,4 @@
-import { EntityState, Holiday, MessageType, UpdateFlags } from '../../common/interfaces';
+import { EntityState, MessageType, UpdateFlags } from '../../common/interfaces/interfaces';
 import { encryptInfo } from '../characterUtils';
 import { createSpeechDialogue, SpeechDialogueDesc } from '../dialogues';
 import { pushUpdateEntityToClient } from '../entityUtils';
@@ -10,6 +10,7 @@ import { World } from '../world';
 import { createNpc } from './npcUtils/npcUtils';
 import { addTrades, TradeDescription } from '../tradeItems';
 import { DefinedLocalization } from '../../common/localization';
+import { Holiday } from '../../common/interfaces/commonInterfaces';
 
 const NPC_NAME = 'Muffin Time';
 const NPC_INFO_DEFAULT = 'IBS0h2KeQBdRMCTnyI48HA3///86RmJNVHtHV3ySYTrMhhf/rhLGawDGaACIb0U5HA+EcEd1m83M4/1LY4F7IJUEEAAVggEAA24AJ+AAYAB0FIQsEpSwilKCkADE4AHIQqAhCEGQjhIk0AAwAoBUoIQWC2NdgBXvBAhCviQpCglOQAUlQA==';

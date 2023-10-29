@@ -2,7 +2,7 @@ import { Component, OnInit, OnDestroy, NgZone, ViewChild, TemplateRef } from '@a
 import { BsModalService, BsModalRef } from 'ngx-bootstrap/modal';
 import { distinctUntilChanged } from 'rxjs/operators';
 import { Subscription } from 'rxjs';
-import { Action } from '../../../common/interfaces';
+import { Action } from '../../../common/interfaces/interfaces';
 import { GameService } from '../../services/gameService';
 import { Model } from '../../services/model';
 import { PonyTownGame } from '../../../client/game';

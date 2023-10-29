@@ -4,7 +4,7 @@ import { ServerMap, ServerEntity, MapUsage } from '../serverInterfaces';
 import { World, goToMap } from '../world';
 import { addSpawnPointIndicators, createDrinkingFountain, createKuler, createStableDoor, createVendingMachine, mainMinimapMap, upscaleTiles } from './utils/mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
-import { TileType, MapType, MessageType, ServerFlags, Holiday, Season } from '../../common/interfaces';
+import { TileType, MessageType, ServerFlags } from '../../common/interfaces/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 //import { placeInColumn, placeInRow } from '../mapBuildings';
@@ -20,6 +20,7 @@ import { SECOND } from '../../common/constants';
 import { empty } from '../../common/utils';
 import { setFacingRight } from '../../common/entityUtils';
 import { hasFlag } from '../../common/utils';
+import { Holiday, MapType, Season } from '../../common/interfaces/commonInterfaces';
 //import { setEntityAnimation, stopMoving } from '../entityUtils';
 //import { stableDoorAlarmAnimation } from '../../common/entities';
 

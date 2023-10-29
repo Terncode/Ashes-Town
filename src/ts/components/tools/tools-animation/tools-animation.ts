@@ -8,7 +8,7 @@ import {
 	HeadAnimation as IHeadAnimation,
 	HeadAnimationFrame as IHeadAnimationFrame,
 	ColorExtraSet, PonyInfo, PonyObject, BodyShadow, PonyEye, HeadAnimationProperties
-} from '../../../common/interfaces';
+} from '../../../common/interfaces/interfaces';
 import { removeItem, repeat, isKeyEventInvalid, cloneDeep, array, hasFlag} from '../../../common/utils';
 import { toPalette, createDefaultPony, syncLockedPonyInfo } from '../../../common/ponyInfo';
 import { KeyString } from '../../../client/input/input';

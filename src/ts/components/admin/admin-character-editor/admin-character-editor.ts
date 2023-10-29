@@ -9,10 +9,10 @@ import { initializeToys } from '../../../client/ponyDraw';
 import { mockWorldState } from '../../../client/ponyUtils';
 import { customConfirm } from '../../../client/popups/confirm';
 import { saveAs } from '../../../client/saveAs';
-import { Character, Account, CharacterState, CharacterStateEx, CharacterFlags } from '../../../common/adminInterfaces';
+import { CharacterState, CharacterStateEx, CharacterFlags } from '../../../common/interfaces/adminInterfaces';
 import { CM_SIZE, SECOND } from '../../../common/constants';
 import { createAnEntity, dummy, item, npc, pony } from '../../../common/entities';
-import { Subscription, ToyButtonAction } from '../../../common/interfaces';
+import { Subscription, ToyButtonAction } from '../../../common/interfaces/interfaces';
 import { DefinedLocalization } from '../../../common/localization';
 import { defaultPonyState, defaultDrawPonyOptions } from '../../../common/ponyHelpers';
 import { mockPaletteManager } from '../../../common/ponyInfo';
@@ -21,6 +21,7 @@ import { Toy, toys } from '../../../common/toys';
 import { attachDebugMethod, empty, hasFlag, writeClipboard } from '../../../common/utils';
 import { debounce } from '../../../lodash';
 import { AdminModel } from '../../services/adminModel';
+import { Account, Character } from '../../../common/interfaces/dbInterfaces';
 
 interface ToyDef {
 	name: string;

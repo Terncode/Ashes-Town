@@ -1,6 +1,6 @@
 import {
 	Entity, Rect, EntityState, UpdateFlags, Action, EntityOrPonyOptions, UpdateType, TileType, canWalk, setAnimationToEntityState, Point
-} from '../common/interfaces';
+} from '../common/interfaces/interfaces';
 import { normalize, containsPoint, boundsIntersect, clamp, pointInXYWH, hasFlag, setFlag } from '../common/utils';
 import { ServerEntity, ServerEntityWithClient, ServerMap, EntityUpdateBase, IClient, KillableServerEntity } from './serverInterfaces';
 import {

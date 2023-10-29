@@ -5,8 +5,8 @@ import { tileHeight, tileWidth, REGION_SIZE } from '../../../common/constants';
 import { faHome } from '../../../client/icons';
 import { updateMap, createWorldMap, setRegion, setTile } from '../../../client/worldMap';
 import {
-	Season, DrawOptions, defaultDrawOptions, EntityFlags, Entity, WorldMap, MapType, MapFlags, Holiday, Point
-} from '../../../common/interfaces';
+	DrawOptions, defaultDrawOptions, EntityFlags, Entity, WorldMap, MapFlags, Point
+} from '../../../common/interfaces/interfaces';
 import { drawCanvas } from '../../../graphics/contextSpriteBatch';
 import { paletteSpriteSheet } from '../../../generated/sprites';
 import { createRegion } from '../../../common/region';
@@ -26,6 +26,7 @@ import { getTileColor } from '../../../common/colors';
 import { colorToCSS } from '../../../common/color';
 import { saveCanvas } from '../../../client/saveAs';
 import { loadAndInitSpriteSheets } from '../../../client/loadSprites';
+import { Season, MapType, Holiday } from '../../../common/interfaces/commonInterfaces';
 
 export interface ToolsMapOtherInfo {
 	season: Season;

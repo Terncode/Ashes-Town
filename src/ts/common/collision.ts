@@ -1,4 +1,4 @@
-import { Entity, IMap, Region, EntityFlags, Pony, EntityState } from './interfaces';
+import { Entity, IMap, Region, EntityFlags, Pony, EntityState } from './interfaces/interfaces';
 import { clamp } from './utils';
 import { toWorldX, toWorldY } from './positionUtils';
 import { tileWidth, tileHeight, PONY_TYPE, REGION_SIZE, REGION_WIDTH, REGION_HEIGHT } from './constants';

@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { AccountSettings, BrowserSettings } from '../../common/interfaces';
+import { AccountSettings, BrowserSettings } from '../../common/interfaces/interfaces';
 import { StorageService } from './storageService';
 import { Model } from './model';
 import { definedLocalization } from '../../client/gameUtils';
@@ -38,6 +38,9 @@ export class SettingsService {
 		} else {
 			return this.model.saveSettings(settings);
 		}
+	}
+	sync() {
+		return this.model.sync();
 	}
 	saveBrowserSettings(settings?: BrowserSettings) {
 		this.browser = settings || this.browser;

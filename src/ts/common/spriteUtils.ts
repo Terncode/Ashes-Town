@@ -1,4 +1,4 @@
-import { ColorExtra, ColorExtraSets, PonyEye, Sprite } from '../common/interfaces';
+import { ColorExtra, ColorExtraSets, PonyEye, Sprite } from './interfaces/interfaces';
 
 
 export function createSprite(x: number, y: number, w: number, h: number, ox: number, oy: number, type: number): Sprite {

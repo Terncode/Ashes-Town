@@ -1,4 +1,4 @@
-import { GraphicsQuality } from '../common/interfaces';
+import { GraphicsQuality } from '../common/interfaces/interfaces';
 import { attachDebugMethod, hasFlag, setFlag } from '../common/utils';
 import { ShaderProgramData } from '../graphics/webgl/shader';
 import { PonyTownGame } from './game';

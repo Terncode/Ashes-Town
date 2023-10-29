@@ -7,7 +7,7 @@ import { PonyTownGame, redrawActionButtons } from '../../../client/game';
 import { fromNow, random, setFlag, times } from '../../../common/utils';
 import { ChatLog } from '../../shared/chat-log/chat-log';
 import { randomString } from '../../../common/stringUtils';
-import { MessageType, Entity, EntityPlayerState, RoleState, ModAction } from '../../../common/interfaces';
+import { MessageType, Entity, EntityPlayerState, RoleState, ModAction } from '../../../common/interfaces/interfaces';
 import { SettingsService } from '../../services/settingsService';
 import { faHome, faStar, faLock, faHeart } from '../../../client/icons';
 import { decompressPonyString } from '../../../common/compressPony';

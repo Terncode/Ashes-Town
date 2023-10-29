@@ -1,4 +1,4 @@
-import { CreateEntityMethod, Entity, Region, WeatherDetails } from '../../common/interfaces';
+import { CreateEntityMethod, Entity, Region, WeatherDetails } from '../../common/interfaces/interfaces';
 import { setPaletteManager } from '../../common/mixins';
 import { symGameMap } from '../../common/symbols';
 import { pushUniq, removeItem } from '../../common/utils';

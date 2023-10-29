@@ -1,4 +1,4 @@
-import { MessageType } from '../common/interfaces';
+import { MessageType } from '../common/interfaces/interfaces';
 import { IClient } from '../server/serverInterfaces';
 import { getSaysTime, getSaysTimeNumber } from '../common/entityUtils';
 import { random, sample } from 'lodash';

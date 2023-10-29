@@ -4,7 +4,7 @@ import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
 import { addSpawnPointIndicators, createAnimatedSkeleton, createBloatSprite, createPingPongGifts, mainMinimapMap } from './utils/mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
-import { TileType, MapType, Holiday, ServerFlags, WallType, Season } from '../../common/interfaces';
+import { TileType, ServerFlags, WallType } from '../../common/interfaces/interfaces';
 import { rect } from '../../common/rect';
 import { LightController, FlyingCritterController, UpdateController } from '../controllers';
 import * as entities from '../../common/entities';
@@ -21,6 +21,7 @@ import { lDeathOutOfBounds } from '../localization/langMisc';
 import { createNPCPingPong } from '../npc/NPCPingPong';
 import { killPlayer } from '../playerUtils';
 import { pingPongGiftsTradeItems } from '../tradeItems';
+import { Holiday, Season, MapType } from '../../common/interfaces/commonInterfaces';
 //import { definedLocalization } from '../../client/gameUtils';
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'cave2.json'), 'utf8'));
 
@@ -1320,7 +1321,6 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.collider1x1nofly(32.375, 24.25));
 
 	add(entities.collider1x1NEnofly(32.28125, 24.375));
-
 
 
 	add(entities.caveTopTrimTopLeft(30, 28.625));

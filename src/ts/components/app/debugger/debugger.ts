@@ -1,11 +1,11 @@
 import { Component, ElementRef, HostListener, OnInit, ViewChild } from '@angular/core';
 import { PonyTownGame } from '../../../client/game';
 import { /*faBugSlash*/ faBug, faTimes } from '../../../client/icons';
-import { ChatType, Engine, GraphicsQuality, Point, PonyStateFlags } from '../../../common/interfaces';
+import { ChatType, Engine, GraphicsQuality, Point, PonyStateFlags } from '../../../common/interfaces/interfaces';
 import { boundsIntersect, clamp, hasFlag, point, setFlag } from '../../../common/utils';
 import { Model } from '../../services/model';
 import { StorageService } from '../../services/storageService';
-import { DebugFlags } from '../../../common/interfaces';
+import { DebugFlags } from '../../../common/interfaces/interfaces';
 import { toggleWalls } from '../../../common/mixins';
 import { updateRangeIndicator } from '../../../client/clientUtils';
 import { getInteractBounds } from '../../../common/entityUtils';

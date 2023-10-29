@@ -3,7 +3,7 @@ import { isForbiddenMessage, createIsSuspiciousMessage } from '../common/securit
 import {
 	ChatType, MessageType, Action, LeaveReason, isPublicChat, isPartyChat, isPublicMessage, isPartyMessage,
 	toMessageType, isWhisper, isWhisperTo, isPublicTyping, isPartyTyping, isWhisperTyping, isTypingMessage, LocaleIndex
-} from '../common/interfaces';
+} from '../common/interfaces/interfaces';
 import { trimRepeatedLetters, urlRegexTexts, ipRegexText, urlExceptionRegex } from '../common/filterUtils';
 import { parseExpression } from '../common/expressionUtils';
 import { filterBadWords } from '../common/swears';
@@ -11,7 +11,7 @@ import { parseCommand, getChatPrefix, RunCommand } from './commands';
 import { IClient, OnSuspiciousMessage, ServerEntity, OnMessageSettings } from './serverInterfaces';
 import { World } from './world';
 import { setEntityExpression, isHiddenBy, isMutedOrShadowed, isIgnored, execAction, getDrunkenness, exprLock } from './playerUtils';
-import { Suspicious, GameServerSettings } from '../common/adminInterfaces';
+import { Suspicious } from '../common/interfaces/adminInterfaces';
 import { isFriend } from './services/friends';
 import { distance, invalidEnumReturn } from '../common/utils';
 import { isWorldPointWithPaddingVisible } from '../common/camera';
@@ -20,6 +20,7 @@ import { isDrunk } from '../common/entityUtils';
 import { isPrivateMap } from './serverMap';
 import { DefinedLocalization } from '../common/localization';
 import { cleanMessage } from '../common/stringUtils';
+import { GameServerSettings } from '../common/interfaces/settingsInterfaces';
 
 const allChatsDisabledMessage = DefinedLocalization.define({
 	default: `You have all chats disabled in the game settings (F2), other players will not see your messages`,

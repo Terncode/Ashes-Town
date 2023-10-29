@@ -1,4 +1,4 @@
-import { LocaleIndex } from '../../common/interfaces';
+import { LocaleIndex } from '../../common/interfaces/interfaces';
 import { DefinedLocalization, LocalizedText } from '../../common/localization';
 import { UserInput, KeyString } from '../input/input';
 

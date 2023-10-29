@@ -1,8 +1,8 @@
 import { Request } from 'express';
+import { ServerConfig } from '../common/interfaces/settingsInterfaces';
 import { logger } from './logger';
 import { createFromRequest } from './reporter';
 import { IClient, Reporter } from './serverInterfaces';
-import { ServerConfig } from '../common/adminInterfaces';
 
 export interface UserErrorInfo {
 	error?: Error;

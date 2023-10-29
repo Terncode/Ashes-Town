@@ -1,4 +1,4 @@
-import { Palette, PaletteSpriteBatch, AnimationPlayer, SpriteAnimation, AnimationPhase } from './interfaces';
+import { Palette, PaletteSpriteBatch, AnimationPlayer, SpriteAnimation, AnimationPhase } from './interfaces/interfaces';
 import { drawSpriteCropped } from '../graphics/graphicsUtils';
 import { includes, sample } from './utils';
 import { WHITE } from './colors';

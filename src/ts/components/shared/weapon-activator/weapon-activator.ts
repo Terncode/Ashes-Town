@@ -3,7 +3,7 @@ import { PonyTownGame } from '../../../client/game';
 import { symGameMap } from '../../../common/symbols';
 import { holdWeapons } from '../../../common/weapons';
 import { hasFlag } from '../../../common/utils';
-import { MapFlags } from '../../../common/interfaces';
+import { MapFlags } from '../../../common/interfaces/interfaces';
 
 @Component({
 	selector: 'weapon-activator',

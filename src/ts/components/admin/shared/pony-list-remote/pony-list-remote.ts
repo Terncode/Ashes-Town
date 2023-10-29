@@ -1,11 +1,12 @@
 import { Component, Input, OnDestroy } from '@angular/core';
-import { Subscription } from '../../../../common/interfaces';
+import { Subscription } from '../../../../common/interfaces/interfaces';
 import { AdminModel } from '../../../services/adminModel';
 import { faTrash, faArrowRight } from '../../../../client/icons';
-import { Character, PonyIdDateName, DuplicateResult } from '../../../../common/adminInterfaces';
+import { PonyIdDateName, DuplicateResult } from '../../../../common/interfaces/adminInterfaces';
 import { BsModalService } from 'ngx-bootstrap/modal';
 import { customConfirm } from '../../../../client/popups/confirm';
 import { debounce } from '../../../../lodash';
+import { Character } from '../../../../common/interfaces/dbInterfaces';
 
 @Component({
 	selector: 'pony-list-remote',

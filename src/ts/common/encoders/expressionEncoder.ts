@@ -1,4 +1,4 @@
-import { Expression, ExpressionExtra } from '../interfaces';
+import { Expression, ExpressionExtra } from '../interfaces/interfaces';
 import { hasFlag } from '../utils';
 
 export const EMPTY_EXPRESSION = 0x1fffffff;

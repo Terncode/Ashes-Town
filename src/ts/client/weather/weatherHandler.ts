@@ -1,5 +1,5 @@
 import { PonyTownGame } from '../game';
-import {  Weather, Region, MapType } from '../../common/interfaces';
+import { Region } from '../../common/interfaces/interfaces';
 
 import { LightHandler } from './lightController';
 import { RainHandler } from './rainHandler';
@@ -11,6 +11,7 @@ import { Wind } from '../../client/weather/wind';
 import * as entities from '../../common/entities';
 import { symGameMap } from '../../common/symbols';
 import { blizzardEntities, snowEntities } from '../../common/entityConstants';
+import { Weather, MapType } from '../../common/interfaces/commonInterfaces';
 
 export class WeatherHandler {
 

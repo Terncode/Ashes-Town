@@ -2,7 +2,7 @@ import { Component, Output, EventEmitter, OnInit, OnDestroy, HostListener } from
 import { Subscription } from 'rxjs';
 import { PonyTownGame } from '../../../client/game';
 import { BsModalService, ModalOptions } from 'ngx-bootstrap/modal';
-import { IntractableInterfaceType, WarpData, WarpPoint } from '../../../common/interfaces';
+import { IntractableInterfaceType, WarpData, WarpPoint } from '../../../common/interfaces/interfaces';
 import { definedLocalization } from '../../../client/gameUtils';
 import * as lang from '../../../client/localization/langTradeModal';
 import { symGameSocket } from '../../../common/symbols';

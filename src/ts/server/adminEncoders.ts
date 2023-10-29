@@ -1,7 +1,6 @@
 import { dropRightWhile } from 'lodash';
-import { BaseValues } from '../common/adminInterfaces';
+import { BaseValues, IEvent } from '../common/interfaces/dbInterfaces';
 import { mapValues } from '../common/utils';
-import { IEvent } from './db';
 
 export interface BaseTimes {
 	updatedAt: number;

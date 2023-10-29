@@ -1,7 +1,7 @@
 import { Injectable, NgZone, ErrorHandler } from '@angular/core';
 import { merge } from 'lodash';
 import { createClientSocket, SocketService, ClientOptions, ClientErrorHandler } from 'ag-sockets/dist/browser';
-import { ServerInfo, IServerActions, GameStatus, AccountData, LeaveReason } from '../../common/interfaces';
+import { ServerInfo, IServerActions, GameStatus, AccountData, LeaveReason } from '../../common/interfaces/interfaces';
 import { RequestError, findById, includes, delay } from '../../common/utils';
 import { OFFLINE_ERROR, PROTECTION_ERROR, BROWSER_NOT_SUPPORTED_ERROR, VERSION_ERROR } from '../../common/errors';
 import { startGameLoop, GameLoop } from '../../client/gameLoop';

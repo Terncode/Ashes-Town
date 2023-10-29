@@ -4,7 +4,7 @@ import { IClient, IClientService } from '../serverInterfaces';
 import { saySystem } from '../chat';
 import { isHiddenBy } from '../playerUtils';
 import { NotificationService } from './notification';
-import { InventoryItem, InventoryItemFlags, InventoryObject, ItemPointerSlot, LocaleIndex, NotificationFlags, PlayerTrade, } from '../../common/interfaces';
+import { InventoryItem, InventoryItemFlags, InventoryObject, ItemPointerSlot, LocaleIndex, NotificationFlags, PlayerTrade, } from '../../common/interfaces/interfaces';
 import { isFriend } from './friends';
 import { lPlayerIsOffline, lReachedRejectionLimit, lTargetPlayerIsTooFarAway } from '../localization/langMisc';
 import { lCannotTrade, lTradePlayerCanceledTrade, lTradePlayerCanceledTradeBad, lYouOfferlTradePlayersBalanceTooLow,

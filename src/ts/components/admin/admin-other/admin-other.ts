@@ -1,9 +1,10 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { compact } from 'lodash';
 import { AdminModel } from '../../services/adminModel';
-import { Account, GeneralSettings } from '../../../common/adminInterfaces';
-import { Subscription } from '../../../common/interfaces';
+import { Subscription } from '../../../common/interfaces/interfaces';
 import { isErrorAlike } from '../../../common/utils';
+import { GeneralSettings } from '../../../common/interfaces/settingsInterfaces';
+import { Account } from '../../../common/interfaces/dbInterfaces';
 
 interface Field {
 	key: keyof GeneralSettings;

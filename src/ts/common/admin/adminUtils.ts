@@ -1,14 +1,13 @@
 import * as moment from 'moment';
 import { escapeRegExp, startsWith, range, uniq, compact } from 'lodash';
-import { fromNow, toInt, hasFlag, compareDates, removeItem, includes, isNullUndefined } from './utils';
-import { DAY } from './constants';
-import {
-	Account, OriginInfo, Document, OriginRef, SupporterFlags, BannedMuted, AccountBase,
-	DuplicateResult, DuplicateBase, Duplicate, Auth, MergeInfo, NMMEvent, ModsEventTypes
-} from './adminInterfaces';
-import { hasRole } from './accountUtils';
-import { filterBadWordsPartial } from './swears';
+import { fromNow, toInt, hasFlag, compareDates, removeItem, includes, isNullUndefined } from '../utils';
+import { DAY } from '../constants';
+import { SupporterFlags, BannedMuted, DuplicateResult, DuplicateBase,
+	Duplicate,  MergeInfo, ModsEventTypes } from '../interfaces/adminInterfaces';
+import { hasRole } from '../accountUtils';
+import { filterBadWordsPartial } from '../swears';
 import { Router } from '@angular/router';
+import { OriginInfo, OriginRef, Account, AccountBase, NMMEvent, Auth, CustomDocument } from '../interfaces/dbInterfaces';
 
 interface UpdatedAt {
 	updatedAt: Date;
@@ -19,7 +18,7 @@ export const compareOrigins = (a: OriginInfo, b: OriginInfo) => a.ip.localeCompa
 export const compareOriginRefs = (a: OriginRef, b: OriginRef) =>
 	compareDates(b.last, a.last) || compareOrigins(a.origin, b.origin);
 export const compareByName = <T extends { name: string; }>(a: T, b: T) => (a.name || '').localeCompare(b.name || '');
-export const getId = (item: Document) => item._id;
+export const getId = (item: CustomDocument) => item._id;
 export const tagBad = (s: string) => `<span class='bad'>${s}</span>`;
 
 export function compareAccounts(a: Account, b: Account) {

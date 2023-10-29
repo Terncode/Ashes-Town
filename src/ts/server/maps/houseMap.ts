@@ -3,12 +3,13 @@ import { rect } from '../../common/rect';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
 import { addSpawnPointIndicators, mainMinimapMap } from './utils/mapUtils';
-import { TileType, MapType, MapFlags, EntityState, WallType } from '../../common/interfaces';
+import { TileType,  MapFlags, EntityState, WallType } from '../../common/interfaces/interfaces';
 import { createServerMap, setTile, MapData, saveMap, lockTile } from '../serverMap';
 import { WallController, LightController, UpdateController } from '../controllers';
 import { resetRegionUpdates } from '../serverRegion';
 import { tileHeight } from '../../common/constants';
 import { getTile } from '../../common/tileUtils';
+import { MapType } from '../../common/interfaces/commonInterfaces';
 
 export let defaultHouseSave: MapData | undefined = undefined;
 export let emptyHouseSave: MapData | undefined = undefined;

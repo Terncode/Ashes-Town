@@ -4,7 +4,7 @@ import {
 	EntityOrPonyOptions, isPublicMessage, FakeEntity, Action, WorldMap, DoAction, UpdateType, DecodedUpdate,
 	PonyData, WorldStateFlags, FriendStatusData, FriendStatusFlags, isWhisper, isWhisperTo, CreateInventoryItem,
 	DrawOptions, InventoryItem, Palette, PaletteSpriteBatch, Flying, isTypingMessage, EntityFlags, Rect, PaletteManager
-} from '../common/interfaces';
+} from '../common/interfaces/interfaces';
 import { bitmask, setFlag, findById, distance, hasFlag, distanceXY, invalidEnum, removeItem, assignAndClean, pushUniq, att, clamp } from '../common/utils';
 import { isChatVisible } from '../common/camera';
 import { createRegion, getRegionGlobal, getRegionUnsafe, invalidateRegionsCollider, worldToRegionX, worldToRegionY } from '../common/region';

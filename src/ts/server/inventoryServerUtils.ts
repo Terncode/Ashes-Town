@@ -1,5 +1,5 @@
 import { IClient, MapUsage, ServerEntity, ServerMap } from './serverInterfaces';
-import { InventoryItem, InvAction, InventoryObject, InventoryItemFlags, ItemsOptions, Flying, TileType } from '../common/interfaces';
+import { InventoryItem, InvAction, InventoryObject, InventoryItemFlags, ItemsOptions, Flying, TileType } from '../common/interfaces/interfaces';
 import { addOneItemToInventory, getInventoryItemById, getInventorySlotsCount, getItemFromHoldable } from '../common/inventory';
 import { logger } from './logger';
 import { INV_DESPAWN_TIME, SWAP_TIMEOUT } from '../common/constants';

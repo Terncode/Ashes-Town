@@ -1,5 +1,5 @@
 import { sample } from 'lodash';
-import { Entity, CreateEntityMethod, ServerFlags } from '../../common/interfaces';
+import { Entity, CreateEntityMethod, ServerFlags } from '../../common/interfaces/interfaces';
 import { Controller, ServerEntity, ServerMap } from '../serverInterfaces';
 import { World } from '../world';
 import { findClosestEntity, findEntities } from '../serverMap';

@@ -1,5 +1,5 @@
 import { Component, Input, OnDestroy } from '@angular/core';
-import { PlayerAction, Notification, NotificationFlags, EntityPlayerState } from '../../../common/interfaces';
+import { PlayerAction, Notification, NotificationFlags, EntityPlayerState } from '../../../common/interfaces/interfaces';
 import { PonyTownGame } from '../../../client/game';
 import { hasFlag, setFlag } from '../../../common/utils';
 import { faBan } from '../../../client/icons';

@@ -1,7 +1,7 @@
 import { Component, Output, EventEmitter, ViewChild, ElementRef, OnInit, Input, NgZone } from '@angular/core';
 import { uniq } from 'lodash';
 import { KeyString } from '../../../client/input/input';
-import { PonyObject } from '../../../common/interfaces';
+import { PonyObject } from '../../../common/interfaces/interfaces';
 import { clamp, flatten } from '../../../common/utils';
 import { isUsingTouch } from '../../../client/data';
 import { Model } from '../../services/model';

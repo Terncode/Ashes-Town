@@ -1,5 +1,5 @@
 import { Component, HostListener, Input, OnDestroy, TemplateRef, ViewChild } from '@angular/core';
-import { ModAction, Pony, RoleState } from '../../../common/interfaces';
+import { ModAction, Pony, RoleState } from '../../../common/interfaces/interfaces';
 import { TIMEOUTS, ALERT_EXPIRES, SECOND, DAY } from '../../../common/constants';
 import { Model } from '../../services/model';
 import { PonyTownGame } from '../../../client/game';

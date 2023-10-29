@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { Notification } from '../../../common/interfaces';
+import { Notification } from '../../../common/interfaces/interfaces';
 import { faEllipsisV } from '../../../client/icons';
 
 const LIMIT = 8;

@@ -7,7 +7,7 @@ import { HASH } from '../../generated/hash';
 import {
 	AccountData, UpdateAccountData, AccountSettings, GameStatus, SocialSiteInfo, PonyObject, JoinResponse,
 	OAuthProvider, EntitiesEditorInfo, FriendData, PalettePonyInfo, HiddenPlayer, RoleState, AccountDataFlags, WorldMapFileData
-} from '../../common/interfaces';
+} from '../../common/interfaces/interfaces';
 import { createDefaultPony, syncLockedPonyInfo, mockPaletteManager } from '../../common/ponyInfo';
 import { removeById, observableToPromise, delay, computeFriendsCRC, parseISODate, createValidBirthDate, attachDebugMethod, findById, isErrorAlike, isNullUndefined, hasFlag } from '../../common/utils';
 import { getModState, getSupporterInviteLimit, getCharacterLimit } from '../../common/accountUtils';
@@ -567,6 +567,9 @@ export class Model {
 			.set('t', (Date.now() % 0x10000).toString(16));
 
 		return observableToPromise(this.http.get<GameStatus>('/api2/game/status', { params }));
+	}
+	sync(): Promise<unknown> {
+		return observableToPromise(this.http.get('/api2/game/sync')).catch(() => undefined);
 	}
 	join(serverId: string, ponyId: string): Promise<JoinResponse> {
 		if (this.pending)

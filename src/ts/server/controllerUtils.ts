@@ -1,7 +1,7 @@
 import { ServerEntity, IClient, ServerMap, Interact } from './serverInterfaces';
 import { unholdItem, holdItem } from './playerUtils';
 import { saySystem, sayTo } from './chat';
-import { MessageType, CreateEntityMethod, EntityState, setAnimationToEntityState } from '../common/interfaces';
+import { MessageType, CreateEntityMethod, EntityState, setAnimationToEntityState } from '../common/interfaces/interfaces';
 import { World } from './world';
 import * as entities from '../common/entities';
 import { setEntityName, updateEntityState } from './entityUtils';

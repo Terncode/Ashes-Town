@@ -1,5 +1,5 @@
 import { escapeRegExp } from 'lodash';
-import { Muzzle, Eye, Expression, Iris, ExpressionExtra, Dict } from './interfaces';
+import { Muzzle, Eye, Expression, Iris, ExpressionExtra, Dict } from './interfaces/interfaces';
 import { createPlainMap } from './utils';
 
 const double = (items: string[]) => items.map(x => x + x);

@@ -1,6 +1,6 @@
 import { Component, ElementRef, NgZone, AfterViewInit, ViewChild, OnDestroy, Input } from '@angular/core';
 import { Subscription } from 'rxjs';
-import { ChatType, isPartyChat, Entity, FakeEntity } from '../../../common/interfaces';
+import { ChatType, isPartyChat, Entity, FakeEntity } from '../../../common/interfaces/interfaces';
 import { SAY_MAX_LENGTH, MAX_DRUNK, SECOND } from '../../../common/constants';
 import { KeyString } from '../../../client/input/input';
 import { PonyTownGame } from '../../../client/game';

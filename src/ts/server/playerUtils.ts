@@ -1,17 +1,17 @@
 import { IClient, ServerEntity, Reporter, TokenData, ServerMap, HistoryAction, HealthHandler, KillableServerEntity } from './serverInterfaces';
-import { IAccount, ICharacter, UpdateAccount, IOriginInfo, findFriendIds } from './db';
+import { UpdateAccount, findFriendIds } from './db';
 import * as entities from '../common/entities';
-import { isShadowed, isMuted, supporterData } from '../common/adminUtils';
+import { isShadowed, isMuted, supporterData } from '../common/admin/adminUtils';
 import { getCapsCounterClient, handlePromiseDefault, setCapsCounterClient } from './serverUtils';
 import {
 	removeItem, hasFlag, distance, toInt, includes, containsPointWitBorder, distanceXY, setFlag, invalidEnum, getSupData, delay,  sample, pointInXYWH
 } from '../common/utils';
-import { CharacterState, ServerConfig, AccountState, CharacterStateFlags, GameServerSettings } from '../common/adminInterfaces';
+import { CharacterState, AccountState, CharacterStateFlags  } from '../common/interfaces/adminInterfaces';
 import {
 	EntityState, Expression, PonyOptions, Action, ExpressionExtra, Eye, Muzzle, getMuzzleOpenness,
 	isExpressionAction, EntityPlayerState, UpdateFlags, InteractAction, Rect, HistoryActionResult, MapFlags, MessageType, InventoryObject,
-	SupporterDict, WeaponDescriptionMelee
-} from '../common/interfaces';
+	WeaponDescriptionMelee
+} from '../common/interfaces/interfaces';
 import { encodeExpression, EMPTY_EXPRESSION, decodeExpression } from '../common/encoders/expressionEncoder';
 import { EXPRESSION_TIMEOUT, DAY, FLY_DELAY, SECOND, PONY_TYPE, MAX_DRUNK, MAP_LOAD_SAVE_TIMEOUT, PARTY_MAP_HOUSE_LIMITS, FREE_ITEMS_COOLDOWN, MAX_HEALTH, SupporterTier, MAX_HITS } from '../common/constants';
 import { World } from './world';
@@ -51,6 +51,9 @@ import { holdToy, unholdToy } from './toysServer';
 import { hasToyUnlocked2, Toy, toys, unlockToy2 } from '../common/toys';
 import { SelfCleaningSet } from '../common/utilClasses';
 import { createBinaryWriter, resetWriter } from '../common/binary/binaryWriter';
+import { SupporterDict } from '../common/interfaces/commonInterfaces';
+import { ICharacter, IAccount, IOriginInfo } from '../common/interfaces/dbInterfaces';
+import { ServerConfig, GameServerSettings } from '../common/interfaces/settingsInterfaces';
 
 export function isMutedOrShadowed(client: IClient) {
 	return client.shadowed || isMuted(client.account);

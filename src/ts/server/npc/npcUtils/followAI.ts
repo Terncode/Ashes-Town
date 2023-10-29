@@ -1,7 +1,7 @@
 import { isEntityColliding } from '../../../common/collision';
 import { REGION_SIZE, PONY_SPEED_SPRINT } from '../../../common/constants';
 import { pony } from '../../../common/entities';
-import { EntityFlags, Point } from '../../../common/interfaces';
+import { EntityFlags, Point } from '../../../common/interfaces/interfaces';
 import { pushUniq, distanceXY, point, distance, last, shuffle } from '../../../common/utils';
 import { encryptInfo } from '../../characterUtils';
 import { fixPosition, moveTowards, setEntityName, stopMoving } from '../../entityUtils';

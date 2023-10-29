@@ -1,5 +1,5 @@
 import { cigar2 } from '../../common/entities';
-import { Action, EntityState, Holiday, MessageType, Season, UpdateFlags } from '../../common/interfaces';
+import { Action, EntityState, MessageType, UpdateFlags } from '../../common/interfaces/interfaces';
 import { createSpeechDialogue, Dialogue, SpeechDialogueDesc } from '../dialogues';
 import { pushUpdateEntityToClient, sendAction } from '../entityUtils';
 import { lGunsTraderMessage } from '../localization/langMaps';
@@ -14,6 +14,7 @@ import { setPonyState } from '../../common/entityUtils';
 import { DefinedLocalization } from '../../common/localization';
 import { onEveryHour } from '../utils/timeSync';
 import { random } from '../../common/utils';
+import { Season, Holiday } from '../../common/interfaces/commonInterfaces';
 
 const NPC_NAME = 'Nitro Express';
 const DEFAULT_INFO = 'IBJ3aE+Iq1JlU0GjgmJIPDFRQDA9PT2eg2QnPRs3VkElQy8qOiY1Rje4n3gnPihMZ04cOR49XkB7AJUEIAAcwgE1ABPwADAAPIMAMhTEyBgTkGOSGdRBAIAjBQSpcUAMRRUBrnwjKGAHBBAIAA==';

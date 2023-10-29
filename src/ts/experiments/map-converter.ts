@@ -3,7 +3,7 @@ import * as path from 'path';
 import * as fs from 'fs';
 import { DecodedEntity } from '../server/serverMap';
 import { hasFlag } from '../common/utils';
-import { EntityState } from '../common/interfaces';
+import { EntityState } from '../common/interfaces/interfaces';
 
 export function guessFileLocation(fileName: string, folderName: string, suffix: string) {
 	const fileNames: string[] = [fileName];

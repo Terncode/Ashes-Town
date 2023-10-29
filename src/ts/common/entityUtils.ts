@@ -2,7 +2,7 @@ import { sort } from 'timsort';
 import {
 	Entity, EntityState, BodyAnimation, Point, EntityFlags, IMap, Pony, Says, EntityPlayerState,
 	WorldMap, TileType, PonyInfoBase, SpriteSetBase, BodyAnimationFrame, HeadAnimationFrame, PonyObject, Rect, Region, WeaponHitbox
-} from './interfaces';
+} from './interfaces/interfaces';
 import { hasFlag, distance, pushUniq, setFlag, includes, clamp, removeItemFast, point } from './utils';
 import { stand, sit, lie, fly, flyBug, swim, drunk, drunkSit, defaultBodyFrame, defaultHeadAnimation, defaultHeadFrame } from './ponyAnimations';
 import { multiplyRect, pointToWorld, rectToWorld, toScreenX, toScreenY } from './positionUtils';

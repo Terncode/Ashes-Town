@@ -1,12 +1,12 @@
 import { Component, HostListener, OnInit, OnDestroy } from '@angular/core';
 import { Subscription } from 'rxjs';
-import { PartyMember } from '../../../common/interfaces';
+import { PartyMember } from '../../../common/interfaces/interfaces';
 import { PARTY_LIMIT, SupporterTier } from '../../../common/constants';
 import { PonyTownGame } from '../../../client/game';
 import { partyLeaderIcon, faCog, faEllipsisV } from '../../../client/icons';
 import { clamp } from '../../../common/utils';
 import { isPartyLeader } from '../../../client/partyUtils';
-import * as lang from '../../../server/localization/langParty';
+import * as lang from '../../../common/localization/langParty';
 import { definedLocalization } from '../../../client/gameUtils';
 
 function visibleMembers(members: PartyMember[], max: number, start: number) {

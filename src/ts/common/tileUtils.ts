@@ -1,7 +1,7 @@
 import {
-	PaletteManager, Season, TileSets, Region, TileType, Camera, PaletteSpriteBatch, DrawOptions, WorldMap, IMap,
-	Sprite, MapType, TileSprites, Entity, PathColliderNode
-} from './interfaces';
+	PaletteManager, TileSets, Region, TileType, Camera, PaletteSpriteBatch, DrawOptions, WorldMap, IMap,
+	Sprite, TileSprites, Entity, PathColliderNode
+} from './interfaces/interfaces';
 import * as sprites from '../generated/sprites';
 import { getRegionTile, getRegionElevation, getRegionTileIndex, getRegionGlobal, getPathFinderNodeIndex } from './region';
 import { tileWidth, tileHeight, tileElevation, REGION_SIZE, WATER_HEIGHT, PONY_IN_WATER_HEIGHT, PATH_FINDER_NODES, PATH_FINDER_NODES_STEP } from './constants';
@@ -13,6 +13,7 @@ import { drawPixelText } from '../graphics/graphicsUtils';
 import { toScreenX, toScreenY, toWorldZ } from './positionUtils';
 import { getWalkableState } from './walkable';
 import { isFlying } from './entityUtils';
+import { Season, MapType } from './interfaces/commonInterfaces';
 
 const TILE_COUNTS = [[0, 4], [2, 3], [4, 3], [6, 3], [8, 3], [13, 3], [14, 3], [47, 4]];
 export const TILE_COUNT_MAP: number[] = [];

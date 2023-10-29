@@ -1,4 +1,4 @@
-import { IAdminStats, IAdminStatus } from '../common/adminInterfaces';
+import { IAdminStats, IAdminStatus } from '../common/interfaces/adminInterfaces';
 import { attachDebugMethod } from '../common/utils';
 
 export const adminStats: IAdminStats = {

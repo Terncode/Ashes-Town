@@ -1,4 +1,4 @@
-import { Matrix4 } from './interfaces';
+import { Matrix4 } from './interfaces/interfaces';
 
 export function createMat4(): Matrix4 {
 	const out = new Float32Array(16);

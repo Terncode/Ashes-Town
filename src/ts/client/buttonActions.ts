@@ -2,7 +2,7 @@ import {
 	Expression, ExpressionButtonAction, CommandButtonAction, ActionButtonAction, ItemButtonAction,
 	Eye, Muzzle, Iris, ButtonActionSlot, ExpressionExtra, ButtonAction, ChatType, BodyAnimation,
 	Action, isPartyChat, EntityButtonAction, HeadAnimationProperties, DrawableInstructions, InventoryItem, ToyButtonAction, LocaleIndex
-} from '../common/interfaces';
+} from '../common/interfaces/interfaces';
 import * as sprites from '../generated/sprites';
 import { createExpression } from './clientUtils';
 import { encodeExpression, decodeExpression } from '../common/encoders/expressionEncoder';

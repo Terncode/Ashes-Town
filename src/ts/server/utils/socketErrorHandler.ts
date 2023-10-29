@@ -6,9 +6,9 @@ import { logger } from '../logger';
 import { isUserError, reportUserError2 } from '../userError';
 import { includes } from '../../common/utils';
 import { createReporter } from '../reporter';
-import { ServerConfig } from '../../common/adminInterfaces';
 import { getOriginFromHTTP } from '../originUtils';
 import { ServerActions } from '../serverActions';
+import { ServerConfig } from '../../common/interfaces/settingsInterfaces';
 
 const reporterIgnore = /^rate limit exceeded/i;
 const ignoreErrors = [

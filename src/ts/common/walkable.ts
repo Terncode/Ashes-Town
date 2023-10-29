@@ -1,4 +1,4 @@
-import { IMap, Region, Entity, EntityFlags } from './interfaces';
+import { IMap, Region, Entity, EntityFlags } from './interfaces/interfaces';
 import { tileWidth, tileHeight, REGION_WIDTH, REGION_SIZE, REGION_HEIGHT } from './constants';
 import { isOutsideMap } from './collision';
 import { clamp, hasFlag } from './utils';

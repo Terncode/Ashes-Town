@@ -1,4 +1,4 @@
-import { Point, Entity, Pony, CreateEntityMethod } from './interfaces';
+import { Point, Entity, Pony, CreateEntityMethod } from './interfaces/interfaces';
 
 export interface WeaponDescriptions {
 	[type: number]: WeaponDescription;

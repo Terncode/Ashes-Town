@@ -2,11 +2,12 @@ import { Router } from 'express';
 import { limit, offline as createOffline, wrap, validAccount as createValidAccount, hash, createMapFile } from '../requestUtils';
 import { createJoinGame, Config } from '../api/game';
 import { findServer } from '../internal';
-import { findCharacter, hasActiveSupporterInvites, IAccount } from '../db';
+import { findCharacter, hasActiveSupporterInvites } from '../db';
 import { createJoin } from '../internal';
-import { Settings, ServerConfig } from '../../common/adminInterfaces';
 import { getOrigin, addOrigin } from '../originUtils';
 import { version } from '../config';
+import { IAccount } from '../../common/interfaces/dbInterfaces';
+import { ServerConfig, Settings } from '../../common/interfaces/settingsInterfaces';
 
 export default function (server: ServerConfig, settings: Settings, config: Config, assetsPathMap: string) {
 	const offline = createOffline(settings);
@@ -31,8 +32,6 @@ export default function (server: ServerConfig, settings: Settings, config: Confi
 			}
 		}
 	}));
-
-
 
 	const mapFiles = createMapFile(assetsPathMap);
 	app.get('/game/map-tile/:version/:type/:x-:y.png', DEVELOPMENT ? (_ ,__, next) => next() : limit(1024, 5 * 60), hash, (req, res) => {

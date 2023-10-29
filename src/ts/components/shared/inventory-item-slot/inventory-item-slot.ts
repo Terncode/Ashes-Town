@@ -1,6 +1,6 @@
 import { Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 import { SECOND } from '../../../common/constants';
-import { InventoryItem, Point } from '../../../common/interfaces';
+import { InventoryItem, Point } from '../../../common/interfaces/interfaces';
 import { getInventoryItemById } from '../../../common/inventory';
 import { distance, distanceXY, getXandYFromDegrees, point, pushUniq, removeItem } from '../../../common/utils';
 

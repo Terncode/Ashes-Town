@@ -1,7 +1,7 @@
 import * as fs from 'fs';
 import { Subject } from 'rxjs';
 import { HIDE_LIMIT, MINUTE } from '../../common/constants';
-import { NotificationFlags, RoleState } from '../../common/interfaces';
+import { NotificationFlags, RoleState } from '../../common/interfaces/interfaces';
 import { IClient, IClientService, ServerNotification } from '../serverInterfaces';
 import { systemMessage, logger } from '../logger';
 import { NotificationService } from './notification';
@@ -9,7 +9,7 @@ import { includes } from '../../common/utils';
 import { isFriend } from './friends';
 import { pathTo } from '../paths';
 import { addHide } from '../db';
-import { HidingStats } from '../../common/adminInterfaces';
+import { HidingStats } from '../../common/interfaces/adminInterfaces';
 import { getEntityName, pushRemoveEntityToClient } from '../entityUtils';
 import { saySystem } from '../chat';
 import { cannotHideYourself, cannotHidePlayerInParty, cannotHideFriends, hidePlayerLimit, hideConfirmation, unhideAllLimit, unhideAllLimitNote, unhideConfirmation, unhideConfirmationNote, unhideAll } from '../localization/langHidding';

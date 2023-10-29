@@ -1,7 +1,7 @@
 import { Component, Output, EventEmitter } from '@angular/core';
 import { signUpProviders, signInProviders, local } from '../../../client/data';
 import { emptyIcon, oauthIcons } from '../../../client/icons';
-import { OAuthProvider } from '../../../common/interfaces';
+import { OAuthProvider } from '../../../common/interfaces/interfaces';
 
 export function getProviderIcon(id: string) {
 	return oauthIcons[id] || emptyIcon;

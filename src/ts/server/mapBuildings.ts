@@ -1,6 +1,6 @@
 import * as entities from '../common/entities';
 import { ServerEntity, ServerMap } from './serverInterfaces';
-import { CreateEntityMethod } from '../common/interfaces';
+import { CreateEntityMethod } from '../common/interfaces/interfaces';
 import { World, goToMap } from './world';
 import { lockTile, lockTiles } from './serverMap';
 import { AddFunction } from './maps/utils/mapUtils';

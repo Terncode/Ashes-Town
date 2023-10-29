@@ -1,4 +1,4 @@
-import { Holiday, MessageType, UpdateFlags } from '../../common/interfaces';
+import { MessageType, UpdateFlags } from '../../common/interfaces/interfaces';
 import { encryptInfo } from '../characterUtils';
 import { createSpeechDialogue, SpeechDialogueDesc } from '../dialogues';
 import { pushUpdateEntityToClient } from '../entityUtils';
@@ -10,6 +10,7 @@ import { World } from '../world';
 import { createNpc } from './npcUtils/npcUtils';
 import { addTrades, TradeDescription } from '../tradeItems';
 import { DefinedLocalization } from '../../common/localization';
+import { Holiday } from '../../common/interfaces/commonInterfaces';
 
 const NPC_NAME = 'Mehanika';
 const NPC_INFO_DEFAULT = 'IBrN0c7RfRpWW15DSk6FlpQuUHG0pFqajE05SV8yNUg0PEgqLkA2S2lraGZVUk+JgV0fJzA4RVdAVHKZkUxVSkNXW15GOjJXSzfIfihWTC+bIpNQQgAB2CAQADxgAn4AAHAExGMdcMoQpbgWpSyQxZSkUADiAFTFAGOZBicAEowUFLZGCg1z0cdAhGUpuhhJOkBDEYxxROK2uQQo0bCCwxnGEALccATEYxgiADCIANACKABxACA=';

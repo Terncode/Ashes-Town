@@ -2,7 +2,7 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Model, getPonyTag } from '../../services/model';
 import { defaultPonyState } from '../../../common/ponyHelpers';
 import { GameService } from '../../services/gameService';
-import { OAuthProvider, PonyObject } from '../../../common/interfaces';
+import { OAuthProvider, PonyObject } from '../../../common/interfaces/interfaces';
 import { urlRegexTexts } from '../../../common/filterUtils';
 import { getTimer } from '../../../common/utils';
 import { symPonyInfo } from '../../../common/symbols';

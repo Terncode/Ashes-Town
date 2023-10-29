@@ -1,8 +1,9 @@
-import { Texture2D } from '../graphics/webgl/texture2d';
-import { WHITE, SHADOW_COLOR } from './colors';
-import { Animator } from './animator';
-import { Language } from './localization';
-import { symPalettePonyInfo, symPonyInfo } from './symbols';
+import { Texture2D } from '../../graphics/webgl/texture2d';
+import { WHITE, SHADOW_COLOR } from '../colors';
+import { Animator } from '../animator';
+import { Language } from '../localization';
+import { symPalettePonyInfo, symPonyInfo } from '../symbols';
+import { Season, Holiday, Weather, MapType } from './commonInterfaces';
 
 export type Log = (...args: any[]) => void;
 export type Apply = (func: () => void) => void;
@@ -13,48 +14,6 @@ export interface Dict<T> {
 	[key: string]: T;
 }
 
-export interface SupporterDict<T> {
-	default: T;
-	[Level: number]: T;
-}
-
-
-export const enum Season {
-	Summer = 1,
-	Autumn = 2,
-	Winter = 4,
-	Spring = 8,
-}
-
-export const enum Holiday {
-	None,
-	Christmas,
-	Halloween,
-	StPatricks,
-	Easter,
-	NewYears
-}
-
-export const enum Weather {
-	None,
-	Rain,
-	RadStorm,
-	Fog,
-	AutumnWind,
-	Snow,
-	Blizzard,
-}
-
-
-export const enum MapType {
-	None,
-	Island,
-	House,
-	Cave,
-	Stable,
-	Sewers,
-	Saloon,
-}
 
 export const enum MapFlags {
 	None = 0,

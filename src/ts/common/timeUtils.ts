@@ -1,7 +1,7 @@
 import { lerpColors, withAlphaFloat } from './color';
 import { WHITE, SHADOW_COLOR, BLACK } from './colors';
 import { MINUTE } from './constants';
-import { Holiday, Season } from './interfaces';
+import { Season, Holiday } from './interfaces/commonInterfaces';
 
 const DAY_START = 5.75; // 05:45
 const DAY_END = 18.25; // 18:15

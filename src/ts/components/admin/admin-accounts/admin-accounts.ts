@@ -1,11 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { debounce } from 'lodash';
-import { Account } from '../../../common/adminInterfaces';
 import { AdminModel } from '../../services/adminModel';
 import { faSync, faComment, faFilter, faEraser, faSpinner } from '../../../client/icons';
 import { customPrompt } from '../../../client/popups/prompt';
 import { BsModalService } from 'ngx-bootstrap/modal';
+import { Account } from '../../../common/interfaces/dbInterfaces';
 
 let autoRefresh = false;
 let showOnly = 'all';

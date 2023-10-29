@@ -4,7 +4,7 @@ import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
 import { addSpawnPointIndicators, createDrinkingFountain, createKuler, createVendingMachine, mainMinimapMap } from './utils/mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
-import { TileType, MapType, Holiday, ServerFlags, Season } from '../../common/interfaces';
+import { TileType, ServerFlags } from '../../common/interfaces/interfaces';
 import { hasFlag } from '../../common/utils';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
@@ -14,6 +14,7 @@ import { vendingMachineTradeItems } from '../tradeItems';
 import { createWarp, createWarpFromPoint, createWarpToPoint, linkWarp, Warp, WarpFrom, WarpTo } from '../../common/warp';
 import { lStableElevator, lStableFloorName } from '../localization/langMaps';
 import { setFacingRight } from '../../common/entityUtils';
+import { Season, Holiday, MapType } from '../../common/interfaces/commonInterfaces';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable1.json'), 'utf8'));
 

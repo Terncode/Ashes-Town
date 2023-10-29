@@ -18,7 +18,7 @@ import { createServerHost, createClientOptions, ServerOptions, ClientExtensions 
 import { config, port, server, args, version } from './config';
 import { YEAR, WEEK } from '../common/constants';
 import { rollbarCheckIgnore } from '../common/rollbar';
-import { isBanned } from '../common/adminUtils';
+import { isBanned } from '../common/admin/adminUtils';
 import { includes } from '../common/utils';
 import { STAMP } from '../generated/hash';
 import { ClientActionsTemplate } from '../common/clientActionsTemplate';

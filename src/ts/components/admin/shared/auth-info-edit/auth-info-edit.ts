@@ -1,10 +1,11 @@
 import { Component, OnDestroy, Input } from '@angular/core';
-import { Auth, DuplicateResult } from '../../../../common/adminInterfaces';
-import { Subscription } from '../../../../common/interfaces';
+import { DuplicateResult } from '../../../../common/interfaces/adminInterfaces';
+import { Subscription } from '../../../../common/interfaces/interfaces';
 import { AdminModel } from '../../../services/adminModel';
 import { faInfo, faLock, faTrash, faEyeSlash, faArrowRight } from '../../../../client/icons';
 import { customConfirm } from '../../../../client/popups/confirm';
 import { BsModalService } from 'ngx-bootstrap/modal';
+import { Auth } from '../../../../common/interfaces/dbInterfaces';
 
 @Component({
 	selector: 'auth-info-edit',

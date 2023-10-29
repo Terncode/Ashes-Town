@@ -1,5 +1,5 @@
 import { range, times } from 'lodash';
-import { PonyInfo, Point, PonyState, DrawPonyOptions, PonyInfoNumber, SpriteSet, PalettePonyInfo, NoDraw } from './interfaces';
+import { PonyInfo, Point, PonyState, DrawPonyOptions, PonyInfoNumber, SpriteSet, PalettePonyInfo, NoDraw } from './interfaces/interfaces';
 import * as offsets from './offsets';
 import { defaultPonyState } from './ponyHelpers';
 import { WHITE, BLACK, ORANGE, BLUE, CYAN, RED } from './colors';

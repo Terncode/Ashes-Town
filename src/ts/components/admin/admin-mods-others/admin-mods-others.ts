@@ -2,8 +2,8 @@ import { Component, TemplateRef, ViewChild } from '@angular/core';
 import { faFilter } from '../../../client/icons';
 import { AdminModel, EventTypes } from '../../services/adminModel';
 import { BaseEventTable } from '../base-event-tab';
-import { NMMEvent } from '../../../common/adminInterfaces';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
+import { NMMEvent } from '../../../common/interfaces/dbInterfaces';
 
 @Component({
 	selector: 'admin-mods-others',

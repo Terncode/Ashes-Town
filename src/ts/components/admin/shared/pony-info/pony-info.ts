@@ -1,11 +1,12 @@
 import { Component, Input, OnChanges } from '@angular/core';
 import { hasFlag } from '../../../../common/utils';
-import { Character, CharacterFlags } from '../../../../common/adminInterfaces';
+import { CharacterFlags } from '../../../../common/interfaces/adminInterfaces';
 import { isForbiddenName } from '../../../../common/security';
 import { AdminModel, EntitiesMapping } from '../../../services/adminModel';
 import { symPonyInfo } from '../../../../common/symbols';
-import { isModTab } from '../../../../common/adminUtils';
+import { isModTab } from '../../../../common/admin/adminUtils';
 import { Router } from '@angular/router';
+import { Character } from '../../../../common/interfaces/dbInterfaces';
 
 let entities: EntitiesMapping;
 @Component({

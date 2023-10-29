@@ -1,4 +1,4 @@
-import { Notification } from '../common/interfaces';
+import { Notification } from '../common/interfaces/interfaces';
 import { PonyTownGame } from './game';
 import { attachDebugMethod, removeById } from '../common/utils';
 import { DefinedLocalization } from '../common/localization';

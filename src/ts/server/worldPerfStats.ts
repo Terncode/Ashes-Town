@@ -1,5 +1,5 @@
-import { defaultWorldPerfStats } from '../common/adminInterfaces';
-import { counterNow } from '../common/interfaces';
+import { defaultWorldPerfStats } from '../common/interfaces/adminInterfaces';
+import { counterNow } from '../common/interfaces/interfaces';
 import { getTimingEnabled } from './timing';
 
 const FRAME_HISTORY_SIZE = 25;

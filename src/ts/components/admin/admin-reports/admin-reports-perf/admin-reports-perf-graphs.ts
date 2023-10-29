@@ -1,6 +1,6 @@
 import { AdminModel } from '../../../services/adminModel';
 import { Component, OnDestroy } from '@angular/core';
-import { Subscription } from '../../../../common/interfaces';
+import { Subscription } from '../../../../common/interfaces/interfaces';
 import { debounce } from 'lodash';
 import { DebugArray } from '../../../../common/utilClasses';
 

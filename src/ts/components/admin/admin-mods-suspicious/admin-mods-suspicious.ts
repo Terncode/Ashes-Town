@@ -1,10 +1,10 @@
 import { Component, TemplateRef, ViewChild } from '@angular/core';
-import { NMMEvent, ChatEvent } from '../../../common/adminInterfaces';
 import { AdminModel, EventTypes } from '../../services/adminModel';
 import { AdminChatLog } from '../shared/admin-chat-log/admin-chat-log';
 import { faClone, faFilter } from '../../../client/icons';
 import { BaseEventTable } from '../base-event-tab';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
+import { NMMEvent, ChatEvent } from '../../../common/interfaces/dbInterfaces';
 
 @Component({
 	selector: 'admin-mods-suspicious',

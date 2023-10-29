@@ -1,5 +1,5 @@
 import { InvAction, InventoryItem, CreateEntityMethod, CreateInventoryItem,
-	InventoryItemFlags, InvItemDes, DrawableInstructions, InventoryObject } from './interfaces';
+	InventoryItemFlags, InvItemDes, DrawableInstructions, InventoryObject } from './interfaces/interfaces';
 import * as sprites from '../generated/sprites';
 import * as entities from '../common/entities';
 import { getEntityTypeName } from '../common/entities';

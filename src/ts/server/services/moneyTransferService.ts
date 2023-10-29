@@ -4,7 +4,7 @@ import { IClient } from '../serverInterfaces';
 import { saySystem } from '../chat';
 import { isHiddenBy } from '../playerUtils';
 import { NotificationService } from './notification';
-import { NotificationFlags } from '../../common/interfaces';
+import { NotificationFlags } from '../../common/interfaces/interfaces';
 import { isFriend } from './friends';
 import { getCapsCounter } from '../serverUtils';
 import { lCannotTransfer, lReceived, lSendTransferRequest, lSendTransferRequestBadName,

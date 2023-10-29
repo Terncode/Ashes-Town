@@ -1,6 +1,6 @@
 import { ServerEntity, ServerMap, IClient, CreateEntityDescription, Controller } from '../../serverInterfaces';
 import { World } from '../../world';
-import { Rect, SignEntityOptions, MessageType, CreateEntityMethod, PonyOptions, Point, ServerFlags, Entity, MapFlags, MinimapDetails } from '../../../common/interfaces';
+import { Rect, SignEntityOptions, MessageType, CreateEntityMethod, PonyOptions, Point, ServerFlags, Entity, MapFlags, MinimapDetails } from '../../../common/interfaces/interfaces';
 import { roundPosition } from '../../../common/positionUtils';
 import { /*getEntityType, */ AnimatedSkeletonAnimation, landmineAnimation, stableDoorAlarmAnimation, stableDoorAnimation } from '../../../common/entities';
 import { addEntityToRegion, getRegionTiles, removeEntityFromRegion } from '../../serverRegion';

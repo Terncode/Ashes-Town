@@ -6,14 +6,14 @@ import { setPonyState, isSittingState, isLyingState, isDrunk, isDrunkSittingStat
 import { setupCamera } from '../common/camera';
 import { logger } from './logger';
 import { hasFlag, setFlag } from '../common/utils';
-import { EntityState } from '../common/interfaces';
+import { EntityState } from '../common/interfaces/interfaces';
 import { kickClient, setEntityExpression, applyDrunkExpression } from './playerUtils';
 import { CounterService } from './services/counter';
 import { roundPositionX, roundPositionY } from '../common/positionUtils';
 import { tileWidth, tileHeight, SECOND } from '../common/constants';
-import { GameServerSettings } from '../common/adminInterfaces';
 import { updateEntity, fixPosition } from './entityUtils';
 import { isStaticCollision, isOutsideMap } from '../common/collision';
+import { GameServerSettings } from '../common/interfaces/settingsInterfaces';
 
 const teleportReportLimit = 10;
 const maxLagLimitSeconds = 15;

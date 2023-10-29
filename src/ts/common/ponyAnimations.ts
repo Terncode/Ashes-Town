@@ -1,5 +1,5 @@
 import { BodyAnimation, BodyAnimationFrame, HeadAnimation, HeadAnimationFrame, BodyShadow,
-	HeadAnimationProperties } from './interfaces';
+	HeadAnimationProperties } from './interfaces/interfaces';
 import { repeat, flatten } from './utils';
 
 // body animations

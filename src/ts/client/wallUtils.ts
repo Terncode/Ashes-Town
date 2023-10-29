@@ -1,4 +1,4 @@
-import { WorldMap, Entity } from '../common/interfaces';
+import { WorldMap, Entity } from '../common/interfaces/interfaces';
 import { walls, wallTypesEntities } from '../common/entities';
 
 export function getWallAt(map: WorldMap, x: number, y: number, isXAxis: boolean) {

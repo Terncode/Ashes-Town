@@ -1,5 +1,5 @@
 import { Component, Input, Output, EventEmitter, OnChanges, Directive, Optional } from '@angular/core';
-import { SpriteSet, ColorExtraSets, ColorExtraSet } from '../../../common/interfaces';
+import { SpriteSet, ColorExtraSets, ColorExtraSet } from '../../../common/interfaces/interfaces';
 import { definedLocalization } from '../../../client/gameUtils';
 import * as lang from '../../../client/localization/langApp';
 import { getColorCount } from '../../../common/compressPony';

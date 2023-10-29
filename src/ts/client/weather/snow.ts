@@ -1,4 +1,4 @@
-import { Entity, Region, WeatherDetails, Weather, CreateEntityMethod } from '../../common/interfaces';
+import { Entity, Region, WeatherDetails, CreateEntityMethod } from '../../common/interfaces/interfaces';
 import { clamp, pushUniq, removeItem, sample } from '../../common/utils';
 import { addEntity, addEntityToRegion, getRegionBoundsCords, removeEntity, removeEntityFromRegion } from '../worldMap';
 import { random } from '../../lodash';
@@ -7,6 +7,7 @@ import { toWorldY } from '../../common/positionUtils';
 import { symGameMap } from '../../common/symbols';
 import { setPaletteManager } from '../../common/mixins';
 import { getRegionGlobal } from '../../common/region';
+import { Weather } from '../../common/interfaces/commonInterfaces';
 interface EntityLife {
 	entity: Entity;
 	speed: number;

@@ -2,9 +2,10 @@ import * as Bluebird from 'bluebird';
 import { difference } from 'lodash';
 import { DAY } from '../../common/constants';
 import { fromNow } from '../../common/utils';
-import { Account, AccountOrigins, OriginStats, OriginInfo, Origin, ClearOrignsOptions } from '../../common/adminInterfaces';
+import { OriginStats, ClearOrignsOptions } from '../../common/interfaces/adminInterfaces';
 import { updateAccount } from '../db';
 import { AdminService } from '../services/adminService';
+import { Account, OriginInfo, Origin, AccountOrigins } from '../../common/interfaces/dbInterfaces';
 
 export async function getOriginStats(accounts: Account[]): Promise<OriginStats> {
 	let totalOrigins = 0;

@@ -2,7 +2,7 @@ import { Method, SocketClient, Bin, getMethods } from 'ag-sockets/dist/browser';
 import {
 	MapInfo, WorldState, PartyFlags, Action, NotificationFlags, LeaveReason,
 	SayData, MapState, PonyData, FriendStatusData,
-} from './interfaces';
+} from './interfaces/interfaces';
 
 const BinEntityId = Bin.U32;
 const BinEntityPlayerState = Bin.U8;

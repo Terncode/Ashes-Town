@@ -1,4 +1,4 @@
-import { MessageType } from './interfaces';
+import { MessageType } from './interfaces/interfaces';
 
 export const sampleMessages: { name: string; message: string; id?: number; type?: MessageType; isPersonal?: boolean; isBroadcast?: boolean; }[] = [];
 

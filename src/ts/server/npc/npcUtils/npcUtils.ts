@@ -1,6 +1,6 @@
 import { MAX_HEALTH } from '../../../common/constants';
 import { npcCollider, pony } from '../../../common/entities';
-import { EntityFlags, Rect } from '../../../common/interfaces';
+import { EntityFlags, Rect } from '../../../common/interfaces/interfaces';
 import { rect } from '../../../common/rect';
 import { clamp } from '../../../common/utils';
 import { encryptInfo } from '../../characterUtils';

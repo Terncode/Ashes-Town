@@ -5,7 +5,7 @@ import { World, goToMap } from '../world';
 import { addSpawnPointIndicators, mainMinimapMap, removeSeasonalObjects } from './utils/mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { WallController, UpdateController } from '../controllers';
-import { TileType, MapType, WallType, ServerFlags, Holiday, Season } from '../../common/interfaces';
+import { TileType, WallType, ServerFlags, } from '../../common/interfaces/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import { give, createHoverVoid, createCoolDownGive } from '../controllerUtils';
@@ -19,6 +19,7 @@ import { alcoholShelfItems, createPickableInteraction } from '../pickableIntract
 import { lDrinksCabinet } from '../localization/langMaps';
 import { createNPCWhiskeyShot } from '../npc/NPCWhiskeyShot';
 import { setFacingRight } from '../../common/entityUtils';
+import { Season, Holiday, MapType } from '../../common/interfaces/commonInterfaces';
 
 //import { setEntityName } from '../entityUtils';
 

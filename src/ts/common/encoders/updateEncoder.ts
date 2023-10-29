@@ -1,4 +1,4 @@
-import { UpdateFlags, EntityPlayerState, Action, RoleState } from '../interfaces';
+import { UpdateFlags, EntityPlayerState, Action, RoleState } from '../interfaces/interfaces';
 import { writeBinary } from '../binaryUtils';
 import { ServerEntity, IClient, ServerRegion, KillableServerEntity } from '../../server/serverInterfaces';
 import { isEntityShadowed } from '../../server/entityUtils';

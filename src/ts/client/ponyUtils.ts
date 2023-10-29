@@ -3,13 +3,14 @@
 import { range, dropRight, compact, max, zip } from 'lodash';
 import {
 	Eye, Iris, Muzzle, ExpressionExtra, Sprite, ColorExtraSets, ColorExtra,
-	ColorExtraSet, Pony, BrowserSettings, EntityWorldState, Holiday, PonyObject, PonyState, Season
-} from '../common/interfaces';
+	ColorExtraSet, Pony, BrowserSettings, EntityWorldState, PonyObject, PonyState
+} from '../common/interfaces/interfaces';
 import * as sprites from '../generated/sprites';
 import { HEAD_ACCESSORY_OFFSETS, EXTRA_ACCESSORY_OFFSETS, EAR_ACCESSORY_OFFSETS } from '../common/offsets';
 import { createAnEntity } from '../common/entities';
 import { mockPaletteManager } from '../common/ponyInfo';
 import { empty } from '../common/utils';
+import { Season, Holiday } from '../common/interfaces/commonInterfaces';
 
 export const PONY_WIDTH = 80;
 export const PONY_HEIGHT = 70;

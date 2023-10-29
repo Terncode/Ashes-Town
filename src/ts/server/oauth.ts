@@ -8,9 +8,10 @@ import { Strategy as FacebookStrategy } from '@passport-next/passport-facebook';
 import { Strategy as GithubStrategy } from 'passport-github2';
 import { Strategy as VKontakteStrategy } from 'passport-vkontakte';
 import { Strategy as DiscordStrategy } from 'passport-discord';
-import { Profile } from '../common/interfaces';
+import { Profile } from '../common/interfaces/interfaces';
 import { config } from './config';
-import { IAccount } from './db';
+import { IAccount } from '../common/interfaces/dbInterfaces';
+import { ServerConfig } from '../common/interfaces/settingsInterfaces';
 
 export type OAuthProfileName = string | { familyName: string; givenName: string; };
 

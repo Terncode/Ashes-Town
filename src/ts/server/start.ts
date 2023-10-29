@@ -5,7 +5,6 @@ import { World } from './world';
 import { createReporter } from './reporter';
 import { logger } from './logger';
 import { SERVER_FPS } from '../common/constants';
-import { ServerConfig } from '../common/adminInterfaces';
 import { timingReset, timingStart, timingEnd } from './timing';
 import { initializeTileHeightmaps } from '../common/tileUtils';
 import { normalSpriteSheet } from '../generated/sprites';
@@ -34,6 +33,7 @@ import { createSewersMap } from './maps/sewersMap';
 import { createHouse2Map } from './maps/house2Map';
 import { MapIdPublic, ServerMap } from './serverInterfaces';
 import { isErrorAlike } from '../common/utils';
+import { ServerConfig } from '../common/interfaces/settingsInterfaces';
 
 export function start(world: World, server: ServerConfig) {
 	const data = readFileSync(pathTo('src', 'ts', 'generated', 'pony.bin'));

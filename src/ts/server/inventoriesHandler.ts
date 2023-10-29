@@ -1,5 +1,5 @@
 import { SECOND } from '../common/constants';
-import { InventoryObject } from '../common/interfaces';
+import { InventoryObject } from '../common/interfaces/interfaces';
 import { /* cloneDeep, */ attachDebugMethod, isErrorAlike } from '../common/utils';
 import { updateAccount } from './db';
 import { createReporter } from './reporter';

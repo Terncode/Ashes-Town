@@ -7,7 +7,7 @@ import {
 	addSpawnPointIndicators, generateTileIndicesAndCollidersAndWaterMap, removePonies, worldForTemplates, createRadroach, removeSeasonalObjects, mainMinimapMap
 } from './utils/mapUtils';
 import { serverMapInstanceFromTemplate, createServerMap, copyMapTiles, deserializeMap } from '../serverMap';
-import { TileType, MapType, MapFlags, Season, Holiday, ServerFlags } from '../../common/interfaces';
+import { TileType, MapFlags, ServerFlags } from '../../common/interfaces/interfaces';
 import { rect } from '../../common/rect';
 import { /*createAddLight, createSignWithText, createBoxOfLanterns*/ createWoodenFenceMaker } from '../controllerUtils';
 import { setEntityName, updateEntityOptions, setEntityAnimation } from '../entityUtils';
@@ -18,6 +18,7 @@ import { point, random } from '../../common/utils';
 import { ParticleRadiationAnimation } from '../../common/entities';
 import { partyhouse, pierBridge, tentTriangle, woodenbridge, tentLong } from '../mapBuildings';
 import { getNextToyOrExtra } from '../toysServer';
+import { Season, Holiday, MapType } from '../../common/interfaces/commonInterfaces';
 
 const islandMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'island.json'), 'utf8'));
 

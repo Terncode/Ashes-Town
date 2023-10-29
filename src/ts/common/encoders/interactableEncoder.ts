@@ -5,7 +5,7 @@ import { encodeString } from '../binaryUtils';
 import {
 	DetailedTrade, IntractableInterface, IntractableInterfaceType, PickableIntractableInterface,
 	TradeIntractableInterface, PlayerTradeIntractableInterface, WarpIntractableInterface, WarpPoint,
-	PlayerTrade, ItemPointerSlot } from '../interfaces';
+	PlayerTrade, ItemPointerSlot } from '../interfaces/interfaces';
 import { encodeItems, BYTE_LEN_INV_ITEM } from './inventoryEncoder';
 
 function closeInteraction() {

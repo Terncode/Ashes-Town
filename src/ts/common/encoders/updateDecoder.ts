@@ -1,4 +1,4 @@
-import { DecodedUpdate, DecodedRegionUpdate, TileUpdate, UpdateFlags } from '../interfaces';
+import { DecodedUpdate, DecodedRegionUpdate, TileUpdate, UpdateFlags } from '../interfaces/interfaces';
 import { tileWidth, tileHeight, MAX_VELOCITY } from '../constants';
 import { BinaryWriter, writeInt16 } from '../binary/binaryWriter';
 import { BinaryReader, createBinaryReader, readInt16, readLength, readObject,

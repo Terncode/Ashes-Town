@@ -1,7 +1,7 @@
 import {
 	Entity, Point, TileType, Rect, MapInfo, Camera, Region, MapState, defaultMapState, Pony,
-	MapType, EntityFlags, WorldMap, EntityState, canWalk, MapFlags,
-} from '../common/interfaces';
+	EntityFlags, WorldMap, EntityState, canWalk, MapFlags,
+} from '../common/interfaces/interfaces';
 import { removeItem, array, pushUniq, containsPoint, removeItemFast } from '../common/utils';
 import { isBoundsVisible, } from '../common/camera';
 import {
@@ -29,6 +29,7 @@ import { canAddItemToInventory, getInventorySlotsCount } from '../common/invento
 import { updateBullets } from './gunsLogic';
 import { symGameMap, symPalettePonyInfo } from '../common/symbols';
 import { pickAny } from '../common/bounds';
+import { MapType } from '../common/interfaces/commonInterfaces';
 
 const defaultMapInfo: MapInfo = {
 	type: MapType.None,

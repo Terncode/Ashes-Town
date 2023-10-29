@@ -1,12 +1,14 @@
 import { Request } from 'express';
 import { truncate } from 'lodash';
-import { AuditLogAction, Reporter } from './serverInterfaces';
-import { Event, IEvent, IOriginInfo, ID, IAccount } from './db';
+import { Reporter } from './serverInterfaces';
+import { Event, ID } from './db';
 import * as Logger from './logger';
-import { OriginInfo, ServerConfig } from '../common/adminInterfaces';
 import { getOrigin } from './originUtils';
 import { writeAuditLog } from './logger';
 import { server } from './config';
+import { IOriginInfo, IEvent, IAccount, OriginInfo } from '../common/interfaces/dbInterfaces';
+import { ServerConfig } from '../common/interfaces/settingsInterfaces';
+import { AuditLogAction } from '../common/interfaces/adminInterfaces';
 
 const maxDescLength = 300;
 const maxExtendedDescriptionLen = 4096;

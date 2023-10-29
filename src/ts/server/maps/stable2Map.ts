@@ -4,7 +4,7 @@ import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World } from '../world';
 import { addSpawnPointIndicators, createstableKitty, pickConfetti, createstableKittyXmas, createstableKittyHalloween, createStableDoor, createVendingMachine, createDrinkingFountain, createKuler, mainMinimapMap } from './utils/mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
-import { TileType, MapType, ServerFlags, Holiday, Season } from '../../common/interfaces';
+import { TileType, ServerFlags } from '../../common/interfaces/interfaces';
 import { rect } from '../../common/rect';
 import { createCoolDownGive, createHoverVoid, createSignWithText } from '../controllerUtils';
 import * as entities from '../../common/entities';
@@ -17,6 +17,7 @@ import { createNPCOvermare } from '../npc/NPCOverMare';
 import { createNPCMehanika } from '../npc/NPCMehanika';
 import { setFacingRight } from '../../common/entityUtils';
 import { placeRandom } from '../mapBuildings';
+import { Season, MapType, Holiday } from '../../common/interfaces/commonInterfaces';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable2.json'), 'utf8'));
 

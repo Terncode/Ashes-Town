@@ -1,7 +1,7 @@
 import { encodeIntractableInterface, INTERACTION_CLOSE } from '../common/encoders/interactableEncoder';
 import { bowlwhiskey1, bowlbottle1, bowlbottle2, bowlvodka1, bowlevergrain1, bowlwater1,
 	bowlpink1, bowldrapis1, bowlsparklecola1, bowllemonade1, bowllemonade2, bowlmug1, 	combatKnife, combatKnifeBlood, razor, cleaver, knife, sickle, katana, hatchet1, hatchet2, machetev1, machetev2, spear, scythe, pickaxe, xmasknifeSpear, knifeSpear, fireaxe, wrench, pan, pan2, golfclub, xmasgolfclub, board1, board2, poolcueheld, baseballbat, baseballbat1, baseballbat2, baton, hockeystick, xmashockeystick, baseballbatxmas, xmascandystick1, xmascandystick2, sledgehammer, stopsign, nukaSign, sparkleSign, xmasstopsign, electroProd, ripper, stick1empty, stick2empty, wpnMeleeUniqueKrivbekhavi } from '../common/entities';
-import { ItemPickableData } from '../common/interfaces';
+import { ItemPickableData } from '../common/interfaces/interfaces';
 import { holdableMap } from '../common/inventory';
 import { distance, removeItem } from '../common/utils';
 import { saySystem } from './chat';

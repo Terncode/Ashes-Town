@@ -1,6 +1,6 @@
-import { NotificationFlags, FriendStatusFlags, FriendStatusData } from '../../common/interfaces';
+import { NotificationFlags, FriendStatusFlags, FriendStatusData } from '../../common/interfaces/interfaces';
 import { HOUR, FRIENDS_LIMIT } from '../../common/constants';
-import { AccountFlags } from '../../common/adminInterfaces';
+import { AccountFlags } from '../../common/interfaces/adminInterfaces';
 import { getSupData, hasFlag } from '../../common/utils';
 import { IClient, IClientService } from '../serverInterfaces';
 import { addFriend, removeFriend } from '../accountUtils';

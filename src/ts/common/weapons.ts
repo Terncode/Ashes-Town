@@ -1,9 +1,9 @@
 import {
 	Point, WeaponDescriptionBase,
 	WeaponDescriptionMelee, WeaponSpeciationBase, WeaponSpeciationMelee, WeaponType
-} from './interfaces';
+} from './interfaces/interfaces';
 import { point } from './utils';
-import { CreateEntityMethod } from './interfaces';
+import { CreateEntityMethod } from './interfaces/interfaces';
 import * as entities from './entities';
 import { rect } from './rect';
 import { toWorldX, toWorldY } from './positionUtils';

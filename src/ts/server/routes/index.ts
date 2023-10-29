@@ -3,7 +3,7 @@ import * as path from 'path';
 import { compileFile } from 'pug';
 import { RequestHandler } from 'express';
 import { ClientOptions, Server } from 'ag-sockets';
-import { OAuthProvider } from '../../common/interfaces';
+import { OAuthProvider } from '../../common/interfaces/interfaces';
 import { providers, OAuthProviderInfo } from '../oauth';
 import { config, version, description } from '../config';
 import { TokenData } from '../serverInterfaces';

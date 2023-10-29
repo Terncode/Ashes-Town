@@ -2,7 +2,7 @@ import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { World, goToMap } from '../world';
 import { createServerMap, deserializeMap, snapshotTiles, setTile, lockTile, lockTiles } from '../serverMap';
-import { TileType, Season, MapType, Holiday, MessageType, ServerFlags, MapFlags, PathColliderNode } from '../../common/interfaces';
+import { TileType, MessageType, ServerFlags, MapFlags, PathColliderNode } from '../../common/interfaces/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
@@ -27,7 +27,10 @@ import * as ctrl from '../controllers';
 import { FlyingCritterController } from '../controllers';
 import { isNight, isNightTime } from '../../common/timeUtils';
 import {
-	placeInRow, partyhouse, patrolStation, dock, tower, grave, woodenbridge, antennae, caveElevator, pierBridge, house2, house3, house4, house5, house7, barracks, tentLong, mill, farmbarn, farmhouse, placeInColumn, placeInRowRandom, placeInColumnRandom, electrostation, tentTriangle, tentSquare, cargoVOpen, cargoV, cargoH, trainbridge
+	placeInRow, partyhouse, patrolStation, dock, tower, grave, woodenbridge, antennae, caveElevator,
+	pierBridge, house2, house3, house4, house5, house7, barracks, tentLong, mill, farmbarn, farmhouse,
+	placeInColumn, placeInRowRandom, placeInColumnRandom, electrostation, tentTriangle, tentSquare,
+	cargoVOpen, cargoV, cargoH, trainbridge
 } from '../mapBuildings';
 import { spawnGhoul, spawnDeathGrip } from '../serverUtils';
 import { dogDialogueFull, createRandomDialogue, } from '../dialogues';
@@ -44,6 +47,7 @@ import * as inv from '../../common/inventory';
 import { createRewardWithGifts } from '../npc/npcUtils/giftReward';
 import { setFacingRight } from '../../common/entityUtils';
 import { overrideFinderNode } from '../../common/region';
+import { Season, Holiday, MapType } from '../../common/interfaces/commonInterfaces';
 
 const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'main.json'), 'utf8'));
 const mainMapTiles = deserializeTilesFromString(mainMapData.tiles);

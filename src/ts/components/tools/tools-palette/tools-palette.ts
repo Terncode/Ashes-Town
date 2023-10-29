@@ -6,7 +6,7 @@ import { PaletteManager, releasePalette } from '../../../graphics/paletteManager
 import { drawCanvas } from '../../../graphics/contextSpriteBatch';
 import { disableImageSmoothing } from '../../../common/canvasUtils';
 import { SHADOW_COLOR, WHITE } from '../../../common/colors';
-import { PaletteRenderable } from '../../../common/interfaces';
+import { PaletteRenderable } from '../../../common/interfaces/interfaces';
 import { faHome } from '../../../client/icons';
 import { loadAndInitSpriteSheets } from '../../../client/loadSprites';
 

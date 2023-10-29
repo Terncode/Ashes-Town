@@ -1,9 +1,9 @@
 import { toByteArray } from 'base64-js';
-import { PonyOptions, EntityState, UpdateFlags, PonyInfoNumber } from '../common/interfaces';
-import { ICharacter, IAccount, Character, queryCharacter, findAuth } from './db';
+import { PonyOptions, EntityState, UpdateFlags, PonyInfoNumber } from '../common/interfaces/interfaces';
+import { Character, queryCharacter, findAuth } from './db';
 import { isForbiddenName } from '../common/security';
-import { supporterData } from '../common/adminUtils';
-import { CharacterFlags, CharacterState, ServerConfig, CharacterStateFlags } from '../common/adminInterfaces';
+import { supporterData } from '../common/admin/adminUtils';
+import { CharacterFlags, CharacterState, CharacterStateFlags } from '../common/interfaces/adminInterfaces';
 import { hasFlag, randomPoint, bitmask, computeCRC, cloneDeep, distance, isNullUndefined } from '../common/utils';
 import { log, systemMessage, logger } from './logger';
 import { World } from './world';
@@ -21,6 +21,8 @@ import { encodeExpression } from '../common/encoders/expressionEncoder';
 import { FilterQuery } from 'mongoose';
 import { encodeString } from '../common/binary/binaryUTF8';
 import { repeat } from 'lodash';
+import { IAccount, ICharacter } from '../common/interfaces/dbInterfaces';
+import { ServerConfig } from '../common/interfaces/settingsInterfaces';
 
 export const defaultCharacterState: CharacterState = { x: 0, y: 0 };
 

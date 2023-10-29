@@ -8,7 +8,7 @@ import { MINIMAP_SCALE, REGION_HEIGHT, REGION_WIDTH, SECOND, tileHeight, tileWid
 import { toWorldX, toWorldY, worldToMiniMapX, worldToMiniMapY } from '../../../common/positionUtils';
 import { createCanvas } from 'canvas';
 import { attachDebugMethod, clamp,  distance,  point } from '../../../common/utils';
-import { Point } from '../../../common/interfaces';
+import { Point } from '../../../common/interfaces/interfaces';
 import { symGameMap } from '../../../common/symbols';
 import { faMagnifyingGlassMinus, faMagnifyingGlassPlus, faTimes } from '../../../generated/fa-icons';
 import { disableImageSmoothing } from '../../../common/canvasUtils';

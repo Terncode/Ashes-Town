@@ -1,8 +1,10 @@
 import { escapeRegExp, compact, isMatchWith } from 'lodash';
-import { PonyInfoNumber, PonyInfo } from './interfaces';
+import { PonyInfoNumber, PonyInfo } from './interfaces/interfaces';
 import { urlRegexTexts, ipRegexText } from './filterUtils';
-import { AuthBase, GeneralSettings, Suspicious, GameServerSettings } from './adminInterfaces';
+import { Suspicious} from './interfaces/adminInterfaces';
 import { parseColorFast } from './color';
+import { AuthBase } from './interfaces/dbInterfaces';
+import { GeneralSettings, GameServerSettings } from './interfaces/settingsInterfaces';
 
 // suspicious
 

@@ -1,5 +1,5 @@
 import { PATH_FINDER_NODES_STEP } from '../../../common/constants';
-import { Point, Rect } from '../../../common/interfaces';
+import { Point, Rect } from '../../../common/interfaces/interfaces';
 import { isCollidingPathFinder } from '../../../common/region';
 import { distance, distanceXY, includes, point, pointInRect, pushUniq, removeItem, shuffle } from '../../../common/utils';
 import { ServerMap } from '../../serverInterfaces';

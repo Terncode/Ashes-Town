@@ -3,7 +3,7 @@ import { PLAYER_NAME_MAX_LENGTH, PLAYER_DESC_MAX_LENGTH } from '../../../common/
 import {
 	PonyInfo, PonyObject, PonyState, SocialSiteInfo, ColorExtraSet, ColorExtra, CharacterTag, PonyEye, Eye, Muzzle,
 	Iris, ExpressionExtra
-} from '../../../common/interfaces';
+} from '../../../common/interfaces/interfaces';
 import { findById, toInt, cloneDeep, delay, clamp } from '../../../common/utils';
 import {
 	SLEEVED_ACCESSORIES, frontHooves, mergedBackManes, mergedManes, mergedFacialHair, mergedMasks, mergedEarAccessories,

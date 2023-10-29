@@ -1,5 +1,5 @@
 import { ServerEntity, ServerRegion, EntityUpdateBase, ServerMap } from './serverInterfaces';
-import { TileType, EntityFlags, UpdateFlags, canWalk } from '../common/interfaces';
+import { TileType, EntityFlags, UpdateFlags, canWalk } from '../common/interfaces/interfaces';
 import { compressTiles } from '../common/compress';
 import { rect, withBorder, withPadding } from '../common/rect';
 import {

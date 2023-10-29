@@ -2,7 +2,7 @@ import { Component, Output, EventEmitter } from '@angular/core';
 import { faCog, faUserFriends, faUserPlus, faUserCog, faCircle } from '../../../client/icons';
 import { Model, Friend } from '../../services/model';
 import { PonyTownGame } from '../../../client/game';
-import { PlayerAction, Action, Pony, FakeEntity } from '../../../common/interfaces';
+import { PlayerAction, Action, Pony, FakeEntity } from '../../../common/interfaces/interfaces';
 import { removeItem } from '../../../common/utils';
 import { SettingsService } from '../../services/settingsService';
 import * as lang from './../../../client/localization/langFriendsBox';

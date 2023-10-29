@@ -1,6 +1,7 @@
-import { MessageType, Season, TileType } from './interfaces';
+import { MessageType, TileType } from './interfaces/interfaces';
 import { colorFromHSVA, colorToHexRGB, parseColorFast, colorToHSVA, withAlphaFloat, darkenForOutline, parseColor } from './color';
 import { invalidEnum, invalidEnumReturn } from './utils';
+import { Season } from './interfaces/commonInterfaces';
 
 // basic
 

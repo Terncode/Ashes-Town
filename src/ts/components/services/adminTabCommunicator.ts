@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { TabCommunicator } from '../../client/tabCommunicator';
-import { NMMEvent } from '../../common/adminInterfaces';
-import { deserializeNMMEvent, serializeNMMEvent } from '../../common/adminUtils';
+import { deserializeNMMEvent, serializeNMMEvent } from '../../common/admin/adminUtils';
+import { NMMEvent } from '../../common/interfaces/dbInterfaces';
 import { pushUniq, removeItem } from '../../common/utils';
 import { AdminUserSettingsEnum } from '../admin/admin-user-settings/admin-user-settings';
 import { StorageService } from './storageService';

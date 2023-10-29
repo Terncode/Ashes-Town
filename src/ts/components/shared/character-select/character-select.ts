@@ -1,6 +1,6 @@
 import { Component, Input, EventEmitter, Output, ViewChild, ElementRef } from '@angular/core';
 import { Router } from '@angular/router';
-import { PonyObject } from '../../../common/interfaces';
+import { PonyObject } from '../../../common/interfaces/interfaces';
 import { PLAYER_NAME_MAX_LENGTH } from '../../../common/constants';
 import { VERSION_ERROR } from '../../../common/errors';
 import { GameService } from '../../services/gameService';

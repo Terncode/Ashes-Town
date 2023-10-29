@@ -2,7 +2,7 @@ import { Component, Output, EventEmitter, OnInit, OnDestroy, ViewChild, ElementR
 import { Subscription } from 'rxjs';
 import { PonyTownGame } from '../../../client/game';
 import { BsModalService, ModalOptions } from 'ngx-bootstrap/modal';
-import { CreateInventoryItem, DetailedTrade, IntractableInterfaceType, InventoryItem, InventoryItemFlags, ItemPointerSlot, PlayerTrade, PlayerTradeDeal, PlayerTradePrice, Point, UserTrades} from '../../../common/interfaces';
+import { CreateInventoryItem, DetailedTrade, IntractableInterfaceType, InventoryItem, InventoryItemFlags, ItemPointerSlot, PlayerTrade, PlayerTradeDeal, PlayerTradePrice, Point, UserTrades} from '../../../common/interfaces/interfaces';
 import * as lang from '../../../client/localization/langTradeModal';
 import { definedLocalization } from '../../../client/gameUtils';
 import { faCheck, faTimes, faDoorOpen } from '../../../client/icons';

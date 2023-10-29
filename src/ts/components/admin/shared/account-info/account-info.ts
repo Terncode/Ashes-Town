@@ -4,17 +4,18 @@ import { compact } from 'lodash';
 import { DAY, MINUTE, ALERT_EXPIRES } from '../../../../common/constants';
 import { hasFlag, fromNow, toInt, setFlag, isNullUndefined, getSignature } from '../../../../common/utils';
 import {
-	Account, AccountFlags, accountCounters, accountFlags, supporterFlags, BannedMuted, DuplicatesInfo, SupporterFlags
-} from '../../../../common/adminInterfaces';
-import { supporterData, getAccSupporterLevel as getSupporterLevel, getAge, isPastSupporter, isModTab } from '../../../../common/adminUtils';
+	AccountFlags, accountCounters, accountFlags, supporterFlags, BannedMuted, DuplicatesInfo, SupporterFlags
+} from '../../../../common/interfaces/adminInterfaces';
+import { supporterData, getAccSupporterLevel as getSupporterLevel, getAge, isPastSupporter, isModTab } from '../../../../common/admin/adminUtils';
 import { AdminModel } from '../../../services/adminModel';
-import { AccountCounters } from '../../../../common/interfaces';
+import { AccountCounters } from '../../../../common/interfaces/interfaces';
 import {
 	faCog, faMinus, faPlus, faCheck, faFlag, faStickyNote, faCertificate, faIdBadge, faEnvelope, faFont,
 	faClock, faBan, faMapMarkerAlt, faLocationArrow, faQuestionCircle
 } from '../../../../client/icons';
 import { Router } from '@angular/router';
 import { customConfirm } from '../../../../client/popups/confirm';
+import { Account } from '../../../../common/interfaces/dbInterfaces';
 
 const EMPTY_ROLES: string[] = [];
 const oldTime = fromNow(-14 * DAY).getTime();

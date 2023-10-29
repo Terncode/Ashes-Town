@@ -1,7 +1,7 @@
 import { LightHandler } from './lightController';
 import { PonyTownGame } from '../game';
 import { clamp, random } from '../../lodash';
-import { WeatherHandler, WorldMap, Region, WeatherDetails } from '../../common/interfaces';
+import { WeatherHandler, WorldMap, Region, WeatherDetails } from '../../common/interfaces/interfaces';
 import { FlashHandler } from './flashHandler';
 import {  addEntity, forEachRegion, removeEntityDirectly, getRegionBoundsCords } from '../worldMap';
 import { fog, /*FOG_HEIGHT, FOG_WIDTH*/ } from '../../common/entities';

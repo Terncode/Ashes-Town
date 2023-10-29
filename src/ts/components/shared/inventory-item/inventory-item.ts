@@ -1,6 +1,6 @@
 import { Component, ElementRef, Input, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { disableImageSmoothing } from '../../../common/canvasUtils';
-import { CreateInventoryItem, InventoryItem as InvItem, Point } from '../../../common/interfaces';
+import { CreateInventoryItem, InventoryItem as InvItem, Point } from '../../../common/interfaces/interfaces';
 import * as sprites from '../../../generated/sprites';
 import { ContextSpriteBatch } from '../../../graphics/contextSpriteBatch';
 import { TRANSPARENT, WHITE } from '../../../common/colors';

@@ -5,7 +5,7 @@ import { definedLocalization } from '../../../client/gameUtils';
 import { lSecondShort } from '../../../client/localization/langApp';
 import * as lang from '../../../client/localization/langCommon';
 import { AFK_DEAD_TIMEOUT, RESPAWN_TIME } from '../../../common/constants';
-import { DeathScreen as IDeathScreen } from '../../../common/interfaces';
+import { DeathScreen as IDeathScreen } from '../../../common/interfaces/interfaces';
 import { symGameSocket } from '../../../common/symbols';
 
 @Component({

@@ -4,7 +4,7 @@ import {
 import { Subscription } from 'rxjs';
 import { clamp, escapeRegExp } from 'lodash';
 import { PonyTownGame } from '../../../client/game';
-import { MessageType, isPartyMessage, ChatMessage, Pony, FakeEntity, isWhisper, isWhisperTo } from '../../../common/interfaces';
+import { MessageType, isPartyMessage, ChatMessage, Pony, FakeEntity, isWhisper, isWhisperTo } from '../../../common/interfaces/interfaces';
 import { SettingsService } from '../../services/settingsService';
 import { AgDragEvent } from '../directives/agDrag';
 import { element, textNode, removeAllNodes, replaceNodes } from '../../../client/htmlUtils';

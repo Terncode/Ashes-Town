@@ -2,7 +2,7 @@ import { Component, Output, EventEmitter, OnInit, OnDestroy } from '@angular/cor
 import { Subscription } from 'rxjs';
 import { PonyTownGame } from '../../../client/game';
 import { BsModalService, ModalOptions } from 'ngx-bootstrap/modal';
-import { DetailedTrade, EntityButtonAction, IntractableInterfaceType, ItemButtonAction,  ToyButtonAction,  TradeData, TradeType } from '../../../common/interfaces';
+import { DetailedTrade, EntityButtonAction, IntractableInterfaceType, ItemButtonAction,  ToyButtonAction,  TradeData, TradeType } from '../../../common/interfaces/interfaces';
 import { canAddItemToInventory, countItemsInInventoryByHash, getInventoryItemByHash, getInventorySlotsCount } from '../../../common/inventory';
 import * as lang from '../../../client/localization/langTradeModal';
 import { definedLocalization } from '../../../client/gameUtils';

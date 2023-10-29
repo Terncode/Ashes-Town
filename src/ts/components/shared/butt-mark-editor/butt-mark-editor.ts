@@ -1,6 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { fill } from 'lodash';
-import { PonyInfo } from '../../../common/interfaces';
+import { PonyInfo } from '../../../common/interfaces/interfaces';
 import { CM_SIZE } from '../../../common/constants';
 import { faTrash, faEraser, faPaintbrush, faEyeDropper } from '../../../client/icons';
 import { definedLocalization } from '../../../client/gameUtils';

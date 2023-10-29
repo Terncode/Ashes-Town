@@ -1,8 +1,7 @@
 import { Component, Input, OnDestroy, ElementRef, ViewChild, TemplateRef, OnInit } from '@angular/core';
 import * as moment from 'moment';
 import { AdminModel } from '../../../services/adminModel';
-import { Account } from '../../../../common/adminInterfaces';
-import { ChatDate, createChatDate, isAccountId } from '../../../../common/adminUtils';
+import { ChatDate, createChatDate, isAccountId } from '../../../../common/admin/adminUtils';
 import { faSearch, faSpinner, faSync, faFileAlt, faTimes, faChevronLeft, faChevronRight, faPlus } from '../../../../client/icons';
 import { removeAllNodes, appendAllNodes, showTextInNewTab } from '../../../../client/htmlUtils';
 import { includes, pushUniq, times } from '../../../../common/utils';
@@ -12,6 +11,7 @@ import { DAY} from '../../../../common/constants';
 import * as Bluebird from 'bluebird';
 import { replaceSwears } from '../../../../client/adminHtmlUtils';
 import { saveAs } from '../../../../client/saveAs';
+import { Account } from '../../../../common/interfaces/dbInterfaces';
 
 let fetchingLog = false;
 @Component({

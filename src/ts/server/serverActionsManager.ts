@@ -2,7 +2,6 @@ import { SocketClient, ClientExtensions } from 'ag-sockets';
 import * as fs from 'fs';
 import { noop, random } from 'lodash';
 import { HOUR,  SEASON, HOLIDAY, MINUTE } from '../common/constants';
-import { ServerConfig, Settings } from '../common/adminInterfaces';
 
 import {
 	updateAccountSafe, timeoutAccount, reportSwearingAccount, reportSpammingAccount,
@@ -19,7 +18,7 @@ import { createSay, LogChat } from './chat';
 import { createRunCommand, createCommands, getSpamCommandNames } from './commands';
 import { createIgnorePlayer, findClientByEntityId, createClientAndPony } from './playerUtils';
 import { createUpdateSettings } from './api/account';
-import { findAccountSafe, updateAccount, Account, IAccount, findFriendIds, findHideIds } from './db';
+import { findAccountSafe, updateAccount, Account, findFriendIds, findHideIds } from './db';
 import { createMove } from './move';
 import { liveSettings } from './liveSettings';
 import { createIsSuspiciousMessage } from '../common/security';
@@ -28,6 +27,8 @@ import { config } from './config';
 import { parseSeason, parseHoliday } from '../common/utils';
 import { ClientActionsTemplate } from '../common/clientActionsTemplate';
 import { createServices } from './services/clientServicers';
+import { IAccount } from '../common/interfaces/dbInterfaces';
+import { ServerConfig, Settings } from '../common/interfaces/settingsInterfaces';
 
 async function refreshSettings(account: IAccount) {
 	const a = await Account.findOne({ _id: account._id }, 'settings').exec();

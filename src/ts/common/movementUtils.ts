@@ -1,4 +1,4 @@
-import { EntityState, Point, Rect, Entity } from './interfaces';
+import { EntityState, Point, Rect, Entity } from './interfaces/interfaces';
 import { PONY_SPEED_TROT, PONY_SPEED_WALK, PONY_SPEED_SPRINT, tileWidth, tileHeight } from './constants';
 import { clamp, hasFlag } from './utils';
 import { toWorldX, toWorldY } from './positionUtils';

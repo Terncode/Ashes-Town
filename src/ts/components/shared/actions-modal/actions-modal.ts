@@ -9,7 +9,7 @@ import {
 	Eye, Muzzle, ColorExtraSet, ColorExtra, Iris, ExpressionExtra, PonyEye, ButtonAction, Action,
 	ButtonActionSlot,
 	LocaleIndex
-} from '../../../common/interfaces';
+} from '../../../common/interfaces/interfaces';
 import { createExpression, readFileAsText } from '../../../client/clientUtils';
 import { ACTION_EXPRESSION_BG, ACTION_EXPRESSION_EYE_COLOR, fillToOutline } from '../../../common/colors';
 import { faLock, faAppleAlt, faHome, faLaughBeam, faComment, faCog, faCogs  } from '../../../client/icons';

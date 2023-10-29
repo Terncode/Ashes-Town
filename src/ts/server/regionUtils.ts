@@ -10,7 +10,7 @@ import { toWorldX, toWorldY } from '../common/positionUtils';
 import { isRectVisible } from '../common/camera';
 import { timingStart, timingEnd } from './timing';
 import { logger } from './logger';
-import { EntityFlags, RoleState } from '../common/interfaces';
+import { EntityFlags, RoleState } from '../common/interfaces/interfaces';
 import { REGION_SIZE } from '../common/constants';
 import { isHiddenBy } from './playerUtils';
 import { getRegion } from '../common/region';

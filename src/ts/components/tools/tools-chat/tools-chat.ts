@@ -7,7 +7,7 @@ import {
 	GRASS_COLOR, getMessageColor, OUTLINE_COLOR, MOD_COLOR, ADMIN_COLOR, SUPPORTER_COLOR, ANNOUNCEMENT_COLOR,
 	WHITE, PARTY_COLOR, RED, ORANGE, PURPLE, GREEN, YELLOW, BLUE, BLACK, CYAN, TRANSPARENT, WHISPER_COLOR, OUT_OF_CHARACTER_COLOR, OPERATOR_COLOR
 } from '../../../common/colors';
-import { MessageType, FontPalettes, Palette } from '../../../common/interfaces';
+import { MessageType, FontPalettes, Palette } from '../../../common/interfaces/interfaces';
 import { faHome, faStar } from '../../../client/icons';
 import * as sprites from '../../../generated/sprites';
 import { disableImageSmoothing } from '../../../common/canvasUtils';

@@ -1,6 +1,6 @@
 import { Component, NgZone, ViewChild } from '@angular/core';
 import { PonyTownGame } from '../../../client/game';
-import { PonyObject, Action } from '../../../common/interfaces';
+import { PonyObject, Action } from '../../../common/interfaces/interfaces';
 import { Dropdown } from '../directives/dropdown';
 import { faClock, faExchangeAlt } from '../../../client/icons';
 import { toPalette, mockPaletteManager } from '../../../common/ponyInfo';

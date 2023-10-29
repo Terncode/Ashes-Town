@@ -1,6 +1,6 @@
 import { toByteArray } from 'base64-js';
 import { ClientOptions } from 'ag-sockets/dist/browser';
-import { OAuthProvider } from '../common/interfaces';
+import { OAuthProvider } from '../common/interfaces/interfaces';
 import { createBinaryReader, readObject } from '../common/binary/binaryReader';
 
 /* istanbul ignore next */

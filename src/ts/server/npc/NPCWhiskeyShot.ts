@@ -1,4 +1,4 @@
-import { EntityState, Holiday, MessageType, Point, UpdateFlags } from '../../common/interfaces';
+import { EntityState, MessageType, Point, UpdateFlags } from '../../common/interfaces/interfaces';
 import { EntityUpdateBase, ServerMap } from '../serverInterfaces';
 import { createTrade, openClientTrade, removeTrader } from '../trade';
 import { addTrades, TradeDescription, vendingMachineTradeItems } from '../tradeItems';
@@ -11,6 +11,7 @@ import { World } from '../world';
 import { encryptInfo } from '../characterUtils';
 import { DefinedLocalization } from '../../common/localization';
 import { random } from '../../common/utils';
+import { Holiday } from '../../common/interfaces/commonInterfaces';
 
 const NPC_NAME = 'Whiskey Shot';
 const NPC_INFO_DEFAULT = 'IBjUroJcOSrm2cSij0UiIiKUNzdzJyd8KyuGNDR6LS3f2cXPx63KwqjDup+ckW07OztORj+DNxvXrSRMTExhXlJHQDpCOzXGrk93pKQAUhAIAyAAV6ACf/AAOAAcIAG3RIHQbwhMUmV8EAwEEJCr4QaAtjXPD/GAEMUARoREJLn4YSLo1CEFG1+IAc+Xj+A=';

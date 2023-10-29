@@ -1,7 +1,7 @@
 import { Controller, ServerEntity, ServerMap, Interact } from '../serverInterfaces';
 import { World } from '../world';
 import { timingStart, timingEnd } from '../timing';
-import { Rect, CreateEntityMethod, ServerFlags, TileType } from '../../common/interfaces';
+import { Rect, CreateEntityMethod, ServerFlags, TileType } from '../../common/interfaces/interfaces';
 import { removeItem, randomPoint, sample, random } from '../../common/utils';
 import { getTile } from '../../common/tileUtils';
 

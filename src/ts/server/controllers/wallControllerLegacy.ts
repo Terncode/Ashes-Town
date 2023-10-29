@@ -1,7 +1,7 @@
 import { fromByteArray, toByteArray } from 'base64-js';
 import { Controller, ServerMap } from '../serverInterfaces';
 import { World } from '../world';
-import { Entity, TileType } from '../../common/interfaces';
+import { Entity, TileType } from '../../common/interfaces/interfaces';
 import { tileHeight } from '../../common/constants';
 import { array } from '../../common/utils';
 import { Walls } from '../../common/entities';

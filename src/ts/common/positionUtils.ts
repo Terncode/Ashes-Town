@@ -1,5 +1,5 @@
 import { tileWidth, tileHeight, tileElevation, MINIMAP_SCALE } from './constants';
-import { Point, Rect } from './interfaces';
+import { Point, Rect } from './interfaces/interfaces';
 
 export function toScreenX(x: number) {
 	return Math.floor(x * tileWidth) | 0;

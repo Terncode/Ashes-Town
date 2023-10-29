@@ -4,7 +4,7 @@ import {
 	PaletteSpriteBatch, Pony, BodyAnimation, EntityState, SpriteBatch, ExpressionExtra, HeadAnimation, Palette,
 	PaletteManager, DrawOptions, Rect, EntityFlags, IMap, Entity, DoAction, Muzzle, Expression, getEyeOpenness,
 	Iris, EntityPlayerState, WorldMap, SwimType, HealthBar, PonyState, MuzzleFlash, WeaponDescriptionMelee, PalettePonyInfo,
-} from '../common/interfaces';
+} from '../common/interfaces/interfaces';
 import { clamp, hasFlag, pushUniq, removeItem, sample, setFlag } from '../common/utils';
 import { blinkFps, MAX_HEALTH, PONY_SPEED_TROT, PONY_TYPE, SECOND } from '../common/constants';
 import { createAnEntity, boopSplashRight, boopSplashLeft, boopSplashSewerRight,
@@ -46,11 +46,11 @@ import { playEffect } from './handlers';
 import * as sprites from '../generated/sprites';
 import { withAlpha } from '../common/color';
 import { getTile, isSewerTile, isSwampTile } from '../common/tileUtils';
-import { MapType } from '../common/interfaces';
 import { updateGunHold } from './gunsLogic';
 import { symGameMap, symPalettePonyInfo } from '../common/symbols';
 import { random } from '../lodash';
 import { holdWeapons, isMeleeWeapon } from '../common/weapons';
+import { MapType } from '../common/interfaces/commonInterfaces';
 
 const flyY = 15;
 const lightExtentX = 100;

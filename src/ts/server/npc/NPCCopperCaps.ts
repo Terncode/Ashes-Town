@@ -1,4 +1,4 @@
-import { Holiday, Season, UpdateFlags } from '../../common/interfaces';
+import { UpdateFlags } from '../../common/interfaces/interfaces';
 import { SeededMath } from '../seededMath';
 import { EntityUpdateBase, NPC, ServerEntity, ServerMap } from '../serverInterfaces';
 import { createTrade, getDaySeed, openClientTrade, removeTrader } from '../trade';
@@ -13,6 +13,7 @@ import { random } from '../../lodash';
 import { encryptInfo } from '../characterUtils';
 import { rect } from '../../common/rect';
 import { onEveryHour } from '../utils/timeSync';
+import { Season, Holiday } from '../../common/interfaces/commonInterfaces';
 
 const NPC_NAME = 'Copper Caps';
 const NPC_INFO_DEFAULT = 'JApwTBP//wAA/6t+Of//pQD/QjEl/y8oI/8+Pj7/MyQa/7esaP9SOgD/ewCVACAADMQLKABPwABgADKAA4EAwIBIAAIQoAUjgAqGCgzrCgCEKAizAAGAYWhAAEAAAQAARAAEAA==';

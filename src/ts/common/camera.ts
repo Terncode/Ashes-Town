@@ -1,4 +1,4 @@
-import { Entity, Rect, Point, Size, Camera, SmoothCamera } from './interfaces';
+import { Entity, Rect, Point, Size, Camera, SmoothCamera } from './interfaces/interfaces';
 import { CAMERA_WIDTH_MAX, CAMERA_WIDTH_MIN, CAMERA_HEIGHT_MAX, CAMERA_HEIGHT_MIN } from './constants';
 import { clamp, intersect, pointInXYWH, pointInRect, lerp } from './utils';
 import { toScreenX, toScreenY, toWorldX, toWorldY } from './positionUtils';

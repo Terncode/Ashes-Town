@@ -1,5 +1,6 @@
 import { setPonyState } from '../../common/entityUtils';
-import { EntityState, Holiday, MessageType, UpdateFlags } from '../../common/interfaces';
+import { Holiday } from '../../common/interfaces/commonInterfaces';
+import { EntityState, MessageType, UpdateFlags } from '../../common/interfaces/interfaces';
 import { DefinedLocalization } from '../../common/localization';
 import { encryptInfo } from '../characterUtils';
 import { createRandomDialogue, Dialogue, DialogueDesc } from '../dialogues';

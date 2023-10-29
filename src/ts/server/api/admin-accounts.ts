@@ -1,15 +1,18 @@
 import { noop, uniq, fromPairs } from 'lodash';
-import { AccountCounters, Dict } from '../../common/interfaces';
+import { AccountCounters, Dict } from '../../common/interfaces/interfaces';
 import {
-	AccountUpdate, AccountState, FindAccountQuery, FindAccountResult, AdminCache, AdminCacheEntry,
-	Account as AccountInterface
-} from '../../common/adminInterfaces';
+	AccountState, FindAccountQuery, FindAccountResult, AdminCache, AdminCacheEntry,
+} from '../../common/interfaces/adminInterfaces';
+import {
+	Account as AccountInterface, AccountUpdate, IAccount
+} from '../../common/interfaces/dbInterfaces';
+
 import { checkIfNotAdmin } from '../accountUtils';
-import { updateAccount, findAccountSafe, IAccount, findAccount, Account } from '../db';
+import { updateAccount, findAccountSafe, findAccount, Account } from '../db';
 import { accountChanged } from '../internal';
 import { MINUTE } from '../../common/constants';
 import { fromNow, includes, arraysEqual } from '../../common/utils';
-import { isMuted, isShadowed, filterAccounts, emailName } from '../../common/adminUtils';
+import { isMuted, isShadowed, filterAccounts, emailName } from '../../common/admin/adminUtils';
 import { AdminService } from '../services/adminService';
 import { UpdateQuery } from 'mongoose';
 

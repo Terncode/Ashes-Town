@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { Auth } from '../../../../common/adminInterfaces';
+import { Auth } from '../../../../common/interfaces/dbInterfaces';
 
 @Component({
 	selector: 'auth-list',

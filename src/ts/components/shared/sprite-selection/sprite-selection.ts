@@ -1,6 +1,6 @@
 import { Component, Input, Output, EventEmitter, ElementRef } from '@angular/core';
 import { uniqueId } from 'lodash';
-import { ColorExtra } from '../../../common/interfaces';
+import { ColorExtra } from '../../../common/interfaces/interfaces';
 import { KeyString } from '../../../client/input/input';
 import { focusElementAfterTimeout } from '../../../client/htmlUtils';
 

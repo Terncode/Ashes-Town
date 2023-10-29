@@ -2,7 +2,7 @@ import { Component, OnInit, ElementRef, ViewChild, OnDestroy } from '@angular/co
 import { faHome } from '../../../client/icons';
 import { getInventoryItemById, inventoryItems } from '../../../common/inventory';
 import { getItemButton } from '../../../client/buttonActions';
-import { CreateInventoryItem, InventoryItem } from '../../../common/interfaces';
+import { CreateInventoryItem, InventoryItem } from '../../../common/interfaces/interfaces';
 import { shuffle, times } from '../../../common/utils';
 import { ReleaseMove } from '../../shared/inventory-item-slot/inventory-item-slot';
 import { loadAndInitSpriteSheets } from '../../../client/loadSprites';

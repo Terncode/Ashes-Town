@@ -1,7 +1,7 @@
 import { range, compact, escapeRegExp, random, sample } from 'lodash';
 import {
-	MessageType, ChatType, Expression, Eye, Muzzle, Action, Weather, toAnnouncementMessageType, Season, NotificationFlags, CreateInventoryItem
-} from '../common/interfaces';
+	MessageType, ChatType, Expression, Eye, Muzzle, Action, toAnnouncementMessageType, NotificationFlags, CreateInventoryItem
+} from '../common/interfaces/interfaces';
 import { hasRole } from '../common/accountUtils';
 import { intercom, utilitypoleMega, firefly, bat, spritebot, radio1Tall,
 	radio1, cloud, getEntityType, getEntityTypeName, radio1Tall3 } from '../common/entities';
@@ -20,7 +20,6 @@ import {
 	isValidMapForEditing, generateLimitMessage, getMapObjectLimit, mapEditableObjectLimit, getMapWallLimit, mapEditableWallLimit,
 	togglePlayerDrunk, eatHeldItem, isDrink, isEatable, killPlayer, clearEffects, createHealthHandler
 } from './playerUtils';
-import { ServerLiveSettings, GameServerSettings } from '../common/adminInterfaces';
 import { isCommand, processCommand, clamp, flatten, includes, randomPoint, parseSeason, parseHoliday, isErrorAlike, delay, createFSSafeName, findClosestWord } from '../common/utils';
 import { createNotifyUpdate, createShutdownServer } from './api/internal';
 import { logger } from './logger';
@@ -47,6 +46,8 @@ import { InventoriesHandler } from './inventoriesHandler';
 import { hasToyUnlocked, toys, toysCount} from '../common/toys';
 import { getCollectedToysCount } from './toysServer';
 import { getRegionGlobal } from '../common/region';
+import { Weather, Season } from '../common/interfaces/commonInterfaces';
+import { ServerLiveSettings, GameServerSettings } from '../common/interfaces/settingsInterfaces';
 
 export interface CommandContext {
 	world: World;

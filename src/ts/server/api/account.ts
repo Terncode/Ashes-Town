@@ -1,24 +1,27 @@
 import * as moment from 'moment';
-import { ACCOUNT_NAME_MAX_LENGTH, ACCOUNT_NAME_MIN_LENGTH, MIN_CHATLOG_RANGE, MAX_CHATLOG_RANGE, HIDES_PER_PAGE } from '../../common/constants';
+import { ACCOUNT_NAME_MAX_LENGTH, ACCOUNT_NAME_MIN_LENGTH, MIN_CHATLOG_RANGE, MAX_CHATLOG_RANGE,
+	HIDES_PER_PAGE } from '../../common/constants';
 import {
 	UpdateAccountData, AccountSettings, AccountData, ModAction, EntityNameTypes, EntitiesEditorInfo
-} from '../../common/interfaces';
+} from '../../common/interfaces/interfaces';
 import { getModState } from '../../common/accountUtils';
 import { toAccountData, toPonyObject, toSocialSite, toPonyObjectFields, toSocialSiteFields } from '../serverUtils';
 import {
-	IAccount, FindAccountSafe, FindAuth, FindAuths, FindCharacters, CountAuths, Auth,
+	FindAccountSafe, FindAuth, FindAuths, FindCharacters, CountAuths, Auth,
 	ID, findFriends, Account, HideRequest
 } from '../db';
 import { UserError } from '../userError';
 import * as entities from '../../common/entities';
 import { includes, clamp, createValidBirthDate, parseISODate, formatISODate, isNullUndefined } from '../../common/utils';
 import { getAccountAlertMessage } from '../accountUtils';
-import { getAge } from '../../common/adminUtils';
-import { UpdateQuery } from 'mongoose';
+import { getAge } from '../../common/admin/adminUtils';
+//import { UpdateQuery } from 'mongoose';
 import { getOriginFromHTTP } from '../originUtils';
 import { Request } from 'express';
 import { config } from '../config';
 import { cleanName } from '../../common/stringUtils';
+import { UpdateQuery } from 'mongoose';
+import { IAccount } from '../../common/interfaces/dbInterfaces';
 
 export type GetAccountCharacters = ReturnType<typeof createGetAccountCharacters>;
 export type UpdateAccount = ReturnType<typeof createUpdateAccount>;

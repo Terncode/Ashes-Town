@@ -1,4 +1,4 @@
-import { Sprite, Batch, SpriteBatchBase } from '../common/interfaces';
+import { Sprite, Batch, SpriteBatchBase } from '../common/interfaces/interfaces';
 import { WHITE } from '../common/colors';
 import { colorToFloat, colorToFloatAlpha } from '../common/color';
 import { BaseStateBatch } from './baseStateBatch';

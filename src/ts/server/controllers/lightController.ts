@@ -4,7 +4,7 @@ import { World } from '../world';
 import { timingStart, timingEnd } from '../timing';
 import { updateLights } from '../controllerUtils';
 import { hasFlag, pushUniq, removeItem } from '../../common/utils';
-import { EntityFlags } from '../../common/interfaces';
+import { EntityFlags } from '../../common/interfaces/interfaces';
 
 export class LightController implements Controller {
 	private lights: ServerEntity[] = [];

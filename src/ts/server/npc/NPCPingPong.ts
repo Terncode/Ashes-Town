@@ -1,6 +1,6 @@
 import { encodeIntractableInterface, INTERACTION_CLOSE } from '../../common/encoders/interactableEncoder';
 import { setPonyState } from '../../common/entityUtils';
-import { EntityState, Holiday, MessageType, Trade, TradeData, TradeIntractableInterface, TradeType } from '../../common/interfaces';
+import { EntityState, MessageType, Trade, TradeData, TradeIntractableInterface, TradeType } from '../../common/interfaces/interfaces';
 import { DefinedLocalization } from '../../common/localization';
 import { distance } from '../../common/utils';
 import { updateAccountState } from '../accountUtils';
@@ -15,6 +15,7 @@ import { World } from '../world';
 import { createNpc } from './npcUtils/npcUtils';
 import { Toy } from '../../common/toys';
 import * as toys from '../../common/toys';
+import { Holiday } from '../../common/interfaces/commonInterfaces';
 
 interface ToyDef {
     toy: Toy;

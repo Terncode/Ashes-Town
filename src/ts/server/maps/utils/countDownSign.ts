@@ -4,7 +4,7 @@ import * as entities from '../../../common/entities';
 import { UpdateController } from '../../controllers';
 import { getMapController, getOrCreateMapController } from './mapUtils';
 import { pushUpdateEntityToClient, setEntityName } from '../../entityUtils';
-import { CreateEntityMethod, TradeType, UpdateFlags } from '../../../common/interfaces';
+import { CreateEntityMethod, TradeType, UpdateFlags } from '../../../common/interfaces/interfaces';
 import { clamp, last } from '../../../common/utils';
 import { hasRole } from '../../../common/accountUtils';
 import { createTrade, openClientTrade, removeTrader, TraderMethods } from '../../trade';

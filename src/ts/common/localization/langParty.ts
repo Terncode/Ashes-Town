@@ -1,4 +1,4 @@
-import { DefinedLocalization } from '../../common/localization';
+import { DefinedLocalization } from '../localization';
 
 export const lReachedInviteRejectionLimit = DefinedLocalization.define({
 	default: 'Reached invite rejection limit',

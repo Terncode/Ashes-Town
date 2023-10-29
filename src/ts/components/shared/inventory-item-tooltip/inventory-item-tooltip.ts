@@ -1,5 +1,5 @@
 import { Component, ElementRef, Input, ViewChild } from '@angular/core';
-import { InventoryItem as InvItem } from '../../../common/interfaces';
+import { InventoryItem as InvItem } from '../../../common/interfaces/interfaces';
 import { definedLocalization } from '../../../client/gameUtils';
 import { getInventoryItemById } from '../../../common/inventory';
 

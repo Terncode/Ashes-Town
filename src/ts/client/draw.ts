@@ -1,7 +1,7 @@
 import {
-	Entity, DrawOptions, Camera, PaletteSpriteBatch, SpriteBatch, TileSets, Engine, Pony, WorldMap, EntityState, Season, EntityFlags,
-	Variant, SmoothCamera, defaultDrawOptions, defaultWorldState, PathColliderNode, Weather
-} from '../common/interfaces';
+	Entity, DrawOptions, Camera, PaletteSpriteBatch, SpriteBatch, TileSets, Engine, Pony, WorldMap, EntityState, EntityFlags,
+	Variant, SmoothCamera, defaultDrawOptions, defaultWorldState, PathColliderNode,
+} from '../common/interfaces/interfaces';
 import { isBoundsVisible } from '../common/camera';
 import { drawBounds, drawPixelText, drawBoundsOutline, drawOutlineRect, drawWorldBounds } from '../graphics/graphicsUtils';
 import { ORANGE, BLUE, PURPLE, BLACK, RED, WHITE, CYAN, HOTPINK, GRAY, GREEN, TRANSPARENT } from '../common/colors';
@@ -29,6 +29,7 @@ import { disableImageSmoothing } from '../common/canvasUtils';
 import { drawCanvas } from '../graphics/contextSpriteBatch';
 import { paletteSpriteSheet } from '../generated/sprites';
 import { mockPaletteManager } from '../common/ponyInfo';
+import { Season, Weather } from '../common/interfaces/commonInterfaces';
 
 const SELECTED_ENTITY_BOUNDS = withAlphaFloat(ORANGE, 0.5);
 

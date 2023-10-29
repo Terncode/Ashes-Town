@@ -2,11 +2,12 @@ import { Injectable, NgZone } from '@angular/core';
 import { Subject, BehaviorSubject } from 'rxjs';
 import { debounce } from 'lodash';
 import {
-	EntityState, Pony, Notification, IServerActions, Season, WorldState, Holiday,
+	EntityState, Pony, Notification, IServerActions, WorldState,
 	TileSets, ChatMessage, PartyInfo, Entity, DrawOptions, Engine, defaultDrawOptions,
 	/*DoAction,*/ ChatType, WorldStateFlags, DebugFlags, MessageType, AccountSettings, Matrix4,
-	FakeEntity, SelectFlags, WorldMap, MapType, MapFlags, GraphicsQuality, WeatherDetails, Expression, Iris, ExpressionExtra, Point, Action, RoleState, InventoryObject, LeftToggleSubscription, IntractableInterface, DeathScreen
-} from '../common/interfaces';
+	FakeEntity, SelectFlags, WorldMap, MapFlags, GraphicsQuality, WeatherDetails, Expression, Iris, ExpressionExtra, Point,
+	 Action, RoleState, InventoryObject, LeftToggleSubscription, IntractableInterface, DeathScreen
+} from '../common/interfaces/interfaces';
 import {
 	clamp, lengthOfXY, setFlag, hasFlag, point, toInt, lerpColor, distance, attachDebugMethod, isErrorAlike, animateVariable,
 } from '../common/utils';
@@ -77,6 +78,7 @@ import { DebugArray } from '../common/utilClasses';
 import { loadAndInitSpriteSheets } from './loadSprites';
 import { WorldEditor } from './worldEditor';
 import { isCollidingPathFinder } from '../common/region';
+import { Season, Holiday, MapType } from '../common/interfaces/commonInterfaces';
 const { normalSpriteSheet, paletteSpriteSheet,  defaultPalette } = sprites;
 
 interface Minimap {

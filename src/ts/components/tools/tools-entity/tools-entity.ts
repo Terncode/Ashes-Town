@@ -5,7 +5,7 @@ import * as sprites from '../../../generated/sprites';
 import { setPaletteManager, pickable, getRenderableBounds, createPalette } from '../../../common/mixins';
 import { parseColor, withAlphaFloat } from '../../../common/color';
 import { PaletteManager, releasePalette } from '../../../graphics/paletteManager';
-import { PaletteSpriteBatch, Rect, PaletteRenderable, Dict, Entity, EntityPart, DrawOptions } from '../../../common/interfaces';
+import { PaletteSpriteBatch, Rect, PaletteRenderable, Dict, Entity, EntityPart, DrawOptions } from '../../../common/interfaces/interfaces';
 import { SHADOW_COLOR, WHITE, BLACK, TRANSPARENT, RED, ORANGE, PURPLE } from '../../../common/colors';
 import { KeyString } from '../../../client/input/input';
 import { drawOutline } from '../../../graphics/graphicsUtils';

@@ -2,16 +2,19 @@ import { ClientExtensions } from 'ag-sockets';
 
 import {
 	Entity, ServerFlags, AccountSettings, NotificationFlags, Expression, Camera, SayData, Region, TileUpdate,
-	Rect, IMap, MapType, TileType, MapState, UpdateFlags, Action, EntityOrPonyOptions, EntityPlayerState, MapFlags,
-	HistoryActionResult, WallType, Point, Pony, Holiday, Season, CreateEntityMethod, RoleState, Trade, InventoryObject, PonyOptions, NPCOptions, MinimapDetails
-} from '../common/interfaces';
-import { IAccount, ICharacter, ID, UpdateAccount } from './db';
-import { AccountUpdate, CharacterState, GameServerSettings, OriginInfo, Suspicious } from '../common/adminInterfaces';
+	Rect, IMap, TileType, MapState, UpdateFlags, Action, EntityOrPonyOptions, EntityPlayerState, MapFlags,
+	HistoryActionResult, WallType, Point, Pony, CreateEntityMethod, RoleState, Trade, InventoryObject, PonyOptions, NPCOptions, MinimapDetails
+} from '../common/interfaces/interfaces';
+import { ID, UpdateAccount } from './db';
+import { AuditLogAction, CharacterState,  Suspicious } from '../common/interfaces/adminInterfaces';
 import { MapUndo } from './playerUtils';
 import { World } from './world';
 import { DefinedLocalization, Language } from '../common/localization';
 import { ClientActionsTemplate } from '../common/clientActionsTemplate';
 import { BinaryWriter } from '../common/binary/binaryWriter';
+import { MapType, Season, Holiday } from '../common/interfaces/commonInterfaces';
+import { IAccount, OriginInfo, ICharacter, AccountUpdate } from '../common/interfaces/dbInterfaces';
+import { GameServerSettings } from '../common/interfaces/settingsInterfaces';
 
 export interface EntityUpdate {
 	entity: Entity;
@@ -32,16 +35,6 @@ export interface EntityUpdate {
 }
 
 export type EntityUpdateBase = Partial<EntityUpdate> & { entity: ServerEntity; flags: UpdateFlags; };
-export type AuditLogAction = 'Ban' | 'UnBan' | 'Kick' | 'KickAll' | 'Inventory update' | 'Shadow' |
-	'Unshadow' | 'Freeze' | 'Unfreeze' | 'Mute' | 'Assign account' | 'Clear origins' | 'Clear origins for account' |
-	'Create pony' | 'Assign character' | 'Remove pony' | 'Remove ponies above limit' | 'Remove all ponies' | 'Assign auth' |
-	'Remove auth' | 'Create account' | 'Set name' | 'Set age' | 'Set role' | 'Update account' | 'State counter update' |
-	'Remove Account' | 'Set alert' | 'Clear alert' | 'Remove all origins' | 'Remove origins for account' | 'Remove all origins for accounts'
-	| 'Add origin' | 'Add email' | 'Remove email' |
-	'Remove ignore' | 'Add ignore' | 'Set state' | 'Add friend' | 'Remove friend' | 'Reset supporter' | 'Supporter update' |
-	'Flags' | 'Mute' | 'Unmute' | 'Merge accounts' | 'Unmerge accounts' | 'Counter update' | 'Set note' | 'Set alert' |
-	'Unhide' | 'Toy unlocks' | 'Character state update' |
-	'Timeout account' | 'sign-out' | 'Reset admin stats';
 
 export interface Reporter {
 	info(message: string, desc?: string): void;

@@ -2,14 +2,15 @@ import { Router } from 'express';
 import { offline as createOffline, validAccount as createValidAccount, hash, wrap } from '../requestUtils';
 import { createFromRequest } from '../reporter';
 import { createSavePony, createRemovePony } from '../api/pony';
-import { findAuth, findCharacter, characterCount, createCharacter, removeCharacter, IAccount } from '../db';
+import { findAuth, findCharacter, characterCount, createCharacter, removeCharacter } from '../db';
 import { updateCharacterCount } from '../accountUtils';
 import { logSystem } from '../logger';
 import { kickFromAllServersByCharacter } from '../api/admin';
 import { createIsSuspiciousName, createIsSuspiciousPony } from '../../common/security';
-import { Settings, ServerConfig } from '../../common/adminInterfaces';
 import { RemovedDocument } from '../internal';
 import { logRemovedCharacter } from '../characterUtils';
+import { IAccount } from '../../common/interfaces/dbInterfaces';
+import { ServerConfig, Settings } from '../../common/interfaces/settingsInterfaces';
 
 export default function (server: ServerConfig, settings: Settings, removedDocument: RemovedDocument) {
 	const offline = createOffline(settings);

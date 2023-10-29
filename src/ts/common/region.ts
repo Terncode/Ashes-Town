@@ -1,4 +1,4 @@
-import { TileType, Region, IMap, EntityFlags, PathColliderNode, Entity, EntityState } from './interfaces';
+import { TileType, Region, IMap, EntityFlags, PathColliderNode, Entity, EntityState } from './interfaces/interfaces';
 import { clamp, hasFlag } from './utils';
 import { tileWidth, tileHeight, REGION_SIZE, REGION_WIDTH, REGION_HEIGHT, PATH_FINDER_NODES, PATH_FINDER_NODES_STEP, } from './constants';
 import { rectToWorld, toScreenX, toScreenY } from './positionUtils';

@@ -1,7 +1,7 @@
 import {
 	Component, Input, ElementRef, AfterViewInit, OnDestroy, NgZone, ViewChild, OnChanges, HostListener
 } from '@angular/core';
-import { PonyInfo, PonyState } from '../../../common/interfaces';
+import { PonyInfo, PonyState } from '../../../common/interfaces/interfaces';
 import { toPalette } from '../../../common/ponyInfo';
 import { GRASS_COLOR, TRANSPARENT } from '../../../common/colors';
 import {

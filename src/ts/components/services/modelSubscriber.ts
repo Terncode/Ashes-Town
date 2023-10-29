@@ -1,10 +1,11 @@
 // import { Observable } from 'rxjs';
 import { SocketService } from 'ag-sockets/dist/browser';
 import { ClientAdminActions } from '../../client/clientAdminActions';
-import { IAdminServerActions, ModelTypes } from '../../common/adminInterfaces';
+import { ModelTypes } from '../../common/interfaces/adminInterfaces';
 import { removeItem } from '../../common/utils';
-import { Subscription } from '../../common/interfaces';
+import { Subscription } from '../../common/interfaces/interfaces';
 import { MINUTE } from '../../common/constants';
+import { IAdminServerActions } from '../../common/interfaces/apisInterfaces';
 
 type OnModel<T> = (item: T | undefined) => void;
 

@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { NMMEvent } from '../../../common/adminInterfaces';
+import { NMMEvent } from '../../../common/interfaces/dbInterfaces';
 import { AdminModel } from '../../services/adminModel';
 
 @Component({

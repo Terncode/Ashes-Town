@@ -1,9 +1,10 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { lastValueFrom, Observable } from 'rxjs';
-import { Point, Rect, Entity, Dict, Holiday, Season, SupporterDict, AccountData } from './interfaces';
+import { Point, Rect, Entity, Dict, AccountData } from './interfaces/interfaces';
 import { tileWidth, tileHeight, SECOND, MINUTE, HOUR, DAY } from './constants';
 import { ACCESS_ERROR, NOT_FOUND_ERROR, OFFLINE_ERROR, PROTECTION_ERROR } from './errors';
 import * as moment from 'moment';
+import { Season, Holiday, SupporterDict } from './interfaces/commonInterfaces';
 
 export const empty = {};
 

@@ -4,7 +4,7 @@ import { caveEPlanks1, caveEPlanks2, tent1top1, tent1top2, tent1top3, tent1topcu
 	cliffWallDiag2, rain, bridgeperila, manhole, farmhouseKryltso, cargoVRedFloor, cargoVBlueFloor, cargoVYellowFloor, cargoVGreenFloor } from '../../common/entities';
 import { random, clamp, sampleSize } from '../../lodash';
 import { PonyTownGame } from '../game';
-import { Entity, Region, GraphicsQuality, WorldMap, WeatherHandler, WeatherDetails, Weather, PaletteSpriteBatch, Camera } from '../../common/interfaces';
+import { Entity, Region, GraphicsQuality, WorldMap, WeatherHandler, WeatherDetails, PaletteSpriteBatch, Camera } from '../../common/interfaces/interfaces';
 import { LightHandler } from './lightController';
 import { tileHeight, REGION_SIZE, tileWidth, REGION_HEIGHT, REGION_WIDTH } from '../../common/constants';
 import { toScreenX, toScreenY, toWorldX } from '../../common/positionUtils';
@@ -15,6 +15,7 @@ import { symGameMap } from '../../common/symbols';
 import { setPaletteManager } from '../../common/mixins';
 import { getRegionsAroundRegion } from '../../common/region';
 import { getAnyBounds } from '../../common/bounds';
+import { Weather } from '../../common/interfaces/commonInterfaces';
 
 type Raindrop = {
 	entity: Entity;

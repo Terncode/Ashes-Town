@@ -11,10 +11,10 @@ import { logger } from './logger';
 import { createFromRequest } from './reporter';
 import { AppConfig } from './config';
 import { isUserError, reportUserError } from './userError';
-import { Settings, ServerConfig } from '../common/adminInterfaces';
 import { getIP } from './originUtils';
-import { IAccount } from './db';
 import { escapeRegExp } from '../lodash';
+import { IAccount } from '../common/interfaces/dbInterfaces';
+import { ServerConfig, Settings } from '../common/interfaces/settingsInterfaces';
 
 const ROLLBAR_IP = '35.184.69.251';
 

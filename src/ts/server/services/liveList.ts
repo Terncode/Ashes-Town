@@ -1,7 +1,7 @@
 import { Model } from 'mongoose';
 import { removeItem, maxDate } from '../../common/utils';
 import { logger as defaultLogger } from '../logger';
-import { Document } from '../../common/adminInterfaces';
+import { CustomDocument } from '../../common/interfaces/dbInterfaces';
 import { dbCatch, iterate } from '../db';
 
 const tickInterval = 1000;
@@ -23,12 +23,12 @@ export interface LiveListConfig<T> {
 	onAddedOrUpdated?: () => void;
 }
 
-function fixDocumentId<T extends Document>(item: T) {
+function fixDocumentId<T extends CustomDocument>(item: T) {
 	item._id = item._id.toString();
 	return item;
 }
 
-export class LiveList<T extends Document> {
+export class LiveList<T extends CustomDocument> {
 	items: T[] = [];
 	private itemsMap = new Map<string, T>();
 	private listeners = new Map<string, Listener[]>();

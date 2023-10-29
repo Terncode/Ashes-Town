@@ -1,4 +1,4 @@
-import { Action, EntityState, MessageType, Point, Season } from '../../common/interfaces';
+import { Action, EntityState, MessageType, Point } from '../../common/interfaces/interfaces';
 import { DefinedLocalization } from '../../common/localization';
 import { random } from '../../lodash';
 import { createRandomDialogue, Dialogue, DialogueDesc } from '../dialogues';
@@ -6,6 +6,7 @@ import { sendAction, setEntityAnimation, updateEntityState, updateEntityVelocity
 import { createNpc } from './npcUtils/npcUtils';
 import { World } from '../world';
 import { cigar2, crowbar, machetev1 } from '../../common/entities';
+import { Season } from '../../common/interfaces/commonInterfaces';
 
 const NPC_NAME_SIHAYHAMO = 'Sihayhamo';
 const NPC_NAME_BROWN = 'Gunsling';

@@ -4,18 +4,19 @@ import { Subject } from 'rxjs';
 import * as db from '../db';
 import { LiveList } from './liveList';
 import { removeItem, includes, toInt, fromNow, attachDebugMethod } from '../../common/utils';
-import {
-	Account, Auth, Origin, OriginRef, OriginInfo, Character, ListListener, OriginInfoBase, eventFields, PonyIdDateName, ServerConfig, NMMEvent, ItemCounts
-} from '../../common/adminInterfaces';
+import { ListListener, eventFields, PonyIdDateName } from '../../common/interfaces/adminInterfaces';
 import {
 	addToMap, removeFromMap, emailName, getIdsFromNote, compareAccounts, compareOriginRefs, compareByName,
 	compareAuths, createIdStore, getPotentialDuplicates, createPotentialDuplicatesFilter
-} from '../../common/adminUtils';
+} from '../../common/admin/adminUtils';
 import { logger, logPerformance } from '../logger';
 import { ObservableList } from './observableList';
 import { HOUR } from '../../common/constants';
 import { getLoginServer } from '../internal';
 import { createReporter } from '../reporter';
+import { ServerConfig } from '../../common/interfaces/settingsInterfaces';
+import { NMMEvent, Account, Auth, Character, ItemCounts,
+	Origin, OriginInfo, OriginInfoBase, OriginRef } from '../../common/interfaces/dbInterfaces';
 
 function addAuthToAccount(account: Account, auth: Auth, log: string) {
 	const existingAuth = account.auths!.find(a => a._id === auth._id);

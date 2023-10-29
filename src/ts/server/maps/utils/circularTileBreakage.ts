@@ -1,5 +1,5 @@
 import { SECOND } from '../../../common/constants';
-import { CreateEntityMethod, TileType } from '../../../common/interfaces';
+import { CreateEntityMethod, TileType } from '../../../common/interfaces/interfaces';
 import { getTile } from '../../../common/tileUtils';
 import { delay, getXandYFromDegrees, last, shuffle } from '../../../common/utils';
 import { ServerMap } from '../../serverInterfaces';

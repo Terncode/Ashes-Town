@@ -1,6 +1,6 @@
 import { range, compact } from 'lodash';
 import { pony } from '../../common/entities';
-import { Entity, EntityState, MessageType, EntityFlags } from '../../common/interfaces';
+import { Entity, EntityState, MessageType, EntityFlags } from '../../common/interfaces/interfaces';
 import { Controller, IClient, KillableServerEntity } from '../serverInterfaces';
 import { World } from '../world';
 import { Character } from '../db';

@@ -1,13 +1,14 @@
 import * as fs from 'fs';
 import * as entities from '../../common/entities';
 import { rect } from '../../common/rect';
-import { TileType, MapType } from '../../common/interfaces';
+import { TileType } from '../../common/interfaces/interfaces';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { World, goToMap } from '../world';
 import { createSign } from '../controllerUtils';
 import { MapUsage, ServerEntity } from '../serverInterfaces';
 import { pathTo } from '../paths';
 import { mainMinimapMap } from './utils/mapUtils';
+import { MapType } from '../../common/interfaces/commonInterfaces';
 
 
 // load tile data

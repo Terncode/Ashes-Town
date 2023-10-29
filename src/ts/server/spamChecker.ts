@@ -5,7 +5,7 @@ import { SPAM_TIMEOUT } from './reporting';
 import { isMutedOrShadowed } from './playerUtils';
 import { handlePromiseDefault } from './serverUtils';
 import { SECOND } from '../common/constants';
-import { GameServerSettings } from '../common/adminInterfaces';
+import { GameServerSettings } from '../common/interfaces/settingsInterfaces';
 
 const TINY_MESSAGE_LENGTH = 3;
 const SHORT_MESSAGE_LENGTH = 8;

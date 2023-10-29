@@ -1,10 +1,10 @@
 import {
-	GameServerState, AccountStatus, ServerConfig, InternalApi, ServerLiveSettings, Stats, StatsTable, ClientData, TruncatedClient, ClientsMapperData, CharacterStateEx
-} from '../../common/adminInterfaces';
-import { isBanned, supporterData } from '../../common/adminUtils';
+	AccountStatus, Stats, StatsTable, TruncatedClient, ClientsMapperData, CharacterStateEx, ClientData
+} from '../../common/interfaces/adminInterfaces';
+import { isBanned, supporterData } from '../../common/admin/adminUtils';
 import { IClient, TokenService, GetSettings } from '../serverInterfaces';
 import {
-	ICharacter, IAccount, FindAccountSafe, FindAuth, FindCharacterSafe, findAccountSafe, findCharacterSafe,
+	FindAccountSafe, FindAuth, FindCharacterSafe, findAccountSafe, findCharacterSafe,
 	findAuth, HasActiveSupporterInvites, hasActiveSupporterInvites
 } from '../db';
 import { World, findClientsAroundAccountId, findClientByAccountId, getClientPartyMembers } from '../world';
@@ -20,11 +20,14 @@ import { toPairs, groupBy } from 'lodash';
 import { getSizeOfMap } from '../serverMap';
 import { holdItem, teleportTo, unholdItem } from '../playerUtils';
 import { getWorldPerfStats } from '../worldPerfStats';
-import { InventoryObject } from '../../common/interfaces';
+import { InventoryObject } from '../../common/interfaces/interfaces';
 import { encodeInventory } from '../../common/encoders/inventoryEncoder';
 import { ClientsMapper } from '../serverUtils';
 import { entityNameMap } from '../../common/entities';
 import { holdToy, unholdToy } from '../toysServer';
+import { GameServerState, InternalApi } from '../../common/interfaces/apisInterfaces';
+import { ICharacter, IAccount } from '../../common/interfaces/dbInterfaces';
+import { ServerConfig, ServerLiveSettings } from '../../common/interfaces/settingsInterfaces';
 
 export const createAccountChanged =
 	(world: World, tokens: TokenService, findAccount: FindAccountSafe) =>

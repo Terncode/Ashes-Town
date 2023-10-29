@@ -1,10 +1,9 @@
 import { Router, Request } from 'express';
-import { Account, findAllCharacters, findAllVisibleAuths, IAccount } from '../db';
+import { Account, findAllCharacters, findAllVisibleAuths } from '../db';
 import { offline, hash, handleJSON, limit, notFound } from '../requestUtils';
 import { createEntityMapper, createGetAccountData } from '../api/account';
-import { Settings, ServerConfig } from '../../common/adminInterfaces';
 import { includes } from '../../common/utils';
-import { AccountData } from '../../common/interfaces';
+import { AccountData } from '../../common/interfaces/interfaces';
 import { parseLanguage } from '../playerUtils';
 import { DefinedLocalization } from '../../common/localization';
 import { createReporter, createFromRequest } from '../reporter';
@@ -14,6 +13,8 @@ import { lUnauthorizedApp } from '../localization/langMisc';
 import { isMod } from '../../common/accountUtils';
 import { cipherPonyObjects } from '../../common/entityUtils';
 import { getMapCacheInfos, getMapInfos } from '../serverMap';
+import { IAccount } from '../../common/interfaces/dbInterfaces';
+import { ServerConfig, Settings } from '../../common/interfaces/settingsInterfaces';
 
 // TODO: Move to config
 const blockApps: string[] = [

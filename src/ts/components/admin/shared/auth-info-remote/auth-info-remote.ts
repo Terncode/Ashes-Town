@@ -1,7 +1,7 @@
 import { Component, Input, OnDestroy } from '@angular/core';
-import { Subscription } from '../../../../common/interfaces';
+import { Auth } from '../../../../common/interfaces/dbInterfaces';
+import { Subscription } from '../../../../common/interfaces/interfaces';
 import { AdminModel } from '../../../services/adminModel';
-import { Auth } from '../../../../common/adminInterfaces';
 
 @Component({
 	selector: 'auth-info-remote',

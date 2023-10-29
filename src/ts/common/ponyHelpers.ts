@@ -1,4 +1,4 @@
-import { DrawPonyOptions,  NoDraw, PonyState, PonyStateFlags, SwimType } from './interfaces';
+import { DrawPonyOptions,  NoDraw, PonyState, PonyStateFlags, SwimType } from './interfaces/interfaces';
 import { SHADOW_COLOR, blushColor } from './colors';
 import { stand } from './ponyAnimations';
 

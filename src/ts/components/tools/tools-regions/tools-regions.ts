@@ -5,7 +5,7 @@ import { AgDragEvent } from '../../shared/directives/agDrag';
 import { updateCamera, centerCameraOn, isAreaVisible, createCamera } from '../../../common/camera';
 import { tileWidth, tileHeight, PONY_SPEED_TROT } from '../../../common/constants';
 import { KeyString } from '../../../client/input/input';
-import { Rect, Point } from '../../../common/interfaces';
+import { Rect, Point } from '../../../common/interfaces/interfaces';
 import { toWorldX, toWorldY } from '../../../common/positionUtils';
 import { clamp } from '../../../common/utils';
 

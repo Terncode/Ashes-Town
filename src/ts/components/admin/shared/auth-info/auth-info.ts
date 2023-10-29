@@ -1,6 +1,6 @@
 import { Component, Input } from '@angular/core';
-import { Auth } from '../../../../common/adminInterfaces';
 import { oauthIcons, faGlobe } from '../../../../client/icons';
+import { Auth } from '../../../../common/interfaces/dbInterfaces';
 
 @Component({
 	selector: 'auth-info',

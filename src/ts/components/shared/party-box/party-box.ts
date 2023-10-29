@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { PartyMember } from '../../../common/interfaces';
+import { PartyMember } from '../../../common/interfaces/interfaces';
 import { PonyTownGame } from '../../../client/game';
 import { partyLeaderIcon, offlineIcon } from '../../../client/icons';
 import { getPaletteInfo } from '../../../client/pony';

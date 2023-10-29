@@ -1,5 +1,5 @@
 import { ObjectCache } from '../common/utils';
-import { Matrix2D, Rect } from '../common/interfaces';
+import { Matrix2D, Rect } from '../common/interfaces/interfaces';
 import { createMat2D, copyMat2D, mulMat2D, rotateMat2D, scaleMat2D, translateMat2D } from '../common/mat2d';
 import { rect, copyRect } from '../common/rect';
 

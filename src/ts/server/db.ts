@@ -1,11 +1,8 @@
 import { model, Schema, Types, Document, Query, FilterQuery, UpdateQuery } from 'mongoose';
-import {
-	TimestampsBase, CharacterBase, AccountBase, AuthBase, OriginBase, OriginInfoBase, CharacterState,
-	SupporterInviteBase, FriendRequestBase, HideRequestBase, MergeHideData, NMMEventBase
-} from '../common/adminInterfaces';
+import { CharacterState, MergeHideData } from '../common/interfaces/adminInterfaces';
 import { logger } from './logger';
 import { isAdmin } from '../common/accountUtils';
-import { FriendData } from '../common/interfaces';
+import { FriendData } from '../common/interfaces/interfaces';
 import { replaceEmojis } from '../common/emoji';
 import { filterForbidden } from './characterUtils';
 import { filterName } from '../common/swears';
@@ -13,35 +10,14 @@ import { noop } from '../lodash';
 import { globalReporter } from './reporter';
 import { MongoError } from 'mongodb';
 import { isErrorAlike } from '../common/utils';
+import {
+	IAccount, IAuth, ICharacter, IEvent,
+	IFriendRequest, IHideRequest, IOrigin, ISession,
+	ISupporterInvite } from '../common/interfaces/dbInterfaces';
 
 
 //set('debug', true); // debug mongoose
 
-export interface Doc extends Document {
-	updatedAt: Date;
-}
-
-export interface IOriginInfo extends OriginInfoBase { }
-export interface ITimestamps extends TimestampsBase { }
-export interface IAuth extends AuthBase<Types.ObjectId>, Doc { }
-export interface IOrigin extends OriginBase, Doc { }
-export interface IEvent extends NMMEventBase<Types.ObjectId>, Doc { }
-export interface ISupporterInvite extends SupporterInviteBase<Types.ObjectId>, Doc { }
-export interface IFriendRequest extends FriendRequestBase<Types.ObjectId>, Doc { }
-export interface IHideRequest extends HideRequestBase<Types.ObjectId>, Doc { }
-
-export interface ICharacter extends CharacterBase<Types.ObjectId>, Doc {
-	auth?: IAuth;
-}
-
-export interface IAccount extends AccountBase<Types.ObjectId>, Doc {
-	auths?: IAuth[];
-	characters?: ICharacter[];
-}
-
-export interface ISession extends Doc {
-	session: string;
-}
 
 // schemas
 

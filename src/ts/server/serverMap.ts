@@ -1,8 +1,9 @@
 import { writeFileAsync, readFileAsync, writeFileSync } from 'fs';
 import { fromByteArray } from 'base64-js';
 import {
-	TileType, MapInfo, MapState, defaultMapState, Rect, MapType, ServerFlags, EntityFlags, MapFlags, EntityState, WallType, EntityOrPonyOptions, WorldMapFileData, MinimapDetails
-} from '../common/interfaces';
+	TileType, MapInfo, MapState, defaultMapState, Rect, ServerFlags, EntityFlags, MapFlags,
+	EntityState, WallType, EntityOrPonyOptions, WorldMapFileData, MinimapDetails
+} from '../common/interfaces/interfaces';
 import { distanceSquaredXY, containsPoint, hasFlag, removeItem, bruteUniqueName, includes } from '../common/utils';
 import { POSITION_MAX } from '../common/movementUtils';
 import { getEntityTypeName, getEntityType, createAnEntity, placeableHouseEntitiesMap, item } from '../common/entities';
@@ -34,6 +35,7 @@ import { createBinaryWriter, getWriterBuffer, writeAny, writeLength, writeUint16
 import { createBinaryReader, readAny, readLength, readUint16, readUint8, readUint8Array } from '../common/binary/binaryReader';
 import * as fs from 'fs';
 import { Account } from './db';
+import { MapType } from '../common/interfaces/commonInterfaces';
 
 const MAP_SAVE_VERSION = 2;
 
@@ -757,7 +759,7 @@ export function encodeOneEntity(entity: ServerEntity, strings: Map<string, numbe
 	writeUint8Array(writer, name);
 	writeCoordX(writer, x);
 	writeCoordY(writer, y);
-	writeUint16(writer, entity.state)
+	writeUint16(writer, entity.state);
 	writeAny(writer, options, strings);
 	return getWriterBuffer(writer);
 }

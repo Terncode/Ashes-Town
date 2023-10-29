@@ -1,5 +1,5 @@
 import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
-import { SocialSite, SocialSiteInfo } from '../../../common/interfaces';
+import { SocialSite, SocialSiteInfo } from '../../../common/interfaces/interfaces';
 import { toSocialSiteInfo } from '../../../client/clientUtils';
 import { getProviderIcon } from '../sign-in-box/sign-in-box';
 

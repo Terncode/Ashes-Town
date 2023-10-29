@@ -2,7 +2,7 @@ import * as fs from 'fs';
 import * as entities from '../../common/entities';
 import * as ctrl from '../controllers';
 import { rect } from '../../common/rect';
-import { TileType, MapType, Holiday, ServerFlags, Season, MapFlags } from '../../common/interfaces';
+import { TileType, ServerFlags, MapFlags } from '../../common/interfaces/interfaces';
 import { createServerMap, deserializeMap, snapshotTiles } from '../serverMap';
 import { World, goToMap } from '../world';
 import { ServerMap, ServerEntity, MapUsage } from '../serverInterfaces';
@@ -19,6 +19,7 @@ import { spawnGhoul } from '../serverUtils';
 import { placeInColumn } from '../mapBuildings';
 import { DeadlyChaseNPCAutoSpawnable } from '../npc/npcUtils/deadlyChaseNPCAutoSpawnable';
 import { setFacingRight } from '../../common/entityUtils';
+import { Season, Holiday, MapType } from '../../common/interfaces/commonInterfaces';
 
 //const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'sewersExpanded.json'), 'utf8'));
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'sewers.json'), 'utf8'));

@@ -1,5 +1,5 @@
 import { remove } from 'lodash';
-import { Entity, CreateEntityMethod } from '../../common/interfaces';
+import { Entity, CreateEntityMethod } from '../../common/interfaces/interfaces';
 import { IClient, Controller, ServerEntity, ServerMap } from '../serverInterfaces';
 import { World } from '../world';
 import { timingEnd, timingStart } from '../timing';

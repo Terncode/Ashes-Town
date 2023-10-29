@@ -2,7 +2,7 @@ import { Component, Output, EventEmitter, OnInit, OnDestroy, ViewChild, ElementR
 import { Subscription } from 'rxjs';
 import { PonyTownGame } from '../../../client/game';
 import { BsModalService, ModalOptions } from 'ngx-bootstrap/modal';
-import { IntractableInterfaceType, ItemPickableData } from '../../../common/interfaces';
+import { IntractableInterfaceType, ItemPickableData } from '../../../common/interfaces/interfaces';
 import * as lang from '../../../client/localization/langTradeModal';
 import { definedLocalization } from '../../../client/gameUtils';
 import { attachDebugMethod } from '../../../common/utils';

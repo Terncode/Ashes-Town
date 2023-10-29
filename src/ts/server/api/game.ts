@@ -1,14 +1,15 @@
 import { parse } from 'url';
 import { VERSION_ERROR } from '../../common/errors';
-import { IAccount, IOriginInfo, ICharacter, FindCharacter, HasActiveSupporterInvites } from '../db';
+import { FindCharacter, HasActiveSupporterInvites } from '../db';
 import { UserError } from '../userError';
-import { InternalGameServerState } from '../../common/adminInterfaces';
-import { JoinResponse } from '../../common/interfaces';
+import { JoinResponse } from '../../common/interfaces/interfaces';
 import { meetsRequirement } from '../../common/accountUtils';
-import { supporterData } from '../../common/adminUtils';
+import { supporterData } from '../../common/admin/adminUtils';
 import { isServerOffline } from '../serverUtils';
 import { getAccountAlertMessage } from '../accountUtils';
 import * as moment from 'moment';
+import { InternalGameServerState } from '../../common/interfaces/apisInterfaces';
+import { IAccount, ICharacter, IOriginInfo } from '../../common/interfaces/dbInterfaces';
 
 export interface Config {
 	version: string;

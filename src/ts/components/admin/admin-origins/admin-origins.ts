@@ -1,7 +1,8 @@
 import { Component, OnInit } from '@angular/core';
-import { RequestStats, OriginStats, OtherStats } from '../../../common/adminInterfaces';
+import { OriginStats, OtherStats } from '../../../common/interfaces/adminInterfaces';
 import { faSync, faEraser, faClock, faUser, faChevronDown, faSpinner } from '../../../client/icons';
 import { AdminModel } from '../../services/adminModel';
+import { RequestStats } from '../../../common/interfaces/apisInterfaces';
 
 @Component({
 	selector: 'admin-origins',

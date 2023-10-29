@@ -3,7 +3,7 @@ import { decodeStringFromUint8Array } from '../binary/binaryUTF8';
 import {
 	DetailedTrade, IntractableInterface, IntractableInterfaceType, ItemPointerSlot, PickableIntractableInterface,
 	PlayerTrade, PlayerTradeIntractableInterface, TradeIntractableInterface, WarpIntractableInterface, WarpPoint
-} from '../interfaces';
+} from '../interfaces/interfaces';
 import { decodeItems } from './inventoryDecoder';
 
 export function decodeIntractableInterface(buffer: Uint8Array): IntractableInterface | undefined  {

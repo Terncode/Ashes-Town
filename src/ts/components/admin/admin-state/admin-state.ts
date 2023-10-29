@@ -1,13 +1,14 @@
 import { Component } from '@angular/core';
-import {
-	GameServerState, SERVER_SETTINGS, LOGIN_SERVER_SETTINGS, ServerStats, RequestStats,
-	UserCountStats, Stats, StatsTable
-} from '../../../common/adminInterfaces';
+import { Stats, StatsTable
+} from '../../../common/interfaces/adminInterfaces';
 import { hasRole } from '../../../common/accountUtils';
 import { AdminModel } from '../../services/adminModel';
 import { faCog, faSlidersH } from '../../../client/icons';
 import { BsModalService } from 'ngx-bootstrap/modal';
 import { customConfirm } from '../../../client/popups/confirm';
+import { ServerStats, RequestStats, GameServerState } from '../../../common/interfaces/apisInterfaces';
+import { UserCountStats } from '../../../common/interfaces/dbInterfaces';
+import { LOGIN_SERVER_SETTINGS, SERVER_SETTINGS } from '../../../common/interfaces/settingsInterfaces';
 
 @Component({
 	selector: 'admin-state',

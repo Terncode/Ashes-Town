@@ -1,11 +1,12 @@
 import { uniq } from 'lodash';
 import { Types, UpdateQuery } from 'mongoose';
-import { Profile } from '../common/interfaces';
+import { Profile } from '../common/interfaces/interfaces';
 import { arraysEqual } from '../common/utils';
-import { IAccount, IAuth, Auth, findAuthByOpenId, updateAuth, UpdateAuth, Account } from './db';
+import { Auth, findAuthByOpenId, updateAuth, UpdateAuth, Account } from './db';
 import { logSystem } from './logger';
 import { UserError } from './userError';
 import { CreateAccountOptions, connectOnlySocialError } from './accountUtils';
+import { IAuth, IAccount } from '../common/interfaces/dbInterfaces';
 
 export async function assignAuth(auth: IAuth, account: IAccount) {
 	if (!auth.account || !auth.account.equals(account._id)) {

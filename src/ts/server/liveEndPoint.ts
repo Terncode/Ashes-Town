@@ -1,11 +1,11 @@
 import * as Promise from 'bluebird';
 import { FilterQuery, Model } from 'mongoose';
 import { remove, noop } from 'lodash';
-import { ITEM_LIMIT, LiveResponse, BaseValues } from '../common/adminInterfaces';
+import { ITEM_LIMIT } from '../common/interfaces/adminInterfaces';
 import { MINUTE } from '../common/constants';
 import { fromNow } from '../common/utils';
-import { Doc } from './db';
 import { logger } from './logger';
+import { LiveResponse, Doc, BaseValues } from '../common/interfaces/dbInterfaces';
 
 export interface LiveEndPoint {
 	get(id: string): Promise<any>;

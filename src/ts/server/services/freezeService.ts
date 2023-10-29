@@ -2,7 +2,7 @@ import { IClient, IClientService, IgnorePlayer, ServerEntity, ServerMap } from '
 
 import { saySystem } from '../chat';
 import { NotificationService } from './notification';
-import { Action, NotificationFlags, UpdateFlags } from '../../common/interfaces';
+import { Action, NotificationFlags, UpdateFlags } from '../../common/interfaces/interfaces';
 import { clearEffects, sit, teleportTo, updateEntityPlayerState } from '../playerUtils';
 import { findClientByAccountId, World } from '../world';
 import { cage2newtop, cage2new } from '../../common/entities';

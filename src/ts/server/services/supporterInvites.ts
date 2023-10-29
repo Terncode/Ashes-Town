@@ -1,16 +1,16 @@
 import { groupBy, toPairs, compact } from 'lodash';
 import { IClient } from '../serverInterfaces';
 import { NotificationService } from './notification';
-import { NotificationFlags, SupporterInvite } from '../../common/interfaces';
+import { NotificationFlags, SupporterInvite } from '../../common/interfaces/interfaces';
 import { systemMessage } from '../logger';
 import { UserError } from '../userError';
 import { compareDates, fromNow, flatten } from '../../common/utils';
 import { DAY, HOUR } from '../../common/constants';
 import { Model } from 'mongoose';
-import { ISupporterInvite, IAccount } from '../db';
 import { ActionLimiter, LimiterResult } from './actionLimiter';
 import { saySystem } from '../chat';
 import { getSupporterInviteLimit } from '../accountUtils';
+import { IAccount, ISupporterInvite } from '../../common/interfaces/dbInterfaces';
 
 export const INVITE_REJECTED_TIMEOUT = 1 * HOUR;
 export const INVITE_REJECTED_LIMIT = 5;

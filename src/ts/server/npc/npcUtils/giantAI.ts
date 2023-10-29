@@ -1,7 +1,7 @@
 import { delay } from 'bluebird';
 import { MAX_HEALTH, SECOND } from '../../../common/constants';
 import { setPonyState } from '../../../common/entityUtils';
-import { TileType, EntityState, Weather, CreateEntityMethod, Flying } from '../../../common/interfaces';
+import { TileType, EntityState, CreateEntityMethod, Flying } from '../../../common/interfaces/interfaces';
 import { clamp, distanceXY, includes, point, random, sample, sampleSize } from '../../../common/utils';
 import { findEntitiesAt, updateEntityOptions, updateEntityState } from '../../entityUtils';
 import { effectEntity, effectEntities } from '../../maps/utils/mapUtils';
@@ -18,6 +18,7 @@ import { isEntityColliding } from '../../../common/collision';
 import { AutoChaserBehavior, AutoSpawnable, DeadlyChaseNPCAutoSpawnable } from './deadlyChaseNPCAutoSpawnable';
 import { getTile } from '../../../common/tileUtils';
 import { rect } from '../../../common/rect';
+import { Weather } from '../../../common/interfaces/commonInterfaces';
 
 export const lDiedOnGiantSpawn = DefinedLocalization.define({
 	default: 'Standing near suspicious objects is not a good idea',

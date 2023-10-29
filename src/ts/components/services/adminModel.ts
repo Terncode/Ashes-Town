@@ -4,20 +4,19 @@ import { merge, remove, repeat, noop, flatten } from 'lodash';
 import { SocketService, createClientSocket } from 'ag-sockets/dist/browser';
 import { clamp, fromNow, includes, pushUniq, removeItem } from '../../common/utils';
 import { DAY, MINUTE, SECOND } from '../../common/constants';
-import { AccountData, AccountCounters, InventoryObject } from '../../common/interfaces';
+import { AccountData, AccountCounters, InventoryObject } from '../../common/interfaces/interfaces';
 import {
-	Account, Auth, Character, Origin, OriginInfo, AdminState, UpdateOrigin, AccountFlags, IAdminServerActions,
-	FindPonyQuery, AuthUpdate, ItemCounts, GameServerSettings, Settings,
-	AccountState, MergeAccountData, FindAccountQuery, ClearOrignsOptions, OriginInfoBase, PonyIdDateName, Stats,
-	BaseValues, ModsEventTypes as ModEventTypes, WorldPerfStats, SupporterFlags, NMMEvent, CharacterStateEx,
-} from '../../common/adminInterfaces';
+	AccountFlags,
+	AccountState, MergeAccountData, FindAccountQuery, ClearOrignsOptions, PonyIdDateName, Stats,
+	ModsEventTypes as ModEventTypes, WorldPerfStats, SupporterFlags, CharacterStateEx,
+} from '../../common/interfaces/adminInterfaces';
 import { ClientAdminActions } from '../../client/clientAdminActions';
 import { LiveCollection, Options as LiveCollectionOptions } from './liveCollection';
 import { socketOptions, token } from '../../client/data';
 import { getUrl } from '../../client/rev';
 import {
 	getId, banMessage, parsePonies, isModTab, isModEvent, reReferenceAndUpdateNMMEvent, modEventTypes
-} from '../../common/adminUtils';
+} from '../../common/admin/adminUtils';
 import { StorageService } from './storageService';
 import { decompressPonyString } from '../../common/compressPony';
 import { ModelSubscriber } from './modelSubscriber';
@@ -31,7 +30,9 @@ import { NavigationEnd, Router } from '@angular/router';
 import { AdminTabCommunicatorService } from './adminTabCommunicator';
 import { customConfirm } from '../../client/popups/confirm';
 import { BsModalService } from 'ngx-bootstrap/modal';
-
+import { AdminState, IAdminServerActions } from '../../common/interfaces/apisInterfaces';
+import { NMMEvent, ItemCounts, Origin, OriginInfoBase, AuthUpdate, FindPonyQuery, UpdateOrigin, OriginInfo, BaseValues, Auth, Account, Character } from '../../common/interfaces/dbInterfaces';
+import { Settings, GameServerSettings } from '../../common/interfaces/settingsInterfaces';
 
 let initializedSprites = false;
 

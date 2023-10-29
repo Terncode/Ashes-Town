@@ -1,13 +1,11 @@
 import fetch from 'node-fetch';
 import { noop, flatMap, uniq } from 'lodash';
-import {
-	InternalGameServerState, ServerStatus, InternalLoginApi, InternalLoginServerState, InternalApi, HidingStats, CharacterStateEx, AccountParty
-} from '../common/adminInterfaces';
+import { HidingStats, CharacterStateEx, AccountParty } from '../common/interfaces/adminInterfaces';
 import { isMod } from '../common/accountUtils';
 import { findById, flatten, delay } from '../common/utils';
 import { config, args, gameServers } from './config';
 import { logger } from './logger';
-import { IAccount, ICharacter, findAccountSafe, findHideIds, findHideIdsRev, Account, updateAccount } from './db';
+import { findAccountSafe, findHideIds, findHideIdsRev, Account, updateAccount } from './db';
 import { createAccountChanged } from './api/internal';
 import { TokenService } from './serverInterfaces';
 import { World } from './world';
@@ -15,8 +13,10 @@ import { InternalAdminApi } from './api/internal-admin';
 import { EndPoints } from './api/admin';
 import { UserError } from './userError';
 import { AdminService } from './services/adminService';
-import { InventoryObject } from '../common/interfaces';
+import { InventoryObject } from '../common/interfaces/interfaces';
 import { InventoriesHandler } from './inventoriesHandler';
+import { ServerStatus, InternalLoginServerState, InternalLoginApi, InternalGameServerState, InternalApi } from '../common/interfaces/apisInterfaces';
+import { IAccount, ICharacter } from '../common/interfaces/dbInterfaces';
 // import { taskQueue } from './utils/taskQueue';
 
 export const serverStatus: ServerStatus = {

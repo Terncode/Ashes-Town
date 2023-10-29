@@ -1,5 +1,5 @@
 import { Component, Input, Output, EventEmitter, HostListener, ViewChild, TemplateRef } from '@angular/core';
-import { AccountData, OAuthProvider } from '../../../common/interfaces';
+import { AccountData, OAuthProvider } from '../../../common/interfaces/interfaces';
 import { signUpProviders, signInProviders } from '../../../client/data';
 import { getProviderIcon } from '../sign-in-box/sign-in-box';
 import { faStar, faSpinner, faUser, faExclamationCircle, faCog, faCircle } from '../../../client/icons';

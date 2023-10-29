@@ -1,7 +1,7 @@
 import { Component, ViewChild, ElementRef, OnDestroy, OnInit, Input, HostListener } from '@angular/core';
 import { PonyTownGame } from '../../../client/game';
 import { clearItemCache } from '../../../client/buttonActions';
-import { InventoryItem, InventoryObject, Point, Subscription } from '../../../common/interfaces';
+import { InventoryItem, InventoryObject, Point, Subscription } from '../../../common/interfaces/interfaces';
 import { attachDebugMethod } from '../../../common/utils';
 import { getInventoryItemById, getItemFromHoldable, isOverStack } from '../../../common/inventory';
 import { isUsingTouch } from '../../../client/data';
