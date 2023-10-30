@@ -10,7 +10,7 @@ import {
 import { DAY, GIVE_ITEM_RANGE, MAX_HEALTH, MAX_MONEY_TRANSFER } from '../../../common/constants';
 import { isPonyInParty, isPartyLeader } from '../../../client/partyUtils';
 import { getTag } from '../../../common/tags';
-import { isIgnored, isHidden, isFriend, isNpc, getInteractBounds, entityInRange } from '../../../common/entityUtils';
+import { isIgnored, isHidden, isFriend, isNpc, getInteractBounds, entityInRange } from '../../../common/entities/entityUtils';
 import { setFlag, clamp } from '../../../common/utils';
 import { definedLocalization } from '../../../client/gameUtils';
 import * as lang from '../../../client/localization/langPonyBox';

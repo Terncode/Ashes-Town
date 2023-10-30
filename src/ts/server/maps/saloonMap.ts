@@ -18,7 +18,7 @@ import { lYouHaveToDropItemBefPick } from '../langServer';
 import { alcoholShelfItems, createPickableInteraction } from '../pickableIntractable';
 import { lDrinksCabinet } from '../localization/langMaps';
 import { createNPCWhiskeyShot } from '../npc/NPCWhiskeyShot';
-import { setFacingRight } from '../../common/entityUtils';
+import { setFacingRight } from '../../common/entities/entityUtils';
 import { Season, Holiday, MapType } from '../../common/interfaces/commonInterfaces';
 
 //import { setEntityName } from '../entityUtils';

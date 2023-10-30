@@ -25,7 +25,7 @@ import { shoot } from './gunsLogic';
 import { decodeIntractableInterface } from '../common/encoders/interactableDecoder';
 import { decodeInventory } from '../common/encoders/inventoryDecoder';
 import { ClientActionsTemplate } from '../common/clientActionsTemplate';
-import { isPony } from '../common/entityUtils';
+import { isPony } from '../common/entities/entityUtils';
 import { toWorldX, toWorldY } from '../common/positionUtils';
 import { centerCameraOn, updateCamera } from '../common/camera';
 import { mockPaletteManager } from '../common/paletteManager';
@@ -336,7 +336,7 @@ export class ClientActions extends ClientActionsTemplate {
 				list = value.map(({ name, x, y }) => `addScreen(entities.${name}(${x}, ${y}));`).join('\n');
 			} else {
 				const entitiesText = true; // set this to false if you want old output
-				list = value.map(({ name, x, y }) => `${entitiesText ? 'add(entities.' : ''}${name}(${x.toFixed(3)}, ${y.toFixed(3)})${entitiesText ? ');' : ''}`).join('\n');
+				list = value.map(({ name, x, y }) => `${entitiesText ? 'add(entities.' : ''}${name}(${x.toFixed(31)}, ${y.toFixed(3)})${entitiesText ? ');' : ''}`).join('\n');
 			}
 			console.log(`ENTITIES:\n${list}`);
 		}

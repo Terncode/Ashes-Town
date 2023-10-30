@@ -15,7 +15,7 @@ import { canUseTag } from '../common/tags';
 import { replaceEmojis } from '../common/emoji';
 import { setEntityName, pushUpdateEntity, updateEntityState } from './entityUtils';
 import { saySystem } from './chat';
-import { isPonyFlying, isDrunk, isDrunkSittingState, isDrunkStandingState, setPonyState, canPonyMagic, canPonyFly, canExtendWingsOnGround } from '../common/entityUtils';
+import { isPonyFlying, isDrunk, isDrunkSittingState, isDrunkStandingState, setPonyState, canPonyMagic, canPonyFly, canExtendWingsOnGround } from '../common/entities/entityUtils';
 import { createCharacterState, updateClientCharacter, setDrunkAndState, addMintAltEffect, getHoldItemName } from './playerUtils';
 import { encodeExpression } from '../common/encoders/expressionEncoder';
 import { FilterQuery } from 'mongoose';

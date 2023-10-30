@@ -5,7 +5,7 @@ import { World, goToMap } from './world';
 import { lockTile, lockTiles } from './serverMap';
 import { AddFunction } from './maps/utils/mapUtils';
 import { random, sample } from '../common/utils';
-import { setFacingRight } from '../common/entityUtils';
+import { setFacingRight } from '../common/entities/entityUtils';
 
 export function tentLong (x: number, y: number, add: AddFunction) {
 	add(entities.tent3top(x, y));

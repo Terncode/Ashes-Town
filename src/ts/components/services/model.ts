@@ -29,7 +29,7 @@ import { definedLocalization } from '../../client/gameUtils';
 import { Changelog } from '../../generated/changelog/changelog';
 import { GameService } from './gameService';
 import { PonyTownGame } from '../../client/game';
-import { decipherPonyObjects } from '../../common/entityUtils';
+import { decipherPonyObjects } from '../../common/entities/entityUtils';
 import { mockPaletteManager } from '../../common/paletteManager';
 
 

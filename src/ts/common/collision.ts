@@ -2,7 +2,7 @@ import { Entity, IMap, Region, EntityFlags, Pony, EntityState } from './interfac
 import { clamp } from './utils';
 import { toWorldX, toWorldY } from './positionUtils';
 import { tileWidth, tileHeight, PONY_TYPE, REGION_SIZE, REGION_WIDTH, REGION_HEIGHT } from './constants';
-import { isInTheAir, isPony } from './entityUtils';
+import { isInTheAir, isPony } from './entities/entityUtils';
 import { getTileSpeed } from './tileUtils';
 import { getRegionGlobal } from './region';
 

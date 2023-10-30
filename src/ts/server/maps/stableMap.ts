@@ -13,7 +13,7 @@ import * as ctrl from '../controllers';
 import { vendingMachineTradeItems } from '../tradeItems';
 import { createWarp, createWarpFromPoint, createWarpToPoint, linkWarp, Warp, WarpFrom, WarpTo } from '../../common/warp';
 import { lStableElevator, lStableFloorName } from '../localization/langMaps';
-import { setFacingRight } from '../../common/entityUtils';
+import { setFacingRight } from '../../common/entities/entityUtils';
 import { Season, Holiday, MapType } from '../../common/interfaces/commonInterfaces';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable1.json'), 'utf8'));

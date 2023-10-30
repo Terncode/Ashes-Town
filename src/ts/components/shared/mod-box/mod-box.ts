@@ -8,7 +8,7 @@ import { faFlag, faStickyNote, faMicrophoneSlash, faEyeSlash,
 import { StorageService } from '../../../components/services/storageService';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import * as moment from 'moment';
-import { isHidden } from '../../../common/entityUtils';
+import { isHidden } from '../../../common/entities/entityUtils';
 import { getSignature, writeClipboard } from '../../../common/utils';
 
 @Component({

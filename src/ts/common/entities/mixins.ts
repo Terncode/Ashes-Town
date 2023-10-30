@@ -1,17 +1,17 @@
-import * as sprites from '../generated/sprites';
+import * as sprites from '../../generated/sprites';
 import {
 	EntityPart, Sprite, Rect, SpriteBatch, Palette, PaletteRenderable, PaletteSpriteBatch,
 	DrawOptions, getAnimationFromEntityState, EntityState, SignEntityOptions, EntityFlags, Collider, Walkable, MixinEntity,
-	Variant, EntityWorldState, EntityOptions, Entity, AnimatedRenderable
-} from './interfaces/interfaces';
-import { at, att, clamp, hasFlag, invalidEnum } from './utils';
-import { WHITE, BLACK, RED } from './colors';
-import { toScreenX, toWorldX, toWorldY, toScreenYWithZ } from './positionUtils';
-import { rect, addRects, addRect } from './rect';
-import { SECOND, LIGHT_VOLUME_SCALE } from './constants';
-import { releasePalette } from '../graphics/paletteManager';
-import { Holiday, Season } from './interfaces/commonInterfaces';
-import { createPaletteForPaletteManager } from './paletteManager';
+	Variant, EntityWorldState, EntityOptions, Entity, AnimatedRenderable, InteractAction, ServerFlags
+} from '../interfaces/interfaces';
+import { at, att, clamp, hasFlag, invalidEnum } from '../utils';
+import { WHITE, BLACK, RED } from '../colors';
+import { toScreenX, toWorldX, toWorldY, toScreenYWithZ } from '../positionUtils';
+import { rect, addRects, addRect } from '../rect';
+import { SECOND, LIGHT_VOLUME_SCALE } from '../constants';
+import { releasePalette } from '../../graphics/paletteManager';
+import { Holiday, Season } from '../interfaces/commonInterfaces';
+import { createPaletteForPaletteManager } from '../paletteManager';
 
 interface Renderable {
 	color?: Sprite;
@@ -1151,4 +1151,83 @@ export function modifyCollidersToNoneFlyable(): MixinEntity {
 			collider.tall = false;
 		}
 	};
+}
+
+export function mixCover(x: number, y: number, w: number, h: number): MixinEntity {
+	const bounds = rect(x, y, w, h);
+	return base => base.coverBounds = bounds;
+}
+
+export function mixFlags(flags: EntityFlags): MixinEntity {
+	return base => base.flags |= flags;
+}
+
+export function mixInteractAction(action: InteractAction): MixinEntity {
+	return base => base.interactAction = action;
+}
+
+export function mixBounds(x: number, y: number, w: number, h: number): MixinEntity {
+	const bounds = rect(x, y, w, h);
+	return base => base.bounds = bounds;
+}
+
+export function mixServerFlags(flags: ServerFlags): MixinEntity {
+	if (SERVER) {
+		return base => base.serverFlags! |= flags;
+	} else {
+		return () => { };
+	}
+}
+
+export function mixOrder(order: number): MixinEntity {
+	return base => base.order = order;
+}
+
+interface MixingChildOptions {
+	mixins: MixinEntity[];
+	offset?: {
+		x?: number;
+		y?: number;
+		z?: number;
+	}
+}
+
+// experimental function
+export function mixChildrenDraw(children: MixingChildOptions[]): MixinEntity {
+	if (!SERVER) {
+		return (base, options, worldState) => {
+			/*
+				TODO: test performance
+			*/
+			base.bindChildren = (parentEntity) => {
+				parentEntity.children = [];
+				const parentLinker = (entity: Entity, value: keyof Entity, getter: () => any) => {
+					Object.defineProperty(entity, value, {
+						get: () => getter(),
+						set: (newValue: Entity) => parentEntity[value] = newValue,
+					});
+				};
+				for (let i = 0; i < children.length; i++) {
+					const x = toWorldX(children[i].offset?.x || 0);
+					const y = toWorldY(children[i].offset?.y || 0);
+					const z = children[i].offset?.z || 0;
+					const child = parentEntity.children[i] ? parentEntity.children[i] : { x, y, z, id: 0, order: 0, state: 0 } as Entity;
+					for (let j = 0; j < children[i].mixins.length; j++) {
+						children[i].mixins[j](child as any, options, worldState);
+					}
+					parentLinker(child, 'x', () => parentEntity.x + x);
+					parentLinker(child, 'y', () => parentEntity.y + y);
+					parentLinker(child, 'z', () => parentEntity.z + z);
+					parentLinker(child, 'order', () => parentEntity.order);
+					parentLinker(child, 'id', () => parentEntity.id);
+					parentLinker(child, 'state', () => parentEntity.state);
+					if (!parentEntity.children[i]) {
+						parentEntity.children.push(child as any);
+					}
+				}
+			};
+			base.bindChildren(base);
+		};
+	}
+	return () => {};
 }

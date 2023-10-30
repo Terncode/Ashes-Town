@@ -10,7 +10,7 @@ import  * as inv from '../../common/inventory';
 import { addTrades, TradeDescription } from '../tradeItems';
 import { World } from '../world';
 import { createNpc } from './npcUtils/npcUtils';
-import { setPonyState } from '../../common/entityUtils';
+import { setPonyState } from '../../common/entities/entityUtils';
 import { DefinedLocalization } from '../../common/localization';
 import { onEveryHour } from '../utils/timeSync';
 import { random } from '../../common/utils';

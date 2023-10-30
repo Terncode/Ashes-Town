@@ -42,7 +42,7 @@ import {
 	isPonyLying, isPonySitting, setPonyState, isFacingRight,
 	isHidden, updateEntityVelocity, addChatBubble, isPonyDrunkSitting, isPonyDrunk,
 	isNpc, getSaysTime
-} from '../common/entityUtils';
+} from '../common/entities/entityUtils';
 import { vectorToDir, dirToVector, flagsToSpeed, encodeMovement, isMovingRight } from '../common/movementUtils';
 import { createDefaultButtonActions, useAction, deserializeActions, clearItemCache } from './buttonActions';
 import { ClientSocketService } from '../components/services/gameService';

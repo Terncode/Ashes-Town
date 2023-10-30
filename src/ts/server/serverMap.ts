@@ -24,7 +24,7 @@ import { getRegion, getRegionGlobal, invalidateRegionsCollider, invalidateRegion
 import { hasWalkableFlag } from '../common/walkable';
 import { mapEditableObjectLimit, mapEditableWallLimit } from './playerUtils';
 import { LightController } from './controllers/lightController';
-import { isPony } from '../common/entityUtils';
+import { isPony } from '../common/entities/entityUtils';
 import { getTile } from '../common/tileUtils';
 import { decodeStringFromUint8Array, encodeString } from '../common/binary/binaryUTF8';
 import { BYTE_LEN_UINT16, BYTE_LEN_UINT8 } from '../common/binary/binaryConstants';

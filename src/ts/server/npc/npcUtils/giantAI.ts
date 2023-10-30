@@ -1,6 +1,6 @@
 import { delay } from 'bluebird';
 import { MAX_HEALTH, SECOND } from '../../../common/constants';
-import { setPonyState } from '../../../common/entityUtils';
+import { setPonyState } from '../../../common/entities/entityUtils';
 import { TileType, EntityState, CreateEntityMethod, Flying } from '../../../common/interfaces/interfaces';
 import { clamp, distanceXY, includes, point, random, sample, sampleSize } from '../../../common/utils';
 import { findEntitiesAt, updateEntityOptions, updateEntityState } from '../../entityUtils';

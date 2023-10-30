@@ -19,7 +19,7 @@ import { serializeActions, deserializeActions } from '../../../client/buttonActi
 import { initializeToys, initializeGuns } from '../../../client/ponyDraw';
 import { ACTION_EXPRESSION_BG, updateActionColor } from '../../../common/colors';
 import { parseColor, colorToCSS, colorNames } from '../../../common/color';
-import { isHidden, isIgnored, isFriend } from '../../../common/entityUtils';
+import { isHidden, isIgnored, isFriend } from '../../../common/entities/entityUtils';
 import { initFeatureFlags } from '../../../client/clientUtils';
 import { loadAndInitSpriteSheets } from '../../../client/loadSprites';
 import { mockPaletteManager } from '../../../common/paletteManager';

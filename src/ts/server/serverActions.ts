@@ -33,7 +33,7 @@ import { setupCamera } from '../common/camera';
 import { swapCharacter } from './characterUtils';
 import { createAnEntity, emptyOptions } from '../common/entities';
 import { trade } from './trade';
-import { isDrunk } from '../common/entityUtils';
+import { isDrunk } from '../common/entities/entityUtils';
 import { banMessage } from '../common/admin/adminUtils';
 import * as moment from 'moment';
 import { pickableInteraction } from './pickableIntractable';

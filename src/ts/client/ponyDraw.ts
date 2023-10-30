@@ -23,7 +23,7 @@ import { createMat2D, identityMat2D, translateMat2D, copyMat2D, rotateMat2D, sca
 import { nightvisionAdmin } from '../common/entities';
 import { addRectSprite, rect } from '../common/rect';
 import { darkenForOutline } from '../common/color';
-import { getPonyAnimationFrame } from '../common/entityUtils';
+import { getPonyAnimationFrame } from '../common/entities/entityUtils';
 import { Season } from '../common/interfaces/commonInterfaces';
 
 type Batch = PaletteSpriteBatch;

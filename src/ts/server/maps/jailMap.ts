@@ -9,7 +9,7 @@ import { UpdateController, WallController } from '../controllers';
 import { TileType, WallType, /*LeaveReason*/ } from '../../common/interfaces/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
-import { setFacingRight } from '../../common/entityUtils';
+import { setFacingRight } from '../../common/entities/entityUtils';
 import { lDeathOutOfBounds } from '../localization/langMisc';
 import { killPlayer } from '../playerUtils';
 import { createNPCNeutral } from '../npc/NPCNeutral';

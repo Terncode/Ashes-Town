@@ -1,5 +1,5 @@
 import { tileHeight, tileWidth } from '../common/constants';
-import { Placable } from '../common/entities';
+import { Placable } from '../common/entities/entitiesCategories';
 import { EntitiesEditorInfo, Entity, Point, RoleState, ServerFlags } from '../common/interfaces/interfaces';
 import { point, removeItem } from '../common/utils';
 import { hasFeatureFlag } from './clientUtils';

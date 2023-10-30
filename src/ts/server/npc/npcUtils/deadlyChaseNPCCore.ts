@@ -2,7 +2,7 @@ import { isEntityColliding } from '../../../common/collision';
 import { HOUR, MAX_HEALTH, MAX_HITS, MINUTE, PATH_FINDER_NODES_STEP, PONY_SPEED_SPRINT, PONY_SPEED_TROT, PONY_SPEED_WALK, PONY_TYPE, REGION_SIZE, SECOND, SERVER_FPS } from '../../../common/constants';
 import { encodeExpression } from '../../../common/encoders/expressionEncoder';
 import * as entities from '../../../common/entities';
-import { getHitboxBoundsWorldCords, isFacingRight } from '../../../common/entityUtils';
+import { getHitboxBoundsWorldCords, isFacingRight } from '../../../common/entities/entityUtils';
 import { Action, CreateEntityMethod, CreateInventoryItem, EntityFlags, EntityState, Expression, InventoryItem, Point, PonyOptions, Rect, WeaponDescription, WeaponDescriptionBase, WeaponHitbox } from '../../../common/interfaces/interfaces';
 import { getCollisionScore, getRegionGlobal, isCollidingPathFinder } from '../../../common/region';
 import { /*attachDebugMethod,*/ clamp, distance, distanceXY, last, point,  pointInOrEdgeRect, random, randomPoint, sample, setFlag, shuffle, times } from '../../../common/utils';

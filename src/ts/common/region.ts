@@ -2,7 +2,7 @@ import { TileType, Region, IMap, EntityFlags, PathColliderNode, Entity, EntitySt
 import { clamp, hasFlag } from './utils';
 import { tileWidth, tileHeight, REGION_SIZE, REGION_WIDTH, REGION_HEIGHT, PATH_FINDER_NODES, PATH_FINDER_NODES_STEP, } from './constants';
 import { rectToWorld, toScreenX, toScreenY } from './positionUtils';
-import { ponyColliders, ponyCollidersBounds } from './mixins';
+import { ponyColliders, ponyCollidersBounds } from './entities/mixins';
 import { decompressTiles } from './compress';
 import { getAnyBounds } from './bounds';
 import { rect } from './rect';

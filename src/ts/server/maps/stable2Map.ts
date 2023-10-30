@@ -15,7 +15,7 @@ import { vendingMachineTradeItems } from '../tradeItems';
 import { createNPCMuffinTime } from '../npc/NPCMuffinTime';
 import { createNPCOvermare } from '../npc/NPCOverMare';
 import { createNPCMehanika } from '../npc/NPCMehanika';
-import { setFacingRight } from '../../common/entityUtils';
+import { setFacingRight } from '../../common/entities/entityUtils';
 import { placeRandom } from '../mapBuildings';
 import { Season, MapType, Holiday } from '../../common/interfaces/commonInterfaces';
 

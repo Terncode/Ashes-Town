@@ -15,7 +15,7 @@ import {
 import { ServerEntity, IClient, ServerMap, KillableServerEntity, MapUsage } from '../serverInterfaces';
 import { logger } from '../logger';
 import { getEntityTypeName, /* GhostAnimation,*/ DogDarkAnimation, CatAnimation,
-	ParticleRadiationAnimation, ravenAnimation } from '../../common/entities';
+	ParticleRadiationAnimation, RavenAnimation } from '../../common/entities';
 import { holdItem,  teleportTo } from '../playerUtils';
 import {  point, random } from '../../common/utils';
 import { sayToAll } from '../chat';
@@ -45,7 +45,7 @@ import { GiantAI, GiantProperties } from '../npc/npcUtils/giantAI';
 import { ChaserBehavior } from '../npc/npcUtils/deadlyChaseNPCCore';
 import * as inv from '../../common/inventory';
 import { createRewardWithGifts } from '../npc/npcUtils/giftReward';
-import { setFacingRight } from '../../common/entityUtils';
+import { setFacingRight } from '../../common/entities/entityUtils';
 import { overrideFinderNode } from '../../common/region';
 import { Season, Holiday, MapType } from '../../common/interfaces/commonInterfaces';
 
@@ -102,13 +102,13 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 			if (headDelay < 0) {
 				if (ravenTurning) {
-					setEntityAnimation(entity, ravenLeft ? ravenAnimation.ravenleft : ravenAnimation.ravenRight);
+					setEntityAnimation(entity, ravenLeft ? RavenAnimation.ravenleft : RavenAnimation.ravenRight);
 					ravenLeft = !ravenLeft;
 					ravenTurning = false;
 					headDelay = random(MIN_TIME, MAX_TIME);
 				} else {
 					ravenTurning = true;
-					setEntityAnimation(entity, ravenLeft ? ravenAnimation.ravenTurnLeft : ravenAnimation.ravenTurnRight );
+					setEntityAnimation(entity, ravenLeft ? RavenAnimation.ravenTurnLeft : RavenAnimation.ravenTurnRight );
 					headDelay = 0.5;
 				}
 			}
@@ -131,13 +131,13 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 			if (headDelay < 0) {
 				if (ravenTurning) {
-					setEntityAnimation(entity, ravenLeft ? ravenAnimation.ravenleft : ravenAnimation.ravenRight);
+					setEntityAnimation(entity, ravenLeft ? RavenAnimation.ravenleft : RavenAnimation.ravenRight);
 					ravenLeft = !ravenLeft;
 					ravenTurning = false;
 					headDelay = random(MIN_TIME, MAX_TIME);
 				} else {
 					ravenTurning = true;
-					setEntityAnimation(entity, ravenLeft ? ravenAnimation.ravenTurnLeft : ravenAnimation.ravenTurnRight );
+					setEntityAnimation(entity, ravenLeft ? RavenAnimation.ravenTurnLeft : RavenAnimation.ravenTurnRight );
 					headDelay = 0.5;
 				}
 			}

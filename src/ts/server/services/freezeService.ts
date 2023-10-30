@@ -12,7 +12,7 @@ import { distance, pushUniq, removeItem } from '../../common/utils';
 import { getModInfo } from '../accountUtils';
 import { HidingService } from './hiding';
 import { HideRequest } from '../db';
-import { isFacingRight } from '../../common/entityUtils';
+import { isFacingRight } from '../../common/entities/entityUtils';
 import { hasRole } from '../../common/accountUtils';
 
 interface FrozeState {

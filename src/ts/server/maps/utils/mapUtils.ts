@@ -15,14 +15,14 @@ import { decreasesDrunk, holdItem, killPlayer, teleportTo } from '../../playerUt
 import { noop } from 'lodash';
 import { findEntities, } from '../../serverMap';
 import { randomPosition } from '../../controllers/collectableController';
-import { bloatSpriteAnimation, RadroachAnimation, DogBrightAnimation, StableKittyAnimation, StableKittyXmasAnimation } from '../../../common/entities';
+import { BloatSpriteAnimation, RadroachAnimation, DogBrightAnimation, StableKittyAnimation, StableKittyXmasAnimation } from '../../../common/entities';
 import { UpdateController } from '../../controllers';
 import { createTrade, openClientTrade } from '../../trade';
 import * as inv from '../../../common/inventory';
 import { DefinedLocalization } from '../../../common/localization';
 import { TradeDescription } from '../../tradeItems';
 import { lDeathDoor, lDeathLandMine } from '../../localization/langMisc';
-import { isFacingRight, isInTheAir } from '../../../common/entityUtils';
+import { isFacingRight, isInTheAir } from '../../../common/entities/entityUtils';
 import { isEntityColliding } from '../../../common/collision';
 import { createNpcHealthHandler } from '../../npc/npcUtils/npcUtils';
 import { isEntityInBounds } from '../../../common/bounds';
@@ -348,7 +348,7 @@ export function createBloatSprite(waypoints: Point[]) {
 
 				if (rand < 1) {
 					waypoint = (waypoint + 1) % waypoints.length;
-					setEntityAnimation(entity, bloatSpriteAnimation.Flying);
+					setEntityAnimation(entity, BloatSpriteAnimation.Flying);
 					sleepUntil = now + random(0.2, 2, true);
 				}
 			} else {
@@ -357,7 +357,7 @@ export function createBloatSprite(waypoints: Point[]) {
 
 				if (entity.vx !== vx || entity.vy !== vy) {
 					updateEntityVelocity(entity, vx, vy, now);
-					setEntityAnimation(entity, bloatSpriteAnimation.Flying, vx === 0 ? undefined : vx > 0);
+					setEntityAnimation(entity, BloatSpriteAnimation.Flying, vx === 0 ? undefined : vx > 0);
 				}
 			}
 		};

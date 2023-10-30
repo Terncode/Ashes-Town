@@ -10,7 +10,7 @@ import {
 	generateRegionWalkableMap, invalidateRegionsWalkable, getRegionGlobal, getRegion, setColliderDirty, doRelativeToRegion, setTilesDirty
 } from '../common/region';
 import { splash, splashSewer, splashSwamp, splashRadioactive, item } from '../common/entities';
-import { releaseEntity, isMoving, isDrawable, isPonyFlying, isPony } from '../common/entityUtils';
+import { releaseEntity, isMoving, isDrawable, isPonyFlying, isPony } from '../common/entities/entityUtils';
 import { updatePonyEntity, invalidatePalettesForPony, ensurePonyInfoDecoded, isPonyOnTheGround } from './pony';
 import { getTileHeight, updateTileIndices, waterHeight, isSewerTile, isSwampTile, getTile, isInWaterAt, getTileIndexFromMap } from '../common/tileUtils';
 import { toScreenX, toScreenY, toScreenYWithZ, toWorldZ, toWorldY } from '../common/positionUtils';

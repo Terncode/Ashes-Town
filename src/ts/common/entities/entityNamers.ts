@@ -1,5 +1,5 @@
-import * as entities from './entities';
-import { DefinedLocalization, LocalizedText } from './localization';
+import * as entities from '../entities';
+import { DefinedLocalization, LocalizedText } from '../localization';
 
 const localizedNames = new Map<number, number>(); /* type, localized thing */
 

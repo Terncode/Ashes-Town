@@ -5,7 +5,7 @@ import { normalize, containsPoint, boundsIntersect, clamp, pointInXYWH, hasFlag,
 import { ServerEntity, ServerEntityWithClient, ServerMap, EntityUpdateBase, IClient, KillableServerEntity } from './serverInterfaces';
 import {
 	isCritter, isDecal, entityInRange, SIT_ON_BOUNDS_WIDTH, SIT_ON_BOUNDS_HEIGHT, SIT_ON_BOUNDS_OFFSET
-} from '../common/entityUtils';
+} from '../common/entities/entityUtils';
 import { pushUpdateEntityToRegion } from './serverRegion';
 import { filterName } from '../common/swears';
 import { shouldBeFacingRight } from '../common/movementUtils';

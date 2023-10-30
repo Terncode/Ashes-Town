@@ -11,7 +11,7 @@ import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { lUnauthorizedApp } from '../localization/langMisc';
 import { isMod } from '../../common/accountUtils';
-import { cipherPonyObjects } from '../../common/entityUtils';
+import { cipherPonyObjects } from '../../common/entities/entityUtils';
 import { getMapCacheInfos, getMapInfos } from '../serverMap';
 import { IAccount } from '../../common/interfaces/dbInterfaces';
 import { ServerConfig, Settings } from '../../common/interfaces/settingsInterfaces';

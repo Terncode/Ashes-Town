@@ -12,13 +12,13 @@ import { createSignWithText, createHoverVoid } from '../controllerUtils';
 import { randomPosition } from '../controllers';
 import { teleportTo } from '../playerUtils';
 import { setEntityAnimation } from '../entityUtils';
-import { sewerBubbleAnim } from '../../common/entities';
+import { SewerBubbleAnim } from '../../common/entities';
 import { SECOND, MINUTE } from '../../common/constants';
 import { hasFlag, point, random } from '../../common/utils';
 import { spawnGhoul } from '../serverUtils';
 import { placeInColumn } from '../mapBuildings';
 import { DeadlyChaseNPCAutoSpawnable } from '../npc/npcUtils/deadlyChaseNPCAutoSpawnable';
-import { setFacingRight } from '../../common/entityUtils';
+import { setFacingRight } from '../../common/entities/entityUtils';
 import { Season, Holiday, MapType } from '../../common/interfaces/commonInterfaces';
 
 //const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'sewersExpanded.json'), 'utf8'));
@@ -1186,7 +1186,7 @@ export function createSewersMap(world: World): ServerMap {
 			delay -= delta;
 
 			if (delay < 0) {
-				setEntityAnimation(entity, sewerBubbleAnim.sewerBubbleFr);
+				setEntityAnimation(entity, SewerBubbleAnim.sewerBubbleFr);
 				delay = random(41, 141, true);
 			}
 		};

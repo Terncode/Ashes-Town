@@ -57,7 +57,7 @@ import { ChaserBehavior } from '../npc/npcUtils/deadlyChaseNPCCore';
 import { createRewardWithGifts } from '../npc/npcUtils/giftReward';
 import { createPickableInteraction, devMeleeWeapons } from '../pickableIntractable';
 import { lMechanicTraderMessage } from '../localization/langMaps';
-import { setFacingRight, setPonyState } from '../../common/entityUtils';
+import { setFacingRight, setPonyState } from '../../common/entities/entityUtils';
 import { invWhiskey, invVodka, invMRE, invBanana, invApple, invPear, invMango, invMuffin, invLime, invCarrot, invLemon, invPizzaSpoiled, invMedicineCarex } from '../../common/inventory';
 import { createNPCNeutral } from '../npc/NPCNeutral';
 import { PathFinder } from '../npc/npcUtils/pathFinder';

@@ -1,5 +1,5 @@
 import { PONY_TYPE, tileHeight, tileWidth } from './constants';
-import { isHidden } from './entityUtils';
+import { isHidden } from './entities/entityUtils';
 import { Entity, Point, EntityFlags, EntityState, Rect, WorldMap, CreateEntityMethod } from './interfaces/interfaces';
 import { rectToScreen } from './positionUtils';
 import { contains, hasFlag, boundsIntersect } from './utils';

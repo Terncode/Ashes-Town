@@ -38,7 +38,7 @@ import { Account } from './db';
 import { defaultHouseSave, emptyHouseSave, removeToolbox, restoreToolbox } from './maps/houseMap';
 // import { removeCampfire } from './mapUtils';
 import { WeatherController } from './controllers/weatherController';
-import { isDrunk } from '../common/entityUtils';
+import { isDrunk } from '../common/entities/entityUtils';
 import { updateEntityOptions } from './entityUtils';
 import { inventoryStoreHoldableItem } from './inventoryServerUtils';
 import { inventoryItems, sortInventory } from '../common/inventory';

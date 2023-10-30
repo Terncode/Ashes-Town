@@ -1,6 +1,6 @@
 import { MessageType } from '../common/interfaces/interfaces';
 import { IClient } from '../server/serverInterfaces';
-import { getSaysTime, getSaysTimeNumber } from '../common/entityUtils';
+import { getSaysTime, getSaysTimeNumber } from '../common/entities/entityUtils';
 import { random, sample } from 'lodash';
 import { sayToAll, sayToAllInLocale } from './chat';
 import { ServerEntity } from './serverInterfaces';

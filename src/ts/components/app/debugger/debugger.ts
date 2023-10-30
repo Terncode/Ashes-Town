@@ -6,9 +6,9 @@ import { boundsIntersect, clamp, hasFlag, point, setFlag } from '../../../common
 import { Model } from '../../services/model';
 import { StorageService } from '../../services/storageService';
 import { DebugFlags } from '../../../common/interfaces/interfaces';
-import { toggleWalls } from '../../../common/mixins';
+import { toggleWalls } from '../../../common/entities/mixins';
 import { updateRangeIndicator } from '../../../client/clientUtils';
-import { getInteractBounds } from '../../../common/entityUtils';
+import { getInteractBounds } from '../../../common/entities/entityUtils';
 import { getEntityTypeName } from '../../../common/entities';
 import { setHeadAnimation } from '../../../client/pony';
 import { nom } from '../../../common/ponyAnimations';

@@ -10,7 +10,7 @@ import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import { createHoverVoid, createSignWithText } from '../controllerUtils';
 import { WallController } from '../controllers';
-import { setFacingRight } from '../../common/entityUtils';
+import { setFacingRight } from '../../common/entities/entityUtils';
 import { MapType } from '../../common/interfaces/commonInterfaces';
 //import { give } from '../controllerUtils';
 //import { give, createSign } from '../controllerUtils';

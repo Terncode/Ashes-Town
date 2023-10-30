@@ -1,7 +1,7 @@
 import { isEntityColliding } from '../common/collision';
 import { SECOND } from '../common/constants';
 import { createAnEntity } from '../common/entities';
-import { isFacingRight } from '../common/entityUtils';
+import { isFacingRight } from '../common/entities/entityUtils';
 import { Entity, Point, Pony, WorldMap } from '../common/interfaces/interfaces';
 import { toWorldX } from '../common/positionUtils';
 import { point, random, removeItem, sample } from '../common/utils';

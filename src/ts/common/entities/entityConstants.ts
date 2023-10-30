@@ -1,4 +1,4 @@
-import * as entities from './entities';
+import * as entities from '../entities';
 
 // Entities where fire entity is allowed to place or ignored durning placement
 export const fireEntitiesIgnore = new Set<number>();

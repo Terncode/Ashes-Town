@@ -18,7 +18,7 @@ import { sayToAll } from '../chat';
 import { createCoolDownGive, createHoverVoid } from '../controllerUtils';
 import { SECOND } from '../../common/constants';
 import { empty } from '../../common/utils';
-import { setFacingRight } from '../../common/entityUtils';
+import { setFacingRight } from '../../common/entities/entityUtils';
 import { hasFlag } from '../../common/utils';
 import { Holiday, MapType, Season } from '../../common/interfaces/commonInterfaces';
 //import { setEntityAnimation, stopMoving } from '../entityUtils';

@@ -7,7 +7,7 @@ import { resizeCanvasWithRatio, getPixelRatio, resizeCanvas, disableImageSmoothi
 import { GRASS_COLOR, GREEN, RED } from '../../../common/colors';
 //import { OFFLINE_PONY } from '../../../common/constants';
 import { createAnEntity, getEntityTypeName } from '../../../common/entities';
-import { getHitboxBounds } from '../../../common/entityUtils';
+import { getHitboxBounds } from '../../../common/entities/entityUtils';
 import { defaultWorldState, DrawPonyOptions, Point, PonyState, WeaponDescriptionMelee } from '../../../common/interfaces/interfaces';
 import { defaultPonyState, defaultDrawPonyOptions } from '../../../common/ponyHelpers';
 import { holdWeapons } from '../../../common/weapons';

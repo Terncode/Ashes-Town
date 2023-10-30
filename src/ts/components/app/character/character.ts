@@ -36,7 +36,7 @@ import { BsModalService } from 'ngx-bootstrap/modal';
 import { customAlert } from '../../../client/popups/alert';
 import { Router } from '@angular/router';
 import { saveAs, saveCanvas } from '../../../client/saveAs';
-import { canPonyFly } from '../../../common/entityUtils';
+import { canPonyFly } from '../../../common/entities/entityUtils';
 import { loadAndInitSpriteSheets } from '../../../client/loadSprites';
 import { addLabels, addTitles, createEyeSprite } from '../../../common/spriteUtils';
 const frontHoofTitles = ['', 'Fetlocks', 'Paws', 'Claws', ''];

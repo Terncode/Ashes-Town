@@ -63,7 +63,7 @@ import { WallController } from './controllers/wallController';
 import { InventoriesHandler } from './inventoriesHandler';
 import { correctedClientInventory } from './inventoryServerUtils';
 import { lDeathDrowned, lDeathRadioActive, lShrunkInventory } from './localization/langMisc';
-import { isFlying } from '../common/entityUtils';
+import { isFlying } from '../common/entities/entityUtils';
 import { random } from '../lodash';
 import { getWalkableState } from '../common/walkable';
 import { AIcontroller } from './controllers/aiController';

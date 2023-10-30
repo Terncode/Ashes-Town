@@ -13,7 +13,7 @@ import { createRegion } from '../../../common/region';
 import { deserializeTilesFromString } from '../../../common/compress';
 import { createTileSets, getTile } from '../../../common/tileUtils';
 import { createCamera } from '../../../common/camera';
-import { isCritter } from '../../../common/entityUtils';
+import { isCritter } from '../../../common/entities/entityUtils';
 import {
 	createAnEntity, cloud, pony, apple, apple2, orange, orange2, candy, gift1, gift2, appleGreen, appleGreen2, sewersVoidDev, stableDoor
 } from '../../../common/entities';

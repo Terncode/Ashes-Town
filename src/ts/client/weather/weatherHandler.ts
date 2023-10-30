@@ -9,7 +9,7 @@ import { LightData } from '../../common/timeUtils';
 import { Snow } from './snow';
 import { Wind } from '../../client/weather/wind';
 import * as entities from '../../common/entities';
-import { blizzardEntities, snowEntities } from '../../common/entityConstants';
+import { blizzardEntities, snowEntities } from '../../common/entities/entityConstants';
 import { Weather, MapType } from '../../common/interfaces/commonInterfaces';
 
 export class WeatherHandler {

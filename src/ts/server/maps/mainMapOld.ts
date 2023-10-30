@@ -16,7 +16,7 @@ import {
 import { ServerEntity, IClient, ServerMap, KillableServerEntity, MapUsage } from '../serverInterfaces';
 import { logger } from '../logger';
 import { getEntityTypeName, /* GhostAnimation,*/ DogDarkAnimation, CatAnimation,
-	ParticleRadiationAnimation, ravenAnimation } from '../../common/entities';
+	ParticleRadiationAnimation, RavenAnimation } from '../../common/entities';
 import { holdItem,  teleportTo } from '../playerUtils';
 import {  point, random, sample } from '../../common/utils';
 import { sayToAll } from '../chat';
@@ -95,13 +95,13 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 			if (headDelay < 0) {
 				if (ravenTurning) {
-					setEntityAnimation(entity, ravenLeft ? ravenAnimation.ravenleft : ravenAnimation.ravenRight);
+					setEntityAnimation(entity, ravenLeft ? RavenAnimation.ravenleft : RavenAnimation.ravenRight);
 					ravenLeft = !ravenLeft;
 					ravenTurning = false;
 					headDelay = random(MIN_TIME, MAX_TIME);
 				} else {
 					ravenTurning = true;
-					setEntityAnimation(entity, ravenLeft ? ravenAnimation.ravenTurnLeft : ravenAnimation.ravenTurnRight );
+					setEntityAnimation(entity, ravenLeft ? RavenAnimation.ravenTurnLeft : RavenAnimation.ravenTurnRight );
 					headDelay = 0.5;
 				}
 			}
@@ -124,13 +124,13 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 			if (headDelay < 0) {
 				if (ravenTurning) {
-					setEntityAnimation(entity, ravenLeft ? ravenAnimation.ravenleft : ravenAnimation.ravenRight);
+					setEntityAnimation(entity, ravenLeft ? RavenAnimation.ravenleft : RavenAnimation.ravenRight);
 					ravenLeft = !ravenLeft;
 					ravenTurning = false;
 					headDelay = random(MIN_TIME, MAX_TIME);
 				} else {
 					ravenTurning = true;
-					setEntityAnimation(entity, ravenLeft ? ravenAnimation.ravenTurnLeft : ravenAnimation.ravenTurnRight );
+					setEntityAnimation(entity, ravenLeft ? RavenAnimation.ravenTurnLeft : RavenAnimation.ravenTurnRight );
 					headDelay = 0.5;
 				}
 			}

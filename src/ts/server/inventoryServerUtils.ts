@@ -8,7 +8,7 @@ import { World } from './world';
 import { holdItem, unholdItem } from './playerUtils';
 import { distance, hasFlag, point } from '../common/utils';
 import { item } from '../common/entities';
-import { isFacingRight } from '../common/entityUtils';
+import { isFacingRight } from '../common/entities/entityUtils';
 import { isEntityColliding } from '../common/collision';
 import { lYourMouthNotEmpty } from './localization/langMisc';
 import { getRegionGlobal } from '../common/region';

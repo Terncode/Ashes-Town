@@ -1,7 +1,7 @@
 import { removeEntity, forEachRegion, removeEntityDirectly, addEntity, getRegionBoundsCords } from '../worldMap';
 import { caveEPlanks1, caveEPlanks2, tent1top1, tent1top2, tent1top3, tent1topcut1a, tent1topcut2a, tent1topcut3a, tent1topcut1, tent1topcut2,
-	tent1topcut3, pierPier, tent3top, tent2bottom, campfireOn, tower4overlay, raindrop, cliffWall1, cliffWall2, cliffWall3, cliffWallDiag1,
-	cliffWallDiag2, rain, bridgeperila, manhole, farmhouseKryltso, cargoVRedFloor, cargoVBlueFloor, cargoVYellowFloor, cargoVGreenFloor } from '../../common/entities';
+	tent1topcut3, pierPier, tent3top, tent2bottom, campfireOn, tower4overlay, cliffWall1, cliffWall2, cliffWall3, cliffWallDiag1,
+	cliffWallDiag2, bridgeperila, manhole, farmhouseKryltso } from '../../common/entities';
 import { random, clamp, sampleSize } from '../../lodash';
 import { PonyTownGame } from '../game';
 import { Entity, Region, GraphicsQuality, WorldMap, WeatherHandler, WeatherDetails, PaletteSpriteBatch, Camera } from '../../common/interfaces/interfaces';
@@ -15,6 +15,8 @@ import { getRegionsAroundRegion } from '../../common/region';
 import { getAnyBounds } from '../../common/bounds';
 import { Weather } from '../../common/interfaces/commonInterfaces';
 import { setPaletteManager } from '../../common/paletteManager';
+import { cargoVRedFloor, cargoVBlueFloor, cargoVYellowFloor, cargoVGreenFloor } from '../../common/entities/definitions/cargo';
+import { rain, raindrop } from '../../common/entities/definitions/weather';
 
 type Raindrop = {
 	entity: Entity;

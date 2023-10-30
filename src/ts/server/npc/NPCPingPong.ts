@@ -1,5 +1,5 @@
 import { encodeIntractableInterface, INTERACTION_CLOSE } from '../../common/encoders/interactableEncoder';
-import { setPonyState } from '../../common/entityUtils';
+import { setPonyState } from '../../common/entities/entityUtils';
 import { EntityState, MessageType, Trade, TradeData, TradeIntractableInterface, TradeType } from '../../common/interfaces/interfaces';
 import { DefinedLocalization } from '../../common/localization';
 import { distance } from '../../common/utils';

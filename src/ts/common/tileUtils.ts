@@ -12,7 +12,7 @@ import { releasePalette } from '../graphics/paletteManager';
 import { drawPixelText } from '../graphics/graphicsUtils';
 import { toScreenX, toScreenY, toWorldZ } from './positionUtils';
 import { getWalkableState } from './walkable';
-import { isFlying } from './entityUtils';
+import { isFlying } from './entities/entityUtils';
 import { Season, MapType } from './interfaces/commonInterfaces';
 
 const TILE_COUNTS = [[0, 4], [2, 3], [4, 3], [6, 3], [8, 3], [13, 3], [14, 3], [47, 4]];

@@ -6,7 +6,7 @@ import { IntractableInterfaceType, ItemPickableData } from '../../../common/inte
 import * as lang from '../../../client/localization/langTradeModal';
 import { definedLocalization } from '../../../client/gameUtils';
 import { attachDebugMethod } from '../../../common/utils';
-import { getLocalizedEntityName } from '../../../common/entityNamers';
+import { getLocalizedEntityName } from '../../../common/entities/entityNamers';
 
 @Component({
 	selector: 'pickable-modal',

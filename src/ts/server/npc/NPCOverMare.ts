@@ -1,4 +1,4 @@
-import { setPonyState } from '../../common/entityUtils';
+import { setPonyState } from '../../common/entities/entityUtils';
 import { Holiday } from '../../common/interfaces/commonInterfaces';
 import { EntityState, MessageType, UpdateFlags } from '../../common/interfaces/interfaces';
 import { DefinedLocalization } from '../../common/localization';

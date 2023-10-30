@@ -4,13 +4,13 @@ import { PonyTownGame } from './game';
 import {
 	setPonyState, canBoop, isPonyLying, isPonyFlying, isPonyStanding, isPonySitting, getInteractBounds,
 	isFacingRight, closestEntity, entityInRange, isPonyDrunkStanding, isPonyDrunkSitting, isPonyDrunk, isPony, canExtendWingsOnGround, getHitboxBounds, closestEntities
-} from '../common/entityUtils';
+} from '../common/entities/entityUtils';
 import { EntityState, Action, Pony, ChatType, EntityFlags, Point, Rect, MapFlags, Entity } from '../common/interfaces/interfaces';
 import { FLY_DELAY, MAX_HITS, } from '../common/constants';
 import { randomString } from '../common/stringUtils';
 import { centerPoint } from '../common/rect';
 import { pointToWorld, roundPositionX, roundPositionY, toWorldX, toWorldY } from '../common/positionUtils';
-import { massiveLights } from '../common/entityConstants';
+import { massiveLights } from '../common/entities/entityConstants';
 import { pickAnyEntities, pickEntitiesByRect } from '../common/bounds';
 import { holdWeapons } from '../common/weapons';
 

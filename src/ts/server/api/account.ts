@@ -37,7 +37,7 @@ const exclude = [
 ];
 
 export const allEntities = Object.keys(entities)
-	.filter(key => typeof (entities as any)[key] === 'function')
+	.filter(key => typeof (entities as any)[key] === 'function' && (entities as any)[key].type)
 	.filter(key => !includes(exclude, key))
 	.filter(key => !key || (entities as any)[key].type !== entities.item.type);
 

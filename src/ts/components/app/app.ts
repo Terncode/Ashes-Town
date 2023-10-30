@@ -20,7 +20,7 @@ import { isSelected } from '../../client/gameUtils';
 import { SettingsService } from '../services/settingsService';
 import * as lang from '../../client/localization/langApp';
 import { definedLocalization } from '../../client/gameUtils';
-import { isPony } from '../../common/entityUtils';
+import { isPony } from '../../common/entities/entityUtils';
 
 export function tooltipConfig() {
 	return Object.assign(new TooltipConfig(), { container: 'body' });

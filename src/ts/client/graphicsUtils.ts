@@ -15,7 +15,7 @@ import { worldToScreen } from '../common/camera';
 import { multiplyColor, colorToCSS, makeTransparent, generateLinerGradient } from '../common/color';
 import { getTag, getTagPalette } from '../common/tags';
 import { rect } from '../common/rect';
-import { sortEntities, isHidden, isFriend, isNpc, isHiddenByThem, isPony, getPonyChatHeight } from '../common/entityUtils';
+import { sortEntities, isHidden, isFriend, isNpc, isHiddenByThem, isPony, getPonyChatHeight } from '../common/entities/entityUtils';
 import { mockPaletteManager } from '../common/paletteManager';
 
 const baloonTaper = [

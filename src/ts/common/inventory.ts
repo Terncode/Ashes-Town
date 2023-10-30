@@ -1,8 +1,8 @@
 import { InvAction, InventoryItem, CreateEntityMethod, CreateInventoryItem,
 	InventoryItemFlags, InvItemDes, DrawableInstructions, InventoryObject } from './interfaces/interfaces';
 import * as sprites from '../generated/sprites';
-import * as entities from '../common/entities';
-import { getEntityTypeName } from '../common/entities';
+import * as entities from './entities';
+import { getEntityTypeName } from './entities';
 import { INVENTORY_ROW_SIZE, INV_DEFAULT_STACK, SUPPORTED_INV_ROWS } from './constants';
 import { LocalizedText, DefinedLocalization } from './localization';
 import { getSupData, repeat } from './utils';

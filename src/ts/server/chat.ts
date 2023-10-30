@@ -16,7 +16,7 @@ import { isFriend } from './services/friends';
 import { distance, invalidEnumReturn } from '../common/utils';
 import { isWorldPointWithPaddingVisible } from '../common/camera';
 import { tileWidth } from '../common/constants';
-import { isDrunk } from '../common/entityUtils';
+import { isDrunk } from '../common/entities/entityUtils';
 import { isPrivateMap } from './serverMap';
 import { DefinedLocalization } from '../common/localization';
 import { cleanMessage } from '../common/stringUtils';

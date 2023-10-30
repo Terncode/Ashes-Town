@@ -30,10 +30,10 @@ import { expression, parseExpression } from '../common/expressionUtils';
 import {
 	canBoopOrKiss, isPonySitting, isPonyStanding, getBoopRect, canStand, isPonyFlying, setPonyState, canSit,
 	canLie, getKissRect, getSneezeRect, isPonyDrunkStanding, isPonyDrunkSitting, isDrunk, canLand, getHitboxBoundsWorldCords,
-} from '../common/entityUtils';
+} from '../common/entities/entityUtils';
 import { withBorder } from '../common/rect';
 import { isOnlineFriend } from './services/friends';
-import { grapePurple, grapeGreen, tools /*, melee, misc, explosives, edibles*/ } from '../common/entities';
+import { grapePurple, grapeGreen } from '../common/entities';
 import { saySystem, sayTo } from './chat';
 import { clamp, random } from '../lodash';
 import { WallController } from './controllers/wallController';
@@ -54,6 +54,7 @@ import { createBinaryWriter, resetWriter } from '../common/binary/binaryWriter';
 import { SupporterDict } from '../common/interfaces/commonInterfaces';
 import { ICharacter, IAccount, IOriginInfo } from '../common/interfaces/dbInterfaces';
 import { ServerConfig, GameServerSettings } from '../common/interfaces/settingsInterfaces';
+import { candies1Types, candies2Types, bookHeldTypes, tools } from '../common/entities/entitiesCategories';
 
 export function isMutedOrShadowed(client: IClient) {
 	return client.shadowed || isMuted(client.account);
@@ -529,9 +530,9 @@ function filterTradeItems(type: number, name: string ) {
 //const fruitTypes = entities.fruits.map(f => f.type).filter(e => filterTradeItems(e, 'fruitTypes'));
 //const vendingTypes = entities.vendingItems.map(f => f.type).filter(e => filterTradeItems(e, 'vendingTypes'));
 //const ediblesTypes = entities.edibles.map(f => f.type).filter(e => filterTradeItems(e, 'ediblesTypes'));
-const candies1TypesFiltered = entities.candies1Types.filter(e => filterTradeItems(e, 'candy types'));
-const candies2TypesFiltered = entities.candies2Types.filter(e => filterTradeItems(e, 'candy 2 types'));
-const bookHeldTypesFiltered = entities.bookHeldTypes.filter(e => filterTradeItems(e, 'book types'));
+const candies1TypesFiltered = candies1Types.filter(e => filterTradeItems(e, 'candy types'));
+const candies2TypesFiltered = candies2Types.filter(e => filterTradeItems(e, 'candy 2 types'));
+const bookHeldTypesFiltered = bookHeldTypes.filter(e => filterTradeItems(e, 'book types'));
 
 function createFreeItemGive() {
 	const users = new SelfCleaningSet<string>(FREE_ITEMS_COOLDOWN);

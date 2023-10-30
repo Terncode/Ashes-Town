@@ -2,7 +2,7 @@ import * as moment from 'moment';
 import * as chalk from 'chalk';
 import { IClient } from './serverInterfaces';
 import { decodeMovement, dirToVector, flagsToSpeed, isMovingRight } from '../common/movementUtils';
-import { setPonyState, isSittingState, isLyingState, isDrunk, isDrunkSittingState } from '../common/entityUtils';
+import { setPonyState, isSittingState, isLyingState, isDrunk, isDrunkSittingState } from '../common/entities/entityUtils';
 import { setupCamera } from '../common/camera';
 import { logger } from './logger';
 import { hasFlag, setFlag } from '../common/utils';

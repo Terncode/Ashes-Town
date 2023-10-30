@@ -23,7 +23,7 @@ import {
 	canPonyFly as canPonyFly2,
 	releasePalettePonyInfo,
 	addOrRemoveFromEntityList
-} from '../common/entityUtils';
+} from '../common/entities/entityUtils';
 import {
 	getAnimation, getAnimationFrame, setAnimatorState, updateAnimator, createAnimator, AnimatorState,
 	resetAnimatorState
@@ -40,7 +40,7 @@ import {
 } from './spriteAnimations';
 import { rect } from '../common/rect';
 import { hasDrawLight, hasLightSprite } from './draw';
-import { ponyColliders, ponyCollidersBounds } from '../common/mixins';
+import { ponyColliders, ponyCollidersBounds } from '../common/entities/mixins';
 import { PonyTownGame } from './game';
 import { playEffect } from './handlers';
 import * as sprites from '../generated/sprites';

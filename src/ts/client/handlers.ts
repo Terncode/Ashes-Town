@@ -9,7 +9,7 @@ import { bitmask, setFlag, findById, distance, hasFlag, distanceXY, invalidEnum,
 import { isChatVisible } from '../common/camera';
 import { createRegion, getRegionGlobal, getRegionUnsafe, invalidateRegionsCollider, worldToRegionX, worldToRegionY } from '../common/region';
 import { createAnEntity, item, poof, poof2 } from '../common/entities';
-import { getPonyState, setPonyState, isPonyFlying, addChatBubble, isHidden, isPony, addOrRemoveFromEntityList } from '../common/entityUtils';
+import { getPonyState, setPonyState, isPonyFlying, addChatBubble, isHidden, isPony, addOrRemoveFromEntityList } from '../common/entities/entityUtils';
 import {
 	createPony, setPonyExpression, updatePonyInfo, updatePonyHold, doPonyAction, hasHeadAnimation,
 	setHeadAnimation,
@@ -23,7 +23,7 @@ import { setupPlayer, savePlayerPosition } from './sec';
 import { PONY_INFO_KEY, FLY_DELAY, isChatlogRangeUnlimited, SECOND, PONY_TYPE, LIGHT_VOLUME_SCALE } from '../common/constants';
 import { dismissSays } from '../graphics/graphicsUtils';
 import { decodeUpdate, readOneUpdate } from '../common/encoders/updateDecoder';
-import { updateEntityVelocity, getSaysTime } from '../common/entityUtils';
+import { updateEntityVelocity, getSaysTime } from '../common/entities/entityUtils';
 import { decodePonyInfo } from '../common/compressPony';
 import { yawn, laugh, sneeze, kiss, kissFly, kissFlyBug, excite, nod } from '../common/ponyAnimations';
 import {
@@ -36,7 +36,7 @@ import { canCollideWith } from '../common/collision';
 import { hasDrawLight, hasLightSprite } from './draw';
 import { hasWalkableFlag } from '../common/walkable';
 import { getInventoryItemById } from '../common/inventory';
-import { getBounds } from '../common/mixins';
+import { getBounds } from '../common/entities/mixins';
 import * as sprites from '../generated/sprites';
 import { BLACK, WHITE } from '../common/colors';
 import { toScreenX, toScreenYWithZ } from '../common/positionUtils';
