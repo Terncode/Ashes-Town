@@ -1,6 +1,7 @@
 import * as sprites from '../../../generated/sprites';
+import { CLOUD_SHADOW_COLOR } from '../../colors';
 import { EntityFlags } from '../../interfaces/interfaces';
-import { mixAnimation, mixDrawRain, mixFlags } from '../mixins';
+import { mixAnimation, mixDrawRain, mixDrawShadow, mixFlags } from '../mixins';
 import { registerMix, n, doodad } from '../register';
 
 
@@ -37,3 +38,12 @@ export const snowflake3 = doodad(n('snowflake3'), sprites.snow_snowflake3, 0, 20
 export const snowflakeGroup1 = doodad(n('snowflake-group1'), sprites.snow_snowflakeGroup1, 0, 200, 0, mixFlags(EntityFlags.StaticY));
 // export const snowflakeGroup2 = doodad(n('snowflake-group2'), sprites.snow_snowflakeGroup2, 0, 200, 0, mixFlags(EntityFlags.StaticY));
 // export const snowflakeGroup3 = doodad(n('snowflake-group3'), sprites.snow_snowflakeGroup3, 0, 200, 0, mixFlags(EntityFlags.StaticY));
+
+// clouds
+
+const cloudSprite = sprites.cloud.shadow;
+
+export const cloud = registerMix(n('cloud'),
+	mixDrawShadow(sprites.cloud, Math.floor(cloudSprite.w / 2), cloudSprite.h, CLOUD_SHADOW_COLOR),
+	mixFlags(EntityFlags.StaticY | EntityFlags.Decal | EntityFlags.Movable));
+
