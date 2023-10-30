@@ -52,8 +52,8 @@ export class ClientActionsTemplate implements SocketClient {
 	entityInfo(_id: number, _name: string, _crc: number, _nameBad: boolean) {	}
 	@Method({ binary: [Bin.U8Array] })
 	interactableInterface(_buffer: Uint8Array ) {	}
-	@Method({ binary: [Bin.Obj] })
-	entityList(_value: { name: string; x: number; y: number; }[]) {}
+	@Method({ binary: [Bin.Obj, Bin.Bool] })
+	entityList(_value: { name: string; x: number; y: number; }[], _screen: boolean) {}
 	@Method({ binary: [Bin.U8Array] })
 	syncInventory(_inventoryBuffer: Uint8Array) {}
 	@Method({binary: [BinEntityId, Bin.Str]})

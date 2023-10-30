@@ -329,10 +329,15 @@ export class ClientActions extends ClientActionsTemplate {
 		this.game.releaseKeys();
 	}
 	// @Method({ binary: [Bin.Obj] })
-	entityList(value: { name: string; x: number; y: number; }[]) {
+	entityList(value: { name: string; x: number; y: number; }[], screen: boolean) {
 		if (DEVELOPMENT || BETA) {
-			const entitiesText = true; // set this to false if you want old output
-			const list = value.map(({ name, x, y }) => `${entitiesText ? 'add(entities.' : ''}${name}(${x.toFixed(5)}, ${y.toFixed(3)})${entitiesText ? ');' : ''}`).join('\n');
+			let list = '';
+			if (screen) {
+				list = value.map(({ name, x, y }) => `addScreen(entities.${name}(${x}, ${y}));`).join('\n');
+			} else {
+				const entitiesText = true; // set this to false if you want old output
+				list = value.map(({ name, x, y }) => `${entitiesText ? 'add(entities.' : ''}${name}(${x.toFixed(3)}, ${y.toFixed(3)})${entitiesText ? ');' : ''}`).join('\n');
+			}
 			console.log(`ENTITIES:\n${list}`);
 		}
 	}

@@ -22,7 +22,22 @@
 				div(*ngIf="singleEntity")
 					.row.form-group.mb-2
 						label.col-4.col-form-label
+							| position-screen
+							button.btn((click)="copyCords(true)")
+								fa-icon([icon]="clipboardIcon")
+						label.col-1.col-form-label
+							| x
+						.col-3
+							input.form-control([(ngModel)]="entityScreenX" type="number" step="1")
+						label.col-1.col-form-label
+							| y
+						.col-3
+							input.form-control([(ngModel)]="entityScreenY" type="number" step="1")
+					.row.form-group.mb-2
+						label.col-4.col-form-label
 							| position
+							button.btn((click)="copyCords(false)")
+								fa-icon([icon]="clipboardIcon")
 						label.col-1.col-form-label
 							| x
 						.col-3
@@ -33,6 +48,7 @@
 							input.form-control([(ngModel)]="entityY" type="number")
 						.col-3 
 							button.btn.btn-xm([class.btn-secondary]="flipped" [class.btn-primary]="!flipped" (click)="flipped = !flipped") Flip
+					
 				//- light
 				div(*ngIf="isLightEntity")
 					.row.form-group.mb-2
@@ -119,8 +135,10 @@
 					| Clear local storage
 				a.dropdown-item((click)="editorClear()" title="Remove all placed entities")
 					| Clear all entities
-				a.dropdown-item((click)="listEntities()" title="List all placed entities in console")
-					| List entities
+				a.dropdown-item((click)="listEntities(false)" title="List all placed entities in console")
+					| List entities world
+				a.dropdown-item((click)="listEntities(true)" title="List all placed entities in console")
+					| List entities screen
 				div(*ngIf="dev")
 					h6.dropdown-header Show (debugger)
 					a.dropdown-item(*ngFor="let field of showFields" (click)="toggleShow(field); $event.stopPropagation()")

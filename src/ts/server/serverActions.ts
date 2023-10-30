@@ -48,6 +48,7 @@ import { ServerServices } from './services/clientServicers';
 import { ServerConfig } from '../common/interfaces/settingsInterfaces';
 import { AuditLogAction } from '../common/interfaces/adminInterfaces';
 import { mockPaletteManager } from '../common/paletteManager';
+import { toScreenX, toScreenY } from '../common/positionUtils';
 
 const modActionNames = ['None', 'Report', 'Mute', 'Shadow', 'Kick', 'Ban'];
 const playerActionNames = [
@@ -1037,10 +1038,11 @@ export class ServerActions implements IServerActions, SocketServer {
 					added.length = 0;
 					break;
 				case 'list':
+					const screen = action.screen;
 					const existingEntities = added
 						.filter(({ entities }) => entities.some(e => !!this.world.getEntityById(e.id)))
-						.map(({ name, entities: [{ x, y }] }) => ({ name, x, y }));
-					this.client.entityList(existingEntities);
+						.map(({ name, entities: [{ x, y }] }) => ({ name, x: screen ? toScreenX(x) : x, y: screen ? toScreenY(y) : y }));
+					this.client.entityList(existingEntities, screen);
 					break;
 				case 'remove':
 					for (const id of action.entities) {

@@ -1,6 +1,6 @@
 import { Component, ElementRef, NgZone, OnInit, ViewChild } from '@angular/core';
 import { debounce, noop, uniq } from 'lodash';
-import { faEdit, faCog, faDrawPolygon, faTrash, emptyIcon, faCheck, faBezierCurve, faStar, faTimes, faSmog, faLightbulb, faSync } from '../../../client/icons';
+import { faEdit, faCog, faDrawPolygon, faTrash, emptyIcon, faCheck, faBezierCurve, faStar, faTimes, faSmog, faLightbulb, faSync, faClipboard } from '../../../client/icons';
 import { PonyTownGame, engines } from '../../../client/game';
 import { StorageService } from '../../services/storageService';
 import { Model } from '../../services/model';
@@ -9,13 +9,15 @@ import { BLACK } from '../../../common/colors';
 import { Entity, Engine, EngineInfo, DebugFlags, tileTypeNames, EntityTypeName, Action, WorldMapFileData, ChatType, EntityState } from '../../../common/interfaces/interfaces';
 import { Point } from '../../../tools/types';
 import { placeEntitiesTool } from '../../../common/entities';
-import { hasFlag, includes, pushUniq, removeItem, setFlag } from '../../../common/utils';
+import { hasFlag, includes, pushUniq, removeItem, setFlag, writeClipboard } from '../../../common/utils';
 import * as moment from 'moment';
 import { BsModalService } from 'ngx-bootstrap/modal';
 import { customPrompt } from '../../../client/popups/prompt';
 import { customConfirm } from '../../../client/popups/confirm';
 import { isAdmin } from '../../../common/accountUtils';
 import { SECOND } from '../../../common/constants';
+import { toScreenX, toScreenY, toWorldX, toWorldY } from '../../../common/positionUtils';
+
 
 @Component({
 	selector: 'editor-box',
@@ -33,6 +35,7 @@ export class EditorBox implements OnInit {
 	readonly deleteIcon = faTrash;
 	readonly clearIcon = faTimes;
 	readonly checkIcon = faCheck;
+	readonly clipboardIcon = faClipboard;
 	readonly syncIcon = faSync;
 	readonly emptyIcon = emptyIcon;
 	readonly clientEntitiesIcon = faSmog;
@@ -266,6 +269,26 @@ export class EditorBox implements OnInit {
 			entities: [{ id, x, y }],
 		}));
 	}
+	copyCords(screen: boolean) {
+		const text = screen ? `${toScreenX(this.entityX)}, ${toScreenY(this.entityY)}` : `${this.entityX}, ${this.entityY}`;
+		if (writeClipboard(text)) {
+			this.game.showSystemMessage(`Copied ${text}`);
+		} else {
+			this.game.showSystemMessage(`Failed to copy ${text}`);
+		}
+	}
+	get entityScreenX() {
+		return toScreenX(this.entityX);
+	}
+	set entityScreenX(value) {
+		this.entityX = toWorldX(value);
+	}
+	get entityScreenY() {
+		return toScreenY(this.entityY);
+	}
+	set entityScreenY(value: number) {
+		this.entityY = toWorldY(value);
+	}
 	get flipped() {
 		return hasFlag(this.oneEntity.state, EntityState.FacingRight);
 	}
@@ -383,8 +406,8 @@ export class EditorBox implements OnInit {
 			}, 100);
 		}
 	}
-	listEntities() {
-		this.game.send(server => server.editorAction({ type: 'list' }));
+	listEntities(screen: boolean) {
+		this.game.send(server => server.editorAction({ type: 'list', screen }));
 	}
 	deleteEntities() {
 		const entities = this.editor.selectedEntities.map(e => e.id);

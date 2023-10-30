@@ -19,7 +19,7 @@ import { getEntityTypeName, /* GhostAnimation,*/ DogDarkAnimation, CatAnimation,
 import { holdItem,  teleportTo } from '../playerUtils';
 import {  point, random } from '../../common/utils';
 import { sayToAll } from '../chat';
-import { /*tileHeight,*/ SECOND, MINUTE, PATH_FINDER_NODES_STEP } from '../../common/constants';
+import { /*tileHeight,*/ SECOND, MINUTE, PATH_FINDER_NODES_STEP, tileWidth, tileHeight } from '../../common/constants';
 import { setEntityName, setEntityAnimation } from '../entityUtils';
 //import { toWorldX } from '../../common/positionUtils';
 import { deserializeTilesFromString } from '../../common/compress';
@@ -1322,6 +1322,12 @@ export function createMainMap(world: World): ServerMap {
 		return world.addEntity(entity, map);
 	}
 
+	function addScreen(entity: ServerEntity) {
+		entity.x /= tileWidth;
+		entity.y /= tileHeight;
+		return add(entity);
+	}
+
 	function addEntities(entities: (ServerEntity | KillableServerEntity)[]) {
 		return entities.map(add);
 	}
@@ -1488,6 +1494,20 @@ export function createMainMap(world: World): ServerMap {
 
 	add(entities.ladderInteractible(73.71875, 25.1)).trigger = (_, client) => teleportTo(client, 74.078125, 29.5625);
 	add(entities.ladderInteractible(73.71875, 28.4)).trigger = (_, client) => teleportTo(client, 74.078125, 24.5);
+
+
+	if (DEVELOPMENT) {
+		addScreen(entities.apple(4920, 1493));
+		addScreen(entities.apple(4920, 1483));
+		addScreen(entities.apple(4920, 1473));
+		addScreen(entities.apple(4910, 1473));
+		addScreen(entities.apple(4930, 1473));
+		addScreen(entities.apple(4958, 1473));
+		addScreen(entities.apple(4948, 1473));
+		addScreen(entities.apple(4948, 1482));
+		addScreen(entities.apple(4948, 1493));
+		addScreen(entities.apple(4958, 1493));
+	}
 
 	// orchard / mine entrance
 

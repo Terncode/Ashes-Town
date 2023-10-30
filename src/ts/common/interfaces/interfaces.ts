@@ -1744,8 +1744,13 @@ export interface EditorRemoveAction {
 	entities: number[];
 }
 
+export interface EditorListEntities {
+	type: 'list',
+	screen: boolean,
+}
+
 export interface EditorOtherAction {
-	type: 'undo' | 'clear' | 'list';
+	type: 'undo' | 'clear';
 }
 
 export interface EditorTileAction {
@@ -1782,6 +1787,7 @@ export interface EditorPartyAction {
 }
 
 export type EditorAction =
+	EditorListEntities |
 	EditorPlaceAction |
 	EditorMoveAction |
 	EditorRemoveAction |
