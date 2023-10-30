@@ -10,7 +10,7 @@ import { generateRegionCollider, generateRegionWalkableMap, getRegionGlobal } fr
 import { PONY_TYPE, tileWidth, tileHeight, REGION_SIZE, MAX_HEALTH, MINUTE, SECOND } from '../../../common/constants';
 import { sayTo, saySystem } from '../../chat';
 import { setEntityName, updateEntityVelocity, setEntityAnimation, stopMoving, findEntitiesAt } from '../../entityUtils';
-import { includes, hasFlag, distanceXY, delay, sample, random, clamp, point } from '../../../common/utils';
+import { includes, hasFlag, delay, sample, random, clamp, point, distanceXY } from '../../../common/utils';
 import { decreasesDrunk, holdItem, killPlayer, teleportTo } from '../../playerUtils';
 import { noop } from 'lodash';
 import { findEntities, } from '../../serverMap';
@@ -1123,7 +1123,10 @@ export function createLandmine(x: number, y: number, map: ServerMap, add: (entit
 				const h = entity.health.current;
 				const a = 1 - (dist / max);
 				const sub = (a * MAX_HEALTH) * 1.25;
-				entity.health.set(Math.round(h - sub), lDeathLandMine);
+				const actualDamage = Math.round(h - sub);
+				if (actualDamage < h) {
+					entity.health.set(actualDamage, lDeathLandMine);
+				}
 			}
 		} else {
 			addExplosionArea().trigger = (_, client) => {

@@ -1711,7 +1711,10 @@ export function meleeAttack(client: IClient, weapon: WeaponDescriptionMelee, wor
 							const health = entity.health.current;
 							const maxDamage = weapon.specifications.damage * totalDamage;
 							const damage = random(maxDamage * 0.9, maxDamage || 1) / entities.length;
-							entity.health.set(Math.round(health - damage), undefined, client);
+							const actualDamage = Math.round(health - damage);
+							if (actualDamage < health){
+								entity.health.set(actualDamage, undefined, client);
+							}
 						}
 
 						// server hitbox visual
