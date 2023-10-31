@@ -3,7 +3,7 @@ import {
 	MapInfo, WorldState, Action, NotificationFlags, Pony, LeaveReason,
 	SayData, MapState, Apply, InfoFlags, PonyData, FriendStatusData, WorldMap, PartyMember, PartyFlags
 } from '../common/interfaces/interfaces';
-import { hasFlag, findById, getTimer } from '../common/utils';
+import { hasFlag, findById, getTimer, bitmask } from '../common/utils';
 import { createPony, updateHealthBar } from './pony';
 import { setTileAtRegion, findEntityById, createWorldMap, removeRegions, } from './worldMap';
 import { GameService } from '../components/services/gameService';
@@ -30,6 +30,7 @@ import { centerCameraOn, updateCamera } from '../common/camera';
 import { mockPaletteManager } from '../common/paletteManager';
 import { decodeParty } from '../common/encoders/partyDecoder';
 import { updateParty } from './partyUtils';
+import { PONY_INFO_KEY } from '../common/constants';
 
 function findPonyById(map: WorldMap, id: number) {
 	const entity = findEntityById(map, id);
@@ -261,11 +262,11 @@ export class ClientActions extends ClientActionsTemplate {
 		this.apply(() => this.gameService.left('clientActions.left', reason));
 		this.game.mapEditing.setupMap();
 	}
-	// @Method({ binary: [BinNotificationId, BinEntityId, Bin.Str, Bin.Str, Bin.Str, Bin.U8, Bin.Str] })
-	addNotification(id: number, entityId: number, name: string, message: string, note: string, flags: NotificationFlags, fallbackPonyInfo?: string) {
+	// @Method({ binary: [BinNotificationId, BinEntityId, Bin.Str, Bin.Str, Bin.Str, Bin.U8, Bin.U8Array] })
+	addNotification(id: number, entityId: number, name: string, message: string, note: string, flags: NotificationFlags, fallbackPonyInfo?: Uint8Array) {
 		const defaultCharacter = hasFlag(flags, NotificationFlags.Supporter) ? this.game.supporterPony : this.game.offlinePony;
 		const createOrUseDefaultCharacter = () => {
-			return fallbackPonyInfo ? createPony(0, 0, fallbackPonyInfo, mockPaletteManager.addArray(defaultPalette), mockPaletteManager) : defaultCharacter;
+			return fallbackPonyInfo ? createPony(0, 0,  fallbackPonyInfo ? bitmask(fallbackPonyInfo, PONY_INFO_KEY) : '', mockPaletteManager.addArray(defaultPalette), mockPaletteManager) : defaultCharacter;
 		};
 		const pony = (entityId && findPonyById(this.game.__map, entityId)) || createOrUseDefaultCharacter();
 		const filteredName = filterEntityName(this.game, name, hasFlag(flags, NotificationFlags.NameBad));
@@ -289,6 +290,10 @@ export class ClientActions extends ClientActionsTemplate {
 		let members: undefined | PartyMember[];
 		let pvp = false;
 		if (partyUpdate) {
+			const findPony = (id: number) => this.game.__map.__entitiesById.get(id) ||
+			this.game.__selected && this.game.__selected.id === id ? this.game.__selected : undefined ||
+			this.game.__party?.members.find(e => e.id === id)?.pony;
+
 			if (partyUpdate.type === 'normal') {
 				members = partyUpdate.members.map<PartyMember>(([id, flags]) => ({
 					id,
@@ -298,7 +303,6 @@ export class ClientActions extends ClientActionsTemplate {
 					pending: hasFlag(flags, PartyFlags.Pending),
 					offline: hasFlag(flags, PartyFlags.Offline),
 					deaths: 0,
-					health: 0,
 					kills: 0
 				}));
 			} else if (partyUpdate.type === 'pvp') {
@@ -314,7 +318,7 @@ export class ClientActions extends ClientActionsTemplate {
 						deaths,
 						kills
 					});
-					const toUpdate = this.game.__map.__entitiesById.get(id);
+					const toUpdate = findPony(id);
 					if (toUpdate) {
 						updateHealthBar(toUpdate, this.game, health);
 					}
@@ -353,7 +357,7 @@ export class ClientActions extends ClientActionsTemplate {
 				return;
 			} else if (partyUpdate.type === 'health-update') {
 				if (this.game.__party) {
-					const toUpdate = this.game.__map.__entitiesById.get(partyUpdate.member);
+					const toUpdate = findPony(partyUpdate.member);
 					if (toUpdate) {
 						updateHealthBar(toUpdate, this.game, partyUpdate.health);
 					}

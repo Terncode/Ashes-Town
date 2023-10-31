@@ -10,7 +10,7 @@ import { toInt, formatDuration, includes, clamp, hasFlag, distanceXY,
 	computeFriendsCRC, removeItem, fromNow } from '../common/utils';
 import * as entities from '../common/entities';
 import { IClient, IgnorePlayer, FindClientByEntityId, AccountService,
-	GetSettings, ServerPartyMember } from './serverInterfaces';
+	GetSettings } from './serverInterfaces';
 import { getModInfo } from './accountUtils';
 import { PartyService } from './services/party';
 import { World, findClientByAccountId, findAllOnlineFriends, goToMap } from './world';
@@ -199,10 +199,11 @@ export class ServerActions implements IServerActions, SocketServer {
 				const baseOptions: Partial<EntityOrPonyOptions> = mod ? { modInfo: getModInfo(entity.client, this.client, this.serverServices.services.freeze) } : {};
 				const options = { ...baseOptions, ...entity.extraOptions };
 
+				const health = entity.client.health.current;
 				if (hasFlag(flags, SelectFlags.FetchInfo)) {
 					const playerState = getPlayerState(this.client, entity);
-					const flags = UpdateFlags.Options | UpdateFlags.Name | UpdateFlags.Info | UpdateFlags.PlayerState;
-					pushUpdateEntityToClient(this.client, { entity, flags, options, playerState });
+					const flags = UpdateFlags.Options | UpdateFlags.Name | UpdateFlags.Info | UpdateFlags.PlayerState | UpdateFlags.Health;
+					pushUpdateEntityToClient(this.client, { entity, flags, options, playerState, health });
 				} else if (hasFlag(flags, SelectFlags.FetchEx) || mod) {
 					pushUpdateEntityToClient(this.client, { entity, flags: UpdateFlags.Options, options });
 				}
@@ -934,7 +935,7 @@ export class ServerActions implements IServerActions, SocketServer {
 	getPonies(ids: number[]) {
 		const party = this.client.party;
 
-		const createPonyData = ({ client }: ServerPartyMember): PonyData => {
+		const createPonyData = ({ client }: { client: IClient }): PonyData => {
 			const pony = client.pony;
 			return [
 				pony.id,
@@ -946,7 +947,7 @@ export class ServerActions implements IServerActions, SocketServer {
 			];
 		};
 		if (party && ids && ids.length && ids.length <= PartyService.getPartyLimit(party.leader)) {
-			const ponies = party.members
+			const ponies = [...party.members, ...party.pending]
 				.filter(c => includes(ids, c.client.pony.id))
 				.map(createPonyData);
 			this.client.updatePonies(ponies);

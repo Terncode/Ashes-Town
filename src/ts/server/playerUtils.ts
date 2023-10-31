@@ -1950,6 +1950,11 @@ export function createMoneyHandler(client: IClient): IClient['money'] {
 }
 
 export function createHealthHandler(client: IClient, currentHealth: number): HealthHandler {
+	const sendHealthUpdateParty = () => {
+		if (client.party) {
+			client.party.onHealthUpdate(client);
+		}
+	};
 	const set = (value: number, localizationIndex?: string | number | undefined, attacker?: IClient) => {
 		if (client.dead && value !== 100)
 			return 0;
@@ -1969,16 +1974,13 @@ export function createHealthHandler(client: IClient, currentHealth: number): Hea
 		}
 
 		ref.current = newHealth;
+		sendHealthUpdateParty();
 		if (ref.current <= 0) {
 			killPlayer(client, localizationIndex || lDeathOutOfHealth, attacker);
 			return 0;
 		} else {
 			updateEntityHealth(client.pony, ref.current);
 		}
-		if (client.party && client.party.pvp === PartyPVPState.Active) {
-			client.party.onHealthUpdate(client);
-		}
-
 		return ref.current;
 	};
 

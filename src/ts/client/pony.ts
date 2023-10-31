@@ -5,7 +5,7 @@ import {
 	PaletteManager, DrawOptions, Rect, EntityFlags, IMap, Entity, DoAction, Muzzle, Expression, getEyeOpenness,
 	Iris, EntityPlayerState, WorldMap, SwimType, HealthBar, PonyState, MuzzleFlash, WeaponDescriptionMelee, PalettePonyInfo,
 } from '../common/interfaces/interfaces';
-import { clamp, hasFlag, pushUniq, removeItem, sample, setFlag } from '../common/utils';
+import { clamp, hasFlag, includes, pushUniq, removeItem, sample, setFlag } from '../common/utils';
 import { blinkFps, MAX_HEALTH, PONY_SPEED_TROT, PONY_TYPE, SECOND } from '../common/constants';
 import { createAnEntity, boopSplashRight, boopSplashLeft, boopSplashSewerRight,
 	boopSplashSewerLeft, boopSplashSwampRight, boopSplashSwampLeft,
@@ -51,6 +51,7 @@ import { random } from '../lodash';
 import { holdWeapons, isMeleeWeapon } from '../common/weapons';
 import { MapType } from '../common/interfaces/commonInterfaces';
 import { setPaletteManager } from '../common/paletteManager';
+
 
 const flyY = 15;
 const lightExtentX = 100;
@@ -844,14 +845,16 @@ export function updateHealthBar(entity: Entity, game: PonyTownGame, health: numb
 			offset: random(0, 45),
 		});
 	}
-	if (oldHealth === newHealth) return;
+	if (entity.healthBar && oldHealth === newHealth) return;
 	// if (oldHealth > newHealth) {
 	// 	game.audioEngine.playOnEntity('damage_sound', entity.id, 100);
 	// }
 	healthBar.time = 0;
 	healthBar.health = health;
 	entity.healthBar = healthBar as HealthBar;
-	pushUniq(game.__map.__entitiesWithHealth, entity);
+	if (includes(game.__map.__entitiesDrawable, entity)) {
+		pushUniq(game.__map.__entitiesWithHealth, entity);
+	}
 	if (entity === game.__player) {
 		game.onHealthUpdate.next([oldHealth, newHealth]);
 	}
