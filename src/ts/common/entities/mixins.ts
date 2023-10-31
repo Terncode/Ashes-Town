@@ -533,7 +533,8 @@ export function mixDraw(sprite: PaletteRenderable, dx: number, dy: number, palet
 
 	return base => {
 		base.bounds = bounds;
-
+		base.drawableX = dx;
+		base.drawableY = dy;
 		if (!SERVER || TESTS) {
 			const defaultPalette = sprite.shadow && createPaletteForPaletteManager(sprites.defaultPalette);
 			const palette = createPaletteForPaletteManager(att(sprite.palettes, paletteIndex));
@@ -544,8 +545,8 @@ export function mixDraw(sprite: PaletteRenderable, dx: number, dy: number, palet
 			base.draw = function (batch: PaletteSpriteBatch, options: DrawOptions) {
 				const flipped = hasFlag(base.state, EntityState.FacingRight);
 				const cx = toScreenX(this.x + (this.ox || 0));
-				let x = (flipped ? (cx * -1) : cx) - dx;
-				let y = toScreenYWithZ((this.y + (this.oy || 0)), (this.z + (this.oz || 0))) - dy;
+				let x = (flipped ? (cx * -1) : cx) - this.drawableX!;
+				let y = toScreenYWithZ((this.y + (this.oy || 0)), (this.z + (this.oz || 0))) - this.drawableY!;
 				const opacity = 1 - 0.6 * (this.coverLifting || 0);
 				if (flipped) {
 					batch.save();

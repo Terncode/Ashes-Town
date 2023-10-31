@@ -702,6 +702,10 @@ export interface Entity extends EntityPart {
 	npc?: boolean;
 	items?: InventoryItem[];
 
+	drawableX?: number;
+	drawableY?: number;
+
+
 	bindChildren?: (entityPart: Entity) => void;
 }
 

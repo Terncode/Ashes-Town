@@ -28,11 +28,11 @@
 						label.col-1.col-form-label
 							| x
 						.col-3
-							input.form-control([(ngModel)]="entityScreenX" type="number" step="1")
+							smart-number-input([(value)]="entityScreenX" type="number" renderArrows="false")
 						label.col-1.col-form-label
 							| y
 						.col-3
-							input.form-control([(ngModel)]="entityScreenY" type="number" step="1")
+							smart-number-input([(value)]="entityScreenY" type="number" renderArrows="false")
 					.row.form-group.mb-2
 						label.col-4.col-form-label
 							| position
@@ -48,7 +48,37 @@
 							input.form-control([(ngModel)]="entityY" type="number")
 						.col-3 
 							button.btn.btn-xm([class.btn-secondary]="flipped" [class.btn-primary]="!flipped" (click)="flipped = !flipped") Flip
-					
+				//- pony-pickable
+				div(*ngIf="isPonyEntityPickable")
+					.row.form-group.mb-2
+						label.col-4.col-form-label
+							| pickable
+							button.btn((click)="copyPickable()")
+								fa-icon([icon]="clipboardIcon")
+						label.col-1.col-form-label
+							| x
+						.col-3
+							smart-number-input([(value)]="ponyPickableX" type="number" renderArrows="false")
+						label.col-1.col-form-label
+							| y
+						.col-3
+							smart-number-input([(value)]="ponyPickableY" type="number" renderArrows="false")
+				//- drawable
+				div(*ngIf="isDrawable")
+					.row.form-group.mb-2
+						label.col-4.col-form-label
+							| drawable
+							button.btn((click)="copyDrawable()")
+								fa-icon([icon]="clipboardIcon")
+						label.col-1.col-form-label
+							| x
+						.col-3
+							smart-number-input([(value)]="drawableX" type="number" renderArrows="false")
+						label.col-1.col-form-label
+							| y
+						.col-3
+							smart-number-input([(value)]="drawableY" type="number" renderArrows="false")
+				
 				//- light
 				div(*ngIf="isLightEntity")
 					.row.form-group.mb-2
@@ -80,6 +110,33 @@
 							| y
 						.col-3
 							input.form-control([(ngModel)]="entityLightSpriteY" type="number")
+				//- colliders
+				div(*ngIf="hasColliders")
+					.row.form-group.mb-1(*ngFor="let points of colliders; let i = index")
+						label.col.col-form-label
+							| collider {{ i }}
+							button.btn((click)="copyCollider(i)")
+								fa-icon([icon]="clipboardIcon")
+						.col
+							label
+							| x
+							smart-number-input([value]="getColliderValue(i, 'x')" (valueChange)="setColliderValue(i, 'x', $event)" type="number" renderArrows="false")
+						.col
+							label
+							| y
+							smart-number-input([value]="getColliderValue(i, 'y')" (valueChange)="setColliderValue(i, 'y', $event)" type="number" renderArrows="false")
+						.col
+							label
+							| w
+							smart-number-input([value]="getColliderValue(i, 'w')" (valueChange)="setColliderValue(i, 'w', $event)" type="number" renderArrows="false")
+						.col
+							label
+							| h
+							smart-number-input([value]="getColliderValue(i, 'h')" (valueChange)="setColliderValue(i, 'h', $event)" type="number" renderArrows="false")
+						//- .col
+						//- 	label
+						//- 	| exact
+						//- 	custom-checkbox([checked]="getColliderValue(i, 'exact')" (checkedChanged)="setColliderValue(i, 'exact', $event)")
 		.dropdown-menu.p-0.editor-wp(*ngIf="hasEntitiesWayPoints")
 			.px-2
 				div
