@@ -60,7 +60,7 @@ export class PartyService implements IClientService {
 			const existing = party.members[index];
 			party.members[index].client = client;
 
-			if (party.leader === existing.client) {
+			if (party.leader.accountId === existing.client.accountId) {
 				party.leader = client;
 				clearTimeout(party.leaderTimeout);
 			}
