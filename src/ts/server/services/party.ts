@@ -10,7 +10,7 @@ import { ActionLimiter, LimiterResult } from './actionLimiter';
 import { saySystem } from '../chat';
 import { isFriend } from './friends';
 import { setMapLimits } from '../serverMap';
-import { lReachedInviteRejectionLimit, lCannotInvite, lYouNeedToBePartyLeader, lPartyIsFull, lAlreadyInAParty, lAlreadyInvited, lTooManyPendingInvites, lPartyNotification, lNotInTheParty, lCannotInviteToPvpWhileInvites, lPVPActivationIn, lPVPEnabled, lPVPDisabled } from '../../common/localization/langParty';
+import { lReachedInviteRejectionLimit, lCannotInvite, lYouNeedToBePartyLeader, lPartyIsFull, lAlreadyInAParty, lAlreadyInvited, lTooManyPendingInvites, lPartyNotification, lNotInTheParty, lCannotInviteToPvpWhileInvites, lPVPActivationIn, lPVPEnabled, lPVPDisabled, lPartyNotificationPvp } from '../../common/localization/langParty';
 import { lPlayerIsOffline } from '../localization/langMisc';
 import { isHiddenBy } from '../playerUtils';
 import { encodeAnnouncement, encodePartyHealthUpdate, encodePartyNormal, encodePartyPvp, encodePartyPvpUpdate } from '../../common/encoders/partyEncoder';
@@ -392,7 +392,7 @@ export class PartyService implements IClientService {
 					}
 				}
 			},
-			onHealthUpdate: (client) => {
+			onHealthUpdate: client => {
 				const healthUpdate = party.members.find(c => c.client === client);
 				if (healthUpdate) {
 					this.sendHealthUpdate(party, healthUpdate);
@@ -484,7 +484,7 @@ export class PartyService implements IClientService {
 			sender: leader,
 			name: leader.pony.name || '',
 			entityId: leader.pony.id,
-			message: client.localization.get(lPartyNotification),
+			message: party.pvp === PartyPVPState.Active ? client.localization.get(lPartyNotificationPvp) : client.localization.get(lPartyNotification),
 			flags: NotificationFlags.Accept | NotificationFlags.Reject | NotificationFlags.Ignore |
 				(client.pony.nameBad ? NotificationFlags.NameBad : 0),
 			accept: () => this.acceptInvitation(party, client, leader),

@@ -36,8 +36,8 @@ export class ClientActionsTemplate implements SocketClient {
 	actionParam(_id: number, _action: Action, _param: any, _string?: string, _banTimer?: string) {}
 	@Method({ binary: [Bin.U8] })
 	left(_reason: LeaveReason) {	}
-	@Method({ binary: [BinNotificationId, BinEntityId, Bin.Str, Bin.Str, Bin.Str, Bin.U8, Bin.Str] })
-	addNotification(_id: number, _entityId: number, _name: string, _message: string, _note: string, _flags: NotificationFlags, _fallbackPonyInfo?: string) {}
+	@Method({ binary: [BinNotificationId, BinEntityId, Bin.Str, Bin.Str, Bin.Str, Bin.U8, Bin.U8Array] })
+	addNotification(_id: number, _entityId: number, _name: string, _message: string, _note: string, _flags: NotificationFlags, _fallbackPonyInfo?: Uint8Array) {}
 	@Method({ binary: [BinNotificationId] })
 	removeNotification(_id: number) {	}
 	@Method({ binary: [BinEntityId, BinEntityId] })

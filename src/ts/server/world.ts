@@ -824,7 +824,6 @@ export class World {
 				id: 0,
 				sender: client,
 				name: '',
-				ponyInfo: client.pony.info,
 				entityId: client.pony.id,
 				message: client.localization.get(lShrunkInventory),
 				flags: NotificationFlags.Accept,

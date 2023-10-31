@@ -763,7 +763,7 @@ export function createCommands(world: World): Command[] {
 				id: 0,
 				sender: client,
 				name: '',
-				ponyInfo: client.pony.info,
+				ponyInfo: client.pony.encryptedInfoSafe,
 				entityId: client.pony.id,
 				message,
 				flags: NotificationFlags.Ok,
