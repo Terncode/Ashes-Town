@@ -3,9 +3,16 @@
 		a.game-button.party-list-options(dropdownToggle)
 			fa-icon(*ngIf="!isLeader" [icon]="cogIcon" [fixedWidth]="true" title="Party options")
 			fa-icon(*ngIf="isLeader" [icon]="leaderIcon" [fixedWidth]="true" title="You are party leader")
+		fa-icon.pvp(*ngIf="pvp" [icon]="pvpIcon" [fixedWidth]="true" title="PVP enabled")
 		.dropdown-menu(*dropdownMenu)
 			.dropdown-header(*ngIf="isLeader")
 				| {{getLang(lang.lYouArePartyLeader)}}
+			a.dropdown-item((click)="setPvp(false)" *ngIf="isLeader && pvp")
+				| {{getLang(lang.lTurnPVPOff)}}
+			a.dropdown-item((click)="setPvp(true)" *ngIf="isLeader && !pvp")
+				| {{getLang(lang.lTurnPVPOn)}}
+			a.dropdown-item((click)="resetScore()" *ngIf="isLeader && pvp")
+				| {{getLang(lang.lResetScore)}}
 			a.dropdown-item((click)="leave()")
 				| {{getLang(lang.lLeaveParty)}}
 			a.dropdown-item((click)="hidden = !hidden")

@@ -2,12 +2,13 @@ import { remove } from 'lodash';
 import { PartyMember, PartyInfo, Pony } from '../common/interfaces/interfaces';
 import { PonyTownGame } from './game';
 
-export function updateParty(current: PartyInfo | undefined, info: PartyMember[] | undefined): PartyInfo | undefined {
+export function updateParty(current: PartyInfo | undefined, info: PartyMember[] | undefined, pvp: boolean): PartyInfo | undefined {
 	if (!info || !info.length) {
 		return undefined;
 	} else {
-		const party = current || {
+		const party: PartyInfo = current || {
 			leaderId: 0,
+			pvp,
 			members: [],
 		};
 

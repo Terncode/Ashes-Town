@@ -1336,10 +1336,9 @@ export function getClientPartyMembers(world: World, accountId: string): AccountP
 	if (client && client.party) {
 		return {
 			leader: client.party.leader.accountId,
-			members: client.party.clients.map(c => c.accountId),
+			members: client.party.members.map(c => c.client.accountId),
 			partyId: client.party.id,
 		};
 	}
-
 	return null;
 }

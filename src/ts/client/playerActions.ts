@@ -222,8 +222,9 @@ export function attack(game: PonyTownGame) {
 					const w = toWorldX(bounds.hitbox.w);
 					const h = toWorldY(bounds.hitbox.h);
 					const validEntities = game.__map.entities.filter(e => {
-						return e !== game.__player && e.healthBar && pointInXYWH(e.x, e.y, x, y, w, h);
+						return e !== game.__player && e.healthBar && pointInXYWH(e.x, e.y, x, y, w, h) && (isPony(e) ? game.__party?.members.some(e => !e.pending && e.id === e.id) : true);
 					});
+					console.log(validEntities);
 					entities = closestEntities(pointToWorld(bounds.anchor), validEntities);
 					entities.length = MAX_HITS;
 					entities = entities.filter(e => e);

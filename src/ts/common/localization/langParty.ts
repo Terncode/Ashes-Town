@@ -15,6 +15,27 @@ export const lYouNeedToBePartyLeader = DefinedLocalization.define({
 	ru: 'Вы должны быть лидером пати',
 });
 
+export const lCannotInviteToPvpWhileInvites = DefinedLocalization.define({
+	default: 'Cannot active pvp while there are outgoing party invites',
+	//ru: '',
+});
+
+export const lPVPActivationIn = DefinedLocalization.define({
+	default: 'Activating party PVP in $SECONDS seconds!',
+	//ru: '',
+});
+
+export const lPVPEnabled = DefinedLocalization.define({
+	default: 'Party PVP enabled!',
+	//ru: '',
+});
+
+export const lPVPDisabled = DefinedLocalization.define({
+	default: 'Party PVP disabled!',
+	//ru: '',
+});
+
+
 export const lPartyIsFull = DefinedLocalization.define({
 	default: 'Party is full',
 	ru: 'Пати переполнена',
@@ -44,6 +65,11 @@ export const lPartyNotification = DefinedLocalization.define({
 	ru: `<div class="text-party"><b>Приглашение в пати</b></div><b>#NAME#</b> приглашает вас в пати`,
 });
 
+export const lPartyNotificationPvp = DefinedLocalization.define({
+	default:  `<div class="text-party"><b>Party invite</b></div><b>#NAME#</b> invited you to a PVP party`,
+	//ru: ``,
+});
+
 export const lYouArePartyLeader = DefinedLocalization.define({
 	default: 'You are party leader',
 	ru: 'Вы лидер пати',
@@ -62,4 +88,19 @@ export const lHideParty = DefinedLocalization.define({
 export const lShowParty = DefinedLocalization.define({
 	default: 'Show party',
 	ru: 'Показать пати',
+});
+
+export const lTurnPVPOn = DefinedLocalization.define({
+	default: 'PVP on',
+	// ru: '',
+});
+
+export const lTurnPVPOff = DefinedLocalization.define({
+	default: 'PVP off',
+	// ru: '',
+});
+
+export const lResetScore = DefinedLocalization.define({
+	default: 'Reset score',
+	// ru: '',
 });

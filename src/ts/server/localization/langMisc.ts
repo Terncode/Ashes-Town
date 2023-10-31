@@ -128,3 +128,8 @@ export const lKilledByNpc = DefinedLocalization.define({
 	default: 'Slain by NPC',
 	//ru: ''
 });
+
+export const lKilledByPlayer = DefinedLocalization.define({
+	default: 'You got killed by $NAME',
+	//ru: ''
+});

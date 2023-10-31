@@ -339,8 +339,9 @@ export class ChatLog implements AfterViewInit, OnInit, OnDestroy, DoCheck {
 		}
 	}
 	ngAfterViewInit() {
-		const canvas = document.getElementById('canvas') as HTMLCanvasElement;
-		canvas.addEventListener('click', () => this.unFocus());
+		if (this.game.canvas) {
+			this.game.canvas.addEventListener('click', () => this.unFocus());
+		}
 		this.game.findEntityFromChatLog = this.findEntityFromMessages;
 		this.game.findEntityFromChatLogByName = this.findEntityFromMessagesByName;
 

@@ -1,16 +1,15 @@
 import { NgZone } from '@angular/core';
 import {
-	MapInfo, WorldState, PartyMember, PartyFlags, Action, NotificationFlags, Pony, LeaveReason,
-	SayData, MapState, Apply, InfoFlags, PonyData, FriendStatusData, WorldMap
+	MapInfo, WorldState, Action, NotificationFlags, Pony, LeaveReason,
+	SayData, MapState, Apply, InfoFlags, PonyData, FriendStatusData, WorldMap, PartyMember, PartyFlags
 } from '../common/interfaces/interfaces';
 import { hasFlag, findById, getTimer } from '../common/utils';
-import { createPony } from './pony';
+import { createPony, updateHealthBar } from './pony';
 import { setTileAtRegion, findEntityById, createWorldMap, removeRegions, } from './worldMap';
 import { GameService } from '../components/services/gameService';
 import { PonyTownGame } from './game';
 import { supportsLetAndConst, isInIncognitoMode } from './clientUtils';
 import { savePlayerPosition, setAclCookie } from './sec';
-import { updateParty } from './partyUtils';
 import { addNotification, removeNotification, markGameAsLoaded, resetGameFields, isSelected } from './gameUtils';
 import { Model } from '../components/services/model';
 import { decodeUpdate } from '../common/encoders/updateDecoder';
@@ -29,6 +28,8 @@ import { isPony } from '../common/entities/entityUtils';
 import { toWorldX, toWorldY } from '../common/positionUtils';
 import { centerCameraOn, updateCamera } from '../common/camera';
 import { mockPaletteManager } from '../common/paletteManager';
+import { decodeParty } from '../common/encoders/partyDecoder';
+import { updateParty } from './partyUtils';
 
 function findPonyById(map: WorldMap, id: number) {
 	const entity = findEntityById(map, id);
@@ -282,27 +283,107 @@ export class ClientActions extends ClientActionsTemplate {
 			this.game.select(newId ? findPonyById(this.game.__map, newId) : undefined);
 		}
 	}
-	// @Method({ binary: [[BinEntityId, Bin.U8]] })
-	updateParty(party: [number, PartyFlags][] | undefined) {
-		const members = party && party.map<PartyMember>(([id, flags]) => ({
-			id,
-			pony: findPonyById(this.game.__map, id) || this.game.fallbackPonies.get(id),
-			self: id === this.game.__playerId,
-			leader: hasFlag(flags, PartyFlags.Leader),
-			pending: hasFlag(flags, PartyFlags.Pending),
-			offline: hasFlag(flags, PartyFlags.Offline),
-		}));
+	// @Method({ binary: [[Bin.U8Array]] })
+	updateParty(buffer: Uint8Array | undefined) {
+		const partyUpdate = decodeParty(buffer);
+		let members: undefined | PartyMember[];
+		let pvp = false;
+		if (partyUpdate) {
+			if (partyUpdate.type === 'normal') {
+				members = partyUpdate.members.map<PartyMember>(([id, flags]) => ({
+					id,
+					pony: findPonyById(this.game.__map, id) || this.game.fallbackPonies.get(id),
+					self: id === this.game.__playerId,
+					leader: hasFlag(flags, PartyFlags.Leader),
+					pending: hasFlag(flags, PartyFlags.Pending),
+					offline: hasFlag(flags, PartyFlags.Offline),
+					deaths: 0,
+					health: 0,
+					kills: 0
+				}));
+			} else if (partyUpdate.type === 'pvp') {
+				members = [];
+				for (const [id, flags, deaths, kills, health] of partyUpdate.members) {
+					members.push({
+						id,
+						pony: findPonyById(this.game.__map, id) || this.game.fallbackPonies.get(id),
+						self: id === this.game.__playerId,
+						leader: hasFlag(flags, PartyFlags.Leader),
+						pending: hasFlag(flags, PartyFlags.Pending),
+						offline: hasFlag(flags, PartyFlags.Offline),
+						deaths,
+						kills
+					});
+					const toUpdate = this.game.__map.__entitiesById.get(id);
+					if (toUpdate) {
+						updateHealthBar(toUpdate, this.game, health);
+					}
+				}
+
+				for (const [id, flags] of partyUpdate.pending) {
+					members.push({
+						id,
+						pony: findPonyById(this.game.__map, id) || this.game.fallbackPonies.get(id),
+						self: id === this.game.__playerId,
+						leader: hasFlag(flags, PartyFlags.Leader),
+						pending: hasFlag(flags, PartyFlags.Pending),
+						offline: hasFlag(flags, PartyFlags.Offline),
+						deaths:0,
+						kills: 0,
+					});
+				}
+				pvp = true;
+
+			}  else if (partyUpdate.type === 'announce') {
+				if (!this.game.__party) {
+					DEVELOPMENT && console.error('Announcing pvp while not in party!');
+					return;
+				}
+				console.log('dlkfjghhklj');
+				const party = this.game.__party;
+				this.apply(() => {
+					party.pvp = partyUpdate.pvp;
+					if (!partyUpdate.pvp) {
+						for (const member of party.members) {
+							member.deaths = 0;
+							member.kills = 0;
+						}
+					}
+					this.game.onPartyUpdate.next();
+				});
+				return;
+			} else if (partyUpdate.type === 'health-update') {
+				if (this.game.__party) {
+					const toUpdate = this.game.__map.__entitiesById.get(partyUpdate.member);
+					if (toUpdate) {
+						updateHealthBar(toUpdate, this.game, partyUpdate.health);
+					}
+					return;
+				}
+			} else if (partyUpdate.type === 'pvp-update') {
+				if (this.game.__party) {
+					const member = this.game.__party.members.find(e => e.id === partyUpdate.member);
+					this.apply(() => {
+						if (member) {
+							member.kills = partyUpdate.kills;
+							member.deaths = partyUpdate.deaths;
+						}
+						this.game.onPartyUpdate.next();
+					});
+					return;
+				}
+			}
+		}
 
 		if (members) {
 			const missing = members.filter(p => !p.pony).map(p => p.id);
-
 			if (missing.length) {
 				this.game.send(server => server.getPonies(missing));
 			}
 		}
 
 		this.apply(() => {
-			this.game.__party = updateParty(this.game.__party, members);
+			this.game.__party = updateParty(this.game.__party, members, pvp);
 			this.game.onPartyUpdate.next();
 		});
 	}

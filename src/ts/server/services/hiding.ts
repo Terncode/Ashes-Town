@@ -5,7 +5,6 @@ import { NotificationFlags, RoleState } from '../../common/interfaces/interfaces
 import { IClient, IClientService, ServerNotification } from '../serverInterfaces';
 import { systemMessage, logger } from '../logger';
 import { NotificationService } from './notification';
-import { includes } from '../../common/utils';
 import { isFriend } from './friends';
 import { pathTo } from '../paths';
 import { addHide } from '../db';
@@ -125,7 +124,7 @@ export class HidingService implements IClientService {
 
 		if (requester.accountId === target.accountId) {
 			saySystem(requester, requester.localization.get(cannotHideYourself));
-		} else if (requester.party && includes(requester.party.clients, target)) {
+		} else if (requester.party && requester.party.members.some(c => c.client === target)) {
 			this.notifications.addNotification(requester, simpleNotification(requester.localization.get(cannotHidePlayerInParty)));
 		} else if (isFriend(requester, target)) {
 			this.notifications.addNotification(requester, simpleNotification(requester.localization.get(cannotHideFriends)));

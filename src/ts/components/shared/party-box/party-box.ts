@@ -19,6 +19,16 @@ export class PartyBox {
 		return this.member.pony && getPaletteInfo(this.member.pony);
 	}
 	click() {
-		this.game.select(this.member.pony);
+		if (!this.member.self) {
+			this.game.select(this.member.pony);
+		}
+	}
+
+	get deaths() {
+		return this.member.deaths;
+	}
+
+	get kills() {
+		return this.member.kills;
 	}
 }

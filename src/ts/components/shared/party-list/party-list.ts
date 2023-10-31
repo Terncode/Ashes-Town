@@ -1,9 +1,9 @@
 import { Component, HostListener, OnInit, OnDestroy } from '@angular/core';
 import { Subscription } from 'rxjs';
-import { PartyMember } from '../../../common/interfaces/interfaces';
+import { Action, PartyMember } from '../../../common/interfaces/interfaces';
 import { PARTY_LIMIT, SupporterTier } from '../../../common/constants';
 import { PonyTownGame } from '../../../client/game';
-import { partyLeaderIcon, faCog, faEllipsisV } from '../../../client/icons';
+import { partyLeaderIcon, faCog, faEllipsisV, faSkull } from '../../../client/icons';
 import { clamp } from '../../../common/utils';
 import { isPartyLeader } from '../../../client/partyUtils';
 import * as lang from '../../../common/localization/langParty';
@@ -25,6 +25,7 @@ export class PartyList implements OnInit, OnDestroy {
 	readonly ellipsisIcon = faEllipsisV;
 	readonly leaderIcon = partyLeaderIcon;
 	readonly cogIcon = faCog;
+	readonly pvpIcon = faSkull;
 	hidden = false;
 	start = 0;
 	maxMembers = maxMembers - 1;
@@ -32,6 +33,9 @@ export class PartyList implements OnInit, OnDestroy {
 	private subscription?: Subscription;
 	constructor(private game: PonyTownGame) {
 
+	}
+	get pvp() {
+		return !!this.game.__party?.pvp;
 	}
 	get hasParty() {
 		return this.game.__party !== undefined;
@@ -59,14 +63,30 @@ export class PartyList implements OnInit, OnDestroy {
 		return this.game.__player && this.game.__player.id === member.id;
 	}
 	leave() {
-		this.game.send(server => server.leaveParty());
+		this.game.send(server => server.actionParam(Action.PartyLeave, null));
+	}
+	setPvp(value: boolean) {
+		this.game.send(server => server.actionParam(Action.PartyPvp, value));
+	}
+	resetScore() {
+		this.game.send(server => server.actionParam(Action.PartyResetScore, null));
 	}
 	update() {
 		if (this.hasParty) {
-			this.members = this.game.__party ? this.game.__party.members.filter(m => !m.self) : [];
-
+			this.members = this.game.__party ? this.game.__party.members.filter(m => this.game.__party?.pvp ? true : !m.self) : [];
 			while (this.start > 0 && this.members.length <= this.start) {
 				this.start = 0;
+			}
+			const self = this.members.find(m => m.self);
+			if (self) {
+				const index = this.members.indexOf(self);
+				if (index !== -1) {
+					if (index !== 0) {
+						this.members.splice(index, 1);
+						this.members.unshift(self);
+					}
+				}
+
 			}
 		} else {
 			this.members = [];

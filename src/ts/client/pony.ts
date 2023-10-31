@@ -844,6 +844,7 @@ export function updateHealthBar(entity: Entity, game: PonyTownGame, health: numb
 			offset: random(0, 45),
 		});
 	}
+	if (oldHealth === newHealth) return;
 	// if (oldHealth > newHealth) {
 	// 	game.audioEngine.playOnEntity('damage_sound', entity.id, 100);
 	// }

@@ -143,6 +143,7 @@ export {
 	faMapLocation,
 	faMagnifyingGlassPlus,
 	faMagnifyingGlassMinus,
+	faSkull,
 } from '../generated/fa-icons';
 
 import {

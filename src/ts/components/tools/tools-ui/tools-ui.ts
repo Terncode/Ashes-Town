@@ -115,10 +115,11 @@ export class ToolsUI implements OnInit, OnDestroy {
 		} as any;
 		game.__party = {
 			leaderId: 0,
+			pvp: false,
 			members: [
-				{ id: 1, leader: true, offline: false, pending: false, pony: offlinePony, self: false },
-				{ id: 2, leader: false, offline: true, pending: false, pony: supporterPony, self: false },
-				{ id: 3, leader: false, offline: false, pending: true, pony: pendingPony, self: false },
+				{ id: 1, leader: true, offline: false, pending: false, pony: offlinePony, self: false, deaths: 0, kills: 0 },
+				{ id: 2, leader: false, offline: true, pending: false, pony: supporterPony, self: false, deaths: 90000, kills: 9000 },
+				{ id: 3, leader: false, offline: false, pending: true, pony: pendingPony, self: false, deaths: 5, kills: 25 },
 			],
 		};
 		game.onClock.next('00:00');
@@ -140,6 +141,9 @@ export class ToolsUI implements OnInit, OnDestroy {
 				{ id: 'j', info: OFFLINE_PONY, name: 'Meno', active: false },
 			]),
 		} as any);
+	}
+	get modInfo() {
+		return this.selected._modInfo;
 	}
 	ngOnInit() {
 		initFeatureFlags({});
@@ -166,6 +170,7 @@ export class ToolsUI implements OnInit, OnDestroy {
 		this.selected.playerState = setFlag(this.selected.playerState, EntityPlayerState.Friend, value);
 	}
 	update() {
+		this.game.onPartyUpdate.next();
 		this.animationFrame = requestAnimationFrame(() => this.update());
 		redrawActionButtons(this.game.actionsChanged);
 		this.game.actionsChanged = false;
@@ -208,6 +213,12 @@ export class ToolsUI implements OnInit, OnDestroy {
 		} else {
 			this.game.__party!.leaderId = 1;
 		}
+	}
+	get isPvp() {
+		return !!this.game.__party?.pvp;
+	}
+	set isPvp(value: boolean) {
+		this.game.__party!.pvp = value;
 	}
 	get chatlogOpacity() {
 		return this.settings.account.chatlogOpacity || DEFAULT_CHATLOG_OPACITY;

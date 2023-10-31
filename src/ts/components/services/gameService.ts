@@ -172,7 +172,6 @@ export class GameService {
 				// 	this.rateLimitError = true;
 				// 	setTimeout(() => this.rateLimitError = false, 5000);
 				// }
-
 				this.zone.run(() => this.left('join.catch'));
 				throw e;
 			});

@@ -10,7 +10,7 @@ import { toInt, formatDuration, includes, clamp, hasFlag, distanceXY,
 	computeFriendsCRC, removeItem, fromNow } from '../common/utils';
 import * as entities from '../common/entities';
 import { IClient, IgnorePlayer, FindClientByEntityId, AccountService,
-	GetSettings } from './serverInterfaces';
+	GetSettings, ServerPartyMember } from './serverInterfaces';
 import { getModInfo } from './accountUtils';
 import { PartyService } from './services/party';
 import { World, findClientByAccountId, findAllOnlineFriends, goToMap } from './world';
@@ -261,6 +261,25 @@ export class ServerActions implements IServerActions, SocketServer {
 			return;
 
 		switch (action) {
+			case Action.PartyLeave: {
+				if (this.client.party) {
+					this.serverServices.services.party.remove(this.client.party.leader, this.client);
+				}
+				break;
+			}
+			case Action.PartyPvp: {
+				if (this.client.party) {
+					validateBoolean(param, 'param');
+					this.serverServices.services.party.setPvp(this.client, param);
+				}
+				break;
+			}
+			case Action.PartyResetScore: {
+				if (this.client.party) {
+					this.serverServices.services.party.resetScore(this.client);
+				}
+				break;
+			}
 			case Action.CancelSupporterInvite:
 				validateString(param, 'param');
 				// TODO: ...
@@ -668,17 +687,7 @@ export class ServerActions implements IServerActions, SocketServer {
 				throw new Error(`Invalid player action (${playerActionNames[action]}) [${action}]`);
 		}
 	}
-	@Method({ rateLimit: '1/s', binary: [] })
-	leaveParty() {
-		this.updateLastAction();
 
-		if (this.client.isSwitchingMap)
-			return;
-
-		if (this.client.party) {
-			this.serverServices.services.party.remove(this.client.party.leader, this.client);
-		}
-	}
 	@Method({ promise: true, rateLimit: '10/s', binary: [Bin.U32, Bin.U8, Bin.I32, Bin.I32, Bin.Str] })
 	async otherAction(entityId: number, action: ModAction, param: number, param2: number, reason: string) {
 		validateNumber(entityId, 'entityId');
@@ -925,7 +934,8 @@ export class ServerActions implements IServerActions, SocketServer {
 	getPonies(ids: number[]) {
 		const party = this.client.party;
 
-		const createPonyData = ({ pony }: IClient): PonyData => {
+		const createPonyData = ({ client }: ServerPartyMember): PonyData => {
+			const pony = client.pony;
 			return [
 				pony.id,
 				pony.options,
@@ -935,10 +945,9 @@ export class ServerActions implements IServerActions, SocketServer {
 				!!pony.nameBad,
 			];
 		};
-
 		if (party && ids && ids.length && ids.length <= PartyService.getPartyLimit(party.leader)) {
-			const ponies = party.clients
-				.filter(c => includes(ids, c.pony.id))
+			const ponies = party.members
+				.filter(c => includes(ids, c.client.pony.id))
 				.map(createPonyData);
 			this.client.updatePonies(ponies);
 		}
@@ -1186,28 +1195,34 @@ export class ServerActions implements IServerActions, SocketServer {
 	}
 }
 
-function validateNumber(value: number, fieldName: string, allowNull = false) {
+function validateNumber(value: number, fieldName: string, allowNull = false): value is number {
 	if ((typeof value !== 'number' || isNaN(value) || !isFinite(value)) && !(allowNull && value === null)) {
 		throw new Error(`Not a number (${fieldName})`);
 	}
+	return true;
 }
 
-function validateString(value: string, fieldName: string, allowNull = false) {
+function validateString(value: string | null, fieldName: string, allowNull?: true): value is (string | null);
+function validateString(value: string | null, fieldName: string, allowNull?: false): value is string ;
+function validateString(value: string | null, fieldName: string, allowNull = false): value is (string | null) {
 	if (typeof value !== 'string' && !(allowNull && value === null)) {
 		throw new Error(`Not a string (${fieldName})`);
 	}
+	return true;
 }
 
-function validateBoolean(value: boolean, fieldName: string) {
+function validateBoolean(value: boolean, fieldName: string): value is boolean  {
 	if (typeof value !== 'boolean') {
 		throw new Error(`Not a boolean (${fieldName})`);
 	}
+	return true;
 }
 
-function validateObject(value: any, fieldName: string) {
+function validateObject<T>(value: T, fieldName: string): value is T {
 	if (typeof value !== 'object') {
 		throw new Error(`Not an object (${fieldName})`);
 	}
+	return true;
 }
 
 if (DEVELOPMENT) {

@@ -1498,10 +1498,14 @@ export interface PartyMember {
 	leader: boolean;
 	pending: boolean;
 	offline: boolean;
+
+	kills: number;
+	deaths: number;
 }
 
 export interface PartyInfo {
 	leaderId: number;
+	pvp: boolean;
 	members: PartyMember[];
 }
 
@@ -1708,7 +1712,11 @@ export const enum Action {
 	MoneyUpdate,
 	Freeze,
 	SupportUpdate,
-	KickReason
+	KickReason,
+
+	PartyLeave,
+	PartyPvp,
+	PartyResetScore,
 }
 export enum HistoryActionResult {
 	Fail,
@@ -1822,7 +1830,6 @@ export interface IServerActions {
 	getInvites(): Promise<SupporterInvite[]>;
 	expression(expression: number): void;
 	playerAction(entityId: number, action: PlayerAction, param: any): void;
-	leaveParty(): void;
 	otherAction(entityId: number, action: ModAction, param: number, param2: number, reason: string): Promise<void>;
 	setNote(entityId: number, text: string): Promise<void>;
 	setAlert(entityId: number, message: string, expiresIn: number): Promise<void>;

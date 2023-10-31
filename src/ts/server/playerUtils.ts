@@ -1,4 +1,4 @@
-import { IClient, ServerEntity, Reporter, TokenData, ServerMap, HistoryAction, HealthHandler, KillableServerEntity } from './serverInterfaces';
+import { IClient, ServerEntity, Reporter, TokenData, ServerMap, HistoryAction, HealthHandler, KillableServerEntity, PartyPVPState } from './serverInterfaces';
 import { UpdateAccount, findFriendIds } from './db';
 import * as entities from '../common/entities';
 import { isShadowed, isMuted, supporterData } from '../common/admin/adminUtils';
@@ -23,7 +23,7 @@ import { getOriginFromHTTP } from './originUtils';
 import { createPony, getAndFixCharacterState, updateCharacterState } from './characterUtils';
 import {
 	updateEntityOptions, canBoopEntity, findPlayersThatCanBeSitOn, updateEntityState, updateEntityExpression,
-	sendAction, pushUpdateEntityToClient, fixPosition, isHoldingGrapes, stopMoving, updateEntityHealth, isKillable
+	sendAction, pushUpdateEntityToClient, fixPosition, isHoldingGrapes, stopMoving, updateEntityHealth, isKillable, getEntityName
 } from './entityUtils';
 import { replaceEmojis } from '../common/emoji';
 import { expression, parseExpression } from '../common/expressionUtils';
@@ -44,7 +44,7 @@ import { getInventorySlotsCount, holdableMap } from '../common/inventory';
 import { handleItemDrop } from './inventoryServerUtils';
 import { lPickupCoolDownMessage, lYouHaveToDropItemBefAction, lYouHaveToDropItemBefPick } from './langServer';
 import { validateItem } from './controllerUtils';
-import { lAllToysUnlockedOnGiftOpen, lDeathAlcoholOverdose, lDeathMintAlsOverdose, lDeathOutOfHealth, lNotFeelingGood } from './localization/langMisc';
+import { lAllToysUnlockedOnGiftOpen, lDeathAlcoholOverdose, lDeathMintAlsOverdose, lDeathOutOfHealth, lKilledByPlayer, lNotFeelingGood } from './localization/langMisc';
 import { encodeInventory } from '../common/encoders/inventoryEncoder';
 import { removeFromRegion } from './regionUtils';
 import { holdToy, unholdToy } from './toysServer';
@@ -245,9 +245,9 @@ export function createMapUndoRedo() {
 
 export function bindMapUndoRedo(client: IClient, map: ServerMap, editor: boolean) {
 	if (client.party) {
-		const undoRedoClient = client.party.clients.find(c => c.map === map && c.mapUndo);
+		const undoRedoClient = client.party.members.find(c => c.client.map === map && c.client.mapUndo);
 		if (undoRedoClient) {
-			client.mapUndo = undoRedoClient.mapUndo;
+			client.mapUndo = undoRedoClient.client.mapUndo;
 		}
 	}
 	if (!client.mapUndo) {
@@ -357,11 +357,11 @@ export function findClientByEntityId(self: IClient, entityId: number): IClient |
 	}
 
 	if (self.party) { // TODO: remove ?
-		const client = self.party.clients.find(c => c.pony.id === entityId);
+		const client = self.party.members.find(c => c.client.pony.id === entityId);
 
 		if (client) {
 			//this.logger.log('client from party');
-			return client;
+			return client.client;
 		}
 
 		const pending = self.party.pending.find(c => c.client.pony.id === entityId);
@@ -1690,8 +1690,7 @@ export function meleeAttack(client: IClient, weapon: WeaponDescriptionMelee, wor
 			if (ids.length > MAX_HITS) {
 				throw new Error('Hit more entities than allowed');
 			}
-			const entities = ids.map(id => world.getEntityById(id)).filter(e => e && isKillable(e)) as KillableServerEntity[];
-
+			const entities = ids.map(id => world.getEntityById(id)).filter(e => (e && isKillable(e) && e.type !== 1) || (e?.client?.party === client.party && e?.client?.party?.pvp === PartyPVPState.Active)) as KillableServerEntity[];
 			if (entities.length) {
 				for (const entity of entities) {
 					const pony = client.pony;
@@ -1704,7 +1703,7 @@ export function meleeAttack(client: IClient, weapon: WeaponDescriptionMelee, wor
 					const bounds = getHitboxBoundsWorldCords(pony.x, pony.y, pony.state, weapon.entityType);
 					if (bounds) {
 						const hit = pointInXYWH(entity.x, entity.y, bounds.hitbox.x, bounds.hitbox.y, bounds.hitbox.w, bounds.hitbox.h);
-						if (hit && entity.region && includes(entity.region.killables, entity) && (entity.type !== PONY_TYPE || entity.options?.npc)) {
+						if (hit && entity.region && includes(entity.region.killables, entity)) {
 							const dist = distance(entity, bounds.anchor);
 							const maxDist = Math.max(bounds.hitbox.w, bounds.hitbox.h);
 							const totalDamage = 1 - dist / maxDist; //clamp(dist / maxDist, 0.25, 1);
@@ -1712,8 +1711,14 @@ export function meleeAttack(client: IClient, weapon: WeaponDescriptionMelee, wor
 							const maxDamage = weapon.specifications.damage * totalDamage;
 							const damage = random(maxDamage * 0.9, maxDamage || 1) / entities.length;
 							const actualDamage = Math.round(health - damage);
-							if (actualDamage < health){
-								entity.health.set(actualDamage, undefined, client);
+							if (actualDamage < health) {
+								if (entity.client) {
+									const killMsg = entity.client.localization.get(lKilledByPlayer).replace(/\$NAME/g, getEntityName(client.pony, client) || '');
+									entity.health.set(actualDamage, killMsg, client);
+								} else {
+									entity.health.set(actualDamage, undefined, client);
+								}
+
 							}
 						}
 
@@ -1858,7 +1863,7 @@ export function getMapWallLimit(_mapId: string): SupporterDict<number> | undefin
 }
 
 
-export function killPlayer(client: IClient, localizationIndex: string | number) {
+export function killPlayer(client: IClient, localizationIndex: string | number, killer?: IClient) {
 	if (client.dead || client.health.immortal) {
 		return;
 	}
@@ -1869,11 +1874,14 @@ export function killPlayer(client: IClient, localizationIndex: string | number) 
 	clearEffects(client);
 	const id = client.pony.id;
 	stopMoving(client.pony, Date.now());
+	updateEntityState(client.pony, setPonyState(client.pony.state, EntityState.PonyStanding));
 	const msg = typeof localizationIndex === 'string' ? localizationIndex : client.localization.get(localizationIndex);
 	const log = typeof localizationIndex === 'string' ? localizationIndex : DefinedLocalization.getDefault(localizationIndex);
 	client.reporter.systemLog(`Killed "${log}"`);
 	client.announceDeath(id, msg);
-
+	if (client.party) {
+		client.party.onDeath(client, killer);
+	}
 	removeFromRegion(client.pony, client.pony.region!, client.map);
 }
 
@@ -1942,7 +1950,7 @@ export function createMoneyHandler(client: IClient): IClient['money'] {
 }
 
 export function createHealthHandler(client: IClient, currentHealth: number): HealthHandler {
-	const set = (value: number, localizationIndex?: string | number | undefined, _attacker?: IClient) => {
+	const set = (value: number, localizationIndex?: string | number | undefined, attacker?: IClient) => {
 		if (client.dead && value !== 100)
 			return 0;
 
@@ -1962,11 +1970,15 @@ export function createHealthHandler(client: IClient, currentHealth: number): Hea
 
 		ref.current = newHealth;
 		if (ref.current <= 0) {
-			killPlayer(client, localizationIndex || lDeathOutOfHealth);
+			killPlayer(client, localizationIndex || lDeathOutOfHealth, attacker);
 			return 0;
 		} else {
 			updateEntityHealth(client.pony, ref.current);
 		}
+		if (client.party && client.party.pvp === PartyPVPState.Active) {
+			client.party.onHealthUpdate(client);
+		}
+
 		return ref.current;
 	};
 

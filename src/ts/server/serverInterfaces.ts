@@ -66,11 +66,27 @@ export interface ServerNotification {
 	sender?: IClient;
 }
 
+export enum PartyPVPState {
+	None,
+	Activating,
+	Active,
+}
+
+
+export interface ServerPartyMember {
+	deaths: number;
+	kills: number;
+	client: IClient;
+}
+
 export interface ServerParty {
 	id: string;
+	pvp: PartyPVPState;
+	onDeath: (killed: IClient, by?: IClient) => void;
+	onHealthUpdate: (update: IClient) => void;
 	leader: IClient;
 	leaderTimeout?: any;
-	clients: IClient[];
+	members: ServerPartyMember[];
 	pending: { client: IClient; notificationId: number; }[];
 	cleanup?: number;
 }

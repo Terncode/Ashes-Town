@@ -1,6 +1,6 @@
 import { Method, SocketClient, Bin, getMethods } from 'ag-sockets/dist/browser';
 import {
-	MapInfo, WorldState, PartyFlags, Action, NotificationFlags, LeaveReason,
+	MapInfo, WorldState, Action, NotificationFlags, LeaveReason,
 	SayData, MapState, PonyData, FriendStatusData,
 } from './interfaces/interfaces';
 
@@ -42,8 +42,8 @@ export class ClientActionsTemplate implements SocketClient {
 	removeNotification(_id: number) {	}
 	@Method({ binary: [BinEntityId, BinEntityId] })
 	updateSelection(_currentId: number, _newId: number) {}
-	@Method({ binary: [[BinEntityId, Bin.U8]] })
-	updateParty(_party: [number, PartyFlags][] | undefined) {	}
+	@Method({ binary: [Bin.U8Array] })
+	updateParty(_party: Uint8Array | undefined) {	}
 	@Method({ binary: [[BinEntityId, Bin.Obj, Bin.U8Array, Bin.U8Array, BinEntityPlayerState, Bin.Bool]] })
 	updatePonies(_ponies: PonyData[]) {	}
 	@Method({ binary: [Bin.Obj, Bin.Bool] })

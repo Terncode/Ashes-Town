@@ -853,8 +853,8 @@ export function createCommands(world: World): Command[] {
 					const partyMaps = world.maps.filter(m => m.instance === partyId);
 					for (const partyMap of partyMaps) {
 						partyMap.state.weather = weather;
-						for (const partyClients of client.party.clients) {
-							if (partyClients.map === partyMap) partyClients.mapUpdate(partyMap.state);
+						for (const partymembers of client.party.members) {
+							if (partymembers.client.map === partyMap) partymembers.client.mapUpdate(partyMap.state);
 						}
 					}
 				} else {

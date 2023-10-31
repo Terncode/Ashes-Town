@@ -356,8 +356,8 @@ function sayToParty(client: IClient, message: string, type: MessageType) {
 	} else if (isMutedOrShadowed(client)) {
 		sayTo(client, client.pony, message, type);
 	} else {
-		for (const c of client.party.clients) {
-			sayTo(c, client.pony, message, type);
+		for (const c of client.party.members) {
+			sayTo(c.client, client.pony, message, type);
 		}
 	}
 }
