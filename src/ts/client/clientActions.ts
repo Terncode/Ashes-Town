@@ -339,7 +339,6 @@ export class ClientActions extends ClientActionsTemplate {
 					DEVELOPMENT && console.error('Announcing pvp while not in party!');
 					return;
 				}
-				console.log('dlkfjghhklj');
 				const party = this.game.__party;
 				this.apply(() => {
 					party.pvp = partyUpdate.pvp;
