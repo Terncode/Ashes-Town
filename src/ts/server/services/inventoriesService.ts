@@ -1,11 +1,11 @@
-import { SECOND } from '../common/constants';
-import { InventoryObject } from '../common/interfaces/interfaces';
-import { /* cloneDeep, */ attachDebugMethod, isErrorAlike } from '../common/utils';
-import { updateAccount } from './db';
-import { createReporter } from './reporter';
-import { IClient } from './serverInterfaces';
-import { World } from './world';
-import { emptyInventory, getInventorySlotsCount } from '../common/inventory';
+import { SECOND } from '../../common/constants';
+import { InventoryObject } from '../../common/interfaces/interfaces';
+import { /* cloneDeep, */ isErrorAlike } from '../../common/utils';
+import { updateAccount } from '../db';
+import { createReporter } from '../reporter';
+import { IClient, IClientService } from '../serverInterfaces';
+import { World } from '../world';
+import { emptyInventory, getInventorySlotsCount } from '../../common/inventory';
 import { debounce } from 'lodash';
 
 /*
@@ -31,21 +31,21 @@ interface InventoryMap {
 	[key: string]: InventoryUpdate;
 }
 
-export class InventoriesHandler {
+export class InventoriesService implements IClientService {
 	private readonly saveTime = SECOND * 5;
 	private updateAccount = updateAccount;
 	private inventoryMap: InventoryMap = {};
 
-	constructor(private world: World) {
-		attachDebugMethod('InventoriesHandler', this);
+	constructor(private world: () => World) {
+
 	}
 	public static emptyInventoryObject(client?: IClient): InventoryObject {
 		return emptyInventory(getInventorySlotsCount(client ? client.supporter : undefined));
 	}
-	async clientJoin(client: IClient) {
+	clientConnected(client: IClient) {
 		if (this.inventoryMap[client.accountId])
 			return;
-		const inventory = client.account.inventory ? client.account.inventory : InventoriesHandler.emptyInventoryObject(client);
+		const inventory = client.account.inventory ? client.account.inventory : InventoriesService.emptyInventoryObject(client);
 
 		this.inventoryMap[client.accountId] = {
 			inventory,
@@ -54,13 +54,13 @@ export class InventoriesHandler {
 			autoSave: false,
 			debounceSave: debounce(() => this.storeInventoryDebounce(client.accountId), this.saveTime) as DebounceFunction
 		};
-		return this.getClientInventory(client);
+		this.getClientInventory(client);
 	}
-	clientLeave(client: IClient) {
+	async clientDisconnected(client: IClient) {
 		if (this.inventoryMap[client.accountId]) {
 			client.account.inventory = this.inventoryMap[client.accountId].inventory;
 		}
-		return this.forceSaveInventoryByAccountId(client.accountId);
+		await this.forceSaveInventoryByAccountId(client.accountId);
 	}
 	storeInventoryClient(client: IClient, inventory: InventoryObject) {
 		return this.storeInventory(client.accountId, inventory);
@@ -82,7 +82,7 @@ export class InventoriesHandler {
 				autoSave: false,
 				debounceSave: debounce(() => this.storeInventoryDebounce(accountId), this.saveTime) as DebounceFunction,
 			};
-			createReporter(this.world.server, accountId).error(new Error('Client ref does not exist'));
+			createReporter(this.world().server, accountId).error(new Error('Client ref does not exist'));
 		}
 		return true;
 	}
@@ -103,9 +103,9 @@ export class InventoriesHandler {
 				await this.updateAccount(accountId, { inventory: obj.inventory});
 			} catch (error) {
 				if (isErrorAlike(error)) {
-					createReporter(this.world.server, accountId).error(error as Error, 'Unable to save inventory');
+					createReporter(this.world().server, accountId).error(error as Error, 'Unable to save inventory');
 				} else {
-					createReporter(this.world.server, accountId).error(new Error(JSON.stringify(error)), 'Unable to save inventory');
+					createReporter(this.world().server, accountId).error(new Error(JSON.stringify(error)), 'Unable to save inventory');
 				}
 				setTimeout(() => {
 					this.forceSaveInventoryByAccountId(accountId);
@@ -130,8 +130,8 @@ export class InventoriesHandler {
 			//return cloneDeep(existingInventory.inventory); // slower and safer but create not very good for gc
 			return existingInventory.inventory; // faster but can be risky if database cannot catch up
 		}
-		createReporter(this.world.server, accountId).error(new Error('Unable to obtain client inventory'));
-		return InventoriesHandler.emptyInventoryObject({ supporter: undefined} as IClient);
+		createReporter(this.world().server, accountId).error(new Error('Unable to obtain client inventory'));
+		return InventoriesService.emptyInventoryObject({ supporter: undefined} as IClient);
 	}
 	async storeInventoryDebounce(accountId: string) {
 		if (!this.inventoryMap[accountId])
@@ -149,9 +149,9 @@ export class InventoriesHandler {
 			}
 		} catch (error) {
 			if (isErrorAlike(error)) {
-				createReporter(this.world.server, accountId).error(error as Error, 'Unable to save inventory');
+				createReporter(this.world().server, accountId).error(error as Error, 'Unable to save inventory');
 			} else {
-				createReporter(this.world.server, accountId).error(new Error(JSON.stringify(error)), 'Unable to save inventory');
+				createReporter(this.world().server, accountId).error(new Error(JSON.stringify(error)), 'Unable to save inventory');
 			}
 			obj.debounceSave();
 		}

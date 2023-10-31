@@ -1,6 +1,7 @@
 import { UNHIDE_TIMEOUT } from '../../common/constants';
 import { reportInviteLimitAccount, reportFriendLimitAccount } from '../api/admin-accounts';
 import { SupporterInvite } from '../db';
+import { InventoriesService } from './inventoriesService';
 import { log } from '../logger';
 import { reportInviteLimit } from '../reporting';
 import { IClient, IClientService } from '../serverInterfaces';
@@ -16,21 +17,25 @@ import { PlayerTradeService } from './playerTradeService';
 import { SupporterInvitesService } from './supporterInvites';
 import { TemporaryEntities } from './temporaryEntities';
 
-interface Services {
-    notifications: NotificationService,
-    party: PartyService,
-    items: ItemsService,
-    money: MoneyTransferService,
-    playerTrade: PlayerTradeService,
-    supporterInvites: SupporterInvitesService,
-    friends: FriendsService,
-    hiding: HidingService,
+interface SererServices {
+    inventory: InventoriesService;
+	notifications: NotificationService;
+    party: PartyService;
+    items: ItemsService;
+    money: MoneyTransferService;
+    playerTrade: PlayerTradeService;
+    supporterInvites: SupporterInvitesService;
+    friends: FriendsService;
+    hiding: HidingService;
     freeze: FreezeService;
 	temporaryEntities: TemporaryEntities;
  }
 
-export interface ServerServices extends Required<IClientService> {
-    services: Services,
+export interface ServerServices {
+    services: SererServices,
+	clientDisconnected(client: IClient): Promise<void>;
+    clientConnected(client: IClient): Promise<void>;
+	clientOnMapChange(client: IClient): Promise<void>;
 }
 
 export function createServices(world: () => World, ignorePlayer: (client: IClient, target: IClient, ignored: boolean) => void): ServerServices {
@@ -48,9 +53,11 @@ export function createServices(world: () => World, ignorePlayer: (client: IClien
 	const friends = new FriendsService(notifications, reportFriendLimitFunc);
 	const hiding = new HidingService(UNHIDE_TIMEOUT, notifications, accountId => findClientByAccountId(world(), accountId), log);
 	const freeze = new FreezeService(notifications, hiding, ignorePlayer, world);
+	const inventory = new InventoriesService(world);
 	const temporaryEntities = new TemporaryEntities();
 
-	const services: Services = {
+	const services: SererServices = {
+		inventory,
 		notifications,
 		party,
 		items,
@@ -65,7 +72,7 @@ export function createServices(world: () => World, ignorePlayer: (client: IClien
 
 	const clientConnected: IClientService[] = [];
 	const clientDisconnected: IClientService[] = [];
-	const clientOnMapChange:  IClientService[] = [];
+	const clientOnMapChange: IClientService[] = [];
 
 	for (const service of Object.values(services) as IClientService[]) {
 		if (service.clientConnected) {
@@ -79,22 +86,44 @@ export function createServices(world: () => World, ignorePlayer: (client: IClien
 		}
 	}
 
+	const promiseResolver = () => {
+		let pr: Promise<void>[] = [];
+		return {
+			next: (any: void | Promise<void>) => {
+				if (any instanceof Promise) {
+					if (!pr)
+						pr = [any];
+					else
+						pr.push(any);
+				}
+				return pr;
+			},
+			resolve: () => pr ? Promise.all(pr).then(() => Promise.resolve()): Promise.resolve(),
+		};
+	};
+
 	return {
 		services,
 		clientConnected: client => {
+			const r = promiseResolver();
 			for (let i = 0; i < clientConnected.length; i++) {
-				clientConnected[i].clientConnected!(client);
+				r.next(clientConnected[i].clientConnected!(client));
 			}
+			return r.resolve();
 		},
 		clientDisconnected: client => {
+			const r = promiseResolver();
 			for (let i = 0; i < clientDisconnected.length; i++) {
-				clientDisconnected[i].clientDisconnected!(client);
+				r.next(clientDisconnected[i].clientDisconnected!(client));
 			}
+			return r.resolve();
 		},
 		clientOnMapChange: client => {
+			const r = promiseResolver();
 			for (let i = 0; i < clientOnMapChange.length; i++) {
-				clientOnMapChange[i].clientOnMapChange!(client);
+				r.next(clientOnMapChange[i].clientOnMapChange!(client));
 			}
+			return r.resolve();
 		},
 	};
 }

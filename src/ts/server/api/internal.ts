@@ -395,16 +395,16 @@ export const createInventoryModifier =
 			async (accountId: string, modify: boolean, inventory?: InventoryObject) => {
 				if (modify) {
 					if (inventory) {
-						world.inventories.storeInventory(accountId, inventory);
+						world.serverServices.services.inventory.storeInventory(accountId, inventory);
 						const client = findClientByAccountId(world, accountId);
 						if (client) {
-							const updateInv = world.inventories.getClientInventory(client);
+							const updateInv = world.serverServices.services.inventory.getClientInventory(client);
 							client.syncInventory(encodeInventory(updateInv));
 						}
 					}
 					return undefined;
 				} else {
-					return world.inventories.getAccountInventory(accountId);
+					return world.serverServices.services.inventory.getAccountInventory(accountId);
 				}
 			};
 

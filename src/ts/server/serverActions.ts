@@ -44,7 +44,7 @@ import { lBanMessageText } from './localization/langServerActions';
 import { decodePlayerTradeDeal, decodeTradeHash } from '../common/encoders/userInteractable';
 import { holdWeapons, isMeleeWeapon } from '../common/weapons';
 import { getTile } from '../common/tileUtils';
-import { ServerServices } from './services/clientServicers';
+import { ServerServices } from './services/clientServices';
 import { ServerConfig } from '../common/interfaces/settingsInterfaces';
 import { AuditLogAction } from '../common/interfaces/adminInterfaces';
 import { mockPaletteManager } from '../common/paletteManager';
@@ -99,11 +99,14 @@ export class ServerActions implements IServerActions, SocketServer {
 	private get map() {
 		return this.client.map;
 	}
-	connected() {
+	async connected() {
 		this.client.connectedTime = Date.now();
 		this.client.lastPacket = Date.now();
 		this.client.loading = true;
-
+		const disconnectSave = this.world.disconnectSaving.get(this.client.accountId);
+		if (disconnectSave) {
+			await disconnectSave;
+		}
 		const state = getHoldItemName(this.client.pony);
 		this.client.reporter.systemLog(`joined [${this.server.id}] as "${this.client.characterName}" (h:${state}) [${this.client.ip}]`);
 
@@ -140,17 +143,19 @@ export class ServerActions implements IServerActions, SocketServer {
 		const heldItem = getHoldItemName(this.client.pony);
 		this.client.reporter.systemLog(`left [${this.server.id}] (${leaveReason}) "${name}" (h:${heldItem}) cid: ${this.client.characterId}  (${formatDuration(duration)})`);
 		this.world.leaveClient(this.client);
-		this.serverServices.clientDisconnected(this.client);
 		//this.client.reporter.systemLog(`Left inventory: ${JSON.stringify(this.client.inventory.get())}`);
 		const promises: Promise<any>[] = [
+			this.serverServices.clientDisconnected(this.client),
 			this.accountService.updateAccount(this.client.accountId, { lastVisit: new Date(), state: this.account.state }),
-			this.world.inventories.clientLeave(this.client)
 		];
 		if (hasBeenInGame) {
 			promises.push(this.accountService.updateCharacterState(this.client.characterId, state));
 		}
+		const promisesMerged = Promise.all(promises);
 
-		await Promise.all(promises);
+		this.world.disconnectSaving.set(this.client.accountId, promisesMerged);
+		await promisesMerged;
+		this.world.disconnectSaving.delete(this.client.accountId);
 	}
 	@Method({ rateLimit: '1/s', binary: [], promise: true })
 	async ping() {}

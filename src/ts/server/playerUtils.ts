@@ -38,7 +38,7 @@ import { saySystem, sayTo } from './chat';
 import { clamp, random } from '../lodash';
 import { WallController } from './controllers/wallController';
 import { Language, DefinedLocalization } from '../common/localization';
-import { InventoriesHandler } from './inventoriesHandler';
+import { InventoriesService } from './services/inventoriesService';
 import { getTradeEntity } from './tradeItems';
 import { getInventorySlotsCount, holdableMap } from '../common/inventory';
 import { handleItemDrop } from './inventoryServerUtils';
@@ -83,7 +83,7 @@ export function createClientAndPony(
 
 	client.characterState = state;
 	const pony = createPony(account, character, state);
-	pony.client = createClient(client, account, friends, hides, character, pony, world.getMainMap(), reporter, origin, world.inventories as any);
+	pony.client = createClient(client, account, friends, hides, character, pony, world.getMainMap(), reporter, origin, world.serverServices.services.inventory as any);
 	centerCameraOn(client.camera, pony);
 }
 
@@ -109,7 +109,7 @@ function isMobileUserAgent(userAgent?: string) {
 
 export function createClient(
 	client: IClient, account: IAccount, friends: string[], hides: string[], character: ICharacter, pony: ServerEntity,
-	defaultMap: ServerMap, reporter: Reporter, origin: IOriginInfo | undefined, inventoriesHandler: InventoriesHandler,
+	defaultMap: ServerMap, reporter: Reporter, origin: IOriginInfo | undefined, inventoriesHandler: InventoriesService,
 ): IClient {
 	updateClientCharacter(client, character);
 
@@ -1927,7 +1927,7 @@ export function getOriginFromClient(client: IClient) {
 	return client.originalRequest && getOriginFromHTTP(client.originalRequest);
 }
 
-export function createClientInventory(client: IClient, inventoriesHandler: InventoriesHandler): IClient['inventory'] {
+export function createClientInventory(client: IClient, inventoriesHandler: InventoriesService): IClient['inventory'] {
 	return {
 		get: () => inventoriesHandler.getClientInventory(client),
 		save: (inv: InventoryObject) => inventoriesHandler.storeInventoryClient(client, inv),

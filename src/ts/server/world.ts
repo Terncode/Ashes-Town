@@ -60,7 +60,6 @@ import { createBoatRentalsMap } from './maps/boatrentals';
 import { createHouse2Map } from './maps/house2Map';
 import { CloudController } from './controllers/cloudController';
 import { WallController } from './controllers/wallController';
-import { InventoriesHandler } from './inventoriesHandler';
 import { correctedClientInventory } from './inventoryServerUtils';
 import { lDeathDrowned, lDeathRadioActive, lShrunkInventory } from './localization/langMisc';
 import { isFlying } from '../common/entities/entityUtils';
@@ -74,7 +73,7 @@ import { lUpdateNotif1 } from '../common/localization/langCommon';
 import { stringifyInventory } from '../common/inventory';
 import { getWriterBuffer } from '../common/binary/binaryWriter';
 import { createMainMapOld } from './maps/mainMapOld';
-import { ServerServices } from './services/clientServicers';
+import { ServerServices } from './services/clientServices';
 import { IAccount } from '../common/interfaces/dbInterfaces';
 import { ServerConfig, ServerLiveSettings } from '../common/interfaces/settingsInterfaces';
 import { Season, Holiday, Weather } from '../common/interfaces/commonInterfaces';
@@ -115,10 +114,10 @@ export class World {
 	};
 	activeClients = new ClientsMapper();
 	joinQueue = new ClientsMapper();
+	disconnectSaving = new Map<string, Promise<any>>();
 	mapSwitchQueue: MapSwitch[] = [];
 	now = 0;
 	start = 0;
-	inventories: InventoriesHandler;
 	// mapPools = new Map<string, Pool<ServerMap>>();
 	private maxId = 0 >>> 0;
 	offlineClients = new ClientsMapper(true);
@@ -135,7 +134,6 @@ export class World {
 		private readonly liveSettings: ServerLiveSettings,
 		private readonly socketStats: SocketStats,
 	) {
-		this.inventories = new InventoriesHandler(this);
 		// this.mapPools.set('island', createPool(10, () => createIslandMap(this, true), resetIslandMap));
 		// this.mapPools.set('house', createPool(10, () => createHouseMap(this, true), resetHouseMap));
 
@@ -772,6 +770,11 @@ export class World {
 		this.joinQueue.pushClient(client);
 	}
 	joinClientToWorld(client: IClient) {
+		if (this.disconnectSaving.has(client.accountId)) {
+			this.joinQueue.pushClient(client);
+			return;
+		}
+
 		timingStart('joinClientToWorld()');
 
 		const key = this.getReserveKey(client);
@@ -817,23 +820,6 @@ export class World {
 		client.worldState(this.getState(), true);
 		client.mapState(getMapInfo(client.map), client.map.state);
 
-		this.inventories.clientJoin(client);
-		correctedClientInventory(client);
-		if (client.inventory.get().items.length > client.inventory.size()) {
-			const id = this.serverServices.services.notifications.addNotification(client, {
-				id: 0,
-				sender: client,
-				name: '',
-				entityId: client.pony.id,
-				message: client.localization.get(lShrunkInventory),
-				flags: NotificationFlags.Accept,
-				accept : () => {
-					this.serverServices.services.notifications.removeNotification(client, id);
-				},
-			});
-		}
-
-		client.inventory.sync();
 		client.actionParam(-1, Action.MoneyUpdate, client.money.get());
 		if (this.getSettings().verboseLogging) {
 			client.reporter.systemLog(`Join inventory: ${stringifyInventory(client.inventory.get())}`);
@@ -904,7 +890,26 @@ export class World {
 				}
 			}
 		}
-		this.serverServices.clientConnected(client);
+		this.serverServices.clientConnected(client).then(() => {
+			if (client.offline) return;
+			correctedClientInventory(client);
+			if (client.inventory.get().items.length > client.inventory.size()) {
+				const id = this.serverServices.services.notifications.addNotification(client, {
+					id: 0,
+					sender: client,
+					name: '',
+					entityId: client.pony.id,
+					message: client.localization.get(lShrunkInventory),
+					flags: NotificationFlags.Accept,
+					accept : () => {
+						this.serverServices.services.notifications.removeNotification(client, id);
+					},
+				});
+			}
+			client.inventory.sync();
+		});
+
+
 		timingEnd();
 	}
 	getClientByEntityId(entityId: number) {

@@ -42,7 +42,7 @@ import { isDrunk } from '../common/entities/entityUtils';
 import { updateEntityOptions } from './entityUtils';
 import { inventoryStoreHoldableItem } from './inventoryServerUtils';
 import { inventoryItems, sortInventory } from '../common/inventory';
-import { InventoriesHandler } from './inventoriesHandler';
+import { InventoriesService } from './services/inventoriesService';
 import { hasToyUnlocked, toys, toysCount} from '../common/toys';
 import { getCollectedToysCount } from './toysServer';
 import { getRegionGlobal } from '../common/region';
@@ -1121,7 +1121,7 @@ export function createCommands(world: World): Command[] {
 			}
 		}),
 		DEVELOPMENT && command(['invtest'], '/invtest - add inventory items', 'admin', async ({ }, client, message) => {
-			const inventory = InventoriesHandler.emptyInventoryObject(client);
+			const inventory = InventoriesService.emptyInventoryObject(client);
 
 			const items: CreateInventoryItem[] = [];
 			inventoryItems.forEach((item) => {

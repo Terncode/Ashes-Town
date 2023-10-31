@@ -478,7 +478,7 @@ export interface ActivePickable extends ActiveIntractableInterface {
 }
 
 export interface IClientService {
-    clientDisconnected?(client: IClient): void;
-    clientConnected?(client: IClient): void;
-	clientOnMapChange?(client: IClient): void;
+    clientDisconnected?(client: IClient): void | Promise<void>;
+    clientConnected?(client: IClient): void | Promise<void>;
+	clientOnMapChange?(client: IClient): void | Promise<void>;
 }

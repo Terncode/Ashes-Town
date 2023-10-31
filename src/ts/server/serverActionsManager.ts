@@ -26,7 +26,7 @@ import { updateCharacterState } from './characterUtils';
 import { config } from './config';
 import { parseSeason, parseHoliday } from '../common/utils';
 import { ClientActionsTemplate } from '../common/clientActionsTemplate';
-import { createServices } from './services/clientServicers';
+import { createServices } from './services/clientServices';
 import { IAccount } from '../common/interfaces/dbInterfaces';
 import { ServerConfig, Settings } from '../common/interfaces/settingsInterfaces';
 

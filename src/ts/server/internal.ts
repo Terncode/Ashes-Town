@@ -14,7 +14,7 @@ import { EndPoints } from './api/admin';
 import { UserError } from './userError';
 import { AdminService } from './services/adminService';
 import { InventoryObject } from '../common/interfaces/interfaces';
-import { InventoriesHandler } from './inventoriesHandler';
+import { InventoriesService } from './services/inventoriesService';
 import { ServerStatus, InternalLoginServerState, InternalLoginApi, InternalGameServerState, InternalApi } from '../common/interfaces/apisInterfaces';
 import { IAccount, ICharacter } from '../common/interfaces/dbInterfaces';
 // import { taskQueue } from './utils/taskQueue';
@@ -224,7 +224,7 @@ export async function getAccountInventory(accountId: string): Promise<InventoryO
 		}
 	}
 	const account = await Account.findById(accountId);
-	return account && account.inventory ? account.inventory : InventoriesHandler.emptyInventoryObject();
+	return account && account.inventory ? account.inventory : InventoriesService.emptyInventoryObject();
 }
 export async function setAccountInventory(accountId: string, inventoryObject: InventoryObject): Promise<void> {
 	const onlineServers = servers.filter(s => !s.state.dead);
