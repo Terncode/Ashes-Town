@@ -85,7 +85,6 @@ function handleAddEntity(game: PonyTownGame, region: Region, update: DecodedUpda
 	entity.vx = vx;
 	entity.vy = vy;
 	entity.playerState = playerState || EntityPlayerState.None;
-
 	addEntityToMapRegion(game.__map, region, entity);
 
 	if (isPony(entity)) {
@@ -287,7 +286,6 @@ export function handleUpdateEntity(game: PonyTownGame, update: DecodedUpdate) {
 }
 
 export function handleUpdatePonies(game: PonyTownGame, ponies: PonyData[]) {
-	console.log(ponies);
 	for (const [id, options = {}, name, info, playerState, nameBad] of ponies) {
 		const decodedName = name && decodeStringFromUint8Array(name) || undefined;
 		const filteredName = filterEntityName(game, decodedName, nameBad);
