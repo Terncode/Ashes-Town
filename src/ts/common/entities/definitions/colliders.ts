@@ -1,7 +1,7 @@
 import { tileWidth, tileHeight } from '../../constants';
 import { EntityFlags } from '../../interfaces/interfaces';
 import { mixColliderRect, mixFlags, modifyCollidersToNoneFlyable, mixColliders, taperColliderNE, taperColliderNW, taperColliderSE, taperColliderSW, mixBounds, mixTrigger, mixInteract, collider } from '../mixins';
-import { transformColliders } from '../mixins';
+import { rotateColliders } from '../mixins';
 import { cliffTall, woodenFenceTall } from '../quickMix';
 import { registerMix, n } from '../register';
 
@@ -92,14 +92,14 @@ export const collider125x3 = registerMix(n('collider-125x3'), mixColliderRect(0,
 export const collider125x4 = registerMix(n('collider-125x4'), mixColliderRect(0, 0, 1.5 * tileWidth, 4 * tileHeight, false, true), mixBounds(0, 0, 1.25 * tileWidth, 4 * tileHeight), mixFlags(EntityFlags.StaticY));
 
 export const colliderCargoDoorDiagLeft = registerMix(n(`colliderCargoDoorDiagLeft`),
-	mixColliders(...transformColliders([collider(0, 0, 50, 32, true, true)], 30))
+	mixColliders(...rotateColliders([collider(0, 0, 50, 32, true, true)], 30))
 );
 export const colliderCargoDoorDiagRight = registerMix(n(`colliderCargoDoorDiagRight`),
-	mixColliders(...transformColliders([collider(0, 0, 50, 32, true, true)], 330))
+	mixColliders(...rotateColliders([collider(0, 0, 50, 32, true, true)], 330))
 );
 
 export const collider45deg = registerMix(n(`collider-45deg`),
-	mixColliders(...transformColliders([collider(-15, -7, 50, 25, false, true)], 45/* degrees */     /*, x, y anchor*/))
+	mixColliders(...rotateColliders([collider(-15, -7, 50, 25, false, true)], 45/* degrees */     /*, x, y anchor*/))
 );
 export const coltest1 = registerMix(n('coltest2'),
 	mixColliders(

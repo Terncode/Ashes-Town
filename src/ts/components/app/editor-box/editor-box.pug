@@ -110,33 +110,6 @@
 							| y
 						.col-3
 							input.form-control([(ngModel)]="entityLightSpriteY" type="number")
-				//- colliders
-				div(*ngIf="hasColliders")
-					.row.form-group.mb-1(*ngFor="let points of colliders; let i = index")
-						label.col.col-form-label
-							| collider {{ i }}
-							button.btn((click)="copyCollider(i)")
-								fa-icon([icon]="clipboardIcon")
-						.col
-							label
-							| x
-							smart-number-input([value]="getColliderValue(i, 'x')" (valueChange)="setColliderValue(i, 'x', $event)" type="number" renderArrows="false")
-						.col
-							label
-							| y
-							smart-number-input([value]="getColliderValue(i, 'y')" (valueChange)="setColliderValue(i, 'y', $event)" type="number" renderArrows="false")
-						.col
-							label
-							| w
-							smart-number-input([value]="getColliderValue(i, 'w')" (valueChange)="setColliderValue(i, 'w', $event)" type="number" renderArrows="false")
-						.col
-							label
-							| h
-							smart-number-input([value]="getColliderValue(i, 'h')" (valueChange)="setColliderValue(i, 'h', $event)" type="number" renderArrows="false")
-						//- .col
-						//- 	label
-						//- 	| exact
-						//- 	custom-checkbox([checked]="getColliderValue(i, 'exact')" (checkedChanged)="setColliderValue(i, 'exact', $event)")
 		.dropdown-menu.p-0.editor-wp(*ngIf="hasEntitiesWayPoints")
 			.px-2
 				div

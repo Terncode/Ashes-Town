@@ -101,7 +101,7 @@ function getColliderBounds(colliders: Collider[]) {
 	return bounds;
 }
 
-function roundedColliderList(x: number, y: number, w: number, h: number, stepsCount: number, tall = true) {
+export function roundedColliderList(x: number, y: number, w: number, h: number, stepsCount: number, tall = true) {
 	const list: Collider[] = [];
 	const steps = predefinedSteps[stepsCount];
 
@@ -130,7 +130,7 @@ function transformRotate(x: number, y: number, /* anchor */ ax: number, ay: numb
 	return { x: xx + ax, y: yy + ay };
 }
 
-export function transformColliders(colliders: Collider[], degrees: number, ax?: number, ay?: number) {
+export function rotateColliders(colliders: Collider[], degrees: number, ax?: number, ay?: number) {
 	const minX = Math.min(...colliders.map(c => c.x));
 	const minY = Math.min(...colliders.map(c => c.y));
 	const maxW = Math.max(...colliders.map(c => c.w));
@@ -162,7 +162,7 @@ export function transformColliders(colliders: Collider[], degrees: number, ax?: 
 			}
 		}
 	}
-	newColliders.sort((a,b) => a.w > b.w ? 1 : -1);
+	newColliders.sort((a,b) => a.y > b.y ? 1 : -1);
 	const merge: Collider[] = [];
 	if (newColliders.length) {
 		let y = newColliders[0].y;
@@ -180,7 +180,7 @@ export function transformColliders(colliders: Collider[], degrees: number, ax?: 
 			}
 		}
 	}
-	return merge;
+	return newColliders;
 }
 
 export function mixColliderRect(x: number, y: number, w: number, h: number, tall = true, exact = false): MixinEntity {
@@ -315,6 +315,45 @@ export function triangleColliderNE(x: number, y: number, w: number, h: number, t
 		colliders.push(collider(x, y + iy, w + ix, 1, tall));
 	}
 
+	return colliders;
+}
+
+
+function isInsideTriangle(x: number, y: number, x1: number, y1: number, x2: number, y2: number, x3: number, y3: number): boolean {
+	const area = 0.5 * (-y2 * x3 + y1 * (-x2 + x3) + x1 * (y2 - y3) + x2 * y3);
+	const s = 1 / (2 * area) * (y1 * x3 - x1 * y3 + (y3 - y1) * x + (x1 - x3) * y);
+	const t = 1 / (2 * area) * (x1 * y2 - y1 * x2 + (y1 - y2) * x + (x2 - x1) * y);
+	return s > 0 && t > 0 && 1 - s - t > 0;
+}
+
+export function triangleCollider(x1: number, y1: number, x2: number, y2: number, x3: number, y3: number, tall: boolean, exact:boolean) {
+	const xMax = Math.max(x1, x2, x3);
+	const yMax = Math.max(y1, y2, y3);
+	const xMin = Math.min(x1, x2, x3);
+	const yMin = Math.min(y1, y2, y3);
+	const colliders: Collider[] = [];
+	let colliderBuilder: Collider | undefined;
+	for (let y = yMin; y < yMax; y++) {
+		if (colliderBuilder) {
+			colliders.push(colliderBuilder);
+			colliderBuilder = undefined;
+		}
+		for (let x = xMin; x < xMax; x++) {
+			if (isInsideTriangle(x, y, x1, y1, x2, y2, x3, y3)) {
+				if (!colliderBuilder) {
+					colliderBuilder = {x, y, w: 1, h:1, tall, exact };
+				} else {
+					colliderBuilder.w++;
+				}
+			} else {
+				if (colliderBuilder) {
+					colliders.push(colliderBuilder);
+					colliderBuilder = undefined;
+					break;
+				}
+			}
+		}
+	}
 	return colliders;
 }
 
