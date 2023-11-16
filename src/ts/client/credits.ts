@@ -311,7 +311,7 @@ export const ARTISTS: Contributors[] = [
 			{
 				name: 'DefinitelyACow',
 				title: 'HAM radio set, big radio',
-				links: ['https://twitter.com/DefinitelyACow']
+				links: ['https://instagram.com/definitely_a_cow']
 			},
 			{
 				name: 'Awokens',
