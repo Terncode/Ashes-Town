@@ -4183,7 +4183,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.buildingDockPlank2(80.78125 - jjd, newY + 68));
 	add(entities.buildingDockPlank4(81.0625 - jjd, newY + 68));
 	add(entities.buildingDock(78.4375 - jjd, newY + 68));
-	add(entities.buildingDockNaves(78.4375 - jjd, 84));
+	add(entities.buildingDockNaves(78.4375 - jjd, 83.75));
 	const buildingDockSign1 = add(entities.buildingDockSign(81.1875 - jjd, newY + 68));
 	setEntityName(buildingDockSign1, 'Boat rentals ');
 	add(entities.boards1B(77.78125 - jjd, newY + 68));
@@ -9728,7 +9728,7 @@ export function createMainMap(world: World): ServerMap {
 	const spawnableRaider3: AutoSpawnable = {
 		spawnables: [
 			//batty
-			{ name: 'Razorwing', info: 'JBN5aYP/+w8A//D/lP93TGv/hkVO/3FATf9sAgL/raiu/x6Q//9dUGX/Niw9//+lAP97BAT/NiwW/1NGKv87MTv/ZlJz/3lpgwBQOl7/6wKbAFQiAASFCAQB5QAJ+CAQhYcLAxzBwwAiqAVNKAUEAilwAAYI0ANS4SOfCicOC2GChBzYQAQkQke6ICSD4IAwDYEIQxABAAFBgB5BgB4BAABiAYSUwA==' }
+			{ name: 'Razorwing', info: 'JBN5aYP/+w8A//D/lP93TGv/hkVO/3FATf9sAgL/raiu/x6Q//9dUGX/Niw9//+lAP97BAT/NiwW/1NGKv87MTv/ZlJz/3lpgwBQOl7/6wKbAFQiAASFCAQB5QAJ+CAQhYcLAxzBwwAiqAVNKAUEAilwAAYI0ANS4SOfCicOC2GChBzYQAQkQke6ICSD4IAwDYEIQxABAgFBgB5BgB4BAABiAYSUwA==' }
 		],
 		doNotDespawn: true,
 		spawnSafe: point(10.5, 117),

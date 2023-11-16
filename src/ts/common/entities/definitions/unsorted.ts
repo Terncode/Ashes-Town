@@ -1486,7 +1486,7 @@ export const buildingDockPlank1 = doodad(n('buildingDockPlank1'), sprites.buildi
 export const buildingDockPlank2 = doodad(n('buildingDockPlank2'), sprites.building_dock_plank2, 0, 130, 0);
 export const buildingDockPlank3 = doodad(n('buildingDockPlank3'), sprites.building_dock_plank3, 0, 130, 0);
 export const buildingDockPlank4 = doodad(n('buildingDockPlank4'), sprites.building_dock_plank4, 0, 130, 0);
-export const buildingDockNaves = doodad(n('buildingDockNaves'), sprites.building_dock_naves, -8, 72, 0, mixOrder(1),
+export const buildingDockNaves = doodad(n('buildingDockNaves'), sprites.building_dock_naves, -8, 69, 0, mixOrder(1),
 	mixColliderRect(2, -28, 70, 26), modifyCollidersToNoneFlyable());
 export const buildingDockSign = doodad(n('buildingDockSign'), sprites.building_dock_sign, 18, 55, 0, mixOrder(1));
 

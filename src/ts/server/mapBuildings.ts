@@ -80,6 +80,7 @@ export function house6 (x: number, y: number, add: AddFunction) {
 
 export function house7(x: number, y: number, add: AddFunction) {
 	add(entities.mainmapHouse7base(x, y));
+	add(entities.mainmapHouse7roof(x + 0.65625, y + 0.75));
 	add(entities.collider4x4nofly(x - 2.1875, y - 3.75));
 	add(entities.collider4x4nofly(x + 1.4375, y - 3.75));
 }
