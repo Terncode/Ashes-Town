@@ -1322,6 +1322,7 @@ export class PonyTownGame implements Game {
 				shadowColor = CAVE_SHADOW;
 				break;
 			case MapType.Stable:
+			case MapType.Interior:
 				lightColor = STABLE_LIGHT;
 				shadowColor = STABLE_SHADOW;
 				break;

@@ -119,6 +119,7 @@ export class WeatherHandler {
 			case MapType.Saloon:
 			case MapType.Sewers:
 			case MapType.Stable:
+			case MapType.Interior:
 				return true;
 			default:
 				return false;

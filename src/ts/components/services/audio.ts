@@ -74,6 +74,13 @@ function getMusicTracks(season: Season, holiday: Holiday, map: MapType, _weather
 					'jinglebelle-rock',
 				] : []),
 			];
+		case MapType.Interior:
+			return [
+				'ranger',
+				'traveler',
+				'highpool',
+				'guardian',
+			];
 		default:
 			return [
 				'ranger',
@@ -140,6 +147,7 @@ function getAmbientTracks(_season: Season, __holiday: Holiday, map: MapType, wea
 				'sewers-ambience',
 				'sewers-ambience2',
 			];
+		case MapType.Interior:
 		case MapType.Saloon:
 			return [
 				...(weather !== Weather.Rain ? [

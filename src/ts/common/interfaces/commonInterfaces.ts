@@ -39,4 +39,5 @@ export const enum MapType {
 	Stable,
 	Sewers,
 	Saloon,
+	Interior,
 }
