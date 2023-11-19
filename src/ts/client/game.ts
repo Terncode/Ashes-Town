@@ -1286,7 +1286,7 @@ export class PonyTownGame implements Game {
 			if (BETA) {
 				this.debugObj!.fpsHistory.push(this.drawFps);
 				this.debugObj!.drawEntities.push(this.entitiesDrawn);
-				this.debugObj!.entities.push(this.__map.entities.length);
+				this.debugObj!.entities.push(this.__map.__entities.length);
 				this.debugObj!.lightEntities.push(this.__map.__entitiesLight.length);
 			}
 		}
@@ -1975,8 +1975,8 @@ export class PonyTownGame implements Game {
 					const sent = this.sent.toFixed();
 					const recv = this.recv.toFixed();
 					const drawn = this.entitiesDrawn;
-					const total = this.__map.entities.length;
-					const ponies = this.__map.entities.reduce((sum, e) => sum + (e.type === PONY_TYPE ? 1 : 0), 0);
+					const total = this.__map.__entities.length;
+					const ponies = this.__map.__entities.reduce((sum, e) => sum + (e.type === PONY_TYPE ? 1 : 0), 0);
 					const extra = DEVELOPMENT ? `(${drawn}/${total}) ${tris} tris, ${flush} flush, ${this.audio.musicPlayer.trackName} ${this.audio.ambientPlayer.trackName}` : version;
 					const gl2 = isWebGL2(gl) ? ' WebGL2' : '';
 					const engine = this.engine === Engine.Default ? '' : Engine[this.engine].toUpperCase();

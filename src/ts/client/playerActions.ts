@@ -221,7 +221,7 @@ export function attack(game: PonyTownGame) {
 					const y = toWorldY(bounds.hitbox.y);
 					const w = toWorldX(bounds.hitbox.w);
 					const h = toWorldY(bounds.hitbox.h);
-					const validEntities = game.__map.entities.filter(e => {
+					const validEntities = game.__map.__entities.filter(e => {
 						return e !== game.__player && e.healthBar && pointInXYWH(e.x, e.y, x, y, w, h) && (isPony(e) ? game.__party?.members.some(e => !e.pending && e.id === e.id) : true);
 					});
 					entities = closestEntities(pointToWorld(bounds.anchor), validEntities);
@@ -255,7 +255,7 @@ export function editorSelectEntities(game: PonyTownGame, rect: Rect, shift: bool
 	const xw = rect.x + rect.w;
 	const yh = rect.y + rect.h;
 	game.apply(() => {
-		const selected = game.__map.entities.filter(e => e.x > x && e.y > y && e.x < xw && e.y < yh);
+		const selected = game.__map.__entities.filter(e => e.x > x && e.y > y && e.x < xw && e.y < yh);
 		let entities = applyAdditionalFilterToEntities(game, selected);
 
 		if (!shift) {

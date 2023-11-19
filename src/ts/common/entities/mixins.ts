@@ -457,7 +457,6 @@ export function mixAnimation(
 
 		base.update = function (delta: number) {
 			time += delta;
-
 			const anim = getAnimationFromEntityState(this.state);
 
 			if (animations && anim !== animation) {
@@ -1250,7 +1249,7 @@ export function mixChildrenDraw(children: MixingChildOptions[]): MixinEntity {
 				for (let i = 0; i < children.length; i++) {
 					const x = toWorldX(children[i].offset?.x || 0);
 					const y = toWorldY(children[i].offset?.y || 0);
-					const z = children[i].offset?.z || 0;
+					const z = toWorldY(children[i].offset?.z || 0);
 					const child = parentEntity.children[i] ? parentEntity.children[i] : { x, y, z, id: 0, order: 0, state: 0 } as Entity;
 					for (let j = 0; j < children[i].mixins.length; j++) {
 						children[i].mixins[j](child as any, options, worldState);
@@ -1261,6 +1260,13 @@ export function mixChildrenDraw(children: MixingChildOptions[]): MixinEntity {
 					parentLinker(child, 'order', () => parentEntity.order);
 					parentLinker(child, 'id', () => parentEntity.id);
 					parentLinker(child, 'state', () => parentEntity.state);
+
+					parentLinker(child, 'depth', () => parentEntity.depth);
+					parentLinker(child, 'lightSpriteOn', () => parentEntity.lightSpriteOn);
+					parentLinker(child, 'lightOn', () => parentEntity.lightOn);
+					parentLinker(child, 'coverBounds', () => parentEntity.coverBounds);
+
+					child.parent = base;
 					if (!parentEntity.children[i]) {
 						parentEntity.children.push(child as any);
 					}

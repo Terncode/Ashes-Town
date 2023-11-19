@@ -698,6 +698,7 @@ export interface Entity extends EntityPart {
 	draggingStart?: Point;
 
 	children?: Entity[];
+	parent?: Entity;
 	spawn?: Rect;
 	npc?: boolean;
 	items?: InventoryItem[];
@@ -1446,7 +1447,7 @@ export interface WorldMap extends IMap<Region | undefined> {
 	type: MapType;
 	flags: MapFlags;
 	tileTime: number;
-	entities: Entity[];
+	__entities: Entity[];
 	__entitiesDrawable: Entity[];
 	__entitiesWithNames: Entity[];
 	__entitiesWithAlwaysVisibleTags: Entity[];

@@ -221,11 +221,11 @@ function drawMinimap(canvas: HTMLCanvasElement, map: WorldMap, info: ToolsMapOth
 		}
 	}
 
-	map.entities = info.entities
+	map.__entities = info.entities
 		.map(({ type, id, x, y }) => createAnEntity(type, id, x, y, {}, mockPaletteManager, { season: info.season, holiday: 0 }));
 
 	for (let i = 1; i <= 2; i++) {
-		for (const e of map.entities) {
+		for (const e of map.__entities) {
 			if (e.minimap && e.minimap.order === i) {
 				const { color, rect } = e.minimap;
 				mapContext.fillStyle = colorToCSS(color);

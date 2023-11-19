@@ -57,15 +57,15 @@ function pickEntityByBounds(entity: Entity, rect: Rect, ignorePonies: boolean, p
 }
 
 export function pickAnyEntities(map: WorldMap, point: Point) {
-	return map.entities.filter(e => pickAnyEvenLights(e, point)).reverse();
+	return map.__entities.filter(e => pickAnyEvenLights(e, point)).reverse();
 }
 
 export function pickEntities(map: WorldMap, point: Point, ignorePonies: boolean, pickHidden: boolean, pickEditable = false, flag: EntityFlags | undefined = undefined) {
-	return map.entities.filter(e => pickEntity(e, point, ignorePonies, pickHidden, pickEditable, flag)).reverse();
+	return map.__entities.filter(e => pickEntity(e, point, ignorePonies, pickHidden, pickEditable, flag)).reverse();
 }
 
 export function pickEntitiesByRect(map: WorldMap, rect: Rect, ignorePonies: boolean, pickHidden: boolean) {
-	return map.entities.filter(e => pickEntityByBounds(e, rect, ignorePonies, pickHidden)).reverse();
+	return map.__entities.filter(e => pickEntityByBounds(e, rect, ignorePonies, pickHidden)).reverse();
 }
 
 

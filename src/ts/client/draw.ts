@@ -575,7 +575,7 @@ export function drawDetailedInfo(game: PonyTownGame) {
 		];
 
 		const small = [
-			`entities: ${game.__map.entities.length}`,
+			`entities: ${game.__map.__entities.length}`,
 			`entitiesWithAlwaysVisibleTags: ${game.__map.__entitiesWithAlwaysVisibleTags.length}`,
 			`entitiesLightSprite: ${game.__map.__entitiesLightSprite.length}`,
 			`entitiesWithHealth: ${game.__map.__entitiesWithHealth.length}`,

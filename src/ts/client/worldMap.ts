@@ -50,7 +50,7 @@ export function createWorldMap(info = defaultMapInfo, state: MapState = { ...def
 		type,
 		flags,
 		tileTime: 0,
-		entities: [],
+		__entities: [],
 		__entitiesDrawable: [],
 		__entitiesWithNames: [],
 		__entitiesWithChat: [],
@@ -99,6 +99,12 @@ export function removeRegions(map: WorldMap, coords: number[], weatherHandler: W
 			for (const entity of region.entities) {
 				entitiesToRemove.add(entity);
 				releaseEntity(entity);
+				if (entity.children) {
+					for (const child of entity.children) {
+						entitiesToRemove.add(child);
+						releaseEntity(child);
+					}
+				}
 				map.__entitiesById.delete(entity.id);
 			}
 			weatherHandler.removeOldRegion(region);
@@ -331,12 +337,13 @@ export function addEntityToMapRegion(map: WorldMap, region: Region, entity: Enti
 	}
 
 	addEntityToRegion(region, entity, map);
-	pushUniq(map.entities, entity);
+	pushUniq(map.__entities, entity);
 
 	addDrawable(map, entity);
 	if (entity.children) {
 		for (let i = 0; i < entity.children.length; i++) {
 			addDrawable(map, entity.children[i]);
+			pushUniq(map.__entities, entity.children[i]);
 		}
 	}
 
@@ -369,7 +376,7 @@ export function removeDrawable(map: WorldMap, entity: Entity) {
 
 function removeEntityFromEntities(map: WorldMap, entity: Entity) {
 	map.__entitiesById.delete(entity.id);
-	removeItemFast(map.entities, entity);
+	removeItemFast(map.__entities, entity);
 	removeItem(map.__entitiesWithChat, entity);
 	removeItem(map.__entitiesWithNames, entity);
 	removeItem(map.__entitiesWithHealth, entity);
@@ -396,6 +403,7 @@ function removeEntityFromEntities(map: WorldMap, entity: Entity) {
 	if (entity.children) {
 		for (let i = 0; i < entity.children.length; i++) {
 			removeDrawable(map, entity.children[i]);
+			removeItemFast(map.__entities, entity.children[i]);
 		}
 	}
 }
@@ -403,7 +411,7 @@ function removeEntityFromEntities(map: WorldMap, entity: Entity) {
 function removeEntitiesFromEntities(map: WorldMap, set: Set<Entity>) {
 	if (set.size > 0) {
 		const filter = (entity: Entity) => !set.has(entity);
-		map.entities = map.entities.filter(filter);
+		map.__entities = map.__entities.filter(filter);
 		map.__entitiesDrawable = map.__entitiesDrawable.filter(filter);
 		map.__entitiesWithChat = map.__entitiesWithChat.filter(filter);
 		map.__entitiesWithNames = map.__entitiesWithNames.filter(filter);
@@ -570,7 +578,7 @@ export function updateEntities(game: PonyTownGame, gameTime: number, delta: numb
 		updatePosition(entity, delta, map);
 	}
 
-	for (const entity of map.entities) {
+	for (const entity of map.__entities) {
 		const flags = entity.flags;
 
 		if ((flags & EntityFlags.Bobbing) !== 0) {

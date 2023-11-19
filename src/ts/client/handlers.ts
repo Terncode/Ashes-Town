@@ -858,7 +858,7 @@ export function findBestEntityByName(game: PonyTownGame, name: string): Entity |
 	let result: Entity | FakeEntity | undefined = undefined;
 
 	if (game.__player) {
-		for (const entity of game.__map.entities) {
+		for (const entity of game.__map.__entities) {
 			if (entity.type === PONY_TYPE && entity.id !== game.__playerId && !isHidden(entity) && entity.name && regex.test(entity.name)) {
 				if (!result || (distance(game.__player, entity) < distance(game.__player, result))) {
 					result = entity;
@@ -888,7 +888,7 @@ export function findMatchingEntityNames(game: PonyTownGame, match: string): stri
 		}
 	}
 
-	for (const entity of game.__map.entities) {
+	for (const entity of game.__map.__entities) {
 		if (
 			entity.type === PONY_TYPE &&
 			entity.id !== game.__playerId &&

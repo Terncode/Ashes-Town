@@ -73,7 +73,7 @@ export class FogHandler implements WeatherHandler  {
 		});
 	}
 	private removeFog() {
-		const effects = this.game.__map.entities.filter(e => e.id === 0 && e.type === fog.type);
+		const effects = this.game.__map.__entities.filter(e => e.id === 0 && e.type === fog.type);
 		for (const entity of effects) {
 			removeEntityDirectly(this.game.__map, entity);
 		}

@@ -190,14 +190,14 @@ export class RainHandler implements WeatherHandler {
 		});
 	}
 	private removeRain() {
-		const effects = this.game.__map.entities.filter(e => e.id === 0 && e.type === rain.type);
+		const effects = this.game.__map.__entities.filter(e => e.id === 0 && e.type === rain.type);
 		for (const entity of effects) {
 			removeEntityDirectly(this.game.__map, entity);
 		}
 		this.rainSprites.clear();
 	}
 	private removeRaindrops() {
-		const effects = this.game.__map.entities.filter(e => e.id === 0 && e.type === raindrop.type );
+		const effects = this.game.__map.__entities.filter(e => e.id === 0 && e.type === raindrop.type );
 		for (const entity of effects) {
 			removeEntityDirectly(this.game.__map, entity);
 		}
@@ -255,7 +255,7 @@ export class RainHandler implements WeatherHandler {
 		let array = this.raindropSpawnable.get(region);
 		if (regenerate || !array) {
 			array = new Uint8Array(REGION_SIZE * REGION_SIZE * tileWidth * tileHeight);
-			const entities = this.game.__map.entities.filter(e => includes(doNotSpawnRainDropletsOn, e.type));
+			const entities = this.game.__map.__entities.filter(e => includes(doNotSpawnRainDropletsOn, e.type));
 			array.fill(1);
 			if (entities.length) {
 				const baseX = region.x * REGION_SIZE;
