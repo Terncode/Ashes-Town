@@ -23,7 +23,9 @@ export class GameMap implements OnInit, OnDestroy {
 	ngOnInit() {
 		this.subscription = this.game.onMap.subscribe(() => {
 			if (!this.modalRef) {
-				this.modalRef = this.modalService.show(this.gameMapModal, { ignoreBackdropClick: true, animated: false });
+				if (this.game.__player) {
+					this.modalRef = this.modalService.show(this.gameMapModal, { ignoreBackdropClick: true, animated: false });
+				}
 			} else {
 				this.hide();
 			}
