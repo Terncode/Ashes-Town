@@ -3,7 +3,7 @@ import {
 	MapInfo, WorldState, Action, NotificationFlags, Pony, LeaveReason,
 	SayData, MapState, Apply, InfoFlags, PonyData, FriendStatusData, WorldMap, PartyMember, PartyFlags
 } from '../common/interfaces/interfaces';
-import { hasFlag, findById, getTimer, bitmask } from '../common/utils';
+import { hasFlag, findById, getTimer, bitmask, toFixed } from '../common/utils';
 import { createPony, updateHealthBar } from './pony';
 import { setTileAtRegion, findEntityById, createWorldMap, removeRegions, } from './worldMap';
 import { GameService } from '../components/services/gameService';
@@ -420,7 +420,7 @@ export class ClientActions extends ClientActionsTemplate {
 				list = value.map(({ name, x, y }) => `addScreen(entities.${name}(${x}, ${y}));`).join('\n');
 			} else {
 				const entitiesText = true; // set this to false if you want old output
-				list = value.map(({ name, x, y }) => `${entitiesText ? 'add(entities.' : ''}${name}(${x.toFixed(31)}, ${y.toFixed(3)})${entitiesText ? ');' : ''}`).join('\n');
+				list = value.map(({ name, x, y }) => `${entitiesText ? 'add(entities.' : ''}${name}(${toFixed(x, 3)}, ${toFixed(y, 3)})${entitiesText ? ');' : ''}`).join('\n');
 			}
 			console.log(`ENTITIES:\n${list}`);
 		}

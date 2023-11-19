@@ -22,32 +22,26 @@
 				div(*ngIf="singleEntity")
 					.row.form-group.mb-2
 						label.col-4.col-form-label
-							| position-screen
+							| position
 							button.btn((click)="copyCords(true)")
 								fa-icon([icon]="clipboardIcon")
 						label.col-1.col-form-label
 							| x
 						.col-3
-							smart-number-input([(value)]="entityScreenX" type="number" renderArrows="false")
+							input.form-control([(ngModel)]="entityScreenX" type="number")
 						label.col-1.col-form-label
 							| y
 						.col-3
-							smart-number-input([(value)]="entityScreenY" type="number" renderArrows="false")
+							input.form-control([(ngModel)]="entityScreenY" type="number")
 					.row.form-group.mb-2
-						label.col-4.col-form-label
-							| position
-							button.btn((click)="copyCords(false)")
+						.col-6(*ngIf="dev")
+							button.btn.btn-primary.btn-xs.mr-2((click)="copyCords(false)")
 								fa-icon([icon]="clipboardIcon")
-						label.col-1.col-form-label
-							| x
-						.col-3
-							input.form-control([(ngModel)]="entityX" type="number")
-						label.col-1.col-form-label
-							| y
-						.col-3
-							input.form-control([(ngModel)]="entityY" type="number")
+							| world-position ({{toFixed(entityX, 3)}}, {{toFixed(entityY, 3)}})
+					//- flags
+					.row.form-group.mb-2
 						.col-3 
-							button.btn.btn-xm([class.btn-secondary]="flipped" [class.btn-primary]="!flipped" (click)="flipped = !flipped") Flip
+							button.btn.btn-xs([class.btn-secondary]="flipped" [class.btn-primary]="!flipped" (click)="flipped = !flipped") Flip
 				//- pony-pickable
 				div(*ngIf="isPonyEntityPickable")
 					.row.form-group.mb-2
@@ -58,11 +52,11 @@
 						label.col-1.col-form-label
 							| x
 						.col-3
-							smart-number-input([(value)]="ponyPickableX" type="number" renderArrows="false")
+							input.form-control([(ngModel)]="ponyPickableX" type="number")
 						label.col-1.col-form-label
 							| y
 						.col-3
-							smart-number-input([(value)]="ponyPickableY" type="number" renderArrows="false")
+							input.form-control([(ngModel)]="ponyPickableY" type="number")
 				//- drawable
 				div(*ngIf="isDrawable")
 					.row.form-group.mb-2
@@ -73,11 +67,11 @@
 						label.col-1.col-form-label
 							| x
 						.col-3
-							smart-number-input([(value)]="drawableX" type="number" renderArrows="false")
+							input.form-control([(ngModel)]="drawableX" type="number")
 						label.col-1.col-form-label
 							| y
 						.col-3
-							smart-number-input([(value)]="drawableY" type="number" renderArrows="false")
+							input.form-control([(ngModel)]="drawableY" type="number")
 				
 				//- light
 				div(*ngIf="isLightEntity")

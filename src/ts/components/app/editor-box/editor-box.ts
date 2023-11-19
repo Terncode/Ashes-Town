@@ -9,14 +9,14 @@ import { BLACK } from '../../../common/colors';
 import { Entity, Engine, EngineInfo, DebugFlags, tileTypeNames, EntityTypeName, Action, WorldMapFileData, ChatType, EntityState, Pony } from '../../../common/interfaces/interfaces';
 import { Point } from '../../../tools/types';
 import { placeEntitiesTool } from '../../../common/entities';
-import { cloneDeep, hasFlag, includes, pushUniq, removeItem, setFlag, writeClipboard } from '../../../common/utils';
+import { cloneDeep, hasFlag, includes, pushUniq, removeItem, setFlag, toFixed, writeClipboard } from '../../../common/utils';
 import * as moment from 'moment';
 import { BsModalService } from 'ngx-bootstrap/modal';
 import { customPrompt } from '../../../client/popups/prompt';
 import { customConfirm } from '../../../client/popups/confirm';
 import { isAdmin } from '../../../common/accountUtils';
 import { SECOND } from '../../../common/constants';
-import { toScreenX, toScreenY, toWorldX, toWorldY } from '../../../common/positionUtils';
+import { roundPositionX, roundPositionY, toScreenX, toScreenY, toWorldX, toWorldY } from '../../../common/positionUtils';
 
 
 @Component({
@@ -325,7 +325,7 @@ export class EditorBox implements OnInit {
 		}));
 	}
 	copyCords(screen: boolean) {
-		const text = screen ? `${toScreenX(this.entityX)}, ${toScreenY(this.entityY)}` : `${this.entityX}, ${this.entityY}`;
+		const text = screen ? `${toScreenX(this.entityX)}, ${toScreenY(this.entityY)}` : `${this.entityX.toFixed(3)}, ${this.entityY.toFixed(3)}`;
 		if (writeClipboard(text)) {
 			this.game.showSystemMessage(`Copied ${text}`);
 		} else {
@@ -336,13 +336,16 @@ export class EditorBox implements OnInit {
 		return toScreenX(this.entityX);
 	}
 	set entityScreenX(value) {
-		this.entityX = toWorldX(value);
+		this.entityX = roundPositionX(toWorldX(value));
 	}
 	get entityScreenY() {
 		return toScreenY(this.entityY);
 	}
 	set entityScreenY(value: number) {
-		this.entityY = toWorldY(value);
+		this.entityY = roundPositionY(toWorldY(value));
+	}
+	toFixed(n: number, v: number) {
+		return toFixed(n, v);
 	}
 	get flipped() {
 		return hasFlag(this.oneEntity.state, EntityState.FacingRight);
