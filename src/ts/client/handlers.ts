@@ -151,7 +151,6 @@ export function handleUpdateEntity(game: PonyTownGame, update: DecodedUpdate) {
 	const entity = findEntityByIdInGame(game, id);
 	if (entity) {
 		const isPlayer = id === game.__playerId;
-
 		if (x !== undefined && y !== undefined) {
 			if (switchRegion) {
 				if (DEVELOPMENT && isPlayer && !getRegionGlobal(game.__map, x, y)) {
@@ -720,7 +719,7 @@ export function handleRemoveEntity(game: PonyTownGame, id: number) {
 		entity.healthBar.health = 0;
 	}
 
-	if (isSelected(game, id)) {
+	if (isSelected(game, id) && !game.__mod) {
 		setTimeout(() => {
 			if (isSelected(game, id)) {
 				game.select(undefined);
@@ -1128,6 +1127,9 @@ function updateEntityOptionsInternal(entity: Entity, options: Partial<EntityOrPo
 	}
 
 	Object.assign(entity, options);
+	if (game.__selected && game.__selected !== entity && game.__selected?.id === entity.id) {
+		Object.assign(game.__selected, options);
+	}
 
 	if (isPony(entity)) {
 		if ('hold' in options) {

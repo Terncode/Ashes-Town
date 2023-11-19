@@ -193,7 +193,6 @@ export class ServerActions implements IServerActions, SocketServer {
 
 		const mod = this.client.mod;
 		this.client.selected = entity;
-
 		if (entity && entity.client && entity !== this.client.pony) {
 			if (flags) {
 				if (!mod && isHiddenBy(this.client, entity.client)) {
@@ -1176,6 +1175,7 @@ export class ServerActions implements IServerActions, SocketServer {
 		const client = this.world.getClientByEntityId(entityId);
 
 		if (!client) {
+			saySystem(this.client, 'Player has been offline for too long!');
 			throw new Error(`Client does not exist (${action})`);
 		}
 

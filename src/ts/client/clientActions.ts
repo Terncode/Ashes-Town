@@ -30,7 +30,7 @@ import { centerCameraOn, updateCamera } from '../common/camera';
 import { mockPaletteManager } from '../common/paletteManager';
 import { decodeParty } from '../common/encoders/partyDecoder';
 import { updateParty } from './partyUtils';
-import { PONY_INFO_KEY } from '../common/constants';
+import { PONY_INFO_KEY, SECOND } from '../common/constants';
 
 function findPonyById(map: WorldMap, id: number) {
 	const entity = findEntityById(map, id);
@@ -281,8 +281,17 @@ export class ClientActions extends ClientActionsTemplate {
 	// @Method({ binary: [BinEntityId, BinEntityId] })
 	updateSelection(currentId: number, newId: number) {
 		if (isSelected(this.game, currentId)) {
-			this.game.select(newId ? findPonyById(this.game.__map, newId) : undefined);
+			const pony = findPonyById(this.game.__map, newId);
+			if (pony) {
+				this.game.select(newId ? pony : undefined);
+			}
+			if (!pony) { // TODO: Maybe not wait for player to get added onto map
+				setTimeout(() => {
+					this.game.select(newId ? findPonyById(this.game.__map, newId) : undefined);
+				}, SECOND);
+			}
 		}
+		this.game.onEntityIdUpdate.next({ old: currentId, new: newId });
 	}
 	// @Method({ binary: [[Bin.U8Array]] })
 	updateParty(buffer: Uint8Array | undefined) {

@@ -66,7 +66,7 @@ export class ModBox implements OnDestroy {
 		return (this.modInfo && this.modInfo.ageLock);
 	}
 	get modInfo() {
-		return this.pony._modInfo;
+		return this.pony.modInfo;
 	}
 	get account() {
 		return this.modInfo && this.modInfo.account;

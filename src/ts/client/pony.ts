@@ -97,7 +97,7 @@ export function createPony(
 		name: undefined,
 		tag: undefined,
 		site: undefined,
-		_modInfo: undefined,
+		modInfo: undefined,
 		hold: 0,
 		attackAnimation: 0,
 		__palettePonyInfo: undefined,

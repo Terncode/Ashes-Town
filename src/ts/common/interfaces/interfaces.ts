@@ -758,7 +758,7 @@ export interface Pony extends Entity {
 	name: string | undefined;
 	tag: string | undefined;
 	site: SocialSite | undefined;
-	_modInfo: ModInfo | undefined;
+	modInfo: ModInfo | undefined;
 	ex: boolean; // extended data indicator, sent in extended options
 
 	// effect animations

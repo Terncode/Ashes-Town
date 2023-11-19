@@ -38,12 +38,12 @@ export function toFriendOnline(client: IClient): FriendStatusData {
 	};
 }
 
-export function toFriendOffline(client: IClient): FriendStatusData {
+export function toFriendOffline(client: IClient, mod: boolean): FriendStatusData {
 	return {
 		accountId: client.accountId,
 		accountName: client.accountName,
 		status: FriendStatusFlags.None,
-		entityId: 0,
+		entityId: mod ? 0 : client.pony.id,
 	};
 }
 
@@ -54,11 +54,11 @@ export function toFriendRemove(client: IClient): FriendStatusData {
 	};
 }
 
-export function toFriend(client: IClient): FriendStatusData {
+export function toFriend(client: IClient, mod: boolean): FriendStatusData {
 	if (client.isConnected()) {
 		return toFriendOnline(client);
 	} else {
-		return toFriendOffline(client);
+		return toFriendOffline(client, mod);
 	}
 }
 
@@ -174,8 +174,8 @@ export class FriendsService implements IClientService {
 		friend.friendsCRC = undefined;
 		this.removePending(client, friend);
 		this.notificationService.removeNotification(friend, notificationId);
-		client.updateFriends([toFriend(friend)], false);
-		friend.updateFriends([toFriend(client)], false);
+		client.updateFriends([toFriend(friend, !!client.mod)], false);
+		friend.updateFriends([toFriend(client, !!friend.mod)], false);
 		updateEntityPlayerState(client, friend.pony);
 		updateEntityPlayerState(friend, client.pony);
 	}

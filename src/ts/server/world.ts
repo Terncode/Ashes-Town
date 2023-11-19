@@ -741,6 +741,14 @@ export class World {
 			}
 			for (let i = 0; i < removes.length; i++) {
 				this.offlineClients.removeClient(removes[i]);
+				for (let j = 0; j < this.activeClients.clients.length; j++) {
+					const client = this.activeClients.clients[j];
+					const id = removes[j].pony.id;
+					if (client.selected && client.selected.id === id && !this.activeClients.getClientByPonyId(id)) {
+						client.selected = undefined;
+						client.updateSelection(id, 0);
+					}
+				}
 			}
 		}
 	}
@@ -942,7 +950,7 @@ export class World {
 
 		if (!client.accountSettings.hidden) {
 			for (const friend of friends) {
-				friend.updateFriends([toFriendOffline(client)], false);
+				friend.updateFriends([toFriendOffline(client, !!client.mod)], false);
 			}
 		}
 

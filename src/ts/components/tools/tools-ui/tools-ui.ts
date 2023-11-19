@@ -100,7 +100,7 @@ export class ToolsUI implements OnInit, OnDestroy {
 		};
 		Object.defineProperty(this.game.__model, 'mod' , {get() { return m(); }});
 		Object.defineProperty(this.game, 'mod' , {get() { return m(); }});
-		this.selected._modInfo = {};
+		this.selected.modInfo = {};
 
 		this.selected.name = 'Offline Pony';
 		this.selected.site = {
@@ -143,7 +143,7 @@ export class ToolsUI implements OnInit, OnDestroy {
 		} as any);
 	}
 	get modInfo() {
-		return this.selected._modInfo;
+		return this.selected.modInfo;
 	}
 	ngOnInit() {
 		initFeatureFlags({});
@@ -295,11 +295,11 @@ export class ToolsUI implements OnInit, OnDestroy {
 		}
 	}
 	toggleAlert() {
-		if (this.selected._modInfo) {
-			if (this.selected._modInfo.alert) {
-				this.selected._modInfo.alert = undefined;
+		if (this.selected.modInfo) {
+			if (this.selected.modInfo.alert) {
+				this.selected.modInfo.alert = undefined;
 			} else {
-				this.selected._modInfo.alert = {
+				this.selected.modInfo.alert = {
 					message: 'test',
 					expires: new Date(Date.now() + WEEK).toISOString(),
 				};
@@ -310,13 +310,13 @@ export class ToolsUI implements OnInit, OnDestroy {
 	setRole(value: RoleDesc) {
 		this.mod = value.id;
 		if (this.mod === 0) {
-			this.selected._modInfo = {};
+			this.selected.modInfo = {};
 		} else {
 			const ban = this.model.modCheck.actions.find((a: any) => a.action === ModAction.Ban);
 			ban.includeTimeouts = {
 				perma: true,
 			};
-			this.selected._modInfo = {
+			this.selected.modInfo = {
 				account: 'offline-pony [abc]',
 				country: 'PL',
 				language: 'pl',
@@ -324,14 +324,14 @@ export class ToolsUI implements OnInit, OnDestroy {
 				age: 12,
 			};
 			if (this.mod <= 1) {
-				this.selected._modInfo.country = undefined;
-				this.selected._modInfo.language = undefined;
+				this.selected.modInfo.country = undefined;
+				this.selected.modInfo.language = undefined;
 				ban.includeTimeouts = {
 					perma: false,
 				};
 			}
 			if (this.mod > 2) {
-				this.selected._modInfo.extra = {
+				this.selected.modInfo.extra = {
 					button: 'Open in new tab',
 					url: '',
 				};
