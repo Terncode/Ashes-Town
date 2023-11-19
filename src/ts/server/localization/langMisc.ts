@@ -125,11 +125,11 @@ export const lAllToysUnlockedOnGiftOpen = DefinedLocalization.define({
 });
 
 export const lKilledByNpc = DefinedLocalization.define({
-	default: 'Slain by NPC',
-	//ru: ''
+	default: 'Slain by NPC.',
+	ru: 'Вы были убиты NPC.'
 });
 
 export const lKilledByPlayer = DefinedLocalization.define({
-	default: 'You got killed by $NAME',
-	//ru: ''
+	default: 'You got killed by $NAME.',
+	ru: 'Вы были убиты игроком $NAME.'
 });

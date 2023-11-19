@@ -16,23 +16,23 @@ export const lYouNeedToBePartyLeader = DefinedLocalization.define({
 });
 
 export const lCannotInviteToPvpWhileInvites = DefinedLocalization.define({
-	default: 'Cannot active pvp while there are outgoing party invites',
-	//ru: '',
+	default: 'Cannot active PvP while there are outgoing party invites',
+	ru: 'Невозможно включить PvP пока не все приняли приглашение в пати',
 });
 
 export const lPVPActivationIn = DefinedLocalization.define({
-	default: 'Activating party PVP in $SECONDS seconds!',
-	//ru: '',
+	default: 'Activating party PvP in $SECONDS second(s)!',
+	ru: 'Активация пати-PvP через $SECONDS секунд(ы)!',
 });
 
 export const lPVPEnabled = DefinedLocalization.define({
-	default: 'Party PVP enabled!',
-	//ru: '',
+	default: 'Party PvP enabled!',
+	ru: 'Пати-PvP начато!',
 });
 
 export const lPVPDisabled = DefinedLocalization.define({
-	default: 'Party PVP disabled!',
-	//ru: '',
+	default: 'Party PvP disabled!',
+	ru: 'Пати-PvP завершено!',
 });
 
 
@@ -66,8 +66,8 @@ export const lPartyNotification = DefinedLocalization.define({
 });
 
 export const lPartyNotificationPvp = DefinedLocalization.define({
-	default:  `<div class="text-party"><b>Party invite</b></div><b>#NAME#</b> invited you to a PVP party`,
-	//ru: ``,
+	default:  `<div class="text-party"><b>Party invite</b></div><b>#NAME#</b> invited you to a <b>PvP</b> party`,
+	ru: `<div class="text-party"><b>Приглашение в пати</b></div><b>#NAME#</b> приглашает вас в <b>PvP</b> пати`,
 });
 
 export const lYouArePartyLeader = DefinedLocalization.define({
@@ -91,16 +91,16 @@ export const lShowParty = DefinedLocalization.define({
 });
 
 export const lTurnPVPOn = DefinedLocalization.define({
-	default: 'PVP on',
-	// ru: '',
+	default: 'PvP on',
+	ru: 'Начать PvP',
 });
 
 export const lTurnPVPOff = DefinedLocalization.define({
-	default: 'PVP off',
-	// ru: '',
+	default: 'PvP off',
+	ru: 'Завершить PvP',
 });
 
 export const lResetScore = DefinedLocalization.define({
 	default: 'Reset score',
-	// ru: '',
+	ru: 'Сбросить очки',
 });
