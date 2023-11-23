@@ -126,6 +126,8 @@ export function createShelter1(world: World): ServerMap {
 
 	add(entities.shelterBunkBed2(19.8125, 5));
 	add(entities.shelterBunkBed2(19.8125, 8.375));
+	//	add(entities.shelterBunkBed2New(19.719, 4.167));
+	//	add(entities.shelterBunkBed2New(19.8125, 7.542));
 
 	add(entities.neonH(5.53125, 4.125));
 	add(entities.neonH(12.5, 4.125));

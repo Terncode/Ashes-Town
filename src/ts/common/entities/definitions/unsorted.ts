@@ -2042,7 +2042,7 @@ export const bedBunk2Left = doodad(n('bedBunk2Left'), sprites.bed_bunk2left, 38,
 export const bedBunk2Right = doodad(n('bedBunk2Right'), sprites.bed_bunk2right, 38, 62, 0, mixColliderRect(-49, -28, 96, 33));
 
 ///wip
-/*export const bedBunk1LeftNew = doodad(n('bedBunk1LeftNew'), sprites.bed_bunk2leftBottom, 38, 36, 0,
+export const bedBunk1LeftNew = doodad(n('bedBunk1LeftNew'), sprites.bed_bunk2leftBottom, 38, 36, 0,
 	mixColliders(
 		collider(-49, -28, 26, 33),
 		collider(20, -28, 26, 33),
@@ -2058,7 +2058,7 @@ export const bedBunk1RightNew = doodad(n('bedBunk1RightNew'), sprites.bed_bunk2r
 	mixChildrenDraw([
 		{ mixins: [mixDraw(sprites.bed_bunk2rightTop, 38, 92, 0)], offset: { y: 56 }},
 	]));
-*/
+
 
 export const cartBody = doodad(n('cartBody'), sprites.cart_body, 57, 38, 0, mixColliderRect(-29, -19, 58, 21));
 export const cartBodyBack = doodad(n('cartBodyBack'), sprites.cart_bodyback, 57, 17, 0);

@@ -1333,7 +1333,7 @@ export function createCopyMainMap(world: World): ServerMap {
 
 
 
-	//add(entities.bedBunk1RightNew(45, 45));
+	add(entities.bedBunk1RightNew(45, 45));
 
 	add(entities.bedBunk2Right(48.5, 45));
 	add(entities.bedBunk2Right(45, 47.75));

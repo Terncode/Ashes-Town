@@ -1,6 +1,6 @@
 import * as sprites from '../../../generated/sprites';
 import { EntityFlags, InteractAction } from '../../interfaces/interfaces';
-import { mixOrder, mixInteract, mixInteractAction, mixColliderRect, mixDrawSeasonal, mixFlags } from '../mixins';
+import { mixOrder, mixInteract, mixInteractAction, mixColliderRect, mixDrawSeasonal, mixFlags, mixColliders, collider, mixChildrenDraw, mixDraw } from '../mixins';
 import { doodad, n, registerMix } from '../register';
 
 export const shelterBooks1 = doodad(n('shelterBooks1'), sprites.shelter$books_books1, 18, 61, 0, mixOrder(1), mixInteract(-17, -60, 35, 13, 2), mixInteractAction(InteractAction.GiveBook));
@@ -9,6 +9,24 @@ export const shelterBooks3 = doodad(n('shelterBooks3'), sprites.shelter$books_bo
 
 export const shelterBunkBed1 = doodad(n('shelterBunkBed1'), sprites.bed_bunk2left, 38, 62, 1, mixColliderRect(-51, -28, 100, 33));
 export const shelterBunkBed2 = doodad(n('shelterBunkBed2'), sprites.bed_bunk2right, 38, 62, 1, mixColliderRect(-51, -28, 100, 33));
+
+//wip
+export const shelterBunkBed1New = doodad(n('shelterBunkBed1New'), sprites.bed_bunk2leftBottom, 38, 36, 1,
+	mixColliders(
+		collider(-49, -28, 26, 33),
+		collider(20, -28, 26, 33),
+	),
+	mixChildrenDraw([
+		{ mixins: [mixDraw(sprites.bed_bunk2leftTop, 38, 92, 1)], offset: { y: 56 }},
+	]));
+export const shelterBunkBed2New = doodad(n('shelterBunkBed2New'), sprites.bed_bunk2rightBottom, 38, 36, 1,
+	mixColliders(
+		collider(-49, -28, 26, 33),
+		collider(20, -28, 26, 33),
+	),
+	mixChildrenDraw([
+		{ mixins: [mixDraw(sprites.bed_bunk2rightTop, 38, 92, 1)], offset: { y: 56 }},
+	]));
 
 export const shelterSofaLeft = doodad(n('shelterSofaLeft'), sprites.sofa$sofaseat_sofaseatLeft, 0, 3, 1);
 export const shelterSofaRight = doodad(n('shelterSofaRight'), sprites.sofa$sofaseat_sofaseatRight, 0, 3, 1);
