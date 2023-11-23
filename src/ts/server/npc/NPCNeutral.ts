@@ -5,7 +5,7 @@ import { createRandomDialogue, Dialogue, DialogueDesc } from '../dialogues';
 import { sendAction, setEntityAnimation, updateEntityState, updateEntityVelocity } from '../entityUtils';
 import { createNpc } from './npcUtils/npcUtils';
 import { World } from '../world';
-import { cigar2, crowbar, machetev1 } from '../../common/entities';
+import { cigar2 } from '../../common/entities';
 import { Season } from '../../common/interfaces/commonInterfaces';
 
 const NPC_NAME_SIHAYHAMO = 'Sihayhamo';
@@ -16,13 +16,13 @@ const NPC_NAME_BATTY = 'Lavender Bloom';
 const NPC_NAME_GREEN = 'Plasma Surge';
 const NPC_INFO_SIHAYHAMO = 'ICFHPjimTU3/AADnsln44eHkn5+NTEz24eHlvb+vZmmNTVDMqqpkKSnekpK0a2tANS5CNSNmV0MtJiZQRzxAOC0yMCYjHxnr0dHFk5MjICCRXQBEODRPT08iIiKKPTSVhW9nS0N+gJIAdAQAg5oAJ/8EACYgUBRh/kGwIJKL/GQhhvREwBFOP9DCQFDhgIIJwgADCwEiKWRQAnohIorywuklvgABfAbAMMsMM/EEKKbXIAABlsFAbcddef/ggJBDkEJFVNBCRVTA';
 const NPC_INFO_BROWN = 'JCSMbk3/AH31/wBzCv9OODD/YUA0/3dOQP+YYU3//6UA/zUsLP8tKCj/Ih4e/4CAgP9RRET/DIyo/xRvlv/cFDz/f//U////AP9TOS//OiQc/ygZGf84JSX/aVw8/0AjIf9pSjz/VTAn/ysjI/9FRUX/OzIy/x0UFP8gGRn/Y0ox/0ApKf8zHh7/g2RD/////wDuhbsASACQEAIPKABP/gADiADig0AQUYcUT+NDACCjCifgg0AUYcYUT9AgHAAAihAoCCjeFCgSUX4EAGZYOAGnHnoIpf4UZE1OFEwVBWV+DDQF12GWgf4UALY4CDbivjEMHXn3/gwlV4BhAYNDBQVhi6BAMBAAGQYAVgBAAAigDMI45JDkkAA=';
-//ARMORED const NPC_INFO_PINK = 'JCP/pPv/T238/7nDz/+p3/z/2/P///+lAP9BSVz/HyQu/ywxPv9IUJD/UkBA/zY2Nv9GU3T/NThL/1RphP81Pkv/P01v/7nFbf86PVP/Ki5D/ylLUv8wMTT/76Ak/2xoZv83LUn/t4C1/99pAP//rhL//8cA///DAP8wKir/uwCv/5QAu/90ALv/TQC7/6+Eo9QQgAA1BACADygAT/4AA4AA5gN6EF/mAzov4kM6L+BANAAAaTA2A5BJXpEAF44JDDdDBQOPQ8EFRFLxgGCahivw4kDVl/AFQNYZ8AZi0CD4QQWDbjr3gEEAH8GAH6DAD+EAD9CAB/BgB+EAABqAAPIEEEMIEIAEIEQAEUMQEMUUYEUY';
-const NPC_INFO_PINK = 'JCD/pPv/T238/7nDz/+p3/z/2/P///+lAP9SQED/QFV1/zU4S/9UaYT/NT5L/z9Nb/+5xW3/V0gz/0A3Kv82MCf/Zj8Y/0ZTdP8wMTT/76Ak/2xoZv83LUn/t4C1/99pAP//rhL//8cA///DAP8wKir/uwCv/5QAu/90ALv/TQC7/5+Eo1BCAADUEAIAPKABP/gADgADmA3oQX+YDOi/iQzov4EA0AABoSIAHxwAIoYKBJRfggqGG+MAwOPQR+HEgkmp4AqCSq3gDMVwQfCCCwYZab8AggA5gwA5QYAcgEAABqAAPIDrrzwDwADwD4AD7z4Dz78AD8A=';
-//ARMORED const NPC_INFO_ZEB = 'JBartrL/XwAA/zc5O/9OTk7/c3Nz//+lAP8iJCj/NDU4/1VCJP80OEH/QkRR/yQoMP8bHSP/Pj4+/5FdAP9EODT/T09P/yotNP8lJC7/////AFUYGGxVGBjC6wCQAEgAzCAWUACfgAAOAAKiDQCEKUhYsMAQpSEIAAGKcMAc50JJgJDoggAiGCgpbIUANkQkQeLC6QeCAMAhiMYxBAEgAt3QAcVGMY0qBg+EYwICSmQQSHQgwkOgAQAAMgIwFKVpYAA=';
-const NPC_INFO_ZEB = 'JBartrL/XwAA/zc5O/9OTk7/c3Nz//+lAP8iJCj/NDU4/1VCJP80OEH/QkRR/yQoMP8bHSP/Pj4+/5FdAP9EODT/T09P/yotNP8lJC7/////AFUYGGxVGBjC6wCQAEgAzCAWUACfgAAOAAKiDQCEKUhYsMAQpSEIAAGKcMAc50JEEAEQwUFLZCgBqDCkg8EAYBDEYxiCAJABbugA4qMYxpUDB8IxgQElMAAgAAZARgKUrSwA';
+const NPC_INFO_PINK = 'JCr/pPv/T238/7nDz/+p3/z/2/P///+lAP9GU3T/LDdU/9mcGv8bIC7/UkBA/zY2Nv81OEv/VGmE/zU+S/8/TW//ucVt/1dIM/9ANyr/NjAn/2Y/GP8wMTT/76Ak/2xoZv83LUn/t4C1/99pAP//rhL//8cA///DAP+RXQD/RDg0/09PT/8iIiL/ij00/5WFb/9nS0P/MCoq/7sAr/+UALv/dAC7/00Au/+vhKPUEIAANQQAgA8oAE/+AAOAAOYDehBf5gM6L+JDOi/gQDQAAGkaFgOQSV6RABeOCQwfQwUDTj/BBUQR8YBgkmor8OJAdZfwBUB2GfAGYtAg+EEFg24694UwKA/BDDFH/AgJJLkEAJsGAJqDAE2EAE1CACbBgCaEAABqAAPIE89FAFAAFAFIAFNFIFFNNQFNQA==';
+//UNARMORED const NPC_INFO_PINK = 'JCD/pPv/T238/7nDz/+p3/z/2/P///+lAP9SQED/QFV1/zU4S/9UaYT/NT5L/z9Nb/+5xW3/V0gz/0A3Kv82MCf/Zj8Y/0ZTdP8wMTT/76Ak/2xoZv83LUn/t4C1/99pAP//rhL//8cA///DAP8wKir/uwCv/5QAu/90ALv/TQC7/5+Eo1BCAADUEAIAPKABP/gADgADmA3oQX+YDOi/iQzov4EA0AABoSIAHxwAIoYKBJRfggqGG+MAwOPQR+HEgkmp4AqCSq3gDMVwQfCCCwYZab8AggA5gwA5QYAcgEAABqAAPIDrrzwDwADwD4AD7z4Dz78AD8A=';
+const NPC_INFO_ZEB = 'JBartrL/XwAA/zc5O/9OTk7/c3Nz//+lAP8iJCj/NDU4/1VCJP80OEH/QkRR/yQoMP8bHSP/Pj4+/5FdAP9EODT/T09P/yotNP8lJC7/////AFUYGGxVGBjC6wCQAEgAzCAWUACfgAAOAAKiDQCEKUhYsMAQpSEIAAGKcMAc50JJgJDoggAiGCgpbIUANkQkQeLC6QeCAMAhiMYxBAEgAt3QAcVGMY0qBg+EYwICSmQQSHQgwkOgAQAAMgIwFKVpYAA=';
+//UNARMORED const NPC_INFO_ZEB = 'JBartrL/XwAA/zc5O/9OTk7/c3Nz//+lAP8iJCj/NDU4/1VCJP80OEH/QkRR/yQoMP8bHSP/Pj4+/5FdAP9EODT/T09P/yotNP8lJC7/////AFUYGGxVGBjC6wCQAEgAzCAWUACfgAAOAAKiDQCEKUhYsMAQpSEIAAGKcMAc50JEEAEQwUFLZCgBqDCkg8EAYBDEYxiCAJABbugA4qMYxpUDB8IxgQElMAAgAAZARgKUrSwA';
 const NPC_INFO_BATTY = 'JBlVWmn/e0S3/9/E//9fLy//sLD6/7C2+v+wzPr/sOT6/046nv9ARlj/JCo4//+lAP+PTJz/HhY+/0dKNP8kKSH/Qko0/+Pjlv8UMxX/q129/2d2RP8vMxT/UV08/6OlXP+MXZf/wwCbCoQQAI6hAIA8oAE/AAGBFIhCS5CwKY6KgMAVKDliwwBToOVBAIpcAAGCCADYwAOjgA9BACEKAIwwEJTpChQra0AaDe94QAaDGN7xAQIBQQSYyAEIaDe98AAGIAAg';
-//ARMORED const NPC_INFO_GREEN = 'JCCmm3P/WU0//0Y7Lv/+x8f/c2xV/1GYSv86ezT//6UA/zZLOv9UbFT/KTws/xctF/8zPjH/MUAu/1NuU/83QDT/OUM1//KLAf84ODT/8tYB/yk4KP8ZVgD/P1Y//0pSR/9gWkb/YTk5/1s8Jv9xVjv/IjMl/////wBKKCi6cz09uuoIgsRIAJQQAgxMoAE/AAGACgKCDPiIMPLCKPNiKOQAAIJMUASUSUSkQATKhIWZBBISDDBQNOPhQAhJAoCKSaiq0WFwWYZBhIuxAGYMiggiAAJAGm2oAcS2C4BAgB0gwA6gwA6QABIAAEICFAeefgggAA==';
-const NPC_INFO_GREEN = 'JB2mm3P/WU0//0Y7Lv/+x8f/c2xV/1GYSv86ezT//6UA/zZLOv9UbFT/SlJH/zM+Mf8xQC7/U25T/zdANP85QzX/8osB/zg4NP/y1gH/KTgo/xlWAP9gWkb/YTk5/1s8Jv9xVjv/IjMl/////wBKKCi6cz09uuoIgsRIAJQgEMmUACfgADABQKEM+IhjywinmxFOQAAQSYoBKkqSkQAmOAC4IJEhhgoMa6FAD5IFAhGU6ViAkUmDCVcAZhYoQiAAJAGm7wA4nAcgQIA0QYA0gwBogACQAAQgIUDe+d70AA==';
+const NPC_INFO_GREEN = 'JCCmm3P/WU0//0Y7Lv/+x8f/c2xV/1GYSv86ezT//6UA/zZLOv9UbFT/KTws/xctF/8zPjH/MUAu/1NuU/83QDT/OUM1//KLAf84ODT/8tYB/yk4KP8ZVgD/IjMl/z9WP/9KUkf/YFpG/2E5Of9bPCb/cVY7/////wBKKCi6cz09uuoIgsRIAJQQAgxMoAE/AAGACgKCDPiIMPLCKPNiKOQAAIJMUASUSUSkQATKhIWZBBISDDBQNOPhQAhJAoCKSaiq0WFgWYYvBhIwzAGYNCggiAAJAGm24AcS4C6BAgBcgwAugwAuQABIAAEICFAeefgggAA=';
+//UNARMORED const NPC_INFO_GREEN = 'JB2mm3P/WU0//0Y7Lv/+x8f/c2xV/1GYSv86ezT//6UA/zZLOv9UbFT/SlJH/zM+Mf8xQC7/U25T/zdANP85QzX/8osB/zg4NP/y1gH/KTgo/xlWAP9gWkb/YTk5/1s8Jv9xVjv/IjMl/////wBKKCi6cz09uuoIgsRIAJQgEMmUACfgADABQKEM+IhjywinmxFOQAAQSYoBKkqSkQAmOAC4IJEhhgoMa6FAD5IFAhGU6ViAkUmDCVcAZhYoQiAAJAGm7wA4nAcgQIA0QYA0gwBogACQAAQgIUDe+d70AA==';
 // Memorial
 // here lies Death Grip 2020-2020 A9hSmyaRaT/rq5CeUdrWU87MCW+sqKxoKNANSovLy8lJSUbIxUwJBlNO1ZYTDyXhLKgqAADqIEByQAT/4ABwAD3gBOIA5IBg0igFZ4j5OAE0YKFVfigDKOEk7wADgGYdwj4hAGAIIAd4A=='
 // May she haunt players
@@ -127,10 +127,10 @@ export function createNPCNeutral(waypoints: Point[], type: 'sihayhamo' | 'brown'
 	const npc =
 	type === 'sihayhamo' ? createNpc(x, y, NPC_NAME_SIHAYHAMO, NPC_INFO_SIHAYHAMO) :
 	type === 'brown' ? createNpc(x, y, NPC_NAME_BROWN, NPC_INFO_BROWN, {hold: cigar2.type}) :
-	type === 'pink' ? createNpc(x, y, NPC_NAME_PINK, NPC_INFO_PINK, {hold: machetev1.type}) :
+	type === 'pink' ? createNpc(x, y, NPC_NAME_PINK, NPC_INFO_PINK) :
 	type === 'zeb' ? createNpc(x, y, NPC_NAME_ZEB, NPC_INFO_ZEB, {hold: cigar2.type}) :
 	type === 'batty' ? createNpc(x, y, NPC_NAME_BATTY, NPC_INFO_BATTY ) :
-	createNpc(x, y, NPC_NAME_GREEN, NPC_INFO_GREEN, {hold: crowbar.type}); //green
+	createNpc(x, y, NPC_NAME_GREEN, NPC_INFO_GREEN); //green
 
 	npc.wayPoints = waypoints;
 	const npcSpeed = 1.75;
@@ -174,23 +174,19 @@ export function createNPCNeutral(waypoints: Point[], type: 'sihayhamo' | 'brown'
 		if (headTurn < 0) {
 			updateEntityState(npc, npc.state ^ EntityState.HeadTurned);
 			headTurn = 666;
-			if (type === 'green') {
-				headTurned = 0.1;
-			} else {
+			{
 				headTurned = random(1, 4);
 			}
 		}
 		if (headTurned < 0) {
 			updateEntityState(npc, npc.state ^ EntityState.HeadTurned);
-			if (type === 'green') {
-				headTurn = random(5, 30);
-			} else {
+			{
 				headTurn = random(40, 160);
 			}
 			headTurned = 666;
 		}
 
-		if (type === 'brown' || type === 'zeb') {
+		if (type === 'zeb' || type === 'pink') {
 			let sleepUntil1 = 0;
 			let yawn = 5;
 
@@ -234,9 +230,12 @@ export function createNPCNeutral(waypoints: Point[], type: 'sihayhamo' | 'brown'
 			}
 		}
 
-		if (type === 'zeb') {
-			npc.state |=  EntityState.FacingRight;
+		if (type === 'brown' || type === 'green') {
+			npc.state |=  EntityState.PonySitting;
 		}
+
+
+		//brown.state = setPonyState(npc.state, EntityState.PonySitting);
 	};
 	return npc;
 }

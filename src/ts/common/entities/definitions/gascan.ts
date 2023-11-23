@@ -28,7 +28,8 @@ export const gascan2Up = doodad(n('gascan2Up'), sprites.misc8$canister_canisterU
 export const gascan2UpLong = doodad(n('gascan2UpLong'), sprites.misc8$canister_canisterUpLong, 14, 37, 1, gascanCollider);
 export const gascan2Down = doodad(n('gascan2Down'), sprites.misc8$canister_canisterDown, 4, 30, 1, gascanCollider);
 export const gascan2DownLong = doodad(n('gascan2DownLong'), sprites.misc8$canister_canisterDownLong, 4, 30, 1, gascanCollider);
-
+//tall, specific placements:
+export const gascanLeftLongAngleTall1 = doodad(n('gascanLeftLongAngleTall1'), sprites.misc8$canister_canisterLeftLongAngle, 11, 39, 0, gascanCollider);
 
 const gastankColliderSmall = mixColliderRounded(-13, -10, 27, 17, 4);
 const gastankColliderTall = mixColliderRounded(-10, -10, 21, 17, 4);

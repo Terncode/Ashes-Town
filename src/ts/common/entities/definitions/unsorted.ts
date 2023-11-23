@@ -1216,6 +1216,12 @@ export const radiosetRadioTall = registerMix(n('radiosetRadioTall'), mixOrder(1)
 		lightSprite: sprites.radiosetRadio_light
 	}));
 
+export const radiosetFullTall1 = registerMix(n('radiosetFullTall1'), mixColliderRect(-15, -2, 29, 8),
+	mixAnimation(sprites.radioset_radiosetFull, 4, 14, 36, {
+		animations: [radioFrames],
+		lightSprite: sprites.radiosetFull_light
+	}));
+
 export const radio2 = registerMix(n('radio2'), mixColliderRect(-11, -5, 23, 10),
 	mixAnimation(sprites.radioset_radio, 4, 9, 23, {
 		animations: [radioFrames],
@@ -1276,6 +1282,12 @@ export const floorlamp = registerMix(n('floorlamp'),
 	mixLightSprite(sprites.light_floorlamp, 0xffffd2ff, 10, 54),
 	mixLight(0xafb148ff, 0, -5, 197, 195),
 	mixFlags(EntityFlags.OnOff));
+
+export const floorlampOn = registerMix(n('floorlampOn'),
+	mixDraw(sprites.misc1_lamp, 10, 54, 0),
+	mixColliderRounded(-11, -3, 24, 14, 5),
+	mixLightSprite(sprites.light_floorlamp, 0xffffd2ff, 10, 54),
+	mixLight(0xafb148ff, 0, -5, 197, 195));
 
 export const floorhanger = doodad(n('floorhanger'), sprites.misc2_floorhanger, 10, 55, 0, mixColliderRounded(-10, -8, 22, 9, 4));
 export const teapot1 = doodad(n('teapot1'), sprites.food_teapot1, 6, 10, 0, mixInteract(-6, -10, 13, 15, 2));
@@ -1654,6 +1666,9 @@ export const ammobox2 = doodad(n('ammobox2'), sprites.misc2_ammobox1, 7, 16, 0,
 export const ammobox3 = doodad(n('ammobox3'), sprites.misc2_ammobox2, 10, 20, 0,
 	mixColliderRect(-15, -7, 31, 9, true));
 
+export const ammobox2Tall1 = doodad(n('ammobox2Tall1'), sprites.misc2_ammobox1, 7, 25, 0,
+	mixColliderRect(-13, -6, 27, 7, true));
+
 export const trashcontainer1 = doodad(n('trashcontainer1'), sprites.misc7_trashcontainer, 35, 44, 0,
 	mixColliderRect(-41, -20, 88, 21));
 
@@ -2025,6 +2040,25 @@ export const npcDespawnGreen = registerMix(n('npcDespawnGreen'), mixAnimation(sp
 export const bedBunk1Left = doodad(n('bedBunk1Left'), sprites.bed_bunk1left, 38, 34, 0, mixColliderRect(-49, -2, 96, 33));
 export const bedBunk2Left = doodad(n('bedBunk2Left'), sprites.bed_bunk2left, 38, 62, 0, mixColliderRect(-49, -28, 96, 33));
 export const bedBunk2Right = doodad(n('bedBunk2Right'), sprites.bed_bunk2right, 38, 62, 0, mixColliderRect(-49, -28, 96, 33));
+
+///wip
+/*export const bedBunk1LeftNew = doodad(n('bedBunk1LeftNew'), sprites.bed_bunk2leftBottom, 38, 36, 0,
+	mixColliders(
+		collider(-49, -28, 26, 33),
+		collider(20, -28, 26, 33),
+	),
+	mixChildrenDraw([
+		{ mixins: [mixDraw(sprites.bed_bunk2leftTop, 38, 92, 0)], offset: { y: 56 }},
+	]));
+export const bedBunk1RightNew = doodad(n('bedBunk1RightNew'), sprites.bed_bunk2rightBottom, 38, 36, 0,
+	mixColliders(
+		collider(-49, -28, 26, 33),
+		collider(20, -28, 26, 33),
+	),
+	mixChildrenDraw([
+		{ mixins: [mixDraw(sprites.bed_bunk2rightTop, 38, 92, 0)], offset: { y: 56 }},
+	]));
+*/
 
 export const cartBody = doodad(n('cartBody'), sprites.cart_body, 57, 38, 0, mixColliderRect(-29, -19, 58, 21));
 export const cartBodyBack = doodad(n('cartBodyBack'), sprites.cart_bodyback, 57, 17, 0);
