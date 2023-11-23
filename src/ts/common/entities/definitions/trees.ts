@@ -2,7 +2,7 @@ import * as sprites from '../../../generated/sprites';
 import { compact, flatten, times } from 'lodash';
 import { WHITE } from '../../colors';
 import { tileHeight, tileWidth } from '../../constants';
-import { PaletteRenderable, Rect, MixinEntity, Entity, CreateEntityMethod, ServerFlags, EntityFlags, ColorShadow } from '../../interfaces/interfaces';
+import { PaletteRenderable, Rect, MixinEntity, Entity, CreateEntityMethod, ServerFlags, EntityFlags } from '../../interfaces/interfaces';
 import { rect } from '../../rect';
 import { mixCover, mixServerFlags, mixMinimap, mixDrawSeasonal, mixOrder, mixFlags, mixColliderRounded, mixLight, mixLightSprite } from '../mixins';
 import { registerMix, n, doodad } from '../register';
@@ -107,7 +107,7 @@ function createTree(
 
 
 const stumpsTall = false;
-const multicolPals = [0, 1];
+//const multicolPals = [0, 1];
 const treeAutumnPals = [2, 3, 4];
 
 export const web = doodad(n('web'), sprites.web, -6, 39, 0,
@@ -164,21 +164,26 @@ export const [tree4, [tree4Stump]] = createTree(n('tree4'), 31, 86, 0, {
 		})),
 });
 
-export const [tree5, [tree5Stump]] = createTree(n('tree5'), 43, 120, 0, {
+export const [tree5, [tree5Stump1, tree5Stump2]] = createTree(n('tree5'), 43, 120, 0, {
 	stumpCollider: mixColliderRounded(-16, -4, 24, 12, 7, stumpsTall),
 	trunkCollider: mixColliderRounded(-16, -4, 24, 12, 7),
 	cover: rect(-30, -106, 0, 0),
-	variants: flatten(times(3, i => [
+	variants: [
 		{
 			stump: sprites.tree_5Stump0,
 			stumpWinter: sprites.tree_winter_5Stump0,
 			crown: sprites.tree_5Crown0_0,
 			crownWinter: sprites.tree_winter_5Crown0_0,
-			palette: multicolPals[i],
-			paletteAutumn: treeAutumnPals[i],
-			paletteWinter: 0,
+			palette: 0, paletteWinter: 1,
 		},
-	]))
+		{
+			stump: sprites.tree_5Stump0,
+			stumpWinter: sprites.tree_winter_5Stump0,
+			crown: sprites.tree_5Crown0_0,
+			crownWinter: sprites.tree_winter_5Crown0_0,
+			palette: 1, paletteWinter: 1,
+		},
+	]
 });
 
 
@@ -323,13 +328,13 @@ export const [pine5, [pine5Stump]] = createTree(n('pine5'), 53, 136, 0, {
 	]
 });
 
-const xmasCrown: ColorShadow = {
+/*const xmasCrown: ColorShadow = {
 	color: sprites.christmastree.color,
 	shadow: sprites.pine_6Crown0_0.shadow,
 	palettes: sprites.christmastree.palettes,
-};
+};*/
 
-export const [pine, [pineStump]] = createTree(n('pine'), 75, 218, 0, {
+export const [pine, [pineStump1, pineStump2]] = createTree(n('pine'), 75, 218, 0, {
 	stumpCollider: mixColliderRounded(-12, -6, 24, 20, 7, stumpsTall),
 	crownCollider: mixColliderRounded(-10, -4, 20, 16, 7),
 	cover: rect(-20, -120, 0, 0),
@@ -339,13 +344,14 @@ export const [pine, [pineStump]] = createTree(n('pine'), 75, 218, 0, {
 			stumpWinter: sprites.pine_winter_6Stump0,
 			crown: sprites.pine_6Crown0_0,
 			crownWinter: sprites.pine_winter_6Crown0_0,
-			palette: 0, paletteWinter: 2
+			palette: 0, paletteWinter: 1,
 		},
 		{
 			stump: sprites.pine_6Stump0,
 			stumpWinter: sprites.pine_winter_6Stump0,
-			crown: xmasCrown, palette: 0,
-			crownWinter: xmasCrown
+			crown: sprites.pine_6Crown0_0,
+			crownWinter: sprites.pine_winter_6Crown0_0,
+			palette: 1, paletteWinter: 1,
 		},
 	]
 });

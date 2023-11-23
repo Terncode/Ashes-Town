@@ -1330,6 +1330,18 @@ export function createCopyMainMap(world: World): ServerMap {
 	add(entities.bedBunk1Left(18, 16));
 	add(entities.bedBunk2Left(21, 17));
 
+
+
+
+	//add(entities.bedBunk1RightNew(45, 45));
+
+	add(entities.bedBunk2Right(48.5, 45));
+	add(entities.bedBunk2Right(45, 47.75));
+
+
+
+
+
 	add(entities.test4table(4, 72));
 	add(entities.test4table2(8, 72));
 	add(entities.test4laundry(10, 72));
@@ -1718,7 +1730,7 @@ export function createCopyMainMap(world: World): ServerMap {
 	const tree2 = 24;
 	add(entities.treeStump1(100 + tree1, 75 - tree2, 0));
 	add(entities.tree4Stump(102 + tree1, 75 - tree2, 0));
-	add(entities.tree5Stump(104 + tree1, 75 - tree2, 0));
+	add(entities.tree5Stump1(104 + tree1, 75 - tree2, 0));
 	add(entities.tree7Stump(106 + tree1, 75 - tree2, 0));
 	add(entities.tree8Stump(108 + tree1, 75 - tree2, 0));
 
@@ -1728,7 +1740,7 @@ export function createCopyMainMap(world: World): ServerMap {
 	addEntities(entities.tree7(106 + tree1, 70 - tree2, 0));
 	addEntities(entities.tree8(108 + tree1, 70 - tree2, 0));
 
-	add(entities.pineStump(100 + tree1, 95 - tree2, 0));
+	add(entities.pineStump1(100 + tree1, 95 - tree2, 0));
 	add(entities.pine3Stump(102 + tree1, 95 - tree2, 0));
 	add(entities.pine4Stump(104 + tree1, 95 - tree2, 0));
 	add(entities.pine5Stump(106 + tree1, 95 - tree2, 0));
@@ -1737,6 +1749,11 @@ export function createCopyMainMap(world: World): ServerMap {
 	addEntities(entities.pine3(102 + tree1, 90 - tree2, 0));
 	addEntities(entities.pine4(104 + tree1, 90 - tree2, 0));
 	addEntities(entities.pine5(106 + tree1, 90 - tree2, 0));
+
+	addEntities(entities.tree5(55, 42, 0));
+	addEntities(entities.tree5(57, 42, 1));
+	addEntities(entities.tree5(55, 35, 0));
+	addEntities(entities.tree5(57, 35, 1));
 
 	const y123 = 3.5;
 	const npcs = [

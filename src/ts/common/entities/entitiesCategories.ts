@@ -245,7 +245,7 @@ export const placeableHouseEntities: Placable[] = [
 	{ name: 'Large bush (🪛)', types: [definitions.largeLeafedBush1.type] },
 	{ name: 'Small bush (🪛)', types: [definitions.largeLeafedBush3.type] },
 	{ name: 'Tree (🪛)', types: [definitions.tree1.type] },
-	{ name: 'Stump (🪛)', types: [definitions.tree5Stump.type] },
+	{ name: 'Stump (🪛)', types: [definitions.tree5Stump1.type] },
 	{ name: 'Square cage (🪛)', types: [definitions.cage1.type] },
 	{ name: 'Round cage (🪛)', types: [definitions.cage2new.type] },
 	{ name: 'Picture (🪛)', types: [definitions.picture1.type] },
@@ -424,7 +424,7 @@ export const colorableEntities: ColorVariants[] = [
 	},
 	{
 		variants: [
-			{ randoms: [definitions.tree5Stump.type]},
+			{ randoms: [definitions.tree5Stump1.type]},
 			{ randoms: [definitions.treeStump1.type]},
 		]
 	},
