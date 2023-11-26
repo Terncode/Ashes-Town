@@ -312,15 +312,15 @@ export function createJailMap(world: World): ServerMap {
 	//office
 
 
-	add(entities.guncabinet(8.00000, 6.000));
-	add(entities.guncabinet(9.5, 6.000));
-	add(entities.guncabinet(11.00000, 6.000));
-	add(entities.guncabinet(8.00000, 9.000));
-	add(entities.guncabinet(9.50000, 9.000));
-	add(entities.guncabinet(11.00000, 9.000));
-	add(entities.guncabinet(11.00000, 8.625));
-	add(entities.guncabinet(9.50000, 8.625));
-	add(entities.guncabinet(8.00000, 8.625));
+	add(entities.guncabinetBroken(8, 6));
+	add(entities.guncabinet(9.5, 6));
+	add(entities.guncabinetOpen(11, 6));
+	add(entities.guncabinetOpenBroken(8, 9));
+	add(entities.guncabinetBroken(9.5, 9));
+	add(entities.guncabinet(11, 9));
+	add(entities.guncabinet(11, 8.625));
+	add(entities.guncabinet(9.5, 8.625));
+	add(entities.guncabinet(8, 8.625));
 
 
 	add(entities.table1metalstableonlyDouble(9.96875, 19.375));

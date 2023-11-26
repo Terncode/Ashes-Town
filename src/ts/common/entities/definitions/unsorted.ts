@@ -2185,6 +2185,9 @@ export const tableL2 = registerMix(n('tableL2'),
 	));
 
 export const guncabinet = doodad(n('guncabinet'), sprites.jail_locker, 20, 60, 0, mixColliderRect(-24, -9, 49, 10));
+export const guncabinetBroken = doodad(n('guncabinetBroken'), sprites.jail_lockerBroken, 20, 60, 0, mixColliderRect(-24, -9, 49, 10));
+export const guncabinetOpenBroken = doodad(n('guncabinetOpenBroken'), sprites.jail_lockerOpenBroken, 20, 60, 0, mixColliderRect(-24, -9, 49, 10));
+export const guncabinetOpen = doodad(n('guncabinetOpen'), sprites.jail_lockerOpen, 20, 60, 0, mixColliderRect(-24, -9, 49, 10));
 
 export const farmbarnFront = doodad(n('farmbarnFront'), sprites.building_farmbarn_front, 84, 146, 0, mixFlags(EntityFlags.SeeThrough));
 export const farmbarnRoof1 = doodad(n('farmbarnRoof1'), sprites.building_farmbarn_roof1, 40, 133, 0, mixFlags(EntityFlags.SeeThrough));
