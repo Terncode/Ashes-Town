@@ -576,10 +576,9 @@ export function createStableMap(world: World): ServerMap {
 	add(setFacingRight(entities.neonStableV(33.75, 47)));
 	add(entities.collider2x1(30.5, 20));
 
-	add(entities.stableStandOffice1(22.1875, 17.67));
-	add(entities.stableStandOffice1(22.1875, 23.67));
-	add(entities.stableStandOffice2(22.1875, 21));
-	add(entities.stableStandOffice2(22.1875, 27));
+	add(entities.stableStandOfficeCombined(22.188, 23.667));
+	add(entities.stableStandOfficeCombined(22.188, 17.667));
+
 
 	if (!DEVELOPMENT || !BETA) {
 		add(entities.neonStableNone(40, 30));

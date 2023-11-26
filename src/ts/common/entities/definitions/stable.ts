@@ -81,15 +81,6 @@ export const stableKittyDoor2 = doodad(n('stable-wall-cat-door2'), sprites.stabl
 
 export const stabletec = doodad(n('stabletec'), sprites.stabletec, 39, 53, 0, mixOrder(1));
 
-
-export const stablemedicalsofa1 = doodad(n('stable-medicalsofa1'), sprites.stableSofa_sofa1Right, -6, 19, 0, mixColliderRect(10, -4, 30, 10));
-
-export const stablemedicalsofa2 = doodad(n('stable-medicalsofa2'), sprites.stableSofa_sofa2Right, 0, 118, 0,
-	mixColliders(
-		collider(10, -4, 30, 10),
-		collider(0, -100, 22, 100, true, true)
-	));
-
 export const erPanel = doodad(n('erPanel'), sprites.stableEntrancePanel, 18, 44, 0,
 	mixColliderRounded(-24, -13, 50, 19, 5, true));
 
@@ -137,20 +128,46 @@ export const stableProjStand = doodad(n('stableProjStand'), sprites.metal$stable
 export const stableProjMic = doodad(n('stableProjMic'), sprites.misc7_radiosetMicOnly, -6, 34, 0, mixOrder(1));
 export const stableProjScreen = doodad(n('stableProjScreen'), sprites.metal$stableConference_projectorscreen, 52, 72, 0, mixColliderRect(-64, -10, 129, 20));
 
-export const stableStandCafe = doodad(n('stableStandCafe'), sprites.stands_stableCafe, 20, 27, 0, mixColliderRect(-26, -6, 48, 111));
-export const stableStandCafeGlass = doodad(n('stableStandCafeGlass'), sprites.glass_cafe, 10, 8, 0, mixOrder(1));
 export const stableStandWorkshop = doodad(n('stableStandWorkshop'), sprites.stands_stableWorkshop, 20, 27, 0, mixColliderRect(-26, -6, 51, 111));
 export const stableStandLibrary1 = doodad(n('stableStandLibrary1'), sprites.stands_stableLibrary1, 0, 41, 0, mixColliderRect(0, -6, 27, 21));
 export const stableStandLibrary2 = doodad(n('stableStandLibrary2'), sprites.stands_stableLibrary2, 0, 27, 0, mixColliderRect(-6, -6, 122, 21));
 export const stableStandMedbay1 = doodad(n('stableStandMedbay1'), sprites.stands_stableMedbay1, 0, 41, 0, mixColliderRect(2, -6, 17, 21));
-export const stableStandMedbay2 = doodad(n('stableStandMedbay2'), sprites.stands_stableMedbay2, 0, 27, 0, mixColliderRect(-6, -6, 88, 21));
-export const stableStandMedbay3 = doodad(n('stableStandMedbay3'), sprites.stands_stableMedbay3, 15, 27, 0, mixColliderRect(-21, -6, 43, 90));
-export const stableStandSecurity1 = doodad(n('stableStandSecurity1'), sprites.stands_stableSecurity1, -14, 27, 0, mixColliderRect(18, -6, 90, 21));
-export const stableStandSecurity2 = doodad(n('stableStandSecurity2'), sprites.stands_stableSecurity2, 15, 27, 0, mixColliderRect(-21, -6, 43, 68));
-export const stableStandSecurity3 = doodad(n('stableStandSecurity3'), sprites.stands_stableSecurity3, 15, 35, 0, mixColliderRect(-21, 4, 43, 11));
+export const stableStandSecurity3 = doodad(n('stableStandSecurity3'), sprites.stands_stableSecurity3, 15, 35, 0, mixColliderRect(-21, 0, 43, 15));
 export const stableStandSchool = doodad(n('stableStandSchool'), sprites.stands_stableSchool, 0, 27, 0, mixColliderRect(2, -6, 116, 21));
-export const stableStandOffice1 = doodad(n('stableStandOffice1'), sprites.stands_stableOffice1, 15, 14, 0, mixColliderRect(-21, -6, 43, 81));
-export const stableStandOffice2 = doodad(n('stableStandOffice2'), sprites.stands_stableOffice2, 15, 27, 0);
+
+export const stableStandCafeCombined = doodad(n('stableStandCafeCombined'), sprites.stands_stableCafe, 20, 27, 0,
+	mixChildrenDraw([
+		{ mixins: [ mixDraw(sprites.glass_cafe, 10, 8)], offset: { x: 0, y: 0}},
+	]),
+	mixColliderRect(-26, -6, 48, 111)
+);
+
+export const stableStandMedbayCombined = doodad(n('stableStandMedbayCombined'), sprites.stands_stableMedbay2, 0, 27, 0,
+	mixChildrenDraw([
+		{ mixins: [ mixDraw(sprites.stands_stableMedbay3, 15, 27)], offset: { x: 60, y: -92}},
+	]),
+	mixColliders(
+		collider(-6, -6, 88, 21),
+		collider(-21 + 60, -6 - 92, 43, 90),
+	),
+);
+
+export const stableStandOfficeCombined = doodad(n('stableStandOfficeCombined'), sprites.stands_stableOffice1, 15, 14, 0,
+	mixChildrenDraw([
+		{ mixins: [ mixDraw(sprites.stands_stableOffice2, 15, 27)], offset: { x: 0, y: 80}},
+	]),
+	mixColliderRect(-21, 6 - 4, 43, 81-/*12*/6)
+);
+
+export const stableStandSecurityCombined = doodad(n('stableStandSecurityCombined'), sprites.stands_stableSecurity1, -14, 27, 0,
+	mixChildrenDraw([
+		{ mixins: [ mixDraw(sprites.stands_stableSecurity2, 15, 27)], offset: { x: 128, y: 0}},
+	]),
+	mixColliders(
+		collider(18, -6, 90, 21),
+		collider(-21 + 128, -6, 43, 68),
+	),
+);
 
 //cctv
 export const cctv1 = registerMix(n('cctv1'),
@@ -175,19 +192,19 @@ export const cctvMoving = registerMix(n('cctvMoving'),
 	}),
 	mixFlags(EntityFlags.Movable), mixOrder(3));
 
-
-export const stableSofa1Left = doodad(n('stableSofa1Left'), sprites.stableSofa_sofa1Left, -6, 19, 0, mixColliderRect(10, -4, 30, 10));
-
-export const stableSofa2Left = doodad(n('stableSofa1Lef2'), sprites.stableSofa_sofa2Left, 0, 118, 0,
+export const stableSofa = doodad(n('stableSofa'), sprites.stableSofa_sofaL2, 0, 134, 0,
+	mixChildrenDraw([
+		{ mixins: [ mixDraw(sprites.stableSofa_sofaL1, 0, 20)], offset: { x: -3, y: -12}},
+		{ mixins: [ mixDraw(sprites.stableSofa_sofaL3, 0, 18)], offset: { x: 129, y: -110}},
+		{ mixins: [ mixDraw(sprites.stableSofa_sofaL4, -3, -8)], offset: { x: 0, y: -114}},
+	]),
 	mixColliders(
-		collider(10, -4, 30, 10),
-		collider(0, -100, 22, 100, true, true)
-	));
-
-export const stableSofaL1 = doodad(n('stableSofaL1'), sprites.stableSofa_sofaL1, 0, 20, 0, mixColliderRect(-8, -4, 26, 25));
-export const stableSofaL2 = doodad(n('stableSofaL2'), sprites.stableSofa_sofaL2, 0, 134, 0, mixColliderRect(11, -10, 159, 19));
-export const stableSofaL3 = doodad(n('stableSofaL3'), sprites.stableSofa_sofaL3, 0, 18, 0, mixColliderRect(-8, -4, 46, 10));
-export const stableSofaL4 = doodad(n('stableSofaL4'), sprites.stableSofa_sofaL4, -3, -8, 0, mixColliderRect(152, 2, 18, 100));
+		collider(-11, -18, 26, 25),//1
+		collider(11, -12, 159, 19),//2
+		collider(124, -114, 46, 10),//3
+		collider(152, -114, 18, 100),//4
+	),
+);
 
 export const stableSecurityBed = doodad(n('stableSecurityBed'), sprites.stableSecurity_bed, 30, 10, 0, mixOrder(1));
 export const stableSecurityBedSide1	 = doodad(n('stableSecurityBedSide1'), sprites.stableSecurity_bedside1, 34, 65 - 31, 0, mixOrder(1), mixColliderRect(-36, -22, 10, 38));

@@ -614,7 +614,7 @@ export function createStable2Map(world: World): ServerMap {
 	createKuler(63.5, 68.70833333333333, add);
 
 
-	createDrinkingFountain(34.53125, 92.33333333333334, 'left', add);
+	createDrinkingFountain(34.531, 91.958, 'left', add);
 	createDrinkingFountain(63.53125, 64.33333333333333, 'left', add);
 	createDrinkingFountain(24.5625, 36.33333333333333, 'right', add);
 	createDrinkingFountain(40.3125, 30.33333333333333, 'right', add);
@@ -1399,8 +1399,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.fruitStellar(30.4375, 69.29166666666667));
 	add(entities.mreTall(33.09375, 65.41666666666667));
 	add(entities.mreboxTall(32.8125, 64.70833333333333));
-	add(entities.stableStandCafe(37.15625, 70.45833333333333));
-	add(entities.stableStandCafeGlass(37.15625, 70.45833333333333));
+	add(entities.stableStandCafeCombined(37.15625, 70.45833333333333));
 	add(entities.stableCans4A(30.4375, 71.83333333333333));
 	add(entities.stableCans2A(30.4375, 71.83333333333333));
 	add(entities.stableCans3A(30.4375, 71.83333333333333));
@@ -2054,7 +2053,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.terminal1leftTall(27.15625, 89.29166666666666));
 	add(entities.flowerpot1(27.59375, 89.708));
 	add(entities.bedRight(22.5625, 88.29166666666666));
-	add(entities.stableSofaL4(29.8125, 93.125));
+	add(entities.stableSofa(29.813, 97.417));
 	add(entities.cctv2(24.34375, 89));
 	add(entities.stableWallHalfMedSingle(22, 90));
 	add(entities.stableWallLongMedical(26, 89));
@@ -2074,8 +2073,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallHalfMedSingle(22, 95));
 	add(entities.table1metalstableonly(22.03125, 95.20833333333334));
 	add(entities.flowerpot1tall3(23.3125, 88));
-	add(entities.stableStandMedbay2(25.6875, 93.08333333333334));
-	add(entities.stableStandMedbay3(27.5625, 89.25));
+	add(entities.stableStandMedbayCombined(25.6875, 93.08333333333334));
 	add(entities.stableStandMedbay1(24, 93.08333333333334));
 	//add(entities.stableWallDoorArc(30.5, 89));
 
@@ -2089,7 +2087,6 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.table1metalstableonly(33.375, 89.45833333333334));
 
 	add(entities.cctv2(37.34375, 89));
-	add(entities.stableSofaL3(33.84375, 93.29166666666666));
 	add(entities.stableWallLongMedical(32, 89));
 	add(entities.stableWallTopMiddleTop(35, 89));
 	add(entities.stableWallTopSide(35, 92));
@@ -2190,7 +2187,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.clipboardLying(65.28125, 93.95833333333334));
 
 	add(entities.radio1Tall(64.03125, 93.5));
-	add(entities.table1metalstableonly(64.46875, 91.04166666666666));
+	add(entities.table1metalstableonly(64.469, 90.958));
 	add(entities.posterWoodenboardTallSecurity(64.90625, 89.04166666666666));
 
 	add(entities.stableWallLongSecurity(63, 89));
@@ -2206,11 +2203,10 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.neonStableH(65, 89));
 	add(entities.neonStableV(63, 93));
 	add(setFacingRight(entities.neonStableV(62.75, 91)));
-	add(entities.stableStandSecurity1(62.5625, 93.45833333333334));
-	add(entities.stableStandSecurity2(66.5625, 93.45833333333334));
+	add(entities.stableStandSecurityCombined(62.5625, 93.45833333333334));
 
 	add(entities.terminal1left(66.59375, 93.70833333333334));
-	add(entities.flowerpot1tall2(64.90625, 91.04166666666666));
+	add(entities.flowerpot1tall2(64.906, 90.958));
 	//add(entities.stableWallDoorArc(77.5, 89));
 	add(entities.stableWallLongSecurity(72, 89));
 	//add(entities.stableWallDoorSecurity(76, 89));
@@ -2309,8 +2305,6 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallHalfMed(28, 98));
 	add(entities.stableWallHalfMed(25, 98));
 	add(entities.stableWallHalfMed(22, 98));
-	add(entities.stableSofaL2(29.8125, 97.875));
-	add(entities.stableSofaL1(29.75, 97.33333333333334));
 	add(entities.stableWallHalfMed(31, 98));
 	add(entities.stableWallHalf(36, 101));
 
