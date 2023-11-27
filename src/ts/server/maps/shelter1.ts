@@ -141,10 +141,8 @@ export function createShelter1(world: World): ServerMap {
 
 	add(entities.collider1x1nofly(3.84375, 8.25));
 
-	add(entities.shelterSofaLeft(9.5, 9.17));
-	add(entities.shelterSofaRight(6.125, 9.17));
-	add(entities.shelterSofaBack(6.25, 11.34));
-	add(entities.shelterSofaBack(10.53125, 11.34));
+	add(entities.shelterSofaRight(6.344, 11.34));
+	add(entities.shelterSofaLeft(10.625, 11.34));
 	add(entities.shelterTableBig(8.5, 9.375));
 	add(entities.radio2(8.5, 9.5));
 

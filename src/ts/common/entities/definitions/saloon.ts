@@ -2,7 +2,7 @@ import * as sprites from '../../../generated/sprites';
 import { WHITE } from '../../colors';
 import { AnimatedRenderable, EntityFlags, PaletteRenderable } from '../../interfaces/interfaces';
 import { mixDraw, mixLightSprite, mixFlags, mixOrder, mixDrawShadow, mixColliderRect,
-	mixInteract, mixColliderRounded, mixPickable, mixAnimation, mixLight } from '../mixins';
+	mixInteract, mixColliderRounded, mixPickable, mixAnimation, mixLight, mixChildrenDraw } from '../mixins';
 import { saloonTableTaller } from '../quickMix';
 import { registerMix, n, doodad } from '../register';
 
@@ -77,9 +77,6 @@ export const drinksshelf = doodad(n('drinksshelf'), sprites.saloon_drinksshelf, 
 export const drinksshelflower = doodad(n('drinksshelflower'), sprites.saloon_drinksshelf, 27, 40, 0,
 	mixFlags(EntityFlags.Interactive),
 	mixInteract(-33, -68, 160, 50, 3));
-export const saloonsofa4 = doodad(n('saloonsofa4'), sprites.sofa$sofaseat_sofaseatLeft, 0, 3, 0, mixFlags(EntityFlags.StaticY));
-export const saloonsofa5 = doodad(n('saloonsofa5'), sprites.sofa$sofaseat_sofaseatRight, 0, 3, 0, mixFlags(EntityFlags.StaticY));
-export const saloonsofaback = doodad(n('saloonsofaback'), sprites.sofa$sofaseat_sofaseatBack, 3, 90, 0, mixColliderRect(-7, -62, 20, 64, true), mixFlags(EntityFlags.StaticY));
 export const saloonstool1 = doodad(n('saloonstool1'), sprites.saloon_stool1, 12, 10, 0, mixFlags(EntityFlags.StaticY));
 export const saloonstool2 = doodad(n('saloonstool2'), sprites.saloon_stool2, 12, 10, 0, mixFlags(EntityFlags.StaticY), mixOrder(4));
 export const saloontablerounded = doodad(n('saloontablerounded'), sprites.saloon_tableround, 23, 14, 0, mixColliderRounded(-26, 4, 52, 28, 5), mixFlags(EntityFlags.StaticY));
@@ -175,9 +172,22 @@ export const poolball4Bblue = doodad(n('poolball4Bblue'), sprites.pooltable_ball
 export const dartswall1 = doodad(n('dartswall1'), sprites.saloon_darts1, 32, 60, 0);
 export const pooltable = doodad(n('pooltable'), sprites.pooltable_pool, 60, 13, 0, mixColliderRect(-65, 4, 126, 58), mixFlags(EntityFlags.StaticY));
 
-export const saloonsofa1 = doodad(n('saloonsofa1'), sprites.sofa$sofaseat_sofaseat1, 18, 28, 0, mixColliderRect(-25, -5, 85, 10, true), mixFlags(EntityFlags.StaticY));
-export const saloonsofa2 = doodad(n('saloonsofa2'), sprites.sofa$sofaseat_sofaseat2, 18, 39, 0, mixColliderRect(-25, -15, 85, 15, true), mixFlags(EntityFlags.StaticY));
-export const saloonsofa3 = doodad(n('saloonsofa3'), sprites.sofa$sofaseat_sofaseat3, 18, 45, 0, mixColliderRect(-25, -15, 85, 28, true), mixFlags(EntityFlags.StaticY));
+export const saloonsofaFront1 = doodad(n('saloonsofaFront1'), sprites.sofa$sofaseat_sofaseat1, 18, 28, 0, mixColliderRect(-25, -5, 85, 10, true), mixFlags(EntityFlags.StaticY));
+export const saloonsofaFront2 = doodad(n('saloonsofaFront2'), sprites.sofa$sofaseat_sofaseat2, 18, 39, 0, mixColliderRect(-25, -15, 85, 15, true), mixFlags(EntityFlags.StaticY));
+export const saloonsofaBack = doodad(n('saloonsofaBack'), sprites.sofa$sofaseat_sofaseat3, 18, 45, 0, mixColliderRect(-25, -15, 85, 28, true), mixFlags(EntityFlags.StaticY));
+
+export const saloonSofaLeft = doodad(n('saloonSofaLeft'), sprites.sofa$sofaseat_sofaseatBack, 6, 90, 0,
+	mixChildrenDraw([
+		{ mixins: [ mixDraw(sprites.sofa$sofaseat_sofaseatLeft, 21, 3)], offset: { x: -15, y: -52}},
+	]),
+	mixColliderRect(-26, -6, 48, 111), mixColliderRect(-10, -62, 20, 64, true), mixFlags(EntityFlags.StaticY)
+);
+export const saloonSofaRight = doodad(n('saloonSofaRight'), sprites.sofa$sofaseat_sofaseatBack, 6, 90, 0,
+	mixChildrenDraw([
+		{ mixins: [ mixDraw(sprites.sofa$sofaseat_sofaseatRight, 22, 3)], offset: { x: 15, y: -52}},
+	]),
+	mixColliderRect(-26, -6, 48, 111), mixColliderRect(-10, -62, 20, 64, true), mixFlags(EntityFlags.StaticY)
+);
 
 export const saloonBarrel = doodad(n('saloonBarrel'), sprites.saloon_barrel, 0, 40, 0, mixInteract(0, -31, 25, 26, 5));
 

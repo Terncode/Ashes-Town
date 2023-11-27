@@ -20,6 +20,7 @@ import { lDrinksCabinet } from '../localization/langMaps';
 import { createNPCWhiskeyShot } from '../npc/NPCWhiskeyShot';
 import { setFacingRight } from '../../common/entities/entityUtils';
 import { Season, Holiday, MapType } from '../../common/interfaces/commonInterfaces';
+import { tileHeight, tileWidth } from '../../common/constants';
 
 //import { setEntityName } from '../entityUtils';
 
@@ -163,8 +164,14 @@ function addInteract (add: (entity: ServerEntity) => ServerEntity, remove: (enti
 		};
 	});
 }
+
 function addInteractFlipped (add: (entity: ServerEntity) => ServerEntity, remove: (entity: ServerEntity) => boolean, x: number, y: number) {
-	const intractableRect = add(entities.salooninteractible(x, y));
+	function addScreen(entity: ServerEntity) {
+		entity.x /= tileWidth;
+		entity.y /= tileHeight;
+		return add(entity);
+	}
+	const intractableRect = addScreen(entities.salooninteractible(x, y));
 
 	const entityTypeMap = new Map<number, [ServerEntity, number]>();
 	const bowlMap = new Map<number, ServerEntity>();
@@ -202,14 +209,14 @@ function addInteractFlipped (add: (entity: ServerEntity) => ServerEntity, remove
 		if (!hold) return;
 		const drinkToPlace = bowlMap.get(hold);
 		if (drinkToPlace) {
-			add(drinkToPlace);
+			addScreen(drinkToPlace);
 			remove(intractableRect);
 			holdItem(client.pony, entities.bowlempty.type);
 			return;
 		}
 		const drink = entityTypeMap.get(hold);
 		if (drink) {
-			add(drink[0]);
+			addScreen(drink[0]);
 			remove(intractableRect);
 			unholdItem(client.pony);
 		}
@@ -223,7 +230,7 @@ function addInteractFlipped (add: (entity: ServerEntity) => ServerEntity, remove
 
 			remove(drink[0]);
 			holdItem(client.pony, drink[1]);
-			add(intractableRect);
+			addScreen(intractableRect);
 		};
 	});
 }
@@ -387,6 +394,11 @@ export function createSaloonMap(world: World): ServerMap {
 	map.spawns.set('saloonMain', rect(28, 22, 3, 1));
 
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
+	function addScreen(entity: ServerEntity) {
+		entity.x /= tileWidth;
+		entity.y /= tileHeight;
+		return add(entity);
+	}
 
 	//	add(entities.terminalOn (29.5, 43.09));
 	add(entities.poolcue(25.4375, 19.875)).interact = createCoolDownGive(entities.poolcueheld.type);
@@ -481,26 +493,23 @@ export function createSaloonMap(world: World): ServerMap {
 
 
 	const saloonSofa = (x: number, y: number) => {
-		add(entities.saloonsofaback(x, y));
-		add(entities.saloonsofa5(x - 0.125, y - 2.209));
-		add(entities.saloontablesquare(x + 2.21875, y - 2.3));
-		add(entities.saloonsofa4(x + 3.25, y - 2.209));
-		add(entities.saloonsofaback(x + 4.28125, y));
-		addInteractFlipped(add, remove, x + 1.78125, y - 2.25);
-		addInteractFlipped(add, remove, x + 1.78125, y - 1.5);
-		addInteractFlipped(add, remove, x + 1.78125, y - 0.75);
-		addInteract(add, remove, x + 2.71875, y - 2.25);
-		addInteract(add, remove, x + 2.71875, y - 1.5);
-		addInteract(add, remove, x + 2.71875, y - 0.75);
+		addScreen(entities.saloonSofaRight(x, y));
+		addScreen(entities.saloontablesquare(x + 68, y - 53));
+		addScreen(entities.saloonSofaLeft(x + 137, y));
+		addInteractFlipped(addScreen, remove, x + 54, y - 50);
+		addInteractFlipped(addScreen, remove, x + 54, y - 29);
+		addInteractFlipped(addScreen, remove, x + 54, y - 8);
+		addInteract(addScreen, remove, x + 84, y - 50);
+		addInteract(addScreen, remove, x + 84, y - 29);
+		addInteract(addScreen, remove, x + 84, y - 8);
 	};
-	const beb = 6;
-	saloonSofa(23.15625, 6.5);
-	saloonSofa(31.28125, 6.5);
-	saloonSofa(4.21875, 13.25);
-	saloonSofa(4.21875 + beb, 13.25);
-	saloonSofa(4.21875 + beb * 2, 13.25);
-	saloonSofa(4.21875 + beb * 3, 13.25);
-	saloonSofa(31.28125, 16.5);
+	saloonSofa(744, 153);
+	saloonSofa(1004, 153);
+	saloonSofa(138, 315);
+	saloonSofa(330, 315);
+	saloonSofa(522, 315);
+	saloonSofa(714, 315);
+	saloonSofa(1004, 393);
 
 	saloonRounded(add, remove, 33.34375, 10);
 	saloonRounded(add, remove, 33.34375, 19.5);

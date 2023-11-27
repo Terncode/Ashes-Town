@@ -18,6 +18,7 @@ import { createNPCMehanika } from '../npc/NPCMehanika';
 import { setFacingRight } from '../../common/entities/entityUtils';
 import { placeRandom } from '../mapBuildings';
 import { Season, MapType, Holiday } from '../../common/interfaces/commonInterfaces';
+import { tileHeight, tileWidth } from '../../common/constants';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable2.json'), 'utf8'));
 
@@ -418,6 +419,11 @@ export function createStable2Map(world: World): ServerMap {
 		createNPCOvermare(46.6875, 92.83333333333333, world),
 		createNPCMehanika(62.25, 71.5, map, world)
 	];
+	function addScreen(entity: ServerEntity) {
+		entity.x /= tileWidth;
+		entity.y /= tileHeight;
+		return add(entity);
+	}
 	npcs.forEach(npc => add(npc));
 
 	//doors
@@ -495,7 +501,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(setFacingRight(entities.mug1(33.96875, 78.625))).interact = createCoolDownGive(entities.mug1.type);
 	add(entities.mug1(34.34375, 78.58333333333333)).interact = createCoolDownGive(entities.mug1.type);
 	add(entities.mug1Tall2(26.53125, 40.70833333333333)).interact = createCoolDownGive(entities.mug1.type);
-	add(entities.mug1(22.0625, 74.08333333333333)).interact = createCoolDownGive(entities.mug1.type);
+	add(entities.mug1(22, 74.083)).interact = createCoolDownGive(entities.mug1.type);
 	add(entities.mug1(33.90625, 79.08333333333333)).interact = createCoolDownGive(entities.mug1.type);
 	add(entities.mug1(34.34375, 79)).interact = createCoolDownGive(entities.mug1.type);
 	add(entities.mug1(35.15625, 79)).interact = createCoolDownGive(entities.mug1.type);
@@ -521,9 +527,9 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableLibraryBookPile2(22.125, 85.292)).interact = createCoolDownGive(entities.bookHeldBlue.type);
 	add(entities.stableLibraryBookOpen3(12.5, 73.75)).interact = createCoolDownGive(entities.bookHeldBlue.type);
 	add(entities.stableLibraryBook2(12, 74.125)).interact = createCoolDownGive(entities.bookHeldGreen.type);
-	add(entities.stableLibraryBookOpen1(20.84375, 74.33333333333333)).interact = createCoolDownGive(entities.bookHeldRed.type);
-	add(entities.stableLibraryBook1(21.625, 74.20833333333333)).interact = createCoolDownGive(entities.bookHeldPurple.type);
-	add(entities.stableLibraryBookPile1(21.25, 73.95833333333333)).interact = createCoolDownGive(entities.bookHeldGreen.type);
+	add(entities.stableLibraryBookOpen1(20.625, 74.333)).interact = createCoolDownGive(entities.bookHeldRed.type);
+	add(entities.stableLibraryBook1(21.563, 74.208)).interact = createCoolDownGive(entities.bookHeldPurple.type);
+	add(entities.stableLibraryBookPile1(21.094, 73.958)).interact = createCoolDownGive(entities.bookHeldGreen.type);
 	add(entities.stableLibraryBookOpen2(17.21875, 74.04166666666667)).interact = createCoolDownGive(entities.bookHeldPurple.type);
 	add(entities.stableLibraryBookPile1Tall(53.34375, 11.875)).interact = createCoolDownGive(entities.bookHeldGreen.type);
 	add(entities.stableLibraryBookPile2Tall(51.90625, 21.666666666666668)).interact = createCoolDownGive(entities.bookHeldBlue.type);
@@ -1553,31 +1559,27 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallTopCorner2(87.75, 64));
 	add(entities.stableWallTopSide(87.75, 67));
 	add(entities.stableWallTopSide(87.75, 70));
-	add(entities.shelterSofaRight(10.21875, 73.5));
-	add(entities.shelterSofaBack(10.34375, 75.54166666666667));
-	add(entities.shelterSofaLeft(13.71875, 73.5));
 	add(entities.table2metal(12.625, 73.75));
 
 	add(entities.stableWallHalf(11, 76));
 	add(entities.stableWallTopCorner3(10, 76));
 	add(entities.stableWallTopSide(10, 74));
 	add(entities.stableWallHalfLeft2(10, 76));
-	add(entities.shelterSofaBack(14.75, 75.54166666666667));
-	add(entities.shelterSofaRight(14.625, 73.5));
-	add(entities.shelterSofaLeft(18.09375, 73.5));
-	add(entities.shelterSofaRight(19, 73.5));
+	addScreen(entities.shelterSofaRight(335, 1816));
+	addScreen(entities.shelterSofaLeft(474, 1816));
+	addScreen(entities.shelterSofaRight(474, 1816));
+	addScreen(entities.shelterSofaLeft(613, 1816));
+	addScreen(entities.shelterSofaRight(613, 1816));
+	addScreen(entities.shelterSofaLeft(752, 1816));
 
-	add(entities.table2metal(17.03125, 73.75));
-	add(entities.table2metal(21.40625, 73.75));
-	add(entities.shelterSofaBack(19.125, 75.54166666666667));
+	add(entities.table2metal(16.969, 73.75));
+	add(entities.table2metal(21.313, 73.75));
 	add(entities.stableWallHalf(14, 76));
 	add(entities.stableWallHalf(17, 76));
 
 	add(entities.stableWallHalf(20, 76));
 	add(entities.stableWallTopSideBehind(15.96875, 79.959));
 	add(entities.stableWallTopSideBehind(19.78125, 79.959));
-	add(entities.shelterSofaBack(23.4375, 75.54166666666667));
-	add(entities.shelterSofaLeft(22.4375, 73.5));
 	add(entities.stableWallLong(28, 73));
 	add(entities.kitchencabinet1(29.75, 73.29166666666667));
 	add(entities.ovenRotated2(28.78125, 74.959));

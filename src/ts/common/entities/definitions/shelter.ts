@@ -28,11 +28,20 @@ export const shelterBunkBed2New = doodad(n('shelterBunkBed2New'), sprites.bed_bu
 		{ mixins: [mixDraw(sprites.bed_bunk2rightTop, 38, 92, 1)], offset: { y: 56 }},
 	]));
 
-export const shelterSofaLeft = doodad(n('shelterSofaLeft'), sprites.sofa$sofaseat_sofaseatLeft, 0, 3, 1);
-export const shelterSofaRight = doodad(n('shelterSofaRight'), sprites.sofa$sofaseat_sofaseatRight, 0, 3, 1);
-export const shelterSofaBack = doodad(n('shelterSofaBack'), sprites.sofa$sofaseat_sofaseatBack, 3, 90, 1, mixColliderRect(-7, -62, 20, 64, true));
 export const shelterSofaFront = doodad(n('shelterSofaFront'), sprites.sofa$sofaseat_sofaseat2, 18, 39, 1, mixColliderRect(-25, -15, 85, 15, true));
 export const shelterSofaBehind = doodad(n('shelterSofaBehind'), sprites.sofa$sofaseat_sofaseat3, 18, 20, 1, mixColliderRect(-25, -15, 85, 28, true));
+export const shelterSofaLeft = doodad(n('shelterSofaLeft'), sprites.sofa$sofaseat_sofaseatBack, 6, 90, 1,
+	mixChildrenDraw([
+		{ mixins: [ mixDraw(sprites.sofa$sofaseat_sofaseatLeft, 21, 3, 1)], offset: { x: -15, y: -52}},
+	]),
+	mixColliderRect(-26, -6, 48, 111), mixColliderRect(-10, -62, 20, 64, true), mixFlags(EntityFlags.StaticY)
+);
+export const shelterSofaRight = doodad(n('shelterSofaRight'), sprites.sofa$sofaseat_sofaseatBack, 6, 90, 1,
+	mixChildrenDraw([
+		{ mixins: [ mixDraw(sprites.sofa$sofaseat_sofaseatRight, 22, 3, 1)], offset: { x: 15, y: -52}},
+	]),
+	mixColliderRect(-26, -6, 48, 111), mixColliderRect(-10, -62, 20, 64, true), mixFlags(EntityFlags.StaticY)
+);
 
 export const shelterPainting = doodad(n('shelterPainting'), sprites.shelter_painting, 0, 44, 0, mixOrder(3));
 export const shelterFlag = doodad(n('shelterFlag'), sprites.eqflag, 0, 40, 0, mixOrder(3));
