@@ -505,12 +505,12 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.neonRustyV(70.1875, 58));
 	add(setFacingRight(entities.neonRustyV(97.8125, 63)));
 
-	add(createSignWithText(30, 60, 'Harbor', `Harbor`, entities.sewerSign));
-	add(createSignWithText(43, 99, 'Waste dump', `Waste dump`, entities.sewerSign));
-	add(createSignWithText(89.75, 81, 'Park', `Park`, entities.sewerSign));
-	add(createSignWithText(95.5, 41, 'Lake', `Lake`, entities.sewerSign));
-	add(createSignWithText(62.40625, 7, 'Hill', `Hill`, entities.sewerSign));
-	add(createSignWithText(46.5, 27, 'Tradepost', `Tradepost`, entities.sewerSign));
+	add(createSignWithText(30, 60, 'Dock', `Dock`, entities.sewerSign));
+	add(createSignWithText(43, 99, 'Electrostation', `Electrostation`, entities.sewerSign));
+	add(createSignWithText(89.75, 81, 'Graveyard', `Graveyard`, entities.sewerSign));
+	add(createSignWithText(95.5, 41, 'Highway', `Highway`, entities.sewerSign));
+	add(createSignWithText(62.40625, 7, 'Hills', `Hills`, entities.sewerSign));
+	add(createSignWithText(46.5, 27, 'Saloon', `Saloon`, entities.sewerSign));
 
 	add(entities.graffitiA2(81, 41));
 
