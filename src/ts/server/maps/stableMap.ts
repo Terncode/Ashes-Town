@@ -304,7 +304,6 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.stableWallNoCover(17, 26));
 	add(entities.extinguisher1wallmount(18.5, 26)).interact = createCoolDownGive(entities.extinguisher1held.type);
 	add(entities.lemonade1Tall1(36.625, 26.459)).interact = createCoolDownGive(entities.lemonade1held.type);
-	add(entities.extinguisher1wallmountGlass(18.5, 26));
 	add(entities.benchMetal(11.5, 28));
 	add(entities.stableInWallConcreteNoCover(13, 26));
 	// Added: 80 / 337

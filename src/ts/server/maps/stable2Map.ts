@@ -540,15 +540,10 @@ export function createStable2Map(world: World): ServerMap {
 	//extinguishers
 	const extinguisherGive = createCoolDownGive(entities.extinguisher1held.type);
 	add(entities.extinguisher1wallmount(57.5, 29)).interact = extinguisherGive;
-	add(entities.extinguisher1wallmountGlass(57.5, 29));
 	add(entities.extinguisher1wallmount(38.5, 54)).interact = extinguisherGive;
-	add(entities.extinguisher1wallmountGlass(38.5, 54));
 	add(entities.extinguisher1wallmount(59.5, 54)).interact = extinguisherGive;
-	add(entities.extinguisher1wallmountGlass(59.5, 54));
 	add(entities.extinguisher1wallmount(62.40625, 89)).interact = extinguisherGive;
-	add(entities.extinguisher1wallmountGlass(62.40625, 89));
 	add(entities.extinguisher1wallmount(24.53125, 60)).interact = extinguisherGive;
-	add(entities.extinguisher1wallmountGlass(24.53125, 60));
 
 
 	//elevator

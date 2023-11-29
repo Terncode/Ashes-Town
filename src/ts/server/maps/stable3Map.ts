@@ -253,15 +253,10 @@ export function createStable3Map(world: World): ServerMap {
 
 	const extinguisherGive = createCoolDownGive(entities.extinguisher1held.type);
 	add(entities.extinguisher1wallmount(63.5, 98.125)).interact = extinguisherGive;
-	add(entities.extinguisher1wallmountGlass(63.5, 98.125));
 	add(entities.extinguisher1wallmount(39.5, 98)).interact = extinguisherGive;
-	add(entities.extinguisher1wallmountGlass(39.5, 98));
 	add(entities.extinguisher1wallmount(24.5, 55)).interact = extinguisherGive;
-	add(entities.extinguisher1wallmountGlass(24.5, 55));
 	add(entities.extinguisher1wallmount(54.53125, 55)).interact = extinguisherGive;
-	add(entities.extinguisher1wallmountGlass(54.53125, 55));
 	add(entities.extinguisher1wallmount(78.5, 55)).interact = extinguisherGive;
-	add(entities.extinguisher1wallmountGlass(78.5, 55));
 
 	createDrinkingFountain(53.5625, 77, 'left', add);
 	createDrinkingFountain(84.5625, 57, 'left', add);

@@ -1240,13 +1240,13 @@ export const microwave = doodad(n('microwave'), sprites.microwave, 13, 21, 0,
 
 export const microwaveTall = doodad(n('microwave-tall'), sprites.microwave, 13, 40, 0);
 
-export const extinguisher1wallmount = doodad(n('extinguisher1wallmount'), sprites.misc2_extinguisher, 11, 45, 0,
+export const extinguisher1wallmount = doodad(n('extinguisher1wallmount'), sprites.misc2_extinguisher, 11, 45, 0, mixOrder(1),
+	mixChildrenDraw([
+		{ mixins: [ mixDraw(sprites.glass_extinguisher, 7, 36), mixOrder(2)]},
+	]),
 	mixColliderRect(-19, 2, 34, 6),
 	mixInteract(-11, -39, 20, 27, 2),
-	mixOrder(1));
-
-export const extinguisher1wallmountGlass = doodad(n('extinguisher1wallmountGlass'), sprites.glass_extinguisher, 7, 36, 0,
-	mixOrder(2));
+);
 
 export const extinguisher1held = collectable(n('extinguisher1held'), sprites.mischeld1_extinguisherheld, 0, mixPickable(29, 46));
 
