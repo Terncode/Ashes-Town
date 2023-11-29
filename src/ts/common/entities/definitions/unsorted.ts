@@ -1384,15 +1384,7 @@ export const bedDoubleLeft = doodad(n('bedDoubleLeft'), sprites.bed_doubleLeft, 
 export const bedDoubleRight = doodad(n('bedDoubleRight'), sprites.bed_doubleRight, 32, 10, 0);
 
 //hospital stuff
-export const hospitalbedRight = doodad(n('hospitalbed-right'), sprites.bed_hospital1, 38, 12, 0,
-	mixColliders(
-		collider(-38, 0, 73, 2, true),
-		collider(-38, 18, 73, 18, true),
-		collider(-38, 0, 5, 20, true),
-	),
-	mixFlags(EntityFlags.StaticY));
-
-export const hospitalbedLeft = doodad(n('hospitalbed-left'), sprites.bed_hospital2, 38, 12, 0,
+export const hospitalbed = doodad(n('hospitalbed'), sprites.bed_hospital, 38, 12, 0,
 	mixColliders(
 		collider(-38, 0, 73, 2, true),
 		collider(-38, 18, 73, 18, true),

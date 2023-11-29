@@ -1992,8 +1992,6 @@ export function createStable2Map(world: World): ServerMap {
 
 	add(setFacingRight(entities.neonStableV(85.75, 86)));
 	add(entities.stableWallHalfMedSingle(13, 90));
-	add(entities.hospitalbedRight(13.5625, 92.16666666666666));
-	add(entities.hospitalbedRight(13.5625, 94.16666666666666));
 	add(entities.medTable(13.1875, 90.66666666666666));
 	add(entities.medShirma(13.46875, 92.125));
 	add(entities.bedLeft(13.46875, 88.29166666666666));
@@ -2008,7 +2006,6 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.table1metalstableonly(21.15625, 95.20833333333334));
 	add(entities.ivstand1(20.4375, 95.16666666666666));
 	add(entities.locker2metal(20.53125, 90.41666666666666));
-	add(entities.hospitalbedRight(17.28125, 94.16666666666666));
 	add(entities.ivstand2(16.5, 95.58333333333334));
 	add(entities.clipboardHanging(14.28125, 92.29166666666666));
 
@@ -2038,7 +2035,6 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.ivstand2(23, 91.79166666666666));
 	//add(entities.stableWallDoorMedical(29, 89));
 	add(entities.table1metalstableonly(22.90625, 95.20833333333334));
-	add(entities.hospitalbedLeft(22.5625, 90.125));
 	add(entities.stableWallMedical(25, 89));
 	add(entities.stableWallMedical(24, 89));
 	add(entities.retrochairleftA(26.3125, 89.29166666666666));
@@ -2289,14 +2285,19 @@ export function createStable2Map(world: World): ServerMap {
 
 	add(entities.pistol10mm(85.375, 92.375));
 	add(entities.stableWallHalfMed(13, 98));
-	add(entities.hospitalbedRight(13.5625, 96.125));
 	add(entities.stableWallTopSide(12, 96));
 	add(entities.stableWallHalfMedLeft2(12, 98));
 	add(entities.stableWallTopSideShort(12, 97));
 	add(entities.stableWallHalfMed(19, 98));
 	add(entities.stableWallHalfMed(16, 98));
 
-	add(entities.hospitalbedRight(17.3125, 96.125));
+	add(entities.hospitalbed(22.5625, 90.125));
+	add(setFacingRight(entities.hospitalbed(13.532, 92.16666666666666)));
+	add(setFacingRight(entities.hospitalbed(13.532, 94.16666666666666)));
+	add(setFacingRight(entities.hospitalbed(13.532, 96.125)));
+	add(setFacingRight(entities.hospitalbed(17.281, 94.16666666666666)));
+	add(setFacingRight(entities.hospitalbed(17.281, 96.125)));
+
 	add(entities.clipboardHanging(18, 96.20833333333334));
 	add(entities.clipboardHanging(14.28125, 96.20833333333334));
 	add(entities.stableWallHalfMed(28, 98));
