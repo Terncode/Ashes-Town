@@ -476,8 +476,11 @@ export const cabinet1 = doodad(n('cabinet1'), sprites.cabinet_1, 26, 77, 0, cabi
 export const cabinet2 = doodad(n('cabinet2'), sprites.cabinet_2, 26, 77, 0, cabinetCollider);
 export const cabinet3 = doodad(n('cabinet3'), sprites.cabinet_3, 26, 77, 0, cabinetCollider);
 
-
-export const medicalCabinet = doodad(n('medical-cabinet'), sprites.cabinet_medical1, 26, 58, 0, mixColliderRect(-30, -8, 66, 13));
+export const medicalCabinet = doodad(n('medicalCabinet'), sprites.cabinet_medical1, 26, 58, 0,
+	mixChildrenDraw([
+		{ mixins: [mixDraw(sprites.glass_cabinetglass1, 18, 37), mixOrder(1)]},
+	]),
+	mixColliderRect(-30, -8, 66, 13));
 
 export const cabinetoffice1tall = doodad(n('cabinetoffice1tall'), sprites.locker_cabinet1, 10, 44, 0, mixColliderRect(-9, 2, 19, 10));
 

@@ -1851,8 +1851,6 @@ export function createStable2Map(world: World): ServerMap {
 
 	add(entities.table1metalstableonly(21.9375, 85.25));
 	add(entities.locker2metal(14.78125, 85.375));
-	add(entities.cabinetglass1(17.03125, 80.5));
-	add(entities.cabinetglass1(18.90625, 80.5));
 	add(entities.bedRight(22.5625, 83.29166666666667));
 	add(entities.table3metal(23.375, 82.33333333333333));
 	add(entities.ventFanOn(29.5, 84));
