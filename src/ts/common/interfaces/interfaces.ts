@@ -164,12 +164,14 @@ export const enum EntityState {
 
 	// other
 	Editable = 8,
+    OverrideZ = 16,
 
 	// pony
 	HeadTurned = 4,
 	Magic = 8,
 	// CanFly ?, // Or in flags ?
 	OpenedWings = 16,
+
 	// pony state
 	PonyStanding = 0 << 5,
 	PonyWalking = 1 << 5,
@@ -184,7 +186,7 @@ export const enum EntityState {
 	PonyStateMask = 0xf << 5,
 
 	// animated entities
-	AnimationMask = 0xf << 4,
+	AnimationMask = 0xf << 5,
 
 	// max 0xfff
 }
@@ -206,11 +208,11 @@ export const enum EntityPlayerState {
 }
 
 export function getAnimationFromEntityState(state: EntityState) {
-	return (state & EntityState.AnimationMask) >> 4;
+	return (state & EntityState.AnimationMask) >> 5;
 }
 
 export function setAnimationToEntityState(state: EntityState, animation: number) {
-	return (state & ~EntityState.AnimationMask) | (animation << 4);
+	return (state & ~EntityState.AnimationMask) | (animation << 5);
 }
 
 export const enum MessageType {
@@ -1229,6 +1231,7 @@ export interface DecodedUpdate {
 	state: EntityState | undefined;
 	x: number | undefined;
 	y: number | undefined;
+	z: number | undefined;
 	vx: number;
 	vy: number;
 	expression: number | undefined;
@@ -1749,8 +1752,9 @@ export interface EditorPlaceAction {
 
 export interface EditorMoveAction {
 	type: 'move';
-	entities: { id: number; x: number; y: number; }[];
+	entities: { id: number; x: number; y: number; z: number }[];
 }
+
 
 export interface EditorRemoveAction {
 	type: 'remove';
@@ -2640,18 +2644,19 @@ export interface DebugFlags {
 export const enum UpdateFlags {
 	None = 0,
 	Position = 1,
-	Velocity = 2,
-	State = 4,
-	Expression = 8,
-	Type = 16,
-	Options = 32,
-	Info = 64,
-	Action = 128,
-	Name = 256,
-	NameBad = 512,
-	Health = 1024,
-	PlayerState = 2048,
-	SwitchRegion = 4096,
+	PositionZ = 2,
+	Velocity = 4,
+	State = 8,
+	Expression = 16,
+	Type = 32,
+	Options = 64,
+	Info = 128,
+	Action = 256,
+	Name = 512,
+	NameBad = 1024,
+	Health = 2048,
+	PlayerState = 4096,
+	SwitchRegion = 8192,
 	// max 32768
 }
 

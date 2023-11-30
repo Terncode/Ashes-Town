@@ -39,12 +39,13 @@ import { getInventoryItemById } from '../common/inventory';
 import { getBounds } from '../common/entities/mixins';
 import * as sprites from '../generated/sprites';
 import { BLACK, WHITE } from '../common/colors';
-import { toScreenX, toScreenYWithZ } from '../common/positionUtils';
+import { toScreenX, toScreenY, toScreenYWithZ, toWorldY } from '../common/positionUtils';
 import { rect } from '../common/rect';
 import { containsCyrillic } from '../common/stringUtils';
 import { decodeStringFromUint8Array } from '../common/binary/binaryUTF8';
 import { createBinaryReader, readUint16, readUint32, readUint8 } from '../common/binary/binaryReader';
 import { createPaletteForPaletteManager, mockPaletteManager } from '../common/paletteManager';
+import { updateBoundsZ } from '../common/bounds';
 
 
 function log(message: string) {
@@ -55,7 +56,7 @@ function log(message: string) {
 
 function handleAddEntity(game: PonyTownGame, region: Region, update: DecodedUpdate, initial: boolean) {
 	const {
-		id, type = 0, x = 0, y = 0, vx = 0, vy = 0, state = 0, playerState = 0, options = {},
+		id, type = 0, x = 0, y = 0, z = 0, vx = 0, vy = 0, state = 0, playerState = 0, options = {},
 		name, filterName, info, crc = 0, action, health // , expression,
 	} = update;
 	let entity: Entity | Pony;
@@ -82,6 +83,10 @@ function handleAddEntity(game: PonyTownGame, region: Region, update: DecodedUpda
 	entity.id = id;
 	entity.x = x;
 	entity.y = y;
+	entity.z = z;
+	if (z) {
+		updateBoundsZ(entity, -toScreenY(z));
+	}
 	entity.vx = vx;
 	entity.vy = vy;
 	entity.playerState = playerState || EntityPlayerState.None;
@@ -144,7 +149,7 @@ function handleAddEntity(game: PonyTownGame, region: Region, update: DecodedUpda
 
 export function handleUpdateEntity(game: PonyTownGame, update: DecodedUpdate) {
 	const {
-		id, x, y, vx, vy, state, playerState, expression, options, switchRegion,
+		id, x, y, z, vx, vy, state, playerState, expression, options, switchRegion,
 		name, filterName, info, crc = 0, action, type, health
 	} = update;
 	const filteredName = filterEntityName(game, name, filterName);
@@ -169,6 +174,11 @@ export function handleUpdateEntity(game: PonyTownGame, update: DecodedUpdate) {
 
 				entity.x = x;
 				entity.y = y;
+				if (z !== undefined) {
+					const diff = toWorldY(entity.z) - toWorldY(z);
+					entity.z = z;
+					updateBoundsZ(entity, diff);
+				}
 				updateEntityVelocity(game.__map, entity, vx, vy);
 
 				if (canCollideWith(entity)) {

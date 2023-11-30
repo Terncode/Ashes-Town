@@ -9,7 +9,7 @@ import { EntityState, Action, Pony, ChatType, EntityFlags, Point, Rect, MapFlags
 import { FLY_DELAY, MAX_HITS, } from '../common/constants';
 import { randomString } from '../common/stringUtils';
 import { centerPoint } from '../common/rect';
-import { pointToWorld, roundPositionX, roundPositionY, toWorldX, toWorldY } from '../common/positionUtils';
+import { pointToWorld, roundPositionX, roundPositionY, toScreenY, toWorldX, toWorldY } from '../common/positionUtils';
 import { massiveLights } from '../common/entities/entityConstants';
 import { pickAnyEntities, pickEntitiesByRect } from '../common/bounds';
 import { holdWeapons } from '../common/weapons';
@@ -307,7 +307,7 @@ export function editorDragEntities(game: PonyTownGame, hover: Point, buttonPress
 		game.apply(() => game.editor.draggingEntities = false);
 		game.send(server => server.editorAction({
 			type: 'move',
-			entities: game.editor.selectedEntities.map(({ id, x, y }) => ({ id, x, y })),
+			entities: game.editor.selectedEntities.map(({ id, x, y, z }) => ({ id, x, y, z: toScreenY(z) })),
 		}));
 	}
 }

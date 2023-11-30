@@ -57,7 +57,7 @@ import { ChaserBehavior } from '../npc/npcUtils/deadlyChaseNPCCore';
 import { createRewardWithGifts } from '../npc/npcUtils/giftReward';
 import { createPickableInteraction, devMeleeWeapons } from '../pickableIntractable';
 import { lMechanicTraderMessage } from '../localization/langMaps';
-import { setFacingRight, setPonyState } from '../../common/entities/entityUtils';
+import { setFacingRight, setOverrideZ, setPonyState } from '../../common/entities/entityUtils';
 import { invWhiskey, invVodka, invMRE, invBanana, invApple, invPear, invMango, invMuffin, invLime, invCarrot, invLemon, invPizzaSpoiled, invMedicineCarex } from '../../common/inventory';
 import { createNPCNeutral } from '../npc/NPCNeutral';
 import { PathFinder } from '../npc/npcUtils/pathFinder';
@@ -1569,7 +1569,7 @@ export function createCopyMainMap(world: World): ServerMap {
 		add(entities.sewerPipeCorner(110, 30));
 		add(setFacingRight(entities.sewerPipeCorner(110, 35)));
 	}
-	add(entities.fridgeMediumOldFront(40, 30));
+	add(setOverrideZ(entities.fridgeMediumOldFront(40, 30), 50));
 	add(entities.fridgeMediumCleanFront(42, 30));
 	add(entities.fridgeHugeOldFront(44, 30));
 	add(entities.fridgeHugeCleanFront(46, 30));

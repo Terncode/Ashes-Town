@@ -1031,12 +1031,13 @@ export class ServerActions implements IServerActions, SocketServer {
 					added.push({ name: entity.name!, entities: [entity] });
 					break;
 				case 'move':
-					for (const { id, x, y } of action.entities) {
+					for (const { id, x, y, z } of action.entities) {
 						const entity = this.world.getEntityById(id);
 
 						if (entity && entity.type !== PONY_TYPE) {
 							entity.x = x;
 							entity.y = y;
+							entity.z = z;
 							updateEntity(entity, false);
 							updateRegion(entity, this.client.map);
 							getExpectedRegion(entity, this.client.map).colliderDirty = true;

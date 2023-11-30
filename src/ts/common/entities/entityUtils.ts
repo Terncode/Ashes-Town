@@ -256,6 +256,14 @@ export function setFacingRight(entity: Entity) {
 	return entity;
 }
 
+
+export function setOverrideZ(entity: Entity, z: number) {
+	entity.state = setFlag(entity.state, EntityState.OverrideZ, true);
+	entity.z = z;
+	return entity;
+}
+
+
 export function isHeadFacingRight(entity: Entity) {
 	const headTurned = hasHeadTurned(entity);
 	const facingRight = isFacingRight(entity);

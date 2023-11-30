@@ -27,6 +27,7 @@ export interface EntityUpdate {
 	y: number;
 	vx: number;
 	vy: number;
+	z: number;
 
 	action: Action;
 	playerState: EntityPlayerState;

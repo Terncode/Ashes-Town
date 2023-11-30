@@ -20,6 +20,22 @@ export function getAnyBounds(entity: Entity) {
 	].filter(x => x && x.w > 0 && x.h > 0)[0];
 }
 
+export function updateBoundsZ(entity: Entity, z: number) {
+	const bounds = [
+		entity.interactBounds,
+		entity.bounds,
+		entity.lightBounds,
+		entity.lightSpriteBounds,
+		entity.collidersBounds,
+		entity.triggerBounds,
+		//entity.triggerBounds && rectToScreen(entity.triggerBounds)
+	].filter(e => e) as Rect[];
+
+	for (const bound of bounds) {
+		bound.y += z;
+	}
+}
+
 function pickAnyEvenLights(entity: Entity, point: Point): boolean {
 	const bounds = getAnyBounds(entity);
 	return !!bounds && contains(entity.x, entity.y, bounds, point);

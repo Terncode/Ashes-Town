@@ -17,6 +17,7 @@ import { customConfirm } from '../../../client/popups/confirm';
 import { isAdmin } from '../../../common/accountUtils';
 import { SECOND } from '../../../common/constants';
 import { roundPositionX, roundPositionY, toScreenX, toScreenY, toWorldX, toWorldY } from '../../../common/positionUtils';
+import { updateBoundsZ } from '../../../common/bounds';
 
 
 @Component({
@@ -314,10 +315,10 @@ export class EditorBox implements OnInit {
 	}
 	set entityX(value) {
 		this.oneEntity.x = value;
-		const { id, x, y } = this.oneEntity;
+		const { id, x, y, z } = this.oneEntity;
 		this.game.send(server => server.editorAction({
 			type: 'move',
-			entities: [{ id, x, y }],
+			entities: [{ id, x, y, z: toScreenY(z) }],
 		}));
 	}
 	get entityY() {
@@ -325,10 +326,23 @@ export class EditorBox implements OnInit {
 	}
 	set entityY(value) {
 		this.oneEntity.y = value;
+		const { id, x, y, z } = this.oneEntity;
+		this.game.send(server => server.editorAction({
+			type: 'move',
+			entities: [{ id, x, y, z: toScreenY(z) }],
+		}));
+	}
+	get entityZ() {
+		return toScreenY(this.oneEntity.z);
+	}
+	set entityZ(value) {
+		const z = this.oneEntity.z;
+		this.oneEntity.z = toWorldY(value);
+		updateBoundsZ(this.oneEntity, toScreenY(z) - value);
 		const { id, x, y } = this.oneEntity;
 		this.game.send(server => server.editorAction({
 			type: 'move',
-			entities: [{ id, x, y }],
+			entities: [{ id, x, y, z: value }],
 		}));
 	}
 	copyCords(screen: boolean) {
@@ -359,6 +373,17 @@ export class EditorBox implements OnInit {
 	}
 	set flipped(value) {
 		this.oneEntity.state = setFlag(this.oneEntity.state, EntityState.FacingRight, value);
+		this.game.send(server => server.editorAction({
+			type: 'state',
+			id: this.oneEntity.id,
+			state: this.oneEntity.state,
+		}));
+	}
+	get overrideZ() {
+		return !hasFlag(this.oneEntity.state, EntityState.OverrideZ);
+	}
+	set overrideZ(value) {
+		this.oneEntity.state = setFlag(this.oneEntity.state, EntityState.OverrideZ, value);
 		this.game.send(server => server.editorAction({
 			type: 'state',
 			id: this.oneEntity.id,

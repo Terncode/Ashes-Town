@@ -1,6 +1,7 @@
 import { tileHeight, tileWidth } from '../common/constants';
 import { Placable } from '../common/entities/entitiesCategories';
 import { EntitiesEditorInfo, Entity, Point, RoleState, ServerFlags } from '../common/interfaces/interfaces';
+import { toScreenY } from '../common/positionUtils';
 import { point, removeItem } from '../common/utils';
 import { hasFeatureFlag } from './clientUtils';
 import { PonyTownGame } from './game';
@@ -77,10 +78,10 @@ export class WorldEditor {
     			{ key: UserInput.EDITOR_UP, 	dx: 0,				dy: -1 / tileHeight },
     			{ key: UserInput.EDITOR_DOWN, 	dx: 0,				dy: 1 / tileHeight },
     		].forEach(({ key: ev, dx, dy }) => game.input.onPressed(ev, () => {
-    			this.selectedEntities.forEach(({ id, x, y }) => {
+    			this.selectedEntities.forEach(({ id, x, y, z }) => {
     				game.send(server => server.editorAction({
     					type: 'move',
-    					entities: [{ id, x: x + dx, y: y + dy }],
+    					entities: [{ id, x: x + dx, y: y + dy, z: toScreenY(z) }],
     				}));
     			});
     		}));

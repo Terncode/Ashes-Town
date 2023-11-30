@@ -134,9 +134,12 @@ export function stopMoving(serverEntity: ServerEntity, now: number) {
 }
 
 export function updateEntity(entity: ServerEntity, switchRegion: boolean) {
-	const flags = UpdateFlags.Position | UpdateFlags.State | (switchRegion ? UpdateFlags.SwitchRegion : 0);
-	const { x, y, vx, vy } = entity;
-	pushUpdateEntity({ entity, flags, x, y, vx, vy });
+	let flags = UpdateFlags.Position | UpdateFlags.State | (switchRegion ? UpdateFlags.SwitchRegion : 0);
+	const { x, y, vx, vy, z, type } = entity;
+	if (type !== PONY_TYPE && hasFlag(entity.state, EntityState.OverrideZ)) {
+		flags |= UpdateFlags.PositionZ;
+	}
+	pushUpdateEntity({ entity, flags, x, y, z, vx, vy });
 }
 
 export function updateEntityState(entity: ServerEntity, state: EntityState) {
@@ -207,13 +210,13 @@ export function pushAddEntityToClient(client: IClient, entity: ServerEntity) {
 
 export function pushUpdateEntityToClient(client: IClient, update: EntityUpdateBase) {
 	const writer = client.updateQueue;
-	const { entity, flags, x = 0, y = 0, vx = 0, vy = 0, options, action = 0, playerState = 0, health = 0 } = update;
+	const { entity, flags, x = 0, y = 0, z = 0, vx = 0, vy = 0, options, action = 0, playerState = 0, health = 0 } = update;
 	const offset = writer.offset;
 
 	while (true) {
 		try {
 			writeUint8(writer, UpdateType.UpdateEntity);
-			writeOneUpdate(writer, entity, flags, x, y, vx, vy, options, action, playerState, health);
+			writeOneUpdate(writer, entity, flags, x, y, z, vx, vy, options, action, playerState, health);
 			break;
 		} catch (e) {
 			resizePreserveWriter(e as Error, writer, offset);

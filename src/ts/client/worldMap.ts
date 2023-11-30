@@ -2,7 +2,7 @@ import {
 	Entity, Point, TileType, Rect, MapInfo, Camera, Region, MapState, defaultMapState, Pony,
 	EntityFlags, WorldMap, EntityState, canWalk, MapFlags,
 } from '../common/interfaces/interfaces';
-import { removeItem, array, pushUniq, containsPoint, removeItemFast } from '../common/utils';
+import { removeItem, array, pushUniq, containsPoint, removeItemFast, hasFlag } from '../common/utils';
 import { isBoundsVisible, } from '../common/camera';
 import {
 	getRegionTile, setRegionTile, getRegionElevation, setRegionElevation,
@@ -581,12 +581,14 @@ export function updateEntities(game: PonyTownGame, gameTime: number, delta: numb
 	for (const entity of map.__entities) {
 		const flags = entity.flags;
 
-		if ((flags & EntityFlags.Bobbing) !== 0) {
-			const bobs = entity.bobs!;
-			const frame = (((gameTime / 1000) * entity.bobsFps!) | 0) % bobs.length;
-			entity.z = toWorldZ(bobs[frame]);
-		} else if ((flags & EntityFlags.StaticY) === 0) {
-			entity.z = getMapHeightAt(map, entity.x, entity.y, game.time);
+		if (!hasFlag(entity.state, EntityState.OverrideZ)) {
+			if ((flags & EntityFlags.Bobbing) !== 0) {
+				const bobs = entity.bobs!;
+				const frame = (((gameTime / 1000) * entity.bobsFps!) | 0) % bobs.length;
+				entity.z = toWorldZ(bobs[frame]);
+			} else if ((flags & EntityFlags.StaticY) === 0) {
+				entity.z = getMapHeightAt(map, entity.x, entity.y, game.time);
+			}
 		}
 
 		if (entity.type === PONY_TYPE) {

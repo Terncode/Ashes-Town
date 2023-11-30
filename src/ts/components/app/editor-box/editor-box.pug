@@ -21,18 +21,22 @@
 				//- position
 				div(*ngIf="singleEntity")
 					.row.form-group.mb-2
-						label.col-4.col-form-label
+						label.col-2.col-form-label
 							| position
 							button.btn((click)="copyCords(true)")
 								fa-icon([icon]="clipboardIcon")
-						label.col-1.col-form-label
+						.col-3
+							label.col-1.col-form-label
 							| x
-						.col-3
 							input.form-control([(ngModel)]="entityScreenX" type="number")
-						label.col-1.col-form-label
-							| y
 						.col-3
+							label.col-1.col-form-label
+							| y
 							input.form-control([(ngModel)]="entityScreenY" type="number")
+						.col-3
+							label.col-1.col-form-label
+							| z
+							input.form-control([(ngModel)]="entityZ" type="number" [disabled]="overrideZ")
 					.row.form-group.mb-2
 						.col-6(*ngIf="dev")
 							button.btn.btn-primary.btn-xs.mr-2((click)="copyCords(false)")
@@ -41,7 +45,8 @@
 					//- flags
 					.row.form-group.mb-2
 						.col-3 
-							button.btn.btn-xs([class.btn-secondary]="flipped" [class.btn-primary]="!flipped" (click)="flipped = !flipped") Flip
+							button.btn.btn-xs.ml-2([class.btn-secondary]="flipped" [class.btn-primary]="!flipped" (click)="flipped = !flipped") Flip
+							button.btn.btn-xs.ml-2([class.btn-secondary]="overrideZ" [class.btn-primary]="!overrideZ" (click)="overrideZ = overrideZ") overrideZ
 				//- pony-pickable
 				div(*ngIf="isPonyEntityPickable")
 					.row.form-group.mb-2

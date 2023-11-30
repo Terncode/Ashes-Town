@@ -1,9 +1,10 @@
 import { DecodedUpdate, DecodedRegionUpdate, TileUpdate, UpdateFlags } from '../interfaces/interfaces';
 import { tileWidth, tileHeight, MAX_VELOCITY } from '../constants';
 import { BinaryWriter, writeInt16 } from '../binary/binaryWriter';
-import { BinaryReader, createBinaryReader, readInt16, readLength, readObject,
+import { BinaryReader, createBinaryReader, readInt16, readInt8, readLength, readObject,
 	readUint16, readUint32, readUint8, readUint8Array } from '../binary/binaryReader';
 import { decodeStringFromUint8Array } from '../binary/binaryUTF8';
+import { toWorldY } from '../positionUtils';
 
 export function writeVelocity(writer: BinaryWriter, value: number) {
 	if (value >= MAX_VELOCITY || value <= -MAX_VELOCITY) {
@@ -38,6 +39,7 @@ export function emptyUpdate(id: number): DecodedUpdate {
 		id,
 		x: undefined,
 		y: undefined,
+		z: undefined,
 		vx: 0,
 		vy: 0,
 		state: undefined,
@@ -107,6 +109,11 @@ export function readOneUpdate(reader: BinaryReader): DecodedUpdate | undefined {
 	if ((flags & UpdateFlags.Position) !== 0) {
 		update.x = readCoordX(reader);
 		update.y = readCoordY(reader);
+	}
+
+
+	if ((flags & UpdateFlags.PositionZ) !== 0) {
+		update.z = toWorldY(readInt8(reader));
 	}
 
 	if ((flags & UpdateFlags.Velocity) !== 0) {
