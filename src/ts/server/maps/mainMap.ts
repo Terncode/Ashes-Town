@@ -1272,7 +1272,7 @@ export function createMainMap(world: World): ServerMap {
 		], 'zeb', world),
 		createNPCNeutral([
 			point(292.984, 37.021),
-		], 'green', world),
+		], 'brown', world),
 		createNPCNitroExpress(102.625, 23, map, world),
 	];
 	npcs.forEach(npc => add(npc));
@@ -8897,7 +8897,20 @@ export function createMainMap(world: World): ServerMap {
 	trainbridge(22, 269.792, true, add);
 	trainbridge(22, 274.875, false, add);
 
-	// ! around patrol station
+	// ! around patrol station / pps
+	//anti-campfires for NPCs
+	placeInRow(289, 37, 2, 4, entities.dummy4x4, add);
+	placeInRow(313, 37, 3, 4, entities.dummy4x4, add);
+	placeInRow(287, 41, 3, 4, entities.dummy4x4, add);
+	placeInRow(307, 41, 6, 4, entities.dummy4x4, add);
+	placeInRow(287, 45, 10, 4, entities.dummy4x4, add);
+	placeInRow(287, 49, 10, 4, entities.dummy4x4, add);
+	placeInRow(291, 53, 5, 4, entities.dummy4x4, add);
+	placeInRow(315, 53, 2, 4, entities.dummy4x4, add);//
+	placeInRow(295, 57, 4, 4, entities.dummy4x4, add);
+	placeInRow(315, 57, 2, 4, entities.dummy4x4, add);//
+	add(entities.collider105x1nofly(292.281, 36.542));//Gunslinger collider
+
 	add(entities.wagonCoverGreen(303.1875, 49.5));
 	add(setFacingRight(entities.wagon(311.875, 46.917)));
 	add(setFacingRight(entities.wagonCoverBlue(295.5625, 36.083)));

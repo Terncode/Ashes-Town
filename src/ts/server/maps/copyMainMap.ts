@@ -1325,13 +1325,10 @@ export function createCopyMainMap(world: World): ServerMap {
 	add(entities.deadChar12(90, 38));
 	add(entities.fenceBig1(92, 38));
 
-	add(entities.chems(6, 38));
+	add(entities.chemStation(6, 38));
 
 	add(entities.bedBunk1Left(18, 16));
 	add(entities.bedBunk2Left(21, 17));
-
-
-
 
 	add(entities.bedBunk1RightNew(45, 45));
 
@@ -1339,7 +1336,10 @@ export function createCopyMainMap(world: World): ServerMap {
 	add(entities.bedBunk2Right(45, 47.75));
 
 
-
+	add(entities.saloonSofaLeft(100, 20));
+	add(entities.saloonSofaRight(105, 20));
+	add(entities.shelterSofaLeft(110, 20));
+	add(entities.shelterSofaRight(115, 20));
 
 
 	add(entities.test4table(4, 72));
