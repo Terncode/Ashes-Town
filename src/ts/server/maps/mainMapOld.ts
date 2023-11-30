@@ -1293,9 +1293,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.bloodStatue(96.46875, 119.875));
 		add(entities.bloodStatueDrip(96.46875, 119.875));
 
-		add(entities.cartBody(144.84375, 143.875));
-		add(entities.cartBodyBack(144.84375, 143.25));
-		add(entities.skeletonCart(144.84375, 143.875));
 		add(entities.bloodStatuelunaFountain(96.46875, 118.375));
 
 		add(entities.jackoOn(155.219, 91.958));
@@ -1866,9 +1863,6 @@ export function createMainMapOld(world: World): ServerMap {
 	add(entities.movecart(32.5625, 10.042));
 	add(entities.shelterSofaFront(37.53125, 3.75));
 	add(entities.shelterStellar(33.78125, 3.875));
-	add(entities.cartWheel(32.5, 4));
-	add(entities.cartBody(52.5625, 6.5));
-	add(entities.cartBodyBack(52.5625, 5.875));
 	add(entities.shelterCans2A(33.78125, 3.875));
 	add(entities.shelterCans4A(33.78125, 3.875));
 	add(entities.shelterCans3B(33.78125, 3.875));
@@ -2027,14 +2021,11 @@ export function createMainMapOld(world: World): ServerMap {
 	addWoodenFence(33, 48, 4);
 	addWoodenFence(40, 48, 3);
 	addWoodenFence(43, 40, 8, false, false, true);
-	add(entities.cartBody(41.9, 47.375));
 	if (isHalloween) {
 		add(entities.scytheProp(36.90625, 41.67));
 		add(entities.scytheProp2(41.8125, 47.375));
 	} else {
-		add(entities.cartCover2(41.9, 47.375));
 	}
-	add(entities.cartBodyBack(41.9, 46.75));
 	add(entities.crate1B(41.125, 41.25));
 	add(entities.crateCover3(41.125, 41.25));
 	add(entities.crate1B(42.1875, 41.5));
@@ -4428,11 +4419,6 @@ export function createMainMapOld(world: World): ServerMap {
 	lockTiles(map, 72, 28, 6, 5);
 	add(entities.caveEDoor(76.40625, 30.375));
 
-	add(entities.spritebotDead1(133.625, 65.5));
-	add(entities.spritebotDead2(133.625, 65.125));
-
-	add(entities.spritebotDead1(67.625, 156.5));
-	add(entities.spritebotDead2(67.625, 156.125));
 
 
 	add(entities.collider3x1nofly(72.8125, 28));
@@ -4455,14 +4441,8 @@ export function createMainMapOld(world: World): ServerMap {
 	addCartBuried(121, 72.75);
 	add(entities.cartWheel(121.75, 72.917));
 
-	add(entities.cartBody(122.71875, 36.625));
-	add(entities.cartBodyBack(122.71875, 36));
-	add(entities.cartCover1(122.71875, 36.625));
 	add(entities.crate1A(123.21875, 35.625));
 
-	add(entities.cartBody(83.59375, 155.25));
-	add(entities.cartBodyBack(83.59375, 154.625));
-	add(entities.cartCover2(83.59375, 155.25));
 
 	antennae(113.25, 78.125, false, false, add);
 	antennae(115.25, 78.125, false, true, add);

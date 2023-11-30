@@ -1001,8 +1001,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.scytheProp(173.59375, 14.84)); //copper caps
 
 		add(entities.scytheProp2(177.4375, 17.5)); //copper caps
-		add(entities.cartBody(177.5, 17.5)); //copper caps
-		add(entities.cartBodyBack(177.5, 16.709)); //copper caps
+		add(entities.wagon(177.500, 17.500)); //copper caps
 
 		add(entities.jacko27(20.75, 60.042)); //cave entrance lantern
 
@@ -1019,9 +1018,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 		add(entities.radio1(156.25, 49.375));
 
-		add(entities.cartCover2(177.844, 20.625));
-		add(entities.cartBody(177.844, 20.625));
-		add(entities.cartBodyBack(177.844, 19.833));
+		add(entities.wagonCoverBlue(177.844, 20.625));
 
 		add(entities.deadPony(256.688, 172.875));
 		add(entities.deadPony(30.375, 33.25));
@@ -2228,9 +2225,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.trashCan11(92.438, 121.042));
 	add(entities.trashbottlebroken2(95.063, 118.958));
 	add(entities.trashbottle2(91.688, 119.875));
-	add(entities.cartBody(143.594, 101.375));
-	add(entities.cartBodyBack(143.594, 100.584));
-	add(entities.cartCover2(143.594, 101.375));
+	add(entities.wagonCoverBlue(143.594, 101.208));
 	add(entities.radio1(125.375, 107.167));
 	add(entities.benchtableTaburetB(142.063, 96.667));
 	add(entities.radiosetMic(142.031, 96.833));
@@ -2730,16 +2725,12 @@ export function createMainMap(world: World): ServerMap {
 	house3(341, 121.75, 'blue', false, true, true, add);
 	add(entities.boards1B(341.59375, 121.75));
 	house2(342, 176, add);
-	add(entities.mm2homefront(343, 177));
 	add(entities.mm2window(346.59375, 176));
 	add(entities.mm2broke3(347.875, 176));
 	add(entities.mm2broke1(345.90625, 176));
 	add(entities.triggerLadder(343.78125, 177.2)).trigger = (_, client) => goToMap(world, client, 'mischouseinterior2');
 	add(entities.trashcontainer1(347.4375, 177));
 	add(entities.mm2homefront(343, 177));
-	add(entities.mm2broke3(347.875, 176));
-	add(entities.mm2broke1(345.906, 176));
-	add(entities.mm2window(346.594, 176));
 	add(entities.trashcontainer1(347.438, 177));
 	add(entities.woodenfence1(348.813, 175.75));
 	add(entities.woodenfence1(349.563, 175.75));
@@ -3793,9 +3784,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.shells3(121.063, 33.208));
 	add(entities.shells4(119, 32.708));
 	antennae(103.25, 16.75, true, true, add);
-	add(entities.cartBody(112.938, 27.792));
-	add(entities.cartBodyBack(112.938, 27));
-	add(entities.cartCover1(112.938, 27.792));
+	add(entities.wagonCoverGreen(112.938, 27.792));
 	add(entities.crate1A(97.75, 30.458));
 	add(entities.crate1BTall(97.531, 30.5));
 	add(entities.crate1A(97.375, 29.375));
@@ -4038,8 +4027,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.fridgeMediumOldFront(173.875, 1.75));
 	add(entities.fridgeHugeOldFront(172.688, 2));
 	add(entities.powergenerator1(189.25, 1.25));
-	add(entities.cartBody(181.156, 4.875));
-	add(entities.cartBodyBack(181.156, 4.083));
+	add(entities.wagon(181.125, 4.875));
 	add(entities.sewersBed4(180.031, 8.458));
 	add(entities.sewersBed5(180.281, 7.333));
 	add(entities.sewersBed7(182.313, 6.792));
@@ -8988,14 +8976,11 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.crate1BTall(117.563, 202.667));
 	add(entities.crateCover2Tall(157.188, 154.708));
 	// Added: 30 / 615
+	add(entities.wagonCoverGreen(162.000, 161.500));
 	add(entities.crateEnclave(158.5, 155.042));
 	add(entities.sniperAmmobox(157.813, 160.167));
 	add(entities.sniperAmmobox(138.375, 201.958));
-	add(entities.cartBody(162.031, 161.5));
-	add(entities.cartBody(130.719, 204));
-	add(entities.cartBodyBack(162.031, 160.875));
-	add(entities.cartBodyBack(130.719, 203.417));
-	add(entities.cartCover1(162.031, 161.5));
+	add(entities.wagon(130.719, 204));
 	// Added: 40 / 615
 	add(entities.bloodfloorGrip4(155.594, 162.75));
 	add(entities.bloodfloorGrip4(126.531, 202.625));

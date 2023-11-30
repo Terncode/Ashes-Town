@@ -381,9 +381,7 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	add(entities.benchtableTaburet(47.125, 28.875));
 	add(entities.benchtableTaburet(48.125, 27.5));
 
-	add(entities.cartCover1(34.5, 24.375));
-	add(entities.cartBody(34.5, 24.375));
-	add(entities.cartBodyBack(34.5, 23.75));
+	add(entities.wagonCoverGreen(34.5, 24.375));
 
 	addEntities(entities.tree4(33.656, 16.667, 0));
 	add(entities.tree2(39.313, 16));

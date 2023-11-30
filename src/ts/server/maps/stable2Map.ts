@@ -1532,8 +1532,6 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableGymWeight1(79.9375, 64.20833333333333));
 	add(entities.stableGymWeight2Table(82.21875, 64.5));
 	add(entities.stableGymWeight2Table(84.375, 64.5));
-	add(entities.stableGymWeight2Weight(82.1875, 64.625));
-	add(entities.stableGymWeight2Weight(84.34375, 64.625));
 
 
 	add(entities.stableGymCarpet3(80, 68));
@@ -1548,7 +1546,6 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallNoCover(87, 64));
 	add(entities.stableWallNoCover(86, 64));
 
-	add(entities.stableGymWeight2Weight(86.46875, 64.625));
 	add(entities.stableGymWeight2Table(86.5, 64.5));
 
 	add(entities.stableWallTopCorner2(87.75, 64));

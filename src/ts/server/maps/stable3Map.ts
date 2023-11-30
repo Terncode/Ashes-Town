@@ -692,9 +692,7 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.neonStableV(38.25, 33));
 	add(entities.retrochairleftA(34.09375, 33.75));
 	add(entities.retrochairrightB(37.375, 32.083333333333336));
-	add(entities.cartBody(36.84375, 35.625));
-	add(entities.cartBodyBack(37, 35));
-	add(entities.cartCover2(36.84375, 35.625));
+	add(entities.wagonCoverBlue(36.84375, 35.5));
 	add(entities.stableSchoolSit(34.53125, 34.833333333333336));
 	add(entities.stableSchoolSit(35.09375, 33.791666666666664));
 	add(entities.stableSchoolSit(35.3125, 34.666666666666664));

@@ -2055,8 +2055,6 @@ export const bedBunk1RightNew = doodad(n('bedBunk1RightNew'), sprites.bed_bunk2r
 	]));
 
 
-export const cartBody = doodad(n('cartBody'), sprites.cart_body, 57, 38, 0, mixColliderRect(-29, -19, 58, 21));
-export const cartBodyBack = doodad(n('cartBodyBack'), sprites.cart_bodyback, 57, 17, 0);
 export const cartBodyBuried = registerMix(n('cartBodyBuried'),
 	mixDrawSeasonal({
 		summer: { sprite: sprites.cart_bodyburied, dx: 25, dy: 29, palette: 0 },
@@ -2064,8 +2062,6 @@ export const cartBodyBuried = registerMix(n('cartBodyBuried'),
 		winter: { sprite: sprites.cart_bodyburied, dx: 25, dy: 29, palette: 2 },
 	}), mixColliderRect(-40, -19, 80, 21));
 export const cartWheel = doodad(n('cartWheel'), sprites.cart_wheel, 8, 18, 0, mixColliderRect(-14, -6, 29, 10));
-export const cartCover1 = doodad(n('cartCover1'), sprites.cart_cover, 15, 56, 0, mixOrder(1));
-export const cartCover2 = doodad(n('cartCover2'), sprites.cart_cover, 15, 56, 1, mixOrder(1));
 export const deadGoo = doodad(n('deadGoo'), sprites.goo, 20, -6, 0);
 
 export const wagon = doodad(n('wagon'), sprites.cart_body, 57, 38, 0, mixColliderRect(-29, -19, 58, 21),
