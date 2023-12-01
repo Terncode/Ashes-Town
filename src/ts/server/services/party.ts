@@ -378,6 +378,9 @@ export class PartyService implements IClientService {
 			id: `party-${this.id++}`,
 			pvp: PartyPVPState.None,
 			onDeath: (killed, by) => {
+				if (party.pvp !== PartyPVPState.Active)
+					return;
+
 				const killedMember = party.members.find(c => c.client === killed);
 				if (killedMember) {
 					killedMember.deaths++;
