@@ -2,7 +2,7 @@ import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World } from '../world';
-import { addSpawnPointIndicators, createstableKitty, pickConfetti, createstableKittyXmas, createstableKittyHalloween, createStableDoor, createVendingMachine, createDrinkingFountain, createKuler, mainMinimapMap } from './utils/mapUtils';
+import { addSpawnPointIndicators, createstableKitty, pickConfetti, createstableKittyXmas, createstableKittyHalloween, createStableDoor, createVendingMachine, createDrinkingFountain, createKuler, mainMinimapMap, createAddToMap } from './utils/mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { TileType, ServerFlags } from '../../common/interfaces/interfaces';
 import { rect } from '../../common/rect';
@@ -18,8 +18,6 @@ import { createNPCMehanika } from '../npc/NPCMehanika';
 import { setFacingRight } from '../../common/entities/entityUtils';
 import { placeRandom } from '../mapBuildings';
 import { Season, MapType, Holiday } from '../../common/interfaces/commonInterfaces';
-import { tileHeight, tileWidth } from '../../common/constants';
-
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable2.json'), 'utf8'));
 
 
@@ -413,17 +411,14 @@ export function createStable2Map(world: World): ServerMap {
 	map.spawns.set('stableFloor2Left', rect(36, 65, 1, 0.25));
 	map.spawns.set('stableFloor2Right', rect(61, 65, 1, 0.25));
 
-	const add = (entity: ServerEntity) => world.addEntity(entity, map);
+
+	const { addWorld: add, addScreen} = createAddToMap(world, map);
 	const npcs = [
 		createNPCMuffinTime(35.90625, 71.5, map, world),
 		createNPCOvermare(46.6875, 92.83333333333333, world),
 		createNPCMehanika(62.25, 71.5, map, world)
 	];
-	function addScreen(entity: ServerEntity) {
-		entity.x /= tileWidth;
-		entity.y /= tileHeight;
-		return add(entity);
-	}
+
 	npcs.forEach(npc => add(npc));
 
 	//doors

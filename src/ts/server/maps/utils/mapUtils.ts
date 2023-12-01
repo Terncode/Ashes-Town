@@ -2,7 +2,7 @@ import { ServerEntity, ServerMap, IClient, CreateEntityDescription, Controller }
 import { World } from '../../world';
 import { Rect, SignEntityOptions, MessageType, CreateEntityMethod, PonyOptions, Point, ServerFlags, Entity, MapFlags, MinimapDetails } from '../../../common/interfaces/interfaces';
 import { roundPosition } from '../../../common/positionUtils';
-import { /*getEntityType, */ AnimatedSkeletonAnimation, landmineAnimation, stableDoorAlarmAnimation, stableDoorAnimation } from '../../../common/entities';
+import { /*getEntityType, */ AnimatedSkeletonAnimation, getEntityTypeName, landmineAnimation, stableDoorAlarmAnimation, stableDoorAnimation } from '../../../common/entities';
 import { addEntityToRegion, getRegionTiles, removeEntityFromRegion } from '../../serverRegion';
 import * as entities from '../../../common/entities';
 import { updateTileIndices } from '../../../common/tileUtils';
@@ -27,6 +27,7 @@ import { isEntityColliding } from '../../../common/collision';
 import { createNpcHealthHandler } from '../../npc/npcUtils/npcUtils';
 import { isEntityInBounds } from '../../../common/bounds';
 import { rect } from '../../../common/rect';
+import { logger } from '../../logger';
 
 export type AddFunction = (entity: ServerEntity) => ServerEntity;
 export const worldForTemplates: any = {
@@ -1260,6 +1261,36 @@ export function getOrCreateMapController<T = Controller>(controllers: Controller
 		controllers.push(ctrl as unknown as Controller);
 	}
 	return ctrl;
+}
+
+export function createAddToMap(world: World, map: ServerMap, mix?: (entity: ServerEntity) => void) {
+
+	function addWorld(entity: Entity): ServerEntity;
+	function addWorld(entities: Entity[]): ServerEntity[];
+	function addWorld(entity: Entity | Entity[]): (ServerEntity | ServerEntity[]) {
+		if (Array.isArray(entity)) {
+			return entity.map(e => addWorld(e));
+		}
+		if (mix) {
+			mix(entity);
+		}
+		if (DEVELOPMENT) {
+			logger.warn(`skipped entity (${getEntityTypeName(entity.type)}) outside map (${entity.x} ${entity.y})`);
+		}
+		return world.addEntity(entity, map);
+	}
+
+	function addScreen(entity: Entity): ServerEntity;
+	function addScreen(entities: Entity[]): ServerEntity[];
+	function addScreen(entity: Entity | Entity[]): (ServerEntity | ServerEntity[]) {
+		if (Array.isArray(entity)) {
+			return entity.map(e => addScreen(e));
+		}
+		entity.x /= tileWidth;
+		entity.y /= tileHeight;
+		return addWorld(entity);
+	}
+	return { addWorld, addScreen };
 }
 
 export function minimapDef(name: string, regionX: number, regionY: number) {
