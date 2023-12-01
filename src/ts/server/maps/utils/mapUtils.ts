@@ -1274,7 +1274,7 @@ export function createAddToMap(world: World, map: ServerMap, mix?: (entity: Serv
 		if (mix) {
 			mix(entity);
 		}
-		if (DEVELOPMENT) {
+		if (DEVELOPMENT && !true) {
 			logger.warn(`skipped entity (${getEntityTypeName(entity.type)}) outside map (${entity.x} ${entity.y})`);
 		}
 		return world.addEntity(entity, map);
