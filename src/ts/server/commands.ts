@@ -1189,8 +1189,12 @@ export function createCommands(world: World): Command[] {
 			}
 		}),
 
-		DEVELOPMENT && command(['kill'], '/kill - test kill', '', ({}, client) => {
-			killPlayer(client, 'Killed by command');
+		BETA && command(['kill'], '/kill - test kill', '', ({}, client) => {
+			if (client.health.immortal) {
+				saySystem(client, 'Imortal');
+			} else {
+				killPlayer(client, 'Killed by command');
+			}
 		}),
 		DEVELOPMENT && command(['godmode'], '/godmode - Turn on godmode', 'admin', ({}, client, message) => {
 			if (message === 'disable') {

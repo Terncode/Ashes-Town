@@ -91,7 +91,7 @@ export function createServerMap(
 		world,
 		minimap,
 		id, usage, type, flags: MapFlags.None, width, height, state, __regions: regions, regionsX, regionsY, defaultTile, spawnArea,
-		lockedTiles, spawns: new Map(), instance: undefined, lastUsed: Date.now(), controllers: [],
+		lockedTiles, spawns: new Map(), respawns: [], instance: undefined, lastUsed: Date.now(), controllers: [],
 		dontUpdateTilesAndColliders: false, tilesLocked: false,
 		editingLocked: false, clientCount: 0, editableWallLimits: 0,
 
@@ -118,7 +118,7 @@ export function serverMapInstanceFromTemplate(map: ServerMap): ServerMap {
 		id, usage, type, flags, width, height, state: { ...state }, world,
 		__regions: map.__regions.map(cloneServerRegion),
 		regionsX, regionsY, defaultTile, spawnArea,
-		lockedTiles, spawns: new Map(), instance: undefined, lastUsed: Date.now(), controllers: [],
+		lockedTiles, spawns: new Map(), respawns: [], instance: undefined, lastUsed: Date.now(), controllers: [],
 		dontUpdateTilesAndColliders: true, tilesLocked: map.tilesLocked,
 		editingLocked: false, hasHouse: false, tileChangeRange: 0, editableEntitiesCount: 0,
 		editableObjectLimits: 0, clientCount: 0,

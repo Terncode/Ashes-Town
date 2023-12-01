@@ -5,12 +5,12 @@ import {
 	SelectFlags, UpdateFlags, isValidModTile, isValidTile, MapFlags, EntityState, WallType, ServerFlags, RoleState, IntractableInterfaceType,
 } from '../common/interfaces/interfaces';
 import { OFFLINE_PONY, MIN_HIDE_TIME, MAX_HIDE_TIME, PONY_TYPE, KEEP_ALIVE_SECURITY_DELAY,
-	SECOND, DAY, YEAR, RESPAWN_TIME, MAX_HEALTH } from '../common/constants';
+	SECOND, DAY, YEAR, RESPAWN_TIME, MAX_HEALTH, RESPAWN_DANGER } from '../common/constants';
 import { toInt, formatDuration, includes, clamp, hasFlag, distanceXY,
-	computeFriendsCRC, removeItem, fromNow } from '../common/utils';
+	computeFriendsCRC, removeItem, fromNow, distance, randomPoint, sample } from '../common/utils';
 import * as entities from '../common/entities';
 import { IClient, IgnorePlayer, FindClientByEntityId, AccountService,
-	GetSettings } from './serverInterfaces';
+	GetSettings, PartyPVPState } from './serverInterfaces';
 import { getModInfo } from './accountUtils';
 import { PartyService } from './services/party';
 import { World, findClientByAccountId, findAllOnlineFriends, goToMap } from './world';
@@ -385,7 +385,6 @@ export class ServerActions implements IServerActions, SocketServer {
 						throw new Error('Array does not contain numbers');
 					}
 				}
-
 				const pony = this.client.pony;
 				if (pony.options && pony.options.hold) {
 					const weapon = holdWeapons.get(pony.options.hold);
@@ -1138,7 +1137,26 @@ export class ServerActions implements IServerActions, SocketServer {
 			this.client.health.set(100);
 			this.client.dead = undefined;
 			this.client.reporter.systemLog(`Respawned`);
-			if (this.client.map !== this.world.publicMaps.main) {
+			if (this.map.respawns.length) {
+				const closest = [...this.map.respawns].sort((a,b) => distance(this.client.pony, a) > distance(this.client.pony, b) ? 1 : -1);
+				if (this.client.party && this.client.party.pvp === PartyPVPState.Active) {
+					for (const member of this.client.party.members) {
+						if (!member.client.offline && !member.client.dead) {
+							const invalids = closest.filter(e => distance(member.client.pony, e) < RESPAWN_DANGER);
+							for (const invalid of invalids) {
+								removeItem(closest, invalid);
+							}
+						}
+					}
+				}
+				if (!closest[0]) {
+					closest[0] = sample(this.map.respawns)!;
+				}
+				Object.assign(this.client.pony, randomPoint(closest[0]));
+				this.world.addEntity(this.client.pony, this.client.map, true);
+				this.client.lastX = this.client.pony.x;
+				this.client.lastY = this.client.pony.y;
+			} else if (this.client.map !== this.world.publicMaps.main) {
 				goToMap(this.world, this.client, 'main');
 			} else {
 				this.world.resetToSpawn(this.client);

@@ -85,6 +85,7 @@ export const MAP_LOAD_SAVE_TIMEOUT = 5000;
 
 export const HIDES_PER_PAGE = 20;
 export const RESPAWN_TIME = SECOND * 5;
+export const RESPAWN_DANGER = 10;
 export const AFK_DEAD_TIMEOUT = MINUTE;
 export const PING = SECOND * 7;
 

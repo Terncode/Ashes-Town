@@ -1195,6 +1195,12 @@ export function createMainMap(world: World): ServerMap {
 	//wip
 	map.spawns.set('train', rect(262, 237, 2, 2));
 
+
+	map.respawns.push(rect(101, 25, 4, 4)); // guns
+	map.respawns.push(rect(97, 88, 8, 8)); // saloon
+	map.respawns.push(rect(242, 36, 8, 8)); // saloon
+	map.respawns.push(rect(173, 140, 4, 4)); // center
+
 	const { addScreen, addWorld: add } = createAddToMap(world, map);
 
 

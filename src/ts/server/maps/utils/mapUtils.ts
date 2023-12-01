@@ -51,20 +51,25 @@ export const worldForTemplates: any = {
 };
 
 export function addSpawnPointIndicators(world: World, map: ServerMap) {
-	const addSpawn = ({ x, y, w, h }: Rect) => {
-		world.addEntity(entities.devPoleYellow(x, y), map);
+	const addSpawn = ({ x, y, w, h }: Rect, name: string,  spawn: boolean) => {
+		const e = spawn ? entities.devPoleRed : entities.devPoleYellow;
+		world.addEntity(setEntityName(e(x, y), name), map);
 
 		if (w && h) {
-			world.addEntity(entities.devPoleYellow(x + w, y), map);
-			world.addEntity(entities.devPoleYellow(x, y + h), map);
-			world.addEntity(entities.devPoleYellow(x + w, y + h), map);
+			world.addEntity(setEntityName(e(x + w, y), name), map);
+			world.addEntity(setEntityName(e(x, y + h), name), map);
+			world.addEntity(setEntityName(e(x + w, y + h), name), map);
 		}
 	};
 
-	addSpawn(map.spawnArea);
+	addSpawn(map.spawnArea, '__SPAWN__', true);
 
-	for (const spawn of Array.from(map.spawns.values())) {
-		addSpawn(spawn);
+	for (const [key, spawn] of Array.from(map.spawns.entries())) {
+		addSpawn(spawn, key, true);
+	}
+
+	for (const spawn of map.respawns) {
+		addSpawn(spawn, 'respawn', false);
 	}
 }
 

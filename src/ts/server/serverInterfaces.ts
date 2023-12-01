@@ -172,6 +172,7 @@ export interface ServerMap extends IMap<ServerRegion> {
 	__regions: ServerRegion[];
 	spawnArea: Rect;
 	spawns: Map<string, Rect>;
+	respawns: Rect[];
 	lockedTiles: Set<number>;
 	lastUsed: number;
 	controllers: Controller[];
