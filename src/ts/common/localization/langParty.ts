@@ -20,6 +20,11 @@ export const lCannotInviteToPvpWhileInvites = DefinedLocalization.define({
 	ru: 'Невозможно включить PvP пока не все приняли приглашение в пати',
 });
 
+export const lAllPartyMembersMustHaveAtLeastSupporter = DefinedLocalization.define({
+	default: 'All party member must have at least supporter level 2 or more',
+	//ru: '',
+});
+
 export const lPVPActivationIn = DefinedLocalization.define({
 	default: 'Activating party PvP in $SECONDS second(s)!',
 	ru: 'Активация пати-PvP через $SECONDS секунд(ы)!',

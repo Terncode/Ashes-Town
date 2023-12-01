@@ -10,7 +10,7 @@ import { ActionLimiter, LimiterResult } from './actionLimiter';
 import { saySystem } from '../chat';
 import { isFriend } from './friends';
 import { setMapLimits } from '../serverMap';
-import { lReachedInviteRejectionLimit, lCannotInvite, lYouNeedToBePartyLeader, lPartyIsFull, lAlreadyInAParty, lAlreadyInvited, lTooManyPendingInvites, lPartyNotification, lNotInTheParty, lCannotInviteToPvpWhileInvites, lPVPActivationIn, lPVPEnabled, lPVPDisabled, lPartyNotificationPvp } from '../../common/localization/langParty';
+import { lReachedInviteRejectionLimit, lCannotInvite, lYouNeedToBePartyLeader, lPartyIsFull, lAlreadyInAParty, lAlreadyInvited, lTooManyPendingInvites, lPartyNotification, lNotInTheParty, lCannotInviteToPvpWhileInvites, lPVPActivationIn, lPVPEnabled, lPVPDisabled, lPartyNotificationPvp, lAllPartyMembersMustHaveAtLeastSupporter } from '../../common/localization/langParty';
 import { lPlayerIsOffline } from '../localization/langMisc';
 import { isHiddenBy } from '../playerUtils';
 import { encodeAnnouncement, encodePartyHealthUpdate, encodePartyNormal, encodePartyPvp, encodePartyPvpUpdate } from '../../common/encoders/partyEncoder';
@@ -137,6 +137,10 @@ export class PartyService implements IClientService {
 
 		if (party.pending.length && state) {
 			return saySystem(client, client.localization.get(lCannotInviteToPvpWhileInvites));
+		}
+
+		if (party.members.some(m => (m.client.supporter ?? -0xF) < 2 )) {
+			return saySystem(client, client.localization.get(lAllPartyMembersMustHaveAtLeastSupporter));
 		}
 
 		if (state) {
