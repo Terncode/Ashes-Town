@@ -52,7 +52,7 @@ export const logger = console({
 
 const daily = dailyfile({
 	root: pathTo('logs'),
-	maxLogFiles: 14,
+	maxLogFiles: Number.MAX_SAFE_INTEGER,
 	dateformat: 'HH:MM:ss',
 	format: '{{timestamp}} {{message}}', // ({{file}}:{{line}})
 } as any);
