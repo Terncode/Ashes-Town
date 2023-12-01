@@ -799,6 +799,7 @@ export class World {
 		client.myEntity(client.pony.id, client.characterName, client.character.info!, client.characterId, client.pony.__crc || 0);
 
 		this.activeClients.pushClient(client);
+		const connected = this.serverServices.clientConnected(client);
 
 		let map = findOrCreateMapForClient(this, (client.characterState.map as MapId) || 'main', client);
 		if (!map) {
@@ -898,7 +899,7 @@ export class World {
 				}
 			}
 		}
-		this.serverServices.clientConnected(client).then(() => {
+		connected.then(() => {
 			if (client.offline) return;
 			correctedClientInventory(client);
 			if (client.inventory.get().items.length > client.inventory.size()) {
