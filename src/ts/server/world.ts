@@ -1095,7 +1095,7 @@ export class World {
 			} else if (prev > sup) {
 				saySystem(client, `Your supporter has been lowered from tier ${prev} to tier ${sup}`);
 			} else if (prev < sup) {
-				saySystem(client, `Your supporter has been increased from tier ${sup} to tier ${prev}`);
+				saySystem(client, `Your supporter has been increased from tier ${prev} to tier ${sup}`);
 			}
 			client.actionParam(-1, Action.SupportUpdate, sup);
 		}
