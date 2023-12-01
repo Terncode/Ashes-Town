@@ -1690,7 +1690,7 @@ export function meleeAttack(client: IClient, weapon: WeaponDescriptionMelee, wor
 			if (ids.length > MAX_HITS) {
 				throw new Error('Hit more entities than allowed');
 			}
-			const entities = ids.map(id => world.getEntityById(id)).filter(e => (e && isKillable(e) && e.type !== 1) || (e?.client?.party === client.party && e?.client?.party?.pvp === PartyPVPState.Active)) as KillableServerEntity[];
+			const entities = ids.map(id => world.getEntityById(id)).filter(e => (e && (isKillable(e) && (e.options?.npc || e.type !== PONY_TYPE))) || (e?.client?.party === client.party && e?.client?.party?.pvp === PartyPVPState.Active)) as KillableServerEntity[];
 			if (entities.length) {
 				for (const entity of entities) {
 					const pony = client.pony;
