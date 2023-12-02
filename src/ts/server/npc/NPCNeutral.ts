@@ -29,70 +29,161 @@ const NPC_INFO_GREEN = 'JCCmm3P/WU0//0Y7Lv/+x8f/c2xV/1GYSv86ezT//6UA/zZLOv9UbFT/
 
 
 export const sihayhamoDialogue: Dialogue[] = [
-	{ message: DefinedLocalization.define({ default : 'You talk the talk. Do you walk the walk?', ru: 'Я не имею права выносить решения, руководствуясь душевными порывами. Я не поэт.'}), type: MessageType.NPC },
-	{ message: DefinedLocalization.define({ default : 'If we\'re lucky, we do what\'s necessary, then we die.', ru: 'Если повезёт, мы перед смертью выполним свой долг.'}), type: MessageType.NPC },
-	{ message: DefinedLocalization.define({ default : 'I\'m not stuck down here with you. You\'re stuck down here with me.', ru: 'За меня не волнуйся, я свою работу знаю.'}), type: MessageType.NPC },
-	{ message: DefinedLocalization.define({ default : 'When you dream about bad things happening, it means you\'re still fighting and you\'re still alive.\nIt\'s when you start to dream about good things that you should start to worry.', ru: 'С Пустошами ведь так: с хабаром вернулся — чудо, живой вернулся — удача,\nпатрульная пуля — везенье, а всё остальное — судьба...'}), type: MessageType.NPC, rare: 50 },
-	{ message: DefinedLocalization.define({ default : 'When she says jump, I jump! When she says fight, I fight!\nIf she tells me to die for my contract, then I will certainly die!', ru: 'Если она скажет прыгать, буду прыгать! Скажет драться, буду драться!\nСкажет умереть за мой контракт, умру без разговоров!'}), type: MessageType.NPC, rare: 50 },
+	{ message: DefinedLocalization.define({
+		default: 'You talk the talk. Do you walk the walk?',
+		ru: 'Я не имею права выносить решения, руководствуясь душевными порывами. Я не поэт.'
+	}),	type: MessageType.NPC },
+	{ message: DefinedLocalization.define({
+		default: 'If we\'re lucky, we do what\'s necessary, then we die.',
+		ru: 'Если повезёт, мы перед смертью выполним свой долг.'
+	}),	type: MessageType.NPC },
+	{ message: DefinedLocalization.define({
+		default: 'I\'m not stuck down here with you. You\'re stuck down here with me.',
+		ru: 'За меня не волнуйся, я свою работу знаю.'
+	}),	type: MessageType.NPC },
+	{ message: DefinedLocalization.define({
+		default: 'When you dream about bad things happening, it means you\'re still fighting and you\'re still alive.\nIt\'s when you start to dream about good things that you should start to worry.',
+		ru: 'С Пустошами ведь так: с хабаром вернулся — чудо, живой вернулся — удача,\nпатрульная пуля — везенье, а всё остальное — судьба...'
+	}),	type: MessageType.NPC, rare: 50 },
+	{ message: DefinedLocalization.define({
+		default: 'When she says jump, I jump! When she says fight, I fight!\nIf she tells me to die for my contract, then I will certainly die!',
+		ru: 'Если она скажет прыгать, буду прыгать! Скажет драться, буду драться!\nСкажет умереть за мой контракт, умру без разговоров!'
+	}),	type: MessageType.NPC, rare: 50 },
 ];
 const sihayhamoDialogueWinter: Dialogue[] = [
 	...sihayhamoDialogue,
-	{ message: DefinedLocalization.define({ default : 'Patrolling the Equestria almost makes you wish for nuclear summer.', ru: 'Походишь патрулём по Эквестрии, поневоле затоскуешь о ядерном лете.'}), type: MessageType.NPC },
+	{ message: DefinedLocalization.define({
+		default: 'Patrolling the Equestria almost makes you wish for nuclear summer.',
+		ru: 'Походишь патрулём по Эквестрии, поневоле затоскуешь о ядерном лете.'
+	}), type: MessageType.NPC },
 ];
 const sihayhamoDialogueSummer: Dialogue[] = [
 	...sihayhamoDialogue,
-	{ message: DefinedLocalization.define({ default : 'Patrolling the Equestria almost makes you wish for nuclear summer.', ru: 'Походишь патрулём по Эквестрии, поневоле затоскуешь о ядерной зиме.'}), type: MessageType.NPC },
+	{ message: DefinedLocalization.define({
+		default: 'Patrolling the Equestria almost makes you wish for nuclear summer.',
+		ru: 'Походишь патрулём по Эквестрии, поневоле затоскуешь о ядерной зиме.'
+	}), type: MessageType.NPC },
 ];
 
-const greenDialogue: SpeechDialogueDesc = {
-	speech: [
-		[
-			{ message: DefinedLocalization.define({ default : 'I\'m tired fiddling with this rifle!', ru: 'Как же мне надоело возиться с этой винтовкой!' }), type: MessageType.NPC },
-			{ message: DefinedLocalization.define({ default : 'If only my old friend Nitro was around...', ru: 'Вот если бы моя старая подруга Нитро была рядом...' }), type: MessageType.NPC },
-			{ message: DefinedLocalization.define({ default : 'She is the best in gun repairs.', ru: 'Она-то профи по ремонту пушек.' }), type: MessageType.NPC },
-		],
-		[
-			{ message: DefinedLocalization.define({ default : 'XXX', ru: 'XXX' }), type: MessageType.NPC },
-		],
-		[
-			{ message: DefinedLocalization.define({ default : 'XXX', ru: 'XXX' }), type: MessageType.NPC },
-		],
-		[
-			{ message: DefinedLocalization.define({ default : 'XXX', ru: 'XXX' }), type: MessageType.NPC },
-		],
+const greenDialogue: Dialogue[][] = [
+	[
+		{ message: DefinedLocalization.define({
+			default: 'I\'m tired fiddling with this rifle!',
+			ru: 'Как же мне надоело возиться с этой винтовкой!'
+		}), type: MessageType.NPC },
+		{ message: DefinedLocalization.define({
+			default: 'If only my old friend Nitro was around...',
+			ru: 'Вот если бы моя старая подруга Нитро была рядом...'
+		}), type: MessageType.NPC },
+		{ message: DefinedLocalization.define({
+			default: 'She is the best in gun repairs.',
+			ru: 'Она-то профи по ремонту пушек.'
+		}), type: MessageType.NPC },
 	],
-	maxTime: 50,
-	minTime: 20,
-};
+	[
+		{ message: DefinedLocalization.define({
+			default: 'XXX',
+			ru: 'XXX'
+		}), type: MessageType.NPC },
+	],
+	[
+		{ message: DefinedLocalization.define({
+			default: 'XXX',
+			ru: 'XXX'
+		}), type: MessageType.NPC },
+	],
+	[
+		{ message: DefinedLocalization.define({
+			default: 'XXX',
+			ru: 'XXX' 
+		}), type: MessageType.NPC },
+	],
+];
 
 
 export const pinkDialogue: Dialogue[] = [
-	{ message: DefinedLocalization.define({ default : 'I\'d be lost if it weren\'nt for my companions...', ru: 'Если бы не мои напарники, я бы наверняка пропала...'}), type: MessageType.NPCThinking },
-	{ message: DefinedLocalization.define({ default : 'I hope someday nature would restore, and I\'d see it as the same as I\'ve read about it in the books.', ru: 'Надеюсь когда-нибудь природа восстановится, и я увижу её такой, о какой читала в книгах.'}), type: MessageType.NPCThinking },
-	{ message: DefinedLocalization.define({ default : 'I miss comfy stable beds...', ru: 'Скучаю о удобных, стойловских кроватях...'}), type: MessageType.NPCThinking },
-	{ message: DefinedLocalization.define({ default : 'PINK', ru: 'PINK'}), type: MessageType.NPCThinking },
-	{ message: DefinedLocalization.define({ default : 'PINK', ru: 'PINK'}), type: MessageType.NPCThinking },
+	{ message: DefinedLocalization.define({
+		default: 'I\'d be lost if it weren\'nt for my companions...',
+		ru: 'Если бы не мои напарники, я бы наверняка пропала...'
+	}), type: MessageType.NPCThinking },
+	{ message: DefinedLocalization.define({
+		default: 'I hope someday nature would restore, and I\'d see it as the same as I\'ve read about it in the books.',
+		ru: 'Надеюсь когда-нибудь природа восстановится, и я увижу её такой, о какой читала в книгах.'
+	}), type: MessageType.NPCThinking },
+	{ message: DefinedLocalization.define({
+		default: 'I miss comfy stable beds...',
+		ru: 'Скучаю о удобных, стойловских кроватях...'
+	}),	type: MessageType.NPCThinking }, { message: DefinedLocalization.define({
+		default: 'PINK',
+		ru: 'PINK'
+	}),	type: MessageType.NPCThinking },
+	{ message: DefinedLocalization.define({
+		default: 'PINK',
+		ru: 'PINK'
+	}),	type: MessageType.NPCThinking },
 ];
 export const brownDialogue: Dialogue[] = [
-	{ message: DefinedLocalization.define({ default : 'There are no innocents in the Wastes, and it will find its punishment for everyone.', ru: 'В Пустоши нет невиновных, и каждому она найдет свое наказание.'}), type: MessageType.NPCThinking },
-	{ message: DefinedLocalization.define({ default : 'BROWN', ru: 'BROWN'}), type: MessageType.NPCThinking },
-	{ message: DefinedLocalization.define({ default : 'BROWN', ru: 'BROWN'}), type: MessageType.NPCThinking },
-	{ message: DefinedLocalization.define({ default : 'BROWN', ru: 'BROWN'}), type: MessageType.NPCThinking },
-	{ message: DefinedLocalization.define({ default : 'BROWN', ru: 'BROWN'}), type: MessageType.NPCThinking },
+	{ message: DefinedLocalization.define({
+		default: 'There are no innocents in the Wastes, and it will find its punishment for everyone.',
+		ru: 'В Пустоши нет невиновных, и каждому она найдет свое наказание.'}),
+		 type: MessageType.NPCThinking },
+	{ message: DefinedLocalization.define({
+		default: 'BROWN',
+		ru: 'BROWN'
+	}), type: MessageType.NPCThinking },
+	{ message: DefinedLocalization.define({
+		default: 'BROWN',
+		ru: 'BROWN'
+	}),	type: MessageType.NPCThinking },
+	{ message: DefinedLocalization.define({
+		default: 'BROWN',
+		ru: 'BROWN'
+	}), type: MessageType.NPCThinking },
+	{ message: DefinedLocalization.define({
+		default: 'BROWN',
+		ru: 'BROWN'
+	}), type: MessageType.NPCThinking },
 ];
 export const zebDialogue: Dialogue[] = [
-	{ message: DefinedLocalization.define({ default : 'I wonder if roaches are tameable...', ru: 'Можно ли приручить таракана..?'}), type: MessageType.NPCThinking },
-	{ message: DefinedLocalization.define({ default : 'ZEB', ru: 'ZEB'}), type: MessageType.NPCThinking },
-	{ message: DefinedLocalization.define({ default : 'ZEB', ru: 'ZEB'}), type: MessageType.NPCThinking },
-	{ message: DefinedLocalization.define({ default : 'ZEB', ru: 'ZEB'}), type: MessageType.NPCThinking },
-	{ message: DefinedLocalization.define({ default : 'ZEB', ru: 'ZEB'}), type: MessageType.NPCThinking },
+	{ message: DefinedLocalization.define({
+		default: 'I wonder if roaches are tameable...',
+		ru: 'Можно ли приручить таракана..?'
+	}),	type: MessageType.NPCThinking },
+	{ message: DefinedLocalization.define({
+		default: 'ZEB',
+		ru: 'ZEB'
+	}),	type: MessageType.NPCThinking },
+	{ message: DefinedLocalization.define({
+		default: 'ZEB',
+		ru: 'ZEB'
+	}),	type: MessageType.NPCThinking },
+	{ message: DefinedLocalization.define({
+		default: 'ZEB',
+		ru: 'ZEB'
+	}),	type: MessageType.NPCThinking },
+	{ message: DefinedLocalization.define({
+		default: 'ZEB',
+		ru: 'ZEB'
+	}), type: MessageType.NPCThinking },
 ];
 
 export const battyDialogue: Dialogue[] = [
-	{ message: DefinedLocalization.define({ default : 'In the Wastes, first aid kit is your best friend.', ru: 'Комплект первой помощи — ваш лучший друг в Пустоши.'}), type: MessageType.NPCThinking },
-	{ message: DefinedLocalization.define({ default : 'Psychological health is as important as physical.', ru: 'Психологическое здоровье также важно, как и физическое.'}), type: MessageType.NPCThinking },
-	{ message: DefinedLocalization.define({ default : 'In an ideal world, medicine should be accessible to anyone.', ru: 'В идеальном мире медицина должна быть доступна для каждого.'}), type: MessageType.NPCThinking },
-	{ message: DefinedLocalization.define({ default : 'Emergency aid in any circumstance is my calling.', ru: 'Неотложная помощь в любых условиях — моё призвание.'}), type: MessageType.NPCThinking },
+	{ message: DefinedLocalization.define({
+		default: 'In the Wastes, first aid kit is your best friend.',
+		ru: 'Комплект первой помощи — ваш лучший друг в Пустоши.'
+	}), type: MessageType.NPCThinking },
+	{ message: DefinedLocalization.define({
+		default: 'Psychological health is as important as physical.',
+		ru: 'Психологическое здоровье также важно, как и физическое.'
+	}), type: MessageType.NPCThinking },
+	{ message: DefinedLocalization.define({
+		default: 'In an ideal world, medicine should be accessible to anyone.',
+		ru: 'В идеальном мире медицина должна быть доступна для каждого.'
+	}), type: MessageType.NPCThinking },
+	{ message: DefinedLocalization.define({
+		default: 'Emergency aid in any circumstance is my calling.',
+		ru: 'Неотложная помощь в любых условиях — моё призвание.'
+	}), type: MessageType.NPCThinking },
 ];
 
 export const brownDialogueFull: DialogueDesc = {
@@ -135,6 +226,7 @@ export const sihayhamoDialogueFullSummer: DialogueDesc = {
 	dialogs: sihayhamoDialogueSummer,
 };
 
+// TODO: Rewrite this mess
 export function createNPCNeutral(waypoints: Point[], type: 'sihayhamo' | 'brown' | 'pink' | 'zeb' | 'batty' | 'green', world: World) {
 	const { x, y } = waypoints[0];
 	const npc =
