@@ -255,7 +255,7 @@ export function editorSelectEntities(game: PonyTownGame, rect: Rect, shift: bool
 	const xw = rect.x + rect.w;
 	const yh = rect.y + rect.h;
 	game.apply(() => {
-		const selected = game.__map.__entities.filter(e => e.x > x && e.y > y && e.x < xw && e.y < yh);
+		const selected = game.__map.__entities.filter(e => e.x > x && e.y - e.z > y && e.x < xw && e.y - e.z < yh);
 		let entities = applyAdditionalFilterToEntities(game, selected);
 
 		if (!shift) {

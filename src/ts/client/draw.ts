@@ -207,7 +207,10 @@ export function drawMap(
 
 	if (BETA || hasFeatureFlag('editor')) {
 		for (const entity of selectedEntities) {
-			const bounds = getAnyBounds(entity);
+			let bounds = getAnyBounds(entity);
+			if (bounds && hasFlag(entity.state, EntityState.OverrideZ)) {
+				bounds = rect(bounds.x, bounds.y - (toScreenY(entity.z) * 0.85), bounds.w, bounds.h);
+			}
 			drawBoundsOutline(batch, entity, bounds, SELECTED_ENTITY_BOUNDS, 2);
 		}
 	}

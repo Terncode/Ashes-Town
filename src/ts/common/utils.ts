@@ -432,9 +432,9 @@ export function point(x: number, y: number): Point {
 	return { x, y };
 }
 
-export function contains(x: number, y: number, bounds: Rect, point: Point): boolean {
+export function contains(x: number, y: number, bounds: Rect, point: Point, z = 0): boolean {
 	const bx = bounds.x / tileWidth + x;
-	const by = bounds.y / tileHeight + y;
+	const by = (bounds.y / tileHeight + y) - z / tileHeight;
 	const bw = bounds.w / tileWidth;
 	const bh = bounds.h / tileHeight;
 	return point.x > bx && point.x < bx + bw && point.y > by && point.y < by + bh;

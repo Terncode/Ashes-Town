@@ -17,8 +17,6 @@ import { customConfirm } from '../../../client/popups/confirm';
 import { isAdmin } from '../../../common/accountUtils';
 import { SECOND } from '../../../common/constants';
 import { roundPositionX, roundPositionY, toScreenX, toScreenY, toWorldX, toWorldY } from '../../../common/positionUtils';
-import { updateBoundsZ } from '../../../common/bounds';
-
 
 @Component({
 	selector: 'editor-box',
@@ -336,9 +334,7 @@ export class EditorBox implements OnInit {
 		return toScreenY(this.oneEntity.z);
 	}
 	set entityZ(value) {
-		const z = this.oneEntity.z;
 		this.oneEntity.z = toWorldY(value);
-		updateBoundsZ(this.oneEntity, toScreenY(z) - value);
 		const { id, x, y } = this.oneEntity;
 		this.game.send(server => server.editorAction({
 			type: 'move',

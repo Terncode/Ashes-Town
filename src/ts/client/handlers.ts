@@ -39,13 +39,12 @@ import { getInventoryItemById } from '../common/inventory';
 import { getBounds } from '../common/entities/mixins';
 import * as sprites from '../generated/sprites';
 import { BLACK, WHITE } from '../common/colors';
-import { toScreenX, toScreenY, toScreenYWithZ, toWorldY } from '../common/positionUtils';
+import { toScreenX, toScreenYWithZ } from '../common/positionUtils';
 import { rect } from '../common/rect';
 import { containsCyrillic } from '../common/stringUtils';
 import { decodeStringFromUint8Array } from '../common/binary/binaryUTF8';
 import { createBinaryReader, readUint16, readUint32, readUint8 } from '../common/binary/binaryReader';
 import { createPaletteForPaletteManager, mockPaletteManager } from '../common/paletteManager';
-import { updateBoundsZ } from '../common/bounds';
 
 
 function log(message: string) {
@@ -84,9 +83,6 @@ function handleAddEntity(game: PonyTownGame, region: Region, update: DecodedUpda
 	entity.x = x;
 	entity.y = y;
 	entity.z = z;
-	if (z) {
-		updateBoundsZ(entity, -toScreenY(z));
-	}
 	entity.vx = vx;
 	entity.vy = vy;
 	entity.playerState = playerState || EntityPlayerState.None;
@@ -175,9 +171,7 @@ export function handleUpdateEntity(game: PonyTownGame, update: DecodedUpdate) {
 				entity.x = x;
 				entity.y = y;
 				if (z !== undefined) {
-					const diff = toWorldY(entity.z) - toWorldY(z);
 					entity.z = z;
-					updateBoundsZ(entity, diff);
 				}
 				updateEntityVelocity(game.__map, entity, vx, vy);
 
