@@ -738,63 +738,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	}
 
 	if (isWinter) {
-		add(entities.snowGraveyard1(149.875, 98.125));
-		add(entities.snowGraveyard2(143.25, 98.125));
-		add(entities.snowGraveyard3(143.5, 98.125));
-		add(entities.snowGraveyard3(151.969, 103.375));
-		add(entities.snowGraveyard2(143.188, 108.625));
-		add(entities.snowGraveyard2(151.563, 108.625));
-		add(entities.snowGraveyard1(143.625, 108.625));
-		add(entities.snowGraveyard1(151.969, 101.625));
-		add(entities.snowGraveyard3(141.5, 101.625));
-		add(entities.snowTomb(144.5, 105.25));
-		add(entities.snowElevator1(74.5, 31.125));
-		add(entities.snowElevator2(73.90625, 31.25));
-		add(entities.snowBenchtable1(15.25, 7));
-		add(entities.snowBenchtable1(88, 64));
-		add(entities.snowBenchtable1(154.375, 154));
-		add(entities.snowBenchtable2(153.125, 154));
-		add(entities.snowTower1(134.71875, 65.2917));
-		add(entities.snowTower1(84.28125, 10.1));
-		add(entities.snowTower4(83.4375, 10.125));
-		add(entities.snowTower2(84.59375, 10.1));
-		add(entities.snowGuardpost1(95.96875, 18.75));
-		add(entities.snowGuardpost2(95.5, 18.75));
-		add(entities.snowRoadblock(92.5, 25.875));
-		add(entities.snowBench(13.875, 4.75));
-		add(entities.snowBench(86.78125, 64.5));
-		add(entities.snowTower3(5.375, 10.42));
-		add(entities.snowTower4(4.4375, 10.42));
-
-		add(entities.snowTower3(135.375, 65.2917));
-
-		add(entities.snowSaloon1(39.28125, 70));
-		add(entities.snowSaloon2(32.25, 70.125));
-		add(entities.snowSaloon3(36.9375, 70));
-		add(entities.snowTower4(5.875, 68.0417));
-		add(entities.snowGuardpost1(7.59375, 68));
-
-		add(entities.snowBarrel(2.9375, 70.417));
-		add(entities.snowBarrel(14.4375, 65.917));
-		add(entities.snowBarrel(9.3125, 74.17));
-		add(entities.snowBarrel(117.28125, 139.125));
-		add(entities.snowBarrel(150.875, 139));
-		add(entities.snowBarrel(18.28125, 155));
-		add(entities.snowBarrel(19.15625, 150));
-		add(entities.snowBarrel(5.71875, 158.75));
-		add(entities.snowBarrel(3.09375, 151.25));
-
-		add(entities.snowRock(46, 50));
-		add(entities.snowRock(91, 55));
-		add(entities.snowRock(151.15625, 63.2084));
-		add(entities.snowRock(108, 156.2917));
-		add(entities.snowRock(46, 93));
-
-		add(entities.snowStump(129.0625, 99.875));
-		add(entities.snowStump(113.15625, 91.5));
-		add(entities.snowStump(102.21875, 91.75));
-		add(entities.snowPileTiny(53.34375, 115));
-
 		add(entities.drownedChar1Winter(102.46875, 155.75));
 		addSnowpony(17.84375, 152.5, 6);
 		addSnowpony(44, 57, 1);
@@ -3735,8 +3678,6 @@ export function createMainMapOld(world: World): ServerMap {
 	//	add(entities.stoneWallBeamV1gray(94, 120.5));
 	//	add(entities.stoneWallBeamV1gray(99, 120.5));
 
-
-
 	//addWoodenFence(79, 109, 9, false);
 	//addWoodenFence(79, 111, 31, true, true, false);
 	//addWoodenFence(110, 111, 19, false, true, false);
@@ -4418,8 +4359,6 @@ export function createMainMapOld(world: World): ServerMap {
 	caveElevator(73.53125, 27.125, false, world, map, add);
 	lockTiles(map, 72, 28, 6, 5);
 	add(entities.caveEDoor(76.40625, 30.375));
-
-
 
 	add(entities.collider3x1nofly(72.8125, 28));
 	add(entities.collider105x1nofly(75.5, 28));

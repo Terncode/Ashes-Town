@@ -729,10 +729,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	}
 
 	if (isWinter) {
-		add(entities.snowGraveyard1(newX + 149.875, 113.125));
-		add(entities.snowStump(newX + 129.0625, 114.875));
-		add(entities.snowPileTiny(121.34375, newY + 115));
-		addSnowpony(85.84375, newY + 152.5, newY + 6);
+		addSnowpony(85.84375, newY + 152.5, 6);
 		addSnowPile(entities.pinexmas(111.5625, 27.125));
 		addSnowPile(entities.snowPileMedium(83.81, 68.46));
 		// !misc season WINTER
@@ -8837,13 +8834,13 @@ export function createMainMap(world: World): ServerMap {
 	placeInColumnRandom(290.375, 248.5, 3, 8, roadLanesV, add); //o|
 	placeInColumnRandom(290.375, 284.5, 1, 8, roadLanesV, add); //o|
 
-	placeInColumnRandom(293.625, 0.5, 2, 8, roadLanesV, add); //o|
-	placeInColumnRandom(293.625, 24.5, 4, 8, roadLanesV, add); //o|
-	placeInColumnRandom(293.625, 72.5, 2, 8, roadLanesV, add); //o|
-	placeInColumnRandom(293.625, 104.5, 8, 8, roadLanesV, add); //o|
-	placeInColumnRandom(293.625, 176.5, 7, 8, roadLanesV, add); //o|
-	placeInColumnRandom(293.625, 248.5, 3, 8, roadLanesV, add); //o|
-	placeInColumnRandom(293.625, 284.5, 1, 8, roadLanesV, add); //o|
+	placeInColumnRandom(294.188, 0.5, 2, 8, roadLanesV, add); //o|
+	placeInColumnRandom(294.188, 24.5, 4, 8, roadLanesV, add); //o|
+	placeInColumnRandom(294.188, 72.5, 2, 8, roadLanesV, add); //o|
+	placeInColumnRandom(294.188, 104.5, 8, 8, roadLanesV, add); //o|
+	placeInColumnRandom(294.188, 176.5, 7, 8, roadLanesV, add); //o|
+	placeInColumnRandom(294.188, 248.5, 3, 8, roadLanesV, add); //o|
+	placeInColumnRandom(294.188, 284.5, 1, 8, roadLanesV, add); //o|
 
 	placeInColumnRandom(319.375, 0.5, 7, 8, roadLanesV, add); //o|
 	placeInColumnRandom(319.375, 72.5, 9, 8, roadLanesV, add); //o|
@@ -8852,12 +8849,12 @@ export function createMainMap(world: World): ServerMap {
 	placeInColumnRandom(319.375, 256.5, 2, 8, roadLanesV, add); //o|
 	placeInColumnRandom(319.375, 276.5, 2, 8, roadLanesV, add); //o|
 
-	placeInColumnRandom(322.625, 0.5, 7, 8, roadLanesV, add); //o|
-	placeInColumnRandom(322.625, 72.5, 8, 8, roadLanesV, add); //o|
-	placeInColumnRandom(322.625, 152.5, 5, 8, roadLanesV, add); //o|
-	placeInColumnRandom(322.625, 200.5, 4, 8, roadLanesV, add); //o|
-	placeInColumnRandom(322.625, 248.5, 3, 8, roadLanesV, add); //o|
-	placeInColumnRandom(322.625, 276.5, 2, 8, roadLanesV, add); //o|
+	placeInColumnRandom(323.188, 0.5, 7, 8, roadLanesV, add); //o|
+	placeInColumnRandom(323.188, 72.5, 8, 8, roadLanesV, add); //o|
+	placeInColumnRandom(323.188, 152.5, 5, 8, roadLanesV, add); //o|
+	placeInColumnRandom(323.188, 200.5, 4, 8, roadLanesV, add); //o|
+	placeInColumnRandom(323.188, 248.5, 3, 8, roadLanesV, add); //o|
+	placeInColumnRandom(323.188, 276.5, 2, 8, roadLanesV, add); //o|
 
 	// !road bottom
 	placeInRowRandom(79, 237.5, 4, 6, roadLanesH, add);
