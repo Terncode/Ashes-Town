@@ -15,6 +15,7 @@ export const snowpony6 = doodad(n('snowpony-6'), sprites.snowpony_6, 12, 36, 0, 
 export const snowpony7 = doodad(n('snowpony-7'), sprites.snowpony_7, 12, 36, 0, snowponyCollider);
 export const snowpony8 = doodad(n('snowpony-8'), sprites.snowpony_8, 12, 27, 0, snowponyCollider);
 export const snowpony9 = doodad(n('snowpony-9'), sprites.snowpony_9, 12, 31, 0, snowponyCollider);
+export const snowpony10 = doodad(n('snowpony10'), sprites.snowpony_10, 15, 44, 0, snowponyCollider);
 export const mistletoe = doodad(n('mistletoe'), sprites.mistletoe, 5, 65);
 export const holly = doodad(n('holly'), sprites.holly, 5, 25, 0, mixOrder(2));
 
@@ -28,6 +29,7 @@ export const snowponies = [
 	snowpony7,
 	snowpony8,
 	snowpony9,
+	snowpony10
 ];
 
 export const snowPileTinier = decal(n('snowpile-tinier'), sprites.snowpile_tinier);
@@ -51,23 +53,26 @@ export const jacko54 = doodad(n('jacko54'), sprites.pumpkin_on, 11, 54, 0, mixLi
 
 
 export const snow1 = doodad(n('snow1'), sprites.snow_1, 16, 9, 0, mixOrder(5));
-export const snow2 = doodad(n('snow2'), sprites.snow_2, 12, 6, 0, mixOrder(5));
-export const snow3 = doodad(n('snow3'), sprites.snow_3, 10, 6, 0, mixOrder(5));
-export const snow4 = doodad(n('snow4'), sprites.snow_4, 23, 11, 0, mixOrder(5));
-export const snow5 = doodad(n('snow5'), sprites.snow_5, 21, 8, 0, mixOrder(5));
-export const snow6 = doodad(n('snow6'), sprites.snow_6, 10, 7, 0, mixOrder(5));
-export const snow7 = doodad(n('snow7'), sprites.snow_7, 7, 7, 0, mixOrder(5));
-export const snow8 = doodad(n('snow8'), sprites.snow_8, 6, 4, 0, mixOrder(5));
-export const snow9 = doodad(n('snow9'), sprites.snow_9, 6, 4, 0, mixOrder(5));
+export const snow2 = doodad(n('snow2'), sprites.snow_2, 23, 11, 0, mixOrder(5));
+export const snow3 = doodad(n('snow3'), sprites.snow_3, 21, 8, 0, mixOrder(5));
+export const snow4 = doodad(n('snow4'), sprites.snow_4, 10, 7, 0, mixOrder(5));
+export const snow5 = doodad(n('snow5'), sprites.snow_5, 7, 7, 0, mixOrder(5));
+export const snow6 = doodad(n('snow6'), sprites.snow_6, 6, 4, 0, mixOrder(5));
+export const snow7 = doodad(n('snow7'), sprites.snow_7, 6, 4, 0, mixOrder(5));
 export const snow1Tall = doodad(n('snow1Tall'), sprites.snow_1, 16, 69, 0, mixOrder(5));
-export const snow2Tall = doodad(n('snow2Tall'), sprites.snow_2, 12, 66, 0, mixOrder(5));
-export const snow3Tall = doodad(n('snow3Tall'), sprites.snow_3, 10, 66, 0, mixOrder(5));
-export const snow4Tall = doodad(n('snow4Tall'), sprites.snow_4, 23, 71, 0, mixOrder(5));
-export const snow5Tall = doodad(n('snow5Tall'), sprites.snow_5, 21, 68, 0, mixOrder(5));
-export const snow6Tall = doodad(n('snow6Tall'), sprites.snow_6, 10, 67, 0, mixOrder(5));
-export const snow7Tall = doodad(n('snow7Tall'), sprites.snow_7, 7, 67, 0, mixOrder(5));
-export const snow8Tall = doodad(n('snow8Tall'), sprites.snow_8, 6, 64, 0, mixOrder(5));
-export const snow9Tall = doodad(n('snow9Tall'), sprites.snow_9, 6, 64, 0, mixOrder(5));
+export const snow2Tall = doodad(n('snow2Tall'), sprites.snow_2, 23, 71, 0, mixOrder(5));
+export const snow3Tall = doodad(n('snow3Tall'), sprites.snow_3, 21, 68, 0, mixOrder(5));
+export const snow4Tall = doodad(n('snow4Tall'), sprites.snow_4, 10, 67, 0, mixOrder(5));
+export const snow5Tall = doodad(n('snow5Tall'), sprites.snow_5, 7, 67, 0, mixOrder(5));
+export const snow6Tall = doodad(n('snow6Tall'), sprites.snow_6, 6, 64, 0, mixOrder(5));
+export const snow7Tall = doodad(n('snow7Tall'), sprites.snow_7, 6, 64, 0, mixOrder(5));
+
+export const snowHanged = doodad(n('snowHanged'), sprites.snow_hanged, 6, 64, 0, mixOrder(5));
+
+export const snowBorder1 = doodad(n('snowBorder1'), sprites.snow_border1, 12, 6, 0, mixOrder(5));
+export const snowBorder2 = doodad(n('snowBorder2'), sprites.snow_border2, 10, 6, 0, mixOrder(5));
+export const snowBorderTall1 = doodad(n('snowBorderTall1'), sprites.snow_border1, 12, 66, 0, mixOrder(5));
+export const snowBorderTall2 = doodad(n('snowBorderTall2'), sprites.snow_border2, 10, 66, 0, mixOrder(5));
 
 export const snowpatch1 = doodad(n('snowpatch1'), sprites.snowpatch_1, 0, -6, 0, mixOrder(-1), mixFlags(EntityFlags.StaticY));
 export const snowpatch2 = doodad(n('snowpatch2'), sprites.snowpatch_2, 0, -6, 0, mixOrder(-1), mixFlags(EntityFlags.StaticY));
