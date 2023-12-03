@@ -82,21 +82,37 @@ const greenDialogue: Dialogue[][] = [
 	],
 	[
 		{ message: DefinedLocalization.define({
-			default: 'XXX',
-			ru: 'XXX'
+			default: 'I love the smell of burning plasma in the morning.',
+			ru: 'Люблю запах горячей плазмы поутру.'
 		}), type: MessageType.NPC },
 	],
 	[
 		{ message: DefinedLocalization.define({
-			default: 'XXX',
-			ru: 'XXX'
-		}), type: MessageType.NPC },
+			default: 'I miss my brother...',
+			ru: 'Скучаю по своему брату...'
+		}), type: MessageType.NPCThinking },
 	],
 	[
 		{ message: DefinedLocalization.define({
-			default: 'XXX',
-			ru: 'XXX' 
+			default: '[radio, female voice:]',
+			ru: '[радио, женский голос:]'
+		}), type: MessageType.NPCYellow },
+		{ message: DefinedLocalization.define({
+			default: '["Just a word to my wasteland friends out there:"]',
+			ru: '["Я хочу сказать пару слов моим друзьям с пустошей:"]'
 		}), type: MessageType.NPC },
+		{ message: DefinedLocalization.define({
+			default: '["stay safe, stay healthy,"]',
+			ru: '["Берегите себя, будьте здоровы,"]'
+		}), type: MessageType.NPC },
+		{ message: DefinedLocalization.define({
+			default: '["and above all, stay happy!"]',
+			ru: '["и прежде всего — счастливы!"]'
+		}), type: MessageType.NPC },
+		{ message: DefinedLocalization.define({
+			default: '[violin music starts playing]',
+			ru: '[начинает играть скрипка]'
+		}), type: MessageType.NPCYellow },
 	],
 ];
 
@@ -109,85 +125,117 @@ export const pinkDialogue: Dialogue[] = [
 	{ message: DefinedLocalization.define({
 		default: 'I hope someday nature would restore, and I\'d see it as the same as I\'ve read about it in the books.',
 		ru: 'Надеюсь когда-нибудь природа восстановится, и я увижу её такой, о какой читала в книгах.'
-	}), type: MessageType.NPCThinking },
+	}), type: MessageType.NPC },
 	{ message: DefinedLocalization.define({
 		default: 'I miss comfy stable beds...',
 		ru: 'Скучаю о удобных, стойловских кроватях...'
-	}),	type: MessageType.NPCThinking }, { message: DefinedLocalization.define({
-		default: 'PINK',
-		ru: 'PINK'
-	}),	type: MessageType.NPCThinking },
+	}),	type: MessageType.NPC }, { message: DefinedLocalization.define({
+		default: 'I never appreciated the peaceful, comfortable life of the stable before...',
+		ru: 'Раньше я не понимала, насколько спокойна и комфортна жизнь в стойле...'
+	}),	type: MessageType.NPC },
 	{ message: DefinedLocalization.define({
-		default: 'PINK',
-		ru: 'PINK'
-	}),	type: MessageType.NPCThinking },
+		default: 'I want to open my own cafe someday and call it Sugar-Tec.',
+		ru: 'Когда-нибудь я открою своё кафе и назову его Sugar-Tec.'
+	}),	type: MessageType.NPC },
 ];
-export const brownDialogue: Dialogue[] = [
-	{ message: DefinedLocalization.define({
-		default: 'There are no innocents in the Wastes, and it will find its punishment for everyone.',
-		ru: 'В Пустоши нет невиновных, и каждому она найдет свое наказание.'}),
-		 type: MessageType.NPCThinking },
-	{ message: DefinedLocalization.define({
-		default: 'BROWN',
-		ru: 'BROWN'
-	}), type: MessageType.NPCThinking },
-	{ message: DefinedLocalization.define({
-		default: 'BROWN',
-		ru: 'BROWN'
-	}),	type: MessageType.NPCThinking },
-	{ message: DefinedLocalization.define({
-		default: 'BROWN',
-		ru: 'BROWN'
-	}), type: MessageType.NPCThinking },
-	{ message: DefinedLocalization.define({
-		default: 'BROWN',
-		ru: 'BROWN'
-	}), type: MessageType.NPCThinking },
+const brownDialogue: Dialogue[][] = [
+	[
+		{ message: DefinedLocalization.define({
+			default: 'So, I got a question for you guys,',
+			ru: 'Ответьте на вопрос, ребятки.'
+		}), type: MessageType.NPC },
+		{ message: DefinedLocalization.define({
+			default: 'what are the eight scariest words in the equestrian language?',
+			ru: 'Какие семь слов — самые страшные на этом свете?'
+		}), type: MessageType.NPC },
+		{ message: DefinedLocalization.define({
+			default: '"We\'re Pegasus Enclave, and we\'re here to save you!"',
+			ru: '"Мы — бойцы "Анклава". Мы пришли спасти вас."'
+		}), type: MessageType.NPC },
+	],
+	[
+		{ message: DefinedLocalization.define({
+			default: 'There are no innocents in the Wastes, and it will find its punishment for everyone.',
+			ru: 'В Пустоши нет невиновных, и каждому она найдет свое наказание.'
+		}), type: MessageType.NPC },
+	],
+	[
+		{ message: DefinedLocalization.define({
+			default: 'The world has fallen, but we must fight in order to make it better.',
+			ru: 'Весь мир рухнул, но мы должны сражаться за то, чтобы он стал лучше.'
+		}), type: MessageType.NPC },
+	],
+	[
+		{ message: DefinedLocalization.define({
+			default: 'Have you done anything purposeful in your life?',
+			ru: 'Сделали вы в своей жизни что-нибудь полезное?'
+		}), type: MessageType.NPC },
+	],
+	[
+		{ message: DefinedLocalization.define({
+			default: 'I would gladly listen to the tales of your feats.',
+			ru: 'Я с удовольствием послушаю о ваших подвигах.'
+		}), type: MessageType.NPC },
+	],
 ];
-export const zebDialogue: Dialogue[] = [
-	{ message: DefinedLocalization.define({
-		default: 'I wonder if roaches are tameable...',
-		ru: 'Можно ли приручить таракана..?'
-	}),	type: MessageType.NPCThinking },
-	{ message: DefinedLocalization.define({
-		default: 'ZEB',
-		ru: 'ZEB'
-	}),	type: MessageType.NPCThinking },
-	{ message: DefinedLocalization.define({
-		default: 'ZEB',
-		ru: 'ZEB'
-	}),	type: MessageType.NPCThinking },
-	{ message: DefinedLocalization.define({
-		default: 'ZEB',
-		ru: 'ZEB'
-	}),	type: MessageType.NPCThinking },
-	{ message: DefinedLocalization.define({
-		default: 'ZEB',
-		ru: 'ZEB'
-	}), type: MessageType.NPCThinking },
+const zebDialogue: Dialogue[][] = [
+	[
+		{ message: DefinedLocalization.define({
+			default: 'I wonda if rrochas arr teimabl...',
+			ru: 'Можно ли приручить таракана..?'
+		}),	type: MessageType.NPCThinking }
+	],
+	[
+		{ message: DefinedLocalization.define({
+			default: 'Don\'t distrract me from patrollin\'.',
+			ru: 'Не отвлекай меня от патрулирования.'
+		}),	type: MessageType.NPC }
+	],
+	[
+		{ message: DefinedLocalization.define({
+			default: 'Zerr\'s an endlez amount of ta\'getz. Bat neva enoff ammo...',
+			ru: 'Мишеней всегда предостаточно. А вот патронов...'
+		}),	type: MessageType.NPC }
+	],
+	[
+		{ message: DefinedLocalization.define({
+			default: 'Stvol y teb\'a — govno! Da ee sam ty — cheepooha!',
+			ru: 'Ствол у тебя — говно! Да и сам ты — чепуха!'
+		}),	type: MessageType.NPC }
+	],
+	[
+		{ message: DefinedLocalization.define({
+			default: 'You kno\', ammo iznt chip.',
+			ru: 'Слушай, мне патроны тратить жалко.'
+		}), type: MessageType.NPC },
+		{ message: DefinedLocalization.define({
+			default: 'Kan we jast pay you to pley ded?',
+			ru: 'Давай я тебе заплачу, а ты притворишься мёртвым.'
+		}), type: MessageType.NPC }
+	],
 ];
 
 export const battyDialogue: Dialogue[] = [
 	{ message: DefinedLocalization.define({
 		default: 'In the Wastes, first aid kit is your best friend.',
 		ru: 'Комплект первой помощи — ваш лучший друг в Пустоши.'
-	}), type: MessageType.NPCThinking },
+	}), type: MessageType.NPC },
 	{ message: DefinedLocalization.define({
 		default: 'Psychological health is as important as physical.',
 		ru: 'Психологическое здоровье также важно, как и физическое.'
-	}), type: MessageType.NPCThinking },
+	}), type: MessageType.NPC },
 	{ message: DefinedLocalization.define({
 		default: 'In an ideal world, medicine should be accessible to anyone.',
 		ru: 'В идеальном мире медицина должна быть доступна для каждого.'
-	}), type: MessageType.NPCThinking },
+	}), type: MessageType.NPC },
 	{ message: DefinedLocalization.define({
 		default: 'Emergency aid in any circumstance is my calling.',
 		ru: 'Неотложная помощь в любых условиях — моё призвание.'
-	}), type: MessageType.NPCThinking },
+	}), type: MessageType.NPC },
 ];
 
-export const brownDialogueFull: DialogueDesc = {
-	dialogs: brownDialogue,
+const brownDialogueFull: SpeechDialogueDesc = {
+	speech: brownDialogue,
 	minTime: 30,
 	maxTime: 100,
 };
@@ -196,8 +244,8 @@ const greenDialogueFull: SpeechDialogueDesc = {
 	maxTime: 30,
 	minTime: 75,
 };
-export const zebDialogueFull: DialogueDesc = {
-	dialogs: zebDialogue,
+export const zebDialogueFull: SpeechDialogueDesc = {
+	speech: zebDialogue,
 	minTime: 60,
 	maxTime: 180,
 };
@@ -254,11 +302,11 @@ export function createNPCNeutral(waypoints: Point[], type: 'sihayhamo' | 'brown'
 			}
 			return createRandomDialogue({...sihayhamoDialogueFullSummer, entity: npc});
 		} else if (type === 'brown') {
-			return createRandomDialogue({...brownDialogueFull, entity: npc});
+			return createSpeechDialogue({...brownDialogueFull, entity: npc});
 		} else if (type === 'pink') {
 			return createRandomDialogue({...pinkDialogueFull, entity: npc});
 		} else if (type === 'zeb') {
-			return createRandomDialogue({...zebDialogueFull, entity: npc});
+			return createSpeechDialogue({...zebDialogueFull, entity: npc});
 		} else if (type === 'batty') {
 			return createRandomDialogue({...battyDialogueFull, entity: npc});
 		} else { //green

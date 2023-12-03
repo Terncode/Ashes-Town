@@ -20,25 +20,58 @@ const NPC_INFO_XMAS_NEWYEAR = 'IBrN0c7RfRpWW15DSk6FlpSTCQny8vLZ2dn///8yNUg0PEgqL
 export const mehanikaDialogues: SpeechDialogueDesc = {
 	speech: [
 		[
-			{ message: DefinedLocalization.define({ default : 'Hmm.', ru: 'Хмм.'}), type: MessageType.NPC },
+			{ message: DefinedLocalization.define({
+				default : 'Hmm.',
+				ru: 'Хмм.'}),
+			type: MessageType.NPC },
 		],
 		[
-			{ message: DefinedLocalization.define({ default : 'Arr zerr fings you kan\'t fiks viva duck teip?', ru: 'Есть ли что-то, что нельзя починить синей изолентой?'}), type: MessageType.NPC },
-			{ message: DefinedLocalization.define({ default : 'O\' a blu toch?', ru: 'Или паяльником?'}), type: MessageType.NPC },
+			{ message: DefinedLocalization.define({
+				default : 'Arr zerr fings you kan\'t fiks viva duck teip?',
+				ru: 'Есть ли что-то, что нельзя починить синей изолентой?'}),
+			type: MessageType.NPC },
+			{ message: DefinedLocalization.define({
+				default : 'O\' a blu toch?',
+				ru: 'Или паяльником?'}),
+			type: MessageType.NPC },
 		],
 		[
-			{ message: DefinedLocalization.define({ default : 'Saved my drroog viva duck teip once,', ru: 'Однажды спасла жизнь своего друга с помощью изоленты.'}), type: MessageType.NPC },
-			{ message: DefinedLocalization.define({ default : 'One piz as a bandaj,', ru: 'Один кусок вместо бинта,'}), type: MessageType.NPC },
-			{ message: DefinedLocalization.define({ default : 'One piz as a turrnicket.', ru: 'Один кусок вместо турникета.'}), type: MessageType.NPC },
+			{ message: DefinedLocalization.define({
+				default : 'Saved my drroog viva duck teip once,',
+				ru: 'Однажды спасла жизнь своего друга с помощью изоленты.'}),
+			type: MessageType.NPC },
+			{ message: DefinedLocalization.define({
+				default : 'One piz as a bandaj,',
+				ru: 'Один кусок вместо бинта,'}),
+			type: MessageType.NPC },
+			{ message: DefinedLocalization.define({
+				default : 'One piz as a turrnicket.',
+				ru: 'Один кусок вместо турникета.'}),
+			type: MessageType.NPC },
 		],
 		[
-			{ message: DefinedLocalization.define({ default : 'Up grraid o\' rrepairr?', ru: 'Апгрейд или ремонт?'}), type: MessageType.NPC },
-			{ message: DefinedLocalization.define({ default : 'Vsyo zaherrachim...', ru: 'Всё захерачим...'}), type: MessageType.NPC },
-			{ message: DefinedLocalization.define({ default : 'Viva blu duck teip!', ru: 'Синей изолентой!'}), type: MessageType.NPC },
-			{ message: DefinedLocalization.define({ default : 'Hahahahah', ru: 'Хахахахах'}), type: MessageType.NPC },
+			{ message: DefinedLocalization.define({
+				default : 'Up grraid o\' rrepairr?',
+				ru: 'Апгрейд или ремонт?'}),
+			type: MessageType.NPC },
+			{ message: DefinedLocalization.define({
+				default : 'Vsyo zaherrachim...',
+				ru: 'Всё захерачим...'}),
+			type: MessageType.NPC },
+			{ message: DefinedLocalization.define({
+				default : 'Viva blu duck teip!',
+				ru: 'Синей изолентой!'}),
+			type: MessageType.NPC },
+			{ message: DefinedLocalization.define({
+				default : 'Hahahahah',
+				ru: 'Хахахахах'}),
+			type: MessageType.NPC },
 		],
 		[
-			{ message: DefinedLocalization.define({ default : 'Trrast me, amma enginea!', ru: 'Трраст ми, амма энжинеа!'}), type: MessageType.NPC, rare: 100 },
+			{ message: DefinedLocalization.define({
+				default : 'Trrast me, amma enginea!',
+				ru: 'Трраст ми, амма энжинеа!'}),
+			type: MessageType.NPC, rare: 100 },
 		],
 	],
 	maxTime: 360, // seconds

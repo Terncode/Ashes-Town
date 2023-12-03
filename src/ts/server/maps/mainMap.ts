@@ -790,8 +790,8 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addScreen(setOverrideZ(entities.snow4Tall(9440, 1177), 11));
 		addScreen(setOverrideZ(entities.snowBorderTall1(9727, 942), 2));
 		addScreen(setOverrideZ(entities.snowBorderTall2(9911, 936), 26));
-		addScreen(setOverrideZ(entities.snow3Tall(9826, 936), 58));
-		addScreen(setOverrideZ(entities.snow2Tall(9722, 937), 100));
+		addScreen(setOverrideZ(entities.snow2Tall(9826, 936), 98));
+		addScreen(setOverrideZ(entities.snow3Tall(9722, 937), 75));
 		addScreen(setOverrideZ(entities.snow5Tall(10637, 2533), 34));
 		addScreen(setOverrideZ(entities.snow4Tall(10674, 2533), 3));
 		addScreen(setOverrideZ(entities.snow2Tall(10788, 2946), 52));

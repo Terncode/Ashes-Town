@@ -24,27 +24,60 @@ const WINTER_SPRING_INFO = 'IBN3aE+Iq1JlU0GjgmJIPDFRQDA9PT2eg2TGsXInPRs3VkElQy8q
 const nitroExpressDialogues: SpeechDialogueDesc = {
 	speech: [
 		[
-			{ message: DefinedLocalization.define({ default : 'If I\'ll hear you calling cartridges "bullets", I\'ll give you one for free, right between your eyes.', ru: 'Если я услышу как ты назовёшь "патрон" "пулей", я всажу тебе одну прямо промеж твоих глаз.' }), type: MessageType.NPC },
-			{ message: DefinedLocalization.define({ default : 'Shell is something you load inside a shotgun.', ru: '"ПП" означает пистолет-пулемёт. И в них используются патроны пистолетного калибра.' }), type: MessageType.NPC },
-			{ message: DefinedLocalization.define({ default : 'Slug is what\'s sometimes loaded inside that shell. A bullet, so to say.', ru: 'Отсюда и название. Ну и стреляет быстро.' }), type: MessageType.NPC },
+			{ message: DefinedLocalization.define({
+				default : 'If I\'ll hear you calling cartridges "bullets", I\'ll give you one for free, right between your eyes.',
+				ru: 'Если я услышу как ты назовёшь "патрон" "пулей", я всажу тебе одну прямо промеж твоих глаз.' }),
+			type: MessageType.NPC },
+			{ message: DefinedLocalization.define({
+				default : 'Shell is something you load inside a shotgun.',
+				ru: '"ПП" означает пистолет-пулемёт. И в них используются патроны пистолетного калибра.' }),
+			type: MessageType.NPC },
+			{ message: DefinedLocalization.define({
+				default : 'Slug is what\'s sometimes loaded inside that shell. A bullet, so to say.',
+				ru: 'Отсюда и название. Ну и стреляет быстро.' }),
+			type: MessageType.NPC },
 		],
 		[
-			{ message: DefinedLocalization.define({ default : 'Revolvers aren\'t pistols.', ru: 'Магазины и обоймы это совершенно разные вещи.' }), type: MessageType.NPC },
-			{ message: DefinedLocalization.define({ default : 'Magazines and clips are two different things, too.', ru: 'Винтовка, ружьё, карабин — тоже.' }), type: MessageType.NPC },
+			{ message: DefinedLocalization.define({
+				default : 'Revolvers aren\'t pistols.',
+				ru: 'Магазины и обоймы это совершенно разные вещи.' }),
+			type: MessageType.NPC },
+			{ message: DefinedLocalization.define({
+				default : 'Magazines and clips are two different things, too.',
+				ru: 'Винтовка, ружьё, карабин — тоже.' }),
+			type: MessageType.NPC },
 		],
 		[
-			{ message: DefinedLocalization.define({ default : 'Semi-auto means one shot per one pull.', ru: 'Полуавтомат означает один выстрел за нажатие.' }), type: MessageType.NPC },
-			{ message: DefinedLocalization.define({ default : 'Doesn\'t matter how long you pull it, it will only shoot once until the next pull.', ru: 'Неважно, как долго ты будешь держать спуск — оружие выстрелит только при следующем нажатии.' }), type: MessageType.NPC },
-			{ message: DefinedLocalization.define({ default : 'Full-auto means it shoots as long as you pull. Fun, but mostly inconvenient.', ru: 'Автоматический — стреляет, пока спуск удерживают. Весело, но не очень полезно.' }), type: MessageType.NPC },
+			{ message: DefinedLocalization.define({
+				default : 'Semi-auto means one shot per one pull.',
+				ru: 'Полуавтомат означает один выстрел за нажатие.' }),
+			type: MessageType.NPC },
+			{ message: DefinedLocalization.define({
+				default : 'Doesn\'t matter how long you pull it, it will only shoot once until the next pull.',
+				ru: 'Неважно, как долго ты будешь держать спуск — оружие выстрелит только при следующем нажатии.' }),
+			type: MessageType.NPC },
+			{ message: DefinedLocalization.define({
+				default : 'Full-auto means it shoots as long as you pull. Fun, but mostly inconvenient.',
+				ru: 'Автоматический — стреляет, пока спуск удерживают. Весело, но не очень полезно.' }),
+			type: MessageType.NPC },
 		],
 		[
-			{ message: DefinedLocalization.define({ default : 'Gas masks don\'t protect you from smoke.', ru: 'Противогазы не защищают от дыма.' }), type: MessageType.NPC },
+			{ message: DefinedLocalization.define({
+				default : 'Gas masks don\'t protect you from smoke.',
+				ru: 'Противогазы не защищают от дыма.' }),
+			type: MessageType.NPC },
 		],
 		[
-			{ message: DefinedLocalization.define({ default : 'You can\'t expect Lightbringer to do all the work.', ru: 'Нельзя же рассчитывать, что Дарительница Света сделает все за нас.' }), type: MessageType.NPC, rare: 50 },
+			{ message: DefinedLocalization.define({
+				default : 'You can\'t expect Lightbringer to do all the work.',
+				ru: 'Нельзя же рассчитывать, что Дарительница Света сделает все за нас.' }),
+			type: MessageType.NPC, rare: 50 },
 		],
 		[
-			{ message: DefinedLocalization.define({ default : 'An armed society is a polite society.', ru: 'Вооружённое общество — вежливое общество.' }), type: MessageType.NPC, rare: 75 },
+			{ message: DefinedLocalization.define({
+				default : 'An armed society is a polite society.',
+				ru: 'Вооружённое общество — вежливое общество.' }),
+			type: MessageType.NPC, rare: 75 },
 		],
 	],
 	maxTime: 50,

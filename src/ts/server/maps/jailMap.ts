@@ -43,8 +43,8 @@ export function createJailMap(world: World): ServerMap {
 			point(14.89, 16.01),
 			point(19.5, 15.85),
 			point(15.19, 15.9),
-			point(15.08, 10.64),
-			point(25.44, 9.79),
+			point(14.88, 10.64),
+			point(15.09, 9.79),
 			point(15.8, 9.46),
 			point(15.18, 10.25),
 			point(14.97, 14.97),
@@ -145,17 +145,17 @@ export function createJailMap(world: World): ServerMap {
 		add(entities.powergenerator1(27.28125, 19.5));
 
 		add(entities.mrebox(27.2187500000000000000000000000000, 6.417));
-		add(entities.mrebox(23.6250000000000000000000000000000, 8.375));
+		add(entities.mrebox(23.625, 8.375));
 		add(entities.mreboxTall(23.5937500000000000000000000000000, 8.375));
 		add(entities.mreboxTall2(27.1562500000000000000000000000000, 7.000));
-		add(entities.ammobox1brownTall(18.1250000000000000000000000000000, 20.875));
-		add(entities.ammobox1greenTall(16.5000000000000000000000000000000, 20.833));
-		add(entities.ammobox1brown(16.5000000000000000000000000000000, 20.833));
-		add(entities.ammobox1556yellowTall(16.5000000000000000000000000000000, 20.833));
-		add(entities.ammobox1green(18.1250000000000000000000000000000, 20.875));
-		add(entities.ammobox1greenTall2(18.1250000000000000000000000000000, 20.875));
-		add(entities.ammobox1556yellow(18.1250000000000000000000000000000, 20.875));
-		add(entities.ammobox1556whiteTall2(18.1250000000000000000000000000000, 20.875));
+		add(entities.ammobox1brownTall(18.07, 20.875));
+		add(entities.ammobox1greenTall(16.5, 20.833));
+		add(entities.ammobox1brown(16.5, 20.833));
+		add(entities.ammobox1556yellowTall(16.5, 20.833));
+		add(entities.ammobox1green(18.07, 20.875));
+		add(entities.ammobox1greenTall2(18.07, 20.875));
+		add(entities.ammobox1556yellow(18.07, 20.875));
+		add(entities.ammobox1556whiteTall2(18.07, 20.875));
 		add(entities.ammobox1brown(12.8750000000000000000000000000000, 8.417));
 		add(entities.ammobox1greenTall(12.9375000000000000000000000000000, 8.417));
 		add(entities.ammobox1green(9.2187500000000000000000000000000, 12.750));

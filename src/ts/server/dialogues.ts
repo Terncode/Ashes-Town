@@ -34,8 +34,14 @@ export interface SpeechDialogOptions extends DialogueOptions {
 // Trader
 //TODO move to NPCCopperCaps
 const traderDialogue: Dialogue[] = [
-	{ message: DefinedLocalization.define({ default : 'Hey you! Come over here!', ru: 'Эй, ты! Иди сюда!' }), type: MessageType.NPC },
-	{ message: DefinedLocalization.define({ default : 'What ya lookin\' to buy?', ru: 'Чё хошь прикупить?' }), type: MessageType.NPC },
+	{ message: DefinedLocalization.define({
+		default : 'Hey you! Come over here!',
+		ru: 'Эй, ты! Иди сюда!' }),
+	type: MessageType.NPC },
+	{ message: DefinedLocalization.define({
+		default : 'What ya lookin\' to buy?',
+		ru: 'Чё хошь прикупить?' }),
+	type: MessageType.NPC },
 	//{ message: '🎃', type: MessageType.NPC },
 	//{ message: 'Scythes! Limited time offer!', type: MessageType.NPCRed },
 	//{ message: 'Heard Ping-Pong updated her toy stash, go take a look!', type: MessageType.NPCRed },
@@ -45,13 +51,25 @@ const traderDialogue: Dialogue[] = [
 	//{ message: 'Heard Ping-Pong has a holiday sale!', type: MessageType.NPCRed },
 ];
 const traderDialogueWinter: Dialogue[] = [
-	{ message: DefinedLocalization.define({ default : 'Hey you! Come over here!', ru: 'Эй, ты! Иди сюда!' }), type: MessageType.NPC },
-	{ message: DefinedLocalization.define({ default : 'What ya lookin\' to buy?', ru: 'Чё хошь прикупить?' }), type: MessageType.NPC },
+	{ message: DefinedLocalization.define({
+		default : 'Hey you! Come over here!',
+		ru: 'Эй, ты! Иди сюда!' }),
+	type: MessageType.NPC },
+	{ message: DefinedLocalization.define({
+		default : 'What ya lookin\' to buy?',
+		ru: 'Чё хошь прикупить?' }),
+	type: MessageType.NPC },
 	{ message: 'A nuclear winter, wonderland... 🎶', type: MessageType.NPC },
-	{ message: DefinedLocalization.define({ default : 'Brrrr...', ru: 'Брррр...' }), type: MessageType.NPCThinking },
+	{ message: DefinedLocalization.define({
+		default : 'Brrrr...',
+		ru: 'Брррр...' }),
+	type: MessageType.NPCThinking },
 ];
 const traderBoop: Dialogue[] = [
-	{ message: DefinedLocalization.define({ default : 'Excuse you?', ru: 'Чёйта ты творишь?' }), type: MessageType.NPC },
+	{ message: DefinedLocalization.define({
+		default : 'Excuse you?',
+		ru: 'Чёйта ты творишь?' }),
+	type: MessageType.NPC },
 ];
 
 export const traderDialogueFull: DialogueDesc = {
