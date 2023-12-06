@@ -128,7 +128,7 @@ export function createNPCCopperCaps(x: number, y: number, map: ServerMap, world:
 	updateTrades(world.holiday);
 
 	const mockNPC = npcTrader(x, y) as NPC;
-	mockNPC.options = { npc: true, npcInteract: true, npcInteractBounds: rect(-30, -10, 60, 50)};
+	mockNPC.options = { npc: true, npcInteract: true, npcInteractBounds: rect(-29, -40, 60, 80)};
 	setEntityName(mockNPC, NPC_NAME);
 	mockNPC.encryptedInfoSafe = encryptInfo(getInfo(world.season, world.holiday));
 
