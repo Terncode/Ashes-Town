@@ -514,8 +514,7 @@ export function createSaloonMap(world: World): ServerMap {
 
 	//add(entities.jukeboxOn(22.75, 3.75));
 
-	add(entities.saloonstand1(14.53125, 6.75));
-	add(entities.saloonstand2(20.75, 4.17));
+	addScreen(entities.saloonStandCombined(465, 162));
 	add(entities.salooncabinet1 (19.6875, 4.67));
 	add(entities.salooncabinetdrinks1(19.6875, 4.67));
 

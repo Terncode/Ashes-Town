@@ -1,7 +1,7 @@
 import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { World, goToMap } from '../world';
-import { createServerMap, deserializeMap, snapshotTiles, setTile, lockTile } from '../serverMap';
+import { createServerMap, deserializeMap, snapshotTiles, setTile } from '../serverMap';
 import { TileType, WallType, MessageType, ServerFlags, MapFlags, LeaveReason, EntityFlags,
 	EntityState, Point, TradeType, UpdateFlags, ExpressionExtra, Eye, Iris, Muzzle, PlayerTradeIntractableInterface, Rect } from '../../common/interfaces/interfaces';
 import { rect } from '../../common/rect';
@@ -12,7 +12,6 @@ import {
 } from './utils/mapUtils';
 import {
 	cargoVOpen,
-	house5,
 	placeInRow, tentLong, train, trainbridge,
 } from '../mapBuildings';
 import {
@@ -59,7 +58,6 @@ import { createPickableInteraction, devMeleeWeapons } from '../pickableIntractab
 import { lMechanicTraderMessage } from '../localization/langMaps';
 import { setFacingRight, setOverrideZ, setPonyState } from '../../common/entities/entityUtils';
 import { invWhiskey, invVodka, invMRE, invBanana, invApple, invPear, invMango, invMuffin, invLime, invCarrot, invLemon, invPizzaSpoiled, invMedicineCarex } from '../../common/inventory';
-import { createNPCNeutral } from '../npc/NPCNeutral';
 import { PathFinder } from '../npc/npcUtils/pathFinder';
 import { Season, Holiday, MapType } from '../../common/interfaces/commonInterfaces';
 
@@ -624,9 +622,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		saySystem(client, `Seeded random ${DEFINED_RANDOM_SEED} ? ${randomOne} === ${randomTwo} ${workingMessage}`);
 	}));
 
-	add(createSignWithText(63, 19, 'Jail', `Jail`, entities.sewerSign));
-	add(entities.trigger2x2(63, 19.84)).trigger = (_, client) => goToMap(world, client, 'jail');
-	add(entities.devTeleporter(63, 19));
 
 	add(createSignWithText(63, 25, 'Main map', `Main map`, entities.sewerSign));
 	add(entities.trigger2x2(63, 25.84)).trigger = (_, client) => goToMap(world, client, 'main', 'test');
@@ -675,49 +670,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	add(entities.tentbottom(28.8125, 7.917));
 
 
-	function addSnowpony(x: number, y: number, type: number) {
-		const snowpony = entities.snowponies[type - 1];
-		const entity = add(snowpony(x, y + 0.5));
-		lockTile(map, entity.x - 0.5, entity.y);
-		lockTile(map, entity.x + 0.5, entity.y);
-	}
-
-	function addSnowPile(entity: ServerEntity) {
-		add(entity);
-		lockTile(map, entity.x - 0.5, entity.y);
-		lockTile(map, entity.x + 0.5, entity.y);
-
-		if (
-			entity.type === entities.snowPileSmall.type ||
-			entity.type === entities.snowPileMedium.type ||
-			entity.type === entities.snowPileBig.type
-		) {
-			lockTile(map, entity.x - 0.5, entity.y - 1);
-			lockTile(map, entity.x + 0.5, entity.y - 1);
-		}
-
-		if (
-			entity.type === entities.snowPileMedium.type ||
-			entity.type === entities.snowPileBig.type
-		) {
-			lockTile(map, entity.x - 1, entity.y);
-			lockTile(map, entity.x - 0.5, entity.y + 1);
-			lockTile(map, entity.x + 0.5, entity.y + 1);
-		}
-
-		if (entity.type === entities.snowPileBig.type) {
-			lockTile(map, entity.x + 1, entity.y);
-			lockTile(map, entity.x - 1.5, entity.y);
-			lockTile(map, entity.x - 1, entity.y + 1);
-			lockTile(map, entity.x + 1, entity.y + 1);
-		}
-	}
-
-
 	if (isWinter) {
-		addSnowpony(37.75, 123.75, 2);
-
-		addSnowPile(entities.snowPileBig(67.06, 78.46));
 	}
 
 	function addXmasTree(x: number, y: number) {
@@ -1307,23 +1260,6 @@ export function createCopyMainMap(world: World): ServerMap {
 	add(entities.concretewallV(cw1, cwv1 - cwv2 * 2));
 	add(entities.concretewallV(cw1, cwv1 - cwv2 * 3));
 
-	house5(80, 15, add);
-	add(entities.graffitiRaidKlan(80, 15));
-
-	add(entities.deadChar1(90, 15));
-	add(entities.deadChar2(90, 18));
-	add(entities.deadChar3(90, 20));
-	add(entities.deadChar4(90, 22));
-	add(entities.deadChar5(90, 24));
-	add(entities.deadChar6(90, 26));
-	add(entities.deadChar7a(90, 28));
-	add(entities.deadChar7b(90.75, 28));
-	add(entities.deadChar8(90, 30));
-	add(entities.deadChar9(90, 32));
-	add(entities.deadChar10(90, 34));
-	add(entities.deadChar11(90, 36));
-	add(entities.deadChar12(90, 38));
-	add(entities.fenceBig1(92, 38));
 
 	add(entities.chemStation(6, 38));
 
@@ -1334,12 +1270,6 @@ export function createCopyMainMap(world: World): ServerMap {
 
 	add(entities.bedBunk2Right(48.5, 45));
 	add(entities.bedBunk2Right(45, 47.75));
-
-
-	add(entities.saloonSofaLeft(100, 20));
-	add(entities.saloonSofaRight(105, 20));
-	add(entities.shelterSofaLeft(110, 20));
-	add(entities.shelterSofaRight(115, 20));
 
 
 	add(entities.test4table(4, 72));
@@ -1505,10 +1435,6 @@ export function createCopyMainMap(world: World): ServerMap {
 	createDummyAI(50, 8, 'Tester', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', add, 5000);
 	createDummyAI(50, 12, 'Tester2', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', add);
 
-	add(entities.wagon(50, 50));
-	add(setFacingRight(entities.wagon(50, 53)));
-	add(entities.wagonCoverGreen(54, 50));
-	add(setFacingRight(entities.wagonCoverGreen(54, 53)));
 
 	const lamppost = (x: number, y: number, right: boolean) => {
 		add(entities.lamppostPole(x, y));
@@ -1525,47 +1451,8 @@ export function createCopyMainMap(world: World): ServerMap {
 
 
 	add(entities.guncabinet(70.00000, 30.000));
-	add(entities.tableL1(75.00000, 30.000));
-	add(entities.tableL2(75.00000, 35.000));
 
-
-	function treadmill (x: number, y: number, right: boolean, slow: boolean) {
-		if (right) {
-			add(entities.stableGymTreadmillBehind(x, y + 0.5));
-			add(entities.stableGymTreadmillTop(x, y + 1.5));
-			add(entities.stableGymTreadmillFloor(x, y));
-
-			if (slow) {
-				add(entities.stableGymTreadmillAnimated1(x + 0.78125, y + 0.375));
-			} else {
-				add(entities.stableGymTreadmillAnimated2(x + 0.78125, y + 0.375));
-			}
-		} else {
-			add(setFacingRight(entities.stableGymTreadmillBehind(x, y + 0.5)));
-			add(setFacingRight(entities.stableGymTreadmillTop(x, y + 1.5)));
-			add(setFacingRight(entities.stableGymTreadmillFloor(x, y)));
-
-			if (slow) {
-				add(setFacingRight(entities.stableGymTreadmillAnimated1(x - 0.78125, y + 0.375)));
-			} else {
-				add(setFacingRight(entities.stableGymTreadmillAnimated2(x - 0.78125, y + 0.375)));
-			}
-		}
-
-	}
 	if (DEVELOPMENT) {
-		add(entities.bathRuinedSide(83.00000, 30.000));
-		add(entities.bathOldSide(83.00000, 33.000));
-		add(entities.bathSide(83.00000, 27.000));
-		add(entities.bedDoubleUp(80.00000, 33.000));
-		add(entities.wagon(76.00000, 27.000));
-		add(entities.wagonCoverGreen(76.00000, 25.000));
-
-		treadmill(100, 30, false, false);
-		treadmill(100, 35, false, true);
-		treadmill(100, 40, true, false);
-		treadmill(100, 45, true, true);
-
 		add(entities.sewerPipeCorner(110, 30));
 		add(setFacingRight(entities.sewerPipeCorner(110, 35)));
 	}
@@ -1755,40 +1642,6 @@ export function createCopyMainMap(world: World): ServerMap {
 	addEntities(entities.tree5(55, 35, 0));
 	addEntities(entities.tree5(57, 35, 1));
 
-	const y123 = 3.5;
-	const npcs = [
-		createNPCNeutral([
-			point(115, 15 + y123*0),
-			point(125, 15 + y123*0),
-			point(130, 15 + y123*0),
-		], 'sihayhamo', world),
-		createNPCNeutral([
-			point(115, 15 + y123*1),
-			point(125, 15 + y123*1),
-			point(130, 15 + y123*1),
-		], 'brown', world),
-		createNPCNeutral([
-			point(115, 15 + y123*2),
-			point(125, 15 + y123*2),
-			point(130, 15 + y123*2),
-		], 'pink', world),
-		createNPCNeutral([
-			point(115, 15 + y123*3),
-			point(125, 15 + y123*3),
-			point(130, 15 + y123*3),
-		], 'zeb', world),
-		createNPCNeutral([
-			point(115, 15 + y123*4),
-			point(125, 15 + y123*4),
-			point(130, 15 + y123*4),
-		], 'green', world),
-		createNPCNeutral([
-			point(115, 15 + y123*5),
-		], 'batty', world),
-	];
-	npcs.forEach(npc => add(npc));
-
-
 	add(entities.collider45deg(190, 150));
 
 	add(createSignWithText(85, 120, 'Attacker', `-`, entities.signQuestion));
@@ -1824,7 +1677,6 @@ export function createCopyMainMap(world: World): ServerMap {
 	addEntities(entities.pine4(137.68750, 94.375, 0));
 
 	add(entities.crateXmasWeapons(138.5625, 82.5)).interact = devMeleeInteract(138.5625, 82.5).interact;
-	add(createSignWithText(131, 79, 'Melee status', `Decreased random DMG difference\nIncreased vertical range\nIncreased horizontal range\nDecreased Feral speed\nDisabled despawn`, entities.signQuest));
 
 	add(createSignWithText(134.5, 83.5, 'Ghoul', `-`, entities.signQuestion));
 	add(createSignWithText(142.5, 83.5, 'Ghoul Feral', `-`, entities.signQuestion));

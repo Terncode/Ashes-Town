@@ -66,8 +66,13 @@ export const salooncabinetdrinks2 = doodad(n('salooncabinetdrinks2'), sprites.dr
 	mixInteract(-24, -62, 49, 66, 3),
 	mixOrder(2));
 
-export const saloonstand1 = doodad(n('saloonstand1'), sprites.stands_saloon1, 90, 60, 0);
-export const saloonstand2 = doodad(n('saloonstand2'), sprites.stands_saloon2, 0, 32, 0);
+export const saloonStandCombined = doodad(n('saloonStandCombined'), sprites.stands_saloon1, 90, 60, 0, mixOrder(1),
+	mixChildrenDraw([
+		{ mixins: [ mixDraw(sprites.stands_saloon2, 0, 31)], offset: { x: 199, y: -62}}, 
+	]),
+);
+
+
 export const saloongun = doodad(n('saloongun'), sprites.saloon_gun, 26, 60, 0);
 export const saloonhorns = doodad(n('saloonhorns'), sprites.saloon_horns, 26, 60, 0);
 export const cabinetglass2 = doodad(n('cabinetglass2'), sprites.glass_cabinetglass2, 20, 53, 0, mixOrder(3));
