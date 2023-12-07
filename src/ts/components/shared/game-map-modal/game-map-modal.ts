@@ -19,8 +19,14 @@ import { rect } from '../../../common/rect';
 //import { FixLengthArray } from '../../../common/utilClasses';
 
 const DEV = DEVELOPMENT && false;
+interface MinimapStore {
+	x: number;
+	y: number;
+	s: number;
+}
 
 const cache = new Map<MapPoint, HTMLCanvasElement>();
+const cordsCache = new Map<string, MinimapStore>();
 
 @Component({
 	selector: 'game-map-modal',
@@ -67,13 +73,19 @@ export class gameMapModal implements OnInit, OnDestroy {
 		this.loadingCanvas = this.drawTemplate('Loading...');
 		this.failedCanvas = this.drawTemplate('Failed');
 		attachDebugMethod('gameMap', this);
-		this.game.__map.minimap.points;
+
 	}
 	ngOnInit() {
 		this.game.input.addWalkDisabler(this.disableWalker);
 		this.subscriptions.push(this.game.onFrame.subscribe(() => this.draw()));
 		this.offset.x = (((this.location.x * this.scale) * ((tileWidth / this.scale) / 4)) - ((window.innerWidth / this.scale) * 0.9) / 2);
 		this.offset.y = (((this.location.y * this.scale) * ((tileHeight / this.scale) / 4)) - ((window.innerHeight / this.scale) * 0.9) / 2);
+		const data = cordsCache.get(this.game.__map.minimap.name);
+		if (data) {
+			this.offset.x = data.x;
+			this.offset.y = data.y;
+			this.scale = data.s;
+		}
 		this.draw();
 		// not using timeout here causes some event ordering issues on mobile devices, and the modal stucks being open
 		// in case it still happens on some devices (unlikely), would make sense to increse the delay
@@ -329,6 +341,7 @@ export class gameMapModal implements OnInit, OnDestroy {
 			this.offset.y -= (event.touches[0].clientY - this.lastMouseDown.y) / this.scale;
 			this.lastMouseDown.x = event.touches[0].clientX;
 			this.lastMouseDown.y = event.touches[0].clientY;
+			this.saveCache();
 		}
 		this.redraw = true;
 	}
@@ -413,6 +426,7 @@ export class gameMapModal implements OnInit, OnDestroy {
 			this.lastMouseDown.y = mouseEvent.pageY;
 			this.offset.x -= (xx / this.scale);
 			this.offset.y -= (yy / this.scale);
+			this.saveCache();
 			this.redraw = true;
 		}
 		this.checkHovers(this.hover.x, this.hover.y);
@@ -489,6 +503,7 @@ export class gameMapModal implements OnInit, OnDestroy {
 			this.offset.y -= (y / this.scale) * c;
 		}
 		this.redraw = true;
+		this.saveCache();
 	}
 	zoomIn() {
 		const index = this.findClosesZoomIndex(this.scale);
@@ -503,6 +518,14 @@ export class gameMapModal implements OnInit, OnDestroy {
 		if (value) {
 			this.setZoom(value);
 		}
+	}
+	saveCache() {
+		cordsCache.set(this.game.__map.minimap.name, {
+			x: this.offset.x,
+			y: this.offset.y,
+			s: this.scale,
+
+		});
 	}
 }
 
