@@ -7,18 +7,36 @@ import { defaultWorldState, EntityFlags } from './interfaces/interfaces';
 import { mockPaletteManager } from './paletteManager';
 import { hasFlag } from './utils';
 import { placeableHouseEntities, colorableEntities, placeableFireEntities } from './entities/entitiesCategories';
-import { pony, vodka1, hammer } from './entities/definitions/index';
+import { pony, iconMapSaloon, hammer } from './entities/definitions/index';
 
 export * from './entities/register';
 export * from './entities/definitions/index';
 
 export enum MapPoint {
-	Saloon = 1,
+	Stable = 1,
+	Saloon = 2,
+	PartyHouse = 3,
+	PartyIsland = 4,
+	Spawn = 5,
+	Docks = 6,
+	GraveyardSaloon = 7,
+	GraveyardPark = 8,
+	Park = 9,
+	Jail = 10,
+	Nitro = 11,
+	Caps = 12,
+	Camp = 13,
+	Sewers = 14,
+	HouseInterior = 15, //one of the random wasteland enterable houses
+	MilitaryBase = 16,
+	Raiders = 17,
+	Ghouls = 18,
+	//TrainStation = X,
 	Special
 }
 
 export const MAP_ICONS = {
-	[MapPoint.Saloon]: vodka1.type,
+	[MapPoint.Saloon]: iconMapSaloon.type,
 	[MapPoint.Special]: hammer.type,
 };
 

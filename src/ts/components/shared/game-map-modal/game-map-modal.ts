@@ -49,8 +49,8 @@ export class gameMapModal implements OnInit, OnDestroy {
 	private loadingCanvas: HTMLCanvasElement;
 	private failedCanvas!: HTMLCanvasElement;
 	private offset = point(0, 0);
-	private readonly DRAW_SIZE = 32;
-	private readonly ICON_SIZE = 128;
+	private readonly DRAW_SIZE = 128;
+	private readonly ICON_SIZE = 64;
 	lastMouseDown?: Point;
 	hover = point(0, 0);
 	private lastDistance?: number;

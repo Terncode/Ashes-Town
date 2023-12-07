@@ -1306,7 +1306,7 @@ export function minimapDef(name: string, regionX: number, regionY: number) {
 			regionsY: regionY,
 			enforcePoint: x !== undefined && y !== undefined ? point(x, y) : undefined,
 			points: [
-				{ name: 'Saloon', type: entities.MapPoint.Saloon, x: 103, y: 80 }
+				{ name: 'Saloon', type: entities.MapPoint.Saloon, x: 104, y: 81 }
 			]
 		};
 	};

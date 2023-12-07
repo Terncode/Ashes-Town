@@ -16,6 +16,28 @@ export const devNPCSpawn = doodad(n('devNPCSpawn'), sprites.dev_npcSpawn, 0, 0, 
 export const devNPCBound = doodad(n('devNPCBound'), sprites.dev_npcBound, 0, 0, 0, mixLightSprite(sprites.light_dev_npcBound, 0xff0000ff, 0, 0), mixFlags(EntityFlags.Debug | EntityFlags.StaticY));
 export const DEVColiderfencePole = doodad(n('dev_barberPole'), sprites.parkfence_pole1, 2, 23, 0, mixOrder(1), mixColliderRect(-6, -4, 13, 9, true));
 
+
+//export const iconMapStable = doodad(n('iconMapStable'), sprites.icons$map_stable, 0, 0, 0);
+export const iconMapSaloon = doodad(n('iconMapSaloon'), sprites.icons$map_saloon, 0, 0, 0);
+/*
+export const iconMapPartyHouse = doodad(n('iconMap'), sprites.icons$map_, 0, 0, 0);
+export const iconMapPartyIsland = doodad(n('iconMap'), sprites.icons$map_, 0, 0, 0);
+export const iconMapSpawn = doodad(n('iconMap'), sprites.icons$map_, 0, 0, 0);
+export const iconMapDocks = doodad(n('iconMap'), sprites.icons$map_, 0, 0, 0);
+export const iconMapGraveyardSaloon = doodad(n('iconMap'), sprites.icons$map_, 0, 0, 0);
+export const iconMapGraveyardPark = doodad(n('iconMap'), sprites.icons$map_, 0, 0, 0);
+export const iconMapPark = doodad(n('iconMap'), sprites.icons$map_, 0, 0, 0);
+export const iconMapJail = doodad(n('iconMap'), sprites.icons$map_, 0, 0, 0);
+export const iconMapNitro = doodad(n('iconMap'), sprites.icons$map_, 0, 0, 0);
+export const iconMapCaps = doodad(n('iconMap'), sprites.icons$map_, 0, 0, 0);
+export const iconMapCamps = doodad(n('iconMap'), sprites.icons$map_, 0, 0, 0);
+export const iconMapSewers = doodad(n('iconMap'), sprites.icons$map_, 0, 0, 0);
+export const iconMapHouseInterior = doodad(n('iconMap'), sprites.icons$map_, 0, 0, 0);
+export const iconMapMilitaryBase = doodad(n('iconMap'), sprites.icons$map_, 0, 0, 0);
+export const iconMapRaiders = doodad(n('iconMap'), sprites.icons$map_, 0, 0, 0);
+export const iconMapGhouls = doodad(n('iconMap'), sprites.icons$map_, 0, 0, 0);
+*/
+
 //export const tiletransp1 = doodad(n('tiletransp1'), sprites.dev_tiletransp1, 0, 24 * 5, 0, mixFlags(EntityFlags.StaticY));
 //export const tiletransp2 = doodad(n('tiletransp2'), sprites.dev_tiletransp2, 0, 24 * 5, 0, mixFlags(EntityFlags.StaticY));
 //export const tiletransp3 = doodad(n('tiletransp3'), sprites.dev_tiletransp3, 0, 24 * 5, 0, mixFlags(EntityFlags.StaticY));
