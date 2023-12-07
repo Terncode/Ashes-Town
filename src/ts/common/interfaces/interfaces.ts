@@ -3,6 +3,7 @@ import { WHITE, SHADOW_COLOR } from '../colors';
 import { Animator } from '../animator';
 import { Language } from '../localization';
 import { Season, Holiday, Weather, MapType } from './commonInterfaces';
+import { MapPoint } from '../entities';
 
 export type Log = (...args: any[]) => void;
 export type Apply = (func: () => void) => void;
@@ -1439,11 +1440,20 @@ export interface MapInfo {
 	editableArea?: Rect;
 	minimap: MinimapDetails;
 }
+
+export interface MinimapPoint {
+	name?: string;
+	type: MapPoint;
+	x: number;
+	y: number;
+}
+
 export interface MinimapDetails {
 	name: string;
 	enforcePoint?: Point | undefined;
 	regionsX: number;
 	regionsY: number;
+	points?: MinimapPoint[]
 }
 
 export interface WorldMap extends IMap<Region | undefined> {

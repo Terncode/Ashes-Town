@@ -7,10 +7,21 @@ import { defaultWorldState, EntityFlags } from './interfaces/interfaces';
 import { mockPaletteManager } from './paletteManager';
 import { hasFlag } from './utils';
 import { placeableHouseEntities, colorableEntities, placeableFireEntities } from './entities/entitiesCategories';
-import { pony } from './entities/definitions/index';
+import { pony, vodka1, hammer } from './entities/definitions/index';
 
 export * from './entities/register';
 export * from './entities/definitions/index';
+
+export enum MapPoint {
+	Saloon = 1,
+	Special
+}
+
+export const MAP_ICONS = {
+	[MapPoint.Saloon]: vodka1.type,
+	[MapPoint.Special]: hammer.type,
+};
+
 
 if (DEVELOPMENT) {
 	if (definitions.pony.type !== PONY_TYPE) {
@@ -45,7 +56,7 @@ if (SERVER) {
 			if (entity) {
 				register.placeableHouseEntitiesMap.set(entity.type, entity.create);
 			} else {
-				DEVELOPMENT && console.error(`Missing enetity ${type}!`);
+				DEVELOPMENT && console.error(`Missing entity ${type}!`);
 			}
 		}
 	}
