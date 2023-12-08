@@ -20,6 +20,7 @@ import { TRANSPARENT, WHITE } from '../../../common/colors';
 import { drawText, measureText } from '../../../graphics/spriteFont';
 import { fontPal } from '../../../common/fonts';
 import { commonPalettes } from '../../../graphics/graphicsUtils';
+import { modalMobileFix } from '../../../client/clientUtils';
 //import { FixLengthArray } from '../../../common/utilClasses';
 
 const DEV = DEVELOPMENT && false;
@@ -107,11 +108,7 @@ export class gameMapModal implements OnInit, OnDestroy {
 			this.scale = data.s;
 		}
 		this.draw();
-		// not using timeout here causes some event ordering issues on mobile devices, and the modal stucks being open
-		// in case it still happens on some devices (unlikely), would make sense to increse the delay
-		setTimeout(() => {
-			this.notify.emit();
-		}, 250);
+		modalMobileFix(this);
 	}
 	drawTemplate(text: string) {
 		const canvas = createCanvas(REGION_WIDTH, REGION_HEIGHT);

@@ -3,6 +3,7 @@ import { CHANGELOG } from '../../../generated/changelog/changelog';
 import { getUrl } from '../../../client/rev';
 import { PonyTownGame } from '../../../client/game';
 import { definedLocalization } from '../../../client/gameUtils';
+import { modalMobileFix } from '../../../client/clientUtils';
 
 interface ChangeLog {
 	version: string;
@@ -50,9 +51,7 @@ export class ChangelogModal implements OnInit, OnDestroy {
 		} catch (_) { // Will throw error in production if image is missing
 			this.image.nativeElement.style.display = 'inline';
 		}
-		// not using timeout here causes some event ordering issues on mobile devices, and the modal stucks being open
-		// in case it still happens on some devices (unlikely), would make sense to increse the delay
-		setTimeout(() => this.notify.emit(), 250);
+		modalMobileFix(this);
 	}
 	ngOnDestroy() {
 		this.notify.emit();

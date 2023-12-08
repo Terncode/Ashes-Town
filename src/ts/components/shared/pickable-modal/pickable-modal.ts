@@ -7,6 +7,7 @@ import * as lang from '../../../client/localization/langTradeModal';
 import { definedLocalization } from '../../../client/gameUtils';
 import { attachDebugMethod } from '../../../common/utils';
 import { getLocalizedEntityName } from '../../../common/entities/entityNamers';
+import { modalMobileFix } from '../../../client/clientUtils';
 
 @Component({
 	selector: 'pickable-modal',
@@ -28,10 +29,7 @@ export class PickableModal implements OnInit, OnDestroy {
 		this.itemPickableData = (this.modalService.config as ModalOptions<ItemPickableData>).initialState as ItemPickableData;
 		this.subscriptions.push(this.game.onLeft.subscribe(() => this.close.emit()));
 
-
-		// not using timeout here causes some event ordering issues on mobile devices, and the modal stucks being open
-		// in case it still happens on some devices (unlikely), would make sense to increse the delay
-		setTimeout(() => this.notify.emit(), 250);
+		modalMobileFix(this);
 		this.game.input.addWalkDisabler(this.disableWalker);
 	}
 	ngOnDestroy() {

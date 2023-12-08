@@ -1,6 +1,7 @@
 
 import { Component, EventEmitter, OnDestroy, OnInit, Output } from '@angular/core';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
+import { modalMobileFix } from '../../../client/clientUtils';
 import { PonyTownGame } from '../../../client/game';
 import { definedLocalization } from '../../../client/gameUtils';
 import { Lang, languages, lTermsOfService, lTermsOfServiceUrl } from '../../../client/localization/langApp';
@@ -33,9 +34,7 @@ export class TOSModal implements OnInit, OnDestroy {
 			this.language = this.languages.find(l => l.short === this.game.settings.account.language) || this.languages[0];
 		}
 		this.updateIFrameUrl();
-		// not using timeout here causes some event ordering issues on mobile devices, and the modal stucks being open
-		// in case it still happens on some devices (unlikely), would make sense to increse the delay
-		setTimeout(() => this.notify.emit(), 250);
+		modalMobileFix(this);
 	}
 	langChange() {
 		this.game.settings.account.language = this.language.short;

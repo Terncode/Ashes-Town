@@ -9,6 +9,7 @@ import { definedLocalization } from '../../../client/gameUtils';
 import { entityButtonAction, getItemButton, toyButtonAction } from '../../../client/buttonActions';
 import { encodeTradeHash } from '../../../common/encoders/userInteractable';
 import { toys } from '../../../common/toys';
+import { modalMobileFix } from '../../../client/clientUtils';
 
 @Component({
 	selector: 'trade-modal',
@@ -50,9 +51,7 @@ export class TradeModal implements OnInit, OnDestroy {
 		}));
 		this.selectFirstAvailableTrade();
 
-		// not using timeout here causes some event ordering issues on mobile devices, and the modal stucks being open
-		// in case it still happens on some devices (unlikely), would make sense to increse the delay
-		setTimeout(() => this.notify.emit(), 250);
+		modalMobileFix(this);
 	}
 	canTrade(trade: DetailedTrade) {
 		return this.canBuyTrade(trade) || this.canSellTrade(trade);

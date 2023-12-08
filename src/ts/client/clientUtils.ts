@@ -12,6 +12,7 @@ import { toScreenX, toScreenY } from '../common/positionUtils';
 import { hasFlag, point, isNullUndefined } from '../common/utils';
 import { SettingsService } from '../components/services/settingsService';
 import { lPastSupporterRewards, lSupporterRewards } from './localization/langSupporter';
+import { EventEmitter } from '@angular/core';
 
 export function toSocialSiteInfo({ id, name, url, provider }: SocialSite): SocialSiteInfo {
 	const oauth = oauthProviders.find(p => p.id === provider);
@@ -409,4 +410,10 @@ export function supporterRewards(account: AccountData | undefined) {
 export function canPickup(storage: SettingsService) {
 	const ac = storage.account;
 	return !ac.disableInvItemPickups && !ac.disableInvItemRendering;
+}
+
+export function modalMobileFix(any: { notify: EventEmitter<any> }) {
+	// not using timeout here causes some event ordering issues on mobile devices, and the modal stucks being open
+	// in case it still happens on some devices (unlikely), would make sense to increase the delay
+	setTimeout(() => any.notify.emit(), 250);
 }

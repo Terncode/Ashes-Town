@@ -6,6 +6,7 @@ import { IntractableInterfaceType, WarpData, WarpPoint } from '../../../common/i
 import { definedLocalization } from '../../../client/gameUtils';
 import * as lang from '../../../client/localization/langTradeModal';
 import { UserInput } from '../../../client/input/input';
+import { modalMobileFix } from '../../../client/clientUtils';
 @Component({
 	selector: 'warp-modal',
 	styleUrls: ['warp-modal.scss'],
@@ -33,9 +34,7 @@ export class WarpModal implements OnInit, OnDestroy {
 		}));
 		this.game.input.onPressed(UserInput.DOWN, this.next);
 		this.game.input.onPressed(UserInput.UP, this.previous);
-		// not using timeout here causes some event ordering issues on mobile devices, and the modal stucks being open
-		// in case it still happens on some devices (unlikely), would make sense to increse the delay
-		setTimeout(() => this.notify.emit(), 250);
+		modalMobileFix(this);
 		setTimeout(() => this.activate = true, 500);
 	}
 
