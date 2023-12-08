@@ -1,6 +1,6 @@
 import { ServerEntity, ServerMap, IClient, CreateEntityDescription, Controller } from '../../serverInterfaces';
 import { World } from '../../world';
-import { Rect, SignEntityOptions, MessageType, CreateEntityMethod, PonyOptions, Point, ServerFlags, Entity, MapFlags, MinimapDetails } from '../../../common/interfaces/interfaces';
+import { Rect, SignEntityOptions, MessageType, CreateEntityMethod, PonyOptions, Point, ServerFlags, Entity, MapFlags, MinimapDetails, MapPoint } from '../../../common/interfaces/interfaces';
 import { roundPosition } from '../../../common/positionUtils';
 import { /*getEntityType, */ AnimatedSkeletonAnimation, getEntityTypeName, landmineAnimation, stableDoorAlarmAnimation, stableDoorAnimation } from '../../../common/entities';
 import { addEntityToRegion, getRegionTiles, removeEntityFromRegion } from '../../serverRegion';
@@ -1306,7 +1306,7 @@ export function minimapDef(name: string, regionX: number, regionY: number) {
 			regionsY: regionY,
 			enforcePoint: x !== undefined && y !== undefined ? point(x, y) : undefined,
 			points: [
-				{ name: 'Saloon', type: entities.MapPoint.Saloon, x: 104, y: 81 }
+				{ name: 'Saloon', type: MapPoint.Saloon, x: 104, y: 81 }
 			]
 		};
 	};

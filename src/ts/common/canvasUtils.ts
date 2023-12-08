@@ -92,3 +92,13 @@ export function disableImageSmoothing(context: CanvasRenderingContext2D) {
 		(context as any).msImageSmoothingEnabled = false;
 	}
 }
+
+export function drawScaled(canvas: HTMLCanvasElement, scale: number, disabledSmoothing = true) {
+	const copy = createCanvas(canvas.width * scale, canvas.height * scale);
+	const ctx = copy.getContext('2d')!;
+	if (disabledSmoothing) {
+		disableImageSmoothing(ctx);
+	}
+	ctx.drawImage(canvas, 0, 0, canvas.width * scale, canvas.height * scale);
+	return copy;
+}

@@ -3,7 +3,6 @@ import { WHITE, SHADOW_COLOR } from '../colors';
 import { Animator } from '../animator';
 import { Language } from '../localization';
 import { Season, Holiday, Weather, MapType } from './commonInterfaces';
-import { MapPoint } from '../entities';
 
 export type Log = (...args: any[]) => void;
 export type Apply = (func: () => void) => void;
@@ -2857,4 +2856,27 @@ export interface WorldMapFileData {
 	fileName: string;
 	accountName: string;
 	mapName: string;
+}
+
+export enum MapPoint {
+	Stable,
+	Saloon,
+	PartyHouse,
+	PartyIsland,
+	Spawn,
+	Docks,
+	GraveyardSaloon,
+	GraveyardPark,
+	Park,
+	Jail,
+	Nitro,
+	Caps,
+	Camp,
+	Sewers,
+	HouseInterior, //one of the random wasteland enterable houses
+	MilitaryBase,
+	Raiders,
+	Ghouls,
+	//TrainStation = X,
+	Special
 }

@@ -7,61 +7,10 @@ import { defaultWorldState, EntityFlags } from './interfaces/interfaces';
 import { mockPaletteManager } from './paletteManager';
 import { hasFlag } from './utils';
 import { placeableHouseEntities, colorableEntities, placeableFireEntities } from './entities/entitiesCategories';
-import { pony, iconMapSaloon, hammer, iconMapPartyIsland, iconMapPartyHouse,
-	 iconMapCamps, iconMapCaps, iconMapDocks, iconMapGhouls, iconMapGraveyardPark,
-	 iconMapGraveyardSaloon, iconMapHouseInterior, iconMapJail, iconMapMilitaryBase,
-	  iconMapNitro, iconMapPark, iconMapRaiders, iconMapSewers, iconMapSpawn } from './entities/definitions/index';
+import { pony } from './entities/definitions/index';
 
 export * from './entities/register';
 export * from './entities/definitions/index';
-
-export enum MapPoint {
-	Stable,
-	Saloon,
-	PartyHouse,
-	PartyIsland,
-	Spawn,
-	Docks,
-	GraveyardSaloon,
-	GraveyardPark,
-	Park,
-	Jail,
-	Nitro,
-	Caps,
-	Camp,
-	Sewers,
-	HouseInterior, //one of the random wasteland enterable houses
-	MilitaryBase,
-	Raiders,
-	Ghouls,
-	//TrainStation = X,
-	Special
-}
-
-export const MAP_ICONS = {
-	[MapPoint.Stable]: iconMapSaloon.type,
-	[MapPoint.Saloon]: iconMapSaloon.type,
-	[MapPoint.PartyHouse]: iconMapPartyHouse.type,
-	[MapPoint.PartyIsland]: iconMapPartyIsland.type,
-	[MapPoint.Spawn]: iconMapSpawn.type,
-	[MapPoint.Docks]: iconMapDocks.type,
-	[MapPoint.GraveyardSaloon]: iconMapGraveyardSaloon.type,
-	[MapPoint.GraveyardPark]: iconMapGraveyardPark.type,
-	[MapPoint.Park]: iconMapPark.type,
-	[MapPoint.Jail]: iconMapJail.type,
-	[MapPoint.Nitro]: iconMapNitro.type,
-	[MapPoint.Caps]: iconMapCaps.type,
-	[MapPoint.Camp]: iconMapCamps.type,
-	[MapPoint.Sewers]: iconMapSewers.type,
-	[MapPoint.HouseInterior]: iconMapHouseInterior.type,
-	[MapPoint.MilitaryBase]: iconMapMilitaryBase.type,
-	[MapPoint.Raiders]: iconMapRaiders.type,
-	[MapPoint.Ghouls]: iconMapGhouls.type,
-	[MapPoint.Saloon]: iconMapSaloon.type,
-	[MapPoint.Special]: hammer.type,
-
-};
-
 
 if (DEVELOPMENT) {
 	if (definitions.pony.type !== PONY_TYPE) {

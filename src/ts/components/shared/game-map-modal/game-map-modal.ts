@@ -7,15 +7,19 @@ import { definedLocalization } from '../../../client/gameUtils';
 import { MINIMAP_SCALE, REGION_HEIGHT, REGION_WIDTH, SECOND, tileHeight, tileWidth } from '../../../common/constants';
 import { toWorldX, toWorldY, worldToMiniMapX, worldToMiniMapY } from '../../../common/positionUtils';
 import { createCanvas } from 'canvas';
-import { attachDebugMethod, clamp,  distance,  empty,  point } from '../../../common/utils';
-import { defaultWorldState, MinimapPoint, Point } from '../../../common/interfaces/interfaces';
+import { attachDebugMethod, clamp,  distance, point } from '../../../common/utils';
+import { MapPoint, MinimapPoint, Point } from '../../../common/interfaces/interfaces';
 import { faMagnifyingGlassMinus, faMagnifyingGlassPlus, faTimes } from '../../../generated/fa-icons';
-import { disableImageSmoothing } from '../../../common/canvasUtils';
-import { createAnEntity, MapPoint, MAP_ICONS } from '../../../common/entities';
+import { disableImageSmoothing, drawScaled } from '../../../common/canvasUtils';
 import { mockPaletteManager } from '../../../common/paletteManager';
-import { drawEntity } from '../../../client/draw';
 import { Rect } from '../../../tools/types';
 import { rect } from '../../../common/rect';
+import * as sprites from '../../../generated/sprites';
+import { ContextSpriteBatch } from '../../../graphics/contextSpriteBatch';
+import { TRANSPARENT, WHITE } from '../../../common/colors';
+import { drawText, measureText } from '../../../graphics/spriteFont';
+import { fontPal } from '../../../common/fonts';
+import { commonPalettes } from '../../../graphics/graphicsUtils';
 //import { FixLengthArray } from '../../../common/utilClasses';
 
 const DEV = DEVELOPMENT && false;
@@ -26,7 +30,12 @@ interface MinimapStore {
 }
 
 const cache = new Map<MapPoint, HTMLCanvasElement>();
+const textCache = new Map<string, HTMLCanvasElement>();
 const cordsCache = new Map<string, MinimapStore>();
+
+const MAP_ICONS = new Map<MapPoint, [sprites.ColorExtra, number]>([
+	[MapPoint.Saloon, [sprites.icons$map_saloon, 0/* palette index */] ]
+]);
 
 @Component({
 	selector: 'game-map-modal',
@@ -49,7 +58,6 @@ export class gameMapModal implements OnInit, OnDestroy {
 	private loadingCanvas: HTMLCanvasElement;
 	private failedCanvas!: HTMLCanvasElement;
 	private offset = point(0, 0);
-	private readonly DRAW_SIZE = 128;
 	private readonly ICON_SIZE = 64;
 	lastMouseDown?: Point;
 	hover = point(0, 0);
@@ -58,6 +66,18 @@ export class gameMapModal implements OnInit, OnDestroy {
 	private lastTouchScale?: number;
 	private points: Point[] = [];
 	private redraw = true;
+	private readonly theme = {
+		colorHex: {
+			main: '#29ad26',
+			background: '#0f240e',
+			black: '#000000',
+			white: '#ffffff',
+		},
+		color: {
+			main: 0x29ad26ff,
+		}
+	};
+
 	private pointsCache: {
 		ref: MinimapPoint[] | undefined;
 		rects: Rect[];
@@ -96,9 +116,9 @@ export class gameMapModal implements OnInit, OnDestroy {
 	drawTemplate(text: string) {
 		const canvas = createCanvas(REGION_WIDTH, REGION_HEIGHT);
 		const ctx = canvas.getContext('2d')!;
-		ctx.fillStyle = '#0f240e';
+		ctx.fillStyle = this.theme.colorHex.background;
 		ctx.fillRect(0, 0, canvas.width, canvas.height);
-		ctx.fillStyle = ctx.strokeStyle = '#29ad26';
+		ctx.fillStyle = ctx.strokeStyle = this.theme.colorHex.main;
 		ctx.strokeRect(0, 0, canvas.width, canvas.height);
 		ctx.fillText(text, 32, 32);
 		return canvas;
@@ -219,10 +239,20 @@ export class gameMapModal implements OnInit, OnDestroy {
 		if (canvas) {
 			return canvas;
 		}
+		const icon = MAP_ICONS.get(type) || [];
+		const sprite = icon[0] ? icon[0] : sprites.missing_texture;
+		const spriteRenderable = sprite.color!;
 
-		const entity = createAnEntity(MAP_ICONS[type], 0, 0, 0, empty, mockPaletteManager, defaultWorldState);
-		canvas = drawEntity(entity, this.DRAW_SIZE, this.DRAW_SIZE);
-		document.body.appendChild(canvas);
+		canvas = createCanvas(spriteRenderable?.w || 16, spriteRenderable?.h || 16);
+
+		const batch = new ContextSpriteBatch(canvas);
+		batch.start(sprites.paletteSpriteSheet, TRANSPARENT);
+
+		const palettes = sprite!.palettes!;
+		const selectedPalette = palettes[icon[1] ?? 0];
+		const palette = mockPaletteManager.addArray(selectedPalette || palettes![0]);
+		batch.drawSprite(spriteRenderable, WHITE, palette, 0, 0);
+		batch.end();
 		cache.set(type, canvas);
 		return canvas;
 	}
@@ -252,12 +282,12 @@ export class gameMapModal implements OnInit, OnDestroy {
 	}
 
 	private drawPoint(ctx: CanvasRenderingContext2D, x: number, y: number) {
-		ctx.fillStyle = '#29ad26';
+		ctx.fillStyle = this.theme.colorHex.main;
 		ctx.fillRect(x - 5, y - 5, 10, 10);
-		ctx.fillStyle = '#000000';
+		ctx.fillStyle = this.theme.colorHex.black;
 
 		ctx.fillRect(x - 2, y - 2, 4, 4);
-		ctx.fillStyle = '#FFFFFF';
+		ctx.fillStyle = this.theme.colorHex.white;
 		ctx.strokeRect(x - 6, y - 6, 12, 12);
 	}
 
@@ -269,20 +299,42 @@ export class gameMapModal implements OnInit, OnDestroy {
 		// ctx.fillRect(x - offset - 1, y - offset - 1, size + 1, size + 1);
 		// ctx.fillStyle = '#000000ff';
 		// ctx.fillRect(x - offset, y - offset, size, size);
-		if (active && !true && name) {
-			ctx.font = '30px monospace';
-			const l = name.length * 30;
-			ctx.fillStyle = '#29ad26';
-			const s = l * 0.6;
-			ctx.fillRect(x - offset - 2, y - offset - 2, s + 4, 30 + 4);
-			ctx.fillStyle = '#000000';
-			ctx.fillRect(x - offset, y - offset, s, 30);
-			ctx.fillStyle = '#29ad26';
-			ctx.fillText(name, x - offset, y - offset + 28);
-		}
-
 		ctx.drawImage(buffer, x - offset, y - offset, size, size);
+		if (active && name) {
+			const textCanvas = this.getText(name);
+			ctx.fillStyle = this.theme.colorHex.main;
+			const xx = (x + size / 2) - (textCanvas.width / 2);
+			const textOffset = 25;
 
+
+			ctx.fillRect(xx - 4, y - offset - 4 - textOffset, textCanvas.width + 8, textCanvas.height + 8);
+			ctx.fillStyle = this.theme.colorHex.background;
+			ctx.fillRect(xx - 2, y - offset - 2 - textOffset, textCanvas.width + 4, textCanvas.height + 4);
+
+			ctx.drawImage(textCanvas, xx, y - offset - textOffset);
+		}
+	}
+
+	getText(text: string) {
+		let canvas = textCache.get(text);
+		if (canvas) {
+			return canvas;
+		}
+		const font = fontPal;
+		const { h, w } = measureText(text, font);
+		const textCanvas = createCanvas(w, h);
+		const batch = new ContextSpriteBatch(textCanvas);
+		batch.start(sprites.paletteSpriteSheet, TRANSPARENT);
+		drawText(batch, text, font, this.theme.color.main, 0, 0, {
+			palette: commonPalettes.mainFont.white
+		});
+		batch.end();
+
+		canvas = drawScaled(textCanvas, 2);
+		textCache.set(text, canvas);
+		document.body.appendChild(textCanvas);
+		document.body.appendChild(canvas);
+		return canvas;
 	}
 
 	touchDown(event: TouchEvent) {
@@ -372,9 +424,9 @@ export class gameMapModal implements OnInit, OnDestroy {
 
 				ctx.font = '30px Arial';
 				ctx.fillText(`${x} ${y}`, 10, 25);
-				ctx.strokeStyle = '#000000';
+				ctx.strokeStyle = this.theme.colorHex.black;
 				ctx.strokeText(`${x} ${y}`, 10, 25);
-				ctx.fillStyle = ctx.strokeStyle = '#FFFFFF';
+				ctx.fillStyle = ctx.strokeStyle = this.theme.colorHex.white;
 				ctx.strokeRect(image.width, 0, image.width, image.height);
 				ctx.strokeRect(0, image.height, image.width, image.height);
 				this.imageMap.set(key, image);
