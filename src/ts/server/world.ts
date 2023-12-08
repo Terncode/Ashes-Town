@@ -41,7 +41,7 @@ import { getEntityTypeName } from '../common/entities';
 import { toFriendOnline, toFriendOffline } from './services/friends';
 // import { Pool, createPool } from './pool';
 import { isStaticCollision, fixCollision, updatePosition } from '../common/collision';
-import { generateRegionCollider, generateRegionWalkableMap, getRegionGlobal } from '../common/region';
+import { generateRegionCollider, generateRegionWalkableMap, getEntityCorrectedRegion, getRegionGlobal } from '../common/region';
 import { getTile, updateTileIndices } from '../common/tileUtils';
 import { removeEntityFromRegion, replaceEntityInRegion } from './serverRegion';
 import { createIslandMap } from './maps/islandMap';
@@ -280,7 +280,8 @@ export class World {
 		entity.timestamp = this.now / 1000;
 		this.entityById.set(entity.id, entity);
 		roundPosition(entity);
-		const region = getRegionGlobal(map, entity.x, entity.y);
+		const [x, y] = getEntityCorrectedRegion(entity);
+		const region = getRegionGlobal(map, x, y);
 		addToRegion(entity, region, map);
 		addLightToLightController(map, entity);
 		return entity;

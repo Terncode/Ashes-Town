@@ -13,7 +13,7 @@ import { logger } from './logger';
 import { EntityFlags, RoleState } from '../common/interfaces/interfaces';
 import { REGION_SIZE } from '../common/constants';
 import { isHiddenBy } from './playerUtils';
-import { getRegion } from '../common/region';
+import { getEntityCorrectedRegion, getRegion } from '../common/region';
 
 let updatesBuffer = new ArrayBuffer(4096);
 let updatesBufferOffset = 0;
@@ -147,7 +147,10 @@ export function unsubscribeFromAllRegions(client: IClient, silent: boolean) {
 	client.regions = [];
 }
 
-export function getExpectedRegion({ x, y, flags, region }: ServerEntity, map: ServerMap) {
+export function getExpectedRegion(entity: ServerEntity, map: ServerMap) {
+	const [x, y] = getEntityCorrectedRegion(entity);
+	const region = entity.region;
+	const flags = entity.flags;
 	if (region !== undefined && (flags & EntityFlags.Movable) !== 0 && pointInRect(x, y, region.boundsWithBorder)) {
 		return region;
 	} else {

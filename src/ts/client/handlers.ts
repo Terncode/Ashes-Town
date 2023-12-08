@@ -7,7 +7,7 @@ import {
 } from '../common/interfaces/interfaces';
 import { bitmask, setFlag, findById, distance, hasFlag, distanceXY, invalidEnum, removeItem, assignAndClean, pushUniq, att, clamp } from '../common/utils';
 import { isChatVisible } from '../common/camera';
-import { createRegion, getRegionGlobal, getRegionUnsafe, invalidateRegionsCollider, worldToRegionX, worldToRegionY } from '../common/region';
+import { createRegion, getEntityCorrectedRegion, getRegionGlobal, getRegionUnsafe, invalidateRegionsCollider, worldToRegionX, worldToRegionY } from '../common/region';
 import { createAnEntity, item, poof, poof2 } from '../common/entities';
 import { getPonyState, setPonyState, isPonyFlying, addChatBubble, isHidden, isPony, addOrRemoveFromEntityList } from '../common/entities/entityUtils';
 import {
@@ -53,7 +53,7 @@ function log(message: string) {
 	}
 }
 
-function handleAddEntity(game: PonyTownGame, region: Region, update: DecodedUpdate, initial: boolean) {
+function handleAddEntity(game: PonyTownGame, update: DecodedUpdate, initial: boolean, region?: Region) {
 	const {
 		id, type = 0, x = 0, y = 0, z = 0, vx = 0, vy = 0, state = 0, playerState = 0, options = {},
 		name, filterName, info, crc = 0, action, health // , expression,
@@ -86,6 +86,16 @@ function handleAddEntity(game: PonyTownGame, region: Region, update: DecodedUpda
 	entity.vx = vx;
 	entity.vy = vy;
 	entity.playerState = playerState || EntityPlayerState.None;
+
+	if (!region) {
+		const [xx, yy] = getEntityCorrectedRegion(entity);
+		region = getRegionGlobal(game.__map, xx, yy);
+	}
+	if (!region) {
+		log(`handleUpdates (add): missing region at ${x} ${y}`);
+		return;
+	}
+
 	addEntityToMapRegion(game.__map, region, entity);
 
 	if (isPony(entity)) {
@@ -114,7 +124,6 @@ function handleAddEntity(game: PonyTownGame, region: Region, update: DecodedUpda
 				entity.interactBounds = rect(x, y, w, h);
 			}
 		}
-
 	}
 	if (options.npc) {
 		entity.npc = options.npc;
@@ -648,14 +657,7 @@ export function handleUpdates(game: PonyTownGame, updates: Uint8Array) {
 				break;
 			case UpdateType.AddEntity: {
 				const update = readOneUpdate(reader)!;
-				const { x = 0, y = 0 } = update;
-				const region = getRegionGlobal(game.__map, x, y);
-
-				if (region) {
-					handleAddEntity(game, region, update, false);
-				} else {
-					log(`handleUpdates (add): missing region at ${x} ${y}`);
-				}
+				handleAddEntity(game, update, false);
 				break;
 			}
 			case UpdateType.UpdateEntity: {
@@ -1069,7 +1071,7 @@ export function subscribeRegion(game: PonyTownGame, data: Uint8Array) {
 	setRegion(game.__map, x, y, region);
 
 	for (const update of updates) {
-		handleAddEntity(game, region, update, initial);
+		handleAddEntity(game, update, initial, region);
 	}
 	game.weatherHandler.addNewRegion(region);
 }

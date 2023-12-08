@@ -1,7 +1,7 @@
 import { TileType, Region, IMap, EntityFlags, PathColliderNode, Entity, EntityState } from './interfaces/interfaces';
 import { clamp, hasFlag } from './utils';
 import { tileWidth, tileHeight, REGION_SIZE, REGION_WIDTH, REGION_HEIGHT, PATH_FINDER_NODES, PATH_FINDER_NODES_STEP, } from './constants';
-import { rectToWorld, toScreenX, toScreenY } from './positionUtils';
+import { rectToWorld, toScreenX, toScreenY, toWorldX, toWorldY } from './positionUtils';
 import { ponyColliders, ponyCollidersBounds } from './entities/mixins';
 import { decompressTiles } from './compress';
 import { getAnyBounds } from './bounds';
@@ -168,6 +168,26 @@ export function getPathFinderNodeIndex(ix: number, iy: number) {
 	const yy = ((iy % REGION_SIZE) * PATH_FINDER_NODES) | 0;
 	return xx + yy * (REGION_SIZE * PATH_FINDER_NODES);
 }
+
+export function getEntityCorrectedRegion(entity: Entity) {
+	let x = entity.x;
+	let y = entity.y;
+	const drawX = toWorldX(entity.drawableX || 0);
+	const drawY = toWorldY(entity.drawableY || 0);
+	if (hasFlag(entity.state, EntityState.FacingRight)) {
+		x += drawX;
+	} else {
+		x -= drawX;
+	}
+
+	if (hasFlag(entity.state, EntityState.OverrideZ)) {
+		y += toWorldY(entity.z);
+	}
+	y -= drawY;
+
+	return [x, y];
+}
+
 export function getRegionGlobal<T>(map: IMap<T>, x: number, y: number): T {
 	const rx = worldToRegionX(x, map);
 	const ry = worldToRegionY(y, map);
