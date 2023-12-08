@@ -1,9 +1,9 @@
 import { NgZone } from '@angular/core';
 import {
 	MapInfo, WorldState, Action, NotificationFlags, Pony, LeaveReason,
-	SayData, MapState, Apply, InfoFlags, PonyData, FriendStatusData, WorldMap, PartyMember, PartyFlags
+	SayData, MapState, Apply, InfoFlags, PonyData, FriendStatusData, WorldMap, PartyMember, PartyFlags, EntityState
 } from '../common/interfaces/interfaces';
-import { hasFlag, findById, getTimer, bitmask, toFixed } from '../common/utils';
+import { hasFlag, findById, getTimer, bitmask, toFixed, writeClipboard } from '../common/utils';
 import { createPony, updateHealthBar } from './pony';
 import { setTileAtRegion, findEntityById, createWorldMap, removeRegions, } from './worldMap';
 import { GameService } from '../components/services/gameService';
@@ -422,14 +422,30 @@ export class ClientActions extends ClientActionsTemplate {
 		this.game.releaseKeys();
 	}
 	// @Method({ binary: [Bin.Obj] })
-	entityList(value: { name: string; x: number; y: number; }[], screen: boolean) {
+	entityList(value: { name: string; x: number; y: number; z: number, state: EntityState }[], screen: boolean) {
 		if (DEVELOPMENT || BETA) {
 			let list = '';
-			if (screen) {
-				list = value.map(({ name, x, y }) => `addScreen(entities.${name}(${x}, ${y}));`).join('\n');
-			} else {
-				const entitiesText = true; // set this to false if you want old output
-				list = value.map(({ name, x, y }) => `${entitiesText ? 'add(entities.' : ''}${name}(${toFixed(x, 3)}, ${toFixed(y, 3)})${entitiesText ? ');' : ''}`).join('\n');
+			const entitiesText = true; // set this to false if you want old output
+			const processEntity = (name: string, x: number, y: number, z: number, state: EntityState) => {
+				let enclose = (text: string) => text;
+				if (hasFlag(state, EntityState.OverrideZ) && hasFlag(state, EntityState.FacingRight)) {
+					enclose = (text: string) => `setFacingRight(setOverrideZ(${text}, ${z}))`;
+				} else if (hasFlag(state, EntityState.OverrideZ)) {
+					enclose = (text: string) => `setOverrideZ(${text}, ${z})`;
+				} else if (hasFlag(state, EntityState.FacingRight)) {
+					enclose = (text: string) => `setFacingRight(${text})`;
+				}
+
+				if (screen) {
+					return `addScreen(${enclose(`entities.${name}(${x}, ${y})`)});`;
+				}
+				return `add(${enclose(`${entitiesText ? 'entities.' : ''}${name}(${toFixed(x, 3)}, ${toFixed(y, 3)}${entitiesText ? ')' : ''}`)});`;
+			};
+
+
+			list = value.map(({ name, x, y, z, state }) => processEntity(name, x,y,z,state)).join('\n');
+			if (writeClipboard(list)) {
+				this.game.showSystemMessage(`Copied to clipboard\n${list}`);
 			}
 			console.log(`ENTITIES:\n${list}`);
 		}

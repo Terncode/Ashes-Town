@@ -1055,7 +1055,7 @@ export class ServerActions implements IServerActions, SocketServer {
 					const screen = action.screen;
 					const existingEntities = added
 						.filter(({ entities }) => entities.some(e => !!this.world.getEntityById(e.id)))
-						.map(({ name, entities: [{ x, y }] }) => ({ name, x: screen ? toScreenX(x) : x, y: screen ? toScreenY(y) : y }));
+						.map(({ name, entities: [{ x, y, z, state }] }) => ({ name, x: screen ? toScreenX(x) : x, y: screen ? toScreenY(y) : y, z, state }));
 					this.client.entityList(existingEntities, screen);
 					break;
 				case 'remove':
