@@ -27,7 +27,7 @@ $itemHighlight: rgba(255, 255, 255, 0.25);
     height: 50px;
     border-radius: 100%;
     user-select: none;
-    z-index: 9999999;
+    z-index: 1000;
     touch-action: none;
     pointer-events: none;
     transition: border-width 0.25s, background-color 0.25s, color 0.25s;
@@ -46,14 +46,14 @@ $itemHighlight: rgba(255, 255, 255, 0.25);
 }
 
 .inv-top {
-    z-index: 99999;
+    z-index: 1000;
 }
 
 .waiting {
     width: 36px;
     height: 10px;
     position: fixed;
-    z-index: 9999999;
+    z-index: 1000;
 
     animation-duration: 1s;
     animation-name: unhide;
