@@ -48,10 +48,6 @@ action-button {
 	display: none;
 }
 
-action-button[cdkdrag].cdk-drag.cdk-drag-preview{ // Fix Angular Material's "drag-drop" module doesn't drag the element on top of edit actions panel
-	z-index: calc(10000)!important; //I used "calc" because it was changing to z-index:1 in the compilation, this fix it
-} 
-
 #DDexpressionList action-button, #DDdevList action-button:first-child {
 	position: absolute;
 	left: 14px;
