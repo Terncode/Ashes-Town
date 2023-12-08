@@ -17,26 +17,27 @@ export const devNPCBound = doodad(n('devNPCBound'), sprites.dev_npcBound, 0, 0, 
 export const DEVColiderfencePole = doodad(n('dev_barberPole'), sprites.parkfence_pole1, 2, 23, 0, mixOrder(1), mixColliderRect(-6, -4, 13, 9, true));
 
 
-//export const iconMapStable = doodad(n('iconMapStable'), sprites.icons$map_stable, 0, 0, 0);
+export const iconMapStable = doodad(n('iconMapStable'), sprites.icons_redo, 0, 0, 0);
 export const iconMapSaloon = doodad(n('iconMapSaloon'), sprites.icons$map_saloon, 0, 0, 0);
-/*
-export const iconMapPartyHouse = doodad(n('iconMap'), sprites.icons$map_, 0, 0, 0);
-export const iconMapPartyIsland = doodad(n('iconMap'), sprites.icons$map_, 0, 0, 0);
-export const iconMapSpawn = doodad(n('iconMap'), sprites.icons$map_, 0, 0, 0);
-export const iconMapDocks = doodad(n('iconMap'), sprites.icons$map_, 0, 0, 0);
-export const iconMapGraveyardSaloon = doodad(n('iconMap'), sprites.icons$map_, 0, 0, 0);
-export const iconMapGraveyardPark = doodad(n('iconMap'), sprites.icons$map_, 0, 0, 0);
-export const iconMapPark = doodad(n('iconMap'), sprites.icons$map_, 0, 0, 0);
-export const iconMapJail = doodad(n('iconMap'), sprites.icons$map_, 0, 0, 0);
-export const iconMapNitro = doodad(n('iconMap'), sprites.icons$map_, 0, 0, 0);
-export const iconMapCaps = doodad(n('iconMap'), sprites.icons$map_, 0, 0, 0);
-export const iconMapCamps = doodad(n('iconMap'), sprites.icons$map_, 0, 0, 0);
-export const iconMapSewers = doodad(n('iconMap'), sprites.icons$map_, 0, 0, 0);
-export const iconMapHouseInterior = doodad(n('iconMap'), sprites.icons$map_, 0, 0, 0);
-export const iconMapMilitaryBase = doodad(n('iconMap'), sprites.icons$map_, 0, 0, 0);
-export const iconMapRaiders = doodad(n('iconMap'), sprites.icons$map_, 0, 0, 0);
-export const iconMapGhouls = doodad(n('iconMap'), sprites.icons$map_, 0, 0, 0);
-*/
+
+
+export const iconMapPartyHouse = doodad(n('iconMap-1'), sprites.icons_house, 0, 0, 0);
+export const iconMapPartyIsland = doodad(n('iconMap-2'), sprites.icons_house, 0, 0, 0);
+export const iconMapSpawn = doodad(n('iconMap-3'), sprites.icons_house, 0, 0, 0);
+export const iconMapDocks = doodad(n('iconMap-4'), sprites.icons_house, 0, 0, 0);
+export const iconMapGraveyardSaloon = doodad(n('iconMap-5'), sprites.icons_house, 0, 0, 0);
+export const iconMapGraveyardPark = doodad(n('iconMap-6'), sprites.icons_house, 0, 0, 0);
+export const iconMapPark = doodad(n('iconMap-7'), sprites.icons_house, 0, 0, 0);
+export const iconMapJail = doodad(n('iconMap-8'), sprites.icons_house, 0, 0, 0);
+export const iconMapNitro = doodad(n('iconMap-9'), sprites.icons_house, 0, 0, 0);
+export const iconMapCaps = doodad(n('iconMap-10'), sprites.icons_house, 0, 0, 0);
+export const iconMapCamps = doodad(n('iconMap-12'), sprites.icons_house, 0, 0, 0);
+export const iconMapSewers = doodad(n('iconMap-13'), sprites.icons_house, 0, 0, 0);
+export const iconMapHouseInterior = doodad(n('iconMap-14'), sprites.icons_house, 0, 0, 0);
+export const iconMapMilitaryBase = doodad(n('iconMap-15'), sprites.icons_house, 0, 0, 0);
+export const iconMapRaiders = doodad(n('iconMap-16'), sprites.icons_house, 0, 0, 0);
+export const iconMapGhouls = doodad(n('iconMap-17'), sprites.icons_house, 0, 0, 0);
+
 
 //export const tiletransp1 = doodad(n('tiletransp1'), sprites.dev_tiletransp1, 0, 24 * 5, 0, mixFlags(EntityFlags.StaticY));
 //export const tiletransp2 = doodad(n('tiletransp2'), sprites.dev_tiletransp2, 0, 24 * 5, 0, mixFlags(EntityFlags.StaticY));
