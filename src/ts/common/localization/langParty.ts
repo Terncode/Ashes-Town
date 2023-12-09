@@ -22,7 +22,7 @@ export const lCannotInviteToPvpWhileInvites = DefinedLocalization.define({
 
 export const lAllPartyMembersMustHaveAtLeastSupporter = DefinedLocalization.define({
 	default: 'All party member must have at least supporter level 2 or more',
-	//ru: '',
+	ru: 'Все участники пати должны быть саппортером уровня 2 или выше',
 });
 
 export const lPVPActivationIn = DefinedLocalization.define({
@@ -96,12 +96,12 @@ export const lShowParty = DefinedLocalization.define({
 });
 
 export const lTurnPVPOn = DefinedLocalization.define({
-	default: 'PvP on',
+	default: 'Enable PvP',
 	ru: 'Начать PvP',
 });
 
 export const lTurnPVPOff = DefinedLocalization.define({
-	default: 'PvP off',
+	default: 'Disable PvP',
 	ru: 'Завершить PvP',
 });
 
