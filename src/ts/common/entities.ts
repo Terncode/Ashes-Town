@@ -11,7 +11,7 @@ import { pony } from './entities/definitions/index';
 
 export * from './entities/register';
 export * from './entities/definitions/index';
-
+console.log('test');
 if (DEVELOPMENT) {
 	if (definitions.pony.type !== PONY_TYPE) {
 		throw new Error(`Invalid pony type ${pony.type} !== ${PONY_TYPE}`);
