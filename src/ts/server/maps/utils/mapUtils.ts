@@ -1306,7 +1306,54 @@ export function minimapDef(name: string, regionX: number, regionY: number) {
 			regionsY: regionY,
 			enforcePoint: x !== undefined && y !== undefined ? point(x, y) : undefined,
 			points: [
-				{ name: 'Saloon', type: MapPoint.Saloon, x: 104, y: 81 }
+				{ name: 'Saloon', type: MapPoint.Saloon, x: 104, y: 81 },
+				{ name: 'PartyHouse', type: MapPoint.PartyHouse, x: 237, y: 25 },
+				{ name: 'Jail', type: MapPoint.Jail, x: 306.2, y: 35 },
+				{ name: 'Nitro', type: MapPoint.Nitro, x: 106, y: 24 },
+				{ name: 'Caps', type: MapPoint.Caps, x: 171.9, y: 16 },
+				{ name: 'PartyIsland', type: MapPoint.PartyIsland, x: 81, y: 97 },
+				{ name: 'Bridge', type: MapPoint.Bridge, x: 36, y: 271 },
+				{ name: 'Park', type: MapPoint.Park, x: 243, y: 121 },
+				{ name: 'Spawn', type: MapPoint.Spawn, x: 159, y: 51 },
+				{ name: 'Docks', type: MapPoint.Docks, x: 54, y: 185 },
+				{ name: 'MilitaryBase', type: MapPoint.MilitaryBase, x: 13.8, y: 15 },
+				{ name: 'GraveyardSaloon', type: MapPoint.GraveyardSaloon, x: 138, y: 137 },
+				{ name: 'Raiders', type: MapPoint.Raiders, x: 130, y: 202 },
+				{ name: 'Ghouls', type: MapPoint.Ghouls, x: 12, y: 132 },
+				{ name: 'Farm', type: MapPoint.Farm, x: 336, y: 76 },
+				{ name: 'ElectroStation', type: MapPoint.ElectroStation, x: 184, y: 202 },
+				{ name: 'GraveyardPark', type: MapPoint.GraveyardPark, x: 260, y: 174 },
+				{ name: 'HouseInterior', type: MapPoint.HouseInterior, x: 90.9, y: 108 }, //under saloon camp
+				{ name: 'HouseInterior', type: MapPoint.HouseInterior, x: 345, y: 172 }, //farms house
+
+				{ name: 'Sewers', type: MapPoint.Sewers, x: 138, y: 81.2 }, //near saloon
+				{ name: 'Sewers', type: MapPoint.Sewers, x: 184.2, y: 37.5 }, //near Caps
+				{ name: 'Sewers', type: MapPoint.Sewers, x: 301.4, y: 119.5 }, //highway
+				{ name: 'Sewers', type: MapPoint.Sewers, x: 278, y: 220.5 }, //cross-section
+				{ name: 'Sewers', type: MapPoint.Sewers, x: 136.8, y: 225.7}, //near raider
+				{ name: 'Sewers', type: MapPoint.Sewers, x: 71.5, y: 153.5 }, //near docks
+
+				{ name: 'Camp', type: MapPoint.Camp, x: 103, y: 128 }, //under saloon
+				{ name: 'Camp', type: MapPoint.Camp, x: 14, y: 238 }, //bottomleft
+				{ name: 'Camp', type: MapPoint.Camp, x: 136, y: 280 }, //sole raider
+				{ name: 'Camp', type: MapPoint.Camp, x: 170, y: 3 }, //mountain town
+				{ name: 'Camp', type: MapPoint.Camp, x: 191.5, y: 77.5 }, //between park and spawn
+				{ name: 'Camp', type: MapPoint.Camp, x: 340.5, y: 254.8 }, //bottom right raider camp
+				{ name: 'Camp', type: MapPoint.Camp, x: 306.5, y: 281 }, //near bottom right raider camp
+				{ name: 'Camp', type: MapPoint.Camp, x: 307, y: 195.5 }, //near cross-section
+
+				{ name: 'Stable', type: MapPoint.Stable, x: 14.6, y: 57.7 },
+
+
+				{ name: 'Stable', type: MapPoint.Stable, x: 200, y: 70 },
+				{ name: 'Camp', type: MapPoint.Camp, x: 210, y: 70 },
+				{ name: 'Sewers', type: MapPoint.Sewers, x: 220, y: 70 },
+				{ name: 'HouseInterior', type: MapPoint.HouseInterior, x: 230, y: 70 },
+				{ name: 'ElectroStation', type: MapPoint.ElectroStation, x: 240, y: 70 },
+				{ name: 'Farm', type: MapPoint.Farm, x: 250, y: 70 },
+				{ name: 'Docks', type: MapPoint.Docks, x: 260, y: 70 },
+
+				//{ name: 'TrainStation', type: MapPoint.TrainStation, x: 260, y: 220 }, //under saloon
 			]
 		};
 	};

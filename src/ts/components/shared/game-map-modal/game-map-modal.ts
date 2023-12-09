@@ -35,7 +35,27 @@ const textCache = new Map<string, HTMLCanvasElement>();
 const cordsCache = new Map<string, MinimapStore>();
 
 const MAP_ICONS = new Map<MapPoint, [sprites.ColorExtra, number]>([
-	[MapPoint.Saloon, [sprites.icons$map_saloon, 0/* palette index */] ]
+	[MapPoint.Saloon, [sprites.icons$map_saloon, 0/* palette index */] ],
+	[MapPoint.PartyHouse, [sprites.icons$map_partyHouse, 0] ],
+	[MapPoint.Jail, [sprites.icons$map_jail, 0] ],
+	[MapPoint.Nitro, [sprites.icons$map_npcNitro, 0] ],
+	[MapPoint.Caps, [sprites.icons$map_npcCaps, 0] ],
+	[MapPoint.PartyIsland, [sprites.icons$map_partyIsland, 0] ],
+	[MapPoint.Bridge, [sprites.icons$map_bridge, 0] ],
+	[MapPoint.Park, [sprites.icons$map_park, 0] ],
+	[MapPoint.Spawn, [sprites.icons$map_spawn, 0] ],
+	[MapPoint.Docks, [sprites.icons$map_docks, 0] ],
+	[MapPoint.MilitaryBase, [sprites.icons$map_militarybase, 0] ],
+	[MapPoint.GraveyardSaloon, [sprites.icons$map_graveyard, 0] ],
+	[MapPoint.Raiders, [sprites.icons$map_raiders, 0] ],
+	[MapPoint.Ghouls, [sprites.icons$map_ghouls, 0] ],
+	[MapPoint.Farm, [sprites.icons$map_farm, 0] ],
+	[MapPoint.ElectroStation, [sprites.icons$map_electrostation, 0] ],
+	[MapPoint.GraveyardPark, [sprites.icons$map_graveyard, 0] ],
+	[MapPoint.HouseInterior, [sprites.icons$map_randomHouse, 0] ],
+	[MapPoint.Sewers, [sprites.icons$map_sewers, 0] ],
+	[MapPoint.Camp, [sprites.icons$map_camp, 0] ],
+	[MapPoint.Stable, [sprites.icons$map_stable, 0] ],
 ]);
 
 @Component({
@@ -150,8 +170,8 @@ export class gameMapModal implements OnInit, OnDestroy {
 		return this.game.__map.minimap.enforcePoint || this.game.__player || point(0, 0);
 	}
 	draw = () => {
-		if (!this.redraw)
-			return;
+    	if (!this.redraw && !DEVELOPMENT)
+       	  return;
 		this.redraw = false;
 		const rect = this.r.getBoundingClientRect();
 		const canvas = this.canvas;

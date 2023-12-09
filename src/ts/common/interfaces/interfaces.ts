@@ -2877,6 +2877,9 @@ export enum MapPoint {
 	MilitaryBase,
 	Raiders,
 	Ghouls,
+	Bridge,
+	Farm,
+	ElectroStation,
 	//TrainStation = X,
 	Special
 }
