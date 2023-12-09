@@ -849,11 +849,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addScreen(setOverrideZ(entities.snow7Tall(508, 1451), 69));
 		addScreen(setOverrideZ(entities.snowBorderTall1(3567, 627), 2));
 		addScreen(setOverrideZ(entities.snowBorderTall2(3156, 553), -12));
-
-		//addSnowPile(entities.pinexmas(101.625, 91.625));
-		// !misc season WINTER
-		add(entities.drownedChar1Winter(231.813, 106.917));
-		// !winter snow
 		addSnowPile(entities.snowPileMedium(2717, 1736));
 		addSnowPile(entities.snowPileBig(11158, 475));
 		addSnowPile(entities.snowPileSmall(10690, 901));
@@ -1005,6 +1000,23 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addScreen(entities.snowPileTiny(11062, 141));
 		addScreen(entities.snowPileTiny(8197, 2220));
 		addScreen(entities.snowPileTiny(8078, 1392));
+		addScreen(setOverrideZ(entities.snow1Tall(4885, 1416), 39));
+		addScreen(setOverrideZ(entities.snow3Tall(5196, 1416), 62));
+		addScreen(setOverrideZ(entities.snow7Tall(5138, 1153), -4));
+		addScreen(setOverrideZ(entities.snow7Tall(4842, 1418), 89));
+		addScreen(setOverrideZ(entities.snow6Tall(5082, 1416), 9));
+		addScreen(setOverrideZ(entities.snow4Tall(5115, 1418), 75));
+		addScreen(setOverrideZ(entities.snow5Tall(5055, 1322), -9));
+		addScreen(setOverrideZ(entities.snow4Tall(5507, 1392), 32));
+		addScreen(setOverrideZ(entities.snow2Tall(5426, 1393), 90));
+		addScreen(setOverrideZ(entities.snow6Tall(5601, 1378), 33));
+		addScreen(setOverrideZ(entities.snowBorderTall1(5390, 1392), 7));
+		addScreen(setOverrideZ(entities.snowBorderTall2(5965, 1431), 8));
+		addScreen(setOverrideZ(entities.snow5Tall(6016, 1399), 14));
+		addScreen(setOverrideZ(entities.snow4Tall(5848, 1431), 73));
+		//addSnowPile(entities.pinexmas(101.625, 91.625));
+		// !misc season WINTER
+		add(entities.drownedChar1Winter(231.813, 106.917));
 	} else if (isSpring) {
 		// !snowpatches
 		//add(entities.snowpatch10a(newX + 140, newY + 88));
