@@ -1138,8 +1138,8 @@ export class ServerActions implements IServerActions, SocketServer {
 			this.client.dead = undefined;
 			this.client.reporter.systemLog(`Respawned`);
 			if (this.map.respawns.length) {
-				const closest = [...this.map.respawns].sort((a,b) => distance(this.client.pony, a) > distance(this.client.pony, b) ? 1 : -1);
 				if (this.client.party && this.client.party.pvp === PartyPVPState.Active) {
+					const closest = [...this.map.respawns].sort((a,b) => distance(this.client.pony, a) > distance(this.client.pony, b) ? 1 : -1);
 					for (const member of this.client.party.members) {
 						if (!member.client.offline && !member.client.dead) {
 							const invalids = closest.filter(e => distance(member.client.pony, e) < RESPAWN_DANGER);
@@ -1148,11 +1148,13 @@ export class ServerActions implements IServerActions, SocketServer {
 							}
 						}
 					}
+					if (!closest[0]) {
+						closest[0] = sample(this.map.respawns)!;
+					}
+					Object.assign(this.client.pony, randomPoint(closest[0]));
+				} else {
+					Object.assign(this.client.pony, this.map.spawnArea);
 				}
-				if (!closest[0]) {
-					closest[0] = sample(this.map.respawns)!;
-				}
-				Object.assign(this.client.pony, randomPoint(closest[0]));
 				this.world.addEntity(this.client.pony, this.client.map, true);
 				this.client.lastX = this.client.pony.x;
 				this.client.lastY = this.client.pony.y;
