@@ -46,7 +46,7 @@ const MAP_ICONS = new Map<MapPoint, [sprites.ColorExtra, number]>([
 	[MapPoint.Spawn, [sprites.icons$map_spawn, 0] ],
 	[MapPoint.Docks, [sprites.icons$map_docks, 0] ],
 	[MapPoint.MilitaryBase, [sprites.icons$map_militarybase, 0] ],
-	[MapPoint.GraveyardSaloon, [sprites.icons$map_graveyard, 0] ],
+	[MapPoint.GraveyardSaloon, [sprites.icons$map_graveyard2, 0] ],
 	[MapPoint.Raiders, [sprites.icons$map_raiders, 0] ],
 	[MapPoint.Ghouls, [sprites.icons$map_ghouls, 0] ],
 	[MapPoint.Farm, [sprites.icons$map_farm, 0] ],
