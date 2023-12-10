@@ -1499,7 +1499,7 @@ export function createMainMap(world: World): ServerMap {
 	map.spawns.set('raid', rect(130, 184, 1, 1));
 	map.spawns.set('trade', rect(170, 16, 2, 2));
 	map.spawns.set('shop', rect(170, 16, 2, 2));
-	map.spawns.set('base', rect(40, 18, 2, 2));
+	map.spawns.set('base', rect(41, 18, 2, 2));
 	map.spawns.set('exe', rect(64, 58, 2, 2));
 	map.spawns.set('boat', rect(81, 89, 1, 1));
 	map.spawns.set('river', rect(114, 123, 1, 1));
@@ -4494,7 +4494,7 @@ export function createMainMap(world: World): ServerMap {
 	// !graveyard settlers
 	addStoneWall(136, 132, 5, true, true, true);
 	addStoneWall(130, 136, 1, true, true, false);
-	addStoneWall(134, 136, 2, true, true, false);
+	addStoneWall(134, 136, 2, true, false, false);
 	addStoneWall(140, 136, 3, true, false, true);
 	addStoneWall(130, 140, 4, true, true, false);
 	addStoneWall(140, 140, 3, true, false, true);
@@ -5036,7 +5036,7 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.tree7(52.719, 19.333, 0));
 		add(entities.tree7(38.688, 31.208, 0));
 		add(entities.tree3(45.563, 27.375));
-		add(entities.tree3(28.406, 23.917));
+		add(entities.tree3(28.406, 23.75));
 		add(entities.tree3(13.625, 1.375));
 		add(entities.tree3(7.313, 4.167));
 		add(entities.tree2(38.344, 5.333));
