@@ -16,12 +16,12 @@ export const lYouNeedToBePartyLeader = DefinedLocalization.define({
 });
 
 export const lCannotInviteToPvpWhileInvites = DefinedLocalization.define({
-	default: 'Cannot active PvP while there are outgoing party invites',
+	default: 'Cannot activate PvP while there are outgoing party invites',
 	ru: 'Невозможно включить PvP пока не все приняли приглашение в пати',
 });
 
 export const lAllPartyMembersMustHaveAtLeastSupporter = DefinedLocalization.define({
-	default: 'All party member must have at least supporter level 2 or more',
+	default: 'All party member must be at least supporter level 2 or higher',
 	ru: 'Все участники пати должны быть саппортером уровня 2 или выше',
 });
 
