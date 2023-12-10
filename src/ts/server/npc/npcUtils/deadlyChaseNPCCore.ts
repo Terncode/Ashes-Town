@@ -445,7 +445,7 @@ export class DeadlyChaseNPCCore implements AI {
 				const distY = Math.abs(mvPoint.y - this.entity.y);
 
 				if ('region' in mvPoint){
-					const mn = Math.min(this.attackRangeY);
+					const mn = Math.min(this.attackRangeY) * 2;
 					if (distX < mn || distY < mn) {
 						const right = isFacingRight(this.entity);
 						if (right && this.entity.x > this.target.pony.x) {
@@ -457,7 +457,7 @@ export class DeadlyChaseNPCCore implements AI {
 						this.attack(now, false);
 					}
 				} else {
-					if (distX < this.attackRangeX && distY < this.attackRangeY) {
+					if (distX < this.attackRangeX * 2 && distY < this.attackRangeY * 2) {
 						const right = isFacingRight(this.entity);
 						if (right && this.entity.x > this.target.pony.x) {
 							updateEntityState(this.entity, setFlag(this.entity.state, EntityState.FacingRight, false));
