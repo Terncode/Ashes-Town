@@ -81,25 +81,11 @@ export const sewersBorderHorizontal1 = doodad(n('sewersBorderHorizontal1'), spri
 export const sewersBorderHorizontal2 = doodad(n('sewersBorderHorizontal2'), sprites.sewersother_borderhorizontal2, 0, 0, 0, mixFlags(EntityFlags.StaticY));
 
 //sewers pipes
-export const sewerPipeTL = doodad(n('sewerPipeTL'), sprites.sewerspipe_topleft, 0, -6, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater),
+export const sewerPipeCorner = doodad(n('sewerPipeCorner'), sprites.sewerspipe_corner, 23, -6, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater),
 	mixColliders(
-		collider(43, 0, 10, 66, false),
-		collider(0, 0, 10, 27, false),
-		collider(0, 43, 53, 24, false),
-	), mixOrder(2));
-export const sewerPipeTR = doodad(n('sewerPipeTR'), sprites.sewerspipe_topright, -8, -6, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater),
-	mixColliders(
-		collider(0, 0, 10, 66, false),
-		collider(43, 0, 10, 27, false),
-		collider(0, 43, 53, 24, false),
-	), mixOrder(2));
-
-///for flip
-export const sewerPipeCorner = doodad(n('sewerPipeCorner'), sprites.sewerspipe_corner, -8, -6, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater),
-	mixColliders(
-		collider(0, 0, 10, 66, false),
-		collider(43, 0, 10, 27, false),
-		collider(0, 43, 53, 24, false),
+		collider(0 - 31, 0, 10, 66, false),
+		collider(43 - 31, 0, 10, 27, false),
+		collider(0 - 31, 43, 53, 24, false),
 	), mixOrder(2));
 
 export const sewerPipeH = doodad(n('sewerPipeH'), sprites.sewerspipe_horizontal, -1, -30, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater),
@@ -108,7 +94,6 @@ export const sewerPipeH = doodad(n('sewerPipeH'), sprites.sewerspipe_horizontal,
 		collider(10, 43, 20, 24, false),
 	), mixOrder(2));
 
-export const sewerPipeTLCol = doodad(n('sewerPipeTLCol'), sprites.sewerspipe_topright, 0, -5, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater));
 
 export const sewerPipeVS = doodad(n('sewerPipeVS'), sprites.sewerspipe_verticalStart, -8, -6, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater),
 	mixColliders(

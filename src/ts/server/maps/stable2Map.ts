@@ -600,17 +600,17 @@ export function createStable2Map(world: World): ServerMap {
 	createKuler(63.5, 68.70833333333333, add);
 
 
-	createDrinkingFountain(34.531, 91.958, 'left', add); //medical
-	createDrinkingFountain(63.53125, 64.33333333333333, 'left', add); //security
+	createDrinkingFountain(34.688, 91.917, 'left', add); //medical
+	createDrinkingFountain(63.688, 64.33333333333333, 'left', add); //security
 	createDrinkingFountain(24.5625, 36.33333333333333, 'right', add);
 	createDrinkingFountain(40.3125, 30.33333333333333, 'right', add);
-	createDrinkingFountain(57.53125, 30.33333333333333, 'left', add);
-	createDrinkingFountain(73.28125, 46.33333333333333, 'left', add);
+	createDrinkingFountain(57.688, 30.292, 'left', add);
+	createDrinkingFountain(73.438, 46.33333333333333, 'left', add);
 	createDrinkingFountain(28.3125, 55.33333333333333, 'right', add);
 	createDrinkingFountain(74.5625, 64.25, 'right', add);
 	createDrinkingFountain(63.34375, 91.91666666666666, 'right', add);
 	createDrinkingFountain(32.53125, 22.375, 'right', add);
-	createDrinkingFountain(65.3125, 22.375, 'left', add);
+	createDrinkingFountain(65.469, 22.375, 'left', add);
 
 	//vending
 	createVendingMachine(73, 61, '', world, map, [

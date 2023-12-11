@@ -138,7 +138,7 @@ export function createStableMap(world: World): ServerMap {
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 
 	createDrinkingFountain(11.3125, 30.5, 'right', add);
-	createDrinkingFountain(45.53125, 30.5, 'left', add);
+	createDrinkingFountain(45.688, 30.5, 'left', add);
 	//stable door open
 	add(entities.stableWallDoorNoCol(27, 35));
 	add(entities.stableWallDoorArc(28.5, 35));

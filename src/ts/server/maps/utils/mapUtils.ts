@@ -22,7 +22,7 @@ import * as inv from '../../../common/inventory';
 import { DefinedLocalization } from '../../../common/localization';
 import { TradeDescription } from '../../tradeItems';
 import { lDeathDoor, lDeathLandMine } from '../../localization/langMisc';
-import { isFacingRight, isInTheAir } from '../../../common/entities/entityUtils';
+import { isFacingRight, isInTheAir, setFacingRight } from '../../../common/entities/entityUtils';
 import { isEntityColliding } from '../../../common/collision';
 import { createNpcHealthHandler } from '../../npc/npcUtils/npcUtils';
 import { isEntityInBounds } from '../../../common/bounds';
@@ -1201,8 +1201,8 @@ export function createLandmine(x: number, y: number, map: ServerMap, add: (entit
 }
 
 export function createDrinkingFountain(x: number, y: number, type: 'right' | 'left', add: (entity: ServerEntity) => ServerEntity) {
-	let fountainType = type === 'left' ? entities.stableFurnitureDrinkFountainLeft(x, y) : entities.stableFurnitureDrinkFountainRight(x, y);
-	let water = type === 'left' ? entities.stableFurnitureDrinkFountainWaterLeft(x, y) : entities.stableFurnitureDrinkFountainWaterRight(x, y);
+	let fountainType = type === 'left' ? setFacingRight(entities.stableFurnitureDrinkFountain(x, y)) : entities.stableFurnitureDrinkFountain(x, y);
+	let water = type === 'left' ? setFacingRight(entities.stableFurnitureDrinkFountainWater(x, y)) : entities.stableFurnitureDrinkFountainWater(x, y);
 
 	add(water);
 	const fountain = add(fountainType);

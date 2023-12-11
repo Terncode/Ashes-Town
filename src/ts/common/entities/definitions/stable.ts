@@ -327,8 +327,7 @@ export const stableFurnitureCabinetWood2 = doodad(n('stableFurnitureCabinetWood2
 export const stableFurnitureCabinetMetalLeft = doodad(n('stableFurnitureCabinetMetalLeft'), sprites.stableFurniture_cabinetLeft1, 12, 99, 0, mixColliderRect(-21, -40, 44, 46));
 export const stableFurnitureCabinetMetalRight = doodad(n('stableFurnitureCabinetMetalRight'), sprites.stableFurniture_cabinetRight1, 12, 99, 0, mixColliderRect(-23, -40, 44, 46));
 
-export const stableFurnitureDrinkFountainLeft = doodad(n('stableFurnitureDrinkFountainLeft'), sprites.stableFurniture_drinkingfountainLeft, 6, 26, 0, stableDrinkFountainCollider, stableDrinkFountainInteract);
-export const stableFurnitureDrinkFountainRight = doodad(n('stableFurnitureDrinkFountainRight'), sprites.stableFurniture_drinkingfountainRight, 7, 26, 0, stableDrinkFountainCollider, stableDrinkFountainInteract);
+export const stableFurnitureDrinkFountain = doodad(n('stableFurnitureDrinkFountain'), sprites.stableFurniture_drinkingfountain, 7, 26, 0, stableDrinkFountainCollider, stableDrinkFountainInteract);
 
 export const enum StableFurnitureDrinkFountainAnimation {
         nowater = 0,
@@ -336,13 +335,8 @@ export const enum StableFurnitureDrinkFountainAnimation {
     }
 const water = [0, 1, 2, 3, 2, 3, 2, 3, 2, 3, 2, 3, 4, 5, 6];
 const nowater = [6];
-export const stableFurnitureDrinkFountainWaterRight = registerMix(n('stableFurnitureDrinkFountainWaterRight'),
-	mixAnimation(sprites.stableFurniture_drinkingfountainWaterRight, 12, 0, 22, {
-		repeat: false,
-		animations: [ nowater, water ]
-	}), mixOrder(1));
-export const stableFurnitureDrinkFountainWaterLeft = registerMix(n('stableFurnitureDrinkFountainWaterLeft'),
-	mixAnimation(sprites.stableFurniture_drinkingfountainWaterLeft, 12, -2, 22, {
+export const stableFurnitureDrinkFountainWater = registerMix(n('stableFurnitureDrinkFountainWater'),
+	mixAnimation(sprites.stableFurniture_drinkingfountainWater, 12, 0, 22, {
 		repeat: false,
 		animations: [ nowater, water ]
 	}), mixOrder(1));
@@ -456,16 +450,6 @@ export const stableWallGardenGraffitiRight2 = doodad(n('stableWallGardenGraffiti
 export const stableWallGardenGraffitiMiddle1 = doodad(n('stableWallGardenGraffitiMiddle1'), sprites.stableGarden_graffitiMiddle1, 0, 109, 0, mixColliderRounded(-8, 0, 47*3, 0, 0, true), mixOrder(-1));
 export const stableWallGardenGraffitiMiddle2 = doodad(n('stableWallGardenGraffitiMiddle2'), sprites.stableGarden_graffitiMiddle2, 0, 109, 0, mixColliderRounded(-8, 0, 47*3, 0, 0, true), mixOrder(-1));
 export const stableWallGardenGraffitiMiddle3 = doodad(n('stableWallGardenGraffitiMiddle3'), sprites.stableGarden_graffitiMiddle3, 0, 109, 0, mixColliderRounded(-8, 0, 47*4, 0, 0, true), mixOrder(-1));
-
-export const stableWallKitty = doodad(n('stableWallKitty'), sprites.stableWalls_wallKitty, 0, 72, 0,
-	mixCover(0, -72, 0, 0),
-	stableWallCollider,
-	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough), stableWallTopChild);
-
-export const stableWindowKitchen = doodad(n('stableWindowKitchen'), sprites.stableWalls$windows_wallWindowKitchen, 0, 72, 0,
-	mixCover(0, -72, 0, 0),
-	mixColliderRect(12, 0, 72, 0, true),
-	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
 
 export const stableInWall = doodad(n('stableInWall'), sprites.stable2_inwall, 1, 72, 0,
 	mixCover(-1, -72, 0, 0),

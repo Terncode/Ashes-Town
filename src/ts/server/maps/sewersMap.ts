@@ -7,7 +7,7 @@ import { createServerMap, deserializeMap, snapshotTiles } from '../serverMap';
 import { World, goToMap } from '../world';
 import { ServerMap, ServerEntity, MapUsage } from '../serverInterfaces';
 import { pathTo } from '../paths';
-import { addSpawnPointIndicators, convertToKillable, createRadroach, mainMinimapMap, pickCandy, /*createNpcCrazy*/ } from './utils/mapUtils';
+import { addSpawnPointIndicators, convertToKillable, createAddToMap, createRadroach, mainMinimapMap, pickCandy, /*createNpcCrazy*/ } from './utils/mapUtils';
 import { createSignWithText, createHoverVoid } from '../controllerUtils';
 import { randomPosition } from '../controllers';
 import { teleportTo } from '../playerUtils';
@@ -99,7 +99,7 @@ export function createSewersMap(world: World): ServerMap {
 		addSpawnPointIndicators(world, map);
 	}
 
-	const add = (entity: ServerEntity) => world.addEntity(entity, map);
+	const { addScreen, addWorld: add } = createAddToMap(world, map);
 
 	if (DEVELOPMENT) {
 		add(entities.trigger2x2(10, 10)).trigger = (_, client) => teleportTo(client, 91, 114);
@@ -938,15 +938,15 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewerPipeV(53.65625, 34.125));
 	add(entities.sewerPipeV(53.65625, 35));
 	add(entities.sewerPipeV(53.65625, 35.875));
-	add(entities.sewerPipeTR(45.125, 32));
+	addScreen(entities.sewerPipeCorner(1475, 768));
 	add(entities.sewerPipeH(46.75, 32));
 	add(entities.sewerPipeH(47.9375, 32));
-	add(entities.sewerPipeTL(49.15625, 32));
+	addScreen(setFacingRight(entities.sewerPipeCorner(1596, 768)));
 	add(entities.sewerPipeVS(59.40625, 45));
 	add(entities.sewerPipeV(59.40625, 46.25));
 	add(entities.sewerPipeV(59.40625, 47.125));
 	add(entities.sewerPipeV(59.40625, 48));
-	add(entities.sewerPipeTR(62.21875, 45));
+	addScreen(entities.sewerPipeCorner(2022, 1080));
 	add(entities.sewerPipeH(63.875, 45));
 	add(entities.sewerPipeH(65.09375, 45));
 	add(entities.sewerPipeH(66.3125, 45));
@@ -962,14 +962,14 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewerPipeBig(64.96875, 27));
 	add(entities.sewerPipeBigWater(64.96875, 27));
 
-	add(entities.sewerPipeTR(77.09375, 45));
+	addScreen(entities.sewerPipeCorner(2498, 1080));
 	add(entities.sewerPipeH(78.75, 45));
 	add(entities.sewerPipeH(79.96875, 45));
 	add(entities.sewerPipeH(81.1875, 45));
 	add(entities.sewerPipeH(82.40625, 45));
 	add(entities.sewerPipeH(83.625, 45));
-	add(entities.sewerPipeTL(84.875, 45));
-	add(entities.sewerPipeTL(36, 44));
+	addScreen(setFacingRight(entities.sewerPipeCorner(2739, 1080)));
+	addScreen(setFacingRight(entities.sewerPipeCorner(1175, 1056)));
 
 	add(entities.deadSpritebot1(22.28125, 45.125));
 	add(entities.deadSpritebot2(22.28125, 44.917));
