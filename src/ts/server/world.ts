@@ -11,7 +11,7 @@ import {
 } from '../common/constants';
 import {
 	IClient, ServerEntity, Controller, GetSettings, ServerNotification, SocketStats,
-	ServerMap, MapUsage, MapIdPublic, MapId
+	ServerMap, MapUsage, MapIdPublic, MapId, PartyPVPState
 } from './serverInterfaces';
 import { isTileLocked, getMapInfo, setTile, hasAnyClients, createMinimap, loadMap,
 	setMapLimits, addLightToLightController, removeLightFromLightController } from './serverMap';
@@ -1099,6 +1099,10 @@ export class World {
 			} else if (prev < sup) {
 				saySystem(client, `Your supporter has been increased from tier ${prev} to tier ${sup}`);
 			}
+			if (client.party && client.party.pvp !== PartyPVPState.None && (client.supporter ?? -0xF) < 3) {
+				this.serverServices.services.party.leave(client);
+			}
+
 			client.actionParam(-1, Action.SupportUpdate, sup);
 		}
 

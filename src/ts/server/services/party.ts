@@ -10,7 +10,12 @@ import { ActionLimiter, LimiterResult } from './actionLimiter';
 import { saySystem } from '../chat';
 import { isFriend } from './friends';
 import { setMapLimits } from '../serverMap';
-import { lReachedInviteRejectionLimit, lCannotInvite, lYouNeedToBePartyLeader, lPartyIsFull, lAlreadyInAParty, lAlreadyInvited, lTooManyPendingInvites, lPartyNotification, lNotInTheParty, lCannotInviteToPvpWhileInvites, lPVPActivationIn, lPVPEnabled, lPVPDisabled, lPartyNotificationPvp, lAllPartyMembersMustHaveAtLeastSupporter } from '../../common/localization/langParty';
+import { lReachedInviteRejectionLimit, lCannotInvite, lYouNeedToBePartyLeader, lPartyIsFull,
+	lAlreadyInAParty, lAlreadyInvited, lTooManyPendingInvites, lPartyNotification, lNotInTheParty,
+	lCannotInviteToPvpWhileInvites, lPVPActivationIn, lPVPEnabled, lPVPDisabled, lPartyNotificationPvp,
+	lAllPartyMembersMustHaveAtLeastSupporter,
+	lCannotInviteWhenPvpIsActive,
+	lInviteRejectedBecauseOfPVP} from '../../common/localization/langParty';
 import { lPlayerIsOffline } from '../localization/langMisc';
 import { isHiddenBy } from '../playerUtils';
 import { encodeAnnouncement, encodePartyHealthUpdate, encodePartyNormal, encodePartyPvp, encodePartyPvpUpdate } from '../../common/encoders/partyEncoder';
@@ -139,7 +144,7 @@ export class PartyService implements IClientService {
 			return saySystem(client, client.localization.get(lCannotInviteToPvpWhileInvites));
 		}
 
-		if (party.members.some(m => (m.client.supporter ?? -0xF) < 2 )) {
+		if (state && party.members.some(m => (m.client.supporter ?? -0xF) < 2 )) {
 			return saySystem(client, client.localization.get(lAllPartyMembersMustHaveAtLeastSupporter));
 		}
 
@@ -249,6 +254,9 @@ export class PartyService implements IClientService {
 		if (client.party)
 			return saySystem(leader, leader.localization.get(lAlreadyInAParty));
 
+		if (party && party.pvp !== PartyPVPState.None) {
+			return saySystem(leader, leader.localization.get(lCannotInviteWhenPvpIsActive));
+		}
 		if (party && party.pending.some(p => p.client === client))
 			return saySystem(leader, leader.localization.get(lAlreadyInvited));
 
@@ -447,6 +455,10 @@ export class PartyService implements IClientService {
 	}
 	private acceptInvitation(party: ServerParty, client: IClient, invitedBy: IClient) {
 		const removed = remove(party.pending, p => p.client === client)[0];
+
+		if (party && party.pvp !== PartyPVPState.None) {
+			return saySystem(client, client.localization.get(lInviteRejectedBecauseOfPVP));
+		}
 
 		if (!client.party && removed) {
 			if (isHiddenBy(client, party.leader)) {

@@ -109,3 +109,14 @@ export const lResetScore = DefinedLocalization.define({
 	default: 'Reset score',
 	ru: 'Сбросить очки',
 });
+
+
+export const lCannotInviteWhenPvpIsActive = DefinedLocalization.define({
+	default: 'Cannot invite while party PVP is active',
+	//ru: '',
+});
+
+export const lInviteRejectedBecauseOfPVP = DefinedLocalization.define({
+	default: 'Invitation rejected because PVP is enabled in party',
+	//ru: '',
+});
