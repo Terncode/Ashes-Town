@@ -89,13 +89,13 @@ export class gameMapModal implements OnInit, OnDestroy {
 	private redraw = true;
 	private readonly theme = {
 		colorHex: {
-			main: '#29ad26',
+			main: '#33d72f',
 			background: '#0f240e',
 			black: '#000000',
 			white: '#ffffff',
 		},
 		color: {
-			main: 0x29ad26ff,
+			main: 0x33d72fff,
 		}
 	};
 
@@ -300,12 +300,13 @@ export class gameMapModal implements OnInit, OnDestroy {
 
 	private drawPoint(ctx: CanvasRenderingContext2D, x: number, y: number) {
 		ctx.fillStyle = this.theme.colorHex.main;
-		ctx.fillRect(x - 5, y - 5, 10, 10);
-		ctx.fillStyle = this.theme.colorHex.black;
+		ctx.fillRect(x - 12.5, y - 12.5, 25, 25);
 
-		ctx.fillRect(x - 2, y - 2, 4, 4);
+		ctx.fillStyle = this.theme.colorHex.background;
+		ctx.fillRect(x - 5, y - 5, 10, 10);
+
 		ctx.fillStyle = this.theme.colorHex.white;
-		ctx.strokeRect(x - 6, y - 6, 12, 12);
+		ctx.strokeRect(x - 13, y - 13, 26, 26);
 	}
 
 	private drawIcon(ctx: CanvasRenderingContext2D, x: number, y: number, type: MapPoint, active: boolean, name?: string) {
