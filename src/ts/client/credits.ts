@@ -123,13 +123,22 @@ export const GAMESTAFF: GameStaff[] = [
 		avatarIndex: 12,
 		links: []
 	},
-
+	{
+		name: 'Shyclone',
+		title: 'Admin',
+		avatarIndex: 10,
+		links: []
+	},
+	{
+		name: 'Axel',
+		title: 'Admin',
+		avatarIndex: 7,
+		links: []
+	},
 ];
 
 export const GAMEMODERATOR: GameModerator[] = [
-	{ name: 'Axel', links: [`https://www.twitter.com/AtoliMoonTree`] },
 	{ name: 'Pony#1128' },
-	{ name: 'Shyclone' },
 	{ name: 'sockz' },
 	{ name: 'Luna',  links: [`https://twitter.com/OrbitingDaMoon`] },
 ];
