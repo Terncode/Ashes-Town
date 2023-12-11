@@ -51,14 +51,7 @@ const traderDialogue: Dialogue[] = [
 	//{ message: 'Heard Ping-Pong has a holiday sale!', type: MessageType.NPCRed },
 ];
 const traderDialogueWinter: Dialogue[] = [
-	{ message: DefinedLocalization.define({
-		default : 'Hey you! Come over here!',
-		ru: 'Эй, ты! Иди сюда!' }),
-	type: MessageType.NPC },
-	{ message: DefinedLocalization.define({
-		default : 'What ya lookin\' to buy?',
-		ru: 'Чё хошь прикупить?' }),
-	type: MessageType.NPC },
+	...traderDialogue,
 	{ message: 'A nuclear winter, wonderland... 🎶', type: MessageType.NPC },
 	{ message: DefinedLocalization.define({
 		default : 'Brrrr...',
