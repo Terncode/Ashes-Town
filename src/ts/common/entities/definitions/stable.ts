@@ -12,7 +12,7 @@ import { decalOffset, doodad, n, registerMix } from '../register';
 export const deadSpritebotHeadTall = doodad(n('deadSpritebotHeadTall'), sprites.halloween2_spritebothead, 11, 67, 0, mixOrder(1));
 export const deadSpritebotHeadTall2 = doodad(n('deadSpritebotHeadTall2'), sprites.halloween2_spritebothead, 11, 40, 0, mixOrder(1));
 export const blowtorchTall2 = doodad(n('blowtorchTall2'), sprites.mischeld1_blowtorch, 14, 21, 0, mixOrder(1));
-export const crowbarTall = doodad(n('crowbarTall'), sprites.wepmel$blunt_crowbar, 9, 16, 0, mixOrder(1));
+export const crowbarTall = doodad(n('crowbarTall'), sprites.housetools_crowbar, 9, 16, 0, mixOrder(1));
 export const board1Tall = doodad(n('board1Tall'), sprites.wepmel$blunt_board1, 10, 28, 0, mixOrder(3));
 export const board1Tall2 = doodad(n('board1Tall2'), sprites.wepmel$blunt_board1, 8, 31, 0, mixOrder(2));
 export const board1Tall3 = doodad(n('board1Tall3'), sprites.wepmel$blunt_board1, 6, 34, 0, mixOrder(1));

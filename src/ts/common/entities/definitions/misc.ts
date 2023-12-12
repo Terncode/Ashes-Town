@@ -68,15 +68,15 @@ export const flareOff1 = collectable(n('flareOff1'), sprites.flareoff1, 0, flare
 export const flareOff2 = collectable(n('flareOff2'), sprites.flareoff2, 0, flareOffPickable, mixFlags(EntityFlags.Usable));
 
 
-export const hammer = doodad(n('hammer'), sprites.hammer, 8, 10, 0,
+export const hammer = doodad(n('hammer'), sprites.housetools_hammer, 8, 10, 0,
 	mixPickable(25, 47),
 	mixFlags(EntityFlags.Usable));
 
 
-export const hammerCampfire = doodad(n('hammer-campfire'), sprites.hammer, 8, 10, 0,
+export const hammerCampfire = doodad(n('hammer-campfire'), sprites.housetools_hammer, 8, 10, 0,
 	mixPickable(25, 47),
 	mixFlags(EntityFlags.Usable));
-export const shovel = doodad(n('shovel'), sprites.shovel, 16, 6, 0,
+export const shovel = doodad(n('shovel'), sprites.housetools_shovel, 16, 6, 0,
 	mixPickable(28, 42),
 	mixFlags(EntityFlags.Usable));
 
@@ -87,15 +87,15 @@ export const rake = doodad(n('rake'), sprites.rake, 16, 6, 0,
 export const pickaxe = doodad(n('pickaxe'), sprites.pickaxe, 10, 8, 0,
 	mixPickable(28, 42));
 
-export const broom = doodad(n('broom'), sprites.broom, 16, 6, 0,
+export const broom = doodad(n('broom'), sprites.housetools_broom, 16, 6, 0,
 	mixPickable(27, 43));
 
-export const saw = doodad(n('saw'), sprites.saw, 10, 7, 0,
+export const saw = doodad(n('saw'), sprites.housetools_saw, 10, 7, 0,
 	mixPickable(26, 48));
 
-export const wand = doodad(n('wand'), sprites.wand, 8, 9, 0, mixPickable(26, 48));
-export const screwdriver = doodad(n('screwdriver'), sprites.wepmel$sharp_screwdriver, 8, 2, 0, mixPickable(26, 43));
-export const crowbar = doodad(n('crowbar'), sprites.wepmel$blunt_crowbar, 9, 2, 0, mixPickable(26, 41));
+export const wand = doodad(n('wand'), sprites.housetools_wand, 8, 9, 0, mixPickable(26, 48));
+export const screwdriver = doodad(n('screwdriver'), sprites.housetools_screwdriver, 8, 2, 0, mixPickable(26, 43));
+export const crowbar = doodad(n('crowbar'), sprites.housetools_crowbar, 9, 2, 0, mixPickable(26, 41));
 
 export const placeEntitiesTool = hammer;
 export const placeCampfireTool = hammerCampfire;

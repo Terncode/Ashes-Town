@@ -875,19 +875,19 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 								break;
 							}
 							case 'switch-entity': {
-								const palette = mockPaletteManager.addArray(sprites.hammer.palettes![0]);
-								batch.drawSprite(sprites.hammer.color, WHITE, palette, 2, 2);
+								const palette = mockPaletteManager.addArray(sprites.housetools_hammer.palettes![0]);
+								batch.drawSprite(sprites.housetools_hammer.color, WHITE, palette, 2, 2);
 								break;
 							}
 							case 'switch-entity-rev': {
-								const palette = mockPaletteManager.addArray(sprites.hammer.palettes![0]);
-								batch.drawSprite(sprites.hammer.color, WHITE, palette, 2, 3);
+								const palette = mockPaletteManager.addArray(sprites.housetools_hammer.palettes![0]);
+								batch.drawSprite(sprites.housetools_hammer.color, WHITE, palette, 2, 3);
 								batch.drawSprite(sprites.arrow_left, BLACK, defaultPalette, 1, 1);
 								break;
 							}
 							case 'switch-tile': {
-								const palette = mockPaletteManager.addArray(sprites.shovel.palettes![0]);
-								batch.drawSprite(sprites.shovel.color, WHITE, palette, 2, 2);
+								const palette = mockPaletteManager.addArray(sprites.housetools_shovel.palettes![0]);
+								batch.drawSprite(sprites.housetools_shovel.color, WHITE, palette, 2, 2);
 								break;
 							}
 							case 'switch-melee': {
@@ -941,55 +941,55 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 								break;
 							}
 							case 'next-object': {
-								const palette = mockPaletteManager.addArray(sprites.hammer.palettes![0]);
-								batch.drawSprite(sprites.hammer.color, WHITE, palette, 2, 2);
+								const palette = mockPaletteManager.addArray(sprites.housetools_hammer.palettes![0]);
+								batch.drawSprite(sprites.housetools_hammer.color, WHITE, palette, 2, 2);
 								break;
 							}
 							case 'previous-object': {
-								const palette = mockPaletteManager.addArray(sprites.hammer.palettes![0]);
-								batch.drawSprite(sprites.hammer.color, WHITE, palette, 2, 3);
+								const palette = mockPaletteManager.addArray(sprites.housetools_hammer.palettes![0]);
+								batch.drawSprite(sprites.housetools_hammer.color, WHITE, palette, 2, 3);
 								batch.drawSprite(sprites.arrow_left, BLACK, defaultPalette, 1, 1);
 								break;
 							}
 							case 'paint-object': {
-								const palette = mockPaletteManager.addArray(sprites.wepmel$sharp_screwdriver.palettes![0]);
-								batch.drawSprite(sprites.wepmel$sharp_screwdriver.color, WHITE, palette, 2, 6);
+								const palette = mockPaletteManager.addArray(sprites.housetools_screwdriver.palettes![0]);
+								batch.drawSprite(sprites.housetools_screwdriver.color, WHITE, palette, 2, 6);
 								break;
 							}
 							case 'move-object': {
-								const palette = mockPaletteManager.addArray(sprites.crowbar.palettes![0]);
-								batch.drawSprite(sprites.crowbar.color, WHITE, palette, 2, 3);
+								const palette = mockPaletteManager.addArray(sprites.housetools_crowbar.palettes![0]);
+								batch.drawSprite(sprites.housetools_crowbar.color, WHITE, palette, 2, 3);
 								break;
 							}
 							case 'clone-object': {
-								const palette = mockPaletteManager.addArray(sprites.wand.palettes![0]);
-								batch.drawSprite(sprites.wand.color, WHITE, palette, 2, 4);
+								const palette = mockPaletteManager.addArray(sprites.housetools_wand.palettes![0]);
+								batch.drawSprite(sprites.housetools_wand.color, WHITE, palette, 2, 4);
 								break;
 							}
 							case 'remove-object': {
-								const palette = mockPaletteManager.addArray(sprites.broom.palettes![0]);
-								batch.drawSprite(sprites.broom.color, WHITE, palette, 2, 3);
+								const palette = mockPaletteManager.addArray(sprites.housetools_broom.palettes![0]);
+								batch.drawSprite(sprites.housetools_broom.color, WHITE, palette, 2, 3);
 								break;
 							}
 							case 'next-tile': {
-								const palette = mockPaletteManager.addArray(sprites.shovel.palettes![0]);
-								batch.drawSprite(sprites.shovel.color, WHITE, palette, 2, 2);
+								const palette = mockPaletteManager.addArray(sprites.housetools_shovel.palettes![0]);
+								batch.drawSprite(sprites.housetools_shovel.color, WHITE, palette, 2, 2);
 								break;
 							}
 							case 'previous-tile': {
-								const palette = mockPaletteManager.addArray(sprites.shovel.palettes![0]);
-								batch.drawSprite(sprites.shovel.color, WHITE, palette, 2, 3);
+								const palette = mockPaletteManager.addArray(sprites.housetools_shovel.palettes![0]);
+								batch.drawSprite(sprites.housetools_shovel.color, WHITE, palette, 2, 3);
 								batch.drawSprite(sprites.arrow_left, BLACK, defaultPalette, 1, 0);
 								break;
 							}
 							case 'next-wall': {
-								const palette = mockPaletteManager.addArray(sprites.saw.palettes![0]);
-								batch.drawSprite(sprites.saw.color, WHITE, palette, 2, 4);
+								const palette = mockPaletteManager.addArray(sprites.housetools_saw.palettes![0]);
+								batch.drawSprite(sprites.housetools_saw.color, WHITE, palette, 2, 4);
 								break;
 							}
 							case 'previous-wall': {
-								const palette = mockPaletteManager.addArray(sprites.saw.palettes![0]);
-								batch.drawSprite(sprites.saw.color, WHITE, palette, 2, 5);
+								const palette = mockPaletteManager.addArray(sprites.housetools_saw.palettes![0]);
+								batch.drawSprite(sprites.housetools_saw.color, WHITE, palette, 2, 5);
 								batch.drawSprite(sprites.arrow_left, BLACK, defaultPalette, 1, 0);
 								break;
 							}

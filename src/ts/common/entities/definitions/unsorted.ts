@@ -1153,7 +1153,7 @@ export const xmasMeshuraSaloonEntrance = doodad(n('xmasMeshuraSaloonEntrance'), 
 export const xmasMeshuraWall1 = doodad(n('xmasMeshuraWall1'), sprites.newYears$meshura_wall1, 0, 23, 1, mixFlags(EntityFlags.StaticY), mixOrder(3));
 export const xmasMeshuraWall2 = doodad(n('xmasMeshuraWall2'), sprites.newYears$meshura_wall2, 0, 23, 1, mixFlags(EntityFlags.StaticY), mixOrder(3));
 
-export const stablexmastree2 = doodad(n('stablexmastree2'), sprites.stable_xmastree2, 41, 95, 0,
+export const stablexmastree2 = doodad(n('stablexmastree2'), sprites.xmastree_stable, 41, 95, 0,
 	mixColliderRounded(-43, -4, 85, 25, 6),
 	mixCover(-23, -68, 0, 0),
 	mixFlags(EntityFlags.SeeThrough),
@@ -1174,7 +1174,7 @@ export const stablexmastree2 = doodad(n('stablexmastree2'), sprites.stable_xmast
 //	mixLight(0xef0, 0, 0, 150, 150)
 //	mixLight(0xef0, 0, 0, 150, 150)
 
-export const stablexmastreestump = doodad(n('stablexmastreestump'), sprites.stable_xmastreestump, 10, 5, 0);
+export const stablexmastreestump = doodad(n('stablexmastreestump'), sprites.xmastree_stable_stump, 10, 5, 0);
 
 
 export const radio1 = doodad(n('radio1'), sprites.misc2_radio1, 8, 14, 0,
@@ -2095,7 +2095,7 @@ export const chipper = doodad(n('chipper'), sprites.misc6_chipper, 13, 47, 0, mi
 export const bloodchipper = doodad(n('bloodchipper'), sprites.blood$floor_huge, 0, -6, 0);
 
 export const pinexmas = doodad(n('pinexmas'), sprites.xmastree, 68, 179, 0, mixCover(-55, -166, 106, 150), mixColliderRounded(-77, -45, 155, 46, 7), mixLightSprite(sprites.xmastree_lights, 0xecd370ff, 68, 179));
-export const pinexmasstump = doodad(n('pinexmasstump'), sprites.xmastreestump, 17, 5, 0);
+export const pinexmasstump = doodad(n('pinexmasstump'), sprites.xmastree_stump, 17, 5, 0);
 
 //export const sewersManholeLight = registerMix(n('sewersManholeLight'),
 //mixLightSprite(sprites.light_sewerhole, 0xffffd2ff, 0, -6));
