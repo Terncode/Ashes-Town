@@ -9,7 +9,7 @@ import { toWorldX, toWorldY, worldToMiniMapX, worldToMiniMapY } from '../../../c
 import { createCanvas } from 'canvas';
 import { attachDebugMethod, clamp,  distance, point } from '../../../common/utils';
 import { MapPoint, MinimapPoint, Point } from '../../../common/interfaces/interfaces';
-import { faMagnifyingGlassMinus, faMagnifyingGlassPlus, faTimes } from '../../../generated/fa-icons';
+import { faCrosshairs, faMagnifyingGlassMinus, faMagnifyingGlassPlus, faTimes } from '../../../generated/fa-icons';
 import { disableImageSmoothing, drawScaled } from '../../../common/canvasUtils';
 import { mockPaletteManager } from '../../../common/paletteManager';
 import { Rect } from '../../../tools/types';
@@ -70,6 +70,7 @@ export class gameMapModal implements OnInit, OnDestroy {
 	readonly iconPlus = faMagnifyingGlassPlus;
 	readonly iconMinus = faMagnifyingGlassMinus;
 	readonly iconClose = faTimes;
+	readonly iconCenter = faCrosshairs;
 	private _scale = 4;
 	readonly lang = lang;
 	private readonly imageMap = new Map<string, HTMLImageElement | null | HTMLCanvasElement>();
@@ -119,8 +120,7 @@ export class gameMapModal implements OnInit, OnDestroy {
 	ngOnInit() {
 		this.game.input.addWalkDisabler(this.disableWalker);
 		this.subscriptions.push(this.game.onFrame.subscribe(() => this.draw()));
-		this.offset.x = (((this.location.x * this.scale) * ((tileWidth / this.scale) / 4)) - ((window.innerWidth / this.scale) * 0.9) / 2);
-		this.offset.y = (((this.location.y * this.scale) * ((tileHeight / this.scale) / 4)) - ((window.innerHeight / this.scale) * 0.9) / 2);
+		this.center();
 		const data = cordsCache.get(this.game.__map.minimap.name);
 		if (data) {
 			this.offset.x = data.x;
@@ -321,15 +321,16 @@ export class gameMapModal implements OnInit, OnDestroy {
 		if (active && name) {
 			const textCanvas = this.getText(name);
 			ctx.fillStyle = this.theme.colorHex.main;
-			const xx = (x + size / 2) - (textCanvas.width / 2);
+			const xx = (x + size / 2) - (textCanvas.width / 2) - 4;
+			const yy = y - textCanvas.height + 10;
 			const textOffset = 25;
 
 
-			ctx.fillRect(xx - 4, y - offset - 4 - textOffset, textCanvas.width + 8, textCanvas.height + 8);
+			ctx.fillRect(xx - 4, yy - offset - 4 - textOffset, textCanvas.width + 8, textCanvas.height + 8);
 			ctx.fillStyle = this.theme.colorHex.background;
-			ctx.fillRect(xx - 2, y - offset - 2 - textOffset, textCanvas.width + 4, textCanvas.height + 4);
+			ctx.fillRect(xx - 2, yy - offset - 2 - textOffset, textCanvas.width + 4, textCanvas.height + 4);
 
-			ctx.drawImage(textCanvas, xx, y - offset - textOffset);
+			ctx.drawImage(textCanvas, xx, yy - offset - textOffset);
 		}
 	}
 
@@ -555,6 +556,10 @@ export class gameMapModal implements OnInit, OnDestroy {
 			}
 		}
 		return this.pointsCache;
+	}
+	center() {
+		this.offset.x = (((this.location.x * this.scale) * ((tileWidth / this.scale) / 4)) - ((window.innerWidth / this.scale) * 0.9) / 2);
+		this.offset.y = (((this.location.y * this.scale) * ((tileHeight / this.scale) / 4)) - ((window.innerHeight / this.scale) * 0.9) / 2);
 	}
 	setZoom(scale: number, x?: number, y?: number) {
 		const currentScale = this.scale;

@@ -8,6 +8,8 @@
 				fa-icon([icon]="iconPlus")
 			button.btn.btn-primary((click)="zoomOut()")
 				fa-icon([icon]="iconMinus")
+			button.btn.btn-primary((click)="center()")
+				fa-icon([icon]="iconCenter")
 	canvas(#canvas [style.cursor]="lastMouseDown ? 'grab' : ''" 
 	(mousemove)="moveMouse($event)" (mousedown)="mouseDown($event)"
 	(touchstart)="touchDown($event)" (wheel)="scroll($event)"
