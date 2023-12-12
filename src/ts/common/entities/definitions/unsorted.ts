@@ -1946,21 +1946,13 @@ export const deadSpritebotHead = doodad(n('deadSpritebotHead'), sprites.hallowee
 export const deadSpritebot1 = doodad(n('deadSpritebot1'), sprites.halloween2_spritebot1, 0, 34, 0, mixColliderRect(-5, -10, 38, 15), mixOrder(1));
 export const deadSpritebot2 = doodad(n('deadSpritebot2'), sprites.halloween2_spritebot2, 0, -6, 0);
 
-export const deadHanged1 = doodad(n('deadHanged1'), sprites.deadChar_hangedwinter, -2, 184, 0,
-//	mixDrawSeasonal({
-//		summer: { sprite: sprites.deadChar_hanged, dx: -2, dy: 184, palette: 0 },
-//		autumn: { sprite: sprites.deadChar_hangeddecomppsd, dx: -2, dy: 184, palette: 0 },
-//		winter: { sprite: sprites.deadChar_hangedwinter, dx: -2, dy: 184, palette: 0 },
-//	}),
-	mixFlags(EntityFlags.StaticY), mixOrder(1));
-export const deadHanged1Xmas = doodad(n('deadHanged1Xmas'), sprites.deadChar_hangedwinterxmas, -2, 184, 0, mixFlags(EntityFlags.StaticY), mixOrder(1), mixLightSprite(sprites.hangedwinterxmas_light, WHITE, -2, 184));
-export const deadHangedEmpty = doodad(n('deadHangedEmpty'), sprites.deadChar_hangedEmpty, -2, 184, 0,
-	mixFlags(EntityFlags.StaticY), mixOrder(1));
+//used in sewers
 export const deathGripXmas = doodad(n('deathGripXmas'), sprites.xmashat, 3, 20, 0, mixFlags(EntityFlags.StaticY), mixOrder(2));
 
-export const deadHanged2 = doodad(n('deadHanged2'), sprites.deadChar_hanged, -2, 190, 1, mixFlags(EntityFlags.StaticY), mixOrder(1));
-export const deadHangedBlood = doodad(n('deadHangedBlood'), sprites.deadChar_hangedblood, -10, 131, 0, mixOrder(2), mixFlags(EntityFlags.StaticY));
-export const deadHangedShadow = doodad(n('deadHangedShadow'), sprites.deadChar_hangedshadow, -3, -8, 0, mixFlags(EntityFlags.StaticY));
+export const deadHanged = doodad(n('deadHanged'), sprites.deadHanged_hanged, -2, 190, 0, mixFlags(EntityFlags.StaticY), mixOrder(1));
+export const deadHangedXmas = doodad(n('deadHangedXmas'), sprites.deadHanged_hangedXmas, -2, 190, 0, mixFlags(EntityFlags.StaticY), mixOrder(1), mixLightSprite(sprites.hangedwinterxmas_light, WHITE, -2, 190));
+export const deadHangedBlood = doodad(n('deadHangedBlood'), sprites.deadHanged_hangedBlood, -10, 131, 0, mixOrder(2), mixFlags(EntityFlags.StaticY));
+export const deadHangedShadow = doodad(n('deadHangedShadow'), sprites.deadHanged_hangedShadow, -3, -8, 0, mixFlags(EntityFlags.StaticY));
 export const deadHangedInteract = registerMix(n('deadHangedInteract'), mixInteract(-14, 0, 28, 64, 4));
 
 export const deadChar1 = doodad(n('deadChar1'), sprites.dead_1, 27, 25, 0, mixColliderRounded(-29, -5, 62, 14, 5));
@@ -1981,8 +1973,8 @@ export const deadChar12 = doodad(n('deadChar12'), sprites.dead_12, 28, 43, 0, mi
 
 export const drownedChar1 = registerMix(n('drownedChar1'),
 	mixAnimation(sprites.drowned, 2, 0, -5), mixFlags(EntityFlags.StaticY), mixColliderRounded(-12, 1, 74, 36, 4, false));
-export const drownedChar1Winter = doodad(n('drownedChar1Winter'), sprites.deadChar3_drownedwinter, 0, -5, 0, mixColliderRounded(-12, 1, 74, 36, 4, false));
-export const gripPostHall2022 = doodad(n('gripPostHall2022'), sprites.deadChar3_grip2022, 16, 20, 0, mixLightSprite(sprites.light_grip2022, 0x3cfe43ff, 16, 20), mixOrder(1));
+export const drownedChar1Winter = doodad(n('drownedChar1Winter'), sprites.deadRandom_drownedWinter, 0, -5, 0, mixColliderRounded(-12, 1, 74, 36, 4, false));
+export const gripPostHall2022 = doodad(n('gripPostHall2022'), sprites.deadRandom_grip2022, 16, 20, 0, mixLightSprite(sprites.light_grip2022, 0x3cfe43ff, 16, 20), mixOrder(1));
 
 export const satana1 = doodad(n('satana1'), sprites.blood$halloween_satana1, 0, -6, 0);
 export const satana2 = doodad(n('satana2'), sprites.blood$halloween_satana2, 0, -6, 0);
@@ -2210,10 +2202,10 @@ export const gunsmithMess = doodad(n('gunsmithMess'), sprites.gunsmith_mess, 15,
 
 export const spritebotDead1 = registerMix(n('spritebotDead1'),
 	mixDrawSeasonal({
-		summer: { sprite: sprites.deadChar3_spritebotdead1, dx: 15, dy: 11, palette: 0 },
+		summer: { sprite: sprites.deadRandom_spritebotDead1, dx: 15, dy: 11, palette: 0 },
 		winter: { palette: 1 },
 	}), mixColliderRounded(-15, 0, 26, 8, 2));
-export const spritebotDead2 = doodad(n('spritebotDead2'), sprites.deadChar3_spritebotdead2, 22, -6, 0);
+export const spritebotDead2 = doodad(n('spritebotDead2'), sprites.deadRandom_spritebotDead2, 22, -6, 0);
 
 export const barracks1 = doodad(n('barracks1'), sprites.guardposthouse_house1, 74, 150, 0);
 export const barracks2 = doodad(n('barracks2'), sprites.guardposthouse_house2, 74, 100, 0);

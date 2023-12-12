@@ -1365,8 +1365,23 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 	if (isChristmas || isNewYears) {
 		addDogDarkXmas(168.625, 15.5);
+
+		add(entities.deadHangedXmas(163.15625, 232.167));
+		addScreen(entities.toysLightRed(5233, 5403));
+		addScreen(entities.toysLightRed(5244, 5384));
+		addScreen(entities.toysLightRed(5242, 5460));
+		addScreen(entities.toysLightGreen(5240, 5414));
+		addScreen(entities.toysLightGreen(5233, 5384));
+		addScreen(entities.toysLightGreen(5231, 5460));
+		addScreen(entities.toysLightYellow(5231, 5391));
+		addScreen(entities.toysLightYellow(5234, 5421));
+		addScreen(entities.toysLightBlue(5238, 5397));
+		addScreen(entities.toysLightBlue(5240, 5432));
+		addScreen(entities.toysLightBlue(5236, 5466));
 	} else {
 		addDogDark(168.625, 15.5);
+
+		add(entities.deadHanged(163.15625, 232.167));
 	}
 
 	if (isChristmas || isNewYears) {
@@ -1413,20 +1428,23 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	}
 
 	if (isNewYears) {
-		add(entities.chemlightRed(130.094, 86.708));
-		add(entities.chemlightYellow(143.375, 96.75));
-		add(entities.chemlightGreen(156.594, 104.5));
-		add(entities.chemlightBlue(169.531, 109.75));
+		const newMapX = 0;
+		const newMapY = 0;
+
+		add(entities.chemlightRed(130.094 + newMapX, 86.708 + newMapY));
+		add(entities.chemlightYellow(143.375 + newMapX, 96.75 + newMapY));
+		add(entities.chemlightGreen(156.594 + newMapX, 104.5 + newMapY));
+		add(entities.chemlightBlue(169.531 + newMapX, 109.75 + newMapY));
 		const giantX = 107;
 		const giantY = 95;
 		if (aiRefs.giantAi) {
 			aiRefs.giantAi.destroy();
 			aiRefs.giantAi = undefined;
 		}
-		const giantAi = new GiantAI(newX + giantX, newY + giantY, world, map, giantProps);
+		const giantAi = new GiantAI(newX + giantX + newMapX, newY + giantY + newMapY, world, map, giantProps);
 		aiRefs.giantAi = giantAi;
-		add(entities.npcGrinchBag(newX + giantX - 0.625, newY + giantY - 0.25));
-		add(entities.gift1(newX + giantX - 0.5625, newY + giantY + 0.25));
+		add(entities.npcGrinchBag(newX + giantX - 0.625 + newMapX, newY + giantY - 0.25 + newMapY));
+		add(entities.gift1(newX + giantX - 0.5625 + newMapX, newY + giantY + 0.25 + newMapY));
 	} else {
 		if (aiRefs.giantAi) {
 			aiRefs.giantAi.destroy();
@@ -9546,7 +9564,6 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.skull4(129.781, 203.25));
 	add(entities.skullBuried2(324.625, 58.542));
 	add(entities.skullBuried2(132.219, 203.542));
-	add(entities.deadHangedEmpty(302.75, 67.833));
 	// Added: 350 / 615
 	add(entities.shells5(325.875, 60.125));
 	add(entities.shells5(275.125, 60.542));
@@ -9751,7 +9768,6 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.deadChar7b(331.188, 62.583));
 	add(entities.deadChar7b(131.719, 202.708));
 	add(entities.movecartBlood(128.531, 205.208));
-	add(entities.deadHanged2(163.15625, 232.167));
 	add(entities.deadHangedBlood(163.15625, 232.167));
 	add(setFacingRight(entities.deadHangedShadow(164.125, 231.625)));
 	add(entities.deadChar4(154.406, 163.833));

@@ -2535,8 +2535,6 @@ export function createMainMapOld(world: World): ServerMap {
 	add(entities.retrotvsquarenoiseTransparent(96.71875, 139.792));
 	add(entities.deadSpritebotHeadTall2(96.5625, 139.792));
 
-	add(entities.deadHangedEmpty(97.09375, 45));
-
 	add(entities.boards1B(119.21875, 35.75));
 
 	//cages
