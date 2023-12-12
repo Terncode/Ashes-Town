@@ -1144,8 +1144,8 @@ export const xmasMeshuraUtility2 = doodad(n('xmasMeshuraUtility2'), sprites.newY
 export const xmasMeshuraUtility3 = doodad(n('xmasMeshuraUtility3'), sprites.newYears$meshura$utility_utility2, 12, 85, 2, mixFlags(EntityFlags.StaticY), mixOrder(1));
 export const xmasMeshuraUtility4 = doodad(n('xmasMeshuraUtility4'), sprites.newYears$meshura$utility_utility1, 12, 111, 1, mixFlags(EntityFlags.StaticY), mixOrder(3));
 export const xmasMeshuraUtility5 = doodad(n('xmasMeshuraUtility5'), sprites.newYears$meshura$utility_utility2, 12, 137, 0, mixFlags(EntityFlags.StaticY), mixOrder(5));
-export const xmasMeshuraDetailed = doodad(n('xmasMeshuraDetailed'), sprites.newYears$meshura_detailed, 33, 23, 0, mixFlags(EntityFlags.StaticY), mixOrder(1));
-export const xmasMeshuraDetailedLong = doodad(n('xmasMeshuraDetailedLong'), sprites.newYears$meshura_detailedLong, 96, 23, 0, mixFlags(EntityFlags.StaticY), mixOrder(1));
+export const xmasMeshuraDetailed = doodad(n('xmasMeshuraDetailed'), sprites.newYears$meshura_detailed, 33, 19, 0, mixFlags(EntityFlags.StaticY), mixOrder(1));
+export const xmasMeshuraDetailedLong = doodad(n('xmasMeshuraDetailedLong'), sprites.newYears$meshura_detailedLong, 96, 19, 0, mixFlags(EntityFlags.StaticY), mixOrder(1));
 export const xmasMeshuraTrader1 = doodad(n('xmasMeshuraTrader1'), sprites.newYears$meshura_coppercaps1, 11, 60, 0, mixFlags(EntityFlags.StaticY), mixOrder(3));
 export const xmasMeshuraTrader2 = doodad(n('xmasMeshuraTrader2'), sprites.newYears$meshura_coppercaps2, 11, 60, 1, mixFlags(EntityFlags.StaticY), mixOrder(3));
 
@@ -1968,7 +1968,7 @@ export const deadChar8 = doodad(n('deadChar8'), sprites.dead_8, 5, -6, 0);
 export const deadChar9 = doodad(n('deadChar9'), sprites.dead_9, 23, 24, 0, mixColliderRounded(-16, -7, 42, 14, 5));
 export const deadChar10 = doodad(n('deadChar10'), sprites.dead_10, 23, 24, 0, mixColliderRounded(-16, -7, 42, 14, 5));
 export const deadChar11 = doodad(n('deadChar11'), sprites.dead_11, 30, 22, 0, mixColliderRounded(-16, -5, 42, 14, 5));
-export const deadChar12 = doodad(n('deadChar12'), sprites.dead_12, 28, 43, 0, mixColliderRounded(-30, -2, 54, 11, 5), mixOrder(1));
+export const deadChar12 = doodad(n('deadChar12'), sprites.dead_12, 28, 43, 0, mixColliderRounded(-30, -2, 54, 11, 5), mixOrder(2));
 
 
 export const drownedChar1 = registerMix(n('drownedChar1'),

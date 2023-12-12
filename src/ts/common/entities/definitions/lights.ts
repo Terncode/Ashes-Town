@@ -181,14 +181,14 @@ export const torch = registerMix(n('torch'),
 const coppercapsTreeFrames = [0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 const lightXmasCoppercapsTree: AnimatedRenderable1 = { frames: sprites.light_xmas_coppercapsTree.frames };
 export const lightsourceCopperCapsTree = registerMix(n('lightsourceCopperCapsTree'),
-	mixAnimation(sprites.lightsources_coppercapsTree, 6, 0, 40, { lightSprite: lightXmasCoppercapsTree, animations: [coppercapsTreeFrames] }), mixOrder(1));
+	mixAnimation(sprites.lightsources_coppercapsTree, 6, 0, 56, { lightSprite: lightXmasCoppercapsTree, animations: [coppercapsTreeFrames] }), mixOrder(1));
 export const lightsourceCopperCaps = registerMix(n('lightsourceCopperCaps'),
 	mixDraw(sprites.lightsources_coppercaps, 0, 65),
 	mixLightSprite(sprites.light_xmas_coppercaps, WHITE, 0, 65),
 	mixFlags(EntityFlags.StaticY), mixOrder(1));
 export const lightsourceNitro1 = registerMix(n('lightsourceNitro1'),
-	mixDraw(sprites.lightsources_nitro1, 0, 65),
-	mixLightSprite(sprites.light_xmas_nitro1, WHITE, 0, 65),
+	mixDraw(sprites.lightsources_nitro1, 2, 65),
+	mixLightSprite(sprites.light_xmas_nitro1, WHITE, 2, 65),
 	mixFlags(EntityFlags.StaticY), mixOrder(4));
 export const lightsourceNitro2 = registerMix(n('lightsourceNitro2'),
 	mixDraw(sprites.lightsources_nitro2, 0, 50),

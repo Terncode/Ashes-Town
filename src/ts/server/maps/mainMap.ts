@@ -849,6 +849,9 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addScreen(setOverrideZ(entities.snow7Tall(508, 1451), 69));
 		addScreen(setOverrideZ(entities.snowBorderTall1(3567, 627), 2));
 		addScreen(setOverrideZ(entities.snowBorderTall2(3156, 553), -12));
+		addSnowPile(entities.snowPileBig(6826, 6013));
+		addSnowPile(entities.snowPileMedium(7137, 6146));
+		addSnowPile(entities.snowPileSmall(5366, 6041));
 		addSnowPile(entities.snowPileMedium(2717, 1736));
 		addSnowPile(entities.snowPileBig(11158, 475));
 		addSnowPile(entities.snowPileSmall(10690, 901));
@@ -1378,24 +1381,95 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addScreen(entities.toysLightBlue(5238, 5397));
 		addScreen(entities.toysLightBlue(5240, 5432));
 		addScreen(entities.toysLightBlue(5236, 5466));
+
+		addScreen(entities.powergenerator1(5646, 348)); //copper caps
 	} else {
 		addDogDark(168.625, 15.5);
 
 		add(entities.deadHanged(163.15625, 232.167));
+
+		add(entities.barrel1blue(176.719, 14.375));  //copper caps
 	}
 
 	if (isChristmas || isNewYears) {
+		//saloon
+		addScreen(entities.xmasMeshuraSaloonEntrance(3420, 2040));
+		addScreen(entities.xmasMeshuraWall1(3175, 2040));
+		addScreen(entities.xmasMeshuraWall1(3272, 2040));
+		addScreen(entities.xmasMeshuraWall2(3223, 2040));
+		addScreen(entities.xmasMeshuraWall2(3335, 2040));
+		//copper caps
+		addScreen(entities.lightsourceCopperCapsTree(5530, 355));
+		addScreen(entities.lightsourceCopperCaps(5560, 355));
+		addScreen(entities.xmasMeshuraTrader1(5472, 504));
+		addScreen(entities.xmasMeshuraTrader2(5568, 504));
+		//nitro
+		addScreen(entities.lightsourceNitro1(3230, 528));
+		addScreen(entities.lightsourceNitro2(3137, 552));
+		addScreen(entities.lightsourceNitro3(3133, 533));
+		//fences
+		addScreen(entities.xmasMeshuraDetailedLong(3880, 447));
+		addScreen(entities.xmasMeshuraWall1(4643, 306));
+		addScreen(entities.xmasMeshuraDetailed(5029, 369));
+		addScreen(entities.xmasMeshuraDetailed(5175, 328));
+		addScreen(entities.xmasMeshuraDetailed(5627, 207));
+		addScreen(entities.xmasMeshuraDetailedLong(5463, 207));
+		addScreen(entities.xmasMeshuraDetailed(6139, 162));
+		addScreen(entities.xmasMeshuraWall1(8842, 1446));
+		addScreen(entities.xmasMeshuraDetailed(8134, 1633));
+		addScreen(entities.xmasMeshuraDetailedLong(7482, 1444));
+		addScreen(entities.xmasMeshuraWall1(6060, 1441));
+		addScreen(entities.xmasMeshuraDetailedLong(4817, 1632));
+		addScreen(entities.xmasMeshuraDetailed(3984, 1450));
+		addScreen(entities.xmasMeshuraWall1(4132, 1444));
+		addScreen(entities.xmasMeshuraDetailed(3555, 2220));
+		addScreen(entities.xmasMeshuraDetailedLong(3999, 2268));
+		addScreen(entities.xmasMeshuraWall1(4152, 2115));
+		addScreen(entities.xmasMeshuraDetailed(3858, 2604));
+		addScreen(entities.xmasMeshuraDetailed(1613, 1500));
+		addScreen(entities.xmasMeshuraDetailed(2501, 1356));
+		addScreen(entities.xmasMeshuraDetailed(1420, 2076));
+		addScreen(entities.xmasMeshuraDetailed(1389, 2385));
+		addScreen(entities.xmasMeshuraDetailedLong(2440, 3120));
+		addScreen(entities.xmasMeshuraWall1(2571, 3240));
+		addScreen(entities.xmasMeshuraWall1(2996, 2988));
+		//utility poles
+		addScreen(setOverrideZ(entities.xmasMeshuraWall1(3825, 1440), 112));
+		addScreen(setOverrideZ(entities.xmasMeshuraWall2(4305, 1440), 112));
+		addScreen(setOverrideZ(entities.xmasMeshuraWall1(4785, 1440), 112));
+		addScreen(setOverrideZ(entities.xmasMeshuraWall2(5265, 1440), 112));
+		addScreen(setOverrideZ(entities.xmasMeshuraWall1(5745, 1440), 112));
+		addScreen(setOverrideZ(entities.xmasMeshuraWall2(6225, 1440), 112));
+		addScreen(setOverrideZ(entities.xmasMeshuraWall1(6705, 1440), 112));
+		addScreen(setOverrideZ(entities.xmasMeshuraWall2(7185, 1440), 112));
+		addScreen(setOverrideZ(entities.xmasMeshuraWall1(7665, 1440), 112));
+		addScreen(setOverrideZ(entities.xmasMeshuraWall2(8145, 1440), 112));
+		addScreen(setOverrideZ(entities.xmasMeshuraWall1(8625, 1440), 112));
+		addScreen(setOverrideZ(entities.xmasMeshuraWall1(8593, 5568), 112));
+		addScreen(setOverrideZ(entities.xmasMeshuraWall2(8113, 5568), 112));
+		addScreen(setOverrideZ(entities.xmasMeshuraWall1(7633, 5568), 112));
+		addScreen(setOverrideZ(entities.xmasMeshuraWall2(7153, 5568), 112));
+		addScreen(setOverrideZ(entities.xmasMeshuraWall1(6673, 5568), 112));
+		addScreen(setOverrideZ(entities.xmasMeshuraWall2(6193, 5568), 112));
+		addScreen(setOverrideZ(entities.xmasMeshuraWall1(5713, 5568), 112));
+		addScreen(setOverrideZ(entities.xmasMeshuraWall2(5233, 5568), 112));
+		addScreen(setOverrideZ(entities.xmasMeshuraWall1(4753, 5568), 112));
+		addScreen(setOverrideZ(entities.xmasMeshuraWall2(4273, 5568), 112));
+		addScreen(setOverrideZ(entities.xmasMeshuraWall1(3793, 5568), 112));
+		addScreen(setOverrideZ(entities.xmasMeshuraWall2(3313, 5568), 112));
+		addScreen(setOverrideZ(entities.xmasMeshuraWall1(2833, 5568), 112));
+		addScreen(setOverrideZ(entities.xmasMeshuraWall1(3057, 1992), 112));//saloon
+
+		addScreen(setOverrideZ(entities.xmasMeshuraSaloonEntrance(1256, 1032), -9)); //guard post mil base
+		addScreen(setOverrideZ(entities.xmasMeshuraSaloonEntrance(2058, 5232), -9)); //guard post dock
+
+		addScreen(entities.xmasDeadRanger(7154, 6141));
+
+		//!old
 		add(entities.giftBig1NoCol(80.625, 97.125));
 		add(entities.xmasTreeTiny3(83.34375, 97.875));
 		add(entities.gift4(80.46875, 97.8));
 		add(entities.gift3(83.84375, 97.209));
-
-		add(entities.lightsourceCopperCaps(105.25, 56.625));
-		add(entities.lightsourceCopperCapsTree(104.28125, 56.625));
-		add(entities.powergenerator1(107.84375, 56.042));
-		add(entities.lightsourceNitro1(88.719, 28.75));
-		add(entities.lightsourceNitro2(85.90625, 29.75));
-		add(entities.lightsourceNitro3(85.78125, 28.55));
 
 		add(entities.xmasMeshuraUtility1(110.0625, 86));
 		add(entities.xmasMeshuraUtility2(110.0625, 86));
@@ -1403,28 +1477,8 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.xmasMeshuraUtility4(110.0625, 86));
 		add(entities.xmasMeshuraUtility5(110.0625, 86));
 
-		add(entities.xmasMeshuraTrader1(newX + 37, newY + 48));
-		add(entities.xmasMeshuraTrader2(newX + 40, newY + 48));
 
 		addSnowPile(entities.xmasDeadRanger(newX + 134.91, 19.46));
-
-		addSnowPile(entities.xmasMeshuraSaloonEntrance(106.875, 85));
-
-		addSnowPile(entities.xmasMeshuraWall1(99.21875, 85));
-		addSnowPile(entities.xmasMeshuraWall2(100.71875, 85));
-		addSnowPile(entities.xmasMeshuraWall1(102.25, 85));
-		addSnowPile(entities.xmasMeshuraWall2(104.21875, 85));
-
-		add(entities.xmasMeshuraDetailed(117, 34.625));
-		add(entities.xmasMeshuraDetailedLong(88.875, 21.625));
-		add(entities.xmasMeshuraDetailedLong(newX + 100, 42.625));
-		add(entities.xmasMeshuraDetailed(newX + 48, newY + 75));
-		add(entities.xmasMeshuraDetailed(172.46875, 115.584));
-		add(entities.xmasMeshuraDetailedLong(newX + 46, newY + 53));
-		add(entities.xmasMeshuraDetailedLong(newX + 65, 86));
-		add(entities.xmasMeshuraDetailedLong(154.43, 115.58));
-		add(entities.xmasMeshuraDetailedLong(newX + 64, newY + 76));
-		add(entities.xmasMeshuraDetailedLong(newX + 55, newY + 76));
 	}
 
 	if (isNewYears) {
@@ -4087,7 +4141,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.mm2broke3(103.469, 22));
 	add(entities.mm2broke2(103.063, 22));
 	add(entities.mm2door(98.78125, 23));
-	add(entities.gunsmithGunrack(101.156, 22));
+	add(entities.gunsmithGunrack(101.157, 22));
 	add(entities.table1wide(102.906, 23.125));
 	add(entities.gunsmithRifle(102.875, 23.125));
 	add(entities.powergenerator1(97.375, 23.067));
@@ -4155,7 +4209,6 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.crate1B(177.719, 14.417));
 	add(entities.crate1ATall2(177.469, 14.417));
 	tentSquare(174, 14.75, 'brown', true, add);
-	add(entities.barrel1blue(176.719, 14.375));
 	add(entities.crate3ASide(178.531, 14.833));
 	add(entities.crate2A(177.531, 15.25));
 	add(entities.crate3BSideTall(178.531, 14.833));
