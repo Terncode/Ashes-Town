@@ -302,7 +302,7 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	addEntities(entities.tree(34.09375, 45.875, 0));
 	tentTriangle(30.9375, 46, 'blue', 'down', add);
 	add(entities.table1wide(31.563, 42.750));
-	add(entities.tablefan2(31.031, 43.208));
+	add(entities.tablefan2(31.031, 43.209));
 	add(entities.terminal1down(31.625, 42.792));
 	add(entities.stableLibraryBookPile2(30.750, 43.167));
 	add(entities.sparkleCola1Tall(31.000, 43.917));
