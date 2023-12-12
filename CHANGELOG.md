@@ -1,3 +1,29 @@
+#### v1.26.0 12-12-2023
+- Winter! 
+- Added Player versus Player combat: <br>— Added option to enable PvP in party <br>— Added randomized spawn locations during PvP
+- In-game map: <br>— Added icons of various locations <br>— Added location and trader labels <br>— Added center-on-player button <br>— Increased player icon <br>— Position and zoom now does not reset when reopening map
+- Added patterns to some sleeves
+- Updated main map
+- Updated Police Patrol Station interior
+- Updated Police Patrol Station NPCs
+- Updated Team section
+- Improved colliders of some objects
+- Improved back mane #29
+- Improved sprites
+- Increased Copper Caps' interact area
+- Fixed issues with updating party leader
+- Fixed some issues related to party
+- Fixed some other issues with hiding players
+- Fixed NPCs not being able to attack player in some cases
+- Fixed issues related to inventory and held items
+- Fixed screen effects setting missing from in-game settings
+- Fixed landmines healing players
+- Fixed layering issues with back mane #31
+- Fixed disabling UI not hiding in-game map button
+- Fixed being able to open in-game map in character editor
+- Fixed labels of sewers signs pointing to old map locations
+- Fixed map errors
+
 #### v1.25.2 10-28-2023
 - Added back view of fridges to house items
 - Fixed various issues with party
