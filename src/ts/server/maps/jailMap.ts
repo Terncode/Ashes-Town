@@ -1,15 +1,15 @@
 import * as fs from 'fs';
 import { pathTo } from '../paths';
 //import { sample } from 'lodash';
-import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
+import { ServerMap, MapUsage } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators, mainMinimapMap } from './utils/mapUtils';
+import { addSpawnPointIndicators, createAddToMap, mainMinimapMap } from './utils/mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { UpdateController, WallController } from '../controllers';
 import { TileType, WallType, /*LeaveReason*/ } from '../../common/interfaces/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
-import { setFacingRight } from '../../common/entities/entityUtils';
+import { setFacingRight, setOverrideZ } from '../../common/entities/entityUtils';
 import { lDeathOutOfBounds } from '../localization/langMisc';
 import { killPlayer } from '../playerUtils';
 import { createNPCNeutral } from '../npc/NPCNeutral';
@@ -31,7 +31,7 @@ export function createJailMap(world: World): ServerMap {
 	deserializeMap(map, mapData);
 	map.spawns.set('jail', rect(6, 21.5, 3, 0.5));
 
-	const add = (entity: ServerEntity) => world.addEntity(entity, map);
+	const { addScreen, addWorld: add } = createAddToMap(world, map);
 
 	const npcs = [
 		createNPCNeutral([
@@ -171,7 +171,7 @@ export function createJailMap(world: World): ServerMap {
 
 		add(entities.floorlampOn(16.625, 14.125));
 
-		add(entities.chemStation(18.313, 13.875));
+
 		add(entities.table1metalstableonlyDouble(10.25, 9.625));
 		add(entities.gunsmithRifleFlippedTall(10.21875, 9.833333333333334));
 		add(entities.stableLibraryBookOpen2(11.34375, 9.583333333333334));
@@ -272,6 +272,9 @@ export function createJailMap(world: World): ServerMap {
 	add(entities.jailDoor(5.28125, 5.125));
 	add(entities.terminalStableOffline(4.3125, 5.125));
 
+	addScreen(setFacingRight(setOverrideZ(entities.chemStation(574, 331), 46)));
+	addScreen(entities.chemProbirki(554, 340));
+
 	add(entities.jailBed(13.3125, 5.125));
 	add(entities.jailBedSide1(13.3125, 5.125));
 	add(entities.jailBedSide2(13.3125, 5.125));
@@ -334,16 +337,15 @@ export function createJailMap(world: World): ServerMap {
 	add(entities.locker1metalside(4.46875, 18.417));
 	add(entities.locker1metalside(4.53125, 17.583));
 
-	add(entities.terminal1right(17.5, 13.792));
+	addScreen(setOverrideZ(entities.terminal1right(560, 332), 6));
 	add(entities.terminal1rightTall(21.000, 15.125));
 	add(entities.terminal1rightTall(20.81250, 18.833));
 	add(entities.terminal1rightTall(17.12500, 19.000));
 	add(entities.flowerpot1tall(20.18750, 13.917));
-	add(entities.mug1Tall2(17.375, 14.042));
+	addScreen(entities.mug1Tall2(552, 332));
 	add(setFacingRight(entities.mug1Tall1(23.62500, 13.375)));
 	add(entities.mug1Tall1(21.40625, 18.292));
-	add(entities.clipboardLying(19.313, 13.750));
-	add(entities.stableLibraryBookPile2Tall(16.938, 13.750));
+	addScreen(setOverrideZ(entities.stableLibraryBookPile2Tall(608, 330), 4));
 	add(entities.floorhanger(4.5625, 13.66));
 	add(entities.gascan2RightAngle(25.59375, 15.208));
 	add(entities.gastank3Small(26.03125, 14.625));

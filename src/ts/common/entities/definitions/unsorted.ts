@@ -2121,7 +2121,8 @@ export const terminal2Green = doodad(n('terminal2Green'), sprites.terminal_green
 export const testvisor1 = collectable(n('testvisor1'), sprites.testing6_visor1, 0, mixPickable(32, 43));
 export const testvisor2 = collectable(n('testvisor2'), sprites.testing6_visor2, 0, mixPickable(32, 45));
 
-export const chemStation = doodad(n('chemStation'), sprites.chems, 25, 54, 0);
+export const chemStation = doodad(n('chemStation'), sprites.chems, 36, 24, 0);
+export const chemProbirki = doodad(n('chemProbirki'), sprites.probirki, 12, 8, 0);
 
 export const movecart = doodad(n('movecart'), sprites.misc4_cart, 28, 25, 0, mixColliderRect(-37, -13, 71, 17));
 export const movecartBlood = doodad(n('movecartBlood'), sprites.blood_cartblood, 10, 25, 0, mixOrder(1));
