@@ -77,6 +77,7 @@ import { ServerServices } from './services/clientServices';
 import { IAccount } from '../common/interfaces/dbInterfaces';
 import { ServerConfig, ServerLiveSettings } from '../common/interfaces/settingsInterfaces';
 import { Season, Holiday, Weather } from '../common/interfaces/commonInterfaces';
+import { getAndFixCharacterState, updatePonyFromState } from './characterUtils';
 
 interface AddedEntity {
 	name: string;
@@ -796,6 +797,11 @@ export class World {
 		} else {
 			client.pony.id = this.getNewEntityId();
 		}
+
+		// TODO: Fully move previous state update here?
+		const state = getAndFixCharacterState(this.server, client.character, client.account, this);
+		updatePonyFromState(client.pony, state);
+		client.characterState = state;
 
 		client.myEntity(client.pony.id, client.characterName, client.character.info!, client.characterId, client.pony.__crc || 0);
 
