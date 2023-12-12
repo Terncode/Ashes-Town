@@ -360,6 +360,9 @@ export class gameMapModal implements OnInit, OnDestroy {
 		event.preventDefault();
 		event.stopPropagation();
 		this.lastMouseDown = point(event.touches[0].clientX, event.touches[0].clientY);
+		const xx = this.screenToWorldX(event.touches[0].clientX);
+		const yy = this.screenToWorldY(event.touches[0].clientY);
+		this.checkHovers(xx, yy);
 	}
 
 	@HostListener('window:resize')
@@ -560,6 +563,7 @@ export class gameMapModal implements OnInit, OnDestroy {
 	center() {
 		this.offset.x = (((this.location.x * this.scale) * ((tileWidth / this.scale) / 4)) - ((window.innerWidth / this.scale) * 0.9) / 2);
 		this.offset.y = (((this.location.y * this.scale) * ((tileHeight / this.scale) / 4)) - ((window.innerHeight / this.scale) * 0.9) / 2);
+		this.redraw = true;
 	}
 	setZoom(scale: number, x?: number, y?: number) {
 		const currentScale = this.scale;
