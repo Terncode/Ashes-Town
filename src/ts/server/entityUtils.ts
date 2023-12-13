@@ -309,7 +309,7 @@ export function findIntersectingEntityByBounds(map: ServerMap, entity: ServerEnt
 			const region = getRegion(map, ix, iy);
 
 			for (const e of region.entities) {
-				if (e !== entity && !isDecal(e) && !isCritter(e) && boundsIntersect(entity.x, entity.y, entity.bounds, e.x, e.y, e.bounds)) {
+				if (e !== entity && !isDecal(e) && !isCritter(e) && boundsIntersect(entity.x, entity.y, entity.rtBounds.bounds, e.x, e.y, e.rtBounds.bounds)) {
 					return e;
 				}
 			}

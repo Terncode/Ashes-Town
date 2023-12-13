@@ -3,6 +3,7 @@ import { ENTITY_TYPE_LIMIT } from '../constants';
 import { EntityDescriptor, CreateEntityMethod, Rect, Entity, EntityOptions, EntityWorldState, CreateEntity, defaultWorldState, MixinEntity, PaletteManager, EntityFlags, PaletteRenderable } from '../interfaces/interfaces';
 import { setPaletteManager } from '../paletteManager';
 import { mixInteract, mixDraw, mixFlags } from './mixins';
+import { cloneDeep } from '../utils';
 
 export const emptyOptions = {};
 export const entities: EntityDescriptor[] = [];
@@ -18,7 +19,7 @@ export const longHoldItems = new Set<number>();
 export const collectableInteractive = mixInteract(-8, -12, 16, 16, 1.5);
 
 export function createBaseEntity(type: number, id: number, x: number, y: number): Entity {
-	return { id, type, x, y, z: 0, vx: 0, vy: 0, depth: 0, order: 0, state: 0, playerState: 0, flags: 0, timestamp: 0 };
+	return { id, type, x, y, z: 0, vx: 0, vy: 0, depth: 0, order: 0, state: 0, playerState: 0, flags: 0, timestamp: 0, rtBounds: {}, bounds: {} };
 }
 
 function createEntity(
@@ -30,7 +31,26 @@ function createEntity(
 		throw new Error(`Invalid entity type ${type}`);
 	}
 
-	return descriptor.create(createBaseEntity(type, id, x, y), options, worldState);
+	const entity = descriptor.create(createBaseEntity(type, id, x, y), options, worldState);
+	if (entity.bounds.bounds) {
+		entity.rtBounds.bounds = cloneDeep(entity.bounds.bounds);
+	}
+	if (entity.bounds.interactBounds) {
+		entity.rtBounds.interactBounds = cloneDeep(entity.bounds.interactBounds);
+	}
+	if (entity.bounds.lightBounds) {
+		entity.rtBounds.lightBounds = cloneDeep(entity.bounds.lightBounds);
+	}
+	if (entity.bounds.lightSpriteBounds) {
+		entity.rtBounds.lightSpriteBounds = cloneDeep(entity.bounds.lightSpriteBounds);
+	}
+	if (entity.bounds.collidersBounds) {
+		entity.rtBounds.collidersBounds = cloneDeep(entity.bounds.collidersBounds);
+	}
+	if (entity.bounds.triggerBounds) {
+		entity.rtBounds.triggerBounds = cloneDeep(entity.bounds.triggerBounds);
+	}
+	return entity;
 }
 
 function register(typeName: string, create: CreateEntity): CreateEntityMethod {
@@ -89,11 +109,11 @@ function checkEntity(entity: Entity) {
 		console.error('missing bounds for', getEntityTypeName(entity.type), entity);
 	}
 
-	if (entity.drawLight && !entity.lightBounds) {
+	if (entity.drawLight && !entity.bounds.lightBounds) {
 		console.error('missing lightBounds for', getEntityTypeName(entity.type), entity);
 	}
 
-	if (entity.drawLightSprite && !entity.lightSpriteBounds) {
+	if (entity.drawLightSprite && !entity.bounds.lightSpriteBounds) {
 		console.error('missing lightSpriteBounds for', getEntityTypeName(entity.type), entity);
 	}
 }

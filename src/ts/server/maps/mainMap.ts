@@ -9879,6 +9879,8 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.lanternOnWall(142, 207.375));
 	add(entities.lanternOn(123.4375, 212.25));
 
+	addScreen(setOverrideZ(entities.snow2Tall(3470, 2052), 125));
+
 	const ghoulWeapons = [
 		weapons.wpnMeleeNPCGhoulbite
 	];

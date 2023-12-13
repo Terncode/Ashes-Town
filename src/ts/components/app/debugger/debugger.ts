@@ -164,7 +164,7 @@ export class Debugger implements OnInit {
 				if (this.game.__player) {
 					const bounds = getInteractBounds(this.game.__player);
 					const entities = this.game.__map.__entities.filter(e =>
-						e !== this.game.__player && boundsIntersect(e.x, e.y, e.bounds, 0, 0, bounds));
+						e !== this.game.__player && boundsIntersect(e.x, e.y, e.rtBounds.bounds, 0, 0, bounds));
 
 					if (entities.length) {
 						const entity = entities[0];

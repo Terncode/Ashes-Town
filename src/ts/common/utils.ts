@@ -486,8 +486,8 @@ export function distance(a: Point, b: Point): number {
 }
 
 export function entitiesIntersect(a: Entity, b: Entity): boolean {
-	const aBounds = a.bounds;
-	const bBounds = b.bounds;
+	const aBounds = a.rtBounds.bounds;
+	const bBounds = b.rtBounds.bounds;
 
 	if (!aBounds || !bBounds) {
 		return false;

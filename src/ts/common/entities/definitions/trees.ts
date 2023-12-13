@@ -37,7 +37,7 @@ function createTree(
 	name: string, offsetX: number, offsetY: number, crownOffset: number,
 	{ cover, stumpCollider, trunkCollider, crownCollider, variants }: TreeParams,
 ): [CreateTreeMethod, CreateEntityMethod[], (CreateEntityMethod | undefined)[], CreateEntityMethod[]] {
-	const trunkCover: MixinEntity = base => base.coverBounds = cover;
+	const trunkCover: MixinEntity = base => base.rtBounds.coverBounds = cover;
 	const crownCover = mixCover(cover.x, cover.y - crownOffset, cover.w, cover.h);
 	const crownFlags = mixServerFlags(ServerFlags.TreeCrown);
 	const crownMinimap = mixMinimap(0x386c4fff, rect(-1, -1, 3, 3), 2);

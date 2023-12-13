@@ -1,23 +1,52 @@
 import { PONY_TYPE, tileHeight, tileWidth } from './constants';
 import { isHidden } from './entities/entityUtils';
 import { Entity, Point, EntityFlags, EntityState, Rect, WorldMap, CreateEntityMethod } from './interfaces/interfaces';
-import { rectToScreen } from './positionUtils';
+import { rectToScreen, toScreenY } from './positionUtils';
 import { contains, hasFlag, boundsIntersect } from './utils';
 
 export function pickAny(entity: Entity, point: Point): boolean {
-	let bounds = entity.interactBounds || entity.bounds;
+	let bounds = entity.rtBounds.interactBounds || entity.rtBounds.bounds;
 	return !!bounds && contains(entity.x, entity.y, bounds, point, entity.z);
 }
 
 export function getAnyBounds(entity: Entity) {
 	return [
-		entity.interactBounds,
-		entity.bounds,
-		entity.lightBounds,
-		entity.lightSpriteBounds,
-		entity.collidersBounds,
-		entity.triggerBounds && rectToScreen(entity.triggerBounds),
+		entity.rtBounds.interactBounds,
+		entity.rtBounds.bounds,
+		entity.rtBounds.lightBounds,
+		entity.rtBounds.lightSpriteBounds,
+		entity.rtBounds.collidersBounds,
+		entity.rtBounds.triggerBounds && rectToScreen(entity.rtBounds.triggerBounds),
 	].filter(x => x && x.w > 0 && x.h > 0)[0];
+}
+
+export function updateEntityRuntimeBounds(entity: Entity) {
+
+	const entityBounds:[Rect | undefined, Rect | undefined][] = [
+		[entity.bounds.interactBounds, entity.rtBounds.interactBounds],
+		[entity.bounds.bounds, entity.rtBounds.bounds],
+		[entity.bounds.lightBounds, entity.rtBounds.lightBounds],
+		[entity.bounds.lightSpriteBounds, entity.rtBounds.lightSpriteBounds],
+		[entity.bounds.collidersBounds, entity.rtBounds.collidersBounds],
+		[entity.bounds.triggerBounds, entity.rtBounds.triggerBounds],
+	]
+
+	let x = 0;
+	let y = 0;
+	if (hasFlag(entity.state, EntityState.FacingRight) && entity.type !== PONY_TYPE) {
+		x += (entity.drawableX || 0) + (entity.bounds.bounds?.w || 0);
+	}
+
+	if (hasFlag(entity.state, EntityState.OverrideZ)) {
+		y += toScreenY(entity.z) * 0.85;
+	}
+
+	for (const [originalBounds, runtimeBounds] of entityBounds) {
+		if (runtimeBounds && originalBounds ) {
+			runtimeBounds.x = originalBounds.x - x;
+			runtimeBounds.y = originalBounds.y - y;
+		}
+	}
 }
 
 function pickAnyEvenLights(entity: Entity, point: Point): boolean {
@@ -47,7 +76,7 @@ function pickByBounds(entity: Entity, rect: Rect, pickHidden: boolean): boolean 
 	if ((entity.flags & EntityFlags.Interactive) === 0 || (isHidden(entity) && !pickHidden)) {
 		return false;
 	} else {
-		const bounds = entity.interactBounds || entity.bounds;
+		const bounds = entity.rtBounds.interactBounds || entity.rtBounds.bounds;
 		return !!bounds && boundsIntersect(entity.x, entity.y, bounds, 0, 0, rect);
 	}
 }

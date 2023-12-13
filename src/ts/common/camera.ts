@@ -108,7 +108,7 @@ export function isBoundsVisible(camera: Camera, bounds: Rect | undefined, x: num
 }
 
 export function isEntityVisible(camera: Camera, entity: Entity): boolean {
-	return isBoundsVisible(camera, entity.bounds, entity.x, entity.y);
+	return isBoundsVisible(camera, entity.rtBounds.bounds, entity.x, entity.y);
 }
 
 function isChatBaloonAboveScreenTop(camera: Camera, entity: Entity) {
@@ -116,7 +116,7 @@ function isChatBaloonAboveScreenTop(camera: Camera, entity: Entity) {
 }
 
 export function isChatVisible(camera: Camera, entity: Entity): boolean {
-	return isBoundsVisible(camera, entity.bounds, entity.x, entity.y)
+	return isBoundsVisible(camera, entity.rtBounds.bounds, entity.x, entity.y)
 		&& !isChatBaloonAboveScreenTop(camera, entity);
 }
 

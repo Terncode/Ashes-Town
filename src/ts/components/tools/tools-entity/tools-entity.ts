@@ -665,13 +665,13 @@ function drawMixin(sprite: PaletteRenderable, dx: number, dy: number, paletteInd
 	const bounds = getRenderableBounds(sprite, dx, dy);
 
 	if (SERVER && !TESTS)
-		return { bounds };
+		return { bounds: {bounds}, rtBounds: {bounds} };
 
 	const defaultPalette = sprite.shadow && createPaletteForPaletteManager(sprites.defaultPalette);
 	const palette = createPaletteForPaletteManager(att(sprite.palettes, paletteIndex));
 
 	return {
-		bounds,
+		bounds: {bounds}, rtBounds: {bounds},
 		draw(this: Entity, batch: PaletteSpriteBatch, options: DrawOptions) {
 			const x = toScreenX(this.x + (this.ox || 0)) - dx;
 			const y = toScreenYWithZ(this.y + (this.oy || 0), this.z + (this.oz || 0)) - dy;

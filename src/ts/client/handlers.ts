@@ -45,6 +45,7 @@ import { containsCyrillic } from '../common/stringUtils';
 import { decodeStringFromUint8Array } from '../common/binary/binaryUTF8';
 import { createBinaryReader, readUint16, readUint32, readUint8 } from '../common/binary/binaryReader';
 import { createPaletteForPaletteManager, mockPaletteManager } from '../common/paletteManager';
+import { updateEntityRuntimeBounds } from '../common/bounds';
 
 
 function log(message: string) {
@@ -116,19 +117,19 @@ function handleAddEntity(game: PonyTownGame, update: DecodedUpdate, initial: boo
 		}
 		if (options.size && options.size !== 1) {
 			entity.drawingOptions.size = options.size;
-			if (entity.interactBounds) {
-				const w = entity.interactBounds.w * options.size;
-				const h = entity.interactBounds.h * options.size;
-				const x = entity.interactBounds.x * options.size;
-				const y = entity.interactBounds.y * options.size;
-				entity.interactBounds = rect(x, y, w, h);
+			if (entity.bounds.interactBounds) {
+				const w = entity.bounds.interactBounds.w * options.size;
+				const h = entity.bounds.interactBounds.h * options.size;
+				const x = entity.bounds.interactBounds.x * options.size;
+				const y = entity.bounds.interactBounds.y * options.size;
+				entity.bounds.bounds = rect(x, y, w, h);
 			}
 		}
 	}
 	if (options.npc) {
 		entity.npc = options.npc;
 		if (options.npcInteractBounds) {
-			entity.interactBounds = options.npcInteractBounds;
+			entity.bounds.interactBounds = options.npcInteractBounds;
 		}
 	}
 	if (options.nameVisible) {
@@ -150,6 +151,8 @@ function handleAddEntity(game: PonyTownGame, update: DecodedUpdate, initial: boo
 	if (action !== undefined) {
 		handleAction(game, id, action);
 	}
+
+	updateEntityRuntimeBounds(entity);
 }
 
 export function handleUpdateEntity(game: PonyTownGame, update: DecodedUpdate) {
@@ -292,6 +295,7 @@ export function handleUpdateEntity(game: PonyTownGame, update: DecodedUpdate) {
 
 
 		applyIfSelected(game, id);
+		updateEntityRuntimeBounds(entity);
 	} else {
 		log(`handleUpdateEntity: missing entity: ${id}`);
 	}
@@ -408,7 +412,7 @@ function createItemEntity(options: any, id: number, x: number, y: number, palett
 	entity.name = names;
 	entity.items = items;
 	entity.id = id;
-	entity.bounds = rect(-7, -7, 21, 21);
+	entity.bounds.bounds = rect(-7, -7, 21, 21);
 	if (!SERVER || TESTS) {
 		for (const item of inventoryItems) {
 			let sprite = item.icon && item.icon.sprite;
@@ -524,9 +528,9 @@ function createItemEntity(options: any, id: number, x: number, y: number, palett
 					rects.push(r);
 				}
 			}
-			entity.lightBounds = mergeRects(rects);
-			entity.lightBounds.y -= lightOffset;
-			entity.lightBounds.h += lightOffset;
+			entity.bounds.lightBounds = mergeRects(rects);
+			entity.bounds.lightBounds.y -= lightOffset;
+			entity.bounds.lightBounds.h += lightOffset;
 			entity.drawLight = function (batch, options) {
 				//const [x, y] = getXY(this);
 				const x = cx;
@@ -555,9 +559,9 @@ function createItemEntity(options: any, id: number, x: number, y: number, palett
 			entity.lightSpriteX = Math.min(...lightEntities.map(e => e.icon!.lightSprite!.dx));
 			entity.lightSpriteY = Math.min(...lightEntities.map(e => e.icon!.lightSprite!.dy));
 			entity.lightSpriteColor = 0xffffffff;
-			entity.lightSpriteBounds = mergeRects(lightEntities.map(e => getBounds(e.icon!.lightSprite!.sprite, -e.icon!.lightSprite!.dx, -e.icon!.lightSprite!.dy)));
-			entity.lightSpriteBounds.y -= lightOffset;
-			entity.lightSpriteBounds.h += lightOffset;
+			entity.bounds.lightSpriteBounds = mergeRects(lightEntities.map(e => getBounds(e.icon!.lightSprite!.sprite, -e.icon!.lightSprite!.dx, -e.icon!.lightSprite!.dy)));
+			entity.bounds.lightSpriteBounds.y -= lightOffset;
+			entity.bounds.lightSpriteBounds.h += lightOffset;
 			entity.drawLightSprite = function(batch, options) {
 				const x = cx;
 				const y = cy;

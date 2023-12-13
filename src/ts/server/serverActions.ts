@@ -220,7 +220,6 @@ export class ServerActions implements IServerActions, SocketServer {
 	interact(entityId: number) {
 		validateNumber(entityId, 'entityId');
 		//validateBoolean(shift, 'shift');
-
 		this.updateLastAction();
 
 		if (this.client.isSwitchingMap || this.client.dead)

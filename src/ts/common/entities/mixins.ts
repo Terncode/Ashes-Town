@@ -55,7 +55,7 @@ function getBoundsForFrames(frames: (Sprite | undefined)[], dx: number, dy: numb
 	return frames.reduce((bounds, f) => f ? addRects(bounds, getBounds(f, dx, dy)) : bounds, rect(0, 0, 0, 0));
 }
 
-export function pickable(pickableX: number, pickableY: number): EntityPart {
+export function pickable(pickableX: number, pickableY: number): Omit<EntityPart, 'bounds' | 'rtBounds'> {
 	return { pickableX, pickableY };
 }
 
@@ -74,7 +74,7 @@ export function mixTrigger(tileX: number, tileY: number, tileW: number, tileH: n
 	const bounds = rect(x, y, w, h);
 
 	return base => {
-		base.triggerBounds = bounds;
+		base.bounds.triggerBounds = bounds;
 		base.triggerTall = tall;
 		base.triggerOn = false;
 	};
@@ -197,7 +197,7 @@ export function mixColliders(...list: Collider[]): MixinEntity {
 	return base => {
 		base.flags |= EntityFlags.CanCollideWith;
 		base.colliders = list;
-		base.collidersBounds = bounds;
+		base.bounds.collidersBounds = bounds;
 	};
 }
 
@@ -362,7 +362,7 @@ export function mixInteract(x: number, y: number, w: number, h: number, interact
 
 	return base => {
 		base.flags |= EntityFlags.Interactive;
-		base.interactBounds = interactBounds;
+		base.bounds.interactBounds = interactBounds;
 		base.interactRange = interactRange;
 	};
 }
@@ -370,7 +370,7 @@ export function mixInteract(x: number, y: number, w: number, h: number, interact
 export function mixHardcodeChatBounds(x: number, y: number, w: number, h: number): MixinEntity {
 	return base => {
 		if (!SERVER) {
-			base.chatBounds = rect(x, y, w, h);
+			base.bounds.chatBounds = rect(x, y, w, h);
 		}
 	};
 }
@@ -406,7 +406,7 @@ export function mixAnimation(
 	const lightSpriteBounds = lightSprite ? getBoundsForFrames(lightSprite.frames, -dx, -dy) : rect(0, 0, 0, 0);
 
 	if (SERVER && !TESTS) {
-		return base => base.bounds = bounds;
+		return base => base.bounds.bounds = bounds;
 	}
 
 	return base => {
@@ -440,7 +440,7 @@ export function mixAnimation(
 			}
 		};
 
-		base.bounds = bounds;
+		base.bounds.bounds = bounds;
 		base.palettes = [];
 		defaultPalette && base.palettes.push(defaultPalette);
 		palette && base.palettes.push(palette);
@@ -508,7 +508,7 @@ export function mixAnimation(
 
 		if (lightSprite) {
 			base.lightSpriteColor = WHITE;
-			base.lightSpriteBounds = lightSpriteBounds;
+			base.bounds.lightSpriteBounds = lightSpriteBounds;
 			base.drawLightSprite = function (batch, options) {
 				const frame = getFrame(options);
 				const frameSprite = lightSprite.frames[frame];
@@ -537,7 +537,7 @@ export function mixDrawWindow(
 	const bounds = getRenderableBounds(sprite, dx, dy);
 
 	return base => {
-		base.bounds = bounds;
+		base.bounds.bounds = bounds;
 
 		if (!SERVER || TESTS) {
 			const defaultPalette = sprite.shadow && createPaletteForPaletteManager(sprites.defaultPalette);
@@ -570,7 +570,7 @@ export function mixDraw(sprite: PaletteRenderable, dx: number, dy: number, palet
 	const bounds = getRenderableBounds(sprite, dx, dy);
 
 	return base => {
-		base.bounds = bounds;
+		base.bounds.bounds = bounds;
 		base.drawableX = dx;
 		base.drawableY = dy;
 		if (!SERVER || TESTS) {
@@ -691,7 +691,7 @@ export function mixDrawSeasonal(setup: MixDrawSeasonal): MixinEntity {
 	const newYears = setupHoliday(setup.newYears);
 
 	return (base, _, worldState) => {
-		base.bounds = bounds;
+		base.bounds.bounds = bounds;
 
 		if (!SERVER || TESTS) {
 			let season = Season.Summer;
@@ -822,7 +822,7 @@ export function mixDrawDirectionSign(): MixinEntity {
 		const max = clamp(Math.max(w.length, e.length, s.length, n.length), 3, 5);
 		const boundsH = 7 + max * 11;
 
-		base.bounds = rect(-20, -boundsH, 40, boundsH);
+		base.bounds.bounds = rect(-20, -boundsH, 40, boundsH);
 		base.options = options;
 
 		if (SERVER && !TESTS)
@@ -894,7 +894,7 @@ export function mixLight(color: number, dx: number, dy: number, w: number, h: nu
 			base.lightTarget = 1;
 			base.lightScaleAdjust = 1;
 			const adjustedScale = base.lightScale * base.lightScaleAdjust * LIGHT_VOLUME_SCALE;
-			base.lightBounds = rect(-(dx + w / 2), -(dy + h / 2), w * adjustedScale, h * adjustedScale);
+			base.bounds.lightBounds = rect(-(dx + w / 2), -(dy + h / 2), w * adjustedScale, h * adjustedScale);
 			base.drawLight = function (batch: SpriteBatch) {
 				if (!this.lightOn)
 					return;
@@ -934,7 +934,7 @@ export function mixLightSprite(sprite: Sprite, color: number, dx: number, dy: nu
 			base.lightSpriteX = dx;
 			base.lightSpriteY = dy;
 			base.lightSpriteColor = color;
-			base.lightSpriteBounds = getBounds(sprite, -dx, -dy);
+			base.bounds.lightSpriteBounds = getBounds(sprite, -dx, -dy);
 			base.drawLightSprite = function (batch: SpriteBatch) {
 				if (!this.lightSpriteOn)
 					return;
@@ -1009,7 +1009,7 @@ export function mixDrawRain(): MixinEntity {
 	const bounds = rect(toScreenX(-4), -sprite.h, toScreenX(8), sprite.h);
 
 	return base => {
-		base.bounds = bounds;
+		base.bounds.bounds = bounds;
 
 		if (SERVER && !TESTS)
 			return;
@@ -1038,7 +1038,7 @@ export function mixDrawShadow(sprite: PaletteRenderable, dx: number, dy: number,
 	const bounds = getRenderableBounds(sprite, dx, dy);
 
 	return base => {
-		base.bounds = bounds;
+		base.bounds.bounds = bounds;
 
 		if (!SERVER || TESTS) {
 			const defaultPalette = createPaletteForPaletteManager(sprites.defaultPalette);
@@ -1066,7 +1066,7 @@ export function mixDrawShadowless(sprite: PaletteRenderable, dx: number, dy: num
 	const bounds = getRenderableBounds(sprite, dx, dy);
 
 	return base => {
-		base.bounds = bounds;
+		base.bounds.bounds = bounds;
 
 		if (!SERVER || TESTS) {
 			const defaultPalette = createPaletteForPaletteManager(sprites.defaultPalette);
@@ -1114,7 +1114,7 @@ export function mixDrawWall(
 	// const halfBounds = getRenderableBounds(half, dx, dy2);
 
 	return base => {
-		base.bounds = fullBounds; // fullWalls ? fullBounds : halfBounds
+		base.bounds.bounds = fullBounds; // fullWalls ? fullBounds : halfBounds
 
 		if (SERVER && !TESTS)
 			return;
@@ -1151,7 +1151,7 @@ export function mixDrawSpider(
 		const bounds = { ...baseBounds };
 		bounds.y -= (height + heightOffset);
 		bounds.h += height;
-		base.bounds = bounds;
+		base.bounds.bounds = bounds;
 
 		if (SERVER && !TESTS)
 			return;
@@ -1194,7 +1194,7 @@ export function modifyCollidersToNoneFlyable(): MixinEntity {
 
 export function mixCover(x: number, y: number, w: number, h: number): MixinEntity {
 	const bounds = rect(x, y, w, h);
-	return base => base.coverBounds = bounds;
+	return base => base.bounds.coverBounds = bounds;
 }
 
 export function mixFlags(flags: EntityFlags): MixinEntity {
@@ -1207,7 +1207,7 @@ export function mixInteractAction(action: InteractAction): MixinEntity {
 
 export function mixBounds(x: number, y: number, w: number, h: number): MixinEntity {
 	const bounds = rect(x, y, w, h);
-	return base => base.bounds = bounds;
+	return base => base.bounds.bounds = bounds;
 }
 
 export function mixServerFlags(flags: ServerFlags): MixinEntity {
@@ -1250,7 +1250,7 @@ export function mixChildrenDraw(children: MixingChildOptions[]): MixinEntity {
 					const x = toWorldX(children[i].offset?.x || 0);
 					const y = toWorldY(children[i].offset?.y || 0);
 					const z = toWorldY(children[i].offset?.z || 0);
-					const child = parentEntity.children[i] ? parentEntity.children[i] : { x, y, z, id: 0, order: 0, state: 0 } as Entity;
+					const child = parentEntity.children[i] ? parentEntity.children[i] : { x, y, z, id: 0, order: 0, state: 0, bounds: {}, rtBounds: {} } as Entity;
 					for (let j = 0; j < children[i].mixins.length; j++) {
 						children[i].mixins[j](child as any, options, worldState);
 					}
@@ -1264,7 +1264,7 @@ export function mixChildrenDraw(children: MixingChildOptions[]): MixinEntity {
 					parentLinker(child, 'depth', () => parentEntity.depth);
 					parentLinker(child, 'lightSpriteOn', () => parentEntity.lightSpriteOn);
 					parentLinker(child, 'lightOn', () => parentEntity.lightOn);
-					parentLinker(child, 'coverBounds', () => parentEntity.coverBounds);
+					//parentLinker(child, 'bounds', () => parentEntity.coverBounds);
 
 					child.parent = base;
 					if (!parentEntity.children[i]) {

@@ -11,7 +11,7 @@ export const pony = registerMix(n('pony'),
 	base => {
 		base.flags = EntityFlags.Movable | EntityFlags.CanCollide;
 		base.colliders = ponyColliders;
-		base.collidersBounds = ponyCollidersBounds;
+		base.rtBounds.collidersBounds = ponyCollidersBounds;
 	},
 	mixFlags(EntityFlags.Interactive),
 	mixServerFlags(ServerFlags.DoNotSave));

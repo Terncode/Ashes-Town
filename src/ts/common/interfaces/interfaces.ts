@@ -568,21 +568,17 @@ export interface EntityPart {
 	says?: Says;
 	chatX?: number;
 	chatY?: number;
-	chatBounds?: Rect;
 
 	// interaction
-	interactBounds?: Rect;
 	interactRange?: number;
 
 	// collisions
 	colliders?: Collider[];
-	collidersBounds?: Rect;
 
 	// walkable map
 	walkable?: Walkable[];
 
 	// cover
-	coverBounds?: Rect;
 	coverLifted?: boolean;
 	coverLifting?: number;
 
@@ -590,6 +586,9 @@ export interface EntityPart {
 	pickableX?: number;
 	pickableY?: number;
 
+	rtBounds: EntityBounds;
+	bounds: EntityBounds;
+	
 	// update
 	update?(delta: number, gameTime: number): void | boolean;
 
@@ -597,7 +596,8 @@ export interface EntityPart {
 	ox?: number;
 	oy?: number;
 	oz?: number;
-	bounds?: Rect;
+	drawableX?: number;
+	drawableY?: number;
 	draw?(batch: PaletteSpriteBatch, options: DrawOptions): void;
 
 	// light
@@ -606,7 +606,6 @@ export interface EntityPart {
 	lightTarget?: number;
 	lightColor?: number;
 	lightScaleAdjust?: number;
-	lightBounds?: Rect;
 	drawLight?(batch: SpriteBatch, options: DrawOptions): void;
 
 	// light sprite
@@ -614,11 +613,9 @@ export interface EntityPart {
 	lightSpriteX?: number;
 	lightSpriteY?: number;
 	lightSpriteColor?: number;
-	lightSpriteBounds?: Rect;
 	drawLightSprite?(batch: SpriteBatch, options: DrawOptions): void;
 
 	// trigger
-	triggerBounds?: Rect;
 	triggerTall?: boolean;
 	triggerOn?: boolean;
 
@@ -664,6 +661,17 @@ export interface EntityPart {
 	nameVisible?: boolean;
 }
 
+export interface EntityBounds {
+	interactBounds?: Rect;
+	bounds?: Rect;
+	lightBounds?: Rect;
+	lightSpriteBounds?: Rect;
+	triggerBounds?: Rect;
+	collidersBounds?: Rect;
+	coverBounds?: Rect;
+	chatBounds?: Rect;
+}
+
 export interface HealthBar {
 	numbers: HealthBarFloatingNumber[];
 	health: number;
@@ -704,10 +712,6 @@ export interface Entity extends EntityPart {
 	spawn?: Rect;
 	npc?: boolean;
 	items?: InventoryItem[];
-
-	drawableX?: number;
-	drawableY?: number;
-
 
 	bindChildren?: (entityPart: Entity) => void;
 }

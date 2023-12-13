@@ -3,9 +3,9 @@ import { stand, sneeze, meleeSwing } from '../common/ponyAnimations';
 import {
 	PaletteSpriteBatch, Pony, BodyAnimation, EntityState, SpriteBatch, ExpressionExtra, HeadAnimation, Palette,
 	PaletteManager, DrawOptions, Rect, EntityFlags, IMap, Entity, DoAction, Muzzle, Expression, getEyeOpenness,
-	Iris, EntityPlayerState, WorldMap, SwimType, HealthBar, PonyState, MuzzleFlash, WeaponDescriptionMelee, PalettePonyInfo,
+	Iris, EntityPlayerState, WorldMap, SwimType, HealthBar, PonyState, MuzzleFlash, WeaponDescriptionMelee, PalettePonyInfo, EntityBounds,
 } from '../common/interfaces/interfaces';
-import { clamp, hasFlag, includes, pushUniq, removeItem, sample, setFlag } from '../common/utils';
+import { clamp, cloneDeep, hasFlag, includes, pushUniq, removeItem, sample, setFlag } from '../common/utils';
 import { blinkFps, MAX_HEALTH, PONY_SPEED_TROT, PONY_TYPE, SECOND } from '../common/constants';
 import { createAnEntity, boopSplashRight, boopSplashLeft, boopSplashSewerRight,
 	boopSplashSewerLeft, boopSplashSwampRight, boopSplashSwampLeft,
@@ -69,6 +69,15 @@ export function createPony(
 	id: number, state: EntityState, info: string | Uint8Array | undefined, defaultPalette: Palette,
 	paletteManager: PaletteManager
 ): Pony {
+	const refBounds: EntityBounds = {
+		bounds,
+		collidersBounds: ponyCollidersBounds,
+		interactBounds: interactBounds,
+		chatBounds: interactBounds,
+		lightBounds: emptyBounds,
+		lightSpriteBounds: emptyBounds,
+	}
+
 	const pony: Pony = {
 		id,
 		state,
@@ -87,7 +96,7 @@ export function createPony(
 		order: 0,
 		timestamp: 0,
 		colliders: ponyColliders,
-		collidersBounds: ponyCollidersBounds,
+
 		selected: false,
 		extra: false,
 		toy: 0,
@@ -125,11 +134,8 @@ export function createPony(
 		lastState: defaultPonyState(),
 		initialized: false,
 		doAction: DoAction.None,
-		bounds: bounds,
-		interactBounds: interactBounds,
-		chatBounds: interactBounds,
-		lightBounds: emptyBounds,
-		lightSpriteBounds: emptyBounds,
+		bounds: refBounds,
+		rtBounds: cloneDeep(refBounds),
 		paletteManager,
 		lastBoopSplash: 0,
 		magicColor: 0,
@@ -681,12 +687,12 @@ export function updatePonyEntity(pony: Pony, delta: number, gameTime: number, sa
 
 	updateWingOverride(state, pony, flyingOrFlyingUpOrDown, pony.__palettePonyInfo, delta);
 
-	pony.bounds = flyingOrFlyingUpOrDown ? boundsFly : bounds;
+	pony.rtBounds.bounds = flyingOrFlyingUpOrDown ? boundsFly : bounds;
 	if (!pony.npc) {
-		pony.interactBounds = flying ? interactBoundsFly : interactBounds;
+		pony.rtBounds.interactBounds = flying ? interactBoundsFly : interactBounds;
 	}
-	pony.lightBounds = flyingOrFlyingUpOrDown ? lightBoundsFly : lightBounds;
-	pony.lightSpriteBounds = flyingOrFlyingUpOrDown ? lightBoundsFly : lightBounds;
+	pony.rtBounds.lightBounds = flyingOrFlyingUpOrDown ? lightBoundsFly : lightBounds;
+	pony.rtBounds.lightSpriteBounds = flyingOrFlyingUpOrDown ? lightBoundsFly : lightBounds;
 }
 
 export function updatePonyHold(pony: Pony, game: PonyTownGame) {

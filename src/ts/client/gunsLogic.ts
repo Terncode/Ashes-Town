@@ -127,8 +127,8 @@ function createFlash(weapon: WeaponDescription, map: WorldMap, barrel: Point, fl
 	if (weapon.muzzleFlash) {
 		const flashEntityRan = sample(weapon.muzzleFlash)!;
 		const flashEntity = flashEntityRan(barrel.x , barrel.y, { flipped });
-		if (flipped && flashEntity.bounds) {
-			flashEntity.x += toWorldX(flashEntity.bounds.w);
+		if (flipped && flashEntity.rtBounds.bounds) {
+			flashEntity.x += toWorldX(flashEntity.rtBounds.bounds.w);
 		}
 		// TOFIX: set game palette manager
 		addEntity(map, flashEntity);

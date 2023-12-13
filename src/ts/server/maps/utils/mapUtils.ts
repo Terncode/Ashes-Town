@@ -301,8 +301,8 @@ export function checkLantern(client: IClient) {
 export function positionCap(map: ServerMap) {
 	const patch = sample(findEntities(map, e => includes(patchTypes, e.type)));
 
-	if (patch && patch.bounds) {
-		const bounds = patch.bounds;
+	if (patch && patch.rtBounds.bounds) {
+		const bounds = patch.rtBounds.bounds;
 		const position = {
 			x: patch.x + bounds.x / tileWidth + random(0, bounds.w / tileWidth, true),
 			y: patch.y + bounds.y / tileHeight + random(0, bounds.h / tileHeight, true),

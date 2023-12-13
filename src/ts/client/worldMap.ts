@@ -351,7 +351,7 @@ export function addEntityToMapRegion(map: WorldMap, region: Region, entity: Enti
 		pushUniq(map.__entitiesMoving, entity);
 	}
 
-	if (entity.triggerBounds !== undefined) {
+	if (entity.rtBounds.triggerBounds !== undefined) {
 		pushUniq(map.__entitiesTriggers, entity);
 	}
 
@@ -392,7 +392,7 @@ function removeEntityFromEntities(map: WorldMap, entity: Entity) {
 		removeItemFast(map.__poniesToDecode, entity);
 	}
 
-	if (entity.triggerBounds !== undefined) {
+	if (entity.rtBounds.triggerBounds !== undefined) {
 		removeItemFast(map.__entitiesTriggers, entity);
 	}
 
@@ -470,8 +470,8 @@ export function updateEntitiesCoverLifted(map: WorldMap, player: Entity, hideObj
 	const playerY = toScreenYWithZ(player.y, player.z);
 
 	for (const e of map.__entitiesDrawable) {
-		if (e.coverBounds !== undefined) {
-			e.coverLifted = hideObjects || containsPoint(toScreenX(e.x), toScreenY(e.y), e.coverBounds, playerX, playerY);
+		if (e.rtBounds.coverBounds !== undefined) {
+			e.coverLifted = hideObjects || containsPoint(toScreenX(e.x), toScreenY(e.y), e.rtBounds.coverBounds, playerX, playerY);
 
 			const lifting = e.coverLifting || 0;
 
@@ -506,7 +506,7 @@ export function updateEntitiesTriggers(map: WorldMap, player: Pony, game: PonyTo
 
 	for (const e of map.__entitiesTriggers) {
 		const on = (e.triggerTall || isPonyOnTheGround(player)) &&
-			containsPoint(e.x, e.y, e.triggerBounds!, player.x, player.y) && canItem(e);
+			containsPoint(e.x, e.y, e.rtBounds.triggerBounds!, player.x, player.y) && canItem(e);
 
 		if (e.triggerOn !== on) {
 			if (on) {
@@ -710,7 +710,7 @@ export function ensureAllVisiblePoniesAreDecoded(map: WorldMap, camera: Camera, 
 	for (let i = 0; i < poniesToDecode.length; i++) {
 		const pony = poniesToDecode[i];
 
-		if (isBoundsVisible(camera, pony.bounds, pony.x, pony.y)) {
+		if (isBoundsVisible(camera, pony.rtBounds.bounds, pony.x, pony.y)) {
 			decode.add(i);
 		}
 	}

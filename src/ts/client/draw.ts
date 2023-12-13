@@ -40,7 +40,7 @@ function drawEntities(batch: PaletteSpriteBatch, player: Pony, map: WorldMap, ca
 	let depthStep = 1.0 / entities.length;
 
 	for (let entity of entities) {
-		if (isBoundsVisible(camera, entity.bounds, entity.x, entity.y) && (!isHidden(entity) || drawHidden)) {
+		if (isBoundsVisible(camera, entity.rtBounds.bounds, entity.x, entity.y) && (!isHidden(entity) || drawHidden)) {
 			const depth = depthStep * entitiesDrawn;
 			entity.depth = depth;
 			batch.depth = depth;
@@ -108,7 +108,7 @@ export function drawEntityLights(batch: SpriteBatch, entities: Entity[], camera:
 			console.error('Cannot draw entity light', entity);
 		}
 
-		if (isBoundsVisible(camera, entity.lightBounds, entity.x, entity.y) && (!isHidden(entity) || drawHidden)) {
+		if (isBoundsVisible(camera, entity.rtBounds.lightBounds, entity.x, entity.y) && (!isHidden(entity) || drawHidden)) {
 			if (entity.type === PONY_TYPE) {
 				drawPonyEntityLight(batch, entity as Pony, options);
 			} else {
@@ -130,7 +130,7 @@ export function drawEntityLightSprites(batch: SpriteBatch, entities: Entity[], c
 			console.error('Cannot draw entity light sprite', entity);
 		}
 
-		if (isBoundsVisible(camera, entity.lightSpriteBounds, entity.x, entity.y) && (!isHidden(entity) || drawHidden)) {
+		if (isBoundsVisible(camera, entity.rtBounds.lightSpriteBounds, entity.x, entity.y) && (!isHidden(entity) || drawHidden)) {
 			batch.depth = entity.depth;
 			if (entity.type === PONY_TYPE) {
 				drawPonyEntityLightSprite(batch, entity as Pony, options);
@@ -207,11 +207,7 @@ export function drawMap(
 
 	if (BETA || hasFeatureFlag('editor')) {
 		for (const entity of selectedEntities) {
-			let bounds = getAnyBounds(entity);
-			if (bounds && hasFlag(entity.state, EntityState.OverrideZ)) {
-				bounds = rect(bounds.x, bounds.y - (toScreenY(entity.z) * 0.85), bounds.w, bounds.h);
-			}
-			drawBoundsOutline(batch, entity, bounds, SELECTED_ENTITY_BOUNDS, 2);
+			drawBoundsOutline(batch, entity, getAnyBounds(entity), SELECTED_ENTITY_BOUNDS, 2);
 		}
 	}
 
@@ -257,10 +253,10 @@ function drawDebugHelpers(batch: PaletteSpriteBatch, entities: Entity[], options
 			}
 			for (const e of region.entities) {
 				batch.globalAlpha = 0.3;
-				show.bounds && drawBounds(batch, e, e.bounds, ORANGE);
-				show.cover && drawBounds(batch, e, e.coverBounds, BLUE);
-				show.interact && drawBounds(batch, e, e.interactBounds, PURPLE);
-				show.trigger && drawWorldBounds(batch, e, e.triggerBounds, CYAN);
+				show.bounds && drawBounds(batch, e, e.rtBounds.bounds, ORANGE);
+				show.cover && drawBounds(batch, e, e.rtBounds.coverBounds, BLUE);
+				show.interact && drawBounds(batch, e, e.rtBounds.interactBounds, PURPLE);
+				show.trigger && drawWorldBounds(batch, e, e.rtBounds.triggerBounds, CYAN);
 
 				if (show.collider) {
 					batch.globalAlpha = 0.5;
@@ -676,7 +672,7 @@ export function drawEntity(entity: Entity, width: number, height: number, backgr
 
 	context.save();
 	disableImageSmoothing(context);
-	const bounds = entity.bounds || rect(0, 0, 0, 0);
+	const bounds = entity.rtBounds.bounds || rect(0, 0, 0, 0);
 	const center = centerPoint(bounds);
 	const buffer = drawCanvas(width, height, paletteSpriteSheet, undefined, batch => {
 		if (entity && entity.draw) {
