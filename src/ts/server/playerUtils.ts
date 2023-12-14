@@ -617,7 +617,6 @@ const pizzaSpoiled = validateItem(entities.pizzaHeld3.type);
 export function interactWith(client: IClient, target: ServerEntity | undefined) {
 	if (target) {
 		const pony = client.pony;
-		console.log(target.rtBounds)
 		if (target.interact && (!target.interactRange || distance(pony, target) < target.interactRange)) {
 			target.interact(target, client);
 		} else if (target.rtBounds.triggerBounds && target.trigger) {
