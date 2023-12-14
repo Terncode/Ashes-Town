@@ -1,8 +1,9 @@
 import { PONY_TYPE, tileHeight, tileWidth } from './constants';
 import { isHidden } from './entities/entityUtils';
-import { Entity, Point, EntityFlags, EntityState, Rect, WorldMap, CreateEntityMethod } from './interfaces/interfaces';
+import { Entity, Point, EntityFlags, EntityState, Rect, WorldMap, CreateEntityMethod, EntityBounds } from './interfaces/interfaces';
 import { rectToScreen, toScreenY } from './positionUtils';
-import { contains, hasFlag, boundsIntersect } from './utils';
+import { contains, hasFlag, boundsIntersect, isEmptyBounds } from './utils';
+
 
 export function pickAny(entity: Entity, point: Point): boolean {
 	let bounds = entity.rtBounds.interactBounds || entity.rtBounds.bounds;
@@ -21,16 +22,6 @@ export function getAnyBounds(entity: Entity) {
 }
 
 export function updateEntityRuntimeBounds(entity: Entity) {
-
-	const entityBounds:[Rect | undefined, Rect | undefined][] = [
-		[entity.bounds.interactBounds, entity.rtBounds.interactBounds],
-		[entity.bounds.bounds, entity.rtBounds.bounds],
-		[entity.bounds.lightBounds, entity.rtBounds.lightBounds],
-		[entity.bounds.lightSpriteBounds, entity.rtBounds.lightSpriteBounds],
-		[entity.bounds.collidersBounds, entity.rtBounds.collidersBounds],
-		[entity.bounds.triggerBounds, entity.rtBounds.triggerBounds],
-	]
-
 	let x = 0;
 	let y = 0;
 	if (hasFlag(entity.state, EntityState.FacingRight) && entity.type !== PONY_TYPE) {
@@ -41,10 +32,13 @@ export function updateEntityRuntimeBounds(entity: Entity) {
 		y += toScreenY(entity.z) * 0.85;
 	}
 
-	for (const [originalBounds, runtimeBounds] of entityBounds) {
-		if (runtimeBounds && originalBounds ) {
-			runtimeBounds.x = originalBounds.x - x;
-			runtimeBounds.y = originalBounds.y - y;
+	for (const key of Object.keys(entity.bounds)) {
+		const k = key as keyof EntityBounds;
+		const runtimeValue = entity.rtBounds[k];
+		const originalValue = entity.bounds[k]; 
+		if (runtimeValue && originalValue && !isEmptyBounds(originalValue)) {
+			runtimeValue.x = originalValue.x - x;
+			runtimeValue.y = originalValue.y - y;
 		}
 	}
 }

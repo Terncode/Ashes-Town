@@ -2,9 +2,9 @@ import * as sprites from '../../generated/sprites';
 import {
 	EntityPart, Sprite, Rect, SpriteBatch, Palette, PaletteRenderable, PaletteSpriteBatch,
 	DrawOptions, getAnimationFromEntityState, EntityState, SignEntityOptions, EntityFlags, Collider, Walkable, MixinEntity,
-	Variant, EntityWorldState, EntityOptions, Entity, AnimatedRenderable, InteractAction, ServerFlags
+	Variant, EntityWorldState, EntityOptions, Entity, AnimatedRenderable, InteractAction, ServerFlags, EntityBounds
 } from '../interfaces/interfaces';
-import { at, att, clamp, hasFlag, invalidEnum } from '../utils';
+import { at, att, clamp, cloneDeep, hasFlag, invalidEnum, isEmptyBounds } from '../utils';
 import { WHITE, BLACK, RED } from '../colors';
 import { toScreenX, toWorldX, toWorldY, toScreenYWithZ } from '../positionUtils';
 import { rect, addRects, addRect } from '../rect';
@@ -1254,6 +1254,8 @@ export function mixChildrenDraw(children: MixingChildOptions[]): MixinEntity {
 					for (let j = 0; j < children[i].mixins.length; j++) {
 						children[i].mixins[j](child as any, options, worldState);
 					}
+					createRuntimeBounds(child);
+
 					parentLinker(child, 'x', () => parentEntity.x + x);
 					parentLinker(child, 'y', () => parentEntity.y + y);
 					parentLinker(child, 'z', () => parentEntity.z + z);
@@ -1276,4 +1278,17 @@ export function mixChildrenDraw(children: MixingChildOptions[]): MixinEntity {
 		};
 	}
 	return () => {};
+}
+
+/*
+	Automatically called on entity creation. Do not 
+*/
+export function createRuntimeBounds(entity: Entity) {
+	for (const key of Object.keys(entity.bounds)) {
+		const k = key as keyof EntityBounds;
+		const value = entity.bounds[k];
+		if (value) {
+			entity.rtBounds[k] = entity.bounds[k] && isEmptyBounds(value) ? value /* We don't create new object for empty bounds */ : cloneDeep(value);
+		}
+	}
 }

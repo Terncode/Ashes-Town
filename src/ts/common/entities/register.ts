@@ -2,8 +2,7 @@ import { compact } from 'lodash';
 import { ENTITY_TYPE_LIMIT } from '../constants';
 import { EntityDescriptor, CreateEntityMethod, Rect, Entity, EntityOptions, EntityWorldState, CreateEntity, defaultWorldState, MixinEntity, PaletteManager, EntityFlags, PaletteRenderable } from '../interfaces/interfaces';
 import { setPaletteManager } from '../paletteManager';
-import { mixInteract, mixDraw, mixFlags } from './mixins';
-import { cloneDeep } from '../utils';
+import { mixInteract, mixDraw, mixFlags, createRuntimeBounds } from './mixins';
 
 export const emptyOptions = {};
 export const entities: EntityDescriptor[] = [];
@@ -32,24 +31,7 @@ function createEntity(
 	}
 
 	const entity = descriptor.create(createBaseEntity(type, id, x, y), options, worldState);
-	if (entity.bounds.bounds) {
-		entity.rtBounds.bounds = cloneDeep(entity.bounds.bounds);
-	}
-	if (entity.bounds.interactBounds) {
-		entity.rtBounds.interactBounds = cloneDeep(entity.bounds.interactBounds);
-	}
-	if (entity.bounds.lightBounds) {
-		entity.rtBounds.lightBounds = cloneDeep(entity.bounds.lightBounds);
-	}
-	if (entity.bounds.lightSpriteBounds) {
-		entity.rtBounds.lightSpriteBounds = cloneDeep(entity.bounds.lightSpriteBounds);
-	}
-	if (entity.bounds.collidersBounds) {
-		entity.rtBounds.collidersBounds = cloneDeep(entity.bounds.collidersBounds);
-	}
-	if (entity.bounds.triggerBounds) {
-		entity.rtBounds.triggerBounds = cloneDeep(entity.bounds.triggerBounds);
-	}
+	createRuntimeBounds(entity);
 	return entity;
 }
 

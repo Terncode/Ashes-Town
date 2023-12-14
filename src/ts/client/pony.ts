@@ -57,6 +57,8 @@ const flyY = 15;
 const lightExtentX = 100;
 const lightExtentY = 70;
 const emptyBounds = rect(0, 0, 0, 0);
+Object.freeze(emptyBounds);
+
 const bounds = rect(-PONY_WIDTH / 2, -PONY_HEIGHT, PONY_WIDTH, PONY_HEIGHT + 5);
 const boundsFly = rect(bounds.x, bounds.y - flyY, bounds.w, bounds.h + flyY);
 const lightBounds = makeLightBounds(bounds);
