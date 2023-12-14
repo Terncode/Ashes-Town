@@ -5,7 +5,7 @@
 	75% { content: '...'; }
 }
 
-#loading > div:after {
+.loading-dots > div:after {
 	content: '';
 	display: inline-block;
 	width: 30px;
