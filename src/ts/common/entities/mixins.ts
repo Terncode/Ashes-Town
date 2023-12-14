@@ -1254,6 +1254,12 @@ export function mixChildrenDraw(children: MixingChildOptions[]): MixinEntity {
 					for (let j = 0; j < children[i].mixins.length; j++) {
 						children[i].mixins[j](child as any, options, worldState);
 					}
+					for (const key of Object.keys(child.bounds)) {
+						const k = key as keyof EntityBounds;
+						if (parentEntity.bounds[k] && child.bounds[k]) {
+							parentEntity.bounds[k] = addRects(parentEntity.bounds[k]!, child.bounds[k]!);
+						}
+					}
 					createRuntimeBounds(child);
 
 					parentLinker(child, 'x', () => parentEntity.x + x);
@@ -1266,6 +1272,8 @@ export function mixChildrenDraw(children: MixingChildOptions[]): MixinEntity {
 					parentLinker(child, 'depth', () => parentEntity.depth);
 					parentLinker(child, 'lightSpriteOn', () => parentEntity.lightSpriteOn);
 					parentLinker(child, 'lightOn', () => parentEntity.lightOn);
+					parentLinker(child, 'bounds', () => parentEntity.bounds);
+					parentLinker(child, 'rtBounds', () => parentEntity.rtBounds);
 					//parentLinker(child, 'bounds', () => parentEntity.coverBounds);
 
 					child.parent = base;
@@ -1280,9 +1288,6 @@ export function mixChildrenDraw(children: MixingChildOptions[]): MixinEntity {
 	return () => {};
 }
 
-/*
-	Automatically called on entity creation. Do not 
-*/
 export function createRuntimeBounds(entity: Entity) {
 	for (const key of Object.keys(entity.bounds)) {
 		const k = key as keyof EntityBounds;

@@ -22,6 +22,7 @@ export function getAnyBounds(entity: Entity) {
 }
 
 export function updateEntityRuntimeBounds(entity: Entity) {
+	if (entity.parent) return;
 	let x = 0;
 	let y = 0;
 	if (hasFlag(entity.state, EntityState.FacingRight) && entity.type !== PONY_TYPE) {
@@ -35,7 +36,7 @@ export function updateEntityRuntimeBounds(entity: Entity) {
 	for (const key of Object.keys(entity.bounds)) {
 		const k = key as keyof EntityBounds;
 		const runtimeValue = entity.rtBounds[k];
-		const originalValue = entity.bounds[k]; 
+		const originalValue = entity.bounds[k];
 		if (runtimeValue && originalValue && !isEmptyBounds(originalValue)) {
 			runtimeValue.x = originalValue.x - x;
 			runtimeValue.y = originalValue.y - y;
