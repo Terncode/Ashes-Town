@@ -122,14 +122,14 @@ function handleAddEntity(game: PonyTownGame, update: DecodedUpdate, initial: boo
 				const h = entity.bounds.interactBounds.h * options.size;
 				const x = entity.bounds.interactBounds.x * options.size;
 				const y = entity.bounds.interactBounds.y * options.size;
-				entity.bounds.bounds = rect(x, y, w, h);
+				entity.rtBounds.bounds = entity.bounds.bounds = rect(x, y, w, h);
 			}
 		}
 	}
 	if (options.npc) {
 		entity.npc = options.npc;
 		if (options.npcInteractBounds) {
-			entity.bounds.interactBounds = options.npcInteractBounds;
+			entity.rtBounds.interactBounds = entity.bounds.interactBounds = options.npcInteractBounds;
 		}
 	}
 	if (options.nameVisible) {
