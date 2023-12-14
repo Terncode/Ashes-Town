@@ -25,7 +25,7 @@ export function updateEntityRuntimeBounds(entity: Entity) {
 	let x = 0;
 	let y = 0;
 	if (hasFlag(entity.state, EntityState.FacingRight) && entity.type !== PONY_TYPE) {
-		x += (entity.drawableX || 0) + (entity.bounds.bounds?.w || 0);
+		x = (entity.bounds.bounds?.w || 0) + (entity.bounds.bounds?.x || 0) * 2;
 	}
 
 	if (hasFlag(entity.state, EntityState.OverrideZ)) {
