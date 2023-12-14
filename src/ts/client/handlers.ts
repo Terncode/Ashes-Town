@@ -36,7 +36,7 @@ import { canCollideWith } from '../common/collision';
 import { hasDrawLight, hasLightSprite } from './draw';
 import { hasWalkableFlag } from '../common/walkable';
 import { getInventoryItemById } from '../common/inventory';
-import { getBounds } from '../common/entities/mixins';
+import { createRuntimeBounds, getBounds } from '../common/entities/mixins';
 import * as sprites from '../generated/sprites';
 import { BLACK, WHITE } from '../common/colors';
 import { toScreenX, toScreenYWithZ } from '../common/positionUtils';
@@ -574,6 +574,7 @@ function createItemEntity(options: any, id: number, x: number, y: number, palett
 			};
 		}
 	}
+	createRuntimeBounds(entity);
 	return entity;
 }
 
