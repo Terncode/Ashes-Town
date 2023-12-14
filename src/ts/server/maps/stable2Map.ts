@@ -16,7 +16,7 @@ import { createNPCMuffinTime } from '../npc/NPCMuffinTime';
 import { createNPCOvermare } from '../npc/NPCOverMare';
 import { createNPCMehanika } from '../npc/NPCMehanika';
 import { setFacingRight } from '../../common/entities/entityUtils';
-import { placeRandom } from '../mapBuildings';
+import { placeRandom, xmasTreeStable } from '../mapBuildings';
 import { Season, MapType, Holiday } from '../../common/interfaces/commonInterfaces';
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable2.json'), 'utf8'));
 
@@ -165,8 +165,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 	].reverse();
 
 	if (isChristmas || isNewYears) {
-		add(entities.stablexmastree2(49, 73.5));
-		add(entities.stablexmastreestump(49 - 0.03125, 73.5 - 0.125));
+		xmasTreeStable(49, 73.5, add);
 		add(entities.giftPilePine(48.90625, 74.125));
 
 		add(entities.meshuraVertical(44.000, 64.000));

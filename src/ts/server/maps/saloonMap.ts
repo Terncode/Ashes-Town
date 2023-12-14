@@ -11,14 +11,14 @@ import * as entities from '../../common/entities';
 import { give, createHoverVoid, createCoolDownGive } from '../controllerUtils';
 import { holdItem, unholdItem } from '../playerUtils';
 import { point } from '../../common/utils';
-import { placeInRow, xmasTree } from '../mapBuildings';
+import { placeInRow, xmasTreeStable } from '../mapBuildings';
 import { holdableMap } from '../../common/inventory';
 import { saySystem } from '../chat';
 import { lYouHaveToDropItemBefPick } from '../langServer';
 import { alcoholShelfItems, createPickableInteraction } from '../pickableIntractable';
 import { lDrinksCabinet } from '../localization/langMaps';
 import { createNPCWhiskeyShot } from '../npc/NPCWhiskeyShot';
-import { setFacingRight } from '../../common/entities/entityUtils';
+import { setFacingRight, setOverrideZ } from '../../common/entities/entityUtils';
 import { Season, Holiday, MapType } from '../../common/interfaces/commonInterfaces';
 import { tileHeight, tileWidth } from '../../common/constants';
 import { toWorldX, toWorldY } from '../../common/positionUtils';
@@ -58,7 +58,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 	if (isChristmas || isNewYears) {
 		add(entities.xmasTreeTiny1(5.063, 8.792));
 		add(entities.xmasTreeTiny3(25.688, 14.375));
-		xmasTree(15.9375, 15.875, add);
+		xmasTreeStable(15.9375, 15.875, add);
 		add(entities.giftPilePine(15.84375, 16.75));
 		placeInRow(4.09375, 8.125, 6, 1, entities.meshuraVertical, add);
 		add(entities.meshuraSaloon(10.03125, 8.125));
@@ -69,12 +69,12 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		add(entities.xmasMeshuraWall1(16.71875, 6.75));
 		add(entities.xmasMeshuraWall2(19.0625, 6.75));
 	} else {
-		saloonRounded(add, remove, 1067, 235);
+		saloonRounded(add, remove, 510, 367);
 		add(entities.jukeboxOn(5, 8.5));
 	}
 
 	if (isNewYears) {
-		add(entities.newYearBannerSaloon(7.84375, 8.125));
+		add(setOverrideZ(entities.newYearBannerSaloon(7.84375, 8.125), 8));
 		add(entities.confetti2(29.906, 8.000));
 		add(entities.confettiPile1(22.750, 7.417));
 		add(entities.confettiPile1(10.688, 18.375));
@@ -457,9 +457,9 @@ export function createSaloonMap(world: World): ServerMap {
 	saloonSofa(1004, 393);
 
 	saloonRounded(add, remove, 268, 367);
-	saloonRounded(add, remove, 510, 367);
 	saloonRounded(add, remove, 748, 367);
 	saloonRounded(add, remove, 268, 487);
+	saloonRounded(add, remove, 1067, 235);
 	saloonRounded(add, remove, 1067, 463);
 
 	//NPCs

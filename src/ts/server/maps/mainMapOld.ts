@@ -804,7 +804,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addSnowpony(60.938, 8.875, 7);
 		addSnowpony(79.406, 34.917, 6);
 
-		addSnowPile(entities.pinexmas(43.5625, 12.125));
 
 		addSnowPile(entities.snowPileBig(67.06, 78.46));
 		addSnowPile(entities.snowPileMedium(65.25, 77.21));

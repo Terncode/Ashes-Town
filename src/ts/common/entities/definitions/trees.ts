@@ -355,3 +355,30 @@ export const [pine, [pineStump1, pineStump2]] = createTree(n('pine'), 75, 218, 0
 		},
 	]
 });
+
+
+export const xmasTree = doodad(n('xmasTree'), sprites.xmastree, 68, 179, 0, mixCover(-55, -166, 106, 150), mixColliderRounded(-77, -45, 155, 46, 7), mixLightSprite(sprites.xmastree_lights, 0xecd370ff, 68, 179));
+export const xmasTreeStump = doodad(n('xmasTreeStump'), sprites.xmastree_stump, 17, 5, 0);
+
+export const xmasTreeStable = doodad(n('xmasTreeStable'), sprites.xmastree_stable, 41, 95, 0,
+	mixColliderRounded(-43, -4, 85, 25, 6),
+	mixCover(-23, -68, 0, 0),
+	mixFlags(EntityFlags.SeeThrough),
+	mixLightSprite(sprites.stablexmastree, WHITE, 41, 95));
+//	mixLights(
+//	lights(0x446a27ff, 0, 0, 128, 128),
+//	lights(0xff5e63ff, -24, -57, 150, 150),
+//	lights(0x446a27ff, 0, 0, 128, 128),
+//	lights(0x5e5effff, 27, -5, 10, 10)));
+//	mixLight(0xef0, 0, 0, 150, 150)
+//	mixLight(0xef0, 0, 0, 150, 150)
+//	mixLight(0xef0, 0, 0, 150, 150)
+//	mixLight(0xef0, 0, 0, 150, 150)
+//	mixLight(0xef0, 0, 0, 150, 150)
+//	mixLight(0xef0, 0, 0, 150, 150)
+//	mixLight(0xef0, 0, 0, 150, 150)
+//	mixLight(0xef0, 0, 0, 150, 150)
+//	mixLight(0xef0, 0, 0, 150, 150)
+//	mixLight(0xef0, 0, 0, 150, 150)
+
+export const xmasTreeStableStump = doodad(n('xmasTreeStableStump'), sprites.xmastree_stable_stump, 10, 5, 0);

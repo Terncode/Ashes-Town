@@ -489,9 +489,32 @@ export const electrostation = (x: number, y: number, add: AddFunction) => {
 };
 
 export function xmasTree(x: number, y: number, add: AddFunction) {
-	add(entities.stablexmastree2(x, y));
-	add(entities.stablexmastreestump(x + 0.03125, y - 0.125));
-	add(entities.toysLightGreen(x - 0.15575, y - 3.667));
+	add(entities.xmasTree(x, y));
+	add(entities.xmasTreeStump(x - 0.125, y - 1.625));
+
+	add(entities.toysLightBlue(x + 0.5, y - 1.208));
+	add(entities.toysLightBlue(x + 0.938, y - 2.792));
+	add(entities.toysLightBlue(x + 1.969, y - 1.583));
+	add(entities.toysLightBlue(x + 0.406, y - 5.542));
+	add(entities.toysLightRed(x + 0.938, y - 4.792));
+	add(entities.toysLightRed(x - 1.406, y - 3.583));
+	add(entities.toysLightRed(x - 1.281, y - 0.958));
+	add(entities.toysLightRed(x + 0.563, y - 2.917));
+	add(entities.toysLightYellow(x - 0.812, y - 5.833));
+	add(entities.toysLightYellow(x + 0.344, y - 6.833));
+	add(entities.toysLightYellow(x - 0.281, y - 4.375));
+	add(entities.toysLightYellow(x + 1.531, y - 1.125));
+	add(entities.toysLightYellow(x - 0.75, y - 1.208));
+	add(entities.toysLightGreen(x - 2.031, y - 1.333));
+	add(entities.toysLightGreen(x - 0.219, y - 7.167));
+	add(entities.toysLightGreen(x + 1.344, y - 3.5));
+	add(entities.toysLightGreen(x + 0.156, y - 0.542));
+	add(entities.toysLightGreen(x - 0.719, y - 2.708));
+}
+export function xmasTreeStable(x: number, y: number, add: AddFunction) {
+	add(entities.xmasTreeStable(x, y));
+	add(entities.xmasTreeStableStump(x + 0.03125, y - 0.25));
+	/*add(entities.toysLightGreen(x - 0.15575, y - 3.667));
 	add(entities.toysLightGreen(x - 0.37475, y - 1.208));
 	add(entities.toysLightGreen(x + 0.96925, y + 0.042));
 	add(entities.toysLightYellow(x + 0.75, y - 1.375));
@@ -501,7 +524,7 @@ export function xmasTree(x: number, y: number, add: AddFunction) {
 	add(entities.toysLightRed(x - 0.59375, y - 2.125));
 	add(entities.toysLightRed(x + 0.40625, y - 0.917));
 	add(entities.toysLightBlue(x - 1.03075, y - 0.167));
-	add(entities.toysLightBlue(x + 0.37525, y - 2.083));
+	add(entities.toysLightBlue(x + 0.37525, y - 2.083));*/
 }
 
 

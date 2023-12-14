@@ -84,8 +84,8 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	}
 
 	if (isChristmas || isNewYears) {
-		add(entities.pinexmas(27.09375, 26.875));
-		add(entities.pinexmasstump(27.1875, 25.625));
+		add(entities.xmasTree(27.09375, 26.875));
+		add(entities.xmasTreeStump(27.1875, 25.625));
 		add(entities.xmasLight(25.031, 25.5));
 		add(entities.xmasLight(26.813, 22.458));
 		add(entities.xmasLight(26.344, 24.167));

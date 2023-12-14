@@ -29,7 +29,7 @@ import {
 	placeInRow, partyhouse, patrolStation, dock, tower, grave, woodenbridge, antennae, caveElevator,
 	pierBridge, house2, house3, house4, house5, house7, barracks, tentLong, mill, farmbarn, farmhouse,
 	placeInColumn, placeInRowRandom, placeInColumnRandom, electrostation, tentTriangle, tentSquare,
-	cargoVOpen, cargoV, cargoH, trainbridge
+	cargoVOpen, cargoV, cargoH, trainbridge, xmasTree, xmasTreeStable
 } from '../mapBuildings';
 import { spawnGhoul, spawnDeathGrip } from '../serverUtils';
 import { dogDialogueFull, createRandomDialogue, } from '../dialogues';
@@ -1465,20 +1465,15 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 		addScreen(entities.xmasDeadRanger(7154, 6141));
 
+		xmasTree(115.375, 96.875, add); //near saloon
+
+		xmasTreeStable(306.875, 46.250, add); //jail
+
 		//!old
 		add(entities.giftBig1NoCol(80.625, 97.125));
 		add(entities.xmasTreeTiny3(83.34375, 97.875));
 		add(entities.gift4(80.46875, 97.8));
 		add(entities.gift3(83.84375, 97.209));
-
-		add(entities.xmasMeshuraUtility1(110.0625, 86));
-		add(entities.xmasMeshuraUtility2(110.0625, 86));
-		add(entities.xmasMeshuraUtility3(110.0625, 86));
-		add(entities.xmasMeshuraUtility4(110.0625, 86));
-		add(entities.xmasMeshuraUtility5(110.0625, 86));
-
-
-		addSnowPile(entities.xmasDeadRanger(newX + 134.91, 19.46));
 	}
 
 	if (isNewYears) {
@@ -1678,7 +1673,7 @@ export function createMainMap(world: World): ServerMap {
 			point(316.19, 55.9),
 			point(318.92, 49.46),
 			point(310.75, 49.13),
-			point(307.25, 45.75),
+			point(309.31, 45.75),
 			point(311.66, 43.17),
 			point(317.78, 39),
 			point(323.09, 42.33),
@@ -1862,12 +1857,14 @@ export function createMainMap(world: World): ServerMap {
 	//let TESTMAPELEVATOR = false;
 	//if (BETA && TESTMAPELEVATOR) {
 	if (BETA) {
-		add(entities.collider3x1nofly(113.28125, 79.75 + 16));
-		add(entities.collider2x1nofly(115.46875, 79.75 + 16));
-		caveElevator(114, 79 + 16, false, world, map, add);
-		add(entities.testmap(115.34375, 83.75 + 16));
-		add(entities.ladderInteractible(115.25, 82.125 + 16)).trigger = (_, client) => goToMap(world, client, 'secondmap');
-		map.spawns.set('test', rect(115, 85 + 16, 2.75, 1));
+		const xx = 30;
+		const yy = -34;
+		add(entities.collider3x1nofly(113.28125 + xx, 79.75 + yy));
+		add(entities.collider2x1nofly(115.46875 + xx, 79.75 + yy));
+		caveElevator(114 + xx, 79 + yy, false, world, map, add);
+		add(entities.testmap(115.34375 + xx, 83.75 + yy));
+		add(entities.ladderInteractible(115.25 + xx, 82.125 + yy)).trigger = (_, client) => goToMap(world, client, 'secondmap');
+		map.spawns.set('test', rect(115 + xx, 85 + yy, 2.75, 1));
 	}
 
 	const qs1 = 39.4375;
@@ -9879,7 +9876,6 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.lanternOnWall(142, 207.375));
 	add(entities.lanternOn(123.4375, 212.25));
 
-	addScreen(setOverrideZ(entities.snow2Tall(3470, 2052), 125));
 
 	const ghoulWeapons = [
 		weapons.wpnMeleeNPCGhoulbite
