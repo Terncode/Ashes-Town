@@ -1,6 +1,6 @@
-#### v1.26.0 12-12-2023
+#### v1.26.0 12-14-2023
 - Winter! 
-- Added Player versus Player combat: <br>— Added option to enable PvP in party <br>— Added randomized spawn locations during PvP
+- Added Player versus Player combat: <br>— Added option to enable PvP in party <br>— Added score system <br>— Added randomized spawn locations during PvP
 - In-game map: <br>— Added icons of various locations <br>— Added location and trader labels <br>— Added center-on-player button <br>— Increased player icon <br>— Position and zoom now does not reset when reopening map
 - Added patterns to some sleeves
 - Updated main map
@@ -22,6 +22,7 @@
 - Fixed disabling UI not hiding in-game map button
 - Fixed being able to open in-game map in character editor
 - Fixed labels of sewers signs pointing to old map locations
+- Fixed map objects suddenly appearing on screen when moving or unzooming
 - Fixed map errors
 
 #### v1.25.2 10-28-2023
