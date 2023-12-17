@@ -1258,6 +1258,8 @@ export function mixChildrenDraw(children: MixingChildOptions[]): MixinEntity {
 						const k = key as keyof EntityBounds;
 						if (parentEntity.bounds[k] && child.bounds[k]) {
 							parentEntity.bounds[k] = addRects(parentEntity.bounds[k]!, child.bounds[k]!);
+						} else {
+							parentEntity.bounds[k] = cloneDeep(child.bounds[k]!);
 						}
 					}
 					createRuntimeBounds(child);
