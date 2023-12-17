@@ -374,7 +374,10 @@ export function generateRegionCollider<T extends Region | undefined>(region: Reg
 				const entityX = toScreenX(entity.x - baseX) | 0;
 				const entityY = toScreenY(entity.y - baseY) | 0;
 
-				const cBounds = entity.rtBounds.collidersBounds ?? entity.bounds.collidersBounds!;
+				const cBounds = entity.rtBounds.collidersBounds || entity.bounds.collidersBounds;
+				if (!cBounds) // TODO: Check where why there are missing bounds
+					continue;
+
 				const ecbX = entityX + cBounds.x;
 				const ecbY = entityY + cBounds.y;
 
