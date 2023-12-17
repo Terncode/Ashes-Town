@@ -351,6 +351,7 @@ export const invApple = describeInventoryItem('apple', { default: 'Apple', ru: '
 	maxQuantity: 16,
 	icon: {
 		sprite: sprites.foodFruit_appleleaf,
+		offset: { x: 1 }
 	}
 });
 export const invAppleGreen = describeInventoryItem('apple_green', { default: 'Apple', ru: 'Яблоко'}, {
@@ -361,6 +362,7 @@ export const invAppleGreen = describeInventoryItem('apple_green', { default: 'Ap
 	icon: {
 		sprite: sprites.foodFruit_appleleaf,
 		palletIndex: 1,
+		offset: { x: 1 }
 	}
 });
 export const invOrange = describeInventoryItem('orange', { default: 'Orange', ru: 'Апельсин'}, {
@@ -379,6 +381,7 @@ export const invBanana = describeInventoryItem('banana', { default: 'Banana', ru
 	maxQuantity: 16,
 	icon: {
 		sprite: sprites.foodFruit_banana,
+		offset: { x: 1 }
 	}
 });
 export const invPear = describeInventoryItem('pear', { default: 'Pear', ru: 'Груша'}, {
@@ -426,6 +429,7 @@ export const invCarrot = describeInventoryItem('carrot', { default: 'Carrot', ru
 	icon: {
 		sprite: sprites.carrot_hold,
 		palletIndex: 1,
+		offset: { x: 1, y: 1 }
 	}
 });
 export const invCookie = describeInventoryItem('cookie', { default: 'Cookie', ru: 'Печенье'}, {
@@ -471,6 +475,7 @@ export const invPizza1 = describeInventoryItem('pizza1', { default: 'Pizza', ru:
 	maxQuantity: 16,
 	icon: {
 		sprite: sprites.pizza_pizzaMeat,
+		offset: { x: 1 }
 	}
 });
 export const invPizza2 = describeInventoryItem('pizza2', { default: 'Pizza', ru: 'Пицца'}, {
@@ -480,6 +485,7 @@ export const invPizza2 = describeInventoryItem('pizza2', { default: 'Pizza', ru:
 	maxQuantity: 16,
 	icon: {
 		sprite: sprites.pizza_pizzaPineapple,
+		offset: { x: 1 }
 	}
 });
 export const invPizzaSpoiled = describeInventoryItem('pizza_spoiled', { default: 'Pizza (spoiled)', ru: 'Пицца (тухлая)'}, {
@@ -489,6 +495,7 @@ export const invPizzaSpoiled = describeInventoryItem('pizza_spoiled', { default:
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.pizza_pizzaSpoiled,
+		offset: { x: 1 }
 	}
 });
 export const invMuffin = describeInventoryItem('muffin', { default: 'Muffin', ru: 'Маффин'}, {
@@ -557,6 +564,7 @@ export const invGrapesGreenEaten2 = describeInventoryItem('grapes_green_eaten2',
 	icon: {
 		sprite: sprites.grapes_3,
 		palletIndex: 1,
+		offset: { x: -1 }
 	}
 });
 export const invGrapesGreenEaten3 = describeInventoryItem('grapes_green_eaten3', { default: 'Grapes (green)', ru: 'Виноград (зелёный)'}, {
@@ -567,6 +575,7 @@ export const invGrapesGreenEaten3 = describeInventoryItem('grapes_green_eaten3',
 	icon: {
 		sprite: sprites.grapes_4,
 		palletIndex: 1,
+		offset: { x: -1 }
 	}
 });
 export const invGrapesGreenEaten4 = describeInventoryItem('grapes_green_eaten4', { default: 'Grapes (green)', ru: 'Виноград (зелёный)'}, {
@@ -577,6 +586,7 @@ export const invGrapesGreenEaten4 = describeInventoryItem('grapes_green_eaten4',
 	icon: {
 		sprite: sprites.grapes_5,
 		palletIndex: 1,
+		offset: { x: -1 }
 	}
 });
 export const invGrapesGreenEaten5 = describeInventoryItem('grapes_green_eaten5', { default: 'Grapes (green)', ru: 'Виноград (зелёный)'}, {
@@ -587,6 +597,7 @@ export const invGrapesGreenEaten5 = describeInventoryItem('grapes_green_eaten5',
 	icon: {
 		sprite: sprites.grapes_6,
 		palletIndex: 1,
+		offset: { x: -1 }
 	}
 });
 export const invGrapesGreenEaten6 = describeInventoryItem('grapes_green_eaten6', { default: 'Grapes (green)', ru: 'Виноград (зелёный)'}, {
@@ -597,6 +608,7 @@ export const invGrapesGreenEaten6 = describeInventoryItem('grapes_green_eaten6',
 	icon: {
 		sprite: sprites.grapes_7,
 		palletIndex: 1,
+		offset: { x: -1 }
 	}
 });
 export const invGrapesPurpleEaten1 = describeInventoryItem('grapes_purple_eaten1', { default: 'Grapes (purple)', ru: 'Виноград (фиолетовый)'}, {
@@ -615,6 +627,7 @@ export const invGrapesPurpleEaten2 = describeInventoryItem('grapes_purple_eaten2
 	maxQuantity: 16,
 	icon: {
 		sprite: sprites.grapes_3,
+		offset: { x: -1 }
 	}
 });
 export const invGrapesPurpleEaten3 = describeInventoryItem('grapes_purple_eaten3', { default: 'Grapes (purple)', ru: 'Виноград (фиолетовый)'}, {
@@ -624,6 +637,7 @@ export const invGrapesPurpleEaten3 = describeInventoryItem('grapes_purple_eaten3
 	maxQuantity: 16,
 	icon: {
 		sprite: sprites.grapes_4,
+		offset: { x: -1 }
 	}
 });
 export const invGrapesPurpleEaten4 = describeInventoryItem('grapes_purple_eaten4', { default: 'Grapes (purple)', ru: 'Виноград (фиолетовый)'}, {
@@ -633,6 +647,7 @@ export const invGrapesPurpleEaten4 = describeInventoryItem('grapes_purple_eaten4
 	maxQuantity: 16,
 	icon: {
 		sprite: sprites.grapes_5,
+		offset: { x: -1 }
 	}
 });
 export const invGrapesPurpleEaten5 = describeInventoryItem('grapes_purple_eaten5', { default: 'Grapes (purple)', ru: 'Виноград (фиолетовый)'}, {
@@ -642,6 +657,7 @@ export const invGrapesPurpleEaten5 = describeInventoryItem('grapes_purple_eaten5
 	maxQuantity: 16,
 	icon: {
 		sprite: sprites.grapes_6,
+		offset: { x: -1 }
 	}
 });
 export const invGrapesPurpleEaten6 = describeInventoryItem('grapes_purple_eaten6', { default: 'Grapes (purple)', ru: 'Виноград (фиолетовый)'}, {
@@ -651,6 +667,7 @@ export const invGrapesPurpleEaten6 = describeInventoryItem('grapes_purple_eaten6
 	maxQuantity: 16,
 	icon: {
 		sprite: sprites.grapes_7,
+		offset: { x: -1 }
 	}
 });
 export const invChicken = describeInventoryItem('chicken', { default: 'Chicken', ru: 'Курица'}, {
@@ -696,6 +713,7 @@ export const invRadish = describeInventoryItem('radish', { default: 'Radish', ru
 	maxQuantity: 16,
 	icon: {
 		sprite: sprites.food3_radish,
+		offset: { y: 1 }
 	}
 });
 export const invPumpkinSlice = describeInventoryItem('pumpkinslice', { default: 'Pumpkin', ru: 'Тыква'}, {
@@ -705,6 +723,7 @@ export const invPumpkinSlice = describeInventoryItem('pumpkinslice', { default: 
 	maxQuantity: 16,
 	icon: {
 		sprite: sprites.food3_pumpkin,
+		//offset: { x: 1 }
 	}
 });
 export const invTeapot = describeInventoryItem('teapot', { default: 'Teapot', ru: 'Чайник'}, {
@@ -779,7 +798,7 @@ export const invCleaver = describeInventoryItem('cleaver', { default: 'Cleaver',
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.wepmel$sharp_cleaver,
-		offset: { x: 5 }
+		offset: { x: 3, y: 1 }
 	}
 });
 export const invBoard = describeInventoryItem('board', { default: 'Board', ru: 'Доска'}, {
@@ -789,7 +808,7 @@ export const invBoard = describeInventoryItem('board', { default: 'Board', ru: '
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.wepmel$blunt_board1,
-		offset: { x: 7 }
+		offset: { x: 6 }
 	}
 });
 export const invBoard2 = describeInventoryItem('board2', { default: 'Board (nails)', ru: 'Доска (гвозди)'}, {
@@ -799,7 +818,7 @@ export const invBoard2 = describeInventoryItem('board2', { default: 'Board (nail
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.wepmel$blunt_board2,
-		offset: { x: 7 }
+		offset: { x: 6 }
 	}
 });
 export const invWrench = describeInventoryItem('wrench', { default: 'Wrench', ru: 'Разводной ключ'}, {
@@ -809,7 +828,7 @@ export const invWrench = describeInventoryItem('wrench', { default: 'Wrench', ru
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.wepmel$blunt_wrench,
-		offset: { x: 5 }
+		offset: { x: 3 }
 	}
 });
 export const invPoolcue = describeInventoryItem('poolcue', { default: 'Poolcue', ru: 'Кий'}, {
@@ -819,6 +838,7 @@ export const invPoolcue = describeInventoryItem('poolcue', { default: 'Poolcue',
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.saloon_poolcueheld,
+		offset: { x: -8 }
 	}
 });
 export const invBat = describeInventoryItem('bat', { default: 'Bat', ru: 'Бита'}, {
@@ -877,7 +897,7 @@ export const invHatchet = describeInventoryItem('hatchet', { default: 'Hatchet',
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.wepmel$sharp_hatchet1,
-		offset: { x: 5 }
+		offset: { x: 2, y: 1 }
 	}
 });
 export const invHatchet2 = describeInventoryItem('hatchet2', { default: 'Hatchet', ru: 'Топор'}, {
@@ -887,7 +907,7 @@ export const invHatchet2 = describeInventoryItem('hatchet2', { default: 'Hatchet
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.wepmel$sharp_hatchet2,
-		offset: { x: 5 }
+		offset: { x: 3 }
 	}
 });
 export const invMachete = describeInventoryItem('machete', { default: 'Machete', ru: 'Мачете'}, {
@@ -947,7 +967,7 @@ export const invFireAxe = describeInventoryItem('fire_axe', { default: 'Fire axe
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.wepmel$sharp_fireaxe,
-		offset: { x: 8 }
+		offset: { x: 7 }
 	}
 });
 export const invGolfclub = describeInventoryItem('gold_club', { default: 'Golf club', ru: 'Клюшка для гольфа'}, {
@@ -957,7 +977,7 @@ export const invGolfclub = describeInventoryItem('gold_club', { default: 'Golf c
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.wepmel$blunt_golfclub,
-		offset: { x: 8 }
+		offset: { x: 6 }
 	}
 });
 export const invHockeyStick = describeInventoryItem('hockey_stick', { default: 'Hockey stick', ru: 'Клюшка'}, {
@@ -977,7 +997,7 @@ export const invKatana = describeInventoryItem('katana', { default: 'Katana', ru
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.wepmel$sharp_katana,
-		offset: { x: 6 }
+		offset: { x: -1 }
 	}
 });
 export const invRipper = describeInventoryItem('ripper', { default: 'Ripper', ru: 'Риппер'}, {
@@ -1178,6 +1198,7 @@ export const invLaserPistol = describeInventoryItem('laser_pistol', { default: '
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.weprang_laser,
+		offset: { x: 1 }
 	}
 });
 export const invPlasmaPistol = describeInventoryItem('plasma_pistol', { default: 'Plasma blaster', ru: 'Плазменный бластер'}, {
@@ -1226,6 +1247,7 @@ export const invGrenade = describeInventoryItem('grenade', { default: 'Grenade',
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.wepexp_grenade2,
+		offset: { x: -2 }
 	}
 });
 // Misc items
@@ -1267,6 +1289,7 @@ export const invDuctTape = describeInventoryItem('duct_tape', { default: 'Duct t
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.mischeld1_ducttape,
+		//offset: { x: 1 }
 	}
 });
 export const invBlowtorch = describeInventoryItem('blowtorch', { default: 'Blowtorch', ru: 'Паяльник'}, {
@@ -1343,7 +1366,8 @@ export const invCrystalLantern = describeInventoryItem('crystal_lantern', { defa
 			sprite: sprites.light_crystal_lantern,
 			dx: 4,
 			dy: 15,
-	   }
+	   },
+	   offset: { x: 1 }
 	}
 });
 export const invPickaxe = describeInventoryItem('pickaxe', { default: 'Pickaxe', ru: 'Кирка'}, {
@@ -1353,9 +1377,7 @@ export const invPickaxe = describeInventoryItem('pickaxe', { default: 'Pickaxe',
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.pickaxe,
-		offset: {
-			x: 3,
-		}
+		offset: { x: 3 }
 	}
 });
 export const invMedkit = describeInventoryItem('medkit', { default: 'Medkit', ru: 'Аптечка'}, {
@@ -1489,6 +1511,7 @@ export const invSyringeRed = describeInventoryItem('syringe_red', { default: 'Sy
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.syringe_red,
+		offset: { y: 1 }
 	}
 });
 export const invSyringeOrange = describeInventoryItem('syringe_orange', { default: 'Syringe (orange)', ru: 'Шприц (оранжевый)'}, {
@@ -1497,6 +1520,7 @@ export const invSyringeOrange = describeInventoryItem('syringe_orange', { defaul
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.syringe_orange,
+		offset: { y: 1 }
 	}
 });
 export const invSyringeBlue = describeInventoryItem('syringe_blue', { default: 'Syringe (blue)', ru: 'Шприц (синий)'}, {
@@ -1505,6 +1529,7 @@ export const invSyringeBlue = describeInventoryItem('syringe_blue', { default: '
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.syringe_blue,
+		offset: { y: 1 }
 	}
 });
 export const invSyringeGreen = describeInventoryItem('syringe_green', { default: 'Syringe (green)', ru: 'Шприц (зелёный)'}, {
@@ -1513,6 +1538,7 @@ export const invSyringeGreen = describeInventoryItem('syringe_green', { default:
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.syringe_green,
+		offset: { y: 1 }
 	}
 });
 export const invChemRed = describeInventoryItem('chem_red', { default: 'Chemlight (red)', ru: 'Химсвет (красный)'}, {
@@ -1578,6 +1604,7 @@ export const invPotionRed = describeInventoryItem('potion_red', { default: 'Poti
 	icon: {
 		palletIndex: 1,
 		sprite: sprites.potions_potion,
+		offset: { x: 1 }
 	}
 });
 export const invPotionPurple = describeInventoryItem('potion_purple', { default: 'Potion (purple)', ru: 'Зелье (фиолетовое)'}, {
@@ -1587,6 +1614,7 @@ export const invPotionPurple = describeInventoryItem('potion_purple', { default:
 	icon: {
 		palletIndex: 4,
 		sprite: sprites.potions_potion,
+		offset: { x: 1 }
 	}
 });
 export const invPotionMagenta = describeInventoryItem('potion_magenta', { default: 'Potion (magenta)', ru: 'Зелье (магентовое)'}, {
@@ -1596,6 +1624,7 @@ export const invPotionMagenta = describeInventoryItem('potion_magenta', { defaul
 	icon: {
 		palletIndex: 3,
 		sprite: sprites.potions_potion,
+		offset: { x: 1 }
 	}
 });
 export const invPotionOrange = describeInventoryItem('potion_orange', { default: 'Potion (orange)', ru: 'Зелье (оранжевое)'}, {
@@ -1605,6 +1634,7 @@ export const invPotionOrange = describeInventoryItem('potion_orange', { default:
 	icon: {
 		palletIndex: 2,
 		sprite: sprites.potions_potion,
+		offset: { x: 1 }
 	}
 });
 export const invPotionGreen = describeInventoryItem('potion_green', { default: 'Potion (green)', ru: 'Зелье (зелёное)'}, {
@@ -1613,6 +1643,7 @@ export const invPotionGreen = describeInventoryItem('potion_green', { default: '
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.potions_potion,
+		offset: { x: 1 }
 	}
 });
 
@@ -1689,6 +1720,7 @@ export const invBeer = describeInventoryItem('beer', { default: 'Beer', ru: 'П�
 	maxQuantity: 64,
 	icon: {
 		sprite: sprites.drinks_green1,
+		offset: { y: 1 }
 	}
 });
 export const invBeer2 = describeInventoryItem('beer2', { default: 'Beer', ru: 'Пиво'}, {
@@ -1698,6 +1730,7 @@ export const invBeer2 = describeInventoryItem('beer2', { default: 'Beer', ru: '�
 	maxQuantity: 64,
 	icon: {
 		sprite: sprites.drinks_brown1,
+		offset: { y: 1 }
 	}
 });
 export const invWhiskey = describeInventoryItem('whiskey', { default: 'Whiskey', ru: 'Виски'}, {
@@ -1811,6 +1844,7 @@ export const invSparkleCola = describeInventoryItem('sparklecola1', { default: '
 	maxQuantity: 64,
 	icon: {
 		sprite: sprites.drinks_sparklecola1,
+		offset: { y: 1 }
 	}
 });
 export const invDrinkPink = describeInventoryItem('drinkpink1', { default: 'Sugar Bomb', ru: 'Сахарная Бомба'}, {
@@ -1838,6 +1872,7 @@ export const invDrapis = describeInventoryItem('drapis', { default: 'Drapis', ru
 	maxQuantity: 64,
 	icon: {
 		sprite: sprites.drinks_beer1,
+		offset: { y: 1 }
 	}
 });
 
@@ -1875,7 +1910,7 @@ export const invXmasCandyCane1 = describeInventoryItem('xmas_candy_cane_1', { de
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.wepmelxmas_candystick1,
-		offset: { x: 5 }
+		offset: { x: 4, y: 1 }
 	}
 });
 export const invXmasCandyCane2 = describeInventoryItem('xmas_candy_cane_2', { default: '🎄 Candy cane', ru: '🎄 Леденец'}, {
@@ -1885,7 +1920,7 @@ export const invXmasCandyCane2 = describeInventoryItem('xmas_candy_cane_2', { de
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.wepmelxmas_candystick2,
-		offset: { x: 5 }
+		offset: { x: 4, y: 1 }
 	}
 });
 export const invXmasGolfClub = describeInventoryItem('xmas_golf_club', { default: '🎄 Golf Club', ru: '🎄 Клюшка для гольфа'}, {
@@ -1895,7 +1930,7 @@ export const invXmasGolfClub = describeInventoryItem('xmas_golf_club', { default
 	maxQuantity: 1,
 	icon: {
 		sprite: sprites.wepmelxmas_golfclub,
-		offset: { x: 8 }
+		offset: { x: 6 }
 	}
 });
 export const invXmasKnifeSpear = describeInventoryItem('xmas_knifespear', { default: '🎄 Knife spear', ru: '🎄 Нож-копьё'}, {
