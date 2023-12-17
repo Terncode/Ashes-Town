@@ -1,6 +1,6 @@
 import { TileType, Region, IMap, EntityFlags, PathColliderNode, Entity, EntityState } from './interfaces/interfaces';
 import { clamp, hasFlag } from './utils';
-import { tileWidth, tileHeight, REGION_SIZE, REGION_WIDTH, REGION_HEIGHT, PATH_FINDER_NODES, PATH_FINDER_NODES_STEP, } from './constants';
+import { tileWidth, tileHeight, REGION_SIZE, REGION_WIDTH, REGION_HEIGHT, PATH_FINDER_NODES, PATH_FINDER_NODES_STEP, PONY_TYPE, } from './constants';
 import { rectToWorld, toScreenX, toScreenY, toWorldX, toWorldY } from './positionUtils';
 import { ponyColliders, ponyCollidersBounds } from './entities/mixins';
 import { decompressTiles } from './compress';
@@ -170,6 +170,10 @@ export function getPathFinderNodeIndex(ix: number, iy: number) {
 }
 
 export function getEntityCorrectedRegion(entity: Entity) {
+	if (entity.type === PONY_TYPE) // ignore ponies
+		return [entity.x, entity.y];
+
+
 	let x = entity.x;
 	let y = entity.y;
 	const drawX = toWorldX(entity.drawableX || 0);
