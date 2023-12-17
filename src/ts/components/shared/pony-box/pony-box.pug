@@ -50,7 +50,7 @@
 						fa-icon.mr-2([icon]="tradeIcon" [fixedWidth]="true")
 						| {{tradeText}}
 					button.btn.dropdown-item([disabled]="!isInRageForGiveItem()" (click)="$event.stopPropagation(); sendingMoney = true" [hidden]="!game.money")
-						fa-icon.mr-2.text-success(*ngIf="!sendingMoney" [icon]="capsIcon" [fixedWidth]="true")
+						fa-icon.mr-2(*ngIf="!sendingMoney" [icon]="capsIcon" [fixedWidth]="true")
 						| {{transferMoneyText}}
 						.money(*ngIf="!sendingConfirmTransaction && sendingMoney")
 							.money-dis {{moneyCount}}
