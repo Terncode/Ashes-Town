@@ -34,7 +34,7 @@
 						fa-icon.mr-2([icon]="messageIcon" [fixedWidth]="true")
 						| {{getLang(lang.lSendWhisper)}} 
 					button.dropdown-item(*ngIf="!isFriend(pony)" (click)="addFriend()")
-						fa-icon.mr-2.text-success([icon]="addFriendIcon" [fixedWidth]="true")
+						fa-icon.mr-2([icon]="addFriendIcon" [fixedWidth]="true")
 						| {{getLang(lang.lSendFriendRequest)}}
 					div(*ngIf="isFriend(pony)" style="position: relative;")
 						button.dropdown-item((click)="removingFriend = true; $event.stopPropagation()")
@@ -47,7 +47,7 @@
 								| {{getLang(lang.lConfirmRemove)}}
 						| {{giveItemText}}
 					button.btn.dropdown-item([disabled]="!isInRageForGiveItem()" (click)="trade()")
-						fa-icon.mr-2.text-success([icon]="tradeIcon" [fixedWidth]="true")
+						fa-icon.mr-2([icon]="tradeIcon" [fixedWidth]="true")
 						| {{tradeText}}
 					button.btn.dropdown-item([disabled]="!isInRageForGiveItem()" (click)="$event.stopPropagation(); sendingMoney = true" [hidden]="!game.money")
 						fa-icon.mr-2.text-success(*ngIf="!sendingMoney" [icon]="capsIcon" [fixedWidth]="true")
