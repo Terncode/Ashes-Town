@@ -1155,7 +1155,7 @@ export function createCommands(world: World): Command[] {
 		command(['store'], '/store - store item in inventory', '', ({ }, client) => {
 			inventoryStoreHoldableItem(client);
 		}),
-		BETA && command(['sortinventort', 'sortinv', 'invsort', 'inventorysort'], '/sortinventort - sorts invenotry', '', ({}, client) => {
+		BETA && command(['sortinventory', 'sortinv', 'invsort', 'inventorysort'], '/sortinventory - sorts inventory', '', ({}, client) => {
 			const inv = client.inventory.get();
 			const sorted = sortInventory(inv);
 			client.inventory.save(sorted);
