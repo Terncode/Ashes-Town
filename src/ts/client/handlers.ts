@@ -122,14 +122,14 @@ function handleAddEntity(game: PonyTownGame, update: DecodedUpdate, initial: boo
 				const h = entity.bounds.interactBounds.h * options.size;
 				const x = entity.bounds.interactBounds.x * options.size;
 				const y = entity.bounds.interactBounds.y * options.size;
-				entity.rtBounds.bounds = entity.bounds.bounds = rect(x, y, w, h);
+				entity.rtBounds.bounds = rect(x, y, w, h);
 			}
 		}
 	}
 	if (options.npc) {
 		entity.npc = options.npc;
 		if (options.npcInteractBounds) {
-			entity.rtBounds.interactBounds = entity.bounds.interactBounds = options.npcInteractBounds;
+			entity.rtBounds.interactBounds = options.npcInteractBounds;
 		}
 	}
 	if (options.nameVisible) {
@@ -412,7 +412,7 @@ function createItemEntity(options: any, id: number, x: number, y: number, palett
 	entity.name = names;
 	entity.items = items;
 	entity.id = id;
-	entity.bounds.bounds = rect(-7, -7, 21, 21);
+	entity.rtBounds.bounds = rect(-7, -7, 21, 21);
 	if (!SERVER || TESTS) {
 		for (const item of inventoryItems) {
 			let sprite = item.icon && item.icon.sprite;
@@ -528,9 +528,9 @@ function createItemEntity(options: any, id: number, x: number, y: number, palett
 					rects.push(r);
 				}
 			}
-			entity.bounds.lightBounds = mergeRects(rects);
-			entity.bounds.lightBounds.y -= lightOffset;
-			entity.bounds.lightBounds.h += lightOffset;
+			entity.rtBounds.lightBounds = mergeRects(rects);
+			entity.rtBounds.lightBounds.y -= lightOffset;
+			entity.rtBounds.lightBounds.h += lightOffset;
 			entity.drawLight = function (batch, options) {
 				//const [x, y] = getXY(this);
 				const x = cx;
@@ -559,9 +559,9 @@ function createItemEntity(options: any, id: number, x: number, y: number, palett
 			entity.lightSpriteX = Math.min(...lightEntities.map(e => e.icon!.lightSprite!.dx));
 			entity.lightSpriteY = Math.min(...lightEntities.map(e => e.icon!.lightSprite!.dy));
 			entity.lightSpriteColor = 0xffffffff;
-			entity.bounds.lightSpriteBounds = mergeRects(lightEntities.map(e => getBounds(e.icon!.lightSprite!.sprite, -e.icon!.lightSprite!.dx, -e.icon!.lightSprite!.dy)));
-			entity.bounds.lightSpriteBounds.y -= lightOffset;
-			entity.bounds.lightSpriteBounds.h += lightOffset;
+			entity.rtBounds.lightSpriteBounds = mergeRects(lightEntities.map(e => getBounds(e.icon!.lightSprite!.sprite, -e.icon!.lightSprite!.dx, -e.icon!.lightSprite!.dy)));
+			entity.rtBounds.lightSpriteBounds.y -= lightOffset;
+			entity.rtBounds.lightSpriteBounds.h += lightOffset;
 			entity.drawLightSprite = function(batch, options) {
 				const x = cx;
 				const y = cy;

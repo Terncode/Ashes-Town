@@ -1,7 +1,7 @@
 import { PONY_TYPE, tileHeight, tileWidth } from './constants';
 import { isHidden } from './entities/entityUtils';
 import { Entity, Point, EntityFlags, EntityState, Rect, WorldMap, CreateEntityMethod, EntityBounds } from './interfaces/interfaces';
-import { rectToScreen, toScreenY } from './positionUtils';
+import { rectToScreen, toScreenY, toWorldX, toWorldY } from './positionUtils';
 import { contains, hasFlag, boundsIntersect, isEmptyBounds } from './utils';
 
 
@@ -22,10 +22,10 @@ export function getAnyBounds(entity: Entity) {
 }
 
 export function updateEntityRuntimeBounds(entity: Entity) {
-	if (entity.parent) return;
+	if (entity.parent || entity.type === PONY_TYPE) return;
 	let x = 0;
 	let y = 0;
-	if (hasFlag(entity.state, EntityState.FacingRight) && entity.type !== PONY_TYPE) {
+	if (hasFlag(entity.state, EntityState.FacingRight)) {
 		x = (entity.bounds.bounds?.w || 0) + (entity.bounds.bounds?.x || 0) * 2;
 	}
 
@@ -38,8 +38,13 @@ export function updateEntityRuntimeBounds(entity: Entity) {
 		const runtimeValue = entity.rtBounds[k];
 		const originalValue = entity.bounds[k];
 		if (runtimeValue && originalValue && !isEmptyBounds(originalValue)) {
-			runtimeValue.x = originalValue.x - x;
-			runtimeValue.y = originalValue.y - y;
+			if (key === 'triggerBounds') {
+				runtimeValue.x = originalValue.x - toWorldX(x);
+				runtimeValue.y = originalValue.y - toWorldY(y);
+			} else {
+				runtimeValue.x = originalValue.x - x;
+				runtimeValue.y = originalValue.y - y;
+			}
 		}
 	}
 }
