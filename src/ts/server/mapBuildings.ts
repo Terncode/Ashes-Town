@@ -333,15 +333,15 @@ export function woodenbridge(x: number, y: number, add: AddFunction) {
 	add(entities.bridge1hole4(x + 2.5625, y + 4.542));
 	add(entities.bridge1hole4(x + 0.1875, y + 7.209));
 
-	add(entities.collider2x3nofly(x - 1.21875, y - 0.25));
-	add(entities.collider2x3nofly(x - 1.21875, y + 2.75));
-	add(entities.collider2x3nofly(x - 1.21875, y + 5.75));
-	add(entities.collider2x3nofly(x - 1.21875, y + 7));
+	add(entities.collider2x3(x - 1.21875, y - 0.25));
+	add(entities.collider2x3(x - 1.21875, y + 2.75));
+	add(entities.collider2x3(x - 1.21875, y + 5.75));
+	add(entities.collider2x3(x - 1.21875, y + 7));
 
-	add(entities.collider2x3nofly(x + 2.5, y - 0.25));
-	add(entities.collider2x3nofly(x + 2.5, y + 2.75));
-	add(entities.collider2x3nofly(x + 2.5, y + 5.75));
-	add(entities.collider2x3nofly(x + 2.5, y + 7));
+	add(entities.collider2x3(x + 2.5, y - 0.25));
+	add(entities.collider2x3(x + 2.5, y + 2.75));
+	add(entities.collider2x3(x + 2.5, y + 5.75));
+	add(entities.collider2x3(x + 2.5, y + 7));
 }
 
 export function partyhouse(x: number, y: number, map: ServerMap, add: AddFunction) {
@@ -514,17 +514,17 @@ export function xmasTree(x: number, y: number, add: AddFunction) {
 export function xmasTreeStable(x: number, y: number, add: AddFunction) {
 	add(entities.xmasTreeStable(x, y));
 	add(entities.xmasTreeStableStump(x + 0.03125, y - 0.25));
-	/*add(entities.toysLightGreen(x - 0.15575, y - 3.667));
+	add(entities.toysLightGreen(x - 0.15575, y - 3.667));
 	add(entities.toysLightGreen(x - 0.37475, y - 1.208));
 	add(entities.toysLightGreen(x + 0.96925, y + 0.042));
-	add(entities.toysLightYellow(x + 0.75, y - 1.375));
+	add(entities.toysLightYellow(x + 0.85, y - 1.3));
 	add(entities.toysLightYellow(x - 0.34375, y + 0.292));
-	add(entities.toysLightYellow(x + 0.28125, y - 3.3));
+	add(entities.toysLightYellow(x + 0.28125, y - 3.2));
 	add(entities.toysLightYellow(x - 0.93775, y - 1.125));
 	add(entities.toysLightRed(x - 0.59375, y - 2.125));
 	add(entities.toysLightRed(x + 0.40625, y - 0.917));
 	add(entities.toysLightBlue(x - 1.03075, y - 0.167));
-	add(entities.toysLightBlue(x + 0.37525, y - 2.083));*/
+	add(entities.toysLightBlue(x + 0.37525, y - 2.083));
 }
 
 
