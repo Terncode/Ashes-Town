@@ -614,6 +614,11 @@ export function cargoVOpen(x: number, y: number, color: 'red' | 'blue' | 'green'
 
 	add(rust[ran3](x, y));
 
+	add(entities.colliderCargoV(x - 1.83, y - 8.625));
+	add(entities.colliderCargoV(x - 1.83, y - 4.25));
+	add(entities.colliderCargoV(x + 1, y - 8.625));
+	add(entities.colliderCargoV(x + 1, y - 4.25));
+
 	if (color === 'red') {
 		add(entities.cargoVRedTopwalls(x, y));
 		add(entities.cargoVRedSidewalls(x, y));
@@ -749,6 +754,16 @@ export function cargoH(x: number, y: number, color: 'red' | 'blue' | 'green' | '
 			add(entities.cargoHYellowTall(x, y));
 		}
 	} else {
+		add(entities.collider3x3nofly(x - 4.625, y - 3.75));
+		add(entities.collider3x3nofly(x - 1.625, y - 3.75));
+		add(entities.collider1x3nofly(x + 1, y - 3.75));
+		add(entities.collider3x3nofly(x + 1.625, y - 3.75));
+
+		add(entities.collider3x2nofly(x - 4.625, y - 1.625));
+		add(entities.collider3x2nofly(x - 1.625, y - 1.625));
+		add(entities.collider1x2nofly(x + 1, y - 1.625));
+		add(entities.collider3x2nofly(x + 1.625, y - 1.625));
+
 		add(rust[ran3](x, y));
 		if (color === 'red') {
 			add(entities.cargoHRed(x, y));
@@ -780,6 +795,13 @@ export function cargoV(x: number, y: number, color: 'red' | 'blue' | 'green' | '
 			add(entities.cargoVYellow(x, y));
 		}
 	} else {
+		add(entities.collider3x3nofly(x - 2.219, y - 8.625));
+		add(entities.collider3x3nofly(x - 2.219, y - 5.625));
+		add(entities.collider3x3nofly(x - 2.219, y - 2.625));
+		add(entities.collider2x3nofly(x+ 0.25, y - 8.625));
+		add(entities.collider2x3nofly(x+ 0.25, y - 5.625));
+		add(entities.collider2x3nofly(x+ 0.25, y - 2.625));
+
 		add(entities.cargoVRustFrontLeft2(x, y));
 		add(entities.cargoVRustFrontRight2(x, y));
 		add(rust[ran3](x, y));
@@ -908,4 +930,3 @@ export function trainbridge(x: number, y: number, top: boolean, add: AddFunction
 	add(entities.trainBridgeRoadColumn(x - 3.03125, y + 0.5));
 	add(entities.trainBridgeRoadColumn(x + 29.0625, y + 0.5));
 }
-

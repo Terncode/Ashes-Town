@@ -2780,7 +2780,7 @@ export function createMainMap(world: World): ServerMap {
 	cargoV(56.094, 192.292, 'red', true, add);
 	cargoV(52.813, 198.375, 'green', true, add);
 	cargoVOpen(52.469, 194.125, 'yellow', 'closed', 'half', add);
-	cargoH(51.844, 198.375, 'blue', false, add);
+	cargoH(51.844, 198.5, 'blue', false, add);
 	cargoH(50.5, 209.3, 'yellow', false, add);
 	cargoH(66.84375, 167.25, 'red', false, add);
 	add(entities.graffitiA4(68.5, 167.25));
@@ -2944,9 +2944,9 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.crate1ATall2(55.9375, 202.3));
 	add(entities.crate1B(53.094, 199.792));
 	add(entities.crate1B(54.188, 199.625));
-	add(entities.crate3BSide(50.938, 199.5));
-	add(entities.crate3BSideTall(50.938, 199.542));
-	add(entities.crate2A(49.938, 199.25));
+	add(setOverrideZ(entities.crate3BSide(50.938, 199.583), 9));
+	add(entities.crate3BSide(50.938, 199.583));
+	add(entities.crate2A(49.938, 199.375));
 	add(entities.crate1B(64.344, 200.833));
 	add(entities.crate1B(63.344, 203.167));
 	add(entities.crate1A(63.25, 201.083));

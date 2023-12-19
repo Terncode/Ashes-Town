@@ -107,3 +107,6 @@ export const coltest1 = registerMix(n('coltest2'),
 		//collider(-19, 22, 35, 24 * 2 + 7, cliffTall),
 		...taperColliderNW(-16, 12, 32, 24, cliffTall),
 	));
+
+//special
+export const colliderCargoV = registerMix(n('colliderCargoV'), mixColliderRect(0, 0, 27, 106, true, false), mixFlags(EntityFlags.StaticY));
