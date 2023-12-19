@@ -1668,7 +1668,7 @@ export function createMainMap(world: World): ServerMap {
 			point(292.2, 43.29),
 		], 'pink', world),
 		createNPCNeutral([
-			point(324.63, 50.08),
+			point(323.78, 50.08),
 			point(320.28, 55.38),
 			point(316.19, 55.9),
 			point(318.92, 49.46),
@@ -2201,43 +2201,38 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.stablePoolTowel3(157.21875, 50.34));
 
 	//saloon
-	const saloon2 = (x: number, y: number) => {
-		const top = 30;
-		const kek = 60;
-		add(entities.saloonLogoLightBlue(newX + top + 5.25, newY + kek + 4.583));
-		add(entities.saloonLogoLightBlue(newX + top + 5.469, newY + kek + 5.833));
-		add(entities.saloonLogoLightBlue(newX + top + 1.844, newY + kek + 4.458));
-		add(entities.saloonLogoLightGreen(newX + top + 6.531, newY + kek + 6.042));
-		add(entities.saloonLogoLightGreen(newX + top + 3.531, newY + kek + 4.667));
-		add(entities.saloonLogoLightGreen(newX + top + 1.094, newY + kek + 4.333));
-		add(entities.saloonLogoLightRed(newX + top + 6.7, newY + kek + 3.55));
-		add(entities.saloonLogoLightRed(newX + top + 2.594, newY + kek + 4.583));
-		add(entities.saloonLogoLightYellow(newX + top + 4.406, newY + kek + 4.708));
-		add(entities.saloonLogoLightYellow(newX + top + 6, newY + kek + 4.333));
+	const top = 30;
+	const kek = 60;
+	add(entities.saloonLogoLightBlue(newX + top + 5.25, newY + kek + 4.583));
+	add(entities.saloonLogoLightBlue(newX + top + 5.469, newY + kek + 5.833));
+	add(entities.saloonLogoLightBlue(newX + top + 1.844, newY + kek + 4.458));
+	add(entities.saloonLogoLightGreen(newX + top + 6.531, newY + kek + 6.042));
+	add(entities.saloonLogoLightGreen(newX + top + 3.531, newY + kek + 4.667));
+	add(entities.saloonLogoLightGreen(newX + top + 1.094, newY + kek + 4.333));
+	add(entities.saloonLogoLightRed(newX + top + 6.7, newY + kek + 3.55));
+	add(entities.saloonLogoLightRed(newX + top + 2.594, newY + kek + 4.583));
+	add(entities.saloonLogoLightYellow(newX + top + 4.406, newY + kek + 4.708));
+	add(entities.saloonLogoLightYellow(newX + top + 6, newY + kek + 4.333));
+	addScreen(entities.buildingSaloon2Piece1(3151, 2040));
+	addScreen(entities.buildingSaloon2Piece2(3208, 2040));
+	addScreen(entities.buildingSaloon2Piece3(3257, 2040));
+	addScreen(entities.buildingSaloon2Piece4(3327, 2040));
+	addScreen(entities.buildingSaloon2Piece5(3409, 2040));
+	addScreen(entities.buildingSaloon2Sign(3260, 2040));
+	addScreen(entities.buildingSaloon2Roof1(3147, 2040));
+	addScreen(entities.buildingSaloon2Roof2(3237, 2040));
+	addScreen(entities.buildingSaloon2Roof3(3327, 2040));
+	addScreen(entities.buildingSaloon2Roof4(3417, 2040));
+	add(entities.collider4x4nofly(newX + top - 0.25, newY + kek + 6.25));
+	add(entities.collider4x4nofly(newX + top + 3.75, newY + kek + 6.25));
+	add(entities.collider4x4nofly(newX + top + 7.75, newY + kek + 6.25));
+	add(entities.collider1x4nofly(newX + top + 11.25, newY + kek + 6.25));
+	add(entities.collider4x2nofly(newX + top - 0.25, newY + kek + 4.25));
+	add(entities.collider4x2nofly(newX + top + 3.75, newY + kek + 4.25));
+	add(entities.collider4x2nofly(newX + top + 7.75, newY + kek + 4.25));
+	add(entities.collider1x2nofly(newX + top + 11.25, newY + kek + 4.25));
+	lockTiles(map, newX + top, newY + kek + 4, 12, 7);
 
-		add(entities.buildingSaloon2Piece1(x, y));
-		add(entities.buildingSaloon2Piece2(x + 1.75, y));
-		add(entities.buildingSaloon2Piece3(x + 3.28125, y));
-		add(entities.buildingSaloon2Piece4(x + 5.46875, y));
-		add(entities.buildingSaloon2Piece5(x + 8.03125, y));
-
-		add(entities.buildingSaloon2Sign(x + 3.375, y));
-		add(entities.buildingSaloon2Roof1(x - 0.125, y));
-		add(entities.buildingSaloon2Roof2(x + 2.6875, y));
-		add(entities.buildingSaloon2Roof3(x + 5.5, y));
-		add(entities.buildingSaloon2Roof4(x + 8.3125, y));
-
-		add(entities.collider4x4nofly(newX + top - 0.25, newY + kek + 6.25));
-		add(entities.collider4x4nofly(newX + top + 3.75, newY + kek + 6.25));
-		add(entities.collider4x4nofly(newX + top + 7.75, newY + kek + 6.25));
-		add(entities.collider1x4nofly(newX + top + 11.25, newY + kek + 6.25));
-		add(entities.collider4x2nofly(newX + top - 0.25, newY + kek + 4.25));
-		add(entities.collider4x2nofly(newX + top + 3.75, newY + kek + 4.25));
-		add(entities.collider4x2nofly(newX + top + 7.75, newY + kek + 4.25));
-		add(entities.collider1x2nofly(newX + top + 11.25, newY + kek + 4.25));
-		lockTiles(map, newX + top, newY + kek + 4, 12, 7);
-	};
-	saloon2(98.5, 85);
 	add(entities.triggerLadder(107, 85.05)).trigger = (_, client) => goToMap(world, client, 'saloon', 'saloonMain');
 
 	add(entities.powergenerator1(94.8125, 82.625));
@@ -2304,48 +2299,48 @@ export function createMainMap(world: World): ServerMap {
 	cycleEntity({
 		entity: {
 			entity: entities.buildingSaloon2ShadowNight1,
-			x: 98.40625,
+			x: 98.375,
 			y: 85.25,
 		},
 		otherEntity: {
 			entity: entities.buildingSaloon2ShadowDay1,
-			x: 98.40625,
+			x: 98.375,
 			y: 85.375,
 		}
 	}, world, map, (_delta, time) => isNight(time));
 	cycleEntity({
 		entity: {
 			entity: entities.buildingSaloon2ShadowNight2,
-			x: 101.1875,
+			x: 101.16,
 			y: 85.25,
 		},
 		otherEntity: {
 			entity: entities.buildingSaloon2ShadowDay2,
-			x: 101.1875,
+			x: 101.16,
 			y: 85.375,
 		}
 	}, world, map, (_delta, time) => isNight(time));
 	cycleEntity({
 		entity: {
 			entity: entities.buildingSaloon2ShadowNight3,
-			x: 103.96875,
+			x: 103.938,
 			y: 85.25,
 		},
 		otherEntity: {
 			entity: entities.buildingSaloon2ShadowDay3,
-			x: 103.96875,
+			x: 103.938,
 			y: 85.375,
 		}
 	}, world, map, (_delta, time) => isNight(time));
 	cycleEntity({
 		entity: {
 			entity: entities.buildingSaloon2ShadowNight4,
-			x: 106.75,
+			x: 106.719,
 			y: 85.25,
 		},
 		otherEntity: {
 			entity: entities.buildingSaloon2ShadowDay4,
-			x: 106.75,
+			x: 106.719,
 			y: 85.375,
 		}
 	}, world, map, (_delta, time) => isNight(time));
@@ -2601,7 +2596,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.sofa2(124.34375, 105.5));
 	add(entities.lanternOn(123, 105.55));
 	tentTriangle(143, 100, 'brown', 'up', add);
-	tentTriangle(121, 123, 'blue', 'down', add);
+	tentTriangle(121.125, 123, 'blue', 'down', add);
 	add(entities.katushka(93.188, 120.875));
 	add(entities.benchtableTaburet(94.563, 117.833));
 	add(entities.benchtableTaburet(91.469, 118.792));
@@ -4644,7 +4639,7 @@ export function createMainMap(world: World): ServerMap {
 		point(103.156, 261.667),
 		point(104.063, 258.208),
 		point(116.281, 258.625),
-		point(117.625, 264.375),
+		point(118.34, 264.375),
 		point(114.781, 268.083),
 		point(111.219, 265.625),
 		point(108.906, 265.792),
@@ -4762,9 +4757,9 @@ export function createMainMap(world: World): ServerMap {
 		point(237.688, 37.417),
 		point(222.656, 37.625),
 		point(217.531, 42.25),
-		point(207.063, 42.417),
+		point(209.41, 43.13),
 		point(207.063, 48.5),
-		point(208.781, 51.417),
+		point(208.34, 51.417),
 		point(206, 55.167),
 		point(205.219, 66.375),
 		point(205.375, 79.75),
@@ -4784,7 +4779,7 @@ export function createMainMap(world: World): ServerMap {
 		point(239.719, 44.125),
 		point(251.219, 42.833),
 		point(258.781, 45.958),
-		point(259.469, 38.875)
+		point(255.91, 38.875)
 	]), map, world, 40, entities.radroachDeath));
 
 	add(convertToKillable(createRadroach([

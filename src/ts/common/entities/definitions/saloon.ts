@@ -29,7 +29,7 @@ export const buildingSaloon2Piece4 = registerMix(n('buildingSaloon2Piece4'),
 	mixFlags(EntityFlags.StaticY), mixOrder(1));
 export const buildingSaloon2Piece5 = registerMix(n('buildingSaloon2Piece5'),
 	mixDraw(sprites.building_saloon_wall_piece5, 0, 77),
-	mixLightSprite(sprites.light_saloon_doorNew, WHITE, 2, 53),
+	mixLightSprite(sprites.light_saloon_doorNew, WHITE, 6, 53), //awd
 	mixFlags(EntityFlags.StaticY), mixOrder(1));
 export const buildingSaloon2EntranceDay = doodad(n('buildingSaloon2EntranceDay'), sprites.building_saloon_entrance_doors_day, 0, 26, 0);
 export const buildingSaloon2EntranceNight = doodad(n('buildingSaloon2EntranceNight'), sprites.building_saloon_entrance_doors_night, 0, 26, 0);
