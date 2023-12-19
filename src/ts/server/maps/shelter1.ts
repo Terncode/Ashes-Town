@@ -10,7 +10,7 @@ import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import { createHoverVoid, createSignWithText } from '../controllerUtils';
 import { WallController } from '../controllers';
-import { setFacingRight } from '../../common/entities/entityUtils';
+import { setFacingRight, setOverrideZ } from '../../common/entities/entityUtils';
 import { MapType } from '../../common/interfaces/commonInterfaces';
 //import { give } from '../controllerUtils';
 //import { give, createSign } from '../controllerUtils';
@@ -162,19 +162,16 @@ export function createShelter1(world: World): ServerMap {
 	add(entities.safe1(14.65625, 9.75));
 	const y125 = 0.125;
 	add(entities.crate2B(18.96875, 10.459 + y125));
-	add(entities.crate3BSideTall(20.53125, 11.917 + y125));
+	add(setOverrideZ(entities.crate3BSide(20.53125, 11.917 + y125), 9));
 	add(entities.crate3ASide(20.53125, 11.917 + y125));
 	add(entities.crate1ATall(20.3125, 10.5 + y125));
 	add(entities.crate1B(20.25, 10 + y125));
 
-	add(entities.ammobox1greenTall2(18.8125, 9.67 + y125));
-	add(entities.ammobox1brownTall(18.8125, 9.67 + y125));
-	add(entities.ammobox1brown(18.8125, 9.67 + y125));
-	add(entities.ammobox1brownTall(20.15625, 10.917 + y125));
-	add(entities.ammobox1green(20.15625, 10.917 + y125));
-	add(entities.ammobox1556yellowTall2(18.8125, 9.67 + y125));
-	add(entities.ammobox1556whiteTall(18.8125, 9.67 + y125));
-	add(entities.ammobox1556whiteTall(20.15625, 10.917 + y125));
+	add(setOverrideZ(entities.ammoCrateBrownText(20.156, 11.042), 14));
+	add(entities.ammoCrateGreen(20.156, 11.042));
+	add(setOverrideZ(entities.ammoCrateGreenText(18.813, 9.833), 28));
+	add(setOverrideZ(entities.ammoCrateBrownText(18.813, 9.833), 14));
+	add(entities.ammoCrateBrown(18.813, 9.833));
 
 	const hvoid = createHoverVoid(world, map);
 	//false = V, true = H

@@ -591,12 +591,12 @@ export function createSaloonMap(world: World): ServerMap {
 	add(entities.crate1B(4.719, 6.083));
 	add(entities.crate1A(9.25, 7.584));
 	add(entities.crate1ATall(4.875, 6.625));
-	add(entities.crate3BSideTall(7.281, 7.625));
+	add(setOverrideZ(entities.crate3BSide(7.281, 7.625), 9));
 	add(entities.crate3ASide(7.281, 7.625));
 	add(entities.crate1A(8.188, 7.709));
 
+	add(setOverrideZ(entities.crate3B(9.25, 5.75), 11));
 	add(entities.crate3B(9.25, 5.75));
-	add(entities.crate3BTall(9.25, 5.75));
 
 	add(entities.collider2x1nofly(4.0625, 6.75));
 

@@ -2706,8 +2706,8 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.trashcontainer1(35.46875, 21));
 	add(entities.crateEnclave(33.625, 20.625));
 	add(entities.crateEnclave(12.344, 7.5));
+	add(setOverrideZ(entities.crateEnclave(35.5, 9.625), 9));
 	add(entities.crateEnclave(35.5, 9.625));
-	add(entities.crateEnclaveTall(35.5, 9.625));
 	add(entities.crate1A(36.9375, 10.417));
 	add(entities.crate1A(30, 21.5));
 	add(entities.crate1A(16.625, 18.208));
@@ -2715,9 +2715,9 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.crate1BTall(14.094, 6.125));
 	add(entities.crate2A(14.156, 6.042));
 	add(entities.crate2B(19.25, 17.458));
+	add(setOverrideZ(entities.crate3ASide(15.25, 13.708), 9));
 	add(entities.crate3BSide(15.156, 13.708));
 	add(entities.crate3ASide(13.781, 14.667));
-	add(entities.crate3ASideTall(15.25, 13.667));
 	add(entities.crateCover4(16.625, 18.208));
 	add(entities.crate1A(7.219, 21.875));
 	add(entities.crate1BTall(7.406, 22.208));
@@ -3015,8 +3015,8 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.crate1A(35.063, 203.5));
 	add(entities.crate1BTall2(35.25, 203.583));
 	add(entities.crate2A(36.75, 201.208));
+	add(setOverrideZ(entities.crate3ASide(38.719, 202.292), 9));
 	add(entities.crate3BSide(38.656, 202.292));
-	add(entities.crate3ASideTall(38.719, 202.292));
 	add(entities.crateCover1Tall(35.25, 203.667));
 	add(entities.crateCover4(35.063, 203.5));
 
@@ -4159,8 +4159,8 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.bowl2(100.875, 16.625));
 	add(entities.teapot1tall(101.188, 16.5));
 	add(entities.mug1(101.344, 16.625));
+	add(setOverrideZ(entities.crate3ASide(99.656, 18), 9));
 	add(entities.crate3BSide(99.719, 18));
-	add(entities.crate3ASideTall(99.656, 18.042));
 	add(entities.drapis1Tall2(99.75, 20.583));
 	add(entities.radio1Tall(101.719, 22.834));
 	add(entities.target2(118.813, 23.583));
@@ -4201,9 +4201,9 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.crate1B(177.719, 14.417));
 	add(entities.crate1ATall2(177.469, 14.417));
 	tentSquare(174, 14.75, 'brown', true, add);
+	add(setOverrideZ(entities.crate3BSide(178.531, 14.833), 9));
 	add(entities.crate3ASide(178.531, 14.833));
 	add(entities.crate2A(177.531, 15.25));
-	add(entities.crate3BSideTall(178.531, 14.833));
 	add(entities.table1wide(171.313, 12.167));
 	add(entities.powergenerator1(174.969, 13.083));
 	add(entities.capMedkitDecoration(170.875, 12.209));
@@ -4247,10 +4247,10 @@ export function createMainMap(world: World): ServerMap {
 	createLandmine(2.1875, 143.25, map, add, remove);
 	add(entities.table1metal(5, 120.71));
 	add(entities.terminal1diag2(5.03125, 121.5));
+	add(setOverrideZ(entities.crateEnclave(4.0625, 122.417), 9));
 	add(entities.crateEnclave(4.0625, 122.417));
-	add(entities.crateEnclaveTall(4.0625, 122.417));
+	add(setOverrideZ(entities.crateEnclave(11.5, 118.708), 9));
 	add(entities.crateEnclave(11.5, 118.708));
-	add(entities.crateEnclaveTall(11.5, 118.708));
 	add(entities.crateEnclave(7.938, 117.583));
 	add(entities.bedrollopen(8.5, 115.542));
 	add(entities.table1metal(11.344, 115.583));
@@ -4437,15 +4437,15 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.crate1BTall(175.656, 2.542));
 	add(entities.crate1B(176.156, 2.417));
 	add(entities.crate2A(176.156, 3.167));
+	add(setOverrideZ(entities.crate3ASide(175.281, 2.833), 9));
 	add(entities.crate3BSide(175.219, 2.833));
-	add(entities.crate3ASideTall(175.281, 2.875));
 	add(entities.crate3ASide(174.531, 2.958));
 	add(entities.crateCover1(176.156, 2.417));
 	add(entities.crateCover4Tall(175.656, 2.542));
 	add(entities.crateCover2(175.063, 1.667));
 	add(entities.crate1B(162.875, 2.125));
+	add(setOverrideZ(entities.crateEnclave(162.406, 3.125), 17));
 	add(entities.ammobox1brown(162.594, 3.125));
-	add(entities.crateEnclaveTall2(162.375, 3.125));
 	add(entities.trashcontainer1(150.25, 6.625));
 	add(entities.trashbin2a(148.781, 7.167));
 	add(entities.trashPizzaBox(150.969, 4.167));
@@ -9515,9 +9515,10 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.benchtableBenchRuined3B(189.031, 90.458));
 	// Added: 250 / 615
 	add(entities.crate3A(188, 91.75));
+	add(setOverrideZ(entities.crate3A(123.875, 201.042), 11));
 	add(entities.crate3A(124.375, 201.042));
-	add(entities.crate3A(123.375, 201.042));
-	add(entities.crate3A(143.781, 195.583));
+	add(entities.crate3B(123.375, 201.042));
+
 	add(entities.mrebox(188.969, 92.292));
 	add(entities.mrebox(194.281, 80.75));
 	// Added: 260 / 615
@@ -9642,7 +9643,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.gastankSmall(302.719, 47.625));
 	// Added: 380 / 615
 	add(entities.gastankSmall(326.125, 40.542));
-	add(entities.crate3BSide(312.156, 48.125));
+	add(setOverrideZ(entities.crate3ASide(118.469, 208.917), 9));
 	add(entities.crate3BSide(118.406, 208.917));
 	add(entities.trashCan10(131.5, 203.5));
 	add(entities.trashCan10(127.781, 197.542));
@@ -9721,8 +9722,8 @@ export function createMainMap(world: World): ServerMap {
 	// Added: 450 / 615
 	add(entities.ammobox1556yellow(123.469, 194.833));
 	add(entities.grenade(124.40625, 201.25));
-	add(entities.crate3ATall(123.875, 201.083));
-	add(entities.crate3BTall(143.781, 195.625));
+	add(setOverrideZ(entities.crate3B(143.781, 195.583), 11));
+	add(entities.crate3A(143.781, 195.583));
 	add(setFacingRight(entities.barrel1red(122.063, 200.875)));
 	add(entities.barrel1red(288.531, 56.417));
 	add(entities.barrel1red(326.094, 44.792));
@@ -9795,8 +9796,8 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.gastankBig(285.125, 47.083));
 	add(entities.gastank2Tall(285.375, 48.042));
 	add(entities.gastank2Tall(302.563, 46.875));
-	add(entities.crate3ASideTall(312.156, 48.125));
-	add(entities.crate3ASideTall(118.469, 208.958));
+	add(setOverrideZ(entities.crate3ASide(312.156, 48.125), 9));
+	add(entities.crate3BSide(312.156, 48.125));
 	add(entities.shells3(323.344, 54.083));
 	// Added: 540 / 615
 	add(entities.shells3(288.594, 38.208));

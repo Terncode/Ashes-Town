@@ -1928,14 +1928,6 @@ export function createMainMapOld(world: World): ServerMap {
 	add(entities.trigger3x3(26, 17.75));
 	add(entities.trigger3x3(26, 14.75));
 
-	add(entities.ammobox1green(26.25, 14.875));
-	add(entities.ammobox1greenTall(26.25, 14.875));
-	add(entities.ammobox1556whiteTall(26.25, 14.875));
-	add(entities.ammobox1brownTall2(26.25, 14.875));
-	add(entities.ammobox1556yellowTall2(26.25, 14.875));
-	add(entities.ammobox1brown(25.9375, 15.625));
-	add(entities.ammobox1green(21.34375, 14.5));
-	add(entities.ammobox1556white(21.34375, 14.5));
 
 	tentLong(9.65625, 33.375, add);
 	antennae(3.5, 41.875, false, false, add);
@@ -2360,8 +2352,6 @@ export function createMainMapOld(world: World): ServerMap {
 
 	add(entities.benchSeatH2(77.9375, 94));
 	add(entities.benchSeatH5(77.9375, 94.75));
-	add(entities.ammobox1brown(18.71875 + 60.875, 3.5 + 90.375));
-	add(entities.ammobox1556white(18.71875 + 60.875, 3.5 + 90.375));
 	add(entities.ammobox2(17.3125 + 60.875, 3.375 + 90.375));
 	add(entities.ammobox2(19.15625 + 60.875, 3.75 + 90.375));
 	add(entities.ammobox3(17.625 + 60.875, 3.125 + 90.375));
@@ -2938,18 +2928,6 @@ export function createMainMapOld(world: World): ServerMap {
 	add(entities.collider3x2nofly(102.3125, 0));
 	add(entities.collider3x2nofly(105.3125, 0));
 
-	add(entities.crateEnclave(105.125, 8.875));
-	add(entities.crateEnclaveTall(105.125, 8.875));
-	add(entities.crateEnclave(102.25, 13.75));
-	add(entities.crateEnclave(103.40625, 13.875));
-	add(entities.ammobox1green(102.71875, 14.584));
-	add(entities.ammobox1brownTall(103.125, 13.875));
-	add(entities.ammobox1556whiteTall(103.125, 13.875));
-	add(entities.crateEnclave(94.8125, 3.25));
-	add(entities.crateEnclaveTall(94.8125, 3.25));
-	add(entities.ammobox1green(88.34375, 3.25));
-	add(entities.ammobox1556yellow(88.34375, 3.25));
-	add(entities.crateEnclaveTall2(88.34375, 3.25));
 
 	add(entities.crate1A(83.75, 3.875));
 	add(entities.crate1B(82.6875, 4.25));
@@ -2959,17 +2937,12 @@ export function createMainMapOld(world: World): ServerMap {
 	add(entities.crate1BTall2(106.5, 9.5));
 	add(entities.crate1B(100.875, 3.875));
 	add(entities.crate3BSide(106.8125, 10.625));
-	add(entities.crate3ASideTall(106.8125, 10.625));
 	add(entities.crate3BSide(100.625, 4.875));
-	add(entities.crate3ASideTall(100.625, 4.875));
 	add(entities.crate3BSide(95.28125, 4.375));
 	add(entities.crate3BSide(82.1875, 5.375));
-	add(entities.crate3ASideTall(82.1875, 5.375));
-	add(entities.crate1A(87.09375, 3.5));
-	add(entities.crate3ATall2(87.125, 3.5));
+	add(entities.crate1A(87.09375, 3.5));;
 
 	add(entities.crate2B(96.71875, 8.75));
-	add(entities.crate3ATall(96.71875, 8.75));
 
 	add(entities.skeleton1(105.3125, 14.875));
 	add(entities.guardpost1(96.21875, 18.75));
@@ -3025,11 +2998,6 @@ export function createMainMapOld(world: World): ServerMap {
 	add(entities.ladderInteractible(85.53125, 11.625)).trigger = (_, client) => teleportTo(client, 84.375, 8.625);
 	add(entities.ladderInteractible(84.9375, 8)).trigger = (_, client) => teleportTo(client, 87, 12.75);
 
-	add(entities.ammobox1556yellow(83.3125, 14.25));
-	add(entities.ammobox1556whiteTall(83.3125, 14.25));
-	add(entities.ammobox1brownTall(83.3125, 14.25));
-	add(entities.ammobox1green(83.3125, 14.25));
-	add(entities.ammobox1brown(84.625, 14.125));
 
 	const metwir1 = 81.3125;
 	const metwir2 = 107.28125;
@@ -3352,11 +3320,6 @@ export function createMainMapOld(world: World): ServerMap {
 	add(entities.lanternOn(67.7, 62.8));
 	add(entities.lanternOn(69.5, 62.2));
 
-	add(entities.ammobox1greenTall(50.5, 133.5));
-	add(entities.ammobox1green(50.5, 133.5));
-	add(entities.ammobox1brown(50.9375, 134.125));
-	add(entities.ammobox1556yellow(50.5, 133.5));
-	add(entities.ammobox1556yellowTall(50.5, 133.5));
 
 	if (BETA) {
 		const objects = [
@@ -4387,9 +4350,6 @@ export function createMainMapOld(world: World): ServerMap {
 	add(entities.table1metal(114.71875, 78.21));
 
 	antennae(3.125, 103.625, true, false, add);
-	add(entities.crateEnclave(2.5, 104.375));
-	add(entities.crateEnclaveTall(2.5, 104.375));
-	add(entities.crateEnclave(2.71875, 105.25));
 	add(entities.table1metal(5.125, 101.625));
 	add(entities.ammobox2(5.59375, 103.09));
 	add(entities.terminal1down(5.09375, 101.67));

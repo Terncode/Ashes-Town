@@ -144,27 +144,23 @@ export function createJailMap(world: World): ServerMap {
 		add(entities.kuler(11.5, 20.75));
 		add(entities.powergenerator1(27.28125, 19.5));
 
-		add(entities.mrebox(27.2187500000000000000000000000000, 6.417));
+		add(entities.mrebox(27.21875, 6.417));
 		add(entities.mrebox(23.625, 8.375));
-		add(entities.mreboxTall(23.5937500000000000000000000000000, 8.375));
-		add(entities.mreboxTall2(27.1562500000000000000000000000000, 7.000));
-		add(entities.ammobox1brownTall(18.07, 20.875));
-		add(entities.ammobox1greenTall(16.5, 20.833));
-		add(entities.ammobox1brown(16.5, 20.833));
-		add(entities.ammobox1556yellowTall(16.5, 20.833));
-		add(entities.ammobox1green(18.07, 20.875));
-		add(entities.ammobox1greenTall2(18.07, 20.875));
-		add(entities.ammobox1556yellow(18.07, 20.875));
-		add(entities.ammobox1556whiteTall2(18.07, 20.875));
-		add(entities.ammobox1brown(12.8750000000000000000000000000000, 8.417));
-		add(entities.ammobox1greenTall(12.9375000000000000000000000000000, 8.417));
-		add(entities.ammobox1green(9.2187500000000000000000000000000, 12.750));
-		add(entities.cardboardbox(27.3437500000000000000000000000000, 14.125));
-		add(entities.ammobox1brownTall2(22.563, 14.042));
-		add(entities.ammobox1556whiteTall2(22.563, 14.042));
-		add(entities.ammobox1brownTall(23.875, 20.4583));
+		add(entities.mreboxTall(23.59375, 8.375));
+		add(entities.mreboxTall2(27.15625, 7.000));
 
-		add(entities.ammobox2Tall1(22.969, 20.333));
+		add(setOverrideZ(entities.ammoCrateGreenText(18.063, 20.875), 28));
+		add(setOverrideZ(entities.ammoCrateBrown(18.063, 20.875), 14));
+		add(entities.ammoCrateGreenText(18.063, 20.875));
+		add(setOverrideZ(entities.ammoCrateGreen(16.5, 20.792), 14));
+		add(entities.ammoCrateBrownText(16.5, 20.792));
+		add(setOverrideZ(entities.ammoCrateBrownText(22.563, 13.792), 23)); //on table
+		add(entities.ammoCrateGreen(9.219, 12.75));
+		add(setOverrideZ(entities.ammoCrateGreen(12.875, 8.417), 14));
+		add(entities.ammoCrateBrown(12.875, 8.417));
+		add(setOverrideZ(entities.ammoCrateBrown(23.875, 20.292), 11)); //on benches
+
+		add(setOverrideZ(entities.ammobox2(22.938, 20.292), 10));
 
 		add(entities.bedroll(27.375, 7.375));
 
@@ -180,9 +176,9 @@ export function createJailMap(world: World): ServerMap {
 		add(entities.radiosetFullTall1(21.188, 15.292));
 		add(entities.sparkleCola1Tall3(9.46875, 13.875));
 		add(entities.gascanLeftLongAngleTall1(22.5625, 20.291666666666668));
-		add(entities.crateEnclave(22.2812500000000000000000000000000, 5.792));
-		add(entities.crateEnclaveTall(22.2812500000000000000000000000000, 5.792));
-		add(entities.crateEnclave(4.8437500000000000000000000000000, 5.792));
+		add(setOverrideZ(entities.crateEnclave(22.281, 5.833), 9));
+		add(entities.crateEnclave(22.281, 5.833));
+		add(entities.crateEnclave(4.84375, 5.792));
 		add(entities.toysPosters(20.500, 5.125));
 		add(entities.clock1(16.219, 5.125));
 		add(entities.stableLibraryBookOpen3Tall(12.375, 5.167));

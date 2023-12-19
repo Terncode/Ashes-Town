@@ -651,6 +651,10 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	//add(createSignWithText(68.5, 24.5, 'Main map 2', `Main map 2`, entities.sewerSign));
 	//add(entities.trigger3x3(68.5, 22)).trigger = (_, client) => goToMap(world, client, 'mainOld', 'cave');
 
+	add(entities.ammoCrateGreen(87, 20));
+	add(entities.ammoCrateBrown(90, 20));
+	add(entities.ammoCrateGreenText(87, 22));
+	add(entities.ammoCrateBrownText(90, 22));
 
 	add(entities.chemlightBlue(53.75, 21));
 	add(entities.chemlightBlue(58.75, 26));

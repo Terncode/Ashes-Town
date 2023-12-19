@@ -1495,6 +1495,22 @@ export const ammobox1556yellowTall = doodad(n('ammobox1556yellowTall'), sprites.
 export const ammobox1556whiteTall2 = doodad(n('ammobox1556whiteTall2'), sprites.woodenbox_556, 12, 35, 0, mixOrder(3));
 export const ammobox1556yellowTall2 = doodad(n('ammobox1556yellowTall2'), sprites.woodenbox_556, 12, 35, 1, mixOrder(3));
 
+const ammoCrate = mixColliderRect(-26, -14, 53, 15);
+export const ammoCrateGreen = doodad(n('ammoCrateGreen'), sprites.woodenbox_ammobox1, 20, 26, 0,
+	mixFlags(EntityFlags.StaticY), ammoCrate);
+export const ammoCrateBrown = doodad(n('ammoCrateBrown'), sprites.woodenbox_ammobox1, 20, 26, 1,
+	mixFlags(EntityFlags.StaticY), ammoCrate);
+export const ammoCrateGreenText = doodad(n('ammoCrateGreenText'), sprites.woodenbox_ammobox1, 20, 26, 0,
+	mixChildrenDraw([
+		{ mixins: [mixDraw(sprites.woodenbox_556, 12, 10, 1)]},
+	]),
+	mixFlags(EntityFlags.StaticY), ammoCrate);
+export const ammoCrateBrownText = doodad(n('ammoCrateBrownText'), sprites.woodenbox_ammobox1, 20, 26, 1,
+	mixChildrenDraw([
+		{ mixins: [mixDraw(sprites.woodenbox_556, 12, 10, 0)]},
+	]),
+	mixFlags(EntityFlags.StaticY), ammoCrate);
+
 const kitcol1 = mixColliderRect(-18, -7, 36, 27, true);
 const kitcol2 = mixColliderRect(-19, -7, 38, 27, true);
 
@@ -1638,8 +1654,6 @@ export const ammobox2 = doodad(n('ammobox2'), sprites.misc2_ammobox1, 7, 16, 0,
 export const ammobox3 = doodad(n('ammobox3'), sprites.misc2_ammobox2, 10, 20, 0,
 	mixColliderRect(-15, -7, 31, 9, true));
 
-export const ammobox2Tall1 = doodad(n('ammobox2Tall1'), sprites.misc2_ammobox1, 7, 25, 0,
-	mixColliderRect(-13, -6, 27, 7, true));
 
 export const trashcontainer1 = doodad(n('trashcontainer1'), sprites.misc7_trashcontainer, 35, 44, 0,
 	mixColliderRect(-41, -20, 88, 21));

@@ -19,6 +19,7 @@ import { ParticleRadiationAnimation } from '../../common/entities';
 import { partyhouse, pierBridge, tentTriangle, woodenbridge, tentLong } from '../mapBuildings';
 import { getNextToyOrExtra } from '../toysServer';
 import { Season, Holiday, MapType } from '../../common/interfaces/commonInterfaces';
+import { setOverrideZ } from '../../common/entities/entityUtils';
 
 const islandMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'island.json'), 'utf8'));
 
@@ -228,7 +229,7 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	add(entities.crateCover2Tall(29.84375, 20));
 	add(entities.crateCover3(30.625, 19.125));
 
-	add(entities.crate2ATall(31.65625, 18.75));
+	add(setOverrideZ(entities.crate2A(31.65625, 18.75), 9));
 	add(entities.crate3B(31.65625, 18.75));
 
 	add(entities.crate1A(32.906, 19.417));
