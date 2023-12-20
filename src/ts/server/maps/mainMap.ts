@@ -305,8 +305,8 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 			weapons.wpnMeleeNPCXmasTreeBig
 		],
 		dropItems: [
-			{ inv: inv.invGift, chance: 30 },
-			{ inv: inv.invGiftWeapons, chance: 70 },
+			{ inv: inv.invGift, chance: 20 },
+			{ inv: inv.invGiftWeapons, chance: 80 },
 		],
 	};
 
@@ -404,6 +404,14 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 								{
 									message: 'YOU ARE ON THE NAUGHTY LIST',
 									type: MessageType.NPCRed,
+								},
+								{
+									message: 'So what\'s it\'s gonna be? Huh? Huh???',
+									type: MessageType.NPC,
+								},
+								{
+									message: '...and that\'s the tale of the Christmas Cretin',
+									type: MessageType.NPC,
 								}
 							],
 							maxTime: 60,
@@ -429,8 +437,8 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 					speed:'sprinter',
 					restrictedAreas,
 				},
-				x: 20,
-				y: 41.
+				x: 337,
+				y: 255.
 			},
 			{
 				behavior: behaviorAdditionalEnemies,
@@ -443,8 +451,8 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 					speed:'sprinter',
 					restrictedAreas,
 				},
-				x: 125,
-				y: 154.
+				x: 9,
+				y: 9.
 			},
 		],
 
@@ -1582,23 +1590,26 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	}
 
 	if (isNewYears) {
-		const newMapX = 0;
-		const newMapY = 0;
+		const newMapX = 117.5;
+		const newMapY = 125.5;
 
-		add(entities.chemlightRed(130.094 + newMapX, 86.708 + newMapY));
-		add(entities.chemlightYellow(143.375 + newMapX, 96.75 + newMapY));
-		add(entities.chemlightGreen(156.594 + newMapX, 104.5 + newMapY));
-		add(entities.chemlightBlue(169.531 + newMapX, 109.75 + newMapY));
-		const giantX = 107;
-		const giantY = 95;
 		if (aiRefs.giantAi) {
 			aiRefs.giantAi.destroy();
 			aiRefs.giantAi = undefined;
 		}
-		const giantAi = new GiantAI(newX + giantX + newMapX, newY + giantY + newMapY, world, map, giantProps);
+		//68 + 107 + 0 /  15 + 95 + 0
+		//175 / 110
+		const giantAi = new GiantAI(newX + newMapX, newY + newMapY, world, map, giantProps);
 		aiRefs.giantAi = giantAi;
-		add(entities.npcGrinchBag(newX + giantX - 0.625 + newMapX, newY + giantY - 0.25 + newMapY));
-		add(entities.gift1(newX + giantX - 0.5625 + newMapX, newY + giantY + 0.25 + newMapY));
+		add(entities.npcGrinchBag(newX - 0.625 + newMapX, newY - 0.25 + newMapY));
+		add(entities.gift1(newX - 0.5625 + newMapX, newY + 0.25 + newMapY));
+
+		//185.5 140.5
+		const aaaaa = 8;
+		add(entities.chemlightRed(185.5 - aaaaa, 140.5 - aaaaa));
+		add(entities.chemlightYellow(185.5 + aaaaa, 140.5 - aaaaa));
+		add(entities.chemlightBlue(185.5 - aaaaa, 140.5 + aaaaa));
+		add(entities.chemlightGreen(185.5 + aaaaa, 140.5 + aaaaa));
 	} else {
 		if (aiRefs.giantAi) {
 			aiRefs.giantAi.destroy();

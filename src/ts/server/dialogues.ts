@@ -42,13 +42,28 @@ const traderDialogue: Dialogue[] = [
 		default : 'What ya lookin\' to buy?',
 		ru: 'Чё хошь прикупить?' }),
 	type: MessageType.NPC },
+
+	//!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 	//{ message: '🎃', type: MessageType.NPC },
 	//{ message: 'Scythes! Limited time offer!', type: MessageType.NPCRed },
 	//{ message: 'Heard Ping-Pong updated her toy stash, go take a look!', type: MessageType.NPCRed },
-	//{ message: '🎄', type: MessageType.NPC },
-	//{ message: 'Happy holidays!', type: MessageType.NPC },
-	//{ message: 'Holiday-themed weapons! Limited time offer!', type: MessageType.NPCRed },
-	//{ message: 'Heard Ping-Pong has a holiday sale!', type: MessageType.NPCRed },
+
+	{ message: DefinedLocalization.define({
+		default : '🎄',
+		ru: '🎄' }),
+	type: MessageType.NPC },
+	{ message: DefinedLocalization.define({
+		default : 'Happy holidays!',
+		ru: 'С наступающими праздниками!' }),
+	type: MessageType.NPC },
+	{ message: DefinedLocalization.define({
+		default : 'Holiday-themed weapons! Limited time offer!',
+		ru: 'Праздничное оружие! Ограниченное предложение!' }),
+	type: MessageType.NPCRed },
+	{ message: DefinedLocalization.define({
+		default : 'Heard Ping-Pong has a holiday sale!',
+		ru: 'Слыхал, что Пинг-Понг продаёт игрушки по скидкам!' }),
+	type: MessageType.NPCRed },
 ];
 const traderDialogueWinter: Dialogue[] = [
 	...traderDialogue,

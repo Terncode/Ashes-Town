@@ -63,12 +63,7 @@ const pingPongDialoguesFull: SpeechDialogueDesc = {
 				ru: 'хех'}),
 			type: MessageType.NPC, rare: 100 },
 		],
-		[
-			{ message: DefinedLocalization.define({
-				default : 'Have you seen that funny cap that no one can reach?',
-				ru: 'Видели ту смешную крышку которую никто не может достать?'}),
-			type: MessageType.NPC, rare: 100 },
-		],
+
 		/*[
 			{ message: 'You don\'t have to buy all forty four, you know.', type: MessageType.NPC },
 			{ message: 'Oh no, did I say forty four?', type: MessageType.NPCThinking },
@@ -125,6 +120,19 @@ const pingPongDialoguesFull: SpeechDialogueDesc = {
 			{ message: DefinedLocalization.define({ default : 'He snapped his... fingers, that\'s how he called them?', ru: 'xxxxxxxx'}), type: MessageType.NPC },
 			{ message: DefinedLocalization.define({ default : 'Anyway, he snapped his fingers and the Stable went upside-down!', ru: 'xxxxxxxx'}), type: MessageType.NPC },
 		],*/
+		//!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+		[
+			{ message: DefinedLocalization.define({
+				default : 'Come get some toys, they\'re on sale!',
+				ru: 'Залетай-покупай, скидки на игрушки!'}),
+			type: MessageType.NPCRed },
+		],
+		[
+			{ message: DefinedLocalization.define({
+				default : 'Happy Hearth\'s Warming!',
+				ru: 'С Огревающим Очагом!'}),
+			type: MessageType.NPC },
+		],
 	],
 	minTime: 40,
 	maxTime: 60
