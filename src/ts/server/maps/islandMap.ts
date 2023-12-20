@@ -16,7 +16,7 @@ import { LightController, UpdateController } from '../controllers';
 import { resetRegionUpdates } from '../serverRegion';
 import { point, random } from '../../common/utils';
 import { ParticleRadiationAnimation } from '../../common/entities';
-import { partyhouse, pierBridge, tentTriangle, woodenbridge, tentLong } from '../mapBuildings';
+import { partyhouse, pierBridge, tentTriangle, woodenbridge, tentLong, xmasTree } from '../mapBuildings';
 import { getNextToyOrExtra } from '../toysServer';
 import { Season, Holiday, MapType } from '../../common/interfaces/commonInterfaces';
 import { setOverrideZ } from '../../common/entities/entityUtils';
@@ -85,31 +85,16 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	}
 
 	if (isChristmas || isNewYears) {
-		add(entities.xmasTree(27.09375, 26.875));
-		add(entities.xmasTreeStump(27.1875, 25.625));
-		add(entities.xmasLight(25.031, 25.5));
-		add(entities.xmasLight(26.813, 22.458));
-		add(entities.xmasLight(26.344, 24.167));
-		add(entities.xmasLight(26.844, 19.667));
-		add(entities.xmasLight(25.719, 23.333));
-		add(entities.xmasLight(27.656, 23.917));
-		add(entities.xmasLight(27.5, 21.417));
-		add(entities.xmasLight(26.25, 21.083));
-		add(entities.xmasLight(27.219, 26.208));
-		add(entities.xmasLight(26.344, 25.667));
-		add(entities.xmasLight(25.844, 25.875));
-		add(entities.xmasLight(28.594, 25.750));
-		add(entities.xmasLight(28.031, 24.083));
-		add(entities.xmasLight(27.594, 25.625));
-		add(entities.xmasLight(27.469, 19.958));
-		add(entities.xmasLight(28.406, 23.542));
-		add(entities.xmasLight(29.125, 25.167));
-		add(entities.xmasLight(27.969, 22.167));
+		xmasTree(27.25, 26.875, add);
 		add(entities.giftPilePine(27.0625, 26.917));
 		add(entities.giftPile1(36.3125, 26.125));
-		add(entities.giftPile4(33.25, 19.875));
+		add(entities.giftPile4(32.500, 19.5));
 		add(entities.giftPile5(21.1875, 26.375));
 		add(entities.gift3(37.25, 38.25));
+		add(entities.gift6(34.5, 19.375));
+		add(entities.giftBig1(33.75, 19.25));
+
+		add(entities.mistletoe(16.406, 16.5));
 	}
 
 	if (isAutumn) {

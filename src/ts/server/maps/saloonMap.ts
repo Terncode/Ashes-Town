@@ -68,6 +68,10 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		add(entities.xmasMeshuraWall2(14.3125, 6.75));
 		add(entities.xmasMeshuraWall1(16.71875, 6.75));
 		add(entities.xmasMeshuraWall2(19.0625, 6.75));
+
+		placeInRow(21, 4.24, 14, 1, entities.meshuraVertical, add);
+		add(entities.meshuraVerticalEndLeft(20, 4.208));
+		add(entities.meshuraVerticalEndRight(35.031, 4.208));
 	} else {
 		saloonRounded(add, remove, 510, 367);
 		add(entities.jukeboxOn(5, 8.5));

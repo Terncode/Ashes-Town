@@ -15,6 +15,7 @@ import { killPlayer } from '../playerUtils';
 import { createNPCNeutral } from '../npc/NPCNeutral';
 import { point } from '../../common/utils';
 import { MapType } from '../../common/interfaces/commonInterfaces';
+import { placeInRow } from '../mapBuildings';
 //import { give } from '../controllerUtils';
 //import { give, createSign } from '../controllerUtils';
 //import { holdItem, unholdItem } from '../playerUtils';
@@ -36,13 +37,13 @@ export function createJailMap(world: World): ServerMap {
 	const npcs = [
 		createNPCNeutral([
 			point(14.84, 14.44),
-			point(15.06, 21.64),
-			point(19.18, 21.29),
-			point(19.98, 21.46),
-			point(15.16, 21.29),
-			point(14.89, 16.01),
-			point(19.5, 15.85),
-			point(15.19, 15.9),
+			point(15.06, 21.92),
+			point(19.18, 21.83),
+			point(19.98, 21.67),
+			point(15.16, 21.71),
+			point(14.89, 16.38),
+			point(19.5, 16.42),
+			point(15.19, 16.33),
 			point(14.88, 10.64),
 			point(15.09, 9.79),
 			point(15.8, 9.46),
@@ -415,5 +416,23 @@ export function createJailMap(world: World): ServerMap {
 		addSpawnPointIndicators(world, map);
 	}
 
+
+	//temporary
+	add(entities.xmasTreeTiny1(96.281, 83.208));
+	add(entities.xmasTreeTiny3(108, 20.792));
+	add(entities.xmasTreeTiny1(16.781, 235.625));
+	add(entities.xmasTreeTiny2(337.5, 251.917));
+	add(entities.xmasTreeTiny1(17.344, 27.125));
+	add(entities.xmasTreeTiny1(10.844, 20.458));
+	add(entities.giftBig1(19.531, 14.958));
+	add(entities.gift6(19.031, 15.458));
+	add(setOverrideZ(entities.gift4(11.375, 14.042), 64));
+	add(entities.giftBig2(6.906, 5.75));
+	add(setOverrideZ(entities.gift3(18.406, 20.917), 51));
+	add(entities.giftBig2(22.313, 21.292));
+	add(entities.gift1(22.875, 21.042));
+	placeInRow(3.97, 5.208, 24, 1, entities.meshuraVertical, add);
+	placeInRow(3.97, 13.208, 24, 1, entities.meshuraVertical, add);
+	placeInRow(3.97, 20.208, 24, 1, entities.meshuraVertical, add);
 	return map;
 }

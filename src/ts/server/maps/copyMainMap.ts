@@ -12,7 +12,7 @@ import {
 } from './utils/mapUtils';
 import {
 	cargoVOpen,
-	placeInRow, tentLong, train, trainbridge, xmasTree,
+	placeInRow, tentLong, train, trainbridge, xmasTreeStable,
 } from '../mapBuildings';
 import {
 	createSign, createSignWithText, /*createAddLight,*/
@@ -673,35 +673,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	add(entities.tenttop(31, 10));
 	add(entities.tentbottom(28.8125, 7.917));
 
-
-	if (isWinter) {
-	}
-
-	function addXmasTree(x: number, y: number) {
-		x -= 33;
-		y -= 24;
-		addEntities(entities.pine(x + 33, y + 24, 1));
-		add(entities.xmasLights(x + 33, y + 24));
-		add(entities.xmasLight(x + 33.22, y + 24.88));
-		add(entities.xmasLight(x + 33.59, y + 24.04));
-		add(entities.xmasLight(x + 32.28, y + 24.08));
-		add(entities.xmasLight(x + 31.84, y + 24.42));
-		add(entities.xmasLight(x + 30.97, y + 24.00));
-		add(entities.xmasLight(x + 32.31, y + 22.63));
-		add(entities.xmasLight(x + 31.63, y + 21.75));
-		add(entities.xmasLight(x + 32.75, y + 20.92));
-		add(entities.xmasLight(x + 32.19, y + 19.50));
-		add(entities.xmasLight(x + 32.75, y + 18.17));
-		add(entities.xmasLight(x + 33.38, y + 18.42));
-		add(entities.xmasLight(x + 33.38, y + 19.79));
-		add(entities.xmasLight(x + 33.94, y + 20.42));
-		add(entities.xmasLight(x + 33.63, y + 22.33));
-		add(entities.xmasLight(x + 34.00, y + 22.46));
-		add(entities.xmasLight(x + 34.38, y + 21.83));
-		add(entities.xmasLight(x + 35.00, y + 23.63));
-		add(entities.xmasLight(x + 34.56, y + 24.17));
-	}
-
 	function addGraveWithGhost(x: number, y: number, tombType: number) {
 		const tombs = [entities.tombstone1, entities.tombstone2];
 		const tomb = add(tombs[tombType](x, y));
@@ -818,6 +789,10 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 		add(entities.deadChar1(47, 7));
 		add(entities.deadChar2(50, 7));
+
+		if (isWinter) {
+			add(entities.snowpony1(23, 35));
+		}
 	}
 
 	if (isChristmas) {
@@ -827,7 +802,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		//add(createSign(donateX, donateY, 'Donate gifts', donateGift, entities.signDonate));
 
 		const xmasTreeY = 49.5, xmasTreeX = 40.25;
-		addXmasTree(33 + xmasTreeX, 24 + xmasTreeY);
 		add(entities.giftPilePine(33 + xmasTreeX, 24.5 + xmasTreeY));
 		add(createCookieTable(32.7 + xmasTreeX, 26.5 + xmasTreeY));
 	}
@@ -1895,7 +1869,7 @@ export function createCopyMainMap(world: World): ServerMap {
 		add(entities.cliffFix(102.03125, 92.208));
 	}
 
-	xmasTree(100, 100, add);
+	xmasTreeStable(100, 100, add);
 
 	tentLong(140, 109, add);
 	const entityWeapons = [

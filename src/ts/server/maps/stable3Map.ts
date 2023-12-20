@@ -18,7 +18,7 @@ import { sayToAll } from '../chat';
 import { createCoolDownGive, createHoverVoid } from '../controllerUtils';
 import { SECOND } from '../../common/constants';
 import { empty } from '../../common/utils';
-import { setFacingRight } from '../../common/entities/entityUtils';
+import { setFacingRight, setOverrideZ } from '../../common/entities/entityUtils';
 import { hasFlag } from '../../common/utils';
 import { Holiday, MapType, Season } from '../../common/interfaces/commonInterfaces';
 //import { setEntityAnimation, stopMoving } from '../entityUtils';
@@ -63,6 +63,8 @@ export function createStable3Map(world: World): ServerMap {
 
 	function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holiday: Holiday) {
 		const isHalloween = holiday === Holiday.Halloween;
+		const isNewYears = holiday === Holiday.NewYears;
+		const isChristmas = holiday === Holiday.Christmas;
 
 		function add(entity: ServerEntity) {
 			entity.serverFlags! |= ServerFlags.Seasonal;
@@ -81,6 +83,54 @@ export function createStable3Map(world: World): ServerMap {
 			add(entities.halloweenBannerBats(40.46875, 57));
 			add(entities.halloweenBannerJackos(64.40625, 57));
 			add(entities.halloweenBannerBloodwings(52.65625, 63));
+		}
+		if (isNewYears || isChristmas) {
+			add(entities.giftBig2(53.531, 54.5));
+			add(entities.giftBig1(52.531, 39.583));
+			add(setOverrideZ(entities.gift6(51.438, 40.25), 58));
+			add(entities.giftPilePine(51.531, 30.083));
+			add(entities.giftPile5(50.438, 28.375));
+			add(setFacingRight(entities.giftBig1(52.375, 28)));
+			add(entities.gift1(52.813, 28.792));
+			add(entities.gift6(49.688, 29.417));
+			add(entities.giftBig2(52.969, 29.292));
+			add(entities.gift4(36.594, 25.833));
+			add(entities.giftBig1(19.75, 55.458));
+			add(entities.gift3(19.125, 55.625));
+			add(entities.giftPile1(77.781, 58.167));
+			add(entities.gift6(78.469, 57.625));
+			add(entities.xmasTreeTiny1(86.375, 41.792));
+			add(entities.xmasTreeTiny2(44.875, 56.292));
+		}
+		if (isNewYears) {
+			add(entities.confetti2(22.938, 56.292));
+			add(entities.confetti5(29.406, 60.625));
+			add(entities.confettiPile2(49.781, 55.583));
+			add(entities.confetti2(52.688, 57.542));
+			add(entities.confetti1(48.594, 45.833));
+			add(entities.confettiPile3(48.313, 32.792));
+			add(entities.confettiPile4(58.625, 28.625));
+			add(entities.confetti5(50.938, 40.333));
+			add(entities.confetti4(52.625, 49.708));
+			add(entities.confetti1(41.125, 28.75));
+			add(entities.confetti5(62.094, 30));
+			add(entities.confetti3(58.938, 37.083));
+			add(entities.confetti3(54.25, 45.458));
+			add(entities.confettiPile2(20.094, 60.417));
+			add(entities.confettiPile4(65.969, 58.083));
+			add(entities.confetti5(58.969, 57.125));
+			add(entities.confetti3(67.844, 60.958));
+			add(entities.confetti2(76.906, 59.083));
+			add(entities.confetti1(82.875, 55.708));
+			add(entities.confettiPile4(81.188, 60.208));
+			add(entities.confetti4(72.906, 23.458));
+			add(entities.confetti3(66.719, 26));
+			add(entities.confetti2(73.844, 31.583));
+			add(entities.confetti2(54.594, 24.708));
+			add(entities.confetti2(31.344, 25.333));
+			add(entities.confetti5(35.969, 30.833));
+			add(entities.confettiPile4(34.406, 19.5));
+			add(entities.confettiPile3(27.406, 31.917));
 		}
 	}
 

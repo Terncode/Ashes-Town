@@ -88,7 +88,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		point(45.75, 34.46),
 		point(47.63, 34),
 		point(48.24, 36.31),
-		point(48.95, 37.62),
+		point(49, 76.5),
 		point(49.2, 43.71),
 		point(54.46, 43.54),
 		point(55.72, 48.45),
@@ -104,7 +104,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		point(29.56, 61.75),
 		point(26.88, 61.83),
 		point(25.79, 67.96),
-		point(19.74, 68.66),
+		point(19.74, 69.08),
 		point(12.01, 68.77),
 		point(18.43, 69.23),
 		point(22.01, 71.55),
@@ -221,6 +221,8 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		add(entities.giftBig1(32.656, 13.792));
 		add(entities.gift3(39.75, 14.208));
 		add(entities.giftPile2(60.688, 16));
+		add(setOverrideZ(entities.xmasTreeTiny1(37, 70.53), 29));
+		add(setOverrideZ(entities.gift5(37.219, 70.583), 16));
 
 		add(entities.xmasMeshuraWall1(44.5, 68.5));
 		add(entities.xmasMeshuraWall1(52.5, 68.5));

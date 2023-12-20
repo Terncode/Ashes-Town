@@ -85,14 +85,15 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		add(entities.meshuraVerticalEndRight(44, 26));
 		add(entities.meshuraVerticalEndRight(33, 35));
 		add(entities.meshuraVerticalEndRight(18, 26));
-		add(entities.xmasTreeTiny1(14.281, 26.250));
+		add(entities.xmasTreeTiny1(14.281, 26.25));
 		add(entities.xmasTreeTiny3(34.188, 15.917));
+		add(entities.xmasTreeTiny2(30.125, 35.125));
 		add(entities.giftPile1(39.094, 26.292));
 		add(entities.gift4(14.531, 26.542));
 		add(entities.giftPile4(18.063, 26.042));
 		add(entities.giftPile3(25.344, 35.417));
-		add(entities.giftBig1(34.469, 35.708));
-		add(entities.gift6(37.563, 35.667));
+		add(entities.giftBig1(34.5, 35.75));
+		add(entities.gift6(37.563, 35.792));
 
 		add(entities.xmasMeshuraWall2(12.40625, 27));
 		add(entities.xmasMeshuraWall1(43.1875, 27));
@@ -109,9 +110,9 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		add(entities.confetti2(18.65625, 31));
 		add(entities.confetti1(24.875, 29));
 		add(entities.confetti2(27.0625, 36));
-		add(entities.confetti1(35.375, 38.5414));
+		add(entities.confetti1(35.375, 37.5));
 		add(entities.confetti1(29.75, 44.75));
-		add(entities.confetti1(37.65625, 36.5414));
+		add(entities.confetti1(29.469, 39.125));
 	}
 }
 
