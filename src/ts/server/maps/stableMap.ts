@@ -99,7 +99,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		add(entities.xmasMeshuraWall1(43.1875, 27));
 	}
 
-	if (isNewYears) {
+	if (isNewYears) { //!ONLY for NewYears, NOT for Christmas
 		add(entities.newYearBanner(24.375, 27));
 		add(entities.confetti1(28.84375, 26.125));
 		add(entities.confetti4(32.75, 30.75));

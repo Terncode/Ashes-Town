@@ -77,7 +77,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		add(entities.jukeboxOn(5, 8.5));
 	}
 
-	if (isNewYears) {
+	if (isNewYears) { //!ONLY for NewYears, NOT for Christmas
 		add(setOverrideZ(entities.newYearBannerSaloon(7.84375, 8.125), 8));
 		add(entities.confetti2(29.906, 8.000));
 		add(entities.confettiPile1(22.750, 7.417));

@@ -255,7 +255,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		addEntities(createstableKitty(catWaypoints));
 	}
 
-	if (isNewYears) {
+	if (isNewYears) { //!ONLY for NewYears, NOT for Christmas
 		add(entities.newYearBannerSaloon(49, 64));
 		add(entities.confetti1(42.25, 64.958));
 		add(entities.confetti1(49.125, 77.167));

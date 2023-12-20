@@ -1352,7 +1352,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.xmasMeshuraDetailedLong(55, 76));
 	}
 
-	if (isNewYears) {
+	if (isNewYears) { //!deprecated
 		add(entities.chemlightRed(62.094, 71.708));
 		add(entities.chemlightYellow(75.375, 81.750));
 		add(entities.chemlightGreen(88.594, 89.500));
@@ -2940,7 +2940,7 @@ export function createMainMapOld(world: World): ServerMap {
 	add(entities.crate3BSide(100.625, 4.875));
 	add(entities.crate3BSide(95.28125, 4.375));
 	add(entities.crate3BSide(82.1875, 5.375));
-	add(entities.crate1A(87.09375, 3.5));;
+	add(entities.crate1A(87.09375, 3.5));
 
 	add(entities.crate2B(96.71875, 8.75));
 

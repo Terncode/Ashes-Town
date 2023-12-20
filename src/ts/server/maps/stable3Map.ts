@@ -102,7 +102,7 @@ export function createStable3Map(world: World): ServerMap {
 			add(entities.xmasTreeTiny1(86.375, 41.792));
 			add(entities.xmasTreeTiny2(44.875, 56.292));
 		}
-		if (isNewYears) {
+		if (isNewYears) { //!ONLY for NewYears, NOT for Christmas
 			add(entities.confetti2(22.938, 56.292));
 			add(entities.confetti5(29.406, 60.625));
 			add(entities.confettiPile2(49.781, 55.583));

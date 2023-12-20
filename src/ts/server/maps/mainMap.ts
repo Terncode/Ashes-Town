@@ -1589,7 +1589,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addScreen(entities.xmasTreeTiny1(555, 651));
 	}
 
-	if (isNewYears) {
+	if (isNewYears) { //!ONLY for NewYears, NOT for Christmas
 		const newMapX = 117.5;
 		const newMapY = 125.5;
 
