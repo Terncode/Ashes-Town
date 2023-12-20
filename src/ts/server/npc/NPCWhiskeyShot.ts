@@ -24,8 +24,8 @@ const bartenderDialogue: Dialogue[] = [
 
 const bartenderDialogueFull: DialogueDesc = {
 	dialogs: bartenderDialogue,
-	minTime: 12,
-	maxTime: 16,
+	minTime: 30,
+	maxTime: 60,
 };
 
 export const alcoholTradeItems: TradeDescription[] = [

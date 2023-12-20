@@ -38,8 +38,8 @@ const overmareDialogueHalloween: Dialogue[] = [
 export const overmareDialogueFull: DialogueDesc = {
 	dialogs: overmareDialogue,
 	//boop: overmareBoop,
-	minTime: 12,
-	maxTime: 16,
+	minTime: 30,
+	maxTime: 60,
 };
 export const overmareDialogueFullChristmas: DialogueDesc = {
 	...overmareDialogueFull,
