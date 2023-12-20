@@ -351,8 +351,6 @@ export class gameMapModal implements OnInit, OnDestroy {
 
 		canvas = drawScaled(textCanvas, 2);
 		textCache.set(text, canvas);
-		document.body.appendChild(textCanvas);
-		document.body.appendChild(canvas);
 		return canvas;
 	}
 
