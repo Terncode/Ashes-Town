@@ -1,3 +1,21 @@
+#### v1.26.1 12-21-2023
+- Happy Hearth's Warming!
+- Added ability to fly over bridge near Saloon
+- Improved inventory item icons positioning
+- Fixed messages above players being offset in some cases
+- Fixed characters not being rendered in some cases
+- Fixed NPC interact ranges
+- Fixed inventory tooltip being rendered under item count
+- Fixed cargo containers colliders
+- Fixed missing tables in PPS
+- Fixed NPC waypoints
+- Fixed radroach waypoints
+- Fixed inconsistent icon colors in player profile actions
+- Fixed incorrect colors of backmane #37
+- Fixed blinking pattern of headphones neck accessory
+- Fixed map labels appearing in character editor in some cases
+- Fixed map errors
+
 #### v1.26.0 12-14-2023
 - Winter! 
 - Added Player versus Player combat: <br>— Added option to enable PvP in party <br>— Added score system <br>— Added randomized spawn locations during PvP
