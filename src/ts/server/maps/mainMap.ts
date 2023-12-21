@@ -1402,6 +1402,12 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 	if (isChristmas || isNewYears) {
 		//saloon
+		addScreen(entities.xmasMeshuraUtility1(3522, 2064));
+		addScreen(entities.xmasMeshuraUtility2(3522, 2064));
+		addScreen(entities.xmasMeshuraUtility3(3522, 2064));
+		addScreen(entities.xmasMeshuraUtility4(3522, 2064));
+		addScreen(entities.xmasMeshuraUtility5(3522, 2064));
+
 		addScreen(entities.xmasMeshuraSaloonEntrance(3420, 2040));
 		addScreen(entities.xmasMeshuraWall1(3175, 2040));
 		addScreen(entities.xmasMeshuraWall1(3272, 2040));
