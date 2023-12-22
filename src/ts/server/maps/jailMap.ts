@@ -422,7 +422,6 @@ export function createJailMap(world: World): ServerMap {
 	add(entities.xmasTreeTiny3(108, 20.792));
 	add(entities.xmasTreeTiny1(16.781, 235.625));
 	add(entities.xmasTreeTiny2(337.5, 251.917));
-	add(entities.xmasTreeTiny1(17.344, 27.125));
 	add(entities.xmasTreeTiny1(10.844, 20.458));
 	add(entities.giftBig1(19.531, 14.958));
 	add(entities.gift6(19.031, 15.458));
