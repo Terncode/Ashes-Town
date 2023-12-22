@@ -88,7 +88,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		point(45.75, 34.46),
 		point(47.63, 34),
 		point(48.24, 36.31),
-		point(49, 76.5),
+		point(49, 37.62),
 		point(49.2, 43.71),
 		point(54.46, 43.54),
 		point(55.72, 48.45),
@@ -161,7 +161,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		point(58.63, 70.75),
 		point(56.34, 77.25),
 		point(50.72, 76.96),
-		point(48.95, 74.82),
+		point(48.95, 76.5),
 	].reverse();
 
 	if (isChristmas || isNewYears) {
