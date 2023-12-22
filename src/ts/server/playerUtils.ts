@@ -958,7 +958,12 @@ export const giftToysTypes = [
 	entities.gift2.type
 ];
 
-const openableGift = [...giftWeaponsTypes, ...giftToysTypes];
+export const giftRandomTypes = [
+	entities.giftSmallOpenable1.type,
+	entities.giftSmallOpenable2.type
+];
+
+const openableGift = [...giftWeaponsTypes, ...giftToysTypes, ...giftRandomTypes];
 
 export function openGift(client: IClient) {
 	const type = client.pony.options?.hold || 0;
@@ -966,8 +971,9 @@ export function openGift(client: IClient) {
 		openGiftWeapons(client);
 	} else if (includes(giftToysTypes, type)) {
 		openGiftToy(client);
+	} else if (includes(giftRandomTypes, type)) {
+		openGiftRandomItem(client);
 	}
-
 	/*const options = client.pony.options || {};
 
 	 if (isGift(options.hold)) {
@@ -1013,6 +1019,49 @@ const xmasWeapons = [
 	entities.xmashockeystick.type
 ];
 
+const giftRandomItem = [
+	entities.nukaSign.type,
+	entities.sparkleSign.type,
+	entities.stopsign.type,
+	entities.fireaxe.type,
+	entities.sledgehammer.type,
+	entities.ripper.type,
+	entities.spear.type,
+	entities.knifeSpear.type,
+	entities.sickle.type,
+	entities.machetev1.type,
+	entities.machetev2.type,
+	entities.hatchet1.type,
+	entities.hatchet2.type,
+	entities.wrench.type,
+	entities.hockeystick.type,
+	entities.katana.type,
+	entities.electroProd.type,
+	entities.combatKnife.type,
+	entities.combatKnifeBlood.type,
+	entities.cleaver.type,
+	entities.pickaxe.type,
+
+
+	entities.cigar1.type,
+	entities.confettiGun.type,
+	entities.medicineCarex.type,
+
+	entities.chemlightBlue.type,
+	entities.chemlightGreen.type,
+	entities.chemlightRed.type,
+	entities.chemlightYellow.type,
+	entities.flareOff1.type,
+	entities.flareOff2.type,
+
+	entities.sparklecola1Inv.type,
+	entities.lemonade2Inv.type,
+	entities.drinkpink1Inv.type,
+	entities.muffin1.type,
+	entities.pizzaHeld1.type,
+	entities.pizzaHeld2.type,
+];
+
 function openGiftWeapons(client: IClient) {
 	sendAction(client.pony, Action.PresentPoof);
 	holdItem(client.pony, sample(xmasWeapons)!);
@@ -1036,6 +1085,11 @@ function openGiftToy(client: IClient) {
 
 	saySystem(client, `Unlocked toy ${randomToy.index} ${client.localization.get(randomToy.localized)}`);
 	setTimeout(() => holdToy(client.pony, randomToy.index), 200);
+}
+
+function openGiftRandomItem(client: IClient) {
+	sendAction(client.pony, Action.PresentPoof);
+	holdItem(client.pony, sample(giftRandomItem)!);
 }
 
 export function isGift(type: number | undefined) {

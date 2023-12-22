@@ -834,8 +834,17 @@ export const gift6 = doodad(n('gift-6'), sprites.gift_2, giftOffsetX, giftOffset
 	giftInteractive,
 	giftPickable,
 	mixFlags(EntityFlags.Usable), giftCol);
-// confetti gun
 
+export const giftSmallOpenable1 = doodad(n('giftSmallOpenable1'), sprites.gift$new_small, giftOffsetX, giftOffsetY, 3, //has random item
+	giftInteractive,
+	giftPickable,
+	mixFlags(EntityFlags.Usable), giftCol);
+export const giftSmallOpenable2 = doodad(n('giftSmallOpenable2'), sprites.gift$new_small, giftOffsetX, giftOffsetY, 3,  //has random item
+	giftInteractive,
+	giftPickable,
+	mixFlags(EntityFlags.Usable), giftCol);
+
+// confetti gun
 const confettiInteractive = mixInteract(-9, -15, 18, 20, 1.5);
 const confettiPickable = mixPickable(26, 41);
 

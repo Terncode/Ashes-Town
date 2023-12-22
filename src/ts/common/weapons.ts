@@ -485,15 +485,15 @@ export const wpnMeleeNPCBite = new WeaponBuilderMelee(entities.wpnNPCBite)
 
 export const wpnMeleeNPCXmasTree = new WeaponBuilderMelee(entities.wpnNPCXmasTree)
 	.setSwingEffect([entities.wpnMouthMeleeSwing1GreenLight], point(4, 70))
-	.setHitBox(-10, 0, 55, 26, point(53, 0))
+	.setHitBox(-14, 0, 60, 26, point(46, 0))
 	.specification.setDamage(45)
 	.specification.setRate(2222)
 	.registerAsHeldWeapon();
 export const wpnMeleeNPCXmasTreeBig = new WeaponBuilderMelee(entities.wpnNPCXmasTreeBig)
 	.setSwingEffect([entities.wpnMouthMeleeSwing1GreenLight], point(4, 70))
-	.setHitBox(-10, 0, 55, 26, point(53, 0))
+	.setHitBox(-10, 0, 80, 26, point(53, 0))
 	.specification.setDamage(67)
-	.specification.setRate(4444)
+	.specification.setRate(3333)
 	.registerAsHeldWeapon();
 
 //unique
@@ -502,6 +502,12 @@ export const wpnMeleeUniqueKrivbekhavi = new WeaponBuilderMelee(entities.wpnMele
 	.setHitBox(-10, 0, 32 + extraRange + extraRange, 26, point(30 + extraRangeAnchor, 0))
 	.specification.setDamage(25)
 	.specification.setRate(1500)
+	.registerAsHeldWeapon();
+export const wpnMeleeUniqueXmasTree = new WeaponBuilderMelee(entities.wpnMeleeUniqueXmasTree)
+	.setSwingEffect([entities.wpnMouthMeleeSwing1GreenLight], point(4, 70))
+	.setHitBox(-10, 0, 60, 26, point(52, 0))
+	.specification.setDamage(40)
+	.specification.setRate(4000)
 	.registerAsHeldWeapon();
 
 //other
@@ -516,7 +522,7 @@ export const wpn999 = new WeaponBuilderMelee(entities.wpn999)
 	.setSwingEffect([entities.wpnMouthMeleeSwing1RedLight], point(14 + extraRangeAnchor, 70))
 	.setHitBox(-10, 0, 45 + extraRange, 26, point(43, 0))
 	.specification.setDamage(1337)
-	.specification.setRate(500)
+	.specification.setRate(333)
 	.registerAsHeldWeapon();
 
 

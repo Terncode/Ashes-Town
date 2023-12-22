@@ -71,6 +71,8 @@ export const scytheProp2 = doodad(n('scytheProp2'), sprites.wepmel$decorations_s
 
 export const wpnMeleeUniqueKrivbekhavi = doodad(n('wpn_melee_unique_krivbekhavi'), sprites.wepmel$sharp_grippa_looted, 9, 2, 0,
 	mixPickable(27, 42),  mixLightSprite(sprites.light_grippa_looted, 0x3cfe43ff, 9, 2));
+export const wpnMeleeUniqueXmasTree = doodad(n('wpn_melee_unique_xmas_tree'), sprites.xmasTreeTiny_weapon, 0, 0, 0, mixPickable(-12, 32),
+	mixLightSprite(sprites.light_xmasTreeTiny_weapon, 0x3cfe43ff, 0, 0), mixLight(0xe6d33afa, -19, -13, 130, 90));
 
 export const wpnNPCGrippa = doodad(n('wpn_melee_npc_grippa'), sprites.grippa, 17, 3, 0, mixPickable(35, 38), mixLightSprite(sprites.light_grippa, 0x3cfe43ff, 17, 4));
 export const wpnNPCGhoulbite = registerMix(n('wpn_melee_npc_ghoulbite'));

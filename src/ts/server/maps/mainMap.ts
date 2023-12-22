@@ -305,8 +305,11 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 			weapons.wpnMeleeNPCXmasTreeBig
 		],
 		dropItems: [
-			{ inv: inv.invGift, chance: 20 },
-			{ inv: inv.invGiftWeapons, chance: 80 },
+			{ inv: inv.invGift, chance: 15 },
+			{ inv: inv.invGiftWeapons, chance: 25 },
+			{ inv: inv.invGiftRandomItem, chance: 50 },
+			{ inv: inv.invMedicineCarex, chance: 9 },
+			{ inv: inv.invWpnMeleeUniqueXmasTree, chance: 1 },
 		],
 	};
 
@@ -314,7 +317,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		onDespawnEntity: entities.npcDespawn,
 		onKillEntity: 	entities.npcDeathSnow,
 		onSpawnEntity: 	entities.npcSpawn,
-		overrideHealth: 300,
+		overrideHealth: 500,
 		healthScaleFactor: 50,
 		damageScaleFactor: 0.5,
 		killableConfig: {
@@ -325,8 +328,10 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 			weapons.wpnMeleeNPCXmasTree
 		],
 		dropItems: [
-			{ inv: inv.invGift, chance: 50 },
-			{ inv: inv.invGiftWeapons, chance: 50 },
+			{ inv: inv.invGift, chance: 60 },
+			{ inv: inv.invGiftWeapons, chance: 25 },
+			{ inv: inv.invGiftRandomItem, chance: 10 },
+			{ inv: inv.invWpnMeleeUniqueXmasTree, chance: 5 }
 		],
 	};
 	// //						area 					trigger safe
@@ -372,7 +377,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 			spawnable: {
 				spawnables: [{
 					name: 'Ghoulinch',
-					info: 'ICBUq09oSgDapSAhKyFniziAlTcicR55ji90pUKNlEH+9dO3Jyf/+N57GBj/twWLAwMqjgQNRBkjdD97Ih768t4SWSLUz717Y0CDkjKCnjdynDp7gTJ3ZEKAij//9NsZfgXbAIoNIBSQQAgAwAABMYAJ+EAgoMAKAwoPMADzQDhAMEKBBIKEACoQABRwwBZhhhqUAhx8oZEESKAEpoGCZ6isxDBY88+KIq8AkAKwy02IYBEAAOCMFB14FCCR+AAgAFBCxXXXhAAGEAAQAA==',
+					info: 'JClUq0//aBgA/2hKAP+WXlX/2qUg/yErIf8zFhb/Z4s4/4CVN/8icR7/eY4v/3SlQv+NlEH//vXT/7cnJ///+N7/iwMD/yqOBP9+WjP/WTc3/1lJM/8NRBn/I3Q///+3Bf97Ih7/+vLe/xJZIv/Uz73/e2NA/4OSMv+Cnjf/cpw6/3uBMv93ZEL/gIo////02/8ZfgX/////AFgAAHlXAAB8ZgAAdOgKyg1MBROgQAgxAABRh8oAE/BAIQDABQJIBswAVGgGhAMCFAswFBAA2CAAKHDAHHnnoEUMiKUGGgJqKpmmoUALRoGC7DLUYhg2wwxBiK5AEgCHXn4BBgEQAAhEMFCKMFBBJJKAQABQIWLjjkEAAYIAAwEYCaeiakA=',
 					options: { size: 2 },
 					dialog: {
 						dialogue: {
@@ -437,8 +442,8 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 					speed:'sprinter',
 					restrictedAreas,
 				},
-				x: 337,
-				y: 255.
+				x: 185.5 + 20,
+				y: 140.5 + 20,
 			},
 			{
 				behavior: behaviorAdditionalEnemies,
@@ -451,8 +456,8 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 					speed:'sprinter',
 					restrictedAreas,
 				},
-				x: 9,
-				y: 9.
+				x: 185.5 - 20,
+				y: 140.5 - 20,
 			},
 		],
 

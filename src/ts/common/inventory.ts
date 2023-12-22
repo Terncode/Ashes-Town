@@ -341,6 +341,8 @@ const localeInteractible = 'Interactible item';
 const localeInteractibleRU = 'Интерактивный предмет';
 const localeMedicine = 'Medicine';
 const localeMedicineRU = 'Медицина';
+const localeUnique = 'Unique item';
+const localeUniqueRU = 'Уникальный предмет';
 const newline = ', \n';
 
 // Food
@@ -1666,9 +1668,9 @@ export const invBandagesDirty = describeInventoryItem('bandages_dirty', { defaul
 
 // previous state counters
 //toys
-export const invGift = describeInventoryItem('gift', { default: '🎄 Gift (toy)', ru: '🎄 Подарок (игрушка)'}, {
+export const invGift = describeInventoryItem('gift', { default: '🎄 Gift', ru: '🎄 Подарок'}, {
 	holdableType: [entities.gift2.type, entities.gift1.type],
-	description: { default: localeInteractible, ru: localeInteractibleRU },
+	description: { default: 'Toy accessory' + newline +  localeInteractible, ru: 'Игрушка на голову' + newline +  localeInteractibleRU },
 	invAction: InvAction.Hold,
 	maxQuantity: 8,
 	icon: {
@@ -1677,13 +1679,24 @@ export const invGift = describeInventoryItem('gift', { default: '🎄 Gift (toy)
 	}
 });
 //weapons
-export const invGiftWeapons = describeInventoryItem('gift-weapons', { default: '🎄 Gift (weapon)', ru: '🎄 Подарок (оружие)'}, {
+export const invGiftWeapons = describeInventoryItem('gift-weapons', { default: '🎄 Gift', ru: '🎄 Подарок'}, {
 	holdableType: [entities.gift6.type, entities.gift5.type],
-	description: { default: localeInteractible, ru: localeInteractibleRU },
+	description: { default: 'Festive weapon' + newline +  localeInteractible, ru: 'Праздничное оружие' + newline +  localeInteractibleRU },
 	invAction: InvAction.Hold,
 	maxQuantity: 8,
 	icon: {
 		sprite: sprites.gift_1,
+	}
+});
+//random
+export const invGiftRandomItem = describeInventoryItem('gift-random-item', { default: '🎄 Gift', ru: '🎄 Подарок'}, {
+	holdableType: [entities.giftSmallOpenable2.type, entities.giftSmallOpenable1.type],
+	description: { default: 'Random item' + newline + localeInteractible, ru: 'Случайный предмет' + newline +  localeInteractibleRU },
+	invAction: InvAction.Hold,
+	maxQuantity: 16,
+	icon: {
+		sprite: sprites.gift$new_small,
+		palletIndex: 3
 	}
 });
 export const invConfetti = describeInventoryItem('confetti', { default: '🎄 Confetti', ru: '🎄 Конфетти'}, {
@@ -1962,7 +1975,7 @@ export const invXmasStopSign = describeInventoryItem('xmas_stop_sign', { default
 //unique loot
 export const invWpnMeleeUniqueKrivbekhavi = describeInventoryItem('wpn_melee_unique_krivbekhavi', { default: '💎 Krivbekhavi', ru: '💎 Кривбекчави'}, {
 	holdableType: [entities.wpnMeleeUniqueKrivbekhavi.type],
-	description: { default: localeMelee, ru: localeMeleeRU },
+	description: { default: localeMelee + newline + localeUnique, ru: localeMeleeRU + newline + localeUniqueRU },
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
@@ -1978,6 +1991,29 @@ export const invWpnMeleeUniqueKrivbekhavi = describeInventoryItem('wpn_melee_uni
  		lightSprite: {
  			color: 0x3cfe43ff,
  			sprite: sprites.light_grippa_looted,
+ 			dx: 9,
+ 			dy: 2,
+		}
+	}
+});
+export const invWpnMeleeUniqueXmasTree = describeInventoryItem('wpn_melee_unique_xmas_tree', { default: '💎 Spruce', ru: '💎 Ёлка'}, {
+	holdableType: [entities.wpnMeleeUniqueXmasTree.type],
+	description: { default: localeMelee + newline + localeUnique, ru: localeMeleeRU + newline + localeUniqueRU },
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.xmasTreeTiny_weapon,
+		offset: { x: 2 },
+		light: {
+ 			color: 0xe6d33afa,
+ 			dx: -20,
+ 			dy: -12,
+ 			h: 60,
+ 			w: 140
+ 		},
+ 		lightSprite: {
+ 			color: 0xe6d33afa,
+ 			sprite: sprites.light_xmasTreeTiny_weapon,
  			dx: 9,
  			dy: 2,
 		}
@@ -2008,7 +2044,7 @@ export const invMedicineCarex = describeInventoryItem('medicine_carex', { defaul
 });
 
 if (DEVELOPMENT) {
-	describeInventoryItem('op_ban_hamer', { default: 'Ban hammer' }, {
+	describeInventoryItem('op_ban_hammer', { default: 'Ban hammer' }, {
 		holdableType: [entities.wpn999.type],
 		invAction: InvAction.Hold,
 		flags: InventoryItemFlags.CannotDropOnPublicMap | InventoryItemFlags.CannotDropOnPrivateMap | InventoryItemFlags.ForbidSelling,
