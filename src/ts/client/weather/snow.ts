@@ -7,10 +7,28 @@ import { toWorldY } from '../../common/positionUtils';
 import { getRegionGlobal } from '../../common/region';
 import { Weather } from '../../common/interfaces/commonInterfaces';
 import { setPaletteManager } from '../../common/paletteManager';
+import { Pool } from '../../common/pool';
+import { EntityPool } from '../../common/utilClasses';
 interface EntityLife {
 	entity: Entity;
 	speed: number;
 }
+
+type Args = [Entity, number];
+export class EntityLifePool extends Pool<EntityLife, Args> {
+	constructor(limit: number, private getEntity: () => Entity, private r: (e: Entity) => void) {
+		super(limit);
+	}
+	protected reset(entityLife: EntityLife, [entity, speed]: Args) {
+		this.r(entityLife.entity);
+		entityLife.entity = entity;
+		entityLife.speed = speed;
+	}
+	protected new() {
+		return { entity: this.getEntity(), speed: 0 };
+	}
+}
+
 
 export class Snow {
 	private readonly Y_OFFSET = toWorldY(200);
@@ -18,6 +36,8 @@ export class Snow {
 	private readonly REGION_SAFE_OFFSET = 0.05;
 	private readonly MIN_SPEED = 0.002;
 	private readonly MAX_SPEED = 0.003;
+	private readonly pool: EntityPool;
+	private readonly poolLife: EntityLifePool;
 	private speed = random(this.MIN_SPEED, this.MAX_SPEED);
 	private direction = 0;
 	private snowflakeMap = new Map<Region, EntityLife[]>();
@@ -27,8 +47,10 @@ export class Snow {
 	private currentWeatherDetails: WeatherDetails | undefined = WeatherDetails.Medium;
 	private active = false;
 
-	constructor(private game: PonyTownGame, private readonly snowEntities: CreateEntityMethod[] ) {
+	constructor(private game: PonyTownGame, snowEntities: CreateEntityMethod[], private config: {min: number, mid: number, max: number}  ) {
 		this.setDirection(random(0, 90));
+		this.pool = new EntityPool(this.config.max * 100, snowEntities);
+		this.poolLife = new EntityLifePool(this.config.max * 100, () => this.pool.get(0, 0), e => this.pool.free(e));
 	}
 
 	create() {
@@ -149,16 +171,14 @@ export class Snow {
 			}
 		}
 	}
-
 	private addRandomSnowToRegion(region: Region) {
 		const {xMin, xMax, yMin, yMax} = getRegionBoundsCords(region);
 		let y = random(yMax - this.REGION_SAFE_OFFSET, yMin + this.REGION_SAFE_OFFSET, true);
 		let x = random(xMax - this.REGION_SAFE_OFFSET, xMin + this.REGION_SAFE_OFFSET, true);
-		const entity = sample(this.snowEntities)!(x, y);
-		const entityLife: EntityLife = { entity, speed: random(0.90, 1.10) };
+		const entity = this.pool.get(x, y);
+		const entityLife: EntityLife = this.poolLife.get(entity, random(0.90, 1.1));
 		this.addEntity(entityLife, region);
 	}
-
 	private removeAllSnowFlakes() {
 		this.snowflakeMap.forEach((entitiesLife, region) => {
 			for (const entity of entitiesLife) {
@@ -166,7 +186,6 @@ export class Snow {
 			}
 		});
 	}
-
 	private get weatherDetails() {
 		return this.game.settings.browser.weatherDetails;
 	}
@@ -186,6 +205,8 @@ export class Snow {
 		removeItem(entities, entity);
 		this.snowflakeMap.set(region, entities);
 		removeEntity(this.game.__map, entity.entity);
+		this.pool.free(entity.entity);
+		this.poolLife.free(entity);
 		if (!entities.length) {
 			this.snowflakeMap.delete(region);
 		}
@@ -255,11 +276,11 @@ export class Snow {
 		switch (this.weatherDetails) {
 			case undefined:
 			case WeatherDetails.High:
-				return 65;
+				return this.config.max;
 			case WeatherDetails.Medium:
-				return 35;
+				return this.config.mid;
 			case WeatherDetails.Minimal:
-				return 15;
+				return this.config.min;
 		}
 		if (DEVELOPMENT) {
 			throw new Error('Unknown settings');

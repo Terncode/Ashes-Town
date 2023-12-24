@@ -33,8 +33,8 @@ export class WeatherHandler {
 		this.radStorm = new FogHandler(game, this.lightHandler, this.flashHandler, true);
 		this.fog = new FogHandler(game, this.lightHandler, this.flashHandler, false);
 		this.leafWind = new Wind(game, [entities.canada, entities.canada2]);
-		this.snow = new Snow(game, snowEntities);
-		this.blizzard = new Snow(game, blizzardEntities);
+		this.snow = new Snow(game, snowEntities, { min: 50, mid: 100, max: 200 });
+		this.blizzard = new Snow(game, blizzardEntities, { min: 30, mid: 60, max: 100 });
 
 		this.weather = game.__map.state.weather;
 		this.indoor = this.isIndoor(game.__map.type);
