@@ -2657,8 +2657,6 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.toilet1(84.9375, 80.04166666666667));
 
 
-	
-
 	if (!DEVELOPMENT) {
 		add(entities.neonStableNone(45, 75));
 		add(entities.neonStableNone(53, 75));
@@ -2683,8 +2681,9 @@ export function createStable2Map(world: World): ServerMap {
 	const ctrls = map.controllers;
 
 	ctrls.push(new ctrl.CollectableController(
-		world, map, [entities.confettiGun], 10, pickConfetti, undefined, undefined, undefined,
-		() => world.holiday === Holiday.NewYears));
+		world, map, [entities.confettiGun], 10, pickConfetti, undefined, 1, undefined,
+		() => world.holiday === Holiday.NewYears, 0.8));
+	//1 player = 11 confs, 50 players = 50 confs, 100 players = 80 confs
 
 	updateStable2MapSeason(world, map, world.season, world.holiday);
 	map.updateMap = (world: World, map: ServerMap, season: Season, holiday: Holiday) => {
