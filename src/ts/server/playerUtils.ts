@@ -55,6 +55,7 @@ import { SupporterDict } from '../common/interfaces/commonInterfaces';
 import { ICharacter, IAccount, IOriginInfo } from '../common/interfaces/dbInterfaces';
 import { ServerConfig, GameServerSettings } from '../common/interfaces/settingsInterfaces';
 import { candies1Types, candies2Types, bookHeldTypes, tools } from '../common/entities/entitiesCategories';
+import { lCanOnlyBeDoneInHouse, lOnlyPartyLeaderCanDoThis, lSecondsBeforeHouseEdits, lYouNeedToWait } from '../common/localization/langUnsorted';
 
 export function isMutedOrShadowed(client: IClient) {
 	return client.shadowed || isMuted(client.account);
@@ -1856,17 +1857,17 @@ export function isValidMapForEditing(map: ServerMap, client: IClient, checkTimeo
 	if (map.id === 'house' || map.id === 'house2') {
 		null;
 	} else {
-		saySystem(client, 'Can only be done inside the house');
+		saySystem(client, `${client.localization.get(lCanOnlyBeDoneInHouse)}`);
 		return false;
 	}
 
 	if (checkTimeout && ((Date.now() - client.lastMapLoadOrSave) < MAP_LOAD_SAVE_TIMEOUT)) {
-		saySystem(client, `You need to wait ${Math.floor(MAP_LOAD_SAVE_TIMEOUT / 1000)} seconds before modifying the house`);
+		saySystem(client, `${client.localization.get(lYouNeedToWait)} ${Math.floor(MAP_LOAD_SAVE_TIMEOUT / 1000)} ${client.localization.get(lSecondsBeforeHouseEdits)}`);
 		return false;
 	}
 
 	if (onlyLeader && client.party && client.party.leader !== client) {
-		saySystem(client, 'Only the party leader can do this');
+		saySystem(client, `${client.localization.get(lOnlyPartyLeaderCanDoThis)}`);
 		return false;
 	}
 

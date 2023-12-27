@@ -113,7 +113,7 @@ export const lResetScore = DefinedLocalization.define({
 
 export const lCannotInviteWhenPvpIsActive = DefinedLocalization.define({
 	default: 'Cannot invite while party PvP is active',
-	ru: 'Невозможно пригласить пока активирован пати-PvP',
+	ru: 'Невозможно пригласить пока активировано пати-PvP',
 });
 
 export const lInviteRejectedBecauseOfPVP = DefinedLocalization.define({

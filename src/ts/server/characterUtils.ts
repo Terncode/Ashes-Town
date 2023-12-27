@@ -23,6 +23,7 @@ import { encodeString } from '../common/binary/binaryUTF8';
 import { repeat } from 'lodash';
 import { IAccount, ICharacter } from '../common/interfaces/dbInterfaces';
 import { ServerConfig } from '../common/interfaces/settingsInterfaces';
+import { lCantFindChar, lCantSwapCharInFlight, lCantSwapDrunkCharInFlight, lCantSwitchToSameChar } from '../common/localization/langUnsorted';
 
 export const defaultCharacterState: CharacterState = { x: 0, y: 0 };
 
@@ -248,15 +249,15 @@ export async function swapCharacter(client: IClient, world: World, query: Filter
 	const character = await queryCharacter(query);
 
 	if (!character) {
-		return saySystem(client, `Can't find character`);
+		return saySystem(client, `${client.localization.get(lCantFindChar)}`);
 	}
 
 	if (client.characterId === character._id.toString()) {
-		return saySystem(client, `Cannot switch to same character`);
+		return saySystem(client, `${client.localization.get(lCantSwitchToSameChar)}`);
 	}
 
 	if (isPonyFlying(client.pony) && !canPonyFly(decompressPony(character.info || ''))) {
-		return saySystem(client, `Can't swap to that character in-flight`);
+		return saySystem(client, `${client.localization.get(lCantSwapCharInFlight)}`);
 	}
 
 	if (character.lastEdited) {
@@ -274,7 +275,7 @@ export async function swapCharacter(client: IClient, world: World, query: Filter
 	}
 	const characterState = getCharacterState(character, server.id, client.map);
 	if (characterState && isPonyFlying(client.pony) && isDrunk(characterState.drunk)) {
-		return saySystem(client, `Can't swap to drunk character in-flight`);
+		return saySystem(client, `${client.localization.get(lCantSwapDrunkCharInFlight)}`);
 	}
 	if (client.mintAlsDeathIncoming) {
 		delete client.mintAlsDeathIncoming;
