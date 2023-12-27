@@ -2,7 +2,7 @@ import * as sprites from '../../../generated/sprites';
 import { EntityFlags } from '../../interfaces/interfaces';
 import { mixPickable, mixFlags, mixInteract, mixOrder } from '../mixins';
 import { saloonTableTaller } from '../quickMix';
-import { collectable, n, doodad } from '../register';
+import { collectable, n, doodad, registerMix } from '../register';
 
 //drinks
 export const sparklecola1 = collectable(n('sparklecola1'), sprites.drinks_sparklecola1, 0, mixPickable(30, 51), mixFlags(EntityFlags.Usable));
@@ -97,3 +97,14 @@ export const water1TallB = doodad(n('water1TallB'), sprites.drinks_water, 2, 50 
 export const beermug1TallB = doodad(n('beermug1TallB'), sprites.drinks2_beermugEmpty, 0, 47 - saloonTableTaller, 0, mixInteract(-3, -47 + saloonTableTaller, 19, 13));
 export const beermug2TallB = doodad(n('beermug2TallB'), sprites.drinks2_beermugHalf, 0, 47 - saloonTableTaller, 0, mixInteract(-3, -47 + saloonTableTaller, 19, 13));
 export const beermug3TallB = doodad(n('beermug3TallB'), sprites.drinks2_beermugFull, 0, 47 - saloonTableTaller, 0, mixInteract(-3, -47 + saloonTableTaller, 19, 13));
+
+
+export const beermug1TallBarrel1 = doodad(n('beermug1TallBarrel1'), sprites.drinks2_beermugEmpty, -11, 65, 0, mixOrder(1));
+export const beermug1TallBarrel2 = doodad(n('beermug1TallBarrel2'), sprites.drinks2_beermugEmpty, 0, 59, 0, mixOrder(2));
+export const beermug1BarrelInteractible = registerMix(n('beermug1BarrelInteractible'), mixInteract(-15, -13, 30, 24, 2));
+export const beermug1 = collectable(n('beermug1'), sprites.drinks2_beermugEmpty, 0, mixPickable(27, 49));
+export const beermug2 = collectable(n('beermug2'), sprites.drinks2_beermugHalf, 0, mixPickable(27, 49), mixFlags(EntityFlags.Usable));
+export const beermug3 = collectable(n('beermug3'), sprites.drinks2_beermugFull, 0, mixPickable(27, 49), mixFlags(EntityFlags.Usable));
+export const beermug1Tall1 = doodad(n('beermug1Tall1'), sprites.drinks2_beermugEmpty, 0, 47, 0, mixInteract(0, -47, 13, 13));
+export const beermug2Tall1 = doodad(n('beermug2Tall1'), sprites.drinks2_beermugHalf, 0, 47, 0, mixInteract(0, -47, 13, 13));
+export const beermug3Tall1 = doodad(n('beermug3Tall1'), sprites.drinks2_beermugFull, 0, 47, 0, mixInteract(0, -47, 13, 13));

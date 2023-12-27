@@ -601,10 +601,11 @@ export const housedoorVWoodboards1 = doodad(n('housedoorVWoodboards1'), sprites.
 export const housedoorVWoodboards2 = doodad(n('housedoorVWoodboards2'), sprites.housedoor_vertical, 3, 87, 4);
 
 //utility poles
-export const utilitypoleBase1 = doodad(n('utilitypoleBase1'), sprites.utility_base1, 4, 145, 0, mixColliderRounded(-7, 0, 15, 10, 4));
-export const utilitypoleBase2 = doodad(n('utilitypoleBase2'), sprites.utility_base2, 4, 145, 0, mixColliderRounded(-7, 0, 15, 10, 4));
-export const utilitypoleBaseLong1 = doodad(n('utilitypoleBaseLong1'), sprites.utility_baseLong1, 4, 220, 0, mixColliderRounded(-7, -5, 15, 10, 4));
-export const utilitypoleBaseLong2 = doodad(n('utilitypoleBaseLong2'), sprites.utility_baseLong2, 4, 220, 0, mixColliderRounded(-7, -5, 15, 10, 4));
+const utilitypoleCollider = mixColliderRounded(-7, -3, 15, 8, 4);
+export const utilitypoleBase1 = doodad(n('utilitypoleBase1'), sprites.utility_base1, 4, 145, 0, utilitypoleCollider);
+export const utilitypoleBase2 = doodad(n('utilitypoleBase2'), sprites.utility_base2, 4, 145, 0, utilitypoleCollider);
+export const utilitypoleBaseLong1 = doodad(n('utilitypoleBaseLong1'), sprites.utility_baseLong1, 4, 220, 0, utilitypoleCollider);
+export const utilitypoleBaseLong2 = doodad(n('utilitypoleBaseLong2'), sprites.utility_baseLong2, 4, 220, 0, utilitypoleCollider);
 export const utilitypoleElectro = doodad(n('utilitypoleElectro'), sprites.utility_electro, 30, 206, 0, mixOrder(1));
 export const utilitypoleMega = doodad(n('utilitypoleMega'), sprites.utility_megaphone, 19, 117, 0, mixFlags(EntityFlags.Critter), mixOrder(4));
 
@@ -1520,8 +1521,8 @@ export const ammoCrateBrownText = doodad(n('ammoCrateBrownText'), sprites.wooden
 	]),
 	mixFlags(EntityFlags.StaticY), ammoCrate);
 
-const kitcol1 = mixColliderRect(-18, -7, 36, 27, true);
-const kitcol2 = mixColliderRect(-19, -7, 38, 27, true);
+const kitcol1 = mixColliderRect(-19, -7, 37, 27, true);
+const kitcol2 = mixColliderRect(-20, -7, 39, 27, true);
 
 export const oven = doodad(n('oven'), sprites.furnitureKitchen_oven, 16, 25, 0, kitcol1, mixFlags(EntityFlags.StaticY));
 export const ovenRotated1 = doodad(n('ovenRotated1'), sprites.furnitureKitchen_ovenSideLeft, 17, 25, 0, kitcol2, mixFlags(EntityFlags.StaticY));
@@ -1546,7 +1547,7 @@ export const kitchenCornerBackLeft = doodad(n('kitchenCornerBackLeft'), sprites.
 export const kitchenCornerBackRight = doodad(n('kitchenCornerBackRight'), sprites.furnitureKitchen_cabinetCornerBackRight, 17, 25, 0, kitcol2, mixFlags(EntityFlags.StaticY));
 
 export const ovenside = doodad(n('ovenside'), sprites.furnitureKitchen_ovenpartside, 6, 23, 0,
-	mixColliderRect(-30, -7, 18, 21, true),
+	mixColliderRect(-9, -7, 19, 21, true),
 	mixFlags(EntityFlags.StaticY));
 
 export const roadblock1 = doodad(n('roadblock1'), sprites.misc2_roadblockH, 24, 18, 0,
@@ -1715,17 +1716,6 @@ export const mainmapHouse7roof = doodad(n('mainmapHouse7roof'), sprites.mainmapH
 
 export const blowtorch = doodad(n('blowtorch'), sprites.mischeld1_blowtorch, 14, 4, 0, mixPickable(29, 44), mixInteract(-13, -4, 22, 7, 2));
 export const blowtorchTall = doodad(n('blowtorchTall'), sprites.mischeld1_blowtorch, 14, 16, 0, mixPickable(26, 44), mixInteract(-13, -16, 22, 7, 2));
-
-export const beermug1TallBarrel1 = doodad(n('beermug1TallBarrel1'), sprites.drinks2_beermugEmpty, -11, 65, 0, mixOrder(1));
-export const beermug1TallBarrel2 = doodad(n('beermug1TallBarrel2'), sprites.drinks2_beermugEmpty, 0, 59, 0, mixOrder(2));
-export const beermug1BarrelInteractible = registerMix(n('beermug1BarrelInteractible'), mixInteract(-15, -13, 30, 24, 2));
-export const beermug1 = collectable(n('beermug1'), sprites.drinks2_beermugEmpty, 0, mixPickable(27, 49));
-export const beermug2 = collectable(n('beermug2'), sprites.drinks2_beermugHalf, 0, mixPickable(27, 49), mixFlags(EntityFlags.Usable));
-export const beermug3 = collectable(n('beermug3'), sprites.drinks2_beermugFull, 0, mixPickable(27, 49), mixFlags(EntityFlags.Usable));
-
-export const beermug1Tall1 = doodad(n('beermug1Tall1'), sprites.drinks2_beermugEmpty, 0, 47, 0, mixInteract(0, -47, 13, 13));
-export const beermug2Tall1 = doodad(n('beermug2Tall1'), sprites.drinks2_beermugHalf, 0, 47, 0, mixInteract(0, -47, 13, 13));
-export const beermug3Tall1 = doodad(n('beermug3Tall1'), sprites.drinks2_beermugFull, 0, 47, 0, mixInteract(0, -47, 13, 13));
 
 export const clothesrack1 = doodad(n('clothesrack1'), sprites.misc4_clothesrack, 48, 50, 0,
 	mixCover(-54, -35, 124, 36),

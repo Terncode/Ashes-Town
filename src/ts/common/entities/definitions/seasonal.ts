@@ -35,11 +35,11 @@ export const snowponies = [
 export const snowPileTinier = decal(n('snowpile-tinier'), sprites.snowpile_tinier);
 export const snowPileTiny = decal(n('snowpile-tiny'), sprites.snowpile_tiny);
 export const snowPileSmall = doodad(n('snowpile-small'), sprites.snowpile_small, 22, 15, 0,
-	mixColliderRounded(-15, -4, 31, 7, 2, false));
+	mixColliderRounded(-18, -4, 36, 14, 6, false));
 export const snowPileMedium = doodad(n('snowpile-medium'), sprites.snowpile_medium, 33, 20, 0,
-	mixColliderRounded(-23, -4, 46, 12, 4, false));
+	mixColliderRounded(-28, -6, 56, 23, 7, false));
 export const snowPileBig = doodad(n('snowpile-big'), sprites.snowpile_big, 43, 28, 0,
-	mixColliderRounded(-39, -2, 78, 16, 6, false));
+	mixColliderRounded(-40, -8, 80, 31, 7, true));
 
 export const jacko75 = doodad(n('jacko75'), sprites.pumpkin_on, 11, 75, 0, mixLightSprite(sprites.pumpkin_light, WHITE, 11, 75), mixOrder(2), mixLight(jackoLightColor, 0, 60, 256, 192));
 export const jacko78 = doodad(n('jacko78'), sprites.pumpkin_on, 11, 78, 0, mixLightSprite(sprites.pumpkin_light, WHITE, 11, 78), mixOrder(2), mixLight(jackoLightColor, 0, 63, 256, 192));

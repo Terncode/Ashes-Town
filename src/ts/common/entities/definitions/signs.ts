@@ -22,7 +22,7 @@ export const enum SignIcon {
 }
 
 
-const signCollider = mixColliderRect(-6, -1, 16, 2);
+const signCollider = mixColliderRect(-8, 0, 18, 4);
 const signInteractive = mixFlags(EntityFlags.Interactive);
 const signInteractRange: MixinEntity = base => base.interactRange = 5;
 const signPickable = mixPickable(32, 62);
