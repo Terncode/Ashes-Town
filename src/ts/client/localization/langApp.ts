@@ -50,6 +50,18 @@ export const lTermsOfService = DefinedLocalization.define({
 	default: 'Terms of service',
 	ru: 'Условия использования'
 });
+export const lChangelog = DefinedLocalization.define({
+	default: 'Changelog',
+	ru: 'Список изменений'
+});
+export const lBanAppeals = DefinedLocalization.define({
+	default: 'Ban appeals',
+	ru: 'Обжалование бана'
+});
+export const lVisitPT = DefinedLocalization.define({
+	default: 'Visit Pony Town main server!',
+	ru: 'Посетите Pony Town!'
+});
 export const lCharMane = DefinedLocalization.define({
 	default: 'manes',
 	ru: 'грива',
