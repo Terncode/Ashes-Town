@@ -85,6 +85,10 @@ export const lToyLocked = DefinedLocalization.define({
 	default: `This toy isn't unlocked`,
 	ru: `Эта игрушка ещё не открыта`
 });
+export const lCantConsumeThis = DefinedLocalization.define({
+	default: `'You cannot consume this item'`,
+	ru: `Вы не можете употребить это`
+});
 //commands end
 //characterUtils
 export const lCantSwapDrunkCharInFlight = DefinedLocalization.define({
@@ -121,6 +125,15 @@ export const lSecondsBeforeHouseEdits = DefinedLocalization.define({
 export const lCanOnlyBeDoneInHouse = DefinedLocalization.define({
 	default: `Can only be done inside the house`,
 	ru: `Можно сделать только в пати доме`
+});
+
+export const lCantEatThis = DefinedLocalization.define({
+	default: `'You cannot eat this item'`,
+	ru: `Вы не можете съесть это`
+});
+export const lCantDrinkThis = DefinedLocalization.define({
+	default: `'You cannot drink this item'`,
+	ru: `Вы не можете выпить это`
 });
 //playerUtilsEnd
 

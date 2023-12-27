@@ -55,7 +55,7 @@ import { SupporterDict } from '../common/interfaces/commonInterfaces';
 import { ICharacter, IAccount, IOriginInfo } from '../common/interfaces/dbInterfaces';
 import { ServerConfig, GameServerSettings } from '../common/interfaces/settingsInterfaces';
 import { candies1Types, candies2Types, bookHeldTypes, tools } from '../common/entities/entitiesCategories';
-import { lCanOnlyBeDoneInHouse, lOnlyPartyLeaderCanDoThis, lSecondsBeforeHouseEdits, lYouNeedToWait } from '../common/localization/langUnsorted';
+import { lCanOnlyBeDoneInHouse, lCantDrinkThis, lCantEatThis, lOnlyPartyLeaderCanDoThis, lSecondsBeforeHouseEdits, lYouNeedToWait } from '../common/localization/langUnsorted';
 
 export function isMutedOrShadowed(client: IClient) {
 	return client.shadowed || isMuted(client.account);
@@ -1161,7 +1161,7 @@ export function isDrink(type: number|undefined) {
 export function drinkBeverage(client: IClient) {
 	const options = client.pony.options || {};
 	if (!isDrink(options.hold)) {
-		return saySystem(client, 'You cannot drink this item');
+		return saySystem(client, client.localization.get(lCantDrinkThis));
 	}
 	affectHealthFood(client);
 
@@ -1461,7 +1461,7 @@ function affectHealthFood(client: IClient) {
 export function eatHeldItem(client: IClient) {
 	const options = client.pony.options || {};
 	if (!isEatable(options.hold)) {
-		return saySystem(client, 'You cannot eat this item');
+		return saySystem(client, client.localization.get(lCantEatThis));
 	}
 
 	affectHealthFood(client);
