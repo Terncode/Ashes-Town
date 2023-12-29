@@ -336,6 +336,10 @@ export const ARTISTS: Contributors[] = [
 				name: 'ube',
 				title: 'Manes 62-63-65-66, back manes 38-39-42',
 			},
+			{
+				name: 'Delly',
+				title: 'Tiny potted/weapon Christmas trees',
+			},
 		],
 	},
 ];
