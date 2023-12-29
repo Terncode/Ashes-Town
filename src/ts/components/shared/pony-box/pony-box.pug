@@ -49,7 +49,7 @@
 					button.btn.dropdown-item([disabled]="!isInRageForGiveItem()" (click)="trade()")
 						fa-icon.mr-2([icon]="tradeIcon" [fixedWidth]="true")
 						| {{tradeText}}
-					button.btn.dropdown-item([disabled]="!isInRageForGiveItem()" (click)="$event.stopPropagation(); sendingMoney = true" [hidden]="!game.money")
+					button.btn.dropdown-item([disabled]="!isInRageForGiveItem()" (click)="$event.stopPropagation(); sendingMoney = true" [hidden]="!money")
 						fa-icon.mr-2(*ngIf="!sendingMoney" [icon]="capsIcon" [fixedWidth]="true")
 						| {{transferMoneyText}}
 						.money(*ngIf="!sendingConfirmTransaction && sendingMoney")

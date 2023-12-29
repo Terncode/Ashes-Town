@@ -55,6 +55,9 @@ export class PonyBox {
 	get ignoredOrHidden() {
 		return this.pony && (isIgnored(this.pony) || isHidden(this.pony));
 	}
+	get money() {
+		return this.game.__money;
+	}
 	get mod() {
 		return this.model.mod;
 	}
