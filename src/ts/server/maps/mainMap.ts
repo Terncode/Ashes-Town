@@ -272,23 +272,26 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	};
 
 	//################################################## Giant code start
-	const restrictedAreaCave = rect(newX + 71, newY + 29, 8, 10);
-	const restrictedAreaCopper = rect(newX + 33, newY + 38, 10, 10);
-	const restrictedAreaNitro = rect(newX + 16, newY + 9, 11.5, 12);
-	if (DEVELOPMENT) {
-		// [
-		// 	restrictedAreaCave,
-		// 	restrictedAreaCopper,
-		// 	restrictedAreaNitro,
-		// ].forEach(area => {
-		// 	[
-		// 		world.addEntity(entities.devPoleGreen(area.x, area.y), map),
-		// 		world.addEntity(entities.devPoleGreen(area.x + area.w, area.y), map),
-		// 		world.addEntity(entities.devPoleGreen(area.x, area.y + area.h), map),
-		// 		world.addEntity(entities.devPoleGreen(area.x + area.w, area.y + area.h), map),
-		// 	].forEach(e => setEntityName(e, 'Restricted area'));
-		// });
+	const restrictedAreaCave = rect(5, 52, 25, 28);
+	const restrictedAreaCopper = rect(158, 5, 30, 20);
+	const restrictedAreaNitro = rect(88, 8, 40, 40);
+	const restrictedAreaSpawn = rect(145, 41, 28, 26);
+	/*if (DEVELOPMENT) {
+		 [
+		 	restrictedAreaCave,
+		 	restrictedAreaCopper,
+		 	restrictedAreaNitro,
+			restrictedAreaSpawn,
+		 ].forEach(area => {
+		 	[
+		 		world.addEntity(entities.devPoleGreen(area.x, area.y), map),
+		 		world.addEntity(entities.devPoleGreen(area.x + area.w, area.y), map),
+		 		world.addEntity(entities.devPoleGreen(area.x, area.y + area.h), map),
+		 		world.addEntity(entities.devPoleGreen(area.x + area.w, area.y + area.h), map),
+		 	].forEach(e => setEntityName(e, 'Restricted area'));
+		 });
 	}
+	*/
 
 	const behavior: ChaserBehavior = {
 		onDespawnEntity: entities.npcGrinchDeath,
@@ -369,7 +372,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	// 	};
 	// 	return obj;
 	// });
-	const restrictedAreas = [restrictedAreaCave, restrictedAreaNitro, restrictedAreaCopper];
+	const restrictedAreas = [restrictedAreaCave, restrictedAreaNitro, restrictedAreaCopper, restrictedAreaSpawn];
 
 	const giantProps: GiantProperties = {
 		propsAI: {
