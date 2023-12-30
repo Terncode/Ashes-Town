@@ -1,3 +1,24 @@
+#### v1.26.2 12-31-2023
+- Happy New Year!!!
+- Enabled holiday boss fight event
+- Enabled confetti popper spawns in Stable
+- Boss fight changes:
+<br>— Added unique weapon loot drop
+<br>— Added random item gifts loot drops
+<br>— Updated loot drops for boss and minions
+<br>— Slightly increased minions health
+<br>— Slightly increased boss attack speed
+<br>— Added event location icon to in-game map
+- Added more russian localization
+- Improved sprites
+- Improved colliders of some objects
+- Improved UI
+- Slightly increased confetti popper spawns in Stable
+- Renamed gifts
+- Fixed "transfer caps" action missing
+- Fixed Kepler waypoints
+- Fixed map errors
+
 #### v1.26.1 12-21-2023
 - Happy Hearth's Warming!
 - Added ability to fly over bridge near Saloon
