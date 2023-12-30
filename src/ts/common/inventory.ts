@@ -1690,7 +1690,7 @@ export const invGiftWeapons = describeInventoryItem('gift-weapons', { default: '
 });
 //random
 export const invGiftRandomItem = describeInventoryItem('gift-random-item', { default: '🎄 Gift', ru: '🎄 Подарок'}, {
-	holdableType: [entities.giftSmallOpenable2.type, entities.giftSmallOpenable1.type],
+	holdableType: [entities.giftSmallOpenableRandomItem2.type, entities.giftSmallOpenableRandomItem1.type],
 	description: { default: 'Random item' + newline + localeInteractible, ru: 'Случайный предмет' + newline +  localeInteractibleRU },
 	invAction: InvAction.Hold,
 	maxQuantity: 16,

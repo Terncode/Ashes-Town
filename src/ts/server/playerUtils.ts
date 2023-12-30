@@ -960,8 +960,8 @@ export const giftToysTypes = [
 ];
 
 export const giftRandomTypes = [
-	entities.giftSmallOpenable1.type,
-	entities.giftSmallOpenable2.type
+	entities.giftSmallOpenableRandomItem1.type,
+	entities.giftSmallOpenableRandomItem2.type
 ];
 
 const openableGift = [...giftWeaponsTypes, ...giftToysTypes, ...giftRandomTypes];

@@ -821,11 +821,11 @@ export const gift6 = doodad(n('gift-6'), sprites.gift_2, giftOffsetX, giftOffset
 	giftPickable,
 	mixFlags(EntityFlags.Usable), giftCol);
 
-export const giftSmallOpenable1 = doodad(n('giftSmallOpenable1'), sprites.gift$new_small, giftOffsetX, giftOffsetY, 3, //has random item
+export const giftSmallOpenableRandomItem1 = doodad(n('giftSmallOpenableRandomItem1'), sprites.gift$new_small, giftOffsetX, giftOffsetY, 3, //has random item
 	giftInteractive,
 	giftPickable,
 	mixFlags(EntityFlags.Usable), giftCol);
-export const giftSmallOpenable2 = doodad(n('giftSmallOpenable2'), sprites.gift$new_small, giftOffsetX, giftOffsetY, 3,  //has random item
+export const giftSmallOpenableRandomItem2 = doodad(n('giftSmallOpenableRandomItem2'), sprites.gift$new_small, giftOffsetX, giftOffsetY, 3,  //has random item
 	giftInteractive,
 	giftPickable,
 	mixFlags(EntityFlags.Usable), giftCol);
