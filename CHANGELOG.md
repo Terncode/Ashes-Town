@@ -18,6 +18,7 @@
 - Fixed "transfer caps" action missing
 - Fixed Kepler waypoints
 - Fixed map errors
+- Optimized weather
 
 #### v1.26.1 12-21-2023
 - Happy Hearth's Warming!
