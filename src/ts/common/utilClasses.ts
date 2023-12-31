@@ -1,6 +1,4 @@
-import { Entity, CreateEntityMethod } from './interfaces/interfaces';
-import { Pool } from './pool';
-import { removeItem, sample } from './utils';
+import { removeItem } from './utils';
 
 export class FixLengthArray<I = any> {
 	protected array: I[] = [];
@@ -147,20 +145,5 @@ export class DedupedQueue<Item = any> {
 
 	get length() {
 		return this.queue.length;
-	}
-}
-
-
-type Args = [number, number];
-export class EntityPool extends Pool<Entity, Args> {
-	constructor(limit: number, private createEntity: CreateEntityMethod[]) {
-		super(limit);
-	}
-	protected reset(entity: Entity, [x, y]: Args) {
-		entity.x = x;
-		entity.y = y;
-	}
-	protected new() {
-		return sample(this.createEntity)!(0, 0);
 	}
 }
