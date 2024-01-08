@@ -1344,7 +1344,7 @@ export function minimapDef(name: string, regionX: number, regionY: number) {
 				{ name: 'Stable 49\nPing-Pong [Trader]\nMuffin Time [Trader]\nMehanika [Trader]', type: MapPoint.Stable, x: 14.6, y: 57.7 },
 
 
-				{ name: 'Boss Event', type: MapPoint.Special, x: 186, y: 139.4 },
+				//{ name: 'Boss Event', type: MapPoint.Special, x: 186, y: 139.4 },
 				//{ name: 'TrainStation', type: MapPoint.TrainStation, x: 260, y: 220 }, //under saloon
 			]
 		};

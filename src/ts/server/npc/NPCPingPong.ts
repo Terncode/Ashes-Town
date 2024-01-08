@@ -121,7 +121,7 @@ const pingPongDialoguesFull: SpeechDialogueDesc = {
 			{ message: DefinedLocalization.define({ default : 'Anyway, he snapped his fingers and the Stable went upside-down!', ru: 'xxxxxxxx'}), type: MessageType.NPC },
 		],*/
 		//!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-		[
+		/*[
 			{ message: DefinedLocalization.define({
 				default : 'Come get some toys, they\'re on sale!',
 				ru: 'Залетай-покупай, скидки на игрушки!'}),
@@ -132,7 +132,7 @@ const pingPongDialoguesFull: SpeechDialogueDesc = {
 				default : 'Happy Hearth\'s Warming!',
 				ru: 'С Огревающим Очагом!'}),
 			type: MessageType.NPC },
-		],
+		],*/
 	],
 	minTime: 40,
 	maxTime: 60

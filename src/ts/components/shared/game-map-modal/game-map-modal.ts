@@ -57,7 +57,7 @@ const MAP_ICONS = new Map<MapPoint, [sprites.ColorExtra, number]>([
 	[MapPoint.Camp, [sprites.icons$map_camp, 0] ],
 	[MapPoint.Stable, [sprites.icons$map_stable, 0] ],
 
-	[MapPoint.Special, [sprites.icons$map_ghoulinch, 0] ],
+	//[MapPoint.Special, [sprites.icons$map_ghoulinch, 0] ],
 ]);
 
 @Component({

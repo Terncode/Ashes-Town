@@ -82,12 +82,12 @@ const nitroExpressDialogues: SpeechDialogueDesc = {
 
 
 		//!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-		[
+		/*[
 			{ message: DefinedLocalization.define({
 				default : 'Happy Hearth\'s Warming.',
 				ru: 'С наступающими праздниками.' }),
 			type: MessageType.NPC, rare: 75 },
-		],
+		],*/
 	],
 	maxTime: 50,
 	minTime: 20,

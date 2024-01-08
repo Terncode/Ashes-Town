@@ -48,7 +48,7 @@ const traderDialogue: Dialogue[] = [
 	//{ message: 'Scythes! Limited time offer!', type: MessageType.NPCRed },
 	//{ message: 'Heard Ping-Pong updated her toy stash, go take a look!', type: MessageType.NPCRed },
 
-	{ message: DefinedLocalization.define({
+	/*{ message: DefinedLocalization.define({
 		default : '🎄',
 		ru: '🎄' }),
 	type: MessageType.NPC },
@@ -63,7 +63,7 @@ const traderDialogue: Dialogue[] = [
 	{ message: DefinedLocalization.define({
 		default : 'Heard Ping-Pong has a holiday sale!',
 		ru: 'Слыхал, что Пинг-Понг продаёт игрушки по скидкам!' }),
-	type: MessageType.NPCRed },
+	type: MessageType.NPCRed },*/
 ];
 const traderDialogueWinter: Dialogue[] = [
 	...traderDialogue,

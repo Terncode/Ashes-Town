@@ -75,12 +75,12 @@ export const mehanikaDialogues: SpeechDialogueDesc = {
 		],
 
 		//!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-		[
+		/*[
 			{ message: DefinedLocalization.define({
 				default : 'Happy holidays.',
 				ru: 'С наступающим.'}),
 			type: MessageType.NPC, rare: 100 },
-		],
+		],*/
 	],
 	maxTime: 360, // seconds
 	minTime: 180, //
