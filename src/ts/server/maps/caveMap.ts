@@ -801,7 +801,7 @@ export function createCaveMap(world: World): ServerMap {
 
 	// top rooms
 	//add(createBoxOfLanterns(15.3125, 10.625));
-	add(entities.vendingToyTrader(18.28125, 13.375));
+	add(entities.vendingToyTrader(18.25, 13.375));
 	const npcPingPong = createNPCPingPong(18.78125, 12.9, world, map);
 	add(npcPingPong);
 	add(entities.collider1x1nofly(16.75, 12.7));
@@ -835,9 +835,9 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.crate1B(21.3125, 13.34));
 	add(entities.crate1B(22.375, 13.25));
 	add(entities.crate1ATall2(17.78125, 13.25));
-	add(entities.crate1BTall2(20.34375, 13.25));
-	add(entities.crate1ATall3(21.3125, 13.34));
-	add(entities.crate1BTall2(22.3125, 13.3));
+	add(entities.crate1BTall2(20.375, 13.25));
+	add(entities.crate1ATall3(21.375, 13.34));
+	add(entities.crate1BTall2(22.375, 13.3));
 
 	add(entities.toysLightBlue(18.375, 12.125));
 	add(entities.toysLightBlue(18.6875, 11.208));
@@ -1328,14 +1328,11 @@ export function createCaveMap(world: World): ServerMap {
 
 	add(entities.vending2(38.09375, 26));
 	add(entities.vendingEmpty1(39.09375, 26));
-	add(entities.vendingEmpty1(39.34375, 26));
-	add(entities.vendingEmpty1(39.59375, 26));
+	add(entities.vendingEmpty1(39.375, 26));
+	add(entities.vendingEmpty1(39.657, 26));
 	add(entities.vendingEmpty2(39.09375, 26));
-	add(entities.vendingEmpty2(39.34375, 26));
-	add(entities.vendingEmpty2(39.59375, 26));
-	add(entities.vendingEmpty3(39.09375, 26));
-	add(entities.vendingEmpty3(39.34375, 26));
-	add(entities.vendingEmpty3(39.59375, 26));
+	add(entities.vendingEmpty2(39.375, 26));
+	add(entities.vendingEmpty2(39.657, 26));
 
 	add(entities.chemlightGreen(35.750, 23));
 	add(entities.chemlightGreen(29.563, 28.292));

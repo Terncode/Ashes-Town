@@ -189,26 +189,20 @@ export function createStableMap(world: World): ServerMap {
 
 
 	createVendingMachine(13.125, 27, '', world, map, [
-		entities.vendingCola,
-		entities.vendingEmpty1,
-		entities.vendingCola,
-		entities.vendingPink,
-		entities.vendingPink,
+		entities.vendingCola1,
+		entities.vendingPink1,
+		entities.vendingLemon1,
+		entities.vendingPink2,
 		entities.vendingEmpty2,
-		entities.vendingLemon,
-		entities.vendingEmpty3,
-		entities.vendingLemon,
+		entities.vendingEmpty2,
 	], vendingMachineTradeItems);
 	createVendingMachine(43.875, 27, '', world, map, [
 		entities.vendingEmpty1,
-		entities.vendingEmpty1,
-		entities.vendingCola,
-		entities.vendingPink,
+		entities.vendingLemon1,
+		entities.vendingCola1,
+		entities.vendingLemon2,
 		entities.vendingEmpty2,
-		entities.vendingPink,
-		entities.vendingLemon,
-		entities.vendingLemon,
-		entities.vendingEmpty3,
+		entities.vendingPink2,
 	], vendingMachineTradeItems);
 
 	createKuler(30.78125, 21.71, add);

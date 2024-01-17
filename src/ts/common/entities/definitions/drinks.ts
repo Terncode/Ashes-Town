@@ -34,7 +34,7 @@ export const drinkGlassWaterFreeHeld = collectable(n('drinkGlassWaterFreeHeld'),
 export const drinkGlassLemonadeFreeHeld = collectable(n('drinkGlassLemonadeFreeHeld'), sprites.drinksNew1$held_glassFilled, 1, mixPickable(30, 49), mixFlags(EntityFlags.Usable));
 
 //x more = right        y more = down
-export const drinkPlateEmpty = collectable(n('drinkPlateEmpty'), sprites.drinksNew1$plate_empty, 0, mixPickable(22, 47));
+export const drinkPlateEmpty = collectable(n('drinkPlateEmpty'), sprites.food$emptyPlates_plateEmpty, 1, mixPickable(22, 47));
 export const drinkPlateSparkleCola = collectable(n('drinkPlateSparkleCola'), sprites.drinksNew1$plate_sparklecola, 0, mixPickable(22, 47));
 export const drinkPlateWhiskey = collectable(n('drinkPlateWhiskey'), sprites.drinksNew1$plate_whiskey, 0, mixPickable(22, 47));
 export const drinkPlateBeerGreen = collectable(n('drinkPlateBeerGreen'), sprites.drinksNew1$plate_beer, 0, mixPickable(22, 47));

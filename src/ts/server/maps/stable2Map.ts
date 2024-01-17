@@ -619,15 +619,12 @@ export function createStable2Map(world: World): ServerMap {
 
 	//vending
 	createVendingMachine(73, 61, '', world, map, [
-		entities.vendingCola,
-		entities.vendingCola,
-		entities.vendingEmpty1,
-		entities.vendingPink,
-		entities.vendingPink,
-		entities.vendingPink,
-		entities.vendingEmpty3,
-		entities.vendingLemon,
-		entities.vendingLemon,
+		entities.vendingPink1,
+		entities.vendingCola1,
+		entities.vendingLemon1,
+		entities.vendingCola2,
+		entities.vendingLemon2,
+		entities.vendingEmpty2,
 	], vendingMachineTradeItems);
 
 	createVendingMachine(34.6875, 67.45833333333333, 'right', world, map, [], vendingMachineTradeItems);

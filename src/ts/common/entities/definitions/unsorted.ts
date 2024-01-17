@@ -841,44 +841,44 @@ export const confettiGun = doodad(n('confetti-gun-1'), sprites.gun_confetti, 3, 
 
 //vending machine
 export const vending1 = doodad(n('vending1'), sprites.vending_vendor, 25, 61+23, 0,
-	mixColliderRect(-34, -2-23, 69, 27), mixInteract(-24, -36-23, 47, 59, 2));
+	mixColliderRect(-34, -2-23, 72, 27), mixInteract(-24, -36-23, 47, 59, 2));
 
 export const vending2 = doodad(n('vending2'), sprites.vending_vendorold, 0, 61+23, 0,
-	mixColliderRect(-9, -2-23, 69, 27));
+	mixColliderRect(-9, -2-23, 72, 27));
 
 export const vendingSideLeft = doodad(n('vendingSideLeft'), sprites.vending_sideLeft, 19, 97, 0,
 	mixColliderRect(-28, -46, 56, 50), mixInteract(-16, -96, 34, 96, 2));
 export const vendingSideRight = doodad(n('vendingSideRight'), sprites.vending_sideRight, 19, 97, 0,
 	mixColliderRect(-28, -46, 56, 50), mixInteract(-16, -96, 34, 96, 2));
 
-export const vendingCola = doodad(n('vendingCola'), sprites.vending_cola, 25, 31+23, 0, mixOrder(1));
-export const vendingCola2 = doodad(n('vendingCola2'), sprites.vending_cola, 25, 20+23, 0, mixOrder(1));
-export const vendingCola3 = doodad(n('vendingCola3'), sprites.vending_cola, 25, 9+23, 0, mixOrder(1));
-export const vendingPink = doodad(n('vendingPink'), sprites.vending_pink, 25, 20+23, 0, mixOrder(1));
-export const vendingLemon = doodad(n('vendingLemon'), sprites.vending_lemon, 25, 9+23, 0, mixOrder(1));
+export const vendingCola1 = doodad(n('vendingCola'), sprites.vending_cola, 25, 54, 0, mixOrder(1));
+export const vendingCola2 = doodad(n('vendingCola2'), sprites.vending_cola, 25, 37, 0, mixOrder(1));
+export const vendingPink1 = doodad(n('vendingPink'), sprites.vending_pink, 25, 54, 0, mixOrder(1));
+export const vendingPink2 = doodad(n('vendingPink2'), sprites.vending_pink, 25, 37, 0, mixOrder(1));
+export const vendingLemon1 = doodad(n('vendingLemon'), sprites.vending_lemon, 25, 54, 0, mixOrder(1));
+export const vendingLemon2 = doodad(n('vendingLemon2'), sprites.vending_lemon, 25, 37, 0, mixOrder(1));
 
-export const vendingEmpty1 = doodad(n('vendingEmpty1'), sprites.vending_empty, 25, 31+23, 0, mixOrder(1));
-export const vendingEmpty2 = doodad(n('vendingEmpty2'), sprites.vending_empty, 25, 20+23, 0, mixOrder(1));
-export const vendingEmpty3 = doodad(n('vendingEmpty3'), sprites.vending_empty, 25, 9+23, 0, mixOrder(1));
+export const vendingEmpty1 = doodad(n('vendingEmpty1'), sprites.vending_empty, 25, 54, 0, mixOrder(1));
+export const vendingEmpty2 = doodad(n('vendingEmpty2'), sprites.vending_empty, 25, 37, 0, mixOrder(1));
 
-export const vendingGlass = doodad(n('vendingGlass'), sprites.glass_vending, 19, 31+23, 0, mixOrder(2));
+export const vendingGlass = doodad(n('vendingGlass'), sprites.glass_vending, 19, 54, 0, mixOrder(2));
 
 export const vendingToyTrader = doodad(n('vendingToyTrader'), sprites.vending_vendortrader, 0, 84, 0,
 	mixColliderRect(-9, -3, 69, 7));
 
 
-export const plateBlue = doodad(n('plateBlue'), sprites.food$platesNew_plateEmpty, 10, 0, 0);
-export const plateGray = doodad(n('plateGray'), sprites.food$platesNew_plateEmpty, 10, 0, 1);
-export const plateBlueStack = doodad(n('plateBlueStack'), sprites.food$platesNew_plateEmptyStack, 10, 11, 0, mixColliderRounded(-14, -4, 28, 18, 7, false), mixOrder(1));
-export const plateGrayStack = doodad(n('plateGrayStack'), sprites.food$platesNew_plateEmptyStack, 10, 11, 1, mixColliderRounded(-14, -4, 28, 18, 7, false), mixOrder(1));
-export const plateBlueStackCropped = doodad(n('plateBlueStackCropped'), sprites.food$platesNew_plateEmptyStackCropped, 0, 22, 0, mixOrder(1));
-export const plateBlueStackCropped2 = doodad(n('plateBlueStackCropped2'), sprites.food$platesNew_plateEmptyStackCropped, 0, 41, 0, mixOrder(1));
-export const plateGrayTall = doodad(n('plateGrayTall'), sprites.food$platesNew_plateEmpty, 0, 5, 1);
-export const plateGrayTall1 = doodad(n('plateGrayTall1'), sprites.food$platesNew_plateEmpty, 0, 32, 1, mixOrder(1));
-export const plateGrayTall2 = doodad(n('plateGrayTall2'), sprites.food$platesNew_plateEmpty, 0, 42, 1, mixOrder(1));
-export const plateBlueTall = doodad(n('plateBlueTall'), sprites.food$platesNew_plateEmpty, 0, 5, 0);
-export const plateBlueTall1 = doodad(n('plateBlueTall1'), sprites.food$platesNew_plateEmpty, 0, 32, 0, mixOrder(1));
-export const plateBlueTall2 = doodad(n('plateBlueTall2'), sprites.food$platesNew_plateEmpty, 0, 42, 0, mixOrder(1));
+export const plateBlue = doodad(n('plateBlue'), sprites.food$emptyPlates_plateEmpty, 10, 0, 0);
+export const plateGray = doodad(n('plateGray'), sprites.food$emptyPlates_plateEmpty, 10, 0, 1);
+export const plateBlueStack = doodad(n('plateBlueStack'), sprites.food$emptyPlates_plateEmptyStack, 10, 11, 0, mixColliderRounded(-14, -4, 28, 18, 7, false), mixOrder(1));
+export const plateGrayStack = doodad(n('plateGrayStack'), sprites.food$emptyPlates_plateEmptyStack, 10, 11, 1, mixColliderRounded(-14, -4, 28, 18, 7, false), mixOrder(1));
+export const plateBlueStackCropped = doodad(n('plateBlueStackCropped'), sprites.food$emptyPlates_plateEmptyStackCropped, 0, 22, 0, mixOrder(1));
+export const plateBlueStackCropped2 = doodad(n('plateBlueStackCropped2'), sprites.food$emptyPlates_plateEmptyStackCropped, 0, 41, 0, mixOrder(1));
+export const plateGrayTall = doodad(n('plateGrayTall'), sprites.food$emptyPlates_plateEmpty, 0, 5, 1);
+export const plateGrayTall1 = doodad(n('plateGrayTall1'), sprites.food$emptyPlates_plateEmpty, 0, 32, 1, mixOrder(1));
+export const plateGrayTall2 = doodad(n('plateGrayTall2'), sprites.food$emptyPlates_plateEmpty, 0, 42, 1, mixOrder(1));
+export const plateBlueTall = doodad(n('plateBlueTall'), sprites.food$emptyPlates_plateEmpty, 0, 5, 0);
+export const plateBlueTall1 = doodad(n('plateBlueTall1'), sprites.food$emptyPlates_plateEmpty, 0, 32, 0, mixOrder(1));
+export const plateBlueTall2 = doodad(n('plateBlueTall2'), sprites.food$emptyPlates_plateEmpty, 0, 42, 0, mixOrder(1));
 
 export const sandPileTinier = decal(n('sandpile-tinier'), sprites.snowpile_tinier, 1);
 export const sandPileTiny = decal(n('sandpile-tiny'), sprites.snowpile_tiny, 1);

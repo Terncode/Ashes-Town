@@ -112,8 +112,6 @@ const toolboxParts = [
 	mixPickable(31, 60),
 ];
 
-export const toolboxEmpty = doodad(n('toolbox-empty'), sprites.toolbox_empty, 11, 22, 0,
-	...toolboxParts);
 export const toolboxFull = doodad(n('toolbox-full'), sprites.toolbox_full, 11, 22, 0,
 	...toolboxParts,
 	base => base.interactRange = 20,

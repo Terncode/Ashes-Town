@@ -935,7 +935,7 @@ export function createVendingMachine(x: number, y: number, type: 'left' | 'right
 	const vending = world.addEntity(vendingEntity(x, y), map);
 	setEntityName(vending, 'Vending machine');
 
-	let xOffsets = [0.21875, 0.46875, 0.71875];
+	let xOffsets = [0.21875, 0.5, 0.782];
 	if (items) {
 		for (let i = 0; i < items.length; i++) {
 			const xx = xOffsets[i % xOffsets.length];
