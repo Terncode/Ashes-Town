@@ -476,7 +476,7 @@ export const cabinet3 = doodad(n('cabinet3'), sprites.cabinet_3, 26, 77, 0, cabi
 
 export const medicalCabinet = doodad(n('medicalCabinet'), sprites.cabinet_medical1, 26, 58, 0,
 	mixChildrenDraw([
-		{ mixins: [mixDraw(sprites.glass_cabinetglass1, 18, 37), mixOrder(1)]},
+		{ mixins: [mixDraw(sprites.glass_cabinetGlass1, 18, 37), mixOrder(1)]},
 	]),
 	mixColliderRect(-30, -8, 66, 13));
 
@@ -867,18 +867,18 @@ export const vendingToyTrader = doodad(n('vendingToyTrader'), sprites.vending_ve
 	mixColliderRect(-9, -3, 69, 7));
 
 
-export const plateBlue = doodad(n('plateBlue'), sprites.food_plateEmpty, 10, 0, 0);
-export const plateGray = doodad(n('plateGray'), sprites.food_plateEmpty, 10, 0, 1);
-export const plateBlueStack = doodad(n('plateBlueStack'), sprites.food_plateEmptyStack, 10, 11, 0, mixColliderRounded(-14, -4, 28, 18, 7, false), mixOrder(1));
-export const plateGrayStack = doodad(n('plateGrayStack'), sprites.food_plateEmptyStack, 10, 11, 1, mixColliderRounded(-14, -4, 28, 18, 7, false), mixOrder(1));
-export const plateBlueStackCropped = doodad(n('plateBlueStackCropped'), sprites.food_plateEmptyStackCropped, 0, 22, 0, mixOrder(1));
-export const plateBlueStackCropped2 = doodad(n('plateBlueStackCropped2'), sprites.food_plateEmptyStackCropped, 0, 41, 0, mixOrder(1));
-export const plateGrayTall = doodad(n('plateGrayTall'), sprites.food_plateEmpty, 0, 5, 1);
-export const plateGrayTall1 = doodad(n('plateGrayTall1'), sprites.food_plateEmpty, 0, 32, 1, mixOrder(1));
-export const plateGrayTall2 = doodad(n('plateGrayTall2'), sprites.food_plateEmpty, 0, 42, 1, mixOrder(1));
-export const plateBlueTall = doodad(n('plateBlueTall'), sprites.food_plateEmpty, 0, 5, 0);
-export const plateBlueTall1 = doodad(n('plateBlueTall1'), sprites.food_plateEmpty, 0, 32, 0, mixOrder(1));
-export const plateBlueTall2 = doodad(n('plateBlueTall2'), sprites.food_plateEmpty, 0, 42, 0, mixOrder(1));
+export const plateBlue = doodad(n('plateBlue'), sprites.food$platesNew_plateEmpty, 10, 0, 0);
+export const plateGray = doodad(n('plateGray'), sprites.food$platesNew_plateEmpty, 10, 0, 1);
+export const plateBlueStack = doodad(n('plateBlueStack'), sprites.food$platesNew_plateEmptyStack, 10, 11, 0, mixColliderRounded(-14, -4, 28, 18, 7, false), mixOrder(1));
+export const plateGrayStack = doodad(n('plateGrayStack'), sprites.food$platesNew_plateEmptyStack, 10, 11, 1, mixColliderRounded(-14, -4, 28, 18, 7, false), mixOrder(1));
+export const plateBlueStackCropped = doodad(n('plateBlueStackCropped'), sprites.food$platesNew_plateEmptyStackCropped, 0, 22, 0, mixOrder(1));
+export const plateBlueStackCropped2 = doodad(n('plateBlueStackCropped2'), sprites.food$platesNew_plateEmptyStackCropped, 0, 41, 0, mixOrder(1));
+export const plateGrayTall = doodad(n('plateGrayTall'), sprites.food$platesNew_plateEmpty, 0, 5, 1);
+export const plateGrayTall1 = doodad(n('plateGrayTall1'), sprites.food$platesNew_plateEmpty, 0, 32, 1, mixOrder(1));
+export const plateGrayTall2 = doodad(n('plateGrayTall2'), sprites.food$platesNew_plateEmpty, 0, 42, 1, mixOrder(1));
+export const plateBlueTall = doodad(n('plateBlueTall'), sprites.food$platesNew_plateEmpty, 0, 5, 0);
+export const plateBlueTall1 = doodad(n('plateBlueTall1'), sprites.food$platesNew_plateEmpty, 0, 32, 0, mixOrder(1));
+export const plateBlueTall2 = doodad(n('plateBlueTall2'), sprites.food$platesNew_plateEmpty, 0, 42, 0, mixOrder(1));
 
 export const sandPileTinier = decal(n('sandpile-tinier'), sprites.snowpile_tinier, 1);
 export const sandPileTiny = decal(n('sandpile-tiny'), sprites.snowpile_tiny, 1);
@@ -1002,7 +1002,6 @@ export const medicineCarex = doodad(n('medicine_carex'), sprites.carex, 5, 2, 0,
 
 export const clipboardheld = collectable(n('clipboard-held'), sprites.clipboardheld, 0, mixPickable(29, 50));
 
-export const mug1tall = doodad(n('mug1tall'), sprites.drinks2_mug1, 3, 20, 0, mixInteract(-2, -19, 6, 7, 4));
 export const tablefan1 = doodad(n('tablefan1'), sprites.tablefan1, 5, 14, 0);
 export const tablefan1tall = doodad(n('tablefan1tall'), sprites.tablefan1, 5, 34, 0);
 export const tablefan2 = registerMix(n('tablefan2'), mixAnimation(sprites.tablefan2, 18, 10, 20));

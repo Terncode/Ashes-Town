@@ -28,37 +28,6 @@ export const medicalCabinetItems = [
 ];
 
 
-export const edibles = [
-	{ type: definitions.apple.type, text: 'Apple (red)', textMobile: 'Apple (red)' },
-	{ type: definitions.appleGreen.type, text: 'Apple (green)', textMobile: 'Apple (green)' },
-	{ type: definitions.orange.type, text: 'Orange', textMobile: 'Orange' },
-	{ type: definitions.pear.type, text: 'Pear', textMobile: 'Pear' },
-	{ type: definitions.mango.type, text: 'Mango', textMobile: 'Mango' },
-	{ type: definitions.banana.type, text: 'Banana', textMobile: 'Banana' },
-	{ type: definitions.lemon.type, text: 'Lemon', textMobile: 'Lemon' },
-	{ type: definitions.lime.type, text: 'Lime', textMobile: 'Lime' },
-	{ type: definitions.carrotHeld.type, text: 'Carrot', textMobile: 'Carrot' },
-	{ type: definitions.grapesGreen[0].type, text: 'Grape (green)', textMobile: 'Grape (green)' },
-	{ type: definitions.grapesPurple[0].type, text: 'Grape (purple)', textMobile: 'Grape (purple)' },
-	{ type: definitions.cookie.type, text: 'Cookie (1)', textMobile: 'Cookie (1)' },
-	{ type: definitions.cookiePony.type, text: 'Cookie (2)', textMobile: 'Cookie (2)' },
-	{ type: definitions.candyCane1.type, text: 'Candy cane (1)', textMobile: 'Candy cane (1)' },
-	{ type: definitions.candyCane2.type, text: 'Candy cane (2)', textMobile: 'Candy cane (2)' },
-	{ type: definitions.muffin1.type, text: 'Muffin', textMobile: 'Muffin' },
-	{ type: definitions.pizzaHeld1.type, text: 'Pizza (1)', textMobile: 'Pizza (1)' },
-	{ type: definitions.pizzaHeld2.type, text: 'Pizza (2)', textMobile: 'Pizza (2)' },
-	{ type: definitions.sparklecola1.type, text: 'Sparkle-Cola', textMobile: 'Sparkle-Cola' },
-	{ type: definitions.drinkpink1.type, text: '"Sugar Bomb"', textMobile: '"Sugar Bomb"' },
-	{ type: definitions.drapis1.type, text: '"Drapis"', textMobile: '"Drapis"' },
-	{ type: definitions.lemonade2.type, text: 'Bottled lemonade', textMobile: 'Bottled lemonade' },
-	{ type: definitions.sgushenka.type, text: 'Condensed milk', textMobile: 'Condensed milk' },
-	{ type: definitions.mre1.type, text: 'MRE', textMobile: 'MRE' },
-	{ type: definitions.chicken1held.type, text: 'Chicken', textMobile: 'Chicken' },
-	{ type: definitions.potato.type, text: 'Potato', textMobile: 'Potato' },
-	{ type: definitions.radish.type, text: 'Radish', textMobile: 'Radish' },
-	{ type: definitions.pumpkinSlice.type, text: 'Pumpkin', textMobile: 'Pumpkin' },
-];
-
 // tree helpers
 
 export const stashEntities = [
@@ -260,7 +229,7 @@ export const placeableHouseEntities: Placable[] = [
 	{ name: 'Small fan (gray, animated)', types: [definitions.tablefan2.type] },
 	{ name: 'Fan', types: [definitions.mediumfan.type] },
 	{ name: 'Teapot', types: [definitions.teapot1.type] },
-	{ name: 'Mug', types: [definitions.mug1.type] },
+	{ name: 'Mug', types: [definitions.drinkWorldMug.type] },
 	{ name: 'MRE', types: [definitions.mre1.type] },
 	{ name: 'Condensed Milk', types: [definitions.sgushenkaPlaced.type] },
 	{ name: 'Pizza box (🪛)', types: [definitions.pizzaBoxMeat.type] },
@@ -272,8 +241,7 @@ export const placeableHouseEntities: Placable[] = [
 	{ name: 'Bowl (🪛)', types: [definitions.bowl1.type] },
 	{ name: 'Plate with food (🪛)', types: [definitions.salad1.type] },
 	{ name: 'Muffin', types: [definitions.muffin1.type] },
-	{ name: 'Drinks (🪛)', types: [definitions.sparklecola1.type] },
-	{ name: 'Bottle (🪛)', types: [definitions.bottle1.type] },
+	{ name: 'Drinks (🪛)', types: [definitions.drinkWorldSparkleCola.type] },
 	{ name: 'Toilet (🪛)', types: [definitions.toilet1.type] },
 	{ name: 'Bath (🪛)', types: [definitions.bath.type] },
 	{ name: 'Sink (🪛)', types: [definitions.sink1.type] },
@@ -438,12 +406,6 @@ export const colorableEntities: ColorVariants[] = [
 		variants: [
 			{ randoms: [definitions.stool1.type]},
 			{ randoms: [definitions.stool2.type]},
-		]
-	},
-	{
-		variants: [
-			{ randoms: [definitions.bottle1.type]},
-			{ randoms: [definitions.bottle2.type]},
 		]
 	},
 	{
@@ -780,16 +742,19 @@ export const colorableEntities: ColorVariants[] = [
 	},
 	{
 		variants: [
-			{ randoms: [definitions.sparklecola1.type]},
-			{ randoms: [definitions.drapis1.type]},
-			{ randoms: [definitions.drinkpink1.type]},
-			{ randoms: [definitions.lemonade2.type]},
-			{ randoms: [definitions.lemonade1.type]},
-			{ randoms: [definitions.water2.type]},
-			{ randoms: [definitions.emptyglass.type]},
-			{ randoms: [definitions.water1.type]},
-			{ randoms: [definitions.whiskey1.type]},
-			{ randoms: [definitions.evergrain1.type]},
+			{ randoms: [definitions.drinkWorldSparkleCola.type]},
+			{ randoms: [definitions.drinkWorldDrapis.type]},
+			{ randoms: [definitions.drinkWorldSugarBombs.type]},
+			{ randoms: [definitions.drinkWorldLemonadeBottle.type]},
+			{ randoms: [definitions.drinkWorldWaterBottle.type]},
+			{ randoms: [definitions.drinkWorldWhiskey.type]},
+			{ randoms: [definitions.drinkWorldVodka.type]},
+			{ randoms: [definitions.drinkWorldBeerBrown.type]},
+			{ randoms: [definitions.drinkWorldBeerGreen.type]},
+			{ randoms: [definitions.drinkWorldEvergrain.type]},
+			{ randoms: [definitions.drinkWorldGlassLemonade.type]},
+			{ randoms: [definitions.drinkWorldGlassWater.type]},
+			{ randoms: [definitions.drinkWorldGlassEmpty.type]},
 		]
 	},
 	{

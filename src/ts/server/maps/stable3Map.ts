@@ -290,10 +290,9 @@ export function createStable3Map(world: World): ServerMap {
 	hvoid(69, 102, 10, false);//
 	hvoid(58.25, 22.208333333333332, 3, false); //
 	hvoid(63.75, 20.5, 6, false);//
-
-	add(entities.mug1(28.25, 19.083333333333332)).interact = createCoolDownGive(entities.mug1.type);
-	add(entities.mug1Tall1(91.3125, 47.875)).interact = createCoolDownGive(entities.mug1.type);
-	add(entities.mug1Tall2(52.15625, 90.58333333333333)).interact = createCoolDownGive(entities.mug1.type);
+	add(setOverrideZ(entities.drinkWorldMug(28.25, 19.083), 1)).interact = createCoolDownGive(entities.drinkMugFreeHeld.type);
+	add(setOverrideZ(entities.drinkWorldMug(91.344, 47.167), 25)).interact = createCoolDownGive(entities.drinkMugFreeHeld.type);
+	add(setFacingRight(entities.drinkWorldMug(52.313, 90.083))).interact = createCoolDownGive(entities.drinkMugFreeHeld.type);
 	add(entities.stableLibraryBookOpen3(26.6875, 29.625)).interact = createCoolDownGive(entities.bookHeldBlue.type);
 	add(entities.stableLibraryBook1Tall(87.625, 46)).interact = createCoolDownGive(entities.bookHeldPurple.type);
 	add(entities.stableLibraryBookPile2(52.53125, 89.625)).interact = createCoolDownGive(entities.bookHeldBlue.type);
@@ -551,13 +550,13 @@ export function createStable3Map(world: World): ServerMap {
 	// Added: 170 / 1799
 	add(entities.cctv2(38.46875, 26));
 	add(entities.stableWallTopSideShort(38, 27));
-	add(entities.cabinetglass2ruined1(33, 30));
+	add(entities.cabinetGlass2ruined1(33, 30));
 	add(entities.broomstanding(34.25, 29.958333333333332));
 	add(entities.woodenpallet3(33.125, 29.208333333333332));
 	add(entities.woodenpallet3(34.4375, 29.208333333333332));
 	add(entities.woodenpallet3(34.4375, 27.958333333333332));
 	add(entities.woodenpallet3(33.15625, 27.958333333333332));
-	add(entities.salooncabinet2(33, 30));
+	add(entities.saloonCabinet2(33, 30));
 	// Added: 180 / 1799
 	add(entities.stableFurnitureCabinetWood2(34.15625, 28.958333333333332));
 	add(entities.stableFurnitureDresserLeft2(33.0625, 27.916666666666668));
@@ -927,7 +926,8 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.woodenpallet1(71.6875, 35.625));
 	add(entities.woodenpallet2(71.6875, 33.625));
 	add(entities.benchtableTable(68.625, 35.458333333333336));
-	add(entities.water1Tall(68.09375, 35.916666666666664));
+	add(setOverrideZ(entities.drinkWorldWaterBottle(68.063, 35.542), 27));
+
 	add(entities.stableSchoolSit(68.3125, 33));
 	add(entities.gardenFlower2C(64.4375, 33));
 	add(setFacingRight(entities.stableGardenPlantPumpkins3(64.28125, 39.833333333333336)));

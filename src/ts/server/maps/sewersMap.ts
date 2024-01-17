@@ -691,7 +691,6 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.barrel1yellow(59.625, 92.375));
 	add(entities.barrel1red(59.90625, 91.75));
 	add(entities.barrel1khakiTall(59.90625, 91.75));
-	add(entities.whiskey1(39.6875, 56.375));
 	add(entities.bloodfloor2(57.65625, 60.25));
 	add(entities.bloodwall2(53.5625, 99));
 	add(entities.bloodfloor3(54.375, 99));
@@ -813,7 +812,8 @@ export function createSewersMap(world: World): ServerMap {
 
 
 	add(entities.sewersBed4(81.75, 41));
-	add(entities.bottle2(81.9375, 41.125));
+	addScreen(entities.drinkWorldBeerGreen(1363, 2098));
+	addScreen(entities.drinkWorldBeerBrown(2621, 988));
 
 
 	add(entities.sewersBridgeHorizontal(44, 75));
@@ -982,19 +982,20 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.trashbottlebroken1(27.031, 60.375));
 	add(entities.trashbottlebroken1(95.563, 59.125));
 	add(entities.trashbottlebroken2(94.531, 47.25));
-	add(entities.trashbottlebroken2(62.5, 39.125));
-	add(entities.trashbottlebroken3(36.594, 27.125));
-	add(entities.trashbottlebroken4(39.781, 46.25));
-	add(entities.trashbottlebroken5(67.594, 60.125));
+	add(entities.trashbottlebroken2(62.344, 39.125));
+	add(entities.trashbottlebroken3(33.531, 27.083));
+	add(entities.trashbottlebroken4(39.719, 46.25));
+	add(entities.trashbottlebroken5(67.594, 60.083));
 	add(entities.trashbottle2(81.625, 41.25));
-	add(entities.trashbottlebroken1(47.594, 73.125));
-	add(entities.trashbottlebroken2(47.313, 73.25));
+	add(entities.trashbottlebroken1(47.625, 73.083));
+	add(entities.trashbottlebroken2(47.313, 73.125));
 	add(entities.trashbottlebroken3(48.438, 99.125));
-	add(entities.trashbottlebroken4(97.563, 82.125));
-	add(entities.whiskey1(75.344, 48.75));
+	add(entities.trashbottlebroken4(97.313, 82.125));
+	addScreen(entities.drinkWorldWhiskey(2410, 1171));
+	addScreen(entities.drinkWorldWhiskey(1269, 1353));
 	add(entities.trashbottlebroken5(60.594, 7.125));
 	add(entities.trashCan11(50.5, 52.208));
-	add(entities.trashbottle2(49.625, 45.958));
+	add(entities.trashbottle2(49.625, 46));
 	add(entities.trashCan4(36.813, 46.583));
 	add(entities.trashBychki3(38.313, 46.958));
 	add(entities.trashBychki1(40.156, 45.917));
@@ -1020,8 +1021,7 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.trashPizzaBox(42.969, 85.917));
 	add(entities.trashbottlebroken5(42.656, 85.458));
 	add(entities.trashbottle2(43.281, 85.458));
-	add(entities.bottle1(42.656, 87.5));
-	add(entities.sparklecola1(43.313, 87.667));
+	addScreen(entities.drinkWorldSparkleCola(1385, 2103));
 	add(entities.trashCan4(46.969, 86.167));
 	add(entities.trashCan2(47.625, 85.833));
 	add(entities.trashCan1(45.469, 85.583));

@@ -26,7 +26,6 @@ export function createHouseInterior1(world: World): ServerMap {
 
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 	add(entities.fridgeHugeOldFront(15.063, 4.25));
-	add(entities.mug1Tall1(11.6875, 7.75));
 	add(entities.benchtableTableRuinedSmallerB(11.21875, 7.75));
 	add(entities.benchtableTaburetB (11.125, 5.25));
 	//add(entities.window8broken(4.15625, 3.125));
@@ -48,14 +47,13 @@ export function createHouseInterior1(world: World): ServerMap {
 	add(entities.painting2 (11.15625, 3.125));
 	//add(entities.clock1(6.40625, 3.125));
 
-	add(entities.salooncabinet2(8.90625, 3.75));
-	add(entities.cabinetglass2ruined1(8.90625, 3.75));
+	add(entities.saloonCabinet2(8.90625, 3.75));
+	add(entities.cabinetGlass2ruined1(8.90625, 3.75));
 
 	add(entities.bedDoubleLeft(5.15625, 3.17));
 	add(entities.skeleton1(4.90625, 3.375));
 	add(entities.nightstand1side(4.625, 5.792));
 	add(entities.shelf1(5.40625, 3.125));
-	add(entities.whiskey1Tall2(4.90625, 3.84));
 	add(entities.oven(10.90625, 3.375));
 	add(entities.kitchensink1(11.875, 3.375));
 	add(entities.kitchencabinet2(12.8125, 3.375));

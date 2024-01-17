@@ -291,7 +291,7 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	add(entities.tablefan2(31.031, 43.209));
 	add(entities.terminal1down(31.625, 42.792));
 	add(entities.stableLibraryBookPile2(30.750, 43.167));
-	add(entities.sparkleCola1Tall(31.000, 43.917));
+	add(setOverrideZ(entities.drinkWorldSparkleCola(31, 43.3), 22));
 	add(entities.muffin1(32.188, 43.000));
 	add(entities.bedroll(29.719, 43));
 

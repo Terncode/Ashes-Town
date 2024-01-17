@@ -1,6 +1,5 @@
 import { encodeIntractableInterface, INTERACTION_CLOSE } from '../common/encoders/interactableEncoder';
-import { bowlwhiskey1, bowlbottle1, bowlbottle2, bowlvodka1, bowlevergrain1, bowlwater1,
-	bowlpink1, bowldrapis1, bowlsparklecola1, bowllemonade1, bowllemonade2, bowlmug1, 	combatKnife, combatKnifeBlood, razor, cleaver, knife, sickle, katana, hatchet1, hatchet2, machetev1, machetev2, spear, scythe, pickaxe, xmasknifeSpear, knifeSpear, fireaxe, wrench, pan, pan2, golfclub, xmasgolfclub, board1, board2, poolcueheld, baseballbat, baseballbat1, baseballbat2, baton, hockeystick, xmashockeystick, baseballbatxmas, xmascandystick1, xmascandystick2, sledgehammer, stopsign, nukaSign, sparkleSign, xmasstopsign, electroProd, ripper, stick1empty, stick2empty, wpnMeleeUniqueKrivbekhavi } from '../common/entities';
+import { combatKnife, combatKnifeBlood, razor, cleaver, knife, sickle, katana, hatchet1, hatchet2, machetev1, machetev2, spear, scythe, pickaxe, xmasknifeSpear, knifeSpear, fireaxe, wrench, pan, pan2, golfclub, xmasgolfclub, board1, board2, poolcueheld, baseballbat, baseballbat1, baseballbat2, baton, hockeystick, xmashockeystick, baseballbatxmas, xmascandystick1, xmascandystick2, sledgehammer, stopsign, nukaSign, sparkleSign, xmasstopsign, electroProd, ripper, stick1empty, stick2empty, wpnMeleeUniqueKrivbekhavi, drinkPlateWhiskey, drinkPlateBeerGreen, drinkPlateBeerBrown, drinkPlateVodka, drinkPlateEvergrain, drinkPlateWaterBottle, drinkPlateSugarBombs, drinkPlateDrapis, drinkPlateSparkleCola, drinkPlateLemonadeBottle, drinkPlateGlassLemonade, drinkPlateMug } from '../common/entities';
 import { ItemPickableData } from '../common/interfaces/interfaces';
 import { holdableMap } from '../common/inventory';
 import { distance, removeItem } from '../common/utils';
@@ -76,18 +75,18 @@ export function pickableInteraction(client: IClient, pickableId: number, id: num
 
 // NOTE: file "src\ts\common\entityNamers.ts" has to be updated for new names
 export const alcoholShelfItems: number[] = [
-	bowlwhiskey1.type,
-	bowlbottle1.type,
-	bowlbottle2.type,
-	bowlvodka1.type,
-	bowlevergrain1.type,
-	bowlwater1.type,
-	bowlpink1.type,
-	bowldrapis1.type,
-	bowlsparklecola1.type,
-	bowllemonade2.type,
-	bowllemonade1.type,
-	bowlmug1.type,
+	drinkPlateWhiskey.type,
+	drinkPlateBeerGreen.type,
+	drinkPlateBeerBrown.type,
+	drinkPlateVodka.type,
+	drinkPlateEvergrain.type,
+	drinkPlateWaterBottle.type,
+	drinkPlateSugarBombs.type,
+	drinkPlateDrapis.type,
+	drinkPlateSparkleCola.type,
+	drinkPlateLemonadeBottle.type,
+	drinkPlateGlassLemonade.type,
+	drinkPlateMug.type,
 ];
 
 export const devMeleeWeapons: number[] = [

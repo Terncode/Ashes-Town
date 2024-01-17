@@ -14,6 +14,8 @@ import { LightController, UpdateController } from '../controllers';
 //import { holdItem, unholdItem } from '../playerUtils';
 import { hasFlag, random } from '../../common/utils';
 import { Holiday, MapType, Season } from '../../common/interfaces/commonInterfaces';
+import { createCoolDownGive } from '../controllerUtils';
+import { setFacingRight, setOverrideZ } from '../../common/entities/entityUtils';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'mischouseinterior3.json'), 'utf8'));
 
@@ -112,7 +114,7 @@ export function createHouseInterior3(world: World): ServerMap {
 	wallController.lockAllWalls = true;
 
 	add(entities.fridgeHugeOldFront(13.969, 6.25));
-	add(entities.mug1Tall1(12.375, 13.5));
+	add(setFacingRight(setOverrideZ(entities.drinkWorldMug(12.344, 12.792), 48))).interact = createCoolDownGive(entities.drinkMugFreeHeld.type);
 	add(entities.benchtableTableRuinedSmaller(13.15625, 12.75));
 	add(entities.benchtableTaburet (11.59375, 10.625));
 	add(entities.benchtableTaburet (14.09375, 10.375));
@@ -133,8 +135,8 @@ export function createHouseInterior3(world: World): ServerMap {
 	add(entities.painting2 (7.375, 5.125));
 	//add(entities.clock1(6.40625, 3.125));
 
-	add(entities.salooncabinet2(4.9375, 5.625));
-	add(entities.cabinetglass2ruined1(4.9375, 5.625));
+	add(entities.saloonCabinet2(4.9375, 5.625));
+	add(entities.cabinetGlass2ruined1(4.9375, 5.625));
 
 	add(entities.bedDoubleLeft(2.21875, 5.25));
 	add(entities.shelf1(11.28125, 5.167));

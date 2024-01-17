@@ -10,6 +10,8 @@ import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import { hasFlag, random } from '../../common/utils';
 import { Season, Holiday, MapType } from '../../common/interfaces/commonInterfaces';
+import { setFacingRight, setOverrideZ } from '../../common/entities/entityUtils';
+import { createCoolDownGive } from '../controllerUtils';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'mischouse1.json'), 'utf8'));
 
@@ -66,13 +68,15 @@ export function createHouseInterior2(world: World): ServerMap {
 
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 	add(entities.fridgeHugeOldFront(7, 4.25));
-	add(entities.mug1Tall1(9.4375, 4.167));
-	add(entities.mug1Tall1(9.625, 4.292));
 	add(entities.teapot1tall(9.1875, 3.375));
 	add(entities.benchtableTableRuinedSmallerB(3.4375, 13.292));
 	add(entities.benchtableTaburetB (4.8125, 7.375));
 	add(entities.benchtableTaburetB (2.4375, 5.625));
 	//add(entities.window8broken(4.15625, 3.125));
+
+	add(setOverrideZ(entities.drinkWorldSparkleCola(4.188, 13.375), 41));
+	add(setFacingRight(setOverrideZ(entities.drinkWorldMug(9.469, 3.417), 6))).interact = createCoolDownGive(entities.drinkMugFreeHeld.type);
+	add(setOverrideZ(entities.drinkWorldMug(9.563, 3.417), 17)).interact = createCoolDownGive(entities.drinkMugFreeHeld.type);
 
 	add(entities.bathRuined(15.25, 3.625));
 	add(entities.toiletRuinedSide2(15.1875, 5));
@@ -86,7 +90,6 @@ export function createHouseInterior2(world: World): ServerMap {
 	add(entities.floorhanger(9.4375, 13.125));
 	add(entities.sofa3(3.5, 9.375));
 	add(entities.tvSmallBackTall(3.46875, 13.375));
-	add(entities.sparkleCola1Tall(4.34375, 13.375));
 	add(entities.floorlamp(6.5, 9.5));
 	add(entities.nightstand2(12.09375, 9.542));
 	add(entities.collider1x1nofly(10.46875, 8.875));
@@ -94,8 +97,8 @@ export function createHouseInterior2(world: World): ServerMap {
 	add(entities.painting2 (12.4375, 3.125));
 	//add(entities.clock1(6.40625, 3.125));
 
-	add(entities.salooncabinet2(4.9375, 3.875));
-	add(entities.cabinetglass2ruined1(4.9375, 3.875));
+	add(entities.saloonCabinet2(4.9375, 3.875));
+	add(entities.cabinetGlass2ruined1(4.9375, 3.875));
 
 	add(entities.bed2Up(10.813, 9.25));
 	add(entities.bed2Up(15.188, 9.25));

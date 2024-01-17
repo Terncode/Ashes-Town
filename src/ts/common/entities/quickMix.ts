@@ -7,7 +7,6 @@ import { rect } from '../rect';
 import { WATER_FPS } from '../constants';
 
 export const waterRockFPS = WATER_FPS;
-export const saloonTableTaller = 27;
 export const jackoLightColor = 0x80281eff;
 export const jackoLanternPickable = mixPickable(31, 58);
 export const jackLanternCollider = mixColliderRect(-5, -5, 10, 10, false);

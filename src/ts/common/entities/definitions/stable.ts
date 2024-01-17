@@ -23,8 +23,8 @@ export const screwdriverPropTall = doodad(n('screwdriverPropTall'), sprites.wepm
 export const baseballbat1Tall = doodad(n('baseballbat1Tall'), sprites.wepmel$blunt_baseballbat1, 12, 55, 0, mixOrder(1));
 //stable kitchen
 export const mreTall = doodad(n('mreTall'), sprites.food3_mreheld, 5, 37, 0, mixOrder(1));
-export const drinksStellar = doodad(n('drinksStellar'), sprites.drinksTall_stellar1, 17, 67, 0, mixOrder(1));
-export const drinksStellar2 = doodad(n('drinksStellar2'), sprites.drinksTall_stellar2, 17, 70, 0, mixOrder(1));
+export const drinksStellar = doodad(n('drinksStellar'), sprites.drinksNew1$bunch_stellar1, 18, 69, 0, mixOrder(1));
+export const drinksStellar2 = doodad(n('drinksStellar2'), sprites.drinksNew1$bunch_stellar2, 19, 69, 0, mixOrder(1));
 export const fruitStellar = doodad(n('fruitStellar'), sprites.foodFruit_stellar1, 19, 60, 0, mixOrder(1));
 
 export const table1metalstableonly = doodad(n('table1metalstableonly'), sprites.table_1metal, 0, 25, 0, mixColliderRect(-4, -9, 37, 23));

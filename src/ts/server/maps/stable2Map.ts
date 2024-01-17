@@ -479,29 +479,33 @@ export function createStable2Map(world: World): ServerMap {
 	//addStableDoorOpen(16.5, 22);
 
 	//interactibles
-	add(entities.lemonade1Tall1(39.4375, 35.83333333333333)).interact = createCoolDownGive(entities.lemonade1held.type);
-	add(entities.water2(31.625, 76)).interact = createCoolDownGive(entities.water2held.type);
-	add(entities.water2(44.40625, 78.91666666666667)).interact = createCoolDownGive(entities.water2held.type);
-	add(entities.water2(33.0625, 20.708333333333332)).interact = createCoolDownGive(entities.water2held.type);
-	add(entities.water2(32.71875, 20.833333333333332)).interact = createCoolDownGive(entities.water2held.type);
+	addScreen(setOverrideZ(entities.drinkWorldGlassLemonade(1260, 849), 32)).interact = createCoolDownGive(entities.drinkGlassLemonadeFreeHeld.type);
+	addScreen(entities.drinkWorldGlassWater(1011, 1827)).interact = createCoolDownGive(entities.drinkGlassWaterFreeHeld.type);
+	addScreen(entities.drinkWorldGlassWater(1420, 1895)).interact = createCoolDownGive(entities.drinkGlassWaterFreeHeld.type);
+	addScreen(entities.drinkWorldGlassWater(1046, 503)).interact = createCoolDownGive(entities.drinkGlassWaterFreeHeld.type);
+	addScreen(entities.drinkWorldGlassWater(1059, 499)).interact = createCoolDownGive(entities.drinkGlassWaterFreeHeld.type);
 	add(entities.cookiePony(45.9375, 92.75));
 	add(entities.cookies1Tall(33.96875, 20.833333333333332));
 	add(entities.teapot1(52.71875, 75.25)).interact = createCoolDownGive(entities.teapot1heldFree.type);
 	add(entities.teapot1(35.78125, 78.66666666666667)).interact = createCoolDownGive(entities.teapot1heldFree.type);
-	add(entities.mug1(53.5, 75.58333333333333)).interact = createCoolDownGive(entities.mug1.type);
-	add(setFacingRight(entities.mug1(34.75, 79.08333333333333))).interact = createCoolDownGive(entities.mug1.type);
-	add(entities.mug1(34.65625, 78.70833333333333)).interact = createCoolDownGive(entities.mug1.type);
-	add(entities.mug1(35.40625, 78.66666666666667)).interact = createCoolDownGive(entities.mug1.type);
-	add(setFacingRight(entities.mug1(33.96875, 78.625))).interact = createCoolDownGive(entities.mug1.type);
-	add(entities.mug1(34.34375, 78.58333333333333)).interact = createCoolDownGive(entities.mug1.type);
-	add(entities.mug1Tall2(26.53125, 40.70833333333333)).interact = createCoolDownGive(entities.mug1.type);
-	add(entities.mug1(22, 74.083)).interact = createCoolDownGive(entities.mug1.type);
-	add(entities.mug1(33.90625, 79.08333333333333)).interact = createCoolDownGive(entities.mug1.type);
-	add(entities.mug1(34.34375, 79)).interact = createCoolDownGive(entities.mug1.type);
-	add(entities.mug1(35.15625, 79)).interact = createCoolDownGive(entities.mug1.type);
-	add(setFacingRight(entities.mug1(34.96875, 78.625))).interact = createCoolDownGive(entities.mug1.type);
-	add(entities.mug1(35.53125, 79.08333333333333)).interact = createCoolDownGive(entities.mug1.type);
-	add(entities.mug1Tall1(41.96875, 93.91666666666666)).interact = createCoolDownGive(entities.mug1.type);
+
+	addScreen(setOverrideZ(entities.drinkWorldMug(1344, 2220), 2)).interact = createCoolDownGive(entities.drinkMugFreeHeld.type);
+	addScreen(entities.drinkWorldMug(1710, 1816)).interact = createCoolDownGive(entities.drinkMugFreeHeld.type);
+	addScreen(setOverrideZ(entities.drinkWorldMug(852, 971), 7)).interact = createCoolDownGive(entities.drinkMugFreeHeld.type);
+	addScreen(entities.drinkWorldMug(702, 1778)).interact = createCoolDownGive(entities.drinkMugFreeHeld.type);
+	addScreen(setOverrideZ(entities.drinkWorldMug(831, 2235), 11)).interact = createCoolDownGive(entities.drinkMugFreeHeld.type);
+	addScreen(setFacingRight(setOverrideZ(entities.drinkWorldMug(828, 2235), 19))).interact = createCoolDownGive(entities.drinkMugFreeHeld.type);
+	addScreen(entities.drinkWorldMug(2671, 2144)).interact = createCoolDownGive(entities.drinkMugFreeHeld.type);
+	addScreen(setOverrideZ(entities.drinkWorldMug(2039, 2245), 14)).interact = createCoolDownGive(entities.drinkMugFreeHeld.type);
+
+	addScreen(entities.drinkWorldMug(1120, 1895)).interact = createCoolDownGive(entities.drinkMugFreeHeld.type);
+	addScreen(entities.drinkWorldMug(1105, 1896)).interact = createCoolDownGive(entities.drinkMugFreeHeld.type);
+	addScreen(setFacingRight(entities.drinkWorldMug(1101, 1887))).interact = createCoolDownGive(entities.drinkMugFreeHeld.type);
+	addScreen(entities.drinkWorldMug(1091, 1897)).interact = createCoolDownGive(entities.drinkMugFreeHeld.type);
+	addScreen(setOverrideZ(entities.drinkWorldMug(1113, 1887), 3)).interact = createCoolDownGive(entities.drinkMugFreeHeld.type);
+	addScreen(setFacingRight(entities.drinkWorldMug(1081, 1890))).interact = createCoolDownGive(entities.drinkMugFreeHeld.type);
+	addScreen(setOverrideZ(entities.drinkWorldMug(1086, 1886), 4)).interact = createCoolDownGive(entities.drinkMugFreeHeld.type);
+	addScreen(setFacingRight(entities.drinkWorldMug(1131, 1887))).interact = createCoolDownGive(entities.drinkMugFreeHeld.type);
 
 	add(entities.pan1(32.21875, 79.5));
 	add(entities.pan2(29.15625, 75.5));
@@ -647,7 +651,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.benchMetal2(60.375, 40.167));
 	add(entities.benchMetal(58.844, 41));
 	add(entities.stableSchoolSit(62.031, 41.333));
-	add(entities.whiskey1(60.125, 42));
+	addScreen(entities.drinkWorldWhiskey(1923, 1009));
 	add(entities.stableWallLongNoCover(24, 30));
 
 	add(entities.stableInWallNoCover(27, 30));
@@ -912,7 +916,6 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.neonStableV(66.125, 33));
 	add(entities.table1metal(65.375, 33.5));
 	add(entities.table1metal(66.59375, 33.5));
-	add(entities.sparkleCola1Tall(66.25, 33.04166666666667));
 	add(entities.flowerpot1tall2(66.59375, 34.16666666666667));
 	add(entities.stableWall(73, 36));
 	add(entities.cctv1(73.125, 36));
@@ -1358,8 +1361,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallTopSideShortEndBottom(23.75, 65));
 	add(entities.stableWallTopSideShortEndTop(23.75, 70));
 
-	add(entities.plateBlueStackCropped2(28.75, 66.75));
-	add(entities.plateBlueStackCropped(28.65625, 66.75));
+
 	add(entities.neonStableV(24, 65));
 	add(entities.neonStableV(24, 71));
 	add(entities.drinksStellar2(28.96875, 66.75));
@@ -1395,7 +1397,6 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.mrebox(32.46875, 64.70833333333333));
 	add(entities.mrebox(33.09375, 65.41666666666667));
 	add(entities.neonStableV(37, 69));
-	add(entities.plateBlueStackCropped(30.21875, 66.75));
 	add(entities.neonStableH(32, 64));
 
 	add(entities.drinksStellar(30.4375, 66.75));
@@ -1419,7 +1420,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.table2metal(44.96875, 71.04166666666667));
 
 	add(entities.benchMetal(43.4375, 71));
-	add(entities.bottle1(45.4375, 71.5));
+	addScreen(entities.drinkWorldBeerGreen(1454, 1717));
 	add(entities.soup1(44.59375, 71.08333333333333));
 	add(entities.stableWallLongNoCover(46, 64));
 	add(entities.stableWallLongNoCover(49, 64));
@@ -1638,8 +1639,6 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.salad1(44.59375, 78.125));
 	add(entities.bowl1(45.3125, 72.29166666666667));
 	add(entities.plateBlue(45.40625, 75.16666666666667));
-	add(entities.sparklecola1(45.5, 78.125));
-	add(entities.drinkpink1(44.75, 74.58333333333333));
 
 	add(entities.table2metal(52.96875, 78));
 	add(entities.benchMetal(46.5625, 74.5));
@@ -1647,7 +1646,6 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.benchMetal(51.4375, 78));
 	add(entities.benchMetal(51.4375, 74.5));
 	add(entities.table2metal(52.96875, 74.5));
-	add(entities.lemonade2(52.53125, 72.25));
 	add(entities.croissant1(53.40625, 74.54166666666667));
 
 	add(entities.stableWallMiddleNoCollider(61, 77));
@@ -1910,7 +1908,6 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWindow2(43, 91));
 	add(entities.stableWindowRight(44, 91));
 	add(entities.stableWallLong(45, 91));
-	add(entities.sparkleCola1Tall2(41.375, 95.20833333333334));
 	add(setFacingRight(entities.stableStairsL(39.5, 91)));
 	add(entities.stableWallTopCorner1(41, 91));
 
@@ -1919,9 +1916,16 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.plateBlueTall(41.46875, 92.625));
 	add(entities.table1metal(41.71875, 92.45833333333334));
 	add(entities.table1metal(41.71875, 93.45833333333334));
-	add(entities.lemonade2Tall2(41.375, 95.20833333333334));
-	add(entities.evergrain1Tall2(41.34375, 95.16666666666666));
-	add(entities.drapis1Tall2(41.34375, 95.20833333333334));
+
+	addScreen(setOverrideZ(entities.drinkWorldSparkleCola(2121, 783), 29));
+	addScreen(entities.drinkWorldSparkleCola(1454, 1878));
+	addScreen(entities.drinkWorldSugarBombs(1431, 1791));
+	addScreen(entities.drinkWorldLemonadeBottle(1680, 1736));
+	addScreen(setOverrideZ(entities.drinkWorldLemonadeBottle(1323, 2283), 94));
+	addScreen(setOverrideZ(entities.drinkWorldSparkleCola(1324, 2285), 68));
+	addScreen(setOverrideZ(entities.drinkWorldDrapis(1324, 2282), 109));
+	addScreen(setOverrideZ(entities.drinkWorldEvergrain(1324, 2284), 83));
+
 	add(entities.stableSchoolSit(42.96875, 93));
 
 	add(entities.stableWallTopMiddleTop(52, 91));
@@ -2416,7 +2420,6 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallHalfMedRight1(34, 98));
 	// !medbay stuff
 	add(entities.stableSofa(29.813, 97.417));
-	add(entities.teapot1tall(26.40625, 93.08333333333334)).interact = createCoolDownGive(entities.teapot1heldFree.type);
 	add(entities.clipboardLying3(12.53125, 86.625));
 	add(entities.potionred(12.90625, 86.54166666666667));
 	add(entities.table1metal(12.71875, 86.41666666666667));
@@ -2484,8 +2487,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(setFacingRight(entities.hospitalbed(17.281, 96.125)));
 	add(entities.clipboardHanging(18, 96.20833333333334));
 	add(entities.clipboardHanging(14.28125, 96.20833333333334));
-	add(entities.mug1Tall2(25.9375, 93.09)).interact = createCoolDownGive(entities.mug1.type);
-	add(entities.mug1Tall2(26.09375, 93.34)).interact = createCoolDownGive(entities.mug1.type);
+	addScreen(setOverrideZ(entities.teapot1(839, 2235), 25)).interact = createCoolDownGive(entities.teapot1heldFree.type);
 	add(entities.stableLibraryBookPile2(22.125, 85.292)).interact = createCoolDownGive(entities.bookHeldBlue.type);
 	add(entities.bedLeft(13.46875, 83.33333333333333));
 	add(entities.medTumba(12.625, 82.91666666666667));
@@ -2627,10 +2629,8 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.pistol10mm(85.375, 92.375));
 	add(entities.wallsweapons2(82.0625, 89)).interact = createCoolDownGive(entities.baton.type);
 	add(entities.teapot1(83.0625, 89.08333333333334)).interact = createCoolDownGive(entities.teapot1heldFree.type);
-	add(entities.mug1(83.5, 89.25)).interact = createCoolDownGive(entities.mug1.type);
 	add(entities.baton(83.15625, 89.58333333333334)).interact = createCoolDownGive(entities.baton.type);
 	createKuler(80.53125, 95.5, add);
-	add(entities.mug1Tall2(63.65625, 93.58333333333334)).interact = createCoolDownGive(entities.mug1.type);
 	add(entities.metalshelf1(63, 97.66666666666666));
 	add(entities.stableStandSecurity3(66.5625, 97.25));
 	add(entities.collider105x1(65.03125, 97.25));

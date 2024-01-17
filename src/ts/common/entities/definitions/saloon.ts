@@ -3,7 +3,6 @@ import { WHITE } from '../../colors';
 import { AnimatedRenderable, EntityFlags, PaletteRenderable } from '../../interfaces/interfaces';
 import { mixDraw, mixLightSprite, mixFlags, mixOrder, mixDrawShadow, mixColliderRect,
 	mixInteract, mixColliderRounded, mixPickable, mixAnimation, mixLight, mixChildrenDraw } from '../mixins';
-import { saloonTableTaller } from '../quickMix';
 import { registerMix, n, doodad } from '../register';
 
 
@@ -51,32 +50,36 @@ export const buildingSaloon2ShadowDoor = registerMix(n('buildingSaloon2ShadowDoo
 	mixDrawShadow(sprites.building_saloon_entrance_shadow, 0, 53),
 	mixFlags(EntityFlags.Decal | EntityFlags.StaticY), mixOrder(2));
 
-export const salooncabinet1 = doodad(n('salooncabinet1'), sprites.cabinet_saloon1, 26, 72, 0, mixColliderRect(-33, -8, 67, 15), mixOrder(1));
-export const salooncabinet2 = doodad(n('salooncabinet2'), sprites.cabinet_saloon1, 26, 72, 1, mixColliderRect(-33, -8, 67, 15), mixOrder(1));
-//export const salooncabinet1A = doodad(n('salooncabinet1A'), sprites.cabinet_saloon1, 26, 72, 1, mixColliderRect(-31, -8, 63, 12), mixOrder(1));
-//export const salooncabinet1B = doodad(n('salooncabinet1B'), sprites.cabinet_saloon1, 26, 72, 2, mixColliderRect(-31, -8, 63, 12), mixOrder(1));
-export const salooncabinetdrinks1 = doodad(n('salooncabinetdrinks1'), sprites.drinksTall_cabinet1, 20, 53, 0,
+export const saloonCabinet1 = doodad(n('saloonCabinet1'), sprites.cabinet_saloon1, 26, 72, 0, mixColliderRect(-33, -8, 67, 15), mixOrder(1));
+export const saloonCabinet2 = doodad(n('saloonCabinet2'), sprites.cabinet_saloon1, 26, 72, 1, mixColliderRect(-33, -8, 67, 15), mixOrder(1));
+//export const saloonCabinet1A = doodad(n('saloonCabinet1A'), sprites.cabinet_saloon1, 26, 72, 1, mixColliderRect(-31, -8, 63, 12), mixOrder(1));
+//export const saloonCabinet1B = doodad(n('saloonCabinet1B'), sprites.cabinet_saloon1, 26, 72, 2, mixColliderRect(-31, -8, 63, 12), mixOrder(1));
+export const saloonCabinetDrinks1 = doodad(n('saloonCabinetDrinks1'), sprites.drinksNew1$bunch_cabinet1, 20, 53, 0,
 	mixFlags(EntityFlags.Interactive),
 	mixInteract(-24, -63, 49, 66, 3),
 
 	mixOrder(2));
 
-export const salooncabinetdrinks2 = doodad(n('salooncabinetdrinks2'), sprites.drinksTall_cabinet2, -5, 53, 0,
+export const saloonCabinetDrinks2 = doodad(n('saloonCabinetDrinks2'), sprites.drinksNew1$bunch_cabinet2, -5, 53, 0,
 	mixFlags(EntityFlags.Interactive),
 	mixInteract(-24, -62, 49, 66, 3),
 	mixOrder(2));
+export const saloonCabinetDrinks1Shadow = doodad(n('saloonCabinetDrinks1Shadow'),
+	sprites.drinksNew1$bunch_cabinet1shadow, 20, 53, 0, mixOrder(3));
+export const saloonCabinetDrinks2Shadow = doodad(n('saloonCabinetDrinks2Shadow'),
+	sprites.drinksNew1$bunch_cabinet2shadow, -5, 53, 0, mixOrder(3));
 
 export const saloonStandCombined = doodad(n('saloonStandCombined'), sprites.stands_saloon1, 90, 60, 0, mixOrder(1),
 	mixChildrenDraw([
-		{ mixins: [ mixDraw(sprites.stands_saloon2, 0, 31)], offset: { x: 199, y: -62}}, 
+		{ mixins: [ mixDraw(sprites.stands_saloon2, 0, 31)], offset: { x: 199, y: -62}},
 	]),
 );
 
 
 export const saloongun = doodad(n('saloongun'), sprites.saloon_gun, 26, 60, 0);
 export const saloonhorns = doodad(n('saloonhorns'), sprites.saloon_horns, 26, 60, 0);
-export const cabinetglass2 = doodad(n('cabinetglass2'), sprites.glass_cabinetglass2, 20, 53, 0, mixOrder(3));
-export const cabinetglass2ruined1 = doodad(n('cabinetglass2ruined1'), sprites.glass_saloonruined1, 20, 53, 0, mixOrder(3));
+export const cabinetGlass2 = doodad(n('cabinetGlass2'), sprites.glass_cabinetGlass2, 20, 53, 0, mixOrder(4));
+export const cabinetGlass2ruined1 = doodad(n('cabinetGlass2ruined1'), sprites.glass_saloonRuined1, 20, 53, 0, mixOrder(4));
 export const drinksshelf = doodad(n('drinksshelf'), sprites.saloon_drinksshelf, 27, 62, 0);
 export const drinksshelflower = doodad(n('drinksshelflower'), sprites.saloon_drinksshelf, 27, 40, 0,
 	mixFlags(EntityFlags.Interactive),
@@ -198,14 +201,6 @@ export const saloonBarrel = doodad(n('saloonBarrel'), sprites.saloon_barrel, 0, 
 export const salooninteractible = registerMix(n('salooninteractible'),
 	mixFlags(EntityFlags.Interactive),
 	mixInteract(-9, -15, 18, 16, 3));
-
-export const salooninteractibleTall = registerMix(n('salooninteractibleTall'),
-	mixFlags(EntityFlags.Interactive),
-	mixInteract(-9, -50, 18, 16, 3));
-
-export const salooninteractibleTallB = registerMix(n('salooninteractibleTallB'),
-	mixFlags(EntityFlags.Interactive),
-	mixInteract(-9, -50 + saloonTableTaller, 18, 16, 3));
 
 //jukebox
 

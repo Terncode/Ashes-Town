@@ -1213,8 +1213,8 @@ export function createDrinkingFountain(x: number, y: number, type: 'right' | 'le
 		setEntityAnimation(water, entities.StableFurnitureDrinkFountainAnimation.water);
 		decreasesDrunk(client, 1);
 		const options = client.pony.options;
-		if (options && (options.hold === entities.emptyglassHeld.type)) {
-			holdItem(client.pony, entities.water2held.type);
+		if (options && (options.hold === entities.drinkGlassEmptyFreeHeld.type)) {
+			holdItem(client.pony, entities.drinkGlassWaterFreeHeld.type);
 		}
 		canInteract = false;
 		setTimeout(() => {
@@ -1231,8 +1231,8 @@ export function createKuler(x: number, y: number, add: (entity: ServerEntity) =>
 	const kuler = add(entities.kuler(x, y));
 	kuler.interact = (_, client ) => {
 		const options = client.pony.options;
-		if (options && (!options.hold || options.hold === entities.emptyglassHeld.type)) {
-			holdItem(client.pony, entities.water2held.type);
+		if (options && (!options.hold || options.hold === entities.drinkGlassEmptyFreeHeld.type)) {
+			holdItem(client.pony, entities.drinkGlassWaterFreeHeld.type);
 		}
 	};
 	setEntityName(kuler, 'Water dispenser');

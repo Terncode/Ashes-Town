@@ -1353,7 +1353,7 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.trashbottlebroken2(25.688, 39.042));
 	add(entities.trashBychki3(25.5, 38.125));
 	add(entities.trashBychki1(32.688, 24.625));
-	add(entities.bottle1(36.906, 25.208));
+	add(entities.drinkWorldBeerGreen(36.875, 25.208));
 	add(entities.trashBychki3(46.25, 8.792));
 	add(entities.trashCan2(48.406, 9.167));
 	add(entities.trashCan3(48.656, 9.417));

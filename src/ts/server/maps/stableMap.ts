@@ -13,7 +13,7 @@ import * as ctrl from '../controllers';
 import { vendingMachineTradeItems } from '../tradeItems';
 import { createWarp, createWarpFromPoint, createWarpToPoint, linkWarp, Warp, WarpFrom, WarpTo } from '../../common/warp';
 import { lStableElevator, lStableFloorName } from '../localization/langMaps';
-import { setFacingRight } from '../../common/entities/entityUtils';
+import { setFacingRight, setOverrideZ } from '../../common/entities/entityUtils';
 import { Season, Holiday, MapType } from '../../common/interfaces/commonInterfaces';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable1.json'), 'utf8'));
@@ -164,7 +164,7 @@ export function createStableMap(world: World): ServerMap {
 	//add(entities.triggerHouseDoor(41.5, 24.75)).trigger = (_, client) => goToMap(world, client, 'stable2', 'stableFloor2Right');
 	add(entities.stableElevatorShadow(40.969, 25.875));
 
-	add(entities.mug1Tall2(33.875, 21.21)).interact = createCoolDownGive(entities.mug1.type);
+	add(setOverrideZ(entities.drinkWorldMug(33.875, 21.083), 8)).interact = createCoolDownGive(entities.drinkMugFreeHeld.type);
 	add(entities.teapot1tall(34.53125, 43.125)).interact = createCoolDownGive(entities.teapot1heldFree.type);
 
 	const hvoid = createHoverVoid(world, map);
@@ -304,7 +304,7 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.stableWallTopCorner4(11.75, 27));
 	add(entities.stableWallNoCover(17, 26));
 	add(entities.extinguisher1wallmount(18.5, 26)).interact = createCoolDownGive(entities.extinguisher1held.type);
-	add(entities.lemonade1Tall1(36.625, 26.459)).interact = createCoolDownGive(entities.lemonade1held.type);
+	add(setOverrideZ(entities.drinkWorldGlassLemonade(36.656, 25), 2)).interact = createCoolDownGive(entities.drinkGlassLemonadeFreeHeld.type);
 	add(entities.benchMetal(11.5, 28));
 	add(entities.stableInWallConcreteNoCover(13, 26));
 	// Added: 80 / 337
@@ -414,9 +414,9 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.stableSchoolSit(36.21875, 24.167));
 	// Added: 180 / 337
 	add(entities.plateBlueTall(35.9375, 25));
-	add(entities.sparkleCola1Tall3(36.78125, 21.95));
-	add(entities.sparkleCola1Tall(36.34375, 21.917));
-	add(entities.bottle1Tall3(36.5625, 21.625));
+	add(setOverrideZ(entities.drinkWorldSparkleCola(36.75, 21.125), 7));
+	add(setOverrideZ(entities.drinkWorldSparkleCola(36.25, 21.125), 14));
+	add(setOverrideZ(entities.drinkWorldBeerGreen(36.594, 21.083), 16));
 	add(entities.cookies1Tall2(35.5625, 21.584));
 	add(entities.stableWallTopCorner2(46, 27));
 	add(entities.stableWallTopCorner2(45, 26));

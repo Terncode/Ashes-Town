@@ -5,7 +5,7 @@ import { World, goToMap } from '../world';
 import { addSpawnPointIndicators, createAddToMap, mainMinimapMap, removeSeasonalObjects } from './utils/mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { WallController, UpdateController } from '../controllers';
-import { TileType, WallType, ServerFlags, Entity, } from '../../common/interfaces/interfaces';
+import { TileType, WallType, ServerFlags } from '../../common/interfaces/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import { give, createHoverVoid, createCoolDownGive } from '../controllerUtils';
@@ -106,85 +106,11 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 
 function addInteract(
 	add: (entity: ServerEntity) => ServerEntity,
-	remove: (entity: ServerEntity) => boolean,
-	x: number, y: number,
-	flipped?: boolean) {
-	x = toWorldX(x);
-	y = toWorldY(y);
-
-	const r = flipped ? setFacingRight : (e: Entity): Entity  => e;
-
-	const intractableRect = add(entities.salooninteractible(x, y));
-	const entityTypeMap = new Map<number, ServerEntity>();
-	const bowlMap = new Map<number, ServerEntity>();
-
-	const mapBowl = (entity: ServerEntity, bowlType: number, donNotGiveEmptyBowl = false) => {
-		entityTypeMap.set(entity.type, entity);
-		if (donNotGiveEmptyBowl) return;
-		bowlMap.set(bowlType, entity);
-	};
-
-	mapBowl(entities.bottle1(x, y),        entities.bowlbottle1.type);
-	mapBowl(entities.bottle2(x, y),        entities.bowlbottle2.type);
-	mapBowl(entities.whiskey1(x, y),       entities.bowlwhiskey1.type);
-	mapBowl(entities.vodka1(x, y),         entities.bowlvodka1.type);
-	mapBowl(entities.sparklecola1(x, y),   entities.bowlsparklecola1.type);
-	mapBowl(entities.lemonade2(x, y),      entities.bowllemonade2.type);
-	mapBowl(entities.drinkpink1(x, y),     entities.bowlpink1.type);
-	mapBowl(entities.drapis1(x, y),        entities.bowldrapis1.type);
-	mapBowl(r(entities.mug1Saloon(x, y)),     entities.bowlmug1.type);
-	mapBowl(entities.lemonade1held(x, y),  entities.bowllemonade1.type);
-	mapBowl(entities.evergrain1(x, y),     entities.bowlevergrain1.type);
-
-	mapBowl(entities.water1(x, y),         entities.bowlwater1.type);
-
-	mapBowl(r(entities.beermug1(x, y)),       entities.beermug1.type, true);
-	mapBowl(r(entities.beermug2(x, y)),       entities.beermug2.type, true);
-	mapBowl(r(entities.beermug3(x, y)),       entities.beermug3.type, true);
-
-	intractableRect.interact = (_, client) => {
-		const hold = client.pony.options && client.pony.options.hold || 0;
-		const invItem = holdableMap.get(hold);
-
-		if (invItem)
-			return;
-
-		if (!hold) return;
-		const drinkToPlace = bowlMap.get(hold);
-		if (drinkToPlace) {
-			add(drinkToPlace);
-			remove(intractableRect);
-			holdItem(client.pony, entities.bowlempty.type);
-			return;
-		}
-		const drink = entityTypeMap.get(hold);
-		if (drink) {
-			add(drink);
-			remove(intractableRect);
-			unholdItem(client.pony);
-		}
-	};
-
-	entityTypeMap.forEach(drink => {
-		drink.interact = (_, client) => {
-			const invItem = holdableMap.get(client.pony.options && client.pony.options.hold || 0);
-			if (invItem)
-				return saySystem(client, client.localization.get(lYouHaveToDropItemBefPick));
-
-			remove(drink);
-			holdItem(client.pony, drink.type);
-			add(intractableRect);
-		};
-	});
-}
-
-function addInteractTall(
-	add: (entity: ServerEntity) => ServerEntity,
 	remove: (entity: ServerEntity) => boolean, x: number, y: number) {
 	x = toWorldX(x);
 	y = toWorldY(y);
 
-	const intractableTallRect = add(entities.salooninteractibleTallB(x, y));
+	const intractableTallRect = add(entities.salooninteractible(x, y));
 
 	const entityTypeMap = new Map<number, [ServerEntity, number]>();
 	const bowlMap = new Map<number, ServerEntity>();
@@ -194,24 +120,26 @@ function addInteractTall(
 		if (donNotGiveEmptyBowl) return;
 		bowlMap.set(bowlType, entity);
 	};
+	//object placed on table							object that is given upon interaction				object required for placement
+	mapBowl(entities.drinkWorldBeerGreen(x, y),			entities.drinkBeerGreenFreeHeld(x, y).type,			entities.drinkPlateBeerGreen.type);
+	mapBowl(entities.drinkWorldBeerBrown(x, y),			entities.drinkBeerBrownFreeHeld(x, y).type,			entities.drinkPlateBeerBrown.type);
+	mapBowl(entities.drinkWorldWhiskey(x, y),			entities.drinkWhiskeyFreeHeld(x, y).type,			entities.drinkPlateWhiskey.type);
+	mapBowl(entities.drinkWorldVodka(x, y),				entities.drinkVodkaFreeHeld(x, y).type,				entities.drinkPlateVodka.type);
+	mapBowl(entities.drinkWorldEvergrain(x, y),			entities.drinkEvergrainFreeHeld(x, y).type,			entities.drinkPlateEvergrain.type);
+	mapBowl(entities.drinkWorldDrapis(x, y),			entities.drinkDrapisFreeHeld(x, y).type,			entities.drinkPlateDrapis.type);
+	mapBowl(entities.drinkWorldSparkleCola(x, y),		entities.drinkSparkleColaFreeHeld(x, y).type,		entities.drinkPlateSparkleCola.type);
+	mapBowl(entities.drinkWorldLemonadeBottle(x, y),	entities.drinkLemonadeBottleFreeHeld(x, y).type,	entities.drinkPlateLemonadeBottle.type);
+	mapBowl(entities.drinkWorldSugarBombs(x, y),		entities.drinkSugarBombsFreeHeld(x, y).type,		entities.drinkPlateSugarBombs.type);
+	mapBowl(entities.drinkWorldWaterBottle(x, y),		entities.drinkWaterBottleFreeHeld(x, y).type,		entities.drinkPlateWaterBottle.type);
+	mapBowl(entities.drinkWorldMug(x, y),				entities.drinkMugFreeHeld(x, y).type,				entities.drinkPlateMug.type);
+	mapBowl(entities.drinkWorldGlassLemonade(x, y),		entities.drinkGlassLemonadeFreeHeld(x, y).type,		entities.drinkPlateGlassLemonade.type);
+	//mapBowl(entities.drinkWorldGlassWater(x, y),		entities.drinkGlassWaterFreeHeld(x, y).type,		entities.drinkPlateGlassWater.type);
+	//mapBowl(entities.drinkWorldGlassEmpty(x, y),		entities.drinkGlassEmptyFreeHeld(x, y).type,		entities.drinkPlateGlassEmpty.type);
 
-	mapBowl(entities.bottle1TallB(x, y),        entities.bottle1(x, y).type,        entities.bowlbottle1.type);
-	mapBowl(entities.bottle2TallB(x, y),        entities.bottle2(x, y).type,        entities.bowlbottle2.type);
-	mapBowl(entities.whiskey1TallB(x, y),       entities.whiskey1(x, y).type,       entities.bowlwhiskey1.type);
-	mapBowl(entities.vodkaTallB(x, y),          entities.vodka1(x, y).type,         entities.bowlvodka1.type);
-	mapBowl(entities.sparkleCola1TallB(x, y),   entities.sparklecola1(x, y).type,   entities.bowlsparklecola1.type);
-	mapBowl(entities.lemonade2TallB(x, y),      entities.lemonade2(x, y).type,      entities.bowllemonade2.type);
-	mapBowl(entities.drinkpink1TallB(x, y),     entities.drinkpink1(x, y).type,     entities.bowlpink1.type);
-	mapBowl(entities.drapis1TallB(x, y),        entities.drapis1(x, y).type,        entities.bowldrapis1.type);
-	mapBowl(entities.mug1TallB(x, y),           entities.mug1Saloon(x, y).type,     entities.bowlmug1.type);
-	mapBowl(entities.lemonade1TallB(x, y), 		entities.lemonade1held(x, y).type,  entities.bowllemonade1.type);
-	mapBowl(entities.evergrain1TallB(x, y),     entities.evergrain1(x, y).type,     entities.bowlevergrain1.type);
 
-	mapBowl(entities.water1TallB(x, y),         entities.water1(x, y).type,      	entities.bowlwater1.type);
-
-	mapBowl(entities.beermug1TallB(x, y),       entities.beermug1(x, y).type,       entities.beermug1.type, true);
-	mapBowl(entities.beermug2TallB(x, y),       entities.beermug2(x, y).type,       entities.beermug2.type, true);
-	mapBowl(entities.beermug3TallB(x, y),       entities.beermug3(x, y).type,       entities.beermug3.type, true);
+	mapBowl(entities.beermug1(x, y),					entities.beermug1(x, y).type,						entities.beermug1.type, true);
+	mapBowl(entities.beermug2(x, y),					entities.beermug2(x, y).type,						entities.beermug2.type, true);
+	mapBowl(entities.beermug3(x, y),					entities.beermug3(x, y).type,						entities.beermug3.type, true);
 
 	intractableTallRect.interact = (_, client) => {
 		const hold = client.pony.options && client.pony.options.hold || 0;
@@ -224,71 +152,7 @@ function addInteractTall(
 		if (drinkToPlace) {
 			add(drinkToPlace);
 			remove(intractableTallRect);
-			holdItem(client.pony, entities.bowlempty.type);
-			return;
-		}
-		const drink = entityTypeMap.get(hold);
-		if (drink) {
-			add(drink[0]);
-			remove(intractableTallRect);
-			unholdItem(client.pony);
-		}
-	};
-
-	entityTypeMap.forEach(drink => {
-		drink[0].interact = (_, client) => {
-			const invItem = holdableMap.get(client.pony.options && client.pony.options.hold || 0);
-			if (invItem)
-				return saySystem(client, client.localization.get(lYouHaveToDropItemBefPick));
-
-			remove(drink[0]);
-			holdItem(client.pony, drink[1]);
-			add(intractableTallRect);
-		};
-	});
-}
-function addInteractTallest(add: (entity: ServerEntity) => ServerEntity, remove: (entity: ServerEntity) => boolean, x: number, y: number) {
-	const intractableTallRect = add(entities.salooninteractibleTall(x, y));
-
-	const entityTypeMap = new Map<number, [ServerEntity, number]>();
-	const bowlMap = new Map<number, ServerEntity>();
-
-	const mapBowl = (entity: ServerEntity, holdEntity: number, bowlType: number, donNotGiveEmptyBowl = false) => {
-		entityTypeMap.set(holdEntity, [entity, holdEntity]);
-		if (donNotGiveEmptyBowl) return;
-		bowlMap.set(bowlType, entity);
-	};
-
-	mapBowl(entities.bottle1Tall(x, y),     	entities.bottle1(x, y).type,        entities.bowlbottle1.type);
-	mapBowl(entities.bottle2Tall(x, y),     	entities.bottle2(x, y).type,        entities.bowlbottle2.type);
-	mapBowl(entities.whiskey1Tall(x, y),    	entities.whiskey1(x, y).type,       entities.bowlwhiskey1.type);
-	mapBowl(entities.vodkaTall(x, y),       	entities.vodka1(x, y).type,         entities.bowlvodka1.type);
-	mapBowl(entities.sparkleCola1Tall(x, y),	entities.sparklecola1(x, y).type,   entities.bowlsparklecola1.type);
-	mapBowl(entities.lemonade2Tall(x, y),   	entities.lemonade2(x, y).type,      entities.bowllemonade2.type);
-	mapBowl(entities.drinkpink1Tall(x, y),  	entities.drinkpink1(x, y).type,     entities.bowlpink1.type);
-	mapBowl(entities.drapis1Tall(x, y),     	entities.drapis1(x, y).type,        entities.bowldrapis1.type);
-	mapBowl(entities.mug1Tall1(x, y),       	entities.mug1Saloon(x, y).type,     entities.bowlmug1.type);
-	mapBowl(entities.lemonade1Tall1(x, y),  	entities.lemonade1held(x, y).type,  entities.bowllemonade1.type);
-	mapBowl(entities.evergrain1Tall(x, y),  	entities.evergrain1(x, y).type,     entities.bowlevergrain1.type);
-
-	mapBowl(entities.water1Tall(x, y),   		entities.water1(x, y).type,      	entities.bowlwater1.type);
-
-	mapBowl(entities.beermug1Tall1(x, y),   	entities.beermug1(x, y).type,       entities.beermug1.type, true);
-	mapBowl(entities.beermug2Tall1(x, y),   	entities.beermug2(x, y).type,       entities.beermug2.type, true);
-	mapBowl(entities.beermug3Tall1(x, y),   	entities.beermug3(x, y).type,       entities.beermug3.type, true);
-
-	intractableTallRect.interact = (_, client) => {
-		const hold = client.pony.options && client.pony.options.hold || 0;
-		const invItem = holdableMap.get(hold);
-		if (invItem)
-			return saySystem(client, client.localization.get(lYouHaveToDropItemBefPick));
-
-		if (!hold) return;
-		const drinkToPlace = bowlMap.get(hold);
-		if (drinkToPlace) {
-			add(drinkToPlace);
-			remove(intractableTallRect);
-			holdItem(client.pony, entities.bowlempty.type);
+			holdItem(client.pony, entities.drinkPlateEmpty.type);
 			return;
 		}
 		const drink = entityTypeMap.get(hold);
@@ -323,10 +187,10 @@ function saloonRounded(add: (entity: ServerEntity) => ServerEntity, remove: (ent
 	addScreen(entities.saloonstool1(x + 46, y + 8)); //right
 	addScreen(entities.saloonstool1(x, y - 22)); //top
 	addScreen(entities.saloonstool1(x, y + 40)); //bottom
-	addInteract(add, remove, x - 14, y + 1, false); //left
-	addInteract(add, remove, x + 14, y + 1); //right
-	addInteractTall(add, remove, x, y + 2); //top
-	addInteract( add, remove, x, y + 14); //bottom
+	//addInteract(add, remove, x - 14, y + 1, false); //left //! normal
+	//addInteract(add, remove, x + 14, y + 1); //right //! normal
+	addInteract(add, remove, x, y + 2); //top //! tall
+	//addInteract( add, remove, x, y + 14); //bottom //! normal
 }
 
 function updateSaloonMapSeason(world: World, map: ServerMap, season: Season, holiday: Holiday) {
@@ -426,31 +290,31 @@ export function createSaloonMap(world: World): ServerMap {
 
 	addBarrel(20.8125, 4.167);
 	add(entities.beermug1BarrelInteractible (21.375, 4.5)).interact = give(entities.beermug1.type);
-	add(setFacingRight(entities.beermug1TallBarrel2 (21.4375, 6.75)));
-	add(entities.beermug1TallBarrel1 (21, 6.75));
+	addScreen(setOverrideZ(entities.beermug1(689, 163), 64));
+	addScreen(setFacingRight(setOverrideZ(entities.beermug1(680, 164), 58)));
 
 
-	addInteractTallest(add, remove, 12.65625, 6.7917);
-	addInteractTallest(add, remove, 13.65625, 6.84);
-	addInteractTallest(add, remove, 14.65625, 6.84);
-	addInteractTallest(add, remove, 15.65625, 6.875);
-	addInteractTallest(add, remove, 16.65625, 6.84);
-	addInteractTallest(add, remove, 17.65625, 6.7917);
-	addInteractTallest(add, remove, 18.65625, 6.875);
-	addInteractTallest(add, remove, 19.65625, 6.7917);
-	addInteractTallest(add, remove, 20.65625, 6.875);
+	//!addInteract(add, remove, 12.65625, 6.7917); //! tallest
+	//!addInteract(add, remove, 13.65625, 6.84); //! tallest
+	//!addInteract(add, remove, 14.65625, 6.84); //! tallest
+	//!addInteract(add, remove, 15.65625, 6.875); //! tallest
+	//!addInteract(add, remove, 16.65625, 6.84); //! tallest
+	//!addInteract(add, remove, 17.65625, 6.7917); //! tallest
+	//!addInteract(add, remove, 18.65625, 6.875); //! tallest
+	//!addInteract(add, remove, 19.65625, 6.7917); //! tallest
+	//!addInteract(add, remove, 20.65625, 6.875); //! tallest
 
 
 	const saloonSofa = (x: number, y: number) => {
 		addScreen(entities.saloonSofaRight(x, y));
 		addScreen(entities.saloontablesquare(x + 68, y - 53));
 		addScreen(entities.saloonSofaLeft(x + 137, y));
-		addInteract(add, remove, x + 54, y - 50, true);
-		addInteract(add, remove, x + 54, y - 29, true);
-		addInteract(add, remove, x + 54, y - 8, true);
-		addInteract(add, remove, x + 84, y - 50);
-		addInteract(add, remove, x + 84, y - 29);
-		addInteract(add, remove, x + 84, y - 8);
+		//!addInteract(add, remove, x + 54, y - 50, true); //! normal
+		//!addInteract(add, remove, x + 54, y - 29, true); //! normal
+		//!addInteract(add, remove, x + 54, y - 8, true); //! normal
+		//!addInteract(add, remove, x + 84, y - 50); //! normal
+		//!addInteract(add, remove, x + 84, y - 29); //! normal
+		//!addInteract(add, remove, x + 84, y - 8); //! normal
 	};
 	saloonSofa(744, 153);
 	saloonSofa(1004, 153);
@@ -519,18 +383,22 @@ export function createSaloonMap(world: World): ServerMap {
 	//add(entities.jukeboxOn(22.75, 3.75));
 
 	addScreen(entities.saloonStandCombined(465, 162));
-	add(entities.salooncabinet1 (19.6875, 4.67));
-	add(entities.salooncabinetdrinks1(19.6875, 4.67));
+	add(entities.saloonCabinet1 (19.6875, 4.67));
+	add(entities.saloonCabinetDrinks1(19.6875, 4.67));
+	add(entities.saloonCabinetDrinks1Shadow(19.6875, 4.67));
 
-	add(entities.salooncabinetdrinks2 (19.6875, 4.67)).interact = shelfInteract(19.6875, 4.67).interact;
-	add(entities.cabinetglass2(19.6875, 4.67));
-	add(entities.salooncabinet1(26.875, 14.625));
+	add(entities.saloonCabinetDrinks2(19.6875, 4.67)).interact = shelfInteract(19.6875, 4.67).interact;
+	add(entities.saloonCabinetDrinks2Shadow(19.6875, 4.67));
+	add(entities.cabinetGlass2(19.6875, 4.67));
+	add(entities.saloonCabinet1(26.875, 14.625));
 
 
-	add(entities.salooncabinetdrinks1(26.875, 14.625));
-	add(entities.salooncabinetdrinks2(26.875, 14.625)).interact = shelfInteract(26.875, 14.625).interact;
+	add(entities.saloonCabinetDrinks1(26.875, 14.625));
+	add(entities.saloonCabinetDrinks1Shadow(26.875, 14.625));
+	add(entities.saloonCabinetDrinks2(26.875, 14.625)).interact = shelfInteract(26.875, 14.625).interact;
+	add(entities.saloonCabinetDrinks2Shadow(26.875, 14.625));
 
-	add(entities.cabinetglass2(26.875, 14.625));
+	add(entities.cabinetGlass2(26.875, 14.625));
 
 	add(entities.saloonCabinetHigh(11.875, 4.25));
 	add(entities.saloonCabinetHigh(18.09375, 4.25));
@@ -546,37 +414,28 @@ export function createSaloonMap(world: World): ServerMap {
 	add(entities.collider1x3nofly(20.3125, 3));
 	add(entities.collider1x3nofly(21.1875, 3));
 
-	const aa1 = - 0.28125;
 	add(entities.drinksshelf(13.53125, 4.167));
 	add(entities.drinksshelflower(13.53125, 4.167)).interact = shelfInteract(13.53125, 4.167).interact;
 	add(entities.collider3x1nofly(12.5, 3.5));
 	add(entities.collider3x1nofly(15.5, 3.5));
-	add(entities.bottle1Tall(16.84375 + aa1, 4.25));
-	add(entities.bottle1Tall(15.25 + aa1, 4.25));
-	add(entities.bottle1Tall(14 + aa1, 4.25));
-	add(entities.vodkaTall(14.25 + aa1, 4.209));
-	add(entities.vodkaTall(16.25 + aa1, 4.209));
-	add(entities.whiskey1Tall(13.53125 + aa1, 4.292));
-	add(entities.whiskey1Tall(15.5 + aa1, 4.292));
-	add(entities.whiskey1Tall(17.03125, 4.292));
-	add(entities.bottle2Tall(14.59375 + aa1, 4.25));
+	addScreen(setOverrideZ(entities.drinkWorldBeerBrown(459, 103), 44));
+	addScreen(setOverrideZ(entities.drinkWorldBeerBrown(420, 103), 69));
+	addScreen(setOverrideZ(entities.drinkWorldBeerGreen(440, 103), 43));
+	addScreen(setOverrideZ(entities.drinkWorldBeerGreen(531, 103), 44));
+	addScreen(setOverrideZ(entities.drinkWorldBeerGreen(495, 103), 70));
+	addScreen(setOverrideZ(entities.drinkWorldBeerGreen(480, 103), 44));
+	addScreen(setOverrideZ(entities.drinkWorldWhiskey(443, 103), 68));
+	addScreen(setOverrideZ(entities.drinkWorldWhiskey(487, 103), 42));
+	addScreen(setOverrideZ(entities.drinkWorldWhiskey(512, 103), 69));
+	addScreen(setOverrideZ(entities.drinkWorldWhiskey(545, 103), 43));
+	addScreen(setOverrideZ(entities.drinkWorldWhiskey(424, 103), 43));
+	addScreen(setOverrideZ(entities.drinkWorldSparkleCola(465, 103), 69));
+	addScreen(setOverrideZ(entities.drinkWorldSparkleCola(538, 103), 68));
+	addScreen(setOverrideZ(entities.drinkWorldVodka(447, 103), 41));
+	addScreen(setOverrideZ(entities.drinkWorldVodka(511, 103), 43));
+	addScreen(setOverrideZ(entities.drinkWorldBeerGreen(430, 103), 70));
+	addScreen(setOverrideZ(entities.drinkWorldVodka(521, 103), 68));
 
-	//const alcohol = [
-	//	entities.bowlbottle1, entities.bowlbottle2, entities.bowldrapis1, entities.bowlwhiskey1, entities.bowlvodka1, entities.bowlevergrain1, entities.bowlsparklecola1, entities.bowllemonade2, entities.bowlpink1, entities.bowlsparklecola1, entities.bowllemonade1, entities.bowlmug1,
-	//].map(e => e.type);
-
-	//add(createSign(5.1875, 1.125, '', (_, client) => holdItem(client.pony, sample(alcohol)!), entities.collider3x1interactable));
-	//add(entities.collider3x1nofly(0.8125, 0.125)).interact = give(client.pony, sample(alcohol);
-	//add(entities.collider2x1nofly(3.8125, 1.125)).interact = giveAlcohol;
-
-	add(entities.bottle2Tall2(13.375 + aa1, 4.25));
-	add(entities.bottle1Tall2(13.6875 + aa1, 4.25));
-	add(entities.whiskey1Tall2(14.15625 + aa1, 4.292));
-	add(entities.sparkleCola1Tall2(14.8125 + aa1, 4.25));
-	add(entities.bottle1Tall2(15.71875 + aa1, 4.25));
-	add(entities.whiskey1Tall2(16.28125 + aa1, 4.292));
-	add(entities.vodkaTall2(16.53125 + aa1, 4.25));
-	add(entities.sparkleCola1Tall2(17.09375 + aa1, 4.25));
 
 	add(entities.trigger3x1(29.5, 23.5)).trigger = (_, client) => goToMap(world, client, 'main', 'saloon');
 

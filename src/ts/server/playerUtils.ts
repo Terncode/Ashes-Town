@@ -1128,17 +1128,17 @@ export function isConfettiGun(type: number | undefined) {
 }
 
 const drinkType = [
-	entities.water1.type,
+	entities.drinkWaterBottleFreeHeld.type,
 	entities.waterInv.type,
 	entities.sparklecola1Inv.type,
 	entities.drapis1Inv.type,
 	entities.lemonade2Inv.type,
 	entities.drinkpink1Inv.type,
-	entities.bottle1.type,
-	entities.bottle2.type,
-	entities.vodka1.type,
-	entities.evergrain1.type,
-	entities.whiskey1.type,
+	entities.drinkBeerBrownFreeHeld.type,
+	entities.drinkBeerGreenFreeHeld.type,
+	entities.drinkVodkaFreeHeld.type,
+	entities.drinkEvergrainFreeHeld.type,
+	entities.drinkWhiskeyFreeHeld.type,
 	entities.bottle1Inv.type,
 	entities.bottle2Inv.type,
 	entities.vodka1Inv.type,
@@ -1146,12 +1146,12 @@ const drinkType = [
 	entities.whiskey1Inv.type,
 	entities.beermug3.type,
 	entities.beermug2.type,
-	entities.lemonade2.type,
-	entities.sparklecola1.type,
-	entities.drinkpink1.type,
-	entities.drapis1.type,
-	entities.lemonade1held.type,
-	entities.water2held.type
+	entities.drinkLemonadeBottleFreeHeld.type,
+	entities.drinkSparkleColaFreeHeld.type,
+	entities.drinkSugarBombsFreeHeld.type,
+	entities.drinkDrapisFreeHeld.type,
+	entities.drinkGlassLemonadeFreeHeld.type,
+	entities.drinkGlassWaterFreeHeld.type
 ];
 
 export function isDrink(type: number|undefined) {
@@ -1167,40 +1167,35 @@ export function drinkBeverage(client: IClient) {
 
 	sendAction(client.pony, Action.HoldPoof); //TODO: replace with something else
 	switch (options.hold) {
-		case entities.evergrain1.type:
+		case entities.drinkEvergrainFreeHeld.type:
 		case entities.evergrain1Inv.type: // "fake" inventory
 			increaseDrunk(client, 5);
 			return unholdItem(client.pony);
-		case entities.vodka1.type:
+		case entities.drinkVodkaFreeHeld.type:
 		case entities.vodka1Inv.type: // "fake" inventory
-		case entities.vodkaTall2.type:
-		case entities.whiskey1.type:
+		case entities.drinkWhiskeyFreeHeld.type:
 		case entities.whiskey1Inv.type: // "fake" inventory
-		case entities.whiskey1Tall2.type:
-		case entities.whiskey1Tall.type:
 			increaseDrunk(client, 3);
 			return unholdItem(client.pony);
-		case entities.bottle2Tall.type:
-		case entities.bottle2Tall2.type:
-		case entities.bottle2.type:
+		case entities.drinkBeerBrownFreeHeld.type:
 		case entities.bottle2Inv.type:
-		case entities.bottle1.type:
+		case entities.drinkBeerGreenFreeHeld.type:
 		case entities.bottle1Inv.type:
 			increaseDrunk(client, 1);
 			return unholdItem(client.pony);
-		case entities.water1.type:
+		case entities.drinkWaterBottleFreeHeld.type:
 		case entities.waterInv.type: // "fake" inventory
 			decreasesDrunk(client, 3);
 			return unholdItem(client.pony);
 
-		case entities.water2held.type:
-		case entities.lemonade1held.type:
+		case entities.drinkGlassLemonadeFreeHeld.type:
+		case entities.drinkGlassWaterFreeHeld.type:
 			decreasesDrunk(client, 1);
-			return holdItem(client.pony, entities.emptyglassHeld.type);
-		case entities.lemonade2.type:
-		case entities.sparklecola1.type:
-		case entities.drinkpink1.type:
-		case entities.drapis1.type:
+			return holdItem(client.pony, entities.drinkGlassEmptyFreeHeld.type);
+		case entities.drinkLemonadeBottleFreeHeld.type:
+		case entities.drinkSparkleColaFreeHeld.type:
+		case entities.drinkSugarBombsFreeHeld.type:
+		case entities.drinkDrapisFreeHeld.type:
 		case entities.lemonade2Inv.type:
 		case entities.sparklecola1Inv.type:
 		case entities.drinkpink1Inv.type:
@@ -1411,18 +1406,18 @@ healthFood.set(entities.grapeGreen.type, 1);
 healthFood.set(entities.grapePurple.type, 1);
 entities.grapesGreen.forEach(g => healthFood.set(g.type, 1));
 entities.grapesPurple.forEach(g => healthFood.set(g.type, 1));
-healthFood.set(entities.water1.type, 1);
+healthFood.set(entities.drinkWaterBottleFreeHeld.type, 1);
 healthFood.set(entities.waterInv.type, 1);
 healthFood.set(entities.sparklecola1Inv.type, 1);
 healthFood.set(entities.drapis1Inv.type, 1);
 healthFood.set(entities.lemonade2Inv.type, 1);
 healthFood.set(entities.drinkpink1Inv.type, 1);
-healthFood.set(entities.lemonade2.type, 1);
-healthFood.set(entities.sparklecola1.type, 1);
-healthFood.set(entities.drinkpink1.type, 1);
-healthFood.set(entities.drapis1.type, 1);
-healthFood.set(entities.lemonade1held.type, 1);
-healthFood.set(entities.water2held.type, 1); //free, non-storeable
+healthFood.set(entities.drinkLemonadeBottleFreeHeld.type, 1);
+healthFood.set(entities.drinkSparkleColaFreeHeld.type, 1);
+healthFood.set(entities.drinkSugarBombsFreeHeld.type, 1);
+healthFood.set(entities.drinkDrapisFreeHeld.type, 1);
+healthFood.set(entities.drinkGlassLemonadeFreeHeld.type, 1);
+healthFood.set(entities.drinkGlassWaterFreeHeld.type, 1); //free, non-storeable
 healthFood.set(entities.medicineCarex.type, 49); //loot only FOR NOW
 
 // reduce health
@@ -1433,11 +1428,11 @@ healthFood.set(entities.candy1.type, -5); //mintals
 healthFood.set(entities.cigar1.type, -1);
 healthFood.set(entities.cigar2.type, -1);
 healthFood.set(entities.cigar3.type, -1);
-healthFood.set(entities.bottle1.type, -1);
-healthFood.set(entities.bottle2.type, -1);
-healthFood.set(entities.vodka1.type, -5);
-healthFood.set(entities.evergrain1.type, -20);
-healthFood.set(entities.whiskey1.type, -5);
+healthFood.set(entities.drinkBeerBrownFreeHeld.type, -1);
+healthFood.set(entities.drinkBeerGreenFreeHeld.type, -1);
+healthFood.set(entities.drinkVodkaFreeHeld.type, -5);
+healthFood.set(entities.drinkEvergrainFreeHeld.type, -20);
+healthFood.set(entities.drinkWhiskeyFreeHeld.type, -5);
 healthFood.set(entities.bottle1Inv.type, -1);
 healthFood.set(entities.bottle2Inv.type, -1);
 healthFood.set(entities.vodka1Inv.type, -5);

@@ -604,10 +604,10 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 			}
 			case 'command': {
 				if (action.icon === '🍺') {
-					const palette = mockPaletteManager.addArray(sprites.drinks_whiskey1.palettes![0]);
+					const palette = mockPaletteManager.addArray(sprites.drinksNew1_whiskey.palettes![0]);
 					const buffer = drawCanvasCached(`icon:${action.icon}:${state.draw}`, batch => {
 						state.draw && getDrawFuncByName(state.draw)(batch);
-						batch.drawSprite(sprites.drinks_whiskey1.color, WHITE, palette, 4, 2);
+						batch.drawSprite(sprites.drinksNew1_whiskey.color, WHITE, palette, 4, 2);
 					});
 					context.fillStyle = ACTION_COMMAND_BG;
 					context.fillRect(0, 0, canvas.width, canvas.height);
@@ -888,26 +888,6 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 							case 'switch-tile': {
 								const palette = mockPaletteManager.addArray(sprites.housetools_shovel.palettes![0]);
 								batch.drawSprite(sprites.housetools_shovel.color, WHITE, palette, 2, 2);
-								break;
-							}
-							case 'switch-melee': {
-								const palette = mockPaletteManager.addArray(sprites.wepmel$sharp_knife.palettes![0]);
-								batch.drawSprite(sprites.wepmel$sharp_knife.color, WHITE, palette, 2, 4);
-								break;
-							}
-							case 'switch-gun': {
-								const palette = mockPaletteManager.addArray(sprites.weprang_10mm.palettes![0]);
-								batch.drawSprite(sprites.weprang_10mm.color, WHITE, palette, 0, 3);
-								break;
-							}
-							case 'switch-misc': {
-								const palette = mockPaletteManager.addArray(sprites.mischeld1_heldMedkit.palettes![0]);
-								batch.drawSprite(sprites.mischeld1_heldMedkit.color, WHITE, palette, 3, 3);
-								break;
-							}
-							case 'switch-edibles': {
-								const palette = mockPaletteManager.addArray(sprites.drinks_sparklecola1.palettes![0]);
-								batch.drawSprite(sprites.drinks_sparklecola1.color, WHITE, palette, 4, 2);
 								break;
 							}
 							case 'switch-inventory': {

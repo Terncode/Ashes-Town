@@ -25,51 +25,51 @@ export function getLocalizedEntityName(entity: TypeOrEntity, definedLocalization
 	return id ? definedLocalization.get(id) : '<missing name>';
 }
 
-localizeEntity(entities.bowlwhiskey1, {
+localizeEntity(entities.drinkPlateWhiskey, {
 	default: 'Whiskey',
 	ru: 'Виски',
 });
-localizeEntity(entities.bowlbottle1, {
+localizeEntity(entities.drinkPlateBeerGreen, {
 	default: 'Beer',
 	ru: 'Пиво',
 });
-localizeEntity(entities.bowlbottle2, {
+localizeEntity(entities.drinkPlateBeerBrown, {
 	default: 'Beer',
 	ru: 'Пиво',
 });
-localizeEntity(entities.bowlvodka1, {
+localizeEntity(entities.drinkPlateVodka, {
 	default: 'Vodka',
 	ru: 'Водка',
 });
-localizeEntity(entities.bowlevergrain1, {
+localizeEntity(entities.drinkPlateEvergrain, {
 	default: 'Evergrain',
 	ru: 'Эвергрейн',
 });
-localizeEntity(entities.bowlwater1, {
+localizeEntity(entities.drinkPlateWaterBottle, {
 	default: 'Water',
 	ru: 'Вода',
 });
-localizeEntity(entities.bowlpink1, {
+localizeEntity(entities.drinkPlateSugarBombs, {
 	default: 'Sugar Bomb',
 	ru: 'Сахарная Бомба',
 });
-localizeEntity(entities.bowldrapis1, {
+localizeEntity(entities.drinkPlateDrapis, {
 	default: 'Drapis',
 	ru: 'Драпис',
 });
-localizeEntity(entities.bowlsparklecola1, {
+localizeEntity(entities.drinkPlateSparkleCola, {
 	default: 'Sparkle-Cola',
 	ru: 'Спаркл-Кола',
 });
-localizeEntity(entities.bowllemonade1, {
+localizeEntity(entities.drinkPlateGlassLemonade, {
 	default: 'Glass of lemonade',
 	ru: 'Стакан лимонада',
 });
-localizeEntity(entities.bowllemonade2, {
+localizeEntity(entities.drinkPlateLemonadeBottle, {
 	default: 'Lemonade',
 	ru: 'Лимонад',
 });
-localizeEntity(entities.bowlmug1, {
+localizeEntity(entities.drinkPlateMug, {
 	default: 'Mug',
 	ru: 'Чашка',
 });

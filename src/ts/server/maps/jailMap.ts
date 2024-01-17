@@ -16,6 +16,7 @@ import { createNPCNeutral } from '../npc/NPCNeutral';
 import { point } from '../../common/utils';
 import { MapType } from '../../common/interfaces/commonInterfaces';
 import { placeInRow } from '../mapBuildings';
+import { createCoolDownGive } from '../controllerUtils';
 //import { give } from '../controllerUtils';
 //import { give, createSign } from '../controllerUtils';
 //import { holdItem, unholdItem } from '../playerUtils';
@@ -175,7 +176,6 @@ export function createJailMap(world: World): ServerMap {
 		add(entities.floorlampOn(11.25, 9.25));
 		add(setFacingRight(entities.stableLabPencil2(11.75, 9.625)));
 		add(entities.radiosetFullTall1(21.188, 15.292));
-		add(entities.sparkleCola1Tall3(9.46875, 13.875));
 		add(entities.gascanLeftLongAngleTall1(22.5625, 20.291666666666668));
 		add(setOverrideZ(entities.crateEnclave(22.281, 5.833), 9));
 		add(entities.crateEnclave(22.281, 5.833));
@@ -194,7 +194,7 @@ export function createJailMap(world: World): ServerMap {
 		add(entities.stableLibraryBookOpen1(19.75, 5.167));
 		add(entities.crate3BSide(22.46875, 6.125));
 		add(entities.clock1(20.84375, 5.125));
-		add(entities.emptyglass(19.84375, 5.208));
+		//add(entities.emptyglass(19.84375, 5.208));
 		add(entities.gascanRightLongAngle(22.21875, 6.5));
 		add(entities.kuler(21.75, 5.75));
 		add(entities.trashBychki3(20.71875, 6.542));
@@ -339,9 +339,6 @@ export function createJailMap(world: World): ServerMap {
 	add(entities.terminal1rightTall(20.81250, 18.833));
 	add(entities.terminal1rightTall(17.12500, 19.000));
 	add(entities.flowerpot1tall(20.18750, 13.917));
-	addScreen(entities.mug1Tall2(552, 332));
-	add(setFacingRight(entities.mug1Tall1(23.62500, 13.375)));
-	add(entities.mug1Tall1(21.40625, 18.292));
 	addScreen(setOverrideZ(entities.stableLibraryBookPile2Tall(608, 330), 4));
 	add(entities.floorhanger(4.5625, 13.66));
 	add(entities.gascan2RightAngle(25.59375, 15.208));
@@ -351,7 +348,7 @@ export function createJailMap(world: World): ServerMap {
 	add(entities.medkitWall2(22.00000, 20.125));
 	add(entities.radio1Tall3(27.15625, 7.083333333333333));
 	add(entities.safe2(16.31250, 13.83));
-	add(entities.tablefan1tall(9.844, 13.667));
+	add(entities.tablefan1tall(9.9, 13.667));
 	add(entities.toolboxFull(8.938, 9.667));
 	add(entities.trashbin2a(12.62500, 20.750));
 	add(entities.trashbin1(21.78125, 16.958));
@@ -363,7 +360,11 @@ export function createJailMap(world: World): ServerMap {
 	add(entities.benchMetal(4.56250, 9.500));
 	add(entities.plateGrayTall1(21.250, 13.792));
 	add(entities.plateGrayTall1(9.78125, 14.291666666666666));
-	add(entities.mug1Tall2(10.375, 13.625));
+	addScreen(setOverrideZ(entities.drinkWorldSparkleCola(305, 328), 25));
+	addScreen(setOverrideZ(entities.drinkWorldMug(333, 328), 20)).interact = createCoolDownGive(entities.drinkMugFreeHeld.type);
+	addScreen(setOverrideZ(entities.drinkWorldMug(554, 333), 15)).interact = createCoolDownGive(entities.drinkMugFreeHeld.type);
+	addScreen(setFacingRight(setOverrideZ(entities.drinkWorldMug(754, 367), 99))).interact = createCoolDownGive(entities.drinkMugFreeHeld.type);
+	addScreen(setOverrideZ(entities.drinkWorldMug(687, 430), 32)).interact = createCoolDownGive(entities.drinkMugFreeHeld.type);
 
 	add(entities.tableL2(21.87500, 17.875));
 	add(entities.tableL2(18.00000, 17.958));
