@@ -418,8 +418,9 @@ export function createJailMap(world: World): ServerMap {
 	}
 
 
-	//temporary
-	add(entities.xmasTreeTiny1(96.281, 83.208));
+	//TODO
+	//! TODO - put under season flag
+	/*add(entities.xmasTreeTiny1(96.281, 83.208));
 	add(entities.xmasTreeTiny3(108, 20.792));
 	add(entities.xmasTreeTiny1(16.781, 235.625));
 	add(entities.xmasTreeTiny2(337.5, 251.917));
@@ -433,6 +434,6 @@ export function createJailMap(world: World): ServerMap {
 	add(entities.gift1(22.875, 21.042));
 	placeInRow(3.97, 5.208, 24, 1, entities.meshuraVertical, add);
 	placeInRow(3.97, 13.208, 24, 1, entities.meshuraVertical, add);
-	placeInRow(3.97, 20.208, 24, 1, entities.meshuraVertical, add);
+	placeInRow(3.97, 20.208, 24, 1, entities.meshuraVertical, add);*/
 	return map;
 }
