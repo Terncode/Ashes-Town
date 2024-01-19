@@ -745,7 +745,7 @@ export const invCondensedMilk = describeInventoryItem('condensed_milk', { defaul
 	}
 });
 export const invMug = describeInventoryItem('mug', { default: 'Mug', ru: 'Чашка'}, {
-	holdableType: [entities.drinkInvMugHeld.type],
+	holdableType: [entities.mug1Inv.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {

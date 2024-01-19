@@ -17,7 +17,6 @@ export const bottle1Inv = collectable(n('bottle1-inv'), sprites.drinksNew1$held_
 export const bottle2Inv = collectable(n('bottle2-inv'), sprites.drinksNew1$held_beer, 1, mixPickable(29, 46), mixFlags(EntityFlags.Usable));
 export const vodka1Inv = collectable(n('vodka1-inv'), sprites.drinksNew1$held_vodka, 0, mixPickable(29, 48), mixFlags(EntityFlags.Usable));
 export const evergrain1Inv = collectable(n('evergrain1-inv'), sprites.drinksNew1$held_evergrain, 0, mixPickable(29, 48), mixFlags(EntityFlags.Usable));
-export const drinkInvMugHeld = collectable(n('drinkInvMugHeld'), sprites.drinksNew1$held_mug, 0, mixPickable(26, 46));
 //! FREE held drinks
 export const drinkWaterBottleFreeHeld = collectable(n('drinkWaterBottleFreeHeld'), sprites.drinksNew1$held_water, 0, mixPickable(30, 48), mixFlags(EntityFlags.Usable));
 export const drinkSparkleColaFreeHeld = collectable(n('drinkSparkleColaFreeHeld'), sprites.drinksNew1$held_sparklecola, 0, mixPickable(31, 48), mixFlags(EntityFlags.Usable));

@@ -489,23 +489,23 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.teapot1(52.71875, 75.25)).interact = createCoolDownGive(entities.teapot1heldFree.type);
 	add(entities.teapot1(35.78125, 78.66666666666667)).interact = createCoolDownGive(entities.teapot1heldFree.type);
 
-	addScreen(setOverrideZ(entities.drinkWorldMug(1344, 2220), 2)).interact = createCoolDownGive(entities.drinkInvMugHeld.type);
-	addScreen(entities.drinkWorldMug(1710, 1816)).interact = createCoolDownGive(entities.drinkInvMugHeld.type);
-	addScreen(setOverrideZ(entities.drinkWorldMug(852, 971), 7)).interact = createCoolDownGive(entities.drinkInvMugHeld.type);
-	addScreen(entities.drinkWorldMug(702, 1778)).interact = createCoolDownGive(entities.drinkInvMugHeld.type);
-	addScreen(setOverrideZ(entities.drinkWorldMug(831, 2235), 11)).interact = createCoolDownGive(entities.drinkInvMugHeld.type);
-	addScreen(setFacingRight(setOverrideZ(entities.drinkWorldMug(828, 2235), 19))).interact = createCoolDownGive(entities.drinkInvMugHeld.type);
-	addScreen(entities.drinkWorldMug(2671, 2144)).interact = createCoolDownGive(entities.drinkInvMugHeld.type);
-	addScreen(setOverrideZ(entities.drinkWorldMug(2039, 2245), 14)).interact = createCoolDownGive(entities.drinkInvMugHeld.type);
+	addScreen(setOverrideZ(entities.drinkWorldMug(1344, 2220), 2)).interact = createCoolDownGive(entities.mug1Inv.type);
+	addScreen(entities.drinkWorldMug(1710, 1816)).interact = createCoolDownGive(entities.mug1Inv.type);
+	addScreen(setOverrideZ(entities.drinkWorldMug(852, 971), 7)).interact = createCoolDownGive(entities.mug1Inv.type);
+	addScreen(entities.drinkWorldMug(702, 1778)).interact = createCoolDownGive(entities.mug1Inv.type);
+	addScreen(setOverrideZ(entities.drinkWorldMug(831, 2235), 11)).interact = createCoolDownGive(entities.mug1Inv.type);
+	addScreen(setFacingRight(setOverrideZ(entities.drinkWorldMug(828, 2235), 19))).interact = createCoolDownGive(entities.mug1Inv.type);
+	addScreen(entities.drinkWorldMug(2671, 2144)).interact = createCoolDownGive(entities.mug1Inv.type);
+	addScreen(setOverrideZ(entities.drinkWorldMug(2039, 2245), 14)).interact = createCoolDownGive(entities.mug1Inv.type);
 
-	addScreen(entities.drinkWorldMug(1120, 1895)).interact = createCoolDownGive(entities.drinkInvMugHeld.type);
-	addScreen(entities.drinkWorldMug(1105, 1896)).interact = createCoolDownGive(entities.drinkInvMugHeld.type);
-	addScreen(setFacingRight(entities.drinkWorldMug(1101, 1887))).interact = createCoolDownGive(entities.drinkInvMugHeld.type);
-	addScreen(entities.drinkWorldMug(1091, 1897)).interact = createCoolDownGive(entities.drinkInvMugHeld.type);
-	addScreen(setOverrideZ(entities.drinkWorldMug(1113, 1887), 3)).interact = createCoolDownGive(entities.drinkInvMugHeld.type);
-	addScreen(setFacingRight(entities.drinkWorldMug(1081, 1890))).interact = createCoolDownGive(entities.drinkInvMugHeld.type);
-	addScreen(setOverrideZ(entities.drinkWorldMug(1086, 1886), 4)).interact = createCoolDownGive(entities.drinkInvMugHeld.type);
-	addScreen(setFacingRight(entities.drinkWorldMug(1131, 1887))).interact = createCoolDownGive(entities.drinkInvMugHeld.type);
+	addScreen(entities.drinkWorldMug(1120, 1895)).interact = createCoolDownGive(entities.mug1Inv.type);
+	addScreen(entities.drinkWorldMug(1105, 1896)).interact = createCoolDownGive(entities.mug1Inv.type);
+	addScreen(setFacingRight(entities.drinkWorldMug(1101, 1887))).interact = createCoolDownGive(entities.mug1Inv.type);
+	addScreen(entities.drinkWorldMug(1091, 1897)).interact = createCoolDownGive(entities.mug1Inv.type);
+	addScreen(setOverrideZ(entities.drinkWorldMug(1113, 1887), 3)).interact = createCoolDownGive(entities.mug1Inv.type);
+	addScreen(setFacingRight(entities.drinkWorldMug(1081, 1890))).interact = createCoolDownGive(entities.mug1Inv.type);
+	addScreen(setOverrideZ(entities.drinkWorldMug(1086, 1886), 4)).interact = createCoolDownGive(entities.mug1Inv.type);
+	addScreen(setFacingRight(entities.drinkWorldMug(1131, 1887))).interact = createCoolDownGive(entities.mug1Inv.type);
 
 	add(entities.pan1(32.21875, 79.5));
 	add(entities.pan2(29.15625, 75.5));

@@ -290,9 +290,9 @@ export function createStable3Map(world: World): ServerMap {
 	hvoid(69, 102, 10, false);//
 	hvoid(58.25, 22.208333333333332, 3, false); //
 	hvoid(63.75, 20.5, 6, false);//
-	add(setOverrideZ(entities.drinkWorldMug(28.25, 19.083), 1)).interact = createCoolDownGive(entities.drinkInvMugHeld.type);
-	add(setOverrideZ(entities.drinkWorldMug(91.344, 47.167), 25)).interact = createCoolDownGive(entities.drinkInvMugHeld.type);
-	add(setFacingRight(entities.drinkWorldMug(52.313, 90.083))).interact = createCoolDownGive(entities.drinkInvMugHeld.type);
+	add(setOverrideZ(entities.drinkWorldMug(28.25, 19.083), 1)).interact = createCoolDownGive(entities.mug1Inv.type);
+	add(setOverrideZ(entities.drinkWorldMug(91.344, 47.167), 25)).interact = createCoolDownGive(entities.mug1Inv.type);
+	add(setFacingRight(entities.drinkWorldMug(52.313, 90.083))).interact = createCoolDownGive(entities.mug1Inv.type);
 	add(entities.stableLibraryBookOpen3(26.6875, 29.625)).interact = createCoolDownGive(entities.bookHeldBlue.type);
 	add(entities.stableLibraryBook1Tall(87.625, 46)).interact = createCoolDownGive(entities.bookHeldPurple.type);
 	add(entities.stableLibraryBookPile2(52.53125, 89.625)).interact = createCoolDownGive(entities.bookHeldBlue.type);

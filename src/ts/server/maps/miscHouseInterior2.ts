@@ -75,8 +75,8 @@ export function createHouseInterior2(world: World): ServerMap {
 	//add(entities.window8broken(4.15625, 3.125));
 
 	add(setOverrideZ(entities.drinkWorldSparkleCola(4.188, 13.375), 41));
-	add(setFacingRight(setOverrideZ(entities.drinkWorldMug(9.469, 3.417), 6))).interact = createCoolDownGive(entities.drinkInvMugHeld.type);
-	add(setOverrideZ(entities.drinkWorldMug(9.563, 3.417), 17)).interact = createCoolDownGive(entities.drinkInvMugHeld.type);
+	add(setFacingRight(setOverrideZ(entities.drinkWorldMug(9.469, 3.417), 6))).interact = createCoolDownGive(entities.mug1Inv.type);
+	add(setOverrideZ(entities.drinkWorldMug(9.563, 3.417), 17)).interact = createCoolDownGive(entities.mug1Inv.type);
 
 	add(entities.bathRuined(15.25, 3.625));
 	add(entities.toiletRuinedSide2(15.1875, 5));
