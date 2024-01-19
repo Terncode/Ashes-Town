@@ -1918,10 +1918,11 @@ export function createStable2Map(world: World): ServerMap {
 	addScreen(entities.drinkWorldSparkleCola(1454, 1878));
 	addScreen(entities.drinkWorldSugarBombs(1431, 1791));
 	addScreen(entities.drinkWorldLemonadeBottle(1680, 1736));
-	addScreen(setOverrideZ(entities.drinkWorldLemonadeBottle(1323, 2283), 94));
-	addScreen(setOverrideZ(entities.drinkWorldSparkleCola(1324, 2285), 68));
-	addScreen(setOverrideZ(entities.drinkWorldDrapis(1324, 2282), 109));
-	addScreen(setOverrideZ(entities.drinkWorldEvergrain(1324, 2284), 83));
+
+	addScreen(setOverrideZ(entities.drinkWorldSparkleCola(1324, 2281), 68));
+	addScreen(setOverrideZ(entities.drinkWorldEvergrain(1324, 2281), 83));
+	addScreen(setOverrideZ(entities.drinkWorldLemonadeBottle(1323, 2281), 94));
+	addScreen(setOverrideZ(entities.drinkWorldDrapis(1324, 2281), 109));
 
 	add(entities.stableSchoolSit(42.96875, 93));
 
