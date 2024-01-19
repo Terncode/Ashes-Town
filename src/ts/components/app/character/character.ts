@@ -8,7 +8,7 @@ import { findById, toInt, cloneDeep, delay, clamp } from '../../../common/utils'
 import {
 	SLEEVED_ACCESSORIES, frontHooves, mergedBackManes, mergedManes, mergedFacialHair, mergedMasks, mergedEarAccessories,
 	mergedChestAccessories, mergedFaceAccessories, mergedBackAccessories, mergedExtraAccessories, mergedHeadAccessories,
-	SLEEVED_BACK_ACCESSORIES, BATTLE_SADDLE, mergedFrontLegAccessories, updateStateHeld, mergedNeckAccessories
+	SLEEVED_BACK_ACCESSORIES, BATTLE_SADDLE, mergedFrontLegAccessories, updateStateHeld, mergedNeckAccessories, mergedWaistAccessories
 } from '../../../client/ponyUtils';
 import { defaultPonyState, defaultDrawPonyOptions } from '../../../common/ponyHelpers';
 import { toPalette, getBaseFill, syncLockedPonyInfo } from '../../../common/ponyInfo';
@@ -108,7 +108,7 @@ export class Character implements OnInit, OnDestroy {
 	readonly sleeveAccessories = sprites.frontLegSleeves[1];
 	readonly sleeveAccessoriesRight = sprites.frontLegSleeves[1];
 	readonly backSleeveAccessories = sprites.backLegSleeves[1];
-	readonly waistAccessories = sprites.waistAccessories[1];
+	readonly waistAccessories = mergedWaistAccessories;
 	readonly waistBattleAccessories = sprites.waistBattleAccessories[1];
 	readonly waistGunAccessories = sprites.waistGunAccessories[1];
 	readonly extraAccessories = mergedExtraAccessories;

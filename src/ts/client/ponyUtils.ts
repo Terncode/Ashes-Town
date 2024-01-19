@@ -55,6 +55,7 @@ export const chestBehind = createCompleteSets(sprites.chestAccessoriesBehind, bo
 export const backAccessories = createCompleteSets(sprites.backAccessories, bodyFrames);
 export const neckAccessories = createCompleteSets(sprites.neckAccessories, bodyFrames);
 export const waistAccessories = createCompleteSets(sprites.waistAccessories, bodyFrames + 1);
+export const waistAccessoriesBehind = createCompleteSets(sprites.waistAccessoriesBehind, bodyFrames + 1);
 export const waistBattleAccessories = createCompleteSets(sprites.waistBattleAccessories, bodyFrames + 1);
 export const waistBattleAccessoriesBehind = createCompleteSets(sprites.waistBattleAccessoriesBehind, bodyFrames + 1);
 export const waistGunAccessories = createCompleteSets(sprites.waistGunAccessories, bodyFrames + 1);
@@ -179,6 +180,7 @@ export const mergedChestAccessories = mergeSpriteSets(sprites.chestAccessoriesBe
 export const mergedBackAccessories = mergeSpriteSets(sprites.backAccessories[1], sprites.backAccessoriesPocket[1])!;
 export const mergedFrontLegAccessories = mergeSpriteSets(sprites.frontLegAccessories[1], sprites.frontLegAccessoriesFront[1])!;
 export const mergedWaistBattleAccessories = mergeSpriteSets(sprites.waistBattleAccessoriesBehind[1], sprites.waistBattleAccessories[1])!;
+export const mergedWaistAccessories = mergeSpriteSets(sprites.waistAccessoriesBehind[1], sprites.waistAccessories[1])!;
 export const mergedBodyExtras = mergeSpriteSets(sprites.bodyExtrasFront[1], sprites.bodyExtrasOptional[1], sprites.bodyExtrasBehind[1])!;
 export const mergedExtraAccessories = mergeSpriteSets(sprites.extraAccessoriesBehind, sprites.extraAccessories)!
 	.slice(0, DEVELOPMENT ? 100 : 2);

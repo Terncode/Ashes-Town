@@ -9,7 +9,7 @@ import * as sprites from '../generated/sprites';
 import { colorToHexRGB, parseColor, removeAlpha } from './color';
 import {
 	SLEEVED_ACCESSORIES, SLEEVED_BACK_ACCESSORIES, frontHooves, mergedFacialHair, mergedMasks, mergedBackAccessories, mergedManes,
-	mergedBackManes, mergedExtraAccessories, mergedHeadAccessories, BATTLE_SADDLE, mergedWaistBattleAccessories, mergedBodyExtras, mergedNeckAccessories
+	mergedBackManes, mergedExtraAccessories, mergedHeadAccessories, BATTLE_SADDLE, mergedWaistBattleAccessories, mergedBodyExtras, mergedNeckAccessories, mergedWaistAccessories
 } from '../client/ponyUtils';
 import { CM_SIZE } from './constants';
 
@@ -143,7 +143,7 @@ const setFields: SetDefinition[] = [
 	{ name: 'frontLegAccessory', sets: sprites.frontLegAccessories[1]! },
 	{ name: 'backLegAccessory', sets: sprites.backLegAccessories[1]!, omit: info => !!info.lockBackLegAccessory },
 	{ name: 'backAccessory', sets: mergedBackAccessories! },
-	{ name: 'waistAccessory', sets: sprites.waistAccessories[1]!, omit: omitWaistAccessory },
+	{ name: 'waistAccessory', sets: mergedWaistAccessories!, omit: omitWaistAccessory },
 	{ name: 'chestAccessory', sets: sprites.chestAccessories[1]! },
 	{ name: 'sleeveAccessory', sets: sprites.frontLegSleeves[1]!, preserveOnZero: true, omit: omitSleeves },
 	{ name: 'head', sets: sprites.head0[1]!, preserveOnZero: true, omit: omitHead },
