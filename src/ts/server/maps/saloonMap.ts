@@ -5,7 +5,7 @@ import { World, goToMap } from '../world';
 import { addSpawnPointIndicators, createAddToMap, mainMinimapMap, removeSeasonalObjects } from './utils/mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { WallController, UpdateController } from '../controllers';
-import { TileType, WallType, ServerFlags } from '../../common/interfaces/interfaces';
+import { TileType, WallType, ServerFlags, Entity } from '../../common/interfaces/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import { give, createHoverVoid, createCoolDownGive } from '../controllerUtils';
@@ -106,11 +106,35 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 
 function addInteract(
 	add: (entity: ServerEntity) => ServerEntity,
-	remove: (entity: ServerEntity) => boolean, x: number, y: number) {
+	remove: (entity: ServerEntity) => boolean,
+	x: number, y: number, tallLevel: '' | 'tall' | 'tallest', flipped?: boolean) {
+	let interactibleHeight = 0;
+	/*if (tallLevel === '') {
+		interactibleHeight = 0;
+	} else if (tallLevel === 'tall') {
+		interactibleHeight = 10;
+	} else if (tallLevel === 'tallest') {
+		interactibleHeight = 20;
+	}*/
+	switch (tallLevel) {
+		case '':
+			interactibleHeight = 0;
+			break;
+		case 'tall':
+			interactibleHeight = 10;
+			break;
+		case 'tallest':
+			interactibleHeight = 20;
+			break;
+	}
+	// WHATS THE DIFFERENCE BETWEEN "IF" AND "SWITCH / CASE" ??? RESULTS ARE THE SAME
+	//!needs setOverrideZ for mapBowl
+	//!needs fixing for tallest (interactibles on the counter, under NPC)
+	const r = flipped ? setFacingRight : (e: Entity): Entity  => e;
 	x = toWorldX(x);
 	y = toWorldY(y);
 
-	const intractableTallRect = add(entities.salooninteractible(x, y));
+	const intractableTallRect = add(setOverrideZ(entities.salooninteractible(x, y), interactibleHeight));
 
 	const entityTypeMap = new Map<number, [ServerEntity, number]>();
 	const bowlMap = new Map<number, ServerEntity>();
@@ -131,15 +155,15 @@ function addInteract(
 	mapBowl(entities.drinkWorldLemonadeBottle(x, y),	entities.drinkLemonadeBottleFreeHeld(x, y).type,	entities.drinkPlateLemonadeBottle.type);
 	mapBowl(entities.drinkWorldSugarBombs(x, y),		entities.drinkSugarBombsFreeHeld(x, y).type,		entities.drinkPlateSugarBombs.type);
 	mapBowl(entities.drinkWorldWaterBottle(x, y),		entities.drinkWaterBottleFreeHeld(x, y).type,		entities.drinkPlateWaterBottle.type);
-	mapBowl(entities.drinkWorldMug(x, y),				entities.drinkMugFreeHeld(x, y).type,				entities.drinkPlateMug.type);
+	mapBowl(r(entities.drinkWorldMug(x, y)),			entities.drinkMugFreeHeld(x, y).type,				entities.drinkPlateMug.type);
 	mapBowl(entities.drinkWorldGlassLemonade(x, y),		entities.drinkGlassLemonadeFreeHeld(x, y).type,		entities.drinkPlateGlassLemonade.type);
 	//mapBowl(entities.drinkWorldGlassWater(x, y),		entities.drinkGlassWaterFreeHeld(x, y).type,		entities.drinkPlateGlassWater.type);
 	//mapBowl(entities.drinkWorldGlassEmpty(x, y),		entities.drinkGlassEmptyFreeHeld(x, y).type,		entities.drinkPlateGlassEmpty.type);
 
 
-	mapBowl(entities.beermug1(x, y),					entities.beermug1(x, y).type,						entities.beermug1.type, true);
-	mapBowl(entities.beermug2(x, y),					entities.beermug2(x, y).type,						entities.beermug2.type, true);
-	mapBowl(entities.beermug3(x, y),					entities.beermug3(x, y).type,						entities.beermug3.type, true);
+	mapBowl(r(entities.beermug1(x, y)),					entities.beermug1(x, y).type,						entities.beermug1.type, true);
+	mapBowl(r(entities.beermug2(x, y)),					entities.beermug2(x, y).type,						entities.beermug2.type, true);
+	mapBowl(r(entities.beermug3(x, y)),					entities.beermug3(x, y).type,						entities.beermug3.type, true);
 
 	intractableTallRect.interact = (_, client) => {
 		const hold = client.pony.options && client.pony.options.hold || 0;
@@ -187,10 +211,10 @@ function saloonRounded(add: (entity: ServerEntity) => ServerEntity, remove: (ent
 	addScreen(entities.saloonstool1(x + 46, y + 8)); //right
 	addScreen(entities.saloonstool1(x, y - 22)); //top
 	addScreen(entities.saloonstool1(x, y + 40)); //bottom
-	//addInteract(add, remove, x - 14, y + 1, false); //left //! normal
-	//addInteract(add, remove, x + 14, y + 1); //right //! normal
-	addInteract(add, remove, x, y + 2); //top //! tall
-	//addInteract( add, remove, x, y + 14); //bottom //! normal
+	addInteract(add, remove, x - 14, y + 1, '', true); //left //! normal
+	addInteract(add, remove, x + 14, y + 1, ''); //right //! normal
+	addInteract(add, remove, x, y + 2, 'tall'); //top //! tall
+	addInteract( add, remove, x, y + 14, ''); //bottom //! normal
 }
 
 function updateSaloonMapSeason(world: World, map: ServerMap, season: Season, holiday: Holiday) {
@@ -293,28 +317,27 @@ export function createSaloonMap(world: World): ServerMap {
 	addScreen(setOverrideZ(entities.beermug1(689, 163), 64));
 	addScreen(setFacingRight(setOverrideZ(entities.beermug1(680, 164), 58)));
 
-
-	//!addInteract(add, remove, 12.65625, 6.7917); //! tallest
-	//!addInteract(add, remove, 13.65625, 6.84); //! tallest
-	//!addInteract(add, remove, 14.65625, 6.84); //! tallest
-	//!addInteract(add, remove, 15.65625, 6.875); //! tallest
-	//!addInteract(add, remove, 16.65625, 6.84); //! tallest
-	//!addInteract(add, remove, 17.65625, 6.7917); //! tallest
-	//!addInteract(add, remove, 18.65625, 6.875); //! tallest
-	//!addInteract(add, remove, 19.65625, 6.7917); //! tallest
-	//!addInteract(add, remove, 20.65625, 6.875); //! tallest
+	addInteract(add, remove, 12.65625, 6.7917, 'tallest'); //! tallest
+	addInteract(add, remove, 13.65625, 6.84, 'tallest'); //! tallest
+	addInteract(add, remove, 14.65625, 6.84, 'tallest'); //! tallest
+	addInteract(add, remove, 15.65625, 6.875, 'tallest'); //! tallest
+	addInteract(add, remove, 16.65625, 6.84, 'tallest'); //! tallest
+	addInteract(add, remove, 17.65625, 6.7917, 'tallest'); //! tallest
+	addInteract(add, remove, 18.65625, 6.875, 'tallest'); //! tallest
+	addInteract(add, remove, 19.65625, 6.7917, 'tallest'); //! tallest
+	addInteract(add, remove, 20.65625, 6.875, 'tallest'); //! tallest
 
 
 	const saloonSofa = (x: number, y: number) => {
 		addScreen(entities.saloonSofaRight(x, y));
 		addScreen(entities.saloontablesquare(x + 68, y - 53));
 		addScreen(entities.saloonSofaLeft(x + 137, y));
-		//!addInteract(add, remove, x + 54, y - 50, true); //! normal
-		//!addInteract(add, remove, x + 54, y - 29, true); //! normal
-		//!addInteract(add, remove, x + 54, y - 8, true); //! normal
-		//!addInteract(add, remove, x + 84, y - 50); //! normal
-		//!addInteract(add, remove, x + 84, y - 29); //! normal
-		//!addInteract(add, remove, x + 84, y - 8); //! normal
+		addInteract(add, remove, x + 54, y - 50, '', true); //! normal
+		addInteract(add, remove, x + 54, y - 29, '', true); //! normal
+		addInteract(add, remove, x + 54, y - 8, '', true); //! normal
+		addInteract(add, remove, x + 84, y - 50, ''); //! normal
+		addInteract(add, remove, x + 84, y - 29, ''); //! normal
+		addInteract(add, remove, x + 84, y - 8, ''); //! normal
 	};
 	saloonSofa(744, 153);
 	saloonSofa(1004, 153);
