@@ -1,21 +1,21 @@
 import * as fs from 'fs';
 import { pathTo } from '../paths';
 //import { sample } from 'lodash';
-import { ServerMap, MapUsage } from '../serverInterfaces';
+import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
 import { addSpawnPointIndicators, createAddToMap, mainMinimapMap } from './utils/mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { UpdateController, WallController } from '../controllers';
-import { TileType, WallType, /*LeaveReason*/ } from '../../common/interfaces/interfaces';
+import { ServerFlags, TileType, WallType, /*LeaveReason*/ } from '../../common/interfaces/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import { setFacingRight, setOverrideZ } from '../../common/entities/entityUtils';
 import { lDeathOutOfBounds } from '../localization/langMisc';
 import { killPlayer } from '../playerUtils';
 import { createNPCNeutral } from '../npc/NPCNeutral';
-import { point } from '../../common/utils';
-import { MapType } from '../../common/interfaces/commonInterfaces';
-//import { placeInRow } from '../mapBuildings';
+import { hasFlag, point } from '../../common/utils';
+import { Holiday, MapType, Season } from '../../common/interfaces/commonInterfaces';
+import { placeInRow } from '../mapBuildings';
 import { createCoolDownGive } from '../controllerUtils';
 //import { give } from '../controllerUtils';
 //import { give, createSign } from '../controllerUtils';
@@ -23,7 +23,24 @@ import { createCoolDownGive } from '../controllerUtils';
 //import { killPlayer } from '../playerUtils';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'jail.json'), 'utf8'));
+function removeSeasonalObjects(world: World, map: ServerMap) {
+	const remove: ServerEntity[] = [];
 
+	for (const region of map.__regions) {
+		for (const entity of region.entities) {
+			if (hasFlag(entity.serverFlags, ServerFlags.Seasonal)) {
+				remove.push(entity);
+			}
+		}
+	}
+
+	for (const entity of remove) {
+		world.removeEntity(entity, map);
+		if (entity.serverUpdate) {
+			delete entity.serverUpdate;
+		}
+	}
+}
 export function createJailMap(world: World): ServerMap {
 	const map = createServerMap('jail', MapType.Interior, 4, 3, mainMinimapMap(307, 36), TileType.None, MapUsage.Public, world);
 
@@ -34,6 +51,41 @@ export function createJailMap(world: World): ServerMap {
 	map.spawns.set('jail', rect(6, 21.5, 3, 0.5));
 
 	const { addScreen, addWorld: add } = createAddToMap(world, map);
+
+	function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holiday: Holiday) {
+		const isNewYears = holiday === Holiday.NewYears;
+		const isChristmas = holiday === Holiday.Christmas;
+
+		function add(entity: ServerEntity) {
+			entity.serverFlags! |= ServerFlags.Seasonal;
+			return world.addEntity(entity, map);
+		}
+		if (isNewYears || isChristmas) {
+			add(entities.xmasTreeTiny1(96.281, 83.208));
+			add(entities.xmasTreeTiny3(108, 20.792));
+			add(entities.xmasTreeTiny1(16.781, 235.625));
+			add(entities.xmasTreeTiny2(337.5, 251.917));
+			add(entities.xmasTreeTiny1(10.844, 20.458));
+			add(entities.giftBig1(19.531, 14.958));
+			add(entities.gift6(19.031, 15.458));
+			add(setOverrideZ(entities.gift4(11.375, 14.042), 64));
+			add(entities.giftBig2(6.906, 5.75));
+			add(setOverrideZ(entities.gift3(18.406, 20.917), 51));
+			add(entities.giftBig2(22.313, 21.292));
+			add(entities.gift1(22.875, 21.042));
+			placeInRow(3.97, 5.208, 24, 1, entities.meshuraVertical, add);
+			placeInRow(3.97, 13.208, 24, 1, entities.meshuraVertical, add);
+			placeInRow(3.97, 20.208, 24, 1, entities.meshuraVertical, add);
+		}
+	}
+	function updateSeason(world: World, map: ServerMap, season: Season, holiday: Holiday) {
+		removeSeasonalObjects(world, map);
+		addSeasonalObjects(world, map, season, holiday);
+
+		//for (const controller of map.controllers) {
+		//	controller.initialize(world.now / 1000);
+		//}
+	}
 
 	const npcs = [
 		createNPCNeutral([
@@ -62,8 +114,6 @@ export function createJailMap(world: World): ServerMap {
 		], 'batty', world),
 	];
 	npcs.forEach(npc => add(npc));
-
-	const livedin = true;
 
 	const topWall = 5;
 
@@ -133,125 +183,53 @@ export function createJailMap(world: World): ServerMap {
 	wallController.lockOuterWalls = true;
 	wallController.lockAllWalls = true;
 
+	add(entities.posterTwilightTall(17.50000, 20.125));
 
-	if (livedin) {
-		add(entities.posterTwilightTall(17.50000, 20.125));
+	add(entities.jailBarsDoor(14.78125, 8.75));
+	add(entities.jailBarsDoor(25.0625, 8.75));
 
-		add(entities.jailBarsDoor(14.78125, 8.75));
-		add(entities.jailBarsDoor(25.0625, 8.75));
+	add(entities.jailDoorwayWall(4.938, 13.125));
 
-		//add(entities.jailHoleBig(4.09375, 13.125));
-		add(entities.jailDoorwayWall(4.938, 13.125));
+	add(entities.kuler(11.5, 20.75));
+	add(entities.powergenerator1(27.28125, 19.5));
 
-		add(entities.kuler(11.5, 20.75));
-		add(entities.powergenerator1(27.28125, 19.5));
+	add(entities.mrebox(27.21875, 6.417));
+	add(entities.mrebox(23.625, 8.375));
+	add(entities.mreboxTall(23.59375, 8.375));
+	add(entities.mreboxTall2(27.15625, 7.000));
 
-		add(entities.mrebox(27.21875, 6.417));
-		add(entities.mrebox(23.625, 8.375));
-		add(entities.mreboxTall(23.59375, 8.375));
-		add(entities.mreboxTall2(27.15625, 7.000));
+	add(setOverrideZ(entities.ammoCrateGreenText(18.063, 20.875), 28));
+	add(setOverrideZ(entities.ammoCrateBrown(18.063, 20.875), 14));
+	add(entities.ammoCrateGreenText(18.063, 20.875));
+	add(setOverrideZ(entities.ammoCrateGreen(16.5, 20.792), 14));
+	add(entities.ammoCrateBrownText(16.5, 20.792));
+	add(setOverrideZ(entities.ammoCrateBrownText(22.563, 13.792), 23)); //on table
+	add(entities.ammoCrateGreen(9.219, 12.75));
+	add(setOverrideZ(entities.ammoCrateGreen(12.875, 8.417), 14));
+	add(entities.ammoCrateBrown(12.875, 8.417));
+	add(setOverrideZ(entities.ammoCrateBrown(23.875, 20.292), 11)); //on benches
 
-		add(setOverrideZ(entities.ammoCrateGreenText(18.063, 20.875), 28));
-		add(setOverrideZ(entities.ammoCrateBrown(18.063, 20.875), 14));
-		add(entities.ammoCrateGreenText(18.063, 20.875));
-		add(setOverrideZ(entities.ammoCrateGreen(16.5, 20.792), 14));
-		add(entities.ammoCrateBrownText(16.5, 20.792));
-		add(setOverrideZ(entities.ammoCrateBrownText(22.563, 13.792), 23)); //on table
-		add(entities.ammoCrateGreen(9.219, 12.75));
-		add(setOverrideZ(entities.ammoCrateGreen(12.875, 8.417), 14));
-		add(entities.ammoCrateBrown(12.875, 8.417));
-		add(setOverrideZ(entities.ammoCrateBrown(23.875, 20.292), 11)); //on benches
+	add(setOverrideZ(entities.ammobox2(22.938, 20.292), 10));
 
-		add(setOverrideZ(entities.ammobox2(22.938, 20.292), 10));
-
-		add(entities.bedroll(27.375, 7.375));
+	add(entities.bedroll(27.375, 7.375));
 
 
-		add(entities.floorlampOn(16.625, 14.125));
+	add(entities.floorlampOn(16.625, 14.125));
 
-
-		add(entities.table1metalstableonlyDouble(10.25, 9.625));
-		add(entities.gunsmithRifleFlippedTall(10.21875, 9.833333333333334));
-		add(entities.stableLibraryBookOpen2(11.34375, 9.583333333333334));
-		add(entities.floorlampOn(11.25, 9.25));
-		add(setFacingRight(entities.stableLabPencil2(11.75, 9.625)));
-		add(entities.radiosetFullTall1(21.188, 15.292));
-		add(entities.gascanLeftLongAngleTall1(22.5625, 20.291666666666668));
-		add(setOverrideZ(entities.crateEnclave(22.281, 5.833), 9));
-		add(entities.crateEnclave(22.281, 5.833));
-		add(entities.crateEnclave(4.84375, 5.792));
-		add(entities.toysPosters(20.500, 5.125));
-		add(entities.clock1(16.219, 5.125));
-		add(entities.stableLibraryBookOpen3Tall(12.375, 5.167));
-		add(entities.crowbarTall(4.813, 5.833));
-	} else {
-		add(entities.posterTwilightTall(19.375, 5.125));
-
-		add(entities.retrochairrightB(22.15625, 7.125));
-		add(entities.trashCan4(20.84375, 5.458));
-		add(entities.trashCan1(18.68750, 5.208));
-		add(entities.trashCan6(18.56250, 5.375));
-		add(entities.stableLibraryBookOpen1(19.75, 5.167));
-		add(entities.crate3BSide(22.46875, 6.125));
-		add(entities.clock1(20.84375, 5.125));
-		//add(entities.emptyglass(19.84375, 5.208));
-		add(entities.gascanRightLongAngle(22.21875, 6.5));
-		add(entities.kuler(21.75, 5.75));
-		add(entities.trashBychki3(20.71875, 6.542));
-
-
-		add(entities.lanternOn(5.25, 13.5));
-
-		add(entities.jailDoorwayWall(4.9375, 13.125));
-		add(entities.jailDoor(5.28125, 13.084));
-
-		add(entities.jailDoor(25.34375, 20.084));
-
-
-		add(entities.jailBarsDoor(16.15625, 8.75));
-		add(entities.jailBarsDoor(26.21875, 8.75));
-		add(entities.bloodwall3(26.06250, 5.125));
-		add(entities.bloodfloor2(25.50000, 5.250));
-		add(entities.bloodfloor3(25.21875, 5.083));
-		add(entities.bloodwall1(25.46875, 5.208));
-		add(entities.deadPony2(14.09375, 6.750));
-		add(entities.skull2(13.46875, 6.958));
-		add(entities.bloodfloor2(13.15625, 6.792));
-		add(entities.bloodfloor3(12.75000, 6.708));
-		add(entities.skeleton2(16.12500, 7.875));
-		add(entities.skeleton1(26.06250, 5.375));
-		add(entities.skull4(26.12500, 5.417));
-		add(entities.graffitiA2(24.00000, 5.125));
-		add(entities.plateGray(24.00000, 7.292));
-		add(setFacingRight(entities.radroachDead(24.53125, 7.583)));
-		add(setFacingRight(entities.skeleton1(27.31250, 14.208)));
-		add(entities.shells7(26.25000, 14.958));
-		add(setFacingRight(entities.pistol9mm(27.09375, 14.583)));
-		add(entities.bloodfloor2(26.62500, 13.958));
-		add(entities.bloodfloor3(25.93750, 14.292));
-		add(entities.bloodfloor2(26.43750, 14.083));
-		add(entities.bloodwall2(25.28125, 14.000));
-
-		add(entities.trigger4x4(4, 5)).trigger = (_, client) => {
-			killPlayer(client, lDeathOutOfBounds);
-		};
-		add(entities.trigger4x4(8, 5)).trigger = (_, client) => {
-			killPlayer(client, lDeathOutOfBounds);
-		};
-		add(entities.trigger4x4(4, 9)).trigger = (_, client) => {
-			killPlayer(client, lDeathOutOfBounds);
-		};
-		add(entities.trigger4x4(8, 9)).trigger = (_, client) => {
-			killPlayer(client, lDeathOutOfBounds);
-		};
-
-		add(entities.trigger3x3(26.5, 13)).trigger = (_, client) => {
-			killPlayer(client, lDeathOutOfBounds);
-		};
-		add(entities.trigger4x4(25, 16)).trigger = (_, client) => {
-			killPlayer(client, lDeathOutOfBounds);
-		};
-	}
+	add(entities.table1metalstableonlyDouble(10.25, 9.625));
+	add(entities.gunsmithRifleFlippedTall(10.21875, 9.833333333333334));
+	add(entities.stableLibraryBookOpen2(11.34375, 9.583333333333334));
+	add(entities.floorlampOn(11.25, 9.25));
+	add(setFacingRight(entities.stableLabPencil2(11.75, 9.625)));
+	add(entities.radiosetFullTall1(21.188, 15.292));
+	add(entities.gascanLeftLongAngleTall1(22.5625, 20.291666666666668));
+	add(setOverrideZ(entities.crateEnclave(22.281, 5.833), 9));
+	add(entities.crateEnclave(22.281, 5.833));
+	add(entities.crateEnclave(4.84375, 5.792));
+	add(entities.toysPosters(20.500, 5.125));
+	add(entities.clock1(16.219, 5.125));
+	add(entities.stableLibraryBookOpen3Tall(12.375, 5.167));
+	add(entities.crowbarTall(4.813, 5.833));
 
 	add(entities.jailBarsDoor(19.75, 8.75));
 	add(entities.jailBarsWallLong(13.78125, 8.75));
@@ -417,23 +395,10 @@ export function createJailMap(world: World): ServerMap {
 		addSpawnPointIndicators(world, map);
 	}
 
+	updateSeason(world, map, world.season, world.holiday);
+	map.updateMap = (world: World, map: ServerMap, season: Season, holiday: Holiday) => {
+		updateSeason(world, map, season, holiday);
+	};
 
-	//TODO
-	//! TODO - put under season flag
-	/*add(entities.xmasTreeTiny1(96.281, 83.208));
-	add(entities.xmasTreeTiny3(108, 20.792));
-	add(entities.xmasTreeTiny1(16.781, 235.625));
-	add(entities.xmasTreeTiny2(337.5, 251.917));
-	add(entities.xmasTreeTiny1(10.844, 20.458));
-	add(entities.giftBig1(19.531, 14.958));
-	add(entities.gift6(19.031, 15.458));
-	add(setOverrideZ(entities.gift4(11.375, 14.042), 64));
-	add(entities.giftBig2(6.906, 5.75));
-	add(setOverrideZ(entities.gift3(18.406, 20.917), 51));
-	add(entities.giftBig2(22.313, 21.292));
-	add(entities.gift1(22.875, 21.042));
-	placeInRow(3.97, 5.208, 24, 1, entities.meshuraVertical, add);
-	placeInRow(3.97, 13.208, 24, 1, entities.meshuraVertical, add);
-	placeInRow(3.97, 20.208, 24, 1, entities.meshuraVertical, add);*/
 	return map;
 }
