@@ -157,6 +157,8 @@ function addInteract(
 	mapBowl(entities.drinkWorldWaterBottle(x, y),		entities.drinkWaterBottleFreeHeld(x, y).type,		entities.drinkPlateWaterBottle.type);
 	mapBowl(r(entities.drinkWorldMug(x, y)),			entities.drinkMugFreeHeld(x, y).type,				entities.drinkPlateMug.type);
 	mapBowl(entities.drinkWorldGlassLemonade(x, y),		entities.drinkGlassLemonadeFreeHeld(x, y).type,		entities.drinkPlateGlassLemonade.type);
+	mapBowl(entities.drinkWorldGlassWater(x, y),		entities.drinkGlassWaterFreeHeld(x, y).type,		entities.drinkPlateGlassWater.type);
+	mapBowl(entities.drinkWorldGlassEmpty(x, y),		entities.drinkGlassEmptyFreeHeld(x, y).type,		entities.drinkPlateGlassEmpty.type);
 	//mapBowl(entities.drinkWorldGlassWater(x, y),		entities.drinkGlassWaterFreeHeld(x, y).type,		entities.drinkPlateGlassWater.type);
 	//mapBowl(entities.drinkWorldGlassEmpty(x, y),		entities.drinkGlassEmptyFreeHeld(x, y).type,		entities.drinkPlateGlassEmpty.type);
 

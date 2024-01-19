@@ -48,7 +48,8 @@ export const drinkPlateLemonadeBottle = collectable(n('drinkPlateLemonadeBottle'
 export const drinkPlateWaterBottle = collectable(n('drinkPlateWaterBottle'), sprites.drinksNew1$plate_water, 0, mixPickable(22, 47));
 export const drinkPlateMug = collectable(n('drinkPlateMug'), sprites.drinksNew1$plate_mug, 0, mixPickable(22, 47));
 export const drinkPlateGlassLemonade = collectable(n('drinkPlateGlassLemonade'), sprites.drinksNew1$plate_glassFilled, 1, mixPickable(22, 47));
-
+export const drinkPlateGlassWater = collectable(n('drinkPlateGlassWater'), sprites.drinksNew1$plate_glassFilled, 0, mixPickable(22, 47));
+export const drinkPlateGlassEmpty = collectable(n('drinkPlateGlassEmpty'), sprites.drinksNew1$plate_glass, 0, mixPickable(22, 47));
 
 export const beermug1BarrelInteractible = registerMix(n('beermug1BarrelInteractible'), mixInteract(-15, -13, 30, 24, 2));
 export const beermug1 = collectable(n('beermug1'), sprites.drinksNew1$oldUnchanged_beermugEmpty, 0, mixPickable(27, 49), interactAreaMugs);
