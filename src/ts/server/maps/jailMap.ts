@@ -1,26 +1,19 @@
 import * as fs from 'fs';
 import { pathTo } from '../paths';
-//import { sample } from 'lodash';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
 import { addSpawnPointIndicators, createAddToMap, mainMinimapMap } from './utils/mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { UpdateController, WallController } from '../controllers';
-import { ServerFlags, TileType, WallType, /*LeaveReason*/ } from '../../common/interfaces/interfaces';
+import { ServerFlags, TileType, WallType } from '../../common/interfaces/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import { setFacingRight, setOverrideZ } from '../../common/entities/entityUtils';
-import { lDeathOutOfBounds } from '../localization/langMisc';
-import { killPlayer } from '../playerUtils';
 import { createNPCNeutral } from '../npc/NPCNeutral';
 import { hasFlag, point } from '../../common/utils';
 import { Holiday, MapType, Season } from '../../common/interfaces/commonInterfaces';
 import { placeInRow } from '../mapBuildings';
 import { createCoolDownGive } from '../controllerUtils';
-//import { give } from '../controllerUtils';
-//import { give, createSign } from '../controllerUtils';
-//import { holdItem, unholdItem } from '../playerUtils';
-//import { killPlayer } from '../playerUtils';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'jail.json'), 'utf8'));
 function removeSeasonalObjects(world: World, map: ServerMap) {
