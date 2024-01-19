@@ -1963,6 +1963,10 @@ export interface PonyInfoBase<T, SET> {
 	unlockBottomBackLegArmorAccessory: boolean | undefined;
 	backAccessory: SET | undefined;
 	waistAccessory: SET | undefined;
+
+	matchWaistAccessories: boolean | undefined;
+	waistAccessoryRight: SET | undefined;
+
 	waistBattleAccessory: SET | undefined;
 	waistGunAccessory: SET | undefined;
 	chestAccessory: SET | undefined;

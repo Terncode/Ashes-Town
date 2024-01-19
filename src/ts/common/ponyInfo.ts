@@ -27,6 +27,7 @@ const bottomBackLegArmorAccessories = sprites.bottomFrontLegArmorAccessories[1] 
 const frontLegSleeves = sprites.frontLegSleeves[1] as ColorExtraSets;
 const backLegSleeves = sprites.backLegSleeves[1] as ColorExtraSets;
 const waistGunAccessories = sprites.waistGunAccessories[1] as ColorExtraSets;
+const waistAccessories = sprites.waistAccessories[1] as ColorExtraSets;
 
 type Arr<T> = (T | undefined)[] | undefined;
 type PonyInfoGeneric<T> = PonyInfoBase<T, SpriteSet<T>>;
@@ -111,6 +112,9 @@ export function createBasePony(): PonyInfo {
 		unlockBottomBackLegArmorAccessory: false,
 		backAccessory: spriteSet(0, false, 'ee82ee'),
 		waistAccessory: spriteSet(0, false, '95856f', ['674b43', '4f4f4f', '525252', 'c37850', '313131', '42486f', '8a3d34']),
+		waistAccessoryRight: spriteSet(0, false, '95856f', ['674b43', '4f4f4f', '525252', 'c37850', '313131', '42486f', '8a3d34']),
+		matchWaistAccessories: true,
+
 		waistBattleAccessory: spriteSet(0, false, '95856f', ['674b43', '4f4f4f', '525252', '222222', '8a3d34', '4f4f4f', '4f4f4f']),
 		waistGunAccessory: spriteSet(0, false, '915d00', ['443834', '4f4f4f', '4f4f4f', '222222', '8a3d34', '4f4f4f', '8a3d34']),
 		bodyExtras: spriteSet(0, true, 'ff0000', ['800000', '32cd32', 'da70d6', 'dc143c', '7fffd4', 'ffff00', '0000ff']),
@@ -375,6 +379,8 @@ function syncLockedBasePonyInfo<T>(
 	syncLockedSpriteSet<T>(info.backLegArmorAccessoryRight, customOutlines, fillToOutline);
 	syncLockedSpriteSet<T>(info.bottomBackLegArmorAccessory, customOutlines, fillToOutline);
 	syncLockedSpriteSet<T>(info.bottomBackLegArmorAccessoryRight, customOutlines, fillToOutline);
+	syncLockedSpriteSet<T>(info.waistAccessory, customOutlines, fillToOutline);
+	syncLockedSpriteSet<T>(info.waistAccessoryRight, customOutlines, fillToOutline);
 
 	if (info.chestAccessory && !(info.sleeveAccessory || info.sleeveAccessoryRight) && includes(SLEEVED_ACCESSORIES, info.chestAccessory.type)) {
 		info.sleeveAccessory, info.sleeveAccessoryRight = {
@@ -672,7 +678,14 @@ export function toPaletteGeneric<T>(
 		unlockBackLegArmorAccessory: info.unlockBackLegArmorAccessory,
 		unlockBottomBackLegArmorAccessory: info.unlockBottomBackLegArmorAccessory,
 		backAccessory: toSet(info.backAccessory, mergedBackAccessories),
-		waistAccessory: toSet(info.waistAccessory, sprites.waistAccessories[1]),
+
+		waistAccessory: toSet(
+			info.waistAccessory, waistAccessories),
+		waistAccessoryRight: toSet(
+			info.matchWaistAccessories ? info.waistAccessoryRight : info.waistAccessory, waistAccessories),
+
+		matchWaistAccessories: info.matchWaistAccessories,
+
 		waistBattleAccessory: toSet(info.waistBattleAccessory, sprites.waistBattleAccessories[1]),
 		waistGunAccessory: toSet(info.waistGunAccessory, waistGunAccessories),
 		chestAccessory: toSet(info.chestAccessory, mergedChestAccessories),

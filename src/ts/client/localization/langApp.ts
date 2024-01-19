@@ -540,6 +540,18 @@ export const lCharSameAccessory = DefinedLocalization.define({
 	default: 'Use the same accessory',
 	ru: 'Исп. одинаковые аксессуары',
 });
+export const lCharMatchWaistAccessories = DefinedLocalization.define({
+	default: 'Match waist accessories',
+	ru: 'Одинаковые аксессуары на пояс',
+});
+export const lCharWaistAccessoryLeft = DefinedLocalization.define({
+	default: 'Waist (left)',
+	ru: 'Пояс (слева)',
+});
+export const lCharWaistAccessoryRight = DefinedLocalization.define({
+	default: 'Waist (right)',
+	ru: 'Пояс (справа)',
+});
 export const lCharColorPattern = DefinedLocalization.define({
 	default: 'Color pattern',
 	'en-gb': 'Colour pattern',

@@ -371,6 +371,12 @@ export class Character implements OnInit, OnDestroy {
 	}
 	set lockBackHooves(value) {
 		this.info.unlockBackHooves = !value;
+	}
+	get lockWaistAccessories() {
+		return !this.info.matchWaistAccessories;
+	}
+	set lockWaistAccessories(value) {
+		this.info.matchWaistAccessories = !value;
 	icon(id: string) {
 		return getProviderIcon(id);
 	}
