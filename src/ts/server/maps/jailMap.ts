@@ -15,7 +15,7 @@ import { killPlayer } from '../playerUtils';
 import { createNPCNeutral } from '../npc/NPCNeutral';
 import { point } from '../../common/utils';
 import { MapType } from '../../common/interfaces/commonInterfaces';
-import { placeInRow } from '../mapBuildings';
+//import { placeInRow } from '../mapBuildings';
 import { createCoolDownGive } from '../controllerUtils';
 //import { give } from '../controllerUtils';
 //import { give, createSign } from '../controllerUtils';
