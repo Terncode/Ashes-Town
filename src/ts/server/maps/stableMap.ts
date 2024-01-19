@@ -164,7 +164,7 @@ export function createStableMap(world: World): ServerMap {
 	//add(entities.triggerHouseDoor(41.5, 24.75)).trigger = (_, client) => goToMap(world, client, 'stable2', 'stableFloor2Right');
 	add(entities.stableElevatorShadow(40.969, 25.875));
 
-	add(setOverrideZ(entities.drinkWorldMug(33.875, 21.083), 8)).interact = createCoolDownGive(entities.drinkMugFreeHeld.type);
+	add(setOverrideZ(entities.drinkWorldMug(33.875, 21.083), 8)).interact = createCoolDownGive(entities.drinkInvMugHeld.type);
 	add(entities.teapot1tall(34.53125, 43.125)).interact = createCoolDownGive(entities.teapot1heldFree.type);
 
 	const hvoid = createHoverVoid(world, map);

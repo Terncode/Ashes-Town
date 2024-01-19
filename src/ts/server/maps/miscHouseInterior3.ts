@@ -114,7 +114,7 @@ export function createHouseInterior3(world: World): ServerMap {
 	wallController.lockAllWalls = true;
 
 	add(entities.fridgeHugeOldFront(13.969, 6.25));
-	add(setFacingRight(setOverrideZ(entities.drinkWorldMug(12.344, 12.792), 48))).interact = createCoolDownGive(entities.drinkMugFreeHeld.type);
+	add(setFacingRight(setOverrideZ(entities.drinkWorldMug(12.344, 12.792), 48))).interact = createCoolDownGive(entities.drinkInvMugHeld.type);
 	add(entities.benchtableTableRuinedSmaller(13.15625, 12.75));
 	add(entities.benchtableTaburet (11.59375, 10.625));
 	add(entities.benchtableTaburet (14.09375, 10.375));

@@ -332,10 +332,10 @@ export function createJailMap(world: World): ServerMap {
 	add(entities.plateGrayTall1(21.250, 13.792));
 	add(entities.plateGrayTall1(9.78125, 14.291666666666666));
 	addScreen(setOverrideZ(entities.drinkWorldSparkleCola(305, 328), 25));
-	addScreen(setOverrideZ(entities.drinkWorldMug(333, 328), 20)).interact = createCoolDownGive(entities.drinkMugFreeHeld.type);
-	addScreen(setOverrideZ(entities.drinkWorldMug(554, 333), 15)).interact = createCoolDownGive(entities.drinkMugFreeHeld.type);
-	addScreen(setFacingRight(setOverrideZ(entities.drinkWorldMug(754, 367), 99))).interact = createCoolDownGive(entities.drinkMugFreeHeld.type);
-	addScreen(setOverrideZ(entities.drinkWorldMug(687, 430), 32)).interact = createCoolDownGive(entities.drinkMugFreeHeld.type);
+	addScreen(setOverrideZ(entities.drinkWorldMug(333, 328), 20)).interact = createCoolDownGive(entities.drinkInvMugHeld.type);
+	addScreen(setOverrideZ(entities.drinkWorldMug(554, 333), 15)).interact = createCoolDownGive(entities.drinkInvMugHeld.type);
+	addScreen(setFacingRight(setOverrideZ(entities.drinkWorldMug(754, 367), 99))).interact = createCoolDownGive(entities.drinkInvMugHeld.type);
+	addScreen(setOverrideZ(entities.drinkWorldMug(687, 430), 32)).interact = createCoolDownGive(entities.drinkInvMugHeld.type);
 
 	add(entities.tableL2(21.87500, 17.875));
 	add(entities.tableL2(18.00000, 17.958));

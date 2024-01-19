@@ -4,6 +4,7 @@ import { mixPickable, mixFlags, mixInteract, mixOrder } from '../mixins';
 import { collectable, n, doodad, registerMix } from '../register';
 
 const interactArea = mixInteract(-6, -18, 14, 22, 2);
+const interactAreaMugs = mixInteract(-6, -14, 14, 18, 2);
 //! Invetory drinks
 export const waterInv = collectable(n('water-inv'), sprites.drinksNew1$held_water, 0, mixPickable(30, 48), mixFlags(EntityFlags.Usable));
 export const sparklecola1Inv = collectable(n('sparklecola1-inv'), sprites.drinksNew1$held_sparklecola, 0, mixPickable(31, 48), mixFlags(EntityFlags.Usable));
@@ -16,6 +17,7 @@ export const bottle1Inv = collectable(n('bottle1-inv'), sprites.drinksNew1$held_
 export const bottle2Inv = collectable(n('bottle2-inv'), sprites.drinksNew1$held_beer, 1, mixPickable(29, 46), mixFlags(EntityFlags.Usable));
 export const vodka1Inv = collectable(n('vodka1-inv'), sprites.drinksNew1$held_vodka, 0, mixPickable(29, 48), mixFlags(EntityFlags.Usable));
 export const evergrain1Inv = collectable(n('evergrain1-inv'), sprites.drinksNew1$held_evergrain, 0, mixPickable(29, 48), mixFlags(EntityFlags.Usable));
+export const drinkInvMugHeld = collectable(n('drinkInvMugHeld'), sprites.drinksNew1$held_mug, 0, mixPickable(26, 46));
 //! FREE held drinks
 export const drinkWaterBottleFreeHeld = collectable(n('drinkWaterBottleFreeHeld'), sprites.drinksNew1$held_water, 0, mixPickable(30, 48), mixFlags(EntityFlags.Usable));
 export const drinkSparkleColaFreeHeld = collectable(n('drinkSparkleColaFreeHeld'), sprites.drinksNew1$held_sparklecola, 0, mixPickable(31, 48), mixFlags(EntityFlags.Usable));
@@ -34,7 +36,7 @@ export const drinkGlassWaterFreeHeld = collectable(n('drinkGlassWaterFreeHeld'),
 export const drinkGlassLemonadeFreeHeld = collectable(n('drinkGlassLemonadeFreeHeld'), sprites.drinksNew1$held_glassFilled, 1, mixPickable(30, 49), mixFlags(EntityFlags.Usable));
 
 //x more = right        y more = down
-export const drinkPlateEmpty = collectable(n('drinkPlateEmpty'), sprites.food$emptyPlates_plateEmpty, 1, mixPickable(22, 47));
+export const drinkPlateEmpty = collectable(n('drinkPlateEmpty'), sprites.food$emptyPlates_plateEmptyHeld, 1, mixPickable(22, 47));
 export const drinkPlateSparkleCola = collectable(n('drinkPlateSparkleCola'), sprites.drinksNew1$plate_sparklecola, 0, mixPickable(22, 47));
 export const drinkPlateWhiskey = collectable(n('drinkPlateWhiskey'), sprites.drinksNew1$plate_whiskey, 0, mixPickable(22, 47));
 export const drinkPlateBeerGreen = collectable(n('drinkPlateBeerGreen'), sprites.drinksNew1$plate_beer, 0, mixPickable(22, 47));
@@ -50,9 +52,9 @@ export const drinkPlateGlassLemonade = collectable(n('drinkPlateGlassLemonade'),
 
 
 export const beermug1BarrelInteractible = registerMix(n('beermug1BarrelInteractible'), mixInteract(-15, -13, 30, 24, 2));
-export const beermug1 = collectable(n('beermug1'), sprites.drinksNew1$oldUnchanged_beermugEmpty, 0, mixPickable(27, 49), interactArea);
-export const beermug2 = collectable(n('beermug2'), sprites.drinksNew1$oldUnchanged_beermugHalf, 0, mixPickable(27, 49), mixFlags(EntityFlags.Usable), interactArea);
-export const beermug3 = collectable(n('beermug3'), sprites.drinksNew1$oldUnchanged_beermugFull, 0, mixPickable(27, 49), mixFlags(EntityFlags.Usable), interactArea);
+export const beermug1 = collectable(n('beermug1'), sprites.drinksNew1$oldUnchanged_beermugEmpty, 0, mixPickable(27, 49), interactAreaMugs);
+export const beermug2 = collectable(n('beermug2'), sprites.drinksNew1$oldUnchanged_beermugHalf, 0, mixPickable(27, 49), mixFlags(EntityFlags.Usable), interactAreaMugs);
+export const beermug3 = collectable(n('beermug3'), sprites.drinksNew1$oldUnchanged_beermugFull, 0, mixPickable(27, 49), mixFlags(EntityFlags.Usable), interactAreaMugs);
 
 
 // ! new
@@ -60,7 +62,7 @@ export const drinkWorldSparkleCola = doodad(n('drinkWorldSparkleCola'), sprites.
 export const drinkWorldSugarBombs = doodad(n('drinkWorldSugarBombs'), sprites.drinksNew1_sugarbombs, 3, 17, 0, mixOrder(1), interactArea);
 export const drinkWorldDrapis = doodad(n('drinkWorldDrapis'), sprites.drinksNew1_drapis, 3, 17, 0, mixOrder(1), interactArea);
 export const drinkWorldLemonadeBottle = doodad(n('drinkWorldLemonadeBottle'), sprites.drinksNew1_lemonade, 3, 17, 0, mixOrder(1), interactArea);
-export const drinkWorldMug = doodad(n('drinkWorldMug'), sprites.drinksNew1_mug, 4, 10, 0, mixOrder(1), interactArea);
+export const drinkWorldMug = doodad(n('drinkWorldMug'), sprites.drinksNew1_mug, 4, 10, 0, mixOrder(1), interactAreaMugs);
 export const drinkWorldWaterBottle = doodad(n('drinkWorldWaterBottle'), sprites.drinksNew1_water, 3, 16, 0, mixOrder(1), interactArea);
 export const drinkWorldWhiskey = doodad(n('drinkWorldWhiskey'), sprites.drinksNew1_whiskey, 3, 14, 0, mixOrder(1), interactArea);
 export const drinkWorldBeerGreen = doodad(n('drinkWorldBeerGreen'), sprites.drinksNew1_beer, 3, 14, 0, mixOrder(1), interactArea);
