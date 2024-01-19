@@ -8,7 +8,7 @@ import * as entities from '../../common/entities';
 import {
 	addSpawnPointIndicators, pickEntity,
 	pickCap, pickCapPurse, pickCapMedkit, createRadroach, removeSeasonalObjects,
-	cycleEntity, pickUpEntity, createAnimatedSkeleton, createLandmine, convertToKillable, mainMinimapMap, createAddToMap } from './utils/mapUtils';
+	cycleEntity, pickUpEntity, createAnimatedSkeleton, createLandmine, convertToKillable, mainMinimapMap, createAddToMap, createKuler } from './utils/mapUtils';
 import {
 	createWoodenFenceMaker, createBarberedFence, createParkFenceMaker, createStoneWallFenceMaker, createSignWithText, createCoolDownGive
 } from '../controllerUtils';
@@ -9366,7 +9366,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.shells7(292.375, 38.125));
 	add(entities.shells7(293.281, 37.958));
 	add(setFacingRight(entities.shells7(291.781, 37.333)));
-	add(entities.kuler(310.625, 47));
+	createKuler(310.625, 47, add);
 	addScreen(entities.drinkWorldGlassWater(9952, 1139)).interact = createCoolDownGive(entities.drinkGlassWaterFreeHeld.type);
 	addScreen(entities.drinkWorldGlassEmpty(9969, 1140)).interact = createCoolDownGive(entities.drinkGlassEmptyFreeHeld.type);
 	addScreen(entities.drinkWorldGlassEmpty(9960, 1130)).interact = createCoolDownGive(entities.drinkGlassEmptyFreeHeld.type);
