@@ -124,7 +124,7 @@ function addInteract(
 			interactibleHeight = 10;
 			break;
 		case 'tallest':
-			interactibleHeight = 20;
+			interactibleHeight = 42;
 			break;
 	}
 	// WHATS THE DIFFERENCE BETWEEN "IF" AND "SWITCH / CASE" ??? RESULTS ARE THE SAME
@@ -319,15 +319,15 @@ export function createSaloonMap(world: World): ServerMap {
 	addScreen(setOverrideZ(entities.beermug1(689, 163), 64));
 	addScreen(setFacingRight(setOverrideZ(entities.beermug1(680, 164), 58)));
 
-	addInteract(add, remove, 12.65625, 6.7917, 'tallest'); //! tallest
-	addInteract(add, remove, 13.65625, 6.84, 'tallest'); //! tallest
-	addInteract(add, remove, 14.65625, 6.84, 'tallest'); //! tallest
-	addInteract(add, remove, 15.65625, 6.875, 'tallest'); //! tallest
-	addInteract(add, remove, 16.65625, 6.84, 'tallest'); //! tallest
-	addInteract(add, remove, 17.65625, 6.7917, 'tallest'); //! tallest
-	addInteract(add, remove, 18.65625, 6.875, 'tallest'); //! tallest
-	addInteract(add, remove, 19.65625, 6.7917, 'tallest'); //! tallest
-	addInteract(add, remove, 20.65625, 6.875, 'tallest'); //! tallest
+	addInteract(add, remove, 405, 163, 'tallest'); //! tallest
+	addInteract(add, remove, 437, 164, 'tallest'); //! tallest
+	addInteract(add, remove, 469, 164, 'tallest'); //! tallest
+	addInteract(add, remove, 501, 165, 'tallest'); //! tallest
+	addInteract(add, remove, 533, 164, 'tallest'); //! tallest
+	addInteract(add, remove, 565, 163, 'tallest'); //! tallest
+	addInteract(add, remove, 597, 165, 'tallest'); //! tallest
+	addInteract(add, remove, 629, 163, 'tallest'); //! tallest
+	addInteract(add, remove, 661, 165, 'tallest'); //! tallest
 
 
 	const saloonSofa = (x: number, y: number) => {
