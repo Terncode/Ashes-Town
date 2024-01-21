@@ -9,7 +9,7 @@ import { parseColorFast, colorToHexRGB, darkenForOutline, parseColor, makeTransp
 import { BLACK, fillToOutline, fillToOutlineColor, WHITE, TRANSPARENT, fillToOutlineWithDarkenAlpha, fillToOutlineAlpha } from './colors';
 import {
 	mergedManes, mergedBackManes, mergedFacialHair, mergedMasks, mergedEarAccessories, mergedChestAccessories,
-	SLEEVED_ACCESSORIES, mergedBackAccessories, mergedExtraAccessories, mergedHeadAccessories, mergedBodyExtras, SLEEVED_BACK_ACCESSORIES, BATTLE_SADDLE, mergedNeckAccessories
+	SLEEVED_ACCESSORIES, mergedBackAccessories, mergedExtraAccessories, mergedHeadAccessories, mergedBodyExtras, SLEEVED_BACK_ACCESSORIES, BATTLE_SADDLE, mergedNeckAccessories, mergedWaistAccessories
 } from '../client/ponyUtils';
 import { mockPaletteManager } from './paletteManager';
 
@@ -680,9 +680,9 @@ export function toPaletteGeneric<T>(
 		backAccessory: toSet(info.backAccessory, mergedBackAccessories),
 
 		waistAccessory: toSet(
-			info.waistAccessory, sprites.waistAccessories[1]),
+			info.waistAccessory, mergedWaistAccessories),
 		waistAccessoryRight: toSet(
-			info.matchWaistAccessories ? info.waistAccessoryRight : info.waistAccessory, sprites.waistAccessories[1]),
+			info.matchWaistAccessories ? info.waistAccessoryRight : info.waistAccessory, mergedWaistAccessories),
 
 		matchWaistAccessories: info.matchWaistAccessories,
 
