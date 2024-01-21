@@ -105,9 +105,6 @@ function omitGuns(info: PonyInfoNumber) {
 	return !info.waistBattleAccessory || !includes(BATTLE_SADDLE, toInt(info.waistBattleAccessory.type));
 }
 
-function omitWaistAccessory(info: PonyInfoNumber) {
-	return !info.waistAccessory;
-}
 
 //function omitFrontHooves(info: PonyInfoNumber) {
 //	return empty(info.frontHooves) && emptyOrUnlocked(info.backHooves);
@@ -143,7 +140,7 @@ const setFields: SetDefinition[] = [
 	{ name: 'frontLegAccessory', sets: sprites.frontLegAccessories[1]! },
 	{ name: 'backLegAccessory', sets: sprites.backLegAccessories[1]!, omit: info => !!info.lockBackLegAccessory },
 	{ name: 'backAccessory', sets: mergedBackAccessories! },
-	{ name: 'waistAccessory', sets: mergedWaistAccessories!, omit: omitWaistAccessory },
+	{ name: 'waistAccessory', sets: mergedWaistAccessories! },
 	{ name: 'chestAccessory', sets: sprites.chestAccessories[1]! },
 	{ name: 'sleeveAccessory', sets: sprites.frontLegSleeves[1]!, preserveOnZero: true, omit: omitSleeves },
 	{ name: 'head', sets: sprites.head0[1]!, preserveOnZero: true, omit: omitHead },
@@ -203,7 +200,7 @@ const setFields: SetDefinition[] = [
 
 	{
 		name: 'waistAccessoryRight',
-		sets: sprites.waistAccessories[1]!,
+		sets: mergedWaistAccessories!,
 		omit: info => !info.matchWaistAccessories,
 	},
 ];

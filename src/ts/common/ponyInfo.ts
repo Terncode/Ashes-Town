@@ -27,7 +27,7 @@ const bottomBackLegArmorAccessories = sprites.bottomFrontLegArmorAccessories[1] 
 const frontLegSleeves = sprites.frontLegSleeves[1] as ColorExtraSets;
 const backLegSleeves = sprites.backLegSleeves[1] as ColorExtraSets;
 const waistGunAccessories = sprites.waistGunAccessories[1] as ColorExtraSets;
-const waistAccessories = sprites.waistAccessories[1] as ColorExtraSets;
+//const waistAccessories = sprites.waistAccessories[1] as ColorExtraSets;
 
 type Arr<T> = (T | undefined)[] | undefined;
 type PonyInfoGeneric<T> = PonyInfoBase<T, SpriteSet<T>>;
@@ -680,9 +680,9 @@ export function toPaletteGeneric<T>(
 		backAccessory: toSet(info.backAccessory, mergedBackAccessories),
 
 		waistAccessory: toSet(
-			info.waistAccessory, waistAccessories),
+			info.waistAccessory, sprites.waistAccessories[1]),
 		waistAccessoryRight: toSet(
-			info.matchWaistAccessories ? info.waistAccessoryRight : info.waistAccessory, waistAccessories),
+			info.matchWaistAccessories ? info.waistAccessoryRight : info.waistAccessory, sprites.waistAccessories[1]),
 
 		matchWaistAccessories: info.matchWaistAccessories,
 
