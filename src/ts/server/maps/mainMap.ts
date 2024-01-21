@@ -3108,7 +3108,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.powergenerator1(53.75, 185.5));
 	add(entities.benchMetal2(52.594, 190.042));
 	add(entities.ammobox2(53.344, 188));
-	add(entities.shelterCan1C(53.156, 188.25));
+	add(entities.shelterCan1C(53.156, 188.125));
 	add(entities.trashCan1(51.75, 190.125));
 	add(entities.trashCan4(51.5, 187.333));
 	add(entities.drinkWorldSparkleCola(51.969, 190.2));
