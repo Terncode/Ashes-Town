@@ -813,6 +813,8 @@ export const sheets: (Sheet | Spacer)[] = [
 		fieldName: 'waistAccessory',
 		offsets: offsets.waistAccessoryOffsets,
 		layers: [
+			bodyLayer,
+			{ name: 'behind', set: 'waistAccessoriesBehind' },
 			{ name: 'front', set: 'waistAccessories' },
 			{
 				name: '<wing>', options: { no: NoDraw.Behind }, frame: (pony, _state, _options, x) => {
