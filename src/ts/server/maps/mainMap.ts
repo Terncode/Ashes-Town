@@ -3171,15 +3171,15 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.buildingDockRailing1(17, 194.5));
 	add(entities.buildingDockRailing1(26, 197.5));
 
-	add(entities.docksUnderwall3(30, 180));
-	add(entities.docksUnderwall3(30, 198));
-	add(entities.docksUnderwall1(20, 180));
-	add(entities.docksUnderwall1(14, 198));
-	add(entities.docksUnderwall3(35, 201));
-	add(entities.docksUnderwall1(31, 201));
-	placeInRow(21, 180, 9, 1, entities.docksUnderwall2, add);
-	placeInRow(15, 198, 15, 1, entities.docksUnderwall2, add);
-	placeInRow(32, 201, 3, 1, entities.docksUnderwall2, add);
+	add(entities.docksUnderwall3(30, 179.5));
+	add(entities.docksUnderwall3(30, 197.5));
+	add(entities.docksUnderwall1(20, 179.5));
+	add(entities.docksUnderwall1(14, 197.5));
+	add(entities.docksUnderwall3(35, 200.5));
+	add(entities.docksUnderwall1(31, 200.5));
+	placeInRow(21, 179.5, 9, 1, entities.docksUnderwall2, add);
+	placeInRow(15, 197.5, 15, 1, entities.docksUnderwall2, add);
+	placeInRow(32, 200.5, 3, 1, entities.docksUnderwall2, add);
 	add(entities.buildingDockSign2(30.531, 177));
 	add(entities.buildingDockCrate(20.719, 176.625));
 	add(entities.buildingDockCrate(21.75, 194.75));

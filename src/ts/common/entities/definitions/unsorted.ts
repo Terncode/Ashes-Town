@@ -2003,12 +2003,12 @@ export const electrostationStick = doodad(n('electrostationStick'), sprites.buil
 // Items that will render out of bounds on character editor. For these items canvas will resize its bounds to fit these items
 export const minLongSize = 310;
 
-export const docksUnderwall1 = doodad(n('docksUnderwall1'), sprites. docks_underwallLeft, 32, 0, 0,
-	mixColliderRect(-44, 0, 34, 56, false), mixFlags(EntityFlags.StaticY));
-export const docksUnderwall2 = doodad(n('docksUnderwall2'), sprites. docks_underwallMiddle, 32, 0, 0,
-	mixColliderRect(-23, 0, 13, 56, false), mixFlags(EntityFlags.StaticY));
-export const docksUnderwall3 = doodad(n('docksUnderwall3'), sprites. docks_underwallRight, 32, 0, 0,
-	mixColliderRect(-23, 0, 34, 56, false), mixFlags(EntityFlags.StaticY));
+export const docksUnderwall1 = doodad(n('docksUnderwall1'), sprites. docks_underwallLeft, 32, -12, 0,
+	mixColliderRect(-44, 12, 34, 56, false), mixFlags(EntityFlags.StaticY));
+export const docksUnderwall2 = doodad(n('docksUnderwall2'), sprites. docks_underwallMiddle, 32, -12, 0,
+	mixColliderRect(-23, 12, 13, 56, false), mixFlags(EntityFlags.StaticY));
+export const docksUnderwall3 = doodad(n('docksUnderwall3'), sprites. docks_underwallRight, 32, -12, 0,
+	mixColliderRect(-23, 12, 34, 56, false), mixFlags(EntityFlags.StaticY));
 
 export const buildingDock1 = doodad(n('buildingDock1'), sprites.building_dock2_main, 76, 279, 0, mixFlags(EntityFlags.StaticY));
 export const buildingDock2 = doodad(n('buildingDock2'), sprites.building_dock2_side, 57, 161, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-68, -90, 122, 98, true));
