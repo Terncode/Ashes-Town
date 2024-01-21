@@ -145,27 +145,27 @@ function addInteract(
 		bowlMap.set(bowlType, entity);
 	};
 	//object placed on table							object that is given upon interaction				object required for placement
-	mapBowl(entities.drinkWorldBeerGreen(x, y),			entities.drinkBeerGreenFreeHeld(x, y).type,			entities.drinkPlateBeerGreen.type);
-	mapBowl(entities.drinkWorldBeerBrown(x, y),			entities.drinkBeerBrownFreeHeld(x, y).type,			entities.drinkPlateBeerBrown.type);
-	mapBowl(entities.drinkWorldWhiskey(x, y),			entities.drinkWhiskeyFreeHeld(x, y).type,			entities.drinkPlateWhiskey.type);
-	mapBowl(entities.drinkWorldVodka(x, y),				entities.drinkVodkaFreeHeld(x, y).type,				entities.drinkPlateVodka.type);
-	mapBowl(entities.drinkWorldEvergrain(x, y),			entities.drinkEvergrainFreeHeld(x, y).type,			entities.drinkPlateEvergrain.type);
-	mapBowl(entities.drinkWorldDrapis(x, y),			entities.drinkDrapisFreeHeld(x, y).type,			entities.drinkPlateDrapis.type);
-	mapBowl(entities.drinkWorldSparkleCola(x, y),		entities.drinkSparkleColaFreeHeld(x, y).type,		entities.drinkPlateSparkleCola.type);
-	mapBowl(entities.drinkWorldLemonadeBottle(x, y),	entities.drinkLemonadeBottleFreeHeld(x, y).type,	entities.drinkPlateLemonadeBottle.type);
-	mapBowl(entities.drinkWorldSugarBombs(x, y),		entities.drinkSugarBombsFreeHeld(x, y).type,		entities.drinkPlateSugarBombs.type);
-	mapBowl(entities.drinkWorldWaterBottle(x, y),		entities.drinkWaterBottleFreeHeld(x, y).type,		entities.drinkPlateWaterBottle.type);
-	mapBowl(r(entities.drinkWorldMug(x, y)),			entities.drinkMugFreeHeld(x, y).type,				entities.drinkPlateMug.type);
-	mapBowl(entities.drinkWorldGlassLemonade(x, y),		entities.drinkGlassLemonadeFreeHeld(x, y).type,		entities.drinkPlateGlassLemonade.type);
-	mapBowl(entities.drinkWorldGlassWater(x, y),		entities.drinkGlassWaterFreeHeld(x, y).type,		entities.drinkPlateGlassWater.type);
-	mapBowl(entities.drinkWorldGlassEmpty(x, y),		entities.drinkGlassEmptyFreeHeld(x, y).type,		entities.drinkPlateGlassEmpty.type);
+	mapBowl(setOverrideZ(entities.drinkWorldBeerGreen(x, y), interactibleHeight),			entities.drinkBeerGreenFreeHeld(x, y).type,			entities.drinkPlateBeerGreen.type);
+	mapBowl(setOverrideZ(entities.drinkWorldBeerBrown(x, y), interactibleHeight),			entities.drinkBeerBrownFreeHeld(x, y).type,			entities.drinkPlateBeerBrown.type);
+	mapBowl(setOverrideZ(entities.drinkWorldWhiskey(x, y), interactibleHeight),			entities.drinkWhiskeyFreeHeld(x, y).type,			entities.drinkPlateWhiskey.type);
+	mapBowl(setOverrideZ(entities.drinkWorldVodka(x, y), interactibleHeight),				entities.drinkVodkaFreeHeld(x, y).type,				entities.drinkPlateVodka.type);
+	mapBowl(setOverrideZ(entities.drinkWorldEvergrain(x, y), interactibleHeight),			entities.drinkEvergrainFreeHeld(x, y).type,			entities.drinkPlateEvergrain.type);
+	mapBowl(setOverrideZ(entities.drinkWorldDrapis(x, y), interactibleHeight),			entities.drinkDrapisFreeHeld(x, y).type,			entities.drinkPlateDrapis.type);
+	mapBowl(setOverrideZ(entities.drinkWorldSparkleCola(x, y), interactibleHeight),		entities.drinkSparkleColaFreeHeld(x, y).type,		entities.drinkPlateSparkleCola.type);
+	mapBowl(setOverrideZ(entities.drinkWorldLemonadeBottle(x, y), interactibleHeight),	entities.drinkLemonadeBottleFreeHeld(x, y).type,	entities.drinkPlateLemonadeBottle.type);
+	mapBowl(setOverrideZ(entities.drinkWorldSugarBombs(x, y), interactibleHeight),		entities.drinkSugarBombsFreeHeld(x, y).type,		entities.drinkPlateSugarBombs.type);
+	mapBowl(setOverrideZ(entities.drinkWorldWaterBottle(x, y), interactibleHeight),		entities.drinkWaterBottleFreeHeld(x, y).type,		entities.drinkPlateWaterBottle.type);
+	mapBowl(setOverrideZ(r(entities.drinkWorldMug(x, y)), interactibleHeight),			entities.drinkMugFreeHeld(x, y).type,				entities.drinkPlateMug.type);
+	mapBowl(setOverrideZ(entities.drinkWorldGlassLemonade(x, y), interactibleHeight),		entities.drinkGlassLemonadeFreeHeld(x, y).type,		entities.drinkPlateGlassLemonade.type);
+	mapBowl(setOverrideZ(entities.drinkWorldGlassWater(x, y), interactibleHeight),		entities.drinkGlassWaterFreeHeld(x, y).type,		entities.drinkPlateGlassWater.type);
+	mapBowl(setOverrideZ(entities.drinkWorldGlassEmpty(x, y), interactibleHeight),		entities.drinkGlassEmptyFreeHeld(x, y).type,		entities.drinkPlateGlassEmpty.type);
 	//mapBowl(entities.drinkWorldGlassWater(x, y),		entities.drinkGlassWaterFreeHeld(x, y).type,		entities.drinkPlateGlassWater.type);
 	//mapBowl(entities.drinkWorldGlassEmpty(x, y),		entities.drinkGlassEmptyFreeHeld(x, y).type,		entities.drinkPlateGlassEmpty.type);
 
 
-	mapBowl(r(entities.beermug1(x, y)),					entities.beermug1(x, y).type,						entities.beermug1.type, true);
-	mapBowl(r(entities.beermug2(x, y)),					entities.beermug2(x, y).type,						entities.beermug2.type, true);
-	mapBowl(r(entities.beermug3(x, y)),					entities.beermug3(x, y).type,						entities.beermug3.type, true);
+	mapBowl(setOverrideZ(r(entities.beermug1(x, y)), interactibleHeight),					entities.beermug1(x, y).type,						entities.beermug1.type, true);
+	mapBowl(setOverrideZ(r(entities.beermug2(x, y)), interactibleHeight),					entities.beermug2(x, y).type,						entities.beermug2.type, true);
+	mapBowl(setOverrideZ(r(entities.beermug3(x, y)), interactibleHeight),					entities.beermug3(x, y).type,						entities.beermug3.type, true);
 
 	intractableTallRect.interact = (_, client) => {
 		const hold = client.pony.options && client.pony.options.hold || 0;
@@ -321,12 +321,12 @@ export function createSaloonMap(world: World): ServerMap {
 
 	addInteract(add, remove, 405, 163, 'tallest'); //! tallest
 	addInteract(add, remove, 437, 164, 'tallest'); //! tallest
-	addInteract(add, remove, 469, 164, 'tallest'); //! tallest
+	addInteract(add, remove, 469, 164, 'tallest', true); //! tallest
 	addInteract(add, remove, 501, 165, 'tallest'); //! tallest
 	addInteract(add, remove, 533, 164, 'tallest'); //! tallest
 	addInteract(add, remove, 565, 163, 'tallest'); //! tallest
 	addInteract(add, remove, 597, 165, 'tallest'); //! tallest
-	addInteract(add, remove, 629, 163, 'tallest'); //! tallest
+	addInteract(add, remove, 629, 163, 'tallest', true); //! tallest
 	addInteract(add, remove, 661, 165, 'tallest'); //! tallest
 
 
