@@ -364,6 +364,8 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	const waistOffset = at(offsets.waistAccessoryOffsets, waistFrame)!;
 	const hasGun = gunAccessory(info.waistBattleAccessory);
 	const gun = att(guns, info.waistGunAccessory !== undefined && info.waistGunAccessory.type);
+	//const waistAccessory = info.waistAccessory ? info.waistAccessory.type : -1;
+	//const waistAccessoryBack = waistAccessory === 3 || waistAccessory === 7 ;
 
 	const maskType = info.masks ? info.masks.type : -1;
 	const headAccessoriesType = info.headAccessory ? info.headAccessory.type : -1;
@@ -465,7 +467,12 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	}
 
 	//behind
-	drawSet(batch, waistAccessories[waistFrame], flipped ? info.waistAccessory : info.waistAccessoryRight, x - 3 + waistOffset.x, y - 1 + waistOffset.y, FAR_COLOR);
+	//if (!info.matchWaistAccessories && waistAccessoryBack) {
+	//	drawSet(batch, waistAccessories[waistFrame], flipped ? info.waistAccessory : info.waistAccessoryRight, x + waistOffset.x, y + waistOffset.y, FAR_COLOR);
+	//} else if ((info.matchWaistAccessories && waistAccessoryBack) || !(waistAccessoryBack)) {
+	//	drawSet(batch, waistAccessories[waistFrame], flipped ? info.waistAccessory : info.waistAccessoryRight, x - 3 + waistOffset.x, y - 1 + waistOffset.y, FAR_COLOR);
+	//}
+	drawSet(batch, waistAccessories[waistFrame], flipped ? info.waistAccessory : info.waistAccessoryRight, x + waistOffset.x, y + waistOffset.y, FAR_COLOR);
 
 	if (draw(options, NoDraw.Behind)) {
 		// far wing
