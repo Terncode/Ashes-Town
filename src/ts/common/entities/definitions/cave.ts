@@ -4,20 +4,20 @@ import { rect } from '../../rect';
 import { mixColliderRect, mixFlags, mixOrder, mixColliders, collider, mixDraw, mixDrawSeasonal, mixMinimap, taperColliderNE, taperColliderNW, triangleColliderNE, triangleColliderNW, mixDrawShadow, mixColliderRounded } from '../mixins';
 import { doodad, n, decal, decalOffset, registerMix } from '../register';
 
-export const mineCart = doodad(n('mine-cart'), sprites.mine_cart, 26, 32, 0,
+export const mineCart = doodad(n('mine-cart'), sprites.minecart_base, 26, 32, 0,
 	mixColliderRect(-27, 0, 54, 21),
 	mixFlags(EntityFlags.StaticY),
 	mixOrder(1));
 
-export const mineCartFront = doodad(n('mine-cart-front'), sprites.mine_cart_front, 26, 52, 0,
+export const mineCartFront = doodad(n('mine-cart-front'), sprites.minecart_front, 27, 52, 0,
 	mixColliders(
-		collider(-30, -25, 55, 4),
-		collider(-30, -19, 15, 20),
-		collider(-30, 2, 55, 4),
+		collider(-31, -25, 55, 4),
+		collider(-31, -19, 15, 20),
+		collider(-31, 2, 55, 4),
 	),
 	mixFlags(EntityFlags.StaticY));
 
-export const mineCartBack = doodad(n('mine-cart-back'), sprites.mine_cart_back, 26, 30, 0,
+export const mineCartBack = doodad(n('mine-cart-back'), sprites.minecart_back, 30, 30, 0,
 	mixFlags(EntityFlags.StaticY));
 
 const railsExtra = mixFlags(EntityFlags.StaticY);

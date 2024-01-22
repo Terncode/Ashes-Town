@@ -1132,8 +1132,8 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.crate1A(33.91, 44.50));
 
 	function placeMineCart(x: number, y: number) {
-		add(entities.mineCartBack(x + 0.22, y - 0.04));
-		add(entities.mineCartFront(x + 0.22, y + 0.83));
+		add(entities.mineCartBack(x + 0.25, y - 0.1));
+		add(entities.mineCartFront(x, y + 0.83));
 	}
 
 	placeMineCart(41, 40);

@@ -6,7 +6,7 @@ import { mixLight, mixDraw, mixLightSprite, mixColliderRounded, mixInteract, mix
 import { registerMix, n } from '../register';
 
 const crystalLight = 0xff5a5aff;
-const mixCrystalLight = mixLight(crystalLight, 0, 5, 50, 50);
+const mixCrystalLight = mixLight(crystalLight, 0, 5, 60, 50);
 const waterCrystalFPS = WATER_FPS;
 
 export const crystals1 = registerMix(n('crystals-1'),
@@ -70,10 +70,10 @@ export const crystals10 = registerMix(n('crystals-10'),
 	mixColliderRounded(-9, -4, 18, 4, 1));
 
 export const crystalsCartPile = registerMix(n('crystals-cart-pile'),
-	mixDraw(sprites.crystals_cart_pile, 21, 28),
-	mixLightSprite(sprites.light_crystals_cart_pile, 0xff2323ff, 21, 28),
+	mixDraw(sprites.crystals_cart_pile, 21, 27),
+	mixLightSprite(sprites.light_crystals_cart_pile, 0xff2323ff, 21, 27),
 	mixCrystalLight,
-	mixInteract(-20, -28, 40, 40, 3),
+	mixInteract(-20, -28, 45, 40, 3),
 	mixFlags(EntityFlags.StaticY),
 	mixOrder(2));
 
