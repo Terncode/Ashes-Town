@@ -253,7 +253,7 @@ export const placeableHouseEntities: Placable[] = [
 	{ name: 'Radio (portable)', types: [definitions.radio1.type] },
 	{ name: 'Radio (set, 🪛)', types: [definitions.radiosetFull.type] },
 	{ name: 'Radio (big)', types: [definitions.radio2.type]},
-	{ name: 'Ammo crate (🪛)', types: [definitions.ammobox1green.type] },
+	{ name: 'Ammo crate (🪛)', types: [definitions.ammoCrateGreen.type] },
 	{ name: 'Ammo box (🪛)', types: [definitions.ammobox2.type] },
 	{ name: 'Safe (🪛)', types: [definitions.safe1.type] },
 	{ name: 'Trash bin', types: [definitions.trashbin2a.type] },
@@ -342,8 +342,10 @@ export const colorableEntities: ColorVariants[] = [
 	},
 	{
 		variants: [
-			{ randoms: [definitions.ammobox1green.type]},
-			{ randoms: [definitions.ammobox1brown.type]},
+			{ randoms: [definitions.ammoCrateGreen.type]},
+			{ randoms: [definitions.ammoCrateGreenText.type]},
+			{ randoms: [definitions.ammoCrateBrown.type]},
+			{ randoms: [definitions.ammoCrateBrownText.type]},
 		]
 	},
 	{
