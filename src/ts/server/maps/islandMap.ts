@@ -324,9 +324,9 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 
 	tentLong(12.75, 29.25, add);
 	add(entities.bedrollopen(11.344, 26.833));
+	add(setOverrideZ(entities.mrebox(14, 28.125), 20));
 	add(entities.mrebox(14, 28.125));
 	add(entities.mrebox(13.219, 27.792));
-	add(entities.mreboxTall(14, 28.125));
 	add(entities.lanternOn(13.594, 28.167));
 
 

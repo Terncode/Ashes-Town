@@ -492,7 +492,7 @@ export function createSaloonMap(world: World): ServerMap {
 	add(entities.collider1x1nofly(7.90625, 6.584));
 	add(entities.collider1x1nofly(8.4375, 5.25));
 
-	add(entities.radio1Tall3(27.375, 14.67));
+	addScreen(setOverrideZ(entities.radio1(876, 352), 77));
 
 	add(entities.saloonLightInsideBig(16.5, 3));
 	add(entities.saloonLightInsideRound(13, 5));

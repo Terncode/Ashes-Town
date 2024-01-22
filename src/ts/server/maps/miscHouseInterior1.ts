@@ -31,11 +31,11 @@ export function createHouseInterior1(world: World): ServerMap {
 	//add(entities.window8broken(4.15625, 3.125));
 	add(entities.toilet1ruined(3.25, 3.125));
 	add(entities.sink1ruined(2, 3.25));
-	add(entities.tablefan1tall(10.09375, 8.875));
-	add(entities.radio1Tall2(13.65625, 4.125));
+	//add(entities.tablefan1tall(10.09375, 8.875));
+	//add(entities.radio1Tall2(13.65625, 4.125));
 	add(entities.benchtableTableRuinedSmallerB(3, 11.5));
-	add(entities.plateGrayTall1(12.65625, 3.75));
-	add(entities.plateGrayTall2(10.9375, 7.75));
+	//add(entities.plateGrayTall1(12.65625, 3.75));
+	//add(entities.plateGrayTall2(10.9375, 7.75));
 
 
 	add(entities.sofa2(3.2813, 8.25));

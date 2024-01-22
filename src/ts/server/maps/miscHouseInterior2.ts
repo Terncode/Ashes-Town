@@ -68,7 +68,7 @@ export function createHouseInterior2(world: World): ServerMap {
 
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
 	add(entities.fridgeHugeOldFront(7, 4.25));
-	add(entities.teapot1tall(9.1875, 3.375));
+	add(setOverrideZ(entities.teapot1(9.188, 3.417), 19)).interact = createCoolDownGive(entities.teapot1heldFree.type);
 	add(entities.benchtableTableRuinedSmallerB(3.4375, 13.292));
 	add(entities.benchtableTaburetB (4.8125, 7.375));
 	add(entities.benchtableTaburetB (2.4375, 5.625));
@@ -76,20 +76,20 @@ export function createHouseInterior2(world: World): ServerMap {
 
 	add(setOverrideZ(entities.drinkWorldSparkleCola(4.188, 13.375), 41));
 	add(setFacingRight(setOverrideZ(entities.drinkWorldMug(9.469, 3.417), 6))).interact = createCoolDownGive(entities.mug1Inv.type);
-	add(setOverrideZ(entities.drinkWorldMug(9.563, 3.417), 17)).interact = createCoolDownGive(entities.mug1Inv.type);
+	add(setOverrideZ(entities.drinkWorldMug(9.563, 3.458), 18)).interact = createCoolDownGive(entities.mug1Inv.type);
 
 	add(entities.bathRuined(15.25, 3.625));
 	add(entities.toiletRuinedSide2(15.1875, 5));
 	add(entities.sink1ruined(13.09375, 3.25));
-	add(entities.radio1Tall(3.53125, 3.959));
+	add(setOverrideZ(entities.radio1(3.531, 3.917), 21));
 	add(entities.tumba(2.84375, 3.875));
 	add(entities.benchtableTableRuinedB(2.75, 8.375));
-	add(entities.plateGrayTall2(2.375, 8.375));
-	add(entities.plateGrayTall1(3.5, 8.5));
+	add(setOverrideZ(entities.plateGray(3.813, 8.417), 35));
+	add(setOverrideZ(entities.plateGray(2.688, 8.417), 51));
 
 	add(entities.floorhanger(9.4375, 13.125));
 	add(entities.sofa3(3.5, 9.375));
-	add(entities.tvSmallBackTall(3.46875, 13.375));
+	add(setOverrideZ(entities.tvSmallBackNoCollider(3.469, 13.334), 26));
 	add(entities.floorlamp(6.5, 9.5));
 	add(entities.nightstand2(12.09375, 9.542));
 	add(entities.collider1x1nofly(10.46875, 8.875));

@@ -122,13 +122,13 @@ export function createHouseInterior3(world: World): ServerMap {
 	add(entities.toilet1ruined(8.53125, 5.25));
 	add(entities.sink1ruined(7.15625, 5.375));
 	add(entities.bathRuinedSide(6.625, 8.5));
-	add(entities.radio1Tall2(12.6875, 6.125));
-	add(entities.plateGrayTall1(12.03125, 6));
-	add(entities.plateGrayTall2(12.375, 12.875));
+	add(setOverrideZ(entities.radio1(12.688, 5.292), 22));
+	add(setOverrideZ(entities.plateGray(12.344, 5.292), 17));
+	add(setOverrideZ(entities.plateGray(12.688, 12.792), 47));
 
 	add(entities.floorhanger(3.4375, 12.25));
 	add(entities.floorlamp(9.46875, 5.375));
-	add(entities.tablefan1tall(14.34375, 9.834));
+	add(setOverrideZ(entities.tablefan1(14.344, 9.792), 22));
 	add(entities.tumbaB(13.5, 9.75));
 	add(entities.benchtableBench(7.78125, 11.625));
 

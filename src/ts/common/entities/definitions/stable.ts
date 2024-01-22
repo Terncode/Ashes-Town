@@ -11,18 +11,9 @@ import { decalOffset, doodad, n, registerMix } from '../register';
 //stable workshop
 export const deadSpritebotHeadTall = doodad(n('deadSpritebotHeadTall'), sprites.halloween2_spritebothead, 11, 67, 0, mixOrder(1));
 export const deadSpritebotHeadTall2 = doodad(n('deadSpritebotHeadTall2'), sprites.halloween2_spritebothead, 11, 40, 0, mixOrder(1));
-export const blowtorchTall2 = doodad(n('blowtorchTall2'), sprites.mischeld1_blowtorch, 14, 21, 0, mixOrder(1));
-export const crowbarTall = doodad(n('crowbarTall'), sprites.housetools_crowbar, 9, 16, 0, mixOrder(1));
-export const board1Tall = doodad(n('board1Tall'), sprites.wepmel$blunt_board1, 10, 28, 0, mixOrder(3));
-export const board1Tall2 = doodad(n('board1Tall2'), sprites.wepmel$blunt_board1, 8, 31, 0, mixOrder(2));
-export const board1Tall3 = doodad(n('board1Tall3'), sprites.wepmel$blunt_board1, 6, 34, 0, mixOrder(1));
 export const gunsmithRifleFlippedTall = doodad(n('gunsmithRifleFlippedTall'), sprites.gunsmith_rifleFlipped, 20, 26, 0, mixOrder(1)); //flipped vertically
-export const wrenchTall = doodad(n('wrenchTall'), sprites.wepmel$blunt_wrench, 0, 8, 0, mixOrder(1));
 export const screwdriverProp = doodad(n('screwdriverProp'), sprites.wepmel$decorations_screwdriverProp, 9, 0, 0, mixOrder(1));
-export const screwdriverPropTall = doodad(n('screwdriverPropTall'), sprites.wepmel$decorations_screwdriverProp, 8, 15, 0, mixOrder(1));
-export const baseballbat1Tall = doodad(n('baseballbat1Tall'), sprites.wepmel$blunt_baseballbat1, 12, 55, 0, mixOrder(1));
 //stable kitchen
-export const mreTall = doodad(n('mreTall'), sprites.food3_mreheld, 5, 37, 0, mixOrder(1));
 export const drinksStellar = doodad(n('drinksStellar'), sprites.drinksNew1$bunch_stellar1, 18, 69, 0, mixOrder(1));
 export const drinksStellar2 = doodad(n('drinksStellar2'), sprites.drinksNew1$bunch_stellar2, 19, 69, 0, mixOrder(1));
 export const fruitStellar = doodad(n('fruitStellar'), sprites.foodFruit_stellar1, 19, 60, 0, mixOrder(1));

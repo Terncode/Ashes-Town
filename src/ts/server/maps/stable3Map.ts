@@ -2,7 +2,7 @@ import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { ServerMap, ServerEntity, MapUsage } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators, createDrinkingFountain, createKuler, createStableDoor, createVendingMachine, mainMinimapMap, upscaleTiles } from './utils/mapUtils';
+import { addSpawnPointIndicators, createAddToMap, createDrinkingFountain, createKuler, createStableDoor, createVendingMachine, mainMinimapMap, upscaleTiles } from './utils/mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { TileType, MessageType, ServerFlags } from '../../common/interfaces/interfaces';
 import { rect } from '../../common/rect';
@@ -57,7 +57,7 @@ export function createStable3Map(world: World): ServerMap {
 	map.spawns.set('stableFloor3Left', rect(39, 58, 1, 0.25));
 	map.spawns.set('stableFloor3Right', rect(63, 58, 1, 0.25));
 
-	const add = (entity: ServerEntity) => world.addEntity(entity, map);
+	const { addWorld: add, addScreen} = createAddToMap(world, map);
 	const ctrls = map.controllers;
 	ctrls.push(new ctrl.UpdateController(map));
 
@@ -372,10 +372,10 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.table1metal(28.5, 19.041666666666668));
 	// Added: 10 / 1799
 	add(entities.stellar1metal(29.90625, 18.625));
-	add(entities.board1Tall2(29.59375, 18.75));
-	add(entities.board1Tall3(29.96875, 18.625));
-	add(entities.ducttapeTall1(30.1875, 18.666666666666668));
-	add(entities.plateBlueTall(28.3125, 19.208333333333332));
+	addScreen(setOverrideZ(entities.ducttape(970, 448), 32));
+	addScreen(setOverrideZ(entities.board1(953, 448), 41));
+	addScreen(setOverrideZ(entities.board1(939, 448), 34));
+	addScreen(setOverrideZ(entities.plateBlue(916, 458), 2));
 	add(entities.benchMetal2(31.375, 22.333333333333332));
 	add(entities.woodenpallet2(31.375, 20.875));
 	add(entities.woodenpallet2(30.15625, 20.875));
@@ -1265,7 +1265,7 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.terminal1diag2(84.28125, 44.916666666666664));
 	add(entities.stableLabGoggles(87.25, 46.875));
 	add(entities.flowerpot1(87.5625, 45.833333333333336));
-	add(entities.plateBlueTall(84.625, 44.416666666666664));
+	addScreen(setOverrideZ(entities.plateBlue(2718, 1059), -3));
 	add(entities.stableWallLeftNoCover(87, 42));
 	add(entities.stableWallNoBordersNoCover(86, 41));
 	// Added: 850 / 1799
@@ -1292,8 +1292,8 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.stableSchoolSit(90.0625, 46.875));
 
 	add(entities.stableLabPencil2(90.0625, 46.5));
-	add(entities.clipboardLying(90.3125, 46.791666666666664));
-	add(entities.plateBlueTall(90.6875, 45.833333333333336));
+	addScreen(setOverrideZ(entities.clipboardWorldLying(2889, 1099), 3));
+	addScreen(setOverrideZ(entities.plateBlue(2912, 1100), 5));
 	add(entities.stableWallLeftNoCover(89, 43));
 	add(entities.stableWallLeftNoCover(91, 44));
 	add(entities.stableWallNoBordersNoCover(88, 42));
@@ -1520,7 +1520,7 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.stableLabTable(72.90625, 49.125));
 	add(entities.stableLabPotion4Green(73.125, 49.333333333333336));
 	add(entities.stableLabPotionMixing(73.71875, 49.333333333333336));
-	add(entities.clipboardHanging(73.1875, 49.375));
+	addScreen(setOverrideZ(entities.clipboardWorldHanging(2341, 1179), -30));
 	add(entities.stableWallHalfSideCornerLeft(73.75, 53));
 	add(entities.stableWallHalfSideCornerLeft(75.75, 54));
 	add(entities.stableWall(78, 55));
@@ -1537,7 +1537,7 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.stableLabMicroscope(78.78125, 49.625));
 	add(entities.stableLabMicroscope(77.21875, 49.125));
 	// Added: 1100 / 1799
-	add(entities.clipboardLying(78.59375, 50.5));
+	addScreen(setOverrideZ(entities.clipboardWorldLying(2514, 1179), -8));
 	add(entities.stableLabPencil(78.625, 49.208333333333336));
 	add(entities.medkitWall2(79.5, 55));
 	add(entities.stableWallHalfRight2(77, 55));
@@ -2041,7 +2041,7 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.table1metal(51.9375, 89.91666666666667));
 	add(entities.erTech5(51.5, 94.58333333333333));
 	add(entities.stableSchoolSit(48.1875, 92.70833333333333));
-	add(entities.clipboardLying3(50.21875, 89.33333333333333));
+	addScreen(entities.clipboardWorldLying(1606, 2134));
 	// Added: 1560 / 1799
 	add(entities.stableLabPencil2(50.28125, 89.70833333333333));
 	add(entities.flowerpot1(50.1875, 90.04166666666667));
@@ -2215,12 +2215,12 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.stableWallHalfSideMiddle(38.75, 111));
 	add(entities.stableWallHalfSideCornerLeft(38.75, 109));
 	add(entities.cardboardbox(39.53125, 110.04166666666667));
-	add(entities.blowtorchTall2(39.96875, 110.875));
+	addScreen(setOverrideZ(entities.blowtorch(1279, 2660), 19));
 	// Added: 1700 / 1799
-	add(entities.screwdriver(37.8125, 108.08333333333333));
+	addScreen(setOverrideZ(entities.screwdriverProp(1211, 2584), -10));
 	add(entities.terminal1diag1(38.46875, 108.58333333333333));
-	add(entities.wrenchTall(36.65625, 107.54166666666667));
-	add(entities.clipboardLying(36.59375, 108.625));
+	addScreen(setOverrideZ(entities.wrench(1173, 2579), 7));
+	addScreen(setOverrideZ(entities.clipboardWorldLying(1170, 2578), -3));
 	add(entities.stableWallHalf(40, 111));
 	// Added: 1710 / 1799
 	add(entities.stableWallHalf(43, 111));
@@ -2237,8 +2237,8 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.stableRailingSideLeft(43, 108));
 	add(entities.stablePowerTerminalPipes(43.65625, 106.375));
 	add(entities.crateEnclave(40.59375, 110.17));
-	add(entities.ducttapeTall1(42.1875, 110.79166666666667));
-	add(entities.radio1Tall3(41.5625, 111.5));
+	addScreen(setOverrideZ(entities.ducttape(1354, 2660), 33));
+	addScreen(setOverrideZ(entities.radio1(1330, 2660), 59));
 	add(entities.stableWallHalf(46, 111));
 	add(entities.stablePowerTerminalPipes(46.9375, 109.16666666666667));
 	add(entities.stablePowerGeneratorGem(47.9375, 109.70833333333333));

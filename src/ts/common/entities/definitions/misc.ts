@@ -17,7 +17,6 @@ export const cigar2 = registerMix(n('cigar2'),
 
 export const cigar3 = doodad(n('cigar3'), sprites.cigar3, 0, 0, 0, mixPickable(25, 41));
 
-//export const heldMedkit = doodad(n('heldMedkit'), sprites.misc6_medkitHeld, 0, 0, 0, mixPickable(26, 41));
 export const heldMedkit1 = doodad(n('heldMedkit1'), sprites.misc6_medkitHeld1, 0, 0, 0, mixPickable(26, 41));
 export const medkitGround1 = doodad(n('medkitGround1'), sprites.misc6_medkitGround1, 7, 2, 0, mixInteractAction(InteractAction.GiveMedkit1), mixInteract(-7, -2, 15, 16, 1));
 export const medkitWall1 = doodad(n('medkitWall1'), sprites.misc6_medkitWall1, 7, 38, 0, mixInteractAction(InteractAction.GiveMedkit1), mixInteract(-7, -37, 15, 16, 1), mixOrder(1));
@@ -112,7 +111,7 @@ const toolboxParts = [
 	mixPickable(31, 60),
 ];
 
-export const toolboxFull = doodad(n('toolbox-full'), sprites.toolbox_full, 11, 22, 0,
+export const toolboxFull = doodad(n('toolbox-full'), sprites.toolbox, 11, 22, 0,
 	...toolboxParts,
 	base => base.interactRange = 20,
 	mixInteractAction(InteractAction.Toolbox),

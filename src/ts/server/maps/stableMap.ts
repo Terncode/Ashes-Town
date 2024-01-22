@@ -165,7 +165,7 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.stableElevatorShadow(40.969, 25.875));
 
 	add(setOverrideZ(entities.drinkWorldMug(33.875, 21.083), 8)).interact = createCoolDownGive(entities.mug1Inv.type);
-	add(entities.teapot1tall(34.53125, 43.125)).interact = createCoolDownGive(entities.teapot1heldFree.type);
+	add(setOverrideZ(entities.teapot1(34.531, 42.417), -3)).interact = createCoolDownGive(entities.teapot1heldFree.type);
 
 	const hvoid = createHoverVoid(world, map);
 	//false = V, true = H
@@ -263,12 +263,12 @@ export function createStableMap(world: World): ServerMap {
 	// Added: 40 / 337
 	add(entities.mrebox(31.15625, 19.792));
 	add(entities.mrebox(31.78125, 20.5));
-	add(entities.mreboxTall2(31.28125, 20.9164));
+	add(setOverrideZ(entities.mrebox(31.281, 20.542), 31));
 	add(entities.ammobox3(33.1875, 20.625));
 	add(entities.ammobox2(32.65625, 20.209));
 	add(entities.terminalBackCropped(32.03125, 15.75));
-	add(entities.board1Tall3(33.78125, 15.75));
-	add(entities.board1Tall3(33.375, 15.9594));
+	add(setOverrideZ(entities.board1(33.188, 15.792), 35));
+	add(setOverrideZ(entities.board1(33.594, 15.792), 41));
 	add(entities.stabletec(28.5, 15));
 	add(entities.plateBlueStackCropped(33.25, 15.75));
 	// Added: 50 / 337
@@ -286,7 +286,6 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.crateCover1(36.09375, 20.6664));
 	add(entities.crate3ASide(35.28125, 20.75));
 	add(entities.crateEnclave(35.34375, 16.375));
-	add(entities.ammobox1green(34.25, 20.709));
 	add(entities.gunsmithMess(35.1875, 16.25));
 	add(entities.bucketwater(36.4375, 16.459));
 	add(entities.ventFanOn(35.5, 15));
@@ -407,11 +406,11 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.stableSchoolSit(34.65625, 25.209));
 	add(entities.stableSchoolSit(36.21875, 24.167));
 	// Added: 180 / 337
-	add(entities.plateBlueTall(35.9375, 25));
+	add(setOverrideZ(entities.plateBlue(36.25, 25), 5));
 	add(setOverrideZ(entities.drinkWorldSparkleCola(36.75, 21.125), 7));
 	add(setOverrideZ(entities.drinkWorldSparkleCola(36.25, 21.125), 14));
 	add(setOverrideZ(entities.drinkWorldBeerGreen(36.594, 21.083), 16));
-	add(entities.cookies1Tall2(35.5625, 21.584));
+	add(setOverrideZ(entities.cookies1(35.563, 21.1), 26));
 	add(entities.stableWallTopCorner2(46, 27));
 	add(entities.stableWallTopCorner2(45, 26));
 	add(entities.stableWallLeftNoCover(45, 27));
@@ -454,7 +453,7 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.erTech1(23.28125, 36.959));
 	add(entities.erTech3(22.59375, 36.75));
 	add(entities.cardboardbox(19.875, 36.75));
-	add(entities.mreboxTall2(19.84375, 36.917));
+	add(setOverrideZ(entities.mrebox(19.844, 36.792), 37));
 	add(entities.stableWallTopMiddleTop(33.75, 35));
 	add(entities.stableWall(33, 35));
 	// Added: 230 / 337
@@ -472,11 +471,11 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.stableWall(34, 35));
 	add(entities.stableWallTopCorner2(37.75, 35));
 	add(entities.wallsweapons1(35.96875, 35));
-	add(entities.ammobox1green(34.6875, 35.625));
+	add(entities.ammoCrateGreen(34.219, 20.49));
+	add(entities.ammoCrateGreenText(34.6875, 35.625));
 	add(entities.ammobox3(35.75, 35.45833333333333));
 	add(entities.ammobox2(35.40625, 35.959));
-	add(entities.ammobox1556white(34.6875, 35.667));
-	add(entities.radiosetRadioTall(34.40625, 35.625));
+	add(setOverrideZ(entities.radiosetRadio(34.406, 35.667), 22));
 	add(entities.benchMetal(37.28125, 36.417));
 	// Added: 250 / 337
 	add(entities.locker2metal(37.375, 35.5));

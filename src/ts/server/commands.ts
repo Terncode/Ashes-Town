@@ -3,8 +3,8 @@ import {
 	MessageType, ChatType, Expression, Eye, Muzzle, Action, toAnnouncementMessageType, NotificationFlags, CreateInventoryItem
 } from '../common/interfaces/interfaces';
 import { hasRole } from '../common/accountUtils';
-import { intercom, utilitypoleMega, firefly, bat, spritebot, radio1Tall,
-	radio1, cloud, getEntityType, getEntityTypeName, radio1Tall3 } from '../common/entities';
+import { intercom, utilitypoleMega, firefly, bat, spritebot, radio1,
+	cloud, getEntityType, getEntityTypeName } from '../common/entities';
 import { emojis } from '../common/emoji';
 import { IClient, ServerMap, MapUsage } from './serverInterfaces';
 import { World, goToMap } from './world';
@@ -757,7 +757,7 @@ export function createCommands(world: World): Command[] {
 		command(['announce'], '/announce - global announcement', 'admin', ({ world, notifications }, client, message, _, __, settings) => {
 			if (!message)
 				return saySystem(client, 'Please provide a message!');
-			findEntities(client.map, e => e.type === spritebot.type || e.type === intercom.type || e.type === utilitypoleMega.type || e.type === firefly.type || e.type === bat.type || e.type === radio1.type || e.type === radio1Tall.type || e.type === radio1Tall3.type)
+			findEntities(client.map, e => e.type === spritebot.type || e.type === intercom.type || e.type === utilitypoleMega.type || e.type === firefly.type || e.type === bat.type || e.type === radio1.type)
 				.forEach(e => sayToAll(e, message, filterBadWords(message), MessageType.Admin, settings));
 
 			const templateObject = {

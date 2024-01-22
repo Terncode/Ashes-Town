@@ -186,10 +186,12 @@ export function createJailMap(world: World): ServerMap {
 	add(entities.kuler(11.5, 20.75));
 	add(entities.powergenerator1(27.28125, 19.5));
 
-	add(entities.mrebox(27.21875, 6.417));
-	add(entities.mrebox(23.625, 8.375));
-	add(entities.mreboxTall(23.59375, 8.375));
-	add(entities.mreboxTall2(27.15625, 7.000));
+	addScreen(setOverrideZ(entities.radio1(869, 154), 58));
+	addScreen(setOverrideZ(entities.mrebox(869, 154), 24));
+	addScreen(entities.mrebox(871, 154));
+
+	addScreen(setOverrideZ(entities.mrebox(755, 201), 20));
+	addScreen(entities.mrebox(756, 201));
 
 	add(setOverrideZ(entities.ammoCrateGreenText(18.063, 20.875), 28));
 	add(setOverrideZ(entities.ammoCrateBrown(18.063, 20.875), 14));
@@ -214,7 +216,7 @@ export function createJailMap(world: World): ServerMap {
 	add(entities.stableLibraryBookOpen2(11.34375, 9.583333333333334));
 	add(entities.floorlampOn(11.25, 9.25));
 	add(setFacingRight(entities.stableLabPencil2(11.75, 9.625)));
-	add(entities.radiosetFullTall1(21.188, 15.292));
+	addScreen(setOverrideZ(entities.radiosetFull(678, 364), 29));
 	add(entities.gascanLeftLongAngleTall1(22.5625, 20.291666666666668));
 	add(setOverrideZ(entities.crateEnclave(22.281, 5.833), 9));
 	add(entities.crateEnclave(22.281, 5.833));
@@ -222,7 +224,7 @@ export function createJailMap(world: World): ServerMap {
 	add(entities.toysPosters(20.500, 5.125));
 	add(entities.clock1(16.219, 5.125));
 	add(entities.stableLibraryBookOpen3Tall(12.375, 5.167));
-	add(entities.crowbarTall(4.813, 5.833));
+	addScreen(setOverrideZ(entities.crowbar(154, 140), 17));
 
 	add(entities.jailBarsDoor(19.75, 8.75));
 	add(entities.jailBarsWallLong(13.78125, 8.75));
@@ -309,7 +311,7 @@ export function createJailMap(world: World): ServerMap {
 	add(entities.terminal1rightTall(21.000, 15.125));
 	add(entities.terminal1rightTall(20.81250, 18.833));
 	add(entities.terminal1rightTall(17.12500, 19.000));
-	add(entities.flowerpot1tall(20.18750, 13.917));
+	addScreen(setOverrideZ(entities.flowerpot1(646, 320), 50));
 	addScreen(setOverrideZ(entities.stableLibraryBookPile2Tall(608, 330), 4));
 	add(entities.floorhanger(4.5625, 13.66));
 	add(entities.gascan2RightAngle(25.59375, 15.208));
@@ -317,9 +319,8 @@ export function createJailMap(world: World): ServerMap {
 	add(entities.gastankTall(25.50000, 14.500));
 	add(entities.medkitWall2(19.00000, 20.125));
 	add(entities.medkitWall2(22.00000, 20.125));
-	add(entities.radio1Tall3(27.15625, 7.083333333333333));
 	add(entities.safe2(16.31250, 13.83));
-	add(entities.tablefan1tall(9.9, 13.667));
+	addScreen(setOverrideZ(entities.tablefan1(316, 328), 23));
 	add(entities.toolboxFull(8.938, 9.667));
 	add(entities.trashbin2a(12.62500, 20.750));
 	add(entities.trashbin1(21.78125, 16.958));
@@ -329,8 +330,8 @@ export function createJailMap(world: World): ServerMap {
 	add(entities.table3metal(11.5, 9.583333333333334));
 	add(entities.benchMetal(4.56250, 6.500));
 	add(entities.benchMetal(4.56250, 9.500));
-	add(entities.plateGrayTall1(21.250, 13.792));
-	add(entities.plateGrayTall1(9.78125, 14.291666666666666));
+	addScreen(setOverrideZ(entities.plateGray(323, 328), 20));
+	addScreen(setOverrideZ(entities.plateGray(690, 331), 38));
 	addScreen(setOverrideZ(entities.drinkWorldSparkleCola(305, 328), 25));
 	addScreen(setOverrideZ(entities.drinkWorldMug(333, 328), 20)).interact = createCoolDownGive(entities.mug1Inv.type);
 	addScreen(setOverrideZ(entities.drinkWorldMug(554, 333), 15)).interact = createCoolDownGive(entities.mug1Inv.type);
@@ -367,7 +368,7 @@ export function createJailMap(world: World): ServerMap {
 
 	add(entities.posterWoodenboardTallSecurityNoCover(5.50000, 20.125));
 
-	add(entities.bowl2Tall(9.313, 13.917));
+	addScreen(setOverrideZ(entities.bowl2(298, 329), 9));
 
 	add(entities.saloonLightInsideBig(10.750, 15));
 	add(entities.saloonLightInsideBig(16.750, 15));

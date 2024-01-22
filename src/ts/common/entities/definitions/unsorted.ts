@@ -873,12 +873,6 @@ export const plateBlueStack = doodad(n('plateBlueStack'), sprites.food$emptyPlat
 export const plateGrayStack = doodad(n('plateGrayStack'), sprites.food$emptyPlates_plateEmptyStack, 10, 11, 1, mixColliderRounded(-14, -4, 28, 18, 7, false), mixOrder(1));
 export const plateBlueStackCropped = doodad(n('plateBlueStackCropped'), sprites.food$emptyPlates_plateEmptyStackCropped, 0, 22, 0, mixOrder(1));
 export const plateBlueStackCropped2 = doodad(n('plateBlueStackCropped2'), sprites.food$emptyPlates_plateEmptyStackCropped, 0, 41, 0, mixOrder(1));
-export const plateGrayTall = doodad(n('plateGrayTall'), sprites.food$emptyPlates_plateEmpty, 0, 5, 1);
-export const plateGrayTall1 = doodad(n('plateGrayTall1'), sprites.food$emptyPlates_plateEmpty, 0, 32, 1, mixOrder(1));
-export const plateGrayTall2 = doodad(n('plateGrayTall2'), sprites.food$emptyPlates_plateEmpty, 0, 42, 1, mixOrder(1));
-export const plateBlueTall = doodad(n('plateBlueTall'), sprites.food$emptyPlates_plateEmpty, 0, 5, 0);
-export const plateBlueTall1 = doodad(n('plateBlueTall1'), sprites.food$emptyPlates_plateEmpty, 0, 32, 0, mixOrder(1));
-export const plateBlueTall2 = doodad(n('plateBlueTall2'), sprites.food$emptyPlates_plateEmpty, 0, 42, 0, mixOrder(1));
 
 export const sandPileTinier = decal(n('sandpile-tinier'), sprites.snowpile_tinier, 1);
 export const sandPileTiny = decal(n('sandpile-tiny'), sprites.snowpile_tiny, 1);
@@ -908,13 +902,9 @@ export const pipe = doodad(n('pipe'), sprites.pipe, 7, 65, 0,
 	mixColliderRounded(-5, 4, 10, 5, 4),
 	mixFlags(EntityFlags.StaticY), mixOrder(4));
 
-export const radio1 = doodad(n('radio1'), sprites.misc2_radio1, 8, 14, 0,
-	mixColliderRect(-10, 2, 19, 4),
-	mixFlags(EntityFlags.StaticY));
-
-export const radio1Tall = doodad(n('radio1Tall'), sprites.misc2_radio1, 8, 34, 0, mixFlags(EntityFlags.Critter));
-export const radio1Tall2 = doodad(n('radio1Tall2'), sprites.misc2_radio1, 8, 53, 0, mixFlags(EntityFlags.Critter), mixOrder(1));
-export const radio1Tall3 = doodad(n('radio1Tall3'), sprites.misc2_radio1, 8, 80, 0, mixFlags(EntityFlags.Critter), mixOrder(1));
+export const radio1 = doodad(n('radio1'), sprites.misc2_radio1, 8, 15, 0,
+	mixColliderRect(-10, 3, 19, 4),
+	mixFlags(EntityFlags.StaticY), mixFlags(EntityFlags.Critter));
 
 const radioFrames = [0, 1, 2, 1];
 export const radiosetMicOnly = doodad(n('radiosetMicOnly'), sprites.misc7_radiosetMicOnly, 2, 11, 0);
@@ -944,17 +934,6 @@ export const radiosetRadio = registerMix(n('radiosetRadio'), mixColliderRect(-9,
 		animations: [radioFrames],
 		lightSprite: sprites.radiosetRadio_light
 	}));
-export const radiosetRadioTall = registerMix(n('radiosetRadioTall'), mixOrder(1),
-	mixAnimation(sprites.radioset_radiosetRadio, 4, 8, 26, {
-		animations: [radioFrames],
-		lightSprite: sprites.radiosetRadio_light
-	}));
-
-export const radiosetFullTall1 = registerMix(n('radiosetFullTall1'), mixColliderRect(-15, -2, 29, 8),
-	mixAnimation(sprites.radioset_radiosetFull, 4, 14, 36, {
-		animations: [radioFrames],
-		lightSprite: sprites.radiosetFull_light
-	}));
 
 export const radio2 = registerMix(n('radio2'), mixColliderRect(-11, -5, 23, 10),
 	mixAnimation(sprites.radioset_radio, 4, 9, 23, {
@@ -972,7 +951,6 @@ export const microwave = doodad(n('microwave'), sprites.microwave, 13, 21, 0,
 	mixColliderRounded(-13, -5, 26, 10, 0, false),
 	mixFlags(EntityFlags.StaticY));
 
-export const microwaveTall = doodad(n('microwave-tall'), sprites.microwave, 13, 40, 0);
 
 export const extinguisher1wallmount = doodad(n('extinguisher1wallmount'), sprites.misc2_extinguisher, 11, 45, 0, mixOrder(1),
 	mixChildrenDraw([
@@ -1003,9 +981,7 @@ export const medicineCarex = doodad(n('medicine_carex'), sprites.carex, 5, 2, 0,
 export const clipboardheld = collectable(n('clipboard-held'), sprites.clipboardheld, 0, mixPickable(29, 50));
 
 export const tablefan1 = doodad(n('tablefan1'), sprites.tablefan1, 5, 14, 0);
-export const tablefan1tall = doodad(n('tablefan1tall'), sprites.tablefan1, 5, 34, 0);
 export const tablefan2 = registerMix(n('tablefan2'), mixAnimation(sprites.tablefan2, 18, 10, 20));
-export const tablefan2tall = registerMix(n('tablefan2tall'), mixAnimation(sprites.tablefan2, 18, 10, 40));
 export const mediumfan = registerMix(n('mediumfan'), mixAnimation(sprites.mediumfan, 8, 11, 20),
 	mixColliderRounded(-14, -4, 28, 18, 4));
 
@@ -1024,13 +1000,9 @@ export const floorlampOn = registerMix(n('floorlampOn'),
 
 export const floorhanger = doodad(n('floorhanger'), sprites.misc2_floorhanger, 10, 55, 0, mixColliderRounded(-10, -8, 22, 9, 4));
 export const teapot1 = doodad(n('teapot1'), sprites.food_teapot1, 6, 10, 0, mixInteract(-6, -10, 13, 15, 2));
-export const teapot1tall = doodad(n('teapot1tall'), sprites.food_teapot1, 6, 25, 0, mixInteract(-6, -25, 13, 15, 2), mixOrder(1));
 export const teapot1held = collectable(n('teapot1held'), sprites.food_teapot1held, 0, mixPickable(28, 51));
 export const teapot1heldFree = collectable(n('teapot1heldFree'), sprites.food_teapot1held, 0, mixPickable(28, 51));
 export const flowerpot1 = doodad(n('flowerpot1'), sprites.flowerpot1, 5, 19, 0);
-export const flowerpot1tall = doodad(n('flowerpot1-tall'), sprites.flowerpot1, 5, 75, 0, mixOrder(1));
-export const flowerpot1tall2 = doodad(n('flowerpot1tall2'), sprites.flowerpot1, 5, 31, 0, mixOrder(1));
-export const flowerpot1tall3 = doodad(n('flowerpot1tall3'), sprites.flowerpot1, 5, 41, 0, mixOrder(1));
 
 // misc dec
 export const trashbin1 = doodad(n('trashbin1'), sprites.misc7_trashbin1, 8, 16, 0, mixColliderRounded(-9, -2, 19, 9, 3, false));
@@ -1082,8 +1054,6 @@ export const mmBoards4 = doodad(n('mmBoards4'), sprites.wood_boardsMm, 2, 46, 1,
 export const mmRoofhole = doodad(n('mmRoofhole'), sprites.mainmapHouses_roofhole, 0, 105, 0, mixOrder(1));
 export const mmVines1 = doodad(n('mmVines1'), sprites.mainmapHouses_vines1, 0, 58, 0, mixOrder(3));
 export const mmVines2 = doodad(n('mmVines2'), sprites.mainmapHouses_vines2, 0, 62, 0, mixOrder(3));
-export const mmVines1Tall = doodad(n('mmVines1Tall'), sprites.mainmapHouses_vines1, 0, 69, 0, mixOrder(3));
-export const mmVines2Tall = doodad(n('mmVines2Tall'), sprites.mainmapHouses_vines2, 0, 65, 0, mixOrder(3));
 
 export const mmWallCracks1 = registerMix(n('mmWallCracks1'), mixDraw(sprites.mainmapHouses_crack1, 0, 11, 0), mixOrder(1));
 export const mmWallCracks2 = registerMix(n('mmWallCracks2'), mixDraw(sprites.mainmapHouses_crack2, 0, 10, 0), mixOrder(1));
@@ -1230,39 +1200,24 @@ export const buildingDockSign = doodad(n('buildingDockSign'), sprites.building_d
 
 const mreboxCollider = mixColliderRect(-18, -18, 43, 18);
 export const mrebox = doodad(n('mrebox'), sprites.misc1_mrebox, 12, 36, 0, mixFlags(EntityFlags.StaticY), mreboxCollider);
-export const mreboxTall = registerMix(n('mreboxTall'), mixDrawShadowless(sprites.misc1_mrebox, 12, 53, 0), mixFlags(EntityFlags.StaticY), mreboxCollider, mixOrder(1));
-export const mreboxTall2 = registerMix(n('mreboxTall2'), mixDrawShadowless(sprites.misc1_mrebox, 12, 70, 0), mixFlags(EntityFlags.StaticY), mreboxCollider);
 export const cardboardbox = doodad(n('cardboardbox'), sprites.misc1_box, 15, 38, 0, mixColliderRect(-15, -18, 31, 21));
 
-export const ammobox1green = doodad(n('ammobox1green'), sprites.woodenbox_ammobox1, 20, 26, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-26, -14, 53, 15));
-export const ammobox1brown = doodad(n('ammobox1brown'), sprites.woodenbox_ammobox1, 20, 26, 1, mixFlags(EntityFlags.StaticY), mixColliderRect(-26, -14, 53, 15));
-export const ammobox1greenTall = registerMix(n('ammobox1greenTall'), mixDrawShadowless(sprites.woodenbox_ammobox1, 20, 39, 0), mixOrder(1));
-export const ammobox1brownTall = registerMix(n('ammobox1brownTall'), mixDrawShadowless(sprites.woodenbox_ammobox1, 20, 39, 1), mixOrder(1));
-export const ammobox1greenTall2 = registerMix(n('ammobox1greenTall2'), mixDrawShadowless(sprites.woodenbox_ammobox1, 20, 52, 0), mixOrder(2));
-export const ammobox1brownTall2 = registerMix(n('ammobox1brownTall2'), mixDrawShadowless(sprites.woodenbox_ammobox1, 20, 52, 1), mixOrder(2));
 
-export const ammobox1556white = doodad(n('ammobox1556white'), sprites.woodenbox_556, 12, 10, 0, mixOrder(1));
-export const ammobox1556yellow = doodad(n('ammobox1556yellow'), sprites.woodenbox_556, 12, 10, 1, mixOrder(1));
-export const ammobox1556whiteTall = doodad(n('ammobox1556whiteTall'), sprites.woodenbox_556, 12, 22, 0, mixOrder(2));
-export const ammobox1556yellowTall = doodad(n('ammobox1556yellowTall'), sprites.woodenbox_556, 12, 22, 1, mixOrder(2));
-export const ammobox1556whiteTall2 = doodad(n('ammobox1556whiteTall2'), sprites.woodenbox_556, 12, 35, 0, mixOrder(3));
-export const ammobox1556yellowTall2 = doodad(n('ammobox1556yellowTall2'), sprites.woodenbox_556, 12, 35, 1, mixOrder(3));
-
-const ammoCrate = mixColliderRect(-26, -14, 53, 15);
+const ammoCrateCollider = mixColliderRect(-26, -14, 53, 15);
 export const ammoCrateGreen = doodad(n('ammoCrateGreen'), sprites.woodenbox_ammobox1, 20, 26, 0,
-	mixFlags(EntityFlags.StaticY), ammoCrate);
+	mixFlags(EntityFlags.StaticY), ammoCrateCollider);
 export const ammoCrateBrown = doodad(n('ammoCrateBrown'), sprites.woodenbox_ammobox1, 20, 26, 1,
-	mixFlags(EntityFlags.StaticY), ammoCrate);
+	mixFlags(EntityFlags.StaticY), ammoCrateCollider);
 export const ammoCrateGreenText = doodad(n('ammoCrateGreenText'), sprites.woodenbox_ammobox1, 20, 26, 0,
 	mixChildrenDraw([
 		{ mixins: [mixDraw(sprites.woodenbox_556, 12, 10, 1)]},
 	]),
-	mixFlags(EntityFlags.StaticY), ammoCrate);
+	mixFlags(EntityFlags.StaticY), ammoCrateCollider);
 export const ammoCrateBrownText = doodad(n('ammoCrateBrownText'), sprites.woodenbox_ammobox1, 20, 26, 1,
 	mixChildrenDraw([
 		{ mixins: [mixDraw(sprites.woodenbox_556, 12, 10, 0)]},
 	]),
-	mixFlags(EntityFlags.StaticY), ammoCrate);
+	mixFlags(EntityFlags.StaticY), ammoCrateCollider);
 
 const kitcol1 = mixColliderRect(-19, -7, 37, 27, true);
 const kitcol2 = mixColliderRect(-20, -7, 39, 27, true);
@@ -1389,7 +1344,6 @@ export const bridge1hole4 = doodad(n('bridge1hole4'), sprites.wood_bridgeplankho
 
 
 export const ducttape = collectable(n('ducttape'), sprites.mischeld1_ducttape, 0, mixPickable(30, 48));
-export const ducttapeTall1 = doodad(n('ducttapeTall1'), sprites.mischeld1_ducttape, 0, 34, 0, mixInteract(-1, -35, 11, 11, 2), mixOrder(1));
 
 export const knifeTall = doodad(n('knifeTall'), sprites.wepmel$sharp_knife, 6, 34, 0,
 	mixFlags(EntityFlags.Interactive),
@@ -1982,16 +1936,12 @@ export const electrostationStairs = doodad(n('electrostationStairs'), sprites.bu
 export const electrostationFans = registerMix(n('electrostationFans'), mixAnimation(sprites.electrostationFan, 7, 75, 133), mixOrder(1), mixFlags(EntityFlags.SeeThrough));
 export const electrostationMedkit = doodad(n('electrostationMedkit'), sprites.misc6_medkitGround1, 50, 153, 0, mixFlags(EntityFlags.SeeThrough), mixOrder(2));
 
-export const clipboardHanging = doodad(n('clipboardHanging'), sprites.clipboardHanging, 5, -16, 0, mixOrder(1), mixInteract(-6, 16, 11, 13));
-export const clipboardLying = doodad(n('clipboardLying'), sprites.clipboardLying, 5, 30, 0, mixOrder(1), mixInteract(-6, -30, 11, 13));
-export const clipboardLying2 = doodad(n('clipboardLying2'), sprites.clipboardLying, 5, 0, 0, mixOrder(1), mixInteract(-6, 0, 11, 13));
-export const clipboardLying3 = doodad(n('clipboardLying3'), sprites.clipboardLying, 5, 13, 0, mixOrder(1), mixInteract(-6, -13, 11, 13));
-export const clipboardLying4 = doodad(n('clipboardLying4'), sprites.clipboardLying, 5, 27, 0, mixOrder(1), mixInteract(-6, -27, 11, 13));
+export const clipboardWorldLying = doodad(n('clipboardWorldLying'), sprites.clipboardLying, 4, 3, 0, mixOrder(1), mixInteract(-5, -3, 11, 13));
+export const clipboardWorldHanging = doodad(n('clipboardWorldHanging'), sprites.clipboardHanging, 4, 3, 0, mixOrder(1), mixInteract(-5, -3, 11, 13));
 
 export const bandagesHeldClean = collectable(n('bandagesHeldClean'), sprites.misc7_bandages_clean, 0, mixPickable(32, 53));
 export const bandagesHeldDirty = collectable(n('bandagesHeldDirty'), sprites.misc7_bandages_dirty, 0, mixPickable(32, 53));
-export const bandagesShelfClean1 = doodad(n('bandagesShelfClean1'), sprites.misc7_bandages_clean_standing, 7, 40, 0, mixOrder(1));
-export const bandagesShelfClean2 = doodad(n('bandagesShelfClean2'), sprites.misc7_bandages_clean_standing, 7, 35, 0, mixOrder(2));
+export const bandagesWorldClean = doodad(n('bandagesWorldClean'), sprites.misc7_bandages_clean_standing, 4, 9, 0, mixOrder(2));
 
 export const stableCards = doodad(n('stableCards'), sprites.cards, 22, 8, 0, mixOrder(1));
 
