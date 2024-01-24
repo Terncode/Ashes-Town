@@ -653,7 +653,8 @@ export function createSewersMap(world: World): ServerMap {
 	addScreen(entities.sewersRailNo(1441, 759));
 	addScreen(entities.sewersRailNo(1569, 759));
 	addScreen(entities.sewersRailNo(1504, 759));
-	addScreen(entities.sewersRailNo(1688, 760));
+	addScreen(entities.sewersRailSide(1669, 759));
+	addScreen(entities.sewersRailNo(1697, 759));
 	addScreen(entities.sewersRailMiddle(2809, 1071));
 	addScreen(entities.sewersRailSide(2357, 1071));
 	addScreen(setFacingRight(entities.sewersRailSide(2666, 1071)));
