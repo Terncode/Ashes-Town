@@ -639,42 +639,32 @@ export function createSewersMap(world: World): ServerMap {
 
 	add(entities.sewersBridgeVertical(52, 48.0417));
 
-	add(entities.sewersRail3(59.1875, 31.67));
-	add(entities.sewersRail2(42, 31.67));
-	add(entities.sewersRail1(43.5, 31.67));
-	add(entities.sewersRail1(48, 31.67));
-	add(entities.sewersRail2(52, 31.67));
-	add(entities.sewersRail1(57, 31.67));
-
-	add(entities.sewersRailNo(56.21875, 31.67));
-	add(entities.sewersRailNo(52.75, 31.67));
-
-	add(entities.sewersRailNo(47.21875, 31.67));
-	add(entities.sewersRailNo(49.25, 31.67));
-	add(entities.sewersRailNo(44.75, 31.67));
-
-	add(entities.sewersRail2(37, 43.67));
-	add(entities.sewersRail1(38.5, 43.67));
-	add(entities.sewersRail1(40.5, 43.67));
-	add(entities.sewersRail3(42.6875, 43.67));
-
-	add(entities.sewersRail2(47.59375, 43.67));
-	add(entities.sewersRail3(49.28125, 43.67));
-
-	add(entities.sewersRail2(73.96875, 44.67));
-	add(entities.sewersRail1(75.46875, 44.67));
-	add(entities.sewersRail1(77.46875, 44.67));
-	add(entities.sewersRail1(79.46875, 44.67));
-
-	add(entities.sewersRail1(81.46875, 44.67));
-	add(entities.sewersRail3(83.65625, 44.67));
-
-	add(entities.sewersRailNo(86.8125, 44.67));
-	add(entities.sewersRail1(87.59375, 44.67));
-	add(entities.sewersRailNo(88.84375, 44.67));
-
-	add(entities.sewersRail2(92.59375, 44.67));
-	add(entities.sewersRail3(94.28125, 44.67));
+	addScreen(entities.sewersRailSide(1525, 1047));
+	addScreen(setFacingRight(entities.sewersRailSide(1578, 1047)));
+	addScreen(entities.sewersRailSide(1173, 1047));
+	addScreen(setFacingRight(entities.sewersRailSide(1354, 1047)));
+	addScreen(entities.sewersRailMiddle(1225, 1047));
+	addScreen(entities.sewersRailMiddle(1289, 1047));
+	addScreen(entities.sewersRailSide(1845, 759));
+	addScreen(setFacingRight(entities.sewersRailSide(1898, 759)));
+	addScreen(entities.sewersRailMiddle(1529, 759));
+	addScreen(entities.sewersRailSide(1349, 759));
+	addScreen(entities.sewersRailMiddle(1401, 759));
+	addScreen(entities.sewersRailNo(1441, 759));
+	addScreen(entities.sewersRailNo(1569, 759));
+	addScreen(entities.sewersRailNo(1504, 759));
+	addScreen(entities.sewersRailNo(1688, 760));
+	addScreen(entities.sewersRailMiddle(2809, 1071));
+	addScreen(entities.sewersRailSide(2357, 1071));
+	addScreen(setFacingRight(entities.sewersRailSide(2666, 1071)));
+	addScreen(entities.sewersRailMiddle(2409, 1071));
+	addScreen(entities.sewersRailMiddle(2473, 1071));
+	addScreen(entities.sewersRailMiddle(2537, 1071));
+	addScreen(entities.sewersRailMiddle(2601, 1071));
+	addScreen(entities.sewersRailNo(2784, 1071));
+	addScreen(entities.sewersRailNo(2849, 1071));
+	addScreen(entities.sewersRailSide(2965, 1071));
+	addScreen(setFacingRight(entities.sewersRailSide(3018, 1071)));
 
 	add(entities.sewersBridgeHorizontal(41, 57));
 	add(entities.sewersBridgeHorizontal(43, 57));
