@@ -2041,7 +2041,7 @@ export function createMainMap(world: World): ServerMap {
 	pierBridge(80.40625 - 0.5, 90.209, false, true, add);
 	add(entities.triggerBoat(81.9375, 97.875)).trigger = (_, client) => goToMap(world, client, 'island');
 	add(createSignWithText(84.3125, 90.5, 'Party Island',
-		`Hop on the boat to travel to an island, that is unique to your party`));
+		`Hop on the boat to travel to an island, that is unique to your party`, entities.sign));
 
 	add(createSignWithText(157.875, 60.5, 'Ashes Town', '      Ashes Town\n[under construction]', entities.sign));
 
@@ -2094,7 +2094,6 @@ export function createMainMap(world: World): ServerMap {
 	};
 	addCat(124.90625, 94.5);
 
-	//add(createSign(70, 61.5, 'Letter Sign', give(entities.letter.type, `Here's your letter!`), entities.sign));
 	//manholes for sewers
 
 	const tmX = 0.094;
@@ -3492,7 +3491,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.mmInbox2(239.3125, 30.0417));
 
 	add(createSignWithText(236.46875, 29.167, 'Party House',
-		`A party house that is unique to your party`));
+		`A party house that is unique to your party`, entities.sign));
 
 
 	// !park
@@ -10325,18 +10324,6 @@ export function createMainMap(world: World): ServerMap {
 	ctrls.push(new ctrl.CollectableController(world, map, otherFruits, 1, pickEntity));
 	ctrls.push(new ctrl.CollectableController(world, map, guns, 3, pickEntity));
 	ctrls.push(new ctrl.CollectableController(world, map, sticks, 8, pickEntity));
-
-	//ctrls.push(new ctrl.CollectableController(
-	//	world, map, [entities.gift1, entities.gift2], 50, pickGift, undefined, undefined, undefined,
-	//	() => world.holiday === Holiday.Christmas || world.holiday === Holiday.NewYears));
-
-	//ctrls.push(new ctrl.CollectableController(
-	//	world, map, [entities.candy2], 10, pickCandy, undefined, 1, undefined,
-	//	() => world.holiday === Holiday.Halloween, 0.1));
-
-	// ctrls.push(new ctrl.CollectableController(
-	// 	world, map, entities.eggs, 200, pickEgg, checkBasket, 5, undefined,
-	// 	() => world.holiday === Holiday.Easter));
 
 	ctrls.push(new ctrl.CollectableController(
 		world, map, [entities.cap], 5, pickCap, undefined, 1, undefined, undefined, 0.08));

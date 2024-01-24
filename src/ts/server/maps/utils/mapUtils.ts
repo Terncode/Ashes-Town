@@ -1,6 +1,6 @@
 import { ServerEntity, ServerMap, IClient, CreateEntityDescription, Controller } from '../../serverInterfaces';
 import { World } from '../../world';
-import { Rect, SignEntityOptions, MessageType, CreateEntityMethod, PonyOptions, Point, ServerFlags, Entity, MapFlags, MinimapDetails, MapPoint } from '../../../common/interfaces/interfaces';
+import { Rect, CreateEntityMethod, /*PonyOptions,*/ Point, ServerFlags, Entity, MapFlags, MinimapDetails, MapPoint } from '../../../common/interfaces/interfaces';
 import { roundPosition } from '../../../common/positionUtils';
 import { /*getEntityType, */ AnimatedSkeletonAnimation, getEntityTypeName, landmineAnimation, stableDoorAlarmAnimation, stableDoorAnimation } from '../../../common/entities';
 import { addEntityToRegion, getRegionTiles, removeEntityFromRegion } from '../../serverRegion';
@@ -8,9 +8,9 @@ import * as entities from '../../../common/entities';
 import { updateTileIndices } from '../../../common/tileUtils';
 import { generateRegionCollider, generateRegionWalkableMap, getRegionGlobal } from '../../../common/region';
 import { PONY_TYPE, tileWidth, tileHeight, REGION_SIZE, MAX_HEALTH, MINUTE, SECOND } from '../../../common/constants';
-import { sayTo, saySystem } from '../../chat';
+import { saySystem } from '../../chat';
 import { setEntityName, updateEntityVelocity, setEntityAnimation, stopMoving, findEntitiesAt } from '../../entityUtils';
-import { includes, hasFlag, delay, sample, random, clamp, point, distanceXY } from '../../../common/utils';
+import { includes, hasFlag, delay, sample, random, point, distanceXY } from '../../../common/utils';
 import { decreasesDrunk, holdItem, killPlayer, teleportTo } from '../../playerUtils';
 import { noop } from 'lodash';
 import { findEntities, } from '../../serverMap';
@@ -105,7 +105,7 @@ export interface SignDirection {
 	name: string;
 }
 
-export interface SignConfig {
+/*export interface SignConfig {
 	r?: number;
 	w?: (SignDirection | undefined)[];
 	e?: (SignDirection | undefined)[];
@@ -166,7 +166,7 @@ export function createDirectionSign(x: number, y: number, config: SignConfig) {
 	entity.interact = (entity, client) => sayTo(client, entity, text, MessageType.System);
 	result.push(entity);
 	return result;
-}
+}*/
 
 function findEntityByType(map: ServerMap, type: number) {
 	for (const region of map.__regions) {
@@ -211,9 +211,6 @@ export function pickCandy(client: IClient) {
 	return pickUpEntity(client, entities.candy1.type);
 }
 
-export function pickGift(client: IClient) {
-	return pickUpEntity(client, entities.gift2.type);
-}
 
 export function pickConfetti(client: IClient) {
 	return pickUpEntity(client, entities.confettiGun.type);
@@ -268,7 +265,7 @@ export function pickEntity(client: IClient, entity: ServerEntity) {
 	return pickUpEntity(client, entity.type);
 }
 
-export function checkLantern(client: IClient) {
+/*export function checkLantern(client: IClient) {
 	const options = client.pony.options as PonyOptions;
 	const canPick = options.hold === entities.jackoLanternOn.type || options.hold === entities.jackoLanternOff.type;
 
@@ -277,7 +274,7 @@ export function checkLantern(client: IClient) {
 	}
 
 	return canPick;
-}
+}*/
 
 /*export function checkBasket(client: IClient) {
 	const options = client.pony.options as PonyOptions;

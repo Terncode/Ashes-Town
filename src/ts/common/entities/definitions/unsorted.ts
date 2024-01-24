@@ -81,27 +81,6 @@ export const woodpikes = doodad(n('woodpikes'), sprites.testing_woodpikes, 0, 44
 	mixColliderRounded(0, -2, 105, 10, 0, true),
 	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
 
-export const houseBroken = registerMix(n('house_broken'),
-	mixDrawSeasonal({
-		summer: { sprite: sprites.house_broken, dx: 55, dy: 40, palette: 0 },
-		winter: { sprite: sprites.house_broken_winter, dx: 55, dy: 40, palette: 0 },
-	}),
-	mixColliders(
-		collider(-55, 0, 15, 70, true),
-		collider(-20, 0, 40, 2, true),
-		collider(65, 0, 15, 70, true),
-	));
-
-export const houseBrokenFront = doodad(n('house_broken_front'), sprites.house_broken_front, 55, 40, 0,
-	mixDrawSeasonal({
-		summer: { sprite: sprites.house_broken_front, dx: 55, dy: 40, palette: 0 },
-		winter: { sprite: sprites.house_broken_front_winter, dx: 55, dy: 40, palette: 0 },
-	}),
-	mixColliders(
-		collider(-50, -2, 20, 3, true),
-		collider(15, -2, 64, 3, true),
-	));
-
 export const window1 = registerMix(n('window-1'),
 	mixDrawSeasonal({
 		summer: { sprite: sprites.window_1, dx: 21, dy: 53, palette: 0 },
@@ -177,7 +156,6 @@ export const cushion3 = decal(n('cushion-3'), sprites.cushion_1, 2, cushionPicka
 export const bookshelf = doodad(n('bookshelf'), sprites.bookshelf, 25, 81, 0, mixColliderRect(-25, -13, 52, 12), mixInteract(-22, -65, 47, 41, 2), giveBook, mixFlags(EntityFlags.Interactive));
 
 // boat
-
 const boatMinimap = mixMinimap(0x725d3fff, rect(-3, -1, 6, 2));
 const waterBobbing = mixBobbing(WATER_FPS, WATER_HEIGHT);
 
@@ -226,77 +204,11 @@ export function fullBoat(x: number, y: number, sail = true) {
 }
 
 // pier
-
-/*export const pierLeg = registerMix(n('pier-leg'),
-	mixAnimation(sprites.pier_leg, WATER_FPS, 10, -14,
-		{ staticIceVariant: sprites.pier_leg_winter }),
-	mixOrder(-2),
-	mixFlags(EntityFlags.StaticY | EntityFlags.HasVariants));
-*/
-// planks
-
-const plankMinimap = mixMinimap(0x9c6141ff, rect(-1, 0, 2, 1));
-const plankFlags = mixFlags(EntityFlags.StaticY);
-const plankShortMinimap = mixMinimap(0x9c6141ff, rect(0, 0, 1, 1));
-
-export const plank1 = decalOffset(n('plank-1'), sprites.plank_1, 39, -2, 0, plankMinimap, plankFlags);
-export const plank2 = decalOffset(n('plank-2'), sprites.plank_2, 39, -2, 0, plankMinimap, plankFlags);
-export const plank3 = decalOffset(n('plank-3'), sprites.plank_3, 39, -2, 0, plankMinimap, plankFlags);
-export const plank4 = decalOffset(n('plank-4'), sprites.plank_4, 39, -2, 0, plankMinimap, plankFlags);
-
-export const plankhole1 = registerMix(n('plankhole1'),
-	mixDrawSeasonal({
-		summer: { sprite: sprites.plank_hole1, dx: 0, dy: -3, palette: 0 },
-		winter: { sprite: sprites.plank_hole1Winter, dx: 0, dy: -3, palette: 0 },
-	}));
-export const plankhole2 = registerMix(n('plankhole2'),
-	mixDrawSeasonal({
-		summer: { sprite: sprites.plank_hole2, dx: 0, dy: -2, palette: 0 },
-		winter: { sprite: sprites.plank_hole2Winter, dx: 0, dy: -2, palette: 0 },
-	}));
-export const plankhole3 = registerMix(n('plankhole3'),
-	mixDrawSeasonal({
-		summer: { sprite: sprites.plank_hole3, dx: 0, dy: -4, palette: 0 },
-		winter: { sprite: sprites.plank_hole3Winter, dx: 0, dy: -4, palette: 0 },
-	}));
-export const plankhole4 = registerMix(n('plankhole4'),
-	mixDrawSeasonal({
-		summer: { sprite: sprites.plank_hole4, dx: 1, dy: -2, palette: 0 },
-		winter: { sprite: sprites.plank_hole4Winter, dx: 1, dy: -2, palette: 0 },
-	}));
-
-export const plankShadowBridge = registerMix(n('plankShadowBridge'), mixDrawShadow(sprites.plank_plankshadow, 0, -12), mixFlags(EntityFlags.Decal | EntityFlags.StaticY));
-
-export const planks = [plank1, plank2, plank3, plank4];
-
-export const plankShort1 = decalOffset(
-	n('plank-short-1'), sprites.plank_short_1, 21, -2, 0, plankShortMinimap, plankFlags);
-export const plankShort2 = decalOffset(
-	n('plank-short-2'), sprites.plank_short_2, 21, -2, 0, plankShortMinimap, plankFlags);
-export const plankShort3 = decalOffset(
-	n('plank-short-3'), sprites.plank_short_3, 21, -2, 0, plankShortMinimap, plankFlags);
-
-export const planksShort = [plankShort1, plankShort2, plankShort3];
-
-export const plankShadow = registerMix(n('plank-shadow'),
-	mixDrawShadow(sprites.plank_shadow, 39, -12),
-	mixFlags(EntityFlags.Decal | EntityFlags.StaticY),
-	mixOrder(-1));
-
 export const pixelShadow = registerMix(n('pixelShadow'),
 	mixDrawShadow(sprites.pixelshadow, 0, -12),
 	mixFlags(EntityFlags.Decal | EntityFlags.StaticY),
 	mixOrder(-1));
 
-export const plankShadow2 = registerMix(n('plank-shadow-2'),
-	mixDrawShadow(sprites.plank_shadow2, 39, -12),
-	mixFlags(EntityFlags.Decal | EntityFlags.StaticY),
-	mixOrder(-1));
-
-export const plankShadowShort = registerMix(n('plank-shadow-short'),
-	mixDrawShadow(sprites.plank_shadow_short, 21, -12),
-	mixFlags(EntityFlags.Decal | EntityFlags.StaticY),
-	mixOrder(-1));
 
 // pickables
 export const cookieTable = doodad(n('cookie-table'), sprites.candy_cookieTable1, 13, 28, 0,
@@ -1502,7 +1414,7 @@ export const trashbottlebroken5 = doodad(n('trashbottlebroken5'), sprites.trash_
 export const buildingToilet = doodad(n('buildingToilet'), sprites.mainmapHouses4_toilet, 23, 74, 0, mixColliderRect(-30, -2, 65, 23), mixFlags(EntityFlags.SeeThrough));
 
 //testing landsssssssssssssssssssssssssssssssssssssssssssssssssss
-export const egg = collectable(n('egg'), sprites.egg, 0, mixPickable(30, 49));
+//export const egg = collectable(n('egg'), sprites.egg, 0, mixPickable(30, 49));
 
 export const npcShadow = registerMix(n('npcShadow'),
 	mixDrawShadow(sprites.npc_shadow, 20, 3));

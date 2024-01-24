@@ -7,8 +7,7 @@ import { TileType, WallType, MessageType, ServerFlags, MapFlags, LeaveReason, En
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
-	addSpawnPointIndicators, createDirectionSign, /*checkNotCollecting,*/ pickGift, checkLantern,
-	pickCandy, createDogBright, createLandmine, convertToKillable, mainMinimapMap
+	addSpawnPointIndicators, createDogBright, createLandmine, convertToKillable, mainMinimapMap
 } from './utils/mapUtils';
 import {
 	cargoVOpen,
@@ -16,17 +15,17 @@ import {
 } from '../mapBuildings';
 import {
 	createSign, createSignWithText, /*createAddLight,*/
-	boopLight, /* createBoxOfLanterns,*/ giveBypassTrade, give
+	/*boopLight, createBoxOfLanterns,*/ giveBypassTrade, give
 } from '../controllerUtils';
 import { ServerEntity, IClient, ServerMap, NPC, EntityUpdateBase, MapUsage } from '../serverInterfaces';
 import { logger } from '../logger';
-import { getEntityTypeName, GhostAnimation, DogDarkAnimation, SignIcon, knife, pony } from '../../common/entities';
+import { getEntityTypeName, /*GhostAnimation,*/ DogDarkAnimation, knife, pony } from '../../common/entities';
 import { holdItem, teleportTo, unholdItem } from '../playerUtils';
-import { hasFlag, point, random, sample } from '../../common/utils';
+import { hasFlag, point, random, /*sample*/ } from '../../common/utils';
 import { saySystem, sayToAll, sayToClientTest } from '../chat';
 import { MINUTE, SECOND } from '../../common/constants';
 import { setEntityName, updateEntityOptions, setEntityAnimation, updateEntityState, updateEntityVelocity, pushUpdateEntity, pushUpdateEntityToClient, updateEntity } from '../entityUtils';
-import { toWorldX } from '../../common/positionUtils';
+//import { toWorldX } from '../../common/positionUtils';
 import { deserializeTilesFromString } from '../../common/compress';
 import * as ctrl from '../controllers';
 import { getCapsCounterClient, spawnGhoul } from '../serverUtils';
@@ -76,7 +75,7 @@ function createCookieTable(x: number, y: number) {
 function createToyStash(x: number, y: number) {
 	return [
 		entities.giftPileSign(x, y - 0.1),
-		createSign(x, y, 'Toy Stash', (_, client) => updateEntityOptions(client.pony, getNextToyOrExtra(client)), entities.sign),
+		createSign(x, y, 'Toy Stash', (_, client) => updateEntityOptions(client.pony, getNextToyOrExtra(client)), entities.devSign),
 	];
 }
 
@@ -127,8 +126,7 @@ function removeSeasonalObjects(world: World, map: ServerMap) {
 const a = new SeededMath(DEFINED_RANDOM_SEED);
 const b = new SeededMath(DEFINED_RANDOM_SEED);
 
-function addSeasonalObjects(world: World, map: ServerMap, season: Season, holiday: Holiday) {
-	const isWinter = season === Season.Winter;
+function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 	//const isAutumn = season === Season.Autumn;
 	//const isSpring = season === Season.Spring;
 	//const isSummer = season === Season.Summer;
@@ -190,7 +188,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	// 	}
 	// }
 	const addCHEATER = (x: number, y: number) => {
-		add(createSign(x, y, '+100 caps 🍀', CHEATER, entities.signDonate));
+		add(createSign(x, y, '+100 caps 🍀', CHEATER, entities.devSignVopr));
 	};
 	// const addCHEATER2 = (x: number, y: number) => {
 	// 	add(createSign(x, y, '+100 gifts 🎁', CHEATER2, entities.signDonate));
@@ -662,8 +660,8 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	add(entities.chemlightGreen(58.75, 21));
 
 
-	add(createSignWithText(40, 16, 'Torch (unlit)', '', entities.sign)).interact = giveMethod(entities.torchHeldUnlit.type);
-	add(createSignWithText(41, 16, 'Torch (lit)', '', entities.sign)).interact = giveMethod(entities.torchHeldLit.type);
+	add(createSignWithText(40, 16, 'Torch (unlit)', '', entities.devSign)).interact = giveMethod(entities.torchHeldUnlit.type);
+	add(createSignWithText(41, 16, 'Torch (lit)', '', entities.devSign)).interact = giveMethod(entities.torchHeldLit.type);
 	addCHEATER(42, 16);
 
 
@@ -673,7 +671,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	add(entities.tenttop(31, 10));
 	add(entities.tentbottom(28.8125, 7.917));
 
-	function addGraveWithGhost(x: number, y: number, tombType: number) {
+	/*function addGraveWithGhost(x: number, y: number, tombType: number) {
 		const tombs = [entities.tombstone1, entities.tombstone2];
 		const tomb = add(tombs[tombType](x, y));
 		const createGhost = tombType === 0 ? entities.ghost1 : entities.ghost2;
@@ -710,28 +708,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		};
 	};
 
-	const createEyes = (x: number, y: number) => {
-		const entity = add(entities.eyes(x, y));
-		let delay = 5;
-		let open = true;
-
-		entity.serverUpdate = delta => {
-			delay -= delta;
-
-			if (delay < 0) {
-				if (open) {
-					setEntityAnimation(entity, 1);
-					delay = 0.2;
-					open = false;
-				} else {
-					setEntityAnimation(entity, 0);
-					delay = random(5, 10, true);
-					open = true;
-				}
-			}
-		};
-	};
-
 	const addJacko = (x: number, y: number) => {
 		add(entities.jacko(x, y)).boop = boopLight;
 	};
@@ -739,7 +715,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	const addJackoLanternSpot = (x: number, y: number) => {
 		const giveLantern = giveMethod(entities.jackoLanternOn.type, 'Now go collect some Mint-Als!');
 
-		add(createSign(x, y, 'Jack-o-Lanterns', giveLantern, entities.signQuest));
+		add(createSign(x, y, 'Jack-o-Lanterns', giveLantern, entities.devSignVopr));
 
 		addJacko(x + 0.5, y - 0.3);
 		addJacko(x - 0.3, y + 0.3);
@@ -751,48 +727,15 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.jackoLanternOn(x, 19.2 + y - 18.5));
 		add(entities.jackoLanternOn(x + 0.5, 19.4 + y - 18.5));
 		add(entities.jackoLanternOn(x - 0.9, 19.2 + y - 18.5));
-	};
+	};*/
 
 	if (isHalloween) {
 		//const donateX = 64, donateY = 79;
 		//add(createSign(donateX, donateY, 'Donate Mint-Als', donateCandy, entities.signDonate));
 		//add(entities.box(donateX + 0.1, donateY + 1.2)).interact = donateCandy;
+		//addGhost(149.84, 100.58, 1);
 
-		add(entities.jackoOn(132.69, 108.79));
-
-		addGhost(149.84, 100.58, 1);
-
-		createEyes(137.22, 112.27);
-		addJackoLanternSpot(165.00, 95.00);
-
-		add(entities.deadSpritebot1(57, 9));
-		add(entities.deadSpritebot2(57, 8.792));
-
-		add(entities.satana1(46.59375, 9.5));
-		add(entities.satana2(50.34375, 9.125));
-		add(entities.satana3(49, 13));
-		add(entities.satana4(51.6875, 12.625));
-		add(entities.satana5(46.1875, 11));
-		add(entities.satana6(48.5, 14.625));
-		add(entities.satana7(44.75, 13.75));
-		add(entities.cruxi1(49.28125, 13));
-
-		add(entities.halloweenGhoul(58, 14.125));
-		add(setFacingRight(entities.halloweenGhoul(58, 14.125)));
-
-		add(entities.halloweenWindow(60, 7));
-		add(entities.window8broken(60, 7));
-
-		add(entities.halloweenSan(55, 7));
-		add(entities.halloweenTrick(53, 7));
-		add(entities.skull1left(53, 7));
-
-		add(entities.deadChar1(47, 7));
-		add(entities.deadChar2(50, 7));
-
-		if (isWinter) {
-			add(entities.snowpony1(23, 35));
-		}
+		//addJackoLanternSpot(165.00, 95.00);
 	}
 
 	if (isChristmas) {
@@ -812,7 +755,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 }
 function updateCopyMainMapSeason(world: World, map: ServerMap, season: Season, holiday: Holiday) {
 	removeSeasonalObjects(world, map);
-	addSeasonalObjects(world, map, season, holiday);
+	addSeasonalObjects(world, map, holiday);
 
 	const isWinter = season === Season.Winter;
 
@@ -883,7 +826,7 @@ export function createCopyMainMap(world: World): ServerMap {
 	}
 
 
-	const plank = () => sample(entities.planks)!;
+	/*const plank = () => sample(entities.planks)!;
 	const shortPlank = () => sample(entities.planksShort)!;
 	const plank1 = 106;
 	const plank2 = 18;
@@ -901,16 +844,14 @@ export function createCopyMainMap(world: World): ServerMap {
 	add(plank()(110.63 - plank1, 38.58 - plank2));
 	add(shortPlank()(112.50 - plank1, 38.58 - plank2));
 	add(entities.plankShadow(111.46 - plank1, 38.50 - plank2));
-
-	add(createSignWithText(42, 3, 'Ashes Town', '      Ashes Town\n[under construction]', entities.sign));
-
-	addEntities(createToyStash(12, 16));
+	*/
+	// addEntities(createToyStash(12, 16));
 
 	//const addJacko = createAddLight(world, map, entities.jacko);
 	//const addTorch = createAddLight(world, map, entities.torch);
 	//addJacko(45, 48);
 
-	add(createSign(43, 3, 'Rose sign', giveMethod(entities.rose.type, `Here's your rose!`), entities.sign));
+	// add(createSign(43, 3, 'Rose sign', giveMethod(entities.rose.type, `Here's your rose!`), entities.sign));
 
 	//	if (world.featureFlags.test) {
 	//		add(createSign(14.5, 70, 'Public Island', (_, client) => goToMap(world, client, 'public-island'), entities.signDebug));
@@ -922,15 +863,33 @@ export function createCopyMainMap(world: World): ServerMap {
 	//		add(entities.grapesPurple[0](60.67, 61.63)).interact = (_, { pony }) => holdItem(pony, entities.grapesPurple[0].type);
 	//	}
 
-	if (BETA) {
+	/*if (BETA) {
 		const objects = [
-			entities.box, entities.boxLanterns, entities.gift3, entities.pumpkin, entities.sign,
+			entities.box, entities.boxLanterns, entities.gift3, entities.pumpkin, entities.devSign,
 			entities.rope,
 		].map(e => e.type);
 
 		add(createSign(40, 3, 'Jack-o-Lanterns', giveMethod(entities.jackoLanternOn.type, 'Have a lantern'), entities.signDebug));
 		add(createSign(41, 3, 'Pickable objects', (_, client) => holdItem(client.pony, sample(objects)!), entities.signDebug));
-	}
+	}*/
+
+	/*add(createBoxOfLanterns(29.5, 25.75));
+
+	const boxOfFruits = add(entities.boxFruits(40.375, 18.75));
+	setEntityName(boxOfFruits, 'Box of fruits');
+
+	const types = entities.stashEntities.map(e => e.type);
+
+	const itemSign = add(entities.signQuest(24.41, 25.00));
+	itemSign.interact = (_, client) => {
+		const index = types.indexOf(client.pony.options!.hold || 0);
+		holdItem(client.pony, types[(index + 1) % types.length]);
+	};
+	setEntityName(itemSign, 'Item stash');*/
+
+	/*const addTorch = createAddLight(world, map, entities.torch);
+
+	addTorch(25.00, 24.00);*/
 
 	addEntities(createDogBright([
 		point(21, 55),
@@ -1033,7 +992,7 @@ export function createCopyMainMap(world: World): ServerMap {
 	add(entities.collider3x1nofly(25, 52));
 	add(entities.collider3x1nofly(28, 52));
 	add(entities.collider1x1nofly(31, 52));
-	add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) and pass through the tunnel to the right`, entities.signDebug));
+	add(createSignWithText(19, 51, 'Key', `Key lets you use the door (click on it) and pass through the tunnel to the right`, entities.devSign));
 
 	map.spawns.set('testarea1', rect(25, 60, 1, 1));
 
@@ -1075,100 +1034,90 @@ export function createCopyMainMap(world: World): ServerMap {
 	add(entities.radaway(7, 42)).interact = giveMethod(entities.radaway.type);
 
 
-	if (true) {
-		const toLake = { icon: SignIcon.Lake, name: 'Lake' };
-		const toHarbor = { icon: SignIcon.Boat, name: 'Harbor' };
-		const toSpawn = { icon: SignIcon.Spawn, name: 'Spawn' };
-		const toTownCenter = { icon: SignIcon.TownCenter, name: 'Town Center' };
-		const toPineForest = { icon: SignIcon.PineForest, name: 'Pine Forest' };
-		const toGiftPile = { icon: SignIcon.GiftPile, name: 'Gift Pile' };
-		const toMountains = { icon: SignIcon.Mountains, name: 'Mountains' };
-		const toForest = { icon: SignIcon.Forest, name: 'Forest' };
-		const toPumpkinFarm = { icon: SignIcon.Pumpkins, name: 'Pumpkin Farm' };
-		const toFlowerField = { icon: SignIcon.Fields, name: 'Flower Field' };
-		const toMines = { icon: SignIcon.Mines, name: 'Mines' };
-		const toBridge = { icon: SignIcon.Bridge, name: 'Bridge' };
-		const toCarrots = { icon: SignIcon.Carrots, name: 'Carrot farm' };
-
-		addEntities(createDirectionSign(5, 10, {
-			w: [toSpawn, toGiftPile, toHarbor, toPineForest, undefined],
-			e: [toLake, toCarrots, toMines],
-			s: [toForest, toPumpkinFarm],
-		}));
-
-		addEntities(createDirectionSign(7, 10, {
-			r: 1,
-			n: [toSpawn, toMines],
-			w: [toPineForest, toHarbor, toMountains],
-			e: [toTownCenter, toLake],
-		}));
-
-		addEntities(createDirectionSign(9, 10, {
-			r: 1,
-			e: [toBridge, toMines, toLake],
-			s: [toHarbor, toPineForest],
-		}));
-
-		addEntities(createDirectionSign(11, 10, {
-			n: [toMountains],
-			w: [toSpawn, toMines, toHarbor],
-			e: [toBridge, toCarrots],
-			s: [toLake, toTownCenter, toForest],
-		}));
-
-		addEntities(createDirectionSign(13, 10, {
-			r: 1,
-			w: [toTownCenter, toSpawn, toMines],
-			n: [toCarrots],
-		}));
-
-		addEntities(createDirectionSign(15, 10, {
-			w: [toSpawn, toTownCenter, toHarbor],
-			e: [toLake],
-			s: [toFlowerField],
-		}));
-
-		addEntities(createDirectionSign(17, 10, {
-			w: [toPumpkinFarm, toPineForest, toHarbor],
-			e: [toFlowerField],
-			n: [toForest, toLake, toTownCenter],
-		}));
-
-		addEntities(createDirectionSign(19, 10, {
-			r: 1,
-			n: [toSpawn, toTownCenter, toHarbor, toMines],
-			w: [undefined, toPineForest],
-			e: [toForest, undefined, toFlowerField],
-		}));
-
-		addEntities(createDirectionSign(21, 10, {
-			w: [toHarbor, toPineForest],
-			s: [toBridge, toMines, toLake],
-		}));
-
-		addEntities(createDirectionSign(23, 10, {
-			w: [toTownCenter, toHarbor],
-			e: [toForest, toLake],
-			s: [toPumpkinFarm, toPineForest],
-		}));
-
-		addEntities(createDirectionSign(25, 10, {
-			r: 1,
-			w: [toTownCenter, toPumpkinFarm, toHarbor],
-			n: [toLake, toMines, toCarrots],
-			e: [undefined, toFlowerField],
-		}));
-
-		addEntities(createDirectionSign(27, 10, {
-			n: [toHarbor, toMountains, toTownCenter],
-		}));
-	}
+	/*
+	const toLake = { icon: SignIcon.Lake, name: 'Lake' };
+	const toHarbor = { icon: SignIcon.Boat, name: 'Harbor' };
+	const toSpawn = { icon: SignIcon.Spawn, name: 'Spawn' };
+	const toTownCenter = { icon: SignIcon.TownCenter, name: 'Town Center' };
+	const toPineForest = { icon: SignIcon.PineForest, name: 'Pine Forest' };
+	const toGiftPile = { icon: SignIcon.GiftPile, name: 'Gift Pile' };
+	const toMountains = { icon: SignIcon.Mountains, name: 'Mountains' };
+	const toForest = { icon: SignIcon.Forest, name: 'Forest' };
+	const toPumpkinFarm = { icon: SignIcon.Pumpkins, name: 'Pumpkin Farm' };
+	const toFlowerField = { icon: SignIcon.Fields, name: 'Flower Field' };
+	const toMines = { icon: SignIcon.Mines, name: 'Mines' };
+	const toBridge = { icon: SignIcon.Bridge, name: 'Bridge' };
+	const toCarrots = { icon: SignIcon.Carrots, name: 'Carrot farm' };
+	addEntities(createDirectionSign(5, 10, {
+		w: [toSpawn, toGiftPile, toHarbor, toPineForest, undefined],
+		e: [toLake, toCarrots, toMines],
+		s: [toForest, toPumpkinFarm],
+	}));
+	addEntities(createDirectionSign(7, 10, {
+		r: 1,
+		n: [toSpawn, toMines],
+		w: [toPineForest, toHarbor, toMountains],
+		e: [toTownCenter, toLake],
+	}));
+	addEntities(createDirectionSign(9, 10, {
+		r: 1,
+		e: [toBridge, toMines, toLake],
+		s: [toHarbor, toPineForest],
+	}));
+	addEntities(createDirectionSign(11, 10, {
+		n: [toMountains],
+		w: [toSpawn, toMines, toHarbor],
+		e: [toBridge, toCarrots],
+		s: [toLake, toTownCenter, toForest],
+	}));
+	addEntities(createDirectionSign(13, 10, {
+		r: 1,
+		w: [toTownCenter, toSpawn, toMines],
+		n: [toCarrots],
+	}));
+	addEntities(createDirectionSign(15, 10, {
+		w: [toSpawn, toTownCenter, toHarbor],
+		e: [toLake],
+		s: [toFlowerField],
+	}));
+	addEntities(createDirectionSign(17, 10, {
+		w: [toPumpkinFarm, toPineForest, toHarbor],
+		e: [toFlowerField],
+		n: [toForest, toLake, toTownCenter],
+	}));
+	addEntities(createDirectionSign(19, 10, {
+		r: 1,
+		n: [toSpawn, toTownCenter, toHarbor, toMines],
+		w: [undefined, toPineForest],
+		e: [toForest, undefined, toFlowerField],
+	}));
+	addEntities(createDirectionSign(21, 10, {
+		w: [toHarbor, toPineForest],
+		s: [toBridge, toMines, toLake],
+	}));
+	addEntities(createDirectionSign(23, 10, {
+		w: [toTownCenter, toHarbor],
+		e: [toForest, toLake],
+		s: [toPumpkinFarm, toPineForest],
+	}));
+	addEntities(createDirectionSign(25, 10, {
+		r: 1,
+		w: [toTownCenter, toPumpkinFarm, toHarbor],
+		n: [toLake, toMines, toCarrots],
+		e: [undefined, toFlowerField],
+	}));
+	addEntities(createDirectionSign(27, 10, {
+		n: [toHarbor, toMountains, toTownCenter],
+	}));
+	*/
 
 	const ctrls = map.controllers;
 
 	ctrls.push(new ctrl.UpdateController(map));
 	ctrls.push(new ctrl.LightController(world, map));
 
+
+	/*
 	ctrls.push(new ctrl.CollectableController(
 		world, map, [entities.gift1, entities.gift2], 50, pickGift, undefined, undefined, undefined,
 		() => world.holiday === Holiday.Christmas));
@@ -1177,10 +1126,18 @@ export function createCopyMainMap(world: World): ServerMap {
 		world, map, [entities.candy], 60, pickCandy, checkLantern, undefined, undefined,
 		() => world.holiday === Holiday.Halloween));
 
-	// ctrls.push(new ctrl.CollectableController(
-	// 	world, map, entities.eggs, 200, pickEgg, checkBasket, 5, undefined,
-	// 	() => world.holiday === Holiday.Easter));
+	ctrls.push(new ctrl.CollectableController(
+		world, map, [entities.gift1, entities.gift2], 50, pickGift, undefined, undefined, undefined,
+		() => world.holiday === Holiday.Christmas || world.holiday === Holiday.NewYears));
 
+	ctrls.push(new ctrl.CollectableController(
+		world, map, [entities.candy2], 10, pickCandy, undefined, 1, undefined,
+		() => world.holiday === Holiday.Halloween, 0.1));
+
+	 ctrls.push(new ctrl.CollectableController(
+	 	world, map, entities.eggs, 200, pickEgg, checkBasket, 5, undefined,
+	 	() => world.holiday === Holiday.Easter));
+	*/
 
 	updateCopyMainMapSeason(world, map, world.season, world.holiday);
 	map.updateMap = updateCopyMainMapSeason;
@@ -1622,9 +1579,9 @@ export function createCopyMainMap(world: World): ServerMap {
 
 	add(entities.collider45deg(190, 150));
 
-	add(createSignWithText(85, 120, 'Attacker', `-`, entities.signQuestion));
-	add(createSignWithText(100, 120, 'Attacker', `-`, entities.signQuestion));
-	add(createSignWithText(115, 120, 'Attacker', `-`, entities.signQuestion));
+	add(createSignWithText(85, 120, 'Attacker', `-`, entities.devSignVopr));
+	add(createSignWithText(100, 120, 'Attacker', `-`, entities.devSignVopr));
+	add(createSignWithText(115, 120, 'Attacker', `-`, entities.devSignVopr));
 
 
 	addEntities(entities.tree4(140.34375, 94.625, 0));
@@ -1656,8 +1613,8 @@ export function createCopyMainMap(world: World): ServerMap {
 
 	add(entities.crateXmasWeapons(138.5625, 82.5)).interact = devMeleeInteract(138.5625, 82.5).interact;
 
-	add(createSignWithText(134.5, 83.5, 'Ghoul', `-`, entities.signQuestion));
-	add(createSignWithText(142.5, 83.5, 'Ghoul Feral', `-`, entities.signQuestion));
+	add(createSignWithText(134.5, 83.5, 'Ghoul', `-`, entities.devSignVopr));
+	add(createSignWithText(142.5, 83.5, 'Ghoul Feral', `-`, entities.devSignVopr));
 
 	const paths = false;
 	if (paths) {
@@ -1767,7 +1724,6 @@ export function createCopyMainMap(world: World): ServerMap {
 			point(80.31250, 92.208),
 		];
 
-		
 		createDebugRect(rect(93, 70, 10, 30));
 		createDebugRect(rect(82, 70, 10, 30));
 		createDebugRect(rect(71, 70, 10, 30));

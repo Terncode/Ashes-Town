@@ -1,10 +1,9 @@
-import { times } from 'lodash';
 import * as sprites from '../../../generated/sprites';
 import { EntityFlags, MixinEntity } from '../../interfaces/interfaces';
-import { mixColliderRect, mixFlags, mixPickable, mixDrawSeasonal, mixDrawDirectionSign, mixBounds, mixColliderRounded, mixOrder } from '../mixins';
+import { mixColliderRect, mixFlags, mixPickable, mixDrawSeasonal, mixColliderRounded, mixOrder } from '../mixins';
 import { registerMix, n, doodad, collectable } from '../register';
 
-export const enum SignIcon {
+/*export const enum SignIcon {
 	Spawn,
 	Pumpkins,
 	TownCenter,
@@ -19,7 +18,7 @@ export const enum SignIcon {
 	Barrels,
 	Fields,
 	Carrots,
-}
+}*/
 
 
 const signCollider = mixColliderRect(-8, 0, 18, 4);
@@ -31,7 +30,7 @@ const signParts = [signCollider, signInteractive, signInteractRange, signPickabl
 export const sign = registerMix(n('sign'),
 	mixDrawSeasonal({
 		summer: { sprite: sprites.sign_1, dx: 12, dy: 24, palette: 0 },
-		winter: { sprite: sprites.sign_winter, dx: 12, dy: 24, palette: 0 },
+		winter: { sprite: sprites.sign_1winter, dx: 12, dy: 24, palette: 0 },
 	}),
 	...signParts);
 
@@ -43,7 +42,7 @@ export const signDebug = doodad(n('sign-debug'), sprites.sign_4, 12, 24, 0,
 	mixFlags(EntityFlags.Debug));
 
 
-export const directionSign = registerMix(n('direction-sign'),
+/*export const directionSign = registerMix(n('direction-sign'),
 	mixDrawDirectionSign(),
 	mixColliderRect(-10, -8, 20, 16),
 	mixFlags(EntityFlags.Interactive),
@@ -66,6 +65,7 @@ export const directionSignDownsLeft = times(5, i => registerMix(n(`direction-sig
 
 export const directionSignDownsRight = times(5, i => registerMix(n(`direction-sign-down-right-${i}`),
 	mixBounds(0, -57 + i * 13, 5, 12)));
+*/
 
 export const signStop = doodad(n('signStop'), sprites.signs_stopsign, 0, 55, 0, mixOrder(1));
 export const signStopStanding = doodad(n('signStopStanding'), sprites.wepmel$decorations_signStopStanding, 9, 57, 0, mixColliderRounded(-12, -2, 28, 10, 4));
@@ -77,3 +77,31 @@ export const signExit = doodad(n('signExit'), sprites.misc5_exit, -27, 65, 0, mi
 export const signExitBroken = doodad(n('signExitBroken'), sprites.misc5_exitbroken, 20, -6, 0);
 
 export const afksign = collectable(n('afksign'), sprites.testing3_afksign, 0, mixPickable(27, 71));
+
+export const devSign = registerMix(n('devSign'),
+	mixDrawSeasonal({
+		summer: { sprite: sprites.dev$sign_signMetal, dx: 13, dy: 29, palette: 0 },
+		winter: { sprite: sprites.dev$sign_signMetalWinter, dx: 13, dy: 29, palette: 0 },
+	}),
+	...signParts);
+
+export const devSignVosk = registerMix(n('devSignVosk'),
+	mixDrawSeasonal({
+		summer: { sprite: sprites.dev$sign_signVosk, dx: 13, dy: 29, palette: 0 },
+		winter: { sprite: sprites.dev$sign_signVosk, dx: 13, dy: 29, palette: 0 },
+	}),
+	...signParts);
+
+export const devSignVopr = registerMix(n('devSignVopr'),
+	mixDrawSeasonal({
+		summer: { sprite: sprites.dev$sign_signVopr, dx: 13, dy: 29, palette: 0 },
+		winter: { sprite: sprites.dev$sign_signVopr, dx: 13, dy: 29, palette: 0 },
+	}),
+	...signParts);
+
+export const devSignStrelki = registerMix(n('devSignStrelki'),
+	mixDrawSeasonal({
+		summer: { sprite: sprites.dev$sign_signStrelki, dx: 13, dy: 29, palette: 0 },
+		winter: { sprite: sprites.dev$sign_signStrelki, dx: 13, dy: 29, palette: 0 },
+	}),
+	...signParts);

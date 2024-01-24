@@ -112,7 +112,7 @@ export function giveBypassTrade(type: number, message?: string) {
 // 	return boxOfLanterns;
 // }
 
-export function createSign(x: number, y: number, name: string, interact: Interact, create = entities.sign) {
+export function createSign(x: number, y: number, name: string, interact: Interact, create = entities.devSign) {
 	const entity = create(x, y) as ServerEntity;
 	setEntityName(entity, name);
 	entity.interact = interact;
@@ -126,7 +126,7 @@ export function createLadder(x: number, y: number, name: string, interact: Inter
 	return entity;
 }
 
-export function createSignWithText(x: number, y: number, name: string, text: string, create = entities.sign) {
+export function createSignWithText(x: number, y: number, name: string, text: string, create = entities.devSign) {
 	return createSign(x, y, name, (entity, client) => sayTo(client, entity, text, MessageType.System), create);
 }
 
@@ -139,13 +139,13 @@ export function boopLight(this: ServerEntity) {
 	}, 300);
 }
 
-export function createAddLight(world: World, map: ServerMap, createEntity: CreateEntityMethod) {
+/*export function createAddLight(world: World, map: ServerMap, createEntity: CreateEntityMethod) {
 	return (x: number, y: number) => {
 		const entity = world.addEntity(createEntity(x, y), map);
 		entity.boop = boopLight;
 		return entity;
 	};
-}
+}*/
 
 export function turnOff(entity: ServerEntity) {
 	updateEntityState(entity, EntityState.None);

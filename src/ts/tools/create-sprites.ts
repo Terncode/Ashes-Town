@@ -1269,12 +1269,9 @@ function createTileSprites({ sprites, objects2 }: Result) {
 	const cave = openPng(path.join(sourcePath, 'tiles', 'cave-walls.png'));
 	const cavePalette = createPaletteFromList([cave]);
 	
-	const stable = openPng(path.join(sourcePath, 'tiles', 'stable-walls.png'));
-	const stablePalette = createPaletteFromList([stable]);
 
 	createCliffs('cliffs_grass', cliffs, [cliffsPalette, cliffsPaletteAutumn, cliffsPaletteWinter]);
 	createCliffs('cave_walls', cave, [cavePalette]);
-	createCliffs('stable_walls', stable, [stablePalette]);
 
 	function createCliffs(baseName: string, canvas: ExtCanvas, palettes: number[][]) {
 		function addCliffSprite(name: string, x: number, y: number, w = 1, h = 1) {

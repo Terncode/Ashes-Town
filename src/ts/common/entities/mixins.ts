@@ -1,7 +1,7 @@
 import * as sprites from '../../generated/sprites';
 import {
 	EntityPart, Sprite, Rect, SpriteBatch, Palette, PaletteRenderable, PaletteSpriteBatch,
-	DrawOptions, getAnimationFromEntityState, EntityState, SignEntityOptions, EntityFlags, Collider, Walkable, MixinEntity,
+	DrawOptions, getAnimationFromEntityState, EntityState, EntityFlags, Collider, Walkable, MixinEntity,
 	Variant, EntityWorldState, EntityOptions, Entity, AnimatedRenderable, InteractAction, ServerFlags, EntityBounds
 } from '../interfaces/interfaces';
 import { at, att, clamp, cloneDeep, hasFlag, invalidEnum, isEmptyBounds } from '../utils';
@@ -765,7 +765,7 @@ export function mixDrawSeasonal(setup: MixDrawSeasonal): MixinEntity {
 	};
 }
 
-function splitSprite(sprite: Sprite, x: number, w: number, h: number) {
+/*function splitSprite(sprite: Sprite, x: number, w: number, h: number) {
 	const result: Sprite[] = [];
 
 	for (let y = 0; y < sprite.h; y += h) {
@@ -883,7 +883,7 @@ export function mixDrawDirectionSign(): MixinEntity {
 			}
 		};
 	};
-}
+}*/
 
 export function mixLight(color: number, dx: number, dy: number, w: number, h: number): MixinEntity {
 	return base => {

@@ -9,7 +9,6 @@ import { timingReset, timingStart, timingEnd } from './timing';
 import { initializeTileHeightmaps } from '../common/tileUtils';
 import { normalSpriteSheet } from '../generated/sprites';
 import { pathTo } from './paths';
-import { createMainMapOld } from './maps/mainMapOld';
 import { createCopyMainMap } from './maps/copyMainMap';
 import { createIslandMap } from './maps/islandMap';
 import { createHouseMap } from './maps/houseMap';
@@ -91,7 +90,6 @@ export function start(world: World, server: ServerConfig) {
 	if (BETA || DEVELOPMENT) {
 		world.maps.push(createPaletteMap(world));
 		world.maps.push(createCopyMainMap(world));
-		world.maps.push(createMainMapOld(world));
 	}
 
 	if (DEVELOPMENT) {

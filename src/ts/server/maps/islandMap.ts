@@ -9,9 +9,8 @@ import {
 import { serverMapInstanceFromTemplate, createServerMap, copyMapTiles, deserializeMap } from '../serverMap';
 import { TileType, MapFlags, ServerFlags } from '../../common/interfaces/interfaces';
 import { rect } from '../../common/rect';
-import { /*createAddLight, createSignWithText, createBoxOfLanterns*/ createWoodenFenceMaker } from '../controllerUtils';
+import { createWoodenFenceMaker } from '../controllerUtils';
 import { setEntityName, updateEntityOptions, setEntityAnimation } from '../entityUtils';
-//import { tileWidth, tileHeight } from '../../common/constants';
 import { LightController, UpdateController } from '../controllers';
 import { resetRegionUpdates } from '../serverRegion';
 import { point, random } from '../../common/utils';
@@ -247,34 +246,10 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	add(entities.barrelburied1(6.65625, 21.75));
 	addRadiationParticles(6.65625 - 0.5, 21.75 - 0.46);
 
-	/*const boxOfGuns = add(entities.boxGuns(30.71875, 19.875));
-	setEntityName(boxOfGuns, 'Box of guns!');
-
-	const boxOfExplosives = add(entities.boxExplosives(34.03125, 19.75));
-	setEntityName(boxOfExplosives, 'Box of explosives!');*/
-
 	partyhouse(35.40625, 25.625, map, add);
 	add(entities.triggerHouseDoor(39.40625, 25.75)).trigger = (_, client) => goToMap(world, client, 'house');
 
 	add(entities.mmInbox2(133.3125, 16.0417));
-
-	/*add(createBoxOfLanterns(29.5, 25.75));
-
-	const boxOfFruits = add(entities.boxFruits(40.375, 18.75));
-	setEntityName(boxOfFruits, 'Box of fruits');
-
-	const types = entities.stashEntities.map(e => e.type);
-
-	const itemSign = add(entities.signQuest(24.41, 25.00));
-	itemSign.interact = (_, client) => {
-		const index = types.indexOf(client.pony.options!.hold || 0);
-		holdItem(client.pony, types[(index + 1) % types.length]);
-	};
-	setEntityName(itemSign, 'Item stash');*/
-
-	/*const addTorch = createAddLight(world, map, entities.torch);
-
-	addTorch(25.00, 24.00);*/
 
 	add(entities.lanternOn(27.0625, 16.625));
 	add(entities.lanternOn(17.78125, 47.5));

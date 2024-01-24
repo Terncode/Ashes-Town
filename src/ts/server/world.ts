@@ -72,7 +72,6 @@ import { saySystem } from './chat';
 import { lUpdateNotif1 } from '../common/localization/langCommon';
 import { stringifyInventory } from '../common/inventory';
 import { getWriterBuffer } from '../common/binary/binaryWriter';
-import { createMainMapOld } from './maps/mainMapOld';
 import { ServerServices } from './services/clientServices';
 import { IAccount } from '../common/interfaces/dbInterfaces';
 import { ServerConfig, ServerLiveSettings } from '../common/interfaces/settingsInterfaces';
@@ -1214,9 +1213,6 @@ function findOrCreateMapInstance(world: World, id: MapId, instance: string) {
 				break;
 			case 'stable3':
 				map = createStableMap(world);
-				break;
-			case 'mainOld':
-				map = createMainMapOld(world);
 				break;
 			case 'secondmap':
 				map = createCopyMainMap(world);
