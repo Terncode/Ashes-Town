@@ -185,7 +185,7 @@ export const caveDecalL = caveDecal(n('caveDecalL'), sprites.cave_walls_decal_l,
 export const caveDecalR = caveDecal(n('caveDecalR'), sprites.cave_walls_decal_r, 16, 1, mixOrder(2));
 
 export const caveCover = registerMix(n('caveCover'),
-	mixDraw(sprites.tile_none, 0, 24),
+	mixDraw(sprites.dev_tileBlack, 0, 24),
 	mixFlags(EntityFlags.StaticY));
 
 

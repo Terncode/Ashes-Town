@@ -29,8 +29,8 @@ export const DEVColiderfencePole = doodad(n('dev_barberPole'), sprites.parkfence
 
 
 export const meter = doodad(n('meter'), sprites.dev_meter, 0, 0, 0);
-export const tile = decal(n('tile'), sprites.dev_tile);
+export const tile = decal(n('tile'), sprites.dev_tileDev);
 export const testmap = doodad(n('testmap'),   sprites.dev_testmap, 44, 124, 0, mixLightSprite(sprites.light_dev_testmap, WHITE, 44, 124), mixLight(0x916a32ff, 0, 0, 384, 288), mixOrder(5));
-export const tileTest = decal(n('tileTest'), sprites.dev_tile, 0); //decals are broken?
-export const tileTest2 = doodad(n('tileTest2'), sprites.dev_tile, 0, 0, 0);
+export const tileTest = decal(n('tileTest'), sprites.dev_tileDev, 0); //decals are broken?
+export const tileTest2 = doodad(n('tileTest2'), sprites.dev_tileDev, 0, 0, 0);
 export const center = doodad(n('center'), sprites.dev_center, 0, -32, 0);

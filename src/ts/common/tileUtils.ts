@@ -177,8 +177,8 @@ export function createTileSets(paletteManager: PaletteManager, season: Season, m
 	// indexes equal to TileTypeNumber values
 	return [
 		{ // 0
-			sprites: [sprites.tile_none.color],
-			palette: paletteManager.addArray(sprites.tile_none.palettes![0]),
+			sprites: [sprites.dev_tileBlack.color],
+			palette: paletteManager.addArray(sprites.dev_tileBlack.palettes![0]),
 		},
 		{ // 1
 			sprites: grassTiles.sprites,

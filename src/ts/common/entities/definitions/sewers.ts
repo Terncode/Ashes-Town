@@ -185,11 +185,11 @@ export const sewersBridgeVerticalShort = doodad(n('sewersBridgeVerticalShort'), 
 	mixBounds(-32, -1, 38, 32),
 	mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater), mixOrder(1));
 
-export const sewersVoid = registerMix(n('sewersVoid'), mixDraw(sprites.tile_none, 0, 90), mixFlags(EntityFlags.StaticY));
-export const sewersVoidThin = registerMix(n('sewersVoidThin'), mixDraw(sprites.tile_noneThin, 0, 90), mixFlags(EntityFlags.StaticY));
-export const sewersVoidDev = registerMix(n('sewersVoidDev'), mixDraw(sprites.dev_tile, 0, 90), mixFlags(EntityFlags.StaticY));
-export const sewersVoidTall = registerMix(n('sewersVoidTall'), mixDraw(sprites.tile_none, 0, 96), mixFlags(EntityFlags.StaticY), mixOrder(1));
-export const sewersVoidTall2 = registerMix(n('sewersVoidTall2'), mixDraw(sprites.tile_none, 0, 120), mixFlags(EntityFlags.StaticY), mixOrder(1));
+export const sewersVoid = registerMix(n('sewersVoid'), mixDraw(sprites.dev_tileBlack, 0, 90), mixFlags(EntityFlags.StaticY));
+export const sewersVoidThin = registerMix(n('sewersVoidThin'), mixDraw(sprites.dev_tileBlackThin, 0, 90), mixFlags(EntityFlags.StaticY));
+export const sewersVoidDev = registerMix(n('sewersVoidDev'), mixDraw(sprites.dev_tileDev, 0, 90), mixFlags(EntityFlags.StaticY));
+export const sewersVoidTall = registerMix(n('sewersVoidTall'), mixDraw(sprites.dev_tileBlack, 0, 96), mixFlags(EntityFlags.StaticY), mixOrder(1));
+export const sewersVoidTall2 = registerMix(n('sewersVoidTall2'), mixDraw(sprites.dev_tileBlack, 0, 120), mixFlags(EntityFlags.StaticY), mixOrder(1));
 
 export const sewersRail1 = doodad(n('sewersRail1'), sprites.sewersother_rail1, 25, 34, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-25, -3, 64, 6));
 export const sewersRail2 = doodad(n('sewersRail2'), sprites.sewersother_rail2, 31, 34, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-31, -3, 54, 6));

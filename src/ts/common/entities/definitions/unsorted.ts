@@ -203,13 +203,6 @@ export function fullBoat(x: number, y: number, sail = true) {
 	];
 }
 
-// pier
-export const pixelShadow = registerMix(n('pixelShadow'),
-	mixDrawShadow(sprites.pixelshadow, 0, -12),
-	mixFlags(EntityFlags.Decal | EntityFlags.StaticY),
-	mixOrder(-1));
-
-
 // pickables
 export const cookieTable = doodad(n('cookie-table'), sprites.candy_cookieTable1, 13, 28, 0,
 	mixFlags(EntityFlags.Interactive),
@@ -1715,8 +1708,6 @@ export const test4table2 = doodad(n('test4table2'), sprites.testing4_table2, 17,
 export const test4laundry = doodad(n('test4laundry'), sprites.testing4_laundry, 13, 41, 0, mixColliderRect(-26, -19, 55, 22));
 
 export const pipebomb = collectable(n('pipebomb'), sprites.testing3_pipebomb, 0, mixPickable(28, 44));
-
-export const black = doodad(n('black'), sprites.black, 0, 0, 0, mixColliderRect(0, 0, 1 * tileWidth, 1 * tileHeight, false, true));
 
 export const sickle = collectable(n('sickle'), sprites.wepmel$sharp_serp, 0, mixPickable(26, 45));
 
