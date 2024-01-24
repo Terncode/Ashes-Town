@@ -416,7 +416,7 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.gardenFlower2B(46.65625, 21.625));
 	add(entities.stableBorderCorner1B(47.84375, 22.375));
 	add(entities.stableBorderCorner1B(46.84375, 23.375));
-	add(entities.stableBorderZig1(46.875, 23.375));
+	add(entities.stableBorderZig(46.875, 23.375));
 	add(entities.stableGardenPlantGrape1(47.40625, 22));
 	add(entities.gardenFlower1C(45.40625, 23));
 	add(entities.stableWallTopSide(44.75, 22));
@@ -429,7 +429,7 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.gardenFlower1B(53.59375, 22.375));
 	add(entities.stableBorderCorner2B(54, 22.375));
 	add(entities.stableBorderCorner2B(55, 23.375));
-	add(entities.stableBorderZig2(55, 23.375));
+	add(setFacingRight(entities.stableBorderZig(56.125, 23.375)));
 	add(entities.gardenFlower2C(55.75, 23.458333333333332));
 	add(entities.stableBorderCorner3(53, 21.5));
 	// Added: 70 / 1799
@@ -592,7 +592,7 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.gardenPochva5(45.5625, 24.75));
 	add(entities.gardenPochva6(45.75, 24.75));
 	add(entities.wateringcanBigLeft(45.625, 24.083333333333332));
-	add(entities.stableBorderCorner2B(45.875, 31.541666666666668));
+	add(entities.stableBorderCorner2B(45.844, 31.541666666666668));
 	add(entities.gardenTree1C(45, 27));
 	add(entities.gardenLemons1C(45, 27));
 	add(entities.gardenTree1A(43, 27));
@@ -773,7 +773,7 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.stableBorderVertical(45, 37.5));
 	add(entities.stableBorderVertical(45, 32.5));
 	add(entities.gardenBush3(45.59375, 38.583333333333336));
-	add(entities.gardenBush1(47.46875, 34.75));
+	add(entities.gardenBush1(47.5, 34.708));
 	add(entities.gardenFlower2B(45.28125, 32.833333333333336));
 	add(entities.gardenFlower2C(47.125, 36.791666666666664));
 	add(entities.gardenFlower1A(45.5, 38.083333333333336));
@@ -787,11 +787,11 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.stableGardenPlantRadish2(45.3125, 35.666666666666664));
 	add(entities.stableGardenPlantSapling(45.65625, 33.875));
 	add(entities.gardenFlower2A(45.875, 37.166666666666664));
-	add(entities.stableBorderCorner2B(46.875, 33.583333333333336));
-	add(entities.stableBorderZig2(47.875, 34.541666666666664));
+	add(entities.stableBorderCorner2B(46.844, 33.583333333333336));
+	add(setFacingRight(entities.stableBorderZig(48.969, 34.541666666666664)));
 	// Added: 400 / 1799
-	add(entities.stableBorderZig2(46.875, 33.583333333333336));
-	add(entities.stableBorderVertical(46.875, 32.666666666666664));
+	add(setFacingRight(entities.stableBorderZig(47.969, 33.583333333333336)));
+	add(entities.stableBorderVertical(46.844, 32.666666666666664));
 	add(entities.gardenTree1C(40.1875, 38.208333333333336));
 	add(entities.gardenTree2B(40.28125, 33.208333333333336));
 	add(entities.gardenTree1A(46.03125, 32.958333333333336));
@@ -838,7 +838,7 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.stableBorderCorner4(54.15625, 33.666666666666664));
 	add(entities.stableBorderCorner1B(55, 33.5));
 	add(entities.stableBorderCorner4(55.15625, 32.625));
-	add(entities.stableBorderZig1(55.03125, 33.5));
+	add(entities.stableBorderZig(55.03125, 33.5));
 	add(entities.gardenTree2A(55.3125, 38));
 	add(entities.gardenFlower2B(55.46875, 35.958333333333336));
 	add(entities.gardenLemons2A(55.3125, 38));

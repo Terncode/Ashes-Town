@@ -293,8 +293,7 @@ export const stableRailingFrontMechanicusRight2 = doodad(n('stableRailingFrontMe
 
 export const stableBorderVertical = doodad(n('stableBorderVertical'), sprites.stableExtras_borderVertical, 0, -9, 0);
 export const stableBorderHorizontal = doodad(n('stableBorderHorizontal'), sprites.stableExtras_borderHorizontal, 0, -8, 0);
-export const stableBorderZig1 = doodad(n('stableBorderZig1'), sprites.stableExtras_borderZig1, 0, -8, 0, mixOrder(1));
-export const stableBorderZig2 = doodad(n('stableBorderZig2'), sprites.stableExtras_borderZig2, 0, -8, 0, mixOrder(1));
+export const stableBorderZig = doodad(n('stableBorderZig'), sprites.stableExtras_borderZig, 0, -8, 0, mixOrder(1));
 export const stableBorderCorner1 = doodad(n('stableBorderCorner1'), sprites.stableExtras_borderCorner1, 0, -8, 0);
 export const stableBorderCorner2 = doodad(n('stableBorderCorner2'), sprites.stableExtras_borderCorner2, 0, -8, 0);
 export const stableBorderCorner3 = doodad(n('stableBorderCorner3'), sprites.stableExtras_borderCorner3, 0, -9, 0);
@@ -790,15 +789,6 @@ export const stableLabMachine2Anim4 = registerMix(n('stableLabMachine2Anim4'),
 export const stableLabMachine2Anim5 = registerMix(n('stableLabMachine2Anim5'),
 	mixAnimation(sprites.stableLab_machineAnim5, 12, 0, 28), mixOrder(2));
 
-export const stableGymTreadmillBehindLeft = doodad(n('stableGymTreadmillBehindLeft'), sprites.stableGym_treadmillBehindLeft, 0, 34, 0,
-	mixColliders(
-		collider(-10, 3, 96, 2),
-		collider(-10, 8, 39, 12),
-	));
-export const stableGymTreadmillTopLeft = doodad(n('stableGymTreadmillTopLeft'), sprites.stableGym_treadmillTopLeft, 0, 24, 0, mixColliderRect(-10, 0, 96, 7));
-export const stableGymTreadmillFloorLeft = doodad(n('stableGymTreadmillFloorLeft'), sprites.stableGym_treadmillFloorLeft, 0, -7, 0);
-export const stableGymTreadmillAnimated1Left = registerMix(n('stableGymTreadmillAnimated1Left'), mixAnimation(sprites.stableGym_treadmillAnimatedLeft, 12, 0, -7));
-export const stableGymTreadmillAnimated2Left = registerMix(n('stableGymTreadmillAnimated2Left'), mixAnimation(sprites.stableGym_treadmillAnimatedLeft, 6, 0, -7));
 
 const treadMillColliders = mixColliders(
 	collider(-25, -5, 57, 4, true, false),
@@ -806,34 +796,23 @@ const treadMillColliders = mixColliders(
 	collider(-25, 17, 57, 4, true, false),
 );
 
-export const stableGymTreadmill = doodad(n('stableGymTreadmill'), sprites.stableGym_treadmillFloorLeft, 44, 10, 0,
+export const stableGymTreadmill = doodad(n('stableGymTreadmill'), sprites.stableGym_treadmillFloor, 44, 10, 0,
 	mixChildrenDraw([
-		{ mixins: [ mixDraw(sprites.stableGym_treadmillBehindLeft, 42, 35)]},
-		{ mixins: [ mixDraw(sprites.stableGym_treadmillTopLeft, 44, 23)], offset: { y: 18}},
-		{ mixins: [ mixAnimation(sprites.stableGym_treadmillAnimatedLeft, 18, 19, 1)] },
+		{ mixins: [ mixDraw(sprites.stableGym_treadmillBehind, 42, 35)]},
+		{ mixins: [ mixDraw(sprites.stableGym_treadmillTop, 44, 23)], offset: { y: 18}},
+		{ mixins: [ mixAnimation(sprites.stableGym_treadmillAnimated, 18, 19, 1)] },
 	]),
 	treadMillColliders,
 );
 
-export const stableGymTreadmillSlow = doodad(n('stableGymTreadmillSlow'), sprites.stableGym_treadmillFloorLeft, 44, 10, 0,
+export const stableGymTreadmillSlow = doodad(n('stableGymTreadmillSlow'), sprites.stableGym_treadmillFloor, 44, 10, 0,
 	mixChildrenDraw([
-		{ mixins: [ mixDraw(sprites.stableGym_treadmillBehindLeft, 42, 35)]},
-		{ mixins: [ mixDraw(sprites.stableGym_treadmillTopLeft, 44, 23)], offset: { y: 18}},
-		{ mixins: [ mixAnimation(sprites.stableGym_treadmillAnimatedLeft, 6, 19, 1)] },
+		{ mixins: [ mixDraw(sprites.stableGym_treadmillBehind, 42, 35)]},
+		{ mixins: [ mixDraw(sprites.stableGym_treadmillTop, 44, 23)], offset: { y: 18}},
+		{ mixins: [ mixAnimation(sprites.stableGym_treadmillAnimated, 6, 19, 1)] },
 	]),
 	treadMillColliders,
 );
-
-export const stableGymTreadmillTopRight = doodad(n('stableGymTreadmillTopRight'), sprites.stableGym_treadmillTopRight, 1, 24, 0, mixColliderRect(-12, 0, 96, 7));
-export const stableGymTreadmillBehindRight = doodad(n('stableGymTreadmillBehindRight'), sprites.stableGym_treadmillBehindRight, 0, 34, 0,
-	mixColliders(
-		collider(-11, 3, 96, 2),
-		collider(46, 8, 39, 12),
-	));
-export const stableGymTreadmillFloorRight = doodad(n('stableGymTreadmillFloorRight'), sprites.stableGym_treadmillFloorRight, 1, -7, 0);
-export const stableGymTreadmillAnimated1Right = registerMix(n('stableGymTreadmillAnimated1Right'), mixAnimation(sprites.stableGym_treadmillAnimatedRight, 12, 23, -7));
-export const stableGymTreadmillAnimated2Right = registerMix(n('stableGymTreadmillAnimated2Right'), mixAnimation(sprites.stableGym_treadmillAnimatedRight, 6, 23, -7));
-
 
 ///for flip
 export const stableGymTreadmillTop = doodad(n('stableGymTreadmillTop'), sprites.stableGym_treadmillTop, 0, 24, 0, mixColliderRect(-10, 0, 96, 7));
