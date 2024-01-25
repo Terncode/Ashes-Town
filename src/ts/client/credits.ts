@@ -340,6 +340,10 @@ export const ARTISTS: Contributors[] = [
 				name: 'Delly',
 				title: 'Tiny potted/weapon Christmas trees',
 			},
+			{
+				name: 'genosseausddr',
+				title: 'Officer cap (#63)',
+			},
 		],
 	},
 ];

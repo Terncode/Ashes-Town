@@ -856,27 +856,32 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		switch (info.headAccessory.type) {
 			case 20:
 			case 47:
-				extraX = 0;
-				extraY = 3;
-				break;
 			case 23:
 			case 24:
+			case 41:
 			case 62:
+			case 59:
+			case 60:
+			case 61:
+			case 63:
 				extraX = 0;
 				extraY = 3;
 				break;
 			case 21:
 			case 22:
+			case 31:
+			case 36:
+			case 37:
+			case 38:
+			case 39:
+			case 51:
+			case 52:
 				extraX = 0;
 				extraY = 4;
 				break;
 			case 25:
 				extraX = 0;
 				extraY = 2;
-				break;
-			case 41:
-				extraX = 0;
-				extraY = 3;
 				break;
 			case 26:
 			case 27:
@@ -891,12 +896,9 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 				break;
 			case 30:
 			case 32:
+			case 46:
 				extraX = -1;
 				extraY = 5;
-				break;
-			case 31:
-				extraX = 0;
-				extraY = 4;
 				break;
 			case 33:
 				extraX = -1;
@@ -905,6 +907,9 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 			case 34:
 			case 42:
 			case 43:
+			case 53:
+			case 54:
+			case 57:
 				extraX = 0;
 				extraY = 6;
 				break;
@@ -913,13 +918,6 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 				extraX = 0;
 				extraY = 5;
 				inFront = false;
-				break;
-			case 36:
-			case 37:
-			case 38:
-			case 39:
-				extraX = 0;
-				extraY = 4;
 				break;
 			case 40:
 				extraX = 0;
@@ -933,25 +931,11 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 				extraX = -1;
 				extraY = 3;
 				break;
-			case 46:
-				extraX = -1;
-				extraY = 5;
-				break;
 			case 48:
 			case 49:
 			case 50:
 				extraY = 4;
 				extraX = 0;
-				break;
-			case 51:
-			case 52:
-				extraX = 0;
-				extraY = 4;
-				break;
-			case 53:
-			case 54:
-				extraX = 0;
-				extraY = 6;
 				break;
 			case 58:
 				extraX = 0;
@@ -962,16 +946,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 				extraX = -1;
 				extraY = 7;
 				break;
-			case 57:
-				extraX = 0;
-				extraY = 6;
-				break;
-			case 59:
-			case 60:
-			case 61:
-				extraX = 0;
-				extraY = 3;
-				break;
+
 		}
 	}
 	const behindToyTypes = [41, 42, 43];
