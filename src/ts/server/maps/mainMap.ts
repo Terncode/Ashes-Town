@@ -2035,13 +2035,44 @@ export function createMainMap(world: World): ServerMap {
 	//const mineEntrance = add(entities.mineEntrance(76.5, 23.08));
 	//mineEntrance.interact = (_, client) => goToMap(world, client, 'cave');
 
-	add(entities.pierMetal(74.0625, 92.209 - 0.5));
-	add(entities.lanternOn(80.313, 97.667));
-	pierBridge(72.375 - 0.5, 90.084 - 0.5, true, false, add);
-	pierBridge(80.40625 - 0.5, 90.209, false, true, add);
-	add(entities.triggerBoat(81.9375, 97.875)).trigger = (_, client) => goToMap(world, client, 'island');
+	addScreen(entities.pierMetal(2314, 2170));
+	pierBridge(70.375 - 0.5, 89.084 - 0.5, true, false, false, add);
+	pierBridge(80.40625 - 0.5, 91.209, false, true, false, add);
+	addScreen(entities.trigger1x4(2560, 2337)).trigger = (_, client) => goToMap(world, client, 'island');
 	add(createSignWithText(84.3125, 90.5, 'Party Island',
 		`Hop on the boat to travel to an island, that is unique to your party`, entities.sign));
+
+	function boatToIsland (x:number, y:number) {
+		addScreen(entities.boatToIslandFloorMain(x + 293, y + 17));
+		addScreen(entities.boatToIslandBase(x + 111, y + 52));
+		addScreen(entities.boatToIslandBase2(x + 198, y + 83));
+		addScreen(entities.boatToIslandOverlay(x + 255, y + 83));
+		addScreen(entities.boatToIslandTop(x + 306, y + 42));
+		addScreen(entities.boatToIslandTire(x + 284, y + 87));
+		addScreen(entities.boatToIslandTire(x + 317, y + 86));
+
+		addScreen(entities.boatToIslandWake(x + 220, y + 46));
+
+		addScreen(entities.collider1x1NEnofly(x + 65, y + 50));
+		addScreen(entities.collider1x1NEnofly(x + 91, y + 69));
+		addScreen(entities.collider1x1NEnofly(x + 105, y + 80));
+
+		addScreen(entities.collider1x1SEnofly(x + 67, y + 27));
+		addScreen(entities.collider1x1SEnofly(x + 91, y + 9));
+
+		addScreen(entities.collider3x1nofly(x + 131, y + 83));
+		addScreen(entities.collider3x1nofly(x + 227, y + 83));
+		addScreen(entities.collider3x1nofly(x + 131, y + 4));
+		addScreen(entities.collider3x3nofly(x + 159, y + 4));
+		addScreen(entities.collider3x1nofly(x + 159, y + 68));
+		addScreen(entities.collider3x3nofly(x + 108, y + 19));
+		addScreen(entities.collider2x1nofly(x + 321, y + 83));
+		addScreen(entities.collider1x3nofly(x + 353, y + 12));
+		addScreen(entities.collider1x3nofly(x + 329, y + 12));
+		addScreen(entities.collider1x1nofly(x + 329, y + 4));
+		addScreen(entities.collider1x1nofly(x + 353, y + 4));
+	}
+	boatToIsland(2336, 2334);
 
 	add(createSignWithText(157.875, 60.5, 'Ashes Town', '      Ashes Town\n[under construction]', entities.sign));
 
@@ -2229,6 +2260,31 @@ export function createMainMap(world: World): ServerMap {
 			entity: entities.utilitypoleLamp,
 			x: 209,
 			y: 232,
+		}
+	}, world, map, (_delta, time) => isNight(time));
+	//boat
+	cycleEntity({
+		entity: {
+			entity: entities.saloonLightInsideSquare,
+			x: 77,
+			y: 95,
+		},
+		otherEntity: {
+			entity: entities.dummy,
+			x: 77,
+			y: 95,
+		}
+	}, world, map, (_delta, time) => isNight(time));
+	cycleEntity({
+		entity: {
+			entity: entities.saloonLightInsideSquare,
+			x: 77,
+			y: 98.25,
+		},
+		otherEntity: {
+			entity: entities.dummy,
+			x: 77,
+			y: 98.25,
 		}
 	}, world, map, (_delta, time) => isNight(time));
 	add(entities.utilitypoleLamp(239, 232));
@@ -4640,13 +4696,13 @@ export function createMainMap(world: World): ServerMap {
 	addStoneWall(89.75, 80.75, 2, false, false, true);
 	addStoneWall(89.75, 84.75, 4, true);
 	add(entities.barrel1khaki(79.25, 83.417));
-	add(entities.barrelburied1yellow(69.531, 88.75));
+	addScreen(entities.barrelburied1yellow(2160, 2106));
 	add(setFacingRight(entities.barrel1red(76.813, 87.458)));
 	add(entities.barrel1blueTall(79.344, 83.417));
 	add(entities.crate1A(78.438, 88.5));
 	add(entities.crate1B(77.938, 89.5));
 	add(entities.crate3A(78.188, 90.209));
-	add(entities.lanternOnTable(78.5, 90.25));
+	addScreen(entities.lanternOn(2712, 2184));
 	add(entities.crateCover3(78.438, 88.5));
 	add(entities.crateCover4(77.938, 89.5));
 	add(entities.crateCover2Tall(78.563, 89.083));
@@ -5522,7 +5578,7 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.tree5(91.688, 81.5, 0));
 		add(entities.tree5(85.438, 72.208, 1));
 		add(entities.tree5(72.125, 83.792, 1));
-		add(entities.tree5(71.156, 89.833, 0));
+		add(entities.tree8(69.125, 86.82, 0));
 		add(entities.tree5(45.875, 73.875, 0));
 		add(entities.tree5(55, 61.625, 1));
 		add(entities.tree5(38.281, 49.5, 0));
@@ -7069,7 +7125,6 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.pine5(49.969, 78.167, 0));
 		add(entities.pine5(57.156, 78.208, 0));
 		add(entities.pine5(66.25, 80.458, 0));
-		add(entities.pine5(68.656, 86.958, 0));
 		add(entities.pine5(58.719, 100.708, 0));
 		add(entities.pine5(38.094, 86.917, 0));
 		add(entities.pine5(17.75, 53, 0));
@@ -7596,7 +7651,8 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.pine3(33.531, 80.75, 0));
 		add(entities.pine3(46.938, 85.917, 0));
 		add(entities.pine3(67.25, 81.542, 0));
-		add(entities.pine3(79.09375, 89.292, 0));
+		add(entities.pine5(79.09375, 89.5, 0));
+		add(entities.pine3(75, 88.875, 0));
 		add(entities.pine3(86.063, 90.292, 0));
 		add(entities.pine3(93.875, 94.042, 0));
 		add(entities.pine3(102.906, 102.958, 0));
@@ -8757,7 +8813,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.waterRock1(27.938, 120.042));
 	add(entities.waterRock1(34, 102.167));
 	add(entities.waterRock1(43.969, 98.333));
-	add(entities.waterRock1(72.031, 102.333));
+	add(entities.waterRock1(70.125, 102.333));
 	add(entities.waterRock1(79.25, 93.208));
 	add(entities.waterRock1(102.906, 120.542));
 	add(entities.waterRock1(111.656, 110.417));
@@ -8785,7 +8841,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.waterRock2(112.156, 109.958));
 	add(entities.waterRock2(98.219, 104.958));
 	add(entities.waterRock2(90.188, 93.833));
-	add(entities.waterRock2(69, 90.75));
+	addScreen(entities.waterRock2(2219, 2178));
 	add(entities.waterRock2(38.156, 88.875));
 	add(entities.waterRock2(3.313, 78));
 	add(entities.waterRock2(9.219, 110.875));
@@ -8861,7 +8917,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.waterRock7(118.75, 117));
 	add(entities.waterRock8(120.219, 117.417));
 	add(entities.waterRock11(105.281, 123.458));
-	add(entities.waterRock11(68.906, 101.25));
+	add(entities.waterRock11(67.125, 101.25));
 	add(entities.waterRock11(22.438, 118.417));
 	add(entities.waterRock11(9.531, 111.333));
 	add(entities.waterRock11(25.188, 136.333));
@@ -8882,7 +8938,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.waterRock8(96.75, 103.292));
 	add(entities.waterRock10(98.375, 105.458));
 	add(entities.waterRock8(90.281, 94.333));
-	add(entities.waterRock8(69.219, 91.167));
+	addScreen(entities.waterRock8(2227, 2188));
 	add(entities.waterRock10(57.25, 88.708));
 	add(entities.waterRock8(31.969, 86.292));
 	add(entities.waterRock8(22.75, 80.083));

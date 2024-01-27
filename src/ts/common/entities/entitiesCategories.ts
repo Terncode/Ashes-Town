@@ -826,6 +826,7 @@ export const colorableEntities: ColorVariants[] = [
 	},
 ];
 
+//!ZEB .boat. = .apple.
 export const moveOnlyEntities: Entity['type'][] = [
-	definitions.boat.type
+	definitions.apple.type
 ];

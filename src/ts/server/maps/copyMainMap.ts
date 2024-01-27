@@ -7,7 +7,7 @@ import { TileType, WallType, MessageType, ServerFlags, MapFlags, LeaveReason, En
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
-	addSpawnPointIndicators, createDogBright, createLandmine, convertToKillable, mainMinimapMap
+	addSpawnPointIndicators, createDogBright, createLandmine, convertToKillable, mainMinimapMap, createAddToMap
 } from './utils/mapUtils';
 import {
 	cargoVOpen,
@@ -24,7 +24,7 @@ import { holdItem, teleportTo, unholdItem } from '../playerUtils';
 import { hasFlag, point, random, /*sample*/ } from '../../common/utils';
 import { saySystem, sayToAll, sayToClientTest } from '../chat';
 import { MINUTE, SECOND } from '../../common/constants';
-import { setEntityName, updateEntityOptions, setEntityAnimation, updateEntityState, updateEntityVelocity, pushUpdateEntity, pushUpdateEntityToClient, updateEntity } from '../entityUtils';
+import { setEntityName, setEntityAnimation, updateEntityState, updateEntityVelocity, pushUpdateEntity, pushUpdateEntityToClient, updateEntity } from '../entityUtils';
 //import { toWorldX } from '../../common/positionUtils';
 import { deserializeTilesFromString } from '../../common/compress';
 import * as ctrl from '../controllers';
@@ -43,7 +43,6 @@ import * as inv from '../../common/inventory';
 import { createTestHealthNPC } from '../npc/npcUtils/healthTestAi';
 import { createDummyAI } from '../npc/npcUtils/dummyAI';
 import { createFollowNpc } from '../npc/npcUtils/followAI';
-import { getNextToyOrExtra } from '../toysServer';
 import { encodeIntractableInterface, INTERACTION_CLOSE } from '../../common/encoders/interactableEncoder';
 import { createNpc } from '../npc/npcUtils/npcUtils';
 import { decodeIntractableInterface } from '../../common/encoders/interactableDecoder';
@@ -72,12 +71,12 @@ function createCookieTable(x: number, y: number) {
 //	return entities.cookieTable2(x, y + 0.5) as ServerEntity;
 //}
 
-function createToyStash(x: number, y: number) {
+/*function createToyStash(x: number, y: number) {
 	return [
 		entities.giftPileSign(x, y - 0.1),
 		createSign(x, y, 'Toy Stash', (_, client) => updateEntityOptions(client.pony, getNextToyOrExtra(client)), entities.devSign),
 	];
-}
+}*/
 
 // function donateGift(_: any, client: IClient) {
 // 	if (client.account.state && client.account.state.gifts) {
@@ -133,14 +132,7 @@ function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 	const isHalloween = holiday === Holiday.Halloween;
 	const isChristmas = holiday === Holiday.Christmas;
 
-	function add(entity: ServerEntity) {
-		entity.serverFlags! |= ServerFlags.Seasonal;
-		return world.addEntity(entity, map);
-	}
-
-	function addEntities(entities: ServerEntity[]) {
-		return entities.map(add);
-	}
+	const { addScreen, addWorld: add } = createAddToMap(world, map);
 
 	/*function addHolly(x: number, y: number) {
 		add(entities.holly(x, y + (1 / tileHeight)));
@@ -664,6 +656,8 @@ function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 	add(createSignWithText(41, 16, 'Torch (lit)', '', entities.devSign)).interact = giveMethod(entities.torchHeldLit.type);
 	addCHEATER(42, 16);
 
+	addScreen(entities.dummy(10, 10));
+
 
 	add(entities.woodenfencediagonal1 (4, 16));
 	add(entities.woodenfencediagonal2 (7, 16));
@@ -739,7 +733,7 @@ function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 	}
 
 	if (isChristmas) {
-		addEntities(createToyStash(103.87, 86.12));
+		//addEntities(createToyStash(103.87, 86.12));
 
 		//const donateX = 64, donateY = 79;
 		//add(createSign(donateX, donateY, 'Donate gifts', donateGift, entities.signDonate));
@@ -764,7 +758,7 @@ function updateCopyMainMapSeason(world: World, map: ServerMap, season: Season, h
 			const tile = mainMapTiles[i];
 
 			if (isWinter) {
-				if (x > 18 && (tile === TileType.Water)) {
+				if (x > 120 && (tile === TileType.Water)) {
 					setTile(map, x, y, TileType.Ice);
 				} else {
 					setTile(map, x, y, tile);

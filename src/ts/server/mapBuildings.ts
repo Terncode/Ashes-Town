@@ -1,5 +1,5 @@
 import * as entities from '../common/entities';
-import { ServerEntity, ServerMap } from './serverInterfaces';
+import { ServerMap } from './serverInterfaces';
 import { CreateEntityMethod } from '../common/interfaces/interfaces';
 import { World, goToMap } from './world';
 import { lockTile, lockTiles } from './serverMap';
@@ -122,10 +122,7 @@ export function placeInColumnRandom(x: number, y: number, amount: number, distan
 	}
 }
 
-export function pierBridge(x: number, y: number, pier: boolean, boat: boolean, add: AddFunction) {
-	const addEntities = (entities: ServerEntity[]) => {
-		return entities.map(add);
-	};
+export function pierBridge(x: number, y: number, pier: boolean, main: boolean, island: boolean, add: AddFunction) {
 	const jja = 0.5;
 	const jjj = 0.2916666669;
 	add(entities.pierPlanks1(x, y - jja));
@@ -148,7 +145,6 @@ export function pierBridge(x: number, y: number, pier: boolean, boat: boolean, a
 	add(entities.pierPlanks1(x, y - jja + jjj * 17));
 	add(entities.pierPlanks3(x, y - jja + jjj * 18));
 	add(entities.pierPlanks4(x, y - jja + jjj * 19));
-	add(entities.pierPlanks1(x, y - jja + jjj * 20));
 
 	add(entities.pierAnchor(x + 0.1875, y + 3.75));
 	add(entities.pierAnchor(x + 3.4375, y + 3.75));
@@ -174,28 +170,16 @@ export function pierBridge(x: number, y: number, pier: boolean, boat: boolean, a
 		add(entities.pierPier(x - 0.0625, y + 6.125));
 		add(entities.pierWake(x + 0.25, y + 6.125));
 		add(entities.pierWake(x + 3.90625, y + 6.125));
+
+		add(entities.pierPlanks1(x, y - jja + jjj * 20));
 	}
 
-	if (boat) {
-		add(entities.collider1x1(x + 3.96875 - 0.5, y + 5.25));
+	if (main) {
+		add(entities.pierPlanksSpecialMain(x, y - jja + jjj * 20));
+	}
 
-		add(entities.collider1x1(x - 1.5 - 0.5, y + 6.625));
-		add(entities.collider1x1(x - 1.5 - 0.5, y + 6.875));
-		add(entities.collider1x1(x + 5.34375 - 0.5, y + 6.625));
-		add(entities.collider1x1(x + 5.34375 - 0.5, y + 6.875));
-		add(entities.collider1x1(x + 3.75 - 0.5, y + 8));
-		add(entities.collider4x1(x + 0.0625 - 0.5, y + 8));
-		add(entities.collider4x1(x + 0.0625 - 0.5, y + 7.75));
-		add(entities.collider1x1SE(x - 1.125 - 0.5, y + 5.625));
-		add(entities.collider1x1SW(x + 4.9375 - 0.5, y + 5.625));
-		add(entities.collider1x1NE(x - 1.1875 - 0.5, y + 7.875));
-		add(entities.collider1x1NW(x + 5 - 0.5, y + 7.875));
-		add(entities.collider1x2(x - 0.5625 - 0.5, y + 6.125));
-		add(entities.collider1x2(x + 3.8125 - 0.5, y + 6.125));
-		add(entities.collider2x2(x - 0.90625 - 0.5, y + 6));
-		add(entities.collider1x1(x + 4.59375 - 0.5, y + 6.75));
-
-		addEntities(entities.fullBoat(x + 2.3125 - 0.5, y + 6.825));
+	if (island) {
+		add(entities.pierPlanksSpecialIsland(x, y - jja + jjj * 20));
 	}
 }
 

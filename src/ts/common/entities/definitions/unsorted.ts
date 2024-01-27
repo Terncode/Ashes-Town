@@ -1,13 +1,12 @@
 import * as sprites from '../../../generated/sprites';
-import { CLOUD_SHADOW_COLOR, WHITE } from '../../colors';
-import { tileWidth, tileHeight, WATER_FPS, WATER_HEIGHT } from '../../constants';
+import { CLOUD_SHADOW_COLOR, WHITE, YELLOW } from '../../colors';
+import { WATER_FPS, WATER_HEIGHT } from '../../constants';
 import { Season } from '../../interfaces/commonInterfaces';
 import { AnimatedRenderable, EntityFlags, InteractAction, PaletteRenderable } from '../../interfaces/interfaces';
-import { rect } from '../../rect';
 import { mixLight, mixLightSprite, mixFlags, mixOrder, mixColliders, collider, mixColliderRect, mixDraw, mixDrawShadow, mixInteract,
 	mixColliderRounded, mixPickable, mixDrawSeasonal, modifyCollidersToNoneFlyable, mixDrawShadowless, mixCover, mixTrigger,
 	mixAnimation, mixChildrenDraw, mixInteractAction, AnimatedRenderable1, taperColliderSE, taperColliderNW,
-	mixBobbing, mixDrawWindow, mixMinimap, mixWalkableRounded } from '../mixins';
+	mixBobbing, mixDrawWindow, mixWalkableRounded, mixWalkableRect } from '../mixins';
 import { mixNeonLight, cabinetCollider, giveBook, waterRockFPS } from '../quickMix';
 import { doodad, n, registerMix, collectable, decal, decalOffset } from '../register';
 
@@ -156,8 +155,7 @@ export const cushion3 = decal(n('cushion-3'), sprites.cushion_1, 2, cushionPicka
 export const bookshelf = doodad(n('bookshelf'), sprites.bookshelf, 25, 81, 0, mixColliderRect(-25, -13, 52, 12), mixInteract(-22, -65, 47, 41, 2), giveBook, mixFlags(EntityFlags.Interactive));
 
 // boat
-const boatMinimap = mixMinimap(0x725d3fff, rect(-3, -1, 6, 2));
-const waterBobbing = mixBobbing(WATER_FPS, WATER_HEIGHT);
+/*const boatMinimap = mixMinimap(0x725d3fff, rect(-3, -1, 6, 2));
 
 export const boat = doodad(n('boat'), sprites.boat, 95, 4, 0,
 	boatMinimap,
@@ -173,13 +171,6 @@ export const boatBob = doodad(n('boat-bob'), sprites.boat, 95, 18, 0,
 export const boatFrontBob = doodad(n('boat-front-bob'), sprites.boat_front, 71, 16, 0,
 	boatMinimap,
 	waterBobbing,
-	mixFlags(EntityFlags.StaticY));
-
-export const rope = doodad(n('rope'), sprites.boat_rope, 5, 19, 0,
-	mixPickable(31, 58));
-
-export const ropeRack = doodad(n('rope-rack'), sprites.rope_rack, 11, 34, 0,
-	mixInteract(-11, -35, 25, 35, 5),
 	mixFlags(EntityFlags.StaticY));
 
 export const boatRopeBob = doodad(n('boat-rope-bob'), sprites.boat_rope, 5, 19, 0,
@@ -201,7 +192,42 @@ export function fullBoat(x: number, y: number, sail = true) {
 		...sailEntities,
 		boatWake(x, y + (5 / tileHeight)),
 	];
-}
+}*/
+export const ropeRack = doodad(n('rope-rack'), sprites.rope_rack, 11, 34, 0,
+	mixInteract(-11, -35, 25, 35, 5),
+	mixFlags(EntityFlags.StaticY));
+
+export const rope = doodad(n('rope'), sprites.boat_rope, 5, 19, 0,
+	mixPickable(31, 58));
+
+const waterBobbing = mixBobbing(WATER_FPS, WATER_HEIGHT);
+
+export const boatToIslandBase = doodad(n('boatToIslandBase'), sprites.boat_base, 36, 75, 0,
+	waterBobbing, mixFlags(EntityFlags.StaticY));
+
+export const boatToIslandBase2 = doodad(n('boatToIslandBase2'), sprites.boat_base2, 51, 122, 0,
+	waterBobbing, mixFlags(EntityFlags.StaticY), mixLightSprite(sprites.light_boat_base2, YELLOW, 48, 61));
+
+export const boatToIslandFloorMain = doodad(n('boatToIslandFloorMain'), sprites.boat_floor, 47, 16, 0,
+	waterBobbing, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater | EntityFlags.BobbingWater),
+	mixWalkableRect(-55, 6, 100, 70));
+
+export const boatToIslandFloorIsland = doodad(n('boatToIslandFloorIsland'), sprites.boat_floor, 47, 18, 0,
+	waterBobbing, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater | EntityFlags.BobbingWater),
+	mixWalkableRect(-55, 5, 100, 70));
+
+export const boatToIslandTop = doodad(n('boatToIslandTop'), sprites.boat_top, 57, 75, 0,
+	waterBobbing, mixFlags(EntityFlags.StaticY), mixColliderRounded(10, 0, 16, 6, 5));
+
+export const boatToIslandOverlay = doodad(n('boatToIslandOverlay'), sprites.boat_overlay, 59, 79, 0,
+	waterBobbing, mixFlags(EntityFlags.StaticY));
+
+export const boatToIslandTire = doodad(n('boatToIslandTire'), sprites.boat_tire, 15, 15, 0,
+	waterBobbing, mixFlags(EntityFlags.StaticY));
+
+export const boatToIslandWake = registerMix(n('boatToIslandWake'),
+	mixAnimation(sprites.boat_wake, WATER_FPS, 143, 0, { useGameTime: true }),
+	waterBobbing, mixFlags(EntityFlags.StaticY));
 
 // pickables
 export const cookieTable = doodad(n('cookie-table'), sprites.candy_cookieTable1, 13, 28, 0,
@@ -1348,6 +1374,8 @@ export const pierPlanks1 = doodad(n('pierPlanks1'), sprites.pier_plank1, 0, -17,
 export const pierPlanks2 = doodad(n('pierPlanks2'), sprites.pier_plank2, 0, -17, 0, mixFlags(EntityFlags.StaticY), mixFlags(EntityFlags.WalkableWater));
 export const pierPlanks3 = doodad(n('pierPlanks3'), sprites.pier_plank3, 0, -17, 0, mixFlags(EntityFlags.StaticY), mixFlags(EntityFlags.WalkableWater));
 export const pierPlanks4 = doodad(n('pierPlanks4'), sprites.pier_plank4, 0, -17, 0, mixFlags(EntityFlags.StaticY), mixFlags(EntityFlags.WalkableWater));
+export const pierPlanksSpecialMain = doodad(n('pierPlanksSpecialMain'), sprites.pier_plank1, 0, -17, 0, mixFlags(EntityFlags.StaticY), mixFlags(EntityFlags.WalkableWater), mixWalkableRect(10, 20, 111, 12));
+export const pierPlanksSpecialIsland = doodad(n('pierPlanksSpecialIsland'), sprites.pier_plank1, 0, -17, 0, mixFlags(EntityFlags.StaticY), mixFlags(EntityFlags.WalkableWater), mixWalkableRect(10, 20, 111, 14));
 export const pierLeft = doodad(n('pierLeft'), sprites.pier_pierleft, 0, -17, 0, mixFlags(EntityFlags.StaticY));
 export const pierRight = doodad(n('pierRight'), sprites.pier_pierright, 0, -17, 0, mixFlags(EntityFlags.StaticY));
 
