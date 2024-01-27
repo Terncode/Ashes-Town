@@ -22,7 +22,7 @@ export const diyscrap = collectable(n('diyscrap'), sprites.weprang_scrap, 0, mix
 export const alienBlaster = collectable(n('alien-blaster'), sprites.weprang_alienblaster, 0, mixPickable(17, 44));
 export const enegryRifle = collectable(n('energy-rifle'), sprites.weprang_energyrifle, 0, mixPickable(18, 44));
 //Explosive weapons
-export const molotov = doodad(n('molotov'), sprites.wepexp_molotov, 5, 2, 0, mixPickable(21, 43));
+export const molotov = doodad(n('molotov'), sprites.wepexp_molotov, 5, 2, 0, mixPickable(22, 43));
 export const grenade = doodad(n('grenade2'), sprites.wepexp_grenade2, 3, 3, 0, mixPickable(24, 41));
 export const dynamite = doodad(n('dynamite'), sprites.wepexp_dynamite, 9, 2, 0, mixPickable(30, 41));
 //Melee Weapons
