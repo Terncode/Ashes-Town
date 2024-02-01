@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { emojis } from '../../../common/emoji';
 import { faArrowLeft, faArrowRight, faArrowUp, faArrowDown } from '../../../client/icons';
 import { contactEmail } from '../../../client/data';
@@ -12,7 +12,11 @@ import { loadAndInitSpriteSheets } from '../../../client/loadSprites';
 	templateUrl: 'help.pug',
 	styleUrls: ['help.scss'],
 })
-export class Help {
+export class Help implements OnInit, OnDestroy {
+	ngOnInit() {
+	}
+	ngOnDestroy() {
+	}
 	initialized = false;
 	readonly eventInteract = UserInput.INTERACT;
 	readonly eventSwitchBars = UserInput.SWITCH_BARS;
