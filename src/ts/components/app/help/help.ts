@@ -1,12 +1,10 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { emojis } from '../../../common/emoji';
-import { faArrowLeft, faArrowRight, faArrowUp, faArrowDown } from '../../../client/icons';
 import { contactEmail } from '../../../client/data';
 import { ActivatedRoute } from '@angular/router';
 import { UserInput, KeyString } from '../../../client/input/input';
 import { PonyTownGame } from '../../../client/game';
 import { loadAndInitSpriteSheets } from '../../../client/loadSprites';
-import { faGamepad, faKeyboard  } from '../../../client/icons';
 
 @Component({
 	selector: 'help',
@@ -18,11 +16,9 @@ export class Help implements OnInit, OnDestroy {
 	}
 	ngOnDestroy() {
 	}
-	readonly controlsIcon = faGamepad;
-	readonly keybindsIcon = faKeyboard;
-
 	initialized = false;
 	readonly eventInteract = UserInput.INTERACT;
+	readonly eventOpenMap = UserInput.OPEN_MAP;
 	readonly eventSwitchBars = UserInput.SWITCH_BARS;
 	readonly eventSwitchMove = [
 		UserInput.UP,
@@ -89,11 +85,6 @@ export class Help implements OnInit, OnDestroy {
 		KeyString.NUMPAD_9,
 	].join('');
 
-
-	readonly leftIcon = faArrowLeft;
-	readonly rightIcon = faArrowRight;
-	readonly upIcon = faArrowUp;
-	readonly downIcon = faArrowDown;
 	readonly emotes = emojis.map(e => e.names[0]);
 	readonly mac = /Macintosh/.test(navigator.userAgent);
 	readonly contactEmail = contactEmail;

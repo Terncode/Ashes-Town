@@ -1,17 +1,22 @@
 h1(focusTitle) Help
 
-.modal-body.modal-checkboxes
+.modal-body.modal-checkboxes.bg
 	tabset.fixed-height(
 		type="pills" saveActiveTab="testing-save-tab" [destroyOnHide]="true"
 		(activeIndexChange)="tabIndex = $event")
 		tab(title="Contact")
-			div(*tabContent)
+			div(*tabContent).bg2
 				.nav-pills
 					section
 						h2 Contact
 						p
-							| For technical issues, see the #[a(routerLink="/help" fragment="issues") Common Issues] section. If it doesn't solve your problem, 
-							| send an email to #[b {{contactEmail}}]
+							| To report a bug or to chat with other players, visit one of our Discord servers:<br>
+							| #[a(href="https://discord.ashes.town/") #[u Ashes Town (English)]]<br>
+							| #[a(href="https://discord.gg/XsgBtGGfRa") #[u Ashes Town (Russian)]]<br>
+						hr
+						p
+							| For technical issues, see the #[b Common Issues] section. If it doesn't solve your problem, 
+							| send an email to #[b {{contactEmail}}]<br>
 							| or message #[b nightlyh] or #[b i_hate_the_antichrist] on Discord.
 							
 						p 
@@ -23,14 +28,244 @@ h1(focusTitle) Help
 
 						p 
 							| For legal issues or inquiries about the law regarding the game, please message
-							| #[b nightlyh] on Discord or send an email to #[b {{contactEmail}}]
+							| #[b nightlyh] on Discord or send an email to<br>
+							| #[b {{contactEmail}}]
+		hr
+
+		tab(title="Gameplay")
+			div(*tabContent).bg2
+				tabset.fixed-height(
+					type="pills" saveActiveTab="testing-save-tab2" [destroyOnHide]="true"
+					(activeIndexChange)="tabIndex = $event")
+					tab(title="Inventory/items")
+						div(*tabContent)
+							.nav-pills
+								section.text-fading
+									h2 Basics
+									| To switch between your actions bar and quick inventory, you may press #[kbd-key-mapped([inputEvent]="eventSwitchBars")] or click an arrow near the chat icon in bottom left. To open the rest of your inventory, click on the box icon while have quick inventory opened. Clicking on an item will equip it, and clicking on the empty slot will store held item into that slot. Sort your items by drag-and-dropping them. Dragging an item on the orange arrow will drop it on the ground, and dragging it on the trash bin will completely delete it.
+									hr
+									h2 Inventory size
+									| By default, every player has three rows of inventory items, with a total of 36 slots. Supporters receive 12, 24 and 36 extra slots depending on their Supporter level.
+									hr
+									h2 Stacking
+									| Items may have a different limit per stack. For example, some items, such as apples, can be stacked up to 16 in one single slot, while other items, such as weapons, can not be stacked at all.
+									hr
+									h2 Tooltips
+									| When hovering your cursor over an item, you will see brief descriptions of item types. For example "consumeable" means that that item can be eaten.<br>
+									| You may also notice emojis near some specific item names:<br>
+									| — Medical emoji (⚕) means that item is used specifically for healing and it restores a large portion of health.<br>
+									| — Christmas tree emoji (🎄) means that item can be acquired during a seasonal event, for example, Halloween.<br>
+									| — Diamond emoji (💎) means that item is either extremely rare, or may not be acquirable again.<br>
+					tab(title="Combat")
+						div(*tabContent)
+							.nav-pills
+								section
+									h2 Acquiring weapons
+									| To fight, you need weapons. Weapons may be bought from Nitro Express, being received from other players or picked as occasional enemy NPC loot drop. Currently, only melee weapons can be used in fights.
+									| Press #[kbd-key-mapped([inputEvent]="eventInteract")], or click on the weapon's icon on the right after you equip it to swing it.
+									hr
+									h2 Weapon stats
+									| Weapons have different unique stats: range, damage, and speed.<br>
+									| Bigger weapons are slower, but hit harder.<br>
+									| Longer weapons have longer hit range, but are less powerful in closer range. Try to hit the enemy with the edge of your weapon to apply more damage.<br>
+									| On the example image below, you can see that knife can't reach its target due to having a short blade, meanwhile, on the same distance, a long pool cue is capable of doing so:<br>
+									img.pixelart(revSrc="images/wikiWeaponRanges.png" object-fit="contain")
+									hr
+									h2 Health
+									| Health starts to regenerate after a set period of time, if you have not received damage during that time.<br>
+									| Alternatively, you may use various consumeables to restore health.<br>
+									| CareX is the only most-health-restoring item at the moment. It can be acquired as a loot drop from enemy NPCs, or received from other players.<br>
+									hr
+									h2 Respawns 
+									| When you die, you don't lose any items or caps. You will always respawn at default respawn point.
+					tab(title="PvP")
+						div(*tabContent)
+							.nav-pills
+								section
+									h2 PvP modes
+									| Currently, all party members have to be Supporter 2 or higher to participate in PvP.<br>
+									| At the moment, only party PvP exists, in which party members can fight each other.
+									hr
+									h2 Starting PvP
+									| PvP can be launched by the party leader. After a short warning that fight is about to start, party PvP will be enabled.<br>
+									img.pixelart(revSrc="images/wikiEnablePVP.png" object-fit="contain")
+									hr
+									h2 Scoreboard
+									| Green number near party member's icon signify how much kills player got, while red number signifies amount of deaths.
+									hr
+									h2 Respawns
+									| When you die, you don't lose any items or caps. You will respawn at a specific, but randomized map location. This is to prevent spawn-killing.
+					tab(title="Currency")
+						div(*tabContent)
+							.nav-pills
+								section
+									h2 Getting caps
+									| Our currency are purple Sparkle Cola bottlecaps. The amount of caps you have is displayed in top-right.<br>
+									| Caps spawn randomly on the main map. The higher amount of players is present on the main map, the higher the chance of a higher level of pickable caps spawning.<br>
+									| Single cap gives you one cap, purse may give you between 3-5 caps, and caps medkit may give 5-12 caps.<br>
+									img.pixelart(revSrc="images/wikiCaps.png" object-fit="contain")
+									| <br>Alternatively, caps can be received from other players, or acquired by selling items to NPCs.
+									hr
+									h2 Spending caps
+									| Caps can be used to buy items from NPCs, used to trade with other players, or gifted to other players.
+					tab(title="Trading")
+						div(*tabContent)
+							.nav-pills
+								section
+									h2 Trading with NPCs
+									| Many of the NPCs are traders. Each sell/buy their own specific set of items, which refreshes every REAL LIFE 24 hours.<br>
+									| You may also acquire soda drinks from vending machines inside the Stable.<br>
+									img.pixelart(revSrc="images/wikiNPC.png" object-fit="contain")
+									hr
+									h2 Trading with players
+									| Once you initiate or accept a trade with a player, a trading window will open. On the top you will see what items or amount of caps that player is willing to provide. On the bottom, you will see your inventory. To put your items for a trade, you need to click an item in your inventory. To increase amount of caps you want to provide, use buttons with numbers on them. Number in top-right displays amount of caps you currently have.<br>
+									| After both parties accept the trade, you and the other player will exchange items/caps.<br>
+									img.pixelart(revSrc="images/wikiPlayerTrade.png" object-fit="contain")
+					tab(title="Settings")
+						div(*tabContent)
+							.nav-pills
+								section
+									h2 Account settings
+									| To change your account name, date of birth, or connect more social accounts to log in, visit #[a(href="https://ashes.town/account") #[u Account settings]].
+									hr
+									h2 Game settings
+									| To change game language, keyboard controls, and much more, open your Game settings in top right. Some of the settings might not appear while you are on the main page, and not in game itself.
+									hr
+									h2 Actions
+									| When in-game, Actions may be modified through a cogwheel menu in top-right, or at the end of the actions panel. Drag-and-drop the icon of the action onto your actions panel.
+					tab(title="Other")
+						div(*tabContent)
+							.nav-pills
+								section
+									h2 In-game map
+									To open your in-game map, press #[kbd-key-mapped([inputEvent]="eventOpenMap")] or click on the Pipbuck icon in top-right. You can drag the map to look around it. Using magnifying glass buttons or mouse wheel will zoom/unzoom your map. If you lose your own position while looking at the map, crosshair button will center the map on you. Hovering over map icons will display names of locations/entrable areas.<br>
+									hr
+									h2 Events
+									| Every April Fools day, Halloween and Christmas/New Years, we host unique event-related updates, during which you will have lots of fun, and sometimes may even get some very rare items!
+									hr
+									h2 Micro-interactions
+									| Interactions, not transactions! <br>
+									| There are various easy-to-miss interactions in the game, here are some of them:<br>
+									| — Interacting with a pad near a door in the Stable will open it.<br>
+									| — Holding an empty glass and interacting with a dispenser will fill your glass.<br>
+									| — Holding an empty stick and interacting with cooking meat on main map will put a piece of meat on your stick, though it will be raw and not fit for consumption. Interacting with campfire will cook that meat, making it be ready to eat.<br>
+
+		hr
+
+		tab(title="Chat")
+			div(*tabContent).bg2
+				tabset.fixed-height(
+					type="pills" saveActiveTab="testing-save-tab3" [destroyOnHide]="true"
+					(activeIndexChange)="tabIndex = $event")
+					tab(title="Expressions")
+						div(*tabContent)
+							.nav-pills
+								section.text-fading
+									h2 To change your character face expression in game:
+									ul.spaced-list
+										li type any emote in the chat <code>:)</code>
+										li end your message with an emote <code>Hey there :D</code>
+										li change expression <b>without saying</b> anything, by writing the emote as a chat command <code>/:D</code>
+										li make the expression permanent using <code>/e :(</code> command and use <code>/e</code> to get your default expression back
+										li use both horizontal and vertical emotes: <code>&gt;:(</code> <code>D:</code> <code>O_o</code> <code>^c^</code> <code>6.9</code>
+										li use emotes with blushies like <code>O//O</code> or <code>O//v//O</code>
+					tab(title="Chat commands")
+						div(*tabContent)
+							.nav-pills
+								section
+									h2 Following chat commands are available in the game chat:
+									ul.spaced-list
+										li <code>/help</code>, <code>/h</code> or <code>/?</code> - list all available commands
+										li <code>/store</code> - store item you're currently holding (if storeable)
+										li <code>/remove</code>, <code>/rrr</code> or <code>/rm</code> - remove item you're currently holding
+										li <code>/removecampfire</code> or <code>/rc</code> - remove placed campfire
+										li <code>/eat</code> - eat food you're currently holding 
+										li <code>/drink</code> - drink drink [sic] you're currently holding 
+										li <code>/consume</code> - consume edible you're currently holding, works both for food and drinks
+										li <code>/roll</code>, <code>/rand</code> or <code>/random</code> - roll a random number between 1 and 100
+										ul
+											li use <code>/roll 10</code> to roll a number between 1 and 10
+											li use <code>/roll 5-10</code> to roll a number between 5 and 10
+										li <code>/say</code> or <code>/s</code> - say in public chat (can be used to switch from party chat or ooc chat)
+										li <code>/ooc</code> or <code>/c</code> - say in out of character chat
+										li <code>/party</code> or <code>/p</code> - say in party chat
+										li <code>/think</code> or <code>/t</code> - say in thinking bubble
+										li <code>/whisper &lt;name&gt;</code> or <code>/w &lt;name&gt;</code> - whisper to player (you can also click on player name in chatlog)
+										li <code>/reply</code> or <code>/r</code> - reply to last incoming whisper
+										li <code>/e</code> - set a permanent expression like this <code>/e :)</code>
+										li <code>/unstuck</code> - resets position to spawn point and leaves the game
+										li <code>/leave</code> - leaves the game
+										li <code>/turn</code> - turn head around
+										li <code>/magic</code> - toggle magic light
+										li <code>/drop</code> - drop held item on the ground (if droppable)
+										li <code>/droptoy</code> - unequip your current toy accessory
+										li <code>/pop</code> - shoot the confetti gun (must be equipped first)
+										li <code>/caps</code> - show number of collected caps (would be visible to others)
+										li <code>/toys</code> - show number of collected toys (would be visible to others)
+										li <code>/toy &lt;number&gt;</code> - change the toy that is currently on your head, use 0 for the pony
+										li <code>/boop</code> or <code>/)</code> - do a boop. Can also be used with expression: <code>/) XD</code>
+										li <code>/lie</code> - lie down or sit up
+										li <code>/sit</code> - sit down or stand up
+										li <code>/stand</code> - stand up or land
+										li <code>/fly</code> - fly up or land
+										li <code>/openwings</code> - open wings without flying
+										li <code>/sleep</code> or <code>/zzz</code> - fall asleep. Can also be used with some expressions: <code>/zzz :)</code>
+										li <code>/love</code> or <code>/&lt;3</code> - show floating hearts. Can also be used with expressions: <code>/love :)</code>
+										li <code>/cry</code> - start crying. Can also be used with expressions: <code>/cry :D</code>
+										li <code>/blush</code> - start blushing. Can also be used with expressions: <code>/blush :D</code>
+										li <code>/bubbles</code> - show floating bubbles
+									h4 Expressions:
+									ul.spaced-list
+											li <code>/nod</code> <code>/yes</code> <code>/da</code><br>
+											li <code>/tada</code> <code>/excite</code><br>
+											li <code>/smile</code> <code>/happy</code><br>
+											li <code>/frown</code><br>
+											li <code>/angry</code><br>
+											li <code>/sad</code><br>
+											li <code>/thinking</code><br>
+											li <code>/yawn</code><br>
+											li <code>/laugh</code> <code>/haha</code> <code>/хаха</code> <code>/jaja</code> <code>/lol</code><br>
+											li <code>/sneeze</code> <code>/achoo</code><br>
+
+									h4 House editing:
+									ul.spaced-list
+										li <code>/savehouse</code> - saves current house setup (single save state for entire account)
+										li <code>/loadhouse</code> - loads saved house setup (need to be alone in the house or be a party leader)
+										li <code>/clearhouse</code> - removes all objects and walls (need to be alone in the house or be a party leader)
+										li <code>/resethouse</code> - resets house setup to original state (need to be alone in the house or be a party leader)
+										li <code>/lockhouse</code> - prevents other people from changing the house (need to be alone in the house or be a party leader)
+										li <code>/unlockhouse</code> - enables editing by other people (need to be alone in the house or be a party leader)
+										li <code>/removetoolbox</code> - removes toolbox from the house (need to be alone in the house or be a party leader)
+										li <code>/restoretoolbox</code> - restores toolbox to the house (need to be alone in the house or be a party leader)
+										li <code>/objectlimits</code> - shows object limits for the current map (need to be alone in the house or be a party leader to see more details)
+									
+									h4 Supporter-only commands:
+									ul.spaced-list
+										li <code>/ss</code> - supporter colored text
+										li <code>/s1</code> - tier 1 supporter colored text (for use by higher tier supporters)
+										li <code>/s2</code> - tier 2 supporter colored text (for use by higher tier supporters)
+										li <code>/s3</code> - tier 3 supporter colored text (for use by higher tier supporters)
+										li <code>/weather</code> - change party island weather for tier 2 and tier 3 supporters
+					tab(title="Emojis")
+						div(*tabContent)
+							.nav-pills
+								section
+								p.
+									You can use emojis in chat by typing their name surrounded by colons #[u :apple:] or by using unicode characters assigned to them. Available emotes:
+								.emotes(*ngIf="initialized")
+									ul
+										li(*ngFor="let e of emotes")
+											span.emote-sample.mr-2
+												emote-box([emote]="e")
+											| :{{e}}:
 		hr
 
 		tab(title="Controls")
-			div(*tabContent)
+			div(*tabContent).bg2
 				.nav-pills
 					section
 						h2 Controls
+						h4 Controls can be customized in your Game settings!
 
 						ul.spaced-list
 							li
@@ -165,128 +400,12 @@ h1(focusTitle) Help
 									| #[kbd-key(title="Control key") ctrl] + #[kbd-key(title="command key") ⌘] + #[kbd-key(title="F key") F]
 		hr
 
-		tab(title="Expressions")
-			div(*tabContent)
-				.nav-pills
-					section
-					h2 Expressions
-					p To change your character face expression in game:
-
-					ul.spaced-list
-						li type any emote in the chat <code>:)</code>
-						li end your message with an emote <code>Hey there :D</code>
-						li change expression <b>without saying</b> anything, by writing the emote as a chat command <code>/:D</code>
-						li make the expression permanent using <code>/e :(</code> command and use <code>/e</code> to get your default expression back
-						li use both horizontal and vertical emotes: <code>&gt;:(</code> <code>D:</code> <code>O_o</code> <code>^c^</code> <code>6.9</code>
-						li use emotes with blushies like <code>O//O</code> or <code>O//v//O</code>
-		hr
-
-		tab(title="Chat commands")
-			div(*tabContent)
-				.nav-pills
-					section
-						h2 Chat commands
-						p Following chat commands are available in the game chat:
-
-						ul.spaced-list
-							li <code>/help</code>, <code>/h</code> or <code>/?</code> - list all available commands
-							li <code>/store</code> - store item you're currently holding (if storeable)
-							li <code>/remove</code>, <code>/rrr</code> or <code>/rm</code> - remove item you're currently holding
-							li <code>/removecampfire</code> or <code>/rc</code> - remove placed campfire
-							li <code>/eat</code> - eat food you're currently holding 
-							li <code>/drink</code> - drink drink [sic] you're currently holding 
-							li <code>/consume</code> - consume edible you're currently holding, works both for food and drinks
-							li
-								| <code>/roll</code>, <code>/rand</code> or <code>/random</code> - roll a random number between 1 and 100
-								ul.spaced-list
-									li use <code>/roll 10</code> to roll a number between 1 and 10
-									li use <code>/roll 5-10</code> to roll a number between 5 and 10
-							li <code>/say</code> or <code>/s</code> - say in public chat (can be used to switch from party chat or ooc chat)
-							li <code>/ooc</code> or <code>/c</code> - say in out of character chat
-							li <code>/party</code> or <code>/p</code> - say in party chat
-							li <code>/think</code> or <code>/t</code> - say in thinking bubble
-							li <code>/whisper &lt;name&gt;</code> or <code>/w &lt;name&gt;</code> - whisper to player (you can also click on player name in chatlog)
-							li <code>/reply</code> or <code>/r</code> - reply to last incoming whisper
-							li <code>/e</code> - set a permanent expression like this <code>/e :)</code>
-							li <code>/unstuck</code> - resets position to spawn point and leaves the game
-							li <code>/leave</code> - leaves the game
-							li <code>/turn</code> - turn head around
-							li <code>/magic</code> - toggle magic light
-							li <code>/drop</code> - drop held item on the ground (if droppable)
-							li <code>/droptoy</code> - unequip your current toy accessory
-							li <code>/pop</code> - shoot the confetti gun (must be equipped first)
-							li <code>/caps</code> - show number of collected caps (would be visible to others)
-							li <code>/toys</code> - show number of collected toys (would be visible to others)
-							li <code>/toy &lt;number&gt;</code> - change the toy that is currently on your head, use 0 for the pony
-							li <code>/boop</code> or <code>/)</code> - do a boop. Can also be used with expression: <code>/) XD</code>
-							li <code>/lie</code> - lie down or sit up
-							li <code>/sit</code> - sit down or stand up
-							li <code>/stand</code> - stand up or land
-							li <code>/fly</code> - fly up or land
-							li <code>/openwings</code> - open wings without flying
-							li <code>/sleep</code> or <code>/zzz</code> - fall asleep. Can also be used with some expressions: <code>/zzz :)</code>
-							li <code>/love</code> or <code>/&lt;3</code> - show floating hearts. Can also be used with expressions: <code>/love :)</code>
-							li <code>/cry</code> - start crying. Can also be used with expressions: <code>/cry :D</code>
-							li <code>/blush</code> - start blushing. Can also be used with expressions: <code>/blush :D</code>
-							li <code>/bubbles</code> - show floating bubbles
-							li.
-								Following expression commands are available:
-								<code>/nod</code> <code>/yes</code> <code>/da</code>
-								<code>/tada</code> <code>/excite</code>
-								<code>/smile</code> <code>/happy</code>
-								<code>/frown</code>
-								<code>/angry</code>
-								<code>/sad</code>
-								<code>/thinking</code>
-								<code>/yawn</code>
-								<code>/laugh</code> <code>/haha</code> <code>/хаха</code> <code>/jaja</code> <code>/lol</code>
-								<code>/sneeze</code> <code>/achoo</code>
-							li
-								strong House editing
-								ul
-									li <code>/savehouse</code> - saves current house setup (single save state for entire account)
-									li <code>/loadhouse</code> - loads saved house setup (need to be alone in the house or be a party leader)
-									li <code>/clearhouse</code> - removes all objects and walls (need to be alone in the house or be a party leader)
-									li <code>/resethouse</code> - resets house setup to original state (need to be alone in the house or be a party leader)
-									li <code>/lockhouse</code> - prevents other people from changing the house (need to be alone in the house or be a party leader)
-									li <code>/unlockhouse</code> - enables editing by other people (need to be alone in the house or be a party leader)
-									li <code>/removetoolbox</code> - removes toolbox from the house (need to be alone in the house or be a party leader)
-									li <code>/restoretoolbox</code> - restores toolbox to the house (need to be alone in the house or be a party leader)
-									li <code>/objectlimits</code> - shows object limits for the current map (need to be alone in the house or be a party leader to see more details)
-						section
-						h4 Supporter-only commands
-
-						ul.spaced-list
-							li <code>/ss</code> - supporter colored text
-							li <code>/s1</code> - tier 1 supporter colored text (for use by higher tier supporters)
-							li <code>/s2</code> - tier 2 supporter colored text (for use by higher tier supporters)
-							li <code>/s3</code> - tier 3 supporter colored text (for use by higher tier supporters)
-							li <code>/weather</code> - change party island weather for tier 2 and tier 3 supporters
-		hr
-
-		tab(title="Emojis")
-			div(*tabContent)
-				.nav-pills
-					section
-						h2 Chat emojis
-						p.
-							You can use emojis in chat by typing their name surrounded by colons #[samp :apple:]
-							or by using unicode characters assigned to them. Available emotes:
-
-						.emotes(*ngIf="initialized")
-							ul
-								li(*ngFor="let e of emotes")
-									span.emote-sample.mr-2
-										emote-box([emote]="e")
-									| :{{e}}:
-		hr
-
 		tab(title="Common issues")
-			div(*tabContent)
+			div(*tabContent).bg2
 				.nav-pills
 					section
 						section
-							h2#issues Common issues
+							h2 Common issues
 
 							//section
 								h4 I can't figure out how to leave the Stable/start area!
@@ -493,53 +612,25 @@ h1(focusTitle) Help
 									you are not allowed to dictate who can or cannot be in them.
 		hr
 
-		tab(title="PLACEHOLDER")
-			div(*tabContent)
-				tabset.fixed-height(
-					type="pills" saveActiveTab="testing-save-tab2" [destroyOnHide]="true"
-					(activeIndexChange)="tabIndex = $event")
-					tab(title="sub1")
-						div(*tabContent)
-							.nav-pills
-								section.text-fading
-									h2 sub1 text
-									| 123123
-					tab(title="sub2")
-						div(*tabContent)
-							.nav-pills
-								section
-									h2 sub2 text
-									| 123123
-				.nav-pills
-					section
-						section
-							h2 TEXT
-							section
-								h4 test111
-								p.text-fading.
-									test222
-								p.text-fading.
-									test333
+		tab(title="Technology")
+			div(*tabContent).bg2
+					h2 A Pony Town custom server
+					p.
+					
+					p This game is a derivative work based on  #[a(href="https://pony.town") #[u Pony Town]]. The developers of Pony Town are not responsible for it in any way.
+					//TODO
+					p Please see our #[a(routerLink="/help") Help page] if you have questions or technical issues. 
+					hr
 
-							section
-								h4 test111
-								p.text-fading.
-									test222
-								p.text-fading.
-									test333
-				.text-center
-					img.pixelart.logo-large(revSrc="images/logo.png" width="60%" height="60%" object-fit="contain")
+					h2 Technology
 
-				spoiler(clickToShow="CLICK" clickToHide="UNCLICK REEEEEEEE")
-					.h2() BIG TEXT
-						p.text-fading.
-							BIG SLIGHTLY FADED TEXT
-					h2 BIG BRIGHT TEXT
-					p.text-fading.
-						tiny text
-					img(revSrc="images/logo-transparent.png" width="60%" height="60%" object-fit="contain")
-					.text-center
-						img.pixelart.logo-large(revSrc="images/logo-transparent.png" width="20%" height="20%" object-fit="contain")
+					p.
+						The entire game is written in #[a(href="http://www.typescriptlang.org/") TypeScript],
+						a typed superset of JavaScript that compiles to plain JavaScript.
+						Server side code is running on #[a(href="https://nodejs.org/en/") Node.js]
+						server with WebSockets for communication.
+						User interface is built using #[a(href="https://angular.io/") Angular]
+						framework and the game itself is using WebGL for rendering graphics.
 					hr
 
 		hr
