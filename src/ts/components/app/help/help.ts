@@ -6,6 +6,7 @@ import { ActivatedRoute } from '@angular/router';
 import { UserInput, KeyString } from '../../../client/input/input';
 import { PonyTownGame } from '../../../client/game';
 import { loadAndInitSpriteSheets } from '../../../client/loadSprites';
+import { faGamepad, faKeyboard  } from '../../../client/icons';
 
 @Component({
 	selector: 'help',
@@ -17,6 +18,9 @@ export class Help implements OnInit, OnDestroy {
 	}
 	ngOnDestroy() {
 	}
+	readonly controlsIcon = faGamepad;
+	readonly keybindsIcon = faKeyboard;
+
 	initialized = false;
 	readonly eventInteract = UserInput.INTERACT;
 	readonly eventSwitchBars = UserInput.SWITCH_BARS;

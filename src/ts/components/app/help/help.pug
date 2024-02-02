@@ -2,7 +2,7 @@ h1(focusTitle) Help
 
 .modal-body.modal-checkboxes
 	tabset.fixed-height(
-		type="pills" saveActiveTab="testing-save-tab" [destroyOnHide]="false"
+		type="pills" saveActiveTab="testing-save-tab" [destroyOnHide]="true"
 		(activeIndexChange)="tabIndex = $event")
 		tab(title="Contact")
 			div(*tabContent)
@@ -24,7 +24,7 @@ h1(focusTitle) Help
 						p 
 							| For legal issues or inquiries about the law regarding the game, please message
 							| #[b nightlyh] on Discord or send an email to #[b {{contactEmail}}]
-			hr
+		hr
 
 		tab(title="Controls")
 			div(*tabContent)
@@ -163,7 +163,7 @@ h1(focusTitle) Help
 									| #[kbd-key(title="F11 key") F11]
 								span(*ngIf="mac")
 									| #[kbd-key(title="Control key") ctrl] + #[kbd-key(title="command key") ⌘] + #[kbd-key(title="F key") F]
-			hr
+		hr
 
 		tab(title="Expressions")
 			div(*tabContent)
@@ -179,7 +179,7 @@ h1(focusTitle) Help
 						li make the expression permanent using <code>/e :(</code> command and use <code>/e</code> to get your default expression back
 						li use both horizontal and vertical emotes: <code>&gt;:(</code> <code>D:</code> <code>O_o</code> <code>^c^</code> <code>6.9</code>
 						li use emotes with blushies like <code>O//O</code> or <code>O//v//O</code>
-			hr
+		hr
 
 		tab(title="Chat commands")
 			div(*tabContent)
@@ -262,13 +262,12 @@ h1(focusTitle) Help
 							li <code>/s2</code> - tier 2 supporter colored text (for use by higher tier supporters)
 							li <code>/s3</code> - tier 3 supporter colored text (for use by higher tier supporters)
 							li <code>/weather</code> - change party island weather for tier 2 and tier 3 supporters
-			hr
+		hr
 
 		tab(title="Emojis")
 			div(*tabContent)
 				.nav-pills
 					section
-						h2 TO BE FIXED
 						h2 Chat emojis
 						p.
 							You can use emojis in chat by typing their name surrounded by colons #[samp :apple:]
@@ -278,9 +277,9 @@ h1(focusTitle) Help
 							ul
 								li(*ngFor="let e of emotes")
 									span.emote-sample.mr-2
-									//TODO FIX	emote-box([emote]="e")
+										emote-box([emote]="e")
 									| :{{e}}:
-			hr
+		hr
 
 		tab(title="Common issues")
 			div(*tabContent)
@@ -492,10 +491,25 @@ h1(focusTitle) Help
 								p.text-fading.
 									There are also no group leaders for any of the listed factions above. They are open and
 									you are not allowed to dictate who can or cannot be in them.
-			hr
+		hr
 
 		tab(title="PLACEHOLDER")
 			div(*tabContent)
+				tabset.fixed-height(
+					type="pills" saveActiveTab="testing-save-tab2" [destroyOnHide]="true"
+					(activeIndexChange)="tabIndex = $event")
+					tab(title="sub1")
+						div(*tabContent)
+							.nav-pills
+								section.text-fading
+									h2 sub1 text
+									| 123123
+					tab(title="sub2")
+						div(*tabContent)
+							.nav-pills
+								section
+									h2 sub2 text
+									| 123123
 				.nav-pills
 					section
 						section
@@ -513,6 +527,8 @@ h1(focusTitle) Help
 									test222
 								p.text-fading.
 									test333
+				.text-center
+					img.pixelart.logo-large(revSrc="images/logo.png" width="60%" height="60%" object-fit="contain")
 
 				spoiler(clickToShow="CLICK" clickToHide="UNCLICK REEEEEEEE")
 					.h2() BIG TEXT
@@ -521,8 +537,12 @@ h1(focusTitle) Help
 					h2 BIG BRIGHT TEXT
 					p.text-fading.
 						tiny text
+					img(revSrc="images/logo-transparent.png" width="60%" height="60%" object-fit="contain")
+					.text-center
+						img.pixelart.logo-large(revSrc="images/logo-transparent.png" width="20%" height="20%" object-fit="contain")
+					hr
 
-			hr
+		hr
 
 .text-center.text-muted.mt-3
 	.tinyface
