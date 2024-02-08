@@ -10,11 +10,6 @@
 	margin-top: 10px;
 	padding: 10px 15px;
 	min-height: 900px;
-	border-radius: $border-radius-sm;
-
-	.character-tab-warning & {
-		box-shadow: 0 0 0 2px $warning;
-	}
 }
 
 .accessory-tab {

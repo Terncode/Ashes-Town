@@ -1,11 +1,11 @@
 h1(focusTitle) Help
 
-.modal-body.modal-checkboxes.bg
+.modal-body.modal-checkboxes.box.pagesDark
 	tabset.fixed-height(
 		type="pills" saveActiveTab="testing-save-tab" [destroyOnHide]="true"
 		(activeIndexChange)="tabIndex = $event")
 		tab(title="Contact")
-			div(*tabContent).bg2
+			div(*tabContent)
 				.nav-pills
 					section
 						h2 Contact
@@ -30,10 +30,10 @@ h1(focusTitle) Help
 							| For legal issues or inquiries about the law regarding the game, please message
 							| #[b nightlyh] on Discord or send an email to<br>
 							| #[b {{contactEmail}}]
-		hr
+
 
 		tab(title="Gameplay")
-			div(*tabContent).bg2
+			div(*tabContent)
 				tabset.fixed-height(
 					type="pills" saveActiveTab="testing-save-tab2" [destroyOnHide]="true"
 					(activeIndexChange)="tabIndex = $event")
@@ -69,7 +69,7 @@ h1(focusTitle) Help
 									| Bigger weapons are slower, but hit harder.<br>
 									| Longer weapons have longer hit range, but are less powerful in closer range. Try to hit the enemy with the edge of your weapon to apply more damage.<br>
 									| On the example image below, you can see that knife can't reach its target due to having a short blade, meanwhile, on the same distance, a long pool cue is capable of doing so:<br>
-									img.pixelart(revSrc="images/wikiWeaponRanges.png" object-fit="contain")
+									img.pixelart.helpImage(revSrc="images/wikiWeaponRanges.png" object-fit="contain")
 									hr
 									h2 Health
 									| Health starts to regenerate after a set period of time, if you have not received damage during that time.<br>
@@ -88,7 +88,7 @@ h1(focusTitle) Help
 									hr
 									h2 Starting PvP
 									| PvP can be launched by the party leader. After a short warning that fight is about to start, party PvP will be enabled.<br>
-									img.pixelart(revSrc="images/wikiEnablePVP.png" object-fit="contain")
+									img.pixelart.helpImage(revSrc="images/wikiEnablePVP.png" object-fit="contain")
 									hr
 									h2 Scoreboard
 									| Green number near party member's icon signify how much kills player got, while red number signifies amount of deaths.
@@ -103,7 +103,7 @@ h1(focusTitle) Help
 									| Our currency are purple Sparkle Cola bottlecaps. The amount of caps you have is displayed in top-right.<br>
 									| Caps spawn randomly on the main map. The higher amount of players is present on the main map, the higher the chance of a higher level of pickable caps spawning.<br>
 									| Single cap gives you one cap, purse may give you between 3-5 caps, and caps medkit may give 5-12 caps.<br>
-									img.pixelart(revSrc="images/wikiCaps.png" object-fit="contain")
+									img.pixelart.helpImage(revSrc="images/wikiCaps.png" object-fit="contain")
 									| <br>Alternatively, caps can be received from other players, or acquired by selling items to NPCs.
 									hr
 									h2 Spending caps
@@ -115,12 +115,12 @@ h1(focusTitle) Help
 									h2 Trading with NPCs
 									| Many of the NPCs are traders. Each sell/buy their own specific set of items, which refreshes every REAL LIFE 24 hours.<br>
 									| You may also acquire soda drinks from vending machines inside the Stable.<br>
-									img.pixelart(revSrc="images/wikiNPC.png" object-fit="contain")
+									img.pixelart.helpImage(revSrc="images/wikiNPC.png" object-fit="contain")
 									hr
 									h2 Trading with players
 									| Once you initiate or accept a trade with a player, a trading window will open. On the top you will see what items or amount of caps that player is willing to provide. On the bottom, you will see your inventory. To put your items for a trade, you need to click an item in your inventory. To increase amount of caps you want to provide, use buttons with numbers on them. Number in top-right displays amount of caps you currently have.<br>
 									| After both parties accept the trade, you and the other player will exchange items/caps.<br>
-									img.pixelart(revSrc="images/wikiPlayerTrade.png" object-fit="contain")
+									img.pixelart.helpImage(revSrc="images/wikiPlayerTrade.png" object-fit="contain")
 					tab(title="Settings")
 						div(*tabContent)
 							.nav-pills
@@ -150,10 +150,8 @@ h1(focusTitle) Help
 									| — Holding an empty glass and interacting with a dispenser will fill your glass.<br>
 									| — Holding an empty stick and interacting with cooking meat on main map will put a piece of meat on your stick, though it will be raw and not fit for consumption. Interacting with campfire will cook that meat, making it be ready to eat.<br>
 
-		hr
-
 		tab(title="Chat")
-			div(*tabContent).bg2
+			div(*tabContent)
 				tabset.fixed-height(
 					type="pills" saveActiveTab="testing-save-tab3" [destroyOnHide]="true"
 					(activeIndexChange)="tabIndex = $event")
@@ -258,10 +256,9 @@ h1(focusTitle) Help
 											span.emote-sample.mr-2
 												emote-box([emote]="e")
 											| :{{e}}:
-		hr
 
 		tab(title="Controls")
-			div(*tabContent).bg2
+			div(*tabContent)
 				.nav-pills
 					section
 						h2 Controls
@@ -398,10 +395,9 @@ h1(focusTitle) Help
 									| #[kbd-key(title="F11 key") F11]
 								span(*ngIf="mac")
 									| #[kbd-key(title="Control key") ctrl] + #[kbd-key(title="command key") ⌘] + #[kbd-key(title="F key") F]
-		hr
 
 		tab(title="Common issues")
-			div(*tabContent).bg2
+			div(*tabContent)
 				.nav-pills
 					section
 						section
@@ -610,10 +606,9 @@ h1(focusTitle) Help
 								p.text-fading.
 									There are also no group leaders for any of the listed factions above. They are open and
 									you are not allowed to dictate who can or cannot be in them.
-		hr
 
 		tab(title="Technology")
-			div(*tabContent).bg2
+			div(*tabContent)
 					h2 A Pony Town custom server
 					p.
 					
@@ -629,9 +624,6 @@ h1(focusTitle) Help
 						server with WebSockets for communication.
 						User interface is built using #[a(href="https://angular.io/") Angular]
 						framework and the game itself is using WebGL for rendering graphics.
-					hr
-
-		hr
 
 .text-center.text-muted.mt-3
 	.tinyface

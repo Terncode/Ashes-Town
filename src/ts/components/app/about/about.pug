@@ -2,11 +2,11 @@ h1(focusTitle) About
 
 .row.text-large
 	.col-lg-7
-		
+		hr
 		div(*ngIf="credits.length")
 			h2#the-team The Team
 
-			.mb-4
+			.mb-4.box.pagesDark
 				.row.team-members
 					.col-md-6(*ngFor="let c of credits")
 						.team-member
@@ -17,11 +17,11 @@ h1(focusTitle) About
 							b.text-truncate.sno {{c.name}}
 							.text-muted {{c.title}}
 							site-links([links]="c.links")
-
+		hr
 		div(*ngIf="gamestaff.length")
 			h2#game-staff Game Staff
 
-			.mb-4
+			.mb-4.box.pagesDark
 				.row.team-members
 					.col-md-6(*ngFor="let c of gamestaff")
 						.team-member
@@ -35,11 +35,11 @@ h1(focusTitle) About
 
 				small.text-muted
 					em avatars by #[a.text-muted(href="https://twitter.com/GhastlyExists") #[b GhastlyExists]]
-
+			hr
 			h2#game-moderators Game Moderators
 
-			.mb-4
-				.row.team-members
+			.mb-4.box.pagesDark
+				.row
 					.col-md-6(*ngFor="let c of gamemoderator")
 						.team-member
 							strong {{c.name}}
@@ -47,11 +47,11 @@ h1(focusTitle) About
 								|  - 
 								site-links([links]="c.links")
 							br
-			
+			hr
 			h2#game-operators Game Operators
 
-			.mb-4
-				.row.team-members
+			.mb-4.box.pagesDark
+				.row
 					.col-md-6(*ngFor="let c of gameoperator")
 						.team-member
 							strong {{c.name}}
@@ -62,48 +62,49 @@ h1(focusTitle) About
 
 		hr
 
-		spoiler(clickToShow="Past Team Members" clickToHide="Past Team Members")
+		.box
+			spoiler(clickToShow="Past Team Members" clickToHide="Past Team Members")
 
-			div(*ngFor="let g of paststaffgroup")
-				h3 {{g.group}}
-				p(*ngFor="let c of g.paststaffgroup")
-					strong {{c.name}}
-					span(*ngIf="c.links")
-						|  - 
-						site-links([links]="c.links")
-					br
+				div(*ngFor="let g of paststaffgroup")
+					h3 {{g.group}}
+					p(*ngFor="let c of g.paststaffgroup")
+						strong {{c.name}}
+						span(*ngIf="c.links")
+							|  - 
+							site-links([links]="c.links")
+						br
+		.box
+			spoiler(clickToShow="Original PonyTown Contributors" clickToHide="Original PonyTown Contributors")
 
-		hr
-		
-		spoiler(clickToShow="Original PonyTown Contributors" clickToHide="Original PonyTown Contributors")
-
-			div(*ngFor="let g of OGcontributors")
-				h3 {{g.group}}
-				p(*ngFor="let c of g.OGcontributors")
-					strong {{c.name}}
-					span(*ngIf="c.links")
-						|  - 
-						site-links([links]="c.links")
-					br
-					b.text-muted {{c.title}}
+				div(*ngFor="let g of OGcontributors")
+					h3 {{g.group}}
+					p(*ngFor="let c of g.OGcontributors")
+						strong {{c.name}}
+						span(*ngIf="c.links")
+							|  - 
+							site-links([links]="c.links")
+						br
+						b.text-muted {{c.title}}
 
 	.col-lg-5(*ngIf="changelogExist")
 		
-		h2#changelog Changelog
+		h2#changelog Changelog <br>
+		.box.pagesDark
+			img.text-center.changelogimage.pixelart(revSrc="images/update.gif")
 
-		div(*ngFor="let v of changelog")
-			h4 {{v.version}} 
-				span.text-muted(*ngIf="v.date") ({{parseDate(v.date)}})
-			ul
-				li(*ngFor="let c of v.changes" [innerHTML]="c")
-		div.d-flex.justify-content-center
-			button.btn.btn-primary(*ngIf="canShowLoadMoreChangelogButton" (click)="loadMoreChangelog()") 
-				span(*ngIf="fetchingChangelog")
-					fa-icon.mr-1([icon]="spinnerIcon" [spin]="true")
-					| Loading
-				span(*ngIf="!fetchingChangelog")
-					fa-icon.mr-1([icon]="changelogIcon")
-					| Load more
+			div(*ngFor="let v of changelog")
+				h4 {{v.version}} 
+					span.text-muted(*ngIf="v.date") ({{parseDate(v.date)}})
+				ul
+					li(*ngFor="let c of v.changes" [innerHTML]="c")
+			div.d-flex.justify-content-center
+				button.btn.btn-primary(*ngIf="canShowLoadMoreChangelogButton" (click)="loadMoreChangelog()") 
+					span(*ngIf="fetchingChangelog")
+						fa-icon.mr-1([icon]="spinnerIcon" [spin]="true")
+						| Loading
+					span(*ngIf="!fetchingChangelog")
+						fa-icon.mr-1([icon]="changelogIcon")
+						| Load more
 
 .text-center.text-muted
 	.tinyface

@@ -358,11 +358,11 @@ export const PROGRAMMERS: Contributors[] = [
 			},
 			{
 				name: 'Industrialice',
-				title: 'Let us have body patterns and continually provides us with fixes and updates.'
+				title: 'Body patterns, various fixes and features'
 			},
 			{
 				name: 'Stubenhocker',
-				title: 'Might as well be a dev for us now lets be honest. Continually provides us with fixes, updates and new features'
+				title: 'Various fixes and features'
 			},
 			{
 				name: 'Kaponyt',

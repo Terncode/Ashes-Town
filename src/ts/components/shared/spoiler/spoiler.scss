@@ -1,15 +1,16 @@
 @import '../../../../styles/partials/variables';
 
 .spoiler-bar {
+	border-radius: 6px;
 	width: 100%;
-	color: black;
-	background-color: $primary;
+	color: $primary;
 	user-select: none;
 	cursor: pointer;
 }
 
 .spoiler-content {
-	border: 1px solid $primary;
+	background: rgba($dark-bg, .75);
+	border-radius: 6px;
 }
 
 
@@ -24,6 +25,7 @@
 }
 
 .content {
+	padding-left: 2%;
 	max-height: 0;
 	overflow: hidden;
 	transition: max-height 0.25s;

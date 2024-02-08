@@ -121,9 +121,9 @@ h1, h2 {
 }
 
 .box {
-	border-radius: 5px;
-	border: 1px solid #54bb2d;
-	box-shadow: 0px 0px 7px 3px rgba(59,112,41,1);
+	border-radius: 6px;
+	border: 1px solid $link-color;
+	box-shadow: 0px 0px 6px 2px rgba(59,112,41,1);
 }
 
 character-preview {
@@ -286,11 +286,6 @@ $argentina-blue: #74acdf;
 
 .nav-pills, .nav-tabs {
 	font-size: 16px;
-		.active {
-			border-radius: 5px;
-			border: 1px solid #54bb2d;
-			background-color: rgba(84, 187, 45, 0.2) !important;; 
-		}
 }
 
 .is-using-touch action-button, action-button.draggable-dragging {
@@ -443,4 +438,33 @@ $argentina-blue: #74acdf;
 	50% { transform: translate(0, 0) rotate(0deg); }
 	75% { transform: translate(3px, 3px) rotate(3deg); }
 	100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+.pagesGreen {
+	background: rgba(0, 131, 9, 0.2);
+	border-radius: 8px;
+	width: 100%;
+	height: 100%;
+	padding: 1%;
+	border: 1px solid $primary;
+}
+//less padding
+.pagesDark {
+	background: rgba($dark-bg, .75);
+	width: 100%;
+	height: 100%;
+	padding-left: 2%;
+	padding-right: 2%;
+	padding-top: 1%;
+	padding-bottom: 1%;
+}
+//more padding
+.pagesDark2 {
+	background: rgba($dark-bg, .75);
+	width: 100%;
+	height: 100%;
+	padding-left: 2%;
+	padding-right: 2%;
+	padding-top: 2%;
+	padding-bottom: 2%;
 }
