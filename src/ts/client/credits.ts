@@ -55,15 +55,7 @@ export interface OGContributors {
 	OGcontributors: OGContributor[];
 }
 
-// The Team
 export const CREDITS: Credit[] = [
-	// example:
-	// {
-	// 	name: 'Your name',
-	// 	title: 'Your role on the team',
-	// 	avatarIndex: 0, // place of the avatar in /assets/images/avatars.jpg
-	// 	links: ['https://twitter.com/your_twitter_handle'],
-	// },
 	{
 		name: 'NightlyH',
 		title: 'Owner / Programmer',
@@ -155,7 +147,7 @@ export const PASTSTAFFGROUP: PastStaffGroup[] = [
 			{ name: 'Electron', links: ['https://twitter.com/FR_Electron49'] },
 			{ name: 'Suri Moon', links: ['https://vk.com/cloudy_overcast'] },
 			{ name: 'Makeba', links: ['https://twitter.com/makebazebra'] },
-			{ name: '3eLEHblN' },
+			//{ name: '3eLEHblN' },
 			{ name: 'Galliard', links: ['https://twitter.com/JLamapaca'] }
 		],
 	}
@@ -224,10 +216,6 @@ export const ARTISTS: Contributors[] = [
 				title: 'Boxes'
 			},
 			{
-				name: 'Hikikomori#1204',
-				title: 'Tables'
-			},
-			{
 				name: 'ClothierEdward',
 				title: 'Stable painting'
 			},
@@ -237,13 +225,8 @@ export const ARTISTS: Contributors[] = [
 			},
 			{
 				name: 'Lina Restr',
-				title: 'Improved the Velvet Remedy style mane, mane #38, back mane #33, tail #36, improved hood, improved held pizza sprites (deprecated/removed), improved barrels, patterns and animation for tail #37, improved mane #35 and #36',
+				title: 'Improved the Velvet Remedy style mane, mane #38, back mane #33, tail #36, improved hood, improved barrels, patterns and animation for tail #37, improved mane #35 and #36',
 				links: ['https://vk.com/id446993696']
-			},
-			{
-				name: 'Shizumi Miller',
-				title: 'Two pizza slices (deprecated/removed)',
-				links: ['https://vk.com/shizumiseiko', 'https://twitter.com/ShiSei_kun']
 			},
 			{
 				name: 'Лама',
@@ -262,23 +245,13 @@ export const ARTISTS: Contributors[] = [
 			},
 			{
 				name: 'Kriss Sandie',
-				title: 'Pizza box (pizza sprite deprecated/removed, box kept), spoiled pizza (deprecated/removed), cave entrance (deprecated/removed)',
+				title: 'Pizza box (pizza sprite deprecated/removed, box kept)',
 				links: ['https://twitter.com/krisssandie', 'https://www.youtube.com/channel/UC4CnxzNjJb3oi87U4kQ-7Cw']
 			},
 			{
 				name: 'phoneyogurt#3070',
 				title: 'Clipboard, syringes, sink, deathclaw horns and skull hats',
 				links: ['https://www.instagram.com/phoneyogurt/']
-			},
-			{
-				name: 'Марк Евсеев',
-				title: 'Idea and sprites for bottles being placed on holdable bowls',
-				links: ['https://vk.com/evseevmarksh']
-			},
-			{
-				name: 'Media Smile',
-				title: 'Improved bench sprites (deprecated/removed)',
-				links: ['https://vk.com/medich666']
 			},
 			{
 				name: 'Alouis',
@@ -302,11 +275,6 @@ export const ARTISTS: Contributors[] = [
 				name: 'wasabiii',
 				title: 'Mane #40, back mane #35',
 				links: ['https://vk.com/id491037682']
-			},
-			{
-				name: 'Ketsu',
-				title: 'Water dispenser glass idea',
-				links: ['https://vk.com/id243435522']
 			},
 			{
 				name: 'Pixel Rose',
@@ -375,7 +343,7 @@ export const PROGRAMMERS: Contributors[] = [
 			},
 			{
 				name: 'Ori / MM Lead',
-				title: 'Added the ability to sprint and provided us with the base code for pony npcs',
+				title: 'Added the ability to sprint and provided us with the base code for pony NPCs',
 			},
 			{
 				name: 'ChiraChan',
