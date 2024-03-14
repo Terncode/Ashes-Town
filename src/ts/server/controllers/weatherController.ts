@@ -70,10 +70,10 @@ export class WeatherController implements Controller {
 		spring: [
 			{
 				weather: Weather.Rain,
-				probability: 25,
+				probability: 100,
 				times: {
-					minTime: 5,
-					maxTime: 10,
+					minTime: 10,
+					maxTime: 15,
 				}
 			},
 		],
