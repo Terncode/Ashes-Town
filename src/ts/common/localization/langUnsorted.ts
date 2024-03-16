@@ -93,22 +93,22 @@ export const lCantConsumeThis = DefinedLocalization.define({
 //characterUtils
 export const lCantSwapDrunkCharInFlight = DefinedLocalization.define({
 	default: `Can't swap to drunk character in-flight`,
-	ru: `dddddddd`
+	ru: `Нельзя сменить на опьянённого персонажа во время полёта`
 });
 
 export const lCantFindChar = DefinedLocalization.define({
 	default: `Can't find character`,
-	ru: `dddddddd`
+	ru: `Неудалось найти персонажа`
 });
 
 export const lCantSwapCharInFlight = DefinedLocalization.define({
 	default: `Can't swap to that character in-flight`,
-	ru: `dddddddd`
+	ru: `Невозможно сменить на того персонажа во время полёта`
 });
 
 export const lCantSwitchToSameChar = DefinedLocalization.define({
 	default: `Cannot switch to same character`,
-	ru: `dddddddd`
+	ru: `Нельзя сменить на того же персонажа`
 });
 //characterUtils end
 //playerUtils
