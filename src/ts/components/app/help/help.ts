@@ -5,6 +5,10 @@ import { ActivatedRoute } from '@angular/router';
 import { UserInput, KeyString } from '../../../client/input/input';
 import { PonyTownGame } from '../../../client/game';
 import { loadAndInitSpriteSheets } from '../../../client/loadSprites';
+import { ARTISTS } from '../../../client/credits';
+import { PROGRAMMERS } from '../../../client/credits';
+import { definedLocalization } from '../../../client/gameUtils';
+import * as lang from '../../../client/localization/langHelp';
 
 @Component({
 	selector: 'help',
@@ -12,11 +16,11 @@ import { loadAndInitSpriteSheets } from '../../../client/loadSprites';
 	styleUrls: ['help.scss'],
 })
 export class Help implements OnInit, OnDestroy {
-	ngOnInit() {
-	}
-	ngOnDestroy() {
-	}
+	readonly lang = lang;
 	initialized = false;
+	readonly title = document.title;
+	readonly artists = ARTISTS;
+	readonly programmers = PROGRAMMERS;
 	readonly eventInteract = UserInput.INTERACT;
 	readonly eventOpenMap = UserInput.OPEN_MAP;
 	readonly eventSwitchBars = UserInput.SWITCH_BARS;
@@ -89,8 +93,10 @@ export class Help implements OnInit, OnDestroy {
 	readonly mac = /Macintosh/.test(navigator.userAgent);
 	readonly contactEmail = contactEmail;
 
-	// allow scrolling to #issues and #rules fragments
-
+	ngOnInit() {
+	}
+	ngOnDestroy() {
+	}
 	constructor(private route: ActivatedRoute, private game: PonyTownGame) {}
 
 	ngAfterViewInit() {
@@ -106,5 +112,8 @@ export class Help implements OnInit, OnDestroy {
 
 	get isDefaultEyeDirections() {
 		return this.eventEyeDirection.map(e => this.game.input.keyMapper.getAssigned(e, 0)).join('') === this.defaultEyes;
+	}
+	getLang(index: number) {
+		return definedLocalization.get(index);
 	}
 }

@@ -129,7 +129,7 @@ h1(focusTitle) Help
 									| To change your account name, date of birth, or connect more social accounts to log in, visit #[a(href="https://ashes.town/account") #[u Account settings]].
 									hr
 									h2 Game settings
-									| To change game language, keyboard controls, and much more, open your Game settings in top right. Some of the settings might not appear while you are on the main page, and not in game itself.
+									| To change game language, keyboard controls, and much more, open your Game settings in top right. Some of the settings would only appear when you're in the game itself!
 									hr
 									h2 Actions
 									| When in-game, Actions may be modified through a cogwheel menu in top-right, or at the end of the actions panel. Drag-and-drop the icon of the action onto your actions panel.
@@ -147,7 +147,7 @@ h1(focusTitle) Help
 									| Interactions, not transactions! <br>
 									| There are various easy-to-miss interactions in the game, here are some of them:<br>
 									| — Interacting with a pad near a door in the Stable will open it.<br>
-									| — Holding an empty glass and interacting with a dispenser will fill your glass.<br>
+									| — Holding an empty glass and interacting with a water dispenser will fill your glass.<br>
 									| — Holding an empty stick and interacting with cooking meat on main map will put a piece of meat on your stick, though it will be raw and not fit for consumption. Interacting with campfire will cook that meat, making it be ready to eat.<br>
 
 		tab(title="Chat")
@@ -167,6 +167,7 @@ h1(focusTitle) Help
 										li make the expression permanent using <code>/e :(</code> command and use <code>/e</code> to get your default expression back
 										li use both horizontal and vertical emotes: <code>&gt;:(</code> <code>D:</code> <code>O_o</code> <code>^c^</code> <code>6.9</code>
 										li use emotes with blushies like <code>O//O</code> or <code>O//v//O</code>
+										li use Actions
 					tab(title="Chat commands")
 						div(*tabContent)
 							.nav-pills
@@ -624,6 +625,52 @@ h1(focusTitle) Help
 						server with WebSockets for communication.
 						User interface is built using #[a(href="https://angular.io/") Angular]
 						framework and the game itself is using WebGL for rendering graphics.
+		tab(title="Contributors")
+			div(*tabContent)
+				h2 A list of people who have helped to improve the game with their amazing contributions!
+				.row.text-large
+					.col-lg-7
+
+						div(*ngFor="let g of artists")
+							h3 {{g.group}}
+							p(*ngFor="let c of g.contributors")
+								strong {{c.name}}
+								span(*ngIf="c.links")
+									|  - 
+									site-links([links]="c.links")
+								br
+								b.text-muted {{c.title}}
+
+					.col-lg-5
+					
+						div(*ngFor="let g of programmers")
+							h3 {{g.group}}
+							p(*ngFor="let c of g.contributors")
+								strong {{c.name}}
+								span(*ngIf="c.links")
+									|  - 
+									site-links([links]="c.links")
+								br
+								b.text-muted {{c.title}}
+				hr
+				h1 Collaborations
+
+				p.lead A list of other custom servers we are working with to help improve both games! Please go check them out!
+
+				.row.text-large
+					.col-lg-7
+
+						h3 #[a(href="https://mysticalmeadows.co.uk/") Mystical Meadows]
+						ul
+							li The ability to sprint by pressing #[kbd-key(title="space key") space]
+							li The base code for properly working pony based NPCs
+							li The frontend UI for the inventory system
+
+					.col-lg-5
+					
+						h3 #[a(href="https://luminouskingdom.com/") Luminoius Kingdom]
+						ul 
+							li Provided some code to help update our node backend
 
 .text-center.text-muted.mt-3
 	.tinyface
