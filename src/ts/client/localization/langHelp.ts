@@ -2,210 +2,999 @@ import { DefinedLocalization } from '../../common/localization';
 
 export const lHelpTab1Contact = DefinedLocalization.define({
 	default: 'Contact',
-	ru: '3333333333333333333'
+	ru: 'Связь'
 });
 export const lHelpTab1Gameplay = DefinedLocalization.define({
 	default: 'Gameplay',
-	ru: '3333333333333333333'
+	ru: 'Геймплей'
 });
 export const lHelpTab1Chat = DefinedLocalization.define({
 	default: 'Chat',
-	ru: '3333333333333333333'
+	ru: 'Чат'
 });
 export const lHelpTab1Controls = DefinedLocalization.define({
 	default: 'Controls',
-	ru: '3333333333333333333'
+	ru: 'Управление'
 });
 export const lHelpTab1Issues = DefinedLocalization.define({
 	default: 'Common issues',
-	ru: '3333333333333333333'
+	ru: 'Общие проблемы'
 });
 export const lHelpTab1Tech = DefinedLocalization.define({
 	default: 'Technology',
-	ru: '3333333333333333333'
+	ru: 'Технологии'
 });
 export const lHelpTab1Contrib = DefinedLocalization.define({
 	default: 'Contributors',
-	ru: '3333333333333333333'
+	ru: 'Контрибьюторы'
+});
+export const lHelpTab2Discord = DefinedLocalization.define({
+	default: 'Discord servers',
+	ru: 'Сервера в Discord'
 });
 export const lHelpTab2Inv = DefinedLocalization.define({
 	default: 'Inventory/items',
-	ru: '3333333333333333333'
+	ru: 'Инвентарь/предметы'
 });
 export const lHelpTab2Combat = DefinedLocalization.define({
 	default: 'Combat',
-	ru: '3333333333333333333'
-});
-export const lHelpTab2PvP = DefinedLocalization.define({
-	default: 'PvP',
-	ru: '3333333333333333333'
+	ru: 'Бой'
 });
 export const lHelpTab2Currency = DefinedLocalization.define({
 	default: 'Currency',
-	ru: '3333333333333333333'
+	ru: 'Валюта'
 });
 export const lHelpTab2Trade = DefinedLocalization.define({
 	default: 'Trading',
-	ru: '3333333333333333333'
+	ru: 'Торговля'
 });
 export const lHelpTab2Settings = DefinedLocalization.define({
 	default: 'Settings',
-	ru: '3333333333333333333'
+	ru: 'Настройки'
 });
 export const lHelpTab2Other = DefinedLocalization.define({
 	default: 'Other',
-	ru: '3333333333333333333'
+	ru: 'Прочее'
 });
 export const lHelpTab2Expressions = DefinedLocalization.define({
 	default: 'Expressions',
-	ru: '3333333333333333333'
+	ru: 'Эмоции'
 });
 export const lHelpTab2ChatCom = DefinedLocalization.define({
 	default: 'Chat commands',
-	ru: '3333333333333333333'
+	ru: 'Команды чата'
 });
 export const lHelpTab2Emoji = DefinedLocalization.define({
 	default: 'Emojis',
-	ru: '3333333333333333333'
+	ru: 'Эмоджи'
 });
 export const lTitleBasics = DefinedLocalization.define({
 	default: 'Basics',
-	ru: '3333333333333333333'
+	ru: 'Основа'
 });
 export const lTitleInvSize = DefinedLocalization.define({
 	default: 'Inventory size',
-	ru: '3333333333333333333'
+	ru: 'Размер инвентаря'
 });
 export const lTitleStack = DefinedLocalization.define({
 	default: 'Stacking',
-	ru: '3333333333333333333'
+	ru: 'Складывание'
 });
 export const lTitleTooltips = DefinedLocalization.define({
 	default: 'Tooltips',
-	ru: '3333333333333333333'
+	ru: 'Подсказки'
 });
 export const lTitleWeaponsGet = DefinedLocalization.define({
 	default: 'Acquiring weapons',
-	ru: '3333333333333333333'
+	ru: 'Добыча оружия'
 });
 export const lTitleWeaponStats = DefinedLocalization.define({
 	default: 'Weapon stats',
-	ru: '3333333333333333333'
+	ru: 'Характеристики'
 });
 export const lTitleHealth = DefinedLocalization.define({
 	default: 'Health',
-	ru: '3333333333333333333'
+	ru: 'Здоровье'
 });
 export const lTitleRespawns = DefinedLocalization.define({
 	default: 'Respawns',
-	ru: '3333333333333333333'
+	ru: 'Возрождение'
 });
 export const lTitlePvPModes = DefinedLocalization.define({
 	default: 'PvP modes',
-	ru: '3333333333333333333'
+	ru: 'Режимы PvP'
 });
 export const lTitlePvPStart = DefinedLocalization.define({
 	default: 'Starting PvP',
-	ru: '3333333333333333333'
+	ru: 'Начало PvP'
 });
 export const lTitlePvPScore = DefinedLocalization.define({
 	default: 'Scoreboard',
-	ru: '3333333333333333333'
+	ru: 'Очки'
 });
-export const lTitleCurrGet = DefinedLocalization.define({
+export const lTitleCapsGet = DefinedLocalization.define({
 	default: 'Getting caps',
-	ru: '3333333333333333333'
+	ru: 'Добыча крышек'
 });
-export const lTitleCurrSpend = DefinedLocalization.define({
+export const lTitleCapsSpend = DefinedLocalization.define({
 	default: 'Spending caps',
-	ru: '3333333333333333333'
+	ru: 'Трата крышек'
 });
 export const lTitleTradeNPC = DefinedLocalization.define({
 	default: 'Trading with NPCs',
-	ru: '3333333333333333333'
+	ru: 'Торговля с NPC'
 });
 export const lTitleTradePlayers = DefinedLocalization.define({
 	default: 'Trading with players',
-	ru: '3333333333333333333'
+	ru: 'Торговля с игроками'
 });
 export const lTitleSettAcc = DefinedLocalization.define({
 	default: 'Account settings',
-	ru: '3333333333333333333'
+	ru: 'Настройки аккаунта'
 });
 export const lTitleSettGame = DefinedLocalization.define({
 	default: 'Game settings',
-	ru: '3333333333333333333'
+	ru: 'Настройки игры'
 });
 export const lTitleSettActions = DefinedLocalization.define({
 	default: 'Actions',
-	ru: '3333333333333333333'
+	ru: 'Действия'
 });
 export const lTitleOtherMap = DefinedLocalization.define({
 	default: 'In-game map',
-	ru: '3333333333333333333'
+	ru: 'Внутреигровая карта'
 });
 export const lTitleOtherEvents = DefinedLocalization.define({
 	default: 'Events',
-	ru: '3333333333333333333'
+	ru: 'События'
 });
 export const lTitleOtherInteract = DefinedLocalization.define({
 	default: 'Micro-interactions',
-	ru: '3333333333333333333'
+	ru: 'Микро-действия'
 });
 export const lTitleChangeExpre = DefinedLocalization.define({
 	default: 'To change your character face expression:',
-	ru: '3333333333333333333'
+	ru: 'Чтобы сменить выражение лица персонажа:'
 });
 export const lTitleChatComm = DefinedLocalization.define({
 	default: 'Following chat commands are available:',
-	ru: '3333333333333333333'
+	ru: 'Доступны следующие команды чата:'
 });
 export const lTitlePT = DefinedLocalization.define({
 	default: 'A Pony Town custom server',
-	ru: '3333333333333333333'
+	ru: 'Кастомный сервер PonyTown'
 });
 export const lTitleContrib = DefinedLocalization.define({
 	default: 'A list of people who have helped to improve the game with their amazing contributions!',
-	ru: '3333333333333333333'
+	ru: 'Список людей которые помогли улучшить игру их замечательными творческими вложениями!'
 });
 export const lTitleCollab = DefinedLocalization.define({
 	default: 'Collaborations',
-	ru: '3333333333333333333'
-});
-export const lTitleExpressions = DefinedLocalization.define({
-	default: 'Expressions:',
-	ru: '3333333333333333333'
-});
-export const lTitleHouseEdit = DefinedLocalization.define({
-	default: 'House editing:',
-	ru: '3333333333333333333'
-});
-export const lTitleSupComms = DefinedLocalization.define({
-	default: 'Supporter-only commands:',
-	ru: '3333333333333333333'
+	ru: 'Коллаборации'
 });
 export const lTitleCustomContr = DefinedLocalization.define({
 	default: 'Controls can be customized in your Game settings!',
-	ru: '3333333333333333333'
+	ru: 'Управление можно отредактировать в Настройки игры!'
 });
 export const lTitleArt = DefinedLocalization.define({
 	default: 'Artists',
-	ru: '3333333333333333333'
+	ru: 'Художники'
 });
 export const lTitleProgram = DefinedLocalization.define({
 	default: 'Programmers',
-	ru: '3333333333333333333'
+	ru: 'Программисты'
 });
 export const lTechEN = DefinedLocalization.define({
 	default: 'English',
-	ru: '3333333333333333333'
+	ru: 'Английский'
 });
 export const lTechRU = DefinedLocalization.define({
 	default: 'Russian',
-	ru: '3333333333333333333'
+	ru: 'Русский'
 });
-//export const 111111111111111 = DefinedLocalization.define({
+export const lTechOr = DefinedLocalization.define({
+	default: 'or',
+	ru: 'или'
+});
+export const lTechOn = DefinedLocalization.define({
+	default: 'on',
+	ru: 'в'
+});
+export const lTechUse = DefinedLocalization.define({
+	default: 'Use',
+	ru: 'Используйте'
+});
+export const lTechHold = DefinedLocalization.define({
+	default: 'Hold',
+	ru: 'Удерживайте'
+});
+//export const lTechComm = DefinedLocalization.define({
+//	default: 'Command',
+//	ru: '3333333333333'
+//});
+export const lContactDiscDemo = DefinedLocalization.define({
+	default: 'To report a bug or to chat with other players, visit one of our Discord servers:',
+	ru: 'Чтобы сообщить о баге или пообщаться с другими игроками, посетите один из наших серверов в Discord:'
+});
+export const lContact1 = DefinedLocalization.define({
+	default: 'For technical issues, see the',
+	ru: 'Если у вас возникли тех. проблемы, поищите её в секции'
+});
+export const lContact2 = DefinedLocalization.define({
+	default: ' section. If it doesn\'t solve your problem, send an email to',
+	ru: '. Если это не решило вашу проблему, отправьте сообщение на почту'
+});
+export const lContact3 = DefinedLocalization.define({
+	default: 'or message',
+	ru: 'или напишите'
+});
+export const lContact4 = DefinedLocalization.define({
+	default: 'For administrative issues message',
+	ru: 'По административным вопросам напишите '
+});
+export const lContact5 = DefinedLocalization.define({
+	default: 'To report a player send a message to',
+	ru: 'Чтобы пожаловаться на игрока, напишите'
+});
+export const lContact6 = DefinedLocalization.define({
+	default: 'For legal issues or inquiries about the law regarding the game, please message',
+	ru: 'О правовых вопросах или запросах связанных с законами, напишите'
+});
+export const lContact7 = DefinedLocalization.define({
+	default: 'or send an email to',
+	ru: 'или отправьте сообщение на'
+});
+
+export const lGameInv1 = DefinedLocalization.define({
+	default: 'To switch between your actions bar and quick inventory, you may press',
+	ru: 'Чтобы переключиться между панелью действий и быстрым инвентарём, нажмите'
+});
+export const lGameInv2 = DefinedLocalization.define({
+	default: 'or click an arrow near the chat icon in bottom left. To open the rest of your inventory, click on the box icon while have quick inventory opened. Clicking on an item will equip it, and clicking on the empty slot will store held item into that slot. Sort your items by drag-and-dropping them. Dragging an item on the orange arrow will drop it on the ground, and dragging it on the trash bin will completely delete it.',
+	ru: 'или нажмите на стрелку рядом с иконкой чата снизу слева. Чтобы открыть инвентарь полностью, нажмите на иконку коробки когда у вас открыт быстрый инвентарь. Нажатие на предмет экипирует его, а нажатие на пустой слот переместит экипированный предмет в тот слот. Сортируйте ваши вещи путём нажатия и удержания. Сброс предмета на оранжевую стрелку выбросит его на землю, а сброс его в мусорное ведро полностью удалит его.'
+});
+export const lGameInv3 = DefinedLocalization.define({
+	default: 'By default, every player has three rows of inventory items, with a total of 36 slots. Supporters receive 12, 24 and 36 extra slots depending on their Supporter level.',
+	ru: 'По умолчанию, у всех игроков есть три строки ивентаря, 36 слота в целом. Саппортеры получают дополнительные 12, 24 и 36 слотов в зависимости от уровня Саппортера.'
+});
+export const lGameInv4 = DefinedLocalization.define({
+	default: 'Different items have different limits per stack. For example, some items, such as apples, can be stacked up to 16 in one single slot, while other items, such as weapons, can not be stacked at all.',
+	ru: 'У разных предметов есть разные лимиты складывания. Например, некоторые предметы, как яблоки, можно сложить до 16 штук в одном слоте, когда другие предметы, как оружие, нельзя сложить вообще.'
+});
+export const lGameInv5 = DefinedLocalization.define({
+	default: 'When hovering your cursor over an item, you will see brief descriptions of item types. For example "consumeable item" means that that item can be eaten or drunk.',
+	ru: 'При перемещении курсора на предмет вы увидите всплывающую подсказу о типе предмета. Например, "употребляемый предмет" означает что этот предмет можно съесть или выпить.'
+});
+export const lGameInv6 = DefinedLocalization.define({
+	default: 'You may also notice emojis near some specific item names:',
+	ru: 'Вы также можете заметить эмоджи рядом с названиями определённых предметов:'
+});
+export const lGameInv7 = DefinedLocalization.define({
+	default: '— Medical emoji (⚕) means that item is used specifically for healing and it restores a large portion of health.',
+	ru: '— Медицинский эмоджи (⚕) означает что этот предмет используется конкретно для лечения и восстанавливает большое количество здоровья.'
+});
+export const lGameInv8 = DefinedLocalization.define({
+	default: '— Christmas tree emoji (🎄) means that item can be acquired during a seasonal event, for example, Halloween.',
+	ru: '— Новогодняя ёлка (🎄) означает что предмет можно получить только во время сезонного события, например, Хэллоуина.'
+});
+export const lGameInv9 = DefinedLocalization.define({
+	default: '— Diamond emoji (💎) means that item is either extremely rare, or may not be acquirable again.',
+	ru: '— Алмазный эмоджи (💎) означает что предмет либо является очень редким, либо его больше нельзя получить.'
+});
+
+export const lCombat1 = DefinedLocalization.define({
+	default: 'To fight, you need weapons. Weapons may be bought from Nitro Express, sometimes from Copper Caps, being received from other players or picked as occasional enemy NPC loot drop. Currently, only melee weapons can be used in fights.',
+	ru: 'Чтобы сражаться, вам нужно оружие. Оно может быть купленно у Nitro Express, иногда у Copper Caps, либо получено от других игроков или получено с убитого вражеского NPC. На данный момент, можно использовать только оружие ближнего боя.'
+});
+export const lCombat2 = DefinedLocalization.define({
+	default: 'Press',
+	ru: 'Нажмите'
+});
+export const lCombat3 = DefinedLocalization.define({
+	default: 'click on the weapon\'s icon on the right, after you equip it to swing it.',
+	ru: 'нажмите на иконку оружия справа, после экипировки оружия.'
+});
+export const lCombat4 = DefinedLocalization.define({
+	default: 'Weapons have different unique stats: range, damage, and speed.',
+	ru: 'Разное оружие имеет разные характеристики: дальность, урон, и скорость.'
+});
+export const lCombat5 = DefinedLocalization.define({
+	default: 'Bigger weapons are slower, but hit harder.',
+	ru: 'Крупное оружие медленнее, но бьёт сильнее.'
+});
+export const lCombat6 = DefinedLocalization.define({
+	default: 'Longer weapons have longer hit range, but are less powerful in closer range. Try to hit the enemy with the edge of your weapon to apply more damage.',
+	ru: 'Длинное оружие имеет бóльшую дальность, но наносит меньше урона в самых близких боях. Попытайтесь ударить противника самым краем оружия чтобы нанести больший урон.'
+});
+export const lCombat7 = DefinedLocalization.define({
+	default: 'On the example image below, you can see that knife can\'t reach its target due to having a short blade, meanwhile, on the same distance, a long pool cue is capable of doing so:',
+	ru: 'Пример ниже показывает что нож не может достать до цели в виду своей малой длины, в тоже время длинный кий дотягивается до цели с того же расстояния:'
+});
+export const lCombat8 = DefinedLocalization.define({
+	default: 'If you don\'t receive damage for a short period of time, your health will start regenerating automatically.',
+	ru: 'Если вы не получаете урон на протяжении некоторого времени, ваше здоровье начнёт восстанавливаться.'
+});
+export const lCombat9 = DefinedLocalization.define({
+	default: 'Alternatively, you may use various consumeables to restore health.',
+	ru: 'Также, вы можете использовать различные предметы для восстановления здоровья.'
+});
+export const lCombat10 = DefinedLocalization.define({
+	default: 'CareX is the only most-health-restoring item at the moment. It can be acquired as a loot drop from enemy NPCs, or received from other players.',
+	ru: 'На данный момент, CareX является единственным "лечебным" предметом. Его можно получить либо при убийстве вражеских NPC, либо от других игроков.'
+});
+export const lCombat11 = DefinedLocalization.define({
+	default: 'When you die, you don\'t lose any items or caps. You will always respawn at default respawn point.',
+	ru: 'Когда вы умираете, вы не теряете предметы инвентаря или крышки. Вы будете возраждаться в определённой точке на карте.'
+});
+
+export const lPvP1 = DefinedLocalization.define({
+	default: 'As the PvP feature is experimental, all party members have to be Supporter 2 or higher to participate in PvP.',
+	ru: 'Так как функция PvP является эксперементальной, все участники пати должны быть Саппортерами уровня 2 или выше, чтобы участвовать в PvP.'
+});
+export const lPvP2 = DefinedLocalization.define({
+	default: 'At the moment, only party PvP exists, in which party members can fight each other.',
+	ru: 'На данный момент, существует только внутри-пати PvP, в котором участники пати могут сражаться между собой.'
+});
+export const lPvP3 = DefinedLocalization.define({
+	default: 'PvP can be launched by the party leader. After a short warning that fight is about to start, party PvP will be enabled.',
+	ru: 'PvP может быть начато пати-лидером. После краткого предупреждения о бое, включится режим PvP.'
+});
+export const lPvP4 = DefinedLocalization.define({
+	default: 'Green number near party member\'s icon signify how much kills player got, while red number signifies amount of deaths.',
+	ru: 'Зелёное число рядом с портретом участника пати означает количество убийств совершённое игроком, когда красное число означает количество смертей участника.'
+});
+export const lPvP5 = DefinedLocalization.define({
+	default: 'When you die, you don\'t lose any items or caps. You will respawn at a specific, but randomized map location. This is to prevent spawn-killing.',
+	ru: 'Когда вы умираете, вы не теряете предметы инвентаря или крышки. Вы будете возраждаться в определённых, но случайных точках карты. Случайные точки возраждения используются чтобы предотвратить "спаун-киллинг".'
+});
+
+export const lCaps1 = DefinedLocalization.define({
+	default: 'Our currency are purple Sparkle Cola bottlecaps. The amount of caps you have is displayed in top-right.',
+	ru: 'Игровая валюта — это фиолетовые крышечки напитка Sparkle Cola. Количество вашех крышек отображается в игре сверху справа.'
+});
+export const lCaps2 = DefinedLocalization.define({
+	default: 'Caps spawn randomly on the main map. The higher amount of players is present on the main map, the higher the chance of a higher level of pickable caps spawning.',
+	ru: 'Крышки появляются в случайных местах на основной карте. Чем выше число игроков на основной карте, тем выше шанс появления крышечек более высокого уровня.'
+});
+export const lCaps3 = DefinedLocalization.define({
+	default: 'Single cap gives you one cap, purse may give you between 3-5 caps, and caps medkit may give 5-12 caps.',
+	ru: 'Одна крышка даст вам одну крышку, мешочек даст вам 3-5 крышек, а аптечка с крышками даст вам 5-12 крышек.'
+});
+export const lCaps4 = DefinedLocalization.define({
+	default: 'Alternatively, caps can be received from other players, or acquired by selling items to NPCs.',
+	ru: 'Также, крышки можно получить либо от других игроков, либо от торговли с другими игроками или NPC.'
+});
+export const lCaps5 = DefinedLocalization.define({
+	default: 'Caps can be used to buy items from NPCs, used to trade with other players, or gifted to other players.',
+	ru: 'Крышки можно использовать для покупки предметов у NPC, для торговли с другими игроками, или для дарения другим игрокам.'
+});
+
+export const lTrade1 = DefinedLocalization.define({
+	default: 'Many of the friendly NPCs are traders. Each sell/buy their own specific set of items, which refreshes every REAL LIFE 24 hours.',
+	ru: 'Множество дружественных NPC это торговцы. Каждый из них покупает/продаёт определённый список вещей, который обновляется каждые НАСТОЯЩИЕ 24 часа.'
+});
+export const lTrade2 = DefinedLocalization.define({
+	default: 'You may also acquire soda drinks from vending machines inside the Stable.',
+	ru: 'Вы также можете покупать газированные напитки из автоматов с напитками в Стойле.'
+});
+export const lTrade3 = DefinedLocalization.define({
+	default: 'Once you initiate or accept a trade with a player, a trading window will open. On the top you will see what items or amount of caps that player is willing to provide. On the bottom, you will see your inventory. To put your items for a trade, you need to click an item in your inventory. To increase amount of caps you want to provide, use buttons with numbers on them. Number in top-right displays amount of caps you currently have.',
+	ru: 'После начала или подтверждения обмена с игроком, откроется окно торговли. Сверху вы увидите, какие свои предметы или количество своих крышек другой игрок предлагает для обмена. Снизу будет ваш собственный инвентарь. Чтобы предложить свои предметы, нажмите на них. Чтобы увеличить количество своих предлагаемых крышек, используйте кнопки с числами. Число сверху-справа показывает количество вашех крышек на данный момент.'
+});
+export const lTrade4 = DefinedLocalization.define({
+	default: 'After both parties accept the trade, you and the other player will exchange items/caps.',
+	ru: 'После того как оба игрока подвердят обмен, вы и другой игрок получите предметы из обмена.'
+});
+//export const lTrade5 = DefinedLocalization.define({
 //	default: '22222222222222',
 //	ru: '3333333333333333333'
 //});
 
+export const lSett1 = DefinedLocalization.define({
+	default: 'To change your account name, date of birth, or connect other social accounts to log in, visit ',
+	ru: 'Чтобы изменить имя аккаунта, дату рождения, или подключить другие соц. сети для входа, перейдите в'
+});
+export const lSett2 = DefinedLocalization.define({
+	default: 'Account settings',
+	ru: 'Настройки аккаунта'
+});
+export const lSett3 = DefinedLocalization.define({
+	default: 'To change game language, keyboard controls, and much more, open your Game settings in top right. Some of the settings would only appear when you\'re in the game itself!',
+	ru: 'Чтобы изменить язык игры, управление, и многое другое, откройте Настройки игры сверху справа. Некоторые настройки становятся доступны только когда вы находитесь в самой игре!'
+});
+export const lSett4 = DefinedLocalization.define({
+	default: 'When in-game, Actions may be modified through a cogwheel menu in top-right, or at the end of the actions panel. Drag-and-drop the icon of the action onto your actions panel.',
+	ru: 'Когда вы в игре, вы можете изменить Действия либо через шестерёнку сверху справа, либо через шестерёнку в конце панели Действий. Зажмите и передвигайте действия на свою панель действий.'
+});
+//export const lSett5 = DefinedLocalization.define({
+//	default: '22222222222222',
+//	ru: '3333333333333333333'
+//});
+
+export const lOther1 = DefinedLocalization.define({
+	default: 'To open your in-game map, press',
+	ru: 'Чтобы открыть внутреигровую карту, нажмите'
+});
+export const lOther2 = DefinedLocalization.define({
+	default: 'click on the Pipbuck icon in top-right. You can drag the map to look around it. Using magnifying glass buttons or mouse wheel will zoom/unzoom your map. If you lose your own position while looking at the map, crosshair button will center the map on you. Hovering over map icons will display names of locations/entrable areas.',
+	ru: 'нажмите на иконку Пипбака сверху справа. Вы можете перемещать карту, удерживая её. Кнопки лупы и колёсико мыши увеличат/умеьшат размер карты. Если вы потеряете собственную позицию смотря на карту, кнопка с прицелом отцентрирует карту на вашем местоположении. Перемещение курсора на иконки карты покажут название мест/отдельных локаций.'
+});
+export const lOther3 = DefinedLocalization.define({
+	default: 'Every April Fools day, Halloween and Christmas/New Years, we host unique event-related updates, during which you will have lots of fun, and sometimes may even get some very rare, unique items!',
+	ru: 'Каждый День Дурака, Хэллоуин, и Рождество/Новый Год, мы включаем уникальные изменения связанные с событием. Во время события вы сможете повеселиться, а иногда даже и получить уникальные, редкие предметы!'
+});
+export const lOther4 = DefinedLocalization.define({
+	default: 'Interactions, not transactions!',
+	ru: ''
+});
+export const lOther5 = DefinedLocalization.define({
+	default: 'There are various easy-to-miss interactions in the game, here are some of them:',
+	ru: 'В игре присутствуют микро-взаимодействия, которые легко пропустить. Например:'
+});
+export const lOther6 = DefinedLocalization.define({
+	default: '— Interacting with a pad near a door in the Stable will open it.',
+	ru: '— При взаимодействии с панелью рядом с дверьми Стойла откроют их.'
+});
+export const lOther7 = DefinedLocalization.define({
+	default: '— Holding an empty glass and interacting with a water dispenser will fill your glass.',
+	ru: '— При экипировки пустого стакана и взаимодействии с кулером, стакан наполнится водой.'
+});
+export const lOther8 = DefinedLocalization.define({
+	default: '— Holding an empty stick and interacting with cooking meat on main map will put a piece of meat on your stick, though it will be raw and not fit for consumption. Interacting with campfire will cook that meat, making it be ready to eat.',
+	ru: '— На пустую ветку можно насадить кусок готовящегося, но сырого мяса, а при взаимодействии с костром под мясом можно его приготовить.'
+});
+
+export const lChatExp1 = DefinedLocalization.define({
+	default: 'type any emote in the chat',
+	ru: 'напишите эмоцию в чат'
+});
+export const lChatExp2 = DefinedLocalization.define({
+	default: 'end your message with an emote',
+	ru: 'окончите ваше сообщение эмоцией'
+});
+export const lChatExp3 = DefinedLocalization.define({
+	default: 'change expression without saying anything, by writing the emote as a chat command',
+	ru: 'измените эмоцию ничего не говоря, написав её как команду'
+});
+export const lChatExp4 = DefinedLocalization.define({
+	default: 'make the expression permanent using',
+	ru: 'установите эмоцию используя команду'
+});
+export const lChatExp5 = DefinedLocalization.define({
+	default: 'command and use',
+	ru: 'и используйте'
+});
+export const lChatExp6 = DefinedLocalization.define({
+	default: 'to get your default expression back',
+	ru: 'чтобы вернуть изначальную эмоцию'
+});
+export const lChatExp7 = DefinedLocalization.define({
+	default: 'use both horizontal and vertical emotes: ',
+	ru: 'используйте горизонтальные и вертикальные эмоции'
+});
+export const lChatExp8 = DefinedLocalization.define({
+	default: 'use emotes with blushies like',
+	ru: 'используйте эмоции с румянцем'
+});
+export const lChatExp9 = DefinedLocalization.define({
+	default: 'use Actions',
+	ru: 'используйте Действия'
+});
+//!TODO разделить команды на секции
+//inventory/items
+//chat
+export const lTitleCharacter = DefinedLocalization.define({
+	default: 'Character:',
+	ru: 'Персонаж:'
+});
+//other
+export const lTitleExpressions = DefinedLocalization.define({
+	default: 'Expressions:',
+	ru: 'Выражения лица:'
+});
+export const lTitleHouseEdit = DefinedLocalization.define({
+	default: 'House editing:',
+	ru: 'Редактирование дома:'
+});
+export const lTitleSupComms = DefinedLocalization.define({
+	default: 'Supporter-only commands:',
+	ru: 'Команды доступные Саппортерам:'
+});
+
+
+//export const lChatComm1 = DefinedLocalization.define({
+//	default: 'list all available commands',
+//	ru: 'показывает все доступные комманды'
+//});
+//export const lChatComm2 = DefinedLocalization.define({
+//	default: 'store item you're currently holding (if storeable)',
+//	ru: 'убрать в инвентарь экипированный предмет'
+//});
+//export const lChatComm3 = DefinedLocalization.define({
+//	default: 'remove item you're currently holding',
+//	ru: 'удалить экипированный предмет'
+//});
+//export const lChatComm4 = DefinedLocalization.define({
+//	default: 'remove placed campfire',
+//	ru: 'удалить поставленный костёр'
+//});
+//export const lChatComm5 = DefinedLocalization.define({
+//	default: 'eat food you're currently holding',
+//	ru: 'съесть экипированную еду'
+//});
+//export const lChatComm6 = DefinedLocalization.define({
+//	default: 'drink drink [sic] you're currently holding',
+//	ru: 'выпить экипированный напиток'
+//});
+//export const lChatComm7 = DefinedLocalization.define({
+//	default: 'consume edible you're currently holding, works both for food and drinks',
+//	ru: 'употребить экипированный предмет (работает на еду и воду)'
+//});
+//export const lChatComm8 = DefinedLocalization.define({
+//	default: 'roll a random number between 1 and 100',
+//	ru: 'кинуть кубик случайного числа от 1 до 100'
+//});
+//export const lChatComm9 = DefinedLocalization.define({
+//	default: 'to roll a number between 1 and 10',
+//	ru: 'кинуть кубик случайного числа от 1 до 10'
+//});
+//export const lChatComm10 = DefinedLocalization.define({
+//	default: 'to roll a number between 5 and 10',
+//	ru: 'кинуть кубик случайного числа между 5 и 10'
+//});
+//export const lChatComm11 = DefinedLocalization.define({
+//	default: 'say in public chat (can be used to switch from party chat or ooc chat)',
+//	ru: 'сказать в публичный чат (можно использовать для смены с пати и ooc чатов)'
+//});
+//export const lChatComm12 = DefinedLocalization.define({
+//	default: 'say in out of character chat',
+//	ru: 'сказать в ooc (out of character, чат для комментариев авторов при ролевой) чате'
+//});
+//export const lChatComm13 = DefinedLocalization.define({
+//	default: 'say in party chat',
+//	ru: 'сказать в пати чат'
+//});
+//export const lChatComm14 = DefinedLocalization.define({
+//	default: 'say in public chat using thinking bubble',
+//	ru: 'сказать в публичный чат используя эффект мысли'
+//});
+//export const lChatComm15 = DefinedLocalization.define({
+//	default: 'whisper to player (you can also click on player name in chatlog)',
+//	ru: 'шептать игроку (можно также нажать на имя игрока в окне чата)'
+//});
+//export const lChatComm16 = DefinedLocalization.define({
+//	default: 'reply to last incoming whisper',
+//	ru: 'ответить на последний принятый шёпот'
+//});
+//export const lChatComm17 = DefinedLocalization.define({
+//	default: 'set a permanent expression like this',
+//	ru: 'установить постоянную эмоцию, например'
+//});
+//export const lChatComm18 = DefinedLocalization.define({
+//	default: 'resets position to spawn point and leaves the game',
+//	ru: 'сбрасывает позицию появления и выходит из игры'
+//});
+//export const lChatComm19 = DefinedLocalization.define({
+//	default: 'leaves the game',
+//	ru: 'выход из игры'
+//});
+//export const lChatComm20 = DefinedLocalization.define({
+//	default: 'turn head around',
+//	ru: 'повернуть голову'
+//});
+//export const lChatComm21 = DefinedLocalization.define({
+//	default: 'toggle magic light',
+//	ru: 'переключить свет магии'
+//});
+//export const lChatComm22 = DefinedLocalization.define({
+//	default: 'drop held item on the ground (if droppable)',
+//	ru: 'выбросить экипированный предмет на землю'
+//});
+//export const lChatComm23 = DefinedLocalization.define({
+//	default: 'unequip your current toy accessory',
+//	ru: 'снять аксессуар игрушки'
+//});
+//export const lChatComm24 = DefinedLocalization.define({
+//	default: 'shoot the confetti gun (must be equipped first)',
+//	ru: 'выстрел из конфетти'
+//});
+//export const lChatComm25 = DefinedLocalization.define({
+//	default: 'show number of collected caps (would be visible to others)',
+//	ru: 'показать число имеющихся крышек (будет видно остальным)'
+//});
+//export const lChatComm26 = DefinedLocalization.define({
+//	default: 'show number of collected toys (would be visible to others)',
+//	ru: 'показать число собранных игрушек (будет видно остальным)'
+//});
+//export const lChatComm27 = DefinedLocalization.define({
+//	default: 'change the toy that is currently on your head, use 0 for the pony',
+//	ru: 'изменить игрушку надетую на голову, используйте 0 чтобы надеть плюшку персонажа'
+//});
+//export const lChatComm28 = DefinedLocalization.define({
+//	default: 'do a boop. Can also be used with expression:',
+//	ru: 'буп. Можно использовать с эмоцией:'
+//});
+//export const lChatComm29 = DefinedLocalization.define({
+//	default: 'lie down or sit up',
+//	ru: 'лечь или сесть'
+//});
+//export const lChatComm30 = DefinedLocalization.define({
+//	default: 'sit down or stand up',
+//	ru: 'сесть или встать'
+//});
+//export const lChatComm31 = DefinedLocalization.define({
+//	default: 'stand up or land',
+//	ru: 'встать или приземлиться'
+//});
+//export const lChatComm32 = DefinedLocalization.define({
+//	default: 'fly up or land',
+//	ru: 'взлететь или приземлиться'
+//});
+//export const lChatComm33 = DefinedLocalization.define({
+//	default: 'open wings without flying',
+//	ru: 'открыть крылья не взлетая'
+//});
+//export const lChatComm34 = DefinedLocalization.define({
+//	default: 'fall asleep. Can also be used with some expressions:',
+//	ru: 'сон. Также можно использовать с эмоциями:'
+//});
+//export const lChatComm35 = DefinedLocalization.define({
+//	default: 'show floating hearts. Can also be used with expressions:',
+//	ru: 'сердечки. Также можно использовать с эмоциями:'
+//});
+//export const lChatComm36 = DefinedLocalization.define({
+//	default: 'start crying. Can also be used with expressions:',
+//	ru: 'плач. Также можно использовать с эмоциями:'
+//});
+//export const lChatComm37 = DefinedLocalization.define({
+//	default: 'start blushing. Can also be used with expressions:',
+//	ru: 'румянец. Также можно использовать с эмоциями:'
+//});
+//export const lChatComm38 = DefinedLocalization.define({
+//	default: 'show floating bubbles. Can also be used with expressions:',
+//	ru: 'пузырьки. Также можно использовать с эмоциями:'
+//});
+//export const lChatComm40 = DefinedLocalization.define({
+//	default: 'saves current house setup',
+//	ru: 'сохраняет изменения дома'
+//});
+//export const lChatComm41 = DefinedLocalization.define({
+//	default: 'loads saved house setup ',
+//	ru: 'загружает дом'
+//});
+//export const lChatComm42 = DefinedLocalization.define({
+//	default: 'removes all objects and walls',
+//	ru: 'удаляет все объекты и стены'
+//});
+//export const lChatComm43 = DefinedLocalization.define({
+//	default: 'resets house setup to original state',
+//	ru: 'сброс на дом по умолчанию'
+//});
+//export const lChatComm44 = DefinedLocalization.define({
+//	default: 'prevents other people from changing the house',
+//	ru: 'запрещает другим игрокам редактировать дом'
+//});
+//export const lChatComm45 = DefinedLocalization.define({
+//	default: 'enables editing by other people',
+//	ru: 'разрешает другим игрокам редактировать дом'
+//});
+//export const lChatComm46 = DefinedLocalization.define({
+//	default: 'removes toolbox from the house',
+//	ru: 'удалить ящик с инструментами'
+//});
+//export const lChatComm47 = DefinedLocalization.define({
+//	default: 'restores toolbox to the house',
+//	ru: 'восстановить ящик с инструментами'
+//});
+//export const lChatComm48 = DefinedLocalization.define({
+//	default: 'shows object limits for the current map',
+//	ru: 'отобразить лимиты объектов'
+//});
+//export const lChatComm49 = DefinedLocalization.define({
+//	default: 'supporter colored text',
+//	ru: 'цветной текст уровня Саппортера'
+//});
+//export const lChatComm50 = DefinedLocalization.define({
+//	default: 'tier 1 supporter colored text (for use by higher tier supporters)',
+//	ru: 'цветной текст первого уровня (может использоваться Саппортерами уровней выше)'
+//});
+//export const lChatComm51 = DefinedLocalization.define({
+//	default: 'tier 2 supporter colored text (for use by higher tier supporters)',
+//	ru: 'цветной текст второго уровня (может использоваться Саппортерами уровней выше)'
+//});
+//export const lChatComm52 = DefinedLocalization.define({
+//	default: 'tier 3 supporter colored text (for use by higher tier supporters)',
+//	ru: 'цветной текст третьего уровня'
+//});
+//export const lChatComm53 = DefinedLocalization.define({
+//	default: 'change party island weather for tier 2 and tier 3 supporters',
+//	ru: 'изменить погоду на пати-острове, доступно Саппортерам 2 и 3 уровней'
+//});
+
+
+export const lEmoji1 = DefinedLocalization.define({
+	default: 'You can use emojis in chat by typing their name surrounded by colons',
+	ru: 'Вы можете отсылать эмоджики, написав их в чате и добавляя двухиточие с обеих сторон'
+});
+export const lEmoji2 = DefinedLocalization.define({
+	default: 'or by using unicode characters assigned to them. Available emotes:',
+	ru: 'или используя символы юникода. Доступные эмоджи:'
+});
+
+//!TODO убрать управление упомянутое в настройках управления в настройках игры
+//!TODO сделать две вкладки для пк/мобильных устройств
+//export const lControl1 = DefinedLocalization.define({
+//	default: 'combat',
+//	ru: '3333333333333333333'
+//});
+//export const lControl2 = DefinedLocalization.define({
+//	default: 'melee attack',
+//	ru: '3333333333333333333'
+//});
+//export const lControl3 = DefinedLocalization.define({
+//	default: ' you must have to hold a melee weapon in order to do that',
+//	ru: '3333333333333333333'
+//});
+//export const lControl4 = DefinedLocalization.define({
+//	default: 'inventory',
+//	ru: '3333333333333333333'
+//});
+//export const lControl5 = DefinedLocalization.define({
+//	default: 'switch between inventory and actions',
+//	ru: '3333333333333333333'
+//});
+//export const lControl6 = DefinedLocalization.define({
+//	default: 'or press on an arrow icon in the bottom left',
+//	ru: '3333333333333333333'
+//});
+//export const lControl7 = DefinedLocalization.define({
+//	default: 'movement',
+//	ru: '3333333333333333333'
+//});
+//export const lControl7 = DefinedLocalization.define({
+//	default: 'touch and drag to move',
+//	ru: '3333333333333333333'
+//});
+//export const lControl8 = DefinedLocalization.define({
+//	default: 'to walk slowly',
+//	ru: '3333333333333333333'
+//});
+//export const lControl9 = DefinedLocalization.define({
+//	default: 'double-press one of the movement keys to sprint (Quick sprint must be enabled in the settings)',
+//	ru: '3333333333333333333'
+//});
+//export const lControl10 = DefinedLocalization.define({
+//	default: 'stable elevators',
+//	ru: '3333333333333333333'
+//});
+//export const lControl11 = DefinedLocalization.define({
+//	default: 'to switch between selected floor',
+//	ru: '3333333333333333333'
+//});
+//export const lControl12 = DefinedLocalization.define({
+//	default: 'to go to selected floor',
+//	ru: '3333333333333333333'
+//});
+//export const lControl13 = DefinedLocalization.define({
+//	default: 'chat',
+//	ru: '3333333333333333333'
+//});
+//export const lControl14 = DefinedLocalization.define({
+//	default: 'to open chat box and send a message ',
+//	ru: '3333333333333333333'
+//});
+//export const lControl15 = DefinedLocalization.define({
+//	default: 'to cancel the message',
+//	ru: '3333333333333333333'
+//});
+//export const lControl16 = DefinedLocalization.define({
+//	default: 'Use keys from',
+//	ru: '3333333333333333333'
+//});
+//export const lControl17 = DefinedLocalization.define({
+//	default: 'to change eye direction',
+//	ru: '3333333333333333333'
+//});
+//export const lControl18 = DefinedLocalization.define({
+//	default: 'to toggle tears',
+//	ru: '3333333333333333333'
+//});
+//export const lControl19 = DefinedLocalization.define({
+//	default: 'to toggle crying ',
+//	ru: '3333333333333333333'
+//});
+//export const lControl20 = DefinedLocalization.define({
+//	default: 'to toggle sleeping ',
+//	ru: '3333333333333333333'
+//});
+//export const lControl21 = DefinedLocalization.define({
+//	default: 'to toggle blush ',
+//	ru: '3333333333333333333'
+//});
+//export const lControl22 = DefinedLocalization.define({
+//	default: 'to toggle hearts',
+//	ru: '3333333333333333333'
+//});
+//export const lControl23 = DefinedLocalization.define({
+//	default: 'to be able to click on ground and items behind other players',
+//	ru: '3333333333333333333'
+//});
+//export const lControl24 = DefinedLocalization.define({
+//	default: 'boop',
+//	ru: '3333333333333333333'
+//});
+//export const lControl25 = DefinedLocalization.define({
+//	default: 'two finger tap',
+//	ru: '3333333333333333333'
+//});
+//export const lControl26 = DefinedLocalization.define({
+//	default: 'interact',
+//	ru: '3333333333333333333'
+//});
+//export const lControl27 = DefinedLocalization.define({
+//	default: 'use item/weapon',
+//	ru: '3333333333333333333'
+//});
+//export const lControl28 = DefinedLocalization.define({
+//	default: 'land',
+//	ru: '3333333333333333333'
+//});
+//export const lControl29 = DefinedLocalization.define({
+//	default: 'sit down',
+//	ru: '3333333333333333333'
+//});
+//export const lControl30 = DefinedLocalization.define({
+//	default: 'lie down',
+//	ru: '3333333333333333333'
+//});
+//!TODO убрать ненужные элементы
+//export const lIssues1 = DefinedLocalization.define({
+//	default: '22222222222222',
+//	ru: '3333333333333333333'
+//});
+//export const lIssues2 = DefinedLocalization.define({
+//	default: '22222222222222',
+//	ru: '3333333333333333333'
+//});
+//export const lIssues3 = DefinedLocalization.define({
+//	default: '22222222222222',
+//	ru: '3333333333333333333'
+//});
+//export const lIssues4 = DefinedLocalization.define({
+//	default: '22222222222222',
+//	ru: '3333333333333333333'
+//});
+//export const lIssues5 = DefinedLocalization.define({
+//	default: '22222222222222',
+//	ru: '3333333333333333333'
+//});
+//export const lIssues6 = DefinedLocalization.define({
+//	default: '22222222222222',
+//	ru: '3333333333333333333'
+//});
+//export const lIssues7 = DefinedLocalization.define({
+//	default: '22222222222222',
+//	ru: '3333333333333333333'
+//});
+//export const lIssues8 = DefinedLocalization.define({
+//	default: '22222222222222',
+//	ru: '3333333333333333333'
+//});
+//export const lIssues9 = DefinedLocalization.define({
+//	default: '22222222222222',
+//	ru: '3333333333333333333'
+//});
+//export const lIssues10 = DefinedLocalization.define({
+//	default: '22222222222222',
+//	ru: '3333333333333333333'
+//});
+//export const lIssues11 = DefinedLocalization.define({
+//	default: '22222222222222',
+//	ru: '3333333333333333333'
+//});
+//export const lIssues12 = DefinedLocalization.define({
+//	default: '22222222222222',
+//	ru: '3333333333333333333'
+//});
+//export const lIssues13 = DefinedLocalization.define({
+//	default: '22222222222222',
+//	ru: '3333333333333333333'
+//});
+//export const lIssues14 = DefinedLocalization.define({
+//	default: '22222222222222',
+//	ru: '3333333333333333333'
+//});
+//export const lIssues15 = DefinedLocalization.define({
+//	default: '22222222222222',
+//	ru: '3333333333333333333'
+//});
+//export const lIssues16 = DefinedLocalization.define({
+//	default: '22222222222222',
+//	ru: '3333333333333333333'
+//});
+//export const lIssues17 = DefinedLocalization.define({
+//	default: '22222222222222',
+//	ru: '3333333333333333333'
+//});
+//export const lIssues18 = DefinedLocalization.define({
+//	default: '22222222222222',
+//	ru: '3333333333333333333'
+//});
+//export const lIssues19 = DefinedLocalization.define({
+//	default: '22222222222222',
+//	ru: '3333333333333333333'
+//});
+//export const lIssues20 = DefinedLocalization.define({
+//	default: '22222222222222',
+//	ru: '3333333333333333333'
+//});
+//export const lIssues21 = DefinedLocalization.define({
+//	default: '22222222222222',
+//	ru: '3333333333333333333'
+//});
+//export const lIssues22 = DefinedLocalization.define({
+//	default: '22222222222222',
+//	ru: '3333333333333333333'
+//});
+//export const lIssues23 = DefinedLocalization.define({
+//	default: '22222222222222',
+//	ru: '3333333333333333333'
+//});
+//export const lIssues24 = DefinedLocalization.define({
+//	default: '22222222222222',
+//	ru: '3333333333333333333'
+//});
+//export const lIssues25 = DefinedLocalization.define({
+//	default: '22222222222222',
+//	ru: '3333333333333333333'
+//});
+
+export const lTech1 = DefinedLocalization.define({
+	default: 'This game is a derivative work based on',
+	ru: 'Игра является производной от, и основывается на'
+});
+export const lTech2 = DefinedLocalization.define({
+	default: 'The developers of Pony Town are not responsible for it in any way.',
+	ru: 'Разработчики Pony Town не несут за неё ответственность.'
+});
+export const lTech3 = DefinedLocalization.define({
+	default: 'The entire game is written in',
+	ru: 'Вся игра написана на'
+});
+export const lTech4 = DefinedLocalization.define({
+	default: 'a typed superset of JavaScript that compiles to plain JavaScript. Server side code is running on',
+	ru: 'являющимся суперсетом JavaScript. Серверный код использует сервер'
+});
+export const lTech5 = DefinedLocalization.define({
+	default: 'server with WebSockets for communication. User interface is built using',
+	ru: 'с использованием WebSockets для коммуникации. Пользовательский интерфейс использует фреймворк'
+});
+export const lTech6 = DefinedLocalization.define({
+	default: 'framework and the game itself is using WebGL for rendering graphics.',
+	ru: ', а графическая часть игры использует WebGL.'
+});
+//export const lTech7 = DefinedLocalization.define({
+//	default: '22222222222222',
+//	ru: '3333333333333333333'
+//});
+
+export const lCollab1 = DefinedLocalization.define({
+	default: 'A list of other custom servers we collaborated with to help improve both games! Please go check them out!',
+	ru: 'Список кастомных серверов с которыми мы сотрудничали для улучшения игр обеих сторон!'
+});
+export const lCollab2 = DefinedLocalization.define({
+	default: 'The ability to sprint by pressing',
+	ru: 'Возможность бега используя'
+});
+export const lCollab3 = DefinedLocalization.define({
+	default: 'The base code for properly working pony based NPCs',
+	ru: 'Основа кода для правильной работы NPC'
+});
+export const lCollab4 = DefinedLocalization.define({
+	default: 'The frontend UI for the inventory system',
+	ru: 'Фронт-энд интерфейса инвентаря'
+});
+export const lCollab5 = DefinedLocalization.define({
+	default: 'Provided some code to help update our node backend',
+	ru: 'Помогли с обновлением нашего node бэк-энда'
+});

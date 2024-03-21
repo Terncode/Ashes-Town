@@ -4,183 +4,189 @@ h1(focusTitle) Help
 	tabset.fixed-height(
 		type="pills" saveActiveTab="testing-save-tab" [destroyOnHide]="true"
 		(activeIndexChange)="tabIndex = $event")
-		tab(title="Contact")
+		tab([title]="getLang(lang.lHelpTab1Contact)")
 			div(*tabContent)
 				.nav-pills
 					section
-						h2 Contact
+						h2 {{getLang(lang.lHelpTab2Discord)}}
 						p
-							| To report a bug or to chat with other players, visit one of our Discord servers:<br>
-							| #[a(href="https://discord.ashes.town/") #[u Ashes Town (English)]]<br>
-							| #[a(href="https://discord.gg/XsgBtGGfRa") #[u Ashes Town (Russian)]]<br>
+							| {{getLang(lang.lContactDiscDemo)}}<br>
+							| #[a(href="https://discord.ashes.town/") #[u Ashes Town ({{getLang(lang.lTechEN)}})]]<br>
+							| #[a(href="https://discord.gg/XsgBtGGfRa") #[u Ashes Town ({{getLang(lang.lTechRU)}})]]<br>
 						hr
 						p
-							| For technical issues, see the #[b Common Issues] section. If it doesn't solve your problem, 
-							| send an email to #[b {{contactEmail}}]<br>
-							| or message #[b nightlyh] or #[b i_hate_the_antichrist] on Discord.
+							| {{getLang(lang.lContact1)}} #[b {{getLang(lang.lHelpTab1Issues)}}]
+							| {{getLang(lang.lContact2)}} #[b {{contactEmail}}]
+							| {{getLang(lang.lContact3)}} #[b nightlyh] {{getLang(lang.lTechOr)}} #[b i_hate_the_antichrist] {{getLang(lang.lTechOn)}} Discord.
 							
 						p 
-							| For administrative issues message #[b sunberreiy] on Discord.
+							| {{getLang(lang.lContact4)}} #[b sunberreiy] {{getLang(lang.lTechOn)}} Discord.
 							
 						p 
-							| To report a player send a message to #[b mellia_vul]
-							| or #[b thatpeacefulguy] on Discord.
+							| {{getLang(lang.lContact5)}} #[b mellia_vul]
+							| {{getLang(lang.lTechOr)}} #[b thatpeacefulguy] {{getLang(lang.lTechOn)}} Discord.
 
 						p 
-							| For legal issues or inquiries about the law regarding the game, please message
-							| #[b nightlyh] on Discord or send an email to<br>
+							| {{getLang(lang.lContact6)}}
+							| #[b nightlyh] {{getLang(lang.lTechOn)}} Discord {{getLang(lang.lContact7)}}<br>
 							| #[b {{contactEmail}}]
 
 
-		tab(title="Gameplay")
+		tab([title]="getLang(lang.lHelpTab1Gameplay)")
 			div(*tabContent)
 				tabset.fixed-height(
 					type="pills" saveActiveTab="testing-save-tab2" [destroyOnHide]="true"
 					(activeIndexChange)="tabIndex = $event")
-					tab(title="Inventory/items")
+					tab([title]="getLang(lang.lHelpTab2Inv)")
 						div(*tabContent)
 							.nav-pills
 								section.text-fading
-									h2 Basics
-									| To switch between your actions bar and quick inventory, you may press #[kbd-key-mapped([inputEvent]="eventSwitchBars")] or click an arrow near the chat icon in bottom left. To open the rest of your inventory, click on the box icon while have quick inventory opened. Clicking on an item will equip it, and clicking on the empty slot will store held item into that slot. Sort your items by drag-and-dropping them. Dragging an item on the orange arrow will drop it on the ground, and dragging it on the trash bin will completely delete it.
+									h2  {{getLang(lang.lTitleBasics)}}
+									| {{getLang(lang.lGameInv1)}} #[kbd-key-mapped([inputEvent]="eventSwitchBars")]
+									| {{getLang(lang.lGameInv2)}}
 									hr
-									h2 Inventory size
-									| By default, every player has three rows of inventory items, with a total of 36 slots. Supporters receive 12, 24 and 36 extra slots depending on their Supporter level.
+									h2  {{getLang(lang.lTitleInvSize)}}
+									| {{getLang(lang.lGameInv3)}}
 									hr
-									h2 Stacking
-									| Items may have a different limit per stack. For example, some items, such as apples, can be stacked up to 16 in one single slot, while other items, such as weapons, can not be stacked at all.
+									h2 {{getLang(lang.lTitleStack)}}
+									| {{getLang(lang.lGameInv4)}}
 									hr
-									h2 Tooltips
-									| When hovering your cursor over an item, you will see brief descriptions of item types. For example "consumeable" means that that item can be eaten.<br>
-									| You may also notice emojis near some specific item names:<br>
-									| — Medical emoji (⚕) means that item is used specifically for healing and it restores a large portion of health.<br>
-									| — Christmas tree emoji (🎄) means that item can be acquired during a seasonal event, for example, Halloween.<br>
-									| — Diamond emoji (💎) means that item is either extremely rare, or may not be acquirable again.<br>
-					tab(title="Combat")
+									h2 {{getLang(lang.lTitleTooltips)}}
+									| {{getLang(lang.lGameInv5)}}<br>
+									| {{getLang(lang.lGameInv6)}}<br>
+									| {{getLang(lang.lGameInv7)}}<br>
+									| {{getLang(lang.lGameInv8)}}<br>
+									| {{getLang(lang.lGameInv9)}}<br>
+					tab([title]="getLang(lang.lHelpTab2Combat)")
 						div(*tabContent)
 							.nav-pills
 								section
-									h2 Acquiring weapons
-									| To fight, you need weapons. Weapons may be bought from Nitro Express, being received from other players or picked as occasional enemy NPC loot drop. Currently, only melee weapons can be used in fights.
-									| Press #[kbd-key-mapped([inputEvent]="eventInteract")], or click on the weapon's icon on the right after you equip it to swing it.
+									h2 {{getLang(lang.lTitleWeaponsGet)}}
+									| {{getLang(lang.lCombat1)}}
+									| {{getLang(lang.lCombat2)}} #[kbd-key-mapped([inputEvent]="eventInteract")], {{getLang(lang.lCombat3)}}
 									hr
-									h2 Weapon stats
-									| Weapons have different unique stats: range, damage, and speed.<br>
-									| Bigger weapons are slower, but hit harder.<br>
-									| Longer weapons have longer hit range, but are less powerful in closer range. Try to hit the enemy with the edge of your weapon to apply more damage.<br>
-									| On the example image below, you can see that knife can't reach its target due to having a short blade, meanwhile, on the same distance, a long pool cue is capable of doing so:<br>
+									h2 {{getLang(lang.lTitleWeaponStats)}}
+									| {{getLang(lang.lCombat4)}}<br>
+									| {{getLang(lang.lCombat5)}}<br>
+									| {{getLang(lang.lCombat6)}}<br>
+									| {{getLang(lang.lCombat7)}}<br>
 									img.pixelart.helpImage(revSrc="images/wikiWeaponRanges.png" object-fit="contain")
 									hr
-									h2 Health
-									| Health starts to regenerate after a set period of time, if you have not received damage during that time.<br>
-									| Alternatively, you may use various consumeables to restore health.<br>
-									| CareX is the only most-health-restoring item at the moment. It can be acquired as a loot drop from enemy NPCs, or received from other players.<br>
+									h2 {{getLang(lang.lTitleHealth)}}
+									| {{getLang(lang.lCombat8)}}<br>
+									| {{getLang(lang.lCombat9)}}<br>
+									| {{getLang(lang.lCombat10)}}<br>
 									hr
-									h2 Respawns 
-									| When you die, you don't lose any items or caps. You will always respawn at default respawn point.
+									h2 {{getLang(lang.lTitleRespawns)}} 
+									| {{getLang(lang.lCombat11)}}<br>
 					tab(title="PvP")
 						div(*tabContent)
 							.nav-pills
 								section
-									h2 PvP modes
-									| Currently, all party members have to be Supporter 2 or higher to participate in PvP.<br>
-									| At the moment, only party PvP exists, in which party members can fight each other.
+									h2 {{getLang(lang.lTitlePvPModes)}}
+									| {{getLang(lang.lPvP1)}}<br>
+									| {{getLang(lang.lPvP2)}}
 									hr
-									h2 Starting PvP
-									| PvP can be launched by the party leader. After a short warning that fight is about to start, party PvP will be enabled.<br>
+									h2 {{getLang(lang.lTitlePvPStart)}}
+									| {{getLang(lang.lPvP3)}}<br>
 									img.pixelart.helpImage(revSrc="images/wikiEnablePVP.png" object-fit="contain")
 									hr
-									h2 Scoreboard
-									| Green number near party member's icon signify how much kills player got, while red number signifies amount of deaths.
+									h2 {{getLang(lang.lTitlePvPScore)}}
+									| {{getLang(lang.lPvP4)}}
 									hr
-									h2 Respawns
-									| When you die, you don't lose any items or caps. You will respawn at a specific, but randomized map location. This is to prevent spawn-killing.
-					tab(title="Currency")
+									h2 {{getLang(lang.lTitleRespawns)}}
+									| {{getLang(lang.lPvP5)}}
+					tab([title]="getLang(lang.lHelpTab2Currency)")
 						div(*tabContent)
 							.nav-pills
 								section
-									h2 Getting caps
-									| Our currency are purple Sparkle Cola bottlecaps. The amount of caps you have is displayed in top-right.<br>
-									| Caps spawn randomly on the main map. The higher amount of players is present on the main map, the higher the chance of a higher level of pickable caps spawning.<br>
-									| Single cap gives you one cap, purse may give you between 3-5 caps, and caps medkit may give 5-12 caps.<br>
+									h2 {{getLang(lang.lTitleCapsGet)}}
+									| {{getLang(lang.lCaps1)}}<br>
+									| {{getLang(lang.lCaps2)}}<br>
+									| {{getLang(lang.lCaps3)}}<br>
 									img.pixelart.helpImage(revSrc="images/wikiCaps.png" object-fit="contain")
-									| <br>Alternatively, caps can be received from other players, or acquired by selling items to NPCs.
+									| <br>{{getLang(lang.lCaps4)}}
 									hr
-									h2 Spending caps
-									| Caps can be used to buy items from NPCs, used to trade with other players, or gifted to other players.
-					tab(title="Trading")
+									h2 {{getLang(lang.lTitleCapsSpend)}}
+									| {{getLang(lang.lCaps5)}}
+					tab([title]="getLang(lang.lHelpTab2Trade)")
 						div(*tabContent)
 							.nav-pills
 								section
-									h2 Trading with NPCs
-									| Many of the NPCs are traders. Each sell/buy their own specific set of items, which refreshes every REAL LIFE 24 hours.<br>
-									| You may also acquire soda drinks from vending machines inside the Stable.<br>
+									h2 {{getLang(lang.lTitleTradeNPC)}}
+									| {{getLang(lang.lTrade1)}}<br>
+									| {{getLang(lang.lTrade2)}}<br>
 									img.pixelart.helpImage(revSrc="images/wikiNPC.png" object-fit="contain")
 									hr
-									h2 Trading with players
-									| Once you initiate or accept a trade with a player, a trading window will open. On the top you will see what items or amount of caps that player is willing to provide. On the bottom, you will see your inventory. To put your items for a trade, you need to click an item in your inventory. To increase amount of caps you want to provide, use buttons with numbers on them. Number in top-right displays amount of caps you currently have.<br>
-									| After both parties accept the trade, you and the other player will exchange items/caps.<br>
+									h2 {{getLang(lang.lTitleTradePlayers)}}
+									| {{getLang(lang.lTrade3)}}<br>
+									| {{getLang(lang.lTrade4)}}<br>
 									img.pixelart.helpImage(revSrc="images/wikiPlayerTrade.png" object-fit="contain")
-					tab(title="Settings")
+					tab([title]="getLang(lang.lHelpTab2Settings)")
 						div(*tabContent)
 							.nav-pills
 								section
-									h2 Account settings
-									| To change your account name, date of birth, or connect more social accounts to log in, visit #[a(href="https://ashes.town/account") #[u Account settings]].
+									h2 {{getLang(lang.lTitleSettAcc)}}
+									| {{getLang(lang.lSett1)}} #[a(href="https://ashes.town/account") #[u {{getLang(lang.lSett2)}}]].
 									hr
-									h2 Game settings
-									| To change game language, keyboard controls, and much more, open your Game settings in top right. Some of the settings would only appear when you're in the game itself!
+									h2 {{getLang(lang.lTitleSettGame)}}
+									| {{getLang(lang.lSett3)}}
 									hr
-									h2 Actions
-									| When in-game, Actions may be modified through a cogwheel menu in top-right, or at the end of the actions panel. Drag-and-drop the icon of the action onto your actions panel.
-					tab(title="Other")
+									h2 {{getLang(lang.lTitleSettActions)}}
+									| {{getLang(lang.lSett4)}}
+					tab([title]="getLang(lang.lHelpTab2Other)")
 						div(*tabContent)
 							.nav-pills
 								section
-									h2 In-game map
-									To open your in-game map, press #[kbd-key-mapped([inputEvent]="eventOpenMap")] or click on the Pipbuck icon in top-right. You can drag the map to look around it. Using magnifying glass buttons or mouse wheel will zoom/unzoom your map. If you lose your own position while looking at the map, crosshair button will center the map on you. Hovering over map icons will display names of locations/entrable areas.<br>
+									h2 {{getLang(lang.lTitleOtherMap)}}
+									| {{getLang(lang.lOther1)}} #[kbd-key-mapped([inputEvent]="eventOpenMap")] {{getLang(lang.lOther2)}}<br>
 									hr
-									h2 Events
-									| Every April Fools day, Halloween and Christmas/New Years, we host unique event-related updates, during which you will have lots of fun, and sometimes may even get some very rare items!
+									h2 {{getLang(lang.lTitleOtherEvents)}}
+									| {{getLang(lang.lOther3)}}
 									hr
-									h2 Micro-interactions
-									| Interactions, not transactions! <br>
-									| There are various easy-to-miss interactions in the game, here are some of them:<br>
-									| — Interacting with a pad near a door in the Stable will open it.<br>
-									| — Holding an empty glass and interacting with a water dispenser will fill your glass.<br>
-									| — Holding an empty stick and interacting with cooking meat on main map will put a piece of meat on your stick, though it will be raw and not fit for consumption. Interacting with campfire will cook that meat, making it be ready to eat.<br>
+									h2 {{getLang(lang.lTitleOtherInteract)}}
+									| {{getLang(lang.lOther4)}}<br>
+									| {{getLang(lang.lOther5)}}<br>
+									| {{getLang(lang.lOther6)}}<br>
+									| {{getLang(lang.lOther7)}}<br>
+									| {{getLang(lang.lOther8)}}<br>
 
-		tab(title="Chat")
+		tab([title]="getLang(lang.lHelpTab1Chat)")
 			div(*tabContent)
 				tabset.fixed-height(
 					type="pills" saveActiveTab="testing-save-tab3" [destroyOnHide]="true"
 					(activeIndexChange)="tabIndex = $event")
-					tab(title="Expressions")
+					tab([title]="getLang(lang.lHelpTab2Expressions)")
 						div(*tabContent)
 							.nav-pills
 								section.text-fading
-									h2 To change your character face expression in game:
+									h2 {{getLang(lang.lTitleChangeExpre)}}
 									ul.spaced-list
-										li type any emote in the chat <code>:)</code>
-										li end your message with an emote <code>Hey there :D</code>
-										li change expression <b>without saying</b> anything, by writing the emote as a chat command <code>/:D</code>
-										li make the expression permanent using <code>/e :(</code> command and use <code>/e</code> to get your default expression back
-										li use both horizontal and vertical emotes: <code>&gt;:(</code> <code>D:</code> <code>O_o</code> <code>^c^</code> <code>6.9</code>
-										li use emotes with blushies like <code>O//O</code> or <code>O//v//O</code>
-										li use Actions
-					tab(title="Chat commands")
+										li {{getLang(lang.lChatExp1)}} <code>:)</code>
+										li {{getLang(lang.lChatExp2)}} <code>Hey there :D</code>
+										li {{getLang(lang.lChatExp3)}} <code>/:D</code>
+										li {{getLang(lang.lChatExp4)}} <code>/e :(</code> {{getLang(lang.lChatExp5)}} <code>/e</code> {{getLang(lang.lChatExp6)}}
+										li {{getLang(lang.lChatExp7)}} <code>&gt;:(</code> <code>D:</code> <code>O_o</code> <code>^c^</code> <code>6.9</code>
+										li {{getLang(lang.lChatExp8)}} <code>O//O</code> {{getLang(lang.lTechOr)}} <code>O//v//O</code>
+										li {{getLang(lang.lChatExp9)}}
+					tab([title]="getLang(lang.lHelpTab2ChatCom)")
 						div(*tabContent)
 							.nav-pills
 								section
-									h2 Following chat commands are available in the game chat:
+									h2 {{getLang(lang.lTitleChatComm)}}
+									ul.spaced-listZ
+									h4 {{getLang(lang.lHelpTab2Inv)}}:
 									ul.spaced-list
-										li <code>/help</code>, <code>/h</code> or <code>/?</code> - list all available commands
 										li <code>/store</code> - store item you're currently holding (if storeable)
 										li <code>/remove</code>, <code>/rrr</code> or <code>/rm</code> - remove item you're currently holding
-										li <code>/removecampfire</code> or <code>/rc</code> - remove placed campfire
 										li <code>/eat</code> - eat food you're currently holding 
 										li <code>/drink</code> - drink drink [sic] you're currently holding 
 										li <code>/consume</code> - consume edible you're currently holding, works both for food and drinks
+										li <code>/drop</code> - drop held item on the ground (if droppable)
+										li <code>/pop</code> - shoot the confetti gun (must be equipped first)
+
+									h4 {{getLang(lang.lHelpTab1Chat)}}:
+									ul.spaced-list
 										li <code>/roll</code>, <code>/rand</code> or <code>/random</code> - roll a random number between 1 and 100
 										ul
 											li use <code>/roll 10</code> to roll a number between 1 and 10
@@ -192,16 +198,13 @@ h1(focusTitle) Help
 										li <code>/whisper &lt;name&gt;</code> or <code>/w &lt;name&gt;</code> - whisper to player (you can also click on player name in chatlog)
 										li <code>/reply</code> or <code>/r</code> - reply to last incoming whisper
 										li <code>/e</code> - set a permanent expression like this <code>/e :)</code>
-										li <code>/unstuck</code> - resets position to spawn point and leaves the game
-										li <code>/leave</code> - leaves the game
+
+									h4 {{getLang(lang.lTitleCharacter)}}
+									ul.spaced-list
+										li <code>/toy &lt;number&gt;</code> - change the toy that is currently on your head, use 0 for the pony
+										li <code>/droptoy</code> - unequip your current toy accessory
 										li <code>/turn</code> - turn head around
 										li <code>/magic</code> - toggle magic light
-										li <code>/drop</code> - drop held item on the ground (if droppable)
-										li <code>/droptoy</code> - unequip your current toy accessory
-										li <code>/pop</code> - shoot the confetti gun (must be equipped first)
-										li <code>/caps</code> - show number of collected caps (would be visible to others)
-										li <code>/toys</code> - show number of collected toys (would be visible to others)
-										li <code>/toy &lt;number&gt;</code> - change the toy that is currently on your head, use 0 for the pony
 										li <code>/boop</code> or <code>/)</code> - do a boop. Can also be used with expression: <code>/) XD</code>
 										li <code>/lie</code> - lie down or sit up
 										li <code>/sit</code> - sit down or stand up
@@ -212,21 +215,22 @@ h1(focusTitle) Help
 										li <code>/love</code> or <code>/&lt;3</code> - show floating hearts. Can also be used with expressions: <code>/love :)</code>
 										li <code>/cry</code> - start crying. Can also be used with expressions: <code>/cry :D</code>
 										li <code>/blush</code> - start blushing. Can also be used with expressions: <code>/blush :D</code>
-										li <code>/bubbles</code> - show floating bubbles
-									h4 Expressions:
-									ul.spaced-list
-											li <code>/nod</code> <code>/yes</code> <code>/da</code><br>
-											li <code>/tada</code> <code>/excite</code><br>
-											li <code>/smile</code> <code>/happy</code><br>
-											li <code>/frown</code><br>
-											li <code>/angry</code><br>
-											li <code>/sad</code><br>
-											li <code>/thinking</code><br>
-											li <code>/yawn</code><br>
-											li <code>/laugh</code> <code>/haha</code> <code>/хаха</code> <code>/jaja</code> <code>/lol</code><br>
-											li <code>/sneeze</code> <code>/achoo</code><br>
+										li <code>/bubbles</code> - show floating bubbles. Can also be used with expressions: <code>/bubbles :D</code>
 
-									h4 House editing:
+									h4 {{getLang(lang.lTitleExpressions)}}
+									ul.spaced-list
+										li <code>/nod</code> <code>/yes</code> <code>/da</code><br>
+										li <code>/tada</code> <code>/excite</code><br>
+										li <code>/smile</code> <code>/happy</code><br>
+										li <code>/frown</code><br>
+										li <code>/angry</code><br>
+										li <code>/sad</code><br>
+										li <code>/thinking</code><br>
+										li <code>/yawn</code><br>
+										li <code>/laugh</code> <code>/haha</code> <code>/хаха</code> <code>/jaja</code> <code>/lol</code><br>
+										li <code>/sneeze</code> <code>/achoo</code><br>
+
+									h4 {{getLang(lang.lTitleHouseEdit)}}
 									ul.spaced-list
 										li <code>/savehouse</code> - saves current house setup (single save state for entire account)
 										li <code>/loadhouse</code> - loads saved house setup (need to be alone in the house or be a party leader)
@@ -237,20 +241,29 @@ h1(focusTitle) Help
 										li <code>/removetoolbox</code> - removes toolbox from the house (need to be alone in the house or be a party leader)
 										li <code>/restoretoolbox</code> - restores toolbox to the house (need to be alone in the house or be a party leader)
 										li <code>/objectlimits</code> - shows object limits for the current map (need to be alone in the house or be a party leader to see more details)
-									
-									h4 Supporter-only commands:
+
+									h4  {{getLang(lang.lHelpTab2Other)}}:
+									ul.spaced-list
+										li <code>/help</code>, <code>/h</code> or <code>/?</code> - list all available commands
+										li <code>/removecampfire</code> or <code>/rc</code> - remove placed campfire
+										li <code>/caps</code> - show number of collected caps (would be visible to others)
+										li <code>/toys</code> - show number of collected toys (would be visible to others)
+										li <code>/unstuck</code> - resets position to spawn point and leaves the game
+										li <code>/leave</code> - leaves the game
+
+									h4 {{getLang(lang.lTitleSupComms)}}
 									ul.spaced-list
 										li <code>/ss</code> - supporter colored text
 										li <code>/s1</code> - tier 1 supporter colored text (for use by higher tier supporters)
 										li <code>/s2</code> - tier 2 supporter colored text (for use by higher tier supporters)
 										li <code>/s3</code> - tier 3 supporter colored text (for use by higher tier supporters)
 										li <code>/weather</code> - change party island weather for tier 2 and tier 3 supporters
-					tab(title="Emojis")
+					tab([title]="getLang(lang.lHelpTab2Emoji)")
 						div(*tabContent)
 							.nav-pills
 								section
 								p.
-									You can use emojis in chat by typing their name surrounded by colons #[u :apple:] or by using unicode characters assigned to them. Available emotes:
+									{{getLang(lang.lEmoji1)}} #[u :apple:] {{getLang(lang.lEmoji2)}}
 								.emotes(*ngIf="initialized")
 									ul
 										li(*ngFor="let e of emotes")
@@ -258,12 +271,12 @@ h1(focusTitle) Help
 												emote-box([emote]="e")
 											| :{{e}}:
 
-		tab(title="Controls")
+		tab([title]="getLang(lang.lHelpTab1Controls)")
 			div(*tabContent)
 				.nav-pills
 					section
-						h2 Controls
-						h4 Controls can be customized in your Game settings!
+						h2 {{getLang(lang.lHelpTab1Controls)}}
+						h4 {{getLang(lang.lTitleCustomContr)}}
 
 						ul.spaced-list
 							li
@@ -397,12 +410,12 @@ h1(focusTitle) Help
 								span(*ngIf="mac")
 									| #[kbd-key(title="Control key") ctrl] + #[kbd-key(title="command key") ⌘] + #[kbd-key(title="F key") F]
 
-		tab(title="Common issues")
+		tab([title]="getLang(lang.lHelpTab1Issues)")
 			div(*tabContent)
 				.nav-pills
 					section
 						section
-							h2 Common issues
+							h2 {{getLang(lang.lHelpTab1Issues)}}
 
 							//section
 								h4 I can't figure out how to leave the Stable/start area!
@@ -608,26 +621,24 @@ h1(focusTitle) Help
 									There are also no group leaders for any of the listed factions above. They are open and
 									you are not allowed to dictate who can or cannot be in them.
 
-		tab(title="Technology")
+		tab([title]="getLang(lang.lHelpTab1Tech)")
 			div(*tabContent)
-					h2 A Pony Town custom server
+					h2 {{getLang(lang.lTitlePT)}}
 					p.
 					
-					p This game is a derivative work based on  #[a(href="https://pony.town") #[u Pony Town]]. The developers of Pony Town are not responsible for it in any way.
+					p {{getLang(lang.lTech1)}}  #[a(href="https://pony.town") #[u Pony Town]]. {{getLang(lang.lTech2)}}
 					hr
 
-					h2 Technology
+					h2 {{getLang(lang.lHelpTab1Tech)}}
 
 					p.
-						The entire game is written in #[a(href="http://www.typescriptlang.org/") TypeScript],
-						a typed superset of JavaScript that compiles to plain JavaScript.
-						Server side code is running on #[a(href="https://nodejs.org/en/") Node.js]
-						server with WebSockets for communication.
-						User interface is built using #[a(href="https://angular.io/") Angular]
-						framework and the game itself is using WebGL for rendering graphics.
-		tab(title="Contributors")
+						{{getLang(lang.lTech3)}} #[a(href="http://www.typescriptlang.org/") TypeScript],
+						{{getLang(lang.lTech4)}} #[a(href="https://nodejs.org/en/") Node.js]
+						{{getLang(lang.lTech5)}} #[a(href="https://angular.io/") Angular]
+						{{getLang(lang.lTech6)}}
+		tab([title]="getLang(lang.lHelpTab1Contrib)")
 			div(*tabContent)
-				h2 A list of people who have helped to improve the game with their amazing contributions!
+				h2 {{getLang(lang.lTitleContrib)}}
 				.row.text-large
 					.col-lg-7
 
@@ -653,24 +664,24 @@ h1(focusTitle) Help
 								br
 								b.text-muted {{c.title}}
 				hr
-				h1 Collaborations
+				h1 {{getLang(lang.lTitleCollab)}}
 
-				p.lead A list of other custom servers we are working with to help improve both games! Please go check them out!
+				p.lead {{getLang(lang.lCollab1)}}
 
 				.row.text-large
 					.col-lg-7
 
 						h3 #[a(href="https://mysticalmeadows.co.uk/") Mystical Meadows]
 						ul
-							li The ability to sprint by pressing #[kbd-key(title="space key") space]
-							li The base code for properly working pony based NPCs
-							li The frontend UI for the inventory system
+							li {{getLang(lang.lCollab2)}} #[kbd-key(title="space key") space]
+							li {{getLang(lang.lCollab3)}}
+							li {{getLang(lang.lCollab4)}}
 
 					.col-lg-5
 					
 						h3 #[a(href="https://luminouskingdom.com/") Luminoius Kingdom]
 						ul 
-							li Provided some code to help update our node backend
+							li {{getLang(lang.lCollab5)}}
 
 .text-center.text-muted.mt-3
 	.tinyface
