@@ -1,5 +1,9 @@
 import { DefinedLocalization } from '../../common/localization';
 
+export const lHelpTitleMain = DefinedLocalization.define({
+	default: 'Help',
+	ru: 'Помощь'
+});
 export const lHelpTab1Contact = DefinedLocalization.define({
 	default: 'Contact',
 	ru: 'Связь'
@@ -149,8 +153,8 @@ export const lTitleOtherEvents = DefinedLocalization.define({
 	ru: 'События'
 });
 export const lTitleOtherInteract = DefinedLocalization.define({
-	default: 'Micro-interactions',
-	ru: 'Микро-действия'
+	default: 'Interactions',
+	ru: 'Взаимодействия'
 });
 export const lTitleChangeExpre = DefinedLocalization.define({
 	default: 'To change your character face expression:',
@@ -424,22 +428,18 @@ export const lOther3 = DefinedLocalization.define({
 	ru: 'Каждый День Дурака, Хэллоуин, и Рождество/Новый Год, мы включаем уникальные изменения связанные с событием. Во время события вы сможете повеселиться, а иногда даже и получить уникальные, редкие предметы!'
 });
 export const lOther4 = DefinedLocalization.define({
-	default: 'Interactions, not transactions!',
-	ru: ''
-});
-export const lOther5 = DefinedLocalization.define({
 	default: 'There are various easy-to-miss interactions in the game, here are some of them:',
 	ru: 'В игре присутствуют микро-взаимодействия, которые легко пропустить. Например:'
 });
+export const lOther5 = DefinedLocalization.define({
+	default: '— Interacting with a pad near doors in the Stable will open it.',
+	ru: '— При взаимодействии с панелями рядом с дверьми внутри Стойла откроют их.'
+});
 export const lOther6 = DefinedLocalization.define({
-	default: '— Interacting with a pad near a door in the Stable will open it.',
-	ru: '— При взаимодействии с панелью рядом с дверьми Стойла откроют их.'
+	default: '— Holding an empty glass and interacting with a water dispenser will fill your glass.',
+	ru: '— При экипировке пустого стакана и взаимодействии с кулером, стакан наполнится водой.'
 });
 export const lOther7 = DefinedLocalization.define({
-	default: '— Holding an empty glass and interacting with a water dispenser will fill your glass.',
-	ru: '— При экипировки пустого стакана и взаимодействии с кулером, стакан наполнится водой.'
-});
-export const lOther8 = DefinedLocalization.define({
 	default: '— Holding an empty stick and interacting with cooking meat on main map will put a piece of meat on your stick, though it will be raw and not fit for consumption. Interacting with campfire will cook that meat, making it be ready to eat.',
 	ru: '— На пустую ветку можно насадить кусок готовящегося, но сырого мяса, а при взаимодействии с костром под мясом можно его приготовить.'
 });
@@ -480,7 +480,7 @@ export const lChatExp9 = DefinedLocalization.define({
 	default: 'use Actions',
 	ru: 'используйте Действия'
 });
-//!TODO разделить команды на секции
+
 //inventory/items
 //chat
 export const lTitleCharacter = DefinedLocalization.define({
@@ -501,215 +501,219 @@ export const lTitleSupComms = DefinedLocalization.define({
 	ru: 'Команды доступные Саппортерам:'
 });
 
+export const lChatCommInv1 = DefinedLocalization.define({
+	default: 'store item you\'re currently holding (if storeable)',
+	ru: 'убрать в инвентарь экипированный предмет'
+});
+export const lChatCommInv2 = DefinedLocalization.define({
+	default: 'remove item you\'re currently holding',
+	ru: 'удалить экипированный предмет'
+});
+export const lChatCommInv3 = DefinedLocalization.define({
+	default: 'eat food you\'re currently holding',
+	ru: 'съесть экипированную еду'
+});
+export const lChatCommInv4 = DefinedLocalization.define({
+	default: 'drink drink [sic] you\'re currently holding',
+	ru: 'выпить экипированный напиток'
+});
+export const lChatCommInv5 = DefinedLocalization.define({
+	default: 'consume edible you\'re currently holding, works both for food and drinks',
+	ru: 'употребить экипированный предмет (применимо к еде и напиткам)'
+});
+export const lChatCommInv6 = DefinedLocalization.define({
+	default: 'drop held item on the ground (if droppable)',
+	ru: 'выбросить экипированный предмет на землю'
+});
+export const lChatCommInv7 = DefinedLocalization.define({
+	default: 'shoot the confetti gun (must be equipped first)',
+	ru: 'выстрел из конфетти'
+});
 
-//export const lChatComm1 = DefinedLocalization.define({
-//	default: 'list all available commands',
-//	ru: 'показывает все доступные комманды'
-//});
-//export const lChatComm2 = DefinedLocalization.define({
-//	default: 'store item you're currently holding (if storeable)',
-//	ru: 'убрать в инвентарь экипированный предмет'
-//});
-//export const lChatComm3 = DefinedLocalization.define({
-//	default: 'remove item you're currently holding',
-//	ru: 'удалить экипированный предмет'
-//});
-//export const lChatComm4 = DefinedLocalization.define({
-//	default: 'remove placed campfire',
-//	ru: 'удалить поставленный костёр'
-//});
-//export const lChatComm5 = DefinedLocalization.define({
-//	default: 'eat food you're currently holding',
-//	ru: 'съесть экипированную еду'
-//});
-//export const lChatComm6 = DefinedLocalization.define({
-//	default: 'drink drink [sic] you're currently holding',
-//	ru: 'выпить экипированный напиток'
-//});
-//export const lChatComm7 = DefinedLocalization.define({
-//	default: 'consume edible you're currently holding, works both for food and drinks',
-//	ru: 'употребить экипированный предмет (работает на еду и воду)'
-//});
-//export const lChatComm8 = DefinedLocalization.define({
-//	default: 'roll a random number between 1 and 100',
-//	ru: 'кинуть кубик случайного числа от 1 до 100'
-//});
-//export const lChatComm9 = DefinedLocalization.define({
-//	default: 'to roll a number between 1 and 10',
-//	ru: 'кинуть кубик случайного числа от 1 до 10'
-//});
-//export const lChatComm10 = DefinedLocalization.define({
-//	default: 'to roll a number between 5 and 10',
-//	ru: 'кинуть кубик случайного числа между 5 и 10'
-//});
-//export const lChatComm11 = DefinedLocalization.define({
-//	default: 'say in public chat (can be used to switch from party chat or ooc chat)',
-//	ru: 'сказать в публичный чат (можно использовать для смены с пати и ooc чатов)'
-//});
-//export const lChatComm12 = DefinedLocalization.define({
-//	default: 'say in out of character chat',
-//	ru: 'сказать в ooc (out of character, чат для комментариев авторов при ролевой) чате'
-//});
-//export const lChatComm13 = DefinedLocalization.define({
-//	default: 'say in party chat',
-//	ru: 'сказать в пати чат'
-//});
-//export const lChatComm14 = DefinedLocalization.define({
-//	default: 'say in public chat using thinking bubble',
-//	ru: 'сказать в публичный чат используя эффект мысли'
-//});
-//export const lChatComm15 = DefinedLocalization.define({
-//	default: 'whisper to player (you can also click on player name in chatlog)',
-//	ru: 'шептать игроку (можно также нажать на имя игрока в окне чата)'
-//});
-//export const lChatComm16 = DefinedLocalization.define({
-//	default: 'reply to last incoming whisper',
-//	ru: 'ответить на последний принятый шёпот'
-//});
-//export const lChatComm17 = DefinedLocalization.define({
-//	default: 'set a permanent expression like this',
-//	ru: 'установить постоянную эмоцию, например'
-//});
-//export const lChatComm18 = DefinedLocalization.define({
-//	default: 'resets position to spawn point and leaves the game',
-//	ru: 'сбрасывает позицию появления и выходит из игры'
-//});
-//export const lChatComm19 = DefinedLocalization.define({
-//	default: 'leaves the game',
-//	ru: 'выход из игры'
-//});
-//export const lChatComm20 = DefinedLocalization.define({
-//	default: 'turn head around',
-//	ru: 'повернуть голову'
-//});
-//export const lChatComm21 = DefinedLocalization.define({
-//	default: 'toggle magic light',
-//	ru: 'переключить свет магии'
-//});
-//export const lChatComm22 = DefinedLocalization.define({
-//	default: 'drop held item on the ground (if droppable)',
-//	ru: 'выбросить экипированный предмет на землю'
-//});
-//export const lChatComm23 = DefinedLocalization.define({
-//	default: 'unequip your current toy accessory',
-//	ru: 'снять аксессуар игрушки'
-//});
-//export const lChatComm24 = DefinedLocalization.define({
-//	default: 'shoot the confetti gun (must be equipped first)',
-//	ru: 'выстрел из конфетти'
-//});
-//export const lChatComm25 = DefinedLocalization.define({
-//	default: 'show number of collected caps (would be visible to others)',
-//	ru: 'показать число имеющихся крышек (будет видно остальным)'
-//});
-//export const lChatComm26 = DefinedLocalization.define({
-//	default: 'show number of collected toys (would be visible to others)',
-//	ru: 'показать число собранных игрушек (будет видно остальным)'
-//});
-//export const lChatComm27 = DefinedLocalization.define({
-//	default: 'change the toy that is currently on your head, use 0 for the pony',
-//	ru: 'изменить игрушку надетую на голову, используйте 0 чтобы надеть плюшку персонажа'
-//});
-//export const lChatComm28 = DefinedLocalization.define({
-//	default: 'do a boop. Can also be used with expression:',
-//	ru: 'буп. Можно использовать с эмоцией:'
-//});
-//export const lChatComm29 = DefinedLocalization.define({
-//	default: 'lie down or sit up',
-//	ru: 'лечь или сесть'
-//});
-//export const lChatComm30 = DefinedLocalization.define({
-//	default: 'sit down or stand up',
-//	ru: 'сесть или встать'
-//});
-//export const lChatComm31 = DefinedLocalization.define({
-//	default: 'stand up or land',
-//	ru: 'встать или приземлиться'
-//});
-//export const lChatComm32 = DefinedLocalization.define({
-//	default: 'fly up or land',
-//	ru: 'взлететь или приземлиться'
-//});
-//export const lChatComm33 = DefinedLocalization.define({
-//	default: 'open wings without flying',
-//	ru: 'открыть крылья не взлетая'
-//});
-//export const lChatComm34 = DefinedLocalization.define({
-//	default: 'fall asleep. Can also be used with some expressions:',
-//	ru: 'сон. Также можно использовать с эмоциями:'
-//});
-//export const lChatComm35 = DefinedLocalization.define({
-//	default: 'show floating hearts. Can also be used with expressions:',
-//	ru: 'сердечки. Также можно использовать с эмоциями:'
-//});
-//export const lChatComm36 = DefinedLocalization.define({
-//	default: 'start crying. Can also be used with expressions:',
-//	ru: 'плач. Также можно использовать с эмоциями:'
-//});
-//export const lChatComm37 = DefinedLocalization.define({
-//	default: 'start blushing. Can also be used with expressions:',
-//	ru: 'румянец. Также можно использовать с эмоциями:'
-//});
-//export const lChatComm38 = DefinedLocalization.define({
-//	default: 'show floating bubbles. Can also be used with expressions:',
-//	ru: 'пузырьки. Также можно использовать с эмоциями:'
-//});
-//export const lChatComm40 = DefinedLocalization.define({
-//	default: 'saves current house setup',
-//	ru: 'сохраняет изменения дома'
-//});
-//export const lChatComm41 = DefinedLocalization.define({
-//	default: 'loads saved house setup ',
-//	ru: 'загружает дом'
-//});
-//export const lChatComm42 = DefinedLocalization.define({
-//	default: 'removes all objects and walls',
-//	ru: 'удаляет все объекты и стены'
-//});
-//export const lChatComm43 = DefinedLocalization.define({
-//	default: 'resets house setup to original state',
-//	ru: 'сброс на дом по умолчанию'
-//});
-//export const lChatComm44 = DefinedLocalization.define({
-//	default: 'prevents other people from changing the house',
-//	ru: 'запрещает другим игрокам редактировать дом'
-//});
-//export const lChatComm45 = DefinedLocalization.define({
-//	default: 'enables editing by other people',
-//	ru: 'разрешает другим игрокам редактировать дом'
-//});
-//export const lChatComm46 = DefinedLocalization.define({
-//	default: 'removes toolbox from the house',
-//	ru: 'удалить ящик с инструментами'
-//});
-//export const lChatComm47 = DefinedLocalization.define({
-//	default: 'restores toolbox to the house',
-//	ru: 'восстановить ящик с инструментами'
-//});
-//export const lChatComm48 = DefinedLocalization.define({
-//	default: 'shows object limits for the current map',
-//	ru: 'отобразить лимиты объектов'
-//});
-//export const lChatComm49 = DefinedLocalization.define({
-//	default: 'supporter colored text',
-//	ru: 'цветной текст уровня Саппортера'
-//});
-//export const lChatComm50 = DefinedLocalization.define({
-//	default: 'tier 1 supporter colored text (for use by higher tier supporters)',
-//	ru: 'цветной текст первого уровня (может использоваться Саппортерами уровней выше)'
-//});
-//export const lChatComm51 = DefinedLocalization.define({
-//	default: 'tier 2 supporter colored text (for use by higher tier supporters)',
-//	ru: 'цветной текст второго уровня (может использоваться Саппортерами уровней выше)'
-//});
-//export const lChatComm52 = DefinedLocalization.define({
-//	default: 'tier 3 supporter colored text (for use by higher tier supporters)',
-//	ru: 'цветной текст третьего уровня'
-//});
-//export const lChatComm53 = DefinedLocalization.define({
-//	default: 'change party island weather for tier 2 and tier 3 supporters',
-//	ru: 'изменить погоду на пати-острове, доступно Саппортерам 2 и 3 уровней'
-//});
+export const lChatCommChat1 = DefinedLocalization.define({
+	default: 'roll a random number between 1 and 100',
+	ru: 'кинуть кубик случайного числа от 1 до 100'
+});
+export const lChatCommChat2 = DefinedLocalization.define({
+	default: 'to roll a number between 1 and 10',
+	ru: 'чтобы кинуть кубик случайного числа от 1 до 10'
+});
+export const lChatCommChat3 = DefinedLocalization.define({
+	default: 'to roll a number between 5 and 10',
+	ru: 'чтобы кинуть кубик случайного числа между 5 и 10'
+});
+export const lChatCommChat4 = DefinedLocalization.define({
+	default: 'say in public chat (can be used to switch from party chat or ooc chat)',
+	ru: 'сказать в публичный чат (можно использовать для смены с пати и ooc чатов)'
+});
+export const lChatCommChat5 = DefinedLocalization.define({
+	default: 'say in out of character chat',
+	ru: 'сказать в ooc (out of character, чат для комментариев авторов во время ролевой) чате'
+});
+export const lChatCommChat6 = DefinedLocalization.define({
+	default: 'say in party chat',
+	ru: 'сказать в пати чат'
+});
+export const lChatCommChat7 = DefinedLocalization.define({
+	default: 'say in public chat using thinking bubble',
+	ru: 'сказать в публичный чат используя эффект мысли'
+});
+export const lChatCommChat8 = DefinedLocalization.define({
+	default: 'whisper to player (you can also click on player name in chatlog)',
+	ru: 'шептать игроку (можно также нажать на имя игрока в окне чата)'
+});
+export const lChatCommChat9 = DefinedLocalization.define({
+	default: 'reply to last incoming whisper',
+	ru: 'ответить на последний принятый шёпот'
+});
+export const lChatCommChat10 = DefinedLocalization.define({
+	default: 'set a permanent expression like this',
+	ru: 'установить постоянную эмоцию, например'
+});
+
+export const lChatCommOther1 = DefinedLocalization.define({
+	default: 'list all available commands',
+	ru: 'показать все доступные комманды'
+});
+export const lChatCommOther2 = DefinedLocalization.define({
+	default: 'remove placed campfire',
+	ru: 'удалить поставленный костёр'
+});
+export const lChatCommOther3 = DefinedLocalization.define({
+	default: 'show number of collected caps (would be visible to others)',
+	ru: 'показать число имеющихся крышек (будет видно остальным)'
+});
+export const lChatCommOther4 = DefinedLocalization.define({
+	default: 'show number of collected toys (would be visible to others)',
+	ru: 'показать число собранных игрушек (будет видно остальным)'
+});
+export const lChatCommOther5 = DefinedLocalization.define({
+	default: 'resets position to spawn point and leaves the game',
+	ru: 'сброс позиции появления и выходит из игры'
+});
+export const lChatCommOther6 = DefinedLocalization.define({
+	default: 'leaves the game',
+	ru: 'выход из игры'
+});
+
+export const lChatCommChar1 = DefinedLocalization.define({
+	default: 'change the toy that is currently on your head, use 0 for the pony',
+	ru: 'надеть игрушку на голову, используйте 0 чтобы надеть игрушку персонажа'
+});
+export const lChatCommChar2 = DefinedLocalization.define({
+	default: 'unequip your current toy accessory',
+	ru: 'убрать игрушку'
+});
+export const lChatCommChar3 = DefinedLocalization.define({
+	default: 'turn head around',
+	ru: 'повернуть голову'
+});
+export const lChatCommChar4 = DefinedLocalization.define({
+	default: 'toggle magic light',
+	ru: 'переключить свет магии'
+});
+export const lChatCommChar5 = DefinedLocalization.define({
+	default: 'do a boop. Can also be used with expression:',
+	ru: 'буп. Можно использовать с эмоцией:'
+});
+export const lChatCommChar6 = DefinedLocalization.define({
+	default: 'lie down or sit up',
+	ru: 'лечь или сесть'
+});
+export const lChatCommChar7 = DefinedLocalization.define({
+	default: 'sit down or stand up',
+	ru: 'сесть или встать'
+});
+export const lChatCommChar8 = DefinedLocalization.define({
+	default: 'stand up or land',
+	ru: 'встать или приземлиться'
+});
+export const lChatCommChar9 = DefinedLocalization.define({
+	default: 'fly up or land',
+	ru: 'взлететь или приземлиться'
+});
+export const lChatCommChar10 = DefinedLocalization.define({
+	default: 'open wings without flying',
+	ru: 'открыть крылья не взлетая'
+});
+export const lChatCommChar11 = DefinedLocalization.define({
+	default: 'fall asleep. Can also be used with some expressions:',
+	ru: 'сон. Также можно использовать с эмоциями:'
+});
+export const lChatCommChar12 = DefinedLocalization.define({
+	default: 'show floating hearts. Can also be used with expressions:',
+	ru: 'сердечки. Также можно использовать с эмоциями:'
+});
+export const lChatCommChar13 = DefinedLocalization.define({
+	default: 'start crying. Can also be used with expressions:',
+	ru: 'плач. Также можно использовать с эмоциями:'
+});
+export const lChatCommChar14 = DefinedLocalization.define({
+	default: 'start blushing. Can also be used with expressions:',
+	ru: 'румянец. Также можно использовать с эмоциями:'
+});
+export const lChatCommChar15 = DefinedLocalization.define({
+	default: 'show floating bubbles. Can also be used with expressions:',
+	ru: 'пузырьки. Также можно использовать с эмоциями:'
+});
+
+export const lChatCommHouse1 = DefinedLocalization.define({
+	default: 'saves current house setup',
+	ru: 'сохранить изменения дома'
+});
+export const lChatCommHouse2 = DefinedLocalization.define({
+	default: 'loads saved house setup ',
+	ru: 'загрузить дом'
+});
+export const lChatCommHouse3 = DefinedLocalization.define({
+	default: 'removes all objects and walls',
+	ru: 'удалить все объекты и стены'
+});
+export const lChatCommHouse4 = DefinedLocalization.define({
+	default: 'resets house setup to original state',
+	ru: 'сброс на дом по умолчанию'
+});
+export const lChatCommHouse5 = DefinedLocalization.define({
+	default: 'prevents other people from changing the house',
+	ru: 'запретить другим игрокам редактировать дом'
+});
+export const lChatCommHouse6 = DefinedLocalization.define({
+	default: 'enables editing by other people',
+	ru: 'разрешить другим игрокам редактировать дом'
+});
+export const lChatCommHouse7 = DefinedLocalization.define({
+	default: 'removes toolbox from the house',
+	ru: 'удалить ящик с инструментами'
+});
+export const lChatCommHouse8 = DefinedLocalization.define({
+	default: 'restores toolbox to the house',
+	ru: 'восстановить ящик с инструментами'
+});
+export const lChatCommHouse9 = DefinedLocalization.define({
+	default: 'shows object limits for the current map',
+	ru: 'отобразить лимиты объектов'
+});
+
+export const lChatCommSup1 = DefinedLocalization.define({
+	default: 'supporter colored text',
+	ru: 'цветной текст уровня Саппортера'
+});
+export const lChatCommSup2 = DefinedLocalization.define({
+	default: 'tier 1 supporter colored text (for use by higher tier supporters)',
+	ru: 'цветной текст первого уровня (может использоваться Саппортерами уровней выше)'
+});
+export const lChatCommSup3 = DefinedLocalization.define({
+	default: 'tier 2 supporter colored text (for use by higher tier supporters)',
+	ru: 'цветной текст второго уровня (может использоваться Саппортерами уровней выше)'
+});
+export const lChatCommSup4 = DefinedLocalization.define({
+	default: 'tier 3 supporter colored text (for use by higher tier supporters)',
+	ru: 'цветной текст третьего уровня'
+});
+export const lChatCommSup5 = DefinedLocalization.define({
+	default: 'change party island weather for tier 2 and tier 3 supporters',
+	ru: 'изменить погоду на пати-острове, доступно Саппортерам 2 и 3 уровней'
+});
 
 
 export const lEmoji1 = DefinedLocalization.define({

@@ -1,4 +1,4 @@
-h1(focusTitle) Help
+h1(focusTitle) {{getLang(lang.lHelpTitleMain)}}
 
 .modal-body.modal-checkboxes.box.pagesDark
 	tabset.fixed-height(
@@ -149,7 +149,6 @@ h1(focusTitle) Help
 									| {{getLang(lang.lOther5)}}<br>
 									| {{getLang(lang.lOther6)}}<br>
 									| {{getLang(lang.lOther7)}}<br>
-									| {{getLang(lang.lOther8)}}<br>
 
 		tab([title]="getLang(lang.lHelpTab1Chat)")
 			div(*tabContent)
@@ -177,45 +176,45 @@ h1(focusTitle) Help
 									ul.spaced-listZ
 									h4 {{getLang(lang.lHelpTab2Inv)}}:
 									ul.spaced-list
-										li <code>/store</code> - store item you're currently holding (if storeable)
-										li <code>/remove</code>, <code>/rrr</code> or <code>/rm</code> - remove item you're currently holding
-										li <code>/eat</code> - eat food you're currently holding 
-										li <code>/drink</code> - drink drink [sic] you're currently holding 
-										li <code>/consume</code> - consume edible you're currently holding, works both for food and drinks
-										li <code>/drop</code> - drop held item on the ground (if droppable)
-										li <code>/pop</code> - shoot the confetti gun (must be equipped first)
+										li <code>/store</code> - {{getLang(lang.lChatCommInv1)}}
+										li <code>/remove</code>, <code>/rrr</code> {{getLang(lang.lTechOr)}} <code>/rm</code> - {{getLang(lang.lChatCommInv2)}}
+										li <code>/eat</code> - {{getLang(lang.lChatCommInv3)}}
+										li <code>/drink</code> - {{getLang(lang.lChatCommInv4)}}
+										li <code>/consume</code> - {{getLang(lang.lChatCommInv5)}}
+										li <code>/drop</code> - {{getLang(lang.lChatCommInv6)}}
+										li <code>/pop</code> - {{getLang(lang.lChatCommInv7)}}
 
 									h4 {{getLang(lang.lHelpTab1Chat)}}:
 									ul.spaced-list
-										li <code>/roll</code>, <code>/rand</code> or <code>/random</code> - roll a random number between 1 and 100
+										li <code>/roll</code>, <code>/rand</code> {{getLang(lang.lTechOr)}} <code>/random</code> - {{getLang(lang.lChatCommChat1)}}
 										ul
-											li use <code>/roll 10</code> to roll a number between 1 and 10
-											li use <code>/roll 5-10</code> to roll a number between 5 and 10
-										li <code>/say</code> or <code>/s</code> - say in public chat (can be used to switch from party chat or ooc chat)
-										li <code>/ooc</code> or <code>/c</code> - say in out of character chat
-										li <code>/party</code> or <code>/p</code> - say in party chat
-										li <code>/think</code> or <code>/t</code> - say in thinking bubble
-										li <code>/whisper &lt;name&gt;</code> or <code>/w &lt;name&gt;</code> - whisper to player (you can also click on player name in chatlog)
-										li <code>/reply</code> or <code>/r</code> - reply to last incoming whisper
-										li <code>/e</code> - set a permanent expression like this <code>/e :)</code>
+											li {{getLang(lang.lTechUse)}} <code>/roll 10</code> {{getLang(lang.lChatCommChat2)}}
+											li {{getLang(lang.lTechUse)}} <code>/roll 5-10</code> {{getLang(lang.lChatCommChat3)}}
+										li <code>/say</code> {{getLang(lang.lTechOr)}} <code>/s</code> - {{getLang(lang.lChatCommChat4)}}
+										li <code>/ooc</code> {{getLang(lang.lTechOr)}} <code>/c</code> - {{getLang(lang.lChatCommChat5)}}
+										li <code>/party</code> {{getLang(lang.lTechOr)}} <code>/p</code> - {{getLang(lang.lChatCommChat6)}}
+										li <code>/think</code> {{getLang(lang.lTechOr)}} <code>/t</code> - {{getLang(lang.lChatCommChat7)}}
+										li <code>/whisper &lt;name&gt;</code> {{getLang(lang.lTechOr)}} <code>/w &lt;name&gt;</code> - {{getLang(lang.lChatCommChat8)}}
+										li <code>/reply</code> {{getLang(lang.lTechOr)}} <code>/r</code> - {{getLang(lang.lChatCommChat9)}}
+										li <code>/e</code> - {{getLang(lang.lChatCommChat10)}} <code>/e :)</code>
 
 									h4 {{getLang(lang.lTitleCharacter)}}
 									ul.spaced-list
-										li <code>/toy &lt;number&gt;</code> - change the toy that is currently on your head, use 0 for the pony
-										li <code>/droptoy</code> - unequip your current toy accessory
-										li <code>/turn</code> - turn head around
-										li <code>/magic</code> - toggle magic light
-										li <code>/boop</code> or <code>/)</code> - do a boop. Can also be used with expression: <code>/) XD</code>
-										li <code>/lie</code> - lie down or sit up
-										li <code>/sit</code> - sit down or stand up
-										li <code>/stand</code> - stand up or land
-										li <code>/fly</code> - fly up or land
-										li <code>/openwings</code> - open wings without flying
-										li <code>/sleep</code> or <code>/zzz</code> - fall asleep. Can also be used with some expressions: <code>/zzz :)</code>
-										li <code>/love</code> or <code>/&lt;3</code> - show floating hearts. Can also be used with expressions: <code>/love :)</code>
-										li <code>/cry</code> - start crying. Can also be used with expressions: <code>/cry :D</code>
-										li <code>/blush</code> - start blushing. Can also be used with expressions: <code>/blush :D</code>
-										li <code>/bubbles</code> - show floating bubbles. Can also be used with expressions: <code>/bubbles :D</code>
+										li <code>/toy &lt;number&gt;</code> - {{getLang(lang.lChatCommChar1)}}
+										li <code>/droptoy</code> - {{getLang(lang.lChatCommChar2)}}
+										li <code>/turn</code> - {{getLang(lang.lChatCommChar3)}}
+										li <code>/magic</code> - {{getLang(lang.lChatCommChar4)}}
+										li <code>/boop</code> {{getLang(lang.lTechOr)}} <code>/)</code> - {{getLang(lang.lChatCommChar5)}} <code>/) XD</code>
+										li <code>/lie</code> - {{getLang(lang.lChatCommChar6)}}
+										li <code>/sit</code> - {{getLang(lang.lChatCommChar7)}}
+										li <code>/stand</code> - {{getLang(lang.lChatCommChar8)}}
+										li <code>/fly</code> - {{getLang(lang.lChatCommChar9)}}
+										li <code>/openwings</code> - {{getLang(lang.lChatCommChar10)}}
+										li <code>/sleep</code> {{getLang(lang.lTechOr)}} <code>/zzz</code> - {{getLang(lang.lChatCommChar11)}} <code>/zzz :)</code>
+										li <code>/love</code> {{getLang(lang.lTechOr)}} <code>/&lt;3</code> - {{getLang(lang.lChatCommChar12)}} <code>/love :)</code>
+										li <code>/cry</code> - {{getLang(lang.lChatCommChar13)}} <code>/cry :D</code>
+										li <code>/blush</code> - {{getLang(lang.lChatCommChar14)}} <code>/blush :D</code>
+										li <code>/bubbles</code> - {{getLang(lang.lChatCommChar15)}} <code>/bubbles :D</code>
 
 									h4 {{getLang(lang.lTitleExpressions)}}
 									ul.spaced-list
@@ -232,32 +231,32 @@ h1(focusTitle) Help
 
 									h4 {{getLang(lang.lTitleHouseEdit)}}
 									ul.spaced-list
-										li <code>/savehouse</code> - saves current house setup (single save state for entire account)
-										li <code>/loadhouse</code> - loads saved house setup (need to be alone in the house or be a party leader)
-										li <code>/clearhouse</code> - removes all objects and walls (need to be alone in the house or be a party leader)
-										li <code>/resethouse</code> - resets house setup to original state (need to be alone in the house or be a party leader)
-										li <code>/lockhouse</code> - prevents other people from changing the house (need to be alone in the house or be a party leader)
-										li <code>/unlockhouse</code> - enables editing by other people (need to be alone in the house or be a party leader)
-										li <code>/removetoolbox</code> - removes toolbox from the house (need to be alone in the house or be a party leader)
-										li <code>/restoretoolbox</code> - restores toolbox to the house (need to be alone in the house or be a party leader)
-										li <code>/objectlimits</code> - shows object limits for the current map (need to be alone in the house or be a party leader to see more details)
+										li <code>/savehouse</code> - {{getLang(lang.lChatCommHouse1)}}
+										li <code>/loadhouse</code> - {{getLang(lang.lChatCommHouse2)}}
+										li <code>/clearhouse</code> - {{getLang(lang.lChatCommHouse3)}}
+										li <code>/resethouse</code> - {{getLang(lang.lChatCommHouse4)}}
+										li <code>/lockhouse</code> - {{getLang(lang.lChatCommHouse5)}}
+										li <code>/unlockhouse</code> - {{getLang(lang.lChatCommHouse6)}}
+										li <code>/removetoolbox</code> - {{getLang(lang.lChatCommHouse7)}}
+										li <code>/restoretoolbox</code> - {{getLang(lang.lChatCommHouse8)}}
+										li <code>/objectlimits</code> - {{getLang(lang.lChatCommHouse9)}}
 
 									h4  {{getLang(lang.lHelpTab2Other)}}:
 									ul.spaced-list
-										li <code>/help</code>, <code>/h</code> or <code>/?</code> - list all available commands
-										li <code>/removecampfire</code> or <code>/rc</code> - remove placed campfire
-										li <code>/caps</code> - show number of collected caps (would be visible to others)
-										li <code>/toys</code> - show number of collected toys (would be visible to others)
-										li <code>/unstuck</code> - resets position to spawn point and leaves the game
-										li <code>/leave</code> - leaves the game
+										li <code>/help</code>, <code>/h</code> {{getLang(lang.lTechOr)}} <code>/?</code> - {{getLang(lang.lChatCommOther1)}}
+										li <code>/removecampfire</code> {{getLang(lang.lTechOr)}} <code>/rc</code> - {{getLang(lang.lChatCommOther2)}}
+										li <code>/caps</code> - {{getLang(lang.lChatCommOther3)}}
+										li <code>/toys</code> - {{getLang(lang.lChatCommOther4)}}
+										li <code>/unstuck</code> - {{getLang(lang.lChatCommOther5)}}
+										li <code>/leave</code> - {{getLang(lang.lChatCommOther6)}}
 
 									h4 {{getLang(lang.lTitleSupComms)}}
 									ul.spaced-list
-										li <code>/ss</code> - supporter colored text
-										li <code>/s1</code> - tier 1 supporter colored text (for use by higher tier supporters)
-										li <code>/s2</code> - tier 2 supporter colored text (for use by higher tier supporters)
-										li <code>/s3</code> - tier 3 supporter colored text (for use by higher tier supporters)
-										li <code>/weather</code> - change party island weather for tier 2 and tier 3 supporters
+										li <code>/ss</code> - {{getLang(lang.lChatCommSup1)}}
+										li <code>/s1</code> - {{getLang(lang.lChatCommSup2)}}
+										li <code>/s2</code> - {{getLang(lang.lChatCommSup3)}}
+										li <code>/s3</code> - {{getLang(lang.lChatCommSup4)}}
+										li <code>/weather</code> - {{getLang(lang.lChatCommSup5)}}
 					tab([title]="getLang(lang.lHelpTab2Emoji)")
 						div(*tabContent)
 							.nav-pills
