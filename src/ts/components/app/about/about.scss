@@ -41,3 +41,10 @@
 	margin-top: 10px;
 	margin-bottom: 15px;
 }
+
+.decorated {
+	transition: text-shadow 1s;
+	&:hover {
+		text-shadow: 0 0 20px #8ce569,0 0 20px #8ce569,0 0 20px #8ce569;
+	}
+}

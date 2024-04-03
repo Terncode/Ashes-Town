@@ -25,6 +25,7 @@ export interface GameOperator {
 export interface PastStaff {
 	name: string;
 	links?: string[];
+	decorated?: boolean;
 }
 
 export interface PastStaffGroup {
@@ -58,7 +59,7 @@ export interface OGContributors {
 export const CREDITS: Credit[] = [
 	{
 		name: 'NightlyH',
-		title: 'Owner / Programmer',
+		title: 'Server Provider/Backend Support',
 		avatarIndex: 0,
 		links: ['https://twitter.com/nightly_h']
 	},
@@ -67,12 +68,6 @@ export const CREDITS: Credit[] = [
 		title: 'Owner / Artist / Programmer',
 		avatarIndex: 1,
 		links: ['https://gab.com/imnuclearimwild', 'https://twitter.com/imnuclearimwild']
-	},
-	{
-		name: 'Terncode',
-		title: 'Lead Programmer',
-		avatarIndex: 2,
-		links: ['https://twitter.com/terncode']
 	},
 	{
 		name: 'Stripes',
@@ -141,6 +136,12 @@ export const GAMEOPERATOR: GameOperator[] = [
 ];
 
 export const PASTSTAFFGROUP: PastStaffGroup[] = [
+	{
+		group: 'Programmers',
+		paststaffgroup: [
+			{ name: 'Terncode', links: ['https://twitter.com/terncode'], decorated: true },
+		],
+	},
 	{
 		group: 'Artists',
 		paststaffgroup: [

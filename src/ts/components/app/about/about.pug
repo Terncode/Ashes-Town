@@ -67,7 +67,7 @@ h1(focusTitle) About
 
 				div(*ngFor="let g of paststaffgroup")
 					h3 {{g.group}}
-					p(*ngFor="let c of g.paststaffgroup")
+					p([class.decorated]="c.decorated" *ngFor="let c of g.paststaffgroup")
 						strong {{c.name}}
 						span(*ngIf="c.links")
 							|  - 
