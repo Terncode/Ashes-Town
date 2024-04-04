@@ -58,21 +58,21 @@ export interface OGContributors {
 
 export const CREDITS: Credit[] = [
 	{
-		name: 'NightlyH',
-		title: 'Server Provider/Backend Support',
-		avatarIndex: 0,
-		links: ['https://twitter.com/nightly_h']
-	},
-	{
 		name: '3aHo3a',
 		title: 'Owner / Artist / Programmer',
 		avatarIndex: 1,
 		links: ['https://gab.com/imnuclearimwild', 'https://twitter.com/imnuclearimwild']
 	},
 	{
+		name: 'NightlyH',
+		title: 'Server Provider/Backend Support',
+		avatarIndex: 0,
+		links: ['https://twitter.com/nightly_h']
+	},
+	{
 		name: 'Stripes',
 		title: 'Artist',
-		avatarIndex: 6	,
+		avatarIndex: 2	,
 		links: ['https://twitter.com/stripesz3bra']
 	},
 	{
@@ -119,7 +119,7 @@ export const GAMESTAFF: GameStaff[] = [
 	{
 		name: 'Axel',
 		title: 'Admin',
-		avatarIndex: 7,
+		avatarIndex: 4,
 		links: []
 	},
 ];
@@ -128,11 +128,11 @@ export const GAMEMODERATOR: GameModerator[] = [
 	{ name: 'Pony#1128' },
 	{ name: 'sockz' },
 	{ name: 'Luna',  links: [`https://twitter.com/OrbitingDaMoon`] },
+	{ name: 'FuzzySticks'/*,  links: [`https://twitter.com/FuzzierSticks`] */},
 ];
 
 export const GAMEOPERATOR: GameOperator[] = [
 	{ name: 'pistolparty' },
-	{ name: 'FuzzySticks',  links: [`https://twitter.com/FuzzierSticks`] },
 ];
 
 export const PASTSTAFFGROUP: PastStaffGroup[] = [

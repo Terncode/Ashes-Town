@@ -17,6 +17,8 @@ h1(focusTitle) About
 							b.text-truncate.sno {{c.name}}
 							.text-muted {{c.title}}
 							site-links([links]="c.links")
+				small.text-muted
+					em avatars by #[a.text-muted(href="https://twitter.com/GhastlyExists") #[b GhastlyExists]]
 		hr
 		div(*ngIf="gamestaff.length")
 			h2#game-staff Game Staff
@@ -59,12 +61,9 @@ h1(focusTitle) About
 								|  - 
 								site-links([links]="c.links")
 							br
-
-		hr
-
-		.box
-			spoiler(clickToShow="Past Team Members" clickToHide="Past Team Members")
-
+			hr
+			h2#past-team-members Past Team Members
+			.mb-4.box.pagesDark
 				div(*ngFor="let g of paststaffgroup")
 					h3 {{g.group}}
 					p([class.decorated]="c.decorated" *ngFor="let c of g.paststaffgroup")
@@ -73,6 +72,7 @@ h1(focusTitle) About
 							|  - 
 							site-links([links]="c.links")
 						br
+		hr
 		.box
 			spoiler(clickToShow="Original PonyTown Contributors" clickToHide="Original PonyTown Contributors")
 
