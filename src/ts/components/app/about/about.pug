@@ -1,10 +1,10 @@
-h1(focusTitle) About
+h1(focusTitle) {{getLang(lang.lAbout)}}
 
 .row.text-large
 	.col-lg-7
 		hr
 		div(*ngIf="credits.length")
-			h2#the-team The Team
+			h2#the-team {{getLang(lang.lAboutTeam)}}
 
 			.mb-4.box.pagesDark
 				.row.team-members
@@ -21,7 +21,7 @@ h1(focusTitle) About
 					em avatars by #[a.text-muted(href="https://twitter.com/GhastlyExists") #[b GhastlyExists]]
 		hr
 		div(*ngIf="gamestaff.length")
-			h2#game-staff Game Staff
+			h2#game-staff {{getLang(lang.lAboutAdmins)}}
 
 			.mb-4.box.pagesDark
 				.row.team-members
@@ -38,7 +38,7 @@ h1(focusTitle) About
 				small.text-muted
 					em avatars by #[a.text-muted(href="https://twitter.com/GhastlyExists") #[b GhastlyExists]]
 			hr
-			h2#game-moderators Game Moderators
+			h2#game-moderators {{getLang(lang.lAboutMods)}}
 
 			.mb-4.box.pagesDark
 				.row
@@ -50,7 +50,7 @@ h1(focusTitle) About
 								site-links([links]="c.links")
 							br
 			hr
-			h2#game-operators Game Operators
+			h2#game-operators {{getLang(lang.lAboutOps)}}
 
 			.mb-4.box.pagesDark
 				.row
@@ -62,7 +62,7 @@ h1(focusTitle) About
 								site-links([links]="c.links")
 							br
 			hr
-			h2#past-team-members Past Team Members
+			h2#past-team-members {{getLang(lang.lAboutPast)}}
 			.mb-4.box.pagesDark
 				div(*ngFor="let g of paststaffgroup")
 					h3 {{g.group}}
@@ -74,7 +74,7 @@ h1(focusTitle) About
 						br
 		hr
 		.box
-			spoiler(clickToShow="Original PonyTown Contributors" clickToHide="Original PonyTown Contributors")
+			spoiler(clickToShow="{{getLang(lang.lAboutPT)}}" clickToHide="{{getLang(lang.lAboutPT)}}")
 
 				div(*ngFor="let g of OGcontributors")
 					h3 {{g.group}}
@@ -88,7 +88,7 @@ h1(focusTitle) About
 
 	.col-lg-5(*ngIf="changelogExist")
 		
-		h2#changelog Changelog <br>
+		h2#changelog {{getLang(lang.lChangelog)}} <br>
 		.box.pagesDark
 			img.text-center.changelogimage.pixelart(revSrc="images/update.gif")
 
@@ -101,10 +101,10 @@ h1(focusTitle) About
 				button.btn.btn-primary(*ngIf="canShowLoadMoreChangelogButton" (click)="loadMoreChangelog()") 
 					span(*ngIf="fetchingChangelog")
 						fa-icon.mr-1([icon]="spinnerIcon" [spin]="true")
-						| Loading
+						| {{getLang(lang.lAccLoading)}}
 					span(*ngIf="!fetchingChangelog")
 						fa-icon.mr-1([icon]="changelogIcon")
-						| Load more
+						| {{getLang(lang.lLoadMore)}}
 
 .text-center.text-muted
 	.tinyface

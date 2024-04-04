@@ -875,3 +875,42 @@ export const lMonthsName = [
 	DefinedLocalization.define({default: 'November', ru: 'Ноябрь'}),
 	DefinedLocalization.define({default: 'December', ru: 'Декабрь'}),
 ];
+
+//about.ts
+export const lAboutTeam = DefinedLocalization.define({
+	default: 'The Team',
+	ru: 'Команда'
+});
+export const lAboutAdmins = DefinedLocalization.define({
+	default: 'Game Staff',
+	ru: 'Администраторы'
+});
+export const lAboutMods = DefinedLocalization.define({
+	default: 'Game Moderators',
+	ru: 'Модераторы'
+});
+export const lAboutOps = DefinedLocalization.define({
+	default: 'Game Operators',
+	ru: 'Операторы'
+});
+export const lAboutPast = DefinedLocalization.define({
+	default: 'Past Team Members',
+	ru: 'Бывшие участники'
+});
+export const lAboutPT = DefinedLocalization.define({
+	default: 'Original PonyTown Contributors',
+	ru: 'Оригинальные контрибьютеры для PonyTown'
+});
+export const lSupport = DefinedLocalization.define({
+	default: 'Support',
+	ru: 'Поддержите',
+});
+
+export const lOr = DefinedLocalization.define({
+	default: 'or',
+	ru: 'или',
+});
+export const lLoadMore = DefinedLocalization.define({
+	default: 'Load more',
+	ru: 'Показать ещё',
+});
