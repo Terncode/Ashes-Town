@@ -15,8 +15,8 @@ import {
 import { ServerEntity, IClient, ServerMap, MapUsage } from '../serverInterfaces';
 import { /* GhostAnimation,*/ DogDarkAnimation, CatAnimation,
 	ParticleRadiationAnimation, RavenAnimation } from '../../common/entities';
-import { holdItem,  teleportTo } from '../playerUtils';
-import {  point, random } from '../../common/utils';
+import { holdItem,  teleportTo, unholdItem } from '../playerUtils';
+import {  point, random, sample } from '../../common/utils';
 import { sayToAll } from '../chat';
 import { /*tileHeight,*/ SECOND, MINUTE, PATH_FINDER_NODES_STEP } from '../../common/constants';
 import { setEntityName, setEntityAnimation } from '../entityUtils';
@@ -2160,6 +2160,13 @@ export function createMainMap(world: World): ServerMap {
 		addRadiationParticle(x + 0.938 + rand, y + rand);
 	};
 
+	const bookTypesGreenRed = [
+		entities.bookHeldGreen, entities.bookHeldRed
+	].map(e => e.type);
+	//const bookTypesBluePurple = [
+	//	entities.bookHeldBlue, entities.bookHeldPurple
+	//].map(e => e.type);
+
 	//let TESTMAPELEVATOR = false;
 	//if (BETA && TESTMAPELEVATOR) {
 	if (BETA) {
@@ -2549,7 +2556,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.table3metal(157.156, 50.208));
 	add(entities.tablefan2(156.406, 49.875));
 	add(entities.terminal1right(156.094, 50.167));
-	add(entities.stableLibraryBookPile1Tall(155.656, 50.25));
+	add(entities.stableLibraryBookPile1Tall(155.656, 50.25)).interact = createCoolDownGive(sample(bookTypesGreenRed));
 	addScreen(entities.drinkWorldMug(5001, 1220)).interact = createCoolDownGive(entities.mug1Inv.type);
 	add(entities.radiosetMic(162, 48.208));
 	add(entities.fridgeMediumOldFront(160.656, 48));
@@ -4364,8 +4371,8 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.safe2(16.438, 233));
 	add(entities.sewersBed1(15.813, 233.042));
 	add(entities.shelterFlag(18.625, 232.125));
-	add(entities.stableLibraryBookPile1(18.188, 248.875));
-	add(entities.stableLibraryBookOpen3Tall(15.594, 247.875));
+	add(entities.stableLibraryBookPile1(18.188, 248.875)).interact = createCoolDownGive(sample(bookTypesGreenRed));
+	add(entities.stableLibraryBookOpen3Tall(15.594, 247.875)).interact = createCoolDownGive(entities.bookHeldBlue.type);
 	add(entities.stablePoolTowel1(24.063, 243));
 	add(entities.stablePoolTowel2(24.188, 241.958));
 	add(entities.toolboxFull(23.469, 235.542));
@@ -4437,7 +4444,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.skeleton1(bscX + 79.406, 284.792));
 	add(entities.skull1(bscX + 81.844, 282.5));
 	add(entities.skull4(bscX + 80.344, 278.458));
-	add(entities.stableLibraryBookOpen3(bscX + 78.125, 277.375));
+	add(entities.stableLibraryBookOpen3(bscX + 78.125, 277.375)).interact = createCoolDownGive(entities.bookHeldBlue.type);
 	add(entities.stableLabPencil(bscX + 78.844, 277.625));
 	add(entities.table1wide(bscX + 79.094, 277.333));
 	add(entities.benchtableTaburet(bscX + 79.344, 278.625));
@@ -4508,7 +4515,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.table1wide(104.781, 15.25));
 	add(entities.gunsmithMess(104.969, 16));
 	add(entities.radiosetFull(104.938, 15.292));
-	add(entities.stableLibraryBook1(104.063, 15.25));
+	add(entities.stableLibraryBook1(104.063, 15.25)).interact = createCoolDownGive(entities.bookHeldPurple.type);
 	add(entities.benchtableTaburetB(105.344, 16.333));
 	add(entities.barrel1khaki(97.094, 19.958));
 	add(entities.barrel1redTall(97.125, 19.958));
@@ -4784,8 +4791,8 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.shells1(191.219, 2.667));
 	add(entities.ammobox3(182.781, 9.708));
 	add(entities.ammobox2(182.969, 9.333));
-	add(entities.stableLibraryBookOpen2(180.188, 8.792));
-	add(entities.stableLibraryBookPile1(179.75, 8.625));
+	add(entities.stableLibraryBookOpen2(180.188, 8.792)).interact = createCoolDownGive(entities.bookHeldPurple.type);
+	add(entities.stableLibraryBookPile1(179.75, 8.625)).interact = createCoolDownGive(sample(bookTypesGreenRed));
 	add(entities.medkitGround2(180.094, 6.542));
 	add(entities.syringered(180.094, 6.583));
 	add(entities.syringegreen(180.156, 6.75));
@@ -4804,7 +4811,7 @@ export function createMainMap(world: World): ServerMap {
 	add(setOverrideZ(entities.crateEnclave(162.406, 3.125), 17));
 	addScreen(entities.ammoCrateBrown(5203, 75));
 	add(entities.trashcontainer1(150.25, 6.625));
-	add(entities.trashbin2a(148.781, 7.167));
+	add(entities.trashbin2a(148.781, 7.167)).interact = (_, { pony }) => unholdItem(pony);
 	add(entities.trashPizzaBox(150.969, 4.167));
 	add(entities.sewersTrash3(149.75, 6.5));
 	add(entities.trashBychki3(150.25, 6.75));
@@ -9893,8 +9900,8 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.trashbottlebroken4(118.969, 198.417));
 	add(entities.trashbottlebroken4(129.906, 199.708));
 	add(entities.trashbottlebroken4(129.313, 199.833));
-	add(entities.trashbin2a(197.71875, 83.083));
-	add(entities.trashbin2a(311.531, 39.833));
+	add(entities.trashbin2a(197.71875, 83.083)).interact = (_, { pony }) => unholdItem(pony);
+	add(entities.trashbin2a(311.531, 39.833)).interact = (_, { pony }) => unholdItem(pony);
 	add(entities.bed2Left(190.75, 78.375));
 	add(entities.alarmclock(189.875, 80.625));
 	add(entities.pistol10mm(190.375, 79.542));

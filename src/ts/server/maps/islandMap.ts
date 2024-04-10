@@ -9,11 +9,11 @@ import {
 import { serverMapInstanceFromTemplate, createServerMap, copyMapTiles, deserializeMap } from '../serverMap';
 import { TileType, MapFlags, ServerFlags } from '../../common/interfaces/interfaces';
 import { rect } from '../../common/rect';
-import { createWoodenFenceMaker } from '../controllerUtils';
+import { createCoolDownGive, createWoodenFenceMaker } from '../controllerUtils';
 import { setEntityName, updateEntityOptions, setEntityAnimation } from '../entityUtils';
 import { LightController, UpdateController } from '../controllers';
 import { resetRegionUpdates } from '../serverRegion';
-import { point, random } from '../../common/utils';
+import { point, random, sample } from '../../common/utils';
 import { ParticleRadiationAnimation } from '../../common/entities';
 import { partyhouse, pierBridge, tentTriangle, woodenbridge, tentLong, xmasTree } from '../mapBuildings';
 import { getNextToyOrExtra } from '../toysServer';
@@ -206,6 +206,12 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 		addRadiationParticle(x + 0.938 + rand, y + rand);
 	};
 
+	//const bookTypesGreenRed = [
+	//	entities.bookHeldGreen, entities.bookHeldRed
+	//].map(e => e.type);
+	const bookTypesBluePurple = [
+		entities.bookHeldBlue, entities.bookHeldPurple
+	].map(e => e.type);
 
 	add(entities.crate1A(29.6875, 19.959));
 	add(entities.crate1BTall(29.84375, 20));
@@ -321,7 +327,7 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	add(entities.table1wide(31.563, 42.750));
 	add(entities.tablefan2(31.031, 43.209));
 	add(entities.terminal1down(31.625, 42.792));
-	add(entities.stableLibraryBookPile2(30.750, 43.167));
+	add(entities.stableLibraryBookPile2(30.750, 43.167)).interact = createCoolDownGive(sample(bookTypesBluePurple));
 	add(setOverrideZ(entities.drinkWorldSparkleCola(31, 43.3), 22));
 	add(entities.muffin1(32.188, 43.000));
 	add(entities.bedroll(29.719, 43));

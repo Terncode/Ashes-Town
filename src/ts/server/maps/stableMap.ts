@@ -5,7 +5,7 @@ import { World, goToMap } from '../world';
 import { addSpawnPointIndicators, createDrinkingFountain, createKuler, createVendingMachine, mainMinimapMap } from './utils/mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { TileType, ServerFlags } from '../../common/interfaces/interfaces';
-import { hasFlag } from '../../common/utils';
+import { hasFlag, sample } from '../../common/utils';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import { createCoolDownGive, createHoverVoid, createSignWithText } from '../controllerUtils';
@@ -15,6 +15,7 @@ import { createWarp, createWarpFromPoint, createWarpToPoint, linkWarp, Warp, War
 import { lStableElevator, lStableFloorName } from '../localization/langMaps';
 import { setFacingRight, setOverrideZ } from '../../common/entities/entityUtils';
 import { Season, Holiday, MapType } from '../../common/interfaces/commonInterfaces';
+import { unholdItem } from '../playerUtils';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable1.json'), 'utf8'));
 
@@ -187,6 +188,13 @@ export function createStableMap(world: World): ServerMap {
 	//false = V, true = H
 	//hvoid(15.875, 35.5, 1, false);
 
+	//const bookTypesGreenRed = [
+	//	entities.bookHeldGreen, entities.bookHeldRed
+	//].map(e => e.type);
+	const bookTypesBluePurple = [
+		entities.bookHeldBlue, entities.bookHeldPurple
+	].map(e => e.type);
+
 
 	createVendingMachine(13.125, 27, '', world, map, [
 		entities.vendingCola1,
@@ -320,8 +328,8 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.benchMetal2(21.4375, 27.084));
 	add(entities.stableWallLeftNoCover(19, 27));
 	add(entities.cctv1(19.25, 27));
-	add(entities.trashbin2b(11.5, 27.625));
-	add(entities.trashbin2b(45.5, 27.625));
+	add(entities.trashbin2b(11.5, 27.625)).interact = (_, { pony }) => unholdItem(pony);
+	add(entities.trashbin2b(45.5, 27.625)).interact = (_, { pony }) => unholdItem(pony);
 	// Added: 100 / 337
 	add(entities.stableWallTopMiddleBottom(19.75, 27));
 	add(entities.neonStableH(24, 27));
@@ -375,7 +383,7 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.stableCards(32.1875, 25.084));
 	add(entities.stableSchoolSit(33.75, 25.334));
 	add(entities.table3metal(31.75, 21.042));
-	add(entities.stableLibraryBookPile2(31.46875, 21.625)).interact = createCoolDownGive(entities.bookHeldBlue.type);
+	add(entities.stableLibraryBookPile2(31.46875, 21.625)).interact = createCoolDownGive(sample(bookTypesBluePurple));
 	// Added: 150 / 337
 	add(entities.stableWallTopCorner1(37.75, 26));
 	add(entities.stableWallTopCorner4(37.75, 27));

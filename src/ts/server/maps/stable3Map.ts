@@ -12,12 +12,12 @@ import * as ctrl from '../controllers';
 import { deserializeTilesFromString } from '../../common/compress';
 import { setEntityAnimation, } from '../entityUtils';
 import { stableDoorAlarmAnimation, stableDoorAnimation } from '../../common/entities';
-import { teleportTo } from '../playerUtils';
+import { teleportTo, unholdItem } from '../playerUtils';
 import { vendingMachineTradeItems } from '../tradeItems';
 import { sayToAll } from '../chat';
 import { createCoolDownGive, createHoverVoid } from '../controllerUtils';
 import { SECOND } from '../../common/constants';
-import { empty } from '../../common/utils';
+import { empty, sample } from '../../common/utils';
 import { setFacingRight, setOverrideZ } from '../../common/entities/entityUtils';
 import { hasFlag } from '../../common/utils';
 import { Holiday, MapType, Season } from '../../common/interfaces/commonInterfaces';
@@ -198,6 +198,13 @@ export function createStable3Map(world: World): ServerMap {
 		return trigger;
 	};
 
+	//const bookTypesGreenRed = [
+	//	entities.bookHeldGreen, entities.bookHeldRed
+	//].map(e => e.type);
+	const bookTypesBluePurple = [
+		entities.bookHeldBlue, entities.bookHeldPurple
+	].map(e => e.type);
+
 	const remove = (entity: ServerEntity) => world.removeEntity(entity, map);
 
 	decontaminationArc(41.5, 94.25);
@@ -295,7 +302,7 @@ export function createStable3Map(world: World): ServerMap {
 	add(setFacingRight(entities.drinkWorldMug(52.313, 90.083))).interact = createCoolDownGive(entities.mug1Inv.type);
 	add(entities.stableLibraryBookOpen3(26.6875, 29.625)).interact = createCoolDownGive(entities.bookHeldBlue.type);
 	add(entities.stableLibraryBook1Tall(87.625, 46)).interact = createCoolDownGive(entities.bookHeldPurple.type);
-	add(entities.stableLibraryBookPile2(52.53125, 89.625)).interact = createCoolDownGive(entities.bookHeldBlue.type);
+	add(entities.stableLibraryBookPile2(52.53125, 89.625)).interact = createCoolDownGive(sample(bookTypesBluePurple));
 	add(entities.stableLibraryBook2Tall(52.53125, 90)).interact = createCoolDownGive(entities.bookHeldGreen.type);
 	add(entities.teapot1(85.71875, 44.125)).interact = createCoolDownGive(entities.teapot1heldFree.type);
 	add(entities.baton(35.75, 25.208333333333332)).interact = createCoolDownGive(entities.baton.type);
@@ -1942,7 +1949,7 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.stableWallNoCover(48, 81));
 	add(entities.stableWallTopMiddleBottom(48.75, 81));
 	add(entities.stableWallTopSideShort(48.75, 80));
-	add(entities.trashbin2b(48.34375, 87.54166666666667));
+	add(entities.trashbin2b(48.34375, 87.54166666666667)).interact = (_, { pony }) => unholdItem(pony);
 	add(entities.ventFanOff(48.5, 81));
 	add(entities.stableDecontaminationSuits(48.3125, 81.625));
 	add(entities.cctvMoving(49.25, 87));

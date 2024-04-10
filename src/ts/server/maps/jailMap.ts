@@ -10,10 +10,11 @@ import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import { setFacingRight, setOverrideZ } from '../../common/entities/entityUtils';
 import { createNPCNeutral } from '../npc/NPCNeutral';
-import { hasFlag, point } from '../../common/utils';
+import { hasFlag, point, sample } from '../../common/utils';
 import { Holiday, MapType, Season } from '../../common/interfaces/commonInterfaces';
 import { placeInRow } from '../mapBuildings';
 import { createCoolDownGive } from '../controllerUtils';
+import { unholdItem } from '../playerUtils';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'jail.json'), 'utf8'));
 function removeSeasonalObjects(world: World, map: ServerMap) {
@@ -107,6 +108,13 @@ export function createJailMap(world: World): ServerMap {
 		], 'batty', world),
 	];
 	npcs.forEach(npc => add(npc));
+
+	//const bookTypesGreenRed = [
+	//	entities.bookHeldGreen, entities.bookHeldRed
+	//].map(e => e.type);
+	const bookTypesBluePurple = [
+		entities.bookHeldBlue, entities.bookHeldPurple
+	].map(e => e.type);
 
 	const topWall = 5;
 
@@ -213,7 +221,7 @@ export function createJailMap(world: World): ServerMap {
 
 	add(entities.table1metalstableonlyDouble(10.25, 9.625));
 	add(entities.gunsmithRifleFlippedTall(10.21875, 9.833333333333334));
-	add(entities.stableLibraryBookOpen2(11.34375, 9.583333333333334));
+	add(entities.stableLibraryBookOpen2(11.34375, 9.583333333333334)).interact = createCoolDownGive(entities.bookHeldPurple.type);
 	add(entities.floorlampOn(11.25, 9.25));
 	add(setFacingRight(entities.stableLabPencil2(11.75, 9.625)));
 	addScreen(setOverrideZ(entities.radiosetFull(678, 364), 29));
@@ -223,7 +231,7 @@ export function createJailMap(world: World): ServerMap {
 	add(entities.crateEnclave(4.84375, 5.792));
 	add(entities.toysPosters(20.500, 5.125));
 	add(entities.clock1(16.219, 5.125));
-	add(entities.stableLibraryBookOpen3Tall(12.375, 5.167));
+	add(entities.stableLibraryBookOpen3Tall(12.375, 5.167)).interact = createCoolDownGive(entities.bookHeldBlue.type);
 	addScreen(setOverrideZ(entities.crowbar(154, 140), 17));
 
 	add(entities.jailBarsDoor(19.75, 8.75));
@@ -312,7 +320,7 @@ export function createJailMap(world: World): ServerMap {
 	add(entities.terminal1rightTall(20.81250, 18.833));
 	add(entities.terminal1rightTall(17.12500, 19.000));
 	addScreen(setOverrideZ(entities.flowerpot1(646, 320), 50));
-	addScreen(setOverrideZ(entities.stableLibraryBookPile2Tall(608, 330), 4));
+	addScreen(setOverrideZ(entities.stableLibraryBookPile2Tall(608, 330), 4)).interact = createCoolDownGive(sample(bookTypesBluePurple));
 	add(entities.floorhanger(4.5625, 13.66));
 	add(entities.gascan2RightAngle(25.59375, 15.208));
 	add(entities.gastank3Small(26.03125, 14.625));
@@ -322,7 +330,7 @@ export function createJailMap(world: World): ServerMap {
 	add(entities.safe2(16.31250, 13.83));
 	addScreen(setOverrideZ(entities.tablefan1(316, 328), 23));
 	add(entities.toolboxFull(8.938, 9.667));
-	add(entities.trashbin2a(12.62500, 20.750));
+	add(entities.trashbin2a(12.62500, 20.750)).interact = (_, { pony }) => unholdItem(pony);
 	add(entities.trashbin1(21.78125, 16.958));
 	add(setFacingRight(entities.fridgeMediumOldFront(11.25000, 14)));
 	add(entities.table1metalstableonlyDouble(9.81250, 13.625));

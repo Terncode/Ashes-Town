@@ -9,7 +9,7 @@ import { rect } from '../../common/rect';
 import { createCoolDownGive, createHoverVoid, createSignWithText } from '../controllerUtils';
 import * as entities from '../../common/entities';
 import * as ctrl from '../controllers';
-import { point, hasFlag } from '../../common/utils';
+import { point, hasFlag, sample } from '../../common/utils';
 //import { placeInRow, placeInColumn } from '../mapBuildings';
 import { vendingMachineTradeItems } from '../tradeItems';
 import { createNPCMuffinTime } from '../npc/NPCMuffinTime';
@@ -18,6 +18,7 @@ import { createNPCMehanika } from '../npc/NPCMehanika';
 import { setFacingRight, setOverrideZ } from '../../common/entities/entityUtils';
 import { placeRandom, xmasTreeStable } from '../mapBuildings';
 import { Season, MapType, Holiday } from '../../common/interfaces/commonInterfaces';
+import { unholdItem } from '../playerUtils';
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable2.json'), 'utf8'));
 
 
@@ -442,6 +443,12 @@ export function createStable2Map(world: World): ServerMap {
 	createStableDoor(83.5, 95, 'security', world, map);
 	createStableDoor(46.5, 97, '', world, map);
 
+	const bookTypesGreenRed = [
+		entities.bookHeldGreen, entities.bookHeldRed
+	].map(e => e.type);
+	const bookTypesBluePurple = [
+		entities.bookHeldBlue, entities.bookHeldPurple
+	].map(e => e.type);
 
 	//stable door NO ACCESS
 	//extra triggers
@@ -511,23 +518,24 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.pan2(29.15625, 75.5));
 
 	add(entities.stableLibraryBookOpen1(73.03125, 30.75)).interact = createCoolDownGive(entities.bookHeldRed.type);
-	add(entities.stableLibraryBookPile1Tall(25.15625, 40.41666666666667)).interact = createCoolDownGive(entities.bookHeldGreen.type);
+	add(entities.stableLibraryBookPile1Tall(25.15625, 40.41666666666667)).interact = createCoolDownGive(sample(bookTypesGreenRed));
 	add(entities.stableLibraryBook1Tall(31.15625, 41.16666666666667)).interact = createCoolDownGive(entities.bookHeldPurple.type);
-	add(entities.stableLibraryBookPile2Tall(20.78125, 63.75)).interact = createCoolDownGive(entities.bookHeldBlue.type);
-	add(entities.stableLibraryBookPile1Tall(45.53125, 13.875)).interact = createCoolDownGive(entities.bookHeldGreen.type);
+	add(entities.stableLibraryBookPile2Tall(20.78125, 63.75)).interact = createCoolDownGive(sample(bookTypesBluePurple));
+	add(entities.stableLibraryBookPile1Tall(45.53125, 13.875)).interact = createCoolDownGive(sample(bookTypesGreenRed));
 	add(entities.stableLibraryBookOpen2(41.65625, 93.45833333333334)).interact = createCoolDownGive(entities.bookHeldPurple.type);
 	add(entities.stableLibraryBookOpen3(12.5, 73.75)).interact = createCoolDownGive(entities.bookHeldBlue.type);
 	add(entities.stableLibraryBook2(12, 74.125)).interact = createCoolDownGive(entities.bookHeldGreen.type);
 	add(entities.stableLibraryBookOpen1(20.625, 74.333)).interact = createCoolDownGive(entities.bookHeldRed.type);
 	add(entities.stableLibraryBook1(21.563, 74.208)).interact = createCoolDownGive(entities.bookHeldPurple.type);
-	add(entities.stableLibraryBookPile1(21.094, 73.958)).interact = createCoolDownGive(entities.bookHeldGreen.type);
+	add(entities.stableLibraryBookPile1(21.094, 73.958)).interact = createCoolDownGive(sample(bookTypesGreenRed));
 	add(entities.stableLibraryBookOpen2(17.21875, 74.04166666666667)).interact = createCoolDownGive(entities.bookHeldPurple.type);
-	add(entities.stableLibraryBookPile1Tall(53.34375, 11.875)).interact = createCoolDownGive(entities.bookHeldGreen.type);
-	add(entities.stableLibraryBookPile2Tall(51.90625, 21.666666666666668)).interact = createCoolDownGive(entities.bookHeldBlue.type);
+	add(entities.stableLibraryBookPile1Tall(53.34375, 11.875)).interact = createCoolDownGive(sample(bookTypesGreenRed));
+	add(entities.stableLibraryBookPile2Tall(51.90625, 21.666666666666668)).interact = createCoolDownGive(sample(bookTypesBluePurple));
 	add(entities.stableLibraryBook2Tall(47.625, 20.875)).interact = createCoolDownGive(entities.bookHeldGreen.type);
 	add(entities.stableLibraryBook1Tall(45.40625, 18.416666666666668)).interact = createCoolDownGive(entities.bookHeldPurple.type);
 	add(entities.stableLibraryBookOpen3Tall(45.3125, 23.375)).interact = createCoolDownGive(entities.bookHeldBlue.type);
 	add(entities.stableLibraryBookOpen3Tall(49.53125, 16.041666666666668)).interact = createCoolDownGive(entities.bookHeldBlue.type);
+	add(entities.stableLibraryBookPile2(22.125, 85.292)).interact = createCoolDownGive(sample(bookTypesBluePurple));
 	//extinguishers
 	const extinguisherGive = createCoolDownGive(entities.extinguisher1held.type);
 	add(entities.extinguisher1wallmount(57.5, 29)).interact = extinguisherGive;
@@ -1137,7 +1145,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableRailingSideLeft(44, 51));
 	add(entities.stableRailingFrontLeft(44, 53));
 	add(entities.stableRailingFrontMiddle(45, 53));
-	add(entities.trashbin2b(39.5, 54.5));
+	add(entities.trashbin2b(39.5, 54.5)).interact = (_, { pony }) => unholdItem(pony);
 	add(entities.neonStableV(40, 52));
 	add(entities.benchMetal(44.53125, 49));
 	add(entities.stableRailingFrontRight(53, 53));
@@ -1167,7 +1175,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableRailingSideRight(54, 50));
 	add(entities.stableRailingSideRight(54, 49));
 	add(entities.stableRailingSideRight(54, 48));
-	add(entities.trashbin2b(58.5, 54.5));
+	add(entities.trashbin2b(58.5, 54.5)).interact = (_, { pony }) => unholdItem(pony);
 	add(setFacingRight(entities.neonStableV(58, 52)));
 
 	add(entities.intercom(60.5, 54));
@@ -1338,7 +1346,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableWallLongNoCover(15, 64));
 	add(entities.stableWallTopCorner4(17.75, 64));
 
-	add(entities.trashbin2b(17.8125, 64.70833333333333));
+	add(entities.trashbin2b(17.8125, 64.70833333333333)).interact = (_, { pony }) => unholdItem(pony);
 	add(entities.stableWallMiddle(23.75, 66));
 	add(entities.stellar1metal(28.96875, 66.75));
 	add(entities.stellar1metal(28.96875, 69.29166666666667));
@@ -2466,7 +2474,6 @@ export function createStable2Map(world: World): ServerMap {
 	addScreen(setOverrideZ(entities.clipboardWorldHanging(572, 2260), -26));
 	addScreen(setOverrideZ(entities.clipboardWorldHanging(575, 2307), -26));
 	addScreen(setOverrideZ(entities.teapot1(839, 2235), 25)).interact = createCoolDownGive(entities.teapot1heldFree.type);
-	add(entities.stableLibraryBookPile2(22.125, 85.292)).interact = createCoolDownGive(entities.bookHeldBlue.type);
 	add(entities.bedLeft(13.46875, 83.33333333333333));
 	add(entities.medTumba(12.625, 82.91666666666667));
 	add(entities.ivstand2(12.71875, 83.125));
