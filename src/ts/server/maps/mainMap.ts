@@ -142,7 +142,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	};
 
 
-	addRaven(252.90625, 29.875, 'Dodo', true);
+	addRaven(244, 29.917, 'Dodo', true);
 	if (isChristmas || isNewYears) {
 		addRavenSaloonXmas(110.0625, 86, 'Chirp');
 	} else {
@@ -3592,6 +3592,7 @@ export function createMainMap(world: World): ServerMap {
 	verticalhouse(227, 41.5);
 
 	const mmWallMids = [entities.mmWallMiddle1, entities.mmWallMiddle2, entities.mmWallMiddle3];
+	const mmWallMidsB = [entities.mmWallMiddle1B, entities.mmWallMiddle2B, entities.mmWallMiddle3B];
 	add(entities.mmWallLeft(227.5, 36));
 	add(entities.mmWallRight(262, 53));
 	add(entities.mmShadowRight(262, 53.5));
@@ -3637,34 +3638,92 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.mmInbox2(241.469, 48.542));
 	add(entities.mmInbox1(231.438, 40.042));
 
-	add(entities.mmRoofLeft(244, 29.5));
-	add(entities.mmRoofLeft(253, 29.5));
-	add(entities.mmRoofLeft(250, 54));
-	add(entities.mmRoofRight(250, 29.5));
-	add(entities.mmRoofRight(262, 29.5));
-	add(entities.mmRoofRight(262, 54));
+	//add(entities.mmRoofLeft(244, 29.5));
+	//add(entities.mmRoofLeft(253, 29.5));
+	//add(entities.mmRoofLeft(250, 54));
+	//add(entities.mmRoofRight(250, 29.5));
+	//add(entities.mmRoofRight(262, 29.5));
+	//add(entities.mmRoofRight(262, 54));
 
-	placeInRow(244, 29.5, 6, 1, entities.mmRoofMiddle, add);
-	placeInRow(253, 29.5, 9, 1, entities.mmRoofMiddle, add);
-	placeInRow(250, 54, 12, 1, entities.mmRoofMiddle, add);
+	//placeInRow(244, 29.5, 6, 1, entities.mmRoofMiddle, add);
+	//placeInRow(253, 29.5, 9, 1, entities.mmRoofMiddle, add);
+	//placeInRow(250, 54, 12, 1, entities.mmRoofMiddle, add);
+
+	addScreen(entities.mmWallLeft(7808, 696));
+	addScreen(entities.mmShadowLeftMotel(7805, 708));
+	//mmWallLeft(244, 29);
+	//mmWallLeft(253, 29);
+	mmWallLeft(244, 25.75);
+	mmWallRight(261, 25.75);
+	//mmWallRight(250, 29);
+	addScreen(entities.mmShadowMotel(8175, 702));
+
+	placeInRowRandom(244, 25.75, 17, 1, mmWallMids, add);
+	placeInRow(244, 26.25, 17, 1, entities.mmShadow, add);
+	placeInRowRandom(244, 29, 11, 1, mmWallMidsB, add);
+	placeInRow(244, 29.5, 11, 1, entities.mmShadow, add);
+
+	addScreen(entities.buildingMotelFloorLeft(7789, 524));
+	placeInRow(244.375, 25.5, 11, 1, entities.buildingMotelFloorMiddle, add);
+
+	addScreen(entities.buildingMotelBase(8265, 600));
+	addScreen(entities.buildingMotelRailStairs1(8328, 707));
+	addScreen(entities.buildingMotelRailStairs2(8365, 621));
+	addScreen(entities.mmRoofLeft(7808, 630));
+	placeInRow(244, 26.25, 17, 1, entities.mmRoofMiddle, add);
+	addScreen(entities.mmRoofRight(8352, 630));
+
+	addScreen(entities.buildingMotelRailLeft(7792, 643));
+	addScreen(entities.buildingMotelRail4(7792, 624));
+	placeInRow(244.125, 26.793, 28, 0.5, entities.buildingMotelRailMiddle, add);
+	addScreen(entities.buildingMotelRailRight(8262, 643));
 
 
-	mmWallLeft(244, 29);
-	mmWallLeft(253, 29);
+	addScreen(entities.mmWallDoorwayB(7839, 696));
+	addScreen(entities.mmWallDoorwayB(7916, 696));
+	addScreen(entities.mmWallDoorwayB(8047, 696));
+	addScreen(entities.mmWallDoorway2B(8124, 696));
+	addScreen(entities.mmWallDoorwayB(7839, 618));
+	addScreen(entities.mmWallDoorwayB(7916, 618));
+	addScreen(entities.mmWallDoorwayB(8047, 618));
+	addScreen(entities.mmWallDoorwayB(8124, 618));
+	addScreen(entities.mmWallDoorwayB(8288, 618));
+	addScreen(entities.mmWindow1(7820, 618));
+	addScreen(entities.mmWindow1(7820, 696));
+	addScreen(entities.mmWindow1(7980, 618));
+	addScreen(entities.mmWindow1(8028, 618));
+	addScreen(entities.mmWindow1(8188, 618));
+	addScreen(entities.mmWindow1(7980, 696));
+	addScreen(entities.mmWindow1(8028, 696));
+	addScreen(entities.mmWindow3(8237, 618));
+	addScreen(entities.mmWindowBroken3(8034, 696));
+	addScreen(entities.mmWindowBroken1(7826, 696));
+	addScreen(entities.mmWindowBroken3(8275, 618));
+	addScreen(entities.mmWindowBroken2(8259, 618));
+	addScreen(entities.mmWindowBroken1(8243, 618));
+	addScreen(entities.mmWindowBroken1(8194, 618));
+	addScreen(entities.mmWindowBroken2(7986, 618));
+	addScreen(entities.mmWindow1B(8188, 641));
 
-	mmWallRight(262, 29);
-	mmWallRight(250, 29);
+	addScreen(entities.mmWindow1B(8188, 641));
+	addScreen(setFacingRight(setOverrideZ(entities.boards(7871, 700), 3)));
+	addScreen(setOverrideZ(entities.boards2B(7945, 700), -17));
+	addScreen(setFacingRight(setOverrideZ(entities.boards2A(8158, 700), -8)));
+	addScreen(setFacingRight(entities.boards1B(8321, 621)));
+	addScreen(entities.boards(8079, 621));
+	addScreen(setFacingRight(entities.boards2B(7873, 621)));
 
-	placeInRowRandom(244, 29, 6, 1, mmWallMids, add);
-	placeInRow(244, 29.5, 6, 1, entities.mmShadow, add);
+	addScreen(entities.mmDoor(8079, 697));
+	addScreen(entities.mmDoor(8156, 619));
+	addScreen(entities.mmDoor(7948, 619));
+	addScreen(entities.mmDoor(7871, 619));
+	//add(entities.mmWallDoorway(247, 29));
 
-	add(entities.mmWallDoorway(247, 29));
 
+	//add(entities.mmWallDoorway(254, 29));
 
-	add(entities.mmWallDoorway(254, 29));
-
-	placeInRowRandom(253, 29, 9, 1, mmWallMids, add);
-	placeInRow(253, 29.5, 9, 1, entities.mmShadow, add);
+	//placeInRowRandom(253, 29, 9, 1, mmWallMids, add);
+	//placeInRow(253, 29.5, 9, 1, entities.mmShadow, add);
 
 	mmWallLeft(250, 53);
 
@@ -3698,30 +3757,29 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.mmRoofVerticalUp2(229, 32));
 
 
-	add(entities.boards1B(248, 29));
-	add(entities.boards2B(254.875, 29.125));
-	add(entities.boards2B(229.6875, 36));
-	add(entities.mmPillar2(256.06, 29.125));
-	add(entities.mmPillar3(253.44, 29.125));
-	add(entities.mmDoor(255, 29.042));
-	add(entities.mmDoor(248, 29));
-	add(entities.mmBoards4(259.75, 29));
-	add(entities.mmWindow3(259.75, 29));
-	add(entities.mmWindow2(257.25, 29));
-	add(entities.mmBoards4(244.75, 29));
+	//add(entities.boards1B(248, 29));
+	//add(entities.boards2B(254.875, 29.125));
+	//add(entities.boards2B(229.6875, 36));
+	//add(entities.mmPillar2(256.06, 29.125));
+	//add(entities.mmPillar3(253.44, 29.125));
+	//add(entities.mmDoor(255, 29.042));
+	//add(entities.mmDoor(248, 29));
+	//add(entities.mmBoards4(259.75, 29));
+	//add(entities.mmWindow3(259.75, 29));
+	//add(entities.mmWindow2(257.25, 29));
+	//add(entities.mmBoards4(244.75, 29));
 	add(entities.mmWindow2(229.25, 36));
-	add(entities.mmWindow1(249.1875, 29));
-	add(entities.mmWindow3(244.75, 29));
+	//add(entities.mmWindow1(249.1875, 29));
+	//add(entities.mmWindow3(244.75, 29));
 	add(entities.mmWindowBroken1(229.4375, 36));
-	add(entities.mmWindowBroken3(249.375, 29));
-	add(entities.mmWindowBroken1(245.4375, 29));
-	add(entities.mmWindowBroken2(245.9375, 29));
-	add(entities.mmWindowBroken1(259.9375, 29));
-	add(entities.mmWindowBroken3(260.4375, 29));
-	add(entities.mmWindowBroken2(257.4375, 29));
+	//add(entities.mmWindowBroken3(249.375, 29));
+	//add(entities.mmWindowBroken1(245.4375, 29));
+	//add(entities.mmWindowBroken2(245.9375, 29));
+	//add(entities.mmWindowBroken1(259.9375, 29));
+	//add(entities.mmWindowBroken3(260.4375, 29));
+	//add(entities.mmWindowBroken2(257.4375, 29));
 
-	add(entities.mmInbox2(249.75, 29.625));
-	add(entities.mmInbox1(252.90625, 29.84)); //raven
+	add(entities.mmInbox1(244, 29.875)); //raven
 	add(entities.mmInbox1(231.8125, 35.5));
 
 	partyhouse(234, 29, map, add);
@@ -5635,7 +5693,7 @@ export function createMainMap(world: World): ServerMap {
 		addTree(196.094, 30.792, 0);
 		addTree(211.313, 3.708, 0);
 		addTree(247.938, 3.792, 3, true);
-		add(entities.tree5(244.313, 30.625, 1));
+		//add(entities.tree5(244.313, 30.625, 1));
 		add(entities.tree5(268.40625, 35.5, 0));
 		add(entities.tree5(284.313, 29.333, 1));
 		add(entities.tree5(286.25, 2.875, 1));
@@ -6089,7 +6147,7 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.tree4(250.156, 67.708, 0));
 		add(entities.tree4(249.281, 59.792, 0));
 		add(entities.tree4(263.063, 37.667, 0));
-		add(entities.tree4(259.625, 30.167, 0));
+		add(entities.tree3(257, 31.5));
 		add(entities.tree4(231.938, 26.958, 0));
 		add(entities.tree4(228, 5.292, 0));
 		add(entities.tree4(239.281, 1.458, 0));
@@ -6500,9 +6558,9 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.tree7(257.469, 2.167, 0));
 		add(entities.tree7(267.656, 4.917, 0));
 		add(entities.tree7(250.344, 15.583, 0));
-		add(entities.tree7(252.531, 22.708, 0));
+		//add(entities.tree7(252.531, 22.708, 0));
 		add(entities.tree7(262.063, 31.792, 0));
-		add(entities.tree7(245.563, 31, 0));
+		//add(entities.tree7(245.563, 31, 0));
 		add(entities.tree7(230.906, 36.833, 0));
 		add(entities.tree7(227.125, 48.583, 0));
 		add(entities.tree7(233.219, 56.417, 0));
@@ -6647,7 +6705,7 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.pine(263.875, 2.75, 0));
 		add(entities.pine(269.625, 12.375, 0));
 		add(entities.pine(260.813, 16.875, 1));
-		add(entities.pine(256.031, 22.667, 1));
+		add(entities.pine(256.031, 22, 1));
 		add(entities.pine(283.188, 6.208, 0));
 		add(entities.pine(280.031, 17.125, 1));
 		add(entities.pine(286.031, 33.917, 0));
@@ -10236,6 +10294,33 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.lanternOnWall(142, 207.375));
 	add(entities.lanternOn(123.4375, 212.25));
 
+
+	//addScreen(entities.buildingMotelRail1(7797, 618));
+	//addScreen(entities.buildingMotelRail2(7824, 618));
+	//addScreen(entities.buildingMotelStairs(7758, 618));
+	//addScreen(entities.mmWallLeft(7808, 625));
+	//addScreen(entities.mmWallMiddle2(7808, 625));
+	//addScreen(entities.mmShadowLeft(7808, 631));
+	//addScreen(entities.mmRoofLeft(7808, 637));
+
+	//addScreen(entities.mmWallMiddle1B(7962, 962));
+	//addScreen(entities.mmWallMiddle1B(7930, 962));
+	//addScreen(entities.mmWallMiddle1B(7898, 962));
+
+	//addScreen(entities.mmWallRight(8186, 889));
+	//addScreen(entities.mmRoofRight(8186, 901));
+	//addScreen(entities.mmRoofMiddle(8154, 901));
+	//addScreen(entities.mmRoofMiddle(8122, 901));
+	//addScreen(entities.mmRoofMiddle(8090, 901));
+	//addScreen(entities.mmWallMiddle1(7994, 889));
+	//addScreen(entities.mmWallMiddle1(7962, 889));
+	//addScreen(entities.mmWallMiddle1(7930, 889));
+	//addScreen(entities.mmWallMiddle1(7898, 889));
+	//addScreen(entities.mmWallMiddle1(8154, 889));
+	//addScreen(entities.mmWallMiddle1(8122, 889));
+	//addScreen(entities.mmWallMiddle1(8090, 889));
+	//addScreen(entities.mmWallMiddle1(8058, 889));
+	//addScreen(entities.mmWallMiddle1(8026, 889));
 
 	const ghoulWeapons = [
 		weapons.wpnMeleeNPCGhoulbite

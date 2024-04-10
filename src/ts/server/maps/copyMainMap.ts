@@ -568,16 +568,40 @@ function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 
 	if (wallController.toggleWall) {
 		for (let x = 5; x < 9; x++) {
-			wallController.toggleWall(x, 6, true, WallType.Interior2);
+			wallController.toggleWall(x, 6, true, WallType.Wood);
 		}
 		for (let x = 9; x < 13; x++) {
-			wallController.toggleWall(x, 6, true, WallType.Interior3);
+			wallController.toggleWall(x, 6, true, WallType.Stone);
 		}
 		for (let x = 13; x < 17; x++) {
-			wallController.toggleWall(x, 6, true, WallType.Rusty);
+			wallController.toggleWall(x, 6, true, WallType.Saloon);
 		}
 		for (let x = 17; x < 21; x++) {
+			wallController.toggleWall(x, 6, true, WallType.Metal);
+		}
+		for (let x = 21; x < 25; x++) {
+			wallController.toggleWall(x, 6, true, WallType.Interior);
+		}
+		for (let x = 25; x < 29; x++) {
+			wallController.toggleWall(x, 6, true, WallType.Interior2);
+		}
+		for (let x = 29; x < 33; x++) {
+			wallController.toggleWall(x, 6, true, WallType.Woodboard);
+		}
+		for (let x = 33; x < 37; x++) {
+			wallController.toggleWall(x, 6, true, WallType.Woodboard2);
+		}
+		for (let x = 37; x < 41; x++) {
 			wallController.toggleWall(x, 6, true, WallType.Stable);
+		}
+		for (let x = 41; x < 45; x++) {
+			wallController.toggleWall(x, 6, true, WallType.Interior3);
+		}
+		for (let x = 45; x < 49; x++) {
+			wallController.toggleWall(x, 6, true, WallType.Rusty);
+		}
+		for (let x = 53; x < 57; x++) {
+			wallController.toggleWall(x, 6, true, WallType.Shelter);
 		}
 	}
 

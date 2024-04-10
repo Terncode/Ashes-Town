@@ -6,7 +6,7 @@ import { AnimatedRenderable, EntityFlags, InteractAction, PaletteRenderable } fr
 import { mixLight, mixLightSprite, mixFlags, mixOrder, mixColliders, collider, mixColliderRect, mixDraw, mixDrawShadow, mixInteract,
 	mixColliderRounded, mixPickable, mixDrawSeasonal, modifyCollidersToNoneFlyable, mixDrawShadowless, mixCover, mixTrigger,
 	mixAnimation, mixChildrenDraw, mixInteractAction, AnimatedRenderable1, taperColliderSE, taperColliderNW,
-	mixBobbing, mixDrawWindow, mixWalkableRounded, mixWalkableRect } from '../mixins';
+	mixBobbing, mixDrawWindow, mixWalkableRounded, mixWalkableRect, triangleCollider } from '../mixins';
 import { mixNeonLight, cabinetCollider, giveBook, waterRockFPS } from '../quickMix';
 import { doodad, n, registerMix, collectable, decal, decalOffset } from '../register';
 
@@ -945,20 +945,32 @@ export const mane6shelf = doodad(n('mane6shelf'), sprites.mane6shelf, 26, 71, 0,
 
 //mainmap
 //houses
-export const mmWallLeft = doodad(n('mmWallLeft'), sprites.mainmapHouses_wallleft, 11, 49, 0, mixColliderRounded(-21, -115, 24, 117, 0, true));
-export const mmWallRight = doodad(n('mmWallRight'), sprites.mainmapHouses_wallright, 0, 49, 0, mixColliderRounded(-4, -115, 24, 117, 0, true));
+export const mmWallLeft = doodad(n('mmWallLeft'), sprites.mainmapHouses_wallleft, 11, 49, 0, mixColliderRounded(-28, -115, 31, 117, 0, true));
+export const mmWallRight = doodad(n('mmWallRight'), sprites.mainmapHouses_wallright, 0, 49, 0, mixColliderRounded(-4, -115, 31, 117, 0, true));
 export const mmWallDoorway = doodad(n('mmWallDoorway'), sprites.mainmapHouses_walldoor, 0, 49, 0, mixColliderRounded(2, -115, 48, 117, 0, true), mixOrder(1));
 export const mmWallMiddle1 = doodad(n('mmWallMiddle1'), sprites.mainmapHouses_wallmiddle1, 0, 49, 0, mixColliderRounded(2, -115, 27, 117, 0, true));
 export const mmWallMiddle2 = doodad(n('mmWallMiddle2'), sprites.mainmapHouses_wallmiddle2, 0, 49, 0, mixColliderRounded(2, -115, 27, 117, 0, true));
 export const mmWallMiddle3 = doodad(n('mmWallMiddle3'), sprites.mainmapHouses_wallmiddle3, 0, 49, 0, mixColliderRounded(2, -115, 27, 117, 0, true));
 
+const wawo = 63;
+const wawe = 63;
+export const mmWallLeftB = doodad(n('mmWallLeftB'), sprites.mainmapHouses_wallleft, 11, 49, 0, mixColliderRounded(-21, -115 + wawo, 24, 117 - wawe, 0, true));
+export const mmWallRightB = doodad(n('mmWallRightB'), sprites.mainmapHouses_wallright, 0, 49, 0, mixColliderRounded(-4, -115 + wawo, 24, 117 - wawe, 0, true));
+export const mmWallDoorwayB = doodad(n('mmWallDoorwayB'), sprites.mainmapHouses_walldoor, 0, 49, 0, mixColliderRounded(2, -115 + wawo, 48, 117 - wawe, 0, true), mixOrder(1));
+export const mmWallDoorway2B = doodad(n('mmWallDoorway2B'), sprites.mainmapHouses_walldoorB, 0, 49, 0, mixColliderRounded(2, -115 + wawo, 48, 117 - wawe, 0, true), mixOrder(1));
+export const mmWallMiddle1B = doodad(n('mmWallMiddle1B'), sprites.mainmapHouses_wallmiddle1, 0, 49, 0, mixColliderRounded(2, -115 + wawo, 27, 117 - wawe, 0, true));
+export const mmWallMiddle2B = doodad(n('mmWallMiddle2B'), sprites.mainmapHouses_wallmiddle2, 0, 49, 0, mixColliderRounded(2, -115 + wawo, 27, 117 - wawe, 0, true));
+export const mmWallMiddle3B = doodad(n('mmWallMiddle3B'), sprites.mainmapHouses_wallmiddle3, 0, 49, 0, mixColliderRounded(2, -115 + wawo, 27, 117 - wawe, 0, true));
+
 export const mmRoofLeft = doodad(n('mmRoofLeft'), sprites.mainmapHouses_roofleft, 18, 170, 0, mixColliderRect(-33, -24, 33, 26, true, true), modifyCollidersToNoneFlyable());
 export const mmRoofRight = doodad(n('mmRoofRight'), sprites.mainmapHouses_roofright, 0, 170, 0, mixColliderRect(0, -24, 33, 26, true, true), modifyCollidersToNoneFlyable());
 export const mmRoofMiddle = doodad(n('mmRoofMiddle'), sprites.mainmapHouses_roofmiddle, 0, 170, 0, mixColliderRect(0, -24, 32, 26, true, true), modifyCollidersToNoneFlyable());
 
-export const mmShadow = registerMix(n('mmShadow'), mixDrawShadow(sprites.mainmapHouses_shadowMiddle, 0, 65));
-export const mmShadowLeft = registerMix(n('mmShadowLeft'), mixDrawShadow(sprites.mainmapHouses_shadowLeft, 15, 65));
-export const mmShadowRight = registerMix(n('mmShadowRight'), mixDrawShadow(sprites.mainmapHouses_shadowRight, 0, 65));
+export const mmShadow = registerMix(n('mmShadow'), mixDrawShadow(sprites.mainmapHouses_shadowMiddle, 0, 65), mixOrder(-1));
+export const mmShadowLeft = registerMix(n('mmShadowLeft'), mixDrawShadow(sprites.mainmapHouses_shadowLeft, 15, 65), mixOrder(-1));
+export const mmShadowLeftMotel = registerMix(n('mmShadowLeftMotel'), mixDrawShadow(sprites.mainmapHouses_shadowLeftMotel, 15, 65), mixOrder(-1));
+export const mmShadowRight = registerMix(n('mmShadowRight'), mixDrawShadow(sprites.mainmapHouses_shadowRight, 0, 65), mixOrder(-1));
+export const mmShadowMotel = registerMix(n('mmShadowMotel'), mixDrawShadow(sprites.mainmapHouses_shadowMotel, 15, 55), mixOrder(-1));
 
 
 export const mmRoofVerticalMiddle = doodad(n('mmRoofVerticalMiddle'), sprites.mainmapHouses_roofVerticalMiddle, 0, 89, 0);
@@ -969,6 +981,7 @@ export const mmRoofVerticalDown2 = doodad(n('mmRoofVerticalDown2'), sprites.main
 
 export const mmTruba = doodad(n('mmTruba'), sprites.mainmapHouses_truba, 0, 141, 0, mixOrder(1));
 export const mmWindow1 = doodad(n('mmWindow1'), sprites.mainmapHouses_window1, 0, 49, 0, mixOrder(1));
+export const mmWindow1B = doodad(n('mmWindow1B'), sprites.mainmapHouses_window1, 0, -6, 0, mixOrder(1));
 export const mmWindow2 = doodad(n('mmWindow2'), sprites.mainmapHouses_window2, 0, 49, 0, mixOrder(1));
 export const mmWindow3 = doodad(n('mmWindow3'), sprites.mainmapHouses_window3, 0, 49, 0, mixOrder(1));
 export const mmWindow3On = doodad(n('mmWindow3On'), sprites.mainmapHouses_window3, 0, 49, 0, mixLightSprite(sprites.light_house, 0x434e47ff, -1, 49), mixOrder(1));
@@ -978,7 +991,7 @@ export const mmWindowBroken2 = doodad(n('mmWindowBroken2'), sprites.mainmapHouse
 export const mmWindowBroken3 = doodad(n('mmWindowBroken3'), sprites.mainmapHouses_windowbroken3, 3, 49, 0, mixOrder(2));
 
 
-export const mmDoor = doodad(n('mmDoor'), sprites.mainmapHouses_door, 16, 47, 0, mixOrder(1));
+export const mmDoor = doodad(n('mmDoor'), sprites.mainmapHouses_door, 16, 48, 0, mixOrder(1));
 export const mmBoards3 = doodad(n('mmBoards3'), sprites.wood_boardsMm, 1, 46, 0, mixOrder(3));
 export const mmBoards4 = doodad(n('mmBoards4'), sprites.wood_boardsMm, 2, 46, 1, mixOrder(3));
 
@@ -1945,3 +1958,26 @@ export const barricadeH1 = doodad(n('barricadeH1'), sprites.barricadeH1, 59, 82,
 		collider(42, -24, 26, 31),
 	), mixFlags(EntityFlags.SeeThrough));
 export const graffitiRaidKlan = doodad(n('graffitiRaidKlan'), sprites.graffiti_raidklan, 37, 60, 0, mixOrder(1));
+
+export const buildingMotelRailStairs1 = doodad(n('buildingMotelRailStairs1'), sprites.buildings_motel_rail1, 39, 50, 0);
+export const buildingMotelRailStairs2 = doodad(n('buildingMotelRailStairs2'), sprites.buildings_motel_rail2, 0, 25, 0);
+
+export const buildingMotelRailLeft = doodad(n('buildingMotelRailLeft'), sprites.buildings_motel_railLeft, 0, 16, 0);
+export const buildingMotelRailMiddle = doodad(n('buildingMotelRailMiddle'), sprites.buildings_motel_railMid, 0, 16, 0);
+export const buildingMotelRailRight = doodad(n('buildingMotelRailRight'), sprites.buildings_motel_railRight, 0, 16, 0);
+export const buildingMotelRail4 = doodad(n('buildingMotelRail4'), sprites.buildings_motel_rail3, 0, 28, 0);
+
+export const buildingMotelFloorLeft = doodad(n('buildingMotelFloorLeft'), sprites.buildings_motel_floorLeft, 0, -6, 0);
+export const buildingMotelFloorMiddle = doodad(n('buildingMotelFloorMiddle'), sprites.buildings_motel_floorMid, 0, -6, 0);
+
+const wew = 106;
+export const buildingMotelBase = doodad(n('buildingMotelBase'), sprites.buildings_motel_base, 105, 100 + 76 - wew, 0,
+	mixColliders(
+		...triangleCollider(-104, 45 + wew, 32, -42 + wew, 33, 45 + wew, true, true),
+		...triangleCollider(-65, -5 + wew, 32, -64 + wew, -65, -63 + wew, true, true),
+		collider(-103, -66 + wew, 135, 3, true, true),
+		collider(33, -41 + wew, 94, 85, true, true),
+		collider(82, -96 + wew, 45, 55, true, true),
+		collider(-103, -63 + wew, 39, 58, true, true),
+	),
+);
