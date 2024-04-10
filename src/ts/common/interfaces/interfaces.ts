@@ -588,7 +588,7 @@ export interface EntityPart {
 
 	rtBounds: EntityBounds;
 	bounds: EntityBounds;
-	
+
 	// update
 	update?(delta: number, gameTime: number): void | boolean;
 
