@@ -17,22 +17,22 @@ import { unholdItem } from '../playerUtils';
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'motel.json'), 'utf8'));
 
 export function createMotelMap(world: World): ServerMap {
-	const map = createServerMap('motel', MapType.Interior, 9, 6, mainMinimapMap(307, 36), TileType.Grass, MapUsage.Public, world);
+	const map = createServerMap('motel', MapType.Interior, 8, 5, mainMinimapMap(307, 36), TileType.Grass, MapUsage.Public, world);
 
-	map.spawnArea = rect(6, 21.5, 3, 0.5);
+	map.spawnArea = rect(30, 19, 0.5, 0.5);
 	map.tilesLocked = true;
 
 	deserializeMap(map, mapData);
 
-	map.spawns.set('motelRoom1', rect(11, 18, 2, 0.5));
-	map.spawns.set('motelRoom2', rect(18, 18, 2, 0.5));
-	map.spawns.set('motelRoom3', rect(37, 18, 2, 0.5));
-	map.spawns.set('motelRoom4', rect(44, 18, 2, 0.5));
-	map.spawns.set('motelRoom5', rect(63, 18, 2, 0.5));
-	map.spawns.set('motelRoom6', rect(11, 36, 2, 0.5));
-	map.spawns.set('motelRoom7', rect(18, 36, 2, 0.5));
-	map.spawns.set('motelRoom8', rect(37, 36, 2, 0.5));
-	map.spawns.set('motelRoom9', rect(44, 36, 2, 0.5));
+	map.spawns.set('motelRoom1', rect(10, 17, 2, 0.5));
+	map.spawns.set('motelRoom2', rect(17, 17, 2, 0.5));
+	map.spawns.set('motelRoom3', rect(34, 17, 2, 0.5));
+	map.spawns.set('motelRoom4', rect(41, 17, 2, 0.5));
+	map.spawns.set('motelRoom5', rect(58, 17, 2, 0.5));
+	map.spawns.set('motelRoom6', rect(10, 34, 2, 0.5));
+	map.spawns.set('motelRoom7', rect(17, 34, 2, 0.5));
+	map.spawns.set('motelRoom8', rect(34, 34, 2, 0.5));
+	map.spawns.set('motelRoom9', rect(41, 34, 2, 0.5));
 
 	const { addScreen, addWorld: add } = createAddToMap(world, map);
 
@@ -49,7 +49,7 @@ export function createMotelMap(world: World): ServerMap {
 	map.controllers.push(wallController);
 	wallController.isTall = (x, y) => {
 		if (x > 3 && x < map.width - 4) {
-			if (y !== 6 && y !== 24) {
+			if (y !== 6 && y !== 23) {
 				return false;
 			}
 		}
@@ -58,202 +58,336 @@ export function createMotelMap(world: World): ServerMap {
 	wallController.top = 6;
 
 	if (wallController.toggleWall) {
-		const shiftX = 13;
-		const shiftY = 18;
-		//!1
-		for (let x = 4 + shiftX*0; x < 14 + shiftX*0; x++) {
-			wallController.toggleWall(x, 6 + shiftY*0, true, WallType.Interior);
+		const doorwayR1 = 10;
+		const doorwayR2 = 11;
+		const doorwayL1 = 5;
+		const doorwayL2 = 6;
+		const shiftX2 = 12;
+		const shiftX3 = 24;
+		const shiftX4 = 36;
+		const shiftX5 = 48;
+		const shiftY = 17;
+		//!room Right Top 1
+		//top wall
+		for (let x = 4; x < 9 ; x++) {
+			wallController.toggleWall(x, 6, true, WallType.Interior3);
 		}
-		for (let x = 4 + shiftX*0; x < 14 + shiftX*0; x++) {
-			if (x !== 11 && x !== 12) {
-				wallController.toggleWall(x, 19 + shiftY*0, true, WallType.Interior);
+		for (let x = 9; x < 13; x++) {
+			wallController.toggleWall(x, 6, true, WallType.Interior2);
+		}
+		//toilet
+		for (let x = 4; x < 9 ; x++) {
+			wallController.toggleWall(x, 9, true, WallType.Interior2);
+		}
+		for (let y = 6; y < 9; y++) {
+			if (y !== 7) {
+				wallController.toggleWall(9, y, false, WallType.Interior2);
 			}
 		}
-		for (let y = 6 + shiftY*0; y < 19 + shiftY*0; y++) {
-			wallController.toggleWall(4 + shiftX*0, y, false, WallType.Interior);
-		}
-		for (let y = 6 + shiftY*0; y < 19 + shiftY*0; y++) {
-			wallController.toggleWall(14 + shiftX*0, y, false, WallType.Interior);
-		}
-		//!2
-		for (let x = 4 + shiftX*1; x < 14 + shiftX*1; x++) {
-			wallController.toggleWall(x, 6 + shiftY*0, true, WallType.Interior);
-		}
-		for (let x = 4 + shiftX*1; x < 14 + shiftX*1; x++) {
-			if (x !== 18 && x !== 19) {
-				wallController.toggleWall(x, 19 + shiftY*0, true, WallType.Interior);
+		//doorway
+		for (let x = 4; x < 13; x++) {
+			if (x !== doorwayR1 && x !== doorwayR2) {
+				wallController.toggleWall(x, 18, true, WallType.Interior2);
 			}
 		}
-		for (let y = 6 + shiftY*0; y < 19 + shiftY*0; y++) {
-			wallController.toggleWall(4 + shiftX*1, y, false, WallType.Interior);
+		//sidewalls
+		for (let y = 6; y < 18; y++) {
+			wallController.toggleWall(4 + shiftX2, y, false, WallType.Interior2);
 		}
-		for (let y = 6 + shiftY*0; y < 19 + shiftY*0; y++) {
-			wallController.toggleWall(14 + shiftX*1, y, false, WallType.Interior);
+		for (let y = 6; y < 18; y++) {
+			wallController.toggleWall(13 + shiftX2, y, false, WallType.Interior2);
 		}
-		//!3
-		for (let x = 4 + shiftX*2; x < 14 + shiftX*2; x++) {
-			wallController.toggleWall(x, 6 + shiftY*0, true, WallType.Interior);
+		//!room Left Top 2
+		//top wall
+		for (let x = 8 + shiftX2; x < 13 + shiftX2; x++) {
+			wallController.toggleWall(x, 6, true, WallType.Interior3);
 		}
-		for (let x = 4 + shiftX*2; x < 14 + shiftX*2; x++) {
-			if (x !== 37 && x !== 38) {
-				wallController.toggleWall(x, 19 + shiftY*0, true, WallType.Interior);
+		for (let x = 4 + shiftX2; x < 8 + shiftX2; x++) {
+			wallController.toggleWall(x, 6, true, WallType.Interior2);
+		}
+		//toilet
+		for (let x = 8 + shiftX2; x < 13 + shiftX2; x++) {
+			wallController.toggleWall(x, 9, true, WallType.Interior2);
+		}
+		for (let y = 6 ; y < 9; y++) {
+			if (y !== 7) {
+				wallController.toggleWall(8 + shiftX2, y, false, WallType.Interior2);
 			}
 		}
-		for (let y = 6 + shiftY*0; y < 19 + shiftY*0; y++) {
-			wallController.toggleWall(4 + shiftX*2, y, false, WallType.Interior);
-		}
-		for (let y = 6 + shiftY*0; y < 19 + shiftY*0; y++) {
-			wallController.toggleWall(14 + shiftX*2, y, false, WallType.Interior);
-		}
-		//!4
-		for (let x = 4 + shiftX*3; x < 14 + shiftX*3; x++) {
-			wallController.toggleWall(x, 6 + shiftY*0, true, WallType.Interior);
-		}
-		for (let x = 4 + shiftX*3; x < 14 + shiftX*3; x++) {
-			if (x !== 44 && x !== 45) {
-				wallController.toggleWall(x, 19 + shiftY*0, true, WallType.Interior);
+		//doorway
+		for (let x = 4 + shiftX2; x < 13 + shiftX2; x++) {
+			if (x !== doorwayL1 + shiftX2 && x !== doorwayL2 + shiftX2) {
+				wallController.toggleWall(x, 18, true, WallType.Interior2);
 			}
 		}
-		for (let y = 6 + shiftY*0; y < 19 + shiftY*0; y++) {
-			wallController.toggleWall(4 + shiftX*3, y, false, WallType.Interior);
+		//sidewalls
+		for (let y = 6; y < 18; y++) {
+			wallController.toggleWall(4, y, false, WallType.Interior2);
 		}
-		for (let y = 6 + shiftY*0; y < 19 + shiftY*0; y++) {
-			wallController.toggleWall(14 + shiftX*3, y, false, WallType.Interior);
+		for (let y = 6; y < 18; y++) {
+			wallController.toggleWall(13, y, false, WallType.Interior2);
 		}
-		//!5
-		for (let x = 4 + shiftX*4; x < 14 + shiftX*4; x++) {
-			wallController.toggleWall(x, 6 + shiftY*0, true, WallType.Interior);
+		//!room Right Top 3
+		//top wall
+		for (let x = 4 + shiftX3; x < 9 + shiftX3; x++) {
+			wallController.toggleWall(x, 6, true, WallType.Interior3);
 		}
-		for (let x = 4 + shiftX*4; x < 14 + shiftX*4; x++) {
-			if (x !== 63 && x !== 64) {
-				wallController.toggleWall(x, 19 + shiftY*0, true, WallType.Interior);
+		for (let x = 9 + shiftX3; x < 13 + shiftX3; x++) {
+			wallController.toggleWall(x, 6, true, WallType.Interior2);
+		}
+		//toilet
+		for (let x = 4 + shiftX3; x < 9 + shiftX3; x++) {
+			wallController.toggleWall(x, 9, true, WallType.Interior2);
+		}
+		for (let y = 6; y < 9; y++) {
+			if (y !== 7) {
+				wallController.toggleWall(9 + shiftX3, y, false, WallType.Interior2);
 			}
 		}
-		for (let y = 6 + shiftY*0; y < 19 + shiftY*0; y++) {
-			wallController.toggleWall(4 + shiftX*4, y, false, WallType.Interior);
+		//doorway
+		for (let x = 4 + shiftX3; x < 13 + shiftX3; x++) {
+			if (x !== doorwayR1 + shiftX3 && x !== doorwayR2 + shiftX3) {
+				wallController.toggleWall(x, 18, true, WallType.Interior2);
+			}
 		}
-		for (let y = 6 + shiftY*0; y < 19 + shiftY*0; y++) {
-			wallController.toggleWall(14 + shiftX*4, y, false, WallType.Interior);
+		//sidewalls
+		for (let y = 6; y < 18; y++) {
+			wallController.toggleWall(4 + shiftX3, y, false, WallType.Interior2);
+		}
+		for (let y = 6; y < 18; y++) {
+			wallController.toggleWall(13 + shiftX3, y, false, WallType.Interior2);
+		}
+		//!room Left Top 4
+		//top wall
+		for (let x = 8 + shiftX4; x < 13 + shiftX4; x++) {
+			wallController.toggleWall(x, 6, true, WallType.Interior3);
+		}
+		for (let x = 4 + shiftX4; x < 8 + shiftX4; x++) {
+			wallController.toggleWall(x, 6, true, WallType.Interior2);
+		}
+		//toilet
+		for (let x = 8 + shiftX4; x < 13 + shiftX4; x++) {
+			wallController.toggleWall(x, 9, true, WallType.Interior2);
+		}
+		for (let y = 6; y < 9; y++) {
+			if (y !== 7) {
+				wallController.toggleWall(8 + shiftX4, y, false, WallType.Interior2);
+			}
+		}
+		//doorway
+		for (let x = 4 + shiftX4; x < 13 + shiftX4; x++) {
+			if (x !== doorwayL1 + shiftX4 && x !== doorwayL2 + shiftX4) {
+				wallController.toggleWall(x, 18, true, WallType.Interior2);
+			}
+		}
+		//sidewalls
+		for (let y = 6; y < 18; y++) {
+			wallController.toggleWall(4 + shiftX4, y, false, WallType.Interior2);
+		}
+		for (let y = 6; y < 18; y++) {
+			wallController.toggleWall(13 + shiftX4, y, false, WallType.Interior2);
+		}
+		//!room Right Top 5
+		//top wall
+		for (let x = 4 + shiftX5; x < 9 + shiftX5; x++) {
+			wallController.toggleWall(x, 6, true, WallType.Interior3);
+		}
+		for (let x = 9 + shiftX5; x < 13 + shiftX5; x++) {
+			wallController.toggleWall(x, 6, true, WallType.Interior2);
+		}
+		//toilet
+		for (let x = 4 + shiftX5; x < 9 + shiftX5; x++) {
+			wallController.toggleWall(x, 9, true, WallType.Interior2);
+		}
+		for (let y = 6; y < 9; y++) {
+			if (y !== 7) {
+				wallController.toggleWall(9 + shiftX5, y, false, WallType.Interior2);
+			}
+		}
+		//doorway
+		for (let x = 4 + shiftX5; x < 13 + shiftX5; x++) {
+			if (x !== doorwayR1 + shiftX5 && x !== doorwayR2 + shiftX5) {
+				wallController.toggleWall(x, 18, true, WallType.Interior2);
+			}
+		}
+		//sidewalls
+		for (let y = 6; y < 18; y++) {
+			wallController.toggleWall(4 + shiftX5, y, false, WallType.Interior2);
+		}
+		for (let y = 6; y < 18; y++) {
+			wallController.toggleWall(13 + shiftX5, y, false, WallType.Interior2);
 		}
 
-		//!Lower1
-		for (let x = 4 + shiftX*0; x < 14 + shiftX*0; x++) {
-			wallController.toggleWall(x, 6 + shiftY*1, true, WallType.Interior);
+		//!room Right Bottom 1
+		//top wall
+		for (let x = 4; x < 9 ; x++) {
+			wallController.toggleWall(x, 6 + shiftY, true, WallType.Interior3);
 		}
-		for (let x = 4 + shiftX*0; x < 14 + shiftX*0; x++) {
-			if (x !== 11 && x !== 12) {
-				wallController.toggleWall(x, 19 + shiftY*1, true, WallType.Interior);
+		for (let x = 9; x < 13; x++) {
+			wallController.toggleWall(x, 6 + shiftY, true, WallType.Interior2);
+		}
+		//toilet
+		for (let x = 4; x < 9 ; x++) {
+			wallController.toggleWall(x, 9 + shiftY, true, WallType.Interior2);
+		}
+		for (let y = 6 + shiftY; y < 9 + shiftY; y++) {
+			if (y !== 7 + shiftY) {
+				wallController.toggleWall(9, y, false, WallType.Interior2);
 			}
 		}
-		for (let y = 6 + shiftY*1; y < 19 + shiftY*1; y++) {
-			wallController.toggleWall(4 + shiftX*0, y, false, WallType.Interior);
-		}
-		for (let y = 6 + shiftY*1; y < 19 + shiftY*1; y++) {
-			wallController.toggleWall(14 + shiftX*0, y, false, WallType.Interior);
-		}
-		//!Lower2
-		for (let x = 4 + shiftX*1; x < 14 + shiftX*1; x++) {
-			wallController.toggleWall(x, 6 + shiftY*1, true, WallType.Interior);
-		}
-		for (let x = 4 + shiftX*1; x < 14 + shiftX*1; x++) {
-			if (x !== 18 && x !== 19) {
-				wallController.toggleWall(x, 19 + shiftY*1, true, WallType.Interior);
+		//doorway
+		for (let x = 4; x < 13; x++) {
+			if (x !== doorwayR1 && x !== doorwayR2) {
+				wallController.toggleWall(x, 18 + shiftY, true, WallType.Interior2);
 			}
 		}
-		for (let y = 6 + shiftY*1; y < 19 + shiftY*1; y++) {
-			wallController.toggleWall(4 + shiftX*1, y, false, WallType.Interior);
+		//sidewalls
+		for (let y = 6 + shiftY; y < 18 + shiftY; y++) {
+			wallController.toggleWall(4 + shiftX2, y, false, WallType.Interior2);
 		}
-		for (let y = 6 + shiftY*1; y < 19 + shiftY*1; y++) {
-			wallController.toggleWall(14 + shiftX*1, y, false, WallType.Interior);
+		for (let y = 6 + shiftY; y < 18 + shiftY; y++) {
+			wallController.toggleWall(13 + shiftX2, y, false, WallType.Interior2);
 		}
-		//!Lower3
-		for (let x = 4 + shiftX*2; x < 14 + shiftX*2; x++) {
-			wallController.toggleWall(x, 6 + shiftY*1, true, WallType.Interior);
+		//!room Left Bottom 2
+		//top wall
+		for (let x = 8 + shiftX2; x < 13 + shiftX2; x++) {
+			wallController.toggleWall(x, 6 + shiftY, true, WallType.Interior3);
 		}
-		for (let x = 4 + shiftX*2; x < 14 + shiftX*2; x++) {
-			if (x !== 37 && x !== 38) {
-				wallController.toggleWall(x, 19 + shiftY*1, true, WallType.Interior);
+		for (let x = 4 + shiftX2; x < 8 + shiftX2; x++) {
+			wallController.toggleWall(x, 6 + shiftY, true, WallType.Interior2);
+		}
+		//toilet
+		for (let x = 8 + shiftX2; x < 13 + shiftX2; x++) {
+			wallController.toggleWall(x, 9 + shiftY, true, WallType.Interior2);
+		}
+		for (let y = 6 + shiftY ; y < 9 + shiftY; y++) {
+			if (y !== 7 + shiftY) {
+				wallController.toggleWall(8 + shiftX2, y, false, WallType.Interior2);
 			}
 		}
-		for (let y = 6 + shiftY*1; y < 19 + shiftY*1; y++) {
-			wallController.toggleWall(4 + shiftX*2, y, false, WallType.Interior);
-		}
-		for (let y = 6 + shiftY*1; y < 19 + shiftY*1; y++) {
-			wallController.toggleWall(14 + shiftX*2, y, false, WallType.Interior);
-		}
-		//!Lower4
-		for (let x = 4 + shiftX*3; x < 14 + shiftX*3; x++) {
-			wallController.toggleWall(x, 6 + shiftY*1, true, WallType.Interior);
-		}
-		for (let x = 4 + shiftX*3; x < 14 + shiftX*3; x++) {
-			if (x !== 44 && x !== 45) {
-				wallController.toggleWall(x, 19 + shiftY*1, true, WallType.Interior);
+		//doorway
+		for (let x = 4 + shiftX2; x < 13 + shiftX2; x++) {
+			if (x !== doorwayL1 + shiftX2 && x !== doorwayL2 + shiftX2) {
+				wallController.toggleWall(x, 18 + shiftY, true, WallType.Interior2);
 			}
 		}
-		for (let y = 6 + shiftY*1; y < 19 + shiftY*1; y++) {
-			wallController.toggleWall(4 + shiftX*3, y, false, WallType.Interior);
+		//sidewalls
+		for (let y = 6 + shiftY; y < 18 + shiftY; y++) {
+			wallController.toggleWall(4, y, false, WallType.Interior2);
 		}
-		for (let y = 6 + shiftY*1; y < 19 + shiftY*1; y++) {
-			wallController.toggleWall(14 + shiftX*3, y, false, WallType.Interior);
+		for (let y = 6 + shiftY; y < 18 + shiftY; y++) {
+			wallController.toggleWall(13, y, false, WallType.Interior2);
 		}
-		//!Lower5
-		for (let x = 4 + shiftX*4; x < 14 + shiftX*4; x++) {
-			wallController.toggleWall(x, 6 + shiftY*1, true, WallType.Interior);
+		//!room Right Bottom 3
+		//top wall
+		for (let x = 4 + shiftX3; x < 9 + shiftX3; x++) {
+			wallController.toggleWall(x, 6 + shiftY, true, WallType.Interior3);
 		}
-		for (let x = 4 + shiftX*4; x < 14 + shiftX*4; x++) {
-			if (x !== 63 && x !== 64) {
-				wallController.toggleWall(x, 19 + shiftY*1, true, WallType.Interior);
+		for (let x = 9 + shiftX3; x < 13 + shiftX3; x++) {
+			wallController.toggleWall(x, 6 + shiftY, true, WallType.Interior2);
+		}
+		//toilet
+		for (let x = 4 + shiftX3; x < 9 + shiftX3; x++) {
+			wallController.toggleWall(x, 9 + shiftY, true, WallType.Interior2);
+		}
+		for (let y = 6 + shiftY; y < 9 + shiftY; y++) {
+			if (y !== 7 + shiftY) {
+				wallController.toggleWall(9 + shiftX3, y, false, WallType.Interior2);
 			}
 		}
-		for (let y = 6 + shiftY*1; y < 19 + shiftY*1; y++) {
-			wallController.toggleWall(4 + shiftX*4, y, false, WallType.Interior);
+		//doorway
+		for (let x = 4 + shiftX3; x < 13 + shiftX3; x++) {
+			if (x !== doorwayR1 + shiftX3 && x !== doorwayR2 + shiftX3) {
+				wallController.toggleWall(x, 18 + shiftY, true, WallType.Interior2);
+			}
 		}
-		for (let y = 6 + shiftY*1; y < 19 + shiftY*1; y++) {
-			wallController.toggleWall(14 + shiftX*4, y, false, WallType.Interior);
+		//sidewalls
+		for (let y = 6 + shiftY; y < 18 + shiftY; y++) {
+			wallController.toggleWall(4 + shiftX3, y, false, WallType.Interior2);
+		}
+		for (let y = 6 + shiftY; y < 18 + shiftY; y++) {
+			wallController.toggleWall(13 + shiftX3, y, false, WallType.Interior2);
+		}
+		//!room Left Bottom 4
+		//top wall
+		for (let x = 8 + shiftX4; x < 13 + shiftX4; x++) {
+			wallController.toggleWall(x, 6 + shiftY, true, WallType.Interior3);
+		}
+		for (let x = 4 + shiftX4; x < 8 + shiftX4; x++) {
+			wallController.toggleWall(x, 6 + shiftY, true, WallType.Interior2);
+		}
+		//toilet
+		for (let x = 8 + shiftX4; x < 13 + shiftX4; x++) {
+			wallController.toggleWall(x, 9 + shiftY, true, WallType.Interior2);
+		}
+		for (let y = 6 + shiftY; y < 9 + shiftY; y++) {
+			if (y !== 7 + shiftY) {
+				wallController.toggleWall(8 + shiftX4, y, false, WallType.Interior2);
+			}
+		}
+		//doorway
+		for (let x = 4 + shiftX4; x < 13 + shiftX4; x++) {
+			if (x !== doorwayL1 + shiftX4 && x !== doorwayL2 + shiftX4) {
+				wallController.toggleWall(x, 18 + shiftY, true, WallType.Interior2);
+			}
+		}
+		//sidewalls
+		for (let y = 6 + shiftY; y < 18 + shiftY; y++) {
+			wallController.toggleWall(4 + shiftX4, y, false, WallType.Interior2);
+		}
+		for (let y = 6 + shiftY; y < 18 + shiftY; y++) {
+			wallController.toggleWall(13 + shiftX4, y, false, WallType.Interior2);
+		}
+		//!room Right Bottom 5
+		//top wall
+		for (let x = 4 + shiftX5; x < 9 + shiftX5; x++) {
+			wallController.toggleWall(x, 6 + shiftY, true, WallType.Interior3);
+		}
+		for (let x = 9 + shiftX5; x < 13 + shiftX5; x++) {
+			wallController.toggleWall(x, 6 + shiftY, true, WallType.Interior2);
+		}
+		//toilet
+		for (let x = 4 + shiftX5; x < 9 + shiftX5; x++) {
+			wallController.toggleWall(x, 9 + shiftY, true, WallType.Interior2);
+		}
+		for (let y = 6 + shiftY; y < 9 + shiftY; y++) {
+			if (y !== 7 + shiftY) {
+				wallController.toggleWall(9 + shiftX5, y, false, WallType.Interior2);
+			}
+		}
+		//doorway
+		for (let x = 4 + shiftX5; x < 13 + shiftX5; x++) {
+			if (x !== doorwayR1 + shiftX5 && x !== doorwayR2 + shiftX5) {
+				wallController.toggleWall(x, 18 + shiftY, true, WallType.Interior2);
+			}
+		}
+		//sidewalls
+		for (let y = 6 + shiftY; y < 18 + shiftY; y++) {
+			wallController.toggleWall(4 + shiftX5, y, false, WallType.Interior2);
+		}
+		for (let y = 6 + shiftY; y < 18 + shiftY; y++) {
+			wallController.toggleWall(13 + shiftX5, y, false, WallType.Interior2);
 		}
 	}
-
 	wallController.lockOuterWalls = true;
 	wallController.lockAllWalls = true;
 
-	add(entities.triggerDoor(12, 19)).trigger = (_, client) => goToMap(world, client, 'main', 'motelOut1');
-	add(entities.triggerDoor(19, 19)).trigger = (_, client) => goToMap(world, client, 'main', 'motelOut2');
-	add(entities.triggerDoor(38, 19)).trigger = (_, client) => goToMap(world, client, 'main', 'motelOut3');
-	add(entities.triggerDoor(45, 19)).trigger = (_, client) => goToMap(world, client, 'main', 'motelOut4');
-	add(entities.triggerDoor(64, 19)).trigger = (_, client) => goToMap(world, client, 'main', 'motelOut5');
-	add(entities.triggerDoor(12, 37)).trigger = (_, client) => goToMap(world, client, 'main', 'motelOut6');
-	add(entities.triggerDoor(19, 37)).trigger = (_, client) => goToMap(world, client, 'main', 'motelOut7');
-	add(entities.triggerDoor(38, 37)).trigger = (_, client) => goToMap(world, client, 'main', 'motelOut8');
-	add(entities.triggerDoor(45, 37)).trigger = (_, client) => goToMap(world, client, 'main', 'motelOut9');
+	add(entities.triggerDoor(11, 18)).trigger = (_, client) => goToMap(world, client, 'main', 'motelOut1');
+	add(entities.triggerDoor(18, 18)).trigger = (_, client) => goToMap(world, client, 'main', 'motelOut2');
+	add(entities.triggerDoor(35, 18)).trigger = (_, client) => goToMap(world, client, 'main', 'motelOut3');
+	add(entities.triggerDoor(42, 18)).trigger = (_, client) => goToMap(world, client, 'main', 'motelOut4');
+	add(entities.triggerDoor(59, 18)).trigger = (_, client) => goToMap(world, client, 'main', 'motelOut5');
+	add(entities.triggerDoor(11, 35)).trigger = (_, client) => goToMap(world, client, 'main', 'motelOut6');
+	add(entities.triggerDoor(18, 35)).trigger = (_, client) => goToMap(world, client, 'main', 'motelOut7');
+	add(entities.triggerDoor(35, 35)).trigger = (_, client) => goToMap(world, client, 'main', 'motelOut8');
+	add(entities.triggerDoor(42, 35)).trigger = (_, client) => goToMap(world, client, 'main', 'motelOut9');
 
-	add(entities.toiletOldSide(30.594, 25.167));
-	add(entities.sink1ruined(31.875, 24.417));
-	add(setFacingRight(entities.fridgeMediumOldSide(30.719, 33.667)));
-	add(entities.kitchenCornerBackRight(30.719, 35.833));
-	add(entities.kitchenCabinetRight(30.719, 35));
-	add(entities.kitchenCabinetRight(30.719, 34.125));
-	add(entities.kitchenCabinetBack(31.688, 35.833));
-	add(entities.kitchenCabinetBack(32.625, 35.833));
-	add(entities.bedDoubleDown(32.813, 29.042));
-	add(entities.benchtableTableRuinedSmallerB(33.469, 34.5));
-	add(entities.benchtableTaburetB(35.313, 33));
-	add(entities.benchtableTaburetB(33.906, 32.042));
-	add(entities.stableFurnitureDresserLeft1(39.531, 28.333));
-	add(setFacingRight(entities.stableFurnitureDresserLeft1(30.469, 30.083)));
-	add(entities.stableFurnitureCabinetMetal2(36.188, 25.292));
-	add(entities.stableFurnitureCabinetMetal1(38, 25.375));
-	add(entities.stableFurnitureCabinetMetalLeft(39.5, 27.167));
-	add(entities.stableGymCarpet3(37.063, 35));
-	add(entities.bathRuinedSide(33.219, 25));
-	add(entities.nightstand1(34.188, 29.5));
-	add(entities.alarmclock(33.969, 29.625));
-	add(entities.stableFurnitureDresserFront1(31.219, 29.375));
 
-	addScreen(setOverrideZ(entities.stableLibraryBookPile2Tall(608, 330), 4)).interact = createCoolDownGive(sample(bookTypesBluePurple));
-	add(entities.trashbin2a(12.62500, 20.750)).interact = (_, { pony }) => unholdItem(pony);
-	addScreen(setOverrideZ(entities.drinkWorldMug(333, 328), 20)).interact = createCoolDownGive(entities.mug1Inv.type);
-	add(setFacingRight(entities.jailSink(12.5625, 13.458)));
-	addScreen(setOverrideZ(entities.bowl2(298, 329), 9));
+	addScreen(setOverrideZ(entities.stableLibraryBookPile2Tall(70, 70), 4)).interact = createCoolDownGive(sample(bookTypesBluePurple));
+	add(entities.trashbin2a(5, 5)).interact = (_, { pony }) => unholdItem(pony);
+	addScreen(setOverrideZ(entities.drinkWorldMug(50, 35), 20)).interact = createCoolDownGive(entities.mug1Inv.type);
+	add(setFacingRight(entities.jailSink(3, 3)));
+	addScreen(setOverrideZ(entities.bowl2(60, 60), 9));
 
 	//locker room
 
@@ -262,7 +396,6 @@ export function createMotelMap(world: World): ServerMap {
 	//	killPlayer(client, LeaveReason.Outbounds, true);
 	//}
 
-	add(entities.trigger3x1(1, 1)).trigger = (_, client) => goToMap(world, client, 'main', 'jail');
 
 	map.controllers.push(new UpdateController(map));
 

@@ -921,9 +921,6 @@ export function createBoomgate(xButton: number, yButton: number, xGate: number, 
 	const button = world.addEntity(buttonEntity(xButton, yButton), map);
 	button.boopY = 0.2;
 
-	//setEntityAnimation(gate, boomgateAnimation.Closed);
-	//setEntityAnimation(button, boomgateButtonAnimation.Closed);
-
 	const openGate = () => {
 		if (!closed)
 			return;
