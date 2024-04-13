@@ -2,7 +2,7 @@ import { ServerEntity, ServerMap, IClient, CreateEntityDescription, Controller }
 import { World } from '../../world';
 import { Rect, CreateEntityMethod, /*PonyOptions,*/ Point, ServerFlags, Entity, MapFlags, MinimapDetails, MapPoint } from '../../../common/interfaces/interfaces';
 import { roundPosition } from '../../../common/positionUtils';
-import { /*getEntityType, */ AnimatedSkeletonAnimation, getEntityTypeName, landmineAnimation, stableDoorAlarmAnimation, stableDoorAnimation } from '../../../common/entities';
+import { /*getEntityType, */ AnimatedSkeletonAnimation, boomgateAnimation, boomgateButtonAnimation, getEntityTypeName, landmineAnimation, stableDoorAlarmAnimation, stableDoorAnimation } from '../../../common/entities';
 import { addEntityToRegion, getRegionTiles, removeEntityFromRegion } from '../../serverRegion';
 import * as entities from '../../../common/entities';
 import { updateTileIndices } from '../../../common/tileUtils';
@@ -21,7 +21,7 @@ import { createTrade, openClientTrade } from '../../trade';
 import * as inv from '../../../common/inventory';
 import { DefinedLocalization } from '../../../common/localization';
 import { TradeDescription } from '../../tradeItems';
-import { lDeathDoor, lDeathLandMine } from '../../localization/langMisc';
+import { lDeathBoomgate, lDeathDoor, lDeathLandMine } from '../../localization/langMisc';
 import { isFacingRight, isInTheAir, setFacingRight } from '../../../common/entities/entityUtils';
 import { isEntityColliding } from '../../../common/collision';
 import { createNpcHealthHandler } from '../../npc/npcUtils/npcUtils';
@@ -903,6 +903,130 @@ export function createStableDoor(x: number, y: number, type: 'medical' | 'securi
 					closeDoor();
 				} else {
 					onFullyClosedDoor();
+				}
+			}
+		}
+	};
+}
+
+
+export function createBoomgate(xButton: number, yButton: number, xGate: number, yGate: number, world: World, map: ServerMap) {
+	const gate = world.addEntity(entities.boomgateAnimated(xGate, yGate), map);
+	let collider: ServerEntity | undefined;
+	let lightAlarm: ServerEntity | undefined;
+	let closed = true;
+	let buttonEntity = entities.boomgateButtonAnimated;
+	let gateTimer = 0;
+
+	const button = world.addEntity(buttonEntity(xButton, yButton), map);
+	button.boopY = 0.2;
+
+	//setEntityAnimation(gate, boomgateAnimation.Closed);
+	//setEntityAnimation(button, boomgateButtonAnimation.Closed);
+
+	const openGate = () => {
+		if (!closed)
+			return;
+		toggleAlarm(true);
+		toggleCollider(false);
+		setEntityAnimation(button, boomgateButtonAnimation.Open);
+		setEntityAnimation(gate, boomgateAnimation.Opening);
+		closed = false;
+		gateTimer = 0.5;
+	};
+
+	const toggleGate = () => {
+		if (closed) {
+			openGate();
+		} else if (!closed) {
+			closeGate();
+		}
+	};
+	const toggleAlarm = (on: boolean) => {
+		lightAlarm && world.removeEntity(lightAlarm, map);
+		lightAlarm = undefined;
+		if (on) {
+			lightAlarm = world.addEntity(entities.stableDoorLightRed(xButton + 0.12, yButton - 0.8), map);
+		}
+	};
+	const hurtPlayer = (client: IClient): boolean => {
+		const damage = 20;
+		const h = client.health.current;
+		const newH = h - damage;
+		if (0 >= newH) {
+			killPlayer(client, lDeathBoomgate);
+			return true;
+		}
+		client.health.set(newH);
+		return false;
+	};
+
+	const toggleCollider = (on: boolean) => {
+		if (collider) {
+			world.removeEntity(collider, map);
+			collider = undefined;
+		}
+		if (on) {
+			const cRef = collider = world.addEntity(entities.boomgateCollider(xGate, yGate), map);
+			const triggerLogic = (_:ServerEntity, client: IClient) => {
+				const offset = 0.03;
+				if (client.pony.y < yGate + offset) {
+					if (!hurtPlayer(client)) {
+						stopMoving(client.pony, Date.now());
+						teleportTo(client, client.pony.x, yGate - 0.5);
+					}
+				} else {
+					if (!hurtPlayer(client)) {
+						stopMoving(client.pony, Date.now());
+						teleportTo(client, client.pony.x, yGate + 0.5);
+					}
+				}
+				if (isEntityColliding(client.pony.x, client.pony.y, client.map, isInTheAir(client.pony))) {
+					killPlayer(client, lDeathBoomgate);
+				}
+			};
+
+			collider.trigger = triggerLogic;
+
+			if (cRef.region) { // fallback server side logic to get player off the trigger
+				for (const client of cRef.region.subClients) {
+					if (isEntityInBounds(cRef, client.pony, 0)) {
+						triggerLogic(client.pony, client);
+					}
+				}
+			}
+		}
+	};
+
+	toggleCollider(true);
+
+	const closeGate = () => {
+		if (closed)
+			return;
+		toggleAlarm(false);
+		toggleCollider(true);
+		setEntityAnimation(gate, boomgateAnimation.Closing);
+		setEntityAnimation(button, boomgateButtonAnimation.Closed);
+		closed = true;
+		gateTimer = 0.5;
+	};
+	button.interact = button.boop = toggleGate;
+
+	const fullyClosedGate = () => {
+		setEntityAnimation(gate, boomgateAnimation.Closed);
+	};
+	const fullyOpenGate = () => {
+		setEntityAnimation(gate, boomgateAnimation.Open);
+	};
+
+	gate.serverUpdate = delta => {
+		if (gateTimer) {
+			gateTimer = decreaseNegativeSafe(gateTimer, delta);
+			if (!gateTimer) {
+				if (!closed) {
+					fullyOpenGate();
+				} else {
+					fullyClosedGate();
 				}
 			}
 		}

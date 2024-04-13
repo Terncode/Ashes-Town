@@ -7,7 +7,7 @@ import { TileType, WallType, MessageType, ServerFlags, MapFlags, LeaveReason, En
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
-	addSpawnPointIndicators, createDogBright, createLandmine, convertToKillable, mainMinimapMap, createAddToMap
+	addSpawnPointIndicators, createDogBright, createLandmine, convertToKillable, mainMinimapMap, createAddToMap, createBoomgate
 } from './utils/mapUtils';
 import {
 	cargoVOpen,
@@ -858,6 +858,11 @@ export function createCopyMainMap(world: World): ServerMap {
 		return entities.map(add);
 	}
 
+	createBoomgate(18, 20, 18, 23, world, map);
+
+	add(entities.guardpost1(13.406, 22.583));
+	add(entities.guardpost3(13.406, 22.583));
+	add(entities.guardpost2(13.406, 20.583));
 
 	/*const plank = () => sample(entities.planks)!;
 	const shortPlank = () => sample(entities.planksShort)!;

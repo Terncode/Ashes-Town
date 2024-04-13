@@ -112,6 +112,10 @@ export const lDeathDoor = DefinedLocalization.define({
 	default: 'You got slammed by the door.',
 	ru: 'Вас раздавила дверь.',
 });
+export const lDeathBoomgate = DefinedLocalization.define({
+	default: 'You got slammed by the boom gate.',
+	ru: 'Вас раздавил шлагбаум.',
+});
 
 export const lReceiveItemFailedInvHold = DefinedLocalization.define({
 	default: 'Unable to receive item because you are holding an inventory item',

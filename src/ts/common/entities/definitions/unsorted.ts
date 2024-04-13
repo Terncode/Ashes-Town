@@ -1981,3 +1981,43 @@ export const buildingMotelBase = doodad(n('buildingMotelBase'), sprites.building
 		collider(-103, -63 + wew, 39, 58, true, true),
 	),
 );
+//=================================================
+export const enum boomgateAnimation {
+	Closed = 0,
+	Open = 1,
+	Closing = 2,
+	Opening = 3,
+}
+
+const boomgateClosed = [0];
+const boomgateOpen = [4];
+const boomgateClosing = [4, 3, 2, 1, 0];
+const boomgateOpening = [0, 1, 2, 3, 4];
+
+export const boomgateAnimated = registerMix(n('boomgateAnimated'), mixOrder(1),
+	mixAnimation(sprites.guardpostblockAnimated, 10, 9, 105, {
+		repeat: false,
+		animations: [boomgateClosed, boomgateOpen, boomgateClosing, boomgateOpening],
+	}), mixColliderRect(-8, -4, 17, 9, true, false));
+export const boomgateBackAnimated = registerMix(n('boomgateBackAnimated'), mixOrder(1),
+	mixAnimation(sprites.guardpostblockBackAnimated, 10, 9, 105, {
+		repeat: false,
+		animations: [boomgateClosed, boomgateOpen, boomgateClosing, boomgateOpening],
+	}), mixColliderRect(-8, -4, 17, 9, true, false));
+//=================================================
+export const enum boomgateButtonAnimation {
+	Closed = 0,
+	Open = 1,
+}
+
+const boomgateButtonClosed = [0];
+const boomgateButtonOpen = [1];
+
+export const boomgateButtonAnimated = registerMix(n('boomgateButtonAnimated'), mixOrder(1),
+	mixAnimation(sprites.guardpostButton, 5, 6, 24, {
+		//repeat: false,
+		animations: [boomgateButtonClosed, boomgateButtonOpen],
+	}),
+	mixInteract(-6, -24, 12, 26));
+export const boomgateCollider = registerMix(n('boomgateCollider'), mixColliderRect(12, -8, 116, 16, true, true),
+	mixTrigger(12, -8+1, 116, 16-2, true), mixFlags(EntityFlags.StaticY));
