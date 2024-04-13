@@ -858,7 +858,9 @@ export function createCopyMainMap(world: World): ServerMap {
 		return entities.map(add);
 	}
 
-	createBoomgate(18, 20, 18, 23, world, map);
+	createBoomgate(18, 20, 18, 23, world, map, 24, 23, true);
+
+	createBoomgate(19, 20, 18, 25, world, map, 24, 25, false);
 
 	add(entities.guardpost1(13.406, 22.583));
 	add(entities.guardpost3(13.406, 22.583));

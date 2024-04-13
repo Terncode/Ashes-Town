@@ -910,9 +910,14 @@ export function createStableDoor(x: number, y: number, type: 'medical' | 'securi
 }
 
 
-export function createBoomgate(xButton: number, yButton: number, xGate: number, yGate: number, world: World, map: ServerMap) {
+export function createBoomgate(xButton: number, yButton: number, xGate: number, yGate: number, world: World, map: ServerMap, xGateExtra: number, yGateExtra: number, extra?: boolean) {
 	const gate = world.addEntity(entities.boomgateAnimated(xGate, yGate), map);
+	const gateExtra = world.addEntity(entities.boomgateBackAnimated(xGateExtra, yGateExtra), map);
+	if (!extra) {
+		world.removeEntity(gateExtra, map);
+	}
 	let collider: ServerEntity | undefined;
+	let colliderExtra: ServerEntity | undefined;
 	let lightAlarm: ServerEntity | undefined;
 	let closed = true;
 	let buttonEntity = entities.boomgateButtonAnimated;
@@ -929,6 +934,9 @@ export function createBoomgate(xButton: number, yButton: number, xGate: number, 
 		setEntityAnimation(button, boomgateButtonAnimation.Open);
 		setEntityAnimation(gate, boomgateAnimation.Opening);
 		closed = false;
+		if (extra) {
+			setEntityAnimation(gateExtra, boomgateAnimation.Opening);
+		}
 		gateTimer = 0.5;
 	};
 
@@ -963,6 +971,10 @@ export function createBoomgate(xButton: number, yButton: number, xGate: number, 
 			world.removeEntity(collider, map);
 			collider = undefined;
 		}
+		if (colliderExtra) {
+			world.removeEntity(colliderExtra, map);
+			collider = undefined;
+		}
 		if (on) {
 			const cRef = collider = world.addEntity(entities.boomgateCollider(xGate, yGate), map);
 			const triggerLogic = (_:ServerEntity, client: IClient) => {
@@ -992,6 +1004,17 @@ export function createBoomgate(xButton: number, yButton: number, xGate: number, 
 					}
 				}
 			}
+			if (extra) {
+				const cRefExtra =  colliderExtra = world.addEntity(entities.boomgateCollider(xGateExtra, yGateExtra), map);
+				colliderExtra.trigger = triggerLogic;
+				if (cRefExtra.region) { // fallback server side logic to get player off the trigger
+					for (const client of cRefExtra.region.subClients) {
+						if (isEntityInBounds(cRefExtra, client.pony, 0)) {
+							triggerLogic(client.pony, client);
+						}
+					}
+				}
+			}
 		}
 	};
 
@@ -1005,15 +1028,24 @@ export function createBoomgate(xButton: number, yButton: number, xGate: number, 
 		setEntityAnimation(gate, boomgateAnimation.Closing);
 		setEntityAnimation(button, boomgateButtonAnimation.Closed);
 		closed = true;
+		if (extra) {
+			setEntityAnimation(gateExtra, boomgateAnimation.Closing);
+		}
 		gateTimer = 0.5;
 	};
 	button.interact = button.boop = toggleGate;
 
 	const fullyClosedGate = () => {
 		setEntityAnimation(gate, boomgateAnimation.Closed);
+		if (extra) {
+			setEntityAnimation(gateExtra, boomgateAnimation.Closed);
+		}
 	};
 	const fullyOpenGate = () => {
 		setEntityAnimation(gate, boomgateAnimation.Open);
+		if (extra) {
+			setEntityAnimation(gateExtra, boomgateAnimation.Open);
+		}
 	};
 
 	gate.serverUpdate = delta => {
@@ -1028,6 +1060,20 @@ export function createBoomgate(xButton: number, yButton: number, xGate: number, 
 			}
 		}
 	};
+	if (extra) {
+		gateExtra.serverUpdate = delta => {
+			if (gateTimer * 2) {
+				gateTimer = decreaseNegativeSafe(gateTimer * 2, delta);
+				if (!gateTimer) {
+					if (!closed) {
+						fullyOpenGate();
+					} else {
+						fullyClosedGate();
+					}
+				}
+			}
+		};
+	}
 }
 
 const lVendingMachine = DefinedLocalization.define({
