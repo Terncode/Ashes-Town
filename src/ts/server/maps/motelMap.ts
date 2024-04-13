@@ -23,7 +23,16 @@ export function createMotelMap(world: World): ServerMap {
 	map.tilesLocked = true;
 
 	deserializeMap(map, mapData);
-	map.spawns.set('motel', rect(6, 21.5, 3, 0.5));
+
+	map.spawns.set('motelRoom1', rect(11, 18, 2, 0.5));
+	map.spawns.set('motelRoom2', rect(18, 18, 2, 0.5));
+	map.spawns.set('motelRoom3', rect(37, 18, 2, 0.5));
+	map.spawns.set('motelRoom4', rect(44, 18, 2, 0.5));
+	map.spawns.set('motelRoom5', rect(63, 18, 2, 0.5));
+	map.spawns.set('motelRoom6', rect(11, 36, 2, 0.5));
+	map.spawns.set('motelRoom7', rect(18, 36, 2, 0.5));
+	map.spawns.set('motelRoom8', rect(37, 36, 2, 0.5));
+	map.spawns.set('motelRoom9', rect(44, 36, 2, 0.5));
 
 	const { addScreen, addWorld: add } = createAddToMap(world, map);
 
@@ -206,6 +215,39 @@ export function createMotelMap(world: World): ServerMap {
 
 	wallController.lockOuterWalls = true;
 	wallController.lockAllWalls = true;
+
+	add(entities.triggerDoor(12, 19)).trigger = (_, client) => goToMap(world, client, 'main', 'motelOut1');
+	add(entities.triggerDoor(19, 19)).trigger = (_, client) => goToMap(world, client, 'main', 'motelOut2');
+	add(entities.triggerDoor(38, 19)).trigger = (_, client) => goToMap(world, client, 'main', 'motelOut3');
+	add(entities.triggerDoor(45, 19)).trigger = (_, client) => goToMap(world, client, 'main', 'motelOut4');
+	add(entities.triggerDoor(64, 19)).trigger = (_, client) => goToMap(world, client, 'main', 'motelOut5');
+	add(entities.triggerDoor(12, 37)).trigger = (_, client) => goToMap(world, client, 'main', 'motelOut6');
+	add(entities.triggerDoor(19, 37)).trigger = (_, client) => goToMap(world, client, 'main', 'motelOut7');
+	add(entities.triggerDoor(38, 37)).trigger = (_, client) => goToMap(world, client, 'main', 'motelOut8');
+	add(entities.triggerDoor(45, 37)).trigger = (_, client) => goToMap(world, client, 'main', 'motelOut9');
+
+	add(entities.toiletOldSide(30.594, 25.167));
+	add(entities.sink1ruined(31.875, 24.417));
+	add(setFacingRight(entities.fridgeMediumOldSide(30.719, 33.667)));
+	add(entities.kitchenCornerBackRight(30.719, 35.833));
+	add(entities.kitchenCabinetRight(30.719, 35));
+	add(entities.kitchenCabinetRight(30.719, 34.125));
+	add(entities.kitchenCabinetBack(31.688, 35.833));
+	add(entities.kitchenCabinetBack(32.625, 35.833));
+	add(entities.bedDoubleDown(32.813, 29.042));
+	add(entities.benchtableTableRuinedSmallerB(33.469, 34.5));
+	add(entities.benchtableTaburetB(35.313, 33));
+	add(entities.benchtableTaburetB(33.906, 32.042));
+	add(entities.stableFurnitureDresserLeft1(39.531, 28.333));
+	add(setFacingRight(entities.stableFurnitureDresserLeft1(30.469, 30.083)));
+	add(entities.stableFurnitureCabinetMetal2(36.188, 25.292));
+	add(entities.stableFurnitureCabinetMetal1(38, 25.375));
+	add(entities.stableFurnitureCabinetMetalLeft(39.5, 27.167));
+	add(entities.stableGymCarpet3(37.063, 35));
+	add(entities.bathRuinedSide(33.219, 25));
+	add(entities.nightstand1(34.188, 29.5));
+	add(entities.alarmclock(33.969, 29.625));
+	add(entities.stableFurnitureDresserFront1(31.219, 29.375));
 
 	addScreen(setOverrideZ(entities.stableLibraryBookPile2Tall(608, 330), 4)).interact = createCoolDownGive(sample(bookTypesBluePurple));
 	add(entities.trashbin2a(12.62500, 20.750)).interact = (_, { pony }) => unholdItem(pony);

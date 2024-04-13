@@ -1905,6 +1905,18 @@ export function createMainMap(world: World): ServerMap {
 	//wip
 	map.spawns.set('train', rect(262, 237, 2, 2));
 
+	//floor top
+	map.spawns.set('motelOut6', rect(245.5, 29.5, 1, 0.2));
+	map.spawns.set('motelOut7', rect(247.875, 29.5, 1, 0.2));
+	map.spawns.set('motelOut8', rect(251.875, 29.5, 1, 0.2));
+	map.spawns.set('motelOut9', rect(254.25, 29.5, 1, 0.2));
+	//floor down
+	map.spawns.set('motelOut1', rect(245.5, 26.25, 1, 0.2));
+	map.spawns.set('motelOut2', rect(247.875, 26.25, 1, 0.2));
+	map.spawns.set('motelOut3', rect(251.875, 26.25, 1, 0.2));
+	map.spawns.set('motelOut4', rect(254.25, 26.25, 1, 0.2));
+	map.spawns.set('motelOut5', rect(259.5, 26.25, 1, 0.2));
+
 
 	map.respawns.push(rect(101, 26, 5, 3)); // guns
 	map.respawns.push(rect(99, 88, 7, 5)); // saloon
@@ -3638,24 +3650,10 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.mmInbox2(241.469, 48.542));
 	add(entities.mmInbox1(231.438, 40.042));
 
-	//add(entities.mmRoofLeft(244, 29.5));
-	//add(entities.mmRoofLeft(253, 29.5));
-	//add(entities.mmRoofLeft(250, 54));
-	//add(entities.mmRoofRight(250, 29.5));
-	//add(entities.mmRoofRight(262, 29.5));
-	//add(entities.mmRoofRight(262, 54));
-
-	//placeInRow(244, 29.5, 6, 1, entities.mmRoofMiddle, add);
-	//placeInRow(253, 29.5, 9, 1, entities.mmRoofMiddle, add);
-	//placeInRow(250, 54, 12, 1, entities.mmRoofMiddle, add);
-
 	addScreen(entities.mmWallLeft(7808, 696));
 	addScreen(entities.mmShadowLeftMotel(7805, 708));
-	//mmWallLeft(244, 29);
-	//mmWallLeft(253, 29);
 	mmWallLeft(244, 25.75);
 	mmWallRight(261, 25.75);
-	//mmWallRight(250, 29);
 	addScreen(entities.mmShadowMotel(8175, 702));
 
 	placeInRowRandom(244, 25.75, 17, 1, mmWallMids, add);
@@ -3677,6 +3675,21 @@ export function createMainMap(world: World): ServerMap {
 	addScreen(entities.buildingMotelRail4(7792, 624));
 	placeInRow(244.125, 26.793, 28, 0.5, entities.buildingMotelRailMiddle, add);
 	addScreen(entities.buildingMotelRailRight(8262, 643));
+
+
+	if (BETA) {
+		//top floor
+		add(entities.triggerPlatform(245.5, 25.584)).trigger = (_, client) => goToMap(world, client, 'motel', 'motelRoom1');
+		add(entities.triggerPlatform(247.875, 25.584)).trigger = (_, client) => goToMap(world, client, 'motel', 'motelRoom2');
+		add(entities.triggerPlatform(252, 25.584)).trigger = (_, client) => goToMap(world, client, 'motel', 'motelRoom3');
+		add(entities.triggerPlatform(254.375, 25.584)).trigger = (_, client) => goToMap(world, client, 'motel', 'motelRoom4');
+		add(entities.triggerPlatform(259.5, 25.584)).trigger = (_, client) => goToMap(world, client, 'motel', 'motelRoom5');
+		//bottom floor
+		add(entities.triggerPlatform(245.5, 28.834)).trigger = (_, client) => goToMap(world, client, 'motel', 'motelRoom6');
+		add(entities.triggerPlatform(247.875, 28.834)).trigger = (_, client) => goToMap(world, client, 'motel', 'motelRoom7');
+		add(entities.triggerPlatform(252, 28.834)).trigger = (_, client) => goToMap(world, client, 'motel', 'motelRoom8');
+		add(entities.triggerPlatform(254.375, 28.834)).trigger = (_, client) => goToMap(world, client, 'motel', 'motelRoom9');
+	}
 
 
 	addScreen(entities.mmWallDoorwayB(7839, 696));
@@ -3717,13 +3730,10 @@ export function createMainMap(world: World): ServerMap {
 	addScreen(entities.mmDoor(8156, 619));
 	addScreen(entities.mmDoor(7948, 619));
 	addScreen(entities.mmDoor(7871, 619));
-	//add(entities.mmWallDoorway(247, 29));
 
-
-	//add(entities.mmWallDoorway(254, 29));
-
-	//placeInRowRandom(253, 29, 9, 1, mmWallMids, add);
-	//placeInRow(253, 29.5, 9, 1, entities.mmShadow, add);
+	add(entities.mmRoofLeft(250, 54));
+	placeInRow(250, 54, 12, 1, entities.mmRoofMiddle, add);
+	add(entities.mmRoofRight(262, 54));
 
 	mmWallLeft(250, 53);
 
@@ -10293,34 +10303,6 @@ export function createMainMap(world: World): ServerMap {
 	// !raid
 	add(entities.lanternOnWall(142, 207.375));
 	add(entities.lanternOn(123.4375, 212.25));
-
-
-	//addScreen(entities.buildingMotelRail1(7797, 618));
-	//addScreen(entities.buildingMotelRail2(7824, 618));
-	//addScreen(entities.buildingMotelStairs(7758, 618));
-	//addScreen(entities.mmWallLeft(7808, 625));
-	//addScreen(entities.mmWallMiddle2(7808, 625));
-	//addScreen(entities.mmShadowLeft(7808, 631));
-	//addScreen(entities.mmRoofLeft(7808, 637));
-
-	//addScreen(entities.mmWallMiddle1B(7962, 962));
-	//addScreen(entities.mmWallMiddle1B(7930, 962));
-	//addScreen(entities.mmWallMiddle1B(7898, 962));
-
-	//addScreen(entities.mmWallRight(8186, 889));
-	//addScreen(entities.mmRoofRight(8186, 901));
-	//addScreen(entities.mmRoofMiddle(8154, 901));
-	//addScreen(entities.mmRoofMiddle(8122, 901));
-	//addScreen(entities.mmRoofMiddle(8090, 901));
-	//addScreen(entities.mmWallMiddle1(7994, 889));
-	//addScreen(entities.mmWallMiddle1(7962, 889));
-	//addScreen(entities.mmWallMiddle1(7930, 889));
-	//addScreen(entities.mmWallMiddle1(7898, 889));
-	//addScreen(entities.mmWallMiddle1(8154, 889));
-	//addScreen(entities.mmWallMiddle1(8122, 889));
-	//addScreen(entities.mmWallMiddle1(8090, 889));
-	//addScreen(entities.mmWallMiddle1(8058, 889));
-	//addScreen(entities.mmWallMiddle1(8026, 889));
 
 	const ghoulWeapons = [
 		weapons.wpnMeleeNPCGhoulbite
