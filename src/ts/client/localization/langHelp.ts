@@ -420,8 +420,8 @@ export const lOther1 = DefinedLocalization.define({
 	ru: 'Чтобы открыть внутреигровую карту, нажмите'
 });
 export const lOther2 = DefinedLocalization.define({
-	default: 'click on the Pipbuck icon in top-right. You can drag the map to look around it. Using magnifying glass buttons or mouse wheel will zoom/unzoom your map. If you lose your own position while looking at the map, crosshair button will center the map on you. Hovering over map icons will display names of locations/entrable areas.',
-	ru: 'нажмите на иконку Пипбака сверху справа. Вы можете перемещать карту, удерживая её. Кнопки лупы и колёсико мыши увеличат/умеьшат размер карты. Если вы потеряете собственную позицию смотря на карту, кнопка с прицелом отцентрирует карту на вашем местоположении. Перемещение курсора на иконки карты покажут название мест/отдельных локаций.'
+	default: 'click on the Pipbuck icon in top-right. You can drag the map to look around it. Using mouse wheel or magnifying glass buttons will zoom/unzoom your map. If you lose track of your own position while looking at the map, crosshair button will center the map on you. Hovering over map icons will display names of locations/entrable areas.',
+	ru: 'нажмите на иконку Пипбака сверху справа. Вы можете перемещать карту, удерживая её. Колёсико мыши и кнопки лупы увеличат/умеьшат размер карты. Если вы потеряете собственную позицию смотря на карту, кнопка с прицелом отцентрирует карту на вашем местоположении. Перемещение курсора на иконки карты покажут название мест/отдельных локаций.'
 });
 export const lOther3 = DefinedLocalization.define({
 	default: 'Every April Fools day, Halloween and Christmas/New Years, we host unique event-related updates, during which you will have lots of fun, and sometimes may even get some very rare, unique items!',
