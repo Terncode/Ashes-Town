@@ -1,3 +1,28 @@
+#### v1.26.4 04-10-2024
+- Spring!
+- Rehauled Help page
+- Rehauled Info page
+- Added officer cap head accessory
+- Added 1 pattern to prosthetic wings
+- Added 2 ammo crates with labels to house items
+- Added ability to put empty glasses on Saloon tables
+- Added more russian localization
+- Increased rain propability during spring
+- Updated some sprites
+- Improved some other sprites
+- Fixed New Years decorations being present inside PPS
+- Fixed mugs overlapping when placed on round Saloon tables
+- Fixed Gromowiek NPC missing ear stripes
+- Fixed some books and book piles not giving books
+- Fixed some trashbins not removing items upon interaction
+- Fixed some missing russian localization
+- Fixed map errors
+- Removing main pages background image being scrolled with the pages
+
+#### v1.26.3 04-10-2024
+- Service unavailable
+<br>— HTTP Error 503. The service is unavailable.
+
 #### v1.26.2 12-31-2023
 - Happy New Year!!!
 - Enabled holiday boss fight event
