@@ -1521,15 +1521,13 @@ export const terminalStableOnline = registerMix(n('terminalStableOnline'),
 export const enum landmineExplosionAnim {
 	landmineExplosion1 = 0,
 }
-
-const landmineExplosion1 = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+const landmineExplosion1 = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 
 export const enum landmineAnimation {
 	landexists = 0,
 	landbeep = 1,
 	landgone = 2,
 }
-
 const landbeep = [0, 1];
 const landgone = [2];
 const landexists = [0];
