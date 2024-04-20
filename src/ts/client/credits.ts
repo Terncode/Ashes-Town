@@ -133,6 +133,7 @@ export const GAMEMODERATOR: GameModerator[] = [
 
 export const GAMEOPERATOR: GameOperator[] = [
 	{ name: 'pistolparty' },
+	{ name: 'Muzaka' },
 ];
 
 export const PASTSTAFFGROUP: PastStaffGroup[] = [
@@ -148,7 +149,7 @@ export const PASTSTAFFGROUP: PastStaffGroup[] = [
 			{ name: 'Electron', links: ['https://twitter.com/FR_Electron49'] },
 			{ name: 'Suri Moon', links: ['https://vk.com/cloudy_overcast'] },
 			{ name: 'Makeba', links: ['https://twitter.com/makebazebra'] },
-			//{ name: '3eLEHblN' },
+			{ name: '3eLEHblN' },
 			{ name: 'Galliard', links: ['https://twitter.com/JLamapaca'] }
 		],
 	}
@@ -255,6 +256,11 @@ export const ARTISTS: Contributors[] = [
 				links: ['https://www.instagram.com/phoneyogurt/']
 			},
 			{
+				name: 'Марк Евсеев',
+				title: 'Idea and sprites for bottles being placed on holdable bowls',
+				links: ['https://vk.com/evseevmarksh']
+			},
+			{
 				name: 'Alouis',
 				title: 'Bottled lemonade, "Sugar Bomb" and "Drapis"',
 				links: ['https://twitter.com/alouisvin']
@@ -276,6 +282,11 @@ export const ARTISTS: Contributors[] = [
 				name: 'wasabiii',
 				title: 'Mane #40, back mane #35',
 				links: ['https://vk.com/id491037682']
+			},
+			{
+				name: 'Ketsu',
+				title: 'Water dispenser glass idea',
+				links: ['https://vk.com/id243435522']
 			},
 			{
 				name: 'Pixel Rose',
