@@ -4863,13 +4863,13 @@ export function createMainMap(world: World): ServerMap {
 
 	// !saloon boats
 	add(entities.benchtableBenchRuined2(87, 77.5));
-	add(entities.benchtableTableRuinedB(87, 80.375));
+	add(entities.benchtableTableRuinedB(86.97, 80.375));
 	add(entities.benchtableBench2(87, 81));
 	addScreen(setOverrideZ(entities.soup1(2761, 1930), 51));
 
 	addScreen(setOverrideZ(entities.cookies1(2796, 1930), 32));
-	addScreen(setOverrideZ(entities.beermug3(2809, 1930), 33));
-	addScreen(setOverrideZ(entities.bowl2(2823, 1930), 16));
+	addScreen(setOverrideZ(entities.beermug3(2810, 1930), 33)).interact =createCoolDownGive(entities.beermug3.type);
+	addScreen(setOverrideZ(entities.bowl2(2819, 1931), 17));
 	benchFront(91.75, 86.125, 'broken');
 	benchFront(95.25, 86.125, 'clean');
 
