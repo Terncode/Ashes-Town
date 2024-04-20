@@ -98,7 +98,7 @@ export const lCantSwapDrunkCharInFlight = DefinedLocalization.define({
 
 export const lCantFindChar = DefinedLocalization.define({
 	default: `Can't find character`,
-	ru: `Неудалось найти персонажа`
+	ru: `Не удалось найти персонажа`
 });
 
 export const lCantSwapCharInFlight = DefinedLocalization.define({
