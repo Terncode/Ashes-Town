@@ -93,6 +93,8 @@ export class Help implements OnInit, OnDestroy {
 	readonly mac = /Macintosh/.test(navigator.userAgent);
 	readonly contactEmail = contactEmail;
 
+	tabIndex = 0;
+
 	ngOnInit() {
 	}
 	ngOnDestroy() {
