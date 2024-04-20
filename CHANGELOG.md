@@ -1,4 +1,4 @@
-#### v1.26.4 04-10-2024
+#### v1.26.4 04-20-2024
 - Spring!
 - Rehauled Help page
 - Rehauled Info page
@@ -19,7 +19,7 @@
 - Fixed map errors
 - Removing main pages background image being scrolled with the pages
 
-#### v1.26.3 04-10-2024
+#### v1.26.3 04-1-2024
 - Service unavailable
 <br>— HTTP Error 503. The service is unavailable.
 
