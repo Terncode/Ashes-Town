@@ -158,14 +158,29 @@ function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 	createLandmine(160, 150, map, add, remove);
 	createLandmine(165, 150, map, add, remove);
 	createLandmine(40,  36,  map, add, remove);
-	createLandmine(120, 60,  map, add, remove);
+	createLandmine(120, 49.25,  map, add, remove);
 
-	createDummyAI(120, 60, 'l test 1', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', add);
-	createDummyAI(121, 61, 'l test 2', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', add);
-	createDummyAI(122, 62, 'l test 3', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', add);
-	createDummyAI(123, 63, 'l test 4', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', add);
-	createDummyAI(124, 64, 'l test 5', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', add);
-	createDummyAI(125, 65, 'l test 6', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', add);
+	createDummyAI(120, 40, 'v test 1', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', add, 10000);
+	createDummyAI(120, 41, 'v test 2', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', add, 10000);
+	createDummyAI(120, 42, 'v test 3', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', add, 10000);
+	createDummyAI(120, 43, 'v test 4', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', add, 10000);
+	createDummyAI(120, 44, 'v test 5', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', add, 10000);
+	createDummyAI(120, 45, 'v test 6', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', add, 10000);
+	createDummyAI(120, 46, 'v test 7', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', add, 10000);
+	createDummyAI(120, 47, 'v test 8', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', add, 10000);
+	createDummyAI(120, 48, 'v test 9', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', add, 10000);
+	createDummyAI(120, 49, 'v test 10', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', add, 10000);
+
+	createDummyAI(121, 50, 'h test 1', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', add, 10000);
+	createDummyAI(122, 50, 'h test 2', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', add, 10000);
+	createDummyAI(123, 50, 'h test 3', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', add, 10000);
+	createDummyAI(124, 50, 'h test 4', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', add, 10000);
+	createDummyAI(125, 50, 'h test 5', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', add, 10000);
+	createDummyAI(126, 50, 'h test 6', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', add, 10000);
+	createDummyAI(127, 50, 'h test 7', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', add, 10000);
+	createDummyAI(128, 50, 'h test 8', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', add, 10000);
+	createDummyAI(129, 50, 'h test 9', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', add, 10000);
+	createDummyAI(130, 50, 'h test 10', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', add, 10000);
 
 	function CHEATER(_: any, client: IClient) {
 		const newValue = client.money.get() + 100;
@@ -1555,6 +1570,10 @@ export function createCopyMainMap(world: World): ServerMap {
 	addEntities(entities.tree5(104 + tree1, 70 - tree2, 0));
 	addEntities(entities.tree7(106 + tree1, 70 - tree2, 0));
 	addEntities(entities.tree8(108 + tree1, 70 - tree2, 0));
+
+	addEntities(entities.tree(180, 33, 0));
+	addEntities(entities.tree(186, 33, 1));
+	addEntities(entities.tree(192, 33, 2));
 
 	add(entities.pineStump1(100 + tree1, 95 - tree2, 0));
 	add(entities.pine3Stump(102 + tree1, 95 - tree2, 0));
