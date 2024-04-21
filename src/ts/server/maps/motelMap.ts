@@ -391,6 +391,72 @@ export function createMotelMap(world: World): ServerMap {
 
 	//locker room
 
+	addScreen(entities.floorhanger(399, 424));
+	addScreen(entities.floorhanger(531, 420));
+	addScreen(entities.floorhanger(1300, 423));
+	addScreen(entities.floorhanger(1924, 425));
+	addScreen(entities.floorhanger(315, 821));
+	addScreen(entities.floorhanger(539, 830));
+	addScreen(entities.floorhanger(1160, 831));
+	addScreen(entities.floorhanger(1303, 837));
+	addScreen(entities.floorhanger(1936, 833));
+	addScreen(entities.bedDoubleDown(215, 226));
+	addScreen(entities.kitchenCornerBackRight(149, 407));
+	addScreen(entities.kitchenSinkRight(149, 387));
+	addScreen(entities.kitchenCabinetRight(149, 366));
+	addScreen(entities.kitchenCabinetBack(180, 407));
+	addScreen(entities.kitchenCabinetBack(210, 407));
+	addScreen(entities.kitchenCabinetBack(240, 407));
+	addScreen(entities.kitchenCornerRight(533, 150));
+	addScreen(entities.kitchensink1(564, 150));
+	addScreen(entities.kitchenCabinetRight(533, 171));
+	addScreen(entities.kitchenCabinetRight(533, 192));
+	addScreen(entities.ovenRotated2(533, 213));
+	addScreen(entities.bedDoubleDown(715, 222));
+	addScreen(entities.bedDoubleDown(982, 223));
+	addScreen(entities.bedDoubleRight(1522, 281));
+	addScreen(entities.bedDoubleDown(1752, 222));
+	addScreen(entities.kitchenCornerBackRight(917, 407));
+	addScreen(entities.kitchenCornerRight(917, 346));
+	addScreen(entities.kitchenSinkRight(917, 387));
+	addScreen(entities.kitchencabinet3(948, 346));
+	addScreen(entities.kitchencabinet1(978, 346));
+	addScreen(entities.kitchenCabinetRight(917, 367));
+	addScreen(entities.kitchenCabinetBack(948, 407));
+	addScreen(entities.kitchenCabinetBack(978, 407));
+	addScreen(entities.kitchenCabinetBack(1008, 407));
+	addScreen(entities.kitchenCabinetBack(1038, 407));
+
+	addScreen(entities.toiletOldSide(148, 168));
+	addScreen(entities.toiletOldSide(916, 168));
+	addScreen(entities.toiletOldSide2(1548, 168));
+	addScreen(entities.toiletRuinedSide(1684, 168));
+	addScreen(entities.toiletRuinedSide(148, 576));
+	addScreen(entities.toiletOldSide2(780, 576));
+	addScreen(entities.toiletRuinedSide(916, 576));
+	addScreen(entities.toiletOldSide2(1548, 597));
+	addScreen(entities.toiletOldSide(1684, 576));
+	addScreen(setFacingRight(entities.bathOldSide(269, 162)));
+	addScreen(entities.bathOldSide(671, 163));
+	addScreen(entities.bathRuinedSide(934, 163));
+	addScreen(entities.bathOldSide(1438, 209));
+	addScreen(setFacingRight(entities.bathOldSide(1801, 163)));
+	addScreen(entities.bathRuinedSide(1746, 569));
+	addScreen(entities.bathRuined(1550, 564));
+	addScreen(setFacingRight(entities.bathOldSide(1036, 617)));
+	addScreen(entities.bathOldSide(706, 572));
+	addScreen(entities.bathOldSide(220, 569));
+	addScreen(entities.sink1ruined(176, 559));
+	addScreen(entities.sinkOld(208, 151));
+	addScreen(entities.toiletOld(752, 148));
+	addScreen(entities.sinkOldSide2(788, 166));
+	addScreen(entities.sinkOld(1008, 151));
+	addScreen(entities.sink1ruined(1488, 150));
+	addScreen(setOverrideZ(entities.sinkOldSide(1677, 148), 9));
+	addScreen(entities.sinkOldSide2(788, 596));
+	addScreen(entities.sinkOld(944, 558));
+	addScreen(setOverrideZ(entities.sinkOldSide(1421, 556), 8));
+	addScreen(setOverrideZ(entities.sinkOldSide(1677, 556), 10));
 
 	//add(entities.trigger5x4(18, 5)).trigger = (_, client) => {
 	//	killPlayer(client, LeaveReason.Outbounds, true);

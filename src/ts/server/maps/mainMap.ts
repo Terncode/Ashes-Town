@@ -3676,6 +3676,12 @@ export function createMainMap(world: World): ServerMap {
 	placeInRow(244.125, 26.793, 28, 0.5, entities.buildingMotelRailMiddle, add);
 	addScreen(entities.buildingMotelRailRight(8262, 643));
 
+	add(entities.buildingMotelSignName1(243.5, 26.375));
+	add(entities.buildingMotelSignName2(252.625, 26.375));
+	add(entities.buildingMotelSignBillboard(250.094, 59.583));
+	add(entities.buildingMotelSignHighway(285.313, 15.5));
+	add(entities.buildingMotelSignHighway(329, 101));
+
 
 	if (BETA) {
 		//top floor

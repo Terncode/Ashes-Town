@@ -1959,19 +1959,19 @@ export const barricadeH1 = doodad(n('barricadeH1'), sprites.barricadeH1, 59, 82,
 	), mixFlags(EntityFlags.SeeThrough));
 export const graffitiRaidKlan = doodad(n('graffitiRaidKlan'), sprites.graffiti_raidklan, 37, 60, 0, mixOrder(1));
 
-export const buildingMotelRailStairs1 = doodad(n('buildingMotelRailStairs1'), sprites.buildings_motel_rail1, 39, 50, 0);
-export const buildingMotelRailStairs2 = doodad(n('buildingMotelRailStairs2'), sprites.buildings_motel_rail2, 0, 25, 0);
+export const buildingMotelRailStairs1 = doodad(n('buildingMotelRailStairs1'), sprites.building_motel_rail1, 39, 50, 0);
+export const buildingMotelRailStairs2 = doodad(n('buildingMotelRailStairs2'), sprites.building_motel_rail2, 0, 25, 0);
 
-export const buildingMotelRailLeft = doodad(n('buildingMotelRailLeft'), sprites.buildings_motel_railLeft, 0, 16, 0);
-export const buildingMotelRailMiddle = doodad(n('buildingMotelRailMiddle'), sprites.buildings_motel_railMid, 0, 16, 0);
-export const buildingMotelRailRight = doodad(n('buildingMotelRailRight'), sprites.buildings_motel_railRight, 0, 16, 0);
-export const buildingMotelRail4 = doodad(n('buildingMotelRail4'), sprites.buildings_motel_rail3, 0, 28, 0);
+export const buildingMotelRailLeft = doodad(n('buildingMotelRailLeft'), sprites.building_motel_railLeft, 0, 16, 0);
+export const buildingMotelRailMiddle = doodad(n('buildingMotelRailMiddle'), sprites.building_motel_railMid, 0, 16, 0);
+export const buildingMotelRailRight = doodad(n('buildingMotelRailRight'), sprites.building_motel_railRight, 0, 16, 0);
+export const buildingMotelRail4 = doodad(n('buildingMotelRail4'), sprites.building_motel_rail3, 0, 28, 0);
 
-export const buildingMotelFloorLeft = doodad(n('buildingMotelFloorLeft'), sprites.buildings_motel_floorLeft, 0, -6, 0);
-export const buildingMotelFloorMiddle = doodad(n('buildingMotelFloorMiddle'), sprites.buildings_motel_floorMid, 0, -6, 0);
+export const buildingMotelFloorLeft = doodad(n('buildingMotelFloorLeft'), sprites.building_motel_floorLeft, 0, -6, 0);
+export const buildingMotelFloorMiddle = doodad(n('buildingMotelFloorMiddle'), sprites.building_motel_floorMid, 0, -6, 0);
 
 const wew = 106;
-export const buildingMotelBase = doodad(n('buildingMotelBase'), sprites.buildings_motel_base, 105, 100 + 76 - wew, 0,
+export const buildingMotelBase = doodad(n('buildingMotelBase'), sprites.building_motel_base, 105, 100 + 76 - wew, 0,
 	mixColliders(
 		...triangleCollider(-104, 45 + wew, 32, -42 + wew, 33, 45 + wew, true, true),
 		...triangleCollider(-65, -5 + wew, 32, -64 + wew, -65, -63 + wew, true, true),
@@ -1981,6 +1981,24 @@ export const buildingMotelBase = doodad(n('buildingMotelBase'), sprites.building
 		collider(-103, -63 + wew, 39, 58, true, true),
 	),
 );
+
+export const buildingMotelSignName1 = registerMix(n('buildingMotelSignName1'),
+	mixDraw(sprites.building_motel_signName1, 0, 170),
+	mixLightSprite(sprites.light_motel_signName1, WHITE, 0, 170),
+	mixFlags(EntityFlags.StaticY), mixOrder(1));
+export const buildingMotelSignName2 = registerMix(n('buildingMotelSignName2'),
+	mixDraw(sprites.building_motel_signName2, 0, 170),
+	mixLightSprite(sprites.light_motel_signName2, WHITE, 0, 170),
+	mixFlags(EntityFlags.StaticY), mixOrder(1));
+export const buildingMotelSignHighway = registerMix(n('buildingMotelSignHighway'),
+	mixDraw(sprites.building_motel_signHighway, 36, 112),
+	mixLightSprite(sprites.light_motel_signHighway, WHITE, 36, 112),
+	mixFlags(EntityFlags.StaticY),
+	mixColliderRect(-44, -8, 92, 16, true));
+export const buildingMotelSignBillboard = registerMix(n('buildingMotelSignBillboard'),
+	mixDraw(sprites.building_motel_signBillboard, 48, 72),
+	mixFlags(EntityFlags.StaticY),
+	mixColliderRect(-60, -8, 120, 16, true));
 //=================================================
 export const enum boomgateAnimation {
 	Closed = 0,
