@@ -324,6 +324,10 @@ export const ARTISTS: Contributors[] = [
 				name: 'genosseausddr',
 				title: 'Officer cap (#63)',
 			},
+			{
+				name: 'LimeMint',
+				title: 'Improved drink sprites',
+			},
 		],
 	},
 ];
