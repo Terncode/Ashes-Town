@@ -9856,6 +9856,13 @@ export function createMainMap(world: World): ServerMap {
 	woodenbridgeSmaller(182.825, 84.625, add);
 	addScreen(entities.benchSeatH4(6143, 3338));
 	addScreen(entities.benchSeatH5(6241, 3334));
+	tentTriangle(174, 104, 'brown', 'down', add);
+	tentTriangle(167, 107, 'blue', 'down', add);
+	tentTriangle(169, 118, 'green', 'up', add);
+	add(entities.buldingColtscouts(187.5, 103.875));
+	add(entities.buldingColtscouts2(192.275, 108.25));
+	add(entities.buldingColtscouts2(192.375, 112.625));
+	tentSquare(196, 115.5, 'green', false, add);
 
 	//! camp near saloon
 	const moveX1 = 62;
