@@ -11,7 +11,7 @@ import {
 } from './utils/mapUtils';
 import {
 	cargoVOpen,
-	placeInRow, tentLong, train, trainbridge, xmasTreeStable,
+	placeInRow, tentLong, train, trainbridge, woodenbridgeSmaller, xmasTreeStable,
 } from '../mapBuildings';
 import {
 	createSign, createSignWithText, /*createAddLight,*/
@@ -1583,6 +1583,8 @@ export function createCopyMainMap(world: World): ServerMap {
 	trainbridge(142, 50.917, true, add);
 
 	trainbridge(142, 56, false, add);
+
+	woodenbridgeSmaller(50, 50, add);
 
 	function addTree(x: number, y: number, variant: number, web = false, spider = false) {
 		addEntities(entities.tree(x, y, variant, web, spider));

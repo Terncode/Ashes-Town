@@ -1281,6 +1281,10 @@ export const bridgebottomright = doodad(n('bridgebottomright'), sprites.wood_bri
 export const bridgeplanks = doodad(n('bridgeplanks'), sprites.wood_bridgeplanks, 0, -4, 0, mixFlags(EntityFlags.StaticY), mixFlags(EntityFlags.WalkableWater));
 export const bridgeplanksbottom = doodad(n('bridgeplanksbottom'), sprites.wood_bridgeplanksbottom, 0, -4, 0, mixFlags(EntityFlags.StaticY), mixFlags(EntityFlags.WalkableWater));
 
+export const bridgeperilaSmaller = doodad(n('bridgeperilaSmaller'), sprites.wood_bridgeperilaSmaller, 0, 25, 0, mixFlags(EntityFlags.StaticY), mixFlags(EntityFlags.WalkableWater));
+export const bridgebottomleftSmaller = doodad(n('bridgebottomleftSmaller'), sprites.wood_bridgebottomleftSmaller, 0, 2, 0, mixFlags(EntityFlags.StaticY), mixFlags(EntityFlags.WalkableWater));
+export const bridgebottomrightSmaller = doodad(n('bridgebottomrightSmaller'), sprites.wood_bridgebottomrightSmaller, 0, 2, 0, mixFlags(EntityFlags.StaticY), mixFlags(EntityFlags.WalkableWater));
+
 export const bridge1hole1 = doodad(n('bridge1hole1'), sprites.wood_bridgeplankhole1, 0, -4, 0, mixFlags(EntityFlags.StaticY));
 export const bridge1hole2 = doodad(n('bridge1hole2'), sprites.wood_bridgeplankhole2, 0, -4, 0, mixFlags(EntityFlags.StaticY));
 export const bridge1hole3 = doodad(n('bridge1hole3'), sprites.wood_bridgeplankhole3, 0, -4, 0, mixFlags(EntityFlags.StaticY));
@@ -1930,6 +1934,7 @@ export const tileDock5 = doodad(n('tileDock5'), sprites.building_dock2_tile5, 0,
 export const tileDock6 = doodad(n('tileDock6'), sprites.building_dock2_tile6, 0, -12, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater));
 
 export const buldingColtscouts = doodad(n('buldingColtscouts'), sprites.building_coltscouts_house, 76, 169, 0);
+export const buldingColtscouts2 = doodad(n('buldingColtscouts2'), sprites.building_coltscouts_house2, 76, 169, 0);
 //export const saloonDrinksShelf = doodad(n('saloonDrinksShelf'), sprites.saloonshelf, 83, 83, 0, mixColliderRect(-96, -14, 190, 17, true));
 
 export const buildingMill1 = doodad(n('buildingMill1'), sprites.mill1, 76, 112, 0, mixColliderRect(-84, -46, 118, 48, true), mixFlags(EntityFlags.SeeThrough));

@@ -1,7 +1,7 @@
 import { removeEntity, forEachRegion, removeEntityDirectly, addEntity, getRegionBoundsCords } from '../worldMap';
 import { caveEPlanks1, caveEPlanks2, tent1top1, tent1top2, tent1top3, tent1topcut1a, tent1topcut2a, tent1topcut3a, tent1topcut1, tent1topcut2,
 	tent1topcut3, pierPier, tent3top, tent2bottom, campfireOn, tower4overlay, cliffWall1, cliffWall2, cliffWall3, cliffWallDiag1,
-	cliffWallDiag2, bridgeperila, manhole, farmhouseKryltso } from '../../common/entities';
+	cliffWallDiag2, bridgeperila, manhole, farmhouseKryltso, bridgeperilaSmaller } from '../../common/entities';
 import { random, clamp, sampleSize } from '../../lodash';
 import { PonyTownGame } from '../game';
 import { Entity, Region, GraphicsQuality, WorldMap, WeatherHandler, WeatherDetails, PaletteSpriteBatch, Camera } from '../../common/interfaces/interfaces';
@@ -44,6 +44,7 @@ const doNotSpawnRainDropletsOn = [
 	tent1topcut2.type,
 	tent1topcut3.type,
 	bridgeperila.type,
+	bridgeperilaSmaller.type,
 	manhole.type,
 	caveEPlanks1.type,
 	caveEPlanks2.type,
