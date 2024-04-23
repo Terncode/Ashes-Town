@@ -8,7 +8,7 @@ import * as entities from '../../common/entities';
 import {
 	addSpawnPointIndicators, pickEntity,
 	pickCap, pickCapPurse, pickCapMedkit, createRadroach, removeSeasonalObjects,
-	cycleEntity, pickUpEntity, createAnimatedSkeleton, createLandmine, convertToKillable, mainMinimapMap, createAddToMap, createKuler } from './utils/mapUtils';
+	cycleEntity, pickUpEntity, createAnimatedSkeleton, createLandmine, convertToKillable, mainMinimapMap, createAddToMap, createKuler, createBoomgate } from './utils/mapUtils';
 import {
 	createWoodenFenceMaker, createBarberedFence, createParkFenceMaker, createStoneWallFenceMaker, createSignWithText, createCoolDownGive
 } from '../controllerUtils';
@@ -3079,9 +3079,10 @@ export function createMainMap(world: World): ServerMap {
 	barracks(18, 26.5, add);
 
 	add(entities.guardpost1(39.344, 43));
-	add(entities.guardpostBlockFront(40.313, 45));
+	//add(entities.guardpostBlockFront(40.313, 45));
 	add(entities.guardpost2(39.344, 41));
 	add(entities.guardpost3(39.344, 43));
+	createBoomgate(38.875, 41, 40.313, 45, world, map, 0, 0, false);
 
 	add(entities.trashcontainer1(35.46875, 21));
 	add(entities.crateEnclave(33.625, 20.625));
@@ -3267,8 +3268,9 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.guardpost1(64.375, 218));
 	add(entities.guardpost2(64.375, 216));
 	add(entities.guardpost3(64.375, 218));
-	add(entities.guardpostBlockFront(65.375, 219));
-	add(entities.guardpostBlockBack(70.1875, 219));
+	//add(entities.guardpostBlockFront(65.375, 219));
+	//add(entities.guardpostBlockBack(70.1875, 219));
+	createBoomgate(63.875, 216, 65.375, 219, world, map, 70.1875, 219, true);
 	//add(setFacingRight(entities.guardpostBlock(70, 219)));
 	dock(45, 170.5, add);
 	dock(52, 170.5, add);
