@@ -15,7 +15,7 @@ import { LightController, UpdateController } from '../controllers';
 import { resetRegionUpdates } from '../serverRegion';
 import { point, random, sample } from '../../common/utils';
 import { ParticleRadiationAnimation } from '../../common/entities';
-import { partyhouse, pierBridge, tentTriangle, woodenbridge, tentLong, xmasTree } from '../mapBuildings';
+import { partyhouse, pierBridge, tentTriangle, bridgeWood, tentLong, xmasTree } from '../mapBuildings';
 import { getNextToyOrExtra } from '../toysServer';
 import { Season, Holiday, MapType } from '../../common/interfaces/commonInterfaces';
 import { setOverrideZ } from '../../common/entities/entityUtils';
@@ -332,7 +332,7 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	add(entities.muffin1(32.188, 43.000));
 	add(entities.bedroll(29.719, 43));
 
-	woodenbridge(19, 35.584, add);
+	bridgeWood(19, 35.584, add);
 
 	add(entities.benchtableBenchRuined(26.5, 18.25));
 	add(entities.benchtableTableRuined(26.5, 20.5));

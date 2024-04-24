@@ -11,7 +11,7 @@ import {
 } from './utils/mapUtils';
 import {
 	cargoVOpen,
-	placeInRow, tentLong, train, trainbridge, woodenbridgeSmaller, xmasTreeStable,
+	placeInRow, tentLong, train, trainbridge, bridgeWoodSmaller, buildingColtscouts,
 } from '../mapBuildings';
 import {
 	createSign, createSignWithText, /*createAddLight,*/
@@ -1355,7 +1355,7 @@ export function createCopyMainMap(world: World): ServerMap {
 	add(entities.table2wide(25, 63));
 
 
-	add(entities.buldingColtscouts(176, 5));
+	//add(entities.buildingColtscouts(176, 5));
 
 
 	add(entities.buildingTrainStationMain(176, 21));
@@ -1584,7 +1584,7 @@ export function createCopyMainMap(world: World): ServerMap {
 
 	trainbridge(142, 56, false, add);
 
-	woodenbridgeSmaller(50, 50, add);
+	bridgeWoodSmaller(50, 50, add);
 
 	function addTree(x: number, y: number, variant: number, web = false, spider = false) {
 		addEntities(entities.tree(x, y, variant, web, spider));
@@ -1871,7 +1871,10 @@ export function createCopyMainMap(world: World): ServerMap {
 		add(entities.cliffFix(102.03125, 92.208));
 	}
 
-	xmasTreeStable(100, 100, add);
+	//xmasTreeStable(100, 100, add);
+
+	buildingColtscouts(100, 100, add, true);
+	buildingColtscouts(110, 100, add, false);
 
 	tentLong(140, 109, add);
 	const entityWeapons = [

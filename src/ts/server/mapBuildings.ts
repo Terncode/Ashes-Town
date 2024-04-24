@@ -289,27 +289,27 @@ export function antennae (x: number, y: number, sputnik: boolean, tall: boolean,
 	}
 }
 
-export function woodenbridge(x: number, y: number, add: AddFunction) {
+export function bridgeWood(x: number, y: number, add: AddFunction) {
 	const a = 1.334;
 	const b = 0.125;
-	add(entities.bridgeplanks(x, y - b));
-	add(entities.bridgeplanks(x, y - b + a));
-	add(entities.bridgeplanks(x, y - b + a * 2));
-	add(entities.bridgeplanks(x, y - b + a * 3));
-	add(entities.bridgeplanks(x, y - b + a * 4));
-	add(entities.bridgeplanks(x, y - b + a * 5));
-	add(entities.bridgeplanks(x, y - b + a * 6));
-	add(entities.bridgeplanksbottom(x, y + 9.209));
+	add(entities.bridgeWoodPlanks(x, y - b));
+	add(entities.bridgeWoodPlanks(x, y - b + a));
+	add(entities.bridgeWoodPlanks(x, y - b + a * 2));
+	add(entities.bridgeWoodPlanks(x, y - b + a * 3));
+	add(entities.bridgeWoodPlanks(x, y - b + a * 4));
+	add(entities.bridgeWoodPlanks(x, y - b + a * 5));
+	add(entities.bridgeWoodPlanks(x, y - b + a * 6));
+	add(entities.bridgeWoodPlanksBottom(x, y + 9.209));
 
-	add(entities.bridgeperila(x - 0.3125, y + 0.0417));
-	add(entities.bridgebottomleft(x - 0.375, y - 0.25));
-	add(entities.bridgebottom(x - 0.3125, y + 8.917));
-	add(entities.bridgebottomright(x - 0.0625, y - 0.25));
+	add(entities.bridgeWoodPerila(x - 0.3125, y + 0.0417));
+	add(entities.bridgeWoodBottomLeft(x - 0.375, y - 0.25));
+	add(entities.bridgeWoodBottom(x - 0.3125, y + 8.917));
+	add(entities.bridgeWoodBottomRight(x - 0.0625, y - 0.25));
 
-	add(entities.bridgeperila(x + 3.3125, y + 0.0417));
-	add(entities.bridgebottomleft(x + 3.25, y - 0.25));
-	add(entities.bridgebottom(x + 3.3125, y + 8.917));
-	add(entities.bridgebottomright(x + 3.5625, y - 0.25));
+	add(entities.bridgeWoodPerila(x + 3.3125, y + 0.0417));
+	add(entities.bridgeWoodBottomLeft(x + 3.25, y - 0.25));
+	add(entities.bridgeWoodBottom(x + 3.3125, y + 8.917));
+	add(entities.bridgeWoodBottomRight(x + 3.5625, y - 0.25));
 
 	add(entities.bridge1hole3(x + 2.40625, y + 0.459));
 	add(entities.bridge1hole1(x + 0.25, y + 1.792));
@@ -328,25 +328,25 @@ export function woodenbridge(x: number, y: number, add: AddFunction) {
 	add(entities.collider2x3(x + 2.5, y + 7));
 }
 
-export function woodenbridgeSmaller(x: number, y: number, add: AddFunction) {
+export function bridgeWoodSmaller(x: number, y: number, add: AddFunction) {
 	const a = 1.334;
 	const b = 0.125;
-	add(entities.bridgeplanks(x, y - b));
-	add(entities.bridgeplanks(x, y - b + a));
-	add(entities.bridgeplanks(x, y - b + a * 2));
-	add(entities.bridgeplanks(x, y - b + a * 3));
-	add(entities.bridgeplanks(x, y - b + a * 4));
-	add(entities.bridgeplanksbottom(x, y + 6.583));
+	add(entities.bridgeWoodPlanks(x, y - b));
+	add(entities.bridgeWoodPlanks(x, y - b + a));
+	add(entities.bridgeWoodPlanks(x, y - b + a * 2));
+	add(entities.bridgeWoodPlanks(x, y - b + a * 3));
+	add(entities.bridgeWoodPlanks(x, y - b + a * 4));
+	add(entities.bridgeWoodPlanksBottom(x, y + 6.583));
 
-	add(entities.bridgeperilaSmaller(x - 0.3125, y + 0.0417));
-	add(entities.bridgebottomleftSmaller(x - 0.375, y - 0.25));
-	add(entities.bridgebottom(x - 0.3125, y + 6.25));
-	add(entities.bridgebottomrightSmaller(x - 0.0625, y - 0.25));
+	add(entities.bridgeWoodPerilaSmaller(x - 0.3125, y + 0.0417));
+	add(entities.bridgeWoodBottomLeftSmaller(x - 0.375, y - 0.25));
+	add(entities.bridgeWoodBottom(x - 0.3125, y + 6.25));
+	add(entities.bridgeWoodBottomRightSmaller(x - 0.0625, y - 0.25));
 
-	add(entities.bridgeperilaSmaller(x + 3.3125, y + 0.0417));
-	add(entities.bridgebottomleftSmaller(x + 3.25, y - 0.25));
-	add(entities.bridgebottom(x + 3.3125, y + 6.25));
-	add(entities.bridgebottomrightSmaller(x + 3.5625, y - 0.25));
+	add(entities.bridgeWoodPerilaSmaller(x + 3.3125, y + 0.0417));
+	add(entities.bridgeWoodBottomLeftSmaller(x + 3.25, y - 0.25));
+	add(entities.bridgeWoodBottom(x + 3.3125, y + 6.25));
+	add(entities.bridgeWoodBottomRightSmaller(x + 3.5625, y - 0.25));
 
 	//add(entities.bridge1hole3(x + 2.40625, y + 0.459));
 	//add(entities.bridge1hole1(x + 0.25, y + 1.792));
@@ -363,6 +363,18 @@ export function woodenbridgeSmaller(x: number, y: number, add: AddFunction) {
 	add(entities.collider2x3(x + 2.5, y + 2.75));
 	add(entities.collider2x3(x + 2.5, y + 4.625));
 	//add(entities.collider2x3(x + 2.5, y + 7));
+}
+
+export function buildingColtscouts(x: number, y: number, add: AddFunction, front?: boolean) {
+	if (front) {
+		add(entities.buildingColtscouts(x, y));
+		add(entities.collider4x4nofly(x - 3, y - 3.5));
+		add(entities.collider2x4nofly(x + 1, y - 3.5));
+	} else {
+		add(entities.buildingColtscouts2(x, y));
+		add(entities.collider4x4nofly(x - 2.75, y - 3.625));
+		add(entities.collider2x4nofly(x + 1, y - 3.625));
+	}
 }
 
 export function partyhouse(x: number, y: number, map: ServerMap, add: AddFunction) {

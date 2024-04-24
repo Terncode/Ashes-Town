@@ -26,10 +26,10 @@ import * as ctrl from '../controllers';
 import { FlyingCritterController } from '../controllers';
 import { isNight, isNightTime } from '../../common/timeUtils';
 import {
-	placeInRow, partyhouse, patrolStation, dock, tower, grave, woodenbridge, antennae, caveElevator,
+	placeInRow, partyhouse, patrolStation, dock, tower, grave, bridgeWood, antennae, caveElevator,
 	pierBridge, house2, house3, house4, house5, house7, barracks, tentLong, mill, farmbarn, farmhouse,
 	placeInColumn, placeInRowRandom, placeInColumnRandom, electrostation, tentTriangle, tentSquare,
-	cargoVOpen, cargoV, cargoH, trainbridge, xmasTree, xmasTreeStable, woodenbridgeSmaller
+	cargoVOpen, cargoV, cargoH, trainbridge, xmasTree, xmasTreeStable, bridgeWoodSmaller, buildingColtscouts
 } from '../mapBuildings';
 import { spawnGhoul, spawnDeathGrip } from '../serverUtils';
 import { dogDialogueFull, createRandomDialogue, } from '../dialogues';
@@ -1904,6 +1904,7 @@ export function createMainMap(world: World): ServerMap {
 
 	//wip
 	map.spawns.set('train', rect(262, 237, 2, 2));
+	map.spawns.set('qwe', rect(185, 110.5, 1, 1));
 
 	//floor top
 	map.spawns.set('motelOut6', rect(245.5, 29.5, 1, 0.2));
@@ -2967,7 +2968,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.dummy1x4(351, 77.5));
 
 	// !river town river camp
-	woodenbridge(114, 109, add);
+	bridgeWood(114, 109, add);
 	house3(90, 111.5, 'paleblue', false, true, true, add);
 	add(entities.triggerHouseDoor(90.65625, 111.625)).trigger = (_, client) => goToMap(world, client, 'mischouseinterior3');
 	house5(110, 123, add);
@@ -3682,7 +3683,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.buildingMotelSignName2(252.625, 26.375));
 	add(entities.buildingMotelSignBillboard(250.094, 59.583));
 	add(entities.buildingMotelSignHighway(285.313, 15.5));
-	add(entities.buildingMotelSignHighway(329, 101));
+	add(entities.buildingMotelSignHighway(328, 77));
 
 
 	if (BETA) {
@@ -4373,9 +4374,26 @@ export function createMainMap(world: World): ServerMap {
 	benchBack(261.75, 143, 'any');
 	benchBack(244.5, 149, 'any');
 	benchSide(230.5, 141, 'clean', 'left');
-	benchSide(215.5, 116, 'any', 'left');
+	//benchSide(215.5, 116, 'any', 'left');
 	benchFront(227.5, 94.75, 'broken');
 	benchSide(243.75, 88.5, 'any', 'left');
+
+	const lala = 10;
+	const alal = -4;
+	addScreen(entities.bridgeParkBottom(6910, 2838));
+	addScreen(entities.bridgeParkBottom(7064, 2838));
+	addScreen(entities.bridgeParkBottomLeft(6908, 2688 - lala));
+	addScreen(entities.bridgeParkBottomLeft(7062, 2688 - lala));
+	addScreen(entities.bridgeParkBottomRight(6918, 2688 - lala));
+	addScreen(entities.bridgeParkBottomRight(7072, 2688 - lala));
+	addScreen(entities.bridgeParkPerila(7064, 2696 - lala));
+	addScreen(entities.bridgeParkPerila(6910, 2696 - lala));
+	addScreen(entities.bridgeParkPlanks(6920, 2678 + alal));
+	addScreen(entities.bridgeParkPlanks(6920, 2678+32 + alal));
+	addScreen(entities.bridgeParkPlanks(6920, 2678+32*2 + alal));
+	addScreen(entities.bridgeParkPlanks(6920, 2678+32*3 + alal));
+	addScreen(entities.bridgeParkPlanks(6920, 2678+32*4 + alal));
+	addScreen(entities.bridgeParkPlanks(6920, 2822 + alal));
 
 	// !bottom left island camp
 	tentTriangle(9.5, 248, 'brown', 'up', add);
@@ -7706,7 +7724,7 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.pine4(344.188, 58.417, 0));
 		add(entities.pine4(333.375, 58.208, 0));
 		add(entities.pine4(333.781, 69.25, 0));
-		add(entities.pine4(328.125, 76.25, 0));
+		//add(entities.pine4(328.125, 76.25, 0));
 		add(entities.pine4(330.125, 97.917, 0));
 		add(entities.pine4(338.313, 108.292, 0));
 		add(entities.pine4(344.688, 117.333, 0));
@@ -9855,20 +9873,25 @@ export function createMainMap(world: World): ServerMap {
 	addCampfireHam(127, 197.75);
 
 	//!coltscouts
-	woodenbridgeSmaller(182.825, 84.625, add);
+	bridgeWoodSmaller(182.825, 84.625, add);
 	addScreen(entities.benchSeatH4(6143, 3338));
 	addScreen(entities.benchSeatH5(6241, 3334));
 	tentTriangle(174, 104, 'brown', 'down', add);
 	tentTriangle(167, 107, 'blue', 'down', add);
 	tentTriangle(169, 118, 'green', 'up', add);
-	add(entities.buldingColtscouts(187.5, 103.875));
-	add(entities.buldingColtscouts2(192.275, 108.25));
-	add(entities.buldingColtscouts2(192.375, 112.625));
+	buildingColtscouts(187.5, 103.875, add, true);
+	buildingColtscouts(192.275, 108.25, add, false);
+	buildingColtscouts(192.375, 112.625, add, false);
 	tentSquare(196, 115.5, 'green', false, add);
 	addCampfireHam(182.25, 111.25);
-	add(entities.cargoTent(193.375, 115.125));
-	add(entities.cargoTentPole(192.688, 112.667));
-	add(entities.cargoTentPole(192.688, 115.083));
+	add(entities.cargoTent(193.375, 115.375));
+	add(entities.cargoTentPole(192.688, 112.875));
+	add(entities.cargoTentPole(192.688, 115.292));
+	add(entities.coltscoutsFlag(177.25, 107));
+	addScreen(entities.sewersBed4(5795, 2701));
+	addScreen(entities.benchSeatV4(5754, 2625));
+	addScreen(entities.benchSeatV6(5912, 2625));
+	addScreen(entities.sewersBed3(5801, 2581));
 
 	add(entities.rock7(162.594, 105.208));
 	add(entities.rock6(163.25, 105.542));
@@ -9880,7 +9903,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.rock1(197.5, 100));
 	add(entities.rock1(189, 104.25));
 	add(entities.rock2(166, 107.208));
-	add(entities.rock2(194.406, 115.542));
+	add(entities.rock2(194.375, 115.625));
 
 	add(entities.pine(179.219, 132.75, 0));
 	add(entities.pine(175.063, 121.292, 1));
