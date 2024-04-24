@@ -1005,7 +1005,7 @@ export function createBoomgate(xButton: number, yButton: number, xGate: number, 
 				}
 			}
 			if (extra) {
-				const cRefExtra =  colliderExtra = world.addEntity(entities.boomgateCollider(xGateExtra, yGateExtra), map);
+				const cRefExtra =  colliderExtra = world.addEntity(entities.boomgateCollider(xGateExtra - 1, yGateExtra), map);
 				colliderExtra.trigger = triggerLogic;
 				if (cRefExtra.region) { // fallback server side logic to get player off the trigger
 					for (const client of cRefExtra.region.subClients) {
