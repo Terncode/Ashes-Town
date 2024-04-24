@@ -2054,3 +2054,16 @@ export const boomgateCollider = registerMix(n('boomgateCollider'), mixColliderRe
 
 export const coltscoutsFlag = doodad(n('coltscoutsFlag'), sprites.building_coltscouts_flag, 6, 144, 0,
 	mixColliderRounded(-15, -8, 31, 12, 5));
+
+export const playgroundWheel = doodad(n('playgroundWheel'), sprites.playground_wheel, 43, 11, 0,
+	//mixColliderRounded(-15, -8, 31, 12, 5)
+);
+export const playgroundSlide = doodad(n('playgroundSlide'), sprites.playground_slide, 57, 78, 0,
+	//mixColliderRounded(-15, -8, 31, 12, 5)
+);
+export const playgroundSeesaw = doodad(n('playgroundSeesaw'), sprites.playground_seesaw, 52, 41, 0,
+	//mixColliderRounded(-15, -8, 31, 12, 5)
+);
+export const playgroundSandbox = doodad(n('playgroundSandbox'), sprites.playground_sandbox, 43, 64, 0,
+	//mixColliderRounded(-15, -8, 31, 12, 5)
+);

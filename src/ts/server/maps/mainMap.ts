@@ -3698,6 +3698,11 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.triggerPlatform(247.875, 28.834)).trigger = (_, client) => goToMap(world, client, 'motel', 'motelRoom7');
 		add(entities.triggerPlatform(252, 28.834)).trigger = (_, client) => goToMap(world, client, 'motel', 'motelRoom8');
 		add(entities.triggerPlatform(254.375, 28.834)).trigger = (_, client) => goToMap(world, client, 'motel', 'motelRoom9');
+
+		addScreen(entities.playgroundSandbox(8113, 977));
+		addScreen(entities.playgroundSeesaw(8109, 901));
+		addScreen(entities.playgroundSlide(7985, 915));
+		addScreen(entities.playgroundWheel(7988, 928));
 	}
 
 
