@@ -3020,7 +3020,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.barrel1khakiTall(112, 118.542));
 
 	// !military base
-	add(entities.signStopStanding(47.59375, 65.875));
+	add(entities.signStopStanding1(47.59375, 65.875));
 	cargoH(29.3125, 39.625, 'red', false, add);
 	cargoH(32.6875, 39.625, 'green', true, add);
 	cargoV(35.3125, 39.5, 'blue', false, add);
@@ -9865,6 +9865,126 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.buldingColtscouts2(192.275, 108.25));
 	add(entities.buldingColtscouts2(192.375, 112.625));
 	tentSquare(196, 115.5, 'green', false, add);
+	addCampfireHam(182.25, 111.25);
+	add(entities.cargoTent(193.375, 115.125));
+	add(entities.cargoTentPole(192.688, 112.667));
+	add(entities.cargoTentPole(192.688, 115.083));
+
+	add(entities.rock7(162.594, 105.208));
+	add(entities.rock6(163.25, 105.542));
+	add(entities.rock5(188.219, 93.333));
+	add(entities.rock4(179.719, 138.458));
+	add(entities.rock7(181.969, 136.583));
+	add(entities.rock2(182.750, 136.667));
+	add(entities.rock1(195.719, 130.917));
+	add(entities.rock1(197.5, 100));
+	add(entities.rock1(189, 104.25));
+	add(entities.rock2(166, 107.208));
+	add(entities.rock2(194.406, 115.542));
+
+	add(entities.pine(179.219, 132.75, 0));
+	add(entities.pine(175.063, 121.292, 1));
+	add(entities.pine(187.813, 92.625, 1));
+	add(entities.pine(165.844, 94.833, 0));
+	add(entities.pine(180.781, 97.208, 0));
+	add(entities.pine(196.063, 105.083, 1));
+	add(entities.pine(206.75, 115.042, 1));
+	add(entities.pine(195.906, 125.625, 0));
+	add(entities.pine(199.031, 129.667, 1));
+
+	add(entities.tree5(184.781, 134.25, 0));
+	add(entities.tree5(179.094, 137.542, 0));
+	add(entities.tree5(191.938, 131.875, 1));
+	add(entities.tree5(200.938, 117.125, 0));
+	add(entities.tree5(196.938, 106.417, 1));
+	add(entities.tree5(182.125, 92.5, 0));
+	add(entities.tree5(171.75, 105.042, 0));
+	add(entities.tree5(161.75, 98.167, 1));
+	add(entities.tree5(173.031, 92.792, 1));
+	add(entities.tree5(163.156, 121.042, 1));
+	add(entities.tree5(176.156, 123.708, 0));
+
+	add(entities.tree8(160.625, 100.083, 0));
+	add(entities.tree8(162.125, 113.333, 0));
+	add(entities.tree8(168.094, 118.833, 1));
+	add(entities.tree8(170.969, 130.292, 1));
+	add(entities.tree8(182.719, 132.917, 0));
+	add(entities.tree8(188.844, 129.875, 1));
+	add(entities.tree8(198.469, 121.583, 1));
+	add(entities.tree8(203.719, 111.333, 0));
+	add(entities.tree8(191.188, 94.458, 1));
+	add(entities.tree8(190.75, 100.083, 1));
+	add(entities.tree8(176.844, 93.875, 0));
+	add(entities.tree8(178.844, 105.083, 0));
+	add(entities.tree8(176.875, 114.792, 0));
+	add(entities.tree8(182.75, 121.375, 1));
+	add(entities.tree8(172.875, 99.75, 1));
+
+	add(entities.tree4(166.969, 96.833, 1));
+	add(entities.tree4(176.094, 97.042, 0));
+	add(entities.tree4(172.906, 117.875, 1));
+	add(entities.tree4(181.688, 122.75, 0));
+	add(entities.tree4(185.563, 137.417, 0));
+	add(entities.tree4(178.781, 142.083, 1));
+	add(entities.tree4(173.969, 134.208, 1));
+	add(entities.tree4(201.844, 124.833, 0));
+	add(entities.tree4(195.063, 129.875, 1));
+	add(entities.tree4(197.969, 109.167, 0));
+	add(entities.tree4(194.188, 97, 1));
+	add(entities.tree4(185.156, 97.958, 1));
+	add(entities.tree4(161.969, 103.958, 1));
+	add(entities.pine4(160.969, 114.958, 0));
+	add(entities.pine4(168.906, 119.542, 0));
+	add(entities.pine4(176.094, 128.958, 0));
+	add(entities.pine4(171.813, 131.167, 0));
+	add(entities.pine4(190.156, 134.125, 0));
+	add(entities.pine4(195.563, 110.167, 0));
+	add(entities.pine4(199.938, 104.833, 0));
+	add(entities.pine4(180.031, 101.792, 0));
+	add(entities.pine4(171.188, 94.375, 0));
+	add(entities.pine4(170.531, 106.042, 0));
+	add(entities.pine4(188.031, 115.167, 0));
+	add(entities.pine3(171.969, 123.208, 0));
+	add(entities.pine3(165.813, 127.167, 0));
+	add(entities.pine3(180.031, 118.125, 0));
+	add(entities.pine3(187.375, 123, 0));
+	add(entities.pine3(183.813, 139.458, 0));
+	add(entities.pine3(187.969, 141, 0));
+	add(entities.pine3(200.719, 127.542, 0));
+	add(entities.pine3(204.5, 114.167, 0));
+	add(entities.pine3(197.875, 99.167, 0));
+	add(entities.pine3(184.125, 102.208, 0));
+	add(entities.pine3(174.438, 98.083, 0));
+	add(entities.pine3(164.781, 98.625, 0));
+	add(entities.pine3(174.906, 135.917, 0));
+
+	add(entities.tree7(164.125, 125.208, 0));
+	add(entities.tree7(178.156, 119.458, 0));
+	add(entities.tree7(190.25, 120.167, 1));
+	add(entities.tree7(190.938, 135.708, 1));
+	add(entities.tree7(196.844, 96.917, 1));
+	add(entities.tree7(169.844, 95.625, 0));
+	add(entities.tree7(178.656, 98.125, 1));
+	add(entities.tree7(164.063, 103.25, 0));
+	add(entities.tree7(166.063, 110.833, 1));
+	add(entities.tree7(183.781, 127, 0));
+
+	add(entities.tree3(179.688, 91.833));
+	add(entities.tree3(169.688, 100.792));
+	add(entities.tree3(169.688, 124.583));
+	add(entities.tree3(188.406, 116.125));
+	add(entities.tree3(200.938, 106.917));
+	add(entities.tree3(186.344, 96.917));
+	add(entities.tree3(174.844, 140.208));
+	add(entities.tree2(184.25, 129.083));
+	add(entities.tree2(186.719, 119.917));
+	add(entities.tree2(184.75, 104.208));
+	add(entities.tree2(173.844, 94.167));
+	add(entities.tree2(163.563, 97.375));
+	add(entities.tree2(164, 106.875));
+	add(entities.tree2(172.938, 126.083));
+	add(entities.tree2(185.938, 143.083));
+	add(entities.tree2(181.531, 137));
 
 	//! camp near saloon
 	const moveX1 = 62;
