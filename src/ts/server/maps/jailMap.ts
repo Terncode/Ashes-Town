@@ -2,7 +2,7 @@ import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators, createAddToMap, mainMinimapMap } from './utils/mapUtils';
+import { addSpawnPointIndicators, createAddToMap, createKuler, mainMinimapMap } from './utils/mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { UpdateController, WallController } from '../controllers';
 import { ServerFlags, TileType, WallType } from '../../common/interfaces/interfaces';
@@ -191,7 +191,7 @@ export function createJailMap(world: World): ServerMap {
 
 	add(entities.jailDoorwayWall(4.938, 13.125));
 
-	add(entities.kuler(11.5, 20.75));
+	createKuler(11.5, 20.75, add);
 	add(entities.powergenerator1(27.28125, 19.5));
 
 	addScreen(setOverrideZ(entities.radio1(869, 154), 58));
