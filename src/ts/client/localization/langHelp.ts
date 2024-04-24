@@ -354,7 +354,7 @@ export const lPvP5 = DefinedLocalization.define({
 
 export const lCaps1 = DefinedLocalization.define({
 	default: 'Our currency are purple Sparkle Cola bottlecaps. The amount of caps you have is displayed in top-right.',
-	ru: 'Игровая валюта — это фиолетовые крышечки напитка Sparkle Cola. Количество вашех крышек отображается в игре сверху справа.'
+	ru: 'Игровая валюта — это фиолетовые крышечки напитка Sparkle Cola. Количество ваших крышек отображается в игре сверху справа.'
 });
 export const lCaps2 = DefinedLocalization.define({
 	default: 'Caps spawn randomly on the main map. The higher amount of players is present on the main map, the higher the chance of a higher level of pickable caps spawning.',
@@ -383,7 +383,7 @@ export const lTrade2 = DefinedLocalization.define({
 });
 export const lTrade3 = DefinedLocalization.define({
 	default: 'Once you initiate or accept a trade with a player, a trading window will open. On the top you will see what items or amount of caps that player is willing to provide. On the bottom, you will see your inventory. To put your items for a trade, you need to click an item in your inventory. To increase amount of caps you want to provide, use buttons with numbers on them. Number in top-right displays amount of caps you currently have.',
-	ru: 'После начала или подтверждения обмена с игроком, откроется окно торговли. Сверху вы увидите, какие свои предметы или количество своих крышек другой игрок предлагает для обмена. Снизу будет ваш собственный инвентарь. Чтобы предложить свои предметы, нажмите на них. Чтобы увеличить количество своих предлагаемых крышек, используйте кнопки с числами. Число сверху-справа показывает количество вашех крышек на данный момент.'
+	ru: 'После начала или подтверждения обмена с игроком, откроется окно торговли. Сверху вы увидите, какие свои предметы или количество своих крышек другой игрок предлагает для обмена. Снизу будет ваш собственный инвентарь. Чтобы предложить свои предметы, нажмите на них. Чтобы увеличить количество своих предлагаемых крышек, используйте кнопки с числами. Число сверху-справа показывает количество ваших крышек на данный момент.'
 });
 export const lTrade4 = DefinedLocalization.define({
 	default: 'After both parties accept the trade, you and the other player will exchange items/caps.',
@@ -421,7 +421,7 @@ export const lOther1 = DefinedLocalization.define({
 });
 export const lOther2 = DefinedLocalization.define({
 	default: 'click on the Pipbuck icon in top-right. You can drag the map to look around it. Using mouse wheel or magnifying glass buttons will zoom/unzoom your map. If you lose track of your own position while looking at the map, crosshair button will center the map on you. Hovering over map icons will display names of locations/entrable areas.',
-	ru: 'нажмите на иконку Пипбака сверху справа. Вы можете перемещать карту, удерживая её. Колёсико мыши и кнопки лупы увеличат/умеьшат размер карты. Если вы потеряете собственную позицию смотря на карту, кнопка с прицелом отцентрирует карту на вашем местоположении. Перемещение курсора на иконки карты покажут название мест/отдельных локаций.'
+	ru: 'нажмите на иконку Пипбака сверху справа. Вы можете перемещать карту, удерживая её. Колёсико мыши и кнопки лупы увеличат/уменьшат размер карты. Если вы потеряете собственную позицию смотря на карту, кнопка с прицелом отцентрирует карту на вашем местоположении. Перемещение курсора на иконки карты покажут название мест/отдельных локаций.'
 });
 export const lOther3 = DefinedLocalization.define({
 	default: 'Every April Fools day, Halloween and Christmas/New Years, we host unique event-related updates, during which you will have lots of fun, and sometimes may even get some very rare, unique items!',
