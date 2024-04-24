@@ -135,7 +135,7 @@ export const jackoLantern = collectable(
 	mixFlags(EntityFlags.OnOff));
 
 
-export const baseballbatxmas = doodad(n('xmasbaseballbat'), sprites.wepmelxmas_baseballbat1, 0, 0, 0, mixPickable(14, 40));
+export const baseballbatxmas = doodad(n('xmasbaseballbat'), sprites.wepmelxmas_baseballbat1, 0, 0, 0, mixPickable(8, 39));
 export const xmascandystick1 = doodad(n('xmascandystick1'), sprites.wepmelxmas_candystick1, 0, 0, 0, mixPickable(17, 41));
 export const xmascandystick2 = doodad(n('xmascandystick2'), sprites.wepmelxmas_candystick2, 0, 0, 0, mixPickable(17, 41));
 export const xmasgolfclub = doodad(n('xmasgolfclub'), sprites.wepmelxmas_golfclub, 0, 0, 0, mixPickable(10, 38));

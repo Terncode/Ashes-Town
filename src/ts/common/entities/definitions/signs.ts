@@ -68,7 +68,9 @@ export const directionSignDownsRight = times(5, i => registerMix(n(`direction-si
 */
 
 export const signStop = doodad(n('signStop'), sprites.signs_stopsign, 0, 55, 0, mixOrder(1));
-export const signStopStanding = doodad(n('signStopStanding'), sprites.wepmel$decorations_signStopStanding, 9, 57, 0, mixColliderRounded(-12, -2, 28, 10, 4));
+export const signStopStanding1 = doodad(n('signStopStanding1'), sprites.wepmel$decorations_signStopStanding1, 10, 63, 0, mixColliderRounded(-12, 1, 28, 5, 4));
+export const signStopStanding2 = doodad(n('signStopStanding2'), sprites.wepmel$decorations_signStopStanding2, 10, 63, 0, mixColliderRounded(-12, 1, 28, 5, 4));
+export const signStopStanding3 = doodad(n('signStopStanding3'), sprites.wepmel$decorations_signStopStanding3, 10, 63, 0, mixColliderRounded(-12, 1, 28, 5, 4));
 export const signArea = doodad(n('signArea'), sprites.signs_area, 14, 67, 0, mixColliderRect(-23, 1, 54, 3), mixOrder(1));
 export const railroadSign = doodad(n('railroadSign'), sprites.railroadSign, 9, 57, 0, mixColliderRounded(-12, -2, 28, 10, 4));
 export const railroadSignBack = doodad(n('railroadSignBack'), sprites.railroadSignBack, 9, 57, 0, mixColliderRounded(-12, -2, 28, 10, 4));

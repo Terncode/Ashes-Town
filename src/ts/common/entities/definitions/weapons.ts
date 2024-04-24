@@ -42,13 +42,13 @@ export const sparkleSign = doodad(n('sparkleSign'), sprites.wepmel$blunt_sparkle
 	mixPickable(25, 41),
 	mixLightSprite(sprites.light_sparklesign, 0x8d2fadff, 35, 16),
 	mixLight(0xa65b98ff, 27, -1, 100, 120));
-export const stopsign = doodad(n('stopsign'), sprites.wepmel$blunt_stopsign, 36, 11, 0, mixPickable(26, 42));
+export const stopsign = doodad(n('stopsign'), sprites.wepmel$blunt_stopsign, 36, 11, 0, mixPickable(17, 43));
 export const razor = doodad(n('razor'), sprites.wepmel$sharp_razor, 10, 0, 0, mixPickable(27, 41));
 export const machetev1 = doodad(n('machetev1'), sprites.wepmel$sharp_machetev1, 13, 1, 0, mixPickable(23, 42));
 export const machetev2 = doodad(n('machetev2'), sprites.wepmel$sharp_machetev2, 13, 1, 0, mixPickable(24, 42));
 export const fireaxe = doodad(n('fireaxe'), sprites.wepmel$sharp_fireaxe, 16, 7, 0, mixPickable(30, 41));
-export const baseballbat1 = doodad(n('baseballbat1'), sprites.wepmel$blunt_baseballbat1, 0, 0, 0, mixPickable(14, 40));
-export const baseballbat2 = doodad(n('baseballbat2'), sprites.wepmel$blunt_baseballbat2, 0, 0, 0, mixPickable(14, 38));
+export const baseballbat1 = doodad(n('baseballbat1'), sprites.wepmel$blunt_baseballbat1, 0, 0, 0, mixPickable(8, 39));
+export const baseballbat2 = doodad(n('baseballbat2'), sprites.wepmel$blunt_baseballbat2, 0, 0, 0, mixPickable(8, 38));
 export const board1 = doodad(n('board1'), sprites.wepmel$blunt_board1, 0, 0, 0, mixPickable(12, 40));
 export const board2 = doodad(n('board2'), sprites.wepmel$blunt_board2, 0, 0, 0, mixPickable(12, 38));
 export const cleaver = doodad(n('cleaver'), sprites.wepmel$sharp_cleaver, 0, 0, 0, mixPickable(17, 40));
@@ -92,7 +92,7 @@ export const meleeBotEvSh = doodad(n('meleeBotEvSh'), sprites.wepmel_bottle_ever
 export const meleeBotVod = doodad(n('meleeBotVod'), sprites.wepmel_bottle_vodka, 8, 4, 0, mixPickable(27, 44));
 export const meleeBotVodSh = doodad(n('meleeBotVodSh'), sprites.wepmel_bottle_vodkashattered, 8, 4, 0, mixPickable(27, 44));
 export const xmasknifeSpear = doodad(n('xmasknifespear'), sprites.wepmelxmas_knifespear, 0, 0, 0, mixPickable(-9, 39), mixLightSprite(sprites.light_xmas_knifespear, WHITE, 0, 0));
-export const xmasstopsign = doodad(n('xmasstopsign'), sprites.wepmelxmas_stopsign, 0, 0, 0, mixPickable(-10, 31), mixLightSprite(sprites.light_xmas_stopsign, WHITE, 0, 0));
+export const xmasstopsign = doodad(n('xmasstopsign'), sprites.wepmelxmas_stopsign, 0, 0, 0, mixPickable(-19, 30), mixLightSprite(sprites.light_xmas_stopsign, WHITE, 0, 0));
 
 export const gunBullet = doodad(n('gunBullet'), sprites.weprangprojectiles_bullet, 8, 31, 0, mixLightSprite(sprites.light_gunBullet, 0xf3bb2bff, 0, 31), statY);
 export const gunBulletLaser = doodad(n('gunBulletLaser'), sprites.weprangprojectiles_laser, 97, 31, 0, mixLight(0xa1051f20, 50, 30, 250, 22), mixLightSprite(sprites.light_gunBulletLaser, 0xff0000ff, 97, 31), statY);
