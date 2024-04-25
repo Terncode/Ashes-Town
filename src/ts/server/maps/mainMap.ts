@@ -1313,43 +1313,41 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.bloodStatue(261.4375, 125.84));
 		add(entities.bloodStatueDrip(261.4375, 125.84));
 
-		add(entities.jacko65(157.96875, 55.042));
-		add(entities.jacko75(14.1875, 6.125));
-		add(entities.jacko54(36.125, 21.083));
-		add(entities.jacko90(40.03125, 43));
-		add(entities.jacko90(78.6875, 89.208));
-		add(entities.jacko32(94.71875, 82.625));
-		add(entities.jacko75(112.0625, 118.792));
-		add(entities.jacko27(84.03125, 131.042));
-		add(entities.jacko54(65.28125, 168.792));
-		add(entities.jacko65(41.125, 174.458));
-		add(entities.jacko75(23.53125, 185.167));
-		add(entities.jacko47(57.46875, 193.5));
-		add(entities.jackoOn(4.8125, 238.875));
-		add(entities.jacko32(51.0625, 270.292));
-		add(entities.jacko65(140.4375, 277.667));
-		add(entities.jacko62(305.15625, 280.5));
-		add(entities.jacko65(342.625, 251.042));
-		add(entities.jacko54(348.03125, 177.125));
-		add(entities.jacko75(342.59375, 79.5));
+		addScreen(setOverrideZ(entities.jackoOnNoCollider(5055, 1321), 61));
+		addScreen(setOverrideZ(entities.jackoOnNoCollider(454, 147), 72));
+		addScreen(setOverrideZ(entities.jackoOnNoCollider(1156, 505), 46));
+		addScreen(setOverrideZ(entities.jackoOnNoCollider(1281, 1032), 89));
+		addScreen(setOverrideZ(entities.jackoOnNoCollider(2518, 2140), 89));
+		addScreen(setOverrideZ(entities.jackoOnNoCollider(3031, 1983), 20));
+		addScreen(setOverrideZ(entities.jackoOnNoCollider(3586, 2851), 71));
+		addScreen(setOverrideZ(entities.jackoOnNoCollider(2689, 3145), 14));
+		addScreen(setOverrideZ(entities.jackoOnNoCollider(2089, 4051), 46));
+		addScreen(setOverrideZ(entities.jackoOnNoCollider(1316, 4186), 59));
+		addScreen(setOverrideZ(entities.jackoOnNoCollider(753, 4444), 65));
+		addScreen(setOverrideZ(entities.jackoOnNoCollider(1839, 4644), 38));
+		addScreen(entities.jackoOnNoCollider(154, 5733));
+		addScreen(setOverrideZ(entities.jackoOnNoCollider(1634, 6487), 20));
+		addScreen(setOverrideZ(entities.jackoOnNoCollider(4494, 6664), 59));
+		addScreen(setOverrideZ(entities.jackoOnNoCollider(9765, 6732), 56));
+		addScreen(setOverrideZ(entities.jackoOnNoCollider(10964, 6025), 60));
+		addScreen(setOverrideZ(entities.jackoOnNoCollider(11137, 4251), 46));
+		addScreen(setOverrideZ(entities.jackoOnNoCollider(10963, 1908), 71));
+		addScreen(setOverrideZ(entities.jackoOnNoCollider(9528, 1464), 15));
+		addScreen(setOverrideZ(entities.jackoOnNoCollider(7418, 853), 38));
+		addScreen(setOverrideZ(entities.jackoOnNoCollider(6192, 112), 38));
+		addScreen(setOverrideZ(entities.jackoOnNoCollider(5138, 138), 46));
+		addScreen(setOverrideZ(entities.jackoOnNoCollider(3448, 469), 57));
+		addScreen(setOverrideZ(entities.jackoOnNoCollider(8338, 3061), 14));
+		addScreen(setOverrideZ(entities.jackoOnNoCollider(8458, 4161), 71));
+		addScreen(setOverrideZ(entities.jackoOnNoCollider(4437, 4919), 36));
+		addScreen(setOverrideZ(entities.jackoOnNoCollider(3913, 4759), 46));
+		addScreen(setOverrideZ(entities.jackoOnNoCollider(5837, 4896), 89));
+		addScreen(setOverrideZ(entities.jackoOnNoCollider(390, 2998), 20));
+		addScreen(setOverrideZ(entities.jackoOnNoCollider(4886, 1417), 89));
 		add(entities.jackoOn(339.5625, 9.458));
-		add(entities.jacko47(305.71875, 39.792));
-		add(entities.jacko27(297.75, 61));
-		add(entities.jacko47(231.8125, 35.542));
-		add(entities.jacko47(193.5, 4.667));
-		add(entities.jacko54(160.5625, 5.750));
 		add(entities.jackoOn(111.96875, 31.833));
-		add(entities.jacko65(107.75, 19.542));
 		add(entities.jackoOn(110, 92.833));
 		add(entities.jackoOn(143.15625, 132.917));
-		add(entities.jacko32(194.65625, 82.375));
-		add(entities.jacko27(260.5625, 127.542));
-		add(entities.jacko75(264.28125, 173.375));
-		add(entities.jacko47(138.65625, 205.042));
-		add(entities.jacko54(122.28125, 198.292));
-		add(entities.jacko90(182.40625, 204));
-		add(entities.jacko32(12.1875, 124.917));
-		add(entities.jacko90(152.6875, 59.042));
 
 		createEyes(164.71875, 51.917);
 		createEyes(162.6875, 53.167);
@@ -1526,14 +1524,14 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	if (isHalloween) {
 		add(entities.jackoOn(246.34375, 173.2)); //raider graveyard
 
-		add(entities.jacko27(156.1875, 49.75)); //spawn table lantern
+		addScreen(setOverrideZ(entities.jackoOnNoCollider(4998, 1183), 1)); //spawn table lantern
 
 		add(entities.scytheProp(173.59375, 14.84)); //copper caps
 
 		add(entities.scytheProp2(177.4375, 17.5)); //copper caps
 		add(entities.wagon(177.500, 17.500)); //copper caps
 
-		add(entities.jacko27(20.75, 60.042)); //cave entrance lantern
+		addScreen(setOverrideZ(entities.jackoOnNoCollider(664, 1441), 14)); //cave entrance lantern
 
 		createAnimatedSkeleton(256.688, 172.87, add);
 		createAnimatedSkeleton(30.375, 33.25, add);
@@ -4383,22 +4381,27 @@ export function createMainMap(world: World): ServerMap {
 	benchFront(227.5, 94.75, 'broken');
 	benchSide(243.75, 88.5, 'any', 'left');
 
-	const lala = 10;
-	const alal = -4;
-	addScreen(entities.bridgeParkBottom(6910, 2838));
-	addScreen(entities.bridgeParkBottom(7064, 2838));
-	addScreen(entities.bridgeParkBottomLeft(6908, 2688 - lala));
-	addScreen(entities.bridgeParkBottomLeft(7062, 2688 - lala));
-	addScreen(entities.bridgeParkBottomRight(6918, 2688 - lala));
-	addScreen(entities.bridgeParkBottomRight(7072, 2688 - lala));
-	addScreen(entities.bridgeParkPerila(7064, 2696 - lala));
-	addScreen(entities.bridgeParkPerila(6910, 2696 - lala));
-	addScreen(entities.bridgeParkPlanks(6920, 2678 + alal));
-	addScreen(entities.bridgeParkPlanks(6920, 2678+32 + alal));
-	addScreen(entities.bridgeParkPlanks(6920, 2678+32*2 + alal));
-	addScreen(entities.bridgeParkPlanks(6920, 2678+32*3 + alal));
-	addScreen(entities.bridgeParkPlanks(6920, 2678+32*4 + alal));
-	addScreen(entities.bridgeParkPlanks(6920, 2822 + alal));
+	const wewe1 = 0;
+	const wewe2 = 10;
+	addScreen(entities.bridgeParkBottomLeft(6908 + wewe1, 2677 + wewe2));
+	addScreen(entities.bridgeParkBottom(6910 + wewe1, 2838 + wewe2));
+	addScreen(entities.bridgeParkBottomRight(6918 + wewe1, 2677 + wewe2));
+	addScreen(entities.bridgeParkPerila1(6910 + wewe1, 2686 + wewe2));
+
+	addScreen(entities.bridgeParkBottomLeft(7038 + wewe1, 2677 + wewe2));
+	addScreen(entities.bridgeParkBottom(7040 + wewe1, 2838 + wewe2));
+	addScreen(entities.bridgeParkBottomRight(7048 + wewe1, 2677 + wewe2));
+	addScreen(entities.bridgeParkPerila2(7040 + wewe1, 2686 + wewe2));
+
+	addScreen(entities.bridgeParkPlanks(6920, 2674));
+
+	addScreen(entities.collider2x3(6880, 2688));
+	addScreen(entities.collider2x3(6880, 2744));
+	addScreen(entities.collider2x3(6880, 2803));
+
+	addScreen(entities.collider2x3(6880 + 135, 2688));
+	addScreen(entities.collider2x3(6880 + 135, 2744));
+	addScreen(entities.collider2x3(6880 + 135, 2803));
 
 	// !bottom left island camp
 	tentTriangle(9.5, 248, 'brown', 'up', add);
@@ -9897,6 +9900,61 @@ export function createMainMap(world: World): ServerMap {
 	addScreen(entities.benchSeatV4(5754, 2625));
 	addScreen(entities.benchSeatV6(5912, 2625));
 	addScreen(entities.sewersBed3(5801, 2581));
+
+	addScreen(setOverrideZ(entities.mmBoards3(6001, 2493), -7));
+	addScreen(entities.bedrollopen(5550, 2429));
+	addScreen(entities.bedroll(5448, 2758));
+	addScreen(entities.ammobox3(5313, 2494));
+	addScreen(setFacingRight(entities.ammobox2(5304, 2503)));
+	addScreen(entities.ammoCrateGreen(5358, 2500));
+	addScreen(setOverrideZ(entities.ammoCrateBrownText(5358, 2501), 15));
+	addScreen(setFacingRight(setOverrideZ(entities.bowl2(5347, 2502), 33)));
+	addScreen(entities.benchtableTaburet(5452, 2801));
+	addScreen(setOverrideZ(entities.stableLibraryBook1(5442, 2801), 9));
+	addScreen(setOverrideZ(entities.stableLibraryBookPile1(5445, 2802), -5));
+	addScreen(entities.medkitGround2(5368, 2749));
+	addScreen(entities.medkitGround2(5362, 2762));
+	addScreen(entities.potionpurple(5371, 2752));
+	addScreen(entities.gardenPochva5(5368, 2825));
+	addScreen(entities.gardenPochva6(5378, 2825));
+	addScreen(entities.tumba2(5528, 2427));
+	addScreen(setOverrideZ(entities.plateGrayStack(5553, 2427), 26));
+	addScreen(setOverrideZ(entities.drinkWorldGlassWater(5536, 2427), 16));
+	addScreen(entities.mrebox(5377, 2526));
+	addScreen(entities.toolboxFull(5367, 2810));
+	addScreen(entities.gastank3Small(5305, 2554));
+	addScreen(entities.gascanLeftAngle(5318, 2561));
+	addScreen(setFacingRight(setOverrideZ(entities.stableLibraryBookOpen3Tall(5389, 2526), 33)));
+	addScreen(setOverrideZ(entities.drinkWorldMug(5391, 2527), 27));
+	addScreen(entities.trashCan1(5461, 2812));
+	addScreen(entities.radio2(5582, 2421));
+	addScreen(setOverrideZ(entities.combatKnife(5580, 2422), 15));
+	addScreen(entities.powergenerator1(5606, 2484));
+	addScreen(entities.gascanLeft(5618, 2469));
+	addScreen(entities.gascan2LeftLongAngle(5605, 2463));
+	addScreen(entities.crate1A(6303, 2741));
+	addScreen(entities.crate1B(6269, 2738));
+	addScreen(setOverrideZ(entities.crate3ASide(6269, 2739), 28));
+	addScreen(setOverrideZ(entities.crate1B(6296, 2743), 31));
+	addScreen(entities.ammoCrateGreenText(6292, 2755));
+	addScreen(setOverrideZ(entities.ammobox2(6299, 2756), 19));
+	addScreen(setFacingRight(entities.movecart(6179, 2751)));
+	addScreen(entities.cardboardbox(6196, 2732));
+	addScreen(setOverrideZ(entities.mrebox(6189, 2733), 23));
+	addScreen(entities.wateringcanSmallLeft(6183, 2754));
+	addScreen(entities.gastank3Big(6238, 2735));
+	addScreen(entities.gastankSmall(6231, 2750));
+	addScreen(entities.gascan2LeftLongAngle(6239, 2756));
+	addScreen(entities.trashbottle1(6119, 2706));
+	addScreen(entities.trashbottlebroken1(5600, 3367));
+	addScreen(entities.trashCan8(4838, 2448));
+	addScreen(entities.trashbottlebroken5(5840, 2204));
+	addScreen(entities.trashCan10(6143, 2602));
+	addScreen(entities.trashBychki1(5892, 2668));
+	addScreen(entities.trashBychki2(5902, 2682));
+	addScreen(entities.trashBychki1(5459, 2721));
+	addScreen(entities.trashBychki1(6333, 2772));
+	addScreen(entities.buildingToilet(5705, 3213));
 
 	add(entities.rock7(162.594, 105.208));
 	add(entities.rock6(163.25, 105.542));

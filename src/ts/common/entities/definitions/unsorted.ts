@@ -1285,7 +1285,8 @@ export const bridgeWoodPerilaSmaller = doodad(n('bridgeWoodPerilaSmaller'), spri
 export const bridgeWoodBottomLeftSmaller = doodad(n('bridgeWoodBottomLeftSmaller'), sprites.wood_bridgebottomleftSmaller, 0, 2, 0, mixFlags(EntityFlags.StaticY), mixFlags(EntityFlags.WalkableWater));
 export const bridgeWoodBottomRightSmaller = doodad(n('bridgeWoodBottomRightSmaller'), sprites.wood_bridgebottomrightSmaller, 0, 2, 0, mixFlags(EntityFlags.StaticY), mixFlags(EntityFlags.WalkableWater));
 
-export const bridgeParkPerila = doodad(n('bridgeParkPerila'), sprites.bridgePark_bridgeperila, 0, 25, 0, mixFlags(EntityFlags.StaticY), mixFlags(EntityFlags.WalkableWater));
+export const bridgeParkPerila1 = doodad(n('bridgeParkPerila1'), sprites.bridgePark_bridgeperila1, 0, 25, 0, mixFlags(EntityFlags.StaticY), mixFlags(EntityFlags.WalkableWater));
+export const bridgeParkPerila2 = doodad(n('bridgeParkPerila2'), sprites.bridgePark_bridgeperila2, 0, 25, 0, mixFlags(EntityFlags.StaticY), mixFlags(EntityFlags.WalkableWater));
 export const bridgeParkBottom = doodad(n('bridgeParkBottom'), sprites.bridgePark_bridgebottom, 0, -1, 0, mixFlags(EntityFlags.StaticY), mixFlags(EntityFlags.WalkableWater));
 export const bridgeParkBottomLeft = doodad(n('bridgeParkBottomleft'), sprites.bridgePark_bridgebottomleft, 0, 2, 0, mixFlags(EntityFlags.StaticY), mixFlags(EntityFlags.WalkableWater));
 export const bridgeParkBottomRight = doodad(n('bridgeParkBottomright'), sprites.bridgePark_bridgebottomright, 0, 2, 0, mixFlags(EntityFlags.StaticY), mixFlags(EntityFlags.WalkableWater));

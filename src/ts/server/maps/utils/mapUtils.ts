@@ -1470,7 +1470,7 @@ export function minimapDef(name: string, regionX: number, regionY: number) {
 			regionsY: regionY,
 			enforcePoint: x !== undefined && y !== undefined ? point(x, y) : undefined,
 			points: [
-				{ name: 'Sewers', type: MapPoint.Sewers, x: 138, y: 81.2 }, //near saloon
+				{ name: 'Sewers', type: MapPoint.Sewers, x: 141.2, y: 81.2 }, //near saloon
 				{ name: 'Sewers', type: MapPoint.Sewers, x: 184.2, y: 37.5 }, //near Caps
 				{ name: 'Sewers', type: MapPoint.Sewers, x: 301.4, y: 119.5 }, //highway
 				{ name: 'Sewers', type: MapPoint.Sewers, x: 278, y: 220.5 }, //cross-section
@@ -1481,10 +1481,11 @@ export function minimapDef(name: string, regionX: number, regionY: number) {
 				{ name: 'Camp', type: MapPoint.Camp, x: 14, y: 238 }, //bottomleft
 				{ name: 'Camp', type: MapPoint.Camp, x: 136, y: 280 }, //sole raider
 				{ name: 'Camp', type: MapPoint.Camp, x: 152.76, y: 11.2 }, //mountain town
-				{ name: 'Camp', type: MapPoint.Camp, x: 191.5, y: 84 }, //between park and spawn
+				{ name: 'Camp', type: MapPoint.Camp, x: 130.5, y: 82 }, //moved to saloon
 				{ name: 'Camp', type: MapPoint.Camp, x: 340.5, y: 254.8 }, //bottom right raider camp, big
 				{ name: 'Camp', type: MapPoint.Camp, x: 306.6, y: 281.8 }, //near bottom right raider camp, small
 				{ name: 'Camp', type: MapPoint.Camp, x: 307, y: 202 }, //near cross-section
+				{ name: 'Coltscouts Camp', type: MapPoint.Camp, x: 182, y: 109 }, //center, coltscouts
 
 				{ name: 'Saloon\nWhiskey Shot [Trader]', type: MapPoint.Saloon, x: 104, y: 81 },
 				{ name: 'Party House', type: MapPoint.PartyHouse, x: 237, y: 25 },
