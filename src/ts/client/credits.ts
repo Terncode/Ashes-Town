@@ -76,6 +76,12 @@ export const CREDITS: Credit[] = [
 		links: ['https://twitter.com/stripesz3bra']
 	},
 	{
+		name: 'Delly',
+		title: 'Artist',
+		avatarIndex: 5,
+		links: []
+	},
+	{
 		name: 'Luka Mynt',
 		title: 'Musician',
 		avatarIndex: 3	,
