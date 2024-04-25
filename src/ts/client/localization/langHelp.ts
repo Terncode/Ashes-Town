@@ -443,6 +443,10 @@ export const lOther7 = DefinedLocalization.define({
 	default: '— Holding an empty stick and interacting with cooking meat on main map will put a piece of meat on your stick, though it will be raw and not fit for consumption. Interacting with campfire will cook that meat, making it be ready to eat.',
 	ru: '— На пустую ветку можно насадить кусок готовящегося, но сырого мяса, а при взаимодействии с костром под мясом можно его приготовить.'
 });
+export const lOther8 = DefinedLocalization.define({
+	default: '— Boomgates may be raised or lowered using buttons inside the adjusting guard post.',
+	ru: '— Шлагбаумы можно поднимать и опускать используя кнопку внутри будки охраны.'
+});
 
 export const lChatExp1 = DefinedLocalization.define({
 	default: 'type any emote in the chat',

@@ -1852,7 +1852,7 @@ export function createMainMap(world: World): ServerMap {
 	//technical
 	map.spawns.set('saloon', rect(106, 86, 2, 1.5));
 	map.spawns.set('house', rect(237, 31, 2, 1));
-	map.spawns.set('center', rect(173, 140, 4, 4));
+	map.spawns.set('center', rect(174.5, 130.25, 2, 1));
 	map.spawns.set('harbor', rect(81.5, 94.5, 1, 1));
 	map.spawns.set('boats', rect(74, 84, 1, 1));
 	map.spawns.set('mischouseinterior2exit', rect(343.1875, 178, 1.2, 1));
@@ -1922,7 +1922,7 @@ export function createMainMap(world: World): ServerMap {
 	map.respawns.push(rect(101, 26, 5, 3)); // guns
 	map.respawns.push(rect(99, 88, 7, 5)); // saloon
 	map.respawns.push(rect(167, 62, 6, 4)); // near regular spawn
-	map.respawns.push(rect(178, 109, 5, 4)); // center
+	map.respawns.push(rect(180.125, 104.750, 3, 2)); // center
 
 	const { addScreen, addWorld: add } = createAddToMap(world, map);
 
@@ -5326,22 +5326,22 @@ export function createMainMap(world: World): ServerMap {
 		point(151.59, 149.29),
 		point(164.34, 148.21),
 		point(166.16, 141.04),
-		point(173.19, 140.29),
-		point(184, 140.46),
-		point(184.28, 136),
-		point(181.78, 135.04),
-		point(181.78, 122.92),
-		point(186.72, 122.63),
-		point(187.56, 117.21),
-		point(177.59, 117.54),
-		point(176.41, 116.25),
-		point(178.38, 107.92),
-		point(176.59, 101.58),
-		point(173.38, 100.79),
-		point(170.19, 104.08),
-		point(163.91, 104.96),
-		point(162.91, 109),
-		point(153.34, 109.96),
+		point(168.63, 141.17),
+		point(169.06, 151.04),
+		point(174.59, 152),
+		point(172.72, 150.17),
+		point(168.88, 146.38),
+		point(167.91, 138.17),
+		point(165, 137.5),
+		point(154.84, 137.08),
+		point(148.81, 140.21),
+		point(150.59, 136.29),
+		point(159.72, 134.04),
+		point(156.59, 134.38),
+		point(152.25, 132.21),
+		point(156.09, 130.92),
+		point(155.13, 125.63),
+		point(153.84, 117.71),
 		point(152.09, 115.54),
 		point(145.78, 115.42),
 		point(143.09, 123.58),
