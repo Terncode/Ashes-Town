@@ -72,13 +72,13 @@ export function createStable3Map(world: World): ServerMap {
 		}
 
 		if (isHalloween) {
-			add(entities.jacko65(51.5, 40));
 			add(entities.jackoOn(50.46875, 30));
-			add(entities.jacko47(27.28125, 20.25));
-			add(entities.jacko47(69.53125, 35.875));
 			add(entities.jackoOn(27.65625, 58.042));
-			add(entities.jacko78(46.71875, 69.542));
-			add(entities.jacko78(58.375, 83));
+			addScreen(setOverrideZ(entities.jackoOnNoCollider(1648, 960), 59));
+			addScreen(setOverrideZ(entities.jackoOnNoCollider(873, 486), 38));
+			addScreen(setOverrideZ(entities.jackoOnNoCollider(2225, 851), 26));
+			addScreen(setOverrideZ(entities.jackoOnNoCollider(1495, 1669), 75));
+			addScreen(setOverrideZ(entities.jackoOnNoCollider(1868, 1992), 75));
 
 			add(entities.halloweenBannerBats(40.46875, 57));
 			add(entities.halloweenBannerJackos(64.40625, 57));

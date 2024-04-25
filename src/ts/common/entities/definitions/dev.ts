@@ -1,7 +1,7 @@
 import * as sprites from '../../../generated/sprites';
 import { YELLOW, RED, PURPLE, BLUE, GREEN, CYAN, WHITE } from '../../colors';
 import { EntityFlags } from '../../interfaces/interfaces';
-import { mixLightSprite, mixFlags, mixColliderRect, mixOrder, mixLight } from '../mixins';
+import { mixLightSprite, mixFlags, mixOrder, mixLight } from '../mixins';
 import { decal, doodad, n } from '../register';
 
 export const devPoleYellow = doodad(n('devPoleYellow'), sprites.dev_pole, 3, 14, 0, mixLightSprite(sprites.light_dev_pole, YELLOW, 3, 14), mixFlags(EntityFlags.Debug));
@@ -14,7 +14,6 @@ export const devTeleporter2 = doodad(n('devTeleporter2'), sprites.dev_teleporter
 export const devTeleporter3 = doodad(n('devTeleporter3'), sprites.dev_teleporter, 32, 2, 2);
 export const devNPCSpawn = doodad(n('devNPCSpawn'), sprites.dev_npcSpawn, 0, 0, 0, mixLightSprite(sprites.light_dev_npcSpawn, 0x0000ffff, 0, 0), mixFlags(EntityFlags.Debug | EntityFlags.StaticY));
 export const devNPCBound = doodad(n('devNPCBound'), sprites.dev_npcBound, 0, 0, 0, mixLightSprite(sprites.light_dev_npcBound, 0xff0000ff, 0, 0), mixFlags(EntityFlags.Debug | EntityFlags.StaticY));
-export const DEVColiderfencePole = doodad(n('dev_barberPole'), sprites.parkfence_pole1, 2, 23, 0, mixOrder(1), mixColliderRect(-6, -4, 13, 9, true));
 
 //export const tiletransp1 = doodad(n('tiletransp1'), sprites.dev_tiletransp1, 0, 24 * 5, 0, mixFlags(EntityFlags.StaticY));
 //export const tiletransp2 = doodad(n('tiletransp2'), sprites.dev_tiletransp2, 0, 24 * 5, 0, mixFlags(EntityFlags.StaticY));

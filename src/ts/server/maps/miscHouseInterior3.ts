@@ -45,7 +45,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 
 	if (isHalloween) {
 		add(entities.bloodSink(11.25, 5.25));
-		add(entities.jacko62(14.09375, 13.417));
+		add(setOverrideZ(entities.jackoOnNoCollider(14.094, 12.75), 37));
 	}
 }
 

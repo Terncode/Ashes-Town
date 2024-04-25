@@ -1664,7 +1664,7 @@ export function createCopyMainMap(world: World): ServerMap {
 
 	const paths = false;
 	if (paths) {
-		const obstiacle = entities.DEVColiderfencePole;
+		const obstiacle = entities.ammobox2;
 
 		const createDebugRect = (rect: Rect) => {
 			const xx = 0.7;

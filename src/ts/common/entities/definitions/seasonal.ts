@@ -44,16 +44,10 @@ export const snowPileMedium = doodad(n('snowpile-medium'), sprites.snowpile_medi
 export const snowPileBig = doodad(n('snowpile-big'), sprites.snowpile_big, 43, 28, 0,
 	mixColliderRounded(-40, -8, 80, 31, 7, true));
 
-export const jacko75 = doodad(n('jacko75'), sprites.pumpkin_on, 11, 75, 0, mixLightSprite(sprites.pumpkin_light, WHITE, 11, 75), mixOrder(2), mixLight(jackoLightColor, 0, 60, 256, 192));
-export const jacko78 = doodad(n('jacko78'), sprites.pumpkin_on, 11, 78, 0, mixLightSprite(sprites.pumpkin_light, WHITE, 11, 78), mixOrder(2), mixLight(jackoLightColor, 0, 63, 256, 192));
-export const jacko65 = doodad(n('jacko65'), sprites.pumpkin_on, 11, 65, 0, mixLightSprite(sprites.pumpkin_light, WHITE, 11, 65), mixOrder(2), mixLight(jackoLightColor, 0, 50, 256, 192));
-export const jacko27 = doodad(n('jacko27'), sprites.pumpkin_on, 11, 27, 0, mixLightSprite(sprites.pumpkin_light, WHITE, 11, 27), mixOrder(2), mixLight(jackoLightColor, 0, 12, 256, 192));
-export const jacko62 = doodad(n('jacko62'), sprites.pumpkin_on, 11, 62, 0, mixLightSprite(sprites.pumpkin_light, WHITE, 11, 62), mixOrder(2), mixLight(jackoLightColor, 0, 47, 256, 192));
-export const jacko32 = doodad(n('jacko32'), sprites.pumpkin_on, 11, 32, 0, mixLightSprite(sprites.pumpkin_light, WHITE, 11, 32), mixOrder(2), mixLight(jackoLightColor, 0, 17, 256, 192));
-export const jacko90 = doodad(n('jacko90'), sprites.pumpkin_on, 11, 90, 0, mixLightSprite(sprites.pumpkin_light, WHITE, 11, 90), mixOrder(2), mixLight(jackoLightColor, 0, 75, 256, 192));
-export const jacko47 = doodad(n('jacko47'), sprites.pumpkin_on, 11, 47, 0, mixLightSprite(sprites.pumpkin_light, WHITE, 11, 47), mixOrder(2), mixLight(jackoLightColor, 0, 32, 256, 192));
-export const jacko54 = doodad(n('jacko54'), sprites.pumpkin_on, 11, 54, 0, mixLightSprite(sprites.pumpkin_light, WHITE, 11, 54), mixOrder(2), mixLight(jackoLightColor, 0, 39, 256, 192));
-
+export const jackoOnNoCollider = doodad(n('jackoOnNoCollider'), sprites.pumpkin_on, 11, 15, 0,
+	mixLightSprite(sprites.pumpkin_light, WHITE, 11, 15),
+	mixOrder(2),
+	mixLight(jackoLightColor, 0, 0, 256, 192));
 
 export const snow1 = doodad(n('snow1'), sprites.snow_1, 16, 9, 0, mixOrder(5));
 export const snow2 = doodad(n('snow2'), sprites.snow_2, 23, 11, 0, mixOrder(5));

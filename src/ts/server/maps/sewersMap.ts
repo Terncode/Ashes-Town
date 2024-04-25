@@ -18,7 +18,7 @@ import { hasFlag, point, random } from '../../common/utils';
 import { spawnGhoul } from '../serverUtils';
 import { placeInColumn } from '../mapBuildings';
 import { DeadlyChaseNPCAutoSpawnable } from '../npc/npcUtils/deadlyChaseNPCAutoSpawnable';
-import { setFacingRight } from '../../common/entities/entityUtils';
+import { setFacingRight, setOverrideZ } from '../../common/entities/entityUtils';
 import { Season, Holiday, MapType } from '../../common/interfaces/commonInterfaces';
 
 //const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'sewersExpanded.json'), 'utf8'));
@@ -59,7 +59,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		add(entities.jackoOn(54.62500, 36));
 		add(entities.jackoOn(35.62500, 56.292));
 		add(entities.jackoOn(42.96875, 86.25));
-		add(entities.jacko47(93.46875, 47.043));
+		add(setOverrideZ(entities.jackoOnNoCollider(93.46875, 47.043), 37));
 	}
 }
 
