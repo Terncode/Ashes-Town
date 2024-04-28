@@ -16,6 +16,9 @@ export class AdminOriginDetails implements OnInit {
 	get whoisHref() {
 		return `http://whois.urih.com/record/${this.ip}/`;
 	}
+	get iplookupHref() {
+		return `https://whatismyipaddress.com/ip/${this.ip}/`;
+	}
 	ngOnInit() {
 		this.route.params.forEach(p => {
 			this.ip = p['ip'];
