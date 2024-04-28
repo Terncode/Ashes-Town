@@ -747,6 +747,7 @@ export function createCommands(world: World): Command[] {
 				case 'nvg': saySystem(client, 'Nightvision'); holdItem(client.pony, getEntityType('nightvisionAdmin')); break;
 				case 'sprtbot': saySystem(client, 'Beep-boop'); holdItem(client.pony, getEntityType('spritebotAdmin')); break;
 				case 'puppy': saySystem(client, 'Smiles!'); holdItem(client.pony, getEntityType('pinkAdmin')); break;
+				case 'stinger': saySystem(client, 'SimpleV1'); holdItem(client.pony, getEntityType('batAdmin')); break;
 				default: throw new UserError('invalid parameter');
 			}
 		}),

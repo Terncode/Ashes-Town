@@ -130,3 +130,4 @@ export const pinkAdmin = doodad(n('pinkAdmin'), sprites.admin_pink, 0, 0, 0,
 export const spritebotAdmin = doodad(n('spritebotAdmin'), sprites.admin_spritebot, 0, 0, 0,
 	mixPickable(19, 20),
 	mixLight(0x00ff36fa, -14, -20, 150, 90));
+export const batAdmin = collectable(n('batAdmin'), sprites.admin_bat, 0, mixPickable(31, 48));
