@@ -53,15 +53,15 @@ export const sihayhamoDialogue: Dialogue[] = [
 const sihayhamoDialogueWinter: Dialogue[] = [
 	...sihayhamoDialogue,
 	{ message: DefinedLocalization.define({
-		default: 'Patrolling the Equestria almost makes you wish for nuclear summer.',
-		ru: 'Походишь патрулём по Эквестрии, поневоле затоскуешь о ядерном лете.'
+		default: 'Patrolling the Wastequestria almost makes you wish for balefire summer.',
+		ru: 'Походишь патрулём по Пустошьквестрии, поневоле затоскуешь о жар-бомбовом лете.'
 	}), type: MessageType.NPC },
 ];
 const sihayhamoDialogueSummer: Dialogue[] = [
 	...sihayhamoDialogue,
 	{ message: DefinedLocalization.define({
-		default: 'Patrolling the Equestria almost makes you wish for nuclear summer.',
-		ru: 'Походишь патрулём по Эквестрии, поневоле затоскуешь о ядерной зиме.'
+		default: 'Patrolling the Wastequestria almost makes you wish for balefire summer.',
+		ru: 'Походишь патрулём по Пустошьквестрии, поневоле затоскуешь о жар-бомбовой зиме.'
 	}), type: MessageType.NPC },
 ];
 
