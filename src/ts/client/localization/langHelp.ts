@@ -28,6 +28,10 @@ export const lHelpTab1Tech = DefinedLocalization.define({
 	default: 'Technology',
 	ru: 'Технологии'
 });
+export const lHelpTab1Maps = DefinedLocalization.define({
+	default: 'Maps',
+	ru: 'Карты'
+});
 export const lHelpTab1Contrib = DefinedLocalization.define({
 	default: 'Contributors',
 	ru: 'Контрибьюторы'
@@ -175,6 +179,10 @@ export const lTitleContrib = DefinedLocalization.define({
 export const lTitleCollab = DefinedLocalization.define({
 	default: 'Collaborations',
 	ru: 'Коллаборации'
+});
+export const lTitleNotes = DefinedLocalization.define({
+	default: 'Notes',
+	ru: 'Заметки'
 });
 export const lTitleCustomContr = DefinedLocalization.define({
 	default: 'Controls can be customized in your Game settings!',
@@ -956,7 +964,50 @@ export const lEmoji2 = DefinedLocalization.define({
 //	default: '22222222222222',
 //	ru: '3333333333333333333'
 //});
-
+export const lMapsNotes1 = DefinedLocalization.define({
+	default: 'Sometimes, linked maps may not represent current version of the game.',
+	ru: 'Иногда, изображения карт могут отображать карты другой версии игры.'
+});
+export const lMapsNotes2 = DefinedLocalization.define({
+	default: 'Some map images may be huge enough in resolution and in file size! Use caution when browsing them from an old device, or when using mobile data.',
+	ru: 'Некоторые карты могут быть весьма крупными в разрешении и размере файла! Открывайте с осторожностью если вы используете слабое устройство, или используйте мобильный интернет.'
+});
+export const lMapsMain = DefinedLocalization.define({
+	default: 'Main',
+	ru: 'Основная'
+});
+export const lMapsSaloon = DefinedLocalization.define({
+	default: 'Saloon',
+	ru: 'Салун'
+});
+export const lMapsSewers = DefinedLocalization.define({
+	default: 'Sewers',
+	ru: 'Канализация'
+});
+export const lMapsPPS = DefinedLocalization.define({
+	default: 'Police Patrol Station',
+	ru: 'Полицейская Патрульная Станция'
+});
+export const lMapsStable1 = DefinedLocalization.define({
+	default: 'Stable, Floor 1',
+	ru: 'Стойло, Этаж 1'
+});
+export const lMapsStable2 = DefinedLocalization.define({
+	default: 'Stable, Floor 2',
+	ru: 'Стойло, Этаж 2'
+});
+export const lMapsStable3 = DefinedLocalization.define({
+	default: 'Stable, Floor 3',
+	ru: 'Стойло, Этаж 3'
+});
+export const lMapsIsland = DefinedLocalization.define({
+	default: 'Island',
+	ru: 'Остров'
+});
+export const lMapsCave = DefinedLocalization.define({
+	default: 'Cave',
+	ru: 'Пещера'
+});
 export const lTech1 = DefinedLocalization.define({
 	default: 'This game is a derivative work based on',
 	ru: 'Игра является производной от, и основывается на'

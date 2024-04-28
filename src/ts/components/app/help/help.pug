@@ -621,7 +621,24 @@ h1(focusTitle) {{getLang(lang.lHelpTitleMain)}}
 								p.text-fading.
 									There are also no group leaders for any of the listed factions above. They are open and
 									you are not allowed to dictate who can or cannot be in them.
-
+		tab([title]="getLang(lang.lHelpTab1Maps)")
+						div(*tabContent)
+							.nav-pills
+								section
+									h2 {{getLang(lang.lHelpTab1Maps)}}
+									|   #[a(href="https://big.kek") #[u {{getLang(lang.lMapsMain)}}]]<br>
+									|   #[a(href="https://big.kek") #[u {{getLang(lang.lMapsStable1)}}]]<br>
+									|   #[a(href="https://big.kek") #[u {{getLang(lang.lMapsStable2)}}]]<br>
+									|   #[a(href="https://big.kek") #[u {{getLang(lang.lMapsStable3)}}]]<br>
+									|   #[a(href="https://big.kek") #[u {{getLang(lang.lMapsIsland)}}]]<br>
+									|   #[a(href="https://cdn.discordapp.com/attachments/783364580709105685/1150491270440046684/ashes-saloon-v1-25-0-1.png?ex=662b433d&is=6629f1bd&hm=ba9a2eeaa3d5eded346e9da0ee3ff5566b2581dfebddf1ccac7b4786c34975fa&") #[u {{getLang(lang.lMapsSaloon)}}]]<br>
+									|   #[a(href="http://localhost:8090/images/mapMain.html") #[u {{getLang(lang.lMapsSewers)}}]]<br>
+									|   #[a(href="http://localhost:8090/images/mapMain.png") #[u {{getLang(lang.lMapsCave)}}]]<br>
+									|   #[a(href="https://big.kek") #[u {{getLang(lang.lMapsPPS)}}]]<br>
+									hr
+									h2 {{getLang(lang.lTitleNotes)}}
+									| {{getLang(lang.lMapsNotes1)}}<br>
+									| {{getLang(lang.lMapsNotes2)}}<br>
 		tab([title]="getLang(lang.lHelpTab1Tech)")
 			div(*tabContent)
 					h2 {{getLang(lang.lTitlePT)}}
