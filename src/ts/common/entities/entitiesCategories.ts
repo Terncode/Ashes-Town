@@ -271,6 +271,7 @@ export const placeableHouseEntities: Placable[] = [
 	{ name: 'Target (🪛)', types: [definitions.target1.type] },
 	{ name: 'Medkit (🪛)', types: [definitions.medkitWall1.type] },
 	{ name: 'Workbench (🪛)', types: [definitions.workbench.type] },
+	{ name: 'Burger', types: [definitions.burgerWorld.type] },
 ].sort((a, b) => a.name > b.name ? -1 : 1);
 
 export const melee = [

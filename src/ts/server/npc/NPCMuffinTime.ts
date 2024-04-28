@@ -75,6 +75,7 @@ export const foodItemTrade: TradeDescription[] = [
 	{ id: inv.invMRE.hash,           sellPrice: { percentage: 0.3 }, buyPrice: { max: 10} },
 	{ id: inv.invPizza1.hash,        sellPrice: { percentage: 0.3 }, buyPrice: { max: 10} },
 	{ id: inv.invPizza2.hash,        sellPrice: { percentage: 0.3 }, buyPrice: { max: 10} },
+	{ id: inv.invBurger.hash,        sellPrice: { percentage: 0.3 }, buyPrice: { max: 10} },
 ];
 addTrades(...foodItemTrade);
 

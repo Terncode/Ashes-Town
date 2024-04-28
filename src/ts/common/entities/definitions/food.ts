@@ -140,3 +140,6 @@ export const croissant1 = doodad(n('croissant1'), sprites.food2_croissant1, 10, 
 export const croissant2 = doodad(n('croissant2'), sprites.food2_croissant2, 10, 5, 0);
 export const croissant1held = collectable(n('croissant1held'), sprites.food2_croissant1held, 0, mixPickable(29, 46));
 export const croissant2held = collectable(n('croissant2held'), sprites.food2_croissant2held, 0, mixPickable(29, 46));
+
+export const burgerHeld = collectable(n('burgerHeld'), sprites.food_burgerHeld, 1, mixPickable(31, 50), mixFlags(EntityFlags.Usable));
+export const burgerWorld = doodad(n('burgerWorld'), sprites.food_burgerWorld, 6, 8, 0);

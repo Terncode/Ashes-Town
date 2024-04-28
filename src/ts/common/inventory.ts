@@ -500,6 +500,16 @@ export const invPizzaSpoiled = describeInventoryItem('pizza_spoiled', { default:
 		offset: { x: 1 }
 	}
 });
+export const invBurger = describeInventoryItem('burger', { default: 'Burger', ru: 'Бургер'}, {
+	holdableType: [entities.burgerHeld.type],
+	description: { default: localeConsumeable, ru: localeConsumeableRU },
+	invAction: InvAction.Hold,
+	maxQuantity: 16,
+	icon: {
+		sprite: sprites.food_burgerWorld,
+		offset: { x: 1 }
+	}
+});
 export const invMuffin = describeInventoryItem('muffin', { default: 'Muffin', ru: 'Маффин'}, {
 	holdableType: [entities.muffin1.type],
 	description: { default: localeConsumeable, ru: localeConsumeableRU },

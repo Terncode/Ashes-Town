@@ -1329,6 +1329,7 @@ const eatableType = [
 	entities.pizzaHeld1.type,
 	entities.pizzaHeld2.type,
 	entities.pizzaHeld3.type,
+	entities.burgerHeld.type,
 	entities.candy1.type,
 	entities.candyCane1.type,
 	entities.candyCane2.type,
@@ -1376,6 +1377,7 @@ const healthFood = new Map<number, number>();
 healthFood.set(entities.pizzaHeld0.type, 7);
 healthFood.set(entities.pizzaHeld1.type, 7);
 healthFood.set(entities.pizzaHeld2.type, 7);
+healthFood.set(entities.burgerHeld.type, 7);
 healthFood.set(entities.carrotHeld.type, 7); //free, spawns
 healthFood.set(entities.apple.type, 4); //free, spawns
 healthFood.set(entities.apple2.type, 4); //free, spawns

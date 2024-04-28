@@ -1646,6 +1646,7 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.salad1(44.59375, 78.125));
 	add(entities.bowl1(45.3125, 72.29166666666667));
 	add(entities.plateBlue(45.40625, 75.16666666666667));
+	addScreen(entities.burgerWorld(1453, 1811));
 
 	add(entities.table2metal(52.96875, 78));
 	add(entities.benchMetal(46.5625, 74.5));
