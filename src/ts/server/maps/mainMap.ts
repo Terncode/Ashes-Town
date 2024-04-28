@@ -1869,6 +1869,7 @@ export function createMainMap(world: World): ServerMap {
 
 	map.spawns.set('raid', rect(130, 184, 1, 1));
 	map.spawns.set('trade', rect(170, 16, 2, 2));
+	map.spawns.set('trader', rect(170, 16, 2, 2));
 	map.spawns.set('shop', rect(170, 16, 2, 2));
 	map.spawns.set('base', rect(41, 18, 2, 2));
 	map.spawns.set('exe', rect(64, 58, 2, 2));
@@ -1902,6 +1903,8 @@ export function createMainMap(world: World): ServerMap {
 
 	//wip
 	map.spawns.set('train', rect(262, 237, 2, 2));
+	map.spawns.set('scout', rect(185, 110.5, 1, 1));
+	map.spawns.set('camp4', rect(185, 110.5, 1, 1));
 	map.spawns.set('qwe', rect(185, 110.5, 1, 1));
 
 	//floor top
@@ -3027,7 +3030,7 @@ export function createMainMap(world: World): ServerMap {
 	cargoV(27.84375, 23, 'red', true, add);
 	cargoH(33.5625, 19.75, 'green', false, add);
 	cargoH(33.5625, 19.75, 'blue', true, add);
-	cargoVOpen(65.46875, 20.75, 'red', 'closed', 'half', add);
+	cargoVOpen(65.375, 20.75, 'red', 'closed', 'half', add);
 	add(entities.fencemetalleft(6, 40.5));
 	add(entities.fencemetalleft(37, 48.5));
 	add(entities.fencemetalleft(46, 21.5));
@@ -3113,12 +3116,12 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.crateCover4Tall2(36.875, 10.5));
 	add(entities.crateCover2(36.78125, 8.75));
 
-	add(entities.gastank2Big(66.125, 16.125));
-	add(entities.gastank3Big(65.531, 19.958));
-	add(entities.gastankBig(66.25, 19.25));
-	add(entities.gastank3Small(66.219, 13.417));
-	add(entities.gastank3Tall(64.563, 17.958));
-	add(entities.gastankTall(66.438, 14.25));
+	add(entities.gastank2Big(66.125 - 0.09375, 16.125));
+	add(entities.gastank3Big(65.531 - 0.09375, 19.958));
+	add(entities.gastankBig(66.25 - 0.09375, 19.25));
+	add(entities.gastank3Small(66.219 - 0.09375, 13.417));
+	add(entities.gastank3Tall(64.563 - 0.09375, 17.958));
+	add(entities.gastankTall(66.438 - 0.09375, 14.25));
 
 	dock(26, 9, add);
 	dock(33, 9, add);
@@ -3677,8 +3680,8 @@ export function createMainMap(world: World): ServerMap {
 	placeInRow(244.125, 26.793, 28, 0.5, entities.buildingMotelRailMiddle, add);
 	addScreen(entities.buildingMotelRailRight(8262, 643));
 
-	add(entities.buildingMotelSignName1(243.5, 26.375));
-	add(entities.buildingMotelSignName2(252.625, 26.375));
+	add(entities.buildingMotelSignName1(244.5, 28.375));
+	add(entities.buildingMotelSignName2(255.375, 28.375));
 	add(entities.buildingMotelSignBillboard(250.094, 59.583));
 	add(entities.buildingMotelSignHighway(285.313, 15.5));
 	add(entities.buildingMotelSignHighway(328, 77));
@@ -3697,10 +3700,10 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.triggerPlatform(252, 28.834)).trigger = (_, client) => goToMap(world, client, 'motel', 'motelRoom8');
 		add(entities.triggerPlatform(254.375, 28.834)).trigger = (_, client) => goToMap(world, client, 'motel', 'motelRoom9');
 
-		addScreen(entities.playgroundSandbox(8113, 977));
-		addScreen(entities.playgroundSeesaw(8109, 901));
-		addScreen(entities.playgroundSlide(7985, 915));
-		addScreen(entities.playgroundWheel(7988, 928));
+		//addScreen(entities.playgroundSandbox(8113, 977));
+		//addScreen(entities.playgroundSeesaw(8109, 901));
+		//addScreen(entities.playgroundSlide(7985, 915));
+		//addScreen(entities.playgroundWheel(7988, 928));
 	}
 
 
@@ -4393,7 +4396,7 @@ export function createMainMap(world: World): ServerMap {
 	addScreen(entities.bridgeParkBottomRight(7048 + wewe1, 2677 + wewe2));
 	addScreen(entities.bridgeParkPerila2(7040 + wewe1, 2686 + wewe2));
 
-	addScreen(entities.bridgeParkPlanks(6920, 2674));
+	addScreen(entities.bridgeParkPlanks(6920, 2684));
 
 	addScreen(entities.collider2x3(6880, 2688));
 	addScreen(entities.collider2x3(6880, 2744));
@@ -5387,9 +5390,9 @@ export function createMainMap(world: World): ServerMap {
 		point(167.688, 78.458),
 		point(169.25, 84.583),
 		point(173.344, 84.583),
-		point(173.281, 91.083),
-		point(170.188, 93.333),
-		point(163.313, 94.208),
+		point(171.66, 85.63),
+		point(166.75, 83.79),
+		point(164.16, 85.46),
 		point(163.844, 87.458),
 		point(158.75, 87.667),
 		point(160.875, 85.958),
@@ -5400,10 +5403,10 @@ export function createMainMap(world: World): ServerMap {
 		point(151.063, 72.792),
 		point(147.094, 73.208),
 		point(144.5, 75.625),
-		point(144.125, 81.208),
-		point(140.188, 81.583),
-		point(143, 77.75),
-		point(145.563, 76.333)
+		point(145.25, 81.5),
+		point(143.91, 80.42),
+		point(143.97, 77.83),
+		point(145.563, 76.333),
 	]), map, world, 40, entities.radroachDeath));
 
 	add(convertToKillable(createRadroach([
@@ -5468,12 +5471,17 @@ export function createMainMap(world: World): ServerMap {
 		point(110.938, 58.792),
 		point(115.25, 58.542),
 		point(119.469, 56.167),
-		point(123.688, 56.625),
+		point(123.28, 56.79),
+		point(126.81, 59.29),
+		point(126.53, 63.54),
+		point(124.31, 63.67),
 		point(124.25, 71.708),
-		point(125.5, 77.792),
+		point(125.16, 73.75),
+		point(126.56, 76.21),
+		point(123.88, 77.25),
 		point(113.5, 77),
 		point(103.469, 77.542),
-		point(98.531, 76.583)
+		point(98.531, 76.583),
 	]), map, world, 40, entities.radroachDeath));
 
 	add(convertToKillable(createRadroach([
@@ -7246,7 +7254,7 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.pine5(174.125, 81.875, 0));
 		add(entities.pine5(158.719, 80.208, 0));
 		add(entities.pine5(146.313, 80.875, 0));
-		add(entities.pine5(127.188, 87.792, 0));
+		add(entities.pine3(128.188, 88.25, 0));
 		add(entities.pine5(139.656, 95.792, 0));
 		add(entities.pine5(133.844, 115.417, 0));
 		add(entities.pine5(156.781, 144.75, 0));
@@ -7496,7 +7504,7 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.pine4(140.594, 77.792, 0));
 		add(entities.pine4(147.688, 84.5, 0));
 		add(entities.pine4(133.031, 88.875, 0));
-		add(entities.pine4(128.969, 94.25, 0));
+		add(entities.pine4(128.969, 93.875, 0));
 		add(entities.pine4(116.219, 102.5, 0));
 		add(entities.pine4(115.75, 91.5, 0));
 		add(entities.pine4(101.719, 102.083, 0));
@@ -10154,7 +10162,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.tree5(137.156, 87.292, 0));
 	add(entities.tree4(124.75, 79.042, 0));
 	add(entities.pine3(142.375, 79.125, 0));
-	add(entities.tree3(128.219, 88.583));
+	add(entities.tree3(124.938, 88.333));
 	add(entities.tree2(141.469, 84.875));
 	add(entities.tree2(123.25, 82.5));
 	/*add(entities.tree3(157.406, 121.708));
