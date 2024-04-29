@@ -239,6 +239,8 @@ export function initializeToys(paletteManager: PaletteManager) {
 		set(29, 0, [0xf6a6aaff, 0xbcaf3dff, 0x848f8fff]), //rat gray
 		set(29, 0, [0xf6a6aaff, 0x3db42fff, 0x896d50ff]), //rat brown
 		set(29, 0, [0xf6a6aaff, 0x69000fff, 0xffffffff]), //rat albino
+
+		set(30, 0, [0x92c049ff, 0x508a42ff, 0x508a42ff, 0x396e41ff, 0xcdfb36ff]), //balefire phoenix
 	];
 }
 
