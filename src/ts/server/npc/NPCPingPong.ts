@@ -220,6 +220,8 @@ createPrice(toys.toyRat0, { default: 206, halloween: 182, christmas: 182 });
 createPrice(toys.toyRat1, { default: 206, halloween: 182, christmas: 182 });
 createPrice(toys.toyRat2, { default: 218, halloween: 194, christmas: 194 });
 
+createPrice(toys.toyBalefirePhoenix, { default: 218, halloween: 194, christmas: 194 });
+
 function createPrice(toy: Toy, pricing: Pricing) {
 	return prices.push({ prices: pricing, toy });
 }
