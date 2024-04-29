@@ -2012,6 +2012,24 @@ export const buildingMotelSignBillboard = registerMix(n('buildingMotelSignBillbo
 	mixDraw(sprites.building_motel_signBillboard, 48, 72),
 	mixFlags(EntityFlags.StaticY),
 	mixColliderRect(-60, -8, 120, 16, true));
+
+export const buildingMotelSignBillboardType1 = registerMix(n('buildingMotelSignBillboardType1'),
+	mixDraw(sprites.signBillboardType1, 48, 72),
+	mixFlags(EntityFlags.StaticY),
+	mixColliderRect(-60, -8, 120, 16, true));
+export const buildingMotelSignBillboardType2 = registerMix(n('buildingMotelSignBillboardType2'),
+	mixDraw(sprites.signBillboardType2, 48, 72),
+	mixFlags(EntityFlags.StaticY),
+	mixColliderRect(-60, -8, 120, 16, true));
+export const buildingMotelSignBillboardType3 = registerMix(n('buildingMotelSignBillboardType3'),
+	mixDraw(sprites.signBillboardType3, 48, 72),
+	mixFlags(EntityFlags.StaticY),
+	mixColliderRect(-60, -8, 120, 16, true));
+export const buildingMotelSignBillboardType4 = registerMix(n('buildingMotelSignBillboardType4'),
+	mixDraw(sprites.signBillboardType4, 48, 72),
+	mixFlags(EntityFlags.StaticY),
+	mixColliderRect(-60, -8, 120, 16, true));
+
 //=================================================
 export const enum boomgateAnimation {
 	Closed = 0,
