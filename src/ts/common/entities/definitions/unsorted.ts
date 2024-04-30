@@ -2086,3 +2086,12 @@ export const playgroundSeesaw = doodad(n('playgroundSeesaw'), sprites.playground
 export const playgroundSandbox = doodad(n('playgroundSandbox'), sprites.playground_sandbox, 43, 64, 0,
 	//mixColliderRounded(-15, -8, 31, 12, 5)
 );
+
+export const mostPerila1 = doodad(n('mostPerila1'), sprites.mostPerila1, 0, 16, 0, mixFlags(EntityFlags.StaticY));
+export const mostPerila2 = doodad(n('mostPerila2'), sprites.mostPerila2, 0, 16, 0, mixFlags(EntityFlags.StaticY));
+export const mostPerilaNiz1 = doodad(n('mostPerilaNiz1'), sprites.mostPerilaNiz1, 0, 2, 0, mixFlags(EntityFlags.StaticY));
+export const mostPerilaNiz2 = doodad(n('mostPerilaNiz2'), sprites.mostPerilaNiz2, 0, 2, 0, mixFlags(EntityFlags.StaticY));
+export const mostDoska1 = doodad(n('mostDoska1'), sprites.mostDoska1, 0, -6, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater));
+export const mostDoska2 = doodad(n('mostDoska2'), sprites.mostDoska2, 0, -6, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater));
+export const mostDoska3 = doodad(n('mostDoska3'), sprites.mostDoska3, 0, -6, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater));
+export const mostDoska4 = doodad(n('mostDoska4'), sprites.mostDoska4, 0, -6, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater));

@@ -6946,7 +6946,7 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.pine(171.375, 144.542, 0));
 		add(entities.pine(151.75, 129.667, 0));
 		add(entities.pine(148.563, 111.375, 1));
-		add(entities.pine(167.281, 88.375, 0));
+		add(entities.pine(168.531, 86.917, 0));
 		add(entities.pine(163.469, 76.083, 0));
 		add(entities.pine(176.063, 68, 1));
 		add(entities.pine(146.938, 57.958, 0));
@@ -7682,7 +7682,7 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.pine4(161.781, 154.708, 0));
 		add(entities.pine4(147.156, 150.542, 0));
 		add(entities.pine4(153.156, 140.333, 0));
-		add(entities.pine4(151.406, 101.667, 0));
+		add(entities.pine4(151, 101.667, 0));
 		add(entities.pine4(153.656, 89.417, 0));
 		add(entities.pine4(153.438, 74.458, 0));
 		add(entities.pine4(152.469, 45.875, 0));
@@ -8667,7 +8667,7 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.pine(55.031, 102.208, 1));
 		add(entities.pine(98.656, 129.75, 0));
 		add(entities.pine(90.531, 124.458, 0));
-		add(entities.pine(155.344, 94.5, 1));
+		add(entities.pine(155.938, 92.083, 1));
 		add(entities.pine(142.813, 88.417, 0));
 		add(entities.pine(109.844, 70.583, 1));
 		add(entities.pine(105.063, 59.167, 0));
@@ -8944,7 +8944,7 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.tree8(210.5, 80.25, 0));
 		add(entities.tree8(190.75, 75.917, 0));
 		add(entities.tree8(171.75, 79.833, 0));
-		add(entities.tree8(161.125, 90.417, 0));
+		add(entities.tree8(161.125, 89, 0));
 		add(entities.tree8(132.406, 73.875, 0));
 		add(entities.tree8(141.344, 89.625, 0));
 		add(entities.tree8(107.094, 75.625, 0));
@@ -9909,6 +9909,21 @@ export function createMainMap(world: World): ServerMap {
 	addScreen(entities.benchSeatV6(5912, 2625));
 	addScreen(entities.sewersBed3(5801, 2581));
 
+	const mostX = -1.5;
+	const mostY = 0;
+	addScreen(entities.mostPerila1(4886 + mostX*32, 2395 + mostY*24));
+	addScreen(entities.mostPerila2(4886 + mostX*32, 2498 + mostY*24));
+	addScreen(entities.mostPerilaNiz1(4887 + mostX*32, 2394 + mostY*24));
+	addScreen(entities.mostPerilaNiz2(4887 + mostX*32, 2497 + mostY*24));
+	const mostDoski = [entities.mostDoska1, entities.mostDoska2, entities.mostDoska3, entities.mostDoska4];
+	placeInRowRandom(152.781 + mostX, 99.875 + mostY, 12, 0.5, mostDoski, add);
+	addScreen(entities.collider3x075(4872 + mostX*32, 2391 + mostY*24));
+	addScreen(entities.collider3x075(4947 + mostX*32, 2391 + mostY*24));
+	addScreen(entities.collider3x075(5015 + mostX*32, 2391 + mostY*24));
+	addScreen(entities.collider3x075(4872 + mostX*32, 2495 + mostY*24));
+	addScreen(entities.collider3x075(4947 + mostX*32, 2495 + mostY*24));
+	addScreen(entities.collider3x075(5015 + mostX*32, 2495 + mostY*24));
+
 	addScreen(setOverrideZ(entities.mmBoards3(6001, 2493), -7));
 	addScreen(entities.bedrollopen(5550, 2429));
 	addScreen(entities.bedroll(5448, 2758));
@@ -9955,7 +9970,7 @@ export function createMainMap(world: World): ServerMap {
 	addScreen(entities.gascan2LeftLongAngle(6239, 2756));
 	addScreen(entities.trashbottle1(6119, 2706));
 	addScreen(entities.trashbottlebroken1(5600, 3367));
-	addScreen(entities.trashCan8(4838, 2448));
+	addScreen(entities.trashCan8(4828, 2448));
 	addScreen(entities.trashbottlebroken5(5840, 2204));
 	addScreen(entities.trashCan10(6143, 2602));
 	addScreen(entities.trashBychki1(5892, 2668));
@@ -10079,6 +10094,11 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.tree2(172.938, 126.083));
 	add(entities.tree2(185.938, 143.083));
 	add(entities.tree2(181.531, 137));
+
+	addScreen(entities.tree3(4887, 2311));
+	addScreen(entities.tree2(4792, 2264));
+	add(entities.pine3(148.125, 91.125, 0));
+	addScreen(entities.tree3(5666, 2068));
 
 	//! camp near saloon
 	const moveX1 = 62;
