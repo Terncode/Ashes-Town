@@ -1977,10 +1977,15 @@ export function createMainMap(world: World): ServerMap {
 			point(295.94, 39.21),
 			point(296.84, 46.33),
 			point(297.36, 51.77),
-			point(307.95, 50.92),
-			point(308.38, 59.33),
-			point(307.83, 57.5),
-			point(297.55, 57.04),
+			point(301.16, 51.54),
+			point(305.75, 50.33),
+			point(306.53, 51.83),
+			point(300.59, 52.08),
+			point(300.75, 57.08),
+			point(299.78, 56.88),
+			point(298.03, 57.92),
+			point(296.75, 55.92),
+			point(295.63, 57.04),
 			point(293.47, 53.44),
 			point(287.73, 51.31),
 			point(290.63, 50.56),
@@ -3682,9 +3687,9 @@ export function createMainMap(world: World): ServerMap {
 
 	add(entities.buildingMotelSignName1(244.5, 28.375));
 	add(entities.buildingMotelSignName2(255.375, 28.375));
-	add(entities.buildingMotelSignBillboard(250.094, 59.583));
-	add(entities.buildingMotelSignHighway(285.313, 15.5));
-	add(entities.buildingMotelSignHighway(328, 77));
+	add(entities.buildingMotelSignBillboard(250.125, 58.5));
+	addScreen(entities.lanternOn(8029, 1410));
+	add(entities.buildingMotelSignHighway(314.844, 79.708));
 
 
 	if (BETA) {
@@ -5971,7 +5976,10 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.tree5(300.719, 29.708, 0));
 		add(entities.tree5(314.219, 42.625, 0));
 		add(entities.tree5(314, 57.625, 0));
-		add(entities.tree5(303.156, 53.083, 1));
+		//add(entities.tree5(303.156, 53.083, 1));
+		add(entities.pine3(303.25, 60.208, 0));
+		add(entities.tree3(301.781, 54.083));
+		add(entities.tree2(299.563, 50.5));
 		add(entities.tree5(299.344, 55.708, 0));
 		add(entities.tree5(309.938, 68.5, 0));
 		add(entities.tree5(314.875, 73.583, 0));
@@ -6189,7 +6197,9 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.tree4(260.438, 152.042, 0));
 		add(entities.tree4(250.125, 108.792, 0));
 		add(entities.tree4(250.156, 67.708, 0));
-		add(entities.tree4(249.281, 59.792, 0));
+		add(entities.tree4(254.25, 58.25, 0));
+		addScreen(entities.tree2(7958, 1424));
+		addScreen(entities.tree3(8095, 1437));
 		add(entities.tree4(263.063, 37.667, 0));
 		add(entities.tree3(257, 31.5));
 		add(entities.tree4(231.938, 26.958, 0));
@@ -7326,8 +7336,8 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.pine5(315.031, 31.958, 0));
 		add(entities.pine5(299.219, 34.458, 0));
 		add(entities.pine5(315.156, 53.417, 0));
-		add(entities.pine5(303.031, 59.833, 0));
-		add(entities.pine5(304.063, 55.208, 0));
+		//add(entities.pine5(303.031, 59.833, 0));
+		//add(entities.pine5(304.063, 55.208, 0));
 		add(entities.pine5(313.625, 76.875, 0));
 		add(entities.pine5(298.906, 73.375, 0));
 		add(entities.pine5(299.719, 84.875, 0));
@@ -7682,7 +7692,7 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.pine4(161.781, 154.708, 0));
 		add(entities.pine4(147.156, 150.542, 0));
 		add(entities.pine4(153.156, 140.333, 0));
-		add(entities.pine4(151, 101.667, 0));
+		add(entities.pine4(151, 98.167, 0));
 		add(entities.pine4(153.656, 89.417, 0));
 		add(entities.pine4(153.438, 74.458, 0));
 		add(entities.pine4(152.469, 45.875, 0));
@@ -7732,7 +7742,7 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.pine4(302.406, 15.333, 0));
 		add(entities.pine4(298.875, 18.875, 0));
 		add(entities.pine4(313.813, 34, 0));
-		add(entities.pine4(301.938, 54.458, 0));
+		//add(entities.pine4(301.938, 54.458, 0));
 		add(entities.pine4(330.125, 21, 0));
 		add(entities.pine4(330.188, 9.5, 0));
 		add(entities.pine4(346.406, 23.417, 0));
@@ -8301,7 +8311,6 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.tree3(309.531, 1.5));
 		add(entities.tree3(306.219, 20.875));
 		add(entities.tree3(314.531, 36.833));
-		add(entities.tree3(314.906, 79.292));
 		add(entities.tree3(302.438, 94.792));
 		add(entities.tree3(299.031, 103.417));
 		add(entities.tree3(315.063, 118.292));
@@ -9240,6 +9249,63 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.waterRock8(237.656, 103.333));
 	add(entities.waterRock10(239.719, 127.833));
 	add(entities.waterRock8(238.906, 126.083));
+	addScreen(setFacingRight(entities.waterRock1(5024, 2518)));
+	addScreen(setFacingRight(entities.waterRock8(5017, 2523)));
+	addScreen(entities.waterRock7(4989, 2816));
+	addScreen(entities.waterRock4(4999, 2806));
+	addScreen(entities.waterRock3(5256, 3093));
+	addScreen(entities.waterRock2(5317, 3116));
+	addScreen(entities.waterRock8(5247, 3097));
+	addScreen(entities.waterRock6(5440, 3299));
+	addScreen(entities.waterRock10(5432, 3291));
+	addScreen(entities.waterRock9(5733, 3478));
+	addScreen(setFacingRight(entities.waterRock4(5724, 3481)));
+	addScreen(setFacingRight(entities.waterRock2(6048, 3540)));
+	addScreen(entities.waterRock10(6059, 3532));
+	addScreen(entities.waterRock8(6036, 3531));
+	addScreen(entities.waterRock7(5639, 3457));
+	addScreen(entities.waterRock3(6201, 3239));
+	addScreen(entities.waterRock1(6140, 3313));
+	addScreen(entities.waterRock8(6209, 3234));
+	addScreen(entities.waterRock11(6495, 3044));
+	addScreen(entities.waterRock4(6488, 3048));
+	addScreen(entities.waterRock10(6659, 2803));
+	addScreen(setFacingRight(entities.waterRock1(6818, 2689)));
+	addScreen(entities.waterRock8(6900, 2706));
+	addScreen(entities.waterRock4(6827, 2693));
+	addScreen(entities.waterRock3(6648, 2806));
+	addScreen(setFacingRight(entities.waterRock6(6534, 2375)));
+	addScreen(entities.waterRock8(6524, 2377));
+	addScreen(entities.waterRock9(6360, 2339));
+	addScreen(setFacingRight(entities.waterRock4(6371, 2332)));
+	addScreen(entities.waterRock2(6149, 2106));
+	addScreen(setFacingRight(entities.waterRock11(6138, 2112)));
+	addScreen(entities.waterRock9(5597, 2108));
+	addScreen(entities.waterRock8(5604, 2111));
+	addScreen(entities.waterRock2(4993, 2277));
+	addScreen(setFacingRight(entities.waterRock11(5080, 2202)));
+	addScreen(entities.waterRock4(4981, 2283));
+	addScreen(entities.waterRock8(5089, 2206));
+	addScreen(entities.waterRock10(5148, 2179));
+	addScreen(entities.waterRock7(5379, 2240));
+	addScreen(setFacingRight(entities.waterRock8(5368, 2244)));
+	addScreen(entities.waterRock3(5817, 2170));
+	addScreen(setFacingRight(entities.waterRock9(5034, 2522)));
+	addScreen(entities.waterRock4(5591, 2114));
+	addScreen(setFacingRight(entities.waterRock8(6153, 2117)));
+	addScreen(entities.waterRock4(5258, 3102));
+	addScreen(entities.waterRock10(4981, 2802));
+	addScreen(entities.waterRock8(4871, 2561));
+	addScreen(entities.waterRock6(5106, 2879));
+	addScreen(entities.waterRock5(5434, 3204));
+	addScreen(entities.waterRock10(5729, 3553));
+	addScreen(entities.waterRock8(6150, 3316));
+	addScreen(entities.waterRock9(6134, 3322));
+	addScreen(entities.waterRock11(6205, 3376));
+	addScreen(entities.waterRock7(6456, 3187));
+	addScreen(entities.waterRock8(6619, 2960));
+	addScreen(entities.waterRock7(6772, 2834));
+	addScreen(setFacingRight(entities.waterRock9(6500, 2526)));
 	add(entities.rock1(56.5, 219.5));
 	add(entities.rock4(55.625, 243.75));
 	add(entities.rock3(46.688, 260.708));
@@ -9612,6 +9678,11 @@ export function createMainMap(world: World): ServerMap {
 	placeInRow(315, 57, 2, 4, entities.dummy4x4, add);//
 	add(entities.collider105x1nofly(292.281, 36.542));//Gunslinger collider
 
+	addScreen(entities.guardpost1(9709, 1353));
+	addScreen(entities.guardpost2(9709, 1304));
+	addScreen(entities.guardpost3(9709, 1353));
+	createBoomgate(302.906, 54.375, 304.344, 57.542, world, map, 0, 0, false);
+
 	add(entities.wagonCoverGreen(303.1875, 49.5));
 	add(setFacingRight(entities.wagon(311.875, 46.917)));
 	add(setFacingRight(entities.wagonCoverBlue(295.5625, 36.083)));
@@ -9712,7 +9783,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.sewersTrash3(88.813, 138));
 	add(entities.sewersTrash3(136.5, 202.375));
 	add(entities.sewersTrash3(129.875, 201.75));
-	add(entities.sewersTrash3(301.563, 54.125));
+	add(entities.sewersTrash3(302.281, 55.792));
 	add(entities.sewersTrash3(117.031, 201.458));
 	add(entities.sewersTrash3(133.781, 203.208));
 	// Added: 60 / 615
@@ -9908,21 +9979,30 @@ export function createMainMap(world: World): ServerMap {
 	addScreen(entities.benchSeatV4(5754, 2625));
 	addScreen(entities.benchSeatV6(5912, 2625));
 	addScreen(entities.sewersBed3(5801, 2581));
+	addScreen(entities.rock6(5590, 2926));
 
-	const mostX = -1.5;
-	const mostY = 0;
-	addScreen(entities.mostPerila1(4886 + mostX*32, 2395 + mostY*24));
-	addScreen(entities.mostPerila2(4886 + mostX*32, 2498 + mostY*24));
-	addScreen(entities.mostPerilaNiz1(4887 + mostX*32, 2394 + mostY*24));
-	addScreen(entities.mostPerilaNiz2(4887 + mostX*32, 2497 + mostY*24));
-	const mostDoski = [entities.mostDoska1, entities.mostDoska2, entities.mostDoska3, entities.mostDoska4];
-	placeInRowRandom(152.781 + mostX, 99.875 + mostY, 12, 0.5, mostDoski, add);
-	addScreen(entities.collider3x075(4872 + mostX*32, 2391 + mostY*24));
-	addScreen(entities.collider3x075(4947 + mostX*32, 2391 + mostY*24));
-	addScreen(entities.collider3x075(5015 + mostX*32, 2391 + mostY*24));
-	addScreen(entities.collider3x075(4872 + mostX*32, 2495 + mostY*24));
-	addScreen(entities.collider3x075(4947 + mostX*32, 2495 + mostY*24));
-	addScreen(entities.collider3x075(5015 + mostX*32, 2495 + mostY*24));
+	addScreen(entities.mostPerila1(4886 - 32, 2395));
+	addScreen(entities.mostPerila2(4886 - 32, 2498));
+	addScreen(entities.mostPerilaNiz1(4887 - 32, 2394));
+	addScreen(entities.mostPerilaNiz2(4887 - 32, 2497));
+	addScreen(entities.mostDoska1(4889 - 32, 2398));
+	addScreen(entities.mostDoska2(4906 - 32, 2398));
+	addScreen(entities.mostDoska3(4923 - 32, 2398));
+	addScreen(entities.mostDoska4(4940 - 32, 2398));
+	addScreen(entities.mostDoska1(4957 - 32, 2398));
+	addScreen(entities.mostDoska2(4974 - 32, 2398));
+	addScreen(entities.mostDoska3(4991 - 32, 2398));
+	addScreen(entities.mostDoska4(5008 - 32, 2398));
+	addScreen(entities.mostDoska2(5025 - 32, 2398));
+	addScreen(entities.mostDoska4(5042 - 32, 2398));
+	addScreen(entities.mostDoska3(5059 - 32, 2398));
+	addScreen(entities.mostDoska1(5076 - 32, 2398));
+	addScreen(entities.collider3x075(4872 - 32, 2391));
+	addScreen(entities.collider3x075(4947 - 32, 2391));
+	addScreen(entities.collider3x075(5015 - 32, 2391));
+	addScreen(entities.collider3x075(4872 - 32, 2495));
+	addScreen(entities.collider3x075(4947 - 32, 2495));
+	addScreen(entities.collider3x075(5015 - 32, 2495));
 
 	addScreen(setOverrideZ(entities.mmBoards3(6001, 2493), -7));
 	addScreen(entities.bedrollopen(5550, 2429));
@@ -9970,14 +10050,21 @@ export function createMainMap(world: World): ServerMap {
 	addScreen(entities.gascan2LeftLongAngle(6239, 2756));
 	addScreen(entities.trashbottle1(6119, 2706));
 	addScreen(entities.trashbottlebroken1(5600, 3367));
-	addScreen(entities.trashCan8(4828, 2448));
-	addScreen(entities.trashbottlebroken5(5840, 2204));
+	addScreen(entities.trashCan8(4825, 2365));
+	addScreen(entities.trashbottlebroken5(5839, 2204));
 	addScreen(entities.trashCan10(6143, 2602));
 	addScreen(entities.trashBychki1(5892, 2668));
 	addScreen(entities.trashBychki2(5902, 2682));
 	addScreen(entities.trashBychki1(5459, 2721));
 	addScreen(entities.trashBychki1(6333, 2772));
 	addScreen(entities.buildingToilet(5705, 3213));
+	addScreen(entities.barrel1yellow(6046, 2517));
+	addScreen(setOverrideZ(entities.barrel2red(6067, 2549), 47));
+	addScreen(entities.barrel1khaki(6069, 2535));
+	addScreen(entities.sewersTrash3(5848, 2947));
+	addScreen(setFacingRight(entities.sewersTrash1A(6162, 3164)));
+	addScreen(entities.trashbottlebroken2(5784, 3453));
+	addScreen(entities.trashCan2(5855, 2605));
 
 	add(entities.rock7(162.594, 105.208));
 	add(entities.rock6(163.25, 105.542));
@@ -9987,7 +10074,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.rock2(182.750, 136.667));
 	add(entities.rock1(195.719, 130.917));
 	add(entities.rock1(197.5, 100));
-	add(entities.rock1(189, 104.25));
+	add(entities.rock1(185.594, 104.25));
 	add(entities.rock2(166, 107.208));
 	add(entities.rock2(194.375, 115.625));
 
@@ -10147,10 +10234,12 @@ export function createMainMap(world: World): ServerMap {
 
 
 	add(entities.benchtableBenchRuined3B(189.031 - moveX5, 90.458 + moveY5));
-	add(entities.crate3A(188 - moveX5, 91.75 - moveY5));
+	add(entities.crate3A(188 - moveX5, 91.75 + moveY5));
 	add(entities.crateCover4(190.125 - moveX5, 92.042 + moveY5));
 	add(entities.mrebox(188.969 - moveX5, 92.292 + moveY5));
 	add(entities.crate1A(190.125 - moveX5, 92.042 + moveY5));
+	addScreen(setFacingRight(entities.sewersTrash1B(4398, 2053)));
+	addScreen(entities.rock2(3933, 2088));
 
 
 	addScreen(entities.tumba3(4209, 1958));
@@ -10173,6 +10262,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.rock7(139.031, 79.375));
 	add(entities.rock5(138.375, 79.708));
 	add(entities.sewersBed7(124.969, 83.917));
+	addScreen(entities.rock4(4715, 2452));
 
 	add(entities.pine(120.875, 84.083, 0));
 	add(entities.pine4(144.156, 84.375, 0));
@@ -10308,7 +10398,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.hedgehog(333.531, 65.875));
 	add(entities.hedgehog(295.5, 71.083));
 	add(entities.hedgehog(118.188, 199.208));
-	add(entities.signStop(292.188, 58.708));
+	addScreen(setOverrideZ(entities.signStop(9349, 1408), -14));
 	add(entities.skull1left(131.094, 204.833));
 	add(entities.skull1left(127.9375, 194.625));
 	add(entities.shells4(295.438, 58.667));
