@@ -93,6 +93,7 @@ export const toyRat0 = createToy('rat0', /*DefLang*/{ default: 'Rat (gray)', ru:
 export const toyRat1 = createToy('rat1', /*DefLang*/{ default: 'Rat (brown)', ru: 'Крыса (коричневая)'});
 export const toyRat2 = createToy('rat2', /*DefLang*/{ default: 'Rat (albino)', ru: 'Крыса (альбинос)'});
 
+export const toyFirePhoenix = createToy('firephoenix', /*DefLang*/{ default: 'Phoenix', ru: 'Феникс'});
 export const toyBalefirePhoenix = createToy('balefirephoenix', /*DefLang*/{ default: 'Balefire Phoenix', ru: 'Жар-Феникс'});
 
 localeCache.clear();
