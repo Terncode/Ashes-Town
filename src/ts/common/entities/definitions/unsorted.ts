@@ -1154,12 +1154,12 @@ export const ammoCrateBrown = doodad(n('ammoCrateBrown'), sprites.woodenbox_ammo
 	mixFlags(EntityFlags.StaticY), ammoCrateCollider);
 export const ammoCrateGreenText = doodad(n('ammoCrateGreenText'), sprites.woodenbox_ammobox1, 20, 26, 0,
 	mixChildrenDraw([
-		{ mixins: [mixDraw(sprites.woodenbox_556, 12, 10, 1)]},
+		{ mixins: [mixDraw(sprites.woodenbox_556, 12, 9, 1)]},
 	]),
 	mixFlags(EntityFlags.StaticY), ammoCrateCollider);
 export const ammoCrateBrownText = doodad(n('ammoCrateBrownText'), sprites.woodenbox_ammobox1, 20, 26, 1,
 	mixChildrenDraw([
-		{ mixins: [mixDraw(sprites.woodenbox_556, 12, 10, 0)]},
+		{ mixins: [mixDraw(sprites.woodenbox_556, 12, 9, 0)]},
 	]),
 	mixFlags(EntityFlags.StaticY), ammoCrateCollider);
 
