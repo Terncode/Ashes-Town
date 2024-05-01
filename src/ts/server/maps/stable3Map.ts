@@ -2009,7 +2009,7 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.stableWallTopSide(38.75, 90));
 	add(entities.stableWallTopSide(38.75, 92.875));
 	add(entities.neonStableV(39, 92));
-	add(setFacingRight(entities.neonStableV(43.84375, 92)));
+	add(setFacingRight(entities.neonStableV(44, 92)));
 	add(entities.trashbin1(44.65625, 88.75));
 	add(entities.stableWindowLeft(46, 95));
 	add(entities.posterholderwork(45.5, 95));
@@ -2193,7 +2193,7 @@ export function createStable3Map(world: World): ServerMap {
 	add(entities.stableRailingSideRight(60, 103));
 	add(entities.cctv1(63.25, 98));
 	// Added: 1670 / 1799
-	add(setFacingRight(entities.neonStableV(63.84375, 99)));
+	add(setFacingRight(entities.neonStableV(64, 99)));
 	add(entities.stableWallNoBorders(63, 98));
 	add(entities.stableWallLongNoCover(65, 100));
 	add(entities.stableWallTopMiddleSideRight(64, 98));

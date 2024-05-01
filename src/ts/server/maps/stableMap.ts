@@ -459,7 +459,7 @@ export function createStableMap(world: World): ServerMap {
 	add(entities.posterholder(21, 35.042));
 	add(entities.stableWallTopMiddleSideRightNoCol(19, 36));
 	add(entities.erTech1(23.28125, 36.959));
-	add(entities.erTech3(22.59375, 36.75));
+	add(setFacingRight(entities.erTech6(22.969, 36.667)));
 	add(entities.cardboardbox(19.875, 36.75));
 	add(setOverrideZ(entities.mrebox(19.844, 36.792), 37));
 	add(entities.stableWallTopMiddleTop(33.75, 35));

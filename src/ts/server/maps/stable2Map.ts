@@ -1959,8 +1959,8 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableRailingVerticalRight(60, 93.16666666666666));
 	add(entities.stableRailingVertical(60.0625, 89));
 	add(entities.stableFurnitureDresserFront1(56.0625, 91.20833333333334));
-	add(entities.erTech3(62.34375, 92.5));
-	add(entities.erTech3(62.34375, 94.625));
+	addScreen(setFacingRight(entities.erTech6(2007, 2272)));
+	addScreen(entities.erTech3(1993, 2219));
 	add(entities.terminalFrontCropped(54.71875, 91.66666666666666));
 	add(entities.shelterBooks2(54.40625, 91.66666666666666));
 	add(entities.shelterBooks2(54.53125, 91.66666666666666));

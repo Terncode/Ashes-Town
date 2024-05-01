@@ -677,7 +677,7 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.neonRustyHOff(28, 45));
 	add(entities.neonRustyV(22.1875, 63.25));
 	add(setFacingRight(entities.neonRustyVOff(38, 87)));
-	add(entities.neonRustyVOff(35.125, 102));
+	add(entities.neonRustyVOff(35.188, 102));
 	add(entities.neonRustyHOff(53.375, 99));
 	add(entities.barrel1yellow(59.625, 92.375));
 	add(entities.barrel1red(59.90625, 91.75));

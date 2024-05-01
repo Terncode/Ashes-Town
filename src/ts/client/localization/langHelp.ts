@@ -988,6 +988,10 @@ export const lMapsPPS = DefinedLocalization.define({
 	default: 'Police Patrol Station',
 	ru: 'Полицейская Патрульная Станция'
 });
+export const lMapsShelter = DefinedLocalization.define({
+	default: 'Shelter',
+	ru: 'Убежише'
+});
 export const lMapsStable1 = DefinedLocalization.define({
 	default: 'Stable, Floor 1',
 	ru: 'Стойло, Этаж 1'
