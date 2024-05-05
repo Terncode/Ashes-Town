@@ -58,28 +58,22 @@ export interface OGContributors {
 
 export const CREDITS: Credit[] = [
 	{
-		name: '3aHo3a',
-		title: 'Owner / Artist / Programmer',
-		avatarIndex: 1,
-		links: ['https://gab.com/imnuclearimwild', 'https://twitter.com/imnuclearimwild']
-	},
-	{
 		name: 'NightlyH',
-		title: 'Server Provider/Backend Support',
+		title: 'Project Lead / Programmer',
 		avatarIndex: 0,
 		links: ['https://twitter.com/nightly_h']
+	},
+	{
+		name: '3aHo3a',
+		title: 'Artist / Programmer',
+		avatarIndex: 1,
+		links: ['https://gab.com/imnuclearimwild', 'https://twitter.com/imnuclearimwild']
 	},
 	{
 		name: 'Stripes',
 		title: 'Artist',
 		avatarIndex: 2	,
 		links: ['https://twitter.com/stripesz3bra']
-	},
-	{
-		name: 'Delly',
-		title: 'Artist',
-		avatarIndex: 5,
-		links: []
 	},
 	{
 		name: 'Luka Mynt',
@@ -91,12 +85,6 @@ export const CREDITS: Credit[] = [
 
 // Game Staff
 export const GAMESTAFF: GameStaff[] = [
-	{
-		name: 'Sunberry',
-		title: 'Human Resources / Head Admin',
-		avatarIndex: 8,
-		links: []
-	},
 	{
 		name: 'That Peaceful Person',
 		title: 'Admin',
@@ -113,7 +101,7 @@ export const GAMESTAFF: GameStaff[] = [
 	{
 		name: 'PinkChalk',
 		title: 'Admin',
-		avatarIndex: 12,
+		avatarIndex: 8,
 		links: []
 	},
 	{
@@ -324,7 +312,7 @@ export const ARTISTS: Contributors[] = [
 			},
 			{
 				name: 'Delly',
-				title: 'Tiny potted/weapon Christmas trees',
+				title: 'Tiny potted/weapon Christmas trees, vertical Motel sign, park vertical stone bridge, Coltscouts wooden horizontal bridge, improved baseball bats, improved workbench sprites, improved wrench, improved screwdriver, improved crowbar, improved ducttape',
 			},
 			{
 				name: 'genosseausddr',
