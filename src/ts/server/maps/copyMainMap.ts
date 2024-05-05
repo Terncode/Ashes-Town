@@ -701,9 +701,6 @@ function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 	add(entities.woodenfencediagonal1 (4, 16));
 	add(entities.woodenfencediagonal2 (7, 16));
 
-	add(entities.tenttop(31, 10));
-	add(entities.tentbottom(28.8125, 7.917));
-
 	/*function addGraveWithGhost(x: number, y: number, tombType: number) {
 		const tombs = [entities.tombstone1, entities.tombstone2];
 		const tomb = add(tombs[tombType](x, y));
@@ -985,12 +982,6 @@ export function createCopyMainMap(world: World): ServerMap {
 	};
 	addDogDark(27, 55);
 
-	//woodpikes testing
-	add(entities.woodpikes(4.25, 13));
-	add(entities.woodpikes(7.5625, 13));
-	add(entities.woodpikes(13, 13));
-	add(entities.woodpikes(16.28125, 13));
-	add(entities.woodpikes(19.5625, 13));
 
 	//add(entities.ladderInteractible(65.15625, 35.5,)).trigger = (_, client) => goToMap(world, client, 'copyMainMap', 'tower1up');
 	const key1 = (x: number, y: number) => {

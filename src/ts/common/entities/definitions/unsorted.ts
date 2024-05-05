@@ -75,11 +75,6 @@ export const cageBroken1 = doodad(n('cageBroken1'), sprites.cage_broken1, 16, 14
 export const cageBroken2 = doodad(n('cageBroken2'), sprites.cage_broken2, 7, -6, 0);
 export const cageBroken3 = doodad(n('cageBroken3'), sprites.cage_1, 19, -1, 0);
 
-export const woodpikes = doodad(n('woodpikes'), sprites.testing_woodpikes, 0, 44, 0,
-	mixCover(0, -35, 0, 0),
-	mixColliderRounded(0, -2, 105, 10, 0, true),
-	mixFlags(EntityFlags.StaticY | EntityFlags.SeeThrough));
-
 export const window1 = registerMix(n('window-1'),
 	mixDrawSeasonal({
 		summer: { sprite: sprites.window_1, dx: 21, dy: 53, palette: 0 },

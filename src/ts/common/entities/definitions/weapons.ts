@@ -81,16 +81,6 @@ export const wpnNPCXmasTree = doodad(n('wpn_melee_npc_xmas_tree'), sprites.xmasT
 export const wpnNPCXmasTreeBig = doodad(n('wpn_melee_npc_xmas_tree_big'), sprites.xmasTreeTiny_weapon, 0, 0, 0, mixPickable(-12, 32), mixLight(0xe6d33afa, 24, 15, 320, 190));
 export const wpn999 = doodad(n('wpn999'), sprites.admin_banhammer, 0, 0, 0,	mixPickable(8, 31), mixLight(0xef0000fa, -17, -13, 100, 130));
 
-export const meleeBotGr = doodad(n('meleeBotGr'), sprites.wepmel_bottle_green, 6, 5, 0, mixPickable(27, 44));
-export const meleeBotGrSh = doodad(n('meleeBotGrSh'), sprites.wepmel_bottle_greenshattered, 6, 5, 0, mixPickable(27, 44));
-export const meleeBotBr = doodad(n('meleeBotBr'), sprites.wepmel_bottle_brown, 6, 5, 0, mixPickable(27, 44));
-export const meleeBotBrSh = doodad(n('meleeBotBrSh'), sprites.wepmel_bottle_brownshattered, 6, 5, 0, mixPickable(27, 44));
-export const meleeBotWh = doodad(n('meleeBotWh'), sprites.wepmel_bottle_whiskey, 5, 5, 0, mixPickable(28, 44));
-export const meleeBotWhSh = doodad(n('meleeBotWhSh'), sprites.wepmel_bottle_whiskeyshattered, 5, 6, 0, mixPickable(28, 44));
-export const meleeBotEv = doodad(n('meleeBotEv'), sprites.wepmel_bottle_everclear, 7, 5, 0, mixPickable(27, 44));
-export const meleeBotEvSh = doodad(n('meleeBotEvSh'), sprites.wepmel_bottle_everclearshattered, 7, 5, 0, mixPickable(27, 44));
-export const meleeBotVod = doodad(n('meleeBotVod'), sprites.wepmel_bottle_vodka, 8, 4, 0, mixPickable(27, 44));
-export const meleeBotVodSh = doodad(n('meleeBotVodSh'), sprites.wepmel_bottle_vodkashattered, 8, 4, 0, mixPickable(27, 44));
 export const xmasknifeSpear = doodad(n('xmasknifespear'), sprites.wepmelxmas_knifespear, 0, 0, 0, mixPickable(-9, 39), mixLightSprite(sprites.light_xmas_knifespear, WHITE, 0, 0));
 export const xmasstopsign = doodad(n('xmasstopsign'), sprites.wepmelxmas_stopsign, 0, 0, 0, mixPickable(-19, 30), mixLightSprite(sprites.light_xmas_stopsign, WHITE, 0, 0));
 

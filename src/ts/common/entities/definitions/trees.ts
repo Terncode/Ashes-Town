@@ -114,7 +114,6 @@ export const web = doodad(n('web'), sprites.web, -6, 39, 0,
 	mixFlags(EntityFlags.SeeThrough),
 	mixCover(-50, -135, 0, 0));
 
-export const xmasLights = registerMix(n('xmas-lights'), mixLightSprite(sprites.light6, WHITE, 75, 180));
 export const xmasLight = registerMix(n('xmas-light'), mixLight(0x926923ff, 0, 0, 50, 50));
 
 

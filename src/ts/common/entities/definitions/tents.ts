@@ -3,9 +3,6 @@ import { EntityFlags } from '../../interfaces/interfaces';
 import { mixColliderRect, modifyCollidersToNoneFlyable, mixCover, mixColliders, collider, mixFlags, mixOrder, mixDraw, mixColliderRounded } from '../mixins';
 import { doodad, n, registerMix } from '../register';
 
-export const tenttop = doodad(n('tenttop'), sprites.tent_top, 78, 95, 0, mixColliderRect(-65, -4, 150, 10));
-export const tentbottom = doodad(n('tentbottom'), sprites.tent_bottom, 8, 45, 0, mixColliderRect(-19, -2, 150, 10), modifyCollidersToNoneFlyable());
-
 const tent1cover = mixCover(-51, -54, 104, 51);
 const tent1cover2 = mixCover(-51, -55, 104, 51);
 const tent1collider = mixColliders(
