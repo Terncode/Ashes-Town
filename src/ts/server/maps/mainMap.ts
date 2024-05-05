@@ -1881,16 +1881,19 @@ export function createMainMap(world: World): ServerMap {
 	map.spawns.set('camp1', rect(135, 282, 1, 1));
 	map.spawns.set('camp2', rect(323, 263, 1, 1));
 	map.spawns.set('camp3', rect(308, 201, 2, 2));
+	map.spawns.set('camp4', rect(185, 110.5, 1, 1));
 	map.spawns.set('electro', rect(183, 209, 2, 2));
 	map.spawns.set('farm1', rect(322, 52, 2, 2));
 	map.spawns.set('farm2', rect(322, 116, 2, 2));
 	map.spawns.set('farm3', rect(322, 199, 2, 2));
 	map.spawns.set('jail', rect(303.5, 39.75, 1.5, 1));
 	map.spawns.set('bloc', rect(244, 38, 2, 2));
+	map.spawns.set('motel', rect(244, 38, 2, 2));
 	map.spawns.set('park', rect(229, 133, 1, 1));
 	map.spawns.set('guns', rect(103, 26, 2, 2));
 	map.spawns.set('bridge', rect(32, 272, 2, 2));
 	map.spawns.set('ghouls', rect(22, 127, 0.25, 0.25));
+	map.spawns.set('scout', rect(185, 110.5, 1, 1));
 
 	map.spawns.set('bottomleft', rect(32, 272, 1, 1));
 	map.spawns.set('bottom', rect(160, 272, 1, 1));
@@ -1903,9 +1906,6 @@ export function createMainMap(world: World): ServerMap {
 
 	//wip
 	map.spawns.set('train', rect(262, 237, 2, 2));
-	map.spawns.set('scout', rect(185, 110.5, 1, 1));
-	map.spawns.set('camp4', rect(185, 110.5, 1, 1));
-	map.spawns.set('qwe', rect(185, 110.5, 1, 1));
 
 	//floor top
 	map.spawns.set('motelOut6', rect(245.5, 29.5, 1, 0.2));
@@ -3685,8 +3685,8 @@ export function createMainMap(world: World): ServerMap {
 	placeInRow(244.125, 26.793, 28, 0.5, entities.buildingMotelRailMiddle, add);
 	addScreen(entities.buildingMotelRailRight(8262, 643));
 
-	add(entities.buildingMotelSignName1(244.5, 28.375));
-	add(entities.buildingMotelSignName2(255.375, 28.375));
+	addScreen(entities.buildingMotelSignName1(7824, 681));
+	addScreen(entities.buildingMotelSignName2(8170, 681));
 	add(entities.buildingMotelSignBillboard(250.125, 58.5));
 	addScreen(entities.lanternOn(8029, 1410));
 	add(entities.buildingMotelSignHighway(314.844, 79.708));

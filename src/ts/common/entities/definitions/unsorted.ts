@@ -1996,12 +1996,12 @@ export const buildingMotelBase = doodad(n('buildingMotelBase'), sprites.building
 );
 
 export const buildingMotelSignName1 = registerMix(n('buildingMotelSignName1'),
-	mixDraw(sprites.building_motel_signName1, 0, 170),
-	mixLightSprite(sprites.light_motel_signName1, WHITE, 0, 170),
+	mixDraw(sprites.building_motel_signName1, 0, 156),
+	mixLightSprite(sprites.light_motel_signName1, WHITE, 0, 156),
 	mixFlags(EntityFlags.StaticY), mixOrder(1));
 export const buildingMotelSignName2 = registerMix(n('buildingMotelSignName2'),
-	mixDraw(sprites.building_motel_signName2, 0, 170),
-	mixLightSprite(sprites.light_motel_signName2, WHITE, 0, 170),
+	mixDraw(sprites.building_motel_signName2, 0, 156),
+	mixLightSprite(sprites.light_motel_signName2, WHITE, 0, 156),
 	mixFlags(EntityFlags.StaticY), mixOrder(1));
 export const buildingMotelSignHighway = registerMix(n('buildingMotelSignHighway'),
 	mixDraw(sprites.building_motel_signHighway, 36, 112),
