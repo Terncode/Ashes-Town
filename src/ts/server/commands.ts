@@ -556,7 +556,21 @@ export function createCommands(world: World): Command[] {
 				}
 			}
 		}),
+		//command(['tp'], '/tp <location> | <x> <y> - teleport to location', ('op') || ('mod'), (_context, client, message) => {
+		//	if (client.frozen) {
+		//		return saySystem(client, 'This command has been blocked by extraterrestrial force');
+		//	}
+		//	const { x, y } = getSpawnTarget(client.map, message);
+		//	teleportTo(client, x, y);
+		//}),
 		command(['tp'], '/tp <location> | <x> <y> - teleport to location', 'op', (_context, client, message) => {
+			if (client.frozen) {
+				return saySystem(client, 'This command has been blocked by extraterrestrial force');
+			}
+			const { x, y } = getSpawnTarget(client.map, message);
+			teleportTo(client, x, y);
+		}),
+		command(['tp'], '/tp <location> | <x> <y> - teleport to location', 'mod', (_context, client, message) => {
 			if (client.frozen) {
 				return saySystem(client, 'This command has been blocked by extraterrestrial force');
 			}
