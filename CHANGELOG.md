@@ -1,3 +1,22 @@
+#### v1.26.5 04-30-2024
+- Summer!
+- Updated main map:
+<br>— Added Motel location
+<br>— Added Coltscouts island
+- Added 2 toys:
+<br>— Phoenix
+<br>— Balefire Phoenix
+- Added function to have different waist accessories on different sides
+- Added lower/raise interaction to boomgates
+- Added full map images to Maps tab on Help page
+- Added burger to Muffin Time trades and house items
+- Changed "nuclear" to "balefire" in one of Sihayhamo's lines
+- Improved sprites
+- Fixed water dispenser missing interaction in PPS
+- Fixed some typos
+- Fixed fur collar neck accessory blinking when walking
+- Fixed some waist accessories rendering under neck accessories
+
 #### v1.26.4 04-20-2024
 - Spring!
 - Rehauled Help page
