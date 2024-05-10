@@ -990,7 +990,7 @@ export const lMapsPPS = DefinedLocalization.define({
 });
 export const lMapsShelter = DefinedLocalization.define({
 	default: 'Shelter',
-	ru: 'Убежише'
+	ru: 'Убежище'
 });
 export const lMapsStable1 = DefinedLocalization.define({
 	default: 'Stable, Floor 1',
