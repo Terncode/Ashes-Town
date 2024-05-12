@@ -88,9 +88,9 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 		const characters = await Promise.resolve(Character.estimatedDocumentCount() as any);
 		return {
 			characters,
-			accounts: this.adminService.accounts.items.length,
-			auths: this.adminService.auths.items.length,
-			origins: this.adminService.origins.items.length,
+			accounts: this.adminService.accounts.cache.items.length,
+			auths: this.adminService.auths.cache.items.length,
+			origins: this.adminService.origins.cache.items.length,
 			events: this.adminService.eventsCounts
 		};
 	}
@@ -119,7 +119,7 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 		}
 	}
 	@Method()
-	subscribe(type: ModelTypes, id: string) {
+	async subscribe(type: ModelTypes, id: string) {
 		const key = `${type}:${id}`;
 
 		if (this.subscriptions.has(key))
@@ -134,11 +134,11 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 		let subscription: Subscription | undefined;
 
 		if (type === 'accountAuths') {
-			subscription = this.adminService.subscribeToAccountAuths(id, update => this.pushUpdate(type, id, update));
+			subscription = await this.adminService.subscribeToAccountAuths(id, update => this.pushUpdate(type, id, update));
 		} else if (type === 'accountOrigins') {
-			subscription = this.adminService.subscribeToAccountOrigins(id, update => this.pushUpdate(type, id, update));
+			subscription = await this.adminService.subscribeToAccountOrigins(id, update => this.pushUpdate(type, id, update));
 		} else if (type === 'accountPonies') {
-			subscription = this.adminService.subscribeToAccountPonies(id, update => this.pushUpdate(type, id, update));
+			subscription = await this.adminService.subscribeToAccountPonies(id, update => this.pushUpdate(type, id, update));
 		} else if (type in this.adminService) {
 			subscription = this.adminService[type].subscribe(id, (id, update) => this.pushUpdate(type, id, update));
 		} else {
@@ -301,7 +301,7 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	}
 	@Method({ promise: true })
 	async getOriginStats() {
-		return await getOriginStats(this.adminService.accounts.items);
+		return await getOriginStats(this.adminService.accounts.cache.items);
 	}
 	@Method({ promise: true })
 	async clearOrigins(count: number, andHigher: boolean, options: ClearOrignsOptions) {
@@ -772,7 +772,7 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	}
 	@Method({ promise: true })
 	async getDuplicateEntries(force: boolean) {
-		return await getDuplicateEntries(this.adminService.accounts.items, force);
+		return await getDuplicateEntries(this.adminService.accounts.cache.items, force);
 	}
 	@Method({ promise: true })
 	async resetSupporter(accountId: string) {

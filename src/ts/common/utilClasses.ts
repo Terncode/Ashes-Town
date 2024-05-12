@@ -70,7 +70,7 @@ export class SelfCleaningSet<V> {
 	private map = new Map<V, NodeJS.Timeout>();
 	constructor(private time = 1000) {}
 
-	add (value: V) {
+	add(value: V) {
 		this.delete(value);
 		this.map.set(value,setTimeout(() => {
 			this.delete(value);
@@ -147,3 +147,100 @@ export class DedupedQueue<Item = any> {
 		return this.queue.length;
 	}
 }
+
+
+export interface OptimizedCacheObject<T> {
+	item: T;
+	lastAccessed: number;
+	access: number;
+}
+
+
+// Cache that keep commonly used item in front of the array and less use at the back of the array
+export class OptimizedCache<B = any, A = any> {
+	private _items: OptimizedCacheObject<B>[] = [];
+	private map = new Map<A, number>;
+
+	private intervals: NodeJS.Timeout;
+	constructor(private getId: (obj: B) => A, private objectLifetime: number) {
+		this.intervals = setInterval(this.clean, objectLifetime);
+		//this.intervals = setInterval(this.optimize, optimizationTime);
+	}
+
+	destroy() {
+		clearInterval(this.intervals);
+	}
+
+	get(identity: A, accessed = Date.now()) {
+		const index = this.map.get(identity);
+		if (index !== undefined) {
+			const object = this._items[index]!;
+			if (object) {
+				object.lastAccessed = accessed;
+				object.access++;
+				this.swapIfNeeded(index);
+				return object.item;
+			}
+		}
+		return undefined;
+	}
+
+	add(object: B, lastAccessed = Date.now()) {
+		const id = this.getId(object);
+		const exist = this.map.has(id);
+		if (!exist) {
+			const index = this._items.push({ item: object, lastAccessed, access: 0 });
+			this.map.set(id, index);
+		}
+	}
+
+	remove(identity: A) {
+		const index = this.map.get(identity);
+		if (index !== undefined) {
+			const object = this._items[index];
+			const lastItem = this._items.pop()!;
+			this.map.delete(this.getId(object.item));
+			if (lastItem === object) {
+				this._items.pop();
+			} else {
+				this._items[index] = lastItem;
+				this.map.set(this.getId(lastItem.item), index);
+			}
+		}
+	}
+
+	private swapIfNeeded(index: number) {
+		const a = this._items[index];
+		const b = this._items[index - 1];
+		if (a && b) {
+			if (a.access > b.access) {
+				this._items[index] = b;
+				this._items[index - 1] = a;
+				this.map.set(this.getId(a.item), index - 1);
+				this.map.set(this.getId(b.item), index);
+			}
+		}
+	}
+
+	private clean = () => {
+		console.log('running clean');
+		let d = 0;
+		const now = Date.now() - this.objectLifetime;
+		for (;;) {
+			const item = this._items[this._items.length - 1];
+			if (item && item.lastAccessed < now) {
+				this._items.pop();
+				this.map.delete(this.getId(item.item));
+				d++;
+			} else {
+				break;
+			}
+		}
+		console.log('del', d);
+	};
+
+	get items(): Readonly<Readonly<OptimizedCacheObject<B>>[]> {
+		return this._items;
+	}
+}
+

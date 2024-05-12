@@ -8,6 +8,7 @@ import { hasRole } from '../accountUtils';
 import { filterBadWordsPartial } from '../swears';
 import { Router } from '@angular/router';
 import { OriginInfo, OriginRef, Account, AccountBase, NMMEvent, Auth, CustomDocument } from '../interfaces/dbInterfaces';
+import { OptimizedCacheObject } from '../utilClasses';
 
 interface UpdatedAt {
 	updatedAt: Date;
@@ -21,9 +22,9 @@ export const compareByName = <T extends { name: string; }>(a: T, b: T) => (a.nam
 export const getId = (item: CustomDocument) => item._id;
 export const tagBad = (s: string) => `<span class='bad'>${s}</span>`;
 
-export function compareAccounts(a: Account, b: Account) {
-	return compareDates(a.createdAt, b.createdAt);
-}
+// export function compareAccounts(a: Account, b: Account) {
+// 	return compareDates(a.createdAt, b.createdAt);
+// }
 
 export function compareAuths(a: Auth, b: Auth) {
 	const aDeleted = a.disabled || a.banned || false;
@@ -69,18 +70,18 @@ export function createDateRange(startDate: string | Date, days: number): ChatDat
 
 // filtering
 
-export function filterAccounts(items: Account[], search: string, showOnly: string, not: boolean) {
+export function filterAccounts(items: Readonly<Readonly<OptimizedCacheObject<Account>>[]>, search: string, showOnly: string, not: boolean) {
 	if (search) {
-		items = items.filter(createFilter(search));
+		items = items.filter(e => createFilter(search)(e.item));
 	}
 
 	const filter = createFilter2(showOnly);
 
 	if (filter) {
 		if (not) {
-			items = items.filter(i => !filter(i));
+			items = items.filter(i => !filter(i.item));
 		} else {
-			items = items.filter(filter);
+			items = items.filter(e => filter(e.item));
 		}
 	}
 

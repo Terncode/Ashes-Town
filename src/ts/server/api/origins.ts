@@ -6,8 +6,9 @@ import { OriginStats, ClearOrignsOptions } from '../../common/interfaces/adminIn
 import { updateAccount } from '../db';
 import { AdminService } from '../services/adminService';
 import { Account, OriginInfo, Origin, AccountOrigins } from '../../common/interfaces/dbInterfaces';
+import { OptimizedCacheObject } from '../../common/utilClasses';
 
-export async function getOriginStats(accounts: Account[]): Promise<OriginStats> {
+export async function getOriginStats(accounts: Readonly<Readonly<OptimizedCacheObject<Account>>[]>): Promise<OriginStats> {
 	let totalOrigins = 0;
 	let totalOriginsIP4 = 0;
 	let totalOriginsIP6 = 0;
@@ -17,8 +18,8 @@ export async function getOriginStats(accounts: Account[]): Promise<OriginStats> 
 	const duplicates = new Set<string>();
 
 	for (const account of accounts) {
-		if (account.origins) {
-			for (const origin of account.origins) {
+		if (account.item.origins) {
+			for (const origin of account.item.origins) {
 				totalOrigins++;
 
 				if (uniques.has(origin.ip)) {
@@ -35,7 +36,7 @@ export async function getOriginStats(accounts: Account[]): Promise<OriginStats> 
 			}
 		}
 
-		const count = account.origins ? account.origins.length : 0;
+		const count = account.item.origins ? account.item.origins.length : 0;
 
 		while (distribution.length <= count) {
 			distribution.push(0);
@@ -68,7 +69,7 @@ export function addOrigin(accountId: string, { ip, country }: OriginInfo) {
 }
 
 export async function clearOriginsForAccount(service: AdminService, accountId: string, options: ClearOrignsOptions) {
-	const account = service.accounts.get(accountId);
+	const account = await service.accounts.get(accountId);
 
 	if (account) {
 		const { ips } = getOriginsToRemove(account, options);
@@ -83,9 +84,9 @@ export async function clearOriginsForAccounts(service: AdminService, accounts: s
 export async function clearOrigins(
 	service: AdminService, count: number, andHigher: boolean, options: ClearOrignsOptions
 ) {
-	const origins = service.accounts.items
-		.filter(a => a.originsRefs && (andHigher ? a.originsRefs.length >= count : a.originsRefs.length === count))
-		.map(a => getOriginsToRemove(a, options))
+	const origins = service.accounts.cache.items
+		.filter(a => a.item.originsRefs && (andHigher ? a.item.originsRefs.length >= count : a.item.originsRefs.length === count))
+		.map(a => getOriginsToRemove(a.item, options))
 		.filter(({ ips }) => !!ips.length);
 
 	await Bluebird.map(origins, o => removeOrigins(service, o.accountId, o.ips), { concurrency: 4 });

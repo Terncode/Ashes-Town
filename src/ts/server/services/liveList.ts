@@ -3,6 +3,8 @@ import { removeItem, maxDate } from '../../common/utils';
 import { logger as defaultLogger } from '../logger';
 import { CustomDocument } from '../../common/interfaces/dbInterfaces';
 import { dbCatch, iterate } from '../db';
+import { OptimizedCache } from '../../common/utilClasses';
+import { MINUTE, WEEK } from '../../common/constants';
 
 const tickInterval = 1000;
 
@@ -11,7 +13,7 @@ type Listener = (id: string, item: any) => void;
 export interface LiveListConfig<T> {
 	fields: (keyof T)[];
 	noStore?: boolean;
-	ignore?: (item: T) => boolean;
+	ignore?: (item: T) => boolean | Promise<boolean>;
 	clean: (item: T) => Partial<T>; // clean before sending to client
 	fix?: (item: T) => void; // fix after getting from DB
 	onSubscribeToMissing?: (id: string) => T;
@@ -28,22 +30,28 @@ function fixDocumentId<T extends CustomDocument>(item: T) {
 	return item;
 }
 
+type FetchNext<T> = (id: string, fieldsString: string) => Promise<T> | Promise<undefined> | Promise<null>;
 export class LiveList<T extends CustomDocument> {
-	items: T[] = [];
-	private itemsMap = new Map<string, T>();
+	cache: OptimizedCache<T, string>;
+
 	private listeners = new Map<string, Listener[]>();
-	private timestamp = new Date(0);
+	private timestamp = new Date(Date.now() - WEEK);
 	private finished = false;
 	private running = false;
 	private timeout: any;
 	private fieldsString: string;
+	private fetchNext: FetchNext<T>;
 	constructor(
 		private model: Model<any>,
 		private config: LiveListConfig<T>,
 		private getId = (item: T) => item._id,
 		private logger = defaultLogger,
+		fetchNext?: FetchNext<T>,
 	) {
+		this.cache = new OptimizedCache<T, string>(this.getId, MINUTE);
 		this.fieldsString = config.fields.join(' ');
+
+		this.fetchNext = fetchNext || ((id: string) => this.model.findById(id, this.fieldsString).lean()) as any;
 	}
 	get loaded() {
 		return this.finished;
@@ -60,17 +68,29 @@ export class LiveList<T extends CustomDocument> {
 		this.running = false;
 		clearTimeout(this.timeout);
 	}
-	get(id: string) {
-		return this.itemsMap.get(id);
+	getFromCache(id: string) {
+		return this.cache.get(id);
 	}
-	for(id: string | undefined, callback: (item: T) => void) {
-		const item = id ? this.get(id) : undefined;
+
+	async get(id: string): Promise<T | undefined> {
+		const object = this.getFromCache(id);
+		if (object) {
+			return object;
+		} else {
+			const found = await this.fetchNext(id, this.fieldsString);
+			if (found) {
+				this.onUpdate(found, false);
+			}
+			return this.getFromCache(id);
+		}
+	}
+	async for(id: string | undefined, callback: (item: T) => void) {
+		const item = id ? await this.get(id) : undefined;
 		item && callback(item);
 	}
 	add(item: T) {
 		const id = this.getId(item);
-		this.items.push(item);
-		this.itemsMap.set(id, item);
+		this.cache.add(item);
 
 		if (this.config.onAdd) {
 			this.config.onAdd(item);
@@ -85,21 +105,19 @@ export class LiveList<T extends CustomDocument> {
 		this.removed(id);
 	}
 	removed(id: string) {
-		const item = this.get(id);
+		const item = this.getFromCache(id);
 
 		if (item) {
 			this.trigger(id, undefined);
-			this.itemsMap.delete(id);
-			removeItem(this.items, item);
+			this.cache.remove(id);
 			this.config.onDelete && this.config.onDelete(item);
 		}
 	}
 	discard(id: string) {
-		const item = this.get(id);
+		const item = this.getFromCache(id);
 
 		if (item) {
-			this.itemsMap.delete(id);
-			removeItem(this.items, item);
+			this.cache.remove(id);
 		}
 	}
 	trigger(id: string, item: T | undefined) {
@@ -115,7 +133,7 @@ export class LiveList<T extends CustomDocument> {
 		listeners.push(listener);
 		this.listeners.set(id, listeners);
 
-		const item = this.get(id);
+		const item = this.getFromCache(id);
 
 		if (item) {
 			listener(id, this.config.clean(item));
@@ -156,37 +174,37 @@ export class LiveList<T extends CustomDocument> {
 	async update() {
 		await this.internalUpdate({ updatedAt: { $gt: this.timestamp } }, false);
 	}
+	private onUpdate(update: any, fetching: boolean, onAdded?: () => void) {
+		const applyUpdate = this.config.onUpdate || Object.assign;
+		try {
+			fixDocumentId(update);
+
+			if (this.config.fix) {
+				this.config.fix(update);
+			}
+
+			if (!fetching) {
+				this.timestamp = maxDate(this.timestamp, update.updatedAt)!;
+			}
+
+			const doc = this.getFromCache(this.getId(update));
+
+			if (doc !== undefined) {
+				applyUpdate(doc, update);
+				this.trigger(this.getId(doc), doc);
+			} else if (fetching || !(this.config.ignore && Promise.resolve(this.config.ignore(update)))) {
+				this.add(update);
+			}
+			onAdded?.();
+		} catch (e) {
+			dbCatch()(e);
+		}
+	}
+
 	private async internalUpdate(search: any, fetching: boolean) {
 		const query = this.model.find(search, this.fieldsString);
-		const applyUpdate = this.config.onUpdate || Object.assign;
 		let addedOrUpdated = false;
-
-		await iterate(query.lean(), update => {
-			try {
-				fixDocumentId(update);
-
-				if (this.config.fix) {
-					this.config.fix(update);
-				}
-
-				if (!fetching) {
-					this.timestamp = maxDate(this.timestamp, update.updatedAt)!;
-				}
-
-				const doc = this.get(this.getId(update));
-
-				if (doc !== undefined) {
-					applyUpdate(doc, update);
-					this.trigger(this.getId(doc), doc);
-				} else if (fetching || !(this.config.ignore && this.config.ignore(update))) {
-					this.add(update);
-				}
-
-				addedOrUpdated = true;
-			} catch (e) {
-				dbCatch()(e);
-			}
-		});
+		await iterate(query.lean(), update => this.onUpdate(update, fetching, () => addedOrUpdated = true));
 
 		if (addedOrUpdated && this.config.onAddedOrUpdated) {
 			this.config.onAddedOrUpdated();

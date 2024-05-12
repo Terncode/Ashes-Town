@@ -286,14 +286,14 @@ export async function getOtherStats(service: AdminService): Promise<OtherStats> 
 	let authsWithEmptyAccount = 0;
 	let authsWithMissingAccount = 0;
 
-	for (const account of service.accounts.items) {
-		totalIgnores += account.ignoresCount!;
+	for (const account of service.accounts.cache.items) {
+		totalIgnores += account.item.ignoresCount!;
 	}
 
-	for (const auth of service.auths.items) {
-		if (!auth.account) {
+	for (const auth of service.auths.cache.items) {
+		if (!auth.item.account) {
 			authsWithEmptyAccount++;
-		} else if (!service.accounts.get(auth.account)) {
+		} else if (!service.accounts.get(auth.item.account)) {
 			authsWithMissingAccount++;
 		}
 	}

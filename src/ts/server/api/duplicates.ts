@@ -4,10 +4,11 @@ import {
 } from '../../common/admin/adminUtils';
 import { DuplicatesInfo, DuplicateResult, DuplicateInfoEntry } from '../../common/interfaces/adminInterfaces';
 import { HOUR } from '../../common/constants';
-import { Account as DBAccount, Character } from '../db';
+import { Account as DBAccount, Character, dbCatch } from '../db';
 import { removeItem, includes, flatten } from '../../common/utils';
 import { AdminService } from '../services/adminService';
 import { Account, ICharacter, IAccount, Origin } from '../../common/interfaces/dbInterfaces';
+import { OptimizedCacheObject } from '../../common/utilClasses';
 
 // get duplicate entries
 
@@ -16,11 +17,11 @@ const DUPLICATE_TIMEOUT = 1 * HOUR;
 let duplicateEntries: string[] | undefined = undefined;
 let duplicateTimestamp = 0;
 
-export async function getDuplicateEntries(accounts: Account[], force: boolean) {
+export async function getDuplicateEntries(accounts: Readonly<Readonly<OptimizedCacheObject<Account>>[]>, force: boolean) {
 	if (!duplicateEntries || force || (Date.now() - duplicateTimestamp) > DUPLICATE_TIMEOUT) {
 		duplicateTimestamp = Date.now();
 		duplicateEntries = [
-			...getDuplicateEmails(accounts),
+			...(await getDuplicateEmails(accounts)),
 			// ...getDuplicateAuths(accounts),
 		];
 	}
@@ -28,10 +29,24 @@ export async function getDuplicateEntries(accounts: Account[], force: boolean) {
 	return duplicateEntries;
 }
 
-export function getDuplicateEmails(accounts: Account[]) {
+export async function getDuplicateEmails(accounts: Readonly<Readonly<OptimizedCacheObject<Account>>[]>) {
 	const duplicates: string[] = [];
 	const collect = duplicatesCollector(duplicates);
-	accounts.forEach(a => a.emails !== undefined && a.emails.forEach(collect));
+
+	await Promise.all<unknown>(accounts.map(async acc => {
+		if (acc.item.emails) {
+			await DBAccount.aggregate<Account>([
+				{
+					$match: {
+						emails: {
+							$elemMatch: { $in: acc.item.emails }
+						}
+					}
+				}
+			]).then(e => e.forEach(e => e.emails?.forEach(collect))).catch(dbCatch());
+		}
+		return Promise.resolve();
+	}));
 	return duplicates;
 }
 
@@ -106,13 +121,13 @@ export async function getAllDuplicatesWithInfo(service: AdminService, accountId:
 }
 
 async function getAllDuplicates(service: AdminService, accountId: string): Promise<DuplicateResult[]> {
-	const account = service.accounts.get(accountId);
+	const account = await service.accounts.get(accountId);
 
 	if (!account) {
 		return [];
 	} else {
 		return uniq([
-			...getDuplicatesByNote(service, account),
+			...await getDuplicatesByNote(service, account),
 			...getDuplicatesByEmail(service, account),
 			...getDuplicatesByBrowserId(service, account),
 			...getDuplicates(account),
@@ -132,8 +147,8 @@ function getDuplicates(account: Account) {
 	return accounts;
 }
 
-function getDuplicatesByNote(service: AdminService, account: Account) {
-	const linkedTo = compact(getIdsFromNote(account.note).map(id => service.accounts.get(id)));
+async function getDuplicatesByNote(service: AdminService, account: Account) {
+	const linkedTo = compact(await Promise.all(getIdsFromNote(account.note).map(id => service.accounts.get(id))));
 	const linkedFrom = service.getAccountsByNoteRef(account._id);
 	return uniqueOtherAccounts([...linkedTo, ...linkedFrom], account);
 }

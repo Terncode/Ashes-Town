@@ -156,7 +156,7 @@ export async function findAccounts(
 	if (cache.findAccounts && isValidCache(cache.findAccounts, query, 5 * MINUTE)) {
 		found = cache.findAccounts.result;
 	} else {
-		found = filterAccounts(service.accounts.items, search, showOnly, not);
+		found = filterAccounts(service.accounts.cache.items, search, showOnly, not).map(e => e.item);
 		cache.findAccounts = {
 			query,
 			result: found,
@@ -188,8 +188,8 @@ export function getAccountsByEmails(service: AdminService, emails: string[]): Di
 	return fromPairs(pairs);
 }
 
-export function getAccountsByOrigin(service: AdminService, ip: string): string[] {
-	const origin = service.origins.get(ip);
+export async function getAccountsByOrigin(service: AdminService, ip: string): Promise<string[]> {
+	const origin = await service.origins.get(ip);
 	return origin && origin.accounts && origin.accounts.map(a => a._id) || [];
 }
 

@@ -6,7 +6,7 @@ import { LiveList } from './liveList';
 import { removeItem, includes, toInt, fromNow, attachDebugMethod } from '../../common/utils';
 import { ListListener, eventFields, PonyIdDateName } from '../../common/interfaces/adminInterfaces';
 import {
-	addToMap, removeFromMap, emailName, getIdsFromNote, compareAccounts, compareOriginRefs, compareByName,
+	addToMap, removeFromMap, emailName, getIdsFromNote, compareOriginRefs, compareByName,
 	compareAuths, createIdStore, getPotentialDuplicates, createPotentialDuplicatesFilter
 } from '../../common/admin/adminUtils';
 import { logger, logPerformance } from '../logger';
@@ -186,7 +186,7 @@ export class AdminService {
 				this.accountDeleted.next(account);
 			},
 			onFinished: () => {
-				sort(this.accounts.items, compareAccounts);
+				//sort(this.accounts.cache, compareAccounts);
 				this.auths.start();
 			},
 		});
@@ -198,7 +198,7 @@ export class AdminService {
 				origin.accounts = [];
 			},
 			onSubscribeToMissing: ip => ({ ip, country: '??' }) as any,
-		}, origin => origin.ip);
+		}, origin => origin.ip, undefined, (ip: string, fieldsString: string) => db.Origin.findOne({ ip }, fieldsString).lean() as any);
 
 		this.auths = new LiveList<Auth>(db.Auth, {
 			fields: ['_id', 'updatedAt', 'account', 'provider', 'name', 'url', 'disabled', 'banned', 'lastUsed'],
@@ -236,8 +236,8 @@ export class AdminService {
 					pony.account = accountId(pony.account.toString());
 				}
 			},
-			ignore: pony => {
-				const account = this.accounts.get(pony.account);
+			ignore: async pony => {
+				const account = await this.accounts.get(pony.account);
 				return account === undefined || account.ponies === undefined;
 			},
 			onAdd: pony => {
@@ -306,8 +306,8 @@ export class AdminService {
 	getAccountsByBrowserId(browserId: string) {
 		return this.browserIdMap.get(browserId);
 	}
-	removeOriginsFromAccount(accountId: string, ips?: string[]) {
-		const account = this.accounts.get(accountId);
+	async removeOriginsFromAccount(accountId: string, ips?: string[]) {
+		const account = await this.accounts.get(accountId);
 
 		if (account) {
 			if (ips) {
@@ -320,8 +320,8 @@ export class AdminService {
 			}
 		}
 	}
-	subscribeToAccountAuths(accountId: string, listener: ListListener<string>) {
-		const account = this.accounts.get(accountId);
+	async subscribeToAccountAuths(accountId: string, listener: ListListener<string>) {
+		const account = await this.accounts.get(accountId);
 
 		if (account) {
 			return account.authsList!.subscribe(listener);
@@ -329,8 +329,8 @@ export class AdminService {
 			return undefined;
 		}
 	}
-	subscribeToAccountOrigins(accountId: string, listener: ListListener<OriginInfoBase>) {
-		const account = this.accounts.get(accountId);
+	async subscribeToAccountOrigins(accountId: string, listener: ListListener<OriginInfoBase>) {
+		const account = await this.accounts.get(accountId);
 
 		if (account) {
 			if (!account.originsList) {
@@ -343,12 +343,12 @@ export class AdminService {
 
 		return undefined;
 	}
-	subscribeToAccountPonies(accountId: string, listener: ListListener<PonyIdDateName>) {
-		const account = this.accounts.get(accountId);
+	async subscribeToAccountPonies(accountId: string, listener: ListListener<PonyIdDateName>) {
+		const account = await this.accounts.get(accountId);
 
 		if (account) {
 			if (!account.ponies) {
-				account.ponies = this.ponies.items.filter(p => p.account === account._id);
+				account.ponies = this.ponies.cache.items.filter(p => p.item.account === account._id).map(e => e.item);
 				this.ponies.fetch({ account: account._id });
 			}
 
@@ -362,15 +362,15 @@ export class AdminService {
 
 		return undefined;
 	}
-	cleanupOriginsList(accountId: string) {
-		const account = this.accounts.get(accountId);
+	async cleanupOriginsList(accountId: string) {
+		const account = await this.accounts.get(accountId);
 
 		if (account && account.originsList && !account.originsList.hasSubscribers()) {
 			account.originsList = undefined;
 		}
 	}
-	cleanupPoniesList(accountId: string) {
-		const account = this.accounts.get(accountId);
+	async cleanupPoniesList(accountId: string) {
+		const account = await this.accounts.get(accountId);
 
 		if (account && account.ponies && account.poniesList && !account.poniesList.hasSubscribers()) {
 			const ponies = account.ponies;
@@ -382,11 +382,11 @@ export class AdminService {
 			}
 		}
 	}
-	cleanupPony(ponyId: string) {
-		const pony = this.ponies.get(ponyId);
+	async cleanupPony(ponyId: string) {
+		const pony = await this.ponies.get(ponyId);
 
 		if (pony && !this.ponies.hasSubscriptions(ponyId)) {
-			const account = this.accounts.get(pony.account);
+			const account = await this.accounts.get(pony.account);
 
 			if (!account || !account.ponies) {
 				this.ponies.discard(ponyId);
@@ -402,7 +402,7 @@ export class AdminService {
 
 		while (this.accountsForPotentialDuplicatesCheck.length) {
 			const popedAccount = this.accountsForPotentialDuplicatesCheck.pop()!;
-			const account = this.getAccount(popedAccount._id);
+			const account = await this.getAccount(popedAccount._id);
 
 			if (account && duplicateFilter(account)) {
 				const threshold = fromNow(-1 * HOUR).getTime();
@@ -459,12 +459,12 @@ export class AdminService {
 	private getAccount(id: string | undefined) {
 		return id ? this.accounts.get(id) : undefined;
 	}
-	private getOrCreateOrigin({ ip, country }: OriginInfo): Origin {
-		return this.origins.get(ip)
-			|| this.origins.add({ _id: '', ip, country, accounts: [], updatedAt: new Date(0), createdAt: new Date(0) });
+	private async getOrCreateOrigin({ ip, country }: OriginInfo): Promise<Origin> {
+		const origin = await this.origins.get(ip);
+		return origin || this.origins.add({ _id: '', ip, country, accounts: [], updatedAt: new Date(0), createdAt: new Date(0) });
 	}
-	private assignAccount<T extends { account?: string; }>(item: T, unassigned: T[], action: (account: Account) => void) {
-		const account = this.getAccount(item.account);
+	private async assignAccount<T extends { account?: string; }>(item: T, unassigned: T[], action: (account: Account) => void) {
+		const account = await this.getAccount(item.account);
 
 		if (account) {
 			action(account);
@@ -472,7 +472,7 @@ export class AdminService {
 			pushUnique(unassigned, item);
 		}
 	}
-	private updateOriginRefs(a: Account) {
+	private async updateOriginRefs(a: Account) {
 		if (a.originsRefs) {
 			for (const o of a.originsRefs) {
 				removeById(o.origin.accounts!, a._id);
@@ -480,7 +480,10 @@ export class AdminService {
 		}
 
 		const oldOriginRefs = a.originsRefs;
-		a.originsRefs = a.origins.map(o => <OriginRef>{ origin: this.getOrCreateOrigin(o), last: o.last });
+		a.originsRefs = await Promise.all(a.origins.map(async o => {
+			const origin = await this.getOrCreateOrigin(o);
+			return { origin, last: o.last } as OriginRef;
+		}));
 
 		sort(a.originsRefs, compareOriginRefs);
 
@@ -505,8 +508,8 @@ export class AdminService {
 		}
 	}
 	private assignItems<T extends { account?: string; }>(unassigned: T[], push: (account: Account, item: T) => void) {
-		remove(unassigned, item => {
-			const account = item.account && this.getAccount(item.account);
+		remove(unassigned, async item => {
+			const account = item.account && await this.getAccount(item.account);
 
 			if (account) {
 				push(account, item);
@@ -522,15 +525,15 @@ export class AdminService {
 			add: (account: Account | undefined, item: T) => void;
 		}
 	) {
-		return (oldItem: T, newItem: T) => {
+		return async (oldItem: T, newItem: T) => {
 			const oldAccountId = oldItem.account;
 			const newAccountId = newItem.account;
 
 			Object.assign(oldItem, newItem);
 
 			if (oldAccountId !== newAccountId) {
-				const oldAccount = this.getAccount(oldAccountId);
-				const newAccount = this.getAccount(newAccountId);
+				const oldAccount = await this.getAccount(oldAccountId);
+				const newAccount = await this.getAccount(newAccountId);
 
 				if (oldAccount) {
 					remove(oldAccount, oldItem);
