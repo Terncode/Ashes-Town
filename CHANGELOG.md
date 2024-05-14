@@ -1,3 +1,8 @@
+#### v1.26.6 99-99-9999
+- Added 2 new manes
+- Added 3 new back manes
+- Fixed neck accessory layering issues
+
 #### v1.26.5 05-09-2024
 - Summer!
 - Updated main map:
