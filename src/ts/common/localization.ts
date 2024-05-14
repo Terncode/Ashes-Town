@@ -1,4 +1,4 @@
-import { LocaleIndex } from './interfaces';
+import { LocaleIndex } from './interfaces/interfaces';
 
 export interface Language {
 	iso: string;

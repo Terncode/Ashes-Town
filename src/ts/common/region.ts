@@ -1,11 +1,11 @@
-import { TileType, Region, IMap, EntityFlags, PathColliderNode } from './interfaces';
+import { TileType, Region, IMap, EntityFlags, PathColliderNode, Entity, EntityState } from './interfaces/interfaces';
 import { clamp, hasFlag } from './utils';
-import { tileWidth, tileHeight, REGION_SIZE, REGION_WIDTH, REGION_HEIGHT, PATH_FINDER_NODES, } from './constants';
-import { toScreenX, toScreenY } from './positionUtils';
-import { ponyColliders, ponyCollidersBounds } from './mixins';
+import { tileWidth, tileHeight, REGION_SIZE, REGION_WIDTH, REGION_HEIGHT, PATH_FINDER_NODES, PATH_FINDER_NODES_STEP, PONY_TYPE, } from './constants';
+import { rectToWorld, toScreenX, toScreenY, toWorldX, toWorldY } from './positionUtils';
+import { ponyColliders, ponyCollidersBounds } from './entities/mixins';
 import { decompressTiles } from './compress';
 import { getAnyBounds } from './bounds';
-import { isCollisionInRegion } from './collision';
+import { rect } from './rect';
 
 const { min, max, floor } = Math;
 
@@ -84,7 +84,7 @@ export function getRegionBounds(x: number, y: number, map: IMap<Region | undefin
 	const insideX = (x % REGION_WIDTH) | 0;
 	const insideY = (y % REGION_HEIGHT) | 0;
 
-	const region = map.regions[regionX + regionY * map.regionsX];
+	const region = map.__regions[regionX + regionY * map.regionsX];
 	return  {regionX, regionY, region, insideX, insideY };
 }
 
@@ -92,7 +92,7 @@ export function getRegionPathFinderNode(x: number, y: number, map: IMap<Region |
 	const regionX = (x / REGION_SIZE) | 0;
 	const regionY = (y / REGION_SIZE) | 0;
 
-	const region = map.regions[regionX + regionY * map.regionsX];
+	const region = map.__regions[regionX + regionY * map.regionsX];
 	if (region) {
 		const index = getPathFinderNodeIndex(x, y);
 		const value = region!.pathFinderNodes[index];
@@ -104,12 +104,63 @@ export function getRegionPathFinderNode(x: number, y: number, map: IMap<Region |
 	return 0;
 }
 
-export function isCollidingPathFinder(x: number, y: number,map: IMap<Region | undefined>, flying = false) {
-	const value = getRegionPathFinderNode(x,y, map, true);
-	if (flying && value === PathColliderNode.CollisionNoFlying) {
+export function isCollidingPathFinder(x: number, y: number, map: IMap<Region | undefined>, flying = false) {
+	const value = getRegionPathFinderNode(x, y, map, true);
+	if (flying && value === PathColliderNode.CollisionAllowFlying) {
+		return false;
+	} else if (!flying && value === PathColliderNode.CollisionNoFlying) {
 		return false;
 	}
 	return value !== PathColliderNode.NonCollision;
+}
+
+export function overrideFinderNode(x: number, y: number, map: IMap<Region | undefined>, node: PathColliderNode) {
+	const regionX = (x / REGION_SIZE) | 0;
+	const regionY = (y / REGION_SIZE) | 0;
+
+	const region = map.__regions[regionX + regionY * map.regionsX];
+	if (region) {
+		const index = getPathFinderNodeIndex(x, y);
+		const value = region!.pathFinderNodes[index];
+		if (value === PathColliderNode.Empty) {
+			generateRegionPathNode(index, region);
+		}
+		region!.pathFinderNodes[index] = node;
+	}
+}
+
+
+export function isEntityCollidingPathFinderNode(entity: Entity, map: IMap<Region | undefined>, flying = false) {
+	const bounds = rectToWorld(getAnyBounds(entity) || rect(-1,-1, 2, 2));
+	const xx = entity.x + bounds.x;
+	const yy = entity.y + bounds.y;
+
+	const xw = entity.x + bounds.x + bounds.w;
+	const yh = entity.y + bounds.y + bounds.h;
+
+	for (let x = xx; x < xw; x += PATH_FINDER_NODES_STEP) {
+		for (let y = yy; y < yh; y += PATH_FINDER_NODES_STEP) {
+			if (isCollidingPathFinder(x, y, map, flying)) {
+				return true;
+			}
+		}
+	}
+	return false;
+}
+
+export function getCollisionScore(x: number, y: number, map: IMap<Region | undefined>, isColliding: (x: number, y: number) => boolean = () => false, r = 1) {
+	let score = 0;
+	const offset = PATH_FINDER_NODES_STEP * r;
+	for (let xx = x - offset; xx <= x + offset; xx += PATH_FINDER_NODES_STEP) {
+		for (let yy = y - offset; yy <= y + offset; yy += PATH_FINDER_NODES_STEP) {
+			if (!isCollidingPathFinder(xx, yy, map, false) && !isColliding(xx, yy)) {
+				if (xx === yy)
+					score++;
+				score++;
+			}
+		}
+	}
+	return score;
 }
 
 export function getPathFinderNodeIndex(ix: number, iy: number) {
@@ -117,6 +168,30 @@ export function getPathFinderNodeIndex(ix: number, iy: number) {
 	const yy = ((iy % REGION_SIZE) * PATH_FINDER_NODES) | 0;
 	return xx + yy * (REGION_SIZE * PATH_FINDER_NODES);
 }
+
+export function getEntityCorrectedRegion(entity: Entity) {
+	if (entity.type === PONY_TYPE) // ignore ponies
+		return [entity.x, entity.y];
+
+
+	let x = entity.x;
+	let y = entity.y;
+	const drawX = toWorldX(entity.drawableX || 0);
+	const drawY = toWorldY(entity.drawableY || 0);
+	if (hasFlag(entity.state, EntityState.FacingRight)) {
+		x += drawX;
+	} else {
+		x -= drawX;
+	}
+
+	if (hasFlag(entity.state, EntityState.OverrideZ)) {
+		y += toWorldY(entity.z);
+	}
+	y -= drawY;
+
+	return [x, y];
+}
+
 export function getRegionGlobal<T>(map: IMap<T>, x: number, y: number): T {
 	const rx = worldToRegionX(x, map);
 	const ry = worldToRegionY(y, map);
@@ -127,7 +202,7 @@ export function getRegion<T>(map: IMap<T>, x: number, y: number): T {
 	if (x < 0 || y < 0 || x >= map.regionsX || y >= map.regionsY) {
 		throw new Error(`Invalid region coords (${x}, ${y})`);
 	} else {
-		return map.regions[((x | 0) + (y | 0) * map.regionsX) | 0];
+		return map.__regions[((x | 0) + (y | 0) * map.regionsX) | 0];
 	}
 }
 
@@ -152,7 +227,7 @@ export function getRegionUnsafe<T>(map: IMap<T>, x: number, y: number): T | unde
 	if (x < 0 || y < 0 || x >= map.regionsX || y >= map.regionsY) {
 		return undefined;
 	} else {
-		return map.regions[((x | 0) + (y | 0) * map.regionsX) | 0];
+		return map.__regions[((x | 0) + (y | 0) * map.regionsX) | 0];
 	}
 }
 
@@ -182,7 +257,7 @@ export function getRegionsAroundRegion<R>(region: Region, map: IMap<R> ) {
 		for (let y = -1; y < 2; y++) {
 			const xr = region.x + x;
 			const yr = region.y + y;
-			const foundRegion = map.regions[((xr | 0) + (yr | 0) * map.regionsX) | 0];
+			const foundRegion = map.__regions[((xr | 0) + (yr | 0) * map.regionsX) | 0];
 			if (foundRegion) {
 				regions.push(foundRegion);
 			}
@@ -222,12 +297,28 @@ export function generateRegionPathNode(index: number, region: Region) {
 	const yy = yMin + ph;
 	leg: for (let y = yMin; y < yy; y++) {
 		for (let x = xMin; x < xx; x++) {
-			if (isCollisionInRegion(x, y, region, true)) {
-				value = PathColliderNode.Collision;
-				break leg;
-			} else {
-				if (isCollisionInRegion(x, y, region, false)) {
+			const pixel = region.collider[x + y * REGION_WIDTH];
+			/*
+			if (pixel === 4 && flying) return true;
+			const mask = flying ? 2 : 1;
+			return (pixel & mask) !== 0;
+			*/
+
+			switch (pixel) {
+				case 0: {
+					value = PathColliderNode.NonCollision;
+					break;
+				}
+				case 3: {
+					value = PathColliderNode.CollisionFull;
+					break leg;
+				}
+				case 4: {
 					value = PathColliderNode.CollisionNoFlying;
+					break;
+				}
+				default: {
+					value = PathColliderNode.CollisionAllowFlying;
 				}
 			}
 		}
@@ -287,7 +378,10 @@ export function generateRegionCollider<T extends Region | undefined>(region: Reg
 				const entityX = toScreenX(entity.x - baseX) | 0;
 				const entityY = toScreenY(entity.y - baseY) | 0;
 
-				const cBounds = entity.collidersBounds!;
+				const cBounds = entity.rtBounds.collidersBounds || entity.bounds.collidersBounds;
+				if (!cBounds) // TODO: Check where why there are missing bounds
+					continue;
+
 				const ecbX = entityX + cBounds.x;
 				const ecbY = entityY + cBounds.y;
 
@@ -297,10 +391,10 @@ export function generateRegionCollider<T extends Region | undefined>(region: Reg
 				) {
 					continue;
 				}
-
+				const right = hasFlag(entity.state, EntityState.FacingRight);
 				for (const c of entity.colliders!) {
 					const value = (c.blockFlying ? 4 : c.tall ? 3 : 1) | 0;
-					const baseX0 = (entityX + c.x) | 0;
+					const baseX0 = (entityX + (right ? -c.x - c.w : c.x)) | 0;
 					const baseY0 = (entityY + c.y) | 0;
 					const baseX1 = (baseX0 + c.w) | 0;
 					const baseY1 = (baseY0 + c.h) | 0;
@@ -400,10 +494,10 @@ export function generateRegionWalkableMap<T extends Region | undefined>(region: 
 				}
 
 				if (!value) continue;
-
+				const right = hasFlag(entity.state, EntityState.FacingRight);
 				if (entity.walkable) {
 					for (const w of entity.walkable) {
-						const baseX0 = (entityX + w.x) | 0;
+						const baseX0 = (entityX + (right ? -w.x - w.w : w.x)) | 0;
 						const baseY0 = (entityY + w.y) | 0;
 						const baseX1 = (baseX0 + w.w) | 0;
 						const baseY1 = (baseY0 + w.h) | 0;

@@ -1,21 +1,22 @@
 import { Component, ElementRef, NgZone, OnInit, ViewChild } from '@angular/core';
 import { debounce, noop, uniq } from 'lodash';
-import { faEdit, faCog, faDrawPolygon, faTrash, emptyIcon, faCheck, faBezierCurve, faStar, faTimes, faSmog, faLightbulb, faSync } from '../../../client/icons';
+import { faEdit, faCog, faDrawPolygon, faTrash, emptyIcon, faCheck, faBezierCurve, faStar, faTimes, faSmog, faLightbulb, faSync, faClipboard } from '../../../client/icons';
 import { PonyTownGame, engines } from '../../../client/game';
 import { StorageService } from '../../services/storageService';
 import { Model } from '../../services/model';
 import { getAlpha, withAlpha, colorToHexRGB, parseColor } from '../../../common/color';
 import { BLACK } from '../../../common/colors';
-import { Entity, Engine, EngineInfo, DebugFlags, tileTypeNames, EntityTypeName, Action, WorldMapFileData, ChatType } from '../../../common/interfaces';
+import { Entity, Engine, EngineInfo, DebugFlags, tileTypeNames, EntityTypeName, Action, WorldMapFileData, ChatType, EntityState, Pony } from '../../../common/interfaces/interfaces';
 import { Point } from '../../../tools/types';
 import { placeEntitiesTool } from '../../../common/entities';
-import { includes, pushUniq, removeItem } from '../../../common/utils';
+import { cloneDeep, hasFlag, includes, pushUniq, removeItem, setFlag, toFixed, writeClipboard } from '../../../common/utils';
 import * as moment from 'moment';
 import { BsModalService } from 'ngx-bootstrap/modal';
 import { customPrompt } from '../../../client/popups/prompt';
 import { customConfirm } from '../../../client/popups/confirm';
 import { isAdmin } from '../../../common/accountUtils';
 import { SECOND } from '../../../common/constants';
+import { roundPositionX, roundPositionY, toScreenX, toScreenY, toWorldX, toWorldY } from '../../../common/positionUtils';
 
 @Component({
 	selector: 'editor-box',
@@ -33,6 +34,7 @@ export class EditorBox implements OnInit {
 	readonly deleteIcon = faTrash;
 	readonly clearIcon = faTimes;
 	readonly checkIcon = faCheck;
+	readonly clipboardIcon = faClipboard;
 	readonly syncIcon = faSync;
 	readonly emptyIcon = emptyIcon;
 	readonly clientEntitiesIcon = faSmog;
@@ -143,6 +145,14 @@ export class EditorBox implements OnInit {
 	get hasSelectedEntities() {
 		return this.editor.selectedEntities.length > 0;
 	}
+	get isPonyEntityPickable() {
+		const pony = this.editor.selectedEntities[0] as Pony;
+		return pony?.ponyState?.holding?.pickableX !== undefined && pony?.ponyState?.holding?.pickableY !== undefined;
+	}
+	get isDrawable() {
+		const entity = this.editor.selectedEntities[0] as Entity;
+		return DEVELOPMENT && entity?.drawableX !== undefined && entity?.drawableY !== undefined;
+	}
 	get isLightEntity() {
 		return this.editor.selectedEntities.some(e => !!e.drawLight);
 	}
@@ -206,8 +216,15 @@ export class EditorBox implements OnInit {
 	}
 	get entityName() {
 		const entities = this.editor.selectedEntities;
-		const types = entities.map(e => e.type);
-		const names = uniq(types).map(type => this.getEntityName(type)).join(', ');
+		const types: {parent: boolean, type: number}[] = [];
+		for (const {parent, type} of entities) {
+			if (parent) {
+				types.push({parent: true, type: parent.type});
+			} else {
+				types.push({parent: false, type});
+			}
+		}
+		const names = uniq(types.map(obj => `${this.getEntityName(obj.type)}${obj.parent ? '(child)' : ''}`));
 		return types.length === 1 ? `${names} [${entities[0].id}]` : names;
 	}
 	get entityLightColor() {
@@ -228,7 +245,6 @@ export class EditorBox implements OnInit {
 		return entity && entity.lightSpriteX || 0;
 	}
 	set entityLightSpriteX(value) {
-		console.log('set x', value, this.editor.selectedEntities);
 		this.editor.selectedEntities.forEach(e => e.lightSpriteX = value);
 	}
 	get entityLightSpriteY() {
@@ -244,15 +260,63 @@ export class EditorBox implements OnInit {
 	set entityLightScale(value) {
 		this.editor.selectedEntities.forEach(e => e.lightScaleAdjust = value);
 	}
+	get ponyPickableX() {
+		const pony = this.editor.selectedEntities[0] as Pony;
+		return pony.ponyState?.holding?.pickableX;
+	}
+	set ponyPickableX(value) {
+		const pony = this.editor.selectedEntities[0] as Pony;
+		pony.ponyState!.holding!.pickableX = value;
+		pony.batch = undefined;
+	}
+	get ponyPickableY() {
+		const pony = this.editor.selectedEntities[0] as Pony;
+		return pony.ponyState?.holding?.pickableY;
+	}
+	set ponyPickableY(value) {
+		const pony = this.editor.selectedEntities[0] as Pony;
+		pony.ponyState!.holding!.pickableY = value;
+		pony.batch = undefined;
+	}
+	copyPickable() {
+		const text = `${this.ponyPickableX}, ${this.ponyPickableY}` ;
+		if (writeClipboard(text)) {
+			this.game.showSystemMessage(`Copied "${text}"`);
+		} else {
+			this.game.showSystemMessage(`Failed to copy "${text}"`);
+		}
+	}
+	get drawableX() {
+		const entity = this.editor.selectedEntities[0];
+		return entity && entity.drawableX || 0;
+	}
+	set drawableX(value) {
+		this.editor.selectedEntities.forEach(e => e.drawableX = value);
+	}
+	get drawableY() {
+		const entity = this.editor.selectedEntities[0];
+		return entity && entity.drawableY || 0;
+	}
+	set drawableY(value) {
+		this.editor.selectedEntities.forEach(e => e.drawableY = value);
+	}
+	copyDrawable() {
+		const text = `${this.drawableX}, ${this.drawableY}` ;
+		if (writeClipboard(text)) {
+			this.game.showSystemMessage(`Copied "${text}"`);
+		} else {
+			this.game.showSystemMessage(`Failed to copy "${text}"`);
+		}
+	}
 	get entityX() {
 		return this.oneEntity.x;
 	}
 	set entityX(value) {
 		this.oneEntity.x = value;
-		const { id, x, y } = this.oneEntity;
+		const { id, x, y, z } = this.oneEntity;
 		this.game.send(server => server.editorAction({
 			type: 'move',
-			entities: [{ id, x, y }],
+			entities: [{ id, x, y, z: toScreenY(z) }],
 		}));
 	}
 	get entityY() {
@@ -260,11 +324,117 @@ export class EditorBox implements OnInit {
 	}
 	set entityY(value) {
 		this.oneEntity.y = value;
+		const { id, x, y, z } = this.oneEntity;
+		this.game.send(server => server.editorAction({
+			type: 'move',
+			entities: [{ id, x, y, z: toScreenY(z) }],
+		}));
+	}
+	get entityZ() {
+		return toScreenY(this.oneEntity.z);
+	}
+	set entityZ(value) {
+		this.oneEntity.z = toWorldY(value);
 		const { id, x, y } = this.oneEntity;
 		this.game.send(server => server.editorAction({
 			type: 'move',
-			entities: [{ id, x, y }],
+			entities: [{ id, x, y, z: value }],
 		}));
+	}
+	copyCords(screen: boolean) {
+		const text = screen ? `${toScreenX(this.entityX)}, ${toScreenY(this.entityY)}` : `${this.entityX.toFixed(3)}, ${this.entityY.toFixed(3)}`;
+		if (writeClipboard(text)) {
+			this.game.showSystemMessage(`Copied ${text}`);
+		} else {
+			this.game.showSystemMessage(`Failed to copy ${text}`);
+		}
+	}
+	get entityScreenX() {
+		return toScreenX(this.entityX);
+	}
+	set entityScreenX(value) {
+		this.entityX = roundPositionX(toWorldX(value));
+	}
+	get entityScreenY() {
+		return toScreenY(this.entityY);
+	}
+	set entityScreenY(value: number) {
+		this.entityY = roundPositionY(toWorldY(value));
+	}
+	toFixed(n: number, v: number) {
+		return toFixed(n, v);
+	}
+	get flipped() {
+		return hasFlag(this.oneEntity.state, EntityState.FacingRight);
+	}
+	set flipped(value) {
+		this.oneEntity.state = setFlag(this.oneEntity.state, EntityState.FacingRight, value);
+		this.game.send(server => server.editorAction({
+			type: 'state',
+			id: this.oneEntity.id,
+			state: this.oneEntity.state,
+		}));
+	}
+	get overrideZ() {
+		return !hasFlag(this.oneEntity.state, EntityState.OverrideZ);
+	}
+	set overrideZ(value) {
+		this.oneEntity.state = setFlag(this.oneEntity.state, EntityState.OverrideZ, value);
+		this.game.send(server => server.editorAction({
+			type: 'state',
+			id: this.oneEntity.id,
+			state: this.oneEntity.state,
+		}));
+	}
+	get hasColliders() {
+		return DEVELOPMENT && this.editor.selectedEntities.length === 1 && this.editor.selectedEntities[0].colliders?.length;
+	}
+	get colliders() {
+		const col = [...this.editor.selectedEntities[0].colliders!];
+		col.length = Math.min(col.length, 5);
+		return col;
+	}
+
+
+	private ref: any;
+	getColliderValue(index: number, key: number) {
+		const entity = this.editor.selectedEntities[0]! as any;
+		if (this.ref !== entity.colliders!) {
+			this.ref = entity.colliders! = cloneDeep(entity.colliders);
+		}
+		return entity.colliders![index][key];
+	}
+	setColliderValue(index: number, key: string, value: any) {
+		const entity = this.editor.selectedEntities[0]! as any;
+		if (entity.colliders![index][key] === value) {
+			return;
+		}
+		entity.colliders![index][key] = value;
+		const region = this.game.__map.__regions.find(e => e?.entities.find(e => e === entity));
+		if (region) {
+			const regions = this.game.__map.__regions;
+			const index = regions.indexOf(region);
+			[
+				regions[index - 1 - this.game.__map.regionsX],
+				regions[index - this.game.__map.regionsX],
+				regions[index + 1 - this.game.__map.regionsX],
+				regions[index - 1],
+				regions[index],
+				regions[index + 1],
+				regions[index - 1 + this.game.__map.regionsX],
+				regions[index + this.game.__map.regionsX],
+				regions[index + 1 + this.game.__map.regionsX],
+			].filter(e => e).forEach(r => r!.colliderDirty = true);
+		}
+	}
+	copyCollider(index: number) {
+		const {x, y, w, h, tall,exact} = this.editor.selectedEntities[0]!.colliders![index];
+		const text = `${x},${y}, ${w}, ${h}, ${tall}, ${exact}`;
+		if (writeClipboard(text)) {
+			this.game.showSystemMessage(`Copied "${text}"`);
+		} else {
+			this.game.showSystemMessage(`Failed to copy "${text}"`);
+		}
 	}
 	isWayPointSelected(point: Point) {
 		return this.game.editor.selectedPoints.includes(point);
@@ -372,8 +542,8 @@ export class EditorBox implements OnInit {
 			}, 100);
 		}
 	}
-	listEntities() {
-		this.game.send(server => server.editorAction({ type: 'list' }));
+	listEntities(screen: boolean) {
+		this.game.send(server => server.editorAction({ type: 'list', screen }));
 	}
 	deleteEntities() {
 		const entities = this.editor.selectedEntities.map(e => e.id);
@@ -397,12 +567,12 @@ export class EditorBox implements OnInit {
 		console.log(`[\n${stringified}\n];`);
 	}
 	toggleShow(field: keyof DebugFlags) {
-		this.game.debug.showHelpers = true;
-		(this.game.debug as any)[field] = !this.isShow(field);
+		this.game.__debug.showHelpers = true;
+		(this.game.__debug as any)[field] = !this.isShow(field);
 		this.game.saveDebug();
 	}
 	isShow(field: keyof DebugFlags) {
-		return !!this.game.debug[field];
+		return !!this.game.__debug[field];
 	}
 	get entities() {
 		return this.filteredEntities.slice(this.entitiesListIndex, this.entitiesListIndex + this.visibleEntities);
@@ -416,7 +586,7 @@ export class EditorBox implements OnInit {
 	}
 	entityClick(entity: EntityTypeName) {
 		this.game.editor.type = entity.name;
-		if (this.game.player!.hold !== placeEntitiesTool.type) {
+		if (this.game.__player!.hold !== placeEntitiesTool.type) {
 			this.game.send(server => {
 				server.action(Action.SwitchToPlaceTool);
 			});
@@ -518,7 +688,7 @@ export class EditorBox implements OnInit {
 		}
 	}
 	get canLoadMaps() {
-		return this.model.account && isAdmin(this.model.account);
+		return this.model.__account && isAdmin(this.model.__account);
 	}
 	async saveEditorCache() {
 		if (BETA) {

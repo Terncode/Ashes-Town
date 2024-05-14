@@ -2,6 +2,8 @@ import { escapeRegExp, flatten, isInteger } from 'lodash';
 import * as path from 'path';
 import * as fs from 'fs';
 import { DecodedEntity } from '../server/serverMap';
+import { hasFlag } from '../common/utils';
+import { EntityState } from '../common/interfaces/interfaces';
 
 export function guessFileLocation(fileName: string, folderName: string, suffix: string) {
 	const fileNames: string[] = [fileName];
@@ -43,16 +45,21 @@ export function generateAddable(entities: DecodedEntity[], indent = '	') {
 		'cliff',
 		'decalOffset',
 	].join('|');
-
+	let hasFlipped = false;
 	for (let i = 0; i < entities.length; i++) {
 		const entity = entities[i];
-		const { typeName, x, y } = entity;
-
+		const { typeName, x, y, state } = entity;
+		const flipped = hasFlag(state, EntityState.FacingRight);
 		const reg = new RegExp(`exports\\.([a-zA-Z0-9_]+) = (${fnNames})\\(n?\\(?'${escapeRegExp(typeName)}'\\)`);
 		const match =  entitiesRaw.match(reg);
 
 		if (match) {
-			addLine(`add(entities.${match[1]}(${roundCrod(x)}, ${roundCrod(y)}));`);
+			if (flipped) {
+				hasFlipped = true;
+				addLine(`add(setFacingRight(entities.${match[1]}(${roundCrod(x)}, ${roundCrod(y)})));`);
+			} else {
+				addLine(`add(entities.${match[1]}(${roundCrod(x)}, ${roundCrod(y)}));`);
+			}
 			added++;
 			write = true;
 		} else {
@@ -90,6 +97,7 @@ export function generateAddable(entities: DecodedEntity[], indent = '	') {
 
 	return {
 		code: codeBuilder,
+		hasFlipped,
 		missingEntity: !!unableToFind.length
 	};
 }

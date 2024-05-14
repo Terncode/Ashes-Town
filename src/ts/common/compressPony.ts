@@ -1,6 +1,6 @@
 import { findLastIndex, isString, isBoolean, isNumber, merge } from 'lodash';
 import { fromByteArray, toByteArray } from 'base64-js';
-import { PonyInfoNumber, SpriteSet, PonyInfo, PonyInfoBase, PaletteManager, PalettePonyInfo, ColorExtraSet, ColorExtra } from './interfaces';
+import { PonyInfoNumber, SpriteSet, PonyInfo, PonyInfoBase, PaletteManager, PalettePonyInfo, ColorExtraSet, ColorExtra } from './interfaces/interfaces';
 import { syncLockedPonyInfoNumber, syncLockedPonyInfo, createBasePony, toPaletteNumber } from './ponyInfo';
 import { bitWriter, bitReader, ReadBits, WriteBits, countBits, numberToBitCount } from './bitUtils';
 import { BLACK, WHITE, TRANSPARENT } from './colors';
@@ -9,7 +9,7 @@ import * as sprites from '../generated/sprites';
 import { colorToHexRGB, parseColor, removeAlpha } from './color';
 import {
 	SLEEVED_ACCESSORIES, SLEEVED_BACK_ACCESSORIES, frontHooves, mergedFacialHair, mergedMasks, mergedBackAccessories, mergedManes,
-	mergedBackManes, mergedExtraAccessories, mergedHeadAccessories, BATTLE_SADDLE, mergedWaistBattleAccessories, mergedBodyExtras
+	mergedBackManes, mergedExtraAccessories, mergedHeadAccessories, BATTLE_SADDLE, mergedWaistBattleAccessories, mergedBodyExtras, mergedNeckAccessories, mergedWaistAccessories
 } from '../client/ponyUtils';
 import { CM_SIZE } from './constants';
 
@@ -105,6 +105,7 @@ function omitGuns(info: PonyInfoNumber) {
 	return !info.waistBattleAccessory || !includes(BATTLE_SADDLE, toInt(info.waistBattleAccessory.type));
 }
 
+
 //function omitFrontHooves(info: PonyInfoNumber) {
 //	return empty(info.frontHooves) && emptyOrUnlocked(info.backHooves);
 //}
@@ -135,11 +136,11 @@ const setFields: SetDefinition[] = [
 	{ name: 'headAccessory', sets: mergedHeadAccessories },
 	{ name: 'earAccessory', sets: sprites.earAccessories! },
 	{ name: 'faceAccessory', sets: sprites.faceAccessories! },
-	{ name: 'neckAccessory', sets: sprites.neckAccessories[1]! },
+	{ name: 'neckAccessory', sets: mergedNeckAccessories! },
 	{ name: 'frontLegAccessory', sets: sprites.frontLegAccessories[1]! },
 	{ name: 'backLegAccessory', sets: sprites.backLegAccessories[1]!, omit: info => !!info.lockBackLegAccessory },
 	{ name: 'backAccessory', sets: mergedBackAccessories! },
-	{ name: 'waistAccessory', sets: sprites.waistAccessories[1]! },
+	{ name: 'waistAccessory', sets: mergedWaistAccessories! },
 	{ name: 'chestAccessory', sets: sprites.chestAccessories[1]! },
 	{ name: 'sleeveAccessory', sets: sprites.frontLegSleeves[1]!, preserveOnZero: true, omit: omitSleeves },
 	{ name: 'head', sets: sprites.head0[1]!, preserveOnZero: true, omit: omitHead },
@@ -196,6 +197,12 @@ const setFields: SetDefinition[] = [
 	{ name: 'frontHoovesRight', sets: frontHooves[1]!, preserveOnZero: true, minColors: 1 },
 	{ name: 'backHoovesRight', sets: sprites.backLegHooves[1]! },
 	{ name: 'extraFaceMarkings', sets: sprites.head1[1]!, allowAlpha: true, preserveOnZero: true },
+
+	{
+		name: 'waistAccessoryRight',
+		sets: mergedWaistAccessories!,
+		omit: info => !info.matchWaistAccessories,
+	},
 ];
 
 const booleanFields: FieldDefinition<boolean>[] = [
@@ -228,6 +235,7 @@ const booleanFields: FieldDefinition<boolean>[] = [
 	{ name: 'unlockFrontHooves' },
 	{ name: 'unlockBackHooves' },
 	{ name: 'hasExtraFaceMarkings'},
+	{ name: 'matchWaistAccessories'},
 ];
 
 const numberFields: FieldDefinition<number>[] = [

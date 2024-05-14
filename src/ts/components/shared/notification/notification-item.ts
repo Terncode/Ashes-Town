@@ -1,5 +1,5 @@
 import { Component, Input, OnDestroy } from '@angular/core';
-import { PlayerAction, Notification, NotificationFlags, EntityPlayerState } from '../../../common/interfaces';
+import { PlayerAction, Notification, NotificationFlags, EntityPlayerState } from '../../../common/interfaces/interfaces';
 import { PonyTownGame } from '../../../client/game';
 import { hasFlag, setFlag } from '../../../common/utils';
 import { faBan } from '../../../client/icons';
@@ -62,7 +62,7 @@ export class NotificationItem implements OnDestroy {
 
 		const pony = this.notification.pony;
 
-		if (pony !== this.game.player) {
+		if (pony !== this.game.__player) {
 			this.game.send(server => server.playerAction(pony.id, PlayerAction.Ignore, undefined));
 			pony.playerState = setFlag(pony.playerState, EntityPlayerState.Ignored, true);
 		}

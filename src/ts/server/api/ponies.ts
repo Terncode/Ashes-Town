@@ -1,14 +1,14 @@
 import * as Bluebird from 'bluebird';
 import { escapeRegExp } from 'lodash';
-import { FindPonyQuery } from '../../common/adminInterfaces';
 import { updateCharacterCount, getCharacterLimit } from '../accountUtils';
-import { Character, findAccountSafe, ICharacter } from '../db';
+import { Character, findAccountSafe } from '../db';
 import { RemovedDocument } from '../internal';
 import { MINUTE } from '../../common/constants';
 import { cached } from '../serverUtils';
 import { logRemovedCharacter } from '../characterUtils';
 import { kickFromAllServersByCharacter } from './admin';
 import { AdminService } from '../services/adminService';
+import { FindPonyQuery, ICharacter } from '../../common/interfaces/dbInterfaces';
 
 const ITEMS_PER_PAGE = 20;
 const ITEMS_LIMIT = 1000;

@@ -121,14 +121,6 @@ $chat-pad: 5px;
 	bottom: 0;
 }
 
-#debugger {
-	position: fixed;
-	width: 0;
-	height: 0;
-	top: 5px;
-	right: 168px;
-}
-
 #party-list {
 	position: fixed;
 	top: 105px;
@@ -161,6 +153,24 @@ $chat-pad: 5px;
 	top: 5px;
 	right: 86px;
 	z-index: 2;
+}
+
+
+#game-map {
+	position: fixed;
+	width: 0;
+	height: 0;
+	top: 5px;
+	right: 168px;
+}
+
+
+#debugger {
+	position: fixed;
+	width: 0;
+	height: 0;
+	top: 5px;
+	right: 209px;
 }
 
 #notifications {

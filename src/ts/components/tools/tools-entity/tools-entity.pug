@@ -28,6 +28,7 @@
 			custom-checkbox.ml-2([(checked)]="drawCenter" (checkedChange)="changed()") center
 			custom-checkbox.ml-2([(checked)]="drawSelection" (checkedChange)="changed()") selection
 			custom-checkbox.ml-2([(checked)]="drawHold" (checkedChange)="changed()") as held
+			custom-checkbox.ml-2([(checked)]="flipped" (checkedChange)="changed()") flipped
 
 	div
 		.form-group(*ngFor="let p of parts")
@@ -57,7 +58,25 @@
 					input.form-control.input-sm.ml-1(type="number" [(ngModel)]="p.h" (input)="changed()" min="1" max="1000")
 				button.btn.btn-sm.btn-danger.ml-1((click)="removePart(p)" title="Remove part")
 					fa-icon([icon]="trashIcon" [fixedWidth]="true")
-
+		ng-container(*ngFor="let c of colliderChangeable")
+			.form-inline
+				label.text-muted {{c.ref.name}}:
+					.form-inline(*ngFor="let arg of c.ref.args; index as key")
+						.form-inline(*ngIf="arg.type === 'boolean'") 
+							custom-checkbox.ml-2([checked]="c.params[key]" (checkedChange)="c.params[key] = $event") {{ arg.name }}
+						.form-inline(*ngIf="arg.type === 'number'") 
+							label.ml-1 {{ arg.name }}:
+							input.form-control.input-sm.ml-1(type="number" [ngModel]="c.params[key]" (ngModelChange)="c.params[key] = $event" (input)="changed()" min="-1000" max="1000") 
+				button.btn.btn-sm.btn-danger.ml-1((click)="removeCollider(c)" title="Remove collider")
+					fa-icon([icon]="trashIcon" [fixedWidth]="true")
+			button.btn.btn-sm.btn-default.ml-1((click)="copyClipboard(renderFn(c))")
+				fa-icon.mr-1([icon]="clipboardIcon" [fixedWidth]="true") 
+				| {{renderFn(c)}}
+		div(*ngIf="colliderChangeable.length > 1")
+			div
+				textarea([value]="allCollidersText()" readonly="true" style="resize: both; width: 400px; height: 200px; background-color:black; color:white;") 
+				button.btn.btn-sm.btn-default((click)="copyClipboard(allCollidersText())")
+					fa-icon.mr-1([icon]="clipboardIcon" [fixedWidth]="true")
 		hr
 
 		.form-group.form-inline
@@ -67,9 +86,11 @@
 			button.btn.btn-sm.btn-default.ml-1((click)="addPart('cover')")
 				fa-icon.mr-1([icon]="plusIcon" [fixedWidth]="true")
 				| Cover
-			button.btn.btn-sm.btn-default.ml-1((click)="addPart('collider')")
-				fa-icon.mr-1([icon]="plusIcon" [fixedWidth]="true")
-				| Collider
 			button.btn.btn-sm.btn-default.ml-1((click)="addPart('pickable')")
 				fa-icon.mr-1([icon]="plusIcon" [fixedWidth]="true")
 				| Pickable
+			button.btn.btn-sm.btn-default.ml-1((click)="addCollider()")
+				fa-icon.mr-1([icon]="plusIcon" [fixedWidth]="true")
+				| Collider
+			select.form-control.ml-2([(ngModel)]="selectedCollider")
+				option(*ngFor="let colliderMix of  mixColliders") {{colliderMix.name}}

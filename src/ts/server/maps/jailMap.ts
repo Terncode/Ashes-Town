@@ -1,31 +1,120 @@
 import * as fs from 'fs';
 import { pathTo } from '../paths';
-//import { sample } from 'lodash';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators } from './utils/mapUtils';
+import { addSpawnPointIndicators, createAddToMap, createKuler, mainMinimapMap } from './utils/mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
-import { WallController } from '../controllers';
-import { TileType, MapType, WallType, /*LeaveReason*/ } from '../../common/interfaces';
+import { UpdateController, WallController } from '../controllers';
+import { ServerFlags, TileType, WallType } from '../../common/interfaces/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
-//import { give } from '../controllerUtils';
-//import { give, createSign } from '../controllerUtils';
-//import { holdItem, unholdItem } from '../playerUtils';
-//import { killPlayer } from '../playerUtils';
+import { setFacingRight, setOverrideZ } from '../../common/entities/entityUtils';
+import { createNPCNeutral } from '../npc/NPCNeutral';
+import { hasFlag, point, sample } from '../../common/utils';
+import { Holiday, MapType, Season } from '../../common/interfaces/commonInterfaces';
+import { placeInRow } from '../mapBuildings';
+import { createCoolDownGive } from '../controllerUtils';
+import { unholdItem } from '../playerUtils';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'jail.json'), 'utf8'));
+function removeSeasonalObjects(world: World, map: ServerMap) {
+	const remove: ServerEntity[] = [];
 
+	for (const region of map.__regions) {
+		for (const entity of region.entities) {
+			if (hasFlag(entity.serverFlags, ServerFlags.Seasonal)) {
+				remove.push(entity);
+			}
+		}
+	}
+
+	for (const entity of remove) {
+		world.removeEntity(entity, map);
+		if (entity.serverUpdate) {
+			delete entity.serverUpdate;
+		}
+	}
+}
 export function createJailMap(world: World): ServerMap {
-	const map = createServerMap('jail', MapType.Sewers, 4, 3, TileType.None, MapUsage.Public);
+	const map = createServerMap('jail', MapType.Interior, 4, 3, mainMinimapMap(307, 36), TileType.None, MapUsage.Public, world);
 
-	map.spawnArea = rect(6, 22, 3, 0.5);
+	map.spawnArea = rect(6, 21.5, 3, 0.5);
 	map.tilesLocked = true;
 
 	deserializeMap(map, mapData);
-	map.spawns.set('jail', rect(6, 22, 3, 0.5));
+	map.spawns.set('jail', rect(6, 21.5, 3, 0.5));
 
-	const add = (entity: ServerEntity) => world.addEntity(entity, map);
+	const { addScreen, addWorld: add } = createAddToMap(world, map);
+
+	function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holiday: Holiday) {
+		const isNewYears = holiday === Holiday.NewYears;
+		const isChristmas = holiday === Holiday.Christmas;
+
+		function add(entity: ServerEntity) {
+			entity.serverFlags! |= ServerFlags.Seasonal;
+			return world.addEntity(entity, map);
+		}
+		if (isNewYears || isChristmas) {
+			add(entities.xmasTreeTiny1(96.281, 83.208));
+			add(entities.xmasTreeTiny3(108, 20.792));
+			add(entities.xmasTreeTiny1(16.781, 235.625));
+			add(entities.xmasTreeTiny2(337.5, 251.917));
+			add(entities.xmasTreeTiny1(10.844, 20.458));
+			add(entities.giftBig1(19.531, 14.958));
+			add(entities.gift6(19.031, 15.458));
+			add(setOverrideZ(entities.gift4(11.375, 14.042), 64));
+			add(entities.giftBig2(6.906, 5.75));
+			add(setOverrideZ(entities.gift3(18.406, 20.917), 51));
+			add(entities.giftBig2(22.313, 21.292));
+			add(entities.gift1(22.875, 21.042));
+			placeInRow(3.97, 5.208, 24, 1, entities.meshuraVertical, add);
+			placeInRow(3.97, 13.208, 24, 1, entities.meshuraVertical, add);
+			placeInRow(3.97, 20.208, 24, 1, entities.meshuraVertical, add);
+		}
+	}
+	function updateSeason(world: World, map: ServerMap, season: Season, holiday: Holiday) {
+		removeSeasonalObjects(world, map);
+		addSeasonalObjects(world, map, season, holiday);
+
+		//for (const controller of map.controllers) {
+		//	controller.initialize(world.now / 1000);
+		//}
+	}
+
+	const npcs = [
+		createNPCNeutral([
+			point(14.84, 14.44),
+			point(15.06, 21.92),
+			point(19.18, 21.83),
+			point(19.98, 21.67),
+			point(15.16, 21.71),
+			point(14.89, 16.38),
+			point(19.5, 16.42),
+			point(15.19, 16.33),
+			point(14.88, 10.64),
+			point(15.09, 9.79),
+			point(15.8, 9.46),
+			point(15.18, 10.25),
+			point(14.97, 14.97),
+			point(5.97, 15.25),
+			point(6.03, 17.83),
+			point(9.34, 18.03),
+			point(6.26, 18.21),
+			point(6.03, 15.85),
+			point(9.29, 14.56),
+		].reverse(),  'green', world),
+		createNPCNeutral([
+			point(18.563, 14.125),
+		], 'batty', world),
+	];
+	npcs.forEach(npc => add(npc));
+
+	//const bookTypesGreenRed = [
+	//	entities.bookHeldGreen, entities.bookHeldRed
+	//].map(e => e.type);
+	const bookTypesBluePurple = [
+		entities.bookHeldBlue, entities.bookHeldPurple
+	].map(e => e.type);
 
 	const topWall = 5;
 
@@ -60,14 +149,11 @@ export function createJailMap(world: World): ServerMap {
 		}
 
 		for (let x = 4; x < 28; x++) {
-			if (x !== 9 && x !== 10 && x !== 14 && x !== 15 && x !== 22 && x !== 23 &&  x !== 25 && x !== 26) {
+			if (x !== 9 && x !== 10 && x !== 14 && x !== 15 &&  x !== 25 && x !== 26) {
 				wallController.toggleWall(x, 20, true, WallType.Interior);
 			}
 		}
 
-		for (let y = 13; y < 20; y++) {
-			wallController.toggleWall(21, y, false, WallType.Interior);
-		}
 
 		for (let y = 13; y < 20; y++) {
 			wallController.toggleWall(25, y, false, WallType.Interior);
@@ -82,8 +168,14 @@ export function createJailMap(world: World): ServerMap {
 			wallController.toggleWall(x, topWall, true, WallType.Interior);
 		}
 
+		for (let x = 4; x < 12 ; x++) {
+			if (x !== 5 && x !== 6) {
+				wallController.toggleWall(x, 17, true, WallType.Interior);
+			}
+		}
+
 		for (let x = 4; x < 28 ; x++) {
-			if (x !== 6 && x !== 7 && x !== 8 && x !== 14 && x !== 15) {
+			if ((x !== 5 && x !== 6 && x !== 14 && x !== 15)) {
 				wallController.toggleWall(x, 13, true, WallType.Interior);
 			}
 		}
@@ -92,31 +184,82 @@ export function createJailMap(world: World): ServerMap {
 	wallController.lockOuterWalls = true;
 	wallController.lockAllWalls = true;
 
-	add(entities.superlight(7, 7));
-	add(entities.superlight(23, 10));
-	add(entities.superlight(18, 21));
+	add(entities.posterTwilightTall(17.50000, 20.125));
 
-	add(entities.toilet1ruined(22.09375, 5.25));
-	add(entities.toilet1ruined(27.09375, 5.25));
+	add(entities.jailBarsDoor(14.78125, 8.75));
+	add(entities.jailBarsDoor(25.0625, 8.75));
 
+	add(entities.jailDoorwayWall(4.938, 13.125));
+
+	createKuler(11.5, 20.75, add);
+	add(entities.powergenerator1(27.28125, 19.5));
+
+	addScreen(setOverrideZ(entities.radio1(869, 154), 58));
+	addScreen(setOverrideZ(entities.mrebox(869, 154), 24));
+	addScreen(entities.mrebox(871, 154));
+
+	addScreen(setOverrideZ(entities.mrebox(755, 201), 20));
+	addScreen(entities.mrebox(756, 201));
+
+	add(setOverrideZ(entities.ammoCrateGreenText(18.063, 20.875), 28));
+	add(setOverrideZ(entities.ammoCrateBrown(18.063, 20.875), 14));
+	add(entities.ammoCrateGreenText(18.063, 20.875));
+	add(setOverrideZ(entities.ammoCrateGreen(16.5, 20.792), 14));
+	add(entities.ammoCrateBrownText(16.5, 20.792));
+	add(setOverrideZ(entities.ammoCrateBrownText(22.563, 13.792), 23)); //on table
+	add(entities.ammoCrateGreen(9.219, 12.75));
+	add(setOverrideZ(entities.ammoCrateGreen(12.875, 8.417), 14));
+	add(entities.ammoCrateBrown(12.875, 8.417));
+	add(setOverrideZ(entities.ammoCrateBrown(23.875, 20.292), 11)); //on benches
+
+	add(setOverrideZ(entities.ammobox2(22.938, 20.292), 10));
+
+	add(entities.bedroll(27.375, 7.375));
+
+
+	add(entities.floorlampOn(16.625, 14.125));
+
+	add(entities.table1metalstableonlyDouble(10.25, 9.625));
+	add(entities.gunsmithRifleFlippedTall(10.21875, 9.833333333333334));
+	add(entities.stableLibraryBookOpen2(11.34375, 9.583333333333334)).interact = createCoolDownGive(entities.bookHeldPurple.type);
+	add(entities.floorlampOn(11.25, 9.25));
+	add(setFacingRight(entities.stableLabPencil2(11.75, 9.625)));
+	addScreen(setOverrideZ(entities.radiosetFull(678, 364), 29));
+	add(entities.gascanLeftLongAngleTall1(22.5625, 20.291666666666668));
+	add(setOverrideZ(entities.crateEnclave(22.281, 5.833), 9));
+	add(entities.crateEnclave(22.281, 5.833));
+	add(entities.crateEnclave(4.84375, 5.792));
+	add(entities.toysPosters(20.500, 5.125));
+	add(entities.clock1(16.219, 5.125));
+	add(entities.stableLibraryBookOpen3Tall(12.375, 5.167)).interact = createCoolDownGive(entities.bookHeldBlue.type);
+	addScreen(setOverrideZ(entities.crowbar(154, 140), 17));
+
+	add(entities.jailBarsDoor(19.75, 8.75));
 	add(entities.jailBarsWallLong(13.78125, 8.75));
 	add(entities.jailBarsWall(19.78125, 8.75));
 	add(entities.jailBarsWall(24.78125, 8.75));
 
-	//add(entities.jaildoor(14.59375, 8.75));
-	//add(entities.jaildoor(18.59375, 8.75));
-	//add(entities.jaildoor(22.59375, 8.75));
 
-	add(entities.jailSink(27.21875, 20.5));
-	add(entities.jailSink(11.21875, 13.5));
+	add(entities.benchMetal2(23.46875, 20.250));
+	add(entities.benchMetal2Tall1(23.46875, 20.250));
+	add(entities.benchMetal2Tall2(23.46875, 20.250));
+
+	add(entities.jailSink(27.4375, 20.5));
 
 	add(entities.jailDoorway(5.28125, 5.125));
 	add(entities.jailDoor(5.28125, 5.125));
 	add(entities.terminalStableOffline(4.3125, 5.125));
 
+	addScreen(setFacingRight(setOverrideZ(entities.chemStation(574, 331), 46)));
+	addScreen(entities.chemProbirki(554, 340));
+
 	add(entities.jailBed(13.3125, 5.125));
 	add(entities.jailBedSide1(13.3125, 5.125));
 	add(entities.jailBedSide2(13.3125, 5.125));
+
+	add(entities.jailBed(16.1875, 5.125));
+	add(entities.jailBedSide1(16.1875, 5.125));
+	add(entities.jailBedSide2(16.1875, 5.125));
 
 	add(entities.jailBed(19.3125, 5.125));
 	add(entities.jailBedSide1(19.3125, 5.125));
@@ -135,52 +278,129 @@ export function createJailMap(world: World): ServerMap {
 	add(entities.jailWindowWall(8.9375, 20.125));
 
 	add(entities.jailDoorwayWall(13.9375, 20.125));
-	add(entities.jailDoorwayWall(21.9375, 20.125));
 	add(entities.jailDoorwayWall2(25, 20.125));
 	add(entities.jailDoorwayWall(13.9375, 13.125));
+
+	add(entities.jailDoorwayWall(4.9375, 17.125));
 
 	add(entities.benchMetal(4.563, 20.167));
 	add(entities.benchMetal2(6.4375, 20.25));
 
-	add(entities.jailHoleBig(5.9375, 13.125));
-
-	add(entities.stellar1metal(27.094, 13.75));
-	add(entities.bucketwater(26.031, 13.667));
-	add(entities.broomstanding(25.781, 13.333));
+	add(entities.bucket(25.5625, 5.666));
+	add(entities.broomstanding(25.9375, 5.333));
 
 	//office
-	add(entities.cabinetoffice1tall(20.406, 13.25));
-	add(entities.cabinetoffice1tall(19.156, 13.25));
-	add(entities.cabinetoffice1tall(19.781, 13.25));
-	add(entities.posterWoodenboardTall(16.75, 13.125));
 
-	add(entities.benchMetal2(16.625, 5.125));
-	add(entities.benchMetal(12.656, 6.25));
 
-	add(entities.jailBarsDoor(14.78125, 8.75));
-	add(entities.jailBarsDoor(19.75, 8.75));
-	add(entities.jailBarsDoor(25.0625, 8.75));
+	add(entities.guncabinetBroken(8, 5.792));
+	add(entities.guncabinet(9.5, 5.792));
+	add(entities.guncabinetOpen(11, 5.792));
+	add(entities.guncabinetOpenBroken(8, 9));
+	add(entities.guncabinetBroken(9.5, 9));
+	add(entities.guncabinet(11, 9));
+	add(entities.guncabinet(11, 8.625));
+	add(entities.guncabinet(9.5, 8.625));
+	add(entities.guncabinet(8, 8.625));
+
+
+	add(entities.table1metalstableonlyDouble(9.96875, 19.375));
+	add(entities.stableSchoolSit(8.25, 13.167));
+	add(entities.cabinetoffice1tall(7.68750, 17.333));
+	add(entities.cabinetoffice1tall(10.59375, 17.375));
+	add(entities.cabinetoffice1tall(9.87500, 17.333));
+	add(entities.cabinetoffice1tall(9.18750, 17.375));
+	add(entities.cabinetoffice1tall(8.43750, 17.417));
+	add(entities.locker2metal(11.34375, 17.667));
+	add(entities.locker1metalside(4.56250, 19.250));
+	add(entities.locker1metalside(4.46875, 18.417));
+	add(entities.locker1metalside(4.53125, 17.583));
+
+	addScreen(setOverrideZ(entities.terminal1right(560, 332), 6));
+	add(entities.terminal1rightTall(21.000, 15.125));
+	add(entities.terminal1rightTall(20.81250, 18.833));
+	add(entities.terminal1rightTall(17.12500, 19.000));
+	addScreen(setOverrideZ(entities.flowerpot1(646, 320), 50));
+	addScreen(setOverrideZ(entities.stableLibraryBookPile2Tall(608, 330), 4)).interact = createCoolDownGive(sample(bookTypesBluePurple));
+	add(entities.floorhanger(4.5625, 13.66));
+	add(entities.gascan2RightAngle(25.59375, 15.208));
+	add(entities.gastank3Small(26.03125, 14.625));
+	add(entities.gastankTall(25.50000, 14.500));
+	add(entities.medkitWall2(19.00000, 20.125));
+	add(entities.medkitWall2(22.00000, 20.125));
+	add(entities.safe2(16.31250, 13.83));
+	addScreen(setOverrideZ(entities.tablefan1(316, 328), 23));
+	add(entities.toolboxFull(8.938, 9.667));
+	add(entities.trashbin2a(12.62500, 20.750)).interact = (_, { pony }) => unholdItem(pony);
+	add(entities.trashbin1(21.78125, 16.958));
+	add(setFacingRight(entities.fridgeMediumOldFront(11.25000, 14)));
+	add(entities.table1metalstableonlyDouble(9.81250, 13.625));
+	add(entities.table1metalstableonlyDouble(10.87500, 12.250));
+	add(entities.table3metal(11.5, 9.583333333333334));
+	add(entities.benchMetal(4.56250, 6.500));
+	add(entities.benchMetal(4.56250, 9.500));
+	addScreen(setOverrideZ(entities.plateGray(323, 328), 20));
+	addScreen(setOverrideZ(entities.plateGray(690, 331), 38));
+	addScreen(setOverrideZ(entities.drinkWorldSparkleCola(305, 328), 25));
+	addScreen(setOverrideZ(entities.drinkWorldMug(333, 328), 20)).interact = createCoolDownGive(entities.mug1Inv.type);
+	addScreen(setOverrideZ(entities.drinkWorldMug(554, 333), 15)).interact = createCoolDownGive(entities.mug1Inv.type);
+	addScreen(setFacingRight(setOverrideZ(entities.drinkWorldMug(754, 367), 99))).interact = createCoolDownGive(entities.mug1Inv.type);
+	addScreen(setOverrideZ(entities.drinkWorldMug(687, 430), 32)).interact = createCoolDownGive(entities.mug1Inv.type);
+
+	add(entities.tableL2(21.87500, 17.875));
+	add(entities.tableL2(18.00000, 17.958));
+	add(entities.tableL1(18.00000, 13.750));
+	add(entities.tableL1(21.87500, 13.750));
+	add(entities.retrochairrightB(23, 14));
+	add(entities.retrochairrightB(19.094, 17.083));
+	add(entities.retrochairrightB(18.938, 13.792));
+	add(entities.posterWoodenboardTallSecurityNoCover(12.96875, 13.125));
+	add(entities.posterVictory2Tall(7.75000, 20.125));
+	add(entities.cabinetoffice1tall(23.71875, 13.375));
+	add(entities.cabinetoffice1tall(20.06250, 13.333));
+	add(entities.locker1metalside(24.46875, 13.875));
+	add(entities.locker1metalside(24.46875, 14.750));
+	add(entities.locker1metalside(24.53125, 15.625));
+	add(entities.locker1metalside(24.46875, 16.500));
+	add(entities.locker1metalside(24.53125, 17.458));
+	add(entities.locker1metalside(24.46875, 18.55));
+	add(entities.stableFurnitureCabinetMetalRight(12.62500, 19.500));
+	add(setFacingRight(entities.jailSink(12.5625, 13.458)));
+	add(entities.toiletOldSide2(27.37500, 17.000));
+	add(entities.sinkRuinedSide2(27.59375, 15.000));
+	add(entities.stableFurnitureCabinetMetal2(26, 14.000));
+
+	add(entities.posterPinkieTall(20.50000, 20.125));
+	add(entities.posterVictoryTall(26.71875, 13.125));
+	add(entities.posterHangTall(21.12500, 13.125));
+	add(entities.posterPeaceTall(23.50000, 20.125));
+
+	add(entities.posterWoodenboardTallSecurityNoCover(5.50000, 20.125));
+
+	addScreen(setOverrideZ(entities.bowl2(298, 329), 9));
+
+	add(entities.saloonLightInsideBig(10.750, 15));
+	add(entities.saloonLightInsideBig(16.750, 15));
+	add(entities.saloonLightInsideBig(24.750, 15));
 
 	//locker room
-	add(entities.fridge1(23.09375, 13.67));
-	add(entities.fridge1(24.25, 13.84));
-	add(entities.benchMetal(24.40625, 15.125));
-	add(entities.benchMetal(24.3125, 17.46));
-	add(entities.locker1metalside(21.4375, 15.875));
-	add(entities.locker1metalside(21.4375, 16.75));
-	add(entities.locker1metalside(21.4375, 17.625));
-	add(entities.locker1metalside(21.4375, 18.5));
-	add(entities.table1metal(22.09375, 13.17));
+
 
 	//add(entities.trigger5x4(18, 5)).trigger = (_, client) => {
 	//	killPlayer(client, LeaveReason.Outbounds, true);
 	//}
 
-	add(entities.trigger3x1(7.5, 22.75)).trigger = (_, client) => goToMap(world, client, 'main', 'boats');
+	add(entities.trigger3x1(7.5, 22.75)).trigger = (_, client) => goToMap(world, client, 'main', 'jail');
+
+	map.controllers.push(new UpdateController(map));
 
 	if (DEVELOPMENT) {
 		addSpawnPointIndicators(world, map);
 	}
+
+	updateSeason(world, map, world.season, world.holiday);
+	map.updateMap = (world: World, map: ServerMap, season: Season, holiday: Holiday) => {
+		updateSeason(world, map, season, holiday);
+	};
 
 	return map;
 }

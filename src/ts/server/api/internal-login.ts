@@ -1,8 +1,9 @@
-import { Settings, LoginServerStatus, InternalLoginApi, ServerLiveSettings } from '../../common/adminInterfaces';
 import { StatsTracker } from '../stats';
 import { RemovedDocument } from '../internal';
 import { createReloadSettings } from './internal-common';
 import { mergeAccounts } from './merge';
+import { ServerLiveSettings, Settings } from '../../common/interfaces/settingsInterfaces';
+import { LoginServerStatus, InternalLoginApi } from '../../common/interfaces/apisInterfaces';
 
 export function createLoginServerStatus(settings: Settings, live: ServerLiveSettings): LoginServerStatus {
 	return {

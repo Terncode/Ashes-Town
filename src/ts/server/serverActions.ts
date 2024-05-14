@@ -1,55 +1,54 @@
 import { Socket, Method, SocketServer, Bin, getMethods } from 'ag-sockets';
 import {
-	PlayerAction, ModAction, ChatType, PonyData, IServerActions, TileType, Action, EditorAction, Entity,
+	PlayerAction, ModAction, ChatType, PonyData, IServerActions, TileType, Action, EditorAction,
 	EntityOrPonyOptions, LeaveReason, SupporterInvite, InfoFlags, AccountSettings, FriendStatusFlags,
 	SelectFlags, UpdateFlags, isValidModTile, isValidTile, MapFlags, EntityState, WallType, ServerFlags, RoleState, IntractableInterfaceType,
-} from '../common/interfaces';
-import { ServerConfig } from '../common/adminInterfaces';
-import { OFFLINE_PONY, MIN_HIDE_TIME, MAX_HIDE_TIME, PONY_TYPE, KEEP_ALIVE_SECURITY_DELAY, SECOND, DAY, YEAR, RESPAWN_TIME, MAX_HEALTH } from '../common/constants';
-import { toInt, formatDuration, includes, clamp, hasFlag, distanceXY, computeFriendsCRC, removeItem, flatten, point, fromNow } from '../common/utils';
+} from '../common/interfaces/interfaces';
+import { OFFLINE_PONY, MIN_HIDE_TIME, MAX_HIDE_TIME, PONY_TYPE, KEEP_ALIVE_SECURITY_DELAY,
+	SECOND, DAY, YEAR, RESPAWN_TIME, MAX_HEALTH, RESPAWN_DANGER } from '../common/constants';
+import { toInt, formatDuration, includes, clamp, hasFlag, distanceXY,
+	computeFriendsCRC, removeItem, fromNow, distance, randomPoint, sample } from '../common/utils';
 import * as entities from '../common/entities';
-import { IClient, IgnorePlayer, FindClientByEntityId, AccountService, GetSettings, AuditLogAction } from './serverInterfaces';
+import { IClient, IgnorePlayer, FindClientByEntityId, AccountService,
+	GetSettings, PartyPVPState } from './serverInterfaces';
 import { getModInfo } from './accountUtils';
-import { NotificationService } from './services/notification';
 import { PartyService } from './services/party';
 import { World, findClientByAccountId, findAllOnlineFriends, goToMap } from './world';
-import { HidingService } from './services/hiding';
-import { createCharacterState, interactWith, useHeldItem, setEntityExpression, getPlayerState, execAction,
-	updateEntityPlayerState, exprLock, getDrunkenness, getOriginFromClient, teleportTo, isHiddenBy, getHoldItemName, meleeAttack } from './playerUtils';
+import { createCharacterState, interactWith, useHeldItem, setEntityExpression,
+	getPlayerState, execAction,
+	updateEntityPlayerState, exprLock, getDrunkenness, getOriginFromClient,
+	teleportTo, isHiddenBy, getHoldItemName, meleeAttack } from './playerUtils';
 import { allEntities } from './api/account';
 import { decodeExpression, isCancellableExpression } from '../common/encoders/expressionEncoder';
 import { updateEntity, pushUpdateEntityToClient, pushUpdateTileToClient, getWayPoints, fixPosition, pushRemoveEntityToClient } from './entityUtils';
-import { SupporterInvitesService } from './services/supporterInvites';
 import { Move } from './move';
 import { logger } from './logger';
 import { findFriends } from './db';
 import { Say, saySystem } from './chat';
 import { updateRegion, getExpectedRegion } from './regionUtils';
-import { findEntities, isMapEditCooled, addMapEditCooldown, clearCoolDown, moveEntity } from './serverMap';
-import { FriendsService, toFriendOnline } from './services/friends';
+import { findEntities, addMapEditCooldown,
+	clearCoolDown } from './serverMap';
+import { toFriendOnline } from './services/friends';
 import { setupCamera } from '../common/camera';
 import { swapCharacter } from './characterUtils';
 import { createAnEntity, emptyOptions } from '../common/entities';
-import { mockPaletteManager } from '../common/ponyInfo';
-import { MoneyTransferService } from './services/moneyTransferService';
 import { trade } from './trade';
-import { isDrunk, canPlaceFireEntity, isMoving } from '../common/entityUtils';
-import { banMessage } from '../common/adminUtils';
-import { FreezeService } from './services/freezeService';
+import { isDrunk } from '../common/entities/entityUtils';
+import { banMessage } from '../common/admin/adminUtils';
 import * as moment from 'moment';
 import { pickableInteraction } from './pickableIntractable';
-import { inventoryItemUse, inventoryItemRemove as invItemRemove, dropItemFromInventory as invItemDrop, inventoryStoreHoldableItem, moveItemInInventoryClient } from './inventoryServerUtils';
+import { inventoryItemUse, inventoryItemRemove as invItemRemove, dropItemFromInventory as invItemDrop,
+	inventoryStoreHoldableItem, moveItemInInventoryClient } from './inventoryServerUtils';
 import { warpInteraction } from '../common/warp';
-import { lBanMessageText, lCannotPlaceWhileMoving, lYouNeedToWait, lCannotPlaceFireEntity } from './localization/langServerActions';
-import { PlayerTradeService } from './services/playerTradeService';
+import { lBanMessageText } from './localization/langServerActions';
 import { decodePlayerTradeDeal, decodeTradeHash } from '../common/encoders/userInteractable';
 import { holdWeapons, isMeleeWeapon } from '../common/weapons';
 import { getTile } from '../common/tileUtils';
-
-const enum ObjectPermission {
-	Allowed,
-	Forbidden,
-}
+import { ServerServices } from './services/clientServices';
+import { ServerConfig } from '../common/interfaces/settingsInterfaces';
+import { AuditLogAction } from '../common/interfaces/adminInterfaces';
+import { mockPaletteManager } from '../common/paletteManager';
+import { toScreenX, toScreenY } from '../common/positionUtils';
 
 const modActionNames = ['None', 'Report', 'Mute', 'Shadow', 'Kick', 'Ban'];
 const playerActionNames = [
@@ -82,21 +81,13 @@ export class ServerActions implements IServerActions, SocketServer {
 	constructor(
 		private readonly client: IClient,
 		private readonly world: World,
-		private readonly notificationService: NotificationService,
-		private readonly partyService: PartyService,
-		private readonly supporterInvites: SupporterInvitesService,
-		private readonly playerTradeService: PlayerTradeService,
-		private readonly moneyTransferService: MoneyTransferService,
-		private readonly freezeService: FreezeService,
 		private readonly getSettings: GetSettings,
 		private readonly server: ServerConfig,
 		private readonly chatSay: Say,
 		private readonly moveFunc: Move,
-		private readonly hiding: HidingService,
 		private readonly accountService: AccountService,
 		private readonly ignorePlayer: IgnorePlayer,
 		private readonly findClientByEntityId: FindClientByEntityId,
-		private readonly friends: FriendsService,
 	) {
 	}
 	private get account() {
@@ -108,12 +99,14 @@ export class ServerActions implements IServerActions, SocketServer {
 	private get map() {
 		return this.client.map;
 	}
-	connected() {
+	async connected() {
 		this.client.connectedTime = Date.now();
 		this.client.lastPacket = Date.now();
 		this.client.loading = true;
-		this.client.placedEntities = [];
-
+		const disconnectSave = this.world.disconnectSaving.get(this.client.accountId);
+		if (disconnectSave) {
+			await disconnectSave;
+		}
 		const state = getHoldItemName(this.client.pony);
 		this.client.reporter.systemLog(`joined [${this.server.id}] as "${this.client.characterName}" (h:${state}) [${this.client.ip}]`);
 
@@ -142,13 +135,7 @@ export class ServerActions implements IServerActions, SocketServer {
 		if (this.client.logDisconnect) {
 			logger.warn(`disconnected (${leaveReason}) account: ${this.client.account.name} [${this.client.accountId}]`);
 		}
-		if (this.client.placedEntities) {
-			for (const placedEntity of this.client.placedEntities) {
-				this.world.removeEntityFromSomeMap(placedEntity);
-			}
-		}
 		clearCoolDown(this.client);
-		this.client.placedEntities = [];
 		this.client.offline = true;
 		this.client.offlineAt = new Date();
 		this.client.characterState = state;
@@ -156,20 +143,19 @@ export class ServerActions implements IServerActions, SocketServer {
 		const heldItem = getHoldItemName(this.client.pony);
 		this.client.reporter.systemLog(`left [${this.server.id}] (${leaveReason}) "${name}" (h:${heldItem}) cid: ${this.client.characterId}  (${formatDuration(duration)})`);
 		this.world.leaveClient(this.client);
-		this.partyService.clientDisconnected(this.client);
-		this.friends.clientDisconnected(this.client);
-		this.freezeService.clientDisconnected(this.client);
-		this.playerTradeService.clientDisconnected(this.client);
 		//this.client.reporter.systemLog(`Left inventory: ${JSON.stringify(this.client.inventory.get())}`);
 		const promises: Promise<any>[] = [
+			this.serverServices.clientDisconnected(this.client),
 			this.accountService.updateAccount(this.client.accountId, { lastVisit: new Date(), state: this.account.state }),
-			this.world.inventories.clientLeave(this.client)
 		];
 		if (hasBeenInGame) {
 			promises.push(this.accountService.updateCharacterState(this.client.characterId, state));
 		}
+		const promisesMerged = Promise.all(promises);
 
-		await Promise.all(promises);
+		this.world.disconnectSaving.set(this.client.accountId, promisesMerged);
+		await promisesMerged;
+		this.world.disconnectSaving.delete(this.client.accountId);
 	}
 	@Method({ rateLimit: '1/s', binary: [], promise: true })
 	async ping() {}
@@ -207,7 +193,6 @@ export class ServerActions implements IServerActions, SocketServer {
 
 		const mod = this.client.mod;
 		this.client.selected = entity;
-
 		if (entity && entity.client && entity !== this.client.pony) {
 			if (flags) {
 				if (!mod && isHiddenBy(this.client, entity.client)) {
@@ -215,13 +200,14 @@ export class ServerActions implements IServerActions, SocketServer {
 					this.client.updateSelection(entityId, 0);
 					return;
 				}
-				const baseOptions: Partial<EntityOrPonyOptions> = mod ? { modInfo: getModInfo(entity.client, this.client, this.freezeService) } : {};
+				const baseOptions: Partial<EntityOrPonyOptions> = mod ? { modInfo: getModInfo(entity.client, this.client, this.serverServices.services.freeze) } : {};
 				const options = { ...baseOptions, ...entity.extraOptions };
 
+				const health = entity.client.health.current;
 				if (hasFlag(flags, SelectFlags.FetchInfo)) {
 					const playerState = getPlayerState(this.client, entity);
-					const flags = UpdateFlags.Options | UpdateFlags.Name | UpdateFlags.Info | UpdateFlags.PlayerState;
-					pushUpdateEntityToClient(this.client, { entity, flags, options, playerState });
+					const flags = UpdateFlags.Options | UpdateFlags.Name | UpdateFlags.Info | UpdateFlags.PlayerState | UpdateFlags.Health;
+					pushUpdateEntityToClient(this.client, { entity, flags, options, playerState, health });
 				} else if (hasFlag(flags, SelectFlags.FetchEx) || mod) {
 					pushUpdateEntityToClient(this.client, { entity, flags: UpdateFlags.Options, options });
 				}
@@ -234,7 +220,6 @@ export class ServerActions implements IServerActions, SocketServer {
 	interact(entityId: number) {
 		validateNumber(entityId, 'entityId');
 		//validateBoolean(shift, 'shift');
-
 		this.updateLastAction();
 
 		if (this.client.isSwitchingMap || this.client.dead)
@@ -262,7 +247,7 @@ export class ServerActions implements IServerActions, SocketServer {
 			case Action.UnhideAllHiddenPlayers:
 				if (this.client.frozen)
 					return;
-				this.hiding.requestUnhideAll(this.client);
+				this.serverServices.services.hiding.requestUnhideAll(this.client);
 				break;
 			default:
 				if (this.client.isSwitchingMap)
@@ -280,6 +265,25 @@ export class ServerActions implements IServerActions, SocketServer {
 			return;
 
 		switch (action) {
+			case Action.PartyLeave: {
+				if (this.client.party) {
+					this.serverServices.services.party.remove(this.client.party.leader, this.client);
+				}
+				break;
+			}
+			case Action.PartyPvp: {
+				if (this.client.party) {
+					validateBoolean(param, 'param');
+					this.serverServices.services.party.setPvp(this.client, param);
+				}
+				break;
+			}
+			case Action.PartyResetScore: {
+				if (this.client.party) {
+					this.serverServices.services.party.resetScore(this.client);
+				}
+				break;
+			}
 			case Action.CancelSupporterInvite:
 				validateString(param, 'param');
 				// TODO: ...
@@ -301,9 +305,9 @@ export class ServerActions implements IServerActions, SocketServer {
 				const target = findClientByAccountId(this.world, param);
 
 				if (target) {
-					this.friends.remove(this.client, target);
+					this.serverServices.services.friends.remove(this.client, target);
 				} else {
-					this.friends.removeByAccountId(this.client, param);
+					this.serverServices.services.friends.removeByAccountId(this.client, param);
 				}
 
 				break;
@@ -343,20 +347,8 @@ export class ServerActions implements IServerActions, SocketServer {
 
 				if (!this.client.isSwitchingMap && this.map.flags & MapFlags.EditableEntitiesFire) {
 					const entity = this.world.getEntityById(param | 0);
-					if (entity && entity.options && entity.options.ownership) {
-						if (this.client.placedEntities.includes(entity)) {
-							removeItem(this.client.placedEntities, entity);
-							this.world.removeEntityFromSomeMap(entity);
-						} else if (this.client.mod) {
-							const ownership = entity.options.ownership;
-							const target = this.world.activeClients.getClientByAccountId(ownership);
-							if (target) {
-								removeItem(target.placedEntities, entity);
-								this.world.removeEntityFromSomeMap(entity);
-							}
-						} else {
-							this.client.reporter.danger('Tried to remove fire entity that client does not own!');
-						}
+					if (entity && entity.options && entity.options.ownershipCRC) {
+						this.serverServices.services.temporaryEntities.removeFireEntity(this.client, entity);
 					}
 					return;
 				}
@@ -377,31 +369,21 @@ export class ServerActions implements IServerActions, SocketServer {
 				}
 				this.updateLastAction();
 				const { x, y, type } = param as { x: number; y: number; type: number; };
-
+				this.serverServices.services.temporaryEntities.placeFireEntity(this.client, type, x, y);
 				const now = Date.now();
 
-				if (isMapEditCooled(this.client, now)) {
-					saySystem(this.client, this.client.localization.get(lYouNeedToWait));
-					return;
-				}
-
-				if (isMoving(this.client.pony)) {
-					saySystem(this.client, this.client.localization.get(lCannotPlaceWhileMoving));
-					return;
-				}
-
-				const entities = flatten(this.map.regions.map(r => r.entities));
-				if (canPlaceFireEntity(point(x, y), this.pony, this.client.accountId, this.map, entities)) {
-					this.placeFireEntity(x, y, type);
-				} else {
-					saySystem(this.client, this.client.localization.get(lCannotPlaceFireEntity));
-					//this.client.reporter.danger('Tried to place entity on not allowed spot');
-				}
 				addMapEditCooldown(this.client, SECOND * 2, now);
 				break;
 			}
 			case Action.Shoot: {
-				validateNumber(param, 'param', true);
+				if (param) {
+					if (!Array.isArray(param)) {
+						throw new Error('Not an array');
+					}
+					if (param.some(e => typeof e !== 'number')) {
+						throw new Error('Array does not contain numbers');
+					}
+				}
 				const pony = this.client.pony;
 				if (pony.options && pony.options.hold) {
 					const weapon = holdWeapons.get(pony.options.hold);
@@ -435,7 +417,7 @@ export class ServerActions implements IServerActions, SocketServer {
 				const entity = this.world.getEntityById(param | 0);
 
 				if (entity && entity.client) {
-					this.client.entityInfo(entity.id, entity.name || '', entity.crc || 0, !!entity.nameBad);
+					this.client.entityInfo(entity.id, entity.name || '', entity.__crc || 0, !!entity.nameBad);
 				}
 
 				break;
@@ -464,40 +446,9 @@ export class ServerActions implements IServerActions, SocketServer {
 				validateNumber(param.y, 'y');
 
 				if (!this.client.isSwitchingMap && this.map.flags & MapFlags.EditableEntitiesFire) {
-					const now = Date.now();
 					const entity = this.world.getEntityById(param.entityId | 0);
-					if (entity && entity.options && entity.options.ownership) {
-						if (isMapEditCooled(this.client, now)) {
-							saySystem(this.client, `You need to wait after previous action`);
-							return;
-						}
-						if (this.client.placedEntities.includes(entity)) {
-							const entities = flatten(this.map.regions.map(r => r.entities));
-							if (canPlaceFireEntity(point(param.x, param.y), this.pony, this.client.accountId, this.map, entities)) {
-								moveEntity(entity, param.x, param.y, this.map);
-							} else {
-								saySystem(this.client, 'Unable to move fire');
-								//this.client.reporter.danger('Tried to move entity on not allowed spot');
-							}
-							addMapEditCooldown(this.client, SECOND * 2, now);
-						} else if (this.client.mod) {
-							const ownership = entity.options.ownership;
-							const target = this.world.activeClients.getClientByAccountId(ownership);
-							const entities = flatten(this.map.regions.map(r => r.entities));
-							if (target) {
-								if (canPlaceFireEntity(point(param.x, param.y), this.pony, this.client.accountId, this.map, entities)) {
-									moveEntity(entity, param.x, param.y, this.map);
-								} else {
-									saySystem(this.client, 'Unable to move fire');
-									//this.client.reporter.danger('Tried to move entity on not allowed spot');
-								}
-								addMapEditCooldown(this.client, SECOND * 2, now);
-							}
-
-
-						} else {
-							this.client.reporter.danger('Tried to move fire entity that client does not own!');
-						}
+					if (entity && entity.options && entity.options.ownershipCRC) {
+						this.serverServices.services.temporaryEntities.moveFireEntity(this.client, entity, param.x, param.y);
 					}
 					return;
 				}
@@ -621,7 +572,7 @@ export class ServerActions implements IServerActions, SocketServer {
 				validateString(data.type, 'data.type');
 				switch (data.type) {
 					case 'cancel': {
-						this.playerTradeService.cancelTrade(this.client);
+						this.serverServices.services.playerTrade.cancelTrade(this.client);
 						break;
 					}
 					case 'confirm': {
@@ -629,17 +580,17 @@ export class ServerActions implements IServerActions, SocketServer {
 						if (data.value) {
 							validateNumber(data.hash!, 'data.hash');
 						}
-						this.playerTradeService.confirmTrade(this.client, data.value, data.hash!);
+						this.serverServices.services.playerTrade.confirmTrade(this.client, data.value, data.hash!);
 						break;
 					}
 					case 'price': {
 						validateNumber(data.value, 'data.value');
-						this.playerTradeService.updateTradePrice(this.client, data.value);
+						this.serverServices.services.playerTrade.updateTradePrice(this.client, data.value);
 						break;
 					}
 					case 'inventory': {
 						validateObject(data.value, 'data.value');
-						this.playerTradeService.updateTradePointers(this.client, data.value);
+						this.serverServices.services.playerTrade.updateTradePointers(this.client, data.value);
 						break;
 					}
 					default: {
@@ -700,13 +651,13 @@ export class ServerActions implements IServerActions, SocketServer {
 				this.ignorePlayer(this.client, target, action === PlayerAction.Ignore);
 				break;
 			case PlayerAction.InviteToParty:
-				this.partyService.invite(this.client, target);
+				this.serverServices.services.party.invite(this.client, target);
 				break;
 			case PlayerAction.RemoveFromParty:
-				this.partyService.remove(this.client, target);
+				this.serverServices.services.party.remove(this.client, target);
 				break;
 			case PlayerAction.PromotePartyLeader:
-				this.partyService.promoteLeader(this.client, target);
+				this.serverServices.services.party.promoteLeader(this.client, target);
 				break;
 			case PlayerAction.HidePlayer:
 				if (this.client.frozen)
@@ -714,42 +665,32 @@ export class ServerActions implements IServerActions, SocketServer {
 
 				const hideFor = toInt(param);
 				if (hideFor === 0) {
-					this.hiding.requestHide(this.client, target, 0);
+					this.serverServices.services.hiding.requestHide(this.client, target, 0);
 				} else {
-					this.hiding.requestHide(this.client, target, clamp(hideFor, MIN_HIDE_TIME, MAX_HIDE_TIME));
+					this.serverServices.services.hiding.requestHide(this.client, target, clamp(hideFor, MIN_HIDE_TIME, MAX_HIDE_TIME));
 				}
 				break;
 			case PlayerAction.InviteToSupporterServers:
-				this.supporterInvites.requestInvite(this.client, target);
+				this.serverServices.services.supporterInvites.requestInvite(this.client, target);
 				break;
 			case PlayerAction.AddFriend:
-				this.friends.add(this.client, target);
+				this.serverServices.services.friends.add(this.client, target);
 				break;
 			case PlayerAction.RemoveFriend:
-				this.friends.remove(this.client, target);
+				this.serverServices.services.friends.remove(this.client, target);
 				break;
 			case PlayerAction.TransferMoney:
 				validateNumber(param as number, 'param');
-				this.moneyTransferService.moneyTransferMoney(this.client, target, param as number);
+				this.serverServices.services.money.moneyTransferMoney(this.client, target, param as number);
 				break;
 			case PlayerAction.Trade:
-				this.playerTradeService.requestTrade(this.client, target);
+				this.serverServices.services.playerTrade.requestTrade(this.client, target);
 				break;
 			default:
 				throw new Error(`Invalid player action (${playerActionNames[action]}) [${action}]`);
 		}
 	}
-	@Method({ rateLimit: '1/s', binary: [] })
-	leaveParty() {
-		this.updateLastAction();
 
-		if (this.client.isSwitchingMap)
-			return;
-
-		if (this.client.party) {
-			this.partyService.remove(this.client.party.leader, this.client);
-		}
-	}
 	@Method({ promise: true, rateLimit: '10/s', binary: [Bin.U32, Bin.U8, Bin.I32, Bin.I32, Bin.Str] })
 	async otherAction(entityId: number, action: ModAction, param: number, param2: number, reason: string) {
 		validateNumber(entityId, 'entityId');
@@ -798,13 +739,13 @@ export class ServerActions implements IServerActions, SocketServer {
 				}
 				if (target.frozen) {
 					if (param === 1) {
-						this.freezeService.freezeMove(this.client, target);
+						this.serverServices.services.freeze.freezeMove(this.client, target);
 					} else {
-						this.freezeService.unFreeze(this.client, target);
+						this.serverServices.services.freeze.unFreeze(this.client, target);
 						this.logModAction(target, 'Unfreeze', reason);
 					}
 				} else {
-					this.freezeService.freeze(this.client, target, param === 1);
+					this.serverServices.services.freeze.freeze(this.client, target, param === 1);
 					this.logModAction(target, 'Freeze', reason);
 				}
 
@@ -984,19 +925,20 @@ export class ServerActions implements IServerActions, SocketServer {
 	acceptNotification(id: number) {
 		validateNumber(id, 'id');
 		this.updateLastAction();
-		this.notificationService.acceptNotification(this.client, id);
+		this.serverServices.services.notifications.acceptNotification(this.client, id);
 	}
 	@Method({ binary: [Bin.U16] })
 	rejectNotification(id: number) {
 		validateNumber(id, 'id');
 		this.updateLastAction();
-		this.notificationService.rejectNotification(this.client, id);
+		this.serverServices.services.notifications.rejectNotification(this.client, id);
 	}
 	@Method({ binary: [[Bin.U32]] })
 	getPonies(ids: number[]) {
 		const party = this.client.party;
 
-		const createPonyData = ({ pony }: IClient): PonyData => {
+		const createPonyData = ({ client }: { client: IClient }): PonyData => {
+			const pony = client.pony;
 			return [
 				pony.id,
 				pony.options,
@@ -1006,10 +948,9 @@ export class ServerActions implements IServerActions, SocketServer {
 				!!pony.nameBad,
 			];
 		};
-
 		if (party && ids && ids.length && ids.length <= PartyService.getPartyLimit(party.leader)) {
-			const ponies = party.clients
-				.filter(c => includes(ids, c.pony.id))
+			const ponies = [...party.members, ...party.pending]
+				.filter(c => includes(ids, c.client.pony.id))
 				.map(createPonyData);
 			this.client.updatePonies(ponies);
 		}
@@ -1045,7 +986,7 @@ export class ServerActions implements IServerActions, SocketServer {
 		}
 
 		if (this.client.frozen) {
-			return fixPosition(this.client.pony, this.map, this.client.pony.x, this.client.pony.y, false);
+			return fixPosition(this.client.pony, this.map, this.client.pony.x, this.client.pony.y, false, true);
 		}
 
 		this.moveFunc(this.client, Date.now(), a, b, c, d, e, this.getSettings());
@@ -1088,12 +1029,13 @@ export class ServerActions implements IServerActions, SocketServer {
 					added.push({ name: entity.name!, entities: [entity] });
 					break;
 				case 'move':
-					for (const { id, x, y } of action.entities) {
+					for (const { id, x, y, z } of action.entities) {
 						const entity = this.world.getEntityById(id);
 
 						if (entity && entity.type !== PONY_TYPE) {
 							entity.x = x;
 							entity.y = y;
+							entity.z = z;
 							updateEntity(entity, false);
 							updateRegion(entity, this.client.map);
 							getExpectedRegion(entity, this.client.map).colliderDirty = true;
@@ -1109,10 +1051,11 @@ export class ServerActions implements IServerActions, SocketServer {
 					added.length = 0;
 					break;
 				case 'list':
+					const screen = action.screen;
 					const existingEntities = added
 						.filter(({ entities }) => entities.some(e => !!this.world.getEntityById(e.id)))
-						.map(({ name, entities: [{ x, y }] }) => ({ name, x, y }));
-					this.client.entityList(existingEntities);
+						.map(({ name, entities: [{ x, y, z, state }] }) => ({ name, x: screen ? toScreenX(x) : x, y: screen ? toScreenY(y) : y, z, state }));
+					this.client.entityList(existingEntities, screen);
 					break;
 				case 'remove':
 					for (const id of action.entities) {
@@ -1145,9 +1088,33 @@ export class ServerActions implements IServerActions, SocketServer {
 					const entities = findEntities(this.map, e => !!e.client && /^debug/.test(e.name || ''));
 
 					for (const e of entities.slice(0, PartyService.getPartyLimit(this.client) - 1)) {
-						this.partyService.invite(this.client, e.client!);
+						this.serverServices.services.party.invite(this.client, e.client!);
 					}
 
+					break;
+				}
+				case 'state': {
+					const entity = this.world.getEntityById(action.id);
+					if (entity) {
+						const right = hasFlag(entity.state, EntityState.FacingRight);
+						entity.state = action.state;
+
+						if (hasFlag(entity.state, EntityState.FacingRight) !== right) {
+							if (entity.region) {
+								entity.region.colliderDirty = true;
+							}
+						}
+						updateEntity(entity, false);
+					}
+					break;
+				}
+				case 'flags': {
+					const entity = this.world.getEntityById(action.id);
+					if (entity) {
+						entity.flags = action.flags;
+						updateEntity(entity, false);
+						// flags update are not emitted to client!
+					}
 					break;
 				}
 				default:
@@ -1169,7 +1136,28 @@ export class ServerActions implements IServerActions, SocketServer {
 			this.client.health.set(100);
 			this.client.dead = undefined;
 			this.client.reporter.systemLog(`Respawned`);
-			if (this.client.map !== this.world.publicMaps.main) {
+			if (this.map.respawns.length) {
+				if (this.client.party && this.client.party.pvp === PartyPVPState.Active) {
+					const closest = [...this.map.respawns].sort((a,b) => distance(this.client.pony, a) > distance(this.client.pony, b) ? 1 : -1);
+					for (const member of this.client.party.members) {
+						if (!member.client.offline && !member.client.dead) {
+							const invalids = closest.filter(e => distance(member.client.pony, e) < RESPAWN_DANGER);
+							for (const invalid of invalids) {
+								removeItem(closest, invalid);
+							}
+						}
+					}
+					if (!closest[0]) {
+						closest[0] = sample(this.map.respawns)!;
+					}
+					Object.assign(this.client.pony, randomPoint(closest[0]));
+				} else {
+					Object.assign(this.client.pony, this.map.spawnArea);
+				}
+				this.world.addEntity(this.client.pony, this.client.map, true);
+				this.client.lastX = this.client.pony.x;
+				this.client.lastY = this.client.pony.y;
+			} else if (this.client.map !== this.world.publicMaps.main) {
 				goToMap(this.world, this.client, 'main');
 			} else {
 				this.world.resetToSpawn(this.client);
@@ -1186,61 +1174,6 @@ export class ServerActions implements IServerActions, SocketServer {
 	@Method({ rateLimit: debugRate || '3/s', serverRateLimit: debugRate || '6/s',	binary: [Bin.U16, Bin.U16, Bin.U16, Bin.U16, Bin.U8] })
 	setWalls(_startX: number, _startY: number, _endX: number, _endY: number, _type: WallType) {
 		this.mapEditingStub();
-	}
-
-	private placeFireEntity(x: number, y: number, type: Entity['type']) {
-		if (!hasFlag(this.map.flags, MapFlags.EditableEntitiesFire)) {
-			return this.client.reporter.danger('Called placeFireEntity on map that does not have EditableEntitiesFire flag');
-		}
-
-		const permission = this.isAllowedType(type);
-		if (permission === ObjectPermission.Forbidden) {
-			const description = `ID: ${this.map.id}\nInstance: ${this.map.instance || 'none'}\nstack: ${new Error().stack}`;
-			return this.client.reporter.danger('Entity cannot be placed ' +
-				entities.getEntityTypeName(type), description);
-		}
-
-		const tile = getTile(this.map, x, y);
-		const ignoreTile = [TileType.Water, TileType.Boat, TileType.WalkableWater, TileType.None];
-		if (ignoreTile.includes(tile)) {
-			return this.client.reporter.danger('Tired to place entity on non-allowed tile');
-		}
-
-
-		const placementRange = 11;
-		if (this.pony.x + placementRange < x || this.pony.x - placementRange > x ||
-			this.pony.y + placementRange < y || this.pony.y - placementRange > y)
-			return this.client.reporter.danger('Client tried to placed fire entity outside placement area');
-		if (this.pony.options!.hold === entities.placeEntitiesTool.type) {
-
-			const permission = this.isAllowedType(type);
-			if (permission === ObjectPermission.Forbidden) {
-				const description = `ID: ${this.map.id}\nInstance: ${this.map.instance || 'none'}\nstack: ${new Error().stack}`;
-				return this.client.reporter.danger('Entity cannot be placed ' +
-					entities.getEntityTypeName(type), description);
-			}
-
-			if (permission === ObjectPermission.Allowed) {
-				const maxFireEntities = 1;
-				if (this.client.placedEntities.length > maxFireEntities - 1) {
-					const entity = this.client.placedEntities.shift();
-					if (entity) {
-						this.world.removeEntityFromSomeMap(entity);
-					}
-				}
-				const entityRaw = createAnEntity(type, 0, x, y, emptyOptions, mockPaletteManager, this.world);
-				entityRaw.state |= EntityState.Editable;
-				if (!entityRaw.options) {
-					entityRaw.options = {};
-				}
-				entityRaw.options.ownership = this.client.accountId;
-				const entity = this.world.addEntity(entityRaw, this.client.map);
-				this.client.placedEntities.push(entity);
-			}
-		}
-	}
-	private isAllowedType(type: number): ObjectPermission {
-		return entities.placeableFireEntitiesMap.get(type) ? ObjectPermission.Allowed : ObjectPermission.Forbidden;
 	}
 	private logModAction(client: IClient, action: AuditLogAction, reason?: string) {
 		const details = reason ? `Reason: ${reason.slice(0, 129)}` : '';
@@ -1262,6 +1195,7 @@ export class ServerActions implements IServerActions, SocketServer {
 		const client = this.world.getClientByEntityId(entityId);
 
 		if (!client) {
+			saySystem(this.client, 'Player has been offline for too long!');
 			throw new Error(`Client does not exist (${action})`);
 		}
 
@@ -1287,28 +1221,34 @@ export class ServerActions implements IServerActions, SocketServer {
 	}
 }
 
-function validateNumber(value: number, fieldName: string, allowNull = false) {
+function validateNumber(value: number, fieldName: string, allowNull = false): value is number {
 	if ((typeof value !== 'number' || isNaN(value) || !isFinite(value)) && !(allowNull && value === null)) {
 		throw new Error(`Not a number (${fieldName})`);
 	}
+	return true;
 }
 
-function validateString(value: string, fieldName: string, allowNull = false) {
+function validateString(value: string | null, fieldName: string, allowNull?: true): value is (string | null);
+function validateString(value: string | null, fieldName: string, allowNull?: false): value is string ;
+function validateString(value: string | null, fieldName: string, allowNull = false): value is (string | null) {
 	if (typeof value !== 'string' && !(allowNull && value === null)) {
 		throw new Error(`Not a string (${fieldName})`);
 	}
+	return true;
 }
 
-function validateBoolean(value: boolean, fieldName: string) {
+function validateBoolean(value: boolean, fieldName: string): value is boolean  {
 	if (typeof value !== 'boolean') {
 		throw new Error(`Not a boolean (${fieldName})`);
 	}
+	return true;
 }
 
-function validateObject(value: any, fieldName: string) {
+function validateObject<T>(value: T, fieldName: string): value is T {
 	if (typeof value !== 'object') {
 		throw new Error(`Not an object (${fieldName})`);
 	}
+	return true;
 }
 
 if (DEVELOPMENT) {

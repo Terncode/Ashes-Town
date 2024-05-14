@@ -1,8 +1,7 @@
-import { Notification } from '../common/interfaces';
+import { Notification } from '../common/interfaces/interfaces';
 import { PonyTownGame } from './game';
 import { attachDebugMethod, removeById } from '../common/utils';
 import { DefinedLocalization } from '../common/localization';
-import { symGameSelected } from '../common/symbols';
 
 export function addNotification({ notifications }: PonyTownGame, notification: Notification) {
 	const open = notifications.length === 0;
@@ -26,15 +25,15 @@ export function removeNotification({ notifications }: PonyTownGame, id: number) 
 export function resetGameFields(game: PonyTownGame) {
 	game.loaded = false;
 	game.placeInQueue = 0;
-	game.playerId = undefined;
-	game.playerName = undefined;
-	game.playerInfo = undefined;
-	game.playerCRC = undefined;
-	game.party = undefined;
+	game.__playerId = undefined;
+	game.__playerName = undefined;
+	game.__playerInfo = undefined;
+	game.__playerCRC = undefined;
+	game.__party = undefined;
 	game.whisperTo = undefined;
 	game.messageQueue = [];
 	game.lastWhisperFrom = undefined;
-	game.playerCharId = undefined;
+	game.__playerCharId = undefined;
 	game.onPartyUpdate.next();
 	game.fallbackPonies.clear();
 }
@@ -48,7 +47,7 @@ export function markGameAsLoaded(game: PonyTownGame) {
 }
 
 export function isSelected(game: PonyTownGame, id: number) {
-	return game[symGameSelected] && game[symGameSelected]!.id === id;
+	return game.__selected && game.__selected!.id === id;
 }
 
 export const definedLocalization = new DefinedLocalization();

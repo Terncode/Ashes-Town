@@ -56,10 +56,15 @@ ng-template(#keybindingModal)
 						| {{weatherDetailsText}}
 				label(*ngIf="hideGraphicSettings") {{getLang(lang.lGraphicOnlyAvailableInGame)}}
 				.form-group
-					custom-checkbox(*ngIf="browser.graphicsQuality !== 0"
-						[(checked)]="screenEffects"
-						[help]="getLang(lang.lScreenEffectHelp)")
-						| {{getLang(lang.lScreenEffect)}}
+				custom-checkbox(*ngIf="browser.graphicsQuality !== 0"
+					[(checked)]="screenEffects"
+					[help]="getLang(lang.lScreenEffectHelp)")
+					| {{getLang(lang.lScreenEffect)}}
+				.form-group
+					custom-checkbox(
+						[(checked)]="browser.disableFlashes"
+						[help]="getLang(lang.lDisableFlashesHelp)")
+						| {{getLang(lang.lDisableFlashes)}}
 				.form-group
 					custom-checkbox(
 						[(checked)]="browser.brightNight"

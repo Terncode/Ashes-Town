@@ -1,7 +1,9 @@
 import { SocketService } from 'ag-sockets/dist/browser';
 import { removeItem } from '../../common/utils';
-import { Document, LiveResponse, IAdminServerActions, BaseValues, EndPointEvents } from '../../common/adminInterfaces';
+import { EndPointEvents } from '../../common/interfaces/adminInterfaces';
 import { ClientAdminActions } from '../../client/clientAdminActions';
+import { IAdminServerActions } from '../../common/interfaces/apisInterfaces';
+import { BaseValues, LiveResponse, CustomDocument } from '../../common/interfaces/dbInterfaces';
 
 export interface Options<T> {
 	// collection
@@ -16,7 +18,7 @@ export interface Options<T> {
 	ignore?: (item: T) => boolean;
 }
 
-export class LiveCollection<T extends Document> {
+export class LiveCollection<T extends CustomDocument> {
 	items: T[] = [];
 	finished = false;
 	private _running = false;

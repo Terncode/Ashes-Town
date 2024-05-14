@@ -1,9 +1,10 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { lastValueFrom, Observable } from 'rxjs';
-import { Point, Rect, Entity, Dict, Holiday, Season, SupporterDict, AccountData } from './interfaces';
+import { Point, Rect, Entity, Dict, AccountData } from './interfaces/interfaces';
 import { tileWidth, tileHeight, SECOND, MINUTE, HOUR, DAY } from './constants';
 import { ACCESS_ERROR, NOT_FOUND_ERROR, OFFLINE_ERROR, PROTECTION_ERROR } from './errors';
 import * as moment from 'moment';
+import { Season, Holiday, SupporterDict } from './interfaces/commonInterfaces';
 
 export const empty = {};
 
@@ -112,6 +113,48 @@ export function clamp(value: number, min: number, max: number): number {
 	return value > min ? (value < max ? value : max) : min;
 }
 
+export function sample<T>(array: T[]): T {
+	return array[Math.floor(Math.random() * array.length)];
+}
+
+export function sampleSize<T>(array: T[], n: number): T[] {
+	const length = array.length;
+	n = n > length ? length : n;
+	let index = -1;
+	const lastIndex = length - 1;
+	const result = array.slice();
+	while (++index < n) {
+	  const rand = index + Math.floor(Math.random() * (lastIndex - index + 1));
+	  const value = result[rand];
+	  result[rand] = result[index];
+	  result[index] = value;
+	}
+	return result.slice(0, n);
+}
+
+type ObjectIterator<TObject, TResult> = (value: TObject[keyof TObject], key: string, collection: TObject) => TResult;
+export function mapValues<T extends object, TResult>(obj: any, callback: ObjectIterator<T, TResult>) {
+	const result: any = {};
+
+	Object.keys(obj).forEach((key) => {
+		result[key] = callback(obj[key], key, obj);
+	});
+	return result as TResult;
+}
+
+export function random(lower: number, upper = 1, floating = false) {
+	if (lower > upper) {
+	  const temp = lower;
+	  lower = upper;
+	  upper = temp;
+	}
+	if (floating) {
+		return lower + Math.random() * (upper - lower);
+	}
+	return lower + Math.floor(Math.random() * (upper - lower + 1));
+}
+
+
 export function lerp(a: number, b: number, t: number) {
 	return a + t * (b - a);
 }
@@ -133,6 +176,42 @@ export function computeCRC(colors: Uint32Array): number {
 	}
 
 	return crc >>> 0;
+}
+
+function pCRC(crc: number, p: number) {
+	for (let j = 0; j < 32; j++) {
+		if (crc & 1) {
+			crc = (crc >>> 1) ^ p;
+		} else {
+			crc >>>= 1;
+		}
+	}
+	return crc;
+}
+
+export function entityCRC(id: number, type: number, accountId: string) {
+	const p = 0xEDB88320;
+	let crc = 0;
+
+	crc ^= id;
+	crc = pCRC(crc, p);
+	crc ^= type;
+	crc = pCRC(crc, p);
+
+	for (let i = 0; i < accountId.length; i++) {
+		let charCode = accountId.charCodeAt(i);
+
+		for (let j = 0; j < 8; j++) {
+			if ((crc & 1) ^ (charCode & 1)) {
+				crc = (crc >>> 1) ^ p;
+			} else {
+				crc >>>= 1;
+			}
+			charCode >>>= 1;
+		}
+	}
+
+	return Math.abs(crc % 0xFFFF) || 1;
 }
 
 export function computeFriendsCRC(friends: string[]) {
@@ -171,9 +250,29 @@ export function dispose<T extends { dispose(): void; }>(obj: T | undefined): und
 	return undefined;
 }
 
+
 export function cloneDeep<T>(obj: T): T {
-	return JSON.parse(JSON.stringify(obj));
+	if (obj === null || typeof obj !== 'object') {
+	  return obj;
+	}
+
+	if (Array.isArray(obj)) {
+	  const cloneArr: T[] = [];
+	  for (const item of obj) {
+			cloneArr.push(cloneDeep(item));
+	  }
+	  return cloneArr as T;
+	}
+
+	const cloneObj: any = {};
+	for (const key in obj) {
+	  if (Object.prototype.hasOwnProperty.call(obj, key)) {
+			cloneObj[key] = cloneDeep(obj[key]);
+	  }
+	}
+	return cloneObj as T;
 }
+
 
 // enums
 
@@ -333,9 +432,9 @@ export function point(x: number, y: number): Point {
 	return { x, y };
 }
 
-export function contains(x: number, y: number, bounds: Rect, point: Point): boolean {
+export function contains(x: number, y: number, bounds: Rect, point: Point, z = 0): boolean {
 	const bx = bounds.x / tileWidth + x;
-	const by = bounds.y / tileHeight + y;
+	const by = (bounds.y / tileHeight + y) - z / tileHeight;
 	const bw = bounds.w / tileWidth;
 	const bh = bounds.h / tileHeight;
 	return point.x > bx && point.x < bx + bw && point.y > by && point.y < by + bh;
@@ -351,6 +450,10 @@ export function containsPointWitBorder(dx: number, dy: number, rect: Rect, px: n
 
 export function pointInRect(x: number, y: number, rect: Rect) {
 	return x > rect.x && x < rect.x + rect.w && y > rect.y && y < rect.y + rect.h;
+}
+
+export function pointInOrEdgeRect(x: number, y: number, rect: Rect) {
+	return x >= rect.x && x <= rect.x + rect.w && y >= rect.y && y <= rect.y + rect.h;
 }
 
 export function pointInXYWH(px: number, py: number, rx: number, ry: number, rw: number, rh: number) {
@@ -383,8 +486,8 @@ export function distance(a: Point, b: Point): number {
 }
 
 export function entitiesIntersect(a: Entity, b: Entity): boolean {
-	const aBounds = a.bounds;
-	const bBounds = b.bounds;
+	const aBounds = a.rtBounds.bounds;
+	const bBounds = b.rtBounds.bounds;
 
 	if (!aBounds || !bBounds) {
 		return false;
@@ -755,4 +858,33 @@ export async function bruteUniqueName(prefix: string, suffix: string, doseExist:
 
 export function createFSSafeName(name: string): string {
 	return name.replace(/[^0-9a-zA-Z.-]/g, '').slice(0, 255);
+}
+
+export function findClosestWord(input: string, dictionary: string[]): string | null {
+	let closestWord = null;
+	let maxSimilarity = 0;
+
+	for (const word of dictionary) {
+		const similarity = calcSimilarity(input, word);
+		if (similarity > maxSimilarity) {
+			maxSimilarity = similarity;
+			closestWord = word;
+		}
+	}
+
+	return closestWord;
+}
+
+function calcSimilarity(a: string, b: string): number {
+	const setA = new Set<string>(a.split(''));
+	const setB = new Set<string>(b.split(''));
+
+	const size = Array.from(setA).filter(char => setB.has(char)).length;
+	const unionSize = setA.size + setB.size - size;
+
+	return size / unionSize;
+}
+
+export function isEmptyBounds(bounds: Rect) {
+	return bounds.x === 0 && bounds.y === 0 && bounds.w === 0 && bounds.h === 0; 
 }

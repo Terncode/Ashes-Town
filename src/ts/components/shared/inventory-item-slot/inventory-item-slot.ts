@@ -1,6 +1,6 @@
 import { Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 import { SECOND } from '../../../common/constants';
-import { InventoryItem, Point } from '../../../common/interfaces';
+import { InventoryItem, Point } from '../../../common/interfaces/interfaces';
 import { getInventoryItemById } from '../../../common/inventory';
 import { distance, distanceXY, getXandYFromDegrees, point, pushUniq, removeItem } from '../../../common/utils';
 
@@ -344,6 +344,7 @@ export class InventoryItemSlot implements OnInit, OnDestroy  {
 			this.hidden = true;
 		}
 		thatItem.quantity = quantity[0];
+		// eslint-disable-next-line @typescript-eslint/no-this-alias
 		activeHover = this;
 	}
 	onTouchStart = (touchEvent: TouchEvent) => {
@@ -368,7 +369,7 @@ export class InventoryItemSlot implements OnInit, OnDestroy  {
 			}
 			this.touchMenu = this.getTouchMenuSettings(x, y);
 		});
-	}
+	};
 	onMouseDown = (mouseEvent: MouseEvent) => {
 		mouseEvent.preventDefault();
 		if (activeHover) {
@@ -396,7 +397,7 @@ export class InventoryItemSlot implements OnInit, OnDestroy  {
 				}
 			}
 		}
-	}
+	};
 	private definedLongClick(x: number, y: number, fn: () => void) {
 		this.clearHoldTimeout();
 		this.hold = {
@@ -415,6 +416,7 @@ export class InventoryItemSlot implements OnInit, OnDestroy  {
 
 	private highlight(value: boolean) {
 		if (value) {
+			// eslint-disable-next-line @typescript-eslint/no-this-alias
 			lastHighlight = this;
 			this.ref.nativeElement.classList.add('item-slot-selected');
 		} else {

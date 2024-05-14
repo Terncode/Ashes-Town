@@ -1,6 +1,7 @@
 import { tileHeight, tileWidth } from '../common/constants';
-import { Placable } from '../common/entities';
-import { EntitiesEditorInfo, Entity, Point, RoleState, ServerFlags } from '../common/interfaces';
+import { Placable } from '../common/entities/entitiesCategories';
+import { EntitiesEditorInfo, Entity, Point, RoleState, ServerFlags } from '../common/interfaces/interfaces';
+import { toScreenY } from '../common/positionUtils';
 import { point, removeItem } from '../common/utils';
 import { hasFeatureFlag } from './clientUtils';
 import { PonyTownGame } from './game';
@@ -44,7 +45,7 @@ export class WorldEditor {
     	if (BETA || hasFeatureFlag('editor')) {
     		// editor
     		game.input.onPressed(UserInput.EDITOR_UNDO, () => {
-    			if (game.mod) {
+    			if (game.__mod) {
     				game.send(server => server.editorAction({ type: 'undo' }));
     			}
     		});
@@ -77,10 +78,10 @@ export class WorldEditor {
     			{ key: UserInput.EDITOR_UP, 	dx: 0,				dy: -1 / tileHeight },
     			{ key: UserInput.EDITOR_DOWN, 	dx: 0,				dy: 1 / tileHeight },
     		].forEach(({ key: ev, dx, dy }) => game.input.onPressed(ev, () => {
-    			this.selectedEntities.forEach(({ id, x, y }) => {
+    			this.selectedEntities.forEach(({ id, x, y, z }) => {
     				game.send(server => server.editorAction({
     					type: 'move',
-    					entities: [{ id, x: x + dx, y: y + dy }],
+    					entities: [{ id, x: x + dx, y: y + dy, z: toScreenY(z) }],
     				}));
     			});
     		}));
@@ -88,11 +89,11 @@ export class WorldEditor {
 	}
 
 	async init() {
-    	if (this.initialized || this.game.model.mod < RoleState.Mod)
+    	if (this.initialized || this.game.__model.mod < RoleState.Mod)
     	 	return false;
     	this.initialized = true;
     	try {
-    		const data = await this.game.model.getEntities();
+    		const data = await this.game.__model.getEntities();
     		data.typeToName.forEach(({ type, name }) => this.entityTypeToName.set(type, name));
     		data.nameToTypes.forEach(({ types, name }) => this.entityNameToTypes.set(name, types));
     		this.editorInfo = data;

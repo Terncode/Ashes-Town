@@ -1,6 +1,6 @@
 import { mergeShader, spriteShader, paletteLayersShader, lightShader } from '../generated/shaders';
 import { FrameBuffer, disposeFrameBuffer, createFrameBuffer } from '../graphics/webgl/frameBuffer';
-import { CommonPalettes, PaletteManager, Camera } from '../common/interfaces';
+import { CommonPalettes, PaletteManager, Camera } from '../common/interfaces/interfaces';
 import { Shader, ShaderProgramData, disposeShaderProgramData } from '../graphics/webgl/shader';
 import { PaletteSpriteBatch } from '../graphics/paletteSpriteBatch';
 import { getWebGLContext, unbindAllTexturesAndBuffers } from '../graphics/webgl/webglUtils';

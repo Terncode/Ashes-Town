@@ -1,15 +1,14 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
-import { clamp } from 'lodash';
 import { PLAYER_NAME_MAX_LENGTH, PLAYER_DESC_MAX_LENGTH } from '../../../common/constants';
 import {
 	PonyInfo, PonyObject, PonyState, SocialSiteInfo, ColorExtraSet, ColorExtra, CharacterTag, PonyEye, Eye, Muzzle,
 	Iris, ExpressionExtra
-} from '../../../common/interfaces';
-import { findById, toInt, cloneDeep, delay } from '../../../common/utils';
+} from '../../../common/interfaces/interfaces';
+import { findById, toInt, cloneDeep, delay, clamp } from '../../../common/utils';
 import {
 	SLEEVED_ACCESSORIES, frontHooves, mergedBackManes, mergedManes, mergedFacialHair, mergedMasks, mergedEarAccessories,
 	mergedChestAccessories, mergedFaceAccessories, mergedBackAccessories, mergedExtraAccessories, mergedHeadAccessories,
-	SLEEVED_BACK_ACCESSORIES, BATTLE_SADDLE, mergedFrontLegAccessories, updateStateHeld
+	SLEEVED_BACK_ACCESSORIES, BATTLE_SADDLE, mergedFrontLegAccessories, updateStateHeld, mergedNeckAccessories, mergedWaistAccessories
 } from '../../../client/ponyUtils';
 import { defaultPonyState, defaultDrawPonyOptions } from '../../../common/ponyHelpers';
 import { toPalette, getBaseFill, syncLockedPonyInfo } from '../../../common/ponyInfo';
@@ -30,7 +29,6 @@ import { ButtMarkEditorState } from '../../shared/butt-mark-editor/butt-mark-edi
 import { parseColorWithAlpha } from '../../../common/color';
 import { definedLocalization } from '../../../client/gameUtils';
 import * as lang from '../../../client/localization/langApp';
-import { symModelSavePony, symPonyInfo } from '../../../common/symbols';
 import { Subscription } from 'rxjs';
 import { SettingsService } from '../../services/settingsService';
 import { customPrompt } from '../../../client/popups/prompt';
@@ -38,7 +36,7 @@ import { BsModalService } from 'ngx-bootstrap/modal';
 import { customAlert } from '../../../client/popups/alert';
 import { Router } from '@angular/router';
 import { saveAs, saveCanvas } from '../../../client/saveAs';
-import { canPonyFly } from '../../../common/entityUtils';
+import { canPonyFly } from '../../../common/entities/entityUtils';
 import { loadAndInitSpriteSheets } from '../../../client/loadSprites';
 import { addLabels, addTitles, createEyeSprite } from '../../../common/spriteUtils';
 const frontHoofTitles = ['', 'Fetlocks', 'Paws', 'Claws', ''];
@@ -97,7 +95,7 @@ export class Character implements OnInit, OnDestroy {
 	//readonly headAccessories = addTitles(mergedHeadAccessories, headAccessoriesTitles);
 	readonly earAccessories = mergedEarAccessories;
 	readonly faceAccessories = mergedFaceAccessories;
-	readonly neckAccessories = sprites.neckAccessories[1];
+	readonly neckAccessories = mergedNeckAccessories;
 	readonly frontLegAccessories = mergedFrontLegAccessories;
 	readonly backLegAccessories = sprites.backLegAccessories[1];
 	readonly frontLegExtraAccessories = sprites.frontLegExtraAccessories[1];
@@ -110,7 +108,7 @@ export class Character implements OnInit, OnDestroy {
 	readonly sleeveAccessories = sprites.frontLegSleeves[1];
 	readonly sleeveAccessoriesRight = sprites.frontLegSleeves[1];
 	readonly backSleeveAccessories = sprites.backLegSleeves[1];
-	readonly waistAccessories = sprites.waistAccessories[1];
+	readonly waistAccessories = mergedWaistAccessories;
 	readonly waistBattleAccessories = sprites.waistBattleAccessories[1];
 	readonly waistGunAccessories = sprites.waistGunAccessories[1];
 	readonly extraAccessories = mergedExtraAccessories;
@@ -204,7 +202,7 @@ export class Character implements OnInit, OnDestroy {
 		}
 	}
 	get account() {
-		return this.model.account;
+		return this.model.__account;
 	}
 	get loading() {
 		return this.model.loading || this.model.updating;
@@ -216,7 +214,7 @@ export class Character implements OnInit, OnDestroy {
 		return this.gameService.playing;
 	}
 	get previewInfo() {
-		return this.previewPony ? this.previewPony[symPonyInfo] : this.pony[symPonyInfo];
+		return this.previewPony ? this.previewPony.__ponyInfo : this.pony.__ponyInfo;
 	}
 	get previewName() {
 		return this.previewPony ? this.previewPony.name : this.pony.name;
@@ -251,7 +249,7 @@ export class Character implements OnInit, OnDestroy {
 		return this.info.customOutlines;
 	}
 	get ponies() {
-		return this.model.ponies;
+		return this.model.__ponies;
 	}
 	get pony() {
 		return this.model.pony;
@@ -260,7 +258,7 @@ export class Character implements OnInit, OnDestroy {
 		this.model.selectPony(value);
 	}
 	get info() {
-		return this.pony[symPonyInfo]!;
+		return this.pony.__ponyInfo!;
 	}
 	get maneFill() {
 		return getBaseFill(this.info.mane);
@@ -373,6 +371,12 @@ export class Character implements OnInit, OnDestroy {
 	}
 	set lockBackHooves(value) {
 		this.info.unlockBackHooves = !value;
+	}
+	get lockWaistAccessories() {
+		return !this.info.matchWaistAccessories;
+	}
+	set lockWaistAccessories(value) {
+		this.info.matchWaistAccessories = !value;
 	icon(id: string) {
 		return getProviderIcon(id);
 	}
@@ -389,8 +393,8 @@ export class Character implements OnInit, OnDestroy {
 		if (this.model.supportWall) {
 			this.router.navigate(['/']);
 		}
-		if (this.model.account) {
-			this.tags.push(...getAvailableTags(this.model.account));
+		if (this.model.__account) {
+			this.tags.push(...getAvailableTags(this.model.__account));
 		}
 
 		this.sites = this.model.sites.filter(s => !!s.name);
@@ -489,7 +493,7 @@ export class Character implements OnInit, OnDestroy {
 			this.deleting = false;
 			this.savingLocked = true;
 
-			this.model[symModelSavePony](this.pony)
+			this.model.__savePony(this.pony)
 				.catch((e: Error) => this.error = e.message)
 				.then(() => delay(2000))
 				.then(() => this.savingLocked = false);
@@ -554,7 +558,7 @@ export class Character implements OnInit, OnDestroy {
 	}
 	private importPony(data: string) {
 		if (DEVELOPMENT) {
-			this.pony[symPonyInfo] = decompressPonyString(data, true);
+			this.pony.__ponyInfo = decompressPonyString(data, true);
 			const t = decompressPonyString(data, false);
 			console.log(JSON.stringify(t, undefined, 2));
 		}
@@ -623,7 +627,7 @@ export class Character implements OnInit, OnDestroy {
 						continue;
 					}
 					duplicate.add(info);
-					const exist = this.model.account?.ponies?.some(p => p.info === info);
+					const exist = this.model.__account?.ponies?.some(p => p.info === info);
 					if (exist) {
 						failed++;
 						errorMessage = 'Duplicate character has been found that already exists on your account';
@@ -633,12 +637,12 @@ export class Character implements OnInit, OnDestroy {
 						const pony: PonyObject = {
 							name,
 							id: '',
-							info,
+							info: info,
 							desc,
-							[symPonyInfo]: decompressPonyString(info, true),
+							__ponyInfo: decompressPonyString(info, true),
 						};
 
-						await this.model[symModelSavePony](pony, true);
+						await this.model.__savePony(pony, true);
 						imported++;
 					}
 				} catch (e) {

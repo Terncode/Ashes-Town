@@ -1,14 +1,14 @@
 import { Component, NgZone, ViewChild } from '@angular/core';
 import { PonyTownGame } from '../../../client/game';
-import { PonyObject, Action } from '../../../common/interfaces';
+import { PonyObject, Action } from '../../../common/interfaces/interfaces';
 import { Dropdown } from '../directives/dropdown';
 import { faClock, faExchangeAlt } from '../../../client/icons';
-import { toPalette, mockPaletteManager } from '../../../common/ponyInfo';
+import { toPalette } from '../../../common/ponyInfo';
 import { Model } from '../../services/model';
 // import { SWAP_TIMEOUT, SECOND } from '../../../common/constants';
 import * as lang from '../../../client/localization/langCommon';
 import { definedLocalization } from '../../../client/gameUtils';
-import { symPonyInfo } from '../../../common/symbols';
+import { mockPaletteManager } from '../../../common/paletteManager';
 
 @Component({
 	selector: 'swap-box',
@@ -41,7 +41,7 @@ export class SwapBox {
 		// }
 	}
 	preview(pony: PonyObject | undefined) {
-		const info = pony && pony[symPonyInfo];
+		const info = pony && pony.__ponyInfo;
 		this.previewInfo = info && toPalette(info, mockPaletteManager);
 	}
 	getLang(index: number) {

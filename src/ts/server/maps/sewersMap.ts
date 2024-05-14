@@ -1,27 +1,25 @@
 import * as fs from 'fs';
 import * as entities from '../../common/entities';
 import * as ctrl from '../controllers';
-import { random } from 'lodash';
 import { rect } from '../../common/rect';
-import { TileType, MapType, Holiday, ServerFlags, Season, MapFlags } from '../../common/interfaces';
+import { TileType, ServerFlags, MapFlags } from '../../common/interfaces/interfaces';
 import { createServerMap, deserializeMap, snapshotTiles } from '../serverMap';
 import { World, goToMap } from '../world';
 import { ServerMap, ServerEntity, MapUsage } from '../serverInterfaces';
 import { pathTo } from '../paths';
-import { addSpawnPointIndicators, convertToKillable, createRadroach, pickCandy, /*createNpcCrazy*/ } from './utils/mapUtils';
+import { addSpawnPointIndicators, convertToKillable, createAddToMap, createRadroach, mainMinimapMap, pickCandy, /*createNpcCrazy*/ } from './utils/mapUtils';
 import { createSignWithText, createHoverVoid } from '../controllerUtils';
 import { randomPosition } from '../controllers';
 import { teleportTo } from '../playerUtils';
-import { setEntityAnimation, setEntityName } from '../entityUtils';
-import { ParticleRadiationAnimation, sewerBubbleAnim } from '../../common/entities';
+import { setEntityAnimation } from '../entityUtils';
+import { SewerBubbleAnim } from '../../common/entities';
 import { SECOND, MINUTE } from '../../common/constants';
-import { hasFlag, point } from '../../common/utils';
+import { hasFlag, point, random } from '../../common/utils';
 import { spawnGhoul } from '../serverUtils';
 import { placeInColumn } from '../mapBuildings';
-import { invWpnMeleeUniqueKrivbekhavi, invRose, invMRE, invBanana, invApple, invPear, invMango, invMuffin, invLime, invCarrot, invLemon, invMedicineCarex } from '../../common/inventory';
-import * as weapons from '../../common/weapons';
-import { AutoChaserBehavior, AutoSpawnable, DeadlyChaseNPCAutoSpawnable, createTriggerPoint } from '../npc/npcUtils/deadlyChaseNPCAutoSpawnable';
-import { SpawnableEntity, Spawnable } from '../npc/npcUtils/deadlyChaseNPCCore';
+import { DeadlyChaseNPCAutoSpawnable } from '../npc/npcUtils/deadlyChaseNPCAutoSpawnable';
+import { setFacingRight, setOverrideZ } from '../../common/entities/entityUtils';
+import { Season, Holiday, MapType } from '../../common/interfaces/commonInterfaces';
 
 //const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'sewersExpanded.json'), 'utf8'));
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'sewers.json'), 'utf8'));
@@ -29,7 +27,7 @@ const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'sewers.json'),
 function removeSeasonalObjects(world: World, map: ServerMap) {
 	const remove: ServerEntity[] = [];
 
-	for (const region of map.regions) {
+	for (const region of map.__regions) {
 		for (const entity of region.entities) {
 			if (hasFlag(entity.serverFlags, ServerFlags.Seasonal)) {
 				remove.push(entity);
@@ -53,611 +51,16 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		return world.addEntity(entity, map);
 	}
 
-	const weaponsLow = [
-		weapons.wpnMeleeBoard1,
-		weapons.wpnMeleeBoard2,
-		weapons.wpnMeleeWrench,
-		weapons.wpnMeleeKnife,
-		weapons.wpnMeleeBaton,
-		weapons.wpnMeleeCleaver];
-	const weaponsMed = [
-		weapons.wpnMeleeCombatKnife,
-		weapons.wpnMeleeCombatKnifeBlood,
-		weapons.wpnMeleeSickle,
-		weapons.wpnMeleeBaseballbat2,
-		weapons.wpnMeleeCombatKnife
-	];
-	const weaponsHigh = [
-		weapons.wpnMeleeHatchet1,
-		weapons.wpnMeleeHatchet2,
-		weapons.wpnMeleeMachetev1,
-		weapons.wpnMeleeMachetev2,
-		weapons.wpnMeleeFireaxe,
-		weapons.wpnMeleeSledgehammer
-	];
-	const weaponGrip = weapons.wpnMeleeNPCGrippa;
-	//low tier: wrench, board1-2, poolcue, kitchen knife
-	//med tier: combat knife, combat knife2, sickle, bat with nails
-	//high tier: hatchet1-2, machete1-2, fireaxe, sledgehammer
-	//if (!weapon) throw new Error('Missing weapon');
-
-
-	const groupNpcType1: SpawnableEntity[] = [
-		{ name: 'Flies',         info: 'ICWhfVqO4QBEUyo2lQCJU1MGbwCtclStZlSdXkCGNTVyllieXERZZDhGXkRue0lKV0qYXVKBSD1CVTM8ikkcVhxEZkcNdwAtWDFxsht3EhKcoVqCoVp3oVqtcFSFXFytfFStbFQnOxy+h26udVuWY0vKC8rFQEwAAqBACDEAAFAGugAn4QCDkTRIAklQAAXbAMIAwglMATQAaQgAcjBIehFAMCMSikiihQTUVhCQWXYEAtzZagBwEEEFtx2AJi8+8RgowQghgCJDAERAAMAA5jAAjkjjAAjlkjAAAlkjAAAlkjA=' }, //skirt+mask
-		{ name: 'Bottom Gear',   info: 'IB6tj1R+Xg5ufg7Jh4fJsIcxSxUrKAytp1SWrVRYlopFNzd3SkpcRER2TyteRER7S0lHNzeYXVKBSD2tcFRKdCBudCCFXFxrpDKtfFStbFRWQUG+h26udVuWY0vSCsoKoAQAAVBAIZAAKY98AE/CARCYABoABTCAQZgQC2NawnABsIJGuRQA9HCSEYoBgTRlMRACIAmAaVtAHABpeuCMFHOkEAbAEATGl6RADngAc7zgAc93gAA93gAA93g=' }, //red pilot
-		{ name: 'Zavarukha',     info: 'IB+enp43bjRUnlF9j0gRWhaAYmJaWlpqS0tlGxtYWFhMOTlTQkJeTzcAxw1Tc1NeRzdeOzdFMzNYQUFTPT10AABTMDB/jEWIXV2HU1NZNzduT09hOTlrRkZbIyNmQUHLIsAFQQQAApCAQBkAAt0AE/AABpokDoSYQAoGIJFsTwoNc9DDQGwjGDYwAlCAE0ETClbNQEMA3xkCAANQA4CcJwnPADgJwnCc4ACAHAN877fzwA4CcJwnOAA=' }, //red Z
-		{ name: 'Minute Method', info: 'IB+gXFyEMDA+o2BuQECbtok0IyNCHh6ga1yggFydcVGKbUdpTCJ8YWFxHBxieIVTSUlZPj6BcnKaW11iSkp3RkagfFxLKiqJckGJhEXcFDx//9SgnFxUR0eTUVF+RETOjOgNQAgAAqCAQyAAUx74AJ/8IBEJ5AUFLZ/ZiNdwQDglK7AEIAPxRNIRj5JChKdLOIAcAkDUKLfAgFoN8Z1v+AAOYAA7IAUff4AQADgAHFAMAA==' }, //scientist
-		{ name: 'Cricket',       info: 'IDY2azEY5Rs/k00PPQ46djY+hDlcayx8XSxRKyIreXNYbDVLWjM+SyprjoJYaTlcX1RYUTtOOipYPztEIB9pQTldQkIuPydRXTo+RTJcYFRSUlJDUS0sRx5RRy1ZKipAgjw3azQ8fjg0bj9FWEk1VEU0RT0wrCY47CkosxwshSUocCIekP8yzTLacNbcFDx//9T//wAwYSsmUSK+h26udVuWY0vLAY4dQEwAApBACADAAAEvgAn4QCCjSAoDkEwAAUwgEHIMAWYaceSgAghhoCKSaiq0UALzQMGGWm4gUHHQIQSPPwCQEEMMUaMFCSWZCAIgBwGeimqsGAHAbLbr8MSMFHLMhgBoBAAMAOA2W3X4YxADnQADTXTQADTbXQAADbXQAADbXQA='}, //very green
-		{ name: 'Snatcher',      info: 'IBxcSFaLPj59YGBxOjl3NDRYKipYbpZPSC5ZKiqLeSxYOztOKipNSkRRRy1GIDIzAABONDRVP0liUWRoWnFwZIChblqFSUlZMjJxOTm+h26udVuWY0u7AJ4VBBAACUIBAHJABPwAASaEhTQAAeOAcIBBfEwQhKS0AFIwUFsXFADUkTBzkphhI5MBsA8AQQJQDRhBOIAcBlIM6VEkLG18IYAznQAa3rQAa5vQAA5vQAA5vQA=' }, //hood+skull
-		{ name: 'Nuktorne',      info: 'ICxxanR+c2aIX1+Eu1xpgVg7FhZiQR9IjWI8r1IL/TlkW3hPWnNJa3ZDh3Est1kl6R42R1ZwajtZa1lAQEBYWCozP09tbD1VVC5HRjyGcIuFVzd6Wix1VTqHhzhmZicVzS5oiTZinipem14VLRWBcjI2azAiORFsPVJqBgZxTGpMZVEtqj7OjewNQFAASKBACDEAAFGHvgAn/wADkBQIJK+sNALMNOPQ/vhYmHIfVFAGGnHofAJwSIpaMFBNRXxgoLLsdFFQEWUkkkf4QSIpcBsA02C479DDQHnn4IYv0QA4QWEcks3TkAOAUU0001A/xBAOEAldmAIABooypYA=' }, //batty bat
-	];
-	/*
-	const lowtier: AutoSpawnable = {
-		spawnables: groupNpcType1,
-		automaticArea: rect(38, 74, 2, 2),
-		spawnSafe: point(43, 42),
-		triggerSafe: point(43, 42),
-		speed: 'walker'
-
-	};*/
-	const groupNpcType2: SpawnableEntity[] = [
-		{ name: 'Granite',  info: 'ICShfVqBMzN+TSlcJydzOTmtclStZlSdXkCGNTVyllhbIiGhkVpzoVpooVqUlXJENjZpYE5TLS1tbko2NDMxMTFZTC2hbFqYXVKheFqVampaoVxgoVpioVqToVqIYVBQLC5zYWG+h26udVuWY0vKCI8FQAgAAoBACDEAAFugAn4QCDDyAoAkEwAAUwAKWgiYmGnDcRgegikTgkPQIwATiAImpECgeqtENAIIHnoQGwC7DILAhhr6BAC7agBwEFtx14GAAHyAASCEkEKCEkEIIABgAHMQAEUcUQAEUkcQAAEkcQAAEkcQ' }, //enclave
-		{ name: 'Noise',    info: 'IBehfVqLPj59YGBxOjmhd1qhblqMWJZNSkRSKCzYtmJOSkRZKipVKSuGUE+YXVJ+RkVoODeIYVCFSUlZMjK+h26udVuWY0uLQI1BCAACUIBAHFABPwAASAFAJTQAAeOAcIBBnDAIQhKlMAIqhItkQFAQhrUNRQAiiEjUSwuFsZCADIDYBz4QgIQTkAARQABIkhYmnTNQAratQAre1QABe1QABe1Q' }, //heavy armor
-		{ name: 'Keipina',  info: 'ICJmZ1hkpk0qcQoSXgWSpDuQoW+FuV1QzEZRUTORkV2NqE5rvUWXsz9HTTIxNSJIUEgpLSZPUDwzQC00OTAmMiYfIxmWk3OHwFiMiWuUj1udsX9HPjg6QC1FUDyBvFga7BKLn2N8gGTXgIQGQI8ggBABgAACXQAT/4IAFxAoDDkcIYmBJRZnwwENN4QAOhYCQ9DIoAR0QkST5YXSivwAAtgNgF2GWm/iIAZAADlAAAMIISOvaCEjr2BAAOAHAX4IH4Yv4A==' }, //griffon
-		{ name: 'Zaschita', info: 'IAzI/2Gn/wFzqwBKfQKduhRla0OZoG5lwgCJ9gKXonBcfVFjbUTDAJAKgjgABSIEBgAJfABPwAAsAAgHwTBniSmAKRgBcYKGViEFDKqKaNqoCGKqoiBRrAAACCKNqgA=' }, //glow Z
-		{ name: 'Scourge',  info: 'ICdcSFaLPj59YGBxOjl3NDRYKiqWjlhsWjWNai5SQyNGNDdUUyyCajlYUTtOOipYUjs/NydeUDKIbDJxXkNPSC5RRy1HPB5ZKiprNDRwM0dhLy93RX5+RV1VP0liUWRoWnFwZIChblqFSUlZMjK+h26udVuWY0u7AJ4VBHAACUEAIAOaACfgAASaEgo0AADzADhAINIoAgkoAspAIYajBQOPQjBQRSTjgQUTVjBIsvDCRZiA2AZabcdEMAiAHAXngX4IRJCxijkQgkIJQgkIJzKABLNLKABLPNKAABPNKAABPNKA'}, //raider
-		{ name: 'Glimmy',   info: 'IBmjkJDbmZlIZ3X/sbFKLi6coIBXrzkS/wByXXl1VENILCBZMiJ/Yg1vfmCRjz1xVER1Zh5RMiVOMiaCiW6WlICuj4+aU1NVMiRxaCOCQNqEOAAFQQCGQAAALRABPwADGCgY6LgATBAOYUApbGNhBI54CwJBrFRAUBbWtg0ohJGUcJJrhAGBZi6lQATRI2uhBJiAggDIAA==' }, //glimmy
-	];
-	const groupNpcType3: SpawnableEntity[] = [
-		{ name: 'Cobra',   info: 'IB5zQUFyT09WPz9xOjl3NDRYKio9FxdhPz9PKChYOztOKipPNylmPTdSODBLNDRJDg5SNyhNAACGUE+YXVJ+RkWhblqFSUlZMjJeLi5jIyNiKCi+h26udVuWY0u7Ap9VBCAACUIBAHVABPwAASaEhTABKAQ6EIAJjBQUtUQAMmAYNc+EEJIyQGwE6VrUAEkLG18IQAyQwBohgDeeABzvOABz3eAAD3eAAD3eAA==' },
-		{ name: 'Echo',    info: 'IBWe3FzE/AK2w2VmbSjB3Fy9216lsDVVTDV8eUKfr2h5e0RTTTZNOT2sy1KUoj6011ODkSiilj6w31iy3Fy631i7QJQVCQAACkIBAGAACPQAT8AAFmhIY4BgCkhIhgBSIFgta2IImCWsYgNgHPhGQEAbGdKwBwNJ0ngAKAoAAKAoAAAAoAFAABQ=' },
-		{ name: 'Hariton', info: 'IBee3Fyq/AJ1w2VQbSi93Fy9216lsDVfZj62vGt+oE9QVjFJTTk8QCtNOT2jy1KFoj6r5DegwFOw31iy3Fy631h+e0aGmVe7ApYVBTAACkIBAGAACSQAT8AAFmhIY4BlDAISlSycAGEYKDGtRwkQyEAHQGwD4RlARACQBsZ0rAHA0nSYIQSWvgAKAoAAKAoAAAAoAFAABQA=' },
-	];
-	const deathgripNpcType: SpawnableEntity[] = [
-		//spawnables: [
-		{ name: 'Death Grip', info: 'ICpnOCgA/zgH0C8GegJeYUY8/kNCeUdgeUJkRidhSx5gcTlfeUJ2dEB8bTZgdkBrWU87MCWPHByxoKNbAgA+JxY2Jyc3JSUmGBgbIxVANSowJBlAMyY5LSExJRppMDBRXDdIHR2MWEaLAAD/QgBrR2hhR2uZXUt4R0FEISCaLQfPhKIFQFAAB5BACADAAAEtgAn/wgEFG4AB7wAPxBoBBJRA5f8kMAYaceP8GkUAgikmp8nABWjBQWXY8UAM0cdAabacde/iAHAbAPwQgQfEIAyAWgxKKRRfwA4DFHJFLN/BBCSeipAIAcBmmmiiq/gA' },
-	];
-		/*automaticArea: rect(41, 99.3, 16, 2.33),
-		spawnSafe: point(42, 100),
-		triggerSafe: point(42, 100),
-		speed: 'sprinter'
-	};*/
-	const spawnableRandomArea1: AutoSpawnable = {
-		spawnables: groupNpcType1,
-		spawnSafe: point(29, 61.5),
-		triggerSafe: point(29, 61.5),
-		speed: 'walker',
-		automaticArea: rect(23, 60, 14, 2),
-		defaultTrigger: entities.trigger1x1,
-	};
-	const spawnableRandomArea2: AutoSpawnable = {
-		spawnables: groupNpcType1,
-		spawnSafe: point(82, 42),
-		triggerSafe: point(82, 42),
-		speed: 'trotter',
-		automaticArea: rect(70.25, 41.5, 25, 2),
-		defaultTrigger: entities.trigger1x1,
-	};
-	const spawnableRandomArea3: AutoSpawnable = {
-		spawnables: groupNpcType1,
-		spawnSafe: point(83, 43),
-		triggerSafe: point(83, 43),
-		speed: 'trotter',
-		automaticArea: rect(70.25, 41.5, 25, 3),
-		defaultTrigger: entities.trigger1x1,
-	};
-	const spawnableRandomArea4: AutoSpawnable = {
-		spawnables: groupNpcType1,
-		spawnSafe: point(79, 83),
-		triggerSafe: point(79, 83),
-		speed: 'walker',
-		automaticArea: rect(69, 68, 29, 15),
-		defaultTrigger: entities.trigger1x1,
-	};
-	const spawnableRandomArea5: AutoSpawnable = {
-		spawnables: groupNpcType2,
-		spawnSafe: point(53.5, 100.5),
-		triggerSafe: point(53.5, 100.5),
-		speed: 'trotter',
-		automaticArea: rect(35, 90, 35, 11),
-		defaultTrigger: entities.trigger1x1,
-	};
-	const spawnableRandomArea6: AutoSpawnable = {
-		spawnables: groupNpcType1,
-		spawnSafe: point(55.5, 61.5),
-		triggerSafe: point(55.5, 61.5),
-		speed: 'walker',
-		automaticArea: rect(50.5, 55, 21, 7),
-		defaultTrigger: entities.trigger1x1,
-	};
-	const spawnableRandomArea7: AutoSpawnable = {
-		spawnables: groupNpcType1,
-		spawnSafe: point(29, 61.5),
-		triggerSafe: point(29, 61.5),
-		speed: 'walker',
-		automaticArea: rect(36, 41, 16, 3),
-		defaultTrigger: entities.trigger1x1,
-	};
-	const spawnableRandomArea8: AutoSpawnable = {
-		spawnables: groupNpcType1,
-		spawnSafe: point(52, 75),
-		triggerSafe: point(52, 75),
-		speed: 'walker',
-		automaticArea: rect(47.5, 73.5, 13, 3),
-		defaultTrigger: entities.trigger1x1,
-	};
-	const spawnableRandomArea9: AutoSpawnable = {
-		spawnables: groupNpcType1,
-		spawnSafe: point(52, 75),
-		triggerSafe: point(52, 75),
-		speed: 'walker',
-		automaticArea: rect(42, 28, 15, 2),
-		defaultTrigger: entities.trigger1x1,
-	};
-
-	const spawnableRandomAreaLochness1: AutoSpawnable = {
-		spawnables: groupNpcType2,
-		spawnSafe: point(44, 55),
-		triggerSafe: point(45, 47),
-		speed: 'trotter',
-		automaticArea: rect(36, 46, 13, 3),
-		defaultTrigger: entities.trigger1x1,
-		predefinedSpawns: [
-			point(44, 55)
-		]
-	};
-	const spawnableRandomAreaLochness2: AutoSpawnable = {
-		spawnables: groupNpcType2,
-		spawnSafe: point(82, 54),
-		triggerSafe: point(88, 49),
-		speed: 'trotter',
-		automaticArea: rect(85.5, 48, 8, 2),
-		defaultTrigger: entities.trigger1x1,
-		predefinedSpawns: [
-			point(82, 54)
-		]
-	};
-	const behaviourLow: AutoChaserBehavior = {
-		onDespawnEntity: entities.npcDespawnGreen,
-		onKillEntity: 	entities.npcDeathBlood,
-		onSpawnEntity: 	entities.npcSpawnGreen,
-		weapons: weaponsLow!,
-		dropItems: [
-			{ inv: invBanana, chance: 15 },
-			{ inv: invApple, chance: 15 },
-			{ inv: invPear, chance: 15 },
-			{ inv: invMango, chance: 15 },
-			{ inv: invMuffin, chance: 15 },
-			{ inv: invLime, chance: 15 },
-			{ inv: invCarrot, chance: 15 },
-			{ inv: invLemon, chance: 15 },
-			{ inv: invMRE, chance: 10 },
-		],
-		respawnTime: MINUTE * 3,
-		despawnRespawnTime: SECOND * 5,
-		damageScaleFactor: 0.2,
-		healthScaleFactor: 0.7,
-	};
-	const behaviourMed: AutoChaserBehavior = {
-		onDespawnEntity: entities.npcDespawnGreen,
-		onKillEntity: 	entities.npcDeathBlood,
-		onSpawnEntity: 	entities.npcSpawnGreen,
-		weapons: weaponsMed!,
-		dropItems: [
-			{ inv: invBanana, chance: 6 },
-			{ inv: invApple, chance: 6 },
-			{ inv: invPear, chance: 6 },
-			{ inv: invMango, chance: 6 },
-			{ inv: invMuffin, chance: 6 },
-			{ inv: invLime, chance: 6 },
-			{ inv: invCarrot, chance: 6 },
-			{ inv: invLemon, chance: 6 },
-			{ inv: invMRE, chance: 22 },
-			{ inv: invMedicineCarex, chance: 30 }
-		],
-		overrideHealth: 145,
-		additionalDamage: 5,
-		respawnTime: MINUTE * 5,
-		despawnRespawnTime: SECOND * 5,
-		damageScaleFactor: 0.2,
-		healthScaleFactor: 1.5,
-	};
-	const behaviourHigh: AutoChaserBehavior = {
-		onDespawnEntity: entities.npcDespawnGreen,
-		onKillEntity: 	entities.npcDeathBlood,
-		onSpawnEntity: 	entities.npcSpawnGreen,
-		weapons: weaponsHigh!,
-		dropItems: [
-			{ inv: invMRE, chance: 22 },
-			{ inv: invMedicineCarex, chance: 78 }
-		],
-		overrideHealth: 170,
-		additionalDamage: 15,
-		respawnTime: MINUTE * 7,
-		despawnRespawnTime: SECOND * 5,
-		damageScaleFactor: 0.4,
-		healthScaleFactor: 4,
-	};
-	const behaviourGrip: AutoChaserBehavior = {
-		onDespawnEntity: entities.deathgripDespawn,
-		onKillEntity: 	entities.deathgripDespawn,
-		onSpawnEntity: 	entities.deathgripSpawn,
-		weapons: [weaponGrip!],
-		dropItems: [
-			{ inv: invWpnMeleeUniqueKrivbekhavi, chance: 99 },
-			{ inv: invRose, chance: 1 }
-		],
-		overrideHealth: 250,
-		overrideDamage: 80,
-		respawnTime: MINUTE * 20,
-		despawnRespawnTime: SECOND * 20,
-		damageScaleFactor: 0.3,
-		healthScaleFactor: 5,
-	};
-
-	const tier1Common = {
-		speed: 'walker',
-		spawnables: groupNpcType1,
-	} as Spawnable;
-
-	const tier1Encounter: AutoSpawnable = { // first encounter tier1
-		...tier1Common,
-		predefinedTriggers: [
-			createTriggerPoint(61.5, 16, entities.trigger3x2)
-		],
-		predefinedSpawns: [
-			point(59, 29)
-		]
-	};
-
-	const tier1Right: AutoSpawnable = { //  encounter2 right tier1
-		...tier1Common,
-		predefinedTriggers: [
-			createTriggerPoint(61.5, 34, entities.trigger3x2),
-			createTriggerPoint(61.5, 37, entities.trigger3x2)
-		],
-		predefinedSpawns: [
-			point(62, 43)
-		]
-	};
-	const tier1Left: AutoSpawnable = {//encounter2 left tier1
-		...tier1Common,
-		predefinedTriggers: [
-			createTriggerPoint(32.875, 38, entities.trigger4x1)
-		],
-		predefinedSpawns: [
-			point(39, 42)
-		]
-	};
-
-	const tier2Common = {
-		speed: 'trotter',
-		spawnables: groupNpcType2,
-	} as Spawnable;
-
-	const tier2lochness: AutoSpawnable = { //lochness 2 tier1
-		...tier2Common,
-		predefinedTriggers: [
-			createTriggerPoint(90.03125, 47, entities.trigger2x1)
-		],
-		predefinedSpawns: [
-			point(81, 54)
-		]
-	};
-
-	const tier2triplecage: AutoSpawnable = { //triplecage tier2
-		...tier2Common,
-		predefinedTriggers: [
-			createTriggerPoint(51.5, 59, entities.trigger2x1),
-			createTriggerPoint(71.5, 57, entities.trigger3x3),
-			createTriggerPoint(69.5, 64, entities.trigger4x4)
-		],
-		predefinedSpawns: [
-			point(61, 62)
-		]
-	};
-
-	const tier2doubleHorizontal: AutoSpawnable = { //double horizontal tier2
-		...tier2Common,
-		predefinedTriggers: [
-			createTriggerPoint(37.5, 73, entities.trigger4x4),
-			createTriggerPoint(65, 73, entities.trigger4x4)
-		],
-		predefinedSpawns: [
-			point(55, 75)
-		]
-	};
-
-	const tier2preguard: AutoSpawnable = { //preguard tier2
-		...tier2Common,
-		predefinedTriggers: [
-			createTriggerPoint(34.5, 69, entities.trigger4x4),
-			createTriggerPoint(38, 73, entities.trigger1x4),
-			createTriggerPoint(36.5, 87, entities.trigger3x1)
-		],
-		predefinedSpawns: [
-			point(36.5, 79)
-		]
-	};
-
-	const tier2doubleCorner: AutoSpawnable = { //double corner tier2
-		...tier2Common,
-		predefinedTriggers: [
-			createTriggerPoint(86, 81, entities.trigger3x3),
-			createTriggerPoint(96.5, 66, entities.trigger3x3)
-		],
-		predefinedSpawns: [
-			point(96, 83)
-		]
-	};
-
-	const tier3Common = {
-		speed: 'sprinter',
-		spawnables: groupNpcType3,
-	} as Spawnable;
-
-
-	const tier3doubleCornerGuard: AutoSpawnable = { //double corner guard tier3
-		...tier3Common,
-		predefinedTriggers: [
-			createTriggerPoint(71.5, 84 , entities.trigger3x3),
-			createTriggerPoint(65, 91, entities.trigger3x3)
-		],
-		predefinedSpawns: [
-			point(70, 92.5)
-		]
-	};
-
-	const tier3gripWithGuard: AutoSpawnable = { //grip with guard tier3
-		...tier3Common,
-		predefinedTriggers: [
-			createTriggerPoint(60.5, 94, entities.trigger3x3),
-			createTriggerPoint(36.5, 95, entities.trigger3x3)
-		],
-		predefinedSpawns: [
-			point(48, 101)
-		]
-	};
-
-	const tier3guard: AutoSpawnable = { //guard tier3
-		...tier3Common,
-		predefinedTriggers: [
-			createTriggerPoint(36.5, 82, entities.trigger3x1)
-		],
-		predefinedSpawns: [
-			point(36.5, 99.5)
-		]
-	};
-
-	const LochnessCommon = {
-		speed: 'trotter',
-		spawnables: groupNpcType2,
-	} as Spawnable;
-
-	const lochness1: AutoSpawnable = { //lochness 1 tier1
-		...LochnessCommon,
-		predefinedTriggers: [
-			createTriggerPoint(45.5625, 46, entities.trigger2x1)
-		],
-		predefinedSpawns: [
-			point(43, 55)
-		]
-	};
-
-	const lochness3: AutoSpawnable = { //lochness3 tier1
-		...LochnessCommon,
-		predefinedTriggers: [
-			createTriggerPoint(50, 79.5, entities.trigger2x1),
-
-			createTriggerPoint(42.5, 79, entities.trigger4x1),
-			createTriggerPoint(46.5, 79, entities.trigger4x1),
-			createTriggerPoint(51.5, 79, entities.trigger2x1)
-		],
-		predefinedSpawns: [
-			point(47, 86.75)
-		]
-	};
-
-	const tierGrip: AutoSpawnable = {
-		speed: 'sprinter',
-		spawnables: deathgripNpcType,
-		predefinedTriggersWithSpawns: [
-			{//grip with guard tier3
-				triggers: [
-					createTriggerPoint(60.5, 94, entities.trigger3x3),
-					createTriggerPoint(36.5, 95, entities.trigger3x3)
-				],
-				spawns: [
-					point(48.25, 101)
-				]
-			}
-		]
-	};
-
-	const addRadiationParticle = (x: number, y: number) => {
-		const entity = add(entities.particlesRadiation(x, y));
-
-		let delay = 5;
-
-		entity.serverUpdate = delta => {
-			delay -= delta;
-
-			if (delay < 0) {
-				const rand = Math.random();
-
-				if (rand < 0.5) {
-					setEntityAnimation(entity, ParticleRadiationAnimation.particlesRadiationFrames2);
-					delay = random(1, 3, true);
-				} else {
-					setEntityAnimation(entity, ParticleRadiationAnimation.particlesRadiationFrames2back);
-					delay = random(1, 3, true);
-				}
-			}
-		};
-	};
-
-	const addRadiationParticles = (x: number, y: number) => {
-		const rand = Math.random() * 0.2;
-
-		addRadiationParticle(x - 0.45, y - 1 + rand * 0.5);
-		addRadiationParticle(x + 0.094 - 0.45 + rand, y - 0.7 + 0.625 + rand);
-		addRadiationParticle(x + 0.2813 - 0.45 + rand, y - 0.7 + 0.875 + rand);
-		addRadiationParticle(x + 0.6563 - 0.45 + rand, y - 0.7 + 0.75 + rand);
-		addRadiationParticle(x + 0.813 - 0.45 + rand, y - 0.7 + 0.375 + rand);
-		addRadiationParticle(x + 0.938 - 0.45 + rand, y - 0.7 + rand);
-	};
-
-	if (isHalloween) {
-		//halloween teleporter blockers
-		add(entities.crate1A(51.844, 26.75));
-		add(entities.barrel1blue(53.375, 26.75));
-		add(entities.barrel1red(52.938, 26));
-		add(entities.collider2x1nofly(51.5, 25));
-		add(entities.fridge2(84.156, 80.75));
-		add(entities.mrebox(82.688, 80.458));
-		add(entities.mreboxTall(82.781, 80.458));
-		add(entities.bloodfloor2(83.406, 80.75));
-		add(entities.skull3(83.25, 80.625));
-		add(entities.collider2x2nofly(82.5, 79));
-
-		const sewersLadder1 = add(entities.sewersLadder(29, 60)); //boat
-		const sewersLadder2 = add(entities.sewersLadder(47.5, 27)); //upper
-		const sewersLadder5 = add(entities.sewersLadder(42, 99)); //bottom left
-		setEntityName(sewersLadder1, 'A mysterious force is keeping you in');
-		setEntityName(sewersLadder2, 'A mysterious force is keeping you in');
-		setEntityName(sewersLadder5, 'A mysterious force is keeping you in');
-
-		add(entities.jackoOn(39.625, 46.5));
-		add(entities.jackoOn(75.28125, 47.42));
-		add(entities.jackoOn(76.75, 81.25));
-		add(entities.jackoOn(39.625, 99.375));
-
-		add(entities.barrel(56.719, 28.000));
-		add(entities.barrel(34.531, 28.375));
-		add(entities.barrel(48.500, 46.542));
-		add(entities.barrelTall(49.125, 47.208));
-		add(entities.barrel2redleak1(49.156, 47.125));
-		add(entities.barrel(97.313, 42.500));
-		add(entities.barrel(96.625, 41.750));
-		add(entities.barrelTall(96.750, 41.875));
-		add(entities.barrel2redleak1(97.281, 83.917));
-		add(entities.barrel2redleak1(52.656, 99.833));
-		add(entities.barrel(22.719, 47.208));
-		add(entities.barrel(40.469, 73.750));
-		add(entities.barrelTall(40.563, 73.792));
-		add(entities.barrelTall(59.656, 92.458));
-		add(entities.barrel(60.844, 91.875));
-		add(entities.barrel(59.750, 93.583));
-		add(entities.barrel(72.063, 93.333));
-		add(entities.barrel(35.781, 102.167));
-		add(entities.barrel(36.156, 38.875));
-		add(entities.barrel(48.500, 85.625));
-		add(entities.barrel(49.469, 85.875));
-		add(entities.barrel(44.375, 85.833));
-		add(entities.barrelTall(48.500, 85.625));
-		add(entities.barrelTall(49.406, 85.958));
-		add(entities.barrel(47.000, 85.500));
-		add(entities.barrelTall(44.438, 85.875));
-		add(entities.barrel(45.250, 88.167));
-		add(entities.barrel(91.313, 81.667));
-		add(entities.barrel(88.500, 47.333));
-		add(entities.barrel(63.344, 44.500));
-		add(entities.barrelTall(63.375, 44.583));
-		addRadiationParticles(56.719, 28.000);
-		addRadiationParticles(34.531, 28.375);
-		addRadiationParticles(48.500, 46.542);
-		addRadiationParticles(49.156, 47.125);
-		addRadiationParticles(97.313, 42.500);
-		addRadiationParticles(96.625, 41.750);
-		addRadiationParticles(97.281, 83.917);
-		addRadiationParticles(52.656, 99.833);
-		addRadiationParticles(22.719, 47.208);
-		addRadiationParticles(40.469, 73.750);
-		addRadiationParticles(60.844, 91.875);
-		addRadiationParticles(59.750, 93.583);
-		addRadiationParticles(72.063, 93.333);
-		addRadiationParticles(35.781, 102.167);
-		addRadiationParticles(36.156, 38.875);
-		addRadiationParticles(48.500, 85.625);
-		addRadiationParticles(49.469, 85.875);
-		addRadiationParticles(44.375, 85.833);
-		addRadiationParticles(47.000, 85.500);
-		addRadiationParticles(45.250, 88.167);
-		addRadiationParticles(91.313, 81.667);
-		addRadiationParticles(88.500, 47.333);
-		addRadiationParticles(63.344, 44.500);
-
-		add(entities.graffitiGrippa(47.75, 99));
-		add(entities.triggerManhole(61.5, 6.625)).trigger = (_, client) => goToMap(world, client, 'main', 'manhole-top');
-		deadlyChaseNpcRef = [
-			// Tier 1
-			new DeadlyChaseNPCAutoSpawnable(tier1Encounter, map, world, behaviourLow),
-			new DeadlyChaseNPCAutoSpawnable(tier1Right, map, world, behaviourLow),
-			new DeadlyChaseNPCAutoSpawnable(tier1Left, map, world, behaviourLow),
-
-			// Tier 2
-			new DeadlyChaseNPCAutoSpawnable(tier2lochness, map, world, behaviourMed),
-			new DeadlyChaseNPCAutoSpawnable(tier2triplecage, map, world, behaviourMed),
-			new DeadlyChaseNPCAutoSpawnable(tier2doubleHorizontal, map, world, behaviourMed),
-			new DeadlyChaseNPCAutoSpawnable(tier2preguard, map, world, behaviourMed),
-			new DeadlyChaseNPCAutoSpawnable(tier2doubleCorner, map, world, behaviourMed),
-
-			// Tier 3
-			new DeadlyChaseNPCAutoSpawnable(tier3doubleCornerGuard, map, world, behaviourHigh),
-			new DeadlyChaseNPCAutoSpawnable(tier3gripWithGuard, map, world, behaviourHigh),
-			new DeadlyChaseNPCAutoSpawnable(tier3guard, map, world, behaviourHigh),
-
-			// Lochness1
-			new DeadlyChaseNPCAutoSpawnable(lochness1, map, world, behaviourMed),
-			new DeadlyChaseNPCAutoSpawnable(lochness3, map, world, behaviourMed),
-
-			new DeadlyChaseNPCAutoSpawnable(tierGrip, map, world, behaviourGrip),
-
-			//randomized triggers
-			new DeadlyChaseNPCAutoSpawnable(spawnableRandomArea1, map, world, behaviourLow),
-			new DeadlyChaseNPCAutoSpawnable(spawnableRandomArea2, map, world, behaviourLow),
-			new DeadlyChaseNPCAutoSpawnable(spawnableRandomArea3, map, world, behaviourLow),
-			new DeadlyChaseNPCAutoSpawnable(spawnableRandomArea4, map, world, behaviourMed),
-			new DeadlyChaseNPCAutoSpawnable(spawnableRandomArea5, map, world, behaviourLow),
-			new DeadlyChaseNPCAutoSpawnable(spawnableRandomArea6, map, world, behaviourLow),
-			new DeadlyChaseNPCAutoSpawnable(spawnableRandomArea7, map, world, behaviourLow),
-			new DeadlyChaseNPCAutoSpawnable(spawnableRandomArea8, map, world, behaviourLow),
-			new DeadlyChaseNPCAutoSpawnable(spawnableRandomArea9, map, world, behaviourLow),
-			new DeadlyChaseNPCAutoSpawnable(spawnableRandomAreaLochness1, map, world, behaviourMed),
-			new DeadlyChaseNPCAutoSpawnable(spawnableRandomAreaLochness2, map, world, behaviourMed),
-		];
-		deadlyChaseNpcRef.forEach(e => world.aiController!.add(e));
-	} else {
-		//Spawn top
-		add(entities.sewersLadder(29, 60)); //boat
-		add(entities.sewersLadder(47.5, 27)); //upper
-		add(entities.sewersLadder(42, 99)); //bottom left
-		add(entities.triggerManhole(61.5, 6.625)).trigger = (_, client) => goToMap(world, client, 'main', 'manhole-top');
-
-		//Spawn bottomleft
-		add(entities.triggerManhole(42, 98.625)).trigger = (_, client) => goToMap(world, client, 'main', 'manhole-bottomleft');
-
-		//Spawn bottomright
-		add(entities.triggerManhole(91, 80.625)).trigger = (_, client) => goToMap(world, client, 'main', 'manhole-bottomright');
-
-		//Spawn topright
-		add(entities.triggerManhole(96.5, 40.625)).trigger = (_, client) => goToMap(world, client, 'main', 'manhole-topright');
-		add(entities.lanternOn(63.15625, 41.25));
-
-		//Spawn upper
-		add(entities.triggerManhole(47.5, 26.625)).trigger = (_, client) => goToMap(world, client, 'main', 'manhole1');
-
-		//Spawn boat
-		add(entities.triggerManhole(29, 59.625)).trigger = (_, client) => goToMap(world, client, 'main', 'manhole-boat');
-	}
-
 	if (isChristmas || isNewYears) {
 		add(entities.deathGripXmas(45.40625, 99.375));
 	}
 
-	add(entities.sewersLadder(61.5, 7)); //top
-	add(entities.sewersLadder(96.5, 41)); //topright
-	add(entities.sewersLadder(91, 81)); //bottomright
+	if (isHalloween) {
+		add(entities.jackoOn(54.62500, 36));
+		add(entities.jackoOn(35.62500, 56.292));
+		add(entities.jackoOn(42.96875, 86.25));
+		add(setOverrideZ(entities.jackoOnNoCollider(93.46875, 47.043), 37));
+	}
 }
 
 function updateSewersMapSeason(world: World, map: ServerMap, season: Season, holiday: Holiday) {
@@ -671,11 +74,11 @@ function updateSewersMapSeason(world: World, map: ServerMap, season: Season, hol
 
 export function createSewersMap(world: World): ServerMap {
 	const mapSize = 13;
-	const map = createServerMap('sewers', MapType.Sewers, mapSize, mapSize, TileType.None, MapUsage.Public);
+	const map = createServerMap('sewers', MapType.Sewers, mapSize, mapSize, mainMinimapMap(88, 144), TileType.None, MapUsage.Public, world);
 	map.flags |= MapFlags.EnableMelee;
-	if (world.holiday === Holiday.Halloween) {
+	/*if (world.holiday === Holiday.Halloween) {
 		map.flags |= MapFlags.NoFly; // NOTE: Player can still fly in sewers with glitches
-	}
+	}*/
 	// initialize tiles
 	map.tilesLocked = true;
 	deserializeMap(map, mapData);
@@ -696,7 +99,7 @@ export function createSewersMap(world: World): ServerMap {
 		addSpawnPointIndicators(world, map);
 	}
 
-	const add = (entity: ServerEntity) => world.addEntity(entity, map);
+	const { addScreen, addWorld: add } = createAddToMap(world, map);
 
 	if (DEVELOPMENT) {
 		add(entities.trigger2x2(10, 10)).trigger = (_, client) => teleportTo(client, 91, 114);
@@ -725,6 +128,26 @@ export function createSewersMap(world: World): ServerMap {
 			add(entities.sewerUnderwall3(x, y));
 		}
 	};
+
+	//Spawn Copper Caps
+	add(entities.triggerManhole(61.5, 6.625)).trigger = (_, client) => goToMap(world, client, 'main', 'manhole-top');
+	add(entities.sewersLadder(61.5, 7)); //top
+	//Spawn raid camp
+	add(entities.triggerManhole(42, 98.625)).trigger = (_, client) => goToMap(world, client, 'main', 'manhole-bottomleft');
+	add(entities.sewersLadder(42, 99)); //bottom left
+	//Spawn highway corner (supposed train station)
+	add(entities.triggerManhole(91, 80.625)).trigger = (_, client) => goToMap(world, client, 'main', 'manhole-bottomright');
+	add(entities.sewersLadder(91, 81)); //bottomright
+	//Spawn between highways
+	add(entities.triggerManhole(96.5, 40.625)).trigger = (_, client) => goToMap(world, client, 'main', 'manhole-topright');
+	add(entities.sewersLadder(96.5, 41)); //topright
+	add(entities.lanternOn(63.15625, 41.25));
+	//Spawn near Saloon
+	add(entities.triggerManhole(47.5, 26.625)).trigger = (_, client) => goToMap(world, client, 'main', 'manhole1');
+	add(entities.sewersLadder(47.5, 27)); //upper
+	//Spawn dock
+	add(entities.triggerManhole(29, 59.625)).trigger = (_, client) => goToMap(world, client, 'main', 'manhole-boat');
+	add(entities.sewersLadder(29, 60)); //boat
 
 	//new walls
 	add(entities.sewersWallCornerRight(70, 60));
@@ -1042,18 +465,18 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewerUnderwallLeftA(47, 77));
 
 	//trash
-	add(entities.sewersTrash1(55, 28.5));
+	add(entities.sewersTrash1A(55, 28.5));
 	add(entities.sewersTrash2(44, 29.96));
-	add(entities.sewersTrash1(44.78, 42));
-	add(entities.sewersTrash1(83.97, 42.21));
-	add(entities.sewersTrash1(64, 61.46));
+	add(entities.sewersTrash1B(44.78, 42));
+	add(entities.sewersTrash1B(83.97, 42.21));
+	add(entities.sewersTrash1A(64, 61.46));
 	add(entities.sewersTrash3(23.22, 56));
 	add(entities.sewersTrash3(96.47, 53.79));
-	add(entities.sewersTrash1(36.53, 74.71));
+	add(entities.sewersTrash1A(36.53, 74.71));
 	add(entities.sewersTrash3(80.13, 82.25));
 	add(entities.sewersTrash2(57.25, 100.29));
 	add(entities.sewersTrash3(46.69, 100.17));
-	add(entities.sewersTrash1(65.06, 92));
+	add(entities.sewersTrash1B(65.06, 92));
 	add(entities.sewersTrash2(71.63, 57.58));
 	add(entities.sewersTrash2(51.22, 61.13));
 	add(entities.sewersTrash2(96., 78.38));
@@ -1065,29 +488,29 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewersTrash3(61, 10.17));
 
 	//lights
-	add(entities.neonRusty1(34.5, 27));
-	add(entities.neonRusty1off(40, 41));
-	add(entities.neonRusty1(71, 41));
-	add(entities.neonRusty1(82, 41));
-	add(entities.neonRusty1(93, 41));
-	add(entities.neonRusty1(65, 91));
-	add(entities.neonRusty1(44, 99));
-	add(entities.neonRusty1(31, 60));
-	add(entities.neonRusty2off(22.125, 47));
-	add(entities.neonRusty2(35.28125, 74));
-	add(entities.neonRusty2(70.28125, 70));
-	add(entities.neonRusty2(60.28125, 11));
-	add(entities.neonRusty3(62.6875, 21));
-	add(entities.neonRusty3(52.6875, 58));
-	add(entities.neonRusty2(70.28125, 58));
-	add(entities.neonRusty3(97.6875, 63));
+	add(entities.neonRustyH(34.5, 27));
+	add(entities.neonRustyHOff(40, 41));
+	add(entities.neonRustyH(71, 41));
+	add(entities.neonRustyH(82, 41));
+	add(entities.neonRustyH(93, 41));
+	add(entities.neonRustyH(65, 91));
+	add(entities.neonRustyH(44, 99));
+	add(entities.neonRustyH(31, 60));
+	add(entities.neonRustyVOff(22.1875, 47));
+	add(entities.neonRustyV(35.1875, 74));
+	add(entities.neonRustyV(70.1875, 70));
+	add(entities.neonRustyV(60.1875, 11));
+	add(setFacingRight(entities.neonRustyV(62.8125, 21)));
+	add(setFacingRight(entities.neonRustyV(52.8125, 58)));
+	add(entities.neonRustyV(70.1875, 58));
+	add(setFacingRight(entities.neonRustyV(97.8125, 63)));
 
-	add(createSignWithText(30, 60, 'Harbor', `Harbor`, entities.sewerSign));
-	add(createSignWithText(43, 99, 'Waste dump', `Waste dump`, entities.sewerSign));
-	add(createSignWithText(89.75, 81, 'Park', `Park`, entities.sewerSign));
-	add(createSignWithText(95.5, 41, 'Lake', `Lake`, entities.sewerSign));
-	add(createSignWithText(62.40625, 7, 'Hill', `Hill`, entities.sewerSign));
-	add(createSignWithText(46.5, 27, 'Tradepost', `Tradepost`, entities.sewerSign));
+	add(createSignWithText(30, 60, 'Dock', `Dock`, entities.sewerSign));
+	add(createSignWithText(43, 99, 'Electrostation', `Electrostation`, entities.sewerSign));
+	add(createSignWithText(89.75, 81, 'Graveyard', `Graveyard`, entities.sewerSign));
+	add(createSignWithText(95.5, 41, 'Highway', `Highway`, entities.sewerSign));
+	add(createSignWithText(62.40625, 7, 'Hills', `Hills`, entities.sewerSign));
+	add(createSignWithText(46.5, 27, 'Saloon', `Saloon`, entities.sewerSign));
 
 	add(entities.graffitiA2(81, 41));
 
@@ -1216,59 +639,49 @@ export function createSewersMap(world: World): ServerMap {
 
 	add(entities.sewersBridgeVertical(52, 48.0417));
 
-	add(entities.sewersRail3(59.1875, 31.67));
-	add(entities.sewersRail2(42, 31.67));
-	add(entities.sewersRail1(43.5, 31.67));
-	add(entities.sewersRail1(48, 31.67));
-	add(entities.sewersRail2(52, 31.67));
-	add(entities.sewersRail1(57, 31.67));
-
-	add(entities.sewersRailNo(56.21875, 31.67));
-	add(entities.sewersRailNo(52.75, 31.67));
-
-	add(entities.sewersRailNo(47.21875, 31.67));
-	add(entities.sewersRailNo(49.25, 31.67));
-	add(entities.sewersRailNo(44.75, 31.67));
-
-	add(entities.sewersRail2(37, 43.67));
-	add(entities.sewersRail1(38.5, 43.67));
-	add(entities.sewersRail1(40.5, 43.67));
-	add(entities.sewersRail3(42.6875, 43.67));
-
-	add(entities.sewersRail2(47.59375, 43.67));
-	add(entities.sewersRail3(49.28125, 43.67));
-
-	add(entities.sewersRail2(73.96875, 44.67));
-	add(entities.sewersRail1(75.46875, 44.67));
-	add(entities.sewersRail1(77.46875, 44.67));
-	add(entities.sewersRail1(79.46875, 44.67));
-
-	add(entities.sewersRail1(81.46875, 44.67));
-	add(entities.sewersRail3(83.65625, 44.67));
-
-	add(entities.sewersRailNo(86.8125, 44.67));
-	add(entities.sewersRail1(87.59375, 44.67));
-	add(entities.sewersRailNo(88.84375, 44.67));
-
-	add(entities.sewersRail2(92.59375, 44.67));
-	add(entities.sewersRail3(94.28125, 44.67));
+	addScreen(entities.sewersRailSide(1525, 1047));
+	addScreen(setFacingRight(entities.sewersRailSide(1578, 1047)));
+	addScreen(entities.sewersRailSide(1173, 1047));
+	addScreen(setFacingRight(entities.sewersRailSide(1354, 1047)));
+	addScreen(entities.sewersRailMiddle(1225, 1047));
+	addScreen(entities.sewersRailMiddle(1289, 1047));
+	addScreen(entities.sewersRailSide(1845, 759));
+	addScreen(setFacingRight(entities.sewersRailSide(1898, 759)));
+	addScreen(entities.sewersRailMiddle(1529, 759));
+	addScreen(entities.sewersRailSide(1349, 759));
+	addScreen(entities.sewersRailMiddle(1401, 759));
+	addScreen(entities.sewersRailNo(1441, 759));
+	addScreen(entities.sewersRailNo(1569, 759));
+	addScreen(entities.sewersRailNo(1504, 759));
+	addScreen(entities.sewersRailSide(1669, 759));
+	addScreen(entities.sewersRailNo(1697, 759));
+	addScreen(entities.sewersRailMiddle(2809, 1071));
+	addScreen(entities.sewersRailSide(2357, 1071));
+	addScreen(setFacingRight(entities.sewersRailSide(2666, 1071)));
+	addScreen(entities.sewersRailMiddle(2409, 1071));
+	addScreen(entities.sewersRailMiddle(2473, 1071));
+	addScreen(entities.sewersRailMiddle(2537, 1071));
+	addScreen(entities.sewersRailMiddle(2601, 1071));
+	addScreen(entities.sewersRailNo(2784, 1071));
+	addScreen(entities.sewersRailNo(2849, 1071));
+	addScreen(entities.sewersRailSide(2965, 1071));
+	addScreen(setFacingRight(entities.sewersRailSide(3018, 1071)));
 
 	add(entities.sewersBridgeHorizontal(41, 57));
 	add(entities.sewersBridgeHorizontal(43, 57));
 	add(entities.sewersBridgeHorizontal(45, 57));
 	add(entities.graffitiA1(65, 41));
 
-	add(entities.neonRusty1off(45, 27));
-	add(entities.neonRusty1(51, 41));
-	add(entities.neonRusty1off(28, 45));
-	add(entities.neonRusty2(22.28125, 63.25));
-	add(entities.neonRusty3off(38, 87));
-	add(entities.neonRusty2off(35.125, 102));
-	add(entities.neonRusty1off(53.375, 99));
+	add(entities.neonRustyHOff(45, 27));
+	add(entities.neonRustyH(51, 41));
+	add(entities.neonRustyHOff(28, 45));
+	add(entities.neonRustyV(22.1875, 63.25));
+	add(setFacingRight(entities.neonRustyVOff(38, 87)));
+	add(entities.neonRustyVOff(35.188, 102));
+	add(entities.neonRustyHOff(53.375, 99));
 	add(entities.barrel1yellow(59.625, 92.375));
 	add(entities.barrel1red(59.90625, 91.75));
 	add(entities.barrel1khakiTall(59.90625, 91.75));
-	add(entities.whiskey1(39.6875, 56.375));
 	add(entities.bloodfloor2(57.65625, 60.25));
 	add(entities.bloodwall2(53.5625, 99));
 	add(entities.bloodfloor3(54.375, 99));
@@ -1390,7 +803,8 @@ export function createSewersMap(world: World): ServerMap {
 
 
 	add(entities.sewersBed4(81.75, 41));
-	add(entities.bottle2(81.9375, 41.125));
+	addScreen(entities.drinkWorldBeerGreen(1363, 2098));
+	addScreen(entities.drinkWorldBeerBrown(2621, 988));
 
 
 	add(entities.sewersBridgeHorizontal(44, 75));
@@ -1404,12 +818,12 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewersBed5(50.9375, 85.375));
 	add(entities.sewersBed4(50.21875, 86.625));
 
-	add(entities.neonRusty1(50.5, 71));
-	add(entities.neonRusty1(58, 73));
-	add(entities.neonRusty1off(66, 73));
-	add(entities.neonRusty2(42.28125, 85));
-	add(entities.neonRusty3(52.6875, 85));
-	add(entities.neonRusty1(43.5, 69));
+	add(entities.neonRustyH(50.5, 71));
+	add(entities.neonRustyH(58, 73));
+	add(entities.neonRustyHOff(66, 73));
+	add(entities.neonRustyV(42.1875, 85));
+	add(setFacingRight(entities.neonRustyV(52.8125, 85)));
+	add(entities.neonRustyH(43.5, 69));
 
 	add(entities.sewersBridgeVerticalShort(52, 50.7084));
 
@@ -1515,15 +929,15 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewerPipeV(53.65625, 34.125));
 	add(entities.sewerPipeV(53.65625, 35));
 	add(entities.sewerPipeV(53.65625, 35.875));
-	add(entities.sewerPipeTR(45.125, 32));
+	addScreen(entities.sewerPipeCorner(1475, 768));
 	add(entities.sewerPipeH(46.75, 32));
 	add(entities.sewerPipeH(47.9375, 32));
-	add(entities.sewerPipeTL(49.15625, 32));
+	addScreen(setFacingRight(entities.sewerPipeCorner(1596, 768)));
 	add(entities.sewerPipeVS(59.40625, 45));
 	add(entities.sewerPipeV(59.40625, 46.25));
 	add(entities.sewerPipeV(59.40625, 47.125));
 	add(entities.sewerPipeV(59.40625, 48));
-	add(entities.sewerPipeTR(62.21875, 45));
+	addScreen(entities.sewerPipeCorner(2022, 1080));
 	add(entities.sewerPipeH(63.875, 45));
 	add(entities.sewerPipeH(65.09375, 45));
 	add(entities.sewerPipeH(66.3125, 45));
@@ -1539,14 +953,14 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewerPipeBig(64.96875, 27));
 	add(entities.sewerPipeBigWater(64.96875, 27));
 
-	add(entities.sewerPipeTR(77.09375, 45));
+	addScreen(entities.sewerPipeCorner(2498, 1080));
 	add(entities.sewerPipeH(78.75, 45));
 	add(entities.sewerPipeH(79.96875, 45));
 	add(entities.sewerPipeH(81.1875, 45));
 	add(entities.sewerPipeH(82.40625, 45));
 	add(entities.sewerPipeH(83.625, 45));
-	add(entities.sewerPipeTL(84.875, 45));
-	add(entities.sewerPipeTL(36, 44));
+	addScreen(setFacingRight(entities.sewerPipeCorner(2739, 1080)));
+	addScreen(setFacingRight(entities.sewerPipeCorner(1175, 1056)));
 
 	add(entities.deadSpritebot1(22.28125, 45.125));
 	add(entities.deadSpritebot2(22.28125, 44.917));
@@ -1559,19 +973,20 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.trashbottlebroken1(27.031, 60.375));
 	add(entities.trashbottlebroken1(95.563, 59.125));
 	add(entities.trashbottlebroken2(94.531, 47.25));
-	add(entities.trashbottlebroken2(62.5, 39.125));
-	add(entities.trashbottlebroken3(36.594, 27.125));
-	add(entities.trashbottlebroken4(39.781, 46.25));
-	add(entities.trashbottlebroken5(67.594, 60.125));
+	add(entities.trashbottlebroken2(62.344, 39.125));
+	add(entities.trashbottlebroken3(33.531, 27.083));
+	add(entities.trashbottlebroken4(39.719, 46.25));
+	add(entities.trashbottlebroken5(67.594, 60.083));
 	add(entities.trashbottle2(81.625, 41.25));
-	add(entities.trashbottlebroken1(47.594, 73.125));
-	add(entities.trashbottlebroken2(47.313, 73.25));
+	add(entities.trashbottlebroken1(47.625, 73.083));
+	add(entities.trashbottlebroken2(47.313, 73.125));
 	add(entities.trashbottlebroken3(48.438, 99.125));
-	add(entities.trashbottlebroken4(97.563, 82.125));
-	add(entities.whiskey1(75.344, 48.75));
+	add(entities.trashbottlebroken4(97.313, 82.125));
+	addScreen(entities.drinkWorldWhiskey(2410, 1171));
+	addScreen(entities.drinkWorldWhiskey(1269, 1353));
 	add(entities.trashbottlebroken5(60.594, 7.125));
 	add(entities.trashCan11(50.5, 52.208));
-	add(entities.trashbottle2(49.625, 45.958));
+	add(entities.trashbottle2(49.625, 46));
 	add(entities.trashCan4(36.813, 46.583));
 	add(entities.trashBychki3(38.313, 46.958));
 	add(entities.trashBychki1(40.156, 45.917));
@@ -1597,8 +1012,7 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.trashPizzaBox(42.969, 85.917));
 	add(entities.trashbottlebroken5(42.656, 85.458));
 	add(entities.trashbottle2(43.281, 85.458));
-	add(entities.bottle1(42.656, 87.5));
-	add(entities.sparklecola1(43.313, 87.667));
+	addScreen(entities.drinkWorldSparkleCola(1385, 2103));
 	add(entities.trashCan4(46.969, 86.167));
 	add(entities.trashCan2(47.625, 85.833));
 	add(entities.trashCan1(45.469, 85.583));
@@ -1763,7 +1177,7 @@ export function createSewersMap(world: World): ServerMap {
 			delay -= delta;
 
 			if (delay < 0) {
-				setEntityAnimation(entity, sewerBubbleAnim.sewerBubbleFr);
+				setEntityAnimation(entity, SewerBubbleAnim.sewerBubbleFr);
 				delay = random(41, 141, true);
 			}
 		};
@@ -1845,8 +1259,8 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewersArc(83, 81));
 	add(entities.sewersArc(84, 81));
 
-	add(entities.neonRusty1(52, 27));
-	add(entities.neonRusty1(83, 81));
+	add(entities.neonRustyH(52, 27));
+	add(entities.neonRustyH(83, 81));
 
 	add(entities.collider3x1nofly(82, 78));
 	add(entities.collider3x1nofly(51, 24));
@@ -2001,10 +1415,10 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.ladderInteractible(76.0625, 16.875)).trigger = (_, client) => teleportTo(client, 76.4375, 15.375);
 
 
-	add(entities.neonRusty1(77, 11));
-	add(entities.neonRusty1(84, 11));
-	add(entities.neonRusty1(91, 11));
-	add(entities.neonRusty1(95.75, 6));
+	add(entities.neonRustyH(77, 11));
+	add(entities.neonRustyH(84, 11));
+	add(entities.neonRustyH(91, 11));
+	add(entities.neonRustyH(95.75, 6));
 
 	add(entities.sewersBed1(93.625, 14.125));
 	add(entities.sewersBed3(95.34375, 6.125));

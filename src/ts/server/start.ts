@@ -5,12 +5,10 @@ import { World } from './world';
 import { createReporter } from './reporter';
 import { logger } from './logger';
 import { SERVER_FPS } from '../common/constants';
-import { ServerConfig } from '../common/adminInterfaces';
 import { timingReset, timingStart, timingEnd } from './timing';
 import { initializeTileHeightmaps } from '../common/tileUtils';
 import { normalSpriteSheet } from '../generated/sprites';
 import { pathTo } from './paths';
-import { createMainMap } from './maps/mainMap';
 import { createCopyMainMap } from './maps/copyMainMap';
 import { createIslandMap } from './maps/islandMap';
 import { createHouseMap } from './maps/houseMap';
@@ -19,7 +17,7 @@ import { createCaveMap } from './maps/caveMap';
 import { createStableElevators, createStableMap } from './maps/stableMap';
 import { createStable2Map } from './maps/stable2Map';
 import { createStable3Map } from './maps/stable3Map';
-import { createMain2Map } from './maps/main2Map';
+import { createMainMap } from './maps/mainMap';
 import { createSaloonMap } from './maps/saloonMap';
 import { createBoatRentalsMap } from './maps/boatrentals';
 import { createHouseInterior1 } from './maps/miscHouseInterior1';
@@ -27,6 +25,7 @@ import { createHouseInterior2 } from './maps/miscHouseInterior2';
 import { createHouseInterior3 } from './maps/miscHouseInterior3';
 import { createJailMap } from './maps/jailMap';
 import { createShelter1 } from './maps/shelter1';
+import { createMotelMap } from './maps/motelMap';
 //import { createCustomMap } from './maps/customMap';
 //import { createSign } from './controllerUtils';
 //import { signQuestion } from '../common/entities';
@@ -34,18 +33,20 @@ import { createSewersMap } from './maps/sewersMap';
 import { createHouse2Map } from './maps/house2Map';
 import { MapIdPublic, ServerMap } from './serverInterfaces';
 import { isErrorAlike } from '../common/utils';
+import { ServerConfig } from '../common/interfaces/settingsInterfaces';
 
 export function start(world: World, server: ServerConfig) {
 	const data = readFileSync(pathTo('src', 'ts', 'generated', 'pony.bin'));
 
+
+	// TOFIX: It looks like that width and height are hardcoded meaning whenever the sprite image changes the server hight maps will use garbage data!
 	normalSpriteSheet.data = {
-		width: 512,
-		height: 512,
+		width: 1024,
+		height: 1024,
 		data: new Uint8ClampedArray(data.buffer, data.byteOffset, data.byteLength),
 	} as any;
 
 	initializeTileHeightmaps();
-
 	pushPublicMap(createMainMap(world), world);
 	pushPublicMap(createCaveMap(world), world);
 	const stables = [createStableMap(world), createStable2Map(world), createStable3Map(world)];
@@ -54,9 +55,6 @@ export function start(world: World, server: ServerConfig) {
 		pushPublicMap(stable, world);
 	}
 
-	if (DEVELOPMENT) {
-		pushPublicMap(createMain2Map(world), world);
-	}
 	pushPublicMap(createSaloonMap(world), world);
 	pushPublicMap(createBoatRentalsMap(world), world);
 	pushPublicMap(createSewersMap(world), world);
@@ -65,6 +63,7 @@ export function start(world: World, server: ServerConfig) {
 	pushPublicMap(createHouseInterior3(world), world);
 	pushPublicMap(createJailMap(world), world);
 	pushPublicMap(createShelter1(world), world);
+	pushPublicMap(createMotelMap(world), world);
 
 	//	// custom map
 	//	if (DEVELOPMENT) { // remove `if` when you're ready to publish your map
@@ -90,7 +89,7 @@ export function start(world: World, server: ServerConfig) {
 		world.maps.push(house2);
 	}
 
-	if (BETA) {
+	if (BETA || DEVELOPMENT) {
 		world.maps.push(createPaletteMap(world));
 		world.maps.push(createCopyMainMap(world));
 	}

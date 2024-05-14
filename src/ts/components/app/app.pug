@@ -8,6 +8,7 @@
 	money-text#money-text([hidden]="disabledUI || dead")
 	weapon-activator#weapon-activator([hidden]="disabledUI || dead")
 	health-bar#health-bar([hidden]="disabledUI")
+	game-map#game-map([hidden]="disabledUI || dead")
 	interaction-manager#interaction-manager([hidden]="disabledUI || dead")
 	swap-box#swap-box([hidden]="disabledUI || dead")
 	notification-list#notifications([notifications]="notifications" [notificationsLength]="notifications.length")
@@ -37,7 +38,6 @@ ng-template(#tosModal)
 		menu-item(route="/" [name]="getLang(lang.lHome)" [icon]="homeIcon")
 		menu-item(route="/help" [name]="getLang(lang.lHelp)" [icon]="helpIcon")
 		menu-item(route="/about" [name]="getLang(lang.lAbout)" [icon]="aboutIcon")
-		menu-item(route="/contributors" [name]="getLang(lang.lContributors)" [icon]="aboutIcon")
 		menu-item(route="/character" [name]="getLang(lang.lCharacters)" [icon]="charactersIcon" *ngIf="account && !supportWall")
 	
 
@@ -61,9 +61,12 @@ ng-template(#tosModal)
 					a.text-muted.mr-2(*ngIf="contactEmail" href="mailto:{{contactEmail}}" target="_blank" title="Email")
 						fa-icon([icon]="emailIcon" [fixedWidth]="true")
 			div
-				a.text-muted.privacy-policy([href]="getLang(lang.lPrivacyPolicyUrl)" target="_blank" rel="noopener") {{getLang(lang.lPrivacyPolicy)}}
+				a.text-muted(href="https://appeals.ashes.town/" target="_blank" title="Ban Appeals" style="font-size: 10px;") {{getLang(lang.lBanAppeals)}}
 				span.mx-2 |
-				a.text-muted([href]="getLang(lang.lTermsOfServiceUrl)" target="_blank" rel="noopener") {{getLang(lang.lTermsOfService)}}
+				a.text-muted.privacy-policy([href]="getLang(lang.lPrivacyPolicyUrl)" target="_blank" rel="noopener" style="font-size: 10px;") {{getLang(lang.lPrivacyPolicy)}}
+				span.mx-2 |
+				a.text-muted([href]="getLang(lang.lTermsOfServiceUrl)" target="_blank" rel="noopener" style="font-size: 10px;") {{getLang(lang.lTermsOfService)}}
+				
 
 draggable-outlet
 

@@ -8,7 +8,8 @@ import { ActivatedRoute } from '@angular/router';
 import { definedLocalization } from '../../../client/gameUtils';
 import { Model } from '../../services/model';
 import { attachDebugMethod } from '../../../common/utils';
-import * as lang from '../../../client/localization/langSupporter';
+import * as lang2 from '../../../client/localization/langSupporter';
+import * as lang from '../../../client/localization/langApp';
 import { faList, faSpinner } from '../../../generated/fa-icons';
 import * as moment from 'moment';
 
@@ -34,6 +35,7 @@ function toGameStaff(gamestaff: GameStaff) {
 	styleUrls: ['about.scss'],
 })
 export class About {
+	readonly lang = lang;
 	readonly title = document.title;
 	readonly emotes = emojis;
 	readonly credits = CREDITS.map(toCredit);
@@ -42,7 +44,7 @@ export class About {
 	readonly gameoperator = GAMEOPERATOR;
 	readonly paststaffgroup = PASTSTAFFGROUP;
 	readonly OGcontributors = OGCONTRIBUTORS;
-	readonly rewards = lang.lSupporterRewardsList;
+	readonly rewards = lang2.lSupporterRewardsList;
 	readonly discordLink = discordInviteLinkGlobal;
 	readonly contactEmail = contactEmail;
 	readonly changelogIcon = faList;

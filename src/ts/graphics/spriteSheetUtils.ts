@@ -1,4 +1,4 @@
-import { SpriteSheet } from '../common/interfaces';
+import { SpriteSheet } from '../common/interfaces/interfaces';
 import { createTexture, disposeTexture } from './webgl/texture2d';
 
 export function createTexturesForSpriteSheets(gl: WebGLRenderingContext, sheets: SpriteSheet[], texture = createTexture) {

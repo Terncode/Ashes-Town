@@ -1,8 +1,8 @@
 import { Method, SocketClient, Bin, getMethods } from 'ag-sockets/dist/browser';
 import {
-	MapInfo, WorldState, PartyFlags, Action, NotificationFlags, LeaveReason,
+	MapInfo, WorldState, Action, NotificationFlags, LeaveReason,
 	SayData, MapState, PonyData, FriendStatusData,
-} from './interfaces';
+} from './interfaces/interfaces';
 
 const BinEntityId = Bin.U32;
 const BinEntityPlayerState = Bin.U8;
@@ -30,20 +30,20 @@ export class ClientActionsTemplate implements SocketClient {
 	myEntity(_id: number, _name: string, _info: string, _characterId: string, _crc: number) {	}
 	@Method({ binary: [[Bin.U8], [Bin.U8Array], Bin.U8Array, [Bin.U8Array], BinSayDatas] })
 	update(_unsubscribes: number[], _subscribes: Uint8Array[], _updates: Uint8Array | null, _regions: Uint8Array[], _says: SayData[]) {	}
-	@Method({ binary: [Bin.F32, Bin.F32, Bin.Bool] })
-	fixPosition(_x: number, _y: number, _safe: boolean) {	}
+	@Method({ binary: [Bin.F32, Bin.F32, Bin.Bool, Bin.Bool] })
+	fixPosition(_x: number, _y: number, _safe: boolean, _resetVelocity: boolean) {	}
 	@Method({ binary: [BinEntityId, Bin.U8, Bin.Obj, Bin.Str, Bin.Str] })
 	actionParam(_id: number, _action: Action, _param: any, _string?: string, _banTimer?: string) {}
 	@Method({ binary: [Bin.U8] })
 	left(_reason: LeaveReason) {	}
-	@Method({ binary: [BinNotificationId, BinEntityId, Bin.Str, Bin.Str, Bin.Str, Bin.U8, Bin.Str] })
-	addNotification(_id: number, _entityId: number, _name: string, _message: string, _note: string, _flags: NotificationFlags, _fallbackPonyInfo?: string) {}
+	@Method({ binary: [BinNotificationId, BinEntityId, Bin.Str, Bin.Str, Bin.Str, Bin.U8, Bin.U8Array] })
+	addNotification(_id: number, _entityId: number, _name: string, _message: string, _note: string, _flags: NotificationFlags, _fallbackPonyInfo?: Uint8Array) {}
 	@Method({ binary: [BinNotificationId] })
 	removeNotification(_id: number) {	}
 	@Method({ binary: [BinEntityId, BinEntityId] })
 	updateSelection(_currentId: number, _newId: number) {}
-	@Method({ binary: [[BinEntityId, Bin.U8]] })
-	updateParty(_party: [number, PartyFlags][] | undefined) {	}
+	@Method({ binary: [Bin.U8Array] })
+	updateParty(_party: Uint8Array | undefined) {	}
 	@Method({ binary: [[BinEntityId, Bin.Obj, Bin.U8Array, Bin.U8Array, BinEntityPlayerState, Bin.Bool]] })
 	updatePonies(_ponies: PonyData[]) {	}
 	@Method({ binary: [Bin.Obj, Bin.Bool] })
@@ -52,8 +52,8 @@ export class ClientActionsTemplate implements SocketClient {
 	entityInfo(_id: number, _name: string, _crc: number, _nameBad: boolean) {	}
 	@Method({ binary: [Bin.U8Array] })
 	interactableInterface(_buffer: Uint8Array ) {	}
-	@Method({ binary: [Bin.Obj] })
-	entityList(_value: { name: string; x: number; y: number; }[]) {}
+	@Method({ binary: [Bin.Obj, Bin.Bool] })
+	entityList(_value: { name: string; x: number; y: number; }[], _screen: boolean) {}
 	@Method({ binary: [Bin.U8Array] })
 	syncInventory(_inventoryBuffer: Uint8Array) {}
 	@Method({binary: [BinEntityId, Bin.Str]})

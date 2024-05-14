@@ -1,8 +1,8 @@
 import {
 	Entity, Point, TileType, Rect, MapInfo, Camera, Region, MapState, defaultMapState, Pony,
-	MapType, EntityFlags, WorldMap, EntityState, canWalk, MapFlags,
-} from '../common/interfaces';
-import { removeItem, array, pushUniq, containsPoint, removeItemFast } from '../common/utils';
+	EntityFlags, WorldMap, EntityState, canWalk, MapFlags,
+} from '../common/interfaces/interfaces';
+import { removeItem, array, pushUniq, containsPoint, removeItemFast, hasFlag } from '../common/utils';
 import { isBoundsVisible, } from '../common/camera';
 import {
 	getRegionTile, setRegionTile, getRegionElevation, setRegionElevation,
@@ -10,7 +10,7 @@ import {
 	generateRegionWalkableMap, invalidateRegionsWalkable, getRegionGlobal, getRegion, setColliderDirty, doRelativeToRegion, setTilesDirty
 } from '../common/region';
 import { splash, splashSewer, splashSwamp, splashRadioactive, item } from '../common/entities';
-import { releaseEntity, isMoving, isDrawable, isPonyFlying, isPony } from '../common/entityUtils';
+import { releaseEntity, isMoving, isDrawable, isPonyFlying, isPony } from '../common/entities/entityUtils';
 import { updatePonyEntity, invalidatePalettesForPony, ensurePonyInfoDecoded, isPonyOnTheGround } from './pony';
 import { getTileHeight, updateTileIndices, waterHeight, isSewerTile, isSwampTile, getTile, isInWaterAt, getTileIndexFromMap } from '../common/tileUtils';
 import { toScreenX, toScreenY, toScreenYWithZ, toWorldZ, toWorldY } from '../common/positionUtils';
@@ -23,12 +23,12 @@ import { timeEnd, timeStart } from '../common/timing';
 import { playEffect } from './handlers';
 import { isFlyingDown } from '../common/ponyStates';
 import { WeatherHandler } from './weather/weatherHandler';
-import { isWalkable, WalkableState, hasWalkableFlag } from '../common/walkable';
+import { getWalkableState, WalkableState, hasWalkableFlag } from '../common/walkable';
 import { canPickup } from './clientUtils';
 import { canAddItemToInventory, getInventorySlotsCount } from '../common/inventory';
 import { updateBullets } from './gunsLogic';
-import { symGameMap, symPalettePonyInfo } from '../common/symbols';
 import { pickAny } from '../common/bounds';
+import { MapType } from '../common/interfaces/commonInterfaces';
 
 const defaultMapInfo: MapInfo = {
 	type: MapType.None,
@@ -37,29 +37,34 @@ const defaultMapInfo: MapInfo = {
 	regionsY: 0,
 	defaultTile: TileType.None,
 	tileChangeRange: 0,
+	minimap: {
+		name: 'main',
+		regionsX: 0,
+		regionsY: 0,
+	}
 };
 
 export function createWorldMap(info = defaultMapInfo, state: MapState = { ...defaultMapState }): WorldMap {
-	const { type, flags, regionsX, regionsY, defaultTile, editableArea, tileChangeRange } = info;
+	const { type, flags, regionsX, regionsY, defaultTile, editableArea, tileChangeRange, minimap } = info;
 	const map: WorldMap = {
 		type,
 		flags,
 		tileTime: 0,
-		entities: [],
-		entitiesDrawable: [],
-		entitiesWithNames: [],
-		entitiesWithChat: [],
-		entitiesWithAlwaysVisibleTags: [],
-		entitiesWithHealth: [],
-		entitiesMoving: [],
-		entitiesTriggers: [],
-		entitiesLight: [],
-		entitiesLightSprite: [],
-		entitiesById: new Map<number, Entity>(),
-		poniesToDecode: [],
+		__entities: [],
+		__entitiesDrawable: [],
+		__entitiesWithNames: [],
+		__entitiesWithChat: [],
+		__entitiesWithAlwaysVisibleTags: [],
+		__entitiesWithHealth: [],
+		__entitiesMoving: [],
+		__entitiesTriggers: [],
+		__entitiesLight: [],
+		__entitiesLightSprite: [],
+		__entitiesById: new Map<number, Entity>(),
+		__poniesToDecode: [],
 		regionsX,
 		regionsY,
-		regions: array(regionsX * regionsY, undefined),
+		__regions: array(regionsX * regionsY, undefined),
 		defaultTile,
 		width: regionsX * REGION_SIZE,
 		height: regionsY * REGION_SIZE,
@@ -69,6 +74,7 @@ export function createWorldMap(info = defaultMapInfo, state: MapState = { ...def
 		maxRegionY: 0,
 		tileChangeRange,
 		state,
+		minimap,
 		editableArea,
 	};
 
@@ -87,18 +93,24 @@ export function removeRegions(map: WorldMap, coords: number[], weatherHandler: W
 		const x = coords[i];
 		const y = coords[i + 1];
 		const index = x + y * map.regionsX;
-		const region = map.regions[index];
+		const region = map.__regions[index];
 
 		if (region) {
 			for (const entity of region.entities) {
 				entitiesToRemove.add(entity);
 				releaseEntity(entity);
-				map.entitiesById.delete(entity.id);
+				if (entity.children) {
+					for (const child of entity.children) {
+						entitiesToRemove.add(child);
+						releaseEntity(child);
+					}
+				}
+				map.__entitiesById.delete(entity.id);
 			}
 			weatherHandler.removeOldRegion(region);
 		}
 
-		map.regions[index] = undefined;
+		map.__regions[index] = undefined;
 		setTilesDirty(map, x * REGION_SIZE - 1, y * REGION_SIZE - 1, REGION_SIZE + 2, REGION_SIZE + 2);
 	}
 
@@ -109,7 +121,7 @@ export function removeRegions(map: WorldMap, coords: number[], weatherHandler: W
 export function setRegion(map: WorldMap, x: number, y: number, region: Region) {
 	if (x >= 0 && y >= 0 && x < map.regionsX && y < map.regionsY) {
 		const index = x + y * map.regionsX;
-		const oldRegion = map.regions[index];
+		const oldRegion = map.__regions[index];
 
 		if (oldRegion) {
 			DEVELOPMENT && !TESTS && console.error(`Region already set (${x}, ${y})`);
@@ -119,9 +131,9 @@ export function setRegion(map: WorldMap, x: number, y: number, region: Region) {
 			}
 		}
 
-		map.regions[index] = undefined;
+		map.__regions[index] = undefined;
 		setTilesDirty(map, x * REGION_SIZE - 1, y * REGION_SIZE - 1, REGION_SIZE + 2, REGION_SIZE + 2);
-		map.regions[index] = region;
+		map.__regions[index] = region;
 		updateMinMaxRegion(map);
 	} else {
 		DEVELOPMENT && !TESTS && console.error(`Invalid region coords (${x}, ${y})`);
@@ -129,7 +141,7 @@ export function setRegion(map: WorldMap, x: number, y: number, region: Region) {
 }
 
 export function findEntityById(map: WorldMap, id: number) {
-	return map.entitiesById.get(id);
+	return map.__entitiesById.get(id);
 }
 
 export function addEntity(map: WorldMap, entity: Entity) {
@@ -289,9 +301,25 @@ export function replaceEntityUpdateColliders(region: Region, oldEntity: Entity, 
 	}
 }
 
+
+export function addDrawable(map: WorldMap, entity: Entity) {
+	if (isDrawable(entity)) {
+		pushUniq(map.__entitiesDrawable, entity);
+	}
+
+	if (hasDrawLight(entity)) {
+		pushUniq(map.__entitiesLight, entity);
+	}
+
+	if (hasLightSprite(entity)) {
+		pushUniq(map.__entitiesLightSprite, entity);
+	}
+}
+
+
 export function addEntityToMapRegion(map: WorldMap, region: Region, entity: Entity) {
 	if (entity.id !== 0) {
-		const existing = map.entitiesById.get(entity.id);
+		const existing = map.__entitiesById.get(entity.id);
 
 		if (existing) {
 			DEVELOPMENT && !TESTS && console.error(`Adding duplicate entity ${entity.id} (` +
@@ -301,101 +329,99 @@ export function addEntityToMapRegion(map: WorldMap, region: Region, entity: Enti
 			removeEntity(map, existing);
 		}
 
-		map.entitiesById.set(entity.id, entity);
+		map.__entitiesById.set(entity.id, entity);
 	}
 
-	if (isPony(entity) && entity[symPalettePonyInfo] === undefined) {
-		map.poniesToDecode.push(entity);
+	if (isPony(entity) && entity.__palettePonyInfo === undefined) {
+		map.__poniesToDecode.push(entity);
 	}
 
 	addEntityToRegion(region, entity, map);
+	pushUniq(map.__entities, entity);
 
-	map.entities.push(entity);
-
-	if (isDrawable(entity)) {
-		map.entitiesDrawable.push(entity);
-		if (entity.children) {
-			for (let i = 0; i < entity.children.length; i++) {
-				map.entitiesDrawable.push(entity.children[i]);
-			}
+	addDrawable(map, entity);
+	if (entity.children) {
+		for (let i = 0; i < entity.children.length; i++) {
+			addDrawable(map, entity.children[i]);
+			pushUniq(map.__entities, entity.children[i]);
 		}
 	}
 
 	if (isMoving(entity)) {
-		map.entitiesMoving.push(entity);
+		pushUniq(map.__entitiesMoving, entity);
+	}
+
+	if (entity.rtBounds.triggerBounds !== undefined) {
+		pushUniq(map.__entitiesTriggers, entity);
+	}
+
+	if (entity.npc) {
+		pushUniq(map.__entitiesWithAlwaysVisibleTags, entity);
+	}
+}
+
+export function removeDrawable(map: WorldMap, entity: Entity) {
+	if (isDrawable(entity)) {
+		removeItem(map.__entitiesDrawable, entity);
 	}
 
 	if (hasDrawLight(entity)) {
-		pushUniq(map.entitiesLight, entity);
+		removeItemFast(map.__entitiesLight, entity);
 	}
 
 	if (hasLightSprite(entity)) {
-		pushUniq(map.entitiesLightSprite, entity);
-	}
-
-	if (entity.triggerBounds !== undefined) {
-		pushUniq(map.entitiesTriggers, entity);
-	}
-	if (entity.npc) {
-		pushUniq(map.entitiesWithAlwaysVisibleTags, entity);
+		removeItemFast(map.__entitiesLightSprite, entity);
 	}
 }
 
 function removeEntityFromEntities(map: WorldMap, entity: Entity) {
-	map.entitiesById.delete(entity.id);
-	removeItemFast(map.entities, entity);
-	removeItem(map.entitiesWithChat, entity);
-	removeItem(map.entitiesWithNames, entity);
-	removeItem(map.entitiesWithHealth, entity);
+	map.__entitiesById.delete(entity.id);
+	removeItemFast(map.__entities, entity);
+	removeItem(map.__entitiesWithChat, entity);
+	removeItem(map.__entitiesWithNames, entity);
+	removeItem(map.__entitiesWithHealth, entity);
 
-	if (isDrawable(entity)) {
-		removeItem(map.entitiesDrawable, entity);
-		if (entity.children) {
-			for (let i = 0; i < entity.children.length; i++) {
-				removeItem(map.entitiesDrawable, entity.children[i]);
-			}
-		}
-	}
+
+	removeDrawable(map, entity);
 
 	if (isMoving(entity)) {
-		removeItemFast(map.entitiesMoving, entity);
+		removeItemFast(map.__entitiesMoving, entity);
 	}
 
 	if (isPony(entity)) {
-		removeItemFast(map.poniesToDecode, entity);
+		removeItemFast(map.__poniesToDecode, entity);
 	}
 
-	if (hasDrawLight(entity)) {
-		removeItemFast(map.entitiesLight, entity);
-	}
-
-	if (hasLightSprite(entity)) {
-		removeItemFast(map.entitiesLightSprite, entity);
-	}
-
-	if (entity.triggerBounds !== undefined) {
-		removeItemFast(map.entitiesTriggers, entity);
+	if (entity.rtBounds.triggerBounds !== undefined) {
+		removeItemFast(map.__entitiesTriggers, entity);
 	}
 
 	if (entity.npc) {
-		removeItemFast(map.entitiesWithAlwaysVisibleTags, entity);
+		removeItemFast(map.__entitiesWithAlwaysVisibleTags, entity);
+	}
+
+	if (entity.children) {
+		for (let i = 0; i < entity.children.length; i++) {
+			removeDrawable(map, entity.children[i]);
+			removeItemFast(map.__entities, entity.children[i]);
+		}
 	}
 }
 
 function removeEntitiesFromEntities(map: WorldMap, set: Set<Entity>) {
 	if (set.size > 0) {
 		const filter = (entity: Entity) => !set.has(entity);
-		map.entities = map.entities.filter(filter);
-		map.entitiesDrawable = map.entitiesDrawable.filter(filter);
-		map.entitiesWithChat = map.entitiesWithChat.filter(filter);
-		map.entitiesWithNames = map.entitiesWithNames.filter(filter);
-		map.entitiesWithHealth = map.entitiesWithHealth.filter(filter);
-		map.entitiesWithAlwaysVisibleTags = map.entitiesWithAlwaysVisibleTags.filter(filter);
-		map.entitiesMoving = map.entitiesMoving.filter(filter);
-		map.poniesToDecode = map.poniesToDecode.filter(filter);
-		map.entitiesLight = map.entitiesLight.filter(filter);
-		map.entitiesLightSprite = map.entitiesLightSprite.filter(filter);
-		map.entitiesTriggers = map.entitiesTriggers.filter(filter);
+		map.__entities = map.__entities.filter(filter);
+		map.__entitiesDrawable = map.__entitiesDrawable.filter(filter);
+		map.__entitiesWithChat = map.__entitiesWithChat.filter(filter);
+		map.__entitiesWithNames = map.__entitiesWithNames.filter(filter);
+		map.__entitiesWithHealth = map.__entitiesWithHealth.filter(filter);
+		map.__entitiesWithAlwaysVisibleTags = map.__entitiesWithAlwaysVisibleTags.filter(filter);
+		map.__entitiesMoving = map.__entitiesMoving.filter(filter);
+		map.__poniesToDecode = map.__poniesToDecode.filter(filter);
+		map.__entitiesLight = map.__entitiesLight.filter(filter);
+		map.__entitiesLightSprite = map.__entitiesLightSprite.filter(filter);
+		map.__entitiesTriggers = map.__entitiesTriggers.filter(filter);
 	}
 }
 
@@ -404,10 +430,10 @@ function removeEntityFromMapRegion(map: WorldMap, entity: Entity) {
 }
 
 export function updateEntitiesWithNames(map: WorldMap, hover: Point, player: Entity) {
-	for (let i = map.entitiesWithNames.length - 1; i >= 0; i--) {
-		const entity = map.entitiesWithNames[i];
+	for (let i = map.__entitiesWithNames.length - 1; i >= 0; i--) {
+		const entity = map.__entitiesWithNames[i];
 		if (!entity.nameVisible && !pickAny(entity, hover)) {
-			map.entitiesWithNames.splice(i, 1);
+			map.__entitiesWithNames.splice(i, 1);
 		}
 	}
 
@@ -427,10 +453,10 @@ export function updateEntitiesWithNames(map: WorldMap, hover: Point, player: Ent
 				for (const e of region.entities) {
 					if (e.name !== undefined && (e.nameVisible || pickAny(e, hover))) {
 						if (e !== player) {
-							pushUniq(map.entitiesWithNames, e);
+							pushUniq(map.__entitiesWithNames, e);
 						}
 						if (e.healthBar !== undefined) {
-							pushUniq(map.entitiesWithHealth, e);
+							pushUniq(map.__entitiesWithHealth, e);
 						}
 					}
 				}
@@ -443,9 +469,9 @@ export function updateEntitiesCoverLifted(map: WorldMap, player: Entity, hideObj
 	const playerX = toScreenX(player.x);
 	const playerY = toScreenYWithZ(player.y, player.z);
 
-	for (const e of map.entitiesDrawable) {
-		if (e.coverBounds !== undefined) {
-			e.coverLifted = hideObjects || containsPoint(toScreenX(e.x), toScreenY(e.y), e.coverBounds, playerX, playerY);
+	for (const e of map.__entitiesDrawable) {
+		if (e.rtBounds.coverBounds !== undefined) {
+			e.coverLifted = hideObjects || containsPoint(toScreenX(e.x), toScreenY(e.y), e.rtBounds.coverBounds, playerX, playerY);
 
 			const lifting = e.coverLifting || 0;
 
@@ -468,7 +494,7 @@ export function updateEntitiesTriggers(map: WorldMap, player: Pony, game: PonyTo
 			if (!items)
 				return false;
 			for (let i = 0; i < items.length; i++) {
-				const canAdd = canAddItemToInventory(items[i], game.inventory, getInventorySlotsCount(game.model.supporter));
+				const canAdd = canAddItemToInventory(items[i], game.__inventory, getInventorySlotsCount(game.__model.supporter));
 				if (canAdd) {
 					return true;
 				}
@@ -478,9 +504,9 @@ export function updateEntitiesTriggers(map: WorldMap, player: Pony, game: PonyTo
 		return true;
 	};
 
-	for (const e of map.entitiesTriggers) {
+	for (const e of map.__entitiesTriggers) {
 		const on = (e.triggerTall || isPonyOnTheGround(player)) &&
-			containsPoint(e.x, e.y, e.triggerBounds!, player.x, player.y) && canItem(e);
+			containsPoint(e.x, e.y, e.rtBounds.triggerBounds!, player.x, player.y) && canItem(e);
 
 		if (e.triggerOn !== on) {
 			if (on) {
@@ -513,8 +539,14 @@ export function updateMap(map: WorldMap, delta: number) {
 }
 
 export function getMapHeightAt(map: WorldMap, x: number, y: number, gameTime: number) {
-	return isWalkable(x,y, map) === WalkableState.Walkable ? 0 :
-	getTileHeight(getTile(map, x, y), getTileIndexFromMap(map, x, y), x, y, gameTime, map.type);
+	const walkableState = getWalkableState(x, y, map, PONY_IN_WATER_HEIGHT);
+	if (walkableState === WalkableState.Bobbing) {
+		const frame = ((gameTime / 1000) * WATER_FPS) | 0;
+		return waterHeight[frame % waterHeight.length];
+	} else if (walkableState === WalkableState.Walkable) {
+		return 0;
+	}
+	return getTileHeight(getTile(map, x, y), getTileIndexFromMap(map, x, y), x, y, map.type);
 }
 
 
@@ -540,21 +572,23 @@ function waterSplash(map: WorldMap, x: number, y: number) {
 export function updateEntities(game: PonyTownGame, gameTime: number, delta: number, safe: boolean) {
 	TIMING && timeStart('updateEntities');
 
-	const map = game[symGameMap];
+	const map = game.__map;
 
-	for (const entity of map.entitiesMoving) {
+	for (const entity of map.__entitiesMoving) {
 		updatePosition(entity, delta, map);
 	}
 
-	for (const entity of map.entities) {
+	for (const entity of map.__entities) {
 		const flags = entity.flags;
 
-		if ((flags & EntityFlags.Bobbing) !== 0) {
-			const bobs = entity.bobs!;
-			const frame = (((gameTime / 1000) * entity.bobsFps!) | 0) % bobs.length;
-			entity.z = toWorldZ(bobs[frame]);
-		} else if ((flags & EntityFlags.StaticY) === 0) {
-			entity.z = getMapHeightAt(map, entity.x, entity.y, gameTime);
+		if (!hasFlag(entity.state, EntityState.OverrideZ)) {
+			if ((flags & EntityFlags.Bobbing) !== 0) {
+				const bobs = entity.bobs!;
+				const frame = (((gameTime / 1000) * entity.bobsFps!) | 0) % bobs.length;
+				entity.z = toWorldZ(bobs[frame]);
+			} else if ((flags & EntityFlags.StaticY) === 0) {
+				entity.z = getMapHeightAt(map, entity.x, entity.y, game.time);
+			}
 		}
 
 		if (entity.type === PONY_TYPE) {
@@ -563,15 +597,15 @@ export function updateEntities(game: PonyTownGame, gameTime: number, delta: numb
 
 			const wasSwimming = pony.swimming;
 			if (!isPonyFlying(pony)) {
-				const walkableState = isWalkable(pony.x, pony.y, map);
+				const walkableState = getWalkableState(pony.x, pony.y, map, PONY_IN_WATER_HEIGHT);
 				if (walkableState) {
 					pony.swimming = false;
-					if (walkableState === WalkableState.Bobbing && isInWaterAt(map, pony.x, pony.y, PONY_IN_WATER_HEIGHT, false)) {
+					if (walkableState === WalkableState.Bobbing && isInWaterAt(map, pony.x, pony.y, PONY_IN_WATER_HEIGHT)) {
 						const frame = (((gameTime / 1000) * WATER_FPS) | 0);
 						pony.z = waterHeight[frame % waterHeight.length];
 					}
 				} else {
-					pony.swimming = isInWaterAt(map, pony.x, pony.y, PONY_IN_WATER_HEIGHT, false);
+					pony.swimming = isInWaterAt(map, pony.x, pony.y, PONY_IN_WATER_HEIGHT);
 				}
 			} else {
 				pony.swimming = false;
@@ -620,8 +654,8 @@ export function updateEntities(game: PonyTownGame, gameTime: number, delta: numb
 		}
 	}
 
-	for (let i = map.entitiesWithChat.length - 1; i >= 0; i--) {
-		const entity = map.entitiesWithChat[i];
+	for (let i = map.__entitiesWithChat.length - 1; i >= 0; i--) {
+		const entity = map.__entitiesWithChat[i];
 		const says = entity.says!;
 
 		if (says.timer) {
@@ -630,7 +664,7 @@ export function updateEntities(game: PonyTownGame, gameTime: number, delta: numb
 			if (says.timer < 0) {
 				says.timer = 0;
 				entity.says = undefined;
-				map.entitiesWithChat.splice(i, 1);
+				map.__entitiesWithChat.splice(i, 1);
 			}
 		}
 		if (says.typingTime !== undefined) {
@@ -638,13 +672,13 @@ export function updateEntities(game: PonyTownGame, gameTime: number, delta: numb
 		}
 	}
 
-	for (let i = map.entitiesWithHealth.length - 1; i >= 0; i--) {
-		const entity = map.entitiesWithHealth[i];
+	for (let i = map.__entitiesWithHealth.length - 1; i >= 0; i--) {
+		const entity = map.__entitiesWithHealth[i];
 		const healthBar = entity.healthBar!;
 		healthBar.time += delta * 2;
 		if (healthBar.time > 10) {
 			entity.healthBar!.diff = 0;
-			map.entitiesWithHealth.splice(i, 1);
+			map.__entitiesWithHealth.splice(i, 1);
 		}
 		for (let j = healthBar.numbers.length - 1; j >= 0; j--) {
 			healthBar.numbers[j].time += delta * 25;
@@ -666,7 +700,7 @@ export function invalidatePalettes(entities: Entity[]) {
 }
 
 export function ensureAllVisiblePoniesAreDecoded(map: WorldMap, camera: Camera, paletteManager: PaletteManager) {
-	const poniesToDecode = map.poniesToDecode;
+	const poniesToDecode = map.__poniesToDecode;
 
 	if (!poniesToDecode.length)
 		return;
@@ -676,7 +710,7 @@ export function ensureAllVisiblePoniesAreDecoded(map: WorldMap, camera: Camera, 
 	for (let i = 0; i < poniesToDecode.length; i++) {
 		const pony = poniesToDecode[i];
 
-		if (isBoundsVisible(camera, pony.bounds, pony.x, pony.y)) {
+		if (isBoundsVisible(camera, pony.rtBounds.bounds, pony.x, pony.y)) {
 			decode.add(i);
 		}
 	}
@@ -688,8 +722,8 @@ export function ensureAllVisiblePoniesAreDecoded(map: WorldMap, camera: Camera, 
 		paletteManager.deduplicate = false;
 	}
 
-	map.poniesToDecode = poniesToDecode.filter((pony, i) => {
-		if (pony[symPalettePonyInfo] !== undefined) {
+	map.__poniesToDecode = poniesToDecode.filter((pony, i) => {
+		if (pony.__palettePonyInfo !== undefined) {
 			return false;
 		} else if (decode.has(i)) {
 			ensurePonyInfoDecoded(pony);

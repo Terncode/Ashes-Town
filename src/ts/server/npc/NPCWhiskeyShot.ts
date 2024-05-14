@@ -1,4 +1,4 @@
-import { EntityState, Holiday, MessageType, Point, UpdateFlags } from '../../common/interfaces';
+import { EntityState, MessageType, Point, UpdateFlags } from '../../common/interfaces/interfaces';
 import { EntityUpdateBase, ServerMap } from '../serverInterfaces';
 import { createTrade, openClientTrade, removeTrader } from '../trade';
 import { addTrades, TradeDescription, vendingMachineTradeItems } from '../tradeItems';
@@ -7,10 +7,11 @@ import  * as inv from '../../common/inventory';
 import { lBartenderMessage } from '../localization/langMaps';
 import { pushUpdateEntityToClient, setEntityAnimation, updateEntityState, updateEntityVelocity } from '../entityUtils';
 import { createRandomDialogue, Dialogue, DialogueDesc } from '../dialogues';
-import { random } from 'lodash';
 import { World } from '../world';
 import { encryptInfo } from '../characterUtils';
 import { DefinedLocalization } from '../../common/localization';
+import { random } from '../../common/utils';
+import { Holiday } from '../../common/interfaces/commonInterfaces';
 
 const NPC_NAME = 'Whiskey Shot';
 const NPC_INFO_DEFAULT = 'IBjUroJcOSrm2cSij0UiIiKUNzdzJyd8KyuGNDR6LS3f2cXPx63KwqjDup+ckW07OztORj+DNxvXrSRMTExhXlJHQDpCOzXGrk93pKQAUhAIAyAAV6ACf/AAOAAcIAG3RIHQbwhMUmV8EAwEEJCr4QaAtjXPD/GAEMUARoREJLn4YSLo1CEFG1+IAc+Xj+A=';
@@ -23,8 +24,8 @@ const bartenderDialogue: Dialogue[] = [
 
 const bartenderDialogueFull: DialogueDesc = {
 	dialogs: bartenderDialogue,
-	minTime: 12,
-	maxTime: 16,
+	minTime: 30,
+	maxTime: 60,
 };
 
 export const alcoholTradeItems: TradeDescription[] = [
@@ -110,8 +111,8 @@ export function createNPCWhiskeyShot(waypoints: Point[], map: ServerMap, world: 
 				entity: npc,
 				flags: UpdateFlags.Info
 			};
-			for (let i = 0; i < region.clients.length; i++) {
-				pushUpdateEntityToClient(region.clients[i], update);
+			for (let i = 0; i < region.subClients.length; i++) {
+				pushUpdateEntityToClient(region.subClients[i], update);
 			}
 		}
 	};

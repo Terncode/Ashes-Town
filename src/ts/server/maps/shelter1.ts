@@ -3,13 +3,15 @@ import { pathTo } from '../paths';
 //import { sample } from 'lodash';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators } from './utils/mapUtils';
+import { addSpawnPointIndicators, mainMinimapMap } from './utils/mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
-import { TileType, MapType, WallType } from '../../common/interfaces';
+import { TileType, WallType } from '../../common/interfaces/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import { createHoverVoid, createSignWithText } from '../controllerUtils';
 import { WallController } from '../controllers';
+import { setFacingRight, setOverrideZ } from '../../common/entities/entityUtils';
+import { MapType } from '../../common/interfaces/commonInterfaces';
 //import { give } from '../controllerUtils';
 //import { give, createSign } from '../controllerUtils';
 //import { holdItem, unholdItem } from '../playerUtils';
@@ -17,7 +19,7 @@ import { WallController } from '../controllers';
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'shelter1.json'), 'utf8'));
 
 export function createShelter1(world: World): ServerMap {
-	const map = createServerMap('shelter1', MapType.Stable, 3, 2, TileType.None, MapUsage.Public);
+	const map = createServerMap('shelter1', MapType.Stable, 3, 2, mainMinimapMap(268, 2), TileType.None, MapUsage.Public, world);
 
 	map.spawnArea = rect(7.09375, 5, 1, 1);
 	map.tilesLocked = true;
@@ -124,31 +126,31 @@ export function createShelter1(world: World): ServerMap {
 
 	add(entities.shelterBunkBed2(19.8125, 5));
 	add(entities.shelterBunkBed2(19.8125, 8.375));
+	//	add(entities.shelterBunkBed2New(19.719, 4.167));
+	//	add(entities.shelterBunkBed2New(19.8125, 7.542));
 
-	add(entities.shelterNeon(5.53125, 4.125));
-	add(entities.shelterNeon(12.5, 4.125));
-	add(entities.shelterNeon(19.75, 4.125));
+	add(entities.neonH(5.53125, 4.125));
+	add(entities.neonH(12.5, 4.125));
+	add(entities.neonH(19.75, 4.125));
 
-	add(entities.neon2(7.0625, 11.5));
-	add(entities.neon3(9.78125, 11.5));
-	add(entities.neon2(19.0625, 11.5));
-	add(entities.neon3(16.78125, 11.5));
-	add(entities.neon3(4.78125, 11.5));
+	add(entities.neonV(6, 11.5));
+	add(entities.neonV(18, 11.5));
+	add(setFacingRight(entities.neonV(11, 11.5)));
+	add(setFacingRight(entities.neonV(18, 11.5)));
+	add(setFacingRight(entities.neonV(6, 11.5)));
 
 	add(entities.collider1x1nofly(3.84375, 8.25));
 
-	add(entities.shelterSofaLeft(9.5, 9.17));
-	add(entities.shelterSofaRight(6.125, 9.17));
-	add(entities.shelterSofaBack(6.25, 11.34));
-	add(entities.shelterSofaBack(10.53125, 11.34));
+	add(entities.shelterSofaRight(6.344, 11.34));
+	add(entities.shelterSofaLeft(10.625, 11.34));
 	add(entities.shelterTableBig(8.5, 9.375));
 	add(entities.radio2(8.5, 9.5));
 
 	add(entities.posterVictory2Tall2(12.40625, 4.125));
 	add(entities.posterVictoryTall2(19.3125, 9.125));
 
-	add(entities.fridge1(14.25, 4.5));
-	add(entities.fridge1(15.3125, 4.5));
+	add(entities.fridgeMediumCleanFront(14.25, 5));
+	add(entities.fridgeMediumCleanFront(15.3125, 5));
 	add(entities.powergenerator1(15.25, 8.375));
 
 	add(entities.toilet1(3.84375, 9.375));
@@ -160,19 +162,16 @@ export function createShelter1(world: World): ServerMap {
 	add(entities.safe1(14.65625, 9.75));
 	const y125 = 0.125;
 	add(entities.crate2B(18.96875, 10.459 + y125));
-	add(entities.crate3BSideTall(20.53125, 11.917 + y125));
+	add(setOverrideZ(entities.crate3BSide(20.53125, 11.917 + y125), 9));
 	add(entities.crate3ASide(20.53125, 11.917 + y125));
 	add(entities.crate1ATall(20.3125, 10.5 + y125));
 	add(entities.crate1B(20.25, 10 + y125));
 
-	add(entities.ammobox1greenTall2(18.8125, 9.67 + y125));
-	add(entities.ammobox1brownTall(18.8125, 9.67 + y125));
-	add(entities.ammobox1brown(18.8125, 9.67 + y125));
-	add(entities.ammobox1brownTall(20.15625, 10.917 + y125));
-	add(entities.ammobox1green(20.15625, 10.917 + y125));
-	add(entities.ammobox1556yellowTall2(18.8125, 9.67 + y125));
-	add(entities.ammobox1556whiteTall(18.8125, 9.67 + y125));
-	add(entities.ammobox1556whiteTall(20.15625, 10.917 + y125));
+	add(setOverrideZ(entities.ammoCrateBrownText(20.156, 11.042), 14));
+	add(entities.ammoCrateGreen(20.156, 11.042));
+	add(setOverrideZ(entities.ammoCrateGreenText(18.813, 9.833), 28));
+	add(setOverrideZ(entities.ammoCrateBrownText(18.813, 9.833), 14));
+	add(entities.ammoCrateBrown(18.813, 9.833));
 
 	const hvoid = createHoverVoid(world, map);
 	//false = V, true = H

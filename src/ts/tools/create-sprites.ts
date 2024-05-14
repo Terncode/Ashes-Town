@@ -34,6 +34,8 @@ import { openPsd, openPsdFiles } from './psd-utils';
 import { sheets, Sheet } from '../common/sheets';
 import { colorToCSS } from '../common/color';
 import { bitWriter } from '../common/bitUtils';
+import { REGION_HEIGHT, REGION_WIDTH } from '../common/constants';
+import { createCanvas } from 'canvas';
 
 // face markings
 const head0Indices = [0, 1, 2, 4, 7, 8, 9, 10, 12, 13, 14, 16, 18, 19, 20, 21, 22, 24, 26, 28, 30, 31, 33]; // regular (right facing)
@@ -47,6 +49,9 @@ const generatedPath = path.join(rootPath, 'src', 'ts', 'generated');
 const outputPath = path.join(rootPath, 'tools', 'output');
 const destPath = path.join(rootPath, 'tools', 'output', 'images');
 const ponyPath = path.join(sourcePath, 'pony');
+
+const mapsPath = path.join(sourcePath, 'maps');
+const mapsOutputPath = path.join(rootPath, 'tools', 'output', 'maps');
 
 const shadowPalette = [TRANSPARENT, BLACK];
 const isPng = matcher(/\.png$/);
@@ -1194,7 +1199,7 @@ function createTileSprites({ sprites, objects2 }: Result) {
 		{ name: 'grateTiles', file: 'grate-tiles.png', space: 1, alts: [] },
 		{ name: 'grass2Tiles', file: 'dirt-grass-2.png', space: 1, alts: ['dirt-grass-2-autumn.png'] },
 		{ name: 'grass2TilesWinter', file: 'dirt-grass-2-winter.png', space: 1, alts: [] },
-		{ name: 'roadTiles', file: 'road-tiles.png', space: 0, alts: ['road-tiles-autumn.png', 'road-tiles-winter.png'] },
+		{ name: 'roadTiles', file: 'road-tiles.png', space: 1, alts: ['road-tiles-autumn.png', 'road-tiles-winter.png'] },
 		{ name: 'concreteTiles', file: 'concrete-tiles.png', space: 1, alts: [] },
 		{ name: 'saloonWoodTiles', file: 'wood-saloon-tiles.png', space: 1, alts: [] },
 		{ name: 'tiledfloor', file: 'tiled-floor-white.png', space: 1, 
@@ -1264,12 +1269,9 @@ function createTileSprites({ sprites, objects2 }: Result) {
 	const cave = openPng(path.join(sourcePath, 'tiles', 'cave-walls.png'));
 	const cavePalette = createPaletteFromList([cave]);
 	
-	const stable = openPng(path.join(sourcePath, 'tiles', 'stable-walls.png'));
-	const stablePalette = createPaletteFromList([stable]);
 
 	createCliffs('cliffs_grass', cliffs, [cliffsPalette, cliffsPaletteAutumn, cliffsPaletteWinter]);
 	createCliffs('cave_walls', cave, [cavePalette]);
-	createCliffs('stable_walls', stable, [stablePalette]);
 
 	function createCliffs(baseName: string, canvas: ExtCanvas, palettes: number[][]) {
 		function addCliffSprite(name: string, x: number, y: number, w = 1, h = 1) {
@@ -1461,6 +1463,36 @@ export function createSprites(log: boolean) {
 
 	// Other exports
 	saveCanvasAsRaw(path.join(outputPath, 'pony2.raw'), ponySheet2.image);
+
+	chunkifyMaps();
+}
+
+
+export async function chunkifyMaps() {
+	mkdir(mapsOutputPath);
+	const chunks: Promise<void>[] = [];
+	getPngs(mapsPath).forEach(f => {
+		const [_, name ] = /^([A-z0-9\-]+).png$/.exec(f)!;
+		const dir = path.join(mapsOutputPath, name);
+		mkdir(dir);
+		const canvas = imageToCanvas(loadImage(path.join(mapsPath, f)));
+		for (let y = 0, yy = 0; y < canvas.height; y += REGION_HEIGHT, yy++) {
+			for (let x = 0, xx = 0; x < canvas.width; x += REGION_WIDTH, xx++) {
+				const chunkCanvas = createCanvas(REGION_WIDTH, REGION_HEIGHT);
+				const ctx = chunkCanvas.getContext('2d')!;
+				ctx.drawImage(canvas, -x, -y);
+				const stream = (chunkCanvas as any).createPNGStream();
+				const out = fs.createWriteStream(path.join(dir, `${x}-${y}.png`));
+
+				stream.pipe(out);
+				chunks.push(new Promise((resolve, reject) => {
+					out.on('finish', resolve);
+					out.on('error', reject);
+				}));
+			}
+		}
+	})
+	await Promise.all(chunks);
 }
 
 if (require.main === module) {

@@ -90,7 +90,7 @@ h1(focusTitle) {{getLang(langApp.lAccSettings)}}
 					p {{getLang(langApp.lSupRewardList)}}
 					ul
 						li(*ngFor="let r of supporterRewards")
-							| {{getLang(r)}}
+							.span([innerHTML]="url(getLang(r))")
 
 				p(*ngIf="supporter > 0")
 					| {{getLang(langApp.lSupChatColor1a)}} <code>/ss hello</code> {{getLang(langApp.lSupChatColor1b)}}

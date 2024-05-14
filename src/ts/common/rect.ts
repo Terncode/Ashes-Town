@@ -1,4 +1,4 @@
-import { Rect, Point, Sprite } from './interfaces';
+import { Rect, Point, Sprite } from './interfaces/interfaces';
 import { intersect } from './utils';
 
 export function rect(x: number, y: number, w: number, h: number): Rect {

@@ -48,7 +48,7 @@ export const lUpdateNotif2 = DefinedLocalization.define({
 });
 export const lErrorAssets = DefinedLocalization.define({
 	default: 'Failed to load game assets',
-	ru: 'Неудалось загрузить игровые ресурсы',
+	ru: 'Не удалось загрузить игровые ресурсы',
 });
 export const lToRetry = DefinedLocalization.define({
 	default: 'to retry',
@@ -56,7 +56,7 @@ export const lToRetry = DefinedLocalization.define({
 });
 export const lErrorWebgl1 = DefinedLocalization.define({
 	default: 'Failed to create WebGL context. Your graphics card drivers or browser are outdated or graphics',
-	ru: 'Неудалось загрузить WebGL. Ваша видеокарта или браузер устарели или аппаратное ускорение браузера',
+	ru: 'Не удалось загрузить WebGL. Ваша видеокарта или браузер устарели или аппаратное ускорение браузера',
 });
 export const lErrorWebgl2 = DefinedLocalization.define({
 	default: 'acceleration is disabled. Go to',

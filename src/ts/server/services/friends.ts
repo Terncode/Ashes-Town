@@ -1,8 +1,8 @@
-import { NotificationFlags, FriendStatusFlags, FriendStatusData } from '../../common/interfaces';
+import { NotificationFlags, FriendStatusFlags, FriendStatusData } from '../../common/interfaces/interfaces';
 import { HOUR, FRIENDS_LIMIT } from '../../common/constants';
-import { AccountFlags } from '../../common/adminInterfaces';
+import { AccountFlags } from '../../common/interfaces/adminInterfaces';
 import { getSupData, hasFlag } from '../../common/utils';
-import { IClient } from '../serverInterfaces';
+import { IClient, IClientService } from '../serverInterfaces';
 import { addFriend, removeFriend } from '../accountUtils';
 import { saySystem } from '../chat';
 import { logger } from '../logger';
@@ -31,19 +31,19 @@ export function toFriendOnline(client: IClient): FriendStatusData {
 		accountName: client.accountName,
 		status: FriendStatusFlags.Online,
 		entityId: client.pony.id,
-		crc: client.pony.crc,
+		__crc: client.pony.__crc,
 		name: client.pony.name,
 		nameBad: client.pony.nameBad,
 		info: client.pony.infoSafe,
 	};
 }
 
-export function toFriendOffline(client: IClient): FriendStatusData {
+export function toFriendOffline(client: IClient, mod: boolean): FriendStatusData {
 	return {
 		accountId: client.accountId,
 		accountName: client.accountName,
 		status: FriendStatusFlags.None,
-		entityId: 0,
+		entityId: mod ? 0 : client.pony.id,
 	};
 }
 
@@ -54,15 +54,15 @@ export function toFriendRemove(client: IClient): FriendStatusData {
 	};
 }
 
-export function toFriend(client: IClient): FriendStatusData {
+export function toFriend(client: IClient, mod: boolean): FriendStatusData {
 	if (client.isConnected()) {
 		return toFriendOnline(client);
 	} else {
-		return toFriendOffline(client);
+		return toFriendOffline(client, mod);
 	}
 }
 
-export class FriendsService {
+export class FriendsService implements IClientService {
 	private limiter = new ActionLimiter(REJECTED_TIMEOUT, REJECTED_LIMIT);
 	private pending = new Map<string, Set<string>>();
 	constructor(
@@ -174,8 +174,8 @@ export class FriendsService {
 		friend.friendsCRC = undefined;
 		this.removePending(client, friend);
 		this.notificationService.removeNotification(friend, notificationId);
-		client.updateFriends([toFriend(friend)], false);
-		friend.updateFriends([toFriend(client)], false);
+		client.updateFriends([toFriend(friend, !!client.mod)], false);
+		friend.updateFriends([toFriend(client, !!friend.mod)], false);
 		updateEntityPlayerState(client, friend.pony);
 		updateEntityPlayerState(friend, client.pony);
 	}

@@ -7,8 +7,8 @@ import { HASH } from '../../generated/hash';
 import {
 	AccountData, UpdateAccountData, AccountSettings, GameStatus, SocialSiteInfo, PonyObject, JoinResponse,
 	OAuthProvider, EntitiesEditorInfo, FriendData, PalettePonyInfo, HiddenPlayer, RoleState, AccountDataFlags, WorldMapFileData
-} from '../../common/interfaces';
-import { createDefaultPony, syncLockedPonyInfo, mockPaletteManager } from '../../common/ponyInfo';
+} from '../../common/interfaces/interfaces';
+import { createDefaultPony, syncLockedPonyInfo } from '../../common/ponyInfo';
 import { removeById, observableToPromise, delay, computeFriendsCRC, parseISODate, createValidBirthDate, attachDebugMethod, findById, isErrorAlike, isNullUndefined, hasFlag } from '../../common/utils';
 import { getModState, getSupporterInviteLimit, getCharacterLimit } from '../../common/accountUtils';
 import {
@@ -27,17 +27,17 @@ import { canUseTag } from '../../common/tags';
 import * as moment from 'moment';
 import { definedLocalization } from '../../client/gameUtils';
 import { Changelog } from '../../generated/changelog/changelog';
-import { symModelFriends, symPonyInfo, symModelSavePony } from '../../common/symbols';
 import { GameService } from './gameService';
 import { PonyTownGame } from '../../client/game';
-import { decipherPonyObjects } from '../../common/entityUtils';
+import { decipherPonyObjects } from '../../common/entities/entityUtils';
+import { mockPaletteManager } from '../../common/paletteManager';
 
 
 export interface Friend extends FriendData {
 	entityId: number;
-	crc: number;
+	__crc: number;
 	online: boolean;
-	[symPonyInfo]: PalettePonyInfo | undefined;
+	__ponyInfo: PalettePonyInfo | undefined;
 	actualName: string;
 }
 
@@ -79,7 +79,7 @@ export function createDefaultPonyObject(): PonyObject {
 		id: '',
 		name: '',
 		info: '',
-		[symPonyInfo]: createDefaultPony(),
+		__ponyInfo: createDefaultPony(),
 	};
 }
 
@@ -96,12 +96,14 @@ export function compareFriends(a: Friend, b: Friend) {
 	return a.online !== b.online ? (a.online ? -1 : 1) : a.accountName.localeCompare(b.accountName);
 }
 
+const mapCache = new Map<string, HTMLImageElement>();
+
 @Injectable({ providedIn: 'root' })
 export class Model {
 	loading = true;
 	loadingError?: string;
-	account?: AccountData;
-	ponies: PonyObject[] = [];
+	__account?: AccountData;
+	__ponies: PonyObject[] = [];
 	pending = false;
 	sites: SocialSiteInfo[] = [noneSite];
 	accountPromise!: Promise<AccountData | undefined>;
@@ -115,12 +117,12 @@ export class Model {
 	updating = false;
 	updatingTakesLongTime = false;
 	suffix = '';
-	[symModelFriends]: Friend[] | undefined = undefined;
+	__friends: Friend[] | undefined = undefined;
 	private gameService?: GameService;
 	private lastChangelog: {lang: string, changelog?: Changelog} = {
 		lang: '',
 	};
-	private _pony: PonyObject = createDefaultPonyObject();
+	private __pony: PonyObject = createDefaultPonyObject();
 	constructor(
 		private http: HttpClient,
 		private router: Router,
@@ -155,13 +157,13 @@ export class Model {
 	}
 	private initialize() {
 		this.loading = true;
-		this.account = undefined;
+		this.__account = undefined;
 		this.loadingError = undefined;
 		this.accountAlert = undefined;
-		this.ponies = [];
-		this[symModelFriends] = undefined;
+		this.__ponies = [];
+		this.__friends = undefined;
 		this.sites = [noneSite];
-		this._pony = createDefaultPonyObject();
+		this.__pony = createDefaultPonyObject();
 		this.storage.setItem('bid', this.storage.getItem('bid') || randomString(20));
 		this.accountPromise = this.initializeAccount();
 	}
@@ -182,20 +184,20 @@ export class Model {
 					modStatus.mod = getModState(account);
 					modStatus.check = account.check;
 				} catch { }
-				this.account = account;
-				if (this.account.settings.language) {
-					definedLocalization.setLang(this.account.settings.language);
+				this.__account = account;
+				if (this.__account.settings.language) {
+					definedLocalization.setLang(this.__account.settings.language);
 				}
 				this.sites = [noneSite, ...(account.sites || []).map(toSocialSiteInfo)];
-				if (this.account.ponies) {
-					this.account.ponies = decipherPonyObjects(this.account.ponies);
+				if (this.__account.ponies) {
+					this.__account.ponies = decipherPonyObjects(this.__account.ponies);
 				}
 
-				this.ponies = account.ponies ? account.ponies.sort(comparePonies) : [];
-				this[symModelFriends] = undefined;
+				this.__ponies = account.ponies ? account.ponies.sort(comparePonies) : [];
+				this.__friends = undefined;
 
-				let defaultPony = getDefaultPony(this.ponies);
-				if (this.ponies.length === 0) {
+				let defaultPony = getDefaultPony(this.__ponies);
+				if (this.__ponies.length === 0) {
 					defaultPony.name = NEW_ACCOUNT_PONY_NAME;
 				}
 				this.selectPony(defaultPony);
@@ -234,15 +236,15 @@ export class Model {
 	private fetchFriends() {
 		this.getFriends()
 			.then(friends => {
-				this[symModelFriends] = friends.map(f => ({
+				this.__friends = friends.map(f => ({
 					...f,
 					online: false,
 					entityId: 0,
-					crc: 0,
-					[symPonyInfo]: f.pony && decodePonyInfo(decipherString(f.pony), mockPaletteManager) || undefined,
+					__crc: 0,
+					__ponyInfo: f.pony && decodePonyInfo(decipherString(f.pony), mockPaletteManager) || undefined,
 					actualName: '',
 				})).sort(compareFriends);
-				for (const friend of this[symModelFriends]!) {
+				for (const friend of this.__friends!) {
 					delete friend.pony;
 				}
 			})
@@ -271,10 +273,10 @@ export class Model {
 		return undefined;
 	}
 	get characterLimit() {
-		return this.account ? getCharacterLimit(this.account) : 0;
+		return this.__account ? getCharacterLimit(this.__account) : 0;
 	}
 	get supporterInviteLimit() {
-		return this.account ? getSupporterInviteLimit(this.account) : 0;
+		return this.__account ? getSupporterInviteLimit(this.__account) : 0;
 	}
 	get mod() {
 		return modStatus.mod;
@@ -283,22 +285,22 @@ export class Model {
 		return modStatus.check;
 	}
 	get pony() {
-		return this._pony;
+		return this.__pony;
 	}
 	get supporter() {
-		return this.account && this.account.supporter;
+		return this.__account && this.__account.supporter;
 	}
 	get missingBirthdate() {
-		return !!this.account && !this.account.birthdate;
+		return !!this.__account && !this.__account.birthdate;
 	}
 	get age() {
-		if (this.account) {
-			if (this.account.birthyear) {
+		if (this.__account) {
+			if (this.__account.birthyear) {
 				const year = new Date().getFullYear();
-				return year - this.account.birthyear;
+				return year - this.__account.birthyear;
 			}
-			if (this.account.birthdate) {
-				const { day, month, year } = parseISODate(this.account.birthdate);
+			if (this.__account.birthdate) {
+				const { day, month, year } = parseISODate(this.__account.birthdate);
 				const date = createValidBirthDate(day, month, year);
 				if (!date) return undefined;
 				return moment().diff(date, 'years');
@@ -313,12 +315,12 @@ export class Model {
 		return true;
 	}
 	updatePonyObjectState(game: PonyTownGame) {
-		if (!this.gameService || !game.player || !game.playerCharId)
+		if (!this.gameService || !game.__player || !game.__playerCharId)
 			return;
 
 		const serverId = this.gameService.server?.id;
 		if (serverId) {
-			const foundPony = findById(this.ponies, game.playerCharId);
+			const foundPony = findById(this.__ponies, game.__playerCharId);
 			if (foundPony) {
 				if (!foundPony.states) {
 					foundPony.states = {};
@@ -328,9 +330,9 @@ export class Model {
 						hold: 0,
 					};
 				}
-				foundPony.states[serverId].hold = game.player.hold;
-				if (this._pony.id === game.playerCharId) { // TOFIX: Check why object is not cloned
-					this._pony.states = foundPony.states;
+				foundPony.states[serverId].hold = game.__player.hold;
+				if (this.__pony.id === game.__playerCharId) { // TOFIX: Check why object is not cloned
+					this.__pony.states = foundPony.states;
 				}
 				//foundPony.states[serverId].health = game.player.healthBar!.health || 100;
 			}
@@ -338,12 +340,12 @@ export class Model {
 	}
 
 	computeFriendsCRC() {
-		return this[symModelFriends] ? computeFriendsCRC(this[symModelFriends]!.map(f => f.accountId)) : 0;
+		return this.__friends ? computeFriendsCRC(this.__friends!.map(f => f.accountId)) : 0;
 	}
 	parsePonyObject(pony: PonyObject): PonyObject {
 		try {
 			const ponyInfo = decompressPonyString(pony.info, true);
-			return { [symPonyInfo]: ponyInfo, ...pony };
+			return { __ponyInfo: ponyInfo, ...pony };
 		} catch (error) {
 			if (isErrorAlike(error)) {
 				this.errorReporter.reportError(error, { ponyInfo: pony.info });
@@ -356,8 +358,8 @@ export class Model {
 	}
 	selectPony(pony: PonyObject) {
 		const copy = this.parsePonyObject(pony);
-		copy[symPonyInfo] && syncLockedPonyInfo(copy[symPonyInfo]!);
-		this._pony = copy;
+		copy.__ponyInfo && syncLockedPonyInfo(copy.__ponyInfo!);
+		this.__pony = copy;
 	}
 	// account
 	signIn(provider: OAuthProvider) {
@@ -391,6 +393,32 @@ export class Model {
 	getWorldMaps() {
 		return this.post<WorldMapFileData[]>('api1/world-maps', {}, true);
 	}
+	async getMapTile(type: string, x: number, y: number) {
+		const key = `${type}-${x}-${y}`;
+		const img = mapCache.get(key);
+		if (img) {
+			return img;
+		}
+		const { headers, params } = this.getRequestOptions();
+		const res = await fetch(`/api/game/map-tile/${version}/${type}/${x}-${y}.png?${params.toString()}`, {
+			headers, cache: DEVELOPMENT ? 'no-cache' : 'force-cache'
+		});
+		if (!res.ok  || res.status >= 300 || res.status < 200) {
+			throw new Error(`Unable to load chunk ${x}-${y} ${res.status}`);
+		}
+
+		const blob = await res.blob();
+		const url = URL.createObjectURL(blob);
+		const image = new Image();
+		return new Promise<HTMLImageElement>((resolve, reject) => {
+			image.addEventListener('load', () => {
+				mapCache.set(key, image);
+				resolve(image);
+			});
+			image.addEventListener('error', reject);
+			image.src = url;
+		});
+	}
 	getCacheMaps() {
 		return this.post<WorldMapFileData[]>('api1/world-editor-cache', {}, true);
 	}
@@ -402,17 +430,17 @@ export class Model {
 	}
 	updateAccount(account: Partial<UpdateAccountData>) {
 		return this.post<AccountData>('/api/account-update', { account })
-			.then(a => merge(this.account, a));
+			.then(a => merge(this.__account, a));
 	}
 	saveSettings(settings: AccountSettings) {
 		return this.post<AccountData>('/api/account-settings', { settings })
-			.then(a => merge(this.account, a));
+			.then(a => merge(this.__account, a));
 	}
 	removeSite(siteId: string) {
 		return this.post('/api/remove-site', { siteId })
 			.then(() => {
-				if (this.account && this.account.sites) {
-					removeById(this.account.sites, siteId);
+				if (this.__account && this.__account.sites) {
+					removeById(this.__account.sites, siteId);
 				}
 			});
 	}
@@ -421,7 +449,7 @@ export class Model {
 	}
 	verifyAccount() {
 		const verificationId = this.storage.getItem('vid');
-		const accountId = this.account && this.account.id || '---';
+		const accountId = this.__account && this.__account.id || '---';
 
 		if (!this.loading && verificationId && accountId !== verificationId) {
 			this.initialize();
@@ -434,7 +462,7 @@ export class Model {
 		return this.post<FriendData[]>('/api/get-friends', {});
 	}
 	// ponies
-	[symModelSavePony](pony: PonyObject, fast = false) {
+	__savePony(pony: PonyObject, fast = false) {
 		return Promise.resolve()
 			.then(() => {
 				if (this.pending) {
@@ -448,11 +476,11 @@ export class Model {
 					throw new Error(NAME_ERROR);
 				}
 
-				if (pony[symPonyInfo]) {
-					pony.info = compressPonyString(pony[symPonyInfo]!);
+				if (pony.__ponyInfo) {
+					pony.info = compressPonyString(pony.__ponyInfo!);
 				}
 
-				const { id, name, desc, site, tag, info, hideSupport, respawnAtSpawn } = pony;
+				const { id, name, desc, site, tag, info: info, hideSupport, respawnAtSpawn } = pony;
 
 				if (!fast) {
 					this.pending = true;
@@ -475,13 +503,13 @@ export class Model {
 				}
 
 				if (pony.id) {
-					removeById(this.ponies, pony.id);
+					removeById(this.__ponies, pony.id);
 				} else {
-					this.account!.characterCount++;
+					this.__account!.characterCount++;
 				}
 
-				this.ponies.push(newPony);
-				this.ponies.sort(comparePonies);
+				this.__ponies.push(newPony);
+				this.__ponies.sort(comparePonies);
 
 				if (this.pony === pony) {
 					this.selectPony(newPony);
@@ -494,40 +522,40 @@ export class Model {
 	removePony(pony: PonyObject) {
 		return this.post('/api/pony/remove', { id: pony.id })
 			.then(() => {
-				removeById(this.ponies, pony.id);
-				this.account!.characterCount--;
+				removeById(this.__ponies, pony.id);
+				this.__account!.characterCount--;
 
 				if (this.pony === pony) {
-					this.selectPony(getDefaultPony(this.ponies));
+					this.selectPony(getDefaultPony(this.__ponies));
 				}
 			});
 	}
 	loadPonies() {
 		return this.getAccountCharacters()
 			.then(ponies => {
-				if (this.account) {
-					this.account.ponies = ponies || [];
-					decipherPonyObjects(this.account.ponies);
-					this.ponies = this.account.ponies.sort(comparePonies);
+				if (this.__account) {
+					this.__account.ponies = ponies || [];
+					decipherPonyObjects(this.__account.ponies);
+					this.__ponies = this.__account.ponies.sort(comparePonies);
 				}
 			});
 	}
 	sortPonies() {
-		this.ponies.sort(comparePonies);
+		this.__ponies.sort(comparePonies);
 	}
 	// game
 	status(short: boolean): Promise<GameStatus> {
 		let age = 6;
 
-		if (this.account) {
+		if (this.__account) {
 			const now = new Date();
 			const currentYear = now.getFullYear();
 			const currentMonth = now.getMonth() + 1;
 
-			if (this.account.birthyear) {
-				age = currentYear - this.account.birthyear;
-			} else if (this.account.birthdate) {
-				const [year, month] = this.account.birthdate.split('-');
+			if (this.__account.birthyear) {
+				age = currentYear - this.__account.birthyear;
+			} else if (this.__account.birthdate) {
+				const [year, month] = this.__account.birthdate.split('-');
 				const before = parseInt(month, 10) > currentMonth;
 				age = Math.max(0, currentYear - parseInt(year, 10) - (before ? 1 : 0));
 			}
@@ -539,6 +567,9 @@ export class Model {
 			.set('t', (Date.now() % 0x10000).toString(16));
 
 		return observableToPromise(this.http.get<GameStatus>('/api2/game/status', { params }));
+	}
+	sync(): Promise<unknown> {
+		return observableToPromise(this.http.get('/api2/game/sync')).catch(() => undefined);
 	}
 	join(serverId: string, ponyId: string): Promise<JoinResponse> {
 		if (this.pending)
@@ -556,26 +587,28 @@ export class Model {
 			.finally(() => this.pending = false);
 	}
 	get supportWall() {
-		return this.account && !hasFlag(this.account.flags, AccountDataFlags.PastSupporter) &&
-		!isNullUndefined(this.account.supporterAccessOnly) ? (this.account.supporter ?? -0xf) < this.account.supporterAccessOnly : false;
+		return this.__account && !hasFlag(this.__account.flags, AccountDataFlags.PastSupporter) &&
+		!isNullUndefined(this.__account.supporterAccessOnly) ? (this.__account.supporter ?? -0xf) < this.__account.supporterAccessOnly : false;
 	}
 
 	private post<T = void>(url: string, data: any, authenticate = true): Promise<T> {
 		if (authenticate) {
-			if (!this.account) {
+			if (!this.__account) {
 				return Promise.reject(new Error(NOT_AUTHENTICATED_ERROR));
 			}
 
-			const accountId = this.account.id + this.suffix;
-			const accountName = this.account.name + this.suffix;
+			const accountId = this.__account.id + this.suffix;
+			const accountName = this.__account.name + this.suffix;
 			data = { accountId, accountName, ...data };
 		}
 
-		const params = new HttpParams()
-			.set('t', (Date.now() % 0x10000).toString(16));
-		const headers = new HttpHeaders({ 'api-version': HASH, 'api-bid': this.storage.getItem('bid') || '-' });
-
-		return observableToPromise(this.http.post<T>(url, data, { params, headers }));
+		const { headers, params } = this.getRequestOptions();
+		return observableToPromise(this.http.post<T>(url, data, { params, headers: new HttpHeaders(headers) }));
+	}
+	getRequestOptions() {
+		const params = new HttpParams().set('t', (Date.now() % 0x10000).toString(16));
+		const headers = { 'api-version': HASH, 'api-bid': this.storage.getItem('bid') || '-' };
+		return { params, headers };
 	}
 
 }

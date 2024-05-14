@@ -1,24 +1,25 @@
 import * as fs from 'fs';
-import { /*sample, */ random } from 'lodash';
 import * as entities from '../../common/entities';
 import { pathTo } from '../paths';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
 import {
-	addSpawnPointIndicators, generateTileIndicesAndCollidersAndWaterMap, removePonies, worldForTemplates, createRadroach, removeSeasonalObjects
+	addSpawnPointIndicators, generateTileIndicesAndCollidersAndWaterMap, removePonies, worldForTemplates, createRadroach, removeSeasonalObjects, mainMinimapMap, createAddToMap, cycleEntity
 } from './utils/mapUtils';
 import { serverMapInstanceFromTemplate, createServerMap, copyMapTiles, deserializeMap } from '../serverMap';
-import { TileType, MapType, MapFlags, Season, Holiday, ServerFlags } from '../../common/interfaces';
+import { TileType, MapFlags, ServerFlags } from '../../common/interfaces/interfaces';
 import { rect } from '../../common/rect';
-import { /*createAddLight, createSignWithText, createBoxOfLanterns*/ createWoodenFenceMaker } from '../controllerUtils';
+import { createCoolDownGive, createWoodenFenceMaker } from '../controllerUtils';
 import { setEntityName, updateEntityOptions, setEntityAnimation } from '../entityUtils';
-//import { tileWidth, tileHeight } from '../../common/constants';
 import { LightController, UpdateController } from '../controllers';
 import { resetRegionUpdates } from '../serverRegion';
-import { point } from '../../common/utils';
+import { point, random, sample } from '../../common/utils';
 import { ParticleRadiationAnimation } from '../../common/entities';
-import { partyhouse, pierBridge, tent2blue, woodenbridge, tent3 } from '../mapBuildings';
+import { partyhouse, pierBridge, tentTriangle, bridgeWood, tentLong, xmasTree } from '../mapBuildings';
 import { getNextToyOrExtra } from '../toysServer';
+import { Season, Holiday, MapType } from '../../common/interfaces/commonInterfaces';
+import { setOverrideZ } from '../../common/entities/entityUtils';
+import { isNight } from '../../common/timeUtils';
 
 const islandMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'island.json'), 'utf8'));
 
@@ -78,37 +79,22 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		createEyes(14.781, 19.333);
 		createEyes(15.469, 17.417);
 		createEyes(16.5, 20.083);
-		add(entities.jacko90(40.531, 26.125));
-		add(entities.jacko75(17.219, 46.5));
-		add(entities.jacko78(29.906, 20));
+		add(setOverrideZ(entities.jackoOnNoCollider(40.531, 26.125), 89));
+		add(setOverrideZ(entities.jackoOnNoCollider(29.906, 20), 75));
+		add(setOverrideZ(entities.jackoOnNoCollider(17.219, 46.5), 71));
 	}
 
 	if (isChristmas || isNewYears) {
-		add(entities.pinexmas(27.09375, 26.875));
-		add(entities.pinexmasstump(27.1875, 25.625));
-		add(entities.xmasLight(25.031, 25.5));
-		add(entities.xmasLight(26.813, 22.458));
-		add(entities.xmasLight(26.344, 24.167));
-		add(entities.xmasLight(26.844, 19.667));
-		add(entities.xmasLight(25.719, 23.333));
-		add(entities.xmasLight(27.656, 23.917));
-		add(entities.xmasLight(27.5, 21.417));
-		add(entities.xmasLight(26.25, 21.083));
-		add(entities.xmasLight(27.219, 26.208));
-		add(entities.xmasLight(26.344, 25.667));
-		add(entities.xmasLight(25.844, 25.875));
-		add(entities.xmasLight(28.594, 25.750));
-		add(entities.xmasLight(28.031, 24.083));
-		add(entities.xmasLight(27.594, 25.625));
-		add(entities.xmasLight(27.469, 19.958));
-		add(entities.xmasLight(28.406, 23.542));
-		add(entities.xmasLight(29.125, 25.167));
-		add(entities.xmasLight(27.969, 22.167));
+		xmasTree(27.25, 26.875, add);
 		add(entities.giftPilePine(27.0625, 26.917));
 		add(entities.giftPile1(36.3125, 26.125));
-		add(entities.giftPile4(33.25, 19.875));
+		add(entities.giftPile4(32.500, 19.5));
 		add(entities.giftPile5(21.1875, 26.375));
 		add(entities.gift3(37.25, 38.25));
+		add(entities.gift6(34.5, 19.375));
+		add(entities.giftBig1(33.75, 19.25));
+
+		add(entities.mistletoe(16.406, 16.5));
 	}
 
 	if (isAutumn) {
@@ -166,16 +152,17 @@ export function updateIslandMapSeason(world: World, map: ServerMap, season: Seas
 export function createIslandMap(world: World, instanced: boolean, template = false): ServerMap {
 	if (!template && !islandMapTemplate) {
 		islandMapTemplate = createIslandMap(worldForTemplates, false, true);
+		(islandMapTemplate as any).world = world;
 	}
 
 	const map = (instanced && islandMapTemplate) ?
 		serverMapInstanceFromTemplate(islandMapTemplate) :
-		createServerMap('island', MapType.Island, 7, 7, TileType.Water, instanced ? MapUsage.Party : MapUsage.Public);
+		createServerMap('island', MapType.Island, 7, 7, mainMinimapMap(0, 95), TileType.Water, instanced ? MapUsage.Party : MapUsage.Public, world);
 
 	map.usage = instanced ? MapUsage.Party : MapUsage.Public;
 	map.spawnArea = rect(38.6875, 35.875, 1.5, 0.5);
 	map.flags |= MapFlags.EdibleGrass | MapFlags.EditableEntitiesFire;
-	map.spawns.set('house', rect(38, 27, 2, 1));
+	map.spawns.set('house', rect(38.46875, 27, 2, 1));
 
 	if (islandMapTemplate) {
 		copyMapTiles(map, islandMapTemplate);
@@ -183,8 +170,7 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 		deserializeMap(map, islandMapData);
 	}
 
-	const add = (entity: ServerEntity) => world.addEntity(entity, map);
-	const addEntities = (entities: ServerEntity[]) => entities.map(add);
+	const { addScreen, addWorld: add } = createAddToMap(world, map);
 
 	const addRadiationParticle = (x: number, y: number) => {
 		const entity = add(entities.particlesRadiation(x, y));
@@ -220,6 +206,12 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 		addRadiationParticle(x + 0.938 + rand, y + rand);
 	};
 
+	//const bookTypesGreenRed = [
+	//	entities.bookHeldGreen, entities.bookHeldRed
+	//].map(e => e.type);
+	const bookTypesBluePurple = [
+		entities.bookHeldBlue, entities.bookHeldPurple
+	].map(e => e.type);
 
 	add(entities.crate1A(29.6875, 19.959));
 	add(entities.crate1BTall(29.84375, 20));
@@ -227,7 +219,7 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	add(entities.crateCover2Tall(29.84375, 20));
 	add(entities.crateCover3(30.625, 19.125));
 
-	add(entities.crate2ATall(31.65625, 18.75));
+	add(setOverrideZ(entities.crate2A(31.65625, 18.75), 9));
 	add(entities.crate3B(31.65625, 18.75));
 
 	add(entities.crate1A(32.906, 19.417));
@@ -260,48 +252,87 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	add(entities.barrelburied1(6.65625, 21.75));
 	addRadiationParticles(6.65625 - 0.5, 21.75 - 0.46);
 
-	/*const boxOfGuns = add(entities.boxGuns(30.71875, 19.875));
-	setEntityName(boxOfGuns, 'Box of guns!');
-
-	const boxOfExplosives = add(entities.boxExplosives(34.03125, 19.75));
-	setEntityName(boxOfExplosives, 'Box of explosives!');*/
-
 	partyhouse(35.40625, 25.625, map, add);
 	add(entities.triggerHouseDoor(39.40625, 25.75)).trigger = (_, client) => goToMap(world, client, 'house');
 
 	add(entities.mmInbox2(133.3125, 16.0417));
-
-	/*add(createBoxOfLanterns(29.5, 25.75));
-
-	const boxOfFruits = add(entities.boxFruits(40.375, 18.75));
-	setEntityName(boxOfFruits, 'Box of fruits');
-
-	const types = entities.stashEntities.map(e => e.type);
-
-	const itemSign = add(entities.signQuest(24.41, 25.00));
-	itemSign.interact = (_, client) => {
-		const index = types.indexOf(client.pony.options!.hold || 0);
-		holdItem(client.pony, types[(index + 1) % types.length]);
-	};
-	setEntityName(itemSign, 'Item stash');*/
-
-	/*const addTorch = createAddLight(world, map, entities.torch);
-
-	addTorch(25.00, 24.00);*/
 
 	add(entities.lanternOn(27.0625, 16.625));
 	add(entities.lanternOn(17.78125, 47.5));
 	add(entities.lanternOn(33.03125, 46.875));
 
 	//pier
-	pierBridge(37.34375, 31.209, false, true, add);
-	add(entities.triggerBoat(39.25, 38.9375)).interact = (_, client) => goToMap(world, client, 'main', 'harbor');
-	add(entities.lanternOn(40.09375, 38.75));
-	//island
-	addEntities(entities.tree(34.09375, 45.875, 0));
-	tent2blue(30.9375, 46, add);
+	pierBridge(37.34375, 31.17, false, false, true, add);
+	function boatToIsland (x:number, y:number) {
+		addScreen(entities.boatToIslandFloorIsland(x + 293, y + 19));
+		addScreen(entities.boatToIslandBase(x + 111, y + 52));
+		addScreen(entities.boatToIslandBase2(x + 198, y + 83));
+		addScreen(entities.boatToIslandOverlay(x + 255, y + 83));
+		addScreen(entities.boatToIslandTop(x + 306, y + 42));
+		addScreen(entities.boatToIslandTire(x + 284, y + 87));
+		addScreen(entities.boatToIslandTire(x + 317, y + 86));
 
-	woodenbridge(19, 35.584, add);
+		addScreen(entities.boatToIslandWake(x + 220, y + 46));
+
+		addScreen(entities.collider1x1NEnofly(x + 65, y + 50));
+		addScreen(entities.collider1x1NEnofly(x + 91, y + 69));
+		addScreen(entities.collider1x1NEnofly(x + 105, y + 80));
+
+		addScreen(entities.collider1x1SEnofly(x + 67, y + 27));
+		addScreen(entities.collider1x1SEnofly(x + 91, y + 9));
+
+		addScreen(entities.collider3x1nofly(x + 131, y + 83));
+		addScreen(entities.collider3x1nofly(x + 227, y + 83));
+		addScreen(entities.collider3x1nofly(x + 131, y + 4));
+		addScreen(entities.collider3x3nofly(x + 159, y + 4));
+		addScreen(entities.collider3x1nofly(x + 159, y + 68));
+		addScreen(entities.collider3x3nofly(x + 108, y + 19));
+		addScreen(entities.collider2x1nofly(x + 321, y + 83));
+		addScreen(entities.collider1x3nofly(x + 353, y + 12));
+		addScreen(entities.collider1x3nofly(x + 329, y + 12));
+		addScreen(entities.collider1x1nofly(x + 329, y + 4));
+		addScreen(entities.collider1x1nofly(x + 353, y + 4));
+	}
+	boatToIsland(974, 894);
+	//boat
+	cycleEntity({
+		entity: {
+			entity: entities.saloonLightInsideSquare,
+			x: 34.5,
+			y: 35,
+		},
+		otherEntity: {
+			entity: entities.dummy,
+			x: 34.5,
+			y: 35,
+		}
+	}, world, map, (_delta, time) => isNight(time));
+	cycleEntity({
+		entity: {
+			entity: entities.saloonLightInsideSquare,
+			x: 34.5,
+			y: 38.25,
+		},
+		otherEntity: {
+			entity: entities.dummy,
+			x: 34.5,
+			y: 38.25,
+		}
+	}, world, map, (_delta, time) => isNight(time));
+	addScreen(entities.trigger1x4(1198, 892)).interact = (_, client) => goToMap(world, client, 'main', 'harbor');
+	//add(entities.lanternOn(40.09375, 38.75));
+	//island
+	add(entities.tree(34.09375, 45.875, 0));
+	tentTriangle(30.9375, 46, 'blue', 'down', add);
+	add(entities.table1wide(31.563, 42.750));
+	add(entities.tablefan2(31.031, 43.209));
+	add(entities.terminal1down(31.625, 42.792));
+	add(entities.stableLibraryBookPile2(30.750, 43.167)).interact = createCoolDownGive(sample(bookTypesBluePurple));
+	add(setOverrideZ(entities.drinkWorldSparkleCola(31, 43.3), 22));
+	add(entities.muffin1(32.188, 43.000));
+	add(entities.bedroll(29.719, 43));
+
+	bridgeWood(19, 35.584, add);
 
 	add(entities.benchtableBenchRuined(26.5, 18.25));
 	add(entities.benchtableTableRuined(26.5, 20.5));
@@ -328,15 +359,15 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	add(entities.lightsourceCrate2(33.90625, 25));
 	add(entities.powergenerator1(33.4375, 26));
 
-	tent3(12.75, 29.25, add);
+	tentLong(12.75, 29.25, add);
 	add(entities.bedrollopen(11.344, 26.833));
+	add(setOverrideZ(entities.mrebox(14, 28.125), 20));
 	add(entities.mrebox(14, 28.125));
 	add(entities.mrebox(13.219, 27.792));
-	add(entities.mreboxTall(14, 28.125));
 	add(entities.lanternOn(13.594, 28.167));
 
 
-	addEntities(entities.tree4(23.15625, 45.25, 0));
+	add(entities.tree4(23.15625, 45.25, 0));
 
 	const addWoodenFence = createWoodenFenceMaker(world, map);
 
@@ -349,22 +380,22 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	addWoodenFence(29, 25, 1, true, true, false);
 	addWoodenFence(32, 25, 4, true, false, false);
 
-	addEntities(entities.tree(40.71875, 16.75, 0));
-	addEntities(entities.tree5(31.875, 51, 0));
+	add(entities.tree(40.71875, 16.75, 0));
+	add(entities.tree5(31.875, 51, 0));
 	add(entities.tree3(16.78125, 35.75, 0));
 
-	addEntities(entities.tree(8.46875, 29.25, 0));
+	add(entities.tree(8.46875, 29.25, 0));
 
-	addEntities(entities.tree5(45.71875, 30.875, 0));
+	add(entities.tree5(45.71875, 30.875, 0));
 	add(entities.largeLeafedBush2(46.25, 31));
 	add(entities.largeLeafedBush4(45.34375, 31.5));
 
-	addEntities(entities.tree5(20.15625, 24.5, 1));
+	add(entities.tree5(20.15625, 24.5, 1));
 
 	//add(entities.flower3Pickable(30.25, 24.92)).interact = (_, { pony }) => holdItem(pony, entities.flowerPick.type);
 
 	// topleft
-	addEntities(entities.tree(15.3125, 15.5, 2 + 8));
+	add(entities.tree(15.3125, 15.5, 2 + 8));
 	add(entities.campfire(17.375, 16.375));
 	add(entities.benchFront2(17.40625, 14.5));
 	add(entities.benchSeatH2(17.40625, 14.5));
@@ -373,11 +404,9 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	add(entities.benchtableTaburet(47.125, 28.875));
 	add(entities.benchtableTaburet(48.125, 27.5));
 
-	add(entities.cartCover1(34.5, 24.375));
-	add(entities.cartBody(34.5, 24.375));
-	add(entities.cartBodyBack(34.5, 23.75));
+	add(entities.wagonCoverGreen(34.5, 24.375));
 
-	addEntities(entities.tree4(33.656, 16.667, 0));
+	add(entities.tree4(33.656, 16.667, 0));
 	add(entities.tree2(39.313, 16));
 	add(entities.tree3(37.375, 15.875));
 	add(entities.tree3(13.719, 16.667));
@@ -407,26 +436,26 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	add(entities.campfire(12.4375, 32.34));
 	add(entities.buildingToilet(17, 46.5));
 
-	addEntities(entities.tree(24.59375, 34.5, 0));
-	addEntities(entities.tree5(42.5, 30.75, 0));
-	addEntities(entities.pine(45.094, 20, 0));
-	addEntities(entities.pine(30.625, 35, 0));
-	addEntities(entities.pine3(25.906, 36.917, 0));
-	addEntities(entities.pine3(11.094, 19.042, 0));
-	addEntities(entities.pine3(19.813, 19.125, 0));
-	addEntities(entities.pine3(18.313, 51.042, 0));
-	addEntities(entities.pine3(27.844, 43.750, 0));
-	addEntities(entities.pine3(32, 34, 0));
-	addEntities(entities.pine4(34.0625, 31.5, 0));
-	addEntities(entities.pine4(15.875, 47.5, 0));
-	addEntities(entities.pine4(17.46875, 25.417, 0));
-	addEntities(entities.pine4(35.031, 15.458, 0));
-	addEntities(entities.pine4(11.969, 16.333, 0));
-	addEntities(entities.pine4(7.969, 33.667, 0));
-	addEntities(entities.pine5(27.406, 35.875, 0));
-	addEntities(entities.pine5(21.750, 15.958, 0));
-	addEntities(entities.pine5(9.969, 36.917, 0));
-	addEntities(entities.pine5(24.688, 44.958, 0));
+	add(entities.tree(24.59375, 34.5, 0));
+	add(entities.tree5(42.5, 30.75, 0));
+	add(entities.pine(45.094, 20, 0));
+	add(entities.pine(30.625, 35, 0));
+	add(entities.pine3(25.906, 36.917, 0));
+	add(entities.pine3(11.094, 19.042, 0));
+	add(entities.pine3(19.813, 19.125, 0));
+	add(entities.pine3(18.313, 51.042, 0));
+	add(entities.pine3(27.844, 43.750, 0));
+	add(entities.pine3(32, 34, 0));
+	add(entities.pine4(34.0625, 31.5, 0));
+	add(entities.pine4(15.875, 47.5, 0));
+	add(entities.pine4(17.46875, 25.417, 0));
+	add(entities.pine4(35.031, 15.458, 0));
+	add(entities.pine4(11.969, 16.333, 0));
+	add(entities.pine4(7.969, 33.667, 0));
+	add(entities.pine5(27.406, 35.875, 0));
+	add(entities.pine5(21.750, 15.958, 0));
+	add(entities.pine5(9.969, 36.917, 0));
+	add(entities.pine5(24.688, 44.958, 0));
 	add(entities.tree2(28.281, 44.750));
 	add(entities.tree2(8.938, 30.125));
 	add(entities.tree2(8.78125, 18.625));
@@ -438,19 +467,19 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	add(entities.tree3(35.344, 46.625));
 	add(entities.tree3(45, 33.042));
 	add(entities.tree3(44.094, 19.750));
-	addEntities(entities.tree4(43.313, 31.667, 0));
-	addEntities(entities.tree4(20, 51.833, 0));
-	addEntities(entities.tree4(17.938, 34.833, 0));
-	addEntities(entities.tree4(32.313, 25, 0));
-	addEntities(entities.tree5(24.156, 51.417, 0));
-	addEntities(entities.tree5(7.281, 31.042, 0));
-	addEntities(entities.tree5(24.063, 17, 0));
-	addEntities(entities.tree5(28.125, 22.625, 0));
+	add(entities.tree4(43.313, 31.667, 0));
+	add(entities.tree4(20, 51.833, 0));
+	add(entities.tree4(17.938, 34.833, 0));
+	add(entities.tree4(32.313, 25, 0));
+	add(entities.tree5(24.156, 51.417, 0));
+	add(entities.tree5(7.281, 31.042, 0));
+	add(entities.tree5(24.063, 17, 0));
+	add(entities.tree5(28.125, 22.625, 0));
 	add(entities.tree2(27.28125, 23.5, 0));
 	add(entities.tree3(28.4375, 23.709));
 	add(entities.tree2(22.719, 51.708));
 	add(entities.tree3(23.313, 52.167));
-	addEntities(entities.tree7(49.063, 25.583, 0));
+	add(entities.tree7(49.063, 25.583, 0));
 	add(entities.tree3(45.750, 21.792));
 	add(entities.tree2(46.125, 22.625));
 	add(entities.tree2(48.531, 26.583));
@@ -586,8 +615,8 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 export function resetIslandMap(map: ServerMap) {
 	copyMapTiles(map, islandMapTemplate!);
 
-	for (const region of map.regions) {
-		region.clients = [];
+	for (const region of map.__regions) {
+		region.subClients = [];
 		removePonies(region.entities);
 		removePonies(region.movables);
 		resetRegionUpdates(region);

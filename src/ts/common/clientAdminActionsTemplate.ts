@@ -1,5 +1,5 @@
 import { Method } from 'ag-sockets/dist/browser';
-import { ModelTypes } from './adminInterfaces';
+import { ModelTypes } from './interfaces/adminInterfaces';
 
 export interface ClientUpdate {
 	type: ModelTypes;

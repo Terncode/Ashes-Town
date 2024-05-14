@@ -50,6 +50,18 @@ export const lTermsOfService = DefinedLocalization.define({
 	default: 'Terms of service',
 	ru: 'Условия использования'
 });
+export const lChangelog = DefinedLocalization.define({
+	default: 'Changelog',
+	ru: 'Список изменений'
+});
+export const lBanAppeals = DefinedLocalization.define({
+	default: 'Ban appeals',
+	ru: 'Обжалование бана'
+});
+export const lVisitPT = DefinedLocalization.define({
+	default: 'Visit Pony Town main server!',
+	ru: 'Посетите Pony Town!'
+});
 export const lCharMane = DefinedLocalization.define({
 	default: 'manes',
 	ru: 'грива',
@@ -528,6 +540,18 @@ export const lCharSameAccessory = DefinedLocalization.define({
 	default: 'Use the same accessory',
 	ru: 'Исп. одинаковые аксессуары',
 });
+export const lCharMatchWaistAccessories = DefinedLocalization.define({
+	default: 'Match waist accessories',
+	ru: 'Одинаковые аксессуары на пояс',
+});
+export const lCharWaistAccessoryLeft = DefinedLocalization.define({
+	default: 'Waist (left)',
+	ru: 'Пояс (слева)',
+});
+export const lCharWaistAccessoryRight = DefinedLocalization.define({
+	default: 'Waist (right)',
+	ru: 'Пояс (справа)',
+});
 export const lCharColorPattern = DefinedLocalization.define({
 	default: 'Color pattern',
 	'en-gb': 'Colour pattern',
@@ -555,8 +579,8 @@ export const lCharAdvanced = DefinedLocalization.define({
 	ru: 'Расширенные настройки',
 });
 export const lCharRespawn = DefinedLocalization.define({
-	default: 'always respawn inside Stable',
-	ru: 'всегда появляться в Стойле',
+	default: 'reset last position',
+	ru: 'сбрасывать последнюю позицию',
 });
 export const lCharOutlines = DefinedLocalization.define({
 	default: 'allow custom outlines',
@@ -807,8 +831,8 @@ export const lPreviewOptions = DefinedLocalization.define({
 });
 
 export const lRenderHold = DefinedLocalization.define({
-	default: 'Render held item',
-	ru: 'Показывать удерживаемый предмет',
+	default: 'show held item',
+	ru: 'показывать удерживаемый предмет',
 });
 
 export const lSecondShort = DefinedLocalization.define({
@@ -863,3 +887,42 @@ export const lMonthsName = [
 	DefinedLocalization.define({default: 'November', ru: 'Ноябрь'}),
 	DefinedLocalization.define({default: 'December', ru: 'Декабрь'}),
 ];
+
+//about.ts
+export const lAboutTeam = DefinedLocalization.define({
+	default: 'The Team',
+	ru: 'Команда'
+});
+export const lAboutAdmins = DefinedLocalization.define({
+	default: 'Game Staff',
+	ru: 'Администраторы'
+});
+export const lAboutMods = DefinedLocalization.define({
+	default: 'Game Moderators',
+	ru: 'Модераторы'
+});
+export const lAboutOps = DefinedLocalization.define({
+	default: 'Game Operators',
+	ru: 'Операторы'
+});
+export const lAboutPast = DefinedLocalization.define({
+	default: 'Past Team Members',
+	ru: 'Бывшие участники'
+});
+export const lAboutPT = DefinedLocalization.define({
+	default: 'Original PonyTown Contributors',
+	ru: 'Оригинальные контрибьютеры для PonyTown'
+});
+export const lSupport = DefinedLocalization.define({
+	default: 'Support',
+	ru: 'Поддержите',
+});
+
+export const lOr = DefinedLocalization.define({
+	default: 'or',
+	ru: 'или',
+});
+export const lLoadMore = DefinedLocalization.define({
+	default: 'Load more',
+	ru: 'Показать ещё',
+});

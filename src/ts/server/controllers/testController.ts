@@ -1,6 +1,6 @@
 import { compact } from 'lodash';
 import * as entities from '../../common/entities';
-import { IClient, ServerEntity, Controller, ServerMap } from '../serverInterfaces';
+import { IClient, Controller, ServerMap, KillableServerEntity } from '../serverInterfaces';
 import { World } from '../world';
 import { Character } from '../db';
 import { setEntityName } from '../entityUtils';
@@ -35,7 +35,7 @@ export class TestController implements Controller {
 							url: 'https://github.com/Microsoft/TypeScript',
 						}
 					} : undefined;
-					const p = entities.pony(57 + 1 * i, 47 + 1 * i) as ServerEntity;
+					const p = entities.pony(57 + 1 * i, 47 + 1 * i) as KillableServerEntity;
 					p.options = { tag };
 					setEntityName(p, name);
 					p.encryptedInfoSafe = encryptInfo(item.info || '');

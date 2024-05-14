@@ -134,7 +134,6 @@ export class KeyMapper {
 
 		this.assign(KeyString.SHIFT_LEFT, UserInput.TROT_OR_WALK, KeyType.FirstKey);
 
-
 		this.assignCombo([KeyString.CONTROL_LEFT, KeyString.KEY_Z], UserInput.UNDO, KeyType.FirstKey);
 		this.assignCombo([KeyString.CONTROL_LEFT, KeyString.KEY_Y], UserInput.REDO, KeyType.FirstKey);
 		this.assignCombo([KeyString.CONTROL_RIGHT, KeyString.KEY_Z], UserInput.UNDO, KeyType.SecondKey);
@@ -142,6 +141,8 @@ export class KeyMapper {
 
 		this.assign(KeyString.BACKSPACE, UserInput.EDITOR_UNDO, KeyType.FirstKey);
 		this.assign(KeyString.DELETE, UserInput.EDITOR_DELETE, KeyType.FirstKey);
+
+		this.assign(KeyString.KEY_M, UserInput.OPEN_MAP, KeyType.FirstKey);
 
 		if (BETA) {
 			this.assign(KeyString.BRACKET_RIGHT, UserInput.EDITOR_BRUSH_INCREASE, KeyType.FirstKey);

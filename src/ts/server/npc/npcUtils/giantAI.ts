@@ -1,13 +1,12 @@
 import { delay } from 'bluebird';
-import { clamp, random, sample, sampleSize } from 'lodash';
 import { MAX_HEALTH, SECOND } from '../../../common/constants';
-import { setPonyState } from '../../../common/entityUtils';
-import { TileType, EntityState, Weather, CreateEntityMethod, Flying } from '../../../common/interfaces';
-import { distanceXY, includes, point } from '../../../common/utils';
-import { updateEntityOptions, updateEntityState } from '../../entityUtils';
+import { setPonyState } from '../../../common/entities/entityUtils';
+import { TileType, EntityState, CreateEntityMethod, Flying } from '../../../common/interfaces/interfaces';
+import { clamp, distanceXY, includes, point, random, sample, sampleSize } from '../../../common/utils';
+import { findEntitiesAt, updateEntityOptions, updateEntityState } from '../../entityUtils';
 import { effectEntity, effectEntities } from '../../maps/utils/mapUtils';
 import { animateShake, killPlayer } from '../../playerUtils';
-import { IClient, ServerMap, ServerRegion } from '../../serverInterfaces';
+import { IClient, ServerMap } from '../../serverInterfaces';
 import { World } from '../../world';
 import * as entities from '../../../common/entities';
 import { ChaserBehavior, DeadlyChaseNPCCore, Spawnable } from './deadlyChaseNPCCore';
@@ -17,8 +16,9 @@ import { CountDownSign, SignMethods } from '../../maps/utils/countDownSign';
 import { DefinedLocalization } from '../../../common/localization';
 import { isEntityColliding } from '../../../common/collision';
 import { AutoChaserBehavior, AutoSpawnable, DeadlyChaseNPCAutoSpawnable } from './deadlyChaseNPCAutoSpawnable';
-import { getRegionGlobal } from '../../../common/region';
 import { getTile } from '../../../common/tileUtils';
+import { rect } from '../../../common/rect';
+import { Weather } from '../../../common/interfaces/commonInterfaces';
 
 export const lDiedOnGiantSpawn = DefinedLocalization.define({
 	default: 'Standing near suspicious objects is not a good idea',
@@ -147,7 +147,7 @@ export class GiantAI extends DeadlyChaseNPCCore implements SignMethods {
 	}
 
 	async onTrigger(sign: CountDownSign, _delta: number, _now: number) {
-		if (sign.entity.region!.clients.length === 0) {
+		if (sign.entity.region!.subClients.length === 0) {
 			sign.reset();
 			return;
 		}
@@ -182,7 +182,7 @@ export class GiantAI extends DeadlyChaseNPCCore implements SignMethods {
 		}
 
 		effectEntity(entities.landmineExplosion(this.x, this.y), this.map, this.world, SECOND);
-		this.damageInRange(this.x, this.y, getRegionGlobal(this.map, this.x, this.y), lDiedOnGiantSpawn, this.SPAWN_DAMAGE_MULTIPLAYER);
+		this.damageInRange(this.x, this.y, lDiedOnGiantSpawn, this.SPAWN_DAMAGE_MULTIPLAYER);
 		this.isGiantOnMap = true;
 		this.lastBaseTime = this.world.baseTime;
 		this.world.setTime(0);
@@ -283,10 +283,23 @@ export class GiantAI extends DeadlyChaseNPCCore implements SignMethods {
 		super.despawn();
 	}
 
-	private damageInRange(x: number, y: number, region: ServerRegion, deathLocale: string | number, multiplayer =  1,  range?: number) {
+	private damageInRange(x: number, y: number, deathLocale: string | number, multiplayer =  1,  range?: number) {
 		const damagedClients: IClient[] = [];
-		for (const client of region.clients) {
-			if (!client.dead && !client.isSwitchingMap) {
+		const ignore = [
+			this.killableNPC,
+			...this.additionalNpcs.map(obj => obj.ai.killableNPC),
+			...this.additionalNpcsAuto.map(ai => ai.killableNPC).filter(e => e)
+		];
+		const gen = findEntitiesAt(this.serverMap, x, y, rect(-10, -10, 20, 20), true);
+		while (true) {
+			const entity = gen.next().value;
+			if (!entity)
+				break;
+			if (includes(ignore, entity))
+				continue;
+
+			if (entity.client) {
+				const client = entity.client;
 				const dmg = clamp(this.calculateDamage(x, y, client.pony.x, client.pony.y, range) * multiplayer, 0, MAX_HEALTH);
 				if (dmg) {
 					const newHealth = client.health.current - dmg;
@@ -297,18 +310,10 @@ export class GiantAI extends DeadlyChaseNPCCore implements SignMethods {
 						damagedClients.push(client);
 					}
 				}
-			}
-		}
-		const ignore = [
-			this.killableNPC,
-			...this.additionalNpcs.map(obj => obj.ai.killableNPC),
-			...this.additionalNpcsAuto.map(ai => ai.killableNPC).filter(e => e)
-		];
-		for (const killable of this.map.killable) {
-			if (!includes(ignore, killable)) {
-				const dmg = this.calculateDamage(x, y, killable.x, killable.y, range);
+			} else {
+				const dmg = this.calculateDamage(x, y, entity.x, entity.y, range);
 				if (dmg) {
-					killable.healthHandler.set(killable.healthHandler.current - dmg);
+					entity.health.set(entity.health.current - dmg);
 				}
 			}
 		}
@@ -318,10 +323,10 @@ export class GiantAI extends DeadlyChaseNPCCore implements SignMethods {
 	async jump(): Promise<boolean> {
 		this.nextJump = -100;
 
-		if (this.killableNPC && this.killableNPC.region && this.killableNPC.region.clients.length) {
+		if (this.killableNPC && this.killableNPC.region && this.killableNPC.region.subClients.length) {
 			// Do not jump while in water
 			const tile = getTile(this.map, this.killableNPC.x, this.killableNPC.y);
-			if (tile === TileType.Water || tile === TileType.WalkableWater ||
+			if (tile === TileType.Water ||
 				tile === TileType.SewerWater || tile === TileType.StableWater ||
 				tile === TileType.SwampWater) {
 				this.nextJump = -random(2, 7);
@@ -352,7 +357,7 @@ export class GiantAI extends DeadlyChaseNPCCore implements SignMethods {
 
 			tileBreaker.breakTiles();
 			effectEntity(entities.npcAttackLanding(this.killableNPC.x, this.killableNPC.y), this.map, this.world, SECOND); // after jump entity
-			const dmgc = this.damageInRange(this.killableNPC.x, this.killableNPC.y, getRegionGlobal(this.map, this.killableNPC.x, this.killableNPC.y), lDeadStomp, this.JUMP_DAMAGE_MULTIPLAYER, this.jumpDamageArea);
+			const dmgc = this.damageInRange(this.killableNPC.x, this.killableNPC.y, lDeadStomp, this.JUMP_DAMAGE_MULTIPLAYER, this.jumpDamageArea);
 			animateShake(dmgc);
 			setTimeout(async() => {
 				// restoration code

@@ -1,5 +1,5 @@
 import { IClient, MapUsage, ServerEntity, ServerMap } from './serverInterfaces';
-import { InventoryItem, InvAction, InventoryObject, InventoryItemFlags, ItemsOptions, Flying, TileType } from '../common/interfaces';
+import { InventoryItem, InvAction, InventoryObject, InventoryItemFlags, ItemsOptions, Flying, TileType } from '../common/interfaces/interfaces';
 import { addOneItemToInventory, getInventoryItemById, getInventorySlotsCount, getItemFromHoldable } from '../common/inventory';
 import { logger } from './logger';
 import { INV_DESPAWN_TIME, SWAP_TIMEOUT } from '../common/constants';
@@ -8,7 +8,7 @@ import { World } from './world';
 import { holdItem, unholdItem } from './playerUtils';
 import { distance, hasFlag, point } from '../common/utils';
 import { item } from '../common/entities';
-import { isFacingRight } from '../common/entityUtils';
+import { isFacingRight } from '../common/entities/entityUtils';
 import { isEntityColliding } from '../common/collision';
 import { lYourMouthNotEmpty } from './localization/langMisc';
 import { getRegionGlobal } from '../common/region';
@@ -285,7 +285,7 @@ export function handleItemDrop(client: IClient, invItem: InventoryItem, world: W
 	const maxIteration = 5;
 	for (let i = 0; i < maxIteration; i++) {
 		const tile = getTile(client.map, x, y);
-		const isDisallowedTile = tile === TileType.WalkableWater || tile === TileType.SewerWater || tile === TileType.SwampWater || tile === TileType.Water || tile === TileType.StableWater;
+		const isDisallowedTile = tile === TileType.SewerWater || tile === TileType.SwampWater || tile === TileType.Water || tile === TileType.StableWater;
 		const colliding = isDisallowedTile || isEntityColliding(xx, y, client.map, false);
 		if (colliding) {
 			if (facingRight) {

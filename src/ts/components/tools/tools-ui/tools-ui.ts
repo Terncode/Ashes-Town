@@ -1,14 +1,13 @@
 import { Component, OnInit, NgZone, TemplateRef, OnDestroy } from '@angular/core';
 import { BsModalService, BsModalRef } from 'ngx-bootstrap/modal';
-import { random } from 'lodash';
 import { OFFLINE_PONY, CM_SIZE, SUPPORTER_PONY, DEFAULT_CHATLOG_OPACITY, WEEK, MAX_HEALTH } from '../../../common/constants';
-import { toPalette, mockPaletteManager, getBaseFill, syncLockedPonyInfo } from '../../../common/ponyInfo';
+import { toPalette, getBaseFill, syncLockedPonyInfo } from '../../../common/ponyInfo';
 import * as sprites from '../../../generated/sprites';
 import { PonyTownGame, redrawActionButtons } from '../../../client/game';
-import { fromNow, setFlag, times } from '../../../common/utils';
+import { fromNow, random, setFlag, times } from '../../../common/utils';
 import { ChatLog } from '../../shared/chat-log/chat-log';
 import { randomString } from '../../../common/stringUtils';
-import { MessageType, Entity, EntityPlayerState, RoleState, ModAction } from '../../../common/interfaces';
+import { MessageType, Entity, EntityPlayerState, RoleState, ModAction } from '../../../common/interfaces/interfaces';
 import { SettingsService } from '../../services/settingsService';
 import { faHome, faStar, faLock, faHeart } from '../../../client/icons';
 import { decompressPonyString } from '../../../common/compressPony';
@@ -20,9 +19,10 @@ import { serializeActions, deserializeActions } from '../../../client/buttonActi
 import { initializeToys, initializeGuns } from '../../../client/ponyDraw';
 import { ACTION_EXPRESSION_BG, updateActionColor } from '../../../common/colors';
 import { parseColor, colorToCSS, colorNames } from '../../../common/color';
-import { isHidden, isIgnored, isFriend } from '../../../common/entityUtils';
+import { isHidden, isIgnored, isFriend } from '../../../common/entities/entityUtils';
 import { initFeatureFlags } from '../../../client/clientUtils';
 import { loadAndInitSpriteSheets } from '../../../client/loadSprites';
+import { mockPaletteManager } from '../../../common/paletteManager';
 
 const offlinePonyInfo = decompressPonyString(OFFLINE_PONY, true);
 const offlinePonyPal = toPalette(offlinePonyInfo);
@@ -98,7 +98,7 @@ export class ToolsUI implements OnInit, OnDestroy {
 		const m = () => {
 			return this.mod;
 		};
-		Object.defineProperty(this.game.model, 'mod' , {get() { return m(); }});
+		Object.defineProperty(this.game.__model, 'mod' , {get() { return m(); }});
 		Object.defineProperty(this.game, 'mod' , {get() { return m(); }});
 		this.selected.modInfo = {};
 
@@ -109,16 +109,17 @@ export class ToolsUI implements OnInit, OnDestroy {
 			provider: 'twitter',
 			url: 'https://twitter.com/offlinepony',
 		};
-		game.player = {
+		game.__player = {
 			id: 123,
 			name: 'Player pony',
 		} as any;
-		game.party = {
+		game.__party = {
 			leaderId: 0,
+			pvp: false,
 			members: [
-				{ id: 1, leader: true, offline: false, pending: false, pony: offlinePony, self: false },
-				{ id: 2, leader: false, offline: true, pending: false, pony: supporterPony, self: false },
-				{ id: 3, leader: false, offline: false, pending: true, pony: pendingPony, self: false },
+				{ id: 1, leader: true, offline: false, pending: false, pony: offlinePony, self: false, deaths: 0, kills: 0 },
+				{ id: 2, leader: false, offline: true, pending: false, pony: supporterPony, self: false, deaths: 90000, kills: 9000 },
+				{ id: 3, leader: false, offline: false, pending: true, pony: pendingPony, self: false, deaths: 5, kills: 25 },
 			],
 		};
 		game.onClock.next('00:00');
@@ -140,6 +141,9 @@ export class ToolsUI implements OnInit, OnDestroy {
 				{ id: 'j', info: OFFLINE_PONY, name: 'Meno', active: false },
 			]),
 		} as any);
+	}
+	get modInfo() {
+		return this.selected.modInfo;
 	}
 	ngOnInit() {
 		initFeatureFlags({});
@@ -166,6 +170,7 @@ export class ToolsUI implements OnInit, OnDestroy {
 		this.selected.playerState = setFlag(this.selected.playerState, EntityPlayerState.Friend, value);
 	}
 	update() {
+		this.game.onPartyUpdate.next();
 		this.animationFrame = requestAnimationFrame(() => this.update());
 		redrawActionButtons(this.game.actionsChanged);
 		this.game.actionsChanged = false;
@@ -204,10 +209,16 @@ export class ToolsUI implements OnInit, OnDestroy {
 	}
 	set isPartyLeader(value: boolean) {
 		if (value) {
-			this.game.party!.leaderId = this.game.player!.id;
+			this.game.__party!.leaderId = this.game.__player!.id;
 		} else {
-			this.game.party!.leaderId = 1;
+			this.game.__party!.leaderId = 1;
 		}
+	}
+	get isPvp() {
+		return !!this.game.__party?.pvp;
+	}
+	set isPvp(value: boolean) {
+		this.game.__party!.pvp = value;
 	}
 	get chatlogOpacity() {
 		return this.settings.account.chatlogOpacity || DEFAULT_CHATLOG_OPACITY;
@@ -260,7 +271,7 @@ export class ToolsUI implements OnInit, OnDestroy {
 		];
 	}
 	get selectedRole() {
-		switch (this.game.mod) {
+		switch (this.game.__mod) {
 			case RoleState.None:
 				return 'None';
 			case RoleState.Op:

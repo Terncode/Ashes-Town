@@ -49,7 +49,6 @@ async function startReading(scripts: ScriptDescription[]) {
 					progressBar.style.width = `${actualPercent * 100}%`;
 				}
 			});
-
 			await loadScript(url);
 			if (progressBar) {
 				progressBar.style.width = '100%';
@@ -58,6 +57,14 @@ async function startReading(scripts: ScriptDescription[]) {
 			}
 		} catch (error) {
 			console.error(error);
+			const loadingDiv = document.getElementById('loading') as HTMLDivElement;
+			if (loadingDiv) {
+				loadingDiv.classList.remove('loading-dots');
+			}
+			const loadingErrorDetails = document.getElementById('loading-error-details') as HTMLDivElement;
+			if (loadingErrorDetails && typeof error === 'object' && error !== null && 'message' in error && typeof error.message === 'string') {
+				loadingErrorDetails.textContent = error.message;
+			}
 			if (loadingError) {
 				loadingError.style.display = '';
 				loadingError.classList.remove('loading-error');

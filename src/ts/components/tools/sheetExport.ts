@@ -1,8 +1,8 @@
 import { max, compact } from 'lodash';
 import { Psd, writePsd, Layer } from 'ag-psd';
-import { SpriteSet, PonyInfoNumber, PaletteSpriteSet, NoDraw } from '../../common/interfaces';
+import { SpriteSet, PonyInfoNumber, PaletteSpriteSet, NoDraw } from '../../common/interfaces/interfaces';
 import { times, cloneDeep, setFlag, includes, toInt } from '../../common/utils';
-import { createDefaultPony, syncLockedPonyInfoNumber, toPaletteNumber, mockPaletteManager } from '../../common/ponyInfo';
+import { createDefaultPony, syncLockedPonyInfoNumber, toPaletteNumber } from '../../common/ponyInfo';
 import { Sets } from '../../client/ponyUtils';
 import { defaultDrawPonyOptions, defaultPonyState } from '../../common/ponyHelpers';
 import { createCanvas, disableImageSmoothing } from '../../common/canvasUtils';
@@ -16,6 +16,7 @@ import { drawPixelTextOnCanvas, fillRect } from '../../graphics/graphicsUtils';
 import { Sheet, SheetLayer, ignoreSet, DEFAULT_COLOR } from '../../common/sheets';
 import { createHeadAnimation } from '../../common/ponyAnimations';
 import { saveAs } from '../../client/saveAs';
+import { mockPaletteManager } from '../../common/paletteManager';
 
 const PONY_X = 30;
 const PONY_Y = 50;

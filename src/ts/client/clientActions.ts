@@ -1,16 +1,15 @@
 import { NgZone } from '@angular/core';
 import {
-	MapInfo, WorldState, PartyMember, PartyFlags, Action, NotificationFlags, Pony, LeaveReason,
-	SayData, MapState, Apply, InfoFlags, PonyData, FriendStatusData, WorldMap
-} from '../common/interfaces';
-import { hasFlag, findById, getTimer } from '../common/utils';
-import { createPony } from './pony';
+	MapInfo, WorldState, Action, NotificationFlags, Pony, LeaveReason,
+	SayData, MapState, Apply, InfoFlags, PonyData, FriendStatusData, WorldMap, PartyMember, PartyFlags, EntityState
+} from '../common/interfaces/interfaces';
+import { hasFlag, findById, getTimer, bitmask, toFixed, writeClipboard } from '../common/utils';
+import { createPony, updateHealthBar } from './pony';
 import { setTileAtRegion, findEntityById, createWorldMap, removeRegions, } from './worldMap';
 import { GameService } from '../components/services/gameService';
 import { PonyTownGame } from './game';
 import { supportsLetAndConst, isInIncognitoMode } from './clientUtils';
 import { savePlayerPosition, setAclCookie } from './sec';
-import { updateParty } from './partyUtils';
 import { addNotification, removeNotification, markGameAsLoaded, resetGameFields, isSelected } from './gameUtils';
 import { Model } from '../components/services/model';
 import { decodeUpdate } from '../common/encoders/updateDecoder';
@@ -20,16 +19,18 @@ import {
 } from './handlers';
 import { nameToHTML } from '../common/emoji';
 import { createLightData } from '../common/timeUtils';
-import { mockPaletteManager } from '../common/ponyInfo';
 import { defaultPalette } from '../generated/sprites';
 import { shoot } from './gunsLogic';
-import { symGameMap } from '../common/symbols';
 import { decodeIntractableInterface } from '../common/encoders/interactableDecoder';
 import { decodeInventory } from '../common/encoders/inventoryDecoder';
 import { ClientActionsTemplate } from '../common/clientActionsTemplate';
-import { isPony } from '../common/entityUtils';
+import { isPony } from '../common/entities/entityUtils';
 import { toWorldX, toWorldY } from '../common/positionUtils';
 import { centerCameraOn, updateCamera } from '../common/camera';
+import { mockPaletteManager } from '../common/paletteManager';
+import { decodeParty } from '../common/encoders/partyDecoder';
+import { updateParty } from './partyUtils';
+import { PONY_INFO_KEY, SECOND } from '../common/constants';
 
 function findPonyById(map: WorldMap, id: number) {
 	const entity = findEntityById(map, id);
@@ -43,9 +44,9 @@ export class ClientActions extends ClientActionsTemplate {
 	private apply: Apply = func => this.zone.run(func);
 	connected() {
 		resetGameFields(this.game);
-		this.game[symGameMap] = createWorldMap();
-		this.game.inventory = { items: [] };
-		this.game.player = undefined;
+		this.game.__map = createWorldMap();
+		this.game.__inventory = { items: [] };
+		this.game.__player = undefined;
 		this.game.joined();
 		this.apply(() => this.gameService.joined());
 
@@ -76,8 +77,8 @@ export class ClientActions extends ClientActionsTemplate {
 	}
 	// @Method({ binary: [Bin.Obj, Bin.Obj] })
 	mapState(info: MapInfo, state: MapState) {
-		this.game[symGameMap] = createWorldMap(info, state);
-		this.game.player = undefined;
+		this.game.__map = createWorldMap(info, state);
+		this.game.__player = undefined;
 		this.game.setupMap();
 		//this.game.drawHealthBars = hasFlag(info.flags, MapFlags.EnableMelee);
 		this.game.lightData = createLightData(this.game.season, this.game.holiday);
@@ -86,13 +87,13 @@ export class ClientActions extends ClientActionsTemplate {
 	}
 	// @Method({ binary: [Bin.Obj] })
 	mapUpdate(state: MapState) {
-		const weatherChange = this.game[symGameMap].state.weather !== state.weather;
-		this.game[symGameMap].state = state;
+		const weatherChange = this.game.__map.state.weather !== state.weather;
+		this.game.__map.state = state;
 		this.game.lightData = createLightData(this.game.season, this.game.holiday);
 		this.game.weatherHandler.updateWeather();
 		this.game.forceClear();
 		if (weatherChange) {
-			this.game.audio.initTracks(this.game.season, this.game.holiday, this.game[symGameMap].type, this.game[symGameMap].state.weather);
+			this.game.audio.initTracks(this.game.season, this.game.holiday, this.game.__map.type, this.game.__map.state.weather);
 		}
 	}
 	// @Method({ binary: [] })
@@ -100,9 +101,9 @@ export class ClientActions extends ClientActionsTemplate {
 		this.game.loaded = false;
 		this.game.placeInQueue = 0;
 
-		if (this.game.player) {
-			this.game.player.vx = 0;
-			this.game.player.vy = 0;
+		if (this.game.__player) {
+			this.game.__player.vx = 0;
+			this.game.__player.vy = 0;
 		}
 	}
 	// @Method({ binary: [Bin.I32, Bin.I32, Bin.U8Array] })
@@ -114,25 +115,25 @@ export class ClientActions extends ClientActionsTemplate {
 	}
 	// @Method({ binary: [BinEntityId, Bin.Str, Bin.Str, Bin.Str, Bin.U16] })
 	myEntity(id: number, name: string, info: string, characterId: string, crc: number) {
-		this.game.playerId = id;
-		this.game.playerName = name;
-		this.game.playerInfo = info;
+		this.game.__playerId = id;
+		this.game.__playerName = name;
+		this.game.__playerInfo = info;
 
-		this.game.model.updatePonyObjectState(this.game);
-		this.game.playerCharId = characterId;
+		this.game.__model.updatePonyObjectState(this.game);
+		this.game.__playerCharId = characterId;
 
-		const pony = findById(this.model.ponies, characterId);
+		const pony = findById(this.model.__ponies, characterId);
 
 		if (pony) {
 			this.model.selectPony(pony);
 		}
 
-		if (this.game.party) {
-			this.game.party.members.forEach(m => m.self = m.id === id);
+		if (this.game.__party) {
+			this.game.__party.members.forEach(m => m.self = m.id === id);
 			this.game.onPartyUpdate.next();
 		}
 
-		const entity = findEntityById(this.game[symGameMap], id) as Pony | undefined;
+		const entity = findEntityById(this.game.__map, id) as Pony | undefined;
 
 		if (entity) {
 			entity.name = name;
@@ -143,7 +144,7 @@ export class ClientActions extends ClientActionsTemplate {
 	}
 	// @Method({ binary: [[Bin.U8], [Bin.U8Array], Bin.U8Array, [Bin.U8Array], BinSayDatas] })
 	update(unsubscribes: number[], subscribes: Uint8Array[], updates: Uint8Array | null, regions: Uint8Array[], says: SayData[]) {
-		removeRegions(this.game[symGameMap], unsubscribes, this.game.weatherHandler);
+		removeRegions(this.game.__map, unsubscribes, this.game.weatherHandler);
 
 		for (const subscribe of subscribes) {
 			subscribeRegion(this.game, subscribe);
@@ -169,7 +170,7 @@ export class ClientActions extends ClientActionsTemplate {
 			}
 
 			for (const tile of tiles) {
-				setTileAtRegion(this.game[symGameMap], x, y, tile.x, tile.y, tile.type);
+				setTileAtRegion(this.game.__map, x, y, tile.x, tile.y, tile.type);
 			}
 
 			if (tiles.length) {
@@ -182,20 +183,24 @@ export class ClientActions extends ClientActionsTemplate {
 		}
 	}
 	// @Method({ binary: [Bin.F32, Bin.F32, Bin.Bool] })
-	fixPosition(x: number, y: number, safe: boolean) {
+	fixPosition(x: number, y: number, safe: boolean, resetVelocity: boolean) {
 		if (DEVELOPMENT && !TESTS && !safe) {
 			console.error(`fix position (${x.toFixed(3)}, ${y.toFixed(3)})`);
 		}
-		const player = this.game.player;
+		const player = this.game.__player;
 
 		if (player) {
 			const correctCam = Math.max(player.x, x) - Math.min(player.x, x) > toWorldX(this.game.camera.current.w)|| Math.max(player.y, y) - Math.min(player.y, y) > toWorldY(this.game.camera.current.h);
 			player.x = x;
 			player.y = y;
+			if (resetVelocity) {
+				player.vx = 0;
+				player.vy = 0;
+			}
 			savePlayerPosition();
 			if (correctCam) {
 				centerCameraOn(this.game.camera.current, player);
-				updateCamera(this.game.camera.current, player, this.game[symGameMap]);
+				updateCamera(this.game.camera.current, player, this.game.__map);
 				this.game.animateCamera();
 			}
 		}
@@ -206,7 +211,7 @@ export class ClientActions extends ClientActionsTemplate {
 	actionParam(id: number, action: Action, param: any, string?: string, banTimer?: string) {
 		switch (action) {
 			case Action.ACL:
-				if (id === this.game.playerId && param) {
+				if (id === this.game.__playerId && param) {
 					setAclCookie(param);
 				}
 				if (banTimer) {
@@ -225,13 +230,13 @@ export class ClientActions extends ClientActionsTemplate {
 				this.game.nextFriendsCRC = 0;
 				break;
 			case Action.SupportUpdate:
-				if (this.model.account) {
-					this.model.account.supporter = param;
+				if (this.model.__account) {
+					this.model.__account.supporter = param;
 				}
 				break;
 			case Action.MoneyUpdate:
-				this.game.money = param;
-				this.game.onMoneyUpdate.next(this.game.money);
+				this.game.__money = param;
+				this.game.__onMoneyUpdate.next(this.game.__money);
 				break;
 			case Action.Freeze:
 				this.game.frozen = param;
@@ -240,7 +245,7 @@ export class ClientActions extends ClientActionsTemplate {
 				this.gameService.leftMessage = string;
 				break;
 			case Action.Shoot:
-				const pony = this.game[symGameMap].entitiesById.get(id);
+				const pony = this.game.__map.__entitiesById.get(id);
 				if (pony && isPony(pony)) {
 					shoot(this.game, pony, param as number);
 				}
@@ -252,18 +257,18 @@ export class ClientActions extends ClientActionsTemplate {
 	// @Method({ binary: [Bin.U8] })
 	left(reason: LeaveReason) {
 		this.model.updatePonyObjectState(this.game);
-		this.game.player = undefined;
-		this.game[symGameMap] = createWorldMap();
+		this.game.__player = undefined;
+		this.game.__map = createWorldMap();
 		this.apply(() => this.gameService.left('clientActions.left', reason));
 		this.game.mapEditing.setupMap();
 	}
-	// @Method({ binary: [BinNotificationId, BinEntityId, Bin.Str, Bin.Str, Bin.Str, Bin.U8, Bin.Str] })
-	addNotification(id: number, entityId: number, name: string, message: string, note: string, flags: NotificationFlags, fallbackPonyInfo?: string) {
+	// @Method({ binary: [BinNotificationId, BinEntityId, Bin.Str, Bin.Str, Bin.Str, Bin.U8, Bin.U8Array] })
+	addNotification(id: number, entityId: number, name: string, message: string, note: string, flags: NotificationFlags, fallbackPonyInfo?: Uint8Array) {
 		const defaultCharacter = hasFlag(flags, NotificationFlags.Supporter) ? this.game.supporterPony : this.game.offlinePony;
 		const createOrUseDefaultCharacter = () => {
-			return fallbackPonyInfo ? createPony(0, 0, fallbackPonyInfo, mockPaletteManager.addArray(defaultPalette), mockPaletteManager) : defaultCharacter;
+			return fallbackPonyInfo ? createPony(0, 0,  fallbackPonyInfo ? bitmask(fallbackPonyInfo, PONY_INFO_KEY) : '', mockPaletteManager.addArray(defaultPalette), mockPaletteManager) : defaultCharacter;
 		};
-		const pony = (entityId && findPonyById(this.game[symGameMap], entityId)) || createOrUseDefaultCharacter();
+		const pony = (entityId && findPonyById(this.game.__map, entityId)) || createOrUseDefaultCharacter();
 		const filteredName = filterEntityName(this.game, name, hasFlag(flags, NotificationFlags.NameBad));
 		message = message.replace(/#NAME#/g, nameToHTML(filteredName || ''));
 
@@ -276,30 +281,121 @@ export class ClientActions extends ClientActionsTemplate {
 	// @Method({ binary: [BinEntityId, BinEntityId] })
 	updateSelection(currentId: number, newId: number) {
 		if (isSelected(this.game, currentId)) {
-			this.game.select(newId ? findPonyById(this.game[symGameMap], newId) : undefined);
+			const pony = findPonyById(this.game.__map, newId);
+			if (pony) {
+				this.game.select(newId ? pony : undefined);
+			}
+			if (!pony) { // TODO: Maybe not wait for player to get added onto map
+				setTimeout(() => {
+					this.game.select(newId ? findPonyById(this.game.__map, newId) : undefined);
+				}, SECOND);
+			}
 		}
+		this.game.onEntityIdUpdate.next({ old: currentId, new: newId });
 	}
-	// @Method({ binary: [[BinEntityId, Bin.U8]] })
-	updateParty(party: [number, PartyFlags][] | undefined) {
-		const members = party && party.map<PartyMember>(([id, flags]) => ({
-			id,
-			pony: findPonyById(this.game[symGameMap], id) || this.game.fallbackPonies.get(id),
-			self: id === this.game.playerId,
-			leader: hasFlag(flags, PartyFlags.Leader),
-			pending: hasFlag(flags, PartyFlags.Pending),
-			offline: hasFlag(flags, PartyFlags.Offline),
-		}));
+	// @Method({ binary: [[Bin.U8Array]] })
+	updateParty(buffer: Uint8Array | undefined) {
+		const partyUpdate = decodeParty(buffer);
+		let members: undefined | PartyMember[];
+		let pvp = false;
+		if (partyUpdate) {
+			const findPony = (id: number) => this.game.__map.__entitiesById.get(id) ||
+			this.game.__selected && this.game.__selected.id === id ? this.game.__selected : undefined ||
+			this.game.__party?.members.find(e => e.id === id)?.pony;
+
+			if (partyUpdate.type === 'normal') {
+				members = partyUpdate.members.map<PartyMember>(([id, flags]) => ({
+					id,
+					pony: findPonyById(this.game.__map, id) || this.game.fallbackPonies.get(id),
+					self: id === this.game.__playerId,
+					leader: hasFlag(flags, PartyFlags.Leader),
+					pending: hasFlag(flags, PartyFlags.Pending),
+					offline: hasFlag(flags, PartyFlags.Offline),
+					deaths: 0,
+					kills: 0
+				}));
+			} else if (partyUpdate.type === 'pvp') {
+				members = [];
+				for (const [id, flags, deaths, kills, health] of partyUpdate.members) {
+					members.push({
+						id,
+						pony: findPonyById(this.game.__map, id) || this.game.fallbackPonies.get(id),
+						self: id === this.game.__playerId,
+						leader: hasFlag(flags, PartyFlags.Leader),
+						pending: hasFlag(flags, PartyFlags.Pending),
+						offline: hasFlag(flags, PartyFlags.Offline),
+						deaths,
+						kills
+					});
+					const toUpdate = findPony(id);
+					if (toUpdate) {
+						updateHealthBar(toUpdate, this.game, health);
+					}
+				}
+
+				for (const [id, flags] of partyUpdate.pending) {
+					members.push({
+						id,
+						pony: findPonyById(this.game.__map, id) || this.game.fallbackPonies.get(id),
+						self: id === this.game.__playerId,
+						leader: hasFlag(flags, PartyFlags.Leader),
+						pending: hasFlag(flags, PartyFlags.Pending),
+						offline: hasFlag(flags, PartyFlags.Offline),
+						deaths:0,
+						kills: 0,
+					});
+				}
+				pvp = true;
+
+			}  else if (partyUpdate.type === 'announce') {
+				if (!this.game.__party) {
+					DEVELOPMENT && console.error('Announcing pvp while not in party!');
+					return;
+				}
+				const party = this.game.__party;
+				this.apply(() => {
+					party.pvp = partyUpdate.pvp;
+					if (!partyUpdate.pvp) {
+						for (const member of party.members) {
+							member.deaths = 0;
+							member.kills = 0;
+						}
+					}
+					this.game.onPartyUpdate.next();
+				});
+				return;
+			} else if (partyUpdate.type === 'health-update') {
+				if (this.game.__party) {
+					const toUpdate = findPony(partyUpdate.member);
+					if (toUpdate) {
+						updateHealthBar(toUpdate, this.game, partyUpdate.health);
+					}
+					return;
+				}
+			} else if (partyUpdate.type === 'pvp-update') {
+				if (this.game.__party) {
+					const member = this.game.__party.members.find(e => e.id === partyUpdate.member);
+					this.apply(() => {
+						if (member) {
+							member.kills = partyUpdate.kills;
+							member.deaths = partyUpdate.deaths;
+						}
+						this.game.onPartyUpdate.next();
+					});
+					return;
+				}
+			}
+		}
 
 		if (members) {
 			const missing = members.filter(p => !p.pony).map(p => p.id);
-
 			if (missing.length) {
 				this.game.send(server => server.getPonies(missing));
 			}
 		}
 
 		this.apply(() => {
-			this.game.party = updateParty(this.game.party, members);
+			this.game.__party = updateParty(this.game.__party, members, pvp);
 			this.game.onPartyUpdate.next();
 		});
 	}
@@ -326,33 +422,54 @@ export class ClientActions extends ClientActionsTemplate {
 		this.game.releaseKeys();
 	}
 	// @Method({ binary: [Bin.Obj] })
-	entityList(value: { name: string; x: number; y: number; }[]) {
+	entityList(value: { name: string; x: number; y: number; z: number, state: EntityState }[], screen: boolean) {
 		if (DEVELOPMENT || BETA) {
+			let list = '';
 			const entitiesText = true; // set this to false if you want old output
-			const list = value.map(({ name, x, y }) => `${entitiesText ? 'add(entities.' : ''}${name}(${x.toFixed(3)}, ${y.toFixed(3)})${entitiesText ? ');' : ''}`).join('\n');
+			const processEntity = (name: string, x: number, y: number, z: number, state: EntityState) => {
+				let enclose = (text: string) => text;
+				if (hasFlag(state, EntityState.OverrideZ) && hasFlag(state, EntityState.FacingRight)) {
+					enclose = (text: string) => `setFacingRight(setOverrideZ(${text}, ${z}))`;
+				} else if (hasFlag(state, EntityState.OverrideZ)) {
+					enclose = (text: string) => `setOverrideZ(${text}, ${z})`;
+				} else if (hasFlag(state, EntityState.FacingRight)) {
+					enclose = (text: string) => `setFacingRight(${text})`;
+				}
+
+				if (screen) {
+					return `addScreen(${enclose(`entities.${name}(${x}, ${y})`)});`;
+				}
+				return `add(${enclose(`${entitiesText ? 'entities.' : ''}${name}(${toFixed(x, 3)}, ${toFixed(y, 3)}${entitiesText ? ')' : ''}`)});`;
+			};
+
+
+			list = value.map(({ name, x, y, z, state }) => processEntity(name, x,y,z,state)).join('\n');
+			if (writeClipboard(list)) {
+				this.game.showSystemMessage(`Copied to clipboard\n${list}`);
+			}
 			console.log(`ENTITIES:\n${list}`);
 		}
 	}
 	// @Method({ binary: [Bin.U8Array] })
 	syncInventory(inventoryBuffer: Uint8Array) {
 		const inventory = decodeInventory(inventoryBuffer);
-		this.game.inventory = inventory;
+		this.game.__inventory = inventory;
 		this.game.onInventoryUpdate.next(inventory);
 		DEVELOPMENT && console.log('Inventory updated');
 	}
 	// @Method({binary: [BinEntityId, Bin.Str]})
 	announceDeath(id: number, message?: string) {
-		const self = this.game.player && this.game.player.id === id;
+		const self = this.game.__player && this.game.__player.id === id;
 		if (self) {
 			this.game.triggerDeadScreen(message);
 		}
-		const entity = this.game[symGameMap].entitiesById.get(id);
+		const entity = this.game.__map.__entitiesById.get(id);
 		if (entity) {
 			if (entity.healthBar) {
 				entity.healthBar.health = 0;
 			}
 			//playEffect(this.game, entity, poof.type);
-			//removeEntity(this.game[symGameMap], entity);
+			//removeEntity(this.game.map, entity);
 		}
 	}
 	// @Method({ binary: [Bin.Obj] })

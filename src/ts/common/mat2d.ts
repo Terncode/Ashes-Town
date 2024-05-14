@@ -1,4 +1,4 @@
-import { Matrix2D } from './interfaces';
+import { Matrix2D } from './interfaces/interfaces';
 
 export function createMat2D(): Matrix2D {
 	const out = new Float32Array(6);

@@ -1,22 +1,29 @@
 import { Subject } from 'rxjs';
 import { remove } from 'lodash';
-import { PartyFlags, NotificationFlags } from '../../common/interfaces';
-import { AccountFlags } from '../../common/adminInterfaces';
-import { removeItem, hasFlag, includes, isNullUndefined, getSupData } from '../../common/utils';
+import { PartyFlags, NotificationFlags } from '../../common/interfaces/interfaces';
+import { AccountFlags } from '../../common/interfaces/adminInterfaces';
+import { removeItem, hasFlag, includes, isNullUndefined, getSupData, delay } from '../../common/utils';
 import { PARTY_LIMIT, HOUR, SECOND, PARTY_LEADER_TIMEOUT } from '../../common/constants';
-import { ServerParty, IClient, MapUsage } from '../serverInterfaces';
+import { ServerParty, IClient, MapUsage, IClientService, PartyPVPState, ServerPartyMember } from '../serverInterfaces';
 import { NotificationService } from './notification';
 import { ActionLimiter, LimiterResult } from './actionLimiter';
 import { saySystem } from '../chat';
 import { isFriend } from './friends';
 import { setMapLimits } from '../serverMap';
-import { lReachedInviteRejectionLimit, lCannotInvite, lYouNeedToBePartyLeader, lPartyIsFull, lAlreadyInAParty, lAlreadyInvited, lTooManyPendingInvites, lPartyNotification, lNotInTheParty } from '../localization/langParty';
+import { lReachedInviteRejectionLimit, lCannotInvite, lYouNeedToBePartyLeader, lPartyIsFull,
+	lAlreadyInAParty, lAlreadyInvited, lTooManyPendingInvites, lPartyNotification, lNotInTheParty,
+	lCannotInviteToPvpWhileInvites, lPVPActivationIn, lPVPEnabled, lPVPDisabled, lPartyNotificationPvp,
+	lAllPartyMembersMustHaveAtLeastSupporter,
+	lCannotInviteWhenPvpIsActive,
+	lInviteRejectedBecauseOfPVP} from '../../common/localization/langParty';
 import { lPlayerIsOffline } from '../localization/langMisc';
 import { isHiddenBy } from '../playerUtils';
+import { encodeAnnouncement, encodePartyHealthUpdate, encodePartyNormal, encodePartyPvp, encodePartyPvpUpdate } from '../../common/encoders/partyEncoder';
 
 export const INVITE_LIMIT = 5;
 export const INVITE_REJECTED_LIMIT = 5;
 export const INVITE_REJECTED_TIMEOUT = 1 * HOUR;
+
 
 function toPartyMember(client: IClient, pending: boolean, leader: boolean): [number, PartyFlags] {
 	const flags = (pending ? PartyFlags.Pending : 0)
@@ -28,8 +35,8 @@ function toPartyMember(client: IClient, pending: boolean, leader: boolean): [num
 
 function findClientInParties(parties: ServerParty[], accountId: string) {
 	for (const party of parties) {
-		for (let index = 0; index < party.clients.length; index++) {
-			if (party.clients[index].accountId === accountId) {
+		for (let index = 0; index < party.members.length; index++) {
+			if (party.members[index].client.accountId === accountId) {
 				return { party, index };
 			}
 		}
@@ -38,7 +45,7 @@ function findClientInParties(parties: ServerParty[], accountId: string) {
 	return { party: undefined, index: 0 };
 }
 
-export class PartyService {
+export class PartyService implements IClientService {
 	parties: ServerParty[] = [];
 	partyChanged = new Subject<IClient>();
 	private id = 0;
@@ -55,18 +62,18 @@ export class PartyService {
 		const { party, index } = findClientInParties(this.parties, client.accountId);
 
 		if (party) {
-			const existing = party.clients[index];
-			party.clients[index] = client;
-			client.party = party;
+			const existing = party.members[index];
+			party.members[index].client = client;
 
-			if (party.leader === existing) {
+			if (party.leader.accountId === existing.client.accountId) {
 				party.leader = client;
 				clearTimeout(party.leaderTimeout);
 			}
 
-			existing.party = undefined;
-			existing.offlineAt = new Date();
+			existing.client.party = undefined;
+			existing.client.offlineAt = new Date();
 
+			client.party = party;
 			this.sendPartyUpdateToAll(party);
 		}
 	}
@@ -77,20 +84,20 @@ export class PartyService {
 			this.sendPartyUpdateToAll(party);
 
 			party.leaderTimeout = setTimeout(() => {
-				const newLeader = party.clients.find(c => c !== client && !c.offline);
+				const newLeader = party.members.find(c => c.client !== client && !c.client.offline);
 
 				if (newLeader) {
-					this.promoteLeader(client, newLeader);
+					this.promoteLeader(client, newLeader.client);
 				} else {
-					const sortedClients = party.clients.sort((c1, c2) => (c1.supporter ?? -0xf) < (c2.supporter ?? -0xf) ? 1 : -1);
+					const sortedClients = party.members.sort((c1, c2) => (c1.client.supporter ?? -0xf) < (c2.client.supporter ?? -0xf) ? 1 : -1);
 					const highSupport = sortedClients[0];
-					if (highSupport && !isNullUndefined(highSupport.supporter)) {
+					if (highSupport && !isNullUndefined(highSupport.client.supporter)) {
 						if (party.leaderTimeout) {
 							clearTimeout(party.leaderTimeout);
 						}
 						party.leaderTimeout = setTimeout(() => {
 							this.destroyParty(party);
-						}, this.getLeaderTimeout(highSupport));
+						}, this.getLeaderTimeout(highSupport.client));
 					} else {
 						this.destroyParty(party);
 					}
@@ -105,19 +112,103 @@ export class PartyService {
 			}
 		}
 	}
+	resetScore(client: IClient) {
+		const party = client.party;
+
+		if (!party || party.leader !== client)
+			return;
+
+		if (party.pvp !== PartyPVPState.Active)
+			return;
+
+		for (const member of party.members) {
+			member.deaths = 0;
+			member.kills = 0;
+		}
+		this.sendPartyUpdateToAll(party);
+	}
+
+	async setPvp(client: IClient, state: boolean) {
+		const party = client.party;
+
+		if (!party || party.leader !== client)
+			return;
+
+		if ((party.pvp === PartyPVPState.Active && state) || (party.pvp === PartyPVPState.None && !state))
+			return;
+
+		if (party.pvp === PartyPVPState.Activating)
+			return;
+
+		if (party.pending.length && state) {
+			return saySystem(client, client.localization.get(lCannotInviteToPvpWhileInvites));
+		}
+
+		if (state && party.members.some(m => (m.client.supporter ?? -0xF) < 2 )) {
+			return saySystem(client, client.localization.get(lAllPartyMembersMustHaveAtLeastSupporter));
+		}
+
+		if (state) {
+			party.pvp = PartyPVPState.Activating;
+			this.announcePvp(party, true);
+			let countDown = 3;
+
+			const update = async () => {
+				if (countDown > 0 && includes(this.parties, party)) {
+					for (const { client } of party.members) {
+						if (!client.offline) {
+							const msg = client.localization.get(lPVPActivationIn).replace('$SECONDS', countDown.toString());
+							saySystem(client, msg);
+						}
+					}
+					countDown--;
+					await delay(SECOND);
+					return true;
+				}
+				return false;
+			};
+			while (await update()) {}
+			for (const { client } of party.members) {
+				if (!client.offline) {
+					const msg = client.localization.get(lPVPEnabled);
+					saySystem(client, msg);
+				}
+			}
+			party.pvp = PartyPVPState.Active;
+			this.sendPartyUpdateToAll(party);
+		} else {
+			party.pvp = PartyPVPState.None;
+			for (const { client } of party.members) {
+				if (!client.offline) {
+					const msg = client.localization.get(lPVPDisabled);
+					saySystem(client, msg);
+				}
+			}
+
+			this.announcePvp(party, false);
+		}
+	}
+
+	announcePvp(party: ServerParty, on: boolean) {
+		const buffer = encodeAnnouncement(on);
+		for (const { client } of party.members) {
+			client.updateParty(buffer);
+		}
+	}
 	remove(leader: IClient, client: IClient) {
 		const party = leader.party;
 
 		if (!party || party.leader !== leader)
 			return;
 
-		if (includes(party.clients, client)) {
-			removeItem(party.clients, client);
+		const existing = party.members.find(c => c.client === client);
+		if (existing) {
+			removeItem(party.members, existing);
 			client.party = undefined;
 
-			const newLeader = party.clients.find(c => c !== client && !c.offline) || party.clients[0];
+			const newLeader = party.members.find(c => c.client !== client && !c.client.offline) || party.members[0];
 			if (party.leader === client && newLeader) {
-				party.leader = newLeader;
+				party.leader = newLeader.client;
 			}
 
 			client.updateParty(undefined);
@@ -157,12 +248,15 @@ export class PartyService {
 		if (party && party.leader !== leader)
 			return saySystem(leader, leader.localization.get(lYouNeedToBePartyLeader));
 
-		if (party && (party.clients.length + party.pending.length) >= PartyService.getPartyLimit(leader))
+		if (party && (party.members.length + party.pending.length) >= PartyService.getPartyLimit(leader))
 			return saySystem(leader, leader.localization.get(lPartyIsFull));
 
 		if (client.party)
 			return saySystem(leader, leader.localization.get(lAlreadyInAParty));
 
+		if (party && party.pvp !== PartyPVPState.None) {
+			return saySystem(leader, leader.localization.get(lCannotInviteWhenPvpIsActive));
+		}
 		if (party && party.pending.some(p => p.client === client))
 			return saySystem(leader, leader.localization.get(lAlreadyInvited));
 
@@ -221,7 +315,7 @@ export class PartyService {
 		if (party.leader !== leader)
 			return saySystem(leader, leader.localization.get(lYouNeedToBePartyLeader));
 
-		if (!includes(party.clients, client))
+		if (!party.members.some(e => e.client === client))
 			return saySystem(leader, leader.localization.get(lNotInTheParty));
 
 		party.leader = client;
@@ -243,7 +337,7 @@ export class PartyService {
 
 		for (let i = this.parties.length - 1; i >= 0; i--) {
 			const party = this.parties[i];
-			if (party.clients.every(c => c.offline && dateValidate(c))) {
+			if (party.members.every(c => c.client.offline && dateValidate(c.client))) {
 				party.cleanup = party.cleanup || now;
 
 				if ((now - party.cleanup) > (10 * SECOND)) {
@@ -261,45 +355,110 @@ export class PartyService {
 		return getSupData(PARTY_LIMIT, leader.supporter);
 	}
 
+	private createPartyMember(client: IClient): ServerPartyMember {
+		return {
+			client,
+			deaths: 0,
+			kills: 0,
+		};
+	}
+
+	private sendPvpUpdate(party: ServerParty, partyMember: ServerPartyMember, killedBy?: IClient) {
+		const update = encodePartyPvpUpdate(partyMember.client.pony.id, partyMember.deaths, partyMember.kills, killedBy?.pony.id);
+		for (const { client } of party.members) {
+			if (!client.offline) {
+				client.updateParty(update);
+			}
+		}
+	}
+
+	private sendHealthUpdate(party: ServerParty, partyMember: ServerPartyMember) {
+		const update = encodePartyHealthUpdate(partyMember.client.pony.id, partyMember.client.health.current);
+		for (const { client } of party.members) {
+			if (!client.offline && !client.pony.region!.subClients.includes(partyMember.client)) {
+				client.updateParty(update);
+			}
+		}
+	}
+
 	private createParty(leader: IClient) {
 		const party: ServerParty = {
 			id: `party-${this.id++}`,
+			pvp: PartyPVPState.None,
+			onDeath: (killed, by) => {
+				if (party.pvp !== PartyPVPState.Active)
+					return;
+
+				const killedMember = party.members.find(c => c.client === killed);
+				if (killedMember) {
+					killedMember.deaths++;
+					this.sendPvpUpdate(party, killedMember);
+					if (by) {
+						const killer = party.members.find(c => c.client === by);
+						if (killer) {
+							killer.kills++;
+							this.sendPvpUpdate(party, killedMember, killer.client);
+							this.sendPvpUpdate(party, killer);
+						} else {
+							this.sendPvpUpdate(party, killedMember);
+						}
+					} else {
+						this.sendPvpUpdate(party, killedMember);
+					}
+				}
+			},
+			onHealthUpdate: client => {
+				const healthUpdate = party.members.find(c => c.client === client);
+				if (healthUpdate) {
+					this.sendHealthUpdate(party, healthUpdate);
+				}
+			},
 			leader,
-			clients: [leader],
+			members: [this.createPartyMember(leader)],
 			pending: [],
 		};
-
 		leader.party = party;
 		this.parties.push(party);
 		return party;
 	}
 	private destroyParty(party: ServerParty) {
-		const clients = party.clients;
-		clients.forEach(c => c.party = undefined);
-		clients.forEach(c => c.updateParty(undefined));
+		const clients = party.members;
+		clients.forEach(c => c.client.party = undefined);
+		clients.forEach(c => c.client.updateParty(undefined));
 		party.pending.forEach(p => this.notificationService.removeNotification(p.client, p.notificationId));
-		party.clients = [];
+		party.members = [];
 		party.pending = [];
 		removeItem(this.parties, party);
-		clients.forEach(c => this.partyChanged.next(c));
+		clients.forEach(c => this.partyChanged.next(c.client));
 	}
 	private sendPartyUpdate(client: IClient, party: ServerParty) {
-		const clients = party.clients.map(c => toPartyMember(c, false, c === party.leader));
-		const pending = party.pending.map(c => toPartyMember(c.client, true, false));
-		client.updateParty([...clients, ...pending]);
+		if (party.pvp === PartyPVPState.None) {
+			const clients = party.members.map(c => toPartyMember(c.client, false, c.client === party.leader));
+			const pending = party.pending.map(c => toPartyMember(c.client, true, false));
+			client.updateParty(encodePartyNormal(clients, pending));
+		} else {
+			const clients = party.members.map(c => [...toPartyMember(c.client, false, c.client === party.leader), c.deaths, c.kills, c.client.health.current]) as [number, PartyFlags, number, number, number][];
+			const pending = party.pending.map(c => toPartyMember(c.client, true, false));
+			client.updateParty(encodePartyPvp(clients, pending));
+		}
+
 	}
 	private sendPartyUpdateToAll(party: ServerParty) {
-		party.clients
-			.filter(c => !c.offline)
-			.forEach(c => this.sendPartyUpdate(c, party));
+		party.members
+			.filter(c => !c.client.offline)
+			.forEach(c => this.sendPartyUpdate(c.client, party));
 	}
 	private cleanupParty(party: ServerParty) {
-		if (party.clients.length === 0 || (party.clients.length + party.pending.length) <= 1) {
+		if (party.members.length === 0 || (party.members.length + party.pending.length) <= 1) {
 			this.destroyParty(party);
 		}
 	}
 	private acceptInvitation(party: ServerParty, client: IClient, invitedBy: IClient) {
 		const removed = remove(party.pending, p => p.client === client)[0];
+
+		if (party && party.pvp !== PartyPVPState.None) {
+			return saySystem(client, client.localization.get(lInviteRejectedBecauseOfPVP));
+		}
 
 		if (!client.party && removed) {
 			if (isHiddenBy(client, party.leader)) {
@@ -308,7 +467,7 @@ export class PartyService {
 			}
 
 			party.leader.reporter.systemLog(`Invite accepted by [${client.accountId}]`);
-			party.clients.push(client);
+			party.members.push(this.createPartyMember(client));
 			client.party = party;
 			this.notificationService.removeNotification(client, removed.notificationId);
 			this.sendPartyUpdateToAll(party);
@@ -344,7 +503,7 @@ export class PartyService {
 			sender: leader,
 			name: leader.pony.name || '',
 			entityId: leader.pony.id,
-			message: client.localization.get(lPartyNotification),
+			message: party.pvp === PartyPVPState.Active ? client.localization.get(lPartyNotificationPvp) : client.localization.get(lPartyNotification),
 			flags: NotificationFlags.Accept | NotificationFlags.Reject | NotificationFlags.Ignore |
 				(client.pony.nameBad ? NotificationFlags.NameBad : 0),
 			accept: () => this.acceptInvitation(party, client, leader),

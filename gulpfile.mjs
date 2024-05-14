@@ -102,12 +102,14 @@ const buildSprites = () => Promise.resolve() // del(['tools/output/images/*'])
 	.then(() => runAsync('node', ['src/scripts/tools/create-sprites.js']))
 	.then(() => gulp.src('tools/output/images/*')
 		.pipe(gulpif(!argv.fast, imagemin()))
-		.pipe(gulp.dest('assets/images')));
+		.pipe(gulp.dest('assets/images')))
+	.then(() => gulp.src('tools/output/maps/**/*')
+		.pipe(gulp.dest('assets/maps')));
 
 
 const buildChangelog = (file, truncatedVersions) => {
 	if (config.nochangelog) {
-		return { changelog: [], truncatedChangelog: [] }
+		return { changelog: [], truncatedChangelog: [] };
 	}
 	const changelogRead = readFile(file);
 	const tree = marked.lexer(changelogRead);
@@ -239,15 +241,15 @@ const icons = cb => {
 	const root1 = path.join('node_modules', '@fortawesome', 'free-solid-svg-icons');
 	const root2 = path.join('node_modules', '@fortawesome', 'free-brands-svg-icons');
 
-	const parseIcon = path => {
-		const faCode = fs.readFileSync(path, 'utf8');
+	const parseIcon = pathString => {
+		const faCode = fs.readFileSync(pathString, 'utf8');
 		const exports = {};
 
 		// polly filling require since we don't have that in ES module
 		const fakeRequire = relative => {
-			const splitPath = path.split('/');
+			const splitPath = pathString.split(path.sep);
 			splitPath.pop();
-			const newPath = `${splitPath.join('/')}/${relative}.js`;
+			const newPath = `${splitPath.join(path.sep)}${path.sep}${relative}.js`;
 			return parseIcon(newPath);
 		};
 		const fn = new Function('exports', 'require', faCode);
@@ -311,12 +313,16 @@ const assetsRev = cb => {
 	fs.writeFile('src/ts/generated/rev.ts', lintCode(code), 'utf8', cb);
 };
 
-const assetsCopy = () => gulp.src('assets/**/*')
+const assetsCopy = () => gulp.src(['assets/**/*','!assets/maps/**/*'])
 	.pipe(gulpif(!argv.fast, imagemin()))
 	.pipe(rev())
 	.pipe(gulp.dest('build/assets'))
 	.pipe(rev.manifest())
 	.pipe(gulp.dest('build'));
+
+const copyMaps = () =>  gulp.src('assets/maps/**/*')
+	.pipe(gulp.dest('build/assets/maps'));
+
 
 function buildSass(name, src, dest) {
 	const result = () => gulp.src([src], { base: 'src' })
@@ -429,11 +435,35 @@ if (argv.timing) {
 	//webpackArgs.push('timing');
 }
 
+let rspackScript = 'rspack-prod';
+const rspackArgs = ['--'];
+
+if (argv.debug) {
+	rspackScript = 'webpack-debug';
+}
+
+if (argv.main) {
+	rspackScript = 'webpack-main';
+}
+
+if (argv.beta) {
+	rspackArgs.push('--env beta');
+	//webpackArgs.push('beta');
+}
+
+if (argv.timing) {
+	webpackArgs.push('--env timing');
+	//webpackArgs.push('timing');
+}
+
 const webpackProd = npmScript(webpackScript, webpackArgs);
 const webpackAdmin = npmScript('webpack-admin');
+
+const rspackProd = npmScript(rspackScript, rspackArgs);
+const rspackAdmin = npmScript('rspack-admin');
 const sw = npmScript('sw');
 
-const assets = gulp.series(assetsCopy, assetsRev);
+const assets = gulp.series(assetsCopy, assetsRev, copyMaps);
 const common = gulp.series(/*manifest,*/ hash, rollbar, changelogTask, icons, shaders, assets, sassTasks, seededRandomVars);
 //const covRemap = gulp.series(coverage, remap);
 
@@ -473,20 +503,36 @@ const setProd = cb => {
 	cb();
 };
 
+const patchWebWorkerTask = cb => {
+	const t = './build/sw.min.js';
+	if (fs.existsSync(t)) {
+		fs.renameSync(t, t.replace('.min', ''));
+	}
+
+	const a = './build/sw.min.js.map';
+	if (fs.existsSync(a)) {
+		fs.unlinkSync(a);
+	}
+	cb();
+};
+
 const empty = cb => cb();
 const tsTools = gulp.series(npmScript('ts-tools'));
 const spritesTask = argv.sprites ? buildSprites : empty;
 const buildSpritesTask = gulp.series(tsTools, buildSprites);
 
 const buildTask = gulp.series(clean, setProd, common, ts, webpackProd, sw, size);
+const buildTaskNew = gulp.series(clean, setProd, common, ts, rspackProd, sw, size);
 const adminTask = gulp.series(clearnAdmin, setProd, sassAdmin, ts, webpackAdmin);
 const devTask = gulp.series(clean, spritesTask, common, gulp.parallel(serverDev, watch, watchTools));
 
 export const music = musicTask;
 export const admin = adminTask;
 export const build = buildTask;
+export const buildNew = buildTaskNew;
 export const dev = devTask;
 export const sprites = buildSpritesTask;
 //export const test = watchTestsTask;
 export const changelog = changelogTask;
+export const patchWebWorker = patchWebWorkerTask;
 export default devTask;

@@ -1,4 +1,4 @@
-import { EntityState, Holiday, MessageType, UpdateFlags } from '../../common/interfaces';
+import { EntityState, MessageType, UpdateFlags } from '../../common/interfaces/interfaces';
 import { encryptInfo } from '../characterUtils';
 import { createSpeechDialogue, SpeechDialogueDesc } from '../dialogues';
 import { pushUpdateEntityToClient } from '../entityUtils';
@@ -10,6 +10,7 @@ import { World } from '../world';
 import { createNpc } from './npcUtils/npcUtils';
 import { addTrades, TradeDescription } from '../tradeItems';
 import { DefinedLocalization } from '../../common/localization';
+import { Holiday } from '../../common/interfaces/commonInterfaces';
 
 const NPC_NAME = 'Muffin Time';
 const NPC_INFO_DEFAULT = 'IBS0h2KeQBdRMCTnyI48HA3///86RmJNVHtHV3ySYTrMhhf/rhLGawDGaACIb0U5HA+EcEd1m83M4/1LY4F7IJUEEAAVggEAA24AJ+AAYAB0FIQsEpSwilKCkADE4AHIQqAhCEGQjhIk0AAwAoBUoIQWC2NdgBXvBAhCviQpCglOQAUlQA==';
@@ -74,6 +75,7 @@ export const foodItemTrade: TradeDescription[] = [
 	{ id: inv.invMRE.hash,           sellPrice: { percentage: 0.3 }, buyPrice: { max: 10} },
 	{ id: inv.invPizza1.hash,        sellPrice: { percentage: 0.3 }, buyPrice: { max: 10} },
 	{ id: inv.invPizza2.hash,        sellPrice: { percentage: 0.3 }, buyPrice: { max: 10} },
+	{ id: inv.invBurger.hash,        sellPrice: { percentage: 0.3 }, buyPrice: { max: 10} },
 ];
 addTrades(...foodItemTrade);
 
@@ -106,8 +108,8 @@ export function createNPCMuffinTime(x: number, y: number, map: ServerMap, world:
 				entity: npc,
 				flags: UpdateFlags.State | UpdateFlags.Info
 			};
-			for (let i = 0; i < region.clients.length; i++) {
-				pushUpdateEntityToClient(region.clients[i], update);
+			for (let i = 0; i < region.subClients.length; i++) {
+				pushUpdateEntityToClient(region.subClients[i], update);
 			}
 		}
 	};

@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { NMMEvent } from '../../../common/adminInterfaces';
+import { NMMEvent } from '../../../common/interfaces/dbInterfaces';
 import { AdminModel } from '../../services/adminModel';
 
 @Component({
@@ -15,6 +15,9 @@ export class AdminOriginDetails implements OnInit {
 	}
 	get whoisHref() {
 		return `http://whois.urih.com/record/${this.ip}/`;
+	}
+	get iplookupHref() {
+		return `https://whatismyipaddress.com/ip/${this.ip}/`;
 	}
 	ngOnInit() {
 		this.route.params.forEach(p => {

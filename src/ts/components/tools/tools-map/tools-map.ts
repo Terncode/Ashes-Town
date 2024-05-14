@@ -5,16 +5,15 @@ import { tileHeight, tileWidth, REGION_SIZE } from '../../../common/constants';
 import { faHome } from '../../../client/icons';
 import { updateMap, createWorldMap, setRegion, setTile } from '../../../client/worldMap';
 import {
-	Season, DrawOptions, defaultDrawOptions, EntityFlags, Entity, WorldMap, MapType, MapFlags, Holiday, Point
-} from '../../../common/interfaces';
+	DrawOptions, defaultDrawOptions, EntityFlags, Entity, WorldMap, MapFlags, Point
+} from '../../../common/interfaces/interfaces';
 import { drawCanvas } from '../../../graphics/contextSpriteBatch';
 import { paletteSpriteSheet } from '../../../generated/sprites';
 import { createRegion } from '../../../common/region';
 import { deserializeTilesFromString } from '../../../common/compress';
 import { createTileSets, getTile } from '../../../common/tileUtils';
 import { createCamera } from '../../../common/camera';
-import { mockPaletteManager } from '../../../common/ponyInfo';
-import { isCritter } from '../../../common/entityUtils';
+import { isCritter } from '../../../common/entities/entityUtils';
 import {
 	createAnEntity, cloud, pony, apple, apple2, orange, orange2, candy, gift1, gift2, appleGreen, appleGreen2, sewersVoidDev, stableDoor
 } from '../../../common/entities';
@@ -26,6 +25,8 @@ import { getTileColor } from '../../../common/colors';
 import { colorToCSS } from '../../../common/color';
 import { saveCanvas } from '../../../client/saveAs';
 import { loadAndInitSpriteSheets } from '../../../client/loadSprites';
+import { Season, MapType, Holiday } from '../../../common/interfaces/commonInterfaces';
+import { mockPaletteManager } from '../../../common/paletteManager';
 
 export interface ToolsMapOtherInfo {
 	season: Season;
@@ -88,11 +89,11 @@ export class ToolsMap implements OnInit {
 			const regionsY = map.height / REGION_SIZE;
 			const { type, defaultTile } = map;
 
-			this.map = createWorldMap({ type, flags: MapFlags.None, defaultTile, regionsX, regionsY, tileChangeRange: 0 });
+			this.map = createWorldMap({ type, flags: MapFlags.None, defaultTile, regionsX, regionsY, tileChangeRange: 0, minimap: {name: 'main', regionsX: 0, regionsY: 0}});
 			const tiles = deserializeTilesFromString(map.tiles!);
 
 			for (let y = 0, i = 0; y < regionsX; y++) {
-				for (let x = 0; x < regionsY; x++ , i++) {
+				for (let x = 0; x < regionsX; x++ , i++) {
 					setRegion(this.map, x, y, createRegion(x, y));
 				}
 			}
@@ -133,7 +134,6 @@ export class ToolsMap implements OnInit {
 			const div = this.container.nativeElement;
 			div.scrollLeft -= xx;
 			div.scrollTop -= yy;
-			//console.log(div.scroll, div.scrollLeft,xx,yy);
 		}
 	}
 	private draw() {
@@ -161,7 +161,7 @@ function drawTheMap(canvas: HTMLCanvasElement, map: WorldMap, info: ToolsMapOthe
 			shadowColor: getShadowColor(lightData, HOUR_LENGTH * 12),
 			season: info.season
 		};
-		drawOptions.debug.tileGrid = grid;
+		drawOptions.__debug.tileGrid = grid;
 
 		const ignoreTypes = [
 			cloud, pony, apple, apple2, appleGreen, appleGreen2, orange, orange2, candy, gift1, gift2, sewersVoidDev
@@ -172,19 +172,19 @@ function drawTheMap(canvas: HTMLCanvasElement, map: WorldMap, info: ToolsMapOthe
 			return !hasFlag(e.flags, EntityFlags.Debug) && !isCritter(e) && !includes(ignoreTypes, e.type);
 		};
 
-		map.entitiesDrawable = info.entities
+		map.__entitiesDrawable = info.entities
 			.map(({ type, id, x, y }) => createAnEntity(type, id, x, y, {}, mockPaletteManager, { season: info.season, holiday: 0 }))
 			.filter(shouldDraw);
 
-		const children = map.entitiesDrawable.filter(e => e.children);
-		children.forEach(parent => parent.children!.forEach(child => map.entitiesDrawable.push(child)))
+		const children = map.__entitiesDrawable.filter(e => e.children);
+		children.forEach(parent => parent.children!.forEach(child => map.__entitiesDrawable.push(child)))
 		
 		// Time offset for entities
 		// shiftTime.set(DESIRED_ENTITY.type, TIME_SHIFT);
 		const shiftTime = new Map<number, number>();
 		shiftTime.set(stableDoor.type, 1); // We want closed doors
 
-		for (const entity of map.entitiesDrawable) {
+		for (const entity of map.__entitiesDrawable) {
 			if (entity.update) {
 				const time = shiftTime.get(entity.type);
 				if (time) {
@@ -221,11 +221,11 @@ function drawMinimap(canvas: HTMLCanvasElement, map: WorldMap, info: ToolsMapOth
 		}
 	}
 
-	map.entities = info.entities
+	map.__entities = info.entities
 		.map(({ type, id, x, y }) => createAnEntity(type, id, x, y, {}, mockPaletteManager, { season: info.season, holiday: 0 }));
 
 	for (let i = 1; i <= 2; i++) {
-		for (const e of map.entities) {
+		for (const e of map.__entities) {
 			if (e.minimap && e.minimap.order === i) {
 				const { color, rect } = e.minimap;
 				mapContext.fillStyle = colorToCSS(color);

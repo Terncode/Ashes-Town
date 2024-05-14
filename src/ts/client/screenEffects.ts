@@ -1,4 +1,4 @@
-import { GraphicsQuality } from '../common/interfaces';
+import { GraphicsQuality } from '../common/interfaces/interfaces';
 import { attachDebugMethod, hasFlag, setFlag } from '../common/utils';
 import { ShaderProgramData } from '../graphics/webgl/shader';
 import { PonyTownGame } from './game';
@@ -62,7 +62,7 @@ export class ScreenEffects {
 		return this.game.webgl!.mergeShaderWithEffects[this.effectIndex] || this.game.webgl!.mergeShader;
 	}
 	onOptionsUpdate(instant: boolean) {
-		const player = this.game.player;
+		const player = this.game.__player;
 		if (!player || this.game.settings.browser.screenEffects === false) {
 			this.effectIndex = 0;
 			return;
@@ -171,7 +171,7 @@ export class ScreenEffects {
 		return drunk > 5;
 	}
 	update(delta: number) {
-		const player = this.game.player;
+		const player = this.game.__player;
 		if (!this.game.settings.browser.screenEffects || this.game.settings.browser.graphicsQuality === GraphicsQuality.Low) {
 			return;
 		}

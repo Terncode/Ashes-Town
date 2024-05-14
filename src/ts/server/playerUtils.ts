@@ -1,20 +1,19 @@
-import { sample } from 'lodash';
-import { IClient, ServerEntity, Reporter, TokenData, ServerMap, HistoryAction, HealthHandler } from './serverInterfaces';
-import { IAccount, ICharacter, UpdateAccount, IOriginInfo, findFriendIds } from './db';
+import { IClient, ServerEntity, Reporter, TokenData, ServerMap, HistoryAction, HealthHandler, KillableServerEntity, PartyPVPState } from './serverInterfaces';
+import { UpdateAccount, findFriendIds } from './db';
 import * as entities from '../common/entities';
-import { isShadowed, isMuted, supporterData } from '../common/adminUtils';
+import { isShadowed, isMuted, supporterData } from '../common/admin/adminUtils';
 import { getCapsCounterClient, handlePromiseDefault, setCapsCounterClient } from './serverUtils';
 import {
-	removeItem, hasFlag, distance, toInt, includes, containsPointWitBorder, distanceXY, setFlag, invalidEnum, getSupData, delay, pointInXYWH
+	removeItem, hasFlag, distance, toInt, includes, containsPointWitBorder, distanceXY, setFlag, invalidEnum, getSupData, delay,  sample, pointInXYWH
 } from '../common/utils';
-import { CharacterState, ServerConfig, AccountState, CharacterStateFlags, GameServerSettings } from '../common/adminInterfaces';
+import { CharacterState, AccountState, CharacterStateFlags  } from '../common/interfaces/adminInterfaces';
 import {
 	EntityState, Expression, PonyOptions, Action, ExpressionExtra, Eye, Muzzle, getMuzzleOpenness,
 	isExpressionAction, EntityPlayerState, UpdateFlags, InteractAction, Rect, HistoryActionResult, MapFlags, MessageType, InventoryObject,
-	SupporterDict, WeaponDescriptionMelee
-} from '../common/interfaces';
+	WeaponDescriptionMelee
+} from '../common/interfaces/interfaces';
 import { encodeExpression, EMPTY_EXPRESSION, decodeExpression } from '../common/encoders/expressionEncoder';
-import { EXPRESSION_TIMEOUT, DAY, FLY_DELAY, SECOND, PONY_TYPE, MAX_DRUNK, MAP_LOAD_SAVE_TIMEOUT, PARTY_MAP_HOUSE_LIMITS, FREE_ITEMS_COOLDOWN, MAX_HEALTH, SupporterTier } from '../common/constants';
+import { EXPRESSION_TIMEOUT, DAY, FLY_DELAY, SECOND, PONY_TYPE, MAX_DRUNK, MAP_LOAD_SAVE_TIMEOUT, PARTY_MAP_HOUSE_LIMITS, FREE_ITEMS_COOLDOWN, MAX_HEALTH, SupporterTier, MAX_HITS } from '../common/constants';
 import { World } from './world';
 import { centerCameraOn, createCamera } from '../common/camera';
 import { findEntitiesInBounds, isMapEditCooled, addMapEditCooldown } from './serverMap';
@@ -23,36 +22,40 @@ import { getModState } from '../common/accountUtils';
 import { getOriginFromHTTP } from './originUtils';
 import { createPony, getAndFixCharacterState, updateCharacterState } from './characterUtils';
 import {
-	updateEntityOptions, canBoopEntity, findPlayersThetCanBeSitOn, updateEntityState, updateEntityExpression,
-	sendAction, pushUpdateEntityToClient, fixPosition, isHoldingGrapes, stopMoving, updateEntityHealth, isKillable
+	updateEntityOptions, canBoopEntity, findPlayersThatCanBeSitOn, updateEntityState, updateEntityExpression,
+	sendAction, pushUpdateEntityToClient, fixPosition, isHoldingGrapes, stopMoving, updateEntityHealth, isKillable, getEntityName
 } from './entityUtils';
 import { replaceEmojis } from '../common/emoji';
 import { expression, parseExpression } from '../common/expressionUtils';
 import {
 	canBoopOrKiss, isPonySitting, isPonyStanding, getBoopRect, canStand, isPonyFlying, setPonyState, canSit,
-	canLie, getKissRect, getSneezeRect, isPonyDrunkStanding, isPonyDrunkSitting, isDrunk, canLand, getHitboxBounds
-} from '../common/entityUtils';
+	canLie, getKissRect, getSneezeRect, isPonyDrunkStanding, isPonyDrunkSitting, isDrunk, canLand, getHitboxBoundsWorldCords,
+} from '../common/entities/entityUtils';
 import { withBorder } from '../common/rect';
 import { isOnlineFriend } from './services/friends';
-import { grapePurple, grapeGreen, tools /*, melee, misc, explosives, edibles*/ } from '../common/entities';
+import { grapePurple, grapeGreen } from '../common/entities';
 import { saySystem, sayTo } from './chat';
 import { clamp, random } from '../lodash';
 import { WallController } from './controllers/wallController';
 import { Language, DefinedLocalization } from '../common/localization';
-import { InventoriesHandler } from './inventoriesHandler';
+import { InventoriesService } from './services/inventoriesService';
 import { getTradeEntity } from './tradeItems';
 import { getInventorySlotsCount, holdableMap } from '../common/inventory';
 import { handleItemDrop } from './inventoryServerUtils';
 import { lPickupCoolDownMessage, lYouHaveToDropItemBefAction, lYouHaveToDropItemBefPick } from './langServer';
 import { validateItem } from './controllerUtils';
-import { lAllToysUnlockedOnGiftOpen, lDeathAlcoholOverdose, lDeathMintAlsOverdose, lDeathOutOfHealth, lNotFeelingGood } from './localization/langMisc';
+import { lAllToysUnlockedOnGiftOpen, lDeathAlcoholOverdose, lDeathMintAlsOverdose, lDeathOutOfHealth, lKilledByPlayer, lNotFeelingGood } from './localization/langMisc';
 import { encodeInventory } from '../common/encoders/inventoryEncoder';
 import { removeFromRegion } from './regionUtils';
 import { holdToy, unholdToy } from './toysServer';
 import { hasToyUnlocked2, Toy, toys, unlockToy2 } from '../common/toys';
 import { SelfCleaningSet } from '../common/utilClasses';
 import { createBinaryWriter, resetWriter } from '../common/binary/binaryWriter';
-import { toWorldX, toWorldY } from '../common/positionUtils';
+import { SupporterDict } from '../common/interfaces/commonInterfaces';
+import { ICharacter, IAccount, IOriginInfo } from '../common/interfaces/dbInterfaces';
+import { ServerConfig, GameServerSettings } from '../common/interfaces/settingsInterfaces';
+import { candies1Types, candies2Types, bookHeldTypes, tools } from '../common/entities/entitiesCategories';
+import { lCanOnlyBeDoneInHouse, lCantDrinkThis, lCantEatThis, lOnlyPartyLeaderCanDoThis, lSecondsBeforeHouseEdits, lYouNeedToWait } from '../common/localization/langUnsorted';
 
 export function isMutedOrShadowed(client: IClient) {
 	return client.shadowed || isMuted(client.account);
@@ -81,7 +84,7 @@ export function createClientAndPony(
 
 	client.characterState = state;
 	const pony = createPony(account, character, state);
-	pony.client = createClient(client, account, friends, hides, character, pony, world.getMainMap(), reporter, origin, world.inventories as any);
+	pony.client = createClient(client, account, friends, hides, character, pony, world.getMainMap(), reporter, origin, world.serverServices.services.inventory as any);
 	centerCameraOn(client.camera, pony);
 }
 
@@ -107,7 +110,7 @@ function isMobileUserAgent(userAgent?: string) {
 
 export function createClient(
 	client: IClient, account: IAccount, friends: string[], hides: string[], character: ICharacter, pony: ServerEntity,
-	defaultMap: ServerMap, reporter: Reporter, origin: IOriginInfo | undefined, inventoriesHandler: InventoriesHandler,
+	defaultMap: ServerMap, reporter: Reporter, origin: IOriginInfo | undefined, inventoriesHandler: InventoriesService,
 ): IClient {
 	updateClientCharacter(client, character);
 
@@ -131,13 +134,14 @@ export function createClient(
 	client.reporter = reporter;
 	client.account = account;
 	client.character = character;
-	client.pony = pony;
+	client.pony = pony as KillableServerEntity;
+	client.pony.health = client.health = createHealthHandler(client, client.characterState.health || MAX_HEALTH);
+
 	client.map = defaultMap;
 	client.map.clientCount++;
 	client.isSwitchingMap = false;
 	client.inventory = createClientInventory(client, inventoriesHandler);
 	client.money = createMoneyHandler(client);
-	client.health = createHealthHandler(client, client.characterState.health || MAX_HEALTH);
 	client.lastWaterDamage = 0;
 	client.lastShot = 0;
 
@@ -242,9 +246,9 @@ export function createMapUndoRedo() {
 
 export function bindMapUndoRedo(client: IClient, map: ServerMap, editor: boolean) {
 	if (client.party) {
-		const undoRedoClient = client.party.clients.find(c => c.map === map && c.mapUndo);
+		const undoRedoClient = client.party.members.find(c => c.client.map === map && c.client.mapUndo);
 		if (undoRedoClient) {
-			client.mapUndo = undoRedoClient.mapUndo;
+			client.mapUndo = undoRedoClient.client.mapUndo;
 		}
 	}
 	if (!client.mapUndo) {
@@ -354,11 +358,11 @@ export function findClientByEntityId(self: IClient, entityId: number): IClient |
 	}
 
 	if (self.party) { // TODO: remove ?
-		const client = self.party.clients.find(c => c.pony.id === entityId);
+		const client = self.party.members.find(c => c.client.pony.id === entityId);
 
 		if (client) {
 			//this.logger.log('client from party');
-			return client;
+			return client.client;
 		}
 
 		const pending = self.party.pending.find(c => c.client.pony.id === entityId);
@@ -527,9 +531,9 @@ function filterTradeItems(type: number, name: string ) {
 //const fruitTypes = entities.fruits.map(f => f.type).filter(e => filterTradeItems(e, 'fruitTypes'));
 //const vendingTypes = entities.vendingItems.map(f => f.type).filter(e => filterTradeItems(e, 'vendingTypes'));
 //const ediblesTypes = entities.edibles.map(f => f.type).filter(e => filterTradeItems(e, 'ediblesTypes'));
-const candies1TypesFiltered = entities.candies1Types.filter(e => filterTradeItems(e, 'candy types'));
-const candies2TypesFiltered = entities.candies2Types.filter(e => filterTradeItems(e, 'candy 2 types'));
-const bookHeldTypesFiltered = entities.bookHeldTypes.filter(e => filterTradeItems(e, 'book types'));
+const candies1TypesFiltered = candies1Types.filter(e => filterTradeItems(e, 'candy types'));
+const candies2TypesFiltered = candies2Types.filter(e => filterTradeItems(e, 'candy 2 types'));
+const bookHeldTypesFiltered = bookHeldTypes.filter(e => filterTradeItems(e, 'book types'));
 
 function createFreeItemGive() {
 	const users = new SelfCleaningSet<string>(FREE_ITEMS_COOLDOWN);
@@ -614,15 +618,14 @@ const pizzaSpoiled = validateItem(entities.pizzaHeld3.type);
 export function interactWith(client: IClient, target: ServerEntity | undefined) {
 	if (target) {
 		const pony = client.pony;
-
 		if (target.interact && (!target.interactRange || distance(pony, target) < target.interactRange)) {
 			target.interact(target, client);
-		} else if (target.triggerBounds && target.trigger) {
-			if (containsPointWitBorder(target.x, target.y, target.triggerBounds, pony.x, pony.y, 3)) {
+		} else if (target.rtBounds.triggerBounds && target.trigger) {
+			if (containsPointWitBorder(target.x, target.y, target.rtBounds.triggerBounds, pony.x, pony.y, 3)) {
 				target.trigger(target, client);
 			} else {
 				DEVELOPMENT && console.warn(`outside trigger bounds ` +
-					`(bounds: ${target.x} ${target.y} ${JSON.stringify(target.triggerBounds)} point: ${pony.x} ${pony.y})`);
+					`(bounds: ${target.x} ${target.y} ${JSON.stringify(target.rtBounds.triggerBounds)} point: ${pony.x} ${pony.y})`);
 			}
 		} else if (target.interactAction) {
 
@@ -852,7 +855,7 @@ function checkSuspiciousSitting(client: IClient) {
 	const { x, y } = client.pony;
 	const dist = distanceXY(x, y, client.lastSitX, client.lastSitY);
 
-	if ((now - client.lastSitTime) < SIT_MAX_TIME && dist < SIT_MAX_DIST && findPlayersThetCanBeSitOn(client.map, client.pony)) {
+	if ((now - client.lastSitTime) < SIT_MAX_TIME && dist < SIT_MAX_DIST && findPlayersThatCanBeSitOn(client.map, client.pony)) {
 		client.sitCount++;
 
 		if (client.sitCount > SIT_MAX_COUNT) {
@@ -956,7 +959,12 @@ export const giftToysTypes = [
 	entities.gift2.type
 ];
 
-const openableGift = [...giftWeaponsTypes, ...giftToysTypes];
+export const giftRandomTypes = [
+	entities.giftSmallOpenableRandomItem1.type,
+	entities.giftSmallOpenableRandomItem2.type
+];
+
+const openableGift = [...giftWeaponsTypes, ...giftToysTypes, ...giftRandomTypes];
 
 export function openGift(client: IClient) {
 	const type = client.pony.options?.hold || 0;
@@ -964,8 +972,9 @@ export function openGift(client: IClient) {
 		openGiftWeapons(client);
 	} else if (includes(giftToysTypes, type)) {
 		openGiftToy(client);
+	} else if (includes(giftRandomTypes, type)) {
+		openGiftRandomItem(client);
 	}
-
 	/*const options = client.pony.options || {};
 
 	 if (isGift(options.hold)) {
@@ -1011,6 +1020,49 @@ const xmasWeapons = [
 	entities.xmashockeystick.type
 ];
 
+const giftRandomItem = [
+	entities.nukaSign.type,
+	entities.sparkleSign.type,
+	entities.stopsign.type,
+	entities.fireaxe.type,
+	entities.sledgehammer.type,
+	entities.ripper.type,
+	entities.spear.type,
+	entities.knifeSpear.type,
+	entities.sickle.type,
+	entities.machetev1.type,
+	entities.machetev2.type,
+	entities.hatchet1.type,
+	entities.hatchet2.type,
+	entities.wrench.type,
+	entities.hockeystick.type,
+	entities.katana.type,
+	entities.electroProd.type,
+	entities.combatKnife.type,
+	entities.combatKnifeBlood.type,
+	entities.cleaver.type,
+	entities.pickaxe.type,
+
+
+	entities.cigar1.type,
+	entities.confettiGun.type,
+	entities.medicineCarex.type,
+
+	entities.chemlightBlue.type,
+	entities.chemlightGreen.type,
+	entities.chemlightRed.type,
+	entities.chemlightYellow.type,
+	entities.flareOff1.type,
+	entities.flareOff2.type,
+
+	entities.sparklecola1Inv.type,
+	entities.lemonade2Inv.type,
+	entities.drinkpink1Inv.type,
+	entities.muffin1.type,
+	entities.pizzaHeld1.type,
+	entities.pizzaHeld2.type,
+];
+
 function openGiftWeapons(client: IClient) {
 	sendAction(client.pony, Action.PresentPoof);
 	holdItem(client.pony, sample(xmasWeapons)!);
@@ -1034,6 +1086,11 @@ function openGiftToy(client: IClient) {
 
 	saySystem(client, `Unlocked toy ${randomToy.index} ${client.localization.get(randomToy.localized)}`);
 	setTimeout(() => holdToy(client.pony, randomToy.index), 200);
+}
+
+function openGiftRandomItem(client: IClient) {
+	sendAction(client.pony, Action.PresentPoof);
+	holdItem(client.pony, sample(giftRandomItem)!);
 }
 
 export function isGift(type: number | undefined) {
@@ -1071,17 +1128,17 @@ export function isConfettiGun(type: number | undefined) {
 }
 
 const drinkType = [
-	entities.water1.type,
+	entities.drinkWaterBottleFreeHeld.type,
 	entities.waterInv.type,
 	entities.sparklecola1Inv.type,
 	entities.drapis1Inv.type,
 	entities.lemonade2Inv.type,
 	entities.drinkpink1Inv.type,
-	entities.bottle1.type,
-	entities.bottle2.type,
-	entities.vodka1.type,
-	entities.evergrain1.type,
-	entities.whiskey1.type,
+	entities.drinkBeerBrownFreeHeld.type,
+	entities.drinkBeerGreenFreeHeld.type,
+	entities.drinkVodkaFreeHeld.type,
+	entities.drinkEvergrainFreeHeld.type,
+	entities.drinkWhiskeyFreeHeld.type,
 	entities.bottle1Inv.type,
 	entities.bottle2Inv.type,
 	entities.vodka1Inv.type,
@@ -1089,12 +1146,12 @@ const drinkType = [
 	entities.whiskey1Inv.type,
 	entities.beermug3.type,
 	entities.beermug2.type,
-	entities.lemonade2.type,
-	entities.sparklecola1.type,
-	entities.drinkpink1.type,
-	entities.drapis1.type,
-	entities.lemonade1held.type,
-	entities.water2held.type
+	entities.drinkLemonadeBottleFreeHeld.type,
+	entities.drinkSparkleColaFreeHeld.type,
+	entities.drinkSugarBombsFreeHeld.type,
+	entities.drinkDrapisFreeHeld.type,
+	entities.drinkGlassLemonadeFreeHeld.type,
+	entities.drinkGlassWaterFreeHeld.type
 ];
 
 export function isDrink(type: number|undefined) {
@@ -1104,48 +1161,42 @@ export function isDrink(type: number|undefined) {
 export function drinkBeverage(client: IClient) {
 	const options = client.pony.options || {};
 	if (!isDrink(options.hold)) {
-		return saySystem(client, 'You cannot drink this item');
+		return saySystem(client, client.localization.get(lCantDrinkThis));
 	}
 	affectHealthFood(client);
 
 	sendAction(client.pony, Action.HoldPoof); //TODO: replace with something else
 	switch (options.hold) {
-		case entities.evergrain1.type:
+		case entities.drinkEvergrainFreeHeld.type:
 		case entities.evergrain1Inv.type: // "fake" inventory
 			increaseDrunk(client, 5);
 			return unholdItem(client.pony);
-		case entities.vodka1.type:
+		case entities.drinkVodkaFreeHeld.type:
 		case entities.vodka1Inv.type: // "fake" inventory
-		case entities.vodkaTall2.type:
-		case entities.whiskey1.type:
+		case entities.drinkWhiskeyFreeHeld.type:
 		case entities.whiskey1Inv.type: // "fake" inventory
-		case entities.whiskey1Tall2.type:
-		case entities.whiskey1Tall.type:
 			increaseDrunk(client, 3);
 			return unholdItem(client.pony);
-		case entities.bottle2Tall.type:
-		case entities.bottle2Tall2.type:
-		case entities.bottle2.type:
+		case entities.drinkBeerBrownFreeHeld.type:
 		case entities.bottle2Inv.type:
-		case entities.bottle1.type:
+		case entities.drinkBeerGreenFreeHeld.type:
 		case entities.bottle1Inv.type:
 			increaseDrunk(client, 1);
 			return unholdItem(client.pony);
-		case entities.water1.type:
+		case entities.drinkWaterBottleFreeHeld.type:
 		case entities.waterInv.type: // "fake" inventory
 			decreasesDrunk(client, 3);
 			return unholdItem(client.pony);
 
-		case entities.water2held.type:
-		case entities.lemonade1held.type:
+		case entities.drinkGlassLemonadeFreeHeld.type:
+		case entities.drinkGlassWaterFreeHeld.type:
 			decreasesDrunk(client, 1);
-			return holdItem(client.pony, entities.emptyglassHeld.type);
-		case entities.lemonade2.type:
-		case entities.sparklecola1.type:
-		case entities.drinkpink1.type:
-		case entities.drapis1.type:
+			return holdItem(client.pony, entities.drinkGlassEmptyFreeHeld.type);
+		case entities.drinkLemonadeBottleFreeHeld.type:
+		case entities.drinkSparkleColaFreeHeld.type:
+		case entities.drinkSugarBombsFreeHeld.type:
+		case entities.drinkDrapisFreeHeld.type:
 		case entities.lemonade2Inv.type:
-		case entities.lemonade1heldInv.type:
 		case entities.sparklecola1Inv.type:
 		case entities.drinkpink1Inv.type:
 		case entities.drapis1Inv.type:
@@ -1278,6 +1329,7 @@ const eatableType = [
 	entities.pizzaHeld1.type,
 	entities.pizzaHeld2.type,
 	entities.pizzaHeld3.type,
+	entities.burgerHeld.type,
 	entities.candy1.type,
 	entities.candyCane1.type,
 	entities.candyCane2.type,
@@ -1325,6 +1377,7 @@ const healthFood = new Map<number, number>();
 healthFood.set(entities.pizzaHeld0.type, 7);
 healthFood.set(entities.pizzaHeld1.type, 7);
 healthFood.set(entities.pizzaHeld2.type, 7);
+healthFood.set(entities.burgerHeld.type, 7);
 healthFood.set(entities.carrotHeld.type, 7); //free, spawns
 healthFood.set(entities.apple.type, 4); //free, spawns
 healthFood.set(entities.apple2.type, 4); //free, spawns
@@ -1355,18 +1408,18 @@ healthFood.set(entities.grapeGreen.type, 1);
 healthFood.set(entities.grapePurple.type, 1);
 entities.grapesGreen.forEach(g => healthFood.set(g.type, 1));
 entities.grapesPurple.forEach(g => healthFood.set(g.type, 1));
-healthFood.set(entities.water1.type, 1);
+healthFood.set(entities.drinkWaterBottleFreeHeld.type, 1);
 healthFood.set(entities.waterInv.type, 1);
 healthFood.set(entities.sparklecola1Inv.type, 1);
 healthFood.set(entities.drapis1Inv.type, 1);
 healthFood.set(entities.lemonade2Inv.type, 1);
 healthFood.set(entities.drinkpink1Inv.type, 1);
-healthFood.set(entities.lemonade2.type, 1);
-healthFood.set(entities.sparklecola1.type, 1);
-healthFood.set(entities.drinkpink1.type, 1);
-healthFood.set(entities.drapis1.type, 1);
-healthFood.set(entities.lemonade1held.type, 1);
-healthFood.set(entities.water2held.type, 1); //free, non-storeable
+healthFood.set(entities.drinkLemonadeBottleFreeHeld.type, 1);
+healthFood.set(entities.drinkSparkleColaFreeHeld.type, 1);
+healthFood.set(entities.drinkSugarBombsFreeHeld.type, 1);
+healthFood.set(entities.drinkDrapisFreeHeld.type, 1);
+healthFood.set(entities.drinkGlassLemonadeFreeHeld.type, 1);
+healthFood.set(entities.drinkGlassWaterFreeHeld.type, 1); //free, non-storeable
 healthFood.set(entities.medicineCarex.type, 49); //loot only FOR NOW
 
 // reduce health
@@ -1377,11 +1430,11 @@ healthFood.set(entities.candy1.type, -5); //mintals
 healthFood.set(entities.cigar1.type, -1);
 healthFood.set(entities.cigar2.type, -1);
 healthFood.set(entities.cigar3.type, -1);
-healthFood.set(entities.bottle1.type, -1);
-healthFood.set(entities.bottle2.type, -1);
-healthFood.set(entities.vodka1.type, -5);
-healthFood.set(entities.evergrain1.type, -20);
-healthFood.set(entities.whiskey1.type, -5);
+healthFood.set(entities.drinkBeerBrownFreeHeld.type, -1);
+healthFood.set(entities.drinkBeerGreenFreeHeld.type, -1);
+healthFood.set(entities.drinkVodkaFreeHeld.type, -5);
+healthFood.set(entities.drinkEvergrainFreeHeld.type, -20);
+healthFood.set(entities.drinkWhiskeyFreeHeld.type, -5);
 healthFood.set(entities.bottle1Inv.type, -1);
 healthFood.set(entities.bottle2Inv.type, -1);
 healthFood.set(entities.vodka1Inv.type, -5);
@@ -1405,7 +1458,7 @@ function affectHealthFood(client: IClient) {
 export function eatHeldItem(client: IClient) {
 	const options = client.pony.options || {};
 	if (!isEatable(options.hold)) {
-		return saySystem(client, 'You cannot eat this item');
+		return saySystem(client, client.localization.get(lCantEatThis));
 	}
 
 	affectHealthFood(client);
@@ -1681,57 +1734,65 @@ export function switchTool(client: IClient, reverse: boolean) {
 	}
 }
 
-export function meleeAttack(client: IClient, weapon: WeaponDescriptionMelee, world: World, id?: number) {
+export function meleeAttack(client: IClient, weapon: WeaponDescriptionMelee, world: World, ids?: number[]) {
 	if (Date.now() - client.lastShot > weapon.specifications.rate) {
 		client.lastShot = Date.now();
-		if (id) {
-			const entity = world.getEntityById(id);
-			if (isKillable(entity)) {
-				const pony = client.pony;
-				//const right = isFacingRight(pony);
-				const map = client.map;
-				//const offset = 1;
-				//const xOff = right ? -offset : offset;
-				//const x = pony.x - xOff;
+		if (ids) {
+			if (ids.length > MAX_HITS) {
+				throw new Error('Hit more entities than allowed');
+			}
+			const entities = ids.map(id => world.getEntityById(id)).filter(e => (e && (isKillable(e) && (e.options?.npc || e.type !== PONY_TYPE))) || (e?.client?.party === client.party && e?.client?.party?.pvp === PartyPVPState.Active)) as KillableServerEntity[];
+			if (entities.length) {
+				for (const entity of entities) {
+					const pony = client.pony;
+					//const right = isFacingRight(pony);
+					//const offset = 1;
+					//const xOff = right ? -offset : offset;
+					//const x = pony.x - xOff;
 
 
-				const bounds = getHitboxBounds(pony, weapon.entityType);
-				if (bounds) {
-					bounds[0].x = toWorldX(bounds[0].x);
-					bounds[0].y = toWorldY(bounds[0].y);
-					bounds[0].w = toWorldX(bounds[0].w);
-					bounds[0].h = toWorldY(bounds[0].h);
-					bounds[1].x = toWorldX(bounds[1].x);
-					bounds[1].y = toWorldY(bounds[1].y);
-					const hit = pointInXYWH(entity.x, entity.y, bounds[0].x, bounds[0].y, bounds[0].w, bounds[0].h);
-					if (hit && includes(map.killable, entity)) {
-						const dist = distance(entity, bounds[1]);
-						const maxDist = Math.max(bounds[0].w, bounds[0].h);
-						const totalDamage = 1 - dist / maxDist; //clamp(dist / maxDist, 0.25, 1);
-						const health = entity.healthHandler.current;
-						const maxDamage = weapon.specifications.damage * totalDamage;
-						const damage = random(maxDamage * 0.75, maxDamage || 1);
-						entity.healthHandler.set(Math.round(health - damage), client);
+					const bounds = getHitboxBoundsWorldCords(pony.x, pony.y, pony.state, weapon.entityType);
+					if (bounds) {
+						const hit = pointInXYWH(entity.x, entity.y, bounds.hitbox.x, bounds.hitbox.y, bounds.hitbox.w, bounds.hitbox.h);
+						if (hit && entity.region && includes(entity.region.killables, entity)) {
+							const dist = distance(entity, bounds.anchor);
+							const maxDist = Math.max(bounds.hitbox.w, bounds.hitbox.h);
+							const totalDamage = 1 - dist / maxDist; //clamp(dist / maxDist, 0.25, 1);
+							const health = entity.health.current;
+							const maxDamage = weapon.specifications.damage * totalDamage;
+							const damage = random(maxDamage * 0.9, maxDamage || 1) / entities.length;
+							const actualDamage = Math.round(health - damage);
+							if (actualDamage < health) {
+								if (entity.client) {
+									const killMsg = entity.client.localization.get(lKilledByPlayer).replace(/\$NAME/g, getEntityName(client.pony, client) || '');
+									entity.health.set(actualDamage, killMsg, client);
+								} else {
+									entity.health.set(actualDamage, undefined, client);
+								}
 
+							}
+						}
+
+						// server hitbox visual
+						// if (DEVELOPMENT && true) {
+						// 	console.log(bounds);
+						// 	[
+						// 		world.addEntity(entities.devPoleBlue(entity.x, entity.y), client.map),
+						// 		world.addEntity(entities.devPoleRed(bounds.anchor.x, bounds.anchor.y), client.map),
+						// 		world.addEntity(entities.devPoleYellow(bounds.hitbox.x, bounds.hitbox.y), client.map),
+						// 		world.addEntity(entities.devPoleYellow(bounds.hitbox.x + bounds.hitbox.w, bounds.hitbox.y), client.map),
+						// 		world.addEntity(entities.devPoleYellow(bounds.hitbox.x, bounds.hitbox.y + bounds.hitbox.h), client.map),
+						// 		world.addEntity(entities.devPoleYellow(bounds.hitbox.x + bounds.hitbox.w, bounds.hitbox.y + bounds.hitbox.h), client.map)
+						// 	].forEach(e => {
+						// 		setTimeout(() => {
+						// 			world.removeEntityFromSomeMap(e);
+						// 		}, SECOND * 10);
+						// 	});
+						// }
 					}
-
-					// server hitbox visual
-					// if (DEVELOPMENT && true) {
-					// 	[
-					// 		world.addEntity(entities.devPoleBlue(entity.x, entity.y), map),
-					// 		world.addEntity(entities.devPoleRed(bounds[1].x, bounds[1].y), map),
-					// 		world.addEntity(entities.devPoleYellow(bounds[0].x, bounds[0].y), map),
-					// 		world.addEntity(entities.devPoleYellow(bounds[0].x + bounds[0].w, bounds[0].y), map),
-					// 		world.addEntity(entities.devPoleYellow(bounds[0].x, bounds[0].y + bounds[0].h), map),
-					// 		world.addEntity(entities.devPoleYellow(bounds[0].x + bounds[0].w, bounds[0].y + bounds[0].h), map)
-					// 	].forEach(e => {
-					// 		setTimeout(() => {
-					// 			world.removeEntityFromSomeMap(e);
-					// 		}, SECOND * 10);
-					// 	});
-					// }
 				}
 			}
+
 			sendAction(client.pony, Action.MeleeAttack);
 		} else {
 			sendAction(client.pony, Action.MeleeAttack);
@@ -1763,9 +1824,11 @@ export function meleeAttack(client: IClient, weapon: WeaponDescriptionMelee, wor
 
 
 export function teleportTo(client: IClient, x: number, y: number) {
-	fixPosition(client.pony, client.map, x, y, true);
+	fixPosition(client.pony, client.map, x, y, true, true);
 	client.safeX = client.pony.x;
 	client.safeY = client.pony.y;
+	client.pony.vx = 0;
+	client.pony.vx = 0;
 	client.lastTime = 0;
 }
 
@@ -1791,17 +1854,17 @@ export function isValidMapForEditing(map: ServerMap, client: IClient, checkTimeo
 	if (map.id === 'house' || map.id === 'house2') {
 		null;
 	} else {
-		saySystem(client, 'Can only be done inside the house');
+		saySystem(client, `${client.localization.get(lCanOnlyBeDoneInHouse)}`);
 		return false;
 	}
 
 	if (checkTimeout && ((Date.now() - client.lastMapLoadOrSave) < MAP_LOAD_SAVE_TIMEOUT)) {
-		saySystem(client, `You need to wait ${Math.floor(MAP_LOAD_SAVE_TIMEOUT / 1000)} seconds before modifying the house`);
+		saySystem(client, `${client.localization.get(lYouNeedToWait)} ${Math.floor(MAP_LOAD_SAVE_TIMEOUT / 1000)} ${client.localization.get(lSecondsBeforeHouseEdits)}`);
 		return false;
 	}
 
 	if (onlyLeader && client.party && client.party.leader !== client) {
-		saySystem(client, 'Only the party leader can do this');
+		saySystem(client, `${client.localization.get(lOnlyPartyLeaderCanDoThis)}`);
 		return false;
 	}
 
@@ -1851,8 +1914,8 @@ export function getMapWallLimit(_mapId: string): SupporterDict<number> | undefin
 }
 
 
-export function killPlayer(client: IClient, localizationIndex: string | number) {
-	if (client.dead) {
+export function killPlayer(client: IClient, localizationIndex: string | number, killer?: IClient) {
+	if (client.dead || client.health.immortal) {
 		return;
 	}
 
@@ -1862,11 +1925,14 @@ export function killPlayer(client: IClient, localizationIndex: string | number) 
 	clearEffects(client);
 	const id = client.pony.id;
 	stopMoving(client.pony, Date.now());
+	updateEntityState(client.pony, setPonyState(client.pony.state, EntityState.PonyStanding));
 	const msg = typeof localizationIndex === 'string' ? localizationIndex : client.localization.get(localizationIndex);
 	const log = typeof localizationIndex === 'string' ? localizationIndex : DefinedLocalization.getDefault(localizationIndex);
 	client.reporter.systemLog(`Killed "${log}"`);
 	client.announceDeath(id, msg);
-
+	if (client.party) {
+		client.party.onDeath(client, killer);
+	}
 	removeFromRegion(client.pony, client.pony.region!, client.map);
 }
 
@@ -1912,7 +1978,7 @@ export function getOriginFromClient(client: IClient) {
 	return client.originalRequest && getOriginFromHTTP(client.originalRequest);
 }
 
-export function createClientInventory(client: IClient, inventoriesHandler: InventoriesHandler): IClient['inventory'] {
+export function createClientInventory(client: IClient, inventoriesHandler: InventoriesService): IClient['inventory'] {
 	return {
 		get: () => inventoriesHandler.getClientInventory(client),
 		save: (inv: InventoryObject) => inventoriesHandler.storeInventoryClient(client, inv),
@@ -1935,34 +2001,50 @@ export function createMoneyHandler(client: IClient): IClient['money'] {
 }
 
 export function createHealthHandler(client: IClient, currentHealth: number): HealthHandler {
+	const sendHealthUpdateParty = () => {
+		if (client.party) {
+			client.party.onHealthUpdate(client);
+		}
+	};
+	const set = (value: number, localizationIndex?: string | number | undefined, attacker?: IClient) => {
+		if (client.dead && value !== 100)
+			return 0;
+
+		if (ref.current === value)
+			return ref.current;
+
+		const now = Date.now();
+		if (ref.current > value) {
+			ref.lastTakenDamage = now;
+		}
+		ref.lastUpdate = now;
+
+		const newHealth = Math.floor(clamp(value, 0, MAX_HEALTH));
+		if (newHealth === ref.current) {
+			return ref.current;
+		}
+
+		ref.current = newHealth;
+		sendHealthUpdateParty();
+		if (ref.current <= 0) {
+			killPlayer(client, localizationIndex || lDeathOutOfHealth, attacker);
+			return 0;
+		} else {
+			updateEntityHealth(client.pony, ref.current);
+		}
+		return ref.current;
+	};
+
 	const ref: HealthHandler = {
 		current: currentHealth,
-		set: (value: number) => {
-			if (client.dead && value !== 100)
-				return 0;
-
-			if (ref.current === value)
-				return ref.current;
-
-			const now = Date.now();
-			if (ref.current > value) {
-				ref.lastTakenDamage = now;
-			}
-			ref.lastUpdate = now;
-
-			const newHealth = clamp(value, 0, MAX_HEALTH);
-			if (newHealth === ref.current) {
-				return ref.current;
-			}
-
-			ref.current = newHealth;
-			if (ref.current <= 0) {
-				killPlayer(client, lDeathOutOfHealth);
-				return 0;
-			} else {
-				updateEntityHealth(client.pony, ref.current);
-			}
-			return ref.current;
+		set,
+		damage: (value, locale, attacker) => {
+			const damage = clamp(ref.current - value, 0, MAX_HEALTH);
+			return set(damage, locale, attacker);
+		},
+		heal: value => {
+			const actualValue = clamp(ref.current + value, 0, MAX_HEALTH);
+			return set(actualValue);
 		},
 		lastTakenDamage: 0,
 		lastUpdate: 0,

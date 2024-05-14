@@ -1,5 +1,5 @@
 import { BinaryReader, createBinaryReader, readUint16, readUint8 } from '../binary/binaryReader';
-import { InventoryItem, InventoryObject } from '../interfaces';
+import { InventoryItem, InventoryObject } from '../interfaces/interfaces';
 import { getInventoryItemByHash } from '../inventory';
 
 export function decodeInventory(buffer: Uint8Array): InventoryObject {

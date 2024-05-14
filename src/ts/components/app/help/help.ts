@@ -1,27 +1,35 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { emojis } from '../../../common/emoji';
-import { faArrowLeft, faArrowRight, faArrowUp, faArrowDown } from '../../../client/icons';
 import { contactEmail } from '../../../client/data';
 import { ActivatedRoute } from '@angular/router';
 import { UserInput, KeyString } from '../../../client/input/input';
 import { PonyTownGame } from '../../../client/game';
 import { loadAndInitSpriteSheets } from '../../../client/loadSprites';
+import { ARTISTS } from '../../../client/credits';
+import { PROGRAMMERS } from '../../../client/credits';
+import { definedLocalization } from '../../../client/gameUtils';
+import * as lang from '../../../client/localization/langHelp';
 
 @Component({
 	selector: 'help',
 	templateUrl: 'help.pug',
 	styleUrls: ['help.scss'],
 })
-export class Help {
+export class Help implements OnInit, OnDestroy {
+	readonly lang = lang;
 	initialized = false;
+	readonly title = document.title;
+	readonly artists = ARTISTS;
+	readonly programmers = PROGRAMMERS;
 	readonly eventInteract = UserInput.INTERACT;
+	readonly eventOpenMap = UserInput.OPEN_MAP;
 	readonly eventSwitchBars = UserInput.SWITCH_BARS;
 	readonly eventSwitchMove = [
 		UserInput.UP,
 		UserInput.LEFT,
 		UserInput.DOWN,
 		UserInput.RIGHT
-	]
+	];
 	readonly eventEyeDirection = [
 		UserInput.LOOK_DOWN_LEFT,
 		UserInput.LOOK_DOWN,
@@ -32,7 +40,7 @@ export class Help {
 		UserInput.LOOK_UP_LEFT,
 		UserInput.LOOK_UP,
 		UserInput.LOOK_UP_RIGHT,
-	]
+	];
 	readonly eventElevator = [UserInput.UP, UserInput.DOWN];
 	readonly eventTears = UserInput.TEARS;
 	readonly eventCry = UserInput.CRY;
@@ -56,8 +64,8 @@ export class Help {
 	readonly eventRedo = UserInput.REDO;
 
 
-	readonly eventToolTile = UserInput.TOOL_TILE
-	readonly eventPlaceEntities = UserInput.TOOL_PLACE_ENTITIES
+	readonly eventToolTile = UserInput.TOOL_TILE;
+	readonly eventPlaceEntities = UserInput.TOOL_PLACE_ENTITIES;
 	readonly eventToolRemove = UserInput.TOOL_REMOVE_ENTITIES;
 	readonly eventToolMove = UserInput.TOOL_MOVE_ENTITIES;
 	readonly eventToolWall = UserInput.TOOL_CHANGE_WALLS;
@@ -81,17 +89,16 @@ export class Help {
 		KeyString.NUMPAD_9,
 	].join('');
 
-
-	readonly leftIcon = faArrowLeft;
-	readonly rightIcon = faArrowRight;
-	readonly upIcon = faArrowUp;
-	readonly downIcon = faArrowDown;
 	readonly emotes = emojis.map(e => e.names[0]);
 	readonly mac = /Macintosh/.test(navigator.userAgent);
 	readonly contactEmail = contactEmail;
 
-	// allow scrolling to #issues and #rules fragments
+	tabIndex = 0;
 
+	ngOnInit() {
+	}
+	ngOnDestroy() {
+	}
 	constructor(private route: ActivatedRoute, private game: PonyTownGame) {}
 
 	ngAfterViewInit() {
@@ -107,5 +114,8 @@ export class Help {
 
 	get isDefaultEyeDirections() {
 		return this.eventEyeDirection.map(e => this.game.input.keyMapper.getAssigned(e, 0)).join('') === this.defaultEyes;
+	}
+	getLang(index: number) {
+		return definedLocalization.get(index);
 	}
 }

@@ -63,11 +63,12 @@ html(lang="en")
 		data-wasm=wasm)
 		pony-town-app
 
-			#loading
+			#loading.loading-dots
 				img(src=loadingImage alt="")
 				#loading-text Loading
 				#loading-error.p.loading-error
 					| Could not load the game, #[a.loading-error-btn(href="/reset.html") reload] to continue.
+					#loading-error-details
 				span(id="progress-bar-warper")
 					div(id="progress-bar")
 		if oauthProviders

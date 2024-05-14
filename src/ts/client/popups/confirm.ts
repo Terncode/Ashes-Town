@@ -15,23 +15,23 @@ import { Component } from '@angular/core';
   `
 })
 export class ConfirmModalComponent {
-  title = `${origin} says`;
-  message = '';
+	title = `${origin} says`;
+	message = '';
 
-  onOk = () => {};
-  onCancel = () => {};
+	onOk = () => {};
+	onCancel = () => {};
 
-  constructor(public bsModalRef: BsModalRef) {}
+	constructor(public bsModalRef: BsModalRef) {}
 
-  ok() {
-  	this.onOk();
-  	this.bsModalRef.hide();
-  }
+	ok() {
+		this.onOk();
+		this.bsModalRef.hide();
+	}
 
-  cancel() {
-  	this.onCancel();
-  	this.bsModalRef.hide();
-  }
+	cancel() {
+		this.onCancel();
+		this.bsModalRef.hide();
+	}
 }
 
 export function customConfirm(modalService: BsModalService, message: string) {

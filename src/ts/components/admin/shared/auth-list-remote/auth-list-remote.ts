@@ -1,5 +1,5 @@
 import { Component, Input, OnDestroy } from '@angular/core';
-import { Subscription } from '../../../../common/interfaces';
+import { Subscription } from '../../../../common/interfaces/interfaces';
 import { AdminModel } from '../../../services/adminModel';
 
 @Component({

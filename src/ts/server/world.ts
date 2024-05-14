@@ -1,43 +1,47 @@
 import { compact } from 'lodash';
 import {
-	TileType, WorldState, Season, Holiday, WorldStateFlags, LeaveReason, NotificationFlags, UpdateFlags, Action, counterNow, Weather, WallType, Rect, Entity
-} from '../common/interfaces';
+	TileType, WorldState, WorldStateFlags, LeaveReason, NotificationFlags, UpdateFlags, Action, counterNow, WallType, Rect, Entity
+} from '../common/interfaces/interfaces';
 import { distance, clamp, randomPoint, includes, fromNow, attachDebugMethod, isNullUndefined } from '../common/utils';
 import { HOUR_LENGTH, DAY_LENGTH } from '../common/timeUtils';
 import {
 	AFK_TIMEOUT, MAP_DISCARD_TIMEOUT, JOINS_PER_UPDATE, REMOVE_INTERVAL, REMOVE_TIMEOUT,
-	MAP_SWITCHES_PER_UPDATE, MINUTE, SERVER_FPS, HOUR, HEALTH_DAMAGE_COOLDOWN, HEALTH_HEAL_TIMER, MAX_HEALTH, HEALTH_HEAL_RANDOM, AFK_DEAD_TIMEOUT, NEXT_WATER_DAMAGE
+	MAP_SWITCHES_PER_UPDATE, MINUTE, SERVER_FPS, HOUR, HEALTH_DAMAGE_COOLDOWN, HEALTH_HEAL_TIMER,
+	MAX_HEALTH, HEALTH_HEAL_RANDOM, AFK_DEAD_TIMEOUT, NEXT_WATER_DAMAGE, PONY_IN_WATER_HEIGHT
 } from '../common/constants';
 import {
-	IClient, ServerEntity, Controller, GetSettings, ServerNotification, SocketStats, ServerMap, MapUsage, MapIdPublic, MapId
+	IClient, ServerEntity, Controller, GetSettings, ServerNotification, SocketStats,
+	ServerMap, MapUsage, MapIdPublic, MapId, PartyPVPState
 } from './serverInterfaces';
-import { isTileLocked, getMapInfo, setTile, hasAnyClients, createMinimap, loadMap, setMapLimits, addLightToLightController, removeLightFromLightController } from './serverMap';
+import { isTileLocked, getMapInfo, setTile, hasAnyClients, createMinimap, loadMap,
+	setMapLimits, addLightToLightController, removeLightFromLightController } from './serverMap';
 import { getModInfo } from './accountUtils';
-import { IAccount } from './db';
-import { PartyService } from './services/party';
-import { NotificationService } from './services/notification';
-import { AroundEntry, ServerLiveSettings, ServerConfig, AccountParty } from '../common/adminInterfaces';
+import { AroundEntry, AccountParty } from '../common/interfaces/adminInterfaces';
 import { fixPosition, updateEntity, pushRemoveEntityToClient, pushUpdateEntityToClient, pushUpdateEntity } from './entityUtils';
-import { isBanned, isShadowed, supporterData } from '../common/adminUtils';
+import { isBanned, isShadowed, supporterData } from '../common/admin/adminUtils';
 import {
-	createAndUpdateCharacterState, setEntityExpression, reloadFriends, updateEntityPlayerState, resetClientUpdates,
-	isMutedOrShadowed, decreasesDrunk, applyDrunkExpression, bindMapUndoRedo, setDrunkAndState, removeMintAltEffect, addMintAltEffect, killPlayer
+	createAndUpdateCharacterState, setEntityExpression,
+	reloadFriends, updateEntityPlayerState, resetClientUpdates,
+	isMutedOrShadowed, decreasesDrunk, applyDrunkExpression,
+	bindMapUndoRedo, setDrunkAndState, removeMintAltEffect, addMintAltEffect, killPlayer
 } from './playerUtils';
 import {
-	sparseRegionUpdate, addToRegion, removeFromRegion, unsubscribeFromOutOfRangeRegions,
-	subscribeToRegionsInRange, unsubscribeFromAllRegions, commitRegionUpdates, updateRegions, setupTiming,
+	sparseRegionUpdate, addToRegion, removeFromRegion,
+	unsubscribeFromOutOfRangeRegions,
+	subscribeToRegionsInRange, unsubscribeFromAllRegions,
+	commitRegionUpdates, updateRegions, setupTiming,
 	clearTiming, resetEncodeUpdate
 } from './regionUtils';
-import { roundPosition, roundPositionXMidPixel, roundPositionYMidPixel } from '../common/positionUtils';
+import { roundPosition,
+	roundPositionXMidPixel, roundPositionYMidPixel } from '../common/positionUtils';
 import { logger } from './logger';
 import { updateCamera, centerCameraOn } from '../common/camera';
 import { timingStart, timingEnd, timingUpdate } from './timing';
 import { getEntityTypeName } from '../common/entities';
-import { toFriendOnline, toFriendOffline, FriendsService } from './services/friends';
+import { toFriendOnline, toFriendOffline } from './services/friends';
 // import { Pool, createPool } from './pool';
 import { isStaticCollision, fixCollision, updatePosition } from '../common/collision';
-import { HidingService } from './services/hiding';
-import { generateRegionCollider, generateRegionWalkableMap, getRegionGlobal } from '../common/region';
+import { generateRegionCollider, generateRegionWalkableMap, getEntityCorrectedRegion, getRegionGlobal } from '../common/region';
 import { getTile, updateTileIndices } from '../common/tileUtils';
 import { removeEntityFromRegion, replaceEntityInRegion } from './serverRegion';
 import { createIslandMap } from './maps/islandMap';
@@ -50,27 +54,30 @@ import { createHouseInterior2 } from './maps/miscHouseInterior2';
 import { createHouseInterior3 } from './maps/miscHouseInterior3';
 import { createJailMap } from './maps/jailMap';
 import { createShelter1 } from './maps/shelter1';
+import { createMotelMap } from './maps/motelMap';
 import { updateWorldPerfStats } from './worldPerfStats';
 import { createSewersMap } from './maps/sewersMap';
 import { createBoatRentalsMap } from './maps/boatrentals';
 import { createHouse2Map } from './maps/house2Map';
 import { CloudController } from './controllers/cloudController';
 import { WallController } from './controllers/wallController';
-import { FreezeService } from './services/freezeService';
-import { InventoriesHandler } from './inventoriesHandler';
 import { correctedClientInventory } from './inventoryServerUtils';
 import { lDeathDrowned, lDeathRadioActive, lShrunkInventory } from './localization/langMisc';
-import { isFlying } from '../common/entityUtils';
+import { isFlying } from '../common/entities/entityUtils';
 import { random } from '../lodash';
-import { isWalkable } from '../common/walkable';
+import { getWalkableState } from '../common/walkable';
 import { AIcontroller } from './controllers/aiController';
-import { PlayerTradeService } from './services/playerTradeService';
 import { ClientsMapper } from './serverUtils';
 import { WeatherController } from './controllers';
 import { saySystem } from './chat';
 import { lUpdateNotif1 } from '../common/localization/langCommon';
 import { stringifyInventory } from '../common/inventory';
 import { getWriterBuffer } from '../common/binary/binaryWriter';
+import { ServerServices } from './services/clientServices';
+import { IAccount } from '../common/interfaces/dbInterfaces';
+import { ServerConfig, ServerLiveSettings } from '../common/interfaces/settingsInterfaces';
+import { Season, Holiday, Weather } from '../common/interfaces/commonInterfaces';
+import { getAndFixCharacterState, updatePonyFromState } from './characterUtils';
 
 interface AddedEntity {
 	name: string;
@@ -108,10 +115,10 @@ export class World {
 	};
 	activeClients = new ClientsMapper();
 	joinQueue = new ClientsMapper();
+	disconnectSaving = new Map<string, Promise<any>>();
 	mapSwitchQueue: MapSwitch[] = [];
 	now = 0;
 	start = 0;
-	inventories: InventoriesHandler;
 	// mapPools = new Map<string, Pool<ServerMap>>();
 	private maxId = 0 >>> 0;
 	offlineClients = new ClientsMapper(true);
@@ -123,23 +130,17 @@ export class World {
 	private reservedIdsByKey = new Map<string, ReservedID>();
 	constructor(
 		public readonly server: ServerConfig,
-		private readonly partyService: PartyService,
-		private readonly friendsService: FriendsService,
-		public readonly hidingService: HidingService,
-		public readonly freezeService: FreezeService,
-		public readonly playerTradeService: PlayerTradeService,
-		private readonly notifications: NotificationService,
+		public readonly serverServices: ServerServices,
 		private readonly getSettings: GetSettings,
 		private readonly liveSettings: ServerLiveSettings,
 		private readonly socketStats: SocketStats,
 	) {
-		this.inventories = new InventoriesHandler(this);
 		// this.mapPools.set('island', createPool(10, () => createIslandMap(this, true), resetIslandMap));
 		// this.mapPools.set('house', createPool(10, () => createHouseMap(this, true), resetHouseMap));
 
 		attachDebugMethod('world', this);
 
-		partyService.partyChanged.subscribe(client => {
+		this.serverServices.services.party.partyChanged.subscribe(client => {
 			if (client.isConnected() && client.map.usage === MapUsage.Party) {
 				if (
 					client.party && client.party.leader === client && client.map.instance === client.accountId &&
@@ -184,8 +185,8 @@ export class World {
 				}
 			});
 			Object.assign(map.state, { weather });
-			map.regions.forEach(region => {
-				region.clients.forEach(client => {
+			map.__regions.forEach(region => {
+				region.subClients.forEach(client => {
 					client.mapUpdate(map.state);
 				});
 			});
@@ -280,7 +281,8 @@ export class World {
 		entity.timestamp = this.now / 1000;
 		this.entityById.set(entity.id, entity);
 		roundPosition(entity);
-		const region = getRegionGlobal(map, entity.x, entity.y);
+		const [x, y] = getEntityCorrectedRegion(entity);
+		const region = getRegionGlobal(map, x, y);
 		addToRegion(entity, region, map);
 		addLightToLightController(map, entity);
 		return entity;
@@ -313,7 +315,7 @@ export class World {
 		});
 	}
 	removeEntityFromSomeMap(entity: ServerEntity) {
-		const map = this.maps.find(m => m.regions.some(r => includes(r.entities, entity)));
+		const map = this.maps.find(m => m.__regions.some(r => includes(r.entities, entity)));
 
 		if (map) {
 			this.removeEntity(entity, map);
@@ -379,8 +381,8 @@ export class World {
 		bindMapUndoRedo(client, map, !!this.server.flags.editor);
 
 		addToRegion(client.pony, getRegionGlobal(map, x, y), map);
-		fixPosition(client.pony, map, x, y, true);
-		this.freezeService.clientConnectOrMapChange(client);
+		fixPosition(client.pony, map, x, y, true, true);
+		this.serverServices.clientOnMapChange(client);
 		client.reporter.systemLog(`Switched map to [${client.map.id}]`);
 	}
 	// main
@@ -422,7 +424,7 @@ export class World {
 		timingStart('update tiles and colliders');
 		for (const map of this.maps) {
 			if (!map.dontUpdateTilesAndColliders) {
-				for (const region of map.regions) {
+				for (const region of map.__regions) {
 					if (region.tilesDirty) {
 						updateTileIndices(region, map);
 					}
@@ -440,7 +442,7 @@ export class World {
 		timingStart('update positions');
 		for (const map of this.maps) {
 			++mapsCount;
-			for (const region of map.regions) {
+			for (const region of map.__regions) {
 				++regionsCount;
 
 				// TODO: update only moving entities, separate list of movingEntities
@@ -524,7 +526,7 @@ export class World {
 					const tile = getTile(client.map, client.pony.x, client.pony.y);
 					const inWater = tile === TileType.SewerWater || tile === TileType.SwampWater;
 					const inRadioActive = tile === TileType.SwampWater;
-					const inWalkable = isWalkable(client.pony.x, client.pony.y, client.map);
+					const inWalkable = getWalkableState(client.pony.x, client.pony.y, client.map, PONY_IN_WATER_HEIGHT);
 					if (inWater && !inWalkable && !isFlying(client.pony)) {
 						client.lastWaterDamage = now + NEXT_WATER_DAMAGE;
 						const newHealth = h - 1;
@@ -547,7 +549,7 @@ export class World {
 
 		timingStart(`commitRegionUpdates`); // [${totalUpdates} / ${reusedUpdates}]`);
 		for (const map of this.maps) {
-			commitRegionUpdates(map.regions);
+			commitRegionUpdates(map.__regions);
 		}
 		timingEnd();
 
@@ -620,7 +622,7 @@ export class World {
 
 		timingStart('sparseRegionUpdate');
 		for (const map of this.maps) {
-			for (const region of map.regions) {
+			for (const region of map.__regions) {
 				sparseRegionUpdate(map, region, this.options);
 			}
 		}
@@ -674,7 +676,7 @@ export class World {
 				// 		resetRegionUpdates(region);
 				// 	}
 				// } else {
-				for (const region of map.regions) {
+				for (const region of map.__regions) {
 					for (const entity of region.entities) {
 						this.entityById.delete(entity.id);
 					}
@@ -698,7 +700,7 @@ export class World {
 		timingEnd();
 
 		timingStart('cleanup parties');
-		this.partyService.cleanupParties();
+		this.serverServices.services.party.cleanupParties();
 		timingEnd();
 
 		timingEnd();
@@ -709,7 +711,7 @@ export class World {
 		let totalUpdates = 0, reusedUpdates = 0;
 
 		for (const map of this.maps) {
-			for (const region of map.regions) {
+			for (const region of map.__regions) {
 				totalUpdates += region.entityUpdates.length;
 				reusedUpdates += region.reusedUpdates;
 			}
@@ -741,6 +743,14 @@ export class World {
 			}
 			for (let i = 0; i < removes.length; i++) {
 				this.offlineClients.removeClient(removes[i]);
+				for (let j = 0; j < this.activeClients.clients.length; j++) {
+					const client = this.activeClients.clients[j];
+					const id = removes[i].pony.id;
+					if (client.selected && client.selected.id === id && !this.activeClients.getClientByPonyId(id)) {
+						client.selected = undefined;
+						client.updateSelection(id, 0);
+					}
+				}
 			}
 		}
 	}
@@ -770,6 +780,11 @@ export class World {
 		this.joinQueue.pushClient(client);
 	}
 	joinClientToWorld(client: IClient) {
+		if (this.disconnectSaving.has(client.accountId)) {
+			this.joinQueue.pushClient(client);
+			return;
+		}
+
 		timingStart('joinClientToWorld()');
 
 		const key = this.getReserveKey(client);
@@ -783,11 +798,15 @@ export class World {
 			client.pony.id = this.getNewEntityId();
 		}
 
-		client.myEntity(client.pony.id, client.characterName, client.character.info!, client.characterId, client.pony.crc || 0);
+		// TODO: Fully move previous state update here?
+		const state = getAndFixCharacterState(this.server, client.character, client.account, this);
+		updatePonyFromState(client.pony, state);
+		client.characterState = state;
+
+		client.myEntity(client.pony.id, client.characterName, client.character.info!, client.characterId, client.pony.__crc || 0);
 
 		this.activeClients.pushClient(client);
-		this.partyService.clientConnected(client);
-		this.hidingService.connected(client);
+		const connected = this.serverServices.clientConnected(client);
 
 		let map = findOrCreateMapForClient(this, (client.characterState.map as MapId) || 'main', client);
 		if (!map) {
@@ -817,24 +836,6 @@ export class World {
 		client.worldState(this.getState(), true);
 		client.mapState(getMapInfo(client.map), client.map.state);
 
-		this.inventories.clientJoin(client);
-		correctedClientInventory(client);
-		if (client.inventory.get().items.length > client.inventory.size()) {
-			const id = this.notifications.addNotification(client, {
-				id: 0,
-				sender: client,
-				name: '',
-				ponyInfo: client.pony.info,
-				entityId: client.pony.id,
-				message: client.localization.get(lShrunkInventory),
-				flags: NotificationFlags.Accept,
-				accept : () => {
-					this.notifications.removeNotification(client, id);
-				},
-			});
-		}
-
-		client.inventory.sync();
 		client.actionParam(-1, Action.MoneyUpdate, client.money.get());
 		if (this.getSettings().verboseLogging) {
 			client.reporter.systemLog(`Join inventory: ${stringifyInventory(client.inventory.get())}`);
@@ -888,13 +889,13 @@ export class World {
 		}
 
 		if (this.liveSettings.updating) {
-			this.notifications.addNotification(client, updateNotification(client));
+			this.serverServices.services.notifications.addNotification(client, updateNotification(client));
 		}
 
 		// TEMP: duplicate pony bug
 		// Should be fixed?
 		if (client.map.instance) {
-			for (const region of client.map.regions) {
+			for (const region of client.map.__regions) {
 				for (const entity of region.entities) {
 					if (entity.client !== undefined && entity !== client.pony && entity.client.accountId === client.accountId) {
 						const sameClients = this.activeClients.clients.filter(c => c.accountId === client.accountId).length;
@@ -905,8 +906,25 @@ export class World {
 				}
 			}
 		}
-		this.freezeService.clientConnectOrMapChange(client, true);
-		this.playerTradeService.clientConnected(client);
+		connected.then(() => {
+			if (client.offline) return;
+			correctedClientInventory(client);
+			if (client.inventory.get().items.length > client.inventory.size()) {
+				const id = this.serverServices.services.notifications.addNotification(client, {
+					id: 0,
+					sender: client,
+					name: '',
+					entityId: client.pony.id,
+					message: client.localization.get(lShrunkInventory),
+					flags: NotificationFlags.Accept,
+					accept : () => {
+						this.serverServices.services.notifications.removeNotification(client, id);
+					},
+				});
+			}
+			client.inventory.sync();
+		});
+
 
 		timingEnd();
 	}
@@ -919,7 +937,7 @@ export class World {
 	}
 	private removeEntityFromAnyMap(entity: ServerEntity) {
 		for (const map of this.maps) {
-			for (const region of map.regions) {
+			for (const region of map.__regions) {
 				const index = region.entities.indexOf(entity);
 
 				if (index !== - 1) {
@@ -940,7 +958,7 @@ export class World {
 
 		if (!client.accountSettings.hidden) {
 			for (const friend of friends) {
-				friend.updateFriends([toFriendOffline(client)], false);
+				friend.updateFriends([toFriendOffline(client, !!client.mod)], false);
 			}
 		}
 
@@ -999,7 +1017,7 @@ export class World {
 				client.actionParam(-1, Action.KickReason, undefined, reasonString);
 			}
 			this.joinQueue.removeClient(client);
-			this.notifications.rejectAll(client);
+			this.serverServices.services.notifications.rejectAll(client);
 			this.leaveClient(client);
 			client.leaveReason = leaveReason;
 			client.left(reason);
@@ -1042,7 +1060,7 @@ export class World {
 				this.updateClientAccount(client, account);
 				for (const c of this.activeClients.clients) {
 					if (c.mod && c.selected === client.pony) {
-						pushUpdateEntityToClient(c, { entity: client.pony, flags: UpdateFlags.Options, options: { modInfo: getModInfo(client, c, this.freezeService) } });
+						pushUpdateEntityToClient(c, { entity: client.pony, flags: UpdateFlags.Options, options: { modInfo: getModInfo(client, c, this.serverServices.services.freeze) } });
 					}
 				}
 			}
@@ -1085,8 +1103,12 @@ export class World {
 			} else if (prev > sup) {
 				saySystem(client, `Your supporter has been lowered from tier ${prev} to tier ${sup}`);
 			} else if (prev < sup) {
-				saySystem(client, `Your supporter has been increased from tier ${sup} to tier ${prev}`);
+				saySystem(client, `Your supporter has been increased from tier ${prev} to tier ${sup}`);
 			}
+			if (client.party && client.party.pvp !== PartyPVPState.None && (client.supporter ?? -0xF) < 3) {
+				this.serverServices.services.party.leave(client);
+			}
+
 			client.actionParam(-1, Action.SupportUpdate, sup);
 		}
 
@@ -1096,12 +1118,11 @@ export class World {
 	}
 	private shadow(client: IClient) {
 		client.shadowed = true;
-		this.partyService.clientDisconnected(client);
-		this.friendsService.clientDisconnected(client);
-		this.notifications.dismissAll(client);
+		this.serverServices.clientDisconnected(client);
+		this.serverServices.services.notifications.dismissAll(client);
 
 		if (client.pony.region) {
-			for (const c of client.pony.region.clients) {
+			for (const c of client.pony.region.subClients) {
 				if (c !== client) {
 					pushRemoveEntityToClient(c, client.pony);
 				}
@@ -1111,7 +1132,7 @@ export class World {
 	// update notification
 	notifyUpdate() {
 		for (const client of this.activeClients.clients) {
-			this.notifications.addNotification(client, updateNotification(client));
+			this.serverServices.services.notifications.addNotification(client, updateNotification(client));
 		}
 	}
 	saveClientStates() {
@@ -1194,9 +1215,6 @@ function findOrCreateMapInstance(world: World, id: MapId, instance: string) {
 			case 'stable3':
 				map = createStableMap(world);
 				break;
-			case 'main2':
-				map = createStableMap(world);
-				break;
 			case 'secondmap':
 				map = createCopyMainMap(world);
 				break;
@@ -1226,6 +1244,9 @@ function findOrCreateMapInstance(world: World, id: MapId, instance: string) {
 				break;
 			case 'jailMap':
 				map = createJailMap(world);
+				break;
+			case 'motelMap':
+				map = createMotelMap(world);
 				break;
 			default:
 				throw new Error(`Invalid map id: ${id}`);
@@ -1339,10 +1360,9 @@ export function getClientPartyMembers(world: World, accountId: string): AccountP
 	if (client && client.party) {
 		return {
 			leader: client.party.leader.accountId,
-			members: client.party.clients.map(c => c.accountId),
+			members: client.party.members.map(c => c.client.accountId),
 			partyId: client.party.id,
 		};
 	}
-
 	return null;
 }

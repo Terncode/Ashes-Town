@@ -10,11 +10,12 @@ import { NgModel } from '@angular/forms';
 })
 export class BtnHighlight {
 	@Input() btnHighlight?: boolean = undefined;
-	constructor(@Optional() private model?: NgModel) {
-	}
+
+	constructor(@Optional() private model?: NgModel) {}
+
 	get on() {
-		const value = this.btnHighlight;
-		return (value === true || value === false || !this.model) ? value : !!this.model.value;
+	  const value = this.btnHighlight;
+	  return (value === true || value === false || !this.model) ? value : !!this.model?.value;
 	}
 }
 

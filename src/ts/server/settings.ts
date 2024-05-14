@@ -1,5 +1,5 @@
 import { readFileAsync, writeFileAsync, mkdirAsync } from 'fs';
-import { Settings } from '../common/adminInterfaces';
+import { Settings } from '../common/interfaces/settingsInterfaces';
 import { cloneDeep } from '../common/utils';
 import * as paths from './paths';
 

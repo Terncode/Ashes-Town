@@ -2,12 +2,11 @@ import { Component, Output, EventEmitter } from '@angular/core';
 import { faCog, faUserFriends, faUserPlus, faUserCog, faCircle } from '../../../client/icons';
 import { Model, Friend } from '../../services/model';
 import { PonyTownGame } from '../../../client/game';
-import { PlayerAction, Action, Pony, FakeEntity } from '../../../common/interfaces';
+import { PlayerAction, Action, Pony, FakeEntity } from '../../../common/interfaces/interfaces';
 import { removeItem } from '../../../common/utils';
 import { SettingsService } from '../../services/settingsService';
 import * as lang from './../../../client/localization/langFriendsBox';
 import { definedLocalization } from '../../../client/gameUtils';
-import { symGameMap, symModelFriends, symPonyInfo } from '../../../common/symbols';
 import { PONY_TYPE } from '../../../common/constants';
 
 @Component({
@@ -27,7 +26,7 @@ export class FriendsBox {
 	constructor(private settings: SettingsService, private model: Model, private game: PonyTownGame) {
 	}
 	get friends() {
-		return this.model[symModelFriends];
+		return this.model.__friends;
 	}
 	get hidden() {
 		return !!this.settings.account.hidden;
@@ -52,10 +51,10 @@ export class FriendsBox {
 		this.removing = undefined;
 	}
 	confirmRemove() {
-		if (this.removing && this.model[symModelFriends]) {
+		if (this.removing && this.model.__friends) {
 			const { accountId } = this.removing;
 			this.game.send(server => server.actionParam(Action.RemoveFriend, accountId));
-			removeItem(this.model[symModelFriends]!, this.removing);
+			removeItem(this.model.__friends!, this.removing);
 			this.removing = undefined;
 		}
 	}
@@ -67,16 +66,16 @@ export class FriendsBox {
 		return definedLocalization.get(index);
 	}
 	getPonyInfo(friend: Friend) {
-		return friend[symPonyInfo];
+		return friend.__ponyInfo;
 	}
 	friendClick(friend: Friend) {
-		const pony = this.game[symGameMap].entitiesById.get(friend.entityId) as Pony;
+		const pony = this.game.__map.__entitiesById.get(friend.entityId) as Pony;
 		const fakePony = { fake: true, type: PONY_TYPE, id: friend.entityId, name: friend.name } as FakeEntity as any;
 		if (pony) {
 			this.game.select(pony);
 		} else {
-			if (this.game.party) {
-				const partyMember = this.game.party.members.find(p => p.id === friend.entityId);
+			if (this.game.__party) {
+				const partyMember = this.game.__party.members.find(p => p.id === friend.entityId);
 				this.game.select(partyMember ? partyMember.pony : fakePony);
 			} else {
 				this.game.select(fakePony);

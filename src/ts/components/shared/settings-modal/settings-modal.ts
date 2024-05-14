@@ -1,6 +1,6 @@
 import { Component, Output, Input, EventEmitter, OnInit, OnDestroy, TemplateRef, ViewChild } from '@angular/core';
 import { Subscription } from 'rxjs';
-import { AccountSettings, BrowserSettings, GraphicsQuality, WeatherDetails } from '../../../common/interfaces';
+import { AccountSettings, BrowserSettings, GraphicsQuality, WeatherDetails } from '../../../common/interfaces/interfaces';
 import { SettingsService } from '../../services/settingsService';
 import {
 	DEFAULT_CHATLOG_OPACITY, MAX_CHATLOG_RANGE, MIN_CHATLOG_RANGE, isChatlogRangeUnlimited, MAX_FILTER_WORDS_LENGTH
@@ -26,9 +26,9 @@ import { saveAs } from '../../../client/saveAs';
 })
 export class SettingsModal implements OnInit, OnDestroy {
 	@ViewChild('keybindingModal', { static: true }) keybindingModal!: TemplateRef<any>;
-	readonly eventIgnoreChat = UserInput.IGNORE_ALL_CHAT
-	readonly eventIgnorePublicChat = UserInput.IGNORE_PUBLIC_CHAT
-	readonly eventDisableTapToLook = UserInput.DISABLE_TAP_TO_LOOK
+	readonly eventIgnoreChat = UserInput.IGNORE_ALL_CHAT;
+	readonly eventIgnorePublicChat = UserInput.IGNORE_PUBLIC_CHAT;
+	readonly eventDisableTapToLook = UserInput.DISABLE_TAP_TO_LOOK;
 	readonly lang = lang;
 	readonly maxChatlogRange = MAX_CHATLOG_RANGE;
 	readonly minChatlogRange = MIN_CHATLOG_RANGE;

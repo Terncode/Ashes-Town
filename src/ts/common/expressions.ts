@@ -1,4 +1,4 @@
-import { Eye, Muzzle, Iris, ExpressionExtra } from './interfaces';
+import { Eye, Muzzle, Iris, ExpressionExtra } from './interfaces/interfaces';
 import { THREE_LETTER_WORDS, TWO_LETTER_WORDS } from './expressionUtils';
 
 type Result = undefined

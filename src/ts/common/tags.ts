@@ -1,4 +1,4 @@
-import { CharacterTag, FontPalettes } from './interfaces';
+import { CharacterTag, FontPalettes } from './interfaces/interfaces';
 import { hasRole, AccountRoles } from './accountUtils';
 import { MOD_COLOR, SUPPORTER_COLOR, ANNOUNCEMENT_COLOR, WHITE, DEV_COLOR, OPERATOR_COLOR, ADMIN_COLOR } from './colors';
 

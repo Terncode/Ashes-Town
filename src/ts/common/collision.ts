@@ -1,10 +1,9 @@
-import { Entity, IMap, Region, EntityFlags, Pony, EntityState } from './interfaces';
+import { Entity, IMap, Region, EntityFlags, Pony, EntityState } from './interfaces/interfaces';
 import { clamp } from './utils';
 import { toWorldX, toWorldY } from './positionUtils';
-import { tileWidth, tileHeight, PONY_TYPE, REGION_SIZE, REGION_WIDTH, REGION_HEIGHT, PONY_IN_WATER_HEIGHT } from './constants';
-import { isInTheAir, isFlying, isPony } from './entityUtils';
-import { isWalkable } from './walkable';
-import { getTile, isInWaterAt, isSewerTile } from './tileUtils';
+import { tileWidth, tileHeight, PONY_TYPE, REGION_SIZE, REGION_WIDTH, REGION_HEIGHT } from './constants';
+import { isInTheAir, isPony } from './entities/entityUtils';
+import { getTileSpeed } from './tileUtils';
 import { getRegionGlobal } from './region';
 
 export function isOutsideMap<T>(x: number, y: number, map: IMap<T>): boolean {
@@ -99,7 +98,7 @@ function getRegionBounds(x: number, y: number, map: IMap<Region | undefined>) {
 	const insideX = (x % REGION_WIDTH) | 0;
 	const insideY = (y % REGION_HEIGHT) | 0;
 
-	const region = map.regions[regionX + regionY * map.regionsX];
+	const region = map.__regions[regionX + regionY * map.regionsX];
 	return  {regionX, regionY, region, insideX, insideY };
 }
 
@@ -107,13 +106,8 @@ export function updatePosition(entity: Entity, delta: number, map: IMap<Region |
 	const ex = entity.x;
 	const ey = entity.y;
 
-	const inWater = isWalkable(ex, ey, map) ? false : isInWaterAt(map, ex, ey, PONY_IN_WATER_HEIGHT, false);
-	let waterSpeed = 0.5;
-	if (inWater && isSewerTile(getTile(map, entity.x, entity.y))) {
-		waterSpeed = 0.25;
-	}
+	const speed = getTileSpeed(entity, ex, ey, map);
 
-	const speed = (!isFlying(entity) && inWater) ? waterSpeed : 1.0;
 	const destX = ex + entity.vx * speed * delta;
 	const destY = ey + entity.vy * speed * delta;
 

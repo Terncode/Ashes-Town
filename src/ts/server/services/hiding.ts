@@ -1,15 +1,14 @@
 import * as fs from 'fs';
 import { Subject } from 'rxjs';
 import { HIDE_LIMIT, MINUTE } from '../../common/constants';
-import { NotificationFlags, RoleState } from '../../common/interfaces';
-import { IClient, ServerNotification } from '../serverInterfaces';
+import { NotificationFlags, RoleState } from '../../common/interfaces/interfaces';
+import { IClient, IClientService, ServerNotification } from '../serverInterfaces';
 import { systemMessage, logger } from '../logger';
 import { NotificationService } from './notification';
-import { includes } from '../../common/utils';
 import { isFriend } from './friends';
 import { pathTo } from '../paths';
 import { addHide } from '../db';
-import { HidingStats } from '../../common/adminInterfaces';
+import { HidingStats } from '../../common/interfaces/adminInterfaces';
 import { getEntityName, pushRemoveEntityToClient } from '../entityUtils';
 import { saySystem } from '../chat';
 import { cannotHideYourself, cannotHidePlayerInParty, cannotHideFriends, hidePlayerLimit, hideConfirmation, unhideAllLimit, unhideAllLimitNote, unhideConfirmation, unhideConfirmationNote, unhideAll } from '../localization/langHidding';
@@ -47,7 +46,7 @@ export function pollHidingDataSave(hiding: HidingService, serverId: string) {
 	setInterval(() => saveHidingData(hiding, serverId), 10 * MINUTE);
 }
 
-export class HidingService {
+export class HidingService implements IClientService {
 	changes = new Subject<Hide>();
 	unhidesAll = new Subject<string>();
 	private hides = new Map<string, Map<string, number>>();
@@ -110,7 +109,7 @@ export class HidingService {
 
 		return { account, hidden, hiddenBy, permaHidden: [], permaHiddenBy: [] };
 	}
-	connected(client: IClient) {
+	clientConnected(client: IClient) {
 		const hides = this.hides.get(client.accountId);
 
 		if (hides) {
@@ -125,7 +124,7 @@ export class HidingService {
 
 		if (requester.accountId === target.accountId) {
 			saySystem(requester, requester.localization.get(cannotHideYourself));
-		} else if (requester.party && includes(requester.party.clients, target)) {
+		} else if (requester.party && requester.party.members.some(c => c.client === target)) {
 			this.notifications.addNotification(requester, simpleNotification(requester.localization.get(cannotHidePlayerInParty)));
 		} else if (isFriend(requester, target)) {
 			this.notifications.addNotification(requester, simpleNotification(requester.localization.get(cannotHideFriends)));

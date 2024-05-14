@@ -3,25 +3,26 @@ import { pathTo } from '../paths';
 //import { sample } from 'lodash';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators } from './utils/mapUtils';
+import { addSpawnPointIndicators, mainMinimapMap } from './utils/mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { WallController } from '../controllers';
-import { TileType, MapType, WallType, ServerFlags, Holiday, Season } from '../../common/interfaces';
+import { TileType, WallType, ServerFlags } from '../../common/interfaces/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
-import { createCoolDownGive } from '../controllerUtils';
 import { LightController, UpdateController } from '../controllers';
 //import { give, createSign } from '../controllerUtils';
 //import { holdItem, unholdItem } from '../playerUtils';
-import { random } from 'lodash';
-import { hasFlag } from '../../common/utils';
+import { hasFlag, random } from '../../common/utils';
+import { Holiday, MapType, Season } from '../../common/interfaces/commonInterfaces';
+import { createCoolDownGive } from '../controllerUtils';
+import { setFacingRight, setOverrideZ } from '../../common/entities/entityUtils';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'mischouseinterior3.json'), 'utf8'));
 
 function removeSeasonalObjects(world: World, map: ServerMap) {
 	const remove: ServerEntity[] = [];
 
-	for (const region of map.regions) {
+	for (const region of map.__regions) {
 		for (const entity of region.entities) {
 			if (hasFlag(entity.serverFlags, ServerFlags.Seasonal)) {
 				remove.push(entity);
@@ -43,8 +44,8 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 	}
 
 	if (isHalloween) {
-		add(entities.bloodSink(11.28125, 5.25));
-		add(entities.jacko62(14.09375, 13.417));
+		add(entities.bloodSink(11.25, 5.25));
+		add(setOverrideZ(entities.jackoOnNoCollider(14.094, 12.75), 37));
 	}
 }
 
@@ -58,7 +59,7 @@ function updateMisc3MapSeason(world: World, map: ServerMap, season: Season, holi
 }
 
 export function createHouseInterior3(world: World): ServerMap {
-	const map = createServerMap('mischouseinterior3', MapType.House, 2, 2, TileType.None, MapUsage.Public);
+	const map = createServerMap('mischouseinterior3', MapType.House, 2, 2, mainMinimapMap(91, 109), TileType.None, MapUsage.Public, world);
 
 	map.spawnArea = rect(4.25, 11, 1.5, 1);
 	map.tilesLocked = true;
@@ -112,8 +113,8 @@ export function createHouseInterior3(world: World): ServerMap {
 	wallController.lockOuterWalls = true;
 	wallController.lockAllWalls = true;
 
-	add(entities.fridge2(13.969, 5.75));
-	add(entities.mug1Tall1(12.375, 13.5));
+	add(entities.fridgeHugeOldFront(13.969, 6.25));
+	add(setFacingRight(setOverrideZ(entities.drinkWorldMug(12.344, 12.792), 48))).interact = createCoolDownGive(entities.mug1Inv.type);
 	add(entities.benchtableTableRuinedSmaller(13.15625, 12.75));
 	add(entities.benchtableTaburet (11.59375, 10.625));
 	add(entities.benchtableTaburet (14.09375, 10.375));
@@ -121,28 +122,28 @@ export function createHouseInterior3(world: World): ServerMap {
 	add(entities.toilet1ruined(8.53125, 5.25));
 	add(entities.sink1ruined(7.15625, 5.375));
 	add(entities.bathRuinedSide(6.625, 8.5));
-	add(entities.radio1Tall2(12.6875, 6.125));
-	add(entities.bowlGreyTall1(12.03125, 6));
-	add(entities.bowlGreyTall2(12.375, 12.875));
+	add(setOverrideZ(entities.radio1(12.688, 5.292), 22));
+	add(setOverrideZ(entities.plateGray(12.344, 5.292), 17));
+	add(setOverrideZ(entities.plateGray(12.688, 12.792), 47));
 
 	add(entities.floorhanger(3.4375, 12.25));
 	add(entities.floorlamp(9.46875, 5.375));
-	add(entities.tablefan1tall(14.34375, 9.834));
+	add(setOverrideZ(entities.tablefan1(14.344, 9.792), 22));
 	add(entities.tumbaB(13.5, 9.75));
 	add(entities.benchtableBench(7.78125, 11.625));
 
 	add(entities.painting2 (7.375, 5.125));
 	//add(entities.clock1(6.40625, 3.125));
 
-	add(entities.salooncabinet2(4.9375, 5.625));
-	add(entities.cabinetglass2ruined1(4.9375, 5.625));
+	add(entities.saloonCabinet2(4.9375, 5.625));
+	add(entities.cabinetGlass2ruined1(4.9375, 5.625));
 
 	add(entities.bedDoubleLeft(2.21875, 5.25));
 	add(entities.shelf1(11.28125, 5.167));
 	add(entities.oven(10.6875, 5.25));
 	add(entities.kitchensink1(11.625, 5.25));
 	add(entities.kitchencabinet2(12.5625, 5.25));
-	add(entities.pan2(11.063, 5.375)).interact = createCoolDownGive(entities.pan2.type);
+	add(entities.pan2(11.063, 5.375));
 
 	const remove = (entity: ServerEntity) => world.removeEntity(entity, map);
 

@@ -1,4 +1,4 @@
-import { Sprite, SpriteBatch as ISpriteBatch, Matrix2D } from '../common/interfaces';
+import { Sprite, SpriteBatch as ISpriteBatch, Matrix2D } from '../common/interfaces/interfaces';
 import { BaseSpriteBatch, getColorFloat } from './baseSpriteBatch';
 
 function vertex(

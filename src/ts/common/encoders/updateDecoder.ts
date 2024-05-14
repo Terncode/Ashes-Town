@@ -1,10 +1,10 @@
-import {
-	BinaryWriter, BinaryReader, writeInt16, readInt16, createBinaryReader, readUint16, readLength,
-	readUint32, readUint8, readObject, readUint8Array
-} from 'ag-sockets/dist/browser';
-import { DecodedUpdate, DecodedRegionUpdate, TileUpdate, UpdateFlags } from '../interfaces';
+import { DecodedUpdate, DecodedRegionUpdate, TileUpdate, UpdateFlags } from '../interfaces/interfaces';
 import { tileWidth, tileHeight, MAX_VELOCITY } from '../constants';
-import { decodeStringFromBuffer } from '../binaryUtils';
+import { BinaryWriter, writeInt16 } from '../binary/binaryWriter';
+import { BinaryReader, createBinaryReader, readInt16, readInt8, readLength, readObject,
+	readUint16, readUint32, readUint8, readUint8Array } from '../binary/binaryReader';
+import { decodeStringFromUint8Array } from '../binary/binaryUTF8';
+import { toWorldY } from '../positionUtils';
 
 export function writeVelocity(writer: BinaryWriter, value: number) {
 	if (value >= MAX_VELOCITY || value <= -MAX_VELOCITY) {
@@ -39,6 +39,7 @@ export function emptyUpdate(id: number): DecodedUpdate {
 		id,
 		x: undefined,
 		y: undefined,
+		z: undefined,
 		vx: 0,
 		vy: 0,
 		state: undefined,
@@ -110,6 +111,11 @@ export function readOneUpdate(reader: BinaryReader): DecodedUpdate | undefined {
 		update.y = readCoordY(reader);
 	}
 
+
+	if ((flags & UpdateFlags.PositionZ) !== 0) {
+		update.z = toWorldY(readInt8(reader));
+	}
+
 	if ((flags & UpdateFlags.Velocity) !== 0) {
 		update.vx = readVelocity(reader);
 		update.vy = readVelocity(reader);
@@ -141,7 +147,7 @@ export function readOneUpdate(reader: BinaryReader): DecodedUpdate | undefined {
 	}
 
 	if ((flags & UpdateFlags.Name) !== 0) {
-		update.name = decodeStringFromBuffer(reader) || undefined;
+		update.name = decodeStringFromUint8Array(readUint8Array(reader)) || undefined;
 		update.filterName = (flags & UpdateFlags.NameBad) !== 0;
 	}
 

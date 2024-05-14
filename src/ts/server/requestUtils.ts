@@ -11,10 +11,10 @@ import { logger } from './logger';
 import { createFromRequest } from './reporter';
 import { AppConfig } from './config';
 import { isUserError, reportUserError } from './userError';
-import { Settings, ServerConfig } from '../common/adminInterfaces';
 import { getIP } from './originUtils';
-import { IAccount } from './db';
 import { escapeRegExp } from '../lodash';
+import { IAccount } from '../common/interfaces/dbInterfaces';
+import { ServerConfig, Settings } from '../common/interfaces/settingsInterfaces';
 
 const ROLLBAR_IP = '35.184.69.251';
 
@@ -233,4 +233,20 @@ export function inMemoryStaticFiles(assetsPath: string, assetsUrl: string, maxAg
 			next(e);
 		}
 	};
+}
+
+
+export function createMapFile(path: string) {
+	const maps = fs.readdirSync(path);
+	const imageLocations = new Map<string, Map<string, string>>();
+	for (const map of maps) {
+		const location = `${path}/${map}`;
+		const files = fs.readdirSync(location);
+		const locationMap = new Map<string, string>();
+		for (const mapImage of files) {
+			locationMap.set(mapImage, `${location}/${mapImage}`);
+		}
+		imageLocations.set(map, locationMap);
+	}
+	return imageLocations;
 }

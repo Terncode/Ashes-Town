@@ -14,20 +14,31 @@ const animatorCache = new Map<string, AnimationCache>();
 export class EntityBox implements AfterViewInit, OnDestroy {
 	@ViewChild('canvas', { static: true }) canvasRef!: ElementRef<HTMLCanvasElement>;
 	_type = 0;
-	@Input() size = 128;
 	@Input() resize = 1;
 	@Input() background: string | undefined;
 	@Input() _animate = false;
+	_size = 128;
 	private time = 0;
 	private frame = 0;
 	private animationCache: AnimationCache = { fps: 0, drawnFrames: []};
 	now = performance.now();
+	private ready = false;
 	@Input() get type() {
 		return this._type;
 	}
 	set type(value) {
 		const oldValue = this._type;
 		this._type = value;
+		if (oldValue !== value) {
+			this.createOrLoadFromCache();
+		}
+	}
+	@Input() get size() {
+		return this._size;
+	}
+	set size(value) {
+		const oldValue = this._size;
+		this._size = value;
 		if (oldValue !== value) {
 			this.createOrLoadFromCache();
 		}
@@ -43,7 +54,7 @@ export class EntityBox implements AfterViewInit, OnDestroy {
 		}
 	}
 	private createOrLoadFromCache() {
-		if (!this.type) return;
+		if (!this.type || !this.ready) return;
 		const key = `${this.type}:${this.size}`;
 		const cache = animatorCache.get(key);
 		if (cache) {
@@ -56,6 +67,8 @@ export class EntityBox implements AfterViewInit, OnDestroy {
 	}
 
 	ngAfterViewInit() {
+		this.ready = true;
+		this.createOrLoadFromCache();
 		this.drawAuto();
 	}
 	ngOnDestroy () {
@@ -77,7 +90,7 @@ export class EntityBox implements AfterViewInit, OnDestroy {
 		if (this._animate) {
 			this.frame = requestAnimationFrame(this.drawAuto);
 		}
-	}
+	};
 	private cancelFrame() {
 		if (this.frame) {
 			cancelAnimationFrame(this.frame);
@@ -90,7 +103,7 @@ export class EntityBox implements AfterViewInit, OnDestroy {
 		const context = canvas.getContext('2d');
 		if (!context)
 			return;
-
+		//disableImageSmoothing(context);
 		this.time += delta;
 
 		const frameNumber = Math.floor(this.time * this.animationCache.fps) % this.animationCache.drawnFrames.length;
@@ -98,7 +111,8 @@ export class EntityBox implements AfterViewInit, OnDestroy {
 		const img = this.animationCache.drawnFrames[frameNumber];
 		if (img) {
 			context.clearRect(0, 0, canvas.width, canvas.height);
-			context.drawImage(img, 0, 0, canvas.width, canvas.height);
+			const min = Math.min(canvas.height, canvas.width);
+			context.drawImage(img, 0, 0, min, min);
 		}
 	}
 	drawUpscaled(delta: number) {

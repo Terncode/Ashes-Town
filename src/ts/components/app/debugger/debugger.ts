@@ -1,16 +1,15 @@
 import { Component, ElementRef, HostListener, OnInit, ViewChild } from '@angular/core';
 import { PonyTownGame } from '../../../client/game';
 import { /*faBugSlash*/ faBug, faTimes } from '../../../client/icons';
-import { ChatType, Engine, GraphicsQuality, Point, PonyStateFlags } from '../../../common/interfaces';
+import { ChatType, Engine, GraphicsQuality, Point, PonyStateFlags } from '../../../common/interfaces/interfaces';
 import { boundsIntersect, clamp, hasFlag, point, setFlag } from '../../../common/utils';
 import { Model } from '../../services/model';
 import { StorageService } from '../../services/storageService';
-import { DebugFlags } from '../../../common/interfaces';
-import { toggleWalls } from '../../../common/mixins';
+import { DebugFlags } from '../../../common/interfaces/interfaces';
+import { toggleWalls } from '../../../common/entities/mixins';
 import { updateRangeIndicator } from '../../../client/clientUtils';
-import { getInteractBounds } from '../../../common/entityUtils';
+import { getInteractBounds } from '../../../common/entities/entityUtils';
 import { getEntityTypeName } from '../../../common/entities';
-import { symGameMap } from '../../../common/symbols';
 import { setHeadAnimation } from '../../../client/pony';
 import { nom } from '../../../common/ponyAnimations';
 import { REGION_SIZE } from '../../../common/constants';
@@ -69,7 +68,7 @@ export class Debugger implements OnInit {
 				{name: 'Show walkable map', flag: 'showWalkableMap', userInput: UserInput.DEBUGGER_SHOW_SHOW_WALKABLE_MAP},
 				{name: 'Show tile grid', flag: 'tileGrid', userInput: UserInput.DEBUGGER_SHOW_TILE_GRID},
 				{name: 'Show tile indices', flag: 'tileIndices', userInput: UserInput.DEBUGGER_SHOW_TILE_INDICES},
-				{name: 'Show path finder grid', flag: 'pathFinderGrid', userInput: UserInput.DEBUGGER_SHOW_TILE_GRID},
+				{name: 'Show path finder grid', flag: 'pathFinderGrid',},
 				// {name: 'Show grid lines', flag: 'gridLines'}, // Layered tiles
 			];
 			for (const flag of this.booleanDebugFlag) {
@@ -93,7 +92,7 @@ export class Debugger implements OnInit {
 						game.send(s => s.say(0, '/godmode', ChatType.Say));
 					}
 				});
-				if (game.model.account?.roles?.includes('admin') || game.model.account?.roles?.includes('superadmin')) {
+				if (game.__model.__account?.roles?.includes('admin') || game.__model.__account?.roles?.includes('superadmin')) {
 					const godModeDebug: DebugDef = { name: 'Godmode', fn: () => {
 						godMode = !godMode;
 						this.storage.setBoolean('godmode', godMode);
@@ -104,9 +103,16 @@ export class Debugger implements OnInit {
 					this.actionDebugFlags.push(godModeDebug);
 				}
 			}
+			const weatherDebug: DebugDef = { name: 'Enable weather in dev', fn: () => {
+				this.game.__debug.enableWeatherInDev = !this.game.__debug.enableWeatherInDev;
+				weatherDebug.active = this.game.__debug.enableWeatherInDev;
+				this.game.weatherHandler.updateWeather(true);
+			}, active: this.game.__debug.enableWeatherInDev};
+			this.actionDebugFlags.push(weatherDebug);
 
 			const minimapDebug: DebugDef = { name: 'Show Minimap', fn: () => {
 				this.game.showMinimap = !this.game.showMinimap;
+
 				minimapDebug.active = this.game.showMinimap;
 			}};
 			this.actionDebugFlags.push(minimapDebug);
@@ -155,10 +161,10 @@ export class Debugger implements OnInit {
 			}};
 			this.actionDebugFlags.push(r);
 			this.actionDebugFlags.push({name: 'What am I looking at?', fn: () => {
-				if (this.game.player) {
-					const bounds = getInteractBounds(this.game.player);
-					const entities = this.game[symGameMap].entities.filter(e =>
-						e !== this.game.player && boundsIntersect(e.x, e.y, e.bounds, 0, 0, bounds));
+				if (this.game.__player) {
+					const bounds = getInteractBounds(this.game.__player);
+					const entities = this.game.__map.__entities.filter(e =>
+						e !== this.game.__player && boundsIntersect(e.x, e.y, e.rtBounds.bounds, 0, 0, bounds));
 
 					if (entities.length) {
 						const entity = entities[0];
@@ -170,26 +176,26 @@ export class Debugger implements OnInit {
 				}
 			}});
 			this.actionDebugFlags.push({name: 'Splash test', fn: () => {
-				if (this.game.player) {
-					this.game.player.swimming = !this.game.player.swimming;
+				if (this.game.__player) {
+					this.game.__player.swimming = !this.game.__player.swimming;
 				}
 				//this.game.editorElevation = '';
 				//this.game.editorSpecial = this.game.editorSpecial ? '' : 'ramp-e';
 			}});
 
 			this.actionDebugFlags.push({name: 'Head tilt +', fn: () => {
-				if (this.game.player) {
-					this.game.player.ponyState.headTilt = (this.game.player.ponyState.headTilt || 0) + 0.5;
+				if (this.game.__player) {
+					this.game.__player.ponyState.headTilt = (this.game.__player.ponyState.headTilt || 0) + 0.5;
 				}
 			}});
 			this.actionDebugFlags.push({name: 'Head tilt -', fn: () => {
-				if (this.game.player) {
-					this.game.player.ponyState.headTilt = (this.game.player.ponyState.headTilt || 0) - 0.5;
+				if (this.game.__player) {
+					this.game.__player.ponyState.headTilt = (this.game.__player.ponyState.headTilt || 0) - 0.5;
 				}
 			}});
 			const nomDebug: DebugDef = {name: 'Toggle nom animation', fn: () => {
 				nomDebug.active = true;
-				this.game.player && setHeadAnimation(this.game.player, nom);
+				this.game.__player && setHeadAnimation(this.game.__player, nom);
 			}};
 			this.actionDebugFlags.push(nomDebug);
 			const light: DebugDef = {name: 'Toggle disable lightning', fn: () => {
@@ -211,15 +217,15 @@ export class Debugger implements OnInit {
 			this.actionDebugFlags.push(light);
 
 			this.actionDebugFlags.push({name: 'log position (console)', fn: () => {
-				if (this.game.player) {
-					const msg = `position: ${this.game.player.x.toFixed(2)}, ${this.game.player.y.toFixed(2)} ` +
-					`region: ${Math.floor(this.game.player.x / REGION_SIZE)}, ${Math.floor(this.game.player.y / REGION_SIZE)}`;
+				if (this.game.__player) {
+					const msg = `position: ${this.game.__player.x.toFixed(2)}, ${this.game.__player.y.toFixed(2)} ` +
+					`region: ${Math.floor(this.game.__player.x / REGION_SIZE)}, ${Math.floor(this.game.__player.y / REGION_SIZE)}`;
 					console.log(msg);
 				}
 			}});
 			const curlTail: DebugDef = {name: 'Toggle curl tail', fn: () => {
-				if (this.game.player) {
-					const state = this.game.player!.ponyState;
+				if (this.game.__player) {
+					const state = this.game.__player!.ponyState;
 					 state.flags = setFlag(state.flags, PonyStateFlags.CurlTail, !hasFlag(state.flags, PonyStateFlags.CurlTail));
 					 curlTail.active = hasFlag(state.flags, PonyStateFlags.CurlTail);
 				}
@@ -233,12 +239,12 @@ export class Debugger implements OnInit {
 			this.actionDebugFlags.push(tileEngine);
 
 			this.actionDebugFlags.push({name: 'Next music track', fn: () => {
-			 	this.game.audio.initMusicTrack(this.game.season, this.game.holiday, this.game[symGameMap].type, this.game[symGameMap].state.weather);
+			 	this.game.audio.initMusicTrack(this.game.season, this.game.holiday, this.game.__map.type, this.game.__map.state.weather);
 			 	this.game.audio.musicPlayer.playNext();
 			}});
 
 			this.actionDebugFlags.push({name: 'Next ambient track', fn: () => {
-				this.game.audio.initAmbientTrack(this.game.season, this.game.holiday, this.game[symGameMap].type, this.game[symGameMap].state.weather);
+				this.game.audio.initAmbientTrack(this.game.season, this.game.holiday, this.game.__map.type, this.game.__map.state.weather);
 				this.game.audio.ambientPlayer.playNext();
 		   	}});
 			// this.actionDebugFlags.push({name: 'Party', fn: () => {
@@ -353,9 +359,9 @@ export class Debugger implements OnInit {
 			this.storage.setInt('debugger-ui-x', this.x);
 			this.storage.setInt('debugger-ui-y', this.y);
 		}
-	}
+	};
 	getBooleanOption(booleanFlag: keyof DebugFlags) {
-		return this.game.debug[booleanFlag] ? 'active' : '';
+		return this.game.__debug[booleanFlag] ? 'active' : '';
 	}
 	getBooleanOption2(booleanFlag: boolean) {
 		return booleanFlag ? 'active' : '';
@@ -364,9 +370,9 @@ export class Debugger implements OnInit {
 		if (BETA) {
 			const requiresShowHelpers: (keyof DebugFlags)[] = ['id', 'interact', 'trigger', 'look', 'collider', 'bounds', 'cover'];
 
-			(this.game.debug[booleanFlag] as any) = !this.game.debug[booleanFlag];
-			if (requiresShowHelpers.includes(booleanFlag) && (this.game.debug[booleanFlag] as any)) {
-				this.game.debug.showHelpers = true;
+			(this.game.__debug[booleanFlag] as any) = !this.game.__debug[booleanFlag];
+			if (requiresShowHelpers.includes(booleanFlag) && (this.game.__debug[booleanFlag] as any)) {
+				this.game.__debug.showHelpers = true;
 			}
 			// if (booleanFlag === 'showHelpers' && !(this.game.debug[booleanFlag] as any)) {
 			// 	for (const helper of requiresShowHelpers) {
@@ -379,7 +385,7 @@ export class Debugger implements OnInit {
 	}
 	applySettings() {
 		if (BETA) {
-			document.documentElement.style.filter = this.game.debug.grayscale ? 'grayscale(100%)' : '';
+			document.documentElement.style.filter = this.game.__debug.grayscale ? 'grayscale(100%)' : '';
 		}
 	}
 }

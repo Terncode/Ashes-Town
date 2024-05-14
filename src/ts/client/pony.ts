@@ -3,9 +3,9 @@ import { stand, sneeze, meleeSwing } from '../common/ponyAnimations';
 import {
 	PaletteSpriteBatch, Pony, BodyAnimation, EntityState, SpriteBatch, ExpressionExtra, HeadAnimation, Palette,
 	PaletteManager, DrawOptions, Rect, EntityFlags, IMap, Entity, DoAction, Muzzle, Expression, getEyeOpenness,
-	Iris, EntityPlayerState, WorldMap, SwimType, HealthBar, PonyState, MuzzleFlash, WeaponDescriptionMelee, PalettePonyInfo,
-} from '../common/interfaces';
-import { clamp, hasFlag, pushUniq, removeItem, setFlag } from '../common/utils';
+	Iris, EntityPlayerState, WorldMap, SwimType, HealthBar, PonyState, MuzzleFlash, WeaponDescriptionMelee, PalettePonyInfo, EntityBounds,
+} from '../common/interfaces/interfaces';
+import { clamp, cloneDeep, hasFlag, includes, pushUniq, removeItem, sample, setFlag } from '../common/utils';
 import { blinkFps, MAX_HEALTH, PONY_SPEED_TROT, PONY_TYPE, SECOND } from '../common/constants';
 import { createAnEntity, boopSplashRight, boopSplashLeft, boopSplashSewerRight,
 	boopSplashSewerLeft, boopSplashSwampRight, boopSplashSwampLeft,
@@ -23,7 +23,7 @@ import {
 	canPonyFly as canPonyFly2,
 	releasePalettePonyInfo,
 	addOrRemoveFromEntityList
-} from '../common/entityUtils';
+} from '../common/entities/entityUtils';
 import {
 	getAnimation, getAnimationFrame, setAnimatorState, updateAnimator, createAnimator, AnimatorState,
 	resetAnimatorState
@@ -40,22 +40,25 @@ import {
 } from './spriteAnimations';
 import { rect } from '../common/rect';
 import { hasDrawLight, hasLightSprite } from './draw';
-import { ponyColliders, ponyCollidersBounds, setPaletteManager } from '../common/mixins';
+import { ponyColliders, ponyCollidersBounds } from '../common/entities/mixins';
 import { PonyTownGame } from './game';
 import { playEffect } from './handlers';
 import * as sprites from '../generated/sprites';
 import { withAlpha } from '../common/color';
 import { getTile, isSewerTile, isSwampTile } from '../common/tileUtils';
-import { MapType } from '../common/interfaces';
 import { updateGunHold } from './gunsLogic';
-import { symGameMap, symPalettePonyInfo } from '../common/symbols';
-import { random, sample } from '../lodash';
+import { random } from '../lodash';
 import { holdWeapons, isMeleeWeapon } from '../common/weapons';
+import { MapType } from '../common/interfaces/commonInterfaces';
+import { setPaletteManager } from '../common/paletteManager';
+
 
 const flyY = 15;
 const lightExtentX = 100;
 const lightExtentY = 70;
 const emptyBounds = rect(0, 0, 0, 0);
+Object.freeze(emptyBounds);
+
 const bounds = rect(-PONY_WIDTH / 2, -PONY_HEIGHT, PONY_WIDTH, PONY_HEIGHT + 5);
 const boundsFly = rect(bounds.x, bounds.y - flyY, bounds.w, bounds.h + flyY);
 const lightBounds = makeLightBounds(bounds);
@@ -68,6 +71,15 @@ export function createPony(
 	id: number, state: EntityState, info: string | Uint8Array | undefined, defaultPalette: Palette,
 	paletteManager: PaletteManager
 ): Pony {
+	const refBounds: EntityBounds = {
+		bounds,
+		collidersBounds: ponyCollidersBounds,
+		interactBounds: interactBounds,
+		chatBounds: interactBounds,
+		lightBounds: emptyBounds,
+		lightSpriteBounds: emptyBounds,
+	}
+
 	const pony: Pony = {
 		id,
 		state,
@@ -86,7 +98,7 @@ export function createPony(
 		order: 0,
 		timestamp: 0,
 		colliders: ponyColliders,
-		collidersBounds: ponyCollidersBounds,
+
 		selected: false,
 		extra: false,
 		toy: 0,
@@ -99,7 +111,7 @@ export function createPony(
 		modInfo: undefined,
 		hold: 0,
 		attackAnimation: 0,
-		[symPalettePonyInfo]: undefined,
+		__palettePonyInfo: undefined,
 		headAnimation: undefined,
 		batch: undefined,
 		discardBatch: false,
@@ -124,11 +136,8 @@ export function createPony(
 		lastState: defaultPonyState(),
 		initialized: false,
 		doAction: DoAction.None,
-		bounds: bounds,
-		interactBounds: interactBounds,
-		chatBounds: interactBounds,
-		lightBounds: emptyBounds,
-		lightSpriteBounds: emptyBounds,
+		bounds: refBounds,
+		rtBounds: cloneDeep(refBounds),
 		paletteManager,
 		lastBoopSplash: 0,
 		magicColor: 0,
@@ -164,7 +173,7 @@ export function releasePony(pony: Pony) {
 }
 
 export function canPonyFly<T>(pony: Pony, map: IMap<T>) {
-	return !!pony[symPalettePonyInfo] && canPonyFly2(pony[symPalettePonyInfo]!) && canFly2(pony, map) && !isPonyDrunk(pony);
+	return !!pony.__palettePonyInfo && canPonyFly2(pony.__palettePonyInfo!) && canFly2(pony, map) && !isPonyDrunk(pony);
 }
 
 export function canPonyLie<T>(pony: Pony, map: IMap<T>) {
@@ -188,7 +197,7 @@ export function updatePonyInfo<I>(pony: Pony, info: string | Uint8Array, map: IM
 	pony.ponyState.wingFrameOverride = 0;
 	pony.ponyState.wingFrameRightOverride = 0;
 
-	if (pony[symPalettePonyInfo] !== undefined) {
+	if (pony.__palettePonyInfo !== undefined) {
 		releasePalettePonyInfo(pony);
 		ensurePonyInfoDecoded(pony);
 		pony.discardBatch = true;
@@ -204,16 +213,16 @@ export function updatePonyInfo<I>(pony: Pony, info: string | Uint8Array, map: IM
 }
 
 export function isPonyBug(pony: Pony) {
-	if (pony.info === undefined || pony[symPalettePonyInfo] === undefined) {
+	if (pony.info === undefined || pony.__palettePonyInfo === undefined) {
 		return false;
 	}
-	const wingType = pony[symPalettePonyInfo]!.wings && pony[symPalettePonyInfo]!.wings!.type || 0;
+	const wingType = pony.__palettePonyInfo!.wings && pony.__palettePonyInfo!.wings!.type || 0;
 	return wingType === 4;
 }
 
 export function ensurePonyInfoDecoded(pony: Pony) {
-	if (pony.info && (pony[symPalettePonyInfo] === undefined)) {
-		const palettePonyInfo = pony[symPalettePonyInfo] = decodePonyInfo(pony.info, pony.paletteManager);
+	if (pony.info && (pony.__palettePonyInfo === undefined)) {
+		const palettePonyInfo = pony.__palettePonyInfo = decodePonyInfo(pony.info, pony.paletteManager);
 		pony.info = null; // we don't need this after we decode info
 		const wingType = palettePonyInfo.wings && palettePonyInfo.wings.type || 0;
 		pony.animator.variant = wingType === 4 ? 'bug' : '';
@@ -222,7 +231,7 @@ export function ensurePonyInfoDecoded(pony: Pony) {
 		pony.magicColor = withAlpha(palettePonyInfo.magicColorValue, MAGIC_ALPHA);
 	}
 
-	return pony[symPalettePonyInfo]!;
+	return pony.__palettePonyInfo!;
 }
 
 export function invalidatePalettesForPony(pony: Pony) {
@@ -248,10 +257,10 @@ export function doBoopPonyAction(game: PonyTownGame, pony: Pony) {
 	if (pony.swimming && pony.lastBoopSplash < performance.now()) {
 
 		if (isFacingRight(pony)) {
-			const splashRight = getSplash(game[symGameMap], pony, true);
+			const splashRight = getSplash(game.__map, pony, true);
 			playEffect(game, pony, splashRight.type);
 		} else {
-			const splashLeft = getSplash(game[symGameMap], pony, false);
+			const splashLeft = getSplash(game.__map, pony, false);
 			playEffect(game, pony, splashLeft.type);
 		}
 
@@ -330,13 +339,13 @@ function createSwingEffect(weapon: WeaponDescriptionMelee, pony: Pony, paletteMa
 
 
 export function animateSwing(game: PonyTownGame, pony: Pony, inner = false) {
-	if (!inner && pony === game.player)
+	if (!inner && pony === game.__player)
 		return;
 
 	const weapon = holdWeapons.get(pony.hold);
 	if (weapon) {
 		if (isMeleeWeapon(weapon)) {
-			if (pony === game.player) {
+			if (pony === game.__player) {
 				game.vibrate(100);
 			}
 			setSwingAnimation(pony);
@@ -356,7 +365,7 @@ export function drawPonyEntity(batch: PaletteSpriteBatch, pony: Pony, drawOption
 	if (pony.batch !== undefined) {
 		batch.patchBatchDepth(pony.batch);
 		batch.drawBatch(pony.batch);
-	} else if (pony[symPalettePonyInfo] !== undefined || pony[symPalettePonyInfo] !== undefined) {
+	} else if (pony.__palettePonyInfo !== undefined || pony.__palettePonyInfo !== undefined) {
 		let swimming = false;
 
 		if (isSwimmingState(pony.animator.state)) {
@@ -391,7 +400,7 @@ export function drawPonyEntity(batch: PaletteSpriteBatch, pony: Pony, drawOption
 		options.shadowColor = drawOptions.shadowColor;
 
 		const ponyState = pony.ponyState;
-		drawPony(batch, pony[symPalettePonyInfo]! || pony[symPalettePonyInfo], ponyState, 0, 0, options);
+		drawPony(batch, pony.__palettePonyInfo! || pony.__palettePonyInfo, ponyState, 0, 0, options);
 
 		if (
 			isAnimationPlaying(pony.zzzEffect) || isAnimationPlaying(pony.sneezeEffect) ||
@@ -678,14 +687,14 @@ export function updatePonyEntity(pony: Pony, delta: number, gameTime: number, sa
 	const flyingUpOrDown = isFlyingUpOrDown(pony.animator.state);
 	const flyingOrFlyingUpOrDown = flying || flyingUpOrDown;
 
-	updateWingOverride(state, pony, flyingOrFlyingUpOrDown, pony[symPalettePonyInfo], delta);
+	updateWingOverride(state, pony, flyingOrFlyingUpOrDown, pony.__palettePonyInfo, delta);
 
-	pony.bounds = flyingOrFlyingUpOrDown ? boundsFly : bounds;
+	pony.rtBounds.bounds = flyingOrFlyingUpOrDown ? boundsFly : bounds;
 	if (!pony.npc) {
-		pony.interactBounds = flying ? interactBoundsFly : interactBounds;
+		pony.rtBounds.interactBounds = flying ? interactBoundsFly : interactBounds;
 	}
-	pony.lightBounds = flyingOrFlyingUpOrDown ? lightBoundsFly : lightBounds;
-	pony.lightSpriteBounds = flyingOrFlyingUpOrDown ? lightBoundsFly : lightBounds;
+	pony.rtBounds.lightBounds = flyingOrFlyingUpOrDown ? lightBoundsFly : lightBounds;
+	pony.rtBounds.lightSpriteBounds = flyingOrFlyingUpOrDown ? lightBoundsFly : lightBounds;
 }
 
 export function updatePonyHold(pony: Pony, game: PonyTownGame) {
@@ -709,8 +718,8 @@ export function updatePonyHold(pony: Pony, game: PonyTownGame) {
 	const hasLightSprite1 = hasLightSprite(pony);
 
 	updateGunHold(pony, ponyState.holding); // update hold ref if pony is shooting
-	addOrRemoveFromEntityList(game[symGameMap].entitiesLight, pony, hadLight, hasLight);
-	addOrRemoveFromEntityList(game[symGameMap].entitiesLightSprite, pony, hadLightSprite, hasLightSprite1);
+	addOrRemoveFromEntityList(game.__map.__entitiesLight, pony, hadLight, hasLight);
+	addOrRemoveFromEntityList(game.__map.__entitiesLightSprite, pony, hadLightSprite, hasLightSprite1);
 }
 
 function filterExpression(expression: Expression) {
@@ -844,14 +853,17 @@ export function updateHealthBar(entity: Entity, game: PonyTownGame, health: numb
 			offset: random(0, 45),
 		});
 	}
+	if (entity.healthBar && oldHealth === newHealth) return;
 	// if (oldHealth > newHealth) {
 	// 	game.audioEngine.playOnEntity('damage_sound', entity.id, 100);
 	// }
 	healthBar.time = 0;
 	healthBar.health = health;
 	entity.healthBar = healthBar as HealthBar;
-	pushUniq(game[symGameMap].entitiesWithHealth, entity);
-	if (entity === game.player) {
+	if (includes(game.__map.__entitiesDrawable, entity)) {
+		pushUniq(game.__map.__entitiesWithHealth, entity);
+	}
+	if (entity === game.__player) {
 		game.onHealthUpdate.next([oldHealth, newHealth]);
 	}
 }
@@ -875,13 +887,12 @@ const wingsOpenTypeOverrides: { [key: number]: number[] } = {
 	4: [0, 6, 7, 8, 9], // bug
 };
 
-function updateWingOverride(state: PonyState, pony: Pony, flying: boolean, paletteInfo: PalettePonyInfo | undefined	, delta: number) {
+function updateWingOverride(state: PonyState, pony: Pony, flying: boolean, paletteInfo: PalettePonyInfo | undefined, delta: number) {
 	if (paletteInfo && (paletteInfo.wings?.type || paletteInfo?.wingRight)) {
 		const wingLeftPattern = wingsOpenTypeOverrides[paletteInfo.wings?.type || 0] || wingOpenDefaultPattern;
 		const wingRightPattern = wingsOpenTypeOverrides[paletteInfo.wingRight?.type || 0] || wingOpenDefaultPattern;
-
 		const shouldAnimate = (pony.state & EntityState.OpenedWings) !== 0 && !flying;
-		if (shouldAnimate || state.wingFrameOverride) {
+		if (shouldAnimate || state.wingFrameOverride || state.wingFrameRightOverride) {
 			pony.wingOverrideTime += delta;
 			if (pony.wingOverrideTime > 0.1) {
 				pony.wingOverrideTime = 0;
@@ -893,7 +904,6 @@ function updateWingOverride(state: PonyState, pony: Pony, flying: boolean, palet
 				const indexRight = wingRightPattern.indexOf(state.wingFrameRightOverride);
 				const actualFrameRight = clamp(indexRight + frameInt, 0, wingRightPattern.length - 1);
 				state.wingFrameRightOverride = wingRightPattern[actualFrameRight];
-
 			}
 		}
 	}

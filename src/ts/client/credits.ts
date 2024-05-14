@@ -25,6 +25,7 @@ export interface GameOperator {
 export interface PastStaff {
 	name: string;
 	links?: string[];
+	decorated?: boolean;
 }
 
 export interface PastStaffGroup {
@@ -55,37 +56,23 @@ export interface OGContributors {
 	OGcontributors: OGContributor[];
 }
 
-// The Team
 export const CREDITS: Credit[] = [
-	// example:
-	// {
-	// 	name: 'Your name',
-	// 	title: 'Your role on the team',
-	// 	avatarIndex: 0, // place of the avatar in /assets/images/avatars.jpg
-	// 	links: ['https://twitter.com/your_twitter_handle'],
-	// },
 	{
 		name: 'NightlyH',
-		title: 'Owner / Programmer',
+		title: 'Project Lead / Programmer',
 		avatarIndex: 0,
 		links: ['https://twitter.com/nightly_h']
 	},
 	{
 		name: '3aHo3a',
-		title: 'Owner / Artist / Programmer',
+		title: 'Artist / Programmer',
 		avatarIndex: 1,
 		links: ['https://gab.com/imnuclearimwild', 'https://twitter.com/imnuclearimwild']
 	},
 	{
-		name: 'Terncode',
-		title: 'Lead Programmer',
-		avatarIndex: 2,
-		links: ['https://twitter.com/terncode']
-	},
-	{
 		name: 'Stripes',
 		title: 'Artist',
-		avatarIndex: 6	,
+		avatarIndex: 2	,
 		links: ['https://twitter.com/stripesz3bra']
 	},
 	{
@@ -98,12 +85,6 @@ export const CREDITS: Credit[] = [
 
 // Game Staff
 export const GAMESTAFF: GameStaff[] = [
-	{
-		name: 'Sunberry',
-		title: 'Human Resources / Head Admin',
-		avatarIndex: 8,
-		links: []
-	},
 	{
 		name: 'That Peaceful Person',
 		title: 'Admin',
@@ -118,30 +99,44 @@ export const GAMESTAFF: GameStaff[] = [
 	},
 
 	{
-		name: 'Phoneyogurt',
+		name: 'PinkChalk',
 		title: 'Admin',
-		avatarIndex: 12,
+		avatarIndex: 8,
 		links: []
 	},
-
+	{
+		name: 'Shyclone',
+		title: 'Admin',
+		avatarIndex: 10,
+		links: []
+	},
+	{
+		name: 'Axel',
+		title: 'Admin',
+		avatarIndex: 4,
+		links: []
+	},
 ];
 
 export const GAMEMODERATOR: GameModerator[] = [
-	{ name: 'Axel', links: [`https://www.twitter.com/AtoliMoonTree`] },
 	{ name: 'Pony#1128' },
-	{ name: 'Multi', links: [`https://www.twitter.com/multihalocombat`] },
-	{ name: 'Shyclone' },
-	{ name: 'Starfire' },
+	{ name: 'sockz' },
 	{ name: 'Luna',  links: [`https://twitter.com/OrbitingDaMoon`] },
-	{ name: 'PinkChalk ' },
+	{ name: 'FuzzySticks'/*,  links: [`https://twitter.com/FuzzierSticks`] */},
 ];
 
 export const GAMEOPERATOR: GameOperator[] = [
-	{ name: 'ube' },
 	{ name: 'pistolparty' },
+	{ name: 'Muzaka' },
 ];
 
 export const PASTSTAFFGROUP: PastStaffGroup[] = [
+	{
+		group: 'Programmers',
+		paststaffgroup: [
+			{ name: 'Terncode', links: ['https://twitter.com/terncode'], decorated: true },
+		],
+	},
 	{
 		group: 'Artists',
 		paststaffgroup: [
@@ -217,10 +212,6 @@ export const ARTISTS: Contributors[] = [
 				title: 'Boxes'
 			},
 			{
-				name: 'Hikikomori#1204',
-				title: 'Tables'
-			},
-			{
 				name: 'ClothierEdward',
 				title: 'Stable painting'
 			},
@@ -230,13 +221,8 @@ export const ARTISTS: Contributors[] = [
 			},
 			{
 				name: 'Lina Restr',
-				title: 'Improved the Velvet Remedy style mane, mane #38, back mane #33, tail #36, improved hood, improved held pizza sprites (deprecated/removed), improved barrels, patterns and animation for tail #37, improved mane #35 and #36',
+				title: 'Improved the Velvet Remedy style mane, mane #38, back mane #33, tail #36, improved hood, improved barrels, patterns and animation for tail #37, improved mane #35 and #36',
 				links: ['https://vk.com/id446993696']
-			},
-			{
-				name: 'Shizumi Miller',
-				title: 'Two pizza slices (deprecated/removed)',
-				links: ['https://vk.com/shizumiseiko', 'https://twitter.com/ShiSei_kun']
 			},
 			{
 				name: 'Лама',
@@ -255,7 +241,7 @@ export const ARTISTS: Contributors[] = [
 			},
 			{
 				name: 'Kriss Sandie',
-				title: 'Pizza box (pizza sprite deprecated/removed, box kept), spoiled pizza (deprecated/removed), cave entrance (deprecated/removed)',
+				title: 'Pizza box (pizza sprite deprecated/removed, box kept)',
 				links: ['https://twitter.com/krisssandie', 'https://www.youtube.com/channel/UC4CnxzNjJb3oi87U4kQ-7Cw']
 			},
 			{
@@ -267,11 +253,6 @@ export const ARTISTS: Contributors[] = [
 				name: 'Марк Евсеев',
 				title: 'Idea and sprites for bottles being placed on holdable bowls',
 				links: ['https://vk.com/evseevmarksh']
-			},
-			{
-				name: 'Media Smile',
-				title: 'Improved bench sprites (deprecated/removed)',
-				links: ['https://vk.com/medich666']
 			},
 			{
 				name: 'Alouis',
@@ -313,7 +294,7 @@ export const ARTISTS: Contributors[] = [
 			{
 				name: 'DefinitelyACow',
 				title: 'HAM radio set, big radio',
-				links: ['https://twitter.com/DefinitelyACow']
+				links: ['https://instagram.com/definitely_a_cow']
 			},
 			{
 				name: 'Awokens',
@@ -329,6 +310,18 @@ export const ARTISTS: Contributors[] = [
 				name: 'ube',
 				title: 'Manes 62-63-65-66, back manes 38-39-42',
 			},
+			{
+				name: 'Delly',
+				title: 'Tiny potted/weapon Christmas trees, vertical Motel sign, park vertical stone bridge, Coltscouts wooden horizontal bridge, improved baseball bats, improved workbench sprites, improved wrench, improved screwdriver, improved crowbar, improved ducttape',
+			},
+			{
+				name: 'genosseausddr',
+				title: 'Officer cap (#63)',
+			},
+			{
+				name: 'LimeMint',
+				title: 'Improved drink sprites',
+			},
 		],
 	},
 ];
@@ -343,11 +336,11 @@ export const PROGRAMMERS: Contributors[] = [
 			},
 			{
 				name: 'Industrialice',
-				title: 'Let us have body patterns and continually provides us with fixes and updates.'
+				title: 'Body patterns, various fixes and features'
 			},
 			{
 				name: 'Stubenhocker',
-				title: 'Might as well be a dev for us now lets be honest. Continually provides us with fixes, updates and new features'
+				title: 'Various fixes and features'
 			},
 			{
 				name: 'Kaponyt',
@@ -360,7 +353,7 @@ export const PROGRAMMERS: Contributors[] = [
 			},
 			{
 				name: 'Ori / MM Lead',
-				title: 'Added the ability to sprint and provided us with the base code for pony npcs',
+				title: 'Added the ability to sprint and provided us with the base code for pony NPCs',
 			},
 			{
 				name: 'ChiraChan',

@@ -1,11 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { isEqual, debounce } from 'lodash';
-import { Character, FindPonyQuery } from '../../../common/adminInterfaces';
 import { AdminModel } from '../../services/adminModel';
 import { faSync, faFilter, faTrash, faComment, faSpinner } from '../../../client/icons';
 import { cloneDeep, delay } from '../../../common/utils';
 import { BsModalService } from 'ngx-bootstrap/modal';
 import { customConfirm } from '../../../client/popups/confirm';
+import { Character, FindPonyQuery } from '../../../common/interfaces/dbInterfaces';
 
 let currentPage = 1;
 let query: FindPonyQuery = {};

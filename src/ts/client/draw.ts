@@ -1,26 +1,25 @@
 import {
-	Entity, DrawOptions, Camera, PaletteSpriteBatch, SpriteBatch, TileSets, Engine, Pony, WorldMap, EntityState, Season, EntityFlags,
-	Variant, SmoothCamera, defaultDrawOptions, defaultWorldState, PathColliderNode
-} from '../common/interfaces';
+	Entity, DrawOptions, Camera, PaletteSpriteBatch, SpriteBatch, TileSets, Engine, Pony, WorldMap, EntityState, EntityFlags,
+	Variant, SmoothCamera, defaultDrawOptions, defaultWorldState, PathColliderNode,
+} from '../common/interfaces/interfaces';
 import { isBoundsVisible } from '../common/camera';
 import { drawBounds, drawPixelText, drawBoundsOutline, drawOutlineRect, drawWorldBounds } from '../graphics/graphicsUtils';
 import { ORANGE, BLUE, PURPLE, BLACK, RED, WHITE, CYAN, HOTPINK, GRAY, GREEN, TRANSPARENT } from '../common/colors';
 import { toScreenX, toScreenY, toWorldX, toWorldY } from '../common/positionUtils';
 import { tileWidth, tileHeight, PONY_TYPE, REGION_SIZE, REGION_WIDTH, REGION_HEIGHT, PONY_IN_WATER_HEIGHT,
-	WATER_FPS, PATH_FINDER_NODES } from '../common/constants';
+	WATER_FPS, PATH_FINDER_NODES_STEP } from '../common/constants';
 import { forEachRegion, getMapHeightAt } from './worldMap';
 import { drawPonyEntity, drawPonyEntityLight, drawPonyEntityLightSprite } from './pony';
-import { getInteractBounds, sortEntities, isHidden, getSitOnBounds, getHitboxBounds } from '../common/entityUtils';
+import { getInteractBounds, sortEntities, isHidden, getSitOnBounds, getHitboxBounds } from '../common/entities/entityUtils';
 import { drawTiles, drawTilesNew, drawTilesDebugInfo, waterHeight, getTile, isFullyInWater, isInWaterAt, isOnIceAt } from '../common/tileUtils';
 import { withAlpha, withAlphaFloat } from '../common/color';
 import { timeStart, timeEnd } from '../common/timing';
-import { empty, hasFlag } from '../common/utils';
+import { empty, hasFlag, point, sample } from '../common/utils';
 import { hasFeatureFlag } from './clientUtils';
 import { createAnEntity, fog, item, rain } from '../common/entities';
 import { PonyTownGame } from './game';
 import { font } from '../common/fonts';
 import { drawOutlinedText } from '../graphics/spriteFont';
-import { symGameMap, symGameSelected, symGameSocket } from '../common/symbols';
 import { DebugArray } from '../common/utilClasses';
 import { getAnyBounds } from '../common/bounds';
 import { getRegion, getRegionPathFinderNode } from '../common/region';
@@ -28,21 +27,20 @@ import { centerPoint, rect } from '../common/rect';
 import { disableImageSmoothing } from '../common/canvasUtils';
 import { drawCanvas } from '../graphics/contextSpriteBatch';
 import { paletteSpriteSheet } from '../generated/sprites';
-import { mockPaletteManager } from '../common/ponyInfo';
-import { sample } from 'lodash';
-
+import { Season, Weather } from '../common/interfaces/commonInterfaces';
+import { mockPaletteManager } from '../common/paletteManager';
 
 const SELECTED_ENTITY_BOUNDS = withAlphaFloat(ORANGE, 0.5);
 
 function drawEntities(batch: PaletteSpriteBatch, player: Pony, map: WorldMap, camera: Camera, options: DrawOptions) {
-	const entities = map.entitiesDrawable;
-	const drawHidden = options.drawHidden;
+	const entities = map.__entitiesDrawable;
+	const drawHidden = options.__drawHidden;
 	let entitiesDrawn = 0;
 	let playerDrawn = false;
 	let depthStep = 1.0 / entities.length;
 
 	for (let entity of entities) {
-		if (isBoundsVisible(camera, entity.bounds, entity.x, entity.y) && (!isHidden(entity) || drawHidden)) {
+		if (isBoundsVisible(camera, entity.rtBounds.bounds, entity.x, entity.y) && (!isHidden(entity) || drawHidden)) {
 			const depth = depthStep * entitiesDrawn;
 			entity.depth = depth;
 			batch.depth = depth;
@@ -73,7 +71,7 @@ function drawEntities(batch: PaletteSpriteBatch, player: Pony, map: WorldMap, ca
 
 				if (options.season === Season.Winter &&
 					hasFlag(entity.flags, EntityFlags.HasVariants) &&
-					(isOnIceAt(map, entity.x, entity.y, safeZone)) || !isInWaterAt(map, entity.x, entity.y, safeZone, true)) {
+					(isOnIceAt(map, entity.x, entity.y, safeZone)) || !isInWaterAt(map, entity.x, entity.y, safeZone)) {
 					if (isOnIceAt(map, entity.x, entity.y, safeZone)) {
 						options.variant = Variant.StaticIce;
 					} else {
@@ -102,7 +100,7 @@ function drawEntities(batch: PaletteSpriteBatch, player: Pony, map: WorldMap, ca
 }
 
 export function drawEntityLights(batch: SpriteBatch, entities: Entity[], camera: Camera, options: DrawOptions) {
-	const drawHidden = options.drawHidden;
+	const drawHidden = options.__drawHidden;
 	let drawn = 0;
 
 	for (const entity of entities) {
@@ -110,7 +108,7 @@ export function drawEntityLights(batch: SpriteBatch, entities: Entity[], camera:
 			console.error('Cannot draw entity light', entity);
 		}
 
-		if (isBoundsVisible(camera, entity.lightBounds, entity.x, entity.y) && (!isHidden(entity) || drawHidden)) {
+		if (isBoundsVisible(camera, entity.rtBounds.lightBounds, entity.x, entity.y) && (!isHidden(entity) || drawHidden)) {
 			if (entity.type === PONY_TYPE) {
 				drawPonyEntityLight(batch, entity as Pony, options);
 			} else {
@@ -124,7 +122,7 @@ export function drawEntityLights(batch: SpriteBatch, entities: Entity[], camera:
 }
 
 export function drawEntityLightSprites(batch: SpriteBatch, entities: Entity[], camera: Camera, options: DrawOptions) {
-	const drawHidden = options.drawHidden;
+	const drawHidden = options.__drawHidden;
 	let drawn = 0;
 
 	for (const entity of entities) {
@@ -132,7 +130,7 @@ export function drawEntityLightSprites(batch: SpriteBatch, entities: Entity[], c
 			console.error('Cannot draw entity light sprite', entity);
 		}
 
-		if (isBoundsVisible(camera, entity.lightSpriteBounds, entity.x, entity.y) && (!isHidden(entity) || drawHidden)) {
+		if (isBoundsVisible(camera, entity.rtBounds.lightSpriteBounds, entity.x, entity.y) && (!isHidden(entity) || drawHidden)) {
 			batch.depth = entity.depth;
 			if (entity.type === PONY_TYPE) {
 				drawPonyEntityLightSprite(batch, entity as Pony, options);
@@ -181,7 +179,7 @@ export function drawMap(
 	TIMING && timeEnd();
 
 	TIMING && timeStart('sortEntities');
-	sortEntities(map.entitiesDrawable);
+	sortEntities(map.__entitiesDrawable);
 	TIMING && timeEnd();
 
 	TIMING && timeStart('drawEntities');
@@ -190,13 +188,11 @@ export function drawMap(
 	TIMING && timeEnd();
 
 	if (BETA || TOOLS || hasFeatureFlag('editor')) {
-		if (options.debug.pathFinderGrid) {
-			const region = sample(map.regions.filter(r => r && r.pathFinderNodes[0] === PathColliderNode.Empty))!;
+		if (options.__debug.pathFinderGrid) {
+			const region = sample(map.__regions.filter(r => r && r.pathFinderNodes[0] === PathColliderNode.Empty))!;
 			if (region) {
-				const step = 1 / PATH_FINDER_NODES;
-				for (let y = region.y * REGION_SIZE; y < region.y * REGION_SIZE + REGION_SIZE; y += step) {
-					for (let x = region.x * REGION_SIZE; x < region.x * REGION_SIZE + REGION_SIZE; x += step) {
-						//console.log(x, y);
+				for (let y = region.y * REGION_SIZE; y < region.y * REGION_SIZE + REGION_SIZE; y += PATH_FINDER_NODES_STEP) {
+					for (let x = region.x * REGION_SIZE; x < region.x * REGION_SIZE + REGION_SIZE; x += PATH_FINDER_NODES_STEP) {
 						getRegionPathFinderNode(x, y, map);
 					}
 				}
@@ -205,38 +201,37 @@ export function drawMap(
 		forEachRegion(map, region => drawTilesDebugInfo(batch, region, camera, options));
 	}
 
-	if (BETA && options.debug.showHelpers) {
+	if (BETA && options.__debug.showHelpers) {
 		drawDebugHelpers(batch, map.entities, options);
 	}
 
 	if (BETA || hasFeatureFlag('editor')) {
 		for (const entity of selectedEntities) {
-			const bounds = getAnyBounds(entity);
-			drawBoundsOutline(batch, entity, bounds, SELECTED_ENTITY_BOUNDS, 2);
+			drawBoundsOutline(batch, entity, getAnyBounds(entity), SELECTED_ENTITY_BOUNDS, 2);
 		}
 	}
 
-	if (BETA && options.debug.showHelpers) {
+	if (BETA && options.__debug.showHelpers) {
 		drawOutlineRect(batch, PURPLE, getInteractBounds(player));
 		drawOutlineRect(batch, 0xff000066, getSitOnBounds(player));
-		const hitBox = getHitboxBounds(player, player.hold);
+		const hitBox = getHitboxBounds(player.x, player.y, player.state, player.hold);
 		if (hitBox) {
-			drawOutlineRect(batch, GREEN, hitBox[0]);
-			batch.drawRect(RED, hitBox[1].x - 2, hitBox[1].y - 2, 4, 4);
+			drawOutlineRect(batch, GREEN, hitBox.hitbox);
+			batch.drawRect(RED, hitBox.anchor.x - 2, hitBox.anchor.y - 2, 4, 4);
 		}
 	}
 
-	if (BETA && options.debug.showColliderMap) {
+	if (BETA && options.__debug.showColliderMap) {
 		drawDebugCollider(batch, map, camera);
 		batch.drawRect(PURPLE, toScreenX(player.x) - 1, toScreenY(player.y), 3, 1);
 		batch.drawRect(PURPLE, toScreenX(player.x), toScreenY(player.y) - 1, 1, 3);
 	}
 
-	if (BETA && options.debug.showHeightmap) {
+	if (BETA && options.__debug.showHeightmap) {
 		drawDebugInWater(batch, map, camera);
 	}
 
-	if (BETA && options.debug.showWalkableMap) {
+	if (BETA && options.__debug.showWalkableMap) {
 		drawDebugWalkable(batch, map, camera);
 	}
 
@@ -250,7 +245,7 @@ function drawDebugHelpers(batch: PaletteSpriteBatch, entities: Entity[], options
 	}
 	if (BETA) {
 		const textColor = 0x000000b2;
-		const show = options.debug;
+		const show = options.__debug;
 
 		for (const region of regions) {
 			if (!region) {
@@ -258,10 +253,10 @@ function drawDebugHelpers(batch: PaletteSpriteBatch, entities: Entity[], options
 			}
 			for (const e of region.entities) {
 				batch.globalAlpha = 0.3;
-				show.bounds && drawBounds(batch, e, e.bounds, ORANGE);
-				show.cover && drawBounds(batch, e, e.coverBounds, BLUE);
-				show.interact && drawBounds(batch, e, e.interactBounds, PURPLE);
-				show.trigger && drawWorldBounds(batch, e, e.triggerBounds, CYAN);
+				show.bounds && drawBounds(batch, e, e.rtBounds.bounds, ORANGE);
+				show.cover && drawBounds(batch, e, e.rtBounds.coverBounds, BLUE);
+				show.interact && drawBounds(batch, e, e.rtBounds.interactBounds, PURPLE);
+				show.trigger && drawWorldBounds(batch, e, e.rtBounds.triggerBounds, CYAN);
 
 				if (show.collider) {
 					batch.globalAlpha = 0.5;
@@ -320,7 +315,7 @@ function drawDebugInWater(batch: PaletteSpriteBatch, map: WorldMap, camera: Came
 
 					const tx = x;
 
-					while (isInWaterAt(map, toWorldX(sx + x + 0.5), toWorldY(sy + y + 0.5), PONY_IN_WATER_HEIGHT, false) && x < w) {
+					while (isInWaterAt(map, toWorldX(sx + x + 0.5), toWorldY(sy + y + 0.5), PONY_IN_WATER_HEIGHT) && x < w) {
 						x++;
 					}
 
@@ -536,6 +531,19 @@ function writeOptions(name: string, object: any, lines: string[]) {
 	}
 }
 
+function weatherToString(weather: Weather) {
+	switch (weather) {
+		case Weather.None: return 'Clear';
+		case Weather.Rain: return 'Rain';
+		case Weather.RadStorm: return 'RadStorm';
+		case Weather.Fog: return 'Fog';
+		case Weather.AutumnWind: return 'AutumnWind';
+		case Weather.Snow: return 'Snow';
+		case Weather.Blizzard: return 'Blizzard';
+	}
+	return 'Unknown';
+}
+
 export function drawDetailedInfo(game: PonyTownGame) {
 	if (BETA) {
 		const xOffset = 1;
@@ -547,34 +555,35 @@ export function drawDetailedInfo(game: PonyTownGame) {
 		spriteBatch.begin();
 		spriteBatch.save();
 		spriteBatch.scale(scale, scale);
-		const tile = game.player ? getTile(game[symGameMap], game.player.x, game.player.y).toFixed() : 'Unknown';
-		const x: number | string = game.player && game.player.x || 0;
-		const y: number | string = game.player && game.player.y || 0;
-		const z: number | string = game.player && getMapHeightAt(game[symGameMap], x, y, game.drawOptions.gameTime) || 0;
-		const socket = game[symGameSocket];
+		const tile = game.__player ? getTile(game.__map, game.__player.x, game.__player.y).toFixed() : 'Unknown';
+		const x: number | string = game.__player && game.__player.x || 0;
+		const y: number | string = game.__player && game.__player.y || 0;
+		const z: number | string = game.__player && getMapHeightAt(game.__map, x, y, game.time) || 0;
+		const socket = game.__socket;
 		const write = [
 			`${game.drawFps.toFixed()} fps ping ${game.lastPing}ms GQ: ${game.settings.browser.graphicsQuality} T: ${tile}`,
 			`ED: ${game.entitiesDrawn} E: ${game.engine.toFixed()}`,
 			`Socket sent: ${socket ? `${socket.sentSize.toFixed()}kb/s` : 0} received: ${socket ? `${socket.receivedSize.toFixed()}kb/s` : 0}`,
-			`C: ${game[symGameMap].regions.filter(e => e).length}/${game[symGameMap].regions.length} Zoom: ${game.zoom}`,
+			`C: ${game.__map.__regions.filter(e => e).length}/${game.__map.__regions.length} Zoom: ${game.zoom}`,
 			`D: ${game.settings.account.chatlogRange || 'Infinity'}`,
-			`LC: #${game.drawOptions.lightColor.toString(16)} TIME: ${Math.round(game.drawOptions.gameTime)}`,
+			`LC: #${game.__drawOptions.lightColor.toString(16)} TIME: ${Math.round(game.__drawOptions.gameTime)}`,
+			`W: ${weatherToString(game.__map.state.weather)}`,
 			``,
 			`XYZ: ${x} / ${y} / ${z}`,
 			``,
 		];
 
 		const small = [
-			`entities: ${game[symGameMap].entities.length}`,
-			`entitiesWithAlwaysVisibleTags: ${game[symGameMap].entitiesWithAlwaysVisibleTags.length}`,
-			`entitiesLightSprite: ${game[symGameMap].entitiesLightSprite.length}`,
-			`entitiesWithHealth: ${game[symGameMap].entitiesWithHealth.length}`,
-			`entitiesWithNames: ${game[symGameMap].entitiesWithNames.length}`,
-			`entitiesTriggers: ${game[symGameMap].entitiesTriggers.length}`,
-			`entitiesWithChat: ${game[symGameMap].entitiesWithChat.length}`,
-			`entitiesDrawable: ${game[symGameMap].entitiesDrawable.length}`,
-			`entitiesMoving: ${game[symGameMap].entitiesMoving.length}`,
-			`entitiesLight: ${game[symGameMap].entitiesLight.length}`,
+			`entities: ${game.__map.__entities.length}`,
+			`entitiesWithAlwaysVisibleTags: ${game.__map.__entitiesWithAlwaysVisibleTags.length}`,
+			`entitiesLightSprite: ${game.__map.__entitiesLightSprite.length}`,
+			`entitiesWithHealth: ${game.__map.__entitiesWithHealth.length}`,
+			`entitiesWithNames: ${game.__map.__entitiesWithNames.length}`,
+			`entitiesTriggers: ${game.__map.__entitiesTriggers.length}`,
+			`entitiesWithChat: ${game.__map.__entitiesWithChat.length}`,
+			`entitiesDrawable: ${game.__map.__entitiesDrawable.length}`,
+			`entitiesMoving: ${game.__map.__entitiesMoving.length}`,
+			`entitiesLight: ${game.__map.__entitiesLight.length}`,
 			`CAM: X:${game.camera.animator.x} Y:${game.camera.animator.actualY} W:${game.camera.animator.w} H:${game.camera.animator.h}`,
 			`      X:${game.camera.current.x}  Y:${game.camera.current.actualY} W:${game.camera.current.w} H:${game.camera.current.h}`,
 			`      X:${game.camera.calc.x.toFixed(2)}  Y:${game.camera.calc.actualY.toFixed(2)} W:${game.camera.calc.w.toFixed(2)} H:${game.camera.calc.h.toFixed(2)}`,
@@ -618,14 +627,14 @@ export function drawDetailedInfo(game: PonyTownGame) {
 
 		small.push('');
 
-		const selected = game[symGameSelected];
+		const selected = game.__selected;
 		if (selected) {
 			writeOptions(selected.name || 'PLAYER', selected, small);
 		} else if (game.editor.selectedEntities && game.editor.selectedEntities.length) {
 			const first = game.editor.selectedEntities[0];
 			writeOptions(first.name || first.id.toString(), first, small);
-		} else if (game.player) {
-			writeOptions(game.player.name || 'PLAYER', game.player, small);
+		} else if (game.__player) {
+			writeOptions(game.__player.name || 'PLAYER', game.__player, small);
 		}
 
 
@@ -663,11 +672,11 @@ export function drawEntity(entity: Entity, width: number, height: number, backgr
 
 	context.save();
 	disableImageSmoothing(context);
-	const bounds = entity.bounds || rect(0, 0, 0, 0);
+	const bounds = entity.rtBounds.bounds || rect(0, 0, 0, 0);
 	const center = centerPoint(bounds);
 	const buffer = drawCanvas(width, height, paletteSpriteSheet, undefined, batch => {
 		if (entity && entity.draw) {
-			entity.x = toWorldX(canvas!.width / 2 - 2 - center.x);
+			entity.x = toWorldX(canvas!.width / 2 - center.x);
 			entity.y = toWorldY(canvas!.height / 2 - center.y);
 			entity.draw(batch, { ...defaultDrawOptions, shadowColor: TRANSPARENT });
 		}

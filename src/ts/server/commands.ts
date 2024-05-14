@@ -1,11 +1,10 @@
 import { range, compact, escapeRegExp, random, sample } from 'lodash';
 import {
-	MessageType, ChatType, Expression, Eye, Muzzle, Action, Weather, toAnnouncementMessageType, Season, NotificationFlags, CreateInventoryItem
-} from '../common/interfaces';
+	MessageType, ChatType, Expression, Eye, Muzzle, Action, toAnnouncementMessageType, NotificationFlags, CreateInventoryItem
+} from '../common/interfaces/interfaces';
 import { hasRole } from '../common/accountUtils';
-import { intercom, utilitypoleMega, firefly, bat, spritebot, radio1Tall,
-	radio1, cloud, getEntityType, getEntityTypeName, radio1Tall3 } from '../common/entities';
-import * as entities from '../common/entities';
+import { intercom, utilitypoleMega, firefly, bat, spritebot, radio1,
+	cloud, getEntityType, getEntityTypeName } from '../common/entities';
 import { emojis } from '../common/emoji';
 import { IClient, ServerMap, MapUsage } from './serverInterfaces';
 import { World, goToMap } from './world';
@@ -21,8 +20,7 @@ import {
 	isValidMapForEditing, generateLimitMessage, getMapObjectLimit, mapEditableObjectLimit, getMapWallLimit, mapEditableWallLimit,
 	togglePlayerDrunk, eatHeldItem, isDrink, isEatable, killPlayer, clearEffects, createHealthHandler
 } from './playerUtils';
-import { ServerLiveSettings, GameServerSettings } from '../common/adminInterfaces';
-import { isCommand, processCommand, clamp, flatten, includes, randomPoint, parseSeason, parseHoliday, removeItem, isErrorAlike, delay, createFSSafeName } from '../common/utils';
+import { isCommand, processCommand, clamp, flatten, includes, randomPoint, parseSeason, parseHoliday, isErrorAlike, delay, createFSSafeName, findClosestWord } from '../common/utils';
 import { createNotifyUpdate, createShutdownServer } from './api/internal';
 import { logger } from './logger';
 import { pathTo } from './paths';
@@ -40,14 +38,17 @@ import { Account } from './db';
 import { defaultHouseSave, emptyHouseSave, removeToolbox, restoreToolbox } from './maps/houseMap';
 // import { removeCampfire } from './mapUtils';
 import { WeatherController } from './controllers/weatherController';
-import { isDrunk } from '../common/entityUtils';
+import { isDrunk } from '../common/entities/entityUtils';
 import { updateEntityOptions } from './entityUtils';
 import { inventoryStoreHoldableItem } from './inventoryServerUtils';
 import { inventoryItems, sortInventory } from '../common/inventory';
-import { InventoriesHandler } from './inventoriesHandler';
+import { InventoriesService } from './services/inventoriesService';
 import { hasToyUnlocked, toys, toysCount} from '../common/toys';
 import { getCollectedToysCount } from './toysServer';
 import { getRegionGlobal } from '../common/region';
+import { Weather, Season } from '../common/interfaces/commonInterfaces';
+import { ServerLiveSettings, GameServerSettings } from '../common/interfaces/settingsInterfaces';
+import { lAvailableWeather, lCampfireNone, lCampfireRemoved, lCantConsumeThis, lCleared, lHoldingPlush, lHoldingToy, lLoaded, lOnlyOnPartyIsland, lOnlyPartyLeaderCanDoThis, lOnlyPartyLeaderCanSaveHouse, lOnlySup2, lReset, lSaved, lToolboxRemoved, lToolboxRestored, lToyDoesntExist, lToyLocked } from '../common/localization/langUnsorted';
 
 export interface CommandContext {
 	world: World;
@@ -133,10 +134,15 @@ function getSpawnTarget(map: ServerMap, message: string) {
 	if (spawn) {
 		return randomPoint(spawn);
 	}
-
-	const match = /^(\d+) (\d+)$/.exec(message.trim());
+	const trimmed = message.trim();
+	const match = /^(\d+.?\d*) (\d+.?\d*)$/.exec(trimmed);
 
 	if (!match) {
+		const word = findClosestWord(trimmed, ['spawn', ...(Array.from(map.spawns).map(e => e[0]))]);
+		if (word) {
+			throw new UserError(`Location "${trimmed}" not found. Did you mean "${word}"`);
+		}
+
 		throw new UserError('invalid parameters');
 	}
 
@@ -337,7 +343,7 @@ export function createCommands(world: World): Command[] {
 				return;
 
 			if (client.party && client.party.leader !== client) {
-				return saySystem(client, 'Only party leader can save house');
+				return saySystem(client, client.localization.get(lOnlyPartyLeaderCanSaveHouse));
 			}
 
 			setMapLimits(client.map, client);
@@ -363,7 +369,7 @@ export function createCommands(world: World): Command[] {
 			client.account.savedMap = savedMap;
 			await Account.updateOne({ _id: client.accountId }, { savedMap }).exec();
 
-			saySystem(client, 'Saved');
+			saySystem(client, client.localization.get(lSaved));
 			client.reporter.systemLog(`Saved house`);
 		}),
 		command(['loadhouse'], '/loadhouse - loads saved house setup', '', ({ world }, client) => {
@@ -379,7 +385,7 @@ export function createCommands(world: World): Command[] {
 			loadMap(world, client.map, JSON.parse(client.account.savedMap),
 				{ loadEntities: true, loadWalls: true, loadEntitiesAsEditable: true });
 
-			saySystem(client, 'Loaded');
+			saySystem(client, client.localization.get(lLoaded));
 			client.reporter.systemLog(`Loaded house`);
 		}),
 		command(['resethouse'], '/resethouse - resets house setup to original state', '', ({ }, client) => {
@@ -394,7 +400,7 @@ export function createCommands(world: World): Command[] {
 					{ loadEntities: true, loadWalls: true, loadEntitiesAsEditable: true });
 			}
 
-			saySystem(client, 'Reset');
+			saySystem(client, client.localization.get(lReset));
 			client.reporter.systemLog(`Reset house`);
 		}),
 		command(['clearhouse', 'cleanhouse'], '/clearhouse - makes house empty', '', ({ }, client) => {
@@ -409,7 +415,7 @@ export function createCommands(world: World): Command[] {
 					{ loadEntities: true, loadWalls: true, loadEntitiesAsEditable: true });
 			}
 
-			saySystem(client, 'Clear');
+			saySystem(client, client.localization.get(lCleared));
 			client.reporter.systemLog(`Clear house`);
 		}),
 		command(['lockhouse'], '/lockhouse - prevents other people from changing the house', '', ({ }, client) => {
@@ -438,7 +444,7 @@ export function createCommands(world: World): Command[] {
 
 			removeToolbox(world, client.map);
 
-			saySystem(client, 'Toolbox removed');
+			saySystem(client, client.localization.get(lToolboxRemoved));
 			client.reporter.systemLog(`Toolbox removed`);
 		}),
 		command(['restoretoolbox'], '/restoretoolbox - restores toolbox to the house', '', ({ }, client) => {
@@ -449,7 +455,7 @@ export function createCommands(world: World): Command[] {
 
 			restoreToolbox(world, client.map);
 
-			saySystem(client, 'Toolbox restored');
+			saySystem(client, client.localization.get(lToolboxRestored));
 			client.reporter.systemLog(`Toolbox restored`);
 		}),
 		command(['objectlimit', 'objectlimits'], '/objectlimit - shows object limits for the current map', '' , (_, client) => {
@@ -484,18 +490,14 @@ export function createCommands(world: World): Command[] {
 			}
 		}),
 		command(['rc', 'removecampfire'], '/removecampfire - removes campfire from the map', '', ({ world }, client) => {
-			const campfires = client.placedEntities.filter(e => e.type === entities.campfireOff.type || e.type === entities.campfireOn.type);
-			if (!campfires.length) {
-				saySystem(client, 'No campfire to remove');
+			const entities = world.serverServices.services.temporaryEntities.removeAllFireEntity(client);
+			if (entities) {
+				saySystem(client, client.localization.get(lCampfireRemoved));
+				client.reporter.systemLog(`Removed ${entities} campfires`);
+			} else {
+				saySystem(client, client.localization.get(lCampfireNone));
 				client.reporter.systemLog(`No campfire to remove`);
-				return;
 			}
-			for (const campfire of campfires) {
-				world.removeEntityFromSomeMap(campfire);
-				removeItem(client.placedEntities, campfire);
-			}
-			saySystem(client, 'Campfire removed');
-			client.reporter.systemLog(`Campfire removed`);
 		}),
 
 		// supporters
@@ -545,7 +547,28 @@ export function createCommands(world: World): Command[] {
 			if (map) {
 				const { x, y } = randomPoint(map.spawnArea);
 				world.switchToMap(client, map, x, y);
+			} else {
+				const name = findClosestWord(id, world.maps.map(e => e.id));
+				if (name) {
+					saySystem(client, `Map "${id}" not exist. Did you mean "${name}"`);
+				} else {
+					saySystem(client, `Map "${id}" not exist`);
+				}
 			}
+		}),
+		//command(['tp'], '/tp <location> | <x> <y> - teleport to location', ('op') || ('mod'), (_context, client, message) => {
+		//	if (client.frozen) {
+		//		return saySystem(client, 'This command has been blocked by extraterrestrial force');
+		//	}
+		//	const { x, y } = getSpawnTarget(client.map, message);
+		//	teleportTo(client, x, y);
+		//}),
+		command(['tp'], '/tp <location> | <x> <y> - teleport to location', 'op', (_context, client, message) => {
+			if (client.frozen) {
+				return saySystem(client, 'This command has been blocked by extraterrestrial force');
+			}
+			const { x, y } = getSpawnTarget(client.map, message);
+			teleportTo(client, x, y);
 		}),
 		command(['tp'], '/tp <location> | <x> <y> - teleport to location', 'mod', (_context, client, message) => {
 			if (client.frozen) {
@@ -738,6 +761,7 @@ export function createCommands(world: World): Command[] {
 				case 'nvg': saySystem(client, 'Nightvision'); holdItem(client.pony, getEntityType('nightvisionAdmin')); break;
 				case 'sprtbot': saySystem(client, 'Beep-boop'); holdItem(client.pony, getEntityType('spritebotAdmin')); break;
 				case 'puppy': saySystem(client, 'Smiles!'); holdItem(client.pony, getEntityType('pinkAdmin')); break;
+				case 'stinger': saySystem(client, 'SimpleV1'); holdItem(client.pony, getEntityType('batAdmin')); break;
 				default: throw new UserError('invalid parameter');
 			}
 		}),
@@ -748,14 +772,14 @@ export function createCommands(world: World): Command[] {
 		command(['announce'], '/announce - global announcement', 'admin', ({ world, notifications }, client, message, _, __, settings) => {
 			if (!message)
 				return saySystem(client, 'Please provide a message!');
-			findEntities(client.map, e => e.type === spritebot.type || e.type === intercom.type || e.type === utilitypoleMega.type || e.type === firefly.type || e.type === bat.type || e.type === radio1.type || e.type === radio1Tall.type || e.type === radio1Tall3.type)
+			findEntities(client.map, e => e.type === spritebot.type || e.type === intercom.type || e.type === utilitypoleMega.type || e.type === firefly.type || e.type === bat.type || e.type === radio1.type)
 				.forEach(e => sayToAll(e, message, filterBadWords(message), MessageType.Admin, settings));
 
 			const templateObject = {
 				id: 0,
 				sender: client,
 				name: '',
-				ponyInfo: client.pony.info,
+				ponyInfo: client.pony.encryptedInfoSafe,
 				entityId: client.pony.id,
 				message,
 				flags: NotificationFlags.Ok,
@@ -786,7 +810,7 @@ export function createCommands(world: World): Command[] {
 			saySystem(client, `restoration is ${options.restoreTerrain ? 'on' : 'off'}`);
 		}),
 		command(['resettiles'], '/resettiles - reset tiles to original state', 'admin', ({ }, client) => {
-			for (const region of client.map.regions) {
+			for (const region of client.map.__regions) {
 				resetTiles(client.map, region);
 			}
 		}),
@@ -823,30 +847,30 @@ export function createCommands(world: World): Command[] {
 
 		command(['weather'], '/weather <none | rain | radstorm | autumnwind | fog> - set island weather', '', ({ }, client, message) => {
 			if (!client.mod && (client.supporter ?? -0xF) <= SupporterTier.SupporterTier1) {
-				saySystem(client, 'This command is only available for supporters with tier 2 or heigher!');
+				saySystem(client, client.localization.get(lOnlySup2));
 				return;
 			}
 			const weather = parseWeather(message);
 
 			if (client.party) {
 				if (!client.mod && client.party.leader !== client) {
-					throw new UserError('Only the party leader can do this');
+					throw new UserError(`${client.localization.get(lOnlyPartyLeaderCanDoThis)}`);
 				}
 			}
 			if (client.map.usage !== MapUsage.Party) {
-				throw new UserError('Can only be used on the party island');
+				throw new UserError(client.localization.get(lOnlyOnPartyIsland));
 			}
 
 			if (weather === undefined) {
-				throw new UserError('Available weather: none | rain | radstorm | autumnwind | fog | snow | blizzard');
+				throw new UserError(`${client.localization.get(lAvailableWeather)}: none | rain | radstorm | autumnwind | fog | snow | blizzard`);
 			} else {
 				if (client.party) {
 					const partyId = client.party.id;
 					const partyMaps = world.maps.filter(m => m.instance === partyId);
 					for (const partyMap of partyMaps) {
 						partyMap.state.weather = weather;
-						for (const partyClients of client.party.clients) {
-							if (partyClients.map === partyMap) partyClients.mapUpdate(partyMap.state);
+						for (const partymembers of client.party.members) {
+							if (partymembers.client.map === partyMap) partymembers.client.mapUpdate(partyMap.state);
 						}
 					}
 				} else {
@@ -870,7 +894,7 @@ export function createCommands(world: World): Command[] {
 				eatHeldItem(client);
 				return;
 			}
-			return saySystem(client, 'You cannot consume this item');
+			return saySystem(client, client.localization.get(lCantConsumeThis));
 		}),
 		command(['drink'], '/drink - drink held item', '', ({ }, client) => {
 			drinkBeverage(client);
@@ -907,12 +931,12 @@ export function createCommands(world: World): Command[] {
 		}),
 
 		//saves json map file to server maps instead of store
-		DEVELOPMENT && command(['qq'], '/qq <file name> - save map to file', 'superadmin', (_, client, message) => {
+		(BETA || DEVELOPMENT) && command(['qq'], '/qq <file name> - save map to file', 'superadmin', (_, client, message) => {
 			execWithFileName(client, message, async fileName => {
 				await saveMapToFile(client.map, pathTo('src/maps/', `${fileName}.json`), { saveTiles: true });
 			});
 		}),
-		BETA && command(['ww'], '/ww <file name> - load map from file', 'admin', ({ world }, client, message) => {
+		(BETA || DEVELOPMENT) && command(['ww'], '/ww <file name> - load map from file', 'admin', ({ world }, client, message) => {
 			execWithFileName(client, message, fileName =>
 				loadMapFromFile(world, client.map, pathTo('src/maps/', `${fileName}.json`), { loadOnlyTiles: true }));
 		}),
@@ -924,7 +948,7 @@ export function createCommands(world: World): Command[] {
 			execWithFileName(client, message, fileName => saveEntitiesToFile(client.map, pathTo('store', `${fileName}.txt`)));
 		}),
 		command(['savehides'], '/savehides - save hides to file', 'superadmin', async ({ world }, client) => {
-			const json = world.hidingService.serialize();
+			const json = world.serverServices.services.hiding.serialize();
 			await writeFileAsync(pathTo('store', 'hides.json'), json, 'utf8');
 			saySystem(client, 'saved');
 		}),
@@ -932,7 +956,7 @@ export function createCommands(world: World): Command[] {
 			throw new Error(message || 'test');
 		}),
 		command(['unfreezeall'], '/unfreezeall - unfreezes all frozen clients', 'op', (context, client) => {
-			const result = context.world.freezeService.unfreezeAll(client);
+			const result = context.world.serverServices.services.freeze.unfreezeAll(client);
 			if (result) {
 				saySystem(client, `Unfroze ${result}!`);
 			} else {
@@ -1036,7 +1060,7 @@ export function createCommands(world: World): Command[] {
 		// 	clearMap(world, client.map, serializeMapIgnore);
 		// }),
 		BETA && command(['test'], '', 'superadmin', ({ }, client) => {
-			client.map.regions.forEach(region => {
+			client.map.__regions.forEach(region => {
 				console.log(region.x, region.y, region.colliders.length);
 			});
 		}),
@@ -1069,19 +1093,19 @@ export function createCommands(world: World): Command[] {
 		command(['toy'], '/toy <number> - hold toy', '', ({ }, client, message) => {
 			const type = clamp(parseInt(message, 10) || 0, 0, Number.MAX_SAFE_INTEGER);
 			if (type > toysCount) {
-				return saySystem(client, 'This toy doesn\'t exist');
+				return saySystem(client, client.localization.get(lToyDoesntExist));
 			}
 
 			const collectedToys = client.account.state && client.account.state.toys;
 			if (type === 0) {
 				updateEntityOptions(client.pony, { extra: true, toy: 0 });
-				saySystem(client, 'Holding pony plush');
+				saySystem(client, client.localization.get(lHoldingPlush));
 			} else {
 				if (hasToyUnlocked(type, collectedToys)) {
 					updateEntityOptions(client.pony, { extra: false, toy: type });
-					saySystem(client, `Holding toy ${type} ${client.localization.get(toys[type - 1].localized)}`);
+					saySystem(client, `${client.localization.get(lHoldingToy)} ${type} ${client.localization.get(toys[type - 1].localized)}`);
 				} else {
-					saySystem(client, 'This toy isn\'t unlocked');
+					saySystem(client, `${client.localization.get(lToyLocked)}`);
 				}
 			}
 		}),
@@ -1113,7 +1137,7 @@ export function createCommands(world: World): Command[] {
 			}
 		}),
 		DEVELOPMENT && command(['invtest'], '/invtest - add inventory items', 'admin', async ({ }, client, message) => {
-			const inventory = InventoriesHandler.emptyInventoryObject(client);
+			const inventory = InventoriesService.emptyInventoryObject(client);
 
 			const items: CreateInventoryItem[] = [];
 			inventoryItems.forEach((item) => {
@@ -1147,7 +1171,7 @@ export function createCommands(world: World): Command[] {
 		command(['store'], '/store - store item in inventory', '', ({ }, client) => {
 			inventoryStoreHoldableItem(client);
 		}),
-		BETA && command(['sortinventort', 'sortinv', 'invsort', 'inventorysort'], '/sortinventort - sorts invenotry', '', ({}, client) => {
+		BETA && command(['sortinventory', 'sortinv', 'invsort', 'inventorysort'], '/sortinventory - sorts inventory', '', ({}, client) => {
 			const inv = client.inventory.get();
 			const sorted = sortInventory(inv);
 			client.inventory.save(sorted);
@@ -1181,13 +1205,16 @@ export function createCommands(world: World): Command[] {
 			}
 		}),
 
-		DEVELOPMENT && command(['kill'], '/kill - test kill', '', ({}, client) => {
-			killPlayer(client, 'Killed by command');
+		BETA && command(['kill'], '/kill - test kill', '', ({}, client) => {
+			if (client.health.immortal) {
+				saySystem(client, 'Immortal');
+			} else {
+				killPlayer(client, 'Killed by command');
+			}
 		}),
 		DEVELOPMENT && command(['godmode'], '/godmode - Turn on godmode', 'admin', ({}, client, message) => {
 			if (message === 'disable') {
-				if ((client as any).godMode) {
-					delete (client as any).godMode;
+				if (client.health.immortal) {
 					client.health = createHealthHandler(client, MAX_HEALTH);
 					saySystem(client, 'Godmode is disabled!');
 				} else {
@@ -1196,24 +1223,25 @@ export function createCommands(world: World): Command[] {
 				return;
 			}
 
-			if ((client as any).godMode) {
+			if (client.health.immortal) {
 				saySystem(client, 'Godmode is already enabled');
 				return;
 			}
 			client.health.set(MAX_HEALTH);
 			const currentHealth = client.health;
 			client.health = {
+				...client.health,
 				set: (value, _) => {
 					const v = currentHealth.set(clamp(value, 1, MAX_HEALTH));
 					client.health.lastTakenDamage = currentHealth.lastTakenDamage;
 					client.health.lastUpdate = currentHealth.lastUpdate;
 					return v;
 				},
+				immortal: true,
 				current: MAX_HEALTH,
 				lastTakenDamage: currentHealth.lastTakenDamage,
 				lastUpdate: currentHealth.lastUpdate
 			};
-			(client as any).godMode = true;
 			(async () => {
 				while (!client.offlineAt || !(client as any).godMode) {
 					if (currentHealth.current < MAX_HEALTH) {
@@ -1407,3 +1435,4 @@ export function getChatPrefix(type: ChatType) {
 			return '';
 	}
 }
+

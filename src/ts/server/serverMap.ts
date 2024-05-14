@@ -1,8 +1,9 @@
 import { writeFileAsync, readFileAsync, writeFileSync } from 'fs';
 import { fromByteArray } from 'base64-js';
 import {
-	TileType, MapInfo, MapState, defaultMapState, Rect, MapType, ServerFlags, EntityFlags, MapFlags, EntityState, WallType, EntityOrPonyOptions, WorldMapFileData
-} from '../common/interfaces';
+	TileType, MapInfo, MapState, defaultMapState, Rect, ServerFlags, EntityFlags, MapFlags,
+	EntityState, WallType, EntityOrPonyOptions, WorldMapFileData, MinimapDetails
+} from '../common/interfaces/interfaces';
 import { distanceSquaredXY, containsPoint, hasFlag, removeItem, bruteUniqueName, includes } from '../common/utils';
 import { POSITION_MAX } from '../common/movementUtils';
 import { getEntityTypeName, getEntityType, createAnEntity, placeableHouseEntitiesMap, item } from '../common/entities';
@@ -15,7 +16,6 @@ import { World } from './world';
 import { REGION_SIZE, REGION_HEIGHT, REGION_WIDTH, tileWidth, tileHeight } from '../common/constants';
 import { pathTo } from './paths';
 import { createCanvas } from './canvasUtilsNode';
-import { mockPaletteManager } from '../common/ponyInfo';
 import { setEntityName, updateEntity } from './entityUtils';
 import { WallController } from './controllers/wallController';
 import { updateRegion, getExpectedRegion, transferToRegion } from './regionUtils';
@@ -24,7 +24,7 @@ import { getRegion, getRegionGlobal, invalidateRegionsCollider, invalidateRegion
 import { hasWalkableFlag } from '../common/walkable';
 import { mapEditableObjectLimit, mapEditableWallLimit } from './playerUtils';
 import { LightController } from './controllers/lightController';
-import { isPony } from '../common/entityUtils';
+import { isPony } from '../common/entities/entityUtils';
 import { getTile } from '../common/tileUtils';
 import { decodeStringFromUint8Array, encodeString } from '../common/binary/binaryUTF8';
 import { BYTE_LEN_UINT16, BYTE_LEN_UINT8 } from '../common/binary/binaryConstants';
@@ -34,8 +34,10 @@ import { createBinaryWriter, getWriterBuffer, writeAny, writeLength, writeUint16
 import { createBinaryReader, readAny, readLength, readUint16, readUint8, readUint8Array } from '../common/binary/binaryReader';
 import * as fs from 'fs';
 import { Account } from './db';
+import { MapType } from '../common/interfaces/commonInterfaces';
+import { mockPaletteManager } from '../common/paletteManager';
 
-const MAP_SAVE_VERSION = 1;
+const MAP_SAVE_VERSION = 2;
 
 export interface EntityData {
 	type: string;
@@ -70,7 +72,7 @@ export interface MapSaveOptions {
 }
 
 export function createServerMap(
-	id: MapId, type: MapType, regionsX: number, regionsY: number, defaultTile = TileType.None, usage = MapUsage.Public,
+	id: MapId, type: MapType, regionsX: number, regionsY: number, minimap: MinimapDetails, defaultTile = TileType.None, usage = MapUsage.Public, world: World,
 	initRegions = true
 ): ServerMap {
 	const width = regionsX * REGION_SIZE;
@@ -86,10 +88,12 @@ export function createServerMap(
 
 
 	const serverMap: ServerMap = {
-		id, usage, type, flags: MapFlags.None, width, height, state, regions, regionsX, regionsY, defaultTile, spawnArea,
-		lockedTiles, spawns: new Map(), instance: undefined, lastUsed: Date.now(), controllers: [],
+		world,
+		minimap,
+		id, usage, type, flags: MapFlags.None, width, height, state, __regions: regions, regionsX, regionsY, defaultTile, spawnArea,
+		lockedTiles, spawns: new Map(), respawns: [], instance: undefined, lastUsed: Date.now(), controllers: [],
 		dontUpdateTilesAndColliders: false, tilesLocked: false,
-		editingLocked: false, clientCount: 0, editableWallLimits: 0, killable: [],
+		editingLocked: false, clientCount: 0, editableWallLimits: 0,
 
 		hasHouse: false, tileChangeRange: 0, editableEntitiesCount: 0, editableObjectLimits: 0};
 
@@ -106,24 +110,25 @@ export function createServerMap(
 
 export function serverMapInstanceFromTemplate(map: ServerMap): ServerMap {
 	const {
-		id, usage, type, flags, width, height, state, regionsX, regionsY, defaultTile, spawnArea, lockedTiles,
+		id, usage, type, flags, width, height, state, regionsX, regionsY, defaultTile, spawnArea, lockedTiles, world, minimap
 	} = map;
 
 	return {
-		id, usage, type, flags, width, height, state: { ...state },
-		regions: map.regions.map(cloneServerRegion),
+		minimap,
+		id, usage, type, flags, width, height, state: { ...state }, world,
+		__regions: map.__regions.map(cloneServerRegion),
 		regionsX, regionsY, defaultTile, spawnArea,
-		lockedTiles, spawns: new Map(), instance: undefined, lastUsed: Date.now(), controllers: [],
+		lockedTiles, spawns: new Map(), respawns: [], instance: undefined, lastUsed: Date.now(), controllers: [],
 		dontUpdateTilesAndColliders: true, tilesLocked: map.tilesLocked,
 		editingLocked: false, hasHouse: false, tileChangeRange: 0, editableEntitiesCount: 0,
-		editableObjectLimits: 0, clientCount: 0, killable: [],
+		editableObjectLimits: 0, clientCount: 0,
 	};
 }
 
 export function copyMapTiles(target: ServerMap, source: ServerMap) {
-	for (let i = 0; i < target.regions.length; i++) {
-		const srcRegion = source.regions[i];
-		const tgtRegion = target.regions[i];
+	for (let i = 0; i < target.__regions.length; i++) {
+		const srcRegion = source.__regions[i];
+		const tgtRegion = target.__regions[i];
 		tgtRegion.tiles.set(srcRegion.tiles);
 		tgtRegion.tileIndices.set(srcRegion.tileIndices);
 		tgtRegion.encodedTiles = srcRegion.encodedTiles;
@@ -140,12 +145,13 @@ export function getMapInfo(map: ServerMap): MapInfo {
 		defaultTile: map.defaultTile,
 		editableArea: map.editableArea,
 		tileChangeRange: map.tileChangeRange,
+		minimap: map.minimap,
 	};
 }
 
 export function getSizeOfMap(map: ServerMap) {
-	const memory = map.regions.reduce((sum, r) => sum + getSizeOfRegion(r), 0);
-	const entities = map.regions.reduce((sum, r) => sum + r.entities.length, 0);
+	const memory = map.__regions.reduce((sum, r) => sum + getSizeOfRegion(r), 0);
+	const entities = map.__regions.reduce((sum, r) => sum + r.entities.length, 0);
 	return { memory, entities };
 }
 
@@ -160,7 +166,7 @@ export function setTile(map: ServerMap, x: number, y: number, type: TileType) {
 }
 
 export function snapshotTiles(map: ServerMap) {
-	for (const region of map.regions) {
+	for (const region of map.__regions) {
 		snapshotRegionTiles(region);
 	}
 }
@@ -239,7 +245,7 @@ export function saveMap(map: ServerMap, saveOptions: MapSaveOptions): MapData {
 	if (saveOptions.saveEntities) {
 		data.entities = [];
 
-		for (const region of map.regions) {
+		for (const region of map.__regions) {
 			for (const entity of region.entities) {
 				if (!hasFlag(entity.serverFlags, ServerFlags.DoNotSave) && !hasFlag(entity.flags, EntityFlags.Debug)) {
 					if (saveOptions.saveOnlyEditableEntities && !hasFlag(entity.state, EntityState.Editable))
@@ -297,7 +303,7 @@ export async function saveMapToFileBinaryAlt(map: ServerMap, fileName: string) {
 export async function saveEntitiesToFile(map: ServerMap, fileName: string) {
 	const lines: string[] = [];
 
-	for (const region of map.regions) {
+	for (const region of map.__regions) {
 		for (const entity of region.entities) {
 			lines.push(`${getEntityTypeName(entity.type)} ${entity.x} ${entity.y}`);
 		}
@@ -317,7 +323,7 @@ export function loadMap(world: World, map: ServerMap, data: MapData, loadOptions
 	if (loadOptions.loadEntitiesAsEditable) {
 		const entitiesToRemove: ServerEntity[] = [];
 
-		for (const region of map.regions) {
+		for (const region of map.__regions) {
 			for (const entity of region.entities) {
 				if (!isPony(entity) && hasFlag(entity.state, EntityState.Editable)) {
 					entitiesToRemove.push(entity);
@@ -464,7 +470,7 @@ export function findClosestEntity(
 export function findEntities(map: ServerMap, predicate: (entity: ServerEntity) => boolean): ServerEntity[] {
 	const entities: ServerEntity[] = [];
 
-	for (const region of map.regions) {
+	for (const region of map.__regions) {
 		for (const entity of region.entities) {
 			if (predicate(entity)) {
 				entities.push(entity);
@@ -507,16 +513,16 @@ export function findEntitiesInBounds(map: ServerMap, bounds: Rect) {
 export function updateMapState(map: ServerMap, update: Partial<MapState>) {
 	Object.assign(map.state, update);
 
-	for (const region of map.regions) {
-		for (const client of region.clients) {
+	for (const region of map.__regions) {
+		for (const client of region.subClients) {
 			client.mapUpdate(map.state);
 		}
 	}
 }
 
 export function hasAnyClients(map: ServerMap) {
-	for (const region of map.regions) {
-		if (region.clients.length > 0) {
+	for (const region of map.__regions) {
+		if (region.subClients.length > 0) {
 			return true;
 		}
 	}
@@ -747,12 +753,13 @@ export function encodeOneEntity(entity: ServerEntity, strings: Map<string, numbe
 	const entityName = encodeString(typeName);
 	const name = encodeString(entity.name || null);
 
-	const size = getBufferLengthWithLength(entityName) + getBufferLengthWithLength(name) + BYTE_LEN_UINT16  + BYTE_LEN_UINT16 + getAnyLength(entity.options, strings);
+	const size = getBufferLengthWithLength(entityName) + getBufferLengthWithLength(name) + BYTE_LEN_UINT16 + BYTE_LEN_UINT16  + BYTE_LEN_UINT16 + getAnyLength(entity.options, strings);
 	const writer = createBinaryWriter(size);
 	writeUint8Array(writer, entityName);
 	writeUint8Array(writer, name);
 	writeCoordX(writer, x);
 	writeCoordY(writer, y);
+	writeUint16(writer, entity.state);
 	writeAny(writer, options, strings);
 	return getWriterBuffer(writer);
 }
@@ -774,10 +781,10 @@ export function encodeEntities(entities: ServerEntity[], strings: Map<string, nu
 
 export function clearMapEntities(world: World, map: ServerMap, filter: EntityFilterFn = () => true) {
 	const entitiesToRemove: ServerEntity[] = [];
-	for (let i = 0; i < map.regions.length; i++) {
-		for (let j = 0; j < map.regions[i].entities.length; j++) {
-			if (filter(map.regions[i].entities[j])) {
-				entitiesToRemove.push(map.regions[i].entities[j]);
+	for (let i = 0; i < map.__regions.length; i++) {
+		for (let j = 0; j < map.__regions[i].entities.length; j++) {
+			if (filter(map.__regions[i].entities[j])) {
+				entitiesToRemove.push(map.__regions[i].entities[j]);
 			}
 		}
 	}
@@ -819,34 +826,40 @@ export interface DecodedEntity {
 	name: string | null;
 	x: number,
 	y: number,
+	state: number;
 	options: EntityOrPonyOptions | null
 }
 
-export function decodeOneEntity(buffer: Uint8Array, strings: string[]): DecodedEntity {
+export function decodeOneEntity(buffer: Uint8Array, strings: string[], version: number): DecodedEntity {
 	const reader = createBinaryReader(buffer);
 	const typeName = decodeStringFromUint8Array(readUint8Array(reader))!;
 	const name = decodeStringFromUint8Array(readUint8Array(reader));
 	const x = readCoordX(reader);
 	const y = readCoordY(reader);
+	let state = 0;
+	if (version > 1) {
+		state = readUint16(reader);
+	}
+
 	const options = readAny(reader, strings, false);
 
-	return { typeName, name, x, y, options };
+	return { typeName, name, x, y, options, state };
 }
 
-export function decodeEntities(buffer: Uint8Array) {
+export function decodeEntities(buffer: Uint8Array, version: number) {
 	const reader = createBinaryReader(buffer);
 	const length = readLength(reader);
 	const strings: string[] = [];
 	const entities: DecodedEntity[] = [];
 	for (let i = 0; i < length; i++) {
-		entities.push(decodeOneEntity(readUint8Array(reader)!, strings));
+		entities.push(decodeOneEntity(readUint8Array(reader)!, strings, version));
 	}
 	return entities;
 }
 
 export function serializeMapEverything(map: ServerMap, accountId: string, filter: EntityFilterFn = (entity) => !entity.client) {
 	const entities: ServerEntity[] = [];
-	for (const region of map.regions) {
+	for (const region of map.__regions) {
 		for (const entity of region.entities) {
 			if (filter(entity)) {
 				entities.push(entity);
@@ -898,7 +911,7 @@ export interface SerializeEditorCache {
 export function deserializeMapEverything(buffer: Uint8Array): SerializedMap {
 	const reader = createBinaryReader(buffer);
 	const version = readUint8(reader);
-	if (version === MAP_SAVE_VERSION) {
+	if (version === 1 || version === MAP_SAVE_VERSION) {
 		const dateString = decodeStringFromUint8Array(readUint8Array(reader))!;
 		const date = new Date(dateString);
 		/*const accountId = */ decodeStringFromUint8Array(readUint8Array(reader))!;
@@ -906,7 +919,7 @@ export function deserializeMapEverything(buffer: Uint8Array): SerializedMap {
 		const width = readUint16(reader);
 		const height = readUint16(reader);
 		const tiles = deserializeTiles(readUint8Array(reader)!);
-		const entities = decodeEntities(readUint8Array(reader)!);
+		const entities = decodeEntities(readUint8Array(reader)!, version);
 		return {
 			date, mapName, width, height, tiles, entities,
 		};
@@ -953,6 +966,9 @@ function applySerializedMap(world: World, targetMap: ServerMap, serializedMap: S
 		const typeNumber = getEntityType(decodedEntity.typeName);
 		if (typeNumber !== 0) {
 			const entity = createAnEntity(typeNumber, 0, decodedEntity.x, decodedEntity.y, decodedEntity.options || {}, mockPaletteManager, world);
+			if (decodedEntity.state) {
+				entity.state = decodedEntity.state;
+			}
 			world.addEntity(entity, targetMap);
 			loaded++;
 		} else {
@@ -1000,7 +1016,7 @@ export async function saveMapEditorCache(world: World, map: ServerMap, accountId
 	for (const [, entities] of mapEntities) {
 		for (const added of entities) {
 			for (const entity of added.entities) {
-				const worldMap = world.maps.find(m => m.regions.some(r => includes(r.entities, entity)));
+				const worldMap = world.maps.find(m => m.__regions.some(r => includes(r.entities, entity)));
 				if (worldMap === map) {
 					allEntities.push(entity);
 				}
@@ -1038,7 +1054,7 @@ export async function getMapInfos(): Promise<WorldMapFileData[]> {
 			const buffer = await fs.promises.readFile(pathTo(...[...mapStoreLocation, fileName]));
 			const reader = createBinaryReader(new Uint8Array(buffer));
 			const version = readUint8(reader);
-			if (version === MAP_SAVE_VERSION) {
+			if (version === MAP_SAVE_VERSION || version === 1) {
 				const date = decodeStringFromUint8Array(readUint8Array(reader))!;
 				const accountId = decodeStringFromUint8Array(readUint8Array(reader))!;
 				const mapName = decodeStringFromUint8Array(readUint8Array(reader))!;
@@ -1069,17 +1085,19 @@ export async function getMapInfos(): Promise<WorldMapFileData[]> {
 export function deserializeEditorCache(buffer: Uint8Array): SerializeEditorCache {
 	const reader = createBinaryReader(buffer);
 	const version = readUint8(reader);
-	if (version !== MAP_SAVE_VERSION) throw new Error(`Cache deserializer missing for version ${version}`);
-	const date = decodeStringFromUint8Array(readUint8Array(reader))!;
-	const accountId = decodeStringFromUint8Array(readUint8Array(reader))!;
-	const actualMapName = decodeStringFromUint8Array(readUint8Array(reader))!;
-	const entities = decodeEntities(readUint8Array(reader)!);
-	return {
-		date: new Date(date),
-		accountId,
-		mapName: actualMapName,
-		entities
-	};
+	if (version === 1 || version === MAP_SAVE_VERSION) {
+		const date = decodeStringFromUint8Array(readUint8Array(reader))!;
+		const accountId = decodeStringFromUint8Array(readUint8Array(reader))!;
+		const actualMapName = decodeStringFromUint8Array(readUint8Array(reader))!;
+		const entities = decodeEntities(readUint8Array(reader)!, version);
+		return {
+			date: new Date(date),
+			accountId,
+			mapName: actualMapName,
+			entities
+		};
+	}
+	throw new Error(`Cache deserializer missing for version ${version}`);
 }
 
 
@@ -1104,6 +1122,10 @@ export async function loadMapCache(world: World, map: ServerMap, mapName: string
 				world.editorAdded.set(accountId, arr);
 				if (typeNumber !== 0) {
 					const entity = createAnEntity(typeNumber, 0, decodedEntity.x, decodedEntity.y, decodedEntity.options || {}, mockPaletteManager, world);
+					if (decodedEntity.state) {
+						entity.state = decodedEntity.state;
+					}
+
 					world.addEntity(entity, map);
 					const obj = arr.find(a => a.name === typeName);
 					if (obj) {
@@ -1138,7 +1160,7 @@ export async function getMapCacheInfos(): Promise<WorldMapFileData[]> {
 			const buffer = await fs.promises.readFile(pathTo(...[...mapStoreCacheLocation, fileName]));
 			const reader = createBinaryReader(new Uint8Array(buffer));
 			const version = readUint8(reader);
-			if (version === MAP_SAVE_VERSION) {
+			if (version === MAP_SAVE_VERSION || version === 1) {
 				const date = decodeStringFromUint8Array(readUint8Array(reader))!;
 				const accountId = decodeStringFromUint8Array(readUint8Array(reader))!;
 				const mapName = decodeStringFromUint8Array(readUint8Array(reader))!;

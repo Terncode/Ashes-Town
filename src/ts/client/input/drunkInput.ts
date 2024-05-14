@@ -1,5 +1,4 @@
-import { clamp, random } from 'lodash';
-import { point } from '../../common/utils';
+import { clamp, point, random } from '../../common/utils';
 import { InputManager } from './inputManager';
 
 export class DrunkInput {

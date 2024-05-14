@@ -1,16 +1,16 @@
-import { random } from 'lodash';
 import { ServerEntity, ServerRegion, EntityUpdateBase, ServerMap } from './serverInterfaces';
-import { TileType, EntityFlags, UpdateFlags, canWalk } from '../common/interfaces';
+import { TileType, EntityFlags, UpdateFlags, canWalk } from '../common/interfaces/interfaces';
 import { compressTiles } from '../common/compress';
 import { rect, withBorder, withPadding } from '../common/rect';
 import {
 	REGION_BORDER, tileHeight, tileWidth, REGION_SIZE, TILES_RESTORE_MIN_SEC, TILES_RESTORE_MAX_SEC, PATH_FINDER_NODES
 } from '../common/constants';
 import { rectToScreen } from '../common/positionUtils';
-import { removeItem, hasFlag } from '../common/utils';
+import { removeItem, hasFlag, random } from '../common/utils';
 import { canCollideWith } from '../common/collision';
 import { invalidateRegionsCollider, getRegionTile, invalidateRegionsWalkable, setColliderDirty, setTilesDirty } from '../common/region';
 import { hasWalkableFlag } from '../common/walkable';
+import { isKillable } from './entityUtils';
 
 const subscribeBoundsBottomPad = 3;
 
@@ -37,7 +37,8 @@ export function createServerRegion(x: number, y: number, defaultTile = TileType.
 		entityUpdates: [],
 		entityRemoves: [],
 		tileUpdates: [],
-		clients: [],
+		subClients: [],
+		killables: [],
 		entities: [],
 		movables: [],
 		colliders: [],
@@ -78,7 +79,8 @@ export function cloneServerRegion(region: ServerRegion): ServerRegion {
 		entityUpdates: [],
 		entityRemoves: [],
 		tileUpdates: [],
-		clients: [],
+		subClients: [],
+		killables: [],
 		entities: [],
 		movables: [],
 		colliders: [],
@@ -120,6 +122,9 @@ export function getSizeOfRegion(region: ServerRegion) {
 
 export function addEntityToRegion(region: ServerRegion, entity: ServerEntity, map: ServerMap) {
 	region.entities.push(entity);
+	if (isKillable(entity)) {
+		region.killables.push(entity);
+	}
 
 	if (canCollideWith(entity)) {
 		region.colliders.push(entity);
@@ -138,6 +143,9 @@ export function addEntityToRegion(region: ServerRegion, entity: ServerEntity, ma
 
 export function removeEntityFromRegion(region: ServerRegion, entity: ServerEntity, map: ServerMap) {
 	const removed = removeItem(region.entities, entity);
+	if (isKillable(entity)) {
+		removeItem(region.killables, entity);
+	}
 
 	if (canCollideWith(entity)) {
 		removeItem(region.colliders, entity);
@@ -156,6 +164,12 @@ export function replaceEntityInRegion(region: ServerRegion, oldEntity: ServerEnt
 	let invalidateColliders = false;
 	let invalidateWalkable = false;
 
+	if (isKillable(oldEntity)) {
+		removeItem(region.killables, oldEntity);
+	}
+	if (isKillable(newEntity)) {
+		removeItem(region.killables, newEntity);
+	}
 	if (canCollideWith(oldEntity)) {
 		removeItem(region.colliders, oldEntity);
 		invalidateColliders = true;
@@ -190,7 +204,7 @@ export function pushUpdateEntityToRegion(region: ServerRegion, update: EntityUpd
 	const index = findUpdate(region, update.entity);
 
 	if (index === -1) {
-		region.entityUpdates.push({ x: 0, y: 0, vx: 0, vy: 0, action: 0, playerState: 0, health: 0, options: undefined, ...update });
+		region.entityUpdates.push({ x: 0, y: 0, z: 0, vx: 0, vy: 0, action: 0, playerState: 0, health: 0, options: undefined, ...update });
 	} else {
 		region.reusedUpdates++;
 		const existing = region.entityUpdates[index];
@@ -202,6 +216,10 @@ export function pushUpdateEntityToRegion(region: ServerRegion, update: EntityUpd
 			existing.y = y;
 			existing.vx = vx;
 			existing.vy = vy;
+		}
+
+		if (hasFlag(update.flags, UpdateFlags.PositionZ)) {
+			existing.z = update.z ?? 0;
 		}
 
 		if (hasFlag(update.flags, UpdateFlags.Options)) {

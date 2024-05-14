@@ -3,9 +3,9 @@ import * as path from 'path';
 import * as moment from 'moment';
 import { compact } from 'lodash';
 import { Request } from 'express';
-import { RequestStats, ServerStats } from '../common/adminInterfaces';
 import { HOUR } from '../common/constants';
 import { ByteSize } from './utils/byteSize';
+import { RequestStats, ServerStats } from '../common/interfaces/apisInterfaces';
 
 interface Stats {
 	count: number;

@@ -1,10 +1,10 @@
-import { CreateMirrorEntity, Point, Entity, Pony } from './interfaces';
+import { Point, Entity, Pony, CreateEntityMethod } from './interfaces/interfaces';
 
 export interface WeaponDescriptions {
 	[type: number]: WeaponDescription;
 }
 export interface WeaponBulletBase {
-	entity: CreateMirrorEntity[];
+	entity: CreateEntityMethod[];
 	lifeTime: number;
 }
 export interface WeaponBullet extends WeaponBulletBase {
@@ -18,7 +18,7 @@ export interface WeaponDescription {
 	bullet: WeaponBullet;
 	casing?: WeaponCasing;
 	barrel: Point;
-	muzzleFlash?: CreateMirrorEntity[];
+	muzzleFlash?: CreateEntityMethod[];
 }
 export interface ShootEntity {
 	entity?: Entity;

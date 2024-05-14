@@ -1,4 +1,4 @@
-import { CreateEntityMethod, LocaleIndex, Point, Rect, WarpData, WarpPoint } from './interfaces';
+import { CreateEntityMethod, LocaleIndex, Point, Rect, WarpData, WarpPoint } from './interfaces/interfaces';
 import { useLocale } from './localization';
 import { goToMap, World } from '../server/world';
 import { IClient, MapId, ServerMap } from '../server/serverInterfaces';

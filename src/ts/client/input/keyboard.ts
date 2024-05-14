@@ -60,13 +60,12 @@ export class KeyboardController implements InputController {
 		if (this.manager.activeKeyMapper) {
 			this.keydown(e);
 		}
-	}
+	};
 	private keydownFalse = (e: KeyboardEvent) => {
 		if (!this.manager.activeKeyMapper) {
 			this.keydown(e);
 		}
-	}
-
+	};
 	private keydown(e: KeyboardEvent) {
 		if (!this.manager.disabledKeyboard && !isKeyEventInvalid(e)) {
 			const code = e.code;
@@ -100,8 +99,8 @@ export class KeyboardController implements InputController {
 		}
 
 		removeItem(this.stack, code);
-	}
+	};
 	private blur = () => {
 		this.manager.clear();
-	}
+	};
 }

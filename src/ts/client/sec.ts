@@ -1,9 +1,8 @@
 import { PonyTownGame } from './game';
-import { Pony, EntityFlags } from '../common/interfaces';
+import { Pony, EntityFlags } from '../common/interfaces/interfaces';
 import { setFlag, fromNow } from '../common/utils';
 import { fixCollision, isStaticCollision } from '../common/collision';
 import { WEEK } from '../common/constants';
-import { symGameMap } from '../common/symbols';
 
 let currentPlayer: Pony | undefined;
 let setX = 0;
@@ -13,8 +12,8 @@ export function setupPlayer(game: PonyTownGame, player: Pony) {
 	const pony = player;
 	pony.flags = setFlag(pony.flags, EntityFlags.Interactive, false);
 
-	if (isStaticCollision(player, game[symGameMap], false)) {
-		fixCollision(player, game[symGameMap]);
+	if (isStaticCollision(player, game.__map, false)) {
+		fixCollision(player, game.__map);
 	}
 
 	game.setPlayer(pony);

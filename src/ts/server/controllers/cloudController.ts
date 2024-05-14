@@ -1,5 +1,5 @@
 import { tileWidth } from '../../common/constants';
-import { Entity } from '../../common/interfaces';
+import { Entity } from '../../common/interfaces/interfaces';
 import { entitiesIntersect, removeItem } from '../../common/utils';
 import { cloud } from '../../common/entities';
 import * as sprites from '../../generated/sprites';

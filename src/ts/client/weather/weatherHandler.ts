@@ -1,5 +1,5 @@
 import { PonyTownGame } from '../game';
-import {  Weather, Region, MapType } from '../../common/interfaces';
+import { Region } from '../../common/interfaces/interfaces';
 
 import { LightHandler } from './lightController';
 import { RainHandler } from './rainHandler';
@@ -9,8 +9,8 @@ import { LightData } from '../../common/timeUtils';
 import { Snow } from './snow';
 import { Wind } from '../../client/weather/wind';
 import * as entities from '../../common/entities';
-import { symGameMap } from '../../common/symbols';
-import { blizzardEntities, snowEntities } from '../../common/entityConstants';
+import { blizzardEntities, snowEntities } from '../../common/entities/entityConstants';
+import { Weather, MapType } from '../../common/interfaces/commonInterfaces';
 
 export class WeatherHandler {
 
@@ -36,8 +36,8 @@ export class WeatherHandler {
 		this.snow = new Snow(game, snowEntities);
 		this.blizzard = new Snow(game, blizzardEntities);
 
-		this.weather = game[symGameMap].state.weather;
-		this.indoor = this.isIndoor(game[symGameMap].type);
+		this.weather = game.__map.state.weather;
+		this.indoor = this.isIndoor(game.__map.type);
 	}
 	tick (delta: number) {
 		if (!this.indoor) {
@@ -119,6 +119,7 @@ export class WeatherHandler {
 			case MapType.Saloon:
 			case MapType.Sewers:
 			case MapType.Stable:
+			case MapType.Interior:
 				return true;
 			default:
 				return false;
@@ -156,9 +157,9 @@ export class WeatherHandler {
 		return false;
 	}
 	private get mapWeather() {
-		return this.game[symGameMap].state.weather;
+		return DEVELOPMENT && !this.game.__debug.enableWeatherInDev ? Weather.None : this.game.__map.state.weather;
 	}
 	private get mapType() {
-		return this.game[symGameMap].type;
+		return this.game.__map.type;
 	}
 }

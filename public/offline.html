@@ -6,14 +6,14 @@
 	<title>Ashes Town (offline)</title>
 	<style>
 		body {
-			background: #333;
+			background: -webkit-gradient(radial, center center, 240, center center, 1800, from(rgba(0,0,0,0)), to(rgba(0,0,0,1))) fixed, url('/images/bg.png') repeat, #001403;
+			background-size: auto, 256px;
 		}
 
 		div {
 			position: fixed;
 			width: 100%;
 			height: 100%;
-			background: #333 url('/images/offline-pony.png') no-repeat center center;
 			display: flex;
 			justify-content: center;
 			align-items: center;
@@ -24,12 +24,14 @@
 			font: normal 16px sans-serif;
 			margin-top: 350px;
 			text-align: center;
-			padding: 30px;
+			padding: 20px 5px 18px 14px;
 		}
 	</style>
 </head>
 <body>
 	::CLOUDFLARE_ERROR_500S_BOX::
+	<div id="div"></div>
+   <br>
 	<div>
 		<p>
 			Ashes Town server is undergoing maintenance, please check back later.
@@ -41,5 +43,11 @@
 		    If you see this page in error, <a href="https://ashes.town/reset.html" style="color: #54bb2d">click here</a>.
 		</p>
 	</div>
+	<script type="text/javascript">
+        var dir = 'images/';
+        var images = [1,2,3,4].map(e => 'offline' + e + '.png');
+        var randomCount = Math.round(Math.random() * (images.length - 1));
+        document.getElementById('div').style.background = 'url(' + dir + images[randomCount] + ') no-repeat center center'; 
+   </script>
 </body>
 </html>

@@ -1,3 +1,188 @@
+#### v1.26.5 05-09-2024
+- Summer!
+- Updated main map:
+<br>— Added Motel location
+<br>— Added Coltscouts island
+- Added 2 toys:
+<br>— Phoenix
+<br>— Balefire Phoenix
+- Added function to have different waist accessories on different sides
+- Added lower/raise interaction to boomgates
+- Added full map images to Maps tab on Help page
+- Added burger to Muffin Time trades and house items
+- Changed "nuclear" to "balefire" in one of Sihayhamo's lines
+- Improved sprites
+- Fixed water dispenser missing interaction in PPS
+- Fixed some typos
+- Fixed fur collar neck accessory blinking when walking
+- Fixed some waist accessories rendering under neck accessories
+
+#### v1.26.4 04-20-2024
+- Spring!
+- Rehauled Help page
+- Rehauled Info page
+- Added officer cap head accessory
+- Added 1 pattern to prosthetic wings
+- Added 2 ammo crates with labels to house items
+- Added ability to put empty glasses on Saloon tables
+- Added more russian localization
+- Increased rain propability during spring
+- Updated some sprites
+- Improved some other sprites
+- Fixed New Years decorations being present inside PPS
+- Fixed mugs overlapping when placed on round Saloon tables
+- Fixed Gromowiek NPC missing ear stripes
+- Fixed some books and book piles not giving books
+- Fixed some trashbins not removing items upon interaction
+- Fixed some missing russian localization
+- Fixed map errors
+- Removing main pages background image being scrolled with the pages
+
+#### v1.26.3 04-1-2024
+- Service unavailable
+<br>— HTTP Error 503. The service is unavailable.
+
+#### v1.26.2 12-31-2023
+- Happy New Year!!!
+- Enabled holiday boss fight event
+- Enabled confetti popper spawns in Stable
+- Boss fight changes:
+<br>— Added unique weapon loot drop
+<br>— Added random item gifts loot drops
+<br>— Updated loot drops for boss and minions
+<br>— Slightly increased minions health
+<br>— Slightly increased boss attack speed
+<br>— Added event location icon to in-game map
+- Added more russian localization
+- Improved sprites
+- Improved colliders of some objects
+- Improved UI
+- Slightly increased confetti popper spawns in Stable
+- Renamed gifts
+- Fixed "transfer caps" action missing
+- Fixed Kepler waypoints
+- Fixed map errors
+- Optimized weather
+
+#### v1.26.1 12-21-2023
+- Happy Hearth's Warming!
+- Added ability to fly over bridge near Saloon
+- Improved inventory item icons positioning
+- Fixed messages above players being offset in some cases
+- Fixed characters not being rendered in some cases
+- Fixed NPC interact ranges
+- Fixed inventory tooltip being rendered under item count
+- Fixed cargo containers colliders
+- Fixed missing tables in PPS
+- Fixed NPC waypoints
+- Fixed radroach waypoints
+- Fixed inconsistent icon colors in player profile actions
+- Fixed incorrect colors of backmane #37
+- Fixed blinking pattern of headphones neck accessory
+- Fixed map labels appearing in character editor in some cases
+- Fixed map errors
+
+#### v1.26.0 12-14-2023
+- Winter! 
+- Added Player versus Player combat: <br>— Added option to enable PvP in party <br>— Added score system <br>— Added randomized spawn locations during PvP
+- In-game map: <br>— Added icons of various locations <br>— Added location and trader labels <br>— Added center-on-player button <br>— Increased player icon <br>— Position and zoom now does not reset when reopening map
+- Added patterns to some sleeves
+- Updated main map
+- Updated Police Patrol Station interior
+- Updated Police Patrol Station NPCs
+- Updated Team section
+- Improved colliders of some objects
+- Improved back mane #29
+- Improved sprites
+- Increased Copper Caps' interact area
+- Fixed issues with updating party leader
+- Fixed some issues related to party
+- Fixed some other issues with hiding players
+- Fixed NPCs not being able to attack player in some cases
+- Fixed issues related to inventory and held items
+- Fixed screen effects setting missing from in-game settings
+- Fixed landmines healing players
+- Fixed layering issues with back mane #31
+- Fixed disabling UI not hiding in-game map button
+- Fixed being able to open in-game map in character editor
+- Fixed labels of sewers signs pointing to old map locations
+- Fixed map objects suddenly appearing on screen when moving or unzooming
+- Fixed map errors
+
+#### v1.25.2 10-28-2023
+- Added back view of fridges to house items
+- Fixed various issues with party
+- Fixed Mehanika missing Nightmare Night outfit
+- Fixed blurry held weapon icons
+- Fixed blurry Saloon cabinet drinks icons
+- Fixed some tree stumps missing shadows
+- Fixed NPC thoughts being logged in chat
+- Fixed moustache rendering
+- Fixed unable to place campfire on party island
+- Fixed map errors
+- Removed previous Nightmare Night changes from sewers
+
+#### v1.25.1 10-28-2023
+- Nightmare Night!
+- Added friendly NPCs to police patrol station
+- Added raider enemy NPCs
+- Added police patrol station interior
+- Added more minor locations to main map
+- Added map
+- Added map hotkey
+- Added medium length sleeves
+- Added disable flashes setting
+- Melee combat mechanic changes: <br>— Added ability to hit multiple enemies at once <br>— Increased melee weapon ranges <br>— Decreased melee damage randomization
+- Enemy ghoul NPCs behaviour changes: <br>— Added 2 landmines <br>— Made island more passable <br>— Changed feral ghoul spawn trigger <br>— Slightly decreased feral ghoul speed <br>— Slightly decreased feral ghoul damage <br>— Slightly increased all ghoul respawn timers
+- Enemy NPCs behaviour changes: <br>— Disabled automatic despawn <br>— NPCs now wander around when not engaged in combat <br>— Changed attack range making NPCs use weapon ranges of weapons they're holding
+- Updated Team section
+- Updated Offline page
+- Updated campfire mechanic
+- Improved main map
+- Improved UI
+- Improved cave walls
+- Improved colliders of some objects
+- Improved sprites
+- Fixed map errors
+- Fixed some map objects not being pickable
+- Fixed face accessories 21-24 mismatched patterns
+- Fixed issues with rain
+- Fixed unpickable whiskey in Saloon
+- Fixed collectables being able to spawn inside colliders
+- Fixed moustache rendering
+- Fixed mismatched wings not closing correctly
+- Fixed pressing Shift+Tab making players unclickable in some cases
+- Fixed not being able to enter Stable while flying
+- Fixed some food items missing "consumeable" descriptions
+- Optimized game performance
+
+#### v1.25.0 09-09-2023
+- Autumn!
+- Expanded and rehauled main map: <br>— Expanded main map 4 times <br>— Rehauled main map design <br>— Expanded military base <br>— Expanded park <br>— Added police patrol station <br>— Added dock <br>— Added train bridge <br>— Added highway <br>— Added farms <br>— Added various other locations
+- Added different lengths to melee weapons
+- Added descriptions to some inventory items
+- Added link to test server for 2-3 tier supporters to Account page
+- Moved spawn location to main map
+- Changed sledgehammer swing speed from 3.2 to 4.5 seconds
+- Updated rendering order of neck accessories
+- Updated Help and About pages
+- Improved NPC spawning area
+- Improved Saloon tables interaction
+- Improved colliders of some objects
+- Improved a lot of sprites
+- Improved UI
+- Fixed some problems with UI
+- Fixed Saloon mug long interact range
+- Fixed ear accessory #5 missing customizeable outlines
+- Fixed some facial hair patterns having excessive colors
+- Fixed far back leg not saving patterns in some cases
+- Fixed masks being linked to mane color in some cases
+- Fixed some problems with chest accessory sleeves
+- Fixed map errors
+- Optimized weather
+- Optimized game performance
+- Optimized server performance
+
 #### v1.24.1 04-27-2023
 - Updated Help page
 - Improved Stable floor 3

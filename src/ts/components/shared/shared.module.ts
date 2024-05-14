@@ -109,6 +109,8 @@ import { ConfirmModalComponent } from '../../client/popups/confirm';
 import { PromptModalComponent } from '../../client/popups/prompt';
 import { SmartNumberInput } from './smart-number-input/smart-number-input';
 import { SupportLogos } from './support-logos/support-logos';
+import { GameMap } from './game-map/game-map';
+import { gameMapModal } from './game-map-modal/game-map-modal';
 
 const declarations = [
 	ActionBar,
@@ -204,6 +206,8 @@ const declarations = [
 	MoneyText,
 	WeaponActivator,
 	HealthBar,
+	GameMap,
+	gameMapModal,
 	Debugger,
 	Spoiler,
 	SmartNumberInput,

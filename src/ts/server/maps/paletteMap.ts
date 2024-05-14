@@ -1,15 +1,17 @@
 import * as entities from '../../common/entities';
 import { rect } from '../../common/rect';
-import { TileType, MapType } from '../../common/interfaces';
+import { TileType } from '../../common/interfaces/interfaces';
 import { createServerMap } from '../serverMap';
 import { World, goToMap } from '../world';
 import { allEntities } from '../api/account';
 import { createSign } from '../controllerUtils';
-import { ServerEntity } from '../serverInterfaces';
+import { MapUsage, ServerEntity } from '../serverInterfaces';
 import { setEntityName } from '../entityUtils';
+import { mainMinimapMap } from './utils/mapUtils';
+import { MapType } from '../../common/interfaces/commonInterfaces';
 
 export function createPaletteMap(world: World) {
-	const map = createServerMap('palette', MapType.None, 10, 10, TileType.Grass);
+	const map = createServerMap('palette', MapType.None, 10, 10, mainMinimapMap(88, 144), TileType.Grass, MapUsage.Public, world);
 
 	map.spawnArea = rect(map.width / 2, map.height / 2, 0, 0);
 

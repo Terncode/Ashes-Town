@@ -1,8 +1,9 @@
-import { repeat } from 'lodash';
 import { toByteArray } from 'base64-js';
+import { PonyOptions, EntityState, UpdateFlags, PonyInfoNumber } from '../common/interfaces/interfaces';
+import { Character, queryCharacter, findAuth } from './db';
 import { isForbiddenName } from '../common/security';
-import { supporterData } from '../common/adminUtils';
-import { CharacterFlags, CharacterState, ServerConfig, CharacterStateFlags } from '../common/adminInterfaces';
+import { supporterData } from '../common/admin/adminUtils';
+import { CharacterFlags, CharacterState, CharacterStateFlags } from '../common/interfaces/adminInterfaces';
 import { hasFlag, randomPoint, bitmask, computeCRC, cloneDeep, distance, isNullUndefined } from '../common/utils';
 import { log, systemMessage, logger } from './logger';
 import { World } from './world';
@@ -14,13 +15,15 @@ import { canUseTag } from '../common/tags';
 import { replaceEmojis } from '../common/emoji';
 import { setEntityName, pushUpdateEntity, updateEntityState } from './entityUtils';
 import { saySystem } from './chat';
-import { isPonyFlying, isDrunk, isDrunkSittingState, isDrunkStandingState, setPonyState, canPonyMagic, canPonyFly, canExtendWingsOnGround } from '../common/entityUtils';
+import { isPonyFlying, isDrunk, isDrunkSittingState, isDrunkStandingState, setPonyState, canPonyMagic, canPonyFly, canExtendWingsOnGround } from '../common/entities/entityUtils';
 import { createCharacterState, updateClientCharacter, setDrunkAndState, addMintAltEffect, getHoldItemName } from './playerUtils';
 import { encodeExpression } from '../common/encoders/expressionEncoder';
-import { EntityState, PonyOptions, UpdateFlags, PonyInfoNumber } from '../common/interfaces';
-import { IAccount, ICharacter, Character, queryCharacter, findAuth } from './db';
 import { FilterQuery } from 'mongoose';
-import { encodeString } from '../common/binaryUtils';
+import { encodeString } from '../common/binary/binaryUTF8';
+import { repeat } from 'lodash';
+import { IAccount, ICharacter } from '../common/interfaces/dbInterfaces';
+import { ServerConfig } from '../common/interfaces/settingsInterfaces';
+import { lCantFindChar, lCantSwapCharInFlight, lCantSwapDrunkCharInFlight, lCantSwitchToSameChar } from '../common/localization/langUnsorted';
 
 export const defaultCharacterState: CharacterState = { x: 0, y: 0 };
 
@@ -74,7 +77,7 @@ export function getLastState(characterId: string, accountId: string, world: Worl
 export function getAndFixCharacterState(
 	server: ServerConfig, character: ICharacter, account: IAccount, world: World
 ): CharacterState {
-	const map = world.getPublicMap('stable2');
+	const map = world.getPublicMap('main');
 	const savedState = getLastState(character._id.toString(), account._id.toString(), world) || getCharacterState(character, server.id, map);
 	const state = { ...defaultCharacterState, ...savedState };
 
@@ -169,7 +172,7 @@ export function updatePony(pony: ServerEntity, account: IAccount, character: ICh
 	}
 
 	// crc
-	pony.crc = createCharacterCRC(account._id.toString(), originalName);
+	pony.__crc = createCharacterCRC(account._id.toString(), originalName);
 }
 
 function createCharacterCRC(accountId: string, characterName: string) {
@@ -246,15 +249,15 @@ export async function swapCharacter(client: IClient, world: World, query: Filter
 	const character = await queryCharacter(query);
 
 	if (!character) {
-		return saySystem(client, `Can't find character`);
+		return saySystem(client, `${client.localization.get(lCantFindChar)}`);
 	}
 
 	if (client.characterId === character._id.toString()) {
-		return saySystem(client, `Cannot switch to same character`);
+		return saySystem(client, `${client.localization.get(lCantSwitchToSameChar)}`);
 	}
 
 	if (isPonyFlying(client.pony) && !canPonyFly(decompressPony(character.info || ''))) {
-		return saySystem(client, `Can't swap to that character in-flight`);
+		return saySystem(client, `${client.localization.get(lCantSwapCharInFlight)}`);
 	}
 
 	if (character.lastEdited) {
@@ -272,7 +275,7 @@ export async function swapCharacter(client: IClient, world: World, query: Filter
 	}
 	const characterState = getCharacterState(character, server.id, client.map);
 	if (characterState && isPonyFlying(client.pony) && isDrunk(characterState.drunk)) {
-		return saySystem(client, `Can't swap to drunk character in-flight`);
+		return saySystem(client, `${client.localization.get(lCantSwapDrunkCharInFlight)}`);
 	}
 	if (client.mintAlsDeathIncoming) {
 		delete client.mintAlsDeathIncoming;
@@ -333,7 +336,7 @@ export async function swapCharacter(client: IClient, world: World, query: Filter
 	});
 
 	cleanupPonyOptions(client.pony);
-	client.myEntity(client.pony.id, client.characterName, client.character.info!, client.characterId, client.pony.crc || 0);
+	client.myEntity(client.pony.id, client.characterName, client.character.info!, client.characterId, client.pony.__crc || 0);
 	const holdItem = getHoldItemName(client.pony);
 	client.reporter.systemLog(`Swapped to "${client.characterName}" (h:${holdItem}) cid: ${client.characterId}`);
 	client.lastSwap = Date.now();

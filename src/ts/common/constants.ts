@@ -1,4 +1,4 @@
-import { Season, Holiday, SupporterDict } from './interfaces';
+import { Season, Holiday, SupporterDict } from './interfaces/commonInterfaces';
 
 export const SEASON: Season = Season.Spring;
 export const HOLIDAY: Holiday = Holiday.None;
@@ -65,8 +65,9 @@ export const WATER_FPS = 6;
 export const WATER_HEIGHT = [0, -1, -2, -1];
 
 export const CM_SIZE = 5;
-export const MIN_SCALE = 1;
+export const MIN_SCALE = BETA ? 1 :  1;
 export const MAX_SCALE = 8;
+export const MAX_HITS = 5;
 
 export const SAY_MAX_LENGTH = 256;
 export const PLAYER_NAME_MAX_LENGTH = 30;
@@ -84,6 +85,7 @@ export const MAP_LOAD_SAVE_TIMEOUT = 5000;
 
 export const HIDES_PER_PAGE = 20;
 export const RESPAWN_TIME = SECOND * 5;
+export const RESPAWN_DANGER = 10;
 export const AFK_DEAD_TIMEOUT = MINUTE;
 export const PING = SECOND * 7;
 
@@ -139,8 +141,15 @@ export const tileElevation = 20; // 24;
 
 export const REGION_SIZE = 8; // in tiles
 export const PATH_FINDER_NODES = 4;
+export const PATH_FINDER_NODES_STEP = 1 / PATH_FINDER_NODES;
 export const REGION_WIDTH = REGION_SIZE * tileWidth;
 export const REGION_HEIGHT = REGION_SIZE * tileHeight;
+
+export const MINIMAP_SCALE = 4;
+
+export const MINIMAP_CHUNK_WIDTH = REGION_WIDTH * MINIMAP_SCALE;
+export const MINIMAP_CHUNK_HEIGHT = REGION_HEIGHT * MINIMAP_SCALE;
+
 export const HEALTH_DAMAGE_COOLDOWN = SECOND * 12;
 export const HEALTH_HEAL_TIMER = SECOND * 4;
 export const HEALTH_HEAL_RANDOM = [/* min */2,/* max */ 4];

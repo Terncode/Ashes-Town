@@ -1,4 +1,4 @@
-import { WorldMap, Entity } from '../common/interfaces';
+import { WorldMap, Entity } from '../common/interfaces/interfaces';
 import { walls, wallTypesEntities } from '../common/entities';
 
 export function getWallAt(map: WorldMap, x: number, y: number, isXAxis: boolean) {
@@ -15,7 +15,7 @@ export function isWall(type: Entity['type']) {
 }
 
 function getWallGrid(map: WorldMap, isXAxis: boolean) {
-	const wallsEntitites = map.entities.filter(e => isWall(e.type))
+	const wallsEntitites = map.__entities.filter(e => isWall(e.type))
 		.map(e => ({wall: isFullWall(e, isXAxis), entity: e}))
 		.filter(w => w.wall);
 

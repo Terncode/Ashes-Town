@@ -1,4 +1,4 @@
-import { Holiday, Season, UpdateFlags } from '../../common/interfaces';
+import { UpdateFlags } from '../../common/interfaces/interfaces';
 import { SeededMath } from '../seededMath';
 import { EntityUpdateBase, NPC, ServerEntity, ServerMap } from '../serverInterfaces';
 import { createTrade, getDaySeed, openClientTrade, removeTrader } from '../trade';
@@ -13,6 +13,7 @@ import { random } from '../../lodash';
 import { encryptInfo } from '../characterUtils';
 import { rect } from '../../common/rect';
 import { onEveryHour } from '../utils/timeSync';
+import { Season, Holiday } from '../../common/interfaces/commonInterfaces';
 
 const NPC_NAME = 'Copper Caps';
 const NPC_INFO_DEFAULT = 'JApwTBP//wAA/6t+Of//pQD/QjEl/y8oI/8+Pj7/MyQa/7esaP9SOgD/ewCVACAADMQLKABPwABgADKAA4EAwIBIAAIQoAUjgAqGCgzrCgCEKAizAAGAYWhAAEAAAQAARAAEAA==';
@@ -127,7 +128,7 @@ export function createNPCCopperCaps(x: number, y: number, map: ServerMap, world:
 	updateTrades(world.holiday);
 
 	const mockNPC = npcTrader(x, y) as NPC;
-	mockNPC.options = { npc: true, npcInteract: true, npcInteractBounds: rect(-30, -10, 60, 50)};
+	mockNPC.options = { npc: true, npcInteract: true, npcInteractBounds: rect(-29, -40, 60, 80)};
 	setEntityName(mockNPC, NPC_NAME);
 	mockNPC.encryptedInfoSafe = encryptInfo(getInfo(world.season, world.holiday));
 
@@ -183,8 +184,8 @@ export function createNPCCopperCaps(x: number, y: number, map: ServerMap, world:
 				entity: mockNPC,
 				flags: UpdateFlags.State | UpdateFlags.Info
 			};
-			for (let i = 0; i < region.clients.length; i++) {
-				pushUpdateEntityToClient(region.clients[i], update);
+			for (let i = 0; i < region.subClients.length; i++) {
+				pushUpdateEntityToClient(region.subClients[i], update);
 			}
 		}
 	};

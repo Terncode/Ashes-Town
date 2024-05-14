@@ -3,22 +3,21 @@ import { canPonyLie, canPonyFlyUp, canPonyStand, canPonySit, doBoopPonyAction, a
 import { PonyTownGame } from './game';
 import {
 	setPonyState, canBoop, isPonyLying, isPonyFlying, isPonyStanding, isPonySitting, getInteractBounds,
-	isFacingRight, closestEntity, entityInRange, isPonyDrunkStanding, isPonyDrunkSitting, isPonyDrunk, isPony, canExtendWingsOnGround, getHitboxBounds
-} from '../common/entityUtils';
-import { EntityState, Action, Pony, ChatType, EntityFlags, Point, Rect, MapFlags, Entity } from '../common/interfaces';
-import { FLY_DELAY, } from '../common/constants';
+	isFacingRight, closestEntity, entityInRange, isPonyDrunkStanding, isPonyDrunkSitting, isPonyDrunk, isPony, canExtendWingsOnGround, getHitboxBounds, closestEntities
+} from '../common/entities/entityUtils';
+import { EntityState, Action, Pony, ChatType, EntityFlags, Point, Rect, MapFlags, Entity } from '../common/interfaces/interfaces';
+import { FLY_DELAY, MAX_HITS, } from '../common/constants';
 import { randomString } from '../common/stringUtils';
 import { centerPoint } from '../common/rect';
-import { pointToWorld, roundPositionX, roundPositionY, toWorldX, toWorldY } from '../common/positionUtils';
-import { symGameMap, symPalettePonyInfo } from '../common/symbols';
-import { massiveLights } from '../common/entityConstants';
+import { pointToWorld, roundPositionX, roundPositionY, toScreenY, toWorldX, toWorldY } from '../common/positionUtils';
+import { massiveLights } from '../common/entities/entityConstants';
 import { pickAnyEntities, pickEntitiesByRect } from '../common/bounds';
 import { holdWeapons } from '../common/weapons';
 
 export function handleActionCommand(message: string, game: PonyTownGame): boolean {
 	if (isCommand(message)) {
 		const { command = '' } = processCommand(message);
-		const player = game.player;
+		const player = game.__player;
 
 		if (DEVELOPMENT) {
 			if (command === 'spammessages') {
@@ -58,7 +57,7 @@ export function handleActionCommand(message: string, game: PonyTownGame): boolea
 			case 'open-wings':
 			case 'openwings':
 				if (player) {
-					if (canExtendWingsOnGround(player[symPalettePonyInfo])) {
+					if (canExtendWingsOnGround(player.__palettePonyInfo)) {
 						game.send(server => server.action(Action.OpenWings));
 					}
 				}
@@ -84,7 +83,7 @@ export function handleActionCommand(message: string, game: PonyTownGame): boolea
 }
 
 export function upAction(game: PonyTownGame) {
-	const player = game.player;
+	const player = game.__player;
 
 	if (player) {
 		if (isPonyLying(player)) {
@@ -98,7 +97,7 @@ export function upAction(game: PonyTownGame) {
 }
 
 export function downAction(game: PonyTownGame) {
-	const player = game.player;
+	const player = game.__player;
 	if (player) {
 		if (isPonySitting(player) || isPonyDrunkSitting(player)) {
 			lieAction(player, game);
@@ -111,7 +110,7 @@ export function downAction(game: PonyTownGame) {
 }
 
 export function sitAction(player: Pony, game: PonyTownGame) {
-	if (canPonySit(player, game[symGameMap]) && game.send(server => server.action(Action.Sit))) {
+	if (canPonySit(player, game.__map) && game.send(server => server.action(Action.Sit))) {
 		if (isPonyDrunk(player)) {
 			player.state = setPonyState(player.state, EntityState.PonyDrunkSitting);
 			game.stateOverride = EntityState.PonyDrunkSitting;
@@ -126,7 +125,7 @@ export function sitAction(player: Pony, game: PonyTownGame) {
 export function standAction(player: Pony, game: PonyTownGame) {
 	if (game.frozen)
 		return;
-	if (canPonyStand(player, game[symGameMap]) && game.send(server => server.action(Action.Stand))) {
+	if (canPonyStand(player, game.__map) && game.send(server => server.action(Action.Stand))) {
 		if (isPonyDrunk(player)) {
 			player.state = setPonyState(player.state, EntityState.PonyDrunkStanding);
 			game.stateOverride = EntityState.PonyDrunkStanding;
@@ -141,7 +140,7 @@ export function standAction(player: Pony, game: PonyTownGame) {
 export function lieAction(player: Pony, game: PonyTownGame) {
 	if (game.frozen)
 		return;
-	if (canPonyLie(player, game[symGameMap]) && game.send(server => server.action(Action.Lie))) {
+	if (canPonyLie(player, game.__map) && game.send(server => server.action(Action.Lie))) {
 		player.state = setPonyState(player.state, EntityState.PonyLying);
 		game.stateOverride = EntityState.PonyLying;
 		game.onActionsUpdate.next();
@@ -151,7 +150,7 @@ export function lieAction(player: Pony, game: PonyTownGame) {
 export function flyAction(player: Pony, game: PonyTownGame) {
 	if (game.frozen)
 		return;
-	if (canPonyFlyUp(player, game[symGameMap]) && !hasFlag(game[symGameMap].flags, MapFlags.NoFly) && game.send(server => server.action(Action.Fly))) {
+	if (canPonyFlyUp(player, game.__map) && !hasFlag(game.__map.flags, MapFlags.NoFly) && game.send(server => server.action(Action.Fly))) {
 		player.state = setPonyState(player.state, EntityState.PonyFlying);
 		player.inTheAirDelay = FLY_DELAY;
 		game.stateOverride = EntityState.PonyFlying;
@@ -160,39 +159,39 @@ export function flyAction(player: Pony, game: PonyTownGame) {
 }
 
 export function boopAction(game: PonyTownGame) {
-	if (game.player && canBoop(game.player) && game.send(server => server.action(Action.Boop))) {
-		doBoopPonyAction(game, game.player);
+	if (game.__player && canBoop(game.__player) && game.send(server => server.action(Action.Boop))) {
+		doBoopPonyAction(game, game.__player);
 	}
 }
 
 export function turnHeadAction(game: PonyTownGame) {
-	if (!game.player) {
+	if (!game.__player) {
 		return;
 	}
 
-	if (game.player.animator.state) {
-		const disabledFrames = game.player.animator.state.animation.disableHeadTurnFrames;
+	if (game.__player.animator.state) {
+		const disabledFrames = game.__player.animator.state.animation.disableHeadTurnFrames;
 		if (disabledFrames > 0) {
-			const disabledTime = disabledFrames / game.player.animator.state.animation.fps;
-			if (disabledTime >= game.player.animator.time) {
+			const disabledTime = disabledFrames / game.__player.animator.state.animation.fps;
+			if (disabledTime >= game.__player.animator.time) {
 				return;
 			}
 		}
 	}
 
 	if (game.send(server => server.action(Action.TurnHead))) {
-		game.player.state = game.player.state ^ EntityState.HeadTurned;
-		game.headTurnedOverride = hasFlag(game.player.state, EntityState.HeadTurned);
+		game.__player.state = game.__player.state ^ EntityState.HeadTurned;
+		game.headTurnedOverride = hasFlag(game.__player.state, EntityState.HeadTurned);
 		game.onActionsUpdate.next();
 	}
 }
 
 export function interact(game: PonyTownGame, shift: boolean) {
-	const player = game.player;
+	const player = game.__player;
 
 	if (player) {
 		const bounds = getInteractBounds(player);
-		const entities = pickEntitiesByRect(game[symGameMap], bounds, false, false).filter(e => {
+		const entities = pickEntitiesByRect(game.__map, bounds, false, false).filter(e => {
 			if (!isPony(e)) return true;
 			return e.npc;
 		});
@@ -209,27 +208,29 @@ export function interact(game: PonyTownGame, shift: boolean) {
 }
 
 export function attack(game: PonyTownGame) {
-	if (hasFlag(game[symGameMap].flags, MapFlags.EnableMelee) && game.player && !game.player.dead && game.player.hold) {
-		const weapon = holdWeapons.get(game.player.hold);
+	if (hasFlag(game.__map.flags, MapFlags.EnableMelee) && game.__player && !game.__player.dead && game.__player.hold) {
+		const weapon = holdWeapons.get(game.__player.hold);
 		if (weapon) {
 			const now = Date.now();
 			if (now - game.lastShoot > weapon.specifications.rate) {
 
-				const bounds = getHitboxBounds(game.player, game.player.hold);
-				let entity: Entity | undefined;
+				const bounds = getHitboxBounds(game.__player.x, game.__player.y, game.__player.state, game.__player.hold);
+				let entities: Entity[] | undefined;
 				if (bounds) {
-					const x = toWorldX(bounds[0].x);
-					const y = toWorldY(bounds[0].y);
-					const w = toWorldX(bounds[0].w);
-					const h = toWorldY(bounds[0].h);
-					const entities = game[symGameMap].entities.filter(e => {
-						return e !== game.player && e.healthBar && pointInXYWH(e.x, e.y, x, y, w, h);
+					const x = toWorldX(bounds.hitbox.x);
+					const y = toWorldY(bounds.hitbox.y);
+					const w = toWorldX(bounds.hitbox.w);
+					const h = toWorldY(bounds.hitbox.h);
+					const validEntities = game.__map.__entities.filter(e => {
+						return e !== game.__player && e.healthBar && pointInXYWH(e.x, e.y, x, y, w, h) && (isPony(e) ? e.npc || game.__party?.members.some(e => !e.pending && e.id === e.id) : true);
 					});
-					entity = closestEntity(pointToWorld(bounds[1]), entities);
+					entities = closestEntities(pointToWorld(bounds.anchor), validEntities);
+					entities.length = MAX_HITS;
+					entities = entities.filter(e => e);
 				}
-				animateSwing(game, game.player, true);
+				animateSwing(game, game.__player, true);
 				game.lastShoot = now;
-				game.send(s => s.actionParam(Action.Shoot, entity?.id ?? null));
+				game.send(s => s.actionParam(Action.Shoot, entities && entities.length ? entities.map(e => e.id) : null));
 				return true;
 			}
 		}
@@ -254,12 +255,12 @@ export function editorSelectEntities(game: PonyTownGame, rect: Rect, shift: bool
 	const xw = rect.x + rect.w;
 	const yh = rect.y + rect.h;
 	game.apply(() => {
-		const selected = game[symGameMap].entities.filter(e => e.x > x && e.y > y && e.x < xw && e.y < yh);
+		const selected = game.__map.__entities.filter(e => e.x > x && e.y - e.z > y && e.x < xw && e.y - e.z < yh);
 		let entities = applyAdditionalFilterToEntities(game, selected);
 
 		if (!shift) {
 			if (!entities.length) {
-				const pickedEntities = applyAdditionalFilterToEntities(game, pickAnyEntities(game[symGameMap], rect));
+				const pickedEntities = applyAdditionalFilterToEntities(game, pickAnyEntities(game.__map, rect));
 				let entity = pickedEntities[0];
 				if (game.editor.selectedEntities.length === 1) {
 					entity = pickedEntities[Math.max((pickedEntities.indexOf(game.editor.selectedEntities[0]!) + 1) % pickedEntities.length, 0)];
@@ -306,7 +307,7 @@ export function editorDragEntities(game: PonyTownGame, hover: Point, buttonPress
 		game.apply(() => game.editor.draggingEntities = false);
 		game.send(server => server.editorAction({
 			type: 'move',
-			entities: game.editor.selectedEntities.map(({ id, x, y }) => ({ id, x, y })),
+			entities: game.editor.selectedEntities.map(({ id, x, y, z }) => ({ id, x, y, z: toScreenY(z) })),
 		}));
 	}
 }

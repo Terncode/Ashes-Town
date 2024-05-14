@@ -2,7 +2,7 @@ import {
 	Says, Rect, SpriteBatch, Sprite, SpriteBorder, MessageType, Entity, Point, Pony, SpriteBatchCommons,
 	PaletteSpriteBatch, Palette, PartyInfo, Camera, CommonPalettes, FontPalettes, PaletteManager,
 	isWhisperTo, isWhisper, isThinking, isTypingMessage
-} from '../common/interfaces';
+} from '../common/interfaces/interfaces';
 import { clamp, contains, intersect, toInt, hasFlag, includes } from '../common/utils';
 import { BLACK, WHITE, OUTLINE_COLOR, getMessageColor, PARTY_COLOR, MESSAGE_COLOR, FRIENDS_COLOR } from '../common/colors';
 import { tileWidth, tileHeight, tileElevation, PONY_TYPE, MAX_HEALTH } from '../common/constants';
@@ -15,8 +15,8 @@ import { worldToScreen } from '../common/camera';
 import { multiplyColor, colorToCSS, makeTransparent, generateLinerGradient } from '../common/color';
 import { getTag, getTagPalette } from '../common/tags';
 import { rect } from '../common/rect';
-import { mockPaletteManager } from '../common/ponyInfo';
-import { sortEntities, isHidden, isFriend, isNpc, isHiddenByThem, isPony, getPonyChatHeight } from '../common/entityUtils';
+import { sortEntities, isHidden, isFriend, isNpc, isHiddenByThem, isPony, getPonyChatHeight } from '../common/entities/entityUtils';
+import { mockPaletteManager } from '../common/paletteManager';
 
 const baloonTaper = [
 	{ w: 1, y: 2 },
@@ -433,8 +433,8 @@ export function drawNames(
 	for (const e of entities) {
 		if ((!isHidden(e) || drawHidden) && e.name && e !== player) {
 			const nameOffsetBase = 12;
-			const bounds = e.interactBounds || e.bounds;
-			const chatBounds = e.chatBounds || bounds;
+			const bounds = e.rtBounds.interactBounds || e.rtBounds.bounds;
+			const chatBounds = e.rtBounds.chatBounds || bounds;
 
 			if (chatBounds !== undefined && bounds !== undefined && (e.nameVisible || contains(e.x, e.y, bounds, hover))) {
 				let { x, y } = worldToScreen(camera, e);
@@ -548,8 +548,8 @@ export function drawNPCtags(batch: PaletteSpriteBatch, entities: Entity[], healt
 		const tag = getTag(tagId);
 
 		if (tag) {
-			const bounds = e.interactBounds || e.bounds;
-			const chatBounds = e.chatBounds || bounds;
+			const bounds = e.rtBounds.interactBounds || e.rtBounds.bounds;
+			const chatBounds = e.rtBounds.chatBounds || bounds;
 
 			if (chatBounds && bounds && !contains(e.x, e.y, bounds, hover)) {
 				let { x, y } = worldToScreen(camera, e);
@@ -586,8 +586,8 @@ export function getHealthBarXY(e: Entity, camera: Camera): Point {
 
 export function getChatBallonXY(e: Entity, camera: Camera): Point {
 	const nameOffsetBase = 12;
-	const bounds = e.interactBounds || e.bounds;
-	const chatBounds = e.chatBounds || bounds;
+	const bounds = e.rtBounds.interactBounds || e.rtBounds.bounds;
+	const chatBounds = e.rtBounds.chatBounds || bounds;
 	const screen = worldToScreen(camera, e);
 	const nameOffset = nameOffsetBase - getChatHeight(e);
 	const offset = (nameOffset + 6) + (e.tag ? 5 : 0);

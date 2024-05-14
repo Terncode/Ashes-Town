@@ -2,13 +2,14 @@ import * as entities from '../../common/entities';
 import { rect } from '../../common/rect';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators } from './utils/mapUtils';
-import { TileType, MapType, MapFlags, EntityState, WallType } from '../../common/interfaces';
+import { addSpawnPointIndicators, mainMinimapMap } from './utils/mapUtils';
+import { TileType, MapFlags, EntityState, WallType } from '../../common/interfaces/interfaces';
 import { createServerMap, setTile, MapData, saveMap, lockTile } from '../serverMap';
 import { WallController, LightController, UpdateController } from '../controllers';
 import { resetRegionUpdates } from '../serverRegion';
 import { tileHeight } from '../../common/constants';
 import { getTile } from '../../common/tileUtils';
+import { MapType } from '../../common/interfaces/commonInterfaces';
 
 export let defaultHouseSave: MapData | undefined = undefined;
 export let emptyHouseSave: MapData | undefined = undefined;
@@ -17,7 +18,7 @@ const toolboxX = 2.125;
 const toolboxY = 15.41;
 
 export function createHouse2Map(world: World, _template = false): ServerMap {
-	const map = createServerMap('house2', MapType.House, 2, 2, TileType.Wood, MapUsage.Party);
+	const map = createServerMap('house2', MapType.House, 2, 2, mainMinimapMap(237, 27), TileType.Wood, MapUsage.Party, world);
 
 	if (getTile(map, 0, 0) !== TileType.None) {
 		for (let x = 0; x < map.width; x++) {
@@ -151,7 +152,7 @@ export function createHouse2Map(world: World, _template = false): ServerMap {
 		addSpawnPointIndicators(world, map);
 	}
 
-	for (const region of map.regions) {
+	for (const region of map.__regions) {
 		resetRegionUpdates(region);
 	}
 
@@ -165,7 +166,7 @@ export function createHouse2Map(world: World, _template = false): ServerMap {
 }
 
 export function resetHouseMap(map: ServerMap) {
-	for (const { tiles } of map.regions) {
+	for (const { tiles } of map.__regions) {
 		for (let i = 0; i < tiles.length; i++) {
 			tiles[i] = TileType.Wood;
 		}
@@ -173,7 +174,7 @@ export function resetHouseMap(map: ServerMap) {
 }
 
 function findEntityByType(map: ServerMap, type: number) {
-	for (const region of map.regions) {
+	for (const region of map.__regions) {
 		for (const entity of region.entities) {
 			if (entity.type === type) {
 				return entity;

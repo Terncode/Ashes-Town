@@ -1,6 +1,6 @@
 import { noop, once } from 'lodash';
 import { createCanvas, loadImage } from '../common/canvasUtils';
-import { SpriteSheet } from '../common/interfaces';
+import { SpriteSheet } from '../common/interfaces/interfaces';
 import { spriteSheets } from '../generated/sprites';
 
 import { createFonts } from '../common/fonts';

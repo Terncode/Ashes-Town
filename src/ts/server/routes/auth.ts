@@ -4,10 +4,11 @@ import { Strategy as LocalStrategy } from 'passport-local';
 import { remove } from 'lodash';
 import { MINUTE } from '../../common/constants';
 import { fromNow, hasFlag, includes } from '../../common/utils';
-import { BannedMuted, Settings, ServerConfig, AccountFlags, ServerLiveSettings } from '../../common/adminInterfaces';
-import { Account, IAccount, Origin, IOrigin } from '../db';
+import { BannedMuted, AccountFlags } from '../../common/interfaces/adminInterfaces';
+import { Account, Origin } from '../db';
 import { limit, auth as authRequest, wrap } from '../requestUtils';
-import { CreateAccountOptions, findOrCreateAccount, SuspiciousCheckers, getAccountAlertMessage, isDiscordAccountNew, logYoungDiscordAccount } from '../accountUtils';
+import { CreateAccountOptions, findOrCreateAccount, SuspiciousCheckers,
+	getAccountAlertMessage, isDiscordAccountNew, logYoungDiscordAccount } from '../accountUtils';
 import { createFromRequest, createReporter } from '../reporter';
 import { logger, logServer, logSystem } from '../logger';
 import { providers, getProfile } from '../oauth';
@@ -15,11 +16,13 @@ import { accountChanged, RemovedDocument } from '../internal';
 import { UserError, isUserError, reportUserError } from '../userError';
 import { kickFromAllServers } from '../api/admin';
 import { createIsSuspiciousName, createIsSuspiciousAuth } from '../../common/security';
-import { isBanned, isActive } from '../../common/adminUtils';
+import { isBanned, isActive } from '../../common/admin/adminUtils';
 import { mergeAccounts } from '../api/merge';
 import { findOrCreateAuth } from '../authUtils';
 import { getOriginFromHTTP, getOrigin, addOrigin } from '../originUtils';
-import { Profile } from '../../common/interfaces';
+import { Profile } from '../../common/interfaces/interfaces';
+import { IAccount, IOrigin } from '../../common/interfaces/dbInterfaces';
+import { ServerConfig, ServerLiveSettings, Settings } from '../../common/interfaces/settingsInterfaces';
 
 interface MergeRequest {
 	accountId: string;

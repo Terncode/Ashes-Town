@@ -1,4 +1,4 @@
-import { Entity, Rect, Point, Size, Camera, SmoothCamera } from './interfaces';
+import { Entity, Rect, Point, Size, Camera, SmoothCamera } from './interfaces/interfaces';
 import { CAMERA_WIDTH_MAX, CAMERA_WIDTH_MIN, CAMERA_HEIGHT_MAX, CAMERA_HEIGHT_MIN } from './constants';
 import { clamp, intersect, pointInXYWH, pointInRect, lerp } from './utils';
 import { toScreenX, toScreenY, toWorldX, toWorldY } from './positionUtils';
@@ -108,7 +108,7 @@ export function isBoundsVisible(camera: Camera, bounds: Rect | undefined, x: num
 }
 
 export function isEntityVisible(camera: Camera, entity: Entity): boolean {
-	return isBoundsVisible(camera, entity.bounds, entity.x, entity.y);
+	return isBoundsVisible(camera, entity.rtBounds.bounds, entity.x, entity.y);
 }
 
 function isChatBaloonAboveScreenTop(camera: Camera, entity: Entity) {
@@ -116,7 +116,7 @@ function isChatBaloonAboveScreenTop(camera: Camera, entity: Entity) {
 }
 
 export function isChatVisible(camera: Camera, entity: Entity): boolean {
-	return isBoundsVisible(camera, entity.bounds, entity.x, entity.y)
+	return isBoundsVisible(camera, entity.rtBounds.bounds, entity.x, entity.y)
 		&& !isChatBaloonAboveScreenTop(camera, entity);
 }
 
@@ -133,6 +133,7 @@ export function worldToScreen(camera: Camera, point: Point): Point {
 		y: Math.floor(toScreenY(point.y) - camera.actualY),
 	};
 }
+
 
 // export function mapDepth(camera: Camera, y: number): number {
 // 	return (toScreenY(y) - camera.actualY) - camera.maxDepth;

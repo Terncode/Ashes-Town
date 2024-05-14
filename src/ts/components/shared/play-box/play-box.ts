@@ -1,5 +1,5 @@
 import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
-import { ServerInfo, AccountDataFlags } from '../../../common/interfaces';
+import { ServerInfo, AccountDataFlags } from '../../../common/interfaces/interfaces';
 import { RequestError, delay, includes, hasFlag } from '../../../common/utils';
 import {
 	WEBGL_CREATION_ERROR, ACCESS_ERROR, ACCOUNT_ERROR, BROWSER_NOT_SUPPORTED_ERROR, NAME_ERROR, VERSION_ERROR,
@@ -13,7 +13,6 @@ import { isBrowserOutdated, hardReload, isAndroidBrowser } from '../../../client
 import { StorageService } from '../../services/storageService';
 import { ErrorReporter } from '../../services/errorReporter';
 import { REQUEST_DATE_OF_BIRTH } from '../../../common/constants';
-import { symModelSavePony } from '../../../common/symbols';
 import { definedLocalization } from '../../../client/gameUtils';
 import * as lang from './../../../client/localization/langPlaybox';
 import { lUpdateNotif1 } from '../../../common/localization/langCommon';
@@ -109,10 +108,10 @@ export class PlayBox implements OnInit {
 		return this.model.characterLimit;
 	}
 	get hasTooManyPonies(): boolean {
-		return this.model.ponies.length > this.ponyLimit;
+		return this.model.__ponies.length > this.ponyLimit;
 	}
 	get isMarkedForMultiples(): boolean {
-		const account = this.model.account;
+		const account = this.model.__account;
 		return !!account && hasFlag(account.flags, AccountDataFlags.Duplicates);
 	}
 	get isAndroidBrowser() {
@@ -149,7 +148,7 @@ export class PlayBox implements OnInit {
 			const delayTime = (!DEVELOPMENT && this.gameService.wasPlaying) ? 1500 : 10;
 
 			delay(delayTime) // delay joing if user reloaded the game instead of leaving cleanly
-				.then(() => this.model[symModelSavePony](this.model.pony))
+				.then(() => this.model.__savePony(this.model.pony))
 				.then(pony => this.joining ? this.gameService.join(pony.id) : Promise.resolve())
 				.catch((e: RequestError) => {
 					if (!/^Cancelled/.test(e.message)) {

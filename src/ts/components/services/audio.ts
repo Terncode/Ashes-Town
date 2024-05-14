@@ -1,8 +1,9 @@
 import { Injectable } from '@angular/core';
 import { Howl, Howler } from 'howler';
-import { last, sample } from 'lodash';
-import { Season, Holiday, MapType, Weather } from '../../common/interfaces';
+import { last } from 'lodash';
 import { getUrl } from '../../client/rev';
+import { Season, Holiday, MapType, Weather } from '../../common/interfaces/commonInterfaces';
+import { sample } from '../../common/utils';
 
 const cache = new Map<string, string>();
 interface TrackDefinition {
@@ -73,6 +74,13 @@ function getMusicTracks(season: Season, holiday: Holiday, map: MapType, _weather
 					'jinglebelle-rock',
 				] : []),
 			];
+		case MapType.Interior:
+			return [
+				'ranger',
+				'traveler',
+				'highpool',
+				'guardian',
+			];
 		default:
 			return [
 				'ranger',
@@ -139,6 +147,7 @@ function getAmbientTracks(_season: Season, __holiday: Holiday, map: MapType, wea
 				'sewers-ambience',
 				'sewers-ambience2',
 			];
+		case MapType.Interior:
 		case MapType.Saloon:
 			return [
 				...(weather !== Weather.Rain ? [

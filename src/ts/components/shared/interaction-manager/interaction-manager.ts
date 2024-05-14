@@ -4,7 +4,7 @@ import { BsModalService, BsModalRef } from 'ngx-bootstrap/modal';
 import { Subscription } from 'rxjs';
 import { PonyTownGame } from '../../../client/game';
 import { SECOND } from '../../../common/constants';
-import { IntractableInterface } from '../../../common/interfaces';
+import { IntractableInterface } from '../../../common/interfaces/interfaces';
 import { attachDebugMethod } from '../../../common/utils';
 
 type ModalsRef = {

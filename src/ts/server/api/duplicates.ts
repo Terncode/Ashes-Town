@@ -1,13 +1,13 @@
 import { groupBy, uniq, compact } from 'lodash';
 import {
 	duplicatesCollector, emailName, compareDuplicates, getIdsFromNote, createDuplicateResult
-} from '../../common/adminUtils';
-import { Account, Origin, DuplicatesInfo, DuplicateResult } from '../../common/adminInterfaces';
+} from '../../common/admin/adminUtils';
+import { DuplicatesInfo, DuplicateResult, DuplicateInfoEntry } from '../../common/interfaces/adminInterfaces';
 import { HOUR } from '../../common/constants';
-import { DuplicateInfoEntry } from '../../common/adminInterfaces';
-import { Account as DBAccount, Character, ICharacter, IAccount } from '../db';
+import { Account as DBAccount, Character } from '../db';
 import { removeItem, includes, flatten } from '../../common/utils';
 import { AdminService } from '../services/adminService';
+import { Account, ICharacter, IAccount, Origin } from '../../common/interfaces/dbInterfaces';
 
 // get duplicate entries
 

@@ -1,5 +1,5 @@
 import { argv } from 'yargs';
-import { ServerConfig } from '../common/adminInterfaces';
+import { ServerConfig } from '../common/interfaces/settingsInterfaces';
 
 export interface AppConfig {
 	title: string;

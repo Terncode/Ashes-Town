@@ -1,9 +1,10 @@
 import { Component, Input } from '@angular/core';
 import { AdminModel } from '../../../services/adminModel';
 import { faTrash, faArrowRight } from '../../../../client/icons';
-import { Character, DuplicateResult } from '../../../../common/adminInterfaces';
+import { DuplicateResult } from '../../../../common/interfaces/adminInterfaces';
 import { BsModalService } from 'ngx-bootstrap/modal';
 import { customConfirm } from '../../../../client/popups/confirm';
+import { Character } from '../../../../common/interfaces/dbInterfaces';
 
 @Component({
 	selector: 'pony-list-remote-item',

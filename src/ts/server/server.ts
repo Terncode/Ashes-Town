@@ -18,7 +18,7 @@ import { createServerHost, createClientOptions, ServerOptions, ClientExtensions 
 import { config, port, server, args, version } from './config';
 import { YEAR, WEEK } from '../common/constants';
 import { rollbarCheckIgnore } from '../common/rollbar';
-import { isBanned } from '../common/adminUtils';
+import { isBanned } from '../common/admin/adminUtils';
 import { includes } from '../common/utils';
 import { STAMP } from '../generated/hash';
 import { ClientActionsTemplate } from '../common/clientActionsTemplate';
@@ -106,6 +106,8 @@ const rollbar = config.rollbar && Rollbar.init({
 
 let assetsPath = pathTo('build', 'assets');
 let adminAssetsPath = pathTo('build', 'assets-admin');
+let assetsPathMap = pathTo('build', 'assets', 'maps');
+
 
 ensureDirSync(pathTo('build-copy'));
 
@@ -114,6 +116,8 @@ if (production && args.login) {
 	removeSync(newAssetsPath);
 	copySync(assetsPath, newAssetsPath);
 	assetsPath = newAssetsPath;
+
+	assetsPathMap = pathTo('build-copy', 'assets', 'maps');
 }
 
 if (production && args.admin) {
@@ -122,6 +126,7 @@ if (production && args.admin) {
 	copySync(adminAssetsPath, newAssetsPath);
 	adminAssetsPath = newAssetsPath;
 }
+
 
 app.set('port', port);
 app.set('views', pathTo('views'));
@@ -318,10 +323,10 @@ if (args.tools) {
 	const toolsPage = index.user(
 		production, '/tools/', 'style-tools.css', 'bootstrap-tools.js', 'bootstrap-tools.js', undefined, true, !!args.local, false);
 
-	app.get('/tools', ...sessionMiddlewares(), auth, (_, res) => res.send(toolsPage.page));
-	app.get('/tools/*', ...sessionMiddlewares(), auth, (_, res) => res.send(toolsPage.page));
+	app.get('/tools', ...adminMiddlewares(), auth, (_, res) => res.send(toolsPage.page));
+	app.get('/tools/*', ...adminMiddlewares(), auth, (_, res) => res.send(toolsPage.page));
 
-	app.use('/api-tools', ...sessionMiddlewares(), apiTools(server, settings, theWorld));
+	app.use('/api-tools', ...adminMiddlewares(), apiTools(server, settings, theWorld));
 	app.get('/api-tools/*', (_, res) => res.sendStatus(404));
 }
 
@@ -363,7 +368,7 @@ if (args.login) {
 	app.use('/auth', ...sessionMiddlewares(), authRoutes(
 		config.host, server, settings, liveSettings, args.local || DEVELOPMENT, removedDocument, passport /* as Authenticator */ as any));
 	app.use('/api', ...sessionMiddlewares(), api(
-		server, settings, { version, host: config.host, debug: DEVELOPMENT, local: !!args.local }, removedDocument));
+		server, settings, { version, host: config.host, debug: DEVELOPMENT, local: !!args.local }, assetsPathMap, removedDocument));
 	app.use('/api1', ...sessionMiddlewares(), api1(server, settings));
 	app.use('/api2', api2(settings, liveSettings, stats));
 

@@ -7,10 +7,9 @@ import { resizeCanvasWithRatio, getPixelRatio, resizeCanvas, disableImageSmoothi
 import { GRASS_COLOR, GREEN, RED } from '../../../common/colors';
 //import { OFFLINE_PONY } from '../../../common/constants';
 import { createAnEntity, getEntityTypeName } from '../../../common/entities';
-import { getHitboxBounds } from '../../../common/entityUtils';
-import { defaultWorldState, DrawPonyOptions, Point, PonyState, WeaponDescriptionMelee } from '../../../common/interfaces';
+import { getHitboxBounds } from '../../../common/entities/entityUtils';
+import { defaultWorldState, DrawPonyOptions, Point, PonyState, WeaponDescriptionMelee } from '../../../common/interfaces/interfaces';
 import { defaultPonyState, defaultDrawPonyOptions } from '../../../common/ponyHelpers';
-import { mockPaletteManager } from '../../../common/ponyInfo';
 import { holdWeapons } from '../../../common/weapons';
 import { faHome } from '../../../client/icons';
 import { paletteSpriteSheet } from '../../../generated/sprites';
@@ -19,7 +18,7 @@ import * as sprites from '../../../generated/sprites';
 import { drawOutlineRect } from '../../../graphics/graphicsUtils';
 import { toScreenX, toScreenY, toWorldX, toWorldY } from '../../../common/positionUtils';
 import { clamp, point } from '../../../common/utils';
-import { symPalettePonyInfo } from '../../../common/symbols';
+import { mockPaletteManager } from '../../../common/paletteManager';
 
 const DEFAULT_STATE = defaultPonyState();
 const DEFAULT_OPTIONS = defaultDrawPonyOptions();
@@ -113,26 +112,26 @@ export class ToolsWeapons implements OnInit {
 
 		this.batch.start(paletteSpriteSheet, GRASS_COLOR);
 
-		if (this.ponyWeapon[symPalettePonyInfo]) {
+		if (this.ponyWeapon.__palettePonyInfo) {
 			const options: DrawPonyOptions = { ...DEFAULT_OPTIONS };
-			drawPony(this.batch, this.ponyWeapon[symPalettePonyInfo]!, state, x, y, options);
+			drawPony(this.batch, this.ponyWeapon.__palettePonyInfo!, state, x, y, options);
 		}
 
 		this.ponyWeapon.x = toWorldX(x);
 		this.ponyWeapon.y = toWorldY(y);
-		const hitBox = getHitboxBounds(this.ponyWeapon, this.heldWeapons[this.selected] && this.heldWeapons[this.selected].entityType);
+		const hitBox = getHitboxBounds(this.ponyWeapon.x, this.ponyWeapon.y, this.ponyWeapon.state, this.heldWeapons[this.selected] && this.heldWeapons[this.selected].entityType);
 		if (hitBox) {
-			drawOutlineRect(this.batch, GREEN, hitBox[0]);
-			this.batch.drawRect(RED, hitBox[1].x - 2, hitBox[1].y - 2, 4, 4);
+			drawOutlineRect(this.batch, GREEN, hitBox.hitbox);
+			this.batch.drawRect(RED, hitBox.anchor.x - 2, hitBox.anchor.y - 2, 4, 4);
 		}
 
-		if (this.ponyWeapon[symPalettePonyInfo]) {
+		if (this.ponyWeapon.__palettePonyInfo) {
 			this.batch.save();
 			const xx = (x + this.offset.x) * -1;
 			const yy = y + this.offset.y;
 			this.batch.scale(-1, 1);
 
-		 	drawPony(this.batch, this.ponyEnemy[symPalettePonyInfo]!, this.ponyEnemy.ponyState, xx, yy, this.ponyEnemy.drawingOptions);
+		 	drawPony(this.batch, this.ponyEnemy.__palettePonyInfo!, this.ponyEnemy.ponyState, xx, yy, this.ponyEnemy.drawingOptions);
 			this.batch.restore();
 		}
 	

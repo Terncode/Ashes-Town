@@ -1,5 +1,5 @@
-import { PATH_FINDER_NODES } from '../../../common/constants';
-import { Point, Rect } from '../../../common/interfaces';
+import { PATH_FINDER_NODES_STEP } from '../../../common/constants';
+import { Point, Rect } from '../../../common/interfaces/interfaces';
 import { isCollidingPathFinder } from '../../../common/region';
 import { distance, distanceXY, includes, point, pointInRect, pushUniq, removeItem, shuffle } from '../../../common/utils';
 import { ServerMap } from '../../serverInterfaces';
@@ -13,7 +13,7 @@ export class PathFinder {
 	private readonly CACHE_LIMIT = 10000;
 	private readonly DISCOVERY_LIMIT = 3500;
 	private readonly tolerance = 1;
-	private readonly step = 1 / PATH_FINDER_NODES;
+	private readonly step = PATH_FINDER_NODES_STEP;
 	private from: PathNode;
 	private to: PathNode;
 	private cache = new Map<string, PathNode>();
@@ -23,16 +23,16 @@ export class PathFinder {
 	private lastNode?: PathNode;
 	unsuccessful = false;
 
-	constructor(private map: ServerMap, from: Point, to: Point, private restrictedArea?: Rect[], private readonly airline = false) {
+	constructor(private map: ServerMap, from: Point, to: Point, private restrictedArea?: Rect[], private readonly airline = false, private readonly isColliding: (x: number, y: number) => boolean = () => false) {
 		let toX = Math.round(to.x);
 		let toY = Math.round(to.y);
 
-		if (isCollidingPathFinder(toX, toY, map, airline)) {
+		if (isCollidingPathFinder(toX, toY, map, airline) || isColliding(toX, toY)) {
 			const points: Point[] = [];
-			const sc = 1;
+			const sc = this.step * 2;
 			for (let xx = toX - sc; xx <= toX + sc; xx += this.step) {
 				for (let yy = toY - sc; yy <= toY + sc; yy += this.step) {
-					if (!isCollidingPathFinder(xx, yy, map, false)) {
+					if (!isCollidingPathFinder(xx, yy, map, airline) && !isColliding(xx, yy)) {
 						points.push(point(xx, yy));
 					}
 				}
@@ -123,8 +123,8 @@ export class PathFinder {
 				if (node) {
 					nodes.push(node);
 				} else {
-					let collider = isCollidingPathFinder(xx, yy, this.map, this.airline);
-					if (this.restrictedArea) {
+					let collider = isCollidingPathFinder(xx, yy, this.map, this.airline) || this.isColliding(xx, yy);
+					if (!collider && this.restrictedArea) {
 						for (const rect of this.restrictedArea) {
 							if (pointInRect(xx, yy, rect)) {
 								collider = true;

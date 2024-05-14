@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { isAccountId, isModTab } from '../../../common/adminUtils';
+import { isAccountId, isModTab } from '../../../common/admin/adminUtils';
 
 @Component({
 	selector: 'quick-account',

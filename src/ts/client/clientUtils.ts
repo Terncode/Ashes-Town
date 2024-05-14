@@ -1,7 +1,7 @@
 import {
 	SocialSite, SocialSiteInfo, Eye, Muzzle, Iris, ExpressionExtra, Expression, ServerInfo, ServerFeatureFlags,
 	AccountData, AccountDataFlags
-} from '../common/interfaces';
+} from '../common/interfaces/interfaces';
 import {
 	isChatlogRangeUnlimited, UP_MAX_EYE_OPENNESS, UP_DOWN_HOVER_AREA_WIDTH, UP_HOVER_HEIGHT_OFFSET, DOWN_HOVER_DISTANCE, MOBILE_NEUTRAL_RADIUS,
 } from '../common/constants';
@@ -12,6 +12,7 @@ import { toScreenX, toScreenY } from '../common/positionUtils';
 import { hasFlag, point, isNullUndefined } from '../common/utils';
 import { SettingsService } from '../components/services/settingsService';
 import { lPastSupporterRewards, lSupporterRewards } from './localization/langSupporter';
+import { EventEmitter } from '@angular/core';
 
 export function toSocialSiteInfo({ id, name, url, provider }: SocialSite): SocialSiteInfo {
 	const oauth = oauthProviders.find(p => p.id === provider);
@@ -303,7 +304,7 @@ export function unregisterServiceWorker() {
 }
 
 /* istanbul ignore next */
-export function updateRangeIndicator(range: number | undefined, { player, zoom, camera }: PonyTownGame) {
+export function updateRangeIndicator(range: number | undefined, { __player: player, zoom, camera }: PonyTownGame) {
 	const e = document.getElementById('range-indicator')!;
 
 	if (player && !isChatlogRangeUnlimited(range)) {
@@ -409,4 +410,10 @@ export function supporterRewards(account: AccountData | undefined) {
 export function canPickup(storage: SettingsService) {
 	const ac = storage.account;
 	return !ac.disableInvItemPickups && !ac.disableInvItemRendering;
+}
+
+export function modalMobileFix(any: { notify: EventEmitter<any> }) {
+	// not using timeout here causes some event ordering issues on mobile devices, and the modal stucks being open
+	// in case it still happens on some devices (unlikely), would make sense to increase the delay
+	setTimeout(() => any.notify.emit(), 250);
 }

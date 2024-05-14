@@ -1,22 +1,20 @@
-import { random, sample } from 'lodash';
 import { isEntityColliding } from '../common/collision';
 import { SECOND } from '../common/constants';
 import { createAnEntity } from '../common/entities';
-import { isFacingRight } from '../common/entityUtils';
-import { Entity, Point, Pony, WorldMap } from '../common/interfaces';
+import { isFacingRight } from '../common/entities/entityUtils';
+import { Entity, Point, Pony, WorldMap } from '../common/interfaces/interfaces';
 import { toWorldX } from '../common/positionUtils';
-import { point, removeItem } from '../common/utils';
+import { point, random, removeItem, sample } from '../common/utils';
 import { addEntity, removeEntity } from './worldMap';
 import { PonyTownGame } from './game';
 import { weaponDescriptions } from '../common/gunsDefinitions';
 import { Casing, HoldingGunState, Shoot, ShootEntity, WeaponDescription } from '../common/gunsInterfaces';
-import { symGameMap } from '../common/symbols';
 
 const bullets: Shoot[] = [];
 const ponyRestoreGun = new Map<Pony, HoldingGunState>();
 
 export function shoot(game: PonyTownGame, pony: Pony, weaponType: number) {
-	const map = game[symGameMap];
+	const map = game.__map;
 	const weapon = weaponDescriptions[weaponType];
 	if (!weapon) {
 		DEVELOPMENT && console.warn(`Missing gun definition for entity type ${weaponType}`);
@@ -87,10 +85,8 @@ function getBarrel(weapon: WeaponDescription, pony: Pony) {
 }
 
 function createBullet(weapon: WeaponDescription, map: WorldMap, barrel: Point, flipped: boolean) {
-	const bulletEntityRan = sample(weapon.bullet.entity)!;
-	const bulletEntityMethod = flipped ? bulletEntityRan.mirrored : bulletEntityRan;
-	const bullet = bulletEntityMethod(barrel.x, barrel.y);
-
+	const bulletEntityMethod = sample(weapon.bullet.entity)!;
+	const bullet = bulletEntityMethod(barrel.x, barrel.y, { flipped });
 	addEntity(map, bullet);
 	return bullet;
 }
@@ -112,8 +108,8 @@ function createCasing(weapon: WeaponDescription, map: WorldMap, pony: Pony, flip
 			genHalfCircle(x, ground, actualSize, trajectory, flipped, i === 0 ? (flipped ? 135 : 45) : 0);
 			x = flipped ?  x - actualSize : x  + actualSize;
 		}
-		const casingEntity = flipped ? sample(weapon.casing.entity)!.mirrored : sample(weapon.casing.entity)!;
-		const entity = casingEntity(trajectory[0].x, trajectory[0].y);
+
+		const entity = sample(weapon.casing.entity)(trajectory[0].x, trajectory[0].y, { flipped });
 		addEntity(map, entity);
 		// DEBUG uncomment to see trajectory of the casing
 		// for (let i = 0; i < trajectory.length; i += 2) {
@@ -130,10 +126,9 @@ function createCasing(weapon: WeaponDescription, map: WorldMap, pony: Pony, flip
 function createFlash(weapon: WeaponDescription, map: WorldMap, barrel: Point, flipped: boolean) {
 	if (weapon.muzzleFlash) {
 		const flashEntityRan = sample(weapon.muzzleFlash)!;
-		const flashEntityMethod = flipped ? flashEntityRan.mirrored : flashEntityRan;
-		const flashEntity = flashEntityMethod(barrel.x , barrel.y);
-		if (flipped && flashEntity.bounds) {
-			flashEntity.x += toWorldX(flashEntity.bounds.w);
+		const flashEntity = flashEntityRan(barrel.x , barrel.y, { flipped });
+		if (flipped && flashEntity.rtBounds.bounds) {
+			flashEntity.x += toWorldX(flashEntity.rtBounds.bounds.w);
 		}
 		// TOFIX: set game palette manager
 		addEntity(map, flashEntity);

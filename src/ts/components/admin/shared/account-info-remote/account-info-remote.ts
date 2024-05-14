@@ -1,8 +1,8 @@
 import { Component, Input, OnDestroy } from '@angular/core';
 import { Router } from '@angular/router';
-import { Account } from '../../../../common/adminInterfaces';
-import { isModTab } from '../../../../common/adminUtils';
-import { Subscription } from '../../../../common/interfaces';
+import { isModTab } from '../../../../common/admin/adminUtils';
+import { Account } from '../../../../common/interfaces/dbInterfaces';
+import { Subscription } from '../../../../common/interfaces/interfaces';
 import { AdminModel } from '../../../services/adminModel';
 
 @Component({

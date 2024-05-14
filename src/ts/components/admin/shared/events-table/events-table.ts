@@ -1,10 +1,11 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
-import { Account, NMMEvent, SERVER_LABELS, ChatEvent } from '../../../../common/adminInterfaces';
+import { SERVER_LABELS } from '../../../../common/interfaces/adminInterfaces';
 import { AdminModel } from '../../../services/adminModel';
 import { faLanguage, faTrash, faComment, faClipboard } from '../../../../client/icons';
-import { getTranslationUrl } from '../../../../common/adminUtils';
+import { getTranslationUrl } from '../../../../common/admin/adminUtils';
 import { Router } from '@angular/router';
 import { StorageService } from '../../../services/storageService';
+import { NMMEvent, ChatEvent, Account } from '../../../../common/interfaces/dbInterfaces';
 
 @Component({
 	selector: 'events-table',

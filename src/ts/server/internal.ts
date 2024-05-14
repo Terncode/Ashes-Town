@@ -1,13 +1,11 @@
 import fetch from 'node-fetch';
 import { noop, flatMap, uniq } from 'lodash';
-import {
-	InternalGameServerState, ServerStatus, InternalLoginApi, InternalLoginServerState, InternalApi, HidingStats, CharacterStateEx, AccountParty
-} from '../common/adminInterfaces';
+import { HidingStats, CharacterStateEx, AccountParty } from '../common/interfaces/adminInterfaces';
 import { isMod } from '../common/accountUtils';
 import { findById, flatten, delay } from '../common/utils';
 import { config, args, gameServers } from './config';
 import { logger } from './logger';
-import { IAccount, ICharacter, findAccountSafe, findHideIds, findHideIdsRev, Account, updateAccount } from './db';
+import { findAccountSafe, findHideIds, findHideIdsRev, Account, updateAccount } from './db';
 import { createAccountChanged } from './api/internal';
 import { TokenService } from './serverInterfaces';
 import { World } from './world';
@@ -15,8 +13,10 @@ import { InternalAdminApi } from './api/internal-admin';
 import { EndPoints } from './api/admin';
 import { UserError } from './userError';
 import { AdminService } from './services/adminService';
-import { InventoryObject } from '../common/interfaces';
-import { InventoriesHandler } from './inventoriesHandler';
+import { InventoryObject } from '../common/interfaces/interfaces';
+import { InventoriesService } from './services/inventoriesService';
+import { ServerStatus, InternalLoginServerState, InternalLoginApi, InternalGameServerState, InternalApi } from '../common/interfaces/apisInterfaces';
+import { IAccount, ICharacter } from '../common/interfaces/dbInterfaces';
 // import { taskQueue } from './utils/taskQueue';
 
 export const serverStatus: ServerStatus = {
@@ -204,8 +204,8 @@ export async function accountHidden(accountId: string): Promise<HidingStats> {
 
 	return {
 		account: accountId,
-		hidden: uniq(flatMap(users, u => u.hidden)),
-		hiddenBy: uniq(flatMap(users, u => u.hiddenBy)),
+		hidden: uniq(flatMap(users, u => u.hidden)) as unknown as any, // TODO: check what is going with type here!
+		hiddenBy: uniq(flatMap(users, u => u.hiddenBy)) as unknown as any,
 		permaHidden,
 		permaHiddenBy,
 	};
@@ -224,7 +224,7 @@ export async function getAccountInventory(accountId: string): Promise<InventoryO
 		}
 	}
 	const account = await Account.findById(accountId);
-	return account && account.inventory ? account.inventory : InventoriesHandler.emptyInventoryObject();
+	return account && account.inventory ? account.inventory : InventoriesService.emptyInventoryObject();
 }
 export async function setAccountInventory(accountId: string, inventoryObject: InventoryObject): Promise<void> {
 	const onlineServers = servers.filter(s => !s.state.dead);

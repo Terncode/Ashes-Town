@@ -1,27 +1,29 @@
 import * as moment from 'moment';
 import { Types } from 'mongoose';
 import { uniq, truncate } from 'lodash';
-import { AccountState, AccountFlags, AuthBase, ServerConfig } from '../common/adminInterfaces';
-import { Profile, ModInfo, AccountDataFlags, RoleState } from '../common/interfaces';
+import { AccountState, AccountFlags, } from '../common/interfaces/adminInterfaces';
+import { Profile, ModInfo, AccountDataFlags, RoleState } from '../common/interfaces/interfaces';
 import { ACCOUNT_NAME_MAX_LENGTH, DAY } from '../common/constants';
 import { fromNow, includes, hasFlag, isErrorAlike } from '../common/utils';
 import {
 	isAdmin, getCharacterLimit as getCharacterLimitInternal, getSupporterInviteLimit as getSupporterInviteLimitInternal, hasRole
 } from '../common/accountUtils';
 import {
-	IAccount, IAuth, Account, ID, characterCount as getCharacterCount, findAccount, queryAccount, updateAccount,
-	FriendRequest, IFriendRequest, findAuthByOpenId
+	Account, ID, characterCount as getCharacterCount, findAccount, queryAccount, updateAccount,
+	FriendRequest, findAuthByOpenId
 } from './db';
 import { assignAuth } from './authUtils';
 import { UserError } from './userError';
 import { logSystem, logger } from './logger';
-import { isActive, supporterData, isPastSupporter } from '../common/adminUtils';
+import { isActive, supporterData, isPastSupporter } from '../common/admin/adminUtils';
 import { IClient } from './serverInterfaces';
 import { providers } from './oauth';
 import { taskQueue } from './utils/taskQueue';
 import { FreezeService } from './services/freezeService';
 import { createReporter } from './reporter';
 import { cleanName } from '../common/stringUtils';
+import { AuthBase, IAccount, IAuth, IFriendRequest } from '../common/interfaces/dbInterfaces';
+import { ServerConfig } from '../common/interfaces/settingsInterfaces';
 
 export interface SuspiciousCheckers {
 	isSuspiciousName(name: string): boolean;

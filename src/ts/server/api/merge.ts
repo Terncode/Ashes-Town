@@ -2,20 +2,20 @@ import { assignWith, uniq, uniqBy, clone, mapValues, difference } from 'lodash';
 import { toInt, maxDate, minDate, compareDates } from '../../common/utils';
 import { updateCharacterCount, checkIfNotAdmin } from '../accountUtils';
 import {
-	Account, Auth, Character, Event, IAccount, SupporterInvite, findAccountSafe, ID, FriendRequest,
+	Account, Auth, Character, Event, SupporterInvite, findAccountSafe, ID, FriendRequest,
 	findFriendIds, findHidesForMerge, HideRequest
 } from '../db';
 import { accountChanged, accountMerged, RemovedDocument } from '../internal';
 import { logSystem } from '../logger';
 import { makeQueued } from '../utils/taskQueue';
-import {
-	AccountBase, MergeData, MergeAccountData, AccountState, AccountFlags, MergeHideData
-} from '../../common/adminInterfaces';
+import { MergeData, MergeAccountData, AccountState, AccountFlags, MergeHideData
+} from '../../common/interfaces/adminInterfaces';
 import { kickFromAllServers } from './admin';
-import { InventoryItem, InventoryObject } from '../../common/interfaces';
+import { InventoryItem, InventoryObject } from '../../common/interfaces/interfaces';
 import { addOneItemToInventory, cloneInventory, emptyInventory } from '../../common/inventory';
 import { UpdateQuery } from 'mongoose';
 import { convertToysToNewFormat } from '../../common/toys';
+import { IAccount, AccountBase } from '../../common/interfaces/dbInterfaces';
 
 function mergeBan(a: number | undefined, b: number | undefined): number {
 	return (a === -1 || b === -1) ? -1 : Math.max(a || 0, b || 0);

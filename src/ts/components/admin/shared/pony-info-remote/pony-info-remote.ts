@@ -1,7 +1,7 @@
 import { Component, Input, OnDestroy } from '@angular/core';
-import { Subscription } from '../../../../common/interfaces';
+import { Character } from '../../../../common/interfaces/dbInterfaces';
+import { Subscription } from '../../../../common/interfaces/interfaces';
 import { AdminModel } from '../../../services/adminModel';
-import { Character } from '../../../../common/adminInterfaces';
 
 @Component({
 	selector: 'pony-info-remote',

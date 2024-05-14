@@ -1,11 +1,11 @@
 import { Component, Input, OnChanges } from '@angular/core';
 import { hasFlag } from '../../../../common/utils';
-import { Character, CharacterFlags } from '../../../../common/adminInterfaces';
+import { CharacterFlags } from '../../../../common/interfaces/adminInterfaces';
 import { isForbiddenName } from '../../../../common/security';
 import { AdminModel, EntitiesMapping } from '../../../services/adminModel';
-import { symPonyInfo } from '../../../../common/symbols';
-import { isModTab } from '../../../../common/adminUtils';
+import { isModTab } from '../../../../common/admin/adminUtils';
 import { Router } from '@angular/router';
+import { Character } from '../../../../common/interfaces/dbInterfaces';
 
 let entities: EntitiesMapping;
 @Component({
@@ -47,13 +47,13 @@ export class PonyInfo implements OnChanges {
 				entities = e;
 			});
 		}
-		if (this.pony && !this.pony[symPonyInfo] && !this.promise) {
+		if (this.pony && !this.pony.ponyInfo && !this.promise) {
 			this.promise = this.model.getPonyInfo(this.pony)
 				.finally(() => this.promise = undefined);
 		}
 	}
 	get ponyInfo() {
-		return this.pony?.[symPonyInfo];
+		return this.pony?.ponyInfo;
 	}
 	// click() {
 	// 	//console.log(this.pony);

@@ -1,20 +1,18 @@
 import { isEntityColliding } from '../../../common/collision';
-import { devPolePurple, trigger1x1 } from '../../../common/entities';
-import { CreateEntityMethod, Expression, Point, Rect, } from '../../../common/interfaces';
+import { devNPCBound, devNPCSpawn, trigger1x1 } from '../../../common/entities';
+import { CreateEntityMethod, Expression, Point, Rect, } from '../../../common/interfaces/interfaces';
 import { rect } from '../../../common/rect';
-import { distance, pointInRect, randomPoint } from '../../../common/utils';
+import { distance, randomPoint } from '../../../common/utils';
 import { sample } from '../../../lodash';
-import { setEntityName } from '../../entityUtils';
-
-import { IClient, NPC, ServerEntity, ServerMap, ServerRegion } from '../../serverInterfaces';
+import { IClient, NPC, ServerEntity, ServerMap } from '../../serverInterfaces';
 import { World } from '../../world';
 import { Spawnable, ChaserBehavior, DeadlyChaseNPCCore } from './deadlyChaseNPCCore';
 
 
 export interface AutoSpawnable extends Spawnable {
 	spawnables: SpawnableEntity[];
-	boundary?: Rect;
-	automaticArea?: Rect;
+	boundary?: Rect | Rect[];
+	automaticArea?: Rect | Rect[];
 	spawnSafe?: Point;
 	triggerSafe?: Point;
 	predefinedTriggers?: (PointWithTrigger)[];
@@ -50,15 +48,17 @@ export function createTriggerPoint(x: number, y: number, trigger: CreateEntityMe
 }
 
 export class DeadlyChaseNPCAutoSpawnable extends DeadlyChaseNPCCore {
+	private static readonly boundCache?: Rect[] = DEVELOPMENT ? [] : undefined;
+	private static readonly areaCache?: Rect[] = DEVELOPMENT ? [] : undefined;
 	private readonly defaultTrigger = trigger1x1;
 	private readonly ATTEMPTS = 250;
-	private area?: Rect;
+	private areas?: Rect[];
 	private despawnTriggers: ServerEntity[] = [];
 	private triggers: ServerEntity[] = [];
 
 	constructor(private spawnableNew: AutoSpawnable, serverMap: ServerMap, world: World, private behaviorNew: AutoChaserBehavior) {
 		super(spawnableNew, serverMap, world, behaviorNew);
-		this.area = spawnableNew.automaticArea;
+		this.areas = spawnableNew.automaticArea ? Array.isArray(spawnableNew.automaticArea) ? spawnableNew.automaticArea : [spawnableNew.automaticArea] : undefined;
 
 		if (spawnableNew.defaultTrigger) {
 			this.defaultTrigger = spawnableNew.defaultTrigger;
@@ -82,35 +82,37 @@ export class DeadlyChaseNPCAutoSpawnable extends DeadlyChaseNPCCore {
 				}
 			}
 		}
-
+		if (spawnableNew.boundary) {
+			this.boundaries = Array.isArray(spawnableNew.boundary) ? spawnableNew.boundary : [spawnableNew.boundary];
+		}
 		if (DEVELOPMENT) {
-			if (spawnableNew.boundary) {
-				const x = spawnableNew.boundary.x;
-				const y = spawnableNew.boundary.y;
-				const w = spawnableNew.boundary.x + spawnableNew.boundary.w;
-				const h = spawnableNew.boundary.y + spawnableNew.boundary.h;
-				const ets: ServerEntity[] = [];
-				for (let i = x; i < w; i += 1) {
-					ets.push(world.addEntity(devPolePurple(i, y), serverMap));
+			if (this.boundaries) {
+				for (const boundary of this.boundaries) {
+					if (!DeadlyChaseNPCAutoSpawnable.boundCache!.some(b => b.x === boundary.x && b.y === boundary.y && b.w === boundary.w && b.h === boundary.h)) {
+						const x = boundary.x;
+						const y = boundary.y;
+						const w = x + boundary.w;
+						const h = y + boundary.h;
+						for (let i = x; i < w; i++) {
+							for (let j = y; j < h; j++) {
+								world.addEntity(devNPCBound(i, j), serverMap);
+							}
+						}
+						DeadlyChaseNPCAutoSpawnable.boundCache!.push(boundary);
+					}
 				}
-				for (let i = y; i < h; i += 1) {
-					ets.push(world.addEntity(devPolePurple(x, i), serverMap));
-				}
-				for (let i = x; i < w; i += 1) {
-					ets.push(world.addEntity(devPolePurple(i, h), serverMap));
-				}
-				for (let i = y; i < h; i += 1) {
-					ets.push(world.addEntity(devPolePurple(w, i), serverMap));
-				}
-				ets.forEach(e => setEntityName(e, `Entity boundary`));
 			}
-			if (this.area) {
-				[
-					world.addEntity(devPolePurple(this.area!.x, this.area!.y), serverMap),
-					world.addEntity(devPolePurple(this.area!.x + this.area!.w, this.area!.y), serverMap),
-					world.addEntity(devPolePurple(this.area!.x, this.area!.y + this.area!.h), serverMap),
-					world.addEntity(devPolePurple(this.area!.x + this.area!.w, this.area!.y + this.area!.h), serverMap),
-				].forEach(e => setEntityName(e, `Entity spawn anchor`));
+			if (this.areas) {
+				for (const area of this.areas) {
+					if (!DeadlyChaseNPCAutoSpawnable.areaCache!.some(b => b.x === area.x && b.y === area.y && b.w === area.w && b.h === area.h)) {
+						for (let i = area.x; i < area.x + area.w; i++) {
+							for (let j = area.y; j < area.y + area.h; j++) {
+								world.addEntity(devNPCSpawn(i, j), serverMap);
+							}
+						}
+						DeadlyChaseNPCAutoSpawnable.areaCache!.push(area);
+					}
+				}
 			}
 		}
 	}
@@ -176,9 +178,9 @@ export class DeadlyChaseNPCAutoSpawnable extends DeadlyChaseNPCCore {
 			x = s?.x || client.pony.x;
 			y = s?.y || client.pony.y;
 			const a = 5;
-			const area = this.area || rect(client.pony.x - a, client.pony.y - a, a * 2, a * 2);
+			const area = this.areas || [rect(client.pony.x - a, client.pony.y - a, a * 2, a * 2)];
 			for (let i = 0; i < this.ATTEMPTS ; i++) {
-				const s = randomPoint(area);
+				const s = randomPoint(sample(area)!);
 				if (!isEntityColliding(s.x, s.y, this.serverMap, false)) {
 					x = s.x;
 					y = s.y;
@@ -187,15 +189,6 @@ export class DeadlyChaseNPCAutoSpawnable extends DeadlyChaseNPCCore {
 			}
 		}
 		this.spawn(client, x, y);
-	}
-
-	protected findNextSuitableTargets(region: ServerRegion) {
-		return [...region.clients]
-			.sort((a,b) => distance(this.entity!, a.pony) > distance(this.entity!, b.pony) ? 1 : -1)
-			.filter(e => !e.isSwitchingMap &&
-				!e.dead && (distance(e.pony, this.entity!) < this.MAX_DISTANCE) &&
-				 (this.spawnable.boundary ? pointInRect(e.pony.x, e.pony.y, this.spawnable.boundary) : true) &&
-				 (this.spawnable.restrictedAreas ? !this.spawnable.restrictedAreas.some(r => pointInRect(e.pony.x, e.pony.y, r)) : true));
 	}
 
 	private removeTriggers() {
@@ -249,10 +242,13 @@ export class DeadlyChaseNPCAutoSpawnable extends DeadlyChaseNPCCore {
 				this.triggers.push(serverEntity);
 			}
 		} else {
+			const h = Math.max(...this.areas!.map(a => a.h));
+			const w = Math.max(...this.areas!.map(a => a.w));
 			const m = 3;
-			const triggerCount = Math.ceil((this.area!.h / m + this.area!.h / m) || 1);
+			const triggerCount = Math.ceil((h / m + w / m) || 1);
 			for (let i = 0; i < this.ATTEMPTS && triggerCount > this.triggers.length ; i++) {
-				const { x, y } = randomPoint(this.area!);
+				const area = sample(this.areas!)!;
+				const { x, y } = randomPoint(area);
 				if (!isEntityColliding(x + 0.5, y + 0.5, this.serverMap, false)) {
 					const trigger = this.add(this.defaultTrigger(x,y));
 					trigger.trigger = (_, client) => this.handleSpawn(client);

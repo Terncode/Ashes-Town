@@ -1,8 +1,9 @@
 import { Component, OnInit, Input, OnChanges } from '@angular/core';
 import { AdminModel, EntitiesMapping } from '../../../services/adminModel';
-import { Account, AccountStatus as IAccountStatus } from '../../../../common/adminInterfaces';
+import { AccountStatus as IAccountStatus } from '../../../../common/interfaces/adminInterfaces';
 import { faUserSecret } from '../../../../client/icons';
 import { Language } from '../../../../common/localization';
+import { Account } from '../../../../common/interfaces/dbInterfaces';
 
 
 @Component({

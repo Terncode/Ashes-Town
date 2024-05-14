@@ -1,16 +1,19 @@
 import {
-	PaletteManager, Season, TileSets, Region, TileType, Camera, PaletteSpriteBatch, DrawOptions, WorldMap, IMap,
-	Sprite, MapType, TileSprites, Entity, PathColliderNode
-} from './interfaces';
+	PaletteManager, TileSets, Region, TileType, Camera, PaletteSpriteBatch, DrawOptions, WorldMap, IMap,
+	Sprite, TileSprites, Entity, PathColliderNode
+} from './interfaces/interfaces';
 import * as sprites from '../generated/sprites';
 import { getRegionTile, getRegionElevation, getRegionTileIndex, getRegionGlobal, getPathFinderNodeIndex } from './region';
-import { tileWidth, tileHeight, tileElevation, WATER_FPS, REGION_SIZE, WATER_HEIGHT, PONY_IN_WATER_HEIGHT, PATH_FINDER_NODES } from './constants';
+import { tileWidth, tileHeight, tileElevation, REGION_SIZE, WATER_HEIGHT, PONY_IN_WATER_HEIGHT, PATH_FINDER_NODES, PATH_FINDER_NODES_STEP } from './constants';
 import { clamp, toInt, at, invalidEnumReturn } from './utils';
 import { isAreaVisible } from './camera';
 import { WHITE } from './colors';
 import { releasePalette } from '../graphics/paletteManager';
 import { drawPixelText } from '../graphics/graphicsUtils';
 import { toScreenX, toScreenY, toWorldZ } from './positionUtils';
+import { getWalkableState } from './walkable';
+import { isFlying } from './entities/entityUtils';
+import { Season, MapType } from './interfaces/commonInterfaces';
 
 const TILE_COUNTS = [[0, 4], [2, 3], [4, 3], [6, 3], [8, 3], [13, 3], [14, 3], [47, 4]];
 export const TILE_COUNT_MAP: number[] = [];
@@ -84,7 +87,7 @@ export const enum TileTypeNumber {
 	SewerWater = 15,
 	SaloonWood = 16,
 	Grass2 = 17,
-	Boat = 18,
+	//_Boat = 18,
 	TiledFloor = 19,
 	TiledFloorRed = 20,
 	TiledFloorBlue = 21,
@@ -174,8 +177,8 @@ export function createTileSets(paletteManager: PaletteManager, season: Season, m
 	// indexes equal to TileTypeNumber values
 	return [
 		{ // 0
-			sprites: [sprites.tile_none.color],
-			palette: paletteManager.addArray(sprites.tile_none.palettes![0]),
+			sprites: [sprites.dev_tileBlack.color],
+			palette: paletteManager.addArray(sprites.dev_tileBlack.palettes![0]),
 		},
 		{ // 1
 			sprites: grassTiles.sprites,
@@ -359,7 +362,7 @@ export function drawTiles(
 
 				const tileTypeNumber = tileIndex >>> 8;
 				const isSwamp = tileTypeNumber === TileTypeNumber.SwampWater;
-				const isWater = tileTypeNumber === TileTypeNumber.Water || tileTypeNumber === TileTypeNumber.Boat || isSwamp;
+				const isWater = tileTypeNumber === TileTypeNumber.Water || isSwamp;
 
 				const tileSpriteIndex = tileIndex & 0xff;
 				const waterFramesVar = isSwamp ? swampWaterFrames : waterFrames;
@@ -410,19 +413,19 @@ export function drawTilesDebugInfo(batch: PaletteSpriteBatch, region: Region, ca
 				const rx = (x + regionX) * tileWidth;
 				const ry = (y + regionY) * tileHeight;
 
-				if (options.debug.tileIndices) {
+				if (options.__debug.tileIndices) {
 					drawPixelText(batch, rx + 2, ry + 2, 0x000000ff, `${tileTypeNumber}:${tileSpriteIndex}`);
 					drawPixelText(batch, rx + 2, ry + 2 + 7, 0x555555ff, `${region.tiles[x + REGION_SIZE * y]}`);
 				}
 
-				if (options.debug.tileGrid) {
+				if (options.__debug.tileGrid) {
 					batch.drawRect(y !== 0 ? 0x00000011 : 0x00000022, rx, ry, tileWidth, 1);
 					batch.drawRect(x !== 0 ? 0x00000011 : 0x00000022, rx, ry + 1, 1, tileHeight - 1);
 				}
-				if (options.debug.pathFinderGrid) {
+				if (options.__debug.pathFinderGrid) {
 					const width = tileWidth / PATH_FINDER_NODES;
 					const height = tileHeight / PATH_FINDER_NODES;
-					const c = 1 / PATH_FINDER_NODES;
+					const c = PATH_FINDER_NODES_STEP;
 					for (let yi = 0; yi < PATH_FINDER_NODES; yi++) {
 						i = !i;
 						for (let xi = 0; xi < PATH_FINDER_NODES; xi++) {
@@ -430,7 +433,24 @@ export function drawTilesDebugInfo(batch: PaletteSpriteBatch, region: Region, ca
 							const value = region.pathFinderNodes[index];
 							i = !i;
 							if (value) {
-								const color = value === PathColliderNode.Collision ? 0xFF00FF55 : value === PathColliderNode.CollisionFlying ? 0x00FFFF55 : value === PathColliderNode.CollisionNoFlying ? 0x0000FF55 : i ? 0x00000055 : 0x11001155;
+								let color = 0;
+								switch (value) {
+									case PathColliderNode.CollisionFull: {
+										color = 0xFF00FF55;
+										break;
+									}
+									case PathColliderNode.CollisionAllowFlying: {
+										color = 0xE89f0C55;
+										break;
+									}
+									case PathColliderNode.CollisionNoFlying: {
+										color = 0xE80C5955;
+										break;
+									}
+									default: {
+										color = i ? 0x00000055 : 0x11001155;
+									}
+								}
 								batch.drawRect(color, rx + (width * xi), ry + (height * yi), width, height);
 							} else {
 								batch.drawRect(i ? 0xFFFFFF55 : 0x00FF0055, rx + (width *  xi), ry + (height * yi), width, height);
@@ -505,7 +525,7 @@ export function drawTilesNew(
 					batch.drawRect(OUTLINE_COLOR, tx, ty + tileHeight - 1, tileWidth, 1);
 				}
 
-				if (options.debug.gridLines) {
+				if (options.__debug.gridLines) {
 					batch.drawRect(OUTLINE_COLOR, tx + tileWidth - 1, ty, 1, tileHeight);
 					batch.drawRect(OUTLINE_COLOR, tx, ty + tileHeight - 1, tileWidth - 1, 1);
 					// drawPixelText(batch, tx + 1, ty + 1, OUTLINE_COLOR, elevation.toString(10));
@@ -545,12 +565,10 @@ export function updateTileIndices(region: Region, map: IMap<Region | undefined>)
 export function tileTypeNumber(type: TileType) {
 	switch (type) {
 		case TileType.Water:
-		case TileType.WalkableWater:
 			return TileTypeNumber.Water;
 		case TileType.Wood:
 			return TileTypeNumber.Wood;
 		case TileType.Ice:
-		case TileType.WalkableIce:
 			return TileTypeNumber.Ice;
 		case TileType.SnowOnIce:
 			return TileTypeNumber.SnowOnIce;
@@ -580,8 +598,6 @@ export function tileTypeNumber(type: TileType) {
 			return TileTypeNumber.SaloonWood;
 		case TileType.ElevatedSaloonWood:
 			return TileTypeNumber.SaloonWood;
-		case TileType.Boat:
-			return TileTypeNumber.Boat;
 		case TileType.Asphalt:
 			return TileTypeNumber.Asphalt;
 		case TileType.Asphalt2:
@@ -619,10 +635,6 @@ function normalizeTile(type: TileType, base: TileType) {
 	switch (type) {
 		case TileType.SnowOnIce:
 			return base === TileType.SnowOnIce ? type : TileType.Ice;
-		case TileType.WalkableIce:
-			return TileType.Ice;
-		case TileType.WalkableWater:
-		case TileType.Boat:
 			return TileType.Water;
 		case TileType.ElevatedDirt:
 			return TileType.Dirt;
@@ -635,11 +647,6 @@ function normalizeTile(type: TileType, base: TileType) {
 
 function normalizeTileBase(type: TileType) {
 	switch (type) {
-		case TileType.WalkableIce:
-			return TileType.Ice;
-		case TileType.WalkableWater:
-		case TileType.Boat:
-			return TileType.Water;
 		case TileType.ElevatedDirt:
 			return TileType.Dirt;
 		case TileType.ElevatedSaloonWood:
@@ -790,10 +797,10 @@ export function initializeTileHeightmaps() {
 
 export const waterHeight = WATER_HEIGHT.map(toWorldZ);
 
-function isInTile(tileIndex: number, x: number, y: number, depth: number, tyleTypeNumber: number) {
+function isInTile(tileIndex: number, x: number, y: number, depth: number, tileTypeNumber: number) {
 	const tileType = (tileIndex & 0xff00) >> 8;
 
-	if (tileType === tyleTypeNumber) {
+	if (tileType === tileTypeNumber) {
 		const heightMaps = tileHeightMaps.get(tileIndex);
 
 		if (heightMaps !== undefined) {
@@ -806,18 +813,13 @@ function isInTile(tileIndex: number, x: number, y: number, depth: number, tyleTy
 	return false;
 }
 
-export function isInWater(tileIndex: number, x: number, y: number, depth: number) {
-	return isInTile(tileIndex, x, y, depth, TileTypeNumber.Water) ||
-			isInTile(tileIndex, x, y, depth, TileTypeNumber.SwampWater) ||
-			isInTile(tileIndex, x, y, depth, TileTypeNumber.StableWater);
-}
 
 export function isInIce(tileIndex: number, x: number, y: number, depth: number) {
 	return isInTile(tileIndex, x, y, depth, TileTypeNumber.Ice);
 }
 
 export function getTileHeight(
-	tileType: TileType, tileIndex: number, x: number, y: number, gameTime: number, mapType: MapType
+	tileType: TileType, tileIndex: number, x: number, y: number, mapType: MapType
 ) {
 	const typeNumber = (tileIndex & 0xff00) >> 8;
 
@@ -826,14 +828,12 @@ export function getTileHeight(
 		typeNumber === TileTypeNumber.Water ||
 		(mapType === MapType.Cave && tileType === TileType.Grass)
 	) {
-		if (tileType !== TileType.WalkableWater && tileType !== TileType.WalkableIce) {
-			const heightMaps = tileHeightMaps.get(tileIndex);
+		const heightMaps = tileHeightMaps.get(tileIndex);
 
-			if (heightMaps !== undefined) {
-				const tx = clamp(toScreenX(x - Math.floor(x)), 0, tileWidth - 1) | 0;
-				const ty = clamp(toScreenY(y - Math.floor(y)), 0, tileHeight - 1) | 0;
-				return heightMaps[tx + ty * tileWidth];
-			}
+		if (heightMaps !== undefined) {
+			const tx = clamp(toScreenX(x - Math.floor(x)), 0, tileWidth - 1) | 0;
+			const ty = clamp(toScreenY(y - Math.floor(y)), 0, tileHeight - 1) | 0;
+			return heightMaps[tx + ty * tileWidth];
 		}
 	} else if (typeNumber === TileTypeNumber.SnowOnIce) {
 		return -0.2;
@@ -841,9 +841,6 @@ export function getTileHeight(
 		return 0.5;
 	} else if (tileType === TileType.ElevatedSaloonWood) {
 		return 0.75;
-	} else if (typeNumber === TileTypeNumber.Boat) {
-		const frame = ((gameTime / 1000) * WATER_FPS) | 0;
-		return waterHeight[frame % waterHeight.length];
 	}
 
 	return 0;
@@ -867,22 +864,28 @@ export function isFullyInWater<T>(map: IMap<T>, entity: Entity) {
 	return tile === TileType.Water;
 }
 
-
-export function isInWaterAt(map: IMap<Region | undefined>, x: number, y: number, depth: number,
-	considerWalkableAsWater: boolean) {
+export function isInWaterAt(map: IMap<Region | undefined>, x: number, y: number, depth: number) {
 	const tile = getTile(map, x, y);
+
 	if (tile === TileType.SewerWater)
 		return true;
 
-	return (tile === TileType.Water || tile === TileType.SwampWater || tile === TileType.StableWater ||
-		considerWalkableAsWater && tile === TileType.WalkableWater)
-			&& isInWater(getTileIndexFromMap(map, x, y), x, y, depth);
+	return (tile === TileType.Water || tile === TileType.SwampWater || tile === TileType.StableWater) && isInTile(getTileIndexFromMap(map, x, y), x, y, depth, tileTypeNumber(tile));
+}
+
+export function getTileSpeed(entity: Entity, ex: number, ey: number, map: IMap<Region | undefined>) {
+	const inWater = getWalkableState(ex, ey, map, PONY_IN_WATER_HEIGHT) ? false : isInWaterAt(map, ex, ey, PONY_IN_WATER_HEIGHT);
+	let waterSpeed = 0.5;
+	if (inWater && isSewerTile(getTile(map, entity.x, entity.y))) {
+		waterSpeed = 0.25;
+	}
+	return (!isFlying(entity) && inWater) ? waterSpeed : 1;
 }
 
 export function isOnIceAt(map: IMap<Region | undefined>, x: number, y: number, depth: number) {
 	// This could be improved to not return false for something that is sitting on the ice part of a snow-on-ice tile
 	const tile = getTile(map, x, y);
-	return ((tile === TileType.Ice || tile === TileType.WalkableIce) && isInIce(getTileIndexFromMap(map, x, y), x, y, depth));
+	return ((tile === TileType.Ice) && isInIce(getTileIndexFromMap(map, x, y), x, y, depth));
 }
 
 export function isOnPlaceableGround<T>(x: number, y: number, map: IMap<T>): boolean {

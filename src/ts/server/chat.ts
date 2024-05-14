@@ -3,7 +3,7 @@ import { isForbiddenMessage, createIsSuspiciousMessage } from '../common/securit
 import {
 	ChatType, MessageType, Action, LeaveReason, isPublicChat, isPartyChat, isPublicMessage, isPartyMessage,
 	toMessageType, isWhisper, isWhisperTo, isPublicTyping, isPartyTyping, isWhisperTyping, isTypingMessage, LocaleIndex
-} from '../common/interfaces';
+} from '../common/interfaces/interfaces';
 import { trimRepeatedLetters, urlRegexTexts, ipRegexText, urlExceptionRegex } from '../common/filterUtils';
 import { parseExpression } from '../common/expressionUtils';
 import { filterBadWords } from '../common/swears';
@@ -11,15 +11,16 @@ import { parseCommand, getChatPrefix, RunCommand } from './commands';
 import { IClient, OnSuspiciousMessage, ServerEntity, OnMessageSettings } from './serverInterfaces';
 import { World } from './world';
 import { setEntityExpression, isHiddenBy, isMutedOrShadowed, isIgnored, execAction, getDrunkenness, exprLock } from './playerUtils';
-import { Suspicious, GameServerSettings } from '../common/adminInterfaces';
+import { Suspicious } from '../common/interfaces/adminInterfaces';
 import { isFriend } from './services/friends';
 import { distance, invalidEnumReturn } from '../common/utils';
 import { isWorldPointWithPaddingVisible } from '../common/camera';
 import { tileWidth } from '../common/constants';
-import { isDrunk } from '../common/entityUtils';
+import { isDrunk } from '../common/entities/entityUtils';
 import { isPrivateMap } from './serverMap';
 import { DefinedLocalization } from '../common/localization';
 import { cleanMessage } from '../common/stringUtils';
+import { GameServerSettings } from '../common/interfaces/settingsInterfaces';
 
 const allChatsDisabledMessage = DefinedLocalization.define({
 	default: `You have all chats disabled in the game settings (F2), other players will not see your messages`,
@@ -355,8 +356,8 @@ function sayToParty(client: IClient, message: string, type: MessageType) {
 	} else if (isMutedOrShadowed(client)) {
 		sayTo(client, client.pony, message, type);
 	} else {
-		for (const c of client.party.clients) {
-			sayTo(c, client.pony, message, type);
+		for (const c of client.party.members) {
+			sayTo(c.client, client.pony, message, type);
 		}
 	}
 }
@@ -365,7 +366,7 @@ export function sayToAll(
 	entity: ServerEntity, message: string, censoredMessage: string, type: MessageType, settings: GameServerSettings
 ) {
 	if (entity.region) {
-		for (const client of entity.region.clients) {
+		for (const client of entity.region.subClients) {
 			sayToClient(client, entity, message, censoredMessage, type, settings);
 		}
 	}
@@ -402,7 +403,7 @@ export function sayToAllInLocale(
 	entity: ServerEntity, message: number, censoredMessage: number, type: MessageType, settings: GameServerSettings
 ) {
 	if (entity.region) {
-		for (const client of entity.region.clients) {
+		for (const client of entity.region.subClients) {
 			sayToClient(client, entity, client.localization.get(message), client.localization.get(censoredMessage), type, settings);
 		}
 	}

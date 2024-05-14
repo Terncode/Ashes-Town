@@ -1,4 +1,4 @@
-import { LocaleIndex } from '../../common/interfaces';
+import { LocaleIndex } from '../../common/interfaces/interfaces';
 import { DefinedLocalization, LocalizedText } from '../../common/localization';
 import { UserInput, KeyString } from '../input/input';
 
@@ -73,6 +73,9 @@ localizeInput(UserInput.LOOK_RIGHT, { default: 'Look right', ru: 'Смотрет
 localizeInput(UserInput.LOOK_DOWN_LEFT, { default: 'Look down left', ru: 'Смотреть вниз-влево' });
 localizeInput(UserInput.LOOK_DOWN, { default: 'Look down', ru: 'Смотреть вниз' });
 localizeInput(UserInput.LOOK_DOWN_RIGHT, { default: 'Look down right', ru: 'Смотреть вниз-вправо' });
+
+localizeInput(UserInput.OPEN_MAP, { default: 'Open map', ru: 'Открыть карту' });
+
 
 localizeInput(UserInput.ACTION_0, { default: 'Action shortcut 1', ru: 'Действие 1' });
 localizeInput(UserInput.ACTION_1, { default: 'Action shortcut 2', ru: 'Действие 2' });

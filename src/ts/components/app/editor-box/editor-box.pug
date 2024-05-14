@@ -21,17 +21,63 @@
 				//- position
 				div(*ngIf="singleEntity")
 					.row.form-group.mb-2
-						label.col-4.col-form-label
+						label.col-2.col-form-label
 							| position
+							button.btn((click)="copyCords(true)")
+								fa-icon([icon]="clipboardIcon")
+						.col-3
+							label.col-1.col-form-label
+							| x
+							input.form-control([(ngModel)]="entityScreenX" type="number")
+						.col-3
+							label.col-1.col-form-label
+							| y
+							input.form-control([(ngModel)]="entityScreenY" type="number")
+						.col-3
+							label.col-1.col-form-label
+							| z
+							input.form-control([(ngModel)]="entityZ" type="number" [disabled]="overrideZ")
+					.row.form-group.mb-2
+						.col-6(*ngIf="dev")
+							button.btn.btn-primary.btn-xs.mr-2((click)="copyCords(false)")
+								fa-icon([icon]="clipboardIcon")
+							| world-position ({{toFixed(entityX, 3)}}, {{toFixed(entityY, 3)}})
+					//- flags
+					.row.form-group.mb-2
+						.col-3 
+							button.btn.btn-xs.ml-2([class.btn-secondary]="flipped" [class.btn-primary]="!flipped" (click)="flipped = !flipped") Flip
+							button.btn.btn-xs.ml-2([class.btn-secondary]="overrideZ" [class.btn-primary]="!overrideZ" (click)="overrideZ = overrideZ") overrideZ
+				//- pony-pickable
+				div(*ngIf="isPonyEntityPickable")
+					.row.form-group.mb-2
+						label.col-4.col-form-label
+							| pickable
+							button.btn((click)="copyPickable()")
+								fa-icon([icon]="clipboardIcon")
 						label.col-1.col-form-label
 							| x
 						.col-3
-							input.form-control([(ngModel)]="entityX" type="number")
+							input.form-control([(ngModel)]="ponyPickableX" type="number")
 						label.col-1.col-form-label
 							| y
 						.col-3
-							input.form-control([(ngModel)]="entityY" type="number")
-
+							input.form-control([(ngModel)]="ponyPickableY" type="number")
+				//- drawable
+				div(*ngIf="isDrawable")
+					.row.form-group.mb-2
+						label.col-4.col-form-label
+							| drawable
+							button.btn((click)="copyDrawable()")
+								fa-icon([icon]="clipboardIcon")
+						label.col-1.col-form-label
+							| x
+						.col-3
+							input.form-control([(ngModel)]="drawableX" type="number")
+						label.col-1.col-form-label
+							| y
+						.col-3
+							input.form-control([(ngModel)]="drawableY" type="number")
+				
 				//- light
 				div(*ngIf="isLightEntity")
 					.row.form-group.mb-2
@@ -118,8 +164,10 @@
 					| Clear local storage
 				a.dropdown-item((click)="editorClear()" title="Remove all placed entities")
 					| Clear all entities
-				a.dropdown-item((click)="listEntities()" title="List all placed entities in console")
-					| List entities
+				a.dropdown-item((click)="listEntities(false)" title="List all placed entities in console")
+					| List entities world
+				a.dropdown-item((click)="listEntities(true)" title="List all placed entities in console")
+					| List entities screen
 				div(*ngIf="dev")
 					h6.dropdown-header Show (debugger)
 					a.dropdown-item(*ngFor="let field of showFields" (click)="toggleShow(field); $event.stopPropagation()")
@@ -128,24 +176,24 @@
 
 
 		.btn-group.ml-1
-			button.btn.btn-sm.btn-default(
+			button.btn.btn-sm(
 				[btnHighlight]="selectingEntities" (click)="toggleSelecting()" title="Select entities")
 				fa-icon([icon]="selectIcon")
 		
-			button.btn.btn-sm.btn-default(
+			button.btn.btn-sm(
 				[btnHighlight]="ignoreClientSide" (click)="toggleIgnoreClientEntities()" title="Allow client side entities")
 					fa-icon.position-relative([icon]="clientEntitiesIcon")
 			
-			button.btn.btn-sm.btn-default(
+			button.btn.btn-sm(
 				[btnHighlight]="ignoreGiantLights" (click)="toggleGiantLightsEntities()" title="Allow big lights")
 					fa-icon.position-relative([icon]="lightIcon")
 
 
 		.btn-group.ml-1
-			button.btn.btn-sm.btn-default(
+			button.btn.btn-sm(
 				[btnHighlight]="editingWayPoints" (click)="toggleWapPoints()" title="Edit waypoints")
 				fa-icon([icon]="wayPointsIcon")
-			button.btn.btn-sm.btn-default(
+			button.btn.btn-sm(
 				[btnHighlight]="liveWayPointsTimeout" (click)="liveWapPoints()" title="Live update")
 				fa-icon([icon]="wayPointLiveRefresh")
 
@@ -166,6 +214,12 @@
 				a.dropdown-item((click)="editor.brushSize = 4") 4
 				a.dropdown-item((click)="editor.brushSize = 5") 5
 				a.dropdown-item((click)="editor.brushSize = 6") 6
+				a.dropdown-item((click)="editor.brushSize = 7") 7
+				a.dropdown-item((click)="editor.brushSize = 8") 8
+				a.dropdown-item((click)="editor.brushSize = 9") 9
+				a.dropdown-item((click)="editor.brushSize = 10") 10 
+				a.dropdown-item((click)="editor.brushSize = 11") 11 
+				a.dropdown-item((click)="editor.brushSize = 20") 20
 				a.dropdown-item((click)="editor.brushSize = 25") 25
 				a.dropdown-item((click)="editor.brushSize = 50") 50
 				a.dropdown-item((click)="editor.brushSize = 100") 100

@@ -2,11 +2,12 @@ import { Injectable, NgZone } from '@angular/core';
 import { Subject, BehaviorSubject } from 'rxjs';
 import { debounce } from 'lodash';
 import {
-	EntityState, Pony, Notification, IServerActions, Season, WorldState, Holiday,
+	EntityState, Pony, Notification, IServerActions, WorldState,
 	TileSets, ChatMessage, PartyInfo, Entity, DrawOptions, Engine, defaultDrawOptions,
 	/*DoAction,*/ ChatType, WorldStateFlags, DebugFlags, MessageType, AccountSettings, Matrix4,
-	FakeEntity, SelectFlags, WorldMap, MapType, MapFlags, GraphicsQuality, WeatherDetails, Expression, Iris, ExpressionExtra, Point, Action, RoleState, InventoryObject, LeftToggleSubscription, IntractableInterface, DeathScreen
-} from '../common/interfaces';
+	FakeEntity, SelectFlags, WorldMap, MapFlags, GraphicsQuality, WeatherDetails, Expression, Iris, ExpressionExtra, Point,
+	 Action, RoleState, InventoryObject, LeftToggleSubscription, IntractableInterface, DeathScreen
+} from '../common/interfaces/interfaces';
 import {
 	clamp, lengthOfXY, setFlag, hasFlag, point, toInt, lerpColor, distance, attachDebugMethod, isErrorAlike, animateVariable,
 } from '../common/utils';
@@ -41,7 +42,7 @@ import {
 	isPonyLying, isPonySitting, setPonyState, isFacingRight,
 	isHidden, updateEntityVelocity, addChatBubble, isPonyDrunkSitting, isPonyDrunk,
 	isNpc, getSaysTime
-} from '../common/entityUtils';
+} from '../common/entities/entityUtils';
 import { vectorToDir, dirToVector, flagsToSpeed, encodeMovement, isMovingRight } from '../common/movementUtils';
 import { createDefaultButtonActions, useAction, deserializeActions, clearItemCache } from './buttonActions';
 import { ClientSocketService } from '../components/services/gameService';
@@ -56,7 +57,6 @@ import { fontSmallPal, fontSmall, fontMono } from '../common/fonts';
 import { drawText, drawOutlinedText, measureText } from '../graphics/spriteFont';
 import { initializeToys, initializeGuns } from './ponyDraw';
 import { ErrorReporter } from '../components/services/errorReporter';
-import { mockPaletteManager } from '../common/ponyInfo';
 import { timeStart, timeEnd, timingCollate, timeReset } from '../common/timing';
 import { createFrameBuffer, bindFrameBuffer, unbindFrameBuffer, disposeFrameBuffer } from '../graphics/webgl/frameBuffer';
 import { WebGL, initWebGL, disposeWebGL, initWebGLResources } from './webgl';
@@ -72,10 +72,12 @@ import { definedLocalization } from './gameUtils';
 import * as lang from './localization/langIngameNotifications';
 import { ScreenEffects } from './screenEffects';
 import { DrunkInput } from './input/drunkInput';
-import { symGameMap, symGameSelected, symModelFriends, symPalettePonyInfo, symGameSocket } from '../common/symbols';
 import { DebugArray } from '../common/utilClasses';
 import { loadAndInitSpriteSheets } from './loadSprites';
 import { WorldEditor } from './worldEditor';
+import { isCollidingPathFinder } from '../common/region';
+import { Season, Holiday, MapType } from '../common/interfaces/commonInterfaces';
+import { mockPaletteManager } from '../common/paletteManager';
 const { normalSpriteSheet, paletteSpriteSheet,  defaultPalette } = sprites;
 
 interface Minimap {
@@ -153,8 +155,8 @@ function getMovementFlag(x: number, y: number, walkKey: boolean, sprintKey: bool
 	}
 }
 
-		if (pony[symPalettePonyInfo]!) {
-			const ponyInfo = pony[symPalettePonyInfo]!;
+		if (pony.__palettePonyInfo!) {
+			const ponyInfo = pony.__palettePonyInfo!;
 export const actionButtons: { dirty: boolean; draw(): void; }[] = [];
 
 export function redrawActionButtons(force: boolean) {
@@ -185,7 +187,7 @@ export class PonyTownGame implements Game {
 	editingActions = false;
 	placeInQueue = 0;
 	time = performance.now();
-	[symGameMap] = createWorldMap();
+	__map = createWorldMap();
 	lightData = createLightData(Season.Summer, Holiday.None);
 	season = Season.Summer;
 	holiday = Holiday.None;
@@ -212,7 +214,8 @@ export class PonyTownGame implements Game {
 	onJoined = new Subject<void>();
 	onLeft = new Subject<void>();
 	onFrame = new Subject<void>();
-	onMoneyUpdate = new Subject<number>();
+	onMap = new Subject<void>();
+	__onMoneyUpdate = new Subject<number>();
 	onInterface = new Subject<IntractableInterface | undefined>();
 	onMessage = new Subject<ChatMessage>();
 	messageQueue: ChatMessage[] = [];
@@ -227,14 +230,14 @@ export class PonyTownGame implements Game {
 	loaded = false;
 	fullyLoaded = false;
 	fps = 0;
-	player: Pony | undefined = undefined;
-	playerId: number | undefined = undefined;
-	playerName: string | undefined = undefined;
-	playerInfo: string | undefined = undefined;
-	playerCharId: string | undefined = undefined;
-	playerCRC: number | undefined = undefined;
-	[symGameSelected]: Pony | undefined = undefined;
-	party: PartyInfo | undefined = undefined;
+	__player: Pony | undefined = undefined;
+	__playerId: number | undefined = undefined;
+	__playerName: string | undefined = undefined;
+	__playerInfo: string | undefined = undefined;
+	__playerCharId: string | undefined = undefined;
+	__playerCRC: number | undefined = undefined;
+	__selected: Pony | undefined = undefined;
+	__party: PartyInfo | undefined = undefined;
 	notifications: Notification[] = [];
 	camera = createSmoothCamera();
 	paletteManager = new PaletteManager();
@@ -247,10 +250,10 @@ export class PonyTownGame implements Game {
 	headTurnedOverride?: boolean;
 	stateOverride?: EntityState;
 	actions = createDefaultButtonActions();
-	mod: RoleState = RoleState.None;
+	__mod: RoleState = RoleState.None;
 	webgl?: WebGL;
 	actionsChanged = true;
-	debug: DebugFlags = {};
+	__debug: DebugFlags = {};
 	debugObj = BETA ? {
 		fpsHistory: new DebugArray(64),
 		entities: new DebugArray(64),
@@ -261,12 +264,12 @@ export class PonyTownGame implements Game {
 	whisperTo: Entity | FakeEntity | undefined = undefined;
 	findEntityFromChatLog: (id: number) => FakeEntity | undefined = () => undefined;
 	findEntityFromChatLogByName: (name: string) => FakeEntity | undefined = () => undefined;
-	drawOptions: DrawOptions = {
+	__drawOptions: DrawOptions = {
 		...defaultDrawOptions,
 	};
 	input: InputManager;
 	drunkInput: DrunkInput;
-	[symGameSocket]?: ClientSocketService;
+	__socket?: ClientSocketService;
 	canvas?: HTMLCanvasElement;
 	hover = point(0, 0);
 	drawHealthBars = true;
@@ -321,8 +324,8 @@ export class PonyTownGame implements Game {
 		presses: 0,
 		sprintActivated: false,
 	};
-	inventory: InventoryObject = emptyInventory();
-	money = 0;
+	__inventory: InventoryObject = emptyInventory();
+	__money = 0;
 	mapEditing: MapEditing;
 	placeEntity = 0;
 	placeTile = 0;
@@ -330,7 +333,7 @@ export class PonyTownGame implements Game {
 		public audio: Audio,
 		private storage: StorageService,
 		public settings: SettingsService,
-		public model: Model,
+		public __model: Model,
 		private errorReporter: ErrorReporter,
 		private zone: NgZone,
 	) {
@@ -377,8 +380,8 @@ export class PonyTownGame implements Game {
 		this.audio.musicPlayer.setVolume(this.musicVolume);
 		this.audio.ambientPlayer.setVolume(this.ambientVolume);
 
-		this.debug = storage.getJSON('debug', {});
-		this.drawOptions.error = message => errorReporter.reportError(message);
+		this.__debug = storage.getJSON('debug', {});
+		this.__drawOptions.error = message => errorReporter.reportError(message);
 		this.onActionsUpdate.subscribe(() => this.actionsChanged = true);
 
 		if (DEVELOPMENT) {
@@ -388,7 +391,7 @@ export class PonyTownGame implements Game {
 		}
 	}
 	get isConnected() {
-		return !(!this[symGameSocket] || !this[symGameSocket]!.isConnected);
+		return !(!this.__socket || !this.__socket!.isConnected);
 	}
 	get musicVolume() {
 		return this.settings.browser.musicVolume === undefined ? 50 : this.settings.browser.musicVolume;
@@ -418,11 +421,11 @@ export class PonyTownGame implements Game {
 		return (this.settings.browser.powerSaving || this.editingActions) ? (1000 / 45) : 0;
 	}
 	get engine() {
-		return BETA ? (this.debug.engine || Engine.Default) : Engine.Default;
+		return BETA ? (this.__debug.engine || Engine.Default) : Engine.Default;
 	}
 	set engine(value: Engine) {
 		if (BETA) {
-			this.debug.engine = value;
+			this.__debug.engine = value;
 			this.saveDebug();
 		}
 	}
@@ -444,8 +447,8 @@ export class PonyTownGame implements Game {
 		}
 	}
 	send<T>(action: (server: IServerActions) => T) {
-		if (this[symGameSocket] && this[symGameSocket]!.isConnected) {
-			return action(this[symGameSocket]!.server);
+		if (this.__socket && this.__socket!.isConnected) {
+			return action(this.__socket!.server);
 		} else {
 			return undefined;
 		}
@@ -459,41 +462,41 @@ export class PonyTownGame implements Game {
 		this.setZoom(scale === 5 || scale === 7 ? ++scale : scale);
 	}
 	zoomOut() {
-		let scale = Math.max(1, this.zoom - 1);
+		let scale = Math.max(MIN_SCALE, this.zoom - 1);
 		this.setZoom(scale === 5 || scale === 7 ? --scale : scale);
 	}
 	select(pony: Pony | undefined) {
-		if (this[symGameSelected] === pony)
+		if (this.__selected === pony)
 			return;
 
-		if (pony && isHidden(pony) && !this.mod)
+		if (pony && isHidden(pony) && !this.__mod)
 			return;
 
 		this.zone.run(() => {
-			if (this[symGameSelected]) {
-				this[symGameSelected]!.selected = false;
-				if (!this[symGameMap].entitiesById.has(this[symGameSelected]!.id)) {
-					this[symGameSelected]![symPalettePonyInfo] = undefined;
+			if (this.__selected) {
+				this.__selected!.selected = false;
+				if (!this.__map.__entitiesById.has(this.__selected!.id)) {
+					this.__selected!.__palettePonyInfo = undefined;
 				}
 			}
-			if (this.mod && this[symGameSelected]) {
-				this[symGameSelected]!.ex = false;
+			if (this.__mod && this.__selected) {
+				this.__selected!.ex = false;
 			}
 
-			this[symGameSelected] = pony;
+			this.__selected = pony;
 
-			if (pony && !pony.info && !pony[symPalettePonyInfo] && !isNpc(pony as Pony)) {
+			if (pony && !pony.info && !pony.__palettePonyInfo && !isNpc(pony as Pony)) {
 				this.send(server => server.select(pony.id, SelectFlags.FetchEx | SelectFlags.FetchInfo));
 			} else {
 				this.sendSelected();
 			}
-			if (this[symGameSelected]) {
-				this[symGameSelected]!.selected = true;
+			if (this.__selected) {
+				this.__selected!.selected = true;
 			}
 		});
 	}
 	private sendSelected = debounce(() => {
-		const pony = this[symGameSelected];
+		const pony = this.__selected;
 		const id = pony ? pony.id : 0;
 		if (pony && isNpc(pony))
 			return;
@@ -531,6 +534,7 @@ export class PonyTownGame implements Game {
 			this.statsText = document.createTextNode('');
 			stats.appendChild(this.statsText);
 
+
 			this.input.onReleased(UserInput.ZOOM_OUT, () => this.zoomOut());
 			this.input.onReleased(UserInput.ZOOM_IN, () => this.zoomIn());
 			this.input.onReleased(UserInput.SWITCH_BARS, () => {
@@ -543,6 +547,8 @@ export class PonyTownGame implements Game {
 			});
 			this.input.onReleased(UserInput.ZOOM_CYCLE, () => this.changeZoom());
 
+
+			this.input.onPressed(UserInput.OPEN_MAP, () => this.onMap.next());
 			this.input.onPressed(UserInput.OPEN_CHAT, () => this.onChat.next());
 			this.input.onPressed(UserInput.ESCAPE, () => this.escape());
 			this.input.onPressed(UserInput.TOGGLE_CHAT, () => this.onToggleOverrideChatLog.next(undefined));
@@ -552,15 +558,15 @@ export class PonyTownGame implements Game {
 			this.input.onPressed(UserInput.BOOP, () => boopAction(this));
 			//	forbids booping on gamepad and mobiles when holding hammer
 			this.input.onPressed(UserInput.TOUCH_SECOND_CLICK, () => {
-				if (!(this.player && this.player.hold === placeEntitiesTool.type)) {
+				if (!(this.__player && this.__player.hold === placeEntitiesTool.type)) {
 					boopAction(this);
 				}
 			});
 			this.input.onPressed(UserInput.INTERACT, () => {
 				if (!this.attack()) {
-					const holdingPlaceTool = this.player && this.player.hold === placeEntitiesTool.type && this.canEditMap;
-					const holdingToggleWallsTool = this.player && this.player.hold === changeWallsTool.type && this.canEditMap;
-					const holdingTileChangeTool = this.player && this.player.hold === changeTileTool.type && this.canEditMap;
+					const holdingPlaceTool = this.__player && this.__player.hold === placeEntitiesTool.type && this.canEditMap;
+					const holdingToggleWallsTool = this.__player && this.__player.hold === changeWallsTool.type && this.canEditMap;
+					const holdingTileChangeTool = this.__player && this.__player.hold === changeTileTool.type && this.canEditMap;
 					if (holdingPlaceTool) {
 						this.mapEditing.changePlaceEntity(false);
 					} else if (holdingToggleWallsTool) {
@@ -616,10 +622,10 @@ export class PonyTownGame implements Game {
 			});
 			// building tools
 			this.input.onReleased(UserInput.TOOL_TILE, () => {
-				if (holdableMap.has(this.player!.hold) || this.settings.browser.disableHouseToolsShortcuts)
+				if (holdableMap.has(this.__player!.hold) || this.settings.browser.disableHouseToolsShortcuts)
 					return;
 
-				if (this.player!.hold !== changeTileTool.type) {
+				if (this.__player!.hold !== changeTileTool.type) {
 					this.send(server => server.action(Action.SwitchToTileTool));
 					this.showSystemMessage(definedLocalization.get(lang.lShovel));
 				} else {
@@ -627,9 +633,9 @@ export class PonyTownGame implements Game {
 				}
 			});
 			this.input.onReleased(UserInput.TOOL_PLACE_ENTITIES, () => {
-				if (holdableMap.has(this.player!.hold) || this.settings.browser.disableHouseToolsShortcuts)
+				if (holdableMap.has(this.__player!.hold) || this.settings.browser.disableHouseToolsShortcuts)
 					return;
-				if (this.player!.hold !== placeEntitiesTool.type) {
+				if (this.__player!.hold !== placeEntitiesTool.type) {
 					this.send(server => server.action(Action.SwitchToPlaceTool));
 					this.showSystemMessage(definedLocalization.get(lang.lHammer));
 				} else {
@@ -637,9 +643,9 @@ export class PonyTownGame implements Game {
 				}
 			});
 			this.input.onReleased(UserInput.TOOL_SWITCH_OBJECT_TYPE, () => {
-				if (holdableMap.has(this.player!.hold) || this.settings.browser.disableHouseToolsShortcuts)
+				if (holdableMap.has(this.__player!.hold) || this.settings.browser.disableHouseToolsShortcuts)
 					return;
-				if (this.player!.hold !== colorEntitiesTool.type) {
+				if (this.__player!.hold !== colorEntitiesTool.type) {
 					this.send(server => server.action(Action.SwitchToColorEntitiesTool));
 					this.showSystemMessage(definedLocalization.get(lang.lScrewdriver));
 				} else {
@@ -647,9 +653,9 @@ export class PonyTownGame implements Game {
 				}
 			});
 			this.input.onReleased(UserInput.TOOL_CHANGE_WALLS, () => {
-				if (holdableMap.has(this.player!.hold) || this.settings.browser.disableHouseToolsShortcuts)
+				if (holdableMap.has(this.__player!.hold) || this.settings.browser.disableHouseToolsShortcuts)
 					return;
-				if (this.player!.hold !== changeWallsTool.type) {
+				if (this.__player!.hold !== changeWallsTool.type) {
 					this.send(server => server.action(Action.SwitchToChangeWallsTool));
 					this.showSystemMessage(definedLocalization.get(lang.lSaw));
 				} else {
@@ -657,27 +663,27 @@ export class PonyTownGame implements Game {
 				}
 			});
 			this.input.onReleased(UserInput.TOOL_MOVE_ENTITIES, () => {
-				if (holdableMap.has(this.player!.hold) || this.settings.browser.disableHouseToolsShortcuts)
+				if (holdableMap.has(this.__player!.hold) || this.settings.browser.disableHouseToolsShortcuts)
 					return;
-				if (this.player!.hold !== moveEntitiesTool.type) {
-					if (this.player!.hold !== cloneEntitiesTool.type) {
+				if (this.__player!.hold !== moveEntitiesTool.type) {
+					if (this.__player!.hold !== cloneEntitiesTool.type) {
 						this.send(server => server.action(Action.SwitchToMoveEntitiesTool));
 						this.showSystemMessage(definedLocalization.get(lang.lCrowbar));
 					} else {
 						this.send(server => server.action(Action.Remove));
 					}
 				}
-				if (this.player!.hold === moveEntitiesTool.type) {
-					if (holdableMap.has(this.player!.hold) || this.settings.browser.disableHouseToolsShortcuts)
+				if (this.__player!.hold === moveEntitiesTool.type) {
+					if (holdableMap.has(this.__player!.hold) || this.settings.browser.disableHouseToolsShortcuts)
 						return;
 					this.send(server => server.action(Action.SwitchToCloneEntitiesTool));
 					this.showSystemMessage(definedLocalization.get(lang.lWand));
 				}
 			});
 			this.input.onReleased(UserInput.TOOL_REMOVE_ENTITIES, () => {
-				if (holdableMap.has(this.player!.hold) || this.settings.browser.disableHouseToolsShortcuts)
+				if (holdableMap.has(this.__player!.hold) || this.settings.browser.disableHouseToolsShortcuts)
 					return;
-				if (this.player!.hold !== removeEntitiesTool.type) {
+				if (this.__player!.hold !== removeEntitiesTool.type) {
 					this.send(server => server.action(Action.SwitchToRemoveEntitiesTool));
 					this.showSystemMessage(definedLocalization.get(lang.lBroom));
 				} else {
@@ -760,11 +766,11 @@ export class PonyTownGame implements Game {
 		this.mapEditing.setupDraw();
 	}
 	leave() {
-		if (this[symGameSocket]) {
-			if (this[symGameSocket]!.isConnected) {
-				this[symGameSocket]!.server.leave();
+		if (this.__socket) {
+			if (this.__socket!.isConnected) {
+				this.__socket!.server.leave();
 			} else {
-				this[symGameSocket]!.disconnect();
+				this.__socket!.disconnect();
 			}
 		}
 		this.clearPingTimeout();
@@ -779,7 +785,7 @@ export class PonyTownGame implements Game {
 		this.ping();
 		this.connectedTime = Math.round(performance.now());
 		this.onJoined.next();
-		//this.audio.initMusicTrack(this.season, this.holiday, this[symGameMap].type, this[symGameMap].state.weather);
+		//this.audio.initMusicTrack(this.season, this.holiday, this.map.type, this.map.state.weather);
 		//this.audio.playOrSwitchToRandomTrackAll();
 		clearItemCache();
 	}
@@ -790,12 +796,12 @@ export class PonyTownGame implements Game {
 		this.input.clear();
 	}
 	private escape() {
-		if (this[symGameSocket] && !this.onCancel()) {
+		if (this.__socket && !this.onCancel()) {
 			this.select(undefined);
 		}
 	}
 	backspace() {
-		if (this.player && this.player.says !== undefined) {
+		if (this.__player && this.__player.says !== undefined) {
 			this.send(server => server.say(0, '.', ChatType.Dismiss));
 		}
 	}
@@ -862,24 +868,24 @@ export class PonyTownGame implements Game {
 		}
 	}
 	release() {
-		this.model.updatePonyObjectState(this);
+		this.__model.updatePonyObjectState(this);
 		this.settings.saving(() => false);
 		this.loaded = false;
 		this.fullyLoaded = false;
-		this.player = undefined;
-		this[symGameSelected] = undefined;
-		this.party = undefined;
+		this.__player = undefined;
+		this.__selected = undefined;
+		this.__party = undefined;
 		this.headTurnedOverride = undefined;
 		this.stateOverride = undefined;
 		this.notifications = [];
-		this[symGameMap] = createWorldMap();
+		this.__map = createWorldMap();
 		this.camera = createSmoothCamera();
 		this.frozen = false;
 		this.triggerDeadScreen();
 
-		if (this[symGameSocket]) {
-			this[symGameSocket]!.disconnect();
-			this[symGameSocket] = undefined;
+		if (this.__socket) {
+			this.__socket!.disconnect();
+			this.__socket = undefined;
 		}
 
 		this.audio.destroy();
@@ -899,13 +905,13 @@ export class PonyTownGame implements Game {
 		this.element = document.getElementById('app-game')!;
 		this.settings.saving(settings => (saveSettingsDebounced(settings), true));
 		this.lastChatMessageType = ChatType.Say;
-		this[symGameSelected] = undefined;
-		this.party = undefined;
-		this[symGameSocket] = socket;
+		this.__selected = undefined;
+		this.__party = undefined;
+		this.__socket = socket;
 		this.audio.musicPlayer.setVolume(this.musicVolume);
 		this.audio.ambientPlayer.setVolume(this.ambientVolume);
 		// this.audio.play();
-		this.mod = mod;
+		this.__mod = mod;
 		this.nextFriendsCRC = performance.now() + 5 * SECOND;
 
 		if (DEVELOPMENT) {
@@ -927,8 +933,20 @@ export class PonyTownGame implements Game {
 		delta *= this.deltaMultiplier;
 
 		this.nextHartBeat += delta;
+
+		if (BETA && this.input.shift && this.input.alt && this.input.wheelY) {
+			this.zoom += this.input.wheelY * 0.1;
+			this.zoom = clamp(this.zoom, 0.01, 256);
+			if (this.__player) {
+				centerCameraOn(this.camera.animator, this.__player);
+				centerCameraOn(this.camera.calc, this.__player);
+				centerCameraOn(this.camera.current, this.__player);
+			}
+			this.animateCamera();
+		}
+
 		// emulate heart beat when player health is under 10
-		if (this.player && !this.player.dead && this.player.healthBar && this.player.healthBar.health < 10) {
+		if (this.__player && !this.__player.dead && this.__player.healthBar && this.__player.healthBar.health < 10) {
 			if (this.nextHartBeat > HEARTBEATS[this.heartBeatIndex].time) {
 				const d = HEARTBEATS[this.heartBeatIndex].d;
 				if (d) {
@@ -947,9 +965,9 @@ export class PonyTownGame implements Game {
 			this.camera.current.shiftRatio = Math.max(0, this.camera.current.shiftRatio - shiftSpeed);
 		}
 
-		updateMap(this[symGameMap], delta);
+		updateMap(this.__map, delta);
 
-		if (!this[symGameSocket] || !this[symGameSocket]!.isConnected || !this.element)
+		if (!this.__socket || !this.__socket!.isConnected || !this.element)
 			return;
 
 		this.updateGameTime(delta);
@@ -964,10 +982,10 @@ export class PonyTownGame implements Game {
 			this.animateCamera();
 		}
 
-		const player = this.player;
+		const player = this.__player;
 		const camera = this.camera.current;
 		const input = this.input;
-		const server = this[symGameSocket]!.server;
+		const server = this.__socket!.server;
 
 		restorePlayerPosition();
 
@@ -1009,7 +1027,7 @@ export class PonyTownGame implements Game {
 				this.sprintActivator.sprintActivated = false;
 			}
 
-			const canWalk = this.frozen || this.player?.dead ? false : !this.input.isDisableWalking;
+			const canWalk = this.frozen || this.__player?.dead ? false : !this.input.isDisableWalking;
 			const sprintKey = input.isPressed(UserInput.SPRINT);
 			const shift = input.isPressed(UserInput.TROT_OR_WALK);
 			this.drunkInput.run();
@@ -1042,14 +1060,14 @@ export class PonyTownGame implements Game {
 			}
 
 			if ((vx || vy) && (isPonySitting(player) || isPonyDrunkSitting(player) || isPonyLying(player))) {
-				if (this.player && isPonyDrunk(this.player)) {
+				if (this.__player && isPonyDrunk(this.__player)) {
 					player.state = setPonyState(player.state, EntityState.PonyDrunkStanding);
 				} else {
 					player.state = setPonyState(player.state, EntityState.PonyStanding);
 				}
 			}
 
-			updateEntityVelocity(this[symGameMap], player, vx, vy);
+			updateEntityVelocity(this.__map, player, vx, vy);
 
 			const facingRight = isFacingRight(player);
 			const right = isMovingRight(vx, facingRight);
@@ -1060,7 +1078,7 @@ export class PonyTownGame implements Game {
 				this.rightOverride = right;
 			}
 
-			updateCamera(camera, player, this[symGameMap]);
+			updateCamera(camera, player, this.__map);
 
 			const scale = this.getPixelScale();
 			const clicked = screenToWorld(this.camera.animator, point(input.pointerX / scale, input.pointerY / scale));
@@ -1113,7 +1131,7 @@ export class PonyTownGame implements Game {
 		}
 
 		if (player) {
-			updateCamera(camera, player, this[symGameMap]);
+			updateCamera(camera, player, this.__map);
 		}
 
 		if (this.resizedCamera) {
@@ -1122,15 +1140,15 @@ export class PonyTownGame implements Game {
 		}
 
 		if (player && !player.dead) {
-			updateEntitiesCoverLifted(this[symGameMap], player, !!this.settings.account.seeThroughObjects, delta);
-			updateEntitiesWithNames(this[symGameMap], this.hover, player);
-			updateEntitiesTriggers(this[symGameMap], player, this);
+			updateEntitiesCoverLifted(this.__map, player, !!this.settings.account.seeThroughObjects, delta);
+			updateEntitiesWithNames(this.__map, this.hover, player);
+			updateEntitiesTriggers(this.__map, player, this);
 		}
 
 		input.end();
 
 		if (this.nextFriendsCRC < now) {
-			this.send(server => server.actionParam(Action.FriendsCRC, this.model.computeFriendsCRC()));
+			this.send(server => server.actionParam(Action.FriendsCRC, this.__model.computeFriendsCRC()));
 			this.nextFriendsCRC = now + 15 * MINUTE;
 		}
 
@@ -1146,8 +1164,8 @@ export class PonyTownGame implements Game {
 		TIMING && timeEnd();
 
 		if (DEVELOPMENT && LOG_POSITION) {
-			if (this.player) {
-				this.positions.push({ x: this.player.x, y: this.player.y, moved });
+			if (this.__player) {
+				this.positions.push({ x: this.__player.x, y: this.__player.y, moved });
 			}
 		}
 	}
@@ -1169,10 +1187,10 @@ export class PonyTownGame implements Game {
 		this.timeSize += delta;
 
 		if (this.timeSize > 1) {
-			this.sent = 8 * this[symGameSocket]!.sentSize / this.timeSize / 1024;
-			this.recv = 8 * this[symGameSocket]!.receivedSize / this.timeSize / 1024;
-			this[symGameSocket]!.sentSize = 0;
-			this[symGameSocket]!.receivedSize = 0;
+			this.sent = 8 * this.__socket!.sentSize / this.timeSize / 1024;
+			this.recv = 8 * this.__socket!.receivedSize / this.timeSize / 1024;
+			this.__socket!.sentSize = 0;
+			this.__socket!.receivedSize = 0;
 			this.timeSize = 0;
 		}
 	}
@@ -1198,25 +1216,25 @@ export class PonyTownGame implements Game {
 
 		this.updateTileSets();
 
-		if (this.model[symModelFriends]) {
-			for (const friend of this.model[symModelFriends]!) {
+		if (this.__model.__friends) {
+			for (const friend of this.__model.__friends!) {
 				friend.actualName = filterEntityName(this, friend.name, friend.nameBad) || '';
 			}
 		}
 		this.forceClear();
 	}
 	setPlayer(player: Pony) {
-		this.player = player;
+		this.__player = player;
 		centerCameraOn(this.camera.current, player);
-		updateCamera(this.camera.current, player, this[symGameMap]);
+		updateCamera(this.camera.current, player, this.__map);
 		this.animateCamera();
 		this.screenEffects.onOptionsUpdate(true);
 		this.send(server => server.loaded());
 		this.triggerDeadScreen();
-		this.model.updatePonyObjectState(this);
+		this.__model.updatePonyObjectState(this);
 	}
 	setupMap() {
-		this.bg = colorToFloatArray(getTileColor(this[symGameMap].defaultTile, this.season));
+		this.bg = colorToFloatArray(getTileColor(this.__map.defaultTile, this.season));
 		this.updateTileSets();
 		this.forceClear();
 
@@ -1229,16 +1247,16 @@ export class PonyTownGame implements Game {
 			TODO: find a way to validate tracks?
 		*/
 		try {
-			this.audio.initTracks(this.season, this.holiday, this[symGameMap].type, this[symGameMap].state.weather);
+			this.audio.initTracks(this.season, this.holiday, this.__map.type, this.__map.state.weather);
 		} catch (error) {
-			if (this.model.account && this.model.account.roles && this.model.account.roles.includes('dev')) {
+			if (this.__model.__account && this.__model.__account.roles && this.__model.__account.roles.includes('dev')) {
 				console.error(error);
 				alert('Unable to load one of the audio files!');
 			}
 		}
 	}
 	private updateTileSets() {
-		this.tileSets = updateTileSets(this.paletteManager, this.tileSets, this.season, this[symGameMap].type);
+		this.tileSets = updateTileSets(this.paletteManager, this.tileSets, this.season, this.__map.type);
 	}
 	draw() {
 		redrawActionButtons(this.actionsChanged);
@@ -1268,17 +1286,17 @@ export class PonyTownGame implements Game {
 			if (BETA) {
 				this.debugObj!.fpsHistory.push(this.drawFps);
 				this.debugObj!.drawEntities.push(this.entitiesDrawn);
-				this.debugObj!.entities.push(this[symGameMap].entities.length);
-				this.debugObj!.lightEntities.push(this[symGameMap].entitiesLight.length);
+				this.debugObj!.entities.push(this.__map.__entities.length);
+				this.debugObj!.lightEntities.push(this.__map.__entitiesLight.length);
 			}
 		}
 
 
 		let ghosting: number | undefined = undefined;
-		if (this.isConnected && this.settings.browser.screenEffects && this.settings.browser.graphicsQuality !== GraphicsQuality.Low && this.player && this.player.ghosting && this.player.ghosting > 0) {
+		if (this.isConnected && this.settings.browser.screenEffects && this.settings.browser.graphicsQuality !== GraphicsQuality.Low && this.__player && this.__player.ghosting && this.__player.ghosting > 0) {
 			const minTransparency = 0.05;
 			const maxTransparency = 0.20;
-			ghosting = maxTransparency + minTransparency - (((this.player.ghosting - 1) * (maxTransparency - minTransparency) / (MAX_GHOSTING - 1)) + minTransparency);
+			ghosting = maxTransparency + minTransparency - (((this.__player.ghosting - 1) * (maxTransparency - minTransparency) / (MAX_GHOSTING - 1)) + minTransparency);
 			const expectedFps = 60;
 			const clampedFps = clamp(this.drawFps, 5 , 240);
 			ghosting = clamp(0 + (ghosting / (clampedFps / expectedFps)), 0.045, maxTransparency );
@@ -1298,12 +1316,13 @@ export class PonyTownGame implements Game {
 		let lightColor = WHITE;
 		let shadowColor = 0;
 
-		switch (this[symGameMap].type) {
+		switch (this.__map.type) {
 			case MapType.Cave:
 				lightColor = CAVE_LIGHT;
 				shadowColor = CAVE_SHADOW;
 				break;
 			case MapType.Stable:
+			case MapType.Interior:
 				lightColor = STABLE_LIGHT;
 				shadowColor = STABLE_SHADOW;
 				break;
@@ -1336,18 +1355,18 @@ export class PonyTownGame implements Game {
 
 		colorToExistingFloatArray(light, lightColor);
 
-		const drawOptions = this.drawOptions;
+		const drawOptions = this.__drawOptions;
 		drawOptions.gameTime = this.time;
 		drawOptions.lightColor = lightColor;
 		drawOptions.shadowColor = shadowColor;
-		drawOptions.drawHidden = !!this.mod;
+		drawOptions.__drawHidden = !!this.__mod;
 		drawOptions.season = this.season;
 		drawOptions.holiday = this.holiday;
 		drawOptions.renderItems = !this.settings.account.disableInvItemRendering;
 		drawOptions.ghosting = ghosting || undefined;
 
 		if (DEVELOPMENT || BETA) {
-			drawOptions.debug = this.debug;
+			drawOptions.__debug = this.__debug;
 		}
 
 		if (DEVELOPMENT || BETA) {
@@ -1361,12 +1380,12 @@ export class PonyTownGame implements Game {
 		TIMING && timeEnd();
 
 		TIMING && timeStart('ensureAllVisiblePon...');
-		ensureAllVisiblePoniesAreDecoded(this[symGameMap], camera, this.paletteManager);
+		ensureAllVisiblePoniesAreDecoded(this.__map, camera, this.paletteManager);
 		TIMING && timeEnd();
 
 		TIMING && timeStart('commit+invalidatePalettes');
 		if (this.paletteManager.commit(gl)) {
-			invalidatePalettes(this[symGameMap].entitiesDrawable);
+			invalidatePalettes(this.__map.__entitiesDrawable);
 		}
 		TIMING && timeEnd();
 
@@ -1412,7 +1431,7 @@ export class PonyTownGame implements Game {
 			gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
 			gl.clear(gl.COLOR_BUFFER_BIT);
 			gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-			this.drawMap(this.webgl, this[symGameMap], this.viewMatrix, mapDrawingColor, drawOptions);
+			this.drawMap(this.webgl, this.__map, this.viewMatrix, mapDrawingColor, drawOptions);
 			TIMING && timeEnd();
 		}
 		else {
@@ -1434,7 +1453,7 @@ export class PonyTownGame implements Game {
 				gl.clear(clearMask);
 			}
 			gl.viewport(0, 0, width, height);
-			this.drawMap(this.webgl, this[symGameMap], this.viewMatrix, mapDrawingColor, drawOptions);
+			this.drawMap(this.webgl, this.__map, this.viewMatrix, mapDrawingColor, drawOptions);
 
 			gl.depthMask(false);
 			TIMING && timeEnd();
@@ -1452,7 +1471,7 @@ export class PonyTownGame implements Game {
 				gl.uniformMatrix4fv(lightShader.uniforms.transform, false, this.viewMatrix);
 				gl.uniform4fv(lightShader.uniforms.lighting, white);
 				spriteBatch.begin();
-				this.lightEntitiesDrawn = drawEntityLights(spriteBatch, this[symGameMap].entitiesLight, camera, drawOptions);
+				this.lightEntitiesDrawn = drawEntityLights(spriteBatch, this.__map.__entitiesLight, camera, drawOptions);
 				spriteBatch.end();
 
 				if (useDepthBuffer) {
@@ -1465,7 +1484,7 @@ export class PonyTownGame implements Game {
 					normalSpriteSheet.texture!.width, normalSpriteSheet.texture!.height);
 				bindTexture(gl, 0, normalSpriteSheet.texture);
 				spriteBatch.begin();
-				this.lightSpriteEntitiesDrawn = drawEntityLightSprites(spriteBatch, this[symGameMap].entitiesLightSprite, camera, drawOptions);
+				this.lightSpriteEntitiesDrawn = drawEntityLightSprites(spriteBatch, this.__map.__entitiesLightSprite, camera, drawOptions);
 				spriteBatch.end();
 				gl.depthFunc(gl.ALWAYS);
 				if (isWebGL2(gl)) {
@@ -1538,15 +1557,15 @@ export class PonyTownGame implements Game {
 		paletteBatch.begin();
 
 		if (this.drawHealthBars && !this.settings.account.ignoreAllChats) {
-			drawHealthBars(paletteBatch, this[symGameMap].entitiesWithHealth, this.player, this.camera.animator, palettes, !!this.mod);
+			drawHealthBars(paletteBatch, this.__map.__entitiesWithHealth, this.__player, this.camera.animator, palettes, !!this.__mod);
 		}
 		if (!this.hideText) {
 			drawNames(
-				paletteBatch, this[symGameMap].entitiesWithNames, this.player, this.party, camera, this.hover, !!this.mod, palettes, this.drawHealthBars);
-			drawAlwaysVisibleTags(paletteBatch, this[symGameMap].entitiesWithAlwaysVisibleTags, this[symGameMap].entitiesWithHealth,camera, palettes, this.hover, this.drawHealthBars);
+				paletteBatch, this.__map.__entitiesWithNames, this.__player, this.__party, camera, this.hover, !!this.__mod, palettes, this.drawHealthBars);
+			drawAlwaysVisibleTags(paletteBatch, this.__map.__entitiesWithAlwaysVisibleTags, this.__map.__entitiesWithHealth,camera, palettes, this.hover, this.drawHealthBars);
 			drawChat(
-				paletteBatch, this[symGameMap].entitiesWithChat, camera, !!this.mod, palettes, !!this.settings.account.ignorePublicChat,
-				paletteBatch, [this.player], camera, !!this.mod, palettes, !!this.settings.account.ignorePublicChat,
+				paletteBatch, this.__map.__entitiesWithChat, camera, !!this.__mod, palettes, !!this.settings.account.ignorePublicChat,
+				paletteBatch, [this.__player], camera, !!this.__mod, palettes, !!this.settings.account.ignorePublicChat,
 		}
 
 		if (!this.isConnected) {
@@ -1557,16 +1576,16 @@ export class PonyTownGame implements Game {
 			} else {
 				this.drawMessage(this.webgl, definedLocalization.get(lang.lLoading));
 			}
-		} else if (this[symGameSocket] && (performance.now() - this[symGameSocket]!.lastPacket) > CONNECTION_ISSUE_TIMEOUT) {
+		} else if (this.__socket && (performance.now() - this.__socket!.lastPacket) > CONNECTION_ISSUE_TIMEOUT) {
 			// this.drawMessage('Connection issues...');
 		}
 
-		if (BETA && this.debug.showInfo) {
+		if (BETA && this.__debug.showInfo) {
 			try {
 				const scale = this.getPixelScale();
 				const x = this.input.pointerX / scale + 7;
 				const y = this.input.pointerY / scale;
-				const height = getMapHeightAt(this[symGameMap], this.hover.x, this.hover.y, this.time);
+				const height = getMapHeightAt(this.__map, this.hover.x, this.hover.y, this.time);
 				const xx = toWorldX(x + this.camera.current.x);
 				const yy = toWorldY(y + this.camera.current.y);
 				drawText(paletteBatch, `X: ${(xx).toFixed(2)}`, fontSmallPal, BLACK, x, y);
@@ -1591,7 +1610,7 @@ export class PonyTownGame implements Game {
 			const screenX = toScreenX(x) - camera.x;
 			const screenY = toScreenY(y) - camera.actualY;
 
-			if (x >= 0 && y >= 0 && x < this[symGameMap].width && y < this[symGameMap].height) {
+			if (x >= 0 && y >= 0 && x < this.__map.width && y < this.__map.height) {
 				if (dx > dy) {
 					if ((dx + dy) < 1) {
 						paletteBatch.drawSprite(sprites.wall_h_placeholder.color, color, palette, screenX, screenY - 15);
@@ -1636,26 +1655,26 @@ export class PonyTownGame implements Game {
 				}
 			}
 
-			if (this.player) {
-				spriteBatch.drawRect(RED, Math.floor(this.player.x), Math.floor(this.player.y), 1, 1);
+			if (this.__player) {
+				spriteBatch.drawRect(RED, Math.floor(this.__player.x), Math.floor(this.__player.y), 1, 1);
 			}
 
 			spriteBatch.restore();
 			spriteBatch.end();
 		}
 
-		if (BETA && this.debug.showRegions && this.player) {
+		if (BETA && this.__debug.showRegions && this.__player) {
 			gl.uniform2f(spriteShaderWithColor.uniforms.textureSize,
 				normalSpriteSheet.texture!.width, normalSpriteSheet.texture!.height);
 			bindTexture(gl, 0, normalSpriteSheet.texture);
 			spriteBatch.begin();
-			drawDebugRegions(spriteBatch, this[symGameMap], this.player, this.camera);
+			drawDebugRegions(spriteBatch, this.__map, this.__player, this.camera);
 			spriteBatch.end();
 		}
 
 		const showFPS = !!this.settings.browser.showFps;
-		const showPalette = BETA && this.debug.showPalette;
-		const showGraph = BETA && this.debug.showGraph;
+		const showPalette = BETA && this.__debug.showPalette;
+		const showGraph = BETA && this.__debug.showGraph;
 		const showAdditionalStats = false;
 
 		if (showFPS || showPalette || showAdditionalStats || showGraph) {
@@ -1684,9 +1703,9 @@ export class PonyTownGame implements Game {
 			if (showAdditionalStats) {
 				const width = gl.drawingBufferWidth / (ratio * scale);
 				const text =
-					`entities ${this.entitiesDrawn}/${this[symGameMap].entitiesDrawable.length}\n` +
-					`light enitities ${this.lightEntitiesDrawn}/${this[symGameMap].entitiesLight.length}\n` +
-					`light sprite entities ${this.lightSpriteEntitiesDrawn}/${this[symGameMap].entitiesLightSprite.length}`;
+					`entities ${this.entitiesDrawn}/${this.__map.__entitiesDrawable.length}\n` +
+					`light enitities ${this.lightEntitiesDrawn}/${this.__map.__entitiesLight.length}\n` +
+					`light sprite entities ${this.lightSpriteEntitiesDrawn}/${this.__map.__entitiesLightSprite.length}`;
 				const size = measureText(text, fontMono);
 				const x = width - Math.max(160, size.w);
 				const y = 26;
@@ -1697,7 +1716,7 @@ export class PonyTownGame implements Game {
 			spriteBatch.restore();
 			spriteBatch.end();
 
-			if ((DEVELOPMENT || BETA) && this.debug.showGraph) {
+			if ((DEVELOPMENT || BETA) && this.__debug.showGraph) {
 				drawDebugGraph(this);
 			}
 
@@ -1721,7 +1740,7 @@ export class PonyTownGame implements Game {
 
 			TIMING && timeEnd();
 		}
-		if (BETA && this.debug.detailedInfo) {
+		if (BETA && this.__debug.detailedInfo) {
 			ortho(this.fboMatrix, 0, gl.drawingBufferWidth / ratio, gl.drawingBufferHeight / ratio, 0, 0, 1000, false);
 			gl.uniformMatrix4fv(spriteShaderWithColor.uniforms.transform, false, this.fboMatrix);
 			gl.uniform2f(spriteShaderWithColor.uniforms.textureSize,
@@ -1756,9 +1775,9 @@ export class PonyTownGame implements Game {
 		const mapPaletteShader = options.useDepthBuffer ? paletteShaderWithDepth : paletteShader;
 
 		TIMING && timeStart('drawMap');
-		if (this.tileSets && this.player) {
-			const playerScreenX = toScreenX(this.player.x);
-			const playerScreenY = toScreenYWithZ(this.player.y - 0.85, this.player.z);
+		if (this.tileSets && this.__player) {
+			const playerScreenX = toScreenX(this.__player.x);
+			const playerScreenY = toScreenYWithZ(this.__player.y - 0.85, this.__player.z);
 			const playerX = playerScreenX * viewMatrix[0] + playerScreenY * viewMatrix[4] + viewMatrix[12];
 			const playerY = playerScreenX * viewMatrix[1] + playerScreenY * viewMatrix[5] + viewMatrix[13];
 			const actualZoom = this.zoom * integerPixelRatio();
@@ -1776,13 +1795,13 @@ export class PonyTownGame implements Game {
 			bindTexture(gl, 1, this.paletteManager.texture);
 			paletteBatch.begin();
 			this.entitiesDrawn = drawMap(
-				paletteBatch, map, camera, this.player, options, this.tileSets, this.editor.selectedEntities);
-			if (DEVELOPMENT && this.drawOptions.debug.showHeightmap) {
-				(this.weatherHandler as any).rainHandler.drawDebug(paletteBatch, this[symGameMap], camera);
+				paletteBatch, map, camera, this.__player, options, this.tileSets, this.editor.selectedEntities);
+			if (DEVELOPMENT && this.__drawOptions.__debug.showHeightmap) {
+				(this.weatherHandler as any).rainHandler.drawDebug(paletteBatch, this.__map, camera);
 			}
 			paletteBatch.end();
 
-			this.mapEditing.draw(mapPaletteShader, this.webgl!, this.drawOptions, this.time);
+			this.mapEditing.draw(mapPaletteShader, this.webgl!, this.__drawOptions, this.time);
 			this.mapEditing.drawOverlays(this.webgl!.paletteBatch);
 			// if (this.highlightEntity && this.highlightEntity.draw) {
 			// 	if (this.highlightEntity.unavailable) {
@@ -1798,6 +1817,10 @@ export class PonyTownGame implements Game {
 		this.clearCanvas = false;
 		TIMING && timeEnd();
 	}
+	isCollidingPathFinder(x: number, y: number) {
+		return isCollidingPathFinder(x, y, this.__map);
+	}
+
 	private updateCameraShift() {
 		if (isUsingTouch) {
 			const isKeyboardOpen = !!document.activeElement && /input/i.test(document.activeElement.tagName);
@@ -1886,10 +1909,10 @@ export class PonyTownGame implements Game {
 	announce(announcement: string) {
 		this.announcements.next(announcement);
 	}
-		if (this.player?.dead)
+		if (this.__player?.dead)
 			return;
 	saveDebug() {
-		this.storage.setJSON('debug', this.debug);
+		this.storage.setJSON('debug', this.__debug);
 	}
 	forceClear() {
 		this.clearCanvas = true;
@@ -1905,26 +1928,26 @@ export class PonyTownGame implements Game {
 	}
 
 	get canEditMap() {
-		if (hasFeatureFlag('editor') && this.mod) {
+		if (hasFeatureFlag('editor') && this.__mod) {
 			return true;
 		}
-		if (hasFlag(this[symGameMap].flags, MapFlags.EditableEntitiesFire)) {
+		if (hasFlag(this.__map.flags, MapFlags.EditableEntitiesFire)) {
 			return true;
 		}
-		if (hasFlag(this[symGameMap].flags, MapFlags.EditableEntities)) {
+		if (hasFlag(this.__map.flags, MapFlags.EditableEntities)) {
 			return true;
 		}
-		if (hasFlag(this[symGameMap].flags, MapFlags.EditableTiles)) {
+		if (hasFlag(this.__map.flags, MapFlags.EditableTiles)) {
 			return true;
 		}
-		if (hasFlag(this[symGameMap].flags, MapFlags.EditableWalls)) {
+		if (hasFlag(this.__map.flags, MapFlags.EditableWalls)) {
 			return true;
 		}
 		return false;
 	}
 
 	hasEditableFlag(mapFlags: MapFlags) {
-		return hasFlag(this[symGameMap].flags, mapFlags);
+		return hasFlag(this.__map.flags, mapFlags);
 	}
 
 	private updateStatsText() {
@@ -1953,8 +1976,8 @@ export class PonyTownGame implements Game {
 					const sent = this.sent.toFixed();
 					const recv = this.recv.toFixed();
 					const drawn = this.entitiesDrawn;
-					const total = this[symGameMap].entities.length;
-					const ponies = this[symGameMap].entities.reduce((sum, e) => sum + (e.type === PONY_TYPE ? 1 : 0), 0);
+					const total = this.__map.__entities.length;
+					const ponies = this.__map.__entities.reduce((sum, e) => sum + (e.type === PONY_TYPE ? 1 : 0), 0);
 					const extra = DEVELOPMENT ? `(${drawn}/${total}) ${tris} tris, ${flush} flush, ${this.audio.musicPlayer.trackName} ${this.audio.ambientPlayer.trackName}` : version;
 					const gl2 = isWebGL2(gl) ? ' WebGL2' : '';
 					const engine = this.engine === Engine.Default ? '' : Engine[this.engine].toUpperCase();
@@ -1962,8 +1985,8 @@ export class PonyTownGame implements Game {
 					const low = this.disableLighting ? ' LOW' : '';
 					const extraStats = this.extraStats;
 					const palSize = ` pal ${this.paletteManager.textureSize}`;
-					const x = this.player && Math.round(this.player.x) || 0;
-					const y = this.player && Math.round(this.player.y) || 0;
+					const x = this.__player && Math.round(this.__player.x) || 0;
+					const y = this.__player && Math.round(this.__player.y) || 0;
 					value = `${extraStats}${engine} ${fps} fps ping ${this.lastPing} ms ${sent}/${recv} kb/s ${ponies} ` +
 						`ponies ${extra}${gl2}${low}${palSize}, cords: (x:${x} y:${y})`.trim();
 				}
@@ -2023,29 +2046,29 @@ export class PonyTownGame implements Game {
 		});
 	}
 	triggerDeadScreen(reason?: string) {
-		if (this.player) {
+		if (this.__player) {
 			if (reason) {
 				this.vibrate(SECOND);
 				this.onDeath.next({ message: reason });
-				this.player.drunk = 0;
-				this.player.mintAls = 0;
-				this.player.vignette = 0;
-				this.player.dead = true;
+				this.__player.drunk = 0;
+				this.__player.mintAls = 0;
+				this.__player.vignette = 0;
+				this.__player.dead = true;
 				this.screenEffects.onOptionsUpdate(true);
 				this.onToggleChat.next(false);
-				if (this.player.healthBar) {
-					this.player.healthBar.health = 0;
+				if (this.__player.healthBar) {
+					this.__player.healthBar.health = 0;
 				}
-				this.onHealthUpdate.next([this.player.healthBar?.health || MAX_HEALTH, 0]);
+				this.onHealthUpdate.next([this.__player.healthBar?.health || MAX_HEALTH, 0]);
 
 			} else {
 				this.screenEffects.onOptionsUpdate(true);
-				this.player.dead = false;
+				this.__player.dead = false;
 				this.onDeath.next(undefined);
 				this.frozen = false;
-				this.player.dead = false;
-				if (this.player.healthBar) {
-					this.player.healthBar.health = MAX_HEALTH;
+				this.__player.dead = false;
+				if (this.__player.healthBar) {
+					this.__player.healthBar.health = MAX_HEALTH;
 				}
 
 			}
@@ -2053,11 +2076,11 @@ export class PonyTownGame implements Game {
 		}
 	}
 	ping = async () => {
-		if (this[symGameSocket]) {
+		if (this.__socket) {
 			this.clearPingTimeout();
-			if (this[symGameSocket]!.isConnected) {
+			if (this.__socket!.isConnected) {
 				const before = Date.now();
-				await this[symGameSocket]!.server.ping();
+				await this.__socket!.server.ping();
 				const after = Date.now();
 				this.lastPing = clamp(Math.round(after - before), 0, 999);
 				this.pingTimeout = setTimeout(this.ping, PING);
@@ -2071,7 +2094,7 @@ export class PonyTownGame implements Game {
 		}
 	}
 	animateCamera(delta = 10000) {
-		if (this.settings.browser.smoothCamera && !this.player?.ghosting) {
+		if (this.settings.browser.smoothCamera && !this.__player?.ghosting) {
 			const m = this.zoom * this.smoothCamConfig.m;
 			const zoomingOrMoving = this.camera.calc.w !== this.camera.current.w && this.camera.calc.h !== this.camera.current.h;
 			const mzm = zoomingOrMoving ? this.smoothCamConfig.cameraMultiplayerPosZoom :  this.smoothCamConfig.cameraMultiplayerPos;

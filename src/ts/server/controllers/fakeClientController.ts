@@ -1,12 +1,11 @@
-import { sample } from 'lodash';
 import { Controller, IClient } from '../serverInterfaces';
 import { World } from '../world';
 import { Character, Account } from '../db';
 import { createClientAndPony } from '../playerUtils';
-import { ServerConfig } from '../../common/adminInterfaces';
-import { isErrorAlike, removeItem, times } from '../../common/utils';
+import { isErrorAlike, removeItem, times, sample } from '../../common/utils';
 import { timingStart, timingEnd } from '../timing';
 import { createBinaryWriter, getWriterBuffer, resetWriter, resizeWriter, writeArrayHeader, writeUint8, writeUint8Array } from '../../common/binary/binaryWriter';
+import { ServerConfig } from '../../common/interfaces/settingsInterfaces';
 
 interface Options {
 	count: number;

@@ -1,9 +1,9 @@
 import {
 	Component, Input, AfterViewInit, ViewChild, ElementRef, NgZone, DoCheck, IterableDiffers, IterableDiffer, OnChanges
 } from '@angular/core';
-import { ColorExtra, Palette } from '../../../common/interfaces';
+import { ColorExtra, Palette } from '../../../common/interfaces/interfaces';
 import { parseColor, colorToCSS } from '../../../common/color';
-import { mockPaletteManager, toColorList, getColorsFromSet } from '../../../common/ponyInfo';
+import { toColorList, getColorsFromSet } from '../../../common/ponyInfo';
 import { ContextSpriteBatch } from '../../../graphics/contextSpriteBatch';
 import { createCanvas, disableImageSmoothing, resizeCanvas } from '../../../common/canvasUtils';
 import { WHITE } from '../../../common/colors';
@@ -11,6 +11,7 @@ import { addRectSprite, rect } from '../../../common/rect';
 import { faTimes } from '../../../client/icons';
 import { paletteSpriteSheet } from '../../../generated/sprites';
 import { loadAndInitSpriteSheets } from '../../../client/loadSprites';
+import { mockPaletteManager } from '../../../common/paletteManager';
 
 let redrawFrame = 0;
 const forRedraw: SpriteBox[] = [];

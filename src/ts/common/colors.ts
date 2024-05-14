@@ -1,6 +1,7 @@
-import { MessageType, Season, TileType } from './interfaces';
+import { MessageType, TileType } from './interfaces/interfaces';
 import { colorFromHSVA, colorToHexRGB, parseColorFast, colorToHSVA, withAlphaFloat, darkenForOutline, parseColor } from './color';
 import { invalidEnum, invalidEnumReturn } from './utils';
+import { Season } from './interfaces/commonInterfaces';
 
 // basic
 
@@ -181,9 +182,7 @@ export function getTileColor(tile: TileType, season: Season) {
 				return 0xf5d99bff;
 			}
 		case TileType.Water:
-		case TileType.WalkableWater:
 		case TileType.StableWater:
-		case TileType.Boat:
 			return 0x96c3bdff;
 		case TileType.SwampWater:
 			return 0x899979ff;
@@ -197,7 +196,6 @@ export function getTileColor(tile: TileType, season: Season) {
 				return 0xc5ad87ff;
 			}
 		case TileType.Ice:
-		case TileType.WalkableIce:
 			return 0xc1dcecff;
 		case TileType.SnowOnIce:
 			return 0xe4eefbff;

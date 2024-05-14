@@ -1,4 +1,4 @@
-import { UpdateFlags, EntityPlayerState, Action, RoleState } from '../interfaces';
+import { UpdateFlags, EntityPlayerState, Action, RoleState, EntityState } from '../interfaces/interfaces';
 import { writeBinary } from '../binaryUtils';
 import { ServerEntity, IClient, ServerRegion, KillableServerEntity } from '../../server/serverInterfaces';
 import { isEntityShadowed } from '../../server/entityUtils';
@@ -6,14 +6,15 @@ import { getRegionTiles } from '../../server/serverRegion';
 import { writeCoordX, writeVelocity, writeCoordY } from './updateDecoder';
 import { getPlayerState, isHiddenBy } from '../../server/playerUtils';
 import { logger } from '../../server/logger';
-import { BinaryWriter, writeLength, writeObject, writeUint16, writeUint32, writeUint8, writeUint8Array } from '../binary/binaryWriter';
+import { BinaryWriter, writeInt8, writeLength, writeObject, writeUint16, writeUint32, writeUint8, writeUint8Array } from '../binary/binaryWriter';
+import { hasFlag } from '../utils';
 
 function getOptionsOrUndefined(entity: ServerEntity) {
 	return (entity.options !== undefined && Object.keys(entity.options).length > 0) ? entity.options : undefined;
 }
 
 export function writeOneUpdate(
-	writer: BinaryWriter, entity: ServerEntity, flags: UpdateFlags, x: number, y: number, vx: number, vy: number,
+	writer: BinaryWriter, entity: ServerEntity, flags: UpdateFlags, x: number, y: number, z: number, vx: number, vy: number,
 	options: any, action: Action, playerState: EntityPlayerState, health: number,
 ) {
 	if (DEVELOPMENT && flags === 0) {
@@ -40,6 +41,10 @@ export function writeOneUpdate(
 		writeCoordY(writer, y);
 	}
 
+	if ((flags & UpdateFlags.PositionZ) !== 0) {
+		writeInt8(writer, z);
+	}
+
 	if ((flags & UpdateFlags.Velocity) !== 0) {
 		writeVelocity(writer, vx);
 		writeVelocity(writer, vy);
@@ -62,7 +67,7 @@ export function writeOneUpdate(
 	}
 
 	if ((flags & UpdateFlags.Info) !== 0) {
-		writeUint16(writer, entity.crc!);
+		writeUint16(writer, entity.__crc!);
 		writeUint8Array(writer, entity.encryptedInfoSafe!);
 	}
 
@@ -84,7 +89,7 @@ export function writeOneUpdate(
 }
 
 export function writeOneEntity(writer: BinaryWriter, entity: ServerEntity, client: IClient) {
-	const { x, y, vx, vy } = entity;
+	const { x, y, vx, vy, z } = entity;
 	// TODO: const expression = !!entity.options && !!entity.options.expr; // instead of in options
 	const options = getOptionsOrUndefined(entity);
 	const playerState = getPlayerState(client, entity);
@@ -106,16 +111,21 @@ export function writeOneEntity(writer: BinaryWriter, entity: ServerEntity, clien
 	if (options !== undefined) {
 		flags |= UpdateFlags.Options;
 	}
+
+	if (hasFlag(entity.state, EntityState.OverrideZ)) {
+		flags |= UpdateFlags.PositionZ;
+	}
+
 	let health = 0;
 	if (entity.client) {
 		health = entity.client.health.current || 0;
 		flags |= UpdateFlags.Health;
-	} else if ((entity as KillableServerEntity).healthHandler) {
-		health = (entity as KillableServerEntity).healthHandler.current || 0;
+	} else if ((entity as KillableServerEntity).health) {
+		health = (entity as KillableServerEntity).health.current || 0;
 		flags |= UpdateFlags.Health;
 	}
 
-	writeOneUpdate(writer, entity, flags, x, y, vx, vy, options, Action.None, playerState, health);
+	writeOneUpdate(writer, entity, flags, x, y, z, vx, vy, options, Action.None, playerState, health);
 }
 
 export function writeUpdate(writer: BinaryWriter, region: ServerRegion) {
@@ -124,8 +134,8 @@ export function writeUpdate(writer: BinaryWriter, region: ServerRegion) {
 	writeUint16(writer, x);
 	writeUint16(writer, y);
 
-	for (const { entity, flags, x, y, vx, vy, options, action, playerState, health } of entityUpdates) {
-		writeOneUpdate(writer, entity, flags, x, y, vx, vy, options, action, playerState, health);
+	for (const { entity, flags, x, y, z, vx, vy, options, action, playerState, health } of entityUpdates) {
+		writeOneUpdate(writer, entity, flags, x, y, z, vx, vy, options, action, playerState, health);
 	}
 
 	writeUint16(writer, 0); // end marker

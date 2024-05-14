@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { AccountSettings, BrowserSettings } from '../../common/interfaces';
+import { AccountSettings, BrowserSettings } from '../../common/interfaces/interfaces';
 import { StorageService } from './storageService';
 import { Model } from './model';
 import { definedLocalization } from '../../client/gameUtils';
@@ -12,11 +12,11 @@ export class SettingsService {
 		this.browser = this.storage.getJSON('browser-settings', {});
 	}
 	get account(): AccountSettings {
-		return this.model.account ? this.model.account.settings : {};
+		return this.model.__account ? this.model.__account.settings : {};
 	}
 	set account(value) {
-		if (this.model.account) {
-			this.model.account.settings = value;
+		if (this.model.__account) {
+			this.model.__account.settings = value;
 		}
 	}
 	saving(save: (settings: AccountSettings) => boolean) {
@@ -25,8 +25,8 @@ export class SettingsService {
 	saveAccountSettings(settings: AccountSettings) {
 		definedLocalization.setLang(settings.language);
 
-		if (this.model.account) {
-			this.model.account.settings = settings;
+		if (this.model.__account) {
+			this.model.__account.settings = settings;
 		}
 
 		if (settings.filterWords) {
@@ -38,6 +38,9 @@ export class SettingsService {
 		} else {
 			return this.model.saveSettings(settings);
 		}
+	}
+	sync() {
+		return this.model.sync();
 	}
 	saveBrowserSettings(settings?: BrowserSettings) {
 		this.browser = settings || this.browser;

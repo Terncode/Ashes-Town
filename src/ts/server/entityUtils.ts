@@ -1,21 +1,21 @@
-import { writeUint8, BinaryWriter, writeUint32, writeUint16 } from 'ag-sockets';
 import {
 	Entity, Rect, EntityState, UpdateFlags, Action, EntityOrPonyOptions, UpdateType, TileType, canWalk, setAnimationToEntityState, Point
-} from '../common/interfaces';
+} from '../common/interfaces/interfaces';
 import { normalize, containsPoint, boundsIntersect, clamp, pointInXYWH, hasFlag, setFlag } from '../common/utils';
 import { ServerEntity, ServerEntityWithClient, ServerMap, EntityUpdateBase, IClient, KillableServerEntity } from './serverInterfaces';
 import {
 	isCritter, isDecal, entityInRange, SIT_ON_BOUNDS_WIDTH, SIT_ON_BOUNDS_HEIGHT, SIT_ON_BOUNDS_OFFSET
-} from '../common/entityUtils';
+} from '../common/entities/entityUtils';
 import { pushUpdateEntityToRegion } from './serverRegion';
 import { filterName } from '../common/swears';
 import { shouldBeFacingRight } from '../common/movementUtils';
 import { writeOneEntity, writeOneUpdate } from '../common/encoders/updateEncoder';
-import { PONY_TYPE } from '../common/constants';
+import { PONY_TYPE, REGION_SIZE } from '../common/constants';
 import { grapesPurple, grapesGreen } from '../common/entities';
-import { getRegionGlobal, getRegion } from '../common/region';
+import { getRegionGlobal, getRegion, isEntityCollidingPathFinderNode } from '../common/region';
 import { getTile } from '../common/tileUtils';
-import { encodeString, resizeWriterWithData } from '../common/binaryUtils';
+import { encodeString } from '../common/binary/binaryUTF8';
+import { BinaryWriter, resizeWriterWithData, writeUint16, writeUint32, writeUint8 } from '../common/binary/binaryWriter';
 
 export function isEntityShadowed(entity: ServerEntity): entity is ServerEntityWithClient {
 	return entity.client !== undefined && entity.client.shadowed;
@@ -134,9 +134,12 @@ export function stopMoving(serverEntity: ServerEntity, now: number) {
 }
 
 export function updateEntity(entity: ServerEntity, switchRegion: boolean) {
-	const flags = UpdateFlags.Position | UpdateFlags.State | (switchRegion ? UpdateFlags.SwitchRegion : 0);
-	const { x, y, vx, vy } = entity;
-	pushUpdateEntity({ entity, flags, x, y, vx, vy });
+	let flags = UpdateFlags.Position | UpdateFlags.State | (switchRegion ? UpdateFlags.SwitchRegion : 0);
+	const { x, y, vx, vy, z, type } = entity;
+	if (type !== PONY_TYPE && hasFlag(entity.state, EntityState.OverrideZ)) {
+		flags |= UpdateFlags.PositionZ;
+	}
+	pushUpdateEntity({ entity, flags, x, y, z, vx, vy });
 }
 
 export function updateEntityState(entity: ServerEntity, state: EntityState) {
@@ -207,13 +210,13 @@ export function pushAddEntityToClient(client: IClient, entity: ServerEntity) {
 
 export function pushUpdateEntityToClient(client: IClient, update: EntityUpdateBase) {
 	const writer = client.updateQueue;
-	const { entity, flags, x = 0, y = 0, vx = 0, vy = 0, options, action = 0, playerState = 0, health = 0 } = update;
+	const { entity, flags, x = 0, y = 0, z = 0, vx = 0, vy = 0, options, action = 0, playerState = 0, health = 0 } = update;
 	const offset = writer.offset;
 
 	while (true) {
 		try {
 			writeUint8(writer, UpdateType.UpdateEntity);
-			writeOneUpdate(writer, entity, flags, x, y, vx, vy, options, action, playerState, health);
+			writeOneUpdate(writer, entity, flags, x, y, z, vx, vy, options, action, playerState, health);
 			break;
 		} catch (e) {
 			resizePreserveWriter(e as Error, writer, offset);
@@ -255,6 +258,45 @@ export function pushUpdateTileToClient(client: IClient, x: number, y: number, ty
 
 // other helpers
 
+export function findEntitiesAt(map: ServerMap, x: number, y: number, rect: Rect, killable: false): Generator<ServerEntity, undefined, undefined>
+export function findEntitiesAt(map: ServerMap, x: number, y: number, rect: Rect, killable: true): Generator<KillableServerEntity, undefined, undefined>
+export function *findEntitiesAt(map: ServerMap, x: number, y: number, rect: Rect, killable: boolean): Generator<ServerEntity, undefined, undefined> {
+	const xx = x + rect.x;
+	const yy = y + rect.y;
+
+	const xw = x + rect.x + rect.w;
+	const yh = y + rect.y + rect.h;
+
+	const rx = (xx / REGION_SIZE | 0) * REGION_SIZE;
+	const ry = (yy / REGION_SIZE | 0) * REGION_SIZE;
+
+	// [map.world.addEntity(devPoleBlue(xx, yy), map),
+	// 	map.world.addEntity(devPoleBlue(xx, yh), map),
+	// 	map.world.addEntity(devPoleBlue(xw, yy), map),
+	// 	map.world.addEntity(devPoleBlue(xw, yh), map)].forEach((e, i) => {
+	// 	console.log(`I: ${i} X: ${e.x} Y: ${e.y}`);
+	// 	setTimeout(() => {
+	// 		map.world.removeEntity(e, map);
+	// 	}, SECOND * 10);
+	// });
+
+	for (let xxx = rx; xxx < xw; xxx += REGION_SIZE) {
+		for (let yyy = ry; yyy < yh; yyy += REGION_SIZE) {
+			const region = map.__regions[map.regionsX * ((yyy / REGION_SIZE) | 0) + ((xxx / REGION_SIZE) | 0)];
+			if (region) {
+				const arr = killable ? region.killables : region.entities;
+				for (let i = 0; i < arr.length; i++) {
+					const entity = arr[i];
+					if (pointInXYWH(entity.x, entity.y, xx, yy, xw, ry)) {
+						yield entity;
+					}
+				}
+			}
+		}
+	}
+	return undefined;
+}
+
 export function findIntersectingEntityByBounds(map: ServerMap, entity: ServerEntity) {
 	const { x, y } = getRegionGlobal(map, entity.x, entity.y);
 	const minX = Math.max(x - 1, 0);
@@ -267,7 +309,7 @@ export function findIntersectingEntityByBounds(map: ServerMap, entity: ServerEnt
 			const region = getRegion(map, ix, iy);
 
 			for (const e of region.entities) {
-				if (e !== entity && !isDecal(e) && !isCritter(e) && boundsIntersect(entity.x, entity.y, entity.bounds, e.x, e.y, e.bounds)) {
+				if (e !== entity && !isDecal(e) && !isCritter(e) && boundsIntersect(entity.x, entity.y, entity.rtBounds.bounds, e.x, e.y, e.rtBounds.bounds)) {
 					return e;
 				}
 			}
@@ -299,7 +341,7 @@ export function findPlayerThatCanPickEntity(map: ServerMap, entity: ServerEntity
 	return undefined;
 }
 
-export function findPlayersThetCanBeSitOn(map: ServerMap, entity: ServerEntity) {
+export function findPlayersThatCanBeSitOn(map: ServerMap, entity: ServerEntity) {
 	const { x, y } = getRegionGlobal(map, entity.x, entity.y);
 	const minX = Math.max(x - 1, 0);
 	const minY = Math.max(y - 1, 0);
@@ -337,8 +379,11 @@ function canBeSitOn(entity: ServerEntity, by: ServerEntity) {
 }
 
 export function canPlaceItem(map: ServerMap, entity: ServerEntity) {
+	if (isEntityCollidingPathFinderNode(entity, map)) {
+		return false;
+	}
 	const tile = getTile(map, entity.x, entity.y);
-	return canWalk(tile) && tile !== TileType.Water && tile !== TileType.SwampWater && tile !== TileType.Boat && tile !== TileType.SewerWater && tile !== TileType.StableWater &&
+	return canWalk(tile) && tile !== TileType.Water && tile !== TileType.SwampWater && tile !== TileType.SewerWater && tile !== TileType.StableWater &&
 		!findIntersectingEntityByBounds(map, entity);
 }
 
@@ -346,13 +391,13 @@ export function canBePickedByPlayer(map: ServerMap, entity: ServerEntity) {
 	return !!findPlayerThatCanPickEntity(map, entity);
 }
 
-export function fixPosition(entity: ServerEntity, map: ServerMap, x: number, y: number, safe: boolean) {
+export function fixPosition(entity: ServerEntity, map: ServerMap, x: number, y: number, safe: boolean, resetVelocity: boolean) {
 	entity.x = clamp(x, 0, map.width);
 	entity.y = clamp(y, 0, map.height);
 	updateEntity(entity, false);
 
 	if (entity.client) {
-		entity.client.fixPosition(entity.x, entity.y, safe);
+		entity.client.fixPosition(entity.x, entity.y, safe, resetVelocity);
 		entity.client.fixingPosition = true;
 	}
 }
@@ -360,7 +405,7 @@ export function fixPosition(entity: ServerEntity, map: ServerMap, x: number, y: 
 export function getWayPoints(map: ServerMap) {
 	const wayPoints: Point[][] = [];
 
-	for (const region of map.regions) {
+	for (const region of map.__regions) {
 		for (const entity of region.entities) {
 			if (entity.wayPoints) {
 				wayPoints.push(entity.wayPoints);
@@ -371,7 +416,7 @@ export function getWayPoints(map: ServerMap) {
 }
 
 export function setWayPoints(map: ServerMap, wayPoints: Point[][]) {
-	for (const region of map.regions) {
+	for (const region of map.__regions) {
 		for (const entity of region.entities) {
 			if (entity.wayPoints) {
 				const newWayPoints = wayPoints.shift();
@@ -385,5 +430,5 @@ export function setWayPoints(map: ServerMap, wayPoints: Point[][]) {
 }
 
 export function isKillable(entity: ServerEntity | undefined): entity is KillableServerEntity {
-	return entity ? 'healthHandler' in entity : false;
+	return entity ? 'health' in entity : false;
 }

@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { TabCommunicator } from '../../client/tabCommunicator';
-import { NMMEvent } from '../../common/adminInterfaces';
-import { deserializeNMMEvent, serializeNMMEvent } from '../../common/adminUtils';
+import { deserializeNMMEvent, serializeNMMEvent } from '../../common/admin/adminUtils';
+import { NMMEvent } from '../../common/interfaces/dbInterfaces';
 import { pushUniq, removeItem } from '../../common/utils';
 import { AdminUserSettingsEnum } from '../admin/admin-user-settings/admin-user-settings';
 import { StorageService } from './storageService';
@@ -25,7 +25,7 @@ export class AdminTabCommunicatorService {
 		GET_EVENTS: 'get-events',
 		EVENT_UPDATE: 'events-update',
 		EVENT_DELETE: 'events-delete',
-	}
+	};
 	private tabCom?: TabCommunicator;
 	private _type: Type = 'unknown';
 	private masterTabId?: number;
@@ -80,7 +80,7 @@ export class AdminTabCommunicatorService {
 		this.tabCom = undefined;
 		DEVELOPMENT && console.warn('tab communicator destroyed');
 		this.type = 'unknown';
-	}
+	};
 
 	onReady(callback?: () => void) {
 		if (this.ready) {

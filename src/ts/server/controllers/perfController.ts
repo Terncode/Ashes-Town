@@ -1,7 +1,7 @@
 import { range, compact } from 'lodash';
 import { pony } from '../../common/entities';
-import { Entity, EntityState, MessageType, EntityFlags } from '../../common/interfaces';
-import { Controller, ServerEntity, IClient } from '../serverInterfaces';
+import { Entity, EntityState, MessageType, EntityFlags } from '../../common/interfaces/interfaces';
+import { Controller, IClient, KillableServerEntity } from '../serverInterfaces';
 import { World } from '../world';
 import { Character } from '../db';
 import { PONY_SPEED_TROT } from '../../common/constants';
@@ -67,7 +67,7 @@ export class PerfController implements Controller {
 						const name = character._id.toString();
 						const x = this.limitLeft + this.limitWidth * Math.random();
 						const y = this.limitTop + this.limitHeight * Math.random();
-						const p = pony(x, y) as ServerEntity;
+						const p = pony(x, y) as KillableServerEntity;
 						setEntityName(p, name);
 						p.flags |= EntityFlags.CanCollide;
 						p.encryptedInfoSafe = encryptInfo(character.info || '');

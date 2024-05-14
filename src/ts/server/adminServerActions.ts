@@ -1,18 +1,18 @@
 import * as moment from 'moment';
 import { Socket, SocketServer, Method, ClientExtensions } from 'ag-sockets';
-import { AccountCounters, InventoryItem, InventoryObject, Subscription } from '../common/interfaces';
+import { AccountCounters, InventoryItem, InventoryObject, Subscription } from '../common/interfaces/interfaces';
 import { HOUR, INVENTORY_ROW_SIZE, SUPPORTED_INV_ROWS, SupporterTier } from '../common/constants';
 import { fromNow, removeItem, formatDuration, pushUniq, isErrorAlike, getSupData } from '../common/utils';
 import { hasRole } from '../common/accountUtils';
 import {
-	Settings, UpdateOrigin, AccountUpdate, OriginInfo, AccountOrigins, IAdminServerActions, FindPonyQuery,
-	AuthUpdate, PonyCreator, ServerConfig, GameServerSettings, AccountState, AuthDetails, MergeAccountData,
-	FindAccountQuery, AdminCache, ClearOrignsOptions, ModelTypes, Stats, CharacterState, CharacterStateEx
-} from '../common/adminInterfaces';
-import { AuditLogAction, TokenData } from './serverInterfaces';
+	AccountState, AuthDetails, MergeAccountData,
+	FindAccountQuery, AdminCache, ClearOrignsOptions, ModelTypes, Stats,
+	CharacterState, CharacterStateEx, AuditLogAction
+} from '../common/interfaces/adminInterfaces';
+import { TokenData } from './serverInterfaces';
 import { toAccountData, toPonyObjectAdmin } from './serverUtils';
 import {
-	IAccount, Account, ICharacter, Character, Auth, checkIfAdmin, ID, findCharacterById, updateAuth, queryAuths,
+	 Account, Character, Auth, checkIfAdmin, ID, findCharacterById, updateAuth, queryAuths,
 	nullToUndefined, findAccount, findFriendIds, updateAccount, findCharacter, removeHides, updateCharacterState
 } from './db';
 import {
@@ -43,6 +43,9 @@ import { getEntityTypesAndNames } from '../common/entities';
 import { DefinedLocalization } from '../common/localization';
 import { convertToysToNewFormat, Toy, toys, hasToyUnlocked2 } from '../common/toys';
 import { ClientAdminActionsTemplate, ClientUpdate } from '../common/clientAdminActionsTemplate';
+import { IAdminServerActions } from '../common/interfaces/apisInterfaces';
+import { IAccount, UpdateOrigin, ICharacter, PonyCreator, FindPonyQuery, AuthUpdate, AccountUpdate, AccountOrigins, OriginInfo } from '../common/interfaces/dbInterfaces';
+import { ServerConfig, Settings, GameServerSettings } from '../common/interfaces/settingsInterfaces';
 
 
 @Socket({

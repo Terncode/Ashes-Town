@@ -1,4 +1,4 @@
-import { DrawPonyOptions,  NoDraw, PonyState, PonyStateFlags, SwimType } from './interfaces';
+import { DrawPonyOptions,  NoDraw, PonyState, PonyStateFlags, SwimType } from './interfaces/interfaces';
 import { SHADOW_COLOR, blushColor } from './colors';
 import { stand } from './ponyAnimations';
 
@@ -40,6 +40,7 @@ export function isStateEqual(a: PonyState, b: PonyState) {
 		a.muzzleFlashesMouth.length === b.muzzleFlashesMouth.length && // find better way to compare array
 		a.drawFaceExtra === b.drawFaceExtra &&
 		(a.wingFrameOverride) === (b.wingFrameOverride) &&
+		(a.wingFrameRightOverride) === (b.wingFrameRightOverride) &&
 		a.flags === b.flags;
 }
 

@@ -9,7 +9,9 @@ export class FixLengthArray<I = any> {
 			}
 		}
 	}
-
+	at(i: number) {
+		return this.array[i];
+	}
 	push(...items: I[]) {
 		this.array.push(...items);
 		while (this.array.length > this._length) {

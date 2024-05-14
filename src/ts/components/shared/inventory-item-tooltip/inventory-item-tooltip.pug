@@ -1,4 +1,4 @@
-.inv-tooltip(#tooltip [ngStyle]="tooltipStyle") 
+.inv-tooltip(#tooltip [ngStyle]="tooltipStyle" style="z-index: 2") 
 	.inv-tooltip-inner
 		| {{ tooltipName }}
 		span.text-muted.description(*ngIf="description") {{ description }}

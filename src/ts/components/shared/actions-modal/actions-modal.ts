@@ -9,8 +9,8 @@ import {
 	Eye, Muzzle, ColorExtraSet, ColorExtra, Iris, ExpressionExtra, PonyEye, ButtonAction, Action,
 	ButtonActionSlot,
 	LocaleIndex
-} from '../../../common/interfaces';
-import { createExpression, readFileAsText } from '../../../client/clientUtils';
+} from '../../../common/interfaces/interfaces';
+import { createExpression, modalMobileFix, readFileAsText } from '../../../client/clientUtils';
 import { ACTION_EXPRESSION_BG, ACTION_EXPRESSION_EYE_COLOR, fillToOutline } from '../../../common/colors';
 import { faLock, faAppleAlt, faHome, faLaughBeam, faComment, faCog, faCogs  } from '../../../client/icons';
 
@@ -95,10 +95,7 @@ export class ActionsModal implements OnInit, OnDestroy {
 		this.interval = setInterval(() => this.game.send(server => server.action(Action.KeepAlive)), 10000);
 		this.subscription = this.game.onLeft.subscribe(() => this.ok());
 
-
-		// not using timeout here causes some event ordering issues on mobile devices, and the modal stucks being open
-		// in case it still happens on some devices (unlikely), would make sense to increse the delay
-		setTimeout(() => this.notify.emit(), 250);
+		modalMobileFix(this);
 	}
 
 	ngOnDestroy() {

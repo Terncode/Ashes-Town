@@ -1,9 +1,9 @@
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { fromNow, pushUniq } from '../../../../common/utils';
 import { AdminModel, EventTypes } from '../../../services/adminModel';
-import { NMMEvent } from '../../../../common/adminInterfaces';
 import { BsModalService, ModalOptions } from 'ngx-bootstrap/modal';
 import { includes } from 'lodash';
+import { NMMEvent } from '../../../../common/interfaces/dbInterfaces';
 
 interface Time {
 	time: number;

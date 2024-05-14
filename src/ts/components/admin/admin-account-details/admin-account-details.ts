@@ -2,9 +2,9 @@ import { Component, OnInit, OnDestroy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { chunk, debounce, remove, uniq } from 'lodash';
 import {
-	Account, Auth, ROLES, Character, MergeInfo, MergeAccountData, SupporterInvite, accountFlags,
-	OriginInfoBase, DuplicateResult, AroundEntry, LogEntry, AccountParty, NMMEvent
-} from '../../../common/adminInterfaces';
+	ROLES, MergeInfo, MergeAccountData, accountFlags, DuplicateResult,
+	AroundEntry, LogEntry, AccountParty,
+} from '../../../common/interfaces/adminInterfaces';
 import { hasRole } from '../../../common/accountUtils';
 import { AdminModel } from '../../services/adminModel';
 import {
@@ -14,10 +14,10 @@ import {
 	faEyeSlash, faEraser, faSortAmountUp
 } from '../../../client/icons';
 import { flagsToString, includes, flatten, removeItem, writeClipboard, cloneDeep, isNullUndefined, getSupData } from '../../../common/utils';
-import { CreateInventoryItem, Subscription, ToyButtonAction } from '../../../common/interfaces';
+import { CreateInventoryItem, Subscription, ToyButtonAction } from '../../../common/interfaces/interfaces';
 import { showTextInNewTab } from '../../../client/htmlUtils';
 import { INVENTORY_ROW_SIZE, MIN_ADULT_AGE, SECOND, SUPPORTED_INV_ROWS, SupporterTier } from '../../../common/constants';
-import { InventoryItem, InventoryObject } from '../../../common/interfaces';
+import { InventoryItem, InventoryObject } from '../../../common/interfaces/interfaces';
 import { emptyInventory, getInventoryItemById, inventoryItems, isOverStack, sortInventory, stringifyInventory, stringifyItems } from '../../../common/inventory';
 import { getItemButton, getMaxDurability, toyButtonAction } from '../../../client/buttonActions';
 import { ReleaseMove } from '../../shared/inventory-item-slot/inventory-item-slot';
@@ -27,12 +27,13 @@ import { customConfirm } from '../../../client/popups/confirm';
 import { convertToysToNewFormat, hasToyUnlocked2, Toy, toys, unlockToy2 } from '../../../common/toys';
 import { DefinedLocalization } from '../../../common/localization';
 import { initializeToys } from '../../../client/ponyDraw';
-import { mockPaletteManager } from '../../../common/ponyInfo';
 import { redrawActionButtons } from '../../../client/game';
 import { customAlert } from '../../../client/popups/alert';
 import { createSupporterChanges } from '../../../client/adminHtmlUtils';
-import { compareByName, getAge, getTranslationUrl, SupporterChange, supporterData } from '../../../common/adminUtils';
+import { compareByName, getAge, getTranslationUrl, SupporterChange, supporterData } from '../../../common/admin/adminUtils';
 import { loadAndInitSpriteSheets } from '../../../client/loadSprites';
+import { Account, Auth, Character, NMMEvent, OriginInfoBase, SupporterInvite } from '../../../common/interfaces/dbInterfaces';
+import { mockPaletteManager } from '../../../common/paletteManager';
 
 const defaultLimit = 15;
 const defaultDuplicatesLimit = 10;

@@ -1,6 +1,6 @@
 import { Component, ViewChild, ElementRef } from '@angular/core';
 import { AdminModel } from '../../../services/adminModel';
-import { TimingEntry, TimingEntryType, WorldPerfStats, defaultWorldPerfStats } from '../../../../common/adminInterfaces';
+import { TimingEntry, TimingEntryType, WorldPerfStats, defaultWorldPerfStats } from '../../../../common/interfaces/adminInterfaces';
 import { findById, pointInRect, clamp } from '../../../../common/utils';
 import { SERVER_FPS } from '../../../../common/constants';
 import { AgDragEvent } from '../../../shared/directives/agDrag';

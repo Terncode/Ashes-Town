@@ -1,4 +1,4 @@
-import { InventoryItem, PlayerTrade } from './interfaces';
+import { InventoryItem, PlayerTrade } from './interfaces/interfaces';
 import { getInventoryItemById } from './inventory';
 
 export function calculateTradeHash(trade: PlayerTrade, ignoreConfirm = false) {

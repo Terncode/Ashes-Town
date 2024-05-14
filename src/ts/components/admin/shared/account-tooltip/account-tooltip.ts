@@ -1,6 +1,6 @@
 import { Component, Input } from '@angular/core';
-import { Account } from '../../../../common/adminInterfaces';
-import { getAge } from '../../../../common/adminUtils';
+import { getAge } from '../../../../common/admin/adminUtils';
+import { Account } from '../../../../common/interfaces/dbInterfaces';
 
 const year = (new Date()).getFullYear();
 

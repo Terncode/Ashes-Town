@@ -4,12 +4,15 @@ import { Subscription } from 'rxjs';
 import { SECOND } from '../../../common/constants';
 import { CHANGELOG } from '../../../generated/changelog/changelog';
 import { PonyTownGame } from '../../../client/game';
+import * as lang from '../../../client/localization/langApp';
+import { definedLocalization } from '../../../client/gameUtils';
 
 @Component({
 	selector: 'changelog-popup-button',
 	templateUrl: 'changelog-popup-button.pug',
 })
 export class ChangelogPopupButton implements OnDestroy, OnInit {
+	readonly lang = lang;
 	modalRef?: BsModalRef;
 	private lastOpened = 0;
 	@ViewChild('changelogModal', { static: true }) changelogModal!: TemplateRef<any>;
@@ -17,14 +20,14 @@ export class ChangelogPopupButton implements OnDestroy, OnInit {
 	constructor(private modalService: BsModalService, private game: PonyTownGame) {}
 
 	ngOnInit() {
-		this.subscription = this.game.model.accountChanged.subscribe(() => {
+		this.subscription = this.game.__model.accountChanged.subscribe(() => {
 			this.openIfShouldOpen();
 		});
 		this.openIfShouldOpen();
 	}
 
 	openIfShouldOpen() {
-		if (!this.game.model.account)
+		if (!this.game.__model.__account)
 			return;
 
 		const changelogVersion = this.game.settings.account?.changelogVersion;
@@ -33,7 +36,7 @@ export class ChangelogPopupButton implements OnDestroy, OnInit {
 		}
 	}
 	get changelogExist() {
-		return !!CHANGELOG.default[0]
+		return !!CHANGELOG.default[0];
 	}
 
 	ngOnDestroy() {
@@ -45,5 +48,8 @@ export class ChangelogPopupButton implements OnDestroy, OnInit {
 			this.modalRef = this.modalService.show(this.changelogModal, { ignoreBackdropClick: true });
 			this.lastOpened = now;
 		}
+	}
+	getLang(index: number) {
+		return definedLocalization.get(index);
 	}
 }

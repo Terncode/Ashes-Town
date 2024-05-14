@@ -10,6 +10,12 @@ export const lYouNeedToWait = DefinedLocalization.define({
 	ru: 'Вам нужно подождать после предыдущей установки',
 });
 
+export const lCannotMoveFireEntity = DefinedLocalization.define({
+	default: 'Unable to move fire',
+	ru: 'Невозможно переместить костёр',
+});
+
+
 export const lCannotPlaceFireEntity = DefinedLocalization.define({
 	default: 'Unable to place fire',
 	ru: 'Невозможно поставить костёр',

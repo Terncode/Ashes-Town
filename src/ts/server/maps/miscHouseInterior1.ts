@@ -2,17 +2,18 @@ import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators } from './utils/mapUtils';
+import { addSpawnPointIndicators, mainMinimapMap } from './utils/mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { WallController, LightController, UpdateController } from '../controllers';
-import { TileType, MapType, WallType } from '../../common/interfaces';
+import { TileType, WallType } from '../../common/interfaces/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
+import { MapType } from '../../common/interfaces/commonInterfaces';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'mischouse1.json'), 'utf8'));
 
 export function createHouseInterior1(world: World): ServerMap {
-	const map = createServerMap('mischouseinterior1', MapType.House, 2, 2, TileType.None, MapUsage.Public);
+	const map = createServerMap('mischouseinterior1', MapType.House, 2, 2, mainMinimapMap(88, 144), TileType.None, MapUsage.Public, world);
 
 	map.spawnArea = rect(12, 11.25, 2, 1);
 	map.tilesLocked = true;
@@ -24,18 +25,17 @@ export function createHouseInterior1(world: World): ServerMap {
 	map.controllers.push(new UpdateController(map));
 
 	const add = (entity: ServerEntity) => world.addEntity(entity, map);
-	add(entities.fridge2(15.063, 3.75));
-	add(entities.mug1Tall1(11.6875, 7.75));
+	add(entities.fridgeHugeOldFront(15.063, 4.25));
 	add(entities.benchtableTableRuinedSmallerB(11.21875, 7.75));
 	add(entities.benchtableTaburetB (11.125, 5.25));
 	//add(entities.window8broken(4.15625, 3.125));
 	add(entities.toilet1ruined(3.25, 3.125));
 	add(entities.sink1ruined(2, 3.25));
-	add(entities.tablefan1tall(10.09375, 8.875));
-	add(entities.radio1Tall2(13.65625, 4.125));
+	//add(entities.tablefan1tall(10.09375, 8.875));
+	//add(entities.radio1Tall2(13.65625, 4.125));
 	add(entities.benchtableTableRuinedSmallerB(3, 11.5));
-	add(entities.bowlGreyTall1(12.65625, 3.75));
-	add(entities.bowlGreyTall2(10.9375, 7.75));
+	//add(entities.plateGrayTall1(12.65625, 3.75));
+	//add(entities.plateGrayTall2(10.9375, 7.75));
 
 
 	add(entities.sofa2(3.2813, 8.25));
@@ -47,14 +47,13 @@ export function createHouseInterior1(world: World): ServerMap {
 	add(entities.painting2 (11.15625, 3.125));
 	//add(entities.clock1(6.40625, 3.125));
 
-	add(entities.salooncabinet2(8.90625, 3.75));
-	add(entities.cabinetglass2ruined1(8.90625, 3.75));
+	add(entities.saloonCabinet2(8.90625, 3.75));
+	add(entities.cabinetGlass2ruined1(8.90625, 3.75));
 
 	add(entities.bedDoubleLeft(5.15625, 3.17));
 	add(entities.skeleton1(4.90625, 3.375));
 	add(entities.nightstand1side(4.625, 5.792));
 	add(entities.shelf1(5.40625, 3.125));
-	add(entities.whiskey1Tall2(4.90625, 3.84));
 	add(entities.oven(10.90625, 3.375));
 	add(entities.kitchensink1(11.875, 3.375));
 	add(entities.kitchencabinet2(12.8125, 3.375));

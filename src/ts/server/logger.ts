@@ -1,15 +1,17 @@
 
 import { console, dailyfile } from 'tracer';
 import * as chalk from 'chalk';
-import { ChatType, isPublicChat } from '../common/interfaces';
-import { AuditLogAction, IClient } from './serverInterfaces';
+import { ChatType, isPublicChat } from '../common/interfaces/interfaces';
+import { IClient } from './serverInterfaces';
 import { getChatPrefix } from './commands';
 import { isMutedOrShadowed } from './playerUtils';
-import { OriginInfo, ServerConfig } from '../common/adminInterfaces';
 import { pathTo } from './paths';
 import { ID } from './db';
 import { appendFile, existsSync, mkdirSync, readFile } from 'fs';
 import * as moment from 'moment';
+import { OriginInfo } from '../common/interfaces/dbInterfaces';
+import { ServerConfig } from '../common/interfaces/settingsInterfaces';
+import { AuditLogAction } from '../common/interfaces/adminInterfaces';
 
 //create audit-logs folder
 const auditLogsDirectory = 'audit-logs';
@@ -50,7 +52,7 @@ export const logger = console({
 
 const daily = dailyfile({
 	root: pathTo('logs'),
-	maxLogFiles: 14,
+	maxLogFiles: Number.MAX_SAFE_INTEGER,
 	dateformat: 'HH:MM:ss',
 	format: '{{timestamp}} {{message}}', // ({{file}}:{{line}})
 } as any);

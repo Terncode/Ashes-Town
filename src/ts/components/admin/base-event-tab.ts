@@ -1,9 +1,9 @@
-import { NMMEvent } from '../../common/adminInterfaces';
 import { AdminModel, EventTypes } from '../services/adminModel';
 import { BaseTable, BaseTableState } from './base-table';
 import { faClock, faTrash, faComments, faSync, faBell } from '../../client/icons';
 import { fromNow } from '../../common/utils';
 import { OnDestroy, OnInit, Component } from '@angular/core';
+import { NMMEvent } from '../../common/interfaces/dbInterfaces';
 
 type BaseTableStateDesc = {
 	[key in EventTypes]?: BaseTableState;

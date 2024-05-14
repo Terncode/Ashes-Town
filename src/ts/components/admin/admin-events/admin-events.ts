@@ -2,8 +2,9 @@ import { Component, TemplateRef, ViewChild } from '@angular/core';
 import { AdminModel, EventTypes } from '../../services/adminModel';
 import { faClone, faFilter } from '../../../client/icons';
 import { BaseEventTable } from '../base-event-tab';
-import { NMMEvent } from '../../../common/adminInterfaces';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
+import { NMMEvent } from '../../../common/interfaces/dbInterfaces';
+
 @Component({
 	selector: 'admin-events',
 	templateUrl: 'admin-events.pug',

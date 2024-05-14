@@ -5,8 +5,7 @@ import { definedLocalization } from '../../../client/gameUtils';
 import { lSecondShort } from '../../../client/localization/langApp';
 import * as lang from '../../../client/localization/langCommon';
 import { AFK_DEAD_TIMEOUT, RESPAWN_TIME } from '../../../common/constants';
-import { DeathScreen as IDeathScreen } from '../../../common/interfaces';
-import { symGameSocket } from '../../../common/symbols';
+import { DeathScreen as IDeathScreen } from '../../../common/interfaces/interfaces';
 
 @Component({
 	selector: 'death-screen',
@@ -55,7 +54,7 @@ export class DeathScreen implements OnInit, OnDestroy {
 	}
 
 	async respawn() {
-		const socket = this.game[symGameSocket];
+		const socket = this.game.__socket;
 		if (socket && socket.isConnected) {
 			const res = await socket.server.respawn();
 			if (res) {

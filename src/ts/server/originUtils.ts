@@ -1,8 +1,8 @@
 import { Request } from 'express';
-import { IOriginInfo, IAccount, Account } from './db';
+import { Account } from './db';
 import { config } from './config';
 import { logger } from './logger';
-import { OriginInfoBase } from '../common/adminInterfaces';
+import { IOriginInfo, IAccount, OriginInfoBase } from '../common/interfaces/dbInterfaces';
 
 const getIpWare = require('ipware')().get_ip;
 

@@ -1,4 +1,5 @@
-import { findById, removeById } from '../../common/utils';
+import { PONY_TYPE } from '../../common/constants';
+import { findById, includes, removeById } from '../../common/utils';
 import { IClient, ServerNotification } from '../serverInterfaces';
 
 const NOTIFICATION_LIMIT = 10;
@@ -31,7 +32,14 @@ export class NotificationService {
 			notification.id = getId(client.notifications);
 			client.notifications.push(notification);
 			const { id, entityId = 0, name, message, note = '', flags = 0 } = notification;
-			client.addNotification(id, entityId, name, message, note, flags, notification.ponyInfo); // TODO: Optimize
+			let ponyInfo: Uint8Array | undefined;
+			if (entityId) {
+				const serverEntity = client.map.world.getEntityById(entityId);
+				if (serverEntity && serverEntity.type === PONY_TYPE && serverEntity?.client && !includes(serverEntity?.region?.subClients, client)) {
+					ponyInfo = serverEntity.encryptedInfoSafe;
+				}
+			}
+			client.addNotification(id, entityId, name, message, note, flags, ponyInfo);
 			return notification.id;
 		}
 	}

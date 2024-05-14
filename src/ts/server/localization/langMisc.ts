@@ -112,6 +112,10 @@ export const lDeathDoor = DefinedLocalization.define({
 	default: 'You got slammed by the door.',
 	ru: 'Вас раздавила дверь.',
 });
+export const lDeathBoomgate = DefinedLocalization.define({
+	default: 'You got slammed by the boom gate.',
+	ru: 'Вас раздавил шлагбаум.',
+});
 
 export const lReceiveItemFailedInvHold = DefinedLocalization.define({
 	default: 'Unable to receive item because you are holding an inventory item',
@@ -122,4 +126,14 @@ export const lReceiveItemFailedInvHold = DefinedLocalization.define({
 export const lAllToysUnlockedOnGiftOpen = DefinedLocalization.define({
 	default: 'You have all the toys, you should gift this to someone else!',
 	ru: 'У вас открыты все игрушки, подарите это кому-нибудь другому!'
+});
+
+export const lKilledByNpc = DefinedLocalization.define({
+	default: 'Slain by NPC.',
+	ru: 'Вы были убиты NPC.'
+});
+
+export const lKilledByPlayer = DefinedLocalization.define({
+	default: 'You got killed by $NAME.',
+	ru: 'Вы были убиты игроком $NAME.'
 });

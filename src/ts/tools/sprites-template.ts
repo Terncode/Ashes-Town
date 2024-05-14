@@ -3,7 +3,7 @@
 
 import {
 	Sprite, SpriteBorder, PonyNose, PonyEye, ColorExtra, ColorExtraSets, Shadow, ColorShadow, TileSprites, SpriteSheet
-} from '../common/interfaces';
+} from '../common/interfaces/interfaces';
 import { parseSpriteColor } from '../common/utils';
 import { bitReaderCustom } from '../common/bitUtils';
 

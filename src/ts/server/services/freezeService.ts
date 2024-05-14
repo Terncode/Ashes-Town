@@ -1,8 +1,8 @@
-import { IClient, IgnorePlayer, ServerEntity, ServerMap } from '../serverInterfaces';
+import { IClient, IClientService, IgnorePlayer, ServerEntity, ServerMap } from '../serverInterfaces';
 
 import { saySystem } from '../chat';
 import { NotificationService } from './notification';
-import { Action, NotificationFlags, UpdateFlags } from '../../common/interfaces';
+import { Action, NotificationFlags, UpdateFlags } from '../../common/interfaces/interfaces';
 import { clearEffects, sit, teleportTo, updateEntityPlayerState } from '../playerUtils';
 import { findClientByAccountId, World } from '../world';
 import { cage2newtop, cage2new } from '../../common/entities';
@@ -12,7 +12,7 @@ import { distance, pushUniq, removeItem } from '../../common/utils';
 import { getModInfo } from '../accountUtils';
 import { HidingService } from './hiding';
 import { HideRequest } from '../db';
-import { isFacingRight } from '../../common/entityUtils';
+import { isFacingRight } from '../../common/entities/entityUtils';
 import { hasRole } from '../../common/accountUtils';
 
 interface FrozeState {
@@ -65,7 +65,7 @@ const UNHIDE_FIRST = 'You have to unhide victim before you can execute this acti
 const MAX_DISTANCE = 15;
 
 
-export class FreezeService {
+export class FreezeService implements IClientService {
 	private frozenClients = new Map<string, FrozeState>();
 	private possessors = new Map<string, string[]>();
 	private timeouts = new Map<string, NodeJS.Timeout>();
@@ -181,6 +181,12 @@ export class FreezeService {
 				this.possessors.delete(client.accountId);
 			}, MOD_OFFLINE_UNFREEZE_TIMEOUT);
 		}
+	}
+	clientConnected(client: IClient) {
+	 	this.clientConnectOrMapChange(client, true);
+	}
+	clientOnMapChange(client: IClient) {
+		this.clientConnectOrMapChange(client, false);
 	}
 	async freeze(modClient: IClient, target: IClient, useModCords = false): Promise<boolean> {
 		if (!modClient.mod)

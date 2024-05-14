@@ -1,23 +1,27 @@
-import { last, random, sample } from 'lodash';
 import { isEntityColliding } from '../../../common/collision';
-import { HOUR, MAX_HEALTH, MINUTE, PONY_SPEED_SPRINT, PONY_SPEED_TROT, PONY_SPEED_WALK, REGION_SIZE, SECOND } from '../../../common/constants';
+import { HOUR, MAX_HEALTH, MAX_HITS, MINUTE, PATH_FINDER_NODES_STEP, PONY_SPEED_SPRINT, PONY_SPEED_TROT, PONY_SPEED_WALK, PONY_TYPE, REGION_SIZE, SECOND, SERVER_FPS } from '../../../common/constants';
 import { encodeExpression } from '../../../common/encoders/expressionEncoder';
 import * as entities from '../../../common/entities';
-import { isFacingRight } from '../../../common/entityUtils';
-import { Action, CreateEntityMethod, CreateInventoryItem, CreateMirrorEntity, EntityFlags, Expression, InventoryItem, Point, PonyOptions, Rect, WeaponDescription } from '../../../common/interfaces';
-import { getRegionGlobal } from '../../../common/region';
-import { /*attachDebugMethod,*/ clamp, distance, distanceXY, point, pointInRect, pushUniq, removeItem, shuffle, times } from '../../../common/utils';
+import { getHitboxBoundsWorldCords, isFacingRight } from '../../../common/entities/entityUtils';
+import { Action, CreateEntityMethod, CreateInventoryItem, EntityFlags, EntityState, Expression, InventoryItem, Point, PonyOptions, Rect, WeaponDescription, WeaponDescriptionBase, WeaponHitbox } from '../../../common/interfaces/interfaces';
+import { getCollisionScore, getRegionGlobal, isCollidingPathFinder } from '../../../common/region';
+import { /*attachDebugMethod,*/ clamp, distance, distanceXY, last, point,  pointInOrEdgeRect, random, randomPoint, sample, setFlag, shuffle, times } from '../../../common/utils';
+import { holdWeapons } from '../../../common/weapons';
 import { encryptInfo } from '../../characterUtils';
 import { AI } from '../../controllers/aiController';
 import { createRandomDialogue, createSpeechDialogue, DialogHandler, RandomDialogueOptions, SpeechDialogOptions } from '../../dialogues';
-import { fixPosition, moveTowards, sendAction, setEntityName, stopMoving } from '../../entityUtils';
+import { findEntitiesAt, fixPosition, moveTowards, sendAction, setEntityName, stopMoving, updateEntityState } from '../../entityUtils';
 import { dropInventoryItem } from '../../inventoryServerUtils';
 import { holdItem } from '../../playerUtils';
 import { IClient, KillableServerEntity, NPC, ServerEntity, ServerMap, ServerRegion } from '../../serverInterfaces';
+import { moveEntity } from '../../serverMap';
 import { timingEnd, timingStart } from '../../timing';
 import { World } from '../../world';
 import { createNpcHealthHandler } from './npcUtils';
 import { PathFinder } from './pathFinder';
+import { isMeleeWeapon } from '../../../common/weapons';
+import { lKilledByNpc } from '../../localization/langMisc';
+import { rect } from '../../../common/rect';
 
 
 interface SpeechDialog {
@@ -43,10 +47,10 @@ export interface SpawnableEntity {
 }
 
 export interface Spawnable {
-	speed: 'trotter' | 'sprinter' | 'walker';
+	speed: 'trotter' | 'sprinter' | 'walker' | 'trotsprinter' | 'walktrotter';
 	doNotDespawn?: boolean ;
 	spawnables: SpawnableEntity[];
-	boundary?: Rect;
+	boundary?: Rect | Rect[];
 	restrictedAreas?: Rect[];
 }
 
@@ -59,34 +63,37 @@ export interface ChaserBehavior {
 	additionalDamage?: number;
 	overrideHealth?: number;
 	onSpawnEntity: CreateEntityMethod;
-	onDespawnEntity: CreateMirrorEntity;
-	onKillEntity: CreateMirrorEntity;
+	onDespawnEntity: CreateEntityMethod;
+	onKillEntity: CreateEntityMethod;
 	killableConfig?: {
 		hitboxRadius?: number;
 		landmineImmunity?: boolean
 	}
 }
-
 export class DeadlyChaseNPCCore implements AI {
 	protected readonly MAX_DISTANCE = REGION_SIZE * 3;
 	private readonly MAX_DAMAGE = 90;
 	private readonly MAX_HEALTH = 0xFFFF;
 	private readonly MAX_LIFE_TIME = MINUTE * 10;
 	private readonly UNSTUCK_RANGE = 4;
-	private readonly ATTACK_RANGE = 2;
 	private readonly MOVE_DISTANCE = 0.8;
-	private readonly MOVE_DISTANCE_SLOW = 0.25;
 	private readonly ATTEMPTS_TO_FIX_NEXT = 10;
-	private readonly WAYPOINT_DISTANCE = 0.6;
-	private readonly STUCK_DETECTION = 0.1;
+	private readonly STUCK_DETECTION = PONY_SPEED_WALK / SERVER_FPS / 2;
 	private readonly UNSTUCK_AT = 10;
+	private readonly LOSE_TARGET = 10;
 	private readonly SPEEDUP_AT = 5;
+	private readonly WAIT_TIME = 5;
 	private readonly UNSUCCEFULL_PATH_ATTEMPTS = 10;
 	private readonly pathFinderRate: number;
 	private readonly speed: number;
+	private attackRangeY = PATH_FINDER_NODES_STEP;
+	private attackRangeX = 1;
+	private waypointDistance = PATH_FINDER_NODES_STEP * 1.25;
 	protected generatedDropItems: (() => InventoryItem)[] = [];
 	protected entity?: KillableServerEntity;
-	protected target?: IClient;
+	protected pointOfInterested?: Point;
+	protected _target?: IClient;
+	protected boundaries?: Rect[];
 	private pathFindFailed = 0;
 	private _active = false;
 	private _running = false;
@@ -98,6 +105,8 @@ export class DeadlyChaseNPCCore implements AI {
 	private lastX = 0;
 	private lastY = 0;
 	private stuckCounter = 0;
+	private loseTarget = 0;
+	private wait = 0;
 	private selectedWeapon: WeaponDescription;
 	private automaticallyDespawn?: NodeJS.Timeout;
 	private getPlayerCount: () => number = () => 0;
@@ -105,16 +114,30 @@ export class DeadlyChaseNPCCore implements AI {
 	private suspended = false;
 
 	constructor(protected spawnable: Spawnable, protected serverMap: ServerMap, protected world: World, protected behavior: ChaserBehavior) {
+		if (spawnable.boundary) {
+			this.boundaries = Array.isArray(spawnable.boundary) ? spawnable.boundary : [spawnable.boundary];
+		}
 		this.selectedWeapon = sample(behavior.weapons)!;
+
 		switch (this.spawnable.speed) {
 			case 'sprinter': {
 				this.pathFinderRate = 0.25;
-				this.speed = PONY_SPEED_SPRINT + 1;
+				this.speed = 6; //PONY_SPEED_SPRINT;
+				break;
+			}
+			case 'trotsprinter': {
+				this.pathFinderRate = 0.375;
+				this.speed = 4.875; //trot = 4, sprint = 6
 				break;
 			}
 			case 'trotter': {
 				this.pathFinderRate = 0.5;
-				this.speed = PONY_SPEED_TROT + 1;
+				this.speed = PONY_SPEED_TROT;
+				break;
+			}
+			case 'walktrotter': {
+				this.pathFinderRate = 0.75;
+				this.speed = 2.875; //walk = 1.75, trot = 4
 				break;
 			}
 			case 'walker': {
@@ -128,7 +151,17 @@ export class DeadlyChaseNPCCore implements AI {
 			throw new Error('Missing weapon');
 		}
 
-
+		this.setTimeout(() => {
+			if (this.spawnable.boundary) {
+				const arr = Array.isArray(this.spawnable.boundary) ? this.spawnable.boundary : [this.spawnable.boundary];
+				for (let i = 0; i < 512; i++) {
+					const {x, y} = randomPoint(sample(arr)!);
+					if (isCollidingPathFinder(x, y, this.serverMap, false) || !this.checkIfInBoundary(x, y)) {
+						this.world.addEntity(entities.devPoleBlue(x,y), this.serverMap);
+					}
+				}
+			}
+		}, SECOND * 10);
 		if (behavior.dropItems) {
 			if (behavior.dropItems.length === 0) {
 				const s = behavior.dropItems[0];
@@ -173,7 +206,6 @@ export class DeadlyChaseNPCCore implements AI {
 			this.entity.landmineImmunity = this.behavior.killableConfig.landmineImmunity;
 		}
 
-		pushUniq(this.serverMap.killable, killable);
 		this.add(killable);
 		if (this.spawnable.doNotDespawn) {
 			this.automaticallyDespawn = setTimeout(() => this.despawn(), HOUR);
@@ -188,7 +220,6 @@ export class DeadlyChaseNPCCore implements AI {
 		this.clearAutomaticallyDespawnTimeout();
 		if (this.entity) {
 			this.remove(this.entity);
-			removeItem(this.serverMap.killable, this.entity);
 			this.entity = undefined;
 			this.dialogHandler = undefined;
 		}
@@ -219,8 +250,7 @@ export class DeadlyChaseNPCCore implements AI {
 	protected onDeath(client?: IClient) {
 		if (this.entity) {
 			const right = isFacingRight(this.entity);
-			const kEntity = right ? this.behavior.onKillEntity.mirrored : this.behavior.onKillEntity;
-			const deSpawnEntity = this.add(kEntity(this.entity.x, this.entity.y));
+			const deSpawnEntity = this.add(this.behavior.onKillEntity(this.entity.x, this.entity.y, { flipped: right }));
 			setTimeout(() => {
 				this.remove(deSpawnEntity);
 			}, SECOND);
@@ -254,9 +284,9 @@ export class DeadlyChaseNPCCore implements AI {
 			return false;
 		}
 		const region = getRegionGlobal(this.serverMap, x, y);
-		const targets = [...region.clients]
+		const targets = [...region.subClients]
 			.sort((a,b) => distanceXY(x, y, a.pony.x, a.pony.y) > distanceXY(x, y, b.pony.x, b.pony.y) ? 1 : -1)
-			.filter(e => !e.isSwitchingMap && !e.dead && (distanceXY(e.pony.x, e.pony.y, x, y) < this.MAX_DISTANCE) && (this.spawnable.boundary ? pointInRect(e.pony.x, e.pony.y, this.spawnable.boundary) : true));
+			.filter(e => !e.isSwitchingMap && !e.dead && (distanceXY(e.pony.x, e.pony.y, x, y) < this.MAX_DISTANCE) && (this.boundaries ? this.boundaries.some(b => pointInOrEdgeRect(e.pony.x, e.pony.y, b)) : true));
 		if (force || (targets && targets[0])) {
 			this.spawn(targets[0], x, y);
 			return true;
@@ -269,10 +299,20 @@ export class DeadlyChaseNPCCore implements AI {
 		const { name, info, expression, dialog , options = {} } = sample(this.spawnable.spawnables)!;
 
 		this.selectedWeapon = sample(this.behavior.weapons)!;
+		const box = getHitboxBoundsWorldCords(x, y, 0, this.selectedWeapon.entityType);
+		if (box) {
+			this.attackRangeX = box.hitbox.w * 0.15;
+			this.attackRangeY = box.hitbox.h * 0.15;
+		} else {
+			this.attackRangeX = 1;
+			this.attackRangeY = 1;
+		}
+
 		const spawnEntity = this.add(this.behavior.onSpawnEntity(x, y));
 		const entity = entities.pony(x, y) as NPC;
 		entity.flags |= EntityFlags.NPC;
 		entity.encryptedInfoSafe = encryptInfo(info);
+
 		entity.options = { npc: true, hold: this.selectedWeapon.entityType, ...options};
 		if (expression) {
 			entity.options.expr = encodeExpression(expression);
@@ -322,32 +362,75 @@ export class DeadlyChaseNPCCore implements AI {
 		}
 	}
 
-	private hurtPlayer(client: IClient, damage: number) {
-		if (damage) {
-			const health = client.health.current;
-			client.health.set(Math.round(health - damage));
+	private getWeaponCords(useWeaponBounds: boolean, weapon: WeaponDescriptionBase<any>): WeaponHitbox | undefined {
+		if (useWeaponBounds && this.entity) {
+			return getHitboxBoundsWorldCords(this.entity.x, this.entity.y, this.entity.state, weapon.entityType);
+		} else {
+			const anchorEntity = this.target?.pony || this.entity!;
+			return {
+				anchor: point(anchorEntity.x, anchorEntity.y),
+				hitbox: rect(anchorEntity.x - 1, anchorEntity.y - 1, 2, 2)
+			};
 		}
 	}
 
-	private attack(now: number) {
+	private attack(now: number, useWeaponBounds = true) {
 		if (((now - this.lastAttack) * 1000) > this.selectedWeapon.specifications.rate && this.entity && this.entity.region) {
 			this.lastAttack = now;
-			let damage = this.behavior.overrideDamage || (this.selectedWeapon.specifications.damage + (this.behavior.additionalDamage || 0)) || this.selectedWeapon.specifications.damage;
-			if (this.behavior.damageScaleFactor) {
-				const clientsOnMap = this.getPlayerCount();
-				const newDamage = Math.floor(clientsOnMap * this.behavior.damageScaleFactor + damage);
-				damage = clamp(Math.round(newDamage), 0, this.MAX_DAMAGE);
-			}
-			const actualDamage = random(damage * 0.75, damage || 1);
-			for (const c of this.entity.region.clients) {
-				const dist = distance(c.pony, this.entity);
-				sendAction(this.entity, Action.MeleeAttack);
-				if (dist < this.ATTACK_RANGE) {
-					if (c.shadowed) { // Let's instantly kill shadow players
-						this.hurtPlayer(c, c.health.current);
-					} else {
-						const damage = Math.ceil((1 - (dist / this.ATTACK_RANGE)) * actualDamage);
-						this.hurtPlayer(c, damage);
+
+			if (this.entity.options && this.entity.options.hold) {
+				const weapon = holdWeapons.get(this.entity.options.hold);
+				if (weapon) {
+					if (isMeleeWeapon(weapon)) {
+						const bounds = this.getWeaponCords(useWeaponBounds, weapon);
+						if (bounds) {
+							//const hit = pointInXYWH(this.entity.x, this.entity.y, bounds[0].x, bounds[0].y, bounds[0].w, bounds[0].h);
+							let extraDamage = 0;
+							if (this.behavior.damageScaleFactor) {
+								extraDamage = this.getPlayerCount() * this.behavior.damageScaleFactor;
+							}
+							const lookup = rect(
+								bounds.hitbox.x - bounds.anchor.x,
+								bounds.hitbox.y - bounds.anchor.y,
+								bounds.hitbox.w,
+								bounds.hitbox.h
+							);
+
+							const generator = findEntitiesAt(this.serverMap, bounds.anchor.x, bounds.anchor.y, lookup, true);
+
+							let victims: [KillableServerEntity, number][] = [];
+							if (victims.length > MAX_HITS) {
+								shuffle(victims);
+								victims.length = MAX_HITS;
+							}
+
+							while (true) {
+								const victim = generator.next().value;
+								if (!victim)
+									break;
+
+								if (victim.type === PONY_TYPE && victim.client && !victim.client.dead && pointInOrEdgeRect(victim.x, victim.y, bounds.hitbox)) {
+									const dist = distance(victim, bounds.anchor);
+									const maxDist = Math.max(bounds.hitbox.w, bounds.hitbox.h);
+									const totalDamage = 1 - dist / maxDist; //clamp(dist / maxDist, 0.25, 1);
+									const maxDamage = weapon.specifications.damage * totalDamage ;
+									const damage = clamp(Math.floor(random(maxDamage * 0.9, maxDamage || 1) + extraDamage), 0, this.MAX_DAMAGE);
+									if (damage > 0) {
+										victims.push([victim, damage]);
+									}
+								}
+							}
+							for (const [killabed, damage] of victims) {
+								if (killabed.client?.shadowed) {
+									killabed.health.damage(killabed.health.current, lKilledByNpc);
+								} else {
+									const actualDamage = clamp(damage, 1, damage / victims.length);
+									killabed.health.damage(actualDamage, lKilledByNpc);
+
+								}
+							}
+							sendAction(this.entity, Action.MeleeAttack);
+						}
 					}
 				}
 			}
@@ -355,38 +438,102 @@ export class DeadlyChaseNPCCore implements AI {
 	}
 
 	private hurtPlayerIfInRange(now: number) {
-		if (this.target && this.entity) {
-			const dist = distance(this.target.pony, this.entity);
-			if (dist < this.ATTACK_RANGE) {
-				this.attack(now);
+		if (this.target && this.entity && this.movePoint()) {
+			const mvPoint = this.movePoint();
+			if (mvPoint) {
+				const distX = Math.abs(mvPoint.x - this.entity.x);
+				const distY = Math.abs(mvPoint.y - this.entity.y);
+
+				if ('region' in mvPoint){
+					const mn = Math.min(this.attackRangeY) * 2;
+					if (distX < mn || distY < mn) {
+						const right = isFacingRight(this.entity);
+						if (right && this.entity.x > this.target.pony.x) {
+							updateEntityState(this.entity, setFlag(this.entity.state, EntityState.FacingRight, false));
+						} else if (!right && this.entity.x < this.target.pony.x) {
+							updateEntityState(this.entity, setFlag(this.entity.state, EntityState.FacingRight, true));
+						}
+						stopMoving(this.entity, now);
+						this.attack(now, false);
+					}
+				} else {
+					if (distX < this.attackRangeX * 2 && distY < this.attackRangeY * 2) {
+						const right = isFacingRight(this.entity);
+						if (right && this.entity.x > this.target.pony.x) {
+							updateEntityState(this.entity, setFlag(this.entity.state, EntityState.FacingRight, false));
+						} else if (!right && this.entity.x < this.target.pony.x) {
+							updateEntityState(this.entity, setFlag(this.entity.state, EntityState.FacingRight, true));
+						}
+						stopMoving(this.entity, now);
+						this.attack(now, true);
+					}
+				}
 			}
 		}
 	}
 	protected findNextSuitableTargets(region: ServerRegion) {
-		return [...region.clients]
+		return [...region.subClients]
 			.sort((a,b) => distance(this.entity!, a.pony) > distance(this.entity!, b.pony) ? 1 : -1)
-			.filter(e => !e.isSwitchingMap &&
-				!e.dead && (distance(e.pony, this.entity!) < this.MAX_DISTANCE) &&
-				(this.spawnable.boundary ? pointInRect(e.pony.x, e.pony.y, this.spawnable.boundary) : true) &&
-				(this.spawnable.restrictedAreas ? !this.spawnable.restrictedAreas.some(r => pointInRect(e.pony.x, e.pony.y, r)) : true));
+			.filter(e => !e.isSwitchingMap && !e.dead && (distance(e.pony, this.entity!) < this.MAX_DISTANCE) && this.isInValidArea(e.pony.x, e.pony.y));
 	}
 
-	private findNextIfNeeded(now: number, random = false) {
-		if (!this.target && this.entity && this.entity.region || this.spawnable.boundary && this.target && this.entity && this.entity.region && !pointInRect(this.target.pony.x, this.target.pony.y, this.spawnable.boundary)) {
+	protected isInValidAreaInvert = (x: number, y: number) => !this.isInValidArea(x, y);
+	protected isInValidArea = (x: number, y: number) => {
+		return (this.boundaries ? this.boundaries.some(b => pointInOrEdgeRect(x, y, b)) : true) &&
+		(this.spawnable.restrictedAreas ? !this.spawnable.restrictedAreas.some(r => pointInOrEdgeRect(x, y, r)) : true);
+	};
 
+	private findNextIfNeeded(now: number, random = false) {
+		this.loseTarget--;
+		if (!this.target && this.loseTarget <= 0 && this.entity && this.entity.region || this.boundaries && this.target && this.entity && this.entity.region && !this.boundaries.some(b => pointInOrEdgeRect(this.target!.pony.x, this.target!.pony.y, b))) {
 			const inRange = this.findNextSuitableTargets(this.entity.region);
 			const closest = random ? sample(inRange) : inRange[0];
 			if (closest) {
 				this.target = closest;
 				this.nextClientAttempt = 0;
 			} else {
-				if (this.spawnable.doNotDespawn) {
-					stopMoving(this.entity, now);
-				}
+				this.nextPointOfInterest(now);
 				this.nextClientAttempt++;
 			}
 		} else {
 			this.nextClientAttempt = 0;
+		}
+	}
+	nextPointOfInterest(now: number) {
+		if (this.spawnable.doNotDespawn && this.entity) {
+			if (!this.pointOfInterested) {
+				if (this.boundaries) {
+					for (let i = 0; i < 10; i++) {
+						const b = sample(this.boundaries)!;
+						const w = b.w / 4;
+						const h = b.h / 4;
+						const point = randomPoint(rect(b.x + w, b.y + h, b.w / 2, b.h / 2));
+						let ok = true;
+						leg:
+						for (let y = point.y - PATH_FINDER_NODES_STEP; y < 3; y += PATH_FINDER_NODES_STEP) {
+							for (let x = point.x - PATH_FINDER_NODES_STEP; x < 3; x += PATH_FINDER_NODES_STEP) {
+								if (isCollidingPathFinder(x, y, this.serverMap, false) || !this.checkIfInBoundary(x, y)) {
+									ok = false;
+									break leg;
+								}
+							}
+						}
+						if (ok) {
+							this.pointOfInterested = point;
+							this.wait = 0;
+							this.loseTarget = this.LOSE_TARGET;
+							break;
+						}
+					}
+					if (!this.pointOfInterested) {
+						stopMoving(this.entity, now);
+					}
+
+				} else {
+					stopMoving(this.entity, now);
+				}
+
+			}
 		}
 	}
 
@@ -412,34 +559,49 @@ export class DeadlyChaseNPCCore implements AI {
 	despawn() {
 		if (this.entity) {
 			const right = isFacingRight(this.entity);
-			const despawnEnt = right ? this.behavior.onDespawnEntity.mirrored : this.behavior.onDespawnEntity;
-			const deSpawnEntity = this.add(despawnEnt(this.entity.x, this.entity.y));
+			const deSpawnEntity = this.add(this.behavior.onDespawnEntity(this.entity.x, this.entity.y, { flipped: right }));
 			setTimeout(() => {
 				this.remove(deSpawnEntity);
 			}, SECOND);
 		}
 		this.reset();
 	}
+	private findNextWithWait(now: number) {
+		if (this.wait > this.WAIT_TIME) {
+			this.pointOfInterested = undefined;
+			this.findNextIfNeeded(now);
+		} else {
+			this.wait++;
+		}
+	}
 
 	private slowlyApproach(now: number) {
-		if (!this.entity || !this.target)
+		const mvPoint = this.movePoint();
+		if (!this.entity || !mvPoint)
 			return;
-		const dist = distance(this.target.pony, this.entity);
+		const dist = distance(mvPoint, this.entity);
 		if (dist < this.MOVE_DISTANCE) {
+			const distX = Math.abs(mvPoint.x - this.entity.x);
+			const distY = Math.abs(mvPoint.y - this.entity.y);
 			this.stuckCounter = 0;
-			if (dist > this.MOVE_DISTANCE_SLOW) {
-				moveTowards(this.entity, this.target.pony.x, this.target.pony.y, PONY_SPEED_WALK, now);
+			if (distX < this.attackRangeX && distY < this.attackRangeY) {
+				stopMoving(this.entity, now);
+				if (this.pointOfInterested) {
+					this.findNextWithWait(now);
+				}
+
 				return true;
 			} else {
-				stopMoving(this.entity, now);
+				moveTowards(this.entity, mvPoint.x, mvPoint.y, PONY_SPEED_WALK, now);
 				return true;
 			}
 		}
 		return false;
 	}
 	private checkBoundary(now: number): boolean {
-		if (this.spawnable.boundary && this.entity && !pointInRect(this.entity.x, this.entity.y, this.spawnable.boundary)) {
+		if (this.entity && !this.checkIfInBoundary(this.entity.x, this.entity.y)) {
 			stopMoving(this.entity, now);
+			moveEntity(this.entity, this.lastX, this.lastY, this.serverMap);
 			this.stuckCounter++;
 			this.waypoints = [];
 			this.target = undefined;
@@ -447,19 +609,42 @@ export class DeadlyChaseNPCCore implements AI {
 		}
 		return false;
 	}
+	private checkIfInBoundary(x: number, y: number): boolean {
+		return this.boundaries ? this.boundaries && this.boundaries.some(b => pointInOrEdgeRect(x, y, b)) : true;
+	}
 
 	private followWayPoints(now: number) {
-		if (!this.entity || !this.target)
+		const mvPoint = this.movePoint();
+		if (!this.entity || !mvPoint)
 			return;
 
+		const distLastNow = distanceXY(this.lastX, this.lastY, this.entity.x, this.entity.y);
+		if ((this.entity.wayPoints?.length || 0) <= 1 && !this.target) {
+			stopMoving(this.entity, now);
+			this.findNextWithWait(now);
+			this.stuckCounter = 0;
+		} else if (distLastNow < this.STUCK_DETECTION) {
+			this.stuckCounter++;
+			if (this.stuckCounter > this.UNSTUCK_AT) {
+				this.pointOfInterested = undefined;
+				this.nextPointOfInterest(now);
+				this.stuckCounter = 0;
+			} else {
+				stopMoving(this.entity, now);
+			}
+			if (!this.entity || !mvPoint)
+				return;
+		}
 		if (this.slowlyApproach(now))
 			return;
-		const dist = distance(this.target.pony, this.entity);
+
+
+		const dist = distance(mvPoint, this.entity);
 		if (this.waypoints.length) {
 			for (let i = 0; i < this.waypoints.length; i++) {
 				const waypoint = this.waypoints[i];
 				const dist = distance(this.entity, waypoint);
-				if (dist < this.WAYPOINT_DISTANCE) {
+				if (dist < this.waypointDistance) {
 					this.waypoints.splice(i, this.waypoints.length - i);
 					if (this.waypoints.length === 0) {
 						this.slowlyApproach(now);
@@ -469,28 +654,39 @@ export class DeadlyChaseNPCCore implements AI {
 			}
 			if (this.waypoints.length) {
 				const waypoint = last(this.waypoints)!;
-				const speed = dist > this.SPEEDUP_AT ? this.speed * 1.5 : this.speed;
-				moveTowards(this.entity, waypoint.x, waypoint.y, speed, now);
-				if (distanceXY(this.lastX, this.lastY, this.entity.x, this.entity.y) < this.STUCK_DETECTION) {
+				const speed = this.pointOfInterested ? PONY_SPEED_WALK :  dist > this.SPEEDUP_AT ? this.speed * 1.5 : this.speed;
+				moveTowards(this.entity, waypoint.x, waypoint.y, clamp(speed, 0, PONY_SPEED_SPRINT), now);
+				if (distLastNow < this.STUCK_DETECTION) {
 					this.stuckCounter++;
 				} else {
 					this.stuckCounter = 0;
 				}
 				if (this.stuckCounter > this.UNSTUCK_AT) {
-					fixPosition(this.entity, this.serverMap, waypoint.x, waypoint.y, false); // 🤫 waypoint skip
+					fixPosition(this.entity, this.serverMap, waypoint.x, waypoint.y, false, false); // 🤫 waypoint skip
+					this.stuckCounter = 0;
+				}
+			} else {
+				if (distLastNow < this.STUCK_DETECTION) {
+					this.stuckCounter++;
+				}
+				if (this.stuckCounter > this.UNSTUCK_AT) {
+					this.target = undefined;
+					this.pointOfInterested = undefined;
+					this.nextPointOfInterest(now);
+
 					this.stuckCounter = 0;
 				}
 			}
 		} else {
 			if (dist > this.UNSTUCK_RANGE) {
-				if (distanceXY(this.lastX, this.lastY, this.entity.x, this.entity.y) < this.STUCK_DETECTION) {
+				if (distLastNow < this.STUCK_DETECTION) {
 					this.stuckCounter++;
 				} else {
 					this.stuckCounter = 0;
 				}
 				if (this.stuckCounter > this.UNSTUCK_AT) {
 					const points: Point[] = [];
-					const a = 1;
+					const a = PATH_FINDER_NODES_STEP;
 					for (let x = this.entity.x - a; x < this.entity.x + a; x += a) {
 						for (let y = this.entity.y - a; y < this.entity.y + a; y += a) {
 							if (x !== this.entity.x && y !== this.entity.y) {
@@ -500,8 +696,8 @@ export class DeadlyChaseNPCCore implements AI {
 					}
 					shuffle(points);
 					for (const { x, y } of points) {
-						if (!isEntityColliding(x, y, this.serverMap, false)){
-							fixPosition(this.entity, this.serverMap, x, y, false);
+						if (!(isCollidingPathFinder(x, y, this.serverMap, false) || !this.checkIfInBoundary(x, y))) {
+							fixPosition(this.entity, this.serverMap, x, y, false, false);
 							this.stuckCounter = 0;
 							return;
 						}
@@ -517,13 +713,13 @@ export class DeadlyChaseNPCCore implements AI {
 		this.nextPathTime += delta;
 		if (this.nextPathTime > this.pathFinderRate) {
 			this.nextPathTime -= this.pathFinderRate;
-			if (this.target && this.entity) {
-				const dist = distance(this.target.pony, this.entity);
+			const mvPoint = this.movePoint();
+			if (mvPoint && this.entity) {
+				const dist = distance(mvPoint, this.entity);
 				if (dist > this.MOVE_DISTANCE) {
-					const pathFinder = new PathFinder(this.serverMap, this.entity, this.target.pony, this.spawnable.restrictedAreas);
+					const pathFinder = new PathFinder(this.serverMap, this.entity, mvPoint, this.spawnable.restrictedAreas, undefined, (x, y) => !this.checkIfInBoundary(x, y));
 					pathFinder.find();
 					const waypoints = pathFinder.unsuccessful ? [] : pathFinder.trace();
-
 					if (waypoints.length) {
 						this.pathFindFailed = 0;
 						const path = pathFinder.trace();
@@ -534,9 +730,12 @@ export class DeadlyChaseNPCCore implements AI {
 					} else {
 						this.pathFindFailed++;
 						this.waypoints = [];
-						moveTowards(this.entity, this.target.pony.x, this.target.pony.y, dist < this.MOVE_DISTANCE ? PONY_SPEED_WALK : this.speed, now);
+						moveTowards(this.entity, mvPoint.x, mvPoint.y, this.pointOfInterested || dist < this.MOVE_DISTANCE ? PONY_SPEED_WALK :  this.speed, now);
 						this.target = undefined;
 						this.findNextIfNeeded(now, true);
+						if (!this.target) {
+							this.nextPointOfInterest(now);
+						}
 						return;
 					}
 				}
@@ -550,8 +749,10 @@ export class DeadlyChaseNPCCore implements AI {
 			return;
 		}
 		timingStart('DeadlyChaseNPC.tick()');
-		if (!this.entity || this.despawnIfNeeded())
+		if (!this.entity || this.despawnIfNeeded()) {
+			timingEnd();
 			return;
+		}
 
 		if (this.dialogHandler) {
 			this.dialogHandler.update(delta);
@@ -565,9 +766,12 @@ export class DeadlyChaseNPCCore implements AI {
 		this.findNextIfNeeded(now);
 		this.hurtPlayerIfInRange(now);
 		this.walk(delta, now);
-
-		this.lastX = this.entity.x;
-		this.lastY = this.entity.y;
+		if (this.isInValidArea(this.entity.x, this.entity.y)) {
+			this.lastX = this.entity.x;
+			this.lastY = this.entity.y;
+		} else {
+			moveEntity(this.entity, this.lastX, this.lastY, this.serverMap);
+		}
 		timingEnd();
 	}
 	activate(getPlayerCount: (serverMap: ServerMap) => number) {
@@ -579,6 +783,55 @@ export class DeadlyChaseNPCCore implements AI {
 		this.removeNPCfromMap();
 		this.clearTimeout();
 		this._active = false;
+	}
+	protected get target() {
+		return this._target;
+	}
+	protected set target(value: IClient | undefined) {
+		if (value) {
+			this.pointOfInterested = undefined;
+			this.wait = 0;
+		}
+		this._target = value;
+	}
+	movePoint(): ServerEntity | Point | undefined {
+		if (this.target?.pony && this.entity && this.entity.options?.hold) {
+			const weapon = holdWeapons.get(this.entity.options.hold);
+			if (weapon) {
+				if (isMeleeWeapon(weapon)) {
+					const bounds = getHitboxBoundsWorldCords(this.target.pony.x, this.target.pony.y, this.entity.state, weapon.entityType);
+					if (bounds) {
+						const offset = bounds.anchor.x - this.target.pony.x;
+						const point0 = [this.target.pony.x + offset, this.target.pony.y, this.entity.x, this.entity.y];
+						const point1 = [this.target.pony.x - offset, this.target.pony.y, this.entity.x, this.entity.y];
+
+						const score = [
+							[getCollisionScore(point0[0], point0[1], this.serverMap, this.isInValidAreaInvert, 2), point0],
+							[getCollisionScore(point1[0], point1[1], this.serverMap, this.isInValidAreaInvert, 2), point1]
+						].sort((a,b) => a[0] < b[0] ? 1 : -1);
+
+						if (score[0][0] === score[1][0]) {
+							const sample0 = distanceXY(point0[0], point0[1], point0[2], point0[3]);
+							const sample1 = distanceXY(point1[0], point1[1], point1[2], point1[3]);
+							if (sample0 < sample1) {
+								return point(point0[0], this.target.pony.y);
+							} else {
+								return point(point1[0], this.target.pony.y);
+							}
+						} else {
+							const safer = score[0][0] > score[1][0] ? score[0] : score[1];
+							if (safer[0] <= 5) {
+								return this.target?.pony;
+							} else {
+								const selector = safer[1] as number[];
+								return point(selector[0], selector[1]);
+							}
+						}
+					}
+				}
+			}
+		}
+		return this.pointOfInterested || this.target?.pony;
 	}
 	get running() {
 		return this._running;

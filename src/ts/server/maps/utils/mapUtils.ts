@@ -1,31 +1,33 @@
 import { ServerEntity, ServerMap, IClient, CreateEntityDescription, Controller } from '../../serverInterfaces';
 import { World } from '../../world';
-import { Rect, SignEntityOptions, MessageType, CreateEntityMethod, PonyOptions, Point, ServerFlags, Entity, MapFlags, CreateMirrorEntity } from '../../../common/interfaces';
+import { Rect, CreateEntityMethod, /*PonyOptions,*/ Point, ServerFlags, Entity, MapFlags, MinimapDetails, MapPoint } from '../../../common/interfaces/interfaces';
 import { roundPosition } from '../../../common/positionUtils';
-import { /*getEntityType, */ AnimatedSkeletonAnimation, landmineAnimation, stableDoorAlarmAnimation, stableDoorAnimation } from '../../../common/entities';
+import { /*getEntityType, */ AnimatedSkeletonAnimation, boomgateAnimation, boomgateButtonAnimation, getEntityTypeName, landmineAnimation, stableDoorAlarmAnimation, stableDoorAnimation } from '../../../common/entities';
 import { addEntityToRegion, getRegionTiles, removeEntityFromRegion } from '../../serverRegion';
 import * as entities from '../../../common/entities';
 import { updateTileIndices } from '../../../common/tileUtils';
 import { generateRegionCollider, generateRegionWalkableMap, getRegionGlobal } from '../../../common/region';
 import { PONY_TYPE, tileWidth, tileHeight, REGION_SIZE, MAX_HEALTH, MINUTE, SECOND } from '../../../common/constants';
-import { sayTo, saySystem } from '../../chat';
-import { setEntityName, updateEntityVelocity, setEntityAnimation, stopMoving } from '../../entityUtils';
-import { includes, hasFlag, distanceXY, pushUniq, removeItem, delay } from '../../../common/utils';
+import { saySystem } from '../../chat';
+import { setEntityName, updateEntityVelocity, setEntityAnimation, stopMoving, findEntitiesAt } from '../../entityUtils';
+import { includes, hasFlag, delay, sample, random, point, distanceXY } from '../../../common/utils';
 import { decreasesDrunk, holdItem, killPlayer, teleportTo } from '../../playerUtils';
-import { random, sample, clamp, noop } from 'lodash';
+import { noop } from 'lodash';
 import { findEntities, } from '../../serverMap';
 import { randomPosition } from '../../controllers/collectableController';
-import { bloatSpriteAnimation, RadroachAnimation, DogBrightAnimation, StableKittyAnimation, StableKittyXmasAnimation } from '../../../common/entities';
+import { BloatSpriteAnimation, RadroachAnimation, DogBrightAnimation, StableKittyAnimation, StableKittyXmasAnimation } from '../../../common/entities';
 import { UpdateController } from '../../controllers';
 import { createTrade, openClientTrade } from '../../trade';
 import * as inv from '../../../common/inventory';
 import { DefinedLocalization } from '../../../common/localization';
 import { TradeDescription } from '../../tradeItems';
-import { lDeathDoor, lDeathLandMine } from '../../localization/langMisc';
-import { isFacingRight, isInTheAir } from '../../../common/entityUtils';
+import { lDeathBoomgate, lDeathDoor, lDeathLandMine } from '../../localization/langMisc';
+import { isFacingRight, isInTheAir, setFacingRight } from '../../../common/entities/entityUtils';
 import { isEntityColliding } from '../../../common/collision';
 import { createNpcHealthHandler } from '../../npc/npcUtils/npcUtils';
 import { isEntityInBounds } from '../../../common/bounds';
+import { rect } from '../../../common/rect';
+import { logger } from '../../logger';
 
 export type AddFunction = (entity: ServerEntity) => ServerEntity;
 export const worldForTemplates: any = {
@@ -49,25 +51,30 @@ export const worldForTemplates: any = {
 };
 
 export function addSpawnPointIndicators(world: World, map: ServerMap) {
-	const addSpawn = ({ x, y, w, h }: Rect) => {
-		world.addEntity(entities.devPoleYellow(x, y), map);
+	const addSpawn = ({ x, y, w, h }: Rect, name: string,  spawn: boolean) => {
+		const e = spawn ? entities.devPoleRed : entities.devPoleYellow;
+		world.addEntity(setEntityName(e(x, y), name), map);
 
 		if (w && h) {
-			world.addEntity(entities.devPoleYellow(x + w, y), map);
-			world.addEntity(entities.devPoleYellow(x, y + h), map);
-			world.addEntity(entities.devPoleYellow(x + w, y + h), map);
+			world.addEntity(setEntityName(e(x + w, y), name), map);
+			world.addEntity(setEntityName(e(x, y + h), name), map);
+			world.addEntity(setEntityName(e(x + w, y + h), name), map);
 		}
 	};
 
-	addSpawn(map.spawnArea);
+	addSpawn(map.spawnArea, '__SPAWN__', true);
 
-	for (const spawn of Array.from(map.spawns.values())) {
-		addSpawn(spawn);
+	for (const [key, spawn] of Array.from(map.spawns.entries())) {
+		addSpawn(spawn, key, true);
+	}
+
+	for (const spawn of map.respawns) {
+		addSpawn(spawn, 'respawn', false);
 	}
 }
 
 export function generateTileIndicesAndCollidersAndWaterMap(map: ServerMap) {
-	for (const region of map.regions) {
+	for (const region of map.__regions) {
 		getRegionTiles(region); // initialize encodedTiles
 
 		if (region.tilesDirty) {
@@ -75,7 +82,7 @@ export function generateTileIndicesAndCollidersAndWaterMap(map: ServerMap) {
 		}
 	}
 
-	for (const region of map.regions) {
+	for (const region of map.__regions) {
 		if (region.colliderDirty) {
 			generateRegionCollider(region, map);
 		}
@@ -98,7 +105,7 @@ export interface SignDirection {
 	name: string;
 }
 
-export interface SignConfig {
+/*export interface SignConfig {
 	r?: number;
 	w?: (SignDirection | undefined)[];
 	e?: (SignDirection | undefined)[];
@@ -159,10 +166,10 @@ export function createDirectionSign(x: number, y: number, config: SignConfig) {
 	entity.interact = (entity, client) => sayTo(client, entity, text, MessageType.System);
 	result.push(entity);
 	return result;
-}
+}*/
 
 function findEntityByType(map: ServerMap, type: number) {
-	for (const region of map.regions) {
+	for (const region of map.__regions) {
 		for (const entity of region.entities) {
 			if (entity.type === type) {
 				return entity;
@@ -204,9 +211,6 @@ export function pickCandy(client: IClient) {
 	return pickUpEntity(client, entities.candy1.type);
 }
 
-export function pickGift(client: IClient) {
-	return pickUpEntity(client, entities.gift2.type);
-}
 
 export function pickConfetti(client: IClient) {
 	return pickUpEntity(client, entities.confettiGun.type);
@@ -261,7 +265,7 @@ export function pickEntity(client: IClient, entity: ServerEntity) {
 	return pickUpEntity(client, entity.type);
 }
 
-export function checkLantern(client: IClient) {
+/*export function checkLantern(client: IClient) {
 	const options = client.pony.options as PonyOptions;
 	const canPick = options.hold === entities.jackoLanternOn.type || options.hold === entities.jackoLanternOff.type;
 
@@ -270,7 +274,7 @@ export function checkLantern(client: IClient) {
 	}
 
 	return canPick;
-}
+}*/
 
 /*export function checkBasket(client: IClient) {
 	const options = client.pony.options as PonyOptions;
@@ -294,8 +298,8 @@ export function checkLantern(client: IClient) {
 export function positionCap(map: ServerMap) {
 	const patch = sample(findEntities(map, e => includes(patchTypes, e.type)));
 
-	if (patch && patch.bounds) {
-		const bounds = patch.bounds;
+	if (patch && patch.rtBounds.bounds) {
+		const bounds = patch.rtBounds.bounds;
 		const position = {
 			x: patch.x + bounds.x / tileWidth + random(0, bounds.w / tileWidth, true),
 			y: patch.y + bounds.y / tileHeight + random(0, bounds.h / tileHeight, true),
@@ -347,7 +351,7 @@ export function createBloatSprite(waypoints: Point[]) {
 
 				if (rand < 1) {
 					waypoint = (waypoint + 1) % waypoints.length;
-					setEntityAnimation(entity, bloatSpriteAnimation.Flying);
+					setEntityAnimation(entity, BloatSpriteAnimation.Flying);
 					sleepUntil = now + random(0.2, 2, true);
 				}
 			} else {
@@ -356,7 +360,7 @@ export function createBloatSprite(waypoints: Point[]) {
 
 				if (entity.vx !== vx || entity.vy !== vy) {
 					updateEntityVelocity(entity, vx, vy, now);
-					setEntityAnimation(entity, bloatSpriteAnimation.Flying, vx === 0 ? undefined : vx > 0);
+					setEntityAnimation(entity, BloatSpriteAnimation.Flying, vx === 0 ? undefined : vx > 0);
 				}
 			}
 		};
@@ -432,7 +436,7 @@ export function createRadroach(waypoints: Point[]) {
 }
 
 
-export function convertToKillable(entity: ServerEntity, serverMap: ServerMap, world: World, maxHealth = MAX_HEALTH, deadEntity?: CreateMirrorEntity, respawnTime = MINUTE * 7) {
+export function convertToKillable(entity: ServerEntity, serverMap: ServerMap, world: World, maxHealth = MAX_HEALTH, deadEntity?: CreateEntityMethod, respawnTime = MINUTE * 7) {
 	const ref = entity.serverUpdate;
 	let timeout: NodeJS.Timeout | undefined;
 
@@ -453,7 +457,7 @@ export function convertToKillable(entity: ServerEntity, serverMap: ServerMap, wo
 		world.removeEntity(entity, serverMap);
 		if (deadEntity) {
 			const right = isFacingRight(client?.pony || entity);
-			const ohNo = right ? deadEntity(entity.x, entity.y) : deadEntity.mirrored(entity.x, entity.y);
+			const ohNo = deadEntity(entity.x, entity.y, { flipped: right });
 			world.addEntity(ohNo, serverMap);
 			setTimeout(() => {
 				world.removeEntity(ohNo, serverMap);
@@ -461,18 +465,15 @@ export function convertToKillable(entity: ServerEntity, serverMap: ServerMap, wo
 		}
 		entity.serverUpdate = noop;
 		stopMoving(entity, Date.now());
-		removeItem(serverMap.killable, entity);
 		timeout = setTimeout(() => {
 			if (entity.reset) {
 				entity.reset();
 			}
-			killable.healthHandler.set(maxHealth);
+			killable.health.set(maxHealth);
 			entity.serverUpdate = ref;
 			world.addEntity(entity, serverMap);
-			pushUniq(serverMap.killable, entity);
 		}, respawnTime);
 	}, maxHealth);
-	serverMap.killable.push(killable);
 	return killable;
 }
 
@@ -689,7 +690,7 @@ export function createDogBright(waypoints: Point[]) {
 export function removeSeasonalObjects(world: World, map: ServerMap) {
 	const remove: ServerEntity[] = [];
 
-	for (const region of map.regions) {
+	for (const region of map.__regions) {
 		for (const entity of region.entities) {
 			if (hasFlag(entity.serverFlags, ServerFlags.Seasonal)) {
 				remove.push(entity);
@@ -857,7 +858,7 @@ export function createStableDoor(x: number, y: number, type: 'medical' | 'securi
 			collider.trigger = triggerLogic;
 
 			if (cRef.region) { // fallback server side logic to get player off the trigger
-				for (const client of cRef.region.clients) {
+				for (const client of cRef.region.subClients) {
 					if (isEntityInBounds(cRef, client.pony, 0)) {
 						triggerLogic(client.pony, client);
 					}
@@ -908,6 +909,173 @@ export function createStableDoor(x: number, y: number, type: 'medical' | 'securi
 	};
 }
 
+
+export function createBoomgate(xButton: number, yButton: number, xGate: number, yGate: number, world: World, map: ServerMap, xGateExtra: number, yGateExtra: number, extra?: boolean) {
+	const gate = world.addEntity(entities.boomgateAnimated(xGate, yGate), map);
+	const gateExtra = world.addEntity(entities.boomgateBackAnimated(xGateExtra, yGateExtra), map);
+	if (!extra) {
+		world.removeEntity(gateExtra, map);
+	}
+	let collider: ServerEntity | undefined;
+	let colliderExtra: ServerEntity | undefined;
+	let lightAlarm: ServerEntity | undefined;
+	let closed = true;
+	let buttonEntity = entities.boomgateButtonAnimated;
+	let gateTimer = 0;
+
+	const button = world.addEntity(buttonEntity(xButton, yButton), map);
+	button.boopY = 0.2;
+
+	const openGate = () => {
+		if (!closed)
+			return;
+		toggleAlarm(true);
+		toggleCollider(false);
+		setEntityAnimation(button, boomgateButtonAnimation.Open);
+		setEntityAnimation(gate, boomgateAnimation.Opening);
+		closed = false;
+		if (extra) {
+			setEntityAnimation(gateExtra, boomgateAnimation.Opening);
+		}
+		gateTimer = 0.5;
+	};
+
+	const toggleGate = () => {
+		if (closed) {
+			openGate();
+		} else if (!closed) {
+			closeGate();
+		}
+	};
+	const toggleAlarm = (on: boolean) => {
+		lightAlarm && world.removeEntity(lightAlarm, map);
+		lightAlarm = undefined;
+		if (on) {
+			lightAlarm = world.addEntity(entities.stableDoorLightRed(xButton + 0.12, yButton - 0.8), map);
+		}
+	};
+	const hurtPlayer = (client: IClient): boolean => {
+		const damage = 20;
+		const h = client.health.current;
+		const newH = h - damage;
+		if (0 >= newH) {
+			killPlayer(client, lDeathBoomgate);
+			return true;
+		}
+		client.health.set(newH);
+		return false;
+	};
+
+	const toggleCollider = (on: boolean) => {
+		if (collider) {
+			world.removeEntity(collider, map);
+			collider = undefined;
+		}
+		if (colliderExtra) {
+			world.removeEntity(colliderExtra, map);
+			collider = undefined;
+		}
+		if (on) {
+			const cRef = collider = world.addEntity(entities.boomgateCollider(xGate, yGate), map);
+			const triggerLogic = (_:ServerEntity, client: IClient) => {
+				const offset = 0.03;
+				if (client.pony.y < yGate + offset) {
+					if (!hurtPlayer(client)) {
+						stopMoving(client.pony, Date.now());
+						teleportTo(client, client.pony.x, yGate - 0.5);
+					}
+				} else {
+					if (!hurtPlayer(client)) {
+						stopMoving(client.pony, Date.now());
+						teleportTo(client, client.pony.x, yGate + 0.5);
+					}
+				}
+				if (isEntityColliding(client.pony.x, client.pony.y, client.map, isInTheAir(client.pony))) {
+					killPlayer(client, lDeathBoomgate);
+				}
+			};
+
+			collider.trigger = triggerLogic;
+
+			if (cRef.region) { // fallback server side logic to get player off the trigger
+				for (const client of cRef.region.subClients) {
+					if (isEntityInBounds(cRef, client.pony, 0)) {
+						triggerLogic(client.pony, client);
+					}
+				}
+			}
+			if (extra) {
+				const cRefExtra =  colliderExtra = world.addEntity(entities.boomgateCollider(xGateExtra - 1, yGateExtra), map);
+				colliderExtra.trigger = triggerLogic;
+				if (cRefExtra.region) { // fallback server side logic to get player off the trigger
+					for (const client of cRefExtra.region.subClients) {
+						if (isEntityInBounds(cRefExtra, client.pony, 0)) {
+							triggerLogic(client.pony, client);
+						}
+					}
+				}
+			}
+		}
+	};
+
+	toggleCollider(true);
+
+	const closeGate = () => {
+		if (closed)
+			return;
+		toggleAlarm(false);
+		toggleCollider(true);
+		setEntityAnimation(gate, boomgateAnimation.Closing);
+		setEntityAnimation(button, boomgateButtonAnimation.Closed);
+		closed = true;
+		if (extra) {
+			setEntityAnimation(gateExtra, boomgateAnimation.Closing);
+		}
+		gateTimer = 0.5;
+	};
+	button.interact = button.boop = toggleGate;
+
+	const fullyClosedGate = () => {
+		setEntityAnimation(gate, boomgateAnimation.Closed);
+		if (extra) {
+			setEntityAnimation(gateExtra, boomgateAnimation.Closed);
+		}
+	};
+	const fullyOpenGate = () => {
+		setEntityAnimation(gate, boomgateAnimation.Open);
+		if (extra) {
+			setEntityAnimation(gateExtra, boomgateAnimation.Open);
+		}
+	};
+
+	gate.serverUpdate = delta => {
+		if (gateTimer) {
+			gateTimer = decreaseNegativeSafe(gateTimer, delta);
+			if (!gateTimer) {
+				if (!closed) {
+					fullyOpenGate();
+				} else {
+					fullyClosedGate();
+				}
+			}
+		}
+	};
+	if (extra) {
+		gateExtra.serverUpdate = delta => {
+			if (gateTimer * 2) {
+				gateTimer = decreaseNegativeSafe(gateTimer * 2, delta);
+				if (!gateTimer) {
+					if (!closed) {
+						fullyOpenGate();
+					} else {
+						fullyClosedGate();
+					}
+				}
+			}
+		};
+	}
+}
+
 const lVendingMachine = DefinedLocalization.define({
 	default: 'Vending machine',
 	ru: 'Торговый автомат',
@@ -931,7 +1099,7 @@ export function createVendingMachine(x: number, y: number, type: 'left' | 'right
 	const vending = world.addEntity(vendingEntity(x, y), map);
 	setEntityName(vending, 'Vending machine');
 
-	let xOffsets = [0.21875, 0.46875, 0.71875];
+	let xOffsets = [0.21875, 0.5, 0.782];
 	if (items) {
 		for (let i = 0; i < items.length; i++) {
 			const xx = xOffsets[i % xOffsets.length];
@@ -1115,30 +1283,19 @@ export function createLandmine(x: number, y: number, map: ServerMap, add: (entit
 		// };
 		if (hasFlag(map.flags, MapFlags.EnableMelee)) {
 			const max = 5;
-			if (ash.region && ash.region.clients) {
-				const clients = ash.region.clients.filter(c => distanceXY(c.pony.x, c.pony.y, x,y) < max);
-				for (const client of clients) {
-					const dist = distanceXY(client.pony.x, client.pony.y, x,y);
-					const h = client.health.current;
-					const a = 1 - (dist / max);
-					const sub = (a * MAX_HEALTH) * 1.25;
-					const newHealth = Math.round(h - sub);
-					if (newHealth <= 0) {
-						killPlayer(client, lDeathLandMine);
-					} else {
-						client.health.set(Math.round(h - sub));
-					}
-				}
-			}
-			if (map.killable) {
-				const killableInRange = map.killable.filter(e => distanceXY(e.x, e.y, x,y) < (e.hitboxRadius ?? max));
-				for (const killable of killableInRange) {
-					if (killable.landmineImmunity) continue;
-					const dist = distanceXY(killable.x, killable.y, x,y);
-					const h = killable.healthHandler.current;
-					const a = 1 - (dist / max);
-					const sub = (a * MAX_HEALTH) * 1.25;
-					killable.healthHandler.set(Math.round(h - sub));
+			const gen = findEntitiesAt(map, x,y, rect(-10, -10, 20, 20), true);
+			while (true) {
+				const entity = gen.next().value;
+				if (!entity || entity?.client?.dead || entity?.landmineImmunity)
+					break;
+
+				const dist = distanceXY(entity.x, entity.y, x,y);
+				const h = entity.health.current;
+				const a = 1 - (dist / max);
+				const sub = (a * MAX_HEALTH) * 1.25;
+				const actualDamage = Math.round(h - sub);
+				if (actualDamage < h) {
+					entity.health.set(actualDamage, lDeathLandMine);
 				}
 			}
 		} else {
@@ -1208,8 +1365,8 @@ export function createLandmine(x: number, y: number, map: ServerMap, add: (entit
 }
 
 export function createDrinkingFountain(x: number, y: number, type: 'right' | 'left', add: (entity: ServerEntity) => ServerEntity) {
-	let fountainType = type === 'left' ? entities.stableFurnitureDrinkFountainLeft(x, y) : entities.stableFurnitureDrinkFountainRight(x, y);
-	let water = type === 'left' ? entities.stableFurnitureDrinkFountainWaterLeft(x, y) : entities.stableFurnitureDrinkFountainWaterRight(x, y);
+	let fountainType = type === 'left' ? setFacingRight(entities.stableFurnitureDrinkFountain(x, y)) : entities.stableFurnitureDrinkFountain(x, y);
+	let water = type === 'left' ? setFacingRight(entities.stableFurnitureDrinkFountainWater(x, y)) : entities.stableFurnitureDrinkFountainWater(x, y);
 
 	add(water);
 	const fountain = add(fountainType);
@@ -1220,8 +1377,8 @@ export function createDrinkingFountain(x: number, y: number, type: 'right' | 'le
 		setEntityAnimation(water, entities.StableFurnitureDrinkFountainAnimation.water);
 		decreasesDrunk(client, 1);
 		const options = client.pony.options;
-		if (options && (options.hold === entities.emptyglassHeld.type)) {
-			holdItem(client.pony, entities.water2held.type);
+		if (options && (options.hold === entities.drinkGlassEmptyFreeHeld.type)) {
+			holdItem(client.pony, entities.drinkGlassWaterFreeHeld.type);
 		}
 		canInteract = false;
 		setTimeout(() => {
@@ -1238,8 +1395,8 @@ export function createKuler(x: number, y: number, add: (entity: ServerEntity) =>
 	const kuler = add(entities.kuler(x, y));
 	kuler.interact = (_, client ) => {
 		const options = client.pony.options;
-		if (options && (!options.hold || options.hold === entities.emptyglassHeld.type)) {
-			holdItem(client.pony, entities.water2held.type);
+		if (options && (!options.hold || options.hold === entities.drinkGlassEmptyFreeHeld.type)) {
+			holdItem(client.pony, entities.drinkGlassWaterFreeHeld.type);
 		}
 	};
 	setEntityName(kuler, 'Water dispenser');
@@ -1274,3 +1431,89 @@ export function getOrCreateMapController<T = Controller>(controllers: Controller
 	}
 	return ctrl;
 }
+
+export function createAddToMap(world: World, map: ServerMap, mix?: (entity: ServerEntity) => void) {
+
+	function addWorld(entity: Entity): ServerEntity;
+	function addWorld(entities: Entity[]): ServerEntity[];
+	function addWorld(entity: Entity | Entity[]): (ServerEntity | ServerEntity[]) {
+		if (Array.isArray(entity)) {
+			return entity.map(e => addWorld(e));
+		}
+		if (mix) {
+			mix(entity);
+		}
+		if (DEVELOPMENT && !true) {
+			logger.warn(`skipped entity (${getEntityTypeName(entity.type)}) outside map (${entity.x} ${entity.y})`);
+		}
+		return world.addEntity(entity, map);
+	}
+
+	function addScreen(entity: Entity): ServerEntity;
+	function addScreen(entities: Entity[]): ServerEntity[];
+	function addScreen(entity: Entity | Entity[]): (ServerEntity | ServerEntity[]) {
+		if (Array.isArray(entity)) {
+			return entity.map(e => addScreen(e));
+		}
+		entity.x /= tileWidth;
+		entity.y /= tileHeight;
+		return addWorld(entity);
+	}
+	return { addWorld, addScreen };
+}
+
+export function minimapDef(name: string, regionX: number, regionY: number) {
+	return (x?: number, y?: number): MinimapDetails => {
+		return {
+			name,
+			regionsX: regionX,
+			regionsY: regionY,
+			enforcePoint: x !== undefined && y !== undefined ? point(x, y) : undefined,
+			points: [
+				{ name: 'Sewers', type: MapPoint.Sewers, x: 141.2, y: 81.2 }, //near saloon
+				{ name: 'Sewers', type: MapPoint.Sewers, x: 184.2, y: 37.5 }, //near Caps
+				{ name: 'Sewers', type: MapPoint.Sewers, x: 301.4, y: 119.5 }, //highway
+				{ name: 'Sewers', type: MapPoint.Sewers, x: 278, y: 220.5 }, //cross-section
+				{ name: 'Sewers', type: MapPoint.Sewers, x: 136.8, y: 225.7}, //near raider
+				{ name: 'Sewers', type: MapPoint.Sewers, x: 71.5, y: 153.5 }, //near docks
+
+				{ name: 'Camp', type: MapPoint.Camp, x: 103, y: 128 }, //under saloon
+				{ name: 'Camp', type: MapPoint.Camp, x: 14, y: 238 }, //bottomleft
+				{ name: 'Camp', type: MapPoint.Camp, x: 136, y: 280 }, //sole raider
+				{ name: 'Camp', type: MapPoint.Camp, x: 152.76, y: 11.2 }, //mountain town
+				{ name: 'Camp', type: MapPoint.Camp, x: 130.5, y: 82 }, //moved to saloon
+				{ name: 'Camp', type: MapPoint.Camp, x: 340.5, y: 254.8 }, //bottom right raider camp, big
+				{ name: 'Camp', type: MapPoint.Camp, x: 306.6, y: 281.8 }, //near bottom right raider camp, small
+				{ name: 'Camp', type: MapPoint.Camp, x: 307, y: 202 }, //near cross-section
+				{ name: 'Coltscouts Camp', type: MapPoint.Camp, x: 182, y: 109 }, //center, coltscouts
+
+				{ name: 'Saloon\nWhiskey Shot [Trader]', type: MapPoint.Saloon, x: 104, y: 81 },
+				{ name: 'Party House', type: MapPoint.PartyHouse, x: 237, y: 25 },
+				{ name: 'Police Patrol Station', type: MapPoint.Jail, x: 306.2, y: 35 },
+				{ name: 'Nitro Express [Trader]', type: MapPoint.Nitro, x: 106, y: 24 },
+				{ name: 'Copper Caps [Trader]', type: MapPoint.Caps, x: 171.9, y: 16 },
+				{ name: 'Party Island', type: MapPoint.PartyIsland, x: 81, y: 97 },
+				{ name: 'Bridge', type: MapPoint.Bridge, x: 35.6, y: 271 },
+				{ name: 'Park', type: MapPoint.Park, x: 260, y: 108 },
+				{ name: 'Spawn', type: MapPoint.Spawn, x: 159, y: 51 },
+				{ name: 'Docks', type: MapPoint.Docks, x: 38.1, y: 185 },
+				{ name: 'Military Base', type: MapPoint.MilitaryBase, x: 42, y: 15 },
+				{ name: 'Graveyard', type: MapPoint.GraveyardSaloon, x: 138, y: 137.9 },
+				{ name: 'Raiders', type: MapPoint.Raiders, x: 130, y: 202 },
+				{ name: 'Ghouls', type: MapPoint.Ghouls, x: 12, y: 131.9 },
+				{ name: 'Farm', type: MapPoint.Farm, x: 347, y: 76.2 },
+				{ name: 'Electro Station', type: MapPoint.ElectroStation, x: 191, y: 206.8 },
+				{ name: 'Graveyard', type: MapPoint.GraveyardPark, x: 260, y: 174.2 },
+				{ name: 'Interior', type: MapPoint.HouseInterior, x: 90.9, y: 108 }, //under saloon camp
+				{ name: 'Interior', type: MapPoint.HouseInterior, x: 345, y: 172 }, //farms house
+				{ name: 'Stable 49\nPing-Pong [Trader]\nMuffin Time [Trader]\nMehanika [Trader]', type: MapPoint.Stable, x: 14.6, y: 57.7 },
+
+
+				//{ name: 'Boss Event', type: MapPoint.Special, x: 186, y: 139.4 },
+				//{ name: 'TrainStation', type: MapPoint.TrainStation, x: 260, y: 220 }, //under saloon
+			]
+		};
+	};
+}
+
+export const mainMinimapMap = minimapDef('main', 44, 36);

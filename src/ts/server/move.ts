@@ -2,18 +2,18 @@ import * as moment from 'moment';
 import * as chalk from 'chalk';
 import { IClient } from './serverInterfaces';
 import { decodeMovement, dirToVector, flagsToSpeed, isMovingRight } from '../common/movementUtils';
-import { setPonyState, isSittingState, isLyingState, isDrunk, isDrunkSittingState } from '../common/entityUtils';
+import { setPonyState, isSittingState, isLyingState, isDrunk, isDrunkSittingState } from '../common/entities/entityUtils';
 import { setupCamera } from '../common/camera';
 import { logger } from './logger';
 import { hasFlag, setFlag } from '../common/utils';
-import { EntityState } from '../common/interfaces';
+import { EntityState } from '../common/interfaces/interfaces';
 import { kickClient, setEntityExpression, applyDrunkExpression } from './playerUtils';
 import { CounterService } from './services/counter';
 import { roundPositionX, roundPositionY } from '../common/positionUtils';
 import { tileWidth, tileHeight, SECOND } from '../common/constants';
-import { GameServerSettings } from '../common/adminInterfaces';
 import { updateEntity, fixPosition } from './entityUtils';
 import { isStaticCollision, isOutsideMap } from '../common/collision';
+import { GameServerSettings } from '../common/interfaces/settingsInterfaces';
 
 const teleportReportLimit = 10;
 const maxLagLimitSeconds = 15;
@@ -63,7 +63,7 @@ export const createMove =
 					}
 
 					DEVELOPMENT && !TESTS && logger.warn(`Fixing position due to collision`);
-					fixPosition(pony, client.map, client.safeX, client.safeY, false);
+					fixPosition(pony, client.map, client.safeX, client.safeY, false, false);
 				} else {
 					pony.x = x;
 					pony.y = y;
@@ -205,7 +205,7 @@ function checkTeleporting(
 			pony.vx = 0;
 			pony.vy = 0;
 			client.reporter.systemLog(`Fixed teleporting (${x} ${y}) -> (${pony.x} ${pony.y})`);
-			fixPosition(client.pony, client.map, pony.x, pony.y, false);
+			fixPosition(client.pony, client.map, pony.x, pony.y, false, false);
 			return true;
 		}
 	}
@@ -218,7 +218,7 @@ function checkTeleporting(
 			pony.vx = 0;
 			pony.vy = 0;
 			client.reporter.systemLog(`Fixed teleporting (too far) (${x} ${y}) -> (${pony.x} ${pony.y})`);
-			fixPosition(client.pony, client.map, pony.x, pony.y, false);
+			fixPosition(client.pony, client.map, pony.x, pony.y, false, false);
 			return true;
 		}
 	}

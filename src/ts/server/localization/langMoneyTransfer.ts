@@ -1,6 +1,6 @@
 import { DefinedLocalization } from '../../common/localization';
 
-import { lAlreadyInAParty } from './langParty';
+import { lAlreadyInAParty } from '../../common/localization/langParty';
 
 export const currencyName = 'caps';
 export const currencyNameRu1 = 'крышек';

@@ -1,4 +1,4 @@
-import {  Trade, TradeData, TradeIntractableInterface, TradeType } from '../common/interfaces';
+import {  Trade, TradeData, TradeIntractableInterface, TradeType } from '../common/interfaces/interfaces';
 import { ActiveTrader, IClient, ITradeEvent, ServerMap } from './serverInterfaces';
 import { distance, removeItem } from '../common/utils';
 

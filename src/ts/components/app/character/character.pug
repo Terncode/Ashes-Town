@@ -486,8 +486,15 @@ page-loader(*ngIf="!playing")
 						tab([title]="getLang(lang.lCharWaist)")
 							.accessory-tab(*tabContent)
 								set-selection(
-									[label]="getLang(lang.lCharWaistAccessories)" [set]="info.waistAccessory" [sets]="waistAccessories" [darken]="darken"
-									[nonLockable]="true" (change)="changed()")
+									[label]="info.matchWaistAccessories ? getLang(lang.lCharWaistAccessoryLeft) : getLang(lang.lCharWaistAccessories)" [set]="info.waistAccessory" [sets]="waistAccessories" (change)="changed()"
+									[darken]="darken")
+								.form-group.text-center
+									custom-checkbox.text-muted([(checked)]="lockWaistAccessories")
+										| {{getLang(lang.lCharMatchWaistAccessories)}}
+								hr(*ngIf="info.matchWaistAccessories")
+								set-selection(*ngIf="info.matchWaistAccessories"
+									[label]="getLang(lang.lCharWaistAccessoryRight)" [set]="info.waistAccessoryRight" [sets]="waistAccessories" (change)="changed()"
+									[darken]="darken")
 						
 						tab([title]="getLang(lang.lCharOther)")
 							.accessory-tab(*tabContent)

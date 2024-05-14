@@ -1,6 +1,6 @@
 import { removeItem } from '../../common/utils';
-import { ListListener, IObservableList } from '../../common/adminInterfaces';
-import { pushOrdered } from '../../common/adminUtils';
+import { ListListener, IObservableList } from '../../common/interfaces/adminInterfaces';
+import { pushOrdered } from '../../common/admin/adminUtils';
 
 export class ObservableList<T, V> implements IObservableList<T, V> {
 	private listeners: ListListener<V>[] = [];

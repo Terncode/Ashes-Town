@@ -1,5 +1,5 @@
 import { InputController, KeyString, UserInput } from './input';
-import { Point } from '../../common/interfaces';
+import { Point } from '../../common/interfaces/interfaces';
 import { lengthOfXY, setTransform } from '../../common/utils';
 import { InputManager } from './inputManager';
 import { MOVING, SECOND } from '../../common/constants';
@@ -210,7 +210,7 @@ export class TouchController implements InputController {
 				this.touch2Id = touch.identifier;
 			}
 		}
-	}
+	};
 	private touchmove = (e: any) => {
 		e.preventDefault();
 		e.stopPropagation();
@@ -225,7 +225,7 @@ export class TouchController implements InputController {
 			this.updateInput();
 			this.clearLongTouch();
 		}
-	}
+	};
 	private touchend = (e: any) => {
 		e.preventDefault();
 		e.stopPropagation();
@@ -252,14 +252,12 @@ export class TouchController implements InputController {
 			this.secondTouch = secondTouch;
 			this.manager.emitRawKey(KeyString.TOUCH_SECOND_CLICK, secondTouch);
 		}
-
-	}
+	};
 	private setLongTouch = () => {
 		this.clearLongTouch();
 		this.manager.setValue(UserInput.TOUCH_LONG_TAP, 1);
 		this.resetTouch();
-	}
-
+	};
 	private clearLongTouch() {
 		if (this.longTouchTimeout !== undefined) {
 			clearTimeout(this.longTouchTimeout);
@@ -269,7 +267,7 @@ export class TouchController implements InputController {
 
 	private blur = () => {
 		this.reset();
-	}
+	};
 	private getTouchXY(touch: Touch) {
 		const { left, top } = this.element!.getBoundingClientRect();
 

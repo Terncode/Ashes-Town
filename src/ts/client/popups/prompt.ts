@@ -18,24 +18,24 @@ import { Component } from '@angular/core';
   `
 })
 export class PromptModalComponent {
-  title = `${origin} says`;
-  message = '';
-  inputValue = '';
+	title = `${origin} says`;
+	message = '';
+	inputValue = '';
 
-  onOk = (_value: string) => {};
-  onCancel = () => {};
+	onOk = (_value: string) => {};
+	onCancel = () => {};
 
-  constructor(public bsModalRef: BsModalRef) {}
+	constructor(public bsModalRef: BsModalRef) {}
 
-  ok() {
+	ok() {
   	this.onOk(this.inputValue);
   	this.bsModalRef.hide();
-  }
+	}
 
-  cancel() {
+	cancel() {
   	this.onCancel();
   	this.bsModalRef.hide();
-  }
+	}
 }
 
 export function customPrompt(modalService: BsModalService, message: string, _default = '') {

@@ -1,5 +1,5 @@
 import { Component, Input, Output, EventEmitter, ElementRef } from '@angular/core';
-import { Sprite, PonyInfo } from '../../../../common/interfaces';
+import { Sprite, PonyInfo } from '../../../../common/interfaces/interfaces';
 
 let openedPopover: ToolsFrame;
 

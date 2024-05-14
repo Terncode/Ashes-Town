@@ -1,10 +1,10 @@
-import { PonyObject, PonyInfoNumber } from '../../common/interfaces';
-import { CharacterFlags } from '../../common/adminInterfaces';
+import { PonyObject, PonyInfoNumber } from '../../common/interfaces/interfaces';
+import { CharacterFlags } from '../../common/interfaces/adminInterfaces';
 import { Reporter, LogAccountMessage } from '../serverInterfaces';
 import { toPonyObject } from '../serverUtils';
 import { isForbiddenName } from '../../common/security';
 import { colorToHexRGB } from '../../common/color';
-import { IAccount, FindCharacter, FindAuth, CharacterCount, ID, CreateCharacter, ICharacter } from '../db';
+import { FindCharacter, FindAuth, CharacterCount, ID, CreateCharacter } from '../db';
 import { isBadCM } from '../cmUtils';
 import { UserError } from '../userError';
 import { CHARACTER_SAVING_ERROR, CHARACTER_LIMIT_ERROR } from '../../common/errors';
@@ -13,6 +13,7 @@ import { getCharacterLimit } from '../accountUtils';
 import { PLAYER_DESC_MAX_LENGTH } from '../../common/constants';
 import { isErrorAlike } from '../../common/utils';
 import { cleanName, validatePonyName } from '../../common/stringUtils';
+import { IAccount, ICharacter } from '../../common/interfaces/dbInterfaces';
 
 function colorToText(c: number): string {
 	return c ? colorToHexRGB(c) : '';

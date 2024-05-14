@@ -1,8 +1,8 @@
 import { Controller, ServerMap } from '../serverInterfaces';
 import { World } from '../world';
 import { timingEnd, timingStart } from '../timing';
-import { random } from 'lodash';
-import { Season, Weather, Holiday } from '../../common/interfaces';
+import { random } from '../../common/utils';
+import { Weather, Season, Holiday } from '../../common/interfaces/commonInterfaces';
 
 type SeasonsStrings = 'summer' | 'autumn' | 'winter' | 'spring';
 type HolidaysStrings = 'christmas' | 'easter' | 'halloween' | 'newyears' | 'stpatricks' | 'none';
@@ -70,10 +70,10 @@ export class WeatherController implements Controller {
 		spring: [
 			{
 				weather: Weather.Rain,
-				probability: 25,
+				probability: 80,
 				times: {
-					minTime: 5,
-					maxTime: 10,
+					minTime: 10,
+					maxTime: 15,
 				}
 			},
 		],

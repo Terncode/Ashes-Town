@@ -1,5 +1,6 @@
-import { setPonyState } from '../../common/entityUtils';
-import { EntityState, Holiday, MessageType, UpdateFlags } from '../../common/interfaces';
+import { setPonyState } from '../../common/entities/entityUtils';
+import { Holiday } from '../../common/interfaces/commonInterfaces';
+import { EntityState, MessageType, UpdateFlags } from '../../common/interfaces/interfaces';
 import { DefinedLocalization } from '../../common/localization';
 import { encryptInfo } from '../characterUtils';
 import { createRandomDialogue, Dialogue, DialogueDesc } from '../dialogues';
@@ -37,8 +38,8 @@ const overmareDialogueHalloween: Dialogue[] = [
 export const overmareDialogueFull: DialogueDesc = {
 	dialogs: overmareDialogue,
 	//boop: overmareBoop,
-	minTime: 12,
-	maxTime: 16,
+	minTime: 30,
+	maxTime: 60,
 };
 export const overmareDialogueFullChristmas: DialogueDesc = {
 	...overmareDialogueFull,
@@ -90,8 +91,8 @@ export function createNPCOvermare(x: number, y: number, world: World) {
 				entity: npc,
 				flags: UpdateFlags.State | UpdateFlags.Info
 			};
-			for (let i = 0; i < region.clients.length; i++) {
-				pushUpdateEntityToClient(region.clients[i], update);
+			for (let i = 0; i < region.subClients.length; i++) {
+				pushUpdateEntityToClient(region.subClients[i], update);
 			}
 		}
 	};

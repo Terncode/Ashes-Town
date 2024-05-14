@@ -3,10 +3,11 @@ import { offline as createOffline, validAccount as createValidAccount, hash, wra
 import {
 	createUpdateAccount, createRemoveSite, createUpdateSettings, createGetAccountCharacters, getHides, getFriends
 } from '../api/account';
-import { findAccountSafe, findAuth, findAllCharacters, countAllVisibleAuths, IAccount, removeHide } from '../db';
+import { findAccountSafe, findAuth, findAllCharacters, countAllVisibleAuths, removeHide } from '../db';
 import { logSystem } from '../logger';
-import { Settings, ServerConfig } from '../../common/adminInterfaces';
 import { cipherString } from '../../common/stringUtils';
+import { IAccount } from '../../common/interfaces/dbInterfaces';
+import { ServerConfig, Settings } from '../../common/interfaces/settingsInterfaces';
 
 export default function (server: ServerConfig, settings: Settings) {
 	const validAccount = createValidAccount(server);

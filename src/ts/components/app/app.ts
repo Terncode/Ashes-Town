@@ -9,7 +9,7 @@ import { Model, Friend } from '../services/model';
 import { version, host, contactEmail, twitterLink, discordInviteLinkGlobal, copyrightName } from '../../client/data';
 import { PonyTownGame } from '../../client/game';
 import { faTwitter, faDiscord, faEnvelope, faCog, faHome, faInfoCircle, faHorseHead, faQuestionCircle } from '../../client/icons';
-import { OAuthProvider, Entity, FakeEntity, Pony } from '../../common/interfaces';
+import { OAuthProvider, Entity, FakeEntity, Pony } from '../../common/interfaces/interfaces';
 import { registerServiceWorker, isBrowserOutdated, checkIframeKey } from '../../client/clientUtils';
 import { ErrorReporter } from '../services/errorReporter';
 import { SECOND, PONY_TYPE, TOSDate } from '../../common/constants';
@@ -20,8 +20,7 @@ import { isSelected } from '../../client/gameUtils';
 import { SettingsService } from '../services/settingsService';
 import * as lang from '../../client/localization/langApp';
 import { definedLocalization } from '../../client/gameUtils';
-import { symGameMap, symGameServiceSelected } from '../../common/symbols';
-import { isPony } from '../../common/entityUtils';
+import { isPony } from '../../common/entities/entityUtils';
 
 export function tooltipConfig() {
 	return Object.assign(new TooltipConfig(), { container: 'body' });
@@ -83,7 +82,7 @@ export class App implements OnInit, OnDestroy {
 		return this.model.loading;
 	}
 	get account() {
-		return this.model.account;
+		return this.model.__account;
 	}
 	get isMod() {
 		return !!this.model.mod;
@@ -96,7 +95,7 @@ export class App implements OnInit, OnDestroy {
 		return this.game.notifications;
 	}
 	get selected() {
-		return this.gameService[symGameServiceSelected];
+		return this.gameService.__selected;
 	}
 	get playing() {
 		return this.gameService.playing;
@@ -106,6 +105,9 @@ export class App implements OnInit, OnDestroy {
 	}
 	get editingActions() {
 		return this.game.editingActions;
+	}
+	get beta() {
+		return BETA;
 	}
 	get showDebugger() {
 		return (DEVELOPMENT || BETA) && this.isMod;
@@ -143,7 +145,7 @@ export class App implements OnInit, OnDestroy {
 		}
 
 		this.subscriptions.push(this.model.accountChanged.subscribe(() => {
-			if (this.model.account && this.game.settings.account.tos !== TOSDate) {
+			if (this.model.__account && this.game.settings.account.tos !== TOSDate) {
 				this.tosModalRef = this.modalService.show(this.tosModal, { ignoreBackdropClick: true });
 			}
 		}));
@@ -201,9 +203,9 @@ export class App implements OnInit, OnDestroy {
 			return;
 		}
 
-		let entity = findEntityById(this.game[symGameMap], message.entityId);
+		let entity = findEntityById(this.game.__map, message.entityId);
 
-		if (entity && (!isPony(entity) || entity === this.game.player)) {
+		if (entity && (!isPony(entity) || entity === this.game.__player)) {
 			return;
 		}
 
@@ -234,7 +236,7 @@ export class App implements OnInit, OnDestroy {
 		return this.settingsService.browser.disableUI;
 	}
 	get dead() {
-		return this.game.player && this.game.player.dead;
+		return this.game.__player && this.game.__player.dead;
 	}
 	getLang(index: number) {
 		return definedLocalization.get(index);

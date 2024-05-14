@@ -1,28 +1,57 @@
 import { PONY_TYPE, tileHeight, tileWidth } from './constants';
-import { isHidden } from './entityUtils';
-import { Entity, Point, EntityFlags, EntityState, Rect, WorldMap, CreateEntityMethod } from './interfaces';
-import { rectToScreen } from './positionUtils';
-import { contains, hasFlag, boundsIntersect } from './utils';
+import { isHidden } from './entities/entityUtils';
+import { Entity, Point, EntityFlags, EntityState, Rect, WorldMap, CreateEntityMethod, EntityBounds } from './interfaces/interfaces';
+import { rectToScreen, toScreenY, toWorldX, toWorldY } from './positionUtils';
+import { contains, hasFlag, boundsIntersect, isEmptyBounds } from './utils';
+
 
 export function pickAny(entity: Entity, point: Point): boolean {
-	const bounds = entity.interactBounds || entity.bounds;
-	return !!bounds && contains(entity.x, entity.y, bounds, point);
+	let bounds = entity.rtBounds.interactBounds || entity.rtBounds.bounds;
+	return !!bounds && contains(entity.x, entity.y, bounds, point, entity.z);
 }
 
 export function getAnyBounds(entity: Entity) {
 	return [
-		entity.interactBounds,
-		entity.bounds,
-		entity.lightBounds,
-		entity.lightSpriteBounds,
-		entity.collidersBounds,
-		entity.triggerBounds && rectToScreen(entity.triggerBounds),
+		entity.rtBounds.interactBounds,
+		entity.rtBounds.bounds,
+		entity.rtBounds.lightBounds,
+		entity.rtBounds.lightSpriteBounds,
+		entity.rtBounds.collidersBounds,
+		entity.rtBounds.triggerBounds && rectToScreen(entity.rtBounds.triggerBounds),
 	].filter(x => x && x.w > 0 && x.h > 0)[0];
+}
+
+export function updateEntityRuntimeBounds(entity: Entity) {
+	if (entity.parent || entity.type === PONY_TYPE) return;
+	let x = 0;
+	let y = 0;
+	if (hasFlag(entity.state, EntityState.FacingRight)) {
+		x = (entity.bounds.bounds?.w || 0) + (entity.bounds.bounds?.x || 0) * 2;
+	}
+
+	if (hasFlag(entity.state, EntityState.OverrideZ)) {
+		y += toScreenY(entity.z) * 0.85;
+	}
+
+	for (const key of Object.keys(entity.bounds)) {
+		const k = key as keyof EntityBounds;
+		const runtimeValue = entity.rtBounds[k];
+		const originalValue = entity.bounds[k];
+		if (runtimeValue && originalValue && !isEmptyBounds(originalValue)) {
+			if (key === 'triggerBounds') {
+				runtimeValue.x = originalValue.x - toWorldX(x);
+				runtimeValue.y = originalValue.y - toWorldY(y);
+			} else {
+				runtimeValue.x = originalValue.x - x;
+				runtimeValue.y = originalValue.y - y;
+			}
+		}
+	}
 }
 
 function pickAnyEvenLights(entity: Entity, point: Point): boolean {
 	const bounds = getAnyBounds(entity);
-	return !!bounds && contains(entity.x, entity.y, bounds, point);
+	return !!bounds && contains(entity.x, entity.y, bounds, point, entity.z);
 }
 
 function pick(entity: Entity, point: Point, pickHidden: boolean, pickEditable: boolean, flag: EntityFlags | undefined = undefined): boolean {
@@ -47,7 +76,7 @@ function pickByBounds(entity: Entity, rect: Rect, pickHidden: boolean): boolean 
 	if ((entity.flags & EntityFlags.Interactive) === 0 || (isHidden(entity) && !pickHidden)) {
 		return false;
 	} else {
-		const bounds = entity.interactBounds || entity.bounds;
+		const bounds = entity.rtBounds.interactBounds || entity.rtBounds.bounds;
 		return !!bounds && boundsIntersect(entity.x, entity.y, bounds, 0, 0, rect);
 	}
 }
@@ -57,15 +86,15 @@ function pickEntityByBounds(entity: Entity, rect: Rect, ignorePonies: boolean, p
 }
 
 export function pickAnyEntities(map: WorldMap, point: Point) {
-	return map.entities.filter(e => pickAnyEvenLights(e, point)).reverse();
+	return map.__entities.filter(e => pickAnyEvenLights(e, point)).reverse();
 }
 
 export function pickEntities(map: WorldMap, point: Point, ignorePonies: boolean, pickHidden: boolean, pickEditable = false, flag: EntityFlags | undefined = undefined) {
-	return map.entities.filter(e => pickEntity(e, point, ignorePonies, pickHidden, pickEditable, flag)).reverse();
+	return map.__entities.filter(e => pickEntity(e, point, ignorePonies, pickHidden, pickEditable, flag)).reverse();
 }
 
 export function pickEntitiesByRect(map: WorldMap, rect: Rect, ignorePonies: boolean, pickHidden: boolean) {
-	return map.entities.filter(e => pickEntityByBounds(e, rect, ignorePonies, pickHidden)).reverse();
+	return map.__entities.filter(e => pickEntityByBounds(e, rect, ignorePonies, pickHidden)).reverse();
 }
 
 

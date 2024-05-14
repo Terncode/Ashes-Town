@@ -1,7 +1,7 @@
 import {
 	BASE_CHARACTER_LIMIT, ADDITIONAL_CHARACTERS_PAST_SUPPORTER, ADDITIONAL_CHARACTERS, SupporterTier
 } from './constants';
-import { AccountDataFlags, RoleState } from './interfaces';
+import { AccountDataFlags, RoleState } from './interfaces/interfaces';
 import { getSupData, hasFlag } from './utils';
 
 export interface AccountRoles {
@@ -44,21 +44,21 @@ export function getModState(account: AccountRoles): RoleState {
 }
 
 
-export function meetsRequirement(account: AccountSupporter, require: string | undefined): boolean {
-	return !require || hasRole(account, require) || meetsSupporterRequirement(account, require);
+export function meetsRequirement(account: AccountSupporter, req: string | undefined): boolean {
+	return !req || hasRole(account, req) || meetsSupporterRequirement(account, req);
 }
 
-function meetsSupporterRequirement(account: AccountSupporter, require: string): boolean {
+function meetsSupporterRequirement(account: AccountSupporter, req: string): boolean {
 	const level = account.supporter || -0xF;
 	const modOrDev = isMod(account) || isDev(account);
 
-	if (require === 'inv') {
+	if (req === 'inv') {
 		return modOrDev || level >= 1 || !!account.supporterInvited;
-	} else if (require === 'sup1') {
+	} else if (req === 'sup1') {
 		return modOrDev || level >= 1;
-	} else if (require === 'sup2') {
+	} else if (req === 'sup2') {
 		return modOrDev || level >= 2;
-	} else if (require === 'sup3') {
+	} else if (req === 'sup3') {
 		return modOrDev || level >= 3;
 	} else {
 		return false;

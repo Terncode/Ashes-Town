@@ -1,6 +1,6 @@
 import { Component, ViewChild, ElementRef, OnInit } from '@angular/core';
 import { AgDragEvent } from '../../shared/directives/agDrag';
-import { Rect, Point } from '../../../common/interfaces';
+import { Rect, Point } from '../../../common/interfaces/interfaces';
 import { roundPosition } from '../../../common/positionUtils';
 import { point, distanceSquaredXY, clamp } from '../../../common/utils';
 import { createCanvas, disableImageSmoothing } from '../../../common/canvasUtils';

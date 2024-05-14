@@ -86,25 +86,24 @@ export class GamePadController implements InputController {
 	private gamepadIndex = -1;
 	private zeroed1 = false;
 	private zeroed2 = false;
-	private lastState = new Map<string, number>()
+	private lastState = new Map<string, number>();
 	constructor(private manager: InputManager, private onGamepadConnection: (gamepadConnected: boolean) => void) {
 		for (const [key] of keyUpdated) {
 			this.lastState.set(key, 0);
 		}
-
 	}
 	initialize() {
 		if (!this.initialized) {
 			this.initialized = true;
-			window.addEventListener('gamepadconnected', this.gamepadconnected);
-			window.addEventListener('gamepaddisconnected', this.gamepaddisconnected);
+			window.addEventListener('gamepadconnected', this.gamepadConnected);
+			window.addEventListener('gamepaddisconnected', this.gamepadDisconnected);
 			this.scanGamepads();
 		}
 	}
 	release() {
 		this.initialized = false;
-		window.removeEventListener('gamepadconnected', this.gamepadconnected);
-		window.removeEventListener('gamepaddisconnected', this.gamepaddisconnected);
+		window.removeEventListener('gamepadconnected', this.gamepadConnected);
+		window.removeEventListener('gamepaddisconnected', this.gamepadDisconnected);
 	}
 	update() {
 		if (this.manager.disabledGamepad || !isFocused() || this.gamepadIndex === -1)
@@ -157,16 +156,16 @@ export class GamePadController implements InputController {
 
 		this.gamepadIndex = -1;
 	}
-	private gamepadconnected = (e: Event) => {
+	private gamepadConnected = (e: Event) => {
 		this.gamepadIndex = (e as GamepadEvent).gamepad.index;
 		this.setGamepadUsage();
-	}
-	private gamepaddisconnected = (e: Event) => {
+	};
+	private gamepadDisconnected = (e: Event) => {
 		if (this.gamepadIndex === (e as GamepadEvent).gamepad.index) {
 			this.scanGamepads();
 		}
 		this.setGamepadUsage();
-	}
+	};
 	setGamepadUsage() {
 		this.onGamepadConnection(this.gamepadIndex !== -1);
 	}

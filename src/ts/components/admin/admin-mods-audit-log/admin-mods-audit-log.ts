@@ -2,11 +2,11 @@ import { Component } from '@angular/core';
 import { faFilter } from '../../../client/icons';
 import { AdminModel } from '../../services/adminModel';
 import { BaseEventTable } from '../base-event-tab';
-import { NMMEvent } from '../../../common/adminInterfaces';
-import { AuditLogAction } from '../../../server/serverInterfaces';
 import * as moment from 'moment';
 import { debounce } from 'lodash';
 import { SECOND } from '../../../common/constants';
+import { NMMEvent } from '../../../common/interfaces/dbInterfaces';
+import { AuditLogAction } from '../../../common/interfaces/adminInterfaces';
 
 type AuditOptions = 'All' | 'Executer' | 'Account' | AuditLogAction;
 const auditLogActions: AuditOptions[] = [

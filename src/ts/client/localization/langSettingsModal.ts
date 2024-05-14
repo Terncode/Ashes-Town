@@ -92,6 +92,16 @@ export const lMinimal = lang.lMinimal;
 export const lNone = lang.lNone;
 export const lUndefined = lang.lUndefined;
 
+export const lDisableFlashes = DefinedLocalization.define({
+	default: 'Disable flashes',
+	ru: 'Отключить мерцание',
+});
+
+export const lDisableFlashesHelp = DefinedLocalization.define({
+	default: 'It\'s recommended to have this option on if you have epilepsy',
+	ru: 'Рекомендуется в случае наличия у вас эпилепсии',
+});
+
 export const lScreenEffect = DefinedLocalization.define({
 	default: 'Screen effect',
 	ru: 'Эффекты экрана',

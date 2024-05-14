@@ -1,6 +1,6 @@
 import { encodeIntractableInterface, INTERACTION_CLOSE } from '../../common/encoders/interactableEncoder';
-import { setPonyState } from '../../common/entityUtils';
-import { EntityState, Holiday, MessageType, Trade, TradeData, TradeIntractableInterface, TradeType } from '../../common/interfaces';
+import { setPonyState } from '../../common/entities/entityUtils';
+import { EntityState, MessageType, Trade, TradeData, TradeIntractableInterface, TradeType } from '../../common/interfaces/interfaces';
 import { DefinedLocalization } from '../../common/localization';
 import { distance } from '../../common/utils';
 import { updateAccountState } from '../accountUtils';
@@ -15,6 +15,7 @@ import { World } from '../world';
 import { createNpc } from './npcUtils/npcUtils';
 import { Toy } from '../../common/toys';
 import * as toys from '../../common/toys';
+import { Holiday } from '../../common/interfaces/commonInterfaces';
 
 interface ToyDef {
     toy: Toy;
@@ -51,14 +52,18 @@ const pingPongDialoguesFull: SpeechDialogueDesc = {
 			{ message: 'Brought some new toys!!! Come get some!', type: MessageType.NPCRed },
 		],*/
 		[
-			{ message: DefinedLocalization.define({ default : 'muny', ru: 'клыски'}), type: MessageType.NPC, rare: 75 },
+			{ message: DefinedLocalization.define({
+				default : 'muny',
+				ru: 'клыски'}),
+			type: MessageType.NPC, rare: 75 },
 		],
 		[
-			{ message: DefinedLocalization.define({ default : 'heh', ru: 'хех'}), type: MessageType.NPC, rare: 100 },
+			{ message: DefinedLocalization.define({
+				default : 'heh',
+				ru: 'хех'}),
+			type: MessageType.NPC, rare: 100 },
 		],
-		[
-			{ message: DefinedLocalization.define({ default : 'Have you seen that funny cap that no one can reach?', ru: 'Видели ту смешную крышку которую никто не может достать?'}), type: MessageType.NPC, rare: 100 },
-		],
+
 		/*[
 			{ message: 'You don\'t have to buy all forty four, you know.', type: MessageType.NPC },
 			{ message: 'Oh no, did I say forty four?', type: MessageType.NPCThinking },
@@ -73,23 +78,60 @@ const pingPongDialoguesFull: SpeechDialogueDesc = {
 			{ message: 'they are the rats...', type: MessageType.NPCThinking },
 		],
 		[
-			{ message: DefinedLocalization.define({ default : 'The landmine and the grenade are just props. You can\'t "use" them.', ru: 'Гранаты и мины это просто муляж. Их нельзя "использовать".'}), type: MessageType.NPC },
-			{ message: DefinedLocalization.define({ default : 'They used to work in the past, but I pulled out all the explosives.', ru: 'Когда-то они были боеспособны, но я убрала из них всю взрывчатку.'}), type: MessageType.NPC },
-			{ message: DefinedLocalization.define({ default : 'I mean, I may have forgotten to do so once...', ru: 'Ну, я могла забыть сделать это один раз...'}), type: MessageType.NPC },
-			{ message: DefinedLocalization.define({ default : 'Or twice... or...', ru: 'Или два... или...'}), type: MessageType.NPC },
+			{ message: DefinedLocalization.define({
+				default : 'The landmine and the grenade are just props. You can\'t "use" them.',
+				ru: 'Гранаты и мины это просто муляж. Их нельзя "использовать".'}),
+			type: MessageType.NPC },
+			{ message: DefinedLocalization.define({
+				default : 'They used to work in the past, but I pulled out all the explosives.',
+				ru: 'Когда-то они были боеспособны, но я убрала из них всю взрывчатку.'}),
+			type: MessageType.NPC },
+			{ message: DefinedLocalization.define({
+				default : 'I mean, I may have forgotten to do so once...',
+				ru: 'Ну, я могла забыть сделать это один раз...'}),
+			type: MessageType.NPC },
+			{ message: DefinedLocalization.define({
+				default : 'Or twice... or...',
+				ru: 'Или два... или...'}),
+			type: MessageType.NPC },
 		],
 		[
-			{ message: DefinedLocalization.define({ default : 'Once I had a dream about a pink pony with a puffy mane.', ru: 'Однажды мне приснилась розовая пони с пышной гривой.'}), type: MessageType.NPC },
-			{ message: DefinedLocalization.define({ default : 'She said that you can say "slash toy number" outloud and a toy would appear on your head!', ru: 'Она сказала что если громко сказать "той слэш намба", то на моей голове появится игрушка!'}), type: MessageType.NPC },
-			{ message: DefinedLocalization.define({ default : 'Don\'t ask me, I dunno what that means.', ru: 'Не спрашивай меня что это значило, я и сама не знаю.'}), type: MessageType.NPC },
+			{ message: DefinedLocalization.define({
+				default : 'Once I had a dream about a pink pony with a puffy mane.',
+				ru: 'Однажды мне приснилась розовая пони с пышной гривой.'}),
+			type: MessageType.NPC },
+			{ message: DefinedLocalization.define({
+				default : 'She said that you can say "slash toy number" outloud and a toy would appear on your head!',
+				ru: 'Она сказала что если громко сказать "той слэш намба", то на моей голове появится игрушка!'}),
+			type: MessageType.NPC },
+			{ message: DefinedLocalization.define({
+				default : 'Don\'t ask me, I dunno what that means.',
+				ru: 'Не спрашивай меня что это значило, я и сама не знаю.'}),
+			type: MessageType.NPC },
 		],
 		[
-			{ message: DefinedLocalization.define({ default : 'No refunds.', ru: 'Деньги не возвращаем.'}), type: MessageType.NPC },
+			{ message: DefinedLocalization.define({
+				default : 'No refunds.',
+				ru: 'Деньги не возвращаем.'}),
+			type: MessageType.NPC },
 		],
 		/*[
 			{ message: DefinedLocalization.define({ default : 'I had a dream about a draconequus today.', ru: 'xxxxxxxx'}), type: MessageType.NPC },
 			{ message: DefinedLocalization.define({ default : 'He snapped his... fingers, that\'s how he called them?', ru: 'xxxxxxxx'}), type: MessageType.NPC },
 			{ message: DefinedLocalization.define({ default : 'Anyway, he snapped his fingers and the Stable went upside-down!', ru: 'xxxxxxxx'}), type: MessageType.NPC },
+		],*/
+		//!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+		/*[
+			{ message: DefinedLocalization.define({
+				default : 'Come get some toys, they\'re on sale!',
+				ru: 'Залетай-покупай, скидки на игрушки!'}),
+			type: MessageType.NPCRed },
+		],
+		[
+			{ message: DefinedLocalization.define({
+				default : 'Happy Hearth\'s Warming!',
+				ru: 'С Огревающим Очагом!'}),
+			type: MessageType.NPC },
 		],*/
 	],
 	minTime: 40,
@@ -177,6 +219,9 @@ createPrice(toys.toyBloodwing, { default: 230, halloween: 194, christmas: 230 })
 createPrice(toys.toyRat0, { default: 206, halloween: 182, christmas: 182 });
 createPrice(toys.toyRat1, { default: 206, halloween: 182, christmas: 182 });
 createPrice(toys.toyRat2, { default: 218, halloween: 194, christmas: 194 });
+
+createPrice(toys.toyFirePhoenix, { default: 218, halloween: 194, christmas: 194 });
+createPrice(toys.toyBalefirePhoenix, { default: 218, halloween: 194, christmas: 194 });
 
 function createPrice(toy: Toy, pricing: Pricing) {
 	return prices.push({ prices: pricing, toy });

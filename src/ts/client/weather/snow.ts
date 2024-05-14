@@ -1,12 +1,12 @@
-import { Entity, Region, WeatherDetails, Weather, CreateEntityMethod } from '../../common/interfaces';
-import { pushUniq, removeItem } from '../../common/utils';
+import { Entity, Region, WeatherDetails, CreateEntityMethod } from '../../common/interfaces/interfaces';
+import { clamp, pushUniq, removeItem, sample } from '../../common/utils';
 import { addEntity, addEntityToRegion, getRegionBoundsCords, removeEntity, removeEntityFromRegion } from '../worldMap';
-import { clamp, random, sample } from '../../lodash';
+import { random } from '../../lodash';
 import { PonyTownGame } from '../game';
 import { toWorldY } from '../../common/positionUtils';
-import { symGameMap } from '../../common/symbols';
-import { setPaletteManager } from '../../common/mixins';
 import { getRegionGlobal } from '../../common/region';
+import { Weather } from '../../common/interfaces/commonInterfaces';
+import { setPaletteManager } from '../../common/paletteManager';
 interface EntityLife {
 	entity: Entity;
 	speed: number;
@@ -35,7 +35,7 @@ export class Snow {
 		this.snowTransition = 100;
 		this.removeAllSnowFlakes();
 		const waitForRegions = () => {
-			const regions = this.game[symGameMap].regions.filter(r => r) as Region[];
+			const regions = this.game.__map.__regions.filter(r => r) as Region[];
 			if (!regions.length) {
 				requestAnimationFrame(waitForRegions);
 				return;
@@ -83,7 +83,7 @@ export class Snow {
 		const speed = delta * this.speed;
 		this.updateDirection(delta);
 		const { speedX, speedY } = this.calculateSpeed();
-		let existingRegions = this.game[symGameMap].regions.filter(r => r) as Region[];
+		let existingRegions = this.game.__map.__regions.filter(r => r) as Region[];
 		const missingRegions: Region[] = [...existingRegions];
 
 
@@ -175,7 +175,7 @@ export class Snow {
 		setPaletteManager(this.game.paletteManager);
 		if (!entities.includes(entity)) {
 			pushUniq(entities, entity);
-			addEntity(this.game[symGameMap], entity.entity);
+			addEntity(this.game.__map, entity.entity);
 			entity.entity.y += this.Y_OFFSET;
 			this.snowflakeMap.set(region, entities);
 		}
@@ -185,26 +185,26 @@ export class Snow {
 		const entities = this.snowflakeMap.get(region) || [];
 		removeItem(entities, entity);
 		this.snowflakeMap.set(region, entities);
-		removeEntity(this.game[symGameMap], entity.entity);
+		removeEntity(this.game.__map, entity.entity);
 		if (!entities.length) {
 			this.snowflakeMap.delete(region);
 		}
 	}
 	private updateRegion(entity: EntityLife, region: Region) {
 		setPaletteManager(this.game.paletteManager);
-		const newRegion = getRegionGlobal(this.game[symGameMap], entity.entity.x, entity.entity.y - this.Y_OFFSET);
+		const newRegion = getRegionGlobal(this.game.__map, entity.entity.x, entity.entity.y - this.Y_OFFSET);
 		if (newRegion === region) {
 			return region;
 		}
 		if (newRegion) {
 			const entities = this.snowflakeMap.get(region) || [];
 			removeItem(entities, entity);
-			removeEntityFromRegion(region, entity.entity, this.game[symGameMap]);
+			removeEntityFromRegion(region, entity.entity, this.game.__map);
 			this.snowflakeMap.set(region, entities);
 
 			const newEntities = this.snowflakeMap.get(newRegion) || [];
 			pushUniq(newEntities, entity);
-			addEntityToRegion(newRegion, entity.entity, this.game[symGameMap]);
+			addEntityToRegion(newRegion, entity.entity, this.game.__map);
 			this.snowflakeMap.set(newRegion, newEntities);
 		} else {
 			this.removeEntity(entity, region);
@@ -249,7 +249,7 @@ export class Snow {
 		return this.snowTransition;
 	}
 	private get map() {
-		return this.game[symGameMap];
+		return this.game.__map;
 	}
 	private get maxEntitiesInRegion() {
 		switch (this.weatherDetails) {

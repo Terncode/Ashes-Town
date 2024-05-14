@@ -2,16 +2,19 @@ import { ClientExtensions } from 'ag-sockets';
 
 import {
 	Entity, ServerFlags, AccountSettings, NotificationFlags, Expression, Camera, SayData, Region, TileUpdate,
-	Rect, IMap, MapType, TileType, MapState, UpdateFlags, Action, EntityOrPonyOptions, EntityPlayerState, MapFlags,
-	HistoryActionResult, WallType, Point, Pony, Holiday, Season, CreateEntityMethod, RoleState, Trade, InventoryObject, PonyOptions, NPCOptions
-} from '../common/interfaces';
-import { IAccount, ICharacter, ID, UpdateAccount } from './db';
-import { AccountUpdate, CharacterState, GameServerSettings, OriginInfo, Suspicious } from '../common/adminInterfaces';
+	Rect, IMap, TileType, MapState, UpdateFlags, Action, EntityOrPonyOptions, EntityPlayerState, MapFlags,
+	HistoryActionResult, WallType, Point, Pony, CreateEntityMethod, RoleState, Trade, InventoryObject, PonyOptions, NPCOptions, MinimapDetails
+} from '../common/interfaces/interfaces';
+import { ID, UpdateAccount } from './db';
+import { AuditLogAction, CharacterState,  Suspicious } from '../common/interfaces/adminInterfaces';
 import { MapUndo } from './playerUtils';
 import { World } from './world';
 import { DefinedLocalization, Language } from '../common/localization';
 import { ClientActionsTemplate } from '../common/clientActionsTemplate';
 import { BinaryWriter } from '../common/binary/binaryWriter';
+import { MapType, Season, Holiday } from '../common/interfaces/commonInterfaces';
+import { IAccount, OriginInfo, ICharacter, AccountUpdate } from '../common/interfaces/dbInterfaces';
+import { GameServerSettings } from '../common/interfaces/settingsInterfaces';
 
 export interface EntityUpdate {
 	entity: Entity;
@@ -24,6 +27,7 @@ export interface EntityUpdate {
 	y: number;
 	vx: number;
 	vy: number;
+	z: number;
 
 	action: Action;
 	playerState: EntityPlayerState;
@@ -32,16 +36,6 @@ export interface EntityUpdate {
 }
 
 export type EntityUpdateBase = Partial<EntityUpdate> & { entity: ServerEntity; flags: UpdateFlags; };
-export type AuditLogAction = 'Ban' | 'UnBan' | 'Kick' | 'KickAll' | 'Inventory update' | 'Shadow' |
-	'Unshadow' | 'Freeze' | 'Unfreeze' | 'Mute' | 'Assign account' | 'Clear origins' | 'Clear origins for account' |
-	'Create pony' | 'Assign character' | 'Remove pony' | 'Remove ponies above limit' | 'Remove all ponies' | 'Assign auth' |
-	'Remove auth' | 'Create account' | 'Set name' | 'Set age' | 'Set role' | 'Update account' | 'State counter update' |
-	'Remove Account' | 'Set alert' | 'Clear alert' | 'Remove all origins' | 'Remove origins for account' | 'Remove all origins for accounts'
-	| 'Add origin' | 'Add email' | 'Remove email' |
-	'Remove ignore' | 'Add ignore' | 'Set state' | 'Add friend' | 'Remove friend' | 'Reset supporter' | 'Supporter update' |
-	'Flags' | 'Mute' | 'Unmute' | 'Merge accounts' | 'Unmerge accounts' | 'Counter update' | 'Set note' | 'Set alert' |
-	'Unhide' | 'Toy unlocks' | 'Character state update' |
-	'Timeout account' | 'sign-out' | 'Reset admin stats';
 
 export interface Reporter {
 	info(message: string, desc?: string): void;
@@ -64,7 +58,6 @@ export interface ServerNotification {
 	id: number;
 	name: string;
 	message: string;
-	ponyInfo?: string;
 	note?: string;
 	flags?: NotificationFlags;
 	entityId?: number;
@@ -73,11 +66,27 @@ export interface ServerNotification {
 	sender?: IClient;
 }
 
+export enum PartyPVPState {
+	None,
+	Activating,
+	Active,
+}
+
+
+export interface ServerPartyMember {
+	deaths: number;
+	kills: number;
+	client: IClient;
+}
+
 export interface ServerParty {
 	id: string;
+	pvp: PartyPVPState;
+	onDeath: (killed: IClient, by?: IClient) => void;
+	onHealthUpdate: (update: IClient) => void;
 	leader: IClient;
 	leaderTimeout?: any;
-	clients: IClient[];
+	members: ServerPartyMember[];
 	pending: { client: IClient; notificationId: number; }[];
 	cleanup?: number;
 }
@@ -116,7 +125,8 @@ export interface ServerRegion extends Region {
 	entityUpdates: EntityUpdate[];
 	entityRemoves: number[];
 	tileUpdates: TileUpdate[];
-	clients: IClient[]; // subscribed clients
+	subClients: IClient[]; // subscribed clients
+	killables: KillableServerEntity[];
 	bounds: Readonly<Rect>;
 	boundsWithBorder: Readonly<Rect>;
 	subscribeBounds: Readonly<Rect>; // screen space
@@ -138,8 +148,10 @@ export const enum MapEditedState {
 }
 
 export type MapIdPublic =	'main' | 'secondmap' | 'cave' | 'sewers' | 'shelter1' |
-							'stable' | 'saloon' | 'stable2' | 'stable3' | 'main2' | 'boatrentals' |
-							'mischouseinterior1' | 'mischouseinterior2' | 'mischouseinterior3' | 'jail' | 'jailMap';
+							'stable' | 'saloon' | 'stable2' | 'stable3' | 'boatrentals' |
+							'mischouseinterior1' | 'mischouseinterior2' | 'mischouseinterior3' |
+							'cave2021' | 'swamp' | 'market' |
+							'jail' | 'jailMap' | 'motel' | 'motelMap';
 export type MapIdTest = 'public-island' | 'public-house2' | 'public-house'
 export type MapIdParty = 'house' | 'house2' | 'island';
 export type MapIdDev = 'palette' | 'custom';
@@ -147,8 +159,10 @@ export type MapId = MapIdPublic | MapIdParty | MapIdTest | MapIdDev;
 
 export interface ServerMap extends IMap<ServerRegion> {
 	id: MapId;
+	minimap: MinimapDetails;
 	usage: MapUsage;
 	flags: MapFlags;
+	readonly world: World;
 	readonly type: MapType;
 	readonly width: number;
 	readonly height: number;
@@ -157,9 +171,10 @@ export interface ServerMap extends IMap<ServerRegion> {
 	instance: string | undefined;
 	defaultTile: TileType;
 	state: MapState;
-	regions: ServerRegion[];
+	__regions: ServerRegion[];
 	spawnArea: Rect;
 	spawns: Map<string, Rect>;
+	respawns: Rect[];
 	lockedTiles: Set<number>;
 	lastUsed: number;
 	controllers: Controller[];
@@ -175,7 +190,6 @@ export interface ServerMap extends IMap<ServerRegion> {
 	editableWallLimits?: number;
 	editableObjectLimits: number;
 	tileChangeRange: number;
-	killable: KillableServerEntity[]
 
 	updateMap?: (world: World, map: ServerMap, season: Season, holiday: Holiday) => void;
 }
@@ -223,7 +237,7 @@ export interface IClient extends ClientActionsTemplate, ClientExtensions {
 	shadowed: boolean;
 	frozen: boolean;
 	supporter?: number;
-	pony: ServerEntity;
+	pony: KillableServerEntity;
 	regions: ServerRegion[];
 	map: ServerMap;
 	isSwitchingMap: boolean;
@@ -298,9 +312,6 @@ export interface IClient extends ClientActionsTemplate, ClientExtensions {
 	rateLimitMessage?: string;
 	rateLimitCount?: number;
 
-	// map data
-	placedEntities : ServerEntity[];
-
 	// debug
 	positions: { frame: number; x: number; y: number; moved: boolean; }[];
 
@@ -319,7 +330,10 @@ export interface IClient extends ClientActionsTemplate, ClientExtensions {
 }
 
 export interface HealthHandler  {
-	set: (value: number, client?: IClient) => number;
+	set: (value: number, localizationIndex?: string | number | undefined, client?: IClient) => number;
+	damage: (value: number, localizationIndex?: string | number | undefined, client?: IClient) => number;
+	heal: (value: number) => number;
+	immortal?: boolean;
 	current: number;
 	lastUpdate: number;
 	lastTakenDamage: number;
@@ -328,7 +342,7 @@ export interface HealthHandler  {
 export type Interact = (target: ServerEntity, client: IClient) => void;
 
 export interface KillableServerEntity extends ServerEntity {
-	healthHandler: HealthHandler;
+	health: HealthHandler;
 	hitboxRadius?: number;
 	landmineImmunity?: boolean;
 }
@@ -467,3 +481,8 @@ export interface ActivePickable extends ActiveIntractableInterface {
 	onInteract?: (event: ITradeEvent) => void;
 }
 
+export interface IClientService {
+    clientDisconnected?(client: IClient): void | Promise<void>;
+    clientConnected?(client: IClient): void | Promise<void>;
+	clientOnMapChange?(client: IClient): void | Promise<void>;
+}

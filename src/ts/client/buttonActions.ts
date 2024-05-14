@@ -2,7 +2,7 @@ import {
 	Expression, ExpressionButtonAction, CommandButtonAction, ActionButtonAction, ItemButtonAction,
 	Eye, Muzzle, Iris, ButtonActionSlot, ExpressionExtra, ButtonAction, ChatType, BodyAnimation,
 	Action, isPartyChat, EntityButtonAction, HeadAnimationProperties, DrawableInstructions, InventoryItem, ToyButtonAction, LocaleIndex
-} from '../common/interfaces';
+} from '../common/interfaces/interfaces';
 import * as sprites from '../generated/sprites';
 import { createExpression } from './clientUtils';
 import { encodeExpression, decodeExpression } from '../common/encoders/expressionEncoder';
@@ -11,7 +11,7 @@ import { boopAction, upAction, downAction, turnHeadAction, interact } from './pl
 import { ACTIONS_LIMIT, COMMAND_ACTION_TIME_DELAY } from '../common/constants';
 import { cloneDeep, hasFlag, pushUniq } from '../common/utils';
 import { boop, defaultHeadFrame, stand, sneeze, yawn, lie, sit, fly, laugh, kiss, excite, nod } from '../common/ponyAnimations';
-import { createDefaultPony, syncLockedPonyInfo, toPalette, mockPaletteManager } from '../common/ponyInfo';
+import { createDefaultPony, syncLockedPonyInfo, toPalette } from '../common/ponyInfo';
 import {
 	ACTION_EXPRESSION_EYE_COLOR, ACTION_EXPRESSION_BG, ACTION_ACTION_COAT_COLOR, WHITE, HEARTS_COLOR,
 	ACTION_COMMAND_BG, BLACK, ACTION_ACTION_BG, blushColor, RED
@@ -24,15 +24,14 @@ import { parseColor, toGrayscale, colorToHexRGB } from '../common/color';
 import { rect } from '../common/rect';
 import { drawTextAligned, HAlign, VAlign } from '../graphics/spriteFont';
 import { fontPal } from '../common/fonts';
-import { isPonyLying, isPonySitting, isPonyStanding, isPonyFlying, isPonyDrunkStanding, isPonyDrunkSitting, isPonyDrunk } from '../common/entityUtils';
+import { isPonyLying, isPonySitting, isPonyStanding, isPonyFlying, isPonyDrunkStanding, isPonyDrunkSitting, isPonyDrunk } from '../common/entities/entityUtils';
 import { canPonyFly } from './pony';
 import { apple2, placeEntitiesTool, changeTileTool, changeWallsTool, } from '../common/entities';
-import { createPalette, fakePaletteManager } from '../common/mixins';
 import { getInventoryIcon, getInventoryItemById, holdableMap } from '../common/inventory';
-import { symGameMap } from '../common/symbols';
 import { UserInput } from './input/input';
 import { DefinedLocalization } from '../common/localization';
 import { spriteSheetsLoaded } from './loadSprites';
+import { createPaletteForPaletteManager, fakePaletteManager, mockPaletteManager } from '../common/paletteManager';
 
 const CANVAS_SIZE = 29;
 const ICON_SIZE = 16;
@@ -351,7 +350,7 @@ const lastCommandCalls: { [key: string]: number; } = {};
 
 export function useAction(game: PonyTownGame, action: ButtonAction | undefined) {
 	const isHoldingInv = () => {
-		const holding = !!holdableMap.has(game.player!.hold);
+		const holding = !!holdableMap.has(game.__player!.hold);
 		if (holding) {
 			game.showSystemMessage('You have to remove item from your mouth to use this action');
 		}
@@ -395,7 +394,7 @@ export function useAction(game: PonyTownGame, action: ButtonAction | undefined) 
 						}
 						case 'next-object': {
 							if (!isHoldingInv()) {
-								if (game.player && game.player.hold !== placeEntitiesTool.type) {
+								if (game.__player && game.__player.hold !== placeEntitiesTool.type) {
 									game.send(s => s.action(Action.SwitchToPlaceTool));
 								}
 								game.mapEditing.changePlaceEntity(false);
@@ -404,7 +403,7 @@ export function useAction(game: PonyTownGame, action: ButtonAction | undefined) 
 						}
 						case 'previous-object': {
 							if (!isHoldingInv()) {
-								if (game.player && game.player.hold !== placeEntitiesTool.type) {
+								if (game.__player && game.__player.hold !== placeEntitiesTool.type) {
 									game.send(s => s.action(Action.SwitchToPlaceTool));
 								}
 								game.mapEditing.changePlaceEntity(true);
@@ -433,7 +432,7 @@ export function useAction(game: PonyTownGame, action: ButtonAction | undefined) 
 						}
 						case 'next-tile': {
 							if (!isHoldingInv()) {
-								if (game.player && game.player.hold !== changeTileTool.type) {
+								if (game.__player && game.__player.hold !== changeTileTool.type) {
 									game.send(s => s.action(Action.SwitchToTileTool));
 								}
 								game.mapEditing.changePlaceTile(false);
@@ -441,21 +440,21 @@ export function useAction(game: PonyTownGame, action: ButtonAction | undefined) 
 							break;
 						}
 						case 'previous-tile': {
-							if (game.player && game.player.hold !== changeTileTool.type && !isHoldingInv()) {
+							if (game.__player && game.__player.hold !== changeTileTool.type && !isHoldingInv()) {
 								game.send(s => s.action(Action.SwitchToTileTool));
 							}
 							game.mapEditing.changePlaceTile(true);
 							break;
 						}
 						case 'next-wall': {
-							if (game.player && game.player.hold !== changeWallsTool.type && !isHoldingInv()) {
+							if (game.__player && game.__player.hold !== changeWallsTool.type && !isHoldingInv()) {
 								game.send(s => s.action(Action.SwitchToChangeWallsTool));
 							}
 							game.mapEditing.changePlaceWall(true);
 							break;
 						}
 						case 'previous-wall': {
-							if (game.player && game.player.hold !== changeWallsTool.type && !isHoldingInv()) {
+							if (game.__player && game.__player.hold !== changeWallsTool.type && !isHoldingInv()) {
 								game.send(s => s.action(Action.SwitchToChangeWallsTool));
 							}
 							game.mapEditing.changePlaceWall(false);
@@ -605,10 +604,10 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 			}
 			case 'command': {
 				if (action.icon === '🍺') {
-					const palette = mockPaletteManager.addArray(sprites.drinks_whiskey1.palettes![0]);
+					const palette = mockPaletteManager.addArray(sprites.drinksNew1_whiskey.palettes![0]);
 					const buffer = drawCanvasCached(`icon:${action.icon}:${state.draw}`, batch => {
 						state.draw && getDrawFuncByName(state.draw)(batch);
-						batch.drawSprite(sprites.drinks_whiskey1.color, WHITE, palette, 4, 2);
+						batch.drawSprite(sprites.drinksNew1_whiskey.color, WHITE, palette, 4, 2);
 					});
 					context.fillStyle = ACTION_COMMAND_BG;
 					context.fillRect(0, 0, canvas.width, canvas.height);
@@ -876,39 +875,19 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 								break;
 							}
 							case 'switch-entity': {
-								const palette = mockPaletteManager.addArray(sprites.hammer.palettes![0]);
-								batch.drawSprite(sprites.hammer.color, WHITE, palette, 2, 2);
+								const palette = mockPaletteManager.addArray(sprites.housetools_hammer.palettes![0]);
+								batch.drawSprite(sprites.housetools_hammer.color, WHITE, palette, 2, 2);
 								break;
 							}
 							case 'switch-entity-rev': {
-								const palette = mockPaletteManager.addArray(sprites.hammer.palettes![0]);
-								batch.drawSprite(sprites.hammer.color, WHITE, palette, 2, 3);
+								const palette = mockPaletteManager.addArray(sprites.housetools_hammer.palettes![0]);
+								batch.drawSprite(sprites.housetools_hammer.color, WHITE, palette, 2, 3);
 								batch.drawSprite(sprites.arrow_left, BLACK, defaultPalette, 1, 1);
 								break;
 							}
 							case 'switch-tile': {
-								const palette = mockPaletteManager.addArray(sprites.shovel.palettes![0]);
-								batch.drawSprite(sprites.shovel.color, WHITE, palette, 2, 2);
-								break;
-							}
-							case 'switch-melee': {
-								const palette = mockPaletteManager.addArray(sprites.wepmel$sharp_knife.palettes![0]);
-								batch.drawSprite(sprites.wepmel$sharp_knife.color, WHITE, palette, 2, 4);
-								break;
-							}
-							case 'switch-gun': {
-								const palette = mockPaletteManager.addArray(sprites.weprang_10mm.palettes![0]);
-								batch.drawSprite(sprites.weprang_10mm.color, WHITE, palette, 0, 3);
-								break;
-							}
-							case 'switch-misc': {
-								const palette = mockPaletteManager.addArray(sprites.mischeld1_heldMedkit.palettes![0]);
-								batch.drawSprite(sprites.mischeld1_heldMedkit.color, WHITE, palette, 3, 3);
-								break;
-							}
-							case 'switch-edibles': {
-								const palette = mockPaletteManager.addArray(sprites.drinks_sparklecola1.palettes![0]);
-								batch.drawSprite(sprites.drinks_sparklecola1.color, WHITE, palette, 4, 2);
+								const palette = mockPaletteManager.addArray(sprites.housetools_shovel.palettes![0]);
+								batch.drawSprite(sprites.housetools_shovel.color, WHITE, palette, 2, 2);
 								break;
 							}
 							case 'switch-inventory': {
@@ -942,55 +921,55 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 								break;
 							}
 							case 'next-object': {
-								const palette = mockPaletteManager.addArray(sprites.hammer.palettes![0]);
-								batch.drawSprite(sprites.hammer.color, WHITE, palette, 2, 2);
+								const palette = mockPaletteManager.addArray(sprites.housetools_hammer.palettes![0]);
+								batch.drawSprite(sprites.housetools_hammer.color, WHITE, palette, 2, 2);
 								break;
 							}
 							case 'previous-object': {
-								const palette = mockPaletteManager.addArray(sprites.hammer.palettes![0]);
-								batch.drawSprite(sprites.hammer.color, WHITE, palette, 2, 3);
+								const palette = mockPaletteManager.addArray(sprites.housetools_hammer.palettes![0]);
+								batch.drawSprite(sprites.housetools_hammer.color, WHITE, palette, 2, 3);
 								batch.drawSprite(sprites.arrow_left, BLACK, defaultPalette, 1, 1);
 								break;
 							}
 							case 'paint-object': {
-								const palette = mockPaletteManager.addArray(sprites.wepmel$sharp_screwdriver.palettes![0]);
-								batch.drawSprite(sprites.wepmel$sharp_screwdriver.color, WHITE, palette, 2, 6);
+								const palette = mockPaletteManager.addArray(sprites.housetools_screwdriver.palettes![0]);
+								batch.drawSprite(sprites.housetools_screwdriver.color, WHITE, palette, 2, 6);
 								break;
 							}
 							case 'move-object': {
-								const palette = mockPaletteManager.addArray(sprites.crowbar.palettes![0]);
-								batch.drawSprite(sprites.crowbar.color, WHITE, palette, 2, 3);
+								const palette = mockPaletteManager.addArray(sprites.housetools_crowbar.palettes![0]);
+								batch.drawSprite(sprites.housetools_crowbar.color, WHITE, palette, 2, 3);
 								break;
 							}
 							case 'clone-object': {
-								const palette = mockPaletteManager.addArray(sprites.wand.palettes![0]);
-								batch.drawSprite(sprites.wand.color, WHITE, palette, 2, 4);
+								const palette = mockPaletteManager.addArray(sprites.housetools_wand.palettes![0]);
+								batch.drawSprite(sprites.housetools_wand.color, WHITE, palette, 2, 4);
 								break;
 							}
 							case 'remove-object': {
-								const palette = mockPaletteManager.addArray(sprites.broom.palettes![0]);
-								batch.drawSprite(sprites.broom.color, WHITE, palette, 2, 3);
+								const palette = mockPaletteManager.addArray(sprites.housetools_broom.palettes![0]);
+								batch.drawSprite(sprites.housetools_broom.color, WHITE, palette, 2, 3);
 								break;
 							}
 							case 'next-tile': {
-								const palette = mockPaletteManager.addArray(sprites.shovel.palettes![0]);
-								batch.drawSprite(sprites.shovel.color, WHITE, palette, 2, 2);
+								const palette = mockPaletteManager.addArray(sprites.housetools_shovel.palettes![0]);
+								batch.drawSprite(sprites.housetools_shovel.color, WHITE, palette, 2, 2);
 								break;
 							}
 							case 'previous-tile': {
-								const palette = mockPaletteManager.addArray(sprites.shovel.palettes![0]);
-								batch.drawSprite(sprites.shovel.color, WHITE, palette, 2, 3);
+								const palette = mockPaletteManager.addArray(sprites.housetools_shovel.palettes![0]);
+								batch.drawSprite(sprites.housetools_shovel.color, WHITE, palette, 2, 3);
 								batch.drawSprite(sprites.arrow_left, BLACK, defaultPalette, 1, 0);
 								break;
 							}
 							case 'next-wall': {
-								const palette = mockPaletteManager.addArray(sprites.saw.palettes![0]);
-								batch.drawSprite(sprites.saw.color, WHITE, palette, 2, 4);
+								const palette = mockPaletteManager.addArray(sprites.housetools_saw.palettes![0]);
+								batch.drawSprite(sprites.housetools_saw.color, WHITE, palette, 2, 4);
 								break;
 							}
 							case 'previous-wall': {
-								const palette = mockPaletteManager.addArray(sprites.saw.palettes![0]);
-								batch.drawSprite(sprites.saw.color, WHITE, palette, 2, 5);
+								const palette = mockPaletteManager.addArray(sprites.housetools_saw.palettes![0]);
+								batch.drawSprite(sprites.housetools_saw.color, WHITE, palette, 2, 5);
 								batch.drawSprite(sprites.arrow_left, BLACK, defaultPalette, 1, 0);
 								break;
 							}
@@ -1042,7 +1021,7 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 
 						if (action.icon.spriteAnimated) {
 							const animated = action.icon.spriteAnimated;
-							const palette = createPalette(animated.palette);
+							const palette = createPaletteForPaletteManager(animated.palette);
 							const sprite = animated.frames[0];
 							const x = getX(sprite, action.icon.offset && action.icon.offset.x);
 							const y = getY(sprite, action.icon.offset && action.icon.offset.y);
@@ -1117,14 +1096,14 @@ function getDrawFuncByName(name: string) {
 }
 
 function getUpDrawFunc(game: PonyTownGame) {
-	const player = game.player;
+	const player = game.__player;
 
 	if (player) {
 		if (isPonyLying(player)) {
 			return 'sit';
 		} else if (isPonySitting(player) || isPonyDrunkSitting(player)) {
 			return 'stand';
-		} else if (isPonyStanding(player) && canPonyFly(player, game[symGameMap]) && !isPonyDrunk(player)) {
+		} else if (isPonyStanding(player) && canPonyFly(player, game.__map) && !isPonyDrunk(player)) {
 			return 'fly';
 		}
 	}
@@ -1133,7 +1112,7 @@ function getUpDrawFunc(game: PonyTownGame) {
 }
 
 function getDownDrawFunc(game: PonyTownGame) {
-	const player = game.player;
+	const player = game.__player;
 
 	if (player) {
 		if (isPonySitting(player) || isPonyDrunkSitting(player)) {

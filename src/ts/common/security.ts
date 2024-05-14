@@ -1,8 +1,10 @@
 import { escapeRegExp, compact, isMatchWith } from 'lodash';
-import { PonyInfoNumber, PonyInfo } from './interfaces';
+import { PonyInfoNumber, PonyInfo } from './interfaces/interfaces';
 import { urlRegexTexts, ipRegexText } from './filterUtils';
-import { AuthBase, GeneralSettings, Suspicious, GameServerSettings } from './adminInterfaces';
+import { Suspicious} from './interfaces/adminInterfaces';
 import { parseColorFast } from './color';
+import { AuthBase } from './interfaces/dbInterfaces';
+import { GeneralSettings, GameServerSettings } from './interfaces/settingsInterfaces';
 
 // suspicious
 
@@ -157,6 +159,17 @@ const forbiddenMessageFilter = [
 	/d[еeu*]rg[eua]n/i,
 	/d ?e ?r ?g ?u ?n/i,
 	/forgott?enho.+?me/i, // dergun new domain
+	/[з|3][о|0][м|m][б|b|6][и|n|1|i][л|п|n|1|i|l][е|e|э|3]/i,
+	/[з|3][о|0][м|m][б|b|6][и|n|1|i][e|е|3][л|п|n|1|i|l][е|e|э|3]/i,
+	/[з|3][о|0][м|m][б|b|6][и|n|1|i][e|е|3][т|t|7][o|о|0|а|a|4]/i,
+	/[з|3][о|0][м|m][б|b|6][и|n|1|i][т|t|7][o|о|0|а|a|4]б/i,
+	/[н|h|n|п][ю|ь|b]ю\s?[n|п][e|е|3]/i,
+	/[н|h|n|п]ю\s?[n|п][e|е|3]/i,
+	/[н|h|n|п][e|е|3][w|ш]\s?[р|p][e|е|3][г|g|9|6]a/i,
+	/[н|h|n|п][ю|ь|b]ю[-|—][n|п][e|е|3]/i,
+	/[н|h|n|п]ю[-|—][n|п][e|е|3]/i,
+	/[н|h|n|п][e|е|3][w|ш][-|—][р|p][e|е|3][г|g|9|6]a/i,
+	/[н|h|n][n|п|p|р][т|t|7]/i,
 ];
 
 const forbiddenNamesFilter = [
@@ -173,7 +186,9 @@ const forbiddenNamesFilter = [
 	/[хx][aаáα@4åαo○о0σõø][хx]л[ыьb]/i, //hohly
 	/[мmnηɴñń][aаáα@4åαo○о0σõø][cсćčçḉĉɕċƈȼ¢ς©ᴄ][kĸкḱǩķⱪꝃḳƙḵᶄꝁꝅʞκᴋ][aаáα@4åα]л/i, //moskal
 	/[nηɴñńпн][ıιi!1íĭǐîïḯịȉìỉȋīįᶖɨĩḭᴉᵢ¡İ|ɪиn][гrg][гrg][eе3єεęėëê€é][pргr]/i, //nigger
-	/[nηɴñńпн][ıιi!1íĭǐîïḯịȉìỉȋīįᶖɨĩḭᴉᵢ¡İ|ɪиn][гrg][eе3єεęėëê€é][pргr]/i //niger
+	/[nηɴñńпн][ıιi!1íĭǐîïḯịȉìỉȋīįᶖɨĩḭᴉᵢ¡İ|ɪиn][гrg][eе3єεęėëê€é][pргr]/i, //niger
+	/t.me/i, // telegram
+	/telegram.me/i, //telegram
 ];
 //[tţțťтᴛ7][рp][aаáα@4åα][xх] //trah - страх
 //[wшvвb][aаáα@4åα][гrg][пnηɴñńhн][eе3єεęėëê€é][rгрp]/i, //wagner

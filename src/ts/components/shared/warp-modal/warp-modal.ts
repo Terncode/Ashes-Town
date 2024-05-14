@@ -2,11 +2,11 @@ import { Component, Output, EventEmitter, OnInit, OnDestroy, HostListener } from
 import { Subscription } from 'rxjs';
 import { PonyTownGame } from '../../../client/game';
 import { BsModalService, ModalOptions } from 'ngx-bootstrap/modal';
-import { IntractableInterfaceType, WarpData, WarpPoint } from '../../../common/interfaces';
+import { IntractableInterfaceType, WarpData, WarpPoint } from '../../../common/interfaces/interfaces';
 import { definedLocalization } from '../../../client/gameUtils';
 import * as lang from '../../../client/localization/langTradeModal';
-import { symGameSocket } from '../../../common/symbols';
 import { UserInput } from '../../../client/input/input';
+import { modalMobileFix } from '../../../client/clientUtils';
 @Component({
 	selector: 'warp-modal',
 	styleUrls: ['warp-modal.scss'],
@@ -34,9 +34,7 @@ export class WarpModal implements OnInit, OnDestroy {
 		}));
 		this.game.input.onPressed(UserInput.DOWN, this.next);
 		this.game.input.onPressed(UserInput.UP, this.previous);
-		// not using timeout here causes some event ordering issues on mobile devices, and the modal stucks being open
-		// in case it still happens on some devices (unlikely), would make sense to increse the delay
-		setTimeout(() => this.notify.emit(), 250);
+		modalMobileFix(this);
 		setTimeout(() => this.activate = true, 500);
 	}
 
@@ -108,11 +106,11 @@ export class WarpModal implements OnInit, OnDestroy {
 	// 	return definedLocalization.get(index);
 	// }
 	async action(warp: WarpPoint) {
-		if ((!this.game[symGameSocket] || !this.game[symGameSocket]!.isConnected)) {
+		if ((!this.game.__socket || !this.game.__socket!.isConnected)) {
 			return this.close.emit();
 		}
 		try {
-			await this.game[symGameSocket]!.server.interactInterface(IntractableInterfaceType.Warp, this.warpData!.id, warp.id);
+			await this.game.__socket!.server.interactInterface(IntractableInterfaceType.Warp, this.warpData!.id, warp.id);
 		} catch (error) {
 			DEVELOPMENT && console.error(error);
 

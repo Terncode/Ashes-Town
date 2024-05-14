@@ -1,11 +1,9 @@
 import * as fs from 'fs';
 import * as Bluebird from 'bluebird';
-import {
-	InternalGameServerState, BannedMuted, InternalLoginServerState
-} from '../common/adminInterfaces';
+import { BannedMuted } from '../common/interfaces/adminInterfaces';
 import { fromNow, delay } from '../common/utils';
 import { logPerformance } from './logger';
-import { Auth, updateAccounts, queryAuths, Account, SupporterInvite  } from './db';
+import { Auth, updateAccounts, queryAuths, Account, SupporterInvite } from './db';
 import { getDiskSpace, getCertificateExpirationDate, getMemoryUsage, getCpuUsage } from './serverUtils';
 import { HOUR, MINUTE, DAY, SECOND, YEAR } from '../common/constants';
 import { servers, serverStatus, loginServers, RemovedDocument } from './internal';
@@ -13,6 +11,7 @@ import * as paths from './paths';
 import { updateSupporterInvites } from './services/supporterInvites';
 import { AdminService } from './services/adminService';
 import { clearOrigins } from './api/origins';
+import { InternalGameServerState, InternalLoginServerState } from '../common/interfaces/apisInterfaces';
 
 async function clearOldIgnores() {
 	const start = Date.now();

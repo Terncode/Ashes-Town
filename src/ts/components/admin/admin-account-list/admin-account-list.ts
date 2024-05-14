@@ -1,8 +1,7 @@
 import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
-import { Account } from '../../../common/adminInterfaces';
-import { Subscription } from '../../../common/interfaces';
+import { Account, IAccount } from '../../../common/interfaces/dbInterfaces';
+import { Subscription } from '../../../common/interfaces/interfaces';
 import { debounce } from '../../../lodash';
-import { IAccount } from '../../../server/db';
 import { AdminModel } from '../../services/adminModel';
 
 interface AccountMap {

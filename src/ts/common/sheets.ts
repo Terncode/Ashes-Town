@@ -1,5 +1,5 @@
 import { range, times } from 'lodash';
-import { PonyInfo, Point, PonyState, DrawPonyOptions, PonyInfoNumber, SpriteSet, PalettePonyInfo, NoDraw } from './interfaces';
+import { PonyInfo, Point, PonyState, DrawPonyOptions, PonyInfoNumber, SpriteSet, PalettePonyInfo, NoDraw } from './interfaces/interfaces';
 import * as offsets from './offsets';
 import { defaultPonyState } from './ponyHelpers';
 import { WHITE, BLACK, ORANGE, BLUE, CYAN, RED } from './colors';
@@ -196,9 +196,6 @@ const headSheet = {
 const bodyLayer: SheetLayer = {
 	name: '<body>', body: true, head: true, frontLeg: true, backLeg: true, frontFarLeg: true, backFarLeg: true,
 };
-const muzzleLayer: SheetLayer = { name: '<muzzle>', setup: pony => pony.nose = defaultSet() };
-const frontLegLayer: SheetLayer = { name: '<front leg>', frontLeg: true, setup: pony => pony.coatFill = SPECIAL_COLOR };
-const backLegLayer: SheetLayer = { name: '<back leg>', backLeg: true, setup: pony => pony.coatFill = SPECIAL_COLOR };
 
 export const sheets: (Sheet | Spacer)[] = [
 	// front legs
@@ -212,7 +209,6 @@ export const sheets: (Sheet | Spacer)[] = [
 			}
 		},
 		layers: [
-			{ ...bodyLayer, frontLeg: false },
 			{
 				name: 'front', set: 'frontLegs', frontLeg: true,
 				frame: (pony, _state, _options, _x, _y, pattern) => {
@@ -228,8 +224,6 @@ export const sheets: (Sheet | Spacer)[] = [
 		file: 'front-legs-hooves',
 		fieldName: 'frontHooves',
 		layers: [
-			{ ...bodyLayer, frontLeg: false },
-			frontLegLayer,
 			{
 				name: 'front', set: 'frontLegHooves', frontLeg: true, options: { useAllHooves: true },
 				setup: pony => pony.coatFill = BLACK
@@ -242,8 +236,6 @@ export const sheets: (Sheet | Spacer)[] = [
 		file: 'front-legs-accessories',
 		fieldName: 'frontLegAccessory',
 		layers: [
-			{ ...bodyLayer, frontLeg: false },
-			frontLegLayer,
 			{ name: 'front', set: 'frontLegAccessories', frontLeg: true, setup: pony => pony.coatFill = BLACK },
 			{ name: 'front-2', set: 'frontLegAccessoriesFront', frontLeg: true, setup: pony => pony.coatFill = BLACK },
 			{ name: 'robolegs1', set: 'robolegs1', frontLeg: true, setup: pony => pony.coatFill = BLACK },
@@ -256,8 +248,6 @@ export const sheets: (Sheet | Spacer)[] = [
 		file: 'front-legs-accessories-extra',
 		fieldName: 'frontLegExtraAccessory',
 		layers: [
-			{ ...bodyLayer, frontLeg: false },
-			frontLegLayer,
 			{ name: 'front', set: 'frontLegExtraAccessories', frontLeg: true, setup: pony => pony.coatFill = BLACK },
 		],
 	},
@@ -267,8 +257,6 @@ export const sheets: (Sheet | Spacer)[] = [
 		file: 'front-legs-accessories-armor',
 		fieldName: 'frontLegArmorAccessory',
 		layers: [
-			{ ...bodyLayer, frontLeg: false },
-			frontLegLayer,
 			{ name: 'top', set: 'frontLegArmorAccessories', frontLeg: true, setup: pony => pony.coatFill = BLACK },
 			{ name: 'bottom', set: 'bottomFrontLegArmorAccessories', fieldName: 'bottomFrontLegArmorAccessory', frontLeg: true, setup: pony => pony.coatFill = BLACK },
 		],
@@ -279,8 +267,6 @@ export const sheets: (Sheet | Spacer)[] = [
 		file: 'front-legs-sleeves',
 		fieldName: 'sleeveAccessory',
 		layers: [
-			{ ...bodyLayer, frontLeg: false },
-			frontLegLayer,
 			{
 				name: 'front', set: 'frontLegSleeves', frontLeg: true, options: { no: NoDraw.FarSleeves }, setup: pony => {
 					pony.chestAccessory = ignoreSet(2);
@@ -310,7 +296,6 @@ export const sheets: (Sheet | Spacer)[] = [
 		},
 		layers: [
 			// TODO: mask layer
-			{ ...bodyLayer, backLeg: false },
 			{
 				name: 'front', set: 'backLegs', backLeg: true,
 				frame: (pony, _state, _options, _x, _y, pattern) => {
@@ -334,8 +319,6 @@ export const sheets: (Sheet | Spacer)[] = [
 			},
 		],
 		layers: [
-			{ ...bodyLayer, backLeg: false },
-			backLegLayer,
 			{ name: 'front', set: 'backLegHooves', backLeg: true, setup: pony => pony.coatFill = BLACK },
 		],
 	},
@@ -353,8 +336,6 @@ export const sheets: (Sheet | Spacer)[] = [
 			},
 		],
 		layers: [
-			{ ...bodyLayer, backLeg: false },
-			backLegLayer,
 			{ name: 'front', set: 'backLegAccessories', backLeg: true, setup: pony => pony.coatFill = BLACK },
 		],
 	},
@@ -372,8 +353,6 @@ export const sheets: (Sheet | Spacer)[] = [
 			},
 		],
 		layers: [
-			{ ...bodyLayer, backLeg: false },
-			backLegLayer,
 			{ name: 'top', set: 'backLegArmorAccessories', backLeg: true, setup: pony => pony.coatFill = BLACK },
 			{ name: 'bottom', set: 'bottomBackLegArmorAccessories', fieldName: 'bottomBackLegArmorAccessory', backLeg: true, setup: pony => pony.coatFill = BLACK },
 		],
@@ -393,8 +372,6 @@ export const sheets: (Sheet | Spacer)[] = [
 			},
 		],
 		layers: [
-			{ ...bodyLayer, backLeg: false },
-			backLegLayer,
 			{
 				name: 'front', set: 'backLegSleeves', setOverride: 'backAccessories', patterns: 2,
 				options: { no: NoDraw.BackAccessory | NoDraw.FarSleeves },
@@ -442,7 +419,6 @@ export const sheets: (Sheet | Spacer)[] = [
 		offsetY: 10,
 		state: stateFromFrames(wingFrames),
 		layers: [
-			bodyLayer,
 			{ name: 'front', set: 'wings', options: { no: NoDraw.Behind } },
 		],
 		importOffsets: [1, 6, 9, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1].map(i => offsets.wingOffsets[i]),
@@ -458,7 +434,6 @@ export const sheets: (Sheet | Spacer)[] = [
 		state: stateFromFrames([1, 5, 9].map(i => bodyFrames[i])),
 		layers: [
 			{ name: 'behind-body', set: 'tails' },
-			bodyLayer,
 		],
 		importOffsets: [1, 5, 9].map(i => offsets.tailOffsets[i]),
 	},
@@ -468,9 +443,9 @@ export const sheets: (Sheet | Spacer)[] = [
 		file: 'neck-accessory',
 		fieldName: 'neckAccessory',
 		layers: [
-			{ ...bodyLayer, head: false },
+			{ name: 'behind', set: 'neckAccessoriesBehind' },
+			{ name: 'middle', set: 'neckAccessoriesMiddle' },
 			{ name: 'front', set: 'neckAccessories' },
-			{ name: '<head>', head: true },
 		],
 		importOffsets: offsets.neckAccessoryOffsets,
 	},
@@ -481,9 +456,7 @@ export const sheets: (Sheet | Spacer)[] = [
 		fieldName: 'chestAccessory',
 		layers: [
 			{ name: 'behind', set: 'chestAccessoriesBehind', options: { no: NoDraw.Front } },
-			bodyLayer,
 			{ name: 'front', set: 'chestAccessories', options: { no: NoDraw.Behind } },
-			frontLegLayer,
 		],
 		importOffsets: offsets.chestAccessoryOffsets,
 	},
@@ -505,7 +478,6 @@ export const sheets: (Sheet | Spacer)[] = [
 		// 	{ name: 'backAccessories2', layerName: 'front', mask: 'mask', reverse: true },
 		// ],
 		layers: [
-			bodyLayer,
 			{ name: 'front', set: 'backAccessories', options: { no: NoDraw.Sleeves } },
 		],
 		importOffsets: offsets.backAccessoryOffsets,
@@ -517,6 +489,7 @@ export const sheets: (Sheet | Spacer)[] = [
 		fieldName: 'waistAccessory',
 		layers: [
 			bodyLayer,
+			{ name: 'behind', set: 'waistAccessoriesBehind'},
 			{ name: 'front', set: 'waistAccessories' },
 			{
 				name: '<wing>', options: { no: NoDraw.Behind }, frame: (pony, _state, _options, x) => {
@@ -532,7 +505,6 @@ export const sheets: (Sheet | Spacer)[] = [
 		file: 'body-waist-battle-accessory',
 		fieldName: 'waistBattleAccessory',
 		layers: [
-			bodyLayer,
 			{ name: 'behind', set: 'waistBattleAccessoriesBehind' },
 			{ name: 'front', set: 'waistBattleAccessories' },
 			{
@@ -561,7 +533,6 @@ export const sheets: (Sheet | Spacer)[] = [
 		file: 'body-gun-accessory',
 		fieldName: 'waistGunAccessory',
 		layers: [
-			bodyLayer,
 			{ name: 'front', set: 'waistGunAccessories' },
 			{
 				name: '<wing>', options: { no: NoDraw.Behind }, frame: (pony, _state, _options, x) => {
@@ -579,7 +550,6 @@ export const sheets: (Sheet | Spacer)[] = [
 		fieldName: 'head',
 		state: stateFromFrames(times(2, i => ({ body: 1, front: 1, back: 1, wing: 0, head: i, tail: 0 }))),
 		layers: [
-			{ ...bodyLayer, options: { no: NoDraw.Head | NoDraw.Eyes | NoDraw.CloseEar | NoDraw.Nose } },
 			{ name: 'front', set: 'head', head: true, drawBlack: false, options: { no: NoDraw.Ears | NoDraw.Nose | NoDraw.Eyes } },
 			{ name: '<face>', head: true, options: { no: NoDraw.Head | NoDraw.FarEar } },
 		],
@@ -597,7 +567,6 @@ export const sheets: (Sheet | Spacer)[] = [
 				name: 'behind', set: 'earsFar', head: true, noFace: true, drawBlack: false,
 				options: { no: NoDraw.CloseEar | NoDraw.FarEarShade }
 			},
-			{ ...bodyLayer, options: { no: NoDraw.Ears } },
 			{
 				name: 'front', set: 'ears', head: true, noFace: true, drawBlack: false,
 				options: { no: NoDraw.FarEar },
@@ -616,7 +585,6 @@ export const sheets: (Sheet | Spacer)[] = [
 		layers: [
 			{ name: '<far ear>', head: true, noFace: true, drawBlack: false, options: { no: NoDraw.CloseEar } },
 			{ name: 'behind', set: 'hornsBehind', options: { no: NoDraw.Front } },
-			{ ...bodyLayer, options: { no: NoDraw.Ears } },
 			{
 				...bodyLayer, name: '<body with mane>', options: { no: NoDraw.Ears | NoDraw.FrontMane },
 				setup: pony => {
@@ -650,7 +618,6 @@ export const sheets: (Sheet | Spacer)[] = [
 		layers: [
 			{ name: 'behind', set: 'behindManes', options: { no: NoDraw.FrontMane | NoDraw.TopMane } },
 			{ name: 'back-behind', set: 'backBehindManes', fieldName: 'backMane', options: { no: NoDraw.FrontMane } },
-			{ ...bodyLayer, options: { no: NoDraw.CloseEar } },
 			{ name: 'back', set: 'backFrontManes', fieldName: 'backMane', options: { no: NoDraw.Behind } },
 			{ name: 'top', set: 'topManes', options: { no: NoDraw.FrontMane | NoDraw.Behind } },
 			{ name: '<horn>', setup: pony => pony.horn = specialSet(1) },
@@ -667,9 +634,7 @@ export const sheets: (Sheet | Spacer)[] = [
 		wrap: 8,
 		paletteOffsetY: 35,
 		layers: [
-			{ ...bodyLayer, options: { no: NoDraw.Nose } },
 			{ name: 'front', set: 'facialHairBehind' },
-			muzzleLayer,
 			{ name: 'front-2', set: 'facialHair' },
 		],
 	},
@@ -686,7 +651,6 @@ export const sheets: (Sheet | Spacer)[] = [
 			{ name: 'behind', set: 'masksBehindBehind'},
 			{ ...bodyLayer, options: { no: NoDraw.Nose } },
 			{ name: 'front', set: 'masksBehind' },
-			muzzleLayer,
 			{ name: 'front-2', set: 'masks', extra: 'masks'},
 		],
 	},
@@ -699,7 +663,6 @@ export const sheets: (Sheet | Spacer)[] = [
 		wrap: 8,
 		layers: [
 			{ name: 'behind', set: 'earAccessoriesBehind', options: { no: NoDraw.Front } },
-			{ ...bodyLayer },
 			{ name: 'front', set: 'earAccessories', options: { no: NoDraw.Behind } },
 		],
 	},
@@ -717,7 +680,6 @@ export const sheets: (Sheet | Spacer)[] = [
 		layers: [
 			{ name: '<far ear>', head: true, noFace: true, drawBlack: false, options: { no: NoDraw.CloseEar } },
 			{ name: 'behind', set: 'headAccessoriesBehind' },
-			{ ...bodyLayer, options: { no: NoDraw.FarEar } },
 			{
 				...bodyLayer, name: '<body with mane>', shiftY: 5, options: { no: NoDraw.FarEar }, setup: pony => {
 					pony.mane = specialSet(1);
@@ -736,11 +698,9 @@ export const sheets: (Sheet | Spacer)[] = [
 		extra: true,
 		wrap: 8,
 		layers: [
-			{ ...bodyLayer, options: { no: NoDraw.CloseEar } },
 			{ name: 'front', set: 'faceAccessories', extra: 'faceAccessory', options: { no: NoDraw.FaceAccessory2 } },
 			{ name: '<ear>', head: true, noFace: true, drawBlack: false, options: { no: NoDraw.FarEar } },
 			{ name: 'front-2', set: 'faceAccessories2', options: { no: NoDraw.FaceAccessory1 } },
-			muzzleLayer,
 			{ name: '<horn>', setup: pony => pony.horn = specialSet(1) },
 		],
 	},
@@ -795,7 +755,6 @@ export const sheets: (Sheet | Spacer)[] = [
 		fieldName: 'wings',
 		offsets: offsets.wingOffsets,
 		layers: [
-			bodyLayer,
 			{ name: 'front', set: 'wings', options: { no: NoDraw.Behind } },
 		],
 		duplicateFirstFrame: bodyFrames.length,
@@ -810,7 +769,6 @@ export const sheets: (Sheet | Spacer)[] = [
 		offsets: offsets.tailOffsets,
 		layers: [
 			{ name: 'behindBody', set: 'tails' },
-			bodyLayer,
 		],
 		duplicateFirstFrame: bodyFrames.length,
 	},
@@ -834,7 +792,6 @@ export const sheets: (Sheet | Spacer)[] = [
 		fieldName: 'neckAccessory',
 		offsets: offsets.neckAccessoryOffsets,
 		layers: [
-			{ ...bodyLayer, head: false },
 			{ name: 'front', set: 'neckAccessories' },
 			{ name: '<head>', head: true },
 		],
@@ -847,7 +804,6 @@ export const sheets: (Sheet | Spacer)[] = [
 		offsets: offsets.chestAccessoryOffsets,
 		layers: [
 			{ name: 'behind', set: 'chestAccessoriesBehind', options: { no: NoDraw.Front } },
-			bodyLayer,
 			{ name: 'front', set: 'chestAccessories', options: { no: NoDraw.Behind } },
 		],
 	},
@@ -858,6 +814,7 @@ export const sheets: (Sheet | Spacer)[] = [
 		offsets: offsets.waistAccessoryOffsets,
 		layers: [
 			bodyLayer,
+			{ name: 'behind', set: 'waistAccessoriesBehind' },
 			{ name: 'front', set: 'waistAccessories' },
 			{
 				name: '<wing>', options: { no: NoDraw.Behind }, frame: (pony, _state, _options, x) => {
@@ -872,7 +829,6 @@ export const sheets: (Sheet | Spacer)[] = [
 		fieldName: 'waistBattleAccessory',
 		offsets: offsets.waistAccessoryOffsets,
 		layers: [
-			bodyLayer,
 			{ name: 'behind', set: 'waistBattleAccessoriesBehind' },
 			{ name: 'front', set: 'waistBattleAccessories' },
 			{
@@ -889,7 +845,6 @@ export const sheets: (Sheet | Spacer)[] = [
 		offsets: offsets.backAccessoryOffsets,
 		layers: [
 			{ name: '<tail>', setup: pony => pony.tail = specialSet(2) },
-			bodyLayer,
 			{ name: 'front', set: 'backAccessories' },
 		],
 	},

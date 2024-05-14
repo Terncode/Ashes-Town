@@ -1,7 +1,7 @@
 import { Injectable, NgZone, ErrorHandler } from '@angular/core';
 import { merge } from 'lodash';
 import { createClientSocket, SocketService, ClientOptions, ClientErrorHandler } from 'ag-sockets/dist/browser';
-import { ServerInfo, IServerActions, GameStatus, AccountData, LeaveReason } from '../../common/interfaces';
+import { ServerInfo, IServerActions, GameStatus, AccountData, LeaveReason } from '../../common/interfaces/interfaces';
 import { RequestError, findById, includes, delay } from '../../common/utils';
 import { OFFLINE_ERROR, PROTECTION_ERROR, BROWSER_NOT_SUPPORTED_ERROR, VERSION_ERROR } from '../../common/errors';
 import { startGameLoop, GameLoop } from '../../client/gameLoop';
@@ -13,7 +13,6 @@ import { ErrorReporter } from './errorReporter';
 import { meetsRequirement } from '../../common/accountUtils';
 import { isLanguage, isFocused, sortServersForRussian, sortServersForSpanish } from '../../client/clientUtils';
 import { StorageService } from './storageService';
-import { symGameSelected, symGameServiceSelected, symModelFriends } from '../../common/symbols';
 import { Subject } from 'rxjs';
 
 export interface ClientSocketService extends SocketService<ClientActions, IServerActions> { }
@@ -78,11 +77,11 @@ export class GameService {
 			}
 		});
 	}
-	get [symGameServiceSelected]() {
-		return this.game[symGameSelected];
+	get __selected() {
+		return this.game.__selected;
 	}
 	get account() {
-		return this.model.account;
+		return this.model.__account;
 	}
 	get canPlay(): boolean {
 		return !!this.model.pony &&
@@ -173,7 +172,6 @@ export class GameService {
 				// 	this.rateLimitError = true;
 				// 	setTimeout(() => this.rateLimitError = false, 5000);
 				// }
-
 				this.zone.run(() => this.left('join.catch'));
 				throw e;
 			});
@@ -240,8 +238,8 @@ export class GameService {
 			}, 7000);
 		}
 
-		if (this.model[symModelFriends]) {
-			for (const friend of this.model[symModelFriends]!) {
+		if (this.model.__friends) {
+			for (const friend of this.model.__friends!) {
 				friend.online = false;
 				friend.entityId = 0;
 			}

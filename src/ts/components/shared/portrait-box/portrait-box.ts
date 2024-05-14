@@ -1,7 +1,7 @@
 import {
 	Component, Input, AfterViewInit, OnChanges, ElementRef, ChangeDetectionStrategy, ViewChild, NgZone
 } from '@angular/core';
-import { PalettePonyInfo } from '../../../common/interfaces';
+import { PalettePonyInfo } from '../../../common/interfaces/interfaces';
 import { ContextSpriteBatch } from '../../../graphics/contextSpriteBatch';
 import { createCanvas, disableImageSmoothing, getPixelRatio, resizeCanvasWithRatio } from '../../../common/canvasUtils';
 import { defaultDrawPonyOptions, defaultPonyState } from '../../../common/ponyHelpers';
@@ -38,7 +38,7 @@ export class PortraitBox implements AfterViewInit, OnChanges {
 	@Input() pony: PalettePonyInfo | undefined = undefined;
 	@ViewChild('canvas', { static: true }) canvas!: ElementRef;
 	private frame = 0;
-	private initial = true
+	private initial = true;
 	private batch?: ContextSpriteBatch;
 	constructor(private zone: NgZone) {
 	}

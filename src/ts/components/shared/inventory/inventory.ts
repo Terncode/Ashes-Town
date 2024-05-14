@@ -1,7 +1,7 @@
 import { Component, ViewChild, ElementRef, OnDestroy, OnInit, Input, HostListener } from '@angular/core';
 import { PonyTownGame } from '../../../client/game';
 import { clearItemCache } from '../../../client/buttonActions';
-import { InventoryItem, InventoryObject, Point, Subscription } from '../../../common/interfaces';
+import { InventoryItem, InventoryObject, Point, Subscription } from '../../../common/interfaces/interfaces';
 import { attachDebugMethod } from '../../../common/utils';
 import { getInventoryItemById, getItemFromHoldable, isOverStack } from '../../../common/inventory';
 import { isUsingTouch } from '../../../client/data';
@@ -10,7 +10,7 @@ import { debounce, chunk } from 'lodash';
 import { faTrash, faBoxOpen, faArrowUp } from '../../../client/icons';
 import { getPonyHoldType } from '../../../client/ponyUtils';
 import { isHoveringInventorySlot, ReleaseMove } from '../inventory-item-slot/inventory-item-slot';
-import { symGameSocket } from '../../../common/symbols';
+
 
 enum AutoScroll {
 	None,
@@ -75,10 +75,10 @@ export class Inventory implements OnInit, OnDestroy {
 	showInvAnimation: undefined | NodeJS.Timeout;
 	constructor(private game: PonyTownGame) {
 		DEVELOPMENT && attachDebugMethod('inventory', this); //TODO: remove this when inventory component is finished
-		this.inventory = game.inventory;
+		this.inventory = game.__inventory;
 	}
 	ngOnInit() {
-		this.inventory = this.game.inventory;
+		this.inventory = this.game.__inventory;
 		this.generateInventoryRows();
 		this.subs.push(this.game.onInventoryUpdate.subscribe(inv => {
 			this.generateInventoryRows();
@@ -168,7 +168,7 @@ export class Inventory implements OnInit, OnDestroy {
 	}
 
 	async dropAction(drop: boolean, pos: number, amount = 1) {
-		const socket = this.game[symGameSocket];
+		const socket = this.game.__socket;
 		if (socket) {
 			try {
 				const result = await socket.server.inventoryItemRemove(pos, amount, drop);
@@ -199,8 +199,8 @@ export class Inventory implements OnInit, OnDestroy {
 				if (this.lastSend + delay > now)
 					return;
 				this.lastSend = now;
-				if (this.game.player) {
-					const storable = this.game.player && (getItemFromHoldable(getPonyHoldType(this.game.player)));
+				if (this.game.__player) {
+					const storable = this.game.__player && (getItemFromHoldable(getPonyHoldType(this.game.__player)));
 					if (storable) {
 						this.game.send(s => s.inventoryItemUse(index));
 					}

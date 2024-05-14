@@ -1,8 +1,8 @@
-import { clamp } from 'lodash';
 import { MAX_HEALTH } from '../../../common/constants';
 import { npcCollider, pony } from '../../../common/entities';
-import { EntityFlags, Rect } from '../../../common/interfaces';
+import { EntityFlags, Rect } from '../../../common/interfaces/interfaces';
 import { rect } from '../../../common/rect';
+import { clamp } from '../../../common/utils';
 import { encryptInfo } from '../../characterUtils';
 import { setEntityName, updateEntityHealth } from '../../entityUtils';
 import { HealthHandler, IClient, KillableServerEntity, NPC, ServerEntity } from '../../serverInterfaces';
@@ -88,7 +88,6 @@ export function getNpcWithCollider(x: number, y: number, name: string, info: str
 	return [npc, getNpcCollider(npc)];
 }
 
-// NOTE: You still have to register killable by adding entity to map.killable to make it work
 export function createNpcHealthHandler(entity: ServerEntity, onHurt?: (damage: number, source?: IClient) => void,  onKill?: (source?: IClient) => void, fixedHealth?: number): KillableServerEntity {
 	const maxHealth = fixedHealth ? fixedHealth : MAX_HEALTH;
 	const killabled = entity as KillableServerEntity;
@@ -102,32 +101,42 @@ export function createNpcHealthHandler(entity: ServerEntity, onHurt?: (damage: n
 		};
 	}
 
-	const ref: HealthHandler = killabled.healthHandler = {
-		current: health || MAX_HEALTH,
-		set: (value: number, client?: IClient) => {
-			const now = Date.now();
-			//healthDamageTaken = now;
-			killabled.healthHandler.lastUpdate = now;
-			const lastHealth = ref.current;
-			const newHealth = clamp(value, 0, maxHealth);
-			if (newHealth === ref.current) {
-			 	return newHealth;
-			}
-			ref.current = newHealth;
+	const set = (value: number, _localizationIndex?: string | number | undefined, attacker?: IClient) => {
+		const now = Date.now();
+		//healthDamageTaken = now;
+		killabled.health.lastUpdate = now;
+		const lastHealth = ref.current;
+		const newHealth = Math.floor(clamp(value, 0, maxHealth));
+		if (newHealth === ref.current) {
+			 return newHealth;
+		}
+		ref.current = newHealth;
 
-			if (ref.current <= 0) {
-				if (onKill) {
-					onKill(client);
-				}
-			} else {
-				if (ref.current < lastHealth) {
-					if (onHurt) {
-						onHurt(lastHealth - newHealth, client);
-					}
-				}
-				updateEntityHealth(killabled, ref.current);
+		if (ref.current <= 0) {
+			if (onKill) {
+				onKill(attacker);
 			}
-			return ref.current;
+		} else {
+			if (ref.current < lastHealth) {
+				if (onHurt) {
+					onHurt(lastHealth - newHealth, attacker);
+				}
+			}
+			updateEntityHealth(killabled, ref.current);
+		}
+		return ref.current;
+	};
+
+	const ref: HealthHandler = killabled.health = {
+		current: health || MAX_HEALTH,
+		set,
+		damage: (value, locale, attacker) => {
+			const damage = clamp(ref.current - value, 0, maxHealth);
+			return set(damage, locale, attacker);
+		},
+		heal: value => {
+			const actualValue = clamp(ref.current + value, 0, maxHealth);
+			return set(actualValue);
 		},
 		lastTakenDamage: 0,
 		lastUpdate: 0,

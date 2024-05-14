@@ -1,7 +1,7 @@
 import { isEntityColliding } from '../../../common/collision';
 import { REGION_SIZE, PONY_SPEED_SPRINT } from '../../../common/constants';
 import { pony } from '../../../common/entities';
-import { EntityFlags, Point } from '../../../common/interfaces';
+import { EntityFlags, Point } from '../../../common/interfaces/interfaces';
 import { pushUniq, distanceXY, point, distance, last, shuffle } from '../../../common/utils';
 import { encryptInfo } from '../../characterUtils';
 import { fixPosition, moveTowards, setEntityName, stopMoving } from '../../entityUtils';
@@ -42,7 +42,7 @@ export function createFollowNpc(x: number, y: number, name: string, info: string
 			findCloses = 0;
 			let clients: IClient[] = [];
 			for (const region of monitoringRegions) {
-				for (const client of region.clients) {
+				for (const client of region.subClients) {
 					pushUniq(clients, client);
 				}
 			}
@@ -96,7 +96,7 @@ export function createFollowNpc(x: number, y: number, name: string, info: string
 					stuckCounter = 0;
 				}
 				if (stuckCounter > UNSTUCK) {
-					fixPosition(entity, serverMap, waypoint.x, waypoint.y, false); // 🤫
+					fixPosition(entity, serverMap, waypoint.x, waypoint.y, false, false); // 🤫
 					stuckCounter = 0;
 				}
 			}
@@ -119,12 +119,12 @@ export function createFollowNpc(x: number, y: number, name: string, info: string
 				shuffle(points);
 				for (const {x , y} of points) {
 					if (!isEntityColliding(x,y,serverMap, false)){
-						fixPosition(entity, serverMap, x, y, false);
+						fixPosition(entity, serverMap, x, y, false, false);
 						stuckCounter = 0;
 						return;
 					}
 				}
-				fixPosition(entity, serverMap, x, y, false);
+				fixPosition(entity, serverMap, x, y, false, false);
 			}
 
 		}
@@ -140,18 +140,18 @@ export function createRegionAround(serverMap: ServerMap, region?: ServerRegion) 
 	if (!region) {
 		return [];
 	}
-	const index = serverMap.regions.indexOf(region);
-	const topLeft =      serverMap.regions[index - serverMap.regionsX - 1];
-	const top =          serverMap.regions[index - serverMap.regionsX];
-	const topRight =     serverMap.regions[index - serverMap.regionsX + 1];
+	const index = serverMap.__regions.indexOf(region);
+	const topLeft =      serverMap.__regions[index - serverMap.regionsX - 1];
+	const top =          serverMap.__regions[index - serverMap.regionsX];
+	const topRight =     serverMap.__regions[index - serverMap.regionsX + 1];
 
-	const left =         serverMap.regions[index - 1];
-	const middle =       serverMap.regions[index];
-	const right =        serverMap.regions[index + 1];
+	const left =         serverMap.__regions[index - 1];
+	const middle =       serverMap.__regions[index];
+	const right =        serverMap.__regions[index + 1];
 
-	const bottomLeft =   serverMap.regions[index + serverMap.regionsX - 1];
-	const bottomMiddle = serverMap.regions[index + serverMap.regionsX  ];
-	const bottomRight =  serverMap.regions[index + serverMap.regionsX + 1];
+	const bottomLeft =   serverMap.__regions[index + serverMap.regionsX - 1];
+	const bottomMiddle = serverMap.__regions[index + serverMap.regionsX  ];
+	const bottomRight =  serverMap.__regions[index + serverMap.regionsX + 1];
 
 	return [topLeft, top, topRight, left, middle, right, bottomLeft, bottomMiddle, bottomRight].filter(e => e);
 }

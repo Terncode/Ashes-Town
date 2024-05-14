@@ -1,9 +1,8 @@
-import { sample, random } from 'lodash';
 import { Controller, ServerEntity, ServerMap, Interact } from '../serverInterfaces';
 import { World } from '../world';
 import { timingStart, timingEnd } from '../timing';
-import { Rect, CreateEntityMethod, ServerFlags, TileType } from '../../common/interfaces';
-import { removeItem, randomPoint } from '../../common/utils';
+import { Rect, CreateEntityMethod, ServerFlags, TileType } from '../../common/interfaces/interfaces';
+import { removeItem, randomPoint, sample, random } from '../../common/utils';
 import { getTile } from '../../common/tileUtils';
 
 interface Plant extends ServerEntity {
@@ -26,7 +25,7 @@ export class PlantController implements Controller {
 		this.world.removeEntity(entity, this.map);
 		removeItem(this.plants, entity);
 		this.config.onPick && this.config.onPick(entity, client);
-	}
+	};
 	private nextSpawn = 0;
 	constructor(private world: World, private map: ServerMap, private config: PlantConfig) {
 	}

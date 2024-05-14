@@ -4,7 +4,7 @@ import { World } from '../world';
 import { timingStart, timingEnd } from '../timing';
 import { updateLights } from '../controllerUtils';
 import { hasFlag, pushUniq, removeItem } from '../../common/utils';
-import { EntityFlags } from '../../common/interfaces';
+import { EntityFlags } from '../../common/interfaces/interfaces';
 
 export class LightController implements Controller {
 	private lights: ServerEntity[] = [];
@@ -13,7 +13,7 @@ export class LightController implements Controller {
 	initialize() {
 		this.lights = [];
 
-		for (const region of this.map.regions) {
+		for (const region of this.map.__regions) {
 			for (const entity of region.entities) {
 				if (hasFlag(entity.flags, EntityFlags.OnOff)) {
 					entity.deLoad = () => removeItem(this.lights, entity);

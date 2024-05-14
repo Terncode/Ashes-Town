@@ -9,7 +9,7 @@ export class UpdateController implements Controller {
 	initialize() {
 		this.updatables = [];
 
-		for (const region of this.map.regions) {
+		for (const region of this.map.__regions) {
 			for (const entity of region.entities) {
 				if (entity.serverUpdate) {
 					this.updatables.push(entity);

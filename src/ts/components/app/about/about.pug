@@ -1,30 +1,12 @@
-h1(focusTitle) About
+h1(focusTitle) {{getLang(lang.lAbout)}}
 
 .row.text-large
 	.col-lg-7
-		p.lead A Pony Town custom server
-
-		p This game is a derivative work based on  #[a(href="https://pony.town") Pony Town]. The developers of Pony Town are not responsible for it in any way.
-		
-		p Please see our #[a(routerLink="/help") Help page] if you have questions or technical issues. 
 		hr
-
-
-		h2 Technology
-
-		p.
-			The entire game is written in #[a(href="http://www.typescriptlang.org/") TypeScript],
-			a typed superset of JavaScript that compiles to plain JavaScript.
-			Server side code is running on #[a(href="https://nodejs.org/en/") Node.js]
-			server with WebSockets for communication.
-			User interface is built using #[a(href="https://angular.io/") Angular]
-			framework and the game itself is using WebGL for rendering graphics.
-		hr
-		
 		div(*ngIf="credits.length")
-			h2#the-team The Team
+			h2#the-team {{getLang(lang.lAboutTeam)}}
 
-			.mb-4
+			.mb-4.box.pagesDark
 				.row.team-members
 					.col-md-6(*ngFor="let c of credits")
 						.team-member
@@ -35,11 +17,13 @@ h1(focusTitle) About
 							b.text-truncate.sno {{c.name}}
 							.text-muted {{c.title}}
 							site-links([links]="c.links")
-
+				small.text-muted
+					em avatars by #[a.text-muted(href="https://twitter.com/GhastlyExists") #[b GhastlyExists]]
+		hr
 		div(*ngIf="gamestaff.length")
-			h2#game-staff Game Staff
+			h2#game-staff {{getLang(lang.lAboutAdmins)}}
 
-			.mb-4
+			.mb-4.box.pagesDark
 				.row.team-members
 					.col-md-6(*ngFor="let c of gamestaff")
 						.team-member
@@ -53,11 +37,11 @@ h1(focusTitle) About
 
 				small.text-muted
 					em avatars by #[a.text-muted(href="https://twitter.com/GhastlyExists") #[b GhastlyExists]]
+			hr
+			h2#game-moderators {{getLang(lang.lAboutMods)}}
 
-			h2#game-moderators Game Moderators
-
-			.mb-4
-				.row.team-members
+			.mb-4.box.pagesDark
+				.row
 					.col-md-6(*ngFor="let c of gamemoderator")
 						.team-member
 							strong {{c.name}}
@@ -65,11 +49,11 @@ h1(focusTitle) About
 								|  - 
 								site-links([links]="c.links")
 							br
-			
-			h2#game-operators Game Operators
+			hr
+			h2#game-operators {{getLang(lang.lAboutOps)}}
 
-			.mb-4
-				.row.team-members
+			.mb-4.box.pagesDark
+				.row
 					.col-md-6(*ngFor="let c of gameoperator")
 						.team-member
 							strong {{c.name}}
@@ -77,51 +61,50 @@ h1(focusTitle) About
 								|  - 
 								site-links([links]="c.links")
 							br
-
+			hr
+			h2#past-team-members {{getLang(lang.lAboutPast)}}
+			.mb-4.box.pagesDark
+				div(*ngFor="let g of paststaffgroup")
+					h3 {{g.group}}
+					p([class.decorated]="c.decorated" *ngFor="let c of g.paststaffgroup")
+						strong {{c.name}}
+						span(*ngIf="c.links")
+							|  - 
+							site-links([links]="c.links")
+						br
 		hr
+		.box
+			spoiler(clickToShow="{{getLang(lang.lAboutPT)}}" clickToHide="{{getLang(lang.lAboutPT)}}")
 
-		h2#past-team-members Past Team Members
-
-		div(*ngFor="let g of paststaffgroup")
-			h3 {{g.group}}
-			p(*ngFor="let c of g.paststaffgroup")
-				strong {{c.name}}
-				span(*ngIf="c.links")
-					|  - 
-					site-links([links]="c.links")
-				br
-
-		hr
-		
-		h2#original-ponytown-contributors Original PonyTown Contributors
-
-		div(*ngFor="let g of OGcontributors")
-			h3 {{g.group}}
-			p(*ngFor="let c of g.OGcontributors")
-				strong {{c.name}}
-				span(*ngIf="c.links")
-					|  - 
-					site-links([links]="c.links")
-				br
-				b.text-muted {{c.title}}
+				div(*ngFor="let g of OGcontributors")
+					h3 {{g.group}}
+					p(*ngFor="let c of g.OGcontributors")
+						strong {{c.name}}
+						span(*ngIf="c.links")
+							|  - 
+							site-links([links]="c.links")
+						br
+						b.text-muted {{c.title}}
 
 	.col-lg-5(*ngIf="changelogExist")
 		
-		h2#changelog Changelog
+		h2#changelog {{getLang(lang.lChangelog)}} <br>
+		.box.pagesDark
+			img.text-center.changelogimage.pixelart(revSrc="images/update.gif")
 
-		div(*ngFor="let v of changelog")
-			h4 {{v.version}} 
-				span.text-muted(*ngIf="v.date") ({{parseDate(v.date)}})
-			ul
-				li(*ngFor="let c of v.changes" [innerHTML]="c")
-		div.d-flex.justify-content-center
-			button.btn.btn-primary(*ngIf="canShowLoadMoreChangelogButton" (click)="loadMoreChangelog()") 
-				span(*ngIf="fetchingChangelog")
-					fa-icon.mr-1([icon]="spinnerIcon" [spin]="true")
-					| Loading
-				span(*ngIf="!fetchingChangelog")
-					fa-icon.mr-1([icon]="changelogIcon")
-					| Load more
+			div(*ngFor="let v of changelog")
+				h4 {{v.version}} 
+					span.text-muted(*ngIf="v.date") ({{parseDate(v.date)}})
+				ul
+					li(*ngFor="let c of v.changes" [innerHTML]="c")
+			div.d-flex.justify-content-center
+				button.btn.btn-primary(*ngIf="canShowLoadMoreChangelogButton" (click)="loadMoreChangelog()") 
+					span(*ngIf="fetchingChangelog")
+						fa-icon.mr-1([icon]="spinnerIcon" [spin]="true")
+						| {{getLang(lang.lAccLoading)}}
+					span(*ngIf="!fetchingChangelog")
+						fa-icon.mr-1([icon]="changelogIcon")
+						| {{getLang(lang.lLoadMore)}}
 
 .text-center.text-muted
 	.tinyface

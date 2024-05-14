@@ -1,7 +1,7 @@
 import { Component, Input, OnDestroy } from '@angular/core';
-import { Subscription } from '../../../../common/interfaces';
+import { OriginInfoBase } from '../../../../common/interfaces/dbInterfaces';
+import { Subscription } from '../../../../common/interfaces/interfaces';
 import { AdminModel } from '../../../services/adminModel';
-import { OriginInfoBase } from '../../../../common/adminInterfaces';
 
 @Component({
 	selector: 'origin-list-remote',

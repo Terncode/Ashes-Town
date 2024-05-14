@@ -34,7 +34,7 @@ const scripts = [
 	['bootstrap-admin', 'admin/admin.module#AdminAppModule', 'assets-admin', compilerOptions, 'tsconfig-aot-admin.json', 5, true],
 ];
 
-const toolsScrips =	['bootstrap-tools', 'tools/tools.module#ToolsAppModule', 'assets', compilerOptions, 'tsconfig-aot-admin.json', 5, true];
+const toolsScrips =	['bootstrap-tools', 'tools/tools.module#ToolsAppModule', 'assets', compilerOptions, 'tsconfig-aot-tools.json', 5, true];
 const max = Math.max(...([...scripts, toolsScrips].map(e => e[0].length)));
 function getScripts(args) {
 	const { analyze, main, admin, tools, beta } = args;
@@ -101,7 +101,11 @@ export default (args = {}) =>
 						terserOptions: {
 							sourceMap: true,
 							ecma: 5,
-							mangle: true,
+							mangle: {
+								properties: {
+									regex: /^__(?!default$)/,
+								},
+							},
 							output: { comments: false },
 						},
 					}),

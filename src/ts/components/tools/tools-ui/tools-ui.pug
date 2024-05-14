@@ -155,8 +155,9 @@ ng-template(#modal)
 							.form-group
 								custom-checkbox([(checked)]="isPartyLeader") is party leader
 							.form-group
+								custom-checkbox([(checked)]="isPvp") is pvp party
+							.form-group
 								party-list(style="position: absolute;")
-
 					.ml-5(style="width: 400px")
 						h3 Pony box
 						.mb-3
@@ -166,21 +167,21 @@ ng-template(#modal)
 								.btn-group.btn-group-sm
 									button.btn([btnHighlight]="healthBar" (click)="toggleHealthBar()") healthbar
 									button.btn([btnHighlight]="isIgnored(selected)" (click)="toggleIgnored(selected)") ignore
-									button.btn([btnHighlight]="selected.modInfo.note" (click)="selected.modInfo.note = selected.modInfo.note ? '' : 'test'") note
-									button.btn([btnHighlight]="selected.modInfo.alert" (click)="toggleAlert()") alert
+									button.btn([btnHighlight]="modInfo.note" (click)="selected.modInfo.note = selected.modInfo.note ? '' : 'test'") note
+									button.btn([btnHighlight]="modInfo.alert" (click)="toggleAlert()") alert
 									button.btn([btnHighlight]="isHidden(selected)" (click)="toggleHidden(selected)") hide
 									.btn-group.btn-group-sm.dropdown(dropdown)
 										button.btn.btn-default.dropdown-toggle(dropdownToggle) mute
 										.dropdown-menu(*dropdownMenu)
-											a.dropdown-item((click)="selected.modInfo.mute=''") none
-											a.dropdown-item((click)="selected.modInfo.mute='perma'") perma
-											a.dropdown-item((click)="selected.modInfo.mute='5 hours'") timed
+											a.dropdown-item((click)="modInfo.mute=''") none
+											a.dropdown-item((click)="modInfo.mute='perma'") perma
+											a.dropdown-item((click)="modInfo.mute='5 hours'") timed
 									.btn-group.btn-group-sm.dropdown(dropdown)
 										button.btn.btn-default.dropdown-toggle(dropdownToggle) shadow
 										.dropdown-menu(*dropdownMenu)
-											a.dropdown-item((click)="selected.modInfo.shadow=''") none
-											a.dropdown-item((click)="selected.modInfo.shadow='perma'") perma
-											a.dropdown-item((click)="selected.modInfo.shadow='5 hours'") timed
+											a.dropdown-item((click)="modInfo.shadow=''") none
+											a.dropdown-item((click)="modInfo.shadow='perma'") perma
+											a.dropdown-item((click)="modInfo.shadow='5 hours'") timed
 									.btn-group.btn-group-sm.dropdown(dropdown)
 										button.btn.btn-default.dropdown-toggle(dropdownToggle) tag: {{selected.tag || 'none'}}
 										.dropdown-menu(*dropdownMenu)
