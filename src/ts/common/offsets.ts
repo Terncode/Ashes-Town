@@ -157,6 +157,8 @@ export const EXTRA_ACCESSORY_OFFSETS = createPoints([
 	[0, 3], //new
 	[0, 3], //new
 	[0, 3], //new
+	[0, 3], //new
+	[0, 3], //new
 	//bigger x = more right, bigger y = more down
 ]);
 
@@ -226,6 +228,8 @@ export const HEAD_ACCESSORY_OFFSETS = createPoints([
 	[0, -3], //ube1
 	[0, -3], //ube2 boo
 	[0, -3], //64
+	[0, -4], //new
+	[0, -4], //new
 	[0, -4], //new
 	[0, -4], //new
 	[0, -4], //new
