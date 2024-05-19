@@ -612,7 +612,7 @@ export const sheets: (Sheet | Spacer)[] = [
 		],
 		setsWithEmpties: ['backFrontManes', 'backBehindManes'],
 		//hide unused back manes
-		empties: [3, 10, 13, 36, 37, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69],
+		empties: [3, 10, 13, 36, 37, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70],
 		single: true,
 		wrap: 8,
 		layers: [
