@@ -1,6 +1,12 @@
 #### v1.26.6 99-99-9999
-- Added 2 new manes
-- Added 3 new back manes
+- Added 3 new manes
+- Added 4 new back manes
+- Added 7 new face accessories
+- Added 1 new muzzle
+- Added 1 new head pattern
+- Added 1 new ear accessory
+- Added 1 new eyelash
+- Added various new patterns for some masks
 - Fixed neck accessory layering issues
 
 #### v1.26.5 05-09-2024
