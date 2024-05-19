@@ -38,24 +38,24 @@ import { Router } from '@angular/router';
 import { saveAs, saveCanvas } from '../../../client/saveAs';
 import { canPonyFly } from '../../../common/entities/entityUtils';
 import { loadAndInitSpriteSheets } from '../../../client/loadSprites';
-import { addLabels, addTitles, createEyeSprite } from '../../../common/spriteUtils';
+import { addTitles, createEyeSprite } from '../../../common/spriteUtils';
 const frontHoofTitles = ['', 'Fetlocks', 'Paws', 'Claws', ''];
 const backHoofTitles = ['', 'Fetlocks', 'Paws', '', ''];
 const bodyExtrasTitles = ['', 'Changeling'];
 const mergedBodyExtras = (sprites.bodyExtrasFront[1], sprites.bodyExtrasOptional[1], sprites.bodyExtrasBehind[1]);
 //const headAccessoriesTitles = ['', 'Foo', 'Foo', 'Foo', ''];
 
-const horns = addLabels(sprites.horns, [
+const horns = addTitles(sprites.horns, [
 	'None', 'Unicorn horn', 'Short unicorn horn', 'Curved unicorn horn', 'Tiny deer antlers',
 	'Short deer antlers', 'Medium deer antlers', 'Large deer antlers', 'Raindeer antlers', 'Goat horns',
 	'Ram horns', 'Buffalo horns', 'Moose horns', 'Bug antenna', 'Long unicorn horn', 'Kirin horn',
 ]);
 
-const wings = addLabels(sprites.wings[0]!, [
+const wings = addTitles(sprites.wings[0]!, [
 	'None', 'Pegasus wings', 'Bat wings', 'Gryphon wings', 'Bug wings', 'Prosthetic wings'
 ]);
 
-const ears = addLabels(sprites.ears, [
+const ears = addTitles(sprites.ears, [
 	'Regular ears', 'Fluffy ears', 'Long feathered ears', 'Bug ears', 'Short feathered ears', 'Deer ears',
 ]);
 
