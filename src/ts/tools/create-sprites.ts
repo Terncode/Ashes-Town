@@ -203,7 +203,7 @@ function getMuzzlesFromPsd({ sprites, objects2 }: Result, psd: Psd) {
 	const m = (n: number) => n;
 
 	const columns = 5;
-	const muzzleIndices = [m(0), m(1), n(0), m(2), n(2)];
+	const muzzleIndices = [m(0), m(1), n(0), n(2)];
 	const expressionsPerLine = 5;
 	const expressionList = [
 		0, 1, 24, 4, 9,
