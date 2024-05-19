@@ -1978,15 +1978,14 @@ export const buildingMotelRail4 = doodad(n('buildingMotelRail4'), sprites.buildi
 export const buildingMotelFloorLeft = doodad(n('buildingMotelFloorLeft'), sprites.building_motel_floorLeft, 0, -6, 0);
 export const buildingMotelFloorMiddle = doodad(n('buildingMotelFloorMiddle'), sprites.building_motel_floorMid, 0, -6, 0);
 
-const wew = 106;
-export const buildingMotelBase = doodad(n('buildingMotelBase'), sprites.building_motel_base, 105, 100 + 76 - wew, 0,
+export const buildingMotelBase = doodad(n('buildingMotelBase'), sprites.building_motel_base, 105, 70, 0,
 	mixColliders(
-		...triangleCollider(-104, 45 + wew, 32, -42 + wew, 33, 45 + wew, true, true),
-		...triangleCollider(-65, -5 + wew, 32, -64 + wew, -65, -63 + wew, true, true),
-		collider(-103, -66 + wew, 135, 3, true, true),
-		collider(33, -41 + wew, 94, 85, true, true),
-		collider(82, -96 + wew, 45, 55, true, true),
-		collider(-103, -63 + wew, 39, 58, true, true),
+		...triangleCollider(-104, 151, 32, 64, 33, 151, true, true),
+		...triangleCollider(-65, 101, 32, 42, -65, 43, true, true),
+		collider(-103, 40, 135, 3, true, true),
+		collider(33, 65, 94, 85, true, true),
+		collider(82, 10, 45, 55, true, true),
+		collider(-103, 43, 39, 58, true, true), 
 	),
 );
 
