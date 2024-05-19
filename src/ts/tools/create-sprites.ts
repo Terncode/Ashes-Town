@@ -199,8 +199,11 @@ function splitMuzzleMouth(canvas: ExtCanvas) {
 }
 
 function getMuzzlesFromPsd({ sprites, objects2 }: Result, psd: Psd) {
+	const n = (n: number) => (n * -1) -1;
+	const m = (n: number) => n;
+
 	const columns = 5;
-	const typeCount = 2;
+	const muzzleIndices = [m(0), m(1), n(0), n(2)];
 	const expressionsPerLine = 5;
 	const expressionList = [
 		0, 1, 24, 4, 9,
@@ -217,14 +220,14 @@ function getMuzzlesFromPsd({ sprites, objects2 }: Result, psd: Psd) {
 	const noseMuzzleCanvas = muzzleCanvas; // mergeCanvases(muzzleCanvas, noseCanvas);
 	const nosePatternCanvas = mergeCanvases(colorCanvas(muzzleCanvas, 'red'), colorCanvas(noseCanvas, '#00ff00'));
 	const getImage = cropAndPadByColRow(20, 20, 30, 30, 30, 30, 20, 20);
-	const muzzleIndices = [...range(0, typeCount), -1];
 
 	saveCanvas(path.join(outputPath, 'noseMuzzleCanvas.png'), noseMuzzleCanvas);
 	saveCanvas(path.join(outputPath, 'nosePatternCanvas.png'), nosePatternCanvas);
 
 	// [expression][type][pattern]
 	objects2['noses: PonyNose[][][]'] = expressionList.map(expression => muzzleIndices.map(type => {
-		const x = expression % expressionsPerLine + (type > 0 ? type : 0) * columns;
+		const actualType = (type >= 0 ? type : (type * -1) - 1)
+		const x = expression % expressionsPerLine + (type > 0 ? type : actualType) * columns;
 		const y = Math.floor(expression / expressionsPerLine);
 		const fangs = addSprite(sprites, getImage(fangsCanvas, x, y)) || 0;
 		const mouth = addSprite(sprites, getImage(mouthCanvas, x, y), undefined, defaultPalette);
