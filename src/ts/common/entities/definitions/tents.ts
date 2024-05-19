@@ -91,7 +91,7 @@ export const tent2bottom = doodad(n('tent2bottom'), sprites.tenttriangle_tentbot
 
 
 export const tent3top = doodad(n('tent3top'), sprites.tentlong_tent, 98, 106, 0,
-	mixCover(-84, -86, 153, 83),
+	mixCover(-84, -66, 153, 63),
 	mixColliders(
 		collider(-67, -62, 127, 10, true),
 		collider(-104, -62, 30, 67, true),
