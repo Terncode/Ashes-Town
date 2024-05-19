@@ -48,7 +48,7 @@ const mergedBodyExtras = (sprites.bodyExtrasFront[1], sprites.bodyExtrasOptional
 const horns = addTitles(sprites.horns, [
 	'None', 'Unicorn horn', 'Short unicorn horn', 'Curved unicorn horn', 'Tiny deer antlers',
 	'Short deer antlers', 'Medium deer antlers', 'Large deer antlers', 'Raindeer antlers', 'Goat horns',
-	'Ram horns', 'Buffalo horns', 'Moose horns', 'Bug antenna', 'Long unicorn horn', 'Kirin horn',
+	'Ram horns', 'Buffalo horns', 'Moose horns', 'Bug antenna', 'Long unicorn horn', 'Ram horns', 'Barbed horns', 'Kirin horn',
 ]);
 
 const wings = addTitles(sprites.wings[0]!, [
@@ -60,6 +60,12 @@ const ears = addTitles(sprites.ears, [
 ]);
 
 const noses = addTitles(sprites.noses[0], ['Pony muzzle', 'Gryphon beak', 'Deer nose', 'Canine muzzle']);
+
+//!future titles for existing masks
+//const masks = addTitles(sprites.masks, [
+//	'None', 'Bandana', 'Hockey mask', 'Welding helmet', 'Respirator', 'Gas mask', 'Gas mask', 'Armored helmet', 'Armored helmet', 'Balaclava',
+//	'Skull', 'Skull', 'Balaclava', 'Surgical mask', 'Surgical mask', 'Gas mask', 'Gas mask', 'Gas mask', 'Hood', 'Gas mask'
+//]);
 
 const flyAnimations = [{ ...stand, name: 'fly' }, fly, fly, fly, { ...flyBug, name: 'fly' }, fly];
 
