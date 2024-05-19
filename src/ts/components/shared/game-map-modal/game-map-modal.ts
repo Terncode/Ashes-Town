@@ -56,7 +56,7 @@ const MAP_ICONS = new Map<MapPoint, [sprites.ColorExtra, number]>([
 	[MapPoint.Sewers, [sprites.icons$map_sewers, 0] ],
 	[MapPoint.Camp, [sprites.icons$map_camp, 0] ],
 	[MapPoint.Stable, [sprites.icons$map_stable, 0] ],
-
+	[MapPoint.TrainStation, [sprites.icons$map_trainstation, 0] ],
 	//[MapPoint.Special, [sprites.icons$map_ghoulinch, 0] ],
 ]);
 

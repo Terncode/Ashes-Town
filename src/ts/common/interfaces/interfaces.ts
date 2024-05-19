@@ -2888,6 +2888,6 @@ export enum MapPoint {
 	Bridge,
 	Farm,
 	ElectroStation,
-	//TrainStation = X,
+	TrainStation,
 	Special
 }

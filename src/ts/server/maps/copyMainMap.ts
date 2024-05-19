@@ -1349,7 +1349,7 @@ export function createCopyMainMap(world: World): ServerMap {
 	//add(entities.buildingColtscouts(176, 5));
 
 
-	add(entities.buildingTrainStationMain(176, 21));
+	//add(entities.buildingTrainStationMain1(176, 21));
 	add(entities.buildingTrainStationFront(185, 22));
 	add(entities.buildingTrainStationAd(178.844, 21.708));
 	add(entities.buildingTrainStationFront(167, 22));
