@@ -65,7 +65,7 @@ void main() {
 		float distX = (vPosition.x - playerPos.x) * pixelSize_scale.y;
 		float distY = (vPosition.y - playerPos.y) * pixelSize_scale.z;
 		float dist = sqrt(distX * distX + distY * distY);
-		float distScale = 8.0; // lower value means bigger radius
+		float distScale = 17.0; // lower value means bigger radius
 		alpha = clamp(dist * distScale, 0.2, 1.0);
 	}
 
