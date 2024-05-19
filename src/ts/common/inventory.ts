@@ -337,8 +337,8 @@ const localeConsumable = 'Consumable item';
 const localeConsumableRU = 'Употребляемый предмет';
 const localeMelee = 'Melee weapon';
 const localeMeleeRU = 'Ближний бой';
-const localeIntractable = 'Intractable item';
-const localeIntractableRU = 'Интерактивный предмет';
+const localeInteractive = 'Interactive item';
+const localeInteractiveRU = 'Интерактивный предмет';
 const localeMedicine = 'Medicine';
 const localeMedicineRU = 'Медицина';
 const localeUnique = 'Unique item';
@@ -1266,7 +1266,7 @@ export const invGrenade = describeInventoryItem('grenade', { default: 'Grenade',
 // Misc items
 export const invCigar1 = describeInventoryItem('cigar1', { default: 'Cigarette', ru: 'Сигарета'}, {
 	holdableType: [entities.cigar1.type],
-	description: { default: localeIntractable, ru: localeIntractableRU },
+	description: { default: localeInteractive, ru: localeInteractiveRU },
 	invAction: InvAction.Hold,
 	maxQuantity: 64,
 	icon: {
@@ -1275,7 +1275,7 @@ export const invCigar1 = describeInventoryItem('cigar1', { default: 'Cigarette',
 });
 export const invCigar2 = describeInventoryItem('cigar2', { default: 'Cigarette', ru: 'Сигарета'}, {
 	holdableType: [entities.cigar2.type],
-	description: { default: localeIntractable, ru: localeIntractableRU },
+	description: { default: localeInteractive, ru: localeInteractiveRU },
 	invAction: InvAction.Hold,
 	maxQuantity: 64,
 	icon: {
@@ -1486,7 +1486,7 @@ export const invFlare2 = describeInventoryItem('flare2', { default: 'Flare (burn
 });
 export const invFlareOff = describeInventoryItem('flareoff1', { default: 'Flare', ru: 'Файер'}, {
 	holdableType: [entities.flareOff1.type],
-	description: { default: localeIntractable, ru: localeIntractableRU },
+	description: { default: localeInteractive, ru: localeInteractiveRU },
 	invAction: InvAction.Hold,
 	maxQuantity: 16,
 	icon: {
@@ -1495,7 +1495,7 @@ export const invFlareOff = describeInventoryItem('flareoff1', { default: 'Flare'
 });
 export const invFlareOff2 = describeInventoryItem('flareoff2', { default: 'Flare', ru: 'Файер'}, {
 	holdableType: [entities.flareOff2.type],
-	description: { default: localeIntractable, ru: localeIntractableRU },
+	description: { default: localeInteractive, ru: localeInteractiveRU },
 	invAction: InvAction.Hold,
 	maxQuantity: 16,
 	icon: {
@@ -1681,7 +1681,7 @@ export const invBandagesDirty = describeInventoryItem('bandages_dirty', { defaul
 //toys
 export const invGift = describeInventoryItem('gift', { default: '🎄 Gift', ru: '🎄 Подарок'}, {
 	holdableType: [entities.gift2.type, entities.gift1.type],
-	description: { default: 'Toy accessory' + newline +  localeIntractable, ru: 'Игрушка на голову' + newline +  localeIntractableRU },
+	description: { default: 'Toy accessory' + newline +  localeInteractive, ru: 'Игрушка на голову' + newline +  localeInteractiveRU },
 	invAction: InvAction.Hold,
 	maxQuantity: 8,
 	icon: {
@@ -1692,7 +1692,7 @@ export const invGift = describeInventoryItem('gift', { default: '🎄 Gift', ru:
 //weapons
 export const invGiftWeapons = describeInventoryItem('gift-weapons', { default: '🎄 Gift', ru: '🎄 Подарок'}, {
 	holdableType: [entities.gift6.type, entities.gift5.type],
-	description: { default: 'Festive weapon' + newline +  localeIntractable, ru: 'Праздничное оружие' + newline +  localeIntractableRU },
+	description: { default: 'Festive weapon' + newline +  localeInteractive, ru: 'Праздничное оружие' + newline +  localeInteractiveRU },
 	invAction: InvAction.Hold,
 	maxQuantity: 8,
 	icon: {
@@ -1702,7 +1702,7 @@ export const invGiftWeapons = describeInventoryItem('gift-weapons', { default: '
 //random
 export const invGiftRandomItem = describeInventoryItem('gift-random-item', { default: '🎄 Gift', ru: '🎄 Подарок'}, {
 	holdableType: [entities.giftSmallOpenableRandomItem2.type, entities.giftSmallOpenableRandomItem1.type],
-	description: { default: 'Random item' + newline + localeIntractable, ru: 'Случайный предмет' + newline +  localeIntractableRU },
+	description: { default: 'Random item' + newline + localeInteractive, ru: 'Случайный предмет' + newline +  localeInteractiveRU },
 	invAction: InvAction.Hold,
 	maxQuantity: 16,
 	icon: {
@@ -1712,7 +1712,7 @@ export const invGiftRandomItem = describeInventoryItem('gift-random-item', { def
 });
 export const invConfetti = describeInventoryItem('confetti', { default: '🎄 Confetti', ru: '🎄 Конфетти'}, {
 	holdableType: [entities.confettiGun.type],
-	description: { default: localeIntractable, ru: localeIntractableRU },
+	description: { default: localeInteractive, ru: localeInteractiveRU },
 	invAction: InvAction.Hold,
 	maxQuantity: 64,
 	icon: {
@@ -1721,7 +1721,7 @@ export const invConfetti = describeInventoryItem('confetti', { default: '🎄 Co
 });
 export const invMintAlts = describeInventoryItem('mint_als', { default: 'Mint-als', ru: 'Минт-алки'}, {
 	holdableType: [entities.candy1.type, entities.candy2.type],
-	description: { default: localeIntractable, ru: localeIntractableRU },
+	description: { default: localeInteractive, ru: localeInteractiveRU },
 	invAction: InvAction.Hold,
 	maxQuantity: 64,
 	icon: {
@@ -1789,7 +1789,7 @@ export const invEvergrain = describeInventoryItem('evergrain', { default: 'Everg
 
 export const invMeatStickEmpty = describeInventoryItem('meat_stick_empty_1', { default: 'Stick', ru: 'Палка'}, {
 	holdableType: [entities.stick1empty.type],
-	description: { default: localeMelee + newline + localeIntractable, ru: localeMeleeRU + newline + localeIntractableRU },
+	description: { default: localeMelee + newline + localeInteractive, ru: localeMeleeRU + newline + localeInteractiveRU },
 	invAction: InvAction.Hold,
 	maxQuantity: 64,
 	icon: {
@@ -1801,7 +1801,7 @@ export const invMeatStickEmpty = describeInventoryItem('meat_stick_empty_1', { d
 });
 export const invMeatStick2Empty = describeInventoryItem('meat_stick_empty_2', { default: 'Stick', ru: 'Палка'}, {
 	holdableType: [entities.stick2empty.type],
-	description: { default: localeMelee + newline + localeIntractable, ru: localeMeleeRU + newline + localeIntractableRU },
+	description: { default: localeMelee + newline + localeInteractive, ru: localeMeleeRU + newline + localeInteractiveRU },
 	invAction: InvAction.Hold,
 	maxQuantity: 64,
 	icon: {
