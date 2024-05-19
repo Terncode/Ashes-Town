@@ -1,6 +1,6 @@
 import * as sprites from '../../../generated/sprites';
 import { EntityFlags } from '../../interfaces/interfaces';
-import { collider, mixColliderRect, mixColliders, mixFlags, mixOrder, mixWalkableRect, modifyCollidersToNoneFlyable } from '../mixins';
+import { collider, mixColliderRect, mixColliders, mixCover, mixFlags, mixOrder, mixWalkableRect, modifyCollidersToNoneFlyable } from '../mixins';
 import { doodad, n } from '../register';
 
 
@@ -77,10 +77,10 @@ export const buildingTrainWall2 = doodad(n('buildingTrainWall2'), sprites.buildi
 		collider(10, 0, 7, 0, true, false)));
 
 export const buildingTrainFloor = doodad(n('buildingTrainFloor'), sprites.building_train_trainFloor, 20, 12, 0, mixColliderRect(-23, 6, 82, 52, true, true), modifyCollidersToNoneFlyable(), mixOrder(1));
-export const buildingTrainRoof = doodad(n('buildingTrainRoof'), sprites.building_train_trainRoof, 44, 142, 0, mixOrder(1), mixFlags(EntityFlags.SeeThrough));
+export const buildingTrainRoof = doodad(n('buildingTrainRoof'), sprites.building_train_trainRoof, 44, 142, 0, mixOrder(1), mixCover(-44, -142, 92, 110));
 
-export const buildingTrainCart1 = doodad(n('buildingTrainCart1'), sprites.building_train_trainCart1, 0, 141, 0, mixFlags(EntityFlags.SeeThrough), mixColliderRect(-20, -100, 176, 104), mixOrder(1));
-export const buildingTrainCart2 = doodad(n('buildingTrainCart2'), sprites.building_train_trainCart2, 0, 141, 0, mixFlags(EntityFlags.SeeThrough), mixColliderRect(-20, -100, 176, 104));
+export const buildingTrainCart1 = doodad(n('buildingTrainCart1'), sprites.building_train_trainCart1, 0, 141, 0, mixFlags(EntityFlags.SeeThrough), mixColliderRect(10, -100, 146, 104), mixOrder(1));
+export const buildingTrainCart2 = doodad(n('buildingTrainCart2'), sprites.building_train_trainCart2, 0, 141, 0, mixFlags(EntityFlags.SeeThrough), mixColliderRect(-20, -100, 166, 104));
 
 export const buildingTrainLine1 = doodad(n('buildingTrainLine1'), sprites.building_train_line1, 0, -12, 0);
 export const buildingTrainLine2 = doodad(n('buildingTrainLine2'), sprites.building_train_line2, 0, -12, 0);
@@ -97,6 +97,6 @@ export const buildingTrainRail6 = doodad(n('buildingTrainRail6'), sprites.buildi
 export const buildingTrainUnderwall1 = doodad(n('buildingTrainUnderwall1'), sprites. docks$train_underwallLeft, 32, -12, 0,
 	mixColliderRect(-40, 12, 30, 56, false), mixFlags(EntityFlags.StaticY));
 export const buildingTrainUnderwall2 = doodad(n('buildingTrainUnderwall2'), sprites. docks$train_underwallMiddle, 32, -12, 0,
-	mixColliderRect(-23, 12, 13, 56, false), mixFlags(EntityFlags.StaticY));
+	mixColliderRect(-23, 12, 13, 36, false), mixFlags(EntityFlags.StaticY));
 export const buildingTrainUnderwall3 = doodad(n('buildingTrainUnderwall3'), sprites. docks$train_underwallRight, 32, -12, 0,
 	mixColliderRect(-23, 12, 22, 56, false), mixFlags(EntityFlags.StaticY));
