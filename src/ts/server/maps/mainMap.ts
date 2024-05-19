@@ -3826,18 +3826,18 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.buildingMotelSignHighway(314.844, 79.708));
 
 
-	//!don't remove comments as they are already positioned for future potential hotel room interiors
+	//!don't remove comments as they are already positioned for future potential motel room interiors
 	//!top floor
-	//add(entities.triggerPlatform(245.5, 25.584)).trigger = (_, client) => goToMap(world, client, 'motel', 'motelRoom1');
-	//add(entities.triggerPlatform(247.875, 25.584)).trigger = (_, client) => goToMap(world, client, 'motel', 'motelRoom2');
-	//add(entities.triggerPlatform(252, 25.584)).trigger = (_, client) => goToMap(world, client, 'motelRoom1Map');
-	add(entities.triggerPlatform(254.375, 25.584)).trigger = (_, client) => goToMap(world, client, 'motelRoom1Map');
-	//add(entities.triggerPlatform(259.5, 25.584)).trigger = (_, client) => goToMap(world, client, 'motel', 'motelRoom5');
+	//add(entities.triggerPlatform(245.5, 25.584)).trigger = (_, client) => goToMap(world, client, 'motel', 'motelRoom1'); boarded door
+	//add(entities.triggerPlatform(247.875, 25.584)).trigger = (_, client) => goToMap(world, client, 'motel', 'motelRoom2'); door
+	//add(entities.triggerPlatform(252, 25.584)).trigger = (_, client) => goToMap(world, client, 'motelRoom1'); boarded
+	add(entities.triggerPlatform(254.375, 25.584)).trigger = (_, client) => goToMap(world, client, 'motelRoom1');
+	//add(entities.triggerPlatform(259.5, 25.584)).trigger = (_, client) => goToMap(world, client, 'motel', 'motelRoom5');	boarded
 	//!bottom floor
-	add(entities.triggerPlatform(245.5, 28.834)).trigger = (_, client) => goToMap(world, client, 'motelRoom2Map');
-	add(entities.triggerPlatform(247.875, 28.834)).trigger = (_, client) => goToMap(world, client, 'motelRoom3Map');
-	//add(entities.triggerPlatform(252, 28.834)).trigger = (_, client) => goToMap(world, client, 'motel', 'motelRoom8');
-	//add(entities.triggerPlatform(254.375, 28.834)).trigger = (_, client) => goToMap(world, client, 'motel', 'motelRoom9');
+	add(entities.triggerPlatform(245.5, 28.834)).trigger = (_, client) => goToMap(world, client, 'motelRoom2');
+	add(entities.triggerPlatform(247.875, 28.834)).trigger = (_, client) => goToMap(world, client, 'motelRoom3');
+	//add(entities.triggerPlatform(252, 28.834)).trigger = (_, client) => goToMap(world, client, 'motel', 'motelRoom8'); door
+	//add(entities.triggerPlatform(254.375, 28.834)).trigger = (_, client) => goToMap(world, client, 'motel', 'motelRoom9'); boarded
 
 	//addScreen(entities.playgroundSandbox(8113, 977));
 	//addScreen(entities.playgroundSeesaw(8109, 901));

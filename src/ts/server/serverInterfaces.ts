@@ -151,7 +151,7 @@ export type MapIdPublic =	'main' | 'secondmap' | 'cave' | 'sewers' | 'shelter1' 
 							'stable' | 'saloon' | 'stable2' | 'stable3' | 'boatrentals' |
 							'mischouseinterior1' | 'mischouseinterior2' | 'mischouseinterior3' |
 							'cave2021' | 'swamp' | 'market' |
-							'jail' | 'jailMap' | 'motel' | 'motelMap';
+							'jail' | 'jailMap' | 'motel' | 'motelRoom1' | 'motelRoom2' | 'motelRoom3';
 export type MapIdTest = 'public-island' | 'public-house2' | 'public-house'
 export type MapIdParty = 'house' | 'house2' | 'island';
 export type MapIdDev = 'palette' | 'custom';

@@ -54,7 +54,9 @@ import { createHouseInterior2 } from './maps/miscHouseInterior2';
 import { createHouseInterior3 } from './maps/miscHouseInterior3';
 import { createJailMap } from './maps/jailMap';
 import { createShelter1 } from './maps/shelter1';
-import { createMotelMap } from './maps/motelMap';
+import { createMotelRoom1Map } from './maps/motelRoom1Map';
+import { createMotelRoom2Map } from './maps/motelRoom2Map';
+import { createMotelRoom3Map } from './maps/motelRoom3Map';
 import { updateWorldPerfStats } from './worldPerfStats';
 import { createSewersMap } from './maps/sewersMap';
 import { createBoatRentalsMap } from './maps/boatrentals';
@@ -1245,8 +1247,14 @@ function findOrCreateMapInstance(world: World, id: MapId, instance: string) {
 			case 'jailMap':
 				map = createJailMap(world);
 				break;
-			case 'motelMap':
-				map = createMotelMap(world);
+			case 'motelRoom1':
+				map = createMotelRoom1Map(world);
+				break;
+			case 'motelRoom2':
+				map = createMotelRoom2Map(world);
+				break;
+			case 'motelRoom3':
+				map = createMotelRoom3Map(world);
 				break;
 			default:
 				throw new Error(`Invalid map id: ${id}`);

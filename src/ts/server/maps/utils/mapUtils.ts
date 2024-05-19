@@ -1507,12 +1507,11 @@ export function minimapDef(name: string, regionX: number, regionY: number) {
 				{ name: 'Interior', type: MapPoint.HouseInterior, x: 90.9, y: 108 }, //under saloon camp
 				{ name: 'Interior', type: MapPoint.HouseInterior, x: 345, y: 172 }, //farms house
 				{ name: 'Stable 49\nPing-Pong [Trader]\nMuffin Time [Trader]\nMehanika [Trader]', type: MapPoint.Stable, x: 14.6, y: 57.7 },
-
-				//{ name: 'Motel Room', type: MapPoint.HouseInterior, x: 245, y: 27 }, //bottom floor room 2
-				//{ name: 'Motel Room', type: MapPoint.HouseInterior, x: 248, y: 27 }, //bottom floor room 3
-				//{ name: 'Motel Room', type: MapPoint.HouseInterior, x: 254, y: 25 }, //top floor room 1
-				//{ name: 'Boss Event', type: MapPoint.Special, x: 186, y: 139.4 },
 				{ name: 'Train Station', type: MapPoint.TrainStation, x: 264.5, y: 254 }, //under saloon
+				{ name: 'Motel Room', type: MapPoint.HouseInterior, x: 245, y: 27 }, //bottom floor room 2
+				{ name: 'Motel Room', type: MapPoint.HouseInterior, x: 248, y: 27 }, //bottom floor room 3
+				{ name: 'Motel Room', type: MapPoint.HouseInterior, x: 254, y: 25 }, //top floor room 1
+				//{ name: 'Boss Event', type: MapPoint.Special, x: 186, y: 139.4 },
 			]
 		};
 	};
