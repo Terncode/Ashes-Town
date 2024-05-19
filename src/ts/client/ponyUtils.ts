@@ -116,6 +116,15 @@ export function flipFaceAccessoryPattern(type: number, pattern: number) {
 	} else if (type === 11) { // large dark glasses
 		if (pattern === 1) return 2;
 		if (pattern === 2) return 1;
+	} else if (type === 26) { //aviators
+		if (pattern === 1) return 2;
+		if (pattern === 2) return 1;
+	} else if (type === 28) { //small shades
+		if (pattern === 1) return 2;
+		if (pattern === 2) return 1;
+	} else if (type === 30) { //stylish shades
+		if (pattern === 1) return 2;
+		if (pattern === 2) return 1;
 	}
 
 	return pattern;
