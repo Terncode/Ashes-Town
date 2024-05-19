@@ -3482,8 +3482,8 @@ export function createMainMap(world: World): ServerMap {
 
 		add(entities.triggerLadder(257.66, 269.042)).trigger = (_, client) => teleportTo(client, 257.25, 271.625); //into train top
 		add(entities.triggerLadder(258.344, 273.417)).trigger = (_, client) => teleportTo(client, 257.25, 271.625); //into train bottom
-		add(entities.triggerLadder(258.344, 271.250)).trigger = (_, client) => teleportTo(client, 258.75, 268); //out train top
-		add(entities.triggerLadder(258.344, 272.3)).trigger = (_, client) => teleportTo(client, 258.75, 275); //out train bottom
+		add(entities.triggerLadder(258.344, 270.417)).trigger = (_, client) => teleportTo(client, 258.75, 268); //out train top
+		add(entities.triggerLadder(258.344, 272.292)).trigger = (_, client) => teleportTo(client, 258.75, 275); //out train bottom
 
 		add(entities.buildingTrainStationFront(265, 264.75));
 		const buildingX = -8;
