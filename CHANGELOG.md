@@ -8,6 +8,11 @@
 - Added 1 new eyelash
 - Added various new patterns for some masks
 - Fixed neck accessory layering issues
+- Added Train Station location
+- Added 3 enterable Motel rooms
+- Added 26 battle saddle weapons
+- Improved sprites
+- Added name labels for horns, ears, wings
 
 #### v1.26.5 05-09-2024
 - Summer!
