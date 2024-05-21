@@ -63,7 +63,7 @@ const noses = addTitles(sprites.noses[0], ['Pony muzzle', 'Gryphon beak', 'Deer 
 
 //!future titles for existing masks
 //const masks = addTitles(sprites.masks, [
-//	'None', 'Bandana', 'Hockey mask', 'Welding helmet', 'Respirator', 'Gas mask', 'Gas mask', 'Armored helmet', 'Armored helmet', 'Balaclava',
+//	'None', 'Bandana', 'Hockey mask', 'Welding helmet', 'Respirator', 'Gas mask', 'Armored helmet', 'Armored helmet', 'Balaclava',
 //	'Skull', 'Skull', 'Balaclava', 'Surgical mask', 'Surgical mask', 'Gas mask', 'Gas mask', 'Gas mask', 'Hood', 'Gas mask'
 //]);
 
