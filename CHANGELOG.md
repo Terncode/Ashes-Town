@@ -1,18 +1,17 @@
 #### v1.26.6 99-99-9999
 - Added 3 new manes
 - Added 4 new back manes
-- Added 7 new face accessories
+- Added 1 new eyelash
 - Added 1 new muzzle
 - Added 1 new head pattern
+- Added 7 new face accessories
 - Added 1 new ear accessory
-- Added 1 new eyelash
+- Added new 26 battle saddle weapons
 - Added various new patterns for some masks
-- Fixed neck accessory layering issues
+- Added name labels for horns, ears, wings
 - Added Train Station location
 - Added 3 enterable Motel rooms
-- Added 26 battle saddle weapons
 - Improved sprites
-- Added name labels for horns, ears, wings
 
 #### v1.26.5 05-09-2024
 - Summer!
