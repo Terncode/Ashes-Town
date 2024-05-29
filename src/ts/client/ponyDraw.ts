@@ -575,7 +575,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	const neckAccessory = info.neckAccessory ? info.neckAccessory.type : -1;
 	const neckAccessoryPioneer = neckAccessory === 11;
 	const neckAccessoryPioneerFrameArray = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 24, 25, 41, 42, 43, 44, 45, 46, 47, 48];
-	const neckAccessoryAboveCape = neckAccessory === 2 || neckAccessory === 10 || neckAccessory === 15 || neckAccessory === 19 || neckAccessory === 20 || neckAccessory === 26;
+	const neckAccessoryAboveCape = neckAccessory === 2 || neckAccessory === 3 || neckAccessory === 4 || neckAccessory === 5 || neckAccessory === 6 || neckAccessory === 7 || neckAccessory === 10 || neckAccessory === 11 || neckAccessory === 12 || neckAccessory === 13 || neckAccessory === 15 || neckAccessory === 19 || neckAccessory === 20 || neckAccessory === 25 || neckAccessory === 26;
 	const animBoopSit = state.animation === boopSit;
 	const animBoopLie = state.animation === boopLie;
 	const animBoopSitLie = animBoopSit || animBoopLie;
@@ -719,7 +719,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 
 	drawSet(batch, sprites.waistAccessoriesBehind[waistFrame], flipped ? info.waistAccessoryRight : info.waistAccessory, x + waistOffset.x, y + waistOffset.y, WHITE);
 	//behind front leg
-	if (!(neckAccessoryPioneer && (includes(neckAccessoryPioneerFrameArray, frame.frontLeg)) && !animBoopSitLie)) {
+	if (!(neckAccessoryPioneer && (includes(neckAccessoryPioneerFrameArray, frame.frontLeg)) && !animBoopSitLie) && !(isChestAccessoryCape && neckAccessoryAboveCape)) {
 		drawSet(batch, sprites.neckAccessoriesMiddle[body], info.neckAccessory, x + neckOffset.x, y + neckOffset.y, WHITE);
 	}
 	/* mlem
@@ -821,7 +821,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 
 	// in front of front leg
 	drawSet(batch, sprites.neckAccessories[body], info.neckAccessory, x + neckOffset.x, y + neckOffset.y, WHITE);
-	if (neckAccessoryPioneer && (includes(neckAccessoryPioneerFrameArray, frame.frontLeg)) && !animBoopSitLie) {
+	if (neckAccessoryPioneer && (includes(neckAccessoryPioneerFrameArray, frame.frontLeg)) && !animBoopSitLie && !(isChestAccessoryCape && neckAccessoryAboveCape)) {
 		drawSet(batch, sprites.neckAccessoriesMiddle[body], info.neckAccessory, x + neckOffset.x, y + neckOffset.y, WHITE);
 	}
 	// chest accessory #1 (cape)
@@ -830,7 +830,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	}
 	if (isChestAccessoryCape && neckAccessoryAboveCape) {
 		drawSet(batch, sprites.neckAccessories[body], info.neckAccessory, x + neckOffset.x, y + neckOffset.y, WHITE);
-		drawSet(batch, sprites.neckAccessoriesMiddle[body], info.neckAccessory, x + neckOffset.x, y + neckOffset.y, WHITE);
+		drawSet(batch, sprites.neckAccessoriesMiddleFixForCape[body], info.neckAccessory, x + neckOffset.x, y + neckOffset.y, WHITE);
 	}
 
 

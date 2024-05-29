@@ -445,6 +445,7 @@ export const sheets: (Sheet | Spacer)[] = [
 		layers: [
 			{ name: 'behind', set: 'neckAccessoriesBehind' },
 			{ name: 'middle', set: 'neckAccessoriesMiddle' },
+			{ name: 'middlefixforcape', set: 'neckAccessoriesMiddleFixForCape' },
 			{ name: 'front', set: 'neckAccessories' },
 		],
 		importOffsets: offsets.neckAccessoryOffsets,
