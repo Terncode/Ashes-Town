@@ -1,4 +1,4 @@
-#### v1.26.6 99-99-9999
+#### v1.26.6 06-15-2024
 - Added 3 new manes
 - Added 4 new back manes
 - Added 1 new eyelash
@@ -7,7 +7,7 @@
 - Added 7 new face accessories
 - Added 1 new ear accessory
 - Added 1 new battle saddle
-- Added new 26 battle saddle weapons
+- Added 26 new battle saddle weapons
 - Added various new patterns for some masks
 - Added name labels for horns, ears, wings
 - Added Train Station location
