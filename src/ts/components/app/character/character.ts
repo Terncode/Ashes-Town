@@ -47,8 +47,8 @@ const mergedBodyExtras = (sprites.bodyExtrasFront[1], sprites.bodyExtrasOptional
 
 const horns = addTitles(sprites.horns, [
 	'None', 'Unicorn horn', 'Short unicorn horn', 'Curved unicorn horn', 'Tiny deer antlers',
-	'Short deer antlers', 'Medium deer antlers', 'Large deer antlers', 'Raindeer antlers', 'Goat horns',
-	'Ram horns', 'Buffalo horns', 'Moose horns', 'Bug antenna', 'Long unicorn horn', 'Ram horns', 'Barbed horns', 'Kirin horn',
+	'Short deer antlers', 'Medium deer antlers', 'Large deer antlers', 'Reindeer antlers', 'Goat horns',
+	'Ram horns', 'Buffalo horns', 'Moose antlers', 'Bug antenna', 'Long unicorn horn', 'Ram horns', 'Barbed horns', 'Kirin horn',
 ]);
 
 const wings = addTitles(sprites.wings[0]!, [
