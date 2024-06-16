@@ -19,7 +19,7 @@ export function createMotelRoom2Map(world: World): ServerMap {
 
 	const { addScreen, addWorld: add } = createAddToMap(world, map);
 
-	map.spawnArea = rect(12, 18, 3, 0.5);
+	map.spawnArea = rect(12.5, 18, 2, 0.5);
 	map.tilesLocked = true;
 	add(entities.trigger3x1(13.5, 18.5)).trigger = (_, client) => goToMap(world, client, 'main', 'motelOut2');
 
