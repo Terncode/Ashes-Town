@@ -1,3 +1,6 @@
+#### v9.99.9 01-01-2111
+- Fixed floating ear accessories for some ears
+
 #### v1.26.6 06-16-2024
 - Added 3 new manes
 - Added 4 new back manes

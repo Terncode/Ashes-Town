@@ -1304,17 +1304,25 @@ export function drawHead(
 
 	const frontEarAccessory = info.mane && !includes(drawEarAccessoriesBehindManes, info.mane.type); // info.earAccessory !== undefined && info.earAccessory.type === 13;
 	const earAccessoryOffset = at(EAR_ACCESSORY_OFFSETS, info.ears && info.ears.type)!;
+	const earType = info.ears ? info.ears.type : -1;
+	const earAccessoryType = info.earAccessory ? info.earAccessory.type : -1;
+	const isEarFloppy = (earType === 13) || (earType === 14);
+	const isEarAccessoryFixFloppy = (earAccessoryType === 1) || (earAccessoryType === 2) || (earAccessoryType === 3) || (earAccessoryType === 4) || (earAccessoryType === 9) || (earAccessoryType === 15);
 
-	if (!frontEarAccessory && draw(options, NoDraw.Front) && draw(options, NoDraw.CloseEar)) {
+	if (!frontEarAccessory && draw(options, NoDraw.Front) && draw(options, NoDraw.CloseEar) && !(isEarAccessoryFixFloppy && isEarFloppy)) {
 		drawSet(batch, sprites.earAccessories, info.earAccessory, x + earAccessoryOffset.x, y + earAccessoryOffset.y, WHITE);
+	} else if (!frontEarAccessory && draw(options, NoDraw.Front) && draw(options, NoDraw.CloseEar) && (isEarFloppy && isEarAccessoryFixFloppy)) { //not `else if` as it still checks other flags
+		drawSet(batch, sprites.earAccessories, info.earAccessory, x + earAccessoryOffset.x, y + earAccessoryOffset.y + 2, WHITE);
 	}
 
 	if (draw(options, NoDraw.FrontMane) && !hasHatAccessory) {
 		drawSet(batch, sprites.frontManes, info.mane, x, y + maneOffsetY, WHITE);
 	}
 
-	if (frontEarAccessory && draw(options, NoDraw.Front) && draw(options, NoDraw.CloseEar)) {
+	if (frontEarAccessory && draw(options, NoDraw.Front) && draw(options, NoDraw.CloseEar) && !(isEarAccessoryFixFloppy && isEarFloppy)) {
 		drawSet(batch, sprites.earAccessories, info.earAccessory, x + earAccessoryOffset.x, y + earAccessoryOffset.y, WHITE);
+	} else if (frontEarAccessory && draw(options, NoDraw.Front) && draw(options, NoDraw.CloseEar) && (isEarFloppy && isEarAccessoryFixFloppy)) { //not `else if` as it still checks other flags
+		drawSet(batch, sprites.earAccessories, info.earAccessory, x + earAccessoryOffset.x, y + earAccessoryOffset.y + 2, WHITE);
 	}
 }
 
