@@ -1,4 +1,4 @@
-#### v1.26.6 06-15-2024
+#### v1.26.6 06-16-2024
 - Added 3 new manes
 - Added 4 new back manes
 - Added 1 new eyelash
