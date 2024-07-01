@@ -223,7 +223,6 @@ export class OptimizedCache<B = any, A = any> {
 	}
 
 	private clean = () => {
-		console.log('running clean');
 		let d = 0;
 		const now = Date.now() - this.objectLifetime;
 		for (;;) {
@@ -236,7 +235,6 @@ export class OptimizedCache<B = any, A = any> {
 				break;
 			}
 		}
-		console.log('del', d);
 	};
 
 	get items(): Readonly<Readonly<OptimizedCacheObject<B>>[]> {
