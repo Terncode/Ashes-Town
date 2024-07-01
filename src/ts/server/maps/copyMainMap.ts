@@ -11,7 +11,7 @@ import {
 } from './utils/mapUtils';
 import {
 	cargoVOpen,
-	placeInRow, tentLong, train, trainbridge, bridgeWoodSmaller, buildingColtscouts,
+	tentLong,
 } from '../mapBuildings';
 import {
 	createSign, createSignWithText, /*createAddLight,*/
@@ -680,10 +680,6 @@ function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 	//add(createSignWithText(68.5, 24.5, 'Main map 2', `Main map 2`, entities.sewerSign));
 	//add(entities.trigger3x3(68.5, 22)).trigger = (_, client) => goToMap(world, client, 'mainOld', 'cave');
 
-	add(entities.ammoCrateGreen(87, 20));
-	add(entities.ammoCrateBrown(90, 20));
-	add(entities.ammoCrateGreenText(87, 22));
-	add(entities.ammoCrateBrownText(90, 22));
 
 	add(entities.chemlightBlue(53.75, 21));
 	add(entities.chemlightBlue(58.75, 26));
@@ -1345,21 +1341,6 @@ export function createCopyMainMap(world: World): ServerMap {
 	add(entities.table2long(28, 63));
 	add(entities.table2wide(25, 63));
 
-
-	//add(entities.buildingColtscouts(176, 5));
-
-
-	add(entities.buildingTrainStationMain(176, 21));
-	add(entities.buildingTrainStationFront(185, 22));
-	add(entities.buildingTrainStationAd(178.844, 21.708));
-	add(entities.buildingTrainStationFront(167, 22));
-	placeInRow(160, 27.5, 20, 1, entities.buildingTrainRail1, add);
-	train(165, 30.5, add);
-
-	add(entities.trigger2x2(168, 33)).trigger = (_, client) => teleportTo(client, 166, 28.385);
-	add(entities.ladderInteractible(166.90625, 28.84)).trigger = (_, client) => teleportTo(client, 165, 32.5);
-
-
 	//	placeInRow(42, 8, 10, 1, entities.tiletransp10, world, map);
 	//	placeInRow(42, 9, 10, 1, entities.tiletransp9, world, map);
 	//	placeInRow(42, 10, 10, 1, entities.tiletransp8, world, map);
@@ -1401,22 +1382,6 @@ export function createCopyMainMap(world: World): ServerMap {
 	createDummyAI(50, 8, 'Tester', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', add, 5000);
 	createDummyAI(50, 12, 'Tester2', 'IAb/AADapSD/1wA2W36/s04E/wR7AJIAEyE3ABPwADAAMIAOCAYIBAAQgoS2AAQQgBgA', add);
 
-
-	const lamppost = (x: number, y: number, right: boolean) => {
-		add(entities.lamppostPole(x, y));
-		if (right) {
-			add(entities.lamppostLamp(x, y));
-			add(entities.lamppostShadow(x + 0.09375, y));
-		} else {
-			add(setFacingRight(entities.lamppostLamp(x + 0.03125, y)));
-			add(setFacingRight(entities.lamppostShadow(x - 0.0625, y)));
-		}
-	};
-	lamppost(70, 20, true);
-	lamppost(80, 20, false);
-
-
-	add(entities.guncabinet(70.00000, 30.000));
 
 	if (DEVELOPMENT) {
 		add(entities.sewerPipeCorner(110, 30));
@@ -1571,11 +1536,6 @@ export function createCopyMainMap(world: World): ServerMap {
 
 	add(entities.meter(86.1875, 2.125));
 
-	trainbridge(142, 50.917, true, add);
-
-	trainbridge(142, 56, false, add);
-
-	bridgeWoodSmaller(50, 50, add);
 
 	function addTree(x: number, y: number, variant: number, web = false, spider = false) {
 		addEntities(entities.tree(x, y, variant, web, spider));
@@ -1863,9 +1823,6 @@ export function createCopyMainMap(world: World): ServerMap {
 	}
 
 	//xmasTreeStable(100, 100, add);
-
-	buildingColtscouts(100, 100, add, true);
-	buildingColtscouts(110, 100, add, false);
 
 	tentLong(140, 109, add);
 	const entityWeapons = [

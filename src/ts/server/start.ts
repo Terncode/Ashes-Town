@@ -25,7 +25,9 @@ import { createHouseInterior2 } from './maps/miscHouseInterior2';
 import { createHouseInterior3 } from './maps/miscHouseInterior3';
 import { createJailMap } from './maps/jailMap';
 import { createShelter1 } from './maps/shelter1';
-import { createMotelMap } from './maps/motelMap';
+import { createMotelRoom1Map } from './maps/motelRoom1Map';
+import { createMotelRoom2Map } from './maps/motelRoom2Map';
+import { createMotelRoom3Map } from './maps/motelRoom3Map';
 //import { createCustomMap } from './maps/customMap';
 //import { createSign } from './controllerUtils';
 //import { signQuestion } from '../common/entities';
@@ -63,7 +65,9 @@ export function start(world: World, server: ServerConfig) {
 	pushPublicMap(createHouseInterior3(world), world);
 	pushPublicMap(createJailMap(world), world);
 	pushPublicMap(createShelter1(world), world);
-	pushPublicMap(createMotelMap(world), world);
+	pushPublicMap(createMotelRoom1Map(world), world);
+	pushPublicMap(createMotelRoom2Map(world), world);
+	pushPublicMap(createMotelRoom3Map(world), world);
 
 	//	// custom map
 	//	if (DEVELOPMENT) { // remove `if` when you're ready to publish your map

@@ -1,6 +1,6 @@
 import * as sprites from '../../../generated/sprites';
 import { EntityFlags } from '../../interfaces/interfaces';
-import { collider, mixColliderRect, mixColliders, mixFlags, mixOrder, mixWalkableRect, modifyCollidersToNoneFlyable } from '../mixins';
+import { collider, mixColliderRect, mixColliders, mixCover, mixFlags, mixOrder, mixWalkableRect, modifyCollidersToNoneFlyable } from '../mixins';
 import { doodad, n } from '../register';
 
 
@@ -56,28 +56,36 @@ export const trainBridgePathRailRightCropped = doodad(n('trainBridgePathRailRigh
 export const trainBridgeRoadColumn = doodad(n('trainBridgeRoadColumn'), sprites.trainbridge_roadColumn, 8, 28, 0, mixColliderRect(-14, -12, 28, 14), mixFlags(EntityFlags.StaticY));
 
 
-export const buildingTrainStationMain = doodad(n('buildingTrainStationMain'), sprites.building_trainstation_main, 204, 278, 0, mixFlags(EntityFlags.SeeThrough));
-export const buildingTrainStationFront = doodad(n('buildingTrainStationFront'), sprites.building_trainstation_front, 45, 114, 0, mixFlags(EntityFlags.SeeThrough));
+export const buildingTrainStationMain1 = doodad(n('buildingTrainStationMain1'), sprites.building_trainstation_main1, 0, 279, 0, mixFlags(EntityFlags.SeeThrough));
+export const buildingTrainStationMain2 = doodad(n('buildingTrainStationMain2'), sprites.building_trainstation_main2, 0, 278, 0, mixFlags(EntityFlags.SeeThrough));
+export const buildingTrainStationMain3 = doodad(n('buildingTrainStationMain3'), sprites.building_trainstation_main3, 2, 134, 0, mixFlags(EntityFlags.SeeThrough));
+export const buildingTrainStationMain4 = doodad(n('buildingTrainStationMain4'), sprites.building_trainstation_main4, 2, 134, 0, mixFlags(EntityFlags.SeeThrough));
+export const buildingTrainStationFront = doodad(n('buildingTrainStationFront'), sprites.building_trainstation_front, 45, 114, 0, mixFlags(EntityFlags.SeeThrough), mixColliderRect(-16, -46, 33, 49));
 export const buildingTrainStationAd = doodad(n('buildingTrainStationAd'), sprites.building_trainstation_metalad, 18, 45, 0, mixFlags(EntityFlags.SeeThrough));
 
 export const buildingTrainMain = doodad(n('buildingTrainMain'), sprites.building_train_trainMain, 122, 111, 0,
 	mixColliders(
-		collider(-132, -76, 156, 50+24, true),
+		collider(-132, -76, 156, 80, true),
 		collider(-4, -86, 28, 8, true),
-		collider(76, -86, 28, 70+14, true),
+		collider(76, -86, 28, 84, true),
 	));
 export const buildingTrainWall1 = doodad(n('buildingTrainWall1'), sprites.building_train_trainWallFront, 23, 49, 0, mixFlags(EntityFlags.SeeThrough),
 	mixColliderRect(-36, -1, 110, 37, true, true));
-export const buildingTrainWall2 = doodad(n('buildingTrainWall2'), sprites.building_train_trainWallBack, 23, 49, 0, mixFlags(EntityFlags.SeeThrough),
+export const buildingTrainWall2 = doodad(n('buildingTrainWall2'), sprites.building_train_trainWallBack, 23, 49, 0,
 	mixColliders(
 		collider(0, -2, 38, 17, true, true),
 		collider(10, 0, 7, 0, true, false)));
-	//mixColliders(
-	//collider(-4, -86, 28, 8, true, true),
-	//collider(76+32, -86, 28, 8, true, true),
-	//));
-export const buildingTrainFloor = doodad(n('buildingTrainFloor'), sprites.building_train_trainFloor, 23, 12, 0, mixColliderRect(-23, 6, 82, 52, true, true), modifyCollidersToNoneFlyable(), mixOrder(1));
-export const buildingTrainRoof = doodad(n('buildingTrainRoof'), sprites.building_train_trainRoof, 44, 142, 0, mixOrder(1), mixFlags(EntityFlags.SeeThrough));
+
+export const buildingTrainFloor = doodad(n('buildingTrainFloor'), sprites.building_train_trainFloor, 20, 12, 0, mixColliderRect(-23, 6, 82, 52, true, true), modifyCollidersToNoneFlyable(), mixOrder(1));
+export const buildingTrainRoof = doodad(n('buildingTrainRoof'), sprites.building_train_trainRoof, 44, 142, 0, mixOrder(1), mixCover(-44, -142, 92, 110));
+
+export const buildingTrainCart1 = doodad(n('buildingTrainCart1'), sprites.building_train_trainCart1, 0, 141, 0, mixFlags(EntityFlags.SeeThrough), mixColliderRect(10, -100, 146, 104), mixOrder(1));
+export const buildingTrainCart2 = doodad(n('buildingTrainCart2'), sprites.building_train_trainCart2, 0, 141, 0, mixFlags(EntityFlags.SeeThrough), mixColliderRect(-20, -100, 166, 104));
+
+export const buildingTrainLine1 = doodad(n('buildingTrainLine1'), sprites.building_train_line1, 0, -12, 0);
+export const buildingTrainLine2 = doodad(n('buildingTrainLine2'), sprites.building_train_line2, 0, -12, 0);
+export const buildingTrainLine3 = doodad(n('buildingTrainLine3'), sprites.building_train_line3, 0, -12, 0);
+export const buildingTrainLine4 = doodad(n('buildingTrainLine4'), sprites.building_train_line4, 0, -12, 0);
 
 export const buildingTrainRail1 = doodad(n('buildingTrainRail1'), sprites.building_train_rail_rail1, 0, 1, 0, mixFlags(EntityFlags.StaticY));
 export const buildingTrainRail2 = doodad(n('buildingTrainRail2'), sprites.building_train_rail_rail2, 0, 1, 0, mixFlags(EntityFlags.StaticY));
@@ -85,3 +93,10 @@ export const buildingTrainRail3 = doodad(n('buildingTrainRail3'), sprites.buildi
 export const buildingTrainRail4 = doodad(n('buildingTrainRail4'), sprites.building_train_rail_rail4, 0, 1, 0, mixFlags(EntityFlags.StaticY));
 export const buildingTrainRail5 = doodad(n('buildingTrainRail5'), sprites.building_train_rail_rail5, 0, 1, 0, mixFlags(EntityFlags.StaticY));
 export const buildingTrainRail6 = doodad(n('buildingTrainRail6'), sprites.building_train_rail_rail6, 0, 1, 0, mixFlags(EntityFlags.StaticY));
+
+export const buildingTrainUnderwall1 = doodad(n('buildingTrainUnderwall1'), sprites. docks$train_underwallLeft, 32, -12, 0,
+	mixColliderRect(-40, 12, 30, 56, false), mixFlags(EntityFlags.StaticY));
+export const buildingTrainUnderwall2 = doodad(n('buildingTrainUnderwall2'), sprites. docks$train_underwallMiddle, 32, -12, 0,
+	mixColliderRect(-23, 12, 13, 36, false), mixFlags(EntityFlags.StaticY));
+export const buildingTrainUnderwall3 = doodad(n('buildingTrainUnderwall3'), sprites. docks$train_underwallRight, 32, -12, 0,
+	mixColliderRect(-23, 12, 22, 56, false), mixFlags(EntityFlags.StaticY));

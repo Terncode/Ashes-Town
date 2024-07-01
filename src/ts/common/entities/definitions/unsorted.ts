@@ -412,6 +412,8 @@ export const table1metal = doodad(n('table-1-metal'), sprites.table_1metal, 14, 
 export const table1metalDouble = doodad(n('table1metalDouble'), sprites.table_1metalDouble, 25, 9, 0, mixColliderRect(-29, 4, 58, 23));
 export const table2metal = doodad(n('table-2-metal'), sprites.table_2metal, 24, 10, 0, mixColliderRect(-27, 0, 56, 49));
 
+export const tableMetalCover = doodad(n('tableMetalCover'), sprites.table_tableMetalCover, 25, 25, 0, mixColliderRect(-29, 4, 58, 16));
+
 export const locker1metal = doodad(n('locker1metal'), sprites.locker_1, 10, 60, 0, mixColliderRect(-9, -9, 19, 10));
 export const locker2metal = doodad(n('locker2metal'), sprites.locker_2, 10, 60, 0, mixColliderRect(-9, -9, 19, 10));
 export const locker1metalside = doodad(n('locker1metalside'), sprites.locker_1side, 10, 64, 0, mixColliderRect(-9, -13, 19, 23));
@@ -923,6 +925,10 @@ export const floorlampOn = registerMix(n('floorlampOn'),
 	mixColliderRounded(-11, -3, 24, 14, 5),
 	mixLightSprite(sprites.light_floorlamp, 0xffffd2ff, 10, 54),
 	mixLight(0xafb148ff, 0, -5, 197, 195));
+
+export const floorlampShotOff = registerMix(n('floorlampShotOff'),
+	mixDraw(sprites.misc1_lampShotOff, 11, 54, 0),
+	mixColliderRounded(-11, -3, 24, 14, 5));
 
 export const floorhanger = doodad(n('floorhanger'), sprites.misc2_floorhanger, 10, 55, 0, mixColliderRounded(-10, -8, 22, 9, 4));
 export const teapot1 = doodad(n('teapot1'), sprites.food_teapot1, 6, 10, 0, mixInteract(-6, -10, 13, 15, 2));
@@ -1978,15 +1984,14 @@ export const buildingMotelRail4 = doodad(n('buildingMotelRail4'), sprites.buildi
 export const buildingMotelFloorLeft = doodad(n('buildingMotelFloorLeft'), sprites.building_motel_floorLeft, 0, -6, 0);
 export const buildingMotelFloorMiddle = doodad(n('buildingMotelFloorMiddle'), sprites.building_motel_floorMid, 0, -6, 0);
 
-const wew = 106;
-export const buildingMotelBase = doodad(n('buildingMotelBase'), sprites.building_motel_base, 105, 100 + 76 - wew, 0,
+export const buildingMotelBase = doodad(n('buildingMotelBase'), sprites.building_motel_base, 105, 70, 0,
 	mixColliders(
-		...triangleCollider(-104, 45 + wew, 32, -42 + wew, 33, 45 + wew, true, true),
-		...triangleCollider(-65, -5 + wew, 32, -64 + wew, -65, -63 + wew, true, true),
-		collider(-103, -66 + wew, 135, 3, true, true),
-		collider(33, -41 + wew, 94, 85, true, true),
-		collider(82, -96 + wew, 45, 55, true, true),
-		collider(-103, -63 + wew, 39, 58, true, true),
+		...triangleCollider(-104, 151, 32, 64, 33, 151, true, true),
+		...triangleCollider(-65, 101, 32, 42, -65, 43, true, true),
+		collider(-103, 40, 135, 3, true, true),
+		collider(33, 65, 94, 85, true, true),
+		collider(82, 10, 45, 55, true, true),
+		collider(-103, 43, 39, 58, true, true),
 	),
 );
 
@@ -2074,3 +2079,9 @@ export const mostDoska1 = doodad(n('mostDoska1'), sprites.wood$mostH_mostDoska1,
 export const mostDoska2 = doodad(n('mostDoska2'), sprites.wood$mostH_mostDoska2, 0, -6, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater));
 export const mostDoska3 = doodad(n('mostDoska3'), sprites.wood$mostH_mostDoska3, 0, -6, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater));
 export const mostDoska4 = doodad(n('mostDoska4'), sprites.wood$mostH_mostDoska4, 0, -6, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater));
+
+export const carpetWelcome = doodad(n('carpetWelcome'), sprites.carpetWelcome, 0, -8, 0);
+
+export const motelShot1 = doodad(n('motelShot1'), sprites.motelShot1, 0, 40, 0, mixFlags(EntityFlags.SeeThrough));
+export const motelShot2 = doodad(n('motelShot2'), sprites.motelShot2, 0, -12, 0, mixOrder(1));
+export const motelShot3 = doodad(n('motelShot3'), sprites.motelShot3, 0, -4, 0, mixOrder(1));

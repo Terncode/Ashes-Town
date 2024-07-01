@@ -1,3 +1,23 @@
+#### v9.99.9 01-01-2111
+- Fixed floating ear accessories for some ears
+
+#### v1.26.6 06-16-2024
+- Added 3 new manes
+- Added 4 new back manes
+- Added 1 new eyelash
+- Added 1 new muzzle
+- Added 1 new head pattern
+- Added 7 new face accessories
+- Added 1 new ear accessory
+- Added 1 new battle saddle
+- Added 26 new battle saddle weapons
+- Added various new patterns for some masks
+- Added name labels for horns, ears, wings
+- Added Train Station location
+- Added 3 enterable Motel rooms
+- Improved sprites
+- Fixed neck accessory layering issues
+
 #### v1.26.5 05-09-2024
 - Summer!
 - Updated main map:

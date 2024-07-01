@@ -259,16 +259,16 @@ export function initializeGuns(paletteManager: PaletteManager) {
 
 	guns = [
 		// assult rifle
-		set(0, 0, [0x686a52ff, 0x28281fff, 0x846c34ff, 0x393833ff, 0x686a52ff]), //assult rifle
-		set(1, 0, [0x583d2cff, 0x282b28ff, 0x191b19ff, 0x6b6766ff, 0x1f221eff, 0x393d38ff]), //shotgun
-		set(2, 0, [0x472717ff, 0x626162ff, 0x282728ff]), //rifle
-		set(3, 0, [0x774a47ff, 0x636262ff, 0x2f2e2eff]), //rifle
-		set(4, 0, [0x2e2e2eff, 0x404040ff]), //sniper
-		set(5, 0, [0x472717ff, 0x373737ff, 0x333333ff, 0x000000ff, 0xabababff, 0x343906ff]), //gauss
-		set(6, 0, [0x612323ff, 0x5f5f5fff, 0x777777ff, 0xcbd133ff]), //machinegun
-		set(7, 0, [0x2f2f2fff, 0x272320ff, 0x4c4637ff, 0x34332eff, 0x090706ff, 0x2c2a27ff]), // minigun
-		set(8, 0, [0x7e7e66ff, 0x565d5bff]), //rocket launcher
-		set(9, 0, [0x8f5950ff, 0x4f4746ff, 0x191919ff, 0xb53622ff]), //flame
+		set(0, 0,  [0x686a52ff, 0x28281fff, 0x846c34ff, 0x393833ff, 0x686a52ff]), //assult rifle
+		set(1, 0,  [0x583d2cff, 0x282b28ff, 0x191b19ff, 0x6b6766ff, 0x1f221eff, 0x393d38ff]), //shotgun
+		set(2, 0,  [0x472717ff, 0x626162ff, 0x282728ff]), //rifle
+		set(3, 0,  [0x774a47ff, 0x636262ff, 0x2f2e2eff]), //rifle
+		set(4, 0,  [0x2e2e2eff, 0x404040ff]), //sniper
+		set(5, 0,  [0x472717ff, 0x373737ff, 0x333333ff, 0x000000ff, 0xabababff, 0x343906ff]), //gauss
+		set(6, 0,  [0x612323ff, 0x5f5f5fff, 0x777777ff, 0xcbd133ff]), //machinegun
+		set(7, 0,  [0x2f2f2fff, 0x272320ff, 0x4c4637ff, 0x34332eff, 0x090706ff, 0x2c2a27ff]), // minigun
+		set(8, 0,  [0x7e7e66ff, 0x565d5bff]), //rocket launcher
+		set(9, 0,  [0x8f5950ff, 0x4f4746ff, 0x191919ff, 0xb53622ff]), //flame
 		set(10, 0, [0xc66b35ff, 0x777473ff, 0x6c5450ff, 0xa13228ff]), //flame big
 		set(11, 0, [0x5d5341ff, 0x444544ff, 0x131313ff]), //inci
 		set(12, 0, [0x9e6d28ff, 0x495958ff, 0x40433eff, 0xdfc383ff, 0x89c69aff, 0x4aa600ff]), //plasma
@@ -298,6 +298,32 @@ export function initializeGuns(paletteManager: PaletteManager) {
 		set(36, 0, [0x623727ff, 0x725a4eff, 0x252726ff]), //gun
 		set(37, 0, [0x3b3938ff, 0x6c3b25ff, 0x373737ff, 0x514642ff]), //bar
 		set(38, 0, [0x7a7878ff, 0x462914ff, 0x1b0e02ff, 0x1e1a18ff, 0x2d2314ff, 0xbc9725ff]), //bear gun brush gun
+		set(39, 0, [0x131313ff, 0x424242ff, 0x212121ff]), //stonner
+		set(40, 0, [0x774a47ff, 0x131313ff, 0x424242ff, 0x212121ff]), //gun1
+		set(41, 0, [0x56381eff, 0x131313ff, 0x424242ff, 0x212121ff]), //cheeselegs
+		set(42, 0, [0x56381eff, 0x131313ff, 0x424242ff, 0x212121ff]), //korovin
+		set(43, 0, [0x56381eff, 0x131313ff, 0x424242ff, 0x212121ff]), //mp40
+		set(44, 0, [0x56381eff, 0x131313ff, 0x424242ff, 0x212121ff]), //china
+		set(45, 0, [0x131313ff, 0x424242ff, 0x212121ff]), //ag206
+		set(46, 0, [0x131313ff, 0x424242ff, 0x212121ff]), //lodka
+		set(47, 0, [0x56381eff, 0x131313ff, 0x424242ff, 0x212121ff]), //gun4
+		set(48, 0, [0x56381eff, 0x131313ff, 0x424242ff, 0x212121ff]), //gun5
+		set(49, 0, [0x56381eff, 0x131313ff, 0x424242ff, 0x212121ff]), //avalache
+		set(50, 0, [0x56381eff, 0x131313ff, 0x424242ff, 0x212121ff]), //gun7
+		set(51, 0, [0x56381eff, 0x131313ff, 0x424242ff, 0x212121ff]), //gun8
+		set(52, 0, [0x56381eff, 0x131313ff, 0x424242ff, 0x212121ff]), //gun9
+		set(53, 0, [0x56381eff, 0x131313ff, 0x424242ff, 0x212121ff]), //ak1
+		set(54, 0, [0x56381eff, 0x131313ff, 0x424242ff, 0x212121ff]), //shotgun
+		set(55, 0, [0x2a58a1ff, 0x329a80ff, 0x5a3813ff, 0x5a4f13ff, 0x131313ff, 0x424242ff, 0x212121ff, 0x474747ff]), //gauss
+		set(56, 0, [0x04ff04ff, 0x131313ff, 0x424242ff, 0x212121ff, 0x090909ff]), //rainboom
+		set(57, 0, [0x56381eff, 0x131313ff, 0x424242ff, 0x212121ff]), //ak2
+		set(58, 0, [0x131313ff, 0x424242ff, 0x212121ff]), //beaklaw
+		set(59, 0, [0x56381eff, 0x131313ff, 0x424242ff, 0x212121ff]), //zdrada
+		set(60, 0, [0x56381eff, 0x131313ff, 0x424242ff, 0x212121ff]), //wonderthunder
+		set(61, 0, [0x56381eff, 0xbc9725ff, 0x2b1c0bff, 0x131313ff, 0x424242ff, 0x212121ff]), //vdokh
+		set(62, 0, [0x56381eff, 0x131313ff, 0x424242ff, 0x212121ff]), //scavvy
+		set(63, 0, [0x56381eff, 0x131313ff, 0x424242ff, 0x212121ff]), //lullaby
+		set(64, 0, [0x131313ff, 0x424242ff, 0x212121ff, 0xbbbbbbff, 0x454545ff]), //krylorez
 	];
 }
 
@@ -549,7 +575,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	const neckAccessory = info.neckAccessory ? info.neckAccessory.type : -1;
 	const neckAccessoryPioneer = neckAccessory === 11;
 	const neckAccessoryPioneerFrameArray = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 24, 25, 41, 42, 43, 44, 45, 46, 47, 48];
-	const neckAccessoryAboveCape = neckAccessory === 2 || neckAccessory === 10 || neckAccessory === 15 || neckAccessory === 19 || neckAccessory === 20 || neckAccessory === 26;
+	const neckAccessoryAboveCape = neckAccessory === 2 || neckAccessory === 3 || neckAccessory === 4 || neckAccessory === 5 || neckAccessory === 6 || neckAccessory === 7 || neckAccessory === 10 || neckAccessory === 11 || neckAccessory === 12 || neckAccessory === 13 || neckAccessory === 15 || neckAccessory === 19 || neckAccessory === 20 || neckAccessory === 25 || neckAccessory === 26;
 	const animBoopSit = state.animation === boopSit;
 	const animBoopLie = state.animation === boopLie;
 	const animBoopSitLie = animBoopSit || animBoopLie;
@@ -693,7 +719,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 
 	drawSet(batch, sprites.waistAccessoriesBehind[waistFrame], flipped ? info.waistAccessoryRight : info.waistAccessory, x + waistOffset.x, y + waistOffset.y, WHITE);
 	//behind front leg
-	if (!(neckAccessoryPioneer && (includes(neckAccessoryPioneerFrameArray, frame.frontLeg)) && !animBoopSitLie)) {
+	if (!(neckAccessoryPioneer && (includes(neckAccessoryPioneerFrameArray, frame.frontLeg)) && !animBoopSitLie) && !(isChestAccessoryCape && neckAccessoryAboveCape)) {
 		drawSet(batch, sprites.neckAccessoriesMiddle[body], info.neckAccessory, x + neckOffset.x, y + neckOffset.y, WHITE);
 	}
 	/* mlem
@@ -795,7 +821,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 
 	// in front of front leg
 	drawSet(batch, sprites.neckAccessories[body], info.neckAccessory, x + neckOffset.x, y + neckOffset.y, WHITE);
-	if (neckAccessoryPioneer && (includes(neckAccessoryPioneerFrameArray, frame.frontLeg)) && !animBoopSitLie) {
+	if (neckAccessoryPioneer && (includes(neckAccessoryPioneerFrameArray, frame.frontLeg)) && !animBoopSitLie && !(isChestAccessoryCape && neckAccessoryAboveCape)) {
 		drawSet(batch, sprites.neckAccessoriesMiddle[body], info.neckAccessory, x + neckOffset.x, y + neckOffset.y, WHITE);
 	}
 	// chest accessory #1 (cape)
@@ -804,7 +830,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	}
 	if (isChestAccessoryCape && neckAccessoryAboveCape) {
 		drawSet(batch, sprites.neckAccessories[body], info.neckAccessory, x + neckOffset.x, y + neckOffset.y, WHITE);
-		drawSet(batch, sprites.neckAccessoriesMiddle[body], info.neckAccessory, x + neckOffset.x, y + neckOffset.y, WHITE);
+		drawSet(batch, sprites.neckAccessoriesMiddleFixForCape[body], info.neckAccessory, x + neckOffset.x, y + neckOffset.y, WHITE);
 	}
 
 
@@ -1278,17 +1304,25 @@ export function drawHead(
 
 	const frontEarAccessory = info.mane && !includes(drawEarAccessoriesBehindManes, info.mane.type); // info.earAccessory !== undefined && info.earAccessory.type === 13;
 	const earAccessoryOffset = at(EAR_ACCESSORY_OFFSETS, info.ears && info.ears.type)!;
+	const earType = info.ears ? info.ears.type : -1;
+	const earAccessoryType = info.earAccessory ? info.earAccessory.type : -1;
+	const isEarFloppy = (earType === 13) || (earType === 14);
+	const isEarAccessoryFixFloppy = (earAccessoryType === 1) || (earAccessoryType === 2) || (earAccessoryType === 3) || (earAccessoryType === 4) || (earAccessoryType === 9) || (earAccessoryType === 15);
 
-	if (!frontEarAccessory && draw(options, NoDraw.Front) && draw(options, NoDraw.CloseEar)) {
+	if (!frontEarAccessory && draw(options, NoDraw.Front) && draw(options, NoDraw.CloseEar) && !(isEarAccessoryFixFloppy && isEarFloppy)) {
 		drawSet(batch, sprites.earAccessories, info.earAccessory, x + earAccessoryOffset.x, y + earAccessoryOffset.y, WHITE);
+	} else if (!frontEarAccessory && draw(options, NoDraw.Front) && draw(options, NoDraw.CloseEar) && (isEarFloppy && isEarAccessoryFixFloppy)) { //not `else if` as it still checks other flags
+		drawSet(batch, sprites.earAccessories, info.earAccessory, x + earAccessoryOffset.x, y + earAccessoryOffset.y + 2, WHITE);
 	}
 
 	if (draw(options, NoDraw.FrontMane) && !hasHatAccessory) {
 		drawSet(batch, sprites.frontManes, info.mane, x, y + maneOffsetY, WHITE);
 	}
 
-	if (frontEarAccessory && draw(options, NoDraw.Front) && draw(options, NoDraw.CloseEar)) {
+	if (frontEarAccessory && draw(options, NoDraw.Front) && draw(options, NoDraw.CloseEar) && !(isEarAccessoryFixFloppy && isEarFloppy)) {
 		drawSet(batch, sprites.earAccessories, info.earAccessory, x + earAccessoryOffset.x, y + earAccessoryOffset.y, WHITE);
+	} else if (frontEarAccessory && draw(options, NoDraw.Front) && draw(options, NoDraw.CloseEar) && (isEarFloppy && isEarAccessoryFixFloppy)) { //not `else if` as it still checks other flags
+		drawSet(batch, sprites.earAccessories, info.earAccessory, x + earAccessoryOffset.x, y + earAccessoryOffset.y + 2, WHITE);
 	}
 }
 
