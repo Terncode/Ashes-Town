@@ -2,7 +2,7 @@ import * as moment from 'moment';
 import { Socket, SocketServer, Method, ClientExtensions } from 'ag-sockets';
 import { AccountCounters, InventoryItem, InventoryObject, Subscription } from '../common/interfaces/interfaces';
 import { HOUR, INVENTORY_ROW_SIZE, SUPPORTED_INV_ROWS, SupporterTier } from '../common/constants';
-import { fromNow, removeItem, formatDuration, pushUniq, isErrorAlike, getSupData } from '../common/utils';
+import { fromNow, removeItem, formatDuration, pushUniq, isErrorAlike, getSupData, clamp } from '../common/utils';
 import { hasRole } from '../common/accountUtils';
 import {
 	AccountState, AuthDetails, MergeAccountData,
@@ -47,7 +47,6 @@ import { IAdminServerActions } from '../common/interfaces/apisInterfaces';
 import { IAccount, UpdateOrigin, ICharacter, PonyCreator, FindPonyQuery, AuthUpdate, AccountUpdate, AccountOrigins, OriginInfo } from '../common/interfaces/dbInterfaces';
 import { ServerConfig, Settings, GameServerSettings } from '../common/interfaces/settingsInterfaces';
 
-
 @Socket({
 	id: 'admin',
 	path: '/ws-admin',
@@ -70,7 +69,8 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 		this.account = (client.tokenData as TokenData).account;
 		this.subscriptions.set('account:deleted', this.adminService.accountDeleted.subscribe(account => {
 			if (this.cache.findAccounts) {
-				removeItem(this.cache.findAccounts.result, account);
+				const item = this.cache.findAccounts.result.items.find(a => a._id === account._id);
+				removeItem(this.cache.findAccounts.result.items, item);
 			}
 		}));
 	}
@@ -461,7 +461,10 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	}
 	@Method({ promise: true })
 	async findAccounts(query: FindAccountQuery) {
-		return await findAccounts(this.cache, this.adminService, query);
+		query.page = clamp(query.page, 0, Number.MAX_SAFE_INTEGER);
+		const r = await findAccounts(this.cache, this.adminService, query);
+		console.log(r);
+		return r;
 	}
 	@Method({ promise: true })
 	async createAccount(name: string): Promise<string> {

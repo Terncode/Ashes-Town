@@ -7,7 +7,8 @@ import { removeItem, includes, toInt, fromNow, attachDebugMethod } from '../../c
 import { ListListener, eventFields, PonyIdDateName } from '../../common/interfaces/adminInterfaces';
 import {
 	addToMap, removeFromMap, emailName, getIdsFromNote, compareOriginRefs, compareByName,
-	compareAuths, createIdStore, getPotentialDuplicates, createPotentialDuplicatesFilter
+	compareAuths, createIdStore, getPotentialDuplicates, createPotentialDuplicatesFilter,
+	ADMIN_ACCOUNT_FIELDS
 } from '../../common/admin/adminUtils';
 import { logger, logPerformance } from '../logger';
 import { ObservableList } from './observableList';
@@ -76,11 +77,7 @@ export class AdminService {
 		attachDebugMethod('adminService', this);
 
 		this.accounts = new LiveList<Account>(db.Account, {
-			fields: [
-				'_id', 'updatedAt', 'createdAt', 'lastVisit', 'name', 'birthdate', 'origins', 'ignores', 'emails', 'note',
-				'counters', 'mute', 'shadow', 'ban', 'flags', 'roles', 'characterCount', 'supporterLevel', 'supporterFlags',
-				'supporterDeclinedSince', 'lastBrowserId', 'noteUpdated', 'alert', 'birthyear'
-			],
+			fields: ADMIN_ACCOUNT_FIELDS as any,
 			clean: ({
 				_id, createdAt, updatedAt, lastVisit, name, birthdate, origins, ignoresCount, emails, note, counters, mute,
 				shadow, ban, flags, roles, characterCount, supporterLevel, supporterFlags, supporterDeclinedSince, auths, noteUpdated,

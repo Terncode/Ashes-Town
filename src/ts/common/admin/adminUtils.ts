@@ -7,8 +7,7 @@ import { SupporterFlags, BannedMuted, DuplicateResult, DuplicateBase,
 import { hasRole } from '../accountUtils';
 import { filterBadWordsPartial } from '../swears';
 import { Router } from '@angular/router';
-import { OriginInfo, OriginRef, Account, AccountBase, NMMEvent, Auth, CustomDocument } from '../interfaces/dbInterfaces';
-import { OptimizedCacheObject } from '../utilClasses';
+import { OriginInfo, OriginRef, Account, AccountBase, NMMEvent, Auth, CustomDocument, IAccount } from '../interfaces/dbInterfaces';
 
 interface UpdatedAt {
 	updatedAt: Date;
@@ -21,6 +20,12 @@ export const compareOriginRefs = (a: OriginRef, b: OriginRef) =>
 export const compareByName = <T extends { name: string; }>(a: T, b: T) => (a.name || '').localeCompare(b.name || '');
 export const getId = (item: CustomDocument) => item._id;
 export const tagBad = (s: string) => `<span class='bad'>${s}</span>`;
+
+export const ADMIN_ACCOUNT_FIELDS: (keyof IAccount)[] = [
+	'_id', 'updatedAt', 'createdAt', 'lastVisit', 'name', 'birthdate', 'origins', 'ignores', 'emails', 'note',
+	'counters', 'mute', 'shadow', 'ban', 'flags', 'roles', 'characterCount', 'supporterLevel', 'supporterFlags',
+	'supporterDeclinedSince', 'lastBrowserId', 'noteUpdated', 'alert', 'birthyear'
+];
 
 // export function compareAccounts(a: Account, b: Account) {
 // 	return compareDates(a.createdAt, b.createdAt);
@@ -70,23 +75,14 @@ export function createDateRange(startDate: string | Date, days: number): ChatDat
 
 // filtering
 
-export function filterAccounts(items: Readonly<Readonly<OptimizedCacheObject<Account>>[]>, search: string, showOnly: string, not: boolean) {
-	if (search) {
-		items = items.filter(e => createFilter(search)(e.item));
-	}
 
-	const filter = createFilter2(showOnly);
+// export async function createSearch(accountCache: Readonly<Readonly<OptimizedCache<IAccount>>>, search: string) {
+// 	const searcher = new AccountSearcher(accountCache);
 
-	if (filter) {
-		if (not) {
-			items = items.filter(i => !filter(i.item));
-		} else {
-			items = items.filter(e => filter(e.item));
-		}
-	}
+// 	await searcher.findById(search);
 
-	return items;
-}
+// 	return searcher.results;
+// }
 
 export function createFilter(search: string): (account: Account) => boolean {
 	const regex = new RegExp(escapeRegExp(search), 'i');
