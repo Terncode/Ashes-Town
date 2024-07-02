@@ -13,7 +13,8 @@ import { TokenData } from './serverInterfaces';
 import { toAccountData, toPonyObjectAdmin } from './serverUtils';
 import {
 	 Account, Character, Auth, checkIfAdmin, ID, findCharacterById, updateAuth, queryAuths,
-	nullToUndefined, findAccount, findFriendIds, updateAccount, findCharacter, removeHides, updateCharacterState
+	nullToUndefined, findAccount, findFriendIds, updateAccount, findCharacter, removeHides, updateCharacterState,
+	Origin
 } from './db';
 import {
 	updateAccountSafe, setRole, addEmail, removeEmail, removeIgnore, updateAccountCounter, timeoutAccount,
@@ -86,11 +87,14 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	@Method({ promise: true })
 	async getCounts() {
 		const characters = await Promise.resolve(Character.estimatedDocumentCount() as any);
+		const accounts = await Promise.resolve(Account.estimatedDocumentCount() as any);
+		const auths = await Promise.resolve(Account.estimatedDocumentCount() as any);
+		const origins = await Promise.resolve(Origin.estimatedDocumentCount() as any);
 		return {
 			characters,
-			accounts: this.adminService.accounts.cache.items.length,
-			auths: this.adminService.auths.cache.items.length,
-			origins: this.adminService.origins.cache.items.length,
+			accounts,
+			auths,
+			origins,
 			events: this.adminService.eventsCounts
 		};
 	}

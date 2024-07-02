@@ -88,21 +88,21 @@ export class AccountSearcher {
 			return Promise.resolve(this.performSearch({$expr: { $gte: [{ $ifNull: ['$counters.inviteLimit', 0] }, count] }}));
 		}) || this.genericSearch();
 	}
-	private async runWithPrefix(prefix: string, query: string,  action: (phrase: string) => Promise<DBQueryResults<IAccount> | undefined>): Promise<DBQueryResults<IAccount>> | undefined {
+	private async runWithPrefix(prefix: string, query: string,  action: (phrase: string) => Promise<DBQueryResults<IAccount> | undefined>) {
 		if (query.startsWith(prefix)) {
 			const actualSearch = query.substring(prefix.length);
 			return await action(actualSearch);
 		}
 		return undefined;
 	}
-	private async runWithPrefixRegex(prefix: string, query: string,  action: (regEx: RegExp) => Promise<DBQueryResults<IAccount> | undefined>): Promise<DBQueryResults<IAccount>> | undefined {
+	private async runWithPrefixRegex(prefix: string, query: string,  action: (regEx: RegExp) => Promise<DBQueryResults<IAccount> | undefined>) {
 		if (query.startsWith(prefix)) {
 			const actualSearch = query.substring(prefix.length);
 			return await action( new RegExp(escapeRegExp(actualSearch), 'i'));
 		}
 		return undefined;
 	}
-	private async runWithNumber(prefix: string, query: string,  action: (phrase: number) => Promise<DBQueryResults<IAccount> | undefined>): Promise<DBQueryResults<IAccount>> | undefined {
+	private async runWithNumber(prefix: string, query: string,  action: (phrase: number) => Promise<DBQueryResults<IAccount> | undefined>) {
 		if (query.startsWith(prefix)) {
 			const numberPart = parseInt(query.substring(prefix.length), 10);
 			if (!isNaN(numberPart)) {
@@ -166,7 +166,7 @@ export class AccountSearcher {
 		const total = await Account.countDocuments(query);
 		const items = await Account.find(query, fields)
 			.limit(this.itemsPerPage)
-			.skip(this.page)
+			.skip(this.page * this.itemsPerPage)
 			.exec() as IAccount[];
 
 		const actualItems: IAccount[] = [];
