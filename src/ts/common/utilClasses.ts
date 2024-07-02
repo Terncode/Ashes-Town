@@ -223,14 +223,12 @@ export class OptimizedCache<B = any, A = any> {
 	}
 
 	private clean = () => {
-		let d = 0;
 		const now = Date.now() - this.objectLifetime;
 		for (;;) {
 			const item = this._items[this._items.length - 1];
 			if (item && item.lastAccessed < now) {
 				this._items.pop();
 				this.map.delete(this.getId(item.item));
-				d++;
 			} else {
 				break;
 			}
