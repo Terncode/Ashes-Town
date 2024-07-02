@@ -166,7 +166,7 @@ export class AccountSearcher {
 		const total = await Account.countDocuments(query);
 		const items = await Account.find(query, fields)
 			.limit(this.itemsPerPage)
-			.skip(this.page * this.itemsPerPage)
+			.skip(this.page)
 			.exec() as IAccount[];
 
 		const actualItems: IAccount[] = [];

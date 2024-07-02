@@ -466,9 +466,7 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	@Method({ promise: true })
 	async findAccounts(query: FindAccountQuery) {
 		query.page = clamp(query.page, 0, Number.MAX_SAFE_INTEGER);
-		const r = await findAccounts(this.cache, this.adminService, query);
-		console.log(r);
-		return r;
+		return await findAccounts(this.cache, this.adminService, query);
 	}
 	@Method({ promise: true })
 	async createAccount(name: string): Promise<string> {
