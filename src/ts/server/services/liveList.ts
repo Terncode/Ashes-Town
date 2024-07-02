@@ -128,12 +128,14 @@ export class LiveList<T extends CustomDocument> {
 			listeners.forEach(listener => listener(id, cleaned as any));
 		}
 	}
-	subscribe(id: string, listener: Listener) {
+	async subscribe(id: string, listener: Listener) {
 		const listeners = this.listeners.get(id) || [];
 		listeners.push(listener);
 		this.listeners.set(id, listeners);
 
-		const item = this.getFromCache(id);
+		let item = this.getFromCache(id);
+		if (!item)
+			item = await this.get(id);
 
 		if (item) {
 			listener(id, this.config.clean(item));

@@ -167,6 +167,7 @@ export class AccountSearcher {
 		const items = await Account.find(query, fields)
 			.limit(this.itemsPerPage)
 			.skip(this.page)
+			.lean()
 			.exec() as IAccount[];
 
 		const actualItems: IAccount[] = [];

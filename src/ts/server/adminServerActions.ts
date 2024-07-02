@@ -144,7 +144,7 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 		} else if (type === 'accountPonies') {
 			subscription = await this.adminService.subscribeToAccountPonies(id, update => this.pushUpdate(type, id, update));
 		} else if (type in this.adminService) {
-			subscription = this.adminService[type].subscribe(id, (id, update) => this.pushUpdate(type, id, update));
+			subscription = await this.adminService[type].subscribe(id, (id, update) => this.pushUpdate(type, id, update));
 		} else {
 			throw new Error(`Invalid model type (${type})`);
 		}
