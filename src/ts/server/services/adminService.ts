@@ -18,6 +18,7 @@ import { createReporter } from '../reporter';
 import { ServerConfig } from '../../common/interfaces/settingsInterfaces';
 import { NMMEvent, Account, Auth, Character, ItemCounts,
 	Origin, OriginInfo, OriginInfoBase, OriginRef } from '../../common/interfaces/dbInterfaces';
+import { PromiseQueue } from '../../common/utilClasses';
 
 function addAuthToAccount(account: Account, auth: Auth, log: string) {
 	if (account.auths) {
@@ -107,7 +108,6 @@ export class AdminService {
 
 				this.auths.fetch({account: account._id }).then(auths => {
 					for (const auth of auths) {
-						this.auths.lock(auth._id);
 						account.auths!.push(auth);
 					}
 				}).catch(db.dbCatch);
@@ -198,6 +198,8 @@ export class AdminService {
 				this.auths.start();
 			},
 		});
+
+		const promiseQueue = new PromiseQueue<Origin>();
 		this.origins = new LiveList<Origin>(db.Origin, {
 			fields: ['_id', 'updatedAt', 'ip', 'country', 'mute', 'shadow', 'ban'],
 			clean: ({ _id, updatedAt, ip, country, mute, shadow, ban, accounts }) =>
@@ -206,7 +208,9 @@ export class AdminService {
 				origin.accounts = [];
 			},
 			onSubscribeToMissing: ip => ({ ip, country: '??' }) as any,
-		}, origin => origin.ip, undefined, (ip: string, fieldsString: string) => db.Origin.findOne({ ip }, fieldsString).lean() as any);
+		}, origin => origin.ip, undefined, (ip: string, fieldsString: string) => {
+			return promiseQueue.enqueue(ip, () => db.Origin.findOne({ ip }, fieldsString).lean() as any);
+		});
 
 		this.auths = new LiveList<Auth>(db.Auth, {
 			fields: ['_id', 'updatedAt', 'account', 'provider', 'name', 'url', 'disabled', 'banned', 'lastUsed'],
@@ -297,7 +301,9 @@ export class AdminService {
 		for (const key of keys) {
 			if (account[key]) {
 				for (const obj of account[key]!) {
-					this[key].unlock((obj as { _id: string })._id);
+					const { _id } = obj as { _id: string };
+					this[key].unlock(_id);
+					this[key].suggestCacheRemove(_id);
 				}
 			}
 		}
@@ -345,9 +351,6 @@ export class AdminService {
 			if (!account.auths) {
 				const auths = await this.auths.fetch({ account: account._id });
 				account.auths = auths;
-				for (const auth of auths) {
-					this.auths.lock(auth._id);
-				}
 			}
 			if (!account.authsList) {
 				account.authsList = new ObservableList(account.auths, a => a._id);
@@ -378,9 +381,6 @@ export class AdminService {
 			if (!account.ponies) {
 				const ponies = await this.ponies.fetch({ account: account._id });
 				account.ponies = ponies;
-				for (const pony of ponies) {
-					this.ponies.lock(pony._id);
-				}
 			}
 
 			if (!account.poniesList) {
@@ -393,15 +393,26 @@ export class AdminService {
 
 		return undefined;
 	}
-	async cleanupOriginsList(accountId: string) {
-		const account = await this.accounts.get(accountId);
+	cleanupAuth(accountId: string) {
+		const account = this.accounts.getFromCache(accountId);
+
+		if (account && account.auths && !account.authsList?.hasSubscribers()) {
+			const auths = account.auths;
+			account.auths = undefined;
+			for (const auth of auths) {
+				this.auths.cache.unlock(auth._id);
+			}
+		}
+	}
+	cleanupOriginsList(accountId: string) {
+		const account = this.accounts.getFromCache(accountId);
 
 		if (account && account.originsList && !account.originsList.hasSubscribers()) {
 			account.originsList = undefined;
 		}
 	}
-	async cleanupPoniesList(accountId: string) {
-		const account = await this.accounts.get(accountId);
+	cleanupPoniesList(accountId: string) {
+		const account = this.accounts.getFromCache(accountId);
 
 		if (account && account.ponies && account.poniesList && !account.poniesList.hasSubscribers()) {
 			const ponies = account.ponies;

@@ -50,10 +50,12 @@ export class LiveList<T extends CustomDocument> {
 		private logger = defaultLogger,
 		fetchNext?: FetchNext<T>,
 	) {
-		this.cache = new OptimizedCache<T, string>(this.getId, MINUTE, this.config.onUncache);
+		this.cache = new OptimizedCache<T, string>(this.getId, MINUTE * 5, this.config.onUncache);
 		this.fieldsString = config.fields.join(' ');
-		(global as any).liveList ||= [];
-		(global as any).liveList.push(this);
+		if (BETA) {
+			(global as any).liveList ||= [];
+			(global as any).liveList.push(this);
+		}
 		this.fetchNext = fetchNext || (async (id: string) => {
 			return await this.promiseQueue.enqueue(id, () => this.model.findById(id, this.fieldsString).lean().exec() as any);
 		});
@@ -81,6 +83,9 @@ export class LiveList<T extends CustomDocument> {
 	}
 	unlock(id: string) {
 		this.cache.unlock(id);
+	}
+	suggestCacheRemove(id: string) {
+		this.cache.removeIfInvalid(id);
 	}
 	async get(id: string): Promise<T | undefined> {
 		const object = this.getFromCache(id);

@@ -14,6 +14,8 @@ import { deathgripGhost, getEntityType, halloweenGhoul, devPoleYellow, trigger2x
 import { updateAccountState } from './accountUtils';
 import { InternalGameServerState } from '../common/interfaces/apisInterfaces';
 import { IAccount, ICharacter, IAuth } from '../common/interfaces/dbInterfaces';
+import { SubscriptionLike } from 'rxjs';
+import { globalReporter } from './reporter';
 
 export function tokenService(socket: Server): TokenService {
 	return {
@@ -438,4 +440,25 @@ export class ClientsMapper {
 	get clients() {
 		return this._clients;
 	}
+}
+
+export function createDeferSubscription(fn: () => Promise<SubscriptionLike>): SubscriptionLike {
+	let canceled = false;
+	const returnabled: SubscriptionLike = {
+		unsubscribe: () => {
+			canceled = true;
+		},
+		closed: false
+	};
+	fn().then(sub => {
+		if (canceled) {
+			sub.unsubscribe();
+		} else {
+			returnabled.unsubscribe = () => sub.unsubscribe();
+		}
+	}).catch(error => {
+		globalReporter.danger(error);
+	});
+
+	return returnabled;
 }

@@ -11,7 +11,7 @@ import {
 	SearchQuery
 } from '../common/interfaces/adminInterfaces';
 import { TokenData } from './serverInterfaces';
-import { toAccountData, toPonyObjectAdmin } from './serverUtils';
+import { createDeferSubscription, toAccountData, toPonyObjectAdmin } from './serverUtils';
 import {
 	 Account, Character, Auth, checkIfAdmin, ID, findCharacterById, updateAuth, queryAuths,
 	nullToUndefined, findAccount, findFriendIds, updateAccount, findCharacter, removeHides, updateCharacterState,
@@ -48,7 +48,7 @@ import { ClientAdminActionsTemplate, ClientUpdate } from '../common/clientAdminA
 import { IAdminServerActions } from '../common/interfaces/apisInterfaces';
 import { IAccount, UpdateOrigin, ICharacter, PonyCreator, AuthUpdate, AccountUpdate, AccountOrigins, OriginInfo } from '../common/interfaces/dbInterfaces';
 import { ServerConfig, Settings, GameServerSettings } from '../common/interfaces/settingsInterfaces';
-import { PromiseQueue } from '../common/utilClasses';
+import { SubscriptionLike } from 'rxjs';
 
 @Socket({
 	id: 'admin',
@@ -61,7 +61,6 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	private account: IAccount;
 	private cache: AdminCache = {};
 	private subscriptions = new Map<string, Subscription>();
-	private subscriptionQueue = new PromiseQueue<IAccount | undefined>();
 
 	constructor(
 		private client: ClientAdminActionsTemplate & ClientExtensions,
@@ -133,16 +132,16 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 		if (this.subscriptions.has(key))
 			return;
 
-		let subscription: Subscription | undefined;
+		let subscription: SubscriptionLike | undefined;
 
 		if (type === 'accountAuths') {
-			subscription = await this.adminService.subscribeToAccountAuths(id, update => this.pushUpdate(type, id, update));
+			subscription = createDeferSubscription(() => this.adminService.subscribeToAccountAuths(id, update => this.pushUpdate(type, id, update)) as Promise<SubscriptionLike>);
 		} else if (type === 'accountOrigins') {
-			subscription = await this.adminService.subscribeToAccountOrigins(id, update => this.pushUpdate(type, id, update));
+			subscription = createDeferSubscription(() => this.adminService.subscribeToAccountOrigins(id, update => this.pushUpdate(type, id, update)) as Promise<SubscriptionLike>);
 		} else if (type === 'accountPonies') {
-			subscription = await this.adminService.subscribeToAccountPonies(id, update => this.pushUpdate(type, id, update));
+			subscription = createDeferSubscription(() => this.adminService.subscribeToAccountPonies(id, update => this.pushUpdate(type, id, update)) as Promise<SubscriptionLike>);
 		} else if (type in this.adminService) {
-			subscription = await this.adminService[type].subscribe(id, (id, update) => this.pushUpdate(type, id, update));
+			subscription = createDeferSubscription(() => this.adminService[type].subscribe(id, (id, update) => this.pushUpdate(type, id, update)) as Promise<SubscriptionLike>);
 		} else {
 			throw new Error(`Invalid model type (${type})`);
 		}
