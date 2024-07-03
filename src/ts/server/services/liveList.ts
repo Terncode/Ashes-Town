@@ -3,7 +3,7 @@ import { removeItem, maxDate } from '../../common/utils';
 import { logger as defaultLogger } from '../logger';
 import { CustomDocument } from '../../common/interfaces/dbInterfaces';
 import { dbCatch, iterate } from '../db';
-import { OptimizedCache } from '../../common/utilClasses';
+import { OptimizedCache, PromiseQueue } from '../../common/utilClasses';
 import { MINUTE, WEEK } from '../../common/constants';
 
 const tickInterval = 1000;
@@ -42,6 +42,7 @@ export class LiveList<T extends CustomDocument> {
 	private timeout: any;
 	private fieldsString: string;
 	private fetchNext: FetchNext<T>;
+	private promiseQueue = new PromiseQueue<T>();
 	constructor(
 		private model: Model<any>,
 		private config: LiveListConfig<T>,
@@ -53,7 +54,9 @@ export class LiveList<T extends CustomDocument> {
 		this.fieldsString = config.fields.join(' ');
 		(global as any).liveList ||= [];
 		(global as any).liveList.push(this);
-		this.fetchNext = fetchNext || (async (id: string) => await this.model.findById(id, this.fieldsString).lean().exec()) as any;
+		this.fetchNext = fetchNext || (async (id: string) => {
+			return await this.promiseQueue.enqueue(id, () => this.model.findById(id, this.fieldsString).lean().exec() as any);
+		});
 	}
 	get loaded() {
 		return this.finished;
@@ -146,6 +149,7 @@ export class LiveList<T extends CustomDocument> {
 
 		if (item) {
 			listener(id, this.config.clean(item));
+			this.cache.lock(item._id);
 		} else if (this.config.onSubscribeToMissing) {
 			this.add(this.config.onSubscribeToMissing(id));
 		}
@@ -154,6 +158,9 @@ export class LiveList<T extends CustomDocument> {
 			unsubscribe: () => {
 				const listeners = this.listeners.get(id) || [];
 				removeItem(listeners, listener);
+				if (item) {
+					this.cache.unlock(item._id);
+				}
 
 				if (listeners.length === 0) {
 					this.listeners.delete(id);
