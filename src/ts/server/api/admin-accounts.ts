@@ -1,8 +1,9 @@
 import { noop, uniq, fromPairs } from 'lodash';
 import { AccountCounters, Dict } from '../../common/interfaces/interfaces';
 import {
-	AccountState, FindAccountQuery, FindAccountResult, AdminCache, AdminCacheEntry,
-	DBQueryResults
+	AccountState, FindAccountQuery, AdminCache, AdminCacheEntry,
+	DBQueryResults,
+	Pagination
 } from '../../common/interfaces/adminInterfaces';
 import {
 	AccountUpdate, IAccount, Account
@@ -13,10 +14,9 @@ import { updateAccount, findAccountSafe, findAccount, Account as dbAccount } fro
 import { accountChanged } from '../internal';
 import { MINUTE } from '../../common/constants';
 import { fromNow, includes, arraysEqual } from '../../common/utils';
-import { isMuted, isShadowed, emailName } from '../../common/admin/adminUtils';
+import { isMuted, isShadowed, emailName, ADMIN_ACCOUNT_FIELDS } from '../../common/admin/adminUtils';
 import { AdminService } from '../services/adminService';
 import { UpdateQuery } from 'mongoose';
-import { AccountSearcherStore } from '../dbSearcher/searchBase';
 import { AccountsSearcher } from '../dbSearcher/accountsSearcher';
 
 const banLogLimit = 10;
@@ -147,7 +147,7 @@ function isValidCache<T>(entry: AdminCacheEntry<T>, query: string, duration: num
 
 export async function findAccounts(
 	cache: AdminCache, service: AdminService, { search, showOnly, not, page, itemsPerPage, force }: FindAccountQuery
-): Promise<FindAccountResult> {
+): Promise<Pagination<string>> {
 	const query = JSON.stringify({ search, showOnly, not });
 
 	let found: DBQueryResults<Account>;
@@ -159,11 +159,9 @@ export async function findAccounts(
 	if (cache.findAccounts && isValidCache(cache.findAccounts, query, 5 * MINUTE) && cache.findAccounts.result.page === page && cache.findAccounts.result.itemsPerPage === itemsPerPage) {
 		found = cache.findAccounts.result;
 	} else {
-		found = await filterAccounts({
-			add: acc => {
-				service.accounts.onUpdate(acc, false);
-				return acc;
-			}
+		found = await filterAccounts(acc => {
+			service.accounts.onUpdate(acc, false);
+			return acc;
 		}, search, page, itemsPerPage, showOnly, not);
 		cache.findAccounts = {
 		 	query,
@@ -173,9 +171,9 @@ export async function findAccounts(
 	}
 
 	return {
-		accounts: found.items.map(a => a._id),
+		items: found.items.map(a => a._id),
 		page,
-		totalItems: found.total,
+		total: found.total,
 	};
 }
 
@@ -217,8 +215,12 @@ export async function setAccountAlert(accountId: string, message: string, expire
 }
 
 
-export async function filterAccounts(accountCache: AccountSearcherStore, search: string, page: number, itemsPerPage: number, showOnly: string, not: boolean) {
-	const searcher = new AccountsSearcher(accountCache, search, page, itemsPerPage);
+export async function filterAccounts(accountCache: (acc: Account) => Account, search: string, page: number, itemsPerPage: number, showOnly: string, not: boolean) {
+	const searcher = new AccountsSearcher(ADMIN_ACCOUNT_FIELDS.join(' '), {
+		itemsPerPage,
+		page,
+		search
+	}, accountCache);
 	const items = await searcher.find();
 
 

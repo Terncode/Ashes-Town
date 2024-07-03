@@ -66,6 +66,51 @@ export class DebugArray extends FixLengthArray<number> {
 	}
 }
 
+export class SelfCleaningMap<K, V> extends Map<K, V> {
+	private timeCleaners = new Map<K, NodeJS.Timeout>();
+
+	constructor(private timeout: number, private onCleanup?: (key: K, value: V) => void) {
+	  super();
+	}
+
+	set(key: K, value: V): this {
+	  this.clearTimeout(key);
+	  this.timeCleaners.set(
+			key,
+			setTimeout(() => {
+		  const value = this.get(key);
+		  super.delete(key);
+		  this.timeCleaners.delete(key);
+		  if (value !== undefined) {
+					if (this.onCleanup) {
+			  			this.onCleanup(key, value);
+					}
+		  		}
+			}, this.timeout),
+	  );
+	  super.set(key, value);
+	  return this;
+	}
+	delete(value: K): boolean {
+	  this.clearTimeout(value);
+	  return super.delete(value);
+	}
+	clear(): void {
+	  this.timeCleaners.forEach((_, timeout) => {
+			this.clearTimeout(timeout);
+	  });
+	  super.clear();
+	}
+	private clearTimeout(key: K) {
+	  const timeout = this.timeCleaners.get(key);
+	  if (timeout) {
+			clearTimeout(timeout);
+	  }
+	  this.timeCleaners.delete(key);
+	}
+}
+
+
 export class SelfCleaningSet<V> {
 	private map = new Map<V, NodeJS.Timeout>();
 	constructor(private time = 1000) {}

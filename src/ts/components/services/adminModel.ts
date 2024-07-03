@@ -9,6 +9,8 @@ import {
 	AccountFlags,
 	AccountState, MergeAccountData, FindAccountQuery, ClearOrignsOptions, PonyIdDateName, Stats,
 	ModsEventTypes as ModEventTypes, WorldPerfStats, SupporterFlags, CharacterStateEx,
+	Pagination,
+	SearchQuery,
 } from '../../common/interfaces/adminInterfaces';
 import { ClientAdminActions } from '../../client/clientAdminActions';
 import { LiveCollection, Options as LiveCollectionOptions } from './liveCollection';
@@ -30,15 +32,11 @@ import { AdminTabCommunicatorService } from './adminTabCommunicator';
 import { customConfirm } from '../../client/popups/confirm';
 import { BsModalService } from 'ngx-bootstrap/modal';
 import { AdminState, IAdminServerActions } from '../../common/interfaces/apisInterfaces';
-import { NMMEvent, ItemCounts, Origin, OriginInfoBase, AuthUpdate, FindPonyQuery, UpdateOrigin, OriginInfo, BaseValues, Auth, Account, Character } from '../../common/interfaces/dbInterfaces';
+import { NMMEvent, ItemCounts, Origin, OriginInfoBase, AuthUpdate, UpdateOrigin, OriginInfo, BaseValues, Auth, Account, Character } from '../../common/interfaces/dbInterfaces';
 import { Settings, GameServerSettings } from '../../common/interfaces/settingsInterfaces';
 
 let initializedSprites = false;
 
-interface FindPoniesResult {
-	items: string[];
-	totalCount: number;
-}
 interface ModEvents {
 	'Mod-Suspicious': NMMEvent[];
 	'Mod-Report': NMMEvent[];
@@ -549,7 +547,7 @@ export class AdminModel {
 	assignPony(ponyId: string, accountId: string) {
 		return this.checkError(this.server.assignPony(ponyId, accountId));
 	}
-	findPonies(query: FindPonyQuery, page: number, skipTotalCount: boolean): Promise<FindPoniesResult | undefined> {
+	findPonies(query: SearchQuery, page: number, skipTotalCount: boolean): Promise<Pagination<string> | undefined> {
 		return this.checkError(this.server.findPonies(query, page, skipTotalCount));
 	}
 	removePoniesAboveLimit(account: string) {

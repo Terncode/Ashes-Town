@@ -338,19 +338,17 @@ export interface Duplicate extends DuplicateBase {
 	account: Account;
 }
 
-export interface FindAccountQuery {
-	search: string;
+export interface FindAccountQuery extends SearchQuery {
 	showOnly: string;
-	not: boolean;
-	page: number;
-	itemsPerPage: number;
 	force?: boolean;
+	not: boolean;
 }
 
-export interface FindAccountResult {
-	accounts: string[];
+export interface SearchQuery {
+	search: string;
 	page: number;
-	totalItems: number;
+	itemsPerPage: number;
+	sort?: string;
 }
 
 export interface AdminCacheEntry<T> {
@@ -447,12 +445,15 @@ export interface IAdminStatus {
 }
 
 
-export interface DBQueryResults<T> {
-	page: number;
+export interface DBQueryResults<T> extends Pagination<T> {
 	itemsPerPage: number;
+}
+export interface Pagination<T> {
+	page: number;
 	total: number;
 	items: T[];
 }
+
 
 /*
 	Polyfilled mongoose types.

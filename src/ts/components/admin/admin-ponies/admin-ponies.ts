@@ -5,10 +5,15 @@ import { faSync, faFilter, faTrash, faComment, faSpinner } from '../../../client
 import { cloneDeep, delay } from '../../../common/utils';
 import { BsModalService } from 'ngx-bootstrap/modal';
 import { customConfirm } from '../../../client/popups/confirm';
-import { Character, FindPonyQuery } from '../../../common/interfaces/dbInterfaces';
+import { Character } from '../../../common/interfaces/dbInterfaces';
+import { SearchQuery } from '../../../common/interfaces/adminInterfaces';
 
 let currentPage = 1;
-let query: FindPonyQuery = {};
+let query: SearchQuery = {
+	itemsPerPage: 20,
+	page: 1,
+	search: '',
+};
 
 @Component({
 	selector: 'admin-ponies',
@@ -23,9 +28,9 @@ export class AdminPonies implements OnInit {
 	readonly commentIcon = faComment;
 	items?: string[];
 	itemsPerPage = 20;
-	query: FindPonyQuery = {};
+	query: SearchQuery = cloneDeep(query);
 	loading = false;
-	private lastQuery: FindPonyQuery = {};
+	private lastQuery: SearchQuery = cloneDeep(query);
 	private totalCount?: number;
 	private execSearch = debounce(() => this.fetchPonies(false), 1000);
 	constructor(private model: AdminModel, private modalService: BsModalService) {
@@ -38,16 +43,16 @@ export class AdminPonies implements OnInit {
 	}
 	set search(value: string | undefined) {
 		if (query.search !== value) {
-			query.search = value;
+			query.search = value || '';
 			this.execSearch();
 		}
 	}
 	get orderBy() {
-		return query.orderBy;
+		return query.sort;
 	}
 	set orderBy(value: string | undefined) {
-		if (query.orderBy !== value) {
-			query.orderBy = value;
+		if (query.sort !== value) {
+			query.sort = value;
 			this.execSearch();
 		}
 	}
@@ -64,7 +69,7 @@ export class AdminPonies implements OnInit {
 		if (this.model.connected) {
 			this.fetchPonies(false);
 		}
-		query.orderBy = '-lastUsed';
+		query.sort = '-lastUsed';
 	}
 	refresh() {
 		this.fetchPonies(false);
@@ -87,7 +92,7 @@ export class AdminPonies implements OnInit {
 			.then(result => {
 				if (result) {
 					if (!skipTotalCount) {
-						this.totalCount = result.totalCount;
+						this.totalCount = result.total;
 					}
 
 					this.items = result.items;

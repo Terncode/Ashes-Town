@@ -108,8 +108,8 @@ export class AdminAccounts implements OnInit {
 			force,
 		}).then(result => {
 			if (result && result.page === (this.currentPage - 1)) {
-				this.totalItems = result.totalItems;
-				this.itemsOnPageIds = result.accounts;
+				this.totalItems = result.total;
+				this.itemsOnPageIds = result.items;
 				this.loading = false;
 			}
 		});

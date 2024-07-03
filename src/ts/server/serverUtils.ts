@@ -208,32 +208,6 @@ export function handlePromiseDefault(promise: Promise<any>, errorHandler: any = 
 	Promise.resolve(promise).catch(errorHandler);
 }
 
-export function cached<TResult, T extends Function>(func: T, cacheTimeout = 1000): T & { clear(...args: any[]): void; } {
-	const cacheMap = new Map<string, { timeout: any; result: TResult; }>();
-
-	const cachedFunc: any = (...args: any[]) => {
-		const cacheKey = JSON.stringify(args);
-		const cache = cacheMap.get(cacheKey);
-
-		if (cache) {
-			clearTimeout(cache.timeout);
-			cache.timeout = setTimeout(() => cacheMap.delete(cacheKey), cacheTimeout);
-			return cache.result;
-		} else {
-			const result = func(...args);
-			const timeout = setTimeout(() => cacheMap.delete(cacheKey), cacheTimeout);
-			cacheMap.set(cacheKey, { result, timeout });
-			return result;
-		}
-	};
-
-	cachedFunc.clear = (...args: any[]) => {
-		cacheMap.delete(JSON.stringify(args));
-	};
-
-	return cachedFunc;
-}
-
 export function spawnGhoul(args: {
 		world: World,
 		map: ServerMap,

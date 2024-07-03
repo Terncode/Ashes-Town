@@ -4,11 +4,13 @@ import { InternalCommonApi, StatsTable,
 	ClientsMapperData, Stats, CharacterStateEx, AccountDetails,
 	AccountState, AuthDetails,
 	ClearOrignsOptions, DuplicateResult, DuplicatesInfo, EndPointEvents,
-	FindAccountQuery, FindAccountResult,
+	FindAccountQuery,
 	IAdminStats, IAdminStatus, MergeAccountData,
-	ModelTypes, OriginStats, OtherStats, ClientData,  } from './adminInterfaces';
+	ModelTypes, OriginStats, OtherStats, ClientData,
+	Pagination,
+	SearchQuery,  } from './adminInterfaces';
 import { Character, Account, AccountOrigins, AccountUpdate,
-	AuthUpdate, FindPonyQuery, ItemCounts, LiveResponse, LoginStats, OriginInfo, PonyCreator, UpdateOrigin, Auth } from './dbInterfaces';
+	AuthUpdate, ItemCounts, LiveResponse, LoginStats, OriginInfo, PonyCreator, UpdateOrigin, Auth } from './dbInterfaces';
 import { GameServerSettings, GeneralSettings, ServerLiveSettings, Settings } from './settingsInterfaces';
 
 export interface InternalApi extends InternalCommonApi {
@@ -88,7 +90,7 @@ export interface IAdminServerActions {
 	getPoniesCreators(accountId: string): Promise<PonyCreator[]>;
 	getPoniesForAccount(accountId: string): Promise<Character[]>;
 	getDetailsForAccount(accountId: string): Promise<AccountDetails>;
-	findPonies(query: FindPonyQuery, page: number, skipTotalCount: boolean): Promise<{ items: string[]; totalCount: number; }>;
+	findPonies(query: SearchQuery, page: number, skipTotalCount: boolean): Promise<Pagination<string>>;
 	createPony(account: string, name: string, info: string): Promise<void>;
 	assignPony(ponyId: string, accountId: string): Promise<void>;
 	removePony(id: string): Promise<void>;
@@ -104,7 +106,7 @@ export interface IAdminServerActions {
 	removeAuth(id: string): Promise<void>;
 	// accounts
 	getAccount(id: string): Promise<Account | undefined>;
-	findAccounts(query: FindAccountQuery): Promise<FindAccountResult>;
+	findAccounts(query: FindAccountQuery): Promise<Pagination<string>>;
 	createAccount(name: string): Promise<string>;
 	getAccountsByEmails(emails: string[]): Promise<Dict<string[]>>;
 	getAccountsByOrigin(ip: string): Promise<string[]>;

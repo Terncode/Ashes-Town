@@ -7,7 +7,8 @@ import { hasRole } from '../common/accountUtils';
 import {
 	AccountState, AuthDetails, MergeAccountData,
 	FindAccountQuery, AdminCache, ClearOrignsOptions, ModelTypes, Stats,
-	CharacterState, CharacterStateEx, AuditLogAction
+	CharacterState, CharacterStateEx, AuditLogAction,
+	SearchQuery
 } from '../common/interfaces/adminInterfaces';
 import { TokenData } from './serverInterfaces';
 import { toAccountData, toPonyObjectAdmin } from './serverUtils';
@@ -45,7 +46,7 @@ import { DefinedLocalization } from '../common/localization';
 import { convertToysToNewFormat, Toy, toys, hasToyUnlocked2 } from '../common/toys';
 import { ClientAdminActionsTemplate, ClientUpdate } from '../common/clientAdminActionsTemplate';
 import { IAdminServerActions } from '../common/interfaces/apisInterfaces';
-import { IAccount, UpdateOrigin, ICharacter, PonyCreator, FindPonyQuery, AuthUpdate, AccountUpdate, AccountOrigins, OriginInfo } from '../common/interfaces/dbInterfaces';
+import { IAccount, UpdateOrigin, ICharacter, PonyCreator, AuthUpdate, AccountUpdate, AccountOrigins, OriginInfo } from '../common/interfaces/dbInterfaces';
 import { ServerConfig, Settings, GameServerSettings } from '../common/interfaces/settingsInterfaces';
 
 @Socket({
@@ -349,7 +350,7 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 		return await getAccountDetails(accountId);
 	}
 	@Method({ promise: true })
-	async findPonies(query: FindPonyQuery, page: number, _skipTotalCount: boolean) {
+	async findPonies(query: SearchQuery, page: number, _skipTotalCount: boolean) {
 		return await findPonies(query, page);
 	}
 	@Method({ promise: true })

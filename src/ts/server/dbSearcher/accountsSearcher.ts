@@ -4,14 +4,15 @@ import { Account as dbAccount } from '../db';
 import { Account } from '../../common/interfaces/dbInterfaces';
 import { FilterQuery } from 'mongoose';
 import { DBQueryResults } from '../../common/interfaces/adminInterfaces';
-import { ADMIN_ACCOUNT_FIELDS } from '../../common/admin/adminUtils';
 import { ObjectId } from 'mongodb';
 import { DAY } from '../../common/constants';
-import { DBSearcher } from './searchBase';
-
-const fields = ADMIN_ACCOUNT_FIELDS.join(' ');
+import { DBSearcher, SearchParams } from './searchBase';
 
 export class AccountsSearcher extends DBSearcher<Account> {
+	constructor(fields: string, params: SearchParams, onFound: (item: Account) => Account) {
+		super(dbAccount, fields, params, onFound);
+	}
+
 	async find() {
 		const fromNow = (days: number) => {
 			const now = new Date();
@@ -96,18 +97,6 @@ export class AccountsSearcher extends DBSearcher<Account> {
 			])
 		};
 
-		return this.performSearch(query) as  Promise<DBQueryResults<Account>>  || Promise.resolve({ items: [], total: 0 });
-	}
-	protected async performSearch(query: FilterQuery<Account>): Promise<DBQueryResults<Account> | undefined> {
-		const total = await dbAccount.countDocuments(query);
-		const items = await dbAccount.find(query, fields)
-			.limit(this.itemsPerPage)
-			.skip(this.page)
-			.lean()
-			.exec() as Account[];
-
-		const actualItems: Account[] = [];
-		this.addManyToResults(items, item => actualItems.push(item));
-		return total === 0 ? undefined : { items, total, page: this.page, itemsPerPage: this.itemsPerPage };
+		return this.performSearch(query) as Promise<DBQueryResults<Account>> || Promise.resolve({ items: [], total: 0 });
 	}
 }
