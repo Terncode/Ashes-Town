@@ -16,8 +16,8 @@ import { fromNow, includes, arraysEqual } from '../../common/utils';
 import { isMuted, isShadowed, emailName } from '../../common/admin/adminUtils';
 import { AdminService } from '../services/adminService';
 import { UpdateQuery } from 'mongoose';
-import { AccountSearcher, AccountSearcherStore } from '../accountFilter';
-
+import { AccountSearcherStore } from '../dbSearcher/searchBase';
+import { AccountsSearcher } from '../dbSearcher/accountsSearcher';
 
 const banLogLimit = 10;
 
@@ -218,7 +218,7 @@ export async function setAccountAlert(accountId: string, message: string, expire
 
 
 export async function filterAccounts(accountCache: AccountSearcherStore, search: string, page: number, itemsPerPage: number, showOnly: string, not: boolean) {
-	const searcher = new AccountSearcher(accountCache, search, page, itemsPerPage);
+	const searcher = new AccountsSearcher(accountCache, search, page, itemsPerPage);
 	const items = await searcher.find();
 
 
