@@ -292,10 +292,19 @@ export class OptimizedCache<B = any, A = any> {
 
 	private clean = () => {
 		const now = Date.now() - this.objectLifetime;
+		let i = 1;
 		for (;;) {
-			const item = this._items[this._items.length - 1];
-			if (item && item.lock <= 0 && item.lastAccessed < now) {
-				this._items.pop();
+			const item = this._items[this._items.length - i];
+			if (!item)
+				break;
+			else if (item.lock > 0) {
+				i++;
+			} else if (item && item.lastAccessed < now) {
+				const removedItem = this._items.pop()!;
+				if (i !== 1) {
+					const index = this._items.indexOf(removedItem);
+					this._items[index] = removedItem;
+				}
 				this.map.delete(this.getId(item.item));
 				this.unCncached?.(item.item);
 			} else {
