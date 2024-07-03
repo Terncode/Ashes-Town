@@ -127,14 +127,13 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	async subscribe(type: ModelTypes, id: string) {
 		const key = `${type}:${id}`;
 
-		if (this.subscriptions.has(key))
-			return;
-
 		if (type === 'ponies') {
-			if (!this.adminService.ponies.get(id)) {
-				this.adminService.ponies.fetch({ _id: id });
+			if (!this.adminService.ponies.getFromCache(id)) {
+				await this.adminService.ponies.fetch({ _id: id });
 			}
 		}
+		if (this.subscriptions.has(key))
+			return;
 
 		let subscription: Subscription | undefined;
 

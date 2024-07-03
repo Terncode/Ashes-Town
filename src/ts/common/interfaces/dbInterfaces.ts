@@ -255,11 +255,6 @@ export interface ItemCounts {
 	}
 }
 
-export interface FindPonyQuery {
-	search?: string;
-	orderBy?: string;
-}
-
 export interface AuthUpdate {
 	disabled?: boolean;
 	banned?: boolean;
