@@ -4,7 +4,7 @@ import {
 	Subscription, InventoryObject, InventoryItem
 } from './interfaces';
 import { Language } from '../localization';
-import { Account, IAccount, NMMEvent, SupporterInvite } from './dbInterfaces';
+import { Account, NMMEvent, SupporterInvite } from './dbInterfaces';
 
 export const ITEM_LIMIT = 1000;
 
@@ -360,7 +360,7 @@ export interface AdminCacheEntry<T> {
 }
 
 export interface AdminCache {
-	findAccounts?: AdminCacheEntry<DBQueryResults<IAccount>>;
+	findAccounts?: AdminCacheEntry<DBQueryResults<Account>>;
 }
 
 export interface ClearOrignsOptions {

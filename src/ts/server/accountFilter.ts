@@ -1,8 +1,7 @@
 
 import { compact, escapeRegExp } from 'lodash';
-import { Account } from './db';
-import { IAccount } from '../common/interfaces/dbInterfaces';
-import { OptimizedCache } from '../common/utilClasses';
+import { Account as dbAccount } from './db';
+import { Account } from '../common/interfaces/dbInterfaces';
 import { FilterQuery } from 'mongoose';
 import { DBQueryResults } from '../common/interfaces/adminInterfaces';
 import { ADMIN_ACCOUNT_FIELDS } from '../common/admin/adminUtils';
@@ -10,14 +9,18 @@ import { ObjectId } from 'mongodb';
 import { DAY } from '../common/constants';
 
 const fields = ADMIN_ACCOUNT_FIELDS.join(' ');
+export interface AccountSearcherStore {
+	add: (account: Account) => Account;
+}
+
 export class AccountSearcher {
-	private results: IAccount[] = [];
+	private results: Account[] = [];
 	private searcher: {
 		query: string;
 		regex: RegExp;
 	};
 
-	constructor(private accountCache: OptimizedCache<IAccount, string>, search: string, private page: number, private itemsPerPage: number ) {
+	constructor(private accountStore: AccountSearcherStore, search: string, private page: number, private itemsPerPage: number ) {
 		this.searcher = {
 			query: escapeRegExp(search),
 			regex: new RegExp(escapeRegExp(search), 'i')
@@ -88,21 +91,21 @@ export class AccountSearcher {
 			return Promise.resolve(this.performSearch({$expr: { $gte: [{ $ifNull: ['$counters.inviteLimit', 0] }, count] }}));
 		}) || this.genericSearch();
 	}
-	private async runWithPrefix(prefix: string, query: string,  action: (phrase: string) => Promise<DBQueryResults<IAccount> | undefined>) {
+	private async runWithPrefix(prefix: string, query: string,  action: (phrase: string) => Promise<DBQueryResults<Account> | undefined>) {
 		if (query.startsWith(prefix)) {
 			const actualSearch = query.substring(prefix.length);
 			return await action(actualSearch);
 		}
 		return undefined;
 	}
-	private async runWithPrefixRegex(prefix: string, query: string,  action: (regEx: RegExp) => Promise<DBQueryResults<IAccount> | undefined>) {
+	private async runWithPrefixRegex(prefix: string, query: string,  action: (regEx: RegExp) => Promise<DBQueryResults<Account> | undefined>) {
 		if (query.startsWith(prefix)) {
 			const actualSearch = query.substring(prefix.length);
 			return await action( new RegExp(escapeRegExp(actualSearch), 'i'));
 		}
 		return undefined;
 	}
-	private async runWithNumber(prefix: string, query: string,  action: (phrase: number) => Promise<DBQueryResults<IAccount> | undefined>) {
+	private async runWithNumber(prefix: string, query: string,  action: (phrase: number) => Promise<DBQueryResults<Account> | undefined>) {
 		if (query.startsWith(prefix)) {
 			const numberPart = parseInt(query.substring(prefix.length), 10);
 			if (!isNaN(numberPart)) {
@@ -113,32 +116,30 @@ export class AccountSearcher {
 	}
 
 
-	private addManyToResults(accounts: (IAccount | undefined | null)[], added: (acc: IAccount) => void) {
+	private addManyToResults(accounts: (Account | undefined | null)[], added: (acc: Account) => void) {
 		for (const account of accounts) {
 			const acc = this.addToResults(account);
-			if (acc) {
+			if (acc)
 				added(acc);
-			}
 		}
 	}
 
-	private addToResults(account: IAccount | undefined | null) {
+	private addToResults(account: Account | undefined | null) {
 		if (!account) return undefined;
 		const cachedAccount = this.results.find(a => a._id.toString() === account._id.toString());
 		if (cachedAccount) {
 			return cachedAccount;
 		} else {
 			this.results.push(account);
-			this.accountCache.add(account);
-			return account;
+			return this.accountStore.add(account);
 		}
 	}
 
-	private async genericSearch(): Promise<DBQueryResults<IAccount>> {
+	private async genericSearch(): Promise<DBQueryResults<Account>> {
 		const isValidObjectId = ObjectId.isValid(this.searcher.query) && /^[a-fA-F0-9]{24}$/.test(this.searcher.query);
   		const searchById = isValidObjectId ? new ObjectId(this.searcher.query) : this.searcher.query;
 
-		const query: FilterQuery<IAccount> = {
+		const query: FilterQuery<Account> = {
 			$or: compact([
 				isValidObjectId ? { _id: searchById } : null,
 				{ name: { $regex: this.searcher.regex } },
@@ -160,19 +161,18 @@ export class AccountSearcher {
 			])
 		};
 
-		return this.performSearch(query) as  Promise<DBQueryResults<IAccount>>  || Promise.resolve({ items: [], total: 0 });
+		return this.performSearch(query) as  Promise<DBQueryResults<Account>>  || Promise.resolve({ items: [], total: 0 });
 	}
-	private async performSearch(query: FilterQuery<IAccount>): Promise<DBQueryResults<IAccount> | undefined> {
-		const total = await Account.countDocuments(query);
-		const items = await Account.find(query, fields)
+	private async performSearch(query: FilterQuery<Account>): Promise<DBQueryResults<Account> | undefined> {
+		const total = await dbAccount.countDocuments(query);
+		const items = await dbAccount.find(query, fields)
 			.limit(this.itemsPerPage)
 			.skip(this.page)
 			.lean()
-			.exec() as IAccount[];
+			.exec() as Account[];
 
-		const actualItems: IAccount[] = [];
+		const actualItems: Account[] = [];
 		this.addManyToResults(items, item => actualItems.push(item));
 		return total === 0 ? undefined : { items, total, page: this.page, itemsPerPage: this.itemsPerPage };
 	}
-
 }

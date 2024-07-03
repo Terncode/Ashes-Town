@@ -5,19 +5,18 @@ import {
 	DBQueryResults
 } from '../../common/interfaces/adminInterfaces';
 import {
-	AccountUpdate, IAccount
+	AccountUpdate, IAccount, Account
 } from '../../common/interfaces/dbInterfaces';
 
 import { checkIfNotAdmin } from '../accountUtils';
-import { updateAccount, findAccountSafe, findAccount, Account } from '../db';
+import { updateAccount, findAccountSafe, findAccount, Account as dbAccount } from '../db';
 import { accountChanged } from '../internal';
 import { MINUTE } from '../../common/constants';
 import { fromNow, includes, arraysEqual } from '../../common/utils';
 import { isMuted, isShadowed, emailName } from '../../common/admin/adminUtils';
 import { AdminService } from '../services/adminService';
 import { UpdateQuery } from 'mongoose';
-import { OptimizedCache } from '../../common/utilClasses';
-import { AccountSearcher } from '../accountFilter';
+import { AccountSearcher, AccountSearcherStore } from '../accountFilter';
 
 
 const banLogLimit = 10;
@@ -151,7 +150,7 @@ export async function findAccounts(
 ): Promise<FindAccountResult> {
 	const query = JSON.stringify({ search, showOnly, not });
 
-	let found: DBQueryResults<IAccount>;
+	let found: DBQueryResults<Account>;
 
 	if (force) {
 		cache.findAccounts = undefined;
@@ -160,7 +159,12 @@ export async function findAccounts(
 	if (cache.findAccounts && isValidCache(cache.findAccounts, query, 5 * MINUTE) && cache.findAccounts.result.page === page && cache.findAccounts.result.itemsPerPage === itemsPerPage) {
 		found = cache.findAccounts.result;
 	} else {
-		found = await filterAccounts(service.accounts.cache as unknown as OptimizedCache<IAccount>, search, page, itemsPerPage, showOnly, not);
+		found = await filterAccounts({
+			add: acc => {
+				service.accounts.onUpdate(acc, false);
+				return acc;
+			}
+		}, search, page, itemsPerPage, showOnly, not);
 		cache.findAccounts = {
 		 	query,
 		 	result: found,
@@ -169,7 +173,7 @@ export async function findAccounts(
 	}
 
 	return {
-		accounts: found.items.map(a => a._id.toString()),
+		accounts: found.items.map(a => a._id),
 		page,
 		totalItems: found.total,
 	};
@@ -209,11 +213,11 @@ export async function removeAccount(service: AdminService, accountId: string) {
 
 export async function setAccountAlert(accountId: string, message: string, expires: Date) {
 	const update = message ? { alert: { message, expires } } : { $unset: { alert: 1 } };
-	await Account.updateOne({ _id: accountId }, update).exec();
+	await dbAccount.updateOne({ _id: accountId }, update).exec();
 }
 
 
-export async function filterAccounts(accountCache: OptimizedCache<IAccount, string>, search: string, page: number, itemsPerPage: number, showOnly: string, not: boolean) {
+export async function filterAccounts(accountCache: AccountSearcherStore, search: string, page: number, itemsPerPage: number, showOnly: string, not: boolean) {
 	const searcher = new AccountSearcher(accountCache, search, page, itemsPerPage);
 	const items = await searcher.find();
 

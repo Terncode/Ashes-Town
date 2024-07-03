@@ -50,8 +50,9 @@ export class LiveList<T extends CustomDocument> {
 	) {
 		this.cache = new OptimizedCache<T, string>(this.getId, MINUTE);
 		this.fieldsString = config.fields.join(' ');
-
-		this.fetchNext = fetchNext || ((id: string) => this.model.findById(id, this.fieldsString).lean()) as any;
+		(global as any).liveList ||= [];
+		(global as any).liveList.push(this);
+		this.fetchNext = fetchNext || (async (id: string) => await this.model.findById(id, this.fieldsString).lean().exec()) as any;
 	}
 	get loaded() {
 		return this.finished;
@@ -176,7 +177,7 @@ export class LiveList<T extends CustomDocument> {
 	async update() {
 		await this.internalUpdate({ updatedAt: { $gt: this.timestamp } }, false);
 	}
-	private onUpdate(update: any, fetching: boolean, onAdded?: () => void) {
+	onUpdate(update: any, fetching: boolean, onAdded?: () => void) {
 		const applyUpdate = this.config.onUpdate || Object.assign;
 		try {
 			fixDocumentId(update);
