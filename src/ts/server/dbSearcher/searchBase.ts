@@ -21,7 +21,7 @@ export abstract class DBSearcher<A> {
 		const items = await this.model.find(query, this.fields)
 			.limit(this.itemsPerPage)
 			.sort(this.sort || 'createdAt')
-			.skip(this.page)
+			.skip(this.page * this.itemsPerPage)
 			.lean()
 			.exec() as A[];
 
