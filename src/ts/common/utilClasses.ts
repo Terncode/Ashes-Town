@@ -198,6 +198,7 @@ export interface OptimizedCacheObject<T> {
 	item: T;
 	lastAccessed: number;
 	access: number;
+	lock: number;
 }
 
 
@@ -207,7 +208,7 @@ export class OptimizedCache<B = any, A = any> {
 	private map = new Map<A, number>;
 
 	private intervals: NodeJS.Timeout;
-	constructor(private getId: (obj: B) => A, private objectLifetime: number) {
+	constructor(private getId: (obj: B) => A, private objectLifetime: number, private unCncached?: (item: B) => void) {
 		this.intervals = setInterval(this.clean, objectLifetime);
 		//this.intervals = setInterval(this.optimize, optimizationTime);
 	}
@@ -229,12 +230,34 @@ export class OptimizedCache<B = any, A = any> {
 		}
 		return undefined;
 	}
+	lock(identity: A) {
+		const index = this.map.get(identity);
+		if (index !== undefined) {
+			const object = this._items[index]!;
+			if (object) {
+				object.lastAccessed = Date.now();
+				object.lock++;
+				this.swapIfNeeded(index);
+			}
+		}
+	}
+	unlock(identity: A) {
+		const index = this.map.get(identity);
+		if (index !== undefined) {
+			const object = this._items[index]!;
+			if (object) {
+				object.lastAccessed = Date.now();
+				object.lock--;
+				this.swapIfNeeded(index);
+			}
+		}
+	}
 
 	add(object: B, lastAccessed = Date.now()) {
 		const id = this.getId(object);
 		const exist = this.map.has(id);
 		if (!exist) {
-			const index = this._items.push({ item: object, lastAccessed, access: 0 });
+			const index = this._items.push({ item: object, lastAccessed, access: 0, lock: 0 });
 			this.map.set(id, index);
 		}
 	}
@@ -271,9 +294,10 @@ export class OptimizedCache<B = any, A = any> {
 		const now = Date.now() - this.objectLifetime;
 		for (;;) {
 			const item = this._items[this._items.length - 1];
-			if (item && item.lastAccessed < now) {
+			if (item && item.lock <= 0 && item.lastAccessed < now) {
 				this._items.pop();
 				this.map.delete(this.getId(item.item));
+				this.unCncached?.(item.item);
 			} else {
 				break;
 			}
@@ -282,6 +306,28 @@ export class OptimizedCache<B = any, A = any> {
 
 	get items(): Readonly<Readonly<OptimizedCacheObject<B>>[]> {
 		return this._items;
+	}
+}
+
+export class PromiseQueue<T> {
+	private map = new Map<string, Promise<T>>();
+
+	enqueue(id: string, fn: () => Promise<T>) {
+		const existing = this.map.get(id);
+		if (existing)
+			return existing;
+
+		const promise = new Promise<T>((resolve, reject) => {
+			fn().then(data => {
+				resolve(data);
+			}).catch(error => {
+				reject(error);
+			}).finally(() => {
+				this.map.delete(id);
+			});
+		});
+		this.map.set(id, promise);
+		return promise;
 	}
 }
 
