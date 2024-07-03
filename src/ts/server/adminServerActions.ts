@@ -134,9 +134,7 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 			return;
 
 		let subscription: Subscription | undefined;
-		if (type.startsWith('account')) {
-			await this.subscriptionQueue.enqueue(id, () => this.adminService.accounts.get(id) as Promise<IAccount | undefined>);
-		}
+
 		if (type === 'accountAuths') {
 			subscription = await this.adminService.subscribeToAccountAuths(id, update => this.pushUpdate(type, id, update));
 		} else if (type === 'accountOrigins') {
@@ -144,9 +142,6 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 		} else if (type === 'accountPonies') {
 			subscription = await this.adminService.subscribeToAccountPonies(id, update => this.pushUpdate(type, id, update));
 		} else if (type in this.adminService) {
-			if (!this.adminService[type].getFromCache(id)) {
-				await this.adminService[type].fetch({ _id: id });
-			}
 			subscription = await this.adminService[type].subscribe(id, (id, update) => this.pushUpdate(type, id, update));
 		} else {
 			throw new Error(`Invalid model type (${type})`);
