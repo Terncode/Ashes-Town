@@ -23,6 +23,7 @@ export interface LiveListConfig<T> {
 	onDelete?: (item: T) => void;
 	onFinished?: () => void;
 	onAddedOrUpdated?: () => void;
+	onUncache?: (item: T) => void;
 }
 
 function fixDocumentId<T extends CustomDocument>(item: T) {
@@ -48,7 +49,7 @@ export class LiveList<T extends CustomDocument> {
 		private logger = defaultLogger,
 		fetchNext?: FetchNext<T>,
 	) {
-		this.cache = new OptimizedCache<T, string>(this.getId, MINUTE);
+		this.cache = new OptimizedCache<T, string>(this.getId, MINUTE, this.config.onUncache);
 		this.fieldsString = config.fields.join(' ');
 		(global as any).liveList ||= [];
 		(global as any).liveList.push(this);
@@ -72,7 +73,12 @@ export class LiveList<T extends CustomDocument> {
 	getFromCache(id: string) {
 		return this.cache.get(id);
 	}
-
+	lock(id: string) {
+		this.cache.lock(id);
+	}
+	unlock(id: string) {
+		this.cache.unlock(id);
+	}
 	async get(id: string): Promise<T | undefined> {
 		const object = this.getFromCache(id);
 		if (object) {
@@ -171,8 +177,14 @@ export class LiveList<T extends CustomDocument> {
 			}
 		}
 	}
-	async fetch(search: any) {
-		await this.internalUpdate(search, true);
+	async fetch(search: any): Promise<T[]> {
+		const items = await this.model.find(search, this.fieldsString).lean().exec();
+		for (const item of items) {
+			if (!this.getFromCache(item._id as string)) {
+				this.onUpdate(item, false);
+			}
+		}
+		return items;
 	}
 	async update() {
 		await this.internalUpdate({ updatedAt: { $gt: this.timestamp } }, false);
@@ -204,7 +216,7 @@ export class LiveList<T extends CustomDocument> {
 		}
 	}
 
-	private async internalUpdate(search: any, fetching: boolean) {
+	private async internalUpdate(search: any, fetching: boolean,) {
 		const query = this.model.find(search, this.fieldsString);
 		let addedOrUpdated = false;
 		await iterate(query.lean(), update => this.onUpdate(update, fetching, () => addedOrUpdated = true));

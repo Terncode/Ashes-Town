@@ -48,6 +48,7 @@ import { ClientAdminActionsTemplate, ClientUpdate } from '../common/clientAdminA
 import { IAdminServerActions } from '../common/interfaces/apisInterfaces';
 import { IAccount, UpdateOrigin, ICharacter, PonyCreator, AuthUpdate, AccountUpdate, AccountOrigins, OriginInfo } from '../common/interfaces/dbInterfaces';
 import { ServerConfig, Settings, GameServerSettings } from '../common/interfaces/settingsInterfaces';
+import { PromiseQueue } from '../common/utilClasses';
 
 @Socket({
 	id: 'admin',
@@ -60,6 +61,8 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	private account: IAccount;
 	private cache: AdminCache = {};
 	private subscriptions = new Map<string, Subscription>();
+	private subscriptionQueue = new PromiseQueue<IAccount | undefined>();
+
 	constructor(
 		private client: ClientAdminActionsTemplate & ClientExtensions,
 		private server: ServerConfig,
@@ -127,16 +130,13 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	async subscribe(type: ModelTypes, id: string) {
 		const key = `${type}:${id}`;
 
-		if (type === 'ponies') {
-			if (!this.adminService.ponies.getFromCache(id)) {
-				await this.adminService.ponies.fetch({ _id: id });
-			}
-		}
 		if (this.subscriptions.has(key))
 			return;
 
 		let subscription: Subscription | undefined;
-
+		if (type.startsWith('account')) {
+			await this.subscriptionQueue.enqueue(id, () => this.adminService.accounts.get(id) as Promise<IAccount | undefined>);
+		}
 		if (type === 'accountAuths') {
 			subscription = await this.adminService.subscribeToAccountAuths(id, update => this.pushUpdate(type, id, update));
 		} else if (type === 'accountOrigins') {
@@ -144,6 +144,9 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 		} else if (type === 'accountPonies') {
 			subscription = await this.adminService.subscribeToAccountPonies(id, update => this.pushUpdate(type, id, update));
 		} else if (type in this.adminService) {
+			if (!this.adminService[type].getFromCache(id)) {
+				await this.adminService[type].fetch({ _id: id });
+			}
 			subscription = await this.adminService[type].subscribe(id, (id, update) => this.pushUpdate(type, id, update));
 		} else {
 			throw new Error(`Invalid model type (${type})`);

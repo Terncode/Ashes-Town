@@ -20,12 +20,14 @@ import { NMMEvent, Account, Auth, Character, ItemCounts,
 	Origin, OriginInfo, OriginInfoBase, OriginRef } from '../../common/interfaces/dbInterfaces';
 
 function addAuthToAccount(account: Account, auth: Auth, log: string) {
-	const existingAuth = account.auths!.find(a => a._id === auth._id);
+	if (account.auths) {
+		const existingAuth = account.auths!.find(a => a._id === auth._id);
 
-	if (existingAuth) { // TODO: remove
-		console.log('duplicate auth', auth._id, 'to', account._id, log);
-	} else {
-		account.authsList!.pushOrdered(auth, compareAuths);
+		if (existingAuth) { // TODO: remove
+			console.log('duplicate auth', auth._id, 'to', account._id, log);
+		} else {
+			account.authsList!.pushOrdered(auth, compareAuths);
+		}
 	}
 }
 
@@ -36,7 +38,10 @@ function pushUnique<T>(list: T[], item: T) {
 }
 
 function removeAuthFromAccount(account: Account, auth: Auth) {
-	return account.authsList!.remove(auth);
+	if (account.authsList) {
+		return account.authsList!.remove(auth);
+	}
+	return false;
 }
 
 function addPonyToAccount(account: Account, pony: Character) {
@@ -97,10 +102,15 @@ export class AdminService {
 				account.origins = (account.origins || []).map(o => ({ ip: o.ip, country: o.country, last: o.last }));
 			},
 			onAdd: account => {
-				account.auths = [];
 				// account.ponies = [];
 				account.originsRefs = [];
-				account.authsList = new ObservableList(account.auths!, a => a._id);
+
+				this.auths.fetch({account: account._id }).then(auths => {
+					for (const auth of auths) {
+						this.auths.lock(auth._id);
+						account.auths!.push(auth);
+					}
+				}).catch(db.dbCatch);
 
 				if (account.lastBrowserId) {
 					this.addBrowserIdToMap(account.lastBrowserId, account);
@@ -116,6 +126,7 @@ export class AdminService {
 				this.updateOriginRefs(account);
 				this.accountsForPotentialDuplicatesCheck.push(account);
 			},
+			onUncache: this.cleanAccountUpLocks,
 			onUpdate: (oldAccount, newAccount) => {
 				if (oldAccount.emails) {
 					for (const e of oldAccount.emails) {
@@ -169,9 +180,9 @@ export class AdminService {
 				this.assignItems(this.unassignedPonies, addPonyToAccount);
 			},
 			onDelete: account => {
+				this.cleanAccountUpLocks(account);
 				account.origins = [];
 				this.updateOriginRefs(account);
-
 				if (account.emails) {
 					for (const email of account.emails) {
 						this.removeEmailFromMap(email, account);
@@ -233,10 +244,10 @@ export class AdminService {
 					pony.account = accountId(pony.account.toString());
 				}
 			},
-			ignore: async pony => {
-				const account = await this.accounts.get(pony.account);
-				return account === undefined || account.ponies === undefined;
-			},
+			// ignore: async pony => {
+			// 	const account = await this.accounts.get(pony.account);
+			// 	return account === undefined || account.ponies === undefined ? false : true;
+			// },
 			onAdd: pony => {
 				this.assignAccount(pony, this.unassignedPonies, account => addPonyToAccount(account, pony));
 			},
@@ -281,6 +292,16 @@ export class AdminService {
 	get loaded() {
 		return this.accounts.loaded && this.origins.loaded && this.auths.loaded;
 	}
+	cleanAccountUpLocks = (account: Account) => {
+		const keys = ['auths', 'ponies', 'origins'] as const;
+		for (const key of keys) {
+			if (account[key]) {
+				for (const obj of account[key]!) {
+					this[key].unlock((obj as { _id: string })._id);
+				}
+			}
+		}
+	};
 	removedItem(type: 'events' | 'ponies' | 'accounts' | 'auths' | 'origins', id: string) {
 		if (type === 'accounts') {
 			this.accounts.removed(id);
@@ -321,6 +342,16 @@ export class AdminService {
 		const account = await this.accounts.get(accountId);
 
 		if (account) {
+			if (!account.auths) {
+				const auths = await this.auths.fetch({ account: account._id });
+				account.auths = auths;
+				for (const auth of auths) {
+					this.auths.lock(auth._id);
+				}
+			}
+			if (!account.authsList) {
+				account.authsList = new ObservableList(account.auths, a => a._id);
+			}
 			return account.authsList!.subscribe(listener);
 		} else {
 			return undefined;
@@ -345,8 +376,11 @@ export class AdminService {
 
 		if (account) {
 			if (!account.ponies) {
-				account.ponies = this.ponies.cache.items.filter(p => p.item.account === account._id).map(e => e.item);
-				this.ponies.fetch({ account: account._id });
+				const ponies = await this.ponies.fetch({ account: account._id });
+				account.ponies = ponies;
+				for (const pony of ponies) {
+					this.ponies.lock(pony._id);
+				}
 			}
 
 			if (!account.poniesList) {
