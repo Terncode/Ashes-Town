@@ -235,7 +235,6 @@ export class OptimizedCache<B = any, A = any> {
 		if (index !== undefined) {
 			const object = this._items[index]!;
 			if (object) {
-				object.lastAccessed = Date.now();
 				object.lock++;
 				this.swapIfNeeded(index);
 			}
@@ -246,7 +245,6 @@ export class OptimizedCache<B = any, A = any> {
 		if (index !== undefined) {
 			const object = this._items[index]!;
 			if (object) {
-				object.lastAccessed = Date.now();
 				object.lock--;
 				this.swapIfNeeded(index);
 			}
@@ -257,7 +255,8 @@ export class OptimizedCache<B = any, A = any> {
 		const id = this.getId(object);
 		const exist = this.map.has(id);
 		if (!exist) {
-			const index = this._items.push({ item: object, lastAccessed, access: 0, lock: 0 });
+			const index = this._items.length;
+			this._items.push({ item: object, lastAccessed, access: 0, lock: 0 });
 			this.map.set(id, index);
 		}
 	}
@@ -265,18 +264,28 @@ export class OptimizedCache<B = any, A = any> {
 	remove(identity: A) {
 		const index = this.map.get(identity);
 		if (index !== undefined) {
-			const object = this._items[index];
-			const lastItem = this._items.pop()!;
-			this.map.delete(this.getId(object.item));
-			if (lastItem === object) {
-				this._items.pop();
-			} else {
-				this._items[index] = lastItem;
-				this.map.set(this.getId(lastItem.item), index);
+			this._remove(index);
+		}
+	}
+	private _remove(index: number) {
+		const object = this._items[index];
+		const lastItem = this._items.pop()!;
+		this.map.delete(this.getId(object.item));
+		if (lastItem !== object) {
+			this._items[index] = lastItem;
+			this.map.set(this.getId(lastItem.item), index);
+		}
+	}
+	removeIfInvalid(identity: A, now = Date.now()) {
+		const index = this.map.get(identity)!;
+		const item = this._items[index];
+		if (item) {
+			if (item.lock <= 0 && item.lastAccessed < now) {
+				this._remove(index);
+				this.unCncached?.(item.item);
 			}
 		}
 	}
-
 	private swapIfNeeded(index: number) {
 		const a = this._items[index];
 		const b = this._items[index - 1];
@@ -289,27 +298,27 @@ export class OptimizedCache<B = any, A = any> {
 			}
 		}
 	}
-
 	private clean = () => {
 		const now = Date.now() - this.objectLifetime;
 		let i = 1;
-		for (;;) {
-			const item = this._items[this._items.length - i];
-			if (!item)
-				break;
-			else if (item.lock > 0) {
+		while (i <= this._items.length) {
+			const index = this._items.length - i;
+			const item = this._items[index];
+			if (!item) break;
+			if (item.lock > 0) {
 				i++;
-			} else if (item && item.lastAccessed < now) {
-				const removedItem = this._items.pop()!;
-				if (i !== 1) {
-					const index = this._items.indexOf(removedItem);
-					this._items[index] = removedItem;
-				}
-				this.map.delete(this.getId(item.item));
+			} else if (item.lastAccessed < now) {
+				this._remove(index);
 				this.unCncached?.(item.item);
+				i = Math.max(++i, 1);
 			} else {
 				break;
 			}
+		}
+
+		const leftToRemove = this._items.filter(e => e.lastAccessed < now && e.lock > 1);
+		if (leftToRemove.length) {
+			console.log(leftToRemove);
 		}
 	};
 
