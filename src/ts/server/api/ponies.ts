@@ -12,10 +12,8 @@ import { SelfCleaningMap } from '../../common/utilClasses';
 import { DBQueryResults, Pagination, SearchQuery } from '../../common/interfaces/adminInterfaces';
 import { Character } from '../../common/interfaces/dbInterfaces';
 
-const CACHE_TIMEOUT = 10 * MINUTE;
-
+const CACHE_TIMEOUT = MINUTE * 2;
 const ponyCache = new SelfCleaningMap<string, DBQueryResults<Character>>(CACHE_TIMEOUT);
-
 
 export async function findPonies(query: SearchQuery, page: number): Promise<Pagination<string>> {
 	const key = `${query.search}:${page}`;

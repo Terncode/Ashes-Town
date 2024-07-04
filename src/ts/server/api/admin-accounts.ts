@@ -1,10 +1,6 @@
 import { noop, uniq, fromPairs } from 'lodash';
 import { AccountCounters, Dict } from '../../common/interfaces/interfaces';
-import {
-	AccountState, FindAccountQuery, AdminCache, AdminCacheEntry,
-	DBQueryResults,
-	Pagination
-} from '../../common/interfaces/adminInterfaces';
+import { AccountState, FindAccountQuery, DBQueryResults, Pagination } from '../../common/interfaces/adminInterfaces';
 import {
 	AccountUpdate, IAccount, Account
 } from '../../common/interfaces/dbInterfaces';
@@ -13,11 +9,15 @@ import { checkIfNotAdmin } from '../accountUtils';
 import { updateAccount, findAccountSafe, findAccount, Account as dbAccount } from '../db';
 import { accountChanged } from '../internal';
 import { MINUTE } from '../../common/constants';
-import { fromNow, includes, arraysEqual } from '../../common/utils';
+import { includes, arraysEqual } from '../../common/utils';
 import { isMuted, isShadowed, emailName, ADMIN_ACCOUNT_FIELDS } from '../../common/admin/adminUtils';
 import { AdminService } from '../services/adminService';
 import { UpdateQuery } from 'mongoose';
 import { AccountsSearcher } from '../dbSearcher/accountsSearcher';
+import { SelfCleaningMap } from '../../common/utilClasses';
+
+const CACHE_TIMEOUT = MINUTE * 2;
+const accountCache = new SelfCleaningMap<string, DBQueryResults<Account>>(CACHE_TIMEOUT);
 
 const banLogLimit = 10;
 
@@ -141,39 +141,30 @@ export function setAccountState(accountId: string, state: AccountState) {
 	return updateAccountAndNotify(accountId, { state });
 }
 
-function isValidCache<T>(entry: AdminCacheEntry<T>, query: string, duration: number): boolean {
-	return entry.query === query && entry.timestamp.getTime() > fromNow(-duration).getTime();
-}
-
 export async function findAccounts(
-	cache: AdminCache, service: AdminService, { search, showOnly, not, page, itemsPerPage, force }: FindAccountQuery
+	service: AdminService, { search, showOnly, not, page, itemsPerPage, force }: FindAccountQuery
 ): Promise<Pagination<string>> {
 	const query = JSON.stringify({ search, showOnly, not });
 
-	let found: DBQueryResults<Account>;
-
+	const key = `${query.search}:${page}|${itemsPerPage}`;
 	if (force) {
-		cache.findAccounts = undefined;
+		accountCache.delete(key);
 	}
 
-	if (cache.findAccounts && isValidCache(cache.findAccounts, query, 5 * MINUTE) && cache.findAccounts.result.page === page && cache.findAccounts.result.itemsPerPage === itemsPerPage) {
-		found = cache.findAccounts.result;
-	} else {
-		found = await filterAccounts(acc => {
+	let queryResult = accountCache.get(key);
+
+	if (!queryResult) {
+		queryResult = await filterAccounts(acc => {
 			service.accounts.onUpdate(acc, false);
 			return acc;
 		}, search, page, itemsPerPage, showOnly, not);
-		cache.findAccounts = {
-		 	query,
-		 	result: found,
-			timestamp: new Date(),
-		};
+		accountCache.set(key, queryResult);
 	}
 
 	return {
-		items: found.items.map(a => a._id),
-		page,
-		total: found.total,
+		items: queryResult.items.map(e => e._id.toString()),
+		page: queryResult.page,
+		total: queryResult.total,
 	};
 }
 

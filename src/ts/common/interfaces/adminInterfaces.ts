@@ -357,10 +357,6 @@ export interface AdminCacheEntry<T> {
 	timestamp: Date;
 }
 
-export interface AdminCache {
-	findAccounts?: AdminCacheEntry<DBQueryResults<Account>>;
-}
-
 export interface ClearOrignsOptions {
 	old?: boolean;
 	singles?: boolean;

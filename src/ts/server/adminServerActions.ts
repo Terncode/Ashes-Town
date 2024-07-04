@@ -6,7 +6,7 @@ import { fromNow, removeItem, formatDuration, pushUniq, isErrorAlike, getSupData
 import { hasRole } from '../common/accountUtils';
 import {
 	AccountState, AuthDetails, MergeAccountData,
-	FindAccountQuery, AdminCache, ClearOrignsOptions, ModelTypes, Stats,
+	FindAccountQuery, ClearOrignsOptions, ModelTypes, Stats,
 	CharacterState, CharacterStateEx, AuditLogAction,
 	SearchQuery
 } from '../common/interfaces/adminInterfaces';
@@ -59,7 +59,6 @@ import { SubscriptionLike } from 'rxjs';
 })
 export class AdminServerActions implements IAdminServerActions, SocketServer {
 	private account: IAccount;
-	private cache: AdminCache = {};
 	private subscriptions = new Map<string, Subscription>();
 
 	constructor(
@@ -71,12 +70,6 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 		private removedDocument: RemovedDocument,
 	) {
 		this.account = (client.tokenData as TokenData).account;
-		this.subscriptions.set('account:deleted', this.adminService.accountDeleted.subscribe(account => {
-			if (this.cache.findAccounts) {
-				const item = this.cache.findAccounts.result.items.find(a => a._id === account._id);
-				removeItem(this.cache.findAccounts.result.items, item);
-			}
-		}));
 	}
 	disconnected() {
 		this.subscriptions.forEach(subscription => subscription.unsubscribe());
@@ -463,7 +456,7 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	@Method({ promise: true })
 	async findAccounts(query: FindAccountQuery) {
 		query.page = clamp(query.page, 0, Number.MAX_SAFE_INTEGER);
-		return await findAccounts(this.cache, this.adminService, query);
+		return await findAccounts(this.adminService, query);
 	}
 	@Method({ promise: true })
 	async createAccount(name: string): Promise<string> {

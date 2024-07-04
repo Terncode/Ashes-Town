@@ -888,3 +888,4 @@ function calcSimilarity(a: string, b: string): number {
 export function isEmptyBounds(bounds: Rect) {
 	return bounds.x === 0 && bounds.y === 0 && bounds.w === 0 && bounds.h === 0;
 }
+
