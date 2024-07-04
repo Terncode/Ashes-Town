@@ -2891,3 +2891,8 @@ export enum MapPoint {
 	TrainStation,
 	Special
 }
+
+export interface TimestampData<T> {
+	date: Date;
+	data: T;
+}

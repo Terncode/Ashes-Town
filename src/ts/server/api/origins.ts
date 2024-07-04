@@ -1,14 +1,29 @@
 import * as Bluebird from 'bluebird';
 import { difference } from 'lodash';
-import { DAY } from '../../common/constants';
+import { DAY, MINUTE } from '../../common/constants';
 import { fromNow } from '../../common/utils';
 import { OriginStats, ClearOrignsOptions } from '../../common/interfaces/adminInterfaces';
-import { updateAccount } from '../db';
+import { Account as dbAccount, iterate, updateAccount } from '../db';
 import { AdminService } from '../services/adminService';
 import { Account, OriginInfo, Origin, AccountOrigins } from '../../common/interfaces/dbInterfaces';
-import { OptimizedCacheObject } from '../../common/utilClasses';
+import { Query } from 'mongoose';
+import { TimestampData } from '../../common/interfaces/interfaces';
 
-export async function getOriginStats(accounts: Readonly<Readonly<OptimizedCacheObject<Account>>[]>): Promise<OriginStats> {
+let cachedOriginStats: TimestampData<OriginStats> = {
+	date: new Date(),
+	data: {
+		uniqueOrigins: 0,
+		duplicateOrigins: 0,
+		singleOrigins: 0,
+		totalOrigins: 0,
+		totalOriginsIP4: 0,
+		totalOriginsIP6: 0,
+		distribution: [],
+	}
+};
+
+export async function collectOriginStats() {
+	let allAccounts = await dbAccount.countDocuments({});
 	let totalOrigins = 0;
 	let totalOriginsIP4 = 0;
 	let totalOriginsIP6 = 0;
@@ -17,41 +32,61 @@ export async function getOriginStats(accounts: Readonly<Readonly<OptimizedCacheO
 	const uniques = new Set<string>();
 	const duplicates = new Set<string>();
 
-	for (const account of accounts) {
-		if (account.item.origins) {
-			for (const origin of account.item.origins) {
-				totalOrigins++;
+	const origins = dbAccount.find({origins: { $elemMatch: { $exists: true } }}, 'origins').lean() as Query<Account, Account>;
 
-				if (uniques.has(origin.ip)) {
-					duplicates.add(origin.ip);
-				} else {
-					uniques.add(origin.ip);
-				}
+	await iterate(origins, ({ origins }) => {
+		for (const origin of origins) {
+			totalOrigins++;
 
-				if (origin.ip.indexOf(':') !== -1) {
-					totalOriginsIP6++;
-				} else {
-					totalOriginsIP4++;
-				}
+			if (uniques.has(origin.ip)) {
+				duplicates.add(origin.ip);
+			} else {
+				uniques.add(origin.ip);
+			}
+
+			if (origin.ip.indexOf(':') !== -1) {
+				totalOriginsIP6++;
+			} else {
+				totalOriginsIP4++;
 			}
 		}
+		allAccounts--;
 
-		const count = account.item.origins ? account.item.origins.length : 0;
+		const count = origins.length;
 
 		while (distribution.length <= count) {
 			distribution.push(0);
 		}
 
 		distribution[count]++;
-	}
+	});
+
+	distribution[0] = allAccounts;
 
 	const uniqueOrigins = uniques.size;
 	const duplicateOrigins = duplicates.size;
 	const singleOrigins = uniqueOrigins - duplicateOrigins;
 
-	return {
-		uniqueOrigins, duplicateOrigins, singleOrigins, totalOrigins, totalOriginsIP4, totalOriginsIP6, distribution
+	cachedOriginStats = {
+		date: new Date(0),
+		data: {
+			uniqueOrigins,
+			duplicateOrigins,
+			singleOrigins,
+			totalOrigins,
+			totalOriginsIP4,
+			totalOriginsIP6,
+			distribution
+		}
 	};
+	return cachedOriginStats;
+}
+
+export async function getOriginStats(): Promise<OriginStats> {
+	if (cachedOriginStats.date.getDate() > (Date.now() + MINUTE * 5)) {
+		return cachedOriginStats.data;
+	}
+	return (await collectOriginStats()).data;
 }
 
 export function removeAllOrigins(service: AdminService, accountId: string) {

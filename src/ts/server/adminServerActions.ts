@@ -295,7 +295,7 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	}
 	@Method({ promise: true })
 	async getOriginStats() {
-		return await getOriginStats(this.adminService.accounts.cache.items);
+		return await getOriginStats();
 	}
 	@Method({ promise: true })
 	async clearOrigins(count: number, andHigher: boolean, options: ClearOrignsOptions) {
