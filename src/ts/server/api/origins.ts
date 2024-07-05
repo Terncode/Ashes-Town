@@ -1,6 +1,6 @@
 import * as Bluebird from 'bluebird';
 import { difference } from 'lodash';
-import { DAY, MINUTE } from '../../common/constants';
+import { DAY } from '../../common/constants';
 import { fromNow } from '../../common/utils';
 import { OriginStats, ClearOrignsOptions } from '../../common/interfaces/adminInterfaces';
 import { Account as dbAccount, iterate, updateAccount } from '../db';
@@ -8,21 +8,12 @@ import { AdminService } from '../services/adminService';
 import { Account, OriginInfo, Origin, AccountOrigins } from '../../common/interfaces/dbInterfaces';
 import { Query } from 'mongoose';
 import { TimestampData } from '../../common/interfaces/interfaces';
+import { logServer } from '../logger';
 
-let cachedOriginStats: TimestampData<OriginStats> = {
-	date: new Date(),
-	data: {
-		uniqueOrigins: 0,
-		duplicateOrigins: 0,
-		singleOrigins: 0,
-		totalOrigins: 0,
-		totalOriginsIP4: 0,
-		totalOriginsIP6: 0,
-		distribution: [],
-	}
-};
+let cachedOriginStats: TimestampData<OriginStats> | undefined = undefined;
 
-export async function collectOriginStats() {
+export async function taskCollectOriginStats() {
+	const start = Date.now();
 	let allAccounts = await dbAccount.countDocuments({});
 	let totalOrigins = 0;
 	let totalOriginsIP4 = 0;
@@ -68,7 +59,7 @@ export async function collectOriginStats() {
 	const singleOrigins = uniqueOrigins - duplicateOrigins;
 
 	cachedOriginStats = {
-		date: new Date(0),
+		date: new Date().toISOString(),
 		data: {
 			uniqueOrigins,
 			duplicateOrigins,
@@ -79,14 +70,13 @@ export async function collectOriginStats() {
 			distribution
 		}
 	};
+
+	logServer(`[task] updatePastSupporters (${Date.now() - start}ms)`);
 	return cachedOriginStats;
 }
 
-export async function getOriginStats(): Promise<OriginStats> {
-	if (cachedOriginStats.date.getDate() > (Date.now() + MINUTE * 5)) {
-		return cachedOriginStats.data;
-	}
-	return (await collectOriginStats()).data;
+export function getOriginStats(): TimestampData<OriginStats> | undefined {
+	return cachedOriginStats;
 }
 
 export function removeAllOrigins(service: AdminService, accountId: string) {

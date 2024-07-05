@@ -2,19 +2,60 @@ import * as fs from 'fs';
 import * as moment from 'moment';
 import { eventFields, AccountDetails, OtherStats,  EndPointEvents } from '../../common/interfaces/adminInterfaces';
 import { execAsync } from '../serverUtils';
-import { Account, Origin, Event, iterate, Session, SupporterInvite as DBSupporterInvite, findAccount, ID } from '../db';
+import { Account, Origin, Event, iterate, Session, SupporterInvite as DBSupporterInvite, findAccount, ID, Auth } from '../db';
 import { servers, serverStatus, loginServers } from '../internal';
 import { encodeEvent, BaseTimes, getBaseDate, getBaseTimes } from '../adminEncoders';
 import { createLiveEndPoint, LiveEndPoint, LiveEndPointConfig } from '../liveEndPoint';
 import * as paths from '../paths';
-import { logger } from '../logger';
-import { AdminService } from '../services/adminService';
+import { logger, logServer } from '../logger';
 import { loadSettings, saveSettings } from '../settings';
-import { flatten, isErrorAlike } from '../../common/utils';
+import { flatten, isErrorAlike, removeItemFast } from '../../common/utils';
 import { AdminState, InternalLoginServerState, InternalGameServerState } from '../../common/interfaces/apisInterfaces';
-import { BaseValues, IEvent, ISession, ISupporterInvite, SupporterInvite, UpdateOrigin, UserCountStats } from '../../common/interfaces/dbInterfaces';
+import { BaseValues, IAccount, IAuth, IEvent, ISession, ISupporterInvite, SupporterInvite, UpdateOrigin, UserCountStats } from '../../common/interfaces/dbInterfaces';
 
 import { Settings, GameServerSettings } from '../../common/interfaces/settingsInterfaces';
+import { Query } from 'mongoose';
+import { TimestampData } from '../../common/interfaces/interfaces';
+
+let cacheOtherStats: TimestampData<OtherStats> | undefined = undefined;
+
+export async function taskCollectOtherStats(): Promise<TimestampData<OtherStats>> {
+	const start = Date.now();
+	let totalIgnores = 0;
+	let authsWithEmptyAccount = 0;
+	let authsWithMissingAccount = 0;
+	const accounts = Account.find({ignores: { $elemMatch: { $exists: true } }}, 'ignores').lean() as Query<IAccount, IAccount>;
+	await iterate(accounts, ({ ignores }) => {
+		totalIgnores += ignores!.length;
+	});
+	const promises: Promise<number>[] = [];
+	const auths = Auth.find({},'account').lean() as Query<IAuth, IAuth>;
+	await iterate(auths, async({ account }) => {
+		if (!account) {
+			authsWithEmptyAccount++;
+		} else {
+			const promise = Account.countDocuments({_id: account._id}).exec();
+			promises.push(promise);
+			const count = await promise;
+			removeItemFast(promises, promise);
+			if (!count) {
+				authsWithMissingAccount++;
+			}
+		}
+	});
+	await Promise.all(promises);
+	cacheOtherStats = {
+		date: new Date().toISOString(),
+		data: {
+			authsWithEmptyAccount,
+			authsWithMissingAccount,
+			totalIgnores,
+		}
+	};
+	logServer(`[task] updatePastSupporters (${Date.now() - start}ms)`);
+	return cacheOtherStats;
+}
+
 
 function encodeItems<T>(items: T[], base: BaseValues, encode: (items: T, base: BaseTimes) => any[]): any[][] {
 	const baseValues = getBaseTimes(base);
@@ -281,28 +322,8 @@ export async function getAccountDetails(accountId: ID): Promise<AccountDetails> 
 	};
 }
 
-export async function getOtherStats(service: AdminService): Promise<OtherStats> {
-	let totalIgnores = 0;
-	let authsWithEmptyAccount = 0;
-	let authsWithMissingAccount = 0;
-
-	for (const account of service.accounts.cache.items) {
-		totalIgnores += account.item.ignoresCount!;
-	}
-
-	for (const auth of service.auths.cache.items) {
-		if (!auth.item.account) {
-			authsWithEmptyAccount++;
-		} else if (!service.accounts.get(auth.item.account)) {
-			authsWithMissingAccount++;
-		}
-	}
-
-	return {
-		totalIgnores,
-		authsWithEmptyAccount,
-		authsWithMissingAccount,
-	};
+export function getOtherStats(): TimestampData<OtherStats> | undefined {
+	return cacheOtherStats;
 }
 
 export async function updateServerSettings(currentSettings: Settings, update: Partial<Settings>) {

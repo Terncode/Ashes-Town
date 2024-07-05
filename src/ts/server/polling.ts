@@ -10,8 +10,9 @@ import { servers, serverStatus, loginServers, RemovedDocument } from './internal
 import * as paths from './paths';
 import { updateSupporterInvites } from './services/supporterInvites';
 import { AdminService } from './services/adminService';
-import { clearOrigins } from './api/origins';
+import { clearOrigins, taskCollectOriginStats } from './api/origins';
 import { InternalGameServerState, InternalLoginServerState } from '../common/interfaces/apisInterfaces';
+import { taskCollectOtherStats } from './api/admin';
 
 async function clearOldIgnores() {
 	const start = Date.now();
@@ -160,3 +161,10 @@ export function startClearVeryOldOrigns(adminService: AdminService) {
 	}, DAY + 50 * MINUTE);
 }
 
+export function pollOriginsStats() {
+	return pollImmediate(() => taskCollectOriginStats(), DAY);
+}
+
+export function pollOtherStats() {
+	return pollImmediate(() => taskCollectOtherStats(), DAY);
+}

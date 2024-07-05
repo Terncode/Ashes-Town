@@ -1,4 +1,4 @@
-import { AccountCounters, AccountData, Dict, InventoryObject, PonyObject, ServerFeatureFlags } from './interfaces';
+import { AccountCounters, AccountData, Dict, InventoryObject, PonyObject, ServerFeatureFlags, TimestampData } from './interfaces';
 import { InternalCommonApi, StatsTable,
 	AccountStatus, AroundEntry, AccountParty, HidingStats,
 	ClientsMapperData, Stats, CharacterStateEx, AccountDetails,
@@ -80,8 +80,8 @@ export interface IAdminServerActions {
 	removeEvent(id: string): Promise<void>;
 	// origins
 	updateOrigin(origin: UpdateOrigin): Promise<void>;
-	getOriginStats(): Promise<OriginStats>;
-	getOtherStats(): Promise<OtherStats>;
+	getOriginStats(): Promise<TimestampData<OriginStats> | undefined>;
+	getOtherStats(): Promise<TimestampData<OtherStats> | undefined>;
 	clearOrigins(count: number, andHigher: boolean, options: ClearOrignsOptions): Promise<void>;
 	clearOriginsForAccounts(accounts: string[], options: ClearOrignsOptions): Promise<void>;
 	// characters

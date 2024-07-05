@@ -2893,6 +2893,6 @@ export enum MapPoint {
 }
 
 export interface TimestampData<T> {
-	date: Date;
+	date: string;
 	data: T;
 }

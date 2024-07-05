@@ -96,7 +96,7 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	}
 	@Method({ promise: true })
 	async getOtherStats() {
-		return await getOtherStats(this.adminService);
+		return await getOtherStats();
 	}
 	// subscribing
 	private updates: ClientUpdate[] = [];
@@ -295,7 +295,7 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	}
 	@Method({ promise: true })
 	async getOriginStats() {
-		return await getOriginStats();
+		return getOriginStats();
 	}
 	@Method({ promise: true })
 	async clearOrigins(count: number, andHigher: boolean, options: ClearOrignsOptions) {

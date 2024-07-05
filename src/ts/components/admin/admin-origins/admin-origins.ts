@@ -3,6 +3,7 @@ import { OriginStats, OtherStats } from '../../../common/interfaces/adminInterfa
 import { faSync, faEraser, faClock, faUser, faChevronDown, faSpinner } from '../../../client/icons';
 import { AdminModel } from '../../services/adminModel';
 import { RequestStats } from '../../../common/interfaces/apisInterfaces';
+import { TimestampData } from '../../../common/interfaces/interfaces';
 
 @Component({
 	selector: 'admin-origins',
@@ -15,20 +16,22 @@ export class AdminOrigins implements OnInit {
 	readonly userIcon = faUser;
 	readonly chevronDownIcon = faChevronDown;
 	readonly spinnerIcon = faSpinner;
-	stats?: OriginStats;
-	other?: OtherStats;
+	stats?: TimestampData<OriginStats> | undefined;
+	other?: TimestampData<OtherStats> | undefined;
+	ready = false;
 	requestStats: RequestStats[] = [];
 	pending = false;
 	constructor(public model: AdminModel) {
 	}
 	ngOnInit() {
-		if (this.model.connected) {
+		this.model.accountPromise.then(() => {
 			this.update();
-		}
+		});
 	}
 	update() {
 		this.model.getOriginStats().then(stats => this.stats = stats);
 		this.model.getOtherStats().then(stats => this.other = stats);
+		this.ready = true;
 	}
 	clear(count: number, andHigher = false) {
 		this.clearAll(count, andHigher, true, true, false);

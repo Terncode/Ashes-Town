@@ -41,7 +41,9 @@ import {
 	pollServers, pollDiskSpace, pollCertificateExpirationDate, startBansCleanup, pollMemoryUsage,
 	/*startMergesCleanup,*/ startStrayAuthsCleanup, startClearOldIgnores, startCollectingUsersVisitedCount,
 	startSupporterInvitesCleanup, startPotentialDuplicatesCleanup, startAccountAlertsCleanup,
-	startClearTo10Origns, startClearVeryOldOrigns, pollCpuUsage
+	startClearTo10Origns, startClearVeryOldOrigns, pollCpuUsage,
+	pollOriginsStats,
+	pollOtherStats
 } from './polling';
 import { pathTo } from './paths';
 import { liveSettings } from './liveSettings';
@@ -452,6 +454,9 @@ reloadSettings().then(() => {
 		startAccountAlertsCleanup();
 		startClearTo10Origns(adminService!);
 		startClearVeryOldOrigns(adminService!);
+
+		pollOriginsStats();
+		pollOtherStats();
 	}
 
 	if (args.admin) {
