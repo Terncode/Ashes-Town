@@ -16,7 +16,7 @@ export abstract class DBSearcher<A> {
 	public async find(): Promise<DBQueryResults<A>> {
 		throw new Error('Method not implemented');
 	}
-	protected async performSearch(query: FilterQuery<A>): Promise<DBQueryResults<A> | undefined> {
+	protected async performSearch(query: FilterQuery<A>): Promise<DBQueryResults<A>> {
 		const total = await this.model.countDocuments(query);
 		const items = await this.model.find(query, this.fields)
 			.limit(this.itemsPerPage)
@@ -27,23 +27,23 @@ export abstract class DBSearcher<A> {
 
 		const actualItems: A[] = [];
 		this.addManyToResults(items, item => actualItems.push(item));
-		return total === 0 ? undefined : { items, total, page: this.page, itemsPerPage: this.itemsPerPage };
+		return { items, total, page: this.page, itemsPerPage: this.itemsPerPage };
 	}
-	protected async runWithPrefix(prefix: string, action: (phrase: string) => Promise<DBQueryResults<A> | undefined>) {
+	protected async runWithPrefix(prefix: string, action: (phrase: string) => Promise<DBQueryResults<A>>) {
 		if (this.search.startsWith(prefix)) {
 			const actualSearch = this.search.substring(prefix.length);
 			return await action(actualSearch);
 		}
 		return undefined;
 	}
-	protected async runWithPrefixRegex(prefix: string,  action: (regEx: RegExp) => Promise<DBQueryResults<A> | undefined>) {
+	protected async runWithPrefixRegex(prefix: string,  action: (regEx: RegExp) => Promise<DBQueryResults<A>>) {
 		if (this.search.startsWith(prefix)) {
 			const actualSearch = this.search.substring(prefix.length);
 			return await action(new RegExp(escapeRegExp(actualSearch), 'i'));
 		}
 		return undefined;
 	}
-	protected async runWithNumber(prefix: string,  action: (phrase: number) => Promise<DBQueryResults<A> | undefined>) {
+	protected async runWithNumber(prefix: string,  action: (phrase: number) => Promise<DBQueryResults<A>>) {
 		if (this.search.startsWith(prefix)) {
 			const numberPart = parseInt(this.search.substring(prefix.length), 10);
 			if (!isNaN(numberPart)) {

@@ -146,7 +146,7 @@ export async function findAccounts(
 ): Promise<Pagination<string>> {
 	const query = JSON.stringify({ search, showOnly, not });
 
-	const key = `${query.search}:${page}|${itemsPerPage}`;
+	const key = `${query}:${page}|${itemsPerPage}`;
 	if (force) {
 		accountCache.delete(key);
 	}
@@ -160,7 +160,6 @@ export async function findAccounts(
 		}, search, page, itemsPerPage, showOnly, not);
 		accountCache.set(key, queryResult);
 	}
-
 	return {
 		items: queryResult.items.map(e => e._id.toString()),
 		page: queryResult.page,
