@@ -109,7 +109,8 @@ export async function clearOriginsForAccounts(service: AdminService, accounts: s
 export async function clearOrigins(
 	service: AdminService, count: number, andHigher: boolean, options: ClearOrignsOptions
 ) {
-	const origins = service.accounts.cache.items
+	// TOFIX: fix to look up from db not in cached items
+	const origins = service.accounts['cache'].items
 		.filter(a => a.item.originsRefs && (andHigher ? a.item.originsRefs.length >= count : a.item.originsRefs.length === count))
 		.map(a => getOriginsToRemove(a.item, options))
 		.filter(({ ips }) => !!ips.length);

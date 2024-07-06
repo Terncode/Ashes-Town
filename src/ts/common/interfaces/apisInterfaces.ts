@@ -8,7 +8,8 @@ import { InternalCommonApi, StatsTable,
 	IAdminStats, IAdminStatus, MergeAccountData,
 	ModelTypes, OriginStats, OtherStats, ClientData,
 	Pagination,
-	SearchQuery,  } from './adminInterfaces';
+	SearchQuery,
+	DuplicateObject,  } from './adminInterfaces';
 import { Character, Account, AccountOrigins, AccountUpdate,
 	AuthUpdate, ItemCounts, LiveResponse, LoginStats, OriginInfo, PonyCreator, UpdateOrigin, Auth } from './dbInterfaces';
 import { GameServerSettings, GeneralSettings, ServerLiveSettings, Settings } from './settingsInterfaces';
@@ -141,7 +142,7 @@ export interface IAdminServerActions {
 	getIgnoresAndIgnoredBy(accountId: string): Promise<{ ignores: string[]; ignoredBy: string[]; }>;
 	getAllDuplicatesQuickInfo(accountId: string): Promise<DuplicatesInfo>;
 	getAllDuplicates(accountId: string): Promise<DuplicateResult[]>;
-	getDuplicateEntries(force: boolean): Promise<string[]>;
+	getDuplicateEntries(force: boolean): Promise<DuplicateObject>;
 	getAccountInventory(accountId: string): Promise<InventoryObject>;
 	updateInventory(accountId: string, inventory: InventoryObject): Promise<InventoryObject>;
 	clearSessions(accountId: string): Promise<void>;

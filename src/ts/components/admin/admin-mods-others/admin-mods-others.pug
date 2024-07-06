@@ -31,12 +31,6 @@ ng-template(#duplicatesPopover)
 			button.btn.btn-sm.btn-default.ml-1((click)="openModal()" title="Delete events")
 				fa-icon.mr-1([icon]="clockIcon" size="lg")
 				| Delete events
-		.btn-group.ml-1
-			button.btn.btn-sm.btn-danger(
-				*ngIf="duplicateEntries?.length" [popover]="duplicatesPopover" placement="bottom" containerClass="popover-wide")
-				| duplicates ({{duplicateEntries.length}})
-			button.btn.btn-sm.btn-danger((click)="refreshDuplicates()" title="Refresh duplicates")
-				fa-icon([icon]="syncIcon" size="lg")
 
 	pagination(
 		[totalItems]="filtered.length" [itemsPerPage]="itemsPerPage" [maxSize]="15" [(ngModel)]="currentPage"

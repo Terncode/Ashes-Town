@@ -69,6 +69,7 @@ import { AdminCharacterEditor } from './admin-character-editor/admin-character-e
 import { PonyListRemoteItem } from './shared/pony-list-remote-item/pony-list-remote-item';
 import { AdminStats } from './admin-reports/admin-reports-perf/admin-stats';
 import { TmNgOdometerModule } from 'odometer-ngx';
+import { AdminDuplicateModal } from './admin-duplicate-modal/admin-duplicate-modal';
 
 const routesCommon: Routes = [
 	{ path: 'accounts', component: AdminAccounts },
@@ -181,6 +182,7 @@ export const routes: Routes = [
 		AdminAccountsList,
 		AdminCharacterEditor,
 		PonyListRemoteItem,
+		AdminDuplicateModal,
 		AdminStats
 	],
 	providers: [

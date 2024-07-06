@@ -1,61 +1,110 @@
 import { groupBy, uniq, compact } from 'lodash';
 import {
-	duplicatesCollector, emailName, compareDuplicates, getIdsFromNote, createDuplicateResult
+	emailName, compareDuplicates, getIdsFromNote, createDuplicateResult
 } from '../../common/admin/adminUtils';
-import { DuplicatesInfo, DuplicateResult, DuplicateInfoEntry } from '../../common/interfaces/adminInterfaces';
+import { DuplicatesInfo, DuplicateResult, DuplicateInfoEntry, DuplicateObjectEmail, DuplicateObject, DuplicateObjectAuth } from '../../common/interfaces/adminInterfaces';
 import { HOUR } from '../../common/constants';
-import { Account as DBAccount, Character, dbCatch } from '../db';
+import { Account as DBAccount, Character, Auth } from '../db';
 import { removeItem, includes, flatten } from '../../common/utils';
 import { AdminService } from '../services/adminService';
 import { Account, ICharacter, IAccount, Origin } from '../../common/interfaces/dbInterfaces';
-import { OptimizedCacheObject } from '../../common/utilClasses';
+import { ObjectId } from 'mongodb';
+import { globalReporter } from '../reporter';
 
 // get duplicate entries
 
 const DUPLICATE_TIMEOUT = 1 * HOUR;
 
-let duplicateEntries: string[] | undefined = undefined;
+let duplicateEntries: Promise<DuplicateObject> | DuplicateObject | undefined = undefined;
 let duplicateTimestamp = 0;
 
-export async function getDuplicateEntries(accounts: Readonly<Readonly<OptimizedCacheObject<Account>>[]>, force: boolean) {
+export async function getDuplicateEmails(): Promise<DuplicateObjectEmail> {
+	const result = await DBAccount.aggregate([
+		{ $unwind: '$emails' },
+		{
+			$group: {
+				_id: '$emails',
+				accounts: { $push: '$_id' },
+				count: { $sum: 1 }
+			}
+		},
+		{ $match: { count: { $gt: 1 }} },
+		{
+			$project: {
+				_id: 0,
+				email: '$_id',
+				accounts: 1
+			}
+		}]) as { accounts: ObjectId[], email: string }[];
+	return {
+		type: 'email',
+		duplicates: result.map(a => {
+			return {
+				accounts: a.accounts.map(acc => acc.toString()),
+				email: a.email,
+			};
+		})
+	};
+}
+export async function getDuplicateAuths(): Promise<DuplicateObjectAuth> {
+
+	const result = await Auth.aggregate([
+		{ $match: { url: { $ne: null }}},
+		{
+			$group: {
+				_id: '$url',
+				accounts: { $push: '$_id' },
+				count: { $sum: 1 }
+			}
+		}, {$match: {count: { $gt: 1 }}},
+		{
+			$project: {
+				_id: 0,
+				url: '$_id',
+				accounts: 1
+			}}
+	]) as { accounts: ObjectId[], url: string }[];
+
+	return {
+		type: 'auth',
+		duplicates: result.map(a => {
+			return {
+				accounts: a.accounts.map(acc => acc.toString()),
+				auth: a.url,
+			};
+		})
+	};
+}
+
+export async function getDuplicateEntries(force: boolean) {
 	if (!duplicateEntries || force || (Date.now() - duplicateTimestamp) > DUPLICATE_TIMEOUT) {
-		duplicateTimestamp = Date.now();
-		duplicateEntries = [
-			...(await getDuplicateEmails(accounts)),
-			// ...getDuplicateAuths(accounts),
-		];
+		if (duplicateEntries instanceof Promise) {
+			return await duplicateEntries;
+		}
+		let duplicateEntriesClone = duplicateEntries;
+		const promise = new Promise<DuplicateObject>(r => {
+			Promise.all([
+				getDuplicateEmails(),
+				getDuplicateAuths()
+			]).then(result => {
+				duplicateTimestamp = Date.now();
+				duplicateEntries = {
+					date: new Date().toISOString(),
+					data: result,
+				};
+				r(duplicateEntries);
+			}).catch(error => {
+				duplicateEntries = duplicateEntriesClone;
+				globalReporter.error(error, 'Failed to get duplicate entries');
+			});
+		});
+
+		duplicateEntries = promise;
 	}
 
 	return duplicateEntries;
 }
 
-export async function getDuplicateEmails(accounts: Readonly<Readonly<OptimizedCacheObject<Account>>[]>) {
-	const duplicates: string[] = [];
-	const collect = duplicatesCollector(duplicates);
-
-	await Promise.all<unknown>(accounts.map(async acc => {
-		if (acc.item.emails) {
-			await DBAccount.aggregate<Account>([
-				{
-					$match: {
-						emails: {
-							$elemMatch: { $in: acc.item.emails }
-						}
-					}
-				}
-			]).then(e => e.forEach(e => e.emails?.forEach(collect))).catch(dbCatch());
-		}
-		return Promise.resolve();
-	}));
-	return duplicates;
-}
-
-export function getDuplicateAuths(accounts: Account[]) {
-	const duplicates: string[] = [];
-	const collect = duplicatesCollector(duplicates);
-	accounts.forEach(a => a.auths !== undefined && a.auths.forEach(a => a.url && collect(a.url)));
-	return duplicates;
-}
 
 // get duplicate info
 

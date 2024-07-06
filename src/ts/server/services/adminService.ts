@@ -400,7 +400,7 @@ export class AdminService {
 			const auths = account.auths;
 			account.auths = undefined;
 			for (const auth of auths) {
-				this.auths.cache.unlock(auth._id);
+				this.auths.unlock(auth._id);
 			}
 		}
 	}

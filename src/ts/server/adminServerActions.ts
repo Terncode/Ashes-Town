@@ -767,7 +767,7 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	}
 	@Method({ promise: true })
 	async getDuplicateEntries(force: boolean) {
-		return await getDuplicateEntries(this.adminService.accounts.cache.items, force);
+		return await getDuplicateEntries(force);
 	}
 	@Method({ promise: true })
 	async resetSupporter(accountId: string) {

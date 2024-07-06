@@ -1,11 +1,14 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, TemplateRef, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { debounce } from 'lodash';
 import { AdminModel } from '../../services/adminModel';
 import { faSync, faComment, faFilter, faEraser, faSpinner } from '../../../client/icons';
 import { customPrompt } from '../../../client/popups/prompt';
-import { BsModalService } from 'ngx-bootstrap/modal';
+import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { Account } from '../../../common/interfaces/dbInterfaces';
+import { sumArray } from '../../../common/utils';
+import { isModTab } from '../../../common/admin/adminUtils';
+import { PropertyKey } from '../admin-duplicate-modal/admin-duplicate-modal';
 
 let autoRefresh = false;
 let showOnly = 'all';
@@ -18,6 +21,8 @@ let not = false;
 	templateUrl: 'admin-accounts.pug',
 })
 export class AdminAccounts implements OnInit {
+	@ViewChild('duplicateModal', { static: true }) duplicateModal!: TemplateRef<any>;
+	modalRef?: BsModalRef;
 	readonly syncIcon = faSync;
 	readonly filterIcon = faFilter;
 	readonly commentIcon = faComment;
@@ -87,6 +92,15 @@ export class AdminAccounts implements OnInit {
 	refreshDuplicates() {
 		this.model.checkDuplicateEntries(true);
 	}
+	duplicateOpen() {
+		if (this.modalRef) {
+			this.modalRef.hide();
+		}
+		this.modalRef = this.modalService.show(this.duplicateModal, { ignoreBackdropClick: false });
+	}
+	get duplicateEntriesCount() {
+		return this.duplicateEntries ? sumArray(this.duplicateEntries.data.map(e => e.duplicates.length), e => e) : 0;
+	}
 	limit(account: Account) {
 		return this.expanded.has(account._id) ? 99999 : 2;
 	}
@@ -121,5 +135,18 @@ export class AdminAccounts implements OnInit {
 			this.model.createAccount(name)
 				.then(id => this.router.navigate(['admin', 'accounts', id]));
 		}
+	}
+	onAccount(account: string) {
+		this.modalRef?.hide();
+		const path = isModTab(this.router) ? 'mods' : 'admin';
+		this.router.navigate([path, 'accounts', account]);
+	}
+	onProperty(value: PropertyKey) {
+		this.modalRef?.hide();
+		switch (value[0]) {
+			case 'email': this.search = `email:${value[1]}`; break;
+			case 'auth': this.search = `authurl:${value[1]}`; break;
+		}
+		this.refresh(true);
 	}
 }

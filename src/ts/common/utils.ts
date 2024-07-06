@@ -889,3 +889,6 @@ export function isEmptyBounds(bounds: Rect) {
 	return bounds.x === 0 && bounds.y === 0 && bounds.w === 0 && bounds.h === 0;
 }
 
+export function sumArray<T>(array: T[], number: (item: T) => number ) {
+	return array.reduce((sum, current) => sum + number(current), 0);
+}

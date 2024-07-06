@@ -1,9 +1,19 @@
+ng-template(#duplicateModal)
+	.box
+		admin-duplicate-modal(
+			(close)="modalRef.hide()"
+			(account)="onAccount($event)"
+			(property)="onProperty($event)"
+			(keydown)="$event.stopPropagation()")
+
+
 ng-template(#searchTooltip)
 	.text-left.help-tooltip
 		div: em search by:
 		div name:&lt;account_name&gt; #[em - account name]
 		div note:&lt;note_text&gt; #[em - note contents]
 		div email:&lt;email_fragment&gt; #[em - email fragment]
+		div authurl:&lt;url&gt; #[em - auth url fragment]
 		div role:&lt;role_name&gt; #[em - role]
 		div exact:&lt;name&gt; #[em - exact account name]
 		div ignores:&lt;count&gt; #[em - amount of ignores (at least)]
@@ -15,10 +25,6 @@ ng-template(#searchTooltip)
 		div locked! #[em - list accounts with locked auths]
 		div spam/swering/timeouts/limits:&lt;number&gt;
 
-ng-template(#duplicatesPopover)
-	a.text-secondary.d-block(*ngFor="let e of duplicateEntries" (click)="search = e")
-		| {{e}}
-
 .d-block.d-sm-flex
 	input.form-control.form-control-sm.admin-search(type="search" placeholder="search" [(ngModel)]="search")
 	.btn-group.btn-group-sm.ml-1
@@ -28,9 +34,10 @@ ng-template(#duplicatesPopover)
 			| auto
 	.btn-group.btn-group-sm.ml-1
 		button.btn.btn-sm.btn-danger(
-			*ngIf="duplicateEntries?.length" [popover]="duplicatesPopover" [outsideClick]="true"
-			placement="bottom" containerClass="popover-wide")
-			| Duplicates ({{duplicateEntries.length}})
+			*ngIf="duplicateEntries?.data.length"
+			(click)="duplicateOpen()"
+			placement="bottom")
+			| Duplicates ({{duplicateEntriesCount}})
 		button.btn.btn-sm.btn-danger((click)="refreshDuplicates()" title="Refresh duplicates")
 			fa-icon([icon]="syncIcon" size="lg")
 	.btn-group.btn-group-sm.ml-1(btnRadioGroup [(ngModel)]="showOnly")
@@ -49,7 +56,7 @@ ng-template(#duplicatesPopover)
 			| {{totalItems === 99999999 ? '' : totalItems}}
 		pagination(
 			[totalItems]="totalItems" [itemsPerPage]="itemsPerPage" [(ngModel)]="currentPage"
-			[maxSize]="15" [directionLinks]="false" [boundaryLinks]="true")
+			[maxSize]="7" [directionLinks]="true" [boundaryLinks]="true")
 
 table.table.table-fixed.table-striped.table-hover.table-sm
 	thead

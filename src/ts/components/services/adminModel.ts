@@ -11,6 +11,7 @@ import {
 	ModsEventTypes as ModEventTypes, WorldPerfStats, SupporterFlags, CharacterStateEx,
 	Pagination,
 	SearchQuery,
+	DuplicateObject,
 } from '../../common/interfaces/adminInterfaces';
 import { ClientAdminActions } from '../../client/clientAdminActions';
 import { LiveCollection, Options as LiveCollectionOptions } from './liveCollection';
@@ -96,7 +97,7 @@ export class AdminModel {
 		gameServers: [],
 	};
 	updated?: (list: string, added: boolean) => void; // TODO: remove this
-	duplicateEntries?: string[];
+	duplicateEntries?: DuplicateObject;
 	error?: string;
 	log = (..._: any[]) => { };
 	get loading(): boolean {
@@ -445,7 +446,7 @@ export class AdminModel {
 	}
 	checkDuplicateEntries(force = false) {
 		return this.server.getDuplicateEntries(force)
-			.then(entries => this.duplicateEntries = entries || [])
+			.then(entries => {this.duplicateEntries = entries})
 			.catch(noop);
 	}
 	stop() {

@@ -25,12 +25,6 @@ export class AdminModsOthers extends BaseEventTable {
 			return items.filter(i => (i.desc && i.desc.toLowerCase().includes(search.toLowerCase()) || (i.message && i.message.toLowerCase().includes(search.toLowerCase()) )));
 		};
 	}
-	get duplicateEntries() {
-		return this.model.duplicateEntries;
-	}
-	refreshDuplicates() {
-		this.model.checkDuplicateEntries(true);
-	}
 	openModal() {
 		this.eventModalRef = this.modalService.show(this.eventModal, { ignoreBackdropClick: true , initialState: 'Mod-Other' as EventTypes });
 	}

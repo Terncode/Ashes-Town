@@ -33,7 +33,7 @@ function fixDocumentId<T extends CustomDocument>(item: T) {
 
 type FetchNext<T> = (id: string, fieldsString: string) => Promise<T> | Promise<undefined> | Promise<null>;
 export class LiveList<T extends CustomDocument> {
-	cache: OptimizedCache<T, string>;
+	private cache: OptimizedCache<T, string>;
 
 	private listeners = new Map<string, Listener[]>();
 	private timestamp = new Date(Date.now() - WEEK);

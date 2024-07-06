@@ -1,7 +1,8 @@
 import { Types } from 'mongoose';
 import {
 	AccountSettings, AccountCounters,
-	Subscription, InventoryObject, InventoryItem
+	Subscription, InventoryObject, InventoryItem,
+	TimestampData
 } from './interfaces';
 import { Language } from '../localization';
 import { Account, NMMEvent, SupporterInvite } from './dbInterfaces';
@@ -448,6 +449,28 @@ export interface Pagination<T> {
 	page: number;
 	total: number;
 	items: T[];
+}
+
+export type DuplicateObject = TimestampData<(DuplicateObjectEmail | DuplicateObjectAuth)[]>;
+
+export interface DuplicateObjectEmail {
+	type: 'email',
+	duplicates: DuplicateTypeEmail[]
+}
+
+export interface DuplicateObjectAuth {
+	type: 'auth',
+	duplicates: DuplicateTypeAuth[]
+}
+
+export interface DuplicateTypeAuth extends DuplicateAccountIdBase {
+	auth: string;
+}
+export interface DuplicateTypeEmail extends DuplicateAccountIdBase {
+	email: string;
+}
+export interface DuplicateAccountIdBase {
+	accounts: string[];
 }
 
 
