@@ -1,10 +1,8 @@
 import * as moment from 'moment';
-import { escapeRegExp, startsWith, range, uniq, compact } from 'lodash';
-import { fromNow, toInt, hasFlag, compareDates, removeItem, includes, isNullUndefined } from '../utils';
-import { DAY } from '../constants';
+import { escapeRegExp, range, uniq, compact } from 'lodash';
+import { toInt, hasFlag, compareDates, removeItem, includes, isNullUndefined } from '../utils';
 import { SupporterFlags, BannedMuted, DuplicateResult, DuplicateBase,
-	Duplicate,  MergeInfo, ModsEventTypes } from '../interfaces/adminInterfaces';
-import { hasRole } from '../accountUtils';
+	Duplicate,  ModsEventTypes } from '../interfaces/adminInterfaces';
 import { filterBadWordsPartial } from '../swears';
 import { Router } from '@angular/router';
 import { OriginInfo, OriginRef, Account, AccountBase, NMMEvent, Auth, CustomDocument, IAccount } from '../interfaces/dbInterfaces';
@@ -73,97 +71,6 @@ export function createDateRange(startDate: string | Date, days: number): ChatDat
 		.map(createChatDate);
 }
 
-// filtering
-
-
-// export async function createSearch(accountCache: Readonly<Readonly<OptimizedCache<IAccount>>>, search: string) {
-// 	const searcher = new AccountSearcher(accountCache);
-
-// 	await searcher.findById(search);
-
-// 	return searcher.results;
-// }
-
-export function createFilter(search: string): (account: Account) => boolean {
-	const regex = new RegExp(escapeRegExp(search), 'i');
-
-	function test(value: string): boolean {
-		return !!value && regex.test(value);
-	}
-
-	function testAuth(auth: Auth) {
-		return test(auth.name) || auth.provider === search || auth.url === search;
-	}
-
-	function testMerge(merge: MergeInfo) {
-		return merge.id === search;
-	}
-
-	function filter(account: Account): boolean {
-		if (account._id === search)
-			return true;
-		if (test(account.name))
-			return true;
-		if (test(account.note))
-			return true;
-		if (account.roles && account.roles.some(test))
-			return true;
-		if (account.emails && account.emails.some(test))
-			return true;
-		if (account.auths && account.auths.some(testAuth))
-			return true;
-		if (account.merges && account.merges.some(testMerge))
-			return true;
-
-		return false;
-	}
-
-	function prefixWith(prefix: string, action: (phrase: string) => (account: Account) => boolean) {
-		return startsWith(search, prefix) ? action(search.substr(prefix.length)) : undefined;
-	}
-
-	function prefixWithRegex(prefix: string, action: (regex: RegExp) => (account: Account) => boolean) {
-		return prefixWith(prefix, phrase => action(new RegExp(escapeRegExp(phrase), 'i')));
-	}
-
-	function prefixWithNumber(prefix: string, action: (count: number) => (account: Account) => boolean) {
-		return prefixWith(prefix, phrase => action(+phrase));
-	}
-	const year = new Date().getFullYear();
-	const exactMatch = (phrase: string) => (account: Account) => account.nameLower === phrase;
-	const isOld = (max: number) => (account: Account) => !account.lastVisit || account.lastVisit.getTime() < max;
-	return prefixWithRegex('name:', regex => account => regex.test(account.name))
-		|| prefixWithRegex('note:', regex => account => regex.test(account.note))
-		|| prefixWithRegex('email:', regex => account => !!account.emails && account.emails.some(e => regex.test(e)))
-		|| prefixWith('role:', role => account => hasRole(account, role))
-		|| prefixWith('exact:', phrase => exactMatch(phrase.toLowerCase()))
-		|| prefixWith('disabled!', () => account => !!account.auths && account.auths.some(a => !!a.disabled))
-		|| prefixWith('locked!', () => account => !!account.auths && account.auths.some(a => !!a.banned))
-		|| prefixWithNumber('ignores:', count => account => (account.ignoresCount || 0) >= count)
-		|| prefixWithNumber('ponies:', count => account => account.characterCount >= count)
-		|| prefixWithNumber('auths:', count => account => !!account.auths && account.auths.length >= count)
-		|| prefixWithNumber('old:', days => isOld(fromNow(-days * DAY).getTime()))
-		|| prefixWithNumber('age:', age => account => {
-			if (account.birthyear) {
-				const accountAgeLocked = account.birthyear && (year - account.birthyear);
-				return accountAgeLocked === age;
-			} else if (account.birthdate) {
-				const accountAge = (account.birthdate && moment().diff(account.birthdate, 'years'));
-				return accountAge === age;
-			}
-			return false;
-		})
-		|| prefixWithNumber('spam:', count => account => !!account.counters && account.counters.spam! >= count)
-		|| prefixWithNumber('swearing:', count => account => !!account.counters && account.counters.swears! >= count)
-		|| prefixWithNumber('timeouts:', count => account => !!account.counters && account.counters.timeouts! >= count)
-		|| prefixWithNumber('limits:', count => account => !!account.counters && account.counters.inviteLimit! >= count)
-		|| filter;
-}
-
-function hasAnyBan(account: Account) {
-	return isBanned(account) || isMuted(account) || isShadowed(account);
-}
-
 export function createPotentialDuplicatesFilter(getAccountsByBrowserId: (id: string) => Account[] | undefined): (account: Account) => boolean {
 	return i => {
 		const name = i.nameLower;
@@ -183,24 +90,6 @@ export function createPotentialDuplicatesFilter(getAccountsByBrowserId: (id: str
 
 		return false;
 	};
-}
-
-export function createFilter2(showOnly: string): ((account: Account) => boolean) | undefined {
-	const now = Date.now();
-
-	if (showOnly === 'banned') {
-		return hasAnyBan;
-	} else if (showOnly === 'timed out') {
-		return i => !!((i.mute && i.mute > now) || (i.shadow && i.shadow > now) || (i.ban && i.ban > now));
-	} else if (showOnly === 'with flags') {
-		return i => !!i.flags;
-	} else if (showOnly === 'notes') {
-		return i => !!i.note;
-	} else if (showOnly === 'supporters') {
-		return i => !!(i.supporterLevel || i.supporterFlags || i.supporterDeclinedSince);
-	} else {
-		return undefined;
-	}
 }
 
 export function getPotentialDuplicates(account: Account, getAccountsByBrowserId: (id: string) => Account[] | undefined) {

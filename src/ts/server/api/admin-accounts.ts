@@ -207,29 +207,8 @@ export async function setAccountAlert(accountId: string, message: string, expire
 
 export async function filterAccounts(accountCache: (acc: Account) => Account, search: string, page: number, itemsPerPage: number, showOnly: string, not: boolean) {
 	const searcher = new AccountsSearcher(ADMIN_ACCOUNT_FIELDS.join(' '), {
-		itemsPerPage,
-		page,
-		search
+		search, itemsPerPage, page,
+		not, showOnly,
 	}, accountCache);
-	const items = await searcher.find();
-
-
-	search;
-	showOnly;
-	not;
-
-	// if (search) {
-	// 	items = items.filter(e => createFilter(search)(e.item));
-	// }
-
-	// const filter = createFilter2(showOnly);
-
-	// if (filter) {
-	// 	if (not) {
-	// 		items = items.filter(i => !filter(i.item));
-	// 	} else {
-	// 		items = items.filter(e => filter(e.item));
-	// 	}
-	// }
-	return items;
+	return searcher.find();
 }
