@@ -7,6 +7,9 @@ import * as moment from 'moment';
 import { Season, Holiday, SupporterDict } from './interfaces/commonInterfaces';
 
 export const empty = {};
+Object.freeze(empty);
+Object.seal(empty);
+
 
 // enum
 
