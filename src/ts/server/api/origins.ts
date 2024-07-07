@@ -1,9 +1,9 @@
 import * as Bluebird from 'bluebird';
 import { difference } from 'lodash';
-import { DAY, SECOND } from '../../common/constants';
-import { delay, fromNow } from '../../common/utils';
+import { DAY } from '../../common/constants';
+import { fromNow } from '../../common/utils';
 import { OriginStats, ClearOrignsOptions } from '../../common/interfaces/adminInterfaces';
-import { Account as dbAccount, iterate, iterateThrottle, updateAccount } from '../db';
+import { Account as dbAccount, iterateThrottle, updateAccount } from '../db';
 import { AdminService } from '../services/adminService';
 import { Account, OriginInfo, Origin, AccountOrigins } from '../../common/interfaces/dbInterfaces';
 import { Query } from 'mongoose';
@@ -23,9 +23,7 @@ export async function taskCollectOriginStats() {
 	const uniques = new Set<string>();
 	const duplicates = new Set<string>();
 
-	const origins = dbAccount.find({origins: { $elemMatch: { $exists: true } }}, 'origins').lean() as Query<Account, Account>;
-
-	await iterate(origins, ({ origins }) => {
+	await iterateThrottle(() => dbAccount.find({origins: { $elemMatch: { $exists: true } }}, 'origins').lean() as Query<Account, Account>, 512, ({ origins }) => {
 		for (const origin of origins) {
 			totalOrigins++;
 

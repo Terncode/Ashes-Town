@@ -299,21 +299,13 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	}
 	@Method({ promise: true })
 	async clearOrigins(count: number, andHigher: boolean, options: ClearOrignsOptions) {
-		if (!this.adminService.loaded) {
-			throw new Error('Not loaded yet');
-		} else {
-			await clearOrigins(this.adminService, count, andHigher, options);
-			this.auditLog('Clear origins', `count: ${count}\nandHigher:${andHigher}\noptions:${JSON.stringify(options, undefined, 2)}`);
-		}
+		await clearOrigins(this.adminService, count, andHigher, options);
+		this.auditLog('Clear origins', `count: ${count}\nandHigher:${andHigher}\noptions:${JSON.stringify(options, undefined, 2)}`);
 	}
 	@Method({ promise: true })
 	async clearOriginsForAccounts(accounts: string[], options: ClearOrignsOptions) {
-		if (!this.adminService.loaded) {
-			throw new Error('Not loaded yet');
-		} else {
-			await clearOriginsForAccounts(this.adminService, accounts, options);
-			this.auditLog('Clear origins for account', `accounts:\n${accounts.join('\n')}\noptions:${JSON.stringify(options, undefined, 2)}`);
-		}
+		await clearOriginsForAccounts(this.adminService, accounts, options);
+		this.auditLog('Clear origins for account', `accounts:\n${accounts.join('\n')}\noptions:${JSON.stringify(options, undefined, 2)}`);
 	}
 	// ponies
 	@Method({ promise: true })

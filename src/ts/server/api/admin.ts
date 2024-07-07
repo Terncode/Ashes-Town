@@ -2,14 +2,14 @@ import * as fs from 'fs';
 import * as moment from 'moment';
 import { eventFields, AccountDetails, OtherStats,  EndPointEvents } from '../../common/interfaces/adminInterfaces';
 import { execAsync } from '../serverUtils';
-import { Account, Origin, Event, iterate, Session, SupporterInvite as DBSupporterInvite, findAccount, ID, Auth } from '../db';
+import { Account, Origin, Event, iterate, Session, SupporterInvite as DBSupporterInvite, findAccount, ID, Auth, iterateThrottle } from '../db';
 import { servers, serverStatus, loginServers } from '../internal';
 import { encodeEvent, BaseTimes, getBaseDate, getBaseTimes } from '../adminEncoders';
 import { createLiveEndPoint, LiveEndPoint, LiveEndPointConfig } from '../liveEndPoint';
 import * as paths from '../paths';
 import { logger, logServer } from '../logger';
 import { loadSettings, saveSettings } from '../settings';
-import { flatten, isErrorAlike, removeItemFast } from '../../common/utils';
+import { empty, flatten, isErrorAlike, removeItemFast } from '../../common/utils';
 import { AdminState, InternalLoginServerState, InternalGameServerState } from '../../common/interfaces/apisInterfaces';
 import { BaseValues, IAccount, IAuth, IEvent, ISession, ISupporterInvite, SupporterInvite, UpdateOrigin, UserCountStats } from '../../common/interfaces/dbInterfaces';
 
@@ -29,8 +29,7 @@ export async function taskCollectOtherStats(): Promise<TimestampData<OtherStats>
 		totalIgnores += ignores!.length;
 	});
 	const promises: Promise<number>[] = [];
-	const auths = Auth.find({},'account').lean() as Query<IAuth, IAuth>;
-	await iterate(auths, async({ account }) => {
+	await iterateThrottle(() => Auth.find(empty, 'account').lean() as Query<IAuth, IAuth>, 512, async({ account }) => {
 		if (!account) {
 			authsWithEmptyAccount++;
 		} else {
