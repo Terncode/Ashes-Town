@@ -1,4 +1,4 @@
-import { model, Schema, Types, Document, Query, FilterQuery, UpdateQuery } from 'mongoose';
+import { model, Schema, Types, Document, Query, FilterQuery, UpdateQuery, Aggregate } from 'mongoose';
 import { CharacterState, MergeHideData } from '../common/interfaces/adminInterfaces';
 import { logger } from './logger';
 import { isAdmin } from '../common/accountUtils';
@@ -238,12 +238,24 @@ export interface MongoUpdateExpr<T> extends MongoUpdateExprField<T> {
 	[key: string]: any;
 }
 
-export function iterate<T>(query: Query<T, T>, onData: (doc: T) => void) {
+export function iterate<T>(query: Query<T, T> | Aggregate<T>, onData: (doc: T) => void) {
 	return new Promise<void>(resolve => {
 		query.cursor()
 			.on('data', onData)
 			.on('end', resolve);
 	});
+}
+
+export async function iterateThrottle<T>(query: () => Query<T, T> | Aggregate<T>, concurrency: number, onData: (doc: T) => Promise<void> | void){
+	let page = 0;
+	for (;;) {
+		const items = await query().skip(page * concurrency).limit(concurrency).exec() as T[];
+		if (!items.length)
+			break;
+
+		await Promise.all(items.map(item => onData(item)));
+		page++;
+	}
 }
 
 function throwOnEmpty<T>(message: string): (item: T | undefined) => T {
