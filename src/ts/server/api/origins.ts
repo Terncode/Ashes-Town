@@ -1,9 +1,9 @@
 import * as Bluebird from 'bluebird';
 import { difference } from 'lodash';
-import { DAY } from '../../common/constants';
-import { fromNow } from '../../common/utils';
+import { DAY, SECOND } from '../../common/constants';
+import { delay, fromNow } from '../../common/utils';
 import { OriginStats, ClearOrignsOptions } from '../../common/interfaces/adminInterfaces';
-import { Account as dbAccount, iterate, updateAccount } from '../db';
+import { Account as dbAccount, iterate, iterateThrottle, updateAccount } from '../db';
 import { AdminService } from '../services/adminService';
 import { Account, OriginInfo, Origin, AccountOrigins } from '../../common/interfaces/dbInterfaces';
 import { Query } from 'mongoose';
@@ -109,13 +109,31 @@ export async function clearOriginsForAccounts(service: AdminService, accounts: s
 export async function clearOrigins(
 	service: AdminService, count: number, andHigher: boolean, options: ClearOrignsOptions
 ) {
-	// TOFIX: fix to look up from db not in cached items
-	const origins = service.accounts['cache'].items
-		.filter(a => a.item.originsRefs && (andHigher ? a.item.originsRefs.length >= count : a.item.originsRefs.length === count))
-		.map(a => getOriginsToRemove(a.item, options))
-		.filter(({ ips }) => !!ips.length);
+	if (count === 0 && !andHigher) {
+		return;
+	}
 
-	await Bluebird.map(origins, o => removeOrigins(service, o.accountId, o.ips), { concurrency: 4 });
+	const searchKey = `${andHigher ? '$gte' : '$eq'}`;
+	const originsToRemoveArr: AccountOrigins[] = [];
+	const limit = 512;
+
+	await iterateThrottle<Account>(() => dbAccount.aggregate([
+		{ $match: { $expr: { [searchKey]: [{ $size: '$origins' }, count] } }},
+		{ $project: { _id: 1 } }
+	]) as any, limit, async acc => {
+		const accountId = acc._id.toString();
+		const account = await service.accounts.get(accountId);
+		if (account) {
+			const originsToRemove = getOriginsToRemove(account, options);
+			if (originsToRemove.ips.length) {
+				originsToRemoveArr.push(originsToRemove);
+				if (originsToRemoveArr.length >= limit) {
+					await Bluebird.map(originsToRemoveArr, o => removeOrigins(service, o.accountId, o.ips), { concurrency: 4 });
+					originsToRemoveArr.length = 0;
+				}
+			}
+		}
+	});
 }
 
 const isBanned = (origin: Origin) => origin.ban || origin.mute || origin.shadow;
