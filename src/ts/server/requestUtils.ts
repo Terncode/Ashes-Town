@@ -3,7 +3,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import * as moment from 'moment';
 import * as ExpressBrute from 'express-brute';
-import { noop } from 'lodash';
+import { noop, random, sample } from 'lodash';
 import { HASH } from '../generated/hash';
 import { isAdmin } from '../common/accountUtils';
 import { ACCOUNT_ERROR, VERSION_ERROR, OFFLINE_ERROR } from '../common/errors';
@@ -15,6 +15,8 @@ import { getIP } from './originUtils';
 import { escapeRegExp } from '../lodash';
 import { IAccount } from '../common/interfaces/dbInterfaces';
 import { ServerConfig, Settings } from '../common/interfaces/settingsInterfaces';
+import { DAY, MINUTE } from '../common/constants';
+import { SelfCleaningSet } from '../common/utilClasses';
 
 const ROLLBAR_IP = '35.184.69.251';
 
@@ -98,11 +100,41 @@ const crawlers = new RegExp([
 	'serpstatbot',
 ].map(escapeRegExp).join('|'), 'ui');
 
+export function createTrollRedirect(): RequestHandler {
+	let egg = true;
+	const trollLinks = [
+		'https://youtu.be/Jh9nP9M5VyU', // Rickroll link reupload without ads
+	];
+	const cache = new SelfCleaningSet(DAY * 3);
+
+	return (req, res, next) => {
+		const { user, crawler }  = adminUserStatus(req);
+		if (user && !cache.has(!user._id.toString()) && egg) {
+			cache.add(user._id.toString()); // add to cache to prevent rediscovering
+			egg = false;
+
+			// In case user wants to show link to others it will stop working for few minutes
+			setTimeout(() => {
+				egg = true;
+			}, MINUTE * random(40, 180));
+			res.redirect(sample(trollLinks)!);
+		} else {
+			if (crawler) {
+				res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+				res.sendStatus(403);
+			} else {
+				next();
+			}
+		}
+	};
+}
+
 export const admin = (server: ServerConfig, ref?: {render?: (req: Request, res: Response) => void}): RequestHandler => (req, res, next) => {
-	if (req.isAuthenticated() && req.user && isAdmin(req.user)) {
+	const { admin, crawler }  = adminUserStatus(req);
+	if (admin) {
 		next(null);
 	} else {
-		if (!crawlers.test(req.get('User-Agent')!)) {
+		if (!crawler) {
 			createFromRequest(server, req).warn(`Unauthorized access (admin)`, `${req.originalUrl}\n${req.header('user-agent')}`);
 			if (ref && ref.render) {
 				return ref.render(req, res);
@@ -111,9 +143,13 @@ export const admin = (server: ServerConfig, ref?: {render?: (req: Request, res: 
 			res.setHeader('X-Robots-Tag', 'noindex, nofollow');
 			res.sendStatus(403);
 		}
-
 	}
 };
+
+function adminUserStatus(req: Request): { admin: boolean, user?: IAccount, crawler: boolean } {
+	const crawler = crawlers.test(req.get('User-Agent') || '');
+	return { admin: req.isAuthenticated() && req.user && isAdmin(req.user), user: req.user as IAccount, crawler };
+}
 
 const store = new ExpressBrute.MemoryStore();
 

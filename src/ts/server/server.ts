@@ -31,7 +31,8 @@ import { settings, reloadSettings } from './settings';
 import { SocketErrorHandler } from './utils/socketErrorHandler';
 import { tokenService } from './serverUtils';
 import {
-	admin as isAdmin, auth, blockMaps, wrapApi, internal, initLogRequest, notFound, inMemoryStaticFiles
+	admin as isAdmin, auth, blockMaps, wrapApi, internal, initLogRequest, notFound, inMemoryStaticFiles,
+	createTrollRedirect
 } from './requestUtils';
 import { StatsTracker } from './stats';
 import { start } from './start';
@@ -315,10 +316,12 @@ if (args.admin) {
 	const adminSocket = host.socket(AdminServerActions, ClientAdminActionsTemplate, createClient, socketOptionsBase);
 	const sendAdminPage = (entry: string) => index.admin(production, `${entry}/`, assetsBase, 'bootstrap-admin.js', adminSocket);
 
-	['/admin', '/nmm'].forEach(entry => {
-		app.get(`${entry}`, ...adminMiddlewares(), sendAdminPage(entry));
-		app.get(`${entry}/*`, ...adminMiddlewares(), sendAdminPage(entry));
-	});
+	const trollRedirect = createTrollRedirect();
+	app.get('/admin', ...sessionMiddlewares(), trollRedirect);
+	app.get('/admin/*', ...sessionMiddlewares(), trollRedirect);
+
+	app.get('/nmm', ...adminMiddlewares(), sendAdminPage('/nmm'));
+	app.get('/nmm/*', ...adminMiddlewares(), sendAdminPage('/nmm'));
 }
 
 if (args.tools) {

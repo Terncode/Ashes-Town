@@ -1,5 +1,5 @@
 const { hash } = require('./src/ts/generated/hash.json');
-const ignore = /^\/((a(pi(\d?|-tools)|uth|dm(in)?)|(bl|m)ep)|tools|reload|nmm)\/|\.html|^\/sw\.js$/;
+const ignore = /^\/((a(pi(\d?|-tools)|uth)|(bl|m)ep)|tools|reload|nmm)\/?|\.html|^\/sw\.js$/;
 
 module.exports = {
 	globDirectory: 'build/',
