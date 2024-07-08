@@ -8,7 +8,8 @@ import {
 	AccountState, AuthDetails, MergeAccountData,
 	FindAccountQuery, ClearOrignsOptions, ModelTypes, Stats,
 	CharacterState, CharacterStateEx, AuditLogAction,
-	SearchQuery
+	SearchQuery,
+	ChatLogSearchQuery
 } from '../common/interfaces/adminInterfaces';
 import { TokenData } from './serverInterfaces';
 import { createDeferSubscription, toAccountData, toPonyObjectAdmin } from './serverUtils';
@@ -23,9 +24,10 @@ import {
 	removeAccount, setAccountAlert, updateCounter
 } from './api/admin-accounts';
 import {
-	getAdminState, getChat, kickFromAllServers, notifyUpdate, clearSessions, actionForAllServers, updateOrigin,
+	getAdminState, kickFromAllServers, notifyUpdate, clearSessions, actionForAllServers, updateOrigin,
 	getChatForAccounts, shutdownServers, resetUpdating, getUserCounts, getAccountDetails,
 	EndPoints, getOtherStats, updateGameServerSettings, updateServerSettings, forAllGameServers, forAllLoginServers,
+	getChatlog,
 } from './api/admin';
 import {
 	findPonies, removeCharactersAboveLimit, createCharacter, removeCharacter, assignCharacter, removeAllCharacters
@@ -245,12 +247,12 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 		return data;
 	}
 	@Method({ promise: true })
-	async getChat(search: string, date: string, caseInsensitive: boolean) {
-		return await getChat(search, date, caseInsensitive);
+	async getChat(search: ChatLogSearchQuery, caseInsensitive: boolean) {
+		return await getChatlog(search, caseInsensitive);
 	}
 	@Method({ promise: true })
-	async getChatForAccounts(accountIds: string[], search: string, date: string) {
-		return await getChatForAccounts(accountIds, search, date);
+	async getChatForAccounts(accountIds: string[], search: ChatLogSearchQuery) {
+		return await getChatForAccounts(accountIds, search);
 	}
 	@Method({ promise: true })
 	async getRequestStats() {

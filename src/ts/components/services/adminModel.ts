@@ -12,6 +12,7 @@ import {
 	Pagination,
 	SearchQuery,
 	DuplicateObject,
+	ChatLogSearchQuery,
 } from '../../common/interfaces/adminInterfaces';
 import { ClientAdminActions } from '../../client/clientAdminActions';
 import { LiveCollection, Options as LiveCollectionOptions } from './liveCollection';
@@ -446,7 +447,7 @@ export class AdminModel {
 	}
 	checkDuplicateEntries(force = false) {
 		return this.server.getDuplicateEntries(force)
-			.then(entries => {this.duplicateEntries = entries})
+			.then(entries => { this.duplicateEntries = entries; })
 			.catch(noop);
 	}
 	stop() {
@@ -930,19 +931,19 @@ export class AdminModel {
 		return this.server.kickAll(serverId)
 			.then(() => this.updateState());
 	}
-	getChat(search: string, date?: string, caseInsensitive = false) {
-		date = date || (new Date()).toISOString();
-		return search ? this.server.getChat(search, date, caseInsensitive) : Promise.resolve('');
+	getChat(search: ChatLogSearchQuery, caseInsensitive = false) {
+		search.date = search.date || (new Date()).toISOString();
+		return search ? this.server.getChat(search, caseInsensitive) : Promise.resolve('');
 	}
-	getChatForAccounts(accountIds: string[], search?: string, date?: string) {
-		date = date || moment(date).toISOString();
-		return accountIds.length ? this.server.getChatForAccounts(accountIds, search || '', date) : Promise.resolve('');
+	getChatForAccounts(accountIds: string[], search: ChatLogSearchQuery) {
+		search.date = search.date || moment(search.date).toISOString();
+		return accountIds.length ? this.server.getChatForAccounts(accountIds, search) : Promise.resolve('');
 	}
-	searchFormattedChat(search: string, date?: string) {
-		return this.formatChat(this.getChat(search, date, true));
+	searchFormattedChat(search: ChatLogSearchQuery) {
+		return this.formatChat(this.getChat(search, true));
 	}
-	accountsFormattedChat(accountIds: string[], search?: string, date?: string) {
-		return this.formatChat(this.getChatForAccounts(accountIds, search, date));
+	accountsFormattedChat(accountIds: string[], search: ChatLogSearchQuery) {
+		return this.formatChat(this.getChatForAccounts(accountIds, search));
 	}
 	private formatChat(promise: Promise<string>) {
 		return this.checkError(promise)

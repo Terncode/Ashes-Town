@@ -63,6 +63,25 @@ div(*ngIf="open || !canClose")
 				input.form-control.form-control-sm.ml-1(#searchInput type="search" placeholder="search")
 				button.btn.btn-sm.btn-default.ml-1(type="submit" title="Search whole chat for phrase")
 					fa-icon([icon]="searchIcon" [fixedWidth]="true" size="lg")
+			
+			span.ml-1.dropdown(dropdown autoClose="outsideClick")
+				button.btn.btn-sm.dropdown-toggle( 	
+					[class.btn-default]="!selectedServers.length"
+					[class.btn-warning]="selectedServers.length" 
+					dropdownToggle) Server
+				.dropdown-menu(*dropdownMenu)
+					span.dropdown-item.cursor-pointer([class.active]="isServerSelected(server)" *ngFor="let server of serverIds" (click)="toggleServer(server)")
+						| {{ server }}
+
+			span.ml-1.dropdown(dropdown autoClose="outsideClick")
+				button.btn.btn-sm.btn-default.dropdown-toggle(
+					[class.btn-default]="!selectedMaps.length"
+					[class.btn-warning]="selectedMaps.length" 
+					dropdownToggle) Maps
+				.dropdown-menu(*dropdownMenu)
+					span.dropdown-item.cursor-pointer([class.active]="isMapSelected(map)" *ngFor="let map of maps" (click)="toggleMap(map)")
+						| {{ map }}
+						
 			button.btn.btn-sm.btn-default.ml-1((click)="openLog()" title="Open log in plain text format")
 				fa-icon([icon]="fileIcon" [fixedWidth]="true" size="lg")
 			button.btn.btn-sm.btn-default.ml-1((click)="openLogs()" title="Open logs in plain text format")

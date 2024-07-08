@@ -1,6 +1,6 @@
 import * as fs from 'fs';
 import * as moment from 'moment';
-import { eventFields, AccountDetails, OtherStats,  EndPointEvents } from '../../common/interfaces/adminInterfaces';
+import { eventFields, AccountDetails, OtherStats,  EndPointEvents, ChatLogSearchQuery } from '../../common/interfaces/adminInterfaces';
 import { execAsync } from '../serverUtils';
 import { Account, Origin, Event, iterate, Session, SupporterInvite as DBSupporterInvite, findAccount, ID, Auth, iterateThrottle } from '../db';
 import { servers, serverStatus, loginServers } from '../internal';
@@ -171,6 +171,22 @@ function sanitizeValue(value: string) {
 		.replace(/\^/g, '\\*');
 }
 
+function includeServersAndMaps(search: string, servers: string[], maps: string[]) {
+	const serversStr = servers.join('|');
+	const mapsStr = maps.join('|');
+	return `${serversStr ? `.*\\[${serversStr}\\].*` : ''}${mapsStr ? `.*\\[${mapsStr}\\].*` : ''}.*${sanitizeValue(search || '')}.*`;
+}
+
+export function getChatlog(query: ChatLogSearchQuery, caseInsensitive: boolean) {
+	if (query.servers.length || query.maps.length) {
+		const search = includeServersAndMaps(query.search || '', query.servers , query.maps);
+		console.log(search);
+		return getChat(search, query.date || '', caseInsensitive, false);
+	} else {
+		return getChat(query.search || '', query.date || '', caseInsensitive, true);
+	}
+}
+
 export async function getChat(search: string, date: string, caseInsensitive: boolean, sanitizeQuery = true) {
 	const query = sanitizeQuery ? sanitizeValue(search) : search;
 	const flags = caseInsensitive ? '-i -E ' : '-E ';
@@ -217,7 +233,7 @@ export async function getChat(search: string, date: string, caseInsensitive: boo
 	}
 }
 
-export async function getChatForAccounts(accountIds: string[], search: string, date: string) {
+export async function getChatForAccounts(accountIds: string[], chatlogQuery: ChatLogSearchQuery) {
 	const accounts = await Account.find({ _id: { $in: accountIds } }, '_id merges').lean().exec();
 	const map = new Map<string, string>();
 	const ids = flatten(accounts.map(a => [a._id.toString(), ...(a.merges || []).map(a => a.id)]));
@@ -233,14 +249,16 @@ export async function getChatForAccounts(accountIds: string[], search: string, d
 	}
 	let query = '';
 	let sanitize = true;
+	const hasMapsAndServers = chatlogQuery.servers.length || chatlogQuery.maps.length ;
+	const search = hasMapsAndServers ? includeServersAndMaps(chatlogQuery.search || '', chatlogQuery.servers , chatlogQuery.maps) : chatlogQuery.search;
 	if (search) {
 		const idsQ = `(${ids.map(v => sanitizeValue(v)).join('|')})`;
-		query = `${idsQ}.*${sanitizeValue(search)}.*`;
+		query = `${idsQ}.*${hasMapsAndServers ? search : sanitizeValue(chatlogQuery.search || '')}.*`;
 		sanitize = false;
 	} else {
 		query = ids.join('|');
 	}
-	const chat = await getChat(query, date, false, sanitize);
+	const chat = await getChat(query, chatlogQuery.date || '', false, sanitize);
 	const fixed = chat.replace(/^([0-9:]+) \[([a-f0-9]{24})\]/gmu, (_, date, id) =>
 		`${date} ${map.has(id) ? map.get(id) : `[${id}]`}`);
 

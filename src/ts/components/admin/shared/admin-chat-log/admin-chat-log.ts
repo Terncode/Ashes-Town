@@ -4,7 +4,7 @@ import { AdminModel } from '../../../services/adminModel';
 import { ChatDate, createChatDate, isAccountId } from '../../../../common/admin/adminUtils';
 import { faSearch, faSpinner, faSync, faFileAlt, faTimes, faChevronLeft, faChevronRight, faPlus } from '../../../../client/icons';
 import { removeAllNodes, appendAllNodes, showTextInNewTab } from '../../../../client/htmlUtils';
-import { includes, pushUniq, times } from '../../../../common/utils';
+import { includes, pushUniq, removeItem, times } from '../../../../common/utils';
 import { debounce } from 'lodash';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { DAY} from '../../../../common/constants';
@@ -12,6 +12,7 @@ import * as Bluebird from 'bluebird';
 import { replaceSwears } from '../../../../client/adminHtmlUtils';
 import { saveAs } from '../../../../client/saveAs';
 import { Account } from '../../../../common/interfaces/dbInterfaces';
+import { ChatLogSearchQuery, MapId, mapsIdAll } from '../../../../common/interfaces/adminInterfaces';
 
 let fetchingLog = false;
 @Component({
@@ -51,6 +52,9 @@ export class AdminChatLog implements OnDestroy, OnInit {
 	datePickerFrom = moment().subtract(10, 'days').format('YYYY-MM-DD');
 	chatRaw?: string;
 	loading = false;
+	readonly maps = mapsIdAll;
+	selectedServers: string[] = [];
+	selectedMaps: MapId[] = [];
 
 	private refreshInterval?: any;
 	constructor(private model: AdminModel, private element: ElementRef, private modalService: BsModalService) {}
@@ -83,6 +87,28 @@ export class AdminChatLog implements OnDestroy, OnInit {
 	}
 	get title() {
 		return this.search || (this.account && this.account.name) || 'Chat';
+	}
+	isMapSelected(map: MapId) {
+		return this.selectedMaps.includes(map);
+	}
+	toggleMap(map: MapId) {
+		if (this.isMapSelected(map)) {
+			removeItem(this.selectedMaps, map);
+		} else {
+			this.selectedMaps.push(map);
+		}
+		this.refresh();
+	}
+	isServerSelected(id: string) {
+		return this.selectedServers.includes(id);
+	}
+	toggleServer(id: string) {
+		if (this.isServerSelected(id)) {
+			removeItem(this.selectedServers, id);
+		} else {
+			this.selectedServers.push(id);
+		}
+		this.refresh();
 	}
 	ngOnDestroy() {
 		this.close();
@@ -142,11 +168,17 @@ export class AdminChatLog implements OnDestroy, OnInit {
 			this.handleChat(result);
 	}
 	getChat(date?: string) {
+		const searchQuery: ChatLogSearchQuery = {
+			date,
+			maps: this.selectedMaps,
+			servers: this.selectedServers,
+			search: this.search
+		};
 		if (this.accounts.length) {
 			const accounts = this.accounts.map(a => a._id);
-			return this.model.accountsFormattedChat(accounts, this.search, date);
+			return this.model.accountsFormattedChat(accounts, searchQuery);
 		} else if (this.search) {
-			return this.model.searchFormattedChat(this.search, date);
+			return this.model.searchFormattedChat(searchQuery);
 		}
 		return undefined;
 	}
@@ -336,6 +368,9 @@ export class AdminChatLog implements OnDestroy, OnInit {
 		} else {
 			this.nodesToProcess = undefined;
 		}
+	}
+	get serverIds() {
+		return this.model.state.gameServers.map(e => e.id);
 	}
 	private nodesToProcess?: HTMLElement[];
 	private atNode = 0;

@@ -33,9 +33,10 @@ import { createMotelRoom3Map } from './maps/motelRoom3Map';
 //import { signQuestion } from '../common/entities';
 import { createSewersMap } from './maps/sewersMap';
 import { createHouse2Map } from './maps/house2Map';
-import { MapIdPublic, ServerMap } from './serverInterfaces';
+import { ServerMap } from './serverInterfaces';
 import { isErrorAlike } from '../common/utils';
 import { ServerConfig } from '../common/interfaces/settingsInterfaces';
+import { MapIdPublic } from '../common/interfaces/adminInterfaces';
 
 export function start(world: World, server: ServerConfig) {
 	const data = readFileSync(pathTo('src', 'ts', 'generated', 'pony.bin'));

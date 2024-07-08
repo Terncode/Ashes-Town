@@ -11,12 +11,12 @@ import {
 } from '../common/constants';
 import {
 	IClient, ServerEntity, Controller, GetSettings, ServerNotification, SocketStats,
-	ServerMap, MapUsage, MapIdPublic, MapId, PartyPVPState
+	ServerMap, MapUsage, PartyPVPState
 } from './serverInterfaces';
 import { isTileLocked, getMapInfo, setTile, hasAnyClients, createMinimap, loadMap,
 	setMapLimits, addLightToLightController, removeLightFromLightController } from './serverMap';
 import { getModInfo } from './accountUtils';
-import { AroundEntry, AccountParty } from '../common/interfaces/adminInterfaces';
+import { AroundEntry, AccountParty, MapId, MapIdPublic } from '../common/interfaces/adminInterfaces';
 import { fixPosition, updateEntity, pushRemoveEntityToClient, pushUpdateEntityToClient, pushUpdateEntity } from './entityUtils';
 import { isBanned, isShadowed, supporterData } from '../common/admin/adminUtils';
 import {

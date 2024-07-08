@@ -1,10 +1,11 @@
 import { CreateEntityMethod, LocaleIndex, Point, Rect, WarpData, WarpPoint } from './interfaces/interfaces';
 import { useLocale } from './localization';
 import { goToMap, World } from '../server/world';
-import { IClient, MapId, ServerMap } from '../server/serverInterfaces';
+import { IClient, ServerMap } from '../server/serverInterfaces';
 import { distance, randomPoint, removeItem } from './utils';
 import { saySystem } from '../server/chat';
 import { encodeIntractableInterface } from './encoders/interactableEncoder';
+import { MapId } from './interfaces/adminInterfaces';
 
 export interface Warp {
     from: WarpFrom[];

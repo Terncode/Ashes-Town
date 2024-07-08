@@ -9,7 +9,8 @@ import { InternalCommonApi, StatsTable,
 	ModelTypes, OriginStats, OtherStats, ClientData,
 	Pagination,
 	SearchQuery,
-	DuplicateObject,  } from './adminInterfaces';
+	DuplicateObject,
+	ChatLogSearchQuery,  } from './adminInterfaces';
 import { Character, Account, AccountOrigins, AccountUpdate,
 	AuthUpdate, ItemCounts, LiveResponse, LoginStats, OriginInfo, PonyCreator, UpdateOrigin, Auth } from './dbInterfaces';
 import { GameServerSettings, GeneralSettings, ServerLiveSettings, Settings } from './settingsInterfaces';
@@ -68,8 +69,8 @@ export interface IAdminServerActions {
 	kick(accountId: string, reason: string): Promise<void>;
 	kickAll(serverId: string): Promise<void>;
 	getAuditLog(dateString: string): Promise<{[key: string]: string}>;
-	getChat(search: string, date: string, caseInsensitive: boolean): Promise<string>;
-	getChatForAccounts(accountIds: string[], search: string, date: string): Promise<string>;
+	getChat(search: ChatLogSearchQuery, caseInsensitive: boolean): Promise<string>;
+	getChatForAccounts(accountIds: string[], search: ChatLogSearchQuery): Promise<string>;
 	getRequestStats(): Promise<LoginStats>;
 	resetSupporter(accountId: string): Promise<void>;
 	// live

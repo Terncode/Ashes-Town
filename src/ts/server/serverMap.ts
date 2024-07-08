@@ -10,7 +10,7 @@ import { getEntityTypeName, getEntityType, createAnEntity, placeableHouseEntitie
 import { deserializeTiles, deserializeTilesFromString } from '../common/compress';
 import { rect } from '../common/rect';
 import { snapshotRegionTiles, setRegionTile, createServerRegion, getSizeOfRegion, cloneServerRegion } from './serverRegion';
-import { ServerEntity, ServerRegion, ServerMap, MapUsage, WallsHistory, IClient, MapId } from './serverInterfaces';
+import { ServerEntity, ServerRegion, ServerMap, MapUsage, WallsHistory, IClient } from './serverInterfaces';
 import { getTileColor } from '../common/colors';
 import { World } from './world';
 import { REGION_SIZE, REGION_HEIGHT, REGION_WIDTH, tileWidth, tileHeight } from '../common/constants';
@@ -36,6 +36,7 @@ import * as fs from 'fs';
 import { Account } from './db';
 import { MapType } from '../common/interfaces/commonInterfaces';
 import { mockPaletteManager } from '../common/paletteManager';
+import { MapId } from '../common/interfaces/adminInterfaces';
 
 const MAP_SAVE_VERSION = 2;
 

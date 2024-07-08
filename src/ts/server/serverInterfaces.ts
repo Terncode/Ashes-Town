@@ -6,7 +6,7 @@ import {
 	HistoryActionResult, WallType, Point, Pony, CreateEntityMethod, RoleState, Trade, InventoryObject, PonyOptions, NPCOptions, MinimapDetails
 } from '../common/interfaces/interfaces';
 import { ID, UpdateAccount } from './db';
-import { AuditLogAction, CharacterState,  Suspicious } from '../common/interfaces/adminInterfaces';
+import { AuditLogAction, CharacterState, MapId, Suspicious } from '../common/interfaces/adminInterfaces';
 import { MapUndo } from './playerUtils';
 import { World } from './world';
 import { DefinedLocalization, Language } from '../common/localization';
@@ -146,16 +146,6 @@ export const enum MapUsage {
 export const enum MapEditedState {
 	Dirty,
 }
-
-export type MapIdPublic =	'main' | 'secondmap' | 'cave' | 'sewers' | 'shelter1' |
-							'stable' | 'saloon' | 'stable2' | 'stable3' | 'boatrentals' |
-							'mischouseinterior1' | 'mischouseinterior2' | 'mischouseinterior3' |
-							'cave2021' | 'swamp' | 'market' |
-							'jail' | 'jailMap' | 'motel' | 'motelRoom1' | 'motelRoom2' | 'motelRoom3';
-export type MapIdTest = 'public-island' | 'public-house2' | 'public-house'
-export type MapIdParty = 'house' | 'house2' | 'island';
-export type MapIdDev = 'palette' | 'custom';
-export type MapId = MapIdPublic | MapIdParty | MapIdTest | MapIdDev;
 
 export interface ServerMap extends IMap<ServerRegion> {
 	id: MapId;

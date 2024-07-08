@@ -1,4 +1,4 @@
-// @import 'partials/variables';
+@import 'partials/variables';
 
 
 .date-picker {
@@ -19,7 +19,20 @@ input[type="date"] {
 	width: 100%;
 	height: 10px;
 }
+
 .progress-bar {
 	background-color: 1px solid #4eb626;
 	height: 10px;
+}
+
+custom-checkbox {
+	display: block;
+    width: fit-content;
+}
+
+.active {
+	&:hover {
+		color: white;
+		background-color: $primary;
+	}
 }
