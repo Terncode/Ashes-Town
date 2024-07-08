@@ -235,7 +235,7 @@ export async function getChatForAccounts(accountIds: string[], search: string, d
 	let sanitize = true;
 	if (search) {
 		const idsQ = `(${ids.map(v => sanitizeValue(v)).join('|')})`;
-		query = `${idsQ}?.*${sanitizeValue(search)}.*${idsQ}?`;
+		query = `${idsQ}.*${sanitizeValue(search)}.*`;
 		sanitize = false;
 	} else {
 		query = ids.join('|');

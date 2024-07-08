@@ -137,15 +137,20 @@ export class AdminChatLog implements OnDestroy, OnInit {
 		this.refresh();
 	}
 	refresh() {
-		const date = this.date && this.date.value;
-
+		const result = this.getChat(this.date && this.date.value);
+		if (result)
+			this.handleChat(result);
+	}
+	getChat(date?: string) {
 		if (this.accounts.length) {
 			const accounts = this.accounts.map(a => a._id);
-			this.handleChat(this.model.accountsFormattedChat(accounts, this.search, date));
+			return this.model.accountsFormattedChat(accounts, this.search, date);
 		} else if (this.search) {
-			this.handleChat(this.model.searchFormattedChat(this.search, date));
+			return this.model.searchFormattedChat(this.search, date);
 		}
+		return undefined;
 	}
+
 	openLog() {
 		showTextInNewTab(`${this.date ? this.date.label : 'none'}\n\n${(this.chatRaw || '').replace(/\t/g, ' ')}`);
 	}
@@ -182,23 +187,16 @@ export class AdminChatLog implements OnDestroy, OnInit {
 		this.exportTotal = totalDays;
 		this.exported = 0;
 		fetchingLog = true;
-		let accounts: string[] = [];
-		if (this.accounts.length) {
-			accounts = this.accounts.map(a => a._id);
-		}
-		await Bluebird.map(buffer, async(item) => {
+		await Bluebird.map(buffer, async item => {
 			const date = new Date(item.date);
 			const isoDate = moment(date).toISOString();
 			let result: {
 				raw: string;
 				html: HTMLElement[];
-			} = {raw: '', html: []};
-			if (accounts.length) {
-				result = await this.model.accountsFormattedChat(accounts, this.search, isoDate);
-			} else if (this.search) {
-				result = await this.model.searchFormattedChat(this.search, isoDate);
+			} | undefined = await this.getChat(isoDate);
+			if (result) {
+				item.log = `${date.toDateString()}\n${result.raw ? result.raw : 'No messages'}`;
 			}
-			item.log = `${date.toDateString()}\n${result.raw ? result.raw : 'No messages'}`;
 			this.exported++;
 		}, { concurrency: 16 });
 		fetchingLog = false;
