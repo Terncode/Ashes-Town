@@ -1,6 +1,6 @@
 import * as fs from 'fs';
 import * as moment from 'moment';
-import { eventFields, AccountDetails, OtherStats,  EndPointEvents, ChatLogSearchQuery } from '../../common/interfaces/adminInterfaces';
+import { eventFields, AccountDetails, OtherStats,  EndPointEvents, ChatLogSearchQuery, MapId } from '../../common/interfaces/adminInterfaces';
 import { execAsync } from '../serverUtils';
 import { Account, Origin, Event, iterate, Session, SupporterInvite as DBSupporterInvite, findAccount, ID, Auth, iterateThrottle } from '../db';
 import { servers, serverStatus, loginServers } from '../internal';
@@ -177,11 +177,22 @@ function includeServersAndMaps(search: string, servers: string[], maps: string[]
 	return `${serversStr ? `.*\\[${serversStr}\\].*` : ''}${mapsStr ? `.*\\[${mapsStr}\\].*` : ''}.*${sanitizeValue(search || '')}.*`;
 }
 
-export function getChatlog(query: ChatLogSearchQuery, caseInsensitive: boolean) {
+function postChatFilter(string: string, query: ChatLogSearchQuery) {
+	const lines = string.split('\n');
+	return lines.filter(e => {
+		const afterAccountIdIndex = e.indexOf(']') + 1;
+		const afterServerIndex = e.indexOf(']', afterAccountIdIndex) + 1;
+		const afterMapIndex = e.indexOf(']', afterServerIndex) + 1;
+		const server = e.substring(afterAccountIdIndex + 1, afterServerIndex - 1);
+		const map = e.substring(afterServerIndex + 1, afterMapIndex - 1) as MapId;
+		return (query.maps.length ? query.maps.includes(map) : true) && (query.servers.length ? query.servers.includes(server) : true);
+	}).join('\n');
+}
+
+export async function getChatlog(query: ChatLogSearchQuery, caseInsensitive: boolean) {
 	if (query.servers.length || query.maps.length) {
 		const search = includeServersAndMaps(query.search || '', query.servers , query.maps);
-		console.log(search);
-		return getChat(search, query.date || '', caseInsensitive, false);
+		return postChatFilter(await getChat(search, query.date || '', caseInsensitive, false), query);
 	} else {
 		return getChat(query.search || '', query.date || '', caseInsensitive, true);
 	}
@@ -258,7 +269,11 @@ export async function getChatForAccounts(accountIds: string[], chatlogQuery: Cha
 	} else {
 		query = ids.join('|');
 	}
-	const chat = await getChat(query, chatlogQuery.date || '', false, sanitize);
+	let chat = await getChat(query, chatlogQuery.date || '', false, sanitize);
+	if (hasMapsAndServers) {
+		chat = postChatFilter(chat, chatlogQuery);
+	}
+
 	const fixed = chat.replace(/^([0-9:]+) \[([a-f0-9]{24})\]/gmu, (_, date, id) =>
 		`${date} ${map.has(id) ? map.get(id) : `[${id}]`}`);
 
