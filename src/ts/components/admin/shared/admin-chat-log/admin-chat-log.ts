@@ -12,9 +12,12 @@ import * as Bluebird from 'bluebird';
 import { replaceSwears } from '../../../../client/adminHtmlUtils';
 import { saveAs } from '../../../../client/saveAs';
 import { Account } from '../../../../common/interfaces/dbInterfaces';
-import { ChatLogSearchQuery, MapId, mapsIdAll } from '../../../../common/interfaces/adminInterfaces';
+import { ChatLogSearchQuery, MapId, mapsIdAll, mapsIdParty, mapsIdPublic } from '../../../../common/interfaces/adminInterfaces';
 
 let fetchingLog = false;
+const mapsIdPublicSet = new Set<MapId>(mapsIdPublic);
+const mapsIdPartySet = new Set<MapId>(mapsIdParty);
+
 @Component({
 	selector: 'admin-chat-log',
 	templateUrl: 'admin-chat-log.pug',
@@ -371,6 +374,36 @@ export class AdminChatLog implements OnDestroy, OnInit {
 	}
 	get serverIds() {
 		return this.model.state.gameServers.map(e => e.id);
+	}
+	areAllMapsInSetSelected(maps: Set<MapId>) {
+		return this.selectedMaps.filter(e => maps.has(e)).length >= maps.size;
+	}
+	toggleMapsFromSet(maps: readonly string[], add: boolean) {
+		if (add) {
+			for (const map of maps) {
+				if (!this.selectedMaps.includes(map as MapId)) {
+					this.selectedMaps.push(map as MapId);
+				}
+			}
+		} else {
+			for (const map of maps) {
+				removeItem(this.selectedMaps, map);
+			}
+		}
+	}
+	toggleAllPublicMaps() {
+		this.toggleMapsFromSet(mapsIdPublic, !this.allPublicMapsSelected);
+		this.refresh();
+	}
+	toggleAllPartyMaps() {
+		this.toggleMapsFromSet(mapsIdParty, !this.allPartyMapsSelected);
+		this.refresh();
+	}
+	get allPartyMapsSelected() {
+		return this.areAllMapsInSetSelected(mapsIdPartySet);
+	}
+	get allPublicMapsSelected() {
+		return this.areAllMapsInSetSelected(mapsIdPublicSet);
 	}
 	private nodesToProcess?: HTMLElement[];
 	private atNode = 0;

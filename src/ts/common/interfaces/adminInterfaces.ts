@@ -22,7 +22,7 @@ export const SERVER_LABELS: { [key: string]: string; } = {
 	'safe-sp': 'badge-success',
 };
 
-export const mapsIdPublics = ['main', 'secondmap', 'cave', 'sewers', 'shelter1',
+export const mapsIdPublic = ['main', 'secondmap', 'cave', 'sewers', 'shelter1',
 	'stable', 'saloon', 'stable2', 'stable3', 'boatrentals',
 	'mischouseinterior1', 'mischouseinterior2', 'mischouseinterior3',
 	'cave2021', 'swamp', 'market',
@@ -30,9 +30,9 @@ export const mapsIdPublics = ['main', 'secondmap', 'cave', 'sewers', 'shelter1',
 export const mapsIdTest = ['public-island', 'public-house2', 'public-house'] as const;
 export const mapsIdParty = ['house', 'house2', 'island'] as const;
 export const mapsIdDev = ['palette', 'custom'] as const;
-export const mapsIdAll = [...mapsIdPublics, ...mapsIdTest, ...mapsIdParty, ...(BETA ? mapsIdDev : [])];
+export const mapsIdAll = [...mapsIdPublic, ...mapsIdTest, ...mapsIdParty, ...(BETA ? mapsIdDev : [])];
 
-export type MapIdPublic = (typeof mapsIdPublics)[number];
+export type MapIdPublic = (typeof mapsIdPublic)[number];
 export type MapIdTest = (typeof mapsIdTest)[number];
 export type MapIdParty = (typeof mapsIdParty)[number];
 export type MapIdDev = (typeof mapsIdDev)[number];

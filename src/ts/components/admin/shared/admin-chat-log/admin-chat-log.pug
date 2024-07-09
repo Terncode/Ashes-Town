@@ -79,6 +79,8 @@ div(*ngIf="open || !canClose")
 					[class.btn-warning]="selectedMaps.length" 
 					dropdownToggle) Maps
 				.dropdown-menu(*dropdownMenu)
+					span.dropdown-item.text-warning.cursor-pointer([class.active]="allPublicMapsSelected" (click)="toggleAllPublicMaps()") All public maps
+					span.dropdown-item.text-warning.cursor-pointer([class.active]="allPartyMapsSelected" (click)="toggleAllPartyMaps()") All party maps
 					span.dropdown-item.cursor-pointer([class.active]="isMapSelected(map)" *ngFor="let map of maps" (click)="toggleMap(map)")
 						| {{ map }}
 						
