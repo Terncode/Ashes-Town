@@ -4,7 +4,7 @@ import { logger as defaultLogger } from '../logger';
 import { CustomDocument } from '../../common/interfaces/dbInterfaces';
 import { dbCatch, iterate } from '../db';
 import { OptimizedCache, PromiseQueue } from '../../common/utilClasses';
-import { DAY, HOUR, MINUTE, WEEK } from '../../common/constants';
+import { DAY, MINUTE } from '../../common/constants';
 
 const tickInterval = 1000;
 

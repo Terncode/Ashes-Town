@@ -5,7 +5,7 @@ import {
 	TimestampData
 } from './interfaces';
 import { Language } from '../localization';
-import { Account, NMMEvent, SupporterInvite, SuspiciousMessage } from './dbInterfaces';
+import { Account, NMMEvent, SupporterInvite } from './dbInterfaces';
 
 export const ITEM_LIMIT = 1000;
 
