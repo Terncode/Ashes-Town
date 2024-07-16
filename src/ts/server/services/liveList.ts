@@ -4,7 +4,7 @@ import { logger as defaultLogger } from '../logger';
 import { CustomDocument } from '../../common/interfaces/dbInterfaces';
 import { dbCatch, iterate } from '../db';
 import { OptimizedCache, PromiseQueue } from '../../common/utilClasses';
-import { MINUTE, WEEK } from '../../common/constants';
+import { DAY, HOUR, MINUTE, WEEK } from '../../common/constants';
 
 const tickInterval = 1000;
 
@@ -36,7 +36,7 @@ export class LiveList<T extends CustomDocument> {
 	private cache: OptimizedCache<T, string>;
 
 	private listeners = new Map<string, Listener[]>();
-	private timestamp = new Date(Date.now() - WEEK);
+	private timestamp = new Date(Date.now() - (DAY * 3));
 	private finished = false;
 	private running = false;
 	private timeout: any;
