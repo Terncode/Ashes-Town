@@ -15,13 +15,13 @@ import { Character } from '../../common/interfaces/dbInterfaces';
 const CACHE_TIMEOUT = MINUTE * 2;
 const ponyCache = new SelfCleaningMap<string, DBQueryResults<Character>>(CACHE_TIMEOUT);
 
-export async function findPonies(query: SearchQuery, page: number): Promise<Pagination<string>> {
-	const key = `${query.search}:${page}`;
+export async function findPonies(query: SearchQuery): Promise<Pagination<string>> {
+	const key = `${query.search}:${query.page}`;
 	let queryResult = ponyCache.get(key);
 	if (!queryResult) {
 		const searcher = new CharacterSearcher('_id', {
 			itemsPerPage: 20,
-			page,
+			page: query.page,
 			search: query.search,
 			sort: query.sort
 		});

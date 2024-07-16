@@ -5,11 +5,10 @@ ng-template(#eventClearModal)
 ng-template(#searchTooltip)
 	.text-left.help-tooltip
 		div: em search by:
-		div created:&lt;date&gt; #[em - date]
-		div updated:&lt;date&gt; #[em - date]
-		div account:&lt;account_id&gt; #[em - account id]
+		div(*ngIf="!account") account:&lt;account_id&gt; #[em - account id]
 		div pony:&lt;pony_id&gt; #[em - pony id]
 		div server:&lt;server&gt; #[em - server]
+		div map:&lt;map&gt; #[em - map]
 		
 ng-template(#duplicatesPopover)
 	div(*ngFor="let e of duplicateEntries")
@@ -24,23 +23,63 @@ ng-template(#duplicatesPopover)
 				fa-icon.mr-1([icon]="filterIcon")
 				| filters
 	div.w-100
-		button.btn.btn-sm.ml-1((click)="toggleNotifications()" [btnHighlight]="notifications" title="Toggle notifications")
+		button.btn.btn-sm.ml-1.btn-default((click)="refresh(true)" [btnHighlight]="refreshing" title="Refresh")
+			fa-icon([icon]="refreshIcon" size="lg")
+		button.btn.btn-sm.ml-1(*ngIf="!account" (click)="toggleNotifications()" [btnHighlight]="notifications" title="Toggle notifications")
 			fa-icon([icon]="bellIcon" size="lg")
-		button.btn.btn-sm.btn-default.ml-1((click)="cleanupDeleted()" title="Cleanup deleted events")
-			fa-icon.mr-1([icon]="syncIcon" size="lg")
-			| clear
-		ng-template([ngIf]="model.isSuperAdmin")
-			button.btn.btn-sm.btn-default.ml-1((click)="openModal()" title="Delete events")
-				fa-icon.mr-1([icon]="clockIcon" size="lg")
-				| Delete events
-
+	strong.text-muted.mr-3(style="margin-top: 6px")
+		| {{totalItems === 99999999 ? '' : totalItems}}
 	pagination(
-		[totalItems]="filtered.length" [itemsPerPage]="itemsPerPage" [maxSize]="15" [(ngModel)]="currentPage"
-		[directionLinks]="false" [boundaryLinks]="true")
+		[totalItems]="totalItems" [itemsPerPage]="itemsPerPage" [maxSize]="15" [(ngModel)]="currentPage"
+		[directionLinks]="true" [boundaryLinks]="false")
 
-events-table(
-	[events]="filteredOnPage" noBadge="true" (showChat)="showChat($event)" (addChat)="addChat($event)"
-	(removedEvent)="removedEvent($event)" (clickDate)="onDateClick($event)")
+table.table.table-fixed.table-striped.table-hover.table-sm.table-ellipsis
+	thead
+		tr
+			th.col-time created
+			th.col-time updated
+			th.col-account(*ngIf="!account") account
+			th message
+			th.col-auth auths
+			th.col-pony pony
+			th.col-origin origin
+			th.col-actions(*ngIf="shouldShowActions") actions
+	tbody
+		tr(*ngFor="let e of suspiciousMessages" [class.deleted]="e.deleted")
+			td.col-time
+				time-field([time]="e.createdAt" (click)="dateClick(true, e)")
+			td.col-time
+				time-field(*ngIf="e.createdAt !== e.updatedAt" [time]="e.updatedAt" (click)="dateClick(false, e)")
+			td.col-account(*ngIf="!account")
+				account-info-remote(#accountInfo [accountId]="e.account" [showDuplicates]="true")
+			td
+				span.badge.badge-admin-p([ngClass]="serverLabel(e)") {{e.server}}
+				span.badge.badge-admin-p.badge.badge-secondary {{e.map}}
+				span.badge.badge-admin-p(*ngIf="!noBadge" [ngClass]="'badge-' + e.type") {{e.type}}
+				b {{e.message}} 
+			td.col-auth
+				auth-list-remote([accountId]="e.account")
+			td.col-pony
+				pony-info-remote(*ngIf="e.pony" [ponyId]="e.pony")
+			td.col-origin
+				origin-info-remote([originIP]="e.origin?.ip")
+			td.col-actions.text-nowrap(*ngIf="shouldShowActions")
+				button.btn.btn-xs.btn-danger.mr-1(*ngIf="e._id" (click)="remove(e)" title="Remove event")
+					fa-icon([icon]="trashIcon")
+				.btn-group.dropdown(*ngIf="shouldShowChatActions(e)" dropdown)
+					button.btn.btn-xs.btn-default(
+						*ngIf="shouldShowChatActions"
+						(click)="onShowChat($event, e, accountInfo.account)" [disabled]="!e.account" title="Show chat log")
+						fa-icon([icon]="commentIcon")
+					button.btn.btn-xs.btn-default.dropdown-toggle(*ngIf="shouldShowChatActions(e)" dropdownToggle)
+					.dropdown-menu.dropdown-menu-right(*dropdownMenu)
+						a.dropdown-item(*ngIf="model.isSuperAdmin" (click)="removeAll(e)")
+							fa-icon.mr-1([icon]="trashIcon" [fixedWidth]="true")
+							| Remove all #[strong {{e.message}}]
+						a.dropdown-item((click)="onAddChat(e, accountInfo.account)")
+							fa-icon.mr-1([icon]="commentIcon" [fixedWidth]="true")
+							| Add to chat log
+
 
 admin-chat-log(#chatLog)
 

@@ -502,6 +502,10 @@ div(*ngIf="account")
 			.mb-2
 				pony-list-remote(
 					[accountId]="id" [expanded]="true" [deletable]="true" [highlight]="highlighCharacter" [duplicates]="duplicates")
+	.row(*ngIf="account")
+		.col-md-12
+			h5 Suspicious messages
+			admin-mods-suspicious([account]="account" (showChat)="chatLog.show(account)")
 
 	.row
 		.col-md-12

@@ -118,6 +118,7 @@ export function createClient(
 	client.country = origin && origin.country || '??';
 	client.userAgent = client.originalRequest && client.originalRequest.headers['user-agent'];
 	client.language = parseLanguage(client.originalRequest?.headers['accept-language']);
+	client.origin = origin;
 	client.isMobile = isMobileUserAgent(client.userAgent);
 	client.accountId = account._id.toString();
 	client.accountName = account.name;

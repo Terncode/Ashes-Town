@@ -4,7 +4,7 @@ import { Subject } from 'rxjs';
 import * as db from '../db';
 import { LiveList } from './liveList';
 import { removeItem, includes, toInt, fromNow, attachDebugMethod } from '../../common/utils';
-import { ListListener, eventFields, PonyIdDateName } from '../../common/interfaces/adminInterfaces';
+import { ListListener, eventFields, PonyIdDateName, Listener } from '../../common/interfaces/adminInterfaces';
 import {
 	addToMap, removeFromMap, emailName, getIdsFromNote, compareOriginRefs, compareByName,
 	compareAuths, createIdStore, getPotentialDuplicates, createPotentialDuplicatesFilter,
@@ -17,8 +17,10 @@ import { getLoginServer } from '../internal';
 import { createReporter } from '../reporter';
 import { ServerConfig } from '../../common/interfaces/settingsInterfaces';
 import { NMMEvent, Account, Auth, Character, ItemCounts,
-	Origin, OriginInfo, OriginInfoBase, OriginRef } from '../../common/interfaces/dbInterfaces';
+	Origin, OriginInfo, OriginInfoBase, OriginRef,
+	SuspiciousMessage} from '../../common/interfaces/dbInterfaces';
 import { PromiseQueue } from '../../common/utilClasses';
+import { Subscription } from '../../common/interfaces/interfaces';
 
 function addAuthToAccount(account: Account, auth: Auth, log: string) {
 	if (account.auths) {
@@ -65,14 +67,16 @@ export class AdminService {
 	readonly auths: LiveList<Auth>;
 	readonly ponies: LiveList<Character>;
 	readonly events: LiveList<NMMEvent>;
+	readonly suspicious: LiveList<SuspiciousMessage>;
 	readonly accountDeleted = new Subject<Account>();
 	private emailMap = new Map<string, Account[]>();
 	private noteRefMap = new Map<string, Account[]>();
 	private browserIdMap = new Map<string, Account[]>();
 	private unassignedAuths: Auth[] = [];
 	private unassignedPonies: Character[] = [];
+	private susSubscriptions: Listener<SuspiciousMessage>[] = [];
+
 	eventsCounts: ItemCounts['events'] = {
-		'Mod-Suspicious': 0,
 		'Mod-Other': 0,
 		'Mod-Report': 0,
 		events: 0
@@ -269,7 +273,6 @@ export class AdminService {
 		const eventUpdate = (event: NMMEvent, increment: boolean) =>  {
 			const c = increment ? 1 : -1;
 			switch (event.type) {
-				case 'Mod-Suspicious':
 				case 'Mod-Report':
 				case 'Mod-Other':
 					this.eventsCounts[event.type] += c;
@@ -288,10 +291,22 @@ export class AdminService {
 			onDelete: (item) => eventUpdate(item, false),
 		});
 
+		this.suspicious = new LiveList<SuspiciousMessage>(db.SuspiciousMessage, {
+			fields: ['_id', 'createdAt', 'updatedAt', 'account', 'pony', 'type', 'server', 'map', 'message', 'origin'],
+			clean: ({ _id, createdAt, updatedAt, account, pony, type, server, map, message, origin }) =>
+				({ _id, createdAt, updatedAt, message, type, server, map, account, pony, origin }),
+			onAdd: item => {
+				for (const subscription of this.susSubscriptions) {
+					subscription(item);
+				}
+			}
+		});
+
 		setTimeout(() => this.events.start(), 100);
 		setTimeout(() => this.ponies.start(), 200);
 		setTimeout(() => this.origins.start(), 300);
 		setTimeout(() => this.accounts.start(), 400);
+		setTimeout(() => this.suspicious.start(), 500);
 	}
 	get loaded() {
 		return this.accounts.loaded && this.origins.loaded && this.auths.loaded;
@@ -392,6 +407,14 @@ export class AdminService {
 		}
 
 		return undefined;
+	}
+	subscribeToSuspicious(listener: Listener<SuspiciousMessage>): Subscription {
+		this.susSubscriptions.push(listener);
+		return {
+			unsubscribe: () => {
+				removeItem(this.susSubscriptions, listener);
+			}
+		};
 	}
 	cleanupAuth(accountId: string) {
 		const account = this.accounts.getFromCache(accountId);

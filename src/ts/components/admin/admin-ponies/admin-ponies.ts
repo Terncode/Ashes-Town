@@ -87,8 +87,8 @@ export class AdminPonies implements OnInit {
 		this.loading = true;
 
 		thisQuery.search = thisQuery.search && thisQuery.search.trim();
-
-		this.model.findPonies(thisQuery, this.currentPage - 1, skipTotalCount)
+		thisQuery.page = this.currentPage - 1, skipTotalCount;
+		this.model.findPonies(thisQuery)
 			.then(result => {
 				if (result) {
 					if (!skipTotalCount) {

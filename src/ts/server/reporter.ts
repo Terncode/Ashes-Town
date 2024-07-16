@@ -104,9 +104,6 @@ export function createReporter(server: ServerConfig, account?: ID, pony?: ID, or
 			Logger.logSystem(accountId, `[error] ${error.message}: ${desc}`);
 		}
 	};
-	const suspicious = (message: string) => {
-		log('Mod-Suspicious', 'Suspicious messages', message);
-	};
 	const report = (account: IAccount, desc?: string) => {
 		log('Mod-Report', `Report`, desc, false, account._id, false);
 	};
@@ -125,7 +122,7 @@ export function createReporter(server: ServerConfig, account?: ID, pony?: ID, or
 	};
 
 	return { info, warn, warnLog, danger, error, system, systemLog, setPony, mod: {
-		suspicious, report, other, auditLog
+		report, other, auditLog
 	}};
 }
 

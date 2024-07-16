@@ -71,6 +71,9 @@ export interface Character extends CharacterBase<string>, CustomDocument {
 	deleted?: boolean;
 }
 
+export interface SuspiciousMessage extends SuspiciousMessageBase<string>, CustomDocument {}
+
+
 export interface Origin extends OriginBase, CustomDocument {
 	accounts?: Account[];
 	accountsCount?: number;
@@ -109,6 +112,16 @@ export interface AuthBase<ID> extends TimestampsBase {
 }
 
 export interface OriginBase extends TimestampsBase, OriginInfoBase, BannedMuted {
+}
+
+export interface SuspiciousMessageBase<ID> extends TimestampsBase {
+	account: ID;
+	type: string;
+	pony: ID;
+	server: string;
+	map: string;
+	message: string;
+	origin: OriginInfo;
 }
 
 export interface TimestampsBase {
@@ -176,6 +189,8 @@ export interface IOriginInfo extends OriginInfoBase { }
 export interface ITimestamps extends TimestampsBase { }
 export interface IAuth extends AuthBase<Types.ObjectId>, Doc { }
 export interface IOrigin extends OriginBase, Doc { }
+export interface ISuspiciousMessage extends SuspiciousMessageBase<Types.ObjectId>, Doc { }
+
 export interface IEvent extends NMMEventBase<Types.ObjectId>, Doc { }
 export interface ISupporterInvite extends SupporterInviteBase<Types.ObjectId>, Doc { }
 export interface IFriendRequest extends FriendRequestBase<Types.ObjectId>, Doc { }
@@ -245,10 +260,10 @@ export interface LoginStats {
 export interface ItemCounts {
 	accounts: number;
 	characters: number;
+	suspiciousMessages: number;
 	auths: number;
 	origins: number;
 	events: {
-		'Mod-Suspicious' : number,
 		'Mod-Other': number,
 		'Mod-Report': number,
 		events: number

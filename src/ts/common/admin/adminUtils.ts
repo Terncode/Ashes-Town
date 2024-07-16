@@ -5,7 +5,9 @@ import { SupporterFlags, BannedMuted, DuplicateResult, DuplicateBase,
 	Duplicate,  ModsEventTypes } from '../interfaces/adminInterfaces';
 import { filterBadWordsPartial } from '../swears';
 import { Router } from '@angular/router';
-import { OriginInfo, OriginRef, Account, AccountBase, NMMEvent, Auth, CustomDocument, IAccount } from '../interfaces/dbInterfaces';
+import { OriginInfo, OriginRef, Account, AccountBase, NMMEvent, Auth, CustomDocument, IAccount, SuspiciousMessage } from '../interfaces/dbInterfaces';
+import { ModelSubscriber } from '../../components/services/modelSubscriber';
+import { SECOND } from '../constants';
 
 interface UpdatedAt {
 	updatedAt: Date;
@@ -382,7 +384,7 @@ export function deserializeNMMEvent(buffer: string): NMMEvent {
 		deleted: values[12],
 	};
 }
-export const modEventTypes: ModsEventTypes[] = ['Mod-Suspicious', 'Mod-Report', 'Mod-Other'];
+export const modEventTypes: ModsEventTypes[] = ['Mod-Report', 'Mod-Other'];
 export function isModEvent(event: NMMEvent) {
 	return includes(modEventTypes, event.type);
 }
@@ -416,4 +418,24 @@ export function reReferenceAndUpdateNMMEvent(references: NMMEvent[], updates: NM
 		}
 	}
 	return newUpdates;
+}
+
+export function fetchSusMessage(id: string, subscriber: ModelSubscriber<SuspiciousMessage>) {
+	return new Promise<SuspiciousMessage | undefined>(r => {
+		let timeout: NodeJS.Timeout;
+		const subscription = subscriber.subscribe(id, message => {
+			clearTimeout(timeout);
+			setTimeout(() => {
+				subscription.unsubscribe();
+			});
+			if (message) {
+				r(message);
+			} else {
+				r(undefined);
+			}
+		});
+		timeout = setTimeout(() => {
+			r(undefined);
+		}, SECOND * 5);
+	});
 }

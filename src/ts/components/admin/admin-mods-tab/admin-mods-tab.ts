@@ -10,12 +10,12 @@ import { AdminUserSettingsEnum } from '../admin-user-settings/admin-user-setting
 	templateUrl: 'admin-mods-tab.pug',
 	styleUrls: ['admin-mods-tab.scss'],
 })
-export class AdminModsTap {
+export class AdminModsTab {
 	private _search = '';
 	constructor(public model: AdminModel, private storage: StorageService, private router: Router) {}
 
 	get suspiciousCount() {
-		return this.model.modEvents['Mod-Suspicious'].length;
+		return this.model.counts.suspiciousMessages;
 	}
 	get reportsCount() {
 		return this.model.modEvents['Mod-Report'].length;

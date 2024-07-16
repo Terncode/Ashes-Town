@@ -1,12 +1,12 @@
 import { escapeRegExp } from 'lodash';
-import { DBQueryResults } from '../../common/interfaces/adminInterfaces';
+import { DBQueryResults, SearchQuery } from '../../common/interfaces/adminInterfaces';
 import { Character } from '../../common/interfaces/dbInterfaces';
-import { DBSearcher, SearchParams } from './searchBase';
+import { DBSearcher } from './searchBase';
 import { Character as dbCharacter } from '../db';
 import { FilterQuery } from 'mongoose';
 
 export class CharacterSearcher extends DBSearcher<Character> {
-	constructor(fields: string, params: SearchParams) {
+	constructor(fields: string, params: SearchQuery) {
 		super(dbCharacter, fields, params);
 	}
 

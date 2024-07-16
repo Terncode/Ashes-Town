@@ -10,7 +10,8 @@ import { InternalCommonApi, StatsTable,
 	Pagination,
 	SearchQuery,
 	DuplicateObject,
-	ChatLogSearchQuery,  } from './adminInterfaces';
+	ChatLogSearchQuery,
+	FindSuspiciousQuery,  } from './adminInterfaces';
 import { Character, Account, AccountOrigins, AccountUpdate,
 	AuthUpdate, ItemCounts, LiveResponse, LoginStats, OriginInfo, PonyCreator, UpdateOrigin, Auth } from './dbInterfaces';
 import { GameServerSettings, GeneralSettings, ServerLiveSettings, Settings } from './settingsInterfaces';
@@ -92,7 +93,8 @@ export interface IAdminServerActions {
 	getPoniesCreators(accountId: string): Promise<PonyCreator[]>;
 	getPoniesForAccount(accountId: string): Promise<Character[]>;
 	getDetailsForAccount(accountId: string): Promise<AccountDetails>;
-	findPonies(query: SearchQuery, page: number, skipTotalCount: boolean): Promise<Pagination<string>>;
+	findPonies(query: SearchQuery): Promise<Pagination<string>>;
+	findSuspicious(query: FindSuspiciousQuery): Promise<Pagination<string>>;
 	createPony(account: string, name: string, info: string): Promise<void>;
 	assignPony(ponyId: string, accountId: string): Promise<void>;
 	removePony(id: string): Promise<void>;

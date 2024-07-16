@@ -6,6 +6,7 @@ import { ReportAccount, TimeoutAccount, ReportInviteLimit, OnSuspiciousMessage, 
 import { CounterService } from './services/counter';
 import { handlePromiseDefault } from './serverUtils';
 import { Suspicious } from '../common/interfaces/adminInterfaces';
+import { reportSuspiciousMessage } from './db';
 
 type Counter = CounterService<string>;
 
@@ -14,9 +15,9 @@ export const SWEAR_TIMEOUT = 10 * HOUR;
 export const FORBIDDEN_TIMEOUT = 1 * HOUR;
 
 export const createReportSuspicious =
-	(counter: Counter): OnSuspiciousMessage =>
+	(counter: Counter, serverId: string): OnSuspiciousMessage =>
 		(client, message, suspicious) => {
-			const { accountId, account, reporter, shadowed } = client;
+			const { accountId, account, shadowed } = client;
 			const limit = 5;
 			const { count, items } = counter.add(accountId, message);
 
@@ -25,7 +26,7 @@ export const createReportSuspicious =
 				counter.remove(accountId);
 
 				if (!(isMuted(account) || shadowed)) {
-					reporter.mod.suspicious(msg);
+					reportSuspiciousMessage(account._id, client.characterId,msg, serverId, client.map.id, client.origin);
 				}
 			}
 		};
@@ -60,7 +61,7 @@ export const createReportSwears =
 
 export const createReportForbidden =
 	(
-		counter: Counter, timeoutAccount: TimeoutAccount, handlePromise = handlePromiseDefault
+		counter: Counter, timeoutAccount: TimeoutAccount,serverId: string, handlePromise = handlePromiseDefault
 	): OnMessageSettings =>
 		(client, message, settings) => {
 			const { accountId, account, reporter, shadowed } = client;
@@ -74,6 +75,8 @@ export const createReportForbidden =
 					const msg = items.join('\n');
 					const duration = FORBIDDEN_TIMEOUT * (settings.doubleTimeouts ? 2 : 1);
 					counter.remove(accountId);
+
+					reportSuspiciousMessage(account._id, client.characterId, msg, serverId, client.map.id, client.origin);
 
 					if (newAccount || settings.autoBanSwearing) {
 						handlePromise(timeoutAccount(accountId, fromNow(duration))

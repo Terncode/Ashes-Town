@@ -88,8 +88,8 @@ export function createServerActionsFactory(
 		updateCharacterState: (characterId, state) => updateCharacterState(characterId, server.id, state),
 	};
 	const reportSwears = createReportSwears(swearsCounter, reportSwearingAccount, timeoutAccount);
-	const reportForbidden = createReportForbidden(forbiddenCounter, timeoutAccount);
-	const reportSuspicious = createReportSuspicious(suspiciousCounter);
+	const reportForbidden = createReportForbidden(forbiddenCounter, timeoutAccount, server.id);
+	const reportSuspicious = createReportSuspicious(suspiciousCounter, server.id);
 	const checkSpam = createSpamChecker(spamCounter, rapidCounter, reportSpammingAccount, timeoutAccount);
 	const isSuspiciousMessage = createIsSuspiciousMessage(settings);
 	const say = createSay(

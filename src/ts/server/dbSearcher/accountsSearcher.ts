@@ -3,29 +3,14 @@ import { compact } from 'lodash';
 import { Auth as dbAuth, Account as dbAccount } from '../db';
 import { Account, Auth } from '../../common/interfaces/dbInterfaces';
 import { FilterQuery } from 'mongoose';
-import { DBQueryResults } from '../../common/interfaces/adminInterfaces';
+import { DBQueryResults, FindAccountQuery } from '../../common/interfaces/adminInterfaces';
 import { ObjectId } from 'mongodb';
 import { DAY } from '../../common/constants';
-import { DBSearcher, SearchParams } from './searchBase';
+import { DBSearcher } from './searchBase';
 
-export interface SearchParamsEx extends SearchParams {
-	not: boolean;
-	showOnly: string | 'banned' | 'timed out' | 'with flags' | 'notes' | 'supporters'
-}
-
-
-// if (showOnly === 'banned') {
-// 	return hasAnyBan;
-// } else if (showOnly === 'timed out') {
-// 	return i => !!((i.mute && i.mute > now) || (i.shadow && i.shadow > now) || (i.ban && i.ban > now));
-// } else if (showOnly === 'with flags') {
-// 	return i => !!i.flags;
-// } else if (showOnly === 'notes') {
-// 	return i => !!i.note;
-// } else if (showOnly === 'supporters') {
 
 export class AccountsSearcher extends DBSearcher<Account> {
-	constructor(fields: string, private paramsEx: SearchParamsEx, onFound: (item: Account) => Account) {
+	constructor(fields: string, private paramsEx: FindAccountQuery, onFound: (item: Account) => Account) {
 		super(dbAccount, fields, paramsEx, onFound);
 	}
 

@@ -54,7 +54,7 @@ import { AdminSignIn } from './admin-sign-in/admin-sign-in';
 import { AdminApp } from './admin';
 
 import { ErrorReporter } from '../services/errorReporter';
-import { AdminModsTap } from './admin-mods-tab/admin-mods-tab';
+import { AdminModsTab } from './admin-mods-tab/admin-mods-tab';
 import { AdminModsReports } from './admin-mods-reports/admin-mods-reports';
 import { AdminModsOthers } from './admin-mods-others/admin-mods-others';
 import { EventClearModal } from './shared/event-clear/event-clear-modal';
@@ -164,7 +164,7 @@ export const routes: Routes = [
 		AdminModsReports,
 		AdminModsOthers,
 		AdminModsAuditLog,
-		AdminModsTap,
+		AdminModsTab,
 		AdminOther,
 		AdminAccounts,
 		AdminAccountDetails,

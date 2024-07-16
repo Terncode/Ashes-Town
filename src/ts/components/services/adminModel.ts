@@ -4,7 +4,7 @@ import { merge, remove, repeat, noop, flatten } from 'lodash';
 import { SocketService, createClientSocket } from 'ag-sockets/dist/browser';
 import { clamp, fromNow, includes, pushUniq, removeItem } from '../../common/utils';
 import { DAY, MINUTE, SECOND } from '../../common/constants';
-import { AccountData, AccountCounters, InventoryObject } from '../../common/interfaces/interfaces';
+import { AccountData, AccountCounters, InventoryObject, Subscription } from '../../common/interfaces/interfaces';
 import {
 	AccountFlags,
 	AccountState, MergeAccountData, FindAccountQuery, ClearOrignsOptions, PonyIdDateName, Stats,
@@ -13,6 +13,7 @@ import {
 	SearchQuery,
 	DuplicateObject,
 	ChatLogSearchQuery,
+	FindSuspiciousQuery,
 } from '../../common/interfaces/adminInterfaces';
 import { ClientAdminActions } from '../../client/clientAdminActions';
 import { LiveCollection, Options as LiveCollectionOptions } from './liveCollection';
@@ -34,13 +35,12 @@ import { AdminTabCommunicatorService } from './adminTabCommunicator';
 import { customConfirm } from '../../client/popups/confirm';
 import { BsModalService } from 'ngx-bootstrap/modal';
 import { AdminState, IAdminServerActions } from '../../common/interfaces/apisInterfaces';
-import { NMMEvent, ItemCounts, Origin, OriginInfoBase, AuthUpdate, UpdateOrigin, OriginInfo, BaseValues, Auth, Account, Character } from '../../common/interfaces/dbInterfaces';
+import { NMMEvent, ItemCounts, Origin, OriginInfoBase, AuthUpdate, UpdateOrigin, OriginInfo, BaseValues, Auth, Account, Character, SuspiciousMessage } from '../../common/interfaces/dbInterfaces';
 import { Settings, GameServerSettings } from '../../common/interfaces/settingsInterfaces';
 
 let initializedSprites = false;
 
 interface ModEvents {
-	'Mod-Suspicious': NMMEvent[];
 	'Mod-Report': NMMEvent[];
 	'Mod-Other': NMMEvent[];
 }
@@ -51,7 +51,7 @@ const notification = window.Notification;
 // 	return !/^(Spam|Suspicious message|Invalid account|Invite limit reached|Timed out for (swearing|spamming))$/i
 // 		.test(e.message);
 //}
-export type EventTypes = 'events' | 'audit-log' | ModEventTypes;
+export type EventTypes = 'events' | 'audit-log' | 'sus-message' | ModEventTypes;
 
 export interface EntitiesMapping {
 	entities: { type: number, name: string }[];
@@ -71,13 +71,13 @@ export class AdminModel {
 	account?: AccountData;
 	counts: ItemCounts = {
 		accounts: 0,
+		suspiciousMessages: 0,
 		characters: 0,
 		auths: 0,
 		origins: 0,
 		events: {
 			'Mod-Other': 0,
 			'Mod-Report': 0,
-			'Mod-Suspicious': 0,
 			events: 0
 		}
 	};
@@ -113,16 +113,18 @@ export class AdminModel {
 	accountAuths: ModelSubscriber<string[]>;
 	accountPonies: ModelSubscriber<PonyIdDateName[]>;
 	accountOrigins: ModelSubscriber<OriginInfoBase[]>;
+	suspicious: ModelSubscriber<SuspiciousMessage>;
+	newSuspicious: ModelSubscriber<SuspiciousMessage>;
 	events: NMMEvent[] = [];
 	eventPrefUpdate = new Subject<WorldPerfStats>();
 	auditLog: AuditLog = {
 		events: []
 	};
 	modEvents: ModEvents =  {
-		'Mod-Suspicious': [],
 		'Mod-Report': [],
 		'Mod-Other': [],
 	};
+	private susNotificationSub?: Subscription;
 	private theBeginningRef = (new Date(0)).toISOString();
 	private liveCollectionTimeStamp = (new Date(0)).toISOString();
 	private liveEvents: LiveCollection<NMMEvent>;
@@ -178,7 +180,6 @@ export class AdminModel {
 			this.findAndDeleteEvent(this.events, event);
 			this.findAndDeleteEvent(this.modEvents['Mod-Other'], event);
 			this.findAndDeleteEvent(this.modEvents['Mod-Report'], event);
-			this.findAndDeleteEvent(this.modEvents['Mod-Suspicious'], event);
 		});
 
 		const search = new URLSearchParams(location.search);
@@ -230,6 +231,16 @@ export class AdminModel {
 		this.accountAuths = new ModelSubscriber<string[]>('accountAuths', this.socket, {}, []);
 		this.accountPonies = new ModelSubscriber<PonyIdDateName[]>('accountPonies', this.socket, {}, []);
 		this.accountOrigins = new ModelSubscriber<OriginInfoBase[]>('accountOrigins', this.socket, {}, []);
+		const fixSus = (message: SuspiciousMessage) => {
+			message.createdAt = new Date(message.createdAt!);
+			message.updatedAt = new Date(message.updatedAt!);
+		};
+		this.suspicious = new ModelSubscriber<SuspiciousMessage>('suspicious', this.socket, {
+			fix: fixSus,
+		});
+		this.newSuspicious = new ModelSubscriber<SuspiciousMessage>('newSuspicious', this.socket, {
+			fix: fixSus,
+		});
 		this.liveCollectionOptions = {
 			decode: decodeEvent,
 			onUpdated: (added, all) => {
@@ -242,7 +253,6 @@ export class AdminModel {
 				const notify: {message: string, desc: string}[] = [];
 				for (const event of added) {
 					switch (event.type) {
-						case 'Mod-Suspicious':
 						case 'Mod-Report':
 						case 'Mod-Other':
 							this.modEvents[event.type].unshift(event);
@@ -326,7 +336,7 @@ export class AdminModel {
 		this.liveEvents.timestamp = this.liveCollectionTimeStamp;
 	}
 	get modEventsCount() {
-		return this.getCountsByType('Mod-Suspicious') + this.getCountsByType('Mod-Report') + this.getCountsByType('Mod-Other');
+		return this.getCountsByType('Mod-Report') + this.getCountsByType('Mod-Other');
 	}
 	get server() {
 		return this.socket.server;
@@ -346,6 +356,23 @@ export class AdminModel {
 			removeItem(array, type);
 		}
 		this.storage.setJSON('admin-notifications', array);
+		this.updateSusNotification();
+	}
+	updateSusNotification() {
+		if (this.getNotifications('sus-message')) {
+			if (!this.susNotificationSub) {
+				this.susNotificationSub = this.newSuspicious.subscribe('', (message) => {
+					if (message) {
+						this.notify('Suspicious message', `[${message.server}][${message.map}]: ${message.message}`);
+					}
+				});
+			}
+		} else {
+			if (this.susNotificationSub) {
+				this.susNotificationSub.unsubscribe();
+				this.susNotificationSub = undefined;
+			}
+		}
 	}
 	get connected() {
 		return this.socket.isConnected;
@@ -381,7 +408,7 @@ export class AdminModel {
 				if (this.fetchingEntities) {
 					this.fetchingEntities();
 				}
-
+				this.updateSusNotification();
 				this.tabCom.onReady(() => {
 					this.tabCom.returnUpdated(({added, all}) => {
 						this.manuallyAddToCollection(added, all);
@@ -419,7 +446,7 @@ export class AdminModel {
 	private fetchEventsFromMaster(check = false) {
 		if (this.tabCom.isDummy) {
 			if (check) {
-				if (this.events.length && (this.modEvents['Mod-Other'].length || this.modEvents['Mod-Suspicious'].length || this.modEvents['Mod-Report'].length)) {
+				if (this.events.length && (this.modEvents['Mod-Other'].length || this.modEvents['Mod-Report'].length)) {
 					return;
 				}
 			}
@@ -440,6 +467,8 @@ export class AdminModel {
 		this.origins.connected();
 		this.auths.connected();
 		this.ponies.connected();
+		this.suspicious.connected();
+		this.newSuspicious.connected();
 		this.accountAuths.connected();
 		this.accountPonies.connected();
 		this.accountOrigins.connected();
@@ -456,9 +485,10 @@ export class AdminModel {
 	}
 	toggleNotifications(type: EventTypes) {
 		const notification = this.getNotifications(type);
-		this.setNotification(type, !notification);
+		let state = !notification;
+		this.setNotification(type, state);
 	}
-	getCountsByType(type: 'Mod-Suspicious' | 'Mod-Other' | 'Mod-Report' | 'events') {
+	getCountsByType(type: 'Mod-Other' | 'Mod-Report' | 'events') {
 		const returnReal = this.tabCom.isDummy || this.liveCollectionTimeStamp !== this.theBeginningRef;
 		if (type === 'events') {
 			if (!this.liveEvents.finished || returnReal) {
@@ -475,8 +505,8 @@ export class AdminModel {
 		}
 	}
 	getModEventsProgress() {
-		const total = this.getCountsByType('Mod-Suspicious') + this.getCountsByType('Mod-Other') + this.getCountsByType('Mod-Report');
-		const current = this.modEvents['Mod-Suspicious'].length + this.modEvents['Mod-Other'].length + this.modEvents['Mod-Report'].length;
+		const total = this.getCountsByType('Mod-Other') + this.getCountsByType('Mod-Report');
+		const current = this.modEvents['Mod-Other'].length + this.modEvents['Mod-Report'].length;
 		if (current === total && total === 0 ) {
 			return '';
 		}
@@ -549,8 +579,11 @@ export class AdminModel {
 	assignPony(ponyId: string, accountId: string) {
 		return this.checkError(this.server.assignPony(ponyId, accountId));
 	}
-	findPonies(query: SearchQuery, page: number, skipTotalCount: boolean): Promise<Pagination<string> | undefined> {
-		return this.checkError(this.server.findPonies(query, page, skipTotalCount));
+	findPonies(query: SearchQuery): Promise<Pagination<string> | undefined> {
+		return this.checkError(this.server.findPonies(query));
+	}
+	findSuspicious(query: FindSuspiciousQuery): Promise<Pagination<string> | undefined> {
+		return this.checkError(this.server.findSuspicious(query));
 	}
 	removePoniesAboveLimit(account: string) {
 		return this.checkError(this.server.removePoniesAboveLimit(account));
@@ -835,10 +868,6 @@ export class AdminModel {
 		let events: NMMEvent[] = [];
 		let name = '';
 		switch (type) {
-			case 'Mod-Suspicious':
-				events = this.modEvents['Mod-Suspicious'];
-				name = 'Suspicious';
-				break;
 			case 'Mod-Other':
 				events = this.modEvents['Mod-Other'];
 				name = 'Other';
@@ -1018,7 +1047,6 @@ export class AdminModel {
 	get allEvents() {
 		return [
 			...this.events,
-			...this.modEvents['Mod-Suspicious'],
 			...this.modEvents['Mod-Report'],
 			...this.modEvents['Mod-Other'],
 		];
@@ -1065,7 +1093,7 @@ export class AdminModel {
 	}
 	updateTitle() {
 		const ponies = this.state.gameServers.reduce((sum, s) => sum + s.online, 0);
-		const modEvents = flatten([this.modEvents['Mod-Suspicious'], this.modEvents['Mod-Report'], this.modEvents['Mod-Other']]);
+		const modEvents = flatten([this.modEvents['Mod-Report'], this.modEvents['Mod-Other']]);
 		const prefix = this._isModTab ? '[M]' : '[A]';
 		let count = 0;
 		let inred = 0;
@@ -1084,7 +1112,7 @@ export class AdminModel {
 		}
 	}
 	private notify(title: string, body: string) {
-		if (this.canSendNotifications && notification.permission === 'granted') {
+		if (this.canSendNotifications && notification.permission === 'granted' && this.loaded && document.visibilityState === 'hidden') {
 			const n = new notification(title, {
 				body: body || '',
 				icon: getUrl('images/logo-120.png'),
@@ -1124,7 +1152,6 @@ export class AdminModel {
 		this.events.length = 0;
 		this.modEvents['Mod-Other'].length = 0;
 		this.modEvents['Mod-Report'].length = 0;
-		this.modEvents['Mod-Suspicious'].length = 0;
 	}
 	get modTab() {
 		return this._isModTab;

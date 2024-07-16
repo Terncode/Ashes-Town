@@ -5,7 +5,7 @@ import {
 	TimestampData
 } from './interfaces';
 import { Language } from '../localization';
-import { Account, NMMEvent, SupporterInvite } from './dbInterfaces';
+import { Account, NMMEvent, SupporterInvite, SuspiciousMessage } from './dbInterfaces';
 
 export const ITEM_LIMIT = 1000;
 
@@ -253,6 +253,8 @@ export interface DuplicatesInfo {
 	perma: boolean;
 }
 
+export type Listener<T> = (items: T) => void;
+
 export type ListListener<T> = (items: T[]) => void;
 
 export interface IObservableList<T, V> {
@@ -361,6 +363,11 @@ export interface FindAccountQuery extends SearchQuery {
 	not: boolean;
 }
 
+export interface FindSuspiciousQuery extends SearchQuery {
+	account?: string;
+}
+
+
 export interface SearchQuery {
 	search: string;
 	page: number;
@@ -432,9 +439,9 @@ export function defaultWorldPerfStats() {
 }
 
 export type ModelTypes =
-	'accounts' | 'auths' | 'origins' | 'ponies' | 'accountAuths' | 'accountOrigins' | 'accountPonies';
+	'accounts' | 'auths' | 'suspicious' | 'origins' | 'ponies' | 'accountAuths' | 'accountOrigins' | 'accountPonies' | 'newSuspicious';
 
-export type ModsEventTypes = 'Mod-Suspicious' | 'Mod-Report' | 'Mod-Other';
+export type ModsEventTypes = 'Mod-Report' | 'Mod-Other';
 
 export type EndPointEvents = 'events' | 'mods';
 
@@ -495,7 +502,6 @@ export interface ChatLogSearchQuery {
 	maps: MapId[];
 	servers: string[];
 }
-
 
 /*
 	Polyfilled mongoose types.

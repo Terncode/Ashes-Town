@@ -1,17 +1,10 @@
 
 import { clamp, escapeRegExp } from 'lodash';
 import { FilterQuery, Model } from 'mongoose';
-import { DBQueryResults } from '../../common/interfaces/adminInterfaces';
-
-export interface SearchParams {
-	search?: string;
-	page: number;
-	sort?: string;
-	itemsPerPage: number;
-}
+import { DBQueryResults, SearchQuery } from '../../common/interfaces/adminInterfaces';
 
 export abstract class DBSearcher<A> {
-	constructor(private model: Model<any>, private fields: string | undefined, protected params: SearchParams, protected onFound: (item: A) => A = item => item) {}
+	constructor(private model: Model<any>, private fields: string | undefined, protected params: SearchQuery, protected onFound: (item: A) => A = item => item) {}
 
 	public async find(): Promise<DBQueryResults<A>> {
 		throw new Error('Method not implemented');

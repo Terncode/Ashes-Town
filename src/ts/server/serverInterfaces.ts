@@ -46,7 +46,6 @@ export interface Reporter {
 	system(message: string, desc?: string, logEvent?: boolean): void;
 	systemLog(message: string): void;
 	mod: {
-		suspicious(message: string, desc?: string): void;
 		report(reporter: IAccount, desc?: string): void;
 		other(message: string, desc?: string, truncate?: boolean): void;
 		auditLog(type: AuditLogAction, desc?: string, account?: IAccount, pony?: ID, originInfo?: OriginInfo): void;
@@ -202,6 +201,7 @@ export interface IClient extends ClientActionsTemplate, ClientExtensions {
 	country: string;
 	language?: Language;
 	userAgent?: string;
+	origin?: OriginInfo;
 
 	// browser info
 	incognito?: boolean;

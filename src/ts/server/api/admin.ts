@@ -1,6 +1,6 @@
 import * as fs from 'fs';
 import * as moment from 'moment';
-import { eventFields, AccountDetails, OtherStats,  EndPointEvents, ChatLogSearchQuery, MapId } from '../../common/interfaces/adminInterfaces';
+import { eventFields, AccountDetails, OtherStats,  EndPointEvents, ChatLogSearchQuery, MapId, SearchQuery, DBQueryResults } from '../../common/interfaces/adminInterfaces';
 import { execAsync } from '../serverUtils';
 import { Account, Origin, Event, iterate, Session, SupporterInvite as DBSupporterInvite, findAccount, ID, Auth, iterateThrottle } from '../db';
 import { servers, serverStatus, loginServers } from '../internal';
@@ -16,6 +16,7 @@ import { BaseValues, IAccount, IAuth, IEvent, ISession, ISupporterInvite, Suppor
 import { Settings, GameServerSettings } from '../../common/interfaces/settingsInterfaces';
 import { Query } from 'mongoose';
 import { TimestampData } from '../../common/interfaces/interfaces';
+import { SuspiciousSearcher } from '../dbSearcher/suspiciousSearcher';
 
 let cacheOtherStats: TimestampData<OtherStats> | undefined = undefined;
 
@@ -75,7 +76,7 @@ const events = createLiveEndPoint({
 	...eventTemplate,
 	query: {
 		type: {
-			$nin: ['Mod-Other', 'Mod-Suspicious', 'Mod-Report'],
+			$nin: ['Mod-Other', 'Mod-Report'],
 		}
 	},
 });
@@ -84,11 +85,21 @@ const mods = createLiveEndPoint({
 	...eventTemplate,
 	query: {
 		type: {
-			$in: ['Mod-Other', 'Mod-Suspicious', 'Mod-Report'],
+			$in: ['Mod-Other', 'Mod-Report'],
 		}
 	},
 });
 
+export async function findSuspicious(query: SearchQuery): Promise<DBQueryResults<string>> {
+	const searcher = await new SuspiciousSearcher('_id', query).find();
+
+	return {
+		items: searcher.items.map(e => e._id.toString()),
+		itemsPerPage: searcher.itemsPerPage,
+		page: searcher.page,
+		total: searcher.total,
+	};
+}
 
 export type EndPoints = {
 	[key in EndPointEvents]: LiveEndPoint;

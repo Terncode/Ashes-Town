@@ -95,6 +95,9 @@ export class AdminApp {
 	get eventsCount() {
 		return this.model.events.length;
 	}
+	get modsSuspiciousCount() {
+		return this.model.counts.suspiciousMessages;
+	}
 	get modEventsCount() {
 		return this.model.modEventsCount;
 	}
@@ -106,9 +109,6 @@ export class AdminApp {
 	}
 	get origins() {
 		return this.model.counts.origins;
-	}
-	get modsSuspiciousCount() {
-		return this.model.getCountsByType('Mod-Suspicious');
 	}
 	get modsReportsCount() {
 		return this.model.getCountsByType('Mod-Report');

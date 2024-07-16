@@ -16,7 +16,8 @@ import { createDeferSubscription, toAccountData, toPonyObjectAdmin } from './ser
 import {
 	 Account, Character, Auth, checkIfAdmin, ID, findCharacterById, updateAuth, queryAuths,
 	nullToUndefined, findAccount, findFriendIds, updateAccount, findCharacter, removeHides, updateCharacterState,
-	Origin
+	Origin,
+	SuspiciousMessage
 } from './db';
 import {
 	updateAccountSafe, setRole, addEmail, removeEmail, removeIgnore, updateAccountCounter, timeoutAccount,
@@ -28,6 +29,7 @@ import {
 	getChatForAccounts, shutdownServers, resetUpdating, getUserCounts, getAccountDetails,
 	EndPoints, getOtherStats, updateGameServerSettings, updateServerSettings, forAllGameServers, forAllLoginServers,
 	getChatlog,
+	findSuspicious,
 } from './api/admin';
 import {
 	findPonies, removeCharactersAboveLimit, createCharacter, removeCharacter, assignCharacter, removeAllCharacters
@@ -88,11 +90,13 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 		const accounts = await Promise.resolve(Account.estimatedDocumentCount() as any);
 		const auths = await Promise.resolve(Account.estimatedDocumentCount() as any);
 		const origins = await Promise.resolve(Origin.estimatedDocumentCount() as any);
+		const suspiciousMessages = await Promise.resolve(SuspiciousMessage.estimatedDocumentCount() as any);
 		return {
 			characters,
 			accounts,
 			auths,
 			origins,
+			suspiciousMessages,
 			events: this.adminService.eventsCounts
 		};
 	}
@@ -127,7 +131,7 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 		if (this.subscriptions.has(key))
 			return;
 
-		let subscription: SubscriptionLike | undefined;
+		let subscription: Subscription | undefined;
 
 		if (type === 'accountAuths') {
 			subscription = createDeferSubscription(() => this.adminService.subscribeToAccountAuths(id, update => this.pushUpdate(type, id, update)) as Promise<SubscriptionLike>);
@@ -135,7 +139,10 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 			subscription = createDeferSubscription(() => this.adminService.subscribeToAccountOrigins(id, update => this.pushUpdate(type, id, update)) as Promise<SubscriptionLike>);
 		} else if (type === 'accountPonies') {
 			subscription = createDeferSubscription(() => this.adminService.subscribeToAccountPonies(id, update => this.pushUpdate(type, id, update)) as Promise<SubscriptionLike>);
-		} else if (type in this.adminService) {
+		} else if (type === 'newSuspicious') {
+			subscription = this.adminService.subscribeToSuspicious(update => this.pushUpdate(type, id, update));
+		}
+		 else if (type in this.adminService) {
 			subscription = createDeferSubscription(() => this.adminService[type].subscribe(id, (id, update) => this.pushUpdate(type, id, update)) as Promise<SubscriptionLike>);
 		} else {
 			throw new Error(`Invalid model type (${type})`);
@@ -333,8 +340,12 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 		return await getAccountDetails(accountId);
 	}
 	@Method({ promise: true })
-	async findPonies(query: SearchQuery, page: number, _skipTotalCount: boolean) {
-		return await findPonies(query, page);
+	async findPonies(query: SearchQuery) {
+		return await findPonies(query);
+	}
+	@Method({ promise: true })
+	async findSuspicious(query: SearchQuery) {
+		return await findSuspicious(query);
 	}
 	@Method({ promise: true })
 	async createPony(account: string, name: string, info: string) {

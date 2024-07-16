@@ -16,7 +16,7 @@ interface Time {
 	styleUrls: ['event-clear-modal.scss'],
 })
 export class EventClearModal implements OnInit {
-	eventTypes: (EventTypes | 'all' )[] = ['all', 'events', 'Mod-Suspicious', 'Mod-Report', 'Mod-Other'];
+	eventTypes: (EventTypes | 'all' )[] = ['all', 'events', 'Mod-Report', 'Mod-Other'];
 	eventType = this.eventTypes[0];
 	servers = ['all'];
 	selectedServer = this.servers[0];

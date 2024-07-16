@@ -13,8 +13,9 @@ import { isErrorAlike } from '../common/utils';
 import {
 	IAccount, IAuth, ICharacter, IEvent,
 	IFriendRequest, IHideRequest, IOrigin, ISession,
-	ISupporterInvite } from '../common/interfaces/dbInterfaces';
-
+	ISupporterInvite,
+	ISuspiciousMessage,
+	OriginInfo} from '../common/interfaces/dbInterfaces';
 
 //set('debug', true); // debug mongoose
 
@@ -144,6 +145,18 @@ const characterSchema = new Schema({
 characterSchema.index({ updatedAt: 1 });
 characterSchema.index({ createdAt: 1 });
 
+const suspiciousMessageSchema = new Schema({
+	account: { type: Schema.Types.ObjectId, index: true, ref: 'Account' },
+	type: String,
+	pony: Schema.Types.ObjectId,
+	server: String,
+	message: String,
+	map: String,
+	origin: originInfo,
+}, { timestamps: true });
+
+suspiciousMessageSchema.index({ updatedAt: 1 });
+
 const eventSchema = new Schema({
 	sourceAccount: { type: Schema.Types.ObjectId, index: true, ref: 'Account' },
 	account: { type: Schema.Types.ObjectId, index: true, ref: 'Account' },
@@ -187,6 +200,7 @@ const sessionSchema = new Schema({
 
 export const Auth = model<IAuth>('Auth', authSchema);
 export const Event = model<IEvent>('Event', eventSchema);
+export const SuspiciousMessage = model<ISuspiciousMessage>('SuspiciousMessage', suspiciousMessageSchema);
 export const Origin = model<IOrigin>('Origin', originSchema);
 export const Session = model<ISession>('session', sessionSchema);
 export const Character = model<ICharacter>('Character', characterSchema);
@@ -484,6 +498,17 @@ export async function removeHide(account: IAccount, hideId: string) {
 export async function removeHides(accountId: string, hideId: string) {
 	await HideRequest.deleteOne({ source: accountId, target: hideId }).exec();
 	await HideRequest.deleteOne({ source: hideId, target: accountId }).exec();
+}
+
+export async function reportSuspiciousMessage(account: string, pony: string, message: string, server: string, map: string, origin?: OriginInfo) {
+	SuspiciousMessage.create({
+		account,
+		pony,
+		message,
+		origin,
+		server: server,
+		map: map
+	});
 }
 
 export function dbCatch() {
