@@ -89,8 +89,8 @@ export interface NMMEvent extends NMMEventBase<string>, CustomDocument {
 	descHTML?: any;
 }
 
-export interface ChatEvent {
-	event: NMMEvent;
+export interface ChatEvent<R> {
+	event: R;
 	account: Account | undefined;
 }
 

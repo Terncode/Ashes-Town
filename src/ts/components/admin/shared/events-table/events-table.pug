@@ -9,7 +9,7 @@ table.table.table-fixed.table-striped.table-hover.table-sm.table-ellipsis
 			th.col-auth auths
 			th.col-pony pony
 			th.col-origin origin
-			th.col-actions(*ngIf="shouldShowActions") actions
+			th.col-actions actions
 	tbody
 		tr(*ngFor="let e of events" [class.deleted]="e.deleted")
 			td.col-time
@@ -39,15 +39,14 @@ table.table.table-fixed.table-striped.table-hover.table-sm.table-ellipsis
 				pony-info-remote(*ngIf="e.pony" [ponyId]="e.pony")
 			td.col-origin
 				origin-info-remote([originIP]="e.origin?.ip")
-			td.col-actions.text-nowrap(*ngIf="shouldShowActions")
+			td.col-actions.text-nowrap
 				button.btn.btn-xs.btn-danger.mr-1(*ngIf="e._id" (click)="remove(e)" title="Remove event")
 					fa-icon([icon]="trashIcon")
-				.btn-group.dropdown(*ngIf="shouldShowChatActions(e)" dropdown)
+				.btn-group.dropdown(dropdown *ngIf="showChatActions")
 					button.btn.btn-xs.btn-default(
-						*ngIf="shouldShowChatActions"
 						(click)="onShowChat($event, e, accountInfo.account)" [disabled]="!e.account" title="Show chat log")
 						fa-icon([icon]="commentIcon")
-					button.btn.btn-xs.btn-default.dropdown-toggle(*ngIf="shouldShowChatActions(e)" dropdownToggle)
+					button.btn.btn-xs.btn-default.dropdown-toggle(dropdownToggle)
 					.dropdown-menu.dropdown-menu-right(*dropdownMenu)
 						a.dropdown-item(*ngIf="model.isSuperAdmin" (click)="removeAll(e)")
 							fa-icon.mr-1([icon]="trashIcon" [fixedWidth]="true")

@@ -286,8 +286,17 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 		return result;
 	}
 	@Method({ promise: true })
-	async removeItem(endPoint: keyof EndPoints, id: string) {
-		return await this.endPoints[endPoint].removeItem(id) as any;
+	async removeItem(endPoint: keyof EndPoints | 'suspicious', id: string) {
+		if (endPoint === 'suspicious') {
+			const msg = await this.adminService.suspicious.get(id);
+			if (msg) {
+				await SuspiciousMessage.deleteOne({ _id: id});
+				this.adminService.suspicious.discard(id);
+				this.auditLog('Remove suspicious message', `[${msg.account}][${msg.server}][${msg.map}]: ${msg.message}`);
+			}
+		} else {
+			return await this.endPoints[endPoint].removeItem(id) as any;
+		}
 	}
 	// events
 	@Method({ promise: true })

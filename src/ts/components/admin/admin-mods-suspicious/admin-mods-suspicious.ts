@@ -1,29 +1,34 @@
-import { Component, Input, OnDestroy, OnInit, TemplateRef, ViewChild } from '@angular/core';
-import { AdminModel, EventTypes } from '../../services/adminModel';
-import { AdminChatLog } from '../shared/admin-chat-log/admin-chat-log';
-import { faBell, faClone, faFilter, faSync } from '../../../client/icons';
-import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
-import { NMMEvent, ChatEvent, SuspiciousMessage, IAccount } from '../../../common/interfaces/dbInterfaces';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
+import { AdminModel } from '../../services/adminModel';
+import { faBell, faClone, faComment, faFilter, faSync, faTrash } from '../../../client/icons';
+import { NMMEvent, ChatEvent, SuspiciousMessage, IAccount, Account } from '../../../common/interfaces/dbInterfaces';
 import { debounce, escapeRegExp } from 'lodash';
 import { Pagination, SERVER_LABELS } from '../../../common/interfaces/adminInterfaces';
 import { Subscription } from '../../../common/interfaces/interfaces';
 import { removeItem } from '../../../common/utils';
 import { fetchSusMessage } from '../../../common/admin/adminUtils';
+import { BsModalService } from 'ngx-bootstrap/modal';
+import { customConfirm } from '../../../client/popups/confirm';
 
 let search = '';
 const itemsPerPage = 20;
 const itemsPerPageWhenAcc = 5;
-
 
 @Component({
 	selector: 'admin-mods-suspicious',
 	templateUrl: 'admin-mods-suspicious.pug',
 })
 export class AdminModsSuspicious implements OnInit, OnDestroy {
+	@Output() addChatOut = new EventEmitter<ChatEvent<SuspiciousMessage>>();
+	@Output() showChat = new EventEmitter<ChatEvent<SuspiciousMessage>>();
+	@Output() addChat = new EventEmitter<ChatEvent<SuspiciousMessage>>();
+	@Input() showChatActions!: boolean;
 	readonly bellIcon = faBell;
 	readonly filterIcon = faFilter;
 	readonly duplicateIcon = faClone;
 	readonly refreshIcon = faSync;
+	readonly trashIcon = faTrash;
+	readonly commentIcon = faComment;
 	private _currentPage = 1;
 	private refreshing = false;
 	private _account: IAccount | undefined;
@@ -36,11 +41,6 @@ export class AdminModsSuspicious implements OnInit, OnDestroy {
 	};
 	suspiciousMessages: SuspiciousMessage[] = [];
 	private subscription?: Subscription;
-	@ViewChild('chatLog', { static: true }) chatLog!: AdminChatLog;
-	private chatEvent?: NMMEvent;
-
-	@ViewChild('eventClearModal', { static: true }) eventModal!: TemplateRef<any>;
-	private eventModalRef?: BsModalRef;
 	constructor(private model: AdminModel, private modalService: BsModalService) {}
 
 	onMessage = (message: SuspiciousMessage | undefined) => {
@@ -112,30 +112,25 @@ export class AdminModsSuspicious implements OnInit, OnDestroy {
 	serverLabel(e: NMMEvent) {
 		return SERVER_LABELS[e.server] || 'badge-none';
 	}
-	showChat(e?: ChatEvent) {
-		this.chatEvent = e && e.event;
-		if (e && e.account) {
-			this.chatLog.show(e.account);
+	async remove(e: SuspiciousMessage) {
+		if (await customConfirm(this.modalService, `Are you sure that you want to remove suspicious message\n"${e.message}"?`)) {
+			try {
+				await this.model.server.removeItem('suspicious', e._id);
+				this.refresh(true);
+			} catch (error) {
+				console.error();
+			}
 		}
 	}
-	addChat(e: ChatEvent) {
-		if (e.account) {
-			this.chatLog.add(e.account);
+	onShowChat(e: MouseEvent, event: SuspiciousMessage, account: Account) {
+		if (e.shiftKey) {
+			this.addChat.emit({ event, account });
+		} else {
+			this.showChat.emit({ event, account });
 		}
 	}
-	removedEvent(e: NMMEvent) {
-		if (this.chatEvent === e) {
-			this.chatLog.close();
-		}
-	}
-	openModal() {
-		this.eventModalRef = this.modalService.show(this.eventModal, { ignoreBackdropClick: true, initialState: 'Mod-Suspicious' as EventTypes });
-	}
-	hideModal() {
-		if (this.eventModalRef) {
-			this.eventModalRef.hide();
-			this.eventModalRef = undefined;
-		}
+	onAddChat(event: SuspiciousMessage, account: Account | undefined) {
+		this.addChat.emit({ event, account });
 	}
 	get search() {
 		return search;
@@ -194,7 +189,6 @@ export class AdminModsSuspicious implements OnInit, OnDestroy {
 			this.refreshing = false;
 		});
 	}
-
 	set currentPage(value: number) {
 		if (this._currentPage !== value) {
 			this._currentPage = value;

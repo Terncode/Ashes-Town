@@ -1,7 +1,3 @@
-ng-template(#eventClearModal)
-	.box
-		event-clear-modal((close)="hideModal()" (keydown)="$event.stopPropagation()")
-
 ng-template(#searchTooltip)
 	.text-left.help-tooltip
 		div: em search by:
@@ -10,10 +6,6 @@ ng-template(#searchTooltip)
 		div server:&lt;server&gt; #[em - server]
 		div map:&lt;map&gt; #[em - map]
 		
-ng-template(#duplicatesPopover)
-	div(*ngFor="let e of duplicateEntries")
-		| {{e}}
-
 .d-block.d-sm-flex.justify-content-between.align-items-center
 	.form-inline
 		.from-block.pb-4
@@ -38,19 +30,19 @@ table.table.table-fixed.table-striped.table-hover.table-sm.table-ellipsis
 		tr
 			th.col-time created
 			th.col-time updated
-			th.col-account(*ngIf="!account") account
+			th.col-account([class.d-none]="account") account
 			th message
 			th.col-auth auths
 			th.col-pony pony
 			th.col-origin origin
-			th.col-actions(*ngIf="shouldShowActions") actions
+			th.col-actions actions
 	tbody
 		tr(*ngFor="let e of suspiciousMessages" [class.deleted]="e.deleted")
 			td.col-time
 				time-field([time]="e.createdAt" (click)="dateClick(true, e)")
 			td.col-time
 				time-field(*ngIf="e.createdAt !== e.updatedAt" [time]="e.updatedAt" (click)="dateClick(false, e)")
-			td.col-account(*ngIf="!account")
+			td.col-account([class.d-none]="account")
 				account-info-remote(#accountInfo [accountId]="e.account" [showDuplicates]="true")
 			td
 				span.badge.badge-admin-p([ngClass]="serverLabel(e)") {{e.server}}
@@ -63,24 +55,16 @@ table.table.table-fixed.table-striped.table-hover.table-sm.table-ellipsis
 				pony-info-remote(*ngIf="e.pony" [ponyId]="e.pony")
 			td.col-origin
 				origin-info-remote([originIP]="e.origin?.ip")
-			td.col-actions.text-nowrap(*ngIf="shouldShowActions")
+			td.col-actions.text-nowrap(*ngIf="accountInfo")
 				button.btn.btn-xs.btn-danger.mr-1(*ngIf="e._id" (click)="remove(e)" title="Remove event")
 					fa-icon([icon]="trashIcon")
-				.btn-group.dropdown(*ngIf="shouldShowChatActions(e)" dropdown)
+				.btn-group.dropdown(dropdown *ngIf="showChatActions")
 					button.btn.btn-xs.btn-default(
-						*ngIf="shouldShowChatActions"
 						(click)="onShowChat($event, e, accountInfo.account)" [disabled]="!e.account" title="Show chat log")
 						fa-icon([icon]="commentIcon")
-					button.btn.btn-xs.btn-default.dropdown-toggle(*ngIf="shouldShowChatActions(e)" dropdownToggle)
+					button.btn.btn-xs.btn-default.dropdown-toggle(dropdownToggle)
 					.dropdown-menu.dropdown-menu-right(*dropdownMenu)
-						a.dropdown-item(*ngIf="model.isSuperAdmin" (click)="removeAll(e)")
-							fa-icon.mr-1([icon]="trashIcon" [fixedWidth]="true")
-							| Remove all #[strong {{e.message}}]
-						a.dropdown-item((click)="onAddChat(e, accountInfo.account)")
+						a.dropdown-item((click)="onAddChat(e, accountInfo?.account)")
 							fa-icon.mr-1([icon]="commentIcon" [fixedWidth]="true")
 							| Add to chat log
 
-
-admin-chat-log(#chatLog)
-
-.admin-bottom-padding

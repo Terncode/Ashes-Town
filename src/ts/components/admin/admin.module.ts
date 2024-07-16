@@ -70,6 +70,7 @@ import { PonyListRemoteItem } from './shared/pony-list-remote-item/pony-list-rem
 import { AdminStats } from './admin-reports/admin-reports-perf/admin-stats';
 import { TmNgOdometerModule } from 'odometer-ngx';
 import { AdminDuplicateModal } from './admin-duplicate-modal/admin-duplicate-modal';
+import { AdminModsSuspiciousTab } from './admin-mods-suspicious-tab/admin-mods-suspicious-tab';
 
 const routesCommon: Routes = [
 	{ path: 'accounts', component: AdminAccounts },
@@ -104,7 +105,7 @@ export const routes: Routes = [
 		{ path: '', redirectTo: 'chat-log', pathMatch: 'full' },
 		{ path: 'chat-log', component: AdminModsChatLog },
 		{ path: 'suspicious', component: AdminModsSuspicious },
-		{ path: 'sus',  component: AdminModsSuspicious },
+		{ path: 'sus',  component: AdminModsSuspiciousTab },
 		{ path: 'reports', component: AdminModsReports },
 		{ path: 'others', component: AdminModsOthers },
 		{ path: 'audit-log', component: AdminModsAuditLog },
@@ -160,6 +161,7 @@ export const routes: Routes = [
 		QuickAccount,
 		AdminState,
 		AdminEvents,
+		AdminModsSuspiciousTab,
 		AdminModsSuspicious,
 		AdminModsReports,
 		AdminModsOthers,

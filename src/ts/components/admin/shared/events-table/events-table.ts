@@ -19,9 +19,10 @@ export class EventsTable {
 	readonly commentIcon = faComment;
 	@Input() events!: NMMEvent[];
 	@Input() noBadge!: boolean;
+	@Input() showChatActions!: boolean;
 	@Input() sourceAccountTableName = 'Source account';
-	@Output() showChat = new EventEmitter<ChatEvent>();
-	@Output() addChat = new EventEmitter<ChatEvent>();
+	@Output() showChat = new EventEmitter<ChatEvent<NMMEvent>>();
+	@Output() addChat = new EventEmitter<ChatEvent<NMMEvent>>();
 	@Output() removedEvent = new EventEmitter<NMMEvent>();
 	@Output() clickDate = new EventEmitter<{created: boolean, date: Date | undefined }>();
 	constructor(private model: AdminModel, private router: Router, private storage: StorageService) {
@@ -55,12 +56,6 @@ export class EventsTable {
 		} else {
 			this.showChat.emit({ event, account });
 		}
-	}
-	shouldShowChatActions(event: NMMEvent) {
-		return event.type === 'Mod-Suspicious';
-	}
-	get shouldShowActions()	{
-		return (this.events.length || this.events.find(e => e.type === 'Mod-Suspicious'));
 	}
 	onAddChat(event: NMMEvent, account: Account | undefined) {
 		this.addChat.emit({ event, account });

@@ -78,7 +78,7 @@ export interface IAdminServerActions {
 	get(endPoint: EndPointEvents, id: string): Promise<any>;
 	getAll(endPoint: EndPointEvents, timestamp?: string): Promise<LiveResponse>;
 	assignAccount(endPoint: EndPointEvents, id: string, account: string): Promise<void>;
-	removeItem(endPoint: EndPointEvents, id: string): Promise<void>;
+	removeItem(endPoint: EndPointEvents | 'suspicious', id: string): Promise<void>;
 	// events
 	removeEvent(id: string): Promise<void>;
 	// origins

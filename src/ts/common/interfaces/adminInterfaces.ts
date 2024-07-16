@@ -538,7 +538,7 @@ export type AuditLogAction = 'Ban' | 'UnBan' | 'Kick' | 'KickAll' | 'Inventory u
 	'Remove auth' | 'Create account' | 'Set name' | 'Set age' | 'Set role' | 'Update account' | 'State counter update' |
 	'Remove Account' | 'Set alert' | 'Clear alert' | 'Remove all origins' | 'Remove origins for account' | 'Remove all origins for accounts'
 	| 'Add origin' | 'Add email' | 'Remove email' |
-	'Remove ignore' | 'Add ignore' | 'Set state' | 'Add friend' | 'Remove friend' | 'Reset supporter' | 'Supporter update' |
+	'Remove ignore' | 'Remove suspicious message' | 'Add ignore' | 'Set state' | 'Add friend' | 'Remove friend' | 'Reset supporter' | 'Supporter update' |
 	'Flags' | 'Mute' | 'Unmute' | 'Merge accounts' | 'Unmerge accounts' | 'Counter update' | 'Set note' | 'Set alert' |
 	'Unhide' | 'Toy unlocks' | 'Character state update' |
 	'Timeout account' | 'sign-out' | 'Reset admin stats';
