@@ -29,8 +29,8 @@ export class AdminModsSuspicious implements OnInit, OnDestroy {
 	readonly refreshIcon = faSync;
 	readonly trashIcon = faTrash;
 	readonly commentIcon = faComment;
+	refreshing = false;
 	private _currentPage = 1;
-	private refreshing = false;
 	private _account: IAccount | undefined;
 	private response: Pagination<string> & { search: string, account: string } = {
 		items: [],
