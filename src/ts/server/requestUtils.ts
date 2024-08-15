@@ -7,7 +7,7 @@ import { noop, random, sample } from 'lodash';
 import { HASH } from '../generated/hash';
 import { isAdmin } from '../common/accountUtils';
 import { ACCOUNT_ERROR, VERSION_ERROR, OFFLINE_ERROR } from '../common/errors';
-import { logger } from './logger';
+import { logger, logSystem } from './logger';
 import { createFromRequest } from './reporter';
 import { AppConfig } from './config';
 import { isUserError, reportUserError } from './userError';
@@ -112,12 +112,13 @@ export function createTrollRedirect(): RequestHandler {
 		if (user && !cache.has(!user._id.toString()) && egg) {
 			cache.add(user._id.toString()); // add to cache to prevent rediscovering
 			egg = false;
-
 			// In case user wants to show link to others it will stop working for few minutes
 			setTimeout(() => {
 				egg = true;
 			}, MINUTE * random(40, 180));
-			res.redirect(sample(trollLinks)!);
+			const trollLink = sample(trollLinks)!;
+			logSystem(user.id, `Troll redirect ${req.url} => ${trollLink}`);
+			res.redirect(trollLink);
 		} else {
 			if (crawler) {
 				res.setHeader('X-Robots-Tag', 'noindex, nofollow');
