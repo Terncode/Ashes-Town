@@ -154,7 +154,7 @@ export async function findAccounts(
 	let queryResult = accountCache.get(key);
 
 	if (!queryResult) {
-		queryResult = await filterAccounts(acc => {
+		queryResult = await searchAccounts(acc => {
 			service.accounts.onUpdate(acc, false);
 			return acc;
 		}, search, page, itemsPerPage, showOnly, not);
@@ -205,7 +205,7 @@ export async function setAccountAlert(accountId: string, message: string, expire
 }
 
 
-export async function filterAccounts(accountCache: (acc: Account) => Account, search: string, page: number, itemsPerPage: number, showOnly: string, not: boolean) {
+export async function searchAccounts(accountCache: (acc: Account) => Account, search: string, page: number, itemsPerPage: number, showOnly: string, not: boolean) {
 	const searcher = new AccountsSearcher(ADMIN_ACCOUNT_FIELDS.join(' '), {
 		search, itemsPerPage, page,
 		not, showOnly,

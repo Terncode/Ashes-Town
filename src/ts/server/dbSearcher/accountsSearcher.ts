@@ -171,19 +171,6 @@ export class AccountsSearcher extends DBSearcher<Account> {
 			])
 		};
 		const result = await this.performSearch(query);
-		const authCount = this.itemsPerPage - result.total;
-		if (authCount) {
-			const additionalResult = await this.performAuthSearch({
-				$or: [
-					{ name: { $regex: this.regexSearch } },
-					{ provider: this.regexSearch },
-					{ url: this.regexSearch }
-				]}
-
-			);
-			result.total += additionalResult.total;
-			result.items.push(...additionalResult.items);
-		}
 		return result;
 	}
 	private async performAuthSearch(query: FilterQuery<Auth>, itemsPerPage = this.itemsPerPage) {
