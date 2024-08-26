@@ -121,6 +121,7 @@
     "ag-psd": "^15.0.5",
     "ag-sockets": "^10.3.0",
     "angular2-template-loader": "^0.6.2",
+    "audiosprite": "^0.7.2",
     "babel-loader": "^9.1.2",
     "base64-js": "^1.5.1",
     "bluebird": "^3.7.2",
