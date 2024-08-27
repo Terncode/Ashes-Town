@@ -1,6 +1,7 @@
 import { Texture2D } from '../../graphics/webgl/texture2d';
 import { WHITE, SHADOW_COLOR } from '../colors';
 import { Animator } from '../animator';
+import { AudioFile } from '../../generated/audioFiles';
 import { Language } from '../localization';
 import { Season, Holiday, Weather, MapType } from './commonInterfaces';
 
@@ -888,6 +889,12 @@ export const enum WeatherDetails {
 	High
 }
 
+export const enum StereoMode {
+	None,
+	OnPlayer,
+	OnCamera,
+}
+
 export interface BrowserSettings {
 	lowGraphicsMode?: boolean;
 	graphicsQuality?: GraphicsQuality;
@@ -924,6 +931,13 @@ export interface BrowserSettings {
 	vibrateIntensity?: number;
 	smoothCamera?: boolean;
 	timestamp?: '24' | '12';
+	audio?: {
+		master: number;
+		music: number;
+		ambient: number;
+		environment: number;
+		stereoMode: StereoMode,
+	};
 }
 
 export interface EntityTypeName {
@@ -2656,6 +2670,7 @@ export interface DebugFlags {
 	gridLines?: boolean;
 	tileGrid?: boolean;
 	detailedInfo?: boolean;
+	showAudioEngineData?: boolean;
 }
 
 export const enum UpdateFlags {
@@ -2763,6 +2778,17 @@ export interface PicableDeal {
 }
 
 export type IntractableParam = TradeDeal | PlayerTradeDeal;
+
+export enum AudioType {
+	Static,
+	Position,
+	Entity
+}
+export interface AudioPoint extends Point {
+	distance: number;
+}
+
+export type Playable = keyof AudioFile['sprite'];
 
 export const enum AnimationPhase {
 	Starting,

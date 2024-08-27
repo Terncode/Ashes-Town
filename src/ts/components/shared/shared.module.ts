@@ -111,6 +111,7 @@ import { SmartNumberInput } from './smart-number-input/smart-number-input';
 import { SupportLogos } from './support-logos/support-logos';
 import { GameMap } from './game-map/game-map';
 import { gameMapModal } from './game-map-modal/game-map-modal';
+import { AudioBox } from './audio-box/audio-box';
 
 const declarations = [
 	ActionBar,
@@ -214,6 +215,7 @@ const declarations = [
 	AlertModalComponent,
 	PromptModalComponent,
 	ConfirmModalComponent,
+	AudioBox,
 ];
 
 @NgModule({

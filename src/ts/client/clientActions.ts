@@ -87,14 +87,14 @@ export class ClientActions extends ClientActionsTemplate {
 	}
 	// @Method({ binary: [Bin.Obj] })
 	mapUpdate(state: MapState) {
-		const weatherChange = this.game.__map.state.weather !== state.weather;
+		//const weatherChange = this.game.__map.state.weather !== state.weather;
 		this.game.__map.state = state;
 		this.game.lightData = createLightData(this.game.season, this.game.holiday);
 		this.game.weatherHandler.updateWeather();
 		this.game.forceClear();
-		if (weatherChange) {
-			this.game.audio.initTracks(this.game.season, this.game.holiday, this.game.__map.type, this.game.__map.state.weather);
-		}
+		//if (weatherChange) {
+		//	this.game.audio.initTracks(this.game.season, this.game.holiday, this.game.__map.type, this.game.__map.state.weather);
+		//}
 	}
 	// @Method({ binary: [] })
 	mapSwitching() {

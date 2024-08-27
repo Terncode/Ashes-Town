@@ -155,13 +155,19 @@ $chat-pad: 5px;
 	z-index: 2;
 }
 
+#audio-box {
+	position: fixed;
+	top: 5px;
+	right: 126px;
+	z-index: 2;
+}
 
 #game-map {
 	position: fixed;
 	width: 0;
 	height: 0;
 	top: 5px;
-	right: 168px;
+	right: 209px;
 }
 
 
@@ -170,7 +176,7 @@ $chat-pad: 5px;
 	width: 0;
 	height: 0;
 	top: 5px;
-	right: 209px;
+	right: 250px;
 }
 
 #notifications {

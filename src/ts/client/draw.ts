@@ -1,6 +1,7 @@
 import {
 	Entity, DrawOptions, Camera, PaletteSpriteBatch, SpriteBatch, TileSets, Engine, Pony, WorldMap, EntityState, EntityFlags,
 	Variant, SmoothCamera, defaultDrawOptions, defaultWorldState, PathColliderNode,
+	AudioType,
 } from '../common/interfaces/interfaces';
 import { isBoundsVisible } from '../common/camera';
 import { drawBounds, drawPixelText, drawBoundsOutline, drawOutlineRect, drawWorldBounds } from '../graphics/graphicsUtils';
@@ -544,6 +545,49 @@ function weatherToString(weather: Weather) {
 	return 'Unknown';
 }
 
+export function drawDebugAudios(game: PonyTownGame) {
+	const spriteBatch = game.webgl!.spriteBatch;
+	spriteBatch.begin();
+	const offsetX = 10;
+	const offsetY = 50;
+	const audios = game.audioEngine.spritePlayer['playing'/*private property*/];
+	const soundMixer = game.audioEngine.audioMixer;
+	const volumeHandler = game.audioEngine.volumeHandler;
+	const musicTrackName = soundMixer.musicPlayer.trackName;
+	const ambientTrackName = soundMixer.ambientPlayer.trackName;
+
+	const audioOffset = 10;
+
+	drawOutlinedText(spriteBatch, `[${volumeHandler.getMasterVolume()}] Master volume`, font, WHITE, BLACK, offsetX, offsetY);
+	drawOutlinedText(spriteBatch, `[${volumeHandler.getMusicVolume()}] Music player:`, font, WHITE, BLACK, offsetX, offsetY + 10);
+	drawOutlinedText(spriteBatch, musicTrackName, font, WHITE, BLACK, offsetX + audioOffset, offsetY + 20);
+	drawOutlinedText(spriteBatch, `[${volumeHandler.getAmbientVolume()}] Ambient player:`, font, WHITE, BLACK, offsetX, offsetY + 30);
+	drawOutlinedText(spriteBatch, ambientTrackName, font, WHITE, BLACK, offsetX + audioOffset, offsetY + 40);
+	drawOutlinedText(spriteBatch, `[${volumeHandler.getSpriteVolume()}] Sprite player(${audios.length}):`, font, WHITE, BLACK, offsetX, offsetY + 50);
+	let yOffset = 60;
+	for (let i = audios.length - 1; i >= 0; i--) {
+		const audio = audios[i];
+		let audioType = 'Unknown';
+		switch (audio.type) {
+			case AudioType.Static:
+				audioType = 'Static';
+				break;
+			case AudioType.Position:
+				audioType = 'Position';
+				break;
+			case AudioType.Entity:
+				audioType = 'Entity';
+				break;
+		}
+		const additionalInfo = audio.debug!.additionalInfo ? ` ${audio.debug!.additionalInfo}` : '';
+		drawOutlinedText(spriteBatch, `${audioType}(${Math.round(audio.volume * 100)}): ${audio.debug!.name}${additionalInfo}`,
+			font, WHITE, BLACK, offsetX + audioOffset, offsetY + yOffset);
+		yOffset += 10;
+	}
+	spriteBatch.end();
+}
+
+
 export function drawDetailedInfo(game: PonyTownGame) {
 	if (BETA) {
 		const xOffset = 1;
@@ -588,42 +632,6 @@ export function drawDetailedInfo(game: PonyTownGame) {
 			`      X:${game.camera.current.x}  Y:${game.camera.current.actualY} W:${game.camera.current.w} H:${game.camera.current.h}`,
 			`      X:${game.camera.calc.x.toFixed(2)}  Y:${game.camera.calc.actualY.toFixed(2)} W:${game.camera.calc.w.toFixed(2)} H:${game.camera.calc.h.toFixed(2)}`,
 		];
-		if (game.audio.musicPlayer) {
-			const instance = game.audio.musicPlayer['instance'];
-			if (instance && instance.id) {
-				small.push(
-					`Music player ${instance.id} V:${Math.round(game.audio.musicPlayer['volume'] * 100)}`,
-					`ID:${instance.howl.duration()}s ${instance.howl.playing() ? 'Playing' : 'Paused'} ${instance.track.name}`
-				);
-			}
-			const tracks = game.audio.musicPlayer['tracks'];
-			if (tracks) {
-				for (const track of tracks) {
-					small.push(` - ${track.name}`);
-					// for (const src of track.src) {
-					// 	small.push(`   ${src}`);
-					// }
-				}
-			}
-		}
-		if (game.audio.ambientPlayer) {
-			const instance = game.audio.ambientPlayer['instance'];
-			if (instance && instance.id) {
-				small.push(
-					`Ambient player ${instance.id} V:${Math.round(game.audio.ambientPlayer['volume'] * 100)}`,
-					`ID:${instance.howl.duration()}s ${instance.howl.playing() ? 'Playing' : 'Paused'} ${instance.track.name}`
-				);
-			}
-			const tracks = game.audio.ambientPlayer['tracks'];
-			if (tracks) {
-				for (const track of tracks) {
-					small.push(` - ${track.name}`);
-					// for (const src of track.src) {
-					// 	small.push(`   ${src}`);
-					// }
-				}
-			}
-		}
 
 		small.push('');
 
