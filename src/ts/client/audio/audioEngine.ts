@@ -14,7 +14,7 @@ export class AudioEngine {
 	constructor(game: PonyTownGame) {
 		this.audioMixer = new AudioMixer(game);
 		this.spritePlayer = new SpritePlayer(game);
-		this.entityNoise = new EntityNoise(/*game, this.spritePlayer*/);
+		this.entityNoise = new EntityNoise(game, this.spritePlayer);
 		this.volumeHandler = new VolumeHandler(this, game.settings);
 		attachDebugMethod('audioEngine', this);
 	}

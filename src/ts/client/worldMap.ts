@@ -594,6 +594,7 @@ export function updateEntities(game: PonyTownGame, gameTime: number, delta: numb
 		if (entity.type === PONY_TYPE) {
 			const pony = entity as Pony;
 			updatePonyEntity(pony, delta, gameTime, safe);
+			game.audioEngine.entityNoise.soudify(pony);
 
 			const wasSwimming = pony.swimming;
 			if (!isPonyFlying(pony)) {
