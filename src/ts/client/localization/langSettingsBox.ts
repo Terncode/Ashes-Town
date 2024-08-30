@@ -40,6 +40,11 @@ export const lAmbientVolume = DefinedLocalization.define({
 	ru: 'Громкость окружения',
 });
 
+export const lUIVolume = DefinedLocalization.define({
+	default: 'UI volume',
+	//ru: '',
+});
+
 export const lUnhidePlayersTemporary = DefinedLocalization.define({
 	default: 'Unhide players (temporary)',
 	ru: 'Показать временно скрытых игроков',

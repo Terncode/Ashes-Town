@@ -5,7 +5,7 @@ import { faSearch, faVolumeOff, faVolumeUp, faVolumeDown, faStepForward } from '
 import * as lang from '../../../client/localization/langSettingsBox';
 import { definedLocalization } from '../../../client/gameUtils';
 
-type VolumeControl = 'master' | 'music' | 'ambient' | 'entities';
+type VolumeControl = 'master' | 'music' | 'ambient' | 'entities' | 'ui';
 
 @Component({
 	selector: 'audio-box',
@@ -23,6 +23,8 @@ export class AudioBox {
 			() => !!this.audio.audioMixer.musicPlayer.isPlaying(), 50),
 		new ObservableVolumeControl('ambient', lang.lAmbientVolume,  () => this.vh.getAmbientVolume(), value => this.vh.setAmbientVolume(value),
 			() => !!this.audio.audioMixer.ambientPlayer.isPlaying() , 50),
+		new ObservableVolumeControl('ui', lang.lUIVolume,  () => this.vh.getUIVolume(), value => this.vh.setUIVolume(value),
+			() => true, 50),
 		new ObservableVolumeControl('entities', lang.lEntitiesVolume, () => this.vh.getSpriteVolume(),  value => this.vh.setSpriteVolume(value),
 			() => !!this.audio.spritePlayer.isPlayingAny(), 50),
 	];

@@ -1,6 +1,6 @@
 import { AudioPoint, AudioType, Playable, Point, StereoMode } from '../../common/interfaces/interfaces';
 import { clamp, distance, point, removeItem } from '../../common/utils';
-import { audioFiles, audioMap } from '../../generated/audioFiles';
+import { audioFiles } from '../../generated/audioFiles';
 import { PonyTownGame } from '../game';
 import { getUrl } from '../rev';
 import { Howl, Howler } from 'howler';
@@ -32,7 +32,12 @@ interface EntityAudioLocation extends Audio {
 	entityId: number;
 }
 
-type AudioLocation = StaticAudioLocation | PositionAudioLocation | EntityAudioLocation;
+interface UIAudioLocation extends Audio {
+	type: AudioType.UI;
+}
+
+
+type AudioLocation = StaticAudioLocation | PositionAudioLocation | EntityAudioLocation | UIAudioLocation;
 
 type HowlerStatus = 'None' | 'Loading' | 'Failed' | 'Not supported' | 'Loaded';
 
@@ -44,6 +49,7 @@ export class SpritePlayer {
 	private _fallbackMessage = '...';
 	private _errorMessage?: string | number;
 	private _volume = 0.25;
+	private _uiVolume = 0.25;
 	private _stereoMode: StereoMode = StereoMode.None;
 
 	private playing: AudioLocation[] = [];
@@ -53,11 +59,7 @@ export class SpritePlayer {
 	private howl?: Howl;
 	private audioReverseMap = new Map<number, Playable>();
 
-	constructor(private game: PonyTownGame) {
-		audioMap.forEach((value, key: any) => {
-			this.audioReverseMap.set(value, key);
-		});
-	}
+	constructor(private game: PonyTownGame) {}
 	init() {
 		// Load supported format
 		const checkFormats = ['ogg', 'm4a', 'mp3', 'ac3'];
@@ -137,6 +139,21 @@ export class SpritePlayer {
 			});
 		});
 	}
+	playUI(soundFile: Playable) {
+		const id = this.playFile(soundFile);
+		if (!id)
+			return false;
+		const audio: UIAudioLocation = {
+			audioId: id,
+			type: AudioType.UI,
+			volume: this._uiVolume / 100,
+		};
+		DEVELOPMENT && this.debugWrite(audio, soundFile);
+		//this.howl!.volume(audio.volume * this._volume, id);
+		this.playing.push(audio);
+		return true;
+	}
+
 	playStatic(soundFile: Playable, volume = 100) {
 		const id = this.playFile(soundFile);
 		if (!id)
@@ -249,6 +266,19 @@ export class SpritePlayer {
 			this.howl!.stop(track.audioId);
 		}
 	}
+	setUIVolume(volume: number) {
+		const newVolume = volume / 100;
+		this._uiVolume = newVolume;
+		if (this._uiVolume) {
+			this.init();
+		}
+
+		if (!this.howl)
+			return;
+	}
+	getUIVolume() {
+		return Math.round(this._uiVolume * 100);
+	}
 	setVolume(volume: number) {
 		const newVolume = volume / 100;
 		this._volume = newVolume;
@@ -336,7 +366,9 @@ export class SpritePlayer {
 			return;
 		const currentVolume = this.howl.volume();
 		for (const track of this.playing) {
-			this.howl.volume(track.audioId, track.volume * currentVolume);
+			if (track.type !== AudioType.UI) {
+				this.howl.volume(track.audioId, track.volume * currentVolume);
+			}
 		}
 	}
 	private debugWrite(audio: Audio, fileNameOrInfo: string) {

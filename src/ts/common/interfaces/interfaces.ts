@@ -935,6 +935,7 @@ export interface BrowserSettings {
 		master: number;
 		music: number;
 		ambient: number;
+		ui: number;
 		environment: number;
 		stereoMode: StereoMode,
 	};
@@ -2782,7 +2783,8 @@ export type IntractableParam = TradeDeal | PlayerTradeDeal;
 export enum AudioType {
 	Static,
 	Position,
-	Entity
+	Entity,
+	UI,
 }
 export interface AudioPoint extends Point {
 	distance: number;

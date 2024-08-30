@@ -10,6 +10,7 @@ export class VolumeHandler {
 				master: 100,
 				ambient: 75,
 				music: 50,
+				ui: 75,
 				environment: 50,
 				stereoMode: StereoMode.OnPlayer,
 			};
@@ -20,6 +21,7 @@ export class VolumeHandler {
 	updateAllVolumes() {
 		this.setMusicVolume(this.getMusicVolume());
 		this.setAmbientVolume(this.getAmbientVolume());
+		this.setUIVolume(this.getUIVolume());
 		this.setSpriteVolume(this.getSpriteVolume());
 		this.setStereoMode(this.getStereoMode());
 	}
@@ -46,6 +48,14 @@ export class VolumeHandler {
 	}
 	getAmbientVolume() {
 		return this.audio.ambient;
+	}
+	setUIVolume(value: number) {
+		this.audio.ui = value;
+		this.audioEngine.spritePlayer.setUIVolume(this.getCalculatedValue(value));
+		this.settings.saveBrowserSettings();
+	}
+	getUIVolume() {
+		return this.audioEngine.spritePlayer.getUIVolume();
 	}
 	setSpriteVolume(value: number) {
 		this.audio.environment = value;

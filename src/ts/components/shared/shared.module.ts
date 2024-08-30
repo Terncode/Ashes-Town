@@ -112,6 +112,7 @@ import { SupportLogos } from './support-logos/support-logos';
 import { GameMap } from './game-map/game-map';
 import { gameMapModal } from './game-map-modal/game-map-modal';
 import { AudioBox } from './audio-box/audio-box';
+import { SoundEffectDirective } from './directives/UISound';
 
 const declarations = [
 	ActionBar,
@@ -215,6 +216,7 @@ const declarations = [
 	AlertModalComponent,
 	PromptModalComponent,
 	ConfirmModalComponent,
+	SoundEffectDirective,
 	AudioBox,
 ];
 

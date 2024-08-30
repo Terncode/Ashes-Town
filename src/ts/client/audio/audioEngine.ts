@@ -27,6 +27,9 @@ export class AudioEngine {
 	playOnPos(soundFile: Playable, audioPoint: AudioPoint, volume?: number) {
 		return this.spritePlayer.playOnPos(soundFile, audioPoint, volume);
 	}
+	playUI(soundFile: Playable) {
+		return this.spritePlayer.playUI(soundFile);
+	}
 	stopAll() {
 		this.spritePlayer.stopAll();
 		this.entityNoise.clear();
