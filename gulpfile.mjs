@@ -492,25 +492,31 @@ function writeAudioFiles(soundsJson) {
  	`}`,
  	].join('\n');
 
-	 const audioFilesCode = `export const audioFiles: AudioFile = ${JSON.stringify(soundsJson, undefined, 2)};\n`;
-	 const deleteSomeMappingForServer = [
-		'if (SERVER) {',
-		`	//@ts-ignore`,
-		'	delete audioFiles.sounds;',
-		`	//@ts-ignore`,
-		'	delete audioFiles.music;',
-		'}',
-		''
-	 ].join('\n');
+	 const emunify = (str) => str
+		  .split('_')
+		  .map((word, index) =>
+			index === 0
+			  ? word.charAt(0).toUpperCase() + word.slice(1)
+			  : word.charAt(0).toUpperCase() + word.slice(1)
+		  )
+		  .join('');
 
+	const enumMapping = soundKeys.map(e => `	${emunify(e)},`);
+	const enumInterface = [
+		`export enum AudioSprite {`,
+		...enumMapping,
+		`}`
+	].join('\n');
+	//console.log());
+
+	 const audioFilesCode = `export const audioFiles: AudioFile = ${JSON.stringify(soundsJson, undefined, 2)};\n`;
+
+	 const enumMappingMap = soundKeys.map(e => `audioMap.set(AudioSprite.${emunify(e)}, '${e}');`);
 	 const audioMap = [
-		`export const audioMap = new Map<string, number>();`,
-		`const keys = Object.keys(audioFiles.sprite);`,
-		`for (let i = 0; i < keys.length + 1; i++) {`,
-		`	audioMap.set(keys[i], i);`,
-		`}`,
+		`export const audioMap = new Map<AudioSprite, string>();`,
+		...enumMappingMap
 	 ].join('\n');
-	 const code = lintCode(`${interfaceFile}\n${audioFilesCode}\n${audioMap}\n${deleteSomeMappingForServer}\n`);
+	 const code = lintCode(`${interfaceFile}\n${audioFilesCode}\n${enumInterface}\n${audioMap}\n`);
 	fs.writeFileSync(genPath, code);
 	return soundsJson;
 }
