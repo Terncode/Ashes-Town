@@ -123,7 +123,7 @@ export function getProfileUrl(profile: OAuthProfile): string | undefined {
 	} else if (profile.provider === 'discord') {
 		return undefined;
 	} else if (profile.provider === 'steam') {
-		return `http://steamcommunity.com/id/${profile.username}`;
+		return `http://steamcommunity.com/id/${profile.displayName}`;
 	} else {
 		return profile.profileUrl || profile._json.url;
 	}
