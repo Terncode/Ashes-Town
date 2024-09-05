@@ -289,6 +289,17 @@ export function authRoutes(
 		}
 
 		passport.use(id, new strategy(options, (req, _accessToken, _refreshToken, oauthProfile, callback) => {
+			if (id === 'steam') {
+				// It looks like steam passports is return us arguments in wrong order
+				// Added arg compatibility remapping to make it work
+
+				// original (req, _accessToken, _refreshToken, oauthProfile, callback) =>
+				// steam (req, identifier, profile, done) =>
+				
+				callback = oauthProfile as any;
+				oauthProfile = _refreshToken as any;
+			}
+
 			const profile = getProfile(id, oauthProfile);
 			if (profile.provider === 'discord' && isDiscordAccountNew(profile)) {
 				if (settings.verboseLogging) {
