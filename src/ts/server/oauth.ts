@@ -8,6 +8,7 @@ import { Strategy as FacebookStrategy } from '@passport-next/passport-facebook';
 import { Strategy as GithubStrategy } from 'passport-github2';
 import { Strategy as VKontakteStrategy } from 'passport-vkontakte';
 import { Strategy as DiscordStrategy } from 'passport-discord';
+import { Strategy as SteamStrategy } from 'passport-steam';
 import { Profile } from '../common/interfaces/interfaces';
 import { config } from './config';
 import { IAccount } from '../common/interfaces/dbInterfaces';
@@ -91,6 +92,12 @@ const providerList: OAuthProviderInfo[] = [
 		color: '#7289DA',
 		strategy: DiscordStrategy,
 	},
+	{
+		id: 'steam',
+		name: 'Steam',
+		color: '#444444',
+		strategy: SteamStrategy,
+	},
 ];
 
 providerList.forEach(p => {
@@ -115,6 +122,8 @@ export function getProfileUrl(profile: OAuthProfile): string | undefined {
 		return `http://www.facebook.com/${profile.id}`;
 	} else if (profile.provider === 'discord') {
 		return undefined;
+	} else if (profile.provider === 'steam') {
+		return `http://steamcommunity.com/id/${profile.displayName}`;
 	} else {
 		return profile.profileUrl || profile._json.url;
 	}
@@ -122,8 +131,6 @@ export function getProfileUrl(profile: OAuthProfile): string | undefined {
 
 export function getProfileEmails(profile: OAuthProfile): string[] {
 	if (profile.provider === 'discord') {
-		// TODO: diagnose why we aren't receiving the email from Discord
-		// for now, we just won't attempt to record an email if we don't receive one
 		return profile.email ? [profile.email] : [];
 	} else if (profile.emails && profile.emails.length) {
 		return profile.emails.map(e => e.value);

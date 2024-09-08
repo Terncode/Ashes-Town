@@ -96,9 +96,11 @@ function createNewAccount(profile: Profile, options: CreateAccountOptions) {
 		throw new UserError(
 			'Cannot create new account using suspended social site account', { log: 'account creation blocked by suspended' });
 	} else {
-		if (profile.provider === 'discord' && isDiscordAccountNew(profile)) {
+		const days = isDiscordAccountNew(profile);
+		if (profile.provider === 'discord' && days) {
+			const left = days < 7 ? `Please wait more ${days} day${days === 1 ? '' : 's'}` : '';
 			throw new UserError(
-				'Cannot create new account! Your discord account is too young!', { log: 'Account creation because discord is too new' });
+				`Unable to create a new account. Your Discord account is too new. ${left}`, { log: 'Account creation because discord is too new' });
 		}
 		return new Account();
 	}
@@ -279,16 +281,17 @@ export function getSupporterInviteLimit(account: IAccount) {
 }
 
 export function isDiscordAccountNew(profile: Profile) {
+	const toNewDays = 14;
 	if (profile.provider === 'discord') {
 		const now = moment();
 		const creation = moment(discordSnowflakeToDate(profile.id).toISOString());
 		const duration = moment.duration(now.diff(creation));
-		const months = duration.asMonths();
-		if (months < 4) {
-			return true;
+		const days = duration.asDays();
+		if (days < toNewDays) {
+			return (Math.floor(toNewDays - days)) || 1;
 		}
 	}
-	return false;
+	return 0;
 }
 
 // https://discord.com/developers/docs/reference#snowflakes
@@ -306,7 +309,7 @@ export async function logYoungDiscordAccount(server: ServerConfig, profile: Prof
 	].join('\n');
 
 	const userID = (auth && auth.account) || (user && user._id.toString());
-	const message = userID ? 'Signin with too young discord' : 'Tried to create an account with too young discord';
+	const message = userID ? 'Signin with too discord new' : 'Tried to create an account with too discord new';
 	if (userID) {
 		createReporter(server, userID, undefined, undefined).mod.other('Discord signin',  `${message}:\n${details}`);
 	}

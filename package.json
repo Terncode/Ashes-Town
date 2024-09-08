@@ -193,6 +193,7 @@
     "passport-tumblr": "^0.1.2",
     "passport-twitter": "^1.0.4",
     "passport-vkontakte": "^0.3.2",
+    "passport-steam": "^1.0.18",
     "postcss": "^8.4.21",
     "postcss-loader": "^7.0.2",
     "pug": "^3.0.2",
