@@ -56,6 +56,8 @@
     "inject-cache": "node src/scripts/experiments/inject-editor-cache-into-map.js",
     "locale-eject": "node src/scripts/experiments/eject-localization.js",
     "locale-inject": "node src/scripts/experiments/inject-localization.js",
+    "chr-extract": "node src/scripts/experiments/characters-extract.js",
+    "chr-test": "node src/scripts/experiments/characters-test.js",
     "i": "npm install --legacy-peer-deps",
     "shift-map": "node src/scripts/experiments/move-map-entities.js",
     "update-angular": "npm update @angular/common @angular/compiler @angular/core @angular/forms @angular/platform-browser @angular/platform-browser-dynamic @angular/router @angular/animations @angular/compiler-cli @angular/platform-server @angular/cdk --save",

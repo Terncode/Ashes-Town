@@ -1,4 +1,24 @@
 #### v9.99.9 01-01-2111
+- Added 20 manes
+- Added 14 face patterns
+- Added 9 back manes
+- Added 4 horns
+- Added 3 tails
+- Added 2 neck accessories
+- Added 1 head accessory
+- Added 1 front/back leg accessory
+- Added new griffon beak
+- Added various patterns:
+<br>— Head accessories 18, 46, 49, 51, 52
+<br>— Mask 1
+<br>— Bat, pegasus and griffon wings
+<br>— Face accessory 1-4, 11, 12, 14, 25-31
+<br>— Neck accessories 4, 5, 13, 19, 20, 25, 26
+<br>— Chest accessories 2, 6, 7, 8, 10
+<br>— Shirt sleeves 1, 2, 5-7
+- Updated many mane patterns
+- Updated many back mane patterns
+- Updated many tail patterns
 - Fixed floating ear accessories for some ears
 - Fixed visual issues with battle saddles
 

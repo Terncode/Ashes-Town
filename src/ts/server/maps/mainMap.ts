@@ -3347,7 +3347,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.powergenerator1(53.75, 185.5));
 	add(entities.benchMetal2(52.594, 190.042));
 	add(entities.ammobox2(53.344, 188));
-	add(entities.shelterCan1C(53.156, 188.125));
+	addScreen(setOverrideZ(entities.shelterCan1C(1700, 4487), -34));
 	add(entities.trashCan1(51.75, 190.125));
 	add(entities.trashCan4(51.5, 187.333));
 	add(entities.drinkWorldSparkleCola(51.969, 190.2));
@@ -3382,11 +3382,11 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.gastank2Tall(66.719, 168.125));
 
 	add(entities.crate1A(35.063, 203.5));
+	addScreen(setOverrideZ(entities.crateCover1Tall(1128, 4885), -7));
 	add(entities.crate1BTall2(35.25, 203.583));
 	add(entities.crate2A(36.75, 201.208));
 	add(setOverrideZ(entities.crate3ASide(38.719, 202.292), 9));
 	add(entities.crate3BSide(38.656, 202.292));
-	add(entities.crateCover1Tall(35.25, 203.667));
 	add(entities.crateCover4(35.063, 203.5));
 
 	add(entities.pierAnchor(19.5, 176.5));
@@ -3571,7 +3571,7 @@ export function createMainMap(world: World): ServerMap {
 		addScreen(setFacingRight(entities.ammobox2(8250, 6117)));
 		addScreen(setOverrideZ(entities.crate2A(8234, 6109), 16));
 		addScreen(entities.gascan2LeftAngle(8192, 6086));
-		addScreen(entities.shelterCan3A(8213, 6117));
+		addScreen(setOverrideZ(entities.shelterCan3A(8213, 6093), -29));
 		addScreen(entities.gastank2Tall(8253, 6189));
 		addScreen(entities.gascanLeftLongAngleTall1(8229, 6215));
 		addScreen(entities.gastank3Big(8246, 6222));
@@ -4065,7 +4065,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.gascanRightLongAngle(263.938, 173.75));
 	add(entities.ovenRotated1(273.094, 175.875));
 	add(entities.kitchenCornerLeft(273.094, 175));
-	add(entities.pan1(272.781, 175.708));
+	addScreen(setOverrideZ(entities.pan1(8728, 4201), -18));
 	add(entities.gastank2Small(273.281, 177.417));
 	add(entities.deadPony2(263.25, 174.375));
 	add(entities.deadPony2(245.719, 177.875));
@@ -4768,10 +4768,10 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.gascanDownLong(97.5, 22.125));
 
 	// !execution
-	add(entities.bloodwall3(64.344, 43.042));
-	add(entities.bloodwall2(62.75, 42.708));
-	add(entities.bloodwall4(63.031, 43.042));
-	add(entities.bloodwall5(64.188, 42.417));
+	addScreen(entities.bloodwall5Cliff(2054, 982));
+	addScreen(entities.bloodwall4Cliff(2016, 1015));
+	addScreen(entities.bloodwall3Cliff(2059, 1009));
+	addScreen(entities.bloodwall2Cliff(2008, 975));
 	add(entities.grave(59.531, 55.292));
 	add(entities.grave(59.625, 53.292));
 	add(entities.shells1(64.75, 55.833));

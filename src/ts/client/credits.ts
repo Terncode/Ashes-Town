@@ -76,32 +76,43 @@ export const CREDITS: Credit[] = [
 		links: ['https://twitter.com/stripesz3bra']
 	},
 	{
+		name: 'GhastlyExists',
+		title: 'Artist',
+		avatarIndex: 5,
+		links: []
+	},
+	{
+		name: 'sockz',
+		title: 'Artist',
+		avatarIndex: 6,
+		links: []
+	},
+	{
+		name: 'That Peaceful Person',
+		title: 'Human Resources',
+		avatarIndex: 9,
+		links: []
+	},
+	{
 		name: 'Luka Mynt',
 		title: 'Musician',
 		avatarIndex: 3	,
 		links: ['https://soundcloud.com/luka_mynt']
+	},
+	{
+		name: 'Nic2121',
+		title: 'PR Manager',
+		avatarIndex: 7,
+		links: []
 	}
 ];
 
 // Game Staff
 export const GAMESTAFF: GameStaff[] = [
 	{
-		name: 'That Peaceful Person',
-		title: 'Admin',
-		avatarIndex: 9,
-		links: []
-	},
-	{
 		name: 'Mellia',
 		title: 'Admin',
 		avatarIndex: 11,
-		links: []
-	},
-
-	{
-		name: 'PinkChalk',
-		title: 'Admin',
-		avatarIndex: 8,
 		links: []
 	},
 	{
@@ -116,12 +127,16 @@ export const GAMESTAFF: GameStaff[] = [
 		avatarIndex: 4,
 		links: []
 	},
+	{
+		name: 'Luna',
+		title: 'Admin',
+		avatarIndex: 99,
+		links: [`https://twitter.com/OrbitingDaMoon`]
+	}
 ];
 
 export const GAMEMODERATOR: GameModerator[] = [
-	{ name: 'Pony#1128' },
 	{ name: 'sockz' },
-	{ name: 'Luna',  links: [`https://twitter.com/OrbitingDaMoon`] },
 	{ name: 'FuzzySticks'/*,  links: [`https://twitter.com/FuzzierSticks`] */},
 ];
 
@@ -306,7 +321,7 @@ export const ARTISTS: Contributors[] = [
 				links: ['https://vk.com/lememente']
 			},
 			{
-				name: 'ube',
+				name: 'sockz',
 				title: 'Manes 62-63-65-66, back manes 38-39-42',
 			},
 			{
@@ -320,6 +335,34 @@ export const ARTISTS: Contributors[] = [
 			{
 				name: 'LimeMint',
 				title: 'Improved drink sprites',
+			},
+			{
+				name: 'FuzzySticks',
+				title: 'Mane 69',
+			},
+			{
+				name: 'Acacia Burroughs',
+				title: 'Kirin horn 17',
+			},
+			{
+				name: 'fiveshaftspv',
+				title: 'Kirin horn 20',
+			},
+			{
+				name: 'jpodtm',
+				title: 'Tail 56',
+			},
+			{
+				name: 'pysiss',
+				title: 'Antlers 21-24',
+			},
+			{
+				name: 'genosseausddr',
+				title: 'Cowboy hat/head accessory 24',
+			},
+			{
+				name: 'godviahh',
+				title: 'Face pattern 43',
 			},
 		],
 	},

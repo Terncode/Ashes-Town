@@ -659,6 +659,10 @@ export const bloodwall2 = doodad(n('blood-wall-2'), sprites.blood$wall_2, 0, 43,
 export const bloodwall3 = doodad(n('blood-wall-3'), sprites.blood$wall_3, 0, 18, 0, mixOrder(2));
 export const bloodwall4 = doodad(n('blood-wall-4'), sprites.blood$wall_4, 0, 12, 0, mixOrder(2));
 export const bloodwall5 = doodad(n('blood-wall-5'), sprites.blood$wall_5, 0, 30, 0, mixOrder(2));
+export const bloodwall2Cliff = doodad(n('blood-wall-2-cliff'), sprites.blood$wall_2, 0, -6, 0, mixOrder(-1));
+export const bloodwall3Cliff = doodad(n('blood-wall-3-cliff'), sprites.blood$wall_3, 0, -6, 0, mixOrder(-1));
+export const bloodwall4Cliff = doodad(n('blood-wall-4-cliff'), sprites.blood$wall_4, 0, -6, 0, mixOrder(-1));
+export const bloodwall5Cliff = doodad(n('blood-wall-5-cliff'), sprites.blood$wall_5, 0, -6, 0, mixOrder(-1));
 
 export const bloodfloor1 = doodad(n('blood-floor-1'), sprites.blood$floor_1, 0, -1, 0);
 export const bloodfloor2 = doodad(n('blood-floor-2'), sprites.blood$floor_2, 0, -1, 0);

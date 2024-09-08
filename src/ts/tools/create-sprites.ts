@@ -38,8 +38,8 @@ import { REGION_HEIGHT, REGION_WIDTH } from '../common/constants';
 import { createCanvas } from 'canvas';
 
 // face markings
-const head0Indices = [0, 1, 2, 4, 7, 8, 9, 10, 12, 13, 14, 16, 18, 19, 20, 21, 22, 24, 26, 28, 30, 31, 33, 35]; // regular (right facing)
-const head1Indices = [0, 1, 3, 5, 6, 8, 9, 11, 12, 13, 15, 17, 18, 19, 21, 20, 23, 25, 27, 29, 30, 32, 34, 36]; // clipped (left facing, displayed in char creator)
+const head0Indices = [0, 1, 2, 4, 7, 8, 9, 10, 12, 13, 14, 16, 18, 19, 20, 21, 22, 24, 26, 28, 30, 31, 33, 35, 37, 38, 39, 40, 41, 42, 43, 45, 47, 49, 51, 53, 55, 57]; // regular (right facing)
+const head1Indices = [0, 1, 3, 5, 6, 8, 9, 11, 12, 13, 15, 17, 18, 19, 21, 20, 23, 25, 27, 29, 30, 32, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 46, 48, 50, 52, 54, 56]; // clipped (left facing, displayed in char creator)
 
 const MAX_PALETTE_SIZE = 128;
 const { assetsPath } = require('../../../config.json');
@@ -203,7 +203,7 @@ function getMuzzlesFromPsd({ sprites, objects2 }: Result, psd: Psd) {
 	const m = (n: number) => n;
 
 	const columns = 5;
-	const muzzleIndices = [m(0), m(1), n(0), n(2)];
+	const muzzleIndices = [m(0), n(1), n(0), n(2)];
 	const expressionsPerLine = 5;
 	const expressionList = [
 		0, 1, 24, 4, 9,

@@ -13,7 +13,7 @@ import {
 } from '../client/ponyUtils';
 import { CM_SIZE } from './constants';
 
-export const VERSION = 9;
+export const VERSION = 10;
 
 const VERSION_BITS = 6; // max 63
 const COLORS_LENGTH_BITS = 10; // max 1024
@@ -25,7 +25,7 @@ const CM_LENGTH_BITS = 5; // max 31
 const NUMBERS_BITS = 6; // max 63
 
 const SET_TYPE_BITS = 7; // max 127
-const SET_PATTERN_BITS = 5; // max 15
+const SET_PATTERN_BITS = 6; // max 63
 const SET_COLORS_BITS = 3; // max 7
 
 interface AllowAlpha {
@@ -616,7 +616,9 @@ export function writePony(write: WriteBits, data: Precompressed) {
 	const colorBits = Math.max(numberToBitCount(data.colors.length), 1);
 	const customOutlines = !!data.booleanFields[0];
 	const typeBits = data.version < 5 ? 5 : data.version < 9 ? 6: SET_TYPE_BITS;
-	const patternBits = data.version < 6 ? 4 : SET_PATTERN_BITS;
+	// NOTE: Potential bug. Not quite sure why data.version < 6 is being placed here as it should be data.version < 7 to mirror from readPony function
+	// It been like this for 4 years with out issues.
+	const patternBits = data.version < 10 ? (data.version < 6 ? 4 : 5) : SET_PATTERN_BITS;
 	write(data.version, VERSION_BITS);
 	writeFields(write, COLORS_LENGTH_BITS, data.colors, data.version <= 8 ? x => write(x >> 8, 24) : x => write(x, 32));
 	writeFields(write, BOOLEAN_FIELDS_LENGTH_BITS, data.booleanFields, x => write(x ? 1 : 0, 1));
@@ -641,7 +643,7 @@ export function readPony(read: ReadBits): Precompressed {
 	}
 
 	const typeBits = version < 5 ? 5 : version < 9 ? 6: SET_TYPE_BITS;
-	const patternBits = version < 7 ? 4 : SET_PATTERN_BITS;
+	const patternBits = version < 10 ? (version < 7 ? 4 : 5) : SET_PATTERN_BITS;
 	const colors = readFields(read, COLORS_LENGTH_BITS, version <= 8 ? readColorValue : readColorValueNew);
 	const colorBits = Math.max(numberToBitCount(colors.length), 1);
 	const readColor = readBits(colorBits);
