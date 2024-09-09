@@ -131,7 +131,7 @@ Get OAuth keys for authentication platform of your choice (github, google, twitt
 
 ```json
 "steam": {
-  "returnURL": "http://<your domain>/auth/steam/return",
+  "returnURL": "http://<your domain>/auth/steam/callback",
   "realm": "http://<your domain>",
   "apiKey": "<your_api_key>"
 },
