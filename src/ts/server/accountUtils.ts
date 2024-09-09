@@ -98,7 +98,7 @@ function createNewAccount(profile: Profile, options: CreateAccountOptions) {
 	} else {
 		const days = isDiscordAccountNew(profile);
 		if (profile.provider === 'discord' && days) {
-			const left = days < 7 ? `Please wait more ${days} day${days === 1 ? '' : 's'}` : '';
+			const left = days < 7 ? `Please wait ${days} more day${days === 1 ? '' : 's'}` : '';
 			throw new UserError(
 				`Unable to create a new account. Your Discord account is too new. ${left}`, { log: 'Account creation because discord is too new' });
 		}
