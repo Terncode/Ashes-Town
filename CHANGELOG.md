@@ -1,12 +1,13 @@
-#### v9.99.9 01-01-2111
-- Added 20 manes
-- Added 14 face patterns
-- Added 9 back manes
-- Added 4 horns
-- Added 3 tails
-- Added 2 neck accessories
-- Added 1 head accessory
-- Added 1 front/back leg accessory
+#### v1.26.7 09-09-2024
+- Added 35 new manes
+- Added 21 new back manes
+- Added 14 new face patterns
+- Added 7 new horns
+- Added 3 new tails
+- Added 2 new neck accessories
+- Added 1 new head accessory
+- Added 1 new front/back leg accessory
+- Added 1 new pattern to bat wings
 - Added new griffon beak
 - Added various patterns:
 <br>— Head accessories 18, 46, 49, 51, 52
@@ -16,11 +17,16 @@
 <br>— Neck accessories 4, 5, 13, 19, 20, 25, 26
 <br>— Chest accessories 2, 6, 7, 8, 10
 <br>— Shirt sleeves 1, 2, 5-7
+- Enabled Facebook as sign-up option
+- Enabled Steam as sign-in option
 - Updated many mane patterns
 - Updated many back mane patterns
 - Updated many tail patterns
+- Updated the help/about pages
+- Reduced Discord sign-up limit from 3 months to 2 weeks
 - Fixed floating ear accessories for some ears
 - Fixed visual issues with battle saddles
+- Optimized server performance
 
 #### v1.26.6 06-16-2024
 - Added 3 new manes
