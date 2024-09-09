@@ -6,7 +6,8 @@
 - Added 3 new tails
 - Added 2 new neck accessories
 - Added 1 new head accessory
-- Added 1 new front/back leg accessory
+- Added 1 new front leg accessory
+- Added 2 new back leg accessories
 - Added 1 new pattern to bat wings
 - Added new griffon beak
 - Added various patterns:

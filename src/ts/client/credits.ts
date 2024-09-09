@@ -64,7 +64,7 @@ export const CREDITS: Credit[] = [
 		links: ['https://twitter.com/nightly_h']
 	},
 	{
-		name: 'The Animal Cracker Raider',
+		name: 'Animal Cracker Raider',
 		title: 'Human Resources',
 		avatarIndex: 1,
 		links: []
