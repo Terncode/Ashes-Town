@@ -64,8 +64,8 @@ export const CREDITS: Credit[] = [
 		links: ['https://twitter.com/nightly_h']
 	},
 	{
-		name: '3aHo3a',
-		title: 'Artist / Programmer',
+		name: 'That Peaceful Person',
+		title: 'Human Resources',
 		avatarIndex: 1,
 		links: []
 	},
@@ -88,12 +88,6 @@ export const CREDITS: Credit[] = [
 		links: []
 	},
 	{
-		name: 'That Peaceful Person',
-		title: 'Human Resources',
-		avatarIndex: 9,
-		links: []
-	},
-	{
 		name: 'Luka Mynt',
 		title: 'Musician',
 		avatarIndex: 3	,
@@ -112,13 +106,13 @@ export const GAMESTAFF: GameStaff[] = [
 	{
 		name: 'Mellia',
 		title: 'Admin',
-		avatarIndex: 11,
+		avatarIndex: 8,
 		links: []
 	},
 	{
 		name: 'Shyclone',
 		title: 'Admin',
-		avatarIndex: 10,
+		avatarIndex: 9,
 		links: []
 	},
 	{
@@ -130,7 +124,7 @@ export const GAMESTAFF: GameStaff[] = [
 	{
 		name: 'Luna',
 		title: 'Admin',
-		avatarIndex: 99,
+		avatarIndex: 10,
 		links: [`https://twitter.com/OrbitingDaMoon`]
 	}
 ];
@@ -149,6 +143,7 @@ export const PASTSTAFFGROUP: PastStaffGroup[] = [
 		group: 'Programmers',
 		paststaffgroup: [
 			{ name: 'Terncode', links: ['https://twitter.com/terncode'], decorated: true },
+			{ name: '3aHo3a', decorated: false },
 		],
 	},
 	{
@@ -158,7 +153,8 @@ export const PASTSTAFFGROUP: PastStaffGroup[] = [
 			{ name: 'Suri Moon', links: ['https://vk.com/cloudy_overcast'] },
 			{ name: 'Makeba', links: ['https://twitter.com/makebazebra'] },
 			{ name: '3eLEHblN' },
-			{ name: 'Galliard', links: ['https://twitter.com/JLamapaca'] }
+			{ name: 'Galliard', links: ['https://twitter.com/JLamapaca'] },
+			{ name: '3aHo3a', decorated: false }
 		],
 	}
 ];
