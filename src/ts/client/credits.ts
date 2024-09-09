@@ -64,7 +64,7 @@ export const CREDITS: Credit[] = [
 		links: ['https://twitter.com/nightly_h']
 	},
 	{
-		name: 'That Peaceful Person',
+		name: 'The Animal Cracker Raider',
 		title: 'Human Resources',
 		avatarIndex: 1,
 		links: []
@@ -79,13 +79,13 @@ export const CREDITS: Credit[] = [
 		name: 'GhastlyExists',
 		title: 'Artist',
 		avatarIndex: 5,
-		links: []
+		links: ['https://twitter.com/GhastlyExists']
 	},
 	{
 		name: 'sockz',
 		title: 'Artist',
 		avatarIndex: 6,
-		links: []
+		links: ['https://twitter.com/nyansockz']
 	},
 	{
 		name: 'Luka Mynt',
@@ -131,7 +131,7 @@ export const GAMESTAFF: GameStaff[] = [
 
 export const GAMEMODERATOR: GameModerator[] = [
 	{ name: 'sockz' },
-	{ name: 'FuzzySticks'/*,  links: [`https://twitter.com/FuzzierSticks`] */},
+	{ name: 'FuzzySticks',  links: [`https://twitter.com/FuzzierSticks`]},
 ];
 
 export const GAMEOPERATOR: GameOperator[] = [
