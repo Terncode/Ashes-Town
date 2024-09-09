@@ -49,7 +49,7 @@ const horns = addTitles(sprites.horns, [
 	'None', 'Unicorn horn', 'Short unicorn horn', 'Curved unicorn horn', 'Tiny deer antlers',
 	'Short deer antlers', 'Medium deer antlers', 'Large deer antlers', 'Reindeer antlers', 'Goat horns',
 	'Ram horns', 'Buffalo horns', 'Moose antlers', 'Bug antenna', 'Long unicorn horn', 'Ram horns', 'Barbed horns', 'Kirin horn (1)',
-	'Kirin horn (2)', 'Kirin horn (3)', ' Large kirin horn', 'Caribon Antlers', 'Fallow Antlers', 'Elk Antlers', 'Large Mouse Antlers'
+	'Kirin horn (2)', 'Kirin horn (3)', ' Large kirin horn', 'Caribon antlers', 'Fallow antlers', 'Elk antlers', 'Large moose antlers'
 ]);
 
 const wings = addTitles(sprites.wings[0]!, [
