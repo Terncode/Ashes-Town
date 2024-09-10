@@ -10930,7 +10930,7 @@ export function createMainMap(world: World): ServerMap {
 	const spawnableRaider5: AutoSpawnable = {
 		spawnables: [
 			//birb
-			{ name: 'Hautkaiva', info: 'JAyslpb/RRMT//f0lP9OSEj/VUpK/5R7e/97VFT/cWNj/zElJf9INjb/qIiI/4Jubv/LAIPFQBwAB1ECA8oAE/AgBI0JVqREFYchVjwoKzoMJGWDAVIIAQJEATMhILkMAKEA2FVVEAAQgA4CI22KEGAJggBMGAJQQAlBgCSAAJBgKkEAIgACAA==' }
+			{ name: 'Hautkaiva', info: 'KAyslpb/RRMT//f0lP9OSEj/VUpK/5R7e/97VFT/cWNj/zElJf9INjb/qIiI/4Jubv/LAIPFQBwAB1ECA8oACfgQCIkaCVakLABVVVVhxCrHgoKzoMEjLBgFSCACBIgBMyCQXIYAKEAbCqqiAAEIAHARG2xQgwAmCACYMAJQQASgwAkgABIMAqQQARAACAA=' }
 		],
 		doNotDespawn: true,
 		spawnSafe: point(10.5, 117),
