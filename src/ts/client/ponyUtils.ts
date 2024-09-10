@@ -119,12 +119,18 @@ export function flipFaceAccessoryPattern(type: number, pattern: number) {
 	} else if (type === 26) { //aviators
 		if (pattern === 1) return 2;
 		if (pattern === 2) return 1;
+		if (pattern === 3) return 4;
+		if (pattern === 4) return 3;
 	} else if (type === 28) { //small shades
 		if (pattern === 1) return 2;
 		if (pattern === 2) return 1;
+		if (pattern === 3) return 4;
+		if (pattern === 4) return 3;
 	} else if (type === 30) { //stylish shades
 		if (pattern === 1) return 2;
 		if (pattern === 2) return 1;
+		if (pattern === 3) return 4;
+		if (pattern === 4) return 3;
 	}
 
 	return pattern;

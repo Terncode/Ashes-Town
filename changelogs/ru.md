@@ -1,3 +1,6 @@
+#### v9.9.9 9-9-9999
+- Fixed issues with 3 pairs of glasses / added 2 missing patterns for each of 3 types of glasses
+
 #### v1.26.7 09-09-2024
 - Добавлено 35 новых грив
 - Добавлено 21 новый загривок
