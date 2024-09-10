@@ -1,9 +1,9 @@
 #### v1.26.7 09-09-2024
 - Added 36 new manes
 - Added 21 new back manes
+- Added 14 new tails
 - Added 14 new face patterns
 - Added 7 new horns
-- Added 3 new tails
 - Added 2 new neck accessories
 - Added 1 new head accessory
 - Added 1 new front leg accessory
