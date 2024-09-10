@@ -57,7 +57,7 @@ const wings = addTitles(sprites.wings[0]!, [
 ]);
 
 const ears = addTitles(sprites.ears, [
-	'Regular ears', 'Fluffy ears', 'Long feathered ears', 'Bug ears', 'Short feathered ears', 'Deer ears',
+	'Regular ears', 'Fluffy ears', 'Long feathered ears', 'Bug ears', 'Short feathered ears', 'Deer ears', 'Torn regular ears', 'Torn fluffy ears', 'Cut regular ears', 'Torn feathered ears', 'Torn bug ears', 'Torn short feathered ears', 'Torn deer ears', 'Ripped feather', 'Folded ears'
 ]);
 
 const noses = addTitles(sprites.noses[0], ['Pony muzzle', 'Gryphon beak', 'Deer nose', 'Canine muzzle']);
