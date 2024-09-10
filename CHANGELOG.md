@@ -1,5 +1,5 @@
 #### v1.26.7 09-09-2024
-- Added 35 new manes
+- Added 36 new manes
 - Added 21 new back manes
 - Added 14 new face patterns
 - Added 7 new horns
@@ -8,7 +8,6 @@
 - Added 1 new head accessory
 - Added 1 new front leg accessory
 - Added 2 new back leg accessories
-- Added 1 new pattern to bat wings
 - Added new griffon beak
 - Added various patterns:
 <br>— Head accessories 18, 46, 49, 51, 52
