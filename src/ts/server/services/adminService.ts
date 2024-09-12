@@ -6,8 +6,8 @@ import { LiveList } from './liveList';
 import { removeItem, includes, toInt, fromNow, attachDebugMethod } from '../../common/utils';
 import { ListListener, eventFields, PonyIdDateName, Listener } from '../../common/interfaces/adminInterfaces';
 import {
-	addToMap, removeFromMap, emailName, getIdsFromNote, compareOriginRefs, compareByName,
-	compareAuths, createIdStore, getPotentialDuplicates, createPotentialDuplicatesFilter,
+	compareOriginRefs, compareByName,
+	compareAuths, createIdStore, getPotentialDuplicates,
 	ADMIN_ACCOUNT_FIELDS
 } from '../../common/admin/adminUtils';
 import { logger, logPerformance } from '../logger';
@@ -21,6 +21,7 @@ import { NMMEvent, Account, Auth, Character, ItemCounts,
 	SuspiciousMessage} from '../../common/interfaces/dbInterfaces';
 import { PromiseQueue } from '../../common/utilClasses';
 import { Subscription } from '../../common/interfaces/interfaces';
+import { getAccountsByBrowserId } from '../api/admin-accounts';
 
 function addAuthToAccount(account: Account, auth: Auth, log: string) {
 	if (account.auths) {
@@ -69,9 +70,6 @@ export class AdminService {
 	readonly events: LiveList<NMMEvent>;
 	readonly suspicious: LiveList<SuspiciousMessage>;
 	readonly accountDeleted = new Subject<Account>();
-	private emailMap = new Map<string, Account[]>();
-	private noteRefMap = new Map<string, Account[]>();
-	private browserIdMap = new Map<string, Account[]>();
 	private unassignedAuths: Auth[] = [];
 	private unassignedPonies: Character[] = [];
 	private susSubscriptions: Listener<SuspiciousMessage>[] = [];
@@ -116,48 +114,11 @@ export class AdminService {
 					}
 				}).catch(db.dbCatch);
 
-				if (account.lastBrowserId) {
-					this.addBrowserIdToMap(account.lastBrowserId, account);
-				}
-
-				if (account.emails) {
-					for (const e of account.emails) {
-						this.addEmailToMap(e, account);
-					}
-				}
-
-				this.addNoteRefsToMap(account.note, account);
 				this.updateOriginRefs(account);
 				this.accountsForPotentialDuplicatesCheck.push(account);
 			},
 			onUncache: this.cleanAccountUpLocks,
 			onUpdate: (oldAccount, newAccount) => {
-				if (oldAccount.emails) {
-					for (const e of oldAccount.emails) {
-						if (!includes(newAccount.emails, e)) {
-							this.removeEmailFromMap(e, oldAccount);
-						}
-					}
-				}
-
-				if (newAccount.emails) {
-					for (const e of newAccount.emails) {
-						if (!includes(oldAccount.emails, e)) {
-							this.addEmailToMap(e, oldAccount);
-						}
-					}
-				}
-
-				if (oldAccount.note !== newAccount.note) {
-					this.removeNoteRefsFromMap(oldAccount.note, oldAccount);
-					this.addNoteRefsToMap(newAccount.note, oldAccount);
-				}
-
-				if (oldAccount.lastBrowserId !== newAccount.lastBrowserId) {
-					oldAccount.lastBrowserId && this.removeBrowserIdFromMap(oldAccount.lastBrowserId, oldAccount);
-					newAccount.lastBrowserId && this.addBrowserIdToMap(newAccount.lastBrowserId, oldAccount);
-				}
-
 				Object.assign(oldAccount, newAccount);
 
 				if (newAccount.birthyear === undefined) {
@@ -187,14 +148,6 @@ export class AdminService {
 				this.cleanAccountUpLocks(account);
 				account.origins = [];
 				this.updateOriginRefs(account);
-				if (account.emails) {
-					for (const email of account.emails) {
-						this.removeEmailFromMap(email, account);
-					}
-				}
-
-				account.lastBrowserId && this.removeBrowserIdFromMap(account.lastBrowserId, account);
-				this.removeNoteRefsFromMap(account.note, account);
 				this.accountDeleted.next(account);
 			},
 			onFinished: () => {
@@ -336,15 +289,6 @@ export class AdminService {
 			console.warn(`Unhandled removedItem for type: ${type}`);
 		}
 	}
-	getAccountsByNoteRef(accountId: string) {
-		return this.noteRefMap.get(accountId) || [];
-	}
-	getAccountsByEmailName(emailName: string) {
-		return this.emailMap.get(emailName) || [];
-	}
-	getAccountsByBrowserId(browserId: string) {
-		return this.browserIdMap.get(browserId);
-	}
 	async removeOriginsFromAccount(accountId: string, ips?: string[]) {
 		const account = await this.accounts.get(accountId);
 
@@ -458,20 +402,20 @@ export class AdminService {
 			}
 		}
 	}
-	private duplicateFilter = createPotentialDuplicatesFilter(id => this.browserIdMap.get(id));
+	//private duplicateFilter = createPotentialDuplicatesFilter(id => this.browserIdMap.get(id));
 	private accountsForPotentialDuplicatesCheck: Account[] = [];
 	async mergePotentialDuplicates() {
 		const start = Date.now();
-		const duplicateFilter = this.duplicateFilter;
+		//const duplicateFilter = this.duplicateFilter;
 		const reporter = createReporter({ id: 'login' } as ServerConfig).mod;
 
 		while (this.accountsForPotentialDuplicatesCheck.length) {
 			const popedAccount = this.accountsForPotentialDuplicatesCheck.pop()!;
 			const account = await this.getAccount(popedAccount._id);
 
-			if (account && duplicateFilter(account)) {
+			if (account) {
 				const threshold = fromNow(-1 * HOUR).getTime();
-				const duplicates = getPotentialDuplicates(account, id => this.getAccountsByBrowserId(id))
+				const duplicates = (await getPotentialDuplicates(account, async id => getAccountsByBrowserId(id)))
 					.filter(a => a.createdAt && a.createdAt.getTime() < threshold);
 
 				if (duplicates.length) {
@@ -493,33 +437,6 @@ export class AdminService {
 
 		logPerformance(`mergePotentialDuplicates (${Date.now() - start}ms) [no]`);
 		return undefined;
-	}
-	// helpers
-	private addEmailToMap(email: string, account: Account) {
-		addToMap(this.emailMap, emailName(email), account);
-	}
-	private removeEmailFromMap(email: string, account: Account) {
-		removeFromMap(this.emailMap, emailName(email), account);
-	}
-	private addNoteRefsToMap(note: string, account: Account) {
-		for (let id of getIdsFromNote(note)) {
-			if (id !== account._id) {
-				addToMap(this.noteRefMap, id, account);
-			}
-		}
-	}
-	private removeNoteRefsFromMap(note: string, account: Account) {
-		for (let id of getIdsFromNote(note)) {
-			if (id !== account._id) {
-				removeFromMap(this.noteRefMap, id, account);
-			}
-		}
-	}
-	private addBrowserIdToMap(browserId: string, account: Account) {
-		addToMap(this.browserIdMap, browserId, account);
-	}
-	private removeBrowserIdFromMap(browserId: string, account: Account) {
-		removeFromMap(this.browserIdMap, browserId, account);
 	}
 	private getAccount(id: string | undefined) {
 		return id ? this.accounts.get(id) : undefined;

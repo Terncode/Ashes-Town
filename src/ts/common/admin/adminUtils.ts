@@ -94,8 +94,8 @@ export function createPotentialDuplicatesFilter(getAccountsByBrowserId: (id: str
 	};
 }
 
-export function getPotentialDuplicates(account: Account, getAccountsByBrowserId: (id: string) => Account[] | undefined) {
-	const accounts = account.lastBrowserId ? getAccountsByBrowserId(account.lastBrowserId) : undefined;
+export async function getPotentialDuplicates(account: Account, getAccountsByBrowserId: (id: string) => Promise<Account[] | undefined>) {
+	const accounts = account.lastBrowserId ? await getAccountsByBrowserId(account.lastBrowserId) : undefined;
 	const name = account.nameLower;
 
 	if (accounts !== undefined && accounts.length > 1 && name !== 'anonymous') {
@@ -124,7 +124,7 @@ export function compareDuplicates(a: DuplicateBase, b: DuplicateBase): number {
 }
 
 export function emailName(email: string): string {
-	return email.substr(0, email.indexOf('@')).toLowerCase();
+	return email.substring(0, email.indexOf('@')).toLowerCase();
 }
 
 export function createEmailMatcher(emails: string[]): ((email: string) => boolean) | undefined {
