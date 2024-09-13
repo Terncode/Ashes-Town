@@ -1,4 +1,3 @@
-import { sort } from 'timsort';
 import { remove } from 'lodash';
 import { Subject } from 'rxjs';
 import * as db from '../db';
@@ -6,9 +5,10 @@ import { LiveList } from './liveList';
 import { removeItem, includes, toInt, fromNow, attachDebugMethod } from '../../common/utils';
 import { ListListener, eventFields, PonyIdDateName, Listener } from '../../common/interfaces/adminInterfaces';
 import {
-	compareOriginRefs, compareByName,
+	compareByName,
 	compareAuths, createIdStore, getPotentialDuplicates,
-	ADMIN_ACCOUNT_FIELDS
+	ADMIN_ACCOUNT_FIELDS,
+	compareOrigins
 } from '../../common/admin/adminUtils';
 import { logger, logPerformance } from '../logger';
 import { ObservableList } from './observableList';
@@ -17,11 +17,13 @@ import { getLoginServer } from '../internal';
 import { createReporter } from '../reporter';
 import { ServerConfig } from '../../common/interfaces/settingsInterfaces';
 import { NMMEvent, Account, Auth, Character, ItemCounts,
-	Origin, OriginInfo, OriginInfoBase, OriginRef,
+	Origin, OriginInfoBase,
 	SuspiciousMessage} from '../../common/interfaces/dbInterfaces';
 import { PromiseQueue } from '../../common/utilClasses';
+import { pushUniq } from '../../common/utils';
 import { Subscription } from '../../common/interfaces/interfaces';
 import { getAccountsByBrowserId } from '../api/admin-accounts';
+import { getAccountsFromOrigin } from '../db';
 
 function addAuthToAccount(account: Account, auth: Auth, log: string) {
 	if (account.auths) {
@@ -32,12 +34,6 @@ function addAuthToAccount(account: Account, auth: Auth, log: string) {
 		} else {
 			account.authsList!.pushOrdered(auth, compareAuths);
 		}
-	}
-}
-
-function pushUnique<T>(list: T[], item: T) {
-	if (list.indexOf(item) === -1) {
-		list.push(item);
 	}
 }
 
@@ -57,6 +53,20 @@ function addPonyToAccount(account: Account, pony: Character) {
 function removePonyFromAccount(account: Account, pony: Character) {
 	if (account.poniesList) {
 		return account.poniesList.remove(pony);
+	} else {
+		return false;
+	}
+}
+
+function addOrignToAccount(account: Account, origin: Origin) {
+	if (account.originsList) {
+		account.originsList.pushOrdered(origin, compareOrigins);
+	}
+}
+
+function removeOriginFromAccount(account: Account, origin: Origin) {
+	if (account.originsList) {
+		return account.originsList.remove(origin);
 	} else {
 		return false;
 	}
@@ -106,7 +116,6 @@ export class AdminService {
 			},
 			onAdd: account => {
 				// account.ponies = [];
-				account.originsRefs = [];
 
 				this.auths.fetch({account: account._id }).then(auths => {
 					for (const auth of auths) {
@@ -114,7 +123,6 @@ export class AdminService {
 					}
 				}).catch(db.dbCatch);
 
-				this.updateOriginRefs(account);
 				this.accountsForPotentialDuplicatesCheck.push(account);
 			},
 			onUncache: this.cleanAccountUpLocks,
@@ -137,7 +145,6 @@ export class AdminService {
 					oldAccount.supporterFlags = undefined;
 				}
 
-				this.updateOriginRefs(oldAccount);
 				this.accountsForPotentialDuplicatesCheck.push(oldAccount);
 			},
 			onAddedOrUpdated: () => {
@@ -147,7 +154,6 @@ export class AdminService {
 			onDelete: account => {
 				this.cleanAccountUpLocks(account);
 				account.origins = [];
-				this.updateOriginRefs(account);
 				this.accountDeleted.next(account);
 			},
 			onFinished: () => {
@@ -163,6 +169,25 @@ export class AdminService {
 				({ _id, updatedAt, ip, country, mute, shadow, ban, accountsCount: accounts ? accounts.length : 0 }),
 			onAdd: origin => {
 				origin.accounts = [];
+				getAccountsFromOrigin(origin).then(accounts => {
+					origin.accounts = accounts as Account[];
+					for (const account of accounts) {
+						addOrignToAccount(account as Account, origin);
+					}
+				});
+			},
+			onUpdate: (_origin, newOrigin) => {
+				newOrigin.accounts = [];
+				getAccountsFromOrigin(newOrigin).then(acc => {
+					newOrigin.accounts = acc as Account[];
+				});
+			},
+			onDelete: origin => {
+				if (origin.accounts) {
+					for (const account of origin.accounts) {
+						removeOriginFromAccount(account as Account, origin);
+					}
+				}
 			},
 			onSubscribeToMissing: ip => ({ ip, country: '??' }) as any,
 		}, origin => origin.ip, undefined, (ip: string, fieldsString: string) => {
@@ -184,7 +209,7 @@ export class AdminService {
 			onUpdate: this.createUpdater<Auth>({
 				remove: (account, auth) => removeAuthFromAccount(account, auth) || removeItem(this.unassignedAuths, auth),
 				add: (account, auth) =>
-					account ? addAuthToAccount(account, auth, 'onUpdate') : pushUnique(this.unassignedAuths, auth),
+					account ? addAuthToAccount(account, auth, 'onUpdate') : pushUniq(this.unassignedAuths, auth),
 			}),
 			onDelete: auth => {
 				removeItem(this.unassignedAuths, auth);
@@ -214,7 +239,7 @@ export class AdminService {
 			},
 			onUpdate: this.createUpdater<Character>({
 				remove: (account, pony) => removePonyFromAccount(account, pony) || removeItem(this.unassignedPonies, pony),
-				add: (account, pony) => account ? addPonyToAccount(account, pony) : pushUnique(this.unassignedPonies, pony),
+				add: (account, pony) => account ? addPonyToAccount(account, pony) : pushUniq(this.unassignedPonies, pony),
 			}),
 			onDelete: pony => {
 				removeItem(this.unassignedPonies, pony);
@@ -294,12 +319,9 @@ export class AdminService {
 
 		if (account) {
 			if (ips) {
-				if (remove(account.origins, o => includes(ips, o.ip)).length) {
-					this.updateOriginRefs(account);
-				}
+				remove(account.origins, o => includes(ips, o.ip));
 			} else if (account.origins.length) {
 				account.origins = [];
-				this.updateOriginRefs(account);
 			}
 		}
 	}
@@ -324,8 +346,7 @@ export class AdminService {
 
 		if (account) {
 			if (!account.originsList) {
-				account.originsList = new ObservableList(
-					account.originsRefs!, ({ origin, last }) => ({ ip: origin.ip, country: origin.country, last }));
+				account.originsList = new ObservableList<OriginInfoBase, OriginInfoBase>(account.origins, ({country,ip,last}) => ({ country, ip, last }));
 			}
 
 			return account.originsList.subscribe(listener);
@@ -441,52 +462,13 @@ export class AdminService {
 	private getAccount(id: string | undefined) {
 		return id ? this.accounts.get(id) : undefined;
 	}
-	private async getOrCreateOrigin({ ip, country }: OriginInfo): Promise<Origin> {
-		const origin = await this.origins.get(ip);
-		return origin || this.origins.add({ _id: '', ip, country, accounts: [], updatedAt: new Date(0), createdAt: new Date(0) });
-	}
 	private async assignAccount<T extends { account?: string; }>(item: T, unassigned: T[], action: (account: Account) => void) {
 		const account = await this.getAccount(item.account);
 
 		if (account) {
 			action(account);
 		} else {
-			pushUnique(unassigned, item);
-		}
-	}
-	private async updateOriginRefs(a: Account) {
-		if (a.originsRefs) {
-			for (const o of a.originsRefs) {
-				removeById(o.origin.accounts!, a._id);
-			}
-		}
-
-		const oldOriginRefs = a.originsRefs;
-		a.originsRefs = await Promise.all(a.origins.map(async o => {
-			const origin = await this.getOrCreateOrigin(o);
-			return { origin, last: o.last } as OriginRef;
-		}));
-
-		sort(a.originsRefs, compareOriginRefs);
-
-		for (const o of a.originsRefs) {
-			if (o.origin.accounts && !includes(o.origin.accounts, a)) {
-				o.origin.accounts.push(a);
-			}
-		}
-
-		if (oldOriginRefs) {
-			for (const o of oldOriginRefs) {
-				if (!o.origin._id && o.origin.accounts!.length === 0) {
-					this.origins.removed(o.origin.ip);
-				} else {
-					this.origins.trigger(o.origin.ip, o.origin);
-				}
-			}
-		}
-
-		if (a.originsList) {
-			a.originsList.replace(a.originsRefs);
+			pushUniq(unassigned, item);
 		}
 	}
 	private assignItems<T extends { account?: string; }>(unassigned: T[], push: (account: Account, item: T) => void) {
@@ -524,27 +506,5 @@ export class AdminService {
 				add(newAccount, oldItem);
 			}
 		};
-	}
-}
-
-function findIndexById<U, T extends { _id: U }>(items: T[], id: U): number {
-	for (let i = 0; i < items.length; i++) {
-		if (items[i]._id === id) {
-			return i;
-		}
-	}
-
-	return -1;
-}
-
-function removeById<U, T extends { _id: U }>(items: T[], id: U): T | undefined {
-	const index = findIndexById(items, id);
-
-	if (index !== -1) {
-		const item = items[index];
-		items.splice(index, 1);
-		return item;
-	} else {
-		return undefined;
 	}
 }

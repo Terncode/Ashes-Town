@@ -5,7 +5,7 @@ import { SupporterFlags, BannedMuted, DuplicateResult, DuplicateBase,
 	Duplicate,  ModsEventTypes } from '../interfaces/adminInterfaces';
 import { filterBadWordsPartial } from '../swears';
 import { Router } from '@angular/router';
-import { OriginInfo, OriginRef, Account, AccountBase, NMMEvent, Auth, CustomDocument, IAccount, SuspiciousMessage } from '../interfaces/dbInterfaces';
+import { OriginInfo, Account, AccountBase, NMMEvent, Auth, CustomDocument, IAccount, SuspiciousMessage } from '../interfaces/dbInterfaces';
 import { ModelSubscriber } from '../../components/services/modelSubscriber';
 import { SECOND } from '../constants';
 
@@ -15,8 +15,6 @@ interface UpdatedAt {
 
 export const compareUpdatedAt = (a: UpdatedAt, b: UpdatedAt) => compareDates(a.updatedAt, b.updatedAt);
 export const compareOrigins = (a: OriginInfo, b: OriginInfo) => a.ip.localeCompare(b.ip);
-export const compareOriginRefs = (a: OriginRef, b: OriginRef) =>
-	compareDates(b.last, a.last) || compareOrigins(a.origin, b.origin);
 export const compareByName = <T extends { name: string; }>(a: T, b: T) => (a.name || '').localeCompare(b.name || '');
 export const getId = (item: CustomDocument) => item._id;
 export const tagBad = (s: string) => `<span class='bad'>${s}</span>`;
@@ -144,8 +142,8 @@ export function createDuplicate(account: Account, base: Account): Duplicate {
 	const duplicateEmails = isMatch && account.emails
 		&& account.emails.reduce((sum, e) => sum + (isMatch(e) ? 1 : 0), 0);
 
-	const duplicateOrigins = base.originsRefs && account.originsRefs
-		&& account.originsRefs.reduce((sum, o) => sum + (base.originsRefs!.some(r => o.origin.ip === r.origin.ip) ? 1 : 0), 0);
+	const duplicateOrigins = base.origins && account.origins
+		&& account.origins.reduce((sum, o) => sum + (base.origins!.some(r => o.ip === r.ip) ? 1 : 0), 0);
 
 	const name = account.nameLower !== 'anonymous' && account.nameLower === base.nameLower;
 

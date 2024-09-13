@@ -15,7 +15,8 @@ import {
 	IFriendRequest, IHideRequest, IOrigin, ISession,
 	ISupporterInvite,
 	ISuspiciousMessage,
-	OriginInfo} from '../common/interfaces/dbInterfaces';
+	OriginInfo,
+	OriginInfoBase} from '../common/interfaces/dbInterfaces';
 
 //set('debug', true); // debug mongoose
 
@@ -498,6 +499,10 @@ export async function removeHide(account: IAccount, hideId: string) {
 export async function removeHides(accountId: string, hideId: string) {
 	await HideRequest.deleteOne({ source: accountId, target: hideId }).exec();
 	await HideRequest.deleteOne({ source: hideId, target: accountId }).exec();
+}
+
+export async function getAccountsFromOrigin(origin: OriginInfoBase): Promise<IAccount[]> {
+	return await Account.find({ origins: { $elemMatch: { ip: origin.ip } } }).lean().exec() as IAccount[];
 }
 
 export async function reportSuspiciousMessage(account: string, pony: string, message: string, server: string, map: string, origin?: OriginInfo) {

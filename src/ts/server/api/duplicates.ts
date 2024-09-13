@@ -4,10 +4,10 @@ import {
 } from '../../common/admin/adminUtils';
 import { DuplicatesInfo, DuplicateResult, DuplicateInfoEntry, DuplicateObjectEmail, DuplicateObject, DuplicateObjectAuth } from '../../common/interfaces/adminInterfaces';
 import { HOUR } from '../../common/constants';
-import { Account as DBAccount, Character, Auth, dbCatch } from '../db';
-import { removeItem, includes, flatten, uniqById } from '../../common/utils';
+import { Account as DBAccount, Character, Auth, dbCatch, getAccountsFromOrigin } from '../db';
+import { removeItem, flatten, uniqById } from '../../common/utils';
 import { AdminService } from '../services/adminService';
-import { Account, ICharacter, IAccount, Origin } from '../../common/interfaces/dbInterfaces';
+import { Account, ICharacter, IAccount, OriginInfoBase } from '../../common/interfaces/dbInterfaces';
 import { ObjectId } from 'mongodb';
 import { globalReporter } from '../reporter';
 import { getAccountsByBrowserId, getAccountsByEmailName } from './admin-accounts';
@@ -153,7 +153,6 @@ export async function getAllDuplicatesQuickInfo(service: AdminService, accountId
 
 export async function getAllDuplicatesWithInfo(service: AdminService, accountId: string) {
 	const duplicates = await getAllDuplicates(service, accountId);
-	console.log(duplicates);
 	const accountIds = duplicates.map(x => x.account);
 	const duplicatesInfo = await getDuplicateInfo(accountId, accountIds);
 
@@ -182,8 +181,8 @@ async function getAllDuplicates(service: AdminService, accountId: string): Promi
 				getDuplicatesByNote(account),
 				getDuplicatesByEmail(account),
 				getDuplicatesByBrowserId(account),
+				getDuplicatesOrigins(account),
 			]).then(e => e.flat()),
-			...getDuplicates(account),
 		], acc => acc._id.toString())
 			.filter(a => a._id.toString() !== account._id.toString())
 			.map(a => createDuplicateResult(a, account))
@@ -194,11 +193,10 @@ async function getAllDuplicates(service: AdminService, accountId: string): Promi
 	}
 }
 
-function getDuplicates(account: Account) {
+async function getDuplicatesOrigins(account: Account) {
 	const accounts: Account[] = [];
-	const origins: Origin[] = [];
 	removeItem(accounts, account);
-	collectDuplicatesOrigins(accounts, origins, account, 3);
+	await collectDuplicatesOrigins(accounts, [], account, 3, new Map());
 	return accounts;
 }
 
@@ -232,18 +230,20 @@ function uniqueOtherAccounts(accounts: Account[], exclude: Account) {
 	return uniq(accounts.filter(a => a !== exclude));
 }
 
-function collectDuplicatesOrigins(accounts: Account[], origins: Origin[], account: Account, level: number) {
-	if (level > 0 && !includes(accounts, account)) {
+async function collectDuplicatesOrigins(accounts: Account[], origins: OriginInfoBase[], account: Account, level: number, map: Map<string, Account[]> ) {
+	if (level > 0 && !accounts.some(e => e._id.toString() === account._id.toString())) {
 		accounts.push(account);
-		account.originsRefs!.forEach(o => {
-			if (!includes(origins, o.origin)) {
-				origins.push(o.origin);
-
-				if (o.origin.accounts) {
-					o.origin.accounts.forEach(a => collectDuplicatesOrigins(accounts, origins, a, level - 1));
+		for (const origin of (account.origins || [])) {
+			if (!origins.some(o => o.ip === origin.ip)) {
+				origins.push(origin);
+				let accountsOnOrigin = map.get(origin.ip);
+				if (!accountsOnOrigin) {
+					accountsOnOrigin = await getAccountsFromOrigin(origin) as Account[];
+					map.set(origin.ip, accountsOnOrigin);
 				}
+				accountsOnOrigin.forEach(a => collectDuplicatesOrigins(accounts, origins, a, level - 1, map));
 			}
-		});
+		}
 	}
 }
 

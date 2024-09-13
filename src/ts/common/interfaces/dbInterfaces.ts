@@ -45,7 +45,6 @@ export interface AccountBase<ID> extends TimestampsBase, BannedMuted {
 export interface Account extends AccountBase<string>, CustomDocument {
 	nameLower?: string;
 	auths?: Auth[];
-	originsRefs?: OriginRef[];
 	ignoredByLimit?: number;
 	ignoresLimit?: number;
 	ignoresCount?: number;
@@ -57,7 +56,7 @@ export interface Account extends AccountBase<string>, CustomDocument {
 
 	authsList?: IObservableList<Auth, string>;
 	poniesList?: IObservableList<Character, PonyIdDateName>;
-	originsList?: IObservableList<OriginRef, OriginInfoBase>;
+	originsList?: IObservableList<OriginInfoBase, OriginInfoBase>;
 }
 
 export interface Auth extends AuthBase<string>, CustomDocument {
@@ -77,11 +76,6 @@ export interface SuspiciousMessage extends SuspiciousMessageBase<string>, Custom
 export interface Origin extends OriginBase, CustomDocument {
 	accounts?: Account[];
 	accountsCount?: number;
-}
-
-export interface OriginRef {
-	origin: Origin;
-	last: Date;
 }
 
 export interface NMMEvent extends NMMEventBase<string>, CustomDocument {
