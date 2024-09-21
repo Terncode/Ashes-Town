@@ -425,14 +425,16 @@ if (argv.main) {
 	webpackScript = 'webpack-main';
 }
 
+if (argv.tools) {
+	webpackArgs.push('--env tools');
+}
+
 if (argv.beta) {
 	webpackArgs.push('--env beta');
-	//webpackArgs.push('beta');
 }
 
 if (argv.timing) {
 	webpackArgs.push('--env timing');
-	//webpackArgs.push('timing');
 }
 
 let rspackScript = 'rspack-prod';
@@ -446,9 +448,16 @@ if (argv.main) {
 	rspackScript = 'webpack-main';
 }
 
+if (argv.tools) {
+	rspackArgs.push('--tools');
+}
+
 if (argv.beta) {
 	rspackArgs.push('--env beta');
-	//webpackArgs.push('beta');
+}
+
+if (argv.beta) {
+	rspackArgs.push('--env beta');
 }
 
 if (argv.timing) {
