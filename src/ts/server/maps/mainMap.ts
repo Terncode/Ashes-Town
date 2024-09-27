@@ -10891,7 +10891,7 @@ export function createMainMap(world: World): ServerMap {
 	const spawnableRaider2: AutoSpawnable = {
 		spawnables: [
 			//fire
-			{ name: 'Fire Quartz', info: 'JBheMzP/xGIX/+C0tP//a7P/51WG/8g2UP/ALi7/RwAA//+lAP//qBb/lUBp/yseIf8oFRX/JwgI/0w6Ov9FFhb/awAA/zQUFP9MJSX/////AG8tLf9IKir/Tx4e/29vbwDvhLMIVBTAAUUIBAHlAAn/wABwABw4mBCmP9SQhi9AKAOgxSfIAAJglAEUvQoAZhQA3CAI5/FBJAKGENMxj+AojKfEAGywhD8AIEANoEANgIA0zGP4AAJoCFYpW15sYwA=' }
+			{ name: 'Fire Quartz', info: 'KBheMzP/xGIX/+C0tP//a7P/51WG/8g2UP/ALi7/RwAA//+lAP//qBb/lUBp/yseIf8oFRX/JwgI/0w6Ov9FFhb/awAA/zQUFP9MJSX/////AG8tLf9IKir/Tx4e/29vbwDvhLMIVBTAAUUIBAHlAAT/4AAcAAOHCYEKY/1IiBil9AEwOgxfIAAEwSgBFL0MADMKADcIARz+KBJAKGEGmYx/AKIynxAA2WEIfgBAgA2gQAbAQA0zGP4AAE0AhWKVtebGMAA=' }
 		],
 		doNotDespawn: true,
 		spawnSafe: point(10.5, 117),
@@ -10943,7 +10943,7 @@ export function createMainMap(world: World): ServerMap {
 	const spawnableRaider6: AutoSpawnable = {
 		spawnables: [
 			//goth
-			{ name: 'Skullface', info: 'JBSBfIP/e0O3/62XxP/5q6v/wrnG/7Gtsv+Wlpb/SCgo/25XV//g1N//KSAu//+lAP8gGyT/ODBA/ysiNP/Ov9b/3dTg/52Zn/////9b////AOoKmwBUEcAAaAgEMAAEygAT8EAhTRwmB0JVHABcmAYwAkAAGAkQEa6FCRzYYKDWuggoNc5ChQc18GAYBsLCEIcKDWuACAChGQUEEjXiDADkIAHAgAAxAGYTnOgA' }
+			{ name: 'Skullface', info: 'KBSBfIP/e0O3/62XxP/5q6v/wrnG/7Gtsv+Wlpb/SCgo/25XV//g1N//KSAu//+lAP8gGyT/ODBA/ysiNP/Ov9b/3dTg/52Zn/////9b////AOoKmwBUEcAAaAgEMAAEygAJ+CAIU0cEwOhKo4AFyYAxgAkAADASIBGuhQSObDgoNa6CBQa5yFBQc18GAMAbCwhCHBQa1wAQAKEZBQQJGvEGADkIADgQAAMQAzCc50AA' }
 		],
 		doNotDespawn: true,
 		spawnSafe: point(10.5, 117),

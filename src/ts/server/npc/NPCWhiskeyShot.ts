@@ -14,8 +14,8 @@ import { random } from '../../common/utils';
 import { Holiday } from '../../common/interfaces/commonInterfaces';
 
 const NPC_NAME = 'Whiskey Shot';
-const NPC_INFO_DEFAULT = 'IBjUroJcOSrm2cSij0UiIiKUNzdzJyd8KyuGNDR6LS3f2cXPx63KwqjDup+ckW07OztORj+DNxvXrSRMTExhXlJHQDpCOzXGrk93pKQAUhAIAyAAV6ACf/AAOAAcIAG3RIHQbwhMUmV8EAwEEJCr4QaAtjXPD/GAEMUARoREJLn4YSLo1CEFG1+IAc+Xj+A=';
-const NPC_INFO_XMAS_NEWYEAR = 'IBbUroJcOSrm2cSij0UiIiKUNzdzJyd8KyuGNDR6LS3l5eWpDg7f2cXPx607OztORj+DNxvXrSRMTExhXlJHQDrGrk93pKQAUhAIAyAAV6ACf/AAOAAcIAG3RIHQbwhMUmV8EAwjhkFsYz5BCQreEEjXcYAPxQBChEQi2XhhI2bQIQS1xADnzbfwAA==';
+const NPC_INFO_DEFAULT = 'KBXUroL/XDkq/+bZxP+ij0X/IiIi/5Q3N/9zJyf/fCsr/4Y0NP96LS3//6UA/9/Zxf/Px63/Ozs7/05GP/+DNxv/160k/0xMTP9hXlL/R0A6/8auT/93pKQAUhAIAyAAXKAAn/wAA4AAcEABs6EgdBvBBMUmV8CANAAAuCBBIVnBAkY3hwAdhQAfQQiEGR8GCRkmYQQJaYgAc+ZX+AACAABdAADA';
+const NPC_INFO_XMAS_NEWYEAR = 'KBfUroL/XDkq/+bZxP+ij0X/IiIi/5Q3N/9zJyf/fCsr/4Y0NP96LS3//6UA/+Xl5f+pDg7/39nF/8/Hrf87Ozv/TkY//4M3G//XrST/TExM/2FeUv9HQDr/xq5P/3ekpABSEAgDIABcoACf/AADgABwQAGzoSB0G8EExSZXwIA0AAC5DgyDGtb8gQSFdwQJHP4cAIYUAI0EIhJ0/BgkdRqEECW2IAHPnX/gAAgAAXQAAwA=';
 
 const bartenderDialogue: Dialogue[] = [
 	{ message: DefinedLocalization.define({ default : 'Welcome to the Chipped Hoof!', ru: 'Добро пожаловать в Chipped Hoof!'}), type: MessageType.NPC },
