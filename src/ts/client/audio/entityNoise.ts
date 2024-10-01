@@ -28,12 +28,18 @@ export class EntityNoise {
 		'walkingMoving_playerWalkingGrassClip',
 		'walkingMoving_playerWalkingGrassClop'
 	];
-	private readonly sandSounds: Playable[] =  [];
+	private readonly sandSounds: Playable[] =  [
+		'walkingMoving_playerWalkingSandClip',
+		'walkingMoving_playerWalkingSandClop'
+	];
 	private readonly stoneSounds: Playable[] = [
 		'walkingMoving_playerWalkingHardSurfaceClip',
 		'walkingMoving_playerWalkingHardSurfaceClop'
 	];
-	private readonly woodSounds: Playable[] =  [];
+	private readonly woodSounds: Playable[] =  [
+		'walkingMoving_playerWalkingWoodClip',
+		'walkingMoving_playerWalkingWoodClop'
+	];
 	private readonly snowSounds: Playable[] =  [];
 
 	private last = new Map<Entity, LastFrame>();
