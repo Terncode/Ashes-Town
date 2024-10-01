@@ -279,7 +279,7 @@ export class ToolsEntity implements OnInit {
 	readonly crosshairsIcon = faCrosshairs;
 	readonly plusIcon = faPlus;
 	readonly mixColliders = COLLIDERS_MIXS;
-    readonly selectedCollider = COLLIDERS_MIXS[0].name;
+    selectedCollider = COLLIDERS_MIXS[0].name;
 	readonly clipboardIcon = faClipboard;
 	colliderChangeable: CollidersChangable[] = [];
 	@ViewChild('canvas', { static: true }) canvas!: ElementRef;

@@ -1,6 +1,35 @@
-#### v9.99.9 01-01-2111
+#### v9.9.9 9-9-9999
+- Fixed issues with 3 pairs of glasses / added 2 missing patterns for each of 3 types of glasses
+
+#### v1.26.7 09-09-2024
+- Added 36 new manes
+- Added 21 new back manes
+- Added 14 new tails
+- Added 14 new face patterns
+- Added 7 new horns
+- Added 2 new neck accessories
+- Added 1 new head accessory
+- Added 1 new front leg accessory
+- Added 2 new back leg accessories
+- Added new griffon beak
+- Added various patterns:
+<br>— Head accessories 18, 46, 49, 51, 52
+<br>— Mask 1
+<br>— Bat, pegasus and griffon wings
+<br>— Face accessory 1-4, 11, 12, 14, 25-31
+<br>— Neck accessories 4, 5, 13, 19, 20, 25, 26
+<br>— Chest accessories 2, 6, 7, 8, 10
+<br>— Shirt sleeves 1, 2, 5-7
+- Enabled Facebook as sign-up option
+- Enabled Steam as sign-in option
+- Updated many mane patterns
+- Updated many back mane patterns
+- Updated many tail patterns
+- Updated the help/about pages
+- Reduced Discord sign-up limit from 3 months to 2 weeks
 - Fixed floating ear accessories for some ears
 - Fixed visual issues with battle saddles
+- Optimized server performance
 
 #### v1.26.6 06-16-2024
 - Added 3 new manes

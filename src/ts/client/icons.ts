@@ -167,6 +167,7 @@ import {
 	faAmilia,
 	faYandexInternational,
 	faDiscord,
+	faSteam
 } from '../generated/fa-icons';
 
 export {
@@ -174,7 +175,8 @@ export {
 	faTwitter,
 	faTumblr,
 	faGithub,
-	faDiscord
+	faDiscord,
+	faSteam
 } from '../generated/fa-icons';
 
 export const partyLeaderIcon = faCrown;
@@ -193,7 +195,8 @@ export const oauthIcons: { [key: string]: any; } = {
 	github: faGithub,
 	vkontakte: faVk,
 	google: faGoogle,
-	discord: faDiscord
+	discord: faDiscord,
+	steam: faSteam
 };
 
 export const uaIcons: { [key: string]: any; } = {

@@ -1,6 +1,6 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { lastValueFrom, Observable } from 'rxjs';
-import { Point, Rect, Entity, Dict, AccountData } from './interfaces/interfaces';
+import { Point, Rect, Entity, Dict, AccountData, PrimitiveValues } from './interfaces/interfaces';
 import { tileWidth, tileHeight, SECOND, MINUTE, HOUR, DAY } from './constants';
 import { ACCESS_ERROR, NOT_FOUND_ERROR, OFFLINE_ERROR, PROTECTION_ERROR } from './errors';
 import * as moment from 'moment';
@@ -398,6 +398,16 @@ export function removeById<U, T extends { id: U }>(items: T[], id: U): T | undef
 	} else {
 		return undefined;
 	}
+}
+
+export function uniqById<T>(array: T[], uniqueKey: (self: T) => PrimitiveValues) {
+	const seen = new Set<PrimitiveValues>();
+	return array.filter(item => {
+		const id = uniqueKey(item);
+	  const isDuplicate = seen.has(id);
+	  seen.add(id);
+	  return !isDuplicate;
+	});
 }
 
 export function arraysEqual<T>(a: T[], b: T[]): boolean {

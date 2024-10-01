@@ -2924,3 +2924,5 @@ export interface TimestampData<T> {
 	date: string;
 	data: T;
 }
+
+export type PrimitiveValues = string | number | symbol | boolean;

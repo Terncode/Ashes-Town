@@ -48,7 +48,8 @@ const mergedBodyExtras = (sprites.bodyExtrasFront[1], sprites.bodyExtrasOptional
 const horns = addTitles(sprites.horns, [
 	'None', 'Unicorn horn', 'Short unicorn horn', 'Curved unicorn horn', 'Tiny deer antlers',
 	'Short deer antlers', 'Medium deer antlers', 'Large deer antlers', 'Reindeer antlers', 'Goat horns',
-	'Ram horns', 'Buffalo horns', 'Moose antlers', 'Bug antenna', 'Long unicorn horn', 'Ram horns', 'Barbed horns', 'Kirin horn',
+	'Ram horns', 'Buffalo horns', 'Moose antlers', 'Bug antenna', 'Long unicorn horn', 'Ram horns', 'Barbed horns', 'Kirin horn (1)',
+	'Kirin horn (2)', 'Kirin horn (3)', ' Large kirin horn', 'Caribon antlers', 'Fallow antlers', 'Elk antlers', 'Large moose antlers'
 ]);
 
 const wings = addTitles(sprites.wings[0]!, [
@@ -56,7 +57,7 @@ const wings = addTitles(sprites.wings[0]!, [
 ]);
 
 const ears = addTitles(sprites.ears, [
-	'Regular ears', 'Fluffy ears', 'Long feathered ears', 'Bug ears', 'Short feathered ears', 'Deer ears',
+	'Regular ears', 'Fluffy ears', 'Long feathered ears', 'Bug ears', 'Short feathered ears', 'Deer ears', 'Torn regular ears', 'Torn fluffy ears', 'Cut regular ears', 'Torn feathered ears', 'Torn bug ears', 'Torn short feathered ears', 'Torn deer ears', 'Ripped feather', 'Folded ears'
 ]);
 
 const noses = addTitles(sprites.noses[0], ['Pony muzzle', 'Gryphon beak', 'Deer nose', 'Canine muzzle']);

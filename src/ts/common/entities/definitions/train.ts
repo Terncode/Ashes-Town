@@ -61,7 +61,7 @@ export const buildingTrainStationMain2 = doodad(n('buildingTrainStationMain2'), 
 export const buildingTrainStationMain3 = doodad(n('buildingTrainStationMain3'), sprites.building_trainstation_main3, 2, 134, 0, mixFlags(EntityFlags.SeeThrough));
 export const buildingTrainStationMain4 = doodad(n('buildingTrainStationMain4'), sprites.building_trainstation_main4, 2, 134, 0, mixFlags(EntityFlags.SeeThrough));
 export const buildingTrainStationFront = doodad(n('buildingTrainStationFront'), sprites.building_trainstation_front, 45, 114, 0, mixFlags(EntityFlags.SeeThrough), mixColliderRect(-16, -46, 33, 49));
-export const buildingTrainStationAd = doodad(n('buildingTrainStationAd'), sprites.building_trainstation_metalad, 18, 45, 0, mixFlags(EntityFlags.SeeThrough));
+export const buildingTrainStationAd = doodad(n('buildingTrainStationAd'), sprites.building_trainstation_metalad, 18, 45, 0, mixFlags(EntityFlags.SeeThrough), mixColliderRect(-25, -2, 50, 4));
 
 export const buildingTrainMain = doodad(n('buildingTrainMain'), sprites.building_train_trainMain, 122, 111, 0,
 	mixColliders(

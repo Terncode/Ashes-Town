@@ -481,7 +481,7 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	}
 	@Method({ promise: true })
 	async getAccountsByEmails(emails: string[]) {
-		return getAccountsByEmails(this.adminService, emails);
+		return getAccountsByEmails(emails);
 	}
 	@Method({ promise: true })
 	async getAccountsByOrigin(ip: string) {

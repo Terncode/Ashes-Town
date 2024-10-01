@@ -24,6 +24,18 @@ export const lHelpTab1Issues = DefinedLocalization.define({
 	default: 'Common issues',
 	ru: 'Общие проблемы'
 });
+export const lHelpTab1TechnicalSupport = DefinedLocalization.define({
+	default: 'Technical Support',
+	ru: 'Техническая Поддержка'
+});
+export const lHelpTab1PlayerReport = DefinedLocalization.define({
+	default: 'Player Report',
+	ru: 'Сообщить об Игроке'
+});
+export const lHelpTab1AdminLegal = DefinedLocalization.define({
+	default: 'Administrative and Legal',
+	ru: 'Административно-Правовую'
+});
 export const lHelpTab1Tech = DefinedLocalization.define({
 	default: 'Technology',
 	ru: 'Технологии'
@@ -220,6 +232,10 @@ export const lTechHold = DefinedLocalization.define({
 	default: 'Hold',
 	ru: 'Удерживайте'
 });
+export const lTechTo = DefinedLocalization.define({
+	default: 'to',
+	ru: 'до'
+});
 //export const lTechComm = DefinedLocalization.define({
 //	default: 'Command',
 //	ru: '3333333333333'
@@ -232,29 +248,37 @@ export const lContact1 = DefinedLocalization.define({
 	default: 'For technical issues, see the',
 	ru: 'Если у вас возникли тех. проблемы, поищите её в секции'
 });
-export const lContact2 = DefinedLocalization.define({
-	default: ' section. If it doesn\'t solve your problem, send an email to',
+export const lContact1a = DefinedLocalization.define({
+	default: ' section. If you cannot find a solution that solves your problem send an email to',
 	ru: '. Если это не решило вашу проблему, отправьте сообщение на почту'
 });
+export const lContact1b = DefinedLocalization.define({
+	default: 'or for quicker response times join the Discord and submit a',
+	ru: 'или для более быстрого ответа присоединитесь к Discord и откройте заявку на тему'
+});
+export const lContact1c = DefinedLocalization.define({
+	default: 'ticket through the contact channel.',
+	ru: 'через контактный канал.'
+});
+export const lContact2 = DefinedLocalization.define({
+	default: 'To report a player for breaking the rules please join the Discord and submit a',
+	ru: 'Чтобы сообщить об игроке за нарушение правил, присоединитесь к Discord и откройте заявку на тему'
+});
+export const lContact2a = DefinedLocalization.define({
+	default: 'ticket through the contact channel.',
+	ru: 'через контактный канал.'
+});
 export const lContact3 = DefinedLocalization.define({
-	default: 'or message',
-	ru: 'или напишите'
+	default: 'For legal issues or inquiries about the law regarding the game, please submit a',
+	ru: 'О правовых вопросах или запросах связанных с законами, откройте'
 });
-export const lContact4 = DefinedLocalization.define({
-	default: 'For administrative issues message',
-	ru: 'По административным вопросам напишите '
+export const lContact3a = DefinedLocalization.define({
+	default: 'ticket on Discord through the contact channel or send an email to ',
+	ru: 'тему заявки в Discord через контактный канал или отправьте электронное письмо на адрес'
 });
-export const lContact5 = DefinedLocalization.define({
-	default: 'To report a player send a message to',
-	ru: 'Чтобы пожаловаться на игрока, напишите'
-});
-export const lContact6 = DefinedLocalization.define({
-	default: 'For legal issues or inquiries about the law regarding the game, please message',
-	ru: 'О правовых вопросах или запросах связанных с законами, напишите'
-});
-export const lContact7 = DefinedLocalization.define({
-	default: 'or send an email to',
-	ru: 'или отправьте сообщение на'
+export const lContactExtraRU = DefinedLocalization.define({
+	default: ' ',
+	ru: 'Все заявки составляются в англоязычном Discord-сервере, и должны быть написаны на английском языке.'
 });
 
 export const lGameInv1 = DefinedLocalization.define({
@@ -741,226 +765,352 @@ export const lEmoji2 = DefinedLocalization.define({
 //!TODO сделать две вкладки для пк/мобильных устройств
 //export const lControl1 = DefinedLocalization.define({
 //	default: 'combat',
-//	ru: '3333333333333333333'
+//	ru: 'боёвка'
 //});
 //export const lControl2 = DefinedLocalization.define({
 //	default: 'melee attack',
-//	ru: '3333333333333333333'
+//	ru: 'ближний бой'
 //});
 //export const lControl3 = DefinedLocalization.define({
 //	default: ' you must have to hold a melee weapon in order to do that',
-//	ru: '3333333333333333333'
+//	ru: ', для этого вы должны держать оружие ближнего боя'
 //});
 //export const lControl4 = DefinedLocalization.define({
 //	default: 'inventory',
-//	ru: '3333333333333333333'
+//	ru: 'инвентарь'
 //});
 //export const lControl5 = DefinedLocalization.define({
 //	default: 'switch between inventory and actions',
-//	ru: '3333333333333333333'
+//	ru: 'переключаться между инвентарём и действиями'
 //});
 //export const lControl6 = DefinedLocalization.define({
 //	default: 'or press on an arrow icon in the bottom left',
-//	ru: '3333333333333333333'
+//	ru: 'или нажмите на иконку стрелочки снизу слева'
 //});
 //export const lControl7 = DefinedLocalization.define({
 //	default: 'movement',
-//	ru: '3333333333333333333'
+//	ru: 'передвижение'
 //});
 //export const lControl7 = DefinedLocalization.define({
 //	default: 'touch and drag to move',
-//	ru: '3333333333333333333'
+//	ru: 'или зажмите и удерживайте чтобы передвигаться'
 //});
 //export const lControl8 = DefinedLocalization.define({
 //	default: 'to walk slowly',
-//	ru: '3333333333333333333'
+//	ru: 'чтобы идти медленной походкой'
 //});
 //export const lControl9 = DefinedLocalization.define({
-//	default: 'double-press one of the movement keys to sprint (Quick sprint must be enabled in the settings)',
-//	ru: '3333333333333333333'
+//	default: 'double-press one of the movement keys to sprint ("Quick sprint" must be enabled in the settings)',
+//	ru: 'быстро нажмите клавишу передвижения чтобы спринтить ("Быстрый спринт" должен быть включён в настройках)'
 //});
 //export const lControl10 = DefinedLocalization.define({
 //	default: 'stable elevators',
-//	ru: '3333333333333333333'
+//	ru: 'лифты Стойла'
 //});
 //export const lControl11 = DefinedLocalization.define({
 //	default: 'to switch between selected floor',
-//	ru: '3333333333333333333'
+//	ru: 'чтобы менять выбранный этаж'
 //});
 //export const lControl12 = DefinedLocalization.define({
 //	default: 'to go to selected floor',
-//	ru: '3333333333333333333'
+//	ru: 'перейти на выбранный этаж'
 //});
 //export const lControl13 = DefinedLocalization.define({
 //	default: 'chat',
-//	ru: '3333333333333333333'
+//	ru: 'чат'
 //});
 //export const lControl14 = DefinedLocalization.define({
 //	default: 'to open chat box and send a message ',
-//	ru: '3333333333333333333'
+//	ru: 'чтобы открыть окно чата и отправить сообщение'
 //});
 //export const lControl15 = DefinedLocalization.define({
 //	default: 'to cancel the message',
-//	ru: '3333333333333333333'
+//	ru: 'чтобы отменить сообщение'
 //});
 //export const lControl16 = DefinedLocalization.define({
 //	default: 'Use keys from',
-//	ru: '3333333333333333333'
+//	ru: 'Используйте клавиши от'
 //});
 //export const lControl17 = DefinedLocalization.define({
 //	default: 'to change eye direction',
-//	ru: '3333333333333333333'
+//	ru: 'чтобы сменить направление взгляда'
 //});
 //export const lControl18 = DefinedLocalization.define({
 //	default: 'to toggle tears',
-//	ru: '3333333333333333333'
+//	ru: 'для слёз'
 //});
 //export const lControl19 = DefinedLocalization.define({
 //	default: 'to toggle crying ',
-//	ru: '3333333333333333333'
+//	ru: 'для рёва'
 //});
 //export const lControl20 = DefinedLocalization.define({
 //	default: 'to toggle sleeping ',
-//	ru: '3333333333333333333'
+//	ru: 'для сна'
 //});
 //export const lControl21 = DefinedLocalization.define({
 //	default: 'to toggle blush ',
-//	ru: '3333333333333333333'
+//	ru: 'для румянца'
 //});
 //export const lControl22 = DefinedLocalization.define({
 //	default: 'to toggle hearts',
-//	ru: '3333333333333333333'
+//	ru: 'для сердечек'
 //});
 //export const lControl23 = DefinedLocalization.define({
 //	default: 'to be able to click on ground and items behind other players',
-//	ru: '3333333333333333333'
+//	ru: 'чтобы кликать по земле и предметам за другими игроками'
 //});
 //export const lControl24 = DefinedLocalization.define({
 //	default: 'boop',
-//	ru: '3333333333333333333'
+//	ru: 'буп'
 //});
 //export const lControl25 = DefinedLocalization.define({
 //	default: 'two finger tap',
-//	ru: '3333333333333333333'
+//	ru: 'двойное нажатие пальцем'
 //});
 //export const lControl26 = DefinedLocalization.define({
 //	default: 'interact',
-//	ru: '3333333333333333333'
+//	ru: 'взаимодействовать'
 //});
 //export const lControl27 = DefinedLocalization.define({
 //	default: 'use item/weapon',
-//	ru: '3333333333333333333'
+//	ru: 'использовать предмет/оружие'
 //});
 //export const lControl28 = DefinedLocalization.define({
 //	default: 'land',
-//	ru: '3333333333333333333'
+//	ru: 'приземлиться'
 //});
 //export const lControl29 = DefinedLocalization.define({
 //	default: 'sit down',
-//	ru: '3333333333333333333'
+//	ru: 'сесть'
 //});
 //export const lControl30 = DefinedLocalization.define({
 //	default: 'lie down',
-//	ru: '3333333333333333333'
+//	ru: 'лечь'
+//});
+
+//export const lControl31 = DefinedLocalization.define({
+//	default: 'turn head',
+//	ru: 'повернуть голову'
+//});
+//export const lControl32 = DefinedLocalization.define({
+//	default: 'zoom in / out',
+//	ru: 'приблизить / отдалить'
+//});
+//export const lControl33 = DefinedLocalization.define({
+//	default: 'undo map edit',
+//	ru: 'отменить изменение карты'
+//});
+//export const lControl34 = DefinedLocalization.define({
+//	default: 'redo map edit',
+//	ru: 'вернуть изменение карты'
+//});
+//export const lControl35 = DefinedLocalization.define({
+//	default: 'toggle floor (shovel) tool',
+//	ru: 'инструмент ред. пола (лопата)'
+//});
+//export const lControl36 = DefinedLocalization.define({
+//	default: 'toggle place (hammer) tool',
+//	ru: 'инструмент установки предметов (молоток)'
+//});
+//export const lControl37 = DefinedLocalization.define({
+//	default: 'toggle remove (broom) tool',
+//	ru: 'инструмент удаления предметов (метла)'
+//});
+//export const lControl38 = DefinedLocalization.define({
+//	default: 'toggle between move (crowbar) and clone (wand) tools',
+//	ru: 'сменить инструмент передвижения (лом) и клонирования (волшеб. палочка) предметов'
+//});
+//export const lControl39 = DefinedLocalization.define({
+//	default: 'toggle wall (saw) tool',
+//	ru: 'инструмент ред. стен (пила)'
+//});
+//export const lControl40 = DefinedLocalization.define({
+//	default: 'hide all text',
+//	ru: 'скрыть весь чат'
+//});
+//export const lControl41 = DefinedLocalization.define({
+//	default: 'hide public chat',
+//	ru: 'скрыть публичный чат'
+//});
+//export const lControl42 = DefinedLocalization.define({
+//	default: 'see through objects',
+//	ru: 'видеть сквозь объекты'
+//});
+//export const lControl43 = DefinedLocalization.define({
+//	default: 'hide in game-ui',
+//	ru: 'скрыть интерфейс'
+//});
+//export const lControl44 = DefinedLocalization.define({
+//	default: 'toggle double click/tap to look',
+//	ru: 'вкл/выкл двойное нажатие для изменения взгляда'
+//});
+//export const lControl45 = DefinedLocalization.define({
+//	default: 'toggle brighter darkness',
+//	ru: 'вкл/выкл светлую тьму'
+//});
+//export const lControl46 = DefinedLocalization.define({
+//	default: 'fullscreen',
+//	ru: 'полный экран'
 //});
 //!TODO убрать ненужные элементы
 //export const lIssues1 = DefinedLocalization.define({
-//	default: '22222222222222',
+//	default: 'Space bar is causing some of the in-game GUI to open instead of sprinting',
 //	ru: '3333333333333333333'
 //});
 //export const lIssues2 = DefinedLocalization.define({
-//	default: '22222222222222',
+//	default: 'This is a known issue on Firefox. Please use Edge or Chrome, as this is not present on those browsers. You may also use "R" or double-press to sprint. ',
 //	ru: '3333333333333333333'
 //});
 //export const lIssues3 = DefinedLocalization.define({
-//	default: '22222222222222',
+//	default: 'I don't see all of the drunk/drug effects!',
 //	ru: '3333333333333333333'
 //});
 //export const lIssues4 = DefinedLocalization.define({
-//	default: '22222222222222',
+//	default: 'Firefox does not fully support these effects. Please use Edge or Chrome, as this issue is not present those browsers. Otherwise, you may try to enable "Force screen effects" option in Settings. ',
 //	ru: '3333333333333333333'
 //});
 //export const lIssues5 = DefinedLocalization.define({
-//	default: '22222222222222',
+//	default: 'I can't place any campfires! What gives?',
 //	ru: '3333333333333333333'
 //});
 //export const lIssues6 = DefinedLocalization.define({
-//	default: '22222222222222',
+//	default: 'Campfires cannot be placed around other campfires, or on top of other objects such as trees or bushes. On mobile this can be a bit tricky, and will be improved in the future! ',
 //	ru: '3333333333333333333'
 //});
 //export const lIssues7 = DefinedLocalization.define({
-//	default: '22222222222222',
+//	default: 'Keys stuck when using iPad keyboard',
 //	ru: '3333333333333333333'
 //});
 //export const lIssues8 = DefinedLocalization.define({
-//	default: '22222222222222',
+//	default: 'Due to a bug on iOS system some keys will get stuck occasionally, when the key gets stuck just press it again to unstuck it. We recommend you use arrow keys for movement as those keys do not get stuck.',
 //	ru: '3333333333333333333'
 //});
 //export const lIssues9 = DefinedLocalization.define({
-//	default: '22222222222222',
+//	default: 'Other players can't see my messages',
 //	ru: '3333333333333333333'
 //});
 //export const lIssues10 = DefinedLocalization.define({
-//	default: '22222222222222',
+//	default: 'This happens when you get temporarily muted for breaking the rules. This typically takes from a few hours to a few days depending on severity and frequency of the violation. Avoid breaking the rules to prevent this from happening in the future. ',
 //	ru: '3333333333333333333'
 //});
 //export const lIssues11 = DefinedLocalization.define({
-//	default: '22222222222222',
+//	default: 'Page not loading or stuck updating',
 //	ru: '3333333333333333333'
 //});
 //export const lIssues12 = DefinedLocalization.define({
-//	default: '22222222222222',
+//	default: 'Try reloading, visiting the',
 //	ru: '3333333333333333333'
 //});
 //export const lIssues13 = DefinedLocalization.define({
-//	default: '22222222222222',
-//	ru: '3333333333333333333'
+//	default: 'reset page',
+//	ru: 'or clearing your browser data. If that doesn't help you should check if any of the extensions are causing the issue, you can check that by using incognito mode of your browser. '
 //});
 //export const lIssues14 = DefinedLocalization.define({
-//	default: '22222222222222',
+//	default: 'Mobile keyboard is covering the chat box when the game is installed on mobile device',
 //	ru: '3333333333333333333'
 //});
 //export const lIssues15 = DefinedLocalization.define({
-//	default: '22222222222222',
+//	default: 'Try re-installing the game. ',
 //	ru: '3333333333333333333'
 //});
 //export const lIssues16 = DefinedLocalization.define({
-//	default: '22222222222222',
+//	default: 'Screen black or blinking after joining the game',
 //	ru: '3333333333333333333'
 //});
 //export const lIssues17 = DefinedLocalization.define({
-//	default: '22222222222222',
+//	default: 'This is usually caused by outdated graphics drivers or browser. Check if your browser is up to date and check if there are new updates for your graphics driver or your device. If your browser is already up to date, try installing different browser. We recommend using Chrome or Firefox. If other workarounds didn't help, switching Graphics Quality to Low usually works. You'll find that option in the game settings. After switching to Low, it might take a minute for the screen to stop glitching. ',
 //	ru: '3333333333333333333'
 //});
 //export const lIssues18 = DefinedLocalization.define({
-//	default: '22222222222222',
+//	default: 'Graphical glitches, disappearing objects',
 //	ru: '3333333333333333333'
 //});
 //export const lIssues19 = DefinedLocalization.define({
-//	default: '22222222222222',
+//	default: 'Drunk effects not working or causing graphical issues',
 //	ru: '3333333333333333333'
 //});
 //export const lIssues20 = DefinedLocalization.define({
-//	default: '22222222222222',
+//	default: 'This is a known issue with Firefox. Either try enabling hardware acceleration by typing',
 //	ru: '3333333333333333333'
 //});
 //export const lIssues21 = DefinedLocalization.define({
-//	default: '22222222222222',
+//	default: 'about-config',
 //	ru: '3333333333333333333'
 //});
 //export const lIssues22 = DefinedLocalization.define({
-//	default: '22222222222222',
+//	default: 'the search for',
 //	ru: '3333333333333333333'
 //});
 //export const lIssues23 = DefinedLocalization.define({
-//	default: '22222222222222',
+//	default: 'and set the value from',
 //	ru: '3333333333333333333'
 //});
 //export const lIssues24 = DefinedLocalization.define({
-//	default: '22222222222222',
+//	default: 'to',
 //	ru: '3333333333333333333'
 //});
 //export const lIssues25 = DefinedLocalization.define({
+//	default: 'If the above doesn't solve your issue, then as a last resort try switching to another browser, like Chrome or Edge. ',
+//	ru: '3333333333333333333'
+//});
+
+//export const lIssues25 = DefinedLocalization.define({
+//	default: 'Cannot connect to the game',
+//	ru: '3333333333333333333'
+//});
+//export const lIssues26 = DefinedLocalization.define({
+//	default: 'This can be caused by outdated browser or network issues. Try updating your browser or installing a different one, see previous points for more info. Connection issue might also be a result of our DDOS protection service, reloading the page and trying again should solve the issue in that case. ',
+//	ru: '3333333333333333333'
+//});
+//export const lIssues27 = DefinedLocalization.define({
+//	default: 'Game slow or stuttering',
+//	ru: '3333333333333333333'
+//});
+//export const lIssues28 = DefinedLocalization.define({
+//	default: 'This can be caused by outdated browser or some browser extensions. Adblock extension on Chrome browser is known to cause stuttering in the game, make sure to disable it to avoid any issues. Other similar extensions may also cause slowdowns and stuttering in the game. Firefox is known to have issues with stuttering, we recommend using Chrome or Edge browsers for best performance. ',
+//	ru: '3333333333333333333'
+//});
+//export const lIssues29 = DefinedLocalization.define({
+//	default: 'Where is the export button?',
+//	ru: '3333333333333333333'
+//});
+//export const lIssues30 = DefinedLocalization.define({
+//	default: 'Character export is restricted to Tier 0 supporters and higher. ',
+//	ru: '3333333333333333333'
+//});
+//export const lIssues31 = DefinedLocalization.define({
+//	default: 'Why can't I import a character file?',
+//	ru: '3333333333333333333'
+//});
+//export const lIssues32 = DefinedLocalization.define({
+//	default: 'We have restricted imports to only accept files that were exported from our server. This is to prevent other customs exports from being corrupted or causing issues with our server. We're sorry for the inconvenience. ',
+//	ru: '3333333333333333333'
+//});
+//export const lIssues33 = DefinedLocalization.define({
+//	default: 'Why can't I create multiple accounts',
+//	ru: '3333333333333333333'
+//});
+//export const lIssues34 = DefinedLocalization.define({
+//	default: 'This restriction is in place to protect you and the game itself from other players in the game. Allowing multiple accounts for single person invalidates ignore and hide systems that allow you to ignore and hide other players that are harassing or bothering you in any way. It also invalidates mute and ban system that is in place to protect you from players breaking the game rules to bother or harass others. Allowing use of multiple accounts at the same time would dramatically increase load on the server and potentially make the game unplayable and laggy for everyone else. Increased amount of player characters in the game would also reduce rendering performance on slower computers, especially on mobile devices to the point when a lot of players wouldn't be able to play the game anymore. Use of multiple accounts also invalidates any limits (like character limit) that we put on the accounts. The limits are in place to prevent large amount of players that we have at the moment from exhausting our limited server resources. ',
+//	ru: '3333333333333333333'
+//});
+//export const lIssues35 = DefinedLocalization.define({
+//	default: 'Why can't I modify the game with hacks or scripts',
+//	ru: '3333333333333333333'
+//});
+//export const lIssues36 = DefinedLocalization.define({
+//	default: 'This restriction is in place to protect you and the game itself from other players in the game. Almost all third-party scripts used in-game were used to harass other players. Even when the creator of the script did not intend it to be used in that way, the limited knowledge of the game and security issues can lead to unintentionally creating a script that's harmful to other players in the game. Even in the case where the script doesn't seem to impact other players, it often causes performance issues for the server or other players. That forces us to work on putting more limits on player interactions and takes development time away from adding new features to the game. Adding more limits on player interactions also makes the game less responsive and more limiting for everyone, not only the players using scripts. This is especially bad for players on bad internet connections where network issues can be misinterpreted as use of scripts or spam.',
+//	ru: '3333333333333333333'
+//});
+//export const lIssues37 = DefinedLocalization.define({
+//	default: 'Why can't I abuse glitches or bugs',
+//	ru: '3333333333333333333'
+//});
+//export const lIssues38 = DefinedLocalization.define({
+//	default: 'This restriction is in place to make sure RP isn't disrupted for yourself and others. Most bugs in the game so far have been used to disrupt RP or harass other players. Even when someone doesn't intend to do such a thing, not knowing how the other person feels can unintentionally make their experience hindered by the actions of the bug/glitch being abused. Even in the case where the bug/glitch doesn't seem to impact other players, it often causes performance issues for the server or other players. This takes away time from development that could otherwise be used to make new additions to the game. ',
+//	ru: '3333333333333333333'
+//});
+//export const lIssues39 = DefinedLocalization.define({
 //	default: '22222222222222',
 //	ru: '3333333333333333333'
 //});

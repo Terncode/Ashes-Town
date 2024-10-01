@@ -1,12 +1,13 @@
 import { noop, uniq, fromPairs } from 'lodash';
-import { AccountCounters, Dict } from '../../common/interfaces/interfaces';
+import { AccountCounters } from '../../common/interfaces/interfaces';
 import { AccountState, FindAccountQuery, DBQueryResults, Pagination } from '../../common/interfaces/adminInterfaces';
 import {
-	AccountUpdate, IAccount, Account
+	Account,
+	AccountUpdate, IAccount
 } from '../../common/interfaces/dbInterfaces';
 
 import { checkIfNotAdmin } from '../accountUtils';
-import { updateAccount, findAccountSafe, findAccount, Account as dbAccount } from '../db';
+import { updateAccount, findAccountSafe, findAccount, Account as dbAccount, dbCatch } from '../db';
 import { accountChanged } from '../internal';
 import { MINUTE } from '../../common/constants';
 import { includes, arraysEqual } from '../../common/utils';
@@ -167,19 +168,48 @@ export async function findAccounts(
 	};
 }
 
-export function getAccountsByEmail(service: AdminService, email: string) {
-	email = email.toLowerCase();
-	const name = emailName(email);
-	const accounts = service.getAccountsByEmailName(name) || [];
-	return accounts.filter(a => includes(a.emails, email)).map(a => a._id);
+export async function getAccountsByBrowserId(lastBrowserId: string): Promise<Account[]>  {
+	try {
+		return dbAccount.find({ lastBrowserId });
+	  } catch (error) {
+		dbCatch()(error);
+		return [];
+	}
 }
 
-export function getAccountsByEmails(service: AdminService, emails: string[]): Dict<string[]> {
-	const pairs = uniq(emails)
-		.map(email => [email, getAccountsByEmail(service, email)] as [string, string[]])
-		.filter(([_, accounts]) => accounts.length > 0);
+export async function getAccountsByEmailName(name: string): Promise<Account[]> {
+	try {
+	  const regex = new RegExp(`^${name}@`, 'i');
+	  return dbAccount.find({ emails: { $regex: regex } });
+	} catch (error) {
+	  dbCatch()(error);
+	  return [];
+	}
+}
 
-	return fromPairs(pairs);
+export async function getAccountsByEmail(email: string): Promise<string[]> {
+	email = email.toLowerCase();
+	const name = emailName(email);
+
+	const accounts = await getAccountsByEmailName(name) || [];
+	return accounts.filter(a => includes(a.emails, email)).map(a => a._id.toString());
+}
+
+export async function getAccountsByEmails(emails: string[]) {
+	const pairs = await Promise.all(uniq(emails)
+		.map(email => {
+			return new Promise<[string, string[]]>( response =>
+			{
+				getAccountsByEmail(email).then(emails =>{
+					response([email, emails]);
+				}).catch( err => {
+					dbCatch()(err);
+					response([email, []] );
+				});
+			});
+
+		}));
+	return fromPairs(pairs.filter(([_, accounts]) => accounts.length > 0));
 }
 
 export async function getAccountsByOrigin(service: AdminService, ip: string): Promise<string[]> {

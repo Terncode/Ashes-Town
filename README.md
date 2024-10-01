@@ -124,6 +124,19 @@ Get OAuth keys for authentication platform of your choice (github, google, twitt
 },
 ```
 
+### Steam
+
+- Go to https://steamcommunity.com/dev/apikey and create a new app
+- Add this to the `oauth` field in your `config.json`
+
+```json
+"steam": {
+  "returnURL": "http://<your domain>/auth/steam/callback",
+  "realm": "http://<your domain>",
+  "apiKey": "<your_api_key>"
+},
+```
+
 ### Other
 
 If you want to add other sign-in methods you need to find appropriate [passport](http://www.passportjs.org/) package and add it in `src/ts/server/oauth.ts` and add correct entry in `config.json`.
