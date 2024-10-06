@@ -1,7 +1,10 @@
-import { Component, Output, EventEmitter } from '@angular/core';
+import { Component, Output, EventEmitter, OnInit } from '@angular/core';
 import { signUpProviders, signInProviders, local } from '../../../client/data';
-import { emptyIcon, oauthIcons } from '../../../client/icons';
+import { emptyIcon, faSpinner, oauthIcons } from '../../../client/icons';
 import { OAuthProvider } from '../../../common/interfaces/interfaces';
+import { HttpClient } from '@angular/common/http';
+import { noop } from 'rxjs';
+import { observableToPromise } from '../../../common/utils';
 
 export function getProviderIcon(id: string) {
 	return oauthIcons[id] || emptyIcon;
@@ -12,10 +15,25 @@ export function getProviderIcon(id: string) {
 	templateUrl: 'sign-in-box.pug',
 	styleUrls: ['sign-in-box.scss'],
 })
-export class SignInBox {
+export class SignInBox implements OnInit {
+	readonly spinnerIcon = faSpinner;
 	readonly signUpProviders = signUpProviders;
 	readonly signInProviders = signInProviders;
 	readonly local = local || DEVELOPMENT;
+	mocks?: string[][] = undefined;
+	constructor(private http: HttpClient) {}
+
+	async ngOnInit() {
+		if (DEVELOPMENT && this.local) {
+			observableToPromise(this.http.get<string[][]>('/auth/mocks', undefined))
+				.then(data => {
+					this.mocks = data;
+				})
+				.catch(noop);
+		}
+	}
+
+
 	@Output() signIn = new EventEmitter<OAuthProvider>();
 	icon(id: string) {
 		return getProviderIcon(id);
