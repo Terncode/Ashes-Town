@@ -11,7 +11,6 @@
 	interaction-manager#interaction-manager([hidden]="disabledUI || dead")
 	game-map#game-map([hidden]="disabledUI || dead")
 	swap-box#swap-box([hidden]="disabledUI || dead")
-	audio-box#audio-box([hidden]="disabledUI")
 	notification-list#notifications([notifications]="notifications" [notificationsLength]="notifications.length")
 	chat-log.on-top#chat-log(*ngIf="playing" (toggleType)="chatBox.setChatType($event)" (nameClick)="chatLogNameClick(chatBox, $event)" [hidden]="disabledUI || dead")
 	friends-box#friends-box((sendMessage)="messageToFriend(chatBox, $event)" [hidden]="disabledUI || dead")

@@ -8,9 +8,13 @@ import { Model } from '../../services/model';
 import { PonyTownGame } from '../../../client/game';
 import { Dropdown } from '../directives/dropdown';
 import {
-	emptyIcon, faCog, faSearch, faSignOutAlt, faStepForward, faPlus, faMinus
+	emptyIcon, faCog, faSearch, faSignOutAlt, faStepForward, faPlus, faMinus,
+	faVolumeDown,
+	faVolumeOff,
+	faVolumeUp
 } from '../../../client/icons';
 import * as lang from '../../../client/localization/langSettingsBox';
+import * as lang2 from '../../../client/localization/langSettingsModal';
 import { definedLocalization } from '../../../client/gameUtils';
 import { AudioEngine } from '../../../client/audio/audioEngine';
 
@@ -22,6 +26,7 @@ import { AudioEngine } from '../../../client/audio/audioEngine';
 })
 export class SettingsBox implements OnInit, OnDestroy {
 	readonly lang = lang;
+	readonly lang2 = lang2;
 	readonly cogIcon = faCog;
 	readonly searchIcon = faSearch;
 	readonly signOutIcon = faSignOutAlt;
@@ -61,6 +66,24 @@ export class SettingsBox implements OnInit, OnDestroy {
 	get hasInvites() {
 		return this.mod; // TEMP
 	}
+	get masterVolume() {
+		return this.audio.volumeHandler.getMasterVolume();
+	}
+	set masterVolume(value: number) {
+		this.audio.volumeHandler.setMasterVolume(value);
+	}
+	get musicVolume() {
+		return this.audio.volumeHandler.getMusicVolume();
+	}
+	set musicVolume(value: number) {
+		this.audio.volumeHandler.setMusicVolume(value);
+	}
+	get masterVolumeIcon() {
+		return this.masterVolume === 0 ? faVolumeOff : (this.masterVolume < 50 ? faVolumeDown : faVolumeUp);
+	}
+	get musicVolumeIcon() {
+		return this.musicVolume === 0 ? faVolumeOff : (this.musicVolume < 50 ? faVolumeDown : faVolumeUp);
+	}
 	ngOnInit() {
 		this.game.onClock
 			.pipe(
@@ -76,12 +99,6 @@ export class SettingsBox implements OnInit, OnDestroy {
 	}
 	ngOnDestroy() {
 		this.subscription && this.subscription.unsubscribe();
-	}
-	get masterVolume() {
-		return this.audio.volumeHandler.getMasterVolume();
-	}
-	set masterVolume(value: number) {
-		this.audio.volumeHandler.setMasterVolume(value);
 	}
 	leave() {
 		if (this.game.frozen)

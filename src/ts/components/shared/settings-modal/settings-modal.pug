@@ -228,6 +228,21 @@ ng-template(#keybindingModal)
 							[(value)]="browser.vibrateIntensity" [min]="0" [max]="100" [step]="1"
 							style="max-width: 300px" labelledBy="vibrate-intensity-label")
 						| {{browser.vibrateIntensity}}%
+		tab([title]="getLang(lang.lAudio)" [icon]="audioIcon")
+			div(*tabContent)
+				.dropdown-item.dropdown-item-static.item.mb-1(*ngFor="let volume of volumeControls")
+					a((click)="volume.toggle(volume.value)" [title]="getToggleTitle(volume.type)")
+						fa-icon([icon]="getSpeakerIcon(volume.value)" [fixedWidth]="true")
+					slider-bar([(value)]="volume.value" [step]="1" [sliderColor]="getSliderColor(volume.playing)")
+					.text-muted.text-right( style="margin-top: -5px;")
+						small
+							| {{ volume.name }}
+						.text-muted.text-right(*ngIf="musicTrack && volume.type === 'music'" style="margin-top: -5px;")
+							small
+								| {{getLang(lang.lPlaying)}}: #[b {{musicTrack}}]
+								a.text-muted.ml-1((click)="nextMusicTrack()" title="Next track")
+									fa-icon([icon]="forwardIcon" [fixedWidth]="true")
+
 
 
 .modal-footer.d-flex

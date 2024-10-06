@@ -9,7 +9,7 @@ import { StorageService } from '../../services/storageService';
 import { cloneDeep } from '../../../common/utils';
 import { PonyTownGame } from '../../../client/game';
 import { updateRangeIndicator, readFileAsText } from '../../../client/clientUtils';
-import { faSlidersH, faCommentSlash, faGamepad, faImage, faDownload, faUpload, faComment, faInfoCircle, faKeyboard } from '../../../client/icons';
+import { faSlidersH, faCommentSlash, faGamepad, faImage, faDownload, faUpload, faComment, faInfoCircle, faKeyboard, faVolumeDown, faVolumeOff, faVolumeUp } from '../../../client/icons';
 import * as lang from '../../../client/localization/langSettingsModal';
 import { definedLocalization } from '../../../client/gameUtils';
 import { Lang, languages } from '../../../client/localization/langApp';
@@ -18,6 +18,7 @@ import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { UserInput } from '../../../client/input/input';
 import { saveAs } from '../../../client/saveAs';
 
+type VolumeControl = 'master' | 'music' | 'ambient' | 'entities' | 'ui';
 
 @Component({
 	selector: 'settings-modal',
@@ -44,7 +45,20 @@ export class SettingsModal implements OnInit, OnDestroy {
 	readonly infoIcon = faInfoCircle;
 	readonly importIcon = faUpload;
 	readonly keybindsIcon = faKeyboard;
+	readonly audioIcon = faVolumeDown;
 	readonly languages = languages;
+	readonly volumeControls: ObservableVolumeControl[] = [
+		new ObservableVolumeControl('master', lang.lMasterVolume,  () => this.vh.getMasterVolume(),  value => this.vh.setMasterVolume(value),
+			() => !!this.audio.audioMixer.musicPlayer.isPlaying() || !!this.audio.audioMixer.ambientPlayer.isPlaying() || !!this.audio.spritePlayer.isPlayingAny(), 50),
+		new ObservableVolumeControl('music', lang.lMusicVolume,	() => this.vh.getMusicVolume(),   value => this.vh.setMusicVolume(value),
+			() => !!this.audio.audioMixer.musicPlayer.isPlaying(), 50),
+		new ObservableVolumeControl('ambient', lang.lAmbientVolume,  () => this.vh.getAmbientVolume(), value => this.vh.setAmbientVolume(value),
+			() => !!this.audio.audioMixer.ambientPlayer.isPlaying() , 50),
+		new ObservableVolumeControl('ui', lang.lUIVolume,  () => this.vh.getUIVolume(), value => this.vh.setUIVolume(value),
+			() => true, 50),
+		new ObservableVolumeControl('entities', lang.lEntitiesVolume, () => this.vh.getSpriteVolume(),  value => this.vh.setSpriteVolume(value),
+			() => !!this.audio.spritePlayer.isPlayingAny(), 50),
+	];
 	modalRef?: BsModalRef;
 	language: Lang = this.languages[0];
 	@Output() close = new EventEmitter();
@@ -118,13 +132,33 @@ export class SettingsModal implements OnInit, OnDestroy {
 				return this.getLang(lang.lNone);
 		}
 	}
-
 	get screenEffects() {
 		return this.browser.screenEffects!;
 	}
 	set screenEffects(value: boolean) {
 		this.browser.screenEffects = value;
 		this.game.screenEffects.onOptionsUpdate(true);
+	}
+	get audio() {
+		return this.game.audioEngine;
+	}
+	get vh() {
+		return this.audio.volumeHandler;
+	}
+	getSliderColor(value: boolean) {
+		return value ? '#f3e5ab' : '';
+	}
+	getToggleTitle(type: VolumeControl) {
+		return `Toggle ${type}`;
+	}
+	getSpeakerIcon(volume: number) {
+		if (volume === 0) {
+			return faVolumeOff;
+		} else if (volume <= 50) {
+			return faVolumeDown;
+		} else {
+			return faVolumeUp;
+		}
 	}
 	ngOnInit() {
 		this.accountBackup = cloneDeep(this.settingsService.account);
@@ -276,7 +310,6 @@ export class SettingsModal implements OnInit, OnDestroy {
 		this.browser.smoothCamera = value;
 		this.game.animateCamera();
 	}
-
 	openKeybinds() {
 		this.modalRef = this.modalService.show(this.keybindingModal, { ignoreBackdropClick: false });
 	}
@@ -295,5 +328,35 @@ export class SettingsModal implements OnInit, OnDestroy {
 			return (isUsingKeyboard || this.game.input.hasGamepadConnected);
 		}
 		return true;
+	}
+}
+
+
+class ObservableVolumeControl {
+	constructor(
+		private _type: VolumeControl, private index: number, private _get: () => number, private _set: (value: number) => void,
+		private isPlaying: () => boolean, private toggleValue: number
+	) {}
+	get type() {
+		return this._type;
+	}
+	get name() {
+		return definedLocalization.get(this.index);
+	}
+	get playing() {
+		return this.isPlaying();
+	}
+	get value() {
+		return this._get();
+	}
+	set value(value: number) {
+		this._set(value);
+	}
+	toggle() {
+		if (this.value) {
+			this.value = 0;
+		} else {
+			this.value = this.toggleValue;
+		}
 	}
 }

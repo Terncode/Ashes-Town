@@ -14,37 +14,6 @@ export const lPlaying = DefinedLocalization.define({
 	ru: 'Играет',
 });
 
-export const lMasterVolume = DefinedLocalization.define({
-	default: 'Master volume',
-	// wru: 'Громкость ',
-});
-
-export const lMusicVolume = DefinedLocalization.define({
-	default: 'Music volume',
-	ru: 'Громкость музыки',
-});
-
-export const lEntitiesVolume = DefinedLocalization.define({
-	default: 'Entities volume',
-	//ru: 'Громкость окружения',
-});
-
-export const lVolumeSettingsTitle = DefinedLocalization.define({
-	default: 'Volume settings'
-	//ru: ''
-});
-
-
-export const lAmbientVolume = DefinedLocalization.define({
-	default: 'Ambient volume',
-	ru: 'Громкость окружения',
-});
-
-export const lUIVolume = DefinedLocalization.define({
-	default: 'UI volume',
-	//ru: '',
-});
-
 export const lUnhidePlayersTemporary = DefinedLocalization.define({
 	default: 'Unhide players (temporary)',
 	ru: 'Показать временно скрытых игроков',

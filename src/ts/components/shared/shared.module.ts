@@ -111,7 +111,6 @@ import { SmartNumberInput } from './smart-number-input/smart-number-input';
 import { SupportLogos } from './support-logos/support-logos';
 import { GameMap } from './game-map/game-map';
 import { gameMapModal } from './game-map-modal/game-map-modal';
-import { AudioBox } from './audio-box/audio-box';
 import { SoundEffectDirective } from './directives/UISound';
 
 const declarations = [
@@ -217,7 +216,6 @@ const declarations = [
 	PromptModalComponent,
 	ConfirmModalComponent,
 	SoundEffectDirective,
-	AudioBox,
 ];
 
 @NgModule({

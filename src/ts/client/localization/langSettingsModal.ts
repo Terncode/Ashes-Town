@@ -392,3 +392,38 @@ export const lSmoothCamHelp = DefinedLocalization.define({
 	default: 'Enables/Disables camera movement animation',
 	ru: 'Включает/выключает движение анимации камеры',
 });
+
+export const lAudio = DefinedLocalization.define({
+	default: 'Audio',
+	//ru: '',
+});
+
+export const lMasterVolume = DefinedLocalization.define({
+	default: 'Master volume',
+	// wru: 'Громкость ',
+});
+
+export const lMusicVolume = DefinedLocalization.define({
+	default: 'Music volume',
+	//ru: 'Громкость музыки',
+});
+
+export const lEntitiesVolume = DefinedLocalization.define({
+	default: 'Entities volume',
+	//ru: 'Громкость окружения',
+});
+
+export const lVolumeSettingsTitle = DefinedLocalization.define({
+	default: 'Volume settings'
+	//ru: ''
+});
+
+export const lAmbientVolume = DefinedLocalization.define({
+	default: 'Ambient volume',
+	ru: 'Громкость окружения',
+});
+
+export const lUIVolume = DefinedLocalization.define({
+	default: 'UI volume',
+	//ru: '',
+});
