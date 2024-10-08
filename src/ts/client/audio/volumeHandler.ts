@@ -50,6 +50,7 @@ export class VolumeHandler {
 		return this.audio.ambient;
 	}
 	setUIVolume(value: number) {
+		if (!this.audioEngine.spritePlayer) return;
 		this.audio.ui = value;
 		this.audioEngine.spritePlayer.setUIVolume(this.getCalculatedValue(value));
 		this.settings.saveBrowserSettings();
