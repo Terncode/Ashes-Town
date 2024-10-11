@@ -29,7 +29,9 @@ ng-template(#actionsModal)
 				a.d-block {{getLang(lang2.lMasterVolume)}}
 				a((click)="toggleMasterVolume($event)" title="Toggle sound")
 					fa-icon([icon]="masterVolumeIcon" [fixedWidth]="true")
-				slider-bar([(value)]="masterVolume" [step]="1" (started)="masterVolumeStarted()")
+				slider-bar.master([(value)]="masterVolume" [step]="1" (started)="masterVolumeStarted()")
+				button.btn.btn-xs.btn-outline-secondary.ml-2((click)="openAudioSettings()" aria-label="Zoom in")
+					fa-icon([icon]="cogIcon" [fixedWidth]="true")
 			.dropdown-item.dropdown-item-static.mb-1
 				a.d-block {{getLang(lang2.lMusicVolume)}}
 				a((click)="toggleMusicVolume($event)" title="Toggle sound")

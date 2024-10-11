@@ -125,6 +125,10 @@ export class SettingsBox implements OnInit, OnDestroy {
 		this.openModal(this.settingsModal);
 		this.dropdown.close();
 	}
+	openAudioSettings() {
+		this.modalRef = this.modalService.show(this.settingsModal, { ignoreBackdropClick: true, initialState: 'audio' });
+		this.dropdown.close();
+	}
 	openActions() {
 		this.openModal(this.actionsModal);
 		this.dropdown.close();

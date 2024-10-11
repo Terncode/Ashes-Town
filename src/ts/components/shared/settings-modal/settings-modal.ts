@@ -14,9 +14,10 @@ import * as lang from '../../../client/localization/langSettingsModal';
 import { definedLocalization } from '../../../client/gameUtils';
 import { Lang, languages } from '../../../client/localization/langApp';
 import { isUsingKeyboard, isUsingTouch } from '../../../client/data';
-import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
+import { BsModalRef, BsModalService, ModalOptions } from 'ngx-bootstrap/modal';
 import { UserInput } from '../../../client/input/input';
 import { saveAs } from '../../../client/saveAs';
+import { Tabset } from '../tabset/tabset';
 
 type VolumeControl = 'master' | 'music' | 'ambient' | 'entities' | 'ui';
 
@@ -27,6 +28,7 @@ type VolumeControl = 'master' | 'music' | 'ambient' | 'entities' | 'ui';
 })
 export class SettingsModal implements OnInit, OnDestroy {
 	@ViewChild('keybindingModal', { static: true }) keybindingModal!: TemplateRef<any>;
+	@ViewChild('tabset', { static: true }) tabset!: Tabset;
 	readonly eventIgnoreChat = UserInput.IGNORE_ALL_CHAT;
 	readonly eventIgnorePublicChat = UserInput.IGNORE_PUBLIC_CHAT;
 	readonly eventDisableTapToLook = UserInput.DISABLE_TAP_TO_LOOK;
@@ -161,6 +163,11 @@ export class SettingsModal implements OnInit, OnDestroy {
 		}
 	}
 	ngOnInit() {
+		const data = (this.modalService.config as ModalOptions<string>).initialState as string;
+		if (data === 'audio') {	
+			this.tabset.select(5)
+		}
+		
 		this.accountBackup = cloneDeep(this.settingsService.account);
 		this.browserBackup = cloneDeep(this.settingsService.browser);
 		this.account = this.settingsService.account;
