@@ -52,9 +52,9 @@ export class AudioEngine {
 				music: `${this.volumeHandler.getMusicVolume()}%`,
 				sprite: `${this.volumeHandler.getSpriteVolume()}%`,
 				ui: `${this.volumeHandler.getUIVolume()}%`,
-				stereoMode: `${this.volumeHandler.getStereoMode()}`,		
+				stereoMode: `${this.volumeHandler.getStereoMode()}`,
 			},
 			spritePlayer: this.spritePlayer.__getDebug()
-		}
+		};
 	}
 }

@@ -44,7 +44,6 @@ type DestroyHook = ((cb: (id: number) => void) => void);
 class SoundPlayer {
 	public howl: Howl;
 	public volume = 100;
-	private playing: AudioLocation[] = [];
 
 	private constructor(howl: Howl) {
 		this.howl = howl;
@@ -75,8 +74,6 @@ class SoundPlayer {
 
 		const destroy = (id: number) => {
 			cb?.(id);
-			const audio = player.playing.find(e => e.audioId === id);
-			removeItem(player.playing, audio);
 		};
 
 		howl.on('stop', destroy);
@@ -153,12 +150,9 @@ export class SpritePlayer {
 			const [ entitySoundDestroyHook ] = await Promise.all([awaiter0, awaiter1]);
 
 			entitySoundDestroyHook((id) => {
-				const audio = this.playing.find(e => e.audioId === id);
-				if (audio && audio.type === AudioType.Entity) {
-					removeItem(this.playingEntity, audio);
-				}
-				if (audio && audio.type === AudioType.Position) {
-					removeItem(this.playingPos, audio);
+				// TODO: Optimize?
+				for (const arr of [this.playing, this.playingUI, this.playingEntity, this.playingPos]) {
+					removeItem(arr, arr.find(e => e.audioId === id));
 				}
 			});
 

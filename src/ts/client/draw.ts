@@ -691,7 +691,7 @@ export function drawAudioInfo(game: PonyTownGame) {
 			{c: WHITE, t: `[${volume.ambient}]: Ambient`},
 			{c: WHITE, t: `[${volume.sprite}]: Sprite(${spritePlayer.entity.length + spritePlayer.pos.length + spritePlayer.static.length})`},
 			{c: WHITE, t: `[${volume.ui}]: UI(${spritePlayer.ui.length})`},
-			{c: WHITE, t: `[${volume.stereoMode}: Stereo`},
+			{c: WHITE, t: `[${volume.stereoMode}]: Stereo`},
 			{c: WHITE, t: ``},
 			...spritePlayer.entity.map(e => ({c: BLUE, t: `(Entity) ${e.debug?.name} ${e.debug?.additionalInfo || ''}`.trim()})),
 			...spritePlayer.pos.map(e => ({c: RED, t: `(Position) ${e.debug?.name} ${e.debug?.additionalInfo || ''}`.trim()})),
