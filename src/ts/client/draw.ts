@@ -604,6 +604,7 @@ export function drawDetailedInfo(game: PonyTownGame) {
 		const y: number | string = game.__player && game.__player.y || 0;
 		const z: number | string = game.__player && getMapHeightAt(game.__map, x, y, game.time) || 0;
 		const socket = game.__socket;
+
 		const write = [
 			`${game.drawFps.toFixed()} fps ping ${game.lastPing}ms GQ: ${game.settings.browser.graphicsQuality} T: ${tile}`,
 			`ED: ${game.entitiesDrawn} E: ${game.engine.toFixed()}`,
@@ -670,6 +671,43 @@ export function drawDetailedInfo(game: PonyTownGame) {
 	}
 }
 
+
+export function drawAudioInfo(game: PonyTownGame) {
+	if (BETA) {
+		const xOffset = 1;
+		const yOffset = 20;
+		//spriteBatch.begin();
+		const spriteBatch = game.webgl!.spriteBatch;
+		const scale = 2;
+		spriteBatch.begin();
+		spriteBatch.save();
+		spriteBatch.scale(scale, scale);
+
+		const  {spritePlayer, volume } = game.audioEngine.__getDebug();
+		const audioLines = [
+			{c: WHITE, t: `Audio Engine:`},
+			{c: WHITE, t: `[${volume.master}]: Master`},
+			{c: WHITE, t: `[${volume.music}]: Music`},
+			{c: WHITE, t: `[${volume.ambient}]: Ambient`},
+			{c: WHITE, t: `[${volume.sprite}]: Sprite(${spritePlayer.entity.length + spritePlayer.pos.length + spritePlayer.static.length})`},
+			{c: WHITE, t: `[${volume.ui}]: UI(${spritePlayer.ui.length})`},
+			{c: WHITE, t: `[${volume.stereoMode}: Stereo`},
+			{c: WHITE, t: ``},
+			...spritePlayer.entity.map(e => ({c: BLUE, t: `(Entity) ${e.debug?.name} ${e.debug?.additionalInfo || ''}`.trim()})),
+			...spritePlayer.pos.map(e => ({c: RED, t: `(Position) ${e.debug?.name} ${e.debug?.additionalInfo || ''}`.trim()})),
+			...spritePlayer.static.map(e => ({c: GREEN, t:`(Static) ${e.debug?.name} ${e.debug?.additionalInfo || ''}`.trim()})),
+			...spritePlayer.ui.map(e => ({c: ORANGE, t:`(UI) ${e.debug?.name} ${e.debug?.additionalInfo || ''}`.trim()})),
+		].flat();
+
+		for (let i = 0; i < audioLines.length; i++) {
+			const y = (2 * ((i * 5) + 1)) + yOffset;
+			drawOutlinedText(spriteBatch, audioLines[i].t, font, audioLines[i].c, BLACK, 2 + xOffset, y);
+		}
+
+		spriteBatch.restore();
+		spriteBatch.end();
+	}
+}
 
 export function drawEntity(entity: Entity, width: number, height: number, background?: string, advanceTime?: number) {
 	const canvas = document.createElement('canvas');

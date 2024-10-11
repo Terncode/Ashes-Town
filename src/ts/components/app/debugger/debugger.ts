@@ -53,6 +53,7 @@ export class Debugger implements OnInit {
 				{name: 'Show interact bounds', flag: 'interact', userInput: UserInput.DEBUGGER_SHOW_INTERACT_BOUNDS},
 				{name: 'Show triggers', flag: 'trigger', userInput: UserInput.DEBUGGER_SHOW_TRIGGERS},
 				{name: 'Show detailed info', flag: 'detailedInfo', userInput: UserInput.DEBUGGER_SHOW_DETAILS_INFO},
+				{name: 'Show audio info', flag: 'audioInfo', userInput: UserInput.DEBUGGER_SHOW_AUDIO_INFO},
 				{name: 'Show palette', flag: 'showPalette', userInput: UserInput.DEBUGGER_SHOW_PALETTE},
 				{name: 'Show regions', flag: 'showRegions', userInput: UserInput.DEBUGGER_SHOW_REGION},
 				{name: 'Show info', flag: 'showInfo', userInput: UserInput.DEBUGGER_SHOW_INFO},

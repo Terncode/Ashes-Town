@@ -2666,6 +2666,7 @@ export interface DebugFlags {
 	showColliderMap?: boolean;
 	showHeightmap?: boolean;
 	showWalkableMap?: boolean;
+	audioInfo?: boolean;
 	pathFinderGrid?: boolean;
 	tileIndices?: boolean;
 	gridLines?: boolean;

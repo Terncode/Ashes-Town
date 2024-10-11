@@ -44,4 +44,17 @@ export class AudioEngine {
 		}
 		this.audioMixer.setCanPlay(value);
 	}
+	__getDebug() {
+		return {
+			volume: {
+				master: `${this.volumeHandler.getMasterVolume()}%`,
+				ambient: `${this.volumeHandler.getAmbientVolume()}%`,
+				music: `${this.volumeHandler.getMusicVolume()}%`,
+				sprite: `${this.volumeHandler.getSpriteVolume()}%`,
+				ui: `${this.volumeHandler.getUIVolume()}%`,
+				stereoMode: `${this.volumeHandler.getStereoMode()}`,		
+			},
+			spritePlayer: this.spritePlayer.__getDebug()
+		}
+	}
 }

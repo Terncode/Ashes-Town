@@ -274,6 +274,7 @@ export const enum UserInput {
 	DEBUGGER_SHOW_SHOW_WALKABLE_MAP,
 	DEBUGGER_SHOW_TILE_GRID,
 	DEBUGGER_SHOW_TILE_INDICES,
+	DEBUGGER_SHOW_AUDIO_INFO,
 }
 
 export interface InputController {

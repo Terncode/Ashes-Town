@@ -91,9 +91,10 @@ export class SpritePlayer {
 	private _stereoMode: StereoMode = StereoMode.None;
 	private _percentage = 100;
 
+	private playingUI: AudioLocation[] = [];
 	private playing: AudioLocation[] = [];
-	private entityAudio: EntityAudioLocation[] = [];
-	private posAudio: PositionAudioLocation[] = [];
+	private playingEntity: EntityAudioLocation[] = [];
+	private playingPos: PositionAudioLocation[] = [];
 
 	private entitySound?: SoundPlayer;
 	private uiSound?: SoundPlayer;
@@ -154,10 +155,10 @@ export class SpritePlayer {
 			entitySoundDestroyHook((id) => {
 				const audio = this.playing.find(e => e.audioId === id);
 				if (audio && audio.type === AudioType.Entity) {
-					removeItem(this.entityAudio, audio);
+					removeItem(this.playingEntity, audio);
 				}
 				if (audio && audio.type === AudioType.Position) {
-					removeItem(this.posAudio, audio);
+					removeItem(this.playingPos, audio);
 				}
 			});
 
@@ -179,7 +180,7 @@ export class SpritePlayer {
 		};
 		DEVELOPMENT && this.debugWrite(audio, soundFile);
 		//this.howl!.volume(audio.volume * this._volume, id);
-		this.playing.push(audio);
+		this.playingUI.push(audio);
 		return true;
 	}
 
@@ -215,7 +216,7 @@ export class SpritePlayer {
 		DEVELOPMENT && this.debugWrite(audio, soundFile);
 		this.updateEntityTrack(audio);
 		this.playing.push(audio);
-		this.entityAudio.push(audio);
+		this.playingEntity.push(audio);
 		return id;
 	}
 	playOnPos(soundFile: Playable, audioPoint: AudioPoint, volume = 100) {
@@ -232,7 +233,7 @@ export class SpritePlayer {
 		DEVELOPMENT && this.debugWrite(audio, soundFile);
 		this.updatePositionalAudio(audio);
 		this.playing.push(audio);
-		this.posAudio.push(audio);
+		this.playingPos.push(audio);
 		return id;
 	}
 	isPlaying(trackId: number) {
@@ -248,19 +249,19 @@ export class SpritePlayer {
 			return;
 
 		const toRemove: EntityAudioLocation[] = [];
-		for (const entity of this.entityAudio) {
+		for (const entity of this.playingEntity) {
 			if (this.game.__map.__entitiesById.has(entity.entityId)) {
 				this.updateEntityTrack(entity);
 			} else {
 				toRemove.push(entity);
 			}
 		}
-		for (const entity of this.posAudio) {
+		for (const entity of this.playingPos) {
 			this.updatePositionalAudio(entity);
 		}
 		for (const item of toRemove) {
 			this.entitySound.howl.stop(item.audioId);
-			removeItem(this.entityAudio, item);
+			removeItem(this.playingEntity, item);
 		}
 	}
 	private playFile(soundFile: Playable) {
@@ -409,6 +410,14 @@ export class SpritePlayer {
 			audio.debug = {
 				name: fileNameOrInfo,
 			};
+		}
+	}
+	__getDebug() {
+		return {
+			ui: this.playingUI,
+			pos: this.playingPos,
+			static: this.playing,
+			entity: this.playingEntity
 		}
 	}
 }
