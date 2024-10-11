@@ -418,6 +418,6 @@ export class SpritePlayer {
 			pos: this.playingPos,
 			static: this.playing,
 			entity: this.playingEntity
-		}
+		};
 	}
 }

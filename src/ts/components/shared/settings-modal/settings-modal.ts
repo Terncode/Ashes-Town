@@ -164,10 +164,10 @@ export class SettingsModal implements OnInit, OnDestroy {
 	}
 	ngOnInit() {
 		const data = (this.modalService.config as ModalOptions<string>).initialState as string;
-		if (data === 'audio') {	
-			this.tabset.select(5)
+		if (data === 'audio') {
+			this.tabset.select(5);
 		}
-		
+
 		this.accountBackup = cloneDeep(this.settingsService.account);
 		this.browserBackup = cloneDeep(this.settingsService.browser);
 		this.account = this.settingsService.account;
