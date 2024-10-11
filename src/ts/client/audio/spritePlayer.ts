@@ -43,7 +43,7 @@ type HowlerStatus = 'None' | 'Loading' | 'Failed' | 'Not supported' | 'Loaded';
 type DestroyHook = ((cb: (id: number) => void) => void);
 class SoundPlayer {
 	public howl: Howl;
-	public volume = 100;
+	public volume = 1;
 
 	private constructor(howl: Howl) {
 		this.howl = howl;
@@ -90,8 +90,12 @@ export class SpritePlayer {
 
 	private playingUI: AudioLocation[] = [];
 	private playing: AudioLocation[] = [];
+	private playingStatic: AudioLocation[] = [];
 	private playingEntity: EntityAudioLocation[] = [];
 	private playingPos: PositionAudioLocation[] = [];
+
+	private _uiSoundVolume = 0;
+	private _entitySoundVolume = 0;
 
 	private entitySound?: SoundPlayer;
 	private uiSound?: SoundPlayer;
@@ -146,12 +150,15 @@ export class SpritePlayer {
 		const [uiPlayer, awaiter1] = SoundPlayer.init(src, format, audioFiles.sprite);
 		this.entitySound = entityPlayer;
 		this.uiSound = uiPlayer;
+		entityPlayer.volume = this._entitySoundVolume;
+		uiPlayer.volume = this._uiSoundVolume;
+
 		try {
 			const [ entitySoundDestroyHook ] = await Promise.all([awaiter0, awaiter1]);
 
 			entitySoundDestroyHook((id) => {
 				// TODO: Optimize?
-				for (const arr of [this.playing, this.playingUI, this.playingEntity, this.playingPos]) {
+				for (const arr of [this.playing, this.playingUI, this.playingEntity, this.playingPos, this.playingStatic]) {
 					removeItem(arr, arr.find(e => e.audioId === id));
 				}
 			});
@@ -189,6 +196,7 @@ export class SpritePlayer {
 		};
 		DEVELOPMENT && this.debugWrite(audio, soundFile);
 		this.entitySound!.howl!.volume(audio.volume * this.entitySound!.volume, id);
+		this.playingStatic.push(audio);
 		this.playing.push(audio);
 		return true;
 	}
@@ -291,7 +299,10 @@ export class SpritePlayer {
 		}
 	}
 	setUIVolume(volume: number) {
-		if (!this.uiSound) return;
+		if (!this.uiSound) {
+			this._uiSoundVolume = volume / 100;
+			return;
+		}
 		const newVolume = volume / 100;
 		this.uiSound.volume = newVolume;
 		if (this.uiSound!) {
@@ -305,7 +316,10 @@ export class SpritePlayer {
 		return this.uiSound ? Math.round(this.uiSound.volume * 100) : 100;
 	}
 	setVolume(volume: number) {
-		if (!this.entitySound) return;
+		if (!this.entitySound) {
+			this._entitySoundVolume = volume / 100;
+			return;
+		}
 		const newVolume = volume / 100;
 		this.entitySound.volume = newVolume;
 		if (this.entitySound!.volume) {
@@ -349,15 +363,17 @@ export class SpritePlayer {
 			return;
 
 		const { x, y, z } = this.getStereoPoint(entity, audio.volume);
-		this.entitySound!.howl.volume((1 - Math.abs(z)) * this.entitySound!.volume, audio.audioId);
+		const v = (1 - Math.abs(z)) * this.entitySound!.volume;
+		this.entitySound!.howl.volume(v, audio.audioId);
 		this.entitySound!.howl.pos(x, y, this.z, audio.audioId);
-		DEVELOPMENT && this.debugWrite(audio, `X:${x.toFixed(2)} Y:${y.toFixed(2)} Z:${z.toFixed(2)}`);
+		DEVELOPMENT && this.debugWrite(audio, `X:${x.toFixed(2)} Y:${y.toFixed(2)} Z:${z.toFixed(2)} V:${v.toFixed(2)}`);
 	}
 	private updatePositionalAudio(audio: PositionAudioLocation) {
 		const { x, y, z } = this.getStereoPoint(audio.audioPoint, audio.volume, audio.audioPoint.distance);
-		this.entitySound!.howl.volume((1 - Math.abs(z)) * this.entitySound!.volume, audio.audioId);
+		const v = (1 - Math.abs(z)) * this.entitySound!.volume;
+		this.entitySound!.howl.volume(v, audio.audioId);
 		this.entitySound!.howl.pos(x, y, this.z, audio.audioId);
-		DEVELOPMENT && this.debugWrite(audio, `X:${x.toFixed(2)} Y:${y.toFixed(2)} Z:${z.toFixed(2)}`);
+		DEVELOPMENT && this.debugWrite(audio, `X:${x.toFixed(2)} Y:${y.toFixed(2)} Z:${z.toFixed(2)} V:${v.toFixed(2)}`);
 	}
 	private getStereoPoint(audioSource: Point, volume?: number, distance?: number) {
 		switch (this._stereoMode) {
@@ -410,7 +426,7 @@ export class SpritePlayer {
 		return {
 			ui: this.playingUI,
 			pos: this.playingPos,
-			static: this.playing,
+			static: this.playingStatic,
 			entity: this.playingEntity
 		};
 	}
