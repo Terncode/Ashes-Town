@@ -5,7 +5,7 @@ import {
 } from '../common/interfaces/interfaces';
 import { isBoundsVisible } from '../common/camera';
 import { drawBounds, drawPixelText, drawBoundsOutline, drawOutlineRect, drawWorldBounds } from '../graphics/graphicsUtils';
-import { ORANGE, BLUE, PURPLE, BLACK, RED, WHITE, CYAN, HOTPINK, GRAY, GREEN, TRANSPARENT } from '../common/colors';
+import { ORANGE, BLUE, PURPLE, BLACK, RED, WHITE, CYAN, HOTPINK, GRAY, GREEN, YELLOW, TRANSPARENT } from '../common/colors';
 import { toScreenX, toScreenY, toWorldX, toWorldY } from '../common/positionUtils';
 import { tileWidth, tileHeight, PONY_TYPE, REGION_SIZE, REGION_WIDTH, REGION_HEIGHT, PONY_IN_WATER_HEIGHT,
 	WATER_FPS, PATH_FINDER_NODES_STEP } from '../common/constants';
@@ -30,6 +30,7 @@ import { drawCanvas } from '../graphics/contextSpriteBatch';
 import { paletteSpriteSheet } from '../generated/sprites';
 import { Season, Weather } from '../common/interfaces/commonInterfaces';
 import { mockPaletteManager } from '../common/paletteManager';
+import { compact } from 'lodash';
 
 const SELECTED_ENTITY_BOUNDS = withAlphaFloat(ORANGE, 0.5);
 
@@ -545,48 +546,6 @@ function weatherToString(weather: Weather) {
 	return 'Unknown';
 }
 
-export function drawDebugAudios(game: PonyTownGame) {
-	const spriteBatch = game.webgl!.spriteBatch;
-	spriteBatch.begin();
-	const offsetX = 10;
-	const offsetY = 50;
-	const audios = game.audioEngine.spritePlayer['playing'/*private property*/];
-	const soundMixer = game.audioEngine.audioMixer;
-	const volumeHandler = game.audioEngine.volumeHandler;
-	const musicTrackName = soundMixer.musicPlayer.trackName;
-	const ambientTrackName = soundMixer.ambientPlayer.trackName;
-
-	const audioOffset = 10;
-
-	drawOutlinedText(spriteBatch, `[${volumeHandler.getMasterVolume()}] Master volume`, font, WHITE, BLACK, offsetX, offsetY);
-	drawOutlinedText(spriteBatch, `[${volumeHandler.getMusicVolume()}] Music player:`, font, WHITE, BLACK, offsetX, offsetY + 10);
-	drawOutlinedText(spriteBatch, musicTrackName, font, WHITE, BLACK, offsetX + audioOffset, offsetY + 20);
-	drawOutlinedText(spriteBatch, `[${volumeHandler.getAmbientVolume()}] Ambient player:`, font, WHITE, BLACK, offsetX, offsetY + 30);
-	drawOutlinedText(spriteBatch, ambientTrackName, font, WHITE, BLACK, offsetX + audioOffset, offsetY + 40);
-	drawOutlinedText(spriteBatch, `[${volumeHandler.getSpriteVolume()}] Sprite player(${audios.length}):`, font, WHITE, BLACK, offsetX, offsetY + 50);
-	let yOffset = 60;
-	for (let i = audios.length - 1; i >= 0; i--) {
-		const audio = audios[i];
-		let audioType = 'Unknown';
-		switch (audio.type) {
-			case AudioType.Static:
-				audioType = 'Static';
-				break;
-			case AudioType.Position:
-				audioType = 'Position';
-				break;
-			case AudioType.Entity:
-				audioType = 'Entity';
-				break;
-		}
-		const additionalInfo = audio.debug!.additionalInfo ? ` ${audio.debug!.additionalInfo}` : '';
-		drawOutlinedText(spriteBatch, `${audioType}(${Math.round(audio.volume * 100)}): ${audio.debug!.name}${additionalInfo}`,
-			font, WHITE, BLACK, offsetX + audioOffset, offsetY + yOffset);
-		yOffset += 10;
-	}
-	spriteBatch.end();
-}
-
 
 export function drawDetailedInfo(game: PonyTownGame) {
 	if (BETA) {
@@ -684,20 +643,44 @@ export function drawAudioInfo(game: PonyTownGame) {
 		spriteBatch.scale(scale, scale);
 
 		const  {spritePlayer, volume } = game.audioEngine.__getDebug();
+		const chls = game.audioEngine.spritePlayer.channels;
 		const audioLines = [
 			{c: WHITE, t: `Audio Engine:`},
 			{c: WHITE, t: `[${volume.master}]: Master`},
 			{c: WHITE, t: `[${volume.music}]: Music`},
 			{c: WHITE, t: `[${volume.ambient}]: Ambient`},
-			{c: WHITE, t: `[${volume.sprite}]: Sprite(${spritePlayer.entity.length + spritePlayer.pos.length + spritePlayer.static.length})`},
-			{c: WHITE, t: `[${volume.ui}]: UI(${spritePlayer.ui.length})`},
+
+			{c: WHITE, t: `[${Math.ceil(chls.entity.volume * 100)}%]: Entity(${chls.entity.playingSounds.length})`},
+			{c: WHITE, t: `[${Math.ceil(chls.notification.volume * 100)}%]: Notification(${chls.notification.playingSounds.length})`},
+			{c: WHITE, t: `[${Math.ceil(chls.ui.volume * 100)}%]: UI(${chls.ui.playingSounds.length})`},
+
 			{c: WHITE, t: `[${volume.stereoMode}]: Stereo`},
 			{c: WHITE, t: ``},
-			...spritePlayer.entity.map(e => ({c: BLUE, t: `(Entity) ${e.debug?.name} ${e.debug?.additionalInfo || ''}`.trim()})),
-			...spritePlayer.pos.map(e => ({c: RED, t: `(Position) ${e.debug?.name} ${e.debug?.additionalInfo || ''}`.trim()})),
-			...spritePlayer.static.map(e => ({c: GREEN, t:`(Static) ${e.debug?.name} ${e.debug?.additionalInfo || ''}`.trim()})),
-			...spritePlayer.ui.map(e => ({c: ORANGE, t:`(UI) ${e.debug?.name} ${e.debug?.additionalInfo || ''}`.trim()})),
-		].flat();
+		];
+
+		for (const sound of spritePlayer) {
+			let color = WHITE;
+			let type = 'Unknown';
+			switch (sound.data.type) {
+				case AudioType.Entity: color = BLUE; type = 'Entity'; break;
+				case AudioType.Position: color = GREEN; type = 'Position'; break;
+				case AudioType.Notification: color = ORANGE; type = 'Notification'; break;
+				case AudioType.UI: color = GRAY; type = 'UI'; break;
+				case AudioType.Static: color = YELLOW; type = 'Static'; break;
+			}
+			const debuggers: (string | undefined)[] = [];
+			const time = `${Math.ceil(sound.timestamp)}/${Math.ceil(sound.duration)}(${Math.ceil(sound.timestamp / sound.duration * 100).toString().padStart(3, '0')}%)`;
+			debuggers.push(sound.volume === undefined ? undefined : `V:${sound.volume}`);
+
+			debuggers.push(sound.x === undefined ? undefined : `X:${sound.x.toFixed(2)}`);
+			debuggers.push(sound.y === undefined ? undefined : `Y:${sound.y.toFixed(2)}`);
+			debuggers.push(sound.z === undefined ? undefined : `Z:${sound.z.toFixed(2)}`);
+
+			debuggers.push(sound.loop === undefined ? undefined : `L:${sound.loop ? 1 : 0}`);
+			debuggers.push(sound.rate === undefined ? undefined : `R:${sound.rate.toFixed(2)}`);
+			const debugLine = `[${type}][${sound['id']}][${time}] ${compact(debuggers).join(' ')} ${sound.soundFile}`;
+			audioLines.push({c: color, t: debugLine });
+		}
 
 		for (let i = 0; i < audioLines.length; i++) {
 			const y = (2 * ((i * 5) + 1)) + yOffset;

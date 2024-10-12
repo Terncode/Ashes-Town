@@ -47,7 +47,7 @@ import { createDefaultButtonActions, useAction, deserializeActions, clearItemCac
 import { ClientSocketService } from '../components/services/gameService';
 import { initFeatureFlags, initLogger, log, createExpression, lookTowardPoint, createTargetedIrisesWithAdjustedEyelids, createExpressionForIrises, hasFeatureFlag } from './clientUtils';
 import { restorePlayerPosition, savePlayerPosition } from './sec';
-import { drawEntityLights, drawEntityLightSprites, drawMap, drawDebugRegions, drawDebugGraph, drawDetailedInfo, drawDebugAudios, drawAudioInfo } from './draw';
+import { drawEntityLights, drawEntityLightSprites, drawMap, drawDebugRegions, drawDebugGraph, drawDetailedInfo, drawAudioInfo } from './draw';
 import { updateTileSets, initializeTileHeightmaps } from '../common/tileUtils';
 import {
 	downAction, upAction, turnHeadAction, boopAction, interact, attack,
@@ -1711,10 +1711,7 @@ export class PonyTownGame implements Game {
 
 			if ((DEVELOPMENT || BETA) && this.__debug.showGraph) {
 				drawDebugGraph(this);
-			} else if (DEVELOPMENT && this.__debug.showAudioEngineData) {
-				drawDebugAudios(this);
 			}
-
 
 			if ((DEVELOPMENT || BETA) && showPalette) {
 				const paletteTexture = this.paletteManager.texture!;
@@ -1744,7 +1741,7 @@ export class PonyTownGame implements Game {
 			bindTexture(gl, 0, normalSpriteSheet.texture);
 			drawDetailedInfo(this);
 		}
-		if (BETA && this.__debug.audioInfo) {
+		if (BETA && this.__debug.audioEngineInfo) {
 			ortho(this.fboMatrix, 0, gl.drawingBufferWidth / ratio, gl.drawingBufferHeight / ratio, 0, 0, 1000, false);
 			gl.uniformMatrix4fv(spriteShaderWithColor.uniforms.transform, false, this.fboMatrix);
 			gl.uniform2f(spriteShaderWithColor.uniforms.textureSize,
