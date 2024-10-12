@@ -3,7 +3,7 @@ import { attachDebugMethod } from '../../common/utils';
 import { PonyTownGame } from '../game';
 import { EntityNoise } from './entityNoise';
 import { AudioMixer } from './soundMixer';
-import { SpritePlayer } from './spritePlayer';
+import { SpritePlayer } from './spritePlayer/spritePlayer';
 import { VolumeHandler } from './volumeHandler';
 
 export class AudioEngine {

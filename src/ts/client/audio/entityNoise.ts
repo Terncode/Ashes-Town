@@ -4,9 +4,10 @@ import { isPony } from '../../common/entities/entityUtils';
 import { Season, MapType } from '../../common/interfaces/commonInterfaces';
 import { trotting, walking } from '../../common/ponyStates';
 import { getTile } from '../../common/tileUtils';
-import { SpritePlayer } from './spritePlayer';
+import { SpritePlayer } from './spritePlayer/spritePlayer';
 import { PonyTownGame } from '../game';
 import { sample } from '../../common/utils';
+import { random } from 'lodash';
 // import { PonyTownGame } from '../game';
 // import { trotting } from '../ponyStates';
 // import { SpritePlayer } from './spritePlayer';
@@ -103,11 +104,12 @@ export class EntityNoise {
 	private play(entity: Entity, sounds: Playable[], lastFrame: LastFrame, volume?: number) {
 		this.last.set(entity, lastFrame);
 		const sound = sample(sounds)!;
+		const pitch = random(0.75, 1.25);
 		if (sound) {
 			if (this.__game.__player === entity) {
-				this.spritePlayer.playStatic(sound, volume);
+				this.spritePlayer.playStatic(sound, volume, pitch);
 			} else {
-				this.spritePlayer.playOnEntity(sound, entity.id, volume);
+				this.spritePlayer.playOnEntity(sound, entity.id, volume, pitch);
 			}
 		}
 	}
