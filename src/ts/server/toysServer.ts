@@ -1,5 +1,5 @@
 import { convertToysToNewFormat, getCollectedToysCountChunk, hasToyUnlocked, toysCount, TOY_CHUNK_SIZE } from '../common/toys';
-import { array, flatten, toInt } from '../common/utils';
+import { toInt } from '../common/utils';
 import { IClient, ServerEntity } from './serverInterfaces';
 import { updateEntityOptions } from './entityUtils';
 
@@ -26,18 +26,18 @@ export function getNextToyOrExtra(client: IClient) {
 	if (extra) {
 		return { extra: false, toy: 0 };
 	} else {
-		for (let i = toys.findIndex(t => t.type === toy) + 1; i < toys.length; i++) {
-		 	const type = toys[i].type;
-		 	if (hasToyUnlocked(type, collectedToys)) {
-		 		return { extra: false, toy: type };
-			}
-		}
-		/*for (let i = toy; i < toysCount; i++) {
+		// for (let i = toys.findIndex(t => t.type === toy) + 1; i < toysCount; i++) {
+		// 	const type = toys[i].type;
+		// 	if (hasToyUnlocked(type, collectedToys)) {
+		// 		return { extra: false, toy: type };
+		// 	}
+		// }
+		for (let i = toy; i < toysCount; i++) {
 			const toyType = i + 1;
 			if (hasToyUnlocked(toyType, collectedToys)) {
 				return { extra: false, toy: toyType };
 			}
-		}*/
+		}
 
 		return { extra: true, toy: 0 };
 	}
@@ -59,71 +59,72 @@ export function getCollectedToysCount(client: IClient) {
 
 // gifts and toys
 
- const toys = [
- 	// hat
- 	{ type: 0, multiplier: 20 }, //20, on NMN: 20, on Xmas: 20
- 	{ type: 0, multiplier: 15 }, //15, on NMN: 16, on Xmas: 19
- 	{ type: 0, multiplier: 15 }, //15, on NMN: 16, on Xmas: 19
- 	{ type: 0, multiplier: 15 }, // 15, on NMN: 16, on Xmas: 19
- 	// snowpony
- 	{ type: 0, multiplier: 15 }, //15, on NMN: 16, on Xmas: 17
- 	{ type: 0, multiplier: 10 }, // clothes 10, on NMN: 11, on Xmas: 15
- 	{ type: 0, multiplier: 3 }, // evil 3, on NMN: 7, on Xmas: 8
- 	// gift
- 	{ type: 0, multiplier: 10 }, //10, on NMN: 11, on Xmas: 16
- 	{ type: 0, multiplier: 10 }, //10, on NMN: 11, on Xmas: 16
- 	{ type: 0, multiplier: 10 }, //10, on NMN: 11, on Xmas: 16
- 	{ type: 0, multiplier: 10 }, //10, on NMN: 11, on Xmas: 16
- 	{ type: 0, multiplier: 5 }, //stable gift 5, on NMN: 7, on Xmas: 12
- 	// hanging thing
- 	{ type: 0, multiplier: 15 }, // bell 15, on NMN: 16, on Xmas: 17
- 	{ type: 0, multiplier: 15 }, // mistletoe 15 , on NMN: 16, on Xmas: 17
- 	{ type: 0, multiplier: 10 }, // cookie 10, on NMN: 12, on Xmas: 14
- 	{ type: 0, multiplier: 6 }, // spider 6, on NMN: 14, on Xmas: 7
-	// teddy
- 	{ type: 0, multiplier: 12 }, // brown 12, on NMN: 13, on Xmas: 13
- 	{ type: 0, multiplier: 12 }, // brown angel 12, on NMN: 13, on Xmas: 13
- 	{ type: 0, multiplier: 12 }, // black 12, on NMN: 13, on Xmas: 13
- 	{ type: 0, multiplier: 12 }, // black angel 12, on NMN: 13, on Xmas: 13
- 	{ type: 0, multiplier: 10 }, // brown clothes 10, on NMN: 13, on Xmas: 15
- 	{ type: 0, multiplier: 10 }, // black clothes 10, on NMN: 13, on Xmas: 15
- 	{ type: 0, multiplier: 7 }, // white santa 7, on NMN: 8, on Xmas: 14
- 	// xmas tree
- 	{ type: 0, multiplier: 10 }, //10, on NMN: 11, on Xmas: 14
- 	{ type: 0, multiplier: 10 }, //10, on NMN: 11, on Xmas: 14
- 	// deer
- 	{ type: 0, multiplier: 10 }, //10, on NMN: 11, on Xmas: 14
- 	{ type: 0, multiplier: 5 }, // with clothes 5, on NMN: 6, on Xmas: 12
- 	// candy horns
- 	{ type: 0, multiplier: 15 }, // one 15, on NMN: 16, on Xmas: 17
- 	{ type: 0, multiplier: 10 }, // two 10, on NMN: 11, on Xmas: 13
- 	{ type: 0, multiplier: 5 }, // two (alt) 5, on NMN: 6, on Xmas: 10
- 	// star
- 	{ type: 0, multiplier: 10 }, //10, on NMN: 14, on Xmas: 14
- 	// halo
- 	{ type: 0, multiplier: 10 }, //10, on NMN: 14, on Xmas: 12
- 	//kepler
- 	{ type: 0, multiplier: 2 }, //stablekitty 2, on NMN: 4, on Xmas: 4
- 	{ type: 0, multiplier: 1 }, //stablekitty halloween 1, on NMN: 8, on Xmas: 2
- 	{ type: 0, multiplier: 1 }, //stablekitty xmas 1, on NMN: 2, on Xmas: 8
- 	// hanging stuff
- 	{ type: 0, multiplier: 15 }, //cap 15, on NMN: 18, on Xmas: 16
- 	{ type: 0, multiplier: 10 }, //landmine 10, on NMN: 14, on Xmas: 14
- 	{ type: 0, multiplier: 10 }, //grenade 10, on NMN: 14, on Xmas: 14
- 	{ type: 0, multiplier: 1 }, //raven 1, on NMN: 4, on Xmas: 3
- 	{ type: 0, multiplier: 1 }, //radroach 1, on NMN: 4, on Xmas: 3
+// I left this toys here as reference it is not in used as we removed obtaining toys with gifts
+// export const toys = [
+// 	// hat
+// 	{ type: 0, multiplier: 20 }, //20, on NMN: 20, on Xmas: 20
+// 	{ type: 0, multiplier: 15 }, //15, on NMN: 16, on Xmas: 19
+// 	{ type: 0, multiplier: 15 }, //15, on NMN: 16, on Xmas: 19
+// 	{ type: 0, multiplier: 15 }, // 15, on NMN: 16, on Xmas: 19
+// 	// snowpony
+// 	{ type: 0, multiplier: 15 }, //15, on NMN: 16, on Xmas: 17
+// 	{ type: 0, multiplier: 10 }, // clothes 10, on NMN: 11, on Xmas: 15
+// 	{ type: 0, multiplier: 3 }, // evil 3, on NMN: 7, on Xmas: 8
+// 	// gift
+// 	{ type: 0, multiplier: 10 }, //10, on NMN: 11, on Xmas: 16
+// 	{ type: 0, multiplier: 10 }, //10, on NMN: 11, on Xmas: 16
+// 	{ type: 0, multiplier: 10 }, //10, on NMN: 11, on Xmas: 16
+// 	{ type: 0, multiplier: 10 }, //10, on NMN: 11, on Xmas: 16
+// 	{ type: 0, multiplier: 5 }, //stable gift 5, on NMN: 7, on Xmas: 12
+// 	// hanging thing
+// 	{ type: 0, multiplier: 15 }, // bell 15, on NMN: 16, on Xmas: 17
+// 	{ type: 0, multiplier: 15 }, // mistletoe 15 , on NMN: 16, on Xmas: 17
+// 	{ type: 0, multiplier: 10 }, // cookie 10, on NMN: 12, on Xmas: 14
+// 	{ type: 0, multiplier: 6 }, // spider 6, on NMN: 14, on Xmas: 7
+// 	// teddy
+// 	{ type: 0, multiplier: 12 }, // brown 12, on NMN: 13, on Xmas: 13
+// 	{ type: 0, multiplier: 12 }, // brown angel 12, on NMN: 13, on Xmas: 13
+// 	{ type: 0, multiplier: 12 }, // black 12, on NMN: 13, on Xmas: 13
+// 	{ type: 0, multiplier: 12 }, // black angel 12, on NMN: 13, on Xmas: 13
+// 	{ type: 0, multiplier: 10 }, // brown clothes 10, on NMN: 13, on Xmas: 15
+// 	{ type: 0, multiplier: 10 }, // black clothes 10, on NMN: 13, on Xmas: 15
+// 	{ type: 0, multiplier: 7 }, // white santa 7, on NMN: 8, on Xmas: 14
+// 	// xmas tree
+// 	{ type: 0, multiplier: 10 }, //10, on NMN: 11, on Xmas: 14
+// 	{ type: 0, multiplier: 10 }, //10, on NMN: 11, on Xmas: 14
+// 	// deer
+// 	{ type: 0, multiplier: 10 }, //10, on NMN: 11, on Xmas: 14
+// 	{ type: 0, multiplier: 5 }, // with clothes 5, on NMN: 6, on Xmas: 12
+// 	// candy horns
+// 	{ type: 0, multiplier: 15 }, // one 15, on NMN: 16, on Xmas: 17
+// 	{ type: 0, multiplier: 10 }, // two 10, on NMN: 11, on Xmas: 13
+// 	{ type: 0, multiplier: 5 }, // two (alt) 5, on NMN: 6, on Xmas: 10
+// 	// star
+// 	{ type: 0, multiplier: 10 }, //10, on NMN: 14, on Xmas: 14
+// 	// halo
+// 	{ type: 0, multiplier: 10 }, //10, on NMN: 14, on Xmas: 12
+// 	//kepler
+// 	{ type: 0, multiplier: 2 }, //stablekitty 2, on NMN: 4, on Xmas: 4
+// 	{ type: 0, multiplier: 1 }, //stablekitty halloween 1, on NMN: 8, on Xmas: 2
+// 	{ type: 0, multiplier: 1 }, //stablekitty xmas 1, on NMN: 2, on Xmas: 8
+// 	// hanging stuff
+// 	{ type: 0, multiplier: 15 }, //cap 15, on NMN: 18, on Xmas: 16
+// 	{ type: 0, multiplier: 10 }, //landmine 10, on NMN: 14, on Xmas: 14
+// 	{ type: 0, multiplier: 10 }, //grenade 10, on NMN: 14, on Xmas: 14
+// 	{ type: 0, multiplier: 1 }, //raven 1, on NMN: 4, on Xmas: 3
+// 	{ type: 0, multiplier: 1 }, //radroach 1, on NMN: 4, on Xmas: 3
 
- 	{ type: 0, multiplier: 7 }, //pumpkin 7, on NMN: 8, on Xmas: 7
- 	{ type: 0, multiplier: 3 }, //jacko 3, on NMN: 5, on Xmas: 4
- 	{ type: 0, multiplier: 1 }, //bloodwing 1, on NMN: 4, on Xmas: 2
- ];
+// 	{ type: 0, multiplier: 7 }, //pumpkin 7, on NMN: 8, on Xmas: 7
+// 	{ type: 0, multiplier: 3 }, //jacko 3, on NMN: 5, on Xmas: 4
+// 	{ type: 0, multiplier: 1 }, //bloodwing 1, on NMN: 4, on Xmas: 2
+// ];
 
 
-//rare (3-6): black snowpony, stable gift, spider, deer clothes, colored candycanes
-//super rare (1-2): all 3 keplers, raven
+// //rare (3-6): black snowpony, stable gift, spider, deer clothes, colored candycanes
+// //super rare (1-2): all 3 keplers, raven
 
-toys.forEach((toy, i) => toy.type = i + 1);
-export const toyTypes = flatten(toys.map(x => array(x.multiplier, x.type)));
+// toys.forEach((toy, i) => toy.type = i + 1);
+// const toyTypes = flatten(toys.map(x => array(x.multiplier, x.type)));
 
 
 //export const toysCount = toys.length;
