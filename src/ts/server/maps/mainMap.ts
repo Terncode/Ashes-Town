@@ -8,7 +8,8 @@ import * as entities from '../../common/entities';
 import {
 	addSpawnPointIndicators, pickEntity,
 	pickCap, pickCapPurse, pickCapMedkit, createRadroach, removeSeasonalObjects,
-	cycleEntity, pickUpEntity, createAnimatedSkeleton, createLandmine, convertToKillable, mainMinimapMap, createAddToMap, createKuler, createBoomgate } from './utils/mapUtils';
+	cycleEntity, pickUpEntity, createAnimatedSkeleton, createLandmine, convertToKillable, mainMinimapMap, createAddToMap, createKuler, createBoomgate, 
+	} from './utils/mapUtils';
 import {
 	createWoodenFenceMaker, createBarberedFence, createParkFenceMaker, createStoneWallFenceMaker, createSignWithText, createCoolDownGive
 } from '../controllerUtils';
@@ -11075,6 +11076,7 @@ export function createMainMap(world: World): ServerMap {
 	const otherFruits = [entities.orange, entities.orange2, entities.pear, entities.banana];
 	const guns = [entities.flaregun, entities.blowtorch];
 	const sticks = [entities.stick1empty, entities.stick2empty];
+	const gifts = [entities.gift1, entities.gift2];
 
 	const ctrls = map.controllers;
 
@@ -11086,6 +11088,9 @@ export function createMainMap(world: World): ServerMap {
 	ctrls.push(new ctrl.CollectableController(world, map, guns, 3, pickEntity));
 	ctrls.push(new ctrl.CollectableController(world, map, sticks, 8, pickEntity));
 
+	ctrls.push(new ctrl.CollectableController(
+		world, map, gifts, 50, pickEntity, undefined, undefined, undefined,
+		() => world.holiday === Holiday.Christmas || world.holiday === Holiday.NewYears));
 	ctrls.push(new ctrl.CollectableController(
 		world, map, [entities.cap], 5, pickCap, undefined, 1, undefined, undefined, 0.08));
 	ctrls.push(new ctrl.CollectableController(
