@@ -11077,6 +11077,7 @@ export function createMainMap(world: World): ServerMap {
 	const guns = [entities.flaregun, entities.blowtorch];
 	const sticks = [entities.stick1empty, entities.stick2empty];
 	const gifts = [entities.gift1, entities.gift2];
+	const candyCorn = [entities.candyCorn, entities.candyCornFlipped];
 
 	const ctrls = map.controllers;
 

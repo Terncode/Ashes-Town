@@ -961,7 +961,8 @@ export const giftToysTypes = [
 ];
 
 export const candyToysTypes = [
-	entities.candy.type
+	entities.candyCorn.type,
+	entities.candyCornFlipped.type
 ];
 
 export const giftRandomTypes = [
