@@ -1,5 +1,14 @@
-import { convertToysToNewFormat, getCollectedToysCountChunk, hasToyUnlocked, toysCount, TOY_CHUNK_SIZE } from '../common/toys';
-import { toInt } from '../common/utils';
+import { convertToysToNewFormat, getCollectedToysCountChunk, hasToyUnlocked, toysCount, TOY_CHUNK_SIZE,
+	 toyBell, toyBloodwing,
+	 toyCandyHorns0, toyCandyHorns1, toyCandyHorns2, toyCap,
+	 toyCookie, toyDeer0, toyDeer1, toyGrenade,
+	  toyHalo, toyHat, toyHat2, toyHat3, toyHat4, toyJacko, toyKepler0, toyKepler1,
+	   toyKepler2, toyLandmine, toyMistleToe, toyPumpkin, toyRadroach,
+	   toyRaven, toySnowPony0, toySnowPony1, toySnowPony2,
+	   toySpider, toyStableGift0, toyStableGift1, toyStableGift2, toyStableGift3, toyStableGift4,
+	   toyStar, toyTeddy0, toyTeddy1, toyTeddy2, toyTeddy3, toyTeddy4, toyTeddy5, toyTeddy6,
+	   toyXmasTree0, toyXmasTree1 } from '../common/toys';
+import { array, toInt } from '../common/utils';
 import { IClient, ServerEntity } from './serverInterfaces';
 import { updateEntityOptions } from './entityUtils';
 
@@ -58,73 +67,73 @@ export function getCollectedToysCount(client: IClient) {
 }
 
 // gifts and toys
+export const toyLuck = [
+	{ toy: toyHat, multiplayer: 20 },
+	{ toy: toyHat2, multiplayer: 15 },
+	{ toy: toyHat3, multiplayer: 15 },
+	{ toy: toyHat4, multiplayer: 15 },
 
-// I left this toys here as reference it is not in used as we removed obtaining toys with gifts
-// export const toys = [
-// 	// hat
-// 	{ type: 0, multiplier: 20 }, //20, on NMN: 20, on Xmas: 20
-// 	{ type: 0, multiplier: 15 }, //15, on NMN: 16, on Xmas: 19
-// 	{ type: 0, multiplier: 15 }, //15, on NMN: 16, on Xmas: 19
-// 	{ type: 0, multiplier: 15 }, // 15, on NMN: 16, on Xmas: 19
-// 	// snowpony
-// 	{ type: 0, multiplier: 15 }, //15, on NMN: 16, on Xmas: 17
-// 	{ type: 0, multiplier: 10 }, // clothes 10, on NMN: 11, on Xmas: 15
-// 	{ type: 0, multiplier: 3 }, // evil 3, on NMN: 7, on Xmas: 8
-// 	// gift
-// 	{ type: 0, multiplier: 10 }, //10, on NMN: 11, on Xmas: 16
-// 	{ type: 0, multiplier: 10 }, //10, on NMN: 11, on Xmas: 16
-// 	{ type: 0, multiplier: 10 }, //10, on NMN: 11, on Xmas: 16
-// 	{ type: 0, multiplier: 10 }, //10, on NMN: 11, on Xmas: 16
-// 	{ type: 0, multiplier: 5 }, //stable gift 5, on NMN: 7, on Xmas: 12
-// 	// hanging thing
-// 	{ type: 0, multiplier: 15 }, // bell 15, on NMN: 16, on Xmas: 17
-// 	{ type: 0, multiplier: 15 }, // mistletoe 15 , on NMN: 16, on Xmas: 17
-// 	{ type: 0, multiplier: 10 }, // cookie 10, on NMN: 12, on Xmas: 14
-// 	{ type: 0, multiplier: 6 }, // spider 6, on NMN: 14, on Xmas: 7
-// 	// teddy
-// 	{ type: 0, multiplier: 12 }, // brown 12, on NMN: 13, on Xmas: 13
-// 	{ type: 0, multiplier: 12 }, // brown angel 12, on NMN: 13, on Xmas: 13
-// 	{ type: 0, multiplier: 12 }, // black 12, on NMN: 13, on Xmas: 13
-// 	{ type: 0, multiplier: 12 }, // black angel 12, on NMN: 13, on Xmas: 13
-// 	{ type: 0, multiplier: 10 }, // brown clothes 10, on NMN: 13, on Xmas: 15
-// 	{ type: 0, multiplier: 10 }, // black clothes 10, on NMN: 13, on Xmas: 15
-// 	{ type: 0, multiplier: 7 }, // white santa 7, on NMN: 8, on Xmas: 14
-// 	// xmas tree
-// 	{ type: 0, multiplier: 10 }, //10, on NMN: 11, on Xmas: 14
-// 	{ type: 0, multiplier: 10 }, //10, on NMN: 11, on Xmas: 14
-// 	// deer
-// 	{ type: 0, multiplier: 10 }, //10, on NMN: 11, on Xmas: 14
-// 	{ type: 0, multiplier: 5 }, // with clothes 5, on NMN: 6, on Xmas: 12
-// 	// candy horns
-// 	{ type: 0, multiplier: 15 }, // one 15, on NMN: 16, on Xmas: 17
-// 	{ type: 0, multiplier: 10 }, // two 10, on NMN: 11, on Xmas: 13
-// 	{ type: 0, multiplier: 5 }, // two (alt) 5, on NMN: 6, on Xmas: 10
-// 	// star
-// 	{ type: 0, multiplier: 10 }, //10, on NMN: 14, on Xmas: 14
-// 	// halo
-// 	{ type: 0, multiplier: 10 }, //10, on NMN: 14, on Xmas: 12
-// 	//kepler
-// 	{ type: 0, multiplier: 2 }, //stablekitty 2, on NMN: 4, on Xmas: 4
-// 	{ type: 0, multiplier: 1 }, //stablekitty halloween 1, on NMN: 8, on Xmas: 2
-// 	{ type: 0, multiplier: 1 }, //stablekitty xmas 1, on NMN: 2, on Xmas: 8
-// 	// hanging stuff
-// 	{ type: 0, multiplier: 15 }, //cap 15, on NMN: 18, on Xmas: 16
-// 	{ type: 0, multiplier: 10 }, //landmine 10, on NMN: 14, on Xmas: 14
-// 	{ type: 0, multiplier: 10 }, //grenade 10, on NMN: 14, on Xmas: 14
-// 	{ type: 0, multiplier: 1 }, //raven 1, on NMN: 4, on Xmas: 3
-// 	{ type: 0, multiplier: 1 }, //radroach 1, on NMN: 4, on Xmas: 3
+	{ toy: toySnowPony0, multiplayer: 15 },
+	{ toy: toySnowPony1, multiplayer: 10 },
+	{ toy: toySnowPony2, multiplayer: 3 },
 
-// 	{ type: 0, multiplier: 7 }, //pumpkin 7, on NMN: 8, on Xmas: 7
-// 	{ type: 0, multiplier: 3 }, //jacko 3, on NMN: 5, on Xmas: 4
-// 	{ type: 0, multiplier: 1 }, //bloodwing 1, on NMN: 4, on Xmas: 2
-// ];
+	{ toy: toyStableGift0, multiplayer: 10 },
+	{ toy: toyStableGift1, multiplayer: 10 },
+	{ toy: toyStableGift2, multiplayer: 10 },
+	{ toy: toyStableGift3, multiplayer: 10 },
+	{ toy: toyStableGift4, multiplayer: 5 },
 
+	{ toy: toyBell, multiplayer: 15 },
+	{ toy: toyMistleToe, multiplayer: 15 },
+	{ toy: toyCookie, multiplayer: 10 },
+	{ toy: toySpider, multiplayer: 6 },
 
-// //rare (3-6): black snowpony, stable gift, spider, deer clothes, colored candycanes
-// //super rare (1-2): all 3 keplers, raven
+	{ toy: toyTeddy0, multiplayer: 12 },
+	{ toy: toyTeddy1, multiplayer: 12 },
+	{ toy: toyTeddy2, multiplayer: 12 },
+	{ toy: toyTeddy3, multiplayer: 12 },
+	{ toy: toyTeddy4, multiplayer: 10 },
+	{ toy: toyTeddy5, multiplayer: 10 },
+	{ toy: toyTeddy6, multiplayer: 7 },
 
-// toys.forEach((toy, i) => toy.type = i + 1);
-// const toyTypes = flatten(toys.map(x => array(x.multiplier, x.type)));
+	{ toy: toyXmasTree0, multiplayer: 10 },
+	{ toy: toyXmasTree1, multiplayer: 10 },
 
+	{ toy: toyDeer0, multiplayer: 10 },
+	{ toy: toyDeer1, multiplayer: 5 },
 
-//export const toysCount = toys.length;
+	{ toy: toyCandyHorns0, multiplayer: 15 },
+	{ toy: toyCandyHorns1, multiplayer: 10 },
+	{ toy: toyCandyHorns2, multiplayer: 5 },
+
+	{ toy: toyStar, multiplayer: 10 },
+
+	{ toy: toyHalo, multiplayer: 10 },
+
+	{ toy: toyKepler0, multiplayer: 2 },
+	{ toy: toyKepler1, multiplayer: 1 },
+	{ toy: toyKepler2, multiplayer: 1 },
+
+	{ toy: toyCap, multiplayer: 15 },
+	{ toy: toyLandmine, multiplayer: 10 },
+	{ toy: toyGrenade, multiplayer: 10 },
+	{ toy: toyRaven, multiplayer: 1 },
+	{ toy: toyRadroach, multiplayer: 1 },
+
+	{ toy: toyPumpkin, multiplayer: 7 },
+	{ toy: toyJacko, multiplayer: 3 },
+	{ toy: toyBloodwing, multiplayer: 1 },
+
+	// { toy: toyRat0, multiplayer: 0},
+	// { toy: toyRat1, multiplayer: 0},
+	// { toy: toyRat2, multiplayer: 0},
+	// { toy: toyFirePhoenix, multiplayer: 0},
+	// { toy: toyBalefirePhoenix, multiplayer: 0},
+	// { toy: toyCockatrice0, multiplayer: 0},
+	// { toy: toyCockatrice1, multiplayer: 0},
+	// { toy: toySkull0, multiplayer: 0},
+	// { toy: toySkull1, multiplayer: 0},
+	// { toy: toyUnicornSkull0, multiplayer: 0},
+	// { toy: toyunicornSkull1, multiplayer: 0},
+	// { toy: toyBigSpider, multiplayer: 0},
+].map(e => array(e.multiplayer, e.toy.index)).flat();
