@@ -413,6 +413,12 @@ export const lEntitiesVolume = DefinedLocalization.define({
 	//ru: 'Громкость окружения',
 });
 
+export const lNotificationVolume = DefinedLocalization.define({
+	default: 'Notification volume',
+	//ru: 'Громкость окружения',
+});
+
+
 export const lVolumeSettingsTitle = DefinedLocalization.define({
 	default: 'Volume settings'
 	//ru: ''
