@@ -96,6 +96,17 @@ export const toyRat2 = createToy('rat2', /*DefLang*/{ default: 'Rat (albino)', r
 export const toyFirePhoenix = createToy('firephoenix', /*DefLang*/{ default: 'Phoenix', ru: 'Феникс'});
 export const toyBalefirePhoenix = createToy('balefirephoenix', /*DefLang*/{ default: 'Balefire Phoenix', ru: 'Жар-Феникс'});
 
+export const toyCockatrice0 = createToy('cockatrice0', /*DefLang*/{ default: 'Cockatrice 1', ru: ''});
+export const toyCockatrice1 = createToy('cockatrice1', /*DefLang*/{ default: 'Cockatrice 2', ru: ''});
+
+export const toySkull0 = createToy('skull0', /*DefLang*/{ default: 'Skull 1', ru: ''});
+export const toySkull1 = createToy('skull1', /*DefLang*/{ default: 'Skull 2', ru: ''});
+
+export const toyUnicornSkull0 = createToy('unicornskull0', /*DefLang*/{ default: 'Unicorn Skull 1', ru: ''});
+export const toyunicornSkull1 = createToy('unicornskull1', /*DefLang*/{ default: 'Unicorn Skull 2', ru: ''});
+
+export const toyBigSpider = createToy('bigspider', /*DefLang*/{ default: 'Spider', ru: ''});
+
 localeCache.clear();
 
 export const toysCount = toys.length;
