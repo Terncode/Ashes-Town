@@ -78,6 +78,9 @@ const pingPongDialoguesFull: SpeechDialogueDesc = {
 			{ message: 'they are the rats...', type: MessageType.NPCThinking },
 		],
 		[
+			{ message: 'I heard there are some toys I don\'t even have...', type: MessageType.NPCThinking },
+		],
+		[
 			{ message: DefinedLocalization.define({
 				default : 'The landmine and the grenade are just props. You can\'t "use" them.',
 				ru: 'Гранаты и мины это просто муляж. Их нельзя "использовать".'}),
@@ -210,7 +213,8 @@ createPrice(toys.toyKepler1, { default: 3800, halloween: 1900 }); //Halloween va
 createPrice(toys.toyKepler2, { default: 3800, christmas: 1900 }); //Xmas variant
 
 createPrice(toys.toyPumpkin, { default: 1500, halloween: 750 });
-createPrice(toys.toyJacko, { default: 2500, halloween: 1250 });
+//createPrice(toys.toyJacko, { default: 2500, halloween: 1250 });
+
 createPrice(toys.toyBloodwing, { default: 3000, halloween: 1500 });
 
 createPrice(toys.toySkull0, { default: 500, halloween: 250 });
