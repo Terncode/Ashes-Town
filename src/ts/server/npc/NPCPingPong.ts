@@ -160,20 +160,20 @@ const pingpongDialogueFullChristmas: SpeechDialogueDesc = {
 };
 
 
-createPrice(toys.toyHat, { default: 50, christmas: 25 });
-createPrice(toys.toyHat2, { default: 500, christmas: 250 });
-createPrice(toys.toyHat3, { default: 500, christmas: 250 });
-createPrice(toys.toyHat4, { default: 500, christmas: 250 });
+createPrice(toys.toyHat, { default: 50, christmas: 25 }); //Red hat
+createPrice(toys.toyHat2, { default: 500, christmas: 250 }); //Green hat
+createPrice(toys.toyHat3, { default: 500, christmas: 250 }); // Blue hat
+createPrice(toys.toyHat4, { default: 500, christmas: 250 }); // Pink hat
 
-createPrice(toys.toySnowPony0, { default: 70, christmas: 35 });
-createPrice(toys.toySnowPony1, { default: 700, christmas: 350 });
-createPrice(toys.toySnowPony2, { default: 700, christmas: 350 });
+createPrice(toys.toySnowPony0, { default: 70, christmas: 35 }); //Default
+createPrice(toys.toySnowPony1, { default: 700, christmas: 350 }); //Snowpony with clothes
+createPrice(toys.toySnowPony2, { default: 700, halloween: 350 }); // Evil snowpony
 
-createPrice(toys.toyStableGift0, { default: 100, christmas: 50 });
+createPrice(toys.toyStableGift0, { default: 100, christmas: 50 }); 
 createPrice(toys.toyStableGift1, { default: 1000, christmas: 500 });
 createPrice(toys.toyStableGift2, { default: 1000, christmas: 500 });
 createPrice(toys.toyStableGift3, { default: 1000, christmas: 500 });
-createPrice(toys.toyStableGift4, { default: 2000, christmas: 1000 });
+//createPrice(toys.toyStableGift4, { default: 2000, christmas: 1000 }); //Stable-tec gift
 
 createPrice(toys.toyBell, { default: 800, christmas: 400 });
 createPrice(toys.toyMistleToe, { default: 800, christmas: 400 });
@@ -183,55 +183,55 @@ createPrice(toys.toyCap, { default: 800, halloween: 600, christmas: 600 });
 createPrice(toys.toyLandmine, { default: 800, halloween: 600, christmas: 600 });
 createPrice(toys.toyGrenade, { default: 800, halloween: 600, christmas: 600 });
 
-createPrice(toys.toyTeddy0, { default: 150, christmas: 75 });
-createPrice(toys.toyTeddy1, { default: 1500, christmas: 750 });
-createPrice(toys.toyTeddy2, { default: 1500, christmas: 750 });
-createPrice(toys.toyTeddy3, { default: 1500, christmas: 750 });
-createPrice(toys.toyTeddy4, { default: 2200, christmas: 1100 });
-createPrice(toys.toyTeddy5, { default: 2200, christmas: 1100 });
-createPrice(toys.toyTeddy6, { default: 3000, christmas: 1500 });
+createPrice(toys.toyTeddy0, { default: 150, christmas: 75 }); //Teddy brown
+createPrice(toys.toyTeddy1, { default: 1500, christmas: 750 }); //Teddy brown (angel)
+createPrice(toys.toyTeddy2, { default: 1500, christmas: 750 }); //Teddy black
+createPrice(toys.toyTeddy3, { default: 1500, christmas: 750 }); //Teddy black (angel)
+createPrice(toys.toyTeddy4, { default: 2200, christmas: 1100 }); //Teddy brown (clothes)
+createPrice(toys.toyTeddy5, { default: 2200, christmas: 1100 }); //Teddy black (clothes)
+//createPrice(toys.toyTeddy6, { default: 3000, christmas: 1500 }); //Teddy white (clothes)
 
 createPrice(toys.toyXmasTree0, { default: 1200, christmas: 600 });
 createPrice(toys.toyXmasTree1, { default: 1200, christmas: 600 });
 
 createPrice(toys.toyDeer0, { default: 1200, halloween: 800, christmas: 800 } );
-createPrice(toys.toyDeer1, { default: 1800, christmas: 900 });
+createPrice(toys.toyDeer1, { default: 1800, christmas: 900 }); //Deer clothes
 
-createPrice(toys.toyCandyHorns0, { default: 70, christmas: 35 });
-createPrice(toys.toyCandyHorns1, { default: 700, christmas: 350 });
-createPrice(toys.toyCandyHorns2, { default: 1400, christmas: 700 });
+createPrice(toys.toyCandyHorns0, { default: 70, christmas: 35 }); //Single
+createPrice(toys.toyCandyHorns1, { default: 700, christmas: 350 }); //Double
+//createPrice(toys.toyCandyHorns2, { default: 1400, christmas: 700 }); //Multi colored
 
 createPrice(toys.toyStar, { default: 1200, halloween: 800, christmas: 800 });
 
 createPrice(toys.toyHalo, { default: 1200, halloween: 800, christmas: 800 });
 
 createPrice(toys.toyKepler0, { default: 2100, halloween: 1400, christmas: 1400 });
-createPrice(toys.toyKepler1, { default: 3800, halloween: 2500, christmas: 2500 });
-createPrice(toys.toyKepler2, { default: 3800, halloween: 2500, christmas: 2500 });
+createPrice(toys.toyKepler1, { default: 3800, halloween: 1900 }); //Halloween variant
+createPrice(toys.toyKepler2, { default: 3800, christmas: 1900 }); //Xmas variant
 
 createPrice(toys.toyPumpkin, { default: 1500, halloween: 750 });
 createPrice(toys.toyJacko, { default: 2500, halloween: 1250 });
 createPrice(toys.toyBloodwing, { default: 3000, halloween: 1500 });
 
 createPrice(toys.toySkull0, { default: 500, halloween: 250 });
-createPrice(toys.toySkull1, { default: 5000, halloween: 2500 });
+//createPrice(toys.toySkull1, { default: 5000, halloween: 2500 }); //Glowing variant
 
 createPrice(toys.toyUnicornSkull0, { default: 500, halloween: 250 });
-createPrice(toys.toyunicornSkull1, { default: 5000, halloween: 2500 });
+//createPrice(toys.toyunicornSkull1, { default: 5000, halloween: 2500 }); //Glowing variant
 
 createPrice(toys.toyBigSpider, { default: 4500, halloween: 2250 });
 
-createPrice(toys.toyRat0, { default: 2000, halloween: 1300, christmas: 1300 });
-createPrice(toys.toyRat1, { default: 2500, halloween: 1650, christmas: 1650 });
-createPrice(toys.toyRat2, { default: 4000, halloween: 2650, christmas: 2650 });
+createPrice(toys.toyRat0, { default: 2000, halloween: 1300, christmas: 1300 }); //Gray rat
+createPrice(toys.toyRat1, { default: 2500, halloween: 1650, christmas: 1650 }); //Brown rat
+//createPrice(toys.toyRat2, { default: 4000, halloween: 2650, christmas: 2650 }); //Albino rat
 
 createPrice(toys.toyRaven, { default: 2300, halloween: 1500, christmas: 1500 });
 createPrice(toys.toyRadroach, { default: 2300, halloween: 1500, christmas: 1500 });
 createPrice(toys.toyFirePhoenix, { default: 4000, halloween: 2650, christmas: 2650 });
-createPrice(toys.toyBalefirePhoenix, { default: 6000, halloween: 4000, christmas: 4000 });
+//createPrice(toys.toyBalefirePhoenix, { default: 6000, halloween: 4000, christmas: 4000 });
 
 createPrice(toys.toyCockatrice0, { default: 3000, halloween: 2000, christmas: 2000 });
-createPrice(toys.toyCockatrice1, { default: 4000, halloween: 2650, christmas: 2650 });
+//createPrice(toys.toyCockatrice1, { default: 4000, halloween: 2650, christmas: 2650 });
 
 function createPrice(toy: Toy, pricing: Pricing) {
 	return prices.push({ prices: pricing, toy });
@@ -241,9 +241,10 @@ function createPrice(toy: Toy, pricing: Pricing) {
 prices.sort((a,b) => a.toy.index > b.toy.index ? 1 : -1); 
 
 export function createNPCPingPong(x: number, y: number, world: World, map: ServerMap) {
-	if (prices.length !== toys.toysCount) {
-		throw new Error('Incorrectly specified toys');
-	}
+	//Removed since now some toys are unlock only
+	//if (prices.length !== toys.toysCount) {
+	//	throw new Error('Incorrectly specified toys');
+	//}
 
 	const getPrice = (price: Pricing, holiday: Holiday) => {
 		let currentPrice = price.default;
