@@ -67,7 +67,7 @@ export const toyXmasTree1 = createToy('xmas_tree1', /*DefLang*/{ default: 'Heart
 export const toyDeer0 = createToy('deer0', /*DefLang*/{ default: 'Deer', ru: 'Олень' });
 export const toyDeer1 = createToy('deer1', /*DefLang*/{ default: 'Deer (clothes)', ru: 'Олень (одежда)' });
 
-export const toyCandyHorns0 = createToy('candy_horns0', /*DefLang*/{ default: 'Candy canes', ru: 'Леденцы'});
+export const toyCandyHorns0 = createToy('candy_horns0', /*DefLang*/{ default: 'Candy cane', ru: 'Леденцы'});
 export const toyCandyHorns1 = createToy('candy_horns1', /*DefLang*/{ default: 'Candy canes', ru: 'Леденцы'});
 export const toyCandyHorns2 = createToy('candy_horns2', /*DefLang*/{ default: 'Candy canes', ru: 'Леденцы'});
 
@@ -96,14 +96,14 @@ export const toyRat2 = createToy('rat2', /*DefLang*/{ default: 'Rat (albino)', r
 export const toyFirePhoenix = createToy('firephoenix', /*DefLang*/{ default: 'Phoenix', ru: 'Феникс'});
 export const toyBalefirePhoenix = createToy('balefirephoenix', /*DefLang*/{ default: 'Balefire Phoenix', ru: 'Жар-Феникс'});
 
-export const toyCockatrice0 = createToy('cockatrice0', /*DefLang*/{ default: 'Cockatrice 1', ru: 'Кокатрис 1'});
-export const toyCockatrice1 = createToy('cockatrice1', /*DefLang*/{ default: 'Cockatrice 2', ru: 'Кокатрис 2'});
+export const toyCockatrice0 = createToy('cockatrice0', /*DefLang*/{ default: 'Cockatrice', ru: 'Кокатрис'});
+export const toyCockatrice1 = createToy('cockatrice1', /*DefLang*/{ default: 'Cockatrice (Alt)', ru: 'Кокатрис (Альтернатива)'});
 
-export const toySkull0 = createToy('skull0', /*DefLang*/{ default: 'Skull 1', ru: 'Череп 1'});
-export const toySkull1 = createToy('skull1', /*DefLang*/{ default: 'Skull 2', ru: 'Череп 2'});
+export const toySkull0 = createToy('skull0', /*DefLang*/{ default: 'Skull', ru: 'Череп'});
+export const toySkull1 = createToy('skull1', /*DefLang*/{ default: 'Skull (Alt)', ru: 'Череп (Альтернатива)'});
 
-export const toyUnicornSkull0 = createToy('unicornskull0', /*DefLang*/{ default: 'Unicorn Skull 1', ru: 'Череп единорога 1'});
-export const toyunicornSkull1 = createToy('unicornskull1', /*DefLang*/{ default: 'Unicorn Skull 2', ru: 'Череп единорога 2'});
+export const toyUnicornSkull0 = createToy('unicornskull0', /*DefLang*/{ default: 'Unicorn Skull', ru: 'Череп единорога'});
+export const toyunicornSkull1 = createToy('unicornskull1', /*DefLang*/{ default: 'Unicorn Skull (Alt)', ru: 'Череп единорога (Альтернатива)'});
 
 export const toyBigSpider = createToy('bigspider', /*DefLang*/{ default: 'Spider', ru: 'Паук'});
 
