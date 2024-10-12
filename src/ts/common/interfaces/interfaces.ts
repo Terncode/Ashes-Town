@@ -936,6 +936,7 @@ export interface BrowserSettings {
 		music: number;
 		ambient: number;
 		ui: number;
+		notification: number;
 		environment: number;
 		stereoMode: StereoMode,
 	};
@@ -2666,13 +2667,12 @@ export interface DebugFlags {
 	showColliderMap?: boolean;
 	showHeightmap?: boolean;
 	showWalkableMap?: boolean;
-	audioInfo?: boolean;
 	pathFinderGrid?: boolean;
 	tileIndices?: boolean;
 	gridLines?: boolean;
 	tileGrid?: boolean;
 	detailedInfo?: boolean;
-	showAudioEngineData?: boolean;
+	audioEngineInfo?: boolean;
 }
 
 export const enum UpdateFlags {
@@ -2786,6 +2786,7 @@ export enum AudioType {
 	Position,
 	Entity,
 	UI,
+	Notification,
 }
 export interface AudioPoint extends Point {
 	distance: number;
