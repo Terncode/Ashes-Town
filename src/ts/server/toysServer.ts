@@ -115,7 +115,7 @@ export const toyLuckGifts = [
 	{ toy: toySnowPony2, multiplayer: 1 },
 	{ toy: toySpider, multiplayer: 1 },
 	{ toy: toyPumpkin, multiplayer: 1 },
-	{ toy: toyJacko, multiplayer: 1 },
+	{ toy: toyJacko, multiplayer: 0 }, //Unlock only
 	{ toy: toyBloodwing, multiplayer: 1 },
 	{ toy: toyKepler1, multiplayer: 1 },
 	{ toy: toySkull0, multiplayer: 1},
@@ -126,15 +126,15 @@ export const toyLuckGifts = [
 ].map(e => array(e.multiplayer, e.toy.index)).flat();
 
 export const toyLuckCandy = [
-	{ toy: toySnowPony2, multiplayer: 15 },
-	{ toy: toySpider, multiplayer: 15 },
-	{ toy: toyPumpkin, multiplayer: 15 },
-	{ toy: toyJacko, multiplayer: 15 },
+	{ toy: toySnowPony2, multiplayer: 10 },
+	{ toy: toySpider, multiplayer: 20 },
+	{ toy: toyPumpkin, multiplayer: 20 },
+	{ toy: toyJacko, multiplayer: 5 }, //Unlock only
 	{ toy: toyBloodwing, multiplayer: 15 },
 	{ toy: toyKepler1, multiplayer: 10 },
-	{ toy: toySkull0, multiplayer: 15},
+	{ toy: toySkull0, multiplayer: 25},
 	{ toy: toySkull1, multiplayer: 5}, //Unlock only
-	{ toy: toyUnicornSkull0, multiplayer: 15},
+	{ toy: toyUnicornSkull0, multiplayer: 25},
 	{ toy: toyunicornSkull1, multiplayer: 5}, //Unlock only
 	{ toy: toyBigSpider, multiplayer: 10},
 
