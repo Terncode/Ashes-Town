@@ -349,7 +349,7 @@ const wakes = [
 ];
 
 // swimming effects of different size; add value per tail
-const wakeIndices = [0, 3, 2, 3, 3, 2, 3, 0, 3, 3, 3, 2, 4, 3, 2, 2, 0, 2, 2, 2, 3, 3, 2, 3, 3, 2, 2, 3, 4, 4, 2, 3, 0, 0, 4, 3, 3, 4, 4, 0, 2, 2, 0, 0, 0, 4, 3, 3, 4, 3, 4, 3, 4, 4, 3, 3, 4];
+const wakeIndices = [0, 3, 2, 3, 3, 2, 3, 0, 3, 3, 3, 2, 4, 3, 2, 2, 0, 2, 2, 2, 3, 3, 2, 3, 3, 2, 2, 3, 4, 4, 2, 3, 0, 0, 4, 3, 3, 4, 4, 0, 2, 2, 0, 0, 0, 4, 3, 3, 4, 3, 4, 3, 4, 4, 3, 3, 4, 0, 0];
 
 function getWakeIndex(info: Info) {
 	const tail = info.tail && info.tail.type || 0;
