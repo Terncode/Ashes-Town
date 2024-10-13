@@ -428,8 +428,10 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		batch.multiplyTransform(sizeMat);
 	}
 
-	if (info.chestAccessory ? info.chestAccessory.type === 12 || info.chestAccessory.type === 13 : false) {
+	if (info.chestAccessory ? info.chestAccessory.type === 12 : false) {
 		chestX += 10;
+	} else if (info.chestAccessory ? info.chestAccessory.type === 13 : false) {
+		chestX += 7;
 	}
 
 	const shadow = atDef(state.animation.shadow, state.animationFrame, defaultShadow);
@@ -576,7 +578,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	const backAccNone = backAccessoryType === 0 || backAccessoryType === -1;
 	const backAccBow = backAccessoryType === 1;
 	const chestAccessoryType = info.chestAccessory ? info.chestAccessory.type : -1;
-	const chestAccCoat = (chestAccessoryType === 9) || (chestAccessoryType === 12);
+	const chestAccCoat = (chestAccessoryType === 9) || (chestAccessoryType === 12) || (chestAccessoryType === 13);
 	const isChestAccessoryCape = chestAccessoryType === 1;
 	const hasChestAndBack = doesSetExist(info.chestAccessory) && doesSetExist(info.backAccessory);
 	const hasSleeves = sleevedAccessory(info.chestAccessory);
