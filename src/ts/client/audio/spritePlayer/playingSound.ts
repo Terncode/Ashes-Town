@@ -3,28 +3,25 @@ import { Playable } from '../../../common/interfaces/interfaces';
 import { SoundChannel } from './soundChannel';
 
 export class PlayingSound<T = undefined> {
-	private id: number;
-	private destroyed = false;
-	private static END_EVENTS = ['stop', 'end'];
-	private _volume?: number;
+	protected id: number;
+	protected destroyed = false;
+	protected static END_EVENTS = ['stop', 'end'];
+	protected _volume?: number;
 
-	private _x?: number;
-	private _y?: number;
-	private _z?: number;
-	public data: T;
-	private _loop?: boolean;
-	private _rate?: number;
-	private sprite: [number, number] | [number, number, boolean];
+	protected _x?: number;
+	protected _y?: number;
+	protected _z?: number;
+	protected _loop?: boolean;
+	protected _rate?: number;
 
-	constructor(private howl: Howl, sprites: SoundSpriteDefinitions, public readonly soundChannel: SoundChannel<T>, public readonly soundFile: Playable, private onDestroy: () => void, data: T) {
-		this.sprite = sprites[this.soundFile];
-		this.data = data;
+	constructor(protected howl: Howl, public readonly soundChannel: SoundChannel<any>, public readonly soundFile: Playable, protected onDestroy: () => void, public data: T) {
 		this.id = this.howl.play(soundFile);
 
 		PlayingSound.END_EVENTS.forEach(event => {
 			this.howl.on(event, this.onEnd);
 		});
 	}
+
 	private destroy() {
 		if (this.destroyed) return;
 		this.onDestroy();
@@ -40,12 +37,11 @@ export class PlayingSound<T = undefined> {
 	};
 
 	get timestamp() {
-		return (this.howl.seek(this.id) * 1000) - this.sprite[0];
+		return (this.howl.seek(this.id) * 1000);
 	}
 
 	get duration() {
-		const sprite = this.sprite;
-		return sprite[1];
+		return this.howl.duration(this.id);
 	}
 
 	setTimestamp(seek: number) {
@@ -56,11 +52,13 @@ export class PlayingSound<T = undefined> {
 	get volume() {
 		return this._volume ?? this.soundChannel.volume;
 	}
+
 	setVolume(volume: number) {
 		this._volume = volume / 100;
 		this.updateVolume();
 		return this;
 	}
+
 	updateVolume() {
 		const v = (this._volume || 1) * this.soundChannel.volume;
 		this.howl.volume(v, this.id);
@@ -111,5 +109,27 @@ export class PlayingSound<T = undefined> {
 	}
 	get playing() {
 		return this.howl.playing(this.id);
+	}
+}
+
+export class PlayingSoundSprite<T = undefined> extends PlayingSound<T> {
+	private sprite: [number, number] | [number, number, boolean];
+
+	constructor(howl: Howl, sprites: SoundSpriteDefinitions, soundChannel: SoundChannel<T>, soundFile: Playable, onDestroy: () => void, data: T) {
+		super(howl, soundChannel, soundFile, onDestroy, data);
+		this.sprite = sprites[soundFile];
+	}
+	get timestamp() {
+		return (this.howl.seek(this.id) * 1000) - this.sprite[0];
+	}
+
+	get duration() {
+		const sprite = this.sprite;
+		return sprite[1];
+	}
+
+	setTimestamp(seek: number) {
+		this.howl.seek(seek / 1000, this.id);
+		return this;
 	}
 }

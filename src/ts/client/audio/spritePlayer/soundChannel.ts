@@ -1,29 +1,29 @@
-import { Howl, SoundSpriteDefinitions } from 'howler';
 import { Playable } from '../../../common/interfaces/interfaces';
 import { removeItem } from '../../../common/utils';
 import { PlayingSound } from './playingSound';
 
+export type PlayableSoundFactory<A, B = any> = (self: SoundChannel<A>, soundFile: Playable, data: A, onEnd: () => void) => PlayingSound<A> | (B extends PlayingSound<A> ? B : never);
+
 export class SoundChannel<TBase> {
-	private howl?: Howl;
-	private sprites?: SoundSpriteDefinitions;
+	private playableSoundFactory?: PlayableSoundFactory<TBase>;
 	private _volume = 1;
 	public playingSounds: PlayingSound<TBase>[] = [];
 
 	get ready() {
-		return !!this.howl;
+		return !!this.playableSoundFactory;
 	}
 
-	setHowl(howl: Howl, sprites: SoundSpriteDefinitions) {
-		this.howl = howl;
-		this.sprites = sprites;
+	setPlayableSoundFactory<T>(playableSoundFactory: PlayableSoundFactory<TBase, T> ) {
+		this.playableSoundFactory = playableSoundFactory;
 	}
 
-	play<T extends TBase>(soundFile: Playable, volume = 100, rate = 1, data: T) {
-		if (!this.howl || !this.sprites)
+	play<T extends TBase>(soundFile: Playable, data: T) {
+		if (!this.playableSoundFactory)
 			return undefined;
-		const playingAudio = new PlayingSound<T>(this.howl, this.sprites, this as any, soundFile, () => {
+
+		const playingAudio = this.playableSoundFactory(this, soundFile, data as any, () => {
 			removeItem(this.playingSounds, playingAudio);
-		}, data as any).setVolume(volume).setRate(rate).play();
+		});
 		this.playingSounds.push(playingAudio);
 		return playingAudio;
 	}

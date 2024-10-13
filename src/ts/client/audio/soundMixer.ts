@@ -1,4 +1,4 @@
-import { Season, Holiday, Weather, MapType } from '../../common/interfaces/commonInterfaces';
+import { Season, Holiday, MapType } from '../../common/interfaces/commonInterfaces';
 import { audioFiles } from '../../generated/audioFiles';
 import { PonyTownGame } from '../game';
 import { AudioPlayer } from './audioPlayer';
@@ -17,13 +17,9 @@ export class AudioMixer {
 
 	reloadTracks() {
 		this.reloadMusicTrack();
-		this.reloadAmbientTrack();
 	}
 	reloadMusicTrack() {
 		this.musicPlayer.setTracks(this.getMusicTracks());
-	}
-	reloadAmbientTrack() {
-		this.ambientPlayer.setTracks(this.getAmbientTracks());
 	}
 	setCanPlay(value: boolean) {
 		this.audioPlayers.forEach(p => p.setCanPlay(value));
@@ -99,71 +95,6 @@ export class AudioMixer {
 			...(this.holiday === Holiday.Halloween ? [
 				musicTracks.yourLastNightmare,
 				musicTracks.eternal,
-			] : []),
-		];
-
-		return tracks[this.mapType] ? tracks[this.mapType]() : defaultTracks;
-	}
-	getAmbientTracks() {
-		const tracks: MapTracks = {};
-
-		tracks[MapType.Island] = () => [
-			...(this.weather === Weather.None ? [
-				musicTracks.mainAmbience,
-			] : []),
-			...(this.weather === Weather.Snow ? [
-				musicTracks.mainAmbience,
-			] : []),
-			...(this.weather === Weather.AutumnWind ? [
-				musicTracks.lightbreeze,
-			] : []),
-			...(this.weather === Weather.RadStorm ? [
-				musicTracks.radstorm,
-			] : []),
-			...(this.weather === Weather.Rain ? [
-				musicTracks.rain,
-			] : []),
-		];
-
-		tracks[MapType.House] = () => [
-			musicTracks.insideAmbience
-		];
-
-		tracks[MapType.Cave] = () => [
-			musicTracks.caveAmbience,
-		];
-
-		tracks[MapType.Stable] = () => [
-			musicTracks.stableAmbience,
-		];
-
-		tracks[MapType.Sewers] = () => [
-			musicTracks.sewersAmbience,
-			musicTracks.sewersAmbience2,
-		];
-
-		tracks[MapType.Saloon] = () => [
-			...(this.weather !== Weather.Rain ? [
-				musicTracks.insideAmbience,
-				musicTracks.muffledRain,
-			] : []),
-		];
-
-		const defaultTracks = [
-			...(this.weather === Weather.None ? [
-				musicTracks.mainAmbience,
-			] : []),
-			...(this.weather === Weather.Snow ? [
-				musicTracks.mainAmbience,
-			] : []),
-			...(this.weather === Weather.AutumnWind ? [
-				musicTracks.lightbreeze,
-			] : []),
-			...(this.weather === Weather.Rain ? [
-				musicTracks.rain,
-			] : []),
-			...(this.weather === Weather.RadStorm ? [
-				musicTracks.radstorm,
 			] : []),
 		];
 

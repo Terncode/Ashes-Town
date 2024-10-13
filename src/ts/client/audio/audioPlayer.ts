@@ -92,7 +92,7 @@ export class AudioPlayer {
 	}
 	stop = () => {
 		this.stopInstance();
-	}
+	};
 	setCanPlay(value: boolean) {
 		this.canPlay = value;
 		if (!this.canPlay) {

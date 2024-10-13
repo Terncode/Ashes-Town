@@ -7,9 +7,9 @@ import { Howl, Howler } from 'howler';
 import { fetchProgress } from '../../fetchProgress';
 import { lErrorOccurredOnAudioDownload } from '../../localization/langMisc';
 import { toWorldX, toWorldY } from '../../../common/positionUtils';
-import { SoundChannel } from './soundChannel';
+import { PlayableSoundFactory, SoundChannel } from './soundChannel';
 import { lNotSupportingAnyAudioType } from '../../localization/langPlaybox';
-import { PlayingSound } from './playingSound';
+import { PlayingSound, PlayingSoundSprite } from './playingSound';
 import { AudioLocationStatic, AudioLocationPosition, AudioLocationEntity,
 	AudioLocationUI, AudioData, AudioLocationNotification } from '../../interfaces';
 
@@ -47,6 +47,8 @@ export class SpritePlayer {
 	private _percentage = 100;
 
 	public readonly channels = {
+		music: new SoundChannel<AudioData>(),
+		ambient: new SoundChannel<AudioData>(),
 		ui: new SoundChannel<AudioData>(),
 		entity: new SoundChannel<AudioData>(),
 		notification: new SoundChannel<AudioData>(),
@@ -82,7 +84,7 @@ export class SpritePlayer {
 
 		this._init = true;
 		this._status = 'Loading';
-		fetchProgress(getUrl(`sounds/${audioFiles.fileName}.${format}`), (status: any, data: any, fallback: any) => {
+		fetchProgress(getUrl(`audio/${audioFiles.fileName}.${format}`), (status: any, data: any, fallback: any) => {
 			if (status === 'progress') {
 				const percentage = (data as number) * 0.99 / 1; // last 1 percent uses howler to load files
 				this._percentage = Math.round(percentage);
@@ -107,13 +109,33 @@ export class SpritePlayer {
 				sprite: audioFiles.sprite,
 				volume: 100,
 			});
+
 			howl.load();
 			howl.pos(0, 0, 0);
 			return new Promise<void>((resolve, reject) => {
 				howl.once('load', () => {
+					this._percentage = 100;
 					howl.pos(0, 0, 0);
-					for (const channel of this.channelsArray) {
-						channel.setHowl(howl, audioFiles.sprite);
+					if (DEVELOPMENT) {
+						const spriteBasedFactory: PlayableSoundFactory<AudioData> = (channel, soundFile, data, onDestroy) =>
+							new PlayingSoundSprite(howl, audioFiles.sprite, channel, soundFile, onDestroy, data);
+
+						this.channels.ambient.setPlayableSoundFactory(spriteBasedFactory);
+						this.channels.ui.setPlayableSoundFactory(spriteBasedFactory);
+						this.channels.music.setPlayableSoundFactory(spriteBasedFactory);
+						this.channels.notification.setPlayableSoundFactory(spriteBasedFactory);
+						this.channels.entity.setPlayableSoundFactory(spriteBasedFactory);
+
+						const onLoadBasedFactory: PlayableSoundFactory<AudioData> = (channel, soundFile, data, onDestroy) =>
+							new PlayingSound(howl, channel, soundFile, onDestroy, data);
+
+						this.channels.music.setPlayableSoundFactory(onLoadBasedFactory);
+
+						for (const channel of this.channelsArray) {
+							if (!channel['playableSoundFactory'])
+								throw new Error(`Missing playableSoundFactory`);
+						}
+
 					}
 					resolve();
 				});
@@ -137,20 +159,20 @@ export class SpritePlayer {
 		}
 	}
 	playUI(soundFile: Playable) {
-		return !!this.channels.ui.play(soundFile, 100, 1, createAudioLocationUI());
+		return this.channels.ui.play(soundFile, createAudioLocationUI());
 	}
 	playNotification(soundFile: Playable) {
-		return !!this.channels.notification.play(soundFile, 100, 1, createAudioLocationNotification());
+		return this.channels.notification.play(soundFile, createAudioLocationNotification());
 	}
 	playStatic(soundFile: Playable, volume = 100, rate = 1) {
-		return !!this.channels.entity.play(soundFile, volume, rate, createAudioLocationStatic());
+		return this.channels.entity.play(soundFile, createAudioLocationStatic())?.setVolume(volume).setRate(rate);
 	}
 	playOnEntity(soundFile: Playable, entityId: number, volume = 100, rate = 1) {
 		const entity = this.game.__map.__entitiesById.get(entityId);
 		if (!entity)
 			return undefined;
 
-		const audio = this.channels.entity.play(soundFile, volume, rate, createAudioLocationEntity(entityId));
+		const audio = this.channels.entity.play(soundFile, createAudioLocationEntity(entityId))?.setVolume(volume).setRate(rate);
 		if (audio) {
 			this.updateEntityTrack(audio);
 			return true;
@@ -158,7 +180,7 @@ export class SpritePlayer {
 		return false;
 	}
 	playOnPos(soundFile: Playable, audioPoint: AudioPoint, volume = 100) {
-		const audio = this.channels.entity.play(soundFile, volume, 1, createAudioLocationPosition(audioPoint));
+		const audio = this.channels.entity.play(soundFile, createAudioLocationPosition(audioPoint))?.setVolume(volume);
 		if (audio) {
 			this.updatePositionalAudio(audio);
 			return true;

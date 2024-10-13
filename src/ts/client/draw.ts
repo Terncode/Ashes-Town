@@ -642,14 +642,14 @@ export function drawAudioInfo(game: PonyTownGame) {
 		spriteBatch.save();
 		spriteBatch.scale(scale, scale);
 
-		const  {spritePlayer, volume } = game.audioEngine.__getDebug();
+		const  { spritePlayer, volume } = game.audioEngine.__getDebug();
 		const chls = game.audioEngine.spritePlayer.channels;
 		const audioLines = [
 			{c: WHITE, t: `Audio Engine:`},
 			{c: WHITE, t: `[${volume.master}]: Master`},
 			{c: WHITE, t: `[${volume.music}]: Music`},
-			{c: WHITE, t: `[${volume.ambient}]: Ambient`},
 
+			{c: WHITE, t: `[${Math.ceil(chls.ambient.volume * 100)}%]: Ambient(${chls.ambient.playingSounds.length})`},
 			{c: WHITE, t: `[${Math.ceil(chls.entity.volume * 100)}%]: Entity(${chls.entity.playingSounds.length})`},
 			{c: WHITE, t: `[${Math.ceil(chls.notification.volume * 100)}%]: Notification(${chls.notification.playingSounds.length})`},
 			{c: WHITE, t: `[${Math.ceil(chls.ui.volume * 100)}%]: UI(${chls.ui.playingSounds.length})`},
