@@ -15,7 +15,8 @@ import imagemin from 'gulp-imagemin';
 import autoprefixer from 'gulp-autoprefixer';
 import liveServer from 'gulp-live-server';
 import sizereport from 'gulp-sizereport';
-import { deleteAsync } from 'del';
+import { deleteAsync, deleteSync } from 'del';
+import os from 'os';
 import { hideBin } from 'yargs/helpers';
 //import mocha from 'gulp-spawn-mocha';
 //import remapIstanbul from 'remap-istanbul/lib/gulpRemapIstanbul';
@@ -394,14 +395,14 @@ const music = () => gulp.src(path.join(config.assetsPath, 'assets/music/*.wav'),
 		}
 	}));
 
-const sounds = async (cb) => {
-	const audioPath = path.join('assets-source', 'sounds');
-	const output = path.join('assets', 'sounds');
-	const temp = path.join('assets', 'sounds-temp');
+const sounds = cb => {
+	const audioPath = path.join('assets-source', 'audio');
+	const output = path.join('assets', 'audio');
+	const temp = path.join(os.tmpdir(), 'ashes-town-audio-compiler');
 	if (!fs.existsSync(temp)) {
 		fs.mkdirSync(temp);
 	} else {
-		await deleteAsync(temp);
+		deleteSync(temp, { force: true });
 		fs.mkdirSync(temp);
 	}
 
@@ -413,7 +414,7 @@ const sounds = async (cb) => {
 			if (stats.isDirectory()) {
 				audioDump(lookingPath);
 			} else if (stats.isFile()) {
-				const rawFileName = lookingPath.replace(/assets-source[\/\\]sounds[\/\\]/, '');
+				const rawFileName = lookingPath.replace(/assets-source[\/\\]audio[\/\\]/, '');
 
 				const { fileName, fileExtension } = splitName(rawFileName);
 				const camelCasedName = fileName.split(/[\/\\]/g).map(s => _.camelCase(s)).join('_');
@@ -434,7 +435,6 @@ const sounds = async (cb) => {
 
 	const opts = {output: path.join(output, 'audio-sprites'), format: 'howler'};
 	const readFiles = fs.readdirSync(temp).map(a => path.join(temp, a));
-	console.log(`Building ${readFiles.length} audio sprites`);
 	const genAudioSprite = () => {
 		return new Promise((resolve, reject) => {
 			audioSprite(readFiles, opts, (err, obj) => {
@@ -446,7 +446,7 @@ const sounds = async (cb) => {
 
 	genAudioSprite()
 		.then(data => {
-			deleteAsync(temp);
+			deleteSync(temp, { force: true });
 			return data;
 		})
 		.then(writeAudioFiles)
