@@ -1,6 +1,6 @@
 import { Component, Output, Input, EventEmitter, OnInit, OnDestroy, TemplateRef, ViewChild } from '@angular/core';
 import { Subscription } from 'rxjs';
-import { AccountSettings, BrowserSettings, GraphicsQuality, WeatherDetails } from '../../../common/interfaces/interfaces';
+import { AccountSettings, BrowserSettings, GraphicsQuality, LocaleIndex, WeatherDetails } from '../../../common/interfaces/interfaces';
 import { SettingsService } from '../../services/settingsService';
 import {
 	DEFAULT_CHATLOG_OPACITY, MAX_CHATLOG_RANGE, MIN_CHATLOG_RANGE, isChatlogRangeUnlimited, MAX_FILTER_WORDS_LENGTH
@@ -18,8 +18,59 @@ import { BsModalRef, BsModalService, ModalOptions } from 'ngx-bootstrap/modal';
 import { UserInput } from '../../../client/input/input';
 import { saveAs } from '../../../client/saveAs';
 import { Tabset } from '../tabset/tabset';
+import { AudioEngine } from '../../../client/audio/audioEngine';
+import { AudioChannelType } from '../../../client/interfaces';
+import { VolumeHandler } from '../../../client/audio/volumeHandler';
 
-type VolumeControl = 'master' | 'music' | 'ambient' | 'entities' | 'ui' | 'notification';
+class ObservableVolumeControl {
+	constructor(
+		private _type: AudioChannelType | 'master', private index: number, private _get: () => number, private _set: (value: number) => void,
+		private isPlaying: () => boolean, private toggleValue: number
+	) {}
+	get type() {
+		return this._type;
+	}
+	get name() {
+		return definedLocalization.get(this.index);
+	}
+	get playing() {
+		return this.isPlaying();
+	}
+	get value() {
+		return this._get();
+	}
+	set value(value: number) {
+		this._set(value);
+	}
+	toggle() {
+		if (this.value) {
+			this.value = 0;
+		} else {
+			this.value = this.toggleValue;
+		}
+	}
+}
+
+
+function createAudioObservers(audioEngine: AudioEngine, vh: VolumeHandler) {
+	const channelType: [AudioChannelType, LocaleIndex][] = [
+		['music', lang.lMusicVolume],
+		['ambient', lang.lAmbientVolume],
+		['entities', lang.lEntitiesVolume],
+		['notification', lang.lNotificationVolume],
+		['ui', lang.lUIVolume]
+	];
+
+	const s = audioEngine.spritePlayer;
+	const c = (type: AudioChannelType) => audioEngine.spritePlayer.getChannel(type);
+	const channels = channelType.map(([s, index]) => new ObservableVolumeControl(s, index, () => c(s).volume * 100, v => c(s).volume = v, () => c(s).isPlayingAnything, 50));
+
+	return [
+		new ObservableVolumeControl('master', lang.lMasterVolume, () => vh.getMasterVolume(),  value => vh.setMasterVolume(value),
+			() => !!s.isAnythingPlaying, 50),
+		...channels,
+	];
+}
 
 @Component({
 	selector: 'settings-modal',
@@ -49,21 +100,7 @@ export class SettingsModal implements OnInit, OnDestroy {
 	readonly keybindsIcon = faKeyboard;
 	readonly audioIcon = faVolumeDown;
 	readonly languages = languages;
-	readonly volumeControls: ObservableVolumeControl[] = [
-		new ObservableVolumeControl('master', lang.lMasterVolume,  () => this.vh.getMasterVolume(),  value => this.vh.setMasterVolume(value),
-			() => !!this.audio.audioMixer.musicPlayer.isPlaying() || !!this.audio.audioMixer.ambientPlayer.isPlaying() || !!this.audio.spritePlayer.isAnythingPlaying, 50),
-		new ObservableVolumeControl('music', lang.lMusicVolume,	() => this.vh.getMusicVolume(),   value => this.vh.setMusicVolume(value),
-			() => !!this.audio.audioMixer.musicPlayer.isPlaying(), 50),
-		new ObservableVolumeControl('ambient', lang.lAmbientVolume,  () => this.vh.getAmbientVolume(), value => this.vh.setAmbientVolume(value),
-			() => !!this.audio.audioMixer.ambientPlayer.isPlaying() , 50),
-
-		new ObservableVolumeControl('ui', lang.lUIVolume,  () => this.vh.getUIVolume(), value => this.vh.setUIVolume(value),
-			() => !!this.audio.spritePlayer.channels.ui.isPlayingAnything, 50),
-		new ObservableVolumeControl('entities', lang.lEntitiesVolume, () => this.vh.getSpriteVolume(),  value => this.vh.setSpriteVolume(value),
-			() => !!this.audio.spritePlayer.channels.entity.isPlayingAnything, 50),
-		new ObservableVolumeControl('notification', lang.lNotificationVolume, () => this.vh.getNotificationVolume(),  value => this.vh.setNotificationVolume(value),
-			() => !!this.audio.spritePlayer.channels.entity.isPlayingAnything, 50),
-	];
+	readonly volumeControls= createAudioObservers(this.audio, this.vh);
 	modalRef?: BsModalRef;
 	language: Lang = this.languages[0];
 	@Output() close = new EventEmitter();
@@ -153,7 +190,7 @@ export class SettingsModal implements OnInit, OnDestroy {
 	getSliderColor(value: boolean) {
 		return value ? '#f3e5ab' : '';
 	}
-	getToggleTitle(type: VolumeControl) {
+	getToggleTitle(type: AudioChannelType) {
 		return `Toggle ${type}`;
 	}
 	getSpeakerIcon(volume: number) {
@@ -338,35 +375,5 @@ export class SettingsModal implements OnInit, OnDestroy {
 			return (isUsingKeyboard || this.game.input.hasGamepadConnected);
 		}
 		return true;
-	}
-}
-
-
-class ObservableVolumeControl {
-	constructor(
-		private _type: VolumeControl, private index: number, private _get: () => number, private _set: (value: number) => void,
-		private isPlaying: () => boolean, private toggleValue: number
-	) {}
-	get type() {
-		return this._type;
-	}
-	get name() {
-		return definedLocalization.get(this.index);
-	}
-	get playing() {
-		return this.isPlaying();
-	}
-	get value() {
-		return this._get();
-	}
-	set value(value: number) {
-		this._set(value);
-	}
-	toggle() {
-		if (this.value) {
-			this.value = 0;
-		} else {
-			this.value = this.toggleValue;
-		}
 	}
 }
