@@ -387,7 +387,7 @@ export class PonyTownGame implements Game {
 		}
 
 		this.zoom = this.getZoom();
-		this.audioEngine.audioMixer.reloadTracks();
+
 
 		this.__debug = storage.getJSON('debug', {});
 		this.__drawOptions.error = message => errorReporter.reportError(message);
@@ -897,7 +897,6 @@ export class PonyTownGame implements Game {
 			this.__socket = undefined;
 		}
 
-		this.audioEngine.canPlay(false);
 		this.input.release();
 		this.releaseWebGL();
 	}
@@ -1170,6 +1169,8 @@ export class PonyTownGame implements Game {
 		this.updateSocketStats(delta);
 		TIMING && timeEnd();
 
+		this.audioEngine.update();
+
 		if (DEVELOPMENT && LOG_POSITION) {
 			if (this.__player) {
 				this.positions.push({ x: this.__player.x, y: this.__player.y, moved });
@@ -1245,8 +1246,6 @@ export class PonyTownGame implements Game {
 		this.updateTileSets();
 		this.forceClear();
 
-
-		this.audioEngine.audioMixer.reloadTracks();
 	}
 	private updateTileSets() {
 		this.tileSets = updateTileSets(this.paletteManager, this.tileSets, this.season, this.__map.type);

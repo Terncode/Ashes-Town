@@ -36,7 +36,6 @@ export class VolumeHandler {
 	}
 	setMusicVolume(value: number) {
 		this.audio.music = value;
-		this.audioEngine.audioMixer.musicPlayer.setVolume(this.getCalculatedValue(value));
 		this.settings.saveBrowserSettings();
 	}
 	getMusicVolume() {
@@ -44,7 +43,6 @@ export class VolumeHandler {
 	}
 	setAmbientVolume(value: number) {
 		this.audio.ambient = value;
-		this.audioEngine.audioMixer.ambientPlayer.setVolume(this.getCalculatedValue(value));
 		this.settings.saveBrowserSettings();
 	}
 	getAmbientVolume() {
@@ -68,11 +66,11 @@ export class VolumeHandler {
 	}
 	setSpriteVolume(value: number) {
 		this.audio.environment = value;
-		this.audioEngine.spritePlayer.channels.entity.volume = value;
+		this.audioEngine.spritePlayer.channels.entities.volume = value;
 		this.settings.saveBrowserSettings();
 	}
 	getSpriteVolume() {
-		return this.audioEngine.spritePlayer.channels.entity.volume * 100;
+		return this.audioEngine.spritePlayer.channels.entities.volume * 100;
 	}
 	getCalculatedValue(value: number) {
 		return value * (this.getMasterVolume() / 100);
@@ -85,7 +83,6 @@ export class VolumeHandler {
 		this.audioEngine.spritePlayer.setStereo(value);
 		this.settings.saveBrowserSettings();
 	}
-
 	get audio() {
 		return this.settings.browser.audio!;
 	}

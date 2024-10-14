@@ -4,7 +4,7 @@ import { isPony } from '../../common/entities/entityUtils';
 import { Season, MapType } from '../../common/interfaces/commonInterfaces';
 import { trotting, walking } from '../../common/ponyStates';
 import { getTile } from '../../common/tileUtils';
-import { SpritePlayer } from './spritePlayer/spritePlayer';
+import { UnifiedPlayer } from './unifiedPlayer/unifiedPlayer';
 import { PonyTownGame } from '../game';
 import { sample } from '../../common/utils';
 import { random } from 'lodash';
@@ -44,7 +44,7 @@ export class EntityNoise {
 	private readonly snowSounds: Playable[] =  [];
 
 	private last = new Map<Entity, LastFrame>();
-	constructor(private __game: PonyTownGame, private spritePlayer: SpritePlayer) {}
+	constructor(private __game: PonyTownGame, private spritePlayer: UnifiedPlayer) {}
 
 	soudify(entity: Entity) {
 		if (isPony(entity)) {

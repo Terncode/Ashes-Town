@@ -2787,12 +2787,15 @@ export enum AudioType {
 	Entity,
 	UI,
 	Notification,
+	Ambient,
+	Music
 }
 export interface AudioPoint extends Point {
 	distance: number;
 }
 
 export type Playable = keyof AudioFile['sprite'];
+export type MusicSource = keyof AudioFile['music'];
 
 export const enum AnimationPhase {
 	Starting,

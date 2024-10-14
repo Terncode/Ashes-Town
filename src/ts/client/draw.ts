@@ -5,7 +5,7 @@ import {
 } from '../common/interfaces/interfaces';
 import { isBoundsVisible } from '../common/camera';
 import { drawBounds, drawPixelText, drawBoundsOutline, drawOutlineRect, drawWorldBounds } from '../graphics/graphicsUtils';
-import { ORANGE, BLUE, PURPLE, BLACK, RED, WHITE, CYAN, HOTPINK, GRAY, GREEN, YELLOW, TRANSPARENT } from '../common/colors';
+import { ORANGE, BLUE, PURPLE, BLACK, RED, WHITE, CYAN, HOTPINK, GRAY, GREEN, YELLOW, TRANSPARENT, MAGENTA } from '../common/colors';
 import { toScreenX, toScreenY, toWorldX, toWorldY } from '../common/positionUtils';
 import { tileWidth, tileHeight, PONY_TYPE, REGION_SIZE, REGION_WIDTH, REGION_HEIGHT, PONY_IN_WATER_HEIGHT,
 	WATER_FPS, PATH_FINDER_NODES_STEP } from '../common/constants';
@@ -647,10 +647,10 @@ export function drawAudioInfo(game: PonyTownGame) {
 		const audioLines = [
 			{c: WHITE, t: `Audio Engine:`},
 			{c: WHITE, t: `[${volume.master}]: Master`},
-			{c: WHITE, t: `[${volume.music}]: Music`},
+			{c: WHITE, t: `[${Math.ceil(chls.music.volume * 100)}%]: Music(${chls.music.playingSounds.length})`},
 
 			{c: WHITE, t: `[${Math.ceil(chls.ambient.volume * 100)}%]: Ambient(${chls.ambient.playingSounds.length})`},
-			{c: WHITE, t: `[${Math.ceil(chls.entity.volume * 100)}%]: Entity(${chls.entity.playingSounds.length})`},
+			{c: WHITE, t: `[${Math.ceil(chls.entities.volume * 100)}%]: Entity(${chls.entities.playingSounds.length})`},
 			{c: WHITE, t: `[${Math.ceil(chls.notification.volume * 100)}%]: Notification(${chls.notification.playingSounds.length})`},
 			{c: WHITE, t: `[${Math.ceil(chls.ui.volume * 100)}%]: UI(${chls.ui.playingSounds.length})`},
 
@@ -667,6 +667,8 @@ export function drawAudioInfo(game: PonyTownGame) {
 				case AudioType.Notification: color = ORANGE; type = 'Notification'; break;
 				case AudioType.UI: color = GRAY; type = 'UI'; break;
 				case AudioType.Static: color = YELLOW; type = 'Static'; break;
+				case AudioType.Music: color = PURPLE; type = 'Music'; break;
+				case AudioType.Ambient: color = MAGENTA; type = 'Ambient'; break;
 			}
 			const debuggers: (string | undefined)[] = [];
 			const time = `${Math.ceil(sound.timestamp)}/${Math.ceil(sound.duration)}(${Math.ceil(sound.timestamp / sound.duration * 100).toString().padStart(3, '0')}%)`;
@@ -675,6 +677,13 @@ export function drawAudioInfo(game: PonyTownGame) {
 			debuggers.push(sound.x === undefined ? undefined : `X:${sound.x.toFixed(2)}`);
 			debuggers.push(sound.y === undefined ? undefined : `Y:${sound.y.toFixed(2)}`);
 			debuggers.push(sound.z === undefined ? undefined : `Z:${sound.z.toFixed(2)}`);
+
+			if (sound.isFadeActive()) {
+				const fadingVolume = sound.fadingVolume();
+				if (fadingVolume !== undefined) {
+					debuggers.push(`F[V:${fadingVolume.toFixed(2)} F:${sound.fading?.from} T:${sound.fading?.to} D:${sound.fading?.duration}]`);
+				}
+			}
 
 			debuggers.push(sound.loop === undefined ? undefined : `L:${sound.loop ? 1 : 0}`);
 			debuggers.push(sound.rate === undefined ? undefined : `R:${sound.rate.toFixed(2)}`);

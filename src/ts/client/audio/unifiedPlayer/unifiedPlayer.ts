@@ -1,4 +1,4 @@
-import { AudioPoint, AudioType, Playable, Point, StereoMode } from '../../../common/interfaces/interfaces';
+import { AudioPoint, AudioType, MusicSource, Playable, Point, StereoMode } from '../../../common/interfaces/interfaces';
 import { clamp, distance, isErrorAlike, point } from '../../../common/utils';
 import { audioFiles } from '../../../generated/audioFiles';
 import { PonyTownGame } from '../../game';
@@ -11,7 +11,10 @@ import { PlayableSoundFactory, SoundChannel } from './soundChannel';
 import { lNotSupportingAnyAudioType } from '../../localization/langPlaybox';
 import { PlayingSound, PlayingSoundSprite } from './playingSound';
 import { AudioLocationStatic, AudioLocationPosition, AudioLocationEntity,
-	AudioLocationUI, AudioData, AudioLocationNotification } from '../../interfaces';
+	AudioLocationUI, AudioData, AudioLocationNotification,
+	AudioLocationMusic,
+	AudioLocationAmbient,
+	AudioChannelType} from '../../interfaces';
 
 
 function createAudioLocationStatic(): AudioLocationStatic {
@@ -34,6 +37,12 @@ function createAudioLocationNotification(): AudioLocationNotification {
 	return { type: AudioType.Notification };
 }
 
+function createAudioLocationMusic(): AudioLocationMusic {
+	return { type: AudioType.Music };
+}
+function createAudioLocationAmbient(): AudioLocationAmbient {
+	return { type: AudioType.Ambient };
+}
 
 function isPlayingSoundType<T extends AudioData>(playingSound: PlayingSound<AudioData>, type: AudioType): playingSound is PlayingSound<T> {
 	return playingSound.data.type === type;
@@ -41,19 +50,21 @@ function isPlayingSoundType<T extends AudioData>(playingSound: PlayingSound<Audi
 
 type HowlerStatus = 'None' | 'Loading' | 'Failed' | 'Not supported' | 'Loaded';
 
-export class SpritePlayer {
+
+export class UnifiedPlayer {
+	private musicCache = new Map<string, Howl>();
 	private readonly z =  0.07; // z does not exist in 2d game;
 	private _stereoMode: StereoMode = StereoMode.None;
 	private _percentage = 100;
 
 	public readonly channels = {
-		music: new SoundChannel<AudioData>(),
-		ambient: new SoundChannel<AudioData>(),
-		ui: new SoundChannel<AudioData>(),
-		entity: new SoundChannel<AudioData>(),
-		notification: new SoundChannel<AudioData>(),
+		music: new SoundChannel<AudioData, MusicSource>(),
+		ambient: new SoundChannel<AudioData, Playable>(),
+		ui: new SoundChannel<AudioData, Playable>(),
+		entities: new SoundChannel<AudioData, Playable>(),
+		notification: new SoundChannel<AudioData, Playable>(),
 	};
-	private channelsArray: SoundChannel<AudioData>[] = [];
+	private channelsArray: SoundChannel<AudioData, any>[] = [];
 
 	private audioReverseMap = new Map<number, Playable>();
 	private _status: HowlerStatus = 'None';
@@ -116,20 +127,30 @@ export class SpritePlayer {
 				howl.once('load', () => {
 					this._percentage = 100;
 					howl.pos(0, 0, 0);
+					const spriteBasedFactory: PlayableSoundFactory<AudioData, Playable> = (channel, soundFile, data, onDestroy) =>
+						new PlayingSoundSprite(howl, audioFiles.sprite, channel, soundFile, onDestroy, data);
+
+					this.channels.ambient.setPlayableSoundFactory(spriteBasedFactory);
+					this.channels.ui.setPlayableSoundFactory(spriteBasedFactory);
+					this.channels.notification.setPlayableSoundFactory(spriteBasedFactory);
+					this.channels.entities.setPlayableSoundFactory(spriteBasedFactory);
+
+					const onLoadBasedFactory: PlayableSoundFactory<AudioData, MusicSource> = (channel, soundFile, data, onDestroy) => {
+						let howl = this.musicCache.get(soundFile);
+						if (!howl) {
+							howl = new Howl({
+								src: [getUrl(`music/${soundFile}.webm`), getUrl(`music/${soundFile}.mp3`)],
+								volume: 1,
+								html5: 'Audio' in window,
+							});
+							this.musicCache.set(soundFile, howl);
+						}
+						return new PlayingSound(howl, channel, soundFile as any, onDestroy, data);
+					};
+
+					this.channels.music.setPlayableSoundFactory(onLoadBasedFactory);
+
 					if (DEVELOPMENT) {
-						const spriteBasedFactory: PlayableSoundFactory<AudioData> = (channel, soundFile, data, onDestroy) =>
-							new PlayingSoundSprite(howl, audioFiles.sprite, channel, soundFile, onDestroy, data);
-
-						this.channels.ambient.setPlayableSoundFactory(spriteBasedFactory);
-						this.channels.ui.setPlayableSoundFactory(spriteBasedFactory);
-						this.channels.music.setPlayableSoundFactory(spriteBasedFactory);
-						this.channels.notification.setPlayableSoundFactory(spriteBasedFactory);
-						this.channels.entity.setPlayableSoundFactory(spriteBasedFactory);
-
-						const onLoadBasedFactory: PlayableSoundFactory<AudioData> = (channel, soundFile, data, onDestroy) =>
-							new PlayingSound(howl, channel, soundFile, onDestroy, data);
-
-						this.channels.music.setPlayableSoundFactory(onLoadBasedFactory);
 
 						for (const channel of this.channelsArray) {
 							if (!channel['playableSoundFactory'])
@@ -158,6 +179,24 @@ export class SpritePlayer {
 			});
 		}
 	}
+	stopAllMusic() {
+		for (const music of this.channels.music.playingSounds) {
+			//there is fade delay should throw it out of playable
+			music.fade(music._trackVolume, 0, 1000);
+		}
+	}
+	playMusic(music: MusicSource) {
+		this.musicCache.get(music);
+		const audio = this.channels.music.play(music, createAudioLocationMusic());
+		this.stopAllMusic();
+		if (audio) {
+			audio.fade(0, audio._trackVolume, 1000);
+		}
+		return audio;
+	}
+	playAmbient(soundFile: Playable) {
+		return this.channels.ambient.play(soundFile, createAudioLocationAmbient());
+	}
 	playUI(soundFile: Playable) {
 		return this.channels.ui.play(soundFile, createAudioLocationUI());
 	}
@@ -165,14 +204,14 @@ export class SpritePlayer {
 		return this.channels.notification.play(soundFile, createAudioLocationNotification());
 	}
 	playStatic(soundFile: Playable, volume = 100, rate = 1) {
-		return this.channels.entity.play(soundFile, createAudioLocationStatic())?.setVolume(volume).setRate(rate);
+		return this.channels.entities.play(soundFile, createAudioLocationStatic())?.setVolume(volume).setRate(rate);
 	}
 	playOnEntity(soundFile: Playable, entityId: number, volume = 100, rate = 1) {
 		const entity = this.game.__map.__entitiesById.get(entityId);
 		if (!entity)
 			return undefined;
 
-		const audio = this.channels.entity.play(soundFile, createAudioLocationEntity(entityId))?.setVolume(volume).setRate(rate);
+		const audio = this.channels.entities.play(soundFile, createAudioLocationEntity(entityId))?.setVolume(volume).setRate(rate);
 		if (audio) {
 			this.updateEntityTrack(audio);
 			return true;
@@ -180,7 +219,7 @@ export class SpritePlayer {
 		return false;
 	}
 	playOnPos(soundFile: Playable, audioPoint: AudioPoint, volume = 100) {
-		const audio = this.channels.entity.play(soundFile, createAudioLocationPosition(audioPoint))?.setVolume(volume);
+		const audio = this.channels.entities.play(soundFile, createAudioLocationPosition(audioPoint))?.setVolume(volume);
 		if (audio) {
 			this.updatePositionalAudio(audio);
 			return true;
@@ -188,7 +227,7 @@ export class SpritePlayer {
 		return false;
 	}
 	update() {
-		for (const sound of this.channels.entity.playingSounds) {
+		for (const sound of this.channels.entities.playingSounds) {
 			if (isPlayingSoundType<AudioLocationEntity>(sound, AudioType.Entity)) {
 				if (this.game.__map.__entitiesById.has(sound.data.entityId)) {
 					this.updateEntityTrack(sound);
@@ -284,6 +323,9 @@ export class SpritePlayer {
 				break;
 		}
 		return  {x: 0, y: 0, z: 0 };
+	}
+	getChannel(type: AudioChannelType) {
+		return (this.channels as any)[type] as SoundChannel<AudioData, MusicSource>;
 	}
 
 	__getDebug() {

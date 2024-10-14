@@ -1,11 +1,10 @@
-import { Playable } from '../../../common/interfaces/interfaces';
 import { removeItem } from '../../../common/utils';
 import { PlayingSound } from './playingSound';
 
-export type PlayableSoundFactory<A, B = any> = (self: SoundChannel<A>, soundFile: Playable, data: A, onEnd: () => void) => PlayingSound<A> | (B extends PlayingSound<A> ? B : never);
+export type PlayableSoundFactory<A, T, B = any> = (self: SoundChannel<A, B>, soundFile: T, data: A, onEnd: () => void) => PlayingSound<A> | (B extends PlayingSound<A> ? B : never);
 
-export class SoundChannel<TBase> {
-	private playableSoundFactory?: PlayableSoundFactory<TBase>;
+export class SoundChannel<TBase, T = string> {
+	private playableSoundFactory?: PlayableSoundFactory<TBase, T>;
 	private _volume = 1;
 	public playingSounds: PlayingSound<TBase>[] = [];
 
@@ -13,22 +12,22 @@ export class SoundChannel<TBase> {
 		return !!this.playableSoundFactory;
 	}
 
-	setPlayableSoundFactory<T>(playableSoundFactory: PlayableSoundFactory<TBase, T> ) {
+	setPlayableSoundFactory<D>(playableSoundFactory: PlayableSoundFactory<TBase, T, D>) {
 		this.playableSoundFactory = playableSoundFactory;
 	}
 
-	play<T extends TBase>(soundFile: Playable, data: T) {
+	play<D extends TBase>(soundFile: T, data: D): (undefined | PlayingSound<D> | (D extends PlayingSound<D> ? D : never)) {
 		if (!this.playableSoundFactory)
 			return undefined;
 
-		const playingAudio = this.playableSoundFactory(this, soundFile, data as any, () => {
+		const playingAudio = this.playableSoundFactory(this, soundFile as any, data as any, () => {
 			removeItem(this.playingSounds, playingAudio);
-		});
+		}).play();
 		this.playingSounds.push(playingAudio);
 		return playingAudio;
 	}
 	get isPlayingAnything() {
-		return this.playingSounds.length;
+		return !!this.playingSounds.length;
 	}
 	get volume() {
 		return this._volume;

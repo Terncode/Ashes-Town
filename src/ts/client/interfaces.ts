@@ -27,3 +27,14 @@ export interface AudioLocationUI extends AudioData {
 export interface AudioLocationNotification extends AudioData {
 	type: AudioType.Notification;
 }
+
+export interface AudioLocationMusic extends AudioData {
+	type: AudioType.Music;
+}
+
+export interface AudioLocationAmbient extends AudioData {
+	type: AudioType.Ambient;
+}
+
+export type AudioChannelType = 'music' | 'ambient' | 'entities' | 'ui' | 'notification';
+

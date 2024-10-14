@@ -3,10 +3,11 @@ import { Playable } from '../../../common/interfaces/interfaces';
 import { SoundChannel } from './soundChannel';
 
 export class PlayingSound<T = undefined> {
-	protected id: number;
+	protected id = -1;
 	protected destroyed = false;
 	protected static END_EVENTS = ['stop', 'end'];
 	protected _volume?: number;
+	public _trackVolume = 1;
 
 	protected _x?: number;
 	protected _y?: number;
@@ -14,9 +15,14 @@ export class PlayingSound<T = undefined> {
 	protected _loop?: boolean;
 	protected _rate?: number;
 
-	constructor(protected howl: Howl, public readonly soundChannel: SoundChannel<any>, public readonly soundFile: Playable, protected onDestroy: () => void, public data: T) {
-		this.id = this.howl.play(soundFile);
+	private _fading?: {
+		from: number;
+		to: number;
+		duration: number;
+		ends: number;
+	};
 
+	constructor(protected howl: Howl, public readonly soundChannel: SoundChannel<any>, public readonly soundFile: Playable, protected onDestroy: () => void, public data: T) {
 		PlayingSound.END_EVENTS.forEach(event => {
 			this.howl.on(event, this.onEnd);
 		});
@@ -26,42 +32,72 @@ export class PlayingSound<T = undefined> {
 		if (this.destroyed) return;
 		this.onDestroy();
 		PlayingSound.END_EVENTS.forEach(event => {
-			this.howl.off(event, this.onEnd);
+			this.howl.off(event, this.onEnd, this.id);
 		});
+		this.howl.off('fade', this.onFade, this.id);
 		this.destroyed = true;
 	}
+
+	private onFade = () => {
+		if (this._fading?.to === 0) {
+			if (!this.fadingVolume()) {
+				this.stop();
+			}
+		}
+	};
+	protected addOnFade() {
+		this.howl.on('fade', this.onFade, this.id);
+	}
+
 	private onEnd = (id: number) => {
 		if (id === this.id) {
 			this.destroy();
 		}
 	};
-
 	get timestamp() {
-		return (this.howl.seek(this.id) * 1000);
+		return (this.howl.seek() * 1000);
 	}
-
 	get duration() {
-		return this.howl.duration(this.id);
+		return this.howl.duration() * 1000;
 	}
-
 	setTimestamp(seek: number) {
 		this.howl.seek(seek / 1000, this.id);
 		return this;
 	}
-
 	get volume() {
 		return this._volume ?? this.soundChannel.volume;
 	}
-
 	setVolume(volume: number) {
 		this._volume = volume / 100;
 		this.updateVolume();
 		return this;
 	}
 
+	fadingVolume() {
+		if (this._fading && this.isFadeActive()) {
+			const left = this._fading.ends - Date.now();
+			const percent = left / this._fading.duration;
+			return this._fading.from + (this._fading.to - this._fading.from) * percent;
+		}
+		return undefined;
+	}
+
 	updateVolume() {
 		const v = (this._volume || 1) * this.soundChannel.volume;
-		this.howl.volume(v, this.id);
+		this._trackVolume = v;
+
+		const fading = this.fadingVolume();
+		if (fading && this._fading) {
+			const from = this._fading.from;
+			const left = this._fading.duration - Date.now();
+			this.howl.volume(fading, this.id);
+			this.fade(fading, this._fading.to, left);
+			this._fading.from = from; // restore
+		} else {
+			this.howl.volume(v, this.id);
+		}
+
+		return this;
 	}
 	get x() {
 		return this._x;
@@ -74,6 +110,12 @@ export class PlayingSound<T = undefined> {
 	}
 	get loop() {
 		return this._loop;
+	}
+	get trackVolume() {
+		return this._trackVolume;
+	}
+	get fading() {
+		return this._fading;
 	}
 	setLoop(loop: boolean) {
 		this.howl.loop(loop, this.id);
@@ -95,12 +137,32 @@ export class PlayingSound<T = undefined> {
 		this.howl.pos(x, y, z, this.id);
 		return this;
 	}
+	fade(from: number, to: number, duration: number) {
+		if (!this._fading) {
+			this.addOnFade();
+		}
+		this._fading = {
+			from: from, to: to,
+			duration,
+			ends: Date.now() + duration
+		};
+
+		this.howl.fade(from, to, duration, this.id);
+		return this;
+	}
+	isFadeActive(now = Date.now()) {
+		return this._fading ? this._fading.ends > now : false;
+	}
 	pause() {
 		this.howl.pause(this.id);
 		return this;
 	}
 	play() {
-		this.howl.play(this.id);
+		if (this.id) {
+			this.id = this.howl.play();
+		} else {
+			this.howl.play(this.id);
+		}
 		return this;
 	}
 	stop() {
@@ -130,6 +192,15 @@ export class PlayingSoundSprite<T = undefined> extends PlayingSound<T> {
 
 	setTimestamp(seek: number) {
 		this.howl.seek(seek / 1000, this.id);
+		return this;
+	}
+
+	play() {
+		if (this.id) {
+			this.id = this.howl.play(this.soundFile);
+		} else {
+			this.howl.play(this.id);
+		}
 		return this;
 	}
 }
