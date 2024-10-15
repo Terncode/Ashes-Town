@@ -8,8 +8,9 @@ import * as entities from '../../common/entities';
 import {
 	addSpawnPointIndicators, pickEntity,
 	pickCap, pickCapPurse, pickCapMedkit, createRadroach, removeSeasonalObjects,
-	cycleEntity, pickUpEntity, createAnimatedSkeleton, createLandmine, convertToKillable, mainMinimapMap, createAddToMap, createKuler, createBoomgate, 
-	} from './utils/mapUtils';
+	cycleEntity, pickUpEntity, createAnimatedSkeleton, createLandmine, convertToKillable, mainMinimapMap, createAddToMap, createKuler, createBoomgate,
+	suggestRandomPlacement,
+} from './utils/mapUtils';
 import {
 	createWoodenFenceMaker, createBarberedFence, createParkFenceMaker, createStoneWallFenceMaker, createSignWithText, createCoolDownGive
 } from '../controllerUtils';
@@ -17,7 +18,7 @@ import { ServerEntity, IClient, ServerMap, MapUsage } from '../serverInterfaces'
 import { /* GhostAnimation,*/ DogDarkAnimation, CatAnimation,
 	ParticleRadiationAnimation, RavenAnimation } from '../../common/entities';
 import { holdItem,  teleportTo, unholdItem } from '../playerUtils';
-import {  point, random, sample } from '../../common/utils';
+import {  array, point, random, sample } from '../../common/utils';
 import { sayToAll } from '../chat';
 import { /*tileHeight,*/ SECOND, MINUTE, PATH_FINDER_NODES_STEP } from '../../common/constants';
 import { setEntityName, setEntityAnimation } from '../entityUtils';
@@ -48,10 +49,13 @@ import { createRewardWithGifts } from '../npc/npcUtils/giftReward';
 import { setFacingRight, setOverrideZ } from '../../common/entities/entityUtils';
 import { overrideFinderNode } from '../../common/region';
 import { Season, Holiday, MapType } from '../../common/interfaces/commonInterfaces';
+import { getTile } from '../../common/tileUtils';
 
 const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'main1.json'), 'utf8'));
 const mainMapTiles = deserializeTilesFromString(mainMapData.tiles);
 
+
+const foliages = [array(10, entities.foliagesArr0), array(6, entities.foliagesArr1), array(1, entities.foliagesArr2)].flat().flat();
 
 interface AIRefs {
 	giantAi?: GiantAI;
@@ -72,7 +76,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	const isWinter = season === Season.Winter;
 	const isAutumn = season === Season.Autumn;
 	const isSpring = season === Season.Spring;
-	//const isSummer = season === Season.Summer;
+	const isSummer = season === Season.Summer;
 	const isHalloween = holiday === Holiday.Halloween;
 	const isChristmas = holiday === Holiday.Christmas;
 	const isNewYears = holiday === Holiday.NewYears;
@@ -83,6 +87,17 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	/*function add(entities: ServerEntity[]) {
 		return entities.map(add);
 	}*/
+
+	if (DEVELOPMENT) {
+		if (isAutumn || isSummer) {
+			suggestRandomPlacement(map, [1 /* min */, 1 /* max */], (x, y) => {
+				const tile = getTile(map, x, y);
+				if (tile === TileType.Grass || tile === TileType.Grass2) {
+					add(sample(foliages)(x,y));
+				}
+			});
+		}
+	}
 
 	const addRaven = (x: number, y: number, name: string, raisedZ = false) => {
 		const entity = raisedZ ? add(entities.ravenZ(x, y)) :  add(entities.ravenSaloon(x, y));
