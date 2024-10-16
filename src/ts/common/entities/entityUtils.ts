@@ -428,7 +428,6 @@ export function isValidTileForCampFirePlacement(campfirePoint: Point, bounds: Re
 		isInWaterAt(map, xw, yh, PONY_IN_WATER_HEIGHT) ||
 		isInWaterAt(map, campfirePoint.x, campfirePoint.y, PONY_IN_WATER_HEIGHT)
 	) {
-		console.log('in water');
 		return false;
 	}
 
