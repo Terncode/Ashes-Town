@@ -54,3 +54,10 @@ massiveLights.add(entities.saloonLightInsideBig.type);
 massiveLights.add(entities.saloonLightInsideSquare.type);
 massiveLights.add(entities.saloonLightInsideRound.type);
 massiveLights.add(entities.neonStableNone.type);
+
+export const foliageIgnore = new Set([
+	entities.shelterSofaFront.type,
+	entities.trainBridgePathLeft.type,
+	entities.trainBridgePathRight.type,
+	entities.shelterEntrance.type,
+]);

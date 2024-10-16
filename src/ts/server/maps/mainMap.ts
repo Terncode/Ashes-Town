@@ -47,9 +47,14 @@ import { ChaserBehavior } from '../npc/npcUtils/deadlyChaseNPCCore';
 import * as inv from '../../common/inventory';
 import { createRewardWithGifts } from '../npc/npcUtils/giftReward';
 import { setFacingRight, setOverrideZ } from '../../common/entities/entityUtils';
-import { overrideFinderNode } from '../../common/region';
+import { generateRegionCollider, getRegionGlobal, overrideFinderNode } from '../../common/region';
 import { Season, Holiday, MapType } from '../../common/interfaces/commonInterfaces';
 import { getTile } from '../../common/tileUtils';
+import { isEntityColliding } from '../../common/collision';
+import { getWalkableState } from '../../common/walkable';
+import { PONY_HEIGHT } from '../../client/ponyUtils';
+import { foliageIgnore } from '../../common/entities/entityConstants';
+import { isEntityInBounds } from '../../common/bounds';
 
 const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'main1.json'), 'utf8'));
 const mainMapTiles = deserializeTilesFromString(mainMapData.tiles);
@@ -93,7 +98,17 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 			suggestRandomPlacement(map, [1 /* min */, 1 /* max */], (x, y) => {
 				const tile = getTile(map, x, y);
 				if (tile === TileType.Grass || tile === TileType.Grass2) {
-					add(sample(foliages)(x,y));
+					const sampleEntity = sample(foliages)(x,y);
+					const region = getRegionGlobal(map, x, y);
+					if (region.colliderDirty) {
+						generateRegionCollider(region, map);
+					}
+					const p = point(x, y);
+					if (!isEntityColliding(x, y, map, true) && !isEntityColliding(x, y, map, false) && !getWalkableState(x, y, map, PONY_HEIGHT)) {
+						if (!region.entities.some(e => foliageIgnore.has(e.type) && isEntityInBounds(e, p, 2))) {
+							add(sampleEntity);
+						}
+					}
 				}
 			});
 		}
