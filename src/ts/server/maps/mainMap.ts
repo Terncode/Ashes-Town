@@ -60,7 +60,7 @@ const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'main1.json
 const mainMapTiles = deserializeTilesFromString(mainMapData.tiles);
 
 
-const foliages = [array(10, entities.foliagesArr0), array(6, entities.foliagesArr1), array(1, entities.foliagesArr2)].flat().flat();
+const foliages = [array(40, entities.foliagesSmallArr0), array(10, entities.foliagesMedArr0), array(5, entities.foliagesLargeArr0), array(2, entities.foliagesSmallArr1), array(1, entities.foliagesLargeArr1)].flat().flat();
 
 interface AIRefs {
 	giantAi?: GiantAI;
