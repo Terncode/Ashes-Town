@@ -33,6 +33,14 @@ fireEntitiesIgnore.add(entities.foliage2l1.type);
 fireEntitiesIgnore.add(entities.foliage2l2.type);
 fireEntitiesIgnore.add(entities.foliage3l1.type);
 fireEntitiesIgnore.add(entities.foliage3l2.type);
+fireEntitiesIgnore.add(entities.foliage1flip.type);
+fireEntitiesIgnore.add(entities.foliage2flip.type);
+fireEntitiesIgnore.add(entities.foliage3flip.type);
+fireEntitiesIgnore.add(entities.foliage6flip.type);
+fireEntitiesIgnore.add(entities.foliage2l1flip.type);
+fireEntitiesIgnore.add(entities.foliage2l2flip.type);
+fireEntitiesIgnore.add(entities.foliage3l1flip.type);
+fireEntitiesIgnore.add(entities.foliage3l2flip.type);
 
 export const snowEntities = [
 	entities.snowflake1,
