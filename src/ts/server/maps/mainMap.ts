@@ -60,7 +60,7 @@ const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'main1.json
 const mainMapTiles = deserializeTilesFromString(mainMapData.tiles);
 
 
-const foliages = [array(40, entities.foliagesSmallArr0), array(10, entities.foliagesMedArr0), array(5, entities.foliagesLargeArr0), array(2, entities.foliagesSmallArr1), array(1, entities.foliagesLargeArr1)].flat().flat();
+const foliages = [array(40, entities.foliagesSmallArr0), array(10, entities.foliagesMedArr0), array(5, entities.foliagesLargeArr0), array(1, entities.foliagesSmallArr1)].flat().flat();
 
 interface AIRefs {
 	giantAi?: GiantAI;
@@ -95,7 +95,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 	if (DEVELOPMENT) {
 		if (isAutumn || isSummer) {
-			suggestRandomPlacement(map, [1 /* min */, 1 /* max */], (x, y) => {
+			suggestRandomPlacement(map, [0 /* min */, 1 /* max */], (x, y) => {
 				const tile = getTile(map, x, y);
 				if (tile === TileType.Grass || tile === TileType.Grass2) {
 					const sampleEntity = sample(foliages)(x,y);

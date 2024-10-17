@@ -95,8 +95,8 @@ export const foliagesLargeArr0 = [
 export const foliagesSmallArr1 = [
 	foliage3l1, foliage3l2,
 ];
-export const foliagesLargeArr1 = [
-	foliage3l3, foliage3l4,
-];
+//export const foliagesLargeArr1 = [
+//	foliage3l3, foliage3l4,
+//];
 
-export const foliagesAll = [...foliagesSmallArr0, ...foliagesMedArr0, ...foliagesLargeArr0, ...foliagesSmallArr1, ...foliagesLargeArr1];
+export const foliagesAll = [...foliagesSmallArr0, ...foliagesMedArr0, ...foliagesLargeArr0, ...foliagesSmallArr1, /*...foliagesLargeArr1*/];
