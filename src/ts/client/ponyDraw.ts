@@ -431,7 +431,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	if (info.chestAccessory ? info.chestAccessory.type === 12 : false) {
 		chestX += 10;
 	} else if (info.chestAccessory ? info.chestAccessory.type === 13 : false) {
-		chestX += 7;
+		chestX += 6;
 	}
 
 	const shadow = atDef(state.animation.shadow, state.animationFrame, defaultShadow);
