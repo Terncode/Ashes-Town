@@ -1335,6 +1335,7 @@ export const enum TileType {
 	StableDark = 32,
 	ConcreteStable = 33,
 	DeepDirt = 34,
+	DeepRoad = 35,
 	// special TODO: completely remove WallH and WallV because walls now have new structure
 	WallH = 100,
 	WallV = 101,
@@ -1344,7 +1345,7 @@ export const tileTypeNames = [
 	'none', 'dirt', 'grass', 'water', 'wood', 'ice', 'snow-on-ice', 'walkable-water', 'boat', 'walkable-ice',
 	'stone', 'stone-2', 'elevated-dirt', 'grate', 'road', 'concrete', 'sewer-water', 'rustic-wood', 'elevated-rustic-wood', 'grass2',
 	'tiledfloorWhite', 'tiledfloorRed', 'tiledfloorBlue', 'tiledfloorBlack', 'asphalt', 'asphalt2', 'swamp-water', 'tiled2-green',
-	'tiled2-yellow', 'seamlessroad', 'stable', 'stable-water', 'stable-dark', 'concrete-stable', 'deep-dirt',
+	'tiled2-yellow', 'seamlessroad', 'stable', 'stable-water', 'stable-dark', 'concrete-stable', 'deep-dirt', 'deep-road',
 ];
 
 export interface PlaceableTiles {
@@ -1355,6 +1356,7 @@ export interface PlaceableTiles {
 export const houseTiles: PlaceableTiles[] = [
 	{ type: TileType.Dirt, name: 'Dirt' },
 	{ type: TileType.Grass2, name: 'Darker dirt' },
+	{ type: TileType.DeepDirt, name: 'Deep dirt'},
 	{ type: TileType.Stable, name: 'Stable' },
 	{ type: TileType.Wood, name: 'Wood' },
 	{ type: TileType.SaloonWood, name: 'Rustic wood' },
@@ -1365,7 +1367,9 @@ export const houseTiles: PlaceableTiles[] = [
 	{ type: TileType.Stone2, name: 'Brick' },
 	{ type: TileType.Grate, name: 'Grate' },
 	{ type: TileType.Road, name: 'Road' },
+	{ type: TileType.DeepRoad, name: 'Deep road'},
 	{ type: TileType.Concrete, name: 'Concrete' },
+	{ type: TileType.Asphalt, name: 'Asphalt' },
 	{ type: TileType.TiledFloorRed, name: 'Red tiles' },
 	{ type: TileType.TiledFloorBlue, name: 'Blue tiles' },
 	{ type: TileType.TiledFloor, name: 'White tiles' },
@@ -1374,6 +1378,8 @@ export const houseTiles: PlaceableTiles[] = [
 
 export const editorTiles: PlaceableTiles[] = [
 	{ type: TileType.Dirt, name: 'Dirt tiles' },
+	{ type: TileType.Grass2, name: 'Darker dirt tiles' },
+	{ type: TileType.DeepDirt, name: 'Deep dirt tiles'},
 	{ type: TileType.Grass, name: 'Grass tiles' },
 	{ type: TileType.Water, name: 'Water tiles' },
 	{ type: TileType.Wood, name: 'Wood tiles' },
@@ -1387,11 +1393,11 @@ export const editorTiles: PlaceableTiles[] = [
 	{ type: TileType.ElevatedDirt, name: 'ElevatedDirt tiles' },
 	{ type: TileType.Grate, name: 'Grate tiles' },
 	{ type: TileType.Road, name: 'Road tiles' },
+	{ type: TileType.DeepRoad, name: 'Deep Road tiles'},
 	{ type: TileType.Concrete, name: 'Concrete tiles' },
 	{ type: TileType.SewerWater, name: 'SewerWater tiles' },
 	{ type: TileType.SaloonWood, name: 'SaloonWood tiles' },
 	{ type: TileType.ElevatedSaloonWood, name: 'ElevatedSaloonWood tiles' },
-	{ type: TileType.Grass2, name: 'Grass2 tiles' },
 	{ type: TileType.TiledFloor, name: 'TiledFloor tiles' },
 	{ type: TileType.TiledFloorRed, name: 'TiledFloorRed tiles' },
 	{ type: TileType.TiledFloorBlue, name: 'TiledFloorBlue tiles' },
@@ -1399,9 +1405,8 @@ export const editorTiles: PlaceableTiles[] = [
 	{ type: TileType.Asphalt, name: 'Asphalt tiles' },
 	{ type: TileType.Asphalt2, name: 'Asphalt2 tiles' },
 	{ type: TileType.StableWater, name: 'StableWater tiles' },
-	{ type: TileType.StableDark, name: 'Stable dark' },
-	{ type: TileType.ConcreteStable, name: 'Concrete Stable' },
-	{ type: TileType.DeepDirt, name: 'Deep Dirt'},
+	{ type: TileType.StableDark, name: 'Stable dark tiles' },
+	{ type: TileType.ConcreteStable, name: 'Concrete stable tiles' },
 ];
 
 export interface PlaceableWalls {
