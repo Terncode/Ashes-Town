@@ -360,7 +360,7 @@ export function isEditable({ type }: Entity) {
 
 const ignoreFilePlacementTiles = [TileType.Water, TileType.SewerWater, TileType.SwampWater, TileType.StableWater, TileType.None];
 export function canPlaceFireEntity(campfirePoint: Point, playerPos: Point, boundary: Rect, map: IMap<Region | undefined>, getEntity: () => Entity | undefined) {
-	const distanceBetweenEntities = 0.5;
+	const distanceBetweenEntities = 0.1;
 	const distanceBetweenFires = 3;
 	if (!isInRageOfCampfirePlacement(campfirePoint, playerPos)) {
 		return false;
