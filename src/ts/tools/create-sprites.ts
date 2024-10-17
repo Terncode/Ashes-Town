@@ -1195,7 +1195,7 @@ function createTileSprites({ sprites, objects2 }: Result) {
 	const basePath = path.join(sourcePath, 'tiles');
 	const types = [
 		{ name: 'grassTiles', file: 'dirt-grass.png', space: 1, alts: ['dirt-grass-autumn.png'] },
-		{ name: 'dirtTiles', file: 'dirt-dry.png', space: 1, alts: ['dirt-dry-autumn.png', 'dirt-dry-winter.png'] },
+		{ name: 'dirtTiles', file: 'dirt-deep.png', space: 1, alts: ['dirt-deep-autumn.png', 'dirt-deep-winter.png'] },
 		{ name: 'snowTiles', file: 'dirt-snow.png', space: 1, alts: [] },
 		{ name: 'woodTiles', file: 'wood-tiles.png', space: 1, alts: [] },
 		{ name: 'stoneTiles', file: 'stone-tiles.png', space: 1, alts: [] },
