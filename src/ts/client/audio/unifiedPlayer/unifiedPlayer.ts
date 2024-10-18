@@ -3,9 +3,7 @@ import { clamp, distance, isErrorAlike, point } from '../../../common/utils';
 import { audioFiles } from '../../../generated/audioFiles';
 import { PonyTownGame } from '../../game';
 import { getUrl } from '../../rev';
-import { Howl, Howler } from 'howler';
-import { fetchProgress } from '../../fetchProgress';
-import { lErrorOccurredOnAudioDownload } from '../../localization/langMisc';
+import { Howl } from 'howler';
 import { toWorldX, toWorldY } from '../../../common/positionUtils';
 import { PlayableSoundFactory, SoundChannel } from './soundChannel';
 import { lNotSupportingAnyAudioType } from '../../localization/langPlaybox';
@@ -15,7 +13,8 @@ import { AudioLocationStatic, AudioLocationPosition, AudioLocationEntity,
 	AudioLocationMusic,
 	AudioLocationAmbient,
 	AudioChannelType} from '../../interfaces';
-
+import { getLoadedFile } from '../../gameFileLoader';
+import { AUDIO_FORMATS } from '../../../common/constants';
 
 function createAudioLocationStatic(): AudioLocationStatic {
 	return { type: AudioType.Static };
@@ -78,39 +77,28 @@ export class UnifiedPlayer {
 	}
 	init() {
 		// Load supported format
-		const checkFormats = ['ogg', 'm4a', 'mp3', 'ac3'];
-		for (const format of checkFormats) {
-			if (Howler.codecs(format)) {
-				this.load(format);
-				return;
+		getLoadedFile<string>('audio').then(([buffer, format]) => {
+			if (buffer) {
+				const url = URL.createObjectURL(new Blob([buffer]));
+				this.load(url, format);
+			} else {
+				this._status = 'Not supported';
+				this._errorMessage = lNotSupportingAnyAudioType;
+				console.error(`This browser does not support any of "${AUDIO_FORMATS.join(', ')}" audio formats`);
 			}
-		}
-		this._status = 'Not supported';
-		this._errorMessage = lNotSupportingAnyAudioType;
-		console.error(`This browser does not support any of "${checkFormats.join(', ')}" audio formats`);
+		}).catch(error => {
+			this._status = 'Failed';
+			this._fallbackMessage = isErrorAlike(error) ? error.message : `${error}`;
+		});
 	}
-	private load(format: string) {
+	private load(url: string, format: string) {
 		if (this._init || this._errorMessage)
 			return;
 
 		this._init = true;
 		this._status = 'Loading';
-		fetchProgress(getUrl(`audio/${audioFiles.fileName}.${format}`), (status: any, data: any, fallback: any) => {
-			if (status === 'progress') {
-				const percentage = (data as number) * 0.99 / 1; // last 1 percent uses howler to load files
-				this._percentage = Math.round(percentage);
-				if (fallback) {
-					this._fallbackMessage = fallback as string;
-				}
-			} else if (status === 'fail') {
-				console.error(data);
-				this._errorMessage = lErrorOccurredOnAudioDownload;
-				this._status = 'Failed';
-			} else if (status === 'finish') {
-				this._percentage = 99;
-				this.initHowler(data as string, format);
-			}
-		});
+
+		this.initHowler(url, format);
 	}
 	private async initHowler(src: string, format: string) {
 		if (!this.channelsArray.some(e => e.ready)) {
@@ -204,14 +192,16 @@ export class UnifiedPlayer {
 		return this.channels.notification.play(soundFile, createAudioLocationNotification());
 	}
 	playStatic(soundFile: Playable, volume = 100, rate = 1) {
-		return this.channels.entities.play(soundFile, createAudioLocationStatic())?.setVolume(volume).setRate(rate);
+		return this.channels.entities.play(soundFile,
+			createAudioLocationStatic())?.setVolume(volume).setRate(rate);
 	}
 	playOnEntity(soundFile: Playable, entityId: number, volume = 100, rate = 1) {
 		const entity = this.game.__map.__entitiesById.get(entityId);
 		if (!entity)
 			return undefined;
 
-		const audio = this.channels.entities.play(soundFile, createAudioLocationEntity(entityId))?.setVolume(volume).setRate(rate);
+		const audio = this.channels.entities.play(soundFile,
+			createAudioLocationEntity(entityId))?.setVolume(volume).setRate(rate);
 		if (audio) {
 			this.updateEntityTrack(audio);
 			return true;
@@ -219,7 +209,8 @@ export class UnifiedPlayer {
 		return false;
 	}
 	playOnPos(soundFile: Playable, audioPoint: AudioPoint, volume = 100) {
-		const audio = this.channels.entities.play(soundFile, createAudioLocationPosition(audioPoint))?.setVolume(volume);
+		const audio = this.channels.entities.play(soundFile,
+			createAudioLocationPosition(audioPoint))?.setVolume(volume);
 		if (audio) {
 			this.updatePositionalAudio(audio);
 			return true;

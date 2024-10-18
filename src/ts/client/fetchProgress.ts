@@ -1,80 +1,121 @@
-interface ScriptDescription {
-	script?: string;
-	audio?: string;
-	contentLength: number;
+import { ClientLoaderData } from '../common/interfaces/commonInterfaces';
+
+export interface ProgressFetchError {
+	type: 'fail';
+	error: Error;
 }
 
-type CallBackFail = (status: 'fail', error: Error, any?: undefined) => void;
-type CallBackProgress = (status: 'progress', percent: number, fallback: string) => void;
-type CallBackFinish = (status: 'finish', url: string, any?: undefined) => void;
+export interface ProgressFetchProgress {
+	type: 'progress';
+	percent: number;
+	message: string;
+}
 
-type Callback = CallBackFail & CallBackProgress & CallBackFinish;
+export interface ProgressFetchFinish {
+	type: 'finish';
+	buffer: ArrayBuffer;
+}
 
-const loadableCache = new Map<string, number>();
+export type ProgressFetch = ProgressFetchProgress | ProgressFetchError | ProgressFetchFinish;
+export type FetchCallback = (data: ProgressFetch) => void;
 
-export function fetchProgress(url: string, cb: Callback) {
-	return new Promise<string>(async (resolve, reject) => {
+const contentSizes = new Map<string, number>();
+
+export function getClientLoaderData() {
+	const scriptsData = document.getElementById('loader-data');
+	if (!scriptsData) throw new Error('Missing loader data');
+	return JSON.parse(scriptsData.innerHTML) as ClientLoaderData;
+}
+
+export function getClientLoaderUrlSize(url: string) {
+	if (contentSizes.size) {
+		const data = getClientLoaderData();
+		data.scripts.forEach(e => contentSizes.set(e.src, e.size));
+		data.audio?.forEach(e => contentSizes.set(e.src, e.size));
+	}
+	return contentSizes.get(url);
+}
+
+export function fetchProgress(url: string, cb: FetchCallback) {
+	return new Promise<ArrayBuffer>((resolve, reject) => {
 		if (typeof ReadableStream === 'undefined') {
-			cb('finish', url);
-			resolve(url);
+			fetch(url, { cache: 'default' }).then(response => {
+				response.arrayBuffer().then(buffer => {
+					resolve(buffer);
+					cb({
+						type: 'finish',
+						buffer
+					});
+				}).catch(reject);
+			}).catch(reject);
 			return;
 		}
 
-		const response = await fetch(url, { cache: 'default' });
-		if (!response.body) {
-			throw new Error('Missing body');
-		}
-
-		if (loadableCache.size === 0) {
-			const data = document.getElementById('loading-data');
-			if (data) {
-				const json: ScriptDescription[] = JSON.parse(data.innerHTML);
-				for (const def of json) {
-					const key = Object.keys(def).filter(e => e !== 'contentLength')[0];
-					loadableCache.set((def as any/*any cuz ts just won't shut up*/)[key], def.contentLength);
-				}
+		fetch(url, { cache: 'default' }).then(async response => {
+			if (!response.body) {
+				throw new Error('Missing body');
 			}
-		}
 
-		const reader = response.body.getReader();
-		const contentLengthHeader = response.headers.get('Content-Length');
-		const dataContentLength =  DEVELOPMENT ? loadableCache.get(`${origin}${url}`) : loadableCache.get(url);
-		const contentLength = contentLengthHeader ? parseInt(contentLengthHeader, 10) : dataContentLength;
+			const reader = response.body.getReader();
+			const contentLengthHeader = response.headers.get('Content-Length');
+			const contentLength = contentLengthHeader ? parseInt(contentLengthHeader, 10) : getClientLoaderUrlSize(url);
 
-		const progress = (percent: number, bytes: number) => {
-			if (percent === -1)  {
-				const mb = bytes * 1e-6;
-				cb('progress', -1, `${mb.toFixed(2)}mb`);
+			const progress = (percent: number, bytes: number) => {
+				if (percent === -1)  {
+					const mb = bytes * 1e-6;
+					cb({
+						type: 'progress',
+						percent: -1,
+						message: `${mb.toFixed(2)}mb`,
+					});
+					return;
+				}
+				cb({
+					type: 'progress',
+					percent: Math.round(percent * 100),
+					message: ''
+				});
+			};
+
+			const arrays: Uint8Array[] = [];
+			let read = 0;
+			try {
+				await arrayReader(reader, arrays, (bytes) => {
+					read += bytes;
+					if (!contentLength) {
+						progress(-1, read);
+					} else {
+						let percent = read / contentLength;
+						if (percent > 1) {
+							percent = 1;
+						}
+						progress(percent, read);
+					}
+				});
+			} catch (error) {
+				cb({
+					type: 'fail',
+					error: error as Error,
+				});
+				reject(error);
 				return;
 			}
-			cb('progress', Math.round(percent * 100) , '');
-		};
 
-		const arrays: Uint8Array[] = [];
-		let read = 0;
-		try {
-			await arrayReader(reader, arrays, (bytes) => {
-				read += bytes;
-				if (!contentLength) {
-					progress(-1, read);
-				} else {
-					let percent = read / contentLength;
-					if (percent > 1) {
-						percent = 1;
-					}
-					progress(percent, read);
-				}
+			let totalLength = arrays.reduce((acc, curr) => acc + curr.length, 0);
+			let mergedArray = new Uint8Array(totalLength);
+			let offset = 0;
+
+			arrays.forEach(array => {
+				mergedArray.set(array, offset);
+				offset += array.length;
 			});
-		} catch (error) {
-			cb('fail', error as Error);
-			reject(error);
-			return;
-		}
-
-		const blob = new Blob(arrays, { type: 'application/javascript' });
-		const blobUrl = URL.createObjectURL(blob);
-		cb('finish', blobUrl);
-		resolve(blobUrl);
+			const buffer = mergedArray.buffer;
+			resolve(buffer);
+			cb({
+				type: 'finish',
+				buffer
+			});
+		});
 	});
 }
 

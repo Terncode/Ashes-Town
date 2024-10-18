@@ -49,6 +49,7 @@ html(lang="en")
 	body(
 		data-key="kmncxb908z"
 		data-version=version
+		data-stamp="2304707520866"
 		data-discord-invite-link=discordInviteLink.global
 		data-discord-invite-ru=discordInviteLink.ru
 		data-twitter-link=twitterLink
@@ -71,6 +72,7 @@ html(lang="en")
 					#loading-error-details
 				span(id="progress-bar-warper")
 					div(id="progress-bar")
+				a#skip-btn.m-2.btn.btn-xsm.btn-primary() Load in background
 		if oauthProviders
 			script#oauth-providers(type="application/json")!=JSON.stringify(oauthProviders)
 
@@ -79,6 +81,6 @@ html(lang="en")
 	
 		script(type="application/javascript" integrity=unsupportedCode.integrity)!=unsupportedCode.code
 
-		script#bootloader-data(type="application/json")!=JSON.stringify(script)
+		script#loader-data(type="application/json")!=JSON.stringify(script)
 
 		script(src=loader)
