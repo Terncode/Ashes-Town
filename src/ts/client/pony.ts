@@ -78,7 +78,7 @@ export function createPony(
 		chatBounds: interactBounds,
 		lightBounds: emptyBounds,
 		lightSpriteBounds: emptyBounds,
-	}
+	};
 
 	const pony: Pony = {
 		id,

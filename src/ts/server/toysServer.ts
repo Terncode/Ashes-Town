@@ -1,11 +1,11 @@
 import { convertToysToNewFormat, getCollectedToysCountChunk, hasToyUnlocked, toysCount, TOY_CHUNK_SIZE,
-		toyBell, toyBloodwing, toyCandyHorns0, toyCandyHorns1, toyCandyHorns2, toyCap, toyCookie, toyDeer0,
-		toyDeer1, toyGrenade, toyHalo, toyHat, toyHat2, toyHat3, toyHat4, toyJacko, toyKepler0, toyKepler1,
-		toyKepler2, toyLandmine, toyMistleToe, toyPumpkin, toyRadroach, toyRaven, toySnowPony0, toySnowPony1,
-		toySnowPony2, toySpider, toyStableGift0, toyStableGift1, toyStableGift2, toyStableGift3, toyStableGift4,
-		toyStar, toyTeddy0, toyTeddy1, toyTeddy2, toyTeddy3, toyTeddy4, toyTeddy5, toyTeddy6, toyXmasTree0,
-		toyXmasTree1, toyRat0,toyRat1,toyRat2, toyBigSpider, toyunicornSkull1, toyUnicornSkull0, toySkull1,
-		toySkull0, toyCockatrice1, toyCockatrice0, toyBalefirePhoenix, toyFirePhoenix } from '../common/toys';
+	toyBell, toyBloodwing, toyCandyHorns0, toyCandyHorns1, toyCandyHorns2, toyCap, toyCookie, toyDeer0,
+	toyDeer1, toyGrenade, toyHalo, toyHat, toyHat2, toyHat3, toyHat4, toyJacko, toyKepler0, toyKepler1,
+	toyKepler2, toyLandmine, toyMistleToe, toyPumpkin, toyRadroach, toyRaven, toySnowPony0, toySnowPony1,
+	toySnowPony2, toySpider, toyStableGift0, toyStableGift1, toyStableGift2, toyStableGift3, toyStableGift4,
+	toyStar, toyTeddy0, toyTeddy1, toyTeddy2, toyTeddy3, toyTeddy4, toyTeddy5, toyTeddy6, toyXmasTree0,
+	toyXmasTree1, toyRat0,toyRat1,toyRat2, toyBigSpider, toyunicornSkull1, toyUnicornSkull0, toySkull1,
+	toySkull0, toyCockatrice1, toyCockatrice0, toyBalefirePhoenix, toyFirePhoenix } from '../common/toys';
 import { array, toInt } from '../common/utils';
 import { IClient, ServerEntity } from './serverInterfaces';
 import { updateEntityOptions } from './entityUtils';
@@ -66,7 +66,7 @@ export function getCollectedToysCount(client: IClient) {
 
 // gifts and toys
 export const toyLuckGifts = [
-	{ toy: toyHat, multiplayer: 30 }, 
+	{ toy: toyHat, multiplayer: 30 },
 	{ toy: toyHat2, multiplayer: 20 },
 	{ toy: toyHat3, multiplayer: 20 },
 	{ toy: toyHat4, multiplayer: 20 },
@@ -139,7 +139,7 @@ export const toyLuckCandy = [
 	{ toy: toyBigSpider, multiplayer: 10},
 
 	//Christmas items
-	{ toy: toyHat, multiplayer: 1 }, 
+	{ toy: toyHat, multiplayer: 1 },
 	{ toy: toyHat2, multiplayer: 1 },
 	{ toy: toyHat3, multiplayer: 1 },
 	{ toy: toyHat4, multiplayer: 1 },

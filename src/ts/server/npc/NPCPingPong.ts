@@ -172,7 +172,7 @@ createPrice(toys.toySnowPony0, { default: 70, christmas: 35 }); //Default
 createPrice(toys.toySnowPony1, { default: 700, christmas: 350 }); //Snowpony with clothes
 createPrice(toys.toySnowPony2, { default: 700, halloween: 350 }); // Evil snowpony
 
-createPrice(toys.toyStableGift0, { default: 100, christmas: 50 }); 
+createPrice(toys.toyStableGift0, { default: 100, christmas: 50 });
 createPrice(toys.toyStableGift1, { default: 1000, christmas: 500 });
 createPrice(toys.toyStableGift2, { default: 1000, christmas: 500 });
 createPrice(toys.toyStableGift3, { default: 1000, christmas: 500 });
@@ -242,7 +242,7 @@ function createPrice(toy: Toy, pricing: Pricing) {
 }
 
 // TODO: Temp fix Check what is going with items being wrongly displayed on client
-prices.sort((a,b) => a.toy.index > b.toy.index ? 1 : -1); 
+prices.sort((a,b) => a.toy.index > b.toy.index ? 1 : -1);
 
 export function createNPCPingPong(x: number, y: number, world: World, map: ServerMap) {
 	//Removed since now some toys are unlock only
