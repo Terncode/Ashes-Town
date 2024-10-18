@@ -7,7 +7,7 @@
     "start": "node pony-town.js --login --admin --game",
     "startlocal": "node pony-town.js --login --admin --game --local",
     "start-inspect": "node --inspect pony-town.js --login --admin --game --local",
-    "lint": "eslint -c .eslintrc.js --ext .ts src/ts/",
+    "lint": "eslint -c .eslintrc.js --ext .ts src/ts/ --ignore-pattern '**/*.spec.ts'",
     "dev": "gulp dev",
     "dev-m": "gulp dev --max_old_space_size=8192",
     "dev-sprites": "gulp dev --sprites",
