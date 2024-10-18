@@ -44,8 +44,8 @@ export const snowPileMedium = doodad(n('snowpile-medium'), sprites.snowpile_medi
 export const snowPileBig = doodad(n('snowpile-big'), sprites.snowpile_big, 43, 28, 0,
 	mixColliderRounded(-40, -8, 80, 31, 7, true));
 
-export const jackoOnNoCollider = doodad(n('jackoOnNoCollider'), sprites.pumpkin_on, 11, 15, 0,
-	mixLightSprite(sprites.pumpkin_light, WHITE, 11, 15),
+export const jackoOnNoCollider = doodad(n('jackoOnNoCollider'), sprites.pumpkin_on, 11, 22, 0,
+	mixLightSprite(sprites.pumpkin_light, WHITE, 11, 22),
 	mixOrder(2),
 	mixLight(jackoLightColor, 0, 0, 256, 192));
 
@@ -157,7 +157,7 @@ const pumpkinCollider = mixColliderRounded(-11, -6, 22, 12, 5, false);
 const pumpkinPickable = mixPickable(26, 50);
 const pumpkinParts = [pumpkinCollider, pumpkinPickable];
 const pumpkinDX = 11;
-const pumpkinDY = 15;
+const pumpkinDY = 22;
 const pumpkinAnimOff = [0];
 const pumpkinAnimOn = [1];
 

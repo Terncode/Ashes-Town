@@ -8,7 +8,9 @@ import * as entities from '../../common/entities';
 import {
 	addSpawnPointIndicators, pickEntity,
 	pickCap, pickCapPurse, pickCapMedkit, createRadroach, removeSeasonalObjects,
-	cycleEntity, pickUpEntity, createAnimatedSkeleton, createLandmine, convertToKillable, mainMinimapMap, createAddToMap, createKuler, createBoomgate } from './utils/mapUtils';
+	cycleEntity, pickUpEntity, createAnimatedSkeleton, createLandmine, convertToKillable, mainMinimapMap, createAddToMap, createKuler, createBoomgate,
+	suggestRandomPlacement,
+} from './utils/mapUtils';
 import {
 	createWoodenFenceMaker, createBarberedFence, createParkFenceMaker, createStoneWallFenceMaker, createSignWithText, createCoolDownGive
 } from '../controllerUtils';
@@ -16,7 +18,7 @@ import { ServerEntity, IClient, ServerMap, MapUsage } from '../serverInterfaces'
 import { /* GhostAnimation,*/ DogDarkAnimation, CatAnimation,
 	ParticleRadiationAnimation, RavenAnimation } from '../../common/entities';
 import { holdItem,  teleportTo, unholdItem } from '../playerUtils';
-import {  point, random, sample } from '../../common/utils';
+import {  array, point, random, sample } from '../../common/utils';
 import { sayToAll } from '../chat';
 import { /*tileHeight,*/ SECOND, MINUTE, PATH_FINDER_NODES_STEP } from '../../common/constants';
 import { setEntityName, setEntityAnimation } from '../entityUtils';
@@ -45,12 +47,20 @@ import { ChaserBehavior } from '../npc/npcUtils/deadlyChaseNPCCore';
 import * as inv from '../../common/inventory';
 import { createRewardWithGifts } from '../npc/npcUtils/giftReward';
 import { setFacingRight, setOverrideZ } from '../../common/entities/entityUtils';
-import { overrideFinderNode } from '../../common/region';
+import { generateRegionCollider, getRegionGlobal, overrideFinderNode } from '../../common/region';
 import { Season, Holiday, MapType } from '../../common/interfaces/commonInterfaces';
+import { getTile } from '../../common/tileUtils';
+import { isEntityColliding } from '../../common/collision';
+import { getWalkableState } from '../../common/walkable';
+import { PONY_HEIGHT } from '../../client/ponyUtils';
+import { foliageIgnore } from '../../common/entities/entityConstants';
+import { isEntityInBounds } from '../../common/bounds';
 
 const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'main1.json'), 'utf8'));
 const mainMapTiles = deserializeTilesFromString(mainMapData.tiles);
 
+
+const foliages = [array(40, entities.foliagesSmallArr0), array(10, entities.foliagesMedArr0), array(5, entities.foliagesLargeArr0), array(1, entities.foliagesSmallArr1)].flat().flat();
 
 interface AIRefs {
 	giantAi?: GiantAI;
@@ -71,7 +81,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	const isWinter = season === Season.Winter;
 	const isAutumn = season === Season.Autumn;
 	const isSpring = season === Season.Spring;
-	//const isSummer = season === Season.Summer;
+	const isSummer = season === Season.Summer;
 	const isHalloween = holiday === Holiday.Halloween;
 	const isChristmas = holiday === Holiday.Christmas;
 	const isNewYears = holiday === Holiday.NewYears;
@@ -82,6 +92,27 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	/*function add(entities: ServerEntity[]) {
 		return entities.map(add);
 	}*/
+
+	if (DEVELOPMENT) {
+		if (isAutumn || isSummer) {
+			suggestRandomPlacement(map, [0 /* min */, 1 /* max */], (x, y) => {
+				const tile = getTile(map, x, y);
+				if (tile === TileType.Grass || tile === TileType.Grass2) {
+					const sampleEntity = sample(foliages)(x,y);
+					const region = getRegionGlobal(map, x, y);
+					if (region.colliderDirty) {
+						generateRegionCollider(region, map);
+					}
+					const p = point(x, y);
+					if (!isEntityColliding(x, y, map, true) && !isEntityColliding(x, y, map, false) && !getWalkableState(x, y, map, PONY_HEIGHT)) {
+						if (!region.entities.some(e => foliageIgnore.has(e.type) && isEntityInBounds(e, p, 2))) {
+							add(sampleEntity);
+						}
+					}
+				}
+			});
+		}
+	}
 
 	const addRaven = (x: number, y: number, name: string, raisedZ = false) => {
 		const entity = raisedZ ? add(entities.ravenZ(x, y)) :  add(entities.ravenSaloon(x, y));
@@ -11075,6 +11106,8 @@ export function createMainMap(world: World): ServerMap {
 	const otherFruits = [entities.orange, entities.orange2, entities.pear, entities.banana];
 	const guns = [entities.flaregun, entities.blowtorch];
 	const sticks = [entities.stick1empty, entities.stick2empty];
+	const gifts = [entities.gift1, entities.gift2];
+	const candyCorn = [entities.candyCorn, entities.candyCornFlipped];
 
 	const ctrls = map.controllers;
 
@@ -11086,6 +11119,12 @@ export function createMainMap(world: World): ServerMap {
 	ctrls.push(new ctrl.CollectableController(world, map, guns, 3, pickEntity));
 	ctrls.push(new ctrl.CollectableController(world, map, sticks, 8, pickEntity));
 
+	ctrls.push(new ctrl.CollectableController(
+		world, map, gifts, 5, pickEntity, undefined, undefined, undefined,
+		() => world.holiday === Holiday.Christmas || world.holiday === Holiday.NewYears, 0.08));
+	ctrls.push(new ctrl.CollectableController(
+		world, map, candyCorn, 5, pickEntity, undefined, undefined, undefined,
+		() => world.holiday === Holiday.Halloween, 0.08));
 	ctrls.push(new ctrl.CollectableController(
 		world, map, [entities.cap], 5, pickCap, undefined, 1, undefined, undefined, 0.08));
 	ctrls.push(new ctrl.CollectableController(

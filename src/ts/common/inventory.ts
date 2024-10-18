@@ -1689,6 +1689,15 @@ export const invGift = describeInventoryItem('gift', { default: '🎄 Gift', ru:
 		palletIndex: 3
 	}
 });
+export const invCandyCorn = describeInventoryItem('candy-corn', { default: '🎃 Candy Corn', ru: '🎃 Конфеты Кукуруза'}, {
+	holdableType: [entities.candyCorn.type, entities.candyCornFlipped.type],
+	description: { default: 'Toy accessory' + newline +  localeInteractive, ru: 'Игрушка на голову' + newline +  localeInteractiveRU },
+	invAction: InvAction.Hold,
+	maxQuantity: 8,
+	icon: {
+		sprite: sprites.halloween2024_candycorn
+	}
+});
 //weapons
 export const invGiftWeapons = describeInventoryItem('gift-weapons', { default: '🎄 Gift', ru: '🎄 Подарок'}, {
 	holdableType: [entities.gift6.type, entities.gift5.type],

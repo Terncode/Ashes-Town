@@ -103,7 +103,7 @@ const crawlers = new RegExp([
 export function createTrollRedirect(): RequestHandler {
 	let egg = true;
 	const trollLinks = [
-		'https://youtu.be/Jh9nP9M5VyU', // Rickroll link reupload without ads
+		'https://youtu.be/28mJDGKz13g', // Rickroll link reupload without ads
 	];
 	const cache = new SelfCleaningSet(DAY * 3);
 

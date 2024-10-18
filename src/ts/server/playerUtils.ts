@@ -44,11 +44,11 @@ import { getInventorySlotsCount, holdableMap } from '../common/inventory';
 import { handleItemDrop } from './inventoryServerUtils';
 import { lPickupCoolDownMessage, lYouHaveToDropItemBefAction, lYouHaveToDropItemBefPick } from './langServer';
 import { validateItem } from './controllerUtils';
-import { lAllToysUnlockedOnGiftOpen, lDeathAlcoholOverdose, lDeathMintAlsOverdose, lDeathOutOfHealth, lKilledByPlayer, lNotFeelingGood } from './localization/langMisc';
+import { lDeathAlcoholOverdose, lDeathMintAlsOverdose, lDeathOutOfHealth, lKilledByPlayer, lNotFeelingGood } from './localization/langMisc';
 import { encodeInventory } from '../common/encoders/inventoryEncoder';
 import { removeFromRegion } from './regionUtils';
-import { holdToy, unholdToy } from './toysServer';
-import { hasToyUnlocked2, Toy, toys, unlockToy2 } from '../common/toys';
+import { holdToy, toyLuckCandy, toyLuckGifts, unholdToy } from './toysServer';
+import { hasToyUnlocked2, toysMap, unlockToy2 } from '../common/toys';
 import { SelfCleaningSet } from '../common/utilClasses';
 import { createBinaryWriter, resetWriter } from '../common/binary/binaryWriter';
 import { SupporterDict } from '../common/interfaces/commonInterfaces';
@@ -960,19 +960,26 @@ export const giftToysTypes = [
 	entities.gift2.type
 ];
 
+export const candyToysTypes = [
+	entities.candyCorn.type,
+	entities.candyCornFlipped.type
+];
+
 export const giftRandomTypes = [
 	entities.giftSmallOpenableRandomItem1.type,
 	entities.giftSmallOpenableRandomItem2.type
 ];
 
-const openableGift = [...giftWeaponsTypes, ...giftToysTypes, ...giftRandomTypes];
+const openableGift = [...giftWeaponsTypes, ...giftToysTypes, ...candyToysTypes, ...giftRandomTypes];
 
 export function openGift(client: IClient) {
 	const type = client.pony.options?.hold || 0;
 	if (includes(giftWeaponsTypes, type)) {
 		openGiftWeapons(client);
 	} else if (includes(giftToysTypes, type)) {
-		openGiftToy(client);
+		openGiftOnLuck(client);
+	} else if (includes(candyToysTypes, type)) {
+		openCandyOnLuck(client);
 	} else if (includes(giftRandomTypes, type)) {
 		openGiftRandomItem(client);
 	}
@@ -1069,24 +1076,74 @@ function openGiftWeapons(client: IClient) {
 	holdItem(client.pony, sample(xmasWeapons)!);
 }
 
-function openGiftToy(client: IClient) {
-	const lockedToys: Toy[] = [];
-	for (const toy of toys) {
-		if (!hasToyUnlocked2(toy, client.account.state?.toys)) {
-			lockedToys.push(toy);
-		}
-	}
-	const randomToy = sample(lockedToys);
-	if (!randomToy) {
-		saySystem(client, client.localization.get(lAllToysUnlockedOnGiftOpen));
-		return;
-	}
-	sendAction(client.pony, Action.PresentPoof);
-	unholdItem(client.pony);
-	unlockToy2(randomToy, client.account.state?.toys);
+// function openGiftToyNext(client: IClient) {
+// 	const lockedToys: Toy[] = [];
+// 	for (const toy of toys) {
+// 		if (!hasToyUnlocked2(toy, client.account.state?.toys)) {
+// 			lockedToys.push(toy);
+// 		}
+// 	}
+// 	const randomToy = sample(lockedToys);
+// 	if (!randomToy) {
+// 		saySystem(client, client.localization.get(lAllToysUnlockedOnGiftOpen));
+// 		return;
+// 	}
+// 	sendAction(client.pony, Action.PresentPoof);
+// 	unholdItem(client.pony);
+// 	unlockToy2(randomToy, client.account.state?.toys);
 
-	saySystem(client, `Unlocked toy ${randomToy.index} ${client.localization.get(randomToy.localized)}`);
-	setTimeout(() => holdToy(client.pony, randomToy.index), 200);
+// 	saySystem(client, `Unlocked toy ${randomToy.index} ${client.localization.get(randomToy.localized)}`);
+// 	setTimeout(() => holdToy(client.pony, randomToy.index), 200);
+// }
+
+export function openGiftOnLuck(client: IClient) {
+	const options = client.pony.options || {};
+
+	let toyType = 0;
+
+	do {
+		toyType = sample(toyLuckGifts)!;
+	} while (toyType === options.toy);
+
+	const toy = toysMap.get(toyType);
+	if (toy) {
+
+		sendAction(client.pony, Action.PresentPoof);
+		unholdItem(client.pony);
+		if (!hasToyUnlocked2(toy, client.account.state?.toys)) {
+			unlockToy2(toy, client.account.state?.toys);
+
+			saySystem(client, `Unlocked toy ${toy.index} ${client.localization.get(toy.localized)}`);
+		}
+		setTimeout(() => holdToy(client.pony, toy.index), 200);
+	} else {
+		client.reporter.error(new Error('Got undefined toy from toy array'));
+	}
+}
+
+export function openCandyOnLuck(client: IClient) {
+	const options = client.pony.options || {};
+
+	let toyType = 0;
+
+	do {
+		toyType = sample(toyLuckCandy)!;
+	} while (toyType === options.toy);
+
+	const toy = toysMap.get(toyType);
+	if (toy) {
+
+		sendAction(client.pony, Action.PresentPoof);
+		unholdItem(client.pony);
+		if (!hasToyUnlocked2(toy, client.account.state?.toys)) {
+			unlockToy2(toy, client.account.state?.toys);
+
+			saySystem(client, `Unlocked toy ${toy.index} ${client.localization.get(toy.localized)}`);
+		}
+		setTimeout(() => holdToy(client.pony, toy.index), 200);
+	} else {
+		client.reporter.error(new Error('Got undefined toy from toy array'));
+	}
 }
 
 function openGiftRandomItem(client: IClient) {
@@ -1098,8 +1155,7 @@ export function isGift(type: number | undefined) {
 	return type !== undefined && includes(openableGift, type);
 }
 
-// confetti guna
-
+// confetti gun
 const confettiGun = [entities.confettiGun.type];
 
 // export function getCollectedConfettiCount(client: IClient) {

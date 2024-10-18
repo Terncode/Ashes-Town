@@ -29,6 +29,7 @@ export * from './gascan';
 export * from './weather';
 export * from './train';
 export * from './rocks';
+export * from './foliage';
 export * from './seasonal';
 export * from './critters';
 export * from './fences';

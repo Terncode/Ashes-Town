@@ -25,6 +25,22 @@ fireEntitiesIgnore.add(entities.cloverPatch5.type);
 fireEntitiesIgnore.add(entities.cloverPatch6.type);
 fireEntitiesIgnore.add(entities.cloverPatch7.type);
 fireEntitiesIgnore.add(entities.saloonLights.type);
+fireEntitiesIgnore.add(entities.foliage1.type);
+fireEntitiesIgnore.add(entities.foliage2.type);
+fireEntitiesIgnore.add(entities.foliage3.type);
+fireEntitiesIgnore.add(entities.foliage6.type);
+fireEntitiesIgnore.add(entities.foliage2l1.type);
+fireEntitiesIgnore.add(entities.foliage2l2.type);
+fireEntitiesIgnore.add(entities.foliage3l1.type);
+fireEntitiesIgnore.add(entities.foliage3l2.type);
+fireEntitiesIgnore.add(entities.foliage1flip.type);
+fireEntitiesIgnore.add(entities.foliage2flip.type);
+fireEntitiesIgnore.add(entities.foliage3flip.type);
+fireEntitiesIgnore.add(entities.foliage6flip.type);
+fireEntitiesIgnore.add(entities.foliage2l1flip.type);
+fireEntitiesIgnore.add(entities.foliage2l2flip.type);
+fireEntitiesIgnore.add(entities.foliage3l1flip.type);
+fireEntitiesIgnore.add(entities.foliage3l2flip.type);
 
 export const snowEntities = [
 	entities.snowflake1,
@@ -54,3 +70,10 @@ massiveLights.add(entities.saloonLightInsideBig.type);
 massiveLights.add(entities.saloonLightInsideSquare.type);
 massiveLights.add(entities.saloonLightInsideRound.type);
 massiveLights.add(entities.neonStableNone.type);
+
+export const foliageIgnore = new Set([
+	entities.shelterSofaFront.type,
+	entities.trainBridgePathLeft.type,
+	entities.trainBridgePathRight.type,
+	entities.shelterEntrance.type,
+]);

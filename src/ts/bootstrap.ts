@@ -19,7 +19,7 @@ if (DEVELOPMENT || local || host === `${location.protocol}//${location.host}/`) 
 				const template = '[HMR] Update failed: TypeError: Failed to fetch'.toLowerCase().split(' ');
 				const not = template.some(e => !msg.includes(e));
 				if (!not) {
-					const urlR = /https?:\/\/(www\.)?[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\\+.~#?&//=]*)/;
+					const urlR = /https?:\/\/(www\.)?[-a-zA-Z0-9@:%._+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\\+.~#?&//=]*)/;
 					const url = msg.match(urlR);
 					if (url && url[0]) {
 						const urlArr = url[0].split(':');

@@ -1,6 +1,6 @@
-import { PONY_WIDTH, PONY_HEIGHT } from "../client/ponyUtils";
-import { Rect } from "./interfaces/interfaces";
-import { rect } from "./rect";
+import { PONY_WIDTH, PONY_HEIGHT } from '../client/ponyUtils';
+import { Rect } from './interfaces/interfaces';
+import { rect } from './rect';
 
 const flyY = 15;
 const lightExtentX = 100;

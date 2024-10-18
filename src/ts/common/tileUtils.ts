@@ -105,6 +105,8 @@ export const enum TileTypeNumber {
 	StableWater = 33,
 	StableDark = 34,
 	ConcreteStable = 35,
+	DeepDirt = 36,
+	DeepRoad = 37,
 }
 
 const waterFrames: number[] = [
@@ -163,6 +165,7 @@ export function createTileSets(paletteManager: PaletteManager, season: Season, m
 	const grass2Tiles = isSpringOrWinter ? sprites.grass2TilesWinter : sprites.grass2Tiles;
 	const grass2Palette = grass2Tiles.palettes[(isAutumn ? 1 : 0)];
 
+	const dirtPaletteIndex = isSpringOrWinter ? 2 : (isAutumn ? 1 : 0);
 
 	const roadPaletteIndex = isSpringOrWinter ? 2 : (isAutumn ? 1 : 0);
 
@@ -330,6 +333,15 @@ export function createTileSets(paletteManager: PaletteManager, season: Season, m
 		{ // 35
 			sprites: sprites.concreteStable.sprites,
 			palette: paletteManager.addArray(sprites.concreteStable.palettes[0]),
+		},
+		{ // dirt deep 36
+			sprites: sprites.dirtTiles.sprites,
+			palette: paletteManager.addArray(sprites.dirtTiles.palettes[dirtPaletteIndex]),
+		},
+		// road deep 37
+		{
+			sprites: sprites.roadDeepTiles.sprites,
+			palette: paletteManager.addArray(sprites.roadDeepTiles.palettes[roadPaletteIndex]),
 		},
 	];
 }
@@ -622,6 +634,10 @@ export function tileTypeNumber(type: TileType) {
 			return TileTypeNumber.ConcreteStable;
 		case TileType.Stable:
 			return TileTypeNumber.Stable;
+		case TileType.DeepDirt:
+			return TileTypeNumber.DeepDirt;
+		case TileType.DeepRoad:
+			return TileTypeNumber.DeepRoad;
 		case TileType.None:
 		case TileType.WallH:
 		case TileType.WallV:
@@ -835,10 +851,12 @@ export function getTileHeight(
 			const ty = clamp(toScreenY(y - Math.floor(y)), 0, tileHeight - 1) | 0;
 			return heightMaps[tx + ty * tileWidth];
 		}
-	} else if (typeNumber === TileTypeNumber.SnowOnIce) {
+	} else if (typeNumber === TileTypeNumber.SnowOnIce || typeNumber === TileTypeNumber.DeepDirt || typeNumber === TileTypeNumber.DeepRoad) {
 		return -0.2;
 	} else if (tileType === TileType.ElevatedDirt) {
 		return 0.5;
+	} else if (tileType === TileType.Road) {
+		return 0.1;
 	} else if (tileType === TileType.ElevatedSaloonWood) {
 		return 0.75;
 	}

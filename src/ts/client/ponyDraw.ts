@@ -242,6 +242,18 @@ export function initializeToys(paletteManager: PaletteManager) {
 
 		set(30, 0, [0xffc255ff, 0xf49744ff, 0xe26b3fff, 0xc54341ff, 0xfff786ff]), //normal phoenix
 		set(30, 0, [0x92c049ff, 0x71a448ff, 0x508a42ff, 0x396e41ff, 0xcdfb36ff]), //balefire phoenix
+		//cockatrice
+		set(31, 0, [0xf15240ff, 0xfce2f6ff, 0xffc71fff, 0xcaaecaff, 0x5a3a66ff]),
+		set(32, 0, [0xf15240ff, 0xe7e3cfff, 0xffc71fff, 0x3c8581ff]),
+		//skulls
+		set(33, 0, [0xcdc9afff, 0xbaad96ff, 0x8a6a65ff, 0x67474aff]),
+		set(33, 1, [0xcdc9afff, 0xbaad96ff, 0x8a6a65ff, 0x67474aff, 0x965050ff, 0xc7724bff, 0xf9ad52ff, 0xffdb6eff]),
+		//unicorn skulls
+		set(34, 0, [0xcdc9afff, 0xbaad96ff, 0x8a6a65ff, 0x67474aff]),
+		set(34, 1, [0xcdc9afff, 0xbaad96ff, 0x8a6a65ff, 0x67474aff, 0x965050ff, 0xc7724bff, 0xf9ad52ff, 0xffdb6eff]),
+		//spider
+		set(35, 0, [0x575851ff, 0x2c2929ff, 0xe65348ff]),
+
 	];
 }
 
@@ -337,7 +349,7 @@ const wakes = [
 ];
 
 // swimming effects of different size; add value per tail
-const wakeIndices = [0, 3, 2, 3, 3, 2, 3, 0, 3, 3, 3, 2, 4, 3, 2, 2, 0, 2, 2, 2, 3, 3, 2, 3, 3, 2, 2, 3, 4, 4, 2, 3, 0, 0, 4, 3, 3, 4, 4, 0, 2, 2, 0, 0, 0, 4, 3, 3, 4, 3, 4, 3, 4, 4, 3, 3, 4];
+const wakeIndices = [0, 3, 2, 3, 3, 2, 3, 0, 3, 3, 3, 2, 4, 3, 2, 2, 0, 2, 2, 2, 3, 3, 2, 3, 3, 2, 2, 3, 4, 4, 2, 3, 0, 0, 4, 3, 3, 4, 4, 0, 2, 2, 0, 0, 0, 4, 3, 3, 4, 3, 4, 3, 4, 4, 3, 3, 4, 0, 0];
 
 function getWakeIndex(info: Info) {
 	const tail = info.tail && info.tail.type || 0;
@@ -416,8 +428,10 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		batch.multiplyTransform(sizeMat);
 	}
 
-	if (info.chestAccessory ? info.chestAccessory.type === 12 || info.chestAccessory.type === 13 : false) {
+	if (info.chestAccessory ? info.chestAccessory.type === 12 : false) {
 		chestX += 10;
+	} else if (info.chestAccessory ? info.chestAccessory.type === 13 : false) {
+		chestX += 6;
 	}
 
 	const shadow = atDef(state.animation.shadow, state.animationFrame, defaultShadow);
@@ -564,7 +578,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	const backAccNone = backAccessoryType === 0 || backAccessoryType === -1;
 	const backAccBow = backAccessoryType === 1;
 	const chestAccessoryType = info.chestAccessory ? info.chestAccessory.type : -1;
-	const chestAccCoat = (chestAccessoryType === 9) || (chestAccessoryType === 12);
+	const chestAccCoat = (chestAccessoryType === 9) || (chestAccessoryType === 12) || (chestAccessoryType === 13);
 	const isChestAccessoryCape = chestAccessoryType === 1;
 	const hasChestAndBack = doesSetExist(info.chestAccessory) && doesSetExist(info.backAccessory);
 	const hasSleeves = sleevedAccessory(info.chestAccessory);

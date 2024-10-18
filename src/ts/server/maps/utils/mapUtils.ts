@@ -1,7 +1,7 @@
 import { ServerEntity, ServerMap, IClient, CreateEntityDescription, Controller } from '../../serverInterfaces';
 import { World } from '../../world';
 import { Rect, CreateEntityMethod, /*PonyOptions,*/ Point, ServerFlags, Entity, MapFlags, MinimapDetails, MapPoint } from '../../../common/interfaces/interfaces';
-import { roundPosition } from '../../../common/positionUtils';
+import { roundPosition, toWorldX, toWorldY } from '../../../common/positionUtils';
 import { /*getEntityType, */ AnimatedSkeletonAnimation, boomgateAnimation, boomgateButtonAnimation, getEntityTypeName, landmineAnimation, stableDoorAlarmAnimation, stableDoorAnimation } from '../../../common/entities';
 import { addEntityToRegion, getRegionTiles, removeEntityFromRegion } from '../../serverRegion';
 import * as entities from '../../../common/entities';
@@ -1515,6 +1515,38 @@ export function minimapDef(name: string, regionX: number, regionY: number) {
 			]
 		};
 	};
+}
+
+export async function suggestRandomPlacement(map: ServerMap, density: [number, number], onPlace: (x: number, y: number) => void) {
+	const tileWidthWorld = toWorldX(tileWidth);
+	const tileHeightWorld = toWorldY(tileHeight);
+	let j = 0;
+	for (let i = 0; i < map.__regions.length; i++) {
+		const { bounds } = map.__regions[i];
+		const rx = bounds.x;
+		const ry = bounds.y;
+		const rxw = bounds.x + bounds.w;// * tileWidth;
+		const ryh = bounds.y + bounds.h;// * tileHeight;
+
+		for (let x = 0; x < REGION_SIZE; x++) {
+			for (let y = 0; y < REGION_SIZE; y++) {
+				const xx = rx + (x * tileWidthWorld);
+				const yy = ry + (y * tileHeightWorld);
+				const xxh = rxw + (x * tileWidthWorld);
+				const yyw = ryh + (y * tileHeightWorld);
+				const d = random(density[0], density[1]);
+				for (let z = 0; z < d; z++) {
+					if (j++ % 50 === 0) {
+						// Using this to kill lag spike at start up to prevent db connection failing
+						await delay(0);
+					}
+
+					onPlace(random(xx, xxh, true), random(yy, yyw, true));
+				}
+
+			}
+		}
+	}
 }
 
 export const mainMinimapMap = minimapDef('main', 44, 36);

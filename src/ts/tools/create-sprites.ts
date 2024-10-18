@@ -1195,6 +1195,7 @@ function createTileSprites({ sprites, objects2 }: Result) {
 	const basePath = path.join(sourcePath, 'tiles');
 	const types = [
 		{ name: 'grassTiles', file: 'dirt-grass.png', space: 1, alts: ['dirt-grass-autumn.png'] },
+		{ name: 'dirtTiles', file: 'dirt-deep.png', space: 1, alts: ['dirt-deep-autumn.png', 'dirt-deep-winter.png'] },
 		{ name: 'snowTiles', file: 'dirt-snow.png', space: 1, alts: [] },
 		{ name: 'woodTiles', file: 'wood-tiles.png', space: 1, alts: [] },
 		{ name: 'stoneTiles', file: 'stone-tiles.png', space: 1, alts: [] },
@@ -1203,6 +1204,7 @@ function createTileSprites({ sprites, objects2 }: Result) {
 		{ name: 'grass2Tiles', file: 'dirt-grass-2.png', space: 1, alts: ['dirt-grass-2-autumn.png'] },
 		{ name: 'grass2TilesWinter', file: 'dirt-grass-2-winter.png', space: 1, alts: [] },
 		{ name: 'roadTiles', file: 'road-tiles.png', space: 1, alts: ['road-tiles-autumn.png', 'road-tiles-winter.png'] },
+		{ name: 'roadDeepTiles', file: 'road-deep.png', space: 1, alts: ['road-deep-autumn.png', 'road-deep-winter.png'] },
 		{ name: 'concreteTiles', file: 'concrete-tiles.png', space: 1, alts: [] },
 		{ name: 'saloonWoodTiles', file: 'wood-saloon-tiles.png', space: 1, alts: [] },
 		{ name: 'tiledfloor', file: 'tiled-floor-white.png', space: 1, 
