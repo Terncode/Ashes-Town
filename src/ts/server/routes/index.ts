@@ -67,7 +67,7 @@ function getDevAddress() {
 function getFiles(urlBase: string, dir: string, sub: string): RevFile[] {
 	try {
 		return fs.readdirSync(path.join(dir, sub))
-			.filter(file => /\.(js|css|png|gif)$/.test(file))
+			.filter(file => new RegExp(`\\.(js|css|png|gif|${AUDIO_FORMATS.join('|')})$`).test(file))
 			.map(file => {
 				const revFile: RevFile =  {
 					name: file.replace(/-[a-f0-9]{10}\.(js|css|png|gif)$/, '.$1'),
@@ -97,6 +97,7 @@ export function createIndex(assetsPath: string, adminAssetsPath: string) {
 
 	[
 		...getFiles('assets', assetsPath, 'styles'),
+		...getFiles('assets', assetsPath, 'audio'),
 		...getFiles('assets', assetsPath, 'scripts'),
 		...getFiles('assets', assetsPath, 'images'),
 		...getFiles('assets-admin', adminAssetsPath, 'styles'),
