@@ -1867,7 +1867,7 @@ function updateMainMapSeason(world: World, map: ServerMap, season: Season, holid
 export function createMainMap(world: World): ServerMap {
 	const map = createServerMap('main', MapType.None, 44, 36, mainMinimapMap(), TileType.Grass, MapUsage.Public, world);
 
-	map.flags |= MapFlags.EdibleGrass | MapFlags.EditableEntitiesFire | MapFlags.EnableMelee;
+	map.flags |= MapFlags.EditableEntitiesFire | MapFlags.EnableMelee;
 	map.tileChangeRange = 20;
 	// spawns
 	map.spawnArea = rect(158.5, 49.875, 3, 0.75);
