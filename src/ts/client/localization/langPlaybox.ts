@@ -149,5 +149,5 @@ export const lSave = DefinedLocalization.define({
 
 export const lNotSupportingAnyAudioType = DefinedLocalization.define({
 	default: 'Your browser does not fully support audio! Please update or use different browser to get full audio support!',
-	// ru: '',
+	ru: 'При загрузке звука произошла ошибка. Попробуйте перезагрузить браузер',
 });

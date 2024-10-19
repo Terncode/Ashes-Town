@@ -395,33 +395,33 @@ export const lSmoothCamHelp = DefinedLocalization.define({
 
 export const lAudio = DefinedLocalization.define({
 	default: 'Audio',
-	//ru: '',
+	ru: 'Звук',
 });
 
 export const lMasterVolume = DefinedLocalization.define({
 	default: 'Master volume',
-	// wru: 'Громкость ',
+	ru: 'Основная громкость',
 });
 
 export const lMusicVolume = DefinedLocalization.define({
 	default: 'Music volume',
-	//ru: 'Громкость музыки',
+	ru: 'Громкость музыки',
 });
 
 export const lEntitiesVolume = DefinedLocalization.define({
 	default: 'Entities volume',
-	//ru: 'Громкость окружения',
+	ru: 'Громкость сущностей',
 });
 
 export const lNotificationVolume = DefinedLocalization.define({
 	default: 'Notification volume',
-	//ru: 'Громкость окружения',
+	ru: 'Громкость уведомлений',
 });
 
 
 export const lVolumeSettingsTitle = DefinedLocalization.define({
-	default: 'Volume settings'
-	//ru: ''
+	default: 'Volume settings',
+	ru: 'Настройки громкости'
 });
 
 export const lAmbientVolume = DefinedLocalization.define({
@@ -431,5 +431,5 @@ export const lAmbientVolume = DefinedLocalization.define({
 
 export const lUIVolume = DefinedLocalization.define({
 	default: 'UI volume',
-	//ru: '',
+	ru: 'Громкость интерфейса',
 });
