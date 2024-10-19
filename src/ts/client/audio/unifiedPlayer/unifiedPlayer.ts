@@ -43,7 +43,8 @@ function createAudioLocationAmbient(): AudioLocationAmbient {
 	return { type: AudioType.Ambient };
 }
 
-function isPlayingSoundType<T extends AudioData>(playingSound: PlayingSound<AudioData>, type: AudioType): playingSound is PlayingSound<T> {
+function isPlayingSoundType<T extends AudioData>(playingSound: PlayingSound<AudioData>, type: AudioType)
+	: playingSound is PlayingSound<T> {
 	return playingSound.data.type === type;
 }
 
@@ -115,7 +116,8 @@ export class UnifiedPlayer {
 				howl.once('load', () => {
 					this._percentage = 100;
 					howl.pos(0, 0, 0);
-					const spriteBasedFactory: PlayableSoundFactory<AudioData, Playable> = (channel, soundFile, data, onDestroy) =>
+					const spriteBasedFactory: PlayableSoundFactory<AudioData, Playable> =
+					(channel, soundFile, data, onDestroy) =>
 						new PlayingSoundSprite(howl, audioFiles.sprite, channel, soundFile, onDestroy, data);
 
 					this.channels.ambient.setPlayableSoundFactory(spriteBasedFactory);
@@ -123,18 +125,19 @@ export class UnifiedPlayer {
 					this.channels.notification.setPlayableSoundFactory(spriteBasedFactory);
 					this.channels.entities.setPlayableSoundFactory(spriteBasedFactory);
 
-					const onLoadBasedFactory: PlayableSoundFactory<AudioData, MusicSource> = (channel, soundFile, data, onDestroy) => {
-						let howl = this.musicCache.get(soundFile);
-						if (!howl) {
-							howl = new Howl({
-								src: [getUrl(`music/${soundFile}.webm`), getUrl(`music/${soundFile}.mp3`)],
-								volume: 1,
-								html5: 'Audio' in window,
-							});
-							this.musicCache.set(soundFile, howl);
-						}
-						return new PlayingSound(howl, channel, soundFile as any, onDestroy, data);
-					};
+					const onLoadBasedFactory: PlayableSoundFactory<AudioData, MusicSource> =
+						(channel, soundFile, data, onDestroy) => {
+							let howl = this.musicCache.get(soundFile);
+							if (!howl) {
+								howl = new Howl({
+									src: [getUrl(`music/${soundFile}.webm`), getUrl(`music/${soundFile}.mp3`)],
+									volume: 1,
+									html5: 'Audio' in window,
+								});
+								this.musicCache.set(soundFile, howl);
+							}
+							return new PlayingSound(howl, channel, soundFile as any, onDestroy, data);
+						};
 
 					this.channels.music.setPlayableSoundFactory(onLoadBasedFactory);
 
@@ -151,10 +154,16 @@ export class UnifiedPlayer {
 				howl.once('loaderror', errorID => {
 					const getError = () => {
 						switch (errorID) {
-							case 1: return 'The fetching process for the media resource was aborted by the user agent at the user\'s request.';
-							case 2: return 'A network error of some description caused the user agent to stop fetching the media resource, after the resource was established to be usable.';
-							case 3: return 'An error of some description occurred while decoding the media resource, after the resource was established to be usable.';
-							case 4: return 'The media resource indicated by the src attribute or assigned media provider object was not suitable.';
+							case 1:
+								return 'The fetching process for the media resource was' +
+									' aborted by the user agent at the user\'s request.';
+							case 2: return 'A network error of some description caused the' +
+									' user agent to stop fetching the media resource,' +
+									' after the resource was established to be usable.';
+							case 3: return 'An error of some description occurred while decoding' +
+									' the media resource, after the resource was established to be usable.';
+							case 4: return 'The media resource indicated by the src attribute' +
+									' or assigned media provider object was not suitable.';
 						}
 						return 'Unknown error';
 					};

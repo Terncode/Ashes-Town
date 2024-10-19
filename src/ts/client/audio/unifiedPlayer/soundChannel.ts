@@ -1,7 +1,9 @@
 import { removeItem } from '../../../common/utils';
 import { PlayingSound } from './playingSound';
 
-export type PlayableSoundFactory<A, T, B = any> = (self: SoundChannel<A, B>, soundFile: T, data: A, onEnd: () => void) => PlayingSound<A> | (B extends PlayingSound<A> ? B : never);
+export type PlayableSoundFactory<A, T, B = any> =
+	(self: SoundChannel<A, B>, soundFile: T, data: A, onEnd: () => void) => PlayingSound<A> |
+	(B extends PlayingSound<A> ? B : never);
 
 export class SoundChannel<TBase, T = string> {
 	private playableSoundFactory?: PlayableSoundFactory<TBase, T>;
@@ -16,7 +18,8 @@ export class SoundChannel<TBase, T = string> {
 		this.playableSoundFactory = playableSoundFactory;
 	}
 
-	play<D extends TBase>(soundFile: T, data: D): (undefined | PlayingSound<D> | (D extends PlayingSound<D> ? D : never)) {
+	play<D extends TBase>(soundFile: T, data: D): (undefined | PlayingSound<D> |
+		(D extends PlayingSound<D> ? D : never)) {
 		if (!this.playableSoundFactory)
 			return undefined;
 

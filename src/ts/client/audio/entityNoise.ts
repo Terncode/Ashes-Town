@@ -1,5 +1,6 @@
 import { AnimatorState } from '../../common/animator';
-import { BodyAnimation, Entity, Playable, Pony, TileType, /* Season, TileType, MapType, Playable */ } from '../../common/interfaces/interfaces';
+import { BodyAnimation, Entity, Playable, Pony, TileType,
+	/* Season, TileType, MapType, Playable */ } from '../../common/interfaces/interfaces';
 import { isPony } from '../../common/entities/entityUtils';
 import { Season, MapType } from '../../common/interfaces/commonInterfaces';
 import { trotting, walking } from '../../common/ponyStates';
