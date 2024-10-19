@@ -70,7 +70,8 @@ function getFiles(urlBase: string, dir: string, sub: string): RevFile[] {
 			.filter(file => new RegExp(`\\.(js|css|png|gif|${AUDIO_FORMATS.join('|')})$`).test(file))
 			.map(file => {
 				const revFile: RevFile =  {
-					name: file.replace(/-[a-f0-9]{10}\.(js|css|png|gif)$/, '.$1'),
+					name: file.replace(
+						new RegExp(`-[a-f0-9]{10}\\.(js|css|png|gif|${AUDIO_FORMATS.join('|')})$`), '.$1'),
 					path: path.join(dir, sub, file),
 					url: `${urlBase}/${sub}/${file}`
 				};
