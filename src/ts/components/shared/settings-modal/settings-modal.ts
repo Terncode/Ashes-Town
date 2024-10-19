@@ -9,7 +9,8 @@ import { StorageService } from '../../services/storageService';
 import { cloneDeep } from '../../../common/utils';
 import { PonyTownGame } from '../../../client/game';
 import { updateRangeIndicator, readFileAsText } from '../../../client/clientUtils';
-import { faSlidersH, faCommentSlash, faGamepad, faImage, faDownload, faUpload, faComment, faInfoCircle, faKeyboard, faVolumeDown, faVolumeOff, faVolumeUp } from '../../../client/icons';
+import { faSlidersH, faCommentSlash, faGamepad, faImage, faDownload, faUpload, faComment,
+	faInfoCircle, faKeyboard, faVolumeDown, faVolumeOff, faVolumeUp } from '../../../client/icons';
 import * as lang from '../../../client/localization/langSettingsModal';
 import { definedLocalization } from '../../../client/gameUtils';
 import { Lang, languages } from '../../../client/localization/langApp';
@@ -20,11 +21,12 @@ import { saveAs } from '../../../client/saveAs';
 import { Tabset } from '../tabset/tabset';
 import { AudioEngine } from '../../../client/audio/audioEngine';
 import { AudioChannelType } from '../../../client/interfaces';
-import { VolumeHandler } from '../../../client/audio/volumeHandler';
+import { VolumeManager } from '../../../client/audio/volumeManager';
 
 class ObservableVolumeControl {
 	constructor(
-		private _type: AudioChannelType | 'master', private index: number, private _get: () => number, private _set: (value: number) => void,
+		private _type: AudioChannelType | 'master', private index: number,
+		private _get: () => number, private _set: (value: number) => void,
 		private isPlaying: () => boolean, private toggleValue: number
 	) {}
 	get type() {
@@ -51,8 +53,7 @@ class ObservableVolumeControl {
 	}
 }
 
-
-function createAudioObservers(audioEngine: AudioEngine, vh: VolumeHandler) {
+function createAudioObservers(audioEngine: AudioEngine, vm: VolumeManager) {
 	const channelType: [AudioChannelType, LocaleIndex][] = [
 		['music', lang.lMusicVolume],
 		['ambient', lang.lAmbientVolume],
@@ -63,10 +64,13 @@ function createAudioObservers(audioEngine: AudioEngine, vh: VolumeHandler) {
 
 	const s = audioEngine.spritePlayer;
 	const c = (type: AudioChannelType) => audioEngine.spritePlayer.getChannel(type);
-	const channels = channelType.map(([s, index]) => new ObservableVolumeControl(s, index, () => c(s).volume * 100, v => c(s).volume = v, () => c(s).isPlayingAnything, 50));
+	const channels = channelType.map(([s, index]) =>
+		new ObservableVolumeControl(s, index,
+				 () => vm.getVolume(s), v => vm.setVolume(s, v), () => c(s).isPlayingAnything, 50));
 
 	return [
-		new ObservableVolumeControl('master', lang.lMasterVolume, () => vh.getMasterVolume(),  value => vh.setMasterVolume(value),
+		new ObservableVolumeControl('master', lang.lMasterVolume,
+			() => vm.master,  value => vm.master = value,
 			() => !!s.isAnythingPlaying, 50),
 		...channels,
 	];
@@ -185,7 +189,7 @@ export class SettingsModal implements OnInit, OnDestroy {
 		return this.game.audioEngine;
 	}
 	get vh() {
-		return this.audio.volumeHandler;
+		return this.audio.volumeManager;
 	}
 	getSliderColor(value: boolean) {
 		return value ? '#f3e5ab' : '';

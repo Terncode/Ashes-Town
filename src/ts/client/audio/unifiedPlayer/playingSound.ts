@@ -22,7 +22,8 @@ export class PlayingSound<T = undefined> {
 		ends: number;
 	};
 
-	constructor(protected howl: Howl, public readonly soundChannel: SoundChannel<any>, public readonly soundFile: Playable, protected onDestroy: () => void, public data: T) {
+	constructor(protected howl: Howl, public readonly soundChannel: SoundChannel<any>,
+		public readonly soundFile: Playable, protected onDestroy: () => void, public data: T) {
 		PlayingSound.END_EVENTS.forEach(event => {
 			this.howl.on(event, this.onEnd);
 		});
@@ -45,6 +46,7 @@ export class PlayingSound<T = undefined> {
 			}
 		}
 	};
+
 	protected addOnFade() {
 		this.howl.on('fade', this.onFade, this.id);
 	}
@@ -172,12 +174,20 @@ export class PlayingSound<T = undefined> {
 	get playing() {
 		return this.howl.playing(this.id);
 	}
+
+	get masterVolume() {
+		return this.howl.volume();
+	}
+	set masterVolume(value: number) {
+		this.howl.volume(value);
+	}
 }
 
 export class PlayingSoundSprite<T = undefined> extends PlayingSound<T> {
 	private sprite: [number, number] | [number, number, boolean];
 
-	constructor(howl: Howl, sprites: SoundSpriteDefinitions, soundChannel: SoundChannel<T>, soundFile: Playable, onDestroy: () => void, data: T) {
+	constructor(howl: Howl, sprites: SoundSpriteDefinitions, soundChannel: SoundChannel<T>,
+		soundFile: Playable, onDestroy: () => void, data: T) {
 		super(howl, soundChannel, soundFile, onDestroy, data);
 		this.sprite = sprites[soundFile];
 	}

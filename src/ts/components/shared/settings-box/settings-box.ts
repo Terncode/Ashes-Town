@@ -67,16 +67,16 @@ export class SettingsBox implements OnInit, OnDestroy {
 		return this.mod; // TEMP
 	}
 	get masterVolume() {
-		return this.audio.volumeHandler.getMasterVolume();
+		return this.audio.volumeManager.master;
 	}
 	set masterVolume(value: number) {
-		this.audio.volumeHandler.setMasterVolume(value);
+		this.audio.volumeManager.master = value;
 	}
 	get musicVolume() {
-		return this.audio.volumeHandler.getMusicVolume();
+		return this.audio.volumeManager.getVolume('music');
 	}
 	set musicVolume(value: number) {
-		this.audio.volumeHandler.setMusicVolume(value);
+		this.audio.volumeManager.setVolume('music', value);
 	}
 	get masterVolumeIcon() {
 		return this.masterVolume === 0 ? faVolumeOff : (this.masterVolume < 50 ? faVolumeDown : faVolumeUp);

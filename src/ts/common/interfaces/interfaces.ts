@@ -4,6 +4,7 @@ import { Animator } from '../animator';
 import { AudioFile } from '../../generated/audioFiles';
 import { Language } from '../localization';
 import { Season, Holiday, Weather, MapType } from './commonInterfaces';
+import { AudioChannelType } from '../../client/interfaces';
 
 export type Log = (...args: any[]) => void;
 export type Apply = (func: () => void) => void;
@@ -932,13 +933,10 @@ export interface BrowserSettings {
 	smoothCamera?: boolean;
 	timestamp?: '24' | '12';
 	audio?: {
+		[key in AudioChannelType]: number
+	} & {
 		master: number;
-		music: number;
-		ambient: number;
-		ui: number;
-		notification: number;
-		environment: number;
-		stereoMode: StereoMode,
+		stereoMode: StereoMode
 	};
 }
 

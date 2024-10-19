@@ -15,6 +15,8 @@ import { AudioLocationStatic, AudioLocationPosition, AudioLocationEntity,
 	AudioChannelType} from '../../interfaces';
 import { getLoadedFile } from '../../gameFileLoader';
 import { AUDIO_FORMATS } from '../../../common/constants';
+import { VolumeManager } from '../volumeManager';
+import { throttle } from 'lodash';
 
 function createAudioLocationStatic(): AudioLocationStatic {
 	return { type: AudioType.Static };
@@ -48,16 +50,38 @@ function isPlayingSoundType<T extends AudioData>(playingSound: PlayingSound<Audi
 	return playingSound.data.type === type;
 }
 
+function getHowlerError(errorID: number) {
+	switch (errorID) {
+		case 1: return 'The fetching process for the media resource was' +
+				' aborted by the user agent at the user\'s request.';
+		case 2: return 'A network error of some description caused the' +
+				' user agent to stop fetching the media resource,' +
+				' after the resource was established to be usable.';
+		case 3: return 'An error of some description occurred while decoding' +
+				' the media resource, after the resource was established to be usable.';
+		case 4: return 'The media resource indicated by the src attribute' +
+				' or assigned media provider object was not suitable.';
+	}
+	return 'Unknown error';
+}
+
 type HowlerStatus = 'None' | 'Loading' | 'Failed' | 'Not supported' | 'Loaded';
+
+type ChannelValue = {
+    [key in AudioChannelType]: key extends 'music'
+        ? SoundChannel<AudioData, MusicSource>
+        : SoundChannel<AudioData, Playable>;
+};
 
 
 export class UnifiedPlayer {
 	private musicCache = new Map<string, Howl>();
+	private musicVolume: number;
 	private readonly z =  0.07; // z does not exist in 2d game;
 	private _stereoMode: StereoMode = StereoMode.None;
-	private _percentage = 100;
 
-	public readonly channels = {
+
+	public readonly channels: ChannelValue = {
 		music: new SoundChannel<AudioData, MusicSource>(),
 		ambient: new SoundChannel<AudioData, Playable>(),
 		ui: new SoundChannel<AudioData, Playable>(),
@@ -73,8 +97,37 @@ export class UnifiedPlayer {
 	private _errorMessage: number | undefined;
 	private _fallbackMessage: string | undefined;
 
-	constructor(private game: PonyTownGame) {
+	constructor(private game: PonyTownGame, private vm: VolumeManager) {
 		this.channelsArray = Object.values(this.channels);
+		this.musicVolume = vm.audioSettings.music;
+		this.vm.onVolumeChanged.subscribe(({ type, valueWithMaster }) => {
+			switch (type) {
+				case 'master':
+					this.channels.music.volume = vm.getVolumeWithMaster('music');
+					this.channels.ambient.volume = vm.getVolumeWithMaster('ambient');
+					this.channels.entities.volume = vm.getVolumeWithMaster('entities');
+					this.channels.notification.volume = vm.getVolumeWithMaster('notification');
+					this.channels.ui.volume = vm.getVolumeWithMaster('ui');
+					break;
+				case 'music':
+					this.channels.music.volume = valueWithMaster;
+					break;
+				case 'ambient':
+					this.channels.ambient.volume = valueWithMaster;
+					break;
+				case 'entities':
+					this.channels.entities.volume = valueWithMaster;
+					break;
+				case 'notification':
+					this.channels.notification.volume = valueWithMaster;
+					break;
+				case 'ui':
+					this.channels.ui.volume = valueWithMaster;
+					break;
+				default:
+					break;
+			}
+		});
 	}
 	init() {
 		// Load supported format
@@ -103,77 +156,70 @@ export class UnifiedPlayer {
 	}
 	private async initHowler(src: string, format: string) {
 		if (!this.channelsArray.some(e => e.ready)) {
-			const howl = new Howl({
-				src: [src],
-				format: [format],
-				sprite: audioFiles.sprite,
-				volume: 100,
-			});
-
-			howl.load();
-			howl.pos(0, 0, 0);
-			return new Promise<void>((resolve, reject) => {
-				howl.once('load', () => {
-					this._percentage = 100;
-					howl.pos(0, 0, 0);
-					const spriteBasedFactory: PlayableSoundFactory<AudioData, Playable> =
-					(channel, soundFile, data, onDestroy) =>
-						new PlayingSoundSprite(howl, audioFiles.sprite, channel, soundFile, onDestroy, data);
-
-					this.channels.ambient.setPlayableSoundFactory(spriteBasedFactory);
-					this.channels.ui.setPlayableSoundFactory(spriteBasedFactory);
-					this.channels.notification.setPlayableSoundFactory(spriteBasedFactory);
-					this.channels.entities.setPlayableSoundFactory(spriteBasedFactory);
-
-					const onLoadBasedFactory: PlayableSoundFactory<AudioData, MusicSource> =
-						(channel, soundFile, data, onDestroy) => {
-							let howl = this.musicCache.get(soundFile);
-							if (!howl) {
-								howl = new Howl({
-									src: [getUrl(`music/${soundFile}.webm`), getUrl(`music/${soundFile}.mp3`)],
-									volume: 1,
-									html5: 'Audio' in window,
-								});
-								this.musicCache.set(soundFile, howl);
-							}
-							return new PlayingSound(howl, channel, soundFile as any, onDestroy, data);
-						};
-
-					this.channels.music.setPlayableSoundFactory(onLoadBasedFactory);
-
-					if (DEVELOPMENT) {
-
-						for (const channel of this.channelsArray) {
-							if (!channel['playableSoundFactory'])
-								throw new Error(`Missing playableSoundFactory`);
-						}
-
-					}
-					resolve();
-				});
-				howl.once('loaderror', errorID => {
-					const getError = () => {
-						switch (errorID) {
-							case 1:
-								return 'The fetching process for the media resource was' +
-									' aborted by the user agent at the user\'s request.';
-							case 2: return 'A network error of some description caused the' +
-									' user agent to stop fetching the media resource,' +
-									' after the resource was established to be usable.';
-							case 3: return 'An error of some description occurred while decoding' +
-									' the media resource, after the resource was established to be usable.';
-							case 4: return 'The media resource indicated by the src attribute' +
-									' or assigned media provider object was not suitable.';
-						}
-						return 'Unknown error';
-					};
-					const error = `Audio error: ${getError()}`;
-					this._fallbackMessage = isErrorAlike(error) ? error.message : 'Unknown error';
-					this._status = 'Failed';
-					reject(new Error(error));
+			await Promise.all(([
+				{ type: 'ambient', channel: this.channels.ambient },
+				{ type: 'entities', channel: this.channels.entities },
+				{ type: 'notification',channel: this.channels.notification },
+				{ type: 'ui', channel: this.channels.ui }
+			] as { type: AudioChannelType, channel: SoundChannel<AudioData, Playable> }[]).map(({channel, type }) => {
+				const howl = new Howl({
+					src: [src],
+					format: [format],
+					sprite: audioFiles.sprite,
+					volume: this.vm.getVolumeWithMaster(type) / 100,
 				});
 				howl.load();
-			});
+				howl.pos(0, 0, 0);
+				return new Promise<void>((resolve, reject) => {
+					howl.once('load', () => {
+						const spriteBasedFactory: PlayableSoundFactory<AudioData, Playable> =
+						(channel, soundFile, data, onDestroy) =>
+							new PlayingSoundSprite(howl, audioFiles.sprite, channel, soundFile, onDestroy, data);
+
+						const get = () => howl.volume();
+						const set = (value: number) => {
+							const v = value / 100;
+							howl.volume(v);
+							console.log(`settings ${type} ${v} ${value} => ${howl.volume()} ${channel}`);
+						};
+						channel.setPlayableSoundFactory(spriteBasedFactory);
+						channel.setMasterVolumeGetterSetter(get, set);
+						resolve();
+					});
+					howl.once('loaderror', errorID => {
+						reject(new Error(getHowlerError(errorID)));
+					});
+					howl.load();
+				});
+			}));
+
+			// music channel
+			const onLoadBasedFactory: PlayableSoundFactory<AudioData, MusicSource> =
+				(channel, soundFile, data, onDestroy) => {
+					let howl = this.musicCache.get(soundFile);
+					if (!howl) {
+						howl = new Howl({
+							src: [getUrl(`music/${soundFile}.webm`), getUrl(`music/${soundFile}.mp3`)],
+							volume: this.vm.getVolumeWithMaster('music'),
+							html5: 'Audio' in window,
+						});
+						this.musicCache.set(soundFile, howl);
+					}
+					return new PlayingSound(howl, channel, soundFile as any, onDestroy, data);
+				};
+
+			this.channels.music.setPlayableSoundFactory(onLoadBasedFactory);
+			const get = () => this.musicVolume / 100;
+			const throttledSet = throttle((value: number) => {
+				for (const cache of Array.from(this.musicCache)) {
+					cache[1].volume(value);
+				}
+			}, 250);
+			const set = (value: number) => {
+				this.musicVolume = value;
+				throttledSet(value);
+			};
+			this.channels.music.setMasterVolumeGetterSetter(get, set);
 		}
 	}
 	stopAllMusic() {
@@ -198,7 +244,8 @@ export class UnifiedPlayer {
 		return this.channels.ui.play(soundFile, createAudioLocationUI());
 	}
 	playNotification(soundFile: Playable) {
-		return this.channels.notification.play(soundFile, createAudioLocationNotification());
+		return this.channels.notification
+			.play(soundFile, createAudioLocationNotification());
 	}
 	playStatic(soundFile: Playable, volume = 100, rate = 1) {
 		return this.channels.entities.play(soundFile,
@@ -273,9 +320,6 @@ export class UnifiedPlayer {
 	}
 	get status() {
 		return this._status;
-	}
-	get loadingPercentage() {
-		return this._percentage;
 	}
 	get fallbackMessage() {
 		return this._fallbackMessage;

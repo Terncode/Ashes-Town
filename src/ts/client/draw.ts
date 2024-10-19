@@ -1,18 +1,23 @@
 import {
-	Entity, DrawOptions, Camera, PaletteSpriteBatch, SpriteBatch, TileSets, Engine, Pony, WorldMap, EntityState, EntityFlags,
+	Entity, DrawOptions, Camera, PaletteSpriteBatch,
+	SpriteBatch, TileSets, Engine, Pony, WorldMap, EntityState, EntityFlags,
 	Variant, SmoothCamera, defaultDrawOptions, defaultWorldState, PathColliderNode,
 	AudioType,
 } from '../common/interfaces/interfaces';
 import { isBoundsVisible } from '../common/camera';
-import { drawBounds, drawPixelText, drawBoundsOutline, drawOutlineRect, drawWorldBounds } from '../graphics/graphicsUtils';
-import { ORANGE, BLUE, PURPLE, BLACK, RED, WHITE, CYAN, HOTPINK, GRAY, GREEN, YELLOW, TRANSPARENT, MAGENTA } from '../common/colors';
+import { drawBounds, drawPixelText, drawBoundsOutline,
+	 drawOutlineRect, drawWorldBounds } from '../graphics/graphicsUtils';
+import { ORANGE, BLUE, PURPLE, BLACK, RED, WHITE, CYAN,
+	HOTPINK, GRAY, GREEN, YELLOW, TRANSPARENT, MAGENTA } from '../common/colors';
 import { toScreenX, toScreenY, toWorldX, toWorldY } from '../common/positionUtils';
 import { tileWidth, tileHeight, PONY_TYPE, REGION_SIZE, REGION_WIDTH, REGION_HEIGHT, PONY_IN_WATER_HEIGHT,
 	WATER_FPS, PATH_FINDER_NODES_STEP } from '../common/constants';
 import { forEachRegion, getMapHeightAt } from './worldMap';
 import { drawPonyEntity, drawPonyEntityLight, drawPonyEntityLightSprite } from './pony';
-import { getInteractBounds, sortEntities, isHidden, getSitOnBounds, getHitboxBounds } from '../common/entities/entityUtils';
-import { drawTiles, drawTilesNew, drawTilesDebugInfo, waterHeight, getTile, isFullyInWater, isInWaterAt, isOnIceAt } from '../common/tileUtils';
+import { getInteractBounds, sortEntities, isHidden,
+	getSitOnBounds, getHitboxBounds } from '../common/entities/entityUtils';
+import { drawTiles, drawTilesNew, drawTilesDebugInfo,
+	waterHeight, getTile, isFullyInWater, isInWaterAt, isOnIceAt } from '../common/tileUtils';
 import { withAlpha, withAlphaFloat } from '../common/color';
 import { timeStart, timeEnd } from '../common/timing';
 import { empty, hasFlag, point, sample } from '../common/utils';
@@ -647,14 +652,13 @@ export function drawAudioInfo(game: PonyTownGame) {
 		const audioLines = [
 			{c: WHITE, t: `Audio Engine:`},
 			{c: WHITE, t: `[${volume.master}]: Master`},
-			{c: WHITE, t: `[${Math.ceil(chls.music.volume * 100)}%]: Music(${chls.music.playingSounds.length})`},
+			{c: WHITE, t: `[${volume.music}]: Music(${chls.music.playingSounds.length})`},
+			{c: WHITE, t: `[${volume.ambient}]: Ambient(${chls.ambient.playingSounds.length})`},
+			{c: WHITE, t: `[${volume.entities}]: Entity(${chls.entities.playingSounds.length})`},
+			{c: WHITE, t: `[${volume.notification}]: Notification(${chls.notification.playingSounds.length})`},
+			{c: WHITE, t: `[${volume.ui}]: UI(${chls.ui.playingSounds.length})`},
 
-			{c: WHITE, t: `[${Math.ceil(chls.ambient.volume * 100)}%]: Ambient(${chls.ambient.playingSounds.length})`},
-			{c: WHITE, t: `[${Math.ceil(chls.entities.volume * 100)}%]: Entity(${chls.entities.playingSounds.length})`},
-			{c: WHITE, t: `[${Math.ceil(chls.notification.volume * 100)}%]: Notification(${chls.notification.playingSounds.length})`},
-			{c: WHITE, t: `[${Math.ceil(chls.ui.volume * 100)}%]: UI(${chls.ui.playingSounds.length})`},
-
-			{c: WHITE, t: `[${volume.stereoMode}]: Stereo`},
+			//{c: WHITE, t: `[${volume.stereoMode}]: Stereo`},
 			{c: WHITE, t: ``},
 		];
 

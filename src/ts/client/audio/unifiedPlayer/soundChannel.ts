@@ -7,8 +7,10 @@ export type PlayableSoundFactory<A, T, B = any> =
 
 export class SoundChannel<TBase, T = string> {
 	private playableSoundFactory?: PlayableSoundFactory<TBase, T>;
-	private _volume = 1;
 	public playingSounds: PlayingSound<TBase>[] = [];
+
+	private volumeGet = () => 1;
+	private volumeSet: (value: number) => void = (_value: number) => undefined;
 
 	get ready() {
 		return !!this.playableSoundFactory;
@@ -18,6 +20,10 @@ export class SoundChannel<TBase, T = string> {
 		this.playableSoundFactory = playableSoundFactory;
 	}
 
+	setMasterVolumeGetterSetter(get: () => number, set: (value: number) => void) {
+		this.volumeGet = get;
+		this.volumeSet = set;
+	}
 	play<D extends TBase>(soundFile: T, data: D): (undefined | PlayingSound<D> |
 		(D extends PlayingSound<D> ? D : never)) {
 		if (!this.playableSoundFactory)
@@ -33,12 +39,9 @@ export class SoundChannel<TBase, T = string> {
 		return !!this.playingSounds.length;
 	}
 	get volume() {
-		return this._volume;
+		return this.volumeGet();
 	}
-	set volume(v: number) {
-		this._volume = v / 100;
-		for (const sound of this.playingSounds) {
-			sound.updateVolume();
-		}
+	set volume(value: number) {
+		this.volumeSet(value);
 	}
 }

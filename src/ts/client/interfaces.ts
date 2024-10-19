@@ -36,5 +36,6 @@ export interface AudioLocationAmbient extends AudioData {
 	type: AudioType.Ambient;
 }
 
-export type AudioChannelType = 'music' | 'ambient' | 'entities' | 'ui' | 'notification';
+export const AUDIO_CHANNEL_TYPES = ['music', 'ambient', 'entities', 'ui', 'notification'] as const;
+export type AudioChannelType = (typeof AUDIO_CHANNEL_TYPES)[number];
 

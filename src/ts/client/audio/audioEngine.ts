@@ -4,9 +4,10 @@ import { ShuffleAvoidLastItem } from '../../common/utilClasses';
 import { attachDebugMethod } from '../../common/utils';
 import { audioFiles } from '../../generated/audioFiles';
 import { PonyTownGame } from '../game';
+import { AudioChannelType } from '../interfaces';
 import { EntityNoise } from './entityNoise';
 import { UnifiedPlayer } from './unifiedPlayer/unifiedPlayer';
-import { VolumeHandler } from './volumeHandler';
+import { VolumeManager } from './volumeManager';
 
 const musicTracks = audioFiles.music;
 
@@ -91,7 +92,7 @@ export function getMusicTracks(mapType: MapType, season: Season, holiday: Holida
 export class AudioEngine {
 	entityNoise: EntityNoise;
 	spritePlayer: UnifiedPlayer;
-	volumeHandler: VolumeHandler;
+	volumeManager: VolumeManager;
 	musicShuffler?: ShuffleAvoidLastItem<MusicSource>;
 
 	private mapType?: MapType;
@@ -100,9 +101,9 @@ export class AudioEngine {
 	private holiday?: Holiday;
 
 	constructor(private game: PonyTownGame) {
-		this.spritePlayer = new UnifiedPlayer(game);
+		this.volumeManager = new VolumeManager(game.settings);
+		this.spritePlayer = new UnifiedPlayer(game, this.volumeManager);
 		this.entityNoise = new EntityNoise(game, this.spritePlayer);
-		this.volumeHandler = new VolumeHandler(this, game.settings);
 		attachDebugMethod('audioEngine', this);
 	}
 	playStatic(soundFile: Playable, volume?: number) {
@@ -147,14 +148,17 @@ export class AudioEngine {
 	}
 
 	__getDebug() {
+		const getV = (type: AudioChannelType) =>
+			`(${this.volumeManager.getVolume(type)} ${Math.round(this.spritePlayer.channels[type].volume * 100)})%`;
 		return {
 			volume: {
-				master: `${this.volumeHandler.getMasterVolume()}%`,
-				ambient: `${this.volumeHandler.getAmbientVolume()}%`,
-				music: `${this.volumeHandler.getMusicVolume()}%`,
-				sprite: `${this.volumeHandler.getSpriteVolume()}%`,
-				ui: `${this.volumeHandler.getUIVolume()}%`,
-				stereoMode: `${this.volumeHandler.getStereoMode()}`,
+				master: `${this.volumeManager.master}%`,
+				music: getV('music'),
+				ambient: getV('ambient'),
+				entities: getV('entities'),
+				notification: getV('notification'),
+				ui: getV('ui')
+				//stereoMode: `${this.volumeHandler.getStereoMode()}`,
 			},
 			spritePlayer: this.spritePlayer.__getDebug()
 		};
