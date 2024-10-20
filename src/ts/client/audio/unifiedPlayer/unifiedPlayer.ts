@@ -80,7 +80,6 @@ export class UnifiedPlayer {
 	private readonly z =  0.07; // z does not exist in 2d game;
 	private _stereoMode: StereoMode = StereoMode.None;
 
-
 	public readonly channels: ChannelValue = {
 		music: new SoundChannel<AudioData, MusicSource>(),
 		ambient: new SoundChannel<AudioData, Playable>(),
@@ -103,7 +102,7 @@ export class UnifiedPlayer {
 		this.vm.onVolumeChanged.subscribe(({ type, valueWithMaster }) => {
 			switch (type) {
 				case 'master':
-					this.channels.music.volume = vm.getVolumeWithMaster('music');
+					this.channels.music.volume = vm.getVolumeWithMaster('music') / 100;
 					this.channels.ambient.volume = vm.getVolumeWithMaster('ambient');
 					this.channels.entities.volume = vm.getVolumeWithMaster('entities');
 					this.channels.notification.volume = vm.getVolumeWithMaster('notification');
@@ -180,7 +179,6 @@ export class UnifiedPlayer {
 						const set = (value: number) => {
 							const v = value / 100;
 							howl.volume(v);
-							console.log(`settings ${type} ${v} ${value} => ${howl.volume()} ${channel}`);
 						};
 						channel.setPlayableSoundFactory(spriteBasedFactory);
 						channel.setMasterVolumeGetterSetter(get, set);
@@ -200,7 +198,7 @@ export class UnifiedPlayer {
 					if (!howl) {
 						howl = new Howl({
 							src: [getUrl(`music/${soundFile}.webm`), getUrl(`music/${soundFile}.mp3`)],
-							volume: this.vm.getVolumeWithMaster('music'),
+							volume: this.vm.getVolumeWithMaster('music') / 100,
 							html5: 'Audio' in window,
 						});
 						this.musicCache.set(soundFile, howl);
@@ -229,7 +227,6 @@ export class UnifiedPlayer {
 		}
 	}
 	playMusic(music: MusicSource) {
-		this.musicCache.get(music);
 		const audio = this.channels.music.play(music, createAudioLocationMusic());
 		this.stopAllMusic();
 		if (audio) {
