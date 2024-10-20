@@ -274,7 +274,7 @@ export function createNPCPingPong(x: number, y: number, world: World, map: Serve
 				id: prices[i].toy.index,
 				buyPrice: getPrice(prices[i].prices, holiday),
 				type: TradeType.Toy,
-				entity: i + 1,
+				entity: prices[i].toy.index,
 			});
 		}
 		return trades;
@@ -304,12 +304,12 @@ export function createNPCPingPong(x: number, y: number, world: World, map: Serve
 
 		const trades = traderMethods.trader.trades;
 		for (let i = 0; i < trades.length; i++) {
-			if (!toys.hasToyUnlocked(i + 1, collectedToys)) {
+			if (!toys.hasToyUnlocked(trades[i].id, collectedToys)) {
 				clientAvailableTrades.push({
 					id: trades[i].id,
 					buyPrice: trades[i].buyPrice,
 					type: TradeType.Toy,
-					entity: i + 1,
+					entity: trades[i].entity,
 					// name: client.localization.get(prices[i].toy.localized)
 				});
 			}
