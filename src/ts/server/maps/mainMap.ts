@@ -93,7 +93,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		return entities.map(add);
 	}*/
 
-	if (DEVELOPMENT) {
+	if (!MAPDEV) {
 		if (isAutumn || isSummer) {
 			suggestRandomPlacement(map, [0 /* min */, 1 /* max */], (x, y) => {
 				const tile = getTile(map, x, y);
