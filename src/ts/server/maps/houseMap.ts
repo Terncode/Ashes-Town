@@ -149,7 +149,7 @@ export function createHouseMap(world: World, instanced: boolean, _template = fal
 
 	addEditable(entities.boxLanterns(0.72, 15.58));
 
-	if (DEVELOPMENT) {
+	if (DEVELOPMENT || MAPDEV) {
 		addSpawnPointIndicators(world, map);
 	}
 

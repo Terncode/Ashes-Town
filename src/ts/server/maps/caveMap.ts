@@ -1380,7 +1380,7 @@ export function createCaveMap(world: World): ServerMap {
 		reSpawnTime: () => random(MINUTE * 40, MINUTE * 60),
 	});
 
-	if (DEVELOPMENT) {
+	if (DEVELOPMENT || MAPDEV) {
 		addSpawnPointIndicators(world, map);
 	}
 

@@ -2361,7 +2361,7 @@ export function createStable3Map(world: World): ServerMap {
 
 	ctrls.push(new ctrl.UpdateController(map));
 
-	if (DEVELOPMENT) {
+	if (DEVELOPMENT || MAPDEV) {
 		addSpawnPointIndicators(world, map);
 	}
 

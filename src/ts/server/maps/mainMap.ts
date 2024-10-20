@@ -2054,7 +2054,7 @@ export function createMainMap(world: World): ServerMap {
 		snapshotTiles(map);
 	}
 
-	if (DEVELOPMENT) {
+	if (DEVELOPMENT || MAPDEV) {
 		addSpawnPointIndicators(world, map);
 	}
 

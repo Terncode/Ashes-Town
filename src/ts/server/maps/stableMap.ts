@@ -589,7 +589,7 @@ export function createStableMap(world: World): ServerMap {
 		add(entities.neonStableNone(35, 38.125));
 	}
 
-	if (DEVELOPMENT) {
+	if (DEVELOPMENT || MAPDEV) {
 		addSpawnPointIndicators(world, map);
 	}
 

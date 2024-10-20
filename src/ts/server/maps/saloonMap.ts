@@ -523,7 +523,7 @@ export function createSaloonMap(world: World): ServerMap {
 		updateSaloonMapSeason(world, map, season, holiday);
 		whiskeyShot.onWorldStateChange(world, map, season, holiday);
 	};
-	if (DEVELOPMENT) {
+	if (DEVELOPMENT || MAPDEV) {
 		addSpawnPointIndicators(world, map);
 	}
 

@@ -177,7 +177,7 @@ export function createHouseInterior3(world: World): ServerMap {
 
 	add(entities.trigger3x1(5, 12.75)).trigger = (_, client) => goToMap(world, client, 'main', 'mischouseinterior3exit');
 
-	if (DEVELOPMENT) {
+	if (DEVELOPMENT || MAPDEV) {
 		addSpawnPointIndicators(world, map);
 	}
 

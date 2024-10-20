@@ -598,7 +598,7 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 	map.controllers.push(new LightController(world, map));
 	map.controllers.push(new UpdateController(map));
 
-	if (DEVELOPMENT) {
+	if (DEVELOPMENT || MAPDEV) {
 		addSpawnPointIndicators(world, map);
 	}
 
