@@ -1,3 +1,4 @@
+import { SECOND } from '../../common/constants';
 import { Holiday, MapType, Season, Weather } from '../../common/interfaces/commonInterfaces';
 import { AudioPoint, MusicSource, Playable } from '../../common/interfaces/interfaces';
 import { ShuffleAvoidLastItem } from '../../common/utilClasses';
@@ -126,10 +127,16 @@ export class AudioEngine {
 		this.spritePlayer.update();
 		if (this.isGameStateChanged) {
 			this.updateGameState();
+			this.spritePlayer.stopAllMusic();
 			const music = getMusicTracks(this.mapType!, this.season!, this.holiday!, this.weather!);
 
 			this.musicShuffler = music.length ? new ShuffleAvoidLastItem(music) : undefined;
 			if (this.musicShuffler) {
+				this.spritePlayer.playMusic(this.musicShuffler.next());
+			}
+		} else if (this.musicShuffler) {
+			const playing = this.spritePlayer.channels.music.playingSounds;
+			if (!playing.length || (playing.length === 1 && playing.find(e => e.fading?.to === 0))) {
 				this.spritePlayer.playMusic(this.musicShuffler.next());
 			}
 		}

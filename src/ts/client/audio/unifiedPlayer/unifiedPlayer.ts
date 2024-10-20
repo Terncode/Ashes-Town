@@ -14,7 +14,7 @@ import { AudioLocationStatic, AudioLocationPosition, AudioLocationEntity,
 	AudioLocationAmbient,
 	AudioChannelType} from '../../interfaces';
 import { getLoadedFile } from '../../gameFileLoader';
-import { AUDIO_FORMATS } from '../../../common/constants';
+import { AUDIO_FORMATS, SECOND } from '../../../common/constants';
 import { VolumeManager } from '../volumeManager';
 import { throttle } from 'lodash';
 
@@ -79,6 +79,7 @@ export class UnifiedPlayer {
 	private musicVolume: number;
 	private readonly z =  0.07; // z does not exist in 2d game;
 	private _stereoMode: StereoMode = StereoMode.None;
+	private readonly MUSIC_FADE = SECOND * 10;
 
 	public readonly channels: ChannelValue = {
 		music: new SoundChannel<AudioData, MusicSource>(),
@@ -223,14 +224,13 @@ export class UnifiedPlayer {
 	stopAllMusic() {
 		for (const music of this.channels.music.playingSounds) {
 			//there is fade delay should throw it out of playable
-			music.fade(music._trackVolume, 0, 1000);
+			music.fade(music._trackVolume, 0, this.MUSIC_FADE);
 		}
 	}
 	playMusic(music: MusicSource) {
 		const audio = this.channels.music.play(music, createAudioLocationMusic());
-		this.stopAllMusic();
 		if (audio) {
-			audio.fade(0, audio._trackVolume, 1000);
+			audio.fade(0, audio._trackVolume, this.MUSIC_FADE);
 		}
 		return audio;
 	}

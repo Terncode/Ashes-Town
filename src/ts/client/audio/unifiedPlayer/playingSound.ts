@@ -79,7 +79,7 @@ export class PlayingSound<T = undefined> {
 		if (this._fading && this.isFadeActive()) {
 			const left = this._fading.ends - Date.now();
 			const percent = left / this._fading.duration;
-			return this._fading.from + (this._fading.to - this._fading.from) * percent;
+			return Math.abs((this._fading.from + (this._fading.to - this._fading.from) * percent) - 1);
 		}
 		return undefined;
 	}
@@ -143,6 +143,7 @@ export class PlayingSound<T = undefined> {
 		if (!this._fading) {
 			this.addOnFade();
 		}
+
 		this._fading = {
 			from: from, to: to,
 			duration,
