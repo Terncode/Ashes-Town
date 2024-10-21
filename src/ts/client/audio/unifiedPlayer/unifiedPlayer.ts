@@ -1,4 +1,4 @@
-import { AudioPoint, AudioType, MusicSource, Playable, Point, StereoMode } from '../../../common/interfaces/interfaces';
+import { AudioPoint, AudioStereoMode, AudioType, MusicSource, Playable, Point } from '../../../common/interfaces/interfaces';
 import { clamp, distance, isErrorAlike, point } from '../../../common/utils';
 import { audioFiles } from '../../../generated/audioFiles';
 import { PonyTownGame } from '../../game';
@@ -78,7 +78,7 @@ export class UnifiedPlayer {
 	private musicCache = new Map<string, Howl>();
 	private musicVolume: number;
 	private readonly z =  0.07; // z does not exist in 2d game;
-	private _stereoMode: StereoMode = StereoMode.None;
+	private _stereoMode: AudioStereoMode = AudioStereoMode.None;
 	private readonly MUSIC_FADE = SECOND * 10;
 
 	public readonly channels: ChannelValue = {
@@ -309,7 +309,7 @@ export class UnifiedPlayer {
 	getStereo() {
 		return this._stereoMode;
 	}
-	setStereo(mode: StereoMode) {
+	setStereo(mode: AudioStereoMode) {
 		this._stereoMode = mode;
 	}
 	get isAnythingPlaying() {
@@ -344,7 +344,7 @@ export class UnifiedPlayer {
 	}
 	private getStereoPoint(audioSource: Point, volume?: number, distance?: number) {
 		switch (this._stereoMode) {
-			case StereoMode.OnPlayer: {
+			case AudioStereoMode.OnPlayer: {
 				const player = this.game.__player;
 				if (player) {
 					const obj = this.getXZY(player, audioSource, volume, distance);
@@ -353,7 +353,7 @@ export class UnifiedPlayer {
 				}
 				break;
 			}
-			case StereoMode.OnCamera: {
+			case AudioStereoMode.OnCamera: {
 				const x = toWorldX(this.game.camera.current.x + (this.game.camera.current.w * 0.5));
 				const y = toWorldY(this.game.camera.current.y + (this.game.camera.current.h * 0.5));
 				const obj =  this.getXZY(point(x, y), audioSource, volume, distance);

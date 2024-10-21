@@ -1,5 +1,5 @@
 import { Subject } from 'rxjs';
-import { StereoMode } from '../../common/interfaces/interfaces';
+import { AudioStereoMode, AudioOnFocusLoss } from '../../common/interfaces/interfaces';
 import { SettingsService } from '../../components/services/settingsService';
 import { AudioChannelType } from '../interfaces';
 import { clamp } from '../../common/utils';
@@ -28,7 +28,8 @@ export class VolumeManager {
 				ui: 75,
 				notification: 75,
 				entities: 50,
-				stereoMode: StereoMode.OnPlayer,
+				stereoMode: AudioStereoMode.OnCamera,
+				onFocusLoss: AudioOnFocusLoss.MuteAll
 			};
 			settings.saveBrowserSettings();
 		}
@@ -58,8 +59,12 @@ export class VolumeManager {
 	getVolumeWithMaster(type: AudioChannelType) {
 		return Math.floor(this.getVolume(type) * (this.audioSettings.master / 100));
 	}
-	setStereoMode(value: StereoMode) {
+	setStereoMode(value: AudioStereoMode) {
 		this.audioSettings.stereoMode = value;
+		this.save();
+	}
+	setFocusLoss(value: AudioOnFocusLoss) {
+		this.audioSettings.onFocusLoss = value;
 		this.save();
 	}
 	save() {

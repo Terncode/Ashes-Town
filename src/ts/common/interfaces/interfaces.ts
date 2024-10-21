@@ -890,10 +890,16 @@ export const enum WeatherDetails {
 	High
 }
 
-export const enum StereoMode {
+export const enum AudioStereoMode {
 	None,
 	OnPlayer,
 	OnCamera,
+}
+
+export const enum AudioOnFocusLoss {
+	None,
+	MuteAll,
+	MuteAllIgnoreMusic,
 }
 
 export interface BrowserSettings {
@@ -936,7 +942,8 @@ export interface BrowserSettings {
 		[key in AudioChannelType]: number
 	} & {
 		master: number;
-		stereoMode: StereoMode
+		stereoMode: AudioStereoMode;
+		onFocusLoss: AudioOnFocusLoss;
 	};
 }
 

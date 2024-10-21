@@ -242,7 +242,15 @@ ng-template(#keybindingModal)
 								| {{getLang(lang.lPlaying)}}: #[b {{musicTrack}}]
 								a.text-muted.ml-1((click)="nextMusicTrack()" title="Next track")
 									fa-icon([icon]="forwardIcon" [fixedWidth]="true")
-
+				.form-group.d-flex
+					span.m-2
+						label {{getLang(lang.lAudioStereoMode)}}
+						select.form-control(style="width: 150px" placeholder="action" [(ngModel)]="audioStereo")
+							option(*ngFor="let a of audioStereoDropdown" [ngValue]="a.type") {{a.text}}
+					span.m-2
+						label {{getLang(lang.lAudioFocusLoss)}}
+						select.form-control(style="width: 150px" placeholder="action" [(ngModel)]="audioFocus")
+							option(*ngFor="let a of audioFocusLossDropdown" [ngValue]="a.type") {{a.text}}
 
 
 .modal-footer.d-flex

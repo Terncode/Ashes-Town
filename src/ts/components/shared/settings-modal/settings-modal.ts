@@ -1,6 +1,6 @@
 import { Component, Output, Input, EventEmitter, OnInit, OnDestroy, TemplateRef, ViewChild } from '@angular/core';
 import { Subscription } from 'rxjs';
-import { AccountSettings, BrowserSettings, GraphicsQuality, LocaleIndex, WeatherDetails } from '../../../common/interfaces/interfaces';
+import { AccountSettings, AudioOnFocusLoss, AudioStereoMode, BrowserSettings, GraphicsQuality, LocaleIndex, WeatherDetails } from '../../../common/interfaces/interfaces';
 import { SettingsService } from '../../services/settingsService';
 import {
 	DEFAULT_CHATLOG_OPACITY, MAX_CHATLOG_RANGE, MIN_CHATLOG_RANGE, isChatlogRangeUnlimited, MAX_FILTER_WORDS_LENGTH
@@ -272,6 +272,41 @@ export class SettingsModal implements OnInit, OnDestroy {
 		document.body.classList.remove('translucent-modals');
 		updateRangeIndicator(undefined, this.game);
 	}
+	getAudioStereoLang(type: AudioStereoMode) {
+		switch (type) {
+			case AudioStereoMode.OnCamera: return this.getLang(lang.lAudioStereoOnCamera);
+			case AudioStereoMode.OnPlayer: return this.getLang(lang.lAudioStereoOnPlayer);
+		}
+		return this.getLang(lang.lNone);
+	}
+	audioStereoDropdown = this.genAudioStereoDropdown();
+	private genAudioStereoDropdown(): {text: string, type: AudioOnFocusLoss} [] {
+		return [
+			{ text: this.getLang(lang.lNone), type: AudioOnFocusLoss.None },
+			{ text: this.getLang(lang.lAudioStereoOnPlayer), type: AudioOnFocusLoss.MuteAll },
+			{ text: this.getLang(lang.lAudioStereoOnCamera), type: AudioOnFocusLoss.MuteAllIgnoreMusic },
+		];
+	}
+	get audioStereo() {
+		return this.settingsService.browser.audio!.stereoMode;
+	}
+	set audioStereo(value: AudioStereoMode) {
+		this.settingsService.browser.audio!.stereoMode = value;
+	}
+	audioFocusLossDropdown = this.genAudioFocusLossDropdown();
+	private genAudioFocusLossDropdown(): {text: string, type: AudioOnFocusLoss} [] {
+		return [
+			{ text: this.getLang(lang.lNone), type: AudioOnFocusLoss.None },
+			{ text: this.getLang(lang.lAudioFocusLossMuteAll), type: AudioOnFocusLoss.MuteAll },
+			{ text: this.getLang(lang.lAudioFocusLossMuteAllExceptMusic), type: AudioOnFocusLoss.MuteAllIgnoreMusic },
+		];
+	}
+	get audioFocus() {
+		return this.settingsService.browser.audio!.onFocusLoss;
+	}
+	set audioFocus(value: AudioOnFocusLoss) {
+		this.settingsService.browser.audio!.onFocusLoss = value;
+	}
 	private setupDefaults() {
 		if (this.account.chatlogOpacity === undefined) {
 			this.account.chatlogOpacity = DEFAULT_CHATLOG_OPACITY;
@@ -366,6 +401,8 @@ export class SettingsModal implements OnInit, OnDestroy {
 	}
 	langChange() {
 		this.account.language = this.language.short;
+		this.audioStereoDropdown = this.genAudioStereoDropdown();
+		this.audioFocusLossDropdown = this.genAudioFocusLossDropdown();
 		definedLocalization.setLang(this.language.short);
 	}
 	getLang(index: number) {
