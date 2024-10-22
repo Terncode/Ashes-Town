@@ -51,6 +51,7 @@ import { random } from '../lodash';
 import { holdWeapons, isMeleeWeapon } from '../common/weapons';
 import { MapType } from '../common/interfaces/commonInterfaces';
 import { setPaletteManager } from '../common/paletteManager';
+import { MELEE_SOUNDS } from '../common/sounds';
 
 
 const flyY = 15;
@@ -338,7 +339,7 @@ function createSwingEffect(weapon: WeaponDescriptionMelee, pony: Pony, paletteMa
 }
 
 
-export function animateSwing(game: PonyTownGame, pony: Pony, inner = false) {
+export function executeSwingAction(game: PonyTownGame, pony: Pony, inner = false) {
 	if (!inner && pony === game.__player)
 		return;
 
@@ -348,6 +349,7 @@ export function animateSwing(game: PonyTownGame, pony: Pony, inner = false) {
 			if (pony === game.__player) {
 				game.vibrate(100);
 			}
+			game.audioEngine.entityNoise.playOnEntity(pony, sample(MELEE_SOUNDS)!);
 			setSwingAnimation(pony);
 			createSwingEffect(weapon, pony, game.paletteManager);
 		}

@@ -1,4 +1,4 @@
-import { compact, escapeRegExp, repeat, random } from 'lodash';
+import { compact, escapeRegExp, repeat, random, sample } from 'lodash';
 import {
 	Entity, Region, Pony, EntityState, PonyOptions, MessageType, isNonIgnorableMessage, EntityPlayerState,
 	EntityOrPonyOptions, isPublicMessage, FakeEntity, Action, WorldMap, DoAction, UpdateType, DecodedUpdate,
@@ -16,7 +16,7 @@ import {
 	doBoopPonyAction,
 	isPonyBug,
 	updateHealthBar,
-	animateSwing,
+	executeSwingAction,
 } from './pony';
 import { PonyTownGame } from './game';
 import { setupPlayer, savePlayerPosition } from './sec';
@@ -46,6 +46,7 @@ import { decodeStringFromUint8Array } from '../common/binary/binaryUTF8';
 import { createBinaryReader, readUint16, readUint32, readUint8 } from '../common/binary/binaryReader';
 import { createPaletteForPaletteManager, mockPaletteManager } from '../common/paletteManager';
 import { updateEntityRuntimeBounds } from '../common/bounds';
+import { MELEE_SOUNDS } from '../common/sounds';
 
 
 function log(message: string) {
@@ -788,7 +789,7 @@ export function handleAction(game: PonyTownGame, id: number, action: Action) {
 				break;
 			case Action.MeleeAttack:
 				if (!hasHeadAnimation(pony)) {
-					animateSwing(game, pony);
+					executeSwingAction(game, pony);
 				}
 				break;
 			case Action.Kiss:

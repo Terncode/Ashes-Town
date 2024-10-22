@@ -114,4 +114,11 @@ export class EntityNoise {
 			}
 		}
 	}
+	playOnEntity(entity: Entity, sound: Playable, volume?: number, pitch?: number) {
+		if (this.__game.__player === entity) {
+			this.unifiedPlayer.playStatic(sound, volume, pitch);
+		} else {
+			this.unifiedPlayer.playOnEntity(sound, entity.id, volume, pitch);
+		}
+	}
 }
