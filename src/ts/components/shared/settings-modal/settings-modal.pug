@@ -8,7 +8,7 @@ ng-template(#keybindingModal)
 		| {{getLang(lang.lSettings)}}
 
 .modal-body.modal-checkboxes
-	tabset(type="pills" #tabset)
+	tabset(type="pills" #tabset sound="ui_buttonClick" )
 		tab([title]="getLang(lang.lGame)" [icon]="gameIcon")
 			div(*tabContent)
 				.form-group
