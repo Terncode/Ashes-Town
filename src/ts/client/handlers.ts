@@ -1,4 +1,4 @@
-import { compact, escapeRegExp, repeat, random, sample } from 'lodash';
+import { compact, escapeRegExp, repeat, random } from 'lodash';
 import {
 	Entity, Region, Pony, EntityState, PonyOptions, MessageType, isNonIgnorableMessage, EntityPlayerState,
 	EntityOrPonyOptions, isPublicMessage, FakeEntity, Action, WorldMap, DoAction, UpdateType, DecodedUpdate,
@@ -46,8 +46,6 @@ import { decodeStringFromUint8Array } from '../common/binary/binaryUTF8';
 import { createBinaryReader, readUint16, readUint32, readUint8 } from '../common/binary/binaryReader';
 import { createPaletteForPaletteManager, mockPaletteManager } from '../common/paletteManager';
 import { updateEntityRuntimeBounds } from '../common/bounds';
-import { MELEE_SOUNDS } from '../common/sounds';
-
 
 function log(message: string) {
 	if (DEVELOPMENT && !TESTS) {
