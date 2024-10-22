@@ -783,6 +783,7 @@ export class PonyTownGame implements Game {
 			}
 		}
 		this.clearPingTimeout();
+		this.audioEngine.stopAll();
 	}
 	joined() {
 		if (this.settings.browser.showTypingBubble === undefined) {
