@@ -121,7 +121,7 @@ export function createMotelRoom3Map(world: World): ServerMap {
 
 	map.controllers.push(new UpdateController(map));
 
-	if (DEVELOPMENT) {
+	if (DEVELOPMENT || MAPDEV) {
 		addSpawnPointIndicators(world, map);
 	}
 

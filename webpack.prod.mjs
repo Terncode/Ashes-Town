@@ -128,6 +128,7 @@ export default (args = {}) =>
 					ngJitMode: false, // NOTE: Enable this if you need more detailed JIT compiler error
 					ngI18nClosureMode: false, // disables localization closure
 					ngDevMode: false, // Disable angular dev
+					MAPDEV: !!args.mapdev,
 				}),
 				new webpack.IgnorePlugin({ resourceRegExp: /^\.\/locale$/, contextRegExp: /moment$/ }),
 				new webpack.ProgressPlugin({

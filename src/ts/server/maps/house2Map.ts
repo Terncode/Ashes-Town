@@ -148,7 +148,7 @@ export function createHouse2Map(world: World, _template = false): ServerMap {
 
 	addEditable(entities.boxLanterns(0.72, 15.58));
 
-	if (DEVELOPMENT) {
+	if (DEVELOPMENT || MAPDEV) {
 		addSpawnPointIndicators(world, map);
 	}
 

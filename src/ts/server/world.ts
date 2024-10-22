@@ -113,7 +113,7 @@ export class World {
 	controllers: Controller[] = [];
 	publicMaps: MapDef = {} as MapDef;
 	options = {
-		restoreTerrain: !DEVELOPMENT,
+		restoreTerrain: !DEVELOPMENT && !MAPDEV,
 	};
 	activeClients = new ClientsMapper();
 	joinQueue = new ClientsMapper();

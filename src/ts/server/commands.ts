@@ -963,13 +963,13 @@ export function createCommands(world: World): Command[] {
 				saySystem(client, `nothing to unfreeze!`);
 			}
 		}),
-		(BETA || DEVELOPMENT) && command(['admin.savemap', 'exa'], '/admin.savemap - saves maps that you are currently on', 'admin', async  (_, client, message) => {
+		(BETA || DEVELOPMENT || MAPDEV) && command(['admin.savemap', 'exa'], '/admin.savemap - saves maps that you are currently on', 'admin', async  (_, client, message) => {
 			const everything = message.includes('--everything');
 			const mapName = message.replace(/--everything/, '').trim();
 			const mapLocation = await saveMapInStore(client.map, everything, client.accountId, createFSSafeName(mapName));
 			saySystem(client, `Saved as "${mapLocation}"`);
 		}),
-		(BETA || DEVELOPMENT) && command(['admin.loadmap', 'exd'], '/exd or /admin.loadmap <id.atmap> - loads saved map', 'admin', async  ({ world }, client, message) => {
+		(BETA || DEVELOPMENT || MAPDEV) && command(['admin.loadmap', 'exd'], '/exd or /admin.loadmap <id.atmap> - loads saved map', 'admin', async  ({ world }, client, message) => {
 			const file = createFSSafeName(message);
 			if (!file) {
 				return 	saySystem(client, `Invalid map name`);
@@ -995,17 +995,17 @@ export function createCommands(world: World): Command[] {
 				return;
 			}
 		}),
-		(BETA || DEVELOPMENT) && command(['admin.clearmap'], '/admin.clearmap - clears map', 'admin', async  ( { world }, client, message) => {
+		(BETA || DEVELOPMENT || MAPDEV) && command(['admin.clearmap'], '/admin.clearmap - clears map', 'admin', async  ( { world }, client, message) => {
 			const everything = message.includes('--everything');
 			clearMap(world, client.map, everything);
 			clearEditorCache(world);
 		}),
 
-		(BETA || DEVELOPMENT) && command(['admin.saveeditorcache'], '/admin.savecache - only saves placed entities', 'admin', async  ( { world }, client, message) => {
+		(BETA || DEVELOPMENT || MAPDEV) && command(['admin.savecache'], '/admin.savecache - only saves placed entities', 'admin', async  ( { world }, client, message) => {
 			const mapLocation = await saveMapEditorCache(world, client.map, client.accountId, createFSSafeName(message));
 			saySystem(client, `Saved as "${mapLocation}"`);
 		}),
-		(BETA || DEVELOPMENT) && command(['admin.loadeditorcache'], '/admin.loadcache - loads caches items placed entities', 'admin', async  ( { world }, client, message) => {
+		(BETA || DEVELOPMENT || MAPDEV) && command(['admin.loadcache'], '/admin.loadcache - loads caches items placed entities', 'admin', async  ( { world }, client, message) => {
 			const clear = message.includes('--clear');
 			const file = createFSSafeName(message.replace(/--clear/, ''));
 			if (!file) {
@@ -1034,7 +1034,7 @@ export function createCommands(world: World): Command[] {
 				}
 			}
 		}),
-		(BETA || DEVELOPMENT) && command(['admin.cleareditorcache'], '/admin.cleareditorcache - clears all editors cache', 'admin', async  ( { world }, client) => {
+		(BETA || DEVELOPMENT || MAPDEV) && command(['admin.cleareditorcache'], '/admin.cleareditorcache - clears all editors cache', 'admin', async  ( { world }, client) => {
 			const i = clearEditorCache(world);
 			saySystem(client, `Editor cache cleard ${i} entities`);
 		}),
@@ -1080,14 +1080,14 @@ export function createCommands(world: World): Command[] {
 					}, 100);
 				}
 			}),
-		BETA && command(['noclouds'], '/noclouds - remove clouds', 'superadmin', ({ world }, client) => {
+		(BETA || MAPDEV) && command(['noclouds'], '/noclouds - remove clouds', 'superadmin', ({ world }, client) => {
 			findEntities(client.map, e => e.type === cloud.type).forEach(e => world.removeEntity(e, client.map));
 		}),
-		BETA && command(['msg'], '/msg - say random stuff', 'superadmin', ({ }, client, _, __, ___, settings) => {
+		(BETA || MAPDEV) && command(['msg'], '/msg - say random stuff', 'superadmin', ({ }, client, _, __, ___, settings) => {
 			findEntities(client.map, e => !!e.options && e.name === 'debug 2')
 				.forEach(e => sayToAll(e, 'Hello there!', 'Hello there!', MessageType.Chat, settings));
 		}),
-		BETA && command(['hold'], '/hold <name> - hold item', 'superadmin', ({ }, client, message) => {
+		(BETA || MAPDEV) && command(['hold'], '/hold <name> - hold item', 'superadmin', ({ }, client, message) => {
 			holdItem(client.pony, getEntityType(message));
 		}),
 		command(['toy'], '/toy <number> - hold toy', '', ({ }, client, message) => {
@@ -1115,7 +1115,7 @@ export function createCommands(world: World): Command[] {
 		BETA && command(['disconnect'], '/disconnect', 'superadmin', ({ }, client) => {
 			client.disconnect(true, true);
 		}),
-		BETA && command(['info'], '/info <id>', 'superadmin', ({ world }, client, message) => {
+		(BETA || MAPDEV) && command(['info'], '/info <id>', 'superadmin', ({ world }, client, message) => {
 			const id = parseInt(message, 10) | 0;
 			const entity = world.getEntityById(id);
 
@@ -1127,7 +1127,7 @@ export function createCommands(world: World): Command[] {
 				saySystem(client, 'undefined');
 			}
 		}),
-		BETA && command(['collider'], '/collider', 'superadmin', ({ }, client) => {
+		(BETA || MAPDEV) && command(['collider'], '/collider', 'superadmin', ({ }, client) => {
 			const region = getRegionGlobal(client.map, client.pony.x, client.pony.y);
 
 			if (region) {
@@ -1212,7 +1212,7 @@ export function createCommands(world: World): Command[] {
 				killPlayer(client, 'Killed by command');
 			}
 		}),
-		DEVELOPMENT && command(['godmode'], '/godmode - Turn on godmode', 'admin', ({}, client, message) => {
+		(DEVELOPMENT || MAPDEV) && command(['godmode'], '/godmode - Turn on godmode', 'admin', ({}, client, message) => {
 			if (message === 'disable') {
 				if (client.health.immortal) {
 					client.health = createHealthHandler(client, MAX_HEALTH);
