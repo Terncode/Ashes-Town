@@ -38,10 +38,11 @@ ng-template(#actionsModal)
 					fa-icon([icon]="musicVolumeIcon" [fixedWidth]="true")
 				slider-bar([(value)]="musicVolume" [step]="1" (started)="ambientVolumeStarted()")
 				.text-muted.text-right(*ngIf="musicTrack" style="margin-top: -5px;")
-					small
-						| playing: #[b {{musicTrack}}]
-						a.text-muted.ml-1((click)="nextMusicTrack()" title="Next track")
-							fa-icon([icon]="forwardIcon" [fixedWidth]="true")
+					.text-muted.text-right(style="margin-top: -5px;")
+						small
+							| {{getLang(lang.lPlaying)}}: #[b {{musicTrack}}]
+							a.text-muted.ml-1((click)="nextMusicTrack()" title="Next track")
+								fa-icon([icon]="forwardIcon" [fixedWidth]="true")
 											
 			a.dropdown-item((click)="unhideAllHiddenPlayers()").mb-1
 				fa-icon.mr-2([icon]="emptyIcon" [fixedWidth]="true")

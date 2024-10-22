@@ -1,6 +1,7 @@
 import { Component, Output, Input, EventEmitter, OnInit, OnDestroy, TemplateRef, ViewChild } from '@angular/core';
 import { Subscription } from 'rxjs';
-import { AccountSettings, AudioOnFocusLoss, AudioStereoMode, BrowserSettings, GraphicsQuality, LocaleIndex, WeatherDetails } from '../../../common/interfaces/interfaces';
+import { AccountSettings, AudioOnFocusLoss, AudioStereoMode, BrowserSettings,
+	GraphicsQuality, LocaleIndex, WeatherDetails } from '../../../common/interfaces/interfaces';
 import { SettingsService } from '../../services/settingsService';
 import {
 	DEFAULT_CHATLOG_OPACITY, MAX_CHATLOG_RANGE, MIN_CHATLOG_RANGE, isChatlogRangeUnlimited, MAX_FILTER_WORDS_LENGTH
@@ -150,6 +151,9 @@ export class SettingsModal implements OnInit, OnDestroy {
 	get chatlogRangeText() {
 		const range = this.account.chatlogRange;
 		return isChatlogRangeUnlimited(range) ? this.getLang(lang.lEntireScreen) : `${range} ${this.getLang(lang.lTiles)}`;
+	}
+	get musicTrack() {
+		return this.audio.spritePlayer.channels.music.playingSounds.find(e => !e.fadingVolume())?.soundFile;
 	}
 	get graphicsQualityText() {
 		if (!this.game.webgl || (this.browser.graphicsQuality === undefined)) {

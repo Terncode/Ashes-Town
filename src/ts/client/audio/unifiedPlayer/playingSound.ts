@@ -27,6 +27,7 @@ export class PlayingSound<T = undefined> {
 		PlayingSound.END_EVENTS.forEach(event => {
 			this.howl.on(event, this.onEnd);
 		});
+		this._trackVolume = (this._volume || 1) * this.soundChannel.volume;
 	}
 
 	private destroy() {

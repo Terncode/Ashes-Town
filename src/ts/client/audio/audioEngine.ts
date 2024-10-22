@@ -124,20 +124,28 @@ export class AudioEngine {
 	}
 	update() {
 		this.spritePlayer.update();
-		if (this.isGameStateChanged) {
-			this.updateGameState();
-			this.spritePlayer.stopAllMusic();
-			const music = getMusicTracks(this.mapType!, this.season!, this.holiday!, this.weather!);
+		if (this.game.__player) {
+			if (this.isGameStateChanged) {
+				this.updateGameState();
+				this.spritePlayer.stopAllMusic(true);
+				const music = getMusicTracks(this.mapType!, this.season!, this.holiday!, this.weather!);
 
-			this.musicShuffler = music.length ? new ShuffleAvoidLastItem(music) : undefined;
-			if (this.musicShuffler) {
-				this.spritePlayer.playMusic(this.musicShuffler.next());
+				this.musicShuffler = music.length ? new ShuffleAvoidLastItem(music) : undefined;
+				if (this.musicShuffler) {
+					this.nextMusicTrack(false);
+				}
+			} else if (this.musicShuffler) {
+				const playing = this.spritePlayer.channels.music.playingSounds;
+				if (!playing.length || (playing.length === 1 && playing.find(e => e.fading?.to === 0))) {
+					this.nextMusicTrack(false);
+				}
 			}
-		} else if (this.musicShuffler) {
-			const playing = this.spritePlayer.channels.music.playingSounds;
-			if (!playing.length || (playing.length === 1 && playing.find(e => e.fading?.to === 0))) {
-				this.spritePlayer.playMusic(this.musicShuffler.next());
-			}
+		}
+	}
+	nextMusicTrack(fade: boolean) {
+		if (this.musicShuffler) {
+			this.spritePlayer.stopAllMusic(!fade);
+			this.spritePlayer.playMusic(this.musicShuffler.next(), fade);
 		}
 	}
 	private get isGameStateChanged() {
@@ -154,12 +162,13 @@ export class AudioEngine {
 	}
 
 	__getDebug() {
-		const getV = (type: AudioChannelType) =>
-			`(${this.volumeManager.getVolume(type)} ${Math.round(this.spritePlayer.channels[type].volume * 100)})%`;
+		const getV = (type: AudioChannelType, p = 1) =>
+			`(${this.volumeManager.getVolume(type)} ${Math
+				.round(this.spritePlayer.channels[type].volume * 100 * p)})%`;
 		return {
 			volume: {
 				master: `${this.volumeManager.master}%`,
-				music: getV('music'),
+				music: getV('music', 100),
 				ambient: getV('ambient'),
 				entities: getV('entities'),
 				notification: getV('notification'),

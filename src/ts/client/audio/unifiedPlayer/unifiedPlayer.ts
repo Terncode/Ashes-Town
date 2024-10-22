@@ -1,4 +1,5 @@
-import { AudioPoint, AudioStereoMode, AudioType, MusicSource, Playable, Point } from '../../../common/interfaces/interfaces';
+import { AudioPoint, AudioStereoMode, AudioType,
+	MusicSource, Playable, Point } from '../../../common/interfaces/interfaces';
 import { clamp, distance, isErrorAlike, point } from '../../../common/utils';
 import { audioFiles } from '../../../generated/audioFiles';
 import { PonyTownGame } from '../../game';
@@ -14,7 +15,7 @@ import { AudioLocationStatic, AudioLocationPosition, AudioLocationEntity,
 	AudioLocationAmbient,
 	AudioChannelType} from '../../interfaces';
 import { getLoadedFile } from '../../gameFileLoader';
-import { AUDIO_FORMATS, SECOND } from '../../../common/constants';
+import { AUDIO_FORMATS } from '../../../common/constants';
 import { VolumeManager } from '../volumeManager';
 import { throttle } from 'lodash';
 
@@ -73,13 +74,12 @@ type ChannelValue = {
         : SoundChannel<AudioData, Playable>;
 };
 
-
 export class UnifiedPlayer {
 	private musicCache = new Map<string, Howl>();
 	private musicVolume: number;
 	private readonly z =  0.07; // z does not exist in 2d game;
 	private _stereoMode: AudioStereoMode = AudioStereoMode.None;
-	private readonly MUSIC_FADE = SECOND * 10;
+	//private readonly MUSIC_FADE = SECOND * 5;
 
 	public readonly channels: ChannelValue = {
 		music: new SoundChannel<AudioData, MusicSource>(),
@@ -99,7 +99,8 @@ export class UnifiedPlayer {
 
 	constructor(private game: PonyTownGame, private vm: VolumeManager) {
 		this.channelsArray = Object.values(this.channels);
-		this.musicVolume = vm.audioSettings.music;
+		this.musicVolume = vm.audioSettings.music / 100;
+
 		this.vm.onVolumeChanged.subscribe(({ type, valueWithMaster }) => {
 			switch (type) {
 				case 'master':
@@ -110,7 +111,7 @@ export class UnifiedPlayer {
 					this.channels.ui.volume = vm.getVolumeWithMaster('ui');
 					break;
 				case 'music':
-					this.channels.music.volume = valueWithMaster;
+					this.channels.music.volume = valueWithMaster / 100;
 					break;
 				case 'ambient':
 					this.channels.ambient.volume = valueWithMaster;
@@ -196,7 +197,12 @@ export class UnifiedPlayer {
 			const onLoadBasedFactory: PlayableSoundFactory<AudioData, MusicSource> =
 				(channel, soundFile, data, onDestroy) => {
 					let howl = this.musicCache.get(soundFile);
-					if (!howl) {
+					if (howl) {
+						howl.volume(this.musicVolume);
+						const found = this.channels.music.playingSounds
+							.find(e => (e.soundFile as string) === soundFile);
+						found?.stop();
+					} else {
 						howl = new Howl({
 							src: [getUrl(`music/${soundFile}.webm`), getUrl(`music/${soundFile}.mp3`)],
 							volume: this.vm.getVolumeWithMaster('music') / 100,
@@ -211,7 +217,14 @@ export class UnifiedPlayer {
 			const get = () => this.musicVolume / 100;
 			const throttledSet = throttle((value: number) => {
 				for (const cache of Array.from(this.musicCache)) {
-					cache[1].volume(value);
+					const existing = this.channels.music.playingSounds.find(e => e.soundFile === cache[0]);
+					if (existing) {
+						if (existing.fading?.to !== 0) {
+							cache[1].volume(value);
+						}
+					} else {
+						cache[1].volume(value);
+					}
 				}
 			}, 250);
 			const set = (value: number) => {
@@ -221,16 +234,22 @@ export class UnifiedPlayer {
 			this.channels.music.setMasterVolumeGetterSetter(get, set);
 		}
 	}
-	stopAllMusic() {
+	stopAllMusic(instant = false) {
 		for (const music of this.channels.music.playingSounds) {
-			//there is fade delay should throw it out of playable
-			music.fade(music._trackVolume, 0, this.MUSIC_FADE);
+			if (instant || true) {
+				music.stop();
+			} else if (music.fading?.to !== 0) {
+				//music.fade(music._trackVolume * 100, 0, this.MUSIC_FADE);
+			}
 		}
 	}
-	playMusic(music: MusicSource) {
+	playMusic(music: MusicSource, withFade = false) {
 		const audio = this.channels.music.play(music, createAudioLocationMusic());
 		if (audio) {
-			audio.fade(0, audio._trackVolume, this.MUSIC_FADE);
+			//this.channels.music.volume = this.musicVolume;
+			if (withFade) {
+				//audio.fade(0, audio._trackVolume * 100, this.MUSIC_FADE);
+			}
 		}
 		return audio;
 	}
