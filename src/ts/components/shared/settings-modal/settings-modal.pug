@@ -235,7 +235,9 @@ ng-template(#keybindingModal)
 						fa-icon([icon]="getSpeakerIcon(volume.value)" [fixedWidth]="true")
 					slider-bar([(value)]="volume.value" [step]="1" [sliderColor]="getSliderColor(volume.playing)")
 					.text-muted.text-right( style="margin-top: -5px;")
-						//- .text-muted.text-right(style="margin-top: -5px;")
+						small
+							| {{ volume.name }}
+						//- .text-muted.text-right(*ngIf="musicTrack && volume.type === 'music'" style="margin-top: -5px;")
 						//- 	small
 						//- 		| {{getLang(lang.lPlaying)}}: #[b {{musicTrack}}]
 						//- 		a.text-muted.ml-1((click)="nextMusicTrack()" title="Next track")

@@ -78,7 +78,6 @@ export class UnifiedPlayer {
 	private musicCache = new Map<string, Howl>();
 	private musicVolume: number;
 	private readonly z =  0.07; // z does not exist in 2d game;
-	private _stereoMode: AudioStereoMode = AudioStereoMode.None;
 	//private readonly MUSIC_FADE = SECOND * 5;
 
 	public readonly channels: ChannelValue = {
@@ -129,6 +128,9 @@ export class UnifiedPlayer {
 					break;
 			}
 		});
+	}
+	get stereoMode() {
+		return this.vm.audioSettings.stereoMode;
 	}
 	init() {
 		// Load supported format
@@ -302,34 +304,26 @@ export class UnifiedPlayer {
 			}
 		}
 	}
-	private getXZY(a: Point, b: Point, volume = 1, dist?: number) {
+	private getXZVolume(a: Point, b: Point, dist?: number) {
 		if (!dist) {
-			const cam = this.game.camera;
-			const max = Math.max.apply(null, [toWorldX(cam.current.w), toWorldY(cam.current.h)]) * 0.5;
+			const cam = this.game.camera.current;
+			const max = Math.max(toWorldX(cam.w), toWorldY(cam.h)) * 0.5;
 			dist = max;
 		}
-		const maxDistance = dist * volume;
 
 		const distX = a.x - b.x;
 		const distY = a.y - b.y;
 		const distZ = distance(a, b);
-
-		const x = clamp(distX / maxDistance, -1, 1) * -1;
-		const y = clamp(distY / maxDistance, -1, 1) * -1;
-		const z = clamp(distZ / maxDistance, -1, 1) * -1;
-		return {x, y, z};
+		const x = clamp(distX / dist, -1, 1) * -1;
+		const y = clamp(distY / dist, -1, 1) * -1;
+		const volume = clamp(((distZ / dist) * -1) + 1, 0, 1);
+		return { x, y, volume };
 	}
 	stopAll() {
 		this.channelsArray.forEach(e => e.playingSounds.forEach(e => e.stop()));
 	}
 	getAudioSpriteNameById(id: number): Playable | undefined {
 		return this.audioReverseMap.get(id);
-	}
-	getStereo() {
-		return this._stereoMode;
-	}
-	setStereo(mode: AudioStereoMode) {
-		this._stereoMode = mode;
 	}
 	get isAnythingPlaying() {
 		return this.channelsArray.some(e => e.isPlayingAnything);
@@ -348,41 +342,35 @@ export class UnifiedPlayer {
 		if (!entity)
 			return;
 
-		const { x, y, z } = this.getStereoPoint(entity, audio.volume);
-		const v = (1 - Math.abs(z)) * audio.soundChannel.volume;
-		audio.setVolume(v);
+		const { x, y, volume } = this.getStereoPoint(entity);
+		audio.setPosV(volume);
 		audio.setPos(x, y, this.z);
 	}
 
 	private updatePositionalAudio(audio: PlayingSound<AudioLocationPosition>) {
 		const audioPoint = audio.data.audioPoint;
-		const { x, y, z } = this.getStereoPoint(audioPoint, audio.volume, audioPoint.distance);
-		const v = (1 - Math.abs(z)) * audio.soundChannel.volume;
-		audio.setVolume(v);
+		const { x, y, volume } = this.getStereoPoint(audioPoint, audioPoint.distance);
+		audio.setPosV(volume);
 		audio.setPos(x, y, this.z);
 	}
-	private getStereoPoint(audioSource: Point, volume?: number, distance?: number) {
-		switch (this._stereoMode) {
+	private getStereoPoint(audioSource: Point, distance?: number) {
+		switch (this.stereoMode) {
 			case AudioStereoMode.OnPlayer: {
 				const player = this.game.__player;
 				if (player) {
-					const obj = this.getXZY(player, audioSource, volume, distance);
-					obj.z = this.z;
-					return obj;
+					return this.getXZVolume(player, audioSource, distance);
 				}
 				break;
 			}
 			case AudioStereoMode.OnCamera: {
 				const x = toWorldX(this.game.camera.current.x + (this.game.camera.current.w * 0.5));
 				const y = toWorldY(this.game.camera.current.y + (this.game.camera.current.h * 0.5));
-				const obj =  this.getXZY(point(x, y), audioSource, volume, distance);
-				obj.z = 0.5;
-				return obj;
+				return this.getXZVolume(point(x, y), audioSource, distance);
 			}
 			default:
 				break;
 		}
-		return  {x: 0, y: 0, z: 0 };
+		return  { x: 0, y: 0, volume: 0 };
 	}
 	getChannel(type: AudioChannelType) {
 		return (this.channels as any)[type] as SoundChannel<AudioData, MusicSource>;

@@ -45,7 +45,7 @@ export class EntityNoise {
 	private readonly snowSounds: Playable[] =  [];
 
 	private last = new Map<Entity, LastFrame>();
-	constructor(private __game: PonyTownGame, private spritePlayer: UnifiedPlayer) {}
+	constructor(private __game: PonyTownGame, private unifiedPlayer: UnifiedPlayer) {}
 
 	soudify(entity: Entity) {
 		if (isPony(entity)) {
@@ -108,9 +108,9 @@ export class EntityNoise {
 		const pitch = random(0.75, 1.25);
 		if (sound) {
 			if (this.__game.__player === entity) {
-				this.spritePlayer.playStatic(sound, volume, pitch);
+				this.unifiedPlayer.playStatic(sound, volume, pitch);
 			} else {
-				this.spritePlayer.playOnEntity(sound, entity.id, volume, pitch);
+				this.unifiedPlayer.playOnEntity(sound, entity.id, volume, pitch);
 			}
 		}
 	}

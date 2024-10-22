@@ -12,6 +12,7 @@ export class PlayingSound<T = undefined> {
 	protected _x?: number;
 	protected _y?: number;
 	protected _z?: number;
+	protected _v?: number;
 	protected _loop?: boolean;
 	protected _rate?: number;
 
@@ -85,7 +86,7 @@ export class PlayingSound<T = undefined> {
 		return undefined;
 	}
 
-	updateVolume() {
+	private updateVolume() {
 		const v = (this._volume || 1) * this.soundChannel.volume;
 		this._trackVolume = v;
 
@@ -97,7 +98,7 @@ export class PlayingSound<T = undefined> {
 			this.fade(fading, this._fading.to, left);
 			this._fading.from = from; // restore
 		} else {
-			this.howl.volume(v, this.id);
+			this.howl.volume(v * (this._v ?? 1), this.id);
 		}
 
 		return this;
@@ -110,6 +111,9 @@ export class PlayingSound<T = undefined> {
 	}
 	get z() {
 		return this._z;
+	}
+	get v() {
+		return this._v;
 	}
 	get loop() {
 		return this._loop;
@@ -139,6 +143,10 @@ export class PlayingSound<T = undefined> {
 		this._z = z;
 		this.howl.pos(x, y, z, this.id);
 		return this;
+	}
+	setPosV(v: number) {
+		this._v = v;
+		this.updateVolume();
 	}
 	fade(from: number, to: number, duration: number) {
 		if (!this._fading) {

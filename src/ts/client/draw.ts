@@ -676,7 +676,10 @@ export function drawAudioInfo(game: PonyTownGame) {
 			}
 			const debuggers: (string | undefined)[] = [];
 			const time = `${Math.ceil(sound.timestamp)}/${Math.ceil(sound.duration)}(${Math.ceil(sound.timestamp / sound.duration * 100).toString().padStart(3, '0')}%)`;
-			debuggers.push(sound.volume === undefined ? undefined : `V:${sound.volume}`);
+			debuggers.push(sound.volume === undefined ? undefined : `V:${sound.volume.toFixed(2)}`);
+
+			debuggers.push(sound.v === undefined ? undefined : `SV:${sound.v.toFixed(2)}`);
+
 
 			debuggers.push(sound.x === undefined ? undefined : `X:${sound.x.toFixed(2)}`);
 			debuggers.push(sound.y === undefined ? undefined : `Y:${sound.y.toFixed(2)}`);
