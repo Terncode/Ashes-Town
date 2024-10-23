@@ -2072,7 +2072,7 @@ export function createSoundHandle(client: IClient): IClient['playSound'] {
 		notification: sound => client.sound(sound, AudioType.Notification),
 		static: (sound, volume) => client.sound(sound, AudioType.Static, volume),
 		pos: (sound, x, y, dist, volume) =>
-			client.sound(sound, AudioType.Static, volume, dist, (x * tileWidth) | 0, (y * tileHeight) | 0),
+			client.sound(sound, AudioType.Position, volume, dist, (x * tileWidth) | 0, (y * tileHeight) | 0),
 	};
 }
 
