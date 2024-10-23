@@ -1,7 +1,8 @@
 import { NgZone } from '@angular/core';
 import {
 	MapInfo, WorldState, Action, NotificationFlags, Pony, LeaveReason,
-	SayData, MapState, Apply, InfoFlags, PonyData, FriendStatusData, WorldMap, PartyMember, PartyFlags, EntityState
+	SayData, MapState, Apply, InfoFlags, PonyData, FriendStatusData, WorldMap, PartyMember, PartyFlags, EntityState,
+	AudioType
 } from '../common/interfaces/interfaces';
 import { hasFlag, findById, getTimer, bitmask, toFixed, writeClipboard } from '../common/utils';
 import { createPony, updateHealthBar } from './pony';
@@ -30,7 +31,9 @@ import { centerCameraOn, updateCamera } from '../common/camera';
 import { mockPaletteManager } from '../common/paletteManager';
 import { decodeParty } from '../common/encoders/partyDecoder';
 import { updateParty } from './partyUtils';
-import { PONY_INFO_KEY, SECOND } from '../common/constants';
+import { PONY_INFO_KEY, SECOND, tileHeight, tileWidth } from '../common/constants';
+import { AudioSprite } from '../generated/audioFiles';
+import { enumToPlayable } from './audio/audioEngine';
 
 function findPonyById(map: WorldMap, id: number) {
 	const entity = findEntityById(map, id);
@@ -470,6 +473,25 @@ export class ClientActions extends ClientActionsTemplate {
 			}
 			//playEffect(this.game, entity, poof.type);
 			//removeEntity(this.game.map, entity);
+		}
+	}
+	sound(sprite: AudioSprite, audioType: AudioType, volume: number, x: number, y: number, distance: number) {
+		const playable = enumToPlayable(sprite);
+		switch (audioType) {
+			case AudioType.UI:
+				this.game.audioEngine.playUI(playable);
+				break;
+			case AudioType.Notification:
+				this.game.audioEngine.playNotification(playable);
+				break;
+			case AudioType.Static:
+				this.game.audioEngine.playStatic(playable, volume);
+				break;
+			case AudioType.Position:
+				this.game.audioEngine.playOnPos(playable, { x: x / tileWidth, y: y / tileHeight, distance }, volume);
+				break;
+			default:
+				throw new Error('Not supported playable');
 		}
 	}
 	// @Method({ binary: [Bin.Obj] })

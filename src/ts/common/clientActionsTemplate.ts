@@ -2,7 +2,9 @@ import { Method, SocketClient, Bin, getMethods } from 'ag-sockets/dist/browser';
 import {
 	MapInfo, WorldState, Action, NotificationFlags, LeaveReason,
 	SayData, MapState, PonyData, FriendStatusData,
+	AudioType,
 } from './interfaces/interfaces';
+import { AudioSprite } from '../generated/audioFiles';
 
 const BinEntityId = Bin.U32;
 const BinEntityPlayerState = Bin.U8;
@@ -34,6 +36,8 @@ export class ClientActionsTemplate implements SocketClient {
 	fixPosition(_x: number, _y: number, _safe: boolean, _resetVelocity: boolean) {	}
 	@Method({ binary: [BinEntityId, Bin.U8, Bin.Obj, Bin.Str, Bin.Str] })
 	actionParam(_id: number, _action: Action, _param: any, _string?: string, _banTimer?: string) {}
+	@Method({ binary: [Bin.U16, Bin.U8, Bin.U8, Bin.U8,  Bin.U16,  Bin.U16] })
+	sound(_sprite: AudioSprite, _audioType: AudioType, _volume?: number, _x?: number, _y?: number, _distance?: number) {}
 	@Method({ binary: [Bin.U8] })
 	left(_reason: LeaveReason) {	}
 	@Method({ binary: [BinNotificationId, BinEntityId, Bin.Str, Bin.Str, Bin.Str, Bin.U8, Bin.U8Array] })

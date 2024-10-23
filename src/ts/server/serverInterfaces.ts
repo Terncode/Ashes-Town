@@ -15,6 +15,7 @@ import { BinaryWriter } from '../common/binary/binaryWriter';
 import { MapType, Season, Holiday } from '../common/interfaces/commonInterfaces';
 import { IAccount, OriginInfo, ICharacter, AccountUpdate } from '../common/interfaces/dbInterfaces';
 import { GameServerSettings } from '../common/interfaces/settingsInterfaces';
+import { AudioSprite } from '../generated/audioFiles';
 
 export interface EntityUpdate {
 	entity: Entity;
@@ -247,6 +248,12 @@ export interface IClient extends ClientActionsTemplate, ClientExtensions {
 		get: () => number,
 		set: (value: number, client?: IClient) => void,
 	};
+	playSound: {
+		notification: (sprite: AudioSprite) => void;
+		ui: (sprite: AudioSprite) => void;
+		static: (sprite: AudioSprite, volume?: number) => void;
+		pos: (sprite: AudioSprite, x: number, y: number, distance?: number, volume?: number) => void;
+	},
 	reporter: Reporter;
 	notifications: ServerNotification[];
 	party?: ServerParty;

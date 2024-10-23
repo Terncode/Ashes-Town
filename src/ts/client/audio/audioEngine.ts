@@ -2,7 +2,7 @@ import { Holiday, MapType, Season, Weather } from '../../common/interfaces/commo
 import { AudioPoint, MusicSource, Playable } from '../../common/interfaces/interfaces';
 import { ShuffleAvoidLastItem } from '../../common/utilClasses';
 import { attachDebugMethod } from '../../common/utils';
-import { audioFiles } from '../../generated/audioFiles';
+import { audioFiles, audioMap, AudioSprite } from '../../generated/audioFiles';
 import { PonyTownGame } from '../game';
 import { AudioChannelType } from '../interfaces';
 import { EntityNoise } from './entityNoise';
@@ -89,6 +89,14 @@ export function getMusicTracks(mapType: MapType, season: Season, holiday: Holida
 	return (tracks[mapType] ? tracks[mapType]() : defaultTracks) as MusicSource[];
 }
 
+export function enumToPlayable(sprite: AudioSprite) {
+	const file = audioMap.get(sprite);
+	if (!file) {
+		throw new Error(`Playable enum ${sprite} does not exit`);
+	}
+	return file as Playable;
+}
+
 export class AudioEngine {
 	entityNoise: EntityNoise;
 	spritePlayer: UnifiedPlayer;
@@ -117,6 +125,9 @@ export class AudioEngine {
 	}
 	playUI(soundFile: Playable) {
 		return this.spritePlayer.playUI(soundFile);
+	}
+	playNotification(soundFile: Playable) {
+		return this.spritePlayer.playNotification(soundFile);
 	}
 	stopAll() {
 		this.spritePlayer.stopAll();
