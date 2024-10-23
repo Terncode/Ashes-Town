@@ -28,6 +28,7 @@ import { createNpcHealthHandler } from '../../npc/npcUtils/npcUtils';
 import { isEntityInBounds } from '../../../common/bounds';
 import { rect } from '../../../common/rect';
 import { logger } from '../../logger';
+import { AudioSprite } from '../../../generated/audioFiles';
 
 export type AddFunction = (entity: ServerEntity) => ServerEntity;
 export const worldForTemplates: any = {
@@ -436,7 +437,9 @@ export function createRadroach(waypoints: Point[]) {
 }
 
 
-export function convertToKillable(entity: ServerEntity, serverMap: ServerMap, world: World, maxHealth = MAX_HEALTH, deadEntity?: CreateEntityMethod, respawnTime = MINUTE * 7) {
+export function convertToKillable(entity: ServerEntity, serverMap: ServerMap,
+	world: World, maxHealth = MAX_HEALTH, deadEntity?: CreateEntityMethod, respawnTime = MINUTE * 7,
+	hitSound?: AudioSprite) {
 	const ref = entity.serverUpdate;
 	let timeout: NodeJS.Timeout | undefined;
 
@@ -449,11 +452,20 @@ export function convertToKillable(entity: ServerEntity, serverMap: ServerMap, wo
 
 	const killable = createNpcHealthHandler(entity, () => {
 		c();
+		if (hitSound) {
+			const clients = entity.region?.subClients;
+			if (clients) {
+				for (const client of clients) {
+					client.playSound.pos(hitSound, entity.x, entity.y);
+				}
+			}
+		}
 		stopMoving(entity, Date.now());
 		timeout = setTimeout(() => {
 			entity.serverUpdate = ref;
 		}, SECOND * 5);
 	}, (client) => {
+
 		world.removeEntity(entity, serverMap);
 		if (deadEntity) {
 			const right = isFacingRight(client?.pony || entity);
@@ -1270,6 +1282,7 @@ export function createLandmine(x: number, y: number, map: ServerMap, add: (entit
 		respawning = true;
 		addLight();
 		respawningTime = getRespawnTime();
+
 		if (!ash) {
 			ash = add(entities.landmineAsh(x - 0.75, y - 0.875));
 			ashTime = PRESENCE_ASH;
@@ -1278,6 +1291,13 @@ export function createLandmine(x: number, y: number, map: ServerMap, add: (entit
 			explosionEntity = add(entities.landmineExplosion(x, y));
 			explosionEntityTime = PRESENCE_OF_EXPLOSION_ENTITY;
 		}
+		const clients = explosionEntity.region?.subClients;
+		if (clients) {
+			for (const client of clients) {
+				client.playSound.pos(AudioSprite.EntitiesMineExplosion,x - 1.5625, y - 2.625);
+			}
+		}
+
 		// addExplosionArea().trigger = (_, client) => {
 		// 	killPlayer(client, LeaveReason.LandMine, true);
 		// };
