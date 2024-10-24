@@ -919,11 +919,11 @@ export function createCommands(world: World): Command[] {
 				`${(memory / 1024).toFixed(2)} kb ${entities} entities`;
 			saySystem(client, message);
 		}),
-		command(['loadtiles', 'alet'], '/loadtiles <file name> - load map tiles from file', 'admin', ({ world }, client, message) => {
+		(DEVELOPMENT || MAPDEV) && command(['loadtiles', 'alet'], '/loadtiles <file name> - load map tiles from file', 'admin', ({ world }, client, message) => {
 			execWithFileName(client, message, fileName =>
 				loadMapFromFile(world, client.map, pathTo('store', `${fileName}.json`), { loadOnlyTiles: true }));
 		}),
-		command(['savetiles', 'aset'], '/savetiles <file name> - save map tiles to file', 'admin', (_, client, message) => {
+		(DEVELOPMENT || MAPDEV) && command(['savetiles', 'aset'], '/savetiles <file name> - save map tiles to file', 'admin', (_, client, message) => {
 			execWithFileName(client, message, async fileName => {
 				await saveMapToFile(client.map, pathTo('store', `${fileName}.json`), { saveTiles: true });
 				// await saveMapToFileBinary(client.map, pathTo('store', `${fileName}.bin`));
@@ -941,10 +941,10 @@ export function createCommands(world: World): Command[] {
 				loadMapFromFile(world, client.map, pathTo('src/maps/', `${fileName}.json`), { loadOnlyTiles: true }));
 		}),
 
-		command(['savemapbin'], '/savemapbin <file name> - save map to file', 'admin', (_, client, message) => {
+		DEVELOPMENT && command(['savemapbin'], '/savemapbin <file name> - save map to file', 'admin', (_, client, message) => {
 			execWithFileName(client, message, fileName => saveMapToFileBinaryAlt(client.map, pathTo('store', `${fileName}.json`)));
 		}),
-		command(['saveentities'], '/saveentities <file name> - save entities to file', 'admin', (_, client, message) => {
+		DEVELOPMENT && command(['saveentities'], '/saveentities <file name> - save entities to file', 'admin', (_, client, message) => {
 			execWithFileName(client, message, fileName => saveEntitiesToFile(client.map, pathTo('store', `${fileName}.txt`)));
 		}),
 		command(['savehides'], '/savehides - save hides to file', 'superadmin', async ({ world }, client) => {
@@ -952,7 +952,7 @@ export function createCommands(world: World): Command[] {
 			await writeFileAsync(pathTo('store', 'hides.json'), json, 'utf8');
 			saySystem(client, 'saved');
 		}),
-		command(['throwerror'], '/throwerror <message> - throw test error', 'superadmin', (_, _client, message) => {
+		DEVELOPMENT && command(['throwerror'], '/throwerror <message> - throw test error', 'superadmin', (_, _client, message) => {
 			throw new Error(message || 'test');
 		}),
 		command(['unfreezeall'], '/unfreezeall - unfreezes all frozen clients', 'op', (context, client) => {
@@ -1059,12 +1059,12 @@ export function createCommands(world: World): Command[] {
 		// (EXPERIMENTAL || DEVELOPMENT) && command(['experimental.clearmap'], '/experimental.clearmap - clears map', 'superadmin', async  ( { world }, client) => {
 		// 	clearMap(world, client.map, serializeMapIgnore);
 		// }),
-		BETA && command(['test'], '', 'superadmin', ({ }, client) => {
+		(DEVELOPMENT || MAPDEV) && command(['test'], '', 'superadmin', ({ }, client) => {
 			client.map.__regions.forEach(region => {
 				console.log(region.x, region.y, region.colliders.length);
 			});
 		}),
-		BETA && command(['spamchat'], '/spamchat - spam chat messages', 'superadmin',
+		DEVELOPMENT && command(['spamchat'], '/spamchat - spam chat messages', 'superadmin',
 			({ world, random }, client, _, __, ___, settings) => {
 				if (interval) {
 					clearInterval(interval);
@@ -1109,10 +1109,7 @@ export function createCommands(world: World): Command[] {
 				}
 			}
 		}),
-		BETA && command(['dc'], '/dc', 'superadmin', ({ }, client) => {
-			client.disconnect(true, false);
-		}),
-		BETA && command(['disconnect'], '/disconnect', 'superadmin', ({ }, client) => {
+		DEVELOPMENT && command(['disconnect', 'dc'], '/dc or /disconnect', 'superadmin', ({ }, client) => {
 			client.disconnect(true, true);
 		}),
 		(BETA || MAPDEV) && command(['info'], '/info <id>', 'superadmin', ({ world }, client, message) => {
@@ -1205,7 +1202,7 @@ export function createCommands(world: World): Command[] {
 			}
 		}),
 
-		BETA && command(['kill'], '/kill - test kill', '', ({}, client) => {
+		command(['kill'], '/kill - test kill', 'admin', ({}, client) => {
 			if (client.health.immortal) {
 				saySystem(client, 'Immortal');
 			} else {
