@@ -648,14 +648,14 @@ export class EditorBox implements OnInit {
 		}
 	}
 	async clearMap() {
-		if (BETA) {
+		if (BETA || MAPDEV) {
 			if (await customConfirm(this.modalService, `Are you sure you clear the map?\nUnsaved changes won't be saved!`)) {
 				this.game.send(s => s.say(0, `/admin.clearmap`, ChatType.Say));
 			}
 		}
 	}
 	async saveMap() {
-		if (BETA) {
+		if (BETA || MAPDEV) {
 			const fileName = await customPrompt(this.modalService, 'File name');
 			if (fileName) {
 				this.game.send(s => s.say(0, `/admin.savemap ${fileName}`, ChatType.Say));
@@ -664,14 +664,14 @@ export class EditorBox implements OnInit {
 		}
 	}
 	async loadMap(map: WorldMapFileData) {
-		if (BETA) {
+		if (BETA || MAPDEV) {
 			if (await customConfirm(this.modalService, `Are you sure you want to load "${map.fileName}"`)) {
 				this.game.send(s => s.say(0, `/admin.loadmap ${map.fileName}`, ChatType.Say));
 			}
 		}
 	}
 	refreshEditorCache(force: boolean) {
-		if (BETA) {
+		if (BETA || MAPDEV) {
 			if (!this.editorCache.length || force) {
 				this.model.getCacheMaps().then(editorCache => {
 					this.editorCache = editorCache;
@@ -681,7 +681,7 @@ export class EditorBox implements OnInit {
 		}
 	}
 	async clearEditorCache() {
-		if (BETA) {
+		if (BETA || MAPDEV) {
 			if (await customConfirm(this.modalService, `Are you sure you clear editor cache?\nUnsaved changes won't be saved!`)) {
 				this.game.send(s => s.say(0, `/admin.cleareditorcache`, ChatType.Say));
 			}
@@ -691,7 +691,7 @@ export class EditorBox implements OnInit {
 		return this.model.__account && isAdmin(this.model.__account);
 	}
 	async saveEditorCache() {
-		if (BETA) {
+		if (BETA || MAPDEV) {
 			const fileName = await customPrompt(this.modalService, 'File name');
 			if (fileName) {
 				this.game.send(s => s.say(0, `/admin.saveeditorcache ${fileName}`, ChatType.Say));
@@ -701,7 +701,7 @@ export class EditorBox implements OnInit {
 	}
 
 	async loadEditorCache(map: WorldMapFileData) {
-		if (BETA) {
+		if (BETA || MAPDEV) {
 			if (await customConfirm(this.modalService, `Are you sure you want to load "${map.fileName}"`)) {
 				this.game.send(s => s.say(0, `/admin.loadeditorcache ${map.fileName} --clear`, ChatType.Say));
 			}
