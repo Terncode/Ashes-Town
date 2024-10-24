@@ -916,7 +916,7 @@ export function createCaveMap(world: World): ServerMap {
 	add(entities.mineRailsNSW(26.5, 44));
 	railsV(26, 45, 1);
 	add(entities.mineRailsNE(26.5, 46));
-	railsH(26, 46, 7);
+	railsH(27, 46, 6);
 	add(entities.mineRailsEndRight(33.5, 46.5));
 	railsH(14, 42, 4);
 	add(entities.mineRailsEndLeft(13.5, 42.5));
