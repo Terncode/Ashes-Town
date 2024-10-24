@@ -1550,9 +1550,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.satana6(93.78125, 263.625));
 		add(entities.satana7(90.03125, 262.75));
 		add(entities.cruxi1(94.5, 262));
-	}
 
-	if (isHalloween) {
 		add(entities.jackoOn(246.34375, 173.2)); //raider graveyard
 
 		addScreen(setOverrideZ(entities.jackoOnNoCollider(4998, 1183), 1)); //spawn table lantern
@@ -1570,6 +1568,28 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		createAnimatedSkeleton(229.938, 23.583, add);
 
 		add(entities.bloodStatuelunaFountain(261.46875, 124.375));
+
+		//Halloween 2024
+		add(entities.deadChar5(121.125, 24.5));
+		add(entities.deadChar7a(42.34375, 56.208333333333336));
+		add(entities.skullBuried2(157, 52.333333333333336));
+		add(entities.deadChar8(42.125, 57.291666666666664));
+		add(entities.deadChar7b(43.8125, 57));
+		add(entities.deadPony2(157.71875, 58.708333333333336));
+		add(entities.graffitiRaidKlan(183.34375, 59.625));
+		add(entities.deadChar9(24.46875, 69.625));
+		add(entities.stick2empty(349.28125, 68.83333333333333));
+		add(entities.skullBuried2(61.5, 80.58333333333333));
+		add(entities.skullBuried1(74.5, 86.5));
+		add(entities.skullStick1(110.46875, 85.91666666666667));
+		add(entities.deadChar4(139.59375, 83.79166666666667));
+		add(entities.bloodfloor3(140.34375, 82.66666666666667));
+		add(entities.gripPostHall2022(187.9375, 104.41666666666667));
+		add(entities.graffitiGrippa(186.6875, 104.33333333333333));
+		add(entities.deadChar7a(187.9375, 105.5));
+		add(entities.skeleton1Right(107.65625, 125.125));
+		add(entities.skeletonCart(82.4375, 131.625));
+		add(entities.halloweenSan(73.25, 216.4166666666666));
 	} else {
 		add(entities.skull1left(246.344, 173.167));
 
@@ -1605,15 +1625,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addScreen(entities.toysLightBlue(5236, 5466));
 
 		addScreen(entities.powergenerator1(5645, 348)); //copper caps
-	} else {
-		addDogDark(168.625, 15.5);
 
-		add(entities.deadHanged(163.15625, 232.167));
-
-		add(entities.barrel1blue(176.719, 14.375));  //copper caps
-	}
-
-	if (isChristmas || isNewYears) {
 		//saloon
 		addScreen(entities.xmasMeshuraUtility1(3522, 2064));
 		addScreen(entities.xmasMeshuraUtility2(3522, 2064));
@@ -1806,6 +1818,12 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addScreen(entities.xmasTreeTiny1(537, 5655));
 		addScreen(entities.xmasTreeTiny2(10800, 6046));
 		addScreen(entities.xmasTreeTiny1(555, 651));
+	} else {
+		addDogDark(168.625, 15.5);
+
+		add(entities.deadHanged(163.15625, 232.167));
+
+		add(entities.barrel1blue(176.719, 14.375));  //copper caps
 	}
 
 	if (isNewYears && !MAPDEV) { //!ONLY for NewYears, NOT for Christmas
