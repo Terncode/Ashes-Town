@@ -33,7 +33,7 @@ module.exports = {
 			'warn',
 			'unix'
 		],
-		'max-len': ['warn', { 'code': 120 }],
+		'max-len': ['warn', { 'code': 200 }],
 		semi: [
 			'warn',
 			'always'
