@@ -1808,7 +1808,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addScreen(entities.xmasTreeTiny1(555, 651));
 	}
 
-	if (isNewYears) { //!ONLY for NewYears, NOT for Christmas
+	if (isNewYears && !MAPDEV) { //!ONLY for NewYears, NOT for Christmas
 		if (aiRefs.giantAi) {
 			aiRefs.giantAi.destroy();
 			aiRefs.giantAi = undefined;
@@ -11082,25 +11082,27 @@ export function createMainMap(world: World): ServerMap {
 		respawnTime: MINUTE * 10,
 		despawnRespawnTime: SECOND * 30,
 	};
-	[
-		new DeadlyChaseNPCAutoSpawnable(spawnableGhoul, map, world, behaviourGhoul),
-		new DeadlyChaseNPCAutoSpawnable(spawnableGhoul, map, world, behaviourGhoul),
-		new DeadlyChaseNPCAutoSpawnable(spawnableGhoul, map, world, behaviourGhoul),
-		new DeadlyChaseNPCAutoSpawnable(spawnableGhoul, map, world, behaviourGhoul),
-		new DeadlyChaseNPCAutoSpawnable(spawnableGhoul, map, world, behaviourGhoul),
-		new DeadlyChaseNPCAutoSpawnable(spawnableGhoul, map, world, behaviourGhoul),
-		new DeadlyChaseNPCAutoSpawnable(spawnableGhoul, map, world, behaviourGhoul),
-		new DeadlyChaseNPCAutoSpawnable(spawnableGhoul, map, world, behaviourGhoul),
-		new DeadlyChaseNPCAutoSpawnable(spawnableFeralGhoul, map, world, behaviourFeralGhoul),
-
-		new DeadlyChaseNPCAutoSpawnable(spawnableRaider1, map, world, behaviourRaiderLow),
-		new DeadlyChaseNPCAutoSpawnable(spawnableRaider2, map, world, behaviourRaiderFire),
-		new DeadlyChaseNPCAutoSpawnable(spawnableRaider3, map, world, behaviourRaiderMed),
-		new DeadlyChaseNPCAutoSpawnable(spawnableRaider4, map, world, behaviourRaiderTracy),
-		new DeadlyChaseNPCAutoSpawnable(spawnableRaider5, map, world, behaviourRaiderLow),
-		new DeadlyChaseNPCAutoSpawnable(spawnableRaider6, map, world, behaviourRaiderLow),
-		new DeadlyChaseNPCAutoSpawnable(spawnableRaider7, map, world, behaviourRaiderNommy),
-	].forEach(e => world.aiController?.add(e));
+	if (!MAPDEV) {
+		[
+			new DeadlyChaseNPCAutoSpawnable(spawnableGhoul, map, world, behaviourGhoul),
+			new DeadlyChaseNPCAutoSpawnable(spawnableGhoul, map, world, behaviourGhoul),
+			new DeadlyChaseNPCAutoSpawnable(spawnableGhoul, map, world, behaviourGhoul),
+			new DeadlyChaseNPCAutoSpawnable(spawnableGhoul, map, world, behaviourGhoul),
+			new DeadlyChaseNPCAutoSpawnable(spawnableGhoul, map, world, behaviourGhoul),
+			new DeadlyChaseNPCAutoSpawnable(spawnableGhoul, map, world, behaviourGhoul),
+			new DeadlyChaseNPCAutoSpawnable(spawnableGhoul, map, world, behaviourGhoul),
+			new DeadlyChaseNPCAutoSpawnable(spawnableGhoul, map, world, behaviourGhoul),
+			new DeadlyChaseNPCAutoSpawnable(spawnableFeralGhoul, map, world, behaviourFeralGhoul),
+	
+			new DeadlyChaseNPCAutoSpawnable(spawnableRaider1, map, world, behaviourRaiderLow),
+			new DeadlyChaseNPCAutoSpawnable(spawnableRaider2, map, world, behaviourRaiderFire),
+			new DeadlyChaseNPCAutoSpawnable(spawnableRaider3, map, world, behaviourRaiderMed),
+			new DeadlyChaseNPCAutoSpawnable(spawnableRaider4, map, world, behaviourRaiderTracy),
+			new DeadlyChaseNPCAutoSpawnable(spawnableRaider5, map, world, behaviourRaiderLow),
+			new DeadlyChaseNPCAutoSpawnable(spawnableRaider6, map, world, behaviourRaiderLow),
+			new DeadlyChaseNPCAutoSpawnable(spawnableRaider7, map, world, behaviourRaiderNommy),
+		].forEach(e => world.aiController?.add(e));
+	}
 
 	const apples = [entities.apple, entities.apple2, entities.apple, entities.apple2, entities.appleGreen, entities.appleGreen2];
 	const otherFruits = [entities.orange, entities.orange2, entities.pear, entities.banana];
@@ -11110,68 +11112,76 @@ export function createMainMap(world: World): ServerMap {
 	const candyCorn = [entities.candyCorn, entities.candyCornFlipped];
 
 	const ctrls = map.controllers;
+	if (!MAPDEV) {
+		ctrls.push(new ctrl.UpdateController(map));
+		ctrls.push(new ctrl.LightController(world, map));
+		ctrls.push(new ctrl.CloudController(world, map, 5));
+		ctrls.push(new ctrl.CollectableController(world, map, apples, 3, pickEntity));
+		ctrls.push(new ctrl.CollectableController(world, map, otherFruits, 1, pickEntity));
+		ctrls.push(new ctrl.CollectableController(world, map, guns, 3, pickEntity));
+		ctrls.push(new ctrl.CollectableController(world, map, sticks, 8, pickEntity));
 
-	ctrls.push(new ctrl.UpdateController(map));
-	ctrls.push(new ctrl.LightController(world, map));
-	ctrls.push(new ctrl.CloudController(world, map, 5));
-	ctrls.push(new ctrl.CollectableController(world, map, apples, 3, pickEntity));
-	ctrls.push(new ctrl.CollectableController(world, map, otherFruits, 1, pickEntity));
-	ctrls.push(new ctrl.CollectableController(world, map, guns, 3, pickEntity));
-	ctrls.push(new ctrl.CollectableController(world, map, sticks, 8, pickEntity));
+		ctrls.push(new ctrl.CollectableController(
+			world, map, gifts, 5, pickEntity, undefined, undefined, undefined,
+			() => world.holiday === Holiday.Christmas || world.holiday === Holiday.NewYears, 0.08));
+		ctrls.push(new ctrl.CollectableController(
+			world, map, candyCorn, 5, pickEntity, undefined, undefined, undefined,
+			() => world.holiday === Holiday.Halloween, 0.08));
+		ctrls.push(new ctrl.CollectableController(
+			world, map, [entities.cap], 5, pickCap, undefined, 1, undefined, undefined, 0.08));
+		ctrls.push(new ctrl.CollectableController(
+			world, map, [entities.capPurse], 0.8, pickCapPurse, undefined, 1, undefined, undefined, 0.02));
+		ctrls.push(new ctrl.CollectableController(
+			world, map, [entities.capMedkit], 0.05, pickCapMedkit, undefined, 1, undefined, undefined, 0.009));
 
-	ctrls.push(new ctrl.CollectableController(
-		world, map, gifts, 5, pickEntity, undefined, undefined, undefined,
-		() => world.holiday === Holiday.Christmas || world.holiday === Holiday.NewYears, 0.08));
-	ctrls.push(new ctrl.CollectableController(
-		world, map, candyCorn, 5, pickEntity, undefined, undefined, undefined,
-		() => world.holiday === Holiday.Halloween, 0.08));
-	ctrls.push(new ctrl.CollectableController(
-		world, map, [entities.cap], 5, pickCap, undefined, 1, undefined, undefined, 0.08));
-	ctrls.push(new ctrl.CollectableController(
-		world, map, [entities.capPurse], 0.8, pickCapPurse, undefined, 1, undefined, undefined, 0.02));
-	ctrls.push(new ctrl.CollectableController(
-		world, map, [entities.capMedkit], 0.05, pickCapMedkit, undefined, 1, undefined, undefined, 0.009));
+		ctrls.push(new ctrl.PlantController(world, map, {
+			area: rect(344.25, 75.25, 6.5, 0.5),
+			count: 4,
+			stages: [
+				[entities.carrot4],
+				[entities.carrot3],
+				[entities.carrot2, entities.carrot2b],
+				[entities.carrot1, entities.carrot1b],
+			],
+			growOnlyOn: TileType.Dirt,
+			onPick: (_, client) => pickUpEntity(client, entities.carrotHeld.type),
+			isActive: () => world.season !== Season.Winter,
+		}));
+		ctrls.push(new ctrl.PlantController(world, map, {
+			area: rect(344.25, 77.25, 6.5, 0.5),
+			count: 4,
+			stages: [
+				[entities.carrot4],
+				[entities.carrot3],
+				[entities.carrot2, entities.carrot2b],
+				[entities.carrot1, entities.carrot1b],
+			],
+			growOnlyOn: TileType.Dirt,
+			onPick: (_, client) => pickUpEntity(client, entities.carrotHeld.type),
+			isActive: () => world.season !== Season.Winter,
+		}));
 
-	ctrls.push(new ctrl.PlantController(world, map, {
-		area: rect(344.25, 75.25, 6.5, 0.5),
-		count: 4,
-		stages: [
-			[entities.carrot4],
-			[entities.carrot3],
-			[entities.carrot2, entities.carrot2b],
-			[entities.carrot1, entities.carrot1b],
-		],
-		growOnlyOn: TileType.Dirt,
-		onPick: (_, client) => pickUpEntity(client, entities.carrotHeld.type),
-		isActive: () => world.season !== Season.Winter,
-	}));
-	ctrls.push(new ctrl.PlantController(world, map, {
-		area: rect(344.25, 77.25, 6.5, 0.5),
-		count: 4,
-		stages: [
-			[entities.carrot4],
-			[entities.carrot3],
-			[entities.carrot2, entities.carrot2b],
-			[entities.carrot1, entities.carrot1b],
-		],
-		growOnlyOn: TileType.Dirt,
-		onPick: (_, client) => pickUpEntity(client, entities.carrotHeld.type),
-		isActive: () => world.season !== Season.Winter,
-	}));
+		ctrls.push(new ctrl.PlantController(world, map, {
+			area: rect(344.25, 79.25, 6.5, 0.5),
+			count: 4,
+			stages: [
+				[entities.carrot4],
+				[entities.carrot3],
+				[entities.carrot2, entities.carrot2b],
+				[entities.carrot1, entities.carrot1b],
+			],
+			growOnlyOn: TileType.Dirt,
+			onPick: (_, client) => pickUpEntity(client, entities.carrotHeld.type),
+			isActive: () => world.season !== Season.Winter,
+		}));
 
-	ctrls.push(new ctrl.PlantController(world, map, {
-		area: rect(344.25, 79.25, 6.5, 0.5),
-		count: 4,
-		stages: [
-			[entities.carrot4],
-			[entities.carrot3],
-			[entities.carrot2, entities.carrot2b],
-			[entities.carrot1, entities.carrot1b],
-		],
-		growOnlyOn: TileType.Dirt,
-		onPick: (_, client) => pickUpEntity(client, entities.carrotHeld.type),
-		isActive: () => world.season !== Season.Winter,
-	}));
+		map.controllers.push(new FlyingCritterController(world, map, entities.spritebot, 2, 12, () => true, true));
+		ctrls.push(new ctrl.FlyingCritterController(
+			world, map, entities.bat, 2, 5, () => isNightTime(world.time)));
+		ctrls.push(new ctrl.FlyingCritterController(
+			world, map, entities.firefly, 1, 30, () => world.season !== Season.Winter && isNightTime(world.time)));
+
+	}
 
 	updateMainMapSeason(world, map, world.season, world.holiday, aiRef);
 	map.updateMap = (world, map, season, holiday) => {
@@ -11181,14 +11191,7 @@ export function createMainMap(world: World): ServerMap {
 	};
 	setTimeout(addTentPathException, SECOND);
 
-	map.controllers.push(new FlyingCritterController(world, map, entities.spritebot, 2, 12, () => true, true));
-	ctrls.push(new ctrl.FlyingCritterController(
-		world, map, entities.bat, 2, 5, () => isNightTime(world.time)));
-	ctrls.push(new ctrl.FlyingCritterController(
-		world, map, entities.firefly, 1, 30, () => world.season !== Season.Winter && isNightTime(world.time)));
-
-
-	if (BETA) {
+	if (BETA || MAPDEV) {
 		ctrls.push(new ctrl.WallController(world, map));
 	}
 
