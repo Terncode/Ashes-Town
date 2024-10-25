@@ -53,9 +53,11 @@ export function createDefaultPony(): PonyInfo {
 	pony.mane!.type = 2;
 	pony.backMane!.type = 1;
 	pony.tail!.type = 1;
-	pony.chestAccessory!.type = 2;
-	pony.frontLegExtraAccessory!.type = 2;
-	pony.unlockFrontLegExtraAccessory = true;
+	if (!DEVELOPMENT) {
+		pony.chestAccessory!.type = 2;
+		pony.frontLegExtraAccessory!.type = 2;
+		pony.unlockFrontLegExtraAccessory = true;
+	}
 	return pony;
 }
 
