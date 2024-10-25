@@ -3077,7 +3077,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.fencemetalcenter1(53, 21.5));
 	add(entities.fencemetalcenter1(55, 21.5));
 	add(entities.fencemetalcenter1(57, 21.5));
-	add(entities.fencemetalcenterhole(59, 21.5));
+	add(entities.fencemetalcenterhole(59, 21.334));
 	add(entities.fencemetalcenter1(61, 21.5));
 	add(entities.fencemetalcenter1(63, 21.5));
 	add(entities.fencemetalcenter1(65, 21.5));
