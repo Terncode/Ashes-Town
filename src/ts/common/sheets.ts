@@ -688,6 +688,7 @@ export const sheets: (Sheet | Spacer)[] = [
 				}
 			},
 			{ name: 'front', set: 'headAccessories', extra: 'headAccessory' },
+			{ name: 'ears-mask', set: 'headAccessoriesEarsMask'},
 		],
 	},
 	{

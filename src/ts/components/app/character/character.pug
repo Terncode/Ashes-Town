@@ -369,6 +369,9 @@ page-loader(*ngIf="!playing")
 								set-selection(
 									[label]="getLang(lang.lCharHeadAccessories)" [set]="info.headAccessory" [sets]="headAccessories" [darken]="darken"
 									[nonLockable]="true" (change)="changed()")
+								.form-group.d-flex.justify-content-center.pt-2(*ngIf="hasHideableEars(info.headAccessory.type)")
+									custom-checkbox([(checked)]="info.showEarsWithHat" (change)="changed()")
+										| {{getLang(lang.lCharShowEars)}}
 								hr
 								set-selection(
 									[label]="getLang(lang.lCharEarAccessories)" [set]="info.earAccessory" [sets]="earAccessories" [darken]="darken"
