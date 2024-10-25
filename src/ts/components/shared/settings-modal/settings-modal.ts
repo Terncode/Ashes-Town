@@ -284,11 +284,11 @@ export class SettingsModal implements OnInit, OnDestroy {
 		return this.getLang(lang.lNone);
 	}
 	audioStereoDropdown = this.genAudioStereoDropdown();
-	private genAudioStereoDropdown(): {text: string, type: AudioOnFocusLoss} [] {
+	private genAudioStereoDropdown(): {text: string, type: AudioStereoMode} [] {
 		return [
-			{ text: this.getLang(lang.lNone), type: AudioOnFocusLoss.None },
-			{ text: this.getLang(lang.lAudioStereoOnPlayer), type: AudioOnFocusLoss.MuteAll },
-			{ text: this.getLang(lang.lAudioStereoOnCamera), type: AudioOnFocusLoss.MuteAllIgnoreMusic },
+			{ text: this.getLang(lang.lNone), type: AudioStereoMode.None },
+			{ text: this.getLang(lang.lAudioStereoOnPlayer), type: AudioStereoMode.OnPlayer },
+			{ text: this.getLang(lang.lAudioStereoOnCamera), type: AudioStereoMode.OnCamera },
 		];
 	}
 	get audioStereo() {
