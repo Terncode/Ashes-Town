@@ -157,7 +157,7 @@ const pumpkinCollider = mixColliderRounded(-11, -6, 22, 12, 5, false);
 const pumpkinPickable = mixPickable(26, 50);
 const pumpkinParts = [pumpkinCollider, pumpkinPickable];
 const pumpkinDX = 11;
-const pumpkinDY = 22;
+const pumpkinDY = 15;
 const pumpkinAnimOff = [0];
 const pumpkinAnimOn = [1];
 
