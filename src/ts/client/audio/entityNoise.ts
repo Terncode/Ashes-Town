@@ -86,6 +86,12 @@ export class EntityNoise {
 					this.play(pony, this.woodSounds, lastFrame());
 					break;
 				case TileType.Dirt:
+					if (this.__game.__map.type === MapType.Stable) {
+						this.play(pony, this.grassSounds, lastFrame());
+					} else {
+						this.play(pony, this.sandSounds, lastFrame());
+					}
+					break;
 				case TileType.ElevatedDirt:
 					if (this.__game.__map.type === MapType.Stable) {
 						this.play(pony, this.stoneSounds, lastFrame());
