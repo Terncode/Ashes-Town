@@ -53,7 +53,7 @@ export function createDefaultPony(): PonyInfo {
 	pony.mane!.type = 2;
 	pony.backMane!.type = 1;
 	pony.tail!.type = 1;
-	if (MAPDEV === false) {
+	if (!TOOLS) {
 		pony.chestAccessory!.type = 2;
 		pony.frontLegExtraAccessory!.type = 2;
 		pony.unlockFrontLegExtraAccessory = true;
