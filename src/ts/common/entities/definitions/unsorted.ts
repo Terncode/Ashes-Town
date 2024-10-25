@@ -251,13 +251,13 @@ export const bookHeldBlue = collectable(n('bookHeldBlue'), sprites.books_held, 0
 export const bookHeldPurple = collectable(n('bookHeldPurple'), sprites.books_held, 2, bookPickable, mixInteractAction(InteractAction.GiveBook));
 
 //campfire
-const campfireCollider = mixColliderRounded(-16, -18, 33, 22, 2, false);
+const campfireCollider = mixColliderRounded(-16, -1, 33, 22, 2, false);
 const campfireDX = 16;
-const campfireDY = 35;
+const campfireDY = 18;
 const campfireSprites = sprites.campfirefire;
 const campfireAnimOff = [0];
 const campfireAnimOn = campfireSprites.frames.map((_, i) => i).slice(1);
-const campfireinteract = mixInteract(-14, 19, 28, 18, 1.5);
+const campfireinteract = mixInteract(-14, -2, 28, 18, 1.5);
 
 const campfireUnlitSprite: PaletteRenderable = {
 	color: campfireSprites.frames[0],

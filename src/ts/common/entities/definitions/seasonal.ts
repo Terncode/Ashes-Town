@@ -44,8 +44,8 @@ export const snowPileMedium = doodad(n('snowpile-medium'), sprites.snowpile_medi
 export const snowPileBig = doodad(n('snowpile-big'), sprites.snowpile_big, 43, 28, 0,
 	mixColliderRounded(-40, -8, 80, 31, 7, true));
 
-export const jackoOnNoCollider = doodad(n('jackoOnNoCollider'), sprites.pumpkin_on, 11, 22, 0,
-	mixLightSprite(sprites.pumpkin_light, WHITE, 11, 22),
+export const jackoOnNoCollider = doodad(n('jackoOnNoCollider'), sprites.pumpkin_on, 11, 15, 0,
+	mixLightSprite(sprites.pumpkin_light, WHITE, 11, 15),
 	mixOrder(2),
 	mixLight(jackoLightColor, 0, 0, 256, 192));
 
