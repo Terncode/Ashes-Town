@@ -301,8 +301,11 @@ export class SettingsModal implements OnInit, OnDestroy {
 	private genAudioFocusLossDropdown(): {text: string, type: AudioOnFocusLoss} [] {
 		return [
 			{ text: this.getLang(lang.lNone), type: AudioOnFocusLoss.None },
-			{ text: this.getLang(lang.lAudioFocusLossMuteAll), type: AudioOnFocusLoss.MuteAll },
-			{ text: this.getLang(lang.lAudioFocusLossMuteAllExceptMusic), type: AudioOnFocusLoss.MuteAllIgnoreMusic },
+			{ text: this.getLang(lang.lMuteAll), type: AudioOnFocusLoss.MuteAll },
+			{ text: this.getLang(lang.lMuteAllKeepMusic), type: AudioOnFocusLoss.MuteAllKeepMusic },
+			{ text: this.getLang(lang.lMuteAllKeepNotifications), type: AudioOnFocusLoss.MuteAllKeepNotifications },
+			{ text: this.getLang(lang.lMuteAllKeepNotificationsAndMusic),
+				type: AudioOnFocusLoss.MuteAllKeepNotificationsAndMusic },
 		];
 	}
 	get audioFocus() {

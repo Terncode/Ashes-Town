@@ -896,11 +896,15 @@ export const enum AudioStereoMode {
 	OnCamera,
 }
 
+
 export const enum AudioOnFocusLoss {
 	None,
 	MuteAll,
-	MuteAllIgnoreMusic,
+	MuteAllKeepNotifications,
+	MuteAllKeepNotificationsAndMusic,
+	MuteAllKeepMusic,
 }
+
 
 export interface BrowserSettings {
 	lowGraphicsMode?: boolean;
