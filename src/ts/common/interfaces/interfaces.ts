@@ -1367,7 +1367,7 @@ export const houseTiles: PlaceableTiles[] = [
 	{ type: TileType.Stone2, name: 'Brick' },
 	{ type: TileType.Grate, name: 'Grate' },
 	{ type: TileType.Road, name: 'Road' },
-	{ type: TileType.DeepRoad, name: 'Deep road'},
+	//{ type: TileType.DeepRoad, name: 'Deep road'},
 	{ type: TileType.Concrete, name: 'Concrete' },
 	{ type: TileType.Asphalt, name: 'Asphalt' },
 	{ type: TileType.TiledFloorRed, name: 'Red tiles' },
