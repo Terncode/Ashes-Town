@@ -2,7 +2,8 @@ import { NgZone } from '@angular/core';
 import {
 	MapInfo, WorldState, Action, NotificationFlags, Pony, LeaveReason,
 	SayData, MapState, Apply, InfoFlags, PonyData, FriendStatusData, WorldMap, PartyMember, PartyFlags, EntityState,
-	AudioType
+	AudioType,
+	Playable
 } from '../common/interfaces/interfaces';
 import { hasFlag, findById, getTimer, bitmask, toFixed, writeClipboard } from '../common/utils';
 import { createPony, updateHealthBar } from './pony';
@@ -32,8 +33,8 @@ import { mockPaletteManager } from '../common/paletteManager';
 import { decodeParty } from '../common/encoders/partyDecoder';
 import { updateParty } from './partyUtils';
 import { PONY_INFO_KEY, SECOND, tileHeight, tileWidth } from '../common/constants';
-import { AudioSprite } from '../generated/audioFiles';
-import { enumToPlayable } from './audio/audioEngine';
+import { audioMap, AudioSprite } from '../generated/audioFiles';
+import { enumToPlayable } from './audio/audioUtils';
 
 function findPonyById(map: WorldMap, id: number) {
 	const entity = findEntityById(map, id);
@@ -266,16 +267,20 @@ export class ClientActions extends ClientActionsTemplate {
 		this.game.mapEditing.setupMap();
 	}
 	// @Method({ binary: [BinNotificationId, BinEntityId, Bin.Str, Bin.Str, Bin.Str, Bin.U8, Bin.U8Array] })
-	addNotification(id: number, entityId: number, name: string, message: string, note: string, flags: NotificationFlags, fallbackPonyInfo?: Uint8Array) {
+	addNotification(id: number, entityId: number, name: string, message: string, note: string,
+		flags: NotificationFlags, playable: number, fallbackPonyInfo?: Uint8Array) {
+
 		const defaultCharacter = hasFlag(flags, NotificationFlags.Supporter) ? this.game.supporterPony : this.game.offlinePony;
 		const createOrUseDefaultCharacter = () => {
-			return fallbackPonyInfo ? createPony(0, 0,  fallbackPonyInfo ? bitmask(fallbackPonyInfo, PONY_INFO_KEY) : '', mockPaletteManager.addArray(defaultPalette), mockPaletteManager) : defaultCharacter;
+			return fallbackPonyInfo ? createPony(0, 0, fallbackPonyInfo ? bitmask(fallbackPonyInfo, PONY_INFO_KEY) : '', mockPaletteManager.addArray(defaultPalette), mockPaletteManager) : defaultCharacter;
 		};
 		const pony = (entityId && findPonyById(this.game.__map, entityId)) || createOrUseDefaultCharacter();
 		const filteredName = filterEntityName(this.game, name, hasFlag(flags, NotificationFlags.NameBad));
 		message = message.replace(/#NAME#/g, nameToHTML(filteredName || ''));
-
-		this.apply(() => addNotification(this.game, { id, message, note, pony, flags, open: false, fresh: true }));
+		this.apply(() => {
+			addNotification(this.game, { id, message, note, pony, flags, open: false, fresh: true });
+			this.game.audioEngine.playNotification(audioMap.get(playable) as Playable);
+		});
 	}
 	// @Method({ binary: [BinNotificationId] })
 	removeNotification(id: number) {

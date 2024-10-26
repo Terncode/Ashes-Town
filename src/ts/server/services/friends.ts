@@ -207,12 +207,12 @@ export class FriendsService implements IClientService {
 		}
 	}
 	private addInviteNotification(client: IClient, friend: IClient) {
-		friend.playSound.notification(AudioSprite.EventNotificationPingFriendrequest);
 		const notificationId = this.notificationService.addNotification(friend, {
 			id: 0,
 			sender: client,
 			name: client.pony.name || '',
 			entityId: client.pony.id,
+			sound: AudioSprite.EventNotificationPingFriendrequest,
 			message: friend.localization.get(lFriendRequestNotification),
 			flags: NotificationFlags.Accept | NotificationFlags.Reject | NotificationFlags.Ignore |
 				(client.pony.nameBad ? NotificationFlags.NameBad : 0),

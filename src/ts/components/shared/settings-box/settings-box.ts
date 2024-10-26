@@ -16,8 +16,7 @@ import {
 import * as lang from '../../../client/localization/langSettingsBox';
 import * as lang2 from '../../../client/localization/langSettingsModal';
 import { definedLocalization } from '../../../client/gameUtils';
-import { AudioEngine } from '../../../client/audio/audioEngine';
-
+import { AudioEngine } from '../../services/audioEngine';
 
 @Component({
 	selector: 'settings-box',
@@ -36,7 +35,6 @@ export class SettingsBox implements OnInit, OnDestroy {
 	readonly minusIcon = faMinus;
 	modalRef?: BsModalRef;
 	time?: string;
-	audio: AudioEngine;
 	@ViewChild('dropdown', { static: true }) dropdown!: Dropdown;
 	@ViewChild('actionsModal', { static: true }) actionsModal!: TemplateRef<any>;
 	@ViewChild('settingsModal', { static: true }) settingsModal!: TemplateRef<any>;
@@ -47,9 +45,9 @@ export class SettingsBox implements OnInit, OnDestroy {
 		private modalService: BsModalService,
 		private gameService: GameService,
 		private game: PonyTownGame,
+		private audioEngine: AudioEngine,
 		private zone: NgZone,
 	) {
-		this.audio = this.game.audioEngine;
 	}
 	get scale() {
 		return this.game.zoom;
@@ -67,16 +65,18 @@ export class SettingsBox implements OnInit, OnDestroy {
 		return this.mod; // TEMP
 	}
 	get masterVolume() {
-		return this.audio.volumeManager.master;
+		return this.audioEngine.volumeManager?.master || 0;
 	}
 	set masterVolume(value: number) {
-		this.audio.volumeManager.master = value;
+		if (this.audioEngine.volumeManager) {
+			this.audioEngine.volumeManager.master = value;
+		}
 	}
 	get musicVolume() {
-		return this.audio.volumeManager.getVolume('music');
+		return this.audioEngine.volumeManager?.getVolume('music') || 0;
 	}
 	set musicVolume(value: number) {
-		this.audio.volumeManager.setVolume('music', value);
+		this.audioEngine.volumeManager?.setVolume('music', value);
 	}
 	get masterVolumeIcon() {
 		return this.masterVolume === 0 ? faVolumeOff : (this.masterVolume < 50 ? faVolumeDown : faVolumeUp);
@@ -130,10 +130,10 @@ export class SettingsBox implements OnInit, OnDestroy {
 		this.dropdown.close();
 	}
 	get musicTrack() {
-		return this.audio.spritePlayer.channels.music.playingSounds.find(e => !e.fadingVolume())?.soundFile;
+		return this.audioEngine.unifiedPlayer?.channels.music.playingSounds.find(e => !e.fadingVolume())?.soundFile;
 	}
 	nextMusicTrack() {
-		this.audio.nextMusicTrack(true);
+		this.audioEngine.nextMusicTrack(true);
 	}
 	openActions() {
 		this.openModal(this.actionsModal);

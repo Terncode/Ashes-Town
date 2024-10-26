@@ -638,6 +638,11 @@ export function drawDetailedInfo(game: PonyTownGame) {
 
 export function drawAudioInfo(game: PonyTownGame) {
 	if (BETA) {
+		const  { spritePlayer, volume } = game.audioEngine.__getDebug();
+		const chls = game.audioEngine.unifiedPlayer?.channels;
+		if (!chls)
+			return;
+
 		const xOffset = 1;
 		const yOffset = 20;
 		//spriteBatch.begin();
@@ -647,8 +652,7 @@ export function drawAudioInfo(game: PonyTownGame) {
 		spriteBatch.save();
 		spriteBatch.scale(scale, scale);
 
-		const  { spritePlayer, volume } = game.audioEngine.__getDebug();
-		const chls = game.audioEngine.spritePlayer.channels;
+
 		const audioLines = [
 			{c: WHITE, t: `Audio Engine:`},
 			{c: WHITE, t: `[${volume.master}]: Master`},
@@ -662,7 +666,7 @@ export function drawAudioInfo(game: PonyTownGame) {
 			{c: WHITE, t: ``},
 		];
 
-		for (const sound of spritePlayer) {
+		for (const sound of spritePlayer!) {
 			let color = WHITE;
 			let type = 'Unknown';
 			switch (sound.data.type) {

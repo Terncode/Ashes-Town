@@ -356,6 +356,10 @@ export class ShuffleAvoidLastItem<T> {
 		if (!ref.length) throw new Error('Array cannot be empty');
 	}
 
+	get length() {
+		return this.ref.length;
+	}
+
 	next(): T {
 		let shuffled = shuffleSafe(this.ref);
 

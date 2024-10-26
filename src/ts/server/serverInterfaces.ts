@@ -64,6 +64,7 @@ export interface ServerNotification {
 	accept?(): void;
 	reject?(): void;
 	sender?: IClient;
+	sound: AudioSprite;
 }
 
 export enum PartyPVPState {

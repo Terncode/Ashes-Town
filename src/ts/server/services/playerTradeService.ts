@@ -15,6 +15,7 @@ import { attachDebugMethod, hasFlag, isErrorAlike, sample, times, random } from 
 import { calculateTradesHash } from '../../common/hash';
 import { encodeIntractableInterface, INTERACTION_CLOSE } from '../../common/encoders/interactableEncoder';
 import { useLocale } from '../../common/localization';
+import { AudioSprite } from '../../generated/audioFiles';
 
 
 const DECLINE_WINDOW = HOUR;
@@ -78,6 +79,7 @@ export class PlayerTradeService implements IClientService {
 		const requestId = this.notifications.addNotification(target, {
 			id: 0,
 			sender: client,
+			sound: AudioSprite.EventNotificationPingAdminnotification,
 			name: client.pony.name || '',
 			entityId: client.pony.id,
 			message: target.localization.get(lTradeNotification),
