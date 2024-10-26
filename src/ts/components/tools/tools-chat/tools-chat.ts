@@ -5,7 +5,8 @@ import {
 import { drawCanvas } from '../../../graphics/contextSpriteBatch';
 import {
 	GRASS_COLOR, getMessageColor, OUTLINE_COLOR, MOD_COLOR, ADMIN_COLOR, SUPPORTER_COLOR, ANNOUNCEMENT_COLOR,
-	WHITE, PARTY_COLOR, RED, ORANGE, PURPLE, GREEN, YELLOW, BLUE, BLACK, CYAN, TRANSPARENT, WHISPER_COLOR, OUT_OF_CHARACTER_COLOR, OPERATOR_COLOR
+	WHITE, PARTY_COLOR, RED, ORANGE, PURPLE, GREEN, YELLOW, BLUE, BLACK, CYAN, TRANSPARENT, WHISPER_COLOR, OUT_OF_CHARACTER_COLOR, OPERATOR_COLOR,
+	QA_COLOR
 } from '../../../common/colors';
 import { MessageType, FontPalettes, Palette } from '../../../common/interfaces/interfaces';
 import { faHome, faStar } from '../../../client/icons';
@@ -83,6 +84,7 @@ export class ToolsChat implements AfterViewInit {
 		{ label: 'MODERATOR tag', color: MOD_COLOR, font: () => fontSmallPal },
 		{ label: 'DEVELOPER tag', color: ADMIN_COLOR, font: () => fontSmallPal },
 		{ label: 'OPERATOR tag', color: OPERATOR_COLOR, font: () => fontSmallPal },
+		{ label: 'QUALITY ASSURANCE tag', color: QA_COLOR, font: () => fontSmallPal },
 		{ label: 'SUPPORTER tag', color: SUPPORTER_COLOR, font: () => fontSmallPal },
 		{ label: 'HIDDEN tag', color: ANNOUNCEMENT_COLOR, font: () => fontSmallPal },
 	];

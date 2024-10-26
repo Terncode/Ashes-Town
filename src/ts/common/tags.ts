@@ -1,6 +1,6 @@
 import { CharacterTag, FontPalettes } from './interfaces/interfaces';
 import { hasRole, AccountRoles } from './accountUtils';
-import { MOD_COLOR, SUPPORTER_COLOR, ANNOUNCEMENT_COLOR, WHITE, DEV_COLOR, OPERATOR_COLOR, ADMIN_COLOR } from './colors';
+import { MOD_COLOR, SUPPORTER_COLOR, ANNOUNCEMENT_COLOR, WHITE, DEV_COLOR, OPERATOR_COLOR, ADMIN_COLOR, QA_COLOR } from './colors';
 
 const placeholder = { id: '', tagClass: '', label: '' };
 const tags: { [key: string]: CharacterTag; } = {
@@ -9,8 +9,9 @@ const tags: { [key: string]: CharacterTag; } = {
 	'dev': { ...placeholder, name: 'developer', className: 'dev', color: DEV_COLOR },
 	'dev:art': { ...placeholder, name: 'dev artist', className: 'dev', color: DEV_COLOR },
 	'dev:music': { ...placeholder, name: 'dev musician', className: 'dev', color: DEV_COLOR },
-	'dev:RU': { ...placeholder, name: 'разработчик', className: 'dev', color: DEV_COLOR },
-	'dev:artRU': { ...placeholder, name: 'художник', className: 'dev', color: DEV_COLOR },
+	'dev:map': { ...placeholder, name: 'map developer', className: 'dev', color: DEV_COLOR },
+	'devRU': { ...placeholder, name: 'разработчик', className: 'devRU', color: DEV_COLOR },
+	'devRU:art': { ...placeholder, name: 'художник', className: 'devRU', color: DEV_COLOR },
 	'admin': { ...placeholder, name: 'administrator', className: 'admin', color: ADMIN_COLOR },
 	'sup1': { ...placeholder, name: 'supporter', className: 'sup1', color: SUPPORTER_COLOR },
 	'sup2': { ...placeholder, name: 'supporter', className: 'sup2', color: WHITE },
@@ -18,6 +19,7 @@ const tags: { [key: string]: CharacterTag; } = {
 	'hiddenYou': { ...placeholder, name: 'hidden by you', className: 'hidden', color: ANNOUNCEMENT_COLOR },
 	'hiddenThem': { ...placeholder, name: 'hidden by them', className: 'hidden', color: ANNOUNCEMENT_COLOR },
 	'op': { ...placeholder, name: 'operator', className: 'op', color: OPERATOR_COLOR },
+	'qa': { ...placeholder, name: 'qa tester', className: 'qa', color: QA_COLOR },
 	'npc': { ...placeholder, name: 'npc', className: 'npc', color: ANNOUNCEMENT_COLOR },
 };
 
@@ -53,8 +55,12 @@ export function canUseTag(account: AccountRoles, tag: string) {
 		return hasRole(account, 'mod');
 	} else if (tag === 'dev' || /^dev:/.test(tag)) {
 		return hasRole(account, 'dev');
+	} else if (tag === 'devRU' || /^devRU:/.test(tag)) {
+		return hasRole(account, 'devRU');
 	} else if (tag === 'op' ) {
 		return hasRole(account, 'op');
+	} else if (tag === 'qa' ) {
+		return hasRole(account, 'qa');
 	} else {
 		return false;
 	}

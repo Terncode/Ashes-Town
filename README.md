@@ -287,7 +287,7 @@ gulp dev --coverage # run with tests and code coverage
 ### Adding/removing roles
 
 ```bash
-node cli.js --addrole <account_id> <role>   # roles: superadmin, admin, mod, dev, op, eventee
+node cli.js --addrole <account_id> <role>   # roles: superadmin, admin, mod, dev, devRU, op, qa, eventee
 node cli.js --removerole <account_id> <role>
 ```
 

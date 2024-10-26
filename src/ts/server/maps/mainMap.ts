@@ -1353,7 +1353,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addScreen(setOverrideZ(entities.jackoOnNoCollider(3031, 1983), 20));
 		addScreen(setOverrideZ(entities.jackoOnNoCollider(3586, 2851), 71));
 		addScreen(setOverrideZ(entities.jackoOnNoCollider(2689, 3145), 14));
-		addScreen(setOverrideZ(entities.jackoOnNoCollider(2089, 4051), 46));
+		addScreen(setOverrideZ(entities.jackoOnNoCollider(2090, 4045), 39));
 		addScreen(setOverrideZ(entities.jackoOnNoCollider(1316, 4186), 59));
 		addScreen(setOverrideZ(entities.jackoOnNoCollider(753, 4444), 65));
 		addScreen(setOverrideZ(entities.jackoOnNoCollider(1839, 4644), 38));
