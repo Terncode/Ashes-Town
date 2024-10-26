@@ -40,8 +40,9 @@ export class ClientActionsTemplate implements SocketClient {
 	sound(_sprite: AudioSprite, _audioType: AudioType, _volume?: number, _x?: number, _y?: number, _distance?: number) {}
 	@Method({ binary: [Bin.U8] })
 	left(_reason: LeaveReason) {	}
-	@Method({ binary: [BinNotificationId, BinEntityId, Bin.Str, Bin.Str, Bin.Str, Bin.U8, Bin.U8Array] })
-	addNotification(_id: number, _entityId: number, _name: string, _message: string, _note: string, _flags: NotificationFlags, _fallbackPonyInfo?: Uint8Array) {}
+	@Method({ binary: [BinNotificationId, BinEntityId, Bin.Str, Bin.Str, Bin.Str, Bin.U8, Bin.U16, Bin.U8Array] })
+	addNotification(_id: number, _entityId: number, _name: string, _message: string, _note: string,
+		_flags: NotificationFlags, _playable: number, _fallbackPonyInfo?: Uint8Array) {}
 	@Method({ binary: [BinNotificationId] })
 	removeNotification(_id: number) {	}
 	@Method({ binary: [BinEntityId, BinEntityId] })

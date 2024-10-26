@@ -6,7 +6,7 @@ import { hasRole } from '../common/accountUtils';
 import { intercom, utilitypoleMega, firefly, bat, spritebot, radio1,
 	cloud, getEntityType, getEntityTypeName } from '../common/entities';
 import { emojis } from '../common/emoji';
-import { IClient, ServerMap, MapUsage } from './serverInterfaces';
+import { IClient, ServerMap, MapUsage, ServerNotification } from './serverInterfaces';
 import { World, goToMap } from './world';
 import { NotificationService } from './services/notification';
 import { UserError, isUserError } from './userError';
@@ -49,6 +49,7 @@ import { getRegionGlobal } from '../common/region';
 import { Weather, Season } from '../common/interfaces/commonInterfaces';
 import { ServerLiveSettings, GameServerSettings } from '../common/interfaces/settingsInterfaces';
 import { lAvailableWeather, lCampfireNone, lCampfireRemoved, lCantConsumeThis, lCleared, lHoldingPlush, lHoldingToy, lLoaded, lOnlyOnPartyIsland, lOnlyPartyLeaderCanDoThis, lOnlyPartyLeaderCanSaveHouse, lOnlySup2, lReset, lSaved, lToolboxRemoved, lToolboxRestored, lToyDoesntExist, lToyLocked } from '../common/localization/langUnsorted';
+import { AudioSprite } from '../generated/audioFiles';
 
 export interface CommandContext {
 	world: World;
@@ -775,14 +776,14 @@ export function createCommands(world: World): Command[] {
 			findEntities(client.map, e => e.type === spritebot.type || e.type === intercom.type || e.type === utilitypoleMega.type || e.type === firefly.type || e.type === bat.type || e.type === radio1.type)
 				.forEach(e => sayToAll(e, message, filterBadWords(message), MessageType.Admin, settings));
 
-			const templateObject = {
+			const templateObject: ServerNotification = {
 				id: 0,
 				sender: client,
 				name: '',
-				ponyInfo: client.pony.encryptedInfoSafe,
 				entityId: client.pony.id,
 				message,
 				flags: NotificationFlags.Ok,
+				sound: AudioSprite.EventNotificationPingAdminnotification
 			};
 
 			for (let i = 0; i < world.activeClients.clients.length; i++) {
@@ -1183,6 +1184,7 @@ export function createCommands(world: World): Command[] {
 				const id = notifications.addNotification(client, {
 					id: 0,
 					sender: client,
+					sound: AudioSprite.EventNotificationPingAdminnotification,
 					name: `Entity removal`,
 					entityId: entity.id,
 					message: `Are you sure you want to remove entity from map ${name ? name + ' ': ''}type ${type}.\nThis action is irreversable!`,
