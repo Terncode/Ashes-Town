@@ -43,7 +43,7 @@ code {
 	padding: 4px 6px;
 }
 
-.badge-dev, .badge-mod, .badge-op, .badge-admin {
+.badge-dev, .badge-devRU, .badge-mod, .badge-op, .badge-qa, .badge-admin {
 	text-transform: uppercase;
 }
 
@@ -59,6 +59,10 @@ code {
 	@include badge-variant($dev);
 }
 
+.badge-devRU {
+	@include badge-variant($devRU);
+}
+
 .badge-admin {
 	@include badge-variant($admin);
 }
@@ -69,6 +73,10 @@ code {
 
 .badge-op {
 	@include badge-variant($op);
+}
+
+.badge-qa {
+	@include badge-variant($qa);
 }
 
 .badge-forbidden {

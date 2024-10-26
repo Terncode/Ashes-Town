@@ -294,7 +294,7 @@ async function clearOrphanedIgnores() {
 }
 
 async function toggleRole(give, id, roles) {
-	if (typeof id === 'string' && id.length === 24 && ['superadmin', 'admin', 'mod', 'dev', 'op', 'eventee'].indexOf(roles) !== -1) {
+	if (typeof id === 'string' && id.length === 24 && ['superadmin', 'admin', 'mod', 'dev', 'devRU', 'op', 'qa', 'eventee'].indexOf(roles) !== -1) {
 		if (give) {
 			await db.Account.updateOne({ _id: id }, { $addToSet: { roles } }).exec();
 		} else {
@@ -303,7 +303,7 @@ async function toggleRole(give, id, roles) {
 		console.log('done');
 	} else {
 		console.log('error: usage: node cli.js --addrole <account_id> <role_name>');
-		console.log('  roles: superadmin, admin, mod, dev, op, eventee');
+		console.log('  roles: superadmin, admin, mod, dev, devru, op, qa, eventee');
 	}
 
 	process.exit();
