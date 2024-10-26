@@ -2406,6 +2406,7 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.utilitypoleElectro(x, y));
 		add(entities.utilitypoleElectroShadow(x - 1, y - 0.75));
 		add(entities.dummy2x2(x - 1, y - 1));
+		add(entities.collider2x1nofly(x - 1, y - 0.5));
 	};
 
 	// !truck road
