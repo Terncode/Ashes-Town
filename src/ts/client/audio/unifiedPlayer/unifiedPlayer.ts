@@ -134,124 +134,129 @@ export class UnifiedPlayer {
 	get stereoMode() {
 		return this.vm.audioSettings.stereoMode;
 	}
-	init() {
+	async init() {
 		// Load supported format
-		getLoadedFile<string>('audio').then(([buffer, format]) => {
+		try {
+			const [buffer, format] = await getLoadedFile<string>('audio');
 			if (buffer) {
 				const url = URL.createObjectURL(new Blob([buffer]));
-				this.load(url, format);
+				await this.load(url, format);
 			} else {
 				this._status = 'Not supported';
 				this._errorMessage = lNotSupportingAnyAudioType;
 				console.error(`This browser does not support any of "${AUDIO_FORMATS.join(', ')}" audio formats`);
 			}
-		}).catch(error => {
+		} catch (error) {
 			this._status = 'Failed';
 			this._fallbackMessage = isErrorAlike(error) ? error.message : `${error}`;
-		});
+		}
 	}
-	private load(url: string, format: string) {
+	private async load(src: string, format: string) {
 		if (this._init || this._errorMessage)
 			return;
 
 		this._init = true;
 		this._status = 'Loading';
 
-		this.initHowler(url, format)
-			.then(() => {
-				this._loaded = true;
-			});
-	}
-	private async initHowler(src: string, format: string) {
 		if (!this.channelsArray.some(e => e.ready)) {
-			await Promise.all(([
+			this.loadMusicChannel();
+
+			const channelsToLoad = [
 				{ type: 'ambient', channel: this.channels.ambient },
 				{ type: 'entities', channel: this.channels.entities },
 				{ type: 'notification',channel: this.channels.notification },
 				{ type: 'ui', channel: this.channels.ui }
-			] as { type: AudioChannelType, channel: SoundChannel<AudioData, Playable> }[]).map(({channel, type }) => {
-				const howl = new Howl({
-					src: [src],
-					format: [format],
-					sprite: audioFiles.sprite,
-					volume: this.vm.getVolumeWithMaster(type) / 100,
+			] as { type: AudioChannelType, channel: SoundChannel<AudioData, Playable> }[];
+
+			for (const { channel, type } of channelsToLoad) {
+				await this.loadChannel(src, format, channel, type).catch(e => {
+					this._fallbackMessage = isErrorAlike(e) ? e.message : 'Unknown error';
 				});
-				howl.load();
-				howl.pos(0, 0, 0);
-				return new Promise<void>((resolve, reject) => {
-					howl.once('load', () => {
-						const spriteBasedFactory: PlayableSoundFactory<AudioData, Playable> =
-						(channel, soundFile, data, onDestroy) =>
-							new PlayingSoundSprite(howl, audioFiles.sprite, channel, soundFile, onDestroy, data);
-
-						const get = () => howl.volume();
-						const set = (value: number) => {
-							const v = value / 100;
-							howl.volume(v);
-						};
-						channel.setPlayableSoundFactory(spriteBasedFactory);
-						channel.setMasterVolumeGetterSetter(get, set);
-						channel.setMuteUnmuteGetterSetter(
-							() => void howl.mute(true),
-							() => void howl.mute(false));
-						resolve();
-					});
-					howl.once('loaderror', errorID => {
-						reject(new Error(getHowlerError(errorID)));
-					});
-					howl.load();
+			}
+			this._loaded = true;
+		}
+	}
+	private loadMusicChannel() {
+		const onLoadBasedFactory: PlayableSoundFactory<AudioData, MusicSource> =
+		(channel, soundFile, data, onDestroy) => {
+			let howl = this.musicCache.get(soundFile);
+			if (howl) {
+				howl.volume(this.musicVolume);
+				const found = this.channels.music.playingSounds
+					.find(e => (e.soundFile as string) === soundFile);
+				found?.stop();
+			} else {
+				howl = new Howl({
+					src: [getUrl(`music/${soundFile}.webm`), getUrl(`music/${soundFile}.mp3`)],
+					volume: this.vm.getVolumeWithMaster('music') / 100,
+					html5: 'Audio' in window,
 				});
-			}));
+				this.musicCache.set(soundFile, howl);
+			}
+			return new PlayingSound(howl, channel, soundFile as any, onDestroy, data);
+		};
 
-			// music channel
-			const onLoadBasedFactory: PlayableSoundFactory<AudioData, MusicSource> =
-				(channel, soundFile, data, onDestroy) => {
-					let howl = this.musicCache.get(soundFile);
-					if (howl) {
-						howl.volume(this.musicVolume);
-						const found = this.channels.music.playingSounds
-							.find(e => (e.soundFile as string) === soundFile);
-						found?.stop();
-					} else {
-						howl = new Howl({
-							src: [getUrl(`music/${soundFile}.webm`), getUrl(`music/${soundFile}.mp3`)],
-							volume: this.vm.getVolumeWithMaster('music') / 100,
-							html5: 'Audio' in window,
-						});
-						this.musicCache.set(soundFile, howl);
-					}
-					return new PlayingSound(howl, channel, soundFile as any, onDestroy, data);
-				};
-
-			this.channels.music.setPlayableSoundFactory(onLoadBasedFactory);
-			const get = () => this.musicVolume / 100;
-			const throttledSet = throttle((value: number) => {
-				for (const cache of Array.from(this.musicCache)) {
-					const existing = this.channels.music.playingSounds.find(e => e.soundFile === cache[0]);
-					if (existing) {
-						if (existing.fading?.to !== 0) {
-							cache[1].volume(value);
-						}
-					} else {
+		this.channels.music.setPlayableSoundFactory(onLoadBasedFactory);
+		const get = () => this.musicVolume / 100;
+		const throttledSet = throttle((value: number) => {
+			for (const cache of Array.from(this.musicCache)) {
+				const existing = this.channels.music.playingSounds.find(e => e.soundFile === cache[0]);
+				if (existing) {
+					if (existing.fading?.to !== 0) {
 						cache[1].volume(value);
 					}
+				} else {
+					cache[1].volume(value);
 				}
-			}, 250);
-			const set = (value: number) => {
-				this.musicVolume = value;
-				throttledSet(value);
-			};
-			const mute = (value: boolean) => {
-				for (const cache of Array.from(this.musicCache)) {
-					cache[1].mute(value);
-				}
-			};
+			}
+		}, 250);
+		const set = (value: number) => {
+			this.musicVolume = value;
+			throttledSet(value);
+		};
+		const mute = (value: boolean) => {
+			for (const cache of Array.from(this.musicCache)) {
+				cache[1].mute(value);
+			}
+		};
 
-			this.channels.music.setMasterVolumeGetterSetter(get, set);
-			this.channels.music.setMuteUnmuteGetterSetter(
-				() => void mute(true),
-				() => void mute(false));
-		}
+		this.channels.music.setMasterVolumeGetterSetter(get, set);
+		this.channels.music.setMuteUnmuteGetterSetter(
+			() => void mute(true),
+			() => void mute(false));
+	}
+	private loadChannel(src: string, format: string, channel: SoundChannel<AudioData, Playable>, type: AudioChannelType) {
+		const howl = new Howl({
+			src: [src],
+			format: [format],
+			sprite: audioFiles.sprite,
+			volume: this.vm.getVolumeWithMaster(type) / 100,
+		});
+		howl.load();
+		howl.pos(0, 0, 0);
+		return new Promise<void>((resolve, reject) => {
+			howl.once('load', () => {
+				const spriteBasedFactory: PlayableSoundFactory<AudioData, Playable> =
+				(channel, soundFile, data, onDestroy) =>
+					new PlayingSoundSprite(howl, audioFiles.sprite, channel, soundFile, onDestroy, data);
+
+				const get = () => howl.volume();
+				const set = (value: number) => {
+					const v = value / 100;
+					howl.volume(v);
+				};
+				channel.setPlayableSoundFactory(spriteBasedFactory);
+				channel.setMasterVolumeGetterSetter(get, set);
+				channel.setMuteUnmuteGetterSetter(
+					() => void howl.mute(true),
+					() => void howl.mute(false));
+				resolve();
+			});
+			howl.once('loaderror', errorID => {
+				reject(new Error(getHowlerError(errorID)));
+			});
+			howl.load();
+		});
 	}
 	stopAllMusic(instant = false) {
 		for (const music of this.channels.music.playingSounds) {

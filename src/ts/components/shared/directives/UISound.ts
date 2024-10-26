@@ -1,7 +1,7 @@
 import { Directive, HostListener, Input } from '@angular/core';
 import { Playable } from '../../../common/interfaces/interfaces';
 import { PonyTownGame } from '../../../client/game';
-import { AudioEngine } from '../../../client/audio/audioEngine';
+import { AudioEngine } from '../../services/audioEngine';
 
 @Directive({
 	selector: '[sound]'

@@ -20,9 +20,9 @@ import { BsModalRef, BsModalService, ModalOptions } from 'ngx-bootstrap/modal';
 import { UserInput } from '../../../client/input/input';
 import { saveAs } from '../../../client/saveAs';
 import { Tabset } from '../tabset/tabset';
-import { AudioEngine } from '../../../client/audio/audioEngine';
 import { AudioChannelType } from '../../../client/interfaces';
 import { VolumeManager } from '../../../client/audio/volumeManager';
+import { AudioEngine } from '../../services/audioEngine';
 
 class ObservableVolumeControl {
 	constructor(
@@ -62,9 +62,12 @@ function createAudioObservers(audioEngine: AudioEngine, vm: VolumeManager) {
 		['notification', lang.lNotificationVolume],
 		['ui', lang.lUIVolume]
 	];
+	if (!audioEngine.ready) {
+		return [];
+	}
 
-	const s = audioEngine.spritePlayer;
-	const c = (type: AudioChannelType) => audioEngine.spritePlayer.getChannel(type);
+	const s = audioEngine.unifiedPlayer!;
+	const c = (type: AudioChannelType) => audioEngine.unifiedPlayer!.getChannel(type);
 	const channels = channelType.map(([s, index]) =>
 		new ObservableVolumeControl(s, index,
 				 () => vm.getVolume(s), v => vm.setVolume(s, v), () => c(s).isPlayingAnything, 50));
@@ -105,7 +108,7 @@ export class SettingsModal implements OnInit, OnDestroy {
 	readonly keybindsIcon = faKeyboard;
 	readonly audioIcon = faVolumeDown;
 	readonly languages = languages;
-	readonly volumeControls= createAudioObservers(this.audio, this.vh);
+	readonly volumeControls = createAudioObservers(this.audio, this.vh);
 	modalRef?: BsModalRef;
 	language: Lang = this.languages[0];
 	@Output() close = new EventEmitter();
@@ -153,7 +156,7 @@ export class SettingsModal implements OnInit, OnDestroy {
 		return isChatlogRangeUnlimited(range) ? this.getLang(lang.lEntireScreen) : `${range} ${this.getLang(lang.lTiles)}`;
 	}
 	get musicTrack() {
-		return this.audio.spritePlayer.channels.music.playingSounds.find(e => !e.fadingVolume())?.soundFile;
+		return this.audio.unifiedPlayer?.channels.music.playingSounds.find(e => !e.fadingVolume())?.soundFile;
 	}
 	get graphicsQualityText() {
 		if (!this.game.webgl || (this.browser.graphicsQuality === undefined)) {
@@ -193,7 +196,7 @@ export class SettingsModal implements OnInit, OnDestroy {
 		return this.game.audioEngine;
 	}
 	get vh() {
-		return this.audio.volumeManager;
+		return this.audio.volumeManager!;
 	}
 	getSliderColor(value: boolean) {
 		return value ? '#f3e5ab' : '';

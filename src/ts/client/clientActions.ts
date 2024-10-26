@@ -34,7 +34,7 @@ import { decodeParty } from '../common/encoders/partyDecoder';
 import { updateParty } from './partyUtils';
 import { PONY_INFO_KEY, SECOND, tileHeight, tileWidth } from '../common/constants';
 import { audioMap, AudioSprite } from '../generated/audioFiles';
-import { enumToPlayable } from './audio/audioEngine';
+import { enumToPlayable } from './audio/audioUtils';
 
 function findPonyById(map: WorldMap, id: number) {
 	const entity = findEntityById(map, id);
