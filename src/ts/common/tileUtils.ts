@@ -809,6 +809,8 @@ export function initializeTileHeightmaps() {
 	createTileHeightMaps(sprites.dirt_stone_cave_height_map, TileTypeNumber.Grass, 0.2, 0);
 	createTileHeightMaps(sprites.sewer_water_heightmap, TileTypeNumber.SewerWater, PONY_IN_WATER_HEIGHT, 0);
 	createTileHeightMaps(sprites.sewer_water_heightmap, TileTypeNumber.StableWater, PONY_IN_WATER_HEIGHT, 0);
+	createTileHeightMaps(sprites.dirt_n_road_deep_heightmap, TileTypeNumber.DeepDirt, -0.2, 0);
+	createTileHeightMaps(sprites.dirt_n_road_deep_heightmap, TileTypeNumber.DeepRoad, -0.2, 0);
 }
 
 export const waterHeight = WATER_HEIGHT.map(toWorldZ);
@@ -842,6 +844,8 @@ export function getTileHeight(
 	if (
 		typeNumber === TileTypeNumber.Ice ||
 		typeNumber === TileTypeNumber.Water ||
+		typeNumber === TileTypeNumber.DeepDirt ||
+		typeNumber === TileTypeNumber.DeepRoad ||
 		(mapType === MapType.Cave && tileType === TileType.Grass)
 	) {
 		const heightMaps = tileHeightMaps.get(tileIndex);
