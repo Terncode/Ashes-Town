@@ -374,7 +374,7 @@ const masksThatDoNotCoverMouth = [6, 7, 17];
 const headAMasksThatCoverMouth = [24, 33, 35, 40, 43, 54, 55, 56, 57, 58, 62];
 const maneTypeCase0 = [4, 14, 24];
 const maneTypeCase1 = [1, 2, 11, 17, 18, 23];
-const maneTypeCase3 = [0, 16, 33, 34];
+const maneTypeCase3 = [0, 16];
 const maneTypeCase4 = [20, 21, 26, 29, 35, 36, 38, 40, 45, 46];
 const maneTypeCase5 = [22, 25];
 const transformCache = new Map<number, Float32Array>();
@@ -996,6 +996,8 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	}
 	const behindToyTypes = [41, 42, 43];
 	const pumpkinToyTypes = [41, 42];
+	const cockatriceToyTypes = [49, 50];
+	const skullToyTypes = [51, 52, 53, 54, 55];
 	//0
 	if (includes(maneTypeCase0, info.mane?.type) && includes(behindToyTypes, options.toy) && !hasNoEarHatAccessory) {
 		extraY = 0;
@@ -1006,7 +1008,8 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	}
 	//5
 	if (includes(maneTypeCase3, info.mane?.type) && includes(behindToyTypes, options.toy) && !hasNoEarHatAccessory) {
-		extraY = 5;
+		extraX = -1;
+		extraY = 6;
 	}
 	//special
 	if (info.mane?.type === 12 && options.toy === 43 && !hasNoEarHatAccessory) { //bloodwing
@@ -1043,6 +1046,18 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	if (info.mane?.type === 25 && includes(pumpkinToyTypes, options.toy) && !hasNoEarHatAccessory) { //bloodwing
 		extraY = 1;
 	}
+	if (includes(maneTypeCase3, info.mane?.type) && includes(cockatriceToyTypes, options.toy) && !hasNoEarHatAccessory) { //bloodwing
+		extraX = -5;
+		extraY = 2;
+	}
+	if (!includes(maneTypeCase3, info.mane?.type) && includes(cockatriceToyTypes, options.toy) && !hasNoEarHatAccessory) { //bloodwing
+		extraX = 0;
+		extraY = 0;
+	}
+	if (includes(maneTypeCase3, info.mane?.type) && includes(skullToyTypes, options.toy) && !hasNoEarHatAccessory) { //bloodwing
+		extraX = -1;
+		extraY = 4;
+	}
 	//const toyType = info.extraAccessory ? info.extraAccessory.type : -1;
 
 	if (toy !== undefined) {
@@ -1050,7 +1065,6 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	} else if (options.extra && draw(options, NoDraw.Behind)) {
 		drawSet(batch, sprites.extraAccessoriesBehind, info.extraAccessory, extraX, extraY, WHITE);
 	}
-
 
 	let shouldDrawMouthAfterGun = true;
 
@@ -1369,7 +1383,7 @@ function drawMuzzleFlashes(batch: Batch, muzzleFlashes: MuzzleFlash[], x: number
 	}
 }
 
-const behindToyTypes = [41, 42, 43];
+const behindToyTypes = [41, 42, 43, 49, 50, 51, 52, 53, 54, 55];
 const headAccessoriesCoveringEars = [21, 22, 23, 24, 25, 30, 31, 32, 33, 34, 35, 36, 37, 38, 40, 41, 53, 54, 55, 56, 57, 57, 59, 60, 61, 62];
 function shouldDrawToyBehind(toy: number, headAccessoriesType?: number) {
 	if (includes(behindToyTypes, toy)) {
