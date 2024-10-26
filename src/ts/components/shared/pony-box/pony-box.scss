@@ -52,6 +52,10 @@
 		color: #3b2f1a;
 	}
 
+	&.tag-qa {
+		background: $qa;
+	}
+
 	&.tag-sup1 {
 		background: $supporter-1;
 	}

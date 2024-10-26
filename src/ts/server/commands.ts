@@ -571,13 +571,6 @@ export function createCommands(world: World): Command[] {
 			const { x, y } = getSpawnTarget(client.map, message);
 			teleportTo(client, x, y);
 		}),
-		command(['tp'], '/tp <location> | <x> <y> - teleport to location', 'mod', (_context, client, message) => {
-			if (client.frozen) {
-				return saySystem(client, 'This command has been blocked by extraterrestrial force');
-			}
-			const { x, y } = getSpawnTarget(client.map, message);
-			teleportTo(client, x, y);
-		}),
 
 		//command(['afk'], 'AFK', '', ({ }, client, message) => {
 		//	playerSleep(client.pony, message), holdItem(client.pony, getEntityType('apple'));

@@ -37,6 +37,7 @@ export const WHISPER_COLOR = 0xffa1dfff;
 export const FRIENDS_COLOR = 0x71ff7fff;
 export const OUT_OF_CHARACTER_COLOR = 0x3bff3bff;
 export const OPERATOR_COLOR = OUT_OF_CHARACTER_COLOR;
+export const QA_COLOR = 0x3ba7ffff;
 
 export const SUPPORTER1_COLOR = SUPPORTER_COLOR;
 export const SUPPORTER2_COLOR = 0xffa32bff;

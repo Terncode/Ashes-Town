@@ -30,6 +30,14 @@ export function isDev(account: AccountRoles): boolean {
 	return hasRole(account, 'dev');
 }
 
+export function isDevRU(account: AccountRoles): boolean {
+	return hasRole(account, 'devRU');
+}
+
+export function isQA(account: AccountRoles): boolean {
+	return hasRole(account, 'qa');
+}
+
 export function getModState(account: AccountRoles): RoleState {
 	if (hasRole(account, 'superadmin')) {
 		return RoleState.SuperAdmin;
@@ -50,7 +58,7 @@ export function meetsRequirement(account: AccountSupporter, req: string | undefi
 
 function meetsSupporterRequirement(account: AccountSupporter, req: string): boolean {
 	const level = account.supporter || -0xF;
-	const modOrDev = isMod(account) || isDev(account);
+	const modOrDev = isMod(account) || isDev(account) || isDevRU(account);
 
 	if (req === 'inv') {
 		return modOrDev || level >= 1 || !!account.supporterInvited;
@@ -84,7 +92,7 @@ export function getCharacterLimit(account: AccountSupporter) {
 }
 
 export function getSupporterInviteLimit(account: AccountSupporter) {
-	if (isMod(account) || isDev(account)) {
+	if (isMod(account) || isDev(account) || isDevRU(account)) {
 		return 100;
 	} else {
 		switch (account.supporter) {
