@@ -90,6 +90,72 @@ export function getMusicTracks(mapType: MapType, season: Season, holiday: Holida
 	return (tracks[mapType] ? tracks[mapType]() : defaultTracks) as MusicSource[];
 }
 
+export function getAmbientTracks(_season: Season, __holiday: Holiday, map: MapType, weather: Weather): AudioSprite[] {
+	switch (map) {
+		case MapType.Island:
+			return [
+				...(weather === Weather.None ? [
+					AudioSprite.AmbientMainAmbience,
+				] : []),
+				...(weather === Weather.Snow ? [
+					AudioSprite.AmbientMainAmbience,
+				] : []),
+				...(weather === Weather.AutumnWind ? [
+					AudioSprite.AmbientLightbreeze,
+				] : []),
+				...(weather === Weather.RadStorm ? [
+					AudioSprite.AmbientRadstorm,
+				] : []),
+				...(weather === Weather.Rain ? [
+					AudioSprite.AmbientRain,
+				] : []),
+			];
+		case MapType.House:
+			return [
+				AudioSprite.AmbientInsideAmbience,
+			];
+
+		case MapType.Cave:
+			return [
+				AudioSprite.AmbientCaveAmbience,
+			];
+		case MapType.Stable:
+			return [
+				AudioSprite.AmbientStableAmbience,
+			];
+		case MapType.Sewers:
+			return [
+				AudioSprite.AmbientSewersAmbience,
+				AudioSprite.AmbientSewersAmbience2,
+			];
+		case MapType.Interior:
+		case MapType.Saloon:
+			return [
+				...(weather !== Weather.Rain ? [
+					AudioSprite.AmbientInsideAmbience,
+				] : []),
+				...(weather === Weather.Rain ? [
+					AudioSprite.AmbientMuffledRain,
+				] : [])
+			];
+		default:
+			return [
+				...((weather === Weather.None || weather === Weather.Snow) ? [
+					AudioSprite.AmbientMainAmbience,
+				] : []),
+				...(weather === Weather.AutumnWind ? [
+					AudioSprite.AmbientLightbreeze,
+				] : []),
+				...(weather === Weather.Rain ? [
+					AudioSprite.AmbientRain,
+				] : []),
+				...(weather === Weather.RadStorm ? [
+					AudioSprite.AmbientRadstorm,
+				] : []),
+			];
+	}
+}
+
 export function enumToPlayable(sprite: AudioSprite) {
 	const file = audioMap.get(sprite);
 	if (!file) {
@@ -103,6 +169,7 @@ export class AudioEngine {
 	spritePlayer: UnifiedPlayer;
 	volumeManager: VolumeManager;
 	musicShuffler?: ShuffleAvoidLastItem<MusicSource>;
+	ambientShuffler?: ShuffleAvoidLastItem<Playable>;
 
 	private mapType?: MapType;
 	private weather?: Weather;
@@ -173,22 +240,46 @@ export class AudioEngine {
 		this.entityNoise.clear();
 	}
 	update() {
+		if (!this.spritePlayer.loaded) return;
+
 		this.spritePlayer.update();
 		if (this.game.__player) {
 			if (this.isGameStateChanged) {
 				this.updateGameState();
+
 				this.spritePlayer.stopAllMusic(true);
 				const music = getMusicTracks(this.mapType!, this.season!, this.holiday!, this.weather!);
 
 				this.musicShuffler = music.length ? new ShuffleAvoidLastItem(music) : undefined;
+				this.nextMusicTrack(false);
+
+				const ambient = getAmbientTracks(this.season!, this.holiday!, this.mapType!, this.weather!);
+				this.ambientShuffler = ambient.length ?
+					new ShuffleAvoidLastItem(ambient.map(e => audioMap.get(e) as Playable)) : undefined;
+
+				this.nextAmbientTrack();
+			} else  {
 				if (this.musicShuffler) {
-					this.nextMusicTrack(false);
+					const playing = this.spritePlayer.channels.music.playingSounds;
+					if (!playing.length || (playing.length === 1 && playing.find(e => e.fading?.to === 0))) {
+						this.nextMusicTrack(false);
+					}
 				}
-			} else if (this.musicShuffler) {
-				const playing = this.spritePlayer.channels.music.playingSounds;
-				if (!playing.length || (playing.length === 1 && playing.find(e => e.fading?.to === 0))) {
-					this.nextMusicTrack(false);
+				if (this.ambientShuffler) {
+					const playing = this.spritePlayer.channels.ambient.playingSounds;
+					if (!playing.length) {
+						this.nextAmbientTrack();
+					}
 				}
+			}
+		}
+	}
+	private nextAmbientTrack() {
+		if (this.ambientShuffler) {
+			this.spritePlayer.channels.ambient.playingSounds.forEach(e => e.stop());
+			const player =this.spritePlayer.playAmbient(this.ambientShuffler.next());
+			if (player && this.ambientShuffler.length === 1) {
+				player.setLoop(true);
 			}
 		}
 	}

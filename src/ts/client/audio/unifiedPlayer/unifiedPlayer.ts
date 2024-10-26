@@ -96,6 +96,8 @@ export class UnifiedPlayer {
 	private _errorMessage: number | undefined;
 	private _fallbackMessage: string | undefined;
 
+	private _loaded = false;
+
 	constructor(private game: PonyTownGame, private vm: VolumeManager) {
 		this.channelsArray = Object.values(this.channels);
 		this.musicVolume = vm.audioSettings.music / 100;
@@ -155,7 +157,10 @@ export class UnifiedPlayer {
 		this._init = true;
 		this._status = 'Loading';
 
-		this.initHowler(url, format);
+		this.initHowler(url, format)
+			.then(() => {
+				this._loaded = true;
+			});
 	}
 	private async initHowler(src: string, format: string) {
 		if (!this.channelsArray.some(e => e.ready)) {
@@ -387,7 +392,9 @@ export class UnifiedPlayer {
 	getChannel(type: AudioChannelType) {
 		return (this.channels as any)[type] as SoundChannel<AudioData, MusicSource>;
 	}
-
+	get loaded() {
+		return this._loaded;
+	}
 	__getDebug() {
 		return this.channelsArray.map(e => e.playingSounds.map(e => e)).flat();
 	}

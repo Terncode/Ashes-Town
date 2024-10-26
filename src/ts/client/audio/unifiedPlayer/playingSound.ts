@@ -33,6 +33,9 @@ export class PlayingSound<T = undefined> {
 
 	private destroy() {
 		if (this.destroyed) return;
+		if (this.playing) {
+			this.stop();
+		}
 		this.onDestroy();
 		PlayingSound.END_EVENTS.forEach(event => {
 			this.howl.off(event, this.onEnd, this.id);
@@ -55,7 +58,9 @@ export class PlayingSound<T = undefined> {
 
 	private onEnd = (id: number) => {
 		if (id === this.id) {
-			this.destroy();
+			if (!this.playing) {
+				this.destroy();
+			}
 		}
 	};
 	get timestamp() {
