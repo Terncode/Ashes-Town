@@ -455,15 +455,22 @@ export const lAudioFocusLoss = DefinedLocalization.define({
 	//ru: '',
 });
 
-
-export const lAudioFocusLossMuteAll = DefinedLocalization.define({
-	default: 'Mute all sounds',
+export const lMuteAll = DefinedLocalization.define({
+	default: 'Mute everything',
 	//ru: '',
 });
 
-
-export const lAudioFocusLossMuteAllExceptMusic = DefinedLocalization.define({
-	default: 'Mute all, Keep music',
+export const lMuteAllKeepMusic = DefinedLocalization.define({
+	default: 'Keep music',
 	//ru: '',
 });
 
+export const lMuteAllKeepNotifications = DefinedLocalization.define({
+	default: 'Keep notifications',
+	//ru: '',
+});
+
+export const lMuteAllKeepNotificationsAndMusic = DefinedLocalization.define({
+	default: 'Keep notification and music'
+	//ru: '',
+});

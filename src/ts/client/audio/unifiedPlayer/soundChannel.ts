@@ -16,6 +16,9 @@ export class SoundChannel<TBase, T = string> {
 		return !!this.playableSoundFactory;
 	}
 
+	mute = () => {};
+	unmute = () => {};
+
 	setPlayableSoundFactory<D>(playableSoundFactory: PlayableSoundFactory<TBase, T, D>) {
 		this.playableSoundFactory = playableSoundFactory;
 	}
@@ -23,6 +26,10 @@ export class SoundChannel<TBase, T = string> {
 	setMasterVolumeGetterSetter(get: () => number, set: (value: number) => void) {
 		this.volumeGet = get;
 		this.volumeSet = set;
+	}
+	setMuteUnmuteGetterSetter(mute: () => void, unmute: () => void) {
+		this.mute = mute;
+		this.unmute = unmute;
 	}
 	play<D extends TBase>(soundFile: T, data: D): (undefined | PlayingSound<D> |
 		(D extends PlayingSound<D> ? D : never)) {

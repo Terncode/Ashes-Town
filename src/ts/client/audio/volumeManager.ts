@@ -29,7 +29,7 @@ export class VolumeManager {
 				notification: 75,
 				entities: 50,
 				stereoMode: AudioStereoMode.OnCamera,
-				onFocusLoss: AudioOnFocusLoss.MuteAll
+				onFocusLoss: AudioOnFocusLoss.MuteAllKeepNotificationsAndMusic
 			};
 			settings.saveBrowserSettings();
 		}

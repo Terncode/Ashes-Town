@@ -78,6 +78,7 @@ import { isCollidingPathFinder } from '../common/region';
 import { Season, Holiday, MapType } from '../common/interfaces/commonInterfaces';
 import { mockPaletteManager } from '../common/paletteManager';
 import { AudioEngine } from './audio/audioEngine';
+import { VisibilityChange } from '../components/services/visibilityChange';
 const { normalSpriteSheet, paletteSpriteSheet,  defaultPalette } = sprites;
 
 interface Minimap {
@@ -329,14 +330,16 @@ export class PonyTownGame implements Game {
 	mapEditing: MapEditing;
 	placeEntity = 0;
 	placeTile = 0;
-	audioEngine = new AudioEngine(this);
+	audioEngine: AudioEngine;
 	constructor(
 		private storage: StorageService,
 		public settings: SettingsService,
 		public __model: Model,
 		private errorReporter: ErrorReporter,
 		private zone: NgZone,
+		visibilityChange: VisibilityChange
 	) {
+		this.audioEngine = new AudioEngine(this, visibilityChange);
 		const loadAudio = () => this.audioEngine.spritePlayer.init();
 		if (__model.__account) {
 			loadAudio();

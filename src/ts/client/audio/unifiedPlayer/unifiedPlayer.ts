@@ -186,6 +186,9 @@ export class UnifiedPlayer {
 						};
 						channel.setPlayableSoundFactory(spriteBasedFactory);
 						channel.setMasterVolumeGetterSetter(get, set);
+						channel.setMuteUnmuteGetterSetter(
+							() => void howl.mute(true),
+							() => void howl.mute(false));
 						resolve();
 					});
 					howl.once('loaderror', errorID => {
@@ -233,7 +236,16 @@ export class UnifiedPlayer {
 				this.musicVolume = value;
 				throttledSet(value);
 			};
+			const mute = (value: boolean) => {
+				for (const cache of Array.from(this.musicCache)) {
+					cache[1].mute(value);
+				}
+			};
+
 			this.channels.music.setMasterVolumeGetterSetter(get, set);
+			this.channels.music.setMuteUnmuteGetterSetter(
+				() => void mute(true),
+				() => void mute(false));
 		}
 	}
 	stopAllMusic(instant = false) {

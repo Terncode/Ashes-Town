@@ -1,7 +1,8 @@
 import { Holiday, MapType, Season, Weather } from '../../common/interfaces/commonInterfaces';
-import { AudioPoint, MusicSource, Playable } from '../../common/interfaces/interfaces';
+import { AudioOnFocusLoss, AudioPoint, MusicSource, Playable } from '../../common/interfaces/interfaces';
 import { ShuffleAvoidLastItem } from '../../common/utilClasses';
 import { attachDebugMethod } from '../../common/utils';
+import { VisibilityChange } from '../../components/services/visibilityChange';
 import { audioFiles, audioMap, AudioSprite } from '../../generated/audioFiles';
 import { PonyTownGame } from '../game';
 import { AudioChannelType } from '../interfaces';
@@ -108,11 +109,49 @@ export class AudioEngine {
 	private season?: Season;
 	private holiday?: Holiday;
 
-	constructor(private game: PonyTownGame) {
+	constructor(private game: PonyTownGame, visibilityChange: VisibilityChange) {
 		this.volumeManager = new VolumeManager(game.settings);
 		this.spritePlayer = new UnifiedPlayer(game, this.volumeManager);
 		this.entityNoise = new EntityNoise(game, this.spritePlayer);
 		attachDebugMethod('audioEngine', this);
+		visibilityChange.onFocusLost.subscribe(hidden => {
+			const chl = this.spritePlayer.channels;
+			if (hidden) {
+				switch (this.volumeManager.audioSettings.onFocusLoss) {
+					case AudioOnFocusLoss.MuteAll:
+						chl.music.mute();
+						chl.ambient.mute();
+						chl.notification.mute();
+						chl.entities.mute();
+						chl.ui.mute();
+						break;
+					case AudioOnFocusLoss.MuteAllKeepMusic:
+						chl.ambient.mute();
+						chl.notification.mute();
+						chl.entities.mute();
+						chl.ui.mute();
+						break;
+					case AudioOnFocusLoss.MuteAllKeepNotifications:
+						chl.music.mute();
+						chl.ambient.mute();
+						chl.entities.mute();
+						chl.ui.mute();
+						break;
+					case AudioOnFocusLoss.MuteAllKeepNotificationsAndMusic:
+						chl.ambient.mute();
+						chl.entities.mute();
+						chl.ui.mute();
+						break;
+				}
+			} else {
+				chl.music.unmute();
+				chl.ambient.unmute();
+				chl.notification.unmute();
+				chl.entities.unmute();
+				chl.ui.unmute();
+			}
+		});
+
 	}
 	playStatic(soundFile: Playable, volume?: number) {
 		return this.spritePlayer.playStatic(soundFile, volume);
