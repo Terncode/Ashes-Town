@@ -365,7 +365,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		add(entities.halloweenBannerBatsTall(44.5, 29));
 		add(entities.halloweenBannerJackosTall(55.5625, 29));
 		add(entities.jackoOn(35.094, 14.583));
-		add(entities.jackoOn(45.375, 75.375));
+		add(entities.jackoOn(45.375, 74.706));
 		add(setOverrideZ(entities.jackoOnNoCollider(17, 72), 89));
 		add(setOverrideZ(entities.jackoOnNoCollider(39.188, 40.625), 59));
 		add(setOverrideZ(entities.jackoOnNoCollider(41.688, 16), 90));
