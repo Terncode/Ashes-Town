@@ -233,7 +233,7 @@ ng-template(#keybindingModal)
 				.dropdown-item.dropdown-item-static.item.mb-1(*ngFor="let volume of volumeControls")
 					a((click)="volume.toggle(volume.value)" [title]="getToggleTitle(volume.type)")
 						fa-icon([icon]="getSpeakerIcon(volume.value)" [fixedWidth]="true")
-					slider-bar([(value)]="volume.value" [step]="1" [sliderColor]="getSliderColor(volume.playing)")
+					slider-bar([(value)]="volume.value" [step]="1")
 					.text-muted.text-right( style="margin-top: -5px;")
 						small
 							| {{ volume.name }}

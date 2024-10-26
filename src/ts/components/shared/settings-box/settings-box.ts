@@ -125,6 +125,12 @@ export class SettingsBox implements OnInit, OnDestroy {
 		this.openModal(this.settingsModal);
 		this.dropdown.close();
 	}
+	toggleMasterVolume() {
+		this.game.audioEngine.volumeManager?.toggleMute('master');
+	}
+	toggleMusicVolume() {
+		this.game.audioEngine.volumeManager?.toggleMute('music');
+	}
 	openAudioSettings() {
 		this.modalRef = this.modalService.show(this.settingsModal, { ignoreBackdropClick: true, initialState: 'audio' });
 		this.dropdown.close();
