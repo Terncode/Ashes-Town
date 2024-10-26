@@ -1366,6 +1366,12 @@ export function drawHead(
 		drawSet(batch, sprites.ears, info.ears, x, y, WHITE);
 	}
 
+	if (frontEarAccessory && draw(options, NoDraw.Front) && draw(options, NoDraw.CloseEar) && !(isEarAccessoryFixFloppy && isEarFloppy) && !options.noEars && !hasNoEarMaskAccessory && (hasHideableEars && earsShown) && !hasForceNoEarHatAccessory) {
+		drawSet(batch, sprites.earAccessories, info.earAccessory, x + earAccessoryOffset.x, y + earAccessoryOffset.y, WHITE);
+	} else if (frontEarAccessory && draw(options, NoDraw.Front) && draw(options, NoDraw.CloseEar) && (isEarFloppy && isEarAccessoryFixFloppy) && !options.noEars && !hasNoEarMaskAccessory && (hasHideableEars && earsShown) && !hasForceNoEarHatAccessory) { //not `else if` as it still checks other flags
+		drawSet(batch, sprites.earAccessories, info.earAccessory, x + earAccessoryOffset.x, y + earAccessoryOffset.y + 2, WHITE);
+	}
+
 	if (headAccessory && hasHideableEars && earsShown) {
 		drawTypePattern(
 			batch, sprites.headAccessoriesEarsMask, headAccessory.type, headAccessory.pattern,
