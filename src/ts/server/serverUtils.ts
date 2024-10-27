@@ -16,6 +16,8 @@ import { InternalGameServerState } from '../common/interfaces/apisInterfaces';
 import { IAccount, ICharacter, IAuth } from '../common/interfaces/dbInterfaces';
 import { SubscriptionLike } from 'rxjs';
 import { globalReporter } from './reporter';
+import { REGION_SIZE } from '../common/constants';
+import { getRegionGlobal } from '../common/region';
 
 export function tokenService(socket: Server): TokenService {
 	return {
@@ -461,4 +463,25 @@ export function createDeferSubscription(fn: () => Promise<SubscriptionLike>): Su
 	});
 
 	return returnabled;
+}
+
+export function getClientsInDistance(map: ServerMap, x: number, y: number, distTiles: number, onClient: (client: IClient) => void) {
+	const alreadyUsed = new Set<IClient>();
+	for (const region of getRegionsInRadius(map, x, y, distTiles)) {
+		for (let j = 0; j < region.subClients.length; j++) {
+			const client = region.subClients[j];
+			if (!alreadyUsed.has(client)) {
+				onClient(client);
+				alreadyUsed.add(client);
+			}
+		}
+	}
+}
+
+export function* getRegionsInRadius(map: ServerMap, x: number, y: number, distTiles: number) {
+	for (let xi = x - distTiles; xi <= x + distTiles; xi += REGION_SIZE) {
+		for (let yi = y - distTiles; yi <= y + distTiles; yi += REGION_SIZE) {
+			yield getRegionGlobal(map, xi, yi);
+		}
+	}
 }

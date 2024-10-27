@@ -480,8 +480,11 @@ export class ClientActions extends ClientActionsTemplate {
 			//removeEntity(this.game.map, entity);
 		}
 	}
-	sound(sprite: AudioSprite, audioType: AudioType, volume: number, x: number, y: number, distance: number) {
+	sound(sprite: AudioSprite, audioType: AudioType, volume?: number, x?: number, y?: number, distance?: number) {
 		const playable = enumToPlayable(sprite);
+		volume ||= undefined;
+		distance ||= undefined;
+
 		switch (audioType) {
 			case AudioType.UI:
 				this.game.audioEngine.playUI(playable);
@@ -493,7 +496,8 @@ export class ClientActions extends ClientActionsTemplate {
 				this.game.audioEngine.playStatic(playable, volume);
 				break;
 			case AudioType.Position:
-				this.game.audioEngine.playOnPos(playable, { x: x / tileWidth, y: y / tileHeight, distance }, volume);
+				this.game.audioEngine.playOnPos(playable, 
+					{ x: x! / tileWidth, y: y! / tileHeight, distance: distance! }, volume || undefined);
 				break;
 			default:
 				throw new Error('Not supported playable');
