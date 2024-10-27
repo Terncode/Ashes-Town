@@ -436,41 +436,41 @@ export const lUIVolume = DefinedLocalization.define({
 
 export const lAudioStereoMode = DefinedLocalization.define({
 	default: 'Stereo mode',
-	//ru: '',
+	ru: 'Стерео режим',
 });
 
 export const lAudioStereoOnPlayer = DefinedLocalization.define({
 	default: 'On player',
-	//ru: '',
+	ru: 'Игрок',
 });
 
 
 export const lAudioStereoOnCamera = DefinedLocalization.define({
 	default: 'On camera',
-	//ru: '',
+	ru: 'Камера',
 });
 
 export const lAudioFocusLoss = DefinedLocalization.define({
-	default: 'On foucs page focus lost do',
-	//ru: '',
+	default: 'On foucs lost do',
+	ru: 'При потере фокуса',
 });
 
 export const lMuteAll = DefinedLocalization.define({
 	default: 'Mute everything',
-	//ru: '',
+	ru: 'Заглушить всё',
 });
 
 export const lMuteAllKeepMusic = DefinedLocalization.define({
 	default: 'Keep music',
-	//ru: '',
+	ru: 'Не отключать музыку',
 });
 
 export const lMuteAllKeepNotifications = DefinedLocalization.define({
 	default: 'Keep notifications',
-	//ru: '',
+	ru: 'Не отключать уведомления',
 });
 
 export const lMuteAllKeepNotificationsAndMusic = DefinedLocalization.define({
-	default: 'Keep notification and music'
-	//ru: '',
+	default: 'Keep notification and music',
+	ru: 'Не отключать уведомления и музыку',
 });
