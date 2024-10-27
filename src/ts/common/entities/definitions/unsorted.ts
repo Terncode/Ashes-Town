@@ -1999,8 +1999,10 @@ export const buildingMotelRailMiddle = doodad(n('buildingMotelRailMiddle'), spri
 export const buildingMotelRailRight = doodad(n('buildingMotelRailRight'), sprites.building_motel_railRight, 0, 16, 0);
 export const buildingMotelRail4 = doodad(n('buildingMotelRail4'), sprites.building_motel_rail3, 0, 28, 0);
 
-export const buildingMotelFloorLeft = doodad(n('buildingMotelFloorLeft'), sprites.building_motel_floorLeft, 0, -6, 0);
-export const buildingMotelFloorMiddle = doodad(n('buildingMotelFloorMiddle'), sprites.building_motel_floorMid, 0, -6, 0);
+export const buildingMotelFloorLeft = doodad(n('buildingMotelFloorLeft'), sprites.building_motel_floorLeft, 
+	0, -6, 0, mixWalkableFlags(WalkableState.Stone));
+export const buildingMotelFloorMiddle = doodad(n('buildingMotelFloorMiddle'),
+	sprites.building_motel_floorMid, 0, -6, 0, mixWalkableFlags(WalkableState.Stone));
 
 export const buildingMotelBase = doodad(n('buildingMotelBase'), sprites.building_motel_base, 105, 70, 0,
 	mixColliders(
@@ -2011,6 +2013,7 @@ export const buildingMotelBase = doodad(n('buildingMotelBase'), sprites.building
 		collider(82, 10, 45, 55, true, true),
 		collider(-103, 43, 39, 58, true, true),
 	),
+	mixWalkableFlags(WalkableState.Stone)
 );
 
 export const buildingMotelSignName1 = registerMix(n('buildingMotelSignName1'),
