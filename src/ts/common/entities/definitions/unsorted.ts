@@ -541,14 +541,12 @@ export const utilitypoleLampShadow = registerMix(n('utilitypoleLampShadow'), mix
 //aaaa
 export const utilitypoleLamp = registerMix(n('utilitypoleLamp'),
 	mixDraw(sprites.utility_lamp, 7, 98, 0),
-	utilitypoleCollider,
 	mixOrder(2));
 
 export const utilitypoleLampLit = registerMix(n('utilitypoleLampLit'),
 	mixDraw(sprites.utility_lamp, 7, 98, 0),
 	mixLightSprite(sprites.light_lamp, 0xffffd2ff, 7, 98),
 	mixLight(0xffffd2ff, 0, -30, 250, 250),
-	utilitypoleCollider,
 	mixOrder(2));
 
 export const polebroken = doodad(n('polebroken'), sprites.utility_broken,31, 111, 0, mixColliderRounded(-29, -2, 53, 7, 4));

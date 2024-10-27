@@ -5,6 +5,7 @@ import { Suspicious} from './interfaces/adminInterfaces';
 import { parseColorFast } from './color';
 import { AuthBase } from './interfaces/dbInterfaces';
 import { GeneralSettings, GameServerSettings } from './interfaces/settingsInterfaces';
+import { createRegexUtils } from './regexUtils';
 
 // suspicious
 
@@ -149,50 +150,61 @@ function comparePonyInfoFields(a: any, b: any): boolean {
 	}
 }
 
-// forbidden messages
-const forbiddenMessageFilter = [
-	/f[ae]nt[ae]sy *.? *t..n/i,
-	/ф[аэе]нт[ае][зс]и *.? *т..н/i,
-	/д[её]рг[ёеу]н/i,
-	/д[её]рганс?[ т]/i,
-	/д ?[её] ?р ?г ?[у] ?н/i,
-	/d[еeu*]rg[eua]n/i,
-	/d ?e ?r ?g ?u ?n/i,
-	/forgott?enho.+?me/i, // dergun new domain
-	/[з|3][о|0][м|m][б|b|6][и|n|1|i][л|п|n|1|i|l][е|e|э|3]/i,
-	/[з|3][о|0][м|m][б|b|6][и|n|1|i][e|е|3][л|п|n|1|i|l][е|e|э|3]/i,
-	/[з|3][о|0][м|m][б|b|6][и|n|1|i][e|е|3][т|t|7][o|о|0|а|a|4]/i,
-	/[з|3][о|0][м|m][б|b|6][и|n|1|i][т|t|7][o|о|0|а|a|4]б/i,
-	/[н|h|n|п][ю|ь|b]ю\s?[n|п][e|е|3]/i,
-	/[н|h|n|п]ю\s?[n|п][e|е|3]/i,
-	/[н|h|n|п][e|е|3][w|ш]\s?[р|p][e|е|3][г|g|9|6]a/i,
-	/[н|h|n|п][ю|ь|b]ю[-|—][n|п][e|е|3]/i,
-	/[н|h|n|п]ю[-|—][n|п][e|е|3]/i,
-	/[н|h|n|п][e|е|3][w|ш][-|—][р|p][e|е|3][г|g|9|6]a/i,
-	/[н|h|n][n|п|p|р][т|t|7]/i,
-];
+function createForbiddenFilter() {
+	const { letters: { a, h, b, w, n, e, з, o, m, p, б, и, л, t, r, g, dash } } = createRegexUtils(false);
+	return [
+		/f[ae]nt[ae]sy *.? *t..n/i,
+		/ф[аэе]нт[ае][зс]и *.? *т..н/i,
+		/д[её]рг[ёеу]н/i,
+		/д[её]рганс?[ т]/i,
+		/д ?[её] ?р ?г ?[у] ?н/i,
+		/d[еeu*]rg[eua]n/i,
+		/d ?e ?r ?g ?u ?n/i,
+		/forgott?enho.+?me/i, // dergun new domain
+		new RegExp(`${з}${o}${m}${б}${и}${л}${e}`, 'ugi'),
+		new RegExp(`${з}${o}${m}${б}${и}${e}${л}${e}`, 'ugi'),
+		new RegExp(`${з}${o}${m}${б}${и}${e}${t}${o}|${a}`, 'ugi'),
+		new RegExp(`${з}${o}${m}${б}${и}${t}${o}|${a}`, 'ugi'),
+		new RegExp(`${h}|${n}ю\\s?${n}${e}`, 'ugi'),
+		new RegExp(`${h}|${n}${e}${w}\\s${p}${e}${r}|${g}|9a`, 'ugi'),
+		new RegExp(`${h}ю|${b}${dash}${n}${e}`, 'ugi'),
+		new RegExp(`${h}ю${dash}${n}${e}`, 'ugi'),
+		new RegExp(`${h}${e}${w}${dash}${p}${e}${r}|${g}|9`, 'ugi'),
+		new RegExp(`${h}${n}${p}${t}|9`, 'ugi'),
+	];
+}
 
-const forbiddenNamesFilter = [
-	...forbiddenMessageFilter,
-	/[o○о0σõø][tţțťтᴛ7][cсćčçḉĉɕċƈȼ¢ς©ᴄ][o○о0σõø][cсćčçḉĉɕċƈȼ¢ς©ᴄ]/i, //suck off
-	/[cсćčçḉĉɕċƈȼ¢ς©ᴄ][eе3єεęėëê€é][kĸкḱǩķⱪꝃḳƙḵᶄꝁꝅʞκᴋ][cсćčçḉĉɕċƈȼ¢ς©ᴄ]/i, //sex
-	/[cсćčçḉĉɕċƈȼ¢ς©ᴄ]п[eе3єεęėëê€é][рp][mм][aаáα@4åα]/i, //sperm
-	/[dgд][pр][o○о0σõø][4ч]/i, //masturbation
-	/[шw]лю[xх][aаáα@4åα]/i, //slut
-	/[шw]лю[шw][kĸкḱǩķⱪꝃḳƙḵᶄꝁꝅʞκᴋ][aаáα@4åα]/i, //slut
-	/[пnηɴñń][pр][o○о0σõø][cсćčçḉĉɕċƈȼ¢ς©ᴄ][tţțťтᴛ][иυuúŭǔûṷüǘǚǜǖṳụűȕùủưứựừửữȗūṻųᶙůũṹṵᴜ][tţțťтᴛ7][уy][tţțťтᴛ7]/i, //prostitute
-	/[хx][aаáα@4åαo○о0σõø][хx][o○о0σõø]л/i, //hohol
-	/[хx][aаáα@4åαo○о0σõø][хx]л[o○о0σõø]/i, //hohlo
-	/[хx][aаáα@4åαo○о0σõø][хx]л[ыьb]/i, //hohly
-	/[мmnηɴñń][aаáα@4åαo○о0σõø][cсćčçḉĉɕċƈȼ¢ς©ᴄ][kĸкḱǩķⱪꝃḳƙḵᶄꝁꝅʞκᴋ][aаáα@4åα]л/i, //moskal
-	/[nηɴñńпн][ıιi!1íĭǐîïḯịȉìỉȋīįᶖɨĩḭᴉᵢ¡İ|ɪиn][гrg][гrg][eе3єεęėëê€é][pргr]/i, //nigger
-	/[nηɴñńпн][ıιi!1íĭǐîïḯịȉìỉȋīįᶖɨĩḭᴉᵢ¡İ|ɪиn][гrg][eе3єεęėëê€é][pргr]/i, //niger
-	/t.me/i, // telegram
-	/telegram.me/i, //telegram
-];
-//[tţțťтᴛ7][рp][aаáα@4åα][xх] //trah - страх
-//[wшvвb][aаáα@4åα][гrg][пnηɴñńhн][eе3єεęėëê€é][rгрp]/i, //wagner
-//[aаáα@4åα][z3з][o○о0σõø][wшvв]/i, //azov - газов, базовый, назови
+function createForbiddenNamesFilter() {
+	const { letters: { a, n, k, d, e, o, m, i, p, x, ь, u,  y, t, r, c, ч } } = createRegexUtils(false);
+	return [
+		...createForbiddenFilter(),
+		new RegExp(`${o}${t}${c}${o}${c}`, 'i'), //suck off
+		new RegExp(`${c}${e}${k}${c}`, 'i'), //sex
+		new RegExp(`${c}${e}${p}${m}`, 'i'), //sperm
+		new RegExp(`${d}${p}${o}${ч}`, 'i'), //masturbation
+		new RegExp(`${m}лю${x}${a}`, 'i'), //slut
+		new RegExp(`${m}лю${m}${k}${a}`, 'i'), //slut
+		new RegExp(`${m}лю${k}${a}`, 'i'),
+		new RegExp(`${n}${p}${o}${c}${t}и${u}${t}${y}${t}`, 'i'), //prostitute
+		new RegExp(`${x}${p}${o}${c}${t}и${u}${t}${y}${t}`, 'i'),
+		new RegExp(`${x}${a}|${o}${x}${o}л`, 'i'), //hohol
+		new RegExp(`${x}${a}|${o}${x}л${o}`, 'i'), //hohlo
+		new RegExp(`${x}${a}|${o}${x}л${ь}`, 'i'), //hohly
+		new RegExp(`${m}${a}|${o}${c}${k}${a}л`, 'i'), //moskal
+		new RegExp(`${n}|[пн]${i}${r}${r}?${e}${p}`, 'i'), //nigger
+		new RegExp(`${n}|[пн]${i}${r}${r}?${e}${p}`, 'i'), //niger
+		/(?:t(?:elegram)?\.me|telegram\.org)\/(?<username>[a-z0-9\\_]{5,32})\/?/i // telegram
+		//[tţțťтᴛ7][рp][aаáα@4åα][xх] //trah - страх
+		//[wшvвb][aаáα@4åα][гrg][пnηɴñńhн][eе3єεęėëê€é][rгрp]/i, //wagner
+		//[aаáα@4åα][z3з][o○о0σõø][wшvв]/i, //azov - газов, базовый, назови
+	];
+
+}
+
+
+// forbidden messages
+const forbiddenMessageFilter = createForbiddenFilter();
+const forbiddenNamesFilter = createForbiddenNamesFilter();
 
 export function isForbiddenMessage(message: string): boolean {
 	return forbiddenMessageFilter.some(r => r.test(message));

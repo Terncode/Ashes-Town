@@ -1,11 +1,7 @@
 import { repeat } from 'lodash';
 import { charsToCodes } from '../common/stringUtils';
 import { isErrorAlike } from './utils';
-
-const otherChars = 'ąăãçćıłńęśóöøğüțţťżź';
-const wordBreakRU = `[^a-zA-Z\u0400-\u04FF${otherChars}}]`;
-const wordStartRU = `(?:^|${wordBreakRU})`;
-const wordEndRU = `(?=$|${wordBreakRU})`;
+import { createRegexUtils, wordEndRU, wordStartRU } from './regexUtils';
 
 function createBadWords(fast: boolean) {
 	const emoji = fast ? '*' : '😀-🙏☀-⛿✀-➿🚀-🛶⬀-⯯🌀-🗿';
@@ -17,70 +13,23 @@ function createBadWords(fast: boolean) {
 	//	const sep4 = `[${emoji}${separators1}\\(\\)\\{\\}\\]\\[]`;
 	//	const sep5 = `[ ${emoji}${separators1}\\(\\)\\{\\}\\]\\[]`;
 	//	const sep2OrNum = `[0-9${emoji}${separators2}]`;
-
-	const onlyLetterT = fast ? 't' : 'tţțťтᴛ';
-
-	const letter = {
-		a: '[aаáα@4åα]',
-		b: '[bв🅱]',
-		c: '[cсćčçḉĉɕċƈȼ¢ς©ᴄ<]',
-		e: '[eе3єεęėëê€é]',
-		f: '[fғƒꜰ]',
-		g: '[gɢ]',
-		h: '[hн]',
-		i: '[ıιi!1íĭǐîïḯịȉìỉȋīįᶖɨĩḭᴉᵢ¡İ|🕯ɪ]',
-		k: '[kĸкḱǩķⱪꝃḳƙḵᶄꝁꝅʞκᴋ]',
-		n: '[nηɴñń]',
-		o: '[o○о0σõø🍪🥚°]',
-		p: '[pр]',
-		s: '[sş5$š]',
-		ss: fast ? 'ss' : '(?:ss|ß)',
-		t: `[${onlyLetterT}^7]`,
-		u: '[υuúŭǔûṷüǘǚǜǖṳụűȕùủưứựừửữȗūṻųᶙůũṹṵᴜ]',
-		x: '[xх]',
-		ь: '[ьЪ]',
-	};
-
+	const {
+		letters,
+		letters2,
+		regexAnyH,
+		regexAnyN,
+		regexAnyO,
+		regexAnyU,
+	} = createRegexUtils(fast);
 	if (fast) {
-		Object.keys(letter).forEach(key => {
-			(letter as any)[key] = (letter as any)[key].replace(/[^\u0020-\u007e]/g, '');
+		Object.keys(letters).forEach(key => {
+			(letters as any)[key] = (letters as any)[key].replace(/[^\u0020-\u007e]/g, '');
 		});
 	}
 
-	//	const anyD = '(?:d|\\|\\))';
-	const anyH = '(?:h|\\|-\\|)';
-	//	const anyK = '(?:k|\\|<)';
-	//	const anyL = '(?:l|\\|_)';
-	const anyN = '(?:n|\\|\\\\\\|)';
-	const anyO = '(?:o|0|\\(\\))';
-	const anyU = '(?:u|\\|_\\||\\\\/|\\(_\\))';
-
-	//	const wordBreak = fast ? `[^a-zA-Z]` : wordBreakRU;
-	//	const wordStart = `(?:^|${wordBreak})`;
-	//	const wordEnd = `(?=$|${wordBreak})`;
-
-	// sp
-	//	const oó = fast ? 'o' : 'oó';
-
-	// pr
-	//	const ã = fast ? 'a' : 'aã';
-	//	const á = fast ? 'a' : 'aá';
-
-	// ro
-	const ă = fast ? 'a' : 'aă';
-	//	const ț = fast ? 't' : 'tț';
-
-	// pl
-	const ą = fast ? 'a' : 'aą';
-	const ę = fast ? 'e' : 'eę';
-	//	const ć = fast ? 'c' : 'cć';
-	//	const ń = fast ? 'n' : 'nń';
-	//	const ł = fast ? 'l' : 'lł';
-	//	const ó = fast ? 'u' : 'uó';
-	//	const ś = fast ? 's' : 'sś';
 
 	function separeted(letters: string, separator = sep): string {
-		return letters.split('').map(x => `${(letter as any)[x] || x}+`).join(`${separator}*`);
+		return letters.split('').map(x => `${(letters as any)[x] || x}+`).join(`${separator}*`);
 	}
 
 	function baseSeparate(letters: string, sep: string, optional?: string) {
@@ -96,7 +45,7 @@ function createBadWords(fast: boolean) {
 	}
 
 	function alts(letters: string) {
-		return letters.split('').map(x => `${(letter as any)[x] || x}+`).join('');
+		return letters.split('').map(x => `${(letters as any)[x] || x}+`).join('');
 	}
 
 	const badWords = [
@@ -104,8 +53,8 @@ function createBadWords(fast: boolean) {
 		'c(?:[*._-]n|u[*._-]|n[*])ts*', // cunt
 		separate('cunt', 's'),
 		'cunt(?:bo[iy]s?|lord|muffin|bags?)',
-		`c${anyU}${anyN}t`,
-		`c +${anyU} +${anyN} +t`,
+		`c${regexAnyU}${regexAnyN}t`,
+		`c +${regexAnyU} +${regexAnyN} +t`,
 		'c[.]unx?t',
 		'cvnts?',
 		'cxunt[sz]?',
@@ -125,7 +74,7 @@ function createBadWords(fast: boolean) {
 		'n[1i!*](?:qg|gq)[e3]r[sz]?',
 		'n[1i!*]gg?r?[e3](?:rs?|st)?',
 		'niges+t+',
-		`n[1i!*](?:ggr|g+ah?|${letter.b}{2}a)s?`,
+		`n[1i!*](?:ggr|g+ah?|${letters.b}{2}a)s?`,
 		`ni${sep2}{2}a`,
 		`n${sep2}(?:gg|bb)(?:as?|ers?)`,
 		'n *i *g *g *e *s *t',
@@ -157,8 +106,8 @@ function createBadWords(fast: boolean) {
 		'w\\Shore',
 		'w *h *o *r *es?',
 		'whorae',
-		`w${anyH}${anyO}res?`,
-		`w +${anyH} +${anyO} +r +es?`,
+		`w${regexAnyH}${regexAnyO}res?`,
+		`w +${regexAnyH} +${regexAnyO} +r +es?`,
 		'austic hore',
 		// dutch
 		'hoer', // whore
@@ -191,7 +140,7 @@ function createBadWords(fast: boolean) {
 
 		// polish
 		'huj ?pizda', // dick cunt
-		`pi[z*]d[${ą}${ă}${ę}y]`, // cunt (also romanian)
+		`pi[z*]d[${letters2.ą}${letters2.ă}${letters2.ę}y]`, // cunt (also romanian)
 		'peda(?:le|lsk(?:ie|im|i|a)?)', // fag
 		// czech */
 		...(fast ? [] : [
@@ -221,7 +170,7 @@ function createBadWords(fast: boolean) {
 		// en
 		'\\|\\\\\\| *[i1] *[g9] *[g9] *e *rs?', // nigger
 		`\\/\\|\\/iggers?`,
-		`w${letter.h}${letter.o}r${letter.e}`, // whore
+		`w${letters.h}${letters.o}r${letters.e}`, // whore
 		// japanese
 
 	];
