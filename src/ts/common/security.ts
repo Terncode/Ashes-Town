@@ -163,10 +163,10 @@ function createForbiddenFilter() {
 		/forgott?enho.+?me/i, // dergun new domain
 		new RegExp(`${з}${o}${m}${б}${и}${л}${e}`, 'ugi'),
 		new RegExp(`${з}${o}${m}${б}${и}${e}${л}${e}`, 'ugi'),
-		new RegExp(`${з}${o}${m}${б}${и}${e}${t}${o}|${a}`, 'ugi'),
-		new RegExp(`${з}${o}${m}${б}${и}${t}${o}|${a}`, 'ugi'),
+		new RegExp(`${з}${o}${m}${б}${и}${e}${t}(?:${o}|${a})`, 'ugi'),
+		new RegExp(`${з}${o}${m}${б}${и}${t}(?:${o}|${a})`, 'ugi'),
 		new RegExp(`(?:${h}|${n})ю\\s?${n}${e}`, 'ugi'),
-		new RegExp(`(?:${h}|${n})${e}${w}\\s${p}${e}${r}|${g}|9a`, 'ugi'),
+		new RegExp(`(?:${h}|${n})${e}${w}\\s${p}${e}(?:${r}|${g}|9a)`, 'ugi'),
 		new RegExp(`${h}(?:ю|${b})${dash}${n}${e}`, 'ugi'),
 		new RegExp(`${h}ю${dash}${n}${e}`, 'ugi'),
 		new RegExp(`${h}${e}${w}${dash}${p}${e}(?:${r}|${g}|9)`, 'ugi'),
@@ -201,11 +201,12 @@ function createForbiddenNamesFilter() {
 
 }
 
-
 // forbidden messages
 const forbiddenMessageFilter = createForbiddenFilter();
 const forbiddenNamesFilter = createForbiddenNamesFilter();
 
+console.log(forbiddenNamesFilter.map(e => [e.test('Not Nightly'), e]).filter(e => e[0]));
+//
 export function isForbiddenMessage(message: string): boolean {
 	return forbiddenMessageFilter.some(r => r.test(message));
 }
