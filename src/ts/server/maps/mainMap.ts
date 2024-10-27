@@ -33,7 +33,7 @@ import {
 	placeInColumn, placeInRowRandom, placeInColumnRandom, electrostation, tentTriangle, tentSquare,
 	cargoVOpen, cargoV, cargoH, trainbridge, xmasTree, xmasTreeStable, bridgeWoodSmaller, buildingColtscouts
 } from '../mapBuildings';
-import { spawnGhoul, spawnDeathGrip } from '../serverUtils';
+import { spawnGhoul, spawnDeathGrip, getClientsInDistance } from '../serverUtils';
 import { dogDialogueFull, createRandomDialogue, } from '../dialogues';
 
 import { invWhiskey, invVodka, invMRE, invBanana, invApple, invPear, invMango, invMuffin, invLime, invCarrot, invLemon, invPizzaSpoiled, invMedicineCarex, invChicken2, invPumpkinSlice, invPan2, invEvergrain } from '../../common/inventory';
@@ -225,46 +225,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 	//trader dog
 	const addDogDark = (x: number, y: number) => {
-		const entity = add(entities.dogDark(x, y));
-		if (entity.serverFlags === undefined) {
-			entity.serverFlags = ServerFlags.Seasonal;
-		} else {
-			entity.serverFlags! |= ServerFlags.Seasonal;
-		}
-		setEntityName(entity, 'Barker');
-		entity.options = { npc: true };
-
-		let headDelay = 4;
-
-		entity.boopY = -0.125;
-		entity.boopX = 0.25;
-		const dialogue = createRandomDialogue({
-			...dogDialogueFull,
-			entity,
-			boopDelay: 10,
-			onBoop: () => {
-				setEntityAnimation(entity, DogDarkAnimation.dog2Pat);
-				headDelay = 5;
-			}
-		});
-
-		entity.serverUpdate = delta => {
-			headDelay -= delta;
-
-			const said = dialogue.update(delta);
-			if (said) {
-				setEntityAnimation(entity, DogDarkAnimation.dog2Idle);
-			}
-
-			if (headDelay < 0) {
-				setEntityAnimation(entity, DogDarkAnimation.dog2Head);
-				headDelay = random(12, 20, true);
-			}
-		};
-	};
-
-	const addDogDarkXmas = (x: number, y: number) => {
-		const entity = add(entities.dogDarkXmas(x, y));
+		const entity = add(isChristmas || isNewYears ? entities.dogDarkXmas(x, y) : entities.dogDark(x, y));
 		if (entity.serverFlags === undefined) {
 			entity.serverFlags = ServerFlags.Seasonal;
 		} else {
@@ -287,6 +248,10 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 				headDelay = 5;
 			}
 		});
+		const sounds = [
+			AudioSprite.EntitiesDogBark01,
+			AudioSprite.EntitiesDogBark02
+		];
 
 		entity.serverUpdate = delta => {
 			headDelay -= delta;
@@ -294,6 +259,11 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 			const said = dialogue.update(delta);
 			if (said) {
 				setEntityAnimation(entity, DogDarkAnimation.dog2Idle);
+				const dist = 10;
+				const sound = sample(sounds)!;
+				getClientsInDistance(map, x, y, dist, client => {
+					client.playSound.pos(sound, x, y, dist);
+				});
 			}
 
 			if (headDelay < 0) {
@@ -1607,10 +1577,8 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 		add(entities.statuelunaFountain(261.46875, 124.375));
 	}
-
+	addDogDark(168.625, 15.5);
 	if (isChristmas || isNewYears) {
-		addDogDarkXmas(168.625, 15.5);
-
 		//dead hanged xmas
 		add(entities.deadHangedXmas(163.15625, 232.167));
 		addScreen(entities.toysLightRed(5233, 5403));
@@ -1820,8 +1788,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addScreen(entities.xmasTreeTiny2(10800, 6046));
 		addScreen(entities.xmasTreeTiny1(555, 651));
 	} else {
-		addDogDark(168.625, 15.5);
-
 		add(entities.deadHanged(163.15625, 232.167));
 
 		add(entities.barrel1blue(176.719, 14.375));  //copper caps
