@@ -205,8 +205,6 @@ function createForbiddenNamesFilter() {
 const forbiddenMessageFilter = createForbiddenFilter();
 const forbiddenNamesFilter = createForbiddenNamesFilter();
 
-console.log(forbiddenNamesFilter.map(e => [e.test('Not Nightly'), e]).filter(e => e[0]));
-//
 export function isForbiddenMessage(message: string): boolean {
 	return forbiddenMessageFilter.some(r => r.test(message));
 }
