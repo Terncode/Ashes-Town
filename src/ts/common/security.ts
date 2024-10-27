@@ -165,12 +165,12 @@ function createForbiddenFilter() {
 		new RegExp(`${з}${o}${m}${б}${и}${e}${л}${e}`, 'ugi'),
 		new RegExp(`${з}${o}${m}${б}${и}${e}${t}${o}|${a}`, 'ugi'),
 		new RegExp(`${з}${o}${m}${б}${и}${t}${o}|${a}`, 'ugi'),
-		new RegExp(`${h}|${n}ю\\s?${n}${e}`, 'ugi'),
-		new RegExp(`${h}|${n}${e}${w}\\s${p}${e}${r}|${g}|9a`, 'ugi'),
-		new RegExp(`${h}ю|${b}${dash}${n}${e}`, 'ugi'),
+		new RegExp(`(?:${h}|${n})ю\\s?${n}${e}`, 'ugi'),
+		new RegExp(`(?:${h}|${n})${e}${w}\\s${p}${e}${r}|${g}|9a`, 'ugi'),
+		new RegExp(`${h}(?:ю|${b})${dash}${n}${e}`, 'ugi'),
 		new RegExp(`${h}ю${dash}${n}${e}`, 'ugi'),
-		new RegExp(`${h}${e}${w}${dash}${p}${e}${r}|${g}|9`, 'ugi'),
-		new RegExp(`${h}${n}${p}${t}|9`, 'ugi'),
+		new RegExp(`${h}${e}${w}${dash}${p}${e}(?:${r}|${g}|9)`, 'ugi'),
+		new RegExp(`${h}${n}${p}(?:${t}|9)`, 'ugi'),
 	];
 }
 
@@ -187,12 +187,12 @@ function createForbiddenNamesFilter() {
 		new RegExp(`${m}лю${k}${a}`, 'i'),
 		new RegExp(`${n}${p}${o}${c}${t}и${u}${t}${y}${t}`, 'i'), //prostitute
 		new RegExp(`${x}${p}${o}${c}${t}и${u}${t}${y}${t}`, 'i'),
-		new RegExp(`${x}${a}|${o}${x}${o}л`, 'i'), //hohol
-		new RegExp(`${x}${a}|${o}${x}л${o}`, 'i'), //hohlo
-		new RegExp(`${x}${a}|${o}${x}л${ь}`, 'i'), //hohly
-		new RegExp(`${m}${a}|${o}${c}${k}${a}л`, 'i'), //moskal
-		new RegExp(`${n}|[пн]${i}${r}${r}?${e}${p}`, 'i'), //nigger
-		new RegExp(`${n}|[пн]${i}${r}${r}?${e}${p}`, 'i'), //niger
+		new RegExp(`${x}(?:${a}|${o})${x}${o}л`, 'i'), //hohol
+		new RegExp(`${x}(?:${a}|${o})${x}л${o}`, 'i'), //hohlo
+		new RegExp(`${x}(?:${a}|${o})${x}л${ь}`, 'i'), //hohly
+		new RegExp(`${m}(?:${a}|${o})${c}${k}${a}л`, 'i'), //moskal
+		new RegExp(`(?:${n}|[пн])${i}${r}${r}?${e}${p}`, 'i'), //nigger
+		new RegExp(`(?:${n}|[пн])${i}${r}${r}?${e}${p}`, 'i'), //niger
 		/(?:t(?:elegram)?\.me|telegram\.org)\/(?<username>[a-z0-9\\_]{5,32})\/?/i // telegram
 		//[tţțťтᴛ7][рp][aаáα@4åα][xх] //trah - страх
 		//[wшvвb][aаáα@4åα][гrg][пnηɴñńhн][eе3єεęėëê€é][rгрp]/i, //wagner
