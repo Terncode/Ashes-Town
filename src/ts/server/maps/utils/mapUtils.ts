@@ -222,6 +222,7 @@ export function pickCap(client: IClient) {
 	const newCount = count + 1;
 	saySystem(client, `${newCount} 🍀`);
 	client.money.set(newCount);
+	client.playSound.notification(AudioSprite.EventNotificationPlayerPickupCap);
 	client.reporter.systemLog(`Cap spawn 1 pickup ${count} -> ${newCount}`);
 	/*if (!(client.pony.options && client.pony.options && client.pony.options.hold)) {
 		holdItem(client.pony, entities.capPick.type);
@@ -234,6 +235,7 @@ export function pickCapPurse(client: IClient) {
 	const newCount = count + add;
 	saySystem(client, `${newCount} 🍀`);
 	client.money.set(newCount);
+	client.playSound.notification(AudioSprite.EventNotificationPlayerPickupCap);
 	client.reporter.systemLog(`Cap purse spawn ${add} pickup ${count} -> ${newCount}`);
 	return true;
 }
@@ -243,6 +245,7 @@ export function pickCapMedkit(client: IClient) {
 	const newCount = count + add;
 	saySystem(client, `${newCount} 🍀`);
 	client.money.set(newCount);
+	client.playSound.notification(AudioSprite.EventNotificationPlayerPickupCap);
 	client.reporter.systemLog(`Cap medkit spawn ${add} pickup ${count} -> ${newCount}`);
 	return true;
 }
