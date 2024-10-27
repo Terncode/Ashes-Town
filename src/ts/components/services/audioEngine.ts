@@ -144,8 +144,8 @@ export class AudioEngine {
 		}
 	}
 	private nextAmbientTrack() {
+		this.unifiedPlayer?.channels.ambient.playingSounds.forEach(e => e.stop());
 		if (this.ambientShuffler) {
-			this.unifiedPlayer?.channels.ambient.playingSounds.forEach(e => e.stop());
 			const player =this.unifiedPlayer?.playAmbient(this.ambientShuffler.next());
 			if (player && this.ambientShuffler.length === 1) {
 				player.setLoop(true);
@@ -153,8 +153,8 @@ export class AudioEngine {
 		}
 	}
 	nextMusicTrack(fade: boolean) {
+		this.unifiedPlayer?.stopAllMusic(!fade);
 		if (this.musicShuffler && this.volumeManager?.getVolume('music')) {
-			this.unifiedPlayer?.stopAllMusic(!fade);
 			this.unifiedPlayer?.playMusic(this.musicShuffler.next(), fade);
 		}
 	}
