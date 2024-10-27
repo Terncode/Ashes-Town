@@ -3,6 +3,7 @@ import {
 	SpriteBatch, TileSets, Engine, Pony, WorldMap, EntityState, EntityFlags,
 	Variant, SmoothCamera, defaultDrawOptions, defaultWorldState, PathColliderNode,
 	AudioType,
+	WalkableState,
 } from '../common/interfaces/interfaces';
 import { isBoundsVisible } from '../common/camera';
 import { drawBounds, drawPixelText, drawBoundsOutline,
@@ -71,7 +72,7 @@ function drawEntities(batch: PaletteSpriteBatch, player: Pony, map: WorldMap, ca
 				if (playerDrawn && (entity.flags & EntityFlags.SeeThrough)) {
 					batch.depth += 1.0;
 				}
-				if (entity.flags & EntityFlags.BobbingWater && isFullyInWater(map, entity)) {
+				if (entity.walkableFlags & WalkableState.Bobbing && isFullyInWater(map, entity)) {
 					const frame = (((options.gameTime / 1000) * WATER_FPS) | 0);
 					entity.z = waterHeight[frame % waterHeight.length];
 				}
