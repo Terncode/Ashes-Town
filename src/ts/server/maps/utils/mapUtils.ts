@@ -29,6 +29,7 @@ import { isEntityInBounds } from '../../../common/bounds';
 import { rect } from '../../../common/rect';
 import { logger } from '../../logger';
 import { AudioSprite } from '../../../generated/audioFiles';
+import { getClientsInDistance } from '../../serverUtils';
 
 export type AddFunction = (entity: ServerEntity) => ServerEntity;
 export const worldForTemplates: any = {
@@ -456,12 +457,9 @@ export function convertToKillable(entity: ServerEntity, serverMap: ServerMap,
 	const killable = createNpcHealthHandler(entity, () => {
 		c();
 		if (hitSound) {
-			const clients = entity.region?.subClients;
-			if (clients) {
-				for (const client of clients) {
-					client.playSound.pos(hitSound, entity.x, entity.y);
-				}
-			}
+			getClientsInDistance(serverMap, entity.x, entity.y, 30, client => {
+				client.playSound.pos(hitSound, entity.x, entity.y, 30);
+			});
 		}
 		stopMoving(entity, Date.now());
 		timeout = setTimeout(() => {
@@ -1294,12 +1292,12 @@ export function createLandmine(x: number, y: number, map: ServerMap, add: (entit
 			explosionEntity = add(entities.landmineExplosion(x, y));
 			explosionEntityTime = PRESENCE_OF_EXPLOSION_ENTITY;
 		}
-		const clients = explosionEntity.region?.subClients;
-		if (clients) {
-			for (const client of clients) {
-				client.playSound.pos(AudioSprite.EntitiesMineExplosion,x - 1.5625, y - 2.625);
-			}
-		}
+
+		const xx = x - 1.5625;
+		const yy = y - 2.625;
+		getClientsInDistance(map, xx, yy, 30, client => {
+			client.playSound.pos(AudioSprite.EntitiesMineExplosion, xx, yy, 30);
+		});
 
 		// addExplosionArea().trigger = (_, client) => {
 		// 	killPlayer(client, LeaveReason.LandMine, true);
