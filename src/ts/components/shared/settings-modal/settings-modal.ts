@@ -21,7 +21,7 @@ import { UserInput } from '../../../client/input/input';
 import { saveAs } from '../../../client/saveAs';
 import { Tabset } from '../tabset/tabset';
 import { AudioChannelType } from '../../../client/interfaces';
-import { VolumeManager } from '../../../client/audio/volumeManager';
+import { getDefaultAudioSettings, VolumeManager } from '../../../client/audio/volumeManager';
 import { AudioEngine } from '../../services/audioEngine';
 
 class ObservableVolumeControl {
@@ -62,6 +62,7 @@ function createAudioObservers(audioEngine: AudioEngine, vm: VolumeManager) {
 		['notification', lang.lNotificationVolume],
 		['ui', lang.lUIVolume]
 	];
+	const defaultAudioSettings = getDefaultAudioSettings();
 	if (!audioEngine.ready) {
 		return [];
 	}
@@ -70,12 +71,12 @@ function createAudioObservers(audioEngine: AudioEngine, vm: VolumeManager) {
 	const c = (type: AudioChannelType) => audioEngine.unifiedPlayer!.getChannel(type);
 	const channels = channelType.map(([s, index]) =>
 		new ObservableVolumeControl(s, index,
-				 () => vm.getVolume(s), v => vm.setVolume(s, v), () => c(s).isPlayingAnything, 50));
+				 () => vm.getVolume(s), v => vm.setVolume(s, v), () => c(s).isPlayingAnything, defaultAudioSettings[s]));
 
 	return [
 		new ObservableVolumeControl('master', lang.lMasterVolume,
 			() => vm.master,  value => vm.master = value,
-			() => !!s.isAnythingPlaying, 50),
+			() => !!s.isAnythingPlaying, defaultAudioSettings.master),
 		...channels,
 	];
 }
@@ -197,9 +198,6 @@ export class SettingsModal implements OnInit, OnDestroy {
 	}
 	get vh() {
 		return this.audio.volumeManager!;
-	}
-	getSliderColor(value: boolean) {
-		return value ? '#f3e5ab' : '';
 	}
 	getToggleTitle(type: AudioChannelType) {
 		return `Toggle ${type}`;

@@ -108,6 +108,11 @@ export class AudioEngine {
 
 		this.unifiedPlayer.update();
 		if (this.game.__player) {
+			if (!this.volumeManager?.getVolume('music') && this.musicShuffler &&
+				 this.unifiedPlayer.channels.music.isPlayingAnything) {
+				this.stopAll();
+			}
+
 			if (this.isGameStateChanged) {
 				this.updateGameState();
 
@@ -148,7 +153,7 @@ export class AudioEngine {
 		}
 	}
 	nextMusicTrack(fade: boolean) {
-		if (this.musicShuffler) {
+		if (this.musicShuffler && this.volumeManager?.getVolume('music')) {
 			this.unifiedPlayer?.stopAllMusic(!fade);
 			this.unifiedPlayer?.playMusic(this.musicShuffler.next(), fade);
 		}

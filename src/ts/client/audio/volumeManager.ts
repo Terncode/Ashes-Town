@@ -1,5 +1,5 @@
 import { Subject } from 'rxjs';
-import { AudioStereoMode, AudioOnFocusLoss } from '../../common/interfaces/interfaces';
+import { AudioStereoMode, AudioOnFocusLoss, AudioSettings } from '../../common/interfaces/interfaces';
 import { SettingsService } from '../../components/services/settingsService';
 import { AudioChannelType } from '../interfaces';
 import { clamp } from '../../common/utils';
@@ -8,6 +8,19 @@ interface OnVolumeChange {
 	type: AudioChannelType | 'master';
 	value: number;
 	valueWithMaster: number;
+}
+
+export function getDefaultAudioSettings(): AudioSettings {
+	return {
+		master: 100,
+		ambient: 75,
+		music: 50,
+		ui: 75,
+		notification: 75,
+		entities: 50,
+		stereoMode: AudioStereoMode.OnCamera,
+		onFocusLoss: AudioOnFocusLoss.MuteAllKeepNotificationsAndMusic
+	};
 }
 
 export class VolumeManager {
@@ -21,16 +34,7 @@ export class VolumeManager {
 			settings.browser.audio.notification = clamp(settings.browser.audio.notification, 0, 100);
 			settings.browser.audio.entities = clamp(settings.browser.audio.entities, 0, 100);
 		} else {
-			settings.browser.audio = {
-				master: 100,
-				ambient: 75,
-				music: 50,
-				ui: 75,
-				notification: 75,
-				entities: 50,
-				stereoMode: AudioStereoMode.OnCamera,
-				onFocusLoss: AudioOnFocusLoss.MuteAllKeepNotificationsAndMusic
-			};
+			settings.browser.audio = getDefaultAudioSettings();
 			settings.saveBrowserSettings();
 		}
 	}
@@ -72,5 +76,22 @@ export class VolumeManager {
 	}
 	get audioSettings() {
 		return this.settings.browser.audio!;
+	}
+	toggleMute(type: OnVolumeChange['type']) {
+		const current = this.audioSettings[type];
+		if (current) {
+			if (type === 'master') {
+				this.master = 0;
+			} else {
+				this.setVolume(type, 0);
+			}
+		} else {
+			const defaultSettings = getDefaultAudioSettings();
+			if (type === 'master') {
+				this.master = defaultSettings.music;
+			} else {
+				this.setVolume(type, defaultSettings[type]);
+			}
+		}
 	}
 }

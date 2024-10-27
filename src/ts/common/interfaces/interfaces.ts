@@ -942,13 +942,14 @@ export interface BrowserSettings {
 	vibrateIntensity?: number;
 	smoothCamera?: boolean;
 	timestamp?: '24' | '12';
-	audio?: {
-		[key in AudioChannelType]: number
-	} & {
+	audio?: AudioSettings;
+}
+
+export type AudioSettings =
+	{[key in AudioChannelType]: number} & {
 		master: number;
 		stereoMode: AudioStereoMode;
 		onFocusLoss: AudioOnFocusLoss;
-	};
 }
 
 export interface EntityTypeName {
