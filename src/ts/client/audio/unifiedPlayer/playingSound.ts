@@ -92,7 +92,7 @@ export class PlayingSound<T = undefined> {
 	}
 
 	private updateVolume() {
-		const v = (this._volume || 1) * this.soundChannel.volume;
+		const v = (this._volume ?? 1) * this.soundChannel.volume;
 		this._trackVolume = v;
 
 		const fading = this.fadingVolume();
