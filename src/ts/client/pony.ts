@@ -4,6 +4,7 @@ import {
 	PaletteSpriteBatch, Pony, BodyAnimation, EntityState, SpriteBatch, ExpressionExtra, HeadAnimation, Palette,
 	PaletteManager, DrawOptions, Rect, EntityFlags, IMap, Entity, DoAction, Muzzle, Expression, getEyeOpenness,
 	Iris, EntityPlayerState, WorldMap, SwimType, HealthBar, PonyState, MuzzleFlash, WeaponDescriptionMelee, PalettePonyInfo, EntityBounds,
+	WalkableState,
 } from '../common/interfaces/interfaces';
 import { clamp, cloneDeep, hasFlag, includes, pushUniq, removeItem, sample, setFlag } from '../common/utils';
 import { blinkFps, MAX_HEALTH, PONY_SPEED_TROT, PONY_TYPE, SECOND } from '../common/constants';
@@ -53,7 +54,6 @@ import { MapType } from '../common/interfaces/commonInterfaces';
 import { setPaletteManager } from '../common/paletteManager';
 import { MELEE_SOUNDS } from '../common/sounds';
 
-
 const flyY = 15;
 const lightExtentX = 100;
 const lightExtentY = 70;
@@ -87,6 +87,7 @@ export function createPony(
 		playerState: EntityPlayerState.None,
 		type: PONY_TYPE,
 		flags: EntityFlags.Movable | EntityFlags.CanCollide | EntityFlags.Interactive,
+		walkableFlags: WalkableState.Unset,
 		expr: defaultExpr,
 		ponyState: defaultPonyState(),
 		x: 0,

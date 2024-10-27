@@ -1,6 +1,7 @@
 import {
 	Entity, Point, TileType, Rect, MapInfo, Camera, Region, MapState, defaultMapState, Pony,
 	EntityFlags, WorldMap, EntityState, canWalk, MapFlags,
+	WalkableState,
 } from '../common/interfaces/interfaces';
 import { removeItem, array, pushUniq, containsPoint, removeItemFast, hasFlag } from '../common/utils';
 import { isBoundsVisible, } from '../common/camera';
@@ -23,7 +24,7 @@ import { timeEnd, timeStart } from '../common/timing';
 import { playEffect } from './handlers';
 import { isFlyingDown } from '../common/ponyStates';
 import { WeatherHandler } from './weather/weatherHandler';
-import { getWalkableState, WalkableState, hasWalkableFlag } from '../common/walkable';
+import { getWalkableState, hasWalkableFlag } from '../common/walkable';
 import { canPickup } from './clientUtils';
 import { canAddItemToInventory, getInventorySlotsCount } from '../common/inventory';
 import { updateBullets } from './gunsLogic';

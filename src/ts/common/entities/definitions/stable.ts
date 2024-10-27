@@ -1,9 +1,10 @@
 import * as sprites from '../../../generated/sprites';
 import { WHITE } from '../../colors';
-import { EntityFlags } from '../../interfaces/interfaces';
+import { EntityFlags, WalkableState } from '../../interfaces/interfaces';
 import { repeat } from '../../utils';
 import { collider, mixAnimation, mixChildrenDraw, mixColliderRect, mixColliderRounded, mixColliders, mixCover,
-	mixDraw, mixDrawShadow, mixFlags, mixInteract, mixLight, mixLightSprite, mixOrder, mixWalkableRect } from '../mixins';
+	mixDraw, mixDrawShadow, mixFlags, mixInteract, mixLight,
+	mixLightSprite, mixOrder, mixWalkableFlags, mixWalkableRect } from '../mixins';
 import { cabinetCollider, giveBook, mixNeonLight, stableDrinkFountainCollider, stableDrinkFountainInteract,
 	stableWallCollider, stableWallCover, stableWallHalfCollider, stableWallHalfSingleCollider, stableWallLongCollider, stableWallLongCover, stableWallMiddleСollider, stableWallSeeThrough, stableWallTopChild, stableWallTopChildLeft, stableWallTopChildLong, stableWallTopHalfLeft1, stableWallTopHalfLeft2, stableWallTopHalfRight1, stableWallTopHalfRight2, stableWallTopSideCollider, stableWallTopSideCollider2, stableWallTopSideLongCollider, wallsideWidth } from '../quickMix';
 import { decalOffset, doodad, n, registerMix } from '../register';
@@ -881,7 +882,7 @@ export const stablePoolWatertile = doodad(n('stablePoolWatertile'), sprites.stab
 // export const stablePoolWatertile = doodad(n('stablePoolWatertile'), sprites.stablePool_watertile, 0, -6, 0); master 160213
 
 export const stablePoolWatertileBorder = doodad(n('stablePoolWatertileBorder'), sprites.stablePool_watertileBorder, 1, -6, 0);
-export const stablePoolDivingBoard = doodad(n('stablePoolDivingBoard'), sprites.stablePool_divingboard, 0, 2, 0, mixFlags(EntityFlags.StaticY | EntityFlags.WalkableWater), mixWalkableRect(0, 5, 66, 12));
+export const stablePoolDivingBoard = doodad(n('stablePoolDivingBoard'), sprites.stablePool_divingboard, 0, 2, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Walkable), mixWalkableRect(0, 5, 66, 12));
 
 
 export const stablePowerArtTable = doodad(n('stablePowerArtTable'), sprites.stablePower_arttable, 0, 24, 0, mixColliderRect(-10, 0, 84, 34));

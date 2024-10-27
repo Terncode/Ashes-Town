@@ -1,17 +1,11 @@
-import { IMap, Region, Entity, EntityFlags } from './interfaces/interfaces';
+import { IMap, Region, Entity, WalkableState } from './interfaces/interfaces';
 import { tileWidth, tileHeight, REGION_WIDTH, REGION_SIZE, REGION_HEIGHT } from './constants';
 import { isOutsideMap } from './collision';
-import { clamp, hasFlag } from './utils';
+import { clamp } from './utils';
 import { getRegionGlobal } from './region';
 import { isInWaterAt } from './tileUtils';
 
-export enum WalkableState {
-	Unset = 0,
-	Walkable,
-	Bobbing,
-}
-
-export function getWalkableState<T extends Region | undefined>(x: number, y: number, map: IMap<T>, depth: number): WalkableState {
+export function getWalkablePixel<T extends Region | undefined>(x: number, y: number, map: IMap<T>): WalkableState  {
 	if (isOutsideMap(x, y, map)) {
 		return WalkableState.Unset;
 	}
@@ -21,13 +15,13 @@ export function getWalkableState<T extends Region | undefined>(x: number, y: num
 	if (region === undefined) {
 		return WalkableState.Unset;
 	}
-	// if (!isInWaterAt(map, x, y, depth)) {
-	// 	return WalkableState.Unset;
-	// }
-
 	const rx = clamp(Math.floor((x - region.x * REGION_SIZE) * tileWidth), 0, REGION_WIDTH);
 	const ry = clamp(Math.floor((y - region.y * REGION_SIZE) * tileHeight), 0, REGION_HEIGHT);
-	const pixel = region.walkableMap[rx + ry * REGION_WIDTH];
+	return region.walkableMap[rx + ry * REGION_WIDTH];
+}
+
+export function getWalkableState<T extends Region | undefined>(x: number, y: number, map: IMap<T>, depth: number): number {
+	const pixel = getWalkablePixel(x, y, map);
 	switch (pixel) {
 		case 2:
 			return isInWaterAt(map, x, y, depth) ? WalkableState.Bobbing : WalkableState.Unset;
@@ -37,7 +31,6 @@ export function getWalkableState<T extends Region | undefined>(x: number, y: num
 	}
 }
 
-
-export function hasWalkableFlag({ flags }: Entity) {
-	return hasFlag(flags, EntityFlags.WalkableWater) || hasFlag(flags, EntityFlags.BobbingWater);
+export function hasWalkableFlag({ walkableFlags }: Entity) {
+	return walkableFlags != null;
 }

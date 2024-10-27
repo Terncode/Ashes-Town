@@ -148,10 +148,26 @@ export const enum EntityFlags {
 	Temporary = 32768,
 	HasColorVariants = 65536,
 	DoNotSave = 131072,
-	BobbingWater = 262144,
-	WalkableWater = 524288,
+	//BobbingWater = 262144, Removing due to having separate property for walkable
+	//WalkableWater = 524288,
 	NPC = 1048576,
 	HouseRemovable = 2097152,
+}
+
+export enum WalkableState {
+	// walkable state
+	Unset = 0,
+	Walkable = 1 << 0,
+	Bobbing = 1 << 1,
+
+	// surface
+	Grass = 1 << 2,
+	Sand = 1 << 3,
+	Stone = 1 << 4,
+	Wood = 1 << 5,
+	Snow = 1 << 6,
+
+	// max 8
 }
 
 export const enum EntityState {
@@ -693,6 +709,7 @@ export interface Entity extends EntityPart {
 	id: number;
 	type: number;
 	flags: EntityFlags;
+	walkableFlags: WalkableState;
 	state: EntityState;
 	playerState: EntityPlayerState;
 	order: number;
