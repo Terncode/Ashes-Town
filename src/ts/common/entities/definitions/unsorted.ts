@@ -205,11 +205,11 @@ export const boatToIslandBase2 = doodad(n('boatToIslandBase2'), sprites.boat_bas
 	waterBobbing, mixFlags(EntityFlags.StaticY), mixLightSprite(sprites.light_boat_base2, YELLOW, 48, 61));
 
 export const boatToIslandFloorMain = doodad(n('boatToIslandFloorMain'), sprites.boat_floor, 47, 16, 0,
-	waterBobbing, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Bobbing),
+	waterBobbing, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Bobbing | WalkableState.Wood),
 	mixWalkableRect(-55, 6, 100, 70));
 
 export const boatToIslandFloorIsland = doodad(n('boatToIslandFloorIsland'), sprites.boat_floor, 47, 18, 0,
-	waterBobbing, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Bobbing),
+	waterBobbing, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Bobbing | WalkableState.Wood),
 	mixWalkableRect(-55, 5, 100, 70));
 
 export const boatToIslandTop = doodad(n('boatToIslandTop'), sprites.boat_top, 57, 75, 0,
@@ -1230,11 +1230,11 @@ const benchtableCollider1 = mixColliderRect(-56, -34, 112, 42);
 const benchtableCollider2 = mixColliderRect(-51, -34, 101, 36);
 
 export const benchtableTable = doodad(n('benchtableTable'), sprites.benchtable_table, 48, 47, 0, benchtableCollider1, mixFlags(EntityFlags.StaticY));
-export const benchtableBench = doodad(n('benchtableBench'), sprites.benchtable_bench, 54, 3, 0, mixFlags(EntityFlags.StaticY));
-export const benchtableBench2 = doodad(n('benchtableBench2'), sprites.benchtable_bench2, 54, 3, 0, mixFlags(EntityFlags.StaticY));
-export const benchtableBenchRuined = doodad(n('benchtableBenchRuined'), sprites.benchtable_benchruined, 54, 3, 0, mixFlags(EntityFlags.StaticY));
-export const benchtableBenchRuined2 = doodad(n('benchtableBenchRuined2'), sprites.benchtable_benchruined2, 54, 3, 0, mixFlags(EntityFlags.StaticY));
-export const benchtableBenchRuined3 = doodad(n('benchtableBenchRuined3'), sprites.benchtable_benchruined3, 54, 3, 0, mixFlags(EntityFlags.StaticY));
+export const benchtableBench = doodad(n('benchtableBench'), sprites.benchtable_bench, 54, 3, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Wood));
+export const benchtableBench2 = doodad(n('benchtableBench2'), sprites.benchtable_bench2, 54, 3, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Wood));
+export const benchtableBenchRuined = doodad(n('benchtableBenchRuined'), sprites.benchtable_benchruined, 54, 3, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Wood));
+export const benchtableBenchRuined2 = doodad(n('benchtableBenchRuined2'), sprites.benchtable_benchruined2, 54, 3, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Wood));
+export const benchtableBenchRuined3 = doodad(n('benchtableBenchRuined3'), sprites.benchtable_benchruined3, 54, 3, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Wood));
 
 export const benchtableTableRuined = doodad(n('benchtableTableRuined'), sprites.benchtable_tableruined, 48, 47, 0, benchtableCollider1, mixFlags(EntityFlags.StaticY));
 export const benchtableTableRuinedSmaller = doodad(n('benchtableTableRuinedSmaller'), sprites.benchtable_tableruinedsmaller, 43, 47, 0, benchtableCollider2, mixFlags(EntityFlags.StaticY));
@@ -1413,13 +1413,13 @@ export const pierWake = registerMix(n('pierWake'),
 	mixAnimation(sprites.water_rock_4, waterRockFPS, 11, -21),
 	mixFlags(EntityFlags.StaticY), mixOrder(-1));
 
-export const pierMetal = doodad(n('pierMetal'), sprites.pier_metalpiece, 0, -5, 0, mixFlags(EntityFlags.StaticY));
-export const pierPlanks1 = doodad(n('pierPlanks1'), sprites.pier_plank1, 0, -17, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Walkable));
-export const pierPlanks2 = doodad(n('pierPlanks2'), sprites.pier_plank2, 0, -17, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Walkable));
-export const pierPlanks3 = doodad(n('pierPlanks3'), sprites.pier_plank3, 0, -17, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Walkable));
-export const pierPlanks4 = doodad(n('pierPlanks4'), sprites.pier_plank4, 0, -17, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Walkable));
-export const pierPlanksSpecialMain = doodad(n('pierPlanksSpecialMain'), sprites.pier_plank1, 0, -17, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Walkable), mixWalkableRect(10, 20, 111, 12));
-export const pierPlanksSpecialIsland = doodad(n('pierPlanksSpecialIsland'), sprites.pier_plank1, 0, -17, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Walkable), mixWalkableRect(10, 20, 111, 14));
+export const pierMetal = doodad(n('pierMetal'), sprites.pier_metalpiece, 0, -5, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Stone));
+export const pierPlanks1 = doodad(n('pierPlanks1'), sprites.pier_plank1, 0, -17, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Walkable | WalkableState.Wood));
+export const pierPlanks2 = doodad(n('pierPlanks2'), sprites.pier_plank2, 0, -17, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Walkable | WalkableState.Wood));
+export const pierPlanks3 = doodad(n('pierPlanks3'), sprites.pier_plank3, 0, -17, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Walkable | WalkableState.Wood));
+export const pierPlanks4 = doodad(n('pierPlanks4'), sprites.pier_plank4, 0, -17, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Walkable | WalkableState.Wood));
+export const pierPlanksSpecialMain = doodad(n('pierPlanksSpecialMain'), sprites.pier_plank1, 0, -17, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Walkable | WalkableState.Wood), mixWalkableRect(10, 20, 111, 12));
+export const pierPlanksSpecialIsland = doodad(n('pierPlanksSpecialIsland'), sprites.pier_plank1, 0, -17, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Walkable | WalkableState.Wood), mixWalkableRect(10, 20, 111, 14));
 export const pierLeft = doodad(n('pierLeft'), sprites.pier_pierleft, 0, -17, 0, mixFlags(EntityFlags.StaticY));
 export const pierRight = doodad(n('pierRight'), sprites.pier_pierright, 0, -17, 0, mixFlags(EntityFlags.StaticY));
 
