@@ -13,7 +13,10 @@ export function getMusicTracks(mapType: MapType, season: Season, holiday: Holida
 
 	tracks[MapType.Island] = () => [
 		musicTracks.aethyion,
-		musicTracks.entropy
+		musicTracks.entropy,
+		...(holiday === Holiday.Halloween ? [
+			musicTracks.spookyDays,
+		] : []),
 	];
 
 	tracks[MapType.House] = () => [
@@ -37,11 +40,17 @@ export function getMusicTracks(mapType: MapType, season: Season, holiday: Holida
 		musicTracks.caveMaze,
 		musicTracks.caveRanger,
 		musicTracks.caveTunnel,
+		...(holiday === Holiday.Halloween ? [
+			musicTracks.yourThoughtsMyFeelings,
+		] : []),
 	];
 
 	tracks[MapType.Sewers] = () => [
 		musicTracks.sewersWatchout,
 		musicTracks.sewersWaterhazard,
+		...(holiday === Holiday.Halloween ? [
+			musicTracks.yourLastNightmare,
+		] : []),
 	];
 
 	tracks[MapType.Saloon] = () => [
@@ -53,29 +62,41 @@ export function getMusicTracks(mapType: MapType, season: Season, holiday: Holida
 			musicTracks.jinglebelleRock,
 			musicTracks.nuclearWinterWonderland
 		] : []),
+		...(holiday === Holiday.Halloween ? [
+			musicTracks.spookyTimeWaltz,
+		] : []),
 	];
 	tracks[MapType.Stable] = () => [];
 
 	const defaultTracks = [
-		musicTracks.traveler,
-		musicTracks.wastelands,
-		musicTracks.shadows,
-		...(season !== Season.Winter ? [
+		...(season !== Season.Winter && holiday !== Holiday.Halloween && holiday !== Holiday.Christmas ? [
+			musicTracks.traveler,
+			musicTracks.wastelands,
+			musicTracks.shadows,
 			musicTracks.guardian,
+		] : []),
+		...(season === Season.Spring ? [
 			musicTracks.highpool,
-			musicTracks.needles,
-			musicTracks.quartz,
-			musicTracks.permafrost,
 			musicTracks.polarium,
+		] : []),
+		...(season === Season.Summer ? [
+			musicTracks.quartz,
+			musicTracks.needles,
+		] : []),
+		...(season === Season.Winter ? [
 			musicTracks.reachingout,
+			musicTracks.permafrost,
 		] : []),
 		...(holiday === Holiday.Christmas ? [
 			musicTracks.nuclearWinterWonderland,
 			musicTracks.bittersweetCelebrations,
 		] : []),
 		...(holiday === Holiday.Halloween ? [
-			musicTracks.yourLastNightmare,
 			musicTracks.eternal,
+			musicTracks.dangerousPlace,
+			musicTracks.hauntedBones,
+			musicTracks.pumpkinPatch,
+			musicTracks.somethingInTheForest,
 		] : []),
 	];
 
