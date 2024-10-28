@@ -11144,8 +11144,8 @@ export function createMainMap(world: World): ServerMap {
 			world, map, gifts, 5, pickEntity, undefined, undefined, undefined,
 			() => world.holiday === Holiday.Christmas || world.holiday === Holiday.NewYears, 0.08));
 		ctrls.push(new ctrl.CollectableController(
-			world, map, candyCorn, 5, pickEntity, undefined, undefined, undefined,
-			() => world.holiday === Holiday.Halloween, 0.08));
+			world, map, candyCorn, 10, pickEntity, undefined, undefined, undefined,
+			() => world.holiday === Holiday.Halloween, 0.15));
 		ctrls.push(new ctrl.CollectableController(
 			world, map, [entities.cap], 5, pickCap, undefined, 1, undefined, undefined, 0.08));
 		ctrls.push(new ctrl.CollectableController(
