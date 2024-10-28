@@ -2,7 +2,8 @@ import * as sprites from '../../../generated/sprites';
 import { WHITE } from '../../colors';
 import { AnimatedRenderable, EntityFlags, PaletteRenderable } from '../../interfaces/interfaces';
 import { mixLight, mixDraw, mixLightSprite, mixOrder, AnimatedRenderable1,
-	mixAnimation, mixColliderRounded, mixPickable, mixFlags } from '../mixins';
+	mixAnimation, mixColliderRounded, mixPickable, mixFlags, 
+	mixInteract} from '../mixins';
 import { mixNeonLight } from '../quickMix';
 import { registerMix, n, doodad, collectable } from '../register';
 
@@ -162,7 +163,7 @@ const torchLightSpriteOn: AnimatedRenderable1 = {
 };
 
 export const torchOff = doodad(n('torch-off'), torchUnlitSprite, torchDX, torchDY, 0,
-	torchCollider);
+	torchCollider, mixInteract(-9, -15, 18, 16, 3));
 
 export const torchOn = registerMix(n('torch-on'),
 	mixAnimation(torchSpriteOn, 8, torchDX, torchDY, { lightSprite: torchLightSpriteOn }),

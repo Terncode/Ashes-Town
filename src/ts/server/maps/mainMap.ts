@@ -2,7 +2,7 @@ import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { World, goToMap } from '../world';
 import { createServerMap, deserializeMap, snapshotTiles, setTile, lockTile, lockTiles } from '../serverMap';
-import { TileType, MessageType, ServerFlags, MapFlags, PathColliderNode } from '../../common/interfaces/interfaces';
+import { TileType, MessageType, ServerFlags, MapFlags, PathColliderNode, Point } from '../../common/interfaces/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
@@ -10,6 +10,8 @@ import {
 	pickCap, pickCapPurse, pickCapMedkit, createRadroach, removeSeasonalObjects,
 	cycleEntity, pickUpEntity, createAnimatedSkeleton, createLandmine, convertToKillable, mainMinimapMap, createAddToMap, createKuler, createBoomgate,
 	suggestRandomPlacement,
+	createSummonArea,
+	effectEntity,
 } from './utils/mapUtils';
 import {
 	createWoodenFenceMaker, createBarberedFence, createParkFenceMaker, createStoneWallFenceMaker, createSignWithText, createCoolDownGive
@@ -36,14 +38,14 @@ import {
 import { spawnGhoul, spawnDeathGrip } from '../serverUtils';
 import { dogDialogueFull, createRandomDialogue, } from '../dialogues';
 
-import { invWhiskey, invVodka, invMRE, invBanana, invApple, invPear, invMango, invMuffin, invLime, invCarrot, invLemon, invPizzaSpoiled, invMedicineCarex, invChicken2, invPumpkinSlice, invPan2, invEvergrain } from '../../common/inventory';
+import { invWhiskey, invVodka, invMRE, invBanana, invApple, invPear, invMango, invMuffin, invLime, invCarrot, invLemon, invPizzaSpoiled, invMedicineCarex, invChicken2, invPumpkinSlice, invPan2, invEvergrain, invWpnMeleeUniqueKrivbekhavi, invRose } from '../../common/inventory';
 import * as weapons from '../../common/weapons';
 import { createNPCNeutral } from '../npc/NPCNeutral';
 import { createNPCNitroExpress } from '../npc/NPCNitroExpress';
 import { createNPCCopperCaps } from '../npc/NPCCopperCaps';
 import { AutoChaserBehavior, AutoSpawnable, DeadlyChaseNPCAutoSpawnable } from '../npc/npcUtils/deadlyChaseNPCAutoSpawnable';
 import { GiantAI, GiantProperties } from '../npc/npcUtils/giantAI';
-import { ChaserBehavior } from '../npc/npcUtils/deadlyChaseNPCCore';
+import { ChaserBehavior, DeadlyChaseNPCCore, Spawnable } from '../npc/npcUtils/deadlyChaseNPCCore';
 import * as inv from '../../common/inventory';
 import { createRewardWithGifts } from '../npc/npcUtils/giftReward';
 import { setFacingRight, setOverrideZ } from '../../common/entities/entityUtils';
@@ -10809,6 +10811,64 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.lanternOnWall(142, 207.375));
 	add(entities.lanternOn(123.4375, 212.25));
 
+	if (DEVELOPMENT) {
+		const deathgripNpc: Spawnable = {
+			speed: 'sprinter',
+			spawnables: [
+				{
+					name: 'Death Grip',
+					info: 'ICpnOCgA/zgH0C8GegJeYUY8/kNCeUdgeUJkRidhSx5gcTlfeUJ2dEB8bTZgdkBrWU87MCWPHByxoKNbAgA+JxY2Jyc3JSUmGBgbIxVANSowJBlAMyY5LSExJRppMDBRXDdIHR2MWEaLAAD/QgBrR2hhR2uZXUt4R0FEISCaLQfPhKIFQFAAB5BACADAAAEtgAn/wgEFG4AB7wAPxBoBBJRA5f8kMAYaceP8GkUAgikmp8nABWjBQWXY8UAM0cdAabacde/iAHAbAPwQgQfEIAyAWgxKKRRfwA4DFHJFLN/BBCSeipAIAcBmmmiiq/gA',
+				}
+			]
+		};
+		const behaviourGrip: AutoChaserBehavior = {
+			onDespawnEntity: entities.deathgripDespawn,
+			onKillEntity: 	entities.deathgripDespawn,
+			onSpawnEntity: 	entities.deathgripSpawn,
+			weapons: [weapons.wpnMeleeNPCGrippa!],
+			dropItems: [
+				{ inv: invWpnMeleeUniqueKrivbekhavi, chance: 99 },
+				{ inv: invRose, chance: 1 }
+			],
+			overrideHealth: 250,
+			overrideDamage: 80,
+			respawnTime: MINUTE * 20,
+			despawnRespawnTime: SECOND * 20,
+			damageScaleFactor: 0.3,
+			healthScaleFactor: 5,
+		};
+
+		const ingredients: Point[]  = [
+			point(6513, 1484),
+			point(6614, 1482),
+			point(6491, 1530),
+			point(6626, 1536),
+			point(6552, 1571),
+		];
+		const grip = new DeadlyChaseNPCCore(deathgripNpc, map, world, behaviourGrip);
+		const deathOriginal = grip['onDeath'];
+		world.aiController.add(grip);
+		/*const clean =*/createSummonArea(
+			[entities.torchOff], [entities.torchOn],
+			map, addScreen, ingredients, [entities.torchHeldLit.type], (client) => {
+				return new Promise(finish => {
+					const spawn = point(205, 63);
+					effectEntity(entities.landmineExplosion(spawn.x, spawn.y), map, world, SECOND);
+					grip['onDeath'] = client => { // TODO: add onDeath event to ai;
+						deathOriginal.apply(grip, [client]);
+						setTimeout( finish, random(MINUTE, MINUTE * 10)); // cool down;
+					};
+					grip.spawn(client, spawn.x, spawn.y);
+				});
+			});
+
+
+		// call this on season change
+		// clean();
+		// world.aiController.remove(grip);
+	}
+
+
 	const ghoulWeapons = [
 		weapons.wpnMeleeNPCGhoulbite
 	];
@@ -10910,6 +10970,7 @@ export function createMainMap(world: World): ServerMap {
 		//predefinedSpawns: [point(51, 88)], // will find closest point to target and spawn entity there ignores automaticArea
 		defaultTrigger: entities.trigger1x1,
 	};
+	
 
 	const spawnableFeralGhoul: AutoSpawnable = {
 		spawnables: [

@@ -11,7 +11,7 @@ import { PONY_TYPE, tileWidth, tileHeight, REGION_SIZE, MAX_HEALTH, MINUTE, SECO
 import { saySystem } from '../../chat';
 import { setEntityName, updateEntityVelocity, setEntityAnimation, stopMoving, findEntitiesAt } from '../../entityUtils';
 import { includes, hasFlag, delay, sample, random, point, distanceXY } from '../../../common/utils';
-import { decreasesDrunk, holdItem, killPlayer, teleportTo } from '../../playerUtils';
+import { decreasesDrunk, holdItem, isHoldingArr, killPlayer, teleportTo, unholdItem } from '../../playerUtils';
 import { noop } from 'lodash';
 import { findEntities, } from '../../serverMap';
 import { randomPosition } from '../../controllers/collectableController';
@@ -1548,5 +1548,60 @@ export async function suggestRandomPlacement(map: ServerMap, density: [number, n
 		}
 	}
 }
+
+
+export interface SummonIngredient {
+	active: boolean;
+	x: number;
+	y: number;
+	ref?: ServerEntity
+}
+
+export function createSummonArea(
+	on: CreateEntityMethod[], off: CreateEntityMethod[],
+	map: ServerMap, add: (entity: Entity) => ServerEntity,
+	summonPoints: Point[], heldRequirement: number[], onSpawn: (client: IClient) => Promise<void>) {
+	const ingredients: SummonIngredient[] = summonPoints.map(({ x, y }) => ({
+		active: false, x, y,
+	}));
+
+	let summoned = false;
+
+	const create = () => {
+		for (const ingredient of ingredients) {
+			if (ingredient.ref) {
+				map.world.removeEntity(ingredient.ref, map);
+			}
+			ingredient.ref = add(sample(on)!(ingredient.x, ingredient.y));
+			ingredient.ref.interact = createInteractTurnOn(ingredient);
+		}
+	};
+
+	const createInteractTurnOn = (ingredient: SummonIngredient) => (self: ServerEntity, client: IClient) => {
+		if (summoned) return;
+		if (!ingredient.active && isHoldingArr(client, heldRequirement)) {
+			ingredient.active = true;
+			unholdItem(client.pony);
+			map.world.removeEntity(self, map);
+			ingredient.ref = add(sample(off)!(ingredient.x, ingredient.y));
+		}
+		if (ingredients.filter(e => e.active).length === summonPoints.length) {
+			summoned = true;
+			create();
+			onSpawn(client).then(() => {
+				summoned = false;
+			});
+		}
+	};
+	create();
+	return () => {
+		for (const ingredient of ingredients) {
+			if (ingredient.ref) {
+				map.world.removeEntity(ingredient.ref, map);
+			}
+		}
+	};
+}
+
 
 export const mainMinimapMap = minimapDef('main', 44, 36);

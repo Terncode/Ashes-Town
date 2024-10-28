@@ -935,6 +935,14 @@ export function holdUnholdItem(entity: ServerEntity, hold: number) {
 	}
 }
 
+export function isHolding(client: IClient, type: number) {
+	return client.pony.options?.hold === type;
+}
+
+export function isHoldingArr(client: IClient, types: number[]) {
+	return types.includes(client.pony.options?.hold || 0);
+}
+
 export function getDrunkenness({ pony }: IClient) {
 	return pony.options ? pony.options.drunk || 0 : 0;
 }
