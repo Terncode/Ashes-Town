@@ -11226,14 +11226,17 @@ export function createMainMap(world: World): ServerMap {
 			world, map, gifts, 5, pickEntity, undefined, undefined, undefined,
 			() => world.holiday === Holiday.Christmas || world.holiday === Holiday.NewYears, 0.08));
 		ctrls.push(new ctrl.CollectableController(
-			world, map, candyCorn, 10, pickEntity, undefined, undefined, undefined,
-			() => world.holiday === Holiday.Halloween, 0.15));
-		ctrls.push(new ctrl.CollectableController(
 			world, map, [entities.cap], 5, pickCap, undefined, 1, undefined, undefined, 0.08));
 		ctrls.push(new ctrl.CollectableController(
 			world, map, [entities.capPurse], 0.8, pickCapPurse, undefined, 1, undefined, undefined, 0.02));
 		ctrls.push(new ctrl.CollectableController(
 			world, map, [entities.capMedkit], 0.05, pickCapMedkit, undefined, 1, undefined, undefined, 0.009));
+		ctrls.push(new ctrl.CollectableController(
+			world, map, candyCorn, 10, pickEntity, undefined, undefined, undefined,
+			() => world.holiday === Holiday.Halloween, 0.15));
+		ctrls.push(new ctrl.CollectableController(
+			world, map, [entities.torchHeldLit], 1, pickEntity, undefined, undefined, undefined,
+			() => world.holiday === Holiday.Halloween, 0.1));
 
 		ctrls.push(new ctrl.PlantController(world, map, {
 			area: rect(344.25, 75.25, 6.5, 0.5),
