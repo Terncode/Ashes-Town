@@ -97,17 +97,19 @@ export const ventFanOff = doodad(n('ventFanOff'), sprites.stableExtras_ventFanOf
 	mixFlags(EntityFlags.StaticY), mixOrder(1));
 
 export const benchMetal = doodad(n('benchMetal'), sprites.metal_bench1, 10, 5, 0,
-	mixFlags(EntityFlags.StaticY));
+	mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Metal));
 export const benchMetal2 = doodad(n('benchMetal2'), sprites.metal_bench2, 34, 8, 0,
-	mixFlags(EntityFlags.StaticY), mixOrder(1));
+	mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Metal), mixOrder(1));
 export const benchMetalLong = doodad(n('benchMetalLong'), sprites.metal_benchLong, 55, 8, 0,
-	mixFlags(EntityFlags.StaticY), mixOrder(1));
+	mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Metal), mixOrder(1));
 
 //used to stack 3 benches on top of another
 export const benchMetal2Tall1 = doodad(n('benchMetal2Tall1'), sprites.metal_bench2, 34, 15, 0,
-	mixFlags(EntityFlags.StaticY), mixOrder(2), mixColliderRect(-42, -12, 87, 27, true, false));
+	mixFlags(EntityFlags.StaticY), mixOrder(2),
+	mixWalkableFlags(WalkableState.Metal),
+	mixColliderRect(-42, -12, 87, 27, true, false));
 export const benchMetal2Tall2 = doodad(n('benchMetal2Tall2'), sprites.metal_bench2, 34, 22, 0,
-	mixFlags(EntityFlags.StaticY), mixOrder(3));
+	mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Metal), mixOrder(3));
 
 export const table3metal = doodad(n('table3metal'), sprites.table_3metal, 11, 8, 0, mixColliderRect(-17, 1, 34, 20));
 export const medTable = doodad(n('medTable'), sprites.metal$stableLab_labTable, 29, 52, 0, mixColliderRect(-41, -25, 84, 30));

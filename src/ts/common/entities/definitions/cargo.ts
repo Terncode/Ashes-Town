@@ -1,6 +1,6 @@
 import * as sprites from '../../../generated/sprites';
-import { EntityFlags } from '../../interfaces/interfaces';
-import { mixColliderRect, mixCover, mixOrder, mixFlags, mixDrawShadow } from '../mixins';
+import { EntityFlags, WalkableState } from '../../interfaces/interfaces';
+import { mixColliderRect, mixCover, mixOrder, mixFlags, mixDrawShadow, mixWalkableFlags } from '../mixins';
 import { doodad, n, registerMix } from '../register';
 
 const cargoDoorClosed = mixColliderRect(-58, -21, 114, 25);
@@ -23,7 +23,7 @@ const cargoTopwalls = mixColliders(
 */
 
 
-export const cargoVRedFloor = doodad(n('cargoVRedFloor'), sprites.cargo_floor, 42, -6, 0);
+export const cargoVRedFloor = doodad(n('cargoVRedFloor'), sprites.cargo_floor, 42, -6, 0, mixWalkableFlags(WalkableState.Metal));
 export const cargoVRedTopwalls = doodad(n('cargoVRedTopwalls'), sprites.cargo_topwalls, 51, 272, 0, mixOrder(1));
 export const cargoVRedSidewalls = doodad(n('cargoVRedSidewalls'), sprites.cargo_sidewalls, 51, 75, 0, mixOrder(1));
 export const cargoVRedRoof = doodad(n('cargoVRedRoof'), sprites.cargo_roof, 43, 265, 0, mixOrder(3), mixFlags(EntityFlags.SeeThrough), cargoSeeThroughRoof);
@@ -37,7 +37,7 @@ export const cargoVRed = doodad(n('cargoVRed'), sprites.cargo_vertical, 51, 269,
 export const cargoHRedTall = doodad(n('cargoHRedTall'), sprites.cargo_horizontal, 127, 237, 0, mixOrder(9), mixFlags(EntityFlags.SeeThrough));
 export const cargoVRedTall = doodad(n('cargoVRedTall'), sprites.cargo_vertical, 51, 352, 0, mixOrder(9), mixFlags(EntityFlags.SeeThrough));
 
-export const cargoVBlueFloor = doodad(n('cargoVBlueFloor'), sprites.cargo_floor, 42, -6, 1);
+export const cargoVBlueFloor = doodad(n('cargoVBlueFloor'), sprites.cargo_floor, 42, -6, 1, mixWalkableFlags(WalkableState.Metal));
 export const cargoVBlueTopwalls = doodad(n('cargoVBlueTopwalls'), sprites.cargo_topwalls, 51, 272, 1, mixOrder(1));
 export const cargoVBlueSidewalls = doodad(n('cargoVBlueSidewalls'), sprites.cargo_sidewalls, 51, 75, 1, mixOrder(1));
 export const cargoVBlueRoof = doodad(n('cargoVBlueRoof'), sprites.cargo_roof, 43, 265, 1, mixOrder(3), mixFlags(EntityFlags.SeeThrough), cargoSeeThroughRoof);
@@ -51,7 +51,7 @@ export const cargoVBlue = doodad(n('cargoVBlue'), sprites.cargo_vertical, 51, 26
 export const cargoHBlueTall = doodad(n('cargoHBlueTall'), sprites.cargo_horizontal, 127, 237, 1, mixOrder(9), mixFlags(EntityFlags.SeeThrough));
 export const cargoVBlueTall = doodad(n('cargoVBlueTall'), sprites.cargo_vertical, 51, 352, 1, mixOrder(9), mixFlags(EntityFlags.SeeThrough));
 
-export const cargoVYellowFloor = doodad(n('cargoVYellowFloor'), sprites.cargo_floor, 42, -6, 2);
+export const cargoVYellowFloor = doodad(n('cargoVYellowFloor'), sprites.cargo_floor, 42, -6, 2, mixWalkableFlags(WalkableState.Metal));
 export const cargoVYellowTopwalls = doodad(n('cargoVYellowTopwalls'), sprites.cargo_topwalls, 51, 272, 2, mixOrder(1));
 export const cargoVYellowSidewalls = doodad(n('cargoVYellowSidewalls'), sprites.cargo_sidewalls, 51, 75, 2, mixOrder(1));
 export const cargoVYellowRoof = doodad(n('cargoVYellowRoof'), sprites.cargo_roof, 43, 265, 2, mixOrder(3), mixFlags(EntityFlags.SeeThrough), cargoSeeThroughRoof);
@@ -65,7 +65,7 @@ export const cargoVYellow = doodad(n('cargoVYellow'), sprites.cargo_vertical, 51
 export const cargoHYellowTall = doodad(n('cargoHYellowTall'), sprites.cargo_horizontal, 127, 237, 2, mixOrder(9), mixFlags(EntityFlags.SeeThrough));
 export const cargoVYellowTall = doodad(n('cargoVYellowTall'), sprites.cargo_vertical, 51, 352, 2, mixOrder(9), mixFlags(EntityFlags.SeeThrough));
 
-export const cargoVGreenFloor = doodad(n('cargoVGreenFloor'), sprites.cargo_floor, 42, -6, 3);
+export const cargoVGreenFloor = doodad(n('cargoVGreenFloor'), sprites.cargo_floor, 42, -6, 3, mixWalkableFlags(WalkableState.Metal));
 export const cargoVGreenTopwalls = doodad(n('cargoVGreenTopwalls'), sprites.cargo_topwalls, 51, 272, 3, mixOrder(1));
 export const cargoVGreenSidewalls = doodad(n('cargoVGreenSidewalls'), sprites.cargo_sidewalls, 51, 75, 3, mixOrder(1));
 export const cargoVGreenRoof = doodad(n('cargoVGreenRoof'), sprites.cargo_roof, 43, 265, 3, mixOrder(3), mixFlags(EntityFlags.SeeThrough), cargoSeeThroughRoof);

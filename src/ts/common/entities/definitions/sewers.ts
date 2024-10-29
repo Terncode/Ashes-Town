@@ -70,44 +70,44 @@ export const sewersCornerT4 = doodad(n('sewersCornerT4'), sprites.sewers_cornerT
 export const sewersCornerTcenter = doodad(n('sewersCornerTcenter'), sprites.sewers_cornerTcenter, 6, 66, 0, mixFlags(EntityFlags.StaticY));
 
 //sewers pipes
-export const sewerPipeCorner = doodad(n('sewerPipeCorner'), sprites.sewerspipe_corner, 23, -6, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Walkable | WalkableState.Stone),
+export const sewerPipeCorner = doodad(n('sewerPipeCorner'), sprites.sewerspipe_corner, 23, -6, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Walkable | WalkableState.Metal),
 	mixColliders(
 		collider(0 - 31, 0, 10, 66, false),
 		collider(43 - 31, 0, 10, 27, false),
 		collider(0 - 31, 43, 53, 24, false),
 	), mixOrder(2));
 
-export const sewerPipeH = doodad(n('sewerPipeH'), sprites.sewerspipe_horizontal, -1, -30, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Walkable | WalkableState.Stone),
+export const sewerPipeH = doodad(n('sewerPipeH'), sprites.sewerspipe_horizontal, -1, -30, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Walkable | WalkableState.Metal),
 	mixColliders(
 		collider(10, 24, 20, 5, false),
 		collider(10, 43, 20, 24, false),
 	), mixOrder(2));
 
 
-export const sewerPipeVS = doodad(n('sewerPipeVS'), sprites.sewerspipe_verticalStart, -8, -6, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Walkable | WalkableState.Stone),
+export const sewerPipeVS = doodad(n('sewerPipeVS'), sprites.sewerspipe_verticalStart, -8, -6, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Walkable | WalkableState.Metal),
 	mixColliders(
 		collider(0, 0, 10, 48, false),
 		collider(43, 0, 10, 48, false),
 	), mixOrder(1));
-export const sewerPipeV = doodad(n('sewerPipeV'), sprites.sewerspipe_vertical, -12, -8, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Walkable | WalkableState.Stone),
+export const sewerPipeV = doodad(n('sewerPipeV'), sprites.sewerspipe_vertical, -12, -8, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Walkable | WalkableState.Metal),
 	mixColliders(
 		collider(0, 20, 10, 48, false),
 		collider(43, 20, 10, 48, false),
 	), mixOrder(1));
 
-export const sewerPipeVNoL = doodad(n('sewerPipeVNoL'), sprites.sewerspipe_vertical, -12, -8, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Walkable | WalkableState.Stone),
+export const sewerPipeVNoL = doodad(n('sewerPipeVNoL'), sprites.sewerspipe_vertical, -12, -8, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Walkable | WalkableState.Metal),
 	mixColliderRect(0, 0, 10, 48, false), mixOrder(1), mixWalkableRect(10, 0, 43, 48, true));
 
-export const sewerPipeVEnd = doodad(n('sewerPipeVEnd'), sprites.sewerspipe_vertical, -12, -8, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Walkable | WalkableState.Stone),
+export const sewerPipeVEnd = doodad(n('sewerPipeVEnd'), sprites.sewerspipe_vertical, -12, -8, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Walkable | WalkableState.Metal),
 	mixColliders(
 		collider(0, 0, 10, 48, false),
 		collider(43, 0, 10, 48, false),
 		collider(0, 30, 54, 41, false),
 	), mixOrder(1));
 
-export const sewerPipeVT = doodad(n('sewerPipeVT'), sprites.sewerspipe_verticalThing, -17, 8, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Walkable | WalkableState.Stone), mixColliderRounded(17, 6, 19, 12, 4), mixOrder(2));
+export const sewerPipeVT = doodad(n('sewerPipeVT'), sprites.sewerspipe_verticalThing, -17, 8, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Walkable | WalkableState.Metal), mixColliderRounded(17, 6, 19, 12, 4), mixOrder(2));
 
-export const sewerPipeBig = doodad(n('sewerPipeBig'), sprites.sewerspipe_bigpipe, 0, 15, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Walkable | WalkableState.Stone), mixColliderRect(0, 20, 46, 49), mixOrder(2));
+export const sewerPipeBig = doodad(n('sewerPipeBig'), sprites.sewerspipe_bigpipe, 0, 15, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Walkable | WalkableState.Metal), mixColliderRect(0, 20, 46, 49), mixOrder(2));
 
 export const sewerPipeBigWater = doodad(n('sewerPipeBigWater'), sprites.sewersYellow_pipewater, -14, -31, 0, mixFlags(EntityFlags.StaticY), mixOrder(3));
 
@@ -158,7 +158,7 @@ export const sewersBridgeHorizontal = doodad(n('sewersBridgeHorizontal'), sprite
 		collider(-36, 27, 73, 29, false),
 	),
 	mixFlags(EntityFlags.StaticY),
-	mixWalkableFlags(WalkableState.Walkable | WalkableState.Stone)
+	mixWalkableFlags(WalkableState.Walkable | WalkableState.Metal)
 );
 
 export const sewersBridgeVertical = doodad(n('sewersBridgeVertical'), sprites.sewersbridge_2, 35, 0, 0,
@@ -167,7 +167,7 @@ export const sewersBridgeVertical = doodad(n('sewersBridgeVertical'), sprites.se
 		collider(5, 0, 16, 67, false),
 	),
 	mixFlags(EntityFlags.StaticY),
-	mixWalkableFlags(WalkableState.Walkable | WalkableState.Stone),
+	mixWalkableFlags(WalkableState.Walkable | WalkableState.Metal),
 	mixOrder(1));
 
 export const sewersBridgeVerticalShort = doodad(n('sewersBridgeVerticalShort'), sprites.sewersbridge_2shorter, 35, 0, 0,
@@ -177,7 +177,7 @@ export const sewersBridgeVerticalShort = doodad(n('sewersBridgeVerticalShort'), 
 	),
 	mixBounds(-32, -1, 38, 32),
 	mixFlags(EntityFlags.StaticY),
-	mixWalkableFlags(WalkableState.Walkable | WalkableState.Stone),
+	mixWalkableFlags(WalkableState.Walkable | WalkableState.Metal),
 	mixOrder(1));
 
 export const sewersVoid = registerMix(n('sewersVoid'), mixDraw(sprites.dev_tileBlack, 0, 90), mixFlags(EntityFlags.StaticY));
@@ -199,19 +199,19 @@ export const manhole = registerMix(n('manhole'),
 	mixDrawSeasonal({
 		summer: { sprite: sprites.misc6_manhole, dx: 22, dy: 3, palette: 0 },
 		winter: { sprite: sprites.misc6_manhole, dx: 22, dy: 3, palette: 1 },
-	}), mixFlags(EntityFlags.StaticY));
+	}), mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Metal));
 
 export const manholeClosed = doodad(n('manholeClosed'),
-	sprites.misc6_manholeClosed, 26, 3, 0, mixOrder(-1), mixFlags(EntityFlags.StaticY));
+	sprites.misc6_manholeClosed, 26, 3, 0, mixOrder(-1), mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Metal));
 
 export const manholeGlow = registerMix(n('manholeGlow'),
 	mixDraw(sprites.manholeGlow, -1, 18, 0),
 	mixLightSprite(sprites.light_manholeGlow, 0xffff00ff, -1, 18),
-	mixLight(0x06ff0020, 0, -12, 70, 32));
+	mixLight(0x06ff0020, 0, -12, 70, 32), mixWalkableFlags(WalkableState.Metal));
 
 export const manholeLight = registerMix(n('manholeLight'),
 	mixLight(0xffffd2ff, 0, -30, 250, 250),
-	mixFlags(EntityFlags.OnOff));
+	mixFlags(EntityFlags.OnOff), mixWalkableFlags(WalkableState.Metal));
 
 export const sewersLadder = doodad(n('sewersLadder'), sprites.sewersYellow_ladder, 13, 62, 0, mixFlags(EntityFlags.StaticY), mixOrder(2));
 export const sewersLadder2 = doodad(n('sewersLadder2'), sprites.sewersYellow_ladder2, 13, -4, 0, mixFlags(EntityFlags.StaticY), mixOrder(1));

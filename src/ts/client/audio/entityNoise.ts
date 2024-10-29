@@ -35,6 +35,8 @@ function getWalkableSound(x: number, y: number, map: IMap<Region | undefined>, r
 			return random.getRandomStone();
 		} else if (hasFlag(state, WalkableState.Wood)) {
 			return random.getRandomWood();
+		} else if (hasFlag(state, WalkableState.Metal)) {
+			return random.getRandomMetal();
 		}
 		// else if (hasFlag(state, WalkableState.Snow)) {
 		// 	return random.getRandomSnow();
@@ -60,6 +62,12 @@ class SurfaceSounds {
 		'walkingMoving_playerWalkingWoodClip',
 		'walkingMoving_playerWalkingWoodClop'
 	];
+	private readonly metalSounds: Playable[] =  [
+		'walkingMoving_playerWalkingMetal1',
+		'walkingMoving_playerWalkingMetal2',
+		'walkingMoving_playerWalkingMetal3',
+		'walkingMoving_playerWalkingMetal4',
+	];
 	getRandomGlass() {
 		return sample(this.grassSounds)!;
 	}
@@ -71,6 +79,9 @@ class SurfaceSounds {
 	}
 	getRandomWood() {
 		return sample(this.woodSounds)!;
+	}
+	getRandomMetal() {
+		return sample(this.metalSounds)!;
 	}
 }
 

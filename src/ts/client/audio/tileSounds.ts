@@ -19,6 +19,12 @@ const WOOD: Playable[] =  [
 	'walkingMoving_playerWalkingWoodClip',
 	'walkingMoving_playerWalkingWoodClop',
 ];
+const METAL: Playable[] =  [
+	'walkingMoving_playerWalkingMetal1',
+	'walkingMoving_playerWalkingMetal2',
+	'walkingMoving_playerWalkingMetal3',
+	'walkingMoving_playerWalkingMetal4',
+];
 
 function key(tile: TileType, mapType?: MapType, holiday?: Holiday, season?: Season, weather?: Weather) {
 	const m = mapType ? `m${mapType}` : '';
@@ -67,7 +73,7 @@ registerSoundForTile(WOOD, TileType.ElevatedSaloonWood);
 registerSoundForTile(HARD_SURFACE, TileType.Stone);
 registerSoundForTile(HARD_SURFACE, TileType.Stone2);
 
-registerSoundForTile(HARD_SURFACE, TileType.Grate);
+registerSoundForTile(METAL, TileType.Grate);
 registerSoundForTile(HARD_SURFACE, TileType.Stable);
 registerSoundForTile(HARD_SURFACE, TileType.StableDark);
 registerSoundForTile(HARD_SURFACE, TileType.Concrete);
