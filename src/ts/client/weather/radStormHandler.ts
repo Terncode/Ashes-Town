@@ -86,7 +86,7 @@ export class FogHandler implements WeatherHandler  {
 		if (getRegionGlobal(map, xMin, yMin)) {
 			const entity = fog(xMin, yMin);
 			addEntity(map, entity);
-			entity.y += 14.5;
+			entity.y += 18.5;
 			entity.x += 1.5;
 		}
 		this.fogSprites.add(region);

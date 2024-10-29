@@ -23,7 +23,7 @@ const fogColor = 0x9bc798b5;
 //export const FOG_HEIGHT = 150;
 export const FOG_WIDTH = 50;
 export const fog = registerMix(n('fog'),
-	mixAnimation(sprites.fog, 4, FOG_WIDTH, 350, {
+	mixAnimation(sprites.fog, 4, FOG_WIDTH, 450, {
 		color: fogColor,
 		repeat: false,
 	}), mixFlags(EntityFlags.StaticY));
