@@ -141,14 +141,14 @@ const pingPongDialoguesFull: SpeechDialogueDesc = {
 	maxTime: 60
 };
 const pingpongDialogueHalloween: Dialogue[] = [
-	{ message: 'Nightmare Night!', type: MessageType.NPC },
-	{ message: 'What a fright!', type: MessageType.NPC },
-	{ message: 'Give me something sweet to bite!', type: MessageType.NPC },
-	{ message: 'Too lazy to collect the toys? Well they\'re on sale!', type: MessageType.NPCRed }
+	{ message: 'Nightmare Night!', type: MessageType.NPC }, //Найтмер Найт!
+	{ message: 'What a fright!', type: MessageType.NPC }, //Какая жуть!
+	{ message: 'Give me something sweet to bite!', type: MessageType.NPC }, //Дай мне что-нибудь куснуть!
+	{ message: 'Too lazy to collect the toys? Well they\'re on sale!', type: MessageType.NPCRed } //Лень собирать все игрушки? Объявляю время скидок!
 ];
 const pingpongDialogueChristmas: Dialogue[] = [
-	{ message: 'Want some cheap toys and don\'t feel like collecting? They\'re on sale!', type: MessageType.NPCRed },
-	{ message: 'Happy Hearth\'s Warming!', type: MessageType.NPC },
+	{ message: 'Want some cheap toys and don\'t feel like collecting? They\'re on sale!', type: MessageType.NPCRed }, //Хотите затариться дешёвыми игрушками, но вам лень их собирать? Скидки, скидки, скидки!
+	{ message: 'Happy Hearth\'s Warming!', type: MessageType.NPC }, //С Огревающим Очагом!
 ];
 
 const pingpongDialogueFullHalloween: SpeechDialogueDesc = {
