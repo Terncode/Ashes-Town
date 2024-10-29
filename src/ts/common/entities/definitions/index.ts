@@ -5,6 +5,7 @@ export * from './dummies';
 export * from './food';
 export * from './weapons';
 export * from './lights';
+export * from './candle';
 export * from './cave';
 export * from './drinks';
 export * from './beach';
