@@ -451,7 +451,7 @@ export const lAudioStereoOnCamera = DefinedLocalization.define({
 });
 
 export const lAudioFocusLoss = DefinedLocalization.define({
-	default: 'On foucs lost do',
+	default: 'On focus lost (alt-tab)',
 	ru: 'При потере фокуса',
 });
 
