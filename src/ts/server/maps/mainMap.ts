@@ -15,6 +15,7 @@ import {
 } from './utils/mapUtils';
 import {
 	createWoodenFenceMaker, createBarberedFence, createParkFenceMaker, createStoneWallFenceMaker, createSignWithText, createCoolDownGive
+	createWoodenFenceMaker, createBarberedFence, createParkFenceMaker, createStoneWallFenceMaker, createSignWithText, createCoolDownGive, boopLight
 } from '../controllerUtils';
 import { ServerEntity, IClient, ServerMap, MapUsage } from '../serverInterfaces';
 import { /* GhostAnimation,*/ DogDarkAnimation, CatAnimation,
@@ -1592,6 +1593,71 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.skeleton1Right(107.65625, 125.125));
 		add(entities.skeletonCart(82.4375, 131.625));
 		add(entities.halloweenSan(73.25, 216.4166666666666));
+
+		add(entities.satana3(244.78125, 38.583333333333336));
+		add(entities.satana4(247.1875, 38.166666666666664));
+		add(entities.satana2(246.375, 34.083333333333336));
+		add(entities.satana5(241.65625, 36.541666666666664));
+		add(entities.satana1(242.1875, 35.25));
+		add(entities.satana7(240.65625, 39.458333333333336));
+		add(setFacingRight(entities.satana1(246.875, 35.333333333333336)));
+		add(entities.satana1(243.40625, 36.041666666666664));
+		add(entities.satana3(245.15625, 38.583333333333336));
+		add(entities.bloodfloor2(244.40625, 38.75));
+		add(entities.bloodfloor3(243.71875, 38.375));
+		createAnimatedSkeleton(244.46875, 38.666666666666664, add);
+		add(entities.satana6(244.09375, 40.5));
+		add(setFacingRight(entities.satana6(245.875, 40.375)));
+
+		const deathgripNpc: Spawnable = {
+			speed: 'sprinter',
+			spawnables: [
+				{
+					name: 'Death Grip',
+					info: 'ICpnOCgA/zgH0C8GegJeYUY8/kNCeUdgeUJkRidhSx5gcTlfeUJ2dEB8bTZgdkBrWU87MCWPHByxoKNbAgA+JxY2Jyc3JSUmGBgbIxVANSowJBlAMyY5LSExJRppMDBRXDdIHR2MWEaLAAD/QgBrR2hhR2uZXUt4R0FEISCaLQfPhKIFQFAAB5BACADAAAEtgAn/wgEFG4AB7wAPxBoBBJRA5f8kMAYaceP8GkUAgikmp8nABWjBQWXY8UAM0cdAabacde/iAHAbAPwQgQfEIAyAWgxKKRRfwA4DFHJFLN/BBCSeipAIAcBmmmiiq/gA',
+				}
+			]
+		};
+		const behaviourGrip: AutoChaserBehavior = {
+			onDespawnEntity: entities.deathgripDespawn,
+			onKillEntity: 	entities.deathgripDespawn,
+			onSpawnEntity: 	entities.deathgripSpawn,
+			weapons: [weapons.wpnMeleeNPCGrippa!],
+			dropItems: [
+				{ inv: invWpnMeleeUniqueKrivbekhavi, chance: 99 },
+				{ inv: invRose, chance: 1 }
+			],
+			overrideHealth: 250,
+			overrideDamage: 80,
+			respawnTime: MINUTE * 20,
+			despawnRespawnTime: SECOND * 20,
+			damageScaleFactor: 0.3,
+			healthScaleFactor: 5,
+		};
+
+		const ingredients: Point[]  = [
+			point(7840, 1045),
+			point(7703, 963),
+			point(7754, 863),
+			point(7912, 850),
+			point(7973, 959),
+		];
+		const grip = new DeadlyChaseNPCCore(deathgripNpc, map, world, behaviourGrip);
+		const deathOriginal = grip['onDeath'];
+		world.aiController.add(grip);
+		createSummonArea(
+			[entities.candleSmallRedOff], [entities.candleSmallRedOn],
+			map, addScreen, ingredients, [entities.torchHeldLit.type], (client) => {
+				return new Promise(finish => {
+					const spawn = point(244, 38.667);
+					effectEntity(entities.landmineExplosion(spawn.x, spawn.y), map, world, SECOND);
+					grip['onDeath'] = client => { // TODO: add onDeath event to ai;
+						deathOriginal.apply(grip, [client]);
+						setTimeout( finish, random(MINUTE, MINUTE * 10)); // cool down;
+					};
+					grip.spawn(client, spawn.x, spawn.y);
+				});
+			});
 	} else {
 		add(entities.skull1left(246.344, 173.167));
 
@@ -2124,6 +2190,10 @@ export function createMainMap(world: World): ServerMap {
 				holdItem(client.pony, entities.stick1meat2.type);
 			} else if	(hold === entities.stick2meat1.type) {
 				holdItem(client.pony, entities.stick2meat2.type);
+			}
+
+			if (hold === entities.torchHeldUnlit.type) {
+				holdItem(client.pony, entities.torchHeldLit.type);
 			}
 		};
 	};
@@ -10802,6 +10872,15 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.shells7(270.031, 40.958));
 	add(entities.shells7(275.156, 44.375));
 
+	const addCandleLargeWhite = (x: number, y: number) => {
+		const entity = add(entities.candleLargeWhite(x, y));
+		entity.boopX = 0;
+		entity.boopY = 0.4;
+		entity.boop = boopLight;
+	};
+
+	addCandleLargeWhite(112.875, 236);
+
 	addScreen(setOverrideZ(entities.drinkWorldDrapis(3190, 435), 44));
 	addScreen(entities.drinkWorldLemonadeBottle(5098, 79));
 	addScreen(entities.drinkWorldLemonadeBottle(6403, 33));
@@ -10810,64 +10889,6 @@ export function createMainMap(world: World): ServerMap {
 	// !raid
 	add(entities.lanternOnWall(142, 207.375));
 	add(entities.lanternOn(123.4375, 212.25));
-
-	if (DEVELOPMENT) {
-		const deathgripNpc: Spawnable = {
-			speed: 'sprinter',
-			spawnables: [
-				{
-					name: 'Death Grip',
-					info: 'ICpnOCgA/zgH0C8GegJeYUY8/kNCeUdgeUJkRidhSx5gcTlfeUJ2dEB8bTZgdkBrWU87MCWPHByxoKNbAgA+JxY2Jyc3JSUmGBgbIxVANSowJBlAMyY5LSExJRppMDBRXDdIHR2MWEaLAAD/QgBrR2hhR2uZXUt4R0FEISCaLQfPhKIFQFAAB5BACADAAAEtgAn/wgEFG4AB7wAPxBoBBJRA5f8kMAYaceP8GkUAgikmp8nABWjBQWXY8UAM0cdAabacde/iAHAbAPwQgQfEIAyAWgxKKRRfwA4DFHJFLN/BBCSeipAIAcBmmmiiq/gA',
-				}
-			]
-		};
-		const behaviourGrip: AutoChaserBehavior = {
-			onDespawnEntity: entities.deathgripDespawn,
-			onKillEntity: 	entities.deathgripDespawn,
-			onSpawnEntity: 	entities.deathgripSpawn,
-			weapons: [weapons.wpnMeleeNPCGrippa!],
-			dropItems: [
-				{ inv: invWpnMeleeUniqueKrivbekhavi, chance: 99 },
-				{ inv: invRose, chance: 1 }
-			],
-			overrideHealth: 250,
-			overrideDamage: 80,
-			respawnTime: MINUTE * 20,
-			despawnRespawnTime: SECOND * 20,
-			damageScaleFactor: 0.3,
-			healthScaleFactor: 5,
-		};
-
-		const ingredients: Point[]  = [
-			point(6513, 1484),
-			point(6614, 1482),
-			point(6491, 1530),
-			point(6626, 1536),
-			point(6552, 1571),
-		];
-		const grip = new DeadlyChaseNPCCore(deathgripNpc, map, world, behaviourGrip);
-		const deathOriginal = grip['onDeath'];
-		world.aiController.add(grip);
-		/*const clean =*/createSummonArea(
-			[entities.torchOff], [entities.torchOn],
-			map, addScreen, ingredients, [entities.torchHeldLit.type], (client) => {
-				return new Promise(finish => {
-					const spawn = point(205, 63);
-					effectEntity(entities.landmineExplosion(spawn.x, spawn.y), map, world, SECOND);
-					grip['onDeath'] = client => { // TODO: add onDeath event to ai;
-						deathOriginal.apply(grip, [client]);
-						setTimeout( finish, random(MINUTE, MINUTE * 10)); // cool down;
-					};
-					grip.spawn(client, spawn.x, spawn.y);
-				});
-			});
-
-
-		// call this on season change
-		// clean();
-		// world.aiController.remove(grip);
-	}
-
 
 	const ghoulWeapons = [
 		weapons.wpnMeleeNPCGhoulbite
