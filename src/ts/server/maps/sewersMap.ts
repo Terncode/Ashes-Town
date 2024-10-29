@@ -60,6 +60,11 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		add(entities.jackoOn(35.62500, 56.292));
 		add(entities.jackoOn(42.96875, 86.25));
 		add(setOverrideZ(entities.jackoOnNoCollider(93.46875, 47.043), 37));
+	} else {
+		// Memorial
+		// here lies Death Grip 2022-2022? Or 2020-2022? Anyway,
+		// May she haunt players
+		add(entities.gripPostHall2022(45.40625, 99.375));
 	}
 }
 
@@ -1476,11 +1481,6 @@ export function createSewersMap(world: World): ServerMap {
 
 	map.spawns.set('qq', rect(95, 10, 1, 1));
 	map.spawns.set('ww', rect(48, 75, 1, 1));
-
-	// Memorial
-	// here lies Death Grip 2022-2022? Or 2020-2022? Anyway,
-	// May she haunt players
-	add(entities.gripPostHall2022(45.40625, 99.375));
 
 	const ctrls = map.controllers;
 

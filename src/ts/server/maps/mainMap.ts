@@ -1575,7 +1575,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.satana3(245.15625, 38.583333333333336));
 		add(entities.bloodfloor2(244.40625, 38.75));
 		add(entities.bloodfloor3(243.71875, 38.375));
-		createAnimatedSkeleton(244.46875, 38.666666666666664, add);
+		add(entities.gripPostHall2022(244.906, 38.625)); //RIP
 		add(entities.satana6(244.09375, 40.5));
 		add(setFacingRight(entities.satana6(245.875, 40.375)));
 
