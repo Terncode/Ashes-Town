@@ -612,7 +612,7 @@ export const stableElevatorOpen = doodad(n('stableElevatorOpen'), sprites.stable
 
 export const stableElevatorShadow = doodad(n('stableElevatorShadow'), sprites.stableExtras_elevatorShadow, 0, 49, 0);
 
-export const elevatorFloor = decalOffset(n('elevatorFloor'), sprites.elevator_floor, 25, 4, undefined, mixWalkableFlags(WalkableState.Stone));
+export const elevatorFloor = decalOffset(n('elevatorFloor'), sprites.elevator_floor, 25, 4, undefined, mixWalkableFlags(WalkableState.Metal));
 export const elevatorTop = decalOffset(n('elevatorTop'), sprites.elevator_top, 70, 171);
 
 export const elevatorlamp = registerMix(n('elevatorlamp'),
