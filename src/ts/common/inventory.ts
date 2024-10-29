@@ -1690,7 +1690,7 @@ export const invGift = describeInventoryItem('gift', { default: '🎄 Gift', ru:
 	}
 });
 export const invCandyCorn = describeInventoryItem('candy-corn', { default: '🎃 Candy Corn', ru: '🎃 Кукурузная Конфета'}, {
-	holdableType: [entities.candyCorn.type, entities.candyCornFlipped.type],
+	holdableType: [entities.candyCorn.type],
 	description: { default: 'Toy accessory' + newline +  localeInteractive, ru: 'Игрушка на голову' + newline +  localeInteractiveRU },
 	invAction: InvAction.Hold,
 	maxQuantity: 8,

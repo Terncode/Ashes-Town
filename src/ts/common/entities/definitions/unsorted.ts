@@ -773,12 +773,12 @@ export const candyCorn = doodad(n('candy-corn'), sprites.halloween2024_candycorn
 	mixLight(0xff970090, 0, 2, 30, 30),
 	mixFlags(EntityFlags.Usable));
 
-export const candyCornFlipped = doodad(n('candy-corn-flipped'), sprites.halloween2024_candycorn2, 4, 6, 0,
+/*export const candyCornFlipped = doodad(n('candy-corn-flipped'), sprites.halloween2024_candycorn2, 4, 6, 0,
 	mixInteract(-7, -3, 15, 15, 1.5),
 	mixPickable(29, 47),
 	mixLightSprite(sprites.light_candycornFlipped, 0xffffffff, 4, 6),
 	mixLight(0xff970090, 0, 2, 30, 30),
-	mixFlags(EntityFlags.Usable));
+	mixFlags(EntityFlags.Usable));*/
 
 // confetti gun
 const confettiInteractive = mixInteract(-9, -15, 18, 20, 1.5);
