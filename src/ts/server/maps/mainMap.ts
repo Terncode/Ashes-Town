@@ -14,7 +14,6 @@ import {
 	effectEntity,
 } from './utils/mapUtils';
 import {
-	createWoodenFenceMaker, createBarberedFence, createParkFenceMaker, createStoneWallFenceMaker, createSignWithText, createCoolDownGive
 	createWoodenFenceMaker, createBarberedFence, createParkFenceMaker, createStoneWallFenceMaker, createSignWithText, createCoolDownGive, boopLight
 } from '../controllerUtils';
 import { ServerEntity, IClient, ServerMap, MapUsage } from '../serverInterfaces';
