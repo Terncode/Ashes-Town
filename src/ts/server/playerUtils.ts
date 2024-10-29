@@ -978,8 +978,8 @@ export const giftToysTypes = [
 ];
 
 export const candyToysTypes = [
-	entities.candyCorn.type,
-	entities.candyCornFlipped.type
+	entities.candyCorn.type
+	/*entities.candyCornFlipped.type*/
 ];
 
 export const giftRandomTypes = [
