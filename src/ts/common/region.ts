@@ -1,4 +1,4 @@
-import { TileType, Region, IMap, EntityFlags, PathColliderNode, Entity, EntityState } from './interfaces/interfaces';
+import { TileType, Region, IMap, PathColliderNode, Entity, EntityState } from './interfaces/interfaces';
 import { clamp, hasFlag } from './utils';
 import { tileWidth, tileHeight, REGION_SIZE, REGION_WIDTH, REGION_HEIGHT, PATH_FINDER_NODES, PATH_FINDER_NODES_STEP, PONY_TYPE, } from './constants';
 import { rectToWorld, toScreenX, toScreenY, toWorldX, toWorldY } from './positionUtils';
@@ -486,11 +486,8 @@ export function generateRegionWalkableMap<T extends Region | undefined>(region: 
 				const entityY = toScreenY(entity.y - baseY) | 0;
 
 				let value = 0;
-				if (hasFlag(entity.flags, EntityFlags.WalkableWater)) {
-					value = 1;
-				}
-				if (hasFlag(entity.flags, EntityFlags.BobbingWater)) {
-					value = 2;
+				if (entity.walkableFlags != null) {
+					value = entity.walkableFlags;
 				}
 
 				if (!value) continue;

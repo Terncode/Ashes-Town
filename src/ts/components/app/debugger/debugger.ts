@@ -53,6 +53,7 @@ export class Debugger implements OnInit {
 				{name: 'Show interact bounds', flag: 'interact', userInput: UserInput.DEBUGGER_SHOW_INTERACT_BOUNDS},
 				{name: 'Show triggers', flag: 'trigger', userInput: UserInput.DEBUGGER_SHOW_TRIGGERS},
 				{name: 'Show detailed info', flag: 'detailedInfo', userInput: UserInput.DEBUGGER_SHOW_DETAILS_INFO},
+				{name: 'Show audio info', flag: 'audioEngineInfo', userInput: UserInput.DEBUGGER_SHOW_AUDIO_ENGINE_INFO},
 				{name: 'Show palette', flag: 'showPalette', userInput: UserInput.DEBUGGER_SHOW_PALETTE},
 				{name: 'Show regions', flag: 'showRegions', userInput: UserInput.DEBUGGER_SHOW_REGION},
 				{name: 'Show info', flag: 'showInfo', userInput: UserInput.DEBUGGER_SHOW_INFO},
@@ -238,15 +239,6 @@ export class Debugger implements OnInit {
 			}};
 			this.actionDebugFlags.push(tileEngine);
 
-			this.actionDebugFlags.push({name: 'Next music track', fn: () => {
-			 	this.game.audio.initMusicTrack(this.game.season, this.game.holiday, this.game.__map.type, this.game.__map.state.weather);
-			 	this.game.audio.musicPlayer.playNext();
-			}});
-
-			this.actionDebugFlags.push({name: 'Next ambient track', fn: () => {
-				this.game.audio.initAmbientTrack(this.game.season, this.game.holiday, this.game.__map.type, this.game.__map.state.weather);
-				this.game.audio.ambientPlayer.playNext();
-		   	}});
 			// this.actionDebugFlags.push({name: 'Party', fn: () => {
 			// 	this.game.send(server => server.editorAction({ type: 'party' }));
 		   	// }});

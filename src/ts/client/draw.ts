@@ -1,17 +1,24 @@
 import {
-	Entity, DrawOptions, Camera, PaletteSpriteBatch, SpriteBatch, TileSets, Engine, Pony, WorldMap, EntityState, EntityFlags,
+	Entity, DrawOptions, Camera, PaletteSpriteBatch,
+	SpriteBatch, TileSets, Engine, Pony, WorldMap, EntityState, EntityFlags,
 	Variant, SmoothCamera, defaultDrawOptions, defaultWorldState, PathColliderNode,
+	AudioType,
+	WalkableState,
 } from '../common/interfaces/interfaces';
 import { isBoundsVisible } from '../common/camera';
-import { drawBounds, drawPixelText, drawBoundsOutline, drawOutlineRect, drawWorldBounds } from '../graphics/graphicsUtils';
-import { ORANGE, BLUE, PURPLE, BLACK, RED, WHITE, CYAN, HOTPINK, GRAY, GREEN, TRANSPARENT } from '../common/colors';
+import { drawBounds, drawPixelText, drawBoundsOutline,
+	 drawOutlineRect, drawWorldBounds } from '../graphics/graphicsUtils';
+import { ORANGE, BLUE, PURPLE, BLACK, RED, WHITE, CYAN,
+	HOTPINK, GRAY, GREEN, YELLOW, TRANSPARENT, MAGENTA } from '../common/colors';
 import { toScreenX, toScreenY, toWorldX, toWorldY } from '../common/positionUtils';
 import { tileWidth, tileHeight, PONY_TYPE, REGION_SIZE, REGION_WIDTH, REGION_HEIGHT, PONY_IN_WATER_HEIGHT,
 	WATER_FPS, PATH_FINDER_NODES_STEP } from '../common/constants';
 import { forEachRegion, getMapHeightAt } from './worldMap';
 import { drawPonyEntity, drawPonyEntityLight, drawPonyEntityLightSprite } from './pony';
-import { getInteractBounds, sortEntities, isHidden, getSitOnBounds, getHitboxBounds } from '../common/entities/entityUtils';
-import { drawTiles, drawTilesNew, drawTilesDebugInfo, waterHeight, getTile, isFullyInWater, isInWaterAt, isOnIceAt } from '../common/tileUtils';
+import { getInteractBounds, sortEntities, isHidden,
+	getSitOnBounds, getHitboxBounds } from '../common/entities/entityUtils';
+import { drawTiles, drawTilesNew, drawTilesDebugInfo,
+	waterHeight, getTile, isFullyInWater, isInWaterAt, isOnIceAt } from '../common/tileUtils';
 import { withAlpha, withAlphaFloat } from '../common/color';
 import { timeStart, timeEnd } from '../common/timing';
 import { empty, hasFlag, point, sample } from '../common/utils';
@@ -29,6 +36,7 @@ import { drawCanvas } from '../graphics/contextSpriteBatch';
 import { paletteSpriteSheet } from '../generated/sprites';
 import { Season, Weather } from '../common/interfaces/commonInterfaces';
 import { mockPaletteManager } from '../common/paletteManager';
+import { compact } from 'lodash';
 
 const SELECTED_ENTITY_BOUNDS = withAlphaFloat(ORANGE, 0.5);
 
@@ -64,7 +72,7 @@ function drawEntities(batch: PaletteSpriteBatch, player: Pony, map: WorldMap, ca
 				if (playerDrawn && (entity.flags & EntityFlags.SeeThrough)) {
 					batch.depth += 1.0;
 				}
-				if (entity.flags & EntityFlags.BobbingWater && isFullyInWater(map, entity)) {
+				if (entity.walkableFlags & WalkableState.Bobbing && isFullyInWater(map, entity)) {
 					const frame = (((options.gameTime / 1000) * WATER_FPS) | 0);
 					entity.z = waterHeight[frame % waterHeight.length];
 				}
@@ -544,6 +552,7 @@ function weatherToString(weather: Weather) {
 	return 'Unknown';
 }
 
+
 export function drawDetailedInfo(game: PonyTownGame) {
 	if (BETA || MAPDEV) {
 		const xOffset = 1;
@@ -560,6 +569,7 @@ export function drawDetailedInfo(game: PonyTownGame) {
 		const y: number | string = game.__player && game.__player.y || 0;
 		const z: number | string = game.__player && getMapHeightAt(game.__map, x, y, game.time) || 0;
 		const socket = game.__socket;
+
 		const write = [
 			`${game.drawFps.toFixed()} fps ping ${game.lastPing}ms GQ: ${game.settings.browser.graphicsQuality} T: ${tile}`,
 			`ED: ${game.entitiesDrawn} E: ${game.engine.toFixed()}`,
@@ -588,42 +598,6 @@ export function drawDetailedInfo(game: PonyTownGame) {
 			`      X:${game.camera.current.x}  Y:${game.camera.current.actualY} W:${game.camera.current.w} H:${game.camera.current.h}`,
 			`      X:${game.camera.calc.x.toFixed(2)}  Y:${game.camera.calc.actualY.toFixed(2)} W:${game.camera.calc.w.toFixed(2)} H:${game.camera.calc.h.toFixed(2)}`,
 		];
-		if (game.audio.musicPlayer) {
-			const instance = game.audio.musicPlayer['instance'];
-			if (instance && instance.id) {
-				small.push(
-					`Music player ${instance.id} V:${Math.round(game.audio.musicPlayer['volume'] * 100)}`,
-					`ID:${instance.howl.duration()}s ${instance.howl.playing() ? 'Playing' : 'Paused'} ${instance.track.name}`
-				);
-			}
-			const tracks = game.audio.musicPlayer['tracks'];
-			if (tracks) {
-				for (const track of tracks) {
-					small.push(` - ${track.name}`);
-					// for (const src of track.src) {
-					// 	small.push(`   ${src}`);
-					// }
-				}
-			}
-		}
-		if (game.audio.ambientPlayer) {
-			const instance = game.audio.ambientPlayer['instance'];
-			if (instance && instance.id) {
-				small.push(
-					`Ambient player ${instance.id} V:${Math.round(game.audio.ambientPlayer['volume'] * 100)}`,
-					`ID:${instance.howl.duration()}s ${instance.howl.playing() ? 'Playing' : 'Paused'} ${instance.track.name}`
-				);
-			}
-			const tracks = game.audio.ambientPlayer['tracks'];
-			if (tracks) {
-				for (const track of tracks) {
-					small.push(` - ${track.name}`);
-					// for (const src of track.src) {
-					// 	small.push(`   ${src}`);
-					// }
-				}
-			}
-		}
 
 		small.push('');
 
@@ -662,6 +636,82 @@ export function drawDetailedInfo(game: PonyTownGame) {
 	}
 }
 
+
+export function drawAudioInfo(game: PonyTownGame) {
+	if (BETA) {
+		const  { spritePlayer, volume } = game.audioEngine.__getDebug();
+		const chls = game.audioEngine.unifiedPlayer?.channels;
+		if (!chls)
+			return;
+
+		const xOffset = 1;
+		const yOffset = 20;
+		//spriteBatch.begin();
+		const spriteBatch = game.webgl!.spriteBatch;
+		const scale = 2;
+		spriteBatch.begin();
+		spriteBatch.save();
+		spriteBatch.scale(scale, scale);
+
+
+		const audioLines = [
+			{c: WHITE, t: `Audio Engine:`},
+			{c: WHITE, t: `[${volume.master}]: Master`},
+			{c: WHITE, t: `[${volume.music}]: Music(${chls.music.playingSounds.length})`},
+			{c: WHITE, t: `[${volume.ambient}]: Ambient(${chls.ambient.playingSounds.length})`},
+			{c: WHITE, t: `[${volume.entities}]: Entity(${chls.entities.playingSounds.length})`},
+			{c: WHITE, t: `[${volume.notification}]: Notification(${chls.notification.playingSounds.length})`},
+			{c: WHITE, t: `[${volume.ui}]: UI(${chls.ui.playingSounds.length})`},
+
+			//{c: WHITE, t: `[${volume.stereoMode}]: Stereo`},
+			{c: WHITE, t: ``},
+		];
+
+		for (const sound of spritePlayer!) {
+			let color = WHITE;
+			let type = 'Unknown';
+			switch (sound.data.type) {
+				case AudioType.Entity: color = BLUE; type = 'Entity'; break;
+				case AudioType.Position: color = GREEN; type = 'Position'; break;
+				case AudioType.Notification: color = ORANGE; type = 'Notification'; break;
+				case AudioType.UI: color = GRAY; type = 'UI'; break;
+				case AudioType.Static: color = YELLOW; type = 'Static'; break;
+				case AudioType.Music: color = PURPLE; type = 'Music'; break;
+				case AudioType.Ambient: color = MAGENTA; type = 'Ambient'; break;
+			}
+			const debuggers: (string | undefined)[] = [];
+			const time = `${Math.ceil(sound.timestamp)}/${Math.ceil(sound.duration)}(${Math.ceil(sound.timestamp / sound.duration * 100).toString().padStart(3, '0')}%)`;
+			debuggers.push(sound.volume === undefined ? undefined : `V:${sound.volume.toFixed(2)}`);
+
+			debuggers.push(sound.v === undefined ? undefined : `SV:${sound.v.toFixed(2)}`);
+
+
+			debuggers.push(sound.x === undefined ? undefined : `X:${sound.x.toFixed(2)}`);
+			debuggers.push(sound.y === undefined ? undefined : `Y:${sound.y.toFixed(2)}`);
+			debuggers.push(sound.z === undefined ? undefined : `Z:${sound.z.toFixed(2)}`);
+
+			if (sound.isFadeActive()) {
+				const fadingVolume = sound.fadingVolume();
+				if (fadingVolume !== undefined) {
+					debuggers.push(`F[V:${fadingVolume.toFixed(2)} F:${sound.fading?.from} T:${sound.fading?.to} D:${sound.fading?.duration}]`);
+				}
+			}
+
+			debuggers.push(sound.loop === undefined ? undefined : `L:${sound.loop ? 1 : 0}`);
+			debuggers.push(sound.rate === undefined ? undefined : `R:${sound.rate.toFixed(2)}`);
+			const debugLine = `[${type}][${sound['id']}][${time}] ${compact(debuggers).join(' ')} ${sound.soundFile}`;
+			audioLines.push({c: color, t: debugLine });
+		}
+
+		for (let i = 0; i < audioLines.length; i++) {
+			const y = (2 * ((i * 5) + 1)) + yOffset;
+			drawOutlinedText(spriteBatch, audioLines[i].t, font, audioLines[i].c, BLACK, 2 + xOffset, y);
+		}
+
+		spriteBatch.restore();
+		spriteBatch.end();
+	}
+}
 
 export function drawEntity(entity: Entity, width: number, height: number, background?: string, advanceTime?: number) {
 	const canvas = document.createElement('canvas');

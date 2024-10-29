@@ -19,6 +19,7 @@ import { lReachedInviteRejectionLimit, lCannotInvite, lYouNeedToBePartyLeader, l
 import { lPlayerIsOffline } from '../localization/langMisc';
 import { isHiddenBy } from '../playerUtils';
 import { encodeAnnouncement, encodePartyHealthUpdate, encodePartyNormal, encodePartyPvp, encodePartyPvpUpdate } from '../../common/encoders/partyEncoder';
+import { AudioSprite } from '../../generated/audioFiles';
 
 export const INVITE_LIMIT = 5;
 export const INVITE_REJECTED_LIMIT = 5;
@@ -503,6 +504,7 @@ export class PartyService implements IClientService {
 			sender: leader,
 			name: leader.pony.name || '',
 			entityId: leader.pony.id,
+			sound: AudioSprite.EventNotificationPingAdminnotification,
 			message: party.pvp === PartyPVPState.Active ? client.localization.get(lPartyNotificationPvp) : client.localization.get(lPartyNotification),
 			flags: NotificationFlags.Accept | NotificationFlags.Reject | NotificationFlags.Ignore |
 				(client.pony.nameBad ? NotificationFlags.NameBad : 0),

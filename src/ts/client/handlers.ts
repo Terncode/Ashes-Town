@@ -16,7 +16,7 @@ import {
 	doBoopPonyAction,
 	isPonyBug,
 	updateHealthBar,
-	animateSwing,
+	executeSwingAction,
 } from './pony';
 import { PonyTownGame } from './game';
 import { setupPlayer, savePlayerPosition } from './sec';
@@ -46,7 +46,6 @@ import { decodeStringFromUint8Array } from '../common/binary/binaryUTF8';
 import { createBinaryReader, readUint16, readUint32, readUint8 } from '../common/binary/binaryReader';
 import { createPaletteForPaletteManager, mockPaletteManager } from '../common/paletteManager';
 import { updateEntityRuntimeBounds } from '../common/bounds';
-
 
 function log(message: string) {
 	if (DEVELOPMENT && !TESTS) {
@@ -788,7 +787,7 @@ export function handleAction(game: PonyTownGame, id: number, action: Action) {
 				break;
 			case Action.MeleeAttack:
 				if (!hasHeadAnimation(pony)) {
-					animateSwing(game, pony);
+					executeSwingAction(game, pony);
 				}
 				break;
 			case Action.Kiss:
@@ -1045,6 +1044,7 @@ export function handleSay(game: PonyTownGame, entity: Entity | FakeEntity, messa
 		}
 
 		if (isWhisper(type)) {
+			game.audioEngine.playNotification('eventNotification_pingWhisper');
 			game.lastWhisperFrom = { entityId: entity.id, accountId: friend && friend.accountId };
 		}
 

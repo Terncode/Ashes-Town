@@ -13,6 +13,7 @@ import { lCannotTransfer, lReceived, lSendTransferRequest, lSendTransferRequestB
 	lTransferRejected, lTransferRejectedBadName } from '../localization/langMoneyTransfer';
 import { lRejectionLimitReached } from '../localization/langFriends';
 import { lPlayerIsOffline, lYouDonNotHaveEnoughMoney, lTargetPlayerIsTooFarAway } from '../localization/langMisc';
+import { AudioSprite } from '../../generated/audioFiles';
 
 
 const DECLINE_WINDOW = HOUR;
@@ -49,6 +50,7 @@ export class MoneyTransferService {
 		const requestId = this.notifications.addNotification(target, {
 			id: 0,
 			sender: client,
+			sound: AudioSprite.EventNotificationPingAdminnotification,
 			name: client.pony.name || '',
 			entityId: client.pony.id,
 			message: target.localization.get(lTransferMoneyNotification).replace(/\$AMOUNT/g, amount.toString()),

@@ -2,7 +2,8 @@ import * as sprites from '../../generated/sprites';
 import {
 	EntityPart, Sprite, Rect, SpriteBatch, Palette, PaletteRenderable, PaletteSpriteBatch,
 	DrawOptions, getAnimationFromEntityState, EntityState, EntityFlags, Collider, Walkable, MixinEntity,
-	Variant, EntityWorldState, EntityOptions, Entity, AnimatedRenderable, InteractAction, ServerFlags, EntityBounds
+	Variant, EntityWorldState, EntityOptions, Entity, AnimatedRenderable, InteractAction, ServerFlags, EntityBounds,
+	WalkableState
 } from '../interfaces/interfaces';
 import { at, att, clamp, cloneDeep, hasFlag, invalidEnum, isEmptyBounds } from '../utils';
 import { WHITE, BLACK, RED } from '../colors';
@@ -1199,6 +1200,10 @@ export function mixCover(x: number, y: number, w: number, h: number): MixinEntit
 
 export function mixFlags(flags: EntityFlags): MixinEntity {
 	return base => base.flags |= flags;
+}
+
+export function mixWalkableFlags(flags: WalkableState): MixinEntity {
+	return base => base.walkableFlags = flags;
 }
 
 export function mixInteractAction(action: InteractAction): MixinEntity {

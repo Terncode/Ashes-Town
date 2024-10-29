@@ -384,9 +384,9 @@ if (args.login) {
 	if (DEVELOPMENT) {
 		app.get('/assets/scripts/dev-bootloader.js', (_req, res,_next) => {
 			const scriptFile = pathTo('src', 'scripts', 'bootloader.js');
-			const modedFile = fs.readFileSync(scriptFile, 'utf8')
+			const moddedFile = fs.readFileSync(scriptFile, 'utf8')
 				.replace('DEVELOPMENT', DEVELOPMENT.toString());
-			res.send(modedFile);
+			res.send(moddedFile);
 		});
 	}
 

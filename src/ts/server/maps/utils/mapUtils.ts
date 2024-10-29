@@ -28,6 +28,8 @@ import { createNpcHealthHandler } from '../../npc/npcUtils/npcUtils';
 import { isEntityInBounds } from '../../../common/bounds';
 import { rect } from '../../../common/rect';
 import { logger } from '../../logger';
+import { AudioSprite } from '../../../generated/audioFiles';
+import { getClientsInDistance } from '../../serverUtils';
 
 export type AddFunction = (entity: ServerEntity) => ServerEntity;
 export const worldForTemplates: any = {
@@ -221,6 +223,7 @@ export function pickCap(client: IClient) {
 	const newCount = count + 1;
 	saySystem(client, `${newCount} 🍀`);
 	client.money.set(newCount);
+	client.playSound.notification(AudioSprite.EventNotificationPlayerPickupCap);
 	client.reporter.systemLog(`Cap spawn 1 pickup ${count} -> ${newCount}`);
 	/*if (!(client.pony.options && client.pony.options && client.pony.options.hold)) {
 		holdItem(client.pony, entities.capPick.type);
@@ -233,6 +236,7 @@ export function pickCapPurse(client: IClient) {
 	const newCount = count + add;
 	saySystem(client, `${newCount} 🍀`);
 	client.money.set(newCount);
+	client.playSound.notification(AudioSprite.EventNotificationPlayerPickupCap);
 	client.reporter.systemLog(`Cap purse spawn ${add} pickup ${count} -> ${newCount}`);
 	return true;
 }
@@ -242,6 +246,7 @@ export function pickCapMedkit(client: IClient) {
 	const newCount = count + add;
 	saySystem(client, `${newCount} 🍀`);
 	client.money.set(newCount);
+	client.playSound.notification(AudioSprite.EventNotificationPlayerPickupCap);
 	client.reporter.systemLog(`Cap medkit spawn ${add} pickup ${count} -> ${newCount}`);
 	return true;
 }
@@ -436,7 +441,9 @@ export function createRadroach(waypoints: Point[]) {
 }
 
 
-export function convertToKillable(entity: ServerEntity, serverMap: ServerMap, world: World, maxHealth = MAX_HEALTH, deadEntity?: CreateEntityMethod, respawnTime = MINUTE * 7) {
+export function convertToKillable(entity: ServerEntity, serverMap: ServerMap,
+	world: World, maxHealth = MAX_HEALTH, deadEntity?: CreateEntityMethod, respawnTime = MINUTE * 7,
+	hitSound?: AudioSprite) {
 	const ref = entity.serverUpdate;
 	let timeout: NodeJS.Timeout | undefined;
 
@@ -449,11 +456,17 @@ export function convertToKillable(entity: ServerEntity, serverMap: ServerMap, wo
 
 	const killable = createNpcHealthHandler(entity, () => {
 		c();
+		if (hitSound) {
+			getClientsInDistance(serverMap, entity.x, entity.y, 30, client => {
+				client.playSound.pos(hitSound, entity.x, entity.y, 30);
+			});
+		}
 		stopMoving(entity, Date.now());
 		timeout = setTimeout(() => {
 			entity.serverUpdate = ref;
 		}, SECOND * 5);
 	}, (client) => {
+
 		world.removeEntity(entity, serverMap);
 		if (deadEntity) {
 			const right = isFacingRight(client?.pony || entity);
@@ -1270,6 +1283,7 @@ export function createLandmine(x: number, y: number, map: ServerMap, add: (entit
 		respawning = true;
 		addLight();
 		respawningTime = getRespawnTime();
+
 		if (!ash) {
 			ash = add(entities.landmineAsh(x - 0.75, y - 0.875));
 			ashTime = PRESENCE_ASH;
@@ -1278,6 +1292,13 @@ export function createLandmine(x: number, y: number, map: ServerMap, add: (entit
 			explosionEntity = add(entities.landmineExplosion(x, y));
 			explosionEntityTime = PRESENCE_OF_EXPLOSION_ENTITY;
 		}
+
+		const xx = x - 1.5625;
+		const yy = y - 2.625;
+		getClientsInDistance(map, xx, yy, 30, client => {
+			client.playSound.pos(AudioSprite.EntitiesMineExplosion, xx, yy, 30);
+		});
+
 		// addExplosionArea().trigger = (_, client) => {
 		// 	killPlayer(client, LeaveReason.LandMine, true);
 		// };

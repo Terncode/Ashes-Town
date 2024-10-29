@@ -10,10 +10,12 @@ import { CharacterState, AccountState, CharacterStateFlags  } from '../common/in
 import {
 	EntityState, Expression, PonyOptions, Action, ExpressionExtra, Eye, Muzzle, getMuzzleOpenness,
 	isExpressionAction, EntityPlayerState, UpdateFlags, InteractAction, Rect, HistoryActionResult, MapFlags, MessageType, InventoryObject,
-	WeaponDescriptionMelee
+	WeaponDescriptionMelee,
+	Playable,
+	AudioType
 } from '../common/interfaces/interfaces';
 import { encodeExpression, EMPTY_EXPRESSION, decodeExpression } from '../common/encoders/expressionEncoder';
-import { EXPRESSION_TIMEOUT, DAY, FLY_DELAY, SECOND, PONY_TYPE, MAX_DRUNK, MAP_LOAD_SAVE_TIMEOUT, PARTY_MAP_HOUSE_LIMITS, FREE_ITEMS_COOLDOWN, MAX_HEALTH, SupporterTier, MAX_HITS } from '../common/constants';
+import { EXPRESSION_TIMEOUT, DAY, FLY_DELAY, SECOND, PONY_TYPE, MAX_DRUNK, MAP_LOAD_SAVE_TIMEOUT, PARTY_MAP_HOUSE_LIMITS, FREE_ITEMS_COOLDOWN, MAX_HEALTH, SupporterTier, MAX_HITS, tileWidth, tileHeight } from '../common/constants';
 import { World } from './world';
 import { centerCameraOn, createCamera } from '../common/camera';
 import { findEntitiesInBounds, isMapEditCooled, addMapEditCooldown } from './serverMap';
@@ -56,6 +58,12 @@ import { ICharacter, IAccount, IOriginInfo } from '../common/interfaces/dbInterf
 import { ServerConfig, GameServerSettings } from '../common/interfaces/settingsInterfaces';
 import { candies1Types, candies2Types, bookHeldTypes, tools } from '../common/entities/entitiesCategories';
 import { lCanOnlyBeDoneInHouse, lCantDrinkThis, lCantEatThis, lOnlyPartyLeaderCanDoThis, lSecondsBeforeHouseEdits, lYouNeedToWait } from '../common/localization/langUnsorted';
+import { audioMap, AudioSprite } from '../generated/audioFiles';
+
+const reverseAudioMap = new Map<Playable, AudioSprite>();
+for (const [key, value] of Array.from(audioMap)) {
+	reverseAudioMap.set(value as Playable, key);
+}
 
 export function isMutedOrShadowed(client: IClient) {
 	return client.shadowed || isMuted(client.account);
@@ -143,6 +151,7 @@ export function createClient(
 	client.isSwitchingMap = false;
 	client.inventory = createClientInventory(client, inventoriesHandler);
 	client.money = createMoneyHandler(client);
+	client.playSound = createSoundHandle(client);
 	client.lastWaterDamage = 0;
 	client.lastShot = 0;
 
@@ -2064,6 +2073,17 @@ export function createMoneyHandler(client: IClient): IClient['money'] {
 		},
 	};
 }
+
+export function createSoundHandle(client: IClient): IClient['playSound'] {
+	return {
+		ui: sound => client.sound(sound, AudioType.UI),
+		notification: sound => client.sound(sound, AudioType.Notification),
+		static: (sound, volume) => client.sound(sound, AudioType.Static, volume),
+		pos: (sound, x, y, dist, volume) =>
+			client.sound(sound, AudioType.Position, volume, dist, (x * tileWidth) | 0, (y * tileHeight) | 0),
+	};
+}
+
 
 export function createHealthHandler(client: IClient, currentHealth: number): HealthHandler {
 	const sendHealthUpdateParty = () => {

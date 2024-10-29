@@ -49,6 +49,17 @@ type PropertyName = string | number | symbol;
 type IterateeShorthand<T> = PropertyName | [PropertyName, any] | PartialDeep<T>;
 type ValueIteratee<T> = ((value: T) => NotVoid) | IterateeShorthand<T>;
 
+interface ThrottleSettings {
+	leading?: boolean | undefined;
+	trailing?: boolean | undefined;
+}
+
+interface DebouncedFunc<T extends (...args: any[]) => any> {
+	(...args: Parameters<T>): ReturnType<T> | undefined;
+	cancel(): void;
+	flush(): ReturnType<T> | undefined;
+}
+
 export const noop: () => void = require('lodash/noop');
 export const forOwn = require('lodash/forOwn');
 export const escapeRegExp: (string?: string) => string = require('lodash/escapeRegExp');
@@ -103,4 +114,5 @@ export const groupBy: <T>(collection: List<T> | null | undefined, iteratee?: Val
 	require('lodash/groupBy');
 export const isUndefined: (value: any) => boolean = require('lodash.isundefined');
 export const chunk: <T>(array: List<T> | null | undefined, size?: number) => T[][] = require('lodash.chunk');
+export const throttle: <T extends (...args: any) => any>(func: T, wait?: number, options?: ThrottleSettings) => DebouncedFunc<T> = require('lodash.throttle');
 export const defaults: <TObject, TSource>(object: TObject, source: TSource) => TSource & TObject = require('lodash.defaults');

@@ -1,6 +1,13 @@
-interface ScriptDescription {
+// TODO: fix webpack to bundle common interfaces
+interface ClientLoaderDataObject { // copied from common interfaces
 	src: string;
-	contentLength: number;
+	size: number;
+}
+
+interface ClientLoaderData { // copied from common interfaces
+	length: number;
+	scripts: ClientLoaderDataObject[];
+	audio?: ClientLoaderDataObject[];
 }
 
 function loadScript(src: string) {
@@ -11,11 +18,12 @@ function loadScript(src: string) {
 		script.type = 'application/javascript';
 		script.src = src;
 		script.async = true;
+		script.setAttribute('data-chunk', 'greapbqr0678');
 		document.body.appendChild(script);
 	});
 }
 
-async function startReading(scripts: ScriptDescription[]) {
+async function startReading(scripts: ClientLoaderDataObject[], toLoad: number) {
 	const loadingError = document.getElementById('loading-error') as HTMLDivElement;
 	const div = document.getElementById('loading-text') as HTMLDivElement;
 	const progressBar = document.getElementById('progress-bar') as HTMLDivElement;
@@ -24,7 +32,7 @@ async function startReading(scripts: ScriptDescription[]) {
 		try {
 			let scriptsText = '';
 			const url = await readScript(scripts[i], (percent, read) => {
-				scriptsText = scripts.length > 1 ? `(${i + 1}/${scripts.length})` : '';
+				scriptsText = toLoad > 1 ? `(${i + 1}/${toLoad})` : '';
 				if (progressBarWarper) {
 					progressBarWarper.style.display = 'inherit';
 				}
@@ -92,7 +100,7 @@ async function arrayReader(reader: ReadableStreamDefaultReader<Uint8Array>, arra
 	}
 }
 
-async function readScript(script: ScriptDescription, progress: (percent: number, bytes: number, size: number) => void) {
+async function readScript(script: ClientLoaderDataObject, progress: (percent: number, bytes: number, size: number) => void) {
 	const arrays: Uint8Array[] = [];
 	const response = await fetch(script.src, { cache: 'default' });
 	if (!response.body) {
@@ -100,7 +108,7 @@ async function readScript(script: ScriptDescription, progress: (percent: number,
 	}
 	const reader = response.body.getReader();
 	const contentLengthHeader = response.headers.get('Content-Length');
-	const contentLength = contentLengthHeader ? parseInt(contentLengthHeader, 10) : script.contentLength;
+	const contentLength = contentLengthHeader ? parseInt(contentLengthHeader, 10) : script.size;
 	let read = 0;
 	await arrayReader(reader, arrays, (bytes) => {
 		read += bytes;
@@ -122,9 +130,9 @@ async function readScript(script: ScriptDescription, progress: (percent: number,
 function load() {
 	//@ts-ignore // clear on error function
 	window.onerror = null;
-	const scriptsData = document.getElementById('bootloader-data');
+	const scriptsData = document.getElementById('loader-data');
 	if (!scriptsData) return console.error('Unable load!');
-	const scripts = JSON.parse(scriptsData.innerHTML) as ScriptDescription[];
+	const data = JSON.parse(scriptsData.innerHTML) as ClientLoaderData;
 	let showProgressBar = typeof ReadableStream !== 'undefined';
 
 	if (DEVELOPMENT) {
@@ -132,9 +140,9 @@ function load() {
 	}
 
 	if (showProgressBar) {
-		startReading(scripts);
+		startReading(data.scripts, data.length);
 	} else {
-		scripts.forEach(s => loadScript(s.src));
+		data.scripts.forEach(s => loadScript(s.src));
 	}
 }
 load();

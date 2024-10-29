@@ -1,5 +1,5 @@
 import { isCommand, processCommand, hasFlag, includes, point, pushUniq, removeItem, pointInXYWH } from '../common/utils';
-import { canPonyLie, canPonyFlyUp, canPonyStand, canPonySit, doBoopPonyAction, animateSwing } from './pony';
+import { canPonyLie, canPonyFlyUp, canPonyStand, canPonySit, doBoopPonyAction, executeSwingAction } from './pony';
 import { PonyTownGame } from './game';
 import {
 	setPonyState, canBoop, isPonyLying, isPonyFlying, isPonyStanding, isPonySitting, getInteractBounds,
@@ -228,7 +228,7 @@ export function attack(game: PonyTownGame) {
 					entities.length = MAX_HITS;
 					entities = entities.filter(e => e);
 				}
-				animateSwing(game, game.__player, true);
+				executeSwingAction(game, game.__player, true);
 				game.lastShoot = now;
 				game.send(s => s.actionParam(Action.Shoot, entities && entities.length ? entities.map(e => e.id) : null));
 				return true;

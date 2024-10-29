@@ -35,7 +35,7 @@ import {
 	placeInColumn, placeInRowRandom, placeInColumnRandom, electrostation, tentTriangle, tentSquare,
 	cargoVOpen, cargoV, cargoH, trainbridge, xmasTree, xmasTreeStable, bridgeWoodSmaller, buildingColtscouts
 } from '../mapBuildings';
-import { spawnGhoul, spawnDeathGrip } from '../serverUtils';
+import { spawnGhoul, spawnDeathGrip, getClientsInDistance } from '../serverUtils';
 import { dogDialogueFull, createRandomDialogue, } from '../dialogues';
 
 import { invWhiskey, invVodka, invMRE, invBanana, invApple, invPear, invMango, invMuffin, invLime, invCarrot, invLemon, invPizzaSpoiled, invMedicineCarex, invChicken2, invPumpkinSlice, invPan2, invEvergrain, invWpnMeleeUniqueKrivbekhavi, invRose } from '../../common/inventory';
@@ -57,6 +57,7 @@ import { getWalkableState } from '../../common/walkable';
 import { PONY_HEIGHT } from '../../client/ponyUtils';
 import { foliageIgnore } from '../../common/entities/entityConstants';
 import { isEntityInBounds } from '../../common/bounds';
+import { AudioSprite } from '../../generated/audioFiles';
 
 const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'main1.json'), 'utf8'));
 const mainMapTiles = deserializeTilesFromString(mainMapData.tiles);
@@ -226,46 +227,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 	//trader dog
 	const addDogDark = (x: number, y: number) => {
-		const entity = add(entities.dogDark(x, y));
-		if (entity.serverFlags === undefined) {
-			entity.serverFlags = ServerFlags.Seasonal;
-		} else {
-			entity.serverFlags! |= ServerFlags.Seasonal;
-		}
-		setEntityName(entity, 'Barker');
-		entity.options = { npc: true };
-
-		let headDelay = 4;
-
-		entity.boopY = -0.125;
-		entity.boopX = 0.25;
-		const dialogue = createRandomDialogue({
-			...dogDialogueFull,
-			entity,
-			boopDelay: 10,
-			onBoop: () => {
-				setEntityAnimation(entity, DogDarkAnimation.dog2Pat);
-				headDelay = 5;
-			}
-		});
-
-		entity.serverUpdate = delta => {
-			headDelay -= delta;
-
-			const said = dialogue.update(delta);
-			if (said) {
-				setEntityAnimation(entity, DogDarkAnimation.dog2Idle);
-			}
-
-			if (headDelay < 0) {
-				setEntityAnimation(entity, DogDarkAnimation.dog2Head);
-				headDelay = random(12, 20, true);
-			}
-		};
-	};
-
-	const addDogDarkXmas = (x: number, y: number) => {
-		const entity = add(entities.dogDarkXmas(x, y));
+		const entity = add(isChristmas || isNewYears ? entities.dogDarkXmas(x, y) : entities.dogDark(x, y));
 		if (entity.serverFlags === undefined) {
 			entity.serverFlags = ServerFlags.Seasonal;
 		} else {
@@ -288,6 +250,10 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 				headDelay = 5;
 			}
 		});
+		const sounds = [
+			AudioSprite.EntitiesDogBark01,
+			AudioSprite.EntitiesDogBark02
+		];
 
 		entity.serverUpdate = delta => {
 			headDelay -= delta;
@@ -295,6 +261,11 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 			const said = dialogue.update(delta);
 			if (said) {
 				setEntityAnimation(entity, DogDarkAnimation.dog2Idle);
+				const dist = 10;
+				const sound = sample(sounds)!;
+				getClientsInDistance(map, x, y, dist, client => {
+					client.playSound.pos(sound, x, y, dist);
+				});
 			}
 
 			if (headDelay < 0) {
@@ -1673,10 +1644,8 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 		add(entities.statuelunaFountain(261.46875, 124.375));
 	}
-
+	addDogDark(168.625, 15.5);
 	if (isChristmas || isNewYears) {
-		addDogDarkXmas(168.625, 15.5);
-
 		//dead hanged xmas
 		add(entities.deadHangedXmas(163.15625, 232.167));
 		addScreen(entities.toysLightRed(5233, 5403));
@@ -1886,8 +1855,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addScreen(entities.xmasTreeTiny2(10800, 6046));
 		addScreen(entities.xmasTreeTiny1(555, 651));
 	} else {
-		addDogDark(168.625, 15.5);
-
 		add(entities.deadHanged(163.15625, 232.167));
 
 		add(entities.barrel1blue(176.719, 14.375));  //copper caps
@@ -5529,7 +5496,7 @@ export function createMainMap(world: World): ServerMap {
 		point(102.594, 226.583),
 		point(93.219, 226.375),
 		point(92.281, 214.792)
-	]), map, world, 40, entities.radroachDeath));
+	]), map, world, 40, entities.radroachDeath, undefined, AudioSprite.EntitiesRadroachHit));
 
 	add(convertToKillable(createRadroach([
 		point(71.469, 251.625),
@@ -5556,7 +5523,7 @@ export function createMainMap(world: World): ServerMap {
 		point(80.781, 250.125),
 		point(79.656, 247.458),
 		point(72.625, 247.042)
-	]), map, world, 40, entities.radroachDeath));
+	]), map, world, 40, entities.radroachDeath, undefined, AudioSprite.EntitiesRadroachHit));
 
 	add(convertToKillable(createRadroach([
 		point(201.25, 245.125),
@@ -5591,7 +5558,7 @@ export function createMainMap(world: World): ServerMap {
 		point(200.5, 260.417),
 		point(201.938, 252.792),
 		point(204.719, 249.292)
-	]), map, world, 40, entities.radroachDeath));
+	]), map, world, 40, entities.radroachDeath, undefined, AudioSprite.EntitiesRadroachHit));
 
 	add(convertToKillable(createRadroach([
 		point(312.813, 247.167),
@@ -5618,7 +5585,7 @@ export function createMainMap(world: World): ServerMap {
 		point(306.906, 254.583),
 		point(309.719, 251.708),
 		point(312.844, 252),
-	]), map, world, 40, entities.radroachDeath));
+	]), map, world, 40, entities.radroachDeath, undefined, AudioSprite.EntitiesRadroachHit));
 
 	add(convertToKillable(createRadroach([
 		point(345.375, 35.083),
@@ -5648,11 +5615,11 @@ export function createMainMap(world: World): ServerMap {
 		point(340.344, 52.375),
 		point(350.25, 48.75),
 		point(345.031, 44.125)
-	]), map, world, 40, entities.radroachDeath));
+	]), map, world, 40, entities.radroachDeath, undefined, AudioSprite.EntitiesRadroachHit));
 
 	add(convertToKillable(createRadroach([
 		point(328.438, 63.500),
-	]), map, world, 40, entities.radroachDeath));
+	]), map, world, 40, entities.radroachDeath, undefined, AudioSprite.EntitiesRadroachHit));
 
 	add(convertToKillable(createRadroach([
 		point(258.531, 33.958),
@@ -5684,7 +5651,7 @@ export function createMainMap(world: World): ServerMap {
 		point(251.219, 42.833),
 		point(258.781, 45.958),
 		point(255.91, 38.875)
-	]), map, world, 40, entities.radroachDeath));
+	]), map, world, 40, entities.radroachDeath, undefined, AudioSprite.EntitiesRadroachHit));
 
 	add(convertToKillable(createRadroach([
 		point(13.594, 121.833),
@@ -5702,7 +5669,7 @@ export function createMainMap(world: World): ServerMap {
 		point(4.719, 130.875),
 		point(4.594, 126.625),
 		point(8.719, 124.583)
-	]), map, world, 40, entities.radroachDeath));
+	]), map, world, 40, entities.radroachDeath, undefined, AudioSprite.EntitiesRadroachHit));
 
 	add(convertToKillable(createRadroach([
 		point(11.063, 120.625),
@@ -5720,7 +5687,7 @@ export function createMainMap(world: World): ServerMap {
 		point(17.625, 128.458),
 		point(14.156, 127.833),
 		point(13.5, 123.208)
-	]), map, world, 40, entities.radroachDeath));
+	]), map, world, 40, entities.radroachDeath, undefined, AudioSprite.EntitiesRadroachHit));
 
 	add(convertToKillable(createRadroach([
 		point(44.406, 106.292),
@@ -5743,7 +5710,7 @@ export function createMainMap(world: World): ServerMap {
 		point(49.969, 106.792),
 		point(51.188, 103.292),
 		point(46.344, 103.125)
-	]), map, world, 40, entities.radroachDeath));
+	]), map, world, 40, entities.radroachDeath, undefined, AudioSprite.EntitiesRadroachHit));
 
 	add(convertToKillable(createRadroach([
 		point(131, 125.29),
@@ -5789,7 +5756,7 @@ export function createMainMap(world: World): ServerMap {
 		point(143.09, 123.58),
 		point(136.66, 123.04),
 		point(126.75, 126.42),
-	]), map, world, 40, entities.radroachDeath));
+	]), map, world, 40, entities.radroachDeath, undefined, AudioSprite.EntitiesRadroachHit));
 
 	add(convertToKillable(createRadroach([
 		point(215.281, 163.833),
@@ -5814,7 +5781,7 @@ export function createMainMap(world: World): ServerMap {
 		point(218.844, 158.25),
 		point(220.031, 158.875),
 		point(215.469, 159.083)
-	]), map, world, 40, entities.radroachDeath));
+	]), map, world, 40, entities.radroachDeath, undefined, AudioSprite.EntitiesRadroachHit));
 
 	add(convertToKillable(createRadroach([
 		point(144.094, 69.875),
@@ -5843,7 +5810,7 @@ export function createMainMap(world: World): ServerMap {
 		point(143.91, 80.42),
 		point(143.97, 77.83),
 		point(145.563, 76.333),
-	]), map, world, 40, entities.radroachDeath));
+	]), map, world, 40, entities.radroachDeath, undefined, AudioSprite.EntitiesRadroachHit));
 
 	add(convertToKillable(createRadroach([
 		point(50.969, 44.292),
@@ -5885,7 +5852,7 @@ export function createMainMap(world: World): ServerMap {
 		point(34.125, 45.875),
 		point(35.125, 51.25),
 		point(47.75, 51.75)
-	]), map, world, 40, entities.radroachDeath));
+	]), map, world, 40, entities.radroachDeath, undefined, AudioSprite.EntitiesRadroachHit));
 
 	add(convertToKillable(createRadroach([
 		point(97.5, 79.792),
@@ -5918,7 +5885,7 @@ export function createMainMap(world: World): ServerMap {
 		point(113.5, 77),
 		point(103.469, 77.542),
 		point(98.531, 76.583),
-	]), map, world, 40, entities.radroachDeath));
+	]), map, world, 40, entities.radroachDeath, undefined, AudioSprite.EntitiesRadroachHit));
 
 	add(convertToKillable(createRadroach([
 		point(138.094, 5.625),
@@ -5949,7 +5916,7 @@ export function createMainMap(world: World): ServerMap {
 		point(139.719, 3.667),
 		point(138.188, 6),
 		point(137.125, 5.958)
-	]), map, world, 40, entities.radroachDeath));
+	]), map, world, 40, entities.radroachDeath, undefined, AudioSprite.EntitiesRadroachHit));
 
 	add(convertToKillable(createRadroach([
 		point(230.594, 12.875),
@@ -5991,7 +5958,7 @@ export function createMainMap(world: World): ServerMap {
 		point(236.531, 17.375),
 		point(237.063, 18.542),
 		point(231.406, 18.375)
-	]), map, world, 40, entities.radroachDeath));
+	]), map, world, 40, entities.radroachDeath, undefined, AudioSprite.EntitiesRadroachHit));
 
 	// !trees
 	if (treesOn) {

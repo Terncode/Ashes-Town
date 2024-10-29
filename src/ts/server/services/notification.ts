@@ -39,7 +39,7 @@ export class NotificationService {
 					ponyInfo = serverEntity.encryptedInfoSafe;
 				}
 			}
-			client.addNotification(id, entityId, name, message, note, flags, ponyInfo);
+			client.addNotification(id, entityId, name, message, note, flags, notification.sound, ponyInfo);
 			return notification.id;
 		}
 	}

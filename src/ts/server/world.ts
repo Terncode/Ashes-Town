@@ -80,6 +80,7 @@ import { IAccount } from '../common/interfaces/dbInterfaces';
 import { ServerConfig, ServerLiveSettings } from '../common/interfaces/settingsInterfaces';
 import { Season, Holiday, Weather } from '../common/interfaces/commonInterfaces';
 import { getAndFixCharacterState, updatePonyFromState } from './characterUtils';
+import { AudioSprite } from '../generated/audioFiles';
 
 interface AddedEntity {
 	name: string;
@@ -915,6 +916,7 @@ export class World {
 				const id = this.serverServices.services.notifications.addNotification(client, {
 					id: 0,
 					sender: client,
+					sound: AudioSprite.EventNotificationPingAdminnotification,
 					name: '',
 					entityId: client.pony.id,
 					message: client.localization.get(lShrunkInventory),
@@ -1156,6 +1158,7 @@ function updateNotification(client: IClient): ServerNotification {
 	return {
 		id: 0,
 		name: '',
+		sound: AudioSprite.EventNotificationPlayerGameover,
 		message: client.localization.get(lUpdateNotif1),
 		flags: NotificationFlags.Ok,
 	};

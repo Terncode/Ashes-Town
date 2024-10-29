@@ -392,3 +392,85 @@ export const lSmoothCamHelp = DefinedLocalization.define({
 	default: 'Enables/Disables camera movement animation',
 	ru: 'Включает/выключает движение анимации камеры',
 });
+
+export const lAudio = DefinedLocalization.define({
+	default: 'Audio',
+	ru: 'Звук',
+});
+
+export const lMasterVolume = DefinedLocalization.define({
+	default: 'Master volume',
+	ru: 'Основная громкость',
+});
+
+export const lMusicVolume = DefinedLocalization.define({
+	default: 'Music volume',
+	ru: 'Громкость музыки',
+});
+
+export const lEntitiesVolume = DefinedLocalization.define({
+	default: 'Entities volume',
+	ru: 'Громкость сущностей',
+});
+
+export const lNotificationVolume = DefinedLocalization.define({
+	default: 'Notification volume',
+	ru: 'Громкость уведомлений',
+});
+
+
+export const lVolumeSettingsTitle = DefinedLocalization.define({
+	default: 'Volume settings',
+	ru: 'Настройки громкости'
+});
+
+export const lAmbientVolume = DefinedLocalization.define({
+	default: 'Ambient volume',
+	ru: 'Громкость окружения',
+});
+
+export const lUIVolume = DefinedLocalization.define({
+	default: 'UI volume',
+	ru: 'Громкость интерфейса',
+});
+
+export const lAudioStereoMode = DefinedLocalization.define({
+	default: 'Stereo mode',
+	ru: 'Стерео режим',
+});
+
+export const lAudioStereoOnPlayer = DefinedLocalization.define({
+	default: 'On player',
+	ru: 'Игрок',
+});
+
+
+export const lAudioStereoOnCamera = DefinedLocalization.define({
+	default: 'On camera',
+	ru: 'Камера',
+});
+
+export const lAudioFocusLoss = DefinedLocalization.define({
+	default: 'On foucs lost do',
+	ru: 'При потере фокуса',
+});
+
+export const lMuteAll = DefinedLocalization.define({
+	default: 'Mute everything',
+	ru: 'Заглушить всё',
+});
+
+export const lMuteAllKeepMusic = DefinedLocalization.define({
+	default: 'Keep music',
+	ru: 'Не отключать музыку',
+});
+
+export const lMuteAllKeepNotifications = DefinedLocalization.define({
+	default: 'Keep notifications',
+	ru: 'Не отключать уведомления',
+});
+
+export const lMuteAllKeepNotificationsAndMusic = DefinedLocalization.define({
+	default: 'Keep notification and music',
+	ru: 'Не отключать уведомления и музыку',
+});

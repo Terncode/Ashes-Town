@@ -1,7 +1,9 @@
 import { NgZone } from '@angular/core';
 import {
 	MapInfo, WorldState, Action, NotificationFlags, Pony, LeaveReason,
-	SayData, MapState, Apply, InfoFlags, PonyData, FriendStatusData, WorldMap, PartyMember, PartyFlags, EntityState
+	SayData, MapState, Apply, InfoFlags, PonyData, FriendStatusData, WorldMap, PartyMember, PartyFlags, EntityState,
+	AudioType,
+	Playable
 } from '../common/interfaces/interfaces';
 import { hasFlag, findById, getTimer, bitmask, toFixed, writeClipboard } from '../common/utils';
 import { createPony, updateHealthBar } from './pony';
@@ -30,7 +32,9 @@ import { centerCameraOn, updateCamera } from '../common/camera';
 import { mockPaletteManager } from '../common/paletteManager';
 import { decodeParty } from '../common/encoders/partyDecoder';
 import { updateParty } from './partyUtils';
-import { PONY_INFO_KEY, SECOND } from '../common/constants';
+import { PONY_INFO_KEY, SECOND, tileHeight, tileWidth } from '../common/constants';
+import { audioMap, AudioSprite } from '../generated/audioFiles';
+import { enumToPlayable } from './audio/audioUtils';
 
 function findPonyById(map: WorldMap, id: number) {
 	const entity = findEntityById(map, id);
@@ -87,14 +91,14 @@ export class ClientActions extends ClientActionsTemplate {
 	}
 	// @Method({ binary: [Bin.Obj] })
 	mapUpdate(state: MapState) {
-		const weatherChange = this.game.__map.state.weather !== state.weather;
+		//const weatherChange = this.game.__map.state.weather !== state.weather;
 		this.game.__map.state = state;
 		this.game.lightData = createLightData(this.game.season, this.game.holiday);
 		this.game.weatherHandler.updateWeather();
 		this.game.forceClear();
-		if (weatherChange) {
-			this.game.audio.initTracks(this.game.season, this.game.holiday, this.game.__map.type, this.game.__map.state.weather);
-		}
+		//if (weatherChange) {
+		//	this.game.audio.initTracks(this.game.season, this.game.holiday, this.game.__map.type, this.game.__map.state.weather);
+		//}
 	}
 	// @Method({ binary: [] })
 	mapSwitching() {
@@ -263,16 +267,20 @@ export class ClientActions extends ClientActionsTemplate {
 		this.game.mapEditing.setupMap();
 	}
 	// @Method({ binary: [BinNotificationId, BinEntityId, Bin.Str, Bin.Str, Bin.Str, Bin.U8, Bin.U8Array] })
-	addNotification(id: number, entityId: number, name: string, message: string, note: string, flags: NotificationFlags, fallbackPonyInfo?: Uint8Array) {
+	addNotification(id: number, entityId: number, name: string, message: string, note: string,
+		flags: NotificationFlags, playable: number, fallbackPonyInfo?: Uint8Array) {
+
 		const defaultCharacter = hasFlag(flags, NotificationFlags.Supporter) ? this.game.supporterPony : this.game.offlinePony;
 		const createOrUseDefaultCharacter = () => {
-			return fallbackPonyInfo ? createPony(0, 0,  fallbackPonyInfo ? bitmask(fallbackPonyInfo, PONY_INFO_KEY) : '', mockPaletteManager.addArray(defaultPalette), mockPaletteManager) : defaultCharacter;
+			return fallbackPonyInfo ? createPony(0, 0, fallbackPonyInfo ? bitmask(fallbackPonyInfo, PONY_INFO_KEY) : '', mockPaletteManager.addArray(defaultPalette), mockPaletteManager) : defaultCharacter;
 		};
 		const pony = (entityId && findPonyById(this.game.__map, entityId)) || createOrUseDefaultCharacter();
 		const filteredName = filterEntityName(this.game, name, hasFlag(flags, NotificationFlags.NameBad));
 		message = message.replace(/#NAME#/g, nameToHTML(filteredName || ''));
-
-		this.apply(() => addNotification(this.game, { id, message, note, pony, flags, open: false, fresh: true }));
+		this.apply(() => {
+			addNotification(this.game, { id, message, note, pony, flags, open: false, fresh: true });
+			this.game.audioEngine.playNotification(audioMap.get(playable) as Playable);
+		});
 	}
 	// @Method({ binary: [BinNotificationId] })
 	removeNotification(id: number) {
@@ -470,6 +478,29 @@ export class ClientActions extends ClientActionsTemplate {
 			}
 			//playEffect(this.game, entity, poof.type);
 			//removeEntity(this.game.map, entity);
+		}
+	}
+	sound(sprite: AudioSprite, audioType: AudioType, volume?: number, x?: number, y?: number, distance?: number) {
+		const playable = enumToPlayable(sprite);
+		volume ||= undefined;
+		distance ||= undefined;
+
+		switch (audioType) {
+			case AudioType.UI:
+				this.game.audioEngine.playUI(playable);
+				break;
+			case AudioType.Notification:
+				this.game.audioEngine.playNotification(playable);
+				break;
+			case AudioType.Static:
+				this.game.audioEngine.playStatic(playable, volume);
+				break;
+			case AudioType.Position:
+				this.game.audioEngine.playOnPos(playable, 
+					{ x: x! / tileWidth, y: y! / tileHeight, distance: distance! }, volume || undefined);
+				break;
+			default:
+				throw new Error('Not supported playable');
 		}
 	}
 	// @Method({ binary: [Bin.Obj] })

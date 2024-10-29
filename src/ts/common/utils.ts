@@ -287,6 +287,11 @@ export function setFlag(value: number | undefined, flag: number, on: boolean): n
 	return (value! & ~flag) | (on ? flag : 0);
 }
 
+export function hasAnyFlag(value: number | undefined | void, anyFlag: number): boolean {
+	return (value! & anyFlag) !== 0;
+}
+
+
 export function flagsToString(value: number, flags: { value: number; name: string; }[], none = 'None') {
 	return flags
 		.filter(flag => hasFlag(value, flag.value))

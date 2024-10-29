@@ -1,4 +1,4 @@
-import { removeItem } from './utils';
+import { removeItem, shuffleSafe } from './utils';
 
 export class FixLengthArray<I = any> {
 	protected array: I[] = [];
@@ -349,3 +349,27 @@ export class PromiseQueue<T> {
 	}
 }
 
+export class ShuffleAvoidLastItem<T> {
+	private lastItem?: T;
+
+	constructor(private ref: T[]) {
+		if (!ref.length) throw new Error('Array cannot be empty');
+	}
+
+	get length() {
+		return this.ref.length;
+	}
+
+	next(): T {
+		let shuffled = shuffleSafe(this.ref);
+
+		if (this.lastItem) {
+			let filtered = shuffled.filter(e => e !== this.lastItem);
+			if (filtered.length) {
+				shuffled = filtered;
+			}
+		}
+		this.lastItem = shuffled[0];
+		return this.lastItem;
+	}
+}

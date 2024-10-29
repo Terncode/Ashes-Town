@@ -11,6 +11,7 @@ import { ActionLimiter, LimiterResult } from './actionLimiter';
 import { saySystem } from '../chat';
 import { getSupporterInviteLimit } from '../accountUtils';
 import { IAccount, ISupporterInvite } from '../../common/interfaces/dbInterfaces';
+import { AudioSprite } from '../../generated/audioFiles';
 
 export const INVITE_REJECTED_TIMEOUT = 1 * HOUR;
 export const INVITE_REJECTED_LIMIT = 5;
@@ -57,6 +58,7 @@ export class SupporterInvitesService {
 			sender: requester,
 			name: requester.pony.name || '',
 			entityId: requester.pony.id,
+			sound: AudioSprite.EventNotificationPingAdminnotification,
 			message: `<b>#NAME#</b> invited you to supporter servers`,
 			flags: NotificationFlags.Accept | NotificationFlags.Reject | NotificationFlags.Ignore |
 				(requester.pony.nameBad ? NotificationFlags.NameBad : 0),

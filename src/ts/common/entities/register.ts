@@ -18,7 +18,12 @@ export const longHoldItems = new Set<number>();
 export const collectableInteractive = mixInteract(-8, -12, 16, 16, 1.5);
 
 export function createBaseEntity(type: number, id: number, x: number, y: number): Entity {
-	return { id, type, x, y, z: 0, vx: 0, vy: 0, depth: 0, order: 0, state: 0, playerState: 0, flags: 0, timestamp: 0, rtBounds: {}, bounds: {} };
+	return {
+		id, type, x, y, z: 0, vx: 0, vy: 0,
+		depth: 0, order: 0, state: 0, playerState: 0,
+		flags: 0, timestamp: 0, rtBounds: {}, bounds: {},
+		walkableFlags: 0,
+	};
 }
 
 function createEntity(

@@ -2,13 +2,14 @@ import './bootstrap-common';
 import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
 import { AppModule } from './components/app/app.module';
 import { host, local } from './client/data';
+import { handleLoad } from './client/gameFileLoader';
+
 
 if (DEVELOPMENT || local || host === `${location.protocol}//${location.host}/`) {
 	if (window.opener && window.opener.postMessage && window.URL) {
 		const path = location.href.replace(host, '');
 		window.opener.postMessage({ type: 'loaded-page', path }, '*');
 	}
-
 
 	if (DEVELOPMENT) {
 		const warn = console.warn;
@@ -54,6 +55,7 @@ if (DEVELOPMENT || local || host === `${location.protocol}//${location.host}/`) 
 			warn(...args);
 		};
 	}
-
-	platformBrowserDynamic().bootstrapModule(AppModule, { preserveWhitespaces: true });
+	handleLoad().then(() => {
+		platformBrowserDynamic().bootstrapModule(AppModule, { preserveWhitespaces: true });
+	});
 }

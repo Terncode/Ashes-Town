@@ -8,13 +8,15 @@ import { Model } from '../../services/model';
 import { PonyTownGame } from '../../../client/game';
 import { Dropdown } from '../directives/dropdown';
 import {
-	emptyIcon, faCog, faSearch, faSignOutAlt, faStepForward, faVolumeOff, faVolumeUp, faVolumeDown, faPlus, faMinus
+	emptyIcon, faCog, faSearch, faSignOutAlt, faStepForward, faPlus, faMinus,
+	faVolumeDown,
+	faVolumeOff,
+	faVolumeUp
 } from '../../../client/icons';
-import { SettingsService } from '../../services/settingsService';
-import { Audio } from '../../services/audio';
 import * as lang from '../../../client/localization/langSettingsBox';
+import * as lang2 from '../../../client/localization/langSettingsModal';
 import { definedLocalization } from '../../../client/gameUtils';
-
+import { AudioEngine } from '../../services/audioEngine';
 
 @Component({
 	selector: 'settings-box',
@@ -23,6 +25,7 @@ import { definedLocalization } from '../../../client/gameUtils';
 })
 export class SettingsBox implements OnInit, OnDestroy {
 	readonly lang = lang;
+	readonly lang2 = lang2;
 	readonly cogIcon = faCog;
 	readonly searchIcon = faSearch;
 	readonly signOutIcon = faSignOutAlt;
@@ -40,31 +43,14 @@ export class SettingsBox implements OnInit, OnDestroy {
 	constructor(
 		private model: Model,
 		private modalService: BsModalService,
-		private settingsService: SettingsService,
 		private gameService: GameService,
 		private game: PonyTownGame,
-		private audio: Audio,
+		private audioEngine: AudioEngine,
 		private zone: NgZone,
 	) {
 	}
 	get scale() {
 		return this.game.zoom;
-	}
-	get musicVolume() {
-		return this.game.musicVolume;
-	}
-	set musicVolume(value: number) {
-		this.settingsService.browser.musicVolume = value;
-		this.settingsService.saveBrowserSettings();
-		this.audio.musicPlayer.setVolume(value);
-	}
-	get ambientVolume() {
-		return this.game.ambientVolume;
-	}
-	set ambientVolume(value: number) {
-		this.settingsService.browser.ambientVolume = value;
-		this.settingsService.saveBrowserSettings();
-		this.audio.ambientPlayer.setVolume(value);
 	}
 	get server() {
 		return this.gameService.server && this.gameService.server.name || '';
@@ -72,23 +58,31 @@ export class SettingsBox implements OnInit, OnDestroy {
 	get settings() {
 		return this.model.__account && this.model.__account.settings || {};
 	}
-	get musicTrack() {
-		return this.game.audio.musicPlayer.trackName;
-	}
-	get ambientTrack() {
-		return this.game.audio.ambientPlayer.trackName;
-	}
-	get musicVolumeIcon() {
-		return this.musicVolume === 0 ? faVolumeOff : (this.musicVolume < 50 ? faVolumeDown : faVolumeUp);
-	}
-	get ambientVolumeIcon() {
-		return this.ambientVolume === 0 ? faVolumeOff : (this.ambientVolume < 50 ? faVolumeDown : faVolumeUp);
-	}
 	get mod() {
 		return this.model.mod;
 	}
 	get hasInvites() {
 		return this.mod; // TEMP
+	}
+	get masterVolume() {
+		return this.audioEngine.volumeManager?.master || 0;
+	}
+	set masterVolume(value: number) {
+		if (this.audioEngine.volumeManager) {
+			this.audioEngine.volumeManager.master = value;
+		}
+	}
+	get musicVolume() {
+		return this.audioEngine.volumeManager?.getVolume('music') || 0;
+	}
+	set musicVolume(value: number) {
+		this.audioEngine.volumeManager?.setVolume('music', value);
+	}
+	get masterVolumeIcon() {
+		return this.masterVolume === 0 ? faVolumeOff : (this.masterVolume < 50 ? faVolumeDown : faVolumeUp);
+	}
+	get musicVolumeIcon() {
+		return this.musicVolume === 0 ? faVolumeOff : (this.musicVolume < 50 ? faVolumeDown : faVolumeUp);
 	}
 	ngOnInit() {
 		this.game.onClock
@@ -106,26 +100,6 @@ export class SettingsBox implements OnInit, OnDestroy {
 	ngOnDestroy() {
 		this.subscription && this.subscription.unsubscribe();
 	}
-	toggleMusicVolume(event: Event) {
-		event.stopPropagation();
-		this.musicVolume = this.musicVolume === 0 ? 50 : 0;
-	}
-	toggleAmbientVolume(event: Event) {
-		event.stopPropagation();
-		this.ambientVolume = this.ambientVolume === 0 ? 50 : 0;
-	}
-	musicVolumeStarted() {
-		this.game.audio.musicPlayer.playNext();
-	}
-	// ambientVolumeStarted() {
-	// 	this.game.audio.ambientPlayer.forcePlay();
-	// }
-	nextMusicTrack() {
-		this.game.audio.musicPlayer.playNext();
-	}
-	// nextAmbientTrack() {
-	// 	this.game.audio.ambientPlayer.playRandomTrack();
-	// }
 	leave() {
 		if (this.game.frozen)
 			return;
@@ -150,6 +124,22 @@ export class SettingsBox implements OnInit, OnDestroy {
 	openSettings() {
 		this.openModal(this.settingsModal);
 		this.dropdown.close();
+	}
+	toggleMasterVolume() {
+		this.game.audioEngine.volumeManager?.toggleMute('master');
+	}
+	toggleMusicVolume() {
+		this.game.audioEngine.volumeManager?.toggleMute('music');
+	}
+	openAudioSettings() {
+		this.modalRef = this.modalService.show(this.settingsModal, { ignoreBackdropClick: true, initialState: 'audio' });
+		this.dropdown.close();
+	}
+	get musicTrack() {
+		return this.audioEngine.unifiedPlayer?.channels.music.playingSounds.find(e => !e.fadingVolume())?.soundFile;
+	}
+	nextMusicTrack() {
+		this.audioEngine.nextMusicTrack(true);
 	}
 	openActions() {
 		this.openModal(this.actionsModal);

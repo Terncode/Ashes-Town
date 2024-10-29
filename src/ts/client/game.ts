@@ -31,7 +31,6 @@ import { drawFullScreenMessage, drawNames, drawChat, drawHealthBars, drawNPCtags
 import { UserInput } from './input/input';
 import { version, isUsingTouch } from './data';
 import { Game } from './gameLoop';
-import { Audio } from '../components/services/audio';
 import { getPixelRatio } from '../common/canvasUtils';
 import { colorToFloatArray, parseColor, colorToExistingFloatArray, makeTransparent, colorToHSVA, colorFromHSVA } from '../common/color';
 import { InputManager } from './input/inputManager';
@@ -48,7 +47,7 @@ import { createDefaultButtonActions, useAction, deserializeActions, clearItemCac
 import { ClientSocketService } from '../components/services/gameService';
 import { initFeatureFlags, initLogger, log, createExpression, lookTowardPoint, createTargetedIrisesWithAdjustedEyelids, createExpressionForIrises, hasFeatureFlag } from './clientUtils';
 import { restorePlayerPosition, savePlayerPosition } from './sec';
-import { drawEntityLights, drawEntityLightSprites, drawMap, drawDebugRegions, drawDebugGraph, drawDetailedInfo } from './draw';
+import { drawEntityLights, drawEntityLightSprites, drawMap, drawDebugRegions, drawDebugGraph, drawDetailedInfo, drawAudioInfo } from './draw';
 import { updateTileSets, initializeTileHeightmaps } from '../common/tileUtils';
 import {
 	downAction, upAction, turnHeadAction, boopAction, interact, attack,
@@ -78,6 +77,7 @@ import { WorldEditor } from './worldEditor';
 import { isCollidingPathFinder } from '../common/region';
 import { Season, Holiday, MapType } from '../common/interfaces/commonInterfaces';
 import { mockPaletteManager } from '../common/paletteManager';
+import { AudioEngine } from '../components/services/audioEngine';
 const { normalSpriteSheet, paletteSpriteSheet,  defaultPalette } = sprites;
 
 interface Minimap {
@@ -330,13 +330,15 @@ export class PonyTownGame implements Game {
 	placeEntity = 0;
 	placeTile = 0;
 	constructor(
-		public audio: Audio,
 		private storage: StorageService,
 		public settings: SettingsService,
 		public __model: Model,
 		private errorReporter: ErrorReporter,
 		private zone: NgZone,
+		public audioEngine: AudioEngine,
 	) {
+		audioEngine.init(this);
+
 		this.mapEditing = new MapEditing(this, storage);
 		this.input = new InputManager(storage, () => !this.settings.browser.disableAdvancedMobileHud);
 		this.drunkInput = new DrunkInput(this.input);
@@ -377,8 +379,7 @@ export class PonyTownGame implements Game {
 		}
 
 		this.zoom = this.getZoom();
-		this.audio.musicPlayer.setVolume(this.musicVolume);
-		this.audio.ambientPlayer.setVolume(this.ambientVolume);
+
 
 		this.__debug = storage.getJSON('debug', {});
 		this.__drawOptions.error = message => errorReporter.reportError(message);
@@ -774,6 +775,7 @@ export class PonyTownGame implements Game {
 			}
 		}
 		this.clearPingTimeout();
+		this.audioEngine.stopAll();
 	}
 	joined() {
 		if (this.settings.browser.showTypingBubble === undefined) {
@@ -888,7 +890,6 @@ export class PonyTownGame implements Game {
 			this.__socket = undefined;
 		}
 
-		this.audio.destroy();
 		this.input.release();
 		this.releaseWebGL();
 	}
@@ -908,9 +909,7 @@ export class PonyTownGame implements Game {
 		this.__selected = undefined;
 		this.__party = undefined;
 		this.__socket = socket;
-		this.audio.musicPlayer.setVolume(this.musicVolume);
-		this.audio.ambientPlayer.setVolume(this.ambientVolume);
-		// this.audio.play();
+
 		this.__mod = mod;
 		this.nextFriendsCRC = performance.now() + 5 * SECOND;
 
@@ -1163,6 +1162,8 @@ export class PonyTownGame implements Game {
 		this.updateSocketStats(delta);
 		TIMING && timeEnd();
 
+		this.audioEngine.update();
+
 		if (DEVELOPMENT && LOG_POSITION) {
 			if (this.__player) {
 				this.positions.push({ x: this.__player.x, y: this.__player.y, moved });
@@ -1238,22 +1239,6 @@ export class PonyTownGame implements Game {
 		this.updateTileSets();
 		this.forceClear();
 
-
-		/*
-		NOTE:
-			Unable to load track error won't appear in development and in production it will break the map.
-			This error capturing will raise error alert message to player with developer role...
-
-			TODO: find a way to validate tracks?
-		*/
-		try {
-			this.audio.initTracks(this.season, this.holiday, this.__map.type, this.__map.state.weather);
-		} catch (error) {
-			if (this.__model.__account && this.__model.__account.roles && this.__model.__account.roles.includes('dev')) {
-				console.error(error);
-				alert('Unable to load one of the audio files!');
-			}
-		}
 	}
 	private updateTileSets() {
 		this.tileSets = updateTileSets(this.paletteManager, this.tileSets, this.season, this.__map.type);
@@ -1748,6 +1733,14 @@ export class PonyTownGame implements Game {
 			bindTexture(gl, 0, normalSpriteSheet.texture);
 			drawDetailedInfo(this);
 		}
+		if (BETA && this.__debug.audioEngineInfo) {
+			ortho(this.fboMatrix, 0, gl.drawingBufferWidth / ratio, gl.drawingBufferHeight / ratio, 0, 0, 1000, false);
+			gl.uniformMatrix4fv(spriteShaderWithColor.uniforms.transform, false, this.fboMatrix);
+			gl.uniform2f(spriteShaderWithColor.uniforms.textureSize,
+				normalSpriteSheet.texture!.width, normalSpriteSheet.texture!.height);
+			bindTexture(gl, 0, normalSpriteSheet.texture);
+			drawAudioInfo(this);
+		}
 
 
 		bindTexture(gl, 0, undefined);
@@ -1978,7 +1971,7 @@ export class PonyTownGame implements Game {
 					const drawn = this.entitiesDrawn;
 					const total = this.__map.__entities.length;
 					const ponies = this.__map.__entities.reduce((sum, e) => sum + (e.type === PONY_TYPE ? 1 : 0), 0);
-					const extra = DEVELOPMENT ? `(${drawn}/${total}) ${tris} tris, ${flush} flush, ${this.audio.musicPlayer.trackName} ${this.audio.ambientPlayer.trackName}` : version;
+					const extra = DEVELOPMENT ? `(${drawn}/${total}) ${tris} tris, ${flush} flush` : version;
 					const gl2 = isWebGL2(gl) ? ' WebGL2' : '';
 					const engine = this.engine === Engine.Default ? '' : Engine[this.engine].toUpperCase();
 					const fps = this.drawFps.toFixed(0);

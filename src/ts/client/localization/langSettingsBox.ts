@@ -14,16 +14,6 @@ export const lPlaying = DefinedLocalization.define({
 	ru: 'Играет',
 });
 
-export const lMusicVolume = DefinedLocalization.define({
-	default: 'Music volume',
-	ru: 'Громкость музыки',
-});
-
-export const lAmbientVolume = DefinedLocalization.define({
-	default: 'Ambient volume',
-	ru: 'Громкость окружения',
-});
-
 export const lUnhidePlayersTemporary = DefinedLocalization.define({
 	default: 'Unhide players (temporary)',
 	ru: 'Показать временно скрытых игроков',

@@ -11,18 +11,14 @@ import { logger } from '../logger';
 import { pathTo } from '../paths';
 import { writeBinary } from '../../common/binaryUtils';
 import { writeObject } from '../../common/binary/binaryWriter';
+import { ClientLoaderData, ClientLoaderDataObject } from '../../common/interfaces/commonInterfaces';
+import { AUDIO_FORMATS } from '../../common/constants';
 
 interface RevFile {
 	name: string;
 	path: string;
 	url: string;
 	contentLength?: number;
-}
-
-
-interface ScriptDescription {
-	src: string;
-	contentLength: number;
 }
 
 interface PageOptions {
@@ -32,13 +28,16 @@ interface PageOptions {
 	assets?: string;
 	loader: string;
 	style: string;
-	script: ScriptDescription;
+	script: ClientLoaderDataObject;
 	scriptES: string;
 	token?: string;
 	noindex?: boolean;
 	socketOptions?: ClientOptions;
 	webpack?: boolean;
 	local?: boolean;
+	loadable?: {
+		audio: ClientLoaderDataObject[],
+	}
 	unsupportedCode?: {
 		code: string;
 		integrity: string;
@@ -58,13 +57,21 @@ export const unsupportedCode: PageOptions['unsupportedCode'] = {
 	integrity:'sha256-R868IoNRScZld1Y1lg0okYhQ+TeXzy4t9T3eUBm5USs=',
 };
 
+function getDevAddress() {
+	const address = config.local.split(':')[0];
+	const port = config.port;
+	const webpackPort = '8091'; // remove hardcoded port
+	return { address, webpackPort, port };
+}
+
 function getFiles(urlBase: string, dir: string, sub: string): RevFile[] {
 	try {
 		return fs.readdirSync(path.join(dir, sub))
-			.filter(file => /\.(js|css|png|gif)$/.test(file))
+			.filter(file => new RegExp(`\\.(js|css|png|gif|${AUDIO_FORMATS.join('|')})$`).test(file))
 			.map(file => {
 				const revFile: RevFile =  {
-					name: file.replace(/-[a-f0-9]{10}\.(js|css|png|gif)$/, '.$1'),
+					name: file.replace(
+						new RegExp(`-[a-f0-9]{10}\\.(js|css|png|gif|${AUDIO_FORMATS.join('|')})$`), '.$1'),
 					path: path.join(dir, sub, file),
 					url: `${urlBase}/${sub}/${file}`
 				};
@@ -91,6 +98,7 @@ export function createIndex(assetsPath: string, adminAssetsPath: string) {
 
 	[
 		...getFiles('assets', assetsPath, 'styles'),
+		...getFiles('assets', assetsPath, 'audio'),
 		...getFiles('assets', assetsPath, 'scripts'),
 		...getFiles('assets', assetsPath, 'images'),
 		...getFiles('assets-admin', adminAssetsPath, 'styles'),
@@ -115,6 +123,7 @@ export function createIndex(assetsPath: string, adminAssetsPath: string) {
 	}
 
 	const getRevScriptURL = revUrlGetter('scripts');
+	const getRevAudioURL = revUrlGetter('audio');
 	const getRevContentLength = revContentLengthGetter();
 	const getRevStyleURL = revUrlGetter('styles');
 	const getRevImageURL = revUrlGetter('images');
@@ -135,9 +144,12 @@ export function createIndex(assetsPath: string, adminAssetsPath: string) {
 	}
 
 	function renderPage(
-		{ isPublic, style, loader, script,  scriptES, production, noindex, base, socketOptions, token, local }: PageOptions
+		{ isPublic, style, loader, script, scriptES, production, noindex, base, socketOptions, token, local, loadable }: PageOptions
 	) {
-		const scripts: ScriptDescription[] = [];
+		const loaderData: ClientLoaderData = {
+			scripts: [],
+			length: 0
+		};
 		if (DEVELOPMENT) {
 			const address = config.local.split(':')[0];
 			const webpackPort = '8091';
@@ -145,10 +157,16 @@ export function createIndex(assetsPath: string, adminAssetsPath: string) {
 				loader = loader.replace('bootloader.js', 'dev-bootloader.js');
 			}
 			//loader = `http://${address}:${webpackPort}${loader}`;
-			scripts.push({src: `http://${address}:${webpackPort}/assets/scripts/vendor.js`, contentLength: 0});
-			scripts.push({src: `http://${address}:${webpackPort}${script.src.replace('/adm/', '/')}`, contentLength: 0});
+			loaderData.scripts.push({src: `http://${address}:${webpackPort}/assets/scripts/vendor.js`, size: 0});
+			loaderData.scripts.push({src: `http://${address}:${webpackPort}${script.src.replace('/adm/', '/')}`, size: 0});
+			loaderData.length += loaderData.scripts.length;
 		} else {
-			scripts.push(script);
+			loaderData.scripts.push(script);
+			loaderData.length++;
+		}
+		if (loadable) {
+			loaderData.length++;
+			loaderData.audio = loadable.audio;
 		}
 
 		return template({
@@ -174,7 +192,7 @@ export function createIndex(assetsPath: string, adminAssetsPath: string) {
 			socketOptions: encodeSocketOptions(socketOptions),
 			inlineStyle,
 			style,
-			script: scripts,
+			script: loaderData,
 			loader,
 			unsupportedCode,
 			scriptES,
@@ -189,9 +207,9 @@ export function createIndex(assetsPath: string, adminAssetsPath: string) {
 	): RequestHandler {
 		const socketOptions = socket.options();
 		const style = `${assetsBase}/${getRevStyleURL('style-admin.css')}`;
-		const script: ScriptDescription = {
+		const script: ClientLoaderDataObject = {
 			src: `${assetsBase}/${getRevScriptURL(scriptName)}`,
-			contentLength: getRevContentLength(scriptName),
+			size: getRevContentLength(scriptName),
 		};
 		const loader = `${assetsBase}/${getRevScriptURL('bootloader.js')}`;
 		const scriptES = script.src;
@@ -212,16 +230,34 @@ export function createIndex(assetsPath: string, adminAssetsPath: string) {
 		socketOptions: ClientOptions | undefined, noindex: boolean, local: boolean, isPublic: boolean
 	) {
 		const style = `/${getRevStyleURL(styleName)}`;
-		const script = {
+		const script: ClientLoaderDataObject = {
 			src: `/${getRevScriptURL(scriptName)}`,
-			contentLength: getRevContentLength(scriptName),
+			size: getRevContentLength(scriptName),
 		};
 		const scriptES = `/${getRevScriptURL(scriptESName)}`;
 		const loader = `/${getRevScriptURL('bootloader.js')}`;
 		const sprites1 = DEVELOPMENT ? `/assets/images/pony.png` : `/${getRevImageURL('pony.png')}`;
 		const sprites2 = DEVELOPMENT ? `/assets/images/pony2.png` : `/${getRevImageURL('pony2.png')}`;
+		const audio = AUDIO_FORMATS
+			.map(e => {
+				const key = `audio-sprites.${e}`;
+				if (DEVELOPMENT) {
+					const { port, address } = getDevAddress();
+					return {
+						src: `http://${address}:${port}/${getRevAudioURL(key)}`,
+						size: getRevContentLength(key),
+					};
+				} else {
+					return {
+						src:  `/${getRevAudioURL(key)}`,
+						size: getRevContentLength(key),
+					};
+				}
+			}) as ClientLoaderDataObject[];
 
-		const page = renderPage({ isPublic, production, base, loader, style, script, scriptES, socketOptions, noindex, local });
+		const page = renderPage({ isPublic, production, base, loader, style, script, scriptES, socketOptions, noindex, local, loadable: {
+			audio
+		} });
 
 		const preload = [
 			`<${script.src}>; rel=prefetch; as=script`,

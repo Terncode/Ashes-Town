@@ -175,6 +175,8 @@ export const MAX_MONEY_TRANSFER = 10000;
 export const MAX_HEALTH = 100;
 export const KILL_DISTANCE = 1.5;
 
+export const AUDIO_FORMATS = ['ogg', 'm4a', 'mp3', 'ac3'];
+
 export const TIMEOUTS = [
 	{ value: MINUTE * 10, label: '10 minutes' },
 	{ value: MINUTE * 30, label: '30 minutes' },

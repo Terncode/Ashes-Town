@@ -41,3 +41,14 @@ export const enum MapType {
 	Saloon,
 	Interior,
 }
+
+export interface ClientLoaderDataObject {
+	src: string;
+	size: number;
+}
+
+export interface ClientLoaderData {
+	length: number;
+	scripts: ClientLoaderDataObject[];
+	audio?: ClientLoaderDataObject[];
+}

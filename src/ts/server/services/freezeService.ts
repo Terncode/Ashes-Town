@@ -14,6 +14,7 @@ import { HidingService } from './hiding';
 import { HideRequest } from '../db';
 import { isFacingRight } from '../../common/entities/entityUtils';
 import { hasRole } from '../../common/accountUtils';
+import { AudioSprite } from '../../generated/audioFiles';
 
 interface FrozeState {
 	id: string;
@@ -110,6 +111,7 @@ export class FreezeService implements IClientService {
 					frozen.frozenBy.notificationID = this.notificationService.addNotification(possessor, {
 						id: 0,
 						sender: client,
+						sound: AudioSprite.EventNotificationPingAdminnotification,
 						name: '',
 						entityId: client.pony.id,
 						message: `<div class="text-item"><b>${message.replace('%name', client.accountName)}</b></div><b>#NAME#</b>`,
@@ -419,6 +421,7 @@ export class FreezeService implements IClientService {
 			id: 0,
 			sender,
 			name: '',
+			sound: AudioSprite.EventNotificationPingAdminnotification,
 			entityId: sender.pony.id,
 			message,
 		});

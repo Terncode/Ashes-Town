@@ -28,7 +28,7 @@ interface Pricing {
 }
 
 const NPC_NAME = 'Ping-Pong';
-const NPC_INFO = 'IBTXqeMApf9wZc2novU3meSYV7UAZt//pQBWSW6hQ5DohNf////+4mhXRm2dOI/25m9PO2UnLV66h8fLacvDAJIKhEAACGEAsIAJ+AAYABulIMkchCDlhgSEGOaFApjoAAQaQwCVLY0IwUHPhCFQIwVGMEMUAmUIQiAGA2NnMABCCSkAAigGAAEA';
+const NPC_INFO = 'KBLXqeP/AKX//3Blzf+novX/N5nk/5hXtf8AZt///6UA/1ZJbv+hQ5D/6ITX//bmb/9XRm3/nTiP/087Zf8nLV7/uofH/8tpy//DAJIKhEAACGEAsoACfgABgABnRSDJDiEIOLBgSEGONBQKY6AABBUgsEqWwIcFBrmQQVAexT3sQYUAmDGMhABgDY2MQAEECSTAAhQBgAAQgABA';
 const prices: ToyDef[] = [];
 
 const lAllUnlocked = DefinedLocalization.define({

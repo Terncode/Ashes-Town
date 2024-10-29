@@ -1,6 +1,7 @@
 import 'source-map-support';
 
 import fs from 'fs';
+import audioSprite from 'audiosprite';
 import path from 'path';
 import gulp from 'gulp';
 import _ from 'lodash';
@@ -14,7 +15,8 @@ import imagemin from 'gulp-imagemin';
 import autoprefixer from 'gulp-autoprefixer';
 import liveServer from 'gulp-live-server';
 import sizereport from 'gulp-sizereport';
-import { deleteAsync } from 'del';
+import { deleteAsync, deleteSync } from 'del';
+import os from 'os';
 import { hideBin } from 'yargs/helpers';
 //import mocha from 'gulp-spawn-mocha';
 //import remapIstanbul from 'remap-istanbul/lib/gulpRemapIstanbul';
@@ -39,6 +41,13 @@ let development = true;
 // 	console.log(e.message);
 // 	this.emit('end');
 // }
+
+function splitName(string) {
+	const dotIndex = string.lastIndexOf('.');
+	const fileName = dotIndex === -1 ? string : string.slice(0, dotIndex);
+	const fileExtension = dotIndex === -1 ? undefined : string.slice(dotIndex + 1, string.length);
+	return { fileName, fileExtension };
+}
 
 const runAsync = (command, args) => new Promise((resolve, reject) => {
 	const proc = spawn(command, args, { shell: true	})
@@ -375,7 +384,8 @@ const size = () => gulp.src([
 	'build/assets-admin/styles/*.css',
 ]).pipe(sizereport({ gzip: true, total: true }));
 
-const musicTask = () => gulp.src(path.join(config.assetsPath, 'assets/music/*.wav'), { read: false })
+
+const music = () => gulp.src(path.join(config.assetsPath, 'assets/music/*.wav'), { read: false })
 	.pipe(shell([
 		'ffmpeg -y -i "<%= file.path %>" -acodec libmp3lame "<%= out(file.path, ".mp3") %>"',
 		'ffmpeg -y -i "<%= file.path %>" -acodec libvorbis "<%= out(file.path, ".webm") %>"',
@@ -384,6 +394,132 @@ const musicTask = () => gulp.src(path.join(config.assetsPath, 'assets/music/*.wa
 			out: (file, ext) => path.join('assets', 'music', path.basename(file, '.wav') + ext),
 		}
 	}));
+
+const sounds = cb => {
+	const audioPath = path.join('assets-source', 'audio');
+	const output = path.join('assets', 'audio');
+	const temp = path.join(os.tmpdir(), 'ashes-town-audio-compiler');
+	if (!fs.existsSync(temp)) {
+		fs.mkdirSync(temp);
+	} else {
+		deleteSync(temp, { force: true });
+		fs.mkdirSync(temp);
+	}
+
+	const audioDump = (pathString) => {
+		const files = fs.readdirSync(pathString);
+		for (let i = 0; i < files.length; i++) {
+			const lookingPath = path.join(pathString, files[i]);
+			const stats = fs.lstatSync(lookingPath);
+			if (stats.isDirectory()) {
+				audioDump(lookingPath);
+			} else if (stats.isFile()) {
+				const rawFileName = lookingPath.replace(/assets-source[\/\\]audio[\/\\]/, '');
+
+				const { fileName, fileExtension } = splitName(rawFileName);
+				const camelCasedName = fileName.split(/[\/\\]/g).map(s => _.camelCase(s)).join('_');
+				const actualFileName = `${camelCasedName}.${fileExtension}`;
+				const newFilePath = path.join(temp, actualFileName);
+				fs.copyFileSync(lookingPath, newFilePath);
+			} else {
+				console.error(`Unknown file type "${lookingPath}""`);
+			}
+		 }
+	};
+
+	if (!fs.existsSync(output)) {
+		fs.mkdirSync(output);
+	}
+
+	audioDump(audioPath);
+
+	const opts = {output: path.join(output, 'audio-sprites'), format: 'howler'};
+	const readFiles = fs.readdirSync(temp).map(a => path.join(temp, a));
+	const genAudioSprite = () => {
+		return new Promise((resolve, reject) => {
+			audioSprite(readFiles, opts, (err, obj) => {
+			  if (err) return reject(err);
+			 	return resolve(obj);
+			});
+		});
+	};
+
+	genAudioSprite()
+		.then(data => {
+			deleteSync(temp, { force: true });
+			return data;
+		})
+		.then(writeAudioFiles)
+		.then(data => {
+			console.log(`Built ${Object.keys(data.sprite).length} audio sprites`);
+			console.log(`Referenced ${Object.keys(data.music).length} music files`);
+			cb();
+		})
+		.catch(err => {
+			console.error(err);
+			cb();
+		});
+};
+
+function writeAudioFiles(soundsJson) {
+	const musicPath = path.join('assets', 'music');
+	const files = fs.readdirSync(musicPath);
+	const filesMap = files.map(f => splitName(f).fileName);
+	const musics = filesMap.filter((i, j) => filesMap.indexOf(i) !== j);
+	const genPath = path.join('src', 'ts', 'generated', 'audioFiles.ts');
+	const soundKeys = Object.keys(soundsJson.sprite);
+	const mapping = soundKeys.map(e => `		'${e}': SpriteAudio;`);
+	const musicInterface = musics.map(e => `		'${_.camelCase(e)}': string;`);
+	soundsJson.music = {};
+	for (const music of musics) {
+		soundsJson.music[_.camelCase(music)] = music;
+	}
+	delete soundsJson.urls;
+
+	soundsJson.fileName = 'audio-sprites';
+
+	const interfaceFile = [
+ 	`export type SpriteAudio = [number, number];`,
+ 	``,
+ 	`export interface AudioFile {`,
+ 	`	sprite: {`,
+ 	...mapping,
+ 	`	};`,
+ 	`	music: {`,
+		...musicInterface,
+		`	};`,
+		`  fileName: string;`,
+ 	`}`,
+ 	].join('\n');
+
+	 const emunify = (str) => str
+		  .split('_')
+		  .map((word, index) =>
+			index === 0
+			  ? word.charAt(0).toUpperCase() + word.slice(1)
+			  : word.charAt(0).toUpperCase() + word.slice(1)
+		  )
+		  .join('');
+
+	const enumMapping = soundKeys.map(e => `	${emunify(e)},`);
+	const enumInterface = [
+		`export enum AudioSprite {`,
+		...enumMapping,
+		`}`
+	].join('\n');
+	//console.log());
+
+	 const audioFilesCode = `export const audioFiles: AudioFile = ${JSON.stringify(soundsJson, undefined, 2)};\n`;
+
+	 const enumMappingMap = soundKeys.map(e => `audioMap.set(AudioSprite.${emunify(e)}, '${e}');`);
+	 const audioMap = [
+		`export const audioMap = new Map<AudioSprite, string>();`,
+		...enumMappingMap
+	 ].join('\n');
+	 const code = lintCode(`${interfaceFile}\n${audioFilesCode}\n${enumInterface}\n${audioMap}\n`);
+	fs.writeFileSync(genPath, code);
+	return soundsJson;
+}
 
 const serverDev = cb => {
 	if (!argv.noserver) {
@@ -535,7 +671,7 @@ const buildTaskNew = gulp.series(clean, setProd, common, ts, rspackProd, sw, siz
 const adminTask = gulp.series(clearnAdmin, setProd, sassAdmin, ts, webpackAdmin);
 const devTask = gulp.series(clean, spritesTask, common, gulp.parallel(serverDev, watch, watchTools));
 
-export const music = musicTask;
+export const audio = gulp.series(music, sounds);
 export const admin = adminTask;
 export const build = buildTask;
 export const buildNew = buildTaskNew;

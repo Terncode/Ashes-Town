@@ -12,6 +12,7 @@ import { HidingStats } from '../../common/interfaces/adminInterfaces';
 import { getEntityName, pushRemoveEntityToClient } from '../entityUtils';
 import { saySystem } from '../chat';
 import { cannotHideYourself, cannotHidePlayerInParty, cannotHideFriends, hidePlayerLimit, hideConfirmation, unhideAllLimit, unhideAllLimitNote, unhideConfirmation, unhideConfirmationNote, unhideAll } from '../localization/langHidding';
+import { AudioSprite } from '../../generated/audioFiles';
 
 interface Hide {
 	by: string;
@@ -24,7 +25,7 @@ function clientInfo({ accountId, account, characterName }: IClient) {
 }
 
 function simpleNotification(message: string, note?: string): ServerNotification {
-	return { id: 0, name: '', message, note, flags: NotificationFlags.Ok };
+	return { id: 0, name: '', message, note, flags: NotificationFlags.Ok, sound: AudioSprite.EventNotificationPingAdminnotification };
 }
 
 export function hidingDataPath(serverId: string) {
@@ -134,6 +135,7 @@ export class HidingService implements IClientService {
 			this.notifications.addNotification(requester, {
 				id: 0,
 				name: target.pony.name || '',
+				sound: AudioSprite.EventNotificationPingAdminnotification,
 				entityId: target.pony.id,
 				message: requester.localization.get(hideConfirmation),
 				flags: NotificationFlags.Yes | NotificationFlags.No | (target.pony.nameBad ? NotificationFlags.NameBad : 0),
@@ -150,6 +152,7 @@ export class HidingService implements IClientService {
 			this.notifications.addNotification(requester, {
 				id: 0,
 				name: '',
+				sound: AudioSprite.EventNotificationPingAdminnotification,
 				message: requester.localization.get(unhideConfirmation),
 				note: requester.localization.get(unhideConfirmationNote),
 				flags: NotificationFlags.Yes | NotificationFlags.No,

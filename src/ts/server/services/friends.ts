@@ -11,6 +11,7 @@ import { ActionLimiter, LimiterResult } from './actionLimiter';
 import { isHiddenBy, updateEntityPlayerState } from '../playerUtils';
 import { getEntityName } from '../entityUtils';
 import { lRejectionLimitReached, lCannotSendRequest, lAlreadySentRequest, lAlreadyOnFriendsList, lYourFriendListIsFull, lTargetPlayerFriendListIsFull, lTooManyPendingRequests, lFriendRequestSentTo, lFriendRequestRejectedBy, lFriendRequestAcceptedBy, lFriendRequestNotification } from '../localization/langFriends';
+import { AudioSprite } from '../../generated/audioFiles';
 
 export const PENDING_LIMIT = 2;
 export const REJECTED_LIMIT = 5;
@@ -211,6 +212,7 @@ export class FriendsService implements IClientService {
 			sender: client,
 			name: client.pony.name || '',
 			entityId: client.pony.id,
+			sound: AudioSprite.EventNotificationPingFriendrequest,
 			message: friend.localization.get(lFriendRequestNotification),
 			flags: NotificationFlags.Accept | NotificationFlags.Reject | NotificationFlags.Ignore |
 				(client.pony.nameBad ? NotificationFlags.NameBad : 0),

@@ -4,6 +4,7 @@ import {
 	PaletteSpriteBatch, Pony, BodyAnimation, EntityState, SpriteBatch, ExpressionExtra, HeadAnimation, Palette,
 	PaletteManager, DrawOptions, Rect, EntityFlags, IMap, Entity, DoAction, Muzzle, Expression, getEyeOpenness,
 	Iris, EntityPlayerState, WorldMap, SwimType, HealthBar, PonyState, MuzzleFlash, WeaponDescriptionMelee, PalettePonyInfo, EntityBounds,
+	WalkableState,
 } from '../common/interfaces/interfaces';
 import { clamp, cloneDeep, hasFlag, includes, pushUniq, removeItem, sample, setFlag } from '../common/utils';
 import { blinkFps, MAX_HEALTH, PONY_SPEED_TROT, PONY_TYPE, SECOND } from '../common/constants';
@@ -51,7 +52,7 @@ import { random } from '../lodash';
 import { holdWeapons, isMeleeWeapon } from '../common/weapons';
 import { MapType } from '../common/interfaces/commonInterfaces';
 import { setPaletteManager } from '../common/paletteManager';
-
+import { MELEE_SOUNDS } from '../common/sounds';
 
 const flyY = 15;
 const lightExtentX = 100;
@@ -86,6 +87,7 @@ export function createPony(
 		playerState: EntityPlayerState.None,
 		type: PONY_TYPE,
 		flags: EntityFlags.Movable | EntityFlags.CanCollide | EntityFlags.Interactive,
+		walkableFlags: WalkableState.Unset,
 		expr: defaultExpr,
 		ponyState: defaultPonyState(),
 		x: 0,
@@ -338,7 +340,7 @@ function createSwingEffect(weapon: WeaponDescriptionMelee, pony: Pony, paletteMa
 }
 
 
-export function animateSwing(game: PonyTownGame, pony: Pony, inner = false) {
+export function executeSwingAction(game: PonyTownGame, pony: Pony, inner = false) {
 	if (!inner && pony === game.__player)
 		return;
 
@@ -348,6 +350,7 @@ export function animateSwing(game: PonyTownGame, pony: Pony, inner = false) {
 			if (pony === game.__player) {
 				game.vibrate(100);
 			}
+			game.audioEngine.entityNoise?.playOnEntity(pony, sample(MELEE_SOUNDS)!);
 			setSwingAnimation(pony);
 			createSwingEffect(weapon, pony, game.paletteManager);
 		}

@@ -1,6 +1,7 @@
 import { Component, Output, Input, EventEmitter, OnInit, OnDestroy, TemplateRef, ViewChild } from '@angular/core';
 import { Subscription } from 'rxjs';
-import { AccountSettings, BrowserSettings, GraphicsQuality, WeatherDetails } from '../../../common/interfaces/interfaces';
+import { AccountSettings, AudioOnFocusLoss, AudioStereoMode, BrowserSettings,
+	GraphicsQuality, LocaleIndex, WeatherDetails } from '../../../common/interfaces/interfaces';
 import { SettingsService } from '../../services/settingsService';
 import {
 	DEFAULT_CHATLOG_OPACITY, MAX_CHATLOG_RANGE, MIN_CHATLOG_RANGE, isChatlogRangeUnlimited, MAX_FILTER_WORDS_LENGTH
@@ -9,15 +10,76 @@ import { StorageService } from '../../services/storageService';
 import { cloneDeep } from '../../../common/utils';
 import { PonyTownGame } from '../../../client/game';
 import { updateRangeIndicator, readFileAsText } from '../../../client/clientUtils';
-import { faSlidersH, faCommentSlash, faGamepad, faImage, faDownload, faUpload, faComment, faInfoCircle, faKeyboard } from '../../../client/icons';
+import { faSlidersH, faCommentSlash, faGamepad, faImage, faDownload, faUpload, faComment,
+	faInfoCircle, faKeyboard, faVolumeDown, faVolumeOff, faVolumeUp } from '../../../client/icons';
 import * as lang from '../../../client/localization/langSettingsModal';
 import { definedLocalization } from '../../../client/gameUtils';
 import { Lang, languages } from '../../../client/localization/langApp';
 import { isUsingKeyboard, isUsingTouch } from '../../../client/data';
-import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
+import { BsModalRef, BsModalService, ModalOptions } from 'ngx-bootstrap/modal';
 import { UserInput } from '../../../client/input/input';
 import { saveAs } from '../../../client/saveAs';
+import { Tabset } from '../tabset/tabset';
+import { AudioChannelType } from '../../../client/interfaces';
+import { getDefaultAudioSettings, VolumeManager } from '../../../client/audio/volumeManager';
+import { AudioEngine } from '../../services/audioEngine';
 
+class ObservableVolumeControl {
+	constructor(
+		private _type: AudioChannelType | 'master', private index: number,
+		private _get: () => number, private _set: (value: number) => void,
+		private isPlaying: () => boolean, private toggleValue: number
+	) {}
+	get type() {
+		return this._type;
+	}
+	get name() {
+		return definedLocalization.get(this.index);
+	}
+	get playing() {
+		return this.isPlaying();
+	}
+	get value() {
+		return this._get();
+	}
+	set value(value: number) {
+		this._set(value);
+	}
+	toggle() {
+		if (this.value) {
+			this.value = 0;
+		} else {
+			this.value = this.toggleValue;
+		}
+	}
+}
+
+function createAudioObservers(audioEngine: AudioEngine, vm: VolumeManager) {
+	const channelType: [AudioChannelType, LocaleIndex][] = [
+		['music', lang.lMusicVolume],
+		['ambient', lang.lAmbientVolume],
+		['entities', lang.lEntitiesVolume],
+		['notification', lang.lNotificationVolume],
+		['ui', lang.lUIVolume]
+	];
+	const defaultAudioSettings = getDefaultAudioSettings();
+	if (!audioEngine.ready) {
+		return [];
+	}
+
+	const s = audioEngine.unifiedPlayer!;
+	const c = (type: AudioChannelType) => audioEngine.unifiedPlayer!.getChannel(type);
+	const channels = channelType.map(([s, index]) =>
+		new ObservableVolumeControl(s, index,
+				 () => vm.getVolume(s), v => vm.setVolume(s, v), () => c(s).isPlayingAnything, defaultAudioSettings[s]));
+
+	return [
+		new ObservableVolumeControl('master', lang.lMasterVolume,
+			() => vm.master,  value => vm.master = value,
+			() => !!s.isAnythingPlaying, defaultAudioSettings.master),
+		...channels,
+	];
+}
 
 @Component({
 	selector: 'settings-modal',
@@ -26,6 +88,7 @@ import { saveAs } from '../../../client/saveAs';
 })
 export class SettingsModal implements OnInit, OnDestroy {
 	@ViewChild('keybindingModal', { static: true }) keybindingModal!: TemplateRef<any>;
+	@ViewChild('tabset', { static: true }) tabset!: Tabset;
 	readonly eventIgnoreChat = UserInput.IGNORE_ALL_CHAT;
 	readonly eventIgnorePublicChat = UserInput.IGNORE_PUBLIC_CHAT;
 	readonly eventDisableTapToLook = UserInput.DISABLE_TAP_TO_LOOK;
@@ -44,7 +107,9 @@ export class SettingsModal implements OnInit, OnDestroy {
 	readonly infoIcon = faInfoCircle;
 	readonly importIcon = faUpload;
 	readonly keybindsIcon = faKeyboard;
+	readonly audioIcon = faVolumeDown;
 	readonly languages = languages;
+	readonly volumeControls = createAudioObservers(this.audio, this.vh);
 	modalRef?: BsModalRef;
 	language: Lang = this.languages[0];
 	@Output() close = new EventEmitter();
@@ -91,6 +156,9 @@ export class SettingsModal implements OnInit, OnDestroy {
 		const range = this.account.chatlogRange;
 		return isChatlogRangeUnlimited(range) ? this.getLang(lang.lEntireScreen) : `${range} ${this.getLang(lang.lTiles)}`;
 	}
+	get musicTrack() {
+		return this.audio.unifiedPlayer?.channels.music.playingSounds.find(e => !e.fadingVolume())?.soundFile;
+	}
 	get graphicsQualityText() {
 		if (!this.game.webgl || (this.browser.graphicsQuality === undefined)) {
 			return this.getLang(lang.lUndefined);
@@ -118,7 +186,6 @@ export class SettingsModal implements OnInit, OnDestroy {
 				return this.getLang(lang.lNone);
 		}
 	}
-
 	get screenEffects() {
 		return this.browser.screenEffects!;
 	}
@@ -126,7 +193,30 @@ export class SettingsModal implements OnInit, OnDestroy {
 		this.browser.screenEffects = value;
 		this.game.screenEffects.onOptionsUpdate(true);
 	}
+	get audio() {
+		return this.game.audioEngine;
+	}
+	get vh() {
+		return this.audio.volumeManager!;
+	}
+	getToggleTitle(type: AudioChannelType) {
+		return `Toggle ${type}`;
+	}
+	getSpeakerIcon(volume: number) {
+		if (volume === 0) {
+			return faVolumeOff;
+		} else if (volume <= 50) {
+			return faVolumeDown;
+		} else {
+			return faVolumeUp;
+		}
+	}
 	ngOnInit() {
+		const data = (this.modalService.config as ModalOptions<string>).initialState as string;
+		if (data === 'audio') {
+			this.tabset.select(5);
+		}
+
 		this.accountBackup = cloneDeep(this.settingsService.account);
 		this.browserBackup = cloneDeep(this.settingsService.browser);
 		this.account = this.settingsService.account;
@@ -186,6 +276,44 @@ export class SettingsModal implements OnInit, OnDestroy {
 	finishChatlogRange() {
 		document.body.classList.remove('translucent-modals');
 		updateRangeIndicator(undefined, this.game);
+	}
+	getAudioStereoLang(type: AudioStereoMode) {
+		switch (type) {
+			case AudioStereoMode.OnCamera: return this.getLang(lang.lAudioStereoOnCamera);
+			case AudioStereoMode.OnPlayer: return this.getLang(lang.lAudioStereoOnPlayer);
+		}
+		return this.getLang(lang.lNone);
+	}
+	audioStereoDropdown = this.genAudioStereoDropdown();
+	private genAudioStereoDropdown(): {text: string, type: AudioStereoMode} [] {
+		return [
+			{ text: this.getLang(lang.lNone), type: AudioStereoMode.None },
+			{ text: this.getLang(lang.lAudioStereoOnPlayer), type: AudioStereoMode.OnPlayer },
+			{ text: this.getLang(lang.lAudioStereoOnCamera), type: AudioStereoMode.OnCamera },
+		];
+	}
+	get audioStereo() {
+		return this.settingsService.browser.audio!.stereoMode;
+	}
+	set audioStereo(value: AudioStereoMode) {
+		this.settingsService.browser.audio!.stereoMode = value;
+	}
+	audioFocusLossDropdown = this.genAudioFocusLossDropdown();
+	private genAudioFocusLossDropdown(): {text: string, type: AudioOnFocusLoss} [] {
+		return [
+			{ text: this.getLang(lang.lNone), type: AudioOnFocusLoss.None },
+			{ text: this.getLang(lang.lMuteAll), type: AudioOnFocusLoss.MuteAll },
+			{ text: this.getLang(lang.lMuteAllKeepMusic), type: AudioOnFocusLoss.MuteAllKeepMusic },
+			{ text: this.getLang(lang.lMuteAllKeepNotifications), type: AudioOnFocusLoss.MuteAllKeepNotifications },
+			{ text: this.getLang(lang.lMuteAllKeepNotificationsAndMusic),
+				type: AudioOnFocusLoss.MuteAllKeepNotificationsAndMusic },
+		];
+	}
+	get audioFocus() {
+		return this.settingsService.browser.audio!.onFocusLoss;
+	}
+	set audioFocus(value: AudioOnFocusLoss) {
+		this.settingsService.browser.audio!.onFocusLoss = value;
 	}
 	private setupDefaults() {
 		if (this.account.chatlogOpacity === undefined) {
@@ -276,12 +404,13 @@ export class SettingsModal implements OnInit, OnDestroy {
 		this.browser.smoothCamera = value;
 		this.game.animateCamera();
 	}
-
 	openKeybinds() {
 		this.modalRef = this.modalService.show(this.keybindingModal, { ignoreBackdropClick: false });
 	}
 	langChange() {
 		this.account.language = this.language.short;
+		this.audioStereoDropdown = this.genAudioStereoDropdown();
+		this.audioFocusLossDropdown = this.genAudioFocusLossDropdown();
 		definedLocalization.setLang(this.language.short);
 	}
 	getLang(index: number) {
