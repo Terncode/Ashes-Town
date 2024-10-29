@@ -1631,6 +1631,25 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 					grip.spawn(client, spawn.x, spawn.y);
 				});
 			});
+
+		spawnDeathGrip({
+			points: [
+				point(228.5, 64),
+				point(245.5, 64),
+				point(272.5, 64),
+				point(245.5, 49),
+				point(243.25, 41),
+				point(246.75, 41),
+				point(247.781, 37.375),
+				point(242, 37.375),
+				point(245, 35.25),
+				point(254.25, 30.5),
+			],
+			map,
+			world,
+			presenceTime: () => SECOND * 1.75,
+			reSpawnTime: () => random(SECOND * 30, MINUTE * 5),
+		});
 	} else {
 		add(entities.skull1left(246.344, 173.167));
 
