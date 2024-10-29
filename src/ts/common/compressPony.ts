@@ -236,6 +236,7 @@ const booleanFields: FieldDefinition<boolean>[] = [
 	{ name: 'unlockBackHooves' },
 	{ name: 'hasExtraFaceMarkings'},
 	{ name: 'matchWaistAccessories'},
+	{ name: 'showEarsWithHat'},
 ];
 
 const numberFields: FieldDefinition<number>[] = [

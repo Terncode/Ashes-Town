@@ -2048,6 +2048,7 @@ export interface PonyInfoBase<T, SET> {
 	eyelashColorLeft: T | undefined;
 	faceAccAboveMask: boolean | undefined;
 	hasExtraFaceMarkings: boolean | undefined;
+	showEarsWithHat: boolean | undefined;
 
 	fangs: number | undefined;
 	muzzle: number | undefined;

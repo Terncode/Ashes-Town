@@ -8,7 +8,8 @@ import { findById, toInt, cloneDeep, delay, clamp } from '../../../common/utils'
 import {
 	SLEEVED_ACCESSORIES, frontHooves, mergedBackManes, mergedManes, mergedFacialHair, mergedMasks, mergedEarAccessories,
 	mergedChestAccessories, mergedFaceAccessories, mergedBackAccessories, mergedExtraAccessories, mergedHeadAccessories,
-	SLEEVED_BACK_ACCESSORIES, BATTLE_SADDLE, mergedFrontLegAccessories, updateStateHeld, mergedNeckAccessories, mergedWaistAccessories
+	SLEEVED_BACK_ACCESSORIES, BATTLE_SADDLE, mergedFrontLegAccessories, updateStateHeld, mergedNeckAccessories, mergedWaistAccessories,
+	HIDEABLE_EAR_HAT_ACCESSORY
 } from '../../../client/ponyUtils';
 import { defaultPonyState, defaultDrawPonyOptions } from '../../../common/ponyHelpers';
 import { toPalette, getBaseFill, syncLockedPonyInfo } from '../../../common/ponyInfo';
@@ -395,6 +396,9 @@ export class Character implements OnInit, OnDestroy {
 	}
 	hasGun(type: number) {
 		return BATTLE_SADDLE.indexOf(type) !== -1;
+	}
+	hasHideableEars(type: number) {
+		return HIDEABLE_EAR_HAT_ACCESSORY.indexOf(type) !== -1;
 	}
 	ngOnInit() {
 		if (this.model.supportWall) {

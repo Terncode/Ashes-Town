@@ -170,6 +170,7 @@ export function createBasePony(): PonyInfo {
 
 		faceAccAboveMask: false,
 		hasExtraFaceMarkings: false,
+		showEarsWithHat: true,
 	});
 }
 
@@ -746,6 +747,7 @@ export function toPaletteGeneric<T>(
 
 		faceAccAboveMask: info.faceAccAboveMask,
 		hasExtraFaceMarkings: info.hasExtraFaceMarkings,
+		showEarsWithHat: info.showEarsWithHat,
 	};
 }
 
