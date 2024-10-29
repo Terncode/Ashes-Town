@@ -111,7 +111,7 @@ export class App implements OnInit, OnDestroy {
 		return BETA;
 	}
 	get showDebugger() {
-		return (DEVELOPMENT || BETA) && (this.isMod || this.account?.roles?.includes('qa'));
+		return (DEVELOPMENT || BETA || MAPDEV) && (this.isMod || this.account?.roles?.includes('qa'));
 	}
 	ngOnInit() {
 		if (typeof ga !== 'undefined') {

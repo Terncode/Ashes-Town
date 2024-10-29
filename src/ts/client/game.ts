@@ -934,7 +934,7 @@ export class PonyTownGame implements Game {
 
 		this.nextHartBeat += delta;
 
-		if (BETA && this.input.shift && this.input.alt && this.input.wheelY) {
+		if ((BETA || MAPDEV) && this.input.shift && this.input.alt && this.input.wheelY) {
 			this.zoom += this.input.wheelY * 0.1;
 			this.zoom = clamp(this.zoom, 0.01, 256);
 			if (this.__player) {
@@ -1341,7 +1341,7 @@ export class PonyTownGame implements Game {
 			shadowColor = colorFromHSVA(hsva.h, hsva.s, hsva.v, hsva.a);
 		}
 
-		if (BETA && this.editor.customLight) {
+		if ((BETA || MAPDEV) && this.editor.customLight) {
 			lightColor = parseColor(this.editor.lightColor);
 			shadowColor = this.shadowColor;
 		}
@@ -1673,8 +1673,8 @@ export class PonyTownGame implements Game {
 		}
 
 		const showFPS = !!this.settings.browser.showFps;
-		const showPalette = BETA && this.__debug.showPalette;
-		const showGraph = BETA && this.__debug.showGraph;
+		const showPalette = (BETA || MAPDEV) && this.__debug.showPalette;
+		const showGraph = (BETA || MAPDEV) && this.__debug.showGraph;
 		const showAdditionalStats = false;
 
 		if (showFPS || showPalette || showAdditionalStats || showGraph) {
@@ -1740,7 +1740,7 @@ export class PonyTownGame implements Game {
 
 			TIMING && timeEnd();
 		}
-		if (BETA && this.__debug.detailedInfo) {
+		if ((BETA || MAPDEV) && this.__debug.detailedInfo) {
 			ortho(this.fboMatrix, 0, gl.drawingBufferWidth / ratio, gl.drawingBufferHeight / ratio, 0, 0, 1000, false);
 			gl.uniformMatrix4fv(spriteShaderWithColor.uniforms.transform, false, this.fboMatrix);
 			gl.uniform2f(spriteShaderWithColor.uniforms.textureSize,

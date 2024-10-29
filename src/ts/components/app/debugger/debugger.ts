@@ -46,7 +46,7 @@ export class Debugger implements OnInit {
 		private game: PonyTownGame,
 		private storage: StorageService,
 	) {
-		if (BETA) {
+		if (BETA || MAPDEV) {
 			this.booleanDebugFlag = [
 				{name: 'Show helpers', flag: 'showHelpers', userInput: UserInput.DEBUGGER_SHOW_HELPERS},
 				{name: 'Show collider map', flag: 'showColliderMap', userInput: UserInput.DEBUGGER_SHOW_COLLIDERS_MAP},
@@ -268,7 +268,7 @@ export class Debugger implements OnInit {
 		}
 	}
 	ngOnInit(): void {
-		if (BETA) {
+		if (BETA || MAPDEV) {
 			this._enabled = this.storage.getBoolean('debugger-ui-enabled');
 			this.x = this.storage.getInt('debugger-ui-x');
 			this.y = this.storage.getInt('debugger-ui-y');
@@ -284,10 +284,10 @@ export class Debugger implements OnInit {
 	}
 
 	get enabled(): boolean {
-		return BETA && this._enabled;
+		return (BETA || MAPDEV) && this._enabled;
 	}
 	set enabled(value: boolean) {
-		if (BETA) {
+		if (BETA || MAPDEV) {
 			this._enabled = value;
 			this.storage.setBoolean('debugger-ui-enabled', value);
 		}
@@ -296,7 +296,7 @@ export class Debugger implements OnInit {
 		this._enabled = false;
 	}
 	down(event: MouseEvent) {
-		if (BETA) {
+		if (BETA || MAPDEV) {
 			if (!this.enabled) return;
 			event.preventDefault();
 			event.stopPropagation();
@@ -306,7 +306,7 @@ export class Debugger implements OnInit {
 		}
 	}
 	touchDown(event: TouchEvent) {
-		if (BETA) {
+		if (BETA || MAPDEV) {
 			if (!this.enabled) return;
 			event.preventDefault();
 			event.stopPropagation();
@@ -337,7 +337,7 @@ export class Debugger implements OnInit {
 		this.point = undefined;
 	}
 	correctWindow = () => {
-		if (BETA) {
+		if (BETA || MAPDEV) {
 			if (!this.wnd) {
 				return;
 			}
@@ -367,7 +367,7 @@ export class Debugger implements OnInit {
 		return booleanFlag ? 'active' : '';
 	}
 	toggleBooleanOption(booleanFlag: keyof DebugFlags) {
-		if (BETA) {
+		if (BETA || MAPDEV) {
 			const requiresShowHelpers: (keyof DebugFlags)[] = ['id', 'interact', 'trigger', 'look', 'collider', 'bounds', 'cover'];
 
 			(this.game.__debug[booleanFlag] as any) = !this.game.__debug[booleanFlag];
@@ -384,7 +384,7 @@ export class Debugger implements OnInit {
 		}
 	}
 	applySettings() {
-		if (BETA) {
+		if (BETA || MAPDEV) {
 			document.documentElement.style.filter = this.game.__debug.grayscale ? 'grayscale(100%)' : '';
 		}
 	}
