@@ -1623,7 +1623,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 					effectEntity(entities.landmineExplosion(spawn.x, spawn.y), map, world, SECOND);
 					grip['onDeath'] = client => { // TODO: add onDeath event to ai;
 						deathOriginal.apply(grip, [client]);
-						setTimeout( finish, random(MINUTE, MINUTE * 10)); // cool down;
+						setTimeout( finish, random(MINUTE * 7, MINUTE * 12)); // cool down;
 					};
 					grip.spawn(client, spawn.x, spawn.y);
 				});
