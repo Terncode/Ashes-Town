@@ -1608,6 +1608,7 @@ export function createSummonArea(
 		}
 		if (ingredients.filter(e => e.active).length === summonPoints.length) {
 			summoned = true;
+			ingredients.forEach(e => e.active = false);
 			create();
 			onSpawn(client).then(() => {
 				summoned = false;
