@@ -40,8 +40,8 @@ import { saveAs, saveCanvas } from '../../../client/saveAs';
 import { canPonyFly } from '../../../common/entities/entityUtils';
 import { loadAndInitSpriteSheets } from '../../../client/loadSprites';
 import { addTitles, createEyeSprite } from '../../../common/spriteUtils';
-const frontHoofTitles = ['', 'Fetlocks', 'Paws', 'Claws', ''];
-const backHoofTitles = ['', 'Fetlocks', 'Paws', '', ''];
+const frontHoofTitles = ['', 'Fetlocks', 'Paws', 'Claws', 'Unshorn fetlocks', 'Shorn fetlocks'];
+const backHoofTitles = ['', 'Fetlocks', 'Paws', 'Unshorn fetlocks', 'Shorn fetlocks'];
 const bodyExtrasTitles = ['', 'Changeling'];
 const mergedBodyExtras = (sprites.bodyExtrasFront[1], sprites.bodyExtrasOptional[1], sprites.bodyExtrasBehind[1]);
 //const headAccessoriesTitles = ['', 'Foo', 'Foo', 'Foo', ''];
@@ -58,7 +58,9 @@ const wings = addTitles(sprites.wings[0]!, [
 ]);
 
 const ears = addTitles(sprites.ears, [
-	'Regular ears', 'Fluffy ears', 'Long feathered ears', 'Bug ears', 'Short feathered ears', 'Deer ears', 'Torn regular ears', 'Torn fluffy ears', 'Cut regular ears', 'Torn feathered ears', 'Torn bug ears', 'Torn short feathered ears', 'Torn deer ears', 'Ripped feather', 'Folded ears'
+	'Regular ears', 'Fluffy ears', 'Long feathered ears', 'Bug ears', 'Short feathered ears', 'Deer ears', 'Torn regular ears',
+	'Torn fluffy ears', 'Cut regular ears', 'Torn feathered ears', 'Torn bug ears', 'Torn short feathered ears', 'Torn deer ears',
+	'Ripped feather', 'Folded ears', 'Folded fluffy ears', 'Severed ear', 'Metal ears', 'Cybernetic ears', 'Donkey ears'
 ]);
 
 const noses = addTitles(sprites.noses[0], ['Pony muzzle', 'Gryphon beak', 'Deer nose', 'Canine muzzle']);
