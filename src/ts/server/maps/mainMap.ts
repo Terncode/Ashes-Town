@@ -1621,6 +1621,9 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 				return new Promise(finish => {
 					const spawn = point(244, 38.667);
 					effectEntity(entities.landmineExplosion(spawn.x, spawn.y), map, world, SECOND);
+					getClientsInDistance(map, spawn.x, spawn.y, 96, client => {
+						client.playSound.pos(AudioSprite.EventNotificationEventBossStart, spawn.x, spawn.y, 96);
+					});
 					grip['onDeath'] = client => { // TODO: add onDeath event to ai;
 						deathOriginal.apply(grip, [client]);
 						setTimeout( finish, random(MINUTE * 7, MINUTE * 12)); // cool down;
