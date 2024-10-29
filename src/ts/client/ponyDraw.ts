@@ -376,7 +376,7 @@ const masksThatDoNotCoverMouth = [6, 7, 17];
 const headAMasksThatCoverMouth = [24, 33, 35, 40, 43, 54, 55, 56, 57, 58, 62];
 const maneTypeCase0 = [4, 14, 24];
 const maneTypeCase1 = [1, 2, 11, 17, 18, 23];
-const maneTypeCase3 = [0, 16];
+const maneTypeCase3 = [0, 16, 86];
 const maneTypeCase4 = [20, 21, 26, 29, 35, 36, 38, 40, 45, 46];
 const maneTypeCase5 = [22, 25];
 const transformCache = new Map<number, Float32Array>();
@@ -1062,6 +1062,9 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	if (includes(maneTypeCase3, info.mane?.type) && includes(skullToyTypes, options.toy) && !hasNoEarHatAccessory) { //bloodwing
 		extraX = -1;
 		extraY = 4;
+	} else {
+		extraX = -1;
+		extraY = 0;
 	}
 	//const toyType = info.extraAccessory ? info.extraAccessory.type : -1;
 
