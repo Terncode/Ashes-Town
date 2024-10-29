@@ -1323,7 +1323,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addScreen(setOverrideZ(entities.jackoOnNoCollider(1281, 1032), 89));
 		addScreen(setOverrideZ(entities.jackoOnNoCollider(2518, 2140), 89));
 		addScreen(setOverrideZ(entities.jackoOnNoCollider(3031, 1983), 20));
-		addScreen(setOverrideZ(entities.jackoOnNoCollider(3586, 2851), 71));
+		addScreen(setOverrideZ(entities.jackoOnNoCollider(3586, 2845), 63));
 		addScreen(setOverrideZ(entities.jackoOnNoCollider(2689, 3145), 14));
 		addScreen(setOverrideZ(entities.jackoOnNoCollider(2090, 4045), 39));
 		addScreen(setOverrideZ(entities.jackoOnNoCollider(1316, 4186), 59));
@@ -3321,7 +3321,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.fencemetalcenter1(53, 21.5));
 	add(entities.fencemetalcenter1(55, 21.5));
 	add(entities.fencemetalcenter1(57, 21.5));
-	add(entities.fencemetalcenterhole(59, 21.334));
+	add(entities.fencemetalcenterhole(59, 21.5));
 	add(entities.fencemetalcenter1(61, 21.5));
 	add(entities.fencemetalcenter1(63, 21.5));
 	add(entities.fencemetalcenter1(65, 21.5));
