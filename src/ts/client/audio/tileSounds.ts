@@ -5,15 +5,15 @@ const map = new Map<string, Playable[]>();
 
 const GRASS: Playable[] = [
 	'walkingMoving_playerWalkingGrassClip',
-	'walkingMoving_playerWalkingGrassClop'
+	'walkingMoving_playerWalkingGrassClop',
 ];
 const SAND: Playable[] =  [
 	'walkingMoving_playerWalkingSandClip',
-	'walkingMoving_playerWalkingSandClop'
+	'walkingMoving_playerWalkingSandClop',
 ];
 const HARD_SURFACE: Playable[] = [
 	'walkingMoving_playerWalkingHardSurfaceClip',
-	'walkingMoving_playerWalkingHardSurfaceClop'
+	'walkingMoving_playerWalkingHardSurfaceClop',
 ];
 const WOOD: Playable[] =  [
 	'walkingMoving_playerWalkingWoodClip',
@@ -64,7 +64,6 @@ registerSoundForTile(WOOD, TileType.Wood);
 registerSoundForTile(WOOD, TileType.SaloonWood);
 registerSoundForTile(WOOD, TileType.ElevatedSaloonWood);
 
-
 registerSoundForTile(HARD_SURFACE, TileType.Stone);
 registerSoundForTile(HARD_SURFACE, TileType.Stone2);
 
@@ -84,6 +83,12 @@ registerSoundForTile(HARD_SURFACE, TileType.TiledFloorBlack);
 registerSoundForTile(HARD_SURFACE, TileType.TiledFloorBlue);
 registerSoundForTile(HARD_SURFACE, TileType.TiledFloorRed);
 
+registerSoundForTile(HARD_SURFACE, TileType.Dirt, MapType.Cave);
+registerSoundForTile(HARD_SURFACE, TileType.Grass, MapType.Cave);
+registerSoundForTile(HARD_SURFACE, TileType.Grass2, MapType.Cave);
+
 registerSoundForTile(HARD_SURFACE, TileType.Dirt, MapType.Sewers);
 registerSoundForTile(HARD_SURFACE, TileType.Grass, MapType.Sewers);
-registerSoundForTile(HARD_SURFACE, TileType.Grass, MapType.Sewers);
+registerSoundForTile(HARD_SURFACE, TileType.Grass2, MapType.Sewers);
+
+registerSoundForTile(GRASS, TileType.Dirt, MapType.Stable);
