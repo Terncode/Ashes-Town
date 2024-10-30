@@ -1603,10 +1603,10 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addCandleSmallRed(9.3125, 18.833333333333332);
 		addCandleLargeRed(9.875, 18.125);
 		addCandleMediumRed(10.375, 18.625);
-		addCandleLargeWhite(20, 17.25));
+		addCandleLargeWhite(20, 17.25);
 		addCandleSmallRed(36.875, 20.208333333333332);
 		addCandleSmallBlack(59.125, 22.75);
-		addCandleSmallBlack(60.84375, 22.708333333333332));
+		addCandleSmallBlack(60.84375, 22.708333333333332);
 		add(entities.candleSmallBlackOn(151.28125, 18.625));
 		add(entities.candleMediumRedOn(155.71875, 18.666666666666668));
 		add(entities.candleLargeWhiteOn(174.25, 21.291666666666668));
