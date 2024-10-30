@@ -27,6 +27,11 @@ export interface QualityAssurance {
 	links?: string[];
 }
 
+export interface MapDeveloper {
+	name: string;
+	links?: string[];
+}
+
 export interface PastStaff {
 	name: string;
 	links?: string[];
@@ -143,6 +148,7 @@ export const GAMESTAFF: GameStaff[] = [
 export const GAMEMODERATOR: GameModerator[] = [
 	{ name: 'sockz' },
 	{ name: 'FuzzySticks',  links: [`https://twitter.com/FuzzierSticks`]},
+	{ name: 'Eve' },
 ];
 
 export const GAMEOPERATOR: GameOperator[] = [
@@ -152,6 +158,13 @@ export const GAMEOPERATOR: GameOperator[] = [
 export const QUALITYASSURANCE: QualityAssurance[] = [
 	{ name: 'Amilie Pie' },
 	{ name: 'emmya' },
+];
+
+export const MAPDEVELOPER: MapDeveloper[] = [
+	{ name: 'Slade' },
+	{ name: 'Eve' },
+	{ name: 'Nic2121' },
+	{ name: 'Animal Cracker Raider' },
 ];
 
 export const PASTSTAFFGROUP: PastStaffGroup[] = [

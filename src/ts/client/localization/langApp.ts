@@ -913,6 +913,10 @@ export const lAboutQa = DefinedLocalization.define({
 	default: 'Quality Assurance',
 	ru: 'Тестировщики'
 });
+export const lAboutMapdev = DefinedLocalization.define({
+	default: 'Map Developers',
+	ru: 'Разработчики карт'
+});
 export const lAboutPast = DefinedLocalization.define({
 	default: 'Past Team Members',
 	ru: 'Бывшие участники'

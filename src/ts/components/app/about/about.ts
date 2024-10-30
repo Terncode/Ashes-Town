@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { emojis } from '../../../common/emoji';
 import { getUrl } from '../../../client/rev';
-import { CREDITS, GAMESTAFF, OGCONTRIBUTORS, Credit, GameStaff, GAMEOPERATOR, GAMEMODERATOR, PASTSTAFFGROUP, QUALITYASSURANCE } from '../../../client/credits';
+import { CREDITS, GAMESTAFF, OGCONTRIBUTORS, Credit, GameStaff, GAMEOPERATOR, GAMEMODERATOR, PASTSTAFFGROUP, QUALITYASSURANCE, MAPDEVELOPER } from '../../../client/credits';
 import { CHANGELOG } from '../../../generated/changelog/changelog';
 import { discordInviteLinkGlobal, contactEmail } from '../../../client/data';
 import { ActivatedRoute } from '@angular/router';
@@ -43,6 +43,7 @@ export class About {
 	readonly gamemoderator = GAMEMODERATOR;
 	readonly gameoperator = GAMEOPERATOR;
 	readonly qualityassurance = QUALITYASSURANCE;
+	readonly mapdeveloper = MAPDEVELOPER;
 	readonly paststaffgroup = PASTSTAFFGROUP;
 	readonly OGcontributors = OGCONTRIBUTORS;
 	readonly rewards = lang2.lSupporterRewardsList;
