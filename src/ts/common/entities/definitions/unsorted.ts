@@ -243,8 +243,8 @@ export const cookieTable2 = doodad(n('cookie-table-2'), sprites.candy_cookieTabl
 export const letter = doodad(n('letter'), sprites.letter, 4, 10, 0,
 	mixPickable(30, 50));
 
-export const rose = doodad(n('rose'), sprites.rose, 8, 1, 0,
-	mixPickable(30, 41));
+export const rose = doodad(n('rose'), sprites.rose, 8, 4, 0,
+	mixPickable(26, 42));
 
 const bookPickable = mixPickable(31, 50);
 export const bookHeldRed = collectable(n('bookHeldRed'), sprites.books_held, 4, bookPickable, mixInteractAction(InteractAction.GiveBook));
