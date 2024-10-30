@@ -1835,11 +1835,30 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 			point(7912, 850),
 			point(7973, 959),
 		];
+
+		const readyToSpawnEntities: ServerEntity[] = [
+			entities.gripPostHall2022(244.906, 38.625)
+		];
+		const cooldownEntities: ServerEntity[] = [
+			entities.torchOn(244.906, 38.625),
+		];
+		const aliveEntities: ServerEntity[] = [
+			entities.torchOff(244.906, 38.625),
+		];
+
+
+		const remove = (entities: ServerEntity[]) => {
+			for (const entity of entities) {
+				world.removeEntity(entity, map);
+				entity.id = 0;
+			}
+		};
+
 		const grip = new DeadlyChaseNPCCore(deathgripNpc, map, world, behaviourGrip);
 		const deathOriginal = grip['onDeath'];
-		const remove = (entity: ServerEntity) => world.removeEntity(entity, map);
-		const gripHead = entities.gripPostHall2022(244.906, 38.625); //RIP
-		add(gripHead); //TEMPOARY
+
+		add(readyToSpawnEntities);
+
 		world.aiController.add(grip);
 		createSummonArea(
 			[entities.candleSmallRedOff], [entities.candleSmallRedOn],
@@ -1852,14 +1871,24 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 					});
 					grip['onDeath'] = client => { // TODO: add onDeath event to ai;
 						deathOriginal.apply(grip, [client]);
-						setTimeout( finish, random(SECOND * 10, SECOND * 30)); // cool down;
-						add(gripHead); //RIP //TEMPOARY
+
+						// on death
+						remove(aliveEntities);
+						add(cooldownEntities);
+
+						setTimeout(() => {
+							// cooldown active
+							remove(cooldownEntities);
+							add(readyToSpawnEntities);
+							finish();
+						}, random(SECOND * 10, SECOND * 30)); // cool down;
 					};
 					grip.spawn(client, spawn.x, spawn.y);
 
-					if (grip.active) { //TEMPOARY
-						remove(gripHead);
-					}
+					// when spawn
+					remove(readyToSpawnEntities);
+					add(aliveEntities);
+
 				});
 			});
 
