@@ -29,9 +29,9 @@ function getWalkableSound(x: number, y: number, map: IMap<Region | undefined>, r
 	if (state !== 0) {
 		if (hasFlag(state, WalkableState.Grass)) {
 			return random.getRandomGlass();
-		} /*else if (hasFlag(state, WalkableState.Sand)) {
+		} else if (hasFlag(state, WalkableState.Sand)) {
 			return random.getRandomSand();
-		}*/ else if (hasFlag(state, WalkableState.Stone)) {
+		} else if (hasFlag(state, WalkableState.Stone)) {
 			return random.getRandomStone();
 		} else if (hasFlag(state, WalkableState.Dirt)) {
 			return random.getRandomDirt();

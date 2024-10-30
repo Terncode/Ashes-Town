@@ -13,10 +13,10 @@ const DIRT: Playable[] = [
 	'walkingMoving_playerWalkingDirt3',
 	'walkingMoving_playerWalkingDirt4',
 ];
-//const SAND: Playable[] =  [
-//	'walkingMoving_playerWalkingSandClip',
-//	'walkingMoving_playerWalkingSandClop',
-//];
+const SAND: Playable[] =  [
+	'walkingMoving_playerWalkingSandClip',
+	'walkingMoving_playerWalkingSandClop',
+];
 const HARD_SURFACE: Playable[] = [
 	'walkingMoving_playerWalkingHardSurface1',
 	'walkingMoving_playerWalkingHardSurface2',
@@ -73,7 +73,7 @@ export function getSound(tile: TileType, mapType?: MapType, holiday?: Holiday, s
 registerSoundForTile(GRASS, TileType.Grass);
 registerSoundForTile(DIRT, TileType.Grass2);
 registerSoundForTile(DIRT, TileType.Dirt);
-registerSoundForTile(DIRT, TileType.DeepDirt);
+registerSoundForTile(SAND, TileType.DeepDirt);
 registerSoundForTile(DIRT, TileType.ElevatedDirt);
 
 registerSoundForTile(WOOD, TileType.Wood);

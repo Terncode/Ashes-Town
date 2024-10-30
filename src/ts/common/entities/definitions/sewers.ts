@@ -190,8 +190,8 @@ export const sewersRailMiddle = doodad(n('sewersRailMiddle'), sprites.sewersOthe
 export const sewersRailSide = doodad(n('sewersRailSide'), sprites.sewersOther_railSide, 27, 34, 0, mixFlags(EntityFlags.StaticY), mixColliderRect(-27, -3, 54, 6));
 export const sewersRailNo = doodad(n('sewersRailNo'), sprites.sewersOther_railNo, 1, 26, 0, mixOrder(1), mixFlags(EntityFlags.StaticY));
 
-export const sewersTrash1A = doodad(n('sewersTrash1A'), sprites.trash_planks1A, 19, -6, 0);
-export const sewersTrash1B = doodad(n('sewersTrash1B'), sprites.trash_planks1B, 19, -6, 0);
+export const sewersTrash1A = doodad(n('sewersTrash1A'), sprites.trash_planks1A, 19, -6, 0, mixWalkableFlags(WalkableState.Walkable | WalkableState.Wood));
+export const sewersTrash1B = doodad(n('sewersTrash1B'), sprites.trash_planks1B, 19, -6, 0, mixWalkableFlags(WalkableState.Walkable | WalkableState.Wood));
 export const sewersTrash2 = doodad(n('sewersTrash2'), sprites.trash_planks2, 19, -6, 0);
 export const sewersTrash3 = doodad(n('sewersTrash3'), sprites.trash_planks3, 20, -6, 0);
 
