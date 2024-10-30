@@ -98,6 +98,7 @@ registerSoundForTile(HARD_SURFACE, TileType.TiledFloor2Yellow);
 registerSoundForTile(HARD_SURFACE, TileType.TiledFloorBlack);
 registerSoundForTile(HARD_SURFACE, TileType.TiledFloorBlue);
 registerSoundForTile(HARD_SURFACE, TileType.TiledFloorRed);
+registerSoundForTile(HARD_SURFACE, TileType.TiledFloor);
 
 registerSoundForTile(DIRT, TileType.Dirt, MapType.Cave);
 registerSoundForTile(HARD_SURFACE, TileType.Grass, MapType.Cave);
