@@ -469,11 +469,19 @@ export const satana5 = doodad(n('satana5'), sprites.blood$halloween_satana5, 0, 
 export const satana6 = doodad(n('satana6'), sprites.blood$halloween_satana6, 0, -6, 0);
 export const satana7 = doodad(n('satana7'), sprites.blood$halloween_satana7, 0, -6, 0);
 
+export const satana1Lit = doodad(n('satana1Lit'), sprites.blood$halloween_satana1Lit, 0, -6, 0, mixLightSprite(sprites.light_satana1, WHITE, 0, -6));
+export const satana2Lit = doodad(n('satana2Lit'), sprites.blood$halloween_satana2lit, 0, -6, 0, mixLightSprite(sprites.light_satana2, WHITE, 0, -6));
+export const satana3Lit = doodad(n('satana3Lit'), sprites.blood$halloween_satana3lit, 0, -6, 0, mixLightSprite(sprites.light_satana3, WHITE, 0, -6));
+export const satana4Lit = doodad(n('satana4Lit'), sprites.blood$halloween_satana4lit, 0, -6, 0, mixLightSprite(sprites.light_satana4, WHITE, 0, -6));
+export const satana5Lit = doodad(n('satana5Lit'), sprites.blood$halloween_satana5lit, 0, -6, 0, mixLightSprite(sprites.light_satana5, WHITE, 0, -6));
+export const satana6Lit = doodad(n('satana6Lit'), sprites.blood$halloween_satana6lit, 0, -6, 0, mixLightSprite(sprites.light_satana6, WHITE, 0, -6));
+export const satana7Lit = doodad(n('satana7Lit'), sprites.blood$halloween_satana7lit, 0, -6, 0, mixLightSprite(sprites.light_satana7, WHITE, 0, -6));
+
 export const bloodFan = doodad(n('bloodFan'), sprites.blood$halloween_fanblood, 0, 59, 0, mixFlags(EntityFlags.StaticY), mixOrder(2));
 export const bloodSink = doodad(n('bloodSink'), sprites.blood$halloween_sinkblood, 1, 18, 0, mixFlags(EntityFlags.StaticY), mixOrder(2));
 export const bloodStatue = doodad(n('bloodStatue'), sprites.blood$halloween_lunablood, 24, 93, 0, mixFlags(EntityFlags.StaticY), mixOrder(2));
 export const bloodStatuelunaFountain = doodad(n('bloodStatuelunaFountain'), sprites.statueluna_circle, 64, 18, 1);
-export const skeletonCart = doodad(n('skeletonCart'), sprites.halloween_skeletoncart, 19, 40, 0, mixFlags(EntityFlags.StaticY), mixOrder(2));
+export const skeletonCart = doodad(n('skeletonCart'), sprites.halloween_skeletoncart, 19, 36, 0, mixFlags(EntityFlags.StaticY), mixOrder(2));
 const halloweenStatueDripFrames = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 2, 2, 3, 4, 5, 6, 0];
 export const bloodStatueDrip = registerMix(n('bloodStatueDrip'),
 	mixAnimation(sprites.halloween_statueDrip, 10, 22, 64, {
