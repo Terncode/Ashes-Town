@@ -1062,7 +1062,8 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	if (includes(maneTypeCase3, info.mane?.type) && includes(skullToyTypes, options.toy) && !hasNoEarHatAccessory) { //bloodwing
 		extraX = -1;
 		extraY = 4;
-	} else {
+	}
+	if (!includes(maneTypeCase3, info.mane?.type) && includes(skullToyTypes, options.toy) && !hasNoEarHatAccessory) { //bloodwing
 		extraX = -1;
 		extraY = 0;
 	}
