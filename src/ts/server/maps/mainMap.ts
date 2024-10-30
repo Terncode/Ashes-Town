@@ -1785,7 +1785,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.graffitiGrippa(186.6875, 104.33333333333333));
 		add(entities.deadChar7a(187.9375, 105.5));
 		add(entities.skeleton1Right(107.65625, 125.125));
-		add(entities.skeletonCart(82.4375, 131.542));
+		addScreen(setOverrideZ(entities.skeletonCart(2638, 3148), -9));
 		add(entities.halloweenSan(73.25, 216.4166666666666));
 
 		const deathgripNpc: Spawnable = {
