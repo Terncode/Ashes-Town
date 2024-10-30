@@ -2,7 +2,7 @@ import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { World, goToMap } from '../world';
 import { createServerMap, deserializeMap, snapshotTiles, setTile, lockTile, lockTiles } from '../serverMap';
-import { TileType, MessageType, ServerFlags, MapFlags, PathColliderNode, Point } from '../../common/interfaces/interfaces';
+import { TileType, MessageType, ServerFlags, MapFlags, PathColliderNode, Point, EntityState } from '../../common/interfaces/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
@@ -20,7 +20,7 @@ import { ServerEntity, IClient, ServerMap, MapUsage } from '../serverInterfaces'
 import { /* GhostAnimation,*/ DogDarkAnimation, CatAnimation,
 	ParticleRadiationAnimation, RavenAnimation } from '../../common/entities';
 import { holdItem,  teleportTo, unholdItem } from '../playerUtils';
-import {  array, point, random, sample } from '../../common/utils';
+import {  array, hasFlag, point, random, sample } from '../../common/utils';
 import { sayToAll } from '../chat';
 import { /*tileHeight,*/ SECOND, MINUTE, PATH_FINDER_NODES_STEP } from '../../common/constants';
 import { setEntityName, setEntityAnimation } from '../entityUtils';
@@ -2171,13 +2171,13 @@ export function createMainMap(world: World): ServerMap {
 			const hold = client.pony.options && client.pony.options.hold;
 			if (!hold)
 				return;
-			if (hold === entities.stick1meat1.type) {
+			if (hold === entities.stick1meat1.type && hasFlag(campFire.state, EntityState.On)) {
 				holdItem(client.pony, entities.stick1meat2.type);
-			} else if	(hold === entities.stick2meat1.type) {
+			} else if	(hold === entities.stick2meat1.type && hasFlag(campFire.state, EntityState.On)) {
 				holdItem(client.pony, entities.stick2meat2.type);
 			}
 
-			if (hold === entities.torchHeldUnlit.type) {
+			if (hold === entities.torchHeldUnlit.type && hasFlag(campFire.state, EntityState.On)) {
 				holdItem(client.pony, entities.torchHeldLit.type);
 			}
 		};
