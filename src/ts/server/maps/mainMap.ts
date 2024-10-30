@@ -1498,7 +1498,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		createEyes(208.625, 278.958);
 		createEyes(226.875, 247.125);
 		createEyes(225.40625, 248.708);
-		createEyes(267.625, 253.458);
 		createEyes(300.875, 263.917);
 		createEyes(301.28125, 261.750);
 		createEyes(299.75, 262.917);
