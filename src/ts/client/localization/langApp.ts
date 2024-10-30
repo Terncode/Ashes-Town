@@ -903,10 +903,14 @@ export const lAboutAdmins = DefinedLocalization.define({
 });
 export const lAboutMods = DefinedLocalization.define({
 	default: 'Game Moderators',
-	ru: 'Модераторы'
+	ru: 'Гарантия качества'
 });
 export const lAboutOps = DefinedLocalization.define({
 	default: 'Game Operators',
+	ru: 'Операторы'
+});
+export const lAboutQa = DefinedLocalization.define({
+	default: 'Quality Assurance',
 	ru: 'Операторы'
 });
 export const lAboutPast = DefinedLocalization.define({

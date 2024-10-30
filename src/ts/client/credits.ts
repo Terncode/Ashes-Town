@@ -22,6 +22,11 @@ export interface GameOperator {
 	links?: string[];
 }
 
+export interface QualityAssurance {
+	name: string;
+	links?: string[];
+}
+
 export interface PastStaff {
 	name: string;
 	links?: string[];
@@ -136,6 +141,11 @@ export const GAMEMODERATOR: GameModerator[] = [
 
 export const GAMEOPERATOR: GameOperator[] = [
 	{ name: 'Muzaka' },
+];
+
+export const QUALITYASSURANCE: QualityAssurance[] = [
+	{ name: 'Amilie Pie' },
+	{ name: 'emmya' },
 ];
 
 export const PASTSTAFFGROUP: PastStaffGroup[] = [
