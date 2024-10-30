@@ -2102,10 +2102,10 @@ export const mostPerila1 = doodad(n('mostPerila1'), sprites.wood$mostH_mostPeril
 export const mostPerila2 = doodad(n('mostPerila2'), sprites.wood$mostH_mostPerila2, 0, 16, 0, mixFlags(EntityFlags.StaticY));
 export const mostPerilaNiz1 = doodad(n('mostPerilaNiz1'), sprites.wood$mostH_mostPerilaNiz1, 0, 2, 0, mixFlags(EntityFlags.StaticY));
 export const mostPerilaNiz2 = doodad(n('mostPerilaNiz2'), sprites.wood$mostH_mostPerilaNiz2, 0, 2, 0, mixFlags(EntityFlags.StaticY));
-export const mostDoska1 = doodad(n('mostDoska1'), sprites.wood$mostH_mostDoska1, 0, -6, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Walkable));
-export const mostDoska2 = doodad(n('mostDoska2'), sprites.wood$mostH_mostDoska2, 0, -6, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Walkable));
-export const mostDoska3 = doodad(n('mostDoska3'), sprites.wood$mostH_mostDoska3, 0, -6, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Walkable));
-export const mostDoska4 = doodad(n('mostDoska4'), sprites.wood$mostH_mostDoska4, 0, -6, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Walkable));
+export const mostDoska1 = doodad(n('mostDoska1'), sprites.wood$mostH_mostDoska1, 0, -6, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Walkable | WalkableState.Wood));
+export const mostDoska2 = doodad(n('mostDoska2'), sprites.wood$mostH_mostDoska2, 0, -6, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Walkable | WalkableState.Wood));
+export const mostDoska3 = doodad(n('mostDoska3'), sprites.wood$mostH_mostDoska3, 0, -6, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Walkable | WalkableState.Wood));
+export const mostDoska4 = doodad(n('mostDoska4'), sprites.wood$mostH_mostDoska4, 0, -6, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Walkable | WalkableState.Wood));
 
 export const carpetWelcome = doodad(n('carpetWelcome'), sprites.carpetWelcome, 0, -8, 0);
 
