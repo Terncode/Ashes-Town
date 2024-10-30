@@ -53,6 +53,29 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		add(entities.halloweenBannerBloodwingsTall(32.375, 4.125));
 		add(setOverrideZ(entities.jackoOnNoCollider(4.8, 6.625), 72));
 		add(setOverrideZ(entities.jackoOnNoCollider(19.188, 14.917), 73));
+
+		add(entities.candleSmallWhiteOn(5.875, 4.5));
+		add(entities.candleMediumBlackOn(6.875, 4.333333333333333));
+		add(entities.candleMediumBlackOn(12.15625, 5.666666666666667));
+		add(entities.candleLargeWhiteOn(22.375, 4.5));
+		add(entities.candleLargeWhiteOn(21.0625, 5.666666666666667));
+		add(entities.candleSmallRedOn(25.375, 5));
+		add(entities.candleSmallWhiteOn(33.46875, 5.083333333333333));
+		add(entities.candleSmallBlackOn(6.40625, 11.916666666666666));
+		add(entities.candleSmallWhiteOn(7.28125, 8.375));
+		add(entities.candleSmallRedOn(8.34375, 15.458333333333334));
+		add(entities.candleSmallBlackOn(15.90625, 15.5));
+		add(entities.candleSmallRedOn(12.4375, 11.833333333333334));
+		add(entities.candleLargeRedOn(8, 8.5));
+		add(entities.candleSmallBlackOn(8.59375, 8.416666666666666));
+		add(entities.candleMediumBlackOn(20.875, 14.916666666666666));
+		add(entities.candleSmallRedOn(18.5625, 14.541666666666666));
+		add(entities.candleSmallWhiteOn(23.34375, 15.458333333333334));
+		add(entities.candleSmallWhiteOn(18.4375 11.875));
+		add(entities.candleSmallRedOn(24.40625, 11.875));
+		add(entities.candleSmallBlackOn(33.34375, 9.958333333333334));
+		add(entities.candleSmallWhiteOn(8.28125, 20.5));
+		add(entities.candleSmallRedOn(33.3125, 19.416666666666668));
 	}
 
 	if (isChristmas || isNewYears) {
