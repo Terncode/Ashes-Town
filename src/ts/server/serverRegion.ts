@@ -21,7 +21,7 @@ export function createServerRegion(x: number, y: number, defaultTile = TileType.
 	const tiles = new Uint8Array(REGION_SIZE * REGION_SIZE);
 	const tileIndices = new Int16Array(REGION_SIZE * REGION_SIZE);
 	const collider = new Uint8Array(REGION_SIZE * REGION_SIZE * tileWidth * tileHeight);
-	const waterMap = new Uint8Array(REGION_SIZE * REGION_SIZE * tileWidth * tileHeight);
+	const waterMap = new Uint16Array(REGION_SIZE * REGION_SIZE * tileWidth * tileHeight);
 	const pathFinderNodes = new Uint8Array(REGION_SIZE * REGION_SIZE * PATH_FINDER_NODES * PATH_FINDER_NODES);
 
 	tileIndices.fill(-1);

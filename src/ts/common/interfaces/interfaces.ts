@@ -171,7 +171,7 @@ export enum WalkableState {
 	//Sand = 1 << 9,
 	//Snow = 1 << 10,
 
-	// max 8
+	// max 16
 }
 
 export const enum EntityState {
@@ -837,7 +837,7 @@ export interface Region {
 	colliders: Entity[];
 	collider: Uint8Array;
 	colliderDirty: boolean;
-	walkableMap: Uint8Array;
+	walkableMap: Uint16Array;
 	walkableMaps: Entity[];
 	walkableMapDirty: boolean;
 	pathFinderNodes: Uint8Array;

@@ -16,7 +16,7 @@ export function createRegion(x: number, y: number, tileData?: Uint8Array): Regio
 	const randoms = new Uint8Array(size * size);
 	// const elevation = new Uint8Array(size * size);
 	const collider = new Uint8Array(size * size * tileWidth * tileHeight);
-	const waterMap = new Uint8Array(size * size * tileWidth * tileHeight);
+	const waterMap = new Uint16Array(size * size * tileWidth * tileHeight);
 	const pathFinderNodes = new Uint8Array(REGION_SIZE * REGION_SIZE * PATH_FINDER_NODES * PATH_FINDER_NODES);
 
 	if (!tileData) {
