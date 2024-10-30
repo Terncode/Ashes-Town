@@ -768,7 +768,7 @@ export const giftSmallOpenableRandomItem2 = doodad(n('giftSmallOpenableRandomIte
 	mixFlags(EntityFlags.Usable), giftCol);
 
 //candy
-export const candyCorn = doodad(n('candy-corn'), sprites.halloween2024_candycorn, 4, 6, 0,
+export const candyCorn = doodad(n('candy-corn'), sprites.halloween2024_candycorn, 4, 0, 0,
 	mixInteract(-7, -3, 15, 15, 1.5),
 	mixPickable(29, 47),
 	mixLightSprite(sprites.light_candycorn, 0xffffffff, 4, 6),
