@@ -71,7 +71,7 @@ function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holid
 		add(entities.candleMediumBlackOn(20.875, 14.916666666666666));
 		add(entities.candleSmallRedOn(18.5625, 14.541666666666666));
 		add(entities.candleSmallWhiteOn(23.34375, 15.458333333333334));
-		add(entities.candleSmallWhiteOn(18.4375 11.875));
+		add(entities.candleSmallWhiteOn(18.4375, 11.875));
 		add(entities.candleSmallRedOn(24.40625, 11.875));
 		add(entities.candleSmallBlackOn(33.34375, 9.958333333333334));
 		add(entities.candleSmallWhiteOn(8.28125, 20.5));
