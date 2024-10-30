@@ -903,7 +903,7 @@ export const lAboutAdmins = DefinedLocalization.define({
 });
 export const lAboutMods = DefinedLocalization.define({
 	default: 'Game Moderators',
-	ru: 'Гарантия качества'
+	ru: 'Модераторы'
 });
 export const lAboutOps = DefinedLocalization.define({
 	default: 'Game Operators',
