@@ -32,8 +32,8 @@ const NPC_INFO = 'KBLXqeP/AKX//3Blzf+novX/N5nk/5hXtf8AZt///6UA/1ZJbv+hQ5D/6ITX//
 const prices: ToyDef[] = [];
 
 const lAllUnlocked = DefinedLocalization.define({
-	default: 'You have unlocked all the toys',
-	ru: 'У вас есть все игрушки'
+	default: 'There are no more toys to buy',
+	ru: 'Больше нет доступных для покупки игрушек'
 });
 
 const lAlreadyUnlocked = DefinedLocalization.define({
