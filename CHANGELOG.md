@@ -1,5 +1,46 @@
-#### v9.9.9 9-9-9999
-- Fixed issues with 3 pairs of glasses / added 2 missing patterns for each of 3 types of glasses
+#### v1.27.0 10-30-2024
+- Happy Nightmare Nights!
+- Added new audio engine
+- Added 7 new spooky music tracks
+- Added foliage generation to main map
+- Added collectable candy corn
+- Added ability to show ears on select head accessories
+- Added 7 new toys:
+<br>— 2 cockatrice toys
+<br>— 4 skeleton toys
+<br>— 1 spider toy
+- Added 4 ears
+- Added 2 tails
+- Added 3 masks
+- Added 2 head accessories
+- Added 1 front leg extra accessory
+- Added 3 waist accessories
+- Added 1 chest accessory
+- Added 1 back accessory
+- Added 2 neck accessories
+- Added 3 face patterns
+- Added 4 body patterns
+- Added patterns to:
+<br>— Pants
+<br>— Waist accessory 5
+<br>— Mane 37
+<br>— Several masks
+- Added new dirt tile type
+- Added various new map sprites
+- Readded 'swoop' mane
+- Updated the About page
+- Adjusted Ping-Pong's prices for toys
+- Adjusted how you collect toys
+- Adjusted patterns on some manes and tails
+- Adjusted various map tiles/palettes
+- Adjusted various sprites to match new tiles
+- Adjusted various map entity designs
+- Fixed issues with 3 pairs of glasses
+- Fixed broken patterns on manes, tails
+- Fixed some customization character options not showing proper preview text
+- Fixed issue where some names would show up as '?????????'
+- Fixed utility pole colliders
+- Death Grip wants to be free
 
 #### v1.26.7 09-09-2024
 - Added 36 new manes
