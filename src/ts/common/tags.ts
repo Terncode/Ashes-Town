@@ -19,7 +19,7 @@ const tags: { [key: string]: CharacterTag; } = {
 	'hiddenYou': { ...placeholder, name: 'hidden by you', className: 'hidden', color: ANNOUNCEMENT_COLOR },
 	'hiddenThem': { ...placeholder, name: 'hidden by them', className: 'hidden', color: ANNOUNCEMENT_COLOR },
 	'op': { ...placeholder, name: 'operator', className: 'op', color: OPERATOR_COLOR },
-	'qa': { ...placeholder, name: 'qa tester', className: 'qa', color: QA_COLOR },
+	'qa': { ...placeholder, name: 'quality assurance', className: 'qa', color: QA_COLOR },
 	'npc': { ...placeholder, name: 'npc', className: 'npc', color: ANNOUNCEMENT_COLOR },
 };
 
