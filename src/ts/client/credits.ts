@@ -93,6 +93,12 @@ export const CREDITS: Credit[] = [
 		links: ['https://twitter.com/nyansockz']
 	},
 	{
+		name: 'Soa',
+		title: 'Artist',
+		avatarIndex: 12,
+		links: []
+	},
+	{
 		name: 'Luka Mynt',
 		title: 'Musician',
 		avatarIndex: 3	,
@@ -369,6 +375,10 @@ export const ARTISTS: Contributors[] = [
 			{
 				name: 'godviahh',
 				title: 'Face pattern 43',
+			},
+			{
+				name: 'Flooper',
+				title: 'Spike wristband (Front leg extra 3), Bone armor neck and waist accessories (30, 21)',
 			},
 		],
 	},
