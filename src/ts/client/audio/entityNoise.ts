@@ -8,7 +8,8 @@ import { UnifiedPlayer } from './unifiedPlayer/unifiedPlayer';
 import { PonyTownGame } from '../game';
 import { sample, random, hasFlag } from '../../common/utils';
 import { getWalkablePixel } from '../../common/walkable';
-import { getSound } from './tileSounds';
+import { getSound, SOUNDS_DIRT, SOUNDS_GRASS, SOUNDS_HARD_SURFACE, SOUNDS_METAL,
+	SOUNDS_METAL_SOFT, SOUNDS_SAND, SOUNDS_WOOD, SOUNDS_WOOD_SOFT } from './tileSounds';
 // import { PonyTownGame } from '../game';
 // import { trotting } from '../ponyStates';
 // import { SpritePlayer } from './spritePlayer';
@@ -52,73 +53,29 @@ function getWalkableSound(x: number, y: number, map: IMap<Region | undefined>, r
 }
 
 class SurfaceSounds {
-	private readonly grassSounds: Playable[] = [
-		'walkingMoving_playerWalkingGrassClip',
-		'walkingMoving_playerWalkingGrassClop'
-	];
-	private readonly sandSounds: Playable[] =  [
-		'walkingMoving_playerWalkingSandClip',
-		'walkingMoving_playerWalkingSandClop'
-	];
-	private readonly stoneSounds: Playable[] = [
-		'walkingMoving_playerWalkingHardSurface1',
-		'walkingMoving_playerWalkingHardSurface2',
-		'walkingMoving_playerWalkingHardSurface3',
-		'walkingMoving_playerWalkingHardSurface4'
-	];
-	private readonly dirtSounds: Playable[] = [
-		'walkingMoving_playerWalkingDirt1',
-		'walkingMoving_playerWalkingDirt2',
-		'walkingMoving_playerWalkingDirt3',
-		'walkingMoving_playerWalkingDirt4',
-	];
-	private readonly woodSounds: Playable[] =  [
-		'walkingMoving_playerWalkingWood1',
-		'walkingMoving_playerWalkingWood2',
-		'walkingMoving_playerWalkingWood3',
-		'walkingMoving_playerWalkingWood4'
-	];
-	private readonly woodSoftSounds: Playable[] =  [
-		'walkingMoving_playerWalkingWoodSoft1',
-		'walkingMoving_playerWalkingWoodSoft2',
-		'walkingMoving_playerWalkingWoodSoft3',
-		'walkingMoving_playerWalkingWoodSoft4'
-	];
-	private readonly metalSounds: Playable[] =  [
-		'walkingMoving_playerWalkingMetal1',
-		'walkingMoving_playerWalkingMetal2',
-		'walkingMoving_playerWalkingMetal3',
-		'walkingMoving_playerWalkingMetal4',
-	];
-	private readonly metalSoftSounds: Playable[] =  [
-		'walkingMoving_playerWalkingMetalSoft1',
-		'walkingMoving_playerWalkingMetalSoft2',
-		'walkingMoving_playerWalkingMetalSoft3',
-		'walkingMoving_playerWalkingMetalSoft4',
-	];
 	getRandomGlass() {
-		return sample(this.grassSounds)!;
+		return sample(SOUNDS_GRASS)!;
 	}
 	getRandomSand() {
-		return sample(this.sandSounds)!;
+		return sample(SOUNDS_SAND)!;
 	}
 	getRandomStone() {
-		return sample(this.stoneSounds)!;
+		return sample(SOUNDS_HARD_SURFACE)!;
 	}
 	getRandomDirt() {
-		return sample(this.dirtSounds)!;
+		return sample(SOUNDS_DIRT)!;
 	}
 	getRandomWood() {
-		return sample(this.woodSounds)!;
+		return sample(SOUNDS_WOOD)!;
 	}
 	getRandomWoodSoft() {
-		return sample(this.woodSoftSounds)!;
+		return sample(SOUNDS_WOOD_SOFT)!;
 	}
 	getRandomMetal() {
-		return sample(this.metalSounds)!;
+		return sample(SOUNDS_METAL)!;
 	}
 	getRandomMetalSoft() {
-		return sample(this.metalSoftSounds)!;
+		return sample(SOUNDS_METAL_SOFT)!;
 	}
 }
 
