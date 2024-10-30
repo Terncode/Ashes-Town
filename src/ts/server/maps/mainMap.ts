@@ -1557,7 +1557,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.skullStick1(110.46875, 85.91666666666667));
 		add(entities.deadChar4(139.59375, 83.79166666666667));
 		add(entities.bloodfloor3(140.34375, 82.66666666666667));
-		add(entities.gripPostHall2022(187.9375, 104.41666666666667));
 		add(entities.graffitiGrippa(186.6875, 104.33333333333333));
 		add(entities.deadChar7a(187.9375, 105.5));
 		add(entities.skeleton1Right(107.65625, 125.125));
@@ -1573,11 +1572,10 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(setFacingRight(entities.satana1(246.875, 35.333333333333336)));
 		add(entities.satana1(243.40625, 36.041666666666664));
 		add(entities.satana3(245.15625, 38.583333333333336));
-		add(entities.bloodfloor2(244.40625, 38.75));
-		add(entities.bloodfloor3(243.71875, 38.375));
-		add(entities.gripPostHall2022(244.906, 38.625)); //RIP
 		add(entities.satana6(244.09375, 40.5));
 		add(setFacingRight(entities.satana6(245.875, 40.375)));
+		add(entities.bloodfloor3(243.71875, 38.375));
+		add(entities.bloodfloor2(244.40625, 38.75));
 
 		const deathgripNpc: Spawnable = {
 			speed: 'sprinter',
@@ -1599,7 +1597,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 			],
 			overrideHealth: 250,
 			overrideDamage: 80,
-			respawnTime: MINUTE * 20,
+			respawnTime: SECOND * 10,
 			despawnRespawnTime: SECOND * 20,
 			damageScaleFactor: 0.3,
 			healthScaleFactor: 5,
@@ -1614,6 +1612,9 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		];
 		const grip = new DeadlyChaseNPCCore(deathgripNpc, map, world, behaviourGrip);
 		const deathOriginal = grip['onDeath'];
+		const remove = (entity: ServerEntity) => world.removeEntity(entity, map);
+		const gripHead = entities.gripPostHall2022(244.906, 38.625); //RIP
+		add(gripHead); //TEMPOARY
 		world.aiController.add(grip);
 		createSummonArea(
 			[entities.candleSmallRedOff], [entities.candleSmallRedOn],
@@ -1626,24 +1627,24 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 					});
 					grip['onDeath'] = client => { // TODO: add onDeath event to ai;
 						deathOriginal.apply(grip, [client]);
-						setTimeout( finish, random(MINUTE * 7, MINUTE * 12)); // cool down;
+						setTimeout( finish, random(SECOND * 10, SECOND * 30)); // cool down;
+						add(gripHead); //RIP //TEMPOARY
 					};
 					grip.spawn(client, spawn.x, spawn.y);
+
+					if (grip.active) { //TEMPOARY
+						remove(gripHead);
+					}
 				});
 			});
 
 		spawnDeathGrip({
 			points: [
-				point(228.5, 64),
-				point(245.5, 64),
-				point(272.5, 64),
-				point(245.5, 49),
 				point(243.25, 41),
 				point(246.75, 41),
 				point(247.781, 37.375),
 				point(242, 37.375),
 				point(245, 35.25),
-				point(254.25, 30.5),
 			],
 			map,
 			world,
