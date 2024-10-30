@@ -128,12 +128,16 @@ export const lCanOnlyBeDoneInHouse = DefinedLocalization.define({
 });
 
 export const lCantEatThis = DefinedLocalization.define({
-	default: `'You cannot eat this item'`,
+	default: `You cannot eat this item`,
 	ru: `Вы не можете съесть это`
 });
 export const lCantDrinkThis = DefinedLocalization.define({
-	default: `'You cannot drink this item'`,
+	default: `You cannot drink this item`,
 	ru: `Вы не можете выпить это`
+});
+export const lUnlockedToy = DefinedLocalization.define({
+	default: `Unlocked toy`,
+	ru: `Открыта игрушка`
 });
 //playerUtilsEnd
 

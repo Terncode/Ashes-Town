@@ -57,7 +57,7 @@ import { SupporterDict } from '../common/interfaces/commonInterfaces';
 import { ICharacter, IAccount, IOriginInfo } from '../common/interfaces/dbInterfaces';
 import { ServerConfig, GameServerSettings } from '../common/interfaces/settingsInterfaces';
 import { candies1Types, candies2Types, bookHeldTypes, tools } from '../common/entities/entitiesCategories';
-import { lCanOnlyBeDoneInHouse, lCantDrinkThis, lCantEatThis, lOnlyPartyLeaderCanDoThis, lSecondsBeforeHouseEdits, lYouNeedToWait } from '../common/localization/langUnsorted';
+import { lCanOnlyBeDoneInHouse, lCantDrinkThis, lCantEatThis, lOnlyPartyLeaderCanDoThis, lSecondsBeforeHouseEdits, lUnlockedToy, lYouNeedToWait } from '../common/localization/langUnsorted';
 import { audioMap, AudioSprite } from '../generated/audioFiles';
 
 const reverseAudioMap = new Map<Playable, AudioSprite>();
@@ -1130,7 +1130,7 @@ export function openGiftOnLuck(client: IClient) {
 		if (!hasToyUnlocked2(toy, client.account.state?.toys)) {
 			unlockToy2(toy, client.account.state?.toys);
 
-			saySystem(client, `Unlocked toy ${toy.index} ${client.localization.get(toy.localized)}`);
+			saySystem(client, `${client.localization.get(lUnlockedToy)}: ${toy.index} ${client.localization.get(toy.localized)}`);
 		}
 		setTimeout(() => holdToy(client.pony, toy.index), 200);
 	} else {
@@ -1155,7 +1155,7 @@ export function openCandyOnLuck(client: IClient) {
 		if (!hasToyUnlocked2(toy, client.account.state?.toys)) {
 			unlockToy2(toy, client.account.state?.toys);
 
-			saySystem(client, `Unlocked toy ${toy.index} ${client.localization.get(toy.localized)}`);
+			saySystem(client, `${client.localization.get(lUnlockedToy)}: ${toy.index} ${client.localization.get(toy.localized)}`);
 		}
 		setTimeout(() => holdToy(client.pony, toy.index), 200);
 	} else {
