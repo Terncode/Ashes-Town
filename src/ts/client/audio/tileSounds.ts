@@ -71,7 +71,7 @@ export function getSound(tile: TileType, mapType?: MapType, holiday?: Holiday, s
 }
 
 registerSoundForTile(GRASS, TileType.Grass);
-registerSoundForTile(GRASS, TileType.Grass2);
+registerSoundForTile(DIRT, TileType.Grass2);
 registerSoundForTile(DIRT, TileType.Dirt);
 registerSoundForTile(DIRT, TileType.DeepDirt);
 registerSoundForTile(DIRT, TileType.ElevatedDirt);
