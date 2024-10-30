@@ -78,7 +78,10 @@ const pingPongDialoguesFull: SpeechDialogueDesc = {
 			{ message: 'they are the rats...', type: MessageType.NPCThinking },
 		],
 		[
-			{ message: 'I heard there are some toys I don\'t even have...', type: MessageType.NPCThinking },
+			{ message: DefinedLocalization.define({
+				default : 'I heard there are some toys I don\'t even have...',
+				ru: 'Я слышала о игрушках, которых нет даже в моих запасах...'}),
+			type: MessageType.NPCThinking },
 		],
 		[
 			{ message: DefinedLocalization.define({
@@ -136,19 +139,33 @@ const pingPongDialoguesFull: SpeechDialogueDesc = {
 				ru: 'С Огревающим Очагом!'}),
 			type: MessageType.NPC },
 		],*/
+		//!TEMPORARY FIX FOR HALLOWEEN !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+		[
+			{ message: DefinedLocalization.define({
+				default : 'Nightmare Night!',
+				ru: 'Найтмер Найт!'}),
+			type: MessageType.NPC },
+			{ message: DefinedLocalization.define({
+				default : 'What a fright!',
+				ru: 'Какая жуть!'}),
+			type: MessageType.NPC },
+			{ message: DefinedLocalization.define({
+				default : 'Give me something sweet to bite!',
+				ru: 'Дай мне что-нибудь куснуть!'}),
+			type: MessageType.NPC },
+		],
 	],
 	minTime: 40,
 	maxTime: 60
 };
 const pingpongDialogueHalloween: Dialogue[] = [
-	{ message: 'Nightmare Night!', type: MessageType.NPC }, //Найтмер Найт!
-	{ message: 'What a fright!', type: MessageType.NPC }, //Какая жуть!
-	{ message: 'Give me something sweet to bite!', type: MessageType.NPC }, //Дай мне что-нибудь куснуть!
-	{ message: 'Too lazy to collect the toys? Well they\'re on sale!', type: MessageType.NPCRed } //Лень собирать все игрушки? Объявляю время скидок!
+	//put Nightmare Night what a fright lines here when it is fixed
+	{ message: DefinedLocalization.define({ default : 'Too lazy to collect the toys? Well they\'re on sale!', ru: 'Лень собирать все игрушки? Объявляю время скидок!' }), type: MessageType.NPCRed },
+
 ];
 const pingpongDialogueChristmas: Dialogue[] = [
-	{ message: 'Want some cheap toys and don\'t feel like collecting? They\'re on sale!', type: MessageType.NPCRed }, //Хотите затариться дешёвыми игрушками, но вам лень их собирать? Скидки, скидки, скидки!
-	{ message: 'Happy Hearth\'s Warming!', type: MessageType.NPC }, //С Огревающим Очагом!
+	{ message: DefinedLocalization.define({ default : 'Want some cheap toys and don\'t feel like collecting? They\'re on sale!', ru: 'Хотите затариться дешёвыми игрушками, но вам лень их собирать? Скидки, скидки, скидки!' }), type: MessageType.NPCRed },
+	{ message: DefinedLocalization.define({ default : 'Happy Hearth\'s Warming!', ru: 'С Огревающим Очагом!' }), type: MessageType.NPC },
 ];
 
 const pingpongDialogueFullHalloween: SpeechDialogueDesc = {
