@@ -2959,7 +2959,8 @@ export enum MapPoint {
 	Farm,
 	ElectroStation,
 	TrainStation,
-	Special
+	Special,
+	Motel
 }
 
 export interface TimestampData<T> {
