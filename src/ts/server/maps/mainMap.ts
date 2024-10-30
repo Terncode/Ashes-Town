@@ -1790,6 +1790,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 
 		const deathgripNpc: Spawnable = {
 			speed: 'sprinter',
+			doNotDespawn: true,
 			spawnables: [
 				{
 					name: 'Death Grip',
@@ -1806,6 +1807,9 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 				{ inv: invWpnMeleeUniqueKrivbekhavi, chance: 99 },
 				{ inv: invRose, chance: 1 }
 			],
+			killableConfig: {
+				landmineImmunity: true,
+			},
 			overrideHealth: 250,
 			overrideDamage: 80,
 			respawnTime: SECOND * 10,
