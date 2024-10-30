@@ -1104,7 +1104,7 @@ export const invElectroProd = describeInventoryItem('electroprod', { default: 'E
 		sprite: sprites.inventoryAnimated_electroprod,
 	}
 });
-export const invScythe = describeInventoryItem('scythe', { default: 'Scythe', ru: 'Коса'}, {
+export const invScythe = describeInventoryItem('scythe', { default: '🎃 Scythe', ru: '🎃 Коса'}, {
 	holdableType: [entities.scythe.type],
 	description: { default: localeMelee, ru: localeMeleeRU },
 	invAction: InvAction.Hold,
@@ -1833,7 +1833,7 @@ export const invMeatStick1Meat = describeInventoryItem('meat_on_stick_1_1', { de
 		}
 	}
 });
-export const invMeatStick1Meat2 = describeInventoryItem('meat_on_stick_1_2', { default: 'Meat on stick', ru: 'Шашлык'}, {
+export const invMeatStick1Meat2 = describeInventoryItem('meat_on_stick_1_2', { default: 'Meat on stick (Cooked)', ru: 'Шашлык'}, {
 	holdableType: [entities.stick1meat2.type],
 	description: { default: localeConsumable, ru: localeConsumableRU },
 	invAction: InvAction.Hold,
@@ -1859,7 +1859,7 @@ export const invMeatStick2Meat = describeInventoryItem('meat_on_stick_2_1', { de
 		}
 	}
 });
-export const invMeatStick2Meat2 = describeInventoryItem('meat_on_stick_2_2', { default: 'Meat on stick', ru: 'Шашлык'}, {
+export const invMeatStick2Meat2 = describeInventoryItem('meat_on_stick_2_2', { default: 'Meat on stick (Cooked)', ru: 'Шашлык'}, {
 	holdableType: [entities.stick2meat2.type],
 	description: { default: localeConsumable, ru: localeConsumableRU },
 	invAction: InvAction.Hold,
@@ -1995,7 +1995,7 @@ export const invXmasStopSign = describeInventoryItem('xmas_stop_sign', { default
 	}
 });
 //unique loot
-export const invWpnMeleeUniqueKrivbekhavi = describeInventoryItem('wpn_melee_unique_krivbekhavi', { default: '💎 Krivbekhavi', ru: '💎 Кривбекчави'}, {
+export const invWpnMeleeUniqueKrivbekhavi = describeInventoryItem('wpn_melee_unique_krivbekhavi', { default: '🎃 Krivbekhavi', ru: '🎃 Кривбекчави'}, {
 	holdableType: [entities.wpnMeleeUniqueKrivbekhavi.type],
 	description: { default: localeMelee + newline + localeUnique, ru: localeMeleeRU + newline + localeUniqueRU },
 	invAction: InvAction.Hold,
@@ -2018,7 +2018,7 @@ export const invWpnMeleeUniqueKrivbekhavi = describeInventoryItem('wpn_melee_uni
 		}
 	}
 });
-export const invWpnMeleeUniqueXmasTree = describeInventoryItem('wpn_melee_unique_xmas_tree', { default: '💎 Spruce', ru: '💎 Ёлка'}, {
+export const invWpnMeleeUniqueXmasTree = describeInventoryItem('wpn_melee_unique_xmas_tree', { default: '🎃 Spruce', ru: '🎃 Ёлка'}, {
 	holdableType: [entities.wpnMeleeUniqueXmasTree.type],
 	description: { default: localeMelee + newline + localeUnique, ru: localeMeleeRU + newline + localeUniqueRU },
 	invAction: InvAction.Hold,
