@@ -44,7 +44,7 @@ export const cage1 = registerMix(n('cage1'),
 		collider(-18, 15, 36, 1),
 	),
 	mixDraw(sprites.cage_1, 19, 0, 0),
-	mixWalkableFlags(WalkableState.Metal));
+	mixWalkableFlags(WalkableState.Walkable | WalkableState.MetalSoft));
 
 export const cage1top = registerMix(n('cage1top'),
 	mixDraw(sprites.cage_1top, 19, 48, 0), mixOrder(1));
@@ -56,16 +56,16 @@ export const cage2 = registerMix(n('cage2'),
 	),
 
 	mixDraw(sprites.cage_2, 15, 2, 0),
-	mixWalkableFlags(WalkableState.Metal));
+	mixWalkableFlags(WalkableState.Walkable | WalkableState.MetalSoft));
 
 export const cage2top = registerMix(n('cage2top'),
-	mixDraw(sprites.cage_2top, 15, 49, 0), mixWalkableFlags(WalkableState.Metal), mixOrder(1));
+	mixDraw(sprites.cage_2top, 15, 49, 0), mixWalkableFlags(WalkableState.Walkable | WalkableState.MetalSoft), mixOrder(1));
 
 export const cage2new = doodad(n('cage2-new'), sprites.cage_2new, 15, 1, 0,
 	mixColliders(
 		collider(-14, 0, 29, 8),
 		collider(-14, 18, 29, 8),
-	), mixWalkableFlags(WalkableState.Walkable | WalkableState.Metal));
+	), mixWalkableFlags(WalkableState.Walkable | WalkableState.MetalSoft));
 
 export const cage2newtop = doodad(n('cage2-newtop'), sprites.cage_2newtop, 15, 55, 0);
 
@@ -74,9 +74,9 @@ export const cage3 = registerMix(n('cage3'),
 	mixDraw(sprites.cage_3, 15, 71, 0),
 	mixColliderRounded(-23, -14, 46, 14, 5));
 
-export const cageBroken1 = doodad(n('cageBroken1'), sprites.cage_broken1, 16, 14, 0, mixColliderRect(-23, -8, 50, 8), mixWalkableFlags(WalkableState.Metal));
-export const cageBroken2 = doodad(n('cageBroken2'), sprites.cage_broken2, 7, -6, 0, mixWalkableFlags(WalkableState.Metal));
-export const cageBroken3 = doodad(n('cageBroken3'), sprites.cage_1, 19, -1, 0, mixWalkableFlags(WalkableState.Metal));
+export const cageBroken1 = doodad(n('cageBroken1'), sprites.cage_broken1, 16, 14, 0, mixColliderRect(-23, -8, 50, 8), mixWalkableFlags(WalkableState.Walkable | WalkableState.MetalSoft));
+export const cageBroken2 = doodad(n('cageBroken2'), sprites.cage_broken2, 7, -6, 0, mixWalkableFlags(WalkableState.Walkable | WalkableState.MetalSoft));
+export const cageBroken3 = doodad(n('cageBroken3'), sprites.cage_1, 19, -1, 0, mixWalkableFlags(WalkableState.Walkable | WalkableState.MetalSoft));
 
 export const window1 = registerMix(n('window-1'),
 	mixDrawSeasonal({
@@ -1236,11 +1236,11 @@ const benchtableCollider1 = mixColliderRect(-56, -34, 112, 42);
 const benchtableCollider2 = mixColliderRect(-51, -34, 101, 36);
 
 export const benchtableTable = doodad(n('benchtableTable'), sprites.benchtable_table, 48, 47, 0, benchtableCollider1, mixFlags(EntityFlags.StaticY));
-export const benchtableBench = doodad(n('benchtableBench'), sprites.benchtable_bench, 54, 3, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Wood));
-export const benchtableBench2 = doodad(n('benchtableBench2'), sprites.benchtable_bench2, 54, 3, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Wood));
-export const benchtableBenchRuined = doodad(n('benchtableBenchRuined'), sprites.benchtable_benchruined, 54, 3, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Wood));
-export const benchtableBenchRuined2 = doodad(n('benchtableBenchRuined2'), sprites.benchtable_benchruined2, 54, 3, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Wood));
-export const benchtableBenchRuined3 = doodad(n('benchtableBenchRuined3'), sprites.benchtable_benchruined3, 54, 3, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Wood));
+export const benchtableBench = doodad(n('benchtableBench'), sprites.benchtable_bench, 54, 3, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.WoodSoft));
+export const benchtableBench2 = doodad(n('benchtableBench2'), sprites.benchtable_bench2, 54, 3, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.WoodSoft));
+export const benchtableBenchRuined = doodad(n('benchtableBenchRuined'), sprites.benchtable_benchruined, 54, 3, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.WoodSoft));
+export const benchtableBenchRuined2 = doodad(n('benchtableBenchRuined2'), sprites.benchtable_benchruined2, 54, 3, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.WoodSoft));
+export const benchtableBenchRuined3 = doodad(n('benchtableBenchRuined3'), sprites.benchtable_benchruined3, 54, 3, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.WoodSoft));
 
 export const benchtableTableRuined = doodad(n('benchtableTableRuined'), sprites.benchtable_tableruined, 48, 47, 0, benchtableCollider1, mixFlags(EntityFlags.StaticY));
 export const benchtableTableRuinedSmaller = doodad(n('benchtableTableRuinedSmaller'), sprites.benchtable_tableruinedsmaller, 43, 47, 0, benchtableCollider2, mixFlags(EntityFlags.StaticY));
@@ -1419,7 +1419,7 @@ export const pierWake = registerMix(n('pierWake'),
 	mixAnimation(sprites.water_rock_4, waterRockFPS, 11, -21),
 	mixFlags(EntityFlags.StaticY), mixOrder(-1));
 
-export const pierMetal = doodad(n('pierMetal'), sprites.pier_metalpiece, 0, -5, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Metal));
+export const pierMetal = doodad(n('pierMetal'), sprites.pier_metalpiece, 0, -5, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Walkable | WalkableState.Metal));
 export const pierPlanks1 = doodad(n('pierPlanks1'), sprites.pier_plank1, 0, -17, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Walkable | WalkableState.Wood));
 export const pierPlanks2 = doodad(n('pierPlanks2'), sprites.pier_plank2, 0, -17, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Walkable | WalkableState.Wood));
 export const pierPlanks3 = doodad(n('pierPlanks3'), sprites.pier_plank3, 0, -17, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Walkable | WalkableState.Wood));

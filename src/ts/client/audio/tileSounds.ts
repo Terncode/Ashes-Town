@@ -7,17 +7,27 @@ const GRASS: Playable[] = [
 	'walkingMoving_playerWalkingGrassClip',
 	'walkingMoving_playerWalkingGrassClop',
 ];
-const SAND: Playable[] =  [
-	'walkingMoving_playerWalkingSandClip',
-	'walkingMoving_playerWalkingSandClop',
+const DIRT: Playable[] = [
+	'walkingMoving_playerWalkingDirt1',
+	'walkingMoving_playerWalkingDirt2',
+	'walkingMoving_playerWalkingDirt3',
+	'walkingMoving_playerWalkingDirt4',
 ];
+//const SAND: Playable[] =  [
+//	'walkingMoving_playerWalkingSandClip',
+//	'walkingMoving_playerWalkingSandClop',
+//];
 const HARD_SURFACE: Playable[] = [
-	'walkingMoving_playerWalkingHardSurfaceClip',
-	'walkingMoving_playerWalkingHardSurfaceClop',
+	'walkingMoving_playerWalkingHardSurface1',
+	'walkingMoving_playerWalkingHardSurface2',
+	'walkingMoving_playerWalkingHardSurface3',
+	'walkingMoving_playerWalkingHardSurface4',
 ];
 const WOOD: Playable[] =  [
-	'walkingMoving_playerWalkingWoodClip',
-	'walkingMoving_playerWalkingWoodClop',
+	'walkingMoving_playerWalkingWoodSoft1',
+	'walkingMoving_playerWalkingWoodSoft2',
+	'walkingMoving_playerWalkingWoodSoft3',
+	'walkingMoving_playerWalkingWoodSoft4',
 ];
 const METAL: Playable[] =  [
 	'walkingMoving_playerWalkingMetal1',
@@ -62,9 +72,9 @@ export function getSound(tile: TileType, mapType?: MapType, holiday?: Holiday, s
 
 registerSoundForTile(GRASS, TileType.Grass);
 registerSoundForTile(GRASS, TileType.Grass2);
-registerSoundForTile(SAND, TileType.Dirt);
-registerSoundForTile(SAND, TileType.DeepDirt);
-registerSoundForTile(SAND, TileType.ElevatedDirt);
+registerSoundForTile(DIRT, TileType.Dirt);
+registerSoundForTile(DIRT, TileType.DeepDirt);
+registerSoundForTile(DIRT, TileType.ElevatedDirt);
 
 registerSoundForTile(WOOD, TileType.Wood);
 registerSoundForTile(WOOD, TileType.SaloonWood);
@@ -89,7 +99,7 @@ registerSoundForTile(HARD_SURFACE, TileType.TiledFloorBlack);
 registerSoundForTile(HARD_SURFACE, TileType.TiledFloorBlue);
 registerSoundForTile(HARD_SURFACE, TileType.TiledFloorRed);
 
-registerSoundForTile(HARD_SURFACE, TileType.Dirt, MapType.Cave);
+registerSoundForTile(DIRT, TileType.Dirt, MapType.Cave);
 registerSoundForTile(HARD_SURFACE, TileType.Grass, MapType.Cave);
 registerSoundForTile(HARD_SURFACE, TileType.Grass2, MapType.Cave);
 

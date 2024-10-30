@@ -13,9 +13,9 @@ export const trainBridgeColumnShort = doodad(n('trainBridgeColumnShort'), sprite
 
 export const trainBridgeHorizontal = doodad(n('trainBridgeHorizontal'), sprites.trainbridge_balkaHorizontal, 93, 206, 0, mixFlags(EntityFlags.StaticY));
 
-export const trainBridgeHorizontalGroundLeft = doodad(n('trainBridgeHorizontalGroundLeft'), sprites.trainbridge_balkaGroundLeft, 0, -7, 0, mixFlags(EntityFlags.StaticY), mixOrder(1));
-export const trainBridgeHorizontalGroundRight = doodad(n('trainBridgeHorizontalGroundRight'), sprites.trainbridge_balkaGroundRight, 0, -7, 0, mixFlags(EntityFlags.StaticY), mixOrder(1));
-export const trainBridgeHorizontalGroundUnder = doodad(n('trainBridgeHorizontalGroundUnder'), sprites.trainbridge_balkaGroundUnder, 0, -7, 0, mixFlags(EntityFlags.StaticY));
+export const trainBridgeHorizontalGroundLeft = doodad(n('trainBridgeHorizontalGroundLeft'), sprites.trainbridge_balkaGroundLeft, 0, -7, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Walkable | WalkableState.Metal), mixOrder(1));
+export const trainBridgeHorizontalGroundRight = doodad(n('trainBridgeHorizontalGroundRight'), sprites.trainbridge_balkaGroundRight, 0, -7, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Walkable | WalkableState.Metal), mixOrder(1));
+export const trainBridgeHorizontalGroundUnder = doodad(n('trainBridgeHorizontalGroundUnder'), sprites.trainbridge_balkaGroundUnder, 0, -7, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Walkable | WalkableState.Metal));
 
 export const trainBridgeConnectorTopLeft = doodad(n('trainBridgeConnectorTopLeft'), sprites.trainbridge_connectorTopLeft, 22, 207, 0, mixFlags(EntityFlags.StaticY));
 export const trainBridgeConnectorTopMiddle = doodad(n('trainBridgeConnectorTopMiddle'), sprites.trainbridge_connectorTopMiddle, 22, 207, 0, mixFlags(EntityFlags.StaticY));
@@ -33,15 +33,15 @@ export const trainBridgeRailMiddleRightA = doodad(n('trainBridgeRailMiddleRightA
 export const trainBridgeRailMiddleRightB = doodad(n('trainBridgeRailMiddleRightB'), sprites.trainbridge_railMiddle2B, 0, 204, 0, mixFlags(EntityFlags.StaticY), mixOrder(1));
 export const trainBridgeRailRight = doodad(n('trainBridgeRailRight'), sprites.trainbridge_railRight, 0, 204, 0, mixFlags(EntityFlags.StaticY), mixOrder(1));
 
-export const trainBridgeFloor1 = doodad(n('trainBridgeFloor1'), sprites.trainbridge_road1, 0, -7, 0, mixWalkableRect(-2, -3, 32, 146), mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Walkable | WalkableState.Stone));
-export const trainBridgeFloor2 = doodad(n('trainBridgeFloor2'), sprites.trainbridge_road2, 0, -7, 0, mixWalkableRect(-2, -3, 32, 146), mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Walkable | WalkableState.Stone));
-export const trainBridgeFloorLeft = doodad(n('trainBridgeFloorLeft'), sprites.trainbridge_roadLeft, 0, 2, 0, mixFlags(EntityFlags.StaticY), mixOrder(1));
-export const trainBridgeFloorRight = doodad(n('trainBridgeFloorRight'), sprites.trainbridge_roadRight, 0, 2, 0, mixFlags(EntityFlags.StaticY), mixOrder(1));
+export const trainBridgeFloor1 = doodad(n('trainBridgeFloor1'), sprites.trainbridge_road1, 0, -7, 0, mixWalkableRect(-2, -3, 32, 146), mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Walkable | WalkableState.Metal));
+export const trainBridgeFloor2 = doodad(n('trainBridgeFloor2'), sprites.trainbridge_road2, 0, -7, 0, mixWalkableRect(-2, -3, 32, 146), mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Walkable | WalkableState.Metal));
+export const trainBridgeFloorLeft = doodad(n('trainBridgeFloorLeft'), sprites.trainbridge_roadLeft, 0, 2, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Walkable | WalkableState.Metal), mixOrder(1));
+export const trainBridgeFloorRight = doodad(n('trainBridgeFloorRight'), sprites.trainbridge_roadRight, 0, 2, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Walkable | WalkableState.Metal), mixOrder(1));
 
 export const trainBridgePathLeft = doodad(n('trainBridgePathLeft'), sprites.trainbridge_pathLeft, -1, -6, 0, mixFlags(EntityFlags.StaticY));
 export const trainBridgePathRight = doodad(n('trainBridgePathRight'), sprites.trainbridge_pathRight, -1, -6, 0, mixFlags(EntityFlags.StaticY));
-export const trainBridgePathMiddleA = doodad(n('trainBridgePathMiddleA'), sprites.trainbridge_pathMiddleA, -1, -6, 0, mixWalkableRect(-1, 6, 40, 20), mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Walkable | WalkableState.Stone));
-export const trainBridgePathMiddleB = doodad(n('trainBridgePathMiddleB'), sprites.trainbridge_pathMiddleB, -1, -6, 0, mixWalkableRect(-1, 6, 40, 20), mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Walkable | WalkableState.Stone));
+export const trainBridgePathMiddleA = doodad(n('trainBridgePathMiddleA'), sprites.trainbridge_pathMiddleA, -1, -6, 0, mixWalkableRect(-1, 6, 40, 20), mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Walkable | WalkableState.Metal));
+export const trainBridgePathMiddleB = doodad(n('trainBridgePathMiddleB'), sprites.trainbridge_pathMiddleB, -1, -6, 0, mixWalkableRect(-1, 6, 40, 20), mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Walkable | WalkableState.Metal));
 
 export const trainBridgePathRailLeft = doodad(n('trainBridgePathRailLeft'), sprites.trainbridge_pathRailLeft, 0, 25, 0, mixFlags(EntityFlags.StaticY), mixOrder(1), mixColliderRect(-8, -4+4, 60, 6));
 export const trainBridgePathRailMiddleA = doodad(n('trainBridgePathRailMiddleA'), sprites.trainbridge_pathRailMiddleA, 0, 25, 0, mixFlags(EntityFlags.StaticY),  mixOrder(1), mixColliderRect(-8, -4+4, 70, 6));
@@ -87,12 +87,12 @@ export const buildingTrainLine2 = doodad(n('buildingTrainLine2'), sprites.buildi
 export const buildingTrainLine3 = doodad(n('buildingTrainLine3'), sprites.building_train_line3, 0, -12, 0);
 export const buildingTrainLine4 = doodad(n('buildingTrainLine4'), sprites.building_train_line4, 0, -12, 0);
 
-export const buildingTrainRail1 = doodad(n('buildingTrainRail1'), sprites.building_train_rail_rail1, 0, 1, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Wood));
-export const buildingTrainRail2 = doodad(n('buildingTrainRail2'), sprites.building_train_rail_rail2, 0, 1, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Wood));
-export const buildingTrainRail3 = doodad(n('buildingTrainRail3'), sprites.building_train_rail_rail3, 0, 1, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Wood));
-export const buildingTrainRail4 = doodad(n('buildingTrainRail4'), sprites.building_train_rail_rail4, 0, 1, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Wood));
-export const buildingTrainRail5 = doodad(n('buildingTrainRail5'), sprites.building_train_rail_rail5, 0, 1, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Wood));
-export const buildingTrainRail6 = doodad(n('buildingTrainRail6'), sprites.building_train_rail_rail6, 0, 1, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.Wood));
+export const buildingTrainRail1 = doodad(n('buildingTrainRail1'), sprites.building_train_rail_rail1, 0, 1, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.WoodSoft));
+export const buildingTrainRail2 = doodad(n('buildingTrainRail2'), sprites.building_train_rail_rail2, 0, 1, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.WoodSoft));
+export const buildingTrainRail3 = doodad(n('buildingTrainRail3'), sprites.building_train_rail_rail3, 0, 1, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.WoodSoft));
+export const buildingTrainRail4 = doodad(n('buildingTrainRail4'), sprites.building_train_rail_rail4, 0, 1, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.WoodSoft));
+export const buildingTrainRail5 = doodad(n('buildingTrainRail5'), sprites.building_train_rail_rail5, 0, 1, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.WoodSoft));
+export const buildingTrainRail6 = doodad(n('buildingTrainRail6'), sprites.building_train_rail_rail6, 0, 1, 0, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.WoodSoft));
 
 export const buildingTrainUnderwall1 = doodad(n('buildingTrainUnderwall1'), sprites. docks$train_underwallLeft, 32, -12, 0,
 	mixColliderRect(-40, 12, 30, 56, false), mixFlags(EntityFlags.StaticY));

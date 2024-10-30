@@ -29,14 +29,20 @@ function getWalkableSound(x: number, y: number, map: IMap<Region | undefined>, r
 	if (state !== 0) {
 		if (hasFlag(state, WalkableState.Grass)) {
 			return random.getRandomGlass();
-		} else if (hasFlag(state, WalkableState.Sand)) {
+		} /*else if (hasFlag(state, WalkableState.Sand)) {
 			return random.getRandomSand();
-		} else if (hasFlag(state, WalkableState.Stone)) {
+		}*/ else if (hasFlag(state, WalkableState.Stone)) {
 			return random.getRandomStone();
+		} else if (hasFlag(state, WalkableState.Dirt)) {
+			return random.getRandomDirt();
 		} else if (hasFlag(state, WalkableState.Wood)) {
 			return random.getRandomWood();
+		} else if (hasFlag(state, WalkableState.WoodSoft)) {
+			return random.getRandomWoodSoft();
 		} else if (hasFlag(state, WalkableState.Metal)) {
 			return random.getRandomMetal();
+		} else if (hasFlag(state, WalkableState.MetalSoft)) {
+			return random.getRandomMetalSoft();
 		}
 		// else if (hasFlag(state, WalkableState.Snow)) {
 		// 	return random.getRandomSnow();
@@ -55,18 +61,40 @@ class SurfaceSounds {
 		'walkingMoving_playerWalkingSandClop'
 	];
 	private readonly stoneSounds: Playable[] = [
-		'walkingMoving_playerWalkingHardSurfaceClip',
-		'walkingMoving_playerWalkingHardSurfaceClop'
+		'walkingMoving_playerWalkingHardSurface1',
+		'walkingMoving_playerWalkingHardSurface2',
+		'walkingMoving_playerWalkingHardSurface3',
+		'walkingMoving_playerWalkingHardSurface4'
+	];
+	private readonly dirtSounds: Playable[] = [
+		'walkingMoving_playerWalkingDirt1',
+		'walkingMoving_playerWalkingDirt2',
+		'walkingMoving_playerWalkingDirt3',
+		'walkingMoving_playerWalkingDirt4',
 	];
 	private readonly woodSounds: Playable[] =  [
-		'walkingMoving_playerWalkingWoodClip',
-		'walkingMoving_playerWalkingWoodClop'
+		'walkingMoving_playerWalkingWood1',
+		'walkingMoving_playerWalkingWood2',
+		'walkingMoving_playerWalkingWood3',
+		'walkingMoving_playerWalkingWood4'
+	];
+	private readonly woodSoftSounds: Playable[] =  [
+		'walkingMoving_playerWalkingWoodSoft1',
+		'walkingMoving_playerWalkingWoodSoft2',
+		'walkingMoving_playerWalkingWoodSoft3',
+		'walkingMoving_playerWalkingWoodSoft4'
 	];
 	private readonly metalSounds: Playable[] =  [
 		'walkingMoving_playerWalkingMetal1',
 		'walkingMoving_playerWalkingMetal2',
 		'walkingMoving_playerWalkingMetal3',
 		'walkingMoving_playerWalkingMetal4',
+	];
+	private readonly metalSoftSounds: Playable[] =  [
+		'walkingMoving_playerWalkingMetalSoft1',
+		'walkingMoving_playerWalkingMetalSoft2',
+		'walkingMoving_playerWalkingMetalSoft3',
+		'walkingMoving_playerWalkingMetalSoft4',
 	];
 	getRandomGlass() {
 		return sample(this.grassSounds)!;
@@ -77,11 +105,20 @@ class SurfaceSounds {
 	getRandomStone() {
 		return sample(this.stoneSounds)!;
 	}
+	getRandomDirt() {
+		return sample(this.dirtSounds)!;
+	}
 	getRandomWood() {
 		return sample(this.woodSounds)!;
 	}
+	getRandomWoodSoft() {
+		return sample(this.woodSoftSounds)!;
+	}
 	getRandomMetal() {
 		return sample(this.metalSounds)!;
+	}
+	getRandomMetalSoft() {
+		return sample(this.metalSoftSounds)!;
 	}
 }
 

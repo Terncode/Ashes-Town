@@ -162,11 +162,14 @@ export enum WalkableState {
 
 	// surface
 	Grass = 1 << 2,
-	Sand = 1 << 3,
-	Stone = 1 << 4,
+	Stone = 1 << 3,
+	Dirt = 1 << 4,
 	Wood = 1 << 5,
-	Snow = 1 << 6,
+	WoodSoft = 1 << 6,
 	Metal = 1 << 7,
+	MetalSoft = 1 << 8,
+	//Sand = 1 << 9,
+	//Snow = 1 << 10,
 
 	// max 8
 }
