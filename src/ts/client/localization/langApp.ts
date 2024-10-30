@@ -911,7 +911,7 @@ export const lAboutOps = DefinedLocalization.define({
 });
 export const lAboutQa = DefinedLocalization.define({
 	default: 'Quality Assurance',
-	ru: 'Операторы'
+	ru: 'Тестировщики'
 });
 export const lAboutPast = DefinedLocalization.define({
 	default: 'Past Team Members',
