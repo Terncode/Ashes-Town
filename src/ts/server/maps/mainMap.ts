@@ -1785,22 +1785,8 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.graffitiGrippa(186.6875, 104.33333333333333));
 		add(entities.deadChar7a(187.9375, 105.5));
 		add(entities.skeleton1Right(107.65625, 125.125));
-		add(entities.skeletonCart(82.4375, 131.625));
+		add(entities.skeletonCart(82.4375, 131.542));
 		add(entities.halloweenSan(73.25, 216.4166666666666));
-
-		add(entities.satana3(244.78125, 38.583333333333336));
-		add(entities.satana4(247.1875, 38.166666666666664));
-		add(entities.satana2(246.375, 34.083333333333336));
-		add(entities.satana5(241.65625, 36.541666666666664));
-		add(entities.satana1(242.1875, 35.25));
-		add(entities.satana7(240.65625, 39.458333333333336));
-		add(setFacingRight(entities.satana1(246.875, 35.333333333333336)));
-		add(entities.satana1(243.40625, 36.041666666666664));
-		add(entities.satana3(245.15625, 38.583333333333336));
-		add(entities.satana6(244.09375, 40.5));
-		add(setFacingRight(entities.satana6(245.875, 40.375)));
-		add(entities.bloodfloor3(243.71875, 38.375));
-		add(entities.bloodfloor2(244.40625, 38.75));
 
 		const deathgripNpc: Spawnable = {
 			speed: 'sprinter',
@@ -1837,13 +1823,37 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		];
 
 		const readyToSpawnEntities: ServerEntity[] = [
-			entities.gripPostHall2022(244.906, 38.625)
+			entities.gripPostHall2022(244.906, 38.625),
+			entities.satana3(244.78125, 38.583333333333336),
+			entities.satana4(247.1875, 38.166666666666664),
+			entities.satana2(246.375, 34.083333333333336),
+			entities.satana5(241.65625, 36.541666666666664),
+			entities.satana1(242.1875, 35.25),
+			entities.satana7(240.65625, 39.458333333333336),
+			setFacingRight(entities.satana1(246.875, 35.333333333333336)),
+			entities.satana1(243.40625, 36.041666666666664),
+			entities.satana3(245.15625, 38.583333333333336),
+			entities.satana6(244.09375, 40.5),
+			setFacingRight(entities.satana6(245.875, 40.375))
 		];
 		const cooldownEntities: ServerEntity[] = [
-			entities.torchOn(244.906, 38.625),
+			entities.bloodfloor3(243.71875, 38.375),
+			entities.bloodfloor2(244.40625, 38.75)
 		];
 		const aliveEntities: ServerEntity[] = [
-			entities.torchOff(244.906, 38.625),
+			entities.satana3Lit(244.78125, 38.583333333333336),
+			entities.satana4Lit(247.1875, 38.166666666666664),
+			entities.satana2Lit(246.375, 34.083333333333336),
+			entities.satana5Lit(241.65625, 36.541666666666664),
+			entities.satana1Lit(242.1875, 35.25),
+			entities.satana7Lit(240.65625, 39.458333333333336),
+			setFacingRight(entities.satana1Lit(246.875, 35.333333333333336)),
+			entities.satana1Lit(243.40625, 36.041666666666664),
+			entities.satana3Lit(245.15625, 38.583333333333336),
+			entities.satana6Lit(244.09375, 40.5),
+			setFacingRight(entities.satana6Lit(245.875, 40.375)),
+			entities.bloodfloor3(243.71875, 38.375),
+			entities.bloodfloor2(244.40625, 38.75)
 		];
 
 
@@ -1881,7 +1891,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 							remove(cooldownEntities);
 							add(readyToSpawnEntities);
 							finish();
-						}, random(SECOND * 10, SECOND * 30)); // cool down;
+						}, random(MINUTE * 5, MINUTE * 15)); // cool down;
 					};
 					grip.spawn(client, spawn.x, spawn.y);
 
@@ -11672,7 +11682,7 @@ export function createMainMap(world: World): ServerMap {
 			world, map, candyCorn, 10, pickEntity, undefined, undefined, undefined,
 			() => world.holiday === Holiday.Halloween, 0.15));
 		ctrls.push(new ctrl.CollectableController(
-			world, map, [entities.torchHeldUnlit], 1, pickEntity, undefined, undefined, undefined,
+			world, map, [entities.torchHeldUnlit], 5, pickEntity, undefined, undefined, undefined,
 			() => world.holiday === Holiday.Halloween, 0.1));
 
 		ctrls.push(new ctrl.PlantController(world, map, {
