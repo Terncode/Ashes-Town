@@ -18,6 +18,7 @@ import { getLoadedFile } from '../../gameFileLoader';
 import { AUDIO_FORMATS } from '../../../common/constants';
 import { VolumeManager } from '../volumeManager';
 import { throttle } from 'lodash';
+import { Pool } from '../../../common/utilClasses';
 
 function createAudioLocationStatic(): AudioLocationStatic {
 	return { type: AudioType.Static };
@@ -48,7 +49,7 @@ function createAudioLocationAmbient(): AudioLocationAmbient {
 
 function isPlayingSoundType<T extends AudioData>(playingSound: PlayingSound<AudioData>, type: AudioType)
 	: playingSound is PlayingSound<T> {
-	return playingSound.data.type === type;
+	return playingSound.data?.type === type;
 }
 
 function getHowlerError(errorID: number) {
@@ -178,7 +179,7 @@ export class UnifiedPlayer {
 	}
 	private loadMusicChannel() {
 		const onLoadBasedFactory: PlayableSoundFactory<AudioData, MusicSource> =
-		(channel, soundFile, data, onDestroy) => {
+		(soundFile, data) => {
 			let howl = this.musicCache.get(soundFile);
 			if (howl) {
 				howl.volume(this.musicVolume);
@@ -191,9 +192,17 @@ export class UnifiedPlayer {
 					volume: this.vm.getVolumeWithMaster('music') / 100,
 					html5: 'Audio' in window,
 				});
+				const musicEnd = (id: number) => {
+					this.channels.music.onEnd(id);
+				};
+				howl.on('end', musicEnd);
+				howl.on('stop', musicEnd);
+
 				this.musicCache.set(soundFile, howl);
 			}
-			return new PlayingSound(howl, channel, soundFile as any, onDestroy, data);
+			const sound = new PlayingSound<AudioData>(howl, this.channels.music as any);
+			sound.reset(soundFile as any, data);
+			return sound;
 		};
 
 		this.channels.music.setPlayableSoundFactory(onLoadBasedFactory);
@@ -236,9 +245,21 @@ export class UnifiedPlayer {
 		howl.pos(0, 0, 0);
 		return new Promise<void>((resolve, reject) => {
 			howl.once('load', () => {
+				const pool = new Pool(channel.LIMIT, true, () => new PlayingSoundSprite<AudioData>(
+					audioFiles.sprite, howl, channel as any) as any);
+
+				const onStop = (id: number) => {
+					const objectToFree = channel.onEnd(id);
+					if (objectToFree) {
+						pool.free(objectToFree);
+					}
+				};
+				howl.on('end', onStop);
+				howl.on('stop', onStop);
+
 				const spriteBasedFactory: PlayableSoundFactory<AudioData, Playable> =
-				(channel, soundFile, data, onDestroy) =>
-					new PlayingSoundSprite(howl, audioFiles.sprite, channel, soundFile, onDestroy, data);
+				(soundFile, data) => pool.get(soundFile, data);
+					//new PlayingSoundSprite(howl, audioFiles.sprite, channel, soundFile, onDestroy, data);
 
 				const get = () => howl.volume();
 				const set = (value: number) => {
@@ -335,7 +356,7 @@ export class UnifiedPlayer {
 	update() {
 		for (const sound of this.channels.entities.playingSounds) {
 			if (isPlayingSoundType<AudioLocationEntity>(sound, AudioType.Entity)) {
-				if (this.game.__map.__entitiesById.has(sound.data.entityId)) {
+				if (this.game.__map.__entitiesById.has(sound.data!.entityId)) {
 					this.updateEntityTrack(sound);
 				} else {
 					sound.stop();
@@ -379,7 +400,7 @@ export class UnifiedPlayer {
 		return this._errorMessage;
 	}
 	private updateEntityTrack(audio: PlayingSound<AudioLocationEntity>) {
-		const entity = this.game.__map.__entitiesById.get(audio.data.entityId);
+		const entity = this.game.__map.__entitiesById.get(audio.data!.entityId);
 		if (!entity)
 			return;
 
@@ -389,7 +410,7 @@ export class UnifiedPlayer {
 	}
 
 	private updatePositionalAudio(audio: PlayingSound<AudioLocationPosition>) {
-		const audioPoint = audio.data.audioPoint;
+		const audioPoint = audio.data!.audioPoint;
 		const { x, y, volume } = this.getStereoPoint(audioPoint, audioPoint.distance);
 		audio.setPosV(volume);
 		audio.setPos(x, y, this.z);

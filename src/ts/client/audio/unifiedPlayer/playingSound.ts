@@ -5,7 +5,6 @@ import { SoundChannel } from './soundChannel';
 export class PlayingSound<T = undefined> {
 	protected id = -1;
 	protected destroyed = false;
-	protected static END_EVENTS = ['stop', 'end'];
 	protected _volume?: number;
 	public _trackVolume = 1;
 
@@ -16,6 +15,9 @@ export class PlayingSound<T = undefined> {
 	protected _loop?: boolean;
 	protected _rate?: number;
 
+	soundFile?: Playable;
+	data?: T;
+
 	private _fading?: {
 		from: number;
 		to: number;
@@ -23,12 +25,24 @@ export class PlayingSound<T = undefined> {
 		ends: number;
 	};
 
-	constructor(protected howl: Howl, public readonly soundChannel: SoundChannel<any>,
-		public readonly soundFile: Playable, protected onDestroy: () => void, public data: T) {
-		PlayingSound.END_EVENTS.forEach(event => {
-			this.howl.on(event, this.onEnd);
-		});
-		this._trackVolume = (this._volume || 1) * this.soundChannel.volume;
+	constructor(public readonly howl: Howl, public readonly soundChannel: SoundChannel<any>) {}
+
+	reset(soundFile: Playable, data: T) {
+		this.soundFile = soundFile;
+		this.data = data;
+		this.id = -1;
+
+		this.id = -1;
+		this.destroyed = false;
+		this._volume = undefined;
+		this._trackVolume = 1;
+
+		this._x = undefined;
+		this._y = undefined;
+		this._z = undefined;
+		this._v = undefined;
+		this._loop = undefined;
+		this._rate = undefined;
 	}
 
 	private destroy() {
@@ -36,11 +50,6 @@ export class PlayingSound<T = undefined> {
 		if (this.playing) {
 			this.stop();
 		}
-		this.onDestroy();
-		PlayingSound.END_EVENTS.forEach(event => {
-			this.howl.off(event, this.onEnd, this.id);
-		});
-		this.howl.off('fade', this.onFade, this.id);
 		this.destroyed = true;
 	}
 
@@ -56,7 +65,7 @@ export class PlayingSound<T = undefined> {
 		this.howl.on('fade', this.onFade, this.id);
 	}
 
-	private onEnd = (id: number) => {
+	onEnd = (id: number) => {
 		if (id === this.id) {
 			if (!this.playing) {
 				this.destroy();
@@ -64,10 +73,10 @@ export class PlayingSound<T = undefined> {
 		}
 	};
 	get timestamp() {
-		return (this.howl.seek() * 1000);
+		return ((this.howl.seek() || 0) * 1000);
 	}
 	get duration() {
-		return this.howl.duration() * 1000;
+		return (this.howl.duration() || 0) * 1000;
 	}
 	setTimestamp(seek: number) {
 		this.howl.seek(seek / 1000, this.id);
@@ -176,7 +185,7 @@ export class PlayingSound<T = undefined> {
 	}
 	play() {
 		if (this.id) {
-			this.id = this.howl.play();
+			this.id = this.howl.play() || -1;
 		} else {
 			this.howl.play(this.id);
 		}
@@ -191,7 +200,7 @@ export class PlayingSound<T = undefined> {
 	}
 
 	get masterVolume() {
-		return this.howl.volume();
+		return this.howl.volume() || 0;
 	}
 	set masterVolume(value: number) {
 		this.howl.volume(value);
@@ -199,20 +208,23 @@ export class PlayingSound<T = undefined> {
 }
 
 export class PlayingSoundSprite<T = undefined> extends PlayingSound<T> {
-	private sprite: [number, number] | [number, number, boolean];
-
-	constructor(howl: Howl, sprites: SoundSpriteDefinitions, soundChannel: SoundChannel<T>,
-		soundFile: Playable, onDestroy: () => void, data: T) {
-		super(howl, soundChannel, soundFile, onDestroy, data);
-		this.sprite = sprites[soundFile];
+	private sprite?: [number, number] | [number, number, boolean];
+	constructor(private readonly sprites: SoundSpriteDefinitions, howl: Howl, soundChannel: SoundChannel<T>) {
+		super(howl, soundChannel);
 	}
+
+	reset(soundFile: Playable, data: T) {
+		super.reset(soundFile, data);
+		this.sprite = this.sprites[soundFile];
+	}
+
 	get timestamp() {
-		return (this.howl.seek(this.id) * 1000) - this.sprite[0];
+		return ((this.howl.seek(this.id) || 0) * 1000) - (this.sprite ? this.sprite[0] : 0);
 	}
 
 	get duration() {
 		const sprite = this.sprite;
-		return sprite[1];
+		return sprite ? sprite[1] : 0;
 	}
 
 	setTimestamp(seek: number) {
@@ -222,7 +234,7 @@ export class PlayingSoundSprite<T = undefined> extends PlayingSound<T> {
 
 	play() {
 		if (this.id) {
-			this.id = this.howl.play(this.soundFile);
+			this.id = this.howl.play(this.soundFile) || -1;
 		} else {
 			this.howl.play(this.id);
 		}

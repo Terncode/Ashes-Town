@@ -99,6 +99,19 @@ export class EntityNoise {
 		this.last.clear();
 	}
 
+	private createOrReuse(pony: Pony, last?: LastFrame): LastFrame {
+		if (last) {
+			last.frame = pony.ponyState.animationFrame;
+			last.animation = pony.animator.state;
+		} else {
+			return {
+				frame: pony.ponyState.animationFrame,
+				animation: pony.animator.state,
+			};
+		}
+		return last;
+	}
+
 	private ponyNoises(pony: Pony) {
 		if (!pony.animator.state)
 			return;
@@ -108,17 +121,16 @@ export class EntityNoise {
 		if (last && last!.frame === pony.ponyState.animationFrame && last.animation === pony.animator.state)
 			return;
 
-		const lastFrame = (): LastFrame => ({ frame: pony.ponyState.animationFrame, animation: pony.animator.state });
 		const soundFrames = walkDefs.get(pony.animator.state);
 		if (soundFrames && soundFrames.includes(pony.ponyState.animationFrame)) {
 			const sound = getWalkableSound(pony.x, pony.y, this.__game.__map, this.surfaces);
 			if (sound) {
-				this.play(pony, sound, lastFrame());
+				this.play(pony, sound, this.createOrReuse(pony, last));
 			} else {
 				const tile = getTile(this.__game.__map, pony.x, pony.y);
 				const sounds = getSound(tile, this.__game.__map.type, this.__game.holiday, this.__game.season, this.__game.__map.state.weather);
 				if (sounds) {
-					this.play(pony, sample(sounds)!, lastFrame());
+					this.play(pony, sample(sounds)!, this.createOrReuse(pony, last));
 				}
 			}
 

@@ -2,13 +2,14 @@ import { removeItemFast } from '../../../common/utils';
 import { PlayingSound } from './playingSound';
 
 export type PlayableSoundFactory<A, T, B = any> =
-	(self: SoundChannel<A, B>, soundFile: T, data: A, onEnd: () => void) => PlayingSound<A> |
+	(soundFile: T, data: A) => PlayingSound<A> |
 	(B extends PlayingSound<A> ? B : never);
 
 export class SoundChannel<TBase, T = string> {
 	private playableSoundFactory?: PlayableSoundFactory<TBase, T>;
 	public playingSounds: PlayingSound<TBase>[] = [];
-	public LIMIT = 10;
+	public playingSoundsMap = new Map<number, PlayingSound<TBase>>();
+	public readonly LIMIT = 50;
 
 	private volumeGet = () => 1;
 	private volumeSet: (value: number) => void = (_value: number) => undefined;
@@ -19,6 +20,15 @@ export class SoundChannel<TBase, T = string> {
 
 	mute = () => {};
 	unmute = () => {};
+	onEnd = (id: number) => {
+		const ref = this.playingSoundsMap.get(id);
+		if (ref) {
+			this.playingSoundsMap.delete(id);
+			removeItemFast(this.playingSounds, ref);
+			return ref;
+		}
+		return undefined;
+	};
 
 	setPlayableSoundFactory<D>(playableSoundFactory: PlayableSoundFactory<TBase, T, D>) {
 		this.playableSoundFactory = playableSoundFactory;
@@ -41,10 +51,11 @@ export class SoundChannel<TBase, T = string> {
 			return undefined;
 		}
 
-		const playingAudio = this.playableSoundFactory(this, soundFile as any, data as any, () => {
-			removeItemFast(this.playingSounds, playingAudio);
-		}).play();
-		this.playingSounds.push(playingAudio);
+		const playingAudio = this.playableSoundFactory(soundFile as any, data as any)?.play();
+		if (playingAudio) {
+			this.playingSoundsMap.set(playingAudio.id, playingAudio);
+			this.playingSounds.push(playingAudio);
+		}
 		return playingAudio;
 	}
 	get isOverTheLimit() {

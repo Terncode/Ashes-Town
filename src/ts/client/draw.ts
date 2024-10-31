@@ -670,7 +670,7 @@ export function drawAudioInfo(game: PonyTownGame) {
 		for (const sound of spritePlayer!) {
 			let color = WHITE;
 			let type = 'Unknown';
-			switch (sound.data.type) {
+			switch (sound.data!.type) {
 				case AudioType.Entity: color = BLUE; type = 'Entity'; break;
 				case AudioType.Position: color = GREEN; type = 'Position'; break;
 				case AudioType.Notification: color = ORANGE; type = 'Notification'; break;
