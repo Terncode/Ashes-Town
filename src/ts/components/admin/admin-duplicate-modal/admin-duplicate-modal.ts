@@ -40,7 +40,6 @@ export class AdminDuplicateModal {
 	}
 	onEntryClick(lookup: DuplicateObject['data'][0]['duplicates'][0]) {
 		const filtered = this.getProperty(lookup);
-		console.log(filtered);
 		this.property.emit(filtered);
 	}
 	onAccountClick(account: string) {
