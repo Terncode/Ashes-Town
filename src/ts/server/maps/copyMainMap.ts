@@ -21,7 +21,7 @@ import { ServerEntity, IClient, ServerMap, NPC, EntityUpdateBase, MapUsage } fro
 import { logger } from '../logger';
 import { getEntityTypeName, /*GhostAnimation,*/ DogDarkAnimation, knife, pony } from '../../common/entities';
 import { holdItem, teleportTo, unholdItem } from '../playerUtils';
-import { cloneDeep, hasFlag, point, random, /*sample*/ } from '../../common/utils';
+import { cloneDeep, hasFlag, point, random, randomBoolean, /*sample*/ } from '../../common/utils';
 import { saySystem, sayToAll, sayToClientTest } from '../chat';
 import { MINUTE, SECOND } from '../../common/constants';
 import { setEntityName, setEntityAnimation, updateEntityState, updateEntityVelocity, pushUpdateEntity, pushUpdateEntityToClient, updateEntity } from '../entityUtils';
@@ -1626,16 +1626,39 @@ export function createCopyMainMap(world: World): ServerMap {
 		point(77.94, 15.21),
 		point(86.44, 15.5),
 	];
-	for (let i = 0; i < 500; i++) {
-		const clone = cloneDeep(waypoints).sort(() => Math.random() > 0.5 ? 1 : -1);
+
+	const defaultPony = 'KAT/AAD/2qUg///XAP//pQD/+wAQADIAEyFlAAT8AAMAAMEADgQBgQBIAAIAAAAAAQAARAACAA==';
+
+	for (let i = 0; i < 50; i++) {
+		const clone = cloneDeep(waypoints).sort(() => randomBoolean() ? 1 : -1);
 		for (const c of clone) {
 			c.x += random(1, 7);
 			c.y += random(1, 7);
 		}
+		const npc = createNpc(clone[0].x, clone[0].y, 'default', defaultPony);
 
-		const whiskeyShot = createNPCWhiskeyShot(clone, map, world);
-		add(whiskeyShot);
+		npc.wayPoints = clone;
+		let waypoint = 0;
+		const npcSpeed = 2;
+		npc.serverUpdate = (_, now) => {
+			let { x, y } = waypoints[waypoint];
 
+			const reachedX = Math.abs(npc.x - x) < 0.2;
+			const reachedY = Math.abs(npc.y - y) < 0.2;
+
+			if (reachedX && reachedY) {
+				waypoint = (waypoint + 1) % waypoints.length;
+				updateEntityState(npc, EntityState.PonySitting);
+			} else {
+				const vx = reachedX ? 0 : (x < npc.x ? -npcSpeed : npcSpeed);
+				const vy = reachedY ? 0 : (y < npc.y ? -npcSpeed : npcSpeed);
+				if (npc.vx !== vx || npc.vy !== vy) {
+					updateEntityVelocity(npc, vx, vy, now);
+					setEntityAnimation(npc, EntityState.PonyWalking, vx === 0 ? undefined : vx > 0);
+				}
+			}
+		};
+		add(npc);
 	}
 
 
