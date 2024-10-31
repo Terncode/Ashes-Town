@@ -1,3 +1,6 @@
+#### V1.27.1 10.31-2024
+- Reduced audio engine lag
+
 #### v1.27.0 10-30-2024
 - Happy Nightmare Nights!
 - Added new audio engine
