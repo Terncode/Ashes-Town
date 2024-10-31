@@ -86,6 +86,8 @@ export class EntityNoise {
 	constructor(private __game: PonyTownGame, private unifiedPlayer: UnifiedPlayer) {}
 
 	soudify(entity: Entity) {
+		if (this.unifiedPlayer.channels.entities.isOverTheLimit || this.unifiedPlayer.channels.entities.volume === 0)
+			return;
 		if (isPony(entity)) {
 			this.ponyNoises(entity);
 		} else {

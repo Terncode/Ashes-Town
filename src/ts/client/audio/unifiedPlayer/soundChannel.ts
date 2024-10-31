@@ -1,4 +1,4 @@
-import { removeItem } from '../../../common/utils';
+import { removeItemFast } from '../../../common/utils';
 import { PlayingSound } from './playingSound';
 
 export type PlayableSoundFactory<A, T, B = any> =
@@ -8,6 +8,7 @@ export type PlayableSoundFactory<A, T, B = any> =
 export class SoundChannel<TBase, T = string> {
 	private playableSoundFactory?: PlayableSoundFactory<TBase, T>;
 	public playingSounds: PlayingSound<TBase>[] = [];
+	public LIMIT = 10;
 
 	private volumeGet = () => 1;
 	private volumeSet: (value: number) => void = (_value: number) => undefined;
@@ -36,11 +37,18 @@ export class SoundChannel<TBase, T = string> {
 		if (!this.playableSoundFactory)
 			return undefined;
 
+		if (this.isOverTheLimit){
+			return undefined;
+		}
+
 		const playingAudio = this.playableSoundFactory(this, soundFile as any, data as any, () => {
-			removeItem(this.playingSounds, playingAudio);
+			removeItemFast(this.playingSounds, playingAudio);
 		}).play();
 		this.playingSounds.push(playingAudio);
 		return playingAudio;
+	}
+	get isOverTheLimit() {
+		return this.playingSounds.length > this.LIMIT;
 	}
 	get isPlayingAnything() {
 		return !!this.playingSounds.length;

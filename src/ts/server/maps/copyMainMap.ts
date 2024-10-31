@@ -21,7 +21,7 @@ import { ServerEntity, IClient, ServerMap, NPC, EntityUpdateBase, MapUsage } fro
 import { logger } from '../logger';
 import { getEntityTypeName, /*GhostAnimation,*/ DogDarkAnimation, knife, pony } from '../../common/entities';
 import { holdItem, teleportTo, unholdItem } from '../playerUtils';
-import { hasFlag, point, random, /*sample*/ } from '../../common/utils';
+import { cloneDeep, hasFlag, point, random, /*sample*/ } from '../../common/utils';
 import { saySystem, sayToAll, sayToClientTest } from '../chat';
 import { MINUTE, SECOND } from '../../common/constants';
 import { setEntityName, setEntityAnimation, updateEntityState, updateEntityVelocity, pushUpdateEntity, pushUpdateEntityToClient, updateEntity } from '../entityUtils';
@@ -58,6 +58,7 @@ import { setFacingRight, setOverrideZ, setPonyState } from '../../common/entitie
 import { invWhiskey, invVodka, invMRE, invBanana, invApple, invPear, invMango, invMuffin, invLime, invCarrot, invLemon, invPizzaSpoiled, invMedicineCarex } from '../../common/inventory';
 import { PathFinder } from '../npc/npcUtils/pathFinder';
 import { Season, Holiday, MapType } from '../../common/interfaces/commonInterfaces';
+import { createNPCWhiskeyShot } from '../npc/NPCWhiskeyShot';
 
 const copyMainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'copy3.json'), 'utf8'));
 const mainMapTiles = deserializeTilesFromString(copyMainMapData.tiles);
@@ -1612,6 +1613,31 @@ export function createCopyMainMap(world: World): ServerMap {
 
 	add(createSignWithText(134.5, 83.5, 'Ghoul', `-`, entities.devSignVopr));
 	add(createSignWithText(142.5, 83.5, 'Ghoul Feral', `-`, entities.devSignVopr));
+
+	const waypoints = [
+		point(70.34, 18.29),
+		point(88.78, 19.88),
+		point(80.19, 12.42),
+		point(75.47, 26.21),
+		point(84.44, 25.92),
+		point(81.34, 17.88),
+		point(74.59, 20.5),
+		point(87.66, 21.08),
+		point(77.94, 15.21),
+		point(86.44, 15.5),
+	];
+	for (let i = 0; i < 500; i++) {
+		const clone = cloneDeep(waypoints).sort(() => Math.random() > 0.5 ? 1 : -1);
+		for (const c of clone) {
+			c.x += random(1, 7);
+			c.y += random(1, 7);
+		}
+
+		const whiskeyShot = createNPCWhiskeyShot(clone, map, world);
+		add(whiskeyShot);
+
+	}
+
 
 	const paths = false;
 	if (paths) {

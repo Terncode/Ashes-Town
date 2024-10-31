@@ -268,50 +268,69 @@ export class UnifiedPlayer {
 		}
 	}
 	playMusic(music: MusicSource, withFade = false) {
-		const audio = this.channels.music.play(music, createAudioLocationMusic());
-		if (audio) {
-			//this.channels.music.volume = this.musicVolume;
-			if (withFade) {
-				//audio.fade(0, audio._trackVolume * 100, this.MUSIC_FADE);
+		if (this.channels.music.volume !== 0) {
+			const audio = this.channels.music.play(music, createAudioLocationMusic());
+			if (audio) {
+				//this.channels.music.volume = this.musicVolume;
+				if (withFade) {
+					//audio.fade(0, audio._trackVolume * 100, this.MUSIC_FADE);
+				}
 			}
+			return audio;
 		}
-		return audio;
+		return undefined;
 	}
 	playAmbient(soundFile: Playable) {
-		return this.channels.ambient.play(soundFile, createAudioLocationAmbient());
+		if (this.channels.ui.volume !== 0) {
+			return this.channels.ui.play(soundFile, createAudioLocationAmbient());
+		}
+		return undefined;
 	}
 	playUI(soundFile: Playable) {
-		return this.channels.ui.play(soundFile, createAudioLocationUI());
+		if (this.channels.ui.volume !== 0) {
+			return this.channels.ui.play(soundFile, createAudioLocationUI());
+		}
+		return undefined;
 	}
 	playNotification(soundFile: Playable) {
-		return this.channels.notification
-			.play(soundFile, createAudioLocationNotification());
+		if (this.channels.notification.volume !== 0) {
+			return this.channels.notification
+				.play(soundFile, createAudioLocationNotification());
+		}
+		return undefined;
 	}
 	playStatic(soundFile: Playable, volume = 100, rate = 1) {
-		return this.channels.entities.play(soundFile,
-			createAudioLocationStatic())?.setVolume(volume).setRate(rate);
+		if (this.channels.entities.volume !== 0) {
+			return this.channels.entities.play(soundFile,
+				createAudioLocationStatic())?.setVolume(volume).setRate(rate);
+		}
+		return undefined;
 	}
 	playOnEntity(soundFile: Playable, entityId: number, volume = 100, rate = 1) {
-		const entity = this.game.__map.__entitiesById.get(entityId);
-		if (!entity)
-			return undefined;
+		if (this.channels.entities.volume !== 0) {
+			const entity = this.game.__map.__entitiesById.get(entityId);
+			if (!entity)
+				return undefined;
 
-		const audio = this.channels.entities.play(soundFile,
-			createAudioLocationEntity(entityId))?.setVolume(volume).setRate(rate);
-		if (audio) {
-			this.updateEntityTrack(audio);
-			return true;
+			const audio = this.channels.entities.play(soundFile,
+				createAudioLocationEntity(entityId))?.setVolume(volume).setRate(rate);
+			if (audio) {
+				this.updateEntityTrack(audio);
+			}
+			return audio;
 		}
-		return false;
+		return undefined;
 	}
 	playOnPos(soundFile: Playable, audioPoint: AudioPoint, volume = 100) {
-		const audio = this.channels.entities.play(soundFile,
-			createAudioLocationPosition(audioPoint))?.setVolume(volume);
-		if (audio) {
-			this.updatePositionalAudio(audio);
-			return true;
+		if (this.channels.entities.volume !== 0) {
+			const audio = this.channels.entities.play(soundFile,
+				createAudioLocationPosition(audioPoint))?.setVolume(volume);
+			if (audio) {
+				this.updatePositionalAudio(audio);
+			}
+			return audio;
 		}
-		return false;
+		return undefined;
 	}
 	update() {
 		for (const sound of this.channels.entities.playingSounds) {
