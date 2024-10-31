@@ -258,7 +258,6 @@ function createPrice(toy: Toy, pricing: Pricing) {
 	return prices.push({ prices: pricing, toy });
 }
 
-// TODO: Temp fix Check what is going with items being wrongly displayed on client
 prices.sort((a,b) => a.toy.index > b.toy.index ? 1 : -1);
 
 export function createNPCPingPong(x: number, y: number, world: World, map: ServerMap) {
