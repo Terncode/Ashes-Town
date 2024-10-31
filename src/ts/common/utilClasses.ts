@@ -1,4 +1,4 @@
-import { removeItem, shuffleSafe } from './utils';
+import { pushUniq, removeItem, shuffleSafe } from './utils';
 
 export class FixLengthArray<I = any> {
 	protected array: I[] = [];
@@ -371,5 +371,27 @@ export class ShuffleAvoidLastItem<T> {
 		}
 		this.lastItem = shuffled[0];
 		return this.lastItem;
+	}
+}
+
+
+export class Pool<T extends { reset: (...any: A[]) => void }, A extends any[] = any[]> {
+	private freeObject: T[] = [];
+	constructor(preallocate: number, private limit = false, private create: () => T) {
+		for (let i = 0; i < preallocate; i++) {
+			this.freeObject.push(create());
+		}
+	}
+
+	get(...args: A) {
+		let object = this.freeObject.shift();
+		if (!object && !this.limit) {
+			object = this.create();
+		}
+		object?.reset(...args);
+		return object;
+	}
+	free(object: T) {
+		pushUniq(this.freeObject, object);
 	}
 }
