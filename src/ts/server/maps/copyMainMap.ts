@@ -58,7 +58,6 @@ import { setFacingRight, setOverrideZ, setPonyState } from '../../common/entitie
 import { invWhiskey, invVodka, invMRE, invBanana, invApple, invPear, invMango, invMuffin, invLime, invCarrot, invLemon, invPizzaSpoiled, invMedicineCarex } from '../../common/inventory';
 import { PathFinder } from '../npc/npcUtils/pathFinder';
 import { Season, Holiday, MapType } from '../../common/interfaces/commonInterfaces';
-import { createNPCWhiskeyShot } from '../npc/NPCWhiskeyShot';
 
 const copyMainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'copy3.json'), 'utf8'));
 const mainMapTiles = deserializeTilesFromString(copyMainMapData.tiles);
