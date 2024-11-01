@@ -50,7 +50,7 @@ import { lDeathAlcoholOverdose, lDeathMintAlsOverdose, lDeathOutOfHealth, lKille
 import { encodeInventory } from '../common/encoders/inventoryEncoder';
 import { removeFromRegion } from './regionUtils';
 import { holdToy, toyLuckCandy, toyLuckGifts, unholdToy } from './toysServer';
-import { hasToyUnlocked2, toysMap, unlockToy, unlockToy2 } from '../common/toys';
+import { hasToyUnlocked2, toysMap, unlockToy } from '../common/toys';
 import { SelfCleaningSet } from '../common/utilClasses';
 import { createBinaryWriter, resetWriter } from '../common/binary/binaryWriter';
 import { SupporterDict } from '../common/interfaces/commonInterfaces';
