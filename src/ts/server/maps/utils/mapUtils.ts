@@ -21,7 +21,7 @@ import { createTrade, openClientTrade } from '../../trade';
 import * as inv from '../../../common/inventory';
 import { DefinedLocalization } from '../../../common/localization';
 import { TradeDescription } from '../../tradeItems';
-import { lDeathBoomgate, lDeathDoor, lDeathLandMine } from '../../localization/langMisc';
+import { lDeathBoomgate, lDeathDoor, lDeathLandMine, lYourMouthNotEmpty } from '../../localization/langMisc';
 import { isFacingRight, isInTheAir, setFacingRight } from '../../../common/entities/entityUtils';
 import { isEntityColliding } from '../../../common/collision';
 import { createNpcHealthHandler } from '../../npc/npcUtils/npcUtils';
@@ -203,8 +203,12 @@ export function pickUpEntity(client: IClient, entity: number) {
 			client.inventory.save(inventory);
 			client.inventory.sync();
 			return true;
+		} else {
+			saySystem(client, client.localization.get(lYourMouthNotEmpty));
+			return false;
 		}
 	}
+
 	holdItem(client.pony, entity);
 	return true;
 }
