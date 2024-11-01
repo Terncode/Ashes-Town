@@ -50,7 +50,7 @@ import { lDeathAlcoholOverdose, lDeathMintAlsOverdose, lDeathOutOfHealth, lKille
 import { encodeInventory } from '../common/encoders/inventoryEncoder';
 import { removeFromRegion } from './regionUtils';
 import { holdToy, toyLuckCandy, toyLuckGifts, unholdToy } from './toysServer';
-import { hasToyUnlocked2, toysMap, unlockToy2 } from '../common/toys';
+import { hasToyUnlocked2, toysMap, unlockToy, unlockToy2 } from '../common/toys';
 import { SelfCleaningSet } from '../common/utilClasses';
 import { createBinaryWriter, resetWriter } from '../common/binary/binaryWriter';
 import { SupporterDict } from '../common/interfaces/commonInterfaces';
@@ -59,6 +59,7 @@ import { ServerConfig, GameServerSettings } from '../common/interfaces/settingsI
 import { candies1Types, candies2Types, bookHeldTypes, tools } from '../common/entities/entitiesCategories';
 import { lCanOnlyBeDoneInHouse, lCantDrinkThis, lCantEatThis, lOnlyPartyLeaderCanDoThis, lSecondsBeforeHouseEdits, lUnlockedToy, lYouNeedToWait } from '../common/localization/langUnsorted';
 import { audioMap, AudioSprite } from '../generated/audioFiles';
+import { updateAccountState } from './accountUtils';
 
 const reverseAudioMap = new Map<Playable, AudioSprite>();
 for (const [key, value] of Array.from(audioMap)) {
@@ -994,9 +995,9 @@ export function openGift(client: IClient) {
 	if (includes(giftWeaponsTypes, type)) {
 		openGiftWeapons(client);
 	} else if (includes(giftToysTypes, type)) {
-		openGiftOnLuck(client);
+		openOnLuck(client, toyLuckCandy);
 	} else if (includes(candyToysTypes, type)) {
-		openCandyOnLuck(client);
+		openOnLuck(client, toyLuckGifts);
 	} else if (includes(giftRandomTypes, type)) {
 		openGiftRandomItem(client);
 	}
@@ -1113,13 +1114,13 @@ function openGiftWeapons(client: IClient) {
 // 	setTimeout(() => holdToy(client.pony, randomToy.index), 200);
 // }
 
-export function openGiftOnLuck(client: IClient) {
+export function openOnLuck(client: IClient, rarity: number[]) {
 	const options = client.pony.options || {};
 
 	let toyType = 0;
 
 	do {
-		toyType = sample(toyLuckGifts)!;
+		toyType = sample(rarity)!;
 	} while (toyType === options.toy);
 
 	const toy = toysMap.get(toyType);
@@ -1128,33 +1129,9 @@ export function openGiftOnLuck(client: IClient) {
 		sendAction(client.pony, Action.PresentPoof);
 		unholdItem(client.pony);
 		if (!hasToyUnlocked2(toy, client.account.state?.toys)) {
-			unlockToy2(toy, client.account.state?.toys);
-
-			saySystem(client, `${client.localization.get(lUnlockedToy)}: ${toy.index} ${client.localization.get(toy.localized)}`);
-		}
-		setTimeout(() => holdToy(client.pony, toy.index), 200);
-	} else {
-		client.reporter.error(new Error('Got undefined toy from toy array'));
-	}
-}
-
-export function openCandyOnLuck(client: IClient) {
-	const options = client.pony.options || {};
-
-	let toyType = 0;
-
-	do {
-		toyType = sample(toyLuckCandy)!;
-	} while (toyType === options.toy);
-
-	const toy = toysMap.get(toyType);
-	if (toy) {
-
-		sendAction(client.pony, Action.PresentPoof);
-		unholdItem(client.pony);
-		if (!hasToyUnlocked2(toy, client.account.state?.toys)) {
-			unlockToy2(toy, client.account.state?.toys);
-
+			updateAccountState(client.account, state => {
+				state.toys = unlockToy(toyType, state.toys);
+			});
 			saySystem(client, `${client.localization.get(lUnlockedToy)}: ${toy.index} ${client.localization.get(toy.localized)}`);
 		}
 		setTimeout(() => holdToy(client.pony, toy.index), 200);
