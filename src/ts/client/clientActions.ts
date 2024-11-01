@@ -265,6 +265,9 @@ export class ClientActions extends ClientActionsTemplate {
 		this.game.__map = createWorldMap();
 		this.apply(() => this.gameService.left('clientActions.left', reason));
 		this.game.mapEditing.setupMap();
+
+		this.game.clearPingTimeout();
+		this.game.audioEngine.stopAll();
 	}
 	// @Method({ binary: [BinNotificationId, BinEntityId, Bin.Str, Bin.Str, Bin.Str, Bin.U8, Bin.U8Array] })
 	addNotification(id: number, entityId: number, name: string, message: string, note: string,

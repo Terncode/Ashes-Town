@@ -774,8 +774,6 @@ export class PonyTownGame implements Game {
 				this.__socket!.disconnect();
 			}
 		}
-		this.clearPingTimeout();
-		this.audioEngine.stopAll();
 	}
 	joined() {
 		if (this.settings.browser.showTypingBubble === undefined) {
@@ -2080,7 +2078,7 @@ export class PonyTownGame implements Game {
 			}
 		}
 	};
-	private clearPingTimeout() {
+	clearPingTimeout() {
 		if (this.pingTimeout) {
 			clearTimeout(this.pingTimeout);
 			this.pingTimeout = undefined;
