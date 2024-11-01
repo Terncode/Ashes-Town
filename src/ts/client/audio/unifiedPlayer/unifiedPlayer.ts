@@ -302,8 +302,8 @@ export class UnifiedPlayer {
 		return undefined;
 	}
 	playAmbient(soundFile: Playable) {
-		if (this.channels.ui.volume !== 0) {
-			return this.channels.ui.play(soundFile, createAudioLocationAmbient());
+		if (this.channels.ambient.volume !== 0) {
+			return this.channels.ambient.play(soundFile, createAudioLocationAmbient());
 		}
 		return undefined;
 	}
