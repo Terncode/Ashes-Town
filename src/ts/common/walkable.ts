@@ -1,7 +1,7 @@
 import { IMap, Region, Entity, WalkableState } from './interfaces/interfaces';
 import { tileWidth, tileHeight, REGION_WIDTH, REGION_SIZE, REGION_HEIGHT } from './constants';
 import { isOutsideMap } from './collision';
-import { clamp } from './utils';
+import { clamp, hasFlag } from './utils';
 import { getRegionGlobal } from './region';
 import { isInWaterAt } from './tileUtils';
 
@@ -22,13 +22,10 @@ export function getWalkablePixel<T extends Region | undefined>(x: number, y: num
 
 export function getWalkableState<T extends Region | undefined>(x: number, y: number, map: IMap<T>, depth: number): number {
 	const pixel = getWalkablePixel(x, y, map);
-	switch (pixel) {
-		case 2:
-			return isInWaterAt(map, x, y, depth) ? WalkableState.Bobbing : WalkableState.Unset;
-		default: {
-			return pixel ? WalkableState.Walkable : WalkableState.Unset;
-		}
+	if (hasFlag(pixel, WalkableState.Bobbing)) {
+		return isInWaterAt(map, x, y, depth) ? WalkableState.Bobbing : WalkableState.Unset;
 	}
+	return pixel ? WalkableState.Walkable : WalkableState.Unset;
 }
 
 export function hasWalkableFlag({ walkableFlags }: Entity) {

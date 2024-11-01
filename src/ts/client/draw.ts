@@ -72,7 +72,7 @@ function drawEntities(batch: PaletteSpriteBatch, player: Pony, map: WorldMap, ca
 				if (playerDrawn && (entity.flags & EntityFlags.SeeThrough)) {
 					batch.depth += 1.0;
 				}
-				if (entity.walkableFlags & WalkableState.Bobbing && isFullyInWater(map, entity)) {
+				if (hasFlag(entity.walkableFlags, WalkableState.Bobbing) && isFullyInWater(map, entity)) {
 					const frame = (((options.gameTime / 1000) * WATER_FPS) | 0);
 					entity.z = waterHeight[frame % waterHeight.length];
 				}

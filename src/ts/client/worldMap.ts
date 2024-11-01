@@ -539,12 +539,13 @@ export function updateMap(map: WorldMap, delta: number) {
 	updateBullets(map, delta);
 }
 
+
 export function getMapHeightAt(map: WorldMap, x: number, y: number, gameTime: number) {
 	const walkableState = getWalkableState(x, y, map, PONY_IN_WATER_HEIGHT);
-	if (walkableState === WalkableState.Bobbing) {
+	if (hasFlag(walkableState, WalkableState.Bobbing)) {
 		const frame = ((gameTime / 1000) * WATER_FPS) | 0;
 		return waterHeight[frame % waterHeight.length];
-	} else if (walkableState === WalkableState.Walkable) {
+	} else if (hasFlag(walkableState, WalkableState.Walkable)) {
 		return 0;
 	}
 	return getTileHeight(getTile(map, x, y), getTileIndexFromMap(map, x, y), x, y, map.type);
@@ -604,7 +605,7 @@ export function updateEntities(game: PonyTownGame, gameTime: number, delta: numb
 				const walkableState = getWalkableState(pony.x, pony.y, map, PONY_IN_WATER_HEIGHT);
 				if (walkableState) {
 					pony.swimming = false;
-					if (walkableState === WalkableState.Bobbing && isInWaterAt(map, pony.x, pony.y, PONY_IN_WATER_HEIGHT)) {
+					if (hasFlag(walkableState, WalkableState.Bobbing) && isInWaterAt(map, pony.x, pony.y, PONY_IN_WATER_HEIGHT)) {
 						const frame = (((gameTime / 1000) * WATER_FPS) | 0);
 						pony.z = waterHeight[frame % waterHeight.length];
 					}
