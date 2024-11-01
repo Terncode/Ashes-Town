@@ -1246,12 +1246,12 @@ export const benchtableTableRuined = doodad(n('benchtableTableRuined'), sprites.
 export const benchtableTableRuinedSmaller = doodad(n('benchtableTableRuinedSmaller'), sprites.benchtable_tableruinedsmaller, 43, 47, 0, benchtableCollider2, mixFlags(EntityFlags.StaticY));
 export const benchtableTableSmaller = doodad(n('benchtableTableSmaller'), sprites.benchtable_tablesmaller, 43, 47, 0, benchtableCollider2, mixFlags(EntityFlags.StaticY));
 
-export const benchtableTableB = doodad(n('benchtableTableB'), sprites.benchtable_table, 48, 47, 1, benchtableCollider1, mixFlags(EntityFlags.StaticY));
-export const benchtableBenchB = doodad(n('benchtableBenchB'), sprites.benchtable_bench, 54, 3, 1, mixFlags(EntityFlags.StaticY));
-export const benchtableBenchB2 = doodad(n('benchtableBenchB2'), sprites.benchtable_bench2, 54, 3, 1, mixFlags(EntityFlags.StaticY));
-export const benchtableBenchRuinedB = doodad(n('benchtableBenchRuinedB'), sprites.benchtable_benchruined, 54, 3, 1, mixFlags(EntityFlags.StaticY));
-export const benchtableBenchRuined2B = doodad(n('benchtableBenchRuined2B'), sprites.benchtable_benchruined2, 54, 3, 1, mixFlags(EntityFlags.StaticY));
-export const benchtableBenchRuined3B = doodad(n('benchtableBenchRuined3B'), sprites.benchtable_benchruined3, 54, 3, 1, mixFlags(EntityFlags.StaticY));
+export const benchtableTableB = doodad(n('benchtableTableB'), sprites.benchtable_table, 48, 47, 1, benchtableCollider1, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.WoodSoft));
+export const benchtableBenchB = doodad(n('benchtableBenchB'), sprites.benchtable_bench, 54, 3, 1, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.WoodSoft));
+export const benchtableBenchB2 = doodad(n('benchtableBenchB2'), sprites.benchtable_bench2, 54, 3, 1, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.WoodSoft));
+export const benchtableBenchRuinedB = doodad(n('benchtableBenchRuinedB'), sprites.benchtable_benchruined, 54, 3, 1, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.WoodSoft));
+export const benchtableBenchRuined2B = doodad(n('benchtableBenchRuined2B'), sprites.benchtable_benchruined2, 54, 3, 1, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.WoodSoft));
+export const benchtableBenchRuined3B = doodad(n('benchtableBenchRuined3B'), sprites.benchtable_benchruined3, 54, 3, 1, mixFlags(EntityFlags.StaticY), mixWalkableFlags(WalkableState.WoodSoft));
 
 export const benchtableTableRuinedB = doodad(n('benchtableTableRuinedB'), sprites.benchtable_tableruined, 48, 47, 1, benchtableCollider1, mixFlags(EntityFlags.StaticY));
 export const benchtableTableRuinedSmallerB = doodad(n('benchtableTableRuinedSmallerB'), sprites.benchtable_tableruinedsmaller, 43, 47, 1, benchtableCollider2, mixFlags(EntityFlags.StaticY));
