@@ -9,7 +9,7 @@ export class SoundChannel<TBase, T = string> {
 	private playableSoundFactory?: PlayableSoundFactory<TBase, T>;
 	public playingSounds: PlayingSound<TBase>[] = [];
 	public playingSoundsMap = new Map<number, PlayingSound<TBase>>();
-	public readonly LIMIT = 50;
+	public readonly LIMIT = 20;
 
 	private volumeGet = () => 1;
 	private volumeSet: (value: number) => void = (_value: number) => undefined;

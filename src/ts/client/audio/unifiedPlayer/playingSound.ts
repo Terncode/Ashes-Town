@@ -14,6 +14,7 @@ export class PlayingSound<T = undefined> {
 	protected _v?: number;
 	protected _loop?: boolean;
 	protected _rate?: number;
+	private lastSoundVolume = 0;
 
 	soundFile?: Playable;
 	data?: T;
@@ -112,7 +113,11 @@ export class PlayingSound<T = undefined> {
 			this.fade(fading, this._fading.to, left);
 			this._fading.from = from; // restore
 		} else {
-			this.howl.volume(v * (this._v ?? 1), this.id);
+			const calc = v * (this._v ?? 1);
+			if (this.lastSoundVolume !== calc) {
+				this.howl.volume(calc, this.id);
+				this.lastSoundVolume = calc;
+			}
 		}
 
 		return this;
