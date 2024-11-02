@@ -23,6 +23,7 @@ export class SoundChannel<TBase, T = string> {
 	onEnd = (id: number) => {
 		const ref = this.playingSoundsMap.get(id);
 		if (ref) {
+			ref.stop();
 			this.playingSoundsMap.delete(id);
 			removeItemFast(this.playingSounds, ref);
 			return ref;
