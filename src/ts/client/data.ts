@@ -86,7 +86,7 @@ if (typeof window !== 'undefined') {
 	window.addEventListener('keydown', setKeyboard);
 
 	hardwareConcurrency = navigator.hardwareConcurrency;
-	if (typeof localStorage !== 'undefined' && localStorage.getItem(STORAGE_KEY_FAILSAFE_STATUS) === undefined) {
+	if (typeof localStorage !== 'undefined' && !localStorage.getItem(STORAGE_KEY_FAILSAFE_STATUS)) {
 		if (hardwareConcurrency <= 4) {
 			localStorage.setItem(STORAGE_KEY_FAILSAFE_STATUS, JSON.stringify(true));
 		} else {
