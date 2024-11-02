@@ -5,6 +5,7 @@ import { audioFiles } from '../generated/audioFiles';
 import { FetchCallback, fetchProgress, getClientLoaderData } from './fetchProgress';
 import { getUrl } from './rev';
 import { Howler } from 'howler';
+import { canLoadAudio } from './data';
 
 type LoaderKey = 'audio';
 type Loader = (cb: FetchCallback) => Promise<ArrayBuffer>;
@@ -68,10 +69,13 @@ function getAudioLoader(): { callback: Loader, format: string } | undefined {
 	return undefined;
 }
 
-const audioLoader = getAudioLoader();
-if (audioLoader) {
-	registerLoader('Audio', 'audio', true, audioLoader.callback, (cb => cb(audioLoader.format)), true);
+if (canLoadAudio) {
+	const audioLoader = getAudioLoader();
+	if (audioLoader) {
+		registerLoader('Audio', 'audio', true, audioLoader.callback, (cb => cb(audioLoader.format)), true);
+	}
 }
+
 
 export function getLoadedFile<T>(key: LoaderKey): Promise<[Uint8Array | undefined, T]>  {
 	const loader = loaders.find(e => e.key === key)!;
@@ -205,22 +209,24 @@ export async function handleLoad() {
 	const offerSkip = SECOND * 2;
 	const data = getClientLoaderData();
 	const scriptOffset = data.length;
-	await startLoader((currentScript, totalScripts, canSkip, name, progress, fallback) => {
-		if (canSkip && button) {
-			const now = Date.now();
-			if (!canSkipOffer) {
-				canSkipOffer = now;
-			} else if (canSkipOffer + offerSkip < now && progress < 95) {
-				button.style.display = 'block';
+	if (loaders.length) {
+		await startLoader((currentScript, totalScripts, canSkip, name, progress, fallback) => {
+			if (canSkip && button) {
+				const now = Date.now();
+				if (!canSkipOffer) {
+					canSkipOffer = now;
+				} else if (canSkipOffer + offerSkip < now && progress < 95) {
+					button.style.display = 'block';
+				}
 			}
-		}
-		const c = currentScript + scriptOffset;
-		const t = totalScripts + scriptOffset - 1;
-		if (fallback) {
-			progressSetter.setText(name, fallback, c, t);
-		} else {
-			progressSetter.setPercentage(name, progress, c, t);
-		}
-		return skipped;
-	});
+			const c = currentScript + scriptOffset;
+			const t = totalScripts + scriptOffset - 1;
+			if (fallback) {
+				progressSetter.setText(name, fallback, c, t);
+			} else {
+				progressSetter.setPercentage(name, progress, c, t);
+			}
+			return skipped;
+		});
+	}
 }

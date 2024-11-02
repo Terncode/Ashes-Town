@@ -337,7 +337,7 @@ export class PonyTownGame implements Game {
 		private zone: NgZone,
 		public audioEngine: AudioEngine,
 	) {
-		audioEngine.init(this);
+		audioEngine.init(this, storage);
 
 		this.mapEditing = new MapEditing(this, storage);
 		this.input = new InputManager(storage, () => !this.settings.browser.disableAdvancedMobileHud);

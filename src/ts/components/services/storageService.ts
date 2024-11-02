@@ -81,4 +81,39 @@ export class StorageService {
 			this.removeItem(key);
 		}
 	}
+	getStorageKey(key: string) {
+		return new StorageKey(key, this);
+	}
+}
+
+export class StorageKey {
+	constructor(private key: string, private storage: StorageService) {}
+
+	getItem() {
+		return this.storage.getItem(this.key);
+	}
+	setItem(data: string) {
+		this.storage.setItem(this.key, data);
+	}
+	remove() {
+		this.storage.removeItem(this.key);
+	}
+	getJSON<T>(defaultValue: T): T {
+		return this.storage.getJSON(this.key, defaultValue);
+	}
+	setJSON(value: any) {
+		this.storage.setJSON(this.key, value);
+	}
+	getInt() {
+		return this.storage.getInt(this.key);
+	}
+	setInt(value: number) {
+		this.storage.setInt(this.key, value);
+	}
+	getBoolean() {
+		return this.storage.getItem(this.key) === 'true';
+	}
+	setBoolean(value: boolean) {
+		this.storage.setBoolean(this.key, value);
+	}
 }

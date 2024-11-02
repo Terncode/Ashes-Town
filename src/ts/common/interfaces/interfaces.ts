@@ -2930,7 +2930,7 @@ export interface DeathScreen {
 }
 
 export type LocaleIndex = number;
-
+export type LocaleIndexOrString = LocaleIndex | string;
 
 export interface WorldMapFileData {
 	date: string;

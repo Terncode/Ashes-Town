@@ -2,6 +2,7 @@ import { toByteArray } from 'base64-js';
 import { ClientOptions } from 'ag-sockets/dist/browser';
 import { OAuthProvider } from '../common/interfaces/interfaces';
 import { createBinaryReader, readObject } from '../common/binary/binaryReader';
+import { STORAGE_KEY_AUDIO_DISABLE_LOADING, STORAGE_KEY_FAILSAFE_STATUS } from './constantsStorage';
 
 /* istanbul ignore next */
 function attr(name: string): string | undefined {
@@ -66,6 +67,8 @@ function setKeyboard() {
 	window.removeEventListener('keydown', setTouch);
 }
 
+let hardwareConcurrency = 0;
+
 /* istanbul ignore next */
 if (typeof window !== 'undefined') {
 	if (!/windows/i.test(navigator.userAgent)) {
@@ -81,4 +84,37 @@ if (typeof window !== 'undefined') {
 	}
 
 	window.addEventListener('keydown', setKeyboard);
+
+	hardwareConcurrency = navigator.hardwareConcurrency;
+	if (typeof localStorage !== 'undefined' && localStorage.getItem(STORAGE_KEY_FAILSAFE_STATUS) === undefined) {
+		if (hardwareConcurrency <= 4) {
+			localStorage.setItem(STORAGE_KEY_FAILSAFE_STATUS, JSON.stringify(true));
+		} else {
+			localStorage.setItem(STORAGE_KEY_FAILSAFE_STATUS, JSON.stringify(false));
+		}
+	}
 }
+
+function storageBoolean(key: string) {
+	if (typeof localStorage !== 'undefined') {
+		const value = localStorage.getItem(key);
+		if (value == null) {
+			return undefined;
+		} else {
+			return JSON.parse(value);
+		}
+	}
+	return undefined;
+}
+
+export function toggleFailsafe(value: boolean) {
+	localStorage.setItem(STORAGE_KEY_FAILSAFE_STATUS, JSON.stringify(value));
+	location.reload();
+}
+
+export const failsafeMode = storageBoolean(STORAGE_KEY_FAILSAFE_STATUS);
+
+export const canLoadAudio = !storageBoolean(STORAGE_KEY_FAILSAFE_STATUS) && (() => {
+	const s = storageBoolean(STORAGE_KEY_AUDIO_DISABLE_LOADING);
+	return s == null || s;
+})();

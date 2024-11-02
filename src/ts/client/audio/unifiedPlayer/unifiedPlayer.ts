@@ -19,6 +19,7 @@ import { AUDIO_FORMATS } from '../../../common/constants';
 import { VolumeManager } from '../volumeManager';
 import { throttle } from 'lodash';
 import { Pool } from '../../../common/utilClasses';
+import { definedLocalization } from '../../gameUtils';
 
 function createAudioLocationStatic(): AudioLocationStatic {
 	return { type: AudioType.Static };
@@ -88,16 +89,12 @@ export class UnifiedPlayer {
 		entities: new SoundChannel<AudioData, Playable>(),
 		notification: new SoundChannel<AudioData, Playable>(),
 	};
-	private channelsArray: SoundChannel<AudioData, any>[] = [];
+	public channelsArray: SoundChannel<AudioData, any>[] = [];
 
 	private audioReverseMap = new Map<number, Playable>();
 	private _status: HowlerStatus = 'None';
 
 	private _init = false;
-	private _errorMessage: number | undefined;
-	private _fallbackMessage: string | undefined;
-
-	private _loaded = false;
 
 	constructor(private game: PonyTownGame, private vm: VolumeManager) {
 		this.channelsArray = Object.values(this.channels);
@@ -137,23 +134,18 @@ export class UnifiedPlayer {
 	}
 	async init() {
 		// Load supported format
-		try {
-			const [buffer, format] = await getLoadedFile<string>('audio');
-			if (buffer) {
-				const url = URL.createObjectURL(new Blob([buffer]));
-				await this.load(url, format);
-			} else {
-				this._status = 'Not supported';
-				this._errorMessage = lNotSupportingAnyAudioType;
-				console.error(`This browser does not support any of "${AUDIO_FORMATS.join(', ')}" audio formats`);
-			}
-		} catch (error) {
-			this._status = 'Failed';
-			this._fallbackMessage = isErrorAlike(error) ? error.message : `${error}`;
+
+		const [buffer, format] = await getLoadedFile<string>('audio');
+		if (buffer) {
+			const url = URL.createObjectURL(new Blob([buffer]));
+			await this.load(url, format);
+		} else {
+			console.error(`This browser does not support any of "${AUDIO_FORMATS.join(', ')}" audio formats`);
+			throw new Error(definedLocalization.get(lNotSupportingAnyAudioType));
 		}
 	}
 	private async load(src: string, format: string) {
-		if (this._init || this._errorMessage)
+		if (this._init)
 			return;
 
 		this._init = true;
@@ -171,10 +163,9 @@ export class UnifiedPlayer {
 
 			for (const { channel, type } of channelsToLoad) {
 				await this.loadChannel(src, format, channel, type).catch(e => {
-					this._fallbackMessage = isErrorAlike(e) ? e.message : 'Unknown error';
+					throw isErrorAlike(e) ? e.message : new Error('Unknown error')
 				});
 			}
-			this._loaded = true;
 		}
 	}
 	private loadMusicChannel() {
@@ -393,12 +384,6 @@ export class UnifiedPlayer {
 	get status() {
 		return this._status;
 	}
-	get fallbackMessage() {
-		return this._fallbackMessage;
-	}
-	get errorMessage() {
-		return this._errorMessage;
-	}
 	private updateEntityTrack(audio: PlayingSound<AudioLocationEntity>) {
 		const entity = this.game.__map.__entitiesById.get(audio.data!.entityId);
 		if (!entity)
@@ -436,9 +421,6 @@ export class UnifiedPlayer {
 	}
 	getChannel(type: AudioChannelType) {
 		return (this.channels as any)[type] as SoundChannel<AudioData, MusicSource>;
-	}
-	get loaded() {
-		return this._loaded;
 	}
 	__getDebug() {
 		return this.channelsArray.map(e => e.playingSounds.map(e => e)).flat();

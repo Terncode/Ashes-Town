@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+	<title>Ashes Town (reset)</title>
+	<style>
+		body {
+			background: #212420;
+		}
+
+		div {
+			position: fixed;
+			width: 100%;
+			height: 100%;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+		}
+
+		a {
+			color: #3bff3b;
+			border: 1px solid #54bb2d;
+			background-color: rgba(84, 187, 45, 0.2);
+			font: normal 16px sans-serif;
+			text-align: center;
+			padding: 30px;
+		}
+	</style>
+</head>
+
+<body>
+	<div>
+		<a href="/">go back to the game</a>
+	</div>
+	<script>
+		const params = new URLSearchParams(location.search);
+		const settings = params.get('m');
+		if (settings) {
+			try {
+				const parse = JSON.parse(settings); 
+				for (const [key, value] of parse) {
+					localStorage.setItem(key, value);
+				}
+			} catch (_) {}
+		} else {
+			localStorage.setItem('failsafe', 'true');
+		}
+		location.href = '/';
+
+	</script>
+</body>
+
+</html>

@@ -6,11 +6,17 @@ import { VolumeManager } from '../../client/audio/volumeManager';
 import { PonyTownGame } from '../../client/game';
 import { AudioChannelType } from '../../client/interfaces';
 import { MapType, Weather, Season, Holiday } from '../../common/interfaces/commonInterfaces';
-import { MusicSource, Playable, AudioOnFocusLoss, AudioPoint } from '../../common/interfaces/interfaces';
+import { MusicSource, Playable, AudioOnFocusLoss,
+	AudioPoint, LocaleIndexOrString } from '../../common/interfaces/interfaces';
 import { ShuffleAvoidLastItem } from '../../common/utilClasses';
-import { attachDebugMethod } from '../../common/utils';
+import { attachDebugMethod, isErrorAlike } from '../../common/utils';
 import { audioMap } from '../../generated/audioFiles';
 import { VisibilityChange } from './visibilityChange';
+import { StorageService } from './storageService';
+import {  } from '../../common/constants';
+import { failsafeMode, toggleFailsafe } from '../../client/data';
+import { STORAGE_KEY_AUDIO_LOAD_ATTEMPT, STORAGE_KEY_AUDIO_DISABLE_LOADING } from '../../client/constantsStorage';
+import { lSafeModeAudio, lUnableToLoadAudio } from '../../client/localization/langMisc';
 
 @Injectable({
 	providedIn: 'root',
@@ -28,6 +34,10 @@ export class AudioEngine {
 	private holiday?: Holiday;
 
 	private game?: PonyTownGame;
+
+	private _errorMessage?: LocaleIndexOrString;
+	private _loaded = false;
+	private _loading = false;
 
 	constructor(visibilityChange: VisibilityChange) {
 		attachDebugMethod('audioEngine', this);
@@ -71,18 +81,69 @@ export class AudioEngine {
 			}
 		});
 	}
-	init(game: PonyTownGame) {
+	init(game: PonyTownGame, storage: StorageService) {
 		if (!this.game) {
+			this._errorMessage = undefined;
 			this.volumeManager = new VolumeManager(game.settings);
 			this.unifiedPlayer = new UnifiedPlayer(game, this.volumeManager);
 			this.entityNoise = new EntityNoise(game, this.unifiedPlayer);
-			this.unifiedPlayer.init().then(() => {
-				this.game = game;
-			});
+			if (failsafeMode) {
+				this._errorMessage = lSafeModeAudio;
+				return;
+			}
+			const storageAttempt = storage.getStorageKey(STORAGE_KEY_AUDIO_LOAD_ATTEMPT);
+			let attempt = storageAttempt.getInt();
+			attempt++;
+			storageAttempt.setInt(attempt);
+			if (attempt >= 3) {
+				this._errorMessage = lUnableToLoadAudio;
+				storageAttempt.remove();
+				toggleFailsafe(true);
+				return;
+			} else if (storage.getBoolean(STORAGE_KEY_AUDIO_DISABLE_LOADING)) {
+				storageAttempt.remove();
+			} else {
+				this._loading = true;
+				this.unifiedPlayer.init().then(() => {
+					this.game = game;
+					this._loading = false;
+					this._loaded = true;
+					storageAttempt.remove();
+				}).catch(err => {
+					this._loading = false;
+					this._errorMessage = isErrorAlike(err) ? err.message : 'Unknown error';
+				});
+			}
 		}
 	}
 	get ready() {
 		return !!this.game;
+	}
+	get loading() {
+		return this._loading;
+	}
+	disable() {
+		if (this.unifiedPlayer) {
+			for (const player of this.unifiedPlayer.channelsArray) {
+				player.playingSounds.forEach(e => e.stop());
+			}
+		}
+
+		this.entityNoise = undefined;
+		this.unifiedPlayer = undefined;
+		this.volumeManager = undefined;
+		this.musicShuffler = undefined;
+		this.ambientShuffler = undefined;
+
+		this.mapType = undefined;
+		this.weather = undefined;
+		this.season = undefined;
+		this.holiday = undefined;
+
+		this.game = undefined;
+
+		this._errorMessage = undefined;
+		this._loaded = false;
 	}
 	playStatic(soundFile: Playable, volume?: number) {
 		return this.unifiedPlayer?.playStatic(soundFile, volume);
@@ -104,19 +165,19 @@ export class AudioEngine {
 		this.entityNoise?.clear();
 	}
 	update() {
-		if (!this.unifiedPlayer?.loaded || !this.game) return;
+		if (!this.loaded || !this.unifiedPlayer || !this.game) return;
 
-		this.unifiedPlayer.update();
+		this.unifiedPlayer!.update();
 		if (this.game.__player) {
 			if (!this.volumeManager?.getVolume('music') && this.musicShuffler &&
-				 this.unifiedPlayer.channels.music.isPlayingAnything) {
+				 this.unifiedPlayer!.channels.music.isPlayingAnything) {
 				this.stopAll();
 			}
 
 			if (this.isGameStateChanged) {
 				this.updateGameState();
 
-				this.unifiedPlayer.stopAllMusic(true);
+				this.unifiedPlayer!.stopAllMusic(true);
 				const music = getMusicTracks(this.mapType!, this.season!, this.holiday!, this.weather!);
 
 				this.musicShuffler = music.length ? new ShuffleAvoidLastItem(music) : undefined;
@@ -170,7 +231,12 @@ export class AudioEngine {
 		this.season = this.game?.season;
 		this.mapType = this.game?.__map.type;
 	}
-
+	get loaded() {
+		return this._loaded;
+	}
+	get errorMessage() {
+		return this._errorMessage;
+	}
 	__getDebug() {
 		const getV = (type: AudioChannelType, p = 1) =>
 			`(${this.volumeManager?.getVolume(type)} ${Math

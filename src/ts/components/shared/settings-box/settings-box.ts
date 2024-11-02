@@ -157,4 +157,7 @@ export class SettingsBox implements OnInit, OnDestroy {
 	getLang(index: number) {
 		return definedLocalization.get(index);
 	}
+	get hasWorkingAudio() {
+		return this.game.audioEngine.loaded;
+	}
 }

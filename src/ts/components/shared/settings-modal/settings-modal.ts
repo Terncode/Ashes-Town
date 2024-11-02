@@ -13,9 +13,10 @@ import { updateRangeIndicator, readFileAsText } from '../../../client/clientUtil
 import { faSlidersH, faCommentSlash, faGamepad, faImage, faDownload, faUpload, faComment,
 	faInfoCircle, faKeyboard, faVolumeDown, faVolumeOff, faVolumeUp } from '../../../client/icons';
 import * as lang from '../../../client/localization/langSettingsModal';
+import * as lang2 from '../../../client/localization/langMisc';
 import { definedLocalization } from '../../../client/gameUtils';
 import { Lang, languages } from '../../../client/localization/langApp';
-import { isUsingKeyboard, isUsingTouch } from '../../../client/data';
+import { failsafeMode, isUsingKeyboard, isUsingTouch } from '../../../client/data';
 import { BsModalRef, BsModalService, ModalOptions } from 'ngx-bootstrap/modal';
 import { UserInput } from '../../../client/input/input';
 import { saveAs } from '../../../client/saveAs';
@@ -23,6 +24,10 @@ import { Tabset } from '../tabset/tabset';
 import { AudioChannelType } from '../../../client/interfaces';
 import { getDefaultAudioSettings, VolumeManager } from '../../../client/audio/volumeManager';
 import { AudioEngine } from '../../services/audioEngine';
+import { customConfirm } from '../../../client/popups/confirm';
+import { lDisableSafeModeWarning } from '../../../client/localization/langMisc';
+import { STORAGE_KEY_FAILSAFE_STATUS } from '../../../client/constantsStorage';
+import { lLoading } from '../../../client/localization/langIngameNotifications';
 
 class ObservableVolumeControl {
 	constructor(
@@ -93,6 +98,7 @@ export class SettingsModal implements OnInit, OnDestroy {
 	readonly eventIgnorePublicChat = UserInput.IGNORE_PUBLIC_CHAT;
 	readonly eventDisableTapToLook = UserInput.DISABLE_TAP_TO_LOOK;
 	readonly lang = lang;
+	readonly lang2 = lang2;
 	readonly maxChatlogRange = MAX_CHATLOG_RANGE;
 	readonly minChatlogRange = MIN_CHATLOG_RANGE;
 	readonly maxGraphicsQuality: number;
@@ -109,7 +115,7 @@ export class SettingsModal implements OnInit, OnDestroy {
 	readonly keybindsIcon = faKeyboard;
 	readonly audioIcon = faVolumeDown;
 	readonly languages = languages;
-	readonly volumeControls = createAudioObservers(this.audio, this.vh);
+	volumeControls = createAudioObservers(this.audio, this.vh);
 	modalRef?: BsModalRef;
 	language: Lang = this.languages[0];
 	@Output() close = new EventEmitter();
@@ -123,6 +129,7 @@ export class SettingsModal implements OnInit, OnDestroy {
 	private subscription?: Subscription;
 	constructor(
 		private settingsService: SettingsService,
+		private storageService: StorageService,
 		private storage: StorageService,
 		private game: PonyTownGame,
 		private modalService: BsModalService
@@ -413,6 +420,12 @@ export class SettingsModal implements OnInit, OnDestroy {
 		this.audioFocusLossDropdown = this.genAudioFocusLossDropdown();
 		definedLocalization.setLang(this.language.short);
 	}
+	async disableSafeMode() {
+		if (await customConfirm(this.modalService, this.getLang(lDisableSafeModeWarning))) {
+			this.storage.removeItem(STORAGE_KEY_FAILSAFE_STATUS);
+			location.reload();
+		}
+	}
 	getLang(index: number) {
 		return definedLocalization.get(index);
 	}
@@ -424,5 +437,31 @@ export class SettingsModal implements OnInit, OnDestroy {
 			return (isUsingKeyboard || this.game.input.hasGamepadConnected);
 		}
 		return true;
+	}
+	get hasWorkingAudio() {
+		return this.game.audioEngine.loaded;
+	}
+	get hasAudioError() {
+		return !!this.game.audioEngine.errorMessage;
+	}
+	get audioLoading() {
+		return this.game.audioEngine.loading;
+	}
+	get audioError() {
+		const err = this.game.audioEngine.errorMessage;
+		if (err) {
+			return typeof err === 'number' ?
+				definedLocalization.get(err) : err;
+		}
+		return this.game.audioEngine.loading ? definedLocalization.get(lLoading) : undefined;
+	}
+	get offerAudioEnableButton() {
+		return !failsafeMode && this.game.audioEngine.errorMessage;
+	}
+	get failsafeMode() {
+		return failsafeMode;
+	}
+	enableAudio() {
+		this.audio.init(this.game, this.storageService);
 	}
 }
