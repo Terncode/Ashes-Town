@@ -1,11 +1,17 @@
-#### V1.27.2 11-01-2024
+#### v1.27.3 11-02-2024
+- Fixed audio playing in main menu after leaving the game
+- Fixed duplicate audio playing in some cases
+- Added "safe mode" to load the game without audio
+<br><code>Safe mode: If the webpage crashes two times while attempting to load then the audio system will be disabled, which should prevent further crashes for devices with low ram.</code>
+
+#### v1.27.2 11-01-2024
 - Fixed unable to pick up toys from candy corn
 - Fixed ambient sounds being played on UI sound channel
 - Fixed audio playing on main menu after leaving
 - Fixed bobbing animation
 - Optimized audio engine
 
-#### V1.27.1 10-31-2024
+#### v1.27.1 10-31-2024
 - Reduced audio engine lag
 
 #### v1.27.0 10-30-2024
