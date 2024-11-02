@@ -36,6 +36,8 @@ export function resetGameFields(game: PonyTownGame) {
 	game.__playerCharId = undefined;
 	game.onPartyUpdate.next();
 	game.fallbackPonies.clear();
+	game.audioEngine.stopAll();
+	game.clearPingTimeout();
 }
 
 export function markGameAsLoaded(game: PonyTownGame) {
