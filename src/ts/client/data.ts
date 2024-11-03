@@ -87,7 +87,7 @@ if (typeof window !== 'undefined') {
 
 	hardwareConcurrency = navigator.hardwareConcurrency;
 	if (typeof localStorage !== 'undefined' && !localStorage.getItem(STORAGE_KEY_FAILSAFE_STATUS)) {
-		if (hardwareConcurrency <= 4) {
+		if (hardwareConcurrency <= 4 && false) {
 			localStorage.setItem(STORAGE_KEY_FAILSAFE_STATUS, JSON.stringify(true));
 		} else {
 			localStorage.setItem(STORAGE_KEY_FAILSAFE_STATUS, JSON.stringify(false));

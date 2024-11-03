@@ -422,7 +422,7 @@ export class SettingsModal implements OnInit, OnDestroy {
 	}
 	async disableSafeMode() {
 		if (await customConfirm(this.modalService, this.getLang(lDisableSafeModeWarning))) {
-			this.storage.removeItem(STORAGE_KEY_FAILSAFE_STATUS);
+			this.storage.setBoolean(STORAGE_KEY_FAILSAFE_STATUS, false);
 			location.reload();
 		}
 	}
