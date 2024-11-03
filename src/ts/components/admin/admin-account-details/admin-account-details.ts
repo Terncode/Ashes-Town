@@ -912,7 +912,6 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 			if (isNaN(number)) {
 				await customAlert(this.modal, 'Age must be a number!');
 			} else {
-				console.log(number);
 				this.setAge(number);
 			}
 		}

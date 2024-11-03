@@ -95,16 +95,13 @@ export function saveAs(data: string | Blob, fileName?: string | undefined, optio
 				if (corsEnabled(a.href)) {
 					download(data, fileName, options);
 				} else {
-					console.log('blenk');
 					a.target = '_blank';
 					click(a);
 				}
 			} else {
-				console.log('blobce');
 				click(a);
 			}
 		} else {
-			console.log('blob');
 			// Support blobs
 			const url = a.href = URL.createObjectURL(data);
 			revokeUrl(url);

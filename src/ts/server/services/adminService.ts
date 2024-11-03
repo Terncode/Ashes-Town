@@ -30,7 +30,9 @@ function addAuthToAccount(account: Account, auth: Auth, log: string) {
 		const existingAuth = account.auths!.find(a => a._id === auth._id);
 
 		if (existingAuth) { // TODO: remove
-			console.log('duplicate auth', auth._id, 'to', account._id, log);
+			if (DEVELOPMENT) { // TOFIX: check what is up with this
+				console.log('duplicate auth', auth._id, 'to', account._id, log);
+			}
 		} else {
 			account.authsList!.pushOrdered(auth, compareAuths);
 		}
@@ -204,6 +206,7 @@ export class AdminService {
 				}
 			},
 			onAdd: auth => {
+				// FIX: duplicate
 				this.assignAccount(auth, this.unassignedAuths, account => addAuthToAccount(account, auth, 'onAdd'));
 			},
 			onUpdate: this.createUpdater<Auth>({
