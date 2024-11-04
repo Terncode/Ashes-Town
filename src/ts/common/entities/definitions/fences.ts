@@ -1,28 +1,41 @@
 import * as sprites from '../../../generated/sprites';
 import { PaletteRenderable } from '../../interfaces/interfaces';
 import { rect } from '../../rect';
-import { mixColliderRect, mixColliders, collider, mixDrawSeasonal, mixMinimap, mixOrder, mixPickable, mixColliderRounded, taperColliderNW, taperColliderSE } from '../mixins';
+import { mixColliderRect, mixColliders, collider, mixDrawSeasonal, mixMinimap,
+	mixOrder, mixPickable, mixColliderRounded, taperColliderNW, taperColliderSE } from '../mixins';
 import { cliffTall, woodenFenceMinimapColor, woodenFenceTall } from '../quickMix';
 import { doodad, n, registerMix } from '../register';
 
 //fence
-export const fencemetalleft = doodad(n('fencemetalleft'), sprites.metalfence_left, -9, 110, 0, mixColliderRect(-12, -10, 60, 20, true, true));
-export const fencemetalright = doodad(n('fencemetalright'), sprites.metalfence_right, 0, 110, 0, mixColliderRect(-12, -10, 60, 20, true, true));
+export const fencemetalleft = doodad(n('fencemetalleft'),
+	sprites.metalfence_left, -9, 110, 0, mixColliderRect(-12, -10, 60, 20, true, true));
+export const fencemetalright = doodad(n('fencemetalright'),
+	sprites.metalfence_right, 0, 110, 0, mixColliderRect(-12, -10, 60, 20, true, true));
 const fenmecol = mixColliderRect(-2, -10, 68, 20, true, true);
-export const fencemetalcenter1 = doodad(n('fencemetalcenter1'), sprites.metalfence_center1, 0, 110, 0, fenmecol);
-export const fencemetalcenter2 = doodad(n('fencemetalcenter2'), sprites.metalfence_center2, 0, 110, 0, fenmecol);
-export const fencemetalcenter3 = doodad(n('fencemetalcenter3'), sprites.metalfence_center3, 0, 110, 0, fenmecol);
-export const fencemetalcenterhole = doodad(n('fencemetalcenterhole'), sprites.metalfence_centerhole, 0, 110, 0,
+export const fencemetalcenter1 = doodad(n('fencemetalcenter1'),
+	sprites.metalfence_center1, 0, 110, 0, fenmecol);
+export const fencemetalcenter2 = doodad(n('fencemetalcenter2'),
+	sprites.metalfence_center2, 0, 110, 0, fenmecol);
+export const fencemetalcenter3 = doodad(n('fencemetalcenter3'),
+	sprites.metalfence_center3, 0, 110, 0, fenmecol);
+export const fencemetalcenterhole = doodad(n('fencemetalcenterhole'),
+	sprites.metalfence_centerhole, 0, 110, 0,
 	mixColliders (
 		collider(-4, -6, 14, 13),
 		collider(60, -6, 6, 13)
 	));
-export const fencemetalstick = doodad(n('fencemetalstick'), sprites.metalfence_stick, -9, 110-12, 0, mixColliderRect(-8, 4, 48, 14, true, true));
-export const fencemetalstickShort = doodad(n('fencemetalstickShort'), sprites.metalfence_stickShort, -2, 66, 0);
-export const fencemetalstickCave = doodad(n('fencemetalstickCave'), sprites.metalfence_stickCave, -2, 66, 0);
-export const fencemetalstickCaveDoor = doodad(n('fencemetalstickCaveDoor'), sprites.metalfence_cavedoor, -1, 56, 0);
-export const fencemetalwire = doodad(n('fencemetalwire'), sprites.metalfence_wire, -9, 182, 0, mixColliderRect(-12, -82, 60, 44, true, true));
-export const fencemetalwireCave = doodad(n('fencemetalwireCave'), sprites.metalfence_wire, -9, 182, 0);
+export const fencemetalstick = doodad(n('fencemetalstick'),
+	sprites.metalfence_stick, -9, 110-12, 0, mixColliderRect(-8, 4, 48, 14, true, true));
+export const fencemetalstickShort = doodad(n('fencemetalstickShort'),
+	sprites.metalfence_stickShort, -2, 66, 0);
+export const fencemetalstickCave = doodad(n('fencemetalstickCave'),
+	sprites.metalfence_stickCave, -2, 66, 0);
+export const fencemetalstickCaveDoor = doodad(n('fencemetalstickCaveDoor'),
+	sprites.metalfence_cavedoor, -1, 56, 0);
+export const fencemetalwire = doodad(n('fencemetalwire'),
+	sprites.metalfence_wire, -9, 182, 0, mixColliderRect(-12, -82, 60, 44, true, true));
+export const fencemetalwireCave = doodad(n('fencemetalwireCave'),
+	sprites.metalfence_wire, -9, 182, 0);
 
 
 const woodenFenceMinimap = mixMinimap(woodenFenceMinimapColor, rect(0, 0, 1, 1));
@@ -183,10 +196,12 @@ export const woodenfence3 = doodad(n('woodenfence3'), sprites.woodenfence_3, 0, 
 export const woodenfence4 = doodad(n('woodenfence4'), sprites.woodenfence_4, 0, 26, 0,
 	woodenfenceCollider);
 
-export const woodenfencebroken1 = doodad(n('woodenfencebroken1'), sprites.woodenfence_broken1, 0, 26, 0,
+export const woodenfencebroken1 = doodad(n('woodenfencebroken1'),
+	sprites.woodenfence_broken1, 0, 26, 0,
 	woodenfenceCollider);
 
-export const woodenfencebroken2 = doodad(n('woodenfencebroken2'), sprites.woodenfence_broken2, 0, 26, 0,
+export const woodenfencebroken2 = doodad(n('woodenfencebroken2'),
+	sprites.woodenfence_broken2, 0, 26, 0,
 	woodenfenceCollider);
 
 export const woodenfencegap = doodad(n('woodenfencegap'), sprites.woodenfence_gap, 0, 21, 0);
@@ -195,8 +210,10 @@ export const woodenfenceside = doodad(n('woodenfenceside'), sprites.woodenfence_
 	mixColliderRect(0, 0, 10, 10));
 
 
-export const woodenfencediagonal1 = doodad(n('woodenfencediagonal1'), sprites.wooden_fence_diagonal1, 2, 37, 0, mixOrder(1));
-export const woodenfencediagonal2 = doodad(n('woodenfencediagonal2'), sprites.wooden_fence_diagonal2, -3, 37, 0, mixOrder(1),
+export const woodenfencediagonal1 = doodad(n('woodenfencediagonal1'),
+	sprites.wooden_fence_diagonal1, 2, 37, 0, mixOrder(1));
+export const woodenfencediagonal2 = doodad(n('woodenfencediagonal2'),
+	sprites.wooden_fence_diagonal2, -3, 37, 0, mixOrder(1),
 	mixColliders(
 		...taperColliderSE(-16+12, -12-24, 32, 24, cliffTall),
 		...taperColliderNW(-16+12, 12-24, 32, 24, cliffTall),

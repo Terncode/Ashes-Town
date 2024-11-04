@@ -2,7 +2,7 @@ import * as sprites from '../../../generated/sprites';
 import { WHITE } from '../../colors';
 import { AnimatedRenderable, EntityFlags, PaletteRenderable } from '../../interfaces/interfaces';
 import { mixLight, mixDraw, mixLightSprite, mixOrder, AnimatedRenderable1,
-	mixAnimation, mixColliderRounded, mixPickable, mixFlags, 
+	mixAnimation, mixColliderRounded, mixPickable, mixFlags,
 	mixInteract} from '../mixins';
 import { mixNeonLight } from '../quickMix';
 import { registerMix, n, doodad, collectable } from '../register';
@@ -95,17 +95,20 @@ export const neonStableNoneLibrary = registerMix(n('neonStableNoneLibrary'),
 	mixLight(0xffffff80, 0, 0, 175, 175));
 
 export const saloonLights = registerMix(n('saloonLights'), mixLight(0xdcba0080, 0, 0, 100, 200));
-export const saloonLightsDoor = registerMix(n('saloonLightsDoor'), mixLight(0xd4cca3ff, 0, 0, 100, 150), mixFlags(EntityFlags.OnOff));
+export const saloonLightsDoor = registerMix(n('saloonLightsDoor'),
+	mixLight(0xd4cca3ff, 0, 0, 100, 150), mixFlags(EntityFlags.OnOff));
 
-export const saloonLogoLightRed = registerMix(n('saloonLogoLightRed'), mixLight(0xc01c4320, 0, 0, 75, 75));
-export const saloonLogoLightBlue = registerMix(n('saloonLogoLightBlue'), mixLight(0x4849b120, 0, 0, 75, 75));
-export const saloonLogoLightGreen = registerMix(n('saloonLogoLightGreen'), mixLight(0x5cb14820, 0, 0, 75, 75));
-export const saloonLogoLightYellow = registerMix(n('saloonLogoLightYellow'), mixLight(0xb1924820, 0, 0, 75, 75));
+const saloonLogoLight = mixLight(0xc01c4320, 0, 0, 75, 75);
+export const saloonLogoLightRed = registerMix(n('saloonLogoLightRed'), saloonLogoLight);
+export const saloonLogoLightBlue = registerMix(n('saloonLogoLightBlue'), saloonLogoLight);
+export const saloonLogoLightGreen = registerMix(n('saloonLogoLightGreen'), saloonLogoLight);
+export const saloonLogoLightYellow = registerMix(n('saloonLogoLightYellow'), saloonLogoLight);
 
-export const toysLightRed = registerMix(n('toysLightRed'), mixLight(0xc01c4320, 0, 0, 40, 40));
-export const toysLightBlue = registerMix(n('toysLightBlue'), mixLight(0x4849b120, 0, 0, 40, 40));
-export const toysLightGreen = registerMix(n('toysLightGreen'), mixLight(0x5cb14820, 0, 0, 40, 40));
-export const toysLightYellow = registerMix(n('toysLightYellow'), mixLight(0xb1924820, 0, 0, 40, 40));
+const toyLight = mixLight(0xc01c4320, 0, 0, 40, 40);
+export const toysLightRed = registerMix(n('toysLightRed'), toyLight);
+export const toysLightBlue = registerMix(n('toysLightBlue'), toyLight);
+export const toysLightGreen = registerMix(n('toysLightGreen'), toyLight);
+export const toysLightYellow = registerMix(n('toysLightYellow'), toyLight);
 
 export const lightsourceCrate1 = registerMix(n('lightsourceCrate1'),
 	mixDraw(sprites.lightsources_crate1, 20, 49),
@@ -121,20 +124,26 @@ export const lightsourceToyTrader1 = registerMix(n('lightsourceToyTrader1'),
 	mixDraw(sprites.lightsources_crate1, 0, 72),
 	mixLightSprite(sprites.light_crate1, WHITE, 0, 72),
 	mixFlags(EntityFlags.StaticY), mixOrder(1));
+
 export const lightsourceToyTrader2 = registerMix(n('lightsourceToyTrader2'),
 	mixDraw(sprites.lightsources_toytrader1, 0, 66),
 	mixLightSprite(sprites.light_toytrader1, WHITE, 0, 66),
 	mixFlags(EntityFlags.StaticY), mixOrder(1));
+
 export const lightsourceToyTrader3 = registerMix(n('lightsourceToyTrader3'),
 	mixDraw(sprites.lightsources_toytrader2, 0, 35),
 	mixLightSprite(sprites.light_toytrader2, WHITE, 0, 35),
 	mixFlags(EntityFlags.StaticY), mixOrder(1));
 
-export const superlight = doodad(n('superlight'), sprites.dev_lamp, 4, 4, 0, mixLight(0xffffffff, 0, 0, 2222, 2222), mixPickable(26, 38));
+export const superlight = doodad(n('superlight'), sprites.dev_lamp, 4, 4, 0,
+	mixLight(0xffffffff, 0, 0, 2222, 2222), mixPickable(26, 38));
 
-export const saloonLightInsideBig = registerMix(n('saloonLightInsideBig'), mixLight(0x584326ff, 0, 0, 1000, 1000));
-export const saloonLightInsideRound = registerMix(n('saloonLightInsideRound'), mixLight(0x614e23ff, -23, -16, 368, 264));
-export const saloonLightInsideSquare = registerMix(n('saloonLightInsideSquare'), mixLight(0x614e23ff, -29, -31, 464, 496));
+export const saloonLightInsideBig = registerMix(n('saloonLightInsideBig'),
+	mixLight(0x584326ff, 0, 0, 1000, 1000));
+export const saloonLightInsideRound = registerMix(n('saloonLightInsideRound'),
+	mixLight(0x614e23ff, -23, -16, 368, 264));
+export const saloonLightInsideSquare = registerMix(n('saloonLightInsideSquare'),
+	mixLight(0x614e23ff, -29, -31, 464, 496));
 
 
 // torch
@@ -179,10 +188,21 @@ export const torch = registerMix(n('torch'),
 	mixLight(0x926923ff, 0, 0, 440, 332),
 	mixFlags(EntityFlags.OnOff));
 
-const coppercapsTreeFrames = [0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
-const lightXmasCoppercapsTree: AnimatedRenderable1 = { frames: sprites.light_xmas_coppercapsTree.frames };
+const coppercapsTreeFrames = [
+	0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0];
+
+const lightXmasCoppercapsTree: AnimatedRenderable1 = {
+	frames: sprites.light_xmas_coppercapsTree.frames
+};
 export const lightsourceCopperCapsTree = registerMix(n('lightsourceCopperCapsTree'),
-	mixAnimation(sprites.lightsources_coppercapsTree, 6, 0, 54, { lightSprite: lightXmasCoppercapsTree, animations: [coppercapsTreeFrames] }),
+	mixAnimation(sprites.lightsources_coppercapsTree, 6, 0, 54, {
+		lightSprite: lightXmasCoppercapsTree, animations: [coppercapsTreeFrames] }),
 	mixLight(0x0cff00ff, -10, 34, 60, 90), mixOrder(1));
 export const lightsourceCopperCaps = registerMix(n('lightsourceCopperCaps'),
 	mixDraw(sprites.lightsources_coppercaps, 0, 65),
@@ -201,5 +221,8 @@ export const lightsourceNitro3 = registerMix(n('lightsourceNitro3'),
 	mixLightSprite(sprites.light_xmas_nitro3, WHITE, 0, -6),
 	mixFlags(EntityFlags.StaticY));
 
-export const torchHeldUnlit = collectable(n('torchHeldUnlit'), sprites.testing3_torchheld, 0, mixPickable(24, 43));
-export const torchHeldLit = registerMix(n('torchHeldLit'), mixPickable(11, 27), mixAnimation(sprites.torchheldfire, 8, 0, 0, {lightSprite: sprites.torchheld_light}), mixLight(0x916a32ff, 0, 10, 384, 288));
+export const torchHeldUnlit = collectable(n('torchHeldUnlit'),
+	sprites.testing3_torchheld, 0, mixPickable(24, 43));
+export const torchHeldLit = registerMix(n('torchHeldLit'),
+	mixPickable(11, 27), mixAnimation(sprites.torchheldfire, 8, 0, 0,
+		{ lightSprite: sprites.torchheld_light }), mixLight(0x916a32ff, 0, 10, 384, 288));

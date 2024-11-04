@@ -1,12 +1,17 @@
 import * as sprites from '../../../generated/sprites';
 import { PaletteRenderable, MixinEntity, EntityFlags } from '../../interfaces/interfaces';
 import { rect } from '../../rect';
-import { mixDrawSeasonal, mixFlags, mixColliders, taperColliderSW, collider, taperColliderNE, mixMinimap, taperColliderSE, taperColliderNW, mixColliderRect, skewColliderNW, skewColliderNE, mixOrder } from '../mixins';
-import { cliffTall, cliffColor, cliffExtra, cliffColliderTop, cliffColliderLeft, cliffColliderRight, cliffColliderTrimRight, cliffColliderTrimLeft, cliffSCollider } from '../quickMix';
+import { mixDrawSeasonal, mixFlags, mixColliders, taperColliderSW,
+	collider, taperColliderNE, mixMinimap, taperColliderSE, taperColliderNW,
+	mixColliderRect, skewColliderNW, skewColliderNE, mixOrder } from '../mixins';
+import { cliffTall, cliffColor, cliffExtra, cliffColliderTop,
+	cliffColliderLeft, cliffColliderRight, cliffColliderTrimRight,
+	cliffColliderTrimLeft, cliffSCollider } from '../quickMix';
 import { registerMix, n } from '../register';
 
 
-function cliffOffset(name: string, sprite: PaletteRenderable, dx: number, dy: number, ...other: MixinEntity[]) {
+function cliffOffset(name: string, sprite: PaletteRenderable,
+	dx: number, dy: number, ...other: MixinEntity[]) {
 	return registerMix(name,
 		mixDrawSeasonal({
 			summer: { sprite, dx, dy, palette: 0 },
@@ -23,7 +28,8 @@ function cliff(name: string, sprite: PaletteRenderable, ...other: MixinEntity[])
 		...other);
 }
 
-function cliffDecal(name: string, sprite: PaletteRenderable, dx: number, dy: number, ...other: MixinEntity[]) {
+function cliffDecal(name: string, sprite: PaletteRenderable,
+	dx: number, dy: number, ...other: MixinEntity[]) {
 	return cliffOffset(name, sprite, dx, dy, mixFlags(EntityFlags.Decal),
 		...other);
 }
@@ -77,11 +83,16 @@ const cliffColliderTrimRightBot = mixColliders(
 	...taperColliderNE(0, 17, 16, 11, cliffTall),
 );
 
-export const cliffDiag1 = cliff(n('cliffDiag1'), sprites.cliffs_grass_top_nw, cliffNWColliders, cliffExtra);
-export const cliffHor = cliff(n('cliffHor'), sprites.cliffs_grass_top_n, cliffColliderTop, cliffExtra);
-export const cliffDiag2 = cliff(n('cliffDiag2'), sprites.cliffs_grass_top_ne, cliffNEColliders, cliffExtra);
-export const cliffVer1 = cliffOffset(n('cliffVer1'), sprites.cliffs_grass_top_w, 16, 0, cliffColliderLeft, cliffExtra);
-export const cliffVer2 = cliff(n('cliffVer2'), sprites.cliffs_grass_top_e, cliffColliderRight, cliffExtra);
+export const cliffDiag1 = cliff(n('cliffDiag1'),
+	sprites.cliffs_grass_top_nw, cliffNWColliders, cliffExtra);
+export const cliffHor = cliff(n('cliffHor'),
+	sprites.cliffs_grass_top_n, cliffColliderTop, cliffExtra);
+export const cliffDiag2 = cliff(n('cliffDiag2'),
+	sprites.cliffs_grass_top_ne, cliffNEColliders, cliffExtra);
+export const cliffVer1 = cliffOffset(n('cliffVer1'),
+	sprites.cliffs_grass_top_w, 16, 0, cliffColliderLeft, cliffExtra);
+export const cliffVer2 = cliff(n('cliffVer2'),
+	sprites.cliffs_grass_top_e, cliffColliderRight, cliffExtra);
 
 export const cliffSideLeft1 = cliffDecal(
 	n('cliffSideLeft1'), sprites.cliffs_grass_top_trim_left, 16, 0, cliffColliderTrimRight, mixOrder(1));
@@ -97,11 +108,16 @@ export const cliffSideRight2 = cliffDecal(
 export const cliffSideRight3 = cliffDecal(
 	n('cliffSideRight3'), sprites.cliffs_grass_bot_trim_right, 16, 0, cliffColliderTrimLeftBot);
 
-export const cliffDecal1 = cliffDecal(n('cliffDecal1'), sprites.cliffs_grass_decal_1, 14, 1 - 24, mixOrder(2));
-export const cliffDecal2 = cliffDecal(n('cliffDecal2'), sprites.cliffs_grass_decal_2, 14, 1 - 24, mixOrder(2));
-export const cliffDecal3 = cliffDecal(n('cliffDecal3'), sprites.cliffs_grass_decal_3, 16, -2 - 24, mixOrder(2));
-export const cliffDecalL = cliffDecal(n('cliffDecalL'), sprites.cliffs_grass_decal_l, 15, 1 - 24, mixOrder(2));
-export const cliffDecalR = cliffDecal(n('cliffDecalR'), sprites.cliffs_grass_decal_r, 16, 1 - 24, mixOrder(2));
+export const cliffDecal1 = cliffDecal(n('cliffDecal1'),
+	sprites.cliffs_grass_decal_1, 14, 1 - 24, mixOrder(2));
+export const cliffDecal2 = cliffDecal(n('cliffDecal2'),
+	sprites.cliffs_grass_decal_2, 14, 1 - 24, mixOrder(2));
+export const cliffDecal3 = cliffDecal(n('cliffDecal3'),
+	sprites.cliffs_grass_decal_3, 16, -2 - 24, mixOrder(2));
+export const cliffDecalL = cliffDecal(n('cliffDecalL'),
+	sprites.cliffs_grass_decal_l, 15, 1 - 24, mixOrder(2));
+export const cliffDecalR = cliffDecal(n('cliffDecalR'),
+	sprites.cliffs_grass_decal_r, 16, 1 - 24, mixOrder(2));
 
 export const cliffFix = registerMix(n('cliffFix'),
 	mixDrawSeasonal({

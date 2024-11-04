@@ -57,13 +57,18 @@ export const rock7 = registerMix(n('rock7'),
 	}),
 	mixColliderRounded(-31, -18, 68, 22, 3));
 
-export const rock1Cave = doodad(n('rock1Cave'), sprites.rock_1, 11, 11, 1, mixColliderRounded(-14, -4, 27, 8, 3, false));
+export const rock1Cave = doodad(n('rock1Cave'), sprites.rock_1, 11, 11, 1,
+	mixColliderRounded(-14, -4, 27, 8, 3, false));
 export const rock2Cave = doodad(n('rock2Cave'), sprites.rock_2, 9, 8, 1);
 export const rock3Cave = doodad(n('rock3Cave'), sprites.rock_3, 6, 8, 1);
-export const rock4Cave = doodad(n('rock4Cave'), sprites.rock_4, 13, 15, 1, mixColliderRounded(-18, -6, 36, 9, 3, false));
-export const rock5Cave = doodad(n('rock5Cave'), sprites.rock_5, 13, 17, 1, mixColliderRounded(-18, -6, 44, 9, 3, false));
-export const rock6Cave = doodad(n('rock6Cave'), sprites.rock_6, 10, 14, 1, mixColliderRounded(-18, -6, 36, 9, 3, false));
-export const rock7Cave = doodad(n('rock7Cave'), sprites.rock_7, 21, 38, 1, mixColliderRounded(-31, -18, 68, 22, 3));
+export const rock4Cave = doodad(n('rock4Cave'), sprites.rock_4, 13, 15, 1,
+	mixColliderRounded(-18, -6, 36, 9, 3, false));
+export const rock5Cave = doodad(n('rock5Cave'), sprites.rock_5, 13, 17, 1,
+	mixColliderRounded(-18, -6, 44, 9, 3, false));
+export const rock6Cave = doodad(n('rock6Cave'), sprites.rock_6, 10, 14, 1,
+	mixColliderRounded(-18, -6, 36, 9, 3, false));
+export const rock7Cave = doodad(n('rock7Cave'), sprites.rock_7, 21, 38, 1,
+	mixColliderRounded(-31, -18, 68, 22, 3));
 
 // water rocks
 

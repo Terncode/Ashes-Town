@@ -2,7 +2,8 @@
 import * as sprites from '../../../generated/sprites';
 import { WATER_FPS } from '../../constants';
 import { EntityFlags } from '../../interfaces/interfaces';
-import { mixLight, mixDraw, mixLightSprite, mixColliderRounded, mixInteract, mixFlags, mixOrder, mixPickable, mixAnimation } from '../mixins';
+import { mixLight, mixDraw, mixLightSprite, mixColliderRounded,
+	mixInteract, mixFlags, mixOrder, mixPickable, mixAnimation } from '../mixins';
 import { registerMix, n } from '../register';
 
 const crystalLight = 0xff5a5aff;

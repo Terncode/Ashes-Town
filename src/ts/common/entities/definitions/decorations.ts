@@ -3,20 +3,34 @@ import { mixAnimation, mixOrder } from '../mixins';
 import { doodad, n, registerMix } from '../register';
 
 //graffiti
-export const graffitiA1 = doodad(n('graffitiA1'), sprites.graffiti_warneverchanges, 0, 34, 0, mixOrder(5));
-export const graffitiA2 = doodad(n('graffitiA2'), sprites.graffiti_counting, 0, 34, 0, mixOrder(5));
-export const graffitiA3 = doodad(n('graffitiA3'), sprites.graffiti_skull, 0, -12, 0, mixOrder(5));
-export const graffitiA4 = doodad(n('graffitiA4'), sprites.graffiti_bringiton, 0, 58, 0, mixOrder(5));
-export const graffitiA5 = doodad(n('graffitiA5'), sprites.graffiti_peacesign, 14, 36, 0, mixOrder(5));
-export const graffitiA6 = doodad(n('graffitiA6'), sprites.graffiti_slavery, 0, 40, 0, mixOrder(5));
-export const graffitiA7 = doodad(n('graffitiA7'), sprites.graffiti_hero, 0, 23, 0, mixOrder(5));
-export const graffitiA8 = doodad(n('graffitiA8'), sprites.graffiti_33, 14, 44, 0, mixOrder(5));
-export const graffitiCafe = doodad(n('graffitiCafe'), sprites.graffiti_cafe, -51, 101, 0, mixOrder(5));
-export const graffitiShop = doodad(n('graffitiShop'), sprites.graffiti_shop, -8, 11, 0, mixOrder(5));
-export const graffitiCybermancy = doodad(n('graffitiCybermancy'), sprites.graffiti_cybermancy, -8, 56, 0, mixOrder(5));
-export const graffitiToys = doodad(n('graffitiToys'), sprites.graffiti_toys, 5, 19, 0, mixOrder(5));
-export const graffitiPayne = doodad(n('graffitiPayne'), sprites.graffiti_payne, 5, 47, 0, mixOrder(5));
-export const graffitiGrippa = doodad(n('graffitiGrippa'), sprites.graffiti_deathgrip, 5, 34, 0, mixOrder(5));
+export const graffitiA1 = doodad(n('graffitiA1'),
+	sprites.graffiti_warneverchanges, 0, 34, 0, mixOrder(5));
+export const graffitiA2 = doodad(n('graffitiA2'),
+	sprites.graffiti_counting, 0, 34, 0, mixOrder(5));
+export const graffitiA3 = doodad(n('graffitiA3'),
+	sprites.graffiti_skull, 0, -12, 0, mixOrder(5));
+export const graffitiA4 = doodad(n('graffitiA4'),
+	sprites.graffiti_bringiton, 0, 58, 0, mixOrder(5));
+export const graffitiA5 = doodad(n('graffitiA5'),
+	sprites.graffiti_peacesign, 14, 36, 0, mixOrder(5));
+export const graffitiA6 = doodad(n('graffitiA6'),
+	sprites.graffiti_slavery, 0, 40, 0, mixOrder(5));
+export const graffitiA7 = doodad(n('graffitiA7'),
+	sprites.graffiti_hero, 0, 23, 0, mixOrder(5));
+export const graffitiA8 = doodad(n('graffitiA8'),
+	sprites.graffiti_33, 14, 44, 0, mixOrder(5));
+export const graffitiCafe = doodad(n('graffitiCafe'),
+	sprites.graffiti_cafe, -51, 101, 0, mixOrder(5));
+export const graffitiShop = doodad(n('graffitiShop'),
+	sprites.graffiti_shop, -8, 11, 0, mixOrder(5));
+export const graffitiCybermancy = doodad(n('graffitiCybermancy'),
+	sprites.graffiti_cybermancy, -8, 56, 0, mixOrder(5));
+export const graffitiToys = doodad(n('graffitiToys'),
+	sprites.graffiti_toys, 5, 19, 0, mixOrder(5));
+export const graffitiPayne = doodad(n('graffitiPayne'),
+	sprites.graffiti_payne, 5, 47, 0, mixOrder(5));
+export const graffitiGrippa = doodad(n('graffitiGrippa'),
+	sprites.graffiti_deathgrip, 5, 34, 0, mixOrder(5));
 
 export const enum ParticleRadiationAnimation {
 	particlesRadiationFrames2 = 0,

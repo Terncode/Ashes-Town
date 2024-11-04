@@ -72,7 +72,9 @@ export const stableDrinkFountainInteract = mixInteract(-7, -27, 19, 33, 1);
 //X collider = 0, 47; long collider = 0, 111
 //Y collider = 23, 24; long collider = 23, 72
 
-//const stableWallCover, stableWallCollider, stableWallSeeThrough = (e: Entity, o: EntityOptions, s: EntityWorldState) => [stableWallCover, stableWallCollider, stableWallSeeThrough].forEach(m => m(e, o, s));
+//const stableWallCover, stableWallCollider, stableWallSeeThrough =
+// (e: Entity, o: EntityOptions, s: EntityWorldState) => [stableWallCover,
+//stableWallCollider, stableWallSeeThrough].forEach(m => m(e, o, s));
 
 
 //horizontal short (-8, 0, 32 + 15, 0)

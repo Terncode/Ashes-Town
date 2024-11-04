@@ -2,7 +2,8 @@ import * as sprites from '../../../generated/sprites';
 import { WHITE } from '../../colors';
 import { EntityFlags } from '../../interfaces/interfaces';
 import { array, repeat } from '../../utils';
-import { mixAnimation, mixLight, mixLightSprite, mixFlags, mixDrawSpider, mixColliderRounded, mixOrder, mixDraw } from '../mixins';
+import { mixAnimation, mixLight, mixLightSprite, mixFlags,
+	mixDrawSpider, mixColliderRounded, mixOrder, mixDraw } from '../mixins';
 import { registerMix, n } from '../register';
 
 export const firefly = registerMix(n('firefly'),
@@ -71,9 +72,14 @@ export const radroach = registerMix(n('radroach'),
 		animations: [radroachStill, radroachWalk, radroachHeadIdle, radroachWingsIdle],
 	}),
 	mixFlags(EntityFlags.Movable | EntityFlags.StaticY));
-export const radroachDeath = registerMix(n('radroachDeath'), mixAnimation(sprites.radroach_death, 12, 12, 17, {repeat: false}), mixFlags(EntityFlags.StaticY));
+export const radroachDeath = registerMix(n('radroachDeath'),
+	mixAnimation(sprites.radroach_death, 12, 12, 17, {repeat: false}),
+	mixFlags(EntityFlags.StaticY));
 
-export const radroachDead = registerMix(n('radroachDead'), mixAnimation(sprites.radroach_death, 12, 12, 17, {animations: [radroachDeadIdle], repeat: false}), mixFlags(EntityFlags.StaticY));
+export const radroachDead = registerMix(n('radroachDead'),
+	mixAnimation(sprites.radroach_death, 12, 12, 17,
+		{animations: [radroachDeadIdle], repeat: false}),
+	mixFlags(EntityFlags.StaticY));
 
 export const radroachXmas = registerMix(n('radroachXmas'),
 	mixAnimation(sprites.radroachXmas, 14, 13, 13, {
@@ -88,7 +94,9 @@ export const enum DogBrightAnimation {
 }
 
 const dogBrightStill = [0];
-const dogBrightIdle = [0, 0, 0, 0, 8, 9, 10, 11, 12, 13, 13, 13, 13, 13, 13, 14, 15, 16, 8, 0, ...repeat(40, 0)];
+const dogBrightIdle = [
+	0, 0, 0, 0, 8, 9, 10, 11, 12, 13, 13,
+	13, 13, 13, 13, 14, 15, 16, 8, 0, ...repeat(40, 0)];
 const dogBrightWalk = [1, 2, 3, 4, 5, 6, 7];
 
 export const dogBright = registerMix(n('dogBright'), mixOrder(-1),

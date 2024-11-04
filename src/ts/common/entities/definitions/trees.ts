@@ -2,9 +2,11 @@ import * as sprites from '../../../generated/sprites';
 import { compact, flatten, times } from 'lodash';
 import { WHITE } from '../../colors';
 import { tileHeight, tileWidth } from '../../constants';
-import { PaletteRenderable, Rect, MixinEntity, Entity, CreateEntityMethod, ServerFlags, EntityFlags } from '../../interfaces/interfaces';
+import { PaletteRenderable, Rect, MixinEntity, Entity,
+	CreateEntityMethod, ServerFlags, EntityFlags } from '../../interfaces/interfaces';
 import { rect } from '../../rect';
-import { mixCover, mixServerFlags, mixMinimap, mixDrawSeasonal, mixOrder, mixFlags, mixColliderRounded, mixLight, mixLightSprite } from '../mixins';
+import { mixCover, mixServerFlags, mixMinimap, mixDrawSeasonal,
+	mixOrder, mixFlags, mixColliderRounded, mixLight, mixLightSprite } from '../mixins';
 import { registerMix, n, doodad } from '../register';
 import { spider } from './critters';
 
@@ -31,12 +33,14 @@ interface TreeParams {
 	crownCollider?: MixinEntity;
 }
 
-type CreateTreeMethod = (x: number, y: number, v: number, hasWeb?: boolean, hasSpider?: boolean) => Entity[];
+type CreateTreeMethod = (x: number, y: number, v: number,
+	hasWeb?: boolean, hasSpider?: boolean) => Entity[];
 
 function createTree(
 	name: string, offsetX: number, offsetY: number, crownOffset: number,
 	{ cover, stumpCollider, trunkCollider, crownCollider, variants }: TreeParams,
-): [CreateTreeMethod, CreateEntityMethod[], (CreateEntityMethod | undefined)[], CreateEntityMethod[]] {
+): [CreateTreeMethod, CreateEntityMethod[],
+	(CreateEntityMethod | undefined)[], CreateEntityMethod[]] {
 	const trunkCover: MixinEntity = base => base.rtBounds.coverBounds = cover;
 	const crownCover = mixCover(cover.x, cover.y - crownOffset, cover.w, cover.h);
 	const crownFlags = mixServerFlags(ServerFlags.TreeCrown);
@@ -45,8 +49,10 @@ function createTree(
 	const stumps = variants.map((v, i) => v.stump && registerMix(n(`${name}-stump-${i}`),
 		mixDrawSeasonal({
 			summer: { sprite: v.stump, dx: offsetX, dy: offsetY, palette: v.palette || 0 },
-			autumn: { sprite: v.stump, dx: offsetX, dy: offsetY, palette: v.paletteAutumn || v.palette || 0 },
-			winter: { sprite: v.stumpWinter || v.stump, dx: offsetX, dy: offsetY, palette: v.paletteWinter || v.palette || 0 },
+			autumn: { sprite: v.stump, dx: offsetX,
+				dy: offsetY, palette: v.paletteAutumn || v.palette || 0 },
+			winter: { sprite: v.stumpWinter || v.stump,
+				dx: offsetX, dy: offsetY, palette: v.paletteWinter || v.palette || 0 },
 		}),
 		stumpCollider,
 		mixOrder(1)));
@@ -54,8 +60,10 @@ function createTree(
 	const stumpsTall = variants.map((v, i) => v.stump && registerMix(n(`${name}-stump-tall-${i}`),
 		mixDrawSeasonal({
 			summer: { sprite: v.stump, dx: offsetX, dy: offsetY, palette: v.palette || 0 },
-			autumn: { sprite: v.stump, dx: offsetX, dy: offsetY, palette: v.paletteAutumn || v.palette || 0 },
-			winter: { sprite: v.stumpWinter || v.stump, dx: offsetX, dy: offsetY, palette: v.paletteWinter || v.palette || 0 },
+			autumn: { sprite: v.stump,
+				dx: offsetX, dy: offsetY, palette: v.paletteAutumn || v.palette || 0 },
+			winter: { sprite: v.stumpWinter || v.stump,
+				dx: offsetX, dy: offsetY, palette: v.paletteWinter || v.palette || 0 },
 		}),
 		trunkCollider,
 		mixOrder(1)));
@@ -63,8 +71,10 @@ function createTree(
 	const trunks = variants.map((v, i) => v.trunk && registerMix(n(`${name}-trunk-${i}`),
 		mixDrawSeasonal({
 			summer: { sprite: v.trunk, dx: offsetX, dy: offsetY, palette: v.palette || 0 },
-			autumn: { sprite: v.trunk, dx: offsetX, dy: offsetY, palette: v.paletteAutumn || v.palette || 0 },
-			winter: { sprite: v.trunkWinter || v.trunk, dx: offsetX, dy: offsetY, palette: v.paletteWinter || v.palette || 0 },
+			autumn: { sprite: v.trunk, dx: offsetX, dy: offsetY,
+				 palette: v.paletteAutumn || v.palette || 0 },
+			winter: { sprite: v.trunkWinter || v.trunk, dx: offsetX, dy: offsetY,
+				palette: v.paletteWinter || v.palette || 0 },
 		}),
 		trunkCover,
 		mixFlags(EntityFlags.SeeThrough),
@@ -72,9 +82,12 @@ function createTree(
 
 	const crowns = variants.map((v, i) => v.crown && registerMix(n(`${name}-crown-${i}`),
 		mixDrawSeasonal({
-			summer: { sprite: v.crown, dx: offsetX, dy: offsetY + crownOffset, palette: v.palette || 0 },
-			autumn: { sprite: v.crown, dx: offsetX, dy: offsetY + crownOffset, palette: v.paletteAutumn || v.palette || 0 },
-			winter: { sprite: v.crownWinter || v.crown || v.crown, dx: offsetX, dy: offsetY + crownOffset,
+			summer: { sprite: v.crown, dx: offsetX, dy: offsetY + crownOffset,
+				 palette: v.palette || 0 },
+			autumn: { sprite: v.crown, dx: offsetX, dy: offsetY + crownOffset,
+				palette: v.paletteAutumn || v.palette || 0 },
+			winter: { sprite: v.crownWinter || v.crown || v.crown,
+				dx: offsetX, dy: offsetY + crownOffset,
 				palette: v.paletteWinter || v.palette || 0 },
 		}),
 		mixFlags(EntityFlags.SeeThrough), mixOrder(3),
@@ -90,7 +103,8 @@ function createTree(
 		spiderHeight: v.spiderHeight,
 	}));
 
-	function tree(x: number, y: number, v?: number, hasWeb?: boolean, hasSpider?: boolean): Entity[] {
+	function tree(x: number, y: number, v?: number,
+		hasWeb?: boolean, hasSpider?: boolean): Entity[] {
 		const { stumpTall, trunk, crown, webX, webY, spiderHeight } = trees[v || 0];
 
 		return compact([
@@ -98,7 +112,8 @@ function createTree(
 			trunk && trunk(x, y),
 			crown && crown(x, y + (crownOffset / tileHeight)),
 			hasWeb ? web(x + (webX! / tileWidth), y + (webY! / tileHeight)) : undefined,
-			hasSpider ? spider(x - 1, y + 0.3, { height: spiderHeight!, time: Math.random() * 100 }) : undefined,
+			hasSpider ? spider(x - 1, y + 0.3,
+				{ height: spiderHeight!, time: Math.random() * 100 }) : undefined,
 		]);
 	}
 
@@ -356,7 +371,9 @@ export const [pine, [pineStump1, pineStump2]] = createTree(n('pine'), 75, 218, 0
 });
 
 
-export const xmasTree = doodad(n('xmasTree'), sprites.xmastree, 68, 179, 0, mixCover(-55, -166, 106, 150), mixColliderRounded(-77, -45, 155, 46, 7), mixLightSprite(sprites.xmastree_lights, 0xecd370ff, 68, 179));
+export const xmasTree = doodad(n('xmasTree'), sprites.xmastree, 68, 179, 0,
+	mixCover(-55, -166, 106, 150), mixColliderRounded(-77, -45, 155, 46, 7),
+	mixLightSprite(sprites.xmastree_lights, 0xecd370ff, 68, 179));
 export const xmasTreeStump = doodad(n('xmasTreeStump'), sprites.xmastree_stump, 17, 5, 0);
 
 export const xmasTreeStable = doodad(n('xmasTreeStable'), sprites.xmastree_stable, 41, 95, 0,
@@ -380,4 +397,5 @@ export const xmasTreeStable = doodad(n('xmasTreeStable'), sprites.xmastree_stabl
 //	mixLight(0xef0, 0, 0, 150, 150)
 //	mixLight(0xef0, 0, 0, 150, 150)
 
-export const xmasTreeStableStump = doodad(n('xmasTreeStableStump'), sprites.xmastree_stable_stump, 10, 5, 0);
+export const xmasTreeStableStump = doodad(n('xmasTreeStableStump'),
+	sprites.xmastree_stable_stump, 10, 5, 0);

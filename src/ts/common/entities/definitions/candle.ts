@@ -1,6 +1,7 @@
 import * as sprites from '../../../generated/sprites';
 import { AnimatedRenderable, EntityFlags, PaletteRenderable } from '../../interfaces/interfaces';
-import { AnimatedRenderable1, mixAnimation, mixColliderRounded, mixFlags, mixInteract, mixLight } from '../mixins';
+import { AnimatedRenderable1, mixAnimation, mixColliderRounded,
+	mixFlags, mixInteract, mixLight } from '../mixins';
 import { doodad, n, registerMix } from '../register';
 
 //large
@@ -63,15 +64,18 @@ export const candleLargeBlackOff = doodad(n('candleLargeBlack-off'),
 	candleLargeCollider);
 
 export const candleLargeWhiteOn = registerMix(n('candleLargeWhite-on'),
-	mixAnimation(candleLargeWhiteSpriteOn, 8, candleLargeDX, candleLargeDY, { lightSprite: candleLargeLightSpriteOn }),
+	mixAnimation(candleLargeWhiteSpriteOn, 8, candleLargeDX, candleLargeDY,
+		{ lightSprite: candleLargeLightSpriteOn }),
 	candleLargeCollider,
 	mixLight(0x926923ff, 0, 10, 200, 200));
 export const candleLargeRedOn = registerMix(n('candleLargeRed-on'),
-	mixAnimation(candleLargeRedSpriteOn, 8, candleLargeDX, candleLargeDY, { lightSprite: candleLargeLightSpriteOn }),
+	mixAnimation(candleLargeRedSpriteOn, 8, candleLargeDX, candleLargeDY,
+		{ lightSprite: candleLargeLightSpriteOn }),
 	candleLargeCollider,
 	mixLight(0x926923ff, 0, 10, 200, 200));
 export const candleLargeBlackOn = registerMix(n('candleLargeBlack-on'),
-	mixAnimation(candleLargeBlackSpriteOn, 8, candleLargeDX, candleLargeDY, { lightSprite: candleLargeLightSpriteOn }),
+	mixAnimation(candleLargeBlackSpriteOn, 8, candleLargeDX, candleLargeDY,
+		{ lightSprite: candleLargeLightSpriteOn }),
 	candleLargeCollider,
 	mixLight(0x926923ff, 0, 10, 200, 200));
 
@@ -163,15 +167,18 @@ export const candleMediumBlackOff = doodad(n('candleMediumBlack-off'),
 	candleMediumCollider);
 
 export const candleMediumWhiteOn = registerMix(n('candleMediumWhite-on'),
-	mixAnimation(candleMediumWhiteSpriteOn, 8, candleMediumDX, candleMediumDY, { lightSprite: candleMediumLightSpriteOn }),
+	mixAnimation(candleMediumWhiteSpriteOn, 8, candleMediumDX, candleMediumDY,
+		{ lightSprite: candleMediumLightSpriteOn }),
 	candleMediumCollider,
 	mixLight(0x926923ff, 0, 10, 150, 150));
 export const candleMediumRedOn = registerMix(n('candleMediumRed-on'),
-	mixAnimation(candleMediumRedSpriteOn, 8, candleMediumDX, candleMediumDY, { lightSprite: candleMediumLightSpriteOn }),
+	mixAnimation(candleMediumRedSpriteOn, 8, candleMediumDX, candleMediumDY,
+		{ lightSprite: candleMediumLightSpriteOn }),
 	candleMediumCollider,
 	mixLight(0x926923ff, 0, 10, 150, 150));
 export const candleMediumBlackOn = registerMix(n('candleMediumBlack-on'),
-	mixAnimation(candleMediumBlackSpriteOn, 8, candleMediumDX, candleMediumDY, { lightSprite: candleMediumLightSpriteOn }),
+	mixAnimation(candleMediumBlackSpriteOn, 8, candleMediumDX, candleMediumDY,
+		{ lightSprite: candleMediumLightSpriteOn }),
 	candleMediumCollider,
 	mixLight(0x926923ff, 0, 10, 150, 150));
 
@@ -251,19 +258,25 @@ const candleSmallBlackSpriteOn: AnimatedRenderable = {
 	palette: candleSmallBlackSprites.palette,
 };
 
-export const candleSmallWhiteOff = doodad(n('candleSmallWhite-off'), candleSmallWhiteSpriteOff, candleSmallDX, candleSmallDY, 0,);
-export const candleSmallRedOff = doodad(n('candleSmallRed-off'), candleSmallRedSpriteOff, candleSmallDX, candleSmallDY, 0,
+export const candleSmallWhiteOff = doodad(n('candleSmallWhite-off'),
+	candleSmallWhiteSpriteOff, candleSmallDX, candleSmallDY, 0,);
+export const candleSmallRedOff = doodad(n('candleSmallRed-off'),
+	candleSmallRedSpriteOff, candleSmallDX, candleSmallDY, 0,
 	mixInteract(-9, -18, 17, 19, 2));
-export const candleSmallBlackOff = doodad(n('candleSmallBlack-off'), candleSmallBlackSpriteOff, candleSmallDX, candleSmallDY, 0,);
+export const candleSmallBlackOff = doodad(n('candleSmallBlack-off'),
+	candleSmallBlackSpriteOff, candleSmallDX, candleSmallDY, 0,);
 
 export const candleSmallWhiteOn = registerMix(n('candleSmallWhite-on'),
-	mixAnimation(candleSmallWhiteSpriteOn, 8, candleSmallDX, candleSmallDY, { lightSprite: candleSmallLightSpriteOn }),
+	mixAnimation(candleSmallWhiteSpriteOn, 8, candleSmallDX, candleSmallDY,
+		{ lightSprite: candleSmallLightSpriteOn }),
 	mixLight(0x926923ff, 0, 10, 100, 100));
 export const candleSmallRedOn = registerMix(n('candleSmallRed-on'),
-	mixAnimation(candleSmallRedSpriteOn, 8, candleSmallDX, candleSmallDY, { lightSprite: candleSmallLightSpriteOn }),
+	mixAnimation(candleSmallRedSpriteOn, 8, candleSmallDX, candleSmallDY,
+		{ lightSprite: candleSmallLightSpriteOn }),
 	mixLight(0x926923ff, 0, 10, 100, 100));
 export const candleSmallBlackOn = registerMix(n('candleSmallBlack-on'),
-	mixAnimation(candleSmallBlackSpriteOn, 8, candleSmallDX, candleSmallDY, { lightSprite: candleSmallLightSpriteOn }),
+	mixAnimation(candleSmallBlackSpriteOn, 8, candleSmallDX, candleSmallDY,
+		{ lightSprite: candleSmallLightSpriteOn }),
 	mixLight(0x926923ff, 0, 10, 100, 100));
 
 export const candleSmallWhite = registerMix(n('candleSmallWhite'),

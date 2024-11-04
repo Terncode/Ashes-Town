@@ -31,19 +31,26 @@ export const fog = registerMix(n('fog'),
 export const canada = registerMix(n('canada'), mixAnimation(sprites.afookenleaf, 12, 4, 72));
 export const canada2 = registerMix(n('canada2'), mixAnimation(sprites.afookenleaf2, 12, 4, 72));
 
-export const snowflake1 = doodad(n('snowflake1'), sprites.snow_snowflake1, 0, 200, 0, mixFlags(EntityFlags.StaticY));
-export const snowflake2 = doodad(n('snowflake2'), sprites.snow_snowflake2, 0, 200, 0, mixFlags(EntityFlags.StaticY));
-export const snowflake3 = doodad(n('snowflake3'), sprites.snow_snowflake3, 0, 200, 0, mixFlags(EntityFlags.StaticY));
+export const snowflake1 = doodad(n('snowflake1'), sprites.snow_snowflake1, 0, 200, 0,
+	mixFlags(EntityFlags.StaticY));
+export const snowflake2 = doodad(n('snowflake2'), sprites.snow_snowflake2, 0, 200, 0,
+	mixFlags(EntityFlags.StaticY));
+export const snowflake3 = doodad(n('snowflake3'), sprites.snow_snowflake3, 0, 200, 0,
+	mixFlags(EntityFlags.StaticY));
 
-export const snowflakeGroup1 = doodad(n('snowflake-group1'), sprites.snow_snowflakeGroup1, 0, 200, 0, mixFlags(EntityFlags.StaticY));
-// export const snowflakeGroup2 = doodad(n('snowflake-group2'), sprites.snow_snowflakeGroup2, 0, 200, 0, mixFlags(EntityFlags.StaticY));
-// export const snowflakeGroup3 = doodad(n('snowflake-group3'), sprites.snow_snowflakeGroup3, 0, 200, 0, mixFlags(EntityFlags.StaticY));
+export const snowflakeGroup1 = doodad(n('snowflake-group1'),
+	sprites.snow_snowflakeGroup1, 0, 200, 0, mixFlags(EntityFlags.StaticY));
+// export const snowflakeGroup2 = doodad(n('snowflake-group2'),
+	//sprites.snow_snowflakeGroup2, 0, 200, 0, mixFlags(EntityFlags.StaticY));
+// export const snowflakeGroup3 = doodad(n('snowflake-group3'),
+	//sprites.snow_snowflakeGroup3, 0, 200, 0, mixFlags(EntityFlags.StaticY));
 
 // clouds
 
 const cloudSprite = sprites.cloud.shadow;
 
 export const cloud = registerMix(n('cloud'),
-	mixDrawShadow(sprites.cloud, Math.floor(cloudSprite.w / 2), cloudSprite.h, CLOUD_SHADOW_COLOR),
+	mixDrawShadow(sprites.cloud, Math.floor(cloudSprite.w / 2),
+		cloudSprite.h, CLOUD_SHADOW_COLOR),
 	mixFlags(EntityFlags.StaticY | EntityFlags.Decal | EntityFlags.Movable));
 
