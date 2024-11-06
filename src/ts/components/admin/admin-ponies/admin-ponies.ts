@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { isEqual, debounce } from 'lodash';
 import { AdminModel } from '../../services/adminModel';
-import { faSync, faFilter, faTrash, faComment, faSpinner } from '../../../client/icons';
+import { faSync, faFilter, faTrash, faComment, faSpinner, faMagnifyingGlass } from '../../../client/icons';
 import { cloneDeep, delay } from '../../../common/utils';
 import { BsModalService } from 'ngx-bootstrap/modal';
 import { customConfirm } from '../../../client/popups/confirm';
@@ -14,6 +13,8 @@ let query: SearchQuery = {
 	page: 1,
 	search: '',
 };
+let totalItems = 0;
+let loading = false;
 
 @Component({
 	selector: 'admin-ponies',
@@ -26,17 +27,17 @@ export class AdminPonies implements OnInit {
 	readonly spinnerIcon = faSpinner;
 	readonly trashIcon = faTrash;
 	readonly commentIcon = faComment;
+	readonly searchIcon = faMagnifyingGlass;
 	items?: string[];
 	itemsPerPage = 20;
 	query: SearchQuery = cloneDeep(query);
-	loading = false;
-	private lastQuery: SearchQuery = cloneDeep(query);
-	private totalCount?: number;
-	private execSearch = debounce(() => this.fetchPonies(false), 1000);
 	constructor(private model: AdminModel, private modalService: BsModalService) {
 	}
+	get loading() {
+		return loading;
+	}
 	get totalItems() {
-		return this.totalCount === undefined ? this.model.counts.characters : this.totalCount;
+		return totalItems;
 	}
 	get search() {
 		return query.search;
@@ -44,7 +45,6 @@ export class AdminPonies implements OnInit {
 	set search(value: string | undefined) {
 		if (query.search !== value) {
 			query.search = value || '';
-			this.execSearch();
 		}
 	}
 	get orderBy() {
@@ -53,7 +53,7 @@ export class AdminPonies implements OnInit {
 	set orderBy(value: string | undefined) {
 		if (query.sort !== value) {
 			query.sort = value;
-			this.execSearch();
+			this.fetchPonies();
 		}
 	}
 	get currentPage() {
@@ -62,17 +62,15 @@ export class AdminPonies implements OnInit {
 	set currentPage(value) {
 		if (currentPage !== value) {
 			currentPage = value;
-			this.fetchPonies(isEqual(this.lastQuery, query));
+			this.fetchPonies();
 		}
 	}
 	ngOnInit() {
-		if (this.model.connected) {
-			this.fetchPonies(false);
-		}
 		query.sort = '-lastUsed';
 	}
 	refresh() {
-		this.fetchPonies(false);
+		if (loading) return;
+		this.fetchPonies();
 	}
 	async remove(pony: Character) {
 		if (await customConfirm(this.modalService, `Are you sure that you want to remove ${pony.name}[${pony._id}]?`)) {
@@ -81,25 +79,22 @@ export class AdminPonies implements OnInit {
 				.then(() => this.refresh());
 		}
 	}
-	private fetchPonies(skipTotalCount: boolean) {
+	private fetchPonies() {
 		const thisQuery = cloneDeep(query);
-		this.lastQuery = cloneDeep(query);
-		this.loading = true;
+		loading = true;
 
 		thisQuery.search = thisQuery.search && thisQuery.search.trim();
-		thisQuery.page = this.currentPage - 1, skipTotalCount;
+		thisQuery.page = this.currentPage - 1;
 		this.model.findPonies(thisQuery)
 			.then(result => {
 				if (result) {
-					if (!skipTotalCount) {
-						this.totalCount = result.total;
-					}
+					totalItems = result.total;
 
 					this.items = result.items;
 				} else {
 					this.items = [];
 				}
 			})
-			.finally(() => this.loading = false);
+			.finally(() => loading = false);
 	}
 }

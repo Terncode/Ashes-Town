@@ -33,6 +33,8 @@ export class AdminAccountsList implements OnInit, OnDestroy {
 
 	@Input() set list(value: string[]) {
 		this._list = value;
+		this.filteredList = [];
+		this._filter = '';
 		this.update();
 	}
 

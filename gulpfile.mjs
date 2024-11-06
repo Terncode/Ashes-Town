@@ -676,6 +676,7 @@ export const admin = adminTask;
 export const build = buildTask;
 export const buildNew = buildTaskNew;
 export const dev = devTask;
+export const icn = icons;
 export const sprites = buildSpritesTask;
 //export const test = watchTestsTask;
 export const changelog = changelogTask;

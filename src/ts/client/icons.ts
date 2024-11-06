@@ -141,6 +141,7 @@ export {
 	faBezierCurve,
 	faBolt,
 	faMapLocation,
+	faMagnifyingGlass,
 	faMagnifyingGlassPlus,
 	faMagnifyingGlassMinus,
 	faSkull,

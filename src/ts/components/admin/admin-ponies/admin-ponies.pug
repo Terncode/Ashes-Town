@@ -5,17 +5,24 @@ ng-template(#searchTooltip)
 		div orphan #[em - list orphaned ponies]
 
 .form-horizontal
-	input.form-control.form-control-sm.admin-search(type="search" placeholder="search" [(ngModel)]="search")
-	.btn-group.btn-group-sm.ml-1
-		button.btn.btn-default((click)="refresh()")
-			fa-icon([icon]="syncIcon" size="lg")
+	.d-block.d-sm-flex
+		.d-block
+			.input-group
+				input.form-control.form-control-sm.admin-search(
+						type="search" placeholder="search" [(ngModel)]="search"
+						style="width:250px" [disabled]="loading" (keyup.enter)="refresh()")
+				.input-group-append
+					button.btn.btn-outline-secondary(
+							type="button" (click)="refresh()" [disabled]="loading")
+						| Search 
+						fa-icon([icon]="searchIcon" size="lg")
 
 	label.mx-2
 		| order by:
 	.btn-group.btn-group-sm(btnRadioGroup [(ngModel)]="orderBy")
-		button.btn(btnRadio="" [btnHighlight]="!orderBy")
+		button.btn(btnRadio="" [btnHighlight]="!orderBy" [disabled]="loading")
 			| created
-		button.btn(btnRadio="-lastUsed" [btnHighlight]="orderBy === '-lastUsed'")
+		button.btn(btnRadio="-lastUsed" [btnHighlight]="orderBy === '-lastUsed'" [disabled]="loading")
 			| last used
 
 	.pl-1([tooltip]="searchTooltip" placement="bottom" containerClass="tooltip-pre" style="width: 280px;")
@@ -30,6 +37,7 @@ ng-template(#searchTooltip)
 	strong.text-muted.mr-3(style="margin-top: 6px")
 		| {{totalItems > 900000000 ? '---' : totalItems}}
 	pagination(
+		[disabled]="loading"
 		[totalItems]="totalItems" [itemsPerPage]="itemsPerPage" [(ngModel)]="currentPage" [maxSize]="15"
 		[directionLinks]="false" [boundaryLinks]="true")
 

@@ -6,22 +6,33 @@ ng-template(#searchTooltip)
 		div server:&lt;server&gt; #[em - server]
 		div map:&lt;map&gt; #[em - map]
 		
-.d-block.d-sm-flex.justify-content-between.align-items-center
-	.form-inline
-		.from-block.pb-4
-			input.form-control(
-				type="search" placeholder="search" [(ngModel)]="search")
-			small.form-text.text-muted([tooltip]="searchTooltip" placement="bottom" containerClass="tooltip-pre" style="position: absolute; width: 300px;")
-				fa-icon.mr-1([icon]="filterIcon")
-				| filters
-	div.w-100
-		button.btn.btn-sm.ml-1.btn-default((click)="refresh(true)" [btnHighlight]="refreshing" title="Refresh")
-			fa-icon([icon]="refreshIcon" size="lg")
+
+.d-block.d-sm-flex
+	.d-block
+		.input-group
+			input.form-control.form-control-sm.admin-search(
+					(keyup.enter)="refresh(true)"
+					style="width:250px" type="search" placeholder="search" 
+					[(ngModel)]="search" [disabled]="loading")
+			.input-group-append
+				button.btn.btn-outline-secondary(
+						type="button" (click)="refresh(true)" [disabled]="loading")
+					| Search 
+					fa-icon([icon]="searchIcon" size="lg")
+	.btn-group.btn-group-sm.ml-1
 		button.btn.btn-sm.ml-1(*ngIf="!account" (click)="toggleNotifications()" [btnHighlight]="notifications" title="Toggle notifications")
 			fa-icon([icon]="bellIcon" size="lg")
-	strong.text-muted.mr-3(style="margin-top: 6px")
-		| {{totalItems === 99999999 ? '' : totalItems}}
+.d-block.d-sm-flex.justify-content-between.align-items-start
+	.pl-1([tooltip]="searchTooltip" placement="bottom" containerClass="tooltip-pre" style="width: 280px;")
+		small.text-muted
+			fa-icon.mr-1([icon]="filterIcon")
+			| filters
+	.d-block.d-sm-flex.mt-2
+		fa-icon.text-muted.mr-3(*ngIf="loading" [icon]="spinnerIcon" [spin]="true" size="2x" style="margin-top: 3px")
+		strong.text-muted.mr-3(style="margin-top: 6px")
+			| {{totalItems === 99999999 ? '' : totalItems}}
 	pagination(
+		[disabled]="loading"
 		[totalItems]="totalItems" [itemsPerPage]="itemsPerPage" [maxSize]="15" [(ngModel)]="currentPage"
 		[directionLinks]="true" [boundaryLinks]="false")
 

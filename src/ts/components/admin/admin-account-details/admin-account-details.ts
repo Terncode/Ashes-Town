@@ -169,6 +169,9 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 			this.ignoresLimits.set(this.id, value);
 		}
 	}
+	get duplicatesCount() {
+		return this.duplicates ? this.duplicates.length : '?';
+	}
 	get ignoredByLimit() {
 		return (this.id && this.ignoredByLimits.has(this.id)) ? this.ignoredByLimits.get(this.id)! : defaultLimit;
 	}
@@ -205,6 +208,28 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 		this.accountSubscription && this.accountSubscription.unsubscribe();
 		this.originsSubscription && this.originsSubscription.unsubscribe();
 	}
+	refreshDuplicate() {
+		const account = this.account;
+
+		if (account && !this.loadingDuplicates) {
+			const id = account._id;
+			this.loadingDuplicates = true;
+			this.model.getAllDuplicates(id)
+				.then(duplicates => {
+					if (duplicates) {
+						if (id === this.account?._id) {
+							this.ponyNames = uniq(flatten(duplicates.map(d => (d.ponies || [])
+								.map(x => x.toLowerCase()))));
+							this.duplicates = duplicates;
+							this.loadingDuplicates = false;
+						}
+					}
+				}).finally(() => {
+					this.loadingDuplicates = false;
+				});
+		}
+	}
+
 	refresh = () => {
 		const account = this.account;
 
@@ -216,8 +241,6 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 		this.support = undefined;
 		this.invites = undefined;
 		this.accountObject = undefined;
-		this.loadingDuplicates = false;
-
 		this.authsSubscription && this.authsSubscription.unsubscribe();
 		this.authsSubscription = undefined;
 
@@ -240,16 +263,6 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 			account.ignoresLimit = account.ignoresLimit || 10;
 			account.duplicatesLimit = account.duplicatesLimit || 10;
 
-			this.loadingDuplicates = true;
-			this.model.getAllDuplicates(account._id)
-				.then(duplicates => {
-					if (duplicates) {
-						this.ponyNames = uniq(flatten(duplicates.map(d => (d.ponies || []).map(x => x.toLowerCase()))));
-						this.duplicates = duplicates;
-						this.loadingDuplicates = false;
-					}
-				});
-
 			this.model.getAccount(account._id)
 				.then(account => this.accountObject = account);
 
@@ -261,7 +274,6 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 			this.originsSubscription = this.model.accountOrigins
 				.subscribe(account._id, origins => this.origins = origins || []);
 		} else {
-			this.duplicates = [];
 			this.ignores = [];
 			this.ignoredBy = [];
 		}
@@ -888,7 +900,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 		this.account = account;
 
 		if (!theSame) {
-			this.duplicates = [];
+			this.duplicates = undefined;
 			this.ponyNames = [];
 			this.ignores = [];
 			this.ignoredBy = [];

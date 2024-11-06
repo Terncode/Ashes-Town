@@ -1,8 +1,8 @@
-import { Component, OnInit, TemplateRef, ViewChild } from '@angular/core';
+import { Component, TemplateRef, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
-import { debounce } from 'lodash';
 import { AdminModel } from '../../services/adminModel';
-import { faSync, faComment, faFilter, faEraser, faSpinner } from '../../../client/icons';
+import { faSync, faComment, faFilter, faEraser, faSpinner,
+	faMagnifyingGlass } from '../../../client/icons';
 import { customPrompt } from '../../../client/popups/prompt';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { Account } from '../../../common/interfaces/dbInterfaces';
@@ -10,20 +10,24 @@ import { sumArray } from '../../../common/utils';
 import { isModTab } from '../../../common/admin/adminUtils';
 import { PropertyKey } from '../admin-duplicate-modal/admin-duplicate-modal';
 
-let autoRefresh = false;
 let showOnly = 'all';
 let search = '';
 let currentPage = 1;
 let not = false;
+let loading = false;
+let totalItems = 0;
+let itemsOnPageIds: string[] = [];
+
 
 @Component({
 	selector: 'admin-accounts',
 	templateUrl: 'admin-accounts.pug',
 })
-export class AdminAccounts implements OnInit {
+export class AdminAccounts {
 	@ViewChild('duplicateModal', { static: true }) duplicateModal!: TemplateRef<any>;
 	modalRef?: BsModalRef;
 	readonly syncIcon = faSync;
+	readonly searchIcon = faMagnifyingGlass;
 	readonly filterIcon = faFilter;
 	readonly commentIcon = faComment;
 	readonly eraserIcon = faEraser;
@@ -36,10 +40,8 @@ export class AdminAccounts implements OnInit {
 		'notes',
 		'supporters',
 	];
-	totalItems = 99999999;
-	itemsOnPageIds: string[] = [];
+
 	itemsPerPage = 20;
-	loading = false;
 	private expanded = new Set<string>();
 	constructor(public model: AdminModel, private router: Router, private modalService: BsModalService) {
 	}
@@ -61,11 +63,11 @@ export class AdminAccounts implements OnInit {
 			this.refresh();
 		}
 	}
-	get autoRefresh() {
-		return autoRefresh;
+	get totalItems() {
+		return totalItems;
 	}
-	set autoRefresh(value) {
-		autoRefresh = value;
+	get itemsOnPageIds() {
+		return itemsOnPageIds;
 	}
 	get currentPage() {
 		return currentPage;
@@ -82,10 +84,8 @@ export class AdminAccounts implements OnInit {
 	set search(value) {
 		if (search !== value) {
 			search = value;
-			this.execSearch();
 		}
 	}
-	private execSearch = debounce(() => this.refresh(), 500);
 	get duplicateEntries() {
 		return this.model.duplicateEntries;
 	}
@@ -107,12 +107,12 @@ export class AdminAccounts implements OnInit {
 	expand(account: Account) {
 		this.expanded.add(account._id);
 	}
-	ngOnInit() {
-		this.model.accountPromise
-			.then(() => this.refresh());
+	get loading() {
+		return loading;
 	}
 	refresh(force = false) {
-		this.loading = true;
+		if (loading) return;
+		loading = true;
 		this.model.findAccounts({
 			search: this.search.trim(),
 			not: this.not,
@@ -122,10 +122,11 @@ export class AdminAccounts implements OnInit {
 			force,
 		}).then(result => {
 			if (result && result.page === (this.currentPage - 1)) {
-				this.totalItems = result.total;
-				this.itemsOnPageIds = result.items;
-				this.loading = false;
+				totalItems = result.total;
+				itemsOnPageIds = result.items;
 			}
+		}).finally(() => {
+			loading = false;
 		});
 	}
 	async createAccount() {

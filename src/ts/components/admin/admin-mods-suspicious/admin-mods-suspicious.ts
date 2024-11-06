@@ -1,7 +1,8 @@
-import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, Output } from '@angular/core';
 import { AdminModel } from '../../services/adminModel';
-import { faBell, faClone, faComment, faFilter, faSync, faTrash } from '../../../client/icons';
-import { NMMEvent, ChatEvent, SuspiciousMessage, IAccount, Account } from '../../../common/interfaces/dbInterfaces';
+import { faBell, faClone, faComment, faFilter, faMagnifyingGlass, faSpinner, faSync, faTrash } from '../../../client/icons';
+import { NMMEvent, ChatEvent, SuspiciousMessage,
+	IAccount, Account } from '../../../common/interfaces/dbInterfaces';
 import { debounce, escapeRegExp } from 'lodash';
 import { Pagination, SERVER_LABELS } from '../../../common/interfaces/adminInterfaces';
 import { Subscription } from '../../../common/interfaces/interfaces';
@@ -13,23 +14,28 @@ import { customConfirm } from '../../../client/popups/confirm';
 let search = '';
 const itemsPerPage = 20;
 const itemsPerPageWhenAcc = 5;
+let globalLoading = false;
+let globalCurrentPage = 1;
 
 @Component({
 	selector: 'admin-mods-suspicious',
 	templateUrl: 'admin-mods-suspicious.pug',
 })
-export class AdminModsSuspicious implements OnInit, OnDestroy {
+export class AdminModsSuspicious implements OnDestroy {
 	@Output() addChatOut = new EventEmitter<ChatEvent<SuspiciousMessage>>();
 	@Output() showChat = new EventEmitter<ChatEvent<SuspiciousMessage>>();
 	@Output() addChat = new EventEmitter<ChatEvent<SuspiciousMessage>>();
 	@Input() showChatActions!: boolean;
 	readonly bellIcon = faBell;
 	readonly filterIcon = faFilter;
+	readonly spinnerIcon = faSpinner;
+	readonly searchIcon = faMagnifyingGlass;
 	readonly duplicateIcon = faClone;
 	readonly refreshIcon = faSync;
 	readonly trashIcon = faTrash;
 	readonly commentIcon = faComment;
-	refreshing = false;
+	_loading = false;
+	_search = '';
 	private _currentPage = 1;
 	private _account: IAccount | undefined;
 	private response: Pagination<string> & { search: string, account: string } = {
@@ -45,6 +51,11 @@ export class AdminModsSuspicious implements OnInit, OnDestroy {
 
 	onMessage = (message: SuspiciousMessage | undefined) => {
 		if (!message) return;
+		if (this.account) {
+			if (this._account?._id !== message.account) {
+				return;
+			}
+		}
 		let canAdd = false;
 		const s = this.response.search;
 
@@ -102,13 +113,6 @@ export class AdminModsSuspicious implements OnInit, OnDestroy {
 	ngOnDestroy () {
 		this.subscription?.unsubscribe();
 	}
-	ngOnInit() {
-		this.model.accountPromise
-			.then(() => {
-				this.refresh();
-				this.subscription = this.model.newSuspicious.subscribe('', this.onMessage);
-			});
-	}
 	serverLabel(e: NMMEvent) {
 		return SERVER_LABELS[e.server] || 'badge-none';
 	}
@@ -131,6 +135,9 @@ export class AdminModsSuspicious implements OnInit, OnDestroy {
 	}
 	onAddChat(event: SuspiciousMessage, account: Account | undefined) {
 		this.addChat.emit({ event, account });
+	}
+	get loading() {
+		return this.account ? this._loading : globalLoading;
 	}
 	get search() {
 		return search;
@@ -157,16 +164,22 @@ export class AdminModsSuspicious implements OnInit, OnDestroy {
 	private execSearch = debounce(() => this.refresh(), 500);
 
 	refresh(force = false) {
-		if (!force && (this.refreshing || (this.response.page - 1 === this._currentPage && this.response.search === search))) {
+		if (!force && (this.loading || (this.response.page - 1 === this._currentPage && this.response.search === search))) {
 			return;
 		}
 		const actualSearch = search;
-		this.refreshing = true;
+		if (this._account) {
+			this._loading = true;
+		} else {
+			globalLoading = true;
+		}
 		const accountId = this.account ? this.account._id : '';
+		let local = !!this.account;
+
 		this.model.findSuspicious({
 			itemsPerPage: this.itemsPerPage,
 			account: accountId,
-			page: this._currentPage - 1,
+			page: this.account ? this._currentPage - 1 : globalCurrentPage - 1,
 			search: actualSearch,
 		}).then(async e => {
 			// TODO: Maybe just give sus message as return instead of id since those are not updated
@@ -186,7 +199,11 @@ export class AdminModsSuspicious implements OnInit, OnDestroy {
 				this.sort();
 			}
 		}).finally(() => {
-			this.refreshing = false;
+			if (local) {
+				this._loading = false;
+			} else {
+				globalLoading = false;
+			}
 		});
 	}
 	set currentPage(value: number) {

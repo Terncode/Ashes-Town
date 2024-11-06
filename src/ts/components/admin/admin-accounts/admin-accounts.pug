@@ -26,24 +26,30 @@ ng-template(#searchTooltip)
 		div spam/swering/timeouts/limits:&lt;number&gt;
 
 .d-block.d-sm-flex
-	input.form-control.form-control-sm.admin-search(type="search" placeholder="search" [(ngModel)]="search")
-	.btn-group.btn-group-sm.ml-1
-		button.btn.btn-default((click)="refresh(true)")
-			fa-icon([icon]="syncIcon" size="lg")
-		button.btn(btnCheckbox [(ngModel)]="autoRefresh" [btnHighlight]="autoRefresh")
-			| auto
+	.d-block
+		.input-group
+			input.form-control.form-control-sm.admin-search(
+					(keyup.enter)="refresh(true)"
+					style="width:250px" type="search" placeholder="search" 
+					[(ngModel)]="search" [disabled]="loading")
+			.input-group-append
+				button.btn.btn-outline-secondary(
+						type="button" (click)="refresh(true)" [disabled]="loading")
+					| Search 
+					fa-icon([icon]="searchIcon" size="lg")
 	.btn-group.btn-group-sm.ml-1
 		button.btn.btn-sm.btn-danger(
 			*ngIf="duplicateEntries?.data.length"
 			(click)="duplicateOpen()"
 			placement="bottom")
 			| Duplicates ({{duplicateEntriesCount}})
-		button.btn.btn-sm.btn-danger((click)="refreshDuplicates()" title="Refresh duplicates")
+		button.btn.btn-sm.btn-danger((click)="refreshDuplicates()" title="Refresh duplicates" [disabled]="loading")
 			fa-icon([icon]="syncIcon" size="lg")
 	.btn-group.btn-group-sm.ml-1(btnRadioGroup [(ngModel)]="showOnly")
-		button.btn(*ngFor="let f of filters" [btnRadio]="f" [btnHighlight]="showOnly === f") {{f}}
-	button.btn.btn-sm.ml-1((click)="not = !not" [btnHighlight]="not") not
-	button.btn.btn-sm.btn-default.ml-2((click)="createAccount()") create account
+		button.btn(*ngFor="let f of filters" [btnRadio]="f" [btnHighlight]="showOnly === f"
+		 [disabled]="loading") {{f}}
+	button.btn.btn-sm.ml-1((click)="not = !not" [btnHighlight]="not" [disabled]="loading") not
+	button.btn.btn-sm.btn-default.ml-2((click)="createAccount()" [disabled]="loading") create account
 
 .d-block.d-sm-flex.justify-content-between.align-items-start
 	.pl-1([tooltip]="searchTooltip" placement="bottom" containerClass="tooltip-pre" style="width: 280px;")
@@ -55,6 +61,7 @@ ng-template(#searchTooltip)
 		strong.text-muted.mr-3(style="margin-top: 6px")
 			| {{totalItems === 99999999 ? '' : totalItems}}
 		pagination(
+			[disabled]="loading"
 			[totalItems]="totalItems" [itemsPerPage]="itemsPerPage" [(ngModel)]="currentPage"
 			[maxSize]="7" [directionLinks]="true" [boundaryLinks]="true")
 
