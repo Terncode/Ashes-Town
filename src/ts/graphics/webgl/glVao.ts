@@ -64,7 +64,7 @@ class VAONative implements VAO {
 	}
 	dispose() {
 		this.ext.deleteVertexArrayOES(this.handle);
-		this.handle = {};
+		this.handle = {} as any;
 	}
 	update(attributes: VAOAttributes[], elements: WebGLBuffer | null, elementsType?: number) {
 		this.bind();
