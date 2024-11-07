@@ -208,7 +208,7 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	async report(accountId: string, reason: string) {
 		const account = await findAccount(accountId);
 		if (account) {
-			createReporter(this.server, this.account.id).mod.report(account, reason);
+			createReporter(this.server, account.id).mod.report(this.account, reason);
 		}
 	}
 	@Method({ promise: true })

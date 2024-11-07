@@ -175,7 +175,7 @@ ng-template(#alertModal)
 					button.btn.btn-success.btn-sm.ml-2.d-block.w-100((click)="kick()") Kick
 			a.dropdown-item((click)="$event.stopPropagation()")
 				ng-template([ngIf]="reportMessage === undefined")
-					button.btn.btn-success.btn-sm((click)="reportMessage = ''")| report
+					button.btn.btn-success.btn-sm((click)="reportMessage = ''")| Report
 				ng-template([ngIf]="reportMessage !== undefined")
 					textarea(placeholder="Reason" [(ngModel)]="reportMessage") 
 					button.btn.btn-success.btn-sm.ml-2.d-block.w-100((click)="report()") Report
