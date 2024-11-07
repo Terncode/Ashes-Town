@@ -363,8 +363,8 @@ export interface FindAccountQuery extends SearchQuery {
 	not: boolean;
 }
 
-export interface FindSuspiciousQuery extends SearchQuery {
-	account?: string;
+export interface SearchQueryWithAccount<ID> extends SearchQuery {
+	account?: ID;
 }
 
 

@@ -9,7 +9,8 @@ import {
 	FindAccountQuery, ClearOrignsOptions, ModelTypes, Stats,
 	CharacterState, CharacterStateEx, AuditLogAction,
 	SearchQuery,
-	ChatLogSearchQuery
+	ChatLogSearchQuery,
+	SearchQueryWithAccount
 } from '../common/interfaces/adminInterfaces';
 import { TokenData } from './serverInterfaces';
 import { createDeferSubscription, toAccountData, toPonyObjectAdmin } from './serverUtils';
@@ -53,6 +54,8 @@ import { IAdminServerActions } from '../common/interfaces/apisInterfaces';
 import { IAccount, UpdateOrigin, ICharacter, PonyCreator, AuthUpdate, AccountUpdate, AccountOrigins, OriginInfo } from '../common/interfaces/dbInterfaces';
 import { ServerConfig, Settings, GameServerSettings } from '../common/interfaces/settingsInterfaces';
 import { SubscriptionLike } from 'rxjs';
+import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 
 @Socket({
 	id: 'admin',
@@ -353,8 +356,15 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 		return await findPonies(query);
 	}
 	@Method({ promise: true })
-	async findSuspicious(query: SearchQuery) {
-		return await findSuspicious(query);
+	async findSuspicious(query: SearchQueryWithAccount<string>) {
+		const queryObjectAccount:SearchQueryWithAccount<ObjectId> = {
+			search: query.search,
+			page: query.page,
+			itemsPerPage: query.itemsPerPage,
+			sort: query.sort,
+			account: query.account ? new Types.ObjectId(query.account) : undefined,
+		};
+		return await findSuspicious(queryObjectAccount);
 	}
 	@Method({ promise: true })
 	async createPony(account: string, name: string, info: string) {

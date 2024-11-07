@@ -10,16 +10,28 @@ export abstract class DBSearcher<A> {
 		throw new Error('Method not implemented');
 	}
 	protected async performSearch(query: FilterQuery<A>): Promise<DBQueryResults<A>> {
-		const total = await this.model.countDocuments(query);
-		const items = await this.model.find(query, this.fields)
-			.limit(this.itemsPerPage)
-			.sort(this.sort || 'createdAt')
-			.skip(this.page * this.itemsPerPage)
-			.lean()
-			.exec() as A[];
-
+		const result = await this.model.aggregate([
+			{ $match: query },
+			{
+			  $facet: {
+					totalCount: [{ $count: 'count' }],
+					items: [
+				  { $sort: this.sort ? { [this.sort]: 1 } : { createdAt: 1 } },
+				  { $skip: this.page * this.itemsPerPage },
+				  { $limit: this.itemsPerPage },
+				  { $project: this.fields ? this.fields.split(' ').reduce((any, field) => {
+							(any as any)[field] = 1;
+							return any;
+				  }, {}) : {} }
+					]
+			  }
+			}
+		  ]).exec();
+		const total = result[0].totalCount[0] ? result[0].totalCount[0].count : 0;
+		const items = result[0].items as A[];
 		const actualItems: A[] = [];
 		this.addManyToResults(items, item => actualItems.push(item));
+
 		return { items, total, page: this.page, itemsPerPage: this.itemsPerPage };
 	}
 	protected async runWithPrefix(prefix: string, action: (phrase: string) => Promise<DBQueryResults<A>>) {

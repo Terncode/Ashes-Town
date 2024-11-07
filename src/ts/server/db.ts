@@ -126,7 +126,6 @@ accountSchema.virtual('characters', {
 	localField: '_id',
 	foreignField: 'account',
 });
-
 accountSchema.index({ updatedAt: 1 });
 
 const characterSchema = new Schema({
@@ -145,6 +144,9 @@ const characterSchema = new Schema({
 
 characterSchema.index({ updatedAt: 1 });
 characterSchema.index({ createdAt: 1 });
+characterSchema.index({ status: 1, createdAt: 1 });
+characterSchema.index({ status: 1, name: 1 });
+
 
 const suspiciousMessageSchema = new Schema({
 	account: { type: Schema.Types.ObjectId, index: true, ref: 'Account' },
@@ -157,6 +159,10 @@ const suspiciousMessageSchema = new Schema({
 }, { timestamps: true });
 
 suspiciousMessageSchema.index({ updatedAt: 1 });
+suspiciousMessageSchema.index({ message: 1 });
+suspiciousMessageSchema.index({ status: 1, message: 1 });
+suspiciousMessageSchema.index({ account: 1 });
+suspiciousMessageSchema.index({ status: 1, account: 1 });
 
 const eventSchema = new Schema({
 	sourceAccount: { type: Schema.Types.ObjectId, index: true, ref: 'Account' },

@@ -13,7 +13,7 @@ import {
 	SearchQuery,
 	DuplicateObject,
 	ChatLogSearchQuery,
-	FindSuspiciousQuery,
+	SearchQueryWithAccount,
 } from '../../common/interfaces/adminInterfaces';
 import { ClientAdminActions } from '../../client/clientAdminActions';
 import { LiveCollection, Options as LiveCollectionOptions } from './liveCollection';
@@ -582,7 +582,7 @@ export class AdminModel {
 	findPonies(query: SearchQuery): Promise<Pagination<string> | undefined> {
 		return this.checkError(this.server.findPonies(query));
 	}
-	findSuspicious(query: FindSuspiciousQuery): Promise<Pagination<string> | undefined> {
+	findSuspicious(query: SearchQueryWithAccount<string>): Promise<Pagination<string> | undefined> {
 		return this.checkError(this.server.findSuspicious(query));
 	}
 	removePoniesAboveLimit(account: string) {

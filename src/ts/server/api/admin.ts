@@ -1,8 +1,10 @@
 import * as fs from 'fs';
 import * as moment from 'moment';
-import { eventFields, AccountDetails, OtherStats,  EndPointEvents, ChatLogSearchQuery, MapId, SearchQuery, DBQueryResults } from '../../common/interfaces/adminInterfaces';
+import { eventFields, AccountDetails, OtherStats,  EndPointEvents, ChatLogSearchQuery, MapId,
+		DBQueryResults, SearchQueryWithAccount } from '../../common/interfaces/adminInterfaces';
 import { execAsync } from '../serverUtils';
-import { Account, Origin, Event, iterate, Session, SupporterInvite as DBSupporterInvite, findAccount, ID, Auth, iterateThrottle } from '../db';
+import { Account, Origin, Event, iterate, Session, SupporterInvite as DBSupporterInvite,
+	findAccount, ID, Auth, iterateThrottle } from '../db';
 import { servers, serverStatus, loginServers } from '../internal';
 import { encodeEvent, BaseTimes, getBaseDate, getBaseTimes } from '../adminEncoders';
 import { createLiveEndPoint, LiveEndPoint, LiveEndPointConfig } from '../liveEndPoint';
@@ -10,13 +12,16 @@ import * as paths from '../paths';
 import { logger, logServer } from '../logger';
 import { loadSettings, saveSettings } from '../settings';
 import { empty, flatten, isErrorAlike, removeItemFast } from '../../common/utils';
-import { AdminState, InternalLoginServerState, InternalGameServerState } from '../../common/interfaces/apisInterfaces';
-import { BaseValues, IAccount, IAuth, IEvent, ISession, ISupporterInvite, SupporterInvite, UpdateOrigin, UserCountStats } from '../../common/interfaces/dbInterfaces';
+import { AdminState, InternalLoginServerState,
+	InternalGameServerState } from '../../common/interfaces/apisInterfaces';
+import { BaseValues, IAccount, IAuth, IEvent, ISession, ISupporterInvite,
+	SupporterInvite, UpdateOrigin, UserCountStats } from '../../common/interfaces/dbInterfaces';
 
 import { Settings, GameServerSettings } from '../../common/interfaces/settingsInterfaces';
 import { Query } from 'mongoose';
 import { TimestampData } from '../../common/interfaces/interfaces';
 import { SuspiciousSearcher } from '../dbSearcher/suspiciousSearcher';
+import { ObjectId } from 'mongodb';
 
 let cacheOtherStats: TimestampData<OtherStats> | undefined = undefined;
 
@@ -90,7 +95,7 @@ const mods = createLiveEndPoint({
 	},
 });
 
-export async function findSuspicious(query: SearchQuery): Promise<DBQueryResults<string>> {
+export async function findSuspicious(query: SearchQueryWithAccount<ObjectId>): Promise<DBQueryResults<string>> {
 	const searcher = await new SuspiciousSearcher('_id', query).find();
 
 	return {

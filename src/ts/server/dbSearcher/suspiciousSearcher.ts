@@ -1,10 +1,11 @@
 import { DBSearcher } from './searchBase';
 import { SuspiciousMessage as dbSuspiciousMessage } from '../db';
 import { SuspiciousMessage } from '../../common/interfaces/dbInterfaces';
-import { FindSuspiciousQuery } from '../../common/interfaces/adminInterfaces';
+import { SearchQueryWithAccount } from '../../common/interfaces/adminInterfaces';
+import { ObjectId } from 'mongodb';
 
 export class SuspiciousSearcher extends DBSearcher<SuspiciousMessage> {
-	constructor(fields: string, private paramsEx: FindSuspiciousQuery) {
+	constructor(fields: string, private paramsEx: SearchQueryWithAccount<ObjectId>) {
 		super(dbSuspiciousMessage, fields, paramsEx);
 	}
 
