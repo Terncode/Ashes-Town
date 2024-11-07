@@ -3,7 +3,7 @@ import { AdminModel } from '../../services/adminModel';
 import { faBell, faClone, faComment, faFilter, faMagnifyingGlass, faSpinner, faSync, faTrash } from '../../../client/icons';
 import { NMMEvent, ChatEvent, SuspiciousMessage,
 	IAccount, Account } from '../../../common/interfaces/dbInterfaces';
-import { debounce, escapeRegExp } from 'lodash';
+import { escapeRegExp } from 'lodash';
 import { Pagination, SERVER_LABELS } from '../../../common/interfaces/adminInterfaces';
 import { Subscription } from '../../../common/interfaces/interfaces';
 import { removeItem } from '../../../common/utils';
@@ -145,7 +145,6 @@ export class AdminModsSuspicious implements OnDestroy {
 	set search(value) {
 		if (search !== value) {
 			search = value;
-			this.execSearch();
 		}
 	}
 	get totalItems() {
@@ -160,11 +159,12 @@ export class AdminModsSuspicious implements OnDestroy {
 	get notifications() {
 		return this.model.getNotifications('sus-message');
 	}
-
-	private execSearch = debounce(() => this.refresh(), 500);
+	get currentPage() {
+		return this.account ? this._currentPage - 1 : globalCurrentPage - 1;
+	}
 
 	refresh(force = false) {
-		if (!force && (this.loading || (this.response.page - 1 === this._currentPage && this.response.search === search))) {
+		if (!force && (this.loading || (this.response.page - 1 === this.currentPage && this.response.search === search))) {
 			return;
 		}
 		const actualSearch = search;
@@ -179,7 +179,7 @@ export class AdminModsSuspicious implements OnDestroy {
 		this.model.findSuspicious({
 			itemsPerPage: this.itemsPerPage,
 			account: accountId,
-			page: this.account ? this._currentPage - 1 : globalCurrentPage - 1,
+			page: this.currentPage,
 			search: actualSearch,
 		}).then(async e => {
 			// TODO: Maybe just give sus message as return instead of id since those are not updated
@@ -206,13 +206,17 @@ export class AdminModsSuspicious implements OnDestroy {
 			}
 		});
 	}
-	set currentPage(value: number) {
-		if (this._currentPage !== value) {
-			this._currentPage = value;
+	set currentPage2(value: number) {
+		if (this.currentPage !== value) {
+			if (this.account) {
+				this._currentPage = value;
+			} else {
+				globalCurrentPage = value;
+			}
 			this.refresh();
 		}
 	}
-	get currentPage() {
-		return this._currentPage;
+	get currentPage2() {
+		return this.currentPage;
 	}
 }

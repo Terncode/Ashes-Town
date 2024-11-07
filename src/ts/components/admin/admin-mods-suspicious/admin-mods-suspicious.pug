@@ -33,7 +33,7 @@ ng-template(#searchTooltip)
 			| {{totalItems === 99999999 ? '' : totalItems}}
 	pagination(
 		[disabled]="loading"
-		[totalItems]="totalItems" [itemsPerPage]="itemsPerPage" [maxSize]="15" [(ngModel)]="currentPage"
+		[totalItems]="totalItems" [itemsPerPage]="itemsPerPage" [maxSize]="15" [(ngModel)]="currentPage2"
 		[directionLinks]="true" [boundaryLinks]="false")
 
 table.table.table-fixed.table-striped.table-hover.table-sm.table-ellipsis
