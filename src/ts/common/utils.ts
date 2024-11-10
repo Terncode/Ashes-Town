@@ -1,7 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { lastValueFrom, Observable } from 'rxjs';
 import { Point, Rect, Entity, Dict, AccountData, PrimitiveValues } from './interfaces/interfaces';
-import { tileWidth, tileHeight, SECOND, MINUTE, HOUR, DAY } from './constants';
+import { tileWidth, tileHeight } from './constants';
 import { ACCESS_ERROR, NOT_FOUND_ERROR, OFFLINE_ERROR, PROTECTION_ERROR } from './errors';
 import * as moment from 'moment';
 import { Season, Holiday, SupporterDict } from './interfaces/commonInterfaces';
@@ -50,11 +50,12 @@ export function minDate(a?: Date, b?: Date) {
 	return (compareDates(a, b) < 0 ? a : b) || a || b;
 }
 
-export function formatDuration(duration: number) {
-	const s = Math.floor(duration / SECOND) % 60;
-	const m = Math.floor(duration / MINUTE) % 60;
-	const h = Math.floor(duration / HOUR) % 24;
-	const d = Math.floor(duration / DAY);
+export function formatDuration(duration: number, ms = false) {
+	const msValue =  Math.floor(duration % 1000);
+	const s = Math.floor(duration / 1000) % 60;
+	const m = Math.floor(duration / 60000) % 60;
+	const h = Math.floor(duration / 3600000) % 24;
+	const d = Math.floor(duration / 86400000);
 
 	if (d > 0) {
 		return h ? `${d}d ${h}h` : `${d}d`;
@@ -62,8 +63,10 @@ export function formatDuration(duration: number) {
 		return m ? `${h}h ${m}m` : `${h}h`;
 	} else if (m > 0) {
 		return s ? `${m}m ${s}s` : `${m}m`;
+	} else if (s > 0) {
+		return ms ? `${s}s ${msValue}ms` : `${s}s`;
 	} else {
-		return `${s}s`;
+		return `${msValue}ms`;
 	}
 }
 
