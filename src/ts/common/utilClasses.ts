@@ -375,7 +375,11 @@ export class ShuffleAvoidLastItem<T> {
 }
 
 
-export class Pool<T extends { reset: (...any: A[]) => void }, A extends any[] = any[]> {
+export interface ResetObject<A extends Array<any>> {
+	reset: (...any: A) => void
+}
+
+export class Pool<T extends ResetObject<A>, A extends Array<any>> {
 	private freeObject: T[] = [];
 	constructor(preallocate: number, private limit = false, private create: () => T) {
 		for (let i = 0; i < preallocate; i++) {
@@ -383,7 +387,7 @@ export class Pool<T extends { reset: (...any: A[]) => void }, A extends any[] = 
 		}
 	}
 
-	get(...args: A) {
+	get(...args: A): T | undefined {
 		let object = this.freeObject.shift();
 		if (!object && !this.limit) {
 			object = this.create();
