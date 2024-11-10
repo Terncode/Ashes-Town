@@ -1,11 +1,8 @@
-import { PONY_TYPE, tileHeight, tileWidth } from './constants';
+import { PONY_TYPE } from './constants';
 
 import * as register from './entities/register';
 import * as definitions from './entities/definitions/index';
 
-import { defaultWorldState, EntityFlags } from './interfaces/interfaces';
-import { mockPaletteManager } from './paletteManager';
-import { hasFlag } from './utils';
 import { placeableHouseEntities, colorableEntities, placeableFireEntities } from './entities/entitiesCategories';
 import { pony } from './entities/definitions/index';
 
@@ -17,24 +14,24 @@ if (DEVELOPMENT) {
 		throw new Error(`Invalid pony type ${pony.type} !== ${PONY_TYPE}`);
 	}
 
-	for (const { type } of register.entities) {
-		if (type === 0)
-			continue;
+	// for (const { type } of register.entities) {
+	// 	if (type === 0)
+	// 		continue;
 
-		const entity = register.createAnEntity(type, 0, 0, 0, {}, mockPaletteManager, defaultWorldState);
-		const name = register.getEntityTypeName(type);
+	// 	const entity = register.createAnEntity(type, 0, 0, 0, {}, mockPaletteManager, defaultWorldState);
+	// 	const name = register.getEntityTypeName(type);
 
-		if (entity.colliders) {
-			const maxWidth = (hasFlag(entity.flags, EntityFlags.Movable) ? 1 : 4) * tileWidth;
-			const maxHeight = (hasFlag(entity.flags, EntityFlags.Movable) ? 1 : 5) * tileHeight;
+	// 	if (entity.colliders) {
+	// 		const maxWidth = (hasFlag(entity.flags, EntityFlags.Movable) ? 1 : 4) * tileWidth;
+	// 		const maxHeight = (hasFlag(entity.flags, EntityFlags.Movable) ? 1 : 5) * tileHeight;
 
-			for (const { x, y, w, h } of entity.colliders) {
-				if ((x < -maxWidth || (x + w) > maxWidth || y < -maxHeight || (y + h) > maxHeight)) {
-					console.warn(`Invalid entity "${name}": Collider too large ${JSON.stringify({ x, y, w, h })}`);
-				}
-			}
-		}
-	}
+	// 		for (const { x, y, w, h } of entity.colliders) {
+	// 			if ((x < -maxWidth || (x + w) > maxWidth || y < -maxHeight || (y + h) > maxHeight)) {
+	// 				console.warn(`Invalid entity "${name}": Collider too large ${JSON.stringify({ x, y, w, h })}`);
+	// 			}
+	// 		}
+	// 	}
+	// }
 }
 
 

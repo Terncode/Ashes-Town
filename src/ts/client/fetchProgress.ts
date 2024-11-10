@@ -17,7 +17,7 @@ export interface ProgressFetchFinish {
 }
 
 export type ProgressFetch = ProgressFetchProgress | ProgressFetchError | ProgressFetchFinish;
-export type FetchCallback = (data: ProgressFetch) => void;
+export type FetchCallback = (data: ProgressFetch) => void | Promise<void>;
 
 const contentSizes = new Map<string, number>();
 

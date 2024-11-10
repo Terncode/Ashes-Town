@@ -1044,7 +1044,7 @@ export function handleSay(game: PonyTownGame, entity: Entity | FakeEntity, messa
 		}
 
 		if (isWhisper(type)) {
-			game.audioEngine.playNotification('eventNotification_pingWhisper');
+			game.audioEngine?.playNotification('eventNotification_pingWhisper');
 			game.lastWhisperFrom = { entityId: entity.id, accountId: friend && friend.accountId };
 		}
 

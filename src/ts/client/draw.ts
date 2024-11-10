@@ -37,6 +37,7 @@ import { paletteSpriteSheet } from '../generated/sprites';
 import { Season, Weather } from '../common/interfaces/commonInterfaces';
 import { mockPaletteManager } from '../common/paletteManager';
 import { compact } from 'lodash';
+import { PlayingSound } from './audio/playingSound';
 
 const SELECTED_ENTITY_BOUNDS = withAlphaFloat(ORANGE, 0.5);
 
@@ -639,9 +640,8 @@ export function drawDetailedInfo(game: PonyTownGame) {
 
 export function drawAudioInfo(game: PonyTownGame) {
 	if (BETA) {
-		const  { spritePlayer, volume } = game.audioEngine.__getDebug();
-		const chls = game.audioEngine.unifiedPlayer?.channels;
-		if (!chls)
+		const audioEngine = game.audioEngine;
+		if (!audioEngine)
 			return;
 
 		const xOffset = 1;
@@ -653,54 +653,61 @@ export function drawAudioInfo(game: PonyTownGame) {
 		spriteBatch.save();
 		spriteBatch.scale(scale, scale);
 
+		const r = Math.round;
 
 		const audioLines = [
 			{c: WHITE, t: `Audio Engine:`},
-			{c: WHITE, t: `[${volume.master}]: Master`},
-			{c: WHITE, t: `[${volume.music}]: Music(${chls.music.playingSounds.length})`},
-			{c: WHITE, t: `[${volume.ambient}]: Ambient(${chls.ambient.playingSounds.length})`},
-			{c: WHITE, t: `[${volume.entities}]: Entity(${chls.entities.playingSounds.length})`},
-			{c: WHITE, t: `[${volume.notification}]: Notification(${chls.notification.playingSounds.length})`},
-			{c: WHITE, t: `[${volume.ui}]: UI(${chls.ui.playingSounds.length})`},
+			{c: WHITE, t: `[${r(audioEngine.volumeManager.getVolume('master'))}]: Master`},
+			{c: WHITE, t: `[${r(audioEngine.volumeManager.getVolume('music'))}]: Music ${audioEngine.music.trackName}`},
+			{c: WHITE, t: `[${r(audioEngine.volumeManager.getVolume('ambient'))}]: Ambient(${audioEngine.ambient.playing.length})`},
+			{c: WHITE, t: `[${r(audioEngine.volumeManager.getVolume('entities'))}]: Entity(${audioEngine.entities.playing.length})`},
+			{c: WHITE, t: `[${r(audioEngine.volumeManager.getVolume('notification'))}]: Notification(${audioEngine.notification.playing.length})`},
+			{c: WHITE, t: `[${r(audioEngine.volumeManager.getVolume('ui'))}]: UI(${audioEngine.ui.playing.length})`},
 
 			//{c: WHITE, t: `[${volume.stereoMode}]: Stereo`},
 			{c: WHITE, t: ``},
 		];
 
-		for (const sound of spritePlayer!) {
-			let color = WHITE;
-			let type = 'Unknown';
-			switch (sound.data!.type) {
-				case AudioType.Entity: color = BLUE; type = 'Entity'; break;
-				case AudioType.Position: color = GREEN; type = 'Position'; break;
-				case AudioType.Notification: color = ORANGE; type = 'Notification'; break;
-				case AudioType.UI: color = GRAY; type = 'UI'; break;
-				case AudioType.Static: color = YELLOW; type = 'Static'; break;
-				case AudioType.Music: color = PURPLE; type = 'Music'; break;
-				case AudioType.Ambient: color = MAGENTA; type = 'Ambient'; break;
-			}
+		const c = (sound: PlayingSound<any>, type: string, color: number, additional?: string) =>{
 			const debuggers: (string | undefined)[] = [];
 			const time = `${Math.ceil(sound.timestamp)}/${Math.ceil(sound.duration)}(${Math.ceil(sound.timestamp / sound.duration * 100).toString().padStart(3, '0')}%)`;
 			debuggers.push(sound.volume === undefined ? undefined : `V:${sound.volume.toFixed(2)}`);
 
-			debuggers.push(sound.v === undefined ? undefined : `SV:${sound.v.toFixed(2)}`);
+			debuggers.push(sound.distance === undefined ? undefined : `D:${sound.distance.toFixed(2)}`);
 
 
 			debuggers.push(sound.x === undefined ? undefined : `X:${sound.x.toFixed(2)}`);
 			debuggers.push(sound.y === undefined ? undefined : `Y:${sound.y.toFixed(2)}`);
 			debuggers.push(sound.z === undefined ? undefined : `Z:${sound.z.toFixed(2)}`);
 
-			if (sound.isFadeActive()) {
-				const fadingVolume = sound.fadingVolume();
-				if (fadingVolume !== undefined) {
-					debuggers.push(`F[V:${fadingVolume.toFixed(2)} F:${sound.fading?.from} T:${sound.fading?.to} D:${sound.fading?.duration}]`);
-				}
-			}
 
-			debuggers.push(sound.loop === undefined ? undefined : `L:${sound.loop ? 1 : 0}`);
+			//debuggers.push(sound.loop === undefined ? undefined : `L:${sound.loop ? 1 : 0}`);
 			debuggers.push(sound.rate === undefined ? undefined : `R:${sound.rate.toFixed(2)}`);
-			const debugLine = `[${type}][${sound['id']}][${time}] ${compact(debuggers).join(' ')} ${sound.soundFile}`;
+			debuggers.push(additional);
+
+			const debugLine = `[${type}][${time}] ${compact(debuggers).join(' ')} ${sound.playing}`;
 			audioLines.push({c: color, t: debugLine });
+		};
+		for (const sound of audioEngine.ui.playing) {
+			c(sound, 'UI', GRAY);
+		}
+		for (const sound of audioEngine.notification.playing) {
+			c(sound, 'NOTIFICATION', ORANGE);
+		}
+		for (const sound of audioEngine.ambient.playing) {
+			c(sound, 'AMBIENT', GRAY);
+		}
+		for (const sound of audioEngine.ui.playing) {
+			c(sound, 'UI', MAGENTA);
+		}
+		for (const sound of audioEngine.entities.playing) {
+			if (!sound.data) {
+				c(sound, 'Static', YELLOW);
+			} else if (sound.data.type === AudioType.Entity) {
+				c(sound, 'Entity', BLUE, `EX: ${sound.data.entity!.x} EY: ${sound.data.entity!.y}`);
+			} else if (sound.data.type === AudioType.Static) {
+				c(sound, 'POSITION', GREEN, `{X: ${sound.data.audioPoint!.x} PY: ${sound.data.audioPoint!.y} PD: ${sound.data.audioPoint!.distance}`);
+			}
 		}
 
 		for (let i = 0; i < audioLines.length; i++) {

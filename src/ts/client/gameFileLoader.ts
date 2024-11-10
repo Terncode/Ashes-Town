@@ -19,7 +19,7 @@ interface GameFileLoader<T> {
 	canContinueAfterError: boolean;
 	error?: string;
 	data?: T;
-	loaded?: Promise<Uint8Array> | Uint8Array;
+	loaded?: Promise<ArrayBuffer> | ArrayBuffer;
 }
 
 const loaders: GameFileLoader<any>[] = [];
@@ -59,25 +59,29 @@ if (false && DEVELOPMENT) {
 	createDevLoader('Development1', 'dev2', false);
 }
 
-function getAudioLoader(): { callback: Loader, format: string } | undefined {
+function getAudioLoader(): { callback: Loader } | undefined {
 	for (const format of AUDIO_FORMATS) {
 		if (Howler.codecs(format)) {
 			const callback: Loader = cb => fetchProgress(getUrl(`audio/${audioFiles.fileName}.${format}`), cb);
-			return { callback, format };
+			return { callback };
 		}
 	}
 	return undefined;
 }
 
-if (canLoadAudio) {
+if (canLoadAudio || TOOLS) {
 	const audioLoader = getAudioLoader();
 	if (audioLoader) {
-		registerLoader('Audio', 'audio', true, audioLoader.callback, (cb => cb(audioLoader.format)), true);
+		registerLoader('Audio', 'audio', true, audioLoader.callback, (cb => cb)(), true);
 	}
 }
 
+export function getLoadedFileUnsafe(key: LoaderKey): ArrayBuffer {
+	const loader = loaders.find(e => e.key === key)!;
+	return loader.loaded! as unknown as ArrayBuffer;
+}
 
-export function getLoadedFile<T>(key: LoaderKey): Promise<[Uint8Array | undefined, T]>  {
+export function getLoadedFile<T>(key: LoaderKey): Promise<[ArrayBuffer | undefined, T]>  {
 	const loader = loaders.find(e => e.key === key)!;
 	if (!loader) throw new Error('Loader does not exist');
 	if (loader.error) {
@@ -198,7 +202,9 @@ export function createProgressSetter() {
 	};
 }
 
+let once = false;
 export async function handleLoad() {
+	if (once) return;
 	const button = document.getElementById('skip-btn') as HTMLButtonElement | null;
 	let skipped = false;
 	button?.addEventListener('click', () => {

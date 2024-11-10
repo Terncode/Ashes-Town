@@ -279,7 +279,7 @@ export class ClientActions extends ClientActionsTemplate {
 		message = message.replace(/#NAME#/g, nameToHTML(filteredName || ''));
 		this.apply(() => {
 			addNotification(this.game, { id, message, note, pony, flags, open: false, fresh: true });
-			this.game.audioEngine.playNotification(audioMap.get(playable) as Playable);
+			this.game.audioEngine?.playNotification(audioMap.get(playable) as Playable);
 		});
 	}
 	// @Method({ binary: [BinNotificationId] })
@@ -487,17 +487,16 @@ export class ClientActions extends ClientActionsTemplate {
 
 		switch (audioType) {
 			case AudioType.UI:
-				this.game.audioEngine.playUI(playable);
+				this.game.audioEngine?.playUI(playable);
 				break;
 			case AudioType.Notification:
-				this.game.audioEngine.playNotification(playable);
+				this.game.audioEngine?.playNotification(playable);
 				break;
 			case AudioType.Static:
-				this.game.audioEngine.playStatic(playable, volume);
+				this.game.audioEngine?.playStatic(playable, volume);
 				break;
 			case AudioType.Position:
-				this.game.audioEngine.playOnPos(playable, 
-					{ x: x! / tileWidth, y: y! / tileHeight, distance: distance! }, volume || undefined);
+				this.game.audioEngine?.playOnPos(playable, x! / tileWidth, y! / tileHeight,  distance!, volume || undefined);
 				break;
 			default:
 				throw new Error('Not supported playable');

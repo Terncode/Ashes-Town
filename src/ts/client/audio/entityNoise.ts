@@ -4,12 +4,12 @@ import { BodyAnimation, Entity, IMap, Playable, Pony, Region, WalkableState,
 import { isPony } from '../../common/entities/entityUtils';
 import { trotting, walking } from '../../common/ponyStates';
 import { getTile } from '../../common/tileUtils';
-import { UnifiedPlayer } from './unifiedPlayer/unifiedPlayer';
 import { PonyTownGame } from '../game';
 import { sample, random, hasFlag } from '../../common/utils';
 import { getWalkablePixel } from '../../common/walkable';
 import { getSound, SOUNDS_DIRT, SOUNDS_GRASS, SOUNDS_HARD_SURFACE, SOUNDS_METAL,
 	SOUNDS_METAL_SOFT, SOUNDS_SAND, SOUNDS_WOOD, SOUNDS_WOOD_SOFT } from './tileSounds';
+import { AudioEngine } from './audioEngine';
 // import { PonyTownGame } from '../game';
 // import { trotting } from '../ponyStates';
 // import { SpritePlayer } from './spritePlayer';
@@ -83,10 +83,10 @@ class SurfaceSounds {
 export class EntityNoise {
 	private surfaces = new SurfaceSounds();
 	private last = new Map<Entity, LastFrame>();
-	constructor(private __game: PonyTownGame, private unifiedPlayer: UnifiedPlayer) {}
+	constructor(private __game: PonyTownGame, private audioEngine: AudioEngine) {}
 
 	soudify(entity: Entity) {
-		if (this.unifiedPlayer.channels.entities.isOverTheLimit || this.unifiedPlayer.channels.entities.volume === 0)
+		if (this.audioEngine.volumeManager?.getVolume('entities') === 0)
 			return;
 		if (isPony(entity)) {
 			this.ponyNoises(entity);
@@ -144,16 +144,16 @@ export class EntityNoise {
 
 		const pitch = random(0.75, 1.25);
 		if (this.__game.__player === entity) {
-			this.unifiedPlayer.playStatic(sound, volume, pitch);
+			this.audioEngine.playStatic(sound, volume, pitch, true);
 		} else {
-			this.unifiedPlayer.playOnEntity(sound, entity.id, volume, pitch);
+			this.audioEngine.playOnEntity(sound, entity.id, volume, pitch);
 		}
 	}
 	playOnEntity(entity: Entity, sound: Playable, volume?: number, pitch?: number) {
 		if (this.__game.__player === entity) {
-			this.unifiedPlayer.playStatic(sound, volume, pitch);
+			this.audioEngine.playStatic(sound, volume, pitch);
 		} else {
-			this.unifiedPlayer.playOnEntity(sound, entity.id, volume, pitch);
+			this.audioEngine.playOnEntity(sound, entity.id, volume, pitch);
 		}
 	}
 }

@@ -2822,6 +2822,7 @@ export interface PicableDeal {
 export type IntractableParam = TradeDeal | PlayerTradeDeal;
 
 export enum AudioType {
+	None,
 	Static,
 	Position,
 	Entity,

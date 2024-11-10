@@ -597,7 +597,7 @@ export function updateEntities(game: PonyTownGame, gameTime: number, delta: numb
 			const pony = entity as Pony;
 			updatePonyEntity(pony, delta, gameTime, safe);
 			if (!pony.batch) {
-				game.audioEngine.entityNoise?.soudify(pony);
+				game.audioEngine?.entityNoise.soudify(pony);
 			}
 
 			const wasSwimming = pony.swimming;

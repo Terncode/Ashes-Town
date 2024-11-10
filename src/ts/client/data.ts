@@ -112,7 +112,12 @@ export function toggleFailsafe(value: boolean) {
 	location.reload();
 }
 
+export const isIOS = typeof window !== 'undefined' && window.navigator.vendor.indexOf('Apple') >= 0;
+
+
 export const failsafeMode = storageBoolean(STORAGE_KEY_FAILSAFE_STATUS);
+
+export const isAudioSupported = typeof Audio !== 'undefined' || 'webkitAudioContext' in window;
 
 export const canLoadAudio = !storageBoolean(STORAGE_KEY_FAILSAFE_STATUS) && (() => {
 	const s = storageBoolean(STORAGE_KEY_AUDIO_DISABLE_LOADING);

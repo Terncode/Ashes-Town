@@ -350,7 +350,7 @@ export function executeSwingAction(game: PonyTownGame, pony: Pony, inner = false
 			if (pony === game.__player) {
 				game.vibrate(100);
 			}
-			game.audioEngine.entityNoise?.playOnEntity(pony, sample(MELEE_SOUNDS)!);
+			game.audioEngine?.entityNoise.playOnEntity(pony, sample(MELEE_SOUNDS)!);
 			setSwingAnimation(pony);
 			createSwingEffect(weapon, pony, game.paletteManager);
 		}
