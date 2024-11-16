@@ -22,8 +22,8 @@ h1 Audio
 				button.btn.btn-xs.m-2([class.btn-primary]="loop" [class.btn-secondary]="!loop"
 					(click)="loop=!loop" ) Loop
 				
-				span POS {{xy.x}} {{xy.y}} {{z}}
-				canvas(#canvas (mousedown)=("mouseDown($event)"))
+				span POS {{z}}
+				//- canvas(#canvas (mousedown)=("mouseDown($event)"))
 
 				.control-input 
 					div Z
