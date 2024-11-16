@@ -1,6 +1,7 @@
 import { Holiday, MapType, Season, Weather } from '../../common/interfaces/commonInterfaces';
 import { MusicSource, Playable } from '../../common/interfaces/interfaces';
 import { audioFiles, audioMap, AudioSprite } from '../../generated/audioFiles';
+import { AudioEngine } from './audioEngine';
 
 const musicTracks = audioFiles.music;
 
@@ -103,8 +104,8 @@ export function getMusicTracks(mapType: MapType, season: Season, holiday: Holida
 	return (tracks[mapType] ? tracks[mapType]() : defaultTracks) as MusicSource[];
 }
 
-export function getAmbientTracks(_season: Season, __holiday: Holiday, map: MapType, weather: Weather): AudioSprite[] {
-	switch (map) {
+export function getAmbientTracks(mapType: MapType, _season: Season, _holiday: Holiday, weather: Weather): AudioSprite[] {
+	switch (mapType) {
 		case MapType.Island:
 			return [
 				...(weather === Weather.None ? [
@@ -168,6 +169,20 @@ export function getAmbientTracks(_season: Season, __holiday: Holiday, map: MapTy
 			];
 	}
 }
+export const getAmbientTracksPlayable = (
+	mapType: MapType, _season: Season, _holiday: Holiday, weather: Weather) =>
+	getAmbientTracks(mapType, _season, _holiday, weather).map(enumToPlayable);
+
+export function setMusicVolume(audioEngine: AudioEngine, value: number) {
+	const c = audioEngine.volumeManager.getVolume('music');
+	audioEngine.volumeManager.setVolume('music', value);
+	if (c === 0 && value) {
+		audioEngine.music.resume() || audioEngine.nextMusicTrack();
+	} else if (c && value === 0) {
+		audioEngine?.music.pause();
+	}
+}
+
 
 export function enumToPlayable(sprite: AudioSprite) {
 	const file = audioMap.get(sprite);

@@ -16,6 +16,7 @@ import {
 import * as lang from '../../../client/localization/langSettingsBox';
 import * as lang2 from '../../../client/localization/langSettingsModal';
 import { definedLocalization } from '../../../client/gameUtils';
+import { setMusicVolume } from '../../../client/audio/audioUtils';
 
 @Component({
 	selector: 'settings-box',
@@ -74,7 +75,8 @@ export class SettingsBox implements OnInit, OnDestroy {
 		return this.game.audioEngine?.volumeManager?.getVolume('music') || 0;
 	}
 	set musicVolume(value: number) {
-		this.game.audioEngine?.volumeManager.setVolume('music', value);
+		if (this.game.audioEngine)
+			setMusicVolume(this.game.audioEngine, value);
 	}
 	get masterVolumeIcon() {
 		return this.masterVolume === 0 ? faVolumeOff : (this.masterVolume < 50 ? faVolumeDown : faVolumeUp);
@@ -134,7 +136,7 @@ export class SettingsBox implements OnInit, OnDestroy {
 		this.dropdown.close();
 	}
 	get musicTrack() {
-		return this.game.audioEngine?.music.trackName;
+		return this.game.audioEngine?.music.playing && this.game.audioEngine?.music.trackName;
 	}
 	nextMusicTrack() {
 		this.game.audioEngine?.nextMusicTrack();
@@ -159,3 +161,4 @@ export class SettingsBox implements OnInit, OnDestroy {
 		return !!this.game.audioEngine;
 	}
 }
+

@@ -1,10 +1,12 @@
+import { SECOND } from '../../common/constants';
 import { MusicSource } from '../../common/interfaces/interfaces';
 import { getUrl } from '../rev';
 import { isSupportedAudioFormat } from './supportedFormat';
 
 interface AudioObj {
     audio: HTMLAudioElement;
-    file: string;
+    file: MusicSource;
+	stopped: number;
 }
 export class MusicPlayer {
 	private map = new Map<MusicSource, AudioObj>();
@@ -14,22 +16,34 @@ export class MusicPlayer {
 	private muted = false;
 
 	play(music: MusicSource) {
-		let audio = this.map.get(music);
+		let audioObj = this.map.get(music);
 		this.stop();
-		if (!audio && this.preferredFormat) {
+		if (!audioObj && this.preferredFormat) {
 			const url = getUrl(`music/${music}.${this.preferredFormat}`);
-			const aa = new Audio(url);
-			audio = { audio: aa, file: music };
-			this.map.set(music, audio);
+			audioObj = {
+				audio: new Audio(url),
+				file: music,
+				stopped: Date.now(),
+			};
+			this.map.set(music, audioObj);
 		}
-		if (audio) {
-			this.currentlyPlaying = audio;
+		if (audioObj) {
+			this.currentlyPlaying = audioObj;
 			this.resume();
 		}
+		return audioObj;
 	}
+	getNextTimestamp(audioObj: AudioObj) {
+		const elapsed = (Date.now() - audioObj.stopped);
+		const currentTimeMs = audioObj.audio.currentTime * SECOND;
+		const durationInMs = audioObj.audio.duration * SECOND;
+		const newTimeStamp = currentTimeMs + elapsed;
+		return newTimeStamp > durationInMs ? 0 : newTimeStamp / SECOND;
+	}
+
 	stop() {
 		if (this.currentlyPlaying) {
-			this.currentlyPlaying.audio.pause();
+			this.currentlyPlaying.stopped = Date.now();
 			if (document.body.contains(this.currentlyPlaying.audio)) {
 				document.body.removeChild(this.currentlyPlaying.audio);
 			}
@@ -40,9 +54,12 @@ export class MusicPlayer {
 		return this.currentlyPlaying?.file;
 	}
 	pause() {
-		if (this.currentlyPlaying) {
+		if (this.currentlyPlaying && !this.currentlyPlaying.audio.paused) {
 			this.currentlyPlaying.audio.pause();
 		}
+	}
+	get paused() {
+		return this.currentlyPlaying && this.currentlyPlaying.audio.paused;
 	}
 	resume() {
 		if (this.currentlyPlaying) {
@@ -51,7 +68,9 @@ export class MusicPlayer {
 				document.body.appendChild(this.currentlyPlaying.audio);
 			}
 			this.currentlyPlaying.audio.play();
+			return true;
 		}
+		return false;
 	}
 	mute() {
 		this.muted = true;
@@ -70,17 +89,18 @@ export class MusicPlayer {
 			}
 		}
 	}
-	playing() {
+	getCache() {
+		return Array.from(this.map).map(e => e[1]);
+	}
+	get playing() {
 		return this.currentlyPlaying ? !this.currentlyPlaying.audio.paused : false;
 	}
-
 	set volume(value: number) {
 		this._volume = value;
 		if (this.currentlyPlaying) {
 			this.updateVolume();
 		}
 	}
-
 	get volume() {
 		return this._volume;
 	}

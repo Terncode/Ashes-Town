@@ -351,8 +351,9 @@ export class PromiseQueue<T> {
 
 export class ShuffleAvoidLastItem<T> {
 	private lastItem?: T;
+	private _next?: T;
 
-	constructor(private ref: T[]) {
+	constructor(public ref: T[]) {
 		if (!ref.length) throw new Error('Array cannot be empty');
 	}
 
@@ -361,6 +362,11 @@ export class ShuffleAvoidLastItem<T> {
 	}
 
 	next(): T {
+		if (this._next) {
+			this.lastItem = this._next;
+			this._next = undefined;
+			return this.lastItem;
+		}
 		let shuffled = shuffleSafe(this.ref);
 
 		if (this.lastItem) {
@@ -371,6 +377,14 @@ export class ShuffleAvoidLastItem<T> {
 		}
 		this.lastItem = shuffled[0];
 		return this.lastItem;
+	}
+
+	setNext(obj: T) {
+		this._next = obj;
+	}
+
+	get hasLast() {
+		return !!this._next;
 	}
 }
 

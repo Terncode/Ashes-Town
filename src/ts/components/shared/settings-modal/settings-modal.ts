@@ -27,6 +27,8 @@ import { customConfirm } from '../../../client/popups/confirm';
 import { lDisableSafeModeWarning } from '../../../client/localization/langMisc';
 import { STORAGE_KEY_FAILSAFE_STATUS } from '../../../client/constantsStorage';
 import { lLoading } from '../../../client/localization/langIngameNotifications';
+import { setMusicVolume } from '../../../client/audio/audioUtils';
+import { AudioEngine } from '../../../client/audio/audioEngine';
 
 class ObservableVolumeControl {
 	constructor(
@@ -58,7 +60,7 @@ class ObservableVolumeControl {
 	}
 }
 
-function createAudioObservers(vm: VolumeManager) {
+function createAudioObservers(vm: VolumeManager, audioEngine: AudioEngine) {
 	const channelType: [AudioChannelType, LocaleIndex][] = [
 		['music', lang.lMusicVolume],
 		['ambient', lang.lAmbientVolume],
@@ -70,7 +72,9 @@ function createAudioObservers(vm: VolumeManager) {
 
 	const channels = channelType.map(([s, index]) =>
 		new ObservableVolumeControl(s, index,
-				 () => vm.getVolume(s), v => vm.setVolume(s, v), () => false, defaultAudioSettings[s]));
+				 () => vm.getVolume(s), v =>
+					s === 'music'? setMusicVolume(audioEngine, v) : vm.setVolume(s, v), () =>
+				false, defaultAudioSettings[s]));
 
 	return [
 		new ObservableVolumeControl('master', lang.lMasterVolume,
@@ -217,7 +221,7 @@ export class SettingsModal implements OnInit, OnDestroy {
 			this.tabset.select(5);
 		}
 		if (this.game.audioEngine && this.vh) {
-			this.volumeControls = createAudioObservers(this.vh);
+			this.volumeControls = createAudioObservers(this.vh, this.game.audioEngine);
 		}
 
 		this.accountBackup = cloneDeep(this.settingsService.account);

@@ -3,14 +3,14 @@ import { AudioOnFocusLoss, AudioPoint, AudioSettings, AudioStereoMode, AudioType
 	 Entity, MusicSource, Playable } from '../../common/interfaces/interfaces';
 import { toWorldX, toWorldY } from '../../common/positionUtils';
 import { Pool, ResetObject, ShuffleAvoidLastItem } from '../../common/utilClasses';
-import { attachDebugMethod, clamp, distanceXY} from '../../common/utils';
+import { attachDebugMethod, clamp, distanceXY, sortSafe} from '../../common/utils';
 import { SettingsService } from '../../components/services/settingsService';
 import { VisibilityChange } from '../../components/services/visibilityChange';
-import { audioFiles, audioMap } from '../../generated/audioFiles';
+import { audioFiles } from '../../generated/audioFiles';
 import { PonyTownGame } from '../game';
 import { AudioSpriteDefinitions } from '../interfaces';
 import { AudioCTX, waitingForUserGesture } from './audioCTX';
-import { getAmbientTracks, getMusicTracks } from './audioUtils';
+import { getAmbientTracksPlayable, getMusicTracks } from './audioUtils';
 import { MusicPlayer } from './musicPlayer';
 import { PlayingSound } from './playingSound';
 import { SoundChannel } from './soundChannel';
@@ -74,7 +74,6 @@ export class AudioEngine {
 
 	// We don't have z in 2D game although we could simulate by layering
 	// not sure if it really make sense
-	private readonly z = 1;
 	private pool = new Pool(maxEntitiesChannels, false, () => new AudioLocation());
 
 	constructor(private game: PonyTownGame, visibilityChange: VisibilityChange, settings: SettingsService, context: AudioCTX,
@@ -259,10 +258,9 @@ export class AudioEngine {
 			}
 		}
 		const x = this.getXVolume(refX, ax, dist);
-		const y = this.getXVolume(refY, ay, dist);
 		const z = this.getZVolume(refX, refY, ax, ay, dist);
 		audio.setDistance(z);
-		audio.pos(x, y, this.z);
+		audio.pos(x,);
 	}
 
 	private updateEntityTrack(audio: PlayingSound<AudioLocation>) {
@@ -289,28 +287,41 @@ export class AudioEngine {
 		}
 
 		if (this.game.__player) {
-			if (!this.volumeManager.audioSettings.music && this.musicShuffler) {
-				this.musicShuffler = undefined;
-				this.music.stop();
-			}
 
 			if (this.isGameStateChanged) {
 				this.updateGameState();
-
-				this.music.stop();
 				const music = getMusicTracks(this.mapType!, this.season!, this.holiday!, this.weather!);
+				const musicShuffler = this.getNextShuffler(this.musicShuffler, music);
+				if (musicShuffler !== this.musicShuffler) {
+					this.music.stop();
+				}
+				this.musicShuffler = musicShuffler;
+				if (musicShuffler) {
+					const set = new Set(music);
+					const lastFew = this.music.getCache()
+						.filter(e => set.has(e.file))
+						.sort((a,b) => a.stopped > b.stopped ? -1 : 1);
+					if (lastFew.length) {
+						const target = lastFew[0];
+						if (this.music.getNextTimestamp(target)) {
+							musicShuffler.setNext(target.file);
+						}
+					}
+				}
 
-				this.musicShuffler = music.length ? new ShuffleAvoidLastItem(music) : undefined;
-				this.nextMusicTrack();
+				const ambient = getAmbientTracksPlayable(this.mapType!, this.season!, this.holiday!, this.weather!);
+				const ambientShuffler = this.getNextShuffler(this.ambientShuffler, ambient);
+				if (ambientShuffler !== this.ambientShuffler) {
+					this.stopAllAmbientTracks();
+				}
+				this.ambientShuffler = ambientShuffler;
 
-				const ambient = getAmbientTracks(this.season!, this.holiday!, this.mapType!, this.weather!);
-				this.ambientShuffler = ambient.length ?
-					new ShuffleAvoidLastItem(ambient.map(e => audioMap.get(e) as Playable)) : undefined;
-
-				this.nextAmbientTrack();
 			} else  {
-				if (this.musicShuffler) {
-					if (!this.music.playing) {
+				const as = this.volumeManager.audioSettings;
+				if (this.musicShuffler && as.music && as.master) {
+					if (this.music.paused) {
+						this.music.resume();
+					} else if (!this.music.playing) {
 						this.nextMusicTrack();
 					}
 				}
@@ -322,6 +333,12 @@ export class AudioEngine {
 				}
 			}
 		}
+	}
+	getNextShuffler<T extends string>(currentShuffler: ShuffleAvoidLastItem<T> | undefined, nextTracks: T[]) {
+		if (currentShuffler && sortSafe(currentShuffler.ref).join('') === sortSafe(nextTracks).join('')) {
+			return currentShuffler;
+		}
+		return nextTracks.length ? new ShuffleAvoidLastItem(nextTracks) : undefined;
 	}
 	private get isGameStateChanged() {
 		return !(this.weather === this.game?.__map.state.weather &&
@@ -335,16 +352,26 @@ export class AudioEngine {
 		this.season = this.game?.season;
 		this.mapType = this.game?.__map.type;
 	}
-	private nextAmbientTrack() {
+	private stopAllAmbientTracks() {
 		this.ambient.playing.forEach(e => e.stop());
+	}
+	private nextAmbientTrack() {
+		this.stopAllAmbientTracks();
 		if (this.ambientShuffler) {
-			this.playAmbient(this.ambientShuffler.next());
+			const audio = this.playAmbient(this.ambientShuffler.next());
+			if (this.ambientShuffler.ref.length === 1) {
+				audio?.setLoop(true);
+			}
 		}
 	}
 	nextMusicTrack() {
 		this.music.stop();
 		if (this.musicShuffler && this.volumeManager?.getVolume('music')) {
-			this.music.play(this.musicShuffler.next());
+			const hasLast = this.musicShuffler.hasLast;
+			const audioObj = this.music.play(this.musicShuffler.next());
+			if (hasLast && audioObj) {
+				audioObj.audio.currentTime = this.music.getNextTimestamp(audioObj);
+			}
 		}
 	}
 }
