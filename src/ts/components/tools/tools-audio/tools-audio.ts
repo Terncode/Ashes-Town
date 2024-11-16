@@ -3,15 +3,13 @@ import { audioFiles } from "../../../generated/audioFiles";
 import { faHome, faSpinner } from "../../../client/icons";
 import { MusicSource, Playable, Point } from "../../../common/interfaces/interfaces";
 import { getLoadedFile, handleLoad } from "../../../client/gameFileLoader";
-import { AudioCTX, waitingForUserGesture } from "../../../client/audio/audioCTX";
+import { waitingForUserGesture } from "../../../client/audio/audioCTX";
 import { ChangeDetectorRef } from '@angular/core';
 import { AudioEngine } from "../../../client/audio/audioEngine";
 import { PlayingSound } from "../../../client/audio/playingSound";
 import { throttle } from "lodash";
-import { clamp, formatDuration, point, random } from "../../../common/utils";
-import { SettingsService } from "../../services/settingsService";
+import { clamp, delay, formatDuration, point, random } from "../../../common/utils";
 import { PonyTownGame } from "../../../client/game";
-import { VisibilityChange } from "../../services/visibilityChange";
 import { OnVolumeChange } from "../../../client/audio/volumeManager";
 
 const STORAGE_KEY = '_TOOLS_AUDIO_SEARCH';
@@ -38,34 +36,33 @@ export class ToolsAudio implements OnInit {
 	private lastMouseDown?: Point;
 
 	xy = point(0, 0);
-	z = 0.75;
+	z = 0;
 	pitch = 1;
 
 	private cachedSounds: { name: string, sound: PlayingSound<any> }[] = [];
 	private _search = localStorage.getItem(STORAGE_KEY) || '';
 	private audioEngine?: AudioEngine;
 	constructor(private cdr: ChangeDetectorRef, 
-		private ponyTownGame: PonyTownGame, private settingsService: SettingsService,
-		private visibilityChange: VisibilityChange) {
+		private ponyTownGame: PonyTownGame) {
 		Object.entries(audioFiles.sprite);
 	}
 	ngOnInit()
 	{
 		this.updateSearch();
-		this.drawCanvas();
+		//this.drawCanvas();
 		handleLoad().then(async () => {
 			const [buffer] = await getLoadedFile<string>('audio');
-			
-			
 			if (buffer) {
 				this.awaitingUser = await waitingForUserGesture()
 				this.cdr.detectChanges();
 
-				const context = await AudioCTX.load(buffer);
+				while (!this.ponyTownGame.audioEngine) {
+					await delay(1);
+				}
+				this.audioEngine = this.ponyTownGame.audioEngine!;
 				this.loading = false;
 				this.cdr.detectChanges();
-				this.audioEngine = new AudioEngine(this.ponyTownGame, this.visibilityChange,
-					this.settingsService, context, audioFiles.sprite);
+				
 			} else {
 				this.error = 'Unable to load';
 				this.cdr.detectChanges();
@@ -175,7 +172,7 @@ export class ToolsAudio implements OnInit {
 
 	playAudio(playable: Playable) {
 		const playing = this.audioEngine?.entities.prepare(playable, false);
-		playing?.pos(this.xy.x, this.xy.y, this.z);
+		playing?.pos(this.z);
 		if (this.randomPitch) {
 			const pitch = random(0.75, 1.25);
 			playing?.setRate(pitch);
@@ -225,7 +222,7 @@ export class ToolsAudio implements OnInit {
 	}
 	updatePlayingSounds() {
 		for (const playing of this.getAllPlaying()) {
-			playing.pos(this.xy.x, this.xy.y, this.z);
+			playing.pos(this.z);
 		}
 	}
 	stopAll() {

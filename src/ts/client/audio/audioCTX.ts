@@ -33,20 +33,6 @@ export class AudioCTX {
 		const audioBuffer = await audioContext.decodeAudioData(buffer);
 		return new AudioCTX(audioContext, audioBuffer);
 	}
-
-	public createStereoPanner() {
-		const panner = this.audioContext.createPanner();
-		panner.coneInnerAngle = 360;
-		panner.coneOuterAngle = 360;
-		panner.coneOuterGain = 0;
-		panner.distanceModel = 'inverse';
-		panner.maxDistance =   1000;
-		panner.refDistance =  1;
-		panner.rolloffFactor = 1;
-		panner.panningModel = 'HRTF';
-		return panner;
-	}
-
 	public createGain(): GainNode {
 		return typeof this.audioContext.createGain === 'undefined' ?
 			(this.audioContext as any).createGainNode() :
