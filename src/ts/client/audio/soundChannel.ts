@@ -25,6 +25,7 @@ export class SoundChannel<T = undefined> {
 		this.channelGain.gain.value = 0;
 	}
 	unmute() {
+		this.mutted = false;
 		this.channelGain.gain.value = this._volume;
 	}
 	set volume(volume: number) {
