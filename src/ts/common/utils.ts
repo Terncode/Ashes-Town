@@ -838,6 +838,10 @@ export function shuffleSafe<A = any>(array: A[]) {
 	return shuffle([...array]);
 }
 
+export function sortSafe<A = any>(array: A[], sort: (a: A, b: A) => number = (a,b) => a > b ? 1 : -1) {
+	return [...array].sort(sort);
+}
+
 // This function mutates array
 export function deduplicateInPlace<A = any>(array: A[]): A[] {
 	const monitoringSet = new Set<A>();
