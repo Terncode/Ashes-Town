@@ -18,7 +18,7 @@ import { VolumeManager } from './volumeManager';
 import { getLoadedFile } from '../gameFileLoader';
 import { StorageService } from '../../components/services/storageService';
 import { STORAGE_KEY_AUDIO_DISABLE_LOADING, STORAGE_KEY_AUDIO_LOAD_ATTEMPT } from '../constantsStorage';
-import { canLoadAudio, failsafeMode, toggleFailsafe } from '../data';
+import { canLoadAudio, toggleFailsafe } from '../data';
 import { EntityNoise } from './entityNoise';
 
 export function getDefaultAudioSettings(): AudioSettings {

@@ -842,6 +842,24 @@ export function sortSafe<A = any>(array: A[], sort: (a: A, b: A) => number = (a,
 	return [...array].sort(sort);
 }
 
+export function stoppableIterator<T>(array: T[], cb: (item: T) => boolean) {
+	for (let i = 0; i < array.length; i++) {
+		if (cb(array[i])) {
+			break;
+		}
+	}
+}
+
+export function stoppableIterator2D<T>(array: T[][], cb: (item: T) => boolean) {
+	for (let i = 0; i < array.length; i++) {
+		for (let j = 0; j < array.length; j++) {
+			if (cb(array[i][j])) {
+				break;
+			}
+		}
+	}
+}
+
 // This function mutates array
 export function deduplicateInPlace<A = any>(array: A[]): A[] {
 	const monitoringSet = new Set<A>();
