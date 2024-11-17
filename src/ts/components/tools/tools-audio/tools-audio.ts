@@ -1,7 +1,7 @@
 import { Component, ElementRef, HostListener, OnInit, ViewChild } from "@angular/core";
 import { audioFiles } from "../../../generated/audioFiles";
 import { faHome, faSpinner } from "../../../client/icons";
-import { AudioType, MusicSource, Playable, Point } from "../../../common/interfaces/interfaces";
+import { MusicSource, Playable, Point } from "../../../common/interfaces/interfaces";
 import { getLoadedFile, handleLoad } from "../../../client/gameFileLoader";
 import { waitingForUserGesture } from "../../../client/audio/audioCTX";
 import { ChangeDetectorRef } from '@angular/core';
@@ -11,7 +11,6 @@ import { throttle } from "lodash";
 import { clamp, delay, formatDuration, point, random, stoppableIterator } from "../../../common/utils";
 import { PonyTownGame } from "../../../client/game";
 import { OnVolumeChange } from "../../../client/audio/volumeManager";
-import { SoundChannel } from "../../../client/audio/soundChannel";
 
 const STORAGE_KEY = '_TOOLS_AUDIO_SEARCH';
 @Component({
@@ -189,17 +188,19 @@ export class ToolsAudio implements OnInit {
 	}
 	set soundVolume(value: number) {
 		this._soundVolume = value;
-		for (const sound of this.getAllPlaying()) {
+		this.getAllPlaying(sound => {
 			sound.setVolume(value);
-		}
+			return false;
+		});
 	}
 	get positionVolume() {
 		return this._positionVolume;
 	}
 	set positionVolume(value: number) {
-		for (const sound of this.getAllPlaying()) {
+		this.getAllPlaying(sound => {
 			sound.setDistance(value);
-		}
+			return false;
+		});
 	}
 	stopAudio(sound: PlayingSound) {
 		sound.stop();
