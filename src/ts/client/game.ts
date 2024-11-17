@@ -29,7 +29,7 @@ import { PaletteManager } from '../graphics/paletteManager';
 import { isWebGL2 } from '../graphics/webgl/webglUtils';
 import { drawFullScreenMessage, drawNames, drawChat, drawHealthBars, drawNPCtags as drawAlwaysVisibleTags } from '../graphics/graphicsUtils';
 import { UserInput } from './input/input';
-import { version, isUsingTouch } from './data';
+import { version, isUsingTouch, failsafeMode } from './data';
 import { Game } from './gameLoop';
 import { getPixelRatio } from '../common/canvasUtils';
 import { colorToFloatArray, parseColor, colorToExistingFloatArray, makeTransparent, colorToHSVA, colorFromHSVA } from '../common/color';
@@ -381,6 +381,14 @@ export class PonyTownGame implements Game {
 
 		if (settings.browser.vibrateIntensity === undefined) {
 			settings.browser.vibrateIntensity = 50;
+		}
+
+		if (failsafeMode) {
+			settings.browser.weatherDetails = WeatherDetails.None;
+			settings.browser.graphicsQuality = GraphicsQuality.Low;
+			settings.browser.powerSaving = true;
+			settings.browser.smoothCamera = false;
+			settings.browser.screenEffects = false;
 		}
 
 		this.zoom = this.getZoom();
