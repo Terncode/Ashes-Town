@@ -231,7 +231,7 @@ ng-template(#keybindingModal)
 		ng-template([ngIf]="!audioLoading")
 			tab([title]="getLang(lang.lAudio)" [icon]="audioIcon")
 				div(*tabContent)
-					ng-template([ngIf]="hasWorkingAudio && volumeControls")
+					ng-template([ngIf]="hasWorkingAudio && volumeControls.length && !isAudioDisabledByUserExternal")
 						.dropdown-item.dropdown-item-static.item.mb-1(*ngFor="let volume of volumeControls")
 							a((click)="volume.toggle(volume.value)" [title]="getToggleTitle(volume.type)")
 								fa-icon([icon]="getSpeakerIcon(volume.value)" [fixedWidth]="true")
@@ -239,11 +239,6 @@ ng-template(#keybindingModal)
 							.text-muted.text-right( style="margin-top: -5px;")
 								small
 									| {{ volume.name }}
-								//- .text-muted.text-right(*ngIf="musicTrack && volume.type === 'music'" style="margin-top: -5px;")
-								//- 	small
-								//- 		| {{getLang(lang.lPlaying)}}: #[b {{musicTrack}}]
-								//- 		a.text-muted.ml-1((click)="nextMusicTrack()" title="Next track")
-								//- 			fa-icon([icon]="forwardIcon" [fixedWidth]="true")
 						.form-group.d-flex
 							span.m-2
 								label {{getLang(lang.lAudioStereoMode)}}
@@ -254,6 +249,11 @@ ng-template(#keybindingModal)
 								select.form-control(style="width: 150px" placeholder="action" [(ngModel)]="audioFocus")
 									option(*ngFor="let a of audioFocusLossDropdown" [ngValue]="a.type") {{a.text}}
 						
+					.form-group(*ngIf="offerAudioEnableButton")
+						custom-checkbox(
+							[(checked)]="audioEnabled"
+							[help]="getLang(lang.lAudioEngineHelp)")
+							| {{getLang(lang.lAudioEngine)}}
 					ng-template([ngIf]="!hasWorkingAudio")
 						h5 {{ audioError }}
 	.alert.alert-warning.m-2(*ngIf="failsafeMode") 

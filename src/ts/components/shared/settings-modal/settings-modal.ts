@@ -16,7 +16,7 @@ import * as lang from '../../../client/localization/langSettingsModal';
 import * as lang2 from '../../../client/localization/langMisc';
 import { definedLocalization } from '../../../client/gameUtils';
 import { Lang, languages } from '../../../client/localization/langApp';
-import { failsafeMode, isUsingKeyboard, isUsingTouch } from '../../../client/data';
+import { failsafeMode, isAudioDisabledByUser, isUsingKeyboard, isUsingTouch } from '../../../client/data';
 import { BsModalRef, BsModalService, ModalOptions } from 'ngx-bootstrap/modal';
 import { UserInput } from '../../../client/input/input';
 import { saveAs } from '../../../client/saveAs';
@@ -25,8 +25,7 @@ import { AudioChannelType } from '../../../client/interfaces';
 import { getDefaultAudioSettings, VolumeManager } from '../../../client/audio/volumeManager';
 import { customConfirm } from '../../../client/popups/confirm';
 import { lDisableSafeModeWarning } from '../../../client/localization/langMisc';
-import { STORAGE_KEY_FAILSAFE_STATUS } from '../../../client/constantsStorage';
-import { lLoading } from '../../../client/localization/langIngameNotifications';
+import { STORAGE_KEY_AUDIO_DISABLE_LOADING, STORAGE_KEY_FAILSAFE_STATUS } from '../../../client/constantsStorage';
 import { setMusicVolume } from '../../../client/audio/audioUtils';
 import { AudioEngine } from '../../../client/audio/audioEngine';
 
@@ -122,6 +121,7 @@ export class SettingsModal implements OnInit, OnDestroy {
 	browser: BrowserSettings = {};
 	accountBackup: AccountSettings = {};
 	browserBackup: BrowserSettings = {};
+	private isAudioDisabledByUser = isAudioDisabledByUser;
 	private _gpu = '';
 	private done = false;
 	private subscription?: Subscription;
@@ -250,6 +250,15 @@ export class SettingsModal implements OnInit, OnDestroy {
 		this.done = true;
 		this.settingsService.account = this.accountBackup;
 		this.settingsService.browser = this.browserBackup;
+		if (this.vh) {
+			// need to manually set it here to apply changes to audio engine
+			this.vh.setVolume('master', this.browserBackup.audio?.master || 0);
+			this.vh.setVolume('ambient', this.browserBackup.audio?.ambient || 0);
+			this.vh.setVolume('music', this.browserBackup.audio?.music || 0);
+			this.vh.setVolume('entities', this.browserBackup.audio?.entities || 0);
+			this.vh.setVolume('ui', this.browser.audio?.ui || 0);
+			this.vh.setVolume('notification', this.browser.audio?.notification || 0);
+		}
 		this.close.emit();
 	}
 	ok() {
@@ -445,21 +454,42 @@ export class SettingsModal implements OnInit, OnDestroy {
 		return !!this.game.audioEngine;
 	}
 	get audioLoading() {
-		return !this.game.audioEngine;
+		return (!this.game.audioEngine || !this.volumeControls.length) && !this.isAudioDisabledByUserExternal && !failsafeMode;
 	}
 	get audioError() {
 		const err = this.game.audioEngine;
 		if (err) {
 			return typeof err === 'number' ?
-				definedLocalization.get(err) : err;
+			this.getLang(err) : err;
 		}
-		return !this.game.audioEngine ? definedLocalization.get(lLoading) : undefined;
+		if (failsafeMode) {
+			return this.getLang(this.lang2.lSafeModeAudio);
+		}
+
+		return undefined;
 	}
 	get offerAudioEnableButton() {
-		return !failsafeMode && !this.game.audioEngine;
+		return !failsafeMode;
+	}
+	get isAudioDisabledByUserExternal() {
+		return isAudioDisabledByUser;
 	}
 	get failsafeMode() {
 		return failsafeMode;
+	}
+	get audioEnabled() {
+		return !this.isAudioDisabledByUser;
+	}
+	set audioEnabled(value: boolean) {
+		this.isAudioDisabledByUser = !value;
+		customConfirm(this.modalService, this.getLang(this.lang2.lEnableDisableWarn)).then(result => {
+			if (result) {
+				this.storage.setBoolean(STORAGE_KEY_AUDIO_DISABLE_LOADING, !value);
+				location.reload();
+			} else {
+				this.isAudioDisabledByUser = false;
+			}
+		});
 	}
 	enableAudio() {
 		//this.audio.init(this.game, this.storageService);

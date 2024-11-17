@@ -69,7 +69,7 @@ function getAudioLoader(): { callback: Loader } | undefined {
 	return undefined;
 }
 
-if (canLoadAudio || TOOLS) {
+if (canLoadAudio) {
 	const audioLoader = getAudioLoader();
 	if (audioLoader) {
 		registerLoader('Audio', 'audio', true, audioLoader.callback, (cb => cb)(), true);

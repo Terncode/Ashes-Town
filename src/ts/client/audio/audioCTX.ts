@@ -1,7 +1,7 @@
 import { SECOND } from '../../common/constants';
 import { isIOS } from '../data';
 
-const loading = new Promise<void>(resolve => {
+const userGesture = new Promise<void>(resolve => {
 	const onUserGesture = () => {
 		window.removeEventListener('click', onUserGesture);
 		window.removeEventListener('keydown', onUserGesture);
@@ -12,6 +12,7 @@ const loading = new Promise<void>(resolve => {
 	window.addEventListener('keydown', onUserGesture);
 	window.addEventListener('touch', onUserGesture);
 });
+
 export class AudioCTX {
 
 	private scratchBuffer: AudioBuffer;
@@ -20,7 +21,7 @@ export class AudioCTX {
 	}
 
 	public static async load(buffer: ArrayBuffer) {
-		await loading;
+		await userGesture;
 		let audioContext: AudioContext | undefined = undefined;
 		if (typeof AudioContext !== 'undefined') {
 			audioContext = new AudioContext();
@@ -45,7 +46,7 @@ export class AudioCTX {
 
 export function waitingForUserGesture() {
 	return new Promise<boolean>(resolve => {
-		Promise.race([loading, new Promise<void>(r => {
+		Promise.race([userGesture, new Promise<void>(r => {
 			setTimeout(() => {
 				resolve(true);
 				r();
@@ -54,6 +55,10 @@ export function waitingForUserGesture() {
 			resolve(false);
 		});
 	});
+}
+
+export function waitForUserGesture() {
+	return userGesture;
 }
 
 export class LiveBufferSource {

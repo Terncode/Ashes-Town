@@ -69,6 +69,10 @@ function setKeyboard() {
 
 let hardwareConcurrency = 0;
 
+export const isBraveBrowser =  typeof window !==  'undefined' &&
+								typeof window.navigator !== 'undefined' &&
+								typeof (window.navigator as any).brave !== 'undefined';
+
 /* istanbul ignore next */
 if (typeof window !== 'undefined') {
 	if (!/windows/i.test(navigator.userAgent)) {
@@ -107,19 +111,18 @@ function storageBoolean(key: string) {
 	return undefined;
 }
 
-export function toggleFailsafe(value: boolean) {
+export function toggleFailsafe(value: boolean): never {
 	localStorage.setItem(STORAGE_KEY_FAILSAFE_STATUS, JSON.stringify(value));
 	location.reload();
+	throw new Error(`Toggling failsafe ${value}`);
 }
 
 export const isIOS = typeof window !== 'undefined' && window.navigator.vendor.indexOf('Apple') >= 0;
-
 
 export const failsafeMode = storageBoolean(STORAGE_KEY_FAILSAFE_STATUS);
 
 export const isAudioSupported = typeof Audio !== 'undefined' || 'webkitAudioContext' in window;
 
-export const canLoadAudio = !storageBoolean(STORAGE_KEY_FAILSAFE_STATUS) && (() => {
-	const s = storageBoolean(STORAGE_KEY_AUDIO_DISABLE_LOADING);
-	return s == null || s;
-})();
+export const isAudioDisabledByUser = !!storageBoolean(STORAGE_KEY_AUDIO_DISABLE_LOADING);
+
+export const canLoadAudio = !storageBoolean(STORAGE_KEY_FAILSAFE_STATUS) && !isAudioDisabledByUser;

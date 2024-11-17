@@ -9,7 +9,7 @@ import { VisibilityChange } from '../../components/services/visibilityChange';
 import { audioFiles } from '../../generated/audioFiles';
 import { PonyTownGame } from '../game';
 import { AudioSpriteDefinitions } from '../interfaces';
-import { AudioCTX, waitingForUserGesture } from './audioCTX';
+import { AudioCTX, waitForUserGesture } from './audioCTX';
 import { getAmbientTracksPlayable, getMusicTracks } from './audioUtils';
 import { MusicPlayer } from './musicPlayer';
 import { PlayingSound } from './playingSound';
@@ -18,7 +18,7 @@ import { VolumeManager } from './volumeManager';
 import { getLoadedFile } from '../gameFileLoader';
 import { StorageService } from '../../components/services/storageService';
 import { STORAGE_KEY_AUDIO_DISABLE_LOADING, STORAGE_KEY_AUDIO_LOAD_ATTEMPT } from '../constantsStorage';
-import { toggleFailsafe } from '../data';
+import { canLoadAudio, failsafeMode, toggleFailsafe } from '../data';
 import { EntityNoise } from './entityNoise';
 
 export function getDefaultAudioSettings(): AudioSettings {
@@ -72,8 +72,6 @@ export class AudioEngine {
 	musicShuffler?: ShuffleAvoidLastItem<MusicSource>;
 	ambientShuffler?: ShuffleAvoidLastItem<Playable>;
 
-	// We don't have z in 2D game although we could simulate by layering
-	// not sure if it really make sense
 	private pool = new Pool(maxEntitiesChannels, false, () => new AudioLocation());
 
 	constructor(private game: PonyTownGame, visibilityChange: VisibilityChange, settings: SettingsService, context: AudioCTX,
@@ -90,7 +88,7 @@ export class AudioEngine {
 
 		this.entityNoise = new EntityNoise(game, this);
 
-		attachDebugMethod('audioEngine2', this);
+		attachDebugMethod('audioEngine', this);
 
 		visibilityChange.onFocusLost.subscribe(hidden => {
 
@@ -141,28 +139,30 @@ export class AudioEngine {
 
 	public static async load(storage: StorageService, game: PonyTownGame,
 		visibilityChange: VisibilityChange, settings: SettingsService) {
-		const storageAttempt = storage.getStorageKey(STORAGE_KEY_AUDIO_LOAD_ATTEMPT);
-		let attempt = storageAttempt.getInt();
-		attempt++;
-		storageAttempt.setInt(attempt);
+		if (canLoadAudio) {
+			const storageAttempt = storage.getStorageKey(STORAGE_KEY_AUDIO_LOAD_ATTEMPT);
+			let attempt = storageAttempt.getInt();
+			if (attempt >= 3) {
+				storageAttempt.remove();
+				toggleFailsafe(true);
+			} else if (storage.getBoolean(STORAGE_KEY_AUDIO_DISABLE_LOADING)) {
+				storageAttempt.remove();
+			}
 
-		if (attempt >= 3) {
-			storageAttempt.remove();
-			toggleFailsafe(true);
-			throw new Error('Unable to load audio');
-		} else if (storage.getBoolean(STORAGE_KEY_AUDIO_DISABLE_LOADING)) {
-			storageAttempt.remove();
-		} else {
-			await waitingForUserGesture();
+			await waitForUserGesture();
+
+			attempt++;
+			storageAttempt.setInt(attempt);
 			const buffer = await getLoadedFile('audio');
 			if (buffer[0]) {
 				const audioContext = await AudioCTX.load(buffer[0]);
-				storageAttempt.remove();
-				return new AudioEngine(game, visibilityChange,
+				const audioEngine = new AudioEngine(game, visibilityChange,
 					settings, audioContext, audioFiles.sprite);
+
+				storageAttempt.remove();
+				return audioEngine;
 			}
 		}
-
 		return undefined;
 	}
 
