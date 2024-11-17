@@ -456,6 +456,12 @@ export class SettingsModal implements OnInit, OnDestroy {
 	get audioLoading() {
 		return (!this.game.audioEngine || !this.volumeControls.length) && !this.isAudioDisabledByUserExternal && !failsafeMode;
 	}
+	get safeMode() {
+		return failsafeMode;
+	}
+	get disableInvItemPickups() {
+		return this.account.disableInvItemPickups && !this.account.disableInvItemRendering;
+	}
 	get audioError() {
 		const err = this.game.audioEngine;
 		if (err) {

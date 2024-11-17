@@ -8,6 +8,9 @@ ng-template(#keybindingModal)
 		| {{getLang(lang.lSettings)}}
 
 .modal-body.modal-checkboxes
+	.alert.alert-warning.m-2(*ngIf="failsafeMode") 
+		| {{getLang(lang2.lSafeModeActive)}} 
+		button.btn.btn-warning.border-danger((click)="disableSafeMode()") {{getLang(lang2.lDisable)}}
 	tabset(type="pills" #tabset)
 		tab([title]="getLang(lang.lGame)" [icon]="gameIcon")
 			div(*tabContent)
@@ -44,6 +47,7 @@ ng-template(#keybindingModal)
 					label#graphics-quality-label {{getLang(lang.lGraphicsQuality)}}
 					div
 						slider-bar.mr-2.mb-2(
+							[disabled]="safeMode"
 							[(value)]="browser.graphicsQuality" [min]="0" [max]="maxGraphicsQuality" [step]="1"
 							style="max-width: 300px" labelledBy="graphics-quality-label")
 						| {{graphicsQualityText}}
@@ -51,12 +55,14 @@ ng-template(#keybindingModal)
 					label#graphics-quality-label {{getLang(lang.lWeatherDetails)}}
 					div
 						slider-bar.mr-2.mb-2(
+							[disabled]="safeMode"
 							[(value)]="browser.weatherDetails" [min]="0" [max]="maxWeatherDetails" [step]="1"
 							style="max-width: 300px" labelledBy="weather-details-label")
 						| {{weatherDetailsText}}
 				label(*ngIf="hideGraphicSettings") {{getLang(lang.lGraphicOnlyAvailableInGame)}}
 				.form-group
-				custom-checkbox(*ngIf="browser.graphicsQuality !== 0"
+				custom-checkbox(
+					[disabled]="safeMode || browser.graphicsQuality === 0"
 					[(checked)]="screenEffects"
 					[help]="getLang(lang.lScreenEffectHelp)")
 					| {{getLang(lang.lScreenEffect)}}
@@ -71,12 +77,13 @@ ng-template(#keybindingModal)
 						[help]="getLang(lang.lBrightNightHelp)")
 						| {{getLang(lang.lBrightNight)}}
 				.form-group
-					custom-checkbox(
+					custom-checkbox([disabled]="safeMode"
 						[(checked)]="smoothCamera"
 						[help]="getLang(lang.lSmoothCamHelp)")
 						| {{getLang(lang.lSmoothCam)}}
 				.form-group
 					custom-checkbox(
+						[disabled]="safeMode"
 						[(checked)]="browser.powerSaving"
 						[help]="getLang(lang.lPowerSavingHelp)")
 						| {{getLang(lang.lPowerSaving)}}
@@ -208,9 +215,10 @@ ng-template(#keybindingModal)
 						[(checked)]="account.disableInvItemRendering"
 						[help]="getLang(lang.lDisableInvItemRenderingHelp)")
 						| {{getLang(lang.lDisableInvItemRendering)}}
-				.form-group(*ngIf="!account.disableInvItemRendering")
+				.form-group()
 					custom-checkbox(
-						[(checked)]="account.disableInvItemPickups"
+						[disabled]="!account.disableInvItemRendering"
+						[(checked)]="disableInvItemPickups"
 						[help]="getLang(lang.lDisableInvItemPickupsHelp)")
 						| {{getLang(lang.lDisableInvItemPickups)}}
 				.form-group(*ngIf="isUsingTouch") 
@@ -256,9 +264,6 @@ ng-template(#keybindingModal)
 							| {{getLang(lang.lAudioEngine)}}
 					ng-template([ngIf]="!hasWorkingAudio")
 						h5 {{ audioError }}
-	.alert.alert-warning.m-2(*ngIf="failsafeMode") 
-		| {{getLang(lang2.lSafeModeActive)}} 
-		button.btn.btn-warning.border-danger((click)="disableSafeMode()") {{getLang(lang2.lDisable)}}
 
 .modal-footer.d-flex
 	button.btn.btn-wide.btn-outline-secondary.d-none.d-sm-block((click)="reset()")
