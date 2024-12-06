@@ -1299,7 +1299,7 @@ export const teapot1heldFree = collectable(n('teapot1heldFree'),
 export const flowerpot1 = doodad(n('flowerpot1'), sprites.flowerpot1, 5, 19, 0);
 
 // misc dec
-export const trashbin1 = doodad(n('trashbin1'), sprites.misc7_trashbin1, 8, 16, 0,
+export const trashbin1 = doodad(n('trashbin1'), sprites.trashbin_trashbin1, 8, 16, 0,
 	mixColliderRounded(-9, -2, 19, 9, 3, false));
 
 export const mane6shelf = doodad(n('mane6shelf'), sprites.mane6shelf, 26, 71, 0,
@@ -1654,7 +1654,7 @@ export const buildingDockSign = doodad(n('buildingDockSign'),
 const mreboxCollider = mixColliderRect(-18, -18, 43, 18);
 export const mrebox = doodad(n('mrebox'), sprites.misc1_mrebox, 12, 36, 0,
 	mixFlags(EntityFlags.StaticY), mreboxCollider);
-export const cardboardbox = doodad(n('cardboardbox'), sprites.misc1_box, 15, 38, 0,
+export const cardboardbox = doodad(n('cardboardbox'), sprites.trash2$cardboardbox_box, 15, 38, 0,
 	mixColliderRect(-15, -18, 31, 21));
 
 
@@ -1972,10 +1972,10 @@ export const knifeTall = doodad(n('knifeTall'), sprites.wepmel$sharp_knife, 6, 3
 	mixFlags(EntityFlags.Interactive),
 	mixInteract(-7, -35, 22, 8, 2));
 
-export const trashbin2a = doodad(n('trashbin2a'), sprites.misc1_trashbin2, 9, 38, 0,
+export const trashbin2a = doodad(n('trashbin2a'), sprites.trashbin_trashbin2, 9, 38, 0,
 	mixColliderRounded(-16, -12, 31, 15, 4), mixInteract(-9, -30, 17, 20, 1));
 
-export const trashbin2b = doodad(n('trashsbin2b'), sprites.misc1_trashbin2, 9, 38, 1,
+export const trashbin2b = doodad(n('trashsbin2b'), sprites.trashbin_trashbin2, 9, 38, 1,
 	mixColliderRounded(-16, -12, 31, 15, 4), mixInteract(-9, -30, 17, 20, 1));
 
 export const ammobox2 = doodad(n('ammobox2'), sprites.misc2_ammobox1, 7, 16, 0,
@@ -1985,7 +1985,7 @@ export const ammobox3 = doodad(n('ammobox3'), sprites.misc2_ammobox2, 10, 20, 0,
 	mixColliderRect(-15, -7, 31, 9, true));
 
 
-export const trashcontainer1 = doodad(n('trashcontainer1'), sprites.misc7_trashcontainer, 35, 44, 0,
+export const trashcontainer1 = doodad(n('trashcontainer1'), sprites.trashbin_trashcontainer, 35, 44, 0,
 	mixColliderRect(-41, -20, 88, 21));
 
 export const safe1 = doodad(n('safe1'), sprites.misc2_safe1, 13, 67, 0,
