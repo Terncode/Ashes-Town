@@ -1685,7 +1685,7 @@ export const invGift = describeInventoryItem('gift', { default: '🎄 Gift', ru:
 	invAction: InvAction.Hold,
 	maxQuantity: 8,
 	icon: {
-		sprite: sprites.gift_1,
+		sprite: sprites.gift_small,
 		palletIndex: 3
 	}
 });
@@ -1705,7 +1705,7 @@ export const invGiftWeapons = describeInventoryItem('gift-weapons', { default: '
 	invAction: InvAction.Hold,
 	maxQuantity: 8,
 	icon: {
-		sprite: sprites.gift_1,
+		sprite: sprites.gift_small,
 	}
 });
 //random
@@ -1715,7 +1715,7 @@ export const invGiftRandomItem = describeInventoryItem('gift-random-item', { def
 	invAction: InvAction.Hold,
 	maxQuantity: 16,
 	icon: {
-		sprite: sprites.gift$new_small,
+		sprite: sprites.gift_small,
 		palletIndex: 3
 	}
 });
