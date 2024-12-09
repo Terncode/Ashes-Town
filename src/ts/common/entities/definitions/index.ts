@@ -40,5 +40,6 @@ export * from './trees';
 export * from './colliders';
 export * from './decorations';
 export * from './weapons';
+export * from './gifts';
 export * from './misc';
 export * from './unsorted';

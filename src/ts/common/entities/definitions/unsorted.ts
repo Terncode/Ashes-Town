@@ -976,62 +976,6 @@ export const capPick = doodad(n('cap-pick'), sprites.cap_mouth, 5, 0, 0,
 export const capPick2 = doodad(n('cap-pick-2'), sprites.cap_pick, 5, 0, 0,
 	mixPickable(31, 39));
 
-// gifts
-const giftInteractive = mixInteract(-9, -15, 18, 20, 1.5);
-const giftPickable = mixPickable(32, 53);
-const giftOffsetX = 6;
-const giftOffsetY = 15;
-const giftCol = mixColliderRounded(-8, -3, 17, 8, 5);
-
-export const gift1 = doodad(n('gift-1'), sprites.gift_small, giftOffsetX, giftOffsetY, 0, //has toys
-	giftInteractive,
-	giftPickable,
-	mixFlags(EntityFlags.Usable), giftCol);
-export const gift1flip = doodad(n('gift-1-flip'), sprites.gift_small2, giftOffsetX, giftOffsetY, 0,  //has toys
-	giftInteractive,
-	giftPickable,
-	mixFlags(EntityFlags.Usable), giftCol);
-
-export const gift2 = doodad(n('gift-2'), sprites.gift_small, giftOffsetX, giftOffsetY, 1, giftInteractive, giftPickable, giftCol);
-export const gift2flip = doodad(n('gift-2-flip'), sprites.gift_small2, giftOffsetX, giftOffsetY, 1, giftInteractive, giftPickable, giftCol);
-
-export const gift3 = doodad(n('gift-3'), sprites.gift_small, giftOffsetX, giftOffsetY, 3, giftInteractive, giftPickable, giftCol);
-export const gift3flip = doodad(n('gift-3-flip'), sprites.gift_small2, giftOffsetX, giftOffsetY, 3, giftInteractive, giftPickable, giftCol);
-
-export const gift4 = doodad(n('gift-4'), sprites.gift_small, 7, 12, 2, giftCol);
-export const gift4flip = doodad(n('gift-4-flip'), sprites.gift_small, 7, 12, 2, giftCol);
-export const gift4NoCol = doodad(n('gift-4-NoCol'), sprites.gift_small, 7, 12, 2);
-
-export const gift5 = doodad(n('gift-5'), sprites.gift_small3, giftOffsetX, giftOffsetY, 0,
-	giftInteractive,
-	giftPickable,
-	mixFlags(EntityFlags.Usable), giftCol);
-/*export const gift5flip = doodad(n('gift-5-flip'), sprites.gift_small3, giftOffsetX, giftOffsetY, 0,
-	giftInteractive,
-	giftPickable,
-	mixFlags(EntityFlags.Usable), giftCol);*/
-
-export const gift6 = doodad(n('gift-6'), sprites.gift_small4, giftOffsetX, giftOffsetY, 0,
-	giftInteractive,
-	giftPickable,
-	mixFlags(EntityFlags.Usable), giftCol);
-/*export const gift6flip = doodad(n('gift-6-flip'), sprites.gift_small4, giftOffsetX, giftOffsetY, 0,
-	giftInteractive,
-	giftPickable,
-	mixFlags(EntityFlags.Usable), giftCol);*/
-
-export const giftSmallOpenableRandomItem1 = doodad(n('giftSmallOpenableRandomItem1'),
-	sprites.gift_small, giftOffsetX, giftOffsetY, 3, //has random item
-	giftInteractive,
-	giftPickable,
-	mixFlags(EntityFlags.Usable), giftCol);
-
-export const giftSmallOpenableRandomItem2 = doodad(n('giftSmallOpenableRandomItem2'),
-	sprites.gift_small, giftOffsetX, giftOffsetY, 3,  //has random item
-	giftInteractive,
-	giftPickable,
-	mixFlags(EntityFlags.Usable), giftCol);
-
 //candy
 export const candyCorn = doodad(n('candy-corn'), sprites.halloween2024_candycorn, 4, 3, 0,
 	mixInteract(-7, -3, 15, 15, 1.5),
