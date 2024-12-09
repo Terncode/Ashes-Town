@@ -1419,6 +1419,8 @@ const eatableType = [
 	...entities.grapesGreen.map(g => g.type),
 	...entities.grapesPurple.map(g => g.type),
 	entities.medicineCarex.type,
+	entities.snowballHeld.type,
+	entities.snowballHeld2.type,
 ];
 
 export function isEatable(type: number|undefined) {

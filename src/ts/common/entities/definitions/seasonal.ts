@@ -110,7 +110,25 @@ export const snowpatch10b = doodad(n('snowpatch10b'), sprites.snowpatch_10b, 0, 
 export const snowpatch10c = doodad(n('snowpatch10c'), sprites.snowpatch_10c, 0, -6, 0,
 	mixOrder(-1), mixFlags(EntityFlags.StaticY));
 
+//snowballs
+export const snowballSmall = doodad(n('snowballSmall'), sprites.snowball_small, 6, 0, 0);
+export const snowballSmall2 = doodad(n('snowballSmall2'), sprites.snowball_small2, 6, 0, 0);
+export const snowballSmall3 = doodad(n('snowballSmall3'), sprites.snowball_small3, 6, 0, 0);
 
+export const snowballMedium = doodad(n('snowballMedium'), sprites.snowball_medium, 14, 10, 0);
+
+export const snowballBig = doodad(n('snowballBig'), sprites.snowball_big, 17, 20, 0);
+export const snowballBig2 = doodad(n('snowballBig2'), sprites.snowball_big2, 18, 22, 0);
+
+export const snowballPile = doodad(n('snowballPile'), sprites.snowball_smallballPile, 10, 5, 0);
+export const snowballPile2 = doodad(n('snowballPile2'), sprites.snowball_smallballPile2, 10, 5, 0);
+
+export const snowballHeld = collectable(n('snowballHeld'),
+	sprites.snowball_smallballHeld, 0, mixPickable(29, 46), mixFlags(EntityFlags.Usable));
+export const snowballHeld2 = collectable(n('snowballHeld2'),
+	sprites.snowball_smallballHeld2, 0, mixPickable(30, 45), mixFlags(EntityFlags.Usable));
+
+//halloween stuff
 export const halloweenSan = doodad(n('halloweenSan'),
 	sprites.halloween_san, 8, 63, 0, mixColliderRounded(-10, -5, 22, 8, 3, false));
 export const halloweenTrick = doodad(n('halloweenTrick'),
