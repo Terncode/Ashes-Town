@@ -1,7 +1,7 @@
 import * as sprites from '../../../generated/sprites';
 import { WHITE } from '../../colors';
 import { AnimatedRenderable, EntityFlags } from '../../interfaces/interfaces';
-import { AnimatedRenderable1, mixAnimation, mixColliderRect, mixColliderRounded, mixFlags,
+import { AnimatedRenderable1, mixAnimation, mixColliderRounded, mixFlags,
 	mixInteract, mixLight, mixLightSprite, mixOrder, mixPickable } from '../mixins';
 import { jackLanternCollider, jackoLanternPickable, jackoLightColor } from '../quickMix';
 import { doodad, n, decal, registerMix, collectable } from '../register';
@@ -9,18 +9,28 @@ import { withAlphaFloat } from '../../color';
 import { repeat } from '../../utils';
 
 
-export const snowpony1 = doodad(n('snowpony-1'), sprites.snowpony_1, 13, 36, 0, mixColliderRounded(-12, -9, 25, 7, 2));
-export const snowpony2 = doodad(n('snowpony-2'), sprites.snowpony_2, 16, 37, 0, mixColliderRounded(-12, -4, 25, 7, 2));
-export const snowpony3 = doodad(n('snowpony-3'), sprites.snowpony_3, 20, 42, 0, mixColliderRounded(-12, -4, 25, 7, 2));
-export const snowpony4 = doodad(n('snowpony-4'), sprites.snowpony_4, 20, 40, 0, mixColliderRounded(-19, -4, 28, 7, 2));
-export const snowpony5 = doodad(n('snowpony-5'), sprites.snowpony_5, 20, 40, 0, mixColliderRounded(-19, -4, 28, 7, 2));
-export const snowpony6 = doodad(n('snowpony-6'), sprites.snowpony_6, 12, 45, 0, mixColliderRounded(-12, -9, 25, 7, 2));
-export const snowpony7 = doodad(n('snowpony-7'), sprites.snowpony_7, 14, 41, 0, mixColliderRounded(-12, -5, 25, 7, 2));
-export const snowpony8 = doodad(n('snowpony-8'), sprites.snowpony_8, 12, 27, 0, mixColliderRounded(-11, -5, 25, 7, 2));
-export const snowpony9 = doodad(n('snowpony-9'), sprites.snowpony_9, 12, 31, 0, mixColliderRounded(-9, -9, 25, 7, 2));
-export const snowpony10 = doodad(n('snowpony10'), sprites.snowpony_10, 15, 47, 0, mixColliderRounded(-9, -5, 25, 7, 2));
-export const mistletoe = doodad(n('mistletoe'), sprites.mistletoe, 5, 65);
-export const holly = doodad(n('holly'), sprites.holly, 5, 25, 0, mixOrder(2));
+export const snowpony1 = doodad(n('snowpony-1'), sprites.snowpony_1, 14, 36, 0, mixColliderRounded(-12, -1, 25, 7, 2));
+export const snowpony2 = doodad(n('snowpony-2'), sprites.snowpony_2, 17, 37, 0, mixColliderRounded(-12, -4, 25, 7, 2));
+export const snowpony3 = doodad(n('snowpony-3'), sprites.snowpony_3, 18, 42, 0, mixColliderRounded(-12, -4, 25, 7, 2));
+export const snowpony4 = doodad(n('snowpony-4'), sprites.snowpony_4, 16, 40, 0, mixColliderRounded(-24, -5, 28, 7, 2));
+export const snowpony5 = doodad(n('snowpony-5'), sprites.snowpony_5, 17, 40, 0, mixColliderRounded(-15, -4, 28, 7, 2));
+export const snowpony6 = doodad(n('snowpony-6'), sprites.snowpony_6, 14, 39, 0, mixColliderRounded(-12, -6, 25, 7, 2));
+export const snowpony7 = doodad(n('snowpony-7'), sprites.snowpony_7, 16, 42, 0, mixColliderRounded(-12, -5, 25, 7, 2));
+export const snowpony8 = doodad(n('snowpony-8'), sprites.snowpony_8, 14, 27, 0, mixColliderRounded(-11, -5, 25, 7, 2));
+export const snowpony9 = doodad(n('snowpony-9'), sprites.snowpony_9, 14, 26, 0, mixColliderRounded(-9, -4, 25, 7, 2));
+export const snowpony10 = doodad(n('snowpony10'), sprites.snowpony_10, 17, 45, 0, mixColliderRounded(-10, -3, 25, 7, 2));
+export const snowpony11 = doodad(n('snowpony11'), sprites.snowpony_11, 14, 38, 0, mixColliderRounded(-11, -2, 25, 7, 2));
+export const snowpony12 = doodad(n('snowpony12'), sprites.snowpony_12, 14, 21, 0, mixColliderRounded(-9, -2, 25, 7, 2));
+export const snowpony13 = doodad(n('snowpony13'), sprites.snowponyAlt_13, 18, 67, 0, mixColliderRounded(-12, -1, 25, 7, 2));
+export const snowpony14 = doodad(n('snowpony14'), sprites.snowpony_14, 14, 43, 0, mixColliderRounded(-9, -5, 25, 7, 2));
+export const snowpony15 = doodad(n('snowpony15'), sprites.snowpony_15, 16, 36, 0, mixColliderRounded(-13, -5, 25, 7, 2));
+export const snowpony16 = doodad(n('snowpony16'), sprites.snowpony_16, 16, 35, 0, mixColliderRounded(-12, -3, 25, 7, 2));
+export const snowpony17 = doodad(n('snowpony17'), sprites.snowpony_17, 16, 35, 0, mixColliderRounded(-12, -3, 25, 7, 2));
+export const snowpony18 = doodad(n('snowpony18'), sprites.snowpony_18, 16, 25, 0, mixColliderRounded(-12, -5, 25, 7, 2));
+export const snowpony19 = doodad(n('snowpony19'), sprites.snowpony_19, 14, 26, 0, mixColliderRounded(-12, -5, 25, 7, 2));
+export const snowpony20 = doodad(n('snowpony20'), sprites.snowpony_20, 14, 25, 0, mixColliderRounded(-12, -5, 25, 7, 2));
+export const snowpony21 = doodad(n('snowpony21'), sprites.snowpony_21, 14, 19, 0, mixColliderRounded(-13, -5, 25, 7, 2));
+export const snowpony22 = doodad(n('snowpony22'), sprites.snowponyAlt_22, 14, 36, 0, mixColliderRounded(-13, -5, 25, 7, 2));
 
 export const snowponies = [
 	snowpony1,
@@ -32,8 +42,33 @@ export const snowponies = [
 	snowpony7,
 	snowpony8,
 	snowpony9,
-	snowpony10
+	snowpony10,
+	snowpony11,
+	snowpony12,
+	snowpony13,
+	snowpony14,
+	snowpony15,
+	snowpony16,
+	snowpony17,
+	snowpony18,
+	snowpony19,
+	snowpony20,
+	snowpony21,
+	snowpony22,
 ];
+
+export const snowponyDev = doodad(n('snowponyDev-sockz'), sprites.snowponyDev_1, 12, 40, 0, mixColliderRounded(-12, 3, 25, 7, 2));
+export const snowponyDev2 = doodad(n('snowponyDev-ghastly'), sprites.snowponyDev_2, 16, 40, 0, mixColliderRounded(-12, -1, 25, 7, 2));
+export const snowponyDev3 = doodad(n('snowponyDev-crackers'), sprites.snowponyDev_3, 16, 42, 0, mixColliderRounded(-12, -1, 25, 7, 2));
+export const snowponyDev4 = doodad(n('snowponyDev-nic'), sprites.snowponyDev_4, 17, 36, 0, mixColliderRounded(-12, -1, 25, 7, 2));
+export const snowponyDev5 = doodad(n('snowponyDev-nightly'), sprites.snowponyDev_5, 16, 36, 0, mixColliderRounded(-12, -1, 25, 7, 2));
+export const snowponyDev6 = doodad(n('snowponyDev-stripes'), sprites.snowponyDev_6, 17, 36, 0, mixColliderRounded(-12, -1, 25, 7, 2));
+export const snowponyDev7 = doodad(n('snowponyDev-luka'), sprites.snowponyDev_7, 15, 36, 0, mixColliderRounded(-12, -1, 25, 7, 2));
+export const snowponyDev8 = doodad(n('snowponyDev-soa'), sprites.snowponyDev_8, 14, 36, 0, mixColliderRounded(-12, -1, 25, 7, 2));
+export const snowponyDev9 = doodad(n('snowponyDev-terncode'), sprites.snowponyDev_9, 16, 36, 0, mixColliderRounded(-12, -1, 25, 7, 2));
+
+export const mistletoe = doodad(n('mistletoe'), sprites.mistletoe, 5, 65);
+export const holly = doodad(n('holly'), sprites.holly, 5, 25, 0, mixOrder(2));
 
 export const snowPileTinier = decal(n('snowpile-tinier'), sprites.snowpile_tinier);
 export const snowPileTiny = decal(n('snowpile-tiny'), sprites.snowpile_tiny);
@@ -43,6 +78,12 @@ export const snowPileMedium = doodad(n('snowpile-medium'), sprites.snowpile_medi
 	mixColliderRounded(-32, -2, 60, 23, 7, false));
 export const snowPileBig = doodad(n('snowpile-big'), sprites.snowpile_big, 55, 28, 0,
 	mixColliderRounded(-42, -4, 80, 31, 7, true));
+
+export const snowPileSmall2 = doodad(n('snowpile-small2'), sprites.snowpile_small2, 15, 7, 0);
+export const snowPileSmall3 = doodad(n('snowpile-small3'), sprites.snowpile_small3, 10, 5, 0);
+
+export const snowPilePacked = doodad(n('snowpile-packed'), sprites.snowpile_packed, 45, 18, 0,
+	mixColliderRounded(-32, -2, 60, 23, 7, false));
 
 export const jackoOnNoCollider = doodad(n('jackoOnNoCollider'), sprites.pumpkin_on, 11, 15, 0,
 	mixLightSprite(sprites.pumpkin_light, WHITE, 11, 15),
@@ -291,35 +332,6 @@ export const leaves5 = decal(n('leaves-5'), sprites.leaves_5);
 //const smallLeafPileCollider = mixColliderRect(-12, -7, 25, 12);
 //export const [leafpileSmallYellow, leafpileSmallOrange, leafpileSmallRed]
 //	= doodadSet(n('leafpile-small'), sprites.leafpile_small, 18, 16, smallLeafPileCollider);
-
-// gift piles
-
-export const giftPileSign = doodad(n('giftpile-sign'), sprites.gift$giftpile_sign, 47, 39, 0,
-	mixColliderRounded(-44, -21, 89, 55, 7));
-export const giftPileTree = doodad(n('giftpile-tree'), sprites.gift$giftpile_tree, 42, 21, 0,
-	mixColliderRounded(-41, -12, 83, 28, 7));
-export const giftPilePine = doodad(n('giftpile-pine'), sprites.gift$giftpile_pine, 56, 24, 0,
-	mixColliderRounded(-51, -19, 102, 40, 7));
-
-export const giftPile1 = doodad(n('giftpile-1'), sprites.gift$giftpile_1, 28, 26, 0,
-	mixColliderRect(-28, -9, 57, 33));
-export const giftPile2 = doodad(n('giftpile-2'), sprites.gift$giftpile_2, 30, 27, 0,
-	mixColliderRect(-28, -10, 57, 35));
-export const giftPile3 = doodad(n('giftpile-3'), sprites.gift$giftpile_3, 29, 23, 0,
-	mixColliderRect(-28, -9, 57, 31));
-export const giftPile4 = doodad(n('giftpile-4'), sprites.gift$giftpile_4, 26, 16, 0,
-	mixColliderRect(-25, -6, 51, 24));
-export const giftPile5 = doodad(n('giftpile-5'), sprites.gift$giftpile_5, 20, 20, 0,
-	mixColliderRect(-19, -7, 40, 25));
-export const giftPile6 = doodad(n('giftpile-6'), sprites.gift$giftpile_6, 19, 23, 0,
-	mixColliderRect(-19, -9, 38, 30));
-
-export const giftBig1 = doodad(n('giftBig1'), sprites.gift$giftpile_gift1, 12, 17, 0,
-	mixColliderRounded(-17, -3, 37, 18, 3));
-export const giftBig1NoCol = doodad(n('giftBig1NoCol'), sprites.gift$giftpile_gift1, 12, 17, 0);
-export const giftBig2 = doodad(n('giftBig2'), sprites.gift$giftpile_gift2, 12, 20, 0,
-	mixColliderRounded(-18, -3, 37, 12, 4));
-export const giftBig2NoCol = doodad(n('giftBig2NoCol'), sprites.gift$giftpile_gift2, 12, 20, 0);
 
 // confetti
 
