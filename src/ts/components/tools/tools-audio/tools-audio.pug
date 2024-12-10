@@ -1,0 +1,95 @@
+a.btn.btn-default(routerLink="/")
+	fa-icon([icon]="homeIcon" [fixedWidth]="true")
+
+div(*ngIf="loading")
+	fa-icon.mr-1([icon]="spinnerIcon" [spin]="true")
+	| {{ error || awaitingUser ? 'Waiting for user gesture' : 'Audio engine loading...' }} 
+	
+h1 Audio
+.d-inline-flex.flex-row.m-2
+	.d-inline-flex.flex-column.m-2 
+		input.form-control.input-sm.ml-1(type="text" [(ngModel)]="search")
+		button.btn.btn-xs.btn-primary.mt-1(*ngFor="let audio of filtered" (click)="playAudio(audio[0])")
+			| {{ audio[0] }} {{ c(audio[1][1]) }}
+		br
+		button.btn.btn-xs.btn-primary.mt-1(*ngFor="let audio of music" (click)="playMusic(audio)")
+			| {{ audio }}
+	.d-inline-flex.flex-column.m-2
+		.d-inline-flex.flex-row
+			.border.border-primary.d-inline-flex.flex-column
+				button.btn.btn-xs.m-2([class.btn-primary]="randomPitch" [class.btn-secondary]="!randomPitch"
+					(click)="randomPitch=!randomPitch" ) Random pitch
+				button.btn.btn-xs.m-2([class.btn-primary]="loop" [class.btn-secondary]="!loop"
+					(click)="loop=!loop" ) Loop
+				
+				span POS {{z}}
+				//- canvas(#canvas (mousedown)=("mouseDown($event)"))
+
+				.control-input 
+					div Z
+					slider-bar.mr-2(
+						[(value)]="zInput" style="max-width: 200px" [min]="-1" [max]="1" [step]="0.01")
+				.control-input 
+					div Pitch ({{ pitch }})
+					slider-bar.mr-2(
+						[(value)]="pitch" style="max-width: 200px" [min]="0" [max]="5" [step]="0.01")
+					button.btn.btn-xs.btn-primary.m-2((click)="stopAll()") StopAll
+				.control-input 
+					div Sound volume ({{ soundVolume }})
+					slider-bar.mr-2(
+						[(value)]="soundVolume" style="max-width: 200px" [min]="0" [max]="100" [step]="1")
+				.control-input 
+					div Position volume ({{ positionVolume }})
+					slider-bar.mr-2(
+						[(value)]="positionVolume" style="max-width: 200px" [min]="0" [max]="100" [step]="1")
+					button.btn.btn-xs.btn-primary.m-2((click)="stopAll()") StopAll
+		.border.border-primary(*ngIf="audioEngine")
+			div
+				div Master
+				slider-bar.mr-2(
+					[value]="getVolume('master')"
+					(valueChange)="setVolume('master', $event)"
+					style="max-width: 200px" [min]="-1" [max]="100")
+				div
+				div music
+				slider-bar.mr-2(
+					[value]="getVolume('music')"
+					(valueChange)="setVolume('music', $event)"
+					style="max-width: 200px" [min]="-1" [max]="100")
+			div
+				div UI
+				slider-bar.mr-2(
+					[value]="getVolume('ui')"
+					(valueChange)="setVolume('ui', $event)"
+					style="max-width: 200px" [min]="-1" [max]="100")
+			div
+				div Ambient
+				slider-bar.mr-2(
+					[value]="getVolume('ambient')"
+					(valueChange)="setVolume('ambient', $event)"
+					style="max-width: 200px" [min]="-1" [max]="100")
+			div
+				div Entities
+				slider-bar.mr-2(
+					[value]="getVolume('entities')"
+					(valueChange)="setVolume('entities', $event)"
+					style="max-width: 200px" [min]="-1" [max]="100")
+			div
+				div Notifications
+				slider-bar.mr-2(
+					[value]="getVolume('notification')"
+					(valueChange)="setVolume('notification', $event)"
+					style="max-width: 200px" [min]="-1" [max]="100")
+	.d-inline-flex.flex-column
+		div.border.border-primary.mt-1(*ngFor="let sound of playingSounds")
+			button.btn.btn-xs.btn-primary.m-2((click)="sound.sound.stop()") Stop
+			button.btn.btn-xs.btn-primary.m-2((click)="sound.sound.pause()") Pause
+			button.btn.btn-xs.btn-primary.m-2((click)="sound.sound.play()") Play
+			.m-2 
+				| {{ sound.type }} {{ sound.sound.playing }} 
+				| {{ c(sound.sound.timestamp) }}/{{ c(sound.sound.duration) }} {{percentage(sound.sound) }}%
+			div
+				slider-bar.mr-2(
+					[value]="getPercentageValue(sound.sound)"
+					(value)="setPercentageValue(sound.sound, $event)"
+					style="max-width: 200px" [min]="0" [max]="100" [step]="0.001")

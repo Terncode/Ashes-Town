@@ -16,7 +16,8 @@ import {
 import * as lang from '../../../client/localization/langSettingsBox';
 import * as lang2 from '../../../client/localization/langSettingsModal';
 import { definedLocalization } from '../../../client/gameUtils';
-import { AudioEngine } from '../../services/audioEngine';
+import { setMusicVolume } from '../../../client/audio/audioUtils';
+import { getDefaultAudioSettings } from '../../../client/audio/volumeManager';
 
 @Component({
 	selector: 'settings-box',
@@ -45,7 +46,6 @@ export class SettingsBox implements OnInit, OnDestroy {
 		private modalService: BsModalService,
 		private gameService: GameService,
 		private game: PonyTownGame,
-		private audioEngine: AudioEngine,
 		private zone: NgZone,
 	) {
 	}
@@ -65,18 +65,19 @@ export class SettingsBox implements OnInit, OnDestroy {
 		return this.mod; // TEMP
 	}
 	get masterVolume() {
-		return this.audioEngine.volumeManager?.master || 0;
+		return this.game.audioEngine?.volumeManager?.getVolume('master') ?? 0;
 	}
 	set masterVolume(value: number) {
-		if (this.audioEngine.volumeManager) {
-			this.audioEngine.volumeManager.master = value;
+		if (this.game.audioEngine?.volumeManager) {
+			this.game.audioEngine.volumeManager.setVolume('master', value);
 		}
 	}
 	get musicVolume() {
-		return this.audioEngine.volumeManager?.getVolume('music') || 0;
+		return this.game.audioEngine?.volumeManager?.getVolume('music') ?? 0;
 	}
 	set musicVolume(value: number) {
-		this.audioEngine.volumeManager?.setVolume('music', value);
+		if (this.game.audioEngine)
+			setMusicVolume(this.game.audioEngine, value);
 	}
 	get masterVolumeIcon() {
 		return this.masterVolume === 0 ? faVolumeOff : (this.masterVolume < 50 ? faVolumeDown : faVolumeUp);
@@ -126,20 +127,28 @@ export class SettingsBox implements OnInit, OnDestroy {
 		this.dropdown.close();
 	}
 	toggleMasterVolume() {
-		this.game.audioEngine.volumeManager?.toggleMute('master');
+		if (this.masterVolume) {
+			this.masterVolume = 0;
+		} else {
+			this.masterVolume = getDefaultAudioSettings().master;
+		}
 	}
 	toggleMusicVolume() {
-		this.game.audioEngine.volumeManager?.toggleMute('music');
+		if (this.musicVolume) {
+			this.musicVolume = 0;
+		} else {
+			this.musicVolume = getDefaultAudioSettings().music;
+		}
 	}
 	openAudioSettings() {
 		this.modalRef = this.modalService.show(this.settingsModal, { ignoreBackdropClick: true, initialState: 'audio' });
 		this.dropdown.close();
 	}
 	get musicTrack() {
-		return this.audioEngine.unifiedPlayer?.channels.music.playingSounds.find(e => !e.fadingVolume())?.soundFile;
+		return this.game.audioEngine?.music.playing && this.game.audioEngine?.music.trackName;
 	}
 	nextMusicTrack() {
-		this.audioEngine.nextMusicTrack(true);
+		this.game.audioEngine?.nextMusicTrack();
 	}
 	openActions() {
 		this.openModal(this.actionsModal);
@@ -158,6 +167,7 @@ export class SettingsBox implements OnInit, OnDestroy {
 		return definedLocalization.get(index);
 	}
 	get hasWorkingAudio() {
-		return this.game.audioEngine.loaded;
+		return !!this.game.audioEngine;
 	}
 }
+

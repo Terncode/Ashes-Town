@@ -351,8 +351,9 @@ export class PromiseQueue<T> {
 
 export class ShuffleAvoidLastItem<T> {
 	private lastItem?: T;
+	private _next?: T;
 
-	constructor(private ref: T[]) {
+	constructor(public ref: T[]) {
 		if (!ref.length) throw new Error('Array cannot be empty');
 	}
 
@@ -361,6 +362,11 @@ export class ShuffleAvoidLastItem<T> {
 	}
 
 	next(): T {
+		if (this._next) {
+			this.lastItem = this._next;
+			this._next = undefined;
+			return this.lastItem;
+		}
 		let shuffled = shuffleSafe(this.ref);
 
 		if (this.lastItem) {
@@ -372,10 +378,22 @@ export class ShuffleAvoidLastItem<T> {
 		this.lastItem = shuffled[0];
 		return this.lastItem;
 	}
+
+	setNext(obj: T) {
+		this._next = obj;
+	}
+
+	get hasLast() {
+		return !!this._next;
+	}
 }
 
 
-export class Pool<T extends { reset: (...any: A[]) => void }, A extends any[] = any[]> {
+export interface ResetObject<A extends Array<any>> {
+	reset: (...any: A) => void
+}
+
+export class Pool<T extends ResetObject<A>, A extends Array<any>> {
 	private freeObject: T[] = [];
 	constructor(preallocate: number, private limit = false, private create: () => T) {
 		for (let i = 0; i < preallocate; i++) {
@@ -383,7 +401,7 @@ export class Pool<T extends { reset: (...any: A[]) => void }, A extends any[] = 
 		}
 	}
 
-	get(...args: A) {
+	get(...args: A): T | undefined {
 		let object = this.freeObject.shift();
 		if (!object && !this.limit) {
 			object = this.create();

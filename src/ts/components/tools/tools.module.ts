@@ -37,6 +37,7 @@ import { ToolsApp } from './tools';
 import { ToolsInventory } from './tools-inventory/tools-inventory';
 import { TmNgOdometerModule } from 'odometer-ngx';
 import { ToolsWeapons } from './tools-weapons/tools-weapons';
+import { ToolsAudio } from './tools-audio/tools-audio';
 
 export const routes: Routes = [
 	{ path: '', component: ToolsIndex },
@@ -57,6 +58,7 @@ export const routes: Routes = [
 	{ path: 'ui', component: ToolsUI },
 	{ path: 'collisions', component: ToolsCollisions },
 	{ path: 'map', component: ToolsMap },
+	{ path: 'audio', component: ToolsAudio },
 ];
 
 @NgModule({
@@ -97,6 +99,7 @@ export const routes: Routes = [
 		ToolsIndex,
 		ToolsApp,
 		ToolsWeapons,
+		ToolsAudio,
 	],
 	providers: [
 		ErrorReporter,

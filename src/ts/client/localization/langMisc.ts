@@ -40,3 +40,9 @@ export const lDisable = DefinedLocalization.define({
 	default: 'Disable',
 	ru: 'Отключить',
 });
+
+
+export const lEnableDisableWarn = DefinedLocalization.define({
+	default: 'Enabling and disabling requires page refresh. Are you sure you want to do it now?',
+	//ru: '',
+});

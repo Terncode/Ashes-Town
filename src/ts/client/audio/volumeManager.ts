@@ -1,10 +1,11 @@
 import { Subject } from 'rxjs';
-import { AudioStereoMode, AudioOnFocusLoss, AudioSettings } from '../../common/interfaces/interfaces';
+import { AudioEngine } from './audioEngine';
+import { clamp } from 'lodash';
+import { AudioSettings, AudioStereoMode, AudioOnFocusLoss } from '../../common/interfaces/interfaces';
 import { SettingsService } from '../../components/services/settingsService';
 import { AudioChannelType } from '../interfaces';
-import { clamp } from '../../common/utils';
 
-interface OnVolumeChange {
+export interface OnVolumeChange {
 	type: AudioChannelType | 'master';
 	value: number;
 	valueWithMaster: number;
@@ -25,7 +26,8 @@ export function getDefaultAudioSettings(): AudioSettings {
 
 export class VolumeManager {
 	readonly onVolumeChanged = new Subject<OnVolumeChange>();
-	constructor(private settings: SettingsService) {
+	private focusLoss = false;
+	constructor(private settings: SettingsService, private audioEngine: AudioEngine) {
 		if (settings.browser.audio) {
 			settings.browser.audio.master = clamp(settings.browser.audio.master, 0, 100);
 			settings.browser.audio.ambient = clamp(settings.browser.audio.ambient, 0, 100);
@@ -37,61 +39,94 @@ export class VolumeManager {
 			settings.browser.audio = getDefaultAudioSettings();
 			settings.saveBrowserSettings();
 		}
+		this.syncGains();
 	}
-	private emit(type: OnVolumeChange['type'], value: OnVolumeChange['value'],
-		valueWithMaster: OnVolumeChange['valueWithMaster']) {
-		this.onVolumeChanged.next({ type, value, valueWithMaster });
+	syncGains() {
+		if (this.focusLoss)
+			return;
+
+
+		const s = this.settings.browser.audio!;
+		const ae = this.audioEngine;
+
+		ae.masterGain.gain.value = VolumeManager.volumeToDecimal(s.master);
+
+		ae.ui.volume = VolumeManager.volumeToDecimal(s.ui);
+		ae.ambient.volume = VolumeManager.volumeToDecimal(s.ambient);
+		ae.entities.volume = VolumeManager.volumeToDecimal(s.entities);
+		ae.notification.volume = VolumeManager.volumeToDecimal(s.notification);
+		ae.music.volume = VolumeManager.volumeToDecimal(s.music) * VolumeManager.volumeToDecimal(s.master);
 	}
 
-	get master() {
-		return Math.floor(this.audioSettings.master);
-	}
-	set master(value: number) {
-		this.audioSettings.master = clamp(value, 0, 100);
-		this.save();
-		this.emit('master', this.audioSettings.master, this.audioSettings.master);
-	}
-
-	getVolume(type: AudioChannelType) {
-		return Math.floor(this.audioSettings[type]);
-	}
-	setVolume(type: AudioChannelType, value: number) {
-		this.audioSettings[type] = clamp(value, 0, 100);
-		this.save();
-		this.emit(type, this.getVolume(type), this.getVolumeWithMaster(type));
-	}
-	getVolumeWithMaster(type: AudioChannelType) {
-		return Math.floor(this.getVolume(type) * (this.audioSettings.master / 100));
-	}
+	// private emit(type: OnVolumeChange['type'], value: OnVolumeChange['value'],
+	// 	valueWithMaster: OnVolumeChange['valueWithMaster']) {
+	// 	this.onVolumeChanged.next({ type, value, valueWithMaster });
+	// }
 	setStereoMode(value: AudioStereoMode) {
-		this.audioSettings.stereoMode = value;
+		this.settings.browser.audio!.stereoMode = value;
 		this.save();
 	}
 	setFocusLoss(value: AudioOnFocusLoss) {
-		this.audioSettings.onFocusLoss = value;
+		this.settings.browser.audio!.onFocusLoss = value;
 		this.save();
 	}
 	save() {
 		this.settings.saveBrowserSettings();
 	}
-	get audioSettings() {
-		return this.settings.browser.audio!;
+	getVolume(type: OnVolumeChange['type']) {
+		return this.settings.browser.audio![type];
 	}
+	setVolume(type: OnVolumeChange['type'], volume: number) {
+		this.settings.browser.audio![type] = volume;
+		this._setVolume(type, VolumeManager.volumeToDecimal(volume));
+		this.save();
+	}
+
+	private _setVolume(type: OnVolumeChange['type'], value: number) {
+		switch (type) {
+			case 'master':
+				this.audioEngine.masterGain.gain.value = value;
+				this.audioEngine.music.volume = value * VolumeManager.volumeToDecimal(this.audioSettings.music);
+				break;
+			case 'ui':
+				this.audioEngine.ui.volume = value;
+				break;
+			case 'ambient':
+				this.audioEngine.ambient.volume = value;
+				break;
+			case 'entities':
+				this.audioEngine.entities.volume = value;
+				break;
+			case 'notification':
+				this.audioEngine.notification.volume = value;
+				break;
+			case 'music':
+				this.audioEngine.music.volume = value * VolumeManager.volumeToDecimal(this.audioSettings.master);
+				break;
+		}
+		this.save();
+	}
+
 	toggleMute(type: OnVolumeChange['type']) {
-		const current = this.audioSettings[type];
+		const current = this.settings.browser.audio![type];
 		if (current) {
-			if (type === 'master') {
-				this.master = 0;
-			} else {
-				this.setVolume(type, 0);
-			}
+			this._setVolume(type, 0);
+
 		} else {
 			const defaultSettings = getDefaultAudioSettings();
-			if (type === 'master') {
-				this.master = defaultSettings.music;
-			} else {
-				this.setVolume(type, defaultSettings[type]);
-			}
+			this._setVolume(type, VolumeManager.volumeToDecimal(defaultSettings[type]));
 		}
+	}
+	public static volumeToDecimal(volume: number) {
+		return volume / 100;
+	}
+	get stereoMode() {
+		return this.audioSettings.stereoMode ?? AudioStereoMode.None;
+	}
+	get onFocusLoss() {
+		return this.audioSettings.onFocusLoss ?? AudioOnFocusLoss.None;
+	}
+	get audioSettings() {
+		return this.settings.browser.audio!;
 	}
 }

@@ -1628,7 +1628,7 @@ export function createCopyMainMap(world: World): ServerMap {
 
 	const defaultPony = 'KAT/AAD/2qUg///XAP//pQD/+wAQADIAEyFlAAT8AAMAAMEADgQBgQBIAAIAAAAAAQAARAACAA==';
 
-	for (let i = 0; i < 50; i++) {
+	for (let i = 0; i < 110; i++) {
 		const clone = cloneDeep(waypoints).sort(() => randomBoolean() ? 1 : -1);
 		for (const c of clone) {
 			c.x += random(1, 7);

@@ -474,3 +474,15 @@ export const lMuteAllKeepNotificationsAndMusic = DefinedLocalization.define({
 	default: 'Keep notification and music',
 	ru: 'Не отключать уведомления и музыку',
 });
+
+export const lAudioEngine = DefinedLocalization.define({
+	default: 'Audio engine',
+	ru: 'Звуковой движок',
+});
+
+export const lAudioEngineHelp = DefinedLocalization.define({
+	default: 'Enable or disable game\'s sound system',
+	ru: 'Включить или отключить звуковую систему игры',
+});
+
+
