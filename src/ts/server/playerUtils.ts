@@ -747,6 +747,10 @@ export function useHeldItem(client: IClient) {
 	if (isEatable(hold)) {
 		eatHeldItem(client);
 	}
+
+	if (isThrowable(hold)) {
+		throwItem(client);
+	}
 }
 
 export function canPerformAction(client: IClient, now?: number) {
@@ -1419,13 +1423,21 @@ const eatableType = [
 	...entities.grapesGreen.map(g => g.type),
 	...entities.grapesPurple.map(g => g.type),
 	entities.medicineCarex.type,
-	entities.snowballHeld.type,
-	entities.snowballHeld2.type,
 ];
 
 export function isEatable(type: number|undefined) {
 	return type !== undefined && includes(eatableType, type);
 }
+
+const throwableType = [
+	entities.snowballHeld.type,
+	entities.snowballHeld2.type,
+];
+
+export function isThrowable(type: number|undefined) {
+	return type !== undefined && includes(throwableType, type);
+}
+
 const healthFood = new Map<number, number>();
 healthFood.set(entities.pizzaHeld0.type, 7);
 healthFood.set(entities.pizzaHeld1.type, 7);
@@ -1495,6 +1507,11 @@ healthFood.set(entities.evergrain1Inv.type, -20);
 healthFood.set(entities.whiskey1Inv.type, -5);
 healthFood.set(entities.beermug3.type, -1);
 healthFood.set(entities.beermug2.type, -1);
+
+function throwItem(client: IClient) {
+	sendAction(client.pony, Action.ThrowItem);
+	//delete client.pony.options?.hold;
+}
 
 function affectHealthFood(client: IClient) {
 	if (client.pony.options?.hold) {

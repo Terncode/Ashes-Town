@@ -661,9 +661,11 @@ export const flyUpAnims = [undefined, flyUp, flyUp, flyUp, flyUpBug];
 export const flyDownAnims = [undefined, flyDown, flyDown, flyDown, flyDownBug];
 
 export const animations = [
-	stand, trot, boop, boopSit, boopLie, boopSwim, boopFly, boopFlyBug, sit, sitDown, standUp, lie, lieDown, sitUp,
-	fly, flyBug, flyUp, flyUpBug, flyDown, flyDownBug, sitToTrot, lieToTrot, flyToTrot, flyToTrotBug,
-	swim, trotToSwim, swimToTrot, flyToSwim, swimToFly, kissBody, kissLiftHoofBody, kissFlyBody, kissFlyBugBody, kissLieBody,
+	stand, trot, boop, boopSit, boopLie, boopSwim, boopFly, boopFlyBug,
+	sit, sitDown, standUp, lie, lieDown, sitUp, fly, flyBug, flyUp, flyUpBug,
+	flyDown, flyDownBug, sitToTrot, lieToTrot, flyToTrot, flyToTrotBug,
+	swim, trotToSwim, swimToTrot, flyToSwim, swimToFly, kissBody, kissLiftHoofBody,
+	kissFlyBody, kissFlyBugBody, kissLieBody,
 	kissSitBody, kissSwimBody, kissToTrot, drunk, drunkSit, walk, jump
 ];
 
@@ -740,6 +742,26 @@ export const meleeSwing = createHeadAnimation('melee_swing', 16, false, [ // Ehh
 	...repeat(3, [0, 0, 7, 7])
 ], (HeadAnimationProperties.DontChangeMouth | HeadAnimationProperties.DontIncreaseEyeOpenness));
 
+export const throwItem = createHeadAnimation('throw-item', 16, false, [
+	...repeat(2, [0, 1, 7, 7, 0]),
+	...repeat(2, [0, 1, 8, 8, 0]),
+	...repeat(3, [-1, 2, 9, 9, 0]),
+	...repeat(2, [0, 2, 9, 9, 0]),
+	[0, 1, 8, 8, 0]
+]);
+
+export const hitByItem = createHeadAnimation('hit-by-Item', 30, false, [
+	[0, 0, 7, 7, 0],
+	[0, 0, 9, 9, 0],
+	[0, 1, 9, 9, 0],
+	...repeat(2, [0, 1, 23, 23, 7]),
+	...repeat(3, [0, 2, 23, 23, 7]),
+	[0, 1, 23, 23, 7],
+	[0, 1, 2, 2, 0],
+	[0, 0, 2, 2, 0]
+]);
+
+
 export const exciteMeno = createHeadAnimation('excite_meno', 8, false, [
 	...repeat(2, [0, 0, 2, 2, 0]),
 	[0, 1, 6, 6, 0],
@@ -801,7 +823,8 @@ export const kissFlyBug = createHeadAnimation('kiss-fly-bug', 24, false, [
 ], HeadAnimationProperties.DontIncreaseEyeOpenness);
 
 export const headAnimations = [
-	smile, nom, laugh, yawn, surprise, surpriseSad, sneeze, excite, nod, kiss, kissFly, kissFlyBug, meleeSwing
+	smile, nom, laugh, yawn, surprise, surpriseSad, sneeze, excite, nod,
+	kiss, kissFly, kissFlyBug, meleeSwing, throwItem, hitByItem
 ];
 
 // default animations

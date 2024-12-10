@@ -1747,6 +1747,7 @@ export const enum Action {
 	HoldPoof,
 	PresentPoof,
 	ConfettiShoot,
+	ThrowItem,
 	Sleep,
 	Drop,
 	Remove,

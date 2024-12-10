@@ -1,5 +1,5 @@
 import { PONY_WIDTH, PONY_HEIGHT, BLINK_FRAMES} from './ponyUtils';
-import { stand, sneeze, meleeSwing } from '../common/ponyAnimations';
+import { stand, sneeze, meleeSwing, throwItem } from '../common/ponyAnimations';
 import {
 	PaletteSpriteBatch, Pony, BodyAnimation, EntityState, SpriteBatch, ExpressionExtra, HeadAnimation, Palette,
 	PaletteManager, DrawOptions, Rect, EntityFlags, IMap, Entity, DoAction, Muzzle, Expression, getEyeOpenness,
@@ -30,8 +30,10 @@ import {
 	resetAnimatorState
 } from '../common/animator';
 import {
-	trotting, flying, hovering, toBoopState, isFlyingUpOrDown, isFlyingDown, isSittingDown, isSittingUp, swinging,
-	standing, sitting, lying, swimming, isSwimmingState, swimmingToFlying, toKissState, drunkStanding, drunkSitting, walking, jumping, //isDrunk,
+	trotting, flying, hovering, toBoopState, isFlyingUpOrDown,
+	isFlyingDown, isSittingDown, isSittingUp, swinging,
+	standing, sitting, lying, swimming, isSwimmingState,
+	swimmingToFlying, toKissState, drunkStanding, drunkSitting, walking, jumping,
 } from '../common/ponyStates';
 import { decodePonyInfo } from '../common/compressPony';
 import { defaultPonyState, defaultDrawPonyOptions, isStateEqual } from '../common/ponyHelpers';
@@ -293,27 +295,24 @@ export function setHeadAnimation(pony: Pony, headAnimation: HeadAnimation | unde
 	}
 }
 
-
-export function setSwingAnimation(pony: Pony) {
-	if (pony.headAnimation !== meleeSwing) {
+export function setAnimationWithHeadTurn(
+	pony: Pony, animation: HeadAnimation, startTime: number, turnTime: number) {
+	if (pony.headAnimation !== animation) {
 		pony.headTime = 0;
-		pony.headAnimation = meleeSwing;
+		pony.headAnimation = animation;
 
-		const swingTime = SECOND / 24 * 3;
 		const animateOnce = hasHeadTurned(pony);
+
 		pony.discardBatch = true;
-		if (animateOnce) {
+		setTimeout(() => {
+			if (!animateOnce) {
+				pony.state = pony.state ^ EntityState.HeadTurned;
+			}
 			setTimeout(() => {
 				pony.state = pony.state ^ EntityState.HeadTurned;
 				pony.discardBatch = true;
-			}, swingTime);
-		} else {
-			pony.state = pony.state ^ EntityState.HeadTurned;
-			setTimeout(() => {
-				pony.state = pony.state ^ EntityState.HeadTurned;
-				pony.discardBatch = true;
-			}, swingTime);
-		}
+			}, turnTime);
+		}, startTime);
 	}
 }
 
@@ -351,10 +350,27 @@ export function executeSwingAction(game: PonyTownGame, pony: Pony, inner = false
 				game.vibrate(100);
 			}
 			game.audioEngine?.entityNoise.playOnEntity(pony, sample(MELEE_SOUNDS)!);
-			setSwingAnimation(pony);
+			setAnimationWithHeadTurn(pony, meleeSwing, 0, SECOND / 24 * 3);
 			createSwingEffect(weapon, pony, game.paletteManager);
 		}
 	}
+}
+
+export function executeSnowballThrow(_game: PonyTownGame, pony: Pony, _inner = false) {
+	// if (!inner && pony === game.__player)
+	// 	return;
+	setAnimationWithHeadTurn(pony, throwItem, SECOND / 16, 400);
+	// const weapon = holdWeapons.get(pony.hold);
+	// if (weapon) {
+	// 	if (isMeleeWeapon(weapon)) {
+	// 		if (pony === game.__player) {
+	// 			game.vibrate(100);
+	// 		}
+	// 		game.audioEngine?.entityNoise.playOnEntity(pony, sample(MELEE_SOUNDS)!);
+	// 		setSwingAnimation(pony);
+	// 		createSwingEffect(weapon, pony, game.paletteManager);
+	// 	}
+	// }
 }
 
 

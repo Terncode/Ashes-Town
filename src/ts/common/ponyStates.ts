@@ -4,6 +4,7 @@ import {
 	boop, boopSit, swim, sitToTrot, lieToTrot, boopLie, trotToFly, trotToFlyBug, boopFly, boopFlyBug,
 	flyToTrot, flyToTrotBug, swing, swimToTrot, trotToSwim, swimToFly, flyToSwim, boopSwim, swimToFlyBug, flyToSwimBug,
 	kissBody, kissLiftHoofBody, kissFlyBody, kissFlyBugBody, kissLieBody, kissSitBody, kissSwimBody, kissToTrot, drunk, drunkSit, walk, jump,
+	throwItem,
 } from './ponyAnimations';
 import { BodyAnimation } from './interfaces/interfaces';
 
@@ -59,6 +60,7 @@ export const flyingToTrotting = state(n('flying-to-trotting'), flyToTrot, { bug:
 export const swinging = state(n('swinging'), swing);
 
 export const jumping = state(n('jump'), jump);
+export const throwingItem = state(n('throwingItem'), throwItem);
 
 export const ponyStates = [
 	anyState, standing, trotting,  walking, swimming, swimmingToTrotting, trottingToSwimming,

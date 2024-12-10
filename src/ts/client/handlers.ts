@@ -17,6 +17,7 @@ import {
 	isPonyBug,
 	updateHealthBar,
 	executeSwingAction,
+	executeSnowballThrow,
 } from './pony';
 import { PonyTownGame } from './game';
 import { setupPlayer, savePlayerPosition } from './sec';
@@ -790,6 +791,10 @@ export function handleAction(game: PonyTownGame, id: number, action: Action) {
 					executeSwingAction(game, pony);
 				}
 				break;
+			case Action.ThrowItem: {
+				executeSnowballThrow(game, pony, false);
+				break;
+			}
 			case Action.Kiss:
 				if (!pony.ponyState.headTurned) {
 					doPonyAction(pony, DoAction.Kiss);
