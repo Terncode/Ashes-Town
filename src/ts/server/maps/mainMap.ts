@@ -11672,7 +11672,8 @@ export function createMainMap(world: World): ServerMap {
 		ctrls.push(new ctrl.CollectableController(world, map, otherFruits, 1, pickEntity));
 		ctrls.push(new ctrl.CollectableController(world, map, guns, 3, pickEntity));
 		ctrls.push(new ctrl.CollectableController(world, map, sticks, 8, pickEntity));
-		ctrls.push(new ctrl.CollectableController(world, map, snowballs, 500, pickEntity));
+		ctrls.push(new ctrl.CollectableController(world, map, snowballs, 500, pickEntity,
+			undefined, undefined, undefined, () => world.season === Season.Winter));
 
 		ctrls.push(new ctrl.CollectableController(
 			world, map, gifts, 5, pickEntity, undefined, undefined, undefined,
