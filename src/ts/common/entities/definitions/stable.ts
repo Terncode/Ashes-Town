@@ -1496,11 +1496,11 @@ export const stablePowerMainframe2RedOffline = doodad(n('stablePowerMainframe2Re
 export const stableCans1A = doodad(n('stableCans1A'),
 	sprites.shelter$cans_cans1, 17, 61, 2, mixOrder(1));
 export const stableCans1B = doodad(n('stableCans1B'),
-	sprites.shelter$cans_cans1Stable1, 17, 61, 0, mixOrder(1));
+	sprites.shelter$cans_cans1Stable1, 20, 61, 0, mixOrder(1));
 export const stableCans2A = doodad(n('stableCans2A'),
 	sprites.shelter$cans_cans2, 17, 41, 2, mixOrder(1));
 export const stableCans2B = doodad(n('stableCans2B'),
-	sprites.shelter$cans_cans2Stable1, 17, 41, 0, mixOrder(1));
+	sprites.shelter$cans_cans2Stable1, 20, 41, 0, mixOrder(1));
 export const stableCans3A = doodad(n('stableCans3A'),
 	sprites.shelter$cans_cans3, 17, 22, 2, mixOrder(1));
 export const stableCans3B = doodad(n('stableCans3B'),
