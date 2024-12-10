@@ -1,5 +1,5 @@
 import { MapType, Weather, Season, Holiday } from '../../common/interfaces/commonInterfaces';
-import { AudioOnFocusLoss, AudioPoint, AudioSettings, AudioStereoMode, AudioType,
+import { AudioOnFocusLoss, AudioPoint, AudioStereoMode, AudioType,
 	 Entity, MusicSource, Playable } from '../../common/interfaces/interfaces';
 import { toWorldX, toWorldY } from '../../common/positionUtils';
 import { Pool, ResetObject, ShuffleAvoidLastItem } from '../../common/utilClasses';
@@ -21,18 +21,6 @@ import { STORAGE_KEY_AUDIO_DISABLE_LOADING, STORAGE_KEY_AUDIO_LOAD_ATTEMPT } fro
 import { canLoadAudio, toggleFailsafe } from '../data';
 import { EntityNoise } from './entityNoise';
 
-export function getDefaultAudioSettings(): AudioSettings {
-	return {
-		master: 100,
-		ambient: 75,
-		music: 50,
-		ui: 75,
-		notification: 75,
-		entities: 50,
-		stereoMode: AudioStereoMode.OnCamera,
-		onFocusLoss: AudioOnFocusLoss.MuteAllKeepNotificationsAndMusic
-	};
-}
 
 class AudioLocation implements ResetObject<[]> {
 	type = AudioType.None;

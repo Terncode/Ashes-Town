@@ -17,6 +17,7 @@ import * as lang from '../../../client/localization/langSettingsBox';
 import * as lang2 from '../../../client/localization/langSettingsModal';
 import { definedLocalization } from '../../../client/gameUtils';
 import { setMusicVolume } from '../../../client/audio/audioUtils';
+import { getDefaultAudioSettings } from '../../../client/audio/volumeManager';
 
 @Component({
 	selector: 'settings-box',
@@ -64,7 +65,7 @@ export class SettingsBox implements OnInit, OnDestroy {
 		return this.mod; // TEMP
 	}
 	get masterVolume() {
-		return this.game.audioEngine?.volumeManager?.getVolume('master') || 0;
+		return this.game.audioEngine?.volumeManager?.getVolume('master') ?? 0;
 	}
 	set masterVolume(value: number) {
 		if (this.game.audioEngine?.volumeManager) {
@@ -72,7 +73,7 @@ export class SettingsBox implements OnInit, OnDestroy {
 		}
 	}
 	get musicVolume() {
-		return this.game.audioEngine?.volumeManager?.getVolume('music') || 0;
+		return this.game.audioEngine?.volumeManager?.getVolume('music') ?? 0;
 	}
 	set musicVolume(value: number) {
 		if (this.game.audioEngine)
@@ -126,10 +127,18 @@ export class SettingsBox implements OnInit, OnDestroy {
 		this.dropdown.close();
 	}
 	toggleMasterVolume() {
-		this.game.audioEngine?.volumeManager?.toggleMute('master');
+		if (this.masterVolume) {
+			this.masterVolume = 0;
+		} else {
+			this.masterVolume = getDefaultAudioSettings().master;
+		}
 	}
 	toggleMusicVolume() {
-		this.game.audioEngine?.volumeManager?.toggleMute('music');
+		if (this.musicVolume) {
+			this.musicVolume = 0;
+		} else {
+			this.musicVolume = getDefaultAudioSettings().music;
+		}
 	}
 	openAudioSettings() {
 		this.modalRef = this.modalService.show(this.settingsModal, { ignoreBackdropClick: true, initialState: 'audio' });
