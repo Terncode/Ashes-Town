@@ -169,6 +169,26 @@ export const snowballHeld = collectable(n('snowballHeld'),
 export const snowballHeld2 = collectable(n('snowballHeld2'),
 	sprites.snowball_smallballHeld2, 0, mixPickable(30, 45), mixFlags(EntityFlags.Usable));
 
+//Hoof prints
+export const playerSnowHoofPrints = decal(n('playerSnowHoofPrints'), sprites.snowhoofprints_1);
+export const playerSnowHoofPrints2 = decal(n('playerSnowHoofPrints2'), sprites.snowhoofprints_2);
+export const playerSnowHoofPrints3 = decal(n('playerSnowHoofPrints3'), sprites.snowhoofprints_3);
+export const playerSnowHoofPrints4 = decal(n('playerSnowHoofPrints4'), sprites.snowhoofprints_4);
+export const playerSnowHoofPrints5 = decal(n('playerSnowHoofPrints5'), sprites.snowhoofprints_5);
+export const playerSnowHoofPrints6 = decal(n('playerSnowHoofPrints6'), sprites.snowhoofprints_6);
+export const playerSnowHoofPrints7 = decal(n('playerSnowHoofPrints7'), sprites.snowhoofprints_7);
+
+export const snowHoofPrints = decal(n('snowHoofPrints'), sprites.snowhoofprints$decor_group1);
+export const snowHoofPrints2 = decal(n('snowHoofPrints2'), sprites.snowhoofprints$decor_group2);
+export const snowHoofPrints3 = decal(n('snowHoofPrints3'), sprites.snowhoofprints$decor_group3);
+
+export const snowHoofPrintsBlood = decal(n('snowHoofPrintsBlood'), sprites.snowhoofprints$decor_blood1);
+export const snowHoofPrintsBlood2 = decal(n('snowHoofPrintsBlood2'), sprites.snowhoofprints$decor_blood2);
+export const snowHoofPrintsBlood3 = decal(n('snowHoofPrintsBlood3'), sprites.snowhoofprints$decor_blood3);
+export const snowHoofPrintsBlood4 = decal(n('snowHoofPrintsBlood4'), sprites.snowhoofprints$decor_blood4);
+export const snowHoofPrintsBlood5 = decal(n('snowHoofPrintsBlood5'), sprites.snowhoofprints$decor_blood5);
+export const snowHoofPrintsBlood6 = decal(n('snowHoofPrintsBlood6'), sprites.snowhoofprints$decor_blood6);
+
 //halloween stuff
 export const halloweenSan = doodad(n('halloweenSan'),
 	sprites.halloween_san, 8, 63, 0, mixColliderRounded(-10, -5, 22, 8, 3, false));
