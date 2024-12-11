@@ -1,3 +1,7 @@
+#### v1.28.0 TBD
+- Season set to winter!
+- TBD
+
 #### v1.27.3 11-02-2024
 - Fixed audio playing in main menu after leaving the game
 - Fixed duplicate audio playing in some cases
