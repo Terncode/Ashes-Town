@@ -124,6 +124,7 @@ export function createPony(
 		wingOverrideTime: 0,
 		nextBlink: Math.random() * 5,
 		currentExpression: defaultExpr,
+		footstepFrame: -1,
 		drawingOptions: { ...defaultDrawPonyOptions(), shadow: true, bounce: false }, //bounce: BETA
 		zzzEffect: createAnimationPlayer(defaultPalette),
 		cryEffect: createAnimationPlayer(defaultPalette),

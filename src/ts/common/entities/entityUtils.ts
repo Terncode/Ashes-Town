@@ -1,14 +1,18 @@
 import { sort } from 'timsort';
 import {
 	Entity, EntityState, BodyAnimation, Point, EntityFlags, IMap, Pony, Says, EntityPlayerState,
-	WorldMap, TileType, PonyInfoBase, SpriteSetBase, BodyAnimationFrame, HeadAnimationFrame, PonyObject, Rect, Region, WeaponHitbox
+	WorldMap, TileType, PonyInfoBase, SpriteSetBase, BodyAnimationFrame, HeadAnimationFrame,
+	PonyObject, Rect, Region, WeaponHitbox
 } from '../interfaces/interfaces';
-import { hasFlag, distance, pushUniq, setFlag, includes, clamp, removeItemFast, point, distanceXY } from '../utils';
-import { stand, sit, lie, fly, flyBug, swim, drunk, drunkSit, defaultBodyFrame, defaultHeadAnimation, defaultHeadFrame } from '../ponyAnimations';
+import { hasFlag, distance, pushUniq, setFlag, includes, clamp,
+	removeItemFast, point, distanceXY } from '../utils';
+import { stand, sit, lie, fly, flyBug, swim, drunk, drunkSit,
+	 defaultBodyFrame, defaultHeadAnimation, defaultHeadFrame } from '../ponyAnimations';
 import { multiplyRect, pointToWorld, rectToWorld, toScreenX, toScreenY } from '../positionUtils';
 import { releasePalette } from '../../graphics/paletteManager';
 import { rect } from '../rect';
-import { PONY_TYPE, DRUNK_ANIMATION, SAYS_TIME_MIN, SAY_MAX_LENGTH, PATH_FINDER_NODES_STEP, PONY_IN_WATER_HEIGHT, MAX_HEALTH } from '../constants';
+import { PONY_TYPE, DRUNK_ANIMATION, SAYS_TIME_MIN, SAY_MAX_LENGTH, PATH_FINDER_NODES_STEP,
+	PONY_IN_WATER_HEIGHT, MAX_HEALTH } from '../constants';
 import { isStaticCollision, isStaticCollisionForFlying } from '../collision';
 import { placeableHouseEntitiesMap, placeableFireEntitiesMap, placeableEntitiesIslandMap,
 } from '../entities';

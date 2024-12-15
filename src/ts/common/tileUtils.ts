@@ -5,7 +5,7 @@ import {
 import * as sprites from '../generated/sprites';
 import { getRegionTile, getRegionElevation, getRegionTileIndex, getRegionGlobal, getPathFinderNodeIndex } from './region';
 import { tileWidth, tileHeight, tileElevation, REGION_SIZE, WATER_HEIGHT, PONY_IN_WATER_HEIGHT, PATH_FINDER_NODES, PATH_FINDER_NODES_STEP } from './constants';
-import { clamp, toInt, at, invalidEnumReturn } from './utils';
+import { clamp, toInt, at, invalidEnumReturn, sample } from './utils';
 import { isAreaVisible } from './camera';
 import { WHITE } from './colors';
 import { releasePalette } from '../graphics/paletteManager';
@@ -13,7 +13,12 @@ import { drawPixelText } from '../graphics/graphicsUtils';
 import { toScreenX, toScreenY, toWorldZ } from './positionUtils';
 import { getWalkableState } from './walkable';
 import { isFlying } from './entities/entityUtils';
-import { Season, MapType } from './interfaces/commonInterfaces';
+import { Season, MapType, Holiday, Weather } from './interfaces/commonInterfaces';
+import {
+	playerSnowHoofPrints, playerSnowHoofPrints2, playerSnowHoofPrints3,
+	playerSnowHoofPrints4, playerSnowHoofPrints5, playerSnowHoofPrints6,
+	playerSnowHoofPrints7, 
+} from './entities';
 
 const TILE_COUNTS = [[0, 4], [2, 3], [4, 3], [6, 3], [8, 3], [13, 3], [14, 3], [47, 4]];
 export const TILE_COUNT_MAP: number[] = [];
@@ -926,4 +931,28 @@ export function getTile<T>(map: IMap<T>, x: number, y: number): TileType {
 	} else {
 		return TileType.None;
 	}
+}
+
+const footSteps = [
+	playerSnowHoofPrints,
+	playerSnowHoofPrints2,
+	playerSnowHoofPrints3,
+	playerSnowHoofPrints4,
+	playerSnowHoofPrints5,
+	playerSnowHoofPrints6,
+	playerSnowHoofPrints7,
+];
+
+export function getFootstep<T>(
+	season: Season, _holidy: Holiday, _weather: Weather, map: IMap<T>, x: number, y: number
+) {
+	if (season === Season.Winter) {
+		switch (getTile(map, x, y)) {
+			case TileType.Grass:
+			case TileType.Grass2: {
+				return sample(footSteps);
+			}
+		}
+	}
+	return undefined;
 }

@@ -1,9 +1,8 @@
-import { Point } from '@angular/cdk/drag-drop';
 import { isEntityColliding } from '../../common/collision';
 import { SECOND } from '../../common/constants';
 import { createAnEntity, emptyOptions, snowballHeld, snowballHeld2 } from '../../common/entities';
 import { isFacingRight, isPony } from '../../common/entities/entityUtils';
-import { Pony } from '../../common/interfaces/interfaces';
+import { Point, Pony } from '../../common/interfaces/interfaces';
 import { setPaletteManager } from '../../common/paletteManager';
 import { hitByItem, throwItem } from '../../common/ponyAnimations';
 import { toWorldX, toWorldY } from '../../common/positionUtils';
@@ -115,8 +114,8 @@ export function executeSnowballThrow(game: PonyTownGame, pony: Pony) {
 		let lifetime = def.lifetime;
 		let age = 0;
 		setTimeout(() => {
-            pony.hold = 0;
-            updatePonyHold(pony, game);
+			pony.hold = 0;
+			updatePonyHold(pony, game);
 			// handle here if player looses connection or loses item the animation should not play
 			const right = isFacingRight(pony);
 			const yOffset = toWorldX(def.pos.x);
@@ -149,7 +148,7 @@ export function executeSnowballThrow(game: PonyTownGame, pony: Pony) {
 					});
 				}
 				if (target) {
-                    animateThrowHit(target);
+					animateThrowHit(target);
 					removeEntity(game.__map, throwable);
 				} else {
 					if (isEntityColliding(throwable.x, throwable.y, game.__map, true) && false) {
@@ -181,5 +180,5 @@ export function executeSnowballThrow(game: PonyTownGame, pony: Pony) {
 }
 
 function animateThrowHit(pony: Pony) {
-    setAnimationWithHeadTurn(pony, hitByItem, 0, 400);
+	setAnimationWithHeadTurn(pony, hitByItem, 0, 400);
 }

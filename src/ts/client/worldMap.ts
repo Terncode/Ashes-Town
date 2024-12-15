@@ -2,8 +2,10 @@ import {
 	Entity, Point, TileType, Rect, MapInfo, Camera, Region, MapState, defaultMapState, Pony,
 	EntityFlags, WorldMap, EntityState, canWalk, MapFlags,
 	WalkableState,
+	BodyAnimation,
+	GraphicsQuality,
 } from '../common/interfaces/interfaces';
-import { removeItem, array, pushUniq, containsPoint, removeItemFast, hasFlag } from '../common/utils';
+import { removeItem, array, pushUniq, containsPoint, removeItemFast, hasFlag, point } from '../common/utils';
 import { isBoundsVisible, } from '../common/camera';
 import {
 	getRegionTile, setRegionTile, getRegionElevation, setRegionElevation,
@@ -11,9 +13,9 @@ import {
 	generateRegionWalkableMap, invalidateRegionsWalkable, getRegionGlobal, getRegion, setColliderDirty, doRelativeToRegion, setTilesDirty
 } from '../common/region';
 import { splash, splashSewer, splashSwamp, splashRadioactive, item } from '../common/entities';
-import { releaseEntity, isMoving, isDrawable, isPonyFlying, isPony } from '../common/entities/entityUtils';
+import { releaseEntity, isMoving, isDrawable, isPonyFlying, isPony, isFacingRight } from '../common/entities/entityUtils';
 import { updatePonyEntity, invalidatePalettesForPony, ensurePonyInfoDecoded, isPonyOnTheGround } from './pony';
-import { getTileHeight, updateTileIndices, waterHeight, isSewerTile, isSwampTile, getTile, isInWaterAt, getTileIndexFromMap } from '../common/tileUtils';
+import { getTileHeight, updateTileIndices, waterHeight, isSewerTile, isSwampTile, getTile, isInWaterAt, getTileIndexFromMap, getFootstep } from '../common/tileUtils';
 import { toScreenX, toScreenY, toScreenYWithZ, toWorldZ, toWorldY } from '../common/positionUtils';
 import { hasDrawLight, hasLightSprite } from './draw';
 import { PonyTownGame } from './game';
@@ -22,7 +24,7 @@ import { updatePosition, canCollideWith } from '../common/collision';
 import { PaletteManager } from '../graphics/paletteManager';
 import { timeEnd, timeStart } from '../common/timing';
 import { playEffect } from './handlers';
-import { isFlyingDown } from '../common/ponyStates';
+import { isFlyingDown, standing, trotting, walking } from '../common/ponyStates';
 import { WeatherHandler } from './weather/weatherHandler';
 import { getWalkableState, hasWalkableFlag } from '../common/walkable';
 import { canPickup } from './clientUtils';
@@ -30,6 +32,8 @@ import { canAddItemToInventory, getInventorySlotsCount } from '../common/invento
 import { updateBullets } from './gunsLogic';
 import { pickAny } from '../common/bounds';
 import { MapType } from '../common/interfaces/commonInterfaces';
+import { AnimatorState } from '../common/animator';
+import { setPaletteManager } from '../common/paletteManager';
 
 const defaultMapInfo: MapInfo = {
 	type: MapType.None,
@@ -256,7 +260,6 @@ export function addEntityToRegion(region: Region, entity: Entity, map: WorldMap)
 		region.walkableMaps.push(entity);
 		invalidateRegionsWalkable(region, map);
 	}
-
 }
 
 export function removeEntityFromRegion(region: Region, entity: Entity, map: WorldMap) {
@@ -571,12 +574,40 @@ function waterSplash(map: WorldMap, x: number, y: number) {
 	return swampTile ? splashSwamp : splash;
 }
 
+interface IHoofPrint {
+	frame: number;
+	prints: Point[]
+}
+
+const walkDefs = new Map<AnimatorState<Readonly<BodyAnimation>>, IHoofPrint[]>();
+walkDefs.set(trotting, [{
+	frame: 7,
+	prints: [point(-0.25, -0.25), point(0.25, -0.25)]
+}, {
+	frame: 15,
+	prints: [point(-0.25, -0.25), point(0.25, -0.25)]
+}]);
+
+walkDefs.set(walking, [{
+	frame: 4,
+	prints: [point(-0.25, -0.25), point(0.25, -0.25)]
+}, {
+	frame: 10,
+	prints: [point(-0.25, -0.25), point(0.25, -0.25)]
+}]);
+
+walkDefs.set(standing, [{
+	frame: 0,
+	prints: [point(-0.25, -0.25), point(0.25, -0.25)]
+}]);
+
 export function updateEntities(game: PonyTownGame, gameTime: number, delta: number, safe: boolean) {
 	TIMING && timeStart('updateEntities');
 
 	const map = game.__map;
 
-	for (const entity of map.__entitiesMoving) {
+	for (let i = 0; i < map.__entitiesMoving.length; i++) {
+		const entity = map.__entitiesMoving[i];
 		updatePosition(entity, delta, map);
 	}
 
@@ -598,6 +629,27 @@ export function updateEntities(game: PonyTownGame, gameTime: number, delta: numb
 			updatePonyEntity(pony, delta, gameTime, safe);
 			if (!pony.batch) {
 				game.audioEngine?.entityNoise.soudify(pony);
+				if ((game.settings.browser.graphicsQuality || 0) > GraphicsQuality.Low) {
+					if (isPony(entity) && entity.animator.state && entity.footstepFrame !== pony.ponyState.animationFrame) {
+						const footstep = getFootstep(
+							game.season, game.holiday, game.__map.state.weather, game.__map, entity.x, entity.y);
+						const defs = walkDefs.get(entity.animator.state);
+						if (footstep  && defs) {
+							const def = defs.find(e => e.frame === pony.ponyState.animationFrame);
+							if (def) {
+								const right = isFacingRight(pony);
+								setPaletteManager(game.paletteManager);
+								for (let i = 0; i < def.prints.length; i++) {
+									const print = def.prints[i];
+									const x = pony.x + (right ? print.x : -print.x);
+									const y = pony.y + print.y;
+									effectEntity(footstep(x, y), game.__map, 10);
+								}
+							}
+						}
+						pony.footstepFrame = pony.ponyState.animationFrame;
+					}
+				}
 			}
 
 			const wasSwimming = pony.swimming;
@@ -777,4 +829,19 @@ export function pickAnyPoints(points: Point[][], rect: Rect) {
 		selected.forEach(p => pickedPoints.push(p));
 	}
 	return pickedPoints;
+}
+
+export function effectEntity(entity: Entity, map: WorldMap, lifetime: number) {
+	const region = getRegionGlobal(map, entity.x, entity.y);
+	if (region) {
+		const updateCopy = entity.update;
+		entity.update = (delta: number, gameTime: number) => {
+			lifetime -= delta;
+			if (lifetime < 0) {
+				removeEntity(map, entity);
+			} else if (updateCopy)
+				return updateCopy(delta, gameTime);
+		};
+		addEntityToMapRegion(map, region, entity);
+	}
 }

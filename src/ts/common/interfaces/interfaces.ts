@@ -783,6 +783,7 @@ export interface Pony extends Entity {
 	doAction: DoAction;
 	paletteManager: PaletteManager;
 	magicColor: number;
+	footstepFrame: number;
 
 	// player info
 	name: string | undefined;
