@@ -98,26 +98,30 @@ export function pickEntitiesByRect(map: WorldMap, rect: Rect, ignorePonies: bool
 }
 
 
-export function isEntityInBounds(entity: Entity, point: Point, offset: number) {
+export function isEntityInBoundsPoint(entity: Entity, point: Point, offset: number) {
+	return isEntityInBounds(entity, point.x, point.y, offset);
+}
+
+export function isEntityInBounds(entity: Entity, x: number, y: number, offset: number) {
 	const bound = getAnyBounds(entity);
 	if (!bound) return false;
 	const cx = entity.x + (bound.x / tileWidth) - offset * 0.5;
 	const cy = entity.y + (bound.y / tileHeight) - offset * 0.5;
 	const wx = cx + (bound.w / tileWidth) + offset;
 	const hy = cy + (bound.h / tileHeight) + offset;
-	return !(cx - offset > point.x || cy - offset > point.y || wx + offset < point.x || hy + offset < point.y);
+	return !(cx - offset > x || cy - offset > y || wx + offset < x || hy + offset < y);
 }
 
 export function pickEntityAroundPoint(entities: Entity[], point: Point, range = 0.1, entitySearcher?: CreateEntityMethod['type'][]) {
 	return entities.find(entity => {
 		if (entitySearcher && !entitySearcher.includes(entity.type)) return false;
-		return isEntityInBounds(entity, point, range);
+		return isEntityInBoundsPoint(entity, point, range);
 	});
 }
 
 export function pickEntitiesAroundPoint(entities: Entity[], point: Point, range = 0.1, entitySearcher?: CreateEntityMethod['type'][]) {
 	return entities.filter(entity => {
 		if (entitySearcher && !entitySearcher.includes(entity.type)) return false;
-		return isEntityInBounds(entity, point, range);
+		return isEntityInBoundsPoint(entity, point, range);
 	});
 }

@@ -1510,7 +1510,7 @@ healthFood.set(entities.beermug2.type, -1);
 
 function throwItem(client: IClient) {
 	sendAction(client.pony, Action.ThrowItem);
-	//delete client.pony.options?.hold;
+	delete client.pony.options?.hold;
 }
 
 function affectHealthFood(client: IClient) {

@@ -251,19 +251,19 @@ export function doRelativeToRegion(
 	}
 }
 
-export function getRegionsAroundRegion<R>(region: Region, map: IMap<R> ) {
-	const regions = [];
+export function getRegionsAroundRegion<R>(
+	region: Region, map: IMap<R>, callback: (region: NonNullable<R>) => boolean
+) {
 	for (let x = -1; x < 2; x++) {
 		for (let y = -1; y < 2; y++) {
 			const xr = region.x + x;
 			const yr = region.y + y;
 			const foundRegion = map.__regions[((xr | 0) + (yr | 0) * map.regionsX) | 0];
-			if (foundRegion) {
-				regions.push(foundRegion);
+			if (foundRegion && callback(foundRegion)) {
+				return;
 			}
 		}
 	}
-	return regions;
 }
 
 export function setColliderDirty(map: IMap<Region | undefined>, region: Region, x: number, y: number) {

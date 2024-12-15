@@ -2,15 +2,17 @@ import { Point } from '@angular/cdk/drag-drop';
 import { isEntityColliding } from '../../common/collision';
 import { SECOND } from '../../common/constants';
 import { createAnEntity, emptyOptions, snowballHeld, snowballHeld2 } from '../../common/entities';
-import { isFacingRight } from '../../common/entities/entityUtils';
+import { isFacingRight, isPony } from '../../common/entities/entityUtils';
 import { Pony } from '../../common/interfaces/interfaces';
 import { setPaletteManager } from '../../common/paletteManager';
-import { throwItem } from '../../common/ponyAnimations';
+import { hitByItem, throwItem } from '../../common/ponyAnimations';
 import { toWorldX, toWorldY } from '../../common/positionUtils';
 import { PonyTownGame } from '../game';
-import { setAnimationWithHeadTurn } from '../pony';
+import { setAnimationWithHeadTurn, updatePonyHold } from '../pony';
 import { removeEntity, addEntity } from '../worldMap';
-import { ensureArray, point } from '../../common/utils';
+import { distance, ensureArray, point } from '../../common/utils';
+import { getRegionGlobal, getRegionsAroundRegion } from '../../common/region';
+import { isEntityInBoundsPoint } from '../../common/bounds';
 
 interface IThrowableDef {
     pos: Point;
@@ -100,10 +102,9 @@ new CreateThrowable([snowballHeld.type, snowballHeld2.type])
 	.setArc(5, 3)
 	.register();
 
-export function executeSnowballThrow(game: PonyTownGame, pony: Pony, _inner = false) {
-	// if (!inner && pony === game.__player)
-	// 	return;
+export function executeSnowballThrow(game: PonyTownGame, pony: Pony) {
 	const hold = pony.hold;
+
 	if (hold) {
 		const def = throwableEffect.get(hold);
 		if (!def)
@@ -114,24 +115,49 @@ export function executeSnowballThrow(game: PonyTownGame, pony: Pony, _inner = fa
 		let lifetime = def.lifetime;
 		let age = 0;
 		setTimeout(() => {
+            pony.hold = 0;
+            updatePonyHold(pony, game);
 			// handle here if player looses connection or loses item the animation should not play
 			const right = isFacingRight(pony);
 			const yOffset = toWorldX(def.pos.x);
 			const y = pony.y - toWorldY(def.pos.y);
 			const x = pony.x + (right ? yOffset : -yOffset);
-
 			const throwable = createAnEntity(hold, 0, x, y, emptyOptions, game.paletteManager, game);
 			throwable.update = delta => {
+				let target: Pony | undefined = undefined;
 				age += delta;
-				throwable.x += (right ? delta : -delta) * def.speed;
 				const sin = Math.sin((age * def.arc[0]) + def.arc[1]);
+				throwable.x += (right ? delta : -delta) * def.speed;
 				throwable.y = y + sin;
-
-				if (isEntityColliding(throwable.x, throwable.y, game.__map, true) && false) {
+				const region = getRegionGlobal(game.__map, throwable.x, throwable.y);
+				if (region) {
+					getRegionsAroundRegion(region, game.__map, region => {
+						for (let i = 0; i < region.entities.length; i++) {
+							const entity = region.entities[i];
+							if (entity !== pony && isPony(entity)) {
+								if (isEntityInBoundsPoint(throwable, entity, 1)) {
+									if (!target ||
+                                        distance(entity, throwable) < distance(target, throwable))
+									{
+										target = entity;
+										return true;
+									}
+								}
+							}
+						}
+						return false;
+					});
+				}
+				if (target) {
+                    animateThrowHit(target);
 					removeEntity(game.__map, throwable);
 				} else {
-					if (age > lifetime) {
+					if (isEntityColliding(throwable.x, throwable.y, game.__map, true) && false) {
 						removeEntity(game.__map, throwable);
+					} else {
+						if (age > lifetime) {
+							removeEntity(game.__map, throwable);
+						}
 					}
 				}
 			};
@@ -152,4 +178,8 @@ export function executeSnowballThrow(game: PonyTownGame, pony: Pony, _inner = fa
 	// 		createSwingEffect(weapon, pony, game.paletteManager);
 	// 	}
 	// }
+}
+
+function animateThrowHit(pony: Pony) {
+    setAnimationWithHeadTurn(pony, hitByItem, 0, 400);
 }

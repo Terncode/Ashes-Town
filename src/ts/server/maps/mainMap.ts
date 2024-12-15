@@ -56,7 +56,7 @@ import { isEntityColliding } from '../../common/collision';
 import { getWalkableState } from '../../common/walkable';
 import { PONY_HEIGHT } from '../../client/ponyUtils';
 import { foliageIgnore } from '../../common/entities/entityConstants';
-import { isEntityInBounds } from '../../common/bounds';
+import { isEntityInBoundsPoint } from '../../common/bounds';
 import { AudioSprite } from '../../generated/audioFiles';
 
 const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'main1.json'), 'utf8'));
@@ -108,7 +108,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 					}
 					const p = point(x, y);
 					if (!isEntityColliding(x, y, map, true) && !isEntityColliding(x, y, map, false) && !getWalkableState(x, y, map, PONY_HEIGHT)) {
-						if (!region.entities.some(e => foliageIgnore.has(e.type) && isEntityInBounds(e, p, 2))) {
+						if (!region.entities.some(e => foliageIgnore.has(e.type) && isEntityInBoundsPoint(e, p, 2))) {
 							add(sampleEntity);
 						}
 					}

@@ -19,7 +19,7 @@ import * as offsets from '../offsets';
 import { decipherString, cipherString } from '../stringUtils';
 import { holdWeapons, isMeleeWeapon } from '../weapons';
 import {  isCollidingPathFinder } from '../region';
-import { getAnyBounds, isEntityInBounds } from '../bounds';
+import { getAnyBounds, isEntityInBoundsPoint } from '../bounds';
 import { fireEntitiesIgnore } from './entityConstants';
 
 export function releasePalettePonyInfo(pony: Pony) {
@@ -380,7 +380,7 @@ export function canPlaceFireEntity(campfirePoint: Point, playerPos: Point, bound
 			continue;
 		}
 
-		if (!fireEntitiesIgnore.has(entity.type) && isEntityInBounds(entity, campfirePoint, distanceBetweenEntities)) {
+		if (!fireEntitiesIgnore.has(entity.type) && isEntityInBoundsPoint(entity, campfirePoint, distanceBetweenEntities)) {
 			return false;
 		}
 		if (entity.options?.ownershipCRC) {

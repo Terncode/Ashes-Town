@@ -117,12 +117,10 @@ export class RainHandler implements WeatherHandler {
 		this.rainTransition = 100;
 	}
 	addNewRegion(region: Region) {
-		const regions = getRegionsAroundRegion(region, this.game.__map);
-		for (let i = 0; i < regions.length; i++) {
-			if (regions[i]) {
-				this.raindropSpawnable.delete(regions[i]!);
-			}
-		}
+		getRegionsAroundRegion(region, this.game.__map, region => {
+			this.raindropSpawnable.delete(region);
+			return false;
+		});
 	}
 	removeOldRegion(region: Region) {
 		this.raindropSpawnable.delete(region);

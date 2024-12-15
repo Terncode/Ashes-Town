@@ -792,7 +792,7 @@ export function handleAction(game: PonyTownGame, id: number, action: Action) {
 				}
 				break;
 			case Action.ThrowItem: {
-				executeSnowballThrow(game, pony, false);
+				executeSnowballThrow(game, pony);
 				break;
 			}
 			case Action.Kiss:

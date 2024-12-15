@@ -25,7 +25,7 @@ import { lDeathBoomgate, lDeathDoor, lDeathLandMine, lYourMouthNotEmpty } from '
 import { isFacingRight, isInTheAir, setFacingRight } from '../../../common/entities/entityUtils';
 import { isEntityColliding } from '../../../common/collision';
 import { createNpcHealthHandler } from '../../npc/npcUtils/npcUtils';
-import { isEntityInBounds } from '../../../common/bounds';
+import { isEntityInBoundsPoint } from '../../../common/bounds';
 import { rect } from '../../../common/rect';
 import { logger } from '../../logger';
 import { AudioSprite } from '../../../generated/audioFiles';
@@ -876,7 +876,7 @@ export function createStableDoor(x: number, y: number, type: 'medical' | 'securi
 
 			if (cRef.region) { // fallback server side logic to get player off the trigger
 				for (const client of cRef.region.subClients) {
-					if (isEntityInBounds(cRef, client.pony, 0)) {
+					if (isEntityInBoundsPoint(cRef, client.pony, 0)) {
 						triggerLogic(client.pony, client);
 					}
 				}
@@ -1016,7 +1016,7 @@ export function createBoomgate(xButton: number, yButton: number, xGate: number, 
 
 			if (cRef.region) { // fallback server side logic to get player off the trigger
 				for (const client of cRef.region.subClients) {
-					if (isEntityInBounds(cRef, client.pony, 0)) {
+					if (isEntityInBoundsPoint(cRef, client.pony, 0)) {
 						triggerLogic(client.pony, client);
 					}
 				}
@@ -1026,7 +1026,7 @@ export function createBoomgate(xButton: number, yButton: number, xGate: number, 
 				colliderExtra.trigger = triggerLogic;
 				if (cRefExtra.region) { // fallback server side logic to get player off the trigger
 					for (const client of cRefExtra.region.subClients) {
-						if (isEntityInBounds(cRefExtra, client.pony, 0)) {
+						if (isEntityInBoundsPoint(cRefExtra, client.pony, 0)) {
 							triggerLogic(client.pony, client);
 						}
 					}
