@@ -1,5 +1,5 @@
 import { PONY_WIDTH, PONY_HEIGHT, BLINK_FRAMES} from './ponyUtils';
-import { stand, sneeze, meleeSwing, throwItem } from '../common/ponyAnimations';
+import { stand, sneeze, meleeSwing } from '../common/ponyAnimations';
 import {
 	PaletteSpriteBatch, Pony, BodyAnimation, EntityState, SpriteBatch, ExpressionExtra, HeadAnimation, Palette,
 	PaletteManager, DrawOptions, Rect, EntityFlags, IMap, Entity, DoAction, Muzzle, Expression, getEyeOpenness,
@@ -354,23 +354,6 @@ export function executeSwingAction(game: PonyTownGame, pony: Pony, inner = false
 			createSwingEffect(weapon, pony, game.paletteManager);
 		}
 	}
-}
-
-export function executeSnowballThrow(_game: PonyTownGame, pony: Pony, _inner = false) {
-	// if (!inner && pony === game.__player)
-	// 	return;
-	setAnimationWithHeadTurn(pony, throwItem, SECOND / 16, 400);
-	// const weapon = holdWeapons.get(pony.hold);
-	// if (weapon) {
-	// 	if (isMeleeWeapon(weapon)) {
-	// 		if (pony === game.__player) {
-	// 			game.vibrate(100);
-	// 		}
-	// 		game.audioEngine?.entityNoise.playOnEntity(pony, sample(MELEE_SOUNDS)!);
-	// 		setSwingAnimation(pony);
-	// 		createSwingEffect(weapon, pony, game.paletteManager);
-	// 	}
-	// }
 }
 
 

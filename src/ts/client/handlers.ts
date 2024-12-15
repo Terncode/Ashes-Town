@@ -16,8 +16,7 @@ import {
 	doBoopPonyAction,
 	isPonyBug,
 	updateHealthBar,
-	executeSwingAction,
-	executeSnowballThrow,
+	executeSwingAction
 } from './pony';
 import { PonyTownGame } from './game';
 import { setupPlayer, savePlayerPosition } from './sec';
@@ -47,6 +46,7 @@ import { decodeStringFromUint8Array } from '../common/binary/binaryUTF8';
 import { createBinaryReader, readUint16, readUint32, readUint8 } from '../common/binary/binaryReader';
 import { createPaletteForPaletteManager, mockPaletteManager } from '../common/paletteManager';
 import { updateEntityRuntimeBounds } from '../common/bounds';
+import { executeSnowballThrow } from './effects/throwable';
 
 function log(message: string) {
 	if (DEVELOPMENT && !TESTS) {

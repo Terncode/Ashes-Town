@@ -935,3 +935,7 @@ export function isEmptyBounds(bounds: Rect) {
 export function sumArray<T>(array: T[], number: (item: T) => number ) {
 	return array.reduce((sum, current) => sum + number(current), 0);
 }
+
+export function ensureArray<T>(item: T | T[]) {
+	return Array.isArray(item) ? item: [item];
+}
