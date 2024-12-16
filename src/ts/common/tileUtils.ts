@@ -944,7 +944,7 @@ const footSteps = [
 ];
 
 export function getFootstep<T>(
-	season: Season, _holidy: Holiday, _weather: Weather, map: IMap<T>, x: number, y: number
+	season: Season, _holiday: Holiday, _weather: Weather, map: IMap<T>, x: number, y: number
 ) {
 	if (season === Season.Winter) {
 		switch (getTile(map, x, y)) {

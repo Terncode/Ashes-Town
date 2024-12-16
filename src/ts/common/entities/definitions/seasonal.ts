@@ -185,6 +185,13 @@ export const playerSnowHoofPrints6 = doodad(n('playerSnowHoofPrints6'),
 export const playerSnowHoofPrints7 = doodad(n('playerSnowHoofPrints7'),
 	sprites.snowhoofprints_7, 4, -4);
 
+export const snowballFace = registerMix(n('snowballBreakFace'),
+ 	mixAnimation(sprites.snowballBreakFace, 4, 16, 0, { repeat: false }));
+
+export const snowballGround = registerMix(n('snowballBreakGround'),
+ 	mixAnimation(sprites.snowballBreakGround, 4, 16, 0, { repeat: false }));
+
+
 export const snowHoofPrints = decal(n('snowHoofPrints'), sprites.snowhoofprints$decor_group1);
 export const snowHoofPrints2 = decal(n('snowHoofPrints2'), sprites.snowhoofprints$decor_group2);
 export const snowHoofPrints3 = decal(n('snowHoofPrints3'), sprites.snowhoofprints$decor_group3);

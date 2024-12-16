@@ -840,7 +840,7 @@ export function effectEntity(entity: Entity, map: WorldMap, lifetime: number) {
 			if (lifetime < 0) {
 				removeEntity(map, entity);
 			} else if (updateCopy)
-				return updateCopy(delta, gameTime);
+				return updateCopy.apply(entity, [delta, gameTime]);
 		};
 		addEntityToMapRegion(map, region, entity);
 	}
