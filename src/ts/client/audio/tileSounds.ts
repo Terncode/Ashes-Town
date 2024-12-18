@@ -17,6 +17,12 @@ export const SOUNDS_SAND: Playable[] =  [
 	'walkingMoving_playerWalkingSandClip',
 	'walkingMoving_playerWalkingSandClop',
 ];
+export const SOUNDS_SNOW: Playable[] =  [
+	'walkingMoving_playerWalkingSnow1',
+	'walkingMoving_playerWalkingSnow2',
+	'walkingMoving_playerWalkingSnow3',
+	'walkingMoving_playerWalkingSnow4',
+];
 export const SOUNDS_HARD_SURFACE: Playable[] = [
 	'walkingMoving_playerWalkingHardSurface1',
 	'walkingMoving_playerWalkingHardSurface2',
@@ -124,3 +130,6 @@ registerSoundForTile(SOUNDS_HARD_SURFACE, TileType.Grass, MapType.Sewers);
 registerSoundForTile(SOUNDS_HARD_SURFACE, TileType.Grass2, MapType.Sewers);
 
 registerSoundForTile(SOUNDS_GRASS, TileType.Dirt, MapType.Stable);
+
+registerSoundForTile(SOUNDS_SNOW, TileType.Grass, MapType.None, Holiday.None, Season.Winter);
+registerSoundForTile(SOUNDS_SNOW, TileType.Grass, MapType.None, Holiday.Christmas, Season.Winter);

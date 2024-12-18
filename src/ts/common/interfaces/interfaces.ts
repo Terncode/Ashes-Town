@@ -169,7 +169,7 @@ export enum WalkableState {
 	Metal = 1 << 7,
 	MetalSoft = 1 << 8,
 	Sand = 1 << 9,
-	//Snow = 1 << 10,
+	Snow = 1 << 10,
 
 	// max 16
 }

@@ -8,7 +8,7 @@ import { PonyTownGame } from '../game';
 import { sample, random, hasFlag } from '../../common/utils';
 import { getWalkablePixel } from '../../common/walkable';
 import { getSound, SOUNDS_DIRT, SOUNDS_GRASS, SOUNDS_HARD_SURFACE, SOUNDS_METAL,
-	SOUNDS_METAL_SOFT, SOUNDS_SAND, SOUNDS_WOOD, SOUNDS_WOOD_SOFT } from './tileSounds';
+	SOUNDS_METAL_SOFT, SOUNDS_SAND, SOUNDS_SNOW, SOUNDS_WOOD, SOUNDS_WOOD_SOFT } from './tileSounds';
 import { AudioEngine } from './audioEngine';
 // import { PonyTownGame } from '../game';
 // import { trotting } from '../ponyStates';
@@ -29,7 +29,7 @@ function getWalkableSound(x: number, y: number, map: IMap<Region | undefined>, r
 	const state = getWalkablePixel(x, y, map);
 	if (state !== 0) {
 		if (hasFlag(state, WalkableState.Grass)) {
-			return random.getRandomGlass();
+			return random.getRandomGrass();
 		} else if (hasFlag(state, WalkableState.Sand)) {
 			return random.getRandomSand();
 		} else if (hasFlag(state, WalkableState.Stone)) {
@@ -45,16 +45,19 @@ function getWalkableSound(x: number, y: number, map: IMap<Region | undefined>, r
 		} else if (hasFlag(state, WalkableState.MetalSoft)) {
 			return random.getRandomMetalSoft();
 		}
-		// else if (hasFlag(state, WalkableState.Snow)) {
-		// 	return random.getRandomSnow();
-		// }
+		else if (hasFlag(state, WalkableState.Snow)) {
+		 	return random.getRandomSnow();
+		}
 	}
 	return undefined;
 }
 
 class SurfaceSounds {
-	getRandomGlass() {
+	getRandomGrass() {
 		return sample(SOUNDS_GRASS)!;
+	}
+	getRandomSnow() {
+		return sample(SOUNDS_SNOW)!;
 	}
 	getRandomSand() {
 		return sample(SOUNDS_SAND)!;
