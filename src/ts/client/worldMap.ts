@@ -643,7 +643,7 @@ export function updateEntities(game: PonyTownGame, gameTime: number, delta: numb
 									const print = def.prints[i];
 									const x = pony.x + (right ? print.x : -print.x);
 									const y = pony.y + print.y;
-									effectEntity(footstep(x, y), game.__map, 10);
+									effectEntity(footstep(x, y), game.__map, 5);
 								}
 							}
 						}
