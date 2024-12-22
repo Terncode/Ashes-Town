@@ -2,7 +2,7 @@ import { Component, ElementRef, HostListener, OnInit, ViewChild } from '@angular
 import { PonyTownGame } from '../../../client/game';
 import { /*faBugSlash*/ faBug, faTimes } from '../../../client/icons';
 import { ChatType, Engine, GraphicsQuality, Point, PonyStateFlags } from '../../../common/interfaces/interfaces';
-import { boundsIntersect, clamp, hasFlag, point, setFlag } from '../../../common/utils';
+import { boundsIntersect, clamp, hasFlag, point, sample, setFlag } from '../../../common/utils';
 import { Model } from '../../services/model';
 import { StorageService } from '../../services/storageService';
 import { DebugFlags } from '../../../common/interfaces/interfaces';
@@ -126,6 +126,10 @@ export class Debugger implements OnInit {
 			}});
 			this.actionDebugFlags.push({name: 'Time midnight', fn: () => {
 				game.send(s => s.say(0, '/time 23', ChatType.Say));
+			}});
+
+			this.actionDebugFlags.push({name: 'hold snowball', fn: () => {
+				game.send(s => s.say(0, `/hold ${sample(['snowballHeld', 'snowballHeld2'])!}`, ChatType.Say));
 			}});
 
 			// eslint-disable-next-line camelcase
