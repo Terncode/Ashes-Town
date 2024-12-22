@@ -168,7 +168,7 @@ export function executeSnowballThrow(game: PonyTownGame, pony: Pony) {
 								const xx = entity.x - (isFacingRight(entity) ? -0.20 : 0.20);
 								const yy = entity.y - 1.5;
 								const dist = distanceXY(throwable.x, throwable.y, xx, yy);
-								const check =  0.5 + Math.max(entity.vy, entity.vy) / 10;
+								const check =  0.5 + Math.max(Math.abs(entity.vy), Math.abs(entity.vy)) / 10;
 								if (dist < check) {
 									if (!target ||
                                         dist < distance(target, throwable))
