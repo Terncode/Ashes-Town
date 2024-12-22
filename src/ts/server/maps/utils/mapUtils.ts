@@ -1433,6 +1433,7 @@ export async function effectEntity(entity: ServerEntity, map: ServerMap, world: 
 	await delay(lifetime);
 	world.removeEntity(entity, map);
 }
+
 export async function effectEntities(entities: ServerEntity[], map: ServerMap, world: World, lifetime: number) {
 	for (const entity of entities) {
 		world.addEntity(entity, map);

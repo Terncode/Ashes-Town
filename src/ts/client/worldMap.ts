@@ -13,7 +13,7 @@ import {
 	generateRegionWalkableMap, invalidateRegionsWalkable, getRegionGlobal, getRegion, setColliderDirty, doRelativeToRegion, setTilesDirty
 } from '../common/region';
 import { splash, splashSewer, splashSwamp, splashRadioactive, item } from '../common/entities';
-import { releaseEntity, isMoving, isDrawable, isPonyFlying, isPony, isFacingRight } from '../common/entities/entityUtils';
+import { releaseEntity, isMoving, isDrawable, isPonyFlying, isPony } from '../common/entities/entityUtils';
 import { updatePonyEntity, invalidatePalettesForPony, ensurePonyInfoDecoded, isPonyOnTheGround } from './pony';
 import { getTileHeight, updateTileIndices, waterHeight, isSewerTile, isSwampTile, getTile, isInWaterAt, getTileIndexFromMap, getFootstep } from '../common/tileUtils';
 import { toScreenX, toScreenY, toScreenYWithZ, toWorldZ, toWorldY } from '../common/positionUtils';
@@ -34,6 +34,7 @@ import { pickAny } from '../common/bounds';
 import { MapType } from '../common/interfaces/commonInterfaces';
 import { AnimatorState } from '../common/animator';
 import { setPaletteManager } from '../common/paletteManager';
+import { PONY_HEIGHT } from './ponyUtils';
 
 const defaultMapInfo: MapInfo = {
 	type: MapType.None,
@@ -574,31 +575,65 @@ function waterSplash(map: WorldMap, x: number, y: number) {
 	return swampTile ? splashSwamp : splash;
 }
 
+enum AllowDirection {
+	None = 0,
+	Horizontal = 1,
+	Sideways = 2,
+	Diagonal = 4,
+}
+
 interface IHoofPrint {
 	frame: number;
-	prints: Point[]
+	directions: AllowDirection;
+	prints: Point[];
 }
 
 const walkDefs = new Map<AnimatorState<Readonly<BodyAnimation>>, IHoofPrint[]>();
-walkDefs.set(trotting, [{
-	frame: 7,
-	prints: [point(-0.25, -0.25), point(0.25, -0.25)]
-}, {
-	frame: 15,
-	prints: [point(-0.25, -0.25), point(0.25, -0.25)]
-}]);
 
-walkDefs.set(walking, [{
-	frame: 4,
-	prints: [point(-0.25, -0.25), point(0.25, -0.25)]
-}, {
-	frame: 10,
-	prints: [point(-0.25, -0.25), point(0.25, -0.25)]
-}]);
+function mkHoofStep(index: number, x: number, y: number, direction: AllowDirection): IHoofPrint {
+	return { frame: index, prints: [point(x, y)], directions: direction };
+}
+
+const offset = -0.30;
+const commonFootStep: IHoofPrint[] = [
+	mkHoofStep(0, 0.25, 0.10, AllowDirection.Diagonal | AllowDirection.Horizontal),
+	mkHoofStep(2, -0.25, -0.10, AllowDirection.Diagonal | AllowDirection.Horizontal),
+	mkHoofStep(4, 0.25, 0.10, AllowDirection.Diagonal | AllowDirection.Horizontal),
+	mkHoofStep(6, -0.25, -0.10, AllowDirection.Diagonal | AllowDirection.Horizontal),
+	mkHoofStep(8, 0.25, 0.10, AllowDirection.Diagonal | AllowDirection.Horizontal),
+	mkHoofStep(10, -0.25, -0.10, AllowDirection.Diagonal | AllowDirection.Horizontal),
+	mkHoofStep(12, 0.25, 0.10, AllowDirection.Diagonal | AllowDirection.Horizontal),
+	mkHoofStep(14, -0.25, -0.10, AllowDirection.Diagonal | AllowDirection.Horizontal),
+
+	mkHoofStep(2, 0.25, 0.10 + offset, AllowDirection.Sideways),
+	mkHoofStep(6, 0.25, -0.10 + offset, AllowDirection.Sideways),
+	mkHoofStep(10, 0.25, 0.10 + offset, AllowDirection.Sideways),
+	mkHoofStep(14, 0.25, -0.10 + offset, AllowDirection.Sideways),
+
+
+	// mkHoofStep(0, 0.25, 0.10, AllowDirection.Horizontal),
+	// mkHoofStep(2, -0.25, -0.10, AllowDirection.Horizontal),
+	// mkHoofStep(4, 0.25, 0.10, AllowDirection.Horizontal),
+	// mkHoofStep(6, -0.25, -0.10, AllowDirection.Horizontal),
+	// mkHoofStep(8, 0.25, 0.10, AllowDirection.Horizontal),
+	// mkHoofStep(10, -0.25, -0.10, AllowDirection.Horizontal),
+	// mkHoofStep(12, 0.25, 0.10, AllowDirection.Horizontal),
+	// mkHoofStep(14, -0.25, -0.10, AllowDirection.Horizontal),
+];
+
+walkDefs.set(trotting, commonFootStep);
+
+walkDefs.set(walking, commonFootStep);
 
 walkDefs.set(standing, [{
 	frame: 0,
-	prints: [point(-0.25, -0.25), point(0.25, -0.25)]
+	directions: AllowDirection.Horizontal | AllowDirection.Sideways,
+	prints: [
+		point(0.25, 0.0),
+		point(-0.25, 0.0),
+		point(0.25, 0.0),
+		point(-0.25, 0.0)
+	]
 }]);
 
 export function updateEntities(game: PonyTownGame, gameTime: number, delta: number, safe: boolean) {
@@ -629,22 +664,31 @@ export function updateEntities(game: PonyTownGame, gameTime: number, delta: numb
 			updatePonyEntity(pony, delta, gameTime, safe);
 			if (!pony.batch) {
 				game.audioEngine?.entityNoise.soudify(pony);
-				if ((game.settings.browser.graphicsQuality || 0) > GraphicsQuality.Low) {
-					if (isPony(entity) && entity.animator.state && entity.footstepFrame !== pony.ponyState.animationFrame) {
+				const map = game.__map;
+				if ((game.settings.browser.graphicsQuality || 0) > GraphicsQuality.Low &&
+					(map.type === MapType.Island || map.type === MapType.None)) {
+					const state = getWalkableState(pony.x, pony.y, map, PONY_HEIGHT);
+					if (state === WalkableState.Unset && pony.animator.state &&
+							pony.footstepFrame !== pony.ponyState.animationFrame) {
 						const footstep = getFootstep(
-							game.season, game.holiday, game.__map.state.weather, game.__map, entity.x, entity.y);
-						const defs = walkDefs.get(entity.animator.state);
+							game.season, game.holiday, map.state.weather, map, pony.x, pony.y);
+						const defs = walkDefs.get(pony.animator.state);
 						if (footstep  && defs) {
-							const def = defs.find(e => e.frame === pony.ponyState.animationFrame);
+							const def = defs.find(e => e.frame === pony.ponyState.animationFrame &&
+								((pony.vx && pony.vy && hasFlag(e.directions, AllowDirection.Diagonal)
+								) ||
+								(pony.vx && hasFlag(e.directions, AllowDirection.Sideways)) ||
+								(pony.vy && hasFlag(e.directions, AllowDirection.Horizontal)))
+							);
 							if (def) {
-								const right = isFacingRight(pony);
 								setPaletteManager(game.paletteManager);
 								for (let i = 0; i < def.prints.length; i++) {
 									const print = def.prints[i];
-									const x = pony.x + (right ? print.x : -print.x);
-									const y = pony.y + print.y;
+									const x = pony.x + (pony.vx > 1  ? print.x : print.x * -1);
+									const y = pony.y + (pony.vy > 1 ? print.y * -1: print.y);
 									effectEntity(footstep(x, y), game.__map, 5);
 								}
+
 							}
 						}
 						pony.footstepFrame = pony.ponyState.animationFrame;

@@ -20,7 +20,7 @@ export function getWalkablePixel<T extends Region | undefined>(x: number, y: num
 	return region.walkableMap[rx + ry * REGION_WIDTH];
 }
 
-export function getWalkableState<T extends Region | undefined>(x: number, y: number, map: IMap<T>, depth: number): number {
+export function getWalkableState<T extends Region | undefined>(x: number, y: number, map: IMap<T>, depth: number): WalkableState {
 	const pixel = getWalkablePixel(x, y, map);
 	if (hasFlag(pixel, WalkableState.Bobbing)) {
 		return isInWaterAt(map, x, y, depth) ? WalkableState.Bobbing : WalkableState.Unset;
