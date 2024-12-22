@@ -1,8 +1,8 @@
 import { isEntityColliding } from '../../common/collision';
 import { SECOND } from '../../common/constants';
 import { createAnEntity, emptyOptions, snowballFace, snowballGround, snowballHeld, snowballHeld2 } from '../../common/entities';
-import { isFacingRight, isPony } from '../../common/entities/entityUtils';
-import { CreateEntityMethod, Point, Pony, WorldMap } from '../../common/interfaces/interfaces';
+import { isFacingRight, isPony, isPonyFlying, isPonyLying } from '../../common/entities/entityUtils';
+import { CreateEntityMethod, Playable, Point, Pony, WorldMap } from '../../common/interfaces/interfaces';
 import { setPaletteManager } from '../../common/paletteManager';
 import { hitByItem, throwItem } from '../../common/ponyAnimations';
 import { toWorldX, toWorldY } from '../../common/positionUtils';
@@ -29,6 +29,7 @@ interface IThrowableDisintegration {
 interface IThrowableBreak {
 	lifetime: number;
 	entity: CreateEntityMethod;
+	sound: Playable[];
 }
 
 const throwableEffect = new Map<number, IThrowableDef>();
@@ -97,22 +98,29 @@ class CreateThrowable {
 	}
 }
 
+
+const snowBallHitSound: Playable[] = ['weapons_weaponSnowballHit01', 'weapons_weaponSnowballHit02'];
 new CreateThrowable([snowballHeld.type, snowballHeld2.type])
 	.setX(13)
 	.setY(30)
 	.setLifetime(0.75)
 	.setSpeed(4)
 	.setArc(5, 3)
-	.setEffectDisintegrateGround({ entity: snowballGround, lifetime: 2 })
-	.setEffectDisintegrateChr({ entity: snowballFace, lifetime: 2 })
+	.setEffectDisintegrateGround({ entity: snowballGround, lifetime: 2, sound: snowBallHitSound })
+	.setEffectDisintegrateChr({ entity: snowballFace, lifetime: 2, sound: snowBallHitSound })
+	.setEffectDisintegrateWall({ entity: snowballFace, lifetime: 2, sound: snowBallHitSound })
 	.register();
 
-function playDisintegrate(point: Point, worldMap: WorldMap, def: IThrowableBreak[] | undefined) {
+function playDisintegrate(point: Point, game: PonyTownGame, def: IThrowableBreak[] | undefined) {
 	if (def) {
 		const breakEntity = sample(def);
 		if (breakEntity) {
+			const sound = sample(breakEntity.sound);
+			if (sound) {
+				game.audioEngine?.playOnPos(sound, point.x, point.y, 10);
+			}
 			const entity = breakEntity.entity(point.x, point.y);
-			effectEntity(entity, worldMap, breakEntity.lifetime);
+			effectEntity(entity, game.__map, breakEntity.lifetime);
 		}
 	}
 }
@@ -135,7 +143,14 @@ export function executeSnowballThrow(game: PonyTownGame, pony: Pony) {
 			// handle here if player looses connection or loses item the animation should not play
 			const right = isFacingRight(pony);
 			const yOffset = toWorldX(def.pos.x);
-			const y = pony.y - toWorldY(def.pos.y);
+			let offset = 0;
+			if (isPonyFlying(pony)) {
+				offset = -0.75;
+			} else if (isPonyLying(pony)) {
+				offset = -0.25;
+			}
+
+			const y = pony.y - toWorldY(def.pos.y) + offset;
 			const x = pony.x + (right ? yOffset : -yOffset);
 			const throwable = createAnEntity(hold, 0, x, y, emptyOptions, game.paletteManager, game);
 			throwable.update = delta => {
@@ -149,11 +164,12 @@ export function executeSnowballThrow(game: PonyTownGame, pony: Pony) {
 					getRegionsAroundRegion(region, game.__map, region => {
 						for (let i = 0; i < region.entities.length; i++) {
 							const entity = region.entities[i];
-							if (entity !== pony && isPony(entity)) {
+							if (entity !== pony && isPony(entity) && !entity.npc) {
 								const xx = entity.x - (isFacingRight(entity) ? -0.20 : 0.20);
 								const yy = entity.y - 1.5;
 								const dist = distanceXY(throwable.x, throwable.y, xx, yy);
-								if (dist < 0.5) {
+								const check =  0.5 + Math.max(entity.vy, entity.vy) / 10;
+								if (dist < check) {
 									if (!target ||
                                         dist < distance(target, throwable))
 									{
@@ -169,14 +185,15 @@ export function executeSnowballThrow(game: PonyTownGame, pony: Pony) {
 				if (target) {
 					animateThrowHit(target);
 					removeEntity(game.__map, throwable);
-					playDisintegrate(throwable, game.__map, def.disintegration?.chr);
+					playDisintegrate(throwable, game, def.disintegration?.chr);
 				} else {
-					if (isEntityColliding(throwable.x, throwable.y, game.__map, true) && false) {
+					if (isEntityColliding(throwable.x + (right ? -0.8 : 0.6), throwable.y, game.__map, true)) {
 						removeEntity(game.__map, throwable);
+						playDisintegrate(throwable, game, def.disintegration?.wall);
 					} else {
 						if (age > lifetime) {
 							removeEntity(game.__map, throwable);
-							playDisintegrate(throwable, game.__map, def.disintegration?.ground);
+							playDisintegrate(throwable, game, def.disintegration?.ground);
 						}
 					}
 				}
