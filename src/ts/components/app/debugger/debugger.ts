@@ -128,7 +128,7 @@ export class Debugger implements OnInit {
 				game.send(s => s.say(0, '/time 23', ChatType.Say));
 			}});
 
-			this.actionDebugFlags.push({name: 'hold snowball', fn: () => {
+			this.actionDebugFlags.push({name: 'Hold snowball', fn: () => {
 				game.send(s => s.say(0, `/hold ${sample(['snowballHeld', 'snowballHeld2'])!}`, ChatType.Say));
 			}});
 
