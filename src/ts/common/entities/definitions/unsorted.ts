@@ -438,14 +438,14 @@ export const sofa1 = doodad(n('sofa1'), sprites.sofa_sofa, 27, 32, 0,
 		collider(-30, -10, 16, 40, true),
 		collider(16, -10, 16, 40, true),
 		collider(-13, -10, 28, 10, true),
-	));
+	), mixWalkableFlags(WalkableState.Walkable));
 
 export const sofa2 = doodad(n('sofa2'), sprites.sofa_sofa2, 47, 32, 0,
 	mixColliders(
 		collider(-52, -10, 19, 40, true),
 		collider(34, -10, 19, 40, true),
 		collider(-32, -10, 65, 10, true),
-	));
+	), mixWalkableFlags(WalkableState.Walkable));
 
 export const sofa3 = doodad(n('sofa3'), sprites.sofa_sofa3, 67, 32, 0,
 	mixColliders(
@@ -1515,7 +1515,7 @@ export const guardpost1 = doodad(n('guardpost1'), sprites.guardpost_guardpost1, 
 	));
 //export const guardpost2= doodad(n('guardpost2'), sprites.guardpost_guardpost2, 24, -10, 0);
 export const guardpost2 = doodad(n('guardpost2'), sprites.guardpost_guardpost2, 29, 66, 0,
-	 mixFlags(EntityFlags.SeeThrough));
+	 mixFlags(EntityFlags.SeeThrough), mixWalkableFlags(WalkableState.Walkable));
 export const guardpost3 = doodad(n('guardpost3'), sprites.guardpost_guardpost3, 26, 57, 0);
 export const guardpostBlockFront = doodad(n('guardpostBlockFront'),
 	sprites.guardpost_guardpostblockFront, 8, 36, 0, mixColliderRect(-12, -5, 140, 9, true, true));

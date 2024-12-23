@@ -943,8 +943,8 @@ const footSteps = [
 	playerSnowHoofPrints7,
 ];
 
-export function getFootstep<T>(
-	season: Season, _holiday: Holiday, _weather: Weather, map: IMap<T>, x: number, y: number
+export function getFootstep(
+	season: Season, _holiday: Holiday, _weather: Weather, map: WorldMap, x: number, y: number
 ) {
 	if (season === Season.Winter) {
 		switch (getTile(map, x, y)) {

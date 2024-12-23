@@ -1,7 +1,8 @@
 import * as sprites from '../../../generated/sprites';
-import { EntityFlags } from '../../interfaces/interfaces';
+import { EntityFlags, WalkableState } from '../../interfaces/interfaces';
 import { mixColliderRect, modifyCollidersToNoneFlyable, mixCover, mixColliders,
-	collider, mixFlags, mixOrder, mixDraw, mixColliderRounded } from '../mixins';
+	collider, mixFlags, mixOrder, mixDraw, mixColliderRounded, 
+	mixWalkableFlags} from '../mixins';
 import { doodad, n, registerMix } from '../register';
 
 const tent1cover = mixCover(-51, -54, 104, 51);
@@ -106,7 +107,7 @@ export const tent2doorShadow = registerMix(n('tent2doorShadow'),
 	mixDraw(sprites.tenttriangle_wall_door_shadow, 0, 41), mixOrder(1));
 
 export const tent2bottom = doodad(n('tent2bottom'), sprites.tenttriangle_tentbottom, 58, -1, 0,
-	mixColliderRect(-58, 0, 127, 88), modifyCollidersToNoneFlyable());
+	mixColliderRect(-58, 0, 127, 88), modifyCollidersToNoneFlyable(), mixWalkableFlags(WalkableState.Walkable));
 
 
 export const tent3top = doodad(n('tent3top'), sprites.tentlong_tent, 98, 106, 0,

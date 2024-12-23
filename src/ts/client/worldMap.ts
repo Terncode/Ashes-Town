@@ -700,7 +700,9 @@ export function updateEntities(game: PonyTownGame, gameTime: number, delta: numb
 									const print = def.prints[i];
 									const x = pony.x + (pony.vx > 1  ? print.x : print.x * -1);
 									const y = pony.y + (pony.vy > 1 ? print.y * -1: print.y);
-									effectEntity(footstep(x, y), game.__map, 5);
+									if (getWalkableState(x, y, game.__map, PONY_HEIGHT, false) === WalkableState.Unset) {
+										effectEntity(footstep(x, y), game.__map, 5);
+									}
 								}
 
 							}
