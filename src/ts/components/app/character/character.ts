@@ -1,7 +1,7 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { PLAYER_NAME_MAX_LENGTH, PLAYER_DESC_MAX_LENGTH } from '../../../common/constants';
 import {
-	PonyInfo, PonyObject, PonyState, SocialSiteInfo, ColorExtraSet, ColorExtra, CharacterTag, PonyEye, Eye, Muzzle,
+	PonyInfo, PonyObject, SocialSiteInfo, ColorExtraSet, ColorExtra, CharacterTag, PonyEye, Eye, Muzzle,
 	Iris, ExpressionExtra
 } from '../../../common/interfaces/interfaces';
 import { findById, toInt, cloneDeep, delay, clamp } from '../../../common/utils';
@@ -11,7 +11,7 @@ import {
 	SLEEVED_BACK_ACCESSORIES, BATTLE_SADDLE, mergedFrontLegAccessories, updateStateHeld, mergedNeckAccessories, mergedWaistAccessories,
 	HIDEABLE_EAR_HAT_ACCESSORY
 } from '../../../client/ponyUtils';
-import { defaultPonyState, defaultDrawPonyOptions } from '../../../common/ponyHelpers';
+import { defaultDrawPonyOptions, PonyState } from '../../../common/ponyHelpers';
 import { toPalette, getBaseFill, syncLockedPonyInfo } from '../../../common/ponyInfo';
 import * as sprites from '../../../generated/sprites';
 import { boop, trot, walk, stand, sitDownUp, lieDownUp, fly, flyBug } from '../../../common/ponyAnimations';
@@ -150,7 +150,7 @@ export class Character implements OnInit, OnDestroy {
 	tags: CharacterTag[] = [
 		emptyTag,
 	];
-	state = defaultPonyState();
+	state = new PonyState();
 	saved: PonyInfo[] = [];
 	activeAnimation = 0;
 	loaded = false;
@@ -545,8 +545,8 @@ export class Character implements OnInit, OnDestroy {
 
 			animations.forEach(a => {
 				for (let f = 0; f < a.frames.length; f++ , i++) {
-					const state: PonyState = {
-						...defaultPonyState(),
+					const state = {
+						...new PonyState(),
 						animation: a,
 						animationFrame: f,
 						blinkFrame: 1,

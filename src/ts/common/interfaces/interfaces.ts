@@ -5,6 +5,7 @@ import { AudioFile } from '../../generated/audioFiles';
 import { Language } from '../localization';
 import { Season, Holiday, Weather, MapType } from './commonInterfaces';
 import { AudioChannelType } from '../../client/interfaces';
+import { PonyState } from '../ponyHelpers';
 
 export type Log = (...args: any[]) => void;
 export type Apply = (func: () => void) => void;
@@ -774,6 +775,7 @@ export interface Pony extends Entity {
 	discardBatch: boolean;
 	headTime: number;
 	blinkTime: number;
+	breathTime: number;
 	wingOverrideTime: number;
 	nextBlink: number;
 	ponyState: PonyState;
@@ -2194,28 +2196,14 @@ export const enum PonyStateFlags {
 	FaceForward = 2,
 }
 
-export interface PonyState {
-	animation: BodyAnimation;
-	animationFrame: number;
-	headAnimation: HeadAnimation | undefined;
-	headAnimationFrame: number;
-	headTurned: boolean;
-	headTilt: number;
-	headTurn: number;
-	wingFrameOverride: number;
-	wingFrameRightOverride: number;
-	blinkFrame: number;
-	expression: Expression | undefined;
-	holding: Entity | undefined;
-	muzzleFlashesMouth: MuzzleFlash[];
-	blushColor: number;
-	drawFaceExtra?: ((batch: PaletteSpriteBatch) => void) | undefined;
-	flags: PonyStateFlags;
+export interface EntityEffectLifetime {
+	entity: Entity;
+	lifetime: number;
 }
 
-export interface MuzzleFlash {
-	entity: Entity;
-	lastTime: number;
+export interface EntityEffect {
+	hash: number;
+	effects: EntityEffectLifetime[];
 }
 
 export const enum NoDraw {

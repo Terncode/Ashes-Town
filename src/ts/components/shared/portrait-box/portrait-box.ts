@@ -4,7 +4,7 @@ import {
 import { PalettePonyInfo } from '../../../common/interfaces/interfaces';
 import { ContextSpriteBatch } from '../../../graphics/contextSpriteBatch';
 import { createCanvas, disableImageSmoothing, getPixelRatio, resizeCanvasWithRatio } from '../../../common/canvasUtils';
-import { defaultDrawPonyOptions, defaultPonyState } from '../../../common/ponyHelpers';
+import { defaultDrawPonyOptions, PonyState } from '../../../common/ponyHelpers';
 import { drawPony } from '../../../client/ponyDraw';
 import { paletteSpriteSheet } from '../../../generated/sprites';
 import { loadAndInitSpriteSheets } from '../../../client/loadSprites';
@@ -23,7 +23,7 @@ const sizes: { [key: string]: number } = {
 
 const BUFFER_SIZE = 34;
 const options = defaultDrawPonyOptions();
-const state = defaultPonyState();
+const state = new PonyState();
 
 @Component({
 	selector: 'portrait-box',

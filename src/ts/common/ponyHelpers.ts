@@ -1,28 +1,34 @@
-import { DrawPonyOptions,  NoDraw, PonyState, PonyStateFlags, SwimType } from './interfaces/interfaces';
+import { DrawPonyOptions, NoDraw, PonyStateFlags, SwimType,
+	HeadAnimation, Entity, Expression, PaletteSpriteBatch,
+	EntityEffect } from './interfaces/interfaces';
 import { SHADOW_COLOR, blushColor } from './colors';
 import { stand } from './ponyAnimations';
 
 const defaultBlushColor = blushColor(0);
 
-export function defaultPonyState(): PonyState {
-	return {
-		animation: stand,
-		animationFrame: 0,
-		headAnimation: undefined,
-		headAnimationFrame: 0,
-		headTurned: false,
-		headTilt: 0,
-		headTurn: 0,
-		blinkFrame: 0,
-		wingFrameOverride: 0,
-		wingFrameRightOverride: 0,
-		blushColor: defaultBlushColor,
-		holding: undefined,
-		expression: undefined,
-		drawFaceExtra: undefined,
-		muzzleFlashesMouth: [],
-		flags: PonyStateFlags.None,
+class PonyStateBase {
+	animation = stand;
+	animationFrame = 0;
+	headAnimationFrame = 0;
+	headTurned = false;
+	headTilt = 0;
+	headTurn = 0;
+	blinkFrame = 0;
+	wingFrameOverride = 0;
+	wingFrameRightOverride = 0;
+	blushColor = defaultBlushColor;
+	flags = PonyStateFlags.None;
+}
+
+export class PonyState extends PonyStateBase {
+	entityEffects: EntityEffect = {
+		hash: 0,
+		effects: [],
 	};
+	headAnimation: HeadAnimation | undefined = undefined;
+	holding: Entity | undefined = undefined;
+	expression: Expression | undefined = undefined;
+	drawFaceExtra?: ((batch: PaletteSpriteBatch) => void) | undefined = undefined;
 }
 
 export function isStateEqual(a: PonyState, b: PonyState) {
@@ -37,7 +43,7 @@ export function isStateEqual(a: PonyState, b: PonyState) {
 		a.blushColor === b.blushColor &&
 		a.holding === b.holding &&
 		a.expression === b.expression &&
-		a.muzzleFlashesMouth.length === b.muzzleFlashesMouth.length && // find better way to compare array
+		a.entityEffects.hash === b.entityEffects.hash && // find better way to compare array
 		a.drawFaceExtra === b.drawFaceExtra &&
 		(a.wingFrameOverride) === (b.wingFrameOverride) &&
 		(a.wingFrameRightOverride) === (b.wingFrameRightOverride) &&

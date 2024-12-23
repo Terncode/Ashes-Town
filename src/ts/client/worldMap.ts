@@ -12,9 +12,9 @@ import {
 	worldToRegionX, worldToRegionY, generateRegionCollider, invalidateRegionsCollider,
 	generateRegionWalkableMap, invalidateRegionsWalkable, getRegionGlobal, getRegion, setColliderDirty, doRelativeToRegion, setTilesDirty
 } from '../common/region';
-import { splash, splashSewer, splashSwamp, splashRadioactive, item } from '../common/entities';
+import { splash, splashSewer, splashSwamp, splashRadioactive, item, breathStand, breathWalk } from '../common/entities';
 import { releaseEntity, isMoving, isDrawable, isPonyFlying, isPony } from '../common/entities/entityUtils';
-import { updatePonyEntity, invalidatePalettesForPony, ensurePonyInfoDecoded, isPonyOnTheGround } from './pony';
+import { updatePonyEntity, invalidatePalettesForPony, ensurePonyInfoDecoded, isPonyOnTheGround, addPonyEffect } from './pony';
 import { getTileHeight, updateTileIndices, waterHeight, isSewerTile, isSwampTile, getTile, isInWaterAt, getTileIndexFromMap, getFootstep } from '../common/tileUtils';
 import { toScreenX, toScreenY, toScreenYWithZ, toWorldZ, toWorldY } from '../common/positionUtils';
 import { hasDrawLight, hasLightSprite } from './draw';
@@ -31,7 +31,7 @@ import { canPickup } from './clientUtils';
 import { canAddItemToInventory, getInventorySlotsCount } from '../common/inventory';
 import { updateBullets } from './gunsLogic';
 import { pickAny } from '../common/bounds';
-import { MapType } from '../common/interfaces/commonInterfaces';
+import { MapType, Season } from '../common/interfaces/commonInterfaces';
 import { AnimatorState } from '../common/animator';
 import { setPaletteManager } from '../common/paletteManager';
 import { PONY_HEIGHT } from './ponyUtils';
@@ -640,6 +640,8 @@ export function updateEntities(game: PonyTownGame, gameTime: number, delta: numb
 	TIMING && timeStart('updateEntities');
 
 	const map = game.__map;
+	const outsideMap = map.type === MapType.Island || map.type === MapType.None;
+	const winter = game.season === Season.Winter;
 
 	for (let i = 0; i < map.__entitiesMoving.length; i++) {
 		const entity = map.__entitiesMoving[i];
@@ -662,11 +664,23 @@ export function updateEntities(game: PonyTownGame, gameTime: number, delta: numb
 		if (entity.type === PONY_TYPE) {
 			const pony = entity as Pony;
 			updatePonyEntity(pony, delta, gameTime, safe);
+			if (winter) {
+				pony.breathTime -= delta;
+				if (pony.breathTime < 0) {
+					if (pony.vx || pony.vy) {
+						addPonyEffect(pony, breathWalk(0, 0));
+					} else {
+						addPonyEffect(pony, breathStand(0, 0));
+					}
+					pony.batch = undefined;
+					pony.breathTime = Math.random() * 6 + 3;
+				}
+			}
+
 			if (!pony.batch) {
 				game.audioEngine?.entityNoise.soudify(pony);
 				const map = game.__map;
-				if ((game.settings.browser.graphicsQuality || 0) > GraphicsQuality.Low &&
-					(map.type === MapType.Island || map.type === MapType.None)) {
+				if (outsideMap && (game.settings.browser.graphicsQuality || 0) > GraphicsQuality.Low) {
 					const state = getWalkableState(pony.x, pony.y, map, PONY_HEIGHT);
 					if (state === WalkableState.Unset && pony.animator.state &&
 							pony.footstepFrame !== pony.ponyState.animationFrame) {

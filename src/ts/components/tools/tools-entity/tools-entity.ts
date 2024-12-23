@@ -16,7 +16,7 @@ import { StorageService } from '../../services/storageService';
 import { toPalette } from '../../../common/ponyInfo';
 import { OFFLINE_PONY } from '../../../common/constants';
 import { drawPony } from '../../../client/ponyDraw';
-import { defaultPonyState, defaultDrawPonyOptions } from '../../../common/ponyHelpers';
+import { defaultDrawPonyOptions, PonyState } from '../../../common/ponyHelpers';
 import { createBaseEntity } from '../../../common/entities';
 import { decompressPonyString } from '../../../common/compressPony';
 import { disableImageSmoothing } from '../../../common/canvasUtils';
@@ -471,7 +471,7 @@ export class ToolsEntity implements OnInit {
 					...pickable(pickablePart.x, pickablePart.y),
 				} : undefined;
 
-				const state = { ...defaultPonyState(), holding };
+				const state = { ...new PonyState(), holding };
 				drawPony(batch, this.pony, state, X, Y, defaultDrawPonyOptions());
 			} else {
 				draw(batch);

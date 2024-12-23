@@ -1,6 +1,8 @@
 import { compact } from 'lodash';
 import { ENTITY_TYPE_LIMIT } from '../constants';
-import { EntityDescriptor, CreateEntityMethod, Rect, Entity, EntityOptions, EntityWorldState, CreateEntity, defaultWorldState, MixinEntity, PaletteManager, EntityFlags, PaletteRenderable } from '../interfaces/interfaces';
+import { EntityDescriptor, CreateEntityMethod, Rect, Entity, EntityOptions,
+	EntityWorldState, CreateEntity, defaultWorldState, MixinEntity, PaletteManager,
+	EntityFlags, PaletteRenderable } from '../interfaces/interfaces';
 import { setPaletteManager } from '../paletteManager';
 import { mixInteract, mixDraw, mixFlags, createRuntimeBounds } from './mixins';
 

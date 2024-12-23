@@ -1,7 +1,7 @@
 import { Component, OnInit, ElementRef, ViewChild } from '@angular/core';
-import { PonyInfo, PonyState } from '../../../common/interfaces/interfaces';
+import { PonyInfo } from '../../../common/interfaces/interfaces';
 import { toPalette, createDefaultPony, syncLockedPonyInfo } from '../../../common/ponyInfo';
-import { defaultPonyState, defaultDrawPonyOptions } from '../../../common/ponyHelpers';
+import { defaultDrawPonyOptions, PonyState } from '../../../common/ponyHelpers';
 import { expressions } from '../../../common/expressions';
 import { createCanvas, disableImageSmoothing } from '../../../common/canvasUtils';
 import { ContextSpriteBatch } from '../../../graphics/contextSpriteBatch';
@@ -89,7 +89,7 @@ function drawSheet(canvas: HTMLCanvasElement, scale: number, columns: number, bg
 }
 
 function createState(): PonyState {
-	const state = defaultPonyState();
+	const state = new PonyState();
 	state.blushColor = RED;
 	state.animation = createBodyAnimation('', 24, false, [[0, 1]]);
 	return state;

@@ -14,7 +14,7 @@ import { CM_SIZE, SECOND } from '../../../common/constants';
 import { createAnEntity, dummy, item, npc, pony } from '../../../common/entities';
 import { Subscription, ToyButtonAction } from '../../../common/interfaces/interfaces';
 import { DefinedLocalization } from '../../../common/localization';
-import { defaultPonyState, defaultDrawPonyOptions } from '../../../common/ponyHelpers';
+import { defaultDrawPonyOptions, PonyState } from '../../../common/ponyHelpers';
 import { Toy, toys } from '../../../common/toys';
 import { attachDebugMethod, empty, hasFlag, writeClipboard } from '../../../common/utils';
 import { debounce } from '../../../lodash';
@@ -48,7 +48,7 @@ export class AdminCharacterEditor implements OnInit, OnDestroy {
 	private entityMap = new Map<string, number>();
 	private _value = '';
 	toys: ToyDef[] = [];
-	state = defaultPonyState();
+	state = new PonyState();
 	options = defaultDrawPonyOptions();
 	character?: Character;
 	copyToolTip = '';
@@ -186,7 +186,7 @@ export class AdminCharacterEditor implements OnInit, OnDestroy {
 
 		if (this.character) {
 			this.serversStates = [];
-			this.state = defaultPonyState();
+			this.state = new PonyState();
 			this.options = defaultDrawPonyOptions();
 			const state = this.character.state;
 

@@ -1,7 +1,7 @@
 import {
 	Component, Input, ElementRef, AfterViewInit, OnDestroy, NgZone, ViewChild, OnChanges, HostListener
 } from '@angular/core';
-import { PonyInfo, PonyState } from '../../../common/interfaces/interfaces';
+import { PonyInfo } from '../../../common/interfaces/interfaces';
 import { toPalette } from '../../../common/ponyInfo';
 import { GRASS_COLOR, TRANSPARENT } from '../../../common/colors';
 import {
@@ -16,10 +16,10 @@ import { paletteSpriteSheet } from '../../../generated/sprites';
 import { replaceEmojis } from '../../../common/emoji';
 import { clamp } from '../../../common/utils';
 import { longHoldItems, minLongSize } from '../../../common/entities';
-import { defaultDrawPonyOptions, defaultPonyState } from '../../../common/ponyHelpers';
+import { defaultDrawPonyOptions, PonyState } from '../../../common/ponyHelpers';
 import { loadAndInitSpriteSheets } from '../../../client/loadSprites';
 
-const DEFAULT_STATE = defaultPonyState();
+const DEFAULT_STATE = new PonyState();
 const DEFAULT_OPTIONS = defaultDrawPonyOptions();
 
 @Component({
@@ -32,7 +32,7 @@ export class CharacterPreview implements OnDestroy, OnChanges, AfterViewInit {
 	@Input() name?: string;
 	@Input() tag?: string;
 	@Input() pony?: PonyInfo;
-	@Input() state?: PonyState = defaultPonyState();
+	@Input() state? = new PonyState();
 	@Input() noBackground = false;
 	@Input() noOutline = false;
 	@Input() noShadow = false;

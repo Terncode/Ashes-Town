@@ -20,7 +20,7 @@ import { rain, raindrop } from '../../common/entities/definitions/weather';
 
 type Raindrop = {
 	entity: Entity;
-	lifetime: number;
+	time: number;
 };
 
 const doNotSpawnRainDropletsOn = [
@@ -157,7 +157,7 @@ export class RainHandler implements WeatherHandler {
 				const y = random(yMax - this.REGION_SAFE_OFFSET, yMin + this.REGION_SAFE_OFFSET + 1);
 				if (this.canSpawnRaindrop(region, x, y)) {
 					const entity = raindrop(x, y) ;
-					droplets.push({entity, lifetime: 0});
+					droplets.push({entity, time: 0});
 					this.raindropSprites.set(region, droplets);
 					addEntity(this.game.__map, entity);
 				}
@@ -168,8 +168,8 @@ export class RainHandler implements WeatherHandler {
 	private removeExpiredRaindropsFromEachRegion(addTime: number) {
 		this.raindropSprites.forEach(drops => {
 			drops.forEach(drop => {
-				drop.lifetime += addTime;
-				if (drop.lifetime > this.RAINDROP_FRAMERATE) {
+				drop.time += addTime;
+				if (drop.time > this.RAINDROP_FRAMERATE) {
 					const indexOf = drops.indexOf(drop);
 					const entityToRemove = drops.splice(indexOf, 1);
 					removeEntity(this.game.__map, entityToRemove[0].entity);

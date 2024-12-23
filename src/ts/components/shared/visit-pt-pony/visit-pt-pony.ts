@@ -1,11 +1,11 @@
 import { Component, OnInit, OnDestroy, Input, ViewChild } from '@angular/core';
 import { defaultExpression } from '../../../client/ponyUtils';
-import { defaultPonyState } from '../../../common/ponyHelpers';
 import { Expression, Muzzle, HeadAnimation, BodyAnimation, Eye } from '../../../common/interfaces/interfaces';
 import { exciteMeno, happyTongueMeno, stand, boop, happyTongueMeno2 } from '../../../common/ponyAnimations';
 import { FrameService, FrameLoop } from '../../services/frameService';
 import { CharacterPreview } from '../character-preview/character-preview';
 import { decompressPonyString } from '../../../common/compressPony';
+import { PonyState } from '../../../common/ponyHelpers';
 
 const BLEP: Expression = {
 	...defaultExpression,
@@ -31,7 +31,7 @@ export class VisitPTPony implements OnInit, OnDestroy {
 	@ViewChild('characterPreview', { static: true }) characterPreview!: CharacterPreview;
 	@Input() scale = 3;
 	pony = decompressPonyString(OvermareVISITPT);
-	state = defaultPonyState();
+	state = new PonyState();
 	private expression?: Expression;
 	private headAnimation?: HeadAnimation;
 	private headTime = 0;

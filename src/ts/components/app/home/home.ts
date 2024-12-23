@@ -1,6 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Model, getPonyTag } from '../../services/model';
-import { defaultPonyState } from '../../../common/ponyHelpers';
 import { GameService } from '../../services/gameService';
 import { OAuthProvider, PonyObject } from '../../../common/interfaces/interfaces';
 import { urlRegexTexts } from '../../../common/filterUtils';
@@ -9,6 +8,7 @@ import { Subscription } from 'rxjs';
 import { SettingsService } from '../../services/settingsService';
 import { updateStateHeld } from '../../../client/ponyUtils';
 import { stand } from '../../../common/ponyAnimations';
+import { PonyState } from '../../../common/ponyHelpers';
 
 @Component({
 	selector: 'home',
@@ -16,7 +16,7 @@ import { stand } from '../../../common/ponyAnimations';
 	styleUrls: ['home.scss'],
 })
 export class Home implements  OnDestroy, OnInit {
-	state = defaultPonyState();
+	state = new PonyState();
 	previewPony: PonyObject | undefined = undefined;
 	error?: string;
 	private animationTime = 0;

@@ -1,10 +1,11 @@
 import { range, times } from 'lodash';
-import { PonyInfo, Point, PonyState, DrawPonyOptions, PonyInfoNumber, SpriteSet, PalettePonyInfo, NoDraw } from './interfaces/interfaces';
+import { PonyInfo, Point, DrawPonyOptions, PonyInfoNumber,
+	SpriteSet, PalettePonyInfo, NoDraw } from './interfaces/interfaces';
 import * as offsets from './offsets';
-import { defaultPonyState } from './ponyHelpers';
 import { WHITE, BLACK, ORANGE, BLUE, CYAN, RED } from './colors';
 import { createBodyFrame } from './ponyAnimations';
 import { setFlag, repeat } from './utils';
+import { PonyState } from './ponyHelpers';
 
 type OnFrame = (pony: PonyInfoNumber, state: PonyState, options: DrawPonyOptions, x: number, y: number, pattern: number) => void;
 
@@ -924,7 +925,7 @@ function state(
 	frames: number, frontLegs?: number[], frontFarLegs?: number[], backLegs?: number[], backFarLegs?: number[],
 	head?: number[], body?: number[], wing?: (number | undefined)[], tail?: number[]
 ): PonyState {
-	const state = defaultPonyState();
+	const state = new PonyState();
 	state.blushColor = 0;
 	state.animation = {} as any;
 	const ones = times(frames, () => 1);

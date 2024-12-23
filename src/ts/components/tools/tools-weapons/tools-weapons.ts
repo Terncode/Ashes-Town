@@ -8,8 +8,8 @@ import { GRASS_COLOR, GREEN, RED } from '../../../common/colors';
 //import { OFFLINE_PONY } from '../../../common/constants';
 import { createAnEntity, getEntityTypeName } from '../../../common/entities';
 import { getHitboxBounds } from '../../../common/entities/entityUtils';
-import { defaultWorldState, DrawPonyOptions, Point, PonyState, WeaponDescriptionMelee } from '../../../common/interfaces/interfaces';
-import { defaultPonyState, defaultDrawPonyOptions } from '../../../common/ponyHelpers';
+import { defaultWorldState, DrawPonyOptions, Point, WeaponDescriptionMelee } from '../../../common/interfaces/interfaces';
+import { defaultDrawPonyOptions, PonyState } from '../../../common/ponyHelpers';
 import { holdWeapons } from '../../../common/weapons';
 import { faHome } from '../../../client/icons';
 import { paletteSpriteSheet } from '../../../generated/sprites';
@@ -20,7 +20,7 @@ import { toScreenX, toScreenY, toWorldX, toWorldY } from '../../../common/positi
 import { clamp, point } from '../../../common/utils';
 import { mockPaletteManager } from '../../../common/paletteManager';
 
-const DEFAULT_STATE = defaultPonyState();
+const DEFAULT_STATE = new PonyState();
 const DEFAULT_OPTIONS = defaultDrawPonyOptions();
 
 @Component({

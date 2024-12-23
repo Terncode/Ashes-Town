@@ -2,7 +2,7 @@ import { isEntityColliding } from '../../common/collision';
 import { SECOND } from '../../common/constants';
 import { createAnEntity, emptyOptions, snowballFace, snowballGround, snowballHeld, snowballHeld2 } from '../../common/entities';
 import { isFacingRight, isPony, isPonyFlying, isPonyLying } from '../../common/entities/entityUtils';
-import { CreateEntityMethod, Playable, Point, Pony, WorldMap } from '../../common/interfaces/interfaces';
+import { CreateEntityMethod, Playable, Point, Pony } from '../../common/interfaces/interfaces';
 import { setPaletteManager } from '../../common/paletteManager';
 import { hitByItem, throwItem } from '../../common/ponyAnimations';
 import { toWorldX, toWorldY } from '../../common/positionUtils';

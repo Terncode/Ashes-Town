@@ -4,7 +4,7 @@ import { SpriteSet, PonyInfoNumber, PaletteSpriteSet, NoDraw } from '../../commo
 import { times, cloneDeep, setFlag, includes, toInt } from '../../common/utils';
 import { createDefaultPony, syncLockedPonyInfoNumber, toPaletteNumber } from '../../common/ponyInfo';
 import { Sets } from '../../client/ponyUtils';
-import { defaultDrawPonyOptions, defaultPonyState } from '../../common/ponyHelpers';
+import { defaultDrawPonyOptions, PonyState } from '../../common/ponyHelpers';
 import { createCanvas, disableImageSmoothing } from '../../common/canvasUtils';
 import { ContextSpriteBatch } from '../../graphics/contextSpriteBatch';
 import { BLACK, BLUE, CYAN, WHITE, RED, GREEN, YELLOW, MAGENTA, TRANSPARENT } from '../../common/colors';
@@ -108,7 +108,7 @@ function drawPsdLayer(
 ): HTMLCanvasElement {
 	const { width, height, offset, offsetY = 0, wrap } = sheet;
 	const pony = createPony();
-	const baseState = { ...defaultPonyState(), ...sheet.state, blushColor: BLACK };
+	const baseState = { ...new PonyState(), ...sheet.state, blushColor: BLACK };
 	const options = { ...defaultDrawPonyOptions(), ...layer.options };
 	const ignoreColor = (layer.drawBlack === undefined ? !!layer.head : layer.drawBlack) ? TRANSPARENT : BLACK;
 	const fieldName = layer.fieldName || sheet.fieldName;

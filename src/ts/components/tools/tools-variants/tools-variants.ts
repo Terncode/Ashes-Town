@@ -1,8 +1,8 @@
 import { Component, OnInit, ElementRef, ViewChild } from '@angular/core';
-import { PonyInfo, PonyState } from '../../../common/interfaces/interfaces';
+import { PonyInfo } from '../../../common/interfaces/interfaces';
 import { createCanvas, disableImageSmoothing } from '../../../common/canvasUtils';
 import { toPalette, createDefaultPony, syncLockedPonyInfo } from '../../../common/ponyInfo';
-import { defaultPonyState, defaultDrawPonyOptions } from '../../../common/ponyHelpers';
+import { defaultDrawPonyOptions, PonyState } from '../../../common/ponyHelpers';
 import { ContextSpriteBatch } from '../../../graphics/contextSpriteBatch';
 import { compressPonyString, decompressPony } from '../../../common/compressPony';
 import { drawPony } from '../../../client/ponyDraw';
@@ -26,7 +26,7 @@ export class ToolsVariants implements OnInit {
 	justHead = false;
 	scale = 2;
 	private pony: PonyInfo = createDefaultPony();
-	private state: PonyState = defaultPonyState();
+	private state = new PonyState();
 	constructor() {
 		this.fields = Object.keys(this.pony)
 			.filter(key => {

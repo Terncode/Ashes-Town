@@ -12,7 +12,7 @@ import {
 import { removeItem, repeat, isKeyEventInvalid, cloneDeep, array, hasFlag} from '../../../common/utils';
 import { toPalette, createDefaultPony, syncLockedPonyInfo } from '../../../common/ponyInfo';
 import { KeyString } from '../../../client/input/input';
-import { defaultPonyState, defaultDrawPonyOptions } from '../../../common/ponyHelpers';
+import { defaultDrawPonyOptions, PonyState } from '../../../common/ponyHelpers';
 import {
 	headAnimations, animations, createBodyFrame, createHeadFrame, stand, sit, mergeAnimations,
 	sitDown, lieDown, lie, sitUp, standUp
@@ -125,7 +125,7 @@ export class ToolsAnimation implements OnInit, OnDestroy {
 	scale = 3;
 	shareLink?: string;
 	shareLinkOpen = false;
-	state = defaultPonyState();
+	state = new PonyState();
 	bodyAnimations: BodyAnimation[] = animations.map(fromBodyAnimation);
 	bodyAnimation: BodyAnimation;
 	headAnimations: HeadAnimation[] = headAnimations.map(fromHeadAnimation);
@@ -614,7 +614,7 @@ export class ToolsAnimation implements OnInit, OnDestroy {
 			batch.start(sprites.paletteSpriteSheet, 0);
 
 			drawPony(batch, info, {
-				...defaultPonyState(),
+				...new PonyState(),
 				animation,
 				animationFrame: isBodyMode ? i : 0,
 				headAnimation: headAnimation,

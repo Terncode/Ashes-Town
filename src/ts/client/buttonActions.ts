@@ -18,7 +18,7 @@ import {
 } from '../common/colors';
 import { resizeCanvasWithRatio, getPixelRatio, disableImageSmoothing } from '../common/canvasUtils';
 import { drawCanvas, ContextSpriteBatch } from '../graphics/contextSpriteBatch';
-import { defaultPonyState, defaultDrawPonyOptions } from '../common/ponyHelpers';
+import { defaultDrawPonyOptions, PonyState } from '../common/ponyHelpers';
 import { drawHead, drawPony, drawToy } from './ponyDraw';
 import { parseColor, toGrayscale, colorToHexRGB } from '../common/color';
 import { rect } from '../common/rect';
@@ -63,7 +63,7 @@ function createPony(coatColor: string, wings = false, horn = false) {
 }
 
 function createState() {
-	const state = defaultPonyState();
+	const state = new PonyState();
 	state.blushColor = blushColor(parseColor(ACTION_ACTION_COAT_COLOR));
 	return state;
 }
