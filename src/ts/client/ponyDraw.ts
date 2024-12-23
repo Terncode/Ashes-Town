@@ -479,10 +479,6 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		batch.drawSprite(wake.behind.frames[wakeFrame], wakeColor, info.waterPalette, wakeX, wakeY);
 		batch.crop(-40, -70, cropW, cropH);
 	}
-	if (state.entityEffects.effects.length) {
-		drawEffects(batch, state.entityEffects.effects, x, y, options);
-	}
-
 	// selection
 	if (options.selected) {
 		const sprite = at(sprites.ponySelections, shadow.frame);
@@ -1223,6 +1219,9 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	}
 	if (options.size && options.size !== 1) {
 		batch.restore();
+	}
+	if (state.entityEffects.effects.length) {
+		drawEffects(batch, state.entityEffects.effects, x, y, options);
 	}
 }
 

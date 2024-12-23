@@ -197,7 +197,7 @@ export const breathStand = registerMix(n('breathStand'),
 
 export const breathWalk = registerMix(n('breathWalk'),
  	mixAnimation(sprites.breathWalk3, 16, 0, 40, { repeat: false }),
-	mixPickable(15, 75));
+	mixPickable(28, 80));
 
 export const snowHoofPrints = decal(n('snowHoofPrints'), sprites.snowhoofprints$decor_group1);
 export const snowHoofPrints2 = decal(n('snowHoofPrints2'), sprites.snowhoofprints$decor_group2);
