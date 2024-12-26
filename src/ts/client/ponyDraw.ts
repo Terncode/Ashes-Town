@@ -353,7 +353,10 @@ const wakes = [
 ];
 
 // swimming effects of different size; add value per tail
-const wakeIndices = [0, 3, 2, 3, 3, 2, 3, 0, 3, 3, 3, 2, 4, 3, 2, 2, 0, 2, 2, 2, 3, 3, 2, 3, 3, 2, 2, 3, 4, 4, 2, 3, 0, 0, 4, 3, 3, 4, 4, 0, 2, 2, 0, 0, 0, 4, 3, 3, 4, 3, 4, 3, 4, 4, 3, 3, 4, 0, 0];
+const wakeIndices = [
+	0, 3, 2, 3, 3, 2, 3, 0, 3, 3, 3, 2, 4, 3, 2, 2, 0, 2, 2, 2, 3, 3, 2, 3, 3, 2, 2, 3, 4, 4,
+	2, 3, 0, 0, 4, 3, 3, 4, 4, 0, 2, 2, 0, 0, 0, 4, 3, 3, 4, 3, 4, 3, 4, 4, 3, 3, 4, 0, 0
+];
 
 function getWakeIndex(info: Info) {
 	const tail = info.tail && info.tail.type || 0;
@@ -391,6 +394,12 @@ const maneTypeCase1 = [1, 2, 11, 17, 18, 23];
 const maneTypeCase3 = [0, 16, 86];
 const maneTypeCase4 = [20, 21, 26, 29, 35, 36, 38, 40, 45, 46];
 const maneTypeCase5 = [22, 25];
+const behindToyTypes = [41, 42, 43, 49, 50, 51, 52, 53, 54, 55];
+const headAccessoriesCoveringEars = [
+	21, 22, 23, 24, 25, 30, 31, 32, 33, 34, 35, 36, 37, 38, 40,
+	41, 53, 54, 55, 56, 57, 57, 59, 60, 61, 62
+];
+
 const transformCache = new Map<number, Float32Array>();
 
 export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, ponyY: number, options: Options) {
@@ -1145,7 +1154,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	}
 
 	drawHead(batch, info, 0, 0, headSprite, headSprite, headFrame, headAnimationProperties, state, options,
-		headFlip, maneOffsetY, extraX, extraY, inFront, !hasGun || !shouldDrawMouthAfterGun);
+		headFlip, maneOffsetY, extraX, extraY, inFront, state.headEffects.effects, !hasGun || !shouldDrawMouthAfterGun);
 	//drawSet(batch, sprites.headAccessories, info.headAccessory, hatOffset.x, hatOffset.y + hatOffsetY, WHITE);
 
 	//above head neck shields
@@ -1194,7 +1203,8 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 			batch.save();
 			batch.multiplyTransform(headTransform);
 			const { holding, expression } = state;
-			drawMouth(batch, info, options, holding, expression, headFrame, headAnimationProperties, 0, 0);
+			drawMouth(batch, info, options, holding, expression, headFrame,
+				headAnimationProperties, 0, 0, state.headEffects.effects);
 			batch.restore();
 		}
 
@@ -1208,7 +1218,8 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 			batch.save();
 			batch.multiplyTransform(headTransform);
 			const { holding, expression } = state;
-			drawMouth(batch, info, options, holding, expression, headFrame, headAnimationProperties, 0, 0);
+			drawMouth(batch, info, options, holding, expression, headFrame,
+				headAnimationProperties, 0, 0, state.headEffects.effects);
 			batch.restore();
 		}
 		if (swimming) {
@@ -1217,11 +1228,9 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	} else if (swimming) {
 		batch.drawSprite(wake.front.frames[wakeFrame], wakeColor, info.waterPalette, wakeX, wakeY);
 	}
+	drawEffects(batch, state.bodyEffects.effects, x, y, options);
 	if (options.size && options.size !== 1) {
 		batch.restore();
-	}
-	if (state.entityEffects.effects.length) {
-		drawEffects(batch, state.entityEffects.effects, x, y, options);
 	}
 }
 
@@ -1246,7 +1255,7 @@ export function drawHead(
 	animationProperties: HeadAnimationProperties,
 	{ blinkFrame, expression, holding, blushColor, drawFaceExtra }: State,
 	options: Options, flip: boolean, maneOffsetY: number, extraX: number, extraY: number,
-	inFront: boolean, shouldDrawMouth = true
+	inFront: boolean, effectEntities: EntityEffectLifetime[], shouldDrawMouth = true
 ) {
 
 	if (draw(options, NoDraw.Body)) {
@@ -1345,7 +1354,9 @@ export function drawHead(
 		}
 	}
 	if (shouldDrawMouth) {
-		drawMouth(batch, info, options, holding, expression, headFrame, animationProperties, x, y);
+		drawMouth(
+			batch, info, options, holding, expression, headFrame,
+			animationProperties, x, y, effectEntities);
 	}
 
 	if (draw(options, NoDraw.Front2)) {
@@ -1479,7 +1490,8 @@ export function drawHead(
 function drawMouth(
 	batch: Batch, info: Info, options: Options, holding: Entity | undefined,
 	expression: Expression | undefined, headFrame: HeadAnimationFrame,
-	animationProperties: HeadAnimationProperties, x: number, y: number
+	animationProperties: HeadAnimationProperties, x: number, y: number,
+	entityEffects: EntityEffectLifetime[]
 ) {
 	if (draw(options, NoDraw.Body) && draw(options, NoDraw.Nose)) {
 		const muzzle = getMouthFrame(!(!holding ||
@@ -1490,6 +1502,7 @@ function drawMouth(
 		nose.mouth && batch.drawSprite(nose.mouth, WHITE, info.defaultPalette, x, y);
 
 		drawHoldItem(batch, holding, x, y);
+		drawEffects(batch, entityEffects, x, y, options);
 
 		drawSet(batch, noses, info.nose, x, y, WHITE);
 
@@ -1503,6 +1516,7 @@ function drawEffects(
 	batch: Batch, effectEntities: EntityEffectLifetime[],
 	x: number, y: number, options: Options
 ) {
+
 	for (let i = 0; i < effectEntities.length; i++) {
 		const entity = effectEntities[i].entity;
 		if (entity.draw) {
@@ -1513,12 +1527,6 @@ function drawEffects(
 		}
 	}
 }
-
-const behindToyTypes = [41, 42, 43, 49, 50, 51, 52, 53, 54, 55];
-const headAccessoriesCoveringEars = [
-	21, 22, 23, 24, 25, 30, 31, 32, 33, 34, 35, 36, 37, 38, 40,
-	41, 53, 54, 55, 56, 57, 57, 59, 60, 61, 62
-];
 
 function shouldDrawToyBehind(toy: number, headAccessoriesType?: number) {
 	if (includes(behindToyTypes, toy)) {

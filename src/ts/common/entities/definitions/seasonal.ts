@@ -192,12 +192,12 @@ export const snowballGround = registerMix(n('snowballBreakGround'),
  	mixAnimation(sprites.snowballBreakGround, 4, 16, 0, { repeat: false }));
 
 export const breathStand = registerMix(n('breathStand'),
- 	mixAnimation(sprites.breathStand2, 16, 0, 40, { repeat: false }),
-	mixPickable(15, 75));
+ 	mixAnimation(sprites.breathStand2, 16, 0, 0, { repeat: false }),
+	mixPickable(17, 35));
 
 export const breathWalk = registerMix(n('breathWalk'),
- 	mixAnimation(sprites.breathWalk3, 16, 0, 40, { repeat: false }),
-	mixPickable(28, 80));
+ 	mixAnimation(sprites.breathWalk3, 16, 0, 0, { repeat: false }),
+	mixPickable(28, 40));
 
 export const snowHoofPrints = decal(n('snowHoofPrints'), sprites.snowhoofprints$decor_group1);
 export const snowHoofPrints2 = decal(n('snowHoofPrints2'), sprites.snowhoofprints$decor_group2);

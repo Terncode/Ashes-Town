@@ -1,21 +1,32 @@
 import {
 	Entity, Point, TileType, Rect, MapInfo, Camera, Region, MapState, defaultMapState, Pony,
 	EntityFlags, WorldMap, EntityState, canWalk, MapFlags,
-	WalkableState,
-	BodyAnimation,
-	GraphicsQuality,
+	WalkableState, BodyAnimation, GraphicsQuality,
 } from '../common/interfaces/interfaces';
-import { removeItem, array, pushUniq, containsPoint, removeItemFast, hasFlag, point } from '../common/utils';
+import {
+	removeItem, array, pushUniq, containsPoint, removeItemFast, hasFlag, point
+} from '../common/utils';
 import { isBoundsVisible, } from '../common/camera';
 import {
 	getRegionTile, setRegionTile, getRegionElevation, setRegionElevation,
 	worldToRegionX, worldToRegionY, generateRegionCollider, invalidateRegionsCollider,
-	generateRegionWalkableMap, invalidateRegionsWalkable, getRegionGlobal, getRegion, setColliderDirty, doRelativeToRegion, setTilesDirty
+	generateRegionWalkableMap, invalidateRegionsWalkable, getRegionGlobal, getRegion,
+	setColliderDirty, doRelativeToRegion, setTilesDirty
 } from '../common/region';
-import { splash, splashSewer, splashSwamp, splashRadioactive, item, breathStand, breathWalk } from '../common/entities';
-import { releaseEntity, isMoving, isDrawable, isPonyFlying, isPony } from '../common/entities/entityUtils';
-import { updatePonyEntity, invalidatePalettesForPony, ensurePonyInfoDecoded, isPonyOnTheGround, addPonyEffect } from './pony';
-import { getTileHeight, updateTileIndices, waterHeight, isSewerTile, isSwampTile, getTile, isInWaterAt, getTileIndexFromMap, getFootstep } from '../common/tileUtils';
+import {
+	splash, splashSewer, splashSwamp, splashRadioactive, item, breathStand, breathWalk
+} from '../common/entities';
+import {
+	releaseEntity, isMoving, isDrawable, isPonyFlying, isPony, hasHeadTurned
+} from '../common/entities/entityUtils';
+import {
+	updatePonyEntity, invalidatePalettesForPony, ensurePonyInfoDecoded, isPonyOnTheGround,
+	addHeadEffect,
+} from './pony';
+import {
+	getTileHeight, updateTileIndices, waterHeight, isSewerTile, isSwampTile, getTile, isInWaterAt,
+	getTileIndexFromMap, getFootstep
+} from '../common/tileUtils';
 import { toScreenX, toScreenY, toScreenYWithZ, toWorldZ, toWorldY } from '../common/positionUtils';
 import { hasDrawLight, hasLightSprite } from './draw';
 import { PonyTownGame } from './game';
@@ -50,8 +61,13 @@ const defaultMapInfo: MapInfo = {
 	}
 };
 
-export function createWorldMap(info = defaultMapInfo, state: MapState = { ...defaultMapState }): WorldMap {
-	const { type, flags, regionsX, regionsY, defaultTile, editableArea, tileChangeRange, minimap } = info;
+export function createWorldMap(
+	info = defaultMapInfo, state: MapState = { ...defaultMapState }
+): WorldMap {
+	const {
+		type, flags, regionsX, regionsY, defaultTile,
+		editableArea, tileChangeRange, minimap
+	} = info;
 	const map: WorldMap = {
 		type,
 		flags,
@@ -668,9 +684,11 @@ export function updateEntities(game: PonyTownGame, gameTime: number, delta: numb
 				pony.breathTime -= delta;
 				if (pony.breathTime < 0) {
 					if (pony.vx || pony.vy) {
-						addPonyEffect(pony, breathWalk(0, 0));
+						if (!hasHeadTurned(pony)) {
+							addHeadEffect(pony, breathWalk(0, 0));
+						}
 					} else {
-						addPonyEffect(pony, breathStand(0, 0));
+						addHeadEffect(pony, breathStand(0, 0));
 					}
 					pony.batch = undefined;
 					pony.breathTime = Math.random() * 6 + 3;

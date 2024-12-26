@@ -8,29 +8,31 @@ import {
 	WalkableState, EntityEffectLifetime,
 	EntityEffect,
 } from '../common/interfaces/interfaces';
-import { clamp, cloneDeep, hasFlag, includes, pushUniq, removeItem, sample, setFlag } from '../common/utils';
+import {
+	clamp, cloneDeep, hasFlag, includes, pushUniq,  sample, setFlag, timeoutArrRemove
+} from '../common/utils';
 import { blinkFps, MAX_HEALTH, PONY_SPEED_TROT, PONY_TYPE, SECOND } from '../common/constants';
 import { createAnEntity, boopSplashRight, boopSplashLeft, boopSplashSewerRight,
 	boopSplashSewerLeft, boopSplashSwampRight, boopSplashSwampLeft,
 	boopSplashRadioactiveRight, boopSplashRadioactiveLeft,
 	entities} from '../common/entities';
 import {
-	createAnimationPlayer, isAnimationPlaying, drawAnimation, playAnimation, updateAnimation, playOneOfAnimations
+	createAnimationPlayer, isAnimationPlaying, drawAnimation, playAnimation,
+	updateAnimation, playOneOfAnimations
 } from '../common/animationPlayer';
 import { blushColor, WHITE, MAGIC_ALPHA, HEARTS_COLOR, RED, GREEN } from '../common/colors';
 import { encodeExpression, decodeExpression } from '../common/encoders/expressionEncoder';
 import { toScreenX, toWorldX, toWorldY, toScreenYWithZ } from '../common/positionUtils';
 import { drawPony, getPonyHeadPosition, createHeadTransform } from './ponyDraw';
 import {
-	isPonySitting, isPonyFlying, isPonyLying, isPonyStanding, isPonyLandedOrCanLand, isIdle, isIdleAnimation,
-	isFacingRight, releaseEntity, canFly as canFly2, isPonyDrunkStanding, isPonyDrunkSitting, isPonyDrunk, hasHeadTurned,
-	canPonyFly as canPonyFly2,
-	releasePalettePonyInfo,
-	addOrRemoveFromEntityList
+	isPonySitting, isPonyFlying, isPonyLying, isPonyStanding, isPonyLandedOrCanLand, isIdle,
+	isIdleAnimation, isFacingRight, releaseEntity, canFly as canFly2, isPonyDrunkStanding,
+	isPonyDrunkSitting, isPonyDrunk, hasHeadTurned, canPonyFly as canPonyFly2,
+	releasePalettePonyInfo, addOrRemoveFromEntityList
 } from '../common/entities/entityUtils';
 import {
-	getAnimation, getAnimationFrame, setAnimatorState, updateAnimator, createAnimator, AnimatorState,
-	resetAnimatorState
+	getAnimation, getAnimationFrame, setAnimatorState, updateAnimator, createAnimator,
+	AnimatorState, resetAnimatorState
 } from '../common/animator';
 import {
 	trotting, flying, hovering, toBoopState, isFlyingUpOrDown,
@@ -41,8 +43,8 @@ import {
 import { decodePonyInfo } from '../common/compressPony';
 import { defaultDrawPonyOptions, isStateEqual, PonyState } from '../common/ponyHelpers';
 import {
-	sneezeAnimation, holdPoofAnimation, heartsAnimation, tearsAnimation, cryAnimation, zzzAnimations, magicAnimation,
-	confettiShootAnimation, drunkAnimation, presentOpenAnimation
+	sneezeAnimation, holdPoofAnimation, heartsAnimation, tearsAnimation, cryAnimation,
+	zzzAnimations, magicAnimation, confettiShootAnimation, drunkAnimation, presentOpenAnimation
 } from './spriteAnimations';
 import { rect } from '../common/rect';
 import { hasDrawLight, hasLightSprite } from './draw';
@@ -329,24 +331,39 @@ function createSwingEffect(weapon: WeaponDescriptionMelee, pony: Pony, paletteMa
 		const flashEntity = flashEntityRan(0, 0);
 		flashEntity.pickableX = muzzleFlash.offset.x;
 		flashEntity.pickableY = muzzleFlash.offset.y;
-		addPonyEffect(pony, flashEntity);
+		addBodyEffect(pony, flashEntity);
 		return flashEntity;
 	}
 	return undefined;
 }
 
-export function addPonyEffect(pony: Pony, entity: Entity) {
-	const flashObject: EntityEffectLifetime = {
+function mkLifetimeEntity(entity: Entity): EntityEffectLifetime {
+	return {
 		entity,
 		lifetime: performance.now(),
 	};
-	pony.ponyState.entityEffects.effects.push(flashObject);
-	calculateHasOfEffects(pony.ponyState.entityEffects);
-	setTimeout(() => {
-		releaseEntity(flashObject.entity);
-		removeItem(pony.ponyState.entityEffects.effects, flashObject);
-	}, (entity.animationTime || SECOND));
 }
+
+export function addHeadEffect(pony: Pony, entity: Entity) {
+	const effect = mkLifetimeEntity(entity);
+	timeoutArrRemove(
+		pony.ponyState.headEffects.effects, effect, entity.animationTime || SECOND, true, () => {
+			releaseEntity(effect.entity);
+			calculateHasOfEffects(pony.ponyState.headEffects);
+		});
+	calculateHasOfEffects(pony.ponyState.headEffects);
+}
+
+export function addBodyEffect(pony: Pony, entity: Entity) {
+	const effect = mkLifetimeEntity(entity);
+	timeoutArrRemove(
+		pony.ponyState.bodyEffects.effects, effect, entity.animationTime || SECOND, true, () => {
+			releaseEntity(effect.entity);
+			calculateHasOfEffects(pony.ponyState.bodyEffects);
+		});
+	calculateHasOfEffects(pony.ponyState.bodyEffects);
+}
+
 
 export function executeSwingAction(game: PonyTownGame, pony: Pony, inner = false) {
 	if (!inner && pony === game.__player)
@@ -366,7 +383,9 @@ export function executeSwingAction(game: PonyTownGame, pony: Pony, inner = false
 }
 
 
-export function drawPonyEntity(batch: PaletteSpriteBatch, pony: Pony, drawOptions: DrawOptions, map: WorldMap) {
+export function drawPonyEntity(
+	batch: PaletteSpriteBatch, pony: Pony, drawOptions: DrawOptions, map: WorldMap
+) {
 	if (pony.discardBatch && pony.batch !== undefined) {
 		batch.releaseBatch(pony.batch);
 		pony.batch = undefined;
@@ -453,9 +472,13 @@ export function drawPonyEntity(batch: PaletteSpriteBatch, pony: Pony, drawOption
 			pony.drunkEffect.dirty = false;
 			pony.magicEffect.dirty = false;
 			Object.assign(pony.lastState, ponyState);
-			pony.lastState.entityEffects = {
-				hash: ponyState.entityEffects.hash,
-				effects: [...ponyState.entityEffects.effects]
+			pony.lastState.headEffects = {
+				hash: ponyState.headEffects.hash,
+				effects: [...ponyState.headEffects.effects]
+			};
+			pony.lastState.bodyEffects = {
+				hash: ponyState.bodyEffects.hash,
+				effects: [...ponyState.bodyEffects.effects]
 			};
 		}
 	}
@@ -542,7 +565,9 @@ function getWalkType(speed: number) {
 	return PONY_SPEED_TROT <= speed ? trotting : walking;
 }
 
-export function flagsToState(state: EntityState, movingSpeed: number, isSwimming: boolean): AnimatorState<BodyAnimation> {
+export function flagsToState(
+	state: EntityState, movingSpeed: number, isSwimming: boolean
+): AnimatorState<BodyAnimation> {
 	const ponyState = state & EntityState.PonyStateMask;
 	if (isSwimming) {
 		return swimming;
@@ -660,7 +685,7 @@ export function updatePonyEntity(pony: Pony, delta: number, gameTime: number, sa
 		state.holding.update !== undefined &&
 		state.holding.update(delta, gameTime);
 
-	const updateEffects = state.entityEffects.effects
+	const updateEffects = state.headEffects.effects
 		.map(e => e.entity.update !== undefined && e.entity.update(delta, gameTime))
 		.some(e => e);
 
@@ -902,8 +927,10 @@ const wingsOpenTypeOverrides: { [key: number]: number[] } = {
 function updateWingOverride(state: PonyState, pony: Pony, flying: boolean,
 	paletteInfo: PalettePonyInfo | undefined, delta: number) {
 	if (paletteInfo && (paletteInfo.wings?.type || paletteInfo?.wingRight)) {
-		const wingLeftPattern = wingsOpenTypeOverrides[paletteInfo.wings?.type || 0] || wingOpenDefaultPattern;
-		const wingRightPattern = wingsOpenTypeOverrides[paletteInfo.wingRight?.type || 0] || wingOpenDefaultPattern;
+		const wingLeftPattern = wingsOpenTypeOverrides[paletteInfo.wings?.type || 0] ||
+			wingOpenDefaultPattern;
+		const wingRightPattern = wingsOpenTypeOverrides[paletteInfo.wingRight?.type || 0] ||
+			wingOpenDefaultPattern;
 		const shouldAnimate = (pony.state & EntityState.OpenedWings) !== 0 && !flying;
 		if (shouldAnimate || state.wingFrameOverride || state.wingFrameRightOverride) {
 			pony.wingOverrideTime += delta;

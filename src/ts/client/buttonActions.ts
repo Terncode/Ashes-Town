@@ -26,7 +26,7 @@ import { drawTextAligned, HAlign, VAlign } from '../graphics/spriteFont';
 import { fontPal } from '../common/fonts';
 import { isPonyLying, isPonySitting, isPonyStanding, isPonyFlying, isPonyDrunkStanding, isPonyDrunkSitting, isPonyDrunk } from '../common/entities/entityUtils';
 import { canPonyFly } from './pony';
-import { apple2, placeEntitiesTool, changeTileTool, changeWallsTool, } from '../common/entities';
+import { apple2, placeEntitiesTool, changeTileTool, changeWallsTool, emptyArray, } from '../common/entities';
 import { getInventoryIcon, getInventoryItemById, holdableMap } from '../common/inventory';
 import { UserInput } from './input/input';
 import { DefinedLocalization } from '../common/localization';
@@ -566,7 +566,7 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 					const state = { ...createState(), expression: action.expression };
 					const options = { ...defaultDrawPonyOptions(), noEars: true };
 					drawHead(batch, expressionPony, headX, headY, undefined, undefined,
-						defaultHeadFrame, HeadAnimationProperties.None, state, options, false, 0, 0, 0, false);
+						defaultHeadFrame, HeadAnimationProperties.None, state, options, false, 0, 0, 0, false, emptyArray);
 
 					if (action.expression) {
 						const extra = action.expression.extra;

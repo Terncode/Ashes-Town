@@ -21,7 +21,11 @@ class PonyStateBase {
 }
 
 export class PonyState extends PonyStateBase {
-	entityEffects: EntityEffect = {
+	headEffects: EntityEffect = {
+		hash: 0,
+		effects: [],
+	};
+	bodyEffects: EntityEffect = {
 		hash: 0,
 		effects: [],
 	};
@@ -43,7 +47,8 @@ export function isStateEqual(a: PonyState, b: PonyState) {
 		a.blushColor === b.blushColor &&
 		a.holding === b.holding &&
 		a.expression === b.expression &&
-		a.entityEffects.hash === b.entityEffects.hash && // find better way to compare array
+		a.headEffects.hash === b.headEffects.hash &&
+		a.bodyEffects.hash === b.bodyEffects.hash &&
 		a.drawFaceExtra === b.drawFaceExtra &&
 		(a.wingFrameOverride) === (b.wingFrameOverride) &&
 		(a.wingFrameRightOverride) === (b.wingFrameRightOverride) &&

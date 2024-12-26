@@ -7,6 +7,7 @@ import { setPaletteManager } from '../paletteManager';
 import { mixInteract, mixDraw, mixFlags, createRuntimeBounds } from './mixins';
 
 export const emptyOptions = {};
+export const emptyArray = [];
 export const entities: EntityDescriptor[] = [];
 export const entityNameMap = new Map<string, number>();
 export const entitySpawnMap = new Map<CreateEntityMethod['type'], Rect>();

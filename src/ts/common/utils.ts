@@ -939,3 +939,17 @@ export function sumArray<T>(array: T[], number: (item: T) => number ) {
 export function ensureArray<T>(item: T | T[]) {
 	return Array.isArray(item) ? item: [item];
 }
+
+export function timeoutArrRemove<T>(
+	array: T[], item: T, timeout: number, fast = true, onRemove: () => void
+) {
+	array.push(item);
+	setTimeout(() => {
+		if (fast) {
+			removeItemFast(array, item);
+		} else {
+			removeItem(array, item);
+		}
+		onRemove?.();
+	}, timeout);
+}
