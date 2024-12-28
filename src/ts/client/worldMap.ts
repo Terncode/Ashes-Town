@@ -621,9 +621,7 @@ function mkHoofStep(index: number, x: number, y: number, direction: AllowDirecti
 	return { frame: index, prints: [point(x, y)], directions: direction };
 }
 
-const diagonalR = AllowDirection.LeftDown |
-AllowDirection.RightUp;
-
+const diagonalR = AllowDirection.LeftDown | AllowDirection.RightUp;
 const diagonalL = AllowDirection.RightDown | AllowDirection.LeftUp;
 
 const commonFootStep: IHoofPrint[] = [
