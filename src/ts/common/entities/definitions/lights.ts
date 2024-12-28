@@ -98,17 +98,15 @@ export const saloonLights = registerMix(n('saloonLights'), mixLight(0xdcba0080, 
 export const saloonLightsDoor = registerMix(n('saloonLightsDoor'),
 	mixLight(0xd4cca3ff, 0, 0, 100, 150), mixFlags(EntityFlags.OnOff));
 
-const saloonLogoLight = mixLight(0xc01c4320, 0, 0, 75, 75);
-export const saloonLogoLightRed = registerMix(n('saloonLogoLightRed'), saloonLogoLight);
-export const saloonLogoLightBlue = registerMix(n('saloonLogoLightBlue'), saloonLogoLight);
-export const saloonLogoLightGreen = registerMix(n('saloonLogoLightGreen'), saloonLogoLight);
-export const saloonLogoLightYellow = registerMix(n('saloonLogoLightYellow'), saloonLogoLight);
+export const saloonLogoLightRed = registerMix(n('saloonLogoLightRed'), mixLight(0xc01c4320, 0, 0, 75, 75));
+export const saloonLogoLightBlue = registerMix(n('saloonLogoLightBlue'), mixLight(0x4849b120, 0, 0, 75, 75));
+export const saloonLogoLightGreen = registerMix(n('saloonLogoLightGreen'), mixLight(0x5cb14820, 0, 0, 75, 75));
+export const saloonLogoLightYellow = registerMix(n('saloonLogoLightYellow'), mixLight(0xb1924820, 0, 0, 75, 75));
 
-const toyLight = mixLight(0xc01c4320, 0, 0, 40, 40);
-export const toysLightRed = registerMix(n('toysLightRed'), toyLight);
-export const toysLightBlue = registerMix(n('toysLightBlue'), toyLight);
-export const toysLightGreen = registerMix(n('toysLightGreen'), toyLight);
-export const toysLightYellow = registerMix(n('toysLightYellow'), toyLight);
+export const toysLightRed = registerMix(n('toysLightRed'), mixLight(0xc01c4320, 0, 0, 40, 40));
+export const toysLightBlue = registerMix(n('toysLightBlue'), mixLight(0x4849b120, 0, 0, 40, 40));
+export const toysLightGreen = registerMix(n('toysLightGreen'), mixLight(0x5cb14820, 0, 0, 40, 40));
+export const toysLightYellow = registerMix(n('toysLightYellow'), mixLight(0xb1924820, 0, 0, 40, 40));
 
 export const lightsourceCrate1 = registerMix(n('lightsourceCrate1'),
 	mixDraw(sprites.lightsources_crate1, 20, 49),
