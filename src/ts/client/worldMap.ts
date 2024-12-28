@@ -593,9 +593,20 @@ function waterSplash(map: WorldMap, x: number, y: number) {
 
 enum AllowDirection {
 	None = 0,
-	Horizontal = 1,
-	Sideways = 2,
-	Diagonal = 4,
+	Up = 1,
+	Down = 2,
+	Left = 4,
+	Right = 8,
+	LeftUp = 16,
+	RightUp = 32,
+	LeftDown = 64,
+	RightDown = 128,
+}
+
+enum ExtendedBoolean {
+	None,
+	True,
+	False
 }
 
 interface IHoofPrint {
@@ -610,31 +621,43 @@ function mkHoofStep(index: number, x: number, y: number, direction: AllowDirecti
 	return { frame: index, prints: [point(x, y)], directions: direction };
 }
 
-const offset = -0.30;
+const diagonalR = AllowDirection.LeftDown |
+AllowDirection.RightUp;
+
+const diagonalL = AllowDirection.RightDown | AllowDirection.LeftUp;
+
 const commonFootStep: IHoofPrint[] = [
-	mkHoofStep(0, 0.25, 0.10, AllowDirection.Diagonal | AllowDirection.Horizontal),
-	mkHoofStep(2, -0.25, -0.10, AllowDirection.Diagonal | AllowDirection.Horizontal),
-	mkHoofStep(4, 0.25, 0.10, AllowDirection.Diagonal | AllowDirection.Horizontal),
-	mkHoofStep(6, -0.25, -0.10, AllowDirection.Diagonal | AllowDirection.Horizontal),
-	mkHoofStep(8, 0.25, 0.10, AllowDirection.Diagonal | AllowDirection.Horizontal),
-	mkHoofStep(10, -0.25, -0.10, AllowDirection.Diagonal | AllowDirection.Horizontal),
-	mkHoofStep(12, 0.25, 0.10, AllowDirection.Diagonal | AllowDirection.Horizontal),
-	mkHoofStep(14, -0.25, -0.10, AllowDirection.Diagonal | AllowDirection.Horizontal),
+	mkHoofStep(0, 0.25, 0.10, diagonalR),
+	mkHoofStep(2, -0.25, -0.10, diagonalR),
+	mkHoofStep(4, 0.25, 0.10, diagonalR),
+	mkHoofStep(6, -0.25, -0.10, diagonalR),
+	mkHoofStep(8, 0.25, 0.10, diagonalR),
+	mkHoofStep(10, -0.25, -0.10, diagonalR),
+	mkHoofStep(12, 0.25, 0.10, diagonalR),
+	mkHoofStep(14, -0.25, -0.10, diagonalR),
 
-	mkHoofStep(2, 0.25, 0.10 + offset, AllowDirection.Sideways),
-	mkHoofStep(6, 0.25, -0.10 + offset, AllowDirection.Sideways),
-	mkHoofStep(10, 0.25, 0.10 + offset, AllowDirection.Sideways),
-	mkHoofStep(14, 0.25, -0.10 + offset, AllowDirection.Sideways),
+	mkHoofStep(0, 0.25, -0.10, diagonalL),
+	mkHoofStep(2, -0.25, 0.10, diagonalL),
+	mkHoofStep(4, 0.25, -0.10, diagonalL),
+	mkHoofStep(6, -0.25, 0.10, diagonalL),
+	mkHoofStep(8, 0.25, -0.10, diagonalL),
+	mkHoofStep(10, -0.25, 0.10, diagonalL),
+	mkHoofStep(12, 0.25, -0.10, diagonalL),
+	mkHoofStep(14, -0.25, 0.10, diagonalL),
 
+	mkHoofStep(2,  0.25, -0.20, AllowDirection.Left | AllowDirection.Right),
+	mkHoofStep(6,  0.25, -0.50, AllowDirection.Left | AllowDirection.Right),
+	mkHoofStep(10, 0.25, -0.20, AllowDirection.Left | AllowDirection.Right),
+	mkHoofStep(14, 0.25, -0.50, AllowDirection.Left | AllowDirection.Right),
 
-	// mkHoofStep(0, 0.25, 0.10, AllowDirection.Horizontal),
-	// mkHoofStep(2, -0.25, -0.10, AllowDirection.Horizontal),
-	// mkHoofStep(4, 0.25, 0.10, AllowDirection.Horizontal),
-	// mkHoofStep(6, -0.25, -0.10, AllowDirection.Horizontal),
-	// mkHoofStep(8, 0.25, 0.10, AllowDirection.Horizontal),
-	// mkHoofStep(10, -0.25, -0.10, AllowDirection.Horizontal),
-	// mkHoofStep(12, 0.25, 0.10, AllowDirection.Horizontal),
-	// mkHoofStep(14, -0.25, -0.10, AllowDirection.Horizontal),
+	mkHoofStep(0,   0.25, -0.20, AllowDirection.Up | AllowDirection.Down),
+	mkHoofStep(2,  -0.25, -0.20, AllowDirection.Up | AllowDirection.Down),
+	mkHoofStep(4,   0.25, -0.20, AllowDirection.Up | AllowDirection.Down),
+	mkHoofStep(6,  -0.25, -0.20, AllowDirection.Up | AllowDirection.Down),
+	mkHoofStep(8,   0.25, -0.20, AllowDirection.Up | AllowDirection.Down),
+	mkHoofStep(10, -0.25, -0.20, AllowDirection.Up | AllowDirection.Down),
+	mkHoofStep(12,  0.25, -0.20, AllowDirection.Up | AllowDirection.Down),
+	mkHoofStep(14, -0.25, -0.20, AllowDirection.Up | AllowDirection.Down),
 ];
 
 walkDefs.set(trotting, commonFootStep);
@@ -643,14 +666,57 @@ walkDefs.set(walking, commonFootStep);
 
 walkDefs.set(standing, [{
 	frame: 0,
-	directions: AllowDirection.Horizontal | AllowDirection.Sideways,
+	directions: AllowDirection.None,
 	prints: [
-		point(0.25, 0.0),
-		point(-0.25, 0.0),
-		point(0.25, 0.0),
-		point(-0.25, 0.0)
+		point(-0.15, -0.20),
+		point(0.25, -0.20),
+		point(0.15, -0.35),
+		point(-0.25, -0.35)
 	]
 }]);
+
+function matchesDirection(entity: Entity, direction: AllowDirection) {
+	const right = entity.vx === 0 ? ExtendedBoolean.None : (
+		entity.vx > 0 ? ExtendedBoolean.True : ExtendedBoolean.False
+	);
+
+	const down = entity.vy === 0 ? ExtendedBoolean.None : (
+		entity.vy > 0 ? ExtendedBoolean.True : ExtendedBoolean.False
+	);
+
+	if (down === ExtendedBoolean.True && right === ExtendedBoolean.True &&
+		hasFlag(direction, AllowDirection.RightDown))
+		return true;
+
+	if (down === ExtendedBoolean.False && right === ExtendedBoolean.True &&
+		hasFlag(direction, AllowDirection.RightUp))
+		return true;
+
+	if (down === ExtendedBoolean.True && right === ExtendedBoolean.False &&
+		hasFlag(direction, AllowDirection.LeftDown))
+		return true;
+
+	if (down === ExtendedBoolean.False && right === ExtendedBoolean.False &&
+		hasFlag(direction, AllowDirection.LeftUp))
+		return true;
+	if (down === ExtendedBoolean.None && right === ExtendedBoolean.True && hasFlag(direction, AllowDirection.Right))
+		return true;
+
+	if (down === ExtendedBoolean.None && right === ExtendedBoolean.False && hasFlag(direction, AllowDirection.Left))
+		return true;
+
+	if (down === ExtendedBoolean.True && right === ExtendedBoolean.None && hasFlag(direction, AllowDirection.Down))
+		return true;
+
+	if (down === ExtendedBoolean.False && right === ExtendedBoolean.None && hasFlag(direction, AllowDirection.Up))
+		return true;
+
+	if (down === ExtendedBoolean.None && right === ExtendedBoolean.None &&
+		hasFlag(direction, AllowDirection.None))
+		return true;
+
+	return false;
+}
 
 export function updateEntities(game: PonyTownGame, gameTime: number, delta: number, safe: boolean) {
 	TIMING && timeStart('updateEntities');
@@ -707,22 +773,17 @@ export function updateEntities(game: PonyTownGame, gameTime: number, delta: numb
 						const defs = walkDefs.get(pony.animator.state);
 						if (footstep  && defs) {
 							const def = defs.find(e => e.frame === pony.ponyState.animationFrame &&
-								((pony.vx && pony.vy && hasFlag(e.directions, AllowDirection.Diagonal)
-								) ||
-								(pony.vx && hasFlag(e.directions, AllowDirection.Sideways)) ||
-								(pony.vy && hasFlag(e.directions, AllowDirection.Horizontal)))
-							);
+								matchesDirection(pony, e.directions));
 							if (def) {
 								setPaletteManager(game.paletteManager);
 								for (let i = 0; i < def.prints.length; i++) {
 									const print = def.prints[i];
-									const x = pony.x + (pony.vx > 1  ? print.x : print.x * -1);
-									const y = pony.y + (pony.vy > 1 ? print.y * -1: print.y);
+									const x = pony.x + print.x;
+									const y = pony.y + print.y;
 									if (getWalkableState(x, y, game.__map, PONY_HEIGHT, false) === WalkableState.Unset) {
 										effectEntity(footstep(x, y), game.__map, 5);
 									}
 								}
-
 							}
 						}
 						pony.footstepFrame = pony.ponyState.animationFrame;

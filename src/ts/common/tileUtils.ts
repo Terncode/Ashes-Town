@@ -17,7 +17,7 @@ import { Season, MapType, Holiday, Weather } from './interfaces/commonInterfaces
 import {
 	playerSnowHoofPrints, playerSnowHoofPrints2, playerSnowHoofPrints3,
 	playerSnowHoofPrints4, playerSnowHoofPrints5, playerSnowHoofPrints6,
-	playerSnowHoofPrints7, 
+	playerSnowHoofPrints7,
 } from './entities';
 
 const TILE_COUNTS = [[0, 4], [2, 3], [4, 3], [6, 3], [8, 3], [13, 3], [14, 3], [47, 4]];
