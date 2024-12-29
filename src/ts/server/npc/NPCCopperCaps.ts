@@ -64,16 +64,16 @@ const mintAltsTradeItem: TradeDescription = {
 
 const fixPriceTradeItemsXmas: TradeDescription[] = [
 	//holiday items multiply prices by 2 or 3
-	{ id: inv.invXmasBaseballBat.hash,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 10, max: 20} }, //3-8
-	{ id: inv.invXmasHockeyStick.hash,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 20, max: 40} }, //10-20
-	{ id: inv.invXmasGolfClub.hash,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 20, max: 40} }, //10-20
-	{ id: inv.invXmasKnifeSpear.hash,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 20, max: 40} }, //5-10
-	{ id: inv.invXmasStopSign.hash,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 60 , max: 90} }, //30-50
-	{ id: inv.invXmasCandyCane1.hash,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 60, max: 90} }, //xxx
-	{ id: inv.invXmasCandyCane2.hash,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 60, max: 90} }, //xxx
+	{ id: inv.invXmasBaseballBat.hash,  sellPrice: { percentage: 0.1 }, buyPrice: {min: 10, max: 20} }, //3-8
+	{ id: inv.invXmasHockeyStick.hash,  sellPrice: { percentage: 0.1 }, buyPrice: {min: 20, max: 40} }, //10-20
+	{ id: inv.invXmasGolfClub.hash,  sellPrice: { percentage: 0.1 }, buyPrice: {min: 20, max: 40} }, //10-20
+	{ id: inv.invXmasKnifeSpear.hash,  sellPrice: { percentage: 0.1 }, buyPrice: {min: 20, max: 40} }, //5-10
+	{ id: inv.invXmasStopSign.hash,  sellPrice: { percentage: 0.1 }, buyPrice: {min: 60 , max: 90} }, //30-50
+	{ id: inv.invXmasCandyCane1.hash,  sellPrice: { percentage: 0.1 }, buyPrice: {min: 60, max: 90} }, //xxx
+	{ id: inv.invXmasCandyCane2.hash,  sellPrice: { percentage: 0.1 }, buyPrice: {min: 60, max: 90} }, //xxx
 ];
 const fixPriceTradeItemsHalloween: TradeDescription[] = [
-	{ id: inv.invScythe.hash,  sellPrice: { percentage: 0.3 }, buyPrice: {min: 60, max: 90} },
+	{ id: inv.invScythe.hash,  sellPrice: { percentage: 0.1 }, buyPrice: {min: 60, max: 90} },
 ];
 
 addTrades(...miscItems);
