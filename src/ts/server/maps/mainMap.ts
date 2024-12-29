@@ -13,6 +13,8 @@ import {
 	createSummonArea,
 	effectEntity,
 	pickGiftToy,
+	pickGiftWeapon,
+	pickGiftRandom,
 } from './utils/mapUtils';
 import {
 	createWoodenFenceMaker, createBarberedFence, createParkFenceMaker, createStoneWallFenceMaker, createSignWithText, createCoolDownGive, boopLight,
@@ -12128,11 +12130,14 @@ export function createMainMap(world: World): ServerMap {
 	const otherFruits = [entities.orange, entities.orange2, entities.pear, entities.banana];
 	const guns = [entities.flaregun, entities.blowtorch];
 	const sticks = [entities.stick1empty, entities.stick2empty];
-	const gifts = [entities.gift1, entities.gift2];
+	const giftToys = [entities.gift1, entities.gift1Held];
+	const giftWeapons = [entities.gift3, entities.gift3Held];
+	const giftRandom = [entities.gift2, entities.gift2Held];
 	const candyCorn = [entities.candyCorn/*, entities.candyCornFlipped*/];
 	const snowballs = [entities.snowballHeld, entities.snowballHeld2];
 
 	const ctrls = map.controllers;
+
 	if (!MAPDEV) {
 		ctrls.push(new ctrl.UpdateController(map));
 		ctrls.push(new ctrl.LightController(world, map));
@@ -12141,11 +12146,17 @@ export function createMainMap(world: World): ServerMap {
 		ctrls.push(new ctrl.CollectableController(world, map, otherFruits, 1, pickEntity));
 		ctrls.push(new ctrl.CollectableController(world, map, guns, 3, pickEntity));
 		ctrls.push(new ctrl.CollectableController(world, map, sticks, 8, pickEntity));
-		ctrls.push(new ctrl.CollectableController(world, map, snowballs, 500, pickEntity,
+		ctrls.push(new ctrl.CollectableController(world, map, snowballs, 10, pickEntity,
 			undefined, undefined, undefined, () => world.season === Season.Winter));
 
 		ctrls.push(new ctrl.CollectableController(
-			world, map, gifts, 5, pickEntity, undefined, undefined, undefined,
+			world, map, giftToys, 50, pickGiftToy, undefined, undefined, undefined,
+			() => world.holiday === Holiday.Christmas || world.holiday === Holiday.NewYears, 0.1));
+		ctrls.push(new ctrl.CollectableController(
+			world, map, giftWeapons, 5, pickGiftWeapon, undefined, undefined, undefined,
+			() => world.holiday === Holiday.Christmas || world.holiday === Holiday.NewYears, 0.05));
+		ctrls.push(new ctrl.CollectableController(
+			world, map, giftRandom, 10, pickGiftRandom, undefined, undefined, undefined,
 			() => world.holiday === Holiday.Christmas || world.holiday === Holiday.NewYears, 0.08));
 		ctrls.push(new ctrl.CollectableController(
 			world, map, [entities.cap], 5, pickCap, undefined, 1, undefined, undefined, 0.08));
@@ -12207,15 +12218,14 @@ export function createMainMap(world: World): ServerMap {
 		ctrls.push(new ctrl.FlyingCritterController(
 			world, map, entities.firefly, 1, 30, () => world.season !== Season.Winter && isNightTime(world.time)));
 
-	}
-
-	updateMainMapSeason(world, map, world.season, world.holiday, aiRef);
-	map.updateMap = (world, map, season, holiday) => {
-		updateMainMapSeason(world, map, season, holiday, aiRef);
-		npcs.forEach(npc => npc.onWorldStateChange && npc.onWorldStateChange(world, map, season, holiday));
+		updateMainMapSeason(world, map, world.season, world.holiday, aiRef);
+		map.updateMap = (world, map, season, holiday) => {
+			updateMainMapSeason(world, map, season, holiday, aiRef);
+			npcs.forEach(npc => npc.onWorldStateChange && npc.onWorldStateChange(world, map, season, holiday));
+			setTimeout(addTentPathException, SECOND);
+		};
 		setTimeout(addTentPathException, SECOND);
-	};
-	setTimeout(addTentPathException, SECOND);
+	}
 
 	if (BETA || MAPDEV) {
 		ctrls.push(new ctrl.WallController(world, map));
