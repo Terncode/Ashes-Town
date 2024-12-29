@@ -744,7 +744,7 @@ export function updateEntities(game: PonyTownGame, gameTime: number, delta: numb
 		if (entity.type === PONY_TYPE) {
 			const pony = entity as Pony;
 			updatePonyEntity(pony, delta, gameTime, safe);
-			if (winter) {
+			if (winter && outsideMap) {
 				pony.breathTime -= delta;
 				if (pony.breathTime < 0) {
 					if (pony.vx || pony.vy) {
