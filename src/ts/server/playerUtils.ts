@@ -973,23 +973,23 @@ export function makeSober(entity: ServerEntity) {
 }
 
 export const giftWeaponsTypes = [
-	entities.gift5.type,
-	entities.gift6.type
+	entities.gift3.type,
+	entities.gift3Held.type,
+];
+
+export const giftRandomTypes = [
+	entities.gift2.type,
+	entities.gift2Held.type,
 ];
 
 export const giftToysTypes = [
 	entities.gift1.type,
-	entities.gift2.type
+	entities.gift1Held.type,
 ];
 
 export const candyToysTypes = [
 	entities.candyCorn.type
 	/*entities.candyCornFlipped.type*/
-];
-
-export const giftRandomTypes = [
-	entities.giftSmallOpenableRandomItem1.type,
-	entities.giftSmallOpenableRandomItem2.type
 ];
 
 const openableGift = [...giftWeaponsTypes, ...giftToysTypes, ...candyToysTypes, ...giftRandomTypes];
@@ -999,9 +999,9 @@ export function openGift(client: IClient) {
 	if (includes(giftWeaponsTypes, type)) {
 		openGiftWeapons(client);
 	} else if (includes(giftToysTypes, type)) {
-		openOnLuck(client, toyLuckCandy);
-	} else if (includes(candyToysTypes, type)) {
 		openOnLuck(client, toyLuckGifts);
+	} else if (includes(candyToysTypes, type)) {
+		openOnLuck(client, toyLuckCandy);
 	} else if (includes(giftRandomTypes, type)) {
 		openGiftRandomItem(client);
 	}

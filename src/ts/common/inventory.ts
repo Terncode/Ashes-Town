@@ -1679,14 +1679,36 @@ export const invBandagesDirty = describeInventoryItem('bandages_dirty', { defaul
 
 // previous state counters
 //toys
-export const invGift = describeInventoryItem('gift', { default: '🎄 Gift', ru: '🎄 Подарок'}, {
-	holdableType: [entities.gift2.type, entities.gift1.type],
+export const invGift = describeInventoryItem('gift', { default: '🎄 Gift (Toy)', ru: '🎄 Подарок'}, {
+	holdableType: [entities.gift1Held.type],
 	description: { default: 'Toy accessory' + newline +  localeInteractive, ru: 'Игрушка на голову' + newline +  localeInteractiveRU },
 	invAction: InvAction.Hold,
 	maxQuantity: 8,
 	icon: {
 		sprite: sprites.gift_small,
+		palletIndex: 0
+	}
+});
+//weapons
+export const invGiftWeapons = describeInventoryItem('gift-weapons', { default: '🎄 Gift (Weapon)', ru: '🎄 Подарок'}, {
+	holdableType: [entities.gift3Held.type],
+	description: { default: 'Festive weapon' + newline +  localeInteractive, ru: 'Праздничное оружие' + newline +  localeInteractiveRU },
+	invAction: InvAction.Hold,
+	maxQuantity: 8,
+	icon: {
+		sprite: sprites.gift_small,
 		palletIndex: 3
+	}
+});
+//random
+export const invGiftRandomItem = describeInventoryItem('gift-random-item', { default: '🎄 Gift (Random)', ru: '🎄 Подарок'}, {
+	holdableType: [entities.gift2Held.type],
+	description: { default: 'Random item' + newline + localeInteractive, ru: 'Случайный предмет' + newline +  localeInteractiveRU },
+	invAction: InvAction.Hold,
+	maxQuantity: 8,
+	icon: {
+		sprite: sprites.gift_small,
+		palletIndex: 1
 	}
 });
 export const invCandyCorn = describeInventoryItem('candy-corn', { default: '🎃 Candy Corn', ru: '🎃 Кукурузная Конфета'}, {
@@ -1696,27 +1718,6 @@ export const invCandyCorn = describeInventoryItem('candy-corn', { default: '🎃
 	maxQuantity: 8,
 	icon: {
 		sprite: sprites.halloween2024_candycorn
-	}
-});
-//weapons
-export const invGiftWeapons = describeInventoryItem('gift-weapons', { default: '🎄 Gift', ru: '🎄 Подарок'}, {
-	holdableType: [entities.gift6.type, entities.gift5.type],
-	description: { default: 'Festive weapon' + newline +  localeInteractive, ru: 'Праздничное оружие' + newline +  localeInteractiveRU },
-	invAction: InvAction.Hold,
-	maxQuantity: 8,
-	icon: {
-		sprite: sprites.gift_small,
-	}
-});
-//random
-export const invGiftRandomItem = describeInventoryItem('gift-random-item', { default: '🎄 Gift', ru: '🎄 Подарок'}, {
-	holdableType: [entities.giftSmallOpenableRandomItem2.type, entities.giftSmallOpenableRandomItem1.type],
-	description: { default: 'Random item' + newline + localeInteractive, ru: 'Случайный предмет' + newline +  localeInteractiveRU },
-	invAction: InvAction.Hold,
-	maxQuantity: 16,
-	icon: {
-		sprite: sprites.gift_small,
-		palletIndex: 3
 	}
 });
 export const invConfetti = describeInventoryItem('confetti', { default: '🎄 Confetti', ru: '🎄 Конфетти'}, {

@@ -217,6 +217,17 @@ export function pickCandy(client: IClient) {
 	return pickUpEntity(client, entities.candy1.type);
 }
 
+export function pickGiftToy(client: IClient) {
+	return pickUpEntity(client, entities.gift1Held.type);
+}
+
+export function pickGiftWeapon(client: IClient) {
+	return pickUpEntity(client, entities.gift3Held.type);
+}
+
+export function pickGiftRandom(client: IClient) {
+	return pickUpEntity(client, entities.gift2Held.type);
+}
 
 export function pickConfetti(client: IClient) {
 	return pickUpEntity(client, entities.confettiGun.type);
