@@ -161,8 +161,12 @@ export const snowballMedium = doodad(n('snowballMedium'), sprites.snowball_mediu
 export const snowballBig = doodad(n('snowballBig'), sprites.snowball_big, 17, 20, 0);
 export const snowballBig2 = doodad(n('snowballBig2'), sprites.snowball_big2, 18, 22, 0);
 
-export const snowballPile = doodad(n('snowballPile'), sprites.snowball_smallballPile, 10, 5, 0);
-export const snowballPile2 = doodad(n('snowballPile2'), sprites.snowball_smallballPile2, 10, 5, 0);
+export const snowballPile = doodad(n('snowballPile'), sprites.snowball_smallballPile, 10, 5, 0,
+	mixFlags(EntityFlags.Interactive),
+	mixInteract(-10, -5, 20, 10, 1));
+export const snowballPile2 = doodad(n('snowballPile2'), sprites.snowball_smallballPile2, 10, 5, 0,
+	mixFlags(EntityFlags.Interactive),
+	mixInteract(-10, -5, 20, 10, 1));
 
 export const snowballHeld = collectable(n('snowballHeld'),
 	sprites.snowball_smallballHeld, 0, mixPickable(29, 46), mixFlags(EntityFlags.Usable));
