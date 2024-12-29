@@ -1463,7 +1463,8 @@ export function drawHead(
 	const isEarFloppy = (earType === 13) || (earType === 14);
 	const isEarAccessoryFixFloppy = (earAccessoryType === 1) || (earAccessoryType === 2) ||
 	(earAccessoryType === 3) || (earAccessoryType === 4) || (earAccessoryType === 9) ||
-	(earAccessoryType === 15); 
+	(earAccessoryType === 15);
+	const earAccessoryinFront = earAccessoryType === 18;
 
 	if (!frontEarAccessory && draw(options, NoDraw.Front) && draw(options, NoDraw.CloseEar) &&
 	!(isEarAccessoryFixFloppy && isEarFloppy)) {
@@ -1481,11 +1482,11 @@ export function drawHead(
 	}
 
 	if (frontEarAccessory && draw(options, NoDraw.Front) && draw(options, NoDraw.CloseEar) &&
-	!(isEarAccessoryFixFloppy && isEarFloppy)) {
+	!(isEarAccessoryFixFloppy && isEarFloppy) || earAccessoryinFront) {
 		drawSet(batch, sprites.earAccessories, info.earAccessory, x + earAccessoryOffset.x,
 			y + earAccessoryOffset.y, WHITE);
 	} else if (frontEarAccessory && draw(options, NoDraw.Front) && draw(options, NoDraw.CloseEar)
-		&& (isEarFloppy && isEarAccessoryFixFloppy)) { //not `else if` as it still checks other flags
+		&& (isEarFloppy && isEarAccessoryFixFloppy) || earAccessoryinFront) { //not `else if` as it still checks other flags
 		drawSet(batch, sprites.earAccessories, info.earAccessory, x + earAccessoryOffset.x,
 			y + earAccessoryOffset.y + 2, WHITE);
 	}
