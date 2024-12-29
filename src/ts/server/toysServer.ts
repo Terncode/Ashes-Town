@@ -5,7 +5,9 @@ import { convertToysToNewFormat, getCollectedToysCountChunk, hasToyUnlocked, toy
 	toySnowPony2, toySpider, toyStableGift0, toyStableGift1, toyStableGift2, toyStableGift3, toyStableGift4,
 	toyStar, toyTeddy0, toyTeddy1, toyTeddy2, toyTeddy3, toyTeddy4, toyTeddy5, toyTeddy6, toyXmasTree0,
 	toyXmasTree1, toyRat0,toyRat1,toyRat2, toyBigSpider, toyunicornSkull1, toyUnicornSkull0, toySkull1,
-	toySkull0, toyCockatrice1, toyCockatrice0, toyBalefirePhoenix, toyFirePhoenix } from '../common/toys';
+	toySkull0, toyCockatrice1, toyCockatrice0, toyBalefirePhoenix, toyFirePhoenix, toyCandle0, toyCandle1,
+	toyCandle2, toyCandle3, toyStringLight0, toySnowpile, toyStringLight1, toyStringLight2,
+	toyStarTopper, toyBomb, toyMeat, toySpritebot, toyBloatsprite0, toyBloatsprite1} from '../common/toys';
 import { array, toInt } from '../common/utils';
 import { IClient, ServerEntity } from './serverInterfaces';
 import { updateEntityOptions } from './entityUtils';
@@ -123,6 +125,22 @@ export const toyLuckGifts = [
 	{ toy: toyUnicornSkull0, multiplayer: 1},
 	{ toy: toyunicornSkull1, multiplayer: 0}, //Unlock only
 	{ toy: toyBigSpider, multiplayer: 1},
+
+	//christmas 2024 items
+	{ toy: toyCandle0, multiplayer: 30 },
+	{ toy: toyCandle1, multiplayer: 20 },
+	{ toy: toyCandle2, multiplayer: 20 },
+	{ toy: toyCandle3, multiplayer: 15 }, //Unlock only
+	{ toy: toyStringLight0, multiplayer: 30 },
+	{ toy: toyStringLight1, multiplayer: 20 },
+	{ toy: toyStringLight2, multiplayer: 20 },
+	{ toy: toySnowpile, multiplayer: 15 },
+	{ toy: toyStarTopper, multiplayer: 15 },
+	{ toy: toyBomb, multiplayer: 10 },
+	{ toy: toyMeat, multiplayer: 10 },
+	{ toy: toySpritebot, multiplayer: 5 }, //Unlock only
+	{ toy: toyBloatsprite0, multiplayer: 5 },
+	{ toy: toyBloatsprite1, multiplayer: 1 }, //Unlock only
 ].map(e => array(e.multiplayer, e.toy.index)).flat();
 
 export const toyLuckCandy = [

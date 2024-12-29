@@ -257,6 +257,24 @@ export function initializeToys(paletteManager: PaletteManager) {
 		set(34, 1, [0xcdc9afff, 0xbaad96ff, 0x8a6a65ff, 0x67474aff, 0x965050ff, 0xc7724bff, 0xf9ad52ff, 0xffdb6eff]),
 		//spider
 		set(35, 0, [0x575851ff, 0x2c2929ff, 0xe65348ff]),
+		//candles
+		set (36, 0, [0xC09674ff, 0xAC7869ff, 0xDEC381ff, 0x8D595Aff, 0xFFFFFFff, 0xFFDB6Eff, 0xF9AD52ff, 0xC7724Bff]),
+		set (36, 1, [0x393346ff, 0x2B2437ff, 0x5D5056ff, 0x1D1824ff, 0xFFFFFFff, 0xFFDB6Eff, 0xF9AD52ff, 0xC7724Bff]),
+		set (36, 2, [0xA93443ff, 0x8A243Dff, 0xC44E2Eff, 0x6A1A36ff, 0xFFFFFFff, 0xFFDB6Eff, 0xF9AD52ff, 0xC7724Bff]),
+		set (36, 3, [0x34A936ff, 0x248A3Bff, 0x7DC42Eff, 0x1A6A36ff, 0xFFFFFFff, 0xFFDB6Eff, 0xF9AD52ff, 0xC7724Bff]),
+		//string lights
+		set (37, 0, [0x373534ff, 0xFF7084ff, 0xFFA4B1ff, 0xFFF6F6ff, 0xF0003Aff, 0x7BFF6Fff, 0xB7FFB1ff, 0x00CC47ff]),
+		set (37, 1, [0x373534ff, 0xFFE670ff, 0xFFFDA4ff, 0xFFFFECff, 0xF08200ff, 0x6F9AFFff, 0xB1FFF7ff, 0x4140DAff]),
+		set (37, 2, [0x373534ff, 0xFF70EEff, 0xFFA4F6ff, 0xFBE2FFff, 0xF00063ff, 0xA86FFFff, 0xE4B1FFff, 0x5E41C7ff]),
+
+		set (38, 0, [0xE4EEFBff, 0xC8D7ECff, 0xB8C9E2ff, 0xA5B7CCff, 0x93A5BAff]), //snow pile
+		set (39, 0, [0xFFE85Eff, 0xFBC646ff, 0xE7AF2Bff, 0xA57B18ff]), //star topper
+		set (40, 0, [0xB0A294ff, 0x877C71ff, 0x6F655Bff, 0x47413Bff, 0xD9D900ff, 0xAEAE00ff]), //bomb
+		set (41, 0, [0x8B4141ff, 0xA35252ff, 0x672F2Fff, 0xD07C7Cff, 0x4B1E27ff, 0xE3D3BFff, 0x8B8072ff]), //meat
+		set (42, 0, [0x434343ff, 0x818B96ff, 0xCCB87Cff, 0x30CC30ff, 0x7BBC7Bff, 0x1D781Dff]), //spritebot
+		//bloatsprite
+		set (43, 0, [0xF8AD12ff, 0xFFC03Eff, 0xE38123ff, 0x8A4F24ff, 0x85867Bff, 0xA6A898ff, 0x9A9B8Bff]),
+		set (44, 0, [0x6A8B5Dff, 0x83A774ff, 0x45583Dff, 0x85867Bff, 0xA6A898ff, 0x9A9B8Bff]),
 
 	];
 }
@@ -355,7 +373,8 @@ const wakes = [
 // swimming effects of different size; add value per tail
 const wakeIndices = [
 	0, 3, 2, 3, 3, 2, 3, 0, 3, 3, 3, 2, 4, 3, 2, 2, 0, 2, 2, 2, 3, 3, 2, 3, 3, 2, 2, 3, 4, 4,
-	2, 3, 0, 0, 4, 3, 3, 4, 4, 0, 2, 2, 0, 0, 0, 4, 3, 3, 4, 3, 4, 3, 4, 4, 3, 3, 4, 0, 0
+	2, 3, 0, 0, 4, 3, 3, 4, 4, 0, 2, 2, 0, 0, 0, 4, 3, 3, 4, 3, 4, 3, 4, 4, 3, 3, 4, 0, 0, 0,
+	0, 0
 ];
 
 function getWakeIndex(info: Info) {
@@ -1066,6 +1085,9 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	const pumpkinToyTypes = [41, 42];
 	const cockatriceToyTypes = [49, 50];
 	const skullToyTypes = [51, 52, 53, 54, 55];
+	const candleToyTypes = [56, 57, 58, 59];
+	const stringlightToyTypes = [60, 61, 62];
+	const bloatspriteToyType = [68, 69];
 	//0
 	if (includes(maneTypeCase0, info.mane?.type) &&
 		includes(behindToyTypes, options.toy) && !hasNoEarHatAccessory) {
@@ -1100,7 +1122,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		extraY = 3;
 	}
 
-	if (info.mane?.type === 24 && includes(pumpkinToyTypes, options.toy) && !hasNoEarHatAccessory) { //bloodwing
+	if (info.mane?.type === 24 && includes(pumpkinToyTypes, options.toy) && !hasNoEarHatAccessory) {
 		extraX = 0;
 		extraY = 1;
 	}
@@ -1110,32 +1132,46 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	if (includes(maneTypeCase5, info.mane?.type) && options.toy === 43 && !hasNoEarHatAccessory) { //bloodwing
 		extraY = 0;
 	}
-	if (info.mane?.type === 22 && includes(pumpkinToyTypes, options.toy) && !hasNoEarHatAccessory) { //bloodwing
+	if (info.mane?.type === 22 && includes(pumpkinToyTypes, options.toy) && !hasNoEarHatAccessory) {
 		extraX = 2;
 		extraY = 0;
 	}
-	if (info.mane?.type === 25 && includes(pumpkinToyTypes, options.toy) && !hasNoEarHatAccessory) { //bloodwing
+	if (info.mane?.type === 25 && includes(pumpkinToyTypes, options.toy) && !hasNoEarHatAccessory) {
 		extraY = 1;
 	}
 	if (includes(maneTypeCase3, info.mane?.type) &&
-		includes(cockatriceToyTypes, options.toy) && !hasNoEarHatAccessory) { //bloodwing
-		extraX = -5;
-		extraY = 2;
-	}
-	if (!includes(maneTypeCase3, info.mane?.type) &&
-		includes(cockatriceToyTypes, options.toy) && !hasNoEarHatAccessory) { //bloodwing
-		extraX = 0;
-		extraY = 0;
+		includes(cockatriceToyTypes, options.toy) && !hasNoEarHatAccessory) {
+		extraX = -1;
+		extraY = 5;
 	}
 	if (includes(maneTypeCase3, info.mane?.type) &&
-		includes(skullToyTypes, options.toy) && !hasNoEarHatAccessory) { //bloodwing
-		extraX = -1;
-		extraY = 4;
+		includes(skullToyTypes, options.toy) && !hasNoEarHatAccessory) {
+		extraY = 5;
 	}
-	if (!includes(maneTypeCase3, info.mane?.type) &&
-		includes(skullToyTypes, options.toy) && !hasNoEarHatAccessory) { //bloodwing
-		extraX = -1;
-		extraY = 0;
+	if (includes(maneTypeCase3, info.mane?.type) &&
+		includes(candleToyTypes, options.toy) && !hasNoEarHatAccessory) {
+		extraX = -2;
+		extraY = 5;
+	}
+	if (includes(maneTypeCase3, info.mane?.type) &&
+		includes(stringlightToyTypes, options.toy) && !hasNoEarHatAccessory) {
+		extraX = -2;
+		extraY = 5;
+	}
+	if (includes(maneTypeCase3, info.mane?.type) && options.toy === 63 && !hasNoEarHatAccessory) { //snow pile
+		extraY = 6;
+	}
+	if (includes(maneTypeCase3, info.mane?.type) && options.toy === 65 && !hasNoEarHatAccessory) { //bomb
+		extraY = 6;
+	}
+	if (includes(maneTypeCase3, info.mane?.type) && options.toy === 66 && !hasNoEarHatAccessory) { //meat
+		extraX = -2;
+		extraY = 7;
+	}
+	if (includes(maneTypeCase3, info.mane?.type) &&
+		includes(bloatspriteToyType, options.toy) && !hasNoEarHatAccessory) {
+		extraX = -2;
+		extraY = 5;
 	}
 	//const toyType = info.extraAccessory ? info.extraAccessory.type : -1;
 

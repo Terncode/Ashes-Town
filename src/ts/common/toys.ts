@@ -107,6 +107,24 @@ export const toyunicornSkull1 = createToy('unicornskull1', /*DefLang*/{ default:
 
 export const toyBigSpider = createToy('bigspider', /*DefLang*/{ default: 'Spider', ru: 'Паук'});
 
+export const toyCandle0 = createToy('toycandle0', /*DefLang*/{ default: 'Candle (white)', ru: ''});
+export const toyCandle1 = createToy('toycandle1', /*DefLang*/{ default: 'Candle (black)', ru: ''});
+export const toyCandle2 = createToy('toycandle2', /*DefLang*/{ default: 'Candle (red)', ru: ''});
+export const toyCandle3 = createToy('toycandle3', /*DefLang*/{ default: 'Candle (green)', ru: ''});
+
+export const toyStringLight0 = createToy('toystringlight0', /*DefLang*/{ default: 'String light (green/red)', ru: ''});
+export const toyStringLight1 = createToy('toystringlight1', /*DefLang*/{ default: 'String light (yellow/blue)', ru: ''});
+export const toyStringLight2 = createToy('toystringlight2', /*DefLang*/{ default: 'String light (purple/pink)', ru: ''});
+
+export const toySnowpile = createToy('toysnowpile', /*DefLang*/{ default: 'Snow pile', ru: ''});
+export const toyStarTopper = createToy('toystartopper', /*DefLang*/{ default: 'Star topper', ru: ''});
+export const toyBomb = createToy('toybomb', /*DefLang*/{ default: 'Bomb', ru: ''});
+export const toyMeat = createToy('toymeat', /*DefLang*/{ default: 'Meat', ru: ''});
+export const toySpritebot = createToy('toyspritebot', /*DefLang*/{ default: 'Spritebot', ru: ''});
+
+export const toyBloatsprite0 = createToy('toybloatpsrite0', /*DefLang*/{ default: 'Bloatpsrite', ru: ''});
+export const toyBloatsprite1 = createToy('toybloatsprite1', /*DefLang*/{ default: 'Bloatpsrite (Alt)', ru: ''});
+
 localeCache.clear();
 
 export const toysCount = toys.length;

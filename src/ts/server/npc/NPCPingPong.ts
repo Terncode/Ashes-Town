@@ -254,6 +254,20 @@ createPrice(toys.toyFirePhoenix, { default: 4000, halloween: 2650, christmas: 26
 createPrice(toys.toyCockatrice0, { default: 3000, halloween: 2000, christmas: 2000 });
 //createPrice(toys.toyCockatrice1, { default: 4000, halloween: 2650, christmas: 2650 });
 
+createPrice(toys.toyCandle0, { default: 100, halloween: 75, christmas: 75 });
+createPrice(toys.toyCandle1, { default: 150, halloween: 100, christmas: 100 });
+createPrice(toys.toyCandle2, { default: 150, halloween: 100, christmas: 100 });
+
+createPrice(toys.toyStringLight0, { default: 300, christmas: 150 });
+createPrice(toys.toyStringLight1, { default: 300, christmas: 150 });
+createPrice(toys.toyStringLight2, { default: 300, christmas: 150 });
+
+createPrice(toys.toySnowpile, { default: 50, christmas: 25 });
+createPrice(toys.toyStarTopper, { default: 500, christmas: 250 });
+createPrice(toys.toyBomb, { default: 800, halloween: 600, christmas: 600 });
+createPrice(toys.toyMeat, { default: 800, halloween: 600, christmas: 600 });
+createPrice(toys.toyBloatsprite0, { default: 2000, halloween: 1500, christmas: 1500 });
+
 function createPrice(toy: Toy, pricing: Pricing) {
 	return prices.push({ prices: pricing, toy });
 }
