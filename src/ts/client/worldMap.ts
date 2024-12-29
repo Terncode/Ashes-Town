@@ -643,19 +643,19 @@ const commonFootStep: IHoofPrint[] = [
 	mkHoofStep(12, 0.25, -0.10, diagonalL),
 	mkHoofStep(14, -0.25, 0.10, diagonalL),
 
-	mkHoofStep(2,  0.25, -0.20, AllowDirection.Left | AllowDirection.Right),
-	mkHoofStep(6,  0.25, -0.50, AllowDirection.Left | AllowDirection.Right),
-	mkHoofStep(10, 0.25, -0.20, AllowDirection.Left | AllowDirection.Right),
-	mkHoofStep(14, 0.25, -0.50, AllowDirection.Left | AllowDirection.Right),
+	mkHoofStep(2,  0.25, 0, AllowDirection.Left | AllowDirection.Right),
+	mkHoofStep(6,  0.25, -0.20, AllowDirection.Left | AllowDirection.Right),
+	mkHoofStep(10, 0.25, 0, AllowDirection.Left | AllowDirection.Right),
+	mkHoofStep(14, 0.25, -0.20, AllowDirection.Left | AllowDirection.Right),
 
-	mkHoofStep(0,   0.25, -0.20, AllowDirection.Up | AllowDirection.Down),
-	mkHoofStep(2,  -0.25, -0.20, AllowDirection.Up | AllowDirection.Down),
-	mkHoofStep(4,   0.25, -0.20, AllowDirection.Up | AllowDirection.Down),
-	mkHoofStep(6,  -0.25, -0.20, AllowDirection.Up | AllowDirection.Down),
-	mkHoofStep(8,   0.25, -0.20, AllowDirection.Up | AllowDirection.Down),
-	mkHoofStep(10, -0.25, -0.20, AllowDirection.Up | AllowDirection.Down),
-	mkHoofStep(12,  0.25, -0.20, AllowDirection.Up | AllowDirection.Down),
-	mkHoofStep(14, -0.25, -0.20, AllowDirection.Up | AllowDirection.Down),
+	mkHoofStep(0,   0.25, -0.10, AllowDirection.Up | AllowDirection.Down),
+	mkHoofStep(2,  -0.25, -0.10, AllowDirection.Up | AllowDirection.Down),
+	mkHoofStep(4,   0.25, -0.10, AllowDirection.Up | AllowDirection.Down),
+	mkHoofStep(6,  -0.25, -0.10, AllowDirection.Up | AllowDirection.Down),
+	mkHoofStep(8,   0.25, -0.10, AllowDirection.Up | AllowDirection.Down),
+	mkHoofStep(10, -0.25, -0.10, AllowDirection.Up | AllowDirection.Down),
+	mkHoofStep(12,  0.25, -0.10, AllowDirection.Up | AllowDirection.Down),
+	mkHoofStep(14, -0.25, -0.10, AllowDirection.Up | AllowDirection.Down),
 ];
 
 walkDefs.set(trotting, commonFootStep);
@@ -777,7 +777,7 @@ export function updateEntities(game: PonyTownGame, gameTime: number, delta: numb
 								for (let i = 0; i < def.prints.length; i++) {
 									const print = def.prints[i];
 									const x = pony.x + print.x;
-									const y = pony.y + print.y;
+									const y = (pony.y + print.y) - 0.2;
 									if (getWalkableState(x, y, game.__map, PONY_HEIGHT, false) === WalkableState.Unset) {
 										effectEntity(footstep(x, y), game.__map, 5);
 									}
