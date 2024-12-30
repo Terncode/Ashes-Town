@@ -749,10 +749,12 @@ export function updateEntities(game: PonyTownGame, gameTime: number, delta: numb
 				if (pony.breathTime < 0) {
 					if (pony.vx || pony.vy) {
 						if (!hasHeadTurned(pony)) {
-							addHeadEffect(pony, breathWalk(0, 0), game.paletteManager);
+							setPaletteManager(game.paletteManager);
+							addHeadEffect(pony, breathWalk(0, 0));
 						}
 					} else {
-						addHeadEffect(pony, breathStand(0, 0), game.paletteManager);
+						setPaletteManager(game.paletteManager);
+						addHeadEffect(pony, breathStand(0, 0));
 					}
 					pony.batch = undefined;
 					pony.breathTime = Math.random() * 6 + 3;
