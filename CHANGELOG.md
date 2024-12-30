@@ -1,6 +1,37 @@
-#### v1.28.0 TBD
+#### v1.28.0 12-30-2024
 - Season set to winter!
-- TBD
+- Holiday set to Christmas!
+- Added throwable snowballs!
+- Added breath effect when outside
+- Added hoofprints when walking on snow
+- Added 14 toys
+- Added 3 body patterns
+- Added 3 ear accessories
+- Added 3 tails
+- Added 2 leg patterns
+- Added 2 neck accessories
+- Added 2 face accessories
+- Added 1 head accessory
+- Added 2 patterns to back accessory 4
+- Added pattern to various shirt sleeves
+- Added pattern to chest accessory 2
+- Added pattern to fetlock 3
+- Added new snowpony variants
+- Added new snowpile variants
+- Added snowball piles
+- Added new gift variants
+- Added additional sounds for walking on snow
+- Changed tree textures
+- Changed snow tiles
+- Changed snowponies
+- Changed snowpiles
+- Changed gifts
+- Changed trash container and trash bin sprites
+- Changed cans
+- Fixed some animation errors
+- Fixed some mane patterns
+- Optimized Game Performance
+- Optimized Server Performance
 
 #### v1.27.3 11-02-2024
 - Fixed audio playing in main menu after leaving the game
