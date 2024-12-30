@@ -1,8 +1,9 @@
 import * as sprites from '../../../generated/sprites';
-import { mixColliderRect, mixColliderRounded, mixInteract } from '../mixins';
+import { WalkableState } from '../../interfaces/interfaces';
+import { mixColliderRect, mixColliderRounded, mixInteract, mixWalkableFlags } from '../mixins';
 import { n, doodad } from '../register';
 
-export const trashPizzaBox = doodad(n('trashPizzaBox'), sprites.trash_pizzabox, 19, 3, 0);
+export const trashPizzaBox = doodad(n('trashPizzaBox'), sprites.trash_pizzabox, 19, 3, 0, mixWalkableFlags(WalkableState.Walkable));
 
 export const trashCan1 = doodad(n('trashCan1'), sprites.trash_can1, 4, 11, 0);
 export const trashCan2 = doodad(n('trashCan2'), sprites.trash_can2, 5, 10, 0);

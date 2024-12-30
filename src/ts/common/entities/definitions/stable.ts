@@ -136,6 +136,7 @@ export const benchMetal2Tall2 = doodad(n('benchMetal2Tall2'), sprites.metal_benc
 
 export const table3metal = doodad(n('table3metal'),
 	sprites.table_3metal, 11, 8, 0, mixColliderRect(-17, 1, 34, 20));
+export const table3metalNoCol = doodad(n('table3metalNoCol'), sprites.table_3metal, 11, 8, 0);
 export const medTable = doodad(n('medTable'),
 	sprites.metal$stableLab_labTable, 29, 52, 0, mixColliderRect(-41, -25, 84, 30));
 export const medTumba = doodad(n('medTumba'),

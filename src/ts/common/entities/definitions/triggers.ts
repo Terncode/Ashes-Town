@@ -21,6 +21,12 @@ export const triggerBoat = registerMix(n('trigger-boat'),
 export const trigger1x1 = registerMix(n('trigger-1x1'),
 	mixTrigger(0, 0, 32, 24, true));
 
+export const trigger1x2 = registerMix(n('trigger-1x2'),
+	mixTrigger(0, 0, 32, 48, true));
+
+export const trigger1x3 = registerMix(n('trigger-1x3'),
+	mixTrigger(0, 0, 32, 72, true));
+
 export const trigger1x4 = registerMix(n('trigger-1x4'),
 	mixTrigger(0, 0, 32, 96, true));
 

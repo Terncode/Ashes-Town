@@ -163,8 +163,8 @@ export const tree2 = trees2[0];
 export const tree3 = trees3[0];
 
 export const [tree4, [tree4Stump]] = createTree(n('tree4'), 31, 86, 0, {
-	stumpCollider: mixColliderRounded(-8, 3, 14, 12, 7, stumpsTall),
-	trunkCollider: mixColliderRounded(-8, 3, 14, 12, 7),
+	stumpCollider: mixColliderRounded(-8, 3, 17, 12, 7, stumpsTall),
+	trunkCollider: mixColliderRounded(-8, 3, 17, 12, 7),
 	cover: rect(-20, -77, 0, 0),
 	variants: times(3, i =>
 		({

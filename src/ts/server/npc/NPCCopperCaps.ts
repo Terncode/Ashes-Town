@@ -17,7 +17,7 @@ import { Season, Holiday } from '../../common/interfaces/commonInterfaces';
 
 const NPC_NAME = 'Copper Caps';
 const NPC_INFO_DEFAULT = 'JApwTBP//wAA/6t+Of//pQD/QjEl/y8oI/8+Pj7/MyQa/7esaP9SOgD/ewCVACAADMQLKABPwABgADKAA4EAwIBIAAIQoAUjgAqGCgzrCgCEKAizAAGAYWhAAEAAAQAARAAEAA==';
-const NPC_INFO_SPRING_WINTER = 'IA9wTBP/AAChUgeyfDNCMSWxi0zMr28wXxlfGSAvKCM+Pj4zJBq3rGg4LidSOgB7AJUAIAAMxAmoAJ+AADgAGoAESwCD4EisUwA8UJImMFCrWKAMRQoLvQwDAYXxAAIA';
+const NPC_INFO_WINTER = 'IA9wTBP/AAChUgeyfDNCMSWxi0zMr28wXxlfGSAvKCM+Pj4zJBq3rGg4LidSOgB7AJUAIAAMxAmoAJ+AADgAGoAESwCD4EisUwA8UJImMFCrWKAMRQoLvQwDAYXxAAIA';
 const NPC_INFO_HALLOWEEN = 'JAlwTBP//wAA/6t+Of//pQD/NTU1/0IxJf8vKCP/Pj4+/1I6AP97AJUAIAAMxAsoAE/AAGAAMoADgQDAgEgAAhPgBSOADIYKDw0KAFQIAVAMLIgACAAAIAAIgACA';
 
 const miscItems: TradeDescription[] = [
@@ -84,8 +84,8 @@ export function createNPCCopperCaps(x: number, y: number, map: ServerMap, world:
 	const getInfo = (season: Season, holiday: Holiday) => {
 		if (holiday === Holiday.Halloween) {
 			return NPC_INFO_HALLOWEEN;
-		} else if (season === Season.Winter || season === Season.Spring) {
-			return NPC_INFO_SPRING_WINTER;
+		} else if (season === Season.Winter) {
+			return NPC_INFO_WINTER;
 		}
 		return NPC_INFO_DEFAULT;
 	};

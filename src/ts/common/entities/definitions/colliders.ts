@@ -2,7 +2,8 @@ import { tileWidth, tileHeight } from '../../constants';
 import { EntityFlags } from '../../interfaces/interfaces';
 import { mixColliderRect, mixFlags, modifyCollidersToNoneFlyable, mixColliders,
 	taperColliderNE, taperColliderNW, taperColliderSE, taperColliderSW, mixBounds,
-	mixTrigger, mixInteract, collider } from '../mixins';
+	mixTrigger, mixInteract, collider, 
+	mixColliderRounded} from '../mixins';
 import { rotateColliders } from '../mixins';
 import { cliffTall, woodenFenceTall } from '../quickMix';
 import { registerMix, n } from '../register';
@@ -254,3 +255,7 @@ export const coltest1 = registerMix(n('coltest2'),
 //special
 export const colliderCargoV = registerMix(n('colliderCargoV'),
 	mixColliderRect(0, 0, 27, 106, true, false), mixFlags(EntityFlags.StaticY));
+
+export const colliderUtilityPole = registerMix(n('collider-utilityPole'),
+	mixColliderRounded(0, 0, 1 * tileWidth, 0.5 * tileHeight, 6, true),
+	 mixBounds(0, 0, 1.5 * tileWidth, 1 * tileHeight), mixFlags(EntityFlags.StaticY));

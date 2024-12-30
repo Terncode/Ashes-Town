@@ -347,13 +347,13 @@ export const sewersPlatform2 = doodad(n('sewersPlatform2'),
 	sprites.sewers_platform, 0, -1 - 21 - 24, 2, mixFlags(EntityFlags.StaticY),
 	mixWalkableFlags(WalkableState.Walkable), mixWalkableRect(6, 0 + 21 + 24, 20, 100, true),
 	mixOrder(1));
-export const sewersBed1 = doodad(n('sewersBed1'), sprites.misc7_cardb1, 0, -1, 0);
-export const sewersBed2 = doodad(n('sewersBed2'), sprites.misc7_cardb2, 0, -1, 0);
-export const sewersBed3 = doodad(n('sewersBed3'), sprites.misc7_cardb3, 0, -1, 0);
-export const sewersBed4 = doodad(n('sewersBed4'), sprites.misc7_cardb4, 0, -1, 0);
-export const sewersBed5 = doodad(n('sewersBed5'), sprites.misc7_cardb5, 0, -1, 0);
-export const sewersBed6 = doodad(n('sewersBed6'), sprites.misc7_cardb6, 0, -1, 0);
-export const sewersBed7 = doodad(n('sewersBed7'), sprites.misc7_cardb7, 0, -1, 0);
+export const sewersBed1 = doodad(n('sewersBed1'), sprites.misc7_cardb1, 0, -1, 0, mixWalkableFlags(WalkableState.Walkable));
+export const sewersBed2 = doodad(n('sewersBed2'), sprites.misc7_cardb2, 0, -1, 0, mixWalkableFlags(WalkableState.Walkable));
+export const sewersBed3 = doodad(n('sewersBed3'), sprites.misc7_cardb3, 0, -1, 0, mixWalkableFlags(WalkableState.Walkable));
+export const sewersBed4 = doodad(n('sewersBed4'), sprites.misc7_cardb4, 0, -1, 0, mixWalkableFlags(WalkableState.Walkable));
+export const sewersBed5 = doodad(n('sewersBed5'), sprites.misc7_cardb5, 0, -1, 0, mixWalkableFlags(WalkableState.Walkable));
+export const sewersBed6 = doodad(n('sewersBed6'), sprites.misc7_cardb6, 0, -1, 0, mixWalkableFlags(WalkableState.Walkable));
+export const sewersBed7 = doodad(n('sewersBed7'), sprites.misc7_cardb7, 0, -1, 0, mixWalkableFlags(WalkableState.Walkable));
 
 export const sewersPlatformHole1 = doodad(n('sewersPlatformHole1'),
 	sprites.sewers_platformhole1, 0, -5, 1, mixFlags(EntityFlags.StaticY), mixOrder(1));
