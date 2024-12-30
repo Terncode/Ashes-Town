@@ -393,6 +393,14 @@ export const ARTISTS: Contributors[] = [
 				name: 'Flooper',
 				title: 'Spike wristband (Front leg extra 3), Bone armor neck and waist accessories (30, 21)',
 			},
+			{
+				name: 'TurtleTrash',
+				title: 'Cockatrice toys',
+			},
+			{
+				name: 'GenosseAusDDR',
+				title: 'Neck scarf (neck accessory 31)',
+			},
 		],
 	},
 ];
