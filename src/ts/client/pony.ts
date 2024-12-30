@@ -327,11 +327,10 @@ function createSwingEffect(weapon: WeaponDescriptionMelee, pony: Pony, paletteMa
 	const muzzleFlash = weapon.swingEffect;
 	if (muzzleFlash) {
 		const flashEntityRan = sample(muzzleFlash.entities)!;
-		setPaletteManager(paletteManager);
 		const flashEntity = flashEntityRan(0, 0);
 		flashEntity.pickableX = muzzleFlash.offset.x;
 		flashEntity.pickableY = muzzleFlash.offset.y;
-		addBodyEffect(pony, flashEntity);
+		addBodyEffect(pony, flashEntity, paletteManager);
 		return flashEntity;
 	}
 	return undefined;
@@ -344,8 +343,9 @@ function mkLifetimeEntity(entity: Entity): EntityEffectLifetime {
 	};
 }
 
-export function addHeadEffect(pony: Pony, entity: Entity) {
+export function addHeadEffect(pony: Pony, entity: Entity, paletteManager: PaletteManager) {
 	const effect = mkLifetimeEntity(entity);
+	setPaletteManager(paletteManager);
 	timeoutArrRemove(
 		pony.ponyState.headEffects.effects, effect, entity.animationTime || SECOND, true, () => {
 			releaseEntity(effect.entity);
@@ -354,8 +354,9 @@ export function addHeadEffect(pony: Pony, entity: Entity) {
 	calculateHasOfEffects(pony.ponyState.headEffects);
 }
 
-export function addBodyEffect(pony: Pony, entity: Entity) {
+export function addBodyEffect(pony: Pony, entity: Entity, paletteManager: PaletteManager) {
 	const effect = mkLifetimeEntity(entity);
+	setPaletteManager(paletteManager);
 	timeoutArrRemove(
 		pony.ponyState.bodyEffects.effects, effect, entity.animationTime || SECOND, true, () => {
 			releaseEntity(effect.entity);
@@ -685,9 +686,9 @@ export function updatePonyEntity(pony: Pony, delta: number, gameTime: number, sa
 		state.holding.update !== undefined &&
 		state.holding.update(delta, gameTime);
 
-	const updateEffects = state.headEffects.effects
-		.map(e => e.entity.update !== undefined && e.entity.update(delta, gameTime))
-		.some(e => e);
+	const headEffects = updateEffects(state.headEffects.effects, delta, gameTime);
+	const bodyEffects = updateEffects(state.bodyEffects.effects, delta, gameTime);
+	const updatedEffects = headEffects ||  bodyEffects;
 
 	// blink
 	pony.blinkTime += delta;
@@ -719,7 +720,7 @@ export function updatePonyEntity(pony: Pony, delta: number, gameTime: number, sa
 		const right = isFacingRight(pony);
 
 		if (
-			holdingUpdated || updateEffects ||
+			holdingUpdated || updatedEffects ||
 			toScreenX(pony.x) !== pony.lastX || toScreenYWithZ(pony.y, pony.z) !== pony.lastY ||
 			pony.lastRight !== right || pony.zzzEffect.dirty || pony.cryEffect.dirty ||
 			pony.sneezeEffect.dirty || pony.holdPoofEffect.dirty || pony.heartsEffect.dirty ||
@@ -745,6 +746,12 @@ export function updatePonyEntity(pony: Pony, delta: number, gameTime: number, sa
 	}
 	pony.rtBounds.lightBounds = flyingOrFlyingUpOrDown ? lightBoundsFly : lightBounds;
 	pony.rtBounds.lightSpriteBounds = flyingOrFlyingUpOrDown ? lightBoundsFly : lightBounds;
+}
+
+function updateEffects(entities: EntityEffectLifetime[], delta: number, gameTime: number) {
+	return entities
+		.map(e => e.entity.update !== undefined && e.entity.update(delta, gameTime))
+		.some(e => e);
 }
 
 export function updatePonyHold(pony: Pony, game: PonyTownGame) {
