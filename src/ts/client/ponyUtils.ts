@@ -55,7 +55,7 @@ export const claws: Sets = sprites.frontLegHooves
 export const frontHooves: Sets = sprites.frontLegHooves;
 //.map(f => f && [...f.slice(0, 4), ...f.slice(5)]);
 
-export const frontHoovesInFront = [false, false, true, true, false, false, false];
+export const frontHoovesInFront = [false, false, true, true, false, false];
 export const backHoovesInFront = [false, false, true, false, false];
 
 const bodyFrames = sprites.body.length;
