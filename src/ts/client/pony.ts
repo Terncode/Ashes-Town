@@ -685,9 +685,9 @@ export function updatePonyEntity(pony: Pony, delta: number, gameTime: number, sa
 		state.holding.update !== undefined &&
 		state.holding.update(delta, gameTime);
 
-	const updateEffects = state.headEffects.effects
-		.map(e => e.entity.update !== undefined && e.entity.update(delta, gameTime))
-		.some(e => e);
+	const headEffects = updateEffects(state.headEffects.effects, delta, gameTime);
+	const bodyEffects = updateEffects(state.bodyEffects.effects, delta, gameTime);
+	const updatedEffects = headEffects ||  bodyEffects;
 
 	// blink
 	pony.blinkTime += delta;
@@ -719,7 +719,7 @@ export function updatePonyEntity(pony: Pony, delta: number, gameTime: number, sa
 		const right = isFacingRight(pony);
 
 		if (
-			holdingUpdated || updateEffects ||
+			holdingUpdated || updatedEffects ||
 			toScreenX(pony.x) !== pony.lastX || toScreenYWithZ(pony.y, pony.z) !== pony.lastY ||
 			pony.lastRight !== right || pony.zzzEffect.dirty || pony.cryEffect.dirty ||
 			pony.sneezeEffect.dirty || pony.holdPoofEffect.dirty || pony.heartsEffect.dirty ||
@@ -745,6 +745,12 @@ export function updatePonyEntity(pony: Pony, delta: number, gameTime: number, sa
 	}
 	pony.rtBounds.lightBounds = flyingOrFlyingUpOrDown ? lightBoundsFly : lightBounds;
 	pony.rtBounds.lightSpriteBounds = flyingOrFlyingUpOrDown ? lightBoundsFly : lightBounds;
+}
+
+function updateEffects(entities: EntityEffectLifetime[], delta: number, gameTime: number) {
+	return entities
+		.map(e => e.entity.update !== undefined && e.entity.update(delta, gameTime))
+		.some(e => e);
 }
 
 export function updatePonyHold(pony: Pony, game: PonyTownGame) {
