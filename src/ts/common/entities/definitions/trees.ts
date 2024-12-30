@@ -174,7 +174,7 @@ export const [tree4, [tree4Stump]] = createTree(n('tree4'), 31, 86, 0, {
 			crownWinter: sprites.tree_winter_4Crown0_0,
 			palette: 0,
 			paletteAutumn: treeAutumnPals[i],
-			paletteWinter: 1,
+			paletteWinter: 0,
 		})),
 });
 
@@ -188,14 +188,14 @@ export const [tree5, [tree5Stump1, tree5Stump2]] = createTree(n('tree5'), 43, 12
 			stumpWinter: sprites.tree_winter_5Stump0,
 			crown: sprites.tree_5Crown0_0,
 			crownWinter: sprites.tree_winter_5Crown0_0,
-			palette: 0, paletteWinter: 1,
+			palette: 0, paletteWinter: 0,
 		},
 		{
 			stump: sprites.tree_5Stump0,
 			stumpWinter: sprites.tree_winter_5Stump0,
 			crown: sprites.tree_5Crown0_0,
 			crownWinter: sprites.tree_winter_5Crown0_0,
-			palette: 1, paletteWinter: 1,
+			palette: 0, paletteWinter: 0,
 		},
 	]
 });
@@ -213,7 +213,7 @@ export const [tree7, [tree7Stump]] = createTree(n('tree7'), 31, 86, 0, {
 			crownWinter: sprites.tree_winter_4Crown0_0,
 			palette: 0,
 			paletteAutumn: treeAutumnPals[i],
-			paletteWinter: 1,
+			paletteWinter: 0,
 		})),
 });
 
@@ -229,7 +229,7 @@ export const [tree8, [tree8Stump]] = createTree(n('tree8'), 43, 120, 0, {
 			crownWinter: sprites.tree_winter_8Crown0_0,
 			palette: 0,
 			paletteAutumn: treeAutumnPals[i],
-			paletteWinter: 1,
+			paletteWinter: 0,
 		})),
 });
 
