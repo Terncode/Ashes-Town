@@ -327,11 +327,10 @@ function createSwingEffect(weapon: WeaponDescriptionMelee, pony: Pony, paletteMa
 	const muzzleFlash = weapon.swingEffect;
 	if (muzzleFlash) {
 		const flashEntityRan = sample(muzzleFlash.entities)!;
-		setPaletteManager(paletteManager);
 		const flashEntity = flashEntityRan(0, 0);
 		flashEntity.pickableX = muzzleFlash.offset.x;
 		flashEntity.pickableY = muzzleFlash.offset.y;
-		addBodyEffect(pony, flashEntity);
+		addBodyEffect(pony, flashEntity, paletteManager);
 		return flashEntity;
 	}
 	return undefined;
@@ -344,8 +343,9 @@ function mkLifetimeEntity(entity: Entity): EntityEffectLifetime {
 	};
 }
 
-export function addHeadEffect(pony: Pony, entity: Entity) {
+export function addHeadEffect(pony: Pony, entity: Entity, paletteManager: PaletteManager) {
 	const effect = mkLifetimeEntity(entity);
+	setPaletteManager(paletteManager);
 	timeoutArrRemove(
 		pony.ponyState.headEffects.effects, effect, entity.animationTime || SECOND, true, () => {
 			releaseEntity(effect.entity);
@@ -354,8 +354,9 @@ export function addHeadEffect(pony: Pony, entity: Entity) {
 	calculateHasOfEffects(pony.ponyState.headEffects);
 }
 
-export function addBodyEffect(pony: Pony, entity: Entity) {
+export function addBodyEffect(pony: Pony, entity: Entity, paletteManager: PaletteManager) {
 	const effect = mkLifetimeEntity(entity);
+	setPaletteManager(paletteManager);
 	timeoutArrRemove(
 		pony.ponyState.bodyEffects.effects, effect, entity.animationTime || SECOND, true, () => {
 			releaseEntity(effect.entity);
