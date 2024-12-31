@@ -1769,7 +1769,8 @@ export const benchtableTaburet = doodad(n('benchtableTaburet'),
 export const benchtableTaburetSide = doodad(n('benchtableTaburetSide'),
 	sprites.benchtable_taburetSide, 12, 5, 0, mixFlags(EntityFlags.StaticY));
 export const benchtableTaburetB = doodad(n('benchtableTaburetB'),
-	sprites.benchtable_taburet, 14, 5, 1, mixFlags(EntityFlags.StaticY));
+	sprites.benchtable_taburet, 14, 5, 1, mixFlags(EntityFlags.StaticY),
+	mixWalkableFlags(WalkableState.Walkable | WalkableState.Wood));
 export const benchtableTaburetBSide = doodad(n('benchtableTaburetBSide'),
 	sprites.benchtable_taburetSide, 12, 5, 1, mixFlags(EntityFlags.StaticY));
 
