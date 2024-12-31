@@ -24,7 +24,9 @@ export class GameMap implements OnInit, OnDestroy {
 		this.subscription = this.game.onMap.subscribe(() => {
 			if (!this.modalRef) {
 				if (this.game.__player) {
-					this.modalRef = this.modalService.show(this.gameMapModal, { ignoreBackdropClick: true, animated: false });
+					this.modalRef = this.modalService.show(this.gameMapModal, {
+						ignoreBackdropClick: true, animated: false
+					});
 				}
 			} else {
 				this.hide();
@@ -43,7 +45,7 @@ export class GameMap implements OnInit, OnDestroy {
 	hide() {
 		if (this.modalRef) {
 			this.modalRef.hide();
-			this.modalRef= undefined;
+			this.modalRef = undefined;
 		}
 	}
 }

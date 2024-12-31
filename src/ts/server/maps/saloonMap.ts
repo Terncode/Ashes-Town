@@ -2,7 +2,7 @@ import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators, createAddToMap, mainMinimapMap, removeSeasonalObjects } from './utils/mapUtils';
+import { addSpawnPointIndicators, createAddToMap, removeSeasonalObjects } from './utils/mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { WallController, UpdateController } from '../controllers';
 import { TileType, WallType, ServerFlags, Entity } from '../../common/interfaces/interfaces';
@@ -22,12 +22,15 @@ import { setFacingRight, setOverrideZ } from '../../common/entities/entityUtils'
 import { Season, Holiday, MapType } from '../../common/interfaces/commonInterfaces';
 import { tileHeight, tileWidth } from '../../common/constants';
 import { toWorldX, toWorldY } from '../../common/positionUtils';
+import { mainMinimapMap } from './utils/minimap';
 
 //import { setEntityName } from '../entityUtils';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'saloon.json'), 'utf8'));
 
-const shelfInteract = (x: number, y: number) => createPickableInteraction(x, y, alcoholShelfItems, lDrinksCabinet);
+const shelfInteract = (x: number, y: number) => createPickableInteraction(
+	x, y, alcoholShelfItems, lDrinksCabinet
+);
 
 function addSeasonalObjects(world: World, map: ServerMap, _season: Season, holiday: Holiday) {
 	//const isWinter = season === Season.Winter;
@@ -252,7 +255,10 @@ function updateSaloonMapSeason(world: World, map: ServerMap, season: Season, hol
 }
 
 export function createSaloonMap(world: World): ServerMap {
-	const map = createServerMap('saloon', MapType.Saloon, 5, 3, mainMinimapMap(103, 82), TileType.None, MapUsage.Public, world);
+	const map = createServerMap(
+		'saloon', MapType.Saloon, 5, 3, mainMinimapMap(103, 82, world.holiday), TileType.None,
+		MapUsage.Public, world
+	);
 
 	map.spawnArea = rect(28, 22, 3, 1);
 	map.tilesLocked = true;

@@ -1,23 +1,23 @@
 import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { World, goToMap } from '../world';
-import { createServerMap, deserializeMap, snapshotTiles, setTile, lockTile, lockTiles } from '../serverMap';
-import { TileType, MessageType, ServerFlags, MapFlags, PathColliderNode, Point, EntityState } from '../../common/interfaces/interfaces';
+import {
+	createServerMap, deserializeMap, snapshotTiles, setTile, lockTile, lockTiles
+} from '../serverMap';
+import {
+	TileType, MessageType, ServerFlags, MapFlags, PathColliderNode, Point, EntityState
+} from '../../common/interfaces/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
-	addSpawnPointIndicators, pickEntity,
-	pickCap, pickCapPurse, pickCapMedkit, createRadroach, removeSeasonalObjects,
-	cycleEntity, pickUpEntity, createAnimatedSkeleton, createLandmine, convertToKillable, mainMinimapMap, createAddToMap, createKuler, createBoomgate,
-	suggestRandomPlacement,
-	createSummonArea,
-	effectEntity,
-	pickGiftToy,
-	pickGiftWeapon,
-	pickGiftRandom,
+	addSpawnPointIndicators, pickEntity, pickCap, pickCapPurse, pickCapMedkit, createRadroach,
+	removeSeasonalObjects, cycleEntity, pickUpEntity, createAnimatedSkeleton, createLandmine,
+	convertToKillable, createAddToMap, createKuler, createBoomgate, suggestRandomPlacement,
+	createSummonArea, effectEntity, pickGiftToy, pickGiftWeapon, pickGiftRandom,
 } from './utils/mapUtils';
 import {
-	createWoodenFenceMaker, createBarberedFence, createParkFenceMaker, createStoneWallFenceMaker, createSignWithText, createCoolDownGive, boopLight,
+	createWoodenFenceMaker, createBarberedFence, createParkFenceMaker, createStoneWallFenceMaker,
+	createSignWithText, createCoolDownGive, boopLight,
 	give
 } from '../controllerUtils';
 import { ServerEntity, IClient, ServerMap, MapUsage } from '../serverInterfaces';
@@ -35,19 +35,26 @@ import { FlyingCritterController } from '../controllers';
 import { isNight, isNightTime } from '../../common/timeUtils';
 import {
 	placeInRow, partyhouse, patrolStation, dock, tower, grave, bridgeWood, antennae, caveElevator,
-	pierBridge, house2, house3, house4, house5, house7, barracks, tentLong, mill, farmbarn, farmhouse,
-	placeInColumn, placeInRowRandom, placeInColumnRandom, electrostation, tentTriangle, tentSquare,
-	cargoVOpen, cargoV, cargoH, trainbridge, xmasTree, xmasTreeStable, bridgeWoodSmaller, buildingColtscouts
+	pierBridge, house2, house3, house4, house5, house7, barracks, tentLong, mill, farmbarn,
+	farmhouse, placeInColumn, placeInRowRandom, placeInColumnRandom, electrostation, tentTriangle,
+	tentSquare,	cargoVOpen, cargoV, cargoH, trainbridge, xmasTree, xmasTreeStable,
+	bridgeWoodSmaller, buildingColtscouts
 } from '../mapBuildings';
 import { spawnGhoul, spawnDeathGrip, getClientsInDistance } from '../serverUtils';
 import { dogDialogueFull, createRandomDialogue, } from '../dialogues';
 
-import { invWhiskey, invVodka, invMRE, invBanana, invApple, invPear, invMango, invMuffin, invLime, invCarrot, invLemon, invPizzaSpoiled, invMedicineCarex, invChicken2, invPumpkinSlice, invPan2, invEvergrain, invWpnMeleeUniqueKrivbekhavi, invRose } from '../../common/inventory';
+import {
+	invWhiskey, invVodka, invMRE, invBanana, invApple, invPear, invMango, invMuffin, invLime,
+	invCarrot, invLemon, invPizzaSpoiled, invMedicineCarex, invChicken2, invPumpkinSlice,
+	invPan2, invEvergrain, invWpnMeleeUniqueKrivbekhavi, invRose
+} from '../../common/inventory';
 import * as weapons from '../../common/weapons';
 import { createNPCNeutral } from '../npc/NPCNeutral';
 import { createNPCNitroExpress } from '../npc/NPCNitroExpress';
 import { createNPCCopperCaps } from '../npc/NPCCopperCaps';
-import { AutoChaserBehavior, AutoSpawnable, DeadlyChaseNPCAutoSpawnable } from '../npc/npcUtils/deadlyChaseNPCAutoSpawnable';
+import {
+	AutoChaserBehavior, AutoSpawnable, DeadlyChaseNPCAutoSpawnable
+} from '../npc/npcUtils/deadlyChaseNPCAutoSpawnable';
 import { GiantAI, GiantProperties } from '../npc/npcUtils/giantAI';
 import { ChaserBehavior, DeadlyChaseNPCCore, Spawnable } from '../npc/npcUtils/deadlyChaseNPCCore';
 import * as inv from '../../common/inventory';
@@ -62,6 +69,7 @@ import { PONY_HEIGHT } from '../../client/ponyUtils';
 import { foliageIgnore } from '../../common/entities/entityConstants';
 import { isEntityInBoundsPoint } from '../../common/bounds';
 import { AudioSprite } from '../../generated/audioFiles';
+import { mainMinimapMap } from './utils/minimap';
 
 const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'main1.json'), 'utf8'));
 const mainMapTiles = deserializeTilesFromString(mainMapData.tiles);
@@ -101,7 +109,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 	function addFlipped(entity: ServerEntity) {
 		setFacingRight(entity);
 		return world.addEntity(entity, map);
-	};
+	}
 
 	/*function add(entities: ServerEntity[]) {
 		return entities.map(add);
@@ -2664,7 +2672,10 @@ function updateMainMapSeason(world: World, map: ServerMap, season: Season, holid
 }
 
 export function createMainMap(world: World): ServerMap {
-	const map = createServerMap('main', MapType.None, 44, 36, mainMinimapMap(), TileType.Grass, MapUsage.Public, world);
+	const map = createServerMap(
+		'main', MapType.None, 44, 36, mainMinimapMap(undefined, undefined, world.holiday),
+		TileType.Grass, MapUsage.Public, world
+	);
 
 	map.flags |= MapFlags.EditableEntitiesFire | MapFlags.EnableMelee;
 	map.tileChangeRange = 20;

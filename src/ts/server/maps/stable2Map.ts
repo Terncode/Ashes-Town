@@ -2,7 +2,10 @@ import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World } from '../world';
-import { addSpawnPointIndicators, createstableKitty, pickConfetti, createstableKittyXmas, createstableKittyHalloween, createStableDoor, createVendingMachine, createDrinkingFountain, createKuler, mainMinimapMap, createAddToMap } from './utils/mapUtils';
+import {
+	addSpawnPointIndicators, createstableKitty, pickConfetti, createstableKittyXmas,
+	createstableKittyHalloween, createStableDoor, createVendingMachine, createDrinkingFountain,
+	createKuler, createAddToMap } from './utils/mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { TileType, ServerFlags } from '../../common/interfaces/interfaces';
 import { rect } from '../../common/rect';
@@ -19,6 +22,7 @@ import { setFacingRight, setOverrideZ } from '../../common/entities/entityUtils'
 import { placeRandom, xmasTreeStable } from '../mapBuildings';
 import { Season, MapType, Holiday } from '../../common/interfaces/commonInterfaces';
 import { unholdItem } from '../playerUtils';
+import { mainMinimapMap } from './utils/minimap';
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable2.json'), 'utf8'));
 
 
@@ -403,7 +407,10 @@ function updateStable2MapSeason(world: World, map: ServerMap, season: Season, ho
 }
 
 export function createStable2Map(world: World): ServerMap {
-	const map = createServerMap('stable2', MapType.Stable, 12, 14, mainMinimapMap(15, 59), TileType.None, MapUsage.Public, world);
+	const map = createServerMap(
+		'stable2', MapType.Stable, 12, 14, mainMinimapMap(15, 59, world.holiday), TileType.None,
+		MapUsage.Public, world
+	);
 
 	map.spawnArea = rect(45, 55, 8, 2);
 	map.tilesLocked = true;
@@ -1222,7 +1229,11 @@ export function createStable2Map(world: World): ServerMap {
 	add(entities.stableLibraryBookshelfLong(58.53125, 13.583333333333334));
 	add(entities.stableLibraryBookshelfLong(62.28125, 13.583333333333334));
 
-	const shelfBooks = [entities.stableLibraryBookshelfBooks1, entities.stableLibraryBookshelfBooks2, entities.stableLibraryBookshelfBooks3, entities.stableLibraryBookshelfBooks4, entities.stableLibraryBookshelfBooks5, entities.stableLibraryBookshelfBooks6];
+	const shelfBooks = [
+		entities.stableLibraryBookshelfBooks1, entities.stableLibraryBookshelfBooks2,
+		entities.stableLibraryBookshelfBooks3, entities.stableLibraryBookshelfBooks4,
+		entities.stableLibraryBookshelfBooks5, entities.stableLibraryBookshelfBooks6
+	];
 	placeRandom(10.96875, 71.75, shelfBooks, add);
 	placeRandom(12.5, 71.75, shelfBooks, add);
 	placeRandom(15.78125, 71.75, shelfBooks, add);

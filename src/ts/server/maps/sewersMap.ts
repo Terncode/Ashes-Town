@@ -7,7 +7,9 @@ import { createServerMap, deserializeMap, snapshotTiles } from '../serverMap';
 import { World, goToMap } from '../world';
 import { ServerMap, ServerEntity, MapUsage } from '../serverInterfaces';
 import { pathTo } from '../paths';
-import { addSpawnPointIndicators, convertToKillable, createAddToMap, createRadroach, mainMinimapMap, pickCandy, /*createNpcCrazy*/ } from './utils/mapUtils';
+import {
+	addSpawnPointIndicators, convertToKillable, createAddToMap, createRadroach, pickCandy
+} from './utils/mapUtils';
 import { createSignWithText, createHoverVoid } from '../controllerUtils';
 import { randomPosition } from '../controllers';
 import { teleportTo } from '../playerUtils';
@@ -20,6 +22,7 @@ import { placeInColumn } from '../mapBuildings';
 import { DeadlyChaseNPCAutoSpawnable } from '../npc/npcUtils/deadlyChaseNPCAutoSpawnable';
 import { setFacingRight, setOverrideZ } from '../../common/entities/entityUtils';
 import { Season, Holiday, MapType } from '../../common/interfaces/commonInterfaces';
+import { mainMinimapMap } from './utils/minimap';
 
 //const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'sewersExpanded.json'), 'utf8'));
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'sewers.json'), 'utf8'));
@@ -79,7 +82,10 @@ function updateSewersMapSeason(world: World, map: ServerMap, season: Season, hol
 
 export function createSewersMap(world: World): ServerMap {
 	const mapSize = 13;
-	const map = createServerMap('sewers', MapType.Sewers, mapSize, mapSize, mainMinimapMap(88, 144), TileType.None, MapUsage.Public, world);
+	const map = createServerMap(
+		'sewers', MapType.Sewers, mapSize, mapSize, mainMinimapMap(88, 144, world.holiday),
+		TileType.None, MapUsage.Public, world
+	);
 	map.flags |= MapFlags.EnableMelee;
 	/*if (world.holiday === Holiday.Halloween) {
 		map.flags |= MapFlags.NoFly; // NOTE: Player can still fly in sewers with glitches
@@ -177,7 +183,12 @@ export function createSewersMap(world: World): ServerMap {
 	add(entities.sewersWallCornerLeft(47, 71));
 
 
-	const cracks = [entities.sewersWallCracks1, entities.sewersWallCracks2, entities.sewersWallCracks3, entities.sewersWallCracks4, entities.sewersWallCracks5, entities.sewersWallCracks6, entities.sewersWallBrick1, entities.sewersWallBrick2, entities.sewersWallBrick3, entities.sewersWallBrick4];
+	const cracks = [
+		entities.sewersWallCracks1, entities.sewersWallCracks2, entities.sewersWallCracks3,
+		entities.sewersWallCracks4, entities.sewersWallCracks5, entities.sewersWallCracks6,
+		entities.sewersWallBrick1, entities.sewersWallBrick2, entities.sewersWallBrick3,
+		entities.sewersWallBrick4
+	];
 
 	function wallcracks(x: number, y: number) {
 		const ran1 = random(0, 9, false);

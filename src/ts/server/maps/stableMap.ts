@@ -2,7 +2,9 @@ import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators, createDrinkingFountain, createKuler, createVendingMachine, mainMinimapMap } from './utils/mapUtils';
+import {
+	addSpawnPointIndicators, createDrinkingFountain, createKuler, createVendingMachine
+} from './utils/mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { TileType, ServerFlags } from '../../common/interfaces/interfaces';
 import { hasFlag, sample } from '../../common/utils';
@@ -11,11 +13,14 @@ import * as entities from '../../common/entities';
 import { createCoolDownGive, createHoverVoid, createSignWithText } from '../controllerUtils';
 import * as ctrl from '../controllers';
 import { vendingMachineTradeItems } from '../tradeItems';
-import { createWarp, createWarpFromPoint, createWarpToPoint, linkWarp, Warp, WarpFrom, WarpTo } from '../../common/warp';
+import {
+	createWarp, createWarpFromPoint, createWarpToPoint, linkWarp, Warp, WarpFrom, WarpTo
+} from '../../common/warp';
 import { lStableElevator, lStableFloorName } from '../localization/langMaps';
 import { setFacingRight, setOverrideZ } from '../../common/entities/entityUtils';
 import { Season, Holiday, MapType } from '../../common/interfaces/commonInterfaces';
 import { unholdItem } from '../playerUtils';
+import { mainMinimapMap } from './utils/minimap';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'stable1.json'), 'utf8'));
 
@@ -127,7 +132,10 @@ export function updateStableMapSeason(world: World, map: ServerMap, season: Seas
 }
 
 export function createStableMap(world: World): ServerMap {
-	const map = createServerMap('stable', MapType.Stable, 7, 6, mainMinimapMap(15, 59), TileType.None, MapUsage.Public, world);
+	const map = createServerMap(
+		'stable', MapType.Stable, 7, 6, mainMinimapMap(15, 59, world.holiday), TileType.None,
+		MapUsage.Public, world
+	);
 
 	map.spawnArea = rect(27, 29, 3, 2);
 	map.tilesLocked = true;

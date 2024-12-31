@@ -110,7 +110,7 @@ import { PromptModalComponent } from '../../client/popups/prompt';
 import { SmartNumberInput } from './smart-number-input/smart-number-input';
 import { SupportLogos } from './support-logos/support-logos';
 import { GameMap } from './game-map/game-map';
-import { gameMapModal } from './game-map-modal/game-map-modal';
+import { GameMapModal } from './game-map-modal/game-map-modal';
 import { SoundEffectDirective } from './directives/UISound';
 
 const declarations = [
@@ -208,7 +208,7 @@ const declarations = [
 	WeaponActivator,
 	HealthBar,
 	GameMap,
-	gameMapModal,
+	GameMapModal,
 	Debugger,
 	Spoiler,
 	SmartNumberInput,

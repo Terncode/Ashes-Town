@@ -4,7 +4,8 @@ import { pathTo } from '../paths';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
 import {
-	addSpawnPointIndicators, generateTileIndicesAndCollidersAndWaterMap, removePonies, worldForTemplates, createRadroach, removeSeasonalObjects, mainMinimapMap, createAddToMap, cycleEntity
+	addSpawnPointIndicators, generateTileIndicesAndCollidersAndWaterMap, removePonies,
+	worldForTemplates, createRadroach, removeSeasonalObjects, createAddToMap, cycleEntity
 } from './utils/mapUtils';
 import { serverMapInstanceFromTemplate, createServerMap, copyMapTiles, deserializeMap } from '../serverMap';
 import { TileType, MapFlags, ServerFlags } from '../../common/interfaces/interfaces';
@@ -20,6 +21,7 @@ import { getNextToyOrExtra } from '../toysServer';
 import { Season, Holiday, MapType } from '../../common/interfaces/commonInterfaces';
 import { setOverrideZ } from '../../common/entities/entityUtils';
 import { isNight } from '../../common/timeUtils';
+import { mainMinimapMap } from './utils/minimap';
 
 const islandMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'island.json'), 'utf8'));
 
@@ -157,7 +159,10 @@ export function createIslandMap(world: World, instanced: boolean, template = fal
 
 	const map = (instanced && islandMapTemplate) ?
 		serverMapInstanceFromTemplate(islandMapTemplate) :
-		createServerMap('island', MapType.Island, 7, 7, mainMinimapMap(0, 95), TileType.Water, instanced ? MapUsage.Party : MapUsage.Public, world);
+		createServerMap(
+			'island', MapType.Island, 7, 7, mainMinimapMap(0, 95, world.holiday), TileType.Water,
+			instanced ? MapUsage.Party : MapUsage.Public, world
+		);
 
 	map.usage = instanced ? MapUsage.Party : MapUsage.Public;
 	map.spawnArea = rect(38.6875, 35.875, 1.5, 0.5);

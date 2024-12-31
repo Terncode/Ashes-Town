@@ -1517,6 +1517,11 @@ export interface MinimapDetails {
 	points?: MinimapPoint[]
 }
 
+export interface MinimapDetailsServer {
+	details: MinimapDetails,
+	reGen: (x: number | undefined, y: number | undefined, holiday: Holiday) => MinimapDetailsServer;
+}
+
 export interface WorldMap extends IMap<Region | undefined> {
 	type: MapType;
 	flags: MapFlags;

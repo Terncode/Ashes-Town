@@ -2,7 +2,7 @@ import * as entities from '../../common/entities';
 import { rect } from '../../common/rect';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators, mainMinimapMap } from './utils/mapUtils';
+import { addSpawnPointIndicators } from './utils/mapUtils';
 import { TileType, MapFlags, EntityState, WallType } from '../../common/interfaces/interfaces';
 import { createServerMap, setTile, MapData, saveMap, lockTile } from '../serverMap';
 import { WallController, LightController, UpdateController } from '../controllers';
@@ -10,6 +10,7 @@ import { resetRegionUpdates } from '../serverRegion';
 import { tileHeight } from '../../common/constants';
 import { getTile } from '../../common/tileUtils';
 import { MapType } from '../../common/interfaces/commonInterfaces';
+import { mainMinimapMap } from './utils/minimap';
 
 export let defaultHouseSave: MapData | undefined = undefined;
 export let emptyHouseSave: MapData | undefined = undefined;
@@ -18,7 +19,10 @@ const toolboxX = 2.125;
 const toolboxY = 15.41;
 
 export function createHouse2Map(world: World, _template = false): ServerMap {
-	const map = createServerMap('house2', MapType.House, 2, 2, mainMinimapMap(237, 27), TileType.Wood, MapUsage.Party, world);
+	const map = createServerMap(
+		'house2', MapType.House, 2, 2, mainMinimapMap(237, 27, world.holiday), TileType.Wood,
+		MapUsage.Party, world
+	);
 
 	if (getTile(map, 0, 0) !== TileType.None) {
 		for (let x = 0; x < map.width; x++) {

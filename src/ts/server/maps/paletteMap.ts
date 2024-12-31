@@ -7,11 +7,14 @@ import { allEntities } from '../api/account';
 import { createSign } from '../controllerUtils';
 import { MapUsage, ServerEntity } from '../serverInterfaces';
 import { setEntityName } from '../entityUtils';
-import { mainMinimapMap } from './utils/mapUtils';
 import { MapType } from '../../common/interfaces/commonInterfaces';
+import { mainMinimapMap } from './utils/minimap';
 
 export function createPaletteMap(world: World) {
-	const map = createServerMap('palette', MapType.None, 10, 10, mainMinimapMap(88, 144), TileType.Grass, MapUsage.Public, world);
+	const map = createServerMap(
+		'palette', MapType.None, 10, 10, mainMinimapMap(88, 144, world.holiday), TileType.Grass,
+		MapUsage.Public, world
+	);
 
 	map.spawnArea = rect(map.width / 2, map.height / 2, 0, 0);
 

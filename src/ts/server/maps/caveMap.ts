@@ -2,7 +2,9 @@ import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators, createAnimatedSkeleton, createBloatSprite, createPingPongGifts, mainMinimapMap } from './utils/mapUtils';
+import {
+	addSpawnPointIndicators, createAnimatedSkeleton, createBloatSprite, createPingPongGifts
+} from './utils/mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { TileType, ServerFlags, WallType } from '../../common/interfaces/interfaces';
 import { rect } from '../../common/rect';
@@ -23,6 +25,7 @@ import { killPlayer } from '../playerUtils';
 import { pingPongGiftsTradeItems } from '../tradeItems';
 import { Holiday, Season, MapType } from '../../common/interfaces/commonInterfaces';
 import { setOverrideZ } from '../../common/entities/entityUtils';
+import { mainMinimapMap } from './utils/minimap';
 //import { definedLocalization } from '../../client/gameUtils';
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'cave2.json'), 'utf8'));
 
@@ -129,7 +132,9 @@ export function updateCaveMapSeason(world: World, map: ServerMap, _season: Seaso
 }
 
 export function createCaveMap(world: World): ServerMap {
-	const map = createServerMap('cave', MapType.Cave, 7, 7, mainMinimapMap(15, 59), TileType.None, MapUsage.Public, world);
+	const map = createServerMap(
+		'cave', MapType.Cave, 7, 7, mainMinimapMap(15, 59, world.holiday), TileType.None, MapUsage.Public, world
+	);
 
 	map.spawnArea = rect(34.0625, 25.75, 2, 0.5);
 	map.tilesLocked = true;

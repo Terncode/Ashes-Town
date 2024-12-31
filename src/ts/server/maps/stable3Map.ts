@@ -2,7 +2,10 @@ import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { ServerMap, ServerEntity, MapUsage } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators, createAddToMap, createDrinkingFountain, createKuler, createStableDoor, createVendingMachine, mainMinimapMap, upscaleTiles } from './utils/mapUtils';
+import {
+	addSpawnPointIndicators, createAddToMap, createDrinkingFountain, createKuler,
+	createStableDoor, createVendingMachine, upscaleTiles
+} from './utils/mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { TileType, MessageType, ServerFlags } from '../../common/interfaces/interfaces';
 import { rect } from '../../common/rect';
@@ -21,6 +24,7 @@ import { empty, sample } from '../../common/utils';
 import { setFacingRight, setOverrideZ } from '../../common/entities/entityUtils';
 import { hasFlag } from '../../common/utils';
 import { Holiday, MapType, Season } from '../../common/interfaces/commonInterfaces';
+import { mainMinimapMap } from './utils/minimap';
 //import { setEntityAnimation, stopMoving } from '../entityUtils';
 //import { stableDoorAlarmAnimation } from '../../common/entities';
 
@@ -47,7 +51,10 @@ function removeSeasonalObjects(world: World, map: ServerMap) {
 }
 
 export function createStable3Map(world: World): ServerMap {
-	const map = createServerMap('stable3', MapType.Stable, 14, 15, mainMinimapMap(15, 59), TileType.None, MapUsage.Public, world);
+	const map = createServerMap(
+		'stable3', MapType.Stable, 14, 15, mainMinimapMap(15, 59, world.holiday), TileType.None,
+		MapUsage.Public, world
+	);
 
 	map.spawnArea = rect(50, 57, 3, 3);
 	map.tilesLocked = true;

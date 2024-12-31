@@ -2,7 +2,7 @@ import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { ServerMap, MapUsage } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators, createAddToMap, mainMinimapMap } from './utils/mapUtils';
+import { addSpawnPointIndicators, createAddToMap } from './utils/mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { UpdateController, WallController } from '../controllers';
 import { TileType, WallType } from '../../common/interfaces/interfaces';
@@ -11,11 +11,15 @@ import * as entities from '../../common/entities';
 import { MapType } from '../../common/interfaces/commonInterfaces';
 import { setFacingRight, setOverrideZ } from '../../common/entities/entityUtils';
 import { createHoverVoid } from '../controllerUtils';
+import { mainMinimapMap } from './utils/minimap';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'motelRoomRight.json'), 'utf8'));
 
 export function createMotelRoom2Map(world: World): ServerMap {
-	const map = createServerMap('motelRoom2', MapType.Interior, 3, 3, mainMinimapMap(307, 36), TileType.None, MapUsage.Public, world);
+	const map = createServerMap(
+		'motelRoom2', MapType.Interior, 3, 3, mainMinimapMap(307, 36, world.holiday), TileType.None,
+		MapUsage.Public, world
+	);
 
 	const { addScreen, addWorld: add } = createAddToMap(world, map);
 

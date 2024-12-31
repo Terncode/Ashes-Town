@@ -3,7 +3,7 @@ import { pathTo } from '../paths';
 //import { sample } from 'lodash';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators, mainMinimapMap } from './utils/mapUtils';
+import { addSpawnPointIndicators } from './utils/mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { TileType, WallType } from '../../common/interfaces/interfaces';
 import { rect } from '../../common/rect';
@@ -12,6 +12,7 @@ import { createHoverVoid, createSignWithText } from '../controllerUtils';
 import { WallController } from '../controllers';
 import { setFacingRight, setOverrideZ } from '../../common/entities/entityUtils';
 import { MapType } from '../../common/interfaces/commonInterfaces';
+import { mainMinimapMap } from './utils/minimap';
 //import { give } from '../controllerUtils';
 //import { give, createSign } from '../controllerUtils';
 //import { holdItem, unholdItem } from '../playerUtils';
@@ -19,7 +20,10 @@ import { MapType } from '../../common/interfaces/commonInterfaces';
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'shelter1.json'), 'utf8'));
 
 export function createShelter1(world: World): ServerMap {
-	const map = createServerMap('shelter1', MapType.Stable, 3, 2, mainMinimapMap(268, 2), TileType.None, MapUsage.Public, world);
+	const map = createServerMap(
+		'shelter1', MapType.Stable, 3, 2, mainMinimapMap(268, 2, world.holiday), TileType.None,
+		MapUsage.Public, world
+	);
 
 	map.spawnArea = rect(7.09375, 5, 1, 1);
 	map.tilesLocked = true;

@@ -1,12 +1,15 @@
 import { ClientExtensions } from 'ag-sockets';
 
 import {
-	Entity, ServerFlags, AccountSettings, NotificationFlags, Expression, Camera, SayData, Region, TileUpdate,
-	Rect, IMap, TileType, MapState, UpdateFlags, Action, EntityOrPonyOptions, EntityPlayerState, MapFlags,
-	HistoryActionResult, WallType, Point, Pony, CreateEntityMethod, RoleState, Trade, InventoryObject, PonyOptions, NPCOptions, MinimapDetails
+	Entity, ServerFlags, AccountSettings, NotificationFlags, Expression, Camera, SayData, Region,
+	TileUpdate,	Rect, IMap, TileType, MapState, UpdateFlags, Action, EntityOrPonyOptions,
+	EntityPlayerState, MapFlags, HistoryActionResult, WallType, Point, Pony, CreateEntityMethod,
+	RoleState, Trade, InventoryObject, PonyOptions, NPCOptions,	MinimapDetailsServer
 } from '../common/interfaces/interfaces';
 import { ID, UpdateAccount } from './db';
-import { AuditLogAction, CharacterState, MapId, Suspicious } from '../common/interfaces/adminInterfaces';
+import {
+	AuditLogAction, CharacterState, MapId, Suspicious
+} from '../common/interfaces/adminInterfaces';
 import { MapUndo } from './playerUtils';
 import { World } from './world';
 import { DefinedLocalization, Language } from '../common/localization';
@@ -150,7 +153,7 @@ export const enum MapEditedState {
 
 export interface ServerMap extends IMap<ServerRegion> {
 	id: MapId;
-	minimap: MinimapDetails;
+	minimap: MinimapDetailsServer;
 	usage: MapUsage;
 	flags: MapFlags;
 	readonly world: World;

@@ -2,7 +2,7 @@ import { writeFileAsync, readFileAsync, writeFileSync } from 'fs';
 import { fromByteArray } from 'base64-js';
 import {
 	TileType, MapInfo, MapState, defaultMapState, Rect, ServerFlags, EntityFlags, MapFlags,
-	EntityState, WallType, EntityOrPonyOptions, WorldMapFileData, MinimapDetails
+	EntityState, WallType, EntityOrPonyOptions, WorldMapFileData, MinimapDetailsServer
 } from '../common/interfaces/interfaces';
 import { distanceSquaredXY, containsPoint, hasFlag, removeItem, bruteUniqueName, includes } from '../common/utils';
 import { POSITION_MAX } from '../common/movementUtils';
@@ -72,8 +72,10 @@ export interface MapSaveOptions {
 	saveWalls?: boolean;
 }
 
+// TODO: convert this into class
 export function createServerMap(
-	id: MapId, type: MapType, regionsX: number, regionsY: number, minimap: MinimapDetails, defaultTile = TileType.None, usage = MapUsage.Public, world: World,
+	id: MapId, type: MapType, regionsX: number, regionsY: number, minimap: MinimapDetailsServer,
+	defaultTile = TileType.None, usage = MapUsage.Public, world: World,
 	initRegions = true
 ): ServerMap {
 	const width = regionsX * REGION_SIZE;
@@ -87,15 +89,12 @@ export function createServerMap(
 		throw new Error('Invalid map parameters');
 	}
 
-
 	const serverMap: ServerMap = {
-		world,
-		minimap,
-		id, usage, type, flags: MapFlags.None, width, height, state, __regions: regions, regionsX, regionsY, defaultTile, spawnArea,
-		lockedTiles, spawns: new Map(), respawns: [], instance: undefined, lastUsed: Date.now(), controllers: [],
-		dontUpdateTilesAndColliders: false, tilesLocked: false,
-		editingLocked: false, clientCount: 0, editableWallLimits: 0,
-
+		world, minimap, id, usage, type, flags: MapFlags.None, width, height, state,
+		__regions: regions, regionsX, regionsY, defaultTile, spawnArea, lockedTiles,
+		spawns: new Map(), respawns: [], instance: undefined, lastUsed: Date.now(), controllers: [],
+		dontUpdateTilesAndColliders: false, tilesLocked: false, editingLocked: false,
+		clientCount: 0, editableWallLimits: 0,
 		hasHouse: false, tileChangeRange: 0, editableEntitiesCount: 0, editableObjectLimits: 0};
 
 	if (initRegions) {
@@ -119,8 +118,8 @@ export function serverMapInstanceFromTemplate(map: ServerMap): ServerMap {
 		id, usage, type, flags, width, height, state: { ...state }, world,
 		__regions: map.__regions.map(cloneServerRegion),
 		regionsX, regionsY, defaultTile, spawnArea,
-		lockedTiles, spawns: new Map(), respawns: [], instance: undefined, lastUsed: Date.now(), controllers: [],
-		dontUpdateTilesAndColliders: true, tilesLocked: map.tilesLocked,
+		lockedTiles, spawns: new Map(), respawns: [], instance: undefined, lastUsed: Date.now(),
+		controllers: [], dontUpdateTilesAndColliders: true, tilesLocked: map.tilesLocked,
 		editingLocked: false, hasHouse: false, tileChangeRange: 0, editableEntitiesCount: 0,
 		editableObjectLimits: 0, clientCount: 0,
 	};
@@ -146,7 +145,7 @@ export function getMapInfo(map: ServerMap): MapInfo {
 		defaultTile: map.defaultTile,
 		editableArea: map.editableArea,
 		tileChangeRange: map.tileChangeRange,
-		minimap: map.minimap,
+		minimap: map.minimap.details,
 	};
 }
 

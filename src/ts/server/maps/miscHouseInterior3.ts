@@ -3,7 +3,7 @@ import { pathTo } from '../paths';
 //import { sample } from 'lodash';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators, mainMinimapMap } from './utils/mapUtils';
+import { addSpawnPointIndicators } from './utils/mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { WallController } from '../controllers';
 import { TileType, WallType, ServerFlags } from '../../common/interfaces/interfaces';
@@ -16,6 +16,7 @@ import { hasFlag, random } from '../../common/utils';
 import { Holiday, MapType, Season } from '../../common/interfaces/commonInterfaces';
 import { createCoolDownGive } from '../controllerUtils';
 import { setFacingRight, setOverrideZ } from '../../common/entities/entityUtils';
+import { mainMinimapMap } from './utils/minimap';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'mischouseinterior3.json'), 'utf8'));
 
@@ -59,7 +60,10 @@ function updateMisc3MapSeason(world: World, map: ServerMap, season: Season, holi
 }
 
 export function createHouseInterior3(world: World): ServerMap {
-	const map = createServerMap('mischouseinterior3', MapType.House, 2, 2, mainMinimapMap(91, 109), TileType.None, MapUsage.Public, world);
+	const map = createServerMap(
+		'mischouseinterior3', MapType.House, 2, 2, mainMinimapMap(91, 109, world.holiday),
+		TileType.None, MapUsage.Public, world
+	);
 
 	map.spawnArea = rect(4.25, 11, 1.5, 1);
 	map.tilesLocked = true;

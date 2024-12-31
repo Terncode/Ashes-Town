@@ -2,7 +2,7 @@ import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { ServerMap, MapUsage } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators, createAddToMap, mainMinimapMap } from './utils/mapUtils';
+import { addSpawnPointIndicators, createAddToMap } from './utils/mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { UpdateController, WallController } from '../controllers';
 import { TileType, WallType } from '../../common/interfaces/interfaces';
@@ -13,11 +13,15 @@ import { sample } from '../../common/utils';
 import { MapType } from '../../common/interfaces/commonInterfaces';
 import { createCoolDownGive } from '../controllerUtils';
 import { unholdItem } from '../playerUtils';
+import { mainMinimapMap } from './utils/minimap';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'motel.json'), 'utf8'));
 
 export function createMotelMap(world: World): ServerMap {
-	const map = createServerMap('motel', MapType.Interior, 8, 5, mainMinimapMap(307, 36), TileType.Grass, MapUsage.Public, world);
+	const map = createServerMap(
+		'motel', MapType.Interior, 8, 5, mainMinimapMap(307, 36, world.holiday), TileType.Grass,
+		MapUsage.Public, world
+	);
 
 	map.spawnArea = rect(30, 19, 0.5, 0.5);
 	map.tilesLocked = true;

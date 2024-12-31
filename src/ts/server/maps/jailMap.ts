@@ -2,7 +2,7 @@ import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators, createAddToMap, createKuler, mainMinimapMap } from './utils/mapUtils';
+import { addSpawnPointIndicators, createAddToMap, createKuler } from './utils/mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { UpdateController, WallController } from '../controllers';
 import { ServerFlags, TileType, WallType } from '../../common/interfaces/interfaces';
@@ -15,6 +15,7 @@ import { Holiday, MapType, Season } from '../../common/interfaces/commonInterfac
 import { placeInRow } from '../mapBuildings';
 import { createCoolDownGive } from '../controllerUtils';
 import { unholdItem } from '../playerUtils';
+import { mainMinimapMap } from './utils/minimap';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'jail.json'), 'utf8'));
 function removeSeasonalObjects(world: World, map: ServerMap) {
@@ -36,7 +37,10 @@ function removeSeasonalObjects(world: World, map: ServerMap) {
 	}
 }
 export function createJailMap(world: World): ServerMap {
-	const map = createServerMap('jail', MapType.Interior, 4, 3, mainMinimapMap(307, 36), TileType.None, MapUsage.Public, world);
+	const map = createServerMap(
+		'jail', MapType.Interior, 4, 3, mainMinimapMap(307, 36, world.holiday), TileType.None,
+		MapUsage.Public, world
+	);
 
 	map.spawnArea = rect(6, 21.5, 3, 0.5);
 	map.tilesLocked = true;

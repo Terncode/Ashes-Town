@@ -250,6 +250,9 @@ export class World {
 			if (map.updateMap) {
 				map.updateMap(this, map, season, holiday);
 			}
+			map.minimap = map.minimap.reGen(
+				map.minimap.details.enforcePoint?.x, map.minimap.details.enforcePoint?.y, holiday
+			);
 		}
 	}
 	private updateWorldState(instant = false) {

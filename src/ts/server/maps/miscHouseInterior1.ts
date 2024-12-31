@@ -2,18 +2,22 @@ import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { ServerMap, MapUsage, ServerEntity } from '../serverInterfaces';
 import { World, goToMap } from '../world';
-import { addSpawnPointIndicators, mainMinimapMap } from './utils/mapUtils';
+import { addSpawnPointIndicators } from './utils/mapUtils';
 import { createServerMap, deserializeMap } from '../serverMap';
 import { WallController, LightController, UpdateController } from '../controllers';
 import { TileType, WallType } from '../../common/interfaces/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import { MapType } from '../../common/interfaces/commonInterfaces';
+import { mainMinimapMap } from './utils/minimap';
 
 const mapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'mischouse1.json'), 'utf8'));
 
 export function createHouseInterior1(world: World): ServerMap {
-	const map = createServerMap('mischouseinterior1', MapType.House, 2, 2, mainMinimapMap(88, 144), TileType.None, MapUsage.Public, world);
+	const map = createServerMap(
+		'mischouseinterior1', MapType.House, 2, 2, mainMinimapMap(88, 144, world.holiday),
+		TileType.None, MapUsage.Public, world
+	);
 
 	map.spawnArea = rect(12, 11.25, 2, 1);
 	map.tilesLocked = true;

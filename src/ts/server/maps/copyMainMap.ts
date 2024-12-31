@@ -2,12 +2,16 @@ import * as fs from 'fs';
 import { pathTo } from '../paths';
 import { World, goToMap } from '../world';
 import { createServerMap, deserializeMap, snapshotTiles, setTile } from '../serverMap';
-import { TileType, WallType, MessageType, ServerFlags, MapFlags, LeaveReason, EntityFlags,
-	EntityState, Point, TradeType, UpdateFlags, ExpressionExtra, Eye, Iris, Muzzle, PlayerTradeIntractableInterface, Rect } from '../../common/interfaces/interfaces';
+import {
+	TileType, WallType, MessageType, ServerFlags, MapFlags, LeaveReason, EntityFlags,
+	EntityState, Point, TradeType, UpdateFlags, ExpressionExtra, Eye, Iris, Muzzle,
+	PlayerTradeIntractableInterface, Rect
+} from '../../common/interfaces/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
-	addSpawnPointIndicators, createDogBright, createLandmine, convertToKillable, mainMinimapMap, createAddToMap, createBoomgate
+	addSpawnPointIndicators, createDogBright, createLandmine, convertToKillable, createAddToMap,
+	createBoomgate
 } from './utils/mapUtils';
 import {
 	cargoVOpen,
@@ -17,14 +21,21 @@ import {
 	createSign, createSignWithText, /*createAddLight,*/
 	/*boopLight, createBoxOfLanterns,*/ giveBypassTrade, give
 } from '../controllerUtils';
-import { ServerEntity, IClient, ServerMap, NPC, EntityUpdateBase, MapUsage } from '../serverInterfaces';
+import {
+	ServerEntity, IClient, ServerMap, NPC, EntityUpdateBase, MapUsage
+} from '../serverInterfaces';
 import { logger } from '../logger';
-import { getEntityTypeName, /*GhostAnimation,*/ DogDarkAnimation, knife, pony } from '../../common/entities';
+import {
+	getEntityTypeName, /*GhostAnimation,*/ DogDarkAnimation, knife, pony
+} from '../../common/entities';
 import { holdItem, teleportTo, unholdItem } from '../playerUtils';
 import { cloneDeep, hasFlag, point, random, randomBoolean, /*sample*/ } from '../../common/utils';
 import { saySystem, sayToAll, sayToClientTest } from '../chat';
 import { MINUTE, SECOND } from '../../common/constants';
-import { setEntityName, setEntityAnimation, updateEntityState, updateEntityVelocity, pushUpdateEntity, pushUpdateEntityToClient, updateEntity } from '../entityUtils';
+import {
+	setEntityName, setEntityAnimation, updateEntityState, updateEntityVelocity, pushUpdateEntity,
+	pushUpdateEntityToClient, updateEntity
+} from '../entityUtils';
 //import { toWorldX } from '../../common/positionUtils';
 import { deserializeTilesFromString } from '../../common/compress';
 import * as ctrl from '../controllers';
@@ -35,7 +46,9 @@ import { WallController } from '../controllers';
 import { createTrade, openClientTrade } from '../trade';
 import { allTrades } from '../tradeItems';
 import { setInterval, setTimeout } from 'timers';
-import { compressPony, compressPonyString, decompressPony, decompressPonyString } from '../../common/compressPony';
+import {
+	compressPony, compressPonyString, decompressPony, decompressPonyString
+} from '../../common/compressPony';
 import { SeededMath } from '../seededMath';
 import { DEFINED_RANDOM_SEED } from '../../generated/seededRandom';
 
@@ -43,11 +56,15 @@ import * as inv from '../../common/inventory';
 import { createTestHealthNPC } from '../npc/npcUtils/healthTestAi';
 import { createDummyAI } from '../npc/npcUtils/dummyAI';
 import { createFollowNpc } from '../npc/npcUtils/followAI';
-import { encodeIntractableInterface, INTERACTION_CLOSE } from '../../common/encoders/interactableEncoder';
+import {
+	encodeIntractableInterface, INTERACTION_CLOSE
+} from '../../common/encoders/interactableEncoder';
 import { createNpc } from '../npc/npcUtils/npcUtils';
 import { decodeIntractableInterface } from '../../common/encoders/interactableDecoder';
 import { wpnMeleeSledgehammer } from '../../common/weapons';
-import { AutoChaserBehavior, AutoSpawnable, DeadlyChaseNPCAutoSpawnable } from '../npc/npcUtils/deadlyChaseNPCAutoSpawnable';
+import {
+	AutoChaserBehavior, AutoSpawnable, DeadlyChaseNPCAutoSpawnable
+} from '../npc/npcUtils/deadlyChaseNPCAutoSpawnable';
 import * as weapons from '../../common/weapons';
 import { GiantProperties, GiantAI } from '../npc/npcUtils/giantAI';
 import { ChaserBehavior } from '../npc/npcUtils/deadlyChaseNPCCore';
@@ -55,9 +72,13 @@ import { createRewardWithGifts } from '../npc/npcUtils/giftReward';
 import { createPickableInteraction, devMeleeWeapons } from '../pickableIntractable';
 import { lMechanicTraderMessage } from '../localization/langMaps';
 import { setFacingRight, setOverrideZ, setPonyState } from '../../common/entities/entityUtils';
-import { invWhiskey, invVodka, invMRE, invBanana, invApple, invPear, invMango, invMuffin, invLime, invCarrot, invLemon, invPizzaSpoiled, invMedicineCarex } from '../../common/inventory';
+import {
+	invWhiskey, invVodka, invMRE, invBanana, invApple, invPear, invMango, invMuffin, invLime,
+	invCarrot, invLemon, invPizzaSpoiled, invMedicineCarex
+} from '../../common/inventory';
 import { PathFinder } from '../npc/npcUtils/pathFinder';
 import { Season, Holiday, MapType } from '../../common/interfaces/commonInterfaces';
+import { mainMinimapMap } from './utils/minimap';
 
 const copyMainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'copy3.json'), 'utf8'));
 const mainMapTiles = deserializeTilesFromString(copyMainMapData.tiles);
@@ -564,7 +585,7 @@ function addSeasonalObjects(world: World, map: ServerMap, holiday: Holiday) {
 
 	const wallController = new WallController(world, map);
 	map.controllers.push(wallController);
-	wallController.top = 6 && 36;
+	wallController.top = 6;
 
 	if (wallController.toggleWall) {
 		for (let x = 5; x < 9; x++) {
@@ -813,7 +834,10 @@ function updateCopyMainMapSeason(world: World, map: ServerMap, season: Season, h
 }
 
 export function createCopyMainMap(world: World): ServerMap {
-	const map = createServerMap('secondmap', MapType.None, 25, 20, mainMinimapMap(114, 98), TileType.Grass, MapUsage.Public, world);
+	const map = createServerMap(
+		'secondmap', MapType.None, 25, 20, mainMinimapMap(114, 98, world.holiday), TileType.Grass,
+		MapUsage.Public, world
+	);
 
 	map.flags |= MapFlags.EdibleGrass | MapFlags.EnableMelee;
 
