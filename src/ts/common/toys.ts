@@ -122,8 +122,8 @@ export const toyBomb = createToy('toybomb', /*DefLang*/{ default: 'Bomb', ru: ''
 export const toyMeat = createToy('toymeat', /*DefLang*/{ default: 'Meat', ru: ''});
 export const toySpritebot = createToy('toyspritebot', /*DefLang*/{ default: 'Spritebot', ru: ''});
 
-export const toyBloatsprite0 = createToy('toybloatpsrite0', /*DefLang*/{ default: 'Bloatpsrite', ru: ''});
-export const toyBloatsprite1 = createToy('toybloatsprite1', /*DefLang*/{ default: 'Bloatpsrite (Alt)', ru: ''});
+export const toyBloatsprite0 = createToy('toybloatpsrite0', /*DefLang*/{ default: 'Bloatsprite', ru: ''});
+export const toyBloatsprite1 = createToy('toybloatsprite1', /*DefLang*/{ default: 'Bloatsprite (Alt)', ru: ''});
 
 localeCache.clear();
 
