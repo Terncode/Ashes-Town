@@ -68,66 +68,47 @@ export const giftMedium4 = doodad(n('giftMedium4'), sprites.gift$giftsize_medium
 
 // gift piles
 
-export const giftPileSign = doodad(n('giftpile-sign'), sprites.gift$giftpile_sign, 47, 39, 0,
-	mixColliderRounded(-44, -21, 89, 55, 7));
-export const giftPileTree = doodad(n('giftpile-tree'), sprites.gift$giftpile_tree, 42, 21, 0,
-	mixColliderRounded(-41, -12, 83, 28, 7));
-export const giftPilePine = doodad(n('giftpile-pine'), sprites.gift$giftpile_pine, 56, 24, 0,
-	mixColliderRounded(-51, -19, 102, 40, 7));
+export const giftPileSign = doodad(n('giftpile-sign'), sprites.gift$giftpile_sign, 47, 39, 0, mixColliderRounded(-44, -21, 89, 55, 7));
+export const giftPileTree = doodad(n('giftpile-tree'), sprites.gift$giftpile_tree, 42, 21, 0, mixColliderRounded(-41, -12, 83, 28, 7));
+export const giftPilePine = doodad(n('giftpile-pine'), sprites.gift$giftpile_pine, 56, 24, 0, mixColliderRounded(-51, -19, 102, 40, 7));
 
-export const giftPile1 = doodad(n('giftpile-1'), sprites.gift$giftpile_1, 28, 26, 0,
-	mixColliderRect(-28, -9, 57, 33));
-export const giftPile2 = doodad(n('giftpile-2'), sprites.gift$giftpile_2, 30, 27, 0,
-	mixColliderRect(-28, -10, 57, 35));
-export const giftPile3 = doodad(n('giftpile-3'), sprites.gift$giftpile_3, 29, 23, 0,
-	mixColliderRect(-28, -9, 57, 31));
-export const giftPile4 = doodad(n('giftpile-4'), sprites.gift$giftpile_4, 26, 16, 0,
-	mixColliderRect(-25, -6, 51, 24));
-export const giftPile5 = doodad(n('giftpile-5'), sprites.gift$giftpile_5, 20, 20, 0,
-	mixColliderRect(-19, -7, 40, 25));
-export const giftPile6 = doodad(n('giftpile-6'), sprites.gift$giftpile_6, 19, 23, 0,
-	mixColliderRect(-19, -9, 38, 30));
+export const giftPile1 = doodad(n('giftpile-1'), sprites.gift$giftpile_1, 28, 26, 0, mixColliderRect(-28, -9, 57, 33));
+export const giftPile2 = doodad(n('giftpile-2'), sprites.gift$giftpile_2, 30, 27, 0, mixColliderRect(-28, -10, 57, 35));
+export const giftPile3 = doodad(n('giftpile-3'), sprites.gift$giftpile_3, 29, 23, 0, mixColliderRect(-28, -9, 57, 31));
+export const giftPile4 = doodad(n('giftpile-4'), sprites.gift$giftpile_4, 26, 16, 0, mixColliderRect(-25, -6, 51, 24));
+export const giftPile5 = doodad(n('giftpile-5'), sprites.gift$giftpile_5, 20, 20, 0, mixColliderRect(-19, -7, 40, 25));
+export const giftPile6 = doodad(n('giftpile-6'), sprites.gift$giftpile_6, 19, 23, 0, mixColliderRect(-19, -9, 38, 30));
 
 //Big gifts
-export const giftBig1 = doodad(n('giftBig1'), sprites.gift$giftpile_gift1, 12, 17, 0,
-	mixColliderRounded(-17, -3, 37, 18, 3));
+export const giftBig1 = doodad(n('giftBig1'), sprites.gift$giftpile_gift1, 12, 17, 0, mixColliderRounded(-17, -3, 37, 18, 3));
 export const giftBig1NoCol = doodad(n('giftBig1NoCol'), sprites.gift$giftpile_gift1, 12, 17, 0);
 
-export const giftBig2 = doodad(n('giftBig2'), sprites.gift$giftsize_big, 12, 20, 0,
-	mixColliderRounded(-18, -3, 37, 12, 4));
+export const giftBig2 = doodad(n('giftBig2'), sprites.gift$giftsize_big, 12, 20, 0, mixColliderRounded(-18, -3, 37, 12, 4));
 export const giftBig3NoCol = doodad(n('giftBig3NoCol'), sprites.gift$giftsize_big, 12, 20, 0);
 
-export const giftBig3 = doodad(n('giftBig3'), sprites.gift$giftsize_big, 12, 20, 1,
-	mixColliderRounded(-18, -3, 37, 12, 4));
+export const giftBig3 = doodad(n('giftBig3'), sprites.gift$giftsize_big, 12, 20, 1, mixColliderRounded(-18, -3, 37, 12, 4));
 export const giftBig4NoCol = doodad(n('giftBig4NoCol'), sprites.gift$giftsize_big, 12, 20, 1);
 
-export const giftBig4 = doodad(n('giftBig4'), sprites.gift$giftsize_big, 12, 20, 2,
-	mixColliderRounded(-18, -3, 37, 12, 4));
+export const giftBig4 = doodad(n('giftBig4'), sprites.gift$giftsize_big, 12, 20, 2, mixColliderRounded(-18, -3, 37, 12, 4));
 export const giftBig5NoCol = doodad(n('giftBig5NoCol'), sprites.gift$giftsize_big, 12, 20, 2);
 
-export const giftBig5 = doodad(n('giftBig5'), sprites.gift$giftsize_big, 12, 20, 3,
-	mixColliderRounded(-18, -3, 37, 12, 4));
+export const giftBig5 = doodad(n('giftBig5'), sprites.gift$giftsize_big, 12, 20, 3, mixColliderRounded(-18, -3, 37, 12, 4));
 export const giftBig6NoCol = doodad(n('giftBig6NoCol'), sprites.gift$giftsize_big, 12, 20, 3);
 
 //Low gifts
-export const giftLow = doodad(n('giftLow'), sprites.gift$giftpile_gift2, 12, 20, 0,
-	mixColliderRounded(-18, -3, 37, 12, 4));
+export const giftLow = doodad(n('giftLow'), sprites.gift$giftpile_gift2, 12, 20, 0, mixColliderRounded(-18, -3, 37, 12, 4));
 export const giftLowNoCol = doodad(n('giftLowNoCol'), sprites.gift$giftpile_gift2, 12, 20, 0);
 
-export const giftLow2 = doodad(n('giftLow2'), sprites.gift$giftsize_low, 12, 16, 0,
-	mixColliderRounded(-18, -3, 37, 12, 4));
+export const giftLow2 = doodad(n('giftLow2'), sprites.gift$giftsize_low, 12, 16, 0, mixColliderRounded(-18, -3, 37, 12, 4));
 export const giftLow2NoCol = doodad(n('giftLow2NoCol'), sprites.gift$giftsize_low, 12, 20, 0);
 
-export const giftLow3 = doodad(n('giftLow3'), sprites.gift$giftsize_low, 12, 16, 1,
-	mixColliderRounded(-18, -3, 37, 12, 4));
+export const giftLow3 = doodad(n('giftLow3'), sprites.gift$giftsize_low, 12, 16, 1, mixColliderRounded(-18, -3, 37, 12, 4));
 export const giftLow3NoCol = doodad(n('giftLow3NoCol'), sprites.gift$giftsize_low, 12, 20, 1);
 
-export const giftLow4 = doodad(n('giftLow4'), sprites.gift$giftsize_low, 12, 16, 2,
-	mixColliderRounded(-18, -3, 37, 12, 4));
+export const giftLow4 = doodad(n('giftLow4'), sprites.gift$giftsize_low, 12, 16, 2, mixColliderRounded(-18, -3, 37, 12, 4));
 export const giftLow4NoCol = doodad(n('giftLow4NoCol'), sprites.gift$giftsize_low, 12, 20, 2);
 
-export const giftLow5 = doodad(n('giftLow5'), sprites.gift$giftsize_low, 12, 16, 3,
-	mixColliderRounded(-18, -3, 37, 12, 4));
+export const giftLow5 = doodad(n('giftLow5'), sprites.gift$giftsize_low, 12, 16, 3, mixColliderRounded(-18, -3, 37, 12, 4));
 export const giftLow5NoCol = doodad(n('giftLow5NoCol'), sprites.gift$giftsize_low, 12, 20, 3);
 
 //Long gifts
@@ -137,11 +118,11 @@ export const giftLong3 = doodad(n('giftLong3'), sprites.gift$giftsize_long, 12, 
 export const giftLong4 = doodad(n('giftLong4'), sprites.gift$giftsize_long, 12, 15, 3, giftCol3);
 
 //Ruined gifts
-export const giftPileRuined = doodad(n('giftPileRuined'), sprites.gift$ruinedgift_pile, 21, 18, 0);
-export const giftPileRuined2 = doodad(n('giftPileRuined2'), sprites.gift$ruinedgift_pile2, 31, 18, 0);
-export const giftPileRuined3 = doodad(n('giftPileRuined3'), sprites.gift$ruinedgift_pile3, 37, 18, 0);
-export const giftPileRuined4 = doodad(n('giftPileRuined4'), sprites.gift$ruinedgift_pile4, 39, 20, 0);
-export const giftPileRuined5 = doodad(n('giftPileRuined5'), sprites.gift$ruinedgift_pile5, 58, 25, 0);
+export const giftPileRuined = doodad(n('giftPileRuined'), sprites.gift$ruinedgift_pile, 21, 18, 0, mixColliderRect(-19, -7, 40, 25));
+export const giftPileRuined2 = doodad(n('giftPileRuined2'), sprites.gift$ruinedgift_pile2, 31, 18, 0, mixColliderRect(-25, -6, 51, 24));
+export const giftPileRuined3 = doodad(n('giftPileRuined3'), sprites.gift$ruinedgift_pile3, 37, 18, 0, mixColliderRect(-40, -6, 80, 24));
+export const giftPileRuined4 = doodad(n('giftPileRuined4'), sprites.gift$ruinedgift_pile4, 39, 20, 0, mixColliderRect(-40, -9, 80, 31));
+export const giftPileRuined5 = doodad(n('giftPileRuined5'), sprites.gift$ruinedgift_pile5, 58, 25, 0, mixColliderRounded(-60, -13, 120, 40, 7));
 
 export const giftSmashed = doodad(n('giftSmashed'), sprites.gift$ruinedgift_smashed, 15, 13, 0, giftCol5);
 export const giftSmashed2 = doodad(n('giftSmashed2'), sprites.gift$ruinedgift_smashed, 15, 13, 1, giftCol5);
@@ -209,10 +190,10 @@ export const giftFilling2 = doodad(n('giftFilling2'), sprites.giftboxPlain$filli
 export const giftFilling3 = doodad(n('giftFilling3'), sprites.giftboxPlain$filling_3, 7, 1, 0);
 
 //Plain gift piles
-export const giftPilePlain = doodad(n('giftPilePlain'), sprites.giftboxPlain$giftpile_1, 17, 15, 0);
-export const giftPilePlain2 = doodad(n('giftPilePlain2'), sprites.giftboxPlain$giftpile_2, 21, 18, 0);
-export const giftPilePlain3 = doodad(n('giftPilePlain3'), sprites.giftboxPlain$giftpile_3, 29, 15, 0);
-export const giftPilePlain4 = doodad(n('giftPilePlain4'), sprites.giftboxPlain$giftpile_4, 40, 17, 0);
-export const giftPilePlain5 = doodad(n('giftPilePlain5'), sprites.giftboxPlain$giftpile_5, 47, 30, 0);
+export const giftPilePlain = doodad(n('giftPilePlain'), sprites.giftboxPlain$giftpile_1, 17, 15, 0, mixColliderRect(-19, -7, 40, 25));
+export const giftPilePlain2 = doodad(n('giftPilePlain2'), sprites.giftboxPlain$giftpile_2, 21, 18, 0, mixColliderRect(-22, -5, 44, 27));
+export const giftPilePlain3 = doodad(n('giftPilePlain3'), sprites.giftboxPlain$giftpile_3, 29, 15, 0, mixColliderRect(-30, -6, 60, 24));
+export const giftPilePlain4 = doodad(n('giftPilePlain4'), sprites.giftboxPlain$giftpile_4, 40, 17, 0, mixColliderRect(-40, -6, 80, 24));
+export const giftPilePlain5 = doodad(n('giftPilePlain5'), sprites.giftboxPlain$giftpile_5, 47, 30, 0, mixColliderRounded(-51, -14, 102, 30, 7));
 
 
