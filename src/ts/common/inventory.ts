@@ -1679,7 +1679,7 @@ export const invBandagesDirty = describeInventoryItem('bandages_dirty', { defaul
 
 // previous state counters
 //toys
-export const invGift = describeInventoryItem('gift', { default: '🎄 Gift (Toy)', ru: '🎄 Подарок'}, {
+export const invGift = describeInventoryItem('gift', { default: '🎄 Gift (Toy)', ru: '🎄 Подарок (игрушка)'}, {
 	holdableType: [entities.gift1Held.type],
 	description: { default: 'Toy accessory' + newline +  localeInteractive, ru: 'Игрушка на голову' + newline +  localeInteractiveRU },
 	invAction: InvAction.Hold,
@@ -1690,7 +1690,7 @@ export const invGift = describeInventoryItem('gift', { default: '🎄 Gift (Toy)
 	}
 });
 //weapons
-export const invGiftWeapons = describeInventoryItem('gift-weapons', { default: '🎄 Gift (Weapon)', ru: '🎄 Подарок'}, {
+export const invGiftWeapons = describeInventoryItem('gift-weapons', { default: '🎄 Gift (Weapon)', ru: '🎄 Подарок (оружие)'}, {
 	holdableType: [entities.gift3Held.type],
 	description: { default: 'Festive weapon' + newline +  localeInteractive, ru: 'Праздничное оружие' + newline +  localeInteractiveRU },
 	invAction: InvAction.Hold,
@@ -1701,7 +1701,7 @@ export const invGiftWeapons = describeInventoryItem('gift-weapons', { default: '
 	}
 });
 //random
-export const invGiftRandomItem = describeInventoryItem('gift-random-item', { default: '🎄 Gift (Random)', ru: '🎄 Подарок'}, {
+export const invGiftRandomItem = describeInventoryItem('gift-random-item', { default: '🎄 Gift (Item)', ru: '🎄 Подарок (предмет)'}, {
 	holdableType: [entities.gift2Held.type],
 	description: { default: 'Random item' + newline + localeInteractive, ru: 'Случайный предмет' + newline +  localeInteractiveRU },
 	invAction: InvAction.Hold,
