@@ -77,7 +77,7 @@ export const snowPileTiny = decal(n('snowpile-tiny'), sprites.snowpile_tiny);
 export const snowPileSmall = doodad(n('snowpile-small'), sprites.snowpile_small, 25, 18, 0,
 	mixColliderRounded(-18, -4, 36, 14, 6, false));
 export const snowPileMedium = doodad(n('snowpile-medium'), sprites.snowpile_medium, 42, 20, 0,
-	mixColliderRounded(-32, -2, 60, 23, 7, false));
+	mixColliderRounded(-35, -2, 66, 23, 7, false));
 export const snowPileBig = doodad(n('snowpile-big'), sprites.snowpile_big, 55, 28, 0,
 	mixColliderRounded(-42, -4, 80, 31, 7, true));
 

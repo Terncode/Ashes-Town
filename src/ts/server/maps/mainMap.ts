@@ -846,7 +846,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addScreen(setOverrideZ(entities.snow6Tall(1321, 4185), -14));
 		addScreen(setOverrideZ(entities.snow2Tall(2079, 4692), 76));
 		addScreen(setOverrideZ(entities.snow5Tall(1767, 4764), 86));
-		addScreen(setOverrideZ(entities.snowBorderTall2(1569, 4762), 21));
+		addScreen(setOverrideZ(entities.snowBorderTall2(1569, 4764), 21));
 		addScreen(setOverrideZ(entities.snow7Tall(1741, 5137), 47));
 		addScreen(setOverrideZ(entities.snow2Tall(2070, 5233), 30));
 		addScreen(setOverrideZ(entities.snow4Tall(2044, 5233), 51));
@@ -918,7 +918,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addSnowPile(entities.snowPileSmall(7108, 2143));
 		addSnowPile(entities.snowPileBig(6842, 3065));
 		addSnowPile(entities.snowPileMedium(6759, 3393));
-		addSnowPile(entities.snowPileSmall(6730, 3414));
+		addSnowPile(entities.snowPileSmall(6730, 3424));
 		addSnowPile(entities.snowPileBig(6577, 4119));
 		addSnowPile(entities.snowPileSmall(6802, 4955));
 		addSnowPile(entities.snowPileMedium(6536, 5501));
@@ -1055,7 +1055,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.collider2x1(342.313, 11.125));
 
 		add(entities.afksign(343.125, 12.208333333333334));
-		add(entities.bandagesWorldClean(307.4375, 196.66666666666666));
+		add(setOverrideZ(entities.bandagesWorldClean(307.4375, 196.66666666666666), 23));
 		addScreen(setOverrideZ(entities.banhammer(11003, 278), 25));
 		add(setOverrideZ(entities.baton(261.21875, 32.666666666666664), 22));
 		add(entities.bed2Up(305.84375, 196.04166666666666));
@@ -1072,7 +1072,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addScreen(setOverrideZ(entities.drinkWorldGlassEmpty(9906, 4758), 10));
 		addScreen(setOverrideZ(entities.drinkWorldSparkleCola(9915, 4758), 12));
 		add(entities.gift2(79.65625, 83.79166666666667));
-		add(entities.gift2(96.28125, 83.79166666666667));
+		add(entities.gift4(96.28125, 83.79166666666667));
 		add(entities.giftBigOpenPlain2(125.1875, 18.333333333333332));
 		addScreen(setOverrideZ(entities.giftBigOpenPlainSide2(11117, 4249), 39));
 		add(entities.giftCrushedOpenPlain2(83.8125, 126.70833333333333));
@@ -1082,7 +1082,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.giftCrushedPlain2(122.34375, 105.45833333333333));
 		add(entities.giftCrushedPlain2(137.71875, 196.16666666666666));
 		add(entities.giftCrushedPlain2(86.71875, 125.79166666666667));
-		add(entities.giftFilled(254.75, 29.166666666666668));
+		add(entities.giftFilled(253.563, 29.708));
 		add(entities.giftFilled(77.3125, 90.20833333333333));
 		addScreen(setOverrideZ(entities.giftFilling2(11108, 4251), 38));
 		add(entities.giftFilling3(148.90625, 7.375));
@@ -1111,7 +1111,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addFlipped(entities.graffitiA5(341.65625, 17.291666666666668));
 		add(entities.landmineAsh(340.46875, 16.125));
 		addScreen(setOverrideZ(entities.lightsourceCrate1(10982, 301), 21));
-		add(entities.medkitGround2(306.78125, 196.625));
+		add(setOverrideZ(entities.medkitGround2(306.78125, 196.625), 32));
 		addScreen(setOverrideZ(addFlipped(entities.pinkAdmin(10669, 332)), 24));
 		add(entities.playerSnowHoofPrints(130.4375, 21.166666666666668));
 		add(entities.playerSnowHoofPrints(132.5625, 20.958333333333332));
@@ -1135,7 +1135,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.playerSnowHoofPrints5(253.59375, 25.875));
 		add(entities.playerSnowHoofPrints7(115.53125, 93.375));
 		add(entities.pony(123.4375, 42.125));
-		add(entities.potionred(307.15625, 196.66666666666666));
+		add(setOverrideZ(entities.potionred(307.15625, 196.66666666666666), 19));
 		add(entities.radiosetMicOnly(339.4375, 11.25));
 		add(entities.radiosetNoClicker(308.65625, 196.58333333333334));
 		add(entities.ravenZ(334.75, 14.458333333333334));
@@ -1333,7 +1333,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.snowPileSmall(65.15625, 43.458333333333336));
 		add(entities.snowPileSmall(65.71875, 80.625));
 		add(entities.snowPileSmall(73.0625, 109.66666666666667));
-		add(entities.snowPileSmall(73.53125, 215.29166666666666));
+		add(entities.snowPileSmall(73.969, 215.292));
 		add(entities.snowPileSmall(81.59375, 192.375));
 		add(entities.snowPileSmall(97.78125, 40.708333333333336));
 		add(entities.snowPileSmall2(102.15625, 67.83333333333333));
@@ -1374,7 +1374,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.snowPileSmall3(32.0625, 23.166666666666668));
 		add(entities.snowPileSmall3(51.34375, 262.9166666666667));
 		add(entities.snowPileSmall3(61.78125, 70.58333333333333));
-		add(entities.snowPileSmall3(73.125, 215.66666666666666));
+		add(entities.snowPileSmall3(73.469, 215.66666666666666));
 		add(entities.snowPileSmall3(73.6875, 220.08333333333334));
 		add(entities.snowPileSmall3(76.5625, 108.08333333333333));
 		add(entities.snowPileSmall3(83.1875, 188.875));
@@ -1396,7 +1396,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.snowPileTiny(232.90625, 30.291666666666668));
 		add(entities.snowPileTiny(33.90625, 20.666666666666668));
 		add(entities.snowPileTiny(65.78125, 215.25));
-		add(entities.snowPileTiny(73.03125, 215.25));
 		add(entities.snowPileTiny(83.1875, 176));
 		add(entities.snowPileTiny(92.09375, 112.54166666666667));
 		add(entities.snowpony1(235.5625, 57.833333333333336));
@@ -2526,10 +2525,10 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addScreen(entities.mistletoe(2857, 1801));
 
 		// boat
-		add(entities.giftBig1NoCol(80.625, 97.125));
-		add(entities.xmasTreeTiny3(83.34375, 97.875));
+		add(entities.giftBig1(81.031, 99.958));
+		add(setOverrideZ(entities.xmasTreeTiny3(83.625, 95.167), 22));
 		add(entities.gift4(80.46875, 97.8));
-		add(entities.gift3(83.84375, 97.209));
+		addFlipped(entities.gift3(83.5, 95.125));
 
 		addScreen(setFacingRight(entities.giftBig1(2523, 2006)));
 		addScreen(setFacingRight(entities.giftBig2(1190, 489)));
@@ -2565,7 +2564,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addScreen(entities.giftBig1(8386, 3028));
 		addScreen(entities.giftBig2(8317, 3067));
 		addScreen(entities.gift1(8413, 2987));
-		addScreen(setOverrideZ(entities.gift6(10966, 6027), 59));
+		addScreen(setOverrideZ(entities.gift6(10963, 6028), 59));
 		addScreen(setOverrideZ(entities.gift5(9813, 6708), 62));
 		addScreen(entities.giftBig2(9781, 6746));
 		addScreen(setOverrideZ(entities.gift3(4115, 6680), 63));
@@ -2592,7 +2591,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		addScreen(entities.giftBig1(4850, 1423));
 		addScreen(entities.giftPile1(5124, 1442));
 		addScreen(entities.gift2(4836, 1437));
-		addScreen(setFacingRight(setOverrideZ(entities.giftBig2(4944, 1272), 20)));
+		addScreen(setFacingRight(setOverrideZ(entities.giftBig2(4938, 1271), 23)));
 		addScreen(setOverrideZ(entities.gift3(3153, 2045), 109));
 		addScreen(setOverrideZ(entities.gift4(137, 2941), 32));
 		addScreen(setOverrideZ(entities.giftBig2(389, 3000), 28));
@@ -2624,7 +2623,6 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		const giantAi = new GiantAI(185.5, 140.5, world, map, giantProps);
 		aiRefs.giantAi = giantAi;
 		add(entities.npcGrinchBag(184.875, 140.25));
-		add(entities.gift1(184.9375, 140.75));
 
 		add(entities.chemlightRed(177.5, 132.5));
 		add(entities.chemlightYellow(193.5, 132.5));
@@ -4839,6 +4837,7 @@ export function createMainMap(world: World): ServerMap {
 	addScreen(entities.mmRoofLeft(7808, 630));
 	placeInRow(244, 26.25, 17, 1, entities.mmRoofMiddle, add);
 	addScreen(entities.mmRoofRight(8352, 630));
+	add(entities.colliderMotelBaseNoFly(255.375, 28.5));
 
 	addScreen(entities.buildingMotelRailLeft(7792, 643));
 	addScreen(entities.buildingMotelRail4(7792, 624));
@@ -10449,7 +10448,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.rock3(295.469, 277.333));
 	add(entities.rock7(288.563, 281.083));
 	add(entities.rock4(289.438, 281.5));
-	add(entities.rock6(325.656, 268.958));
+	add(entities.rock6(325.938, 268.958));
 	add(entities.rock3(343.969, 246.833));
 	add(entities.rock6(309.906, 198.958));
 	add(entities.rock3(309.594, 199.208));
@@ -10458,7 +10457,7 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.rock2(337.281, 185.708));
 	add(entities.rock2(320.375, 152.917));
 	add(entities.rock3(316.719, 142.5));
-	add(entities.rock4(325.84375, 139.375));
+	add(entities.rock4(325.5, 139.5));
 	add(entities.rock7(327.969, 61.333));
 	add(entities.rock3(329.188, 61.5));
 	add(entities.rock2(328.719, 59.75));
@@ -12125,9 +12124,9 @@ export function createMainMap(world: World): ServerMap {
 	const otherFruits = [entities.orange, entities.orange2, entities.pear, entities.banana];
 	const guns = [entities.flaregun, entities.blowtorch];
 	const sticks = [entities.stick1empty, entities.stick2empty];
-	const giftToys = [entities.gift1, entities.gift1Held];
-	const giftWeapons = [entities.gift3, entities.gift3Held];
-	const giftRandom = [entities.gift2, entities.gift2Held];
+	const giftToys = [entities.gift1, entities.gift1flip];
+	const giftWeapons = [entities.gift3, entities.gift3flip];
+	const giftRandom = [entities.gift2, entities.gift2flip];
 	const candyCorn = [entities.candyCorn/*, entities.candyCornFlipped*/];
 	const snowballs = [entities.snowballHeld, entities.snowballHeld2];
 

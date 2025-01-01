@@ -259,3 +259,6 @@ export const colliderCargoV = registerMix(n('colliderCargoV'),
 export const colliderUtilityPole = registerMix(n('collider-utilityPole'),
 	mixColliderRounded(0, 0, 1 * tileWidth, 0.5 * tileHeight, 6, true),
 	 mixBounds(0, 0, 1.5 * tileWidth, 1 * tileHeight), mixFlags(EntityFlags.StaticY));
+
+export const colliderMotelBaseNoFly = registerMix(n('collider-motelBaseNoFly'),
+	mixColliderRect(0, 0, 32, 26, true, true), modifyCollidersToNoneFlyable());

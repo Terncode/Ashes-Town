@@ -2990,11 +2990,12 @@ export const buildingMotelRail4 = doodad(n('buildingMotelRail4'),
 	sprites.building_motel_rail3, 0, 28, 0);
 
 export const buildingMotelFloorLeft = doodad(n('buildingMotelFloorLeft'),
-	sprites.building_motel_floorLeft,
-	0, -6, 0, mixWalkableFlags(WalkableState.Stone));
+	sprites.building_motel_floorLeft, 0, -6, 0, mixWalkableFlags(WalkableState.Stone),
+	mixColliderRect(0, 161, 32, 26, true, true), modifyCollidersToNoneFlyable());
 
 export const buildingMotelFloorMiddle = doodad(n('buildingMotelFloorMiddle'),
-	sprites.building_motel_floorMid, 0, -6, 0, mixWalkableFlags(WalkableState.Stone));
+	sprites.building_motel_floorMid, 0, -6, 0, mixWalkableFlags(WalkableState.Stone),
+	mixColliderRect(0, 72, 32, 26, true, true), modifyCollidersToNoneFlyable());
 
 export const buildingMotelBase = doodad(n('buildingMotelBase'),
 	sprites.building_motel_base, 105, 70, 0,
