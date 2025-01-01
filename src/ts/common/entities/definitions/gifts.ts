@@ -1,7 +1,7 @@
 import * as sprites from '../../../generated/sprites';
 import { EntityFlags } from '../../interfaces/interfaces';
-import { mixColliderRect, mixColliderRounded, mixFlags, mixInteract, mixPickable } from '../mixins';
-import { n, doodad } from '../register';
+import { mixAnimation, mixColliderRect, mixColliderRounded, mixFlags, mixInteract, mixPickable } from '../mixins';
+import { n, doodad, registerMix } from '../register';
 
 
 const giftInteractive = mixInteract(-9, -15, 18, 20, 1.5);
@@ -14,35 +14,53 @@ const giftCol3 = mixColliderRounded(-14, -5, 30, 15, 3, false);
 const giftCol5 = mixColliderRounded(-14, 3, 30, 15, 3, false);
 const giftColMed = mixColliderRounded(-8, 0, 16, 8, 3, false);
 
-export const gift1 = doodad(n('gift-1'), sprites.gift_small, giftOffsetX, giftOffsetY, 0, //has toys
-	giftInteractive,
-	giftPickable,
-	mixFlags(EntityFlags.Usable));
+const giftFrames = [
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	1, 2, 3, 4, 5, 6 ];
 
-export const gift1Held = doodad(n('gift-1-held'), sprites.gift_small2, giftOffsetX, giftOffsetY, 0, //has toys
-	giftInteractive,
-	giftPickable,
-	mixFlags(EntityFlags.Usable));
+//Toys
+export const gift1 = registerMix(n('gift-1'), giftInteractive, giftPickable, mixFlags(EntityFlags.Usable),
+	mixAnimation(sprites.gift_anim_1, 16, giftOffsetX, giftOffsetY, {
+		animations: [giftFrames]
+	}));
 
-export const gift2 = doodad(n('gift-2'), sprites.gift_small, giftOffsetX, giftOffsetY, 1,
-	giftInteractive,
-	giftPickable,
-	mixFlags(EntityFlags.Usable));
+export const gift1flip = registerMix(n('gift-1-flip'), giftInteractive, giftPickable, mixFlags(EntityFlags.Usable),
+	mixAnimation(sprites.gift_anim_flip, 16, giftOffsetX, giftOffsetY, {
+		animations: [giftFrames]
+	}));
+
+export const gift1Held = doodad(n('gift-1-held'), sprites.gift_small2, giftOffsetX, giftOffsetY, 0,
+	giftPickable, mixFlags(EntityFlags.Usable));
+
+//Random item
+export const gift2 = registerMix(n('gift-2'), giftInteractive, giftPickable, mixFlags(EntityFlags.Usable),
+	mixAnimation(sprites.gift_anim2_1, 16, giftOffsetX, giftOffsetY, {
+		animations: [giftFrames]
+	}));
+
+export const gift2flip = registerMix(n('gift-2-flip'), giftInteractive, giftPickable, mixFlags(EntityFlags.Usable),
+	mixAnimation(sprites.gift_anim2_flip, 16, giftOffsetX, giftOffsetY, {
+		animations: [giftFrames]
+	}));
 
 export const gift2Held = doodad(n('gift-2-held'), sprites.gift_small2, giftOffsetX, giftOffsetY, 1,
-	giftInteractive,
-	giftPickable,
-	mixFlags(EntityFlags.Usable));
+	giftPickable, mixFlags(EntityFlags.Usable));
 
-export const gift3 = doodad(n('gift-3'), sprites.gift_small, giftOffsetX, giftOffsetY, 3,
-	giftInteractive,
-	giftPickable,
-	mixFlags(EntityFlags.Usable));
+//Xmas weapons
+export const gift3 = registerMix(n('gift-3'), giftInteractive, giftPickable, mixFlags(EntityFlags.Usable),
+	mixAnimation(sprites.gift_anim3_1, 16, giftOffsetX, giftOffsetY, {
+		animations: [giftFrames]
+	}));
+
+export const gift3flip = registerMix(n('gift-3-flip'), giftInteractive, giftPickable, mixFlags(EntityFlags.Usable),
+	mixAnimation(sprites.gift_anim3_flip, 16, giftOffsetX, giftOffsetY, {
+		animations: [giftFrames]
+	}));
 
 export const gift3Held = doodad(n('gift-3-held'), sprites.gift_small2, giftOffsetX, giftOffsetY, 3,
-	giftInteractive,
-	giftPickable,
-	mixFlags(EntityFlags.Usable));
+	giftPickable, mixFlags(EntityFlags.Usable));
 
 export const gift4 = doodad(n('gift-4'), sprites.gift_small, giftOffsetX, giftOffsetY, 2,
 	giftInteractive,
@@ -52,6 +70,11 @@ export const gift4 = doodad(n('gift-4'), sprites.gift_small, giftOffsetX, giftOf
 export const gift4NoCol = doodad(n('gift-4-NoCol'), sprites.gift_small, 7, 12, 2);
 
 export const gift5 = doodad(n('gift-5'), sprites.gift_small3, giftOffsetX, giftOffsetY, 0,
+	giftInteractive,
+	giftPickable,
+	mixFlags(EntityFlags.Usable));
+
+export const gift5Held = doodad(n('gift-5-held'), sprites.gift_small3, giftOffsetX, giftOffsetY, 0,
 	giftInteractive,
 	giftPickable,
 	mixFlags(EntityFlags.Usable));
