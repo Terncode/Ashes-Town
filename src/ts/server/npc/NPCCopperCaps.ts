@@ -63,7 +63,6 @@ const mintAltsTradeItem: TradeDescription = {
 };
 
 const fixPriceTradeItemsXmas: TradeDescription[] = [
-	//holiday items multiply prices by 2 or 3
 	{ id: inv.invXmasBaseballBat.hash,  sellPrice: { percentage: 0.1 }, buyPrice: {min: 10, max: 20} }, //3-8
 	{ id: inv.invXmasHockeyStick.hash,  sellPrice: { percentage: 0.1 }, buyPrice: {min: 20, max: 40} }, //10-20
 	{ id: inv.invXmasGolfClub.hash,  sellPrice: { percentage: 0.1 }, buyPrice: {min: 20, max: 40} }, //10-20
