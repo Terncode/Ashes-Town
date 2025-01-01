@@ -1,3 +1,11 @@
+#### v1.28.1 12-31-2024
+- Holiday set to New Years!
+- The Grinch has returned
+- Added new legacy gift
+- Added legacy items to inventory
+- Added shine animation to map spawned gifts
+- Fixed various winter main map issues
+
 #### v1.28.0 12-30-2024
 - Season set to winter!
 - Holiday set to Christmas!
