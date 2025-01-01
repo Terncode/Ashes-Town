@@ -30,6 +30,7 @@ declare const TIMING: boolean;
 declare const TESTS: boolean;
 declare const EXPERIMENTAL: boolean;
 declare const MAPDEV: boolean;
+declare const DB_PROFILER: boolean;
 
 declare module '*.json';
 declare module 'connect-mongo';
