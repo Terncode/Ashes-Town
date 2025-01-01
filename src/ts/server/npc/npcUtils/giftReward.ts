@@ -1,4 +1,4 @@
-import { addOneItemToInventory, invGift, invGiftRandomItem, invGiftWeapons } from '../../../common/inventory';
+import { addOneItemToInventory, invGift, invGiftLegacy, invGiftRandomItem, invGiftWeapons } from '../../../common/inventory';
 import { DefinedLocalization } from '../../../common/localization';
 import { hasToyUnlocked2, toys } from '../../../common/toys';
 import { randomBoolean } from '../../../common/utils';
@@ -22,6 +22,11 @@ export const lGiftWeaponGiven = DefinedLocalization.define({
 export const lGiftRandomItemGiven = DefinedLocalization.define({
 	default: 'You\'ve managed to snatch 🎄 Gift (item)!',
 	ru: 'Вам получилось урвать 🎄 Подарок (предмет)!'
+});
+
+export const lGiftLegacyGiven = DefinedLocalization.define({
+	default: 'You\'ve managed to snatch ⭐ Gift (legacy)!',
+	ru: 'Вам получилось урвать ⭐ Подарок!'
 });
 
 export const lGiftDroppedOnGround = DefinedLocalization.define({
@@ -68,7 +73,22 @@ function giveRandomItemGift(client: IClient, damage: number, world: World, map: 
 		client.inventory.sync();
 	} else {
 		const fallback = client.localization.get(lGiftDroppedOnGround);
-		const weaponMessage = client.localization.get(lGiftWeaponGiven).replace('$DAMAGE', damage.toString());
+		const weaponMessage = client.localization.get(lGiftRandomItemGiven).replace('$DAMAGE', damage.toString());
+		saySystem(client, `${weaponMessage}\n${fallback}`);
+		dropInventoryItem(invGiftWeapons(1), client.pony.x, client.pony.y, world, map);
+	}
+}
+
+function giveLegacyItemGift(client: IClient, damage: number, world: World, map: ServerMap) {
+	const inv = client.inventory.get();
+	if (addOneItemToInventory(invGiftLegacy(1), inv, client.inventory.size())) {
+		const giftMessage = client.localization.get(lGiftLegacyGiven).replace('$DAMAGE', damage.toString());
+		saySystem(client, giftMessage);
+		client.inventory.save(inv);
+		client.inventory.sync();
+	} else {
+		const fallback = client.localization.get(lGiftDroppedOnGround);
+		const weaponMessage = client.localization.get(lGiftLegacyGiven).replace('$DAMAGE', damage.toString());
 		saySystem(client, `${weaponMessage}\n${fallback}`);
 		dropInventoryItem(invGiftWeapons(1), client.pony.x, client.pony.y, world, map);
 	}
@@ -86,11 +106,14 @@ export function createRewardWithGifts(onDamageDealt: number, world: World, map: 
 		if (canHaveToys) {
 			const toyGift = randomBoolean();
 			const randomItem = randomBoolean();
+			const legacyItem = randomBoolean();
 
 			if (toyGift) {
 				giveToyGift(client, onDamageDealt, world, map);
 			} else if (randomItem) {
 				giveRandomItemGift(client, onDamageDealt, world, map);
+			} else if (legacyItem) {
+				giveLegacyItemGift(client, onDamageDealt, world, map);
 			} else {
 				giveWeaponGift(client, onDamageDealt, world, map);
 			}

@@ -492,8 +492,8 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		cooldownActivated: entities.npcGrinchSpawn2,
 		cooldownSign: entities.npcGrinchSpawn1,
 
-		bigCooldown: 28800, //spawns each 8 hours after death 28800
-		smallCooldown: 999,
+		bigCooldown: 10800, //spawns each 8 hours after death 28800
+		smallCooldown: 3600,
 		rubbishText: {
 			change: 0.5,
 			text: [

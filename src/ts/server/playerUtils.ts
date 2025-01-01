@@ -973,26 +973,26 @@ export function makeSober(entity: ServerEntity) {
 }
 
 export const giftWeaponsTypes = [
-	entities.gift3.type,
 	entities.gift3Held.type,
 ];
 
 export const giftRandomTypes = [
-	entities.gift2.type,
 	entities.gift2Held.type,
 ];
 
 export const giftToysTypes = [
-	entities.gift1.type,
 	entities.gift1Held.type,
 ];
 
-export const candyToysTypes = [
-	entities.candyCorn.type
-	/*entities.candyCornFlipped.type*/
+export const giftLegacyTypes = [
+	entities.gift5Held.type,
 ];
 
-const openableGift = [...giftWeaponsTypes, ...giftToysTypes, ...candyToysTypes, ...giftRandomTypes];
+export const candyToysTypes = [
+	entities.candyCorn.type,
+];
+
+const openableGift = [...giftWeaponsTypes, ...giftToysTypes, ...candyToysTypes, ...giftRandomTypes, ...giftLegacyTypes];
 
 export function openGift(client: IClient) {
 	const type = client.pony.options?.hold || 0;
@@ -1004,6 +1004,8 @@ export function openGift(client: IClient) {
 		openOnLuck(client, toyLuckCandy);
 	} else if (includes(giftRandomTypes, type)) {
 		openGiftRandomItem(client);
+	} else if (includes(giftLegacyTypes, type)) {
+		openGiftLegacyItem(client);
 	}
 	/*const options = client.pony.options || {};
 
@@ -1093,6 +1095,18 @@ const giftRandomItem = [
 	entities.pizzaHeld2.type,
 ];
 
+const giftLegacyItem = [
+	entities.capPick.type,
+	entities.knife.type,
+	entities.letter.type,
+	entities.pan.type,
+	entities.crystalLantern.type,
+	entities.jackoLanternOn.type,
+	entities.pizzaHeld0.type,
+	entities.alienBlaster.type,
+	entities.enegryRifle.type,
+];
+
 function openGiftWeapons(client: IClient) {
 	sendAction(client.pony, Action.PresentPoof);
 	holdItem(client.pony, sample(xmasWeapons)!);
@@ -1147,6 +1161,11 @@ export function openOnLuck(client: IClient, rarity: number[]) {
 function openGiftRandomItem(client: IClient) {
 	sendAction(client.pony, Action.PresentPoof);
 	holdItem(client.pony, sample(giftRandomItem)!);
+}
+
+function openGiftLegacyItem(client: IClient) {
+	sendAction(client.pony, Action.PresentPoof);
+	holdItem(client.pony, sample(giftLegacyItem)!);
 }
 
 export function isGift(type: number | undefined) {
