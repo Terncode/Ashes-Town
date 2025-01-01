@@ -16,10 +16,10 @@ import { compact, once } from 'lodash';
 import { copySync, removeSync, ensureDirSync } from 'fs-extra';
 import { createServerHost, createClientOptions, ServerOptions, ClientExtensions } from 'ag-sockets';
 import { config, port, server, args, version } from './config';
-import { YEAR, WEEK } from '../common/constants';
+import { YEAR, WEEK, SECOND } from '../common/constants';
 import { rollbarCheckIgnore } from '../common/rollbar';
 import { isBanned } from '../common/admin/adminUtils';
-import { includes } from '../common/utils';
+import { delay, includes } from '../common/utils';
 import { STAMP } from '../generated/hash';
 import { ClientActionsTemplate } from '../common/clientActionsTemplate';
 import { ClientAdminActionsTemplate } from '../common/clientAdminActionsTemplate';
@@ -88,6 +88,36 @@ let userIndexRef: {render?: (req: express.Request, res: express.Response) => voi
 const clientP = mongoose.connect(config.db, {
 	//reconnectTries: Number.MAX_VALUE,
 }).then(m => m.connection.getClient());
+
+if (DB_PROFILER) {
+	(async () => {
+		const client = await clientP;
+		const dbName = mongoose.connection.db.databaseName;
+		const slowms = 1000;
+		console.log(`Database profiling enabled over ${dbName}`);
+		const db = client.db(dbName);
+
+		await db.command({ profile: 1, slowms });
+
+		// View profile data
+		while (true) {
+			await delay(SECOND);
+			const profileData = await db.collection('system.profile')
+				.find()
+				.sort({ ts: -1 })
+				.toArray();
+			if (profileData.length) {
+				for (const data of profileData) {
+					console.warn(`[DB-PROFILER] ${data.millis}ms`, data.command);
+				}
+
+				await db.command({ profile: 0 });
+				await db.collection('system.profile').drop();
+				await db.command({ profile: 1, slowms });
+			}
+		}
+	})();
+}
 
 const passport = new Passport();
 const app = express();
