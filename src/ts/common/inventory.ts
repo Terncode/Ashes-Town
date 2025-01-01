@@ -2075,7 +2075,7 @@ export const invCrystalLantern = describeInventoryItem('crystal_lantern', { defa
 	}
 });
 export const invSkullLantern = describeInventoryItem('skull_lantern', { default: '⭐ Legacy Skull Lantern', ru: '⭐ Наследие любовного письма'}, {
-	holdableType: [entities.capPick.type],
+	holdableType: [entities.jackoLanternOn.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
@@ -2114,7 +2114,7 @@ export const invKitchenKnife = describeInventoryItem('kitchen_knife', { default:
 	}
 });
 export const invAlienBlaster = describeInventoryItem('alien_blaster', { default: '⭐ Legacy Blaster', ru: '⭐ Устаревший бластер'}, {
-	holdableType: [entities.pizzaHeld0.type],
+	holdableType: [entities.alienBlaster.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
@@ -2123,7 +2123,7 @@ export const invAlienBlaster = describeInventoryItem('alien_blaster', { default:
 	}
 });
 export const invEnegryRifle = describeInventoryItem('energy_rifle', { default: '⭐ Legacy Energy Rifle', ru: '⭐ Устаревшая энергетическая винтовка'}, {
-	holdableType: [entities.pizzaHeld0.type],
+	holdableType: [entities.enegryRifle.type],
 	invAction: InvAction.Hold,
 	maxQuantity: 1,
 	icon: {
