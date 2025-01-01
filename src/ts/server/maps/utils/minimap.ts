@@ -55,6 +55,7 @@ export function minimapMainDef() {
 					{ name: 'Motel Room', type: MapPoint.Motel, x: 248, y: 27 }, //bottom floor room 3
 					{ name: 'Motel Room', type: MapPoint.Motel, x: 254, y: 25 }, //top floor room 1
 					holiday === Holiday.Halloween && { name: 'Boss Event', type: MapPoint.Special, x: 245, y: 39 },
+					holiday === Holiday.NewYears && { name: 'Boss Event', type: MapPoint.Special, x: 182, y: 137 },
 				])
 			},
 			reGen: minimapMainDef(),
