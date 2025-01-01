@@ -893,16 +893,6 @@ export const invBaton = describeInventoryItem('baton', { default: 'Baton', ru: '
 		sprite: sprites.wepmel$blunt_baton,
 	}
 });
-export const invKitchenKnife = describeInventoryItem('kitchen_knife', { default: 'Kitchen knife', ru: 'Кухонный нож'}, {
-	holdableType: [entities.knife.type],
-	description: { default: localeMelee, ru: localeMeleeRU },
-	invAction: InvAction.Hold,
-	maxQuantity: 1,
-	icon: {
-		sprite: sprites.wepmel$sharp_knife,
-		offset: { x: 3 }
-	}
-});
 export const invHatchet = describeInventoryItem('hatchet', { default: 'Hatchet', ru: 'Топор'}, {
 	holdableType: [entities.hatchet1.type],
 	description: { default: localeMelee, ru: localeMeleeRU },
@@ -941,16 +931,6 @@ export const invMachete2 = describeInventoryItem('machete2', { default: 'Machete
 	icon: {
 		sprite: sprites.wepmel$sharp_machetev2,
 		offset: { x: 5 }
-	}
-});
-export const invPan = describeInventoryItem('pan', { default: 'Pan', ru: 'Сковорода'}, {
-	holdableType: [entities.pan.type],
-	description: { default: localeMelee, ru: localeMeleeRU },
-	invAction: InvAction.Hold,
-	maxQuantity: 1,
-	icon: {
-		sprite: sprites.wepmel$blunt_pan,
-		offset: { x: 4 }
 	}
 });
 export const invPan2 = describeInventoryItem('pan2', { default: 'Pan', ru: 'Сковорода'}, {
@@ -1321,14 +1301,6 @@ export const invRose = describeInventoryItem('rose', { default: 'Rose', ru: 'Р�
 		sprite: sprites.rose,
 	}
 });
-export const invLetter = describeInventoryItem('letter', { default: 'Letter', ru: 'Письмо'}, {
-	holdableType: [entities.letter.type],
-	invAction: InvAction.Hold,
-	maxQuantity: 1,
-	icon: {
-		sprite: sprites.letter,
-	}
-});
 export const invRope = describeInventoryItem('rope', { default: 'Rope', ru: 'Верёвка'}, {
 	holdableType: [entities.rope.type],
 	invAction: InvAction.Hold,
@@ -1366,21 +1338,6 @@ export const invCrystal = describeInventoryItem('crystal', { default: 'Crystal',
 			dx: 7,
 			dy: 4,
 	   }
-	}
-});
-export const invCrystalLantern = describeInventoryItem('crystal_lantern', { default: 'Crystal lantern', ru: 'Кристальный фонарь'}, {
-	holdableType: [entities.crystalLantern.type],
-	invAction: InvAction.Hold,
-	maxQuantity: 1,
-	icon: {
-		sprite: sprites.crystal_lantern,
-		lightSprite: {
-			color: 0xdf6c5efa,
-			sprite: sprites.light_crystal_lantern,
-			dx: 4,
-			dy: 15,
-	   },
-	   offset: { x: 1 }
 	}
 });
 export const invPickaxe = describeInventoryItem('pickaxe', { default: 'Pickaxe', ru: 'Кирка'}, {
@@ -1709,6 +1666,16 @@ export const invGiftRandomItem = describeInventoryItem('gift-random-item', { def
 	icon: {
 		sprite: sprites.gift_small,
 		palletIndex: 1
+	}
+});
+//legacy
+export const invGiftLegacy = describeInventoryItem('gift-legacy', { default: '⭐ Gift (Legacy)', ru: '⭐ Подарок'}, {
+	holdableType: [entities.gift5Held.type],
+	description: { default: 'Legacy Gift' + newline +  localeInteractive, ru: 'Наследственный подарок' + newline +  localeInteractiveRU },
+	invAction: InvAction.Hold,
+	maxQuantity: 8,
+	icon: {
+		sprite: sprites.gift_small3,
 	}
 });
 export const invCandyCorn = describeInventoryItem('candy-corn', { default: '🎃 Candy Corn', ru: '🎃 Кукурузная Конфета'}, {
@@ -2063,6 +2030,105 @@ export const invMedicineCarex = describeInventoryItem('medicine_carex', { defaul
  			dx: 5,
  			dy: 2,
 		}
+	}
+});
+//legacy
+export const invLetter = describeInventoryItem('letter', { default: '⭐ Legacy Letter', ru: '⭐ Письмо'}, {
+	holdableType: [entities.letter.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.letter,
+	}
+});
+export const invPan = describeInventoryItem('pan', { default: '⭐ Legacy Pan', ru: '⭐ Сковорода'}, {
+	holdableType: [entities.pan.type],
+	description: { default: localeMelee, ru: localeMeleeRU },
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.wepmel$blunt_pan,
+		offset: { x: 4 }
+	}
+});
+export const invCapPick = describeInventoryItem('cap_pick', { default: '⭐ Legacy Cap', ru: '⭐ Устаревшая крышка'}, {
+	holdableType: [entities.capPick.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.cap_pick
+	}
+});
+export const invCrystalLantern = describeInventoryItem('crystal_lantern', { default: '⭐ Legacy Crystal lantern', ru: '⭐ Кристальный фонарь'}, {
+	holdableType: [entities.crystalLantern.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.crystal_lantern,
+		lightSprite: {
+			color: 0xdf6c5efa,
+			sprite: sprites.light_crystal_lantern,
+			dx: 4,
+			dy: 15,
+	   },
+	   offset: { x: 1 }
+	}
+});
+export const invSkullLantern = describeInventoryItem('skull_lantern', { default: '⭐ Legacy Skull Lantern', ru: '⭐ Наследие любовного письма'}, {
+	holdableType: [entities.capPick.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.halloween_skeleon,
+		light: {
+ 			color: 0x80281eff,
+ 			dx: 0,
+ 			dy: 0,
+ 			h: 192,
+ 			w: 144
+ 		},
+ 		lightSprite: {
+ 			color: 0xff7373ff,
+ 			sprite: sprites.light_skeleon,
+ 			dx: 6,
+ 			dy: 10,
+		}
+	}
+});
+export const invPizza = describeInventoryItem('pizza', { default: '⭐ Legacy Pizza', ru: '⭐ Традиционная пицца'}, {
+	holdableType: [entities.pizzaHeld0.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.pizza_pizza
+	}
+});
+export const invKitchenKnife = describeInventoryItem('kitchen_knife', { default: '⭐ Legacy Kitchen knife', ru: '⭐ Кухонный нож'}, {
+	holdableType: [entities.knife.type],
+	description: { default: localeMelee, ru: localeMeleeRU },
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.wepmel$sharp_knife,
+		offset: { x: 3 }
+	}
+});
+export const invAlienBlaster = describeInventoryItem('alien_blaster', { default: '⭐ Legacy Blaster', ru: '⭐ Устаревший бластер'}, {
+	holdableType: [entities.pizzaHeld0.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.weprang_alienblaster,
+		offset: { x: -2 }
+	}
+});
+export const invEnegryRifle = describeInventoryItem('energy_rifle', { default: '⭐ Legacy Energy Rifle', ru: '⭐ Устаревшая энергетическая винтовка'}, {
+	holdableType: [entities.pizzaHeld0.type],
+	invAction: InvAction.Hold,
+	maxQuantity: 1,
+	icon: {
+		sprite: sprites.weprang_energyrifle,
+		offset: { x: 2 }
 	}
 });
 
