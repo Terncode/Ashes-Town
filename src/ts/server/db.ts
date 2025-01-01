@@ -58,6 +58,8 @@ const authSchema = new Schema({
 
 authSchema.index({ updatedAt: 1 });
 authSchema.index({ openId: 1, provider: 1 }, { unique: true });
+authSchema.index({ account: 1 });
+
 
 const bannedMuted = {
 	mute: Number,
@@ -127,6 +129,15 @@ accountSchema.virtual('characters', {
 	foreignField: 'account',
 });
 accountSchema.index({ updatedAt: 1 });
+accountSchema.index({ 'origins.ip': 1 });
+accountSchema.index({ name: 1, note: 1, roles: 1, emails: 1, 'merges.id': 1 });
+accountSchema.index({ emails: 'text' });
+accountSchema.index({ lastBrowserId: 1 });
+accountSchema.index({ note: 'text' });
+accountSchema.index({ roles: 1 });
+accountSchema.index({ ban: 1 });
+accountSchema.index({ mute: 1 });
+accountSchema.index({ shadow: 1 });
 
 const characterSchema = new Schema({
 	account: { type: Schema.Types.ObjectId, index: true, ref: 'Account' },
@@ -146,6 +157,9 @@ characterSchema.index({ updatedAt: 1 });
 characterSchema.index({ createdAt: 1 });
 characterSchema.index({ status: 1, createdAt: 1 });
 characterSchema.index({ status: 1, name: 1 });
+characterSchema.index({ name: 'text' });
+characterSchema.index({ name: 1, lastUsed: -1 });
+characterSchema.index({ lastUsed: -1 });
 
 
 const suspiciousMessageSchema = new Schema({
