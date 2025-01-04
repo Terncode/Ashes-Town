@@ -23,12 +23,14 @@ const giftFrames = [
 //Toys
 export const gift1 = registerMix(n('gift-1'), giftInteractive, giftPickable, mixFlags(EntityFlags.Usable),
 	mixAnimation(sprites.gift_anim_1, 16, giftOffsetX, giftOffsetY, {
-		animations: [giftFrames]
+		animations: [giftFrames],
+		lightSprite: sprites.gift_small_light
 	}));
 
 export const gift1flip = registerMix(n('gift-1-flip'), giftInteractive, giftPickable, mixFlags(EntityFlags.Usable),
 	mixAnimation(sprites.gift_anim_flip, 16, giftOffsetX, giftOffsetY, {
-		animations: [giftFrames]
+		animations: [giftFrames],
+		lightSprite: sprites.gift_smallFlip_light
 	}));
 
 export const gift1Held = doodad(n('gift-1-held'), sprites.gift_small2, giftOffsetX, giftOffsetY, 0,
@@ -37,12 +39,14 @@ export const gift1Held = doodad(n('gift-1-held'), sprites.gift_small2, giftOffse
 //Random item
 export const gift2 = registerMix(n('gift-2'), giftInteractive, giftPickable, mixFlags(EntityFlags.Usable),
 	mixAnimation(sprites.gift_anim2_1, 16, giftOffsetX, giftOffsetY, {
-		animations: [giftFrames]
+		animations: [giftFrames],
+		lightSprite: sprites.gift_small_light
 	}));
 
 export const gift2flip = registerMix(n('gift-2-flip'), giftInteractive, giftPickable, mixFlags(EntityFlags.Usable),
 	mixAnimation(sprites.gift_anim2_flip, 16, giftOffsetX, giftOffsetY, {
-		animations: [giftFrames]
+		animations: [giftFrames],
+		lightSprite: sprites.gift_smallFlip_light
 	}));
 
 export const gift2Held = doodad(n('gift-2-held'), sprites.gift_small2, giftOffsetX, giftOffsetY, 1,
@@ -51,24 +55,20 @@ export const gift2Held = doodad(n('gift-2-held'), sprites.gift_small2, giftOffse
 //Xmas weapons
 export const gift3 = registerMix(n('gift-3'), giftInteractive, giftPickable, mixFlags(EntityFlags.Usable),
 	mixAnimation(sprites.gift_anim3_1, 16, giftOffsetX, giftOffsetY, {
-		animations: [giftFrames]
+		animations: [giftFrames],
+		lightSprite: sprites.gift_small_light
 	}));
 
 export const gift3flip = registerMix(n('gift-3-flip'), giftInteractive, giftPickable, mixFlags(EntityFlags.Usable),
 	mixAnimation(sprites.gift_anim3_flip, 16, giftOffsetX, giftOffsetY, {
-		animations: [giftFrames]
+		animations: [giftFrames],
+		lightSprite: sprites.gift_smallFlip_light
 	}));
 
 export const gift3Held = doodad(n('gift-3-held'), sprites.gift_small2, giftOffsetX, giftOffsetY, 3,
 	giftPickable, mixFlags(EntityFlags.Usable));
 
-export const gift4 = doodad(n('gift-4'), sprites.gift_small, giftOffsetX, giftOffsetY, 2,
-	giftInteractive,
-	giftPickable,
-	mixFlags(EntityFlags.Usable));
-
-export const gift4NoCol = doodad(n('gift-4-NoCol'), sprites.gift_small, 7, 12, 2);
-
+//Legacy item
 export const gift5 = doodad(n('gift-5'), sprites.gift_small3, giftOffsetX, giftOffsetY, 0,
 	giftInteractive,
 	giftPickable,
@@ -79,18 +79,26 @@ export const gift5Held = doodad(n('gift-5-held'), sprites.gift_small3, giftOffse
 	giftPickable,
 	mixFlags(EntityFlags.Usable));
 
+//Unused as inventory items at this time
+export const gift4 = doodad(n('gift-4'), sprites.gift_small, giftOffsetX, giftOffsetY, 2,
+	giftInteractive,
+	giftPickable,
+	mixFlags(EntityFlags.Usable));
+
+export const gift4NoCol = doodad(n('gift-4-NoCol'), sprites.gift_small, 7, 12, 2);
+
 export const gift6 = doodad(n('gift-6'), sprites.gift_small4, giftOffsetX, giftOffsetY, 0,
 	giftInteractive,
 	giftPickable,
 	mixFlags(EntityFlags.Usable));
 
+//Medium gifts
 export const giftMedium = doodad(n('giftMedium'), sprites.gift$giftsize_medium, 8, 14, 0, giftColMed);
 export const giftMedium2 = doodad(n('giftMedium2'), sprites.gift$giftsize_medium, 8, 14, 1, giftColMed);
 export const giftMedium3 = doodad(n('giftMedium3'), sprites.gift$giftsize_medium, 8, 14, 2, giftColMed);
 export const giftMedium4 = doodad(n('giftMedium4'), sprites.gift$giftsize_medium, 8, 14, 3, giftColMed);
 
 // gift piles
-
 export const giftPileSign = doodad(n('giftpile-sign'), sprites.gift$giftpile_sign, 47, 39, 0, mixColliderRounded(-44, -21, 89, 55, 7));
 export const giftPileTree = doodad(n('giftpile-tree'), sprites.gift$giftpile_tree, 42, 21, 0, mixColliderRounded(-41, -12, 83, 28, 7));
 export const giftPilePine = doodad(n('giftpile-pine'), sprites.gift$giftpile_pine, 56, 24, 0, mixColliderRounded(-51, -19, 102, 40, 7));
