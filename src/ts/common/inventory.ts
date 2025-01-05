@@ -1670,12 +1670,12 @@ export const invGiftRandomItem = describeInventoryItem('gift-random-item', { def
 });
 //legacy
 export const invGiftLegacy = describeInventoryItem('gift-legacy', { default: '⭐ Gift (Legacy)', ru: '⭐ Подарок'}, {
-	holdableType: [entities.gift5Held.type],
+	holdableType: [entities.gift5Held.type, entities.gift6.type], //gift6 is only a temp placeholder to fix old pony saves
 	description: { default: 'Legacy Gift' + newline +  localeInteractive, ru: 'Наследственный подарок' + newline +  localeInteractiveRU },
 	invAction: InvAction.Hold,
 	maxQuantity: 8,
 	icon: {
-		sprite: sprites.gift_small3,
+		sprite: sprites.gift_smallAlt,
 	}
 });
 export const invCandyCorn = describeInventoryItem('candy-corn', { default: '🎃 Candy Corn', ru: '🎃 Кукурузная Конфета'}, {

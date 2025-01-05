@@ -33,7 +33,7 @@ export const gift1flip = registerMix(n('gift-1-flip'), giftInteractive, giftPick
 		lightSprite: sprites.gift_smallFlip_light
 	}));
 
-export const gift1Held = doodad(n('gift-1-held'), sprites.gift_small2, giftOffsetX, giftOffsetY, 0,
+export const gift1Held = doodad(n('gift-1-held'), sprites.gift_small, giftOffsetX, giftOffsetY, 0,
 	giftPickable, mixFlags(EntityFlags.Usable));
 
 //Random item
@@ -49,7 +49,7 @@ export const gift2flip = registerMix(n('gift-2-flip'), giftInteractive, giftPick
 		lightSprite: sprites.gift_smallFlip_light
 	}));
 
-export const gift2Held = doodad(n('gift-2-held'), sprites.gift_small2, giftOffsetX, giftOffsetY, 1,
+export const gift2Held = doodad(n('gift-2-held'), sprites.gift_small, giftOffsetX, giftOffsetY, 1,
 	giftPickable, mixFlags(EntityFlags.Usable));
 
 //Xmas weapons
@@ -65,16 +65,16 @@ export const gift3flip = registerMix(n('gift-3-flip'), giftInteractive, giftPick
 		lightSprite: sprites.gift_smallFlip_light
 	}));
 
-export const gift3Held = doodad(n('gift-3-held'), sprites.gift_small2, giftOffsetX, giftOffsetY, 3,
+export const gift3Held = doodad(n('gift-3-held'), sprites.gift_small, giftOffsetX, giftOffsetY, 3,
 	giftPickable, mixFlags(EntityFlags.Usable));
 
 //Legacy item
-export const gift5 = doodad(n('gift-5'), sprites.gift_small3, giftOffsetX, giftOffsetY, 0,
+export const gift5 = doodad(n('gift-5'), sprites.gift_smallAlt, giftOffsetX, giftOffsetY, 0,
 	giftInteractive,
 	giftPickable,
 	mixFlags(EntityFlags.Usable));
 
-export const gift5Held = doodad(n('gift-5-held'), sprites.gift_small3, giftOffsetX, giftOffsetY, 0,
+export const gift5Held = doodad(n('gift-5-held'), sprites.gift_smallAlt, giftOffsetX, giftOffsetY, 0,
 	giftInteractive,
 	giftPickable,
 	mixFlags(EntityFlags.Usable));
@@ -87,7 +87,7 @@ export const gift4 = doodad(n('gift-4'), sprites.gift_small, giftOffsetX, giftOf
 
 export const gift4NoCol = doodad(n('gift-4-NoCol'), sprites.gift_small, 7, 12, 2);
 
-export const gift6 = doodad(n('gift-6'), sprites.gift_small4, giftOffsetX, giftOffsetY, 0,
+export const gift6 = doodad(n('gift-6'), sprites.gift_smallAlt, giftOffsetX, giftOffsetY, 1,
 	giftInteractive,
 	giftPickable,
 	mixFlags(EntityFlags.Usable));
