@@ -130,6 +130,7 @@ accountSchema.virtual('characters', {
 });
 accountSchema.index({ updatedAt: 1 });
 accountSchema.index({ 'origins.ip': 1 });
+accountSchema.index({ origins: 1 });
 accountSchema.index({ name: 1, note: 1, roles: 1, emails: 1, 'merges.id': 1 });
 accountSchema.index({ emails: 'text' });
 accountSchema.index({ lastBrowserId: 1 });
