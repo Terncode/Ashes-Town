@@ -176,7 +176,7 @@ export class AccountsSearcher extends DBSearcher<Account> {
 	private async performAuthSearch(query: FilterQuery<Auth>, itemsPerPage = this.itemsPerPage) {
 		const authItems = await dbAuth.find(query, 'account')
 			.limit(this.itemsPerPage)
-			.sort(this.sort || 'createdAt')
+			.sort(this.sortStr)
 			.skip(this.page * itemsPerPage)
 			.lean()
 			.exec() as Auth[];

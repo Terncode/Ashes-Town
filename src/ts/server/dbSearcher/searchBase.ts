@@ -1,6 +1,6 @@
 
 import { clamp, escapeRegExp } from 'lodash';
-import { FilterQuery, Model } from 'mongoose';
+import { Expression, FilterQuery, Model } from 'mongoose';
 import { DBQueryResults, SearchQuery } from '../../common/interfaces/adminInterfaces';
 
 export abstract class DBSearcher<A> {
@@ -16,7 +16,7 @@ export abstract class DBSearcher<A> {
 			  $facet: {
 					totalCount: [{ $count: 'count' }],
 					items: [
-				  { $sort: this.sort ? { [this.sort]: 1 } : { createdAt: 1 } },
+				  { $sort: this.sort },
 				  { $skip: this.page * this.itemsPerPage },
 				  { $limit: this.itemsPerPage },
 				  { $project: this.fields ? this.fields.split(' ').reduce((any, field) => {
@@ -80,7 +80,20 @@ export abstract class DBSearcher<A> {
 	protected get page() {
 		return this.params.page;
 	}
-	protected get sort() {
+	protected get sort(): Record<string, 1 | -1 | Expression.Meta> {
+		console.log(this.params.sort, this, 'aaa');
+		if (this.params.sort) {
+			if (this.params.sort.startsWith('-')) {
+				return { [this.params.sort.substring(1)]: -1 };
+			} else if (this.params.sort.startsWith('+')) {
+				return { [this.params.sort.substring(1)]: 1 };
+			} else {
+				return { [this.params.sort]: 1 };
+			}
+		}
+		return { createdAt: 1};
+	}
+	protected get sortStr() {
 		return this.params.sort || 'createdAt';
 	}
 }

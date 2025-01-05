@@ -6,7 +6,7 @@ import { ObjectId } from 'mongodb';
 
 export class SuspiciousSearcher extends DBSearcher<SuspiciousMessage> {
 	constructor(fields: string, private paramsEx: SearchQueryWithAccount<ObjectId>) {
-		super(dbSuspiciousMessage, fields, paramsEx);
+		super(dbSuspiciousMessage, fields, { ...paramsEx, sort: '-createdAt' });
 	}
 
 	async find() {
@@ -22,8 +22,4 @@ export class SuspiciousSearcher extends DBSearcher<SuspiciousMessage> {
 			return this.performSearch({ map, ...account });
 		}) || await this.performSearch({message: this.regexSearch, ...account }) || Promise.resolve({ items: [], total: 0 });
 	}
-	protected get sort() {
-		return '-createdAt';
-	}
-
 }
