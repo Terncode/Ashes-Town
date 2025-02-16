@@ -1,12 +1,17 @@
 import { HOUR, MINUTE, SECOND } from '../../common/constants';
-import { createAnEntity, emptyOptions, moveEntitiesTool, placeableFireEntitiesMap, placeEntitiesTool, removeEntitiesTool } from '../../common/entities';
+import {
+	createAnEntity, moveEntitiesTool, placeableFireEntitiesMap,
+	placeEntitiesTool, removeEntitiesTool
+} from '../../common/entities';
 import { canPlaceFireEntity, getCampfireBoundary, isMoving } from '../../common/entities/entityUtils';
 import { Entity, EntityState, MapFlags, RoleState } from '../../common/interfaces/interfaces';
 import { mockPaletteManager } from '../../common/paletteManager';
-import { entityCRC, hasFlag, point, removeItemFast } from '../../common/utils';
+import { empty, entityCRC, hasFlag, point, removeItemFast } from '../../common/utils';
 import { saySystem } from '../chat';
 import { findEntitiesAt } from '../entityUtils';
-import { lCannotMoveFireEntity, lCannotPlaceFireEntity, lCannotPlaceWhileMoving, lYouNeedToWait } from '../localization/langServerActions';
+import {
+	lCannotMoveFireEntity, lCannotPlaceFireEntity, lCannotPlaceWhileMoving, lYouNeedToWait
+} from '../localization/langServerActions';
 import { IClient, IClientService, ServerEntity, ServerMap } from '../serverInterfaces';
 import { addMapEditCooldown, isMapEditCooled, moveEntity } from '../serverMap';
 
@@ -116,7 +121,7 @@ export class TemporaryEntities implements IClientService {
 			return;
 		}
 
-		const entityRaw = createAnEntity(type, 0, x, y, emptyOptions, mockPaletteManager, client.map.world);
+		const entityRaw = createAnEntity(type, 0, x, y, empty, mockPaletteManager, client.map.world);
 		entityRaw.state |= EntityState.Editable;
 		const bounds = getCampfireBoundary(entityRaw);
 		const generator = findEntitiesAt(client.map, x, y, bounds, false);

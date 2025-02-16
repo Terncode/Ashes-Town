@@ -7,6 +7,7 @@ import { DBQueryResults, FindAccountQuery } from '../../common/interfaces/adminI
 import { ObjectId } from 'mongodb';
 import { DAY } from '../../common/constants';
 import { DBSearcher } from './searchBase';
+import { empty } from '../../common/utils';
 
 
 export class AccountsSearcher extends DBSearcher<Account> {
@@ -20,41 +21,63 @@ export class AccountsSearcher extends DBSearcher<Account> {
 			const now = new Date();
 			return new Date(now.getTime() - days * DAY);
 		};
-
 		return await this.runWithPrefixRegex('name:', regex => {
-			return Promise.resolve(this.performSearch(not ? { name: { $not: { $regex: regex } } } : { name: { $regex: regex } }));
+			return Promise.resolve(
+				this.performSearch(
+					not ? { name: { $not: { $regex: regex } } } : { name: { $regex: regex } })
+			);
 		}) || await this.runWithPrefixRegex('note:', regex => {
-			return Promise.resolve(this.performSearch(not ? { note: { $not: { $regex: regex } } } : { note: { $regex: regex } }));
+			return Promise.resolve(
+				this.performSearch(
+					not ? { note: { $not: { $regex: regex } } } : { note: { $regex: regex } })
+			);
 		}) || await this.runWithPrefixRegex('email:', regex => {
-			return Promise.resolve(this.performSearch(not ? { emails: { $not: { $elemMatch: { $regex: regex } } } } : { emails: { $elemMatch: { $regex: regex } } }));
+			return Promise.resolve(
+				this.performSearch(
+					not ?
+					{ emails: { $not: { $elemMatch: { $regex: regex } } } } :
+					{ emails: { $elemMatch: { $regex: regex } } })
+			);
 		}) || await this.runWithPrefix('authurl:', url => {
-			return Promise.resolve(this.performAuthSearch(not ? { url: { $exists: true, $ne: url } } : { url }));
+			return Promise.resolve(
+				this.performAuthSearch(not ? { url: { $exists: true, $ne: url } } : { url }));
 		}) || await this.runWithPrefix('role:', role => {
-			return Promise.resolve(this.performSearch(not ? { roles: { $ne: role } } : { roles: role }));
+			return Promise.resolve(
+				this.performSearch(not ? { roles: { $ne: role } } : { roles: role }));
 		}) || await this.runWithPrefix('exact:', name => {
-			return Promise.resolve(this.performSearch(not ? {
-				$expr: {
-					$ne: [
-						{ $toLower: '$name' },
-						name.toLowerCase()
-					]
-				}
-			} : {
-				$expr: {
-					$eq: [
-						{ $toLower: '$name' },
-						name.toLowerCase()
-					]
-				}
-			}));
+			return Promise.resolve(
+				this.performSearch(not ? {
+					$expr: {
+						$ne: [
+							{ $toLower: '$name' },
+							name.toLowerCase()
+						]
+					}
+				} : {
+					$expr: {
+						$eq: [
+							{ $toLower: '$name' },
+							name.toLowerCase()
+						]
+					}
+				}));
 		}) || await this.runWithPrefix('disabled:', () => {
-			return Promise.resolve(this.performAuthSearch(not ? { disabled: { $ne: true } } : { disabled: true }));
+			return Promise.resolve(
+				this.performAuthSearch(not ? { disabled: { $ne: true } } : { disabled: true }));
 		}) || await this.runWithPrefix('banned:', () => {
-			return Promise.resolve(this.performAuthSearch(not ? { banned: { $ne: true } } : { banned: true }));
+			return Promise.resolve(
+				this.performAuthSearch(
+					not ? { banned: { $ne: true } } : { banned: true })
+			);
 		}) || await this.runWithNumber('ignores:', count => {
-			return Promise.resolve(this.performSearch(not ? { $expr: { $lt: [{ $size: '$ignores' }, count] } } : { $expr: { $gte: [{ $size: '$ignores' }, count] } }));
+			return Promise.resolve(
+				this.performSearch(
+					not ?
+					{ $expr: { $lt: [{ $size: '$ignores' }, count] } } :
+					{ $expr: { $gte: [{ $size: '$ignores' }, count] } }));
 		}) || await this.runWithNumber('ponies:', count => {
-			return Promise.resolve(this.performSearch(not ? { characterCount: { $lt: count } } : { characterCount: { $gte: count } }));
+			return Promise.resolve(
+				this.performSearch(not ? { characterCount: { $lt: count } } : { characterCount: { $gte: count } }));
 		}) || await this.runWithNumber('auths:', async count => {
 			const result = await dbAuth.aggregate([
 				{ $group: { _id: '$account', ids: { $push: '$_id' }, count: { $sum: 1 } } },
@@ -94,13 +117,30 @@ export class AccountsSearcher extends DBSearcher<Account> {
 				]
 			}));
 		}) || await this.runWithNumber('spam:', count => {
-			return Promise.resolve(this.performSearch(not ? { $expr: { $lt: [{ $ifNull: ['$counters.spam', 0] }, count] } } : { $expr: { $gte: [{ $ifNull: ['$counters.spam', 0] }, count] } }));
+			return Promise.resolve(
+				this.performSearch(
+					not ?
+					{ $expr: { $lt: [{ $ifNull: ['$counters.spam', 0] }, count] } } :
+					{ $expr: { $gte: [{ $ifNull: ['$counters.spam', 0] }, count] } }));
 		}) || await this.runWithNumber('swearing:', count => {
-			return Promise.resolve(this.performSearch(not ? { $expr: { $lt: [{ $ifNull: ['$counters.swears', 0] }, count] } } : { $expr: { $gte: [{ $ifNull: ['$counters.swears', 0] }, count] } }));
+			return Promise.resolve(
+				this.performSearch(not ?
+					{ $expr: { $lt: [{ $ifNull: ['$counters.swears', 0] }, count] } } :
+					{ $expr: { $gte: [{ $ifNull: ['$counters.swears', 0] }, count] } }));
 		}) || await this.runWithNumber('timeouts:', count => {
-			return Promise.resolve(this.performSearch(not ? { $expr: { $lt: [{ $ifNull: ['$counters.timeouts', 0] }, count] } } : { $expr: { $gte: [{ $ifNull: ['$counters.timeouts', 0] }, count] } }));
+			return Promise.resolve(
+				this.performSearch(
+					not ?
+					{ $expr: { $lt: [{ $ifNull: ['$counters.timeouts', 0] }, count] } } :
+					{ $expr: { $gte: [{ $ifNull: ['$counters.timeouts', 0] }, count] } })
+			);
 		}) || await this.runWithNumber('limits:', count => {
-			return Promise.resolve(this.performSearch(not ? { $expr: { $lt: [{ $ifNull: ['$counters.inviteLimit', 0] }, count] } } : { $expr: { $gte: [{ $ifNull: ['$counters.inviteLimit', 0] }, count] } }));
+			return Promise.resolve(
+				this.performSearch(
+					not ?
+					{ $expr: { $lt: [{ $ifNull: ['$counters.inviteLimit', 0] }, count] } } :
+					{ $expr: { $gte: [{ $ifNull: ['$counters.inviteLimit', 0] }, count] } })
+			);
 		}) || this.genericSearch(not);
 	}
 	protected override performSearch (query: FilterQuery<Account>): Promise<DBQueryResults<Account>> {
@@ -160,18 +200,30 @@ export class AccountsSearcher extends DBSearcher<Account> {
 		const isValidObjectId = ObjectId.isValid(this.search) && /^[a-fA-F0-9]{24}$/.test(this.search);
   		const searchById = isValidObjectId ? new ObjectId(this.search) : this.search;
 
-		const query: FilterQuery<Account> = {
-			[not ?  '$nor' : '$or']: compact([
-				isValidObjectId ? { _id: searchById } : null,
-				{ name: { $regex: this.regexSearch } },
-				{ note: { $regex: this.regexSearch } },
-				{ 'roles': { $elemMatch: { $regex: this.regexSearch } } },
-				{ 'emails': { $elemMatch: { $regex: this.regexSearch } } },
-				{ 'merges': { $elemMatch: { id: this.regexSearch } } }
-			])
-		};
-		const result = await this.performSearch(query);
-		return result;
+		let queryExtra: undefined | any[];
+		const regex = this.getRegexSearch();
+		if (this.search) {
+			queryExtra = [
+				{ name: { $regex: regex } },
+				{ note: { $regex: regex } },
+				{ roles: { $elemMatch: { $regex: regex } } },
+				{ emails: { $elemMatch: { $regex: regex } } },
+				{ merges: { $elemMatch: { id: regex } } }
+			];
+		} else {
+			queryExtra = [];
+		}
+		if (isValidObjectId || queryExtra.length) {
+			const query: FilterQuery<Account> = {
+				[not ?  '$nor' : '$or']: compact([
+					isValidObjectId ? { _id: searchById } : null,
+					...queryExtra
+				])
+			};
+			return this.performSearch(query);
+		}
+
+		return this.performSearch(empty);
 	}
 	private async performAuthSearch(query: FilterQuery<Auth>, itemsPerPage = this.itemsPerPage) {
 		const authItems = await dbAuth.find(query, 'account')

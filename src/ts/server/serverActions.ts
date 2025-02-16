@@ -6,8 +6,10 @@ import {
 } from '../common/interfaces/interfaces';
 import { OFFLINE_PONY, MIN_HIDE_TIME, MAX_HIDE_TIME, PONY_TYPE, KEEP_ALIVE_SECURITY_DELAY,
 	SECOND, DAY, YEAR, RESPAWN_TIME, MAX_HEALTH, RESPAWN_DANGER } from '../common/constants';
-import { toInt, formatDuration, includes, clamp, hasFlag, distanceXY,
-	computeFriendsCRC, removeItem, fromNow, distance, randomPoint, sample } from '../common/utils';
+import {
+	toInt, formatDuration, includes, clamp, hasFlag, distanceXY, computeFriendsCRC, removeItem,
+	fromNow, distance, randomPoint, sample, empty
+} from '../common/utils';
 import * as entities from '../common/entities';
 import { IClient, IgnorePlayer, FindClientByEntityId, AccountService,
 	GetSettings, PartyPVPState } from './serverInterfaces';
@@ -31,7 +33,7 @@ import { findEntities, addMapEditCooldown,
 import { toFriendOnline } from './services/friends';
 import { setupCamera } from '../common/camera';
 import { swapCharacter } from './characterUtils';
-import { createAnEntity, emptyOptions } from '../common/entities';
+import { createAnEntity } from '../common/entities';
 import { trade } from './trade';
 import { isDrunk } from '../common/entities/entityUtils';
 import { banMessage } from '../common/admin/adminUtils';
@@ -1015,14 +1017,18 @@ export class ServerActions implements IServerActions, SocketServer {
 						if (type === 0) {
 							saySystem(this.client, 'Invalid entity');
 						} else {
-							const entity = createAnEntity(type, 0, action.x, action.y, emptyOptions, mockPaletteManager, this.world);
+							const entity = createAnEntity(
+								type, 0, action.x, action.y, empty, mockPaletteManager, this.world
+							);
 							this.world.addEntity(entity, this.map);
 							added.push({ name: entity.name!, entities: [entity] });
 						}
 					}
 					break;
 				case 'clone':
-					let entity = createAnEntity(action.typeNumber, 0, action.x, action.y, emptyOptions, mockPaletteManager, this.world);
+					let entity = createAnEntity(
+						action.typeNumber, 0, action.x, action.y, empty, mockPaletteManager, this.world
+					);
 					Object.assign(entity, action.props);
 					entity.id = 0;
 					this.world.addEntity(entity, this.map);

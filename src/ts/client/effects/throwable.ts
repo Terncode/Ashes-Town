@@ -1,6 +1,8 @@
 import { isEntityColliding } from '../../common/collision';
 import { SECOND } from '../../common/constants';
-import { createAnEntity, emptyOptions, snowballFace, snowballGround, snowballHeld, snowballHeld2 } from '../../common/entities';
+import {
+	createAnEntity, snowballFace, snowballGround, snowballHeld, snowballHeld2
+} from '../../common/entities';
 import { isFacingRight, isPony, isPonyFlying, isPonyLying } from '../../common/entities/entityUtils';
 import { CreateEntityMethod, Playable, Point, Pony } from '../../common/interfaces/interfaces';
 import { setPaletteManager } from '../../common/paletteManager';
@@ -9,7 +11,7 @@ import { toWorldX, toWorldY } from '../../common/positionUtils';
 import { PonyTownGame } from '../game';
 import { setAnimationWithHeadTurn, updatePonyHold } from '../pony';
 import { removeEntity, addEntity, effectEntity } from '../worldMap';
-import { distance, distanceXY, ensureArray, point, sample } from '../../common/utils';
+import { distance, distanceXY, empty, ensureArray, point, sample } from '../../common/utils';
 import { getRegionGlobal, getRegionsAroundRegion } from '../../common/region';
 
 interface IThrowableDef {
@@ -152,7 +154,7 @@ export function executeSnowballThrow(game: PonyTownGame, pony: Pony) {
 
 			const y = pony.y - toWorldY(def.pos.y) + offset;
 			const x = pony.x + (right ? yOffset : -yOffset);
-			const throwable = createAnEntity(hold, 0, x, y, emptyOptions, game.paletteManager, game);
+			const throwable = createAnEntity(hold, 0, x, y, empty, game.paletteManager, game);
 			throwable.update = delta => {
 				let target: Pony | undefined = undefined;
 				age += delta;

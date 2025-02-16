@@ -68,7 +68,7 @@ export abstract class DBSearcher<A> {
 		if (!item) return undefined;
 		return this.onFound(item);
 	}
-	protected get regexSearch() {
+	protected getRegexSearch() {
 		return new RegExp(escapeRegExp(this.search), 'i');
 	}
 	protected get search() {
@@ -81,7 +81,6 @@ export abstract class DBSearcher<A> {
 		return this.params.page;
 	}
 	protected get sort(): Record<string, 1 | -1 | Expression.Meta> {
-		console.log(this.params.sort, this, 'aaa');
 		if (this.params.sort) {
 			if (this.params.sort.startsWith('-')) {
 				return { [this.params.sort.substring(1)]: -1 };

@@ -20,6 +20,8 @@ export class SuspiciousSearcher extends DBSearcher<SuspiciousMessage> {
 			return this.performSearch({ server, ...account });
 		}) || await this.runWithPrefix('map:', map => {
 			return this.performSearch({ map, ...account });
-		}) || await this.performSearch({message: this.regexSearch, ...account }) || Promise.resolve({ items: [], total: 0 });
+		}) || await this.performSearch(
+			{message: this.getRegexSearch(), ...account }) || Promise.resolve({ items: [], total: 0 }
+		);
 	}
 }

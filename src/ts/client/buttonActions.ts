@@ -1,7 +1,8 @@
 import {
 	Expression, ExpressionButtonAction, CommandButtonAction, ActionButtonAction, ItemButtonAction,
 	Eye, Muzzle, Iris, ButtonActionSlot, ExpressionExtra, ButtonAction, ChatType, BodyAnimation,
-	Action, isPartyChat, EntityButtonAction, HeadAnimationProperties, DrawableInstructions, InventoryItem, ToyButtonAction, LocaleIndex
+	Action, isPartyChat, EntityButtonAction, HeadAnimationProperties, DrawableInstructions,
+	InventoryItem, ToyButtonAction, LocaleIndex
 } from '../common/interfaces/interfaces';
 import * as sprites from '../generated/sprites';
 import { createExpression } from './clientUtils';
@@ -9,8 +10,10 @@ import { encodeExpression, decodeExpression } from '../common/encoders/expressio
 import { PonyTownGame } from './game';
 import { boopAction, upAction, downAction, turnHeadAction, interact } from './playerActions';
 import { ACTIONS_LIMIT, COMMAND_ACTION_TIME_DELAY } from '../common/constants';
-import { cloneDeep, hasFlag, pushUniq } from '../common/utils';
-import { boop, defaultHeadFrame, stand, sneeze, yawn, lie, sit, fly, laugh, kiss, excite, nod } from '../common/ponyAnimations';
+import { cloneDeep, emptyArray, hasFlag, pushUniq } from '../common/utils';
+import {
+	boop, defaultHeadFrame, stand, sneeze, yawn, lie, sit, fly, laugh, kiss, excite, nod
+} from '../common/ponyAnimations';
 import { createDefaultPony, syncLockedPonyInfo, toPalette } from '../common/ponyInfo';
 import {
 	ACTION_EXPRESSION_EYE_COLOR, ACTION_EXPRESSION_BG, ACTION_ACTION_COAT_COLOR, WHITE, HEARTS_COLOR,
@@ -24,14 +27,19 @@ import { parseColor, toGrayscale, colorToHexRGB } from '../common/color';
 import { rect } from '../common/rect';
 import { drawTextAligned, HAlign, VAlign } from '../graphics/spriteFont';
 import { fontPal } from '../common/fonts';
-import { isPonyLying, isPonySitting, isPonyStanding, isPonyFlying, isPonyDrunkStanding, isPonyDrunkSitting, isPonyDrunk } from '../common/entities/entityUtils';
+import {
+	isPonyLying, isPonySitting, isPonyStanding, isPonyFlying,
+	isPonyDrunkStanding, isPonyDrunkSitting, isPonyDrunk
+} from '../common/entities/entityUtils';
 import { canPonyFly } from './pony';
-import { apple2, placeEntitiesTool, changeTileTool, changeWallsTool, emptyArray, } from '../common/entities';
+import { apple2, placeEntitiesTool, changeTileTool, changeWallsTool } from '../common/entities';
 import { getInventoryIcon, getInventoryItemById, holdableMap } from '../common/inventory';
 import { UserInput } from './input/input';
 import { DefinedLocalization } from '../common/localization';
 import { spriteSheetsLoaded } from './loadSprites';
-import { createPaletteForPaletteManager, fakePaletteManager, mockPaletteManager } from '../common/paletteManager';
+import {
+	createPaletteForPaletteManager, fakePaletteManager, mockPaletteManager
+} from '../common/paletteManager';
 
 const CANVAS_SIZE = 29;
 const ICON_SIZE = 16;
@@ -39,7 +47,9 @@ const ICON_SIZE = 16;
 const headX = -26;
 const headY = -30;
 const headlessBoopFrame = { ...cloneDeep(boop.frames[7]), head: 0 };
-const headlessBoop: BodyAnimation = { name: '', loop: false, fps: 1, frames: [headlessBoopFrame], disableHeadTurnFrames: 0 };
+const headlessBoop: BodyAnimation = {
+	name: '', loop: false, fps: 1, frames: [headlessBoopFrame], disableHeadTurnFrames: 0
+};
 const itemCache: string[] = [];
 
 function createPony(coatColor: string, wings = false, horn = false) {
@@ -89,15 +99,21 @@ export function expressionButtonAction(expression: Expression | undefined): Expr
 	return { type: 'expression', expression, title: expression ? '' : resetExpression };
 }
 
-export function commandButtonAction(command: string, icon: string, title?: LocaleIndex | string): CommandButtonAction {
+export function commandButtonAction(
+	command: string, icon: string, title?: LocaleIndex | string
+): CommandButtonAction {
 	return { type: 'command', command, title: title || command, icon,  };
 }
 
-export function actionButtonAction(action: string, title: LocaleIndex | string, sendAction = Action.None, key?: UserInput): ActionButtonAction {
+export function actionButtonAction(
+	action: string, title: LocaleIndex | string, sendAction = Action.None, key?: UserInput
+): ActionButtonAction {
 	return { type: 'action', action, title, sendAction, key };
 }
 
-export function itemButtonAction(icon: DrawableInstructions, id: string, count?: number, title?: string): ItemButtonAction {
+export function itemButtonAction(
+	icon: DrawableInstructions, id: string, count?: number, title?: string
+): ItemButtonAction {
 	return { type: 'item', icon, count, title, id};
 }
 
@@ -113,54 +129,191 @@ export function toyButtonAction(name: string, index: number): ToyButtonAction {
 }
 
 const actionActions = [
-	//TODO localize
-	actionButtonAction('down', DefinedLocalization.define({default: 'Sit down / Land', ru: 'Сесть / Приземлиться' }), 0, UserInput.ACTION_DOWN),
-	actionButtonAction('up', DefinedLocalization.define({default: 'Stand up / Fly up', ru: 'Встать / Взлететь ' }), 0, UserInput.UP),
-	actionButtonAction('boop', DefinedLocalization.define({default: 'Boop', ru: 'Буп' }), 0, UserInput.BOOP),
-	actionButtonAction('turn-head', DefinedLocalization.define({default: 'Turn head', ru: 'Повернуть голову' }), 0, UserInput.TURN_HEAD),
-	actionButtonAction('sneeze', DefinedLocalization.define({default: 'Sneeze', ru: 'Чих' }), Action.Sneeze),
-	actionButtonAction('sleep', DefinedLocalization.define({default: 'Sleep', ru: 'Сон' }), Action.Sleep),
-	actionButtonAction('yawn', DefinedLocalization.define({default: 'Yawn', ru: 'Зевок' }), Action.Yawn),
-	actionButtonAction('love', DefinedLocalization.define({default: 'Love', ru: 'Сердечки' }), Action.Love),
-	actionButtonAction('laugh', DefinedLocalization.define({default: 'Laugh', ru: 'Смех' }), Action.Laugh),
-	actionButtonAction('excite', DefinedLocalization.define({default: 'Excite', ru: 'Восторг' }), Action.Excite),
-	actionButtonAction('nod', DefinedLocalization.define({default: 'Nod', ru: 'Кивок' }), Action.Nod),
-	actionButtonAction('blush', DefinedLocalization.define({default: 'Blush', ru: 'Румянец' }), Action.Blush),
-	actionButtonAction('cry', DefinedLocalization.define({default: 'Cry', ru: 'Плач'  }), Action.Cry),
-	actionButtonAction('tears', DefinedLocalization.define({default: 'Tears', ru: 'Слёзы' }), Action.Tears),
-	actionButtonAction('kiss', DefinedLocalization.define({default: 'Kiss', ru: 'Поцелуй' }), Action.Kiss),
-	actionButtonAction('drop', DefinedLocalization.define({default: 'Drop item', ru: 'Выбросить предмет' }), Action.Drop),
-	actionButtonAction('drop-toy', DefinedLocalization.define({default: 'Drop toy', ru: 'Снять игрушку' }), Action.DropToy),
-	actionButtonAction('magic', DefinedLocalization.define({default: 'Magic', ru: 'Магия' }), Action.Magic),
-	actionButtonAction('open-wings', DefinedLocalization.define({default: 'Open wings', ru: 'Раскрыть крылья' }), Action.OpenWings),
-	actionButtonAction('interact', DefinedLocalization.define({default: 'Use item / Interact', ru: 'Взаимодействие' }), 0, UserInput.INTERACT),
+	actionButtonAction(
+		'down',
+		DefinedLocalization.define({default: 'Sit down / Land', ru: 'Сесть / Приземлиться' }),
+		0, UserInput.ACTION_DOWN
+	),
+	actionButtonAction(
+		'up',
+		DefinedLocalization.define({default: 'Stand up / Fly up', ru: 'Встать / Взлететь ' }),
+		0, UserInput.UP
+	),
+	actionButtonAction(
+		'boop',
+		DefinedLocalization.define({default: 'Boop', ru: 'Буп' }),
+		0, UserInput.BOOP
+	),
+	actionButtonAction(
+		'turn-head',
+		DefinedLocalization.define({default: 'Turn head', ru: 'Повернуть голову' }),
+		0, UserInput.TURN_HEAD
+	),
+	actionButtonAction(
+		'sneeze',
+		DefinedLocalization.define({default: 'Sneeze', ru: 'Чих' }),
+		Action.Sneeze
+	),
+	actionButtonAction(
+		'sleep',
+		DefinedLocalization.define({default: 'Sleep', ru: 'Сон' }),
+		Action.Sleep
+	),
+	actionButtonAction(
+		'yawn',
+		DefinedLocalization.define({default: 'Yawn', ru: 'Зевок' }),
+		Action.Yawn
+	),
+	actionButtonAction(
+		'love', DefinedLocalization.define({default: 'Love', ru: 'Сердечки' }),
+		Action.Love
+	),
+	actionButtonAction(
+		'laugh',
+		DefinedLocalization.define({default: 'Laugh', ru: 'Смех' }),
+		Action.Laugh
+	),
+	actionButtonAction(
+		'excite',
+		DefinedLocalization.define({default: 'Excite', ru: 'Восторг' }),
+		Action.Excite
+	),
+	actionButtonAction(
+		'nod',
+		DefinedLocalization.define({default: 'Nod', ru: 'Кивок' }),
+		Action.Nod
+	),
+	actionButtonAction(
+		'blush',
+		DefinedLocalization.define({default: 'Blush', ru: 'Румянец' }),
+		Action.Blush
+	),
+	actionButtonAction(
+		'cry',
+		DefinedLocalization.define({default: 'Cry', ru: 'Плач'  }),
+		Action.Cry
+	),
+	actionButtonAction(
+		'tears',
+		DefinedLocalization.define({default: 'Tears', ru: 'Слёзы' }),
+		Action.Tears
+	),
+	actionButtonAction(
+		'kiss',
+		DefinedLocalization.define({default: 'Kiss', ru: 'Поцелуй' }),
+		Action.Kiss
+	),
+	actionButtonAction(
+		'drop',
+		DefinedLocalization.define({default: 'Drop item', ru: 'Выбросить предмет' }),
+		Action.Drop
+	),
+	actionButtonAction(
+		'drop-toy',
+		DefinedLocalization.define({default: 'Drop toy', ru: 'Снять игрушку' }),
+		Action.DropToy
+	),
+	actionButtonAction(
+		'magic',
+		DefinedLocalization.define({default: 'Magic', ru: 'Магия' }),
+		Action.Magic
+	),
+	actionButtonAction(
+		'open-wings',
+		DefinedLocalization.define({default: 'Open wings', ru: 'Раскрыть крылья' }),
+		Action.OpenWings
+	),
+	actionButtonAction('interact',
+		DefinedLocalization.define({default: 'Use item / Interact', ru: 'Взаимодействие' }),
+		0, UserInput.INTERACT
+	),
 ];
 if (DEVELOPMENT) {
 	actionActions.push(
-		actionButtonAction('shoot', DefinedLocalization.define({default: 'Shoot', ru: 'Стрелять' }), Action.Shoot),
+		actionButtonAction(
+			'shoot',
+			DefinedLocalization.define({default: 'Shoot', ru: 'Стрелять' }),
+			Action.Shoot
+		),
 	);
 }
 
 const actionCommandActions = [
-	commandButtonAction('/consume', '🥣', DefinedLocalization.define({ default: 'Consume item', ru: 'Съесть предмет' })),
-	commandButtonAction('/store', '📦',   DefinedLocalization.define({ default: 'Store item', ru: 'Убрать предмет' })),
+	commandButtonAction('/consume', '🥣',
+		DefinedLocalization.define({ default: 'Consume item', ru: 'Съесть предмет' })
+	),
+	commandButtonAction('/store', '📦',
+		DefinedLocalization.define({ default: 'Store item', ru: 'Убрать предмет' })
+	),
 ];
 
 const houseActions = [
-	actionButtonAction('undo', DefinedLocalization.define({default: 'Undo', ru: 'Отмена' }), 0, UserInput.UNDO),
-	actionButtonAction('redo', DefinedLocalization.define({default: 'Redo', ru: 'Повтор' }), 0, UserInput.REDO),
-	actionButtonAction('next-tool', DefinedLocalization.define({default: 'Next tool', ru: 'След. инструмент' })),
-	actionButtonAction('next-object', DefinedLocalization.define({default: 'Next object', ru: 'След. объект' }), 0, UserInput.TOOL_PLACE_ENTITIES),
-	actionButtonAction('previous-object', DefinedLocalization.define({default: 'Previous object', ru: 'Пред. объект' })),
-	actionButtonAction('paint-object', DefinedLocalization.define({default: 'Switch object type', ru: 'Сменить тип объекта' }), 0, UserInput.TOOL_SWITCH_OBJECT_TYPE),
-	actionButtonAction('move-object', DefinedLocalization.define({default: 'Move object', ru: 'Двигать объект' }), 0, UserInput.TOOL_MOVE_ENTITIES),
-	actionButtonAction('clone-object', DefinedLocalization.define({default: 'Clone object', ru: 'Клонировать объект' }), 0, UserInput.TOOL_MOVE_ENTITIES),
-	actionButtonAction('remove-object', DefinedLocalization.define({default: 'Remove object', ru: 'Удалить объект' }), 0, UserInput.TOOL_REMOVE_ENTITIES),
-	actionButtonAction('next-tile', DefinedLocalization.define({default: 'Next tile', ru: 'След. пол' }), 0, UserInput.TOOL_TILE),
-	actionButtonAction('previous-tile', DefinedLocalization.define({default: 'Previous tile', ru: 'Пред. пол' })),
-	actionButtonAction('next-wall', DefinedLocalization.define({default: 'Next wall', ru: 'След. стена' }), 0, UserInput.TOOL_CHANGE_WALLS),
-	actionButtonAction('previous-wall', DefinedLocalization.define({default: 'Previous wall', ru: 'Пред. стена' })),
-	actionButtonAction('change-wall', DefinedLocalization.define({default: 'Change wall mode', ru: 'Сменить режим стен' })),
+	actionButtonAction(
+		'undo',
+		DefinedLocalization.define({default: 'Undo', ru: 'Отмена' }),
+		0, UserInput.UNDO
+	),
+	actionButtonAction(
+		'redo',
+		DefinedLocalization.define({default: 'Redo', ru: 'Повтор' }),
+		0, UserInput.REDO
+	),
+	actionButtonAction(
+		'next-tool',
+		DefinedLocalization.define({default: 'Next tool', ru: 'След. инструмент' })
+	),
+	actionButtonAction(
+		'next-object',
+		DefinedLocalization.define({default: 'Next object', ru: 'След. объект' }),
+		0, UserInput.TOOL_PLACE_ENTITIES
+	),
+	actionButtonAction(
+		'previous-object',
+		DefinedLocalization.define({default: 'Previous object', ru: 'Пред. объект' })
+	),
+	actionButtonAction(
+		'paint-object',
+		DefinedLocalization.define({default: 'Switch object type', ru: 'Сменить тип объекта' }
+
+		),
+		0, UserInput.TOOL_SWITCH_OBJECT_TYPE
+	),
+	actionButtonAction(
+		'move-object',
+		DefinedLocalization.define({default: 'Move object', ru: 'Двигать объект' }),
+		0, UserInput.TOOL_MOVE_ENTITIES
+	),
+	actionButtonAction(
+		'clone-object',
+		DefinedLocalization.define({default: 'Clone object', ru: 'Клонировать объект' }),
+		0, UserInput.TOOL_MOVE_ENTITIES
+	),
+	actionButtonAction(
+		'remove-object',
+		DefinedLocalization.define({default: 'Remove object', ru: 'Удалить объект' }),
+		0, UserInput.TOOL_REMOVE_ENTITIES
+	),
+	actionButtonAction(
+		'next-tile',
+		DefinedLocalization.define({default: 'Next tile', ru: 'След. пол' }),
+		0, UserInput.TOOL_TILE
+	),
+	actionButtonAction(
+		'previous-tile',
+		DefinedLocalization.define({default: 'Previous tile', ru: 'Пред. пол' })),
+	actionButtonAction(
+		'next-wall',
+		DefinedLocalization.define({default: 'Next wall', ru: 'След. стена' }),
+		0, UserInput.TOOL_CHANGE_WALLS
+	),
+	actionButtonAction(
+		'previous-wall',
+		DefinedLocalization.define({default: 'Previous wall', ru: 'Пред. стена' })
+	),
+	actionButtonAction(
+		'change-wall',
+		DefinedLocalization.define({default: 'Change wall mode', ru: 'Сменить режим стен' })
+	),
 
 
 	// actionButtonAction('save-house', 'Save house'),
@@ -175,14 +328,38 @@ const houseActions = [
 ];
 
 const houseCommands = [
-	commandButtonAction('/savehouse', '🏠', DefinedLocalization.define({default:'Save house', ru: 'Сохранить дом' })),
-	commandButtonAction('/loadhouse', '🏘️', DefinedLocalization.define({default:'Load house', ru: 'Загрузить дом' })),
-	commandButtonAction('/clearhouse', '🧹', DefinedLocalization.define({default:'Clear house', ru: 'Очистить дом' })),
-	commandButtonAction('/resethouse', '🔄', DefinedLocalization.define({default:'Reset house', ru: 'Сбросить дом' })),
-	commandButtonAction('/lockhouse', '🔒', DefinedLocalization.define({default:'Lock house', ru: 'Закрыть дом' })),
-	commandButtonAction('/unlockhouse', '🔓', DefinedLocalization.define({default:'Unlock house', ru: 'Открыть дом' })),
-	commandButtonAction('/removetoolbox', '❌', DefinedLocalization.define({default:'Remove tool box', ru: 'Удалить ящик с инструментами' })),
-	commandButtonAction('/restoretoolbox', '🧰', DefinedLocalization.define({default:'Restore tool box', ru: 'Восстановить ящик с инструментами' })),
+	commandButtonAction(
+		'/savehouse', '🏠',
+		DefinedLocalization.define({default:'Save house', ru: 'Сохранить дом' })
+	),
+	commandButtonAction(
+		'/loadhouse', '🏘️',
+		DefinedLocalization.define({default:'Load house', ru: 'Загрузить дом' })
+	),
+	commandButtonAction(
+		'/clearhouse', '🧹',
+		DefinedLocalization.define({default:'Clear house', ru: 'Очистить дом' })
+	),
+	commandButtonAction(
+		'/resethouse', '🔄',
+		DefinedLocalization.define({default:'Reset house', ru: 'Сбросить дом' })
+	),
+	commandButtonAction(
+		'/lockhouse', '🔒',
+		DefinedLocalization.define({default:'Lock house', ru: 'Закрыть дом' })
+	),
+	commandButtonAction(
+		'/unlockhouse', '🔓',
+		DefinedLocalization.define({default:'Unlock house', ru: 'Открыть дом' })
+	),
+	commandButtonAction(
+		'/removetoolbox', '❌',
+		DefinedLocalization.define({default:'Remove tool box', ru: 'Удалить ящик с инструментами' })
+	),
+	commandButtonAction(
+		'/restoretoolbox', '🧰',
+		DefinedLocalization.define({default:'Restore tool box', ru: 'Восстановить ящик с инструментами' })
+	),
 ];
 
 const commandActions = [
@@ -566,7 +743,9 @@ export function drawAction(canvas: HTMLCanvasElement, action: ButtonAction | und
 					const state = { ...createState(), expression: action.expression };
 					const options = { ...defaultDrawPonyOptions(), noEars: true };
 					drawHead(batch, expressionPony, headX, headY, undefined, undefined,
-						defaultHeadFrame, HeadAnimationProperties.None, state, options, false, 0, 0, 0, false, emptyArray);
+						defaultHeadFrame, HeadAnimationProperties.None, state, options,
+						false, 0, 0, 0, false, emptyArray as any
+					);
 
 					if (action.expression) {
 						const extra = action.expression.extra;

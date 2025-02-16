@@ -6,10 +6,8 @@ import { ACCESS_ERROR, NOT_FOUND_ERROR, OFFLINE_ERROR, PROTECTION_ERROR } from '
 import * as moment from 'moment';
 import { Season, Holiday, SupporterDict } from './interfaces/commonInterfaces';
 
-export const empty = {};
-Object.freeze(empty);
-Object.seal(empty);
-
+export const empty: Readonly<any> = Object.freeze({});
+export const emptyArray: Readonly<any[]> = Object.freeze([]);
 
 // enum
 

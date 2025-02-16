@@ -23,7 +23,10 @@ export async function taskCollectOriginStats() {
 	const uniques = new Set<string>();
 	const duplicates = new Set<string>();
 
-	await iterateThrottle(() => dbAccount.find({origins: { $elemMatch: { $exists: true } }}, 'origins').lean() as Query<Account, Account>, 512, ({ origins }) => {
+	await iterateThrottle(() => dbAccount
+		.find({ 'origins.0': { $exists: true } }, 'origins')
+		.lean() as Query<Account, Account>, 512, ({ origins }) => {
+
 		for (const origin of origins) {
 			totalOrigins++;
 

@@ -1,7 +1,9 @@
 import * as fs from 'fs';
 import * as moment from 'moment';
-import { eventFields, AccountDetails, OtherStats,  EndPointEvents, ChatLogSearchQuery, MapId,
-		DBQueryResults, SearchQueryWithAccount } from '../../common/interfaces/adminInterfaces';
+import {
+	eventFields, AccountDetails, OtherStats,  EndPointEvents, ChatLogSearchQuery, MapId,
+	DBQueryResults, SearchQueryWithAccount
+} from '../../common/interfaces/adminInterfaces';
 import { execAsync } from '../serverUtils';
 import { Account, Origin, Event, iterate, Session, SupporterInvite as DBSupporterInvite,
 	findAccount, ID, Auth, iterateThrottle } from '../db';
@@ -25,12 +27,13 @@ import { ObjectId } from 'mongodb';
 
 let cacheOtherStats: TimestampData<OtherStats> | undefined = undefined;
 
+
 export async function taskCollectOtherStats(): Promise<TimestampData<OtherStats>> {
 	const start = Date.now();
 	let totalIgnores = 0;
 	let authsWithEmptyAccount = 0;
 	let authsWithMissingAccount = 0;
-	const accounts = Account.find({ignores: { $elemMatch: { $exists: true } }}, 'ignores').lean() as Query<IAccount, IAccount>;
+	const accounts = Account.find({ 'ignores.0': { $exists: true } }, 'ignores').lean() as Query<IAccount, IAccount>;
 	await iterate(accounts, ({ ignores }) => {
 		totalIgnores += ignores!.length;
 	});
