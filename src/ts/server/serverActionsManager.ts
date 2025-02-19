@@ -15,7 +15,7 @@ import { pollHidingDataSave, hidingDataPath } from './services/hiding';
 import { World } from './world';
 import { chat } from './logger';
 import { createSay, LogChat } from './chat';
-import { createRunCommand, createCommands, getSpamCommandNames } from './commands';
+import { createRunCommand, createCommands, getSpamCommandNames } from './commands/commands';
 import { createIgnorePlayer, findClientByEntityId, createClientAndPony } from './playerUtils';
 import { createUpdateSettings } from './api/account';
 import { findAccountSafe, updateAccount, Account, findFriendIds, findHideIds } from './db';
