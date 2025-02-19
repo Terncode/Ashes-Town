@@ -13,6 +13,7 @@ import { argv } from 'yargs';
 (global as any).TOOLS = !!argv.tools;
 (global as any).EXPERIMENTAL = !!argv.experimental;
 (global as any).MAPDEV = !!argv.mapdev;
+(global as any).EVENT = !!argv.event;
 (global as any).DB_PROFILER = !!argv.dbprofiler;
 (global as any).SERVER = true;
 (global as any).TIMING = false;

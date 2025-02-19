@@ -37,6 +37,7 @@ import { ServerMap } from './serverInterfaces';
 import { isErrorAlike } from '../common/utils';
 import { ServerConfig } from '../common/interfaces/settingsInterfaces';
 import { MapIdPublic } from '../common/interfaces/adminInterfaces';
+import { createTemplateMainMap } from './maps/templateMap';
 
 export function start(world: World, server: ServerConfig) {
 	const data = readFileSync(pathTo('src', 'ts', 'generated', 'pony.bin'));
@@ -50,25 +51,31 @@ export function start(world: World, server: ServerConfig) {
 	} as any;
 
 	initializeTileHeightmaps();
-	pushPublicMap(createMainMap(world), world);
-	pushPublicMap(createCaveMap(world), world);
-	const stables = [createStableMap(world), createStable2Map(world), createStable3Map(world)];
-	createStableElevators(world, stables[0], stables[1], stables[2]);
-	for (const stable of stables) {
-		pushPublicMap(stable, world);
+
+	if (EVENT) {
+		pushPublicMap(createTemplateMainMap(world), world);
+	} else {
+		pushPublicMap(createMainMap(world), world);
+		pushPublicMap(createCaveMap(world), world);
+		const stables = [createStableMap(world), createStable2Map(world), createStable3Map(world)];
+		createStableElevators(world, stables[0], stables[1], stables[2]);
+		for (const stable of stables) {
+			pushPublicMap(stable, world);
+		}
+
+		pushPublicMap(createSaloonMap(world), world);
+		pushPublicMap(createBoatRentalsMap(world), world);
+		pushPublicMap(createSewersMap(world), world);
+		pushPublicMap(createHouseInterior1(world), world);
+		pushPublicMap(createHouseInterior2(world), world);
+		pushPublicMap(createHouseInterior3(world), world);
+		pushPublicMap(createJailMap(world), world);
+		pushPublicMap(createShelter1(world), world);
+		pushPublicMap(createMotelRoom1Map(world), world);
+		pushPublicMap(createMotelRoom2Map(world), world);
+		pushPublicMap(createMotelRoom3Map(world), world);
 	}
 
-	pushPublicMap(createSaloonMap(world), world);
-	pushPublicMap(createBoatRentalsMap(world), world);
-	pushPublicMap(createSewersMap(world), world);
-	pushPublicMap(createHouseInterior1(world), world);
-	pushPublicMap(createHouseInterior2(world), world);
-	pushPublicMap(createHouseInterior3(world), world);
-	pushPublicMap(createJailMap(world), world);
-	pushPublicMap(createShelter1(world), world);
-	pushPublicMap(createMotelRoom1Map(world), world);
-	pushPublicMap(createMotelRoom2Map(world), world);
-	pushPublicMap(createMotelRoom3Map(world), world);
 
 	//	// custom map
 	//	if (DEVELOPMENT) { // remove `if` when you're ready to publish your map
