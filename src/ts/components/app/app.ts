@@ -75,7 +75,7 @@ export class App implements OnInit, OnDestroy {
 		private router: Router,
 		private activatedRoute: ActivatedRoute,
 		private errorReporter: ErrorReporter,
-	) {	}
+	) {}
 	get canInstall() {
 		return false;
 	}
@@ -121,6 +121,7 @@ export class App implements OnInit, OnDestroy {
 					ga('send', 'pageview');
 				}
 			}));
+
 		}
 
 		if (isBrowserOutdated) {

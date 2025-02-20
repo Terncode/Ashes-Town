@@ -332,14 +332,13 @@ export class PonyTownGame implements Game {
 	placeTile = 0;
 	audioEngine?: AudioEngine;
 	constructor(
-		private storage: StorageService,
-		public settings: SettingsService,
-		public __model: Model,
+		private readonly storage: StorageService,
+		public readonly settings: SettingsService,
+		public readonly __model: Model,
 		visibilityChange: VisibilityChange,
 		private errorReporter: ErrorReporter,
 		private zone: NgZone,
 	) {
-
 		AudioEngine.load(storage, this, visibilityChange, settings).then(audioEngine => {
 			this.audioEngine = audioEngine;
 		});
@@ -404,6 +403,7 @@ export class PonyTownGame implements Game {
 
 		}
 	}
+
 	get isConnected() {
 		return !(!this.__socket || !this.__socket!.isConnected);
 	}

@@ -13,7 +13,8 @@ export interface Texture2D {
 }
 
 export function createEmptyTexture(
-	gl: WebGL, isResizable: boolean, width: number, height: number, format?: number, type?: number, internalFormat?: number
+	gl: WebGL, isResizable: boolean, width: number, height: number,
+	format?: number, type?: number, internalFormat?: number
 ) {
 	if (format === undefined) {
 		format = gl.RGBA;
