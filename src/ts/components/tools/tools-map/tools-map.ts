@@ -17,7 +17,7 @@ import { isCritter } from '../../../common/entities/entityUtils';
 import {
 	createAnEntity, cloud, pony, apple, apple2, orange, orange2, candy, gift1, gift2, appleGreen, appleGreen2, sewersVoidDev, stableDoor
 } from '../../../common/entities';
-import { drawMap } from '../../../client/draw';
+//import { drawMap } from '../../../client/draw';
 import { includes, observableToPromise, hasFlag, point } from '../../../common/utils';
 import { getShadowColor, HOUR_LENGTH, createLightData } from '../../../common/timeUtils';
 import { StorageService } from '../../services/storageService';
@@ -193,7 +193,9 @@ function drawTheMap(canvas: HTMLCanvasElement, map: WorldMap, info: ToolsMapOthe
 			}
 		}
 		updateMap(map, 0);
-		drawMap(batch, map, camera, {} as any, drawOptions, tileSets, []);
+		tileSets;
+		batch;
+		//drawMap(batch, map, camera, {} as any, drawOptions, tileSets, []);
 	});
 	canvas.width = Math.floor(mapCanvas.width / scale);
 	canvas.height = Math.floor(mapCanvas.height / scale);

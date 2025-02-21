@@ -1774,32 +1774,17 @@ export class PonyTownGame implements Game {
 		drawFullScreenMessage(paletteBatch, this.camera.animator, message, palettes.mainFont.white);
 	}
 	private drawMap(webgl: WebGL, map: WorldMap, viewMatrix: Matrix4, lighting: Float32Array, options: DrawOptions) {
-		const { gl, paletteBatch, paletteShader, paletteShaderWithDepth } = webgl;
+		const { paletteBatch, paletteShader, paletteShaderWithDepth } = webgl;
 		const camera = this.camera.animator;
 		const mapPaletteShader = options.useDepthBuffer ? paletteShaderWithDepth : paletteShader;
 
 		TIMING && timeStart('drawMap');
 		if (this.tileSets && this.__player) {
-			const playerScreenX = toScreenX(this.__player.x);
-			const playerScreenY = toScreenYWithZ(this.__player.y - 0.85, this.__player.z);
-			const playerX = playerScreenX * viewMatrix[0] + playerScreenY * viewMatrix[4] + viewMatrix[12];
-			const playerY = playerScreenX * viewMatrix[1] + playerScreenY * viewMatrix[5] + viewMatrix[13];
-			const actualZoom = this.zoom * integerPixelRatio();
-
-			gl.useProgram(mapPaletteShader.program);
-			gl.uniformMatrix4fv(mapPaletteShader.uniforms.transform, false, viewMatrix);
-			gl.uniform4fv(mapPaletteShader.uniforms.lighting, lighting);
-			gl.uniform3f(mapPaletteShader.uniforms.pixelSize_scale,
-				this.paletteManager.pixelSize,
-				camera.w / camera.h / actualZoom,
-				1.0 / actualZoom);
-			gl.uniform1f(mapPaletteShader.uniforms.textureSize, 1.0 / paletteSpriteSheet.texture!.width);
-			gl.uniform2f(mapPaletteShader.uniforms.playerPos, playerX, playerY);
-			bindTexture(gl, 0, paletteSpriteSheet.texture);
-			bindTexture(gl, 1, this.paletteManager.texture);
+			this.spriteProgram(webgl, viewMatrix, options, lighting);
 			paletteBatch.begin();
 			this.entitiesDrawn = drawMap(
-				paletteBatch, map, camera, this.__player, options, this.tileSets, this.editor.selectedEntities);
+				paletteBatch, map, camera, this.__player, options, this.tileSets,
+				this.editor.selectedEntities);
 			if (DEVELOPMENT && this.__drawOptions.__debug.showHeightmap) {
 				(this.weatherHandler as any).rainHandler.drawDebug(paletteBatch, this.__map, camera);
 			}
@@ -1821,6 +1806,31 @@ export class PonyTownGame implements Game {
 		this.clearCanvas = false;
 		TIMING && timeEnd();
 	}
+	private spriteProgram = (webgl: WebGL, viewMatrix: Matrix4, options: DrawOptions, lighting: Float32Array) => {
+		const { gl, paletteShader, paletteShaderWithDepth } = webgl;
+		const camera = this.camera.animator;
+		const mapPaletteShader = options.useDepthBuffer ? paletteShaderWithDepth : paletteShader;
+
+		if (this.tileSets && this.__player) {
+			const playerScreenX = toScreenX(this.__player.x);
+			const playerScreenY = toScreenYWithZ(this.__player.y - 0.85, this.__player.z);
+			const playerX = playerScreenX * viewMatrix[0] + playerScreenY * viewMatrix[4] + viewMatrix[12];
+			const playerY = playerScreenX * viewMatrix[1] + playerScreenY * viewMatrix[5] + viewMatrix[13];
+			const actualZoom = this.zoom * integerPixelRatio();
+
+			gl.useProgram(mapPaletteShader.program);
+			gl.uniformMatrix4fv(mapPaletteShader.uniforms.transform, false, viewMatrix);
+			gl.uniform4fv(mapPaletteShader.uniforms.lighting, lighting);
+			gl.uniform3f(mapPaletteShader.uniforms.pixelSize_scale,
+				this.paletteManager.pixelSize,
+				camera.w / camera.h / actualZoom,
+				1.0 / actualZoom);
+			gl.uniform1f(mapPaletteShader.uniforms.textureSize, 1.0 / paletteSpriteSheet.texture!.width);
+			gl.uniform2f(mapPaletteShader.uniforms.playerPos, playerX, playerY);
+			bindTexture(gl, 0, paletteSpriteSheet.texture);
+			bindTexture(gl, 1, this.paletteManager.texture);
+		}
+	};
 	isCollidingPathFinder(x: number, y: number) {
 		return isCollidingPathFinder(x, y, this.__map);
 	}

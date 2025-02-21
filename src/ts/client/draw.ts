@@ -40,14 +40,14 @@ import { compact } from 'lodash';
 import { PlayingSound } from './audio/playingSound';
 
 const SELECTED_ENTITY_BOUNDS = withAlphaFloat(ORANGE, 0.5);
-
-function drawEntities(batch: PaletteSpriteBatch, player: Pony, map: WorldMap, camera: Camera, options: DrawOptions) {
+function drawEntities(
+	batch: PaletteSpriteBatch, player: Pony, map: WorldMap, camera: Camera, options: DrawOptions
+) {
 	const entities = map.__entitiesDrawable;
 	const drawHidden = options.__drawHidden;
 	let entitiesDrawn = 0;
 	let playerDrawn = false;
 	let depthStep = 1.0 / entities.length;
-
 	for (let entity of entities) {
 		if (isBoundsVisible(camera, entity.rtBounds.bounds, entity.x, entity.y) && (!isHidden(entity) || drawHidden)) {
 			const depth = depthStep * entitiesDrawn;
@@ -174,7 +174,7 @@ export function hasLightSprite(entity: Entity) {
 
 export function drawMap(
 	batch: PaletteSpriteBatch, map: WorldMap, camera: Camera, player: Pony,
-	options: DrawOptions, tileSets: TileSets, selectedEntities: Entity[],
+	options: DrawOptions, tileSets: TileSets, selectedEntities: Entity[]
 ) {
 	TIMING && timeStart('forEachRegion');
 	batch.depth = 1.0;
@@ -192,7 +192,9 @@ export function drawMap(
 	TIMING && timeEnd();
 
 	TIMING && timeStart('drawEntities');
-	const entitiesDrawn = drawEntities(batch, player, map, camera, options);
+	const entitiesDrawn = drawEntities(
+		batch, player, map, camera, options
+	);
 	batch.depth = 1.0;
 	TIMING && timeEnd();
 
