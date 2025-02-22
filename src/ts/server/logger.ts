@@ -3,7 +3,7 @@ import { console, dailyfile } from 'tracer';
 import * as chalk from 'chalk';
 import { ChatType, isPublicChat } from '../common/interfaces/interfaces';
 import { IClient } from './serverInterfaces';
-import { getChatPrefix } from './commands';
+import { getChatPrefix } from './commands/commands';
 import { isMutedOrShadowed } from './playerUtils';
 import { pathTo } from './paths';
 import { ID } from './db';

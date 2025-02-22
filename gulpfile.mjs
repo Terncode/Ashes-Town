@@ -36,7 +36,7 @@ const HASH = _.range(0, 10).map(() => chars[Math.floor(Math.random() * chars.len
 const sass = gulpSass(dartSass);
 
 let development = true;
-
+let event = false;
 // function swallowError(e) {
 // 	console.log(e.message);
 // 	this.emit('end');
@@ -525,7 +525,7 @@ const serverDev = cb => {
 	if (!argv.noserver) {
 		const serverPath = path.join('src', 'scripts', 'server', 'server.js');
 		const options = { env: { NODE_OPTIONS: '--inspect' } };
-		const commonArgs = [serverPath, '--inspect', '--color', '--beta', '--admin'];
+		const commonArgs = [serverPath, '--inspect', '--color', '--beta', '--admin', ...(event ? ['--event'] : [])];
 		const server = argv.adm ?
 			liveServer([...commonArgs, '--adm'], options) :
 			liveServer([...commonArgs, '--login', '--game', '--tools'], options);
@@ -676,6 +676,10 @@ export const admin = adminTask;
 export const build = buildTask;
 export const buildNew = buildTaskNew;
 export const dev = devTask;
+export const eventdev = () => {
+	event = true;
+	return dev();
+};
 export const icn = icons;
 export const sprites = buildSpritesTask;
 //export const test = watchTestsTask;
