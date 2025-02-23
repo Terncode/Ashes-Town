@@ -75,7 +75,12 @@ const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'main1.json
 const mainMapTiles = deserializeTilesFromString(mainMapData.tiles);
 
 
-const foliages = [array(40, entities.foliagesSmallArr0), array(10, entities.foliagesMedArr0), array(5, entities.foliagesLargeArr0), array(1, entities.foliagesSmallArr1)].flat().flat();
+const foliages = [
+	array(40, entities.foliagesSmallArr0),
+	array(10, entities.foliagesMedArr0),
+	array(5, entities.foliagesLargeArr0),
+	array(1, entities.foliagesSmallArr1)
+].flat().flat();
 
 interface AIRefs {
 	giantAi?: GiantAI;
@@ -10633,7 +10638,6 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.ladderInteractible(89.5, 6.55)).trigger = (_, client) => teleportTo(client, 89.84375, 3.375); //down
 	add(entities.woodenladderCliff(89.5, 4));
 	add(entities.ladderInteractible(89.5, 3.67)).trigger = (_, client) => teleportTo(client, 89.84375, 7.875); //up
-
 
 	// !random
 	add(setFacingRight(entities.railroadSignBack(286, 259.5)));

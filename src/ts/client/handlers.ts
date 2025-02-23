@@ -1,15 +1,25 @@
 import { compact, escapeRegExp, repeat, random } from 'lodash';
 import {
-	Entity, Region, Pony, EntityState, PonyOptions, MessageType, isNonIgnorableMessage, EntityPlayerState,
-	EntityOrPonyOptions, isPublicMessage, FakeEntity, Action, WorldMap, DoAction, UpdateType, DecodedUpdate,
-	PonyData, WorldStateFlags, FriendStatusData, FriendStatusFlags, isWhisper, isWhisperTo, CreateInventoryItem,
-	DrawOptions, InventoryItem, Palette, PaletteSpriteBatch, Flying, isTypingMessage, EntityFlags, Rect, PaletteManager
+	Entity, Region, Pony, EntityState, PonyOptions, MessageType, isNonIgnorableMessage,
+	EntityPlayerState, EntityOrPonyOptions, isPublicMessage, FakeEntity, Action, WorldMap,
+	DoAction, UpdateType, DecodedUpdate, PonyData, WorldStateFlags, FriendStatusData,
+	FriendStatusFlags, isWhisper, isWhisperTo, CreateInventoryItem,	DrawOptions, InventoryItem,
+	Palette, PaletteSpriteBatch, Flying, isTypingMessage, EntityFlags, Rect, PaletteManager
 } from '../common/interfaces/interfaces';
-import { bitmask, setFlag, findById, distance, hasFlag, distanceXY, invalidEnum, removeItem, assignAndClean, pushUniq, att, clamp } from '../common/utils';
+import {
+	bitmask, setFlag, findById, distance, hasFlag, distanceXY, invalidEnum, removeItem,
+	assignAndClean, pushUniq, att, clamp
+} from '../common/utils';
 import { isChatVisible } from '../common/camera';
-import { createRegion, getEntityCorrectedRegion, getRegionGlobal, getRegionUnsafe, invalidateRegionsCollider, worldToRegionX, worldToRegionY } from '../common/region';
+import {
+	createRegion, getEntityCorrectedRegion, getRegionGlobal, getRegionUnsafe,
+	invalidateRegionsCollider, worldToRegionX, worldToRegionY
+} from '../common/region';
 import { createAnEntity, item, poof, poof2 } from '../common/entities';
-import { getPonyState, setPonyState, isPonyFlying, addChatBubble, isHidden, isPony, addOrRemoveFromEntityList } from '../common/entities/entityUtils';
+import {
+	getPonyState, setPonyState, isPonyFlying, addChatBubble, isHidden,
+	isPony, addOrRemoveFromEntityList
+} from '../common/entities/entityUtils';
 import {
 	createPony, setPonyExpression, updatePonyInfo, updatePonyHold, doPonyAction, hasHeadAnimation,
 	setHeadAnimation,
@@ -1129,6 +1139,7 @@ function createEntityOrPony(
 			if (!entity.options) entity.options = {};
 			entity.options.ownershipCRC = options.ownershipCRC;
 		}
+		updateEntityOptionsInternal(entity, options, game);
 		return entity;
 	}
 }
