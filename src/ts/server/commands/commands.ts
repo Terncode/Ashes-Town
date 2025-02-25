@@ -23,6 +23,7 @@ import { createHighPrivilegedCommands } from './commandHighPrivalaged';
 import { createMapCommands } from './commandMap';
 import { createBetaCommands } from './createBetaCommands';
 import { createEditorCommands } from './commandEditor';
+import { createDevEditorCommands } from './createDevEditorCommands';
 
 export interface CommandContext {
 	world: World;
@@ -46,6 +47,7 @@ export function createCommands(world: World): Command[] {
 		...createDevelopmentCommands(),
 		...createUserCommands(commands),
 		...createBetaCommands(),
+		...createDevEditorCommands(world),
 		...createShouldNotBeCalledCommands(),
 	]));
 	return commands;
