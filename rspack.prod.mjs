@@ -75,6 +75,7 @@ export default (args = {}) =>
 					ngI18nClosureMode: false, // disables localization closure
 					ngDevMode: false, // Disable angular dev
 					MAPDEV: !!args.mapdev,
+					EVENT: !!args.event,
 				},
 			},
 			module: {
