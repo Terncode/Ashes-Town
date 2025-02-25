@@ -8,7 +8,7 @@ import { AudioChannelType } from '../interfaces';
 export interface OnVolumeChange {
 	type: AudioChannelType | 'master';
 	value: number;
-	valueWithMaster: number;
+	master: number;
 }
 
 export function getDefaultAudioSettings(): AudioSettings {
@@ -45,7 +45,6 @@ export class VolumeManager {
 		if (this.focusLoss)
 			return;
 
-
 		const s = this.settings.browser.audio!;
 		const ae = this.audioEngine;
 
@@ -58,10 +57,12 @@ export class VolumeManager {
 		ae.music.volume = VolumeManager.volumeToDecimal(s.music) * VolumeManager.volumeToDecimal(s.master);
 	}
 
-	// private emit(type: OnVolumeChange['type'], value: OnVolumeChange['value'],
-	// 	valueWithMaster: OnVolumeChange['valueWithMaster']) {
-	// 	this.onVolumeChanged.next({ type, value, valueWithMaster });
-	// }
+	private emit(
+		type: OnVolumeChange['type'], value: OnVolumeChange['value'],
+		master: OnVolumeChange['master']
+	) {
+		this.onVolumeChanged.next({ type, value, master });
+	}
 	setStereoMode(value: AudioStereoMode) {
 		this.settings.browser.audio!.stereoMode = value;
 		this.save();
@@ -79,7 +80,6 @@ export class VolumeManager {
 	setVolume(type: OnVolumeChange['type'], volume: number) {
 		this.settings.browser.audio![type] = volume;
 		this._setVolume(type, VolumeManager.volumeToDecimal(volume));
-		this.save();
 	}
 
 	private _setVolume(type: OnVolumeChange['type'], value: number) {
@@ -104,6 +104,7 @@ export class VolumeManager {
 				this.audioEngine.music.volume = value * VolumeManager.volumeToDecimal(this.audioSettings.master);
 				break;
 		}
+		this.emit(type, this.getVolume(type), this.getVolume('master'));
 		this.save();
 	}
 

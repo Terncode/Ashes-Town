@@ -361,7 +361,7 @@ export class PonyTownGame implements Game {
 	mapEditing: MapEditing;
 	placeEntity = 0;
 	placeTile = 0;
-	audioEngine?: AudioEngine;
+	audioEngine?: AudioEngine | undefined | null;
 	constructor(
 		private readonly storage: StorageService,
 		public readonly settings: SettingsService,
@@ -422,7 +422,6 @@ export class PonyTownGame implements Game {
 		}
 
 		this.zoom = this.getZoom();
-
 
 		this.__debug = storage.getJSON('debug', {});
 		this.__drawOptions.error = message => errorReporter.reportError(message);

@@ -28,6 +28,7 @@ import { lDisableSafeModeWarning } from '../../../client/localization/langMisc';
 import { STORAGE_KEY_AUDIO_DISABLE_LOADING, STORAGE_KEY_FAILSAFE_STATUS } from '../../../client/constantsStorage';
 import { setMusicVolume } from '../../../client/audio/audioUtils';
 import { AudioEngine } from '../../../client/audio/audioEngine';
+import { compact } from 'lodash';
 
 class ObservableVolumeControl {
 	constructor(
@@ -60,13 +61,13 @@ class ObservableVolumeControl {
 }
 
 function createAudioObservers(vm: VolumeManager, audioEngine: AudioEngine) {
-	const channelType: [AudioChannelType, LocaleIndex][] = [
+	const channelType: [AudioChannelType, LocaleIndex][] = compact([
 		['music', lang.lMusicVolume],
 		['ambient', lang.lAmbientVolume],
 		['entities', lang.lEntitiesVolume],
 		['notification', lang.lNotificationVolume],
 		['ui', lang.lUIVolume]
-	];
+	]);
 	const defaultAudioSettings = getDefaultAudioSettings();
 
 	const channels = channelType.map(([s, index]) =>

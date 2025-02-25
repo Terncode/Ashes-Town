@@ -41,6 +41,8 @@ export interface AudioSpriteDefinitions {
 }
 
 
-export const AUDIO_CHANNEL_TYPES = ['music', 'ambient', 'entities', 'ui', 'notification'] as const;
+export const AUDIO_CHANNEL_TYPES = [
+	'music', 'ambient', 'entities', 'ui', 'notification'
+] as const;
 export type AudioChannelType = (typeof AUDIO_CHANNEL_TYPES)[number];
 

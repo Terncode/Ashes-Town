@@ -76,8 +76,12 @@ export class SettingsBox implements OnInit, OnDestroy {
 		return this.game.audioEngine?.volumeManager?.getVolume('music') ?? 0;
 	}
 	set musicVolume(value: number) {
-		if (this.game.audioEngine)
+		if (this.game.audioEngine) {
 			setMusicVolume(this.game.audioEngine, value);
+		}
+	}
+	get musicLocale() {
+		return this.getLang(lang2.lMusicVolume);
 	}
 	get masterVolumeIcon() {
 		return this.masterVolume === 0 ? faVolumeOff : (this.masterVolume < 50 ? faVolumeDown : faVolumeUp);

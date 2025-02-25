@@ -34,7 +34,7 @@ ng-template(#actionsModal)
 					button.btn.btn-xs.btn-outline-secondary.ml-2((click)="openAudioSettings()" aria-label="Zoom in")
 						fa-icon([icon]="cogIcon" [fixedWidth]="true")
 				.dropdown-item.dropdown-item-static.mb-1
-					a.d-block {{getLang(lang2.lMusicVolume)}}
+					a.d-block {{musicLocale}}
 					a((click)="toggleMusicVolume($event)" title="Toggle sound")
 						fa-icon([icon]="musicVolumeIcon" [fixedWidth]="true")
 					slider-bar([(value)]="musicVolume" [step]="1" (started)="ambientVolumeStarted()")
