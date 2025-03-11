@@ -5,8 +5,9 @@ import { MapType } from '../../common/interfaces/commonInterfaces';
 import { TileType } from '../../common/interfaces/interfaces';
 import { removeItemFast } from '../../common/utils';
 import { saySystem } from '../chat';
+import { moveAllClientsFromMapToMap } from '../maps/utils/editor';
 import { mainMinimapMap } from '../maps/utils/minimap';
-import { IClient, MapUsage } from '../serverInterfaces';
+import { MapUsage } from '../serverInterfaces';
 import { createServerMap } from '../serverMap';
 import { goToMap, World } from '../world';
 import { command } from './commandUtils';
@@ -61,17 +62,9 @@ export function createDevEditorCommands(world: World) {
 					.find(e => e.usage === MapUsage.Public && e.id === mapName);
 
 				if (map) {
-					const clients = new Set<IClient>();
-					for (const region of map.__regions) {
-						for (const client of region.subClients) {
-							clients.add(client);
-						}
-					}
 					const newMap = world.maps.find(e => e !== map);
 					if (newMap) {
-						for (const client of clients) {
-							goToMap(world, client, newMap.id);
-						}
+						const clients = moveAllClientsFromMapToMap(world, map, newMap);
 						removeItemFast(world.maps, map);
 						setTimeout(() => {
 							for (const client of clients) {

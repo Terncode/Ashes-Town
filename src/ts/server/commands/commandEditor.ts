@@ -1,5 +1,6 @@
 import { createFSSafeName, isErrorAlike } from '../../common/utils';
 import { saySystem } from '../chat';
+import { saveEvent } from '../maps/utils/editor';
 import { pathTo } from '../paths';
 import {
 	saveMapToFile, loadMapFromFile, saveMapInStore, loadMapFromStore, clearMap,
@@ -63,10 +64,10 @@ export function createEditorCommands() {
 				}
 			} catch (err) {
 				if (isErrorAlike(err)) {
-					saySystem(client, `Error occured while trying to read: ${err.message}`);
+					saySystem(client, `Error occurred while trying to read: ${err.message}`);
 				} else {
 					console.log(err);
-					saySystem(client, `An error occured during read`);
+					saySystem(client, `An error occurred during read`);
 				}
 				return;
 			}
@@ -119,10 +120,10 @@ export function createEditorCommands() {
 					}
 				} catch (err) {
 					if (isErrorAlike(err)) {
-						saySystem(client, `Error occured while trying to read: ${err.message}`);
+						saySystem(client, `Error occurred while trying to read: ${err.message}`);
 					} else {
 						console.log(err);
-						saySystem(client, `An error occured during read`);
+						saySystem(client, `An error occurred during read`);
 					}
 				}
 			}),
@@ -132,9 +133,16 @@ export function createEditorCommands() {
 			'admin',
 			async  ( { world }, client) => {
 				const i = clearEditorCache(world);
-				saySystem(client, `Editor cache cleard ${i} entities`);
+				saySystem(client, `Editor cache cleared ${i} entities`);
 			}),
-
+		(BETA || DEVELOPMENT || MAPDEV) && command(
+			['admin.saveevent', 'admin.save-event'],
+			'/admin.saveevent - Save event map',
+			'admin',
+			async ( { world }, client, message) => {
+				const file = await saveEvent(world, message);
+				saySystem(client, `Saved under ${file}`);
+			}),
 		// (EXPERIMENTAL || DEVELOPMENT) && command(
 		// ['experimental.loadmap', 'exd'],
 		// '/exd or /experimental.loadmap <id.json> OR /exd - loads saved map',
