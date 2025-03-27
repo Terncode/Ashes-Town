@@ -5,7 +5,6 @@ import {
 	DoAction, UpdateType, DecodedUpdate, PonyData, WorldStateFlags, FriendStatusData,
 	FriendStatusFlags, isWhisper, isWhisperTo, CreateInventoryItem, DrawOptions, InventoryItem,
 	Palette, PaletteSpriteBatch, Flying, isTypingMessage, EntityFlags, Rect, PaletteManager,
-	EntityBounds
 } from '../common/interfaces/interfaces';
 import {
 	bitmask, setFlag, findById, distance, hasFlag, distanceXY, invalidEnum, removeItem,
@@ -157,14 +156,11 @@ function handleAddEntity(game: PonyTownGame, update: DecodedUpdate, initial: boo
 		entity.name = entity.name || ' ';
 		pushUniq(game.__map.__entitiesWithHealth, entity);
 	}
-	if (options.overrideBounds) {
-		applyOverrideBounds(entity, options.overrideBounds);
-	}
 	if (action !== undefined) {
 		handleAction(game, id, action);
 	}
 
-	updateEntityRuntimeBounds(entity);
+	updateEntityRuntimeBounds(entity, options.overrideBounds);
 }
 
 export function handleUpdateEntity(game: PonyTownGame, update: DecodedUpdate) {
@@ -304,12 +300,8 @@ export function handleUpdateEntity(game: PonyTownGame, update: DecodedUpdate) {
 				pushUniq(targetRegion.colliders, entity);
 			}
 		}
-		if (options?.overrideBounds) {
-			applyOverrideBounds(entity, options.overrideBounds);
-		}
-
 		applyIfSelected(game, id);
-		updateEntityRuntimeBounds(entity);
+		updateEntityRuntimeBounds(entity, options?.overrideBounds);
 	} else {
 		log(`handleUpdateEntity: missing entity: ${id}`);
 	}
@@ -846,22 +838,6 @@ export function playEffect(game: PonyTownGame, target: Entity, type: number) {
 	}
 }
 
-function toBoundsOrUndefined(bounds: Rect | undefined) {
-	return bounds ? rect(bounds.x, bounds.y, bounds.w, bounds.h) : undefined;
-}
-
-
-
-function applyOverrideBounds(entity: Entity, override: EntityBounds) {
-	entity.rtBounds.interactBounds = toBoundsOrUndefined(override.interactBounds) || toBoundsOrUndefined(entity.bounds.interactBounds);
-	entity.rtBounds.bounds = toBoundsOrUndefined(override.bounds) || toBoundsOrUndefined(entity.rtBounds.bounds);
-	entity.rtBounds.lightBounds = toBoundsOrUndefined(override.lightBounds) || toBoundsOrUndefined(entity.rtBounds.lightBounds);
-	entity.rtBounds.lightSpriteBounds = toBoundsOrUndefined(override.lightSpriteBounds) || toBoundsOrUndefined(entity.rtBounds.lightSpriteBounds);
-	entity.rtBounds.triggerBounds = toBoundsOrUndefined(override.triggerBounds) || toBoundsOrUndefined(entity.rtBounds.triggerBounds);
-	entity.rtBounds.collidersBounds = toBoundsOrUndefined(override.collidersBounds) || toBoundsOrUndefined(entity.rtBounds.collidersBounds);
-	entity.rtBounds.coverBounds = toBoundsOrUndefined(override.coverBounds) || toBoundsOrUndefined(entity.rtBounds.coverBounds);
-	entity.rtBounds.chatBounds = toBoundsOrUndefined(override.chatBounds) || toBoundsOrUndefined(entity.rtBounds.chatBounds);
-}
 
 export function findEntityOrMockByAnyMeans(game: PonyTownGame, id: number) {
 	if (!id) {
