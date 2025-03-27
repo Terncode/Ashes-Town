@@ -64,12 +64,14 @@ function serializeEntities(map: ServerMap) {
 	const entitiesSerialized: SerializedEntity<any>[] = [];
 	for (const { entities } of map.__regions) {
 		for (const entity of entities) {
-			entitiesSerialized.push({
-				type: getEntityTypeName(entity.type),
-				x: entity.x,
-				y: entity.y,
-				options: entity.options
-			});
+			if (!entity.client) {
+				entitiesSerialized.push({
+					type: getEntityTypeName(entity.type),
+					x: entity.x,
+					y: entity.y,
+					options: entity.options
+				});
+			}
 		}
 	}
 	return entitiesSerialized;
