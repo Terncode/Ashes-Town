@@ -44,3 +44,4 @@ RegisterSerializer.register<TriggerData>('trigger')
 		}
 		entity.trigger = undefined;
 	}).build();
+

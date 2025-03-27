@@ -24,3 +24,4 @@ export interface TriggerTeleport extends TriggerBase {
 }
 
 export type TriggerData = TriggerGoto | TriggerTeleport;
+

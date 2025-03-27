@@ -2647,8 +2647,10 @@ export interface GenericEntityOptions {
 	flipped?: boolean;
 }
 
-export type EntityOptions = PonyEntityOptions | SpiderEntityOptions | SignEntityOptions | ItemsOptions | GenericEntityOptions | {};
-export type EntityOrPonyOptions = Partial<PonyOptions> & Partial<NPCOptions> & EntityOptions & EntityOptions & OwnableEntity & EntityOpts;
+export type EntityOptions = PonyEntityOptions | SpiderEntityOptions |
+	SignEntityOptions | ItemsOptions | GenericEntityOptions | {};
+export type EntityOrPonyOptions = Partial<PonyOptions> & Partial<NPCOptions> &
+	EntityOptions & EntityOptions & OwnableEntity & EntityOpts & OverrideBounds;
 
 export interface EntityWorldState {
 	season: Season;
