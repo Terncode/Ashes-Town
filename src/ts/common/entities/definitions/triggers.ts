@@ -3,6 +3,9 @@ import { EntityFlags } from '../../interfaces/interfaces';
 import { mixTrigger, mixFlags } from '../mixins';
 import { registerMix, n } from '../register';
 
+export const trigger = registerMix(n('trigger'),
+	mixTrigger(-10, -10, 10, 10, true));
+
 export const triggerDoor = registerMix(n('trigger-door'),
 	mixTrigger(-32, -6, 64, 12, true));
 

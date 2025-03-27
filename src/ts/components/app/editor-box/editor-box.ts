@@ -227,6 +227,10 @@ export class EditorBox implements OnInit {
 		const names = uniq(types.map(obj => `${this.getEntityName(obj.type)}${obj.parent ? '(child)' : ''}`));
 		return types.length === 1 ? `${names} [${entities[0].id}]` : names;
 	}
+	get entity() {
+		return this.editor.selectedEntities.length === 1 ? this.editor.selectedEntities[0] : undefined;
+	}
+
 	get entityLightColor() {
 		return colorToHexRGB(this.getEntityValue(e => e && e.lightColor || BLACK));
 	}

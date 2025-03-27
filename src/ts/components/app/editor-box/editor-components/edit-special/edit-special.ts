@@ -1,0 +1,16 @@
+import { Component, Input } from '@angular/core';
+import { Entity } from '../../../../../common/interfaces/interfaces';
+import { trigger } from '../../../../../common/entities/definitions/triggers';
+
+@Component({
+	selector: 'edit-special',
+	styleUrls: ['edit-special.scss'],
+	templateUrl: 'edit-special.pug',
+})
+export class EditSpecial {
+	@Input() entity?: Entity;
+
+	get isTrigger() {
+		return this.entity?.type === trigger.type;
+	}
+}

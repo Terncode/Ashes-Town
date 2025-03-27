@@ -3,6 +3,7 @@ import {
 	PlayerAction, ModAction, ChatType, PonyData, IServerActions, TileType, Action, EditorAction,
 	EntityOrPonyOptions, LeaveReason, SupporterInvite, InfoFlags, AccountSettings, FriendStatusFlags,
 	SelectFlags, UpdateFlags, isValidModTile, isValidTile, MapFlags, EntityState, WallType, ServerFlags, RoleState, IntractableInterfaceType,
+	QueryObject,
 } from '../common/interfaces/interfaces';
 import { OFFLINE_PONY, MIN_HIDE_TIME, MAX_HIDE_TIME, PONY_TYPE, KEEP_ALIVE_SECURITY_DELAY,
 	SECOND, DAY, YEAR, RESPAWN_TIME, MAX_HEALTH, RESPAWN_DANGER } from '../common/constants';
@@ -22,7 +23,7 @@ import { createCharacterState, interactWith, useHeldItem, setEntityExpression,
 	teleportTo, isHiddenBy, getHoldItemName, meleeAttack } from './playerUtils';
 import { allEntities } from './api/account';
 import { decodeExpression, isCancellableExpression } from '../common/encoders/expressionEncoder';
-import { updateEntity, pushUpdateEntityToClient, pushUpdateTileToClient, getWayPoints, fixPosition, pushRemoveEntityToClient } from './entityUtils';
+import { updateEntity, pushUpdateEntityToClient, pushUpdateTileToClient, getWayPoints, fixPosition, pushRemoveEntityToClient, updateEntityOptions } from './entityUtils';
 import { Move } from './move';
 import { logger } from './logger';
 import { findFriends } from './db';
@@ -51,6 +52,7 @@ import { ServerConfig } from '../common/interfaces/settingsInterfaces';
 import { AuditLogAction } from '../common/interfaces/adminInterfaces';
 import { mockPaletteManager } from '../common/paletteManager';
 import { toScreenX, toScreenY } from '../common/positionUtils';
+import { entitySerialization } from './entitySerializer/entitySerialization';
 
 const modActionNames = ['None', 'Report', 'Mute', 'Shadow', 'Kick', 'Ban'];
 const playerActionNames = [
@@ -1180,6 +1182,37 @@ export class ServerActions implements IServerActions, SocketServer {
 	@Method({ rateLimit: debugRate || '3/s', serverRateLimit: debugRate || '6/s',	binary: [Bin.U16, Bin.U16, Bin.U16, Bin.U16, Bin.U8] })
 	setWalls(_startX: number, _startY: number, _endX: number, _endY: number, _type: WallType) {
 		this.mapEditingStub();
+	}
+	@Method({ promise: true, binary: [Bin.I32] })
+	async getEditorEntityData<T>(id: number): Promise<T | undefined> {
+		if (this.client.mod <= 1)
+			throw new Error('Unauthorized');
+		const entity = this.world.getEntityById(id);
+		return entity?.data as T;
+	}
+	@Method({ promise: true, binary: [Bin.I32, Bin.Obj] })
+	async setEditorEntityData<T>(id: number, obj: T): Promise<T | undefined> {
+		if (this.client.mod <= 1)
+			throw new Error('Unauthorized');
+		const entity = this.world.getEntityById(id);
+		if (entity) {
+			if (entitySerialization(entity, this.world, obj as any) && entity.options) {
+				updateEntityOptions(entity, entity.options);
+			}
+		}
+		return entity?.data as T;
+	}
+	@Method({ promise: true, binary: [Bin.Obj] })
+	async acquireAdditionalInfo<T>(obj: QueryObject): Promise<T> {
+		if (this.client.mod <= 1)
+			throw new Error('Unauthorized');
+
+		switch (obj.type) {
+			case 'public-maps': return {
+				maps: this.world.maps.filter(e => !e.instance).map(e => e.id)
+			} as any;
+		}
+		return {} as any;
 	}
 	private logModAction(client: IClient, action: AuditLogAction, reason?: string) {
 		const details = reason ? `Reason: ${reason.slice(0, 129)}` : '';

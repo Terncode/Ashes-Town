@@ -13,6 +13,7 @@ import { MINUTE } from '../../../common/constants';
 import { createFSSafeName, removeItem } from '../../../common/utils';
 import { createAnEntity, getEntityType, getEntityTypeName } from '../../../common/entities';
 import { mockPaletteManager } from '../../../common/paletteManager';
+import { entitySerialization } from '../../entitySerializer/entitySerialization';
 
 interface EventConfig {
 	maps: MapData[];
@@ -82,6 +83,7 @@ function deserializeEntities(entities: SerializedEntity<any>[], map: ServerMap, 
 				getEntityType(entity.type), 0, entity.x, entity.y,
 				entity.options, mockPaletteManager, world
 			);
+			entitySerialization(createdEntity, world, entity.data);
 			world.addEntity(createdEntity, map);
 		}
 	}
