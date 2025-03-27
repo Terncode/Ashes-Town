@@ -709,7 +709,10 @@ export interface HealthBarFloatingNumber {
 	offset: number;
 }
 
-
+export interface ObjectData<D> {
+	type: string;
+	data: D;
+}
 export interface Entity extends EntityPart {
 	id: number;
 	type: number;
@@ -1936,6 +1939,14 @@ export interface IServerActions {
 	editorAction(action: EditorAction): void;
 	interactInterface(type: IntractableInterfaceType, intractableId: number, id: number, dataBuffer?: Uint8Array): Promise<void>;
 	respawn(): Promise<boolean>;
+	getEditorEntityData<T>(id: number): Promise<T | undefined>;
+	setEditorEntityData<T>(id: number, obj: T): Promise<T | undefined>;
+	acquireAdditionalInfo<T>(obj: QueryObject): Promise<T>;
+}
+
+export interface QueryObject {
+	type: string;
+	param?: any[];
 }
 
 // Pony
@@ -2628,14 +2639,16 @@ export interface EntityOpts {
 	nameVisible?: boolean;
 }
 
+export interface OverrideBounds {
+	overrideBounds?: EntityBounds;
+}
+
 export interface GenericEntityOptions {
 	flipped?: boolean;
 }
 
-export type EntityOptions = PonyEntityOptions | SpiderEntityOptions | SignEntityOptions |
-ItemsOptions | GenericEntityOptions | {};
-export type EntityOrPonyOptions = Partial<PonyOptions> & Partial<NPCOptions> & EntityOptions &
-EntityOptions & OwnableEntity & EntityOpts;
+export type EntityOptions = PonyEntityOptions | SpiderEntityOptions | SignEntityOptions | ItemsOptions | GenericEntityOptions | {};
+export type EntityOrPonyOptions = Partial<PonyOptions> & Partial<NPCOptions> & EntityOptions & EntityOptions & OwnableEntity & EntityOpts;
 
 export interface EntityWorldState {
 	season: Season;

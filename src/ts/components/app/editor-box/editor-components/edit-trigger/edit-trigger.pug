@@ -1,0 +1,29 @@
+h5 trigger
+label.col-2.col-form-label
+	| type
+select.form-control.form-control-sm.m-2([(ngModel)]="type")
+	option(*ngFor="let triggerMode of triggerModes" [value]="triggerMode") {{ triggerMode }}
+div(*ngIf="type === 'goto'")
+	.form-group
+		label.col-2.col-form-label
+			| map
+		select.form-control.form-control-sm.m-2([(ngModel)]="map")
+			option(*ngFor="let map of maps" [value]="map") {{ map }}
+
+div(*ngIf="type === 'tp' || type === 'goto'")
+	.form-group
+		.row.col-8
+			label.col-4.col-form-label
+				| x
+				input.form-control([(ngModel)]="x" min="0" type="number")
+			label.col-4.col-form-label
+				| y
+				input.form-control([(ngModel)]="y" min="0" type="number")
+.form-group
+	.row.col-8
+		label.col-4.col-form-label
+			| width
+			input.form-control([(ngModel)]="width" min="0" step="0.25" type="number")
+		label.col-4.col-form-label
+			| height
+			input.form-control([(ngModel)]="height" min="0" step="0.25" type="number")

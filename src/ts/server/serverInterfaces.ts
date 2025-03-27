@@ -4,7 +4,8 @@ import {
 	Entity, ServerFlags, AccountSettings, NotificationFlags, Expression, Camera, SayData, Region,
 	TileUpdate,	Rect, IMap, TileType, MapState, UpdateFlags, Action, EntityOrPonyOptions,
 	EntityPlayerState, MapFlags, HistoryActionResult, WallType, Point, Pony, CreateEntityMethod,
-	RoleState, Trade, InventoryObject, PonyOptions, NPCOptions,	MinimapDetailsServer
+	RoleState, Trade, InventoryObject, PonyOptions, NPCOptions,	MinimapDetailsServer,
+	ObjectData
 } from '../common/interfaces/interfaces';
 import { ID, UpdateAccount } from './db';
 import {
@@ -348,7 +349,7 @@ export interface KillableServerEntity extends ServerEntity {
 	landmineImmunity?: boolean;
 }
 
-export interface ServerEntity extends Entity {
+export interface ServerEntity<D = any> extends Entity {
 	// flags
 	serverFlags?: ServerFlags;
 	canFly?: boolean;
@@ -392,9 +393,10 @@ export interface ServerEntity extends Entity {
 
 	deLoad?: () => void;
 	doNotDeload?: boolean;
+	data?: ObjectData<D>;
 
 	// update
-	serverUpdate?: (delte: number, now: number) => void;
+	serverUpdate?: (delta: number, now: number) => void;
 	reset?: () => void;
 }
 

@@ -47,6 +47,8 @@
 						.col-3 
 							button.btn.btn-xs.ml-2([class.btn-secondary]="flipped" [class.btn-primary]="!flipped" (click)="flipped = !flipped") Flip
 							button.btn.btn-xs.ml-2([class.btn-secondary]="overrideZ" [class.btn-primary]="!overrideZ" (click)="overrideZ = overrideZ") overrideZ
+				edit-special([entity]="entity")
+				
 				//- pony-pickable
 				div(*ngIf="isPonyEntityPickable")
 					.row.form-group.mb-2

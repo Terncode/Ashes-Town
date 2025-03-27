@@ -3,39 +3,38 @@ import {
 	Entity, Region, Pony, EntityState, PonyOptions, MessageType, isNonIgnorableMessage,
 	EntityPlayerState, EntityOrPonyOptions, isPublicMessage, FakeEntity, Action, WorldMap,
 	DoAction, UpdateType, DecodedUpdate, PonyData, WorldStateFlags, FriendStatusData,
-	FriendStatusFlags, isWhisper, isWhisperTo, CreateInventoryItem,	DrawOptions, InventoryItem,
-	Palette, PaletteSpriteBatch, Flying, isTypingMessage, EntityFlags, Rect, PaletteManager
+	FriendStatusFlags, isWhisper, isWhisperTo, CreateInventoryItem, DrawOptions, InventoryItem,
+	Palette, PaletteSpriteBatch, Flying, isTypingMessage, EntityFlags, Rect, PaletteManager,
+	EntityBounds
 } from '../common/interfaces/interfaces';
 import {
 	bitmask, setFlag, findById, distance, hasFlag, distanceXY, invalidEnum, removeItem,
-	assignAndClean, pushUniq, att, clamp
-} from '../common/utils';
+	assignAndClean, pushUniq, att, clamp } from '../common/utils';
 import { isChatVisible } from '../common/camera';
 import {
 	createRegion, getEntityCorrectedRegion, getRegionGlobal, getRegionUnsafe,
-	invalidateRegionsCollider, worldToRegionX, worldToRegionY
-} from '../common/region';
-import { createAnEntity, item, poof, poof2 } from '../common/entities';
+	invalidateRegionsCollider, worldToRegionX, worldToRegionY } from '../common/region';
 import {
-	getPonyState, setPonyState, isPonyFlying, addChatBubble, isHidden,
-	isPony, addOrRemoveFromEntityList
-} from '../common/entities/entityUtils';
+	createAnEntity, item, poof, poof2 } from '../common/entities';
+import {
+	getPonyState, setPonyState, isPonyFlying, addChatBubble, isHidden, isPony,
+	addOrRemoveFromEntityList } from '../common/entities/entityUtils';
 import {
 	createPony, setPonyExpression, updatePonyInfo, updatePonyHold, doPonyAction, hasHeadAnimation,
-	setHeadAnimation,
-	doBoopPonyAction,
-	isPonyBug,
-	updateHealthBar,
-	executeSwingAction
+	setHeadAnimation, doBoopPonyAction,	isPonyBug,updateHealthBar, executeSwingAction
 } from './pony';
 import { PonyTownGame } from './game';
 import { setupPlayer, savePlayerPosition } from './sec';
-import { PONY_INFO_KEY, FLY_DELAY, isChatlogRangeUnlimited, SECOND, PONY_TYPE, LIGHT_VOLUME_SCALE } from '../common/constants';
+import {
+	PONY_INFO_KEY, FLY_DELAY, isChatlogRangeUnlimited, SECOND, PONY_TYPE, LIGHT_VOLUME_SCALE
+} from '../common/constants';
 import { dismissSays } from '../graphics/graphicsUtils';
 import { decodeUpdate, readOneUpdate } from '../common/encoders/updateDecoder';
 import { updateEntityVelocity, getSaysTime } from '../common/entities/entityUtils';
 import { decodePonyInfo } from '../common/compressPony';
-import { yawn, laugh, sneeze, kiss, kissFly, kissFlyBug, excite, nod } from '../common/ponyAnimations';
+import {
+	yawn, laugh, sneeze, kiss, kissFly, kissFlyBug, excite, nod
+} from '../common/ponyAnimations';
 import {
 	findEntityById, setTile, removeEntity, addEntity, removeEntityDirectly, setRegion,
 	addEntityToMapRegion, switchEntityRegion, forEachRegion, removeDrawable, addDrawable,
@@ -136,6 +135,7 @@ function handleAddEntity(game: PonyTownGame, update: DecodedUpdate, initial: boo
 			}
 		}
 	}
+
 	if (options.npc) {
 		entity.npc = options.npc;
 		if (options.npcInteractBounds) {
@@ -157,7 +157,9 @@ function handleAddEntity(game: PonyTownGame, update: DecodedUpdate, initial: boo
 		entity.name = entity.name || ' ';
 		pushUniq(game.__map.__entitiesWithHealth, entity);
 	}
-
+	if (options.overrideBounds) {
+		applyOverrideBounds(entity, options.overrideBounds);
+	}
 	if (action !== undefined) {
 		handleAction(game, id, action);
 	}
@@ -302,7 +304,9 @@ export function handleUpdateEntity(game: PonyTownGame, update: DecodedUpdate) {
 				pushUniq(targetRegion.colliders, entity);
 			}
 		}
-
+		if (options?.overrideBounds) {
+			applyOverrideBounds(entity, options.overrideBounds);
+		}
 
 		applyIfSelected(game, id);
 		updateEntityRuntimeBounds(entity);
@@ -840,6 +844,23 @@ export function playEffect(game: PonyTownGame, target: Entity, type: number) {
 	} catch (e) {
 		DEVELOPMENT && console.error(e);
 	}
+}
+
+function toBoundsOrUndefined(bounds: Rect | undefined) {
+	return bounds ? rect(bounds.x, bounds.y, bounds.w, bounds.h) : undefined;
+}
+
+
+
+function applyOverrideBounds(entity: Entity, override: EntityBounds) {
+	entity.rtBounds.interactBounds = toBoundsOrUndefined(override.interactBounds) || toBoundsOrUndefined(entity.bounds.interactBounds);
+	entity.rtBounds.bounds = toBoundsOrUndefined(override.bounds) || toBoundsOrUndefined(entity.rtBounds.bounds);
+	entity.rtBounds.lightBounds = toBoundsOrUndefined(override.lightBounds) || toBoundsOrUndefined(entity.rtBounds.lightBounds);
+	entity.rtBounds.lightSpriteBounds = toBoundsOrUndefined(override.lightSpriteBounds) || toBoundsOrUndefined(entity.rtBounds.lightSpriteBounds);
+	entity.rtBounds.triggerBounds = toBoundsOrUndefined(override.triggerBounds) || toBoundsOrUndefined(entity.rtBounds.triggerBounds);
+	entity.rtBounds.collidersBounds = toBoundsOrUndefined(override.collidersBounds) || toBoundsOrUndefined(entity.rtBounds.collidersBounds);
+	entity.rtBounds.coverBounds = toBoundsOrUndefined(override.coverBounds) || toBoundsOrUndefined(entity.rtBounds.coverBounds);
+	entity.rtBounds.chatBounds = toBoundsOrUndefined(override.chatBounds) || toBoundsOrUndefined(entity.rtBounds.chatBounds);
 }
 
 export function findEntityOrMockByAnyMeans(game: PonyTownGame, id: number) {

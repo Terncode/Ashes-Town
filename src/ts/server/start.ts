@@ -38,6 +38,7 @@ import { isErrorAlike } from '../common/utils';
 import { ServerConfig } from '../common/interfaces/settingsInterfaces';
 import { MapIdPublic } from '../common/interfaces/adminInterfaces';
 import { createTemplateMainMap } from './maps/templateMap';
+import { prepareEvent } from './maps/utils/editor';
 
 export function start(world: World, server: ServerConfig) {
 	const data = readFileSync(pathTo('src', 'ts', 'generated', 'pony.bin'));
@@ -53,7 +54,9 @@ export function start(world: World, server: ServerConfig) {
 	initializeTileHeightmaps();
 
 	if (EVENT) {
-		pushPublicMap(createTemplateMainMap(world), world);
+		if (!prepareEvent(world)) {
+			pushPublicMap(createTemplateMainMap(world), world);
+		}
 	} else {
 		pushPublicMap(createMainMap(world), world);
 		pushPublicMap(createCaveMap(world), world);
@@ -101,7 +104,7 @@ export function start(world: World, server: ServerConfig) {
 		world.maps.push(house2);
 	}
 
-	if (BETA || DEVELOPMENT) {
+	if ((BETA || DEVELOPMENT) && !EVENT) {
 		world.maps.push(createPaletteMap(world));
 		world.maps.push(createCopyMainMap(world));
 	}
