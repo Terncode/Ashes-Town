@@ -650,7 +650,7 @@ export function mixDrawSeasonal(setup: MixDrawSeasonal): MixinEntity {
 	const autumn: MixDrawVar = { ...summer, ...setup.autumn };
 	const winter: MixDrawVar = { ...summer, ...setup.winter };
 	//const spring: MixDrawVar = { ...summer, ...setup.spring };
-	const spring: MixDrawVar = { ...summer, ...setup.winter };
+	const spring: MixDrawVar = { ...summer, ...setup.spring };
 
 	addBounds(bounds, summer);
 	addBounds(bounds, autumn);
@@ -666,8 +666,7 @@ export function mixDrawSeasonal(setup: MixDrawSeasonal): MixinEntity {
 			case Season.Winter:
 				return winter;
 			case Season.Spring:
-				//return spring;
-				return winter;
+				return spring;
 			default:
 				invalidEnum(season);
 		}

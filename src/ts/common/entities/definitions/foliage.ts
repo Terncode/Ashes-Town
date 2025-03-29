@@ -37,52 +37,52 @@ export const foliage3 = registerMix(n('foliage3'),
 	mixDrawSeasonal({
 		summer: { sprite: sprites.foliage_3, dx: 11, dy: 15, palette: 0 },
 		autumn: { sprite: sprites.foliage_3, dx: 11, dy: 15, palette: 1 },
-		spring: { sprite: sprites.foliage_3, dx: 11, dy: 15, palette: 2 },
+		spring: { sprite: sprites.foliage_3, dx: 11, dy: 15, palette: 3 },
 	}));
 export const foliage3flip = registerMix(n('foliage3-flip'),
 	mixDrawSeasonal({
 		summer: { sprite: sprites.foliage_3flip, dx: 11, dy: 15, palette: 0 },
 		autumn: { sprite: sprites.foliage_3flip, dx: 11, dy: 15, palette: 1 },
-		spring: { sprite: sprites.foliage_3flip, dx: 11, dy: 15, palette: 2 },
+		spring: { sprite: sprites.foliage_3flip, dx: 11, dy: 15, palette: 3 },
 	}));
 
 export const foliage4 = registerMix(n('foliage4'),
 	mixDrawSeasonal({
 		summer: { sprite: sprites.foliage_4, dx: 9, dy: 23, palette: 0 },
 		autumn: { sprite: sprites.foliage_4, dx: 9, dy: 23, palette: 1 },
-		spring: { sprite: sprites.foliage_4, dx: 9, dy: 23, palette: 2 },
+		spring: { sprite: sprites.foliage_4, dx: 9, dy: 23, palette: 3 },
 	}));
 export const foliage4flip = registerMix(n('foliage4-flip'),
 	mixDrawSeasonal({
 		summer: { sprite: sprites.foliage_4flip, dx: 9, dy: 23, palette: 0 },
 		autumn: { sprite: sprites.foliage_4flip, dx: 9, dy: 23, palette: 1 },
-		spring: { sprite: sprites.foliage_4flip, dx: 9, dy: 23, palette: 2 },
+		spring: { sprite: sprites.foliage_4flip, dx: 9, dy: 23, palette: 3 },
 	}));
 
 export const foliage5 = registerMix(n('foliage5'),
 	mixDrawSeasonal({
 		summer: { sprite: sprites.foliage_5, dx: 12, dy: 30, palette: 0 },
 		autumn: { sprite: sprites.foliage_5, dx: 12, dy: 30, palette: 1 },
-		spring: { sprite: sprites.foliage_5, dx: 12, dy: 30, palette: 2 },
+		spring: { sprite: sprites.foliage_5, dx: 12, dy: 30, palette: 3 },
 	}));
 export const foliage5flip = registerMix(n('foliage5-flip'),
 	mixDrawSeasonal({
 		summer: { sprite: sprites.foliage_5flip, dx: 12, dy: 30, palette: 0 },
 		autumn: { sprite: sprites.foliage_5flip, dx: 12, dy: 30, palette: 1 },
-		spring: { sprite: sprites.foliage_5flip, dx: 12, dy: 30, palette: 2 },
+		spring: { sprite: sprites.foliage_5flip, dx: 12, dy: 30, palette: 3 },
 	}));
 
 export const foliage6 = registerMix(n('foliage6'),
 	mixDrawSeasonal({
 		summer: { sprite: sprites.foliage_6, dx: 6, dy: 23, palette: 0 },
 		autumn: { sprite: sprites.foliage_6, dx: 6, dy: 23, palette: 1 },
-		spring: { sprite: sprites.foliage_6, dx: 6, dy: 23, palette: 2 },
+		spring: { sprite: sprites.foliage_6, dx: 6, dy: 23, palette: 3 },
 	}));
 export const foliage6flip = registerMix(n('foliage6-flip'),
 	mixDrawSeasonal({
 		summer: { sprite: sprites.foliage_6flip, dx: 6, dy: 23, palette: 0 },
 		autumn: { sprite: sprites.foliage_6flip, dx: 6, dy: 23, palette: 1 },
-		spring: { sprite: sprites.foliage_6flip, dx: 6, dy: 23, palette: 2 },
+		spring: { sprite: sprites.foliage_6flip, dx: 6, dy: 23, palette: 3 },
 	}));
 
 //Foliage 2
@@ -120,39 +120,39 @@ export const foliage2l3 = registerMix(n('foliage2_3'),
 	mixDrawSeasonal({
 		summer: { sprite: sprites.foliage2_3, dx: 8, dy: 12, palette: 0 },
 		autumn: { sprite: sprites.foliage2_3, dx: 8, dy: 12, palette: 1 },
-		spring: { sprite: sprites.foliage2_3, dx: 8, dy: 12, palette: 2 },
+		spring: { sprite: sprites.foliage2_3, dx: 8, dy: 12, palette: 3 },
 	}));
 export const foliage2l3flip = registerMix(n('foliage2_3-flip'),
 	mixDrawSeasonal({
 		summer: { sprite: sprites.foliage2_3flip, dx: 8, dy: 12, palette: 0 },
 		autumn: { sprite: sprites.foliage2_3flip, dx: 8, dy: 12, palette: 1 },
-		spring: { sprite: sprites.foliage2_3flip, dx: 8, dy: 12, palette: 2 },
+		spring: { sprite: sprites.foliage2_3flip, dx: 8, dy: 12, palette: 3 },
 	}));
 
 export const foliage2l4 = registerMix(n('foliage2_4'),
 	mixDrawSeasonal({
 		summer: { sprite: sprites.foliage2_4, dx: 8, dy: 20, palette: 0 },
 		autumn: { sprite: sprites.foliage2_4, dx: 8, dy: 20, palette: 1 },
-		spring: { sprite: sprites.foliage2_4, dx: 8, dy: 20, palette: 2 },
+		spring: { sprite: sprites.foliage2_4, dx: 8, dy: 20, palette: 3 },
 	}));
 export const foliage2l4flip = registerMix(n('foliage2_4-flip'),
 	mixDrawSeasonal({
 		summer: { sprite: sprites.foliage2_4flip, dx: 8, dy: 20, palette: 0 },
 		autumn: { sprite: sprites.foliage2_4flip, dx: 8, dy: 20, palette: 1 },
-		spring: { sprite: sprites.foliage2_4flip, dx: 8, dy: 20, palette: 2 },
+		spring: { sprite: sprites.foliage2_4flip, dx: 8, dy: 20, palette: 3 },
 	}));
 
 export const foliage2l5 = registerMix(n('foliage2_5'),
 	mixDrawSeasonal({
 		summer: { sprite: sprites.foliage2_5, dx: 6, dy: 24, palette: 0 },
 		autumn: { sprite: sprites.foliage2_5, dx: 6, dy: 24, palette: 1 },
-		spring: { sprite: sprites.foliage2_5, dx: 6, dy: 24, palette: 2 },
+		spring: { sprite: sprites.foliage2_5, dx: 6, dy: 24, palette: 3 },
 	}));
 export const foliage2l5flip = registerMix(n('foliage2_5-flip'),
 	mixDrawSeasonal({
 		summer: { sprite: sprites.foliage2_5flip, dx: 6, dy: 24, palette: 0 },
 		autumn: { sprite: sprites.foliage2_5flip, dx: 6, dy: 24, palette: 1 },
-		spring: { sprite: sprites.foliage2_5flip, dx: 6, dy: 24, palette: 2 },
+		spring: { sprite: sprites.foliage2_5flip, dx: 6, dy: 24, palette: 3 },
 	}));
 
 //Foliage 3
