@@ -44,3 +44,4 @@ export * from './gifts';
 export * from './trash';
 export * from './misc';
 export * from './unsorted';
+export * from './event';

@@ -14,7 +14,6 @@ import { meetsRequirement } from '../../common/accountUtils';
 import { isLanguage, isFocused, sortServersForRussian, sortServersForSpanish } from '../../client/clientUtils';
 import { StorageService } from './storageService';
 import { Subject } from 'rxjs';
-
 export interface ClientSocketService extends SocketService<ClientActions, IServerActions> { }
 
 function createSocket(

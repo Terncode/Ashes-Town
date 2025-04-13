@@ -99,6 +99,7 @@ export function initWebGLResources(gl: WebGLRenderingContext, paletteManager: Pa
 	const paletteShaderRaw = new Shader(paletteShaderSource);
 	const spriteShaderRaw = new Shader(spriteShaderSource);
 	const lightShaderRaw = new Shader(lightShaderSource);
+
 	const indexBuffer = gl.createBuffer();
 	if (!indexBuffer) {
 		throw new Error(`Failed to allocate index buffer`);

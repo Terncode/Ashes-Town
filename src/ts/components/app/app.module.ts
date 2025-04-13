@@ -59,7 +59,7 @@ export const routes: Routes = [
 
 
 		EditSpecial,
-		EditTrigger
+		EditTrigger,
 	],
 	providers: [
 		{ provide: RollbarService, useFactory: rollbarFactory },

@@ -5,36 +5,55 @@ import {
 	EntityState, Pony, Notification, IServerActions, WorldState,
 	TileSets, ChatMessage, PartyInfo, Entity, DrawOptions, Engine, defaultDrawOptions,
 	/*DoAction,*/ ChatType, WorldStateFlags, DebugFlags, MessageType, AccountSettings, Matrix4,
-	FakeEntity, SelectFlags, WorldMap, MapFlags, GraphicsQuality, WeatherDetails, Expression, Iris, ExpressionExtra, Point,
-	 Action, RoleState, InventoryObject, LeftToggleSubscription, IntractableInterface, DeathScreen
+	FakeEntity, SelectFlags, WorldMap, MapFlags, GraphicsQuality, WeatherDetails, Expression, Iris,
+	ExpressionExtra, Point, Action, RoleState, InventoryObject, LeftToggleSubscription,
+	IntractableInterface, DeathScreen
 } from '../common/interfaces/interfaces';
 import {
-	clamp, lengthOfXY, setFlag, hasFlag, point, toInt, lerpColor, distance, attachDebugMethod, isErrorAlike, animateVariable,
+	clamp, lengthOfXY, setFlag, hasFlag, point, toInt, lerpColor, distance,
+	attachDebugMethod, isErrorAlike, animateVariable,
 } from '../common/utils';
 import {
-	OFFLINE_PONY, MAX_SCALE, SUPPORTER_PONY, DISCORD_PONY, HOUR, MIN_SCALE, CAMERA_WIDTH_MIN, CAMERA_WIDTH_MAX,
-	CAMERA_HEIGHT_MIN, CAMERA_HEIGHT_MAX, SECOND,  MINUTE, PONY_TYPE,
-	tileWidth, tileHeight, DOUBLE_TAP_SPEED, DOUBLE_TAP_DISTANCE, KEEP_ALIVE_DELAY, MAX_GHOSTING, MOVING, MAX_HEALTH, PING,
+	OFFLINE_PONY, MAX_SCALE, SUPPORTER_PONY, DISCORD_PONY, HOUR, MIN_SCALE,
+	CAMERA_WIDTH_MIN, CAMERA_WIDTH_MAX, CAMERA_HEIGHT_MIN, CAMERA_HEIGHT_MAX, SECOND,
+	MINUTE, PONY_TYPE, tileWidth, tileHeight, DOUBLE_TAP_SPEED, DOUBLE_TAP_DISTANCE,
+	KEEP_ALIVE_DELAY, MAX_GHOSTING, MOVING, MAX_HEALTH, PING,
 } from '../common/constants';
 import {
 	ensureAllVisiblePoniesAreDecoded, invalidatePalettes, updateMap, updateEntities,
-	getMapHeightAt, updateEntitiesWithNames, updateEntitiesCoverLifted, updateEntitiesTriggers, createWorldMap } from './worldMap';
+	getMapHeightAt, updateEntitiesWithNames,
+	updateEntitiesCoverLifted, updateEntitiesTriggers, createWorldMap
+} from './worldMap';
 import { updateCamera, centerCameraOn, screenToWorld, createSmoothCamera } from '../common/camera';
-
-import { WHITE, BLACK, SHADOW_COLOR, getTileColor, RED, CAVE_LIGHT, CAVE_SHADOW, STABLE_LIGHT, STABLE_SHADOW, SEWERS_LIGHT, SEWERS_SHADOW } from '../common/colors';
-import { formatHourMinutes, getLightColor, getShadowColor, createLightData } from '../common/timeUtils';
-import { changeTileTool, placeEntitiesTool, colorEntitiesTool, changeWallsTool, cloneEntitiesTool, moveEntitiesTool, removeEntitiesTool } from '../common/entities';
+import {
+	WHITE, BLACK, SHADOW_COLOR, getTileColor, RED, CAVE_LIGHT, CAVE_SHADOW,
+	STABLE_LIGHT, STABLE_SHADOW, SEWERS_LIGHT, SEWERS_SHADOW
+} from '../common/colors';
+import {
+	formatHourMinutes, getLightColor, getShadowColor, createLightData, isNightTime
+} from '../common/timeUtils';
+import {
+	changeTileTool, placeEntitiesTool, colorEntitiesTool, changeWallsTool,
+	cloneEntitiesTool, moveEntitiesTool, removeEntitiesTool
+} from '../common/entities';
 import { hasExtendedInfo, createPony } from './pony';
 import { PaletteManager } from '../graphics/paletteManager';
 import { isWebGL2 } from '../graphics/webgl/webglUtils';
-import { drawFullScreenMessage, drawNames, drawChat, drawHealthBars, drawNPCtags as drawAlwaysVisibleTags } from '../graphics/graphicsUtils';
+import {
+	drawFullScreenMessage, drawNames, drawChat, drawHealthBars,
+	drawNPCtags as drawAlwaysVisibleTags
+} from '../graphics/graphicsUtils';
 import { UserInput } from './input/input';
 import { version, isUsingTouch, failsafeMode } from './data';
 import { Game } from './gameLoop';
 import { getPixelRatio } from '../common/canvasUtils';
-import { colorToFloatArray, parseColor, colorToExistingFloatArray, makeTransparent, colorToHSVA, colorFromHSVA } from '../common/color';
+import { colorToFloatArray, parseColor, colorToExistingFloatArray, makeTransparent,
+	colorToHSVA, colorFromHSVA
+} from '../common/color';
 import { InputManager } from './input/inputManager';
-import { roundPositionX, roundPositionY, toScreenX, toScreenY, toScreenYWithZ, toWorldX, toWorldY } from '../common/positionUtils';
+import {
+	roundPositionX, roundPositionY, toScreenX, toScreenY, toScreenYWithZ, toWorldX, toWorldY
+} from '../common/positionUtils';
 import { StorageService } from '../components/services/storageService';
 import { SettingsService } from '../components/services/settingsService';
 import {
@@ -42,12 +61,22 @@ import {
 	isHidden, updateEntityVelocity, addChatBubble, isPonyDrunkSitting, isPonyDrunk,
 	isNpc, getSaysTime
 } from '../common/entities/entityUtils';
-import { vectorToDir, dirToVector, flagsToSpeed, encodeMovement, isMovingRight } from '../common/movementUtils';
-import { createDefaultButtonActions, useAction, deserializeActions, clearItemCache } from './buttonActions';
+import {
+	vectorToDir, dirToVector, flagsToSpeed, encodeMovement, isMovingRight
+} from '../common/movementUtils';
+import {
+	createDefaultButtonActions, useAction, deserializeActions, clearItemCache
+} from './buttonActions';
 import { ClientSocketService } from '../components/services/gameService';
-import { initFeatureFlags, initLogger, log, createExpression, lookTowardPoint, createTargetedIrisesWithAdjustedEyelids, createExpressionForIrises, hasFeatureFlag } from './clientUtils';
+import {
+	initFeatureFlags, initLogger, log, createExpression, lookTowardPoint,
+	createTargetedIrisesWithAdjustedEyelids, createExpressionForIrises, hasFeatureFlag
+} from './clientUtils';
 import { restorePlayerPosition, savePlayerPosition } from './sec';
-import { drawEntityLights, drawEntityLightSprites, drawMap, drawDebugRegions, drawDebugGraph, drawDetailedInfo, drawAudioInfo } from './draw';
+import {
+	drawEntityLights, drawEntityLightSprites, drawMap, drawDebugRegions, drawDebugGraph,
+	drawDetailedInfo, drawAudioInfo
+} from './draw';
 import { updateTileSets, initializeTileHeightmaps } from '../common/tileUtils';
 import {
 	downAction, upAction, turnHeadAction, boopAction, interact, attack,
@@ -57,7 +86,9 @@ import { drawText, drawOutlinedText, measureText } from '../graphics/spriteFont'
 import { initializeToys, initializeGuns } from './ponyDraw';
 import { ErrorReporter } from '../components/services/errorReporter';
 import { timeStart, timeEnd, timingCollate, timeReset } from '../common/timing';
-import { createFrameBuffer, bindFrameBuffer, unbindFrameBuffer, disposeFrameBuffer } from '../graphics/webgl/frameBuffer';
+import {
+	createFrameBuffer, bindFrameBuffer, unbindFrameBuffer, disposeFrameBuffer
+} from '../graphics/webgl/frameBuffer';
 import { WebGL, initWebGL, disposeWebGL, initWebGLResources } from './webgl';
 import { bindTexture } from '../graphics/webgl/texture2d';
 import * as sprites from '../generated/sprites';
@@ -330,16 +361,15 @@ export class PonyTownGame implements Game {
 	mapEditing: MapEditing;
 	placeEntity = 0;
 	placeTile = 0;
-	audioEngine?: AudioEngine;
+	audioEngine?: AudioEngine | undefined | null;
 	constructor(
-		private storage: StorageService,
-		public settings: SettingsService,
-		public __model: Model,
+		private readonly storage: StorageService,
+		public readonly settings: SettingsService,
+		public readonly __model: Model,
 		visibilityChange: VisibilityChange,
 		private errorReporter: ErrorReporter,
 		private zone: NgZone,
 	) {
-
 		AudioEngine.load(storage, this, visibilityChange, settings).then(audioEngine => {
 			this.audioEngine = audioEngine;
 		});
@@ -393,7 +423,6 @@ export class PonyTownGame implements Game {
 
 		this.zoom = this.getZoom();
 
-
 		this.__debug = storage.getJSON('debug', {});
 		this.__drawOptions.error = message => errorReporter.reportError(message);
 		this.onActionsUpdate.subscribe(() => this.actionsChanged = true);
@@ -404,6 +433,7 @@ export class PonyTownGame implements Game {
 
 		}
 	}
+
 	get isConnected() {
 		return !(!this.__socket || !this.__socket!.isConnected);
 	}
@@ -1774,32 +1804,17 @@ export class PonyTownGame implements Game {
 		drawFullScreenMessage(paletteBatch, this.camera.animator, message, palettes.mainFont.white);
 	}
 	private drawMap(webgl: WebGL, map: WorldMap, viewMatrix: Matrix4, lighting: Float32Array, options: DrawOptions) {
-		const { gl, paletteBatch, paletteShader, paletteShaderWithDepth } = webgl;
+		const { paletteBatch, paletteShader, paletteShaderWithDepth } = webgl;
 		const camera = this.camera.animator;
 		const mapPaletteShader = options.useDepthBuffer ? paletteShaderWithDepth : paletteShader;
 
 		TIMING && timeStart('drawMap');
 		if (this.tileSets && this.__player) {
-			const playerScreenX = toScreenX(this.__player.x);
-			const playerScreenY = toScreenYWithZ(this.__player.y - 0.85, this.__player.z);
-			const playerX = playerScreenX * viewMatrix[0] + playerScreenY * viewMatrix[4] + viewMatrix[12];
-			const playerY = playerScreenX * viewMatrix[1] + playerScreenY * viewMatrix[5] + viewMatrix[13];
-			const actualZoom = this.zoom * integerPixelRatio();
-
-			gl.useProgram(mapPaletteShader.program);
-			gl.uniformMatrix4fv(mapPaletteShader.uniforms.transform, false, viewMatrix);
-			gl.uniform4fv(mapPaletteShader.uniforms.lighting, lighting);
-			gl.uniform3f(mapPaletteShader.uniforms.pixelSize_scale,
-				this.paletteManager.pixelSize,
-				camera.w / camera.h / actualZoom,
-				1.0 / actualZoom);
-			gl.uniform1f(mapPaletteShader.uniforms.textureSize, 1.0 / paletteSpriteSheet.texture!.width);
-			gl.uniform2f(mapPaletteShader.uniforms.playerPos, playerX, playerY);
-			bindTexture(gl, 0, paletteSpriteSheet.texture);
-			bindTexture(gl, 1, this.paletteManager.texture);
+			this.spriteProgram(webgl, viewMatrix, options, lighting);
 			paletteBatch.begin();
 			this.entitiesDrawn = drawMap(
-				paletteBatch, map, camera, this.__player, options, this.tileSets, this.editor.selectedEntities);
+				paletteBatch, map, camera, this.__player, options, this.tileSets,
+				this.editor.selectedEntities);
 			if (DEVELOPMENT && this.__drawOptions.__debug.showHeightmap) {
 				(this.weatherHandler as any).rainHandler.drawDebug(paletteBatch, this.__map, camera);
 			}
@@ -1821,6 +1836,31 @@ export class PonyTownGame implements Game {
 		this.clearCanvas = false;
 		TIMING && timeEnd();
 	}
+	private spriteProgram = (webgl: WebGL, viewMatrix: Matrix4, options: DrawOptions, lighting: Float32Array) => {
+		const { gl, paletteShader, paletteShaderWithDepth } = webgl;
+		const camera = this.camera.animator;
+		const mapPaletteShader = options.useDepthBuffer ? paletteShaderWithDepth : paletteShader;
+
+		if (this.tileSets && this.__player) {
+			const playerScreenX = toScreenX(this.__player.x);
+			const playerScreenY = toScreenYWithZ(this.__player.y - 0.85, this.__player.z);
+			const playerX = playerScreenX * viewMatrix[0] + playerScreenY * viewMatrix[4] + viewMatrix[12];
+			const playerY = playerScreenX * viewMatrix[1] + playerScreenY * viewMatrix[5] + viewMatrix[13];
+			const actualZoom = this.zoom * integerPixelRatio();
+
+			gl.useProgram(mapPaletteShader.program);
+			gl.uniformMatrix4fv(mapPaletteShader.uniforms.transform, false, viewMatrix);
+			gl.uniform4fv(mapPaletteShader.uniforms.lighting, lighting);
+			gl.uniform3f(mapPaletteShader.uniforms.pixelSize_scale,
+				this.paletteManager.pixelSize,
+				camera.w / camera.h / actualZoom,
+				1.0 / actualZoom);
+			gl.uniform1f(mapPaletteShader.uniforms.textureSize, 1.0 / paletteSpriteSheet.texture!.width);
+			gl.uniform2f(mapPaletteShader.uniforms.playerPos, playerX, playerY);
+			bindTexture(gl, 0, paletteSpriteSheet.texture);
+			bindTexture(gl, 1, this.paletteManager.texture);
+		}
+	};
 	isCollidingPathFinder(x: number, y: number) {
 		return isCollidingPathFinder(x, y, this.__map);
 	}

@@ -1,9 +1,8 @@
 import { NgZone } from '@angular/core';
 import {
 	MapInfo, WorldState, Action, NotificationFlags, Pony, LeaveReason,
-	SayData, MapState, Apply, InfoFlags, PonyData, FriendStatusData, WorldMap, PartyMember, PartyFlags, EntityState,
-	AudioType,
-	Playable
+	SayData, MapState, Apply, InfoFlags, PonyData, FriendStatusData, WorldMap,
+	PartyMember, PartyFlags, EntityState, AudioType, Playable
 } from '../common/interfaces/interfaces';
 import { hasFlag, findById, getTimer, bitmask, toFixed, writeClipboard } from '../common/utils';
 import { createPony, updateHealthBar } from './pony';
@@ -12,12 +11,15 @@ import { GameService } from '../components/services/gameService';
 import { PonyTownGame } from './game';
 import { supportsLetAndConst, isInIncognitoMode } from './clientUtils';
 import { savePlayerPosition, setAclCookie } from './sec';
-import { addNotification, removeNotification, markGameAsLoaded, resetGameFields, isSelected } from './gameUtils';
+import {
+	addNotification, removeNotification, markGameAsLoaded, resetGameFields, isSelected
+} from './gameUtils';
 import { Model } from '../components/services/model';
 import { decodeUpdate } from '../common/encoders/updateDecoder';
 import {
-	updatePonyInfoWithPoof, subscribeRegion, handleUpdates, handleUpdateEntity, handleRemoveEntity, handleSays,
-	handleEntityInfo, handleUpdatePonies, filterEntityName, handleUpdateFriends
+	updatePonyInfoWithPoof, subscribeRegion, handleUpdates, handleUpdateEntity,
+	handleRemoveEntity, handleSays, handleEntityInfo, handleUpdatePonies,
+	filterEntityName, handleUpdateFriends
 } from './handlers';
 import { nameToHTML } from '../common/emoji';
 import { createLightData } from '../common/timeUtils';
@@ -42,7 +44,10 @@ function findPonyById(map: WorldMap, id: number) {
 }
 
 export class ClientActions extends ClientActionsTemplate {
-	constructor(private gameService: GameService, private game: PonyTownGame, private model: Model, private zone: NgZone) {
+	constructor(
+		private gameService: GameService, private game: PonyTownGame,
+		private model: Model, private zone: NgZone
+	) {
 		super();
 	}
 	private apply: Apply = func => this.zone.run(func);

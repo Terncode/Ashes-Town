@@ -2,6 +2,7 @@ import { PONY_TYPE, tileHeight, tileWidth } from './constants';
 import { isHidden } from './entities/entityUtils';
 import { Entity, Point, EntityFlags, EntityState, Rect, WorldMap, CreateEntityMethod, EntityBounds } from './interfaces/interfaces';
 import { rectToScreen, toScreenY, toWorldX, toWorldY } from './positionUtils';
+import { rect } from './rect';
 import { contains, hasFlag, boundsIntersect, isEmptyBounds } from './utils';
 
 
@@ -21,7 +22,7 @@ export function getAnyBounds(entity: Entity) {
 	].filter(x => x && x.w > 0 && x.h > 0)[0];
 }
 
-export function updateEntityRuntimeBounds(entity: Entity) {
+export function updateEntityRuntimeBounds(entity: Entity, overrideBounds: EntityBounds | undefined) {
 	if (entity.parent || entity.type === PONY_TYPE) return;
 	let x = 0;
 	let y = 0;
@@ -47,8 +48,27 @@ export function updateEntityRuntimeBounds(entity: Entity) {
 			}
 		}
 	}
+	applyOverrideBounds(entity, overrideBounds);
 }
 
+
+function toBoundsOrUndefined(bounds: Rect | undefined) {
+	return bounds ? rect(bounds.x, bounds.y, bounds.w, bounds.h) : undefined;
+}
+
+function applyOverrideBounds(entity: Entity, override: EntityBounds | undefined) {
+	if (!override)
+		return;
+
+	entity.rtBounds.interactBounds = toBoundsOrUndefined(override.interactBounds) || toBoundsOrUndefined(entity.bounds.interactBounds);
+	entity.rtBounds.bounds = toBoundsOrUndefined(override.bounds) || toBoundsOrUndefined(entity.rtBounds.bounds);
+	entity.rtBounds.lightBounds = toBoundsOrUndefined(override.lightBounds) || toBoundsOrUndefined(entity.rtBounds.lightBounds);
+	entity.rtBounds.lightSpriteBounds = toBoundsOrUndefined(override.lightSpriteBounds) || toBoundsOrUndefined(entity.rtBounds.lightSpriteBounds);
+	entity.rtBounds.triggerBounds = toBoundsOrUndefined(override.triggerBounds) || toBoundsOrUndefined(entity.rtBounds.triggerBounds);
+	entity.rtBounds.collidersBounds = toBoundsOrUndefined(override.collidersBounds) || toBoundsOrUndefined(entity.rtBounds.collidersBounds);
+	entity.rtBounds.coverBounds = toBoundsOrUndefined(override.coverBounds) || toBoundsOrUndefined(entity.rtBounds.coverBounds);
+	entity.rtBounds.chatBounds = toBoundsOrUndefined(override.chatBounds) || toBoundsOrUndefined(entity.rtBounds.chatBounds);
+}
 function pickAnyEvenLights(entity: Entity, point: Point): boolean {
 	const bounds = getAnyBounds(entity);
 	return !!bounds && contains(entity.x, entity.y, bounds, point, entity.z);

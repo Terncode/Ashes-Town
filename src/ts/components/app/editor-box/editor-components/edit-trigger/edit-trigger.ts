@@ -16,7 +16,7 @@ function createTemplateTrigger() {
 	styleUrls: ['edit-trigger.scss'],
 	templateUrl: 'edit-trigger.pug',
 })
-export class EditTrigger{
+export class EditTrigger {
 	@Input() _trigger?: Entity;
 	maps: string[] = [];
 	triggerModes = [

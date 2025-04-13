@@ -81,7 +81,7 @@ module.exports = merge(common, {
 		new webpack.DefinePlugin({
 			DEVELOPMENT: true, TOOLS: true, SERVER: false,
 			BETA: true, TIMING: true, TESTS: false, EXPERIMENTAL: true,
-			MAPDEV: true
+			MAPDEV: true, EVENT: true
 		}),
 	],
 });

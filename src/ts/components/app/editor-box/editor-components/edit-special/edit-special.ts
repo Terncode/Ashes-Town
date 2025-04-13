@@ -13,4 +13,5 @@ export class EditSpecial {
 	get isTrigger() {
 		return this.entity?.type === trigger.type;
 	}
+
 }

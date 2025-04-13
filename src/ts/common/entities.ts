@@ -3,7 +3,9 @@ import { PONY_TYPE } from './constants';
 import * as register from './entities/register';
 import * as definitions from './entities/definitions/index';
 
-import { placeableHouseEntities, colorableEntities, placeableFireEntities } from './entities/entitiesCategories';
+import {
+	placeableHouseEntities, colorableEntities, placeableFireEntities
+} from './entities/entitiesCategories';
 import { pony } from './entities/definitions/index';
 
 export * from './entities/register';

@@ -10639,7 +10639,6 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.woodenladderCliff(89.5, 4));
 	add(entities.ladderInteractible(89.5, 3.67)).trigger = (_, client) => teleportTo(client, 89.84375, 7.875); //up
 
-
 	// !random
 	add(setFacingRight(entities.railroadSignBack(286, 259.5)));
 	add(entities.railroadSign(328, 285.5));

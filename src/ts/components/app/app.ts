@@ -6,9 +6,14 @@ import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { Subscription } from 'rxjs';
 import { GameService } from '../services/gameService';
 import { Model, Friend } from '../services/model';
-import { version, host, contactEmail, twitterLink, discordInviteLinkGlobal, copyrightName } from '../../client/data';
+import {
+	version, host, contactEmail, twitterLink, discordInviteLinkGlobal, copyrightName
+} from '../../client/data';
 import { PonyTownGame } from '../../client/game';
-import { faTwitter, faDiscord, faSteam, faEnvelope, faCog, faHome, faInfoCircle, faHorseHead, faQuestionCircle } from '../../client/icons';
+import {
+	faTwitter, faDiscord, faSteam, faEnvelope, faCog, faHome,
+	faInfoCircle, faHorseHead, faQuestionCircle
+} from '../../client/icons';
 import { OAuthProvider, Entity, FakeEntity, Pony } from '../../common/interfaces/interfaces';
 import { registerServiceWorker, isBrowserOutdated, checkIframeKey } from '../../client/clientUtils';
 import { ErrorReporter } from '../services/errorReporter';
@@ -75,7 +80,7 @@ export class App implements OnInit, OnDestroy {
 		private router: Router,
 		private activatedRoute: ActivatedRoute,
 		private errorReporter: ErrorReporter,
-	) {	}
+	) {}
 	get canInstall() {
 		return false;
 	}
@@ -121,6 +126,7 @@ export class App implements OnInit, OnDestroy {
 					ga('send', 'pageview');
 				}
 			}));
+
 		}
 
 		if (isBrowserOutdated) {

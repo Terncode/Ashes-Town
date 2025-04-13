@@ -62,8 +62,10 @@ export class AudioEngine {
 
 	private pool = new Pool(maxEntitiesChannels, false, () => new AudioLocation());
 
-	constructor(private game: PonyTownGame, visibilityChange: VisibilityChange, settings: SettingsService, context: AudioCTX,
-		sprites: AudioSpriteDefinitions) {
+	constructor(
+		private game: PonyTownGame, visibilityChange: VisibilityChange,
+		settings: SettingsService, context: AudioCTX, sprites: AudioSpriteDefinitions
+	) {
 		this.masterGain = context.createGain();
 		this.masterGain.connect(context.audioContext.destination);
 
@@ -79,7 +81,7 @@ export class AudioEngine {
 		attachDebugMethod('audioEngine', this);
 
 		visibilityChange.onFocusLost.subscribe(hidden => {
-
+			// TODO: add mute for event;
 			if (hidden) {
 				switch (this.volumeManager.onFocusLoss) {
 					case AudioOnFocusLoss.MuteAll:
@@ -125,8 +127,10 @@ export class AudioEngine {
 		this.ui.playing.forEach(s => s.stop());
 	}
 
-	public static async load(storage: StorageService, game: PonyTownGame,
-		visibilityChange: VisibilityChange, settings: SettingsService) {
+	public static async load(
+		storage: StorageService, game: PonyTownGame, visibilityChange: VisibilityChange,
+		settings: SettingsService
+	) {
 		if (canLoadAudio) {
 			const storageAttempt = storage.getStorageKey(STORAGE_KEY_AUDIO_LOAD_ATTEMPT);
 			let attempt = storageAttempt.getInt();
@@ -151,7 +155,7 @@ export class AudioEngine {
 				return audioEngine;
 			}
 		}
-		return undefined;
+		return null;
 	}
 
 	playUI(playable: Playable) {
