@@ -18,6 +18,7 @@ import { entitySerialization } from '../../entitySerializer/entitySerialization'
 interface EventConfig {
 	maps: MapData[];
 }
+
 const configDir = ['store','event-configs'];
 const settingsPath = paths.pathTo('store', `settings.json`);
 const eventSetting = paths.pathTo('store', `event-settings.json`);
@@ -69,7 +70,8 @@ function serializeEntities(map: ServerMap) {
 					type: getEntityTypeName(entity.type),
 					x: entity.x,
 					y: entity.y,
-					options: entity.options
+					options: entity.options,
+					data: entity.data,
 				});
 			}
 		}
@@ -133,7 +135,7 @@ export function moveAllClientsFromMapToMap(world: World, from: ServerMap, to: Se
 
 export function takeEventSnapshot(world: World): EventConfig {
 	return {
-		maps: world.maps.map(map => serializePublicMap(map, map.id))
+		maps: world.maps.map(map => serializePublicMap(map, map.id)),
 	};
 }
 
@@ -162,6 +164,7 @@ export function prepareEvent(world: World): boolean {
 		applyEventSnapshot(world, configR);
 		applied = true;
 	}
+
 
 	setInterval(() => {
 		saveEvent(world);

@@ -2,7 +2,7 @@ import { NgZone } from '@angular/core';
 import {
 	MapInfo, WorldState, Action, NotificationFlags, Pony, LeaveReason,
 	SayData, MapState, Apply, InfoFlags, PonyData, FriendStatusData, WorldMap,
-	PartyMember, PartyFlags, EntityState, AudioType, Playable
+	PartyMember, PartyFlags, EntityState, AudioType, Playable,
 } from '../common/interfaces/interfaces';
 import { hasFlag, findById, getTimer, bitmask, toFixed, writeClipboard } from '../common/utils';
 import { createPony, updateHealthBar } from './pony';
@@ -199,7 +199,8 @@ export class ClientActions extends ClientActionsTemplate {
 		const player = this.game.__player;
 
 		if (player) {
-			const correctCam = Math.max(player.x, x) - Math.min(player.x, x) > toWorldX(this.game.camera.current.w)|| Math.max(player.y, y) - Math.min(player.y, y) > toWorldY(this.game.camera.current.h);
+			const correctCam = Math.max(player.x, x) - Math.min(player.x, x) > toWorldX(this.game.camera.current.w) ||
+				Math.max(player.y, y) - Math.min(player.y, y) > toWorldY(this.game.camera.current.h);
 			player.x = x;
 			player.y = y;
 			if (resetVelocity) {
@@ -277,7 +278,9 @@ export class ClientActions extends ClientActionsTemplate {
 
 		const defaultCharacter = hasFlag(flags, NotificationFlags.Supporter) ? this.game.supporterPony : this.game.offlinePony;
 		const createOrUseDefaultCharacter = () => {
-			return fallbackPonyInfo ? createPony(0, 0, fallbackPonyInfo ? bitmask(fallbackPonyInfo, PONY_INFO_KEY) : '', mockPaletteManager.addArray(defaultPalette), mockPaletteManager) : defaultCharacter;
+			return fallbackPonyInfo ?
+			createPony(0, 0, fallbackPonyInfo ? bitmask(fallbackPonyInfo, PONY_INFO_KEY) : '',
+				mockPaletteManager.addArray(defaultPalette), mockPaletteManager) : defaultCharacter;
 		};
 		const pony = (entityId && findPonyById(this.game.__map, entityId)) || createOrUseDefaultCharacter();
 		const filteredName = filterEntityName(this.game, name, hasFlag(flags, NotificationFlags.NameBad));
@@ -543,4 +546,5 @@ export class ClientActions extends ClientActionsTemplate {
 				`${log}`);
 		}
 	}
+
 }
