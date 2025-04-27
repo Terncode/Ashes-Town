@@ -42,6 +42,7 @@
     "build-sprites": "gulp sprites && gulp audio && npm run build",
     "build-sprites-beta": "gulp sprites && gulp audio && npm run build-beta",
     "build-beta": "npm run build -- --beta --tools",
+    "build-event": "npm run build -- --beta --tools --event",
     "build-fast": "npm run build -- --parallel",
     "build-maps": "npm run build -- --maps",
     "build-tools": "npm run build -- --tools",
