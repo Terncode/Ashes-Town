@@ -41,7 +41,7 @@ export class ToolsAudio implements OnInit {
 
 	private cachedSounds: { name: string, sound: PlayingSound<any> }[] = [];
 	private _search = localStorage.getItem(STORAGE_KEY) || '';
-	private audioEngine?: AudioEngine;
+	audioEngine?: AudioEngine;
 	constructor(private cdr: ChangeDetectorRef, 
 		private ponyTownGame: PonyTownGame) {
 		Object.entries(audioFiles.sprite);
