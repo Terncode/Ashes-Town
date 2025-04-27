@@ -130,15 +130,17 @@ accountSchema.virtual('characters', {
 });
 accountSchema.index({ updatedAt: 1 });
 accountSchema.index({ 'origins.ip': 1 });
-accountSchema.index({ origins: 1 });
-accountSchema.index({ name: 1, note: 1, emails: 1, 'merges.id': 1 });
+accountSchema.index({ name: 1 });
+accountSchema.index({ note: 1 });
+accountSchema.index({ roles: 1 });
+accountSchema.index({ emails: 1 });
+accountSchema.index({ 'merges.id': 1 });
 accountSchema.index({ emails: 'text' });
 accountSchema.index({ lastBrowserId: 1 });
-accountSchema.index({ note: 'text' });
-accountSchema.index({ roles: 1 });
 accountSchema.index({ ban: 1 });
 accountSchema.index({ mute: 1 });
 accountSchema.index({ shadow: 1 });
+accountSchema.index({ note: 'text' });
 
 const characterSchema = new Schema({
 	account: { type: Schema.Types.ObjectId, index: true, ref: 'Account' },
