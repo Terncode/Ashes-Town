@@ -218,7 +218,10 @@ export class LiveList<T extends CustomDocument> {
 
 			if (doc !== undefined) {
 				applyUpdate(doc, update);
-				this.trigger(this.getId(doc), doc);
+				const id = this.getId(doc);
+				this.cache.remove(id);
+				this.cache.add(update);
+				this.trigger(id, update);
 			} else if (fetching || !(this.config.ignore && Promise.resolve(this.config.ignore(update)))) {
 				this.add(update);
 			}
