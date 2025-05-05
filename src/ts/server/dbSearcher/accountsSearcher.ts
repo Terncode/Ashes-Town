@@ -38,10 +38,10 @@ export class AccountsSearcher extends DBSearcher<Account> {
 					{ emails: { $not: { $elemMatch: { $regex: regex } } } } :
 					{ emails: { $elemMatch: { $regex: regex } } })
 			);
-		}) || await this.runWithPrefix('authurl:', url => {
+		}) /*|| await this.runWithPrefix('authurl:', url => {
 			return Promise.resolve(
 				this.performAuthSearch(not ? { url: { $exists: true, $ne: url } } : { url }));
-		}) || await this.runWithPrefix('role:', role => {
+		}) */|| await this.runWithPrefix('role:', role => {
 			return Promise.resolve(
 				this.performSearch(not ? { roles: { $ne: role } } : { roles: role }));
 		}) || await this.runWithPrefix('exact:', name => {
@@ -78,6 +78,8 @@ export class AccountsSearcher extends DBSearcher<Account> {
 		}) || await this.runWithNumber('ponies:', count => {
 			return Promise.resolve(
 				this.performSearch(not ? { characterCount: { $lt: count } } : { characterCount: { $gte: count } }));
+		}) || await this.runWithPrefixRegex('auth:', async regex => {
+			return Promise.resolve(this.searchByAuthNames(regex));
 		}) || await this.runWithNumber('auths:', async count => {
 			const result = await dbAuth.aggregate([
 				{ $group: { _id: '$account', ids: { $push: '$_id' }, count: { $sum: 1 } } },
@@ -220,11 +222,32 @@ export class AccountsSearcher extends DBSearcher<Account> {
 					...queryExtra
 				])
 			};
-			return this.performSearch(query);
+			return this.searchWithAuths(query);
 		}
 
-		return this.performSearch(empty);
+		return this.searchWithAuths(empty);
 	}
+	private async searchWithAuths(query: FilterQuery<Account>) {
+		const accounts = await this.performSearch(query);
+		if (accounts.items.length < accounts.itemsPerPage) {
+			const count = accounts.items.length - accounts.itemsPerPage;
+			const accountsToMerge = await this.searchByAuthNames(this.getRegexSearch(), count);
+			for (let i = 0; i < accountsToMerge.items.length; i++) {
+				accounts.items.push(accountsToMerge.items[i]);
+			}
+		}
+		return accounts;
+	}
+
+	private async searchByAuthNames(regex: RegExp, itemsPerPage = this.itemsPerPage) {
+		return this.performAuthSearch({
+			$or: [
+				{ name: regex },
+				{ url: regex }
+			]
+		}, itemsPerPage);
+	}
+
 	private async performAuthSearch(query: FilterQuery<Auth>, itemsPerPage = this.itemsPerPage) {
 		const authItems = await dbAuth.find(query, 'account')
 			.limit(this.itemsPerPage)
