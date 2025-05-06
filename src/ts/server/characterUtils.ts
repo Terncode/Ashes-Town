@@ -77,7 +77,7 @@ export function getLastState(characterId: string, accountId: string, world: Worl
 export function getAndFixCharacterState(
 	server: ServerConfig, character: ICharacter, account: IAccount, world: World
 ): CharacterState {
-	const map = world.getPublicMap('main');
+	const map = world.getPublicMap('main') || world.maps[0];
 	const savedState = getLastState(character._id.toString(), account._id.toString(), world) || getCharacterState(character, server.id, map);
 	const state = { ...defaultCharacterState, ...savedState };
 
