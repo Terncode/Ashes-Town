@@ -1,7 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { lastValueFrom, Observable } from 'rxjs';
 import { Point, Rect, Entity, Dict, AccountData, PrimitiveValues } from './interfaces/interfaces';
-import { tileWidth, tileHeight } from './constants';
+import { tileWidth, tileHeight, ROLES_ALLOW_JOINING_OFFLINE_SERVER } from './constants';
 import { ACCESS_ERROR, NOT_FOUND_ERROR, OFFLINE_ERROR, PROTECTION_ERROR } from './errors';
 import * as moment from 'moment';
 import { Season, Holiday, SupporterDict } from './interfaces/commonInterfaces';
@@ -950,4 +950,8 @@ export function timeoutArrRemove<T>(
 		}
 		onRemove?.();
 	}, timeout);
+}
+
+export function isServerActuallyOffline(online: boolean, roles?: string[]) {
+	return !(online || ROLES_ALLOW_JOINING_OFFLINE_SERVER.some(e => roles?.includes(e)));
 }

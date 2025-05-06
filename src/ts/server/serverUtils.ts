@@ -34,8 +34,13 @@ export function tokenService(socket: Server): TokenService {
 }
 
 export function isServerOffline(server: InternalGameServerState) {
-	return server.state.dead || !!server.state.settings.isServerOffline || !!server.state.shutdown;
+	return !!server.state.settings.isServerOffline || isServerDead(server);
 }
+
+export function isServerDead(server: InternalGameServerState) {
+	return server.state.dead || !!server.state.shutdown;
+}
+
 
 export function toAccountData(account: IAccount): AccountData {
 	const { _id, name, birthdate, birthyear, characterCount, roles, settings, flags } = account;

@@ -5,11 +5,12 @@ import { UserError } from '../userError';
 import { JoinResponse } from '../../common/interfaces/interfaces';
 import { meetsRequirement } from '../../common/accountUtils';
 import { supporterData } from '../../common/admin/adminUtils';
-import { isServerOffline } from '../serverUtils';
+import { isServerDead, isServerOffline } from '../serverUtils';
 import { getAccountAlertMessage } from '../accountUtils';
 import * as moment from 'moment';
 import { InternalGameServerState } from '../../common/interfaces/apisInterfaces';
 import { IAccount, ICharacter, IOriginInfo } from '../../common/interfaces/dbInterfaces';
+import { isServerActuallyOffline } from '../../common/utils';
 
 export interface Config {
 	version: string;
@@ -50,8 +51,12 @@ export const createJoinGame =
 				if (!server)
 					throw new UserError('Invalid data');
 
-				if (isServerOffline(server))
-					throw new UserError('Server is offline');
+
+				if (isServerOffline(server)) {
+					if (isServerDead(server) || isServerActuallyOffline(!server.state.settings.isServerOffline, account.roles)) {
+						throw new UserError('Server is offline');
+					}
+				}
 
 				if (!account.birthdate) {
 					throw new UserError('Birth date is not set');

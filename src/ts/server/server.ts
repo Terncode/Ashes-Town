@@ -298,7 +298,7 @@ if (args.game) {
 
 	const options: ServerOptions = {
 		...socketOptionsBase,
-		verifyClient: () => !getSettings().isServerOffline && !liveSettings.shutdown,
+		verifyClient: () => !liveSettings.shutdown,
 		forceBinary: true,
 		onSend: (id: number, name: string, packetSize: number, binary: boolean) => {
 			sent += packetSize;

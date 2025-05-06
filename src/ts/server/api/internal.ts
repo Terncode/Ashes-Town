@@ -14,7 +14,7 @@ import { StatsTracker } from '../stats';
 import { createReloadSettings } from './internal-common';
 import { UserError } from '../userError';
 import { liveSettings } from '../liveSettings';
-import { formatDuration, invalidEnum } from '../../common/utils';
+import { formatDuration, invalidEnum, isServerActuallyOffline } from '../../common/utils';
 import { timingEntries, setTimingEnabled } from '../timing';
 import { toPairs, groupBy } from 'lodash';
 import { getSizeOfMap } from '../serverMap';
@@ -233,12 +233,14 @@ export const createJoin =
 		hasInvite: HasActiveSupporterInvites
 	) =>
 		async (accountId: string, characterId: string) => {
-			if (getSettings().isServerOffline || live.shutdown) {
-				throw new UserError('Server is offline');
+			const offline = getSettings().isServerOffline;
+			const account = await findAccount(accountId);
+			if (offline || live.shutdown) {
+				if (isServerActuallyOffline(!offline, account.roles)) {
+					throw new UserError('Server is offline');
+				}
 			}
-
-			const [account, character, supporterInvited] = await Promise.all([
-				findAccount(accountId),
+			const [character, supporterInvited] = await Promise.all([
 				findCharacter(characterId, accountId),
 				hasInvite(accountId),
 			]);

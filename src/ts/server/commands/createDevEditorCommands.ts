@@ -1,5 +1,3 @@
-
-import { xorBy } from 'lodash';
 import { isOutsideMap } from '../../common/collision';
 import { SECOND } from '../../common/constants';
 import { MapId } from '../../common/interfaces/adminInterfaces';

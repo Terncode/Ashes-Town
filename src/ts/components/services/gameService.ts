@@ -2,7 +2,7 @@ import { Injectable, NgZone, ErrorHandler } from '@angular/core';
 import { merge } from 'lodash';
 import { createClientSocket, SocketService, ClientOptions, ClientErrorHandler } from 'ag-sockets/dist/browser';
 import { ServerInfo, IServerActions, GameStatus, AccountData, LeaveReason } from '../../common/interfaces/interfaces';
-import { RequestError, findById, includes, delay } from '../../common/utils';
+import { RequestError, findById, includes, delay, isServerActuallyOffline } from '../../common/utils';
 import { OFFLINE_ERROR, PROTECTION_ERROR, BROWSER_NOT_SUPPORTED_ERROR, VERSION_ERROR } from '../../common/errors';
 import { startGameLoop, GameLoop } from '../../client/gameLoop';
 import { ClientActions } from '../../client/clientActions';
@@ -88,7 +88,7 @@ export class GameService {
 			!this.model.pending &&
 			!this.joining &&
 			!!this.server &&
-			!this.server.offline &&
+			!isServerActuallyOffline(!this.server?.offline, this.model.__account?.roles) &&
 			!this.rateLimitError &&
 			!this.versionError &&
 			!this.locked;
