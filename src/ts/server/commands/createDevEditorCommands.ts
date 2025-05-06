@@ -1,8 +1,11 @@
 
+import { xorBy } from 'lodash';
+import { isOutsideMap } from '../../common/collision';
 import { SECOND } from '../../common/constants';
 import { MapId } from '../../common/interfaces/adminInterfaces';
 import { MapType } from '../../common/interfaces/commonInterfaces';
 import { TileType } from '../../common/interfaces/interfaces';
+import { rect } from '../../common/rect';
 import { removeItemFast } from '../../common/utils';
 import { saySystem } from '../chat';
 import { moveAllClientsFromMapToMap } from '../maps/utils/editor';
@@ -17,6 +20,21 @@ export function createDevEditorCommands(world: World) {
 		return [];
 	}
 	return [
+		command(['dev.editor.map.spawn', 'dev.editor.maps.spawn'],
+			'create map spawn', 'admin', ({}, client, message) => {
+				const [x, y] = message.split(' ').map(e => e && parseInt(e, 10));
+				const xx = Math.floor(x || client.pony.x);
+				const yy = Math.floor(y || client.pony.y);
+				if (isOutsideMap(xx, yy, client.map)) {
+					return saySystem(client, 'Spawn outside map!');
+				} else if (!isNaN(xx) && xx != null && !isNaN(yy) && yy != null) {
+					client.map.spawnArea = rect(xx, yy, 2, 2);
+					return saySystem(client, `Spawn point set x:${xx} y:${yy} for this map`);
+				} else {
+					return saySystem(client, 'Invalid values. Spawn not set!');
+				}
+			}
+		),
 		command(
 			['dev.editor.map.create','dev.editor.maps.create'],
 			'/dev.editor.map.create <map_name> width height',
