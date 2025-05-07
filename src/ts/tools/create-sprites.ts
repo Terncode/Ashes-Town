@@ -1194,33 +1194,34 @@ function createWall(result: Result, name: string, psd: Psd, config: WallConfig) 
 function createTileSprites({ sprites, objects2 }: Result) {
 	const basePath = path.join(sourcePath, 'tiles');
 	const types = [
-		{ name: 'grassTiles', file: 'dirt-grass.png', space: 1, alts: ['dirt-grass-autumn.png'] },
-		{ name: 'dirtTiles', file: 'dirt-deep.png', space: 1, alts: ['dirt-deep-autumn.png', 'dirt-deep-winter.png'] },
+		{ name: 'grassTiles', file: 'dirt-grass.png', space: 1, alts: ['dirt-grass-autumn.png', 'dirt-grass-spring.png'] },
+		{ name: 'dirtTiles', file: 'dirt-deep.png', space: 1, alts: ['dirt-deep-autumn.png', 'dirt-deep-winter.png', 'dirt-deep-spring.png'] },
 		{ name: 'snowTiles', file: 'dirt-snow.png', space: 1, alts: [] },
 		{ name: 'woodTiles', file: 'wood-tiles.png', space: 1, alts: [] },
 		{ name: 'stoneTiles', file: 'stone-tiles.png', space: 1, alts: [] },
 		{ name: 'stone2Tiles', file: 'stone2-tiles.png', space: 1, alts: [] },
 		{ name: 'grateTiles', file: 'grate-tiles.png', space: 1, alts: [] },
-		{ name: 'grass2Tiles', file: 'dirt-grass-2.png', space: 1, alts: ['dirt-grass-2-autumn.png'] },
+		{ name: 'grass2Tiles', file: 'dirt-grass-2.png', space: 1, alts: ['dirt-grass-2-autumn.png', 'dirt-grass-2-spring.png'] },
 		{ name: 'grass2TilesWinter', file: 'dirt-grass-2-winter.png', space: 1, alts: [] },
-		{ name: 'roadTiles', file: 'road-tiles.png', space: 1, alts: ['road-tiles-autumn.png', 'road-tiles-winter.png'] },
-		{ name: 'roadDeepTiles', file: 'road-deep.png', space: 1, alts: ['road-deep-autumn.png', 'road-deep-winter.png'] },
+		{ name: 'roadTiles', file: 'road-tiles.png', space: 1, alts: ['road-tiles-autumn.png', 'road-tiles-winter.png', 'road-tiles-spring.png'] },
+		{ name: 'roadDeepTiles', file: 'road-deep.png', space: 1, alts: ['road-deep-autumn.png', 'road-deep-winter.png', 'road-deep-spring.png'] },
 		{ name: 'concreteTiles', file: 'concrete-tiles.png', space: 1, alts: [] },
 		{ name: 'saloonWoodTiles', file: 'wood-saloon-tiles.png', space: 1, alts: [] },
 		{ name: 'tiledfloor', file: 'tiled-floor-white.png', space: 1, 
 			alts: ['tiled-floor-red.png', 'tiled-floor-blue.png', 'tiled-floor-black.png',
 				   'tiled-floor-red-autumn.png', 'tiled-floor-blue-autumn.png', 'tiled-floor-black-autumn.png',
-				   'tiled-floor-white-autumn.png'] },
+				   'tiled-floor-white-autumn.png', 'tiled-floor-black-spring.png', 'tiled-floor-blue-spring.png',
+					'tiled-floor-red-spring.png', 'tiled-floor-white-spring.png'] },
 		{
 			name: 'waterTiles1', file: 'dirt-water-1.png', space: 1,
 			alts: ['dirt-water-1-autumn.png', 'dirt-water-1-winter.png',
-				   'dirt-water-1-cave.png',
-				    'swamp-summer.png', 'swamp-autumn.png', 'water-cave.png']
+				   'dirt-water-1-cave.png', 'dirt-water-1-spring.png',
+					'swamp-summer.png', 'swamp-autumn.png', 'swamp-spring.png', 'water-cave.png']
 		},
 		{ name: 'waterTiles2', file: 'dirt-water-2.png', space: 1, alts: [] },
 		{ name: 'waterTiles3', file: 'dirt-water-3.png', space: 1, alts: [] },
 		{ name: 'waterTiles4', file: 'dirt-water-4.png', space: 1, alts: [] },
-		{ name: 'iceTiles', file: 'dirt-ice.png', space: 0, alts: ['dirt-ice-autumn.png', 'dirt-ice-winter.png'] },
+		{ name: 'iceTiles', file: 'dirt-ice.png', space: 0, alts: ['dirt-ice-autumn.png', 'dirt-ice-winter.png', 'dirt-ice-spring.png'] },
 		{ name: 'grassTilesNew', file: 'grass.png', space: 1, alts: [] },
 		{ name: 'snowOnIceTiles', file: 'ice-snow.png', space: 1, alts: [] },
 		{ name: 'caveTiles', file: 'dirt-stone-cave.png', space: 1, alts: [] },
@@ -1267,15 +1268,17 @@ function createTileSprites({ sprites, objects2 }: Result) {
 	const cliffs = openPng(path.join(sourcePath, 'tiles', 'cliffs-grass.png'));
 	const cliffsAutumn = openPng(path.join(sourcePath, 'tiles', 'cliffs-grass-autumn.png'));
 	const cliffsWinter = openPng(path.join(sourcePath, 'tiles', 'cliffs-grass-winter.png'));
+	const cliffsSpring = openPng(path.join(sourcePath, 'tiles', 'cliffs-grass-spring.png'));
 	const cliffsPalette = createPaletteFromList([cliffs]);
 	const cliffsPaletteAutumn = createOtherPalette(cliffsPalette, cliffs, cliffsAutumn, [...cliffsPalette]);
 	const cliffsPaletteWinter = createOtherPalette(cliffsPalette, cliffs, cliffsWinter, [...cliffsPalette]);
+	const cliffsPaletteSpring = createOtherPalette(cliffsPalette, cliffs, cliffsSpring, [...cliffsPalette]);
 
 	const cave = openPng(path.join(sourcePath, 'tiles', 'cave-walls.png'));
 	const cavePalette = createPaletteFromList([cave]);
 	
 
-	createCliffs('cliffs_grass', cliffs, [cliffsPalette, cliffsPaletteAutumn, cliffsPaletteWinter]);
+	createCliffs('cliffs_grass', cliffs, [cliffsPalette, cliffsPaletteAutumn, cliffsPaletteWinter, cliffsPaletteSpring]);
 	createCliffs('cave_walls', cave, [cavePalette]);
 
 	function createCliffs(baseName: string, canvas: ExtCanvas, palettes: number[][]) {

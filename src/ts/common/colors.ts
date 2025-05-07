@@ -192,8 +192,9 @@ export function getTileColor(tile: TileType, season: Season) {
 				return 0xc0a58aff;
 			} else if (season === Season.Winter) {
 				return 0xe1ebf8ff;
+			} else if (season === Season.Spring) {
+				return 0x7cc991ff;
 			} else {
-				//return 0x7cc991ff;
 				return 0xc5ad87ff;
 			}
 		case TileType.Ice:

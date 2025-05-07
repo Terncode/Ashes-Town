@@ -150,34 +150,40 @@ function getTileSprites(season: Season, mapType: MapType): TileSprites {
 
 
 export function createTileSets(paletteManager: PaletteManager, season: Season, mapType: MapType): TileSets {
-	//const isWinter = season === Season.Winter;
-	//const isSpring = season === Season.Spring;
 	const isWinter = season === Season.Winter;
 	const isAutumn = season === Season.Autumn;
+	const isSpring = season === Season.Spring;
 	const isCave = mapType === MapType.Cave;
 	const isStable = mapType === MapType.Stable;
 	const isSewers = mapType === MapType.Sewers;
 
 	const grassTiles = getTileSprites(season, mapType);
-	const grassPalette = grassTiles.palettes[(isCave || isSewers || isStable) ? 0 : (isAutumn ? 1 : 0)];
+	const grassPalette = grassTiles.palettes[
+	(isCave || isSewers || isStable) ? 0 :
+	(isWinter ? 2 :
+		(isAutumn ? 1 :
+		(isSpring ? 3 : 0))
+	)
+	];
 
-	const icePaletteIndex = isWinter ? 2 : (isAutumn ? 1 : 0);
-	const waterPaletteIndex = isCave ? 6 : (isWinter ? 2 : (isAutumn ? 1 : 0));
+	const icePaletteIndex = isWinter ? 2 : (isAutumn ? 1 : (isSpring ? 3 : 0));
+	const waterPaletteIndex = isCave ? 6 : (isWinter ? 2 : (isAutumn ? 1 : (isSpring ? 3 : 0)));
 	const waterPalette = sprites.waterTiles1.palettes[waterPaletteIndex];
-	const swampWaterPaletteIndex = isCave ? 3 : isAutumn ? 6 : 5;
+	const swampWaterPaletteIndex = isCave ? 3 : (isAutumn ? 6 : (isSpring ? 4 : 5));
 	const swampWaterPalette = sprites.waterTiles1.palettes[swampWaterPaletteIndex];
 
 	const grass2Tiles = isWinter ? sprites.grass2TilesWinter : sprites.grass2Tiles;
-	const grass2Palette = grass2Tiles.palettes[(isAutumn ? 1 : 0)];
+	const grass2Palette = grass2Tiles.palettes[
+	isWinter ? 2 : (isAutumn ? 1 : (isSpring ? 3 : 0))
+	];
 
-	const dirtPaletteIndex = isWinter ? 2 : (isAutumn ? 1 : 0);
+	const dirtPaletteIndex = isWinter ? 2 : (isAutumn ? 1 : (isSpring ? 3 : 0));
+	const roadPaletteIndex = isWinter ? 2 : (isAutumn ? 1 : (isSpring ? 3 : 0));
 
-	const roadPaletteIndex = isWinter ? 2 : (isAutumn ? 1 : 0);
-
-	const tiledfloorPaletteWhite = isAutumn ? 7 : 0;
-	const tiledfloorPaletteBlack = isAutumn ? 6 : 3;
-	const tiledfloorPaletteRed = isAutumn ? 4 : 1;
-	const tiledfloorPaletteBlue = isAutumn ? 5 : 2;
+	const tiledfloorPaletteWhite = isAutumn ? 7 : (isSpring ? 5 : 0);
+	const tiledfloorPaletteBlack = isAutumn ? 6 : (isSpring ? 4 : 3);
+	const tiledfloorPaletteRed = isAutumn ? 4 : (isSpring ? 6 : 1);
+	const tiledfloorPaletteBlue = isAutumn ? 5 : (isSpring ? 7 : 2);
 
 	const tiledfloor2PaletteGreen = 0;
 	const tiledfloor2PaletteYellow = 1;
