@@ -141,11 +141,14 @@ function getTileSprites(season: Season, mapType: MapType): TileSprites {
 		case MapType.Sewers:
 			return sprites.sewerTiles;
 		default:
-			if (season === Season.Winter) {
-				return sprites.snowTiles;
+			switch (season) {
+				case Season.Winter:
+					return sprites.snowTiles;
+				default:
+					return sprites.grassTiles;
 			}
-			return sprites.grassTiles;
 	}
+	return sprites.grassTiles;
 }
 
 
@@ -153,40 +156,38 @@ export function createTileSets(paletteManager: PaletteManager, season: Season, m
 	const isWinter = season === Season.Winter;
 	const isAutumn = season === Season.Autumn;
 	const isSpring = season === Season.Spring;
+	const isSummer = season === Season.Summer;
 	const isCave = mapType === MapType.Cave;
 	const isStable = mapType === MapType.Stable;
 	const isSewers = mapType === MapType.Sewers;
 
 	const grassTiles = getTileSprites(season, mapType);
-	const grassPalette = grassTiles.palettes[
-	(isCave || isSewers || isStable) ? 0 :
-	(isWinter ? 2 :
-		(isAutumn ? 1 :
-		(isSpring ? 3 : 0))
-	)
-	];
+	let grassPaletteIndex = 0;
+	if (!(isCave || isSewers || isStable)) {
+		grassPaletteIndex = isWinter ? 0 : isAutumn ? 1 : isSpring ? 2 : 0;
+	}
+	const grassPalette = grassTiles.palettes[grassPaletteIndex];
 
 	const icePaletteIndex = isWinter ? 2 : (isAutumn ? 1 : (isSpring ? 3 : 0));
-	const waterPaletteIndex = isCave ? 6 : (isWinter ? 2 : (isAutumn ? 1 : (isSpring ? 3 : 0)));
+	const waterPaletteIndex = isCave ? 5 : (isWinter ? 2 : (isAutumn ? 1 : (isSpring ? 3 : 0)));
 	const waterPalette = sprites.waterTiles1.palettes[waterPaletteIndex];
-	const swampWaterPaletteIndex = isCave ? 3 : (isAutumn ? 6 : (isSpring ? 4 : 5));
+	const swampWaterPaletteIndex = isCave ? 4 : (isAutumn ? 7 : (isSpring ? 8 : isSummer ? 6 : 0));
 	const swampWaterPalette = sprites.waterTiles1.palettes[swampWaterPaletteIndex];
 
 	const grass2Tiles = isWinter ? sprites.grass2TilesWinter : sprites.grass2Tiles;
-	const grass2Palette = grass2Tiles.palettes[
-	isWinter ? 2 : (isAutumn ? 1 : (isSpring ? 3 : 0))
-	];
+	const grass2PaletteIndex = isWinter ? 0 : (isAutumn ? 1 : (isSpring ? 2 : 0));
+	const grass2Palette = grass2Tiles.palettes[grass2PaletteIndex];
 
 	const dirtPaletteIndex = isWinter ? 2 : (isAutumn ? 1 : (isSpring ? 3 : 0));
 	const roadPaletteIndex = isWinter ? 2 : (isAutumn ? 1 : (isSpring ? 3 : 0));
 
-	const tiledfloorPaletteWhite = isAutumn ? 7 : (isSpring ? 5 : 0);
-	const tiledfloorPaletteBlack = isAutumn ? 6 : (isSpring ? 4 : 3);
-	const tiledfloorPaletteRed = isAutumn ? 4 : (isSpring ? 6 : 1);
-	const tiledfloorPaletteBlue = isAutumn ? 5 : (isSpring ? 7 : 2);
+	const tiledFloorPaletteWhite = isAutumn ? 4 : (isSpring ? 8  : 0);
+	const tiledFloorPaletteRed   = isAutumn ? 5 : (isSpring ? 9  : 1);
+	const tiledFloorPaletteBlue  = isAutumn ? 6 : (isSpring ? 10 : 2);
+	const tiledFloorPaletteBlack = isAutumn ? 7 : (isSpring ? 11 : 3);
 
-	const tiledfloor2PaletteGreen = 0;
-	const tiledfloor2PaletteYellow = 1;
+	const tiledFloor2PaletteGreen = 0;
+	const tiledFloor2PaletteYellow = 1;
 
 	// indexes equal to TileTypeNumber values
 	return [
@@ -278,20 +279,20 @@ export function createTileSets(paletteManager: PaletteManager, season: Season, m
 			palette: paletteManager.addArray(waterPalette),
 		},
 		{ // tiledfloor 19
-			sprites: sprites.tiledfloor.sprites,
-			palette: paletteManager.addArray(sprites.tiledfloor.palettes[tiledfloorPaletteWhite]),
+			sprites: sprites.tiledFloor.sprites,
+			palette: paletteManager.addArray(sprites.tiledFloor.palettes[tiledFloorPaletteWhite]),
 		},
 		{ // tiledfloor red 20
-			sprites: sprites.tiledfloor.sprites,
-			palette: paletteManager.addArray(sprites.tiledfloor.palettes[tiledfloorPaletteRed]),
+			sprites: sprites.tiledFloor.sprites,
+			palette: paletteManager.addArray(sprites.tiledFloor.palettes[tiledFloorPaletteRed]),
 		},
 		{ // tiledfloor blue 21
-			sprites: sprites.tiledfloor.sprites,
-			palette: paletteManager.addArray(sprites.tiledfloor.palettes[tiledfloorPaletteBlue]),
+			sprites: sprites.tiledFloor.sprites,
+			palette: paletteManager.addArray(sprites.tiledFloor.palettes[tiledFloorPaletteBlue]),
 		},
 		{ // tiledfloor black 22
-			sprites: sprites.tiledfloor.sprites,
-			palette: paletteManager.addArray(sprites.tiledfloor.palettes[tiledfloorPaletteBlack]),
+			sprites: sprites.tiledFloor.sprites,
+			palette: paletteManager.addArray(sprites.tiledFloor.palettes[tiledFloorPaletteBlack]),
 		},
 		{ // asphalt 23
 			sprites: sprites.asphaltTiles.sprites,
@@ -319,15 +320,15 @@ export function createTileSets(paletteManager: PaletteManager, season: Season, m
 		},
 		{ // tiledfloor2 green
 			sprites: sprites.tiledfloor2.sprites,
-			palette: paletteManager.addArray(sprites.tiledfloor2.palettes[tiledfloor2PaletteGreen]),
+			palette: paletteManager.addArray(sprites.tiledfloor2.palettes[tiledFloor2PaletteGreen]),
 		},
 		{ // tiledfloor2 yellow
 			sprites: sprites.tiledfloor2.sprites,
-			palette: paletteManager.addArray(sprites.tiledfloor2.palettes[tiledfloor2PaletteYellow]),
+			palette: paletteManager.addArray(sprites.tiledfloor2.palettes[tiledFloor2PaletteYellow]),
 		},
 		{ // 31
-			sprites: sprites.RoadSeamlessTiles.sprites,
-			palette: paletteManager.addArray(sprites.RoadSeamlessTiles.palettes[0]),
+			sprites: sprites.roadSeamlessTiles.sprites,
+			palette: paletteManager.addArray(sprites.roadSeamlessTiles.palettes[0]),
 		},
 		{ // 32
 			sprites: sprites.stableTiles.sprites,

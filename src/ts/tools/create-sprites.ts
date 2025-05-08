@@ -1194,48 +1194,158 @@ function createWall(result: Result, name: string, psd: Psd, config: WallConfig) 
 function createTileSprites({ sprites, objects2 }: Result) {
 	const basePath = path.join(sourcePath, 'tiles');
 	const types = [
-		{ name: 'grassTiles', file: 'dirt-grass.png', space: 1, alts: ['dirt-grass-autumn.png', 'dirt-grass-spring.png'] },
-		{ name: 'dirtTiles', file: 'dirt-deep.png', space: 1, alts: ['dirt-deep-autumn.png', 'dirt-deep-winter.png', 'dirt-deep-spring.png'] },
-		{ name: 'snowTiles', file: 'dirt-snow.png', space: 1, alts: [] },
-		{ name: 'woodTiles', file: 'wood-tiles.png', space: 1, alts: [] },
-		{ name: 'stoneTiles', file: 'stone-tiles.png', space: 1, alts: [] },
-		{ name: 'stone2Tiles', file: 'stone2-tiles.png', space: 1, alts: [] },
-		{ name: 'grateTiles', file: 'grate-tiles.png', space: 1, alts: [] },
-		{ name: 'grass2Tiles', file: 'dirt-grass-2.png', space: 1, alts: ['dirt-grass-2-autumn.png', 'dirt-grass-2-spring.png'] },
-		{ name: 'grass2TilesWinter', file: 'dirt-grass-2-winter.png', space: 1, alts: [] },
-		{ name: 'roadTiles', file: 'road-tiles.png', space: 1, alts: ['road-tiles-autumn.png', 'road-tiles-winter.png', 'road-tiles-spring.png'] },
-		{ name: 'roadDeepTiles', file: 'road-deep.png', space: 1, alts: ['road-deep-autumn.png', 'road-deep-winter.png', 'road-deep-spring.png'] },
-		{ name: 'concreteTiles', file: 'concrete-tiles.png', space: 1, alts: [] },
-		{ name: 'saloonWoodTiles', file: 'wood-saloon-tiles.png', space: 1, alts: [] },
-		{ name: 'tiledfloor', file: 'tiled-floor-white.png', space: 1, 
-			alts: ['tiled-floor-red.png', 'tiled-floor-blue.png', 'tiled-floor-black.png',
-				   'tiled-floor-red-autumn.png', 'tiled-floor-blue-autumn.png', 'tiled-floor-black-autumn.png',
-				   'tiled-floor-white-autumn.png', 'tiled-floor-black-spring.png', 'tiled-floor-blue-spring.png',
-					'tiled-floor-red-spring.png', 'tiled-floor-white-spring.png'] },
+		{ 
+			name: 'grassTiles', file: 'dirt-grass.png', space: 1,
+			alts: ['dirt-grass-autumn.png', 'dirt-grass-spring.png'] 
+		},
+		{ 
+			name: 'dirtTiles', file: 'dirt-deep.png', space: 1,
+			alts: ['dirt-deep-autumn.png', 'dirt-deep-winter.png', 'dirt-deep-spring.png'] },
+		{ 
+			name: 'snowTiles', file: 'dirt-snow.png', space: 1, 
+			alts: [] 
+		},
+		{ 
+			name: 'woodTiles', file: 'wood-tiles.png', space: 1, 
+			alts: []
+		},
+		{
+			name: 'stoneTiles', file: 'stone-tiles.png', space: 1, 
+			alts: []
+		},
+		{ 
+			name: 'stone2Tiles', file: 'stone2-tiles.png', space: 1, 
+			alts: []
+		},
+		{
+			name: 'grateTiles', file: 'grate-tiles.png', space: 1,
+			alts: []
+		},
+		{ 
+			name: 'grass2Tiles', file: 'dirt-grass-2.png', space: 1, 
+			alts: ['dirt-grass-2-autumn.png', 'dirt-grass-2-spring.png']
+		},
+		{ 
+			name: 'grass2TilesWinter', file: 'dirt-grass-2-winter.png', space: 1, 
+			alts: [] },
+		{ 
+			name: 'roadTiles', file: 'road-tiles.png', space: 1, 
+			alts: ['road-tiles-autumn.png', 'road-tiles-winter.png', 'road-tiles-spring.png']
+		},
+		{ 
+			name: 'roadDeepTiles', file: 'road-deep.png', space: 1, 
+			alts: ['road-deep-autumn.png', 'road-deep-winter.png', 'road-deep-spring.png']
+		},
+		{ 
+			name: 'concreteTiles', file: 'concrete-tiles.png', space: 1, 
+			alts: []
+		},
+		{ 
+			name: 'saloonWoodTiles', file: 'wood-saloon-tiles.png', space: 1, 
+			alts: []
+		},
+		{ 
+			name: 'tiledFloor', file: 'tiled-floor-white.png', space: 1, 
+			alts: [
+					'tiled-floor-red.png',
+					'tiled-floor-blue.png',
+					'tiled-floor-black.png',
+
+					'tiled-floor-white-autumn.png',
+					'tiled-floor-red-autumn.png',
+					'tiled-floor-blue-autumn.png',
+				   	'tiled-floor-black-autumn.png',
+
+					'tiled-floor-white-spring.png',
+					'tiled-floor-red-spring.png',
+					'tiled-floor-blue-spring.png',
+					'tiled-floor-black-spring.png',
+				]
+			},
 		{
 			name: 'waterTiles1', file: 'dirt-water-1.png', space: 1,
-			alts: ['dirt-water-1-autumn.png', 'dirt-water-1-winter.png',
-				   'dirt-water-1-cave.png', 'dirt-water-1-spring.png',
-					'swamp-summer.png', 'swamp-autumn.png', 'swamp-spring.png', 'water-cave.png']
+			alts: [
+					'dirt-water-1-autumn.png',
+					'dirt-water-1-winter.png',
+					'dirt-water-1-spring.png',
+					
+					// cave
+					'cave-dirt-water.png',
+					'water-cave.png',
+
+					// swamp 
+					'swamp-summer.png',
+					'swamp-autumn.png',
+					'swamp-spring.png',
+				]
 		},
-		{ name: 'waterTiles2', file: 'dirt-water-2.png', space: 1, alts: [] },
-		{ name: 'waterTiles3', file: 'dirt-water-3.png', space: 1, alts: [] },
-		{ name: 'waterTiles4', file: 'dirt-water-4.png', space: 1, alts: [] },
-		{ name: 'iceTiles', file: 'dirt-ice.png', space: 0, alts: ['dirt-ice-autumn.png', 'dirt-ice-winter.png', 'dirt-ice-spring.png'] },
-		{ name: 'grassTilesNew', file: 'grass.png', space: 1, alts: [] },
-		{ name: 'snowOnIceTiles', file: 'ice-snow.png', space: 1, alts: [] },
-		{ name: 'caveTiles', file: 'dirt-stone-cave.png', space: 1, alts: [] },
-		{ name: 'stableTiles', file: 'stable.png', space: 1, alts: ['stable-dark.png'] },
-		{ name: 'sewerTiles', file: 'dirt-stone-sewers.png', space: 1, alts: [] },
-		{ name: 'sewerWater', file: 'sewer-water.png', space: 1, alts: [] },
-		{ name: 'stableWater', file: 'stable-water.png', space: 1, alts: [] },
-		{ name: 'asphaltTiles', file: 'worldconcrete.png', space: 1, alts: [] },
-		{ name: 'asphalt2Tiles', file: 'worldconcrete2.png', space: 1, alts: [] },
-		{ name: 'tiledfloor2', file: 'tiled-floor-2-green.png', space: 1, 
+		{ 
+			name: 'waterTiles2', file: 'dirt-water-2.png', space: 1, 
+			alts: [] 
+		},
+		{ 
+			name: 'waterTiles3', file: 'dirt-water-3.png', space: 1, 
+			alts: [] 
+		},
+		{ 
+			name: 'waterTiles4', file: 'dirt-water-4.png', space: 1, 
+			alts: [] 
+		},
+		{ 
+			name: 'iceTiles', file: 'dirt-ice.png', space: 0, 
+			alts: ['dirt-ice-autumn.png', 'dirt-ice-winter.png', 'dirt-ice-spring.png'] 
+		},
+		{ 
+			name: 'grassTilesNew', file: 'grass.png', space: 1, 
+			alts: [] 
+		},
+		{ 
+			name: 'snowOnIceTiles', file: 'ice-snow.png', space: 1, 
+			alts: []
+		},
+		{ 
+			name: 'caveTiles', file: 'dirt-stone-cave.png', space: 1,
+			alts: []
+		},
+		{ 
+			name: 'stableTiles', file: 'stable.png', space: 1,
+			alts: ['stable-dark.png']
+		},
+		{ 
+			name: 'sewerTiles', file: 'dirt-stone-sewers.png', space: 1,
+			alts: []
+		},
+		{ 
+			name: 'sewerWater', file: 'sewer-water.png', space: 1,
+			alts: []
+		},
+		{ 
+			name: 'stableWater', file: 'stable-water.png', space: 1,
+			alts: []
+		},
+		{ 
+			name: 'asphaltTiles', file: 'worldconcrete.png', space: 1,
+			alts: []
+		},
+		{ 
+			name: 'asphalt2Tiles', file: 'worldconcrete2.png', space: 1,
+			alts: []
+		},
+		{ 
+			name: 'tiledfloor2', file: 'tiled-floor-2-green.png', space: 1, 
 			alts: ['tiled-floor-2-yellow.png'] },
-		{ name: 'RoadSeamlessTiles', file: 'roadseamless.png', space: 1, alts: [] },
-		{ name: 'concreteStable', file: 'concrete-stable.png', space: 1, alts: [] },
-		{ name: 'stableDirtTiles', file: 'stable-dirt.png', space: 1, alts: [] },
+		{
+			name: 'roadSeamlessTiles', file: 'roadseamless.png', space: 1,
+			alts: []
+		},
+		{
+			name: 'concreteStable', file: 'concrete-stable.png', space: 1,
+			alts: []
+		},
+		{
+			name: 'stableDirtTiles', file: 'stable-dirt.png', space: 1,
+			alts: []
+		},
 	];
 
 	types.forEach(({ name, file, alts, space }) => {

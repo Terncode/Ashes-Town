@@ -316,7 +316,7 @@ export class ClientActions extends ClientActionsTemplate {
 		let pvp = false;
 		if (partyUpdate) {
 			const findPony = (id: number) => this.game.__map.__entitiesById.get(id) ||
-			this.game.__selected && this.game.__selected.id === id ? this.game.__selected : undefined ||
+			this.game.__selected && this.game.__selected.id === id ? this.game.__selected :
 			this.game.__party?.members.find(e => e.id === id)?.pony;
 
 			if (partyUpdate.type === 'normal') {
