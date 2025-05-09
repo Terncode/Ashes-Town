@@ -115,6 +115,9 @@ export class App implements OnInit, OnDestroy {
 	get beta() {
 		return BETA;
 	}
+	get event() {
+		return EVENT;
+	}
 	get showDebugger() {
 		return (DEVELOPMENT || BETA || MAPDEV) && (this.isMod || this.account?.roles?.includes('qa'));
 	}
