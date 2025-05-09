@@ -135,7 +135,7 @@ export function createEditorCommands() {
 				const i = clearEditorCache(world);
 				saySystem(client, `Editor cache cleared ${i} entities`);
 			}),
-		(BETA || DEVELOPMENT || MAPDEV) && command(
+		(BETA || DEVELOPMENT || EVENT || MAPDEV) && command(
 			['admin.saveevent', 'admin.save-event'],
 			'/admin.saveevent - Save event map',
 			'admin',
