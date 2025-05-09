@@ -41,7 +41,6 @@ export interface InternalApi extends InternalCommonApi {
 	getWorldPerfStats(): Promise<any>;
 	inventoryModifier(accountId: string, modify: boolean, inventory?: InventoryObject): Promise<InventoryObject | undefined>;
 	teleportTo(adminAccountId: string, targetAccountId: string, them: boolean): Promise<void>;
-
 	// debug
 	internalsExpose(selfCorrectActive: boolean,selfCorrectOffline: boolean, selfJoinQueue: boolean): Promise<{
 		active: ClientsMapperData;

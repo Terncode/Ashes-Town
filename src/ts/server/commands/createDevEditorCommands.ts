@@ -96,8 +96,8 @@ export function createDevEditorCommands(world: World) {
 					return saySystem(client, `Map does not exist!`);
 				}
 			}),
-		command(['dev.editor.save'], '/dev.editor.save - save', 'admin', () => {
+		// command(['dev.editor.save'], '/dev.editor.save - save', 'admin', () => {
 
-		})
+		// })
 	];
 }

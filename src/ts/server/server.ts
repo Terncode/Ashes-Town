@@ -403,7 +403,12 @@ if (args.login) {
 	app.use('/auth', ...sessionMiddlewares(), authRoutes(
 		config.host, server, settings, liveSettings, args.local || DEVELOPMENT, removedDocument, passport /* as Authenticator */ as any));
 	app.use('/api', ...sessionMiddlewares(), api(
-		server, settings, { version, host: config.host, debug: DEVELOPMENT, local: !!args.local }, assetsPathMap, removedDocument));
+		server, settings, {
+			version,
+			host: config.host,
+			debug: DEVELOPMENT,
+			local: !!args.local
+		}, assetsPathMap, removedDocument));
 	app.use('/api1', ...sessionMiddlewares(), api1(server, settings));
 	app.use('/api2', api2(settings, liveSettings, stats));
 
