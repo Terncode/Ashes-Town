@@ -96,8 +96,29 @@ export function createDevEditorCommands(world: World) {
 					return saySystem(client, `Map does not exist!`);
 				}
 			}),
-		// command(['dev.editor.save'], '/dev.editor.save - save', 'admin', () => {
-
-		// })
+		command(['dev.editor.map.spawn.anchor.create', 'dev.editor.map.spawns.anchor.create'],
+			'/dev.editor.map.spawn.anchor.create - create spawn anchor', 'admin', (_, client, message) => {
+				const name = message.split(' ');
+				if (name) {
+					const x = Math.round(client.pony.x);
+					const y = Math.round(client.pony.y);
+					client.map.spawns.set(message, rect(x, y, 2, 2));
+					saySystem(client, `Spawn anchor "${name}" set to X:${x} Y:${y}`);
+				} else {
+					saySystem(client, 'Invalid name');
+				}
+			}
+		),
+		command(['dev.editor.map.spawn.anchor.delete', 'dev.editor.map.spawns.anchor.delete'],
+			'/dev.editor.map.spawn.anchor.delete - delete spawn anchor', 'admin', (_, client, message) => {
+				const name = message.split(' ')[0];
+				if (client.map.spawns.has(message)) {
+					client.map.spawns.delete(name);
+					saySystem(client, `Spawn anchor "${name}" has been deleted`);
+				} else {
+					saySystem(client, 'Spawn anchor does not exists');
+				}
+			}
+		)
 	];
 }

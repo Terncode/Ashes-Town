@@ -1,7 +1,7 @@
 import { fromByteArray } from 'base64-js';
 import { MapId } from '../../../common/interfaces/adminInterfaces';
 import { MapType } from '../../../common/interfaces/commonInterfaces';
-import { EntityOrPonyOptions, TileType } from '../../../common/interfaces/interfaces';
+import { EntityOrPonyOptions, Rect, TileType } from '../../../common/interfaces/interfaces';
 import { IClient, MapUsage, ServerMap } from '../../serverInterfaces';
 import { createServerMap, serializeTiles, setTile } from '../../serverMap';
 import { goToMap, World } from '../../world';
@@ -40,6 +40,8 @@ interface SerializedEntity<A = any> {
 interface MapData {
     name: string;
     id: string;
+	spawnArea: Rect;
+	spawns: [string, Rect][],
     width: number;
     height: number;
     tiles: string;
@@ -51,6 +53,8 @@ export function serializePublicMap(map: ServerMap, name: string) {
 	const mapData: MapData = {
 		name,
 		id: map.id,
+		spawnArea: map.spawnArea,
+		spawns: Array.from(map.spawns),
 		height: map.regionsX,
 		width: map.regionsY,
 		tiles: fromByteArray(serializeTiles(map)),
@@ -102,6 +106,14 @@ export function deserializePublicMap(world: World, mapData: MapData, force = fal
 		mapData.id as MapId, MapType.None, mapData.width, mapData.height,
 		mainMinimapMap(undefined, undefined, world.holiday), TileType.Grass, MapUsage.Public, world
 	);
+
+	if (mapData.spawnArea) {
+		map.spawnArea = mapData.spawnArea;
+	}
+
+	if (mapData.spawns) {
+		map.spawns = new Map(mapData.spawns);
+	}
 
 	const decodedTiles = deserializeTilesFromString(mapData.tiles);
 
