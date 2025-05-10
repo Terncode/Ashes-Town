@@ -129,7 +129,7 @@ export class PlayBox implements OnInit {
 	get warningAlert() {
 		return this.model.warningAlert;
 	}
-	isOffline(server: ServerInfo) {
+	isOffline(server?: ServerInfo | undefined) {
 		return isServerActuallyOffline(!server?.offline, this.model.__account?.roles);
 	}
 
