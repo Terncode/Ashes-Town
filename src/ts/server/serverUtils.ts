@@ -490,3 +490,16 @@ export function* getRegionsInRadius(map: ServerMap, x: number, y: number, distTi
 		}
 	}
 }
+
+export function clientsOnMap(map: ServerMap, cb: (client: IClient) => void) {
+	const seen = new Set<IClient>();
+	for (let i = 0; i < map.__regions.length; i++) {
+		for (let j = 0; j < map.__regions[i].subClients.length; j++) {
+			const client = map.__regions[i].subClients[j];
+			if (!seen.has(client)) {
+				cb(client);
+				seen.add(client);
+			}
+		}
+	}
+}

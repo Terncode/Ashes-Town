@@ -4,7 +4,7 @@ import { Point, Rect, Entity, Dict, AccountData, PrimitiveValues } from './inter
 import { tileWidth, tileHeight, ROLES_ALLOW_JOINING_OFFLINE_SERVER } from './constants';
 import { ACCESS_ERROR, NOT_FOUND_ERROR, OFFLINE_ERROR, PROTECTION_ERROR } from './errors';
 import * as moment from 'moment';
-import { Season, Holiday, SupporterDict } from './interfaces/commonInterfaces';
+import { Season, Holiday, SupporterDict, MapType } from './interfaces/commonInterfaces';
 
 export const empty: Readonly<any> = Object.freeze({});
 export const emptyArray: Readonly<any[]> = Object.freeze([]);
@@ -652,6 +652,18 @@ export function parseSeason(value?: string): Season | undefined {
 	}
 }
 
+export function parseMapType(value: string): MapType {
+	switch (value) {
+		case 'island': return MapType.Island;
+		case 'house': return MapType.House;
+		case 'cave': return MapType.Cave;
+		case 'stable': return MapType.Stable;
+		case 'sewers': return MapType.Sewers;
+		case 'saloon': return MapType.Saloon;
+		case 'interior': return MapType.Interior;
+	}
+	return MapType.None;
+}
 export function parseHoliday(value?: string): Holiday | undefined {
 	if (!value) return undefined;
 	switch (value.toLowerCase()) {

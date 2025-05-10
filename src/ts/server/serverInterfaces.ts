@@ -158,7 +158,7 @@ export interface ServerMap extends IMap<ServerRegion> {
 	usage: MapUsage;
 	flags: MapFlags;
 	readonly world: World;
-	readonly type: MapType;
+	type: MapType;
 	readonly width: number;
 	readonly height: number;
 	readonly regionsX: number;
@@ -394,6 +394,7 @@ export interface ServerEntity<D = any> extends Entity {
 	deLoad?: () => void;
 	doNotDeload?: boolean;
 	data?: ObjectData<D>;
+	preventSave?: boolean;
 
 	// update
 	serverUpdate?: (delta: number, now: number) => void;

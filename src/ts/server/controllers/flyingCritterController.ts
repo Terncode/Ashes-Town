@@ -20,6 +20,7 @@ export class FlyingCritterController implements Controller {
 			for (let i = 0; i < this.limit; i++) {
 				const { x, y } = randomPosition(this.map);
 				const entity = this.world.addEntity(this.critter(x, y), this.map);
+				entity.preventSave = true;
 				entity.deLoad = () => removeItem(this.entities, entity);
 				this.entities.push(entity);
 			}

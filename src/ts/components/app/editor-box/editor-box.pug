@@ -203,7 +203,7 @@
 			button.btn.btn-sm.btn-default.dropdown-toggle(dropdownToggle)
 				| tile: {{tiles[editorTile + 1]}}
 			.dropdown-menu.editor-tile-drop(*dropdownMenu)
-				a.dropdown-item(*ngFor="let t of tiles; let i = index" (click)="editorTile = i - 1")
+				a.dropdown-item(*ngFor="let t of tiles; let i = index" (click)="t !== 'null' && editorTile = i - 1")
 					| {{t}}
 
 		.dropdown.ml-1(dropdown)

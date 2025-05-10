@@ -288,9 +288,11 @@ export class World {
 		this.entityById.set(entity.id, entity);
 		roundPosition(entity);
 		const [x, y] = getEntityCorrectedRegion(entity);
-		const region = getRegionGlobal(map, x, y);
-		addToRegion(entity, region, map);
-		addLightToLightController(map, entity);
+		const region = getRegionGlobal(map, x, y) || getRegionGlobal(map, entity.x, entity.y);
+		if (region) {
+			addToRegion(entity, region, map);
+			addLightToLightController(map, entity);
+		}
 		return entity;
 	}
 	removeEntity(entity: ServerEntity, map: ServerMap) {

@@ -74,6 +74,7 @@ export class PlantController implements Controller {
 	private addPlant(x: number, y: number, stage: number) {
 		const create = sample(this.config.stages[stage])!;
 		const plant = create(x, y) as Plant;
+		plant.preventSave = true;
 		plant.plantStage = stage;
 		plant.plantStageNext = Date.now() + random(60000, 360000);
 		plant.serverFlags = ServerFlags.DoNotSave;

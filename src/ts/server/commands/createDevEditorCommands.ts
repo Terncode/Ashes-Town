@@ -2,14 +2,15 @@ import { isOutsideMap } from '../../common/collision';
 import { SECOND } from '../../common/constants';
 import { MapId } from '../../common/interfaces/adminInterfaces';
 import { MapType } from '../../common/interfaces/commonInterfaces';
-import { TileType } from '../../common/interfaces/interfaces';
+import { LeaveReason, TileType, tileTypeNames } from '../../common/interfaces/interfaces';
 import { rect } from '../../common/rect';
-import { removeItemFast } from '../../common/utils';
+import { findClosestWord, parseMapType, removeItemFast } from '../../common/utils';
 import { saySystem } from '../chat';
 import { moveAllClientsFromMapToMap } from '../maps/utils/editor';
 import { mainMinimapMap } from '../maps/utils/minimap';
 import { MapUsage } from '../serverInterfaces';
 import { createServerMap } from '../serverMap';
+import { clientsOnMap } from '../serverUtils';
 import { goToMap, World } from '../world';
 import { command } from './commandUtils';
 
@@ -117,6 +118,39 @@ export function createDevEditorCommands(world: World) {
 					saySystem(client, `Spawn anchor "${name}" has been deleted`);
 				} else {
 					saySystem(client, 'Spawn anchor does not exists');
+				}
+			}
+		),
+		command(['dev.editor.map.default.tiles', 'dev.editor.maps.default.tiles'],
+			'/dev.editor.map.default.tiles - set default tile of the map', 'admin', (_, client, message) => {
+				const tile = tileTypeNames.find(e => e === message);
+				if (tile) {
+					const newTileIndex = tileTypeNames.indexOf(tile);
+					if (client.map.defaultTile !== newTileIndex) {
+						client.map.defaultTile = newTileIndex;
+						clientsOnMap(client.map, client => {
+							world.kick(client, 'Map default tiles update', LeaveReason.Custom, true, 'Default tiles updated');
+						});
+					} else {
+						saySystem(client, `Tile already set to "${tile}"`);
+					}
+
+				} else {
+					const closest = findClosestWord(message, tileTypeNames);
+					saySystem(client, `Unknown tile "${message}".${closest && `Did you mean ${closest}?`}`);
+				}
+			}
+		),
+		command(['dev.editor.map.type', 'dev.editor.maps.type'],
+			'/dev.editor.map.type - set map type', 'admin', (_, client, message) => {
+				const mapType = parseMapType(message);
+				if (mapType !== client.map.type) {
+					client.map.type = mapType;
+					clientsOnMap(client.map, client => {
+						world.kick(client, 'Map type update', LeaveReason.Custom, true, 'Map type updated');
+					});
+				} else {
+					saySystem(client, `Tile ${mapType} already set`);
 				}
 			}
 		)
