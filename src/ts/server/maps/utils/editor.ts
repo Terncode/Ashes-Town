@@ -1,7 +1,7 @@
 import { fromByteArray } from 'base64-js';
 import { MapId } from '../../../common/interfaces/adminInterfaces';
 import { MapType } from '../../../common/interfaces/commonInterfaces';
-import { EntityOrPonyOptions, Rect, TileType } from '../../../common/interfaces/interfaces';
+import { EntityFlags, EntityOrPonyOptions, Rect, TileType } from '../../../common/interfaces/interfaces';
 import { IClient, MapUsage, ServerMap } from '../../serverInterfaces';
 import { createServerMap, serializeTiles, setTile } from '../../serverMap';
 import { goToMap, World } from '../../world';
@@ -33,6 +33,8 @@ interface SerializedEntity<A = any> {
     type: string;
     x: number;
     y: number;
+	z?: number;
+	flags: EntityFlags;
 	options?: EntityOrPonyOptions;
     data?: Serialization<A>;
 }
@@ -44,6 +46,8 @@ interface MapData {
 	spawns: [string, Rect][],
     width: number;
     height: number;
+	regionsX: number;
+	regionsY: number;
     tiles: string;
     entities: SerializedEntity[];
     controllers: Serialization<any>[];
@@ -55,8 +59,10 @@ export function serializePublicMap(map: ServerMap, name: string) {
 		id: map.id,
 		spawnArea: map.spawnArea,
 		spawns: Array.from(map.spawns),
-		height: map.regionsX,
-		width: map.regionsY,
+		regionsX: map.regionsX,
+		regionsY: map.regionsY,
+		height: map.height,
+		width: map.width,
 		tiles: fromByteArray(serializeTiles(map)),
 		entities: serializeEntities(map),
 		controllers: [],
@@ -74,6 +80,8 @@ function serializeEntities(map: ServerMap) {
 					type: getEntityTypeName(entity.type),
 					x: entity.x,
 					y: entity.y,
+					z: entity.z,
+					flags: entity.flags,
 					options: entity.options,
 					data: entity.data,
 				});
@@ -91,6 +99,12 @@ function deserializeEntities(entities: SerializedEntity<any>[], map: ServerMap, 
 				getEntityType(entity.type), 0, entity.x, entity.y,
 				entity.options, mockPaletteManager, world
 			);
+			if (entity.z) {
+				createdEntity.z = entity.z;
+			}
+			if (entity.flags) {
+				createdEntity.flags = entity.flags;
+			}
 			entitySerialization(createdEntity, world, entity.data);
 			world.addEntity(createdEntity, map);
 		}
@@ -103,9 +117,10 @@ export function deserializePublicMap(world: World, mapData: MapData, force = fal
 	}
 
 	const map = createServerMap(
-		mapData.id as MapId, MapType.None, mapData.width, mapData.height,
+		mapData.id as MapId, MapType.None, mapData.regionsX, mapData.regionsY,
 		mainMinimapMap(undefined, undefined, world.holiday), TileType.Grass, MapUsage.Public, world
 	);
+
 
 	if (mapData.spawnArea) {
 		map.spawnArea = mapData.spawnArea;
@@ -116,15 +131,14 @@ export function deserializePublicMap(world: World, mapData: MapData, force = fal
 	}
 
 	const decodedTiles = deserializeTilesFromString(mapData.tiles);
-
-	for (let i = 0; i < decodedTiles.length; i++) {
-		const x = i % mapData.width;
-		const y = Math.floor(i / mapData.width);
-		setTile(map, x, y, decodedTiles[i]);
+	for (let y = 0, i = 0; y < map.height; y++) {
+		for (let x = 0; x < map.width; x++ , i++) {
+			setTile(map, x, y, decodedTiles[i]);
+		}
 	}
 
 	world.maps.push(map);
-
+	(world.publicMaps as any)[map.id] = map;
 	deserializeEntities(mapData.entities, map, world);
 	return map;
 }
