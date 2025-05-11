@@ -1,7 +1,9 @@
 import { fromByteArray } from 'base64-js';
 import { MapId } from '../../../common/interfaces/adminInterfaces';
 import { MapType } from '../../../common/interfaces/commonInterfaces';
-import { EntityFlags, EntityOrPonyOptions, EntityState, Rect, TileType } from '../../../common/interfaces/interfaces';
+import {
+	EntityFlags, EntityOrPonyOptions, EntityState, Rect, TileType
+} from '../../../common/interfaces/interfaces';
 import { IClient, MapUsage, ServerMap } from '../../serverInterfaces';
 import { createServerMap, serializeTiles, setTile } from '../../serverMap';
 import { goToMap, World } from '../../world';
@@ -14,6 +16,7 @@ import { createFSSafeName, removeItem } from '../../../common/utils';
 import { createAnEntity, getEntityType, getEntityTypeName } from '../../../common/entities';
 import { mockPaletteManager } from '../../../common/paletteManager';
 import { entitySerialization } from '../../entitySerializer/entitySerialization';
+import { controllersDefined } from '../../controllers/controllerUtils';
 
 interface EventConfig {
 	maps: MapData[];
@@ -54,7 +57,7 @@ interface MapData {
 	regionsY: number;
     tiles: string;
     entities: SerializedEntity[];
-    controllers: Serialization<any>[];
+    controllers: Serialization<string>[];
 }
 
 export function serializePublicMap(map: ServerMap, name: string) {
@@ -71,7 +74,12 @@ export function serializePublicMap(map: ServerMap, name: string) {
 		width: map.width,
 		tiles: fromByteArray(serializeTiles(map)),
 		entities: serializeEntities(map),
-		controllers: [],
+		controllers: map.controllers.map(e => {
+			return {
+				type: e.name,
+				data: e.serialize()
+			};
+		}),
 	};
 
 	return mapData;
@@ -184,8 +192,22 @@ export function applyEventSnapshot(world: World, config: EventConfig) {
 		 		moveAllClientsFromMapToMap(world, mapToRemove, serverMap);
 		 	}
 		}
+		for (let j = 0; j < mapData.controllers.length; j++) {
+			const ctrl = mapData.controllers[j];
+			const defined = controllersDefined.find(e => e.name === ctrl.type);
+			if (defined) {
+				try {
+					const controller = defined.ctrl.deserialize(ctrl.data, world);
+					serverMap.controllers.push(controller);
+					controller.initialize?.(Date.now());
+				} catch (error) {
+					console.error(ctrl.type, error);
+				}
+			} else {
+				console.log(`Missing controller ${ctrl.type}`);
+			}
+		}
 	}
-
 	for (const map of toRemove) {
 		removeItem(world.maps, map);
 	}

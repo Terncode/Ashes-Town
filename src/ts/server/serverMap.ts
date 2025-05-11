@@ -263,7 +263,7 @@ export function saveMap(map: ServerMap, saveOptions: MapSaveOptions): MapData {
 		const controller = map.controllers.find(c => c instanceof WallController) as WallController | undefined;
 
 		if (controller) {
-			data.walls = controller.serialize();
+			data.walls = controller.serializeUser();
 		}
 	}
 
@@ -366,7 +366,7 @@ export function loadMap(world: World, map: ServerMap, data: MapData, loadOptions
 		const controller = map.controllers.find(c => c instanceof WallController) as WallController | undefined;
 
 		if (controller) {
-			controller.deserialize(data.width, data.height, data.walls);
+			controller.deserializeUser(data.width, data.height, data.walls);
 		}
 	}
 }

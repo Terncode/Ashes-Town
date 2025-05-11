@@ -7,15 +7,23 @@ import { timingStart, timingEnd } from '../timing';
 import { createBinaryWriter, getWriterBuffer, resetWriter, resizeWriter, writeArrayHeader, writeUint8, writeUint8Array } from '../../common/binary/binaryWriter';
 import { ServerConfig } from '../../common/interfaces/settingsInterfaces';
 
-interface Options {
+interface IOptions {
 	count: number;
 }
 
-export class FakeClientsController implements Controller {
+export class FakeClientsController extends Controller {
+	name = 'fake-clients-controller';
 	private clients: IClient[] = [];
 	private tokens: any[] = [];
 	private initialized = false;
-	constructor(private world: World, private server: ServerConfig, private options: Options) {
+	constructor(private world: World, private server: ServerConfig, private options: IOptions) {
+		super();
+	}
+	static deserialize(_value: string, _world: World): FakeClientsController {
+		throw new Error('Collectable controller not supported to be created from serialization');
+	}
+	serialize(): string {
+		return '';
 	}
 	initialize() {
 		if (this.initialized)

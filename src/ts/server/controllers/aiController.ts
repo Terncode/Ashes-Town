@@ -2,6 +2,7 @@ import { Controller, IClient, ServerMap } from '../serverInterfaces';
 import { timingEnd, timingStart } from '../timing';
 import { pushUniq, removeItem } from '../../common/utils';
 import { MINUTE, SECOND } from '../../common/constants';
+import { World } from '../world';
 
 const updatePlayerCountRate = MINUTE;
 
@@ -13,7 +14,8 @@ export interface AI {
 }
 
 
-export class AIcontroller implements Controller {
+export class AIcontroller extends Controller {
+	name = 'ai-controller';
 	private initialized = false;
 	private AIs: AI[] = [];
 	private cache = new Map<ServerMap, number>();
@@ -32,6 +34,12 @@ export class AIcontroller implements Controller {
 		if (DEVELOPMENT) {
 			console.log(`Active ${this.AIs.length} AI entities`);
 		}
+	}
+	static deserialize(_value: string, _world: World): Controller {
+		throw new AIcontroller();
+	}
+	serialize (): string {
+		return '';
 	}
 	private getActualPlayerCount(map: ServerMap) {
 		const clients = new Set<IClient>();

@@ -4,6 +4,7 @@ import { World } from '../world';
 import { tileHeight } from '../../common/constants';
 import { WallType, Entity, CreateEntityMethod } from '../../common/interfaces/interfaces';
 import { walls, Walls } from '../../common/entities';
+import { findPublicMapForController, IMapConfig } from './controllerUtils';
 
 interface WallEntities {
 	wallHShort: CreateEntityMethod;
@@ -16,7 +17,8 @@ interface WallEntities {
 	wallCutL: CreateEntityMethod;
 }
 
-export class WallController implements Controller {
+export class WallController extends Controller {
+	name = 'wall-controller';
 	private readonly version = '_2v_';
 	top = 0;
 	lockOuterWalls = false;
@@ -32,11 +34,19 @@ export class WallController implements Controller {
 	private lockedTiles = new Set<string>();
 
 	constructor(private world: World, private map: ServerMap) {
+		super();
 		this.width = map.width + 1;
 		this.height = map.height + 1;
 		this.yOffset = 3 / tileHeight;
 	}
-
+	static deserialize(value: string, world: World): WallController {
+		const data = JSON.parse(value) as IMapConfig;
+		const map = findPublicMapForController(world, data);
+		return new WallController(world, map);
+	}
+	serialize(): string {
+		return JSON.stringify({ map: this.map.id } as IMapConfig);
+	}
 	initialize() {}
 	update() {}
 
@@ -133,7 +143,7 @@ export class WallController implements Controller {
 		this.lockedTiles.add(`${x},${y}:${type}`);
 	}
 
-	serialize() {
+	serializeUser() {
 		const size = this.width * this.height;
 		const arraySize = Math.ceil(size / 8) + Math.ceil(size / 8);
 		const data = new Uint8Array(arraySize);
@@ -169,7 +179,7 @@ export class WallController implements Controller {
 
 		return `${this.version}|${fromByteArray(data)}|${fromByteArray(wallTypes8Array)}`;
 	}
-	deserialize(width: number, height: number, serialized: string) {
+	deserializeUser(width: number, height: number, serialized: string) {
 		const temp = this.lockOuterWalls;
 		this.lockOuterWalls = false;
 		this.removeWalls();

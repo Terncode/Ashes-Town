@@ -18,7 +18,8 @@ const createSetAt = (width: number, height: number) => <T>(items: T[], x: number
 /**
  * @deprecated Use new WallController instead!
 */
-export class WallControllerLegacy implements Controller {
+export class WallControllerLegacy extends Controller {
+	name = 'wall-legacy-controller';
 	top = 0;
 	isTall = (_x: number, _y: number) => false;
 	lockOuterWalls = false;
@@ -26,6 +27,7 @@ export class WallControllerLegacy implements Controller {
 	private hWalls: (Entity | undefined)[];
 	private vWalls: (Entity | undefined)[];
 	constructor(world: World, map: ServerMap, wall: Walls) {
+		super();
 		const width = map.width + 1;
 		const height = map.height + 1;
 
@@ -110,6 +112,12 @@ export class WallControllerLegacy implements Controller {
 			updateCorner(x, y + 1);
 		};
 	}
+	static deserialize(_value: string, _world: World): WallControllerLegacy {
+		throw new Error('wall controller legacy  not supported to be created from serialization');
+	}
+	serialize(): string {
+		return '';
+	}
 	initialize() {
 	}
 	update() {
@@ -118,7 +126,7 @@ export class WallControllerLegacy implements Controller {
 	lockWall(x: number, y: number, type: TileType.WallH | TileType.WallV) {
 		this.lockedTiles.add(`${x},${y}:${type}`);
 	}
-	serialize() {
+	serializeUser() {
 		const data = new Uint8Array(Math.ceil(this.vWalls.length / 8) + Math.ceil(this.hWalls.length / 8));
 		let offset = 0;
 
@@ -148,7 +156,7 @@ export class WallControllerLegacy implements Controller {
 
 		return fromByteArray(data);
 	}
-	deserialize(width: number, height: number, serialized: string) {
+	deserializeUser(width: number, height: number, serialized: string) {
 		const data = toByteArray(serialized);
 		const size = (width + 1) * (height + 1);
 		let offset = 0;

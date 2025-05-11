@@ -22,7 +22,8 @@ interface Options {
 	y?: number;
 }
 
-export class PerfController implements Controller {
+export class PerfController extends Controller {
+	name = 'pref-controller';
 	private entities: Entity[] = [];
 	private limitLeft = 11;
 	private limitWidth = 30;
@@ -30,6 +31,7 @@ export class PerfController implements Controller {
 	private limitHeight = 25;
 	private initialized = false;
 	constructor(private world: World, private options: Options) {
+		super();
 		if (options.spread) {
 			this.limitWidth = 60;
 			this.limitHeight = 60;
@@ -42,6 +44,12 @@ export class PerfController implements Controller {
 		if (options.y !== undefined) {
 			this.limitTop = options.y;
 		}
+	}
+	static deserialize(_value: string, _world: World): PerfController {
+		throw new Error('Performance controller not supported to be created from serialization');
+	}
+	serialize(): string {
+		return '';
 	}
 	initialize() {
 		if (this.initialized)

@@ -1,25 +1,73 @@
 import { sample } from 'lodash';
-import { Entity, CreateEntityMethod, ServerFlags } from '../../common/interfaces/interfaces';
+import { Entity, ServerFlags } from '../../common/interfaces/interfaces';
 import { Controller, ServerEntity, ServerMap } from '../serverInterfaces';
 import { World } from '../world';
 import { findClosestEntity, findEntities } from '../serverMap';
 import { timingEnd, timingStart } from '../timing';
-import { hasFlag, distanceXY, removeItem } from '../../common/utils';
+import { hasFlag, distanceXY, removeItem, empty } from '../../common/utils';
 import { moveRandomly, findClosest, moveTowards } from '../entityUtils';
 import { randomPosition } from './collectableController';
 
-export class FlyingCritterController implements Controller {
+import { createAnEntity, entities, getEntityType } from '../../common/entities';
+import { mockPaletteManager } from '../../common/paletteManager';
+import { IActiveControllerConfig, IMapConfig, isActive } from './controllerUtils';
+
+interface FlyingControllerSerialization extends IMapConfig {
+	critter: string;
+	speed: number;
+	limit: number;
+	map: string;
+	config: IActiveControllerConfig;
+	spawnOnStart: boolean;
+}
+
+export class FlyingCritterController extends Controller {
+	name = 'flying-critter-controller';
 	private entities: Entity[] = [];
 	constructor(
-		private world: World, private map: ServerMap, private critter: CreateEntityMethod, private speed: number,
-		private limit: number, private isActive: () => boolean, private spawnOnStart = false
+		private world: World, private map: ServerMap, private critter: string, private speed: number,
+		private limit: number, private config: IActiveControllerConfig, private spawnOnStart = false
 	) {
+		super();
+		if (!entities.some(e => e.typeName === critter)) {
+			throw new Error(`Critter ${critter} does not exists`);
+		}
 	}
+	static deserialize(value: string, world: World): FlyingCritterController {
+		const data = JSON.parse(value) as FlyingControllerSerialization;
+		const map = world.maps.find(e => e.id);
+		if (map) {
+			return new FlyingCritterController(
+				world, map, data.critter, data.speed, data.limit, data.config, data.spawnOnStart
+			);
+		} else {
+			throw new Error(`Map does not exists ${data.map}`);
+
+		}
+	}
+	serialize(): string {
+		return JSON.stringify({
+			critter: this.critter,
+			config: this.config,
+			limit: this.limit,
+			map: this.map.id,
+			spawnOnStart: this.spawnOnStart,
+			speed: this.speed,
+		} as FlyingControllerSerialization);
+	}
+	createCritter = (x: number, y: number) => {
+		const critter = createAnEntity(
+			getEntityType(this.critter), x, y, 0, empty, mockPaletteManager, this.world.getState()
+		) as ServerEntity;
+		critter.preventSave = true;
+		return critter;
+	};
+
 	initialize() {
 		if (this.spawnOnStart) {
 			for (let i = 0; i < this.limit; i++) {
 				const { x, y } = randomPosition(this.map);
-				const entity = this.world.addEntity(this.critter(x, y), this.map);
+				const entity = this.world.addEntity(this.createCritter(x, y), this.map);
 				entity.preventSave = true;
 				entity.deLoad = () => removeItem(this.entities, entity);
 				this.entities.push(entity);
@@ -29,7 +77,8 @@ export class FlyingCritterController implements Controller {
 	update(_: number, now: number) {
 		timingStart('FlyingCritterController.update()');
 		updateTreehidingEntities(
-			this.entities, this.world, this.map, this.limit, this.speed, now, this.critter, this.isActive);
+			this.entities, this.world, this.map, this.limit, this.speed, now,
+			this.createCritter, () => isActive(this.world, this.config));
 		timingEnd();
 	}
 }

@@ -12,7 +12,8 @@ export function randomPosition(map: ServerMap) {
 	return { x, y };
 }
 
-export class CollectableController implements Controller {
+export class CollectableController extends Controller {
+	name = 'collectable-controller';
 	private items: Entity[] = [];
 	constructor(
 		private world: World,
@@ -26,6 +27,13 @@ export class CollectableController implements Controller {
 		private active = () => true,
 		private scaleFactor? : number
 	) {
+		super();
+	}
+	static deserialize(_value: string, _world: World): CollectableController {
+		throw new Error('Collectable controller not supported to be created from serialization');
+	}
+	serialize(): string {
+		return '';
 	}
 	initialize() {
 	}

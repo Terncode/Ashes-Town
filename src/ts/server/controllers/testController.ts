@@ -10,10 +10,18 @@ import { createCamera } from '../../common/camera';
 import { timingStart, timingEnd } from '../timing';
 import { createBinaryWriter } from '../../common/binary/binaryWriter';
 
-export class TestController implements Controller {
+export class TestController extends Controller {
+	name = 'test-controller';
 	private clients: IClient[] = [];
 	private initialized = false;
 	constructor(private world: World, private map: ServerMap) {
+		super();
+	}
+	static deserialize(_value: string, _world: World): TestController {
+		throw new Error('Test controller not supported to be created from serialization');
+	}
+	serialize(): string {
+		return '';
 	}
 	initialize() {
 		if (this.initialized)
