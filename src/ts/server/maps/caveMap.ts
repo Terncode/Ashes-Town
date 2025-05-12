@@ -1152,7 +1152,7 @@ export function createCaveMap(world: World): ServerMap {
 	placeMineCart(28, 41);
 
 	map.controllers.push(new LightController(world, map));
-	map.controllers.push(new FlyingCritterController(world, map, entities.bat, 2, 10, () => true, true));
+	map.controllers.push(new FlyingCritterController(world, map, entities.bat.typeName, 2, 10, {}, true));
 	map.controllers.push(new UpdateController(map));
 
 	const wallController = new WallController(world, map);

@@ -3,6 +3,7 @@ import { World } from '../world';
 import { timingEnd, timingStart } from '../timing';
 import { random } from '../../common/utils';
 import { Weather, Season, Holiday } from '../../common/interfaces/commonInterfaces';
+import { findPublicMapForController, IMapConfig } from './controllerUtils';
 
 type SeasonsStrings = 'summer' | 'autumn' | 'winter' | 'spring';
 type HolidaysStrings = 'christmas' | 'easter' | 'halloween' | 'newyears' | 'stpatricks' | 'none';
@@ -51,7 +52,7 @@ const autumn: WeatherDescription[] = [
 ];
 
 
-export class WeatherController implements Controller {
+export class WeatherController extends Controller {
 	private readonly MIN_TIME_SPAWN = 3600; // 1 hour
 	private readonly MAX_TIME_SPAWN = 5400; // 2 hours
 	private suspended = false;
@@ -129,7 +130,17 @@ export class WeatherController implements Controller {
 		],
 	};
 
-	constructor(private world: World, private map: ServerMap) {	}
+	constructor(private world: World, private map: ServerMap) {
+		super();
+	}
+	static deserialize(value: string, world: World): WeatherController {
+		const data = JSON.parse(value) as IMapConfig;
+		const map = findPublicMapForController(world, data);
+		throw new WeatherController(world, map);
+	}
+	serialize(): string {
+		return JSON.stringify({ map: this.map.id } as IMapConfig);
+	}
 	initialize() {
 		if (this.initialized)
 			return;
@@ -156,7 +167,6 @@ export class WeatherController implements Controller {
 		}
 		this.resetTimers();
 	}
-
 	getNewWeather() {
 		const currentWeather = this.map.state.weather;
 

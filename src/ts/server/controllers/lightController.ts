@@ -6,9 +6,27 @@ import { updateLights } from '../controllerUtils';
 import { hasFlag, pushUniq, removeItem } from '../../common/utils';
 import { EntityFlags } from '../../common/interfaces/interfaces';
 
-export class LightController implements Controller {
+export interface LightControllerConfig {
+	id: string;
+}
+
+export class LightController extends Controller {
+	name = 'light-controller';
 	private lights: ServerEntity[] = [];
 	constructor(private world: World, private map: ServerMap) {
+		super();
+	}
+	static deserialize(value: string, world: World): LightController {
+		const data = JSON.parse(value) as LightControllerConfig;
+		const map = world.maps.find(e => e.id === data.id);
+		if (map) {
+			return new LightController(world, map);
+		} else {
+			throw new Error(`Map does not exist ${data.id}`);
+		}
+	}
+	serialize(): string {
+		return JSON.stringify({ id: this.map.id } as LightControllerConfig);
 	}
 	initialize() {
 		this.lights = [];

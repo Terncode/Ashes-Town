@@ -7,14 +7,32 @@ import { Controller, ServerMap, ServerEntity } from '../serverInterfaces';
 import { World } from '../world';
 import { updateEntityVelocity } from '../entityUtils';
 import { timingEnd, timingStart } from '../timing';
+import { findPublicMapForController, IMapConfig } from './controllerUtils';
 
 const spriteWidth = sprites.cloud.shadow!.w / tileWidth;
 const cloudVX = -0.5;
 
-export class CloudController implements Controller {
+interface SerializationCloud extends IMapConfig {
+	cloudCount: number;
+}
+
+export class CloudController extends Controller {
+	name = 'cloud-controller';
 	private clouds: Entity[] = [];
 	private initialized = false;
 	constructor(private world: World, private map: ServerMap, private cloudCount: number) {
+		super();
+	}
+	static deserialize(value: string, world: World): CloudController {
+		const data = JSON.parse(value) as SerializationCloud;
+		const map = findPublicMapForController(world, data);
+		return new CloudController(world, map, data.cloudCount);
+	}
+	serialize(): string {
+		return JSON.stringify({
+			cloudCount: this.cloudCount,
+			map: this.map.id
+		} as SerializationCloud);
 	}
 	initialize() {
 		if (this.initialized)
@@ -62,6 +80,7 @@ export class CloudController implements Controller {
 		const x = end ? this.map.width + spriteWidth : this.map.width * Math.random();
 		const y = this.map.height * Math.random();
 		const entity = cloud(x, y) as ServerEntity;
+		entity.preventSave = true;
 		entity.deLoad = () => removeItem(this.clouds, entity);
 
 		if (!this.clouds.some(c => entitiesIntersect(c, entity))) {

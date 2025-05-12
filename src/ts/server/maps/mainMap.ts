@@ -11,7 +11,7 @@ import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
 import {
 	addSpawnPointIndicators, pickEntity, pickCap, pickCapPurse, pickCapMedkit, createRadroach,
-	removeSeasonalObjects, cycleEntity, pickUpEntity, createAnimatedSkeleton, createLandmine,
+	removeSeasonalObjects, cycleEntity, createAnimatedSkeleton, createLandmine,
 	convertToKillable, createAddToMap, createKuler, createBoomgate, suggestRandomPlacement,
 	createSummonArea, effectEntity, pickGiftToy, pickGiftWeapon, pickGiftRandom,
 } from './utils/mapUtils';
@@ -32,7 +32,7 @@ import { setEntityName, setEntityAnimation } from '../entityUtils';
 import { deserializeTilesFromString } from '../../common/compress';
 import * as ctrl from '../controllers';
 import { FlyingCritterController } from '../controllers';
-import { isNight, isNightTime } from '../../common/timeUtils';
+import { isNight } from '../../common/timeUtils';
 import {
 	placeInRow, partyhouse, patrolStation, dock, tower, grave, bridgeWood, antennae, caveElevator,
 	pierBridge, house2, house3, house4, house5, house7, barracks, tentLong, mill, farmbarn,
@@ -12174,8 +12174,10 @@ export function createMainMap(world: World): ServerMap {
 				[entities.carrot1, entities.carrot1b],
 			],
 			growOnlyOn: TileType.Dirt,
-			onPick: (_, client) => pickUpEntity(client, entities.carrotHeld.type),
-			isActive: () => world.season !== Season.Winter,
+			onPickEntityType: entities.carrotHeld.typeName,
+			isActive: {
+				season: Season.Winter | Season.Spring | Season.Autumn
+			},
 		}));
 		ctrls.push(new ctrl.PlantController(world, map, {
 			area: rect(344.25, 77.25, 6.5, 0.5),
@@ -12187,8 +12189,10 @@ export function createMainMap(world: World): ServerMap {
 				[entities.carrot1, entities.carrot1b],
 			],
 			growOnlyOn: TileType.Dirt,
-			onPick: (_, client) => pickUpEntity(client, entities.carrotHeld.type),
-			isActive: () => world.season !== Season.Winter,
+			onPickEntityType: entities.carrotHeld.typeName,
+			isActive: {
+				season: Season.Winter | Season.Spring | Season.Autumn
+			},
 		}));
 
 		ctrls.push(new ctrl.PlantController(world, map, {
@@ -12201,15 +12205,22 @@ export function createMainMap(world: World): ServerMap {
 				[entities.carrot1, entities.carrot1b],
 			],
 			growOnlyOn: TileType.Dirt,
-			onPick: (_, client) => pickUpEntity(client, entities.carrotHeld.type),
-			isActive: () => world.season !== Season.Winter,
+			onPickEntityType: entities.carrotHeld.typeName,
+			isActive: {
+				season: Season.Winter | Season.Spring | Season.Autumn
+			},
 		}));
 
-		map.controllers.push(new FlyingCritterController(world, map, entities.spritebot, 2, 12, () => true, true));
+		map.controllers.push(new FlyingCritterController(world, map, entities.spritebot.typeName, 2, 12, {}, true));
 		ctrls.push(new ctrl.FlyingCritterController(
-			world, map, entities.bat, 2, 5, () => isNightTime(world.time)));
+			world, map, entities.bat.typeName, 2, 5, {
+				time: 'night',
+			}));
 		ctrls.push(new ctrl.FlyingCritterController(
-			world, map, entities.firefly, 1, 30, () => world.season !== Season.Winter && isNightTime(world.time)));
+			world, map, entities.firefly.typeName, 1, 30, {
+				season: Season.Autumn | Season.Spring | Season.Summer,
+				time: 'night'
+			}));
 
 		updateMainMapSeason(world, map, world.season, world.holiday, aiRef);
 		map.updateMap = (world, map, season, holiday) => {

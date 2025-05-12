@@ -411,9 +411,14 @@ export interface ServerEntityWithClient extends ServerEntity {
 	client: IClient;
 }
 
-export interface Controller {
-	initialize(now: number): void;
-	update(delta: number, now: number): void;
+export abstract class Controller {
+	name = '';
+	static deserialize(_value: string, _world: World): Controller {
+		throw new Error('deserialize must be implemented in subclasses');
+	}
+	abstract serialize(): string;
+	abstract initialize(_now: number): void;
+	abstract update(_delta: number, _now: number): void;
 	sparseUpdate?(): void;
 	//toggleWall?(x: number, y: number, type: TileType): void;
 	//removeWalls?(): void; ??

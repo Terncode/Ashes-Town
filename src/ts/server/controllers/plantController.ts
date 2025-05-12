@@ -4,6 +4,9 @@ import { timingStart, timingEnd } from '../timing';
 import { Rect, CreateEntityMethod, ServerFlags, TileType } from '../../common/interfaces/interfaces';
 import { removeItem, randomPoint, sample, random } from '../../common/utils';
 import { getTile } from '../../common/tileUtils';
+import { findPublicMapForController, IActiveControllerConfig, IMapConfig, isActive } from './controllerUtils';
+import { pickUpEntity } from '../maps/utils/mapUtils';
+import { getEntityType } from '../../common/entities';
 
 interface Plant extends ServerEntity {
 	plantStage: number;
@@ -14,20 +17,47 @@ export interface PlantConfig {
 	area: Rect;
 	count: number;
 	stages: CreateEntityMethod[][];
-	onPick?: Interact;
+	onPickEntityType?: string;
 	growOnlyOn?: TileType;
-	isActive?: () => boolean;
+	isActive?: IActiveControllerConfig;
 }
 
-export class PlantController implements Controller {
+export interface PlantConfigSerialize extends IMapConfig {
+	config: PlantConfig;
+}
+
+export class PlantController extends Controller {
+	name = 'plant-controller';
 	private plants: Plant[] = [];
 	private interact: Interact = (entity, client) => {
 		this.world.removeEntity(entity, this.map);
 		removeItem(this.plants, entity);
-		this.config.onPick && this.config.onPick(entity, client);
+		const type = this.getEntityType();
+		if (type) {
+			pickUpEntity(client, type);
+		}
 	};
 	private nextSpawn = 0;
 	constructor(private world: World, private map: ServerMap, private config: PlantConfig) {
+		super();
+	}
+
+	getEntityType() {
+		if (this.config.onPickEntityType) {
+			return getEntityType(this.config.onPickEntityType);
+		}
+		return 0;
+	}
+	static deserialize(value: string, world: World): PlantController {
+		const data = JSON.parse(value) as PlantConfigSerialize;
+		const map = findPublicMapForController(world, data);
+		return new PlantController(world, map, data.config);
+	}
+	serialize(): string {
+		return JSON.stringify({
+			config: this.config,
+			map: this.map.id
+		 } as PlantConfigSerialize);
 	}
 	initialize() {
 	}
@@ -41,7 +71,7 @@ export class PlantController implements Controller {
 
 		if (
 			this.nextSpawn < now &&
-			(this.config.isActive === undefined || this.config.isActive()) &&
+			(this.config.isActive === undefined || isActive(this.world, this.config.isActive)) &&
 			this.plants.length < this.config.count
 		) {
 			const { x, y } = randomPoint(this.config.area);
@@ -86,5 +116,6 @@ export class PlantController implements Controller {
 
 		this.plants.push(plant);
 		this.world.addEntity(plant, this.map);
+		plant.preventSave = true;
 	}
 }
