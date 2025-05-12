@@ -1,6 +1,6 @@
 import * as sprites from '../../../generated/sprites';
-import { mixDrawSeasonal, mixColliderRounded } from '../mixins';
-import { registerMix, n } from '../register';
+import { mixDrawSeasonal, mixColliderRounded, mixDraw, mixLightSprite } from '../mixins';
+import { registerMix, n, doodad, decal } from '../register';
 
 //Foliage 1
 export const foliage1 = registerMix(n('foliage1'),
@@ -244,3 +244,31 @@ export const foliagesSmallArr1 = [
 export const foliagesAll = [
 	...foliagesSmallArr0, ...foliagesMedArr0, ...foliagesLargeArr0,
 	...foliagesSmallArr1, /*...foliagesLargeArr1*/];
+
+export const daisy = doodad(n('daisy'), sprites.flowers_daisy, 4, 12, 0);
+
+//const mushroomLight = 0x45ba87ff;
+//const mixMushroomLight = mixLight(mushroomLight, 0, 4, 15, 20);
+
+export const glowingMushroom = registerMix(n('glowingMushroom'),
+	mixDraw(sprites.flowers_glowingmushroom, 3, 7, 0),
+	mixLightSprite(sprites.light_glowingmushroom, 0x45ba87ff, 3, 7));
+export const glowingMushroom2 = registerMix(n('glowingMushroom2'),
+	mixDraw(sprites.flowers_glowingmushroom2, 3, 13, 0),
+	mixLightSprite(sprites.light_glowingmushroom2, 0x45ba87ff, 3, 13));
+export const glowingMushroom3 = registerMix(n('glowingMushroom3'),
+	mixDraw(sprites.flowers_glowingmushroom3, 4, 16, 0),
+	mixLightSprite(sprites.light_glowingmushroom3, 0x45ba87ff, 4, 16));
+
+export const rhodoendron = doodad(n('rhodoendron'), sprites.flowers_rhodoendron, 7, 8, 0);
+export const rhodoendron2 = doodad(n('rhodoendron2'), sprites.flowers_rhodoendron2, 7, 12, 0);
+
+export const weed1 = decal(n('weed1'), sprites.weeds_1);
+export const weed2 = decal(n('weed2'), sprites.weeds_2);
+export const weed3 = decal(n('weed3'), sprites.weeds_3);
+
+export const weedPatch = decal(n('weedPatch'), sprites.weeds_patch1);
+export const weedPatch2 = decal(n('weedPatch2'), sprites.weeds_patch2);
+export const weedPatch3 = decal(n('weedPatch3'), sprites.weeds_patch3);
+export const weedPatch4 = decal(n('weedPatch4'), sprites.weeds_patch4);
+export const weedPatch5 = decal(n('weedPatch5'), sprites.weeds_patch5);
