@@ -51,12 +51,12 @@ export const headCenter = [
 ];
 
 export const claws: Sets = sprites.frontLegHooves
-	.map(f => f && [undefined, undefined, undefined, f[4], undefined, undefined]);
+	.map(f => f && [undefined, undefined, undefined, f[6], undefined, undefined]);
 export const frontHooves: Sets = sprites.frontLegHooves;
 //.map(f => f && [...f.slice(0, 4), ...f.slice(5)]);
 
-export const frontHoovesInFront = [false, false, true, true, false, false, false];
-export const backHoovesInFront = [false, false, true, false, false];
+export const frontHoovesInFront = [false, false, true, true, false, false, true, true];
+export const backHoovesInFront = [false, false, true, false, false, true, true];
 
 const bodyFrames = sprites.body.length;
 
