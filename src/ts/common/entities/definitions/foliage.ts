@@ -272,3 +272,13 @@ export const weedPatch2 = decal(n('weedPatch2'), sprites.weeds_patch2);
 export const weedPatch3 = decal(n('weedPatch3'), sprites.weeds_patch3);
 export const weedPatch4 = decal(n('weedPatch4'), sprites.weeds_patch4);
 export const weedPatch5 = decal(n('weedPatch5'), sprites.weeds_patch5);
+
+export const flower1A = doodad(n('flower1A'), sprites.stableGarden_trees_flower1A, 2, 8, 1);
+export const flower1B = doodad(n('flower1B'), sprites.stableGarden_trees_flower1B, 5, 8, 1);
+export const flower1C = doodad(n('flower1C'), sprites.stableGarden_trees_flower1C, 5, 8, 1);
+export const flower2A = doodad(n('flower2A'), sprites.stableGarden_trees_flower2A, 4, 12, 1);
+export const flower2B = doodad(n('flower2B'), sprites.stableGarden_trees_flower2B, 4, 12, 1);
+export const flower2C = doodad(n('flower2C'), sprites.stableGarden_trees_flower2C, 4, 11, 1);
+
+export const flowerBud = decal(n('flowerBud'), sprites.stableGarden_trees_flowerbud, 0);
+export const flowerBud2 = decal(n('flowerBud2'), sprites.stableGarden_trees_flowerbud, 1);
