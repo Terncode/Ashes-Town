@@ -729,9 +729,9 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	const tailOffset = at(offsets.tailOffsets, body)!;
 	const tailX = x + tailOffset.x;
 	const tailY = y + tailOffset.y;
-	const failFrame = hasFlag(state.flags, PonyStateFlags.CurlTail) ? 1 : frame.tail;
+	const tailFrame = hasFlag(state.flags, PonyStateFlags.CurlTail) ? 1 : frame.tail;
 
-	drawSet(batch, at(tails, failFrame), info.tail, tailX, tailY, WHITE);
+	drawSet(batch, at(tails, tailFrame), info.tail, tailX, tailY, WHITE);
 
 	//neck accessory behind
 	drawSet(batch, sprites.neckAccessoriesBehind[body], info.neckAccessory, x + (at(offsets.neckAccessoryOffsets, body)!).x, y + (at(offsets.neckAccessoryOffsets, body)!).y, WHITE);
