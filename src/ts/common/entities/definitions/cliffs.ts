@@ -17,6 +17,7 @@ function cliffOffset(name: string, sprite: PaletteRenderable,
 			summer: { sprite, dx, dy, palette: 0 },
 			autumn: { palette: 1 },
 			winter: { palette: 2 },
+			spring: { palette: 3 },
 		}),
 		mixFlags(EntityFlags.StaticY),
 		...other);
