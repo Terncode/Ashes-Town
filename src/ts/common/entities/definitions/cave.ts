@@ -319,6 +319,7 @@ export const caveEOutside = registerMix(n('caveEOutside'),
 		summer: { sprite: sprites.elevatorcaveOutside_outside, dx: 64, dy: -6, palette: 0 },
 		autumn: { sprite: sprites.elevatorcaveOutside_outside, dx: 64, dy: -6, palette: 1 },
 		winter: { sprite: sprites.elevatorcaveOutside_outsidewinter, dx: 64, dy: -6, palette: 0 },
+		spring: { sprite: sprites.elevatorcaveOutside_outside, dx: 64, dy: -6, palette: 2 },
 	}));
 
 export const caveEOutside2 = doodad(n('caveEOutside2'),
