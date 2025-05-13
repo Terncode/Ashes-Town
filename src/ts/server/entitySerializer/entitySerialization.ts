@@ -11,11 +11,15 @@ export function entitySerialization(
 	if (data) {
 		const serializer = getSerializer(data?.type);
 		if (serializer) {
+			const context = serializer.context.get(entity.id);
 			if (entity.data) {
-				serializer._onDestroy?.(entity.data.data, entity, world);
+				serializer._onDestroy?.(entity.data.data, entity, world, context);
 			}
+			serializer.context.delete(entity.id);
 			entity.data = data;
-			serializer._onCreate?.(data.data, entity, world);
+			let newContext = { data: null };
+			serializer._onCreate?.(data.data, entity, world, newContext);
+			serializer.context.set(entity.id, newContext);
 			return true;
 		} else {
 			entity.data = data;

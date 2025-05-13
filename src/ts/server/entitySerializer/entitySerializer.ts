@@ -1,24 +1,24 @@
 import { ServerEntity } from '../serverInterfaces';
 import { World } from '../world';
 
-const serializeMap = new Map<string, RegisterSerializer<any>>();
+const serializeMap = new Map<string, RegisterSerializer<any, any>>();
 
-type OnEntitySerializeEvent<T> = (data: Partial<T>, entity: ServerEntity, world: World) => void
-export class RegisterSerializer<T> {
-	_onCreate?: OnEntitySerializeEvent<T>;
-	_onDestroy?: OnEntitySerializeEvent<T>;
-
+type OnEntitySerializeEvent<T, C> = (data: Partial<T>, entity: ServerEntity, world: World, context: { data: C | null }) => void
+export class RegisterSerializer<T, C = null> {
+	_onCreate?: OnEntitySerializeEvent<T, C>;
+	_onDestroy?: OnEntitySerializeEvent<T, C>;
+	public context = new Map<number, C>;
 	private constructor(private id: string) {}
 
-	static register<T>(id: string) {
-		return new RegisterSerializer<T>(id);
+	static register<T, C = null>(id: string) {
+		return new RegisterSerializer<T, C>(id);
 	}
 
-	onCreate(onCreate: OnEntitySerializeEvent<T>) {
+	onCreate(onCreate: OnEntitySerializeEvent<T, C>) {
 		this._onCreate = onCreate;
 		return this;
 	}
-	onDestroy(onDestroy: OnEntitySerializeEvent<T>) {
+	onDestroy(onDestroy: OnEntitySerializeEvent<T, C>) {
 		this._onDestroy = onDestroy;
 		return this;
 	}

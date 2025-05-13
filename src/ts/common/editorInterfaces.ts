@@ -23,5 +23,8 @@ export interface TriggerTeleport extends TriggerBase {
     y: number;
 }
 
-export type TriggerData = TriggerGoto | TriggerTeleport;
+export type SerializableTriggerData = TriggerGoto | TriggerTeleport;
 
+export interface SerializableStableDoor {
+    type: 'medical' | 'security' | '',
+}

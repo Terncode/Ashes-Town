@@ -124,8 +124,8 @@ function deserializeEntities(entities: SerializedEntity<any>[], map: ServerMap, 
 			if (entity.state) {
 				createdEntity.state = entity.state;
 			}
-			entitySerialization(createdEntity, world, entity.data);
 			world.addEntity(createdEntity, map);
+			entitySerialization(createdEntity, world, entity.data);
 		}
 	}
 }

@@ -29,7 +29,7 @@ import {
 import {
 	decreasesDrunk, holdItem, isHoldingArr, killPlayer, teleportTo, unholdItem
 } from '../../playerUtils';
-import { noop } from 'lodash';
+import { compact, noop } from 'lodash';
 import { findEntities, } from '../../serverMap';
 import { randomPosition } from '../../controllers/collectableController';
 import {
@@ -801,12 +801,27 @@ function decreaseNegativeSafe(number: number, delta: number) {
 	return result < 0 ? 0 : result;
 }
 
-export function createStableDoor(x: number, y: number, type: 'medical' | 'security' | '', world: World, map: ServerMap) {
+
+type DoorType = 'medical' | 'security' | '';
+export function createStableDoor(x: number, y: number, type: DoorType, world: World, map: ServerMap) {
+	const door = world.addEntity(entities.stableDoor(x, y), map);
+	const remove = createStableDoor2(door, type, world, map);
+	return () => {
+		remove();
+		world.removeEntity(door, map);
+	};
+}
+
+export function createStableDoor2(door: ServerEntity<any>, type: DoorType, world: World, map: ServerMap) {
 	const DOOR_CLOSING_TIME = 1;
 	const DOOR_OPEN_TIME = 5; // also includes time of door being opened
-	const door = world.addEntity(entities.stableDoor(x, y), map);
-	const alarm = world.addEntity(entities.stableDoorAlarm(x, y), map);
-	const bottomTransp = world.addEntity(entities.stableDoorBottomTransp(x, y - 0.875), map);
+	const addEntity = (entity: ServerEntity) => {
+		entity = world.addEntity(entity, map);
+		entity.preventSave = true;
+		return entity;
+	};
+	const alarm = addEntity(entities.stableDoorAlarm(door.x, door.y));
+	const bottomTransp = addEntity(entities.stableDoorBottomTransp(door.x, door.y - 0.875));
 	let bottom: ServerEntity | undefined;
 	let collider: ServerEntity | undefined;
 	let terminal: ServerEntity | undefined;
@@ -817,19 +832,22 @@ export function createStableDoor(x: number, y: number, type: 'medical' | 'securi
 	let wallEntity = type === 'medical' ? entities.stableWallDoorMedical :
 						type === 'security' ? entities.stableWallDoorSecurity : entities.stableWallDoor;
 
-	const wall = world.addEntity(wallEntity(x - 1.5, y), map);
+	const wall = addEntity(wallEntity(door.x - 1.5, door.y));
 	wall.boopX = 0.5;
 
 	const kickTrigger = (_: ServerEntity, client: IClient) => {
 		world.kick(client, 'unstuck');
 	};
 
-	world.addEntity(entities.triggerStableDoorTall(x - 1.0625, y - 0.18), map).trigger = kickTrigger;
-	world.addEntity(entities.triggerStableDoor(x + 1.15, y - 0.15), map).trigger = kickTrigger;
-	world.addEntity(entities.triggerStableDoor(x - 2.15, y - 0.15), map).trigger = kickTrigger;
+	const triggerTall = addEntity(entities.triggerStableDoorTall(door.x - 1.0625, door.y - 0.18));
+	triggerTall.trigger = kickTrigger;
+	const triggerA = addEntity(entities.triggerStableDoor(door.x + 1.15, door.y - 0.15));
+	triggerA.trigger = kickTrigger;
+	const triggerB = addEntity(entities.triggerStableDoor(door.x - 2.15, door.y - 0.15));
+	triggerB.trigger = kickTrigger;
+	const DoorArc = addEntity(entities.stableWallDoorArc(door.x, door.y));
 
 	setEntityAnimation(door, stableDoorAnimation.Closed);
-	world.addEntity(entities.stableWallDoorArc(x, y), map);
 
 	const openDoor = () => {
 		if (!closed || doorTimer)
@@ -854,18 +872,18 @@ export function createStableDoor(x: number, y: number, type: 'medical' | 'securi
 		lightAlarm && world.removeEntity(lightAlarm, map);
 		lightAlarm = undefined;
 		if (on) {
-			lightAlarm = world.addEntity(entities.stableDoorLightRed(x + 1.25, y - 2.625), map);
+			lightAlarm = addEntity(entities.stableDoorLightRed(door.x + 1.25, door.y - 2.625));
 		}
 	};
 	const toggleTerminal = (on: boolean) => {
 		terminal && world.removeEntity(terminal, map);
 		const entity = on ? entities.terminalDoorOn : entities.terminalDoorOff;
-		terminal = world.addEntity(entity(x - 1.1875, y), map);
+		terminal = addEntity(entity(door.x - 1.1875, door.y));
 		terminal.interact = terminal.boop = toggleDoor;
 		lightGreen && world.removeEntity(lightGreen, map);
 		lightGreen = undefined;
 		if (on) {
-			lightGreen = world.addEntity(entities.stableDoorLightGreen(x - 1.1875, y - 1.1), map);
+			lightGreen = addEntity(entities.stableDoorLightGreen(door.x - 1.1875, door.y - 1.1));
 		}
 	};
 	const hurtPlayer = (client: IClient): boolean => {
@@ -886,18 +904,18 @@ export function createStableDoor(x: number, y: number, type: 'medical' | 'securi
 			collider = undefined;
 		}
 		if (on) {
-			const cRef = collider = world.addEntity(entities.colliderStableDoor(x - 0.875, y - 0.125), map);
+			const cRef = collider = addEntity(entities.colliderStableDoor(door.x - 0.875, door.y - 0.125));
 			const triggerLogic = (_:ServerEntity, client: IClient) => {
 				const offset = 0.03;
-				if (client.pony.y < y + offset) {
+				if (client.pony.y < door.y + offset) {
 					if (!hurtPlayer(client)) {
 						stopMoving(client.pony, Date.now());
-						teleportTo(client, client.pony.x, y - 0.2);
+						teleportTo(client, client.pony.x, door.y - 0.2);
 					}
 				} else {
 					if (!hurtPlayer(client)) {
 						stopMoving(client.pony, Date.now());
-						teleportTo(client, client.pony.x, y + 0.2);
+						teleportTo(client, client.pony.x, door.y + 0.2);
 					}
 				}
 				if (isEntityColliding(client.pony.x, client.pony.y, client.map, isInTheAir(client.pony))) {
@@ -921,7 +939,7 @@ export function createStableDoor(x: number, y: number, type: 'medical' | 'securi
 		bottom && world.removeEntity(bottom, map);
 		bottom = undefined;
 		if (on) {
-			bottom = world.addEntity(entities.stableDoorBottom(bottomTransp.x, bottomTransp.y), map);
+			bottom = addEntity(entities.stableDoorBottom(bottomTransp.x, bottomTransp.y));
 		}
 	};
 	toggleTerminal(false);
@@ -955,6 +973,26 @@ export function createStableDoor(x: number, y: number, type: 'medical' | 'securi
 					onFullyClosedDoor();
 				}
 			}
+		}
+	};
+
+	return () => {
+		const entities = compact([
+			triggerTall,
+			triggerA,
+			triggerB,
+			DoorArc,
+			alarm,
+			wall,
+			bottomTransp,
+			bottom,
+			collider,
+			terminal,
+			lightGreen,
+			lightAlarm,
+		]);
+		for (const entity of entities) {
+			world.removeEntity(entity, map);
 		}
 	};
 }

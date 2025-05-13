@@ -1,7 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { Entity, ObjectData } from '../../../../../common/interfaces/interfaces';
 import { PonyTownGame } from '../../../../../client/game';
-import { TriggerData, TriggerGoto, TriggerType } from '../../../../../common/editorInterfaces';
+import { SerializableTriggerData, TriggerGoto, TriggerType } from '../../../../../common/editorInterfaces';
 import { rect } from '../../../../../common/rect';
 
 function createTemplateTrigger() {
@@ -24,7 +24,7 @@ export class EditTrigger {
 		TriggerType.Teleport
 	];
 
-	_data?: ObjectData<Partial<TriggerData>> = createTemplateTrigger();
+	_data?: ObjectData<Partial<SerializableTriggerData>> = createTemplateTrigger();
 	constructor(private game: PonyTownGame) {}
 	async updateValues() {
 		if (this._trigger?.id) {

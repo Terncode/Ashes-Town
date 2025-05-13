@@ -24,6 +24,7 @@ import { ErrorReporter } from '../services/errorReporter';
 import { RollbarErrorReporter } from '../services/rollbarErrorReporter';
 import { EditSpecial } from './editor-box/editor-components/edit-special/edit-special';
 import { EditTrigger } from './editor-box/editor-components/edit-trigger/edit-trigger';
+import { EditStableDoor } from './editor-box/editor-components/edit-stable-door/edit-stable-door';
 
 export const routes: Routes = [
 	{ path: '', component: Home },
@@ -60,6 +61,7 @@ export const routes: Routes = [
 
 		EditSpecial,
 		EditTrigger,
+		EditStableDoor,
 	],
 	providers: [
 		{ provide: RollbarService, useFactory: rollbarFactory },

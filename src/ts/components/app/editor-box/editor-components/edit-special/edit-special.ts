@@ -1,6 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { Entity } from '../../../../../common/interfaces/interfaces';
 import { trigger } from '../../../../../common/entities/definitions/triggers';
+import { stableDoor } from '../../../../../common/entities';
 
 @Component({
 	selector: 'edit-special',
@@ -14,4 +15,7 @@ export class EditSpecial {
 		return this.entity?.type === trigger.type;
 	}
 
+	get isStableDoor() {
+		return this.entity?.type === stableDoor.type;
+	}
 }
