@@ -1211,3 +1211,7 @@ export const lCollab5 = DefinedLocalization.define({
 	default: 'Provided some code to help update our node backend',
 	ru: 'Помогли с обновлением нашего node бэк-энда'
 });
+export const lCollab6 = DefinedLocalization.define({
+	default: 'Gave us back hoof 5 and 6',
+	ru: 'Дал нам задние копыта 5 и 6'
+});

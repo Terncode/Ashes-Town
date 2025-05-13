@@ -8,7 +8,7 @@ h1(focusTitle) {{getLang(lang.lAbout)}}
 
 			.mb-4.box.pagesDark
 				.row.team-members
-					.col-md-6(*ngFor="let c of credits")
+					.col-md-6([class.decorated]="c.decorated"  *ngFor="let c of credits")
 						.team-member
 							.team-avatar.float-left(
 								[style.background-image]="c.background"

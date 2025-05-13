@@ -3,6 +3,7 @@ export interface Credit {
 	title: string;
 	avatarIndex: number;
 	links: string[];
+	decorated?: boolean;
 }
 
 export interface GameStaff {
@@ -80,14 +81,15 @@ export const CREDITS: Credit[] = [
 		links: []
 	},
 	{
-		name: 'Stripes',
-		title: 'Artist',
-		avatarIndex: 2	,
-		links: ['https://twitter.com/stripesz3bra']
+		name: 'Terncode',
+		title: 'Lead Programmer',
+		avatarIndex: 11,
+		links: ['https://twitter.com/terncode'],
+		decorated: true
 	},
 	{
 		name: 'GhastlyExists',
-		title: 'Artist',
+		title: 'Lead Artist',
 		avatarIndex: 5,
 		links: ['https://twitter.com/GhastlyExists']
 	},
@@ -104,17 +106,23 @@ export const CREDITS: Credit[] = [
 		links: []
 	},
 	{
-		name: 'Luka Mynt',
+		name: 'BlueCloudious',
+		title: 'Artist',
+		avatarIndex: 14,
+		links: []
+	},
+	{
+		name: 'Stormtrooper',
 		title: 'Musician',
-		avatarIndex: 3	,
-		links: ['https://soundcloud.com/luka_mynt']
+		avatarIndex: 13	,
+		links: []
 	},
 	{
 		name: 'Nic2121',
 		title: 'PR Manager',
 		avatarIndex: 7,
 		links: []
-	}
+	},
 ];
 
 // Game Staff
@@ -171,7 +179,6 @@ export const PASTSTAFFGROUP: PastStaffGroup[] = [
 	{
 		group: 'Programmers',
 		paststaffgroup: [
-			{ name: 'Terncode', links: ['https://twitter.com/terncode'], decorated: true },
 			{ name: '3aHo3a', decorated: false },
 		],
 	},
