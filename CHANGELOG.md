@@ -1,3 +1,33 @@
+#### v1.28.2 12-31-2024
+- Season set to Spring (finally)!
+- Added new spring tiles
+- Added spring palettes:
+<br>— Trees
+<br>— Clovers
+<br>— Foliage
+<br>— Windows
+<br>— Flowers
+- Added new flowers
+- Added new glowing mushrooms
+- Added weeds
+- Added head accessory
+- Added 2 new front and back hooves
+- Added 2 new tails
+- Added various patterns:
+<br>— face accessories 11, 14, 26, 28, 30, 33
+<br>— changeling wings
+<br>— changeling body type
+<br>— front and back legs
+<br>— body pattern
+- Updated help / about pages
+- Updated bullet casings/shells
+- Fixed griffon claws not working with shoes
+- Fixed body pattern 12 (reversed)
+- Fixed missing window
+- Fixed some face patterns
+- Optimized Game Performance
+- Optimized Server Performance
+
 #### v1.28.1 12-31-2024
 - Holiday set to New Years!
 - The Grinch has returned
