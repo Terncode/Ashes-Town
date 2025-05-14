@@ -1,4 +1,4 @@
-#### v1.28.2 12-31-2024
+#### v1.28.2 05-14-2025
 - Season set to Spring (finally)!
 - Added new spring tiles
 - Added spring palettes:
