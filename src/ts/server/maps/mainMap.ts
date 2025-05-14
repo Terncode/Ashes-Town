@@ -1499,9 +1499,7 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.tumba(306.46875, 196.625));
 		addScreen(setOverrideZ(entities.wand(10798, 422), 22));
 		addScreen(setOverrideZ((entities.wrench(10744, 329)), 26));
-	}
-
-	if (!isWinter) {
+	} else {
 		// !misc season AUTUMN
 		add(entities.drownedChar1(231.813, 106.917));
 		// ! clovers
@@ -12263,15 +12261,15 @@ export function createMainMap(world: World): ServerMap {
 				season: Season.Autumn | Season.Spring | Season.Summer,
 				time: 'night'
 			}));
-
-		updateMainMapSeason(world, map, world.season, world.holiday, aiRef);
-		map.updateMap = (world, map, season, holiday) => {
-			updateMainMapSeason(world, map, season, holiday, aiRef);
-			npcs.forEach(npc => npc.onWorldStateChange && npc.onWorldStateChange(world, map, season, holiday));
-			setTimeout(addTentPathException, SECOND);
-		};
-		setTimeout(addTentPathException, SECOND);
 	}
+
+	updateMainMapSeason(world, map, world.season, world.holiday, aiRef);
+	map.updateMap = (world, map, season, holiday) => {
+		updateMainMapSeason(world, map, season, holiday, aiRef);
+		npcs.forEach(npc => npc.onWorldStateChange && npc.onWorldStateChange(world, map, season, holiday));
+		setTimeout(addTentPathException, SECOND);
+	};
+	setTimeout(addTentPathException, SECOND);
 
 	if (BETA || MAPDEV) {
 		ctrls.push(new ctrl.WallController(world, map));
