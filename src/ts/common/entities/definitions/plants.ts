@@ -4,17 +4,52 @@ import { decal, n, registerMix } from '../register';
 
 
 // clovers
-export const clover1 = decal(n('clover-1'), sprites.clover_1);
-export const clover2 = decal(n('clover-2'), sprites.clover_2);
-export const clover3 = decal(n('clover-3'), sprites.clover_3);
-export const clover4 = decal(n('clover-4'), sprites.clover_5);
+export const clover1 = registerMix(n('clover-1'),
+	mixDrawSeasonal({
+		summer: { sprite: sprites.clover_1, dx: 5, dy: 0, palette: 0 },
+		spring: { palette: 1 },
+	}));
+export const clover2 = registerMix(n('clover-2'),
+	mixDrawSeasonal({
+		summer: { sprite: sprites.clover_2, dx: 5, dy: 0, palette: 0 },
+		spring: { palette: 1 },
+	}));
+export const clover3 = registerMix(n('clover-3'),
+	mixDrawSeasonal({
+		summer: { sprite: sprites.clover_3, dx: 5, dy: 0, palette: 0 },
+		spring: { palette: 1 },
+	}));
+export const clover4 = registerMix(n('clover-4'),
+	mixDrawSeasonal({
+		summer: { sprite: sprites.clover_5, dx: 5, dy: 0, palette: 0 },
+		spring: { palette: 1 },
+	}));
 
-export const cloverPatch3 = decal(n('clovers-3'), sprites.clover_patch3);
-export const cloverPatch4 = decal(n('clovers-4'), sprites.clover_patch4);
-export const cloverPatch5 = decal(n('clovers-5'), sprites.clover_patch5);
-export const cloverPatch6 = decal(n('clovers-6'), sprites.clover_patch6);
-export const cloverPatch7 = decal(n('clovers-7'), sprites.clover_patch7);
-
+export const cloverPatch3 = registerMix(n('clover-patch-3'),
+	mixDrawSeasonal({
+		summer: { sprite: sprites.clover_patch3, dx: 48, dy: 0, palette: 0 },
+		spring: { palette: 1 },
+	}));
+export const cloverPatch4 = registerMix(n('clover-patch-4'),
+	mixDrawSeasonal({
+		summer: { sprite: sprites.clover_patch4, dx: 52, dy: 0, palette: 0 },
+		spring: { palette: 1 },
+	}));
+export const cloverPatch5 = registerMix(n('clover-patch-5'),
+	mixDrawSeasonal({
+		summer: { sprite: sprites.clover_patch5, dx: 16, dy: 0, palette: 0 },
+		spring: { palette: 1 },
+	}));
+export const cloverPatch6 = registerMix(n('clover-patch-6'),
+	mixDrawSeasonal({
+		summer: { sprite: sprites.clover_patch6, dx: 17, dy: 0, palette: 0 },
+		spring: { palette: 1 },
+	}));
+export const cloverPatch7 = registerMix(n('clover-patch-7'),
+	mixDrawSeasonal({
+		summer: { sprite: sprites.clover_patch7, dx: 12, dy: 0, palette: 0 },
+		spring: { palette: 1 },
+	}));
 
 // vegetation
 
