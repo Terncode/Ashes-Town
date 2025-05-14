@@ -30,7 +30,7 @@ let islandMapTemplate: ServerMap | undefined;
 function addSeasonalObjects(world: World, map: ServerMap, season: Season, holiday: Holiday) {
 	const isWinter = season === Season.Winter;
 	const isAutumn = season === Season.Autumn;
-	const isSpring = season === Season.Spring;
+	//const isSpring = season === Season.Spring;
 	//const isSummer = season === Season.Summer;
 	const isHalloween = holiday === Holiday.Halloween;
 	const isChristmas = holiday === Holiday.Christmas;
