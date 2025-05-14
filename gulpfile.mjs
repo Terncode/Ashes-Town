@@ -573,6 +573,10 @@ if (argv.timing) {
 	webpackArgs.push('--env timing');
 }
 
+if (argv.event) {
+	webpackArgs.push('--env event');
+}
+
 let rspackScript = 'rspack-prod';
 const rspackArgs = ['--'];
 
