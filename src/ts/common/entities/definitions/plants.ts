@@ -1,6 +1,6 @@
 import * as sprites from '../../../generated/sprites';
 import { mixColliderRounded, mixDrawSeasonal } from '../mixins';
-import { decal, n, registerMix } from '../register';
+import { n, registerMix } from '../register';
 
 
 // clovers
