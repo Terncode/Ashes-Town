@@ -1896,6 +1896,24 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		add(entities.toysLightYellow(343.625, 10.541666666666666));
 		add(entities.toysPalette(333.59375, 12.625));
 		add(entities.toysPosters(336.53125, 12));
+		addScreen(setOverrideZ(entities.banhammer(11003, 278), 25));
+		addScreen(setOverrideZ(entities.lightsourceCrate1(10982, 301), 21));
+		addScreen(setOverrideZ(entities.wand(10798, 422), 22));
+		addScreen(setOverrideZ((entities.wrench(10744, 329)), 26));
+
+		add(entities.collider1x1(342.781, 8.667));
+		add(entities.collider2x1(342.313, 11.125));
+
+		add(entities.afksign(343.125, 12.208333333333334));
+		add(setOverrideZ(entities.bandagesWorldClean(307.4375, 196.66666666666666), 23));
+		add(setOverrideZ(entities.baton(261.21875, 32.666666666666664), 22));
+		add(entities.bed2Up(305.84375, 196.04166666666666));
+		add(entities.bomb1(341.4375, 17.291666666666668));
+		add(entities.cage2new(343.125, 11.083333333333334));
+		add(entities.cage2newtop(343.125, 12.083333333333334));
+		add(entities.capMedkitDecoration(344.09375, 12.208333333333334));
+		add(entities.capPurseDecoration(345.4375, 11.291666666666666));
+		add(entities.ravenZ(334.75, 14.458333333333334));
 	} else {
 		// !misc season AUTUMN
 		add(entities.drownedChar1(231.813, 106.917));
@@ -5618,32 +5636,17 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.cliffSideRight3(x, y));
 	}
 
-	add(entities.collider1x1(342.781, 8.667));
-	add(entities.collider2x1(342.313, 11.125));
-
-	add(entities.afksign(343.125, 12.208333333333334));
-	add(setOverrideZ(entities.bandagesWorldClean(307.4375, 196.66666666666666), 23));
-	addScreen(setOverrideZ(entities.banhammer(11003, 278), 25));
-	add(setOverrideZ(entities.baton(261.21875, 32.666666666666664), 22));
-	add(entities.bed2Up(305.84375, 196.04166666666666));
-	add(entities.bomb1(341.4375, 17.291666666666668));
-	add(entities.cage2new(343.125, 11.083333333333334));
-	add(entities.cage2newtop(343.125, 12.083333333333334));
-	add(entities.capMedkitDecoration(344.09375, 12.208333333333334));
-	add(entities.capPurseDecoration(345.4375, 11.291666666666666));
 	add(entities.crate3BSide(309.59375, 197.04166666666666));
 	addScreen(setOverrideZ(entities.drinkWorldGlassEmpty(9906, 4758), 10));
 	addScreen(setOverrideZ(entities.drinkWorldSparkleCola(9915, 4758), 12));
 	setFacingRight(entities.graffitiA5(341.65625, 17.291666666666668));
 	add(entities.landmineAsh(340.46875, 16.125));
-	addScreen(setOverrideZ(entities.lightsourceCrate1(10982, 301), 21));
 	add(setOverrideZ(entities.medkitGround2(306.78125, 196.625), 32));
 	add(setOverrideZ(entities.potionred(307.15625, 196.66666666666666), 19));
 	add(entities.radiosetMicOnly(339.4375, 11.25));
 	addScreen(setOverrideZ(entities.radiosetNoClicker(9877, 4718), 19));
 	addScreen(setOverrideZ(entities.giftLid6(9912, 4758), 15));
 	add(entities.giftLowOpenPlain2(309.75, 198.20833333333334));
-	add(entities.ravenZ(334.75, 14.458333333333334));
 	addScreen(setOverrideZ(entities.stableLibraryBookOpen2(10973, 188), -8));
 	add(entities.stableSchoolSit(308.46875, 196.79166666666666));
 	add(entities.stick1empty(254.5, 131.75));
@@ -5684,8 +5687,6 @@ export function createMainMap(world: World): ServerMap {
 	addScreen(setOverrideZ(entities.trashCan2(8554, 6212), 44));
 	add(entities.trashbin2b(262.75, 258.7083333333333));
 	add(entities.tumba(306.46875, 196.625));
-	addScreen(setOverrideZ(entities.wand(10798, 422), 22));
-	addScreen(setOverrideZ((entities.wrench(10744, 329)), 26));
 
 	//cliffs new
 	cliffWallDiagL(68, 27);
