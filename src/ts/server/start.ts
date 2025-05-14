@@ -39,12 +39,12 @@ import { ServerConfig } from '../common/interfaces/settingsInterfaces';
 import { MapIdPublic } from '../common/interfaces/adminInterfaces';
 import { createTemplateMainMap } from './maps/templateMap';
 import { prepareEvent } from './maps/utils/editor';
+import { compact } from 'lodash';
 
 export function start(world: World, server: ServerConfig) {
 	const data = readFileSync(pathTo('src', 'ts', 'generated', 'pony.bin'));
-
-
-	// TOFIX: It looks like that width and height are hardcoded meaning whenever the sprite image changes the server hight maps will use garbage data!
+	// TOFIX: It looks like that width and height are hardcoded meaning whenever the sprite
+	// image changes the server hight maps will use garbage data!
 	normalSpriteSheet.data = {
 		width: 1024,
 		height: 1024,
@@ -52,10 +52,17 @@ export function start(world: World, server: ServerConfig) {
 	} as any;
 
 	initializeTileHeightmaps();
-
 	if (EVENT) {
 		if (!prepareEvent(world)) {
 			pushPublicMap(createTemplateMainMap(world), world);
+		}
+		const stables = compact([
+			world.maps.find(e => e.id === 'stable'),
+			world.maps.find(e => e.id === 'stable2'),
+			world.maps.find(e => e.id === 'stable3'),
+		]);
+		if (stables.length === 3) {
+			createStableElevators(world, stables[0], stables[1], stables[2]);
 		}
 	} else {
 		pushPublicMap(createMainMap(world), world);
@@ -154,7 +161,6 @@ export function start(world: World, server: ServerConfig) {
 			}
 			logger.error(e);
 		}
-
 		timingEnd();
 	}, 1000 / SERVER_FPS);
 

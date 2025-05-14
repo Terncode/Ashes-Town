@@ -67,6 +67,7 @@ export function createWarp(warp: WarpDefinition) {
 				}
 			}));
 		};
+		triggerEntity.preventSave = true;
 	}
 
 	return id;
