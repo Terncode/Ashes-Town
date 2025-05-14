@@ -124,6 +124,8 @@ export const cliffFix = registerMix(n('cliffFix'),
 	mixDrawSeasonal({
 		summer: { sprite: sprites.cliffFix_cliffFix, dx: 16, dy: 0, palette: 0 },
 		winter: { palette: 1 },
+		autumn: { palette: 2 },
+		spring: { palette: 3 },
 	}),
 	cliffSCollider);
 

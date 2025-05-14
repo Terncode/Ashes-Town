@@ -114,5 +114,7 @@ export const shelterEntrance = registerMix(n('shelterEntrance'),
 	mixDrawSeasonal({
 		summer: { sprite: sprites.shelter_shelterentrance, dx: 0, dy: -1, palette: 0 },
 		winter: { sprite: sprites.shelter_shelterentrance, dx: 0, dy: -1, palette: 1 },
+		autumn: { sprite: sprites.shelter_shelterentrance, dx: 0, dy: -1, palette: 2 },
+		spring: { sprite: sprites.shelter_shelterentrance, dx: 0, dy: -1, palette: 3 },
 	}),
 	mixFlags(EntityFlags.StaticY));

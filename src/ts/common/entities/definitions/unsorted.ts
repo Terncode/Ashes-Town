@@ -826,6 +826,7 @@ export const cruxi1 = registerMix(n('cruxi1'),
 	mixDrawSeasonal({
 		summer: { sprite: sprites.skull_cruxi1, dx: 25, dy: 58, palette: 0 },
 		winter: { sprite: sprites.skull_cruxi1_winter, dx: 25, dy: 58, palette: 0 },
+		spring: { sprite: sprites.skull_cruxi1_spring, dx: 25, dy: 58, palette: 0 },
 		christmas: {
 			season: Season.Winter,
 			sprite: sprites.skull_cruxi1_xmas,
@@ -848,6 +849,7 @@ export const cruxi2 = registerMix(n('cruxi2'),
 	mixDrawSeasonal({
 		summer: { sprite: sprites.skull_cruxi2, dx: 25, dy: 58, palette: 0 },
 		winter: { sprite: sprites.skull_cruxi2_winter, dx: 25, dy: 58, palette: 0 },
+		spring: { sprite: sprites.skull_cruxi2_spring, dx: 25, dy: 58, palette: 0 },
 	}),
 	mixColliderRounded(-25, -6, 52, 8, 5));
 
@@ -867,12 +869,14 @@ export const skullBuried1 = registerMix(n('skullburied1'),
 	mixDrawSeasonal({
 		summer: { sprite: sprites.skull_skullBuried1, dx: 9, dy: 6, palette: 0 },
 		winter: { sprite: sprites.skull_skullBuried1, dx: 9, dy: 6, palette: 1 },
+		spring: { sprite: sprites.skull_skullBuried1, dx: 9, dy: 6, palette: 2 },
 	}),
 	skullCollider);
 export const skullBuried2 = registerMix(n('skullburied2'),
 	mixDrawSeasonal({
 		summer: { sprite: sprites.skull_skullBuried2, dx: 9, dy: 6, palette: 0 },
 		winter: { sprite: sprites.skull_skullBuried2, dx: 9, dy: 6, palette: 1 },
+		spring: { sprite: sprites.skull_skullBuried2, dx: 9, dy: 6, palette: 2 },
 	}),
 	skullCollider);
 export const skullStick1 = doodad(n('skullstick1'),
@@ -2479,6 +2483,7 @@ export const cartBodyBuried = registerMix(n('cartBodyBuried'),
 		summer: { sprite: sprites.cart_bodyburied, dx: 25, dy: 29, palette: 0 },
 		autumn: { sprite: sprites.cart_bodyburied, dx: 25, dy: 29, palette: 1 },
 		winter: { sprite: sprites.cart_bodyburied, dx: 25, dy: 29, palette: 2 },
+		spring: { sprite: sprites.cart_bodyburied, dx: 25, dy: 29, palette: 3 },
 	}), mixColliderRect(-40, -19, 80, 21));
 export const cartWheel = doodad(n('cartWheel'), sprites.cart_wheel, 8, 18, 0,
 	mixColliderRect(-14, -6, 29, 10));
