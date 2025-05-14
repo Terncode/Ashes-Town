@@ -150,22 +150,30 @@ export const GAMESTAFF: GameStaff[] = [
 		title: 'Admin',
 		avatarIndex: 10,
 		links: [`https://twitter.com/OrbitingDaMoon`]
+	},
+	{
+		name: 'sockz',
+		title: 'Admin',
+		avatarIndex: 15,
+		links: []
 	}
 ];
 
 export const GAMEMODERATOR: GameModerator[] = [
-	{ name: 'sockz' },
 	{ name: 'FuzzySticks',  links: [`https://twitter.com/FuzzierSticks`]},
 	{ name: 'Eve' },
+	{ name: 'Muzaka' },
+	{ name: 'Starcast Eclipse' },
 ];
 
 export const GAMEOPERATOR: GameOperator[] = [
-	{ name: 'Muzaka' },
 ];
 
 export const QUALITYASSURANCE: QualityAssurance[] = [
 	{ name: 'Amilie Pie' },
 	{ name: 'emmya' },
+	{ name: 'Sunberry' },
+	{ name: 'Starcast Eclipse' },
 ];
 
 export const MAPDEVELOPER: MapDeveloper[] = [
@@ -173,6 +181,8 @@ export const MAPDEVELOPER: MapDeveloper[] = [
 	{ name: 'Eve' },
 	{ name: 'Nic2121' },
 	{ name: 'Animal Cracker Raider' },
+	{ name: 'FuzzySticks' },
+	{ name: 'Starcast Eclipse' },
 ];
 
 export const PASTSTAFFGROUP: PastStaffGroup[] = [
@@ -190,9 +200,16 @@ export const PASTSTAFFGROUP: PastStaffGroup[] = [
 			{ name: 'Makeba', links: ['https://twitter.com/makebazebra'] },
 			{ name: '3eLEHblN' },
 			{ name: 'Galliard', links: ['https://twitter.com/JLamapaca'] },
-			{ name: '3aHo3a', decorated: false }
+			{ name: '3aHo3a', decorated: false },
+			{ name: 'Stripes', links: ['https://twitter.com/stripesz3bra'] },
 		],
-	}
+	},
+	{
+		group: 'Musician',
+		paststaffgroup: [
+			{ name: 'Luka Mynt', links: ['https://soundcloud.com/luka_mynt'] },
+		],
+	},
 ];
 
 export const OGCONTRIBUTORS: OGContributors[] = [
