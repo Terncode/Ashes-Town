@@ -9,11 +9,22 @@ import { definedLocalization } from '../../../client/gameUtils';
 })
 export class VisitPTButton {
 	readonly lang = lang;
-	readonly ptLink = 'http://pony.town';
 	readonly enableVisitPTButton = true;
 	constructor() {
 	}
 	getLang(index: number) {
 		return definedLocalization.get(index);
+	}
+	get event() {
+		return EVENT;
+	}
+	get icon() {
+		return EVENT ? 'images/logo-small.png' : 'images/logo-pt-small.png';
+	}
+	get title() {
+		return EVENT ? 'Visit Ashes town main server' : this.getLang(lang.lVisitPT);
+	}
+	get link() {
+		return EVENT ? 'https://ashes.town' : 'http://pony.town';
 	}
 }
