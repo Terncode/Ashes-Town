@@ -90,3 +90,37 @@ export const drinkFrontLarge = doodad(n('drink_front_large'), sprites.cooler_dri
 export const drinkFrontLarge2 = doodad(n('drink_front_large2'), sprites.cooler_drinkfrontLarge2, 17, 33, 0);
 export const drinkFrontSmall = doodad(n('drink_front_small'), sprites.cooler_drinkfrontSmall, 12, 30, 0);
 export const drinkFrontSmall2 = doodad(n('drink_front_small2'), sprites.cooler_drinkfrontSmall2, 12, 30, 0);
+
+export const floorStripeHorizontalYellow = decal(n('floorStripeHorizontalYellow'), sprites.floorarrow_horizontal, 0);
+export const floorStripeVerticalYellow = decal(n('floorStripeVerticalYellow'), sprites.floorarrow_vertical, 0);
+export const floorStripeAngle1Yellow = decal(n('floorStripeAngle1Yellow'), sprites.floorarrow_angle1, 0);
+export const floorStripeAngle2Yellow = decal(n('floorStripeAngle2Yellow'), sprites.floorarrow_angle2, 0);
+
+export const floorStripeHorizontalBlue = decal(n('floorStripeHorizontalBlue'), sprites.floorarrow_horizontal, 1);
+export const floorStripeVerticalBlue = decal(n('floorStripeVerticalBlue'), sprites.floorarrow_vertical, 1);
+export const floorStripeAngle1Blue = decal(n('floorStripeAngle1Blue'), sprites.floorarrow_angle1, 1);
+export const floorStripeAngle2Blue = decal(n('floorStripeAngle2Blue'), sprites.floorarrow_angle2, 1);
+
+export const floorStripeHorizontalRed = decal(n('floorStripeHorizontalRed'), sprites.floorarrow_horizontal, 2);
+export const floorStripeVerticalRed = decal(n('floorStripeVerticalRed'), sprites.floorarrow_vertical, 2);
+export const floorStripeAngle1Red = decal(n('floorStripeAngle1Red'), sprites.floorarrow_angle1, 2);
+export const floorStripeAngle2Red= decal(n('floorStripeAngle2Red'), sprites.floorarrow_angle2, 2);
+
+export const eventDirectionalSign = doodad(n('eventDirectionalSign'), sprites.event_eventDirectionalsign, 15, 38, 0);
+
+export const eventTitleSign = registerMix(n('eventTitleSign'),
+	mixAnimation(sprites.event_eventtitleSign, 4, 48, 70, { lightSprite: sprites.eventtitleSign_light }),
+	mixColliderRounded(-50, 0, 100, 5, 3, true));
+
+export const eventFigurine1 = doodad(n('eventFigurine1'), sprites.event2$Figurines_1, 5, 13, 0);
+export const eventFigurine2 = doodad(n('eventFigurine2'), sprites.event2$Figurines_2, 5, 13, 0);
+export const eventFigurine3 = doodad(n('eventFigurine3'), sprites.event2$Figurines_3, 5, 13, 0);
+export const eventFigurine4 = doodad(n('eventFigurine4'), sprites.event2$Figurines_4, 5, 14, 0);
+export const eventFigurine5 = doodad(n('eventFigurine5'), sprites.event2$Figurines_5, 5, 13, 0);
+
+export const eventLittlepipStandee = doodad(n('eventLittlepipStandee'), sprites.event2_littlepipStandee, 22, 51, 0, mixColliderRounded(-15, -2, 30, 10, 5));
+
+export const eventLittlepipPlush = doodad(n('eventLittlepipPlush'), sprites.event2_littlepipPlush, 16, 25, 0);
+export const eventLittlepipPlush2 = doodad(n('eventLittlepipPlush2'), sprites.event2_littlepipPlush2, 15, 22, 0);
+
+export const eventProjectorScreen = doodad(n('eventProjectorScreen'), sprites.metal$stableConference_projectorscreenEvent, 51, 73, 0, mixColliderRounded(-50, 0, 100, 5, 3, true));
