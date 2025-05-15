@@ -57,7 +57,7 @@ export class FlyingCritterController extends Controller {
 	}
 	createCritter = (x: number, y: number) => {
 		const critter = createAnEntity(
-			getEntityType(this.critter), x, y, 0, empty, mockPaletteManager, this.world.getState()
+			getEntityType(this.critter), 0, x, y, empty, mockPaletteManager, this.world.getState()
 		) as ServerEntity;
 		critter.preventSave = true;
 		return critter;
