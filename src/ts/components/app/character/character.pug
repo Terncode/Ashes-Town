@@ -82,8 +82,8 @@ page-loader(*ngIf="!playing")
 					.row.form-group 
 						label.col-sm-4.col-form-label {{getLang(lang.lCharImportOptions)}}
 						.col-sm-8
-							//- button.btn.btn-sm.btn-default((click)="exportPony()") Export pony
-							//- button.btn.btn-sm.btn-default.ml-1((click)="exportPonies()") Export all ponies
+							button.btn.btn-sm.btn-default((click)="exportPony()") Export pony
+							button.btn.btn-sm.btn-default.ml-1((click)="exportPonies()") Export all ponies
 							button.btn.btn-sm.btn-default((click)="importFile.click()") {{getLang(lang.lCharImportPony)}}
 							input.d-none(#importFile type="file" accept=".txt, .at" (change)="importPonies(importFile)")
 
