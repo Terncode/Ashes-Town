@@ -110,7 +110,8 @@ export const eventDirectionalSign = doodad(n('eventDirectionalSign'), sprites.ev
 
 export const eventTitleSign = registerMix(n('eventTitleSign'),
 	mixAnimation(sprites.event_eventtitleSign, 4, 48, 70, { lightSprite: sprites.eventtitleSign_light }),
-	mixColliderRounded(-50, 0, 100, 5, 3, true));
+	mixColliderRounded(-50, 0, 100, 5, 3, true),
+	mixFlags(EntityFlags.Interactive));
 
 export const eventFigurine1 = doodad(n('eventFigurine1'), sprites.event2$Figurines_1, 5, 13, 0);
 export const eventFigurine2 = doodad(n('eventFigurine2'), sprites.event2$Figurines_2, 5, 13, 0);
