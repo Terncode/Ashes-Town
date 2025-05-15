@@ -51,6 +51,7 @@ export function createPrivilegedCommands(world: World) {
 			}
 		}),
 		adminModChat(['a'], '/a - admin text', 'admin', MessageType.Admin),
+		adminModChat(['m'], '/m - mod text', 'mod', MessageType.Mod),
 		command(
 			['announce'], '/announce - global announcement',
 			'admin',
