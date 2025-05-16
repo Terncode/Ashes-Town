@@ -1296,6 +1296,15 @@ function findOrCreateMapForClient(world: World, id: MapId, client: IClient) {
 	if (map) {
 		return map;
 	} else {
+		if (EVENT) {
+			const defaultMap = world.maps[0];
+			if (defaultMap) {
+				return defaultMap;
+			}
+			const newMap = createShelter1(world);
+			world.maps.push(newMap);
+			return newMap;
+		}
 		if (client.party) {
 			const foundOrCreatedMap = findOrCreateMapInstance(world, id, client.party.id);
 			const leader = client.party.leader;
