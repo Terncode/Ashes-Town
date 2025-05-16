@@ -39,7 +39,7 @@ export function getEntityName(entity: ServerEntity, client: IClient) {
 const grapeTypes = [...grapesPurple.map(x => x.type), ...grapesGreen.map(x => x.type)];
 
 export function isHoldingGrapes(e: ServerEntity) {
-	const hold = e.options!.hold || 0;
+	const hold = e.options?.hold || 0;
 	return hold !== 0 && grapeTypes.indexOf(hold) !== -1;
 }
 
