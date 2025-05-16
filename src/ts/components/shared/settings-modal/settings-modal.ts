@@ -327,7 +327,7 @@ export class SettingsModal implements OnInit, OnDestroy {
 		];
 	}
 	get audioFocus() {
-		return this.settingsService.browser.audio!.onFocusLoss;
+		return this.settingsService.browser.audio!.onFocusLoss || AudioOnFocusLoss.None;
 	}
 	set audioFocus(value: AudioOnFocusLoss) {
 		this.settingsService.browser.audio!.onFocusLoss = value;
@@ -383,6 +383,8 @@ export class SettingsModal implements OnInit, OnDestroy {
 		if (this.browser.vibrateIntensity === undefined) {
 			this.browser.vibrateIntensity = 50;
 		}
+
+		this.browser.audio = getDefaultAudioSettings();
 	}
 	export() {
 		const account = { ...this.account, actions: undefined };
