@@ -37,6 +37,12 @@ export const balloonSmallTied = doodad(n('balloonSmallTied'), sprites.event$ball
 export const balloonSmallTied2 = doodad(n('balloonSmallTied2'), sprites.event$balloons_smalltied, 8, 41, 1);
 export const balloonSmallTied3 = doodad(n('balloonSmallTied3'), sprites.event$balloons_smalltied, 8, 41, 2);
 
+export const eventConfetti = decal(n('eventConfetti'), sprites.event$confetti_1, 0);
+export const eventConfetti2 = decal(n('eventConfetti2'), sprites.event$confetti_2, 0);
+export const eventConfetti3 = decal(n('eventConfetti3'), sprites.event$confetti_3, 0);
+export const eventConfetti4 = decal(n('eventConfetti4'), sprites.event$confetti_4, 0);
+export const eventConfetti5 = decal(n('eventConfetti5'), sprites.event$confetti_5, 0);
+
 export const eventConfettiPile = decal(n('eventConfettiPile'), sprites.event$confetti_eventconfetti_pile1, 0);
 export const eventConfettiPile2 = decal(n('eventConfettiPile2'), sprites.event$confetti_eventconfetti_pile2, 0);
 export const eventConfettiPile3 = decal(n('eventConfettiPile3'), sprites.event$confetti_eventconfetti_pile3, 0);
@@ -113,6 +119,11 @@ export const eventTitleSign = registerMix(n('eventTitleSign'),
 	mixColliderRounded(-50, 0, 100, 5, 3, true),
 	mixFlags(EntityFlags.Interactive));
 
+export const eventTitleSign2 = registerMix(n('eventTitleSign2'),
+	mixAnimation(sprites.event_eventtitleSign2, 4, 48, 70, { lightSprite: sprites.eventtitleSign2_light }),
+	mixColliderRounded(-50, 0, 100, 5, 3, true),
+	mixFlags(EntityFlags.Interactive));
+
 export const eventFigurine1 = doodad(n('eventFigurine1'), sprites.event2$Figurines_1, 5, 13, 0);
 export const eventFigurine2 = doodad(n('eventFigurine2'), sprites.event2$Figurines_2, 5, 13, 0);
 export const eventFigurine3 = doodad(n('eventFigurine3'), sprites.event2$Figurines_3, 5, 13, 0);
@@ -125,3 +136,4 @@ export const eventLittlepipPlush = doodad(n('eventLittlepipPlush'), sprites.even
 export const eventLittlepipPlush2 = doodad(n('eventLittlepipPlush2'), sprites.event2_littlepipPlush2, 15, 22, 0);
 
 export const eventProjectorScreen = doodad(n('eventProjectorScreen'), sprites.metal$stableConference_projectorscreenEvent, 51, 73, 0, mixColliderRounded(-50, 0, 100, 5, 3, true));
+export const eventProjectorScreen2 = doodad(n('eventProjectorScreen2'), sprites.metal$stableConference_projectorscreenEvent2, 51, 73, 0, mixColliderRounded(-50, 0, 100, 5, 3, true));

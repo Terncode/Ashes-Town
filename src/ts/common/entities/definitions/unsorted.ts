@@ -167,6 +167,14 @@ export const cushion3 = decal(n('cushion-3'), sprites.cushion_1, 2,
 	cushionPickable, mixWalkableFlags(WalkableState.Bobbing),
 	mixWalkableRounded(-16, 4, 32, 14, 2));
 
+export const cushion4 = decal(n('cushion-4'), sprites.cushion_1, 3,
+	cushionPickable, mixWalkableFlags(WalkableState.Bobbing),
+	mixWalkableRounded(-16, 4, 32, 14, 2));
+
+export const cushion5 = decal(n('cushion-5'), sprites.cushion_1, 4,
+	cushionPickable, mixWalkableFlags(WalkableState.Bobbing),
+	mixWalkableRounded(-16, 4, 32, 14, 2));
+
 
 export const bookshelf = doodad(n('bookshelf'), sprites.bookshelf, 25, 81, 0,
 	mixColliderRect(-25, -13, 52, 12), mixInteract(-22, -65, 47, 41, 2), giveBook,
