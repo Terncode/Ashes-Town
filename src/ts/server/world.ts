@@ -1,6 +1,7 @@
 import { compact } from 'lodash';
 import {
-	TileType, WorldState, WorldStateFlags, LeaveReason, NotificationFlags, UpdateFlags, Action, counterNow, WallType, Rect, Entity
+	TileType, WorldState, WorldStateFlags, LeaveReason, NotificationFlags, UpdateFlags, Action, counterNow, WallType, Rect, Entity,
+	RoleState
 } from '../common/interfaces/interfaces';
 import { distance, clamp, randomPoint, includes, fromNow, attachDebugMethod, isNullUndefined } from '../common/utils';
 import { HOUR_LENGTH, DAY_LENGTH } from '../common/timeUtils';
@@ -644,7 +645,9 @@ export class World {
 				client.map.clientCount++;
 				this.resetToSpawn(client);
 				this.kick(client, 'afk on death screen');
-			} else 	if ((now - client.lastPacket) > this.getClientAfkTimeout(client) /*&& client.mod < RoleState.Op*/) {
+			} else 	if (
+				(now - client.lastPacket) > this.getClientAfkTimeout(client) &&
+				client.mod < RoleState.Op) {
 				this.kick(client, 'afk');
 			}
 		}
