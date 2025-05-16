@@ -545,6 +545,10 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		hatOffset = point(0, 1);
 	}
 
+	if (noMane && info.headAccessory !== undefined && info.headAccessory.type === 68) {
+		hatOffset = point(1, 1);
+	}
+
 	//behind
 	//if (!info.matchWaistAccessories && waistAccessoryBack) {
 	//	drawSet(batch, waistAccessories[waistFrame], flipped ? info.waistAccessory : info.waistAccessoryRight, x + waistOffset.x, y + waistOffset.y, FAR_COLOR);
