@@ -1,3 +1,8 @@
+#### v1.28.3 05-16-2025
+- Event server now live! <code>event.ashes.town</code>
+- Adjusted cone hat position
+- Fixed randomly flying map objects
+
 #### v1.28.2 05-14-2025
 - Season set to Spring (finally)!
 - Added new spring tiles
