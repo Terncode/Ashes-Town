@@ -9383,7 +9383,8 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.gastankSmall(156.875, 14.792));
 	add(entities.gascan2Left(156.71875, 15.17));
 
-	add(createSignWithText(101.406, 91.042, 'An event has started!', 'Little Pips Little Party\n(lplp.pony.style)\nGo to event.ashes.town to join!', entities.eventTitleSign));
+	//add(createSignWithText(101.406, 91.042, 'An event has started!', 'Little Pips Little Party\n(lplp.pony.style)\nGo to event.ashes.town to join!', entities.eventTitleSign));
+
 	// !saloon boats
 	add(entities.benchtableBenchRuined2(87, 77.5));
 	add(entities.benchtableTableRuinedB(86.97, 80.375));
