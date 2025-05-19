@@ -80,13 +80,13 @@ export const CREDITS: Credit[] = [
 		avatarIndex: 1,
 		links: []
 	},
-	{
+	/*{
 		name: 'Terncode',
 		title: 'Lead Programmer',
 		avatarIndex: 11,
 		links: ['https://twitter.com/terncode'],
 		decorated: true
-	},
+	},*/
 	{
 		name: 'GhastlyExists',
 		title: 'Lead Artist',
