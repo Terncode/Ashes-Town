@@ -170,7 +170,6 @@ export const GAMEOPERATOR: GameOperator[] = [
 ];
 
 export const QUALITYASSURANCE: QualityAssurance[] = [
-	{ name: 'Amilie Pie' },
 	{ name: 'emmya' },
 	{ name: 'Sunberry' },
 	{ name: 'Starcast Eclipse' },
