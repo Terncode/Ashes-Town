@@ -363,6 +363,19 @@ export const campfiresticksham = doodad(n('campfiresticksham'),
 	sprites.campfire_sticksham, 25, 33, 0,
 	mixInteract(-23, -32, 22, 16, 3));
 
+//bonfire
+export const bonfireFire = registerMix(n('bonfirefire'),
+	mixAnimation(sprites.bonfire_bonfirefire, 10, 16, 62, {
+		lightSprite: sprites.bonfirefire_light,
+	}),
+	mixColliderRounded(-30, -25, 60, 40, 6, true),
+	mixLight(0xd8b049ff, 0, 0, 800, 800));
+
+export const bonfirePit = decal(n('bonfirepit'), sprites.bonfire_bonfirePit, 0);
+export const bonfirePitStones = decal(n('bonfirepitstones'), sprites.bonfire_bonfirePitstone, 0);
+export const bonfirePitStonesDirt = decal(n('bonfirepitstonesDirt'), sprites.bonfire_bonfirePitstonedirt, 0);
+
+export const bonfireWoodLit = doodad(n('bonfirewoodlit'), sprites.bonfire_bonfireWoodfirelight, 19, 15, 0, mixOrder(0));
 
 //flies
 
