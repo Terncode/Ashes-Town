@@ -9387,7 +9387,6 @@ export function createMainMap(world: World): ServerMap {
 
 	// !saloon boats
 	add(entities.benchtableBenchRuined2(87, 77.5));
-	add(entities.benchtableTableRuinedB(86.97, 80.375));
 	add(entities.benchtableBench2(87, 81));
 	addScreen(setOverrideZ(entities.soup1(2761, 1930), 51));
 
@@ -9401,7 +9400,7 @@ export function createMainMap(world: World): ServerMap {
 	addStoneWall(80.25, 82.75, 1, true);
 	addStoneWall(82.25, 78.75, 2, false, false, true);
 	addStoneWall(89.75, 80.75, 2, false, false, true);
-	addStoneWall(89.75, 84.75, 4, true);
+	addStoneWall(89.75, 84.75, 3, true);
 	add(entities.barrel1khaki(79.25, 83.417));
 	addScreen(entities.barrelburied1yellow(2160, 2106));
 	add(setFacingRight(entities.barrel1red(76.813, 87.458)));
