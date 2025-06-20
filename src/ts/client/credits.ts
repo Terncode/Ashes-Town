@@ -76,7 +76,7 @@ export const CREDITS: Credit[] = [
 	},
 	{
 		name: 'Animal Cracker Raider',
-		title: 'Human Resources',
+		title: 'Co Project Lead',
 		avatarIndex: 1,
 		links: []
 	},
@@ -92,6 +92,12 @@ export const CREDITS: Credit[] = [
 		title: 'Lead Artist',
 		avatarIndex: 5,
 		links: ['https://twitter.com/GhastlyExists']
+	},
+	{
+		name: 'Mellia',
+		title: 'Human Resources',
+		avatarIndex: 8,
+		links: []
 	},
 	{
 		name: 'sockz',
@@ -128,9 +134,9 @@ export const CREDITS: Credit[] = [
 // Game Staff
 export const GAMESTAFF: GameStaff[] = [
 	{
-		name: 'Mellia',
-		title: 'Admin',
-		avatarIndex: 8,
+		name: 'sockz',
+		title: 'Senor Admin',
+		avatarIndex: 15,
 		links: []
 	},
 	{
@@ -151,16 +157,15 @@ export const GAMESTAFF: GameStaff[] = [
 		avatarIndex: 10,
 		links: [`https://twitter.com/OrbitingDaMoon`]
 	},
-	{
-		name: 'sockz',
+	{ 
+		name: 'FuzzySticks',
 		title: 'Admin',
-		avatarIndex: 15,
-		links: []
-	}
+		avatarIndex: 16,
+		links: [`https://twitter.com/FuzzierSticks`]
+	},
 ];
 
 export const GAMEMODERATOR: GameModerator[] = [
-	{ name: 'FuzzySticks',  links: [`https://twitter.com/FuzzierSticks`]},
 	{ name: 'Eve' },
 	{ name: 'Muzaka' },
 	{ name: 'Starcast Eclipse' },
@@ -176,10 +181,10 @@ export const QUALITYASSURANCE: QualityAssurance[] = [
 ];
 
 export const MAPDEVELOPER: MapDeveloper[] = [
+	{ name: 'Animal Cracker Raider' },
 	{ name: 'Slade' },
 	{ name: 'Eve' },
 	{ name: 'Nic2121' },
-	{ name: 'Animal Cracker Raider' },
 	{ name: 'FuzzySticks' },
 	{ name: 'Starcast Eclipse' },
 ];
