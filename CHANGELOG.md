@@ -1,3 +1,13 @@
+#### v1.28.4 06-20-2025
+- Overhauled area around the Saloon
+- Overhauled mountain town
+- Added new dirt paths on main map
+- Added bonfire
+- Added 3 new wings
+- Added 2 face accessories
+- Added various patterns to head accessories 45, 46, 56 and 57
+- Updated the about page
+
 #### v1.28.3 05-16-2025
 - Event server now live! <code>event.ashes.town</code>
 - Adjusted cone hat position
