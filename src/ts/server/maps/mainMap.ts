@@ -5964,7 +5964,7 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.bonfirePit(x, y + 0.083));
 		add(entities.bonfirePitStones(x, y));
 		add(entities.bonfireFire(x, y + 1.208));
-		add(entities.bonfireWoodLit(x, y + 0.542));
+		add(entities.bonfireWoodLit(x, y + 0.5));
 	}
 	bonfire(102.375, 69.750);
 
