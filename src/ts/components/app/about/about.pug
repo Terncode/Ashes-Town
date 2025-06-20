@@ -50,18 +50,6 @@ h1(focusTitle) {{getLang(lang.lAbout)}}
 								site-links([links]="c.links")
 							br
 			hr
-			h2#game-operators {{getLang(lang.lAboutOps)}}
-
-			.mb-4.box.pagesDark
-				.row
-					.col-md-6(*ngFor="let c of gameoperator")
-						.team-member
-							strong {{c.name}}
-							span(*ngIf="c.links")
-								|  - 
-								site-links([links]="c.links")
-							br
-			hr
 			h2#quality-assurance {{getLang(lang.lAboutQa)}}
 
 			.mb-4.box.pagesDark

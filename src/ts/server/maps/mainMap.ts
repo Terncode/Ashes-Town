@@ -5960,6 +5960,14 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.campfiresticks(x - 0.125, y - 0.45));
 	};
 
+	function bonfire(x: number, y: number) {
+		add(entities.bonfirePit(x, y + 0.083));
+		add(entities.bonfirePitStones(x, y));
+		add(entities.bonfireFire(x, y + 1.208));
+		add(entities.bonfireWoodLit(x, y + 0.542));
+	}
+	bonfire(107, 64); //edit the position of this
+
 	const cliffDecalsList = [entities.cliffDecal1, entities.cliffDecal2, entities.cliffDecal3];
 
 	function cliffDecals(x: number, y: number) {
@@ -7769,7 +7777,6 @@ export function createMainMap(world: World): ServerMap {
 	addWoodenFence(332, 54, 1, false, true, false);
 	addWoodenFence(333, 55, 1, false, true, false);
 	addWoodenFence(334, 56, 1, false, true, true);
-
 
 	// !bloc
 	const mmWallLeft = (x: number, y: number) => {
