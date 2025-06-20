@@ -5966,7 +5966,7 @@ export function createMainMap(world: World): ServerMap {
 		add(entities.bonfireFire(x, y + 1.208));
 		add(entities.bonfireWoodLit(x, y + 0.542));
 	}
-	bonfire(107, 64); //edit the position of this
+	bonfire(102.375, 69.750);
 
 	const cliffDecalsList = [entities.cliffDecal1, entities.cliffDecal2, entities.cliffDecal3];
 
@@ -15051,7 +15051,7 @@ export function createMainMap(world: World): ServerMap {
 	add(setOverrideZ(entities.graffitiA5(97.90625,62.208333333333336), 21));
 	add(setOverrideZ(entities.graffitiA8(81.0625,59.291666666666664), -29));
 	add(entities.graffitiPayne(99.03125,62.375));
-	add(entities.graffitiShop(109.71875,72.45833333333333));
+	add(setOverrideZ(entities.graffitiShop(109.71875,72.45833333333333), 40));
 	add(entities.graveCrossBullet(79.15625,56.583333333333336));
 	add(entities.guncabinetBroken(85.3125,59.708333333333336));
 	add(entities.guncabinetOpenBroken(83.53125,59.708333333333336));
@@ -15203,7 +15203,6 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.pine(205.6875,16,0));
 	add(entities.pine(208.0625,2.625,0));
 	add(entities.pine(86.5625,64.54166666666667,0));
-	add(entities.pine(94.9375,71.91666666666667,0));
 	add(entities.pine1(115.5625,73.5,0));
 	add(entities.pine1(89.28125,57.041666666666664,0));
 	add(entities.pine3(106.46875,55.75,0));
