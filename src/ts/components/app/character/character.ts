@@ -54,7 +54,7 @@ const horns = addTitles(sprites.horns, [
 ]);
 
 const wings = addTitles(sprites.wings[0]!, [
-	'None', 'Pegasus wings', 'Bat wings', 'Gryphon wings', 'Bug wings', 'Prosthetic wings'
+	'None', 'Pegasus wings', 'Bat wings', 'Gryphon wings', 'Bug wings', 'Prosthetic wings', 'Prosthetic Gryphon wings', 'Nightmare wings', 'Alicorn wings'
 ]);
 
 const ears = addTitles(sprites.ears, [
