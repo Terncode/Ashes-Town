@@ -9125,7 +9125,6 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.shelterCans3A(146.219, 9));
 	add(entities.shelterSofaFront(159.719, 3.083));
 	add(entities.tvSmallBackTall2(160.719, 5.708));
-	add(entities.powergenerator1(144.844, 9.042));
 	add(entities.lanternOnTable(145.063, 9.125));
 	add(entities.sewersBed3(144.063, 9.375));
 	add(entities.trashBychki2(144.406, 9.792));
@@ -14686,7 +14685,6 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.balloonLargeTied3(172.03125,29.25));
 	add(entities.balloonSmallFloor2(172.375,29.041666666666668));
 	add(setOverrideZ(entities.bandagesHeldDirty(95.59375,63), 9));
-	add(setOverrideZ(entities.bandagesWorldClean(182.469, 32.833), 35));
 	add(entities.bandagesWorldClean(96.1875,60.083333333333336));
 	add(entities.barberPole(206.46875,0.041666666666666664));
 	add(entities.barberPole(206.46875,12.875));
@@ -14922,7 +14920,6 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.crate3ASide(139.3125,24.5));
 	add(entities.crate3ASide(144.09375,10.291666666666666));
 	add(entities.crate3ASide(150.15625,31.5));
-	add(entities.crate3ASide(194.90625,17.166666666666668));
 	add(entities.crate3BSide(114.5,71.45833333333333));
 	add(entities.crate3BSide(130.34375,13.75));
 	add(entities.crate3BSide(130.375,27.041666666666668));
@@ -14930,7 +14927,6 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.crateCover1(109.03125,71.5));
 	add(entities.crateCover2(177.875,20.333333333333332));
 	add(entities.crateCover2(215.3125,4.041666666666667));
-	add(entities.crateCover2Tall(195.719, 17.125));
 	add(entities.crateCover4(152.5,13.541666666666666));
 	add(setOverrideZ(entities.crateEnclave(130.656, 13.792), 16));
 	add(setOverrideZ(entities.crateEnclave(130.656, 13.792), 28));
@@ -14944,21 +14940,13 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.drinkAngleSmall2(75.09375,68.66666666666667));
 	add(entities.drinkFrontLarge(131.6875,14.666666666666666));
 	add(entities.drinkFrontLarge(144.78125,8.833333333333334));
-	add(entities.drinkGlassEmptyFreeHeld(146.34375,9.041666666666666));
-	add(entities.drinkGlassEmptyFreeHeld(146.53125,9.083333333333334));
-	add(entities.drinkGlassEmptyFreeHeld(146.6875,9.041666666666666));
-	add(entities.drinkWhiskeyFreeHeld(145.9375,9.041666666666666));
 	add(entities.drinkWorldBeerBrown(143.844, 24.125));
-	add(entities.drinkWorldBeerBrown(146.0625,9));
 	add(entities.drinkWorldBeerBrown(147.09375,11.833333333333334));
 	add(setOverrideZ(entities.drinkWorldBeerBrown(221.4375,10.916666666666666), 23));
 	add(entities.drinkWorldBeerBrown(94.03125,83.20833333333333));
-	add(entities.drinkWorldBeerGreen(146.3125,9.041666666666666));
 	add(entities.drinkWorldBeerGreen(147.40625,11.541666666666666));
 	add(setOverrideZ(entities.drinkWorldBeerGreen(95.25,69.95833333333333), 50));
 	add(entities.drinkWorldDrapis(138.71875,19.041666666666668));
-	add(entities.drinkWorldDrapis(146.6875,9.041666666666666));
-	add(entities.drinkWorldEvergrain(146.4375,9));
 	add(entities.drinkWorldEvergrain(147.125,10.875));
 	add(setOverrideZ(entities.drinkWorldEvergrain(222.25,5.25), 61));
 	add(entities.drinkWorldGlassEmpty(140.03125,15.458333333333334));
@@ -14969,7 +14957,6 @@ export function createMainMap(world: World): ServerMap {
 	add(setOverrideZ(entities.drinkWorldGlassEmpty(75.15625,77.33333333333333), 26));
 	add(entities.drinkWorldLemonadeBottle(139.65625,12.083333333333334));
 	add(entities.drinkWorldLemonadeBottle(80.15625,71));
-	add(entities.drinkWorldMug(146.625,9));
 	add(setOverrideZ(entities.drinkWorldMug(79.625,61.291666666666664), 19));
 	add(entities.drinkWorldMug(80.1875,70.33333333333333));
 	add(entities.drinkWorldMug(80.46875,70.66666666666667));
@@ -14982,8 +14969,6 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.drinkWorldVodka(147.4375,10.541666666666666));
 	add(entities.drinkWorldVodka(149.09375,17.25));
 	add(entities.drinkWorldWhiskey(145.469, 11.542));
-	add(entities.drinkWorldWhiskey(145.75,9));
-	add(entities.drinkWorldWhiskey(215.0625,4.083333333333333));
 	add(setOverrideZ(entities.drinkWorldWhiskey(221.0625,10.916666666666666), 38));
 	add(setOverrideZ(entities.drinkWorldWhiskey(77.40625,61.25), 31));
 	add(entities.ducttape(112.5625,71));
@@ -15154,7 +15139,6 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.mainmapHouse5roof(186.25,16.541666666666668));
 	add(entities.medicineCarex(153.53125,24.791666666666668));
 	add(entities.medkitGround1(152.96875,24.75));
-	add(entities.medkitGround2(99.84375,61.458333333333336));
 	add(entities.medTumba(158.6875,28.125));
 	add(entities.mm2base(197.71875,14.625));
 	add(entities.mm2broke1(200.96875,14.625));
@@ -15175,9 +15159,8 @@ export function createMainMap(world: World): ServerMap {
 	add(setFacingRight(entities.movecartBlood(154.1875,30.833333333333332)));
 	add(entities.mre1(197.6875,17.125));
 	add(entities.mrebox(101.15625,57.333333333333336));
-	add(entities.mrebox(178.75,20.458333333333332));
+	add(entities.mrebox(179.125, 20.500));
 	add(entities.mrebox(196.90625,17.916666666666668));
-	add(entities.mrebox(197.0625,17.958333333333332));
 	add(entities.mrebox(197.21875,17));
 	add(entities.mrebox(73.750, 74.542));
 	add(entities.neonStableNone(97.59375,60.833333333333336));
@@ -15243,7 +15226,6 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.pistol10mm(216.90625,4.041666666666667));
 	add(setOverrideZ(entities.pistol9mm(222,5.333333333333333), 32));
 	add(entities.plateGray(134.625,13.541666666666666));
-	add(entities.plateGray(201.5625,16.875));
 	add(setOverrideZ(entities.plateGray(77.9375,67.75), 24));
 	add(setOverrideZ(entities.plateGray(79.0625,61.291666666666664), 34));
 	add(setOverrideZ(entities.plateGray(80.375, 71.625), 2));
@@ -15631,6 +15613,7 @@ export function createMainMap(world: World): ServerMap {
 	addWoodenFence(178.969, 19.125, 2, true, false, false);
 	addWoodenFence(184.344, 19.208, 1, true, false, false);
 	addWoodenFence(185.344, 16.625, 3, false, false, true);
+	add(entities.woodenpallet1(179.656, 11.375));
 	add(entities.woodenpallet2(108.90625,57.958333333333336));
 	add(entities.woodenpallet2(86.1875,58.333333333333336));
 	add(entities.woodenpallet2(97.03125,78.29166666666667));
