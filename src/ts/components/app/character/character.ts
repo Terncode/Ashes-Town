@@ -1,26 +1,34 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
-import { PLAYER_NAME_MAX_LENGTH, PLAYER_DESC_MAX_LENGTH } from '../../../common/constants';
 import {
-	PonyInfo, PonyObject, SocialSiteInfo, ColorExtraSet, ColorExtra, CharacterTag, PonyEye, Eye, Muzzle,
+	PLAYER_NAME_MAX_LENGTH, PLAYER_DESC_MAX_LENGTH, BLUSH_PREVIEW_TIMEOUT
+} from '../../../common/constants';
+import {
+	PonyInfo, PonyObject, SocialSiteInfo, ColorExtraSet, ColorExtra, CharacterTag,
+	PonyEye, Eye, Muzzle,
 	Iris, ExpressionExtra
 } from '../../../common/interfaces/interfaces';
 import { findById, toInt, cloneDeep, delay, clamp } from '../../../common/utils';
 import {
-	SLEEVED_ACCESSORIES, frontHooves, mergedBackManes, mergedManes, mergedFacialHair, mergedMasks, mergedEarAccessories,
-	mergedChestAccessories, mergedFaceAccessories, mergedBackAccessories, mergedExtraAccessories, mergedHeadAccessories,
-	SLEEVED_BACK_ACCESSORIES, BATTLE_SADDLE, mergedFrontLegAccessories, updateStateHeld, mergedNeckAccessories, mergedWaistAccessories,
-	HIDEABLE_EAR_HAT_ACCESSORY
+	SLEEVED_ACCESSORIES, frontHooves, mergedBackManes, mergedManes, mergedFacialHair,
+	mergedMasks, mergedEarAccessories, mergedChestAccessories, mergedFaceAccessories,
+	mergedBackAccessories, mergedExtraAccessories, mergedHeadAccessories, SLEEVED_BACK_ACCESSORIES,
+	BATTLE_SADDLE, mergedFrontLegAccessories, updateStateHeld, mergedNeckAccessories,
+	mergedWaistAccessories,	HIDEABLE_EAR_HAT_ACCESSORY
 } from '../../../client/ponyUtils';
 import { defaultDrawPonyOptions, PonyState } from '../../../common/ponyHelpers';
 import { toPalette, getBaseFill, syncLockedPonyInfo } from '../../../common/ponyInfo';
 import * as sprites from '../../../generated/sprites';
-import { boop, trot, walk, stand, sitDownUp, lieDownUp, fly, flyBug } from '../../../common/ponyAnimations';
+import {
+	boop, trot, walk, stand, sitDownUp, lieDownUp, fly, flyBug
+} from '../../../common/ponyAnimations';
 import { drawCanvas } from '../../../graphics/contextSpriteBatch';
 import { Model, getPonyTag } from '../../services/model';
 
 import { GameService } from '../../services/gameService';
 import { TRANSPARENT, BLACK, blushColor } from '../../../common/colors';
-import { precompressPony, compressPonyString, decompressPony, decompressPonyString } from '../../../common/compressPony';
+import {
+	precompressPony, compressPonyString, decompressPony, decompressPonyString
+} from '../../../common/compressPony';
 import { drawPony } from '../../../client/ponyDraw';
 import { getProviderIcon } from '../../shared/sign-in-box/sign-in-box';
 import { faPlay, faLock, faSave, faCode, faInfoCircle } from '../../../client/icons';
@@ -43,32 +51,43 @@ import { addTitles, createEyeSprite } from '../../../common/spriteUtils';
 const frontHoofTitles = ['', 'Fetlocks', 'Paws', 'Claws', 'Unshorn fetlocks', 'Shorn fetlocks'];
 const backHoofTitles = ['', 'Fetlocks', 'Paws', 'Unshorn fetlocks', 'Shorn fetlocks'];
 const bodyExtrasTitles = ['', 'Changeling'];
-const mergedBodyExtras = (sprites.bodyExtrasFront[1], sprites.bodyExtrasOptional[1], sprites.bodyExtrasBehind[1]);
+const mergedBodyExtras = (
+	sprites.bodyExtrasFront[1], sprites.bodyExtrasOptional[1], sprites.bodyExtrasBehind[1]
+);
 //const headAccessoriesTitles = ['', 'Foo', 'Foo', 'Foo', ''];
 
 const horns = addTitles(sprites.horns, [
 	'None', 'Unicorn horn', 'Short unicorn horn', 'Curved unicorn horn', 'Tiny deer antlers',
-	'Short deer antlers', 'Medium deer antlers', 'Large deer antlers', 'Reindeer antlers', 'Goat horns',
-	'Ram horns', 'Buffalo horns', 'Moose antlers', 'Bug antenna', 'Long unicorn horn', 'Ram horns', 'Barbed horns', 'Kirin horn (1)',
-	'Kirin horn (2)', 'Kirin horn (3)', ' Large kirin horn', 'Caribon antlers', 'Fallow antlers', 'Elk antlers', 'Large moose antlers'
+	'Short deer antlers', 'Medium deer antlers', 'Large deer antlers', 'Reindeer antlers',
+	'Goat horns', 'Ram horns', 'Buffalo horns', 'Moose antlers', 'Bug antenna',
+	'Long unicorn horn', 'Ram horns', 'Barbed horns', 'Kirin horn (1)', 'Kirin horn (2)',
+	'Kirin horn (3)', ' Large kirin horn', 'Caribon antlers', 'Fallow antlers', 'Elk antlers',
+	'Large moose antlers'
 ]);
 
 const wings = addTitles(sprites.wings[0]!, [
-	'None', 'Pegasus wings', 'Bat wings', 'Gryphon wings', 'Bug wings', 'Prosthetic wings', 'Prosthetic Gryphon wings', 'Nightmare wings', 'Alicorn wings'
+	'None', 'Pegasus wings', 'Bat wings', 'Gryphon wings', 'Bug wings', 'Prosthetic wings',
+	'Prosthetic Gryphon wings', 'Nightmare wings', 'Alicorn wings'
 ]);
 
 const ears = addTitles(sprites.ears, [
-	'Regular ears', 'Fluffy ears', 'Long feathered ears', 'Bug ears', 'Short feathered ears', 'Deer ears', 'Torn regular ears',
-	'Torn fluffy ears', 'Cut regular ears', 'Torn feathered ears', 'Torn bug ears', 'Torn short feathered ears', 'Torn deer ears',
-	'Ripped feather', 'Folded ears', 'Folded fluffy ears', 'Severed ear', 'Metal ears', 'Cybernetic ears', 'Donkey ears'
+	'Regular ears', 'Fluffy ears', 'Long feathered ears', 'Bug ears', 'Short feathered ears',
+	'Deer ears', 'Torn regular ears', 'Torn fluffy ears', 'Cut regular ears',
+	'Torn feathered ears', 'Torn bug ears', 'Torn short feathered ears', 'Torn deer ears',
+	'Ripped feather', 'Folded ears', 'Folded fluffy ears', 'Severed ear', 'Metal ears',
+	'Cybernetic ears', 'Donkey ears'
 ]);
 
-const noses = addTitles(sprites.noses[0], ['Pony muzzle', 'Gryphon beak', 'Deer nose', 'Canine muzzle']);
+const noses = addTitles(sprites.noses[0], [
+	'Pony muzzle', 'Gryphon beak', 'Deer nose', 'Canine muzzle'
+]);
 
 //!future titles for existing masks
 //const masks = addTitles(sprites.masks, [
-//	'None', 'Bandana', 'Hockey mask', 'Welding helmet', 'Respirator', 'Gas mask', 'Armored helmet', 'Armored helmet', 'Balaclava',
-//	'Skull', 'Skull', 'Balaclava', 'Surgical mask', 'Surgical mask', 'Gas mask', 'Gas mask', 'Gas mask', 'Hood', 'Gas mask'
+//	'None', 'Bandana', 'Hockey mask', 'Welding helmet', 'Respirator', 'Gas mask',
+//  'Armored helmet', 'Armored helmet', 'Balaclava',
+//	'Skull', 'Skull', 'Balaclava', 'Surgical mask', 'Surgical mask', 'Gas mask',
+//  'Gas mask', 'Gas mask', 'Hood', 'Gas mask'
 //]);
 
 const flyAnimations = [
@@ -177,8 +196,13 @@ export class Character implements OnInit, OnDestroy {
 	private interval?: any;
 	private syncTimeout?: any;
 	private animationTime = 0;
-	constructor(private gameService: GameService, private model: Model, private settings: SettingsService,
-		private modalService: BsModalService, private router: Router) {
+	constructor(
+		private gameService: GameService,
+		private model: Model,
+		private settings: SettingsService,
+		private modalService: BsModalService,
+		private router: Router
+	) {
 		this.createMuzzles();
 		this.updateMuzzles();
 		this.updateHeld();
@@ -193,9 +217,13 @@ export class Character implements OnInit, OnDestroy {
 		this.muzzles = sprites.noses
 			.slice()
 			.map(n => n[type][0])
-			.map(({ color, colors, mouth }) => ({ color, colors, extra: mouth, palettes: [sprites.defaultPalette] } as ColorExtra));
+			.map(({ color, colors, mouth }) => ({
+				color, colors, extra: mouth, palettes: [sprites.defaultPalette]
+			} as ColorExtra));
 
-		this.fangs = [undefined, { color: happy.color, colors: 3, extra: happy.fangs, palettes: [sprites.defaultPalette] }];
+		this.fangs = [undefined, {
+			color: happy.color, colors: 3, extra: happy.fangs, palettes: [sprites.defaultPalette]
+		}];
 	}
 	updateMuzzles() {
 		const type = this.getMuzzleType();
@@ -218,7 +246,12 @@ export class Character implements OnInit, OnDestroy {
 	}
 	updateHeld() {
 		if (!this.gameService.playing) {
-			updateStateHeld(this.state, this.settings.browser, this.previewPony || this.pony, this.gameService.server?.id);
+			updateStateHeld(
+				this.state,
+				this.settings.browser,
+				this.previewPony || this.pony,
+				this.gameService.server?.id
+			);
 		}
 	}
 	get account() {
@@ -247,7 +280,9 @@ export class Character implements OnInit, OnDestroy {
 		this.updateHeld();
 	}
 	get charRenderHeld() {
-		return this.settings.browser.charRenderHeld === undefined ? true : this.settings.browser.charRenderHeld;
+		return this.settings.browser.charRenderHeld === undefined ?
+			true :
+			this.settings.browser.charRenderHeld;
 	}
 	set charRenderHeld(value: boolean) {
 		this.settings.browser.charRenderHeld = value;
@@ -255,7 +290,9 @@ export class Character implements OnInit, OnDestroy {
 		this.updateHeld();
 	}
 	// get charRenderHealth() {
-	// 	return this.settings.browser.charRenderHealth === undefined ? true : this.settings.browser.charRenderHealth;
+	// 	return this.settings.browser.charRenderHealth === undefined ?
+	// true :
+	// this.settings.browser.charRenderHealth;
 	// }
 	// set charRenderHealth(value: boolean) {
 	// 	this.settings.browser.charRenderHealth = value;
@@ -461,7 +498,8 @@ export class Character implements OnInit, OnDestroy {
 		this.state.animation = animation;
 
 		if (this.playAnimation) {
-			this.state.animationFrame = Math.floor(this.animationTime * animation.fps) % animation.frames.length;
+			this.state.animationFrame =
+				Math.floor(this.animationTime * animation.fps) % animation.frames.length;
 		}
 		this.updateHeld();
 	}
@@ -545,27 +583,40 @@ export class Character implements OnInit, OnDestroy {
 	export(index?: number) {
 		const frameWidth = 80;
 		const frameHeight = 90;
-		const animations = index === undefined ? this.animations.map(a => a()) : [this.animations[index]()];
+		const animations = index === undefined ?
+			this.animations.map(a => a()) :
+			[this.animations[index]()];
 		const frames = animations.reduce((sum, a) => sum + a.frames.length, 0);
 		const info = toPalette(this.info);
 		const options = defaultDrawPonyOptions();
 
-		const canvas = drawCanvas(frameWidth * frames, frameHeight, sprites.paletteSpriteSheet, TRANSPARENT, batch => {
-			let i = 0;
+		const canvas = drawCanvas(
+			frameWidth * frames,
+			frameHeight,
+			sprites.paletteSpriteSheet,
+			TRANSPARENT,
+			batch => {
+				let i = 0;
 
-			animations.forEach(a => {
-				for (let f = 0; f < a.frames.length; f++ , i++) {
-					const state = {
-						...new PonyState(),
-						animation: a,
-						animationFrame: f,
-						blinkFrame: 1,
-					};
+				animations.forEach(a => {
+					for (let f = 0; f < a.frames.length; f++ , i++) {
+						const state = {
+							...new PonyState(),
+							animation: a,
+							animationFrame: f,
+							blinkFrame: 1,
+						};
 
-					drawPony(batch, info, state, i * frameWidth + frameWidth / 2, frameHeight - 10, options);
-				}
+						drawPony(
+							batch,
+							info,
+							state,
+							i * frameWidth + frameWidth / 2,
+							frameHeight - 10, options
+						);
+					}
+				});
 			});
-		});
 
 		const name = animations.length === 1 ? animations[0].name : 'all';
 		saveCanvas(canvas, `${this.pony.name}-${name}.png`);
@@ -597,7 +648,8 @@ export class Character implements OnInit, OnDestroy {
 	}
 	testSize() {
 		function stringifyValues(values: any[]): string {
-			return values.map(x => JSON.stringify(x)).join(typeof values[0] === 'object' ? ',\n\t' : ', ');
+			return values
+				.map(x => JSON.stringify(x)).join(typeof values[0] === 'object' ? ',\n\t' : ', ');
 		}
 
 		if (DEVELOPMENT) {
@@ -688,6 +740,11 @@ export class Character implements OnInit, OnDestroy {
 		}
 		input.value = '';
 	}
+			createExpression(
+				this.info.eyeOpennessRight :
+				1,
+				this.info.eyeOpennessLeft :
+				1,
 	get showHideSupporter() {
 		if (!this.account)
 			return false;
