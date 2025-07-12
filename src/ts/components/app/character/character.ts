@@ -71,7 +71,17 @@ const noses = addTitles(sprites.noses[0], ['Pony muzzle', 'Gryphon beak', 'Deer 
 //	'Skull', 'Skull', 'Balaclava', 'Surgical mask', 'Surgical mask', 'Gas mask', 'Gas mask', 'Gas mask', 'Hood', 'Gas mask'
 //]);
 
-const flyAnimations = [{ ...stand, name: 'fly' }, fly, fly, fly, { ...flyBug, name: 'fly' }, fly];
+const flyAnimations = [
+	{ ...stand, name: 'fly' }, // none
+	fly, // Pegasus wings
+	fly, // Bat wings
+	fly, // Gryphon wings
+	{ ...flyBug, name: 'fly' }, // Bug wings
+	fly, // Prosthetic wings'
+	fly, // Prosthetic Gryphon wings
+	fly, // Nightmare wings
+	fly, // Alicorn wings
+];
 
 function eyeSprite(e: PonyEye | undefined) {
 	return createEyeSprite(e, 0, sprites.defaultPalette);
