@@ -1,0 +1,20 @@
+.dropdown(dropdown)
+	.dropdown-toggle.btn.btn-lg.btn-outline-discord.btn-block.mb-2(dropdownToggle)
+		| Documents
+
+	.dropdown-menu.w-100.p-2(*dropdownMenu)
+		a.btn.btn-lg.btn-outline-discord.btn-block.mt-2(
+				href="https://pastebin.com/raw/APUKXr6e" target="_blank"
+				rel="noopener noreferrer")
+			span English 
+			fa-icon.country-pos-globe([icon]="globe")
+		a.btn.btn-lg.btn-outline-discord.btn-block.mt-2(
+				href="https://pastebin.com/raw/mPnMEqRm" target="_blank"
+				rel="noopener noreferrer")
+			span Русский
+			.flag.mr-2.country-pos([ngClass]="'flag-ru'")
+		a.btn.btn-lg.btn-outline-discord.btn-block.mt-2(
+				href="https://pastebin.com/raw/0YL6MWEm" target="_blank"
+				rel="noopener noreferrer")
+			span Española
+			.flag.mr-2.country-pos([ngClass]="'flag-sp'")
