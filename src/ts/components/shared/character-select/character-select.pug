@@ -22,6 +22,10 @@
 				*dropdownMenu (close)="dropdown.close()" (selectCharacter)="select($event)" (newCharacter)="createNew()"
 				(previewCharacter)="preview.emit($event)" [canNew]="!newButton && canNew")
 
+		button.btn.btn-success.remove-button(
+			(click)="exportPNG()"
+			tooltip="Export PNGs" aria-label="Export PNGs")
+			fa-icon([icon]="fileIcon" [fixedWidth]="true")
 		button.btn.btn-danger.remove-button(
 			*ngIf="removeButton && !removing" (click)="remove()" [disabled]="!canRemove"
 			tooltip="Delete pony" aria-label="Delete pony")

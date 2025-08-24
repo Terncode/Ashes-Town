@@ -6,12 +6,25 @@ import { VERSION_ERROR } from '../../../common/errors';
 import { GameService } from '../../services/gameService';
 import { Model, createDefaultPonyObject } from '../../services/model';
 import { Dropdown } from '../directives/dropdown';
-import { faSpinner, faTrash, faTimes, faCheck } from '../../../client/icons';
+import { faSpinner, faTrash, faTimes, faCheck, faFileZipper } from '../../../client/icons';
 import { focusElementAfterTimeout } from '../../../client/htmlUtils';
 import { delay } from '../../../common/utils';
 import { isUsingTouch } from '../../../client/data';
 import * as lang from './../../../client/localization/langApp';
 import { definedLocalization } from './../../../client/gameUtils';
+import * as JSZip from 'jszip';
+import { saveAs } from '../../../client/saveAs';
+import { drawCanvas } from '../../../graphics/contextSpriteBatch';
+import { defaultDrawPonyOptions, PonyState } from '../../../common/ponyHelpers';
+import * as sprites from '../../../generated/sprites';
+import { TRANSPARENT } from '../../../common/colors';
+import { drawPony } from '../../../client/ponyDraw';
+import { stand } from '../../../common/ponyAnimations';
+import { toPalette } from '../../../common/ponyInfo';
+import { decompressPonyString } from '../../../common/compressPony';
+import { disableImageSmoothing } from '../../../common/canvasUtils';
+
+
 @Component({
 	selector: 'character-select',
 	templateUrl: 'character-select.pug',
@@ -23,6 +36,7 @@ export class CharacterSelect {
 	readonly spinnerIcon = faSpinner;
 	readonly deleteIcon = faTrash;
 	readonly removeIcon = faTimes;
+	readonly fileIcon = faFileZipper;
 	readonly confirmIcon = faCheck;
 	@Input() newButton = false;
 	@Input() editButton = false;
@@ -72,6 +86,84 @@ export class CharacterSelect {
 
 		this.dropdown.close();
 		this.focusName();
+	}
+	exportPNG() {
+		const ponies = this.model.__account?.ponies || [];
+		if (!confirm('Are you sure you want to export all characters as PNGs? This process might take some time')) {
+			return;
+		}
+		if (!ponies.length) {
+			alert('You do not have any ponies to export!');
+			return;
+		}
+		const content: string[] = [`[${new Date().toLocaleString()}]: Total ponies ${ponies.length}`];
+		const zip = new JSZip();
+ 		const originalsFolder = zip.folder('1x')!;
+  		const upscaledFolder = zip.folder('16x')!;
+
+		for (const pony of this.model.__account?.ponies || []) {
+			const canvas = this.generatePony(pony);
+			const dataUrl = canvas.toDataURL('image/png');
+			const base64Data = dataUrl.split(',')[1];
+			originalsFolder.file(`${pony.id}.png`, base64Data, { base64: true });
+
+			const upscaled = this.upscaleCanvas(canvas, 16);
+			const dataUrl2 = upscaled.toDataURL('image/png');
+			const base64Data2 = dataUrl2.split(',')[1];
+			upscaledFolder.file(`${pony.id}.png`,base64Data2, { base64: true });
+			content.push(`${pony.id} => ${pony.name}`);
+		}
+
+		zip.file('details.txt', content.join('\n'));
+
+		zip.generateAsync({type: 'blob'}).then(content => {
+			saveAs(content, `${this.model.__account?.id || 'output'}.zip`);
+		});
+	}
+	upscaleCanvas(original: HTMLCanvasElement, scale: number): HTMLCanvasElement {
+		const upscaled = document.createElement('canvas');
+		upscaled.width = original.width * scale;
+		upscaled.height = original.height * scale;
+
+		const ctx = upscaled.getContext('2d')!;
+		disableImageSmoothing(ctx);
+
+		ctx.drawImage(original, 0, 0, upscaled.width, upscaled.height);
+
+		return upscaled;
+	}
+	generatePony(pony: PonyObject) {
+		const frameWidth = 80;
+		const frameHeight = 90;
+		if (!pony.__ponyInfo) {
+			pony.__ponyInfo = decompressPonyString(pony.info, true);
+		}
+		const info = toPalette(pony.__ponyInfo!);
+		const options = defaultDrawPonyOptions();
+		const canvas = drawCanvas(
+			frameWidth,
+			frameHeight,
+			sprites.paletteSpriteSheet,
+			TRANSPARENT,
+			batch => {
+				let i = 0;
+				const state = {
+					...new PonyState(),
+					animation: stand,
+					animationFrame: 0,
+					blinkFrame: 1,
+				};
+
+				drawPony(
+					batch,
+					info,
+					state,
+					i * frameWidth + frameWidth / 2,
+					frameHeight - 10, options
+				);
+			});
+
+		return canvas;
 	}
 	createNew() {
 		if (this.canNew) {

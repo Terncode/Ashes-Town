@@ -175,6 +175,7 @@
     "html-loader": "^4.2.0",
     "html5-gamepad": "^1.1.0",
     "ipware": "^2.0.0",
+    "jszip": "^3.10.1",
     "lodash": "^4.17.21",
     "lodash.chunk": "^4.2.0",
     "lodash.defaults": "^4.2.0",

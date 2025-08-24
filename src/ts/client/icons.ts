@@ -145,6 +145,7 @@ export {
 	faMagnifyingGlassPlus,
 	faMagnifyingGlassMinus,
 	faSkull,
+	faFileZipper,
 } from '../generated/fa-icons';
 
 import {
