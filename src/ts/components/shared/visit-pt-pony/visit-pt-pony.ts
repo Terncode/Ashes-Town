@@ -30,7 +30,7 @@ const OvermareVISITPT = 'IBH08/SEymvxs8+4kL80TGM2W36KpMZsaGa/s043LUlhYWEb/xI+xgD
 export class VisitPTPony implements OnInit, OnDestroy {
 	@ViewChild('characterPreview', { static: true }) characterPreview!: CharacterPreview;
 	@Input() scale = 3;
-	pony = decompressPonyString(OvermareVISITPT);
+	_pony = decompressPonyString(OvermareVISITPT);
 	state = new PonyState();
 	private expression?: Expression;
 	private headAnimation?: HeadAnimation;
@@ -40,6 +40,11 @@ export class VisitPTPony implements OnInit, OnDestroy {
 	private loop: FrameLoop;
 	constructor(frameService: FrameService) {
 		this.loop = frameService.create(delta => this.tick(delta));
+	}
+	@Input() set pony(value: string) {
+		if (value) {
+			this._pony = decompressPonyString(value);
+		}
 	}
 	ngOnInit() {
 		this.loop.init();

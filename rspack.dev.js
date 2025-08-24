@@ -16,7 +16,7 @@ module.exports = merge(common, {
 			TOOLS: true,
 			SERVER: false,
 			BETA: true,
-			EVENT: true,
+			EVENT: false,
 			TIMING: true,
 			TESTS: false,
 			EXPERIMENTAL: true,

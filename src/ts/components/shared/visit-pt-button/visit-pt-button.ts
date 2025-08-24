@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import * as lang from '../../../client/localization/langApp';
 import { definedLocalization } from '../../../client/gameUtils';
 
@@ -9,6 +9,10 @@ import { definedLocalization } from '../../../client/gameUtils';
 })
 export class VisitPTButton {
 	readonly lang = lang;
+	@Input() title = EVENT ? 'Visit Ashes town main server' : this.getLang(lang.lVisitPT);
+	@Input() icon = EVENT ? 'logo-small.png' : 'images/logo-pt-small.png';
+	@Input() link = EVENT ? 'https://ashes.town' : 'http://pony.town';
+	@Input() ponyInfo = '';
 	readonly enableVisitPTButton = true;
 	constructor() {
 	}
@@ -17,14 +21,5 @@ export class VisitPTButton {
 	}
 	get event() {
 		return EVENT;
-	}
-	get icon() {
-		return EVENT ? 'images/logo-small.png' : 'images/logo-pt-small.png';
-	}
-	get title() {
-		return EVENT ? 'Visit Ashes town main server' : this.getLang(lang.lVisitPT);
-	}
-	get link() {
-		return EVENT ? 'https://ashes.town' : 'http://pony.town';
 	}
 }
