@@ -93,6 +93,17 @@
 	| or via an event organizer. Please look at the Discord for information on the event taking place.
 	| You agree to all normal rules as well as rules made by the organizer.
 
+.form-group
+	.alert.alert-info(role="alert")
+		| Ashes Town is in the process of shutting down. This is a complex situation and we hightly suggest
+		| you go to the Discord to read the announcement. If you cannot access the Discord, then you can view
+		| the document going over why in the dropdown below.
+
+.form-group
+	.alert.alert-warning(role="alert")
+		| Game servers will be shut down on August 29th.
+		| Character editor will be shut down on September 5th.
+
 .form-group(*ngIf="!model.isUnder13 && isOffline(server) && server?.alert !== 'underage'")
 	.alert.alert-info(role="alert")
 		| {{getLang(lang.lSelectedServerOffline)}}
