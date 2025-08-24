@@ -18,10 +18,7 @@ div(*ngIf="!playing")
 				sign-in-box((signIn)="signIn($event)")
 
 			div(*ngIf="!!account")
-				.form-group(*ngIf="!supportWall")
-					support-button
 				.form-group
-					discord-button
 					visit-pt-button
 				.form-group(*ngIf="canInstall")
 					install-button
