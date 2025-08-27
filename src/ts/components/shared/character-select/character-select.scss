@@ -12,3 +12,43 @@ character-list {
 		right: 0;
 	}
 }
+
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+
+  --shine-degree: 120deg;
+  --shine-color: rgba(255,255,255,0.45);
+  --shine-speed: .05s;
+  --shine-duration: 3s;
+}
+
+.btn-shine::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-120%);
+  background: linear-gradient(
+    var(--shine-degree),
+    transparent 0%,
+    rgba(255,255,255,0) 45%,
+    var(--shine-color) 50%,
+    rgba(255,255,255,0) 55%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+  transition: transform var(--shine-speed) ease-in-out;
+}
+
+.btn-shine:hover::before {
+  animation: shine-move var(--shine-duration) ease-in-out 1;
+}
+.btn-shine.animate::before {
+  animation: shine-move var(--shine-duration) ease-in-out infinite;
+}
+
+@keyframes shine-move {
+  0%   { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}

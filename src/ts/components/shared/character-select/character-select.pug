@@ -22,7 +22,7 @@
 				*dropdownMenu (close)="dropdown.close()" (selectCharacter)="select($event)" (newCharacter)="createNew()"
 				(previewCharacter)="preview.emit($event)" [canNew]="!newButton && canNew")
 
-		button.btn.btn-success.remove-button(
+		button.btn.btn-success.btn-shine.animate(
 			(click)="exportPNG()"
 			tooltip="Export PNGs" aria-label="Export PNGs")
 			fa-icon([icon]="fileIcon" [fixedWidth]="true")
