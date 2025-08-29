@@ -492,8 +492,8 @@ function addSeasonalObjects(world: World, map: ServerMap, season: Season, holida
 		cooldownActivated: entities.npcGrinchSpawn2,
 		cooldownSign: entities.npcGrinchSpawn1,
 
-		bigCooldown: 6000, // in seconds
-		smallCooldown: 3600,
+		bigCooldown: 600, // in seconds
+		smallCooldown: 9999999,
 		rubbishText: {
 			change: 0.5,
 			text: [
