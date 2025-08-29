@@ -21,7 +21,7 @@ import { TRANSPARENT } from '../../../common/colors';
 import { drawPony } from '../../../client/ponyDraw';
 import { stand } from '../../../common/ponyAnimations';
 import { toPalette } from '../../../common/ponyInfo';
-import { decompressPonyString } from '../../../common/compressPony';
+import { compressPonyString, decompressPonyString } from '../../../common/compressPony';
 import { disableImageSmoothing } from '../../../common/canvasUtils';
 
 
@@ -100,12 +100,19 @@ export class CharacterSelect {
 		const zip = new JSZip();
  		const originalsFolder = zip.folder('1x')!;
   		const upscaledFolder = zip.folder('16x')!;
+		const nerdData = zip.folder('nerd')!;
 
 		for (const pony of this.model.__account?.ponies || []) {
-			const canvas = this.generatePony(pony);
+			const { canvas, buffer, decompressed } = this.generatePony(pony);
 			const dataUrl = canvas.toDataURL('image/png');
 			const base64Data = dataUrl.split(',')[1];
 			originalsFolder.file(`${pony.id}.png`, base64Data, { base64: true });
+			nerdData.file(`${pony.id}.at`,  `${pony.name}\t${buffer}\t${pony.desc || ''}`.trim());
+			nerdData.file(`${pony.id}.json`, JSON.stringify(decompressed));
+			const object = Object.entries(decompressed).filter(e => typeof e[1] === 'object');
+
+			const readable = object.map(e => `${this.humanize(e[0])}: ${this.generateObject(e[1])}`).join('\n');
+			nerdData.file(`${pony.id}.txt`, readable);
 
 			const upscaled = this.upscaleCanvas(canvas, 16);
 			const dataUrl2 = upscaled.toDataURL('image/png');
@@ -120,6 +127,32 @@ export class CharacterSelect {
 			saveAs(content, `${this.model.__account?.id || 'output'}.zip`);
 		});
 	}
+	generateObject(any: any) {
+		if (Array.isArray(any)) {
+			return `${any.map((a: string) => `${a ? `#${a}` : 'Empty'}`).join(', ')}`;
+		}
+		let stringBuilder: string[] = [];
+
+		if ('type' in any) {
+			stringBuilder.push(`(${any.type})`);
+		}
+		if ('pattern' in any) {
+			stringBuilder.push(`[${any.type}]`);
+		}
+		if ('fills' in any && Array.isArray(any.fills)) {
+			stringBuilder.push(`fills: {${any.fills.map((a: string) => `#${a}`).join(', ')}}`);
+		}
+		if ('outlines' in any && Array.isArray(any.outlines)) {
+			stringBuilder.push(`outlines: {${any.outlines.map((a: string) => `#${a}`).join(', ')}}`);
+		}
+		return stringBuilder.join(', ');
+	}
+	private humanize(str: string): string {
+		return str
+			.replace(/([a-z])([A-Z])/g, '$1 $2')
+			.replace(/^./, s => s.toUpperCase());
+	}
+
 	upscaleCanvas(original: HTMLCanvasElement, scale: number): HTMLCanvasElement {
 		const upscaled = document.createElement('canvas');
 		upscaled.width = original.width * scale;
@@ -135,8 +168,10 @@ export class CharacterSelect {
 	generatePony(pony: PonyObject) {
 		const frameWidth = 80;
 		const frameHeight = 90;
+		const decompressed = decompressPonyString(pony.info, true);
+		const buffer = compressPonyString(decompressed);
 		if (!pony.__ponyInfo) {
-			pony.__ponyInfo = decompressPonyString(pony.info, true);
+			pony.__ponyInfo = decompressed;
 		}
 		const info = toPalette(pony.__ponyInfo!);
 		const options = defaultDrawPonyOptions();
@@ -163,7 +198,7 @@ export class CharacterSelect {
 				);
 			});
 
-		return canvas;
+		return { canvas, decompressed, buffer };
 	}
 	createNew() {
 		if (this.canNew) {
