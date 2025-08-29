@@ -1,3 +1,14 @@
+ashes.town is licensed under the GNU Affero General Public License v3.0.
+See the LICENSE file in this repository.
+
+ashes.town is based on the original Pony Town code and the changes made to it
+by the pixel.horse project, which were released into the public domain with
+the notice below. The notice covers only that code. It does not cover the code
+written by the ashes.town contributors, in this or any earlier version of this
+repository.
+
+----------------------------------------------------------------------
+
 This is free and unencumbered software released into the public domain.
 
 Anyone is free to copy, modify, publish, use, compile, sell, or
